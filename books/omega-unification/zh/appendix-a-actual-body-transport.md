@@ -123,7 +123,7 @@ $D=(\mathbb Q\cap I)\cup\{0,T\}$，对其所有 $M+1$ 元时刻组同时排除�
 
 在原生 `MODEL` 的有理或实单位载体中，每个带符号态路径都留在 $Gq_0$ 内，至多有 288 个态。
 $G$ 含 $q\mapsto-q$，且非零态无反极不动点，故反极不变的静态读数至多有 144 个值。
-具体地，对每个 $n$，任取可随 $n$ 变化的随机初态与持久标记 $z_n$，按[原条件核](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)逐指令复合，
+具体地，对每个 $n$，任取可随 $n$ 变化的随机初态与持久标记 $z_n$，按[原条件核](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)逐指令复合，
 并用沿整条路径固定的观测 $f_n(q,z_n)\in E$ 定义
 
 $$
@@ -239,7 +239,7 @@ $G$ 有限，所以其补集是有限个射影超平面的并，Haar 测度为�
 
 **保留完整射线仍有持久标记记忆。** `ARGUED` 上面的 Haar 因子针对固定条件核；隐藏原持久标记后，还要通过[精确预测状态分类](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)，例外集记为 $\mathcal E$。在原平稳乘积准备 $\bar\mu(x)p_\lambda$ 中，$x$ 是未塌缩的完整射线、$\bar\mu$ 是原单位准备的射影像。给定标记的转移在此律下可逆。虽然每个单独历元的 $x_j$ 与 $\lambda$ 独立，完整射线序列在非例外部分仍不满足任何有限阶 Markov 性质。
 
-为证明这一点，在一个非例外原生轨道上令 $t_*=\min T_O$、$r_z=\Pr_z(\tau=t_*)$。由[轨道恒定时长律](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)，
+为证明这一点，在一个非例外原生轨道上令 $t_*=\min T_O$、$r_z=\Pr_z(\tau=t_*)$。由[轨道恒定时长律](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)，
 
 $$
 \frac{d}{dz}\log r_z=m_O(z)-t_*>0.
@@ -261,7 +261,7 @@ $$
 `ARGUED` 在随机时刻读取原生端点，须先说明这个时刻怎样准备。
 同一核允许任意不变分量混合；指定原历元 Palm 律后，有限强度的平稳准备则唯一。
 这里 Palm 律指按事件强度汇集的典型指令历元律，而非每条路径任选一个历元。
-保留[原持久核](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)的全部合法地址、
+保留[原持久核](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)的全部合法地址、
 重数、有限严格正权重和完整可数谱概率 $p_\lambda$，并置 $z=\kappa\lambda$、$\kappa>0$。
 经典 RH 仍由 [@thm-ou-ch03-imported-rh] 提供实际零点的临界线身份；
 以下均是此 `MODEL` 上的书面推导。

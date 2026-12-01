@@ -372,6 +372,84 @@ Which side of a single continuation gate carries the prime clock? Fix the Hopf r
 
 To isolate individual prime terms in the first moment, sample the six signs independently conditional on the positive ordinate $\gamma$, with respective means $\cos(\gamma\log p)$ for $p=2,3,5,7,11,13$. Use the critical-line location from [@thm-ou-ch03-imported-rh] and count zeros with analytic multiplicity. The conditional right-axis mean contains single-frequency and product terms from $7,11,13$. Landau's fixed-argument formula removes the products from the height sum scaled by $2\pi/T$, leaving the limit $w=(\log13)j/(2\sqrt{13})-(\log11)k/(2\sqrt{11})$. Here $N(T)$ counts positive zeros through $T$ with multiplicity. When the statistic is an ordinary mean for a uniform draw from those $N(T)$ heights, the corresponding multiplier is $L_T=2\pi N(T)/T$. Apply $L_T$ also to each class-conditional population mean below. Erasing the left trigram removes this leading vector because its eight rotations sum to zero. Retain the bit that marks one left trigram $a_0$, with signed weights $+1,-1$ for the two outcomes. The resulting scaled first moment tends to $R_{a_0}R_qw/4$. Taking the squared norms of the two limiting scaled conditional mean vectors and weighting them by the class probabilities gives $\|R_qw\|^2/7$, since the other seven rotations sum to $-R_{a_0}$. Retaining the first two left bits instead gives $\|R_qw\|^2/2$ in the same squared measure. [Prime terms and signed first moment](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294007564) · [Squared conditional signal](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294081712)
 
+### A smoothed prime-power window for a same-clock gate comparison {#ou-same-clock-prime-gate-pairings}
+
+The single-gate example kept a tag from one side. Suppose instead that two preparations report the same time and give each side the same distribution of tags. Can a directed reading still distinguish how the sides were paired?
+
+**Clock and readout (`MODEL`).** Start every trial at the unit rotor $1$. Use left labels $(1,10)$ and right labels $(7,13)$ in that order, with their product giving the gate address $N$. As in §38.18.4, divisibility by $2,3,5$ and $7,11,13$ gives the left and right trigrams. A divisor contributes $+1$, and its absence contributes $-1$. For each sign triple $\sigma$, set $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$. In the ternary transfer $[x,y,z]=xy^{-1}z$ on rational unit rotors, the gate first applies $[u_L,1,q]$ and then sends the result $x$ to $[x,u_R,1]$. This gives $q\mapsto u_Lq\bar u_R$. Traverse the short great-circle arc from $1$ to the gate output on the unit $S^3$ at the same angular speed $v>0$ in each cell. The round metric and these paths specify the clock here. Proper time on the actual arc body and timing along a two-leg orthogonal route require their own paths and metrics. [Bilateral gate encoding (§38.18.4)](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [Ternary comparison transfer (§1.3)](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/omega-math/en/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega) · [One and two orthogonal turns (§15.5.2)](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-2)
+
+**Four gate products (`ARGUED`).** Write $H_n(q)=qn\bar q$ and fix $d=(i+j)/\sqrt2$. Using $(2,0,0,0)$ as the integer representative of the input, each coordinate in the gate numerator is $\pm4$, so all four gates pass the divisibility test by $4$. Normalizing gives the outputs below. Each has real part $1/2$, so every trial takes $\arccos(1/2)/v=\pi/(3v)$.
+
+| Cell $(a,b)$ | Address $N$ | Coordinates of $2q_N$ | $k\cdot H_k$ | $d\cdot H_d$ | $i\cdot H_k$ |
+| --- | ---: | --- | ---: | ---: | ---: |
+| $(0,0)$ | $7$ | $(1,-1,1,-1)$ | $0$ | $-1/2$ | $+1$ |
+| $(0,1)$ | $13$ | $(1,1,-1,-1)$ | $0$ | $-1/2$ | $-1$ |
+| $(1,0)$ | $70$ | $(1,-1,-1,1)$ | $0$ | $1/2$ | $-1$ |
+| $(1,1)$ | $130$ | $(1,1,1,1)$ | $0$ | $1/2$ | $+1$ |
+
+For example, the first cell uses $u_L=(1-i-j-k)/2$ and $u_R=(1+i-j-k)/2$. Then $q_7=u_L\bar u_R=(1-i+j-k)/2$, and conjugation sends $k$ to $i$ and $i+j$ to $-j-k$. The other three rows use the same multiplication.
+
+**Pairing (`MODEL / ARGUED`).** Draw an initial cell $(a,b)$ with probability $w_N/Z$ from the window below, where $Z$ is the sum of the four weights. Independently draw a fair bit $F$. The positive preparation executes the gate in cell $(a\oplus F,b\oplus F)$ and the negative preparation executes the gate in cell $(a\oplus F,b\oplus F\oplus1)$. Conditional on any initial cell, each output side is uniform. Flipping both bits preserves the parity of $a+b$, and the extra flip reverses it. Put
+
+$$
+Z=w_7+w_{13}+w_{70}+w_{130},\qquad
+D=w_7-w_{13}-w_{70}+w_{130},\qquad M=D/Z .
+$$
+
+In the positive preparation, each diagonal cell has probability $(1+M)/4$ and each off-diagonal cell has probability $(1-M)/4$. The negative preparation swaps the two probabilities. The control redraws the two uniform marginals independently, giving probability $1/4$ to every cell. In all three cases, the first self-projection is always $0$ and the second takes $\pm1/2$ equally often. The third reading has means $M,-M,0$, respectively. Even strictly positive weights can give $D=0$. The row-major weights $(1,2,3,4)$ give three identical laws.
+
+In this table $H_k$ takes the directed values $+i,-i$. The two values are in the same projective class under `RayEquiv`, and squaring each reading gives $(i\cdot H_k)^2=1$ in every cell. Changing the sign of the entire rotor leaves $H_k$ unchanged. Rotating the analyzer from $i$ to $\cos\theta\,i+\sin\theta\,j$ multiplies all three directed means by $\cos\theta$. They all vanish at $\theta=\pi/2$.
+
+**Four window weights (`MODEL / ARGUED`).** Weighting the addresses directly by $\Lambda(N)$ removes $70,130$, so before flipping, the left marginal is concentrated at one label. Use the residue convention of §38.18.4 to take the least prime $p_N\equiv N\pmod{71}$. These primes are $(7,13,283,59)$ in row order. Set $b_0=1/3200$ and let $U$ be the uniform density on $[-b_0,b_0]$. Let $\eta$ be the even smooth bump proportional to $\exp(-1/(1-(2x/b_0)^2))$ for $|x|<b_0/2$, zero elsewhere, with integral $1$. Define
+
+$$
+g=\mathbf1_{[-9b_0,9b_0]}*U^{*8}*\eta,\qquad
+f_p(u)=g(u-\log p),\qquad W(u)=\sum_N f_{p_N}(u).
+$$
+
+The function $g$ equals $1$ for $|u|\le b_0/2$, has support of half-width $17.5b_0$, and integrates to $18b_0$. Route the part of $W$ in $|u-\log p_N|<18b_0$ to gate address $N$. The gate still reads divisibility bits from $N$. The four routing intervals are disjoint. Put $r=18b_0$ and enclose the integer range of each interval by $[p(1-r),p/(1-r)]$. Enumerating all prime powers $n\le285$ leaves just the representative $p$ in each interval. Thus $w_N=\sum_{n\ge2}\Lambda(n)f_{p_N}(\log n)/\sqrt n=\log p_N/\sqrt{p_N}$.
+
+**Evaluating the same window from zeros (`ARGUED`).** Write $F_p(z)=\int f_p(u)e^{zu}\,du$ and $h_p(t)=\operatorname{Re}F_p(it)$. Use $w_p$ for the weight at representative $p$. Classical RH gives the critical-line form $1/2+i\gamma$ of the nontrivial zeros. By conjugate symmetry and $\zeta(1/2)\ne0$, applying the positive-half-line Guinand–Weil identity to $f_p$ gives
+
+$$
+\begin{aligned}
+w_p &= B_p-2\sum_{\gamma>0}m_\gamma h_p(\gamma),\\
+B_p &= \int f_p(u)\left[2\cosh(u/2)-\frac{e^{-u/2}}{1-e^{-2u}}\right]du\\
+&=F_p(1/2)-\sum_{k\ge1}F_p(-1/2-2k).
+\end{aligned}
+$$
+
+Here $m_\gamma$ is analytic multiplicity. The first term of the gamma kernel's geometric series cancels $F_p(-1/2)$. Keeping $k\le16$ leaves a remainder of at most $(18b_0)6^{-34}/(1-6^{-2})$, since $u>\log 6$ on the support. See [@thm-ou-ch03-imported-rh] and the [smooth-test identity in G.5.2](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
+
+Convolution gives $h_p(t)=\cos(t\log p)(2\sin(9b_0t)/t)\operatorname{sinc}(b_0t)^8\widehat\eta(t)$, with $\operatorname{sinc}(x)=\sin(x)/x$ extended continuously at zero and $\widehat\eta(t)=\int\eta(u)\cos(tu)\,du$. Since $|\widehat\eta|\le1$, for $|t|>T>0$ we have $|h_p(t)|\le2\cdot3200^8/|t|^9$. On the critical line the two-sided first Li mass, counted with multiplicity, is $L=2+\gamma_E-\log(4\pi)$, where $\gamma_E$ is Euler's constant. Subtract the finite mass and multiply the remainder by the decreasing envelope at $T$. This bounds the omitted zero terms by
+
+$$
+E_T=\frac{2\cdot3200^8(T^2+1/4)}{T^9}
+\left[L-2\sum_{0<\gamma\le T}\frac{m_\gamma}{\gamma^2+1/4}\right].
+$$
+
+[Frozen first Li mass identity](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+
+**Interval calculation (`CERT`).** Take $T=32768$. With Python-flint 0.9.0 and FLINT 3.6.0, `arb.zeta_nzeros` counts $39424$ positive zeros with multiplicity. Starting at index $1$, enclose the first $39425$ positive ordinates with `acb.zeta_zeros` at $72$ bits in batches of at most $2048$. The intervals are strictly disjoint, the real parts are all $1/2$, and the last two ordinates are approximately $32767.37149755632$ and $32768.06722190967$, strictly bracketing the cutoff. The number of distinct enclosures below the cutoff equals the count with multiplicity, so all enclosed roots below it are simple. The remaining first Li mass lies in $(9.28601846476108,9.28601846476110)\times10^{-5}$, giving $E_T<5.0340\times10^{-8}$. [FLINT 3.6.0 zero routines](https://github.com/flintlib/flint/tree/v3.6.0/src/acb_dirichlet) · [Python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
+
+Evaluate the finite sum with $112$-bit Arb arithmetic. For $j=0,\ldots,24$, integrate $x^{2j}\exp(1/(x^2-1))$ from $0$ to $127/128$ with `acb.integral` at absolute and relative tolerances $2^{-90}$. The remaining endpoint integral is at most $e^{-16384/255}/128<2^{-98}$. Widen each interval by $2^{-98}$ to enclose the full moment $I_j$. Evaluate $\widehat\eta(t)$ using $P(z)=\sum_{j=0}^{24}(I_j/I_0)z^j/(2j)!$ at $z=-(b_0t/2)^2$. For $F_p(\lambda)$ use
+
+$$
+F_p(\lambda)=p^\lambda\frac{2\sinh(9b_0\lambda)}{\lambda}
+\left(\frac{\sinh(b_0\lambda)}{b_0\lambda}\right)^8
+\int\eta(u)\cosh(\lambda u)\,du .
+$$
+
+Enclose the last integral with $P((b_0\lambda/2)^2)$. Widen both kinds of polynomial evaluations by $2^{-70}$, which covers the Taylor remainder bounded by $512\cdot 6^{50}/50!$ because the cosine and hyperbolic cosine arguments have magnitude less than $6$. On the finite-zero side, including the gamma integral remainder, all four ball radii are less than $10^{-16}$. All four differ from the independently evaluated prime-side weights by less than $4\times10^{-14}$. Including the omitted zero terms, the total arithmetic error is less than $5.04\times10^{-8}$ per cell. Interval arithmetic on the prime-side values $\log p/\sqrt p$ gives $Z\approx2.313311003947714$ and
+
+$$
+0.094824743543422138 < M < 0.094824743543422139 .
+$$
+
+**Readout error (`ARGUED`).** With absolute error at most $e$ in each weight and $Z>4e$, the numerator and denominator each change by at most $4e$. Putting the two ratios over a common denominator bounds the mean error by $4e(1+|M|)/(Z-4e)$. For $e=5.04\times10^{-8}$ this is less than $9.6\times10^{-8}$. If the report uses a unit rotor and unit axes with chordal errors at most $\eta_q,\eta_k,\eta_i$ for the rotor, probe $k$ and analyzer $i$, respectively, substituting each in turn bounds the additional scalar error by $2\eta_q+\eta_k+\eta_i$. For instance, if the remaining direction, preparation and mean estimation errors total at most $0.02$ per report, the ideal gap $M$ between the positive preparation and the independent control exceeds four times the total error radius per report. The two report intervals are then separated by more than twice that radius. The $0.02$ is a prescribed budget. Timing, probe directions and joint sampling still require calibration in the same physical preparation.
+
+### Two continuation readings with a shared ordinate {#ou-native-continuations-shared-ordinate}
+
 `MODEL / ARGUED` When the two readings share an ordinate, their dot product retains the spherical excess even after both gate addresses are erased. Horizontally lift the direct arc and its right-corner alternative from the same spinor, giving end states $q_D$ and $q_D\exp(iE/2)$. Use the [critical-line conclusion of classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and draw a positive ordinate $\gamma$ uniformly with multiplicity up to $T$. Conditional on that ordinate, draw six independent signs per gate with means $\cos(\gamma\log p)$, using $(2,3,5)$ on the left and $(7,11,13)$ on the right. Draw the two gates independently conditional on the same $\gamma$. Apply the first to the direct lift and the second to the test lift, then take the dot product of the resulting Hopf unit vectors. At a fixed direct frame its limiting mean is $(9/64)\cos E$. On the octant the direct baseline therefore tends to $9/64$ and the direct-versus-corner mean to zero. A fresh ordinate for each gate instead makes their mean dot product tend to zero.
 
 To detect a small angle to first order, add a positive quarter turn to the test spinor. Fix $P,Q,\lambda>0$ and take leg lengths $P\epsilon,Q\epsilon$, where $\epsilon=\lambda\gamma/(\gamma^2+1/4)$. Use the orientation $\tan(E_\gamma/2)=\tan(P\epsilon/2)\tan(Q\epsilon/2)$ and a smooth direct frame with a limit as the legs shrink. Average with multiplicity over $T\le\gamma<2T$ and subtract the corner mean from the direct baseline at the same quarter-turn control. Multiplying the difference by $T^2$ gives the limit $9PQ\lambda^2/256$. This response uses the shared ordinate and the additional phase. [Conditional gate moments, quarter-turn control and octave computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298546612)
@@ -398,7 +476,7 @@ In the first branch use $V,U$ above. The unit-circle identity gives $(V^2+U^2)c=
 
 ## Raw-clock histories of the same native process {#ou-native-clock-history-identification}
 
-`ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
+`ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
 
@@ -454,87 +532,9 @@ If one additionally assumes error at most $\delta$ in each reported duration, th
 
 <a id="ou-native-censored-epoch-filter"></a>
 
-**Age censoring of an unfinished instruction.** `ARGUED` Extend the epoch record to a
-[source-holding raw-clock cut](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)
-under its contract of no advance preview of the pending edge.
-Starting from the original epoch product preparation, suppose $n$ instructions have completed,
-with sum $S_n$, observed current age $a$ and no subsequent jump.
-Then $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ gives the exact posterior
-
-$$
-\pi_{n,a}(\lambda)=
-\frac{\pi_n(\lambda)H_{O,\kappa\lambda}(a)}
-{\sum_\nu\pi_n(\nu)H_{O,\kappa\nu}(a)}.
-$$
-
-Substitution of $\pi_n$ normalizes the likelihood
-$p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}H_{O,\kappa\lambda}(a)$;
-the remaining factors from completed ray/address records are mark independent.
-Feasible ages satisfy $0\le a<\max T_O$. Every finite mark has a positive survival factor at most one,
-so the denominator is finite and positive. At $a=0$, $H=1$ recovers the epoch posterior;
-at a supported duration use strict $t>a$.
-The first edge after the cut is conditioned on survival; after completion the original persistent kernel continues.
-
-A stationary preparation needs its own initial law. Put $\bar m_O=\sum_\lambda p_\lambda m_O(\kappa\lambda)$.
-Given the complete current ray, the joint mark/age densities under the
-[two stationary preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations) are
-
-$$
-\begin{aligned}
-P^{\mathrm{Palm}}(\lambda,A\in da\mid x)
-&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{\bar m_O}\,da,\\
-P^{\mathrm{comp}}(\lambda,A\in da\mid x)
-&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{m_O(\kappa\lambda)}\,da.
-\end{aligned}
-$$
-
-Both normalize because $\int_0^\infty H_{O,z}(a)da=m_O(z)$.
-Observed age gives mark posteriors proportional to $p_\lambda H_{O,z}(a)$ and
-$p_\lambda H_{O,z}(a)/m_O(z)$, respectively. Hidden age instead gives, after integration,
-posteriors proportional to $p_\lambda m_O(z)$ and $p_\lambda$.
-The age conditionals are regular conditional densities almost everywhere;
-the survival formula supplies a natural version at every feasible age.
-Further actual history must condition the joint law again.
-
-**Finite records, population laws and unbounded elapsed time.** Under the original epoch preparation
-or these two stationary preparations, finite data still do not certify the realized mark.
-Given the initial ray, every legal finite word and feasible survival factor is positive at every mark.
-For an exact stationary waiting time with unknown age, use Lebesgue density rather than
-positive point probability of an exact reading. Record laws at different marks are mutually
-absolutely continuous on every finite time window. A fixed orbit's positive minimum duration
-bounds its number of jumps, legal words are countable, and the feasible density support is mark independent.
-An almost surely finite nonanticipating stopping rule also gives no zero-error certificate:
-a positive-probability certificate event meets some finite-time stopping event in positive probability,
-and absolute continuity makes that same event possible at another mark.
-
-At known age, the exact first-jump population ratio at two distinct surviving total durations
-$t_1,t_2>a$ still inverts the earlier formula for $z$, replacing $f_j$ by
-$f_{O,z}(t_j)/H_{O,z}(a)$. If only one duration survives, this first-jump law does not identify $z$;
-subsequent complete instructions still can.
-Under the specified stationary phase contract, given $x,z$ with age hidden,
-
-$$
-\Pr(R>r\mid x,z)=\frac{\sum_t(t-r)_+f_{O,z}(t)}{m_O(z)},\qquad
-\Pr(R\le r\mid x,z)=\frac r{m_O(z)}\quad(0<r<t_*(O)).
-$$
-
-Integrating phase within each edge proves these formulas. The exact conditional population law
-therefore determines $m_O(z)$, and then $z$ off the exception.
-It uses no unobserved age as data and makes no assertion for arbitrary alternative age laws
-or assignment of an individual mark from an already mixed population.
-
-From any such cut the time to the $n$th completion is $U_n=R_0+\sum_{j=1}^{n-1}\tau_j$.
-The first residual is bounded, so $R_0/n\to0$; the complete-duration limit gives $U_n/n\to m_O(z)$.
-If $C(t)$ counts completions after the cut, nonexplosion and bounded maximum duration give $C(t)\to\infty$.
-The inequalities $U_{C(t)}\le t<U_{C(t)+1}$ imply $C(t)/t\to1/m_O(z)$ almost surely.
-This requires $t\to\infty$ and recovers $z$ off the exception even with hidden initial age.
-The rational exception mass remains $24/Z$ under the epoch preparation and $P^{\mathrm{comp}}$,
-and is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$; recovery applies to the respective complements.
-Known gain is needed for $\lambda=z/\kappa$. Ordinate sign, occurrence labels sharing an absolute ordinate,
-and the calibration ambiguity $z\mapsto z+c$, $w(u)\mapsto w(u)u^{-c}$ with unknown relative weights
-remain as in the epoch argument.
-Source holding changes none of the observation contracts of the geometric results,
-continuous endpoint limit or nearest-endpoint reflection test.
+**Age censoring of an unfinished instruction.** [The complete filter and identification argument](appendix-h-native-reflection-and-elapsed-time.md#ou-native-censored-epoch-filter-detail)
+extends the epoch posterior above to source-holding cuts, distinguishing observed age,
+hidden stationary age, finite records and unbounded elapsed time.
 
 Raw-clock histories concern the persistent spectral mark along one random path. The next experiment uses fresh copies of one calibrated input and known continuations to identify an unknown gate action.
 

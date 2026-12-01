@@ -372,6 +372,84 @@ $$
 
 要从首矩中提取单独的素数项，可在给定正纵坐标 $\gamma$ 后独立抽取六个符号，各位的条件均值为 $\cos(\gamma\log p)$，其中 $p=2,3,5,7,11,13$。取 [@thm-ou-ch03-imported-rh] 的临界线零点并按解析重数计数。给定高度的右轴均值含有右侧三个素数的单频项与乘积项。由 Landau 固定参数公式，乘积项在 $2\pi/T$ 缩放的高度和中消失，余项趋于 $w=(\log13)j/(2\sqrt{13})-(\log11)k/(2\sqrt{11})$。这里 $N(T)$ 是截至 $T$ 的正零点总数，按重数计。相同的缩放用于均匀抽取这 $N(T)$ 个高度时的总体均值，乘数为 $L_T=2\pi N(T)/T$，下文每个标签条件下的总体均值也用 $L_T$ 缩放。若擦去左卦，其八个旋转之和为零，这一阶向量随之消失。只记录左卦是否为指定的 $a_0$，对是与否分别赋 $+1,-1$，带符号的缩放首矩趋于 $R_{a_0}R_qw/4$。若将两个类别的缩放条件均值的极限分别取模平方，再按类别概率加权，所得为 $\|R_qw\|^2/7$，因为另外七个左旋转之和恰为 $-R_{a_0}$。记录左卦前两位可使同一平方指标达到 $\|R_qw\|^2/2$。[素数项和带符号首矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294007564) · [条件均值的平方增益](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294081712)
 
+### 用平滑素数幂窗比较同钟卦门 {#ou-same-clock-prime-gate-pairings}
+
+看过单侧标签之后，再问两侧怎样配对。如果各次用时一样，两侧各自的标签分布也一样，一项有向读数还能分辨联合制备吗？
+
+**共同钟与读数（`MODEL`）。** 每次都从单位旋子 $1$ 出发。左右标签依次取 $(1,10)$ 与 $(7,13)$，以乘积 $N$ 为门址。按 §38.18.4，用 $2,3,5$ 与 $7,11,13$ 的整除位分出左右两组三爻。整除记 $+1$，否则记 $-1$。对符号三元组 $\sigma$ 取 $u_\sigma=(1+\sigma_1 i+\sigma_2 j+\sigma_3 k)/2$。以有理单位旋子上的三元迁移 $[x,y,z]=xy^{-1}z$ 写，门先作 $[u_L,1,q]$，再将所得旋子 $x$ 送到 $[x,u_R,1]$，于是 $q\mapsto u_Lq\bar u_R$。规定从 $1$ 到门输出沿单位 $S^3$ 的短大圆弧行进，四格共用角速率 $v>0$。此处的钟由给定的圆度量与路径定义。实际圆弧体的固有时和两次正交的折行计时各需相应的路径与度量。[双侧门的整除编码（§38.18.4）](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4) · [三元比较迁移（§1.3）](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/omega-math/zh/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega) · [一次与两次正交（§15.5.2）](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-2)
+
+**四格乘积（`ARGUED`）。** 记 $H_n(q)=qn\bar q$，取固定方向 $d=(i+j)/\sqrt2$。用整坐标 $(2,0,0,0)$ 表示初态时，门公式中待除以 $4$ 的四个坐标均为 $\pm4$，因此四门都可执行。归一化后得到下表，四格实部都是 $1/2$，所以每次用时 $\arccos(1/2)/v=\pi/(3v)$。
+
+| 格 $(a,b)$ | 门址 $N$ | $2q_N$ 的坐标 | $k\cdot H_k$ | $d\cdot H_d$ | $i\cdot H_k$ |
+| --- | ---: | --- | ---: | ---: | ---: |
+| $(0,0)$ | $7$ | $(1,-1,1,-1)$ | $0$ | $-1/2$ | $+1$ |
+| $(0,1)$ | $13$ | $(1,1,-1,-1)$ | $0$ | $-1/2$ | $-1$ |
+| $(1,0)$ | $70$ | $(1,-1,-1,1)$ | $0$ | $1/2$ | $-1$ |
+| $(1,1)$ | $130$ | $(1,1,1,1)$ | $0$ | $1/2$ | $+1$ |
+
+例如在首格，$u_L=(1-i-j-k)/2$、$u_R=(1+i-j-k)/2$，故 $q_7=u_L\bar u_R=(1-i+j-k)/2$，共轭作用将 $k$ 送到 $i$，将 $i+j$ 送到 $-j-k$。其余三格按同一乘法计算。
+
+**配对（`MODEL / ARGUED`）。** 按下文的窗口权 $w_N/Z$ 抽原格 $(a,b)$，其中 $Z$ 是四格权重之和。再独立掷一枚公平位 $F$。正制备执行 $(a\oplus F,b\oplus F)$ 所指的门，负制备执行 $(a\oplus F,b\oplus F\oplus1)$ 所指的门。条件于任一原格，输出的每一侧各自都等权。共同翻位保留 $a+b$ 的奇偶性，额外翻一侧则反转它。记
+
+$$
+Z=w_7+w_{13}+w_{70}+w_{130},\qquad
+D=w_7-w_{13}-w_{70}+w_{130},\qquad M=D/Z .
+$$
+
+正制备的两个对角格各有概率 $(1+M)/4$，两个反对角格各有概率 $(1-M)/4$。负制备交换这两个概率。独立重抽两侧等权边缘的对照中，四格各为 $1/4$。三种制备的两项自投影逐项同分布，第一项恒为 $0$，第二项等概率取 $\pm1/2$。第三项的均值依次是 $M,-M,0$。正权也可能给出 $D=0$，例如四格权按行取 $(1,2,3,4)$，此时三种制备完全同律。
+
+表中的 $H_k$ 只有 $+i,-i$ 两种有向值。在四格内，两者在 `RayEquiv` 下属于同一射影类，逐次平方的 $(i\cdot H_k)^2$ 也恒为 $1$。旋子自身整体换号仍给出同一个 $H_k$。将分析轴从 $i$ 转到 $\cos\theta\,i+\sin\theta\,j$ 时，以上三个有向均值都乘以 $\cos\theta$，在 $\theta=\pi/2$ 时同时为零。
+
+**四个窗口权（`MODEL / ARGUED`）。** 直接使用 $\Lambda(N)$ 会删去 $70,130$ 两格，使翻位前的左边缘集中在一个标签。沿用 §38.18.4 的模 $71$ 同余代表规则，改取最小素数 $p_N\equiv N\pmod{71}$，依次为 $(7,13,283,59)$。设 $b_0=1/3200$，$U$ 是 $[-b_0,b_0]$ 上的均匀密度。令 $\eta$ 为偶的光滑凸起，在 $|x|<b_0/2$ 时正比于 $\exp(-1/(1-(2x/b_0)^2))$，在其余位置为零，积分归一为 $1$。定义
+
+$$
+g=\mathbf1_{[-9b_0,9b_0]}*U^{*8}*\eta,\qquad
+f_p(u)=g(u-\log p),\qquad W(u)=\sum_N f_{p_N}(u).
+$$
+
+$g$ 在 $|u|\le b_0/2$ 等于 $1$，支撑半宽为 $17.5b_0$，积分为 $18b_0$。把 $W$ 中落在 $|u-\log p_N|<18b_0$ 的读数送回门址 $N$，因此门的整除位仍由 $N$ 决定。四个路由区间互不相交。令 $r=18b_0$，用 $[p(1-r),p/(1-r)]$ 外包每段对应的整数范围。枚举 $n\le285$ 的全部素数幂，每段只含代表 $p$，故 $w_N=\sum_{n\ge2}\Lambda(n)f_{p_N}(\log n)/\sqrt n=\log p_N/\sqrt{p_N}$。
+
+**从零点复算同一窗口（`ARGUED`）。** 记 $F_p(z)=\int f_p(u)e^{zu}\,du$、$h_p(t)=\operatorname{Re}F_p(it)$，并用 $w_p$ 表示代表 $p$ 对应的权。经典黎曼猜想给出非平凡零点 $1/2+i\gamma$ 的临界线表示。结合共轭对称和 $\zeta(1/2)\ne0$，对 $f_p$ 使用正半轴的 Guinand–Weil 恒等式得到
+
+$$
+\begin{aligned}
+w_p &= B_p-2\sum_{\gamma>0}m_\gamma h_p(\gamma),\\
+B_p &= \int f_p(u)\left[2\cosh(u/2)-\frac{e^{-u/2}}{1-e^{-2u}}\right]du\\
+&=F_p(1/2)-\sum_{k\ge1}F_p(-1/2-2k).
+\end{aligned}
+$$
+
+这里 $m_\gamma$ 是解析重数。最后一式用伽马项几何级数的首项抵消 $F_p(-1/2)$。只保留 $k\le16$ 时，因支撑上 $u>\log 6$，遗漏项至多为 $(18b_0)6^{-34}/(1-6^{-2})$。参见 [@thm-ou-ch03-imported-rh] · [G.5.2 的光滑测试恒等式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+卷积给出 $h_p(t)=\cos(t\log p)(2\sin(9b_0t)/t)\operatorname{sinc}(b_0t)^8\widehat\eta(t)$，其中 $\operatorname{sinc}(x)=\sin(x)/x$ 按连续性取原点值，$\widehat\eta(t)=\int\eta(u)\cos(tu)\,du$。由 $|\widehat\eta|\le1$，对 $|t|>T>0$ 有 $|h_p(t)|\le2\cdot3200^8/|t|^9$。在临界线上，带重数的双侧第一李质量为 $L=2+\gamma_E-\log(4\pi)$，其中 $\gamma_E$ 是欧拉常数。减掉有限部分后，将剩余质量乘以递减包络在 $T$ 处的值，得到遗漏零点项的统一界
+
+$$
+E_T=\frac{2\cdot3200^8(T^2+1/4)}{T^9}
+\left[L-2\sum_{0<\gamma\le T}\frac{m_\gamma}{\gamma^2+1/4}\right].
+$$
+
+[第一李质量的冻结求和恒等式](lean:D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum)
+
+**区间复算（`CERT`）。** 取 $T=32768$。用 Python-flint 0.9.0 与 FLINT 3.6.0，`arb.zeta_nzeros` 给出正侧含重数计数 $39424$。用 `acb.zeta_zeros` 以 $72$ 位精度、每批至多 $2048$ 项从序号 $1$ 起包围前 $39425$ 个正高度。各区间严格分离，实部均为 $1/2$，最后两个高度分别约为 $32767.37149755632$、$32768.06722190967$，严格夹住截点。不同零点的区间数达到含重数计数，故截内各根均单重。第一李剩余质量落在 $(9.28601846476108,9.28601846476110)\times10^{-5}$，给出 $E_T<5.0340\times10^{-8}$。[FLINT 3.6.0 的零点程序](https://github.com/flintlib/flint/tree/v3.6.0/src/acb_dirichlet) · [Python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
+
+有限和用 $112$ 位 Arb 运算。以 `acb.integral` 的绝对与相对容差 $2^{-90}$，对 $j=0,\ldots,24$ 积分 $x^{2j}\exp(1/(x^2-1))$ 从 $0$ 到 $127/128$，剩余端部的积分以 $e^{-16384/255}/128<2^{-98}$ 为上界。每项扩张 $2^{-98}$ 后包围完整的矩 $I_j$。用 $P(z)=\sum_{j=0}^{24}(I_j/I_0)z^j/(2j)!$ 计算 $\widehat\eta(t)$，代入 $z=-(b_0t/2)^2$。对 $F_p(\lambda)$ 用
+
+$$
+F_p(\lambda)=p^\lambda\frac{2\sinh(9b_0\lambda)}{\lambda}
+\left(\frac{\sinh(b_0\lambda)}{b_0\lambda}\right)^8
+\int\eta(u)\cosh(\lambda u)\,du .
+$$
+
+末积分以 $P((b_0\lambda/2)^2)$ 包围。两种多项式求值均加半径 $2^{-70}$，覆盖小于 $512\cdot 6^{50}/50!$ 的泰勒余项，因为所需的余弦与双曲余弦自变量的绝对值均小于 $6$。有限零点端（包含伽马积分余项）的四个球半径均小于 $10^{-16}$，和独立素数端的差均小于 $4\times10^{-14}$。再加遗漏零点项，每格算术总误差小于 $5.04\times10^{-8}$。直接以素数端的 $\log p/\sqrt p$ 作区间运算得到 $Z\approx2.313311003947714$ 及
+
+$$
+0.094824743543422138 < M < 0.094824743543422139 .
+$$
+
+**读数误差（`ARGUED`）。** 若每格权的绝对误差至多 $e$ 且 $Z>4e$，则分子和分母各改变至多 $4e$。把两比值通分，得到均值误差至多 $4e(1+|M|)/(Z-4e)$。代入 $e=5.04\times10^{-8}$，该界小于 $9.6\times10^{-8}$。若报告使用单位旋子及单位轴，且旋子、探针 $k$ 和分析轴 $i$ 的弦误差分别至多 $\eta_q,\eta_k,\eta_i$，则逐项替换给出额外标量误差 $2\eta_q+\eta_k+\eta_i$。例如若方向、制备与均值估计的其余误差合计每份至多 $0.02$，则正制备与独立对照的理想均值差 $M$ 大于四倍每份总误差半径。因此两份报告区间的距离大于两倍该半径。$0.02$ 是给定的误差预算，实际同次制备的计时、探针与联合抽样仍需标定。
+
+### 两次续接读数共用谱高 {#ou-native-continuations-shared-ordinate}
+
 `MODEL / ARGUED` 两次读数共用一个谱高时，即使擦除两个完整门址，点积仍保留球面超额。直接弧和直角折弧从同一旋量水平提升，终态分别写成 $q_D$ 与 $q_D\exp(iE/2)$。由[经典 RH 的临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，在 $T$ 以下计重数的正纵坐标中均匀抽取 $\gamma$。给定该纵坐标，在每个门内独立抽取均值为 $\cos(\gamma\log p)$ 的六个符号；左右两侧的素数依次为 $(2,3,5)$ 和 $(7,11,13)$。两门也在给定 $\gamma$ 后独立。第一门作用于直接弧，第二门作用于待测路线，取所得两个 Hopf 单位向量的点积。对固定直接标架，极限均值是 $(9/64)\cos E$。在八分体，两个直接弧的均值趋于 $9/64$，直接弧与折弧的均值趋于零。这里独立的是给定谱高后的门抽样；若连纵坐标也各自重抽，两个向量均值的点积趋于零。
 
 若要测小角的一阶信号，可在待测旋量上再加正四分之一转。令 $P,Q,\lambda>0$ 固定，两腿长度为 $P\epsilon,Q\epsilon$，其中 $\epsilon=\lambda\gamma/(\gamma^2+1/4)$。选正向使 $\tan(E_\gamma/2)=\tan(P\epsilon/2)\tan(Q\epsilon/2)$，令直接标架随尺度光滑变化并有极限。在 $T\le\gamma<2T$ 中按重数平均，用同一四分之一转下的直接基线减折弧均值，其 $T^2$ 倍趋于 $9PQ\lambda^2/256$。这是由上述共谱高制备和附加相位得到的响应。[条件门矩、四分之一转与倍频程计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298546612)
@@ -398,7 +476,7 @@ $$
 
 ## 同一原生过程的原始钟历史 {#ou-native-clock-history-identification}
 
-`ARGUED` 在[持久原生核及其后验](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)的观测合同下，有限记录、精确总体律和无限历史具有不同的识别能力。这里使用同一 $G$ 轨道 $O$、有限时长集 $T_O$、原地址重数 $c_O(t)$、正权重及固定有效标记 $z=\kappa\lambda$。完整射线与逐条原始钟都被记录；没有重复制备同一几何点，也没有重抽标记。例外集 $\mathcal E$ 的[完整分类及不变性](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)决定以下每个严格性条件。
+`ARGUED` 在[持久原生核及其后验](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)的观测合同下，有限记录、精确总体律和无限历史具有不同的识别能力。这里使用同一 $G$ 轨道 $O$、有限时长集 $T_O$、原地址重数 $c_O(t)$、正权重及固定有效标记 $z=\kappa\lambda$。完整射线与逐条原始钟都被记录；没有重复制备同一几何点，也没有重抽标记。例外集 $\mathcal E$ 的[完整分类及不变性](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)决定以下每个严格性条件。
 
 **有限合法记录永不确定标记。** 每个有限支持标记下，每条原合法边的概率严格正。因此任一有限合法记录在每个支持标记下都有正似然，后验 $\pi_n(\lambda)>0$。至少两个支持标记时，这否定“每条有限精确射线／原始钟记录唯一确定其持久纵坐标”这一断言。即使观察者按已经读到的历史选择停止，只要停在有限前缀，同一前缀在其他标记下也有正概率且触发相同停止决定。给定初始射线的可数个有限停止前缀遂不能给出零错误的标记证书。这个结论允许单步条件分布彼此不同；分布可辨识不等于有限随机实现已辨认。
 
@@ -454,78 +532,8 @@ $$
 
 <a id="ou-native-censored-epoch-filter"></a>
 
-**未完成指令的年龄删失。** `ARGUED` 将历元记录延至一个
-[源保持原始钟切口](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)，
-并采用其中没有提前预览未完成边的合同。
-从原历元乘积准备出发，已完成 $n$ 条指令、总时长 $S_n$，当前已观测年龄为 $a$，
-且此后没有新跳跃时，$H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ 给出精确后验
-
-$$
-\pi_{n,a}(\lambda)=
-\frac{\pi_n(\lambda)H_{O,\kappa\lambda}(a)}
-{\sum_\nu\pi_n(\nu)H_{O,\kappa\nu}(a)}.
-$$
-
-将前述 $\pi_n$ 代入，即得似然
-$p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}H_{O,\kappa\lambda}(a)$
-的归一化；已完成射线／地址记录的其他因子与标记无关。
-可行年龄满足 $0\le a<\max T_O$，每个有限标记的存活因子均正且至多一，
-所以分母有限且正。在 $a=0$ 时 $H=1$，恢复原历元后验；
-在支持时长处用严格 $t>a$。切口后的首条边按存活条件化，完成后仍用原持久核。
-
-平稳准备须采用自己的初始律。
-令 $\bar m_O=\sum_\lambda p_\lambda m_O(\kappa\lambda)$。
-给定完整当前射线，
-[两种平稳准备](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)
-的标记／年龄联合密度分别为
-
-$$
-\begin{aligned}
-P^{\mathrm{Palm}}(\lambda,A\in da\mid x)
-&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{\bar m_O}\,da,\\
-P^{\mathrm{comp}}(\lambda,A\in da\mid x)
-&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{m_O(\kappa\lambda)}\,da.
-\end{aligned}
-$$
-
-因为 $\int_0^\infty H_{O,z}(a)da=m_O(z)$，两式均归一。
-观察年龄时，标记后验分别正比于 $p_\lambda H_{O,z}(a)$ 和
-$p_\lambda H_{O,z}(a)/m_O(z)$；隐藏年龄时，积分所得分别正比于
-$p_\lambda m_O(z)$ 和 $p_\lambda$。年龄条件式是几乎处处的正规条件密度，
-存活公式在每个可行年龄给出自然版本。实际历史改变后须继续条件化其联合律。
-
-**有限记录、总体律与无界流逝时间。** 在原历元准备或这两种平稳准备下，
-有限数据仍不证明实际标记：给定初始射线，合法有限词及可行存活因子对每个标记均正。
-平稳未知年龄的精确等待时间应使用 Lebesgue 密度，而非声称每个精确读数有正点概率；
-在任意有限时间窗，各标记的记录律互相绝对连续。
-固定轨道的正最小时长使该窗只含有限跳跃，合法词可数，密度的可行支撑与标记无关。
-任何几乎必然有限、非预见的停止规则也无零错误证书：
-若证书事件有正概率，它与某个有限时间停止事件的交集已有正概率，
-上述绝对连续性使同一事件在另一标记下仍有正概率。
-
-已知年龄时，精确首跳总体律在两个不同存活总时长 $t_1,t_2>a$ 上的概率比
-仍按前述 $z$ 公式反演，其中 $f_j$ 换为 $f_{O,z}(t_j)/H_{O,z}(a)$。
-若只存活一种时长，首跳总体律不识别 $z$，其后完整指令仍可识别。
-在明确的平稳相位合同下，给定 $x,z$、隐藏年龄时则有
-
-$$
-\Pr(R>r\mid x,z)=\frac{\sum_t(t-r)_+f_{O,z}(t)}{m_O(z)},\qquad
-\Pr(R\le r\mid x,z)=\frac r{m_O(z)}\quad(0<r<t_*(O)).
-$$
-
-这是对边内相位积分，故精确条件总体律先给出 $m_O(z)$，再在例外外恢复 $z$。
-它不把未观测年龄当作数据，也不适用于任意另选的年龄律或已混合标记的个体归属。
-
-从任一切口到第 $n$ 次完成的时间为 $U_n=R_0+\sum_{j=1}^{n-1}\tau_j$。
-首残余有界，故 $R_0/n\to0$；复用完整时长极限得 $U_n/n\to m_O(z)$。
-若 $C(t)$ 为切口后已完成数，非爆炸及有限最大时长使 $C(t)\to\infty$，
-而 $U_{C(t)}\le t<U_{C(t)+1}$ 推出 $C(t)/t\to1/m_O(z)$ 几乎必然。
-这需要 $t\to\infty$；在例外外，它连隐藏初始年龄时也恢复 $z$。
-例外质量在原历元准备及 $P^{\mathrm{comp}}$ 下仍为 $24/Z$，
-在 $P^{\mathrm{Palm}}$ 下为 $(24/Z)\log2/M_\mu$，恢复结论分别作用于其补集。
-已知增益才给出 $\lambda=z/\kappa$；正负号、同绝对纵坐标的出现标签和相对权重未知时的
-$z\mapsto z+c$、$w(u)\mapsto w(u)u^{-c}$ 校准歧义仍如原历元论证。
-源保持切口没有改变原有几何、连续端点极限或最近端点反射检验的观测合同。
+**未完成指令的年龄删失。** [完整滤波与识别论证](appendix-h-native-reflection-and-elapsed-time.md#ou-native-censored-epoch-filter-detail)
+将上述历元后验延至源保持切口，分别处理已观测年龄、隐藏平稳年龄、有限记录与无限流逝时间。
 
 原始钟历史考察的是同一随机路径上的持久谱标记。接下来改用同一标定输入的独立副本和已知续接词，辨认未知门作用。
 

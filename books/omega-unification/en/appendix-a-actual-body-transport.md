@@ -126,7 +126,7 @@ in a nondegenerate interval, contradicting the finite range. Thus the path is co
 In the native `MODEL` on the rational or real unit carrier, every signed path stays in $Gq_0$, with at most 288 states.
 Since $G$ contains $q\mapsto-q$ and no nonzero state is fixed by it, an antipodal static reading has at most 144 values.
 For each $n$, allow a random initial state and persistent mark $z_n$, with preparations varying with $n$,
-compose the [original conditional kernel](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior) instruction by instruction, and use an observation $f_n(q,z_n)\in E$
+compose the [original conditional kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) instruction by instruction, and use an observation $f_n(q,z_n)\in E$
 fixed throughout that path to define
 
 $$
@@ -248,7 +248,7 @@ Since $G$ is finite, its complement is a finite union of projective hyperplanes 
 
 **Persistent-mark memory remains with the complete ray retained.** `ARGUED` The Haar factor above concerns a fixed conditional kernel. Hiding the original persistent mark also requires the [exact predictive-state classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure), with exception set $\mathcal E$. In the original stationary product preparation $\bar\mu(x)p_\lambda$, $x$ is the uncollapsed complete ray and $\bar\mu$ is the projective image of the original unit preparation. Conditional on the mark, the transition is reversible under this law. Although $x_j$ and $\lambda$ are independent at each individual epoch, the full ray sequence fails every finite-order Markov property on the nonexceptional part.
 
-To prove this, put $t_*=\min T_O$ and $r_z=\Pr_z(\tau=t_*)$ on a nonexceptional native orbit. The [orbit-constant duration law](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior) gives
+To prove this, put $t_*=\min T_O$ and $r_z=\Pr_z(\tau=t_*)$ on a nonexceptional native orbit. The [orbit-constant duration law](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) gives
 
 $$
 \frac{d}{dz}\log r_z=m_O(z)-t_*>0.
@@ -273,7 +273,7 @@ instead determines a unique stationary preparation of finite intensity.
 Here Palm law means the law at a typical instruction epoch pooled by event intensity,
 rather than at one arbitrarily chosen epoch per path.
 Keep every legal address, multiplicity, finite strictly positive weight and complete countable
-spectral probability $p_\lambda$ of the [original persistent kernel](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior),
+spectral probability $p_\lambda$ of the [original persistent kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail),
 and put $z=\kappa\lambda$, $\kappa>0$.
 Proved classical RH [@thm-ou-ch03-imported-rh] still supplies the critical-line identity of the actual zeros;
 the following are written deductions on this `MODEL`.
