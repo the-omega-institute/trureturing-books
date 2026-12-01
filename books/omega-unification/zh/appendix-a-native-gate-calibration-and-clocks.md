@@ -475,6 +475,20 @@ $$
 
 对这组约束，最坏局部误差放大倍数 $4$ 已是最小。复算时枚举上面 $21$ 个闭路指数向量的全部 $5985$ 种四元子集。用选定第一行作基准相减，只保留差矩阵行列式绝对值为 $1$ 的子集，它们恰好能对任意三个独立单位相位和任意公共偏置进行全局唯一反演。对整数逆的每个行向量 $r$，四个原始读数上的指数为 $(-\sum r_j,r)$。逐行取绝对值之和，再对三行取最大；共有四个子集达到最小值 $4$。对足够小的独立角误差，按最坏行的符号选择各个误差就能达到这个局部放大倍数。
 
+### 旋子两侧同时闭合的门误差 {#ou-bilateral-closed-error-length}
+
+`ARGUED` 以 $H(x)=Q_LxQ_R^{-1}$ 表示单位四元数上的带符号双侧动作。在连续误差模型中令 $\dot Q_L=uQ_L/2$、$\dot Q_R=vQ_R/2$，初值为一，并分别要求 $\int u=\int v=0$。$H$ 的角速度是 $(L_u-R_v)/2$，其中 $L_u,R_v$ 表示左右乘。由 $\operatorname{tr}(L_uR_v)=4\operatorname{Re}(u)\operatorname{Re}(v)=0$，两侧斜矩阵在 Frobenius 内积下正交。除以二前的范数分别为 $2|u|$ 与 $2|v|$，故控制的 Frobenius 长度为 $\int\sqrt{|u|^2+|v|^2}$。
+
+给定带符号提升，令 $\psi_L,\psi_R\in[0,2\pi]$ 是按 $2\arccos\operatorname{Re}Q$ 取的转角，置 $f(x)=x(4\pi+x)$。单侧闭合误差的代价为 $\sqrt{f(\psi)}$。积分三角不等式给双侧代价下界 $\sqrt{f(\psi_L)+f(\psi_R)}$。两侧最短控制在同一时间区间各按恒速执行即取等。对于带符号 $\mathrm{SO}(4)$ 动作，在共同换号的两个提升中取最小，平方代价为
+
+$$
+\min\big\{f(\psi_L)+f(\psi_R),\ f(2\pi-\psi_L)+f(2\pi-\psi_R)\big\}.
+$$
+
+两项的差为 $12\pi(\psi_L+\psi_R-2\pi)$。能恢复两侧射影旋转的报告允许各侧独立换号，因此分别用两主角 $\min(\psi_i,2\pi-\psi_i)$。在同一射影报告里，两个相反带符号动作的共同 Frobenius 预算至少是 $\pi\sqrt5$。可为一项动作选两角都至多为 $\pi$ 的提升，另一项则必有一角至少为 $\pi$。提升为 $(i,1)$ 与 $(-i,1)$ 的动作达到该界。对恒等射影报告，带符号动作 $-I$ 的代价为 $2\pi\sqrt3$。若指定双侧提升 $(-1,-1)$，代价为 $2\pi\sqrt6$，所得 $\mathrm{SO}(4)$ 动作回到 $I$。
+
+对算子范数，可以分别共轭两侧以对齐轴，此时两个正交平面的转速大小是 $||u|-|v||/2$ 与 $(|u|+|v|)/2$。给定带符号提升的最短代价为 $[\sqrt{f(\psi_L)}+\sqrt{f(\psi_R)}]/2$。相应的三项符号门槛是 $\pi\sqrt5/2$、$\pi\sqrt3$、$2\pi\sqrt3$。这些长度使用两侧独立控制的角误差与能同时恢复两侧射影旋转的读数。[迹恒等式、范数与符号复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299639771)
+
 ## 同一原生钟时的有理求积 {#ou-app-exact-native-prefix-cubature}
 
 这里的前缀、闭路时钟和标架分布沿用[同钟原生前缀标定](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration)。 [两步混合](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)给出有理闭路对 $g,h$、平均算子 $P$、两步范数 $q$ 与覆盖指数 $\beta$。[有限标架检验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame)给出带限空间的矩条件。
