@@ -196,6 +196,27 @@ The probability difference for an ordered pair with gap $\Delta$ and midpoint an
 
 At $\theta=0$, pure sine gives $M=b\cos\nu$, whereas pure cosine gives equal readings for reflected phases. For fixed $\epsilon$, the sine threshold is $(Lb\cos\epsilon)h/4+O(h^2)$ as $h$ shrinks. At $\theta=\arctan(b/a)$ the two weighted coordinates agree in magnitude at the chord midpoint. A mixed slope along $t(\theta)$ attains $M=ab\cos\nu/\sqrt{a^2+b^2}$. The gain lower bound $L$ comes from the same fixed arithmetic window above. [Phase threshold and the equality construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307298791)
 
+### Resolving the lift and the local phase with one comparator {#ou-joint-lift-and-phase-threshold}
+
+**Derivation within the model.** When orientation remains to be measured, the phase may lie in $I$ or $I+\pi$. A successful comparator distinguishes every pair on opposite lifts and every pair separated by at least $h$ within a lift. Keep the slope diamond, two reference readings and equal residual bounds from above. Put $k=\sin(h/2)$ and, for $\sigma=\pm1$, define
+$$
+C_\sigma=\operatorname{conv}\{v(\theta-\epsilon),v(\theta+\epsilon),
+  \sigma k\,t(\theta-\nu),\sigma k\,t(\theta+\nu)\},\qquad
+M_\sigma=\min_{x\in C_\sigma}\max(a|x_x|,b|x_y|).
+$$
+The exact decision condition is $\delta<(L/2)\max(M_+,M_-)$.
+
+A zero of $d\cdot v$ in $I$ gives a shared report from the opposite lifts of that phase. Otherwise complement the comparator if needed to make $d\cdot v$ positive on $I$. The least probability gap across the lifts is twice its minimum, attained by the two lifts of the same endpoint. Within one lift, a zero of $d\cdot t$ in the gap-$h$ midpoint interval gives an exact collision at gap $h$. Otherwise take its constant sign $\sigma$ and use the two tangent endpoints as above. The joint minimum probability gap is twice the least of these four dot products. Bilinear minimax for each sign on the hull and the slope diamond gives the stated bound. At equality, a minimizing cross-lift pair or a pair at gap $h$ in one lift admits a shared report.
+
+Write $\alpha$ for the slope angle relative to $\theta$. After choosing the positive sign of $d\cdot v$, strict separation across the lifts requires $|\alpha|<\pi/2-\epsilon$. Keeping the tangent inner product strictly of one sign requires $|\alpha|>\nu$ in this range. The two conditions are compatible exactly when $\epsilon+\nu<\pi/2$. At and above the boundary, every slope has one of the two exact collisions. If $h\le\pi-2\epsilon$, all cross-lift pairs have shorter circular distance at least $h$, so the joint requirement is exactly the angular separation test on the full circle.
+
+For $\theta=0$ and $\epsilon+\nu<\pi/2$, take the first-quadrant slope of length $r=(\cos\alpha/a+\sin\alpha/b)^{-1}$. The two half-gaps are $r\cos(\alpha+\epsilon)$ and $rk\sin(\alpha-\nu)$. As functions of $\tan\alpha$, the first strictly decreases and the second strictly increases. Equalizing them gives
+$$
+M_+=M_-=\frac{k\cos(\epsilon+\nu)}
+ {(\sin\epsilon+k\cos\nu)/a+(\cos\epsilon+k\sin\nu)/b}.
+$$
+Use the gain lower bound of the same fixed arithmetic window. [Joint decision threshold and equality witnesses](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307504190)
+
 ## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` A fixed window can suppress direction differences between nearby duration bins. When the phase shutter instead narrows with zero height, the Landau sum distinguishes two shutters whose angular resolution increases with zero height. By [@thm-ou-ch03-imported-rh], every nontrivial zero has real part $1/2$. Take the positive ordinates $\gamma\le T$ with analytic multiplicity, giving each occurrence equal initial weight. Fix a prime $p$, set $\theta_\gamma=\gamma\log p$, and read the clock $b_\gamma=\gamma/(\gamma^2+1/4)$. In the height octave $[2^k,2^{k+1})$ take $M=\max(1,\lfloor c\log(2^k)\rfloor)$. At each height draw an independent angular offset $U$ on the circle from the degree-$M$ Fejér kernel normalized to integral one. Keep the record if $\cos(\theta_\gamma+U)>0$. Write $B_0(T)$ for the population mean clock reading before selection and $B_+(T)$ for its mean conditioned on acceptance. If $0<c<2/\log p$, then
