@@ -1,8 +1,8 @@
-# 3.4.1.1.5 Integer Squares and Spinor Reconstruction
+# D.6 Integer Squares and Spinor Reconstruction
 
 [Native gate directions](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes) specify which components a detector can read. An integer square supplies two preparations with the same timing. Keeping the gate addresses lets the observer distinguish the reflected preparations and reconstruct a unit spinor up to overall sign.
 
-## 3.4.1.1.5.1 Right-angle bounds and readings on a rational square {#square-ou-right-corner-coordinate-height}
+## D.6.1 Right-angle bounds and readings on a rational square {#square-ou-right-corner-coordinate-height}
 
 `ARGUED` How small can an exact right corner be when a rational projective preparation is specified by primitive integer coordinates? Let $A,B,C\in\mathbb Z^4$ represent its successive vertices, choose acute lifts and bound their coordinate magnitudes by $H$. Both legs must have positive length. With leg angles $a,b$, the right relation gives
 
@@ -38,7 +38,7 @@ $$
 
 For equality at fixed norm, take $n\geq1$, $x=n+1$, $y=n$ and $B=(x^2,xy,xy,y^2)$. Its coordinates are primitive, its height is $H_n=x^2$ and its norm is $M=x^2+y^2$. Read each leg as one word. The native involutions $q\mapsto kq(-j)$ and $q\mapsto iq(-k)$ swap the two columns and the two rows, respectively, of the coordinates arranged in a square. Take their images of $B$ as the first and last vertices. All three vertices have height $H_n$. Each adjacent normalized overlap is $s=2xy/M=1-1/M$, and the endpoint overlap is $s^2$, so the corner is exactly right and $T/K=-2\log(1-1/M)$. This attains the norm bound for every $n$. As $H_n/M\to1/2$ and $H_{n+1}/H_n\to1$, the minimum over native word corners of height at most $H$ satisfies $\lim_{H\to\infty}H T_{\min}(H)/K=1$.
 
-### 3.4.1.1.5.1.1 Timing and transport on an integer square {#square-ou-native-integer-square-observers}
+### D.6.1.1 Timing and transport on an integer square {#square-ou-native-integer-square-observers}
 
 `ARGUED` The same integer preparation separates two operational tests. Parameterize the unit spinors by $q(u,v)=e^{iv}e^{ju}$, with $u=v=\theta=\arctan(y/x)$ initially, and put $a=\pi/2-2\theta$. A row or column swap changes the corresponding angle from $\theta$ to $\theta+a$. The four vertices form a square whose sides are short great-circle arcs. At each corner the two unit coordinate tangents are orthogonal. The two routes to the opposite vertex each take time $2a/v_0$ at constant speed $v_0>0$. Its direct arc has length $c=\arccos(\cos^2 a)$, and on the same integer family the excess arrival time of either route satisfies $\sqrt{H_n}(2a-c)/v_0\to(2-\sqrt2)/v_0$. Their two-leg logarithmic clocks also agree with the direct clock.
 
@@ -73,7 +73,7 @@ Conjugating by an orbit action moves any starting point to the chosen base and p
 
 `ARGUED` Each dimension is minimal for rational additive readings that determine clock equality over arbitrarily long recorded walks. For each independent overlap choose an out-and-back walk from the base realizing it. The inverse of each elementary instruction is elementary, and the inverse of a complete native word is realizable in the finite generated group. Thus each walk belongs to the same arc convention, returns to the base with identity tangent transport, and has twice the overlap's valuation vector. If the number of rational coordinates were smaller than the rank, the readings of these walks would satisfy a nonzero integer relation. Splitting its positive and negative multiplicities gives two concatenations with identical readings. Their prime totals differ by independence, so their log times differ. This applies even when the endpoint and tangent transport are already fixed.
 
-### 3.4.1.1.5.1.2 Two preparations with the same square readouts {#square-ou-native-square-reflection}
+### D.6.1.2 Two preparations with the same square readouts {#square-ou-native-square-reflection}
 
 `ARGUED` Do rightness and all swap-word overlaps identify the preparation? Write $R,C$ for the row and column swaps. In their common orthonormal basis $e_{\epsilon\eta}=(1,\eta,\epsilon,\epsilon\eta)/2$, with signs $\epsilon,\eta=\pm1$, write $h_{\epsilon\eta}=q\cdot e_{\epsilon\eta}$. The squared coordinates form a probability table. The overlaps with $Rq,Cq,RCq$ are the means of $\epsilon,\eta,\epsilon\eta$ in that table. For positive acute legs the right relation therefore says the covariance is zero. Its exact factorization is
 
@@ -107,7 +107,7 @@ This follows by inverting the table of its four moments $1,X,Y,XY$. All entries 
 
 To pass from one class to the other, at least one coordinate must change sign. Flipping a smallest coordinate attains the minimum chord distance between the two classes, including minimization over the spinor lifts. That distance is $2\min|h_{\epsilon\eta}|=\sqrt{(1-X)(1-Y)}=2\sin(a/2)\sin(b/2)$ for $X=\cos a$ and $Y=\cos b$. At short angles this is asymptotic to $ab/2$. Thus the precision needed for direct state observation to separate the classes depends on the product of the two leg angles. Expectation values formed only from the internal swap overlaps agree exactly on the two classes, at every precision.
 
-### 3.4.1.1.5.1.3 A single gate to distinguish the reflected preparations {#square-ou-native-square-single-gate}
+### D.6.1.3 A single gate to distinguish the reflected preparations {#square-ou-native-square-single-gate}
 
 `CERT` A single extra native instruction can resolve the two matched integer preparations without an independently prepared reference spinor. Compare the signed return readings $\kappa(q,gq)$ and $\kappa(q',gq')$, with $q=B/M$ and $q'$ its reflection. Among the $64$ elementary gates the absolute differences, multiplied by $2M^2$, take the following values.
 
@@ -134,7 +134,7 @@ $$
 
 Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
 
-## 3.4.1.1.5.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
+## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
 
@@ -359,7 +359,7 @@ A known native continuation $g(q)=Lq\bar R$ permutes the table labels: $F(gq)_r=
 
 If a reference is redrawn independently and uniformly on every trial and its label erased, $\sum_r rr^{\mathsf T}=3I_4$ gives mean click probability $1/4$. In the common two-channel model, let $K_b$ be the conditional law of the entire spectral record when the comparator bit is $b$. The unlabeled record law is then $(3/4)K_0+(1/4)K_1$, identical for every endpoint. Reusing one hidden reference across records defines a different experiment. The finite fourth-moment identity justifies this projector reconstruction; it supplies no general Haar average or coercivity estimate for nonpolynomial spectral observables.
 
-### 3.4.1.1.5.2.1 How small an endpoint difference can four calibrated gate settings detect? {#ou-four-native-hopf-gain}
+### D.6.2.1 How small an endpoint difference can four calibrated gate settings detect? {#ou-four-native-hopf-gain}
 
 `ARGUED` Use the same unit Hopf axis $v=(x,y,z)$ on every prepared copy and read the output direction in three dimensions. Apply the empty instruction and addresses $30030,462,2730$, undoing the known left rotation on each reading. For a gate $q\mapsto Lq\bar R$, the effective body axis is then $\bar RvR$. The four body axes $M_jv$ are, in order,
 

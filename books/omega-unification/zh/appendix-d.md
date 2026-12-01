@@ -1,6 +1,6 @@
 # 附录 D Fourier 双基的支撑差集与秩界
 
-[第 8 章 §8.1](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction) 用第一读数支撑上的循环差给出最小共同态秩的上界，并刻画何时存在第二读数可强制该秩达到支撑大小。无碰撞支撑的差集构造可以达到相应的维数门槛。若碰撞集中在较小子集，则可以进一步限制秩。
+[第 8 章 §8.1](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction) 用第一读数支撑上的循环差给出最小共同态秩的上界，并刻画何时存在第二读数可强制该秩达到支撑大小。D.1–D.4 给出模 Golomb 尺与 Fourier 双基的差集和秩界；独立子节 [D.5](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)–[D.10](appendix-a-cayley-label-information.md) 进一步汇集射线目录镜像对比、整数方形旋子层析重建、原生门词逐词频率、谱截断三时刻路径记忆与有限凯莱标签最小互信息，共同对应量子测量、态层析与量子信息支柱（见 [附录 B.5](appendix-b-known-physics-atlas.md)）。
 
 ## D.1 无碰撞支撑与模 Golomb 尺 {#sec-ou-appd-golomb}
 

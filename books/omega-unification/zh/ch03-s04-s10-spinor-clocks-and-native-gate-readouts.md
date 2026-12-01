@@ -1,4 +1,4 @@
-# 3.4.1.1.10 旋子时钟与原生门读数 {#spinor-ou-order-erased-spinor-gap}
+# D.7 旋子时钟与原生门读数 {#spinor-ou-order-erased-spinor-gap}
 
 同一个只读时钟的旋子能同时拟合两种次序吗？
 
@@ -187,7 +187,7 @@ $$
 
 虽然转轴随尺度变化，$U$ 在原点仍连续。由 $n(2u)=n(u)$，均分在旋子上精确成立；$1:2$ 分割的两腿相乘后，实部也严格等于直达读数的 $\cos(3u)$。因此这两种分割在每个钟时都有相同的实部及实部平方。然而 $U(T)$ 与 $U(2^{-1/4}T)$ 分别绕 $i,-j$，两种乘法次序的弦距为 $2\sin T\sin(2^{-1/4}T)>0$。若给出完整的连续旋转作用，选定单位元提升便可沿区间连续恢复符号；这项恢复需要整个旋转的读数。
 
-## 3.4.1.1.10.1 随机端点与位移的联合律怎样由同次读数恢复？ {#spinor-ou-native-random-clock-moments}
+## D.7.1 随机端点与位移的联合律怎样由同次读数恢复？ {#spinor-ou-native-random-clock-moments}
 
 `ARGUED` 现在容许每次运行产生随机旋子。用 §38.18 的门字实现左乘 $z\mapsto qz$，从单位元开始，在速率为 $\lambda>0$ 的 Poisson 时刻独立跳跃。这里门字作为一次已制备的操作，$\lambda$ 按几何钟时计。第一种时钟的跳跃均匀取自 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$，第二种均匀取自其余 $16$ 个 Hurwitz 单位 $(\pm1\pm i\pm j\pm k)/2$。两种时钟在每个分割上都精确按独立卷积拼接。[原生门的生成与商群](ch03-s04-poisson-preparations-and-clock-readouts.md)给出这两种操作所用的有限群。
 
@@ -290,7 +290,7 @@ $$
 
 两界给出同一误判指数 $\lim_{N\to\infty}-N^{-1}\log P_{\rm err}^*(N)=-\log p$。 [复用门的两份态与对称性检验推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290445116)
 
-## 3.4.1.1.10.2 哪些原生输入或有理输入能识别随机双侧门？ {#spinor-ou-bilateral-gate-shared-inputs}
+## D.7.2 哪些原生输入或有理输入能识别随机双侧门？ {#spinor-ou-bilateral-gate-shared-inputs}
 
 `ARGUED` 为检验 §38.18 的双侧作用，改为随机选择同一个门 $g:z\mapsto Lz\bar R$ 并在两个已知输入上复用。记 $H$ 为 $24$ 个 Hurwitz 单位，$\mathcal G=(H\times H)/\{\pm(1,1)\}$ 有 $288$ 个不同的作用。观察量为有符号端点；只确定作用时同时翻转 $L,R$ 给出同一个元素。每个实验记录选取输入对 $(1,a)$，其中 $a=i,j,k$ 之一，在不同记录间重新抽取门。令 $C_a:z\mapsto az\bar a$。固定 $1$ 的作用必为共轭，再固定 $a$ 要求共轭因子属于 $\{\pm1,\pm a\}$。因此给定一对输出后只有两个可能的门。若 $p(g)$ 为门的点质量，观察到候选 $g$ 的这对输出的概率就是 $S_a(g)=p(g)+p(gC_a)$。
 

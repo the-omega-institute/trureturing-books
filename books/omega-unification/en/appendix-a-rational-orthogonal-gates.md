@@ -1,4 +1,4 @@
-# Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
+# G.6 Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
 
 In the [clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), two successive native gates can produce a right turn on the unit spinor sphere. Which turns survive when the initial spinor must have a rational homogeneous representative?
 
@@ -101,6 +101,34 @@ $$
 $$
 
 A half-integral midpoint makes the numerator odd. Thus an exact right angle with integral endpoints forces $y$ to be integral at that same scale. When $mn\le2N$, the first numerator term is a multiple of $4N$ and its distance to $mn$ is at least $mn$. A half-integral midpoint therefore gives $|\cos\phi|\ge\tan(a/2)\tan(b/2)$ for leg angles $a,b$. `CERT` The bound is sharp. Apply $105$ then $5$ to $x=(0,-j-1,-j,-2)$ with positive integer $j$. Here $2y=(1,-2j-3,1-2j,-3)$, $z=(2,-j,-j-1,0)$, $N=2j^2+2j+5$, and $(m,n,d)=(1,9,10)$. The two legs shrink with $b/a\to3$ while the angle attains the bound in every case.
+
+## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
+
+Use the [two native right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order) based at the same point. Each of $A,B$ takes time $4\tau$.
+
+What happens if the two orders are replayed many times? Let $U,V$ be the near-identity unit-quaternion lifts of the round-frame rotations for $AB,BA$. They have the same scalar part $\cos\eta$, with $s=\sin(\alpha/2)$ and
+$$
+\cos\eta=1-s^2(1-a^2),\qquad |U-V|=2s^2\sqrt{1-a^4}.
+$$
+Indeed the reflection interchanging the $i,j$ coordinates fixes $q$, takes $A$ to $B$ and $n_A$ to $n_B$, and reverses the orientation of the tangent space. Their oriented rotation axes consequently have dot product $-a^2$. The two quaternion products differ in the sign of their cross term.
+
+`ARGUED` Raising each product to the $N$th power multiplies the difference of their vector parts by $\sin(N\eta)/\sin\eta$. Their scalar parts still agree. For all sufficiently small $t$, uniformly in $N\ge1$, the principal frame discrepancy between the two $N$-fold replays is therefore
+$$
+4\arcsin\!\left(s^2\sqrt{1-a^4}\,\frac{|\sin(N\eta)|}{\sin\eta}\right).
+$$
+Since $\eta\sim2\sqrt2\,t^3$, the largest achievable discrepancy, interpreted as a supremum over $N$, is $4t^2+O(t^4)$. For the lower bound take the nearest integer to $\pi/(2\eta)$, giving $|\sin(N\eta)|\ge\cos(\eta/2)$. With a fixed time budget $S>0$, the number of complete blocks is $\lfloor S/(8\tau)\rfloor$. Now $N\eta=O(t)$, and the discrepancy is asymptotic to $S t^3/(\sqrt2 K)$.
+
+A different stitching gives a finite limiting frame angle. Follow $AB$ and the reverse of $BA$ in each block. As a reference follow $AB$ and its own reverse. The two blocks again have identical ordered arc times and abelian holonomies. Their round transports are respectively a rotation through $\kappa(t)$ and the identity. Given $0<\delta<\pi$, take $N=\lfloor\delta/\kappa(t)\rfloor$. The resulting discrepancy tends to $\delta$, at an elapsed time $16\tau N$ asymptotic to $2\sqrt2 K\delta\,t^{-3}$. The placement of the reverse paths determines whether the small rotations accumulate about the same axis.
+
+Does a fixed time budget force every ordering to approach the same round-frame reading? For $N=\lfloor S/(8\tau)\rfloor$, form a word using $N$ copies each of $A$ and $B$, in any order. Every word has identical ordered arc times and abelian holonomy. The largest principal angle between the round frames of two such words is of order $t$ as $t\downarrow0$, for every fixed $S,K>0$.
+
+`ARGUED` Choose the near-identity lifts of the single-loop rotations. The quaternion distance from the lift of $B$ to the inverse lift of $A$ is $\varepsilon=s\sqrt{2(1-a^2)}$. This follows from their equal half-angle and the oriented axial dot product $-a^2$. In any word replace every $B$ by that inverse. The new product is the identity, and the chord from the original product is at most $N\varepsilon$ since left and right multiplication preserve quaternion distance. Thus the chord between two original products is at most $2N\varepsilon$, giving an angular upper bound $4\arcsin(N\varepsilon)=O_{S,K}(t)$ at sufficiently small $t$, when $N\varepsilon<1/\sqrt2$ puts the lift on the principal branch.
+
+To attain this order, compare $A^p B^p$ with $B^p A^p$ and pad both by the same word containing the remaining $N-p$ copies of each loop. For $p=\lfloor\lambda N\rfloor$, $0<\lambda\le1$, the same commutator calculation gives a principal angle
+$$
+4\arcsin\!\left(\sin^2(p\alpha/2)\sqrt{1-a^4}\right).
+$$
+Dividing by $t$ gives the limit $8\sqrt2\sin^2(\lambda S/(16K))$. Taking $\lambda=\min(1,8\pi K/S)$ makes this positive at every budget. With the same two native corners, the interleaved words $(AB)^N$ and $(BA)^N$ give an order-$t^3$ discrepancy and grouping them can give an order-$t$ discrepancy. Both tend to zero at fixed budget.
 
 ## Ordered pairs agreeing on every spinor
 
@@ -389,43 +417,7 @@ $$
 
 Every native gate is an isometry of the spinor sphere, so the preparation cap reaches an endpoint cap of radius $\alpha$. Rotating the endpoint about an axis perpendicular to the needle can turn the needle by $2\alpha$ along any chosen great circle for a spinor displacement of $\alpha$ within the range up to the antipode. Varying the displacement fills the cap. Analyzer and readout errors can extend it along the same great circle. The possible records for each gate thus fill the cap of radius $\min(\pi,2\alpha+\beta+\eta)$ around its nominal direction. At the stated threshold the great-circle midpoint of a closest pair is attainable for both. This decoding experiment assumes an input action from the specified single-gate dictionary. The intermediate path and its timing require their own observations even after the address has been identified.
 
-## Identifying a gate action from four scalar readings {#sec-ou-four-projective-gate-readings}
-
-**How many continued scalar readings distinguish a gate action?** On fresh copies of the same input, apply an unknown bilateral action $g(q)=Aq\bar B$, then a known continuation, and read the fixed memory fraction $\kappa_i=(1+i\cdot R_q i)/2$. The continuation selects a left and right axis pair $(x,y)$. Its imbalance $2\kappa_i-1$ is $(R_A^{-1}x)\cdot R_q(R_B^{-1}y)$. Equality of these functions on all unit spinors identifies the two pulled-back axes up to a simultaneous sign. Their quadratic form is a bilateral involution, whose factors are determined up to a common central sign.
-
-Draw one edge per selected pair between the left and right coordinate axes. If two actions agree at each setting, their relative rotations act by a sign on the tested axes, with equal signs at the endpoints of each edge. The current reading tests $(i,i)$. All native one-step continuations offer four further unoriented pairs in $\{j,k\}\times\{j,k\}$. The graph has two components. The signs at the $i$ vertices must be positive by determinant, while the other component can flip together. The remaining ambiguity is a half-turn about $i$ on both sides. Among $144$ projective actions the counts of scalar response classes are $18$ at depth zero and $72$ through depth one.
-
-Four settings distinguish all $144$ actions. Use $(i,i),(j,j),(j,k),(i,j)$. With $a=u_{---}$, $b=u_{-+-}$ and $c=u_{--+}$, these come from the empty word, $(a,a)$, $(a,b)$, and $(a,c)$ followed by $(b,c)$. The last word connects the two components. The three observed right axes force the common sign positive by determinant. Two left axes already determine the left rotation. Three settings leave an ambiguity. If one side sees only one axis, it can turn about it. With two axes on each side, flip both on each side. With two axes on one side and three on the other, flip the degree-two vertex, its two neighbors and the unobserved axis. With three axes on both sides, the three edges form a matching and two edges can flip. These are Hurwitz half-turns. This proves the depth-two and four-setting bounds for the labeled probe functions.
-
-Exact integer replay on the calibrated spinor $q_*=(1,6,11,13)/\sqrt{327}$ gives $144$ different four-reading tuples. The least maximum-coordinate difference of the imbalance tuples is $26/327$. Thus per-reading imbalance errors below $13/327$ permit unique decoding, or below $13/654$ for the memory fractions themselves. This is a finite certificate. For integer execution, start with $(2,12,22,26)\in D_4$ for each trial. It represents the same unit direction, and native prefixes preserve the lattice. The experiment identifies an unknown projective gate action using known continuations of one known input.
-
-If we change the calibration, how close can the four-reading records of two different actions come? Prepare four copies of the same unit spinor $q$, set $M=R_q$, and number the axes $i,j,k$ by $0,1,2$. Two distinct actions whose one-step readings agree for every unit input differ by a half-turn about $i$ on both sides. A two-step continuation can select $i$ on one side and $j$ or $k$ on the other, giving opposite readings. If that entry vanishes, the two candidates still agree at this setting.
-
-`ARGUED` Of the choices of four distinct edges among the nine axis pairs, exactly $81$ distinguish the projective actions as functions of the input. Of the other $45$, $9$ form rectangles and $36$ contain a three-edge matching covering all six axes. Each allows an undetectable choice of axis sign reversals. For any separating design $E$, keep the settings in order and form nine tuples of magnitudes
-
-$$
-t_{ab}=\bigl(|M_{r+a,s+b}|\bigr)_{(r,s)\in E},
-\qquad a,b\in\{0,1,2\},
-$$
-
-with indices added modulo three. Two independent axis signs on each side allow the four reading signs to vary independently. Within one tuple of magnitudes the closest pair flips a smallest entry. Between two tuples, matching corresponding signs attains the closest distance. Thus the least maximum-coordinate distance between imbalance records of distinct actions is
-
-$$
-\Delta=\min\left\{2\min_{r,s}|M_{rs}|,\
-\min_{(a,b)\ne(c,d)}\|t_{ab}-t_{cd}\|_\infty\right\}.
-$$
-
-One calibrated input identifies all $144$ actions exactly when all nine entries are nonzero and the nine ordered tuples of magnitudes are distinct. Individual magnitudes may repeat. In the preceding example the two candidate gaps are $26/327$ and $52/327$. With an error of at most $\epsilon$ in each imbalance, recovery is guaranteed exactly when $2\epsilon<\Delta$. At equality the midpoint between two closest records fits both actions. Applying the calculation to physical arcs requires a calibration relating arc operations, preparations and instrument readings. A preparation using actual zero phases also requires a specified phase encoding and a margin calculation for the resulting preparation.
-
-**Denominator bounds and the precision of a rational rotation reading (hand derivation).** The preceding example used four numbers to identify a gate. Suppose the apparatus reports the entire rotation matrix and we wish to recover one arithmetic bit. Represent a rational rotation in three dimensions by conjugation with a nonzero rational quaternion $q$. Write $N(q)=q\bar q$ and set $b_2(R_q)=v_2(N(q))\bmod 2$. Rescaling $q$ by a nonzero rational multiplies its norm by a square, so the bit depends only on the rotation. Bound the least positive integer $n$ such that $nR_q$ has integer entries by the same integer $D\ge1$ for every candidate. Write $\delta_D$ for the minimum Frobenius distance between matrices of opposite bits.
-
-For a primitive integral representative $q=(c,\mathbf v)$ the matrix denominator is the odd part of $N(q)$. A relative rotation with odd bit therefore has norm $2M$, where $M$ is its denominator. Its squared distance from the identity is $4(2M-c^2)/M$. The relative denominator divides the product of the original denominators and so can be written $mn$ for odd $m,n\le D$. Conversely, choose $c=\lfloor\sqrt{2mn}\rfloor$. The remainder $2mn-c^2$ is one or two modulo four, so the three-square theorem supplies a vector part of that squared norm. After dividing out common factors, Euclidean factorization in the Hurwitz quaternions allocates the odd factors to the two rotations within their individual denominator caps. This attains the corresponding distance and gives the finite formula
-
-$$
-\delta_D^2=4\min_{\substack{1\le m,n\le D\\m,n\ {\rm odd}}}\frac{2mn-\lfloor\sqrt{2mn}\rfloor^2}{mn}.
-$$
-
-For $D=3,13,29$ the squared distances are $8/9,8/99,4/841$. The numerator is a positive integer, so $\delta_D\ge2/D$, with equality precisely when $2D^2-1$ is a square. Across all integer caps, $D\delta_D\to2$. Fix consecutive convergents $p/q,p^\prime/q^\prime$ to $\sqrt2$. For even $j>0$ the plane vectors $(q,jq+q^\prime)$ and $(p,jp+p^\prime)$ have determinant of absolute value one. The first squared length is odd and the second is twice an odd integer. Their matrix denominators are $M=q^2+(jq+q^\prime)^2$ and $N=(p^2+(jp+p^\prime)^2)/2$, and their squared distance is $4/(MN)$. For each sufficiently large $D$ take the largest even $j$ with $\max(M,N)\le D$. Successive values of this maximum have ratio tending to one, so $\max(M,N)/D\to1$. Since $N/M\to p^2/(2q^2)$, this gives $\limsup D\delta_D\le2\max(p/(\sqrt2 q),\sqrt2 q/p)$. Advancing the convergents gives the claimed limit. If the instrument can report any real matrix, error strictly below $\delta_D/2$ always distinguishes the bit. At half that distance a midpoint between nearest matrices can be a common report. [Factorization, asymptotic construction and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286731524)
+<a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](appendix-a-hopf-fiber-clocks.md#ou-four-projective-continuation-readings).
 
 ## Approximating a fiber phase on all inputs {#sec-ou-native-fiber-approximation}
 

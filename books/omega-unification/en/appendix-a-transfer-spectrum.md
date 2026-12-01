@@ -1,4 +1,4 @@
-# Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
+# H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
 What spectral readings can identify depends on how their errors are measured. The single occupied interval in §3.2, compatible with Montgomery’s restricted-band pair correlation, gives a comparison between root-mean-square and maximum quantile errors. The six-pole synthetic center of the common heavy-mass certificate then illustrates which readings recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources. [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Six-pole synthetic center](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
 
