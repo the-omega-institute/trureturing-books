@@ -186,6 +186,25 @@ M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
 $$
 这里的对数由仪器的高度上限决定。当 $hH\to\infty$ 时，按尝试计的信号损失满足 $M_\infty-M_H\sim3\eta\log H/(8\pi ZH)$。此处常数谐波乘以渐近为 $\eta\log H/(\pi ZH)$ 的泊松尾部质量。光滑密度下在频率 $h$ 或 $2h$ 处的每个振荡尾部均为 $O(\log H/(hH^2))$。对零点计数余项作分部求和，另得误差 $O(\log H/H^2+h\log H/H)$。这些误差均为 $o(\log H/H)$。又因 $M_H(P_H^{-1}-1)=o(\log H/H)$，条件均值的损失也具有同一首项。
 
+### 在给定回路用时内施加零点增益，需要多少转动代价？ {#ou-corner-quadratic-control}
+
+在[共用零点纵坐标的换序比较](#ou-native-spectral-order-deficit)中，先制备有符号纵坐标 $\Gamma$，再串行走完 $AB,BA$。原生回路确定两条有向轴，并为四步各提供 $4\tau$ 的时段。执行器 `MODEL` 指定每步末态为绕相应轴转过 $h\Gamma$（模 $2\pi$），其中 $h=g\alpha$。四步共用时 $16\tau$，代价取这四段内角速度模长的平方对时间的积分。制备和标架读出的代价另计。旋转度量取为到单位元的距离等于主转角。
+
+记 $\delta(x)=\operatorname{dist}(x,2\pi\mathbb Z)$。由柯西–施瓦茨不等式，单回路的代价至少为 $\delta(h\Gamma)^2/(4\tau)$。以恒定角速度走最短转动就能达到下界，故每次比较的最小总代价为 $Q=\delta(h\Gamma)^2/\tau$。为两个给定的末态转动各选四元数提升，两种顺序中沿用同一选择，令 $W$ 为相对交换子的标量部。此时中心符号相消。若从执行器的连续路径读取提升，每个回路两次出现时均取同一最短有符号转角，恰好半周时也取同一方向。只给其中一次增加一整圈，就会使测得的相对提升变号。若执行器必须走完包含全部整圈的转角，则完整泊松分布下的平均二次代价无穷，因为 $\mathbb E\Gamma^2$ 发散。
+
+冻结的 RH 结论把零点定位在临界线上，泊松分布给出抽取它们的权重。固定宽度 $\eta$，以 $Z$ 表示有符号零点分布的归一化常数，置 $C=\eta/(2Z)$。由[缩放后的零点计数](#ou-native-order-critical-levy)，$h|\Gamma|$ 的分布除以 $h\log(1/h)$ 后，在正半轴内的极限密度为 $\eta/(\pi Z x^2)$。此极限可用于 $\delta(x)^2$。该函数处处至多为 $\pi^2$，在零点附近至多为 $x^2$。零点计数给出 $\mathbb E[\Gamma^2\mathbf1_{|\Gamma|\le H}]=O(H\log(2+H))$，故归一化后 $h|\Gamma|\le d$ 一段的贡献上极限为 $O(d)$，$h|\Gamma|\ge M$ 一段的贡献上极限为 $O(1/M)$。把积分按长度 $2\pi$ 的区间折叠，得到
+$$
+\int_0^\infty\frac{\delta(x)^2}{x^2}\,dx
+=\int_0^\pi\frac{\theta^2}{4\sin^2(\theta/2)}\,d\theta=2\pi\log2.
+$$
+第一步对所有整数 $j$ 求 $\theta+2\pi j$ 的平方倒数之和。第二步作分部积分并用 $\int_0^\pi\log\sin(\theta/2)\,d\theta=-\pi\log2$。
+
+于是 $\mathbb EQ\sim4C(\log2)(h/\tau)\log(1/h)$。[平均换序亏损](#ou-native-order-sampling-time)满足 $\mathbb E(1-W)\sim(C/2)u h\log(1/h)$，其中 $u=1-a^4$。取比值得
+$$
+\frac{\mathbb E(1-W)}{u\tau\,\mathbb EQ}\longrightarrow\frac1{8\log2}.
+$$
+固定正增益时，弧缩小会使平均代价按对数发散。若允许仪器选择 $g(t)>0$，使 $h\to0$ 且 $\limsup\mathbb EQ\le P$，则 $\mathbb E(1-W)/(u\tau)$ 的上极限至多为 $P/(8\log2)$。当 $P>0$，取 $g(t)\sim PK/[4C(\log2)\log(1/\alpha)]$ 即可渐近达到此值，因为 $\tau/\alpha\to K$。这里的 $P$ 约束每次比较的期望积分代价。再除以比较用时，才得到单位时间的预算。
+
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
