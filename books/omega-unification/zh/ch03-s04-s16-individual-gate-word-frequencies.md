@@ -87,7 +87,27 @@ $$
 
 若各门的误报率不同，只读总数会丢掉哪些信息？记 $M$ 为复用门集合，$K$ 为报告的相符总数，$\delta_i=(1-2\eta_i)/4$。两个门的误报率分别为 $0,1/10$ 时，总是只复用第二门给出计数概率 $(3/20,1/2,7/20)$。以 $4/5$ 概率只复用第一门、其余情形两门均重新抽样，也给出同一计数分布。若各门的 $\delta$ 相同且非零，计数仍可恢复整个复用数分布。在解码多项式中，将不符、相符报告对应的因子 $3-2X,2X-1$ 分别改为 $1+t(1-X),1-t(1-X)$，其中 $t=1/(2\delta)$。新抽样门的因子期望为 $1$，复用门的因子期望为 $X$。
 
-若各 $\delta_i$ 都非零且至少两个不同，仅凭原始计数对每种掩码分布都能确定的期望 $\mathbb E f(|M|)$，恰由 $f(r)=a+b\,\mathbf 1_{r=d}$ 给出，其中 $d$ 为门的总数。令 $F_R(z)=\mathbb E[z^K\mid M=R]$、$B(z)=(1+z)/2$。取 $R$ 外两个率不同的门 $i,j$，由新抽样因子 $B$ 与复用因子 $B+\delta_i(z-1)$ 可得 $\delta_j F_{R\cup\{i\}}-\delta_i F_{R\cup\{j\}}+(\delta_i-\delta_j)F_R=0$。三个系数之和为零。将正项与负项各自归一化，得到计数分布相同的两种掩码制备，故当 $0\le r\le d-2$ 时须有 $f(r+1)=f(r)$。另一方面，取 $z=-1$ 即得全复用概率 $\Pr(|M|=d)=\mathbb E[(-1)^K]/\prod_i(-2\delta_i)$。若有某门误报率为 $1/2$，翻转此门的复用状态不改变计数分布，从而 $f(r+1)=f(r)$ 直至 $r=d-1$。[原始计数、精确算例与证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315911855)
+用一个多项式记下计数分布。对复用集合 $R\subseteq I$，令 $F_R(z)=\prod_{i\in I}[B(z)+\mathbf 1_{i\in R}\delta_i(z-1)]$，其中 $B(z)=(1+z)/2$。给各集合分配实权重 $w_R$，再取 $G_w=\sum_R w_R F_R$。权重是概率时，$G_w$ 就是乘积极限下报告总数 $K$ 的生成函数。
+
+::: {.lemma #ou-raw-count-parity title="计数奇偶性给出的全复用权重" lean="D5/S3/TotalVariation/HeterogeneousCountIdentifiability.observed_parity"}
+对有限门集 $I$、任意实对比 $\delta_i$ 与实权重 $w_R$，有 $G_w(-1)=w_I\prod_{i\in I}(-2\delta_i)$。
+:::
+
+::: {.proof #proof-ou-raw-count-parity}
+代入 $z=-1$，任一新抽样门的因子 $B(-1)$ 都为零。只有全复用一项可能留下。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #ou-raw-count-identifiability title="相符总数可识别的复用数统计量" lean="D5/S3/TotalVariation/HeterogeneousCountIdentifiability.count_identifiability"}
+令 $d=|I|$、$f:\mathbb N\to\mathbb R$。对任意两种掩码概率律，只要 $G_w$ 相同就有相同的 $\mathbb E f(|M|)$，当且仅当 $f$ 满足以下分类。若某个 $\delta_i=0$，则 $f(0)=\cdots=f(d)$。若所有对比非零且彼此相等，则任意 $f$ 均可。若所有对比非零但有两门对比不同，则 $f(0)=\cdots=f(d-1)$，而 $f(d)$ 可自由选取。
+:::
+
+::: {.proof #proof-ou-raw-count-identifiability}
+零对比门的复用与重抽给出相同因子，逐一比较掩码便有 $f(r+1)=f(r)$。共同非零对比的情形用前面的解码多项式恢复复用数分布。对不同对比的两门 $i,j$，取不含它们的 $R$，展开生成函数可得 $\delta_j F_{R\cup\{i\}}-\delta_i F_{R\cup\{j\}}+(\delta_i-\delta_j)F_R=0$。三个系数之和为零，正负两组各自归一化给出同一计数分布，故对 $0\le r\le d-2$ 须有 $f(r+1)=f(r)$。反过来，奇偶等式从 $\mathbb E[(-1)^K]$ 恢复全复用概率，足以计算上述期望。完整证明由 Lean 内核检查。[精确算例与推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315911855)
+:::
+
+若每门的小电路仍能利用标签分别标定，再把校后的六位相加，能否保住完整的复用数分布？要求每个二元随机化把公平位仍送到公平位，各门的随机选择独立。这就只能以某个概率 $b_i$ 翻转第 $i$ 位，所得相符对比为 $(1-2b_i)\delta_i$。由原始计数的判据，各有效对比同为非零 $\delta$ 恰是完全反演的条件。取 $\delta=\min_i|\delta_i|>0$、$b_i=(1-\delta/\delta_i)/2$ 可实现最强的共同对比。令 $t=1/(2\delta)$。报告 $k$ 个相符的逆列由 $(1+t-tX)^{d-k}(1-t+tX)^k$ 的系数组成，故列质量是 $(1+2t)^{d-k}(2t-1)^k$。前两列逐项异号且质量最大，给出锐增益 $2t(1+2t)^{d-1}$，其余可行对比的增益不小于此值。以四门率 $0,1/10,1/5,3/4$ 为例，在记录前分别以 $1/4,3/16,1/12,1$ 翻转，锐放大为 $5832$。若某门原始对比为零，任何此类平衡随机化都保留其零对比。[预处理、锐增益与精确例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316985524)
+
+允许每个门任选二元随机化也无法进一步压低此界。记其输入为零和为一时输出一的概率分别为 $a_i,b_i$。新抽样门的输出均值为 $p_i=(a_i+b_i)/2$，复用门的增量为 $c_i=(b_i-a_i)\delta_i$。若计数分布决定完整的复用数分布，计数信道的核必包含于按复用数分组的映射之核。后一映射的秩已是 $d+1$，前一信道也只有 $d+1$ 行，故两核相同。只复用一门的各个掩码必须给出相同计数分布。比较仅复用 $i$ 与仅复用 $j$ 的生成多项式，约去其余门因子后得到 $c_i(1+p_j t)=c_j(1+p_i t)$，即所有 $c_i$ 同为非零值、所有 $p_i$ 同为 $p$。零增量的门可自由翻转而不留读数。反之，共同非零增量给出同质可逆信道。必要时把全部输出取反，使共同增量 $c>0$。这时解码的锐增益为 $\max(1+2p/c,\,2(1-p)/c-1)^{d-1}/c$。二元转移概率要求 $c\le 2\min(p,1-p)\min_i|\delta_i|$，代入即得前述最优值，且取等须令 $p=1/2$。[任意逐门编码的证明与有理核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317689270)
 
 逐词频率可以用来统计终点固定坐标随高度变化且不受未知共同右相位影响的门词。在临界线制备中，读取终点 $H_i$ 向量的实验室 $i$ 坐标。合成右旋子须使有效输入轴为 $\pm i$，合成左旋子须使有效输出轴为 $\pm j$ 或 $\pm k$。体对角线转子在三根无向坐标轴上实现两个方向的三循环，均匀门词下各占一半。经过 $d$ 步，单侧回到无向 $i$ 轴的概率为 $r_d=1/3+(2/3)(-1/2)^d$。左右两侧独立，因此有用门词的比例为 $r_d(1-r_d)$。深度一时比例为零，深度二唯一达到最大值 $1/4$，之后趋于 $2/9$。在同一 $T,d$ 范围内，对这类门词求和可得零点频率 $r_d(1-r_d)(1+O(2^d/\log T))$。 [坐标轴判据与门词计数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287945755)
 
