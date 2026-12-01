@@ -493,6 +493,25 @@ $$
 
 以 $\nu=1/3$ 为例，$r=3/5,\ q=4/5$。改沿直径为 $d$ 的圆以恒速走完一周，在相同三个时刻经过起点、对径点、起点，实际速率变为 $\pi r c/2$。该路线有 $\tau/T=\sqrt{1-9\pi^2/100}\simeq0.33427$。取 $\nu=1/2$ 时，有理上界为 $3/5$，但相同时间内走完该圆已要求速率 $2\pi c/5>c$。所以把等式读成每条路径自己的钟速，需要进一步指定路线及其速度；仅给定赤道截面和抵达时刻，能推出的是这个尖锐上界。[等长太极回路的重逢时钟](#mirror-s-arc-reunion-gyroscope)
 
+<a id="mirror-s-arc-null-speed"></a>
+
+**能否在一个固定半径上找出让两路恰好等时的速度？** `MODEL` 采用[对单一速率隐藏曲率的截面](#mirror-s-arc-two-speed-all-radii)，$N(y)^2=\beta_*^2+(a+hy)^2$，其中 $0<\beta_*<1$，$a=\sqrt{1-\beta_*^2}$，$h\ne0$。选定满足 $a+hy>0$ 的导轨半径 $R$，并让实验速率 $\beta c$ 保持类时。
+
+`ARGUED` 积累率和二阶导数为
+$$
+F_\beta(y)=\sqrt{(a+hy)^2+\beta_*^2-\beta^2},\qquad
+F_\beta''(y)=\frac{h^2(\beta_*^2-\beta^2)}{F_\beta(y)^3}.
+$$
+因此，$\beta<\beta_*$ 时 $F_\beta$ 严格凸，其偶部在正半轴严格递增；$\beta>\beta_*$ 时结论反向。整圈读数只比较偶部在 $R\sin\theta$ 和 $R\sin\theta/2$ 的值，故对每一个 允许的半径，外钟减内钟的符号都是 $\operatorname{sgn}(\beta_*^2-\beta^2)$。在 $\beta=\beta_*$ 时，$F_\beta(y)=a+hy$，两条完整路线等时，而首次相遇时外钟领先的有符号量满足 $v_*\Delta\tau_{\rm far}=2hR^2$。在该参数族内，连续调速找到零钟差便给出 $\beta_*$，中途读数给出带符号的 $h$，从而测出中心潮汐分量 $N''(0)=\beta_*^2 h^2$。
+
+有限速度扫描的灵敏度也可给出界。在截面上记 $F_{\min},F_{\max}$ 为当前速率对应的最小、最大积累率。对二阶导数界积分两次并沿圆周平均，得到
+$$
+\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\max}^3}
+\le|\Delta\tau_v|\le
+\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\min}^3}.
+$$
+在两个实测速率处钟差可靠地异号，就把 $\beta_*$ 夹在两者之间。
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？** `MODEL` 取[固定端点的钟场实验](#mirror-s-arc-fixed-clock-field)，设半径 $R>0$，分点 $p=1/2$，外半圆向上，S 弧左臂向上、右臂向下。将整个装置平移到平面上各个中心 $a$，保持参考弧速 $v$。设钟速为常数背景 $L_0$ 加局部扰动 $q\in L^2(\mathbb R^2)$。记 $\mu$ 为外弧的弧长测度减去 S 弧的弧长测度，$M q(a)$ 为两路钟差乘以 $v$。于是
