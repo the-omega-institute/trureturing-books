@@ -884,25 +884,7 @@ The homogeneous quadratic degree is minimal for a polynomial ray representative 
 
 ### Boundary registration and native stationary observations {#ou-boundary-native-observation}
 
-Retain the full 64-address kernel $P$, group $G$, full-support height law $\mu$ and normalization $Z$ from the [full rational unit sphere extension in the transfer-spectrum appendix](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection), together with its real Haar preparation. We test the observations of these specified processes through the registration above, keeping their weights and preparations.
-
-**How fine must the state be when addresses and raw clocks are retained?** `ARGUED` On the original rational unit carrier, let an equivalence relation $E\subseteq\ker\rho$ retain the actual addressed transition law: equivalent inputs have the same legality and probability for each address, the same positive raw duration when legal, and $E$-equivalent outputs. The coarsest such relation is exactly antipodal equality $q'=\pm q$; on the projective carrier it is equality. The address labels, acute guard and raw signed overlap are the original ones.
-
-For necessity, let $\ell,r\in\{\pm1\}^3$ be the two imaginary sign triples of an address, and let $O_q$ be the rotation of imaginary quaternions by conjugation with $q$. The quaternion multiplication used in [labeled return tomography](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography) gives the actual overlap and legal duration
-
-$$
-u_{\ell r}(q)=\frac{q\cdot g_{\ell r}q}{N(q)}
-=\frac{1+\ell^{\mathsf T}O_qr}{4},\qquad
-0<u_{\ell r}<1,\qquad \tau_{\ell r}=-\log u_{\ell r}.
-$$
-
-A legal duration recovers $u$. Even without recording overlaps at illegal addresses, the rotation is recoverable. Fix $r$ and put $t=O_qr$, so $\|t\|=\sqrt3$. Complementary labels satisfy $u_{-\ell,r}=1/2-u_{\ell r}$. Unless $\ell\cdot t=\pm3$, at least one overlap of this pair lies strictly in $(0,1)$. Its legal duration and this identity recover both overlaps, including the case of overlap zero.
-
-Equality in Cauchy–Schwarz makes $\ell\cdot t=\pm3$ possible only when $t=\pm\ell$. If $t$ is not a sign triple, all eight projections are recovered. If it is, the six sign triples outside that extremal pair still span $\mathbb R^3$: for $t=(1,1,1)$ take $(1,1,-1),(1,-1,1),(-1,1,1)$, and obtain the other cases by coordinate sign changes. Thus any input with the same guards and legal durations gives the same $t$. Three linearly independent choices of $r$ recover $O_q$, and the existing tomography conclusion gives the same projective spinor, or $q'=\pm q$ on the unit carrier. This also treats the excluded overlaps one and $-1/2$ without admitting them as edges.
-
-Conversely, $g(-q)=-gq$ and $u_{\ell r}(-q)=u_{\ell r}(q)$, so antipodal equality preserves the guards, every weight and row normalization, positive raw clocks and every addressed successor class; it refines $\ker\rho$. Induction over instructions retains the probability, all durations and successor classes of every finite legal addressed word. This proves necessity and sufficiency using the existing observations. The table of exact means at the [twelve native references](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout) also reads this projective state.
-
-The guard/duration identifiability argument also applies to all nonzero rational rays and to real rays using the homogeneous normalized overlap above. Rational unit spinors cover only rays of squared-norm class one. The stationary probability here remains the original rational unit height law; no preparation on the other square classes is introduced. At a fixed visible persistent spectral mark the same strictly positive weights retain the conclusion. With the mark hidden, recovering the current ray recovers the geometric state and does not establish recovery of the hidden mark's posterior predictive law.
+Retain the full 64-address kernel $P$, group $G$, full-support height law $\mu$ and normalization $Z$ from the [full rational unit sphere extension in the transfer-spectrum appendix](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection), together with its real Haar preparation. We test the observations of these specified processes through the registration above, keeping their weights and preparations. The coarsest state retaining addresses and raw clocks is projective equality; see [guarded return tomography](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state) for necessity and sufficiency. With addresses erased, the [raw summed-duration proof for the transfer kernel](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening) establishes the joint endpoint/duration obstruction for every coarser state and the stationary past/future clock dependence.
 
 **Boundary transitions after erasing addresses.** `ARGUED` Use the minimal-arc registration $\rho$ above, first on the whole-imaginary-space analogue with the full 64-address kernel. A summed quotient transition requires strong lumpability: for any $x,v$ in one registration fiber and every boundary event $D$, one must have $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$. The existing full rational kernel fails this condition for every strictly positive acute weight and every finite $n\ge1$.
 
@@ -946,23 +928,9 @@ $$
 
 A Markov observation would make past and future conditionally independent given the current observation, forcing this difference to vanish; in operator form its two-step transition would be the square of its one-step transition. The existing full-support stationary rational boundary observation is therefore non-Markov at every finite sampling block. This conclusion concerns the specified preparation and does not exclude every other initial law.
 
-**Raw summed durations obstruct every further coarsening.** `ARGUED` For every $n\ge1$ and every state observation $\sigma=\phi\circ\rho$ coarser than $\rho$, the original full rational unit carrier has no representative-independent joint factor law for $(\sigma(X_n),S_n)$, where $S_n$ sums the raw durations of the $n$ actual acute instructions. The duration marginal already obstructs this even when $\sigma$ is constant.
-
-Use $x=i,v=(3i+4j)/5$ and address $g$ above. The entire orbit of $x$ lies in $H$, where distinct units have overlaps only in $\{0,\pm1/2,\pm1\}$. Every legal edge therefore has overlap $1/2$, giving $S_n=n\log2$ almost surely. In contrast, direct multiplication gives $gv=(-1+7i+7j+k)/10$ and $v\cdot gv=49/50$. Alternating $g,g^{-1}$ for any $n$ steps gives a legal path with this overlap on every edge. Strictly positive weights give the path positive probability. Thus $S_n=t_n:=n\log(50/49)$ has positive probability at $v$ and zero probability at $x$. Since $\sigma(x)=\sigma(v)$, this disproves each proposed joint factor law.
-
-The difference also survives the specified two-sided stationary reversible preparation. Let $S_n^-,S_n^+$ sum the $n$ instruction durations immediately before and after time zero, respectively; put $r_n(q)=\Pr(S_n^+=t_n\mid X_0=q)$ and $C_\sigma=\sigma(x)=\sigma(v)$. Given $X_0$, past and future are independent. Reversing the addresses replaces each letter by its inverse and preserves overlaps and durations, so reversibility makes both conditional probabilities equal to $r_n(X_0)$. Hence
-
-$$
-\operatorname{Cov}\!\left(1_{\{S_n^-=t_n\}},1_{\{S_n^+=t_n\}}
-\mid\sigma(X_0)=C_\sigma\right)
-=\operatorname{Var}_\mu\!\left(r_n(X_0)\mid\sigma(X_0)=C_\sigma\right)>0.
-$$
-
-Strictness follows because $x,v$ have positive mass in that fiber and $r_n(x)=0<r_n(v)$. This excludes conditionally independent past and future raw block clocks given the coarse state, and a predictive transition for the next endpoint and block duration based on that state alone. It does not assert that every coarse state sequence is itself non-Markov: a constant sequence remains Markov.
-
 **Necessary finite-orbit and Haar exceptions.** On the existing twelve rays $H/\{\pm1\}$, only $[i],[j],[k]$ are merged. From each imaginary axial unit, the acute outputs are the eight half-units with that axis coordinate $+1/2$, all of overlap $1/2$. Each output has three addresses: in $A=yB\bar i$, the condition $\operatorname{Re}A=1/2$ reduces to three independent signs summing to one, with exactly three solutions; cyclic permutation gives $j,k$. Thus the three merged inputs all have the uniform projective output law on the eight ordinary octant rays, each of probability $1/8$, independently of the positive weight. Every other fiber is a singleton, so the summed kernel on this finite carrier is strongly lumpable, as are all its finite powers. This applies both to the [existing uniform twelve-reference preparation](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography) and to the distinct preparation induced by uniformly choosing 64 addresses. The former gives each ray mass $1/12$; the latter gives each of the four axial rays mass $1/8$ and each of the eight octant rays mass $1/16$, by the existing Hamming multiplicities. Both preparations are retained. This does not make every individual address descend, and $F([(1+i+j+k)/2])=[3+i+j+k]$ lies outside the twelve rays, so lumpability supplies no $F$-closure.
 
-Every legal edge on this finite $H$ orbit has duration $\log2$, so its address-erased joint endpoint/duration law also descends, with deterministic total $n\log2$ at $n$ steps. The full rational clock obstruction needs $v$ from another orbit; the coarsest refinement with addresses retained still applies on the finite carrier.
+Every legal edge on this finite $H$ orbit has duration $\log2$, so its address-erased joint endpoint/duration law also descends, with deterministic total $n\log2$ at $n$ steps. The [full rational clock obstruction](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening) needs $v$ from another orbit; the coarsest refinement with addresses retained still applies on the finite carrier.
 
 The real Haar boundary has a different exception. First pass to antipodal rays: the kernel descends because $g(-q)=-g(q)$ and the overlap weights agree. Now take
 

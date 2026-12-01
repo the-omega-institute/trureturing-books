@@ -204,9 +204,25 @@ $$
 
 对两指令模型，重构空间为加权直和中 $P$ 的像之闭包。在各有限轨道上对角化，保留 $P^2$ 中特征值 $\lambda>0$ 的特征向量。对指定分块时长 $a$，各模式能量定义为 $-a^{-1}\log\lambda$。其定义域由能量加权系数平方可和的向量组成。这个稠密定义的对角 Hamiltonian 自伴且非负，各分量乘单位相位 $e^{it\log\lambda/a}$ 给出实时酉群，即使非零特征值积聚于零。构造也可按同一高度处方归一化限制在任一非空完整原生轨道并集。若要将原定义 $\mathcal B_\Omega$ 选定的子午线认同为这些路径，还须给出保持定义域及联络的映射，并推导物理时长及权重。高度指数六是此存在性构造中指定的测度选择。
 
-**边界观测的商转移。** [注册纤维上的完整证明](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。
+**边界观测的商转移。** [注册纤维上的完整证明](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。保留地址与实际锐角原始钟时，最粗细化是射影相等，完整论证见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。
 
-`ARGUED` 保留地址、实际锐角守卫与正原始时长时，同处证明 $\ker\rho$ 的最粗逐点细化是反足等价，即射影相等；已有返回层析及十二参考可读取它。擦去地址后，对每个 $n\ge1$ 及每个 $\sigma=\phi\circ\rho$，联合下一端点／总原始时长律仍不能通过此粗状态：$x=i$ 的全部 $n$ 步时长为 $n\log2$，而 $v=(3i+4j)/5$ 有正概率为 $n\log(50/49)$。该处的条件方差恒等式还证明，在原平稳可逆准备下给定 $\sigma(X_0)$ 的过去、未来块钟相关。这是该全有理准备的结论；有限 Hurwitz 轨道的确定时长及不变 Haar 余零域的单射注册保留其联合因子例外。
+<a id="ou-raw-duration-coarsening"></a>
+
+**原始总时长阻止进一步粗化。** `ARGUED` 对任意 $n\ge1$ 及任意比 $\rho$ 更粗的状态观测 $\sigma=\phi\circ\rho$，原全有理单位载体都不存在与代表元无关的联合因子律 $(\sigma(X_n),S_n)$，其中 $S_n$ 是这 $n$ 条实际锐角指令的原始时长之和。即使 $\sigma$ 为常量，时长边缘律仍已给出障碍。
+
+沿用[注册纤维证明](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation)中的 $x=i,v=(3i+4j)/5$、Hurwitz 单位群 $H$ 和地址 $g(q)=Aq\bar B$，其中 $A=(1+i+j+k)/2,B=(1+i+j-k)/2$。$x$ 的整个轨道位于 $H$，其中不同单位的内积只可能为 $0,\pm1/2,\pm1$，所以每条合法边的内积均为 $1/2$，$S_n=n\log2$ 几乎必然。另一方面，直接乘法给出 $gv=(-1+7i+7j+k)/10$ 及 $v\cdot gv=49/50$。交替使用 $g,g^{-1}$ 的任意 $n$ 步都是合法路径，且各边内积均为 $49/50$。严格正权重使这条路径有正概率，故事件 $S_n=t_n:=n\log(50/49)$ 在 $v$ 处有正概率，在 $x$ 处为零。两点却有相同 $\sigma$，已否定每个这样的联合因子律。
+
+此差异也存在于指定的双向平稳可逆准备。令 $S_n^-,S_n^+$ 分别为紧邻时刻零之前、之后的 $n$ 条指令时长之和，$r_n(q)=\Pr(S_n^+=t_n\mid X_0=q)$，$C_\sigma=\sigma(x)=\sigma(v)$。给定 $X_0$ 后过去、未来独立；逐地址反向采用逆字母，内积与时长不变，可逆性使两侧条件概率均为 $r_n(X_0)$。因此
+
+$$
+\operatorname{Cov}\!\left(1_{\{S_n^-=t_n\}},1_{\{S_n^+=t_n\}}
+\mid\sigma(X_0)=C_\sigma\right)
+=\operatorname{Var}_\mu\!\left(r_n(X_0)\mid\sigma(X_0)=C_\sigma\right)>0.
+$$
+
+严格性来自同纤维的 $x,v$ 质量均正及 $r_n(x)=0<r_n(v)$。这排除给定当前粗状态后独立的过去／未来原始块钟，也排除仅以该状态为条件预测下一端点与块时长的转移描述；它不声称每个粗状态序列自身非 Markov，例如常量序列仍为 Markov。
+
+[有限 Hurwitz 与 Haar 例外](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation)保留其原始钟联合因子：前者的 $S_n$ 恒为 $n\log2$；后者在不变余零域 $\mathcal D$ 上由单射注册恢复状态及全部合法边时长。
 
 **零点谱钟与正 Euclidean 伴随读数。** 沿用完整含重数带符号 Poisson 零点律。由导入的 RH 定理 `D5.S3.Zeros.GRH.riemannHypothesis`，其支撑给出实际临界线上的非平凡零点。以 $p_\lambda$ 表示绝对虚部 $\lambda>0$ 的汇总概率，故 $\sum_\lambda p_\lambda=1$。其标定后的实时间余弦读数为 $C(t)=\sum_\lambda p_\lambda\cos(\lambda t)$。它不能直接作为正时间上的反射正 Euclidean Hankel 核 $C(s+t)$。事实上由绝对收敛与余弦的初等长区间积分，
 
