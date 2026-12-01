@@ -579,6 +579,20 @@ $$
 $$
 If $\rho$ is a nontrivial zero of $\zeta$, classical RH gives $u=0$. Perturbing $u$ at fixed height tests the error propagation of the chart. At a fixed nonzero height and $0\le\sigma\le1$, the derivative is $\pi(b-u^2)/(b+u^2)^2$. It ranges from $\pi\gamma^2/(\gamma^2+1/2)^2$ at the strip edges to $\pi/(\gamma^2+1/4)$ at the midpoint. Inverting near the midpoint therefore amplifies angular error by a first-order factor of $(\gamma^2+1/4)/\pi$.
 
+`MODEL` How much of this displacement survives in two endpoint frames of the outer semicircle? Write $c=(1-R^2)/(1+R^2)=u/(b+u^2)$. Along the upper outer semicircle $z(\phi)=-Re^{-i\phi}$, observe two ordered, directed orthogonal axes. Each recording uses a single fixed pair of unknown left and right frames. In terms of the fraction $\tau$ of arclength traversed, $\phi=\pi\tau$. At constant planar arclength speed, half the elapsed time is halfway along the arc.
+
+`ARGUED` Put $\lambda=R^2/(1+R^2)$. The horizontal spinor is $q_R(\phi)=(e^{i\lambda\phi}-jR e^{-i(1-\lambda)\phi})/\sqrt{1+R^2}$. For two spinors a planar angle $s$ apart, the real inner product is a weighted sum of two cosines $w_c(s)=(1-\lambda)\cos(\lambda s)+\lambda\cos((1-\lambda)s)$.
+
+The two axes determine the attitude $F$, so the principal angle between attitudes is $2\arccos|w_c(s)|$. The endpoint inner product $w_c(\pi)=c\sin(\pi c/2)$ is nonnegative. The endpoint angle therefore falls short of a half turn by $\Delta=2\arcsin[c\sin(\pi c/2)]$. By [@thm-ou-ch03-imported-rh], every actual nontrivial zero gives a half turn. At nearby calibration points, $\Delta=\pi c^2+O(c^4)$. The endpoint angle determines $|c|$ uniquely, giving two reciprocal radius candidates that coincide at $R=1$. The entire recording satisfies $q_{1/R}(\phi)=i q_R(\phi) k$. Those fixed half turns permute the projective labels of the native trigrams on each side, so an unknown native bilateral gate can absorb the reflection. [Horizontal lift, reciprocal-radius registration and endpoint error](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299048306)
+
+`ARGUED` Add a halfway frame at $\phi=\pi/2$ and compute the two successive attitude increments $U=F_0^{-1}F_m$ and $V=F_m^{-1}F_1$. Their half-arc spinors have equal real parts, and their product lifts $UV$ with real part $w_c(\pi)$. The principal angle of $U^{-1}V$ is therefore
+
+$$
+W=4\arcsin\left(\sqrt{(1-c^2)/2}\,|\sin(\pi c/4)|\right).
+$$
+
+Its leading term near the critical line is $\pi|c|/\sqrt2$. Compare $R=1$ with a test radius, allowing each explanation any fixed pair of left and right frames. Measure each frame's error by its principal attitude angle. The endpoint frames first admit a common report at per-frame error $\Delta/4$. With all three frames the sharp threshold near the line is $\pi|c|/[4(1+\sqrt2)]+o(|c|)$. `CERT` At the calibration point $u=1/4,\ \gamma=14$, the two-frame threshold is about $1.27372\times10^{-6}$ radians and the three-frame threshold about $4.14292\times10^{-4}$ radians. The halfway frame resolves a smaller displacement magnitude. Reciprocal radii still give the same recording, so this readout merges the two signs distinguished by the oriented phase. [Optimal three-frame registration and per-frame angular error](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299082748)
+
 An alternative calibration uses the known height before reading the arcs. Set $\widetilde R=R^b$. The center is still selected by $\widetilde R=1$, and the angular deviation is $\widetilde\delta+\pi=\pi\tanh h(u)$, where $h(u)=b\operatorname{artanh}(u/(b+u^2))$. When $|\gamma|\ge1$ and $|u|\le1/2$,
 $$
 h'(u)=\frac{b(b-u^2)}{(b+u^2)^2-u^2}\in[5/9,1].
