@@ -134,6 +134,28 @@ A farthest compatible pair starts at the equal split with total time $t_*$. The 
 
 At that split $x_1=\operatorname{sech}(t_1/2)$. On the range $t_2=t_1+2\eta$, the product $A_\epsilon(x_1)\cosh(t_2/2)$ is nondecreasing in $t_1$, since $x_1A_\epsilon'(x_1)/A_\epsilon(x_1)\le1$ and $\tanh(t_2/2)\ge\tanh(t_1/2)$. When $t_2=b$ it is nonincreasing in $t_1$, so the maximum occurs at $t_*=t_1$. The coordinatewise midpoint of the two reports gives the matching lower witness. For $a<b$ and errors tending to zero, the leading terms of the squared risk are $2\eta\tanh(b/2)+4\epsilon/[C_b R_Q'(C_b)]$, where $C_b=\operatorname{sech}(b/2)$. Total-clock error and score error both enter the square-root inverse. [Full derivation for the two errors](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298051663)
 
+<a id="ou-fold-phase-reference-margin"></a>
+
+**Distinguishing direct routes and folds with an uncertain phase reference (manual derivation).** In the same spherical model, take total clock time $t\in[a,b]$ and imbalance $0\le\delta\le\kappa t$, with $0<a\le b<\infty$ and $0\le\kappa<1$. The previous cosine contrast gives the full interval $[m,M]$ of positive fold angles, where
+$$
+m=\arccos\frac{\cosh(\kappa a/2)}{\cosh(a/2)},\qquad
+M=\arccos\operatorname{sech}(b/2)<\pi/2.
+$$
+The ratio $\cosh(\kappa t/2)/\cosh(t/2)$ decreases in $t$, and continuity on the parameter domain fills the angles between the two extrema. The direct angle is zero and the reflected fold reverses the angle. Allow a reference offset in $[-\eta,\eta]$ for each candidate, with $\eta\ge0$. For $\eta\ge m/2$, direct and folded routes can produce the same registered angle $m/2$ at the same total clock time $a$. For $\eta<m/2$, the sine separates all three labels. The magnitude of the direct sine is at most $\sin\eta$ and the positive fold sine is at least $\sin(m-\eta)$, with opposite signs for the negative fold. Comparing the endpoints gives the positive lower bound since $m+M<\pi$.
+
+Put $G=m-2\eta>0$ and $D=M+\eta$. A unit projection direction $\phi$ gives the prime-window score $F_{\phi,Q}(\psi)=R_Q(\cos(\psi-\phi))$ for registered angle $\psi$. Let $\Delta_Q$ be the largest minimum score gap between labels over all projection directions, and put
+$$
+K_Q=\max_{-1\le x\le1}\sqrt{1-x^2}\,R_Q'(x).
+$$
+The absolute angular derivative for any direction is at most $K_Q$. The admissible pair $\eta,m-\eta$ for the direct and positive folded routes therefore gives $\Delta_Q\le K_QG$. At an $x$ attaining the maximum, choose $\phi=\arccos x$. Then $F_{\phi,Q}'(0)=K_Q$ and $F_{\phi,Q}''(0)=0$. With sufficiently small $D$, this direction gives a strictly increasing score throughout the registered angle interval.
+
+The two squared sinc windows bound the difference of $R_Q''$ at inputs a distance $h$ apart by $O(h\log^2(e/h))$. For high ordinates with $|\gamma|\le1/h$, bound the cosine difference by $gh|\gamma-Y|$, where $g$ is the fixed lag gain of the prime window. The remaining sum decays as $|\gamma|^{-1}$ per term and costs two logarithms by zero counting. For $|\gamma|>1/h$, the cosine difference is at most $2$ and the $|\gamma|^{-2}$ tail is $O(h\log(e/h))$. By the chain rule and $F_{\phi,Q}''(0)=0$, integration shows that the angular derivative on $[-D,D]$ falls short of $K_Q$ by at most $O(D^2\log^2(e/D))$. Integrating again across a gap between labels gives
+$$
+0\le K_Q-\frac{\Delta_Q}{G}
+=O\bigl(D^2\log^2(e/D)\bigr)
+$$
+as $D\downarrow0$, uniformly for $Q\ge4096$. The smallest angular gap in this comparison is always $G$, so the normalized remainder applies even as the offset bound approaches $m/2$. The absolute reporting error must be less than $\Delta_Q/2$ to guarantee classification. At equality the midpoint score makes the closest labels ambiguous. The earlier derivative tail gives $|K_Q-K_\infty|=O(Q^{-2}\log Q)$. The prime window uses the frozen classical RH theorem. The spherical lift, oriented reference, and projection-to-lag conversion are model data. [Full derivation and cutoff estimate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298470481)
+
 **Box and tent weights on one height band (manual derivation).** In a fixed Hopf frame, compare the quarter great circle from the pole $e_3$ to the equatorial point $e_1$ with the path that continues through a perpendicular quarter turn to $e_2$. The projection weights onto the polar axis and its orthogonal complement are $(0,1)$ at both endpoints. If the instrument independently calibrates equatorial azimuth $\phi$ to nominal detuning $z_0=2\pi+4\phi$, the two routes correspond to $2\pi$ and $4\pi$, respectively. [Frozen declaration in Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 Take $H=2^{60}$ and $c=3H/2$. On $(H,2H]$ use the box weight $w_B(t)=1$ or the tent weight $w_T(t)=2-4|t-c|/H$, with zero weight outside the band. Both integrate to $H$ over height. For actual detuning $z$, set $x=\exp(\log 2+z/H)$. Coherently sum the weighted positive zeros with multiplicity and read $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$. The center phase reference for this signed reading tracks the actual detuning.
