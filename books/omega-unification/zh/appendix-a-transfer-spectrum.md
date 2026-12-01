@@ -460,6 +460,30 @@ $$
 
 取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
 
+### 四谱共同截止的两拍效率门槛 {#sec-ou-appa-gravity-clock-efficiency}
+
+**模型内手工推导与区间计算。** 固定第 11.2.2 节共享的十七个正截止 $X_i$ 及有符号权重 $w_i$。这组解的总变差为 $V=\sum_i|w_i|\approx2.93222\times10^{10}$。令 $a_i=|w_i|/V$。假设钟的制备经一个保端、非减且 Lipschitz 常数至多为 $L=10^4$ 的映射 $\phi:[0,1]\to[0,1]$。它在 $y_i=\phi(X_i)$ 上分配概率 $a_i\eta_i/\sum_j a_j\eta_j$，其中 $1\le\eta_i\le R$。引力标定仍用同一组 $w_i$。沿用第 12 章的全谱参考，令 $r_i=1-y_i$、$m=T_1$、$n=T_2$ 及 $f(r)=r/(4-3r)$。精确匹配要求 $r$ 和 $f(r)$ 在这组钟概率下的均值分别为 $m$ 和 $n$。 [十七点输入与引力矩](https://github.com/the-omega-institute/trureturing-books/issues/2819#issuecomment-7245709384) · [共同二次预解式钟](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
+加原点 $X_0=0$、$r_0=1$，并置 $X_{17}=1$、$r_{17}=0$。相邻差须满足 $0\le r_{i-1}-r_i\le L(X_i-X_{i-1})$。满足这些不等式就可用折线插值。记 $\ell_i=\max(0,1-LX_i)$。在这组节点上，前十六点的上包络 $\min(1,L(1-X_i))$ 均为 $1$。令
+
+$$
+\lambda=\frac{f(\ell_9)-n}{\ell_9-m},\qquad t=\frac{4-\sqrt{4/\lambda}}{3},\qquad H(r)=f(r)-n-\lambda(r-m).
+$$
+
+由 $f'(t)=\lambda$，直接通分得到 $H(r)-H(t)=12(r-t)^2/[(4-3t)^2(4-3r)]$。这给有理求逆的一阶截断补上了精确平方余项，分母在整个实区间 $0\le r,t\le1$ 上为正。$H$ 在 $t$ 两侧分别严格下降和上升。故逐点最小值在 $s_i=\max(t,\ell_i)$（$i<17$）与 $s_{17}=0$ 取得。整条轮廓可把常值 $t$ 夹在两条端点包络之间来实现。两条包络均非增且为 $L$-Lipschitz，取最小值或最大值都保留这两个性质。 [《OMEGA 数学》§7.1.1 的有理求逆](https://github.com/the-omega-institute/trureturing-books/blob/fdfad91c1ca5eee17c1da7dac59b67e3db14b1bc/books/omega-math/zh/ch07-second-order-jet-calculus.md#sec-ch07-jet2-inverse-chain)
+
+令 $c_i=H(s_i)$。区间计算给出第 $1$ 至 $8$ 点及末点的 $c_i>0$，第 $10$ 至 $16$ 点的 $c_i<0$。第九点的 $c_9=0$ 由 $\lambda$ 的定义给出。令 $P=\sum_{c_i>0}a_i c_i$、$B=-\sum_{c_i<0}a_i c_i$。两拍精确匹配时，消去 $\lambda$ 倍的第一拍差便有
+
+$$
+0=\sum_i a_i\eta_i H(r_i)\ \ge\ \sum_i a_i\eta_i c_i\ \ge\ P-RB.
+$$
+
+因此 $R\ge R_*=P/B$。区间计算给出 $109.4522<R_*<109.4523$。取 $r=s$，正残差点取效率 $1$，负残差点取效率 $R_*$。第一拍令第九点的效率取 $32.845888\ldots$，严格介于 $1$ 与 $R_*$ 之间。此时上式取等，第二拍也精确匹配。每个更大的上限都允许这组制备，所以非减桥的可行上限恰为 $[R_*,\infty)$。
+
+两次取等固定了各节点的钟坐标及归一后的效率。$\ell_{11}>t>\ell_{12}$ 使临界轮廓的第 $12$ 至 $16$ 点全取 $t$，因而严格递增的 $\phi$ 无法达到临界值。给轮廓 $s$ 混入充分小的正比例的 $1-X$，节点便严格下降。保持正残差组的效率为 $1$，重解第九点与负残差组的两个效率。用第一拍和消去第一拍后的残差作两行，临界行列式为 $-a_9(\ell_9-m)B\ne0$。两个效率因而连续地留在任给的 $R>R_*$ 之内，严格类的可行上限恰为 $(R_*,\infty)$。唯一性限于带标记节点上的读数与效率，节点之间可以有不同插值。这个端点判据使用闭径向坐标，末点 $y=1$ 对应零纵标。若钟只允许实际正零点，固定保端布局的末点已经违反支撑条件。重新选择引力布局时，总变差与效率的联合边界需要另求。
+
+若两拍容许各有绝对误差 $\varepsilon$，则一阶差的消去给出 $P-RB\le R(1+\lambda)\varepsilon$，因为钟的归一化因子 $\sum_i a_i\eta_i$ 至多为 $R$。例如限制倍率为 $19$ 时，两拍中至少一拍偏离参考值超过 $9.37\times10^{-7}$。这个界只作用于此处从引力配权出发的钟制备。
+
 ### 四谱共同截止的斜率上限与两拍区间 {#sec-ou-appa-gravity-clock-slope}
 
 **固定布局的手工推导。** 取[第 11.2.2 节](ch11-induced-gravity-and-dark-energy.md#sec-ch11-uv-cliff-gram)满足四谱共同约束的公开十七点布局 $0<X_1<\cdots<X_{17}=1$，保持截止和有符号权重 $w_i$ 固定。用 $a_i=|w_i|/\sum_k|w_k|$ 作钟权。取保端、非减、斜率上限为 $L$ 的确定性函数 $y=\phi(X)$，以 $r_i=1-\phi(X_i)$ 观察同一份制备。按[第 12.1 节](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)，两拍分别是 $m=\sum_i a_i r_i$ 与 $n=\sum_i a_i f(r_i)$，其中 $f(r)=r/(4-3r)$。这个桥使用单位效率和连续径向坐标。若限于有限正零点高度，末点 $\phi(1)=1$ 已超出允许的坐标。
