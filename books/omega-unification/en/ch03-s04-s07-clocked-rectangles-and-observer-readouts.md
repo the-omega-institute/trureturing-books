@@ -672,6 +672,27 @@ In particular the least clock cost for a prescribed principal angle $0<A\le\pi$ 
 
 The earlier single-triangle bound uses the direct-arc cost $U=L/2$ and gives $\arccos(1/\cosh(U/(2K)))=f(L)$. Here it supplies the one-loop input to the optimization over $N$ loops. With rational half-angle controls, exact clock budgets form a countable set, since $e^{-T/(2K)}$ is a product of rational leg cosines. The rational choice $t=1/2$ attains the one-loop maximum at $L=4K\log(5/3)$. [Single-triangle frame angle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
 
+### How closely does a large measured angle constrain each loop clock? {#clock-ou-finite-clock-near-equality}
+
+`MODEL` In the [finite triangle scan](#clock-ou-native-right-loop-frame-budget), write $r_i=-\log\cos a_i$, $s_i=-\log\cos b_i$ for the two legs. The loop costs $L_i=2K(r_i+s_i)$. Put $X=T/(4K)$, $x_i=L_i/(4K)$, $v_i=(r_i-s_i)/2$, and $\mu=X/N$ for $N\ge2$. Thus $\sum_i x_i=X$ and $|v_i|\le x_i$. With $f(x)=\arctan(\sinh x)$, suppose $S=Nf(\mu)\le\pi$. If the measured principal angle guarantees $A\ge S-\epsilon$, then the cost and imbalance $(x,v)$ of any one loop obey
+$$
+ \arccos\frac{\cosh v}{\cosh x}+(N-1)f\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon.
+$$
+The first term is that loop's spherical excess. The second is the largest angle sum allowed for the other loops by concavity. Both terms are attained together when we keep the prescribed legs, give the other loops equal costs and equal legs, and align the normals. The sum is at most $S\le\pi$. The displayed region is therefore sharp for a measured lower bound, with zero-length legs understood by closure. [Leg clocks and spherical excess](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-rational-lag-rank)
+
+`ARGUED` The same measurement bounds all the deviations by
+$$
+ \sum_i\left[\frac{(x_i-\mu)^2(x_i+2\mu)}{6\cosh^2 X}
+      +\frac{v_i^2}{2\sinh x_i}\right]\le\epsilon ,
+$$
+where the second summand is zero when $x_i=0$. Since $-f''(x)=\sinh(x)/\cosh^2(x)\ge x/\cosh^2 X$ on $[0,X]$, the function $f(x)+x^3/(6\cosh^2 X)$ is concave. Its tangent at $\mu$ gives the first term after summation. For the leg term, write $\Phi_i$ for the loop angle. Then $(\cosh v_i-1)/\cosh x_i=\cos\Phi_i-\cos f(x_i)\le(f(x_i)-\Phi_i)\tanh x_i$. Use $\cosh v_i-1\ge v_i^2/2$ and add both losses, using $A\le\sum_i\Phi_i$.
+
+At small total time with fixed even $N$, choose balanced, aligned loops of alternating cost $x_i=(1\pm c)\mu$ for fixed $0<c<1$. The expansion $f(x)=x-x^3/6+O(x^5)$ gives $S-A=Nc^2\mu^3/2+O(N\mu^5)$. Thus $A/S\to1$ can coexist with a fixed fractional error in every loop's time. In fact $N^{-1}\sum_i[(x_i-\mu)/\mu]^2\le 3\cosh^2(X)\epsilon/(N\mu^3)$. The mean squared relative cost error tends to zero if $\epsilon=o(N\mu^3)$ and $X$ stays bounded. Above the principal-angle cap, $S>\pi$, even exact $A=\pi$ allows unequal loop costs. A small unequal perturbation of equal costs keeps $\sum_i f(x_i)>\pi$, and varying the leg ratios with aligned normals brings the sum continuously down to $\pi$.
+
+`CERT` For $K=1$, $N=3$, $T=12$ and $\epsilon=0.001$ radian, the sharp endpoints for each loop cost are approximately $3.79225810$ and $4.20811941$. They are obtained by setting $v=0$ in the first inequality and bisecting on each side of $x=1$. If the chosen loop costs exactly $4$, its two leg durations differ by at most $2\operatorname{arcosh}[\cosh(1)\cos(f(1)-0.001)]$, approximately $0.09693177$.
+
+The [orientation-loss bound](#clock-ou-finite-loop-orientation-loss) controls the remaining loss from unequal loop normals.
+
 `MODEL / ARGUED` Suppose the instrument sets the delay of the [explicit-formula readout](#clock-ou-native-rectangle-prime-slopes) to $s=gA$, where $g>0$ is calibrated and $A\in[0,\pi]$ is the principal frame angle after $N$ triangular returns. By the frozen classical Riemann hypothesis theorem, the nontrivial zeros used in this readout lie on the critical line. The formula gives a derivative jump at $s=\log m$ of size $\eta\Lambda(m)/(Z\sqrt m)$ for each prime power $m$. Varying the leg ratio at fixed cost reaches every positive angle up to the maximum just computed. Hence the least clock budget per setting for reaching the jump is
 $$
  T_m=4KN\operatorname{arsinh}\!\left(\tan\frac{\log m}{gN}\right),
@@ -680,6 +701,8 @@ $$
 To bracket the jump on both sides one needs $\log m<g\pi$ and a budget strictly greater than $T_m$. If $\log m=g\pi$ and $N>2$, the central value can be reached but the upper side is outside the principal-angle range. For a specified half-width $0<d<\log m$, the three settings $\log m-d,\log m,\log m+d$ all fit once the single-setting budget reaches the same expression with $\log m+d$ in place of $\log m$, provided $\log m+d\le g\pi$ and $\log m+d<gN\pi/2$. A measurement of one isolated jump also chooses $d$ small enough to exclude other prime powers. With $s,\eta,Z$ and the smooth background calibrated, the background-corrected three-point statistic separates an isolated atom from an empty window when each measured mean has absolute error strictly below $\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. Each of the three settings has its own clock budget.
 
 For fixed $g,m$ in the interior, put $x=\log m/g$. Expanding the inverse clock gives $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$. At unit gain, three suitably timed returns can bracket the jump at $\log 23$, while $\log29>\pi$ exceeds the delay range for any number of returns. This last boundary comes from the instrument's principal-angle setting. [Frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
+
+<a id="clock-ou-finite-loop-orientation-loss"></a>
 
 `MODEL / ARGUED` The net rotation can also reveal an error in the orientation of the loops. Work below the principal-angle cap, so $U=Nf(T/N)\le\pi$. In a common frame let $\beta_j$ be the measured angle of loop $j$, and let $\alpha_j$ be the net angle after the first $j$ loops, with $\alpha_0=0$. Set $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$. Each $\delta_j$ is nonnegative by the triangle inequality. Their sum is $\sum_j\beta_j-\alpha_N\le U-\alpha_N$. The individual clock and shape losses can therefore use part of the same deficit budget.
 
