@@ -672,6 +672,20 @@ $$
 
 只有可公度的反射距离时会漏掉非零剪切。例如设各轴的 $2r_j$ 均为 $P>0$ 的整数倍，令 $T_x(t)=t+\epsilon\sin(2\pi t/P)$、$0<|\epsilon|<P/(2\pi)$，并取 $a_x=1/T_x'$、$a_y=a_z=1$。三根轴上的所有实测回波映射均为 $t\mapsto t+2r_j$，频率比都为一。然而 $a_x'/a_x$ 在一般时刻非零，与其余两轴不同。这个反例固定了镜面的共动坐标标定和源钟单位。
 
+<a id="ou-native-prime-clock-scan-inverse"></a>
+
+**只看总能量，怎样知道素数幂修正来自哪条光路？** 在[失谐读数](#ou-native-echo-prime-detuning)中，固定中心标度 $u$ 并用等权高度截断。令 $P(v)$ 为取高度极限后的首项系数，写 $b_c=2\Lambda(e^{cu})e^{-cu/2}$。于是 $P(v)=\sum_{c\in\{2,3,\sqrt2\}} b_c\operatorname{sinc}(cv)$。
+
+`ARGUED` 只需三个标定设置即可逐项恢复系数。在 $v=\pi$ 处，前两路的核同时为零；在 $v=\pi/2$ 处，两条整数倍光路中仅 $c=3$ 的核非零。扣除无理倍光路后，计算
+$$
+b_{\sqrt2}=\frac{P(\pi)}{\operatorname{sinc}(\sqrt2\pi)},\qquad
+b_3=-\frac{3\pi}{2}\left[P(\pi/2)-b_{\sqrt2}\operatorname{sinc}(\pi/\sqrt2)\right],
+\qquad b_2=P(0)-b_3-b_{\sqrt2}.
+$$
+分母非零，因为 $\sqrt2$ 是无理数。每个 $P$ 的绝对误差若至多为 $\epsilon$，记 $e=\epsilon/|\operatorname{sinc}(\sqrt2\pi)|$，则 $b_{\sqrt2}$ 的误差至多为 $e$，$b_3$ 的误差至多为 $f=(3\pi/2)(\epsilon+|\operatorname{sinc}(\pi/\sqrt2)|e)$，$b_2$ 的误差至多为 $\epsilon+e+f$。应用于有限高度读数时，高度截断产生的系统误差也计入 $\epsilon$。
+
+非零系数的组合也有限制。若 $X^2=p^a$，则 $X^3=p^{3a/2}$ 是素数幂当且仅当 $a$ 为偶数；若 $X^3=p^a$，类似地要求 $3\mid a$ 才能使 $X^2$ 为素数幂，其中 $X=e^u>1$。只要这两路中有一路共振，$X$ 为代数数，格尔丰德–施奈德定理使 $X^{\sqrt2}$ 为超越数。因此光路的共振集合恰有五种可能。取 $u=1,(\log2)/2,(\log2)/3,\log2,(\log2)/\sqrt2$，依次得到空集、仅 $2$、仅 $3$、$2$ 与 $3$、仅 $\sqrt2$。
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **各地钟速和钟面零点都不同时，一次对钟与两次对钟能否始终一致？** `MODEL` 在十二条射线的每条边上，用保向仿射函数 $f_{pq}(t)=a_{pq}t+b_{pq}$ 换算两个静止钟的时间戳，$a_{pq}>0$，逆向用逆函数。假定读数指向同一个授时事件，或信号传播延迟已经校正。在[十二射线图的每个真正三角面](#ou-native-face-phase-torsion)上，用两个相异的起点时间戳检验直达换算 $f_{pr}$ 和经 $q$ 的换算 $f_{qr}\circ f_{pq}$。两者都是仿射函数，两个样本相等就处处相等。若只在起点的零时刻测试，即使每条边都有错误的倍率，所有零截距换算仍可通过。
