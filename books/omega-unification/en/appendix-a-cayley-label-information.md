@@ -171,6 +171,22 @@ $$
 $$
 Indeed each marginal mean is $O(1/\log H)$, and $X_2^2=[1+\cos(2\Gamma m_2\kappa_1)]/2$. The repeated and mixed records both add the same kind of geometric angle. Their distinct first corrections measure the prime-power support of the spectral readout.
 
+### Can a third native triangle reveal the order from one scalar frame reading? {#ou-native-equilateral-third-trace}
+
+`MODEL` Fix a family of readouts and allowable paths. Call two histories with the same initial and final spinors operationally equivalent if every common admissible prefix and suffix gives the same readouts. For an apparatus reporting the endpoints and total additive clock, equality of these data is sufficient because the common pieces add the same times. The empty prefix and suffix give necessity. For the two loops $AB,BA$ above even the traces of the two frame rotations agree, since the rotations are conjugate. Enlarge the experiment by first running one fixed loop $C$ and retaining one scalar, the trace of the total frame rotation. The frame is carried through all three blocks. Each history still has the same signed endpoints and nine identical edge times. [Continuous path replacement rules and their clock](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-continuous-right-retracing)
+
+`ARGUED` Let $A,B$ repeat addresses $30030,462$ respectively three times. For $C$ repeat address $33$ three times, traversing the triangle of address $910$ in reverse. In the oriented tangent basis $(-\rho+w i,j,k)$ the rotation axes are $(1,w,w),(1,w,-w),-(1,-w,w)$ divided by $\sqrt{1+2c}$, where $c=w^2=\cos h$. Put $x=\cos(\theta/2)$, $y=\sin(\theta/2)$ for the common excess $\theta$ above. The sum of pairwise axial dot products is $\Sigma=(2c-1)/(1+2c)$ and the absolute scalar triple product is $D=4c/(1+2c)^{3/2}$. For an axis $n$ use the quaternion lift $(x,yn)$. Multiplying three lifts gives the same even part in the two orders and opposite scalar triple products, so their scalar parts are
+$$
+X\pm Y,\qquad X=x^3-xy^2\Sigma,\qquad Y=y^3D .
+$$
+Throughout $0<h<\pi/2$, $x>y>0$, $\Sigma<1$ and $D>0$, hence $X,Y>0$. A frame rotation with lift scalar $z$ has trace $4z^2-1$. In chronological order $CAB$ has lift scalar $X+Y$ and $CBA$ has $X-Y$. Thus the trace of $CAB$ exceeds that of $CBA$ by $16XY$ at every such scale. For known $h$, an absolute trace error strictly below $8XY$ permits identification by a midpoint threshold.
+
+For small $h$, $\theta=\sqrt3\,h^2/4+O(h^4)$ and $D\to4/(3\sqrt3)$. The trace difference is $h^6/8+O(h^8)$. The two principal angles $\phi_1,\phi_2$ themselves are each $\theta\,|n_A+n_B+n_C|+O(\theta^2)$, where $|n_A+n_B+n_C|\to\sqrt{11/3}$. Using $\operatorname{tr}R=1+2\cos\phi$ gives
+$$
+|\phi_1-\phi_2|=\frac{h^4}{4\sqrt{11}}+O(h^6).
+$$
+For this pair of histories, one fixed probe loop followed by a total frame trace reading suffices. The unprobed trace cannot distinguish the pair. An instrument reading only endpoints and scalar time continues to agree even after the probe.
+
 ### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
 
 For the [two right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order), the common arc parameter is $0<t<1$. Each loop rotates the transported frame by an angle of magnitude $\alpha=2\arctan(t^2)$. The two oriented axes have inner product $-a^2$ with $a=(1-t^2)/(1+t^2)$. As a `MODEL`, let the apparatus multiply each single-loop rotation angle $\alpha$ by one common signed zero ordinate $\Gamma$. Use the full centered Poisson preparation based on the book's frozen classical RH input. The clock still records the same elapsed times in the two orders. The new assumption concerns how the instrument acts on the tangent frame. Put $u=1-a^4$ and denote the scalar part of the relative unit-quaternion lift by $W$. The vertices come from the [rational half-turn construction](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner). Applying the [common-ordinate commutator formula](ch03-s04-s04-prime-frequency-clock-filters.md) to these moving axes gives
