@@ -559,6 +559,18 @@ The irrational ratio of $2$ to $\sqrt2$ makes $d_j$ positive at every positive f
 
 For the 10142 tabulated ordinates with $0<\gamma_j<10000$, enclose each height within $3\cdot10^{-9}$ and add the interval values of $4\sin^2(\gamma_jD/2)$. With only durations $2,3$, the minimum of $d_j^2$ occurs at ordinate number 9808 and lies between $0.0000043029$ and $0.0000043031$. Adding $\sqrt2$ moves the minimum to ordinate number 5128, between $0.00211017$ and $0.00211018$. At the same norm of extracted coefficient errors, the worst amplification on this finite catalogue drops from about $482$ to below $22$. The bound depends on the chosen catalogue. [Zero data and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+<a id="ou-native-echo-proper-label"></a>
+
+**What do repeated echoes reveal when the source timestamps them with its own clock?** In the [direct and relayed echo experiment](#ou-native-redshift-return-periods), let the continuous rate $L(t)>0$ generate the source proper time $T(t)=\int_0^t L(r)\,dr$. Assume the clock runs indefinitely in both directions so $T$ maps the real line onto itself. For a known optical round-trip duration $D$ in coordinate time, recording both departure and arrival on the source clock gives the map
+$$
+E_D(s)=T(T^{-1}(s)+D),\qquad E_D'(s)=\frac{L(t+D)}{L(t)},\quad t=T^{-1}(s).
+$$
+With phase-preserving instantaneous relays of unit net turnaround factor, the received-to-emitted frequency ratio is the reciprocal of this derivative. Recording both events in source proper time supplies a different calibration from recording frequencies at given coordinate labels.
+
+`ARGUED` Suppose two candidate clocks $T,\widetilde T$ give identical full return maps in the same proper-time units. Then $h=\widetilde T^{-1}\circ T$ satisfies $h(t+D)=h(t)+D$. If two known durations have irrational ratio, the period group of $h(t)-t$ is dense and the function is constant. Fixing one origin $T(0)=\widetilde T(0)=0$ identifies the clocks uniquely. If all durations are integer multiples of $D_0$, then $T(t)=t$ and $\widetilde T(t)=t+\epsilon D_0\sin(2\pi t/D_0)/(2\pi)$ with $0<|\epsilon|<1$ give the same maps $E_D(s)=s+D$. Complete pairs of timestamps can therefore miss a varying local clock rate.
+
+When the two optical durations have yet to be calibrated, arrival order alone can estimate their ratio. At the same source label $s$ compare the iterated maps and find the integer $n$ for which $E_{D_1}^{\,n}(s)\le E_{D_2}^{\,m}(s)<E_{D_1}^{\,n+1}(s)$. Strict monotonicity gives $n=\lfloor mD_2/D_1\rfloor$. Thus $n/m$ estimates the ratio from below with error less than $1/m$. This comparison assumes immediate reemission on each return and repeatable starting conditions.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
