@@ -335,7 +335,7 @@ $$
 
 ### 由趋零的 Cayley 角测定全局报告增益 {#ou-ternary-report-gain}
 
-设 $\ell$ 是 $\mathrm{SO}(3)$ 上任意报告伪距离，$\theta$ 是主转角距离，记 $c(t)=\sup_{\theta(p,q)=t}\ell(p,q)$。上一节的最短因子分解把相对角为 $\beta$ 的两点用 $N_t(\beta)$ 次角长为 $t$ 的跳跃连接起来。三角不等式给出 $c(\beta)\le N_t(\beta)c(t)$，即使同一角长的报告随种子的位置和朝向改变也成立。固定任意 $\beta>0$，当 $t\downarrow0$ 时 $tN_t(\beta)\to\beta$，因此
+`ARGUED` 设 $\ell$ 是 $\mathrm{SO}(3)$ 上任意报告伪距离，$\theta$ 是主转角距离，记 $c(t)=\sup_{\theta(p,q)=t}\ell(p,q)$。上一节的最短因子分解把相对角为 $\beta$ 的两点用 $N_t(\beta)$ 次角长为 $t$ 的跳跃连接起来。三角不等式给出 $c(\beta)\le N_t(\beta)c(t)$，即使同一角长的报告随种子的位置和朝向改变也成立。固定任意 $\beta>0$，当 $t\downarrow0$ 时 $tN_t(\beta)\to\beta$，因此
 
 $$
 \operatorname{Lip}_{\theta}(\ell)
@@ -343,9 +343,9 @@ $$
 =\lim_{t\downarrow0}\frac{c(t)}{t}.
 $$
 
-下界可逐个 $\beta$ 应用，所以无穷增益也满足末项等式。把经典 RH [@thm-ou-ch03-imported-rh] 作为输入。以正零点高度 $\gamma$ 的 Cayley 相位给出主转角 $t_\gamma=2\arctan(1/(2\gamma))$，单位四元数提升取其半角。由 $\gamma t_\gamma\to1$，全局增益等于 $\lim_{\gamma\to\infty}\gamma c(t_\gamma)$。若固定报告满足 $c(t_\gamma)=o(t_\gamma)$，则它在任意两点间的报告距离都为零。若报告可随标定而变，全搬运种子满足 $c(t_\gamma)=O(t_\gamma^2)$ 时，因子数上界给出 $O(1/\gamma)$ 的报告直径。
+下界可逐个 $\beta$ 应用，所以无穷增益也满足末项等式。冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出非平凡零点的临界线位置 $\rho=1/2+i\gamma$。以正零点高度 $\gamma$ 的 Cayley 相位给出主转角 $t_\gamma=2\arctan(1/(2\gamma))$，单位四元数提升取其半角。由 $\gamma t_\gamma\to1$，全局增益等于 $\lim_{\gamma\to\infty}\gamma c(t_\gamma)$。若固定报告满足 $c(t_\gamma)=o(t_\gamma)$，则它在任意两点间的报告距离都为零。若报告可随标定而变，全搬运种子满足 $c(t_\gamma)=O(t_\gamma^2)$ 时，因子数上界给出 $O(1/\gamma)$ 的报告直径。
 
-单个位置的报告差为零时，全局增益仍可为正。在单位元处，绕 $e_3$ 轴的旋转保持霍普夫型报告 $p\mapsto pe_3$ 不变。右移使输入 $e_3$ 离开该轴后，同一相对旋转便可读出。要从某个正交时钟比较中的二次信号损失推出全载体上的结论，需要控制搬运后的种子。
+单个位置的报告差为零时，全局增益仍可为正。取 $p=I$、$q=Q$ 为绕 $e_3$ 的正四分之一转，使用霍普夫型报告 $p\mapsto pe_3$，两者起初均报告 $e_3$。同时右乘绕 $e_2$ 的正四分之一转 $B$ 后，报告分别为 $e_1$ 与 $e_2$。随体标架的相对元 $p^{-1}q$ 变成 $B^{-1}QB$，共轭类与主角均保持。空间标架的相对元 $qp^{-1}$ 仍为 $Q$。要从某个正交时钟比较中的二次信号损失推出全载体上的结论，需要控制搬运后的种子。
 
 若已知全局界 $\ell\le L\theta$ 及 $c(\alpha)\le\delta$，点态锐上包络为
 

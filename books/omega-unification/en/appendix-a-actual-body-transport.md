@@ -344,7 +344,7 @@ Before boundary registration, the twelve native projected attitudes carry the le
 
 ### Global report gain from small Cayley angles {#ou-ternary-report-gain}
 
-For any report pseudodistance $\ell$ on $\mathrm{SO}(3)$, put $c(t)=\sup_{\theta(p,q)=t}\ell(p,q)$, where $\theta$ denotes the principal-angle distance. The preceding least-factor expression joins any two rotations at angle $\beta$ by $N_t(\beta)$ jumps of angular length $t$. The triangle inequality gives $c(\beta)\le N_t(\beta)c(t)$ even for a report that varies with the placement and orientation of the seed. At each fixed $\beta>0$, for $0<t<\beta$ we have $tN_t(\beta)\to\beta$ as $t\downarrow0$. It follows that
+`ARGUED` For any report pseudodistance $\ell$ on $\mathrm{SO}(3)$, put $c(t)=\sup_{\theta(p,q)=t}\ell(p,q)$, where $\theta$ denotes the principal-angle distance. The preceding least-factor expression joins any two rotations at angle $\beta$ by $N_t(\beta)$ jumps of angular length $t$. The triangle inequality gives $c(\beta)\le N_t(\beta)c(t)$ even for a report that varies with the placement and orientation of the seed. At each fixed $\beta>0$, for $0<t<\beta$ we have $tN_t(\beta)\to\beta$ as $t\downarrow0$. It follows that
 
 $$
 \operatorname{Lip}_{\theta}(\ell)
@@ -352,9 +352,9 @@ $$
 =\lim_{t\downarrow0}\frac{c(t)}{t}.
 $$
 
-The last equality also holds for infinite gain because the lower bound applies separately to every $\beta$. Use classical RH [@thm-ou-ch03-imported-rh] as input. At positive zero height $\gamma$, take the principal angle $t_\gamma=2\arctan(1/(2\gamma))$ from the Cayley phase and use half of that angle in its unit-quaternion lift. Since $\gamma t_\gamma\to1$, the global gain is $\lim_{\gamma\to\infty}\gamma c(t_\gamma)$. A fixed report with $c(t_\gamma)=o(t_\gamma)$ therefore has zero report distance everywhere. For reports that vary with the calibration, the factor count gives diameter $O(1/\gamma)$ when the whole transported seed family has $c(t_\gamma)=O(t_\gamma^2)$.
+The last equality also holds for infinite gain because the lower bound applies separately to every $\beta$. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] supplies the critical-line position $\rho=1/2+i\gamma$ of each nontrivial zero. At positive zero height $\gamma$, take the principal angle $t_\gamma=2\arctan(1/(2\gamma))$ from the Cayley phase and use half of that angle in its unit-quaternion lift. Since $\gamma t_\gamma\to1$, the global gain is $\lim_{\gamma\to\infty}\gamma c(t_\gamma)$. A fixed report with $c(t_\gamma)=o(t_\gamma)$ therefore has zero report distance everywhere. For reports that vary with the calibration, the factor count gives diameter $O(1/\gamma)$ when the whole transported seed family has $c(t_\gamma)=O(t_\gamma^2)$.
 
-A zero report gap at one placement can coexist with positive global gain. The Hopf-type report $p\mapsto pe_3$ is unchanged by a rotation about $e_3$ at the identity, and a right translation that moves $e_3$ off that axis makes the same relative rotation visible. This is why a quadratic loss in one orthogonal clock comparison must be accompanied by a bound on transported seeds to constrain the full carrier.
+A zero report gap at one placement can coexist with positive global gain. Take $p=I$, let $q=Q$ be a positive quarter-turn about $e_3$, and use the Hopf-type report $p\mapsto pe_3$. Both initial reports are $e_3$. Right multiplication by the positive quarter-turn $B$ about $e_2$ gives reports $e_1$ and $e_2$. The body-frame relative element $p^{-1}q$ becomes $B^{-1}QB$, preserving its conjugacy class and principal angle. The spatial relative element $qp^{-1}$ remains $Q$. A quadratic loss in one orthogonal clock comparison therefore constrains the full carrier only with a bound on the transported seeds.
 
 With a global bound $\ell\le L\theta$ and $c(\alpha)\le\delta$, the exact upper envelope is
 
