@@ -174,6 +174,44 @@ Outward interval differentiation on a $24\times24$ subdivision bounds the negati
 
 At the cap, $M,U>0$ and $\sqrt{M^2+U^2}<M+U$. With all other parameters held fixed, a sufficiently small reduction of $b_*$ gives $\sqrt{M^2+U^2}<T<M+U$. The resulting strict designs lift to intrinsic equal-time geodesic comparisons and their coefficients approach the boundary value. Thus the stationary point gives the supremum for the intrinsic families as well as the unique maximizing shape of the closed limiting problem.
 
+### The finite-scale length cap for the optimal tilt {#ou-body-intrinsic-waist-finite-cap}
+
+`ARGUED` Fix the normalized tilt $c_*,s_*$ and use the exact tilted three-leg vertices above with normal angles $\epsilon,b\epsilon,c_*\epsilon$. For sufficiently small positive $\epsilon$, the local equal-length threshold is
+$$
+b_\epsilon=b_*-\nu\epsilon^2+O(\epsilon^4),\qquad
+0.65338161<\nu<0.65338162 .
+$$
+Here $b_*$ is the tangent length cap from the unique maximizing shape. At $b=b_\epsilon$ a one-join route matches the three-leg length. Nearby lower values admit strict brackets, and nearby upper values give no matching intrinsic one-join route.
+
+Write $c=c_*$, $s=s_*$, $x=\sqrt{1-s^2}$, $a=x$, $d=cs$, $A=s$, $D=cx$, and $k=\sqrt{b^2+(D-A)^2}$. The endpoint latitudes are $a\epsilon+O(\epsilon^3)$ and $-d\epsilon+O(\epsilon^3)$. Their imaginary unit directions subtend $k\epsilon+\ell_3\epsilon^3+O(\epsilon^5)$, where
+$$
+\ell_3=\frac{(D-A)(c^3xs^2-sx^2)/3-b^2(A^2+AD+D^2)/6}{k}.
+$$
+Indeed the two outer azimuths along their angular sections are $\arctan(s\tan\epsilon)$ and $\arctan(x\tan(c\epsilon))$. The cosine of their resulting angular displacement equals the cosine of the difference of these azimuths plus their cosine product times $\cos(b\epsilon)-1$. Expanding the endpoint latitudes $\arcsin(x\sin\epsilon)$ and $-\arcsin(s\sin(c\epsilon))$ gives the meridional length coefficient $m_3=-h(xs^2+s x^2c^3)/6$.
+
+Since $M>U$, the two tangent maximizers have a whole angular leg and a meridian leg, in either order. The scaled corner of any candidate of comparable length stays bounded. Any sequence of corners approaching the tangent maximum must therefore approach one of these two maximizers. Near each maximizer, the implicit function theorem for the two right-join equations leaves a smooth curve of scaled corners. The free coordinate is the component perpendicular to the angular great circle of the endpoints. The derivative of the angular-law equation in the in-plane angular corner coordinate is nonzero because $k>0$. The meridional equation is independent because the two metrics have distinct meridional-to-angular ratios and $a+d>0$. Reflection across the section makes the length even in the free coordinate. At zero scale its length has a strictly negative second derivative there, since the length is increasing as the angular leg approaches $U$ and the angular leg has a strict quadratic maximum at $U$. Thus each local maximum stays in the section for small positive scale.
+
+Consider the branch with final angular leg in the tangent limit. Use longitude zero for the left endpoint. Write the latitude of the corner as the final latitude plus $v\epsilon^3$ and its longitude as $w\epsilon^3$, to cubic order. The actual and normal latitude Christoffel symbols in the angular direction are $R\lambda/h+O(\lambda^3)$ and $\lambda+O(\lambda^3)$, respectively. The cubic corner corrections satisfy
+$$
+h^2(a+d)\left(-v-\frac{R}{h}\frac{dk^2}{2}\right)-R^2kw=0,
+\qquad
+(a+d)\left(-v-\frac{dk^2}{2}\right)-kw=0 .
+$$
+These follow by taking the two inner products of geodesic logarithms at the corner to order $\epsilon^4$. In particular $v=-Rdk^2/[2(h+R)]$ and $w=-h(a+d)dk/[2(h+R)]$. The first leg's cubic contribution is $m_3-hv$. The second contributes $R(\ell_3-w)-hd^2k/2$, using the expansion of the angular radius $h\cos\lambda-1/2$. Reversing the route exchanges the endpoint magnitudes $a$ and $d$. The cubic coefficient on branch $t\in\{a,d\}$ is therefore
+$$
+J_3(t)=m_3+R\ell_3-\frac{ht^2k}{2}
+       +\frac{hRt k(k+a+d)}{2(h+R)}.
+$$
+
+For the three-leg route the middle leg is an exact waist geodesic, with zero cubic term. For an outer normal angular parameter $z$, the latitude and azimuth are $\arcsin(p\sin z)$ and $\arctan(q\tan z)$ with $p^2+q^2=1$. Expanding the speed in the actual metric gives the cubic length coefficient $p^2q^2(2R^2-Rh-h^2)/(6\sqrt{h^2p^2+R^2q^2})$. It is also the cubic coefficient of the intrinsic distance. In local latitude and longitude coordinates the metric has no linear term at the waist. The two paths agree to first order, and the cross term from a cubic change of path with fixed endpoints integrates to zero against the constant leading velocity. Summing the outer contributions gives
+$$
+T_3=\frac{x^2s^2(2R^2-Rh-h^2)}6
+\left(\frac1{\sqrt{h^2x^2+R^2s^2}}+
+\frac{c^3}{\sqrt{h^2s^2+R^2x^2}}\right).
+$$
+
+At $b=b_*$ the replay encloses $J_3(a)-T_3$ in $(-0.179629,-0.179627)$ and $J_3(d)-T_3$ in $(-0.045054,-0.045053)$. Both branches are shorter than the three-leg route, and the $d$ branch has the larger length. Reflection of latitude and signed longitude under $\epsilon\mapsto-\epsilon$ makes the scaled lengths even analytic functions. The length gap divided by $\epsilon$ has leading derivative $R(b_*/k-1)<0$ in $b$. The implicit function theorem now gives the displayed threshold with $\nu=(T_3-J_3(d))/[R(1-b_*/k)]$. An interior angular setting with smaller tangent length stays below the three-leg sum. Together with the smooth local maximum, this gives the stated bracketing and the exact match at the threshold. At a large RH zero the same result applies after Cayley calibration, since the positive scale still satisfies $\epsilon^2\sim1/[4(1+b_*^2+c_*^2)\gamma^2]$.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.

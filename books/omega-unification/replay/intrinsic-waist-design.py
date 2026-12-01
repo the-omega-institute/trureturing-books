@@ -388,6 +388,47 @@ def verify_unique():
     print("Certified a unique maximizing aligned boundary shape in", count**2, "Hessian cells")
 
 
+def verify_intrinsic_cap():
+    c = interval_cover(Fraction("1.612565231464"), Fraction("1.612565231467"))
+    s = interval_cover(Fraction("0.386359355248"), Fraction("0.386359355251"))
+    b = aligned_cap(c,s)
+    x = (1-s.square()).sqrt()
+    a, d = x, c*s
+    first, last = s, c*x
+    difference = last-first
+    angular = (b.square()+difference.square()).sqrt()
+    longitude_cubic = (
+        difference * (c*c.square()*x*s.square()-s*x.square())/3
+        - b.square()*(first.square()+first*last+last.square())/6
+    ) / angular
+    latitude_cubic = -MERIDIAN*(x*s.square()+s*x.square()*c*c.square())/6
+    radius_squared = RADIUS.square()
+    meridian_squared = MERIDIAN.square()
+    first_leg = (meridian_squared*x.square()+radius_squared*s.square()).sqrt()
+    last_leg = (meridian_squared*s.square()+radius_squared*x.square()).sqrt()
+    fold_cubic = (
+        x.square()*s.square()*(2*radius_squared-RADIUS*MERIDIAN-meridian_squared)
+        * (ONE/first_leg + c*c.square()/last_leg)/6
+    )
+    gaps = []
+    for endpoint in (a,d):
+        match_cubic = (
+            latitude_cubic + RADIUS*longitude_cubic - MERIDIAN*endpoint.square()*angular/2
+            + MERIDIAN*RADIUS*endpoint*angular*(angular+a+d)/(2*(MERIDIAN+RADIUS))
+        )
+        gaps.append(match_cubic-fold_cubic)
+    first_gap, last_gap = gaps
+    assert Interval.cast(Fraction("-0.179629")).high < first_gap.low
+    assert first_gap.high < Interval.cast(Fraction("-0.179627")).low
+    assert Interval.cast(Fraction("-0.045054")).high < last_gap.low
+    assert last_gap.high < Interval.cast(Fraction("-0.045053")).low
+    assert first_gap.high < last_gap.low
+    retreat = -last_gap / (RADIUS*(1-b/angular))
+    assert Interval.cast(Fraction("0.65338161")).high < retreat.low
+    assert retreat.high < Interval.cast(Fraction("0.65338162")).low
+    print("Certified two strictly negative intrinsic length gaps and the boundary retreat")
+
+
 def main():
     # If c>=2 or b is outside [1/2,2], maximize over the third leg directly.
     outside = Interval.cast(Fraction(2, 5)) / (12 * Interval.cast(3).sqrt())
@@ -400,6 +441,7 @@ def main():
     opposite_cells = verify_upper(aligned=False, bound=LOWER)
     print("Maximum localization:", aligned_cells, "aligned cells and", opposite_cells, "opposite cells")
     verify_unique()
+    verify_intrinsic_cap()
 
 
 if __name__ == "__main__":
