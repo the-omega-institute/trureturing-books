@@ -693,6 +693,8 @@ At small total time with fixed even $N$, choose balanced, aligned loops of alter
 
 The [orientation-loss bound](#clock-ou-finite-loop-orientation-loss) controls the remaining loss from unequal loop normals.
 
+### Reading the prime scan, orientation and signed lift from triangular returns {#clock-ou-calibrated-triangular-returns}
+
 `MODEL / ARGUED` Suppose the instrument sets the delay of the [explicit-formula readout](#clock-ou-native-rectangle-prime-slopes) to $s=gA$, where $g>0$ is calibrated and $A\in[0,\pi]$ is the principal frame angle after $N$ triangular returns. By the frozen classical Riemann hypothesis theorem, the nontrivial zeros used in this readout lie on the critical line. The formula gives a derivative jump at $s=\log m$ of size $\eta\Lambda(m)/(Z\sqrt m)$ for each prime power $m$. Varying the leg ratio at fixed cost reaches every positive angle up to the maximum just computed. Hence the least clock budget per setting for reaching the jump is
 $$
  T_m=4KN\operatorname{arsinh}\!\left(\tan\frac{\log m}{gN}\right),
