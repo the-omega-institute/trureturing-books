@@ -211,3 +211,42 @@ For a stationary measure $\mu$ attaining $b_*$, average the wordwise deficit ine
 For small fixed $\tau>0$ take $j=\lfloor\tau K\log\Lambda/(2\log2)\rfloor$. For all large $M$ these half-lengths satisfy the strict inequality $E_s(n)>(b_*-\tau)\log n$. Stirling's formula gives counting exponent at least $h_{\rm bin}(\tau\log\Lambda/\log2)/(2\log\Lambda)$, proving the required $\Omega_\rho(\tau\log(1/\tau))$ bound. For each fixed integer $j\ge0$ the same construction gives at least a constant times $(\log M)^j$ half-lengths in every sufficiently large window with $E_s(n)\ge b_*\log n-j\log2-C_\rho$, using one constant $C_\rho$ independent of $j$. The optimal polylogarithmic power at fixed additive tolerance remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
 :::
+
+::: {.remark #rem-ch39-p2e-tribonacci-strong-modulation-coefficient title="The Typical Midpoint Entropy Coefficient at Strong Modulation"}
+**Manual derivation.** First take the length limit for the actual open chain at fixed $0<\rho<1$, defining the address functional $e_\rho(\mu)$ and typical coefficient $c(\rho)$ of this section. Then take $\rho\downarrow0$. Write $F(\mu)$ for the stationary probability that the **child bond** of an address step is $B$ or $C$, $b_*=\log2/\log\Lambda$, and $P_*=1-1/(v\cdot w)$, $v\cdot w=2-\beta^{-1}+\beta^{-3}$. Then
+
+$$
+-C\rho^2\ \le\ e_\rho(\mu)-b_*F(\mu)
+ \ \le\ C\rho^2\log(1/\rho),\qquad
+c(\rho)-b_*P_*=\Theta\!\bigl(\rho^2\log(1/\rho)\bigr)>0
+$$
+
+for all sufficiently small positive $\rho$, uniformly over all stationary measures in the first estimate. The second estimate gives the sign and order of the typical correction. The ground-state choice in the chain at $\rho=0$ is a separate question. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents] [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+Use the unrotated fine sign $X=D+B\Sigma B^*$ of O.2.8. Here $D$ is the component sign, $B$ maps coarse seeds into component kernels, and $\Sigma$ is the coarse pure sign. Put $q=(1+2\rho^2)^{-1/2}$ and $\alpha=\rho q$, and write $h$ for binary entropy in natural units. A detached $A$ attachment gives a cut between whole components and adds zero entropy. Splitting an isolated $B,C$ dimer adds exactly $\log2$. The four-site $BAB$ component has no kernel and all its modes are independent of the coarse state. Cutting either outer $B$ adds one site of entropy $\log2$. Cutting the middle $A$ adds a two-site slice of entropy $H_4=2h((1-a_4)/2)$ with $a_4=2/\sqrt{4+\rho^2}$. The remaining uncut component type to consider is the five-site $BAAB$. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+Choose the side omitting the middle seed $g$, and call the added slice $L$. An outer $B$ gives one outermost site, and either internal $A$ gives the two outermost sites. Reflection gives the same spectra at both ends. Removing pure local modes from the whole components on the chosen side leaves kernel coordinates $W$ of other coarse seeds. Thus the fine entropy increment is the conditional entropy $S(L|W)=S(LW)-S(W)$. Subadditivity bounds it above by $S(L)$. For a lower bound enlarge $W$ to the kernel coordinates $R$ of **all coarse seeds other than $g$**, which are orthogonal to $L$. Strong subadditivity gives $S(L|W)\ge S(L|R)$. These marginal entropies use occupancy compressions of the fixed-number Slater state. For strong subadditivity, order the orthogonal mode groups as $L,W,R\setminus W$ before the remaining modes. The required marginals occupy contiguous intervals in this ordering.
+
+Since $\Sigma$ is a self-adjoint involution with zero diagonal, $y=\Sigma e_g$ is a unit vector orthogonal to $g$ and $\Sigma y=e_g$. On $\{g,y\}^\perp$ the coarse sign is still an involution, giving pure modes in $R$ uncorrelated with $L$. Only the half-occupied kernel mode $By$ enters the conditional spectrum. Its sign entry with the outermost site has magnitude $\alpha$, the endpoint amplitude of the five-site kernel column. In a two-site slice the other site has kernel amplitude zero, and the local sign entry between the two sites has magnitude $a_5=(1+q)/2$. For one site together with $By$ the occupations are $(1\pm\alpha)/2$. For two sites together with $By$ the compressed sign is a three-site star with bond magnitudes $a_5,\alpha$. Its occupations are $1/2,(1\pm\sqrt{a_5^2+\alpha^2})/2$. The following bounds hold for the unrotated entropy increment.
+
+$$
+\begin{aligned}
+2h((1-\alpha)/2)-\log2
+ &\le \Delta S_{B,\;BAAB}\le\log2,\\
+2h((1-\sqrt{a_5^2+\alpha^2})/2)
+ &\le \Delta S_{A,\;BAAB}\le 2h((1-a_5)/2).
+\end{aligned}
+$$
+
+The physical finite-chain entropy differs from the bottom model entropy by $O_\rho(1)$. The rotation errors in entropy are absolutely summable. For a $K$-step address sum the increments and divide by $K\log\Lambda$, so these errors vanish at each fixed $\rho$. The two-edge realization and the uniform finite-window approximation of this section allow the resulting wordwise bounds to be averaged under any stationary measure. The deficit at an outer $B$ is at most $2[\log2-h((1-\alpha)/2)]=\alpha^2+O(\alpha^4)$. All $A$ increments are nonnegative and at most the larger of $H_4$ and $2h((1-a_5)/2)$. Both are $O(\rho^2\log(1/\rho))$ by $1-a_i=O(\rho^2)$ and $h(t)=t\log(1/t)+O(t)$. This proves the uniform bounds.
+
+The typical address law $\Pi$ is independent of $\rho$. Its stationary type masses are $v_Xw_X/(v\cdot w)$ with $v=(1,\beta^{-1},\beta^{-2})$ and $w=(1,\beta-1,\beta^{-1})^{\mathsf T}$. The three unnormalized masses sum to $v\cdot w=1+\beta^{-1}(\beta-1)+\beta^{-3}=2-\beta^{-1}+\beta^{-3}$. Since $v_Aw_A=1$, this gives $F(\Pi)=1-1/(v\cdot w)=P_*$. Choosing index $6$ in $R(A)$ cuts the middle $A$ of the $BAB$ left between $C$ indices $3,9$. This event has fixed stationary probability $p_6=\Pi(X=A,i=6)=1/[\Lambda(v\cdot w)]>0$. Expanding $(1-a_4)/2=\rho^2/16+O(\rho^4)$ gives $H_4=(\rho^2/4)\log(1/\rho)+O(\rho^2)$. Hence
+
+$$
+\bigl(c(\rho)-b_*P_*\bigr)\log\Lambda
+\ \ge\ p_6 H_4-\alpha^2-O(\alpha^4).
+$$
+
+Together with the uniform upper bound this gives the positive sign and order of the typical correction. Its exact leading constant remains open.
+
+:::
