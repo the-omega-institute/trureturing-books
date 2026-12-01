@@ -2,6 +2,96 @@
 
 In a Euclidean tangent plane, measure the displacements along two perpendicular legs and add their readings. Compare the sum with the reading of the direct displacement. The tests require equality as the two legs rotate together or change scale together. [The two-shape experiment in Chapter 3](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-two-shape-clock-readings)
 
+## Calibrating a translated chart from signed flux {#ou-chart-flux-translations}
+
+Use the translated disks in the [Poisson clock experiments](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+
+`MODEL` Translating the chart disk changes the calibration for interpreting that arithmetic phase. Let its complex center be $c$ and its radius $R>0$. The region between the upper outer arc and the S-arc decreases strictly by inclusion as $p$ runs from zero to one. Its Hopf curvature flux therefore runs from the whole disk flux down to zero. Rotational invariance about the chart origin gives the whole flux as
+
+$$
+T_c=2J(|c|,R)=\pi(1-h),\qquad
+h=\frac{1+|c|^2-R^2}{\sqrt{(1+|c|^2-R^2)^2+4R^2}}.
+$$
+
+A transverse direction identifies every interior split exactly when $R^2\le1+|c|^2$. At equality the disk maps stereographically to a hemisphere.
+
+For a split-independent phase test, now pair the experiment at center $c$ and split $p$ with the one at center $-c$ and split $1-p$. Central inversion interchanges the complementary regions and preserves the curvature form. Their fiber angles add to $T_c$, so in the detector coordinate $j\mapsto1,\ k\mapsto i$ their product is $e^{-2iT_c}=e^{2\pi i h}$. Since $|h|<1$, this product equals one precisely at $R^2=1+|c|^2$. For a test coordinate $\rho=\beta+i\gamma$ with $R=|(\rho-1)/\rho|$ and $\beta<1/2$, an offset of magnitude $\sqrt{1-2\beta}/|\rho|$ gives that same reading. For example $\rho=1/4+2i$ gives $R^2=73/65$ and $|c|^2=8/65$. Thus using unit product to identify the critical line also requires calibrating the center. The example specifies a complex test point.
+
+`MODEL` Four fixed translations suffice to calibrate an unknown planar chart center $c$ and radius $R$ from **signed fiber phases**. At each known displacement $z$, compare the two outer semicircles using the same S-arc as the intermediate reference. Adding the two complementary fluxes removes the split and gives the full disk phase $e^{-iT}$. Since $0<T<2\pi$, this phase determines $T$. With $h=1-T/\pi$ form the reading
+
+$$
+Y(z)=\frac{2h}{\sqrt{1-h^2}}=\frac{1+|c+z|^2-R^2}{R}.
+$$
+
+Take $z=0,\ell,-\ell,i\ell$ with known $\ell>0$. The second difference $Y(\ell)+Y(-\ell)-2Y(0)=2\ell^2/R$ determines $R$. The difference of the two horizontal readings then gives $\Re c$, and $Y(i\ell)-Y(0)$ gives $\Im c$.
+
+`ARGUED` Four is the minimum for a fixed translation design covering all centers and radii. For any three noncollinear placements write $z=o+w$, where $|w|=r$ is their common circumradius. Fix $v=(c+o)/R$ with $|v|>1$. All three readings can then be written as $2v\cdot w+(1+r^2)/R+(|v|^2-1)R$. Thus two distinct positive radii with product $(1+r^2)/(|v|^2-1)$ give identical data after choosing $c=Rv-o$ for each. Three collinear placements admit a mirror ambiguity. For an exact example, the placements $0,1,i$ give identical readings at $(c,R)=(0,1/2)$ and $(c,R)=((5+5i)/2,3)$. The additional placement $-1$ separates them. This use of phase requires a signed fiber reference or independent knowledge of the phase branch.
+
+`MODEL` In the same complex detector coordinate each translated whole-circle reading gives $e^{-2iT(z)}=e^{2\pi i h(z)}$. Four adaptively chosen placements recover the center and radius in exact data, even without a fiber reference. Start at $0,1,i$. Each phase admits at most two lifts $h\in(-1,1)$. For each lift triple compute $Y$ as above. Differences of the three readings determine $v$ in the circumcircle formula, and its constant term gives a quadratic in $R$ with at most two positive roots. This leaves at most 16 candidate charts. Choose a fourth translation far enough for every candidate to have $h>0$. There the phase distinguishes all distinct $Y$ values. The equality of $Y$ for any pair of distinct candidate charts describes a circle, a line, or the empty set. Choose the translation outside their finite union. This design needs exact phases and allows arbitrarily large translations.
+
+`ARGUED` Three adaptive placements cannot work for all charts, even with the full signed flux. Give the first two distinct placements the same reading $Y=L>0$. In coordinates with placements $(\pm d/2,0)$ the consistent centers $(0,y)$ have radii satisfying $y^2=R^2+LR-1-d^2/4$, with one positive $R(y)$ for each real $y$. The first two readings fix the third placement $(u,b)$. Its excess over $L$ is $g(y)=(D+2by)/R(y)$, where $D=u^2+b^2-d^2/4$. For $b=0$ the two center signs agree in every reading. Orient the vertical axis so that otherwise $b>0$. The limits of $g$ at the two ends are $-2b$ and $2b$. Its leading corrections there are $(D-bL)/|y|$ and $(D+bL)/|y|$, respectively. Since $bL>0$, at least one tail extends beyond the interval between the limits. A continuous injective real function would be strictly increasing between those limits. Thus two charts give an identical three-reading history. Repeated placements add no information.
+
+## Inferring the clock rate from splits of an S-arc {#ou-s-arc-clock-calibration}
+
+Consider the complementary semicircles in the [same clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+
+`ARGUED` Conversely, which clocks make every S-arc take the same time as the outer semicircle? Suppose a semicircle reading depends only on its radius $r$ and its direction of bending. Write the two nonnegative readings as $T_+(r),T_-(r)$ and add readings when arcs join. Every pair of positive radii must obey $T_+(r+s)=T_+(r)+T_-(s)$. Exchanging $r,s$ shows that $T_+-T_-$ is a constant $C$, so $T_-$ is additive. A nonnegative additive function is monotone, and rational approximation gives $T_-(r)=Kr$, $T_+(r)=Kr+C$ with $K,C\ge0$. Requiring the mirrored split to give equal times forces $C=0$. If the local reading per unit arclength depends only on signed curvature, its value at all nonzero curvatures is therefore $K/\pi$. If it can also depend on the tangent angle $\theta$ relative to the observer, the density $1+\eta\cos(2\theta)$ with $|\eta|<1$ gives the same total as unit density on every semicircle. These experiments then leave the pointwise rate undetermined.
+
+For continuous semicircle readings, at each radius it suffices to test the equal split, its mirror, and a split with radii in the ratio $1:2$. The first two give a common reading $T$ for both bend directions and $T(2r)=2T(r)$. The third gives $T(3r)=3T(r)$. Thus $T(r)/r$ is a continuous function of $\log r$ with incommensurable periods $\log2,\log3$, forcing it to be constant. Finite precision can leave a large uncertainty in the rate. For a reference radius $r_0>0$, take $T(r)/r=1+\tfrac14\sin(2\pi\cdot665\log_2(r/r_0))$. The equal split is exact. The absolute $1:2$ split residual divided by $3r$ has a `CERT` upper bound below $0.000100$ over all scales, even though the normalized rate can depart from $1$ by $1/4$.
+
+An independent smoothness calibration makes the split tests quantitatively informative. Write $x=\log_2(r/r_0)$ and $h(x)=T(r)/r$. Assume exact equal splits in both mirror orientations and a Lipschitz constant at most $1$ for $h$ in this scale coordinate, measured in octaves. Set $\alpha=\log_2 3$ and allow an absolute normalized residual $\delta=10^{-4}$ in the one-to-two split, so $|h(x+\alpha)-h(x)|\le\delta$. A `CERT` enclosure places the sharp peak-to-trough bound over all admissible clocks between $0.01037500432693$ and $0.01037500432694$.
+
+`ARGUED` Both calibrations enter the bound. Exact halving makes $h$ periodic with period $1$. Taking $k$ steps of the rotation by $\alpha$ around the scale circle costs at most $|k|\delta$ in reading difference. The smoothness calibration bounds the remaining difference by the circular distance to the target $u$. Thus the largest possible reading difference at separation $u$ is
+
+$$
+D(u)=\inf_{k\in\mathbb Z}\bigl(|k|\delta+\|u-k\alpha\|_{\mathbb R/\mathbb Z}\bigr).
+$$
+
+The norm here is distance to the nearest integer. The function $D$ itself satisfies both calibrations and vanishes at the origin. Adding a positive constant gives a positive clock attaining this variation. Maximizing the finite envelope for $|k|\le180$ interval by interval gives an upper bound below $181\delta$, so more distant terms cannot improve it. `MODEL` The units and size of the smoothness bound are experimental inputs to this recovery precision.
+
+`MODEL` If the clock rate per unit arclength is a positive function $w$ of position in the plane, the same S-arc can measure its spatial gradient. At disk center $z$, let the unit vector $e$ point along the diameter and the perpendicular unit vector $n$ point toward the outer semicircle. Use the same inner radii $pR,(1-p)R$, the first semicircle on the $n$ side and the second on the opposite side. Subtract the sum of their readings from the outer arc's $\int w\,ds$. Length and the first moment along $e$ cancel. The first moment along $n$ of an upper semicircle of radius $r$ is $2r^2$. For each fixed $0<p<1$ and twice continuously differentiable $w$, the difference is therefore $4(1-p)R^2\,\partial_n w(z)+O(R^3)$. Repeat at every center with two nonparallel normals. Exact timing agreement on all sufficiently small arcs then forces $w$ to be constant on a connected region.
+
+`ARGUED` A single fixed orientation also has a precise interpretation. The first moment gives $\partial_n w=0$ everywhere. The outer arc's second tangential moment exceeds that of the inner pair by exactly $\pi p(1-p)R^3/2$. The next Taylor term thus gives $\partial_e^2 w=0$, making $w$ an affine function of the tangential coordinate. Conversely, every such positive affine function gives equal times on every S-arc in that orientation, by the exact agreement of lengths and first tangential moments. This inference uses an isotropic reading density depending only on position. For direction-dependent clocks the invisible angular harmonics described above are still possible.
+
+## Integrating a fixed spherical reference along a right corner {#ou-spherical-reference-arc-integral}
+
+Use the quaternion-sphere comparison and endpoint transport of the [arc experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+
+Let $b$ be the right-angle vertex, and take perpendicular unit tangents $u,v\in T_bS^3$. For $0<\epsilon\le\pi/2$, write $c=\cos\epsilon$, $s=\sin\epsilon$, $x=cb+su$, and $z=cb+sv$. Each leg of the broken route has length $\epsilon$. The direct short arc has length $d=\arccos(c^2)=2\arcsin(s/\sqrt{2})$, since $\langle x,z\rangle=c^2$. The routes share the endpoint reading $\kappa(x,z)=(1+c^2)/2$.
+
+Choose a fixed reference state $p\in S^3$ and accumulate its reading along spatial arclength, $J_p(\gamma)=\int_\gamma\kappa(p,q)\,ds$. The arclength metric is recovered from $d_{S^3}(x,y)=\arccos(2\kappa(x,y)-1)$. For a short arc of length $0<\alpha<\pi$ with endpoints $a,h$, integrating the unit-speed great-circle parametrization gives $\int_\gamma q\,ds=\tan(\alpha/2)(a+h)$, hence $J_p(\gamma)=(\alpha+\tan(\alpha/2)\langle p,a+h\rangle)/2$. Let $\Delta_p$ be the broken-route reading minus the direct-route reading and set $Q=\sqrt{1+c^2}$. Applying the arc formula gives
+
+$$
+\begin{aligned}
+L&=2\epsilon-d,\\
+A&=2s(1-c/Q),\qquad B=(1-c)-s^2/Q,\\
+D&=A b+B(u+v),\qquad
+\Delta_p=\frac{L+\langle p,D\rangle}{2}.
+\end{aligned}
+$$
+
+Here $D$ is the difference of the vector arclength integrals, using $\tan(d/2)=s/Q$. With $p=b$ and $\epsilon=\pi/2$, the exact difference is $\Delta_b=1+\pi/4$. Hold the triangle's tangent frame and the probe fixed. Expanding $L=(2-\sqrt{2})\epsilon+\sqrt{2}\epsilon^3/12+O(\epsilon^5)$ and using $A=sL'$ gives
+
+$$
+\begin{aligned}
+\Delta_p
+&=\frac{2-\sqrt{2}}{2}(1+\langle p,b\rangle)\epsilon+O(\epsilon^2),\\
+\Delta_{-b}
+&=-\frac{\sqrt{2}-1}{6}\epsilon^3+O(\epsilon^5).
+\end{aligned}
+$$
+
+The vertex probe therefore distinguishes arbitrarily small triangles of this kind. The antipodal probe first registers a difference at cubic order. The complete blind set is given by $\langle p,D\rangle=-L$. This affine hyperplane cuts $S^3$ in a two-sphere because $0<L<A\le\lVert D\rVert$. Indeed, $L'=2(1-c/Q)>0$ and $A=sL'$. Differentiating gives
+
+$$
+(A-L)'=\frac{2(1-c)}{Q^3}\left(1+c-\frac{Q^2}{Q+c}\right)>0
+\qquad (0<\epsilon<\pi/2),
+$$
+
+since $Q^2\le 1+c\le Q+c$. The difference starts at zero at $\epsilon=0$, and continuity includes $\epsilon=\pi/2$. In the octant example the blind condition reduces to $\langle p,b\rangle=-\pi/4$.
+
+A reading-preserving change of frame $g$ preserves arclength, so transforming the entire path and reference state together gives $J_{gp}(g\gamma)=J_p(\gamma)$ and carries the blind set with them. For example, the unit-quaternion map $g(q)=rqt^{-1}$ also preserves the heap and satisfies $T_{gx,gy}(gw)=gT_{xy}(w)$. Choosing a different physical probe can change the difference. With the same probe throughout, the arc integral is additive on concatenation, so a common prefix and suffix cancel exactly in the difference.
+
 ## Angular readings of a homogeneous clock {#ou-clock-homogeneous-shapes}
 
 `ARGUED` If only a few right-triangle shapes can be prepared, which ones identify this clock? Work first in a single tangent plane. Assume a positive continuous reading away from the origin, homogeneous of unknown degree $p$, and allow every orientation. In polar coordinates write $T(r,\theta)=r^p h(\theta)$. Equal clock readings for the direct displacement and two orthogonal legs of equal length give
