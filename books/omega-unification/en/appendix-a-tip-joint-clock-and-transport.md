@@ -661,3 +661,53 @@ $$
 Indeed $\langle h_j,q\rangle=(c+\sqrt3\,u_j\cdot x)/2$ and $\vartheta\le\pi/3$ implies $c\ge\sqrt3\|x\|$. The four coordinates are nonnegative and can be recovered by their positive square roots. This gives injectivity on the entire closed angular ball of radius $\pi/3$. Every larger angular ball contains distinct rotations with the same four forward traces. At $q_*=(\sqrt3-u_1)/2$ the angle is $\pi/3$ and the first coordinate in the reference basis is zero. The unit seeds $\sqrt{1-d^2}\,q_*\pm d h_1$, for arbitrarily small positive $d$, have identical squared reference coordinates and are both in any larger ball. Their scalar coordinates are positive, so the two seeds represent different rotations.
 
 At this limiting angular radius the inversion has sharp Euclidean noise order $\sqrt\eta$ for bounded error at most $\eta$ in each trace. Taking nonnegative square roots of the clipped reports gives an upper bound of this order, and normalizing the resulting quaternion preserves the order. For a lower bound use $q_*$ and the positive perturbation $\sqrt{1-d^2}\,q_*+d h_1$. Its scalar coordinate is at least that of $q_*$ for small $d$, so both lie in the closed angular ball. Every trace changes by at most $4d^2$, while the quaternion distance has order $d$. Taking $d$ of order $\sqrt\eta$ gives two seeds whose report boxes intersect. On each fixed smaller ball the reference coordinates have a positive lower bound, so the inverse is Lipschitz in the reports there.
+
+## A fifth trace extends exact recovery to a right angle {#ou-body-intrinsic-tip-fifth-trace}
+
+Add the plain trace of $R$ to the four native forward traces. The five reports identify every rotation of angle at most $\pi/2$. Any larger angular ball contains two distinct rotations with the same five reports. At the closed right-angle boundary, deterministic bounded trace error $\eta$ gives a sharp quaternion reconstruction error of order $\eta^{1/3}$.
+
+In the native orthonormal basis write $q=\sum_j x_j h_j$ and choose its lift with positive real part. The four forward traces give the squares $x_j^2$ and the plain trace gives $\sum_j x_j=2\operatorname{Re}q$. A rotation of angle at most $\pi/2$ has $\sum_j x_j\ge\sqrt2$. At most one of the coordinates can be negative, since if two were negative the sum of the other two would be at most $\sqrt2$. If two sign assignments have equal sums, they either have equal signs at every nonzero coordinate or place their lone negative sign at two different coordinates of equal magnitude $d>0$. Those two coordinates cancel in the latter case, leaving a sum at most $\sqrt{2(1-2d^2)}<\sqrt2$. This proves injectivity. For any larger ball use $(d,-d,a,a)$ and $(-d,d,a,a)$ in the native basis, with $a=\sqrt{(1-2d^2)/2}$ and small positive $d$. Both have the same squared coordinates and sum $2a$, and their rotation angles tend to $\pi/2$ from above.
+
+For the upper noise bound, compare any two unit lifts compatible with the same five reports. The differences of squared coordinates are $O(\eta)$ and the difference of their sums is $O(\eta)$, since the real parts have a positive lower bound. If the signs agree, the square-root bound gives distance $O(\sqrt\eta)$. When only one lift has a negative coordinate, comparison of the sums of absolute coordinates bounds its negative magnitude by $O(\sqrt\eta)$ as well. In the remaining case write the changing signed coordinate pairs as $(-p,q)$ and $(p',-q')$, where the four magnitudes are nonnegative. The sum condition and the bound on the remaining two coordinates in each lift give
+
+$$
+q-p\ \ge\ \frac{p^2+q^2}{\sqrt2},
+\qquad
+p'-q'\ \ge\ \frac{p'^2+q'^2}{\sqrt2}.
+$$
+
+Let $d$ be the largest of these four magnitudes. If $d$ exceeds a sufficiently large constant times $\sqrt\eta$, all four magnitudes are bounded below by a positive constant times $d$. This follows from $q\ge p$, $p'\ge q'$ and the $O(\sqrt\eta)$ differences between $p,p'$ and between $q,q'$. The squared report bounds then improve these two differences to $O(\eta/d)$. Adding the displayed inequalities yields $d^2=O(\eta/d)$, so the full lift distance is $O(\eta^{1/3})$. Selecting any compatible lift gives the uniform upper bound.
+
+For the lower bound take lifts $(-p,q,a,a)$ and $(q,-p,a,a)$ with $q=p+4p^2$, $p>0$ small and $a=\sqrt{(1-p^2-q^2)/2}$. They have the same sum at least $\sqrt2$. Indeed the deficit $\sqrt2-2a$ is at most $\sqrt2(p^2+q^2)\le4p^2$ for sufficiently small $p$. All squared-coordinate differences are $O(p^3)$, whereas their separation is of order $p$. Taking $p$ to be a sufficiently small constant times $\eta^{1/3}$ produces compatible reports. The argument uses the same registered native axes under any common unknown laboratory rotation.
+
+## How many inverse references extend recovery past a right angle {#ou-body-intrinsic-tip-inverse-reference-count}
+
+Keep the four native forward traces and the plain trace, and add the forward trace against the inverse of a selected reference $h_j$. With $q=\sum_j x_jh_j$ and $c=\operatorname{Re}q=\sum_jx_j/2>0$, the inverse reference satisfies $\bar h_j=1-h_j$. Its report $\widetilde m_j$ therefore satisfies
+
+$$
+1+\widetilde m_j=4(c-x_j)^2,\qquad
+x_j=\frac{c^2+x_j^2-(c-x_j)^2}{2c}.
+$$
+
+Every selected inverse reference gives the signed coordinate $x_j$. Three of them suffice for exact recovery on every closed angular ball of radius less than $\pi$, since the remaining coordinate follows from the sum. The inverse is Lipschitz on any fixed such ball. The denominator $c$ has a positive lower bound there, and $c$ itself is the positive square root of the quantity given by the plain trace. This reconstructor uses the same eight reports at every seed in the ball.
+
+Any set of at most two inverse references leaves at least two indices unmeasured. Put the two varying coordinates of the same-report pair from the preceding section at those indices and put the two equal coordinates at the other indices. Their forward squares and sums match. The selected inverse reports also match because those coordinates themselves agree. This proves that the injectivity radius remains $\pi/2$ with at most two additional inverse references. At the closed right-angle boundary, the corresponding near-collision from the preceding section still agrees in all selected inverse reports and gives the same $\eta^{1/3}$ lower bound. The upper bound obtained without the inverse references continues to apply.
+
+At angle $\pi$, $c=0$ and all inverse reports equal their forward counterparts. The exact ambiguity includes the three distinct half-turns about the coordinate axes in the imaginary basis, whose four forward squares each equal $1/4$. These statements concern rotations, with the two opposite quaternion lifts identified.
+
+## The exact adaptive cost of inverse references {#ou-body-intrinsic-tip-adaptive-inverse-count}
+
+After the four native forward traces and the plain trace, an exact inverse reference can test the sign at an adaptively selected coordinate. For a closed angle ball of radius $\Theta<\pi$, the smallest worst-case number of extra inverse reports is
+
+| Radius of the angle ball | Extra inverse reports |
+| --- | --- |
+| $0\le\Theta\le\pi/2$ | $0$ |
+| $\pi/2<\Theta<2\arccos(1/\sqrt3)$ | $1$ |
+| $2\arccos(1/\sqrt3)\le\Theta<2\pi/3$ | $2$ |
+| $2\pi/3\le\Theta<\pi$ | $3$ |
+
+The first five reports give the four coordinate magnitudes and the positive coordinate sum $S=2\operatorname{Re}q$. The feasible negative subsets of the nonzero coordinates are exactly those whose total magnitude is half the difference between the sum of the magnitudes and $S$. Testing an inverse reference decides membership of its index in the unknown subset.
+
+When $S>1$, no feasible subset has three negative coordinates, because only one positive coordinate would remain. A singleton and a pair cannot have the same total magnitude if they share an index. If they are disjoint and have the same total magnitude, the signed sum equals the remaining coordinate magnitude and is at most one. Thus all feasible subsets have the same size after omitting zero coordinates. Different singleton choices have equal magnitudes. An ambiguity among three singletons of common magnitude $d$ and remaining magnitude $a$ gives $S=a+d\le2/\sqrt3$ by $a^2+3d^2=1$. Four singleton choices give $S=1$. Two feasible pairs cannot be disjoint, since with equal pair sums this would give $S=0$. If there were three feasible pairs, they would form a star or a triangle. In a star the three leaves have the same magnitude $d$, and the center has magnitude $a$. One then has $S=d-a\le1$. In a triangle the three vertices have the same magnitude $d$, so $S=a-d\le1$. Both contradict $S>1$. Hence there are at most two candidates for $S>2/\sqrt3$, and at most three for $S>1$. Each membership query can split any remaining family with at least two candidates. With no restriction beyond $S>0$, three signed coordinates always determine the fourth.
+
+For the sharp bounds, the two-coordinate indistinguishable pair above occurs arbitrarily close above $\pi/2$. Equality $S=2/\sqrt3$ allows the three singleton choices with magnitudes $(d,d,d,3d)$, $d=1/\sqrt{12}$. Each of the three possible changing indices can distinguish one candidate from the other two. Finally the four magnitudes all equal to $1/2$ and a single negative sign give $S=1$. Every inverse query can exclude at most one candidate on the branch in which the queried sign is positive, so three queries are necessary. These examples also assign the equality cases in the table.
