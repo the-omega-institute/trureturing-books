@@ -658,7 +658,7 @@ $$
 
 ## G.5.6 固定对数钟时与固定速率下的标架输运 {#clock-ou-native-right-loop-frame-budget}
 
-`MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
+`MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
 
 `ARGUED` 沿直达弧逆向返回，将每个三角形闭合。取 $T(u)=-K\log\cos u$、$K>0$，则一整圈耗费的对数钟时为 $L=2[T(a)+T(b)]$。每圈转角都满足 $\Phi<L/(4K)$，其极限系数最优。事实上，记 $x=\tan(a/2),y=\tan(b/2)$，则 $2\arctan(xy)<2xy\leq x^2+y^2$，且 $T(a)/K=\log[(1+x^2)/(1-x^2)]\geq2x^2$，对 $b$ 同理。由旋转距离的三角不等式，多圈旋转之积的主转角至多为各圈转角之和。
 
@@ -670,7 +670,7 @@ $$
 
 由此，对给定的主转角 $0<A\le\pi$，若 $A<N\pi/2$，最少钟时为 $4KN\operatorname{arsinh}(\tan(A/N))$。若 $A\ge N\pi/2$，任何有限钟时都达不到。令 $x=T/(4K)$。当 $T$ 固定时，共同法向上的最大累计转角在折回主值前为 $Nf(T/N)=x-x^3/(6N^2)+O(N^{-4})$。这给出了这种最优几何下线性小弧预报的误差，它随回路次数按平方反比衰减。
 
-前面的单三角形界使用直达弧钟时 $U=L/2$，给出 $\arccos(1/\cosh(U/(2K)))=f(L)$，这里将它作为 $N$ 个回路最优化的单圈输入。若半角参数限于有理数，可精确达到的钟时预算只有可数多个，因为 $e^{-T/(2K)}$ 是各条腿的有理余弦之积。取有理参数 $t=1/2$ 时，便能在 $L=4K\log(5/3)$ 处达到单圈最大值。[单三角形的标架转角](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+前面的单三角形界使用直达弧钟时 $U=L/2$，给出 $\arccos(1/\cosh(U/(2K)))=f(L)$，这里将它作为 $N$ 个回路最优化的单圈输入。若半角参数限于有理数，可精确达到的钟时预算只有可数多个，因为 $e^{-T/(2K)}$ 是各条腿的有理余弦之积。取有理参数 $t=1/2$ 时，便能在 $L=4K\log(5/3)$ 处达到单圈最大值。[单三角形的标架转角](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
 ### 接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？ {#clock-ou-finite-clock-near-equality}
 
@@ -692,6 +692,8 @@ $$
 `CERT` 取 $K=1$、$N=3$、$T=12$、$\epsilon=0.001$ 弧度，各圈耗时的精确可行区间两端近似为 $3.79225810$ 和 $4.20811941$。在第一个不等式中取 $v=0$，分别在 $x=1$ 的两侧二分求根即可复算。若所选一圈恰好耗时 $4$，则两腿耗时差的绝对值至多为 $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$，约为 $0.09693177$。
 
 [朝向损失界](#clock-ou-finite-loop-orientation-loss)控制各回路法向不同所造成的其余角度亏损。
+
+### 由三角回路读取素数扫描、朝向和有符号提升 {#clock-ou-calibrated-triangular-returns}
 
 `MODEL / ARGUED` 设仪器把[显式公式读出](#clock-ou-native-rectangle-prime-slopes)的延迟设为 $s=gA$，其中 $g>0$ 为已标定的增益，$A\in[0,\pi]$ 是 $N$ 个三角回程后的标架主转角。由已冻结的经典黎曼猜想定理，此读出所用的非平凡零点都在临界线上。显式公式给出每个素数幂 $m$ 在 $s=\log m$ 处造成的导数跳跃，大小为 $\eta\Lambda(m)/(Z\sqrt m)$。保持耗时而改变两腿之比，可以得到从任意接近零到上述最大值的每个正转角。因此，一个设置抵达该跳点所需的最少钟时为
 $$
