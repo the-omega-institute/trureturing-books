@@ -319,6 +319,67 @@ $$
 $$
 already account for all eight rational points. Their only positive $x$ is $d$, whereas $u^2$ would be a positive rational square. Neither $2$ nor $3$ is such a square. The obstruction concerns exact lags for rational initial spinors at fixed unit gain. Changing the gain, as in the shrinking-arc construction above, changes that arithmetic condition.
 
+`ARGUED` A 2-isogeny descent gives an independent check of the two table entries. The square conditions above are Euler’s concordant forms with $(M,N)=(1,4),(1,9)$. For $C:y^2=x(x^2+Ax+B)$ the isogenous curve is $C':y^2=x(x^2-2Ax+A^2-4B)$. The descent map sends a nonzero abscissa to its rational square class, the point at infinity to $[1]$, and $(0,0)$ to $[B]$. Its image $I(C)$ satisfies $2^{\mathrm{rank}\,C(\mathbb Q)}=|I(C)|\,|I(C')|/4$. Each class has a signed squarefree representative $D\mid B$. Its covering requires coprime integers $m,e$ with $n^2=Dm^4+Am^2e^2+(B/D)e^4$. [Ono on concordant forms](https://doi.org/10.4064/aa-78-2-101-123) · [Cremona on 2-isogeny descent, §2](https://johncremona.github.io/papers/d2.pdf#page=3)
+
+`ARGUED` On each original curve $B=d^2$, and the abscissas $-1,d$ generate all four possible classes $[\pm1],[\pm d]$. For $d=2$ the isogenous curve is $y^2=x(x-1)(x-9)$. Its real points have nonnegative abscissa, leaving only $D=3$ to test. This class requires $n^2=3m^4-10m^2e^2+3e^4$. If $3\mid me$, the right side is $3$ modulo $9$. If $3\nmid me$, it is $2$ modulo $3$. For $d=3$ the substitution $x=4t,\ y=8s$ takes the isogenous curve $y^2=x(x-4)(x-16)$ to $s^2=t(t-1)(t-4)$. The only remaining class $D=2$ requires $n^2=2m^4-5m^2e^2+2e^4$. The possible residues on the right modulo $8$ are $2,6,7$. Both tests rule out a square. Each dual image therefore has order one, giving rank zero for both original curves.
+
+`CERT` Both curves have good reduction at $5$ and $7$. For each $d$ and each $p=5,7$, counting square roots at $x=0,\ldots,p-1$ and adding the point at infinity gives $\#E_d(\mathbb F_p)=8$.
+
+`ARGUED` Prime-to-$p$ torsion injects under good reduction. The two counts together bound the rational torsion order by a divisor of eight, and the eight displayed points attain the bound. The geometric ratio is $Q=b/a$. Changing the spectral gain to $g$ preserves $Q$ and reports the lag $g\log Q$. For example, the same $Q=16$ preparation reports $\log2$ at $g=1/4$.
+
+### Which rational lag ratios admit a nondegenerate preparation? {#square-ou-rational-lag-rank}
+
+`ARGUED` Fix a rational $Q>1$ and unit gain on the two native conjugation routes with $wz=xy$. Put $c=(Q-1)/(Q+1)$ and $E_c:y^2=x(x+1)(x+c^2)$. A rational preparation with positive leg lengths realizes $\log Q$ exactly if and only if $E_c$ has positive rank over $\mathbb Q$. In that case infinitely many unordered slope pairs give the lag.
+
+The [square test for the two junctions](#square-ou-rational-clock-ratios) sends a qualifying slope $X$ to the point $(X^2,X\sqrt{X^2+1}\sqrt{X^2+c^2})$. A rational point $P$ on $E_c$ with finite abscissa $x$ is twice a rational point exactly when $x,x+1,x+c^2$ are all rational squares. In particular the point from the slope is a rational double. This is the [halving criterion of Bekker and Zarhin, Theorem 2.1](https://arxiv.org/abs/1702.02255).
+
+For positive $x$, the tangent formula gives
+$$
+x(2P)=\frac{(x^2-c^2)^2}{4x(x+1)(x+c^2)}.
+$$
+The point $(c,c(1+c))$ thus doubles to $(0,0)$ and has order four. The three rational roots also give full rational $2$-torsion. By [Mazur’s rational torsion classification](https://doi.org/10.1007/BF02684339) the torsion subgroup is consequently $C_2\times C_4$ or $C_2\times C_8$, where $C_j$ denotes a cyclic group of order $j$. If a rational double $P$ is torsion, its rational half is torsion as well, so $P$ has order at most four. At positive $x$ it has no order two. It must then have order four, and the finite nonnegative $x(2P)$ must be the only nonnegative root, zero. The tangent formula forces $x=c$. The square test excludes this value because it gives an equal-slope pair with a collapsed leg. A nondegenerate preparation therefore gives a point of infinite order.
+
+Conversely, take a rational point $R$ of infinite order. For $n=1,2,\ldots$, each $2nR$ satisfies the three square conditions and has infinite order. Its abscissa is positive, since zero gives a point of order two, and it differs from $c$, where both points have order four. Its positive square root is an admissible slope $X$. At most two curve points share an abscissa, and swapping $X$ and $c/X$ identifies at most two slopes. Thus infinitely many distinct preparations remain even after forgetting that ordering.
+
+`ARGUED` How much freedom remains in the endpoint clock when a rational $Q$ is realizable? Let $a,b$ be the leg cosines and write $T=-\log(ab)$ for the total endpoint clock time. Choose an infinite-order rational point $R$ on $E_c$ and prepare the consecutive even multiples $2R,4R,\ldots,2NR$. Their endpoint times are dense in $[\log Q,\infty)$. More precisely, the fraction in any fixed time interval tends to the mass of that interval for the density below.
+
+The real identity component is a circle group. The point $2R$ lies in it and has infinite order, so its consecutive multiples become uniformly distributed with respect to the circle’s normalized invariant measure. The finite points on this component have $x\ge0$. On the two sheets $y=\pm\sqrt{x(x+1)(x+c^2)}$ the invariant length is $|dx/(2y)|$. Consequently the abscissa has limiting density $1/[I_c\sqrt{x(x+1)(x+c^2)}]$ for $x>0$, where $I_c$ is the integral of $1/\sqrt{x(x+1)(x+c^2)}$ over the positive half-line. For the circle group description see [Husemöller, *Elliptic Curves*, Chapter 1](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf#page=43).
+
+Set $v=\log(x/c)$. The density in $v$ is $1/[I_c\sqrt{1+c^2+2c\cosh v}]$. The total time satisfies $(1-c^2)e^T=1+c^2+2c\cosh v$. Summing the contributions at $v$ and $-v$ gives the following density for $T>\log Q$.
+$$
+\frac{2\sqrt D}{I_c\sqrt{(D-(1+c)^2)(D-(1-c)^2)}},
+\qquad D=(1-c^2)e^T.
+$$
+It is positive throughout this interval. In the limiting distribution the fraction within $\eta$ of the lower boundary is asymptotic to $2\sqrt\eta/(I_c\sqrt c)$ as $\eta\downarrow0$. The fraction above $L$ is asymptotic to $4e^{-L/2}/(I_c\sqrt{1-c^2})$ as $L\to\infty$. These fractions describe the specified deterministic sequence of rational preparations, taking the catalogue length $N$ to infinity first. Every preparation preserves the same junction lag and the same relative phase on each common zero draw.
+
+`MODEL` On the unit round sphere, close each right route by the reversed direct short arc. Suppose the instrument measures the magnitude $E$ of the Levi-Civita rotation in the plane tangent to its great two-sphere.
+
+`ARGUED` For the same rational sequence, with leg cosines $a,b$, the [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives $\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$. Writing $v=\log Q$, $a=e^{-(T+v)/2}$ and $b=e^{-(T-v)/2}$ therefore gives
+$$
+\cos E=\frac{a+b}{1+ab}=\frac{\cosh(v/2)}{\cosh(T/2)}.
+$$
+At a prescribed lag and total clock time both leg orders yield the same unsigned angle. A transported oriented frame can also record the rotation axis and sense.
+
+For the consecutive even multiples above, the unsigned angles are dense between zero and $\pi/2$, and every preparation has $0<E<\pi/2$. More precisely, in their limiting distribution,
+$$
+\Pr(E<e)\sim\frac{2e}{I_c c},\qquad
+\Pr(E>\pi/2-e)\sim\frac{2e}{I_c}\qquad(e\downarrow0).
+$$
+At the lower end $E^2\sim c(T-v)$ since $\tanh(v/2)=c$. At the upper end $\pi/2-E\sim 2\cosh(v/2)e^{-T/2}$. Substitution in the two clock proportions gives the displayed constants. Thus equal, small angle windows at the two ends collect limiting proportions in the ratio $1/c$ while the junction lag stays fixed.
+
+`ARGUED` The exact exclusions for $Q_0=2,3$ leave a question for a finite-height experiment. Can rational preparations approach the corresponding prime reading while the gain stays at one? Take the rational circle slope $X=3/4$ and set $Y_*=(Q_0-1)/[X(Q_0+1)]$, which gives $4/9$ and $2/3$ respectively. The half-angle parameter $t_*=Y_*/(1+\sqrt{1+Y_*^2})$ is $(\sqrt{97}-9)/4$ or $(\sqrt{13}-3)/2$. For its positive continued-fraction convergents $p_j/q_j=t_j$, put
+$$
+Y_j=\frac{2t_j}{1-t_j^2},\qquad r_j=\frac{1+XY_j}{1-XY_j},\qquad e_j=\log r_j-\log Q_0.
+$$
+The unit circle coordinates for $Y_j$ are rational. For sufficiently large $j$, both native legs have positive length since $Y_j\to Y_*\ne X$ and $XY_*<1$. The lag is exactly $\log r_j$. The smooth map from $t$ to log lag has bounded derivative near $t_*$, so $0<|e_j|=O(q_j^{-2})$. In particular $r_j$ lies strictly between consecutive integers for all sufficiently large $j$.
+
+Normalize the mean squared phase distance $M_j(H)$ over positive zeros through $H$ by $D_j(H)=\pi N(H)(M_j(H)-2)/H$. For each of these fixed preparations, the Landau coefficient is zero. For each fixed cutoff, the finite sum is continuous in the lag. With $W=(\log Q_0)/\sqrt{Q_0}$ this gives
+$$
+\lim_{j\to\infty}\lim_{H\to\infty}D_j(H)=0,\qquad
+\lim_{H\to\infty}\lim_{j\to\infty}D_j(H)=W .
+$$
+More quantitatively, multiply the fixed-frequency Landau sum at $Q_0$ by the phase factor $e^{ie_j u}$ using partial summation, then take the real part. This gives $D_j(H)=W\operatorname{sinc}(He_j)+O_{Q_0}((1+H|e_j|)\log(2+H)/H)$, with $\operatorname{sinc}(0)=1$. If $H,q_j\to\infty$ with $H/q_j^2\to0$, the observed normalized coefficient tends to $W$. This approximation varies only the rational initial spinor.
+
 `MODEL` What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$.
 
 `ARGUED` In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
@@ -362,6 +423,70 @@ $$
 G=\frac B4\min\bigl(v-1,\max(u-v,1-u^{-1})\bigr).
 $$
 The choices $(u,v,1)$ and $(u^{-1},v,1)$ give normalized gaps $\min(u-v,v-1)$ and $\min(1-u^{-1},v-1)$. The other two choices have gap at most $1-v^{-1}$, smaller than the second of these gaps. For $\ell=(+++)$ the first two choices are realized at $r=(++-)$ and $(+-+)$, addresses $2310$ and $2730$. Selecting the better of those two thus tolerates exactly $\varepsilon<G/2$ in the worst case. There is no positive tolerance uniform over the entire clock range since $v\to1$ as $a\downarrow0$. In the rational $Q=13$ example, $B=405449/811801$, $C=701220/811801$. Both addresses attain $G=13981/1623602$.
+
+### Which clock-compatible preparations share a Hopf direction? {#square-ou-both-clock-branches-axis-readouts}
+
+`ARGUED` Fix the two ordered signed overlaps $0<a<b<1$ along the native route through $C_i q$ from $q$ to $C_k q$. Write $d=w^2-x^2-y^2+z^2$ for the signed direct overlap. For a unit quaternion, expansion gives $d-ab=4(wz-xy)(wz+xy)$. For these acute arcs, the junction tangents are orthogonal exactly when $d=ab$, which also gives equality of the direct and two-leg logarithmic clocks. There are two branches, $wz=xy$ and $wz=-xy$. Both branches have the four squared coordinates calculated above. Choose $w>0$ and set $s=\operatorname{sgn}x$ and $t=\operatorname{sgn}y$. On the branch $wz=\delta xy$, the sign of $z$ is $\delta st$. The eight sign choices give eight real projective spinors. If all four coordinate magnitudes are rational, all eight preparations are rational as well.
+
+Use the Hamilton convention $ij=k$ and express the rotated body axes $H_i(q)=qi\bar q$ and $H_j(q)=qj\bar q$ in the same spatial frame. Put $A=\sqrt{1-a^2}$ and $D=\sqrt{1-b^2}$. Multiplication gives $(H_i)_j=2(xy+wz)$, $(H_i)_k=2(xz-wy)$ and $(H_j)_k=2(yz+wx)$. Substituting the coordinate magnitudes yields
+$$
+\begin{array}{c|c|c}
+\delta & H_i(q) & H_j(q)\\ \hline
++1 & (a,stAD,-tbA) & (0,b,sD)\\
+-1 & (a,0,-tA) & (stAD,b,saD)
+\end{array}
+$$
+The four directions on the positive branch form the rectangle above. The four preparations on the negative branch give two new directions, each compatible with both signs of $s$. Observing the body axis $i$ therefore reveals six spatial directions in all.
+
+`MODEL` Measure the signed components of both rotated body axes along the oriented laboratory axis $k$. The magnitude of $(H_i)_k$ is either $bA$ or $A$, which identifies the branch, and its sign gives $-t$. The sign of $(H_j)_k$ gives $s$. For the rational $Q=13$ preparation above, $(a,b,A,D)=(60,780,899,451)/901$. Reversing the sign of $z$ alone switches rows. Using the calibrated signed return on a fresh copy for each labeled native address, the reconstruction below gives these components as $8\,\operatorname{mean}_{\ell,r} b_{\ell r}\ell_k r_i$ and $8\,\operatorname{mean}_{\ell,r} b_{\ell r}\ell_k r_j$, respectively. The clocks supply the overlaps, the spatial projections use the specified axes and frame, and a physical measurement requires a calibrated detector response to direction and sign.
+
+`ARGUED` If both component readings have error at most $\varepsilon$ and the clocks $a,b$ are exact, how accurately do the detectors have to be calibrated? The sharp threshold for recovering all eight preparations is
+$$
+r_*=\sqrt{1-b^2}\min\{a,(1-a)/2\}.
+$$
+Every reading with $\varepsilon<r_*$ determines one preparation. At $\varepsilon=r_*$ a reading can fit two. This error is measured on each reconstructed component in the chosen laboratory frame.
+
+On the two branches the absolute second component is respectively $D$ and $aD$. Its magnitude gives the branch when $\varepsilon<(1-a)D/2$. Its sign gives $s$ when $\varepsilon<aD$, and the first component gives $-t$ since its magnitude is at least $bA>aD$. For sharpness, the closest two centres on a single branch have $\ell^\infty$ separation $2aD$, attained by reversing $s$ on the negative branch at fixed $t$. Across the two branches, matching both signs gives coordinate gaps $(1-b)A$ and $(1-a)D$. The latter is larger since $a<b$, and every choice of signs has at least that separation in its second component. The midpoint of a closest pair is consistent with both candidates at half their separation. The limiting ambiguity switches at $a=1/3$ from a sign on the negative branch to the choice of branch.
+
+`CERT` For $Q=13$ the threshold is $27060/811801$ per component.
+
+`ARGUED` For a device that reconstructs components from the 64 labeled returns, a uniform bound $\delta$ on each return gives the sufficient component bound $8\delta$ by the signed averages above.
+
+`ARGUED` For the rational $Q=13$ clock, how many labeled measurements of the full spinor return are needed? Prepare a fresh copy at each of a fixed set $S$ of native addresses. Retain the signed-return reading $b_n$ in the normalization used above, with absolute error at most $\delta$ in each entry. For the eight candidates, the sharp threshold is
+$$
+\rho(S)=\tfrac12\min_{q\ne q'}\max_{n\in S}|b_n(q)-b_n(q')|.
+$$
+If $\delta<\rho(S)$, the error boxes of any two candidates are disjoint. At equality, the midpoint of a closest pair of reading vectors belongs to both boxes.
+
+`CERT` At $Q=13$ every single address gives identical readings for at least two candidates. Two fixed addresses already distinguish all eight with exact readings. The table gives the largest threshold among sets of each size and one set attaining it.
+
+| Number of addresses | Example $S$ | Largest $\rho(S)$ |
+|---|---|---|
+| $1$ | $\{1\}$ | $0$ |
+| $2$ | $\{1,5\}$ | $13981/3247204$ |
+| $3$ | $\{1,2,11\}$ | $2387/47753$ |
+| $4$ | $\{2,5,7,13\}$ | $196185/1623602$ |
+
+To reproduce the finite comparison, form the eight sign choices from the numerator $(1271,341,1189,319)$ over $1802$. For each address form its two sign vectors $\ell,r$ and calculate all eight values $(5+\ell^{\mathsf T}O_q r)/8$, with $O_q v=qv\bar q$. Take the 28 absolute pairwise differences in each row. The minimum of the column maxima over all 64 rows is $2(196185/1623602)$. At that target, mark a pair in a row when its difference reaches or exceeds the target. The 64 rows give eight distinct marked subsets. The largest unions of one, two, three and four subsets contain respectively $20,24,26,28$ pairs. Thus four fixed addresses attain the full catalogue's tolerance. The smaller thresholds in the table follow by taking the column maxima for each one-, two- and three-row choice in the same difference table.
+
+`MODEL` Each query uses a fresh identically prepared copy with known absolute error bound $\delta$. The instrument may choose the next address from previously observed returns. The [address-pairing criterion](#square-ou-eight-native-address-pairings) describes which pairs suffice for exact readings.
+
+`CERT` At $Q=13$, three adaptive queries suffice for every $0\le\delta<\rho=196185/1623602$ and are necessary in the worst case over this range. Number the eight candidates from $0$ to $7$ in lexicographic order on $(h,s,t)$, taking $+1$ before $-1$ in each position, with $wz=hxy$.
+
+`CERT` First query address $2$ and retain candidates whose predicted intervals contain the reading. The survivors lie within one of $\{0,6\},\{2,4\},\{1,3,5,7\}$. For either pair address $13$ separates its members. For the four-element set, query address $5$. Its survivors lie within $\{1,5\}$ or $\{3,7\}$, and address $7$ separates either pair.
+
+`ARGUED` For the lower bound, form the maximal candidate sets whose range of predicted values at an address is strictly below $2\rho$. On the real line a common report for a set of closed error intervals exists exactly when the range of their centres is at most $2\delta$. Finiteness lets one take a single $\delta<\rho$ sufficiently close to $\rho$ that all these ambiguous sets admit common reports. For each of the 64 first addresses, at least one such set contains, for every possible second address, a pair with separation below $2\rho$ there. Hence no two-query strategy works throughout $\delta<\rho$. At $\delta=\rho$, take a pair attaining the full catalogue minimum distance. Answer each query with the midpoint of its two predictions. Both candidates then give the same transcript at every step.
+
+### Which two native addresses distinguish the eight preparations? {#square-ou-eight-native-address-pairings}
+
+`ARGUED` Fix $0<a<b<1$ and direct signed overlap $ab$. Write $q=(w,v)$ with $w>0$ and $v=(x,y,z)$. All eight preparations have the same coordinate magnitudes. The branch is the sign of $xyz$. For any native address $(\ell,r)$, let $J=\operatorname{diag}(\ell_i r_i,\ell_j r_j,\ell_k r_k)$ and $S=(\det J)J$. Then $J\ell=r$, $Jr=\ell$, and $S$ is a proper rotation. Conjugating the inverse rotation $O_q^{\mathsf T}$ by $S$ gives the rotation of $q'=(w,-Sv)$. Since $S$ differs from $J$ by an overall sign,
+$$
+O_{q'}=J O_q^{\mathsf T}J,\qquad
+\ell^{\mathsf T}O_{q'}r=r^{\mathsf T}O_q^{\mathsf T}\ell=\ell^{\mathsf T}O_qr.
+$$
+Thus $q$ and $q'$ have the same signed return $(5+\ell^{\mathsf T}O_qr)/8$. The three diagonal entries of $-S$ have product $-1$, so $q'$ lies on the opposite branch. Applying the same transformation again gives $q$. Each address already distinguishes the four preparations on the positive branch. Consequently it takes exactly four values on the eight preparations, pairing each positive-branch state with its negative-branch partner.
+
+Two addresses give the same pairing precisely when their matrices $J$ agree up to sign. Indeed $J$ and $-J$ give the same $S$. Different $S$ give different partners for every preparation because all three coordinates of $v$ are nonzero. Each of the four classes contains 16 addresses. To obtain any fixed $J$, choose one of eight left triples $\ell$ and set $r=J\ell$, and $-J$ supplies eight more. Two exact labeled returns distinguish all eight preparations precisely when the addresses belong to different classes. Of the $\binom{64}{2}=2016$ unordered pairs, $\binom42\,16^2=1536$ do so. The four distinct partners of a given preparation exhaust the opposite branch, so any two preparations on opposite branches agree at exactly 16 addresses, one entire class.
 
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
