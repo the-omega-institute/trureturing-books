@@ -113,6 +113,65 @@ omitting the last term for $D=0$, the rates lie in $[15/8,5]$ and $\|\xi\|_\inft
 
 Scale each of the six independent coefficients as $h^{11-n}$ times a free variable, where $n$ is the starting power. At any fixed six nodes, divide the six reading differences by $h^{11}$. At $h=0$ they extend analytically to an affine map. The linear part has columns given by the six divided differences of $s^n$, for $n=3,4,5,6,7,9$, times nonzero factors. Factoring a cube at each node leaves the powers $0,1,2,3,4,6$. The remainder of $x^6$ modulo the six-node polynomial has fifth-degree coefficient $\sum_{i=1}^6 s_i$. The divided-difference matrix is therefore invertible, including at repeated nodes. The implicit function theorem gives exact agreement in six readings, and the conditional masses tend to the strictly positive starting values as $h\to0$. Seven readings give the uniform bound for sufficiently small couplings. Six readings admit exact agreement within the same class. The calculation assumes the fixed shape marginal, equal coupling magnitudes with opposite signs, and rate gaps bounded on the $h^2$ scale. The full coupling window up to $10^{-3}$, comparisons with unequal magnitudes or rate marginals, and the connection to the radial power $1920$ and continuous shape law of the physical $4^4$ lattice remain open.
 
+## Narrowest band for six matching readings with separate rate marginals {#sec-ou-appa-regge-narrowest-band}
+
+**Hand derivation (ARGUED).** Take radial power $k=1$, volume $v=V$, shape $T=S_R/\sqrt v$, the marginal $\Pr(T=-1)=2/3$, $\Pr(T=2)=1/3$, and equal-magnitude opposite couplings $\beta_\pm=\pm h$. Each branch chooses up to three slots in $[0,D]$ for $U$, with compensated rates $7/2+h^2U$. Both conditional shape laws in a branch use its slots. Fix six distinct shifts $b_j>-7/2$ and require $m_+(b_j)=m_-(b_j)$ at all six. Write $D_{\min}(h)$ for the smallest feasible $D$. Set $t=b+7/2$, $s=t^{-1/2}$, $z=h\sqrt v$, and $w=z^2$. The kernel is $H_\pm(z)=\mathbb E_\pm e^{\pm Tz-(1+U)z^2}$, the partition function is $Z_\pm(b)=\int_0^\infty e^{-tv}H_\pm(h\sqrt v)\,dv$, and the reading is $m_\pm=-\partial_b\log Z_\pm$.
+
+**Six equations.** Write $A_\pm(w)=\mathbb E_\pm(e^{-wU}\mid T=-1)$ and $B_\pm(w)=\mathbb E_\pm(e^{-wU}\mid T=2)$. A bar denotes the branch average, and $a,d$ are the half-differences of $A,B$. Subtracting the two expressions for $H_\pm$ gives
+
+$$
+H_+-H_-=\tfrac43 e^{-w}\sinh z(\cosh z\,\bar B-\bar A)+\tfrac23 e^{-w}(2\cosh z\,a+\cosh(2z)d).
+$$
+
+Substitute $y=tv$ to obtain $Z_\pm=t^{-1}Q_\pm(hs)$. Coefficient $n$ in $H_\pm$ is multiplied by $\Gamma(1+n/2)$ to obtain $Q_\pm$. For bounded rates and a small complex disk, a common majorant $C_0 e^{-y/2+C_1\sqrt y}$ justifies termwise integration. $Q_\pm(0)=1$ and the linear term vanishes. Set $c_n=(n/2)[z^n]\log(Q_+/Q_-)$, $V_n=(s_j^{n+2})_j$, and $M=(V_2,\ldots,V_7)$. Apply $M^{-1}$ to the six differences and divide row $n$ by $h^n$ to obtain
+
+$$
+G_n=c_n+\sum_{\ell\ge8}h^{\ell-n}(M^{-1}V_\ell)_nc_\ell=0,\qquad 2\le n\le7.
+$$
+
+Factoring $s_j^4$ from each row leaves a Vandermonde matrix. Each $G_n$ is analytic at $h=0$. The change from kernel difference coefficients to $c_n$ is invertible and triangular, with lower terms entering from at least two degrees below.
+
+**Critical conditional laws.** Let $W$ be a sum of independent exponential variables of means $4/(\pi^2(2j-1)^2)$. Its Laplace transform is $1/\cosh\sqrt w$ by the [hyperbolic cosine product](https://dlmf.nist.gov/4.36.E2). Coefficient multiplication gives moments zero through four as $1,1/2,5/12,61/120,277/336$. Let $U_A,U_B$ have the averaged conditional laws, with $W$ independent. At zero coupling the odd rows $G_3,G_5,G_7$ require matching the first three moments of $U_A+W$ and $U_B$. Let $r<R$ be the roots of $u^2-9u/5+29/60$ and set $C=5/12-r+r^2$. For $p(u)=(u-r)^2(u-R)$,
+
+$$
+\mathbb E p(W+u)=u\,B(u),\qquad B(u)=u^2-(3/10+r)u+4r/5-1/15.
+$$
+
+Completing the square gives $B(u)>0$. For $D\le R$ we have $p(U_B)\le0$, so $U_A=0$ and $U_B$ uses only $r,R$. The even row $G_2$ gives the same first moment in the high-shape law of each branch. Each puts mass $\omega=(1/2-r)/(R-r)$ at $R$. The fourth-moment deficit is $\mathbb E[(W-r)^2(W-R)^2]=349/3150$, denoted by $M_4$. Also $\omega(R-r)^2=C$.
+
+**Analytic branches.** In each branch use the lowest slot, the low-shape masses at the middle and top slots, and the high-shape mass at the lowest slot as the nonnegative free parameters $\mathbf x$. The six remaining unknowns are the middle and top slots and the high-shape middle mass in each branch. At zero coupling the odd and even rows determine the average and half-difference of the first three high-shape moments successively, with nonzero diagonal entries. The first-three-moment Jacobian in each branch is invertible. A cubic polynomial annihilating its three columns has zero derivatives and the same value at $r,R$. Subtracting that value gives two double roots. The implicit function theorem gives analytic top slots $D_\pm(h,\mathbf x)$.
+
+Along $\mathbf x=0$, the unknowns are within $O(h^2)$ of their critical values because $c_8=0$ at the critical point. For the odd rows, the diagonal coefficient on moment deficit $i$ is $(-1)^{i+1}L_i$, where $L_i=2(2i+1)\Gamma(i+3/2)/(3i!)$. Let $e_i$ be the elementary symmetric functions of the six $s_j$. The fifth- and fourth-degree terms of the remainder of $s^7$ modulo the node polynomial have coefficients $H_2=e_1^2-e_2$ and $J_6=e_3-e_1e_2$. Reversing the sign of $h$ exchanges the branches, so the even coefficient $c_8=O(h^3)$, while $c_9=-L_4M_4+O(h^2)$. Thus $G_7,G_6$ give $c_7=L_4M_4H_2 h^2+O(h^4)$ and $c_6=L_4M_4J_6 h^3+O(h^4)$. The lower odd terms from $G_3,G_5$ are $O(h^4)$, and the lower even terms from $G_2,G_4$ are $O(h^5)$. At the critical law the derivative of the high-shape expectation of $p$ with respect to the top slot is $C$. The coefficient of its third half-difference moment in $c_6$ is $-2$. Consequently
+
+$$
+D_\pm(h,0)=R-\kappa h^2\pm d_0 h^3+O(h^4),\qquad
+\kappa=\frac{81M_4H_2}{56C},\quad d_0=-\frac{M_4 L_4 J_6}{2C}>0.
+$$
+
+**Strict minimization.** Write $A=(D_++D_-)/2,\ J=(D_+-D_-)/2$. At $(0,0)$, the first three even equations give $d_1=-2a_1,\ d_2=-2a_2-6a_1,\ d_3=-2a_3-9a_2-57a_1/2$, where $a_i,d_i$ are the two conditional half-difference moment variations. Substituting them into $p$ and writing $S=r+R,\ P=rR$ gives
+
+$$
+F(u)=2u^2+(9-2(S+r))u+57/2-6(S+r)+2(P+rS).
+$$
+
+For branch $\sigma=\pm1$, increasing low-shape mass at $r,R$ gives $(C A_i,C J_i)=(gB(u),-\sigma gF(u))/2$, where $g=u$. Moving the lowest slot uses $u=0,g=1$. Increasing the high-shape mass at the lowest slot gives $(C A_i,C J_i)=r^2R(1,\sigma)/2$. The same formulas follow from the Jacobian of the six kernel coefficients.
+
+Let $x_*$ be the positive branch's low-shape mass at the middle slot, and set $\eta=B(r)/F(r)$. Using $0.32845239<r<0.32845240$ gives $0<\eta<1$ and $C(A_i+\eta J_i)>1/100$ for the other seven coordinates. The intervals for $B(0),B(r),B(R)$ are $(.195,.197),(.097,.099),(1.430,1.450)$. Those for $F$ are $(17.870,17.890),(19.640,19.670),(29.170,29.210)$. The opposite branch's middle-slot direction has margin $rB(r)$, and the high-shape directions have margin at least $r^2R(1-\eta)/2$.
+
+Since $J_*(0,0)<0$, solving $J=0$ along the $x_*$ axis gives the unique positive mass $x_*(h)=2Cd_0 h^3/(rF(r))+O(h^4)$. Denote the solution by $\mathbf x_e$. For any nearby nonnegative $\mathbf x$, move along the axis from $\mathbf x_e$ to the $x_*$ coordinate of $\mathbf x$. Take the secant ratio $\lambda=-\Delta A/\Delta J$ on this segment, using the derivative ratio for a segment of zero length. It stays close to $\eta$, so $0<\lambda<1$. Then add the remaining coordinates along a line segment. All those derivatives $\partial_i(A+\lambda J)$ have a common positive lower bound $c$ in a small box. It follows that
+
+$$
+A(\mathbf x)+|J(\mathbf x)|-A(\mathbf x_e)\ge c\sum_{i\ne *} x_i+(1-\lambda)|J(\mathbf x)|.
+$$
+
+Attaining the minimum forces the other coordinates to vanish and recovers the unique point on the axis with equal top slots. For sufficiently small positive $h$, the common top slot along $\mathbf x_e$ lies below $R$. In the compact domain of slots and weights, every limit of minimizers satisfies the critical moment conditions and has positive joint mass at all three slots. Every global minimizer therefore eventually lies in the box. The minimizing joint laws are unique with the slots in increasing order, and the minimum band is
+
+$$
+D_{\min}(h)=R-\kappa h^2+\chi h^3+O(h^4),\qquad \chi=d_0 B(r)/F(r).
+$$
+
+The original six shifts give $\kappa=2.32014014849\ldots$ and $\chi=0.05780019593\ldots$. The physical band of compensated rates has width $h^2D_{\min}(h)$. The result holds for fixed shifts and sufficiently small positive $h$. Deriving the shape law of the periodic lattice remains a separate problem.
+
 **Sharp separation with three common slots (hand derivation, `ARGUED`).** Use the two-point marginal of Section 10.2.2 and fix $k>0,\ L\ge2$. Both signs share the joint law of $Y,T$ with at most three slots in $[-L,L]$ for $Y$ and bare rate $7/2+(1-Y)h^2$. For $b\ge-7/4,\ 0<h\le10^{-3},\ Lh^2\le3/2$, the total real rate in the integral is at least $1/4$. The asymptotics and exact separation below also require sufficiently small $h$ for fixed $k,L$, uniformly in the layout.
 
 Put $w=(b+7/2)^{-1}$ and $H(z)=\mathbb E e^{Tz+(Y-1)z^2}$. The partitions are $\Gamma(k)w^k Q(\pm h\sqrt w)$, where $Q(z)=\mathbb EH(z\sqrt G)$ and $G$ is an independent unit-rate Gamma($k$) variable. On a small complex disk the integral is dominated by a constant times $y^{k-1}e^{-y/2+2\rho\sqrt y}$, so the $n$-th coefficient gains the factor $\Gamma(k+n/2)/\Gamma(k)$, and $Q(0)=1$. The negative shift derivatives of the logarithms and $\mathbb ET=0$ give $F_h=w^{-5/2}(m_+-m_-)=\sum_{i=1}^5 h^{2i+1} c_i w^{i-1}+O_{k,L}(h^{13})$, uniformly on $|w|\le1$.
