@@ -453,7 +453,45 @@ A forward meridian has $du/ds=1$. On an oblique leg with changing azimuth and po
 
 Parallel transport distinguishes the two paths. Let $\varphi_1(x),\varphi_2(x)$ denote their azimuths. Both vanish at the endpoints, so integration by parts gives $\int_0^D f''(u(x))f(u(x))[\varphi_1(x)-\varphi_2(x)]\,dx$ for the difference of the transport angles. The first azimuth has integral $D^2/4$. The second is antisymmetric about the midpoint and has integral zero. The leading term of the angle difference is therefore $f''(u_0)f(u_0)D^2/4$, with remainder $O(D^3)$. On the regular boundary $f''(u_0)f(u_0)<0$, so the difference persists at small positive scales. [Parallel transport in the actual section](#ou-actual-body-holonomy-transport)
 
-If a clock adds under concatenation and agrees on paths with the same endpoints, fix a common start and define $F$ at each reachable point as the clock reading from that start. Wherever the paths can be concatenated, a leg between two reachable points reads the difference of their $F$ values. A smooth local one-form for this clock is $dF$. The one- and two-join routes below return to their initial $u$. Their monotone time is the external coordinate $t$ of a static product spacetime. Their carried clocks accrue $\int\sqrt{1-v(t)^2/c^2}\,dt$, where $v(t)$ is actual spatial speed.
+If a clock adds under concatenation and agrees on paths with the same endpoints, fix a common start and define $F$ at each reachable point as the clock reading from that start. Wherever the paths can be concatenated, a leg between two reachable points reads the difference of their $F$ values. A smooth local one-form for this clock is $dF$. The one- and two-join routes in the waist example below return to their initial $u$. Their monotone time is the external coordinate $t$ of a static product spacetime. Their carried clocks accrue $\int\sqrt{1-v(t)^2/c^2}\,dt$, where $v(t)$ is actual spatial speed.
+
+### Can the full clock-rate profile count right joins? {#ou-body-equal-clock-rate-geodesics}
+
+`ARGUED` On the regular two-dimensional section of the actual boundary, let a dot denote differentiation in arclength $s$. Inverting the causal coordinate and using unit speed recovers the meridian position and velocity and the magnitude of the azimuthal velocity component.
+
+$$
+u=\frac{1}{\sqrt2}\arcsin\frac{2U-1}{\sqrt2},\qquad
+\dot u=\frac{\dot U}{\cos(\sqrt2u)},\qquad
+f(u)|\dot\varphi|=\sqrt{1-\dot u^2}.
+$$
+
+At a join take one-sided derivatives. The sign of the azimuthal component remains undetermined. Even with both endpoints known, that sign can change the number of right joins.
+
+Take $a>0$ sufficiently small and put $p=f(a)/\sqrt2$. Since $f(3a)\to f(0)>f(0)/\sqrt2$ and $f$ decreases strictly with $|u|$, we have $f>p$ throughout $|u|\le3a$. Put
+
+$$
+H(u)=\frac{p}{f(u)\sqrt{f(u)^2-p^2}},\qquad
+I=\int_{-a}^{a}H(u)\,du.
+$$
+
+$H$ is positive, even and strictly increasing with $|u|$. Its integral over $[a,3a]$ strictly exceeds $I$ on the equally long interval $[-a,a]$. Hence there is a unique $a<b<3a$ with $\int_a^b H=I$, and symmetry gives $\int_{-b}^{-a}H=I$ as well.
+
+Start at $(-b,0)$ and take $d\varphi/du=\sigma H$ on the three intervals cut out by $-b,-a,a,b$. Give route $\Gamma_1$ the signs $(+,+,-)$ and $\Gamma_2$ the signs $(+,-,+)$. All three unsigned azimuth increments equal $I$, so both routes end at $(b,I)$. Each constant-sign leg satisfies Clairaut's equation $f^2\dot\varphi=\sigma p$ and $\dot u=\sqrt{1-p^2/f^2}>0$. Differentiation gives $\ddot u=ff'\dot\varphi^2$, so the legs are intrinsic geodesics in the actual totally geodesic section. They can be made arbitrarily short by shrinking $a$. At $u=\pm a$ the two unit tangents have components $(1,\pm1)/\sqrt2$ in the frame $(e_1,e_2)$ and are perpendicular. Thus $\Gamma_1$ passes smoothly through $-a$ and turns only at $a$. Route $\Gamma_2$ turns at both.
+
+Both routes start at the same $u$ and have the same $ds/du=(1-p^2/f^2)^{-1/2}$. They therefore share their total length and the functions $u(s)$, $U(s)$ and $\dot U(s)>0$ over the entire arclength interval, including the clock rates on both sides of each turn. Every AXIOM-Ω reading computed solely from the common endpoint pair agrees. In the static product spacetime $-c^2dt^2+g_B$, prescribe instantaneous turns and the same constant actual speed $0<v<c$. At every arclength $s$, both external elapsed times are $t(s)=s/v$ and both carried clocks read $\tau(s)=(s/v)\sqrt{1-v^2/c^2}$. A separate short-geodesic construction matches total length and the normal-clock product together. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
+
+At the common point $(-a,I)$, probe the outgoing unit tangent along $e_2$. The two readings are $+1/\sqrt2$ and $-1/\sqrt2$, a gap of $\sqrt2$. A closed absolute-error bound $\varepsilon$ guarantees discrimination exactly when $\varepsilon<1/\sqrt2$. At equality both routes can report zero. At the common endpoint the incoming probe along $e_2$ reads $-p/f(b)$ and $+p/f(b)$, respectively.
+
+For a probe carried by parallel transport, put $Q(u)=\arccos(p/f(u))$, so $Q'=f'H$. Each leg turns a parallel vector by $-\int f'\,d\varphi=-\sigma\Delta Q$. Since $Q$ is even and $Q(a)=\pi/4$, the transport angles are $-J$ on $\Gamma_1$ and zero on $\Gamma_2$. Going out along $\Gamma_2$ and back along reversed $\Gamma_1$, the comparison $P_1^{-1}P_2$ rotates the section through the positive angle
+
+$$
+J=\frac{\pi}{2}-2\arccos\frac{p}{f(b)}\in(0,\pi/2),\qquad
+\sin J=\frac{f(a)^2}{f(b)^2}-1.
+$$
+
+Uniformly on the three intervals $H=1/f(0)+O(a^2)$, so the equal integrals give $b=3a+O(a^3)$. Expanding $f(u)=f(0)-u^2/\sqrt2+O(u^4)$ gives $J=8\sqrt2\,a^2/f(0)+O(a^4)$. Preparing $e_1$ and reading along $e_2$ gives $\sin J$ for the comparison and zero for a retraced route. The closed error intervals first meet at radius $\sin J/2$. Aligning the section normal with a cube face axis allows the complete gate spectrum or the mean of its largest eight scores to measure this rotation as in the waist example. Executing the spatial geodesic legs with native gates would require preparations, instructions and timings for the legs. [Gate readouts in the waist example](#ou-waist-one-two-right-joins)
+
+If a common ordinate $\gamma$ encodes the accumulated coordinate clock $C(s)=U(s)-U(0)$, the phases $e^{i\gamma C(s)}$ agree pointwise. Using a common pair of ordinates also gives identical phase ratios, so averaging the paired readings preserves equality. When actual zero ordinates supply gate addresses, the fixed-depth six-prime law uses the book's classical RH theorem [@thm-ou-ch03-imported-rh] and counts positive ordinates with analytic multiplicity. [Six-prime gate-word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 ## One and two right joins on the actual boundary {#ou-waist-one-two-right-joins}
 
