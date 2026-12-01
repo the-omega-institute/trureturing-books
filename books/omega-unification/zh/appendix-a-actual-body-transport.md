@@ -175,6 +175,24 @@ $$
 
 对连续物理时间位置路径，[完整位置代数的判据](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction)另在局部绝对连续等假设下给出结论；这里固定两指令核的精确配对不使用连续性或速度假设。
 
+### 有限条件零点频率读数恢复固有时 {#ou-actual-body-finite-frequency-clock}
+
+`ARGUED` 固定一条正则弧体子午线，把 RH 作为输入并选有限个实临界线零点纵坐标 $\Gamma$。规定有符号报告高度属于固定区间上的实空间 $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$，维数记为 $d$。这给出预先限定的有限频率高度模型。高度为 $z$ 时，圆盘半径为 $\sqrt{1-z^2}$，沿正则子午线的弧体速度平方为 $z'^2/[8(1-z^2)]$。
+
+若完整计时报告处处相差至多 $\delta$，则两高度平方相差至多 $2\delta$。在固定的解析空间内，两个上确界范数为一的函数之积，其上确界范数有严格正下界。单位球面紧，两个非零解析函数的乘积无法恒为零。此固定空间上的求导也有界。将这两点用于 $f=z_1+z_2$、$g=z_1-z_2$，得到 $\|z_1'^2-z_2'^2\|_\infty=O(\delta)$。保持与尖点的距离和固定亚光速余量后，固有时之差为 $O(\delta)$。若允许将固定非恒定零端点波形 $f$ 作小比例缩放，零高度与 $af$ 的圆盘差为 $a^2$ 阶，固有时差为 $a^2\int(f')^2/16+O(a^4)$，取到线性阶。[固定频率的时钟界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305531519)
+
+这一结论也有有限观测形式。记 $\Phi(t)$ 为 $V$ 的基在时刻 $t$ 的取值向量。选 $2d-1$ 个时刻，使任意 $d$ 个取值向量线性独立。每个对应取值行列式是时刻组的非零解析函数，所以一般位置的时刻满足此条件。记 $\sigma$ 为所有 $d$ 行矩阵的最小奇异值中的最小值。系数向量为 $c_f$ 的函数至少有 $d$ 项采样值满足 $|f(t_j)|\ge\sigma\|c_f\|_2/\sqrt d$。$f,g$ 的两个大值下标集必相交，因此
+$$
+\|c_f\|_2\|c_g\|_2\le(d/\sigma^2)\max_j|f(t_j)g(t_j)|.
+$$
+取高度和与高度差，采样圆盘差控制全区间上的 $z_1^2-z_2^2$ 和 $z_1'^2-z_2'^2$。固有时仍有线性误差界，精确采样可恢复高度至一个全程反射。[有限幅值观测](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305579379)
+
+当 $d\ge2$ 时，一般位置的 $2d-2$ 个固定时刻甚至无法确定固有时。把时刻分成两个长为 $d-1$ 的列表，各自用带符号的取值矩阵子式得到非零核函数 $f,g$。高度 $a(f+g)$ 和 $a(f-g)$ 的采样幅值相同，固有时差却为 $-a^2\int f'g'/4+O(a^4)$。积分是两列表的非零解析函数，因为在满秩的相同列表上等于 $\int(f')^2>0$。故一般位置的互异时刻使积分非零。这个下界适用于允许上述两个小系数波形、且有符号端点自由的制备类。[一般位置固定时刻的下界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305606600)
+
+只取一个正纵坐标 $\gamma$ 时，令时长 $L=2\pi/\gamma$，取半角正切 $p=0,1/2,1,2,-1$ 的五个时刻，末项用相位 $3\pi/2$。各基取值行为 $(1,(1-p^2)/(1+p^2),2p/(1+p^2))$。三行矩阵的最小绝对行列式为 $6/25$，由于 Frobenius 范数平方为六，其最小奇异值至少为 $2/25$。在前四个时刻，$f=-1+\cos(\gamma t)+\sin(\gamma t)$ 与 $g=-4/5+\sin(\gamma t)$ 分别在互补的两对时刻为零。高度 $a(f+g)$ 和 $a(g-f)$ 的四个圆盘报告与有符号首末端点相同，固有时差却为 $-\pi\gamma a^2/4+O(a^4)$。[单纵坐标的精确重放](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305713452)
+
+若实验可从增长的截断 $\Lambda$ 以下选一个实际纵坐标，固有时误差会换阶。以腰部静止报告为基准，对单频高度给定一致的 $C^{3,1}$ 预算。在 $\min(\Lambda,\delta^{-1/8})$ 增长时，圆盘差为 $\delta$ 的最大固有时亏损阶为 $\min(\Lambda^2\delta,\delta^{3/4})$。高度振幅为 $O(\sqrt\delta)$。对充分高的频率，用一个完整周期可把导数界为 $O(\Lambda\sqrt\delta)$，四点插值同时给出 $O(\delta^{3/8})$。取高度 $a[\cos(\gamma(t-L/2))-\cos(\gamma L/2)]$ 达到这一阶。这里 $a$ 的阶为 $\sqrt\delta$，$\gamma$ 与 $\min(\Lambda,c_0a^{-1/4})$ 同阶，固定正数 $c_0$ 充分小。在 RH 输入下，经典零点计数保证这样的实际纵坐标存在。两有符号端点都在腰部，固有时亏损渐近于 $La^2\gamma^2/32$。[实际零点截断估计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305897123)
+
 ## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
 
 见专题附录中的[短正交双路的实际边界输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)。
