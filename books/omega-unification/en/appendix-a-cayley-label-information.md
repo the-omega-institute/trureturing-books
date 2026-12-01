@@ -221,6 +221,26 @@ For equal gains $x=y=h\Gamma$, write $C=\eta/(2Z)$ as above. The distance to $4\
 
 If the gains are $h\Gamma_1,h\Gamma_2$ with independent draws from the same centered law, the two signed products instead require the full stepwise leading cost. To see this, the scaled saving $2\tau(Q_{\rm step}-Q_{\rm end})$ equals $4\pi(r+s-2\pi)_+$. The positive part is at most $\min(r,s)$ and vanishes unless $r\ge\pi$ or $s\ge\pi$. Here $\Pr(r\ge\pi)=O(h\log(1/h))$ by the Poisson tail, while $\mathbb Er\to0$ by bounded convergence. Independence bounds the expected positive part by $2\Pr(r\ge\pi)\mathbb Er=o(h\log(1/h))$. Thus the phase information retained by the apparatus and the coupling of its gains both affect its leading control cost.
 
+### Can a sweep of the actuator speed recover the zero heights? {#ou-corner-speed-cap-scan}
+
+`MODEL` In the [four-slot comparison](#ou-corner-quadratic-control), fix the gain $g>0$ and write $h=g\alpha$. Consider an actuator that follows a shortest rotation toward the requested orientation. It stops on reaching that orientation or on using the maximum angle allowed in the slot, whichever comes first. Set that maximum angle to $hH<\pi$, with $H>0$ adjustable. The speed limit is $hH/(4\tau)$ and tends to $gH/(4K)$ at fixed $H$ as the arc shrinks. The four slots take $16\tau$. Compare both orders in one calibrated reference frame. Vary $H$ between settings, holding $h$, the geometry and the sampling weights fixed. All prepared ordinates contribute, including the ones whose requested rotation exceeds the limit. Use the same signed representative of each rotation in both orders, choosing ties consistently.
+
+`ARGUED` Use [the classical critical-line result](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) to locate the zeros. Let $X=|\Gamma|$ in the full centered Poisson preparation and $F_h=\operatorname{dist}(h\Gamma,2\pi\mathbb Z)/h$. Each of the four steps now uses the principal angle $h\min(F_h,H)$. For the signed scalar $W_c$ read from the two consistently lifted products and the geometric factor $u=1-a^4$, the exact mean curve is
+$$
+L_h(H)=\frac{8\,\mathbb E(1-W_c)}{u h^4}
+=\mathbb E k_h(\min(F_h,H)),\qquad k_h(x)=\frac{16}{h^4}\sin^4(hx/2).
+$$
+Writing this mean as $\int_0^H k'_h(x)\Pr(F_h>x)\,dx$ gives its two slopes. The right derivative divided by $k'_h(H)$ is $\Pr(F_h>H)$, and the left gives $\Pr(F_h\ge H)$. Here $k'_h(H)=32\sin^3(hH/2)\cos(hH/2)/h^3$ is positive. Thus a finite-scale scan resolves the magnitudes folded modulo a full turn.
+
+For every fixed ordinate, $F_h=X$ once $hX<\pi$. The integrand in the expectation is bounded by $H^4$. Taking $h\downarrow0$ therefore gives
+$$
+L(H)=\mathbb E\min(X,H)^4=4\int_0^H x^3\Pr(X>x)\,dx,\qquad
+\Pr(X=H)=\frac{L'_-(H)-L'_+(H)}{4H^3}.
+$$
+The jump between the one-sided slopes of the ideal mean curve recovers the paired probability at each height. For known Poisson width $\eta$ and normalizer $Z$, a positive zero of multiplicity $m$ has paired mass $2m\eta/[Z(\eta^2+H^2)]$. Below the first positive zero the curve already grows as $H^4$ and its two slopes agree. The scan retains the magnitude of the ordinate. Pairing erases its sign.
+
+The [positive zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) also controls the finite-scale ambiguity. Fix $H_0>0$ and take $hH_0<\pi$. For $0<H\le H_0$, a height $X>H$ counted as $F_h\le H$ lies within $H_0$ of some $2\pi j/h$ with integer $j\ge1$. Each interval has $O_{H_0}(\log(2+j/h))$ zeros counted with multiplicity, by subtracting the counting formula at its ends. Each paired Poisson weight per occurrence is $O(h^2/j^2)$. Summing over $j$ bounds the probability of this ambiguity by $O_{H_0}(h^2\log(1/h))$, uniformly in the scan range. The same estimate holds with strict and weak inequalities interchanged. It bounds the error in each slope after division by $k'_h(H)$, relative to the corresponding tail of $X$. These formulas concern the ensemble mean. Estimating one-sided slopes from finitely many noisy readings asks for an additional statistical model.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
