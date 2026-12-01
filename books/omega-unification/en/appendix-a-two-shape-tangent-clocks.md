@@ -1,6 +1,96 @@
-# Tangent-plane clocks from two right triangles
+# G.11 Tangent-Plane Clocks from Two Right Triangles
 
 In a Euclidean tangent plane, measure the displacements along two perpendicular legs and add their readings. Compare the sum with the reading of the direct displacement. The tests require equality as the two legs rotate together or change scale together. [The two-shape experiment in Chapter 3](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-two-shape-clock-readings)
+
+## Calibrating a translated chart from signed flux {#ou-chart-flux-translations}
+
+Use the translated disks in the [Poisson clock experiments](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+
+`MODEL` Translating the chart disk changes the calibration for interpreting that arithmetic phase. Let its complex center be $c$ and its radius $R>0$. The region between the upper outer arc and the S-arc decreases strictly by inclusion as $p$ runs from zero to one. Its Hopf curvature flux therefore runs from the whole disk flux down to zero. Rotational invariance about the chart origin gives the whole flux as
+
+$$
+T_c=2J(|c|,R)=\pi(1-h),\qquad
+h=\frac{1+|c|^2-R^2}{\sqrt{(1+|c|^2-R^2)^2+4R^2}}.
+$$
+
+A transverse direction identifies every interior split exactly when $R^2\le1+|c|^2$. At equality the disk maps stereographically to a hemisphere.
+
+For a split-independent phase test, now pair the experiment at center $c$ and split $p$ with the one at center $-c$ and split $1-p$. Central inversion interchanges the complementary regions and preserves the curvature form. Their fiber angles add to $T_c$, so in the detector coordinate $j\mapsto1,\ k\mapsto i$ their product is $e^{-2iT_c}=e^{2\pi i h}$. Since $|h|<1$, this product equals one precisely at $R^2=1+|c|^2$. For a test coordinate $\rho=\beta+i\gamma$ with $R=|(\rho-1)/\rho|$ and $\beta<1/2$, an offset of magnitude $\sqrt{1-2\beta}/|\rho|$ gives that same reading. For example $\rho=1/4+2i$ gives $R^2=73/65$ and $|c|^2=8/65$. Thus using unit product to identify the critical line also requires calibrating the center. The example specifies a complex test point.
+
+`MODEL` Four fixed translations suffice to calibrate an unknown planar chart center $c$ and radius $R$ from **signed fiber phases**. At each known displacement $z$, compare the two outer semicircles using the same S-arc as the intermediate reference. Adding the two complementary fluxes removes the split and gives the full disk phase $e^{-iT}$. Since $0<T<2\pi$, this phase determines $T$. With $h=1-T/\pi$ form the reading
+
+$$
+Y(z)=\frac{2h}{\sqrt{1-h^2}}=\frac{1+|c+z|^2-R^2}{R}.
+$$
+
+Take $z=0,\ell,-\ell,i\ell$ with known $\ell>0$. The second difference $Y(\ell)+Y(-\ell)-2Y(0)=2\ell^2/R$ determines $R$. The difference of the two horizontal readings then gives $\Re c$, and $Y(i\ell)-Y(0)$ gives $\Im c$.
+
+`ARGUED` Four is the minimum for a fixed translation design covering all centers and radii. For any three noncollinear placements write $z=o+w$, where $|w|=r$ is their common circumradius. Fix $v=(c+o)/R$ with $|v|>1$. All three readings can then be written as $2v\cdot w+(1+r^2)/R+(|v|^2-1)R$. Thus two distinct positive radii with product $(1+r^2)/(|v|^2-1)$ give identical data after choosing $c=Rv-o$ for each. Three collinear placements admit a mirror ambiguity. For an exact example, the placements $0,1,i$ give identical readings at $(c,R)=(0,1/2)$ and $(c,R)=((5+5i)/2,3)$. The additional placement $-1$ separates them. This use of phase requires a signed fiber reference or independent knowledge of the phase branch.
+
+`MODEL` In the same complex detector coordinate each translated whole-circle reading gives $e^{-2iT(z)}=e^{2\pi i h(z)}$. Four adaptively chosen placements recover the center and radius in exact data, even without a fiber reference. Start at $0,1,i$. Each phase admits at most two lifts $h\in(-1,1)$. For each lift triple compute $Y$ as above. Differences of the three readings determine $v$ in the circumcircle formula, and its constant term gives a quadratic in $R$ with at most two positive roots. This leaves at most 16 candidate charts. Choose a fourth translation far enough for every candidate to have $h>0$. There the phase distinguishes all distinct $Y$ values. The equality of $Y$ for any pair of distinct candidate charts describes a circle, a line, or the empty set. Choose the translation outside their finite union. This design needs exact phases and allows arbitrarily large translations.
+
+`ARGUED` Three adaptive placements cannot work for all charts, even with the full signed flux. Give the first two distinct placements the same reading $Y=L>0$. In coordinates with placements $(\pm d/2,0)$ the consistent centers $(0,y)$ have radii satisfying $y^2=R^2+LR-1-d^2/4$, with one positive $R(y)$ for each real $y$. The first two readings fix the third placement $(u,b)$. Its excess over $L$ is $g(y)=(D+2by)/R(y)$, where $D=u^2+b^2-d^2/4$. For $b=0$ the two center signs agree in every reading. Orient the vertical axis so that otherwise $b>0$. The limits of $g$ at the two ends are $-2b$ and $2b$. Its leading corrections there are $(D-bL)/|y|$ and $(D+bL)/|y|$, respectively. Since $bL>0$, at least one tail extends beyond the interval between the limits. A continuous injective real function would be strictly increasing between those limits. Thus two charts give an identical three-reading history. Repeated placements add no information.
+
+## Inferring the clock rate from splits of an S-arc {#ou-s-arc-clock-calibration}
+
+Consider the complementary semicircles in the [same clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+
+`ARGUED` Conversely, which clocks make every S-arc take the same time as the outer semicircle? Suppose a semicircle reading depends only on its radius $r$ and its direction of bending. Write the two nonnegative readings as $T_+(r),T_-(r)$ and add readings when arcs join. Every pair of positive radii must obey $T_+(r+s)=T_+(r)+T_-(s)$. Exchanging $r,s$ shows that $T_+-T_-$ is a constant $C$, so $T_-$ is additive. A nonnegative additive function is monotone, and rational approximation gives $T_-(r)=Kr$, $T_+(r)=Kr+C$ with $K,C\ge0$. Requiring the mirrored split to give equal times forces $C=0$. If the local reading per unit arclength depends only on signed curvature, its value at all nonzero curvatures is therefore $K/\pi$. If it can also depend on the tangent angle $\theta$ relative to the observer, the density $1+\eta\cos(2\theta)$ with $|\eta|<1$ gives the same total as unit density on every semicircle. These experiments then leave the pointwise rate undetermined.
+
+For continuous semicircle readings, at each radius it suffices to test the equal split, its mirror, and a split with radii in the ratio $1:2$. The first two give a common reading $T$ for both bend directions and $T(2r)=2T(r)$. The third gives $T(3r)=3T(r)$. Thus $T(r)/r$ is a continuous function of $\log r$ with incommensurable periods $\log2,\log3$, forcing it to be constant. Finite precision can leave a large uncertainty in the rate. For a reference radius $r_0>0$, take $T(r)/r=1+\tfrac14\sin(2\pi\cdot665\log_2(r/r_0))$. The equal split is exact. The absolute $1:2$ split residual divided by $3r$ has a `CERT` upper bound below $0.000100$ over all scales, even though the normalized rate can depart from $1$ by $1/4$.
+
+An independent smoothness calibration makes the split tests quantitatively informative. Write $x=\log_2(r/r_0)$ and $h(x)=T(r)/r$. Assume exact equal splits in both mirror orientations and a Lipschitz constant at most $1$ for $h$ in this scale coordinate, measured in octaves. Set $\alpha=\log_2 3$ and allow an absolute normalized residual $\delta=10^{-4}$ in the one-to-two split, so $|h(x+\alpha)-h(x)|\le\delta$. A `CERT` enclosure places the sharp peak-to-trough bound over all admissible clocks between $0.01037500432693$ and $0.01037500432694$.
+
+`ARGUED` Both calibrations enter the bound. Exact halving makes $h$ periodic with period $1$. Taking $k$ steps of the rotation by $\alpha$ around the scale circle costs at most $|k|\delta$ in reading difference. The smoothness calibration bounds the remaining difference by the circular distance to the target $u$. Thus the largest possible reading difference at separation $u$ is
+
+$$
+D(u)=\inf_{k\in\mathbb Z}\bigl(|k|\delta+\|u-k\alpha\|_{\mathbb R/\mathbb Z}\bigr).
+$$
+
+The norm here is distance to the nearest integer. The function $D$ itself satisfies both calibrations and vanishes at the origin. Adding a positive constant gives a positive clock attaining this variation. Maximizing the finite envelope for $|k|\le180$ interval by interval gives an upper bound below $181\delta$, so more distant terms cannot improve it. `MODEL` The units and size of the smoothness bound are experimental inputs to this recovery precision.
+
+`MODEL` If the clock rate per unit arclength is a positive function $w$ of position in the plane, the same S-arc can measure its spatial gradient. At disk center $z$, let the unit vector $e$ point along the diameter and the perpendicular unit vector $n$ point toward the outer semicircle. Use the same inner radii $pR,(1-p)R$, the first semicircle on the $n$ side and the second on the opposite side. Subtract the sum of their readings from the outer arc's $\int w\,ds$. Length and the first moment along $e$ cancel. The first moment along $n$ of an upper semicircle of radius $r$ is $2r^2$. For each fixed $0<p<1$ and twice continuously differentiable $w$, the difference is therefore $4(1-p)R^2\,\partial_n w(z)+O(R^3)$. Repeat at every center with two nonparallel normals. Exact timing agreement on all sufficiently small arcs then forces $w$ to be constant on a connected region.
+
+`ARGUED` A single fixed orientation also has a precise interpretation. The first moment gives $\partial_n w=0$ everywhere. The outer arc's second tangential moment exceeds that of the inner pair by exactly $\pi p(1-p)R^3/2$. The next Taylor term thus gives $\partial_e^2 w=0$, making $w$ an affine function of the tangential coordinate. Conversely, every such positive affine function gives equal times on every S-arc in that orientation, by the exact agreement of lengths and first tangential moments. This inference uses an isotropic reading density depending only on position. For direction-dependent clocks the invisible angular harmonics described above are still possible.
+
+## Integrating a fixed spherical reference along a right corner {#ou-spherical-reference-arc-integral}
+
+Use the quaternion-sphere comparison and endpoint transport of the [arc experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+
+Let $b$ be the right-angle vertex, and take perpendicular unit tangents $u,v\in T_bS^3$. For $0<\epsilon\le\pi/2$, write $c=\cos\epsilon$, $s=\sin\epsilon$, $x=cb+su$, and $z=cb+sv$. Each leg of the broken route has length $\epsilon$. The direct short arc has length $d=\arccos(c^2)=2\arcsin(s/\sqrt{2})$, since $\langle x,z\rangle=c^2$. The routes share the endpoint reading $\kappa(x,z)=(1+c^2)/2$.
+
+Choose a fixed reference state $p\in S^3$ and accumulate its reading along spatial arclength, $J_p(\gamma)=\int_\gamma\kappa(p,q)\,ds$. The arclength metric is recovered from $d_{S^3}(x,y)=\arccos(2\kappa(x,y)-1)$. For a short arc of length $0<\alpha<\pi$ with endpoints $a,h$, integrating the unit-speed great-circle parametrization gives $\int_\gamma q\,ds=\tan(\alpha/2)(a+h)$, hence $J_p(\gamma)=(\alpha+\tan(\alpha/2)\langle p,a+h\rangle)/2$. Let $\Delta_p$ be the broken-route reading minus the direct-route reading and set $Q=\sqrt{1+c^2}$. Applying the arc formula gives
+
+$$
+\begin{aligned}
+L&=2\epsilon-d,\\
+A&=2s(1-c/Q),\qquad B=(1-c)-s^2/Q,\\
+D&=A b+B(u+v),\qquad
+\Delta_p=\frac{L+\langle p,D\rangle}{2}.
+\end{aligned}
+$$
+
+Here $D$ is the difference of the vector arclength integrals, using $\tan(d/2)=s/Q$. With $p=b$ and $\epsilon=\pi/2$, the exact difference is $\Delta_b=1+\pi/4$. Hold the triangle's tangent frame and the probe fixed. Expanding $L=(2-\sqrt{2})\epsilon+\sqrt{2}\epsilon^3/12+O(\epsilon^5)$ and using $A=sL'$ gives
+
+$$
+\begin{aligned}
+\Delta_p
+&=\frac{2-\sqrt{2}}{2}(1+\langle p,b\rangle)\epsilon+O(\epsilon^2),\\
+\Delta_{-b}
+&=-\frac{\sqrt{2}-1}{6}\epsilon^3+O(\epsilon^5).
+\end{aligned}
+$$
+
+The vertex probe therefore distinguishes arbitrarily small triangles of this kind. The antipodal probe first registers a difference at cubic order. The complete blind set is given by $\langle p,D\rangle=-L$. This affine hyperplane cuts $S^3$ in a two-sphere because $0<L<A\le\lVert D\rVert$. Indeed, $L'=2(1-c/Q)>0$ and $A=sL'$. Differentiating gives
+
+$$
+(A-L)'=\frac{2(1-c)}{Q^3}\left(1+c-\frac{Q^2}{Q+c}\right)>0
+\qquad (0<\epsilon<\pi/2),
+$$
+
+since $Q^2\le 1+c\le Q+c$. The difference starts at zero at $\epsilon=0$, and continuity includes $\epsilon=\pi/2$. In the octant example the blind condition reduces to $\langle p,b\rangle=-\pi/4$.
+
+A reading-preserving change of frame $g$ preserves arclength, so transforming the entire path and reference state together gives $J_{gp}(g\gamma)=J_p(\gamma)$ and carries the blind set with them. For example, the unit-quaternion map $g(q)=rqt^{-1}$ also preserves the heap and satisfies $T_{gx,gy}(gw)=gT_{xy}(w)$. Choosing a different physical probe can change the difference. With the same probe throughout, the arc integral is additive on concatenation, so a common prefix and suffix cancel exactly in the difference.
 
 ## Angular readings of a homogeneous clock {#ou-clock-homogeneous-shapes}
 
@@ -120,6 +210,183 @@ A=\frac{1-s^2}{1+s^2},\qquad B=\frac{1-t^2}{1+t^2},\qquad C=AB .
 $$
 
 Thus the middle spherical angle is exactly right, with leg lengths $2\arctan s$ and $2\arctan t$. Take rational $0<t<1/4$. Choosing $s=t$ gives equal legs, while $s=2t/(1-t^2)$ gives the exact angular length ratio $2:1$ since $\arctan s=2\arctan t$. Sending $t$ to zero produces arbitrarily small native preparations of both shapes near the identity spinor. Flipping $\sigma$ reflects the $j,k$ coordinates and reverses the relative orientation of the two legs in the limiting tangent plane. This family alone supplies one set of directions in a calibrated plane. Applying the preceding classification to a direction-sensitive clock further requires rotating the preparation frame relative to the clock and comparing across all orientations. The observed duration here belongs to a prescribed arc between endpoints. Individual instruction durations are a separate observable. [Native half-turn calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner).
+
+## Recovering the local metric from native gate circuits {#ou-three-circuit-metric-recovery}
+
+The [three timed circuits](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-local-metric) start at the same spinor. Their separately timed legs give six directions for probing a symmetric form.
+
+`CERT` Prepare the same spinor $w+ri$ and repeat one native gate three times, recording the duration of each leg. For addresses $1,14,33$ the imaginary axes run through
+
+$$
+(i,k,j,i),\qquad(i,-j,-k,i),\qquad(i,-j,k,i).
+$$
+
+Direct multiplication of the two rotors verifies these signs. As $r\downarrow0$, the short round segment from axis $e$ to $e'$ has round angle $\alpha=\arccos(1-r^2)$ and its unit tangent tends to $(e'-e)/\sqrt2$. Together the three settings probe the six unoriented lines obtained by taking the sum and difference of each pair of coordinate axes.
+
+`ARGUED` Allow the timing metric at the identity spinor to be any positive definite symmetric matrix $G$. Assume the metric is continuous, paths follow the prescribed short round arcs, and their common metric speed $v$ is calibrated. For distinct unit axes $e_b,e_c$ let $L_{bc}^\pm$ be the limits of $(vT/\alpha)^2$ along $(e_b\pm e_c)/\sqrt2$. Then
+
+$$
+S_{bc}=L_{bc}^++L_{bc}^-=G_{bb}+G_{cc},\qquad
+G_{bc}=(L_{bc}^+-L_{bc}^-)/2 .
+$$
+
+For example, $G_{ii}=(S_{ij}+S_{ik}-S_{jk})/2$, and cycling indices gives the other diagonal entries. The cross terms test whether the proposed horizontal plane is orthogonal to the fiber. With speed known only to be common, the readings determine $G/v^2$. Within the class of settings that repeat one conjugating gate fixing the identity from this same preparation, any two settings cover at most five lines. Each line supplies a linear observation, and at most five equations leave room for a small perturbation of a positive definite matrix. Three settings are minimal in this experiment class for identifying general $G$. Retaining only the total circuit durations also loses information. For example, any diagonal matrix and the matrix obtained by interchanging two of its unequal diagonal entries have the same normalized total-time limits on these circuits.
+
+`ARGUED` Use the reconstructed local metric to test equal time for one direct arc and two orthogonal legs. Start at $w+ri$ and apply addresses $65,910$ in order. The intermediate point is $w+rj$ and the endpoint is $w-ri$. Take the short round arcs between successive vertices and compare with the direct short arc between the two endpoints at the same speed. The direct arc is a separately prescribed experimental path. On shrinking to the identity spinor, the two oriented displacements divided by $r$ tend to $j-i,-i-j$. They are orthogonal in the round frame. Let $K$ be the ratio of the largest to smallest eigenvalue of $G$ on their plane. If $G$ is continuous and positive definite and both routes use a common metric speed, then
+
+$$
+\lim_{r\downarrow0}\frac{T_{\rm via}}{T_{\rm direct}}
+=\frac{\|i-j\|_G+\|i+j\|_G}{2\|i\|_G}
+\ \ge\ \sqrt{1+1/K}.
+$$
+
+Decompose $j=t i+h$ with $h$ orthogonal to $i$ in $G$. Apply convexity of $x\mapsto\sqrt{x^2+\|h\|_G^2/\|i\|_G^2}$ at $1\pm t$. Also $\|h\|_G^2\ge\lambda_{\min}$ since the round length of $j-ti$ is at least one. The bound is attained when $i$ and $j$ are eigenvectors of the largest and smallest eigenvalues, respectively.
+
+If the two legs are also orthogonal in the timing metric, their length ratio lies between $1/\sqrt K$ and $\sqrt K$. The Pythagorean identity improves the sharp lower bound to $(1+\sqrt K)/\sqrt{1+K}$, attained with the two legs along the principal axes. For this microarc a bounded condition number in a positive definite local metric thus leaves a relative time gap as the paths shrink. Changing the clock law changes the conclusion. For example, the maximum norm on the tangent plane assigns one unit to each leg and two to the direct displacement $-2i$, giving exact equality of tangent times. Determining the law for realized paths requires an observation.
+
+## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references-calculation}
+
+The fixed-lag receiver estimates a positive fold's height from its calibrated click probability. When the comparator has a shared unknown offset and gain, two reference rays can be prepared from the same spinor. [The fixed-lag observation model](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
+
+Set $u=(1+i+j+k)/2$, $r=(1+i-j-k)/2$, and $v=(1-i+j-k)/2$, and use $[q_Du]$ as the comparison ray. Starting at the direct reference $q_D$, apply $7,330$ in that order to obtain $q_Du$, or $7,210$ to obtain $-q_Dr$. Under the address rule of §38.18, both words have successive left factors $\bar u$ and $u$. The right factors give $\bar r\bar v=u$ and $\bar r^2=-r$, respectively. Since $\langle u,r\rangle=0$, the outputs have squared fidelities $1$ and $0$ against the same ray. [Native gate addresses](https://github.com/the-omega-institute/trureturing-books/blob/feef524bbca69206c1bdea00e1eb50fc9ca76eef/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+`MODEL` Let the actual click probability at nominal fidelity $t$ be $a+bt$ with $b>0$, sharing $a,b$ across all three groups. Given the click bit, the full records have two common fixed conditional laws. The retained score lies in $[-1,1]$ and its conditional means differ by $D>0$, so the mean at nominal fidelity $t$ is $A+Bt$ with $B=Db$. The population ratio $(\mu_f-\mu_0)/(\mu_1-\mu_0)$ gives the positive fold's nominal probability $p(h)$. With just one endpoint reference, different heights can give the same pair of full-record laws. For the zero-fidelity reference, fix $a=1/4$ and change $b_1=1/4$ to $b_2=b_1p(h_1)/p(h_2)$. For the unit-fidelity reference, keep $a+b=3/4$ and take $b_2=b_1(1-p(h_1))/(1-p(h_2))$. Both constructions have feasible click probabilities throughout the chosen band.
+
+`ARGUED` Take counts $n_f,n_0,n_1>0$ with independent records within and across all three groups. Then estimate $p(h)$ by the ratio of sample mean differences, clip to the band of admitted probabilities, and invert. Return any admitted height if the sample denominator is nonpositive. Write
+
+$$
+V_{01}=\frac1{n_0}+\frac1{n_1},\qquad
+V(t)=\frac1{n_f}+\frac{(1-t)^2}{n_0}+\frac{t^2}{n_1}.
+$$
+
+For $h\in[U/2,U]$ with $U\ge2$, put $\rho=(60/289)\delta/U^3$. The probability of a height error greater than $\delta$ is at most $2\exp(-B^2/[8V_{01}])+2\exp(-B^2\rho^2/[8V(p(h))])$. The first term bounds the probability that the sample denominator misses $B$ by more than $B/2$. The sample numerator minus the true probability times the sample denominator equals $E_f-(1-p)E_0-pE_1$, where the $E_j$ are the three mean errors. The second term bounds the probability that this quantity exceeds $B\rho/2$ in magnitude. Both terms follow from weighted Hoeffding bounds on independent bounded scores. Outside the two events, the probability error is at most $\rho$, giving height error at most $\delta$.
+
+For $0<\delta\le U/8$, take the heights $U$ and $U-3\delta$. Their $\delta$-success intervals are disjoint. Put $p'=p(U-3\delta)$ and $g=p'-p(U)$. In the first preparation, assign the references click probabilities $1/4,3/4$, giving $b=1/2$. In the second, move those probabilities by $d_0,d_1$. The folded click probability changes by $bg+(1-p')d_0+p'd_1$. By weighted Cauchy–Schwarz, the sum of squared probability changes weighted by their record counts has minimum $(bg)^2/V(p')$. Equality is attained at $d_0=-(1-p')bg/[n_0V(p')]$ and $d_1=-p'bg/[n_1V(p')]$ with the corresponding folded change. Because $g\le1/8$ and $p'\in[1/4,1/2]$, these choices satisfy $-g\le d_0\le0$ and $-2g\le d_1\le0$. All probabilities stay in $[1/8,7/8]$, and the second gain is at least $1/4$.
+
+The common-mixture chi-square bound gives relative entropy per record at most $64/7$ times the squared click-probability difference. Adding over independent records and using the two-point testing bound gives worst failure probability at least $\exp(-64(bg)^2/[7V(p')])/4$. Suppose the model admits both lower-bound preparations, the group counts are equal, and the cutoff and conditional laws are fixed, with positive lower bounds on the score contrast $D$ and the admitted gain $b$. Then for any fixed target failure probability $0<\alpha<1/4$, the bounds give sample size of order $U^6/\delta^2$. Application at actual zero heights also uses the classical RH critical-line calibration and the fixed prime-smoothed receiver.
+
+### Height intervals with imperfect reference rays {#ou-fiber-reference-errors-calculation}
+
+Keep the shared affine comparator and allow the actual reference fidelities to vary independently in $r_0\in[0,e_0]$ and $r_1\in[1-e_1,1]$, with $0\le e_i\le1/8$. Take $U\ge2$ and put $J=[p(U),p(U/2)]$ for the height band $[U/2,U]$. The reference scores bracket the fold score, so the population ratio $t=(\mu_f-\mu_0)/(\mu_1-\mu_0)$ lies in $(0,1)$. Since $p=(1-t)r_0+tr_1$, the nominal probabilities compatible with $t$ form exactly the interval
+
+$$
+I_t=J\cap[t(1-e_1),\,t+(1-t)e_0].
+$$
+
+The interval has a witness using the full record. Fix the actual reference click probabilities at $1/4,3/4$ and the actual fold click probability at $1/4+t/2$. Each $p\in I_t$ admits reference fidelities giving that ratio. Choose $b=1/[2(r_1-r_0)]$ and $a=1/4-br_0$. Since $a\ge1/6$ and $a+b\le5/6$, the resulting probabilities are valid throughout the fidelity interval. With the same click probabilities and conditional record laws in all three groups, these heights give identical full-record laws. An independent constraint on $a,b$ further restricts the feasible interval.
+
+Let $l_t,u_t$ be the endpoints of a nonempty $I_t$. The midpoint of the height interval $[p^{-1}(u_t),p^{-1}(l_t)]$ guarantees worst absolute error of half its width for the given $t$. This is also attainable as a lower bound in the worst case with full records, since the common-law construction realizes both extremes. Write $E=e_0+e_1$ and $c=60/289$. The minimax population error $R$ is the supremum of these radii over nonempty $I_t$ on the continuous band. It obeys
+
+$$
+\min(U^3E/16,cU/16)\ \le\ R\ \le\ \min(U/4,U^3E/(2c)).
+$$
+
+The upper bound uses $|I_t|\le E$ and the height-band width $U/2$. For the lower bound take $t$ at the midpoint of $J$ and write $w=|J|$. Then $|I_t|=\min(te_1,w/2)+\min((1-t)e_0,w/2)\ge\min(E/4,w/2)$. Combine $w\ge c/(2U^2)$ with the earlier secant bounds for the same probability gap.
+
+For unit spinors measure preparation error by the projective chord distance $d([x],[y])=\min(\|x-y\|,\|x+y\|)$. Chord budgets $s_i\le\sqrt2$ at the ideal endpoint rays allow sharp fidelity deviations $e_i=1-(1-s_i^2/2)^2$. At the coincident endpoint, the chord gives a lower bound on the squared inner product. At the orthogonal endpoint, the Pythagorean decomposition gives an upper bound. Rotating in the real plane spanned by the two ideal references attains both bounds. When $e_i\le1/8$, the height error floor is of order $\min(U,U^3(s_0^2+s_1^2))$. Common left multiplication by a unit spinor preserves both chord distance and squared fidelity, so the interval applies in a jointly rotated observation frame. Its application at actual zero heights uses the classical RH calibration above. For a specified discrete zero catalogue, intersect the height interval with the catalogue.
+
+### When the two reference rays rotate together {#ou-fiber-common-reference-rotation-calculation}
+
+`ARGUED` Keep the same fixed-lag comparison in the real unit-quaternion model. Let $u,r$ be the ideal unit-fidelity and zero-fidelity reference spinors, so $\langle u,r\rangle=0$. Hold the comparison ray $[u]$ and the fold preparation fixed while both references are left-multiplied by one unit quaternion $\lambda$. Let its projective chord from the identity be at most $s\le\sqrt2$, with $e=1-(1-s^2/2)^2\le1/8$. Put $v=\bar\lambda u$, $y=1-\langle u,v\rangle^2$, and $x=\langle r,v\rangle^2$. The actual reference fidelities are $x,1-y$. The identity $\langle u,v\rangle=\operatorname{Re}\lambda$ and the squared orthogonal projection bound give $0\le x\le y\le e$. Every point of this triangle is attainable. For a unit spinor $w$ orthogonal to $u,r$, choose $v=\sqrt{1-y}\,u+\sqrt{x}\,r+\sqrt{y-x}\,w$ and take $\lambda=u\bar v$.
+
+Keep the shared affine comparator and common conditional record laws. Then $p=t+(1-t)x-ty$ and $0<t\le p/(1-e)\le50/119<1/2$. Evaluating the linear expression at the triangle's vertices gives the exact interval
+
+$$
+I_t^{\mathrm{rot}}=J\cap[t(1-e),\,t+(1-2t)e].
+$$
+
+With the common motion confined to the plane spanned by $u,r$, we have $x=y$ and the interval is $J\cap[t,\,t+(1-2t)e]$. Each feasible point can use the preceding affine calibration with actual reference click probabilities $1/4,3/4$ and fold probability $1/4+t/2$. Thus all three full-record laws can coincide across compatible heights. The minimax population error is the supremum of the inverse-height interval's half-width. At the midpoint $t$ of $J$, both $t$ and $1-2t$ are at least $1/4$. The compatible probability interval then has width at least $\min(e/2,|J|)$. With $c=60/289$, the same height-to-probability secant bounds give $\min(U^3e/8,cU/8)\le R\le\min(U/4,U^3e/(2c))$ on the continuous height band. If the comparison ray and target also move by the same left multiplication, all corresponding squared fidelities retain their original values.
+
+**Inversion from finitely many records.** Take confidence intervals $[\ell_j,u_j]$ for the three groups $j=0,1,f$. For example, with fixed counts $n_j$ and independent observations within each group, use the bounded score sample means and radii $\sqrt{2\log(6/\alpha)/n_j}$ clipped to $[-1,1]$. The union bound gives simultaneous coverage with probability at least $1-\alpha$. When $u_0<\ell_1$, compatible ratios form the interval $T$ of points in $[0,50/119]$ satisfying
+
+$$
+\ell_f\le(1-t)u_0+t u_1,\qquad (1-t)\ell_0+t\ell_1\le u_f.
+$$
+
+The interpolated reference means attain every value between the two corresponding endpoint combinations. If $T=[t_-,t_+]$ is nonempty, monotonicity of both endpoints gives the probability confidence interval $J\cap[(1-e)t_-,\,e+(1-2e)t_+]$. Invert it to obtain a height interval. Return the entire height band when the reference intervals touch, reverse order or overlap, or when either intersection is empty. This fallback preserves coverage.
+
+**Common rotation implemented by a finite gate word.** `ARGUED` Keep the comparison ray and fold preparation fixed, and allow the same word from §38.18 to act selectively on the two reference preparations. For $u=q_D(1+i+j+k)/2$ and $r=q_D(1+i-j-k)/2$, write $n=\bar u r=-j$. The word acts as $q\mapsto Lq\bar R$ with factors in the binary tetrahedral group of order 24. If both output rays are produced by one left multiplier $\lambda$, the first fixes $[\lambda]=[Lu\bar R\bar u]$ and the second requires $Rn\bar R=\pm n$. The admissible right factors are the eight axial units $\pm1,\pm i,\pm j,\pm k$. Requiring the signed outputs to agree restricts the right factor to $\pm1,\pm j$. This criterion tests the two prepared rays.
+
+With $e\le1/8$, a scalar right factor gives only the projective identity. For a pure coordinate right factor, set $A=uR\bar u$. A half-coordinate left factor has imaginary norm $\sqrt3/2$, which falls below the required $|\operatorname{Re}\lambda|\ge\sqrt{7/8}$. Only the three coordinate axes $\ell$ on the left need to be tested. Then
+$$
+y=1-(\ell\cdot A)^2,\qquad
+x=\big((\ell\times A)\cdot(u n\bar u)\big)^2.
+$$
+At most one squared component per row and column reaches $7/8$. The attainable set is finite for the fixed $q_D$.
+
+Take $q_D=(143+24j)/145$ and $e=1/8$. The attainable pairs are exactly $(0,0)$ and $(0,d)$ with $d=(6864/21025)^2$. The second is reached by $L=k,R=j$, with fitted common left multiplier $q_D^{-2}$. Under the convention of §38.18, use $g_2,g_1,g_1,g_2$ in that order on the left, then $g_2,g_1$ on the right. The common scale $64\cdot290$ clears the initial denominators of the two homogeneous integer preparations and makes all six divisions by $2$ admissible.
+
+At the population ratio $t$, the two preparations give $p=t$ and $p=(1-d)t$. When $p(U)/(1-d)>p(U/2)$, each admitted ratio gives a unique height. In the other cases the largest height gap occurs at $t=p(U)/(1-d)$. The population minimax radius for continuous heights is therefore
+$$
+\frac{U-p^{-1}(p(U)/(1-d))}{2}.
+$$
+In fact $|p'(h)|/p(h)$ decreases strictly for $h\ge1$, so the height gap decreases with $t$. Two admissible affine calibrations give equal click probabilities in the three groups at the maximizing pair, and the common conditional laws make their full records identical. When the ratio intervals touch at a single endpoint, the two heights still differ by $U/2$. For fixed $d>0$, sufficiently high bands give unique inversion because $p(U)$ and $p(U/2)$ both tend to $1/4$.
+
+`ARGUED` To distinguish the two preparations with finitely many records, put $k=1-d$, $a=p(U)$ and $b=p(U/2)$. The separation between the ratio intervals is $\Delta=a/k-b$. If $\Delta>0$, set the threshold $\tau=(b+a/k)/2$. Take mutually independent records in the three groups, with counts $n_0,n_1,n_f>0$, scores in $[-1,1]$ and a population reference-mean difference of at least $G_0>0$. Classify by the sign of $\bar S_f-(1-\tau)\bar S_0-\tau\bar S_1$. Its expectation is $(\mu_1-\mu_0)(t-\tau)$, so weighted Hoeffding bounds the error probability by $\exp[-G_0^2\Delta^2/(8V(\tau))]$, with $V(t)=1/n_f+(1-t)^2/n_0+t^2/n_1$. If $\Delta\le0$ and the model admits the preceding pair of affine calibrations, a common ratio in the overlap gives identical full record laws and worst-case classification error at least $1/2$. With the click bit as score, both calibrations give reference-mean difference $1/2$.
+
+For $\Delta>0$, the same $V$ controls the lower bound. Compare the original preparation at height $U/2$ with the rotated preparation at height $U$, whose ratio is $t_B=a/k$. Start with reference click probabilities $1/4,3/4$ in the first world and shift them by $r_0,r_1$ in the second. The fold click probability changes by $r_f=\Delta/2+(1-t_B)r_0+t_Br_1$. Cauchy–Schwarz under the constraint $r_f-(1-t_B)r_0-t_Br_1=\Delta/2$ gives a minimum weighted squared difference $\sum_{j=0,1,f}n_jr_j^2=\Delta^2/(4V(t_B))$. Equality uses $r_0=-\Delta(1-t_B)/(2n_0V(t_B))$ and $r_1=-\Delta t_B/(2n_1V(t_B))$. Since $t_B\in[1/4,1/2]$ and $0<\Delta<1/16$, the reference click gap in either world is at least $3/8$, all click probabilities lie in $[1/8,7/8]$, and the second world's gain $(1/2+r_1-r_0)/k$ and intercept $1/4+r_0$ sum to less than one.
+
+If the model admits these calibrations and $G_0\le3/8$, use the click bit as the score. Two-point testing gives a worst-case classification error of at least $\tfrac14\exp[-16\Delta^2/(7V(t_B))]$, since the relative entropy of the full records is at most $64/7$ times the weighted squared difference. The upper and lower exponents have the same order because $V(t_B)\ge4V(\tau)/9$. For total count $N$, $V(\tau)\ge4/N$, with equality for real allocations $(n_f,n_0,n_1)=N(1,1-\tau,\tau)/2$. After classifying the preparation, the earlier reference-ratio inversion applies. On the continuous height band the slope bounds give an inverse amplification of order $U^3$. For fixed $d>0$, $\Delta$ tends to $d/(4k)$, so the classification count stays bounded at fixed confidence. The count for fixed height precision still grows on the order of $U^6$, with the lower bound already supplied by the [two-point comparison within the original preparation](#ou-fiber-clock-affine-references-calculation). Applying the bounds to an actual zero catalogue requires admissible preparations with the corresponding height separations and the stated record laws.
+
+**Two separations in a finite zero catalogue.** `ARGUED` If the apparatus admits only a finite catalogue of heights, the ratio for candidate $(h,j)$ is $t(h,j)=p(h)/k_j$, with $k_0=1$ and $k_1=k$. Classifying the preparation uses the minimum ratio distance over pairs with different $j$. To recover height to within $\delta$, use instead the minimum ratio distance $g_\delta$ over pairs with $|h-h'|>2\delta$. If there are no such pairs, the midpoint of the full catalogue's height range already achieves the tolerance. For $g_\delta>0$, keep the candidates whose ratios lie strictly within $g_\delta/2$ of the estimated ratio. If the ratio error is smaller than $g_\delta/2$, the true candidate is retained and the remaining heights have diameter at most $2\delta$. Their range midpoint achieves the tolerance. For the lower bound, choose a pair attaining the minimum separation. When its ratio gap is below $1/16$ and each candidate admits the affine calibration constructed above for its respective case, the same weighted squared-difference witness applies.
+
+`CERT` Take only the second, third, and fourth positive zeros, whose heights lie in $[31/2,31]$. Evaluate $p(h)/k_j$ on published ordinate enclosures using exact rational arithmetic. The cross-class ratio gap lies between $0.02969$ and $0.02970$, attained by the original preparation at zero 2 and the rotated preparation at zero 4. At $\delta=5/2$, the height gap $g_\delta$ lies between $0.00006478$ and $0.00006480$, attained by the original preparations at zeros 3 and 4. The critical-line theorem supplies the Cayley calibration for these candidates. The ordinate enclosures come from a separate numerical catalogue, and the preparations and comparator must satisfy the stated readout conditions. [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Catalogue provenance and precision](https://www.lmfdb.org/zeros/zeta/Source) · [Three ordinates](https://www.lmfdb.org/zeros/zeta/list?N=2&limit=3).
+
+The same catalogue gap criterion applies to [attitudes observed at departure and halfway across a spherical right triangle](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-2). `ARGUED` For positive zero ordinate $h_j$, set the leg length to $e_j=2\arctan(1/(2h_j))$. The angle between the two attitudes is $a_j=\arcsin(\sin e_j/\sqrt2)$ on the direct route and $e_j$ on the wall route. The gate, initial fiber phase and laboratory frame are fixed within a trial. Given a preparation label $f(j)$, the threshold for identifying the route, measured in principal rotation angle per attitude, is
+$$
+r(f)=\tfrac14\min_{f(j)=f(k)}|a_j-e_k|.
+$$
+When each error is strictly smaller, the angle between the reports separates the candidates. The native right gates constrain the possible horizontal axes to two planes through the origin. A line in both planes supplies a common axis. The initial phases can align the two rotations about that axis, and fixed laboratory frames can split the angular gap evenly between the two readings, giving the same pair of reports at the threshold.
+
+`CERT` Hide the index among the first 4,096 positive zeros. The closest pair uses zero 2,373 on the direct route and zero 3,582 on the wall route, giving $r\approx2.1424\times10^{-11}$ radians. Reporting the signs of $\cos(h_j\log p)$ at the six primes $2,3,5,7,11,13$ gives address 54 for both zeros, with the same sharp threshold. If the preparation device can look up one bit by index, the best table for this catalogue raises the threshold to about $4.5738\times10^{-8}$ radians. Giving different labels to all cross-route pairs less than $4r$ apart in angle requires coloring adjacent indices in the resulting graph differently. A two-color assignment attains the stated resolution, and an odd cycle of 1,825 edges gives the upper bound. [Zero ordinates and two interval calculations](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296501635) · [Six-prime addresses](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296566176) · [Optimal one-bit table and odd-cycle certificate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296639586)
+
+**Guarantees under calibration bias.** `MODEL` Allow the fold's nominal probability to become $p(h)+e$ before the shared affine comparator, with $|e|\le\varepsilon\le1/16$. The offset is fixed across repeated trials, the full offset interval is allowed for each candidate, and the reference preparations follow the original model. The possible ratio for $(h,j)$ thus lies in the closed interval centered at $t(h,j)$ with half-width $\varepsilon/k_j$. An additional absolute error bound $r$ on the reported ratio increases every half-width by $r$.
+
+`ARGUED` A uniform guarantee for the preparation label requires disjoint report intervals for every pair with different labels. A uniform height guarantee at tolerance $\delta$ requires disjoint report intervals for every pair with heights more than $2\delta$ apart. In either case each relevant pair must satisfy
+
+$$
+|t(h,j)-t(h',j')|>\varepsilon(1/k_j+1/k_{j'})+2r.
+$$
+
+The condition is also sufficient. Retain candidates whose report intervals contain the observation. They agree on the label, or the midpoint of their height range achieves tolerance $\delta$, according to the target. If the condition fails at $r=0$ and the model admits the earlier affine calibrations with reference clicks $1/4,3/4$ and common conditional record laws, the common ratio gives identical full record laws. If the incompatible candidates' ratio intervals have separation at least $g>0$, a statistical ratio error smaller than $g/2$ still gives the corresponding recovery guarantee.
+
+`CERT` For the three zeros above, set $r=0$. The first $\varepsilon$ that prevents guaranteed classification lies in $(0.014,0.0141)$, attained by the original preparation at zero 2 and the rotated preparation at zero 4. For height tolerance $5/2$, the first such $\varepsilon$ lies in $(0.00003239,0.00003240)$, attained by zeros 3 and 4 within either fixed label. Both thresholds use rational interval arithmetic on the same ordinate enclosures.
+
+**Canceling a shared bias with opposite folds.** `MODEL` Use the [two opposite folds of the same spherical right-angle cell](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock), retaining their orientation labels and sharing an affine comparator. Their nominal probabilities are $1/4\pm c(h)$, with $c(h)=p(h)-1/4$. Allow fixed offsets $e_+,e_-$ before the comparator, each of absolute value at most $\varepsilon\le1/16$, with an absolute half-difference at most $\eta\le\varepsilon$. In terms of their midpoint $e$ and half-difference $d$, the constraints are $|e|+|d|\le\varepsilon$ and $|d|\le\eta$. The midpoint and half-difference of the ratios $t_+,t_-$ are $m=(1/4+e)/k_j$ and $w=(c(h)+d)/k_j$. Taking the half-difference cancels the common bias $e$ and leaves a residual controlled by $\eta$.
+
+`ARGUED` For two candidates, let $a=|1/(4k_j)-1/(4k_{j'})|$ and $b=|c(h)/k_j-c(h')/k_{j'}|$ be the absolute gaps of their unbiased midpoints and half-differences. Put $S=1/k_j+1/k_{j'}$. The distance between their permitted ratio sets in the original maximum norm is
+
+$$
+D=\max\{0,\ a+b-S\varepsilon,\ b-S\eta\}.
+$$
+
+The two candidates have perturbation sets of the same convex, centrally symmetric shape, scaled by $1/k_j$ and $1/k_{j'}$. Their difference set therefore has that shape scaled by $S$. The identity $\max(|\Delta m+\Delta w|,|\Delta m-\Delta w|)=|\Delta m|+|\Delta w|$ gives the lower bound from the total correction budget $S\varepsilon$ and the half-difference budget $S\eta$. To attain it, remove $y=\min(b,S\eta)$ from the half-difference gap and then remove $\min(a,S\varepsilon-y)$ from the midpoint gap. Setting $\eta=0$ recovers the distance $b+\max(0,a-S\varepsilon)$ for a fully shared offset.
+
+If each reported ratio has absolute error at most $r$, a uniform label or height-tolerance guarantee holds exactly when every incompatible pair satisfies $D>2r$. If $D\le2r$, the midpoint of two ratio vectors attaining the minimum distance is a common report. With strict separation, retain compatible candidates and use their common label or the midpoint of their height range, as above.
+
+For a known preparation label $j$ on the continuous height band $[H,U]$, take $H\ge1$ and $0<2\delta<U-H$. Here $a=0$, and $c$ is strictly decreasing and strictly convex on the band. The hardest incompatible height pairs approach $U-2\delta,U$. The uniform guarantee of height error at most $\delta$ holds exactly when $2\eta+2k_jr\le c(U-2\delta)-c(U)$. Equality still guarantees the tolerance because only heights strictly more than $2\delta$ apart are incompatible. For fixed $\delta$, the right-hand side is asymptotic to $\delta/(2U^3)$ as $U$ increases.
+
+`CERT` For the same three zeros, set $\varepsilon=1/16$. All candidate pairs satisfy $a+b<S\varepsilon$. At $\eta=0$, the minimum $D$ for classifying the preparation lies in $(0.00001610,0.00001612)$, and for height tolerance $5/2$ it lies in $(0.00004867,0.00004870)$. At $r=0$, the same rational ordinate enclosures give the first colliding $\eta$ in $(0.00000760130,0.00000760132)$ and $(0.00002296991,0.00002296993)$, respectively. The critical pairs are the two preparations at zero 4 and the original preparation at zero 3 paired with the rotated preparation at zero 4. At each threshold, an incompatible pair already yields identical ratios in both orientations.
+
+**Ratios and clicks with orientation labels removed.** `ARGUED` If the apparatus returns the two computed ratios as an unordered pair, sort both pairs and take the maximum coordinate difference. Matching in sorted order gives a distance no larger than cross matching. Swapping the two coordinates negates the half-difference and preserves the allowed offsets and report-error bounds. Thus for unordered reports the same formula for $D$ applies with $b$ replaced by $\big||w_0|-|w'_0|\big|$, where $w_0,w'_0$ are the nominal signed half-differences. Here $w_0=c(h)/k_j$ is positive, so the sharp preparation and height tolerances still apply. If the physical target includes the sign of the half-difference, $w_0$ and $-w_0$ give the same unordered report set.
+
+`MODEL` Suppose the apparatus removes labels before aggregation and records only the total number $N$ of clicks in each pair. Each pair consists of independent Bernoulli trials in the two orientations, and the pairs are independent. The click probabilities are $u+v,u-v$, with a fixed common baseline $u$ bounded away from $0$ and $1$, and $v=g\,c(h)$ for a known gain $g>0$. This model sets the antisymmetric calibration offset to zero. The probabilities of $N=0,1,2$ in order are
+
+$$
+\big((1-u)^2-v^2,\ 2u(1-u)+2v^2,\ u^2-v^2\big).
+$$
+
+`ARGUED` On the continuous height band $[H,2H]$, for sufficiently large $H$, estimating height to a fixed absolute tolerance $\delta>0$ at fixed confidence greater than $1/2$ requires $\Theta(H^{10}/\delta^2)$ pairs when observing only $N$. Sample means estimate $u=\mathbb E N/2$ and $\Pr(N=2)$. Use them to estimate $v^2=u^2-\Pr(N=2)$, project onto its admissible interval, and invert. At fixed confidence both estimation errors are of order the reciprocal square root of the pair count, and $|(v^2)'|$ is of order $H^{-5}$ on the band. When the two labels are retained on every pair, half the signed click difference estimates $v$ directly, and $|v'|$ of order $H^{-3}$ gives $\Theta(H^6/\delta^2)$ pairs. For lower bounds, use two heights in the band separated by $3\delta$ with the same $u=1/2$. Bounds on the squared differences of the finite probability tables give per-pair relative entropies of at most $O(\delta^2 H^{-10})$ for the total and $O(\delta^2 H^{-6})$ for labeled clicks. Two-point testing gives the stated lower bounds.
+
+**Sample lower bounds for actual zero catalogues.** `ARGUED` If the apparatus can prepare all positive zeros in $[H,2H]$, the [critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and the bound on the argument term supply actual ordinates for the lower bound. Let $N_+(T)$ count with analytic multiplicity and include the upper endpoint. In the Riemann–von Mangoldt formula the derivative of the main term is $(2\pi)^{-1}\log(T/(2\pi))$ and the remainder is $S(T+0)+O(T^{-1})$. Applying the critical-line theorem to the estimate of Carneiro, Chandee and Milinovich gives $|S(T+0)|\le(1/4+o(1))\log T/\log\log T$ uniformly at endpoints in the band. Fix $\sigma>0$ and put $\ell=(\pi+\sigma)/\log\log H$. Across any window of length $\ell$ in the band, the main term increases by $((\pi+\sigma)/(2\pi)+o(1))\log H/\log\log H$. The change in the remainder has absolute value at most $(1/2+o(1))\log H/\log\log H$, so every $(t,t+\ell]\subset[H,2H]$ contains a zero. [Argument bound, Section 1 and Theorem 1](https://arxiv.org/pdf/1503.00955)
+
+For $0<\delta\le H/10$, set $\tau=\max(\delta,\ell)$ and take one zero from each of the two windows starting at $3H/2$ and $3H/2+4\tau$. Their ordinates differ by between $3\tau$ and $5\tau$, hence by more than $2\delta$. Using these two points in place of the continuous height pair replaces $\delta^2$ by $\tau^2$ in the per-pair relative entropy bounds. This gives $\Omega(H^{10}/\tau^2)$ pairs with only totals and $\Omega(H^6/\tau^2)$ with labels retained. The previous estimators and derivative bounds give the corresponding upper bounds $O(H^{10}/\delta^2)$ and $O(H^6/\delta^2)$ uniformly over this range of $\delta$. If $\liminf_{H\to\infty}\delta\log\log H>0$, including fixed $\delta>0$, then $\tau=O(\delta)$ and the orders match. An apparatus restricted to a selected subcatalogue still needs a pair with comparable separation in that subcatalogue.
+
+**Finite catalogues and the mean spacing scale.** `ARGUED` For a nonempty finite catalogue in $[H,2H]$, let $d_\delta$ be the smallest height difference strictly greater than $2\delta$. If no such pair exists, return the midpoint of the full height range. Otherwise, in the same click model at fixed confidence greater than $1/2$, estimating height to tolerance $\delta$ requires $\Theta(H^{10}/d_\delta^2)$ pairs with only totals and $\Theta(H^6/d_\delta^2)$ with labels retained. Let $G$ be the smallest gap on $v^2$ or $v$, respectively, among incompatible pairs. Estimate that scalar to error $G/3$, and retain the candidates within $G/3$ of the estimate. Their height range has width at most $2\delta$. The pair attaining $G$ gives the matching lower order by taking $u=1/2$ for both candidates. The derivative bounds give $G$ of order $H^{-5}d_\delta$ and $H^{-3}d_\delta$, respectively, with constants allowed to depend on the fixed gain.
+
+To find a pair of actual zeros, it suffices to find two nonempty windows. Set $\ell_0=2\pi m/\log H$ for a sufficiently large fixed $m$. Riemann–von Mangoldt gives $N_+(t+\ell_0)-N_+(t)=m+S(t+\ell_0)-S(t)+O(\ell_0+H^{-1})$ in the band, omitting endpoints that coincide with zeros in the integral. Fujii's second-moment bound thus limits the measure of empty-window starts to $O(H\log(2+m)/m^2)$. Choose $m$ so this is less than $H/16$. Put $\tau_0=\max(\delta,\ell_0)$ and let the windows start at $t\in[H,5H/4]$ and $t+4\tau_0$. For $0\le\delta\le H/10$ both windows lie in the band for sufficiently large $H$. The two empty-window conditions exclude a total measure of at most $H/8$, so some pair of actual ordinates is separated by between $3\tau_0$ and $5\tau_0$. [Fujii's second moment, Proposition 2](https://arxiv.org/pdf/2503.15449v4#page=4)
+
+Consequently, in the complete zero catalogue $d_\delta$ is at most a constant multiple of $\max(\delta,1/\log H)$. If $\liminf_{H\to\infty}\delta\log H>0$ and $\delta\le H/10$, this bound and $d_\delta>2\delta$ give matching sample orders. Finer accuracy can be quantified using the actual $d_\delta$ of the catalogue. The unconditional second moment gives the two-window witness. The frozen critical-line theorem supplies the Cayley coordinates for the corresponding actual-zero preparations.
 
 ## Which plane sections determine a clock in three dimensions? {#ou-two-shape-meridian-clock}
 

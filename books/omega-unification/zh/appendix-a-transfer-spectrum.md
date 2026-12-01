@@ -1,4 +1,4 @@
-# 有限温转移谱的辨识与误差 {#sec-ou-appa-transfer-spectrum}
+# H.2 有限温转移谱的辨识与误差 {#sec-ou-appa-transfer-spectrum}
 
 谱的可辨识性取决于读数怎样度量误差。先用第 3.2 节与蒙哥马利受限频带配对统计相容的单区间占据，比较均方谱误差与最大分位误差。随后从共同重质量证书的六极点合成中心出发，说明固定时间转移矩阵及两局域源时，可以从哪些读数恢复谱线、跃迁端点与相对能级。[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [六极点合成中心](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
 
@@ -204,7 +204,25 @@ $$
 
 对两指令模型，重构空间为加权直和中 $P$ 的像之闭包。在各有限轨道上对角化，保留 $P^2$ 中特征值 $\lambda>0$ 的特征向量。对指定分块时长 $a$，各模式能量定义为 $-a^{-1}\log\lambda$。其定义域由能量加权系数平方可和的向量组成。这个稠密定义的对角 Hamiltonian 自伴且非负，各分量乘单位相位 $e^{it\log\lambda/a}$ 给出实时酉群，即使非零特征值积聚于零。构造也可按同一高度处方归一化限制在任一非空完整原生轨道并集。若要将原定义 $\mathcal B_\Omega$ 选定的子午线认同为这些路径，还须给出保持定义域及联络的映射，并推导物理时长及权重。高度指数六是此存在性构造中指定的测度选择。
 
-**边界观测的商转移。** [注册纤维上的完整证明](appendix-a-actual-body-transport.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。
+**边界观测的商转移。** [注册纤维上的完整证明](appendix-a-actual-body-transport.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。保留地址与实际锐角原始钟时，最粗细化是射影相等，完整论证见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。
+
+<a id="ou-raw-duration-coarsening"></a>
+
+**原始总时长阻止进一步粗化。** `ARGUED` 对任意 $n\ge1$ 及任意比 $\rho$ 更粗的状态观测 $\sigma=\phi\circ\rho$，原全有理单位载体都不存在与代表元无关的联合因子律 $(\sigma(X_n),S_n)$，其中 $S_n$ 是这 $n$ 条实际锐角指令的原始时长之和。即使 $\sigma$ 为常量，时长边缘律仍已给出障碍。
+
+沿用[注册纤维证明](appendix-a-actual-body-transport.md#ou-boundary-native-observation)中的 $x=i,v=(3i+4j)/5$、Hurwitz 单位群 $H$ 和地址 $g(q)=Aq\bar B$，其中 $A=(1+i+j+k)/2,B=(1+i+j-k)/2$。$x$ 的整个轨道位于 $H$，其中不同单位的内积只可能为 $0,\pm1/2,\pm1$，所以每条合法边的内积均为 $1/2$，$S_n=n\log2$ 几乎必然。另一方面，直接乘法给出 $gv=(-1+7i+7j+k)/10$ 及 $v\cdot gv=49/50$。交替使用 $g,g^{-1}$ 的任意 $n$ 步都是合法路径，且各边内积均为 $49/50$。严格正权重使这条路径有正概率，故事件 $S_n=t_n:=n\log(50/49)$ 在 $v$ 处有正概率，在 $x$ 处为零。两点却有相同 $\sigma$，已否定每个这样的联合因子律。
+
+此差异也存在于指定的双向平稳可逆准备。令 $S_n^-,S_n^+$ 分别为紧邻时刻零之前、之后的 $n$ 条指令时长之和，$r_n(q)=\Pr(S_n^+=t_n\mid X_0=q)$，$C_\sigma=\sigma(x)=\sigma(v)$。给定 $X_0$ 后过去、未来独立；逐地址反向采用逆字母，内积与时长不变，可逆性使两侧条件概率均为 $r_n(X_0)$。因此
+
+$$
+\operatorname{Cov}\!\left(1_{\{S_n^-=t_n\}},1_{\{S_n^+=t_n\}}
+\mid\sigma(X_0)=C_\sigma\right)
+=\operatorname{Var}_\mu\!\left(r_n(X_0)\mid\sigma(X_0)=C_\sigma\right)>0.
+$$
+
+严格性来自同纤维的 $x,v$ 质量均正及 $r_n(x)=0<r_n(v)$。这排除给定当前粗状态后独立的过去／未来原始块钟，也排除仅以该状态为条件预测下一端点与块时长的转移描述；它不声称每个粗状态序列自身非 Markov，例如常量序列仍为 Markov。
+
+[有限 Hurwitz 与 Haar 例外](appendix-a-actual-body-transport.md#ou-boundary-native-observation)保留其原始钟联合因子：前者的 $S_n$ 恒为 $n\log2$；后者在不变余零域 $\mathcal D$ 上由单射注册恢复状态及全部合法边时长。
 
 **零点谱钟与正 Euclidean 伴随读数。** 沿用完整含重数带符号 Poisson 零点律。由导入的 RH 定理 `D5.S3.Zeros.GRH.riemannHypothesis`，其支撑给出实际临界线上的非平凡零点。以 $p_\lambda$ 表示绝对虚部 $\lambda>0$ 的汇总概率，故 $\sum_\lambda p_\lambda=1$。其标定后的实时间余弦读数为 $C(t)=\sum_\lambda p_\lambda\cos(\lambda t)$。它不能直接作为正时间上的反射正 Euclidean Hankel 核 $C(s+t)$。事实上由绝对收敛与余弦的初等长区间积分，
 
@@ -223,9 +241,15 @@ $$
 
 此和在开右半平面给出解析函数，由可和概率权重延至连续边界值。在时间 $it$ 处的实部即为 $C(t)$。等价地，在平方可和谱空间上取正乘法 Hamiltonian $H_\Gamma(\lambda)=\lambda$ 及坐标 $\sqrt{p_\lambda}$ 的向量，其实时酉关联的实部为 $C(t)$。正能量处方给出了这一指定谱观测的精确时间延拓。
 
+### 同斜率的零点谱反射 {#ou-same-tilt-zero-reflection}
+
+将同一只钟按正斜率 $r$ 向实时方向倾斜，一端取共轭时的反射矩阵仍是 Gram 矩阵。两端使用同号斜率时，最低层可使反射读数出现负值。[零点谱的证据与有限曝光](appendix-a-window-cutoffs-and-path-memory.md#ou-tilted-zero-reflection-shutters)
+
 一种联合原生模型取固定增益 $\kappa>0$ 及分块转移 $T=P^2$。在乘积 Hilbert 空间上，$T\otimes e^{-a\kappa H_\Gamma}$ 为正，且在谱支撑上的能量为 $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$。另一种联合模型在整条路径上保留同一零点虚部，以实际对数内积钟 $\tau(X,Y)=-\log((X\cdot Y)/N)$ 重加权每条锐角边。对于绝对虚部 $\lambda$，将 $w(u)$ 替换为 $w(u)e^{-\kappa\lambda\tau(X,Y)}$。由于此权重仅依赖内积，条件原生转移 $P_\lambda$ 仍在各轨道对称且已归一化。沿用完整谱概率及轨道测度，扩大后的持久谱标签载体具有自伴压缩 $\bigoplus_\lambda P_\lambda$。两指令的正转移为 $\bigoplus_\lambda P_\lambda^2$，反射配对为各标签上的和 $\sum_\lambda p_\lambda\|P_\lambda g_\lambda\|^2$。隐藏标签的观测也保持非负。Pell 轨道上各条件类反差在分块前仍有特征值 $-1/2$，分块后为 $1/4$。两种构造明确指定了谱与路径的耦合。将重构分块时间物理认同为可变边时长之和，还需进一步构造其时间演化。
 
 `ARGUED` 这个已有的正持久谱耦合也保留[上述 $x,v,D_n$ 的支撑障碍](appendix-a-actual-body-transport.md#ou-boundary-native-observation)。每个有限 $\lambda$ 上的 $w(u)e^{-\kappa\lambda\tau}$ 都严格正，所以对每个有限 $n$，同一 $D_n$ 仍满足 $P_\lambda^n(x,\rho^{-1}D_n)>0$、$P_\lambda^n(v,\rho^{-1}D_n)=0$。若标签可见，对每个有正谱概率的固定标签应用上述条件方差证明。若标签隐藏，在平稳隐藏空间 $(q,\lambda)$ 上保留原乘积律 $\mu(q)p_\lambda$，转移为 $T=\bigoplus_\lambda P_\lambda^n$，观测仅为 $\rho(q)$。给定 $(q,\lambda)$ 的两侧概率为 $r(q,\lambda)=P_\lambda^n(q,\rho^{-1}D_n)$，同一条件方差恒等式仍成立，并由 $x$ 上为正、$v$ 上为零而严格正。因 $0\le r,r^2\le1$ 且 $\sum p_\lambda=1$，全部混合期望绝对收敛，任何尾部误差都至多为该尾的谱质量；未作零点截断，也未重抽持久标签。RH 在这里仍是已证明的 [@thm-ou-ch03-imported-rh]，其冻结记录采用 `Classical.choice`、`Quot.sound`、`propext` 三个标准公理。新支撑与条件方差论证是书面推导；正谱磨光没有消除被尖端注册隐藏的轨道信息。
+
+同样，令 $r_{n,\lambda}(q)=\Pr_\lambda(S_n=n\log(50/49)\mid X_0=q)$，则每个有限标签上均有 $r_{n,\lambda}(x)=0<r_{n,\lambda}(v)$，因为重加权不删除任何合法边。可见标签时，前述原始钟条件方差在每个正概率标签上严格正；隐藏标签时，它是在 $\mu(q)p_\lambda$ 上给定 $\sigma(q)$ 的 $r_{n,\lambda}(q)$ 之方差，亦严格正。因此完整持久 RH 重加权保留每个粗于 $\rho$ 的状态的联合端点／总时长障碍。$0\le r_{n,\lambda}\le1$ 保证无限标签混合收敛。射影相等保留每条已给地址的几何后继与时长；当前射线本身并不确定隐藏持久标签的预测律。几何 $F$ 在这个未塌缩的完整射影载体上也没有通过 $\rho$ 的对合提升，证明见[尖端纤维检验](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)；普通域的有理公式及其平方类限制保持原有范围。
 
 **实际总弧钟的哪些筛选保持正性？** 在有限状态空间上取对称非负边核 $A$ 及对称正边时长 $\tau_{xy}$。对正总时长上的实函数 $f$，构造未归一化两指令核
 
@@ -248,7 +272,7 @@ $$
 
 最后一期望使用块历元下 $\|f\|^2=2,\langle f,P_\lambda^2 f\rangle=1/2$。取不同正测试时刻 $s,t$ 且 $2\max(s,t)<m/2$，Hankel 行列式为 $R_\lambda(2s)R_\lambda(2t)-R_\lambda(s+t)^2=-(3/(2a_\lambda))^2(s-t)^2<0$。因观测在反向下为偶，这是实际负 Euclidean 反射检验。混合各标签平稳时间律时同样成立，因 $a_\lambda\ge m$，平均斜率有限且严格负。在持久标签模型中，对一个状态的全部锐角出指令有 $a_\lambda=2\sum_e\tau_e w_e e^{-\kappa\lambda\tau_e}/\sum_e w_e e^{-\kappa\lambda\tau_e}$。其导数为 $-2\kappa\operatorname{Var}_\lambda(\tau_e)<0$，因为轨道上存在不同锐角内积。因此用于分块能量标定的平均时长也严格依赖谱标签。
 
-**几何认同的 Haar 与选定射线约束。** 上述全有理平稳律无法实现全部标量 Omega Haar 矩。在实归一化 Haar 实现中，$k(q)=(\operatorname{Re}q)^2$ 的任意非负整数阶矩为 $C_j/4^j$，其中 $C_j$ 是 Catalan 数。其分布无原子，因为任一等值面是有限个纬面或极点的并，表面测度为零。可数支撑概率的标量分布必有原子 $s$。在 $[0,1]$ 上多项式 $[1-(x-s)^2]^n$ 值介于零一之间，点态趋于 $s$ 的指示函数。全部矩相等意味着这些多项式的期望相等，取极限得原子质量相等，矛盾。在有理状态时这些多项式的系数也是有理数。对有理射线的齐次标量读数障碍仍成立。在实单位球上，实际归一化 Haar 测度通过各正交门作变量代换并与逆门配对而为原生对称内积权重的平稳测度，偶分块正性证明可扩展到该实载体。
+**几何认同的 Haar 与选定射线约束。** 上述全有理平稳律无法实现全部标量 Omega Haar 矩。在实归一化 Haar 实现中，$k(q)=(\operatorname{Re}q)^2$ 的任意非负整数阶矩为 $C_j/4^j$，其中 $C_j$ 是 Catalan 数。其分布无原子，因为任一等值面是有限个纬面或极点的并，表面测度为零。可数支撑概率的标量分布必有原子 $s$。在 $[0,1]$ 上多项式 $[1-(x-s)^2]^n$ 值介于零一之间，点态趋于 $s$ 的指示函数。全部矩相等意味着这些多项式的期望相等，取极限得原子质量相等，矛盾。在有理状态时这些多项式的系数也是有理数。对有理射线的齐次标量读数障碍仍成立。实载体的权重 $w$ 取有限、严格正的 Borel 函数，以定义可测转移核。在实单位球上，实际归一化 Haar 测度通过各正交门作变量代换并与逆门配对而为这些原生对称内积权重的平稳测度，偶分块正性证明可扩展到该实载体。
 
 上述既定有理高度律与实 Haar 律均有 $\mathbb E k=1/4$，而 $\mathbb E(k\circ F)=3/4$；[几何反射的原生路径检验](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)给出这两个均值的 $G$ 不变性证明，以及全支撑有理律下固定两指令链路配对 $-\|Ph\|^2<0$（$h=k-1/2$）和持久 RH 标签扩展的完整论证。普通时间指标的链路反射正性仍由本节证明。
 
@@ -330,7 +354,21 @@ $$
 
 ## 有限次读数能确定多少零点质量？ {#sec-ou-appa-finite-spectral-readings}
 
-在同一标定时间步长下，设读数为 $y_n=(1-\eta)b_n+\eta a_n$，其中 $0\le\eta\le1$。每条序列的背景始终使用同一个正自伴收缩 $0\le T\le I$ 和同一个单位制备 $v$，故 $b_n=\langle v,T^n v\rangle=\int_0^1 t^n\,d\nu(t)$，其中 $\nu$ 是概率测度。设相干读数为 $a_n=k_n\mathbb E_\mu[\Re(z^n)]$，其中 $\mu$ 是共轭对称的相位概率律。泰卦双侧门 $q\mapsto uqu$ 取 $u=(1+i+j+k)/2$、$q_0=1$，故 $q_n=u^{2n}$。由 $u^2=u-1$ 和 $u^3=-1$，第 $2,3,4$ 步依次得到 $-u,1,u^2$。它们在 $1,i$ 张成的实平面上的投影范数平方，就是与初态的旋子重叠平方，故 $(k_2,k_3,k_4)=(1/2,1,1/2)$。
+**用重加权配对读数恢复四点谱（`ARGUED`）。** 在第 3.2 节的完整配对读数中，令 $d_k=\Pr(Y-X=k)$，其中 $X,Y$ 从同一制备独立抽取。人工频率 $0,1,2,3$ 上的权重 $p=(1,2,2,4)/9$ 和 $q=(2,1,4,2)/9$ 给出相同的 $(d_0,d_1,d_2,d_3)=(25,14,10,4)/81$，负滞后由 $d_{-k}=d_k$ 给出。在这些固定频率上反射会颠倒权重次序，所得序列与 $q$ 不同。相干和 $K_w(t)=\sum_j w_j e^{ijt}$ 在 $t=\pi$ 处对两种制备分别读出 $-1/3$ 和 $1/3$。[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+按概率 $2^{j-3}$ 保留频率 $j$，再从保留后的制备独立抽取两次。新权重为 $2^jw_j/Z$，其中 $Z=\sum_j2^jw_j$。记新配对读数为 $e_k$。最大滞后只来自两个端点，故 $e_3=8d_3/Z^2$。在 $p,q$ 两例中，$(e_2,e_3)$ 分别为 $(136,32)/2025$ 和 $(4,2)/81$，由 $e_3$ 读出 $Z=5$ 和 $4$。
+
+两端质量均为正时，只需再用滞后 $2$ 就能还原整组权重。令 $x=w_0w_2$、$y=w_1w_3$。由 $x+y=d_2$ 与 $4x+16y=Z^2e_2$ 得到 $x,y$。于是 $w_1=rw_0$、$w_2=sw_3$，其中 $r=y/d_3$、$s=x/d_3$。总质量与重加权总质量给出 $(1+r)w_0+(1+s)w_3=1$ 和 $(1+2r)w_0+(8+4s)w_3=Z$。
+
+两组频率 $\{0,1\}$ 与 $\{2,3\}$ 的重加权因子分别落在 $[1,2]$ 与 $[4,8]$，故两式独立。例如 $p$ 的读数给出 $r=2$、$s=1/2$ 和端点质量 $w_0=1/9$、$w_3=4/9$，由此还原 $K_p(\pi)=-1/3$。[精确复算与有限谱恢复的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298974415)
+
+在已知网格 $0,\ldots,n$ 上，设 $n\ge1$、$w_0w_n>0$，允许内点质量为零。取已知的 $\rho>1$，记 $Z=\sum_j\rho^jw_j$。对每个 $\ell>n/2$，分别从原分布 $w$ 与重加权分布 $\widetilde w_j=\rho^jw_j/Z$ 独立抽样两次，读取两种分布的精确滞后概率 $d_\ell,e_\ell$。最外层给出 $h=d_n=w_0w_n$ 和 $Z=\sqrt{\rho^nh/e_n}$。记 $a_i=w_i/w_0$、$b_i=w_{n-i}/w_n$，则 $a_0=b_0=1$。
+
+取 $1\le k<n/2$，假设各个 $i<k$ 的 $a_i,b_i$ 已知。从 $i$ 到 $n-k+i$ 的配对贡献 $h a_i b_{k-i}$，重加权后还须乘 $\rho^{n-k+2i}/Z^2$。把已知的内部乘积写作 $P_k(z)=\sum_{i=1}^{k-1}z^i a_i b_{k-i}$。扣除它们可得 $d_{n-k}/h-P_k(1)=b_k+a_k$ 与 $Z^2e_{n-k}/(h\rho^{n-k})-P_k(\rho^2)=b_k+\rho^{2k}a_k$。由两式相减可求 $a_k$，因为 $\rho^{2k}-1>0$，再代回第一式就得到 $b_k$。
+
+若 $n$ 为奇数，两组权重覆盖全网格。总质量与重加权总质量确定两端质量，因为左半所有重加权因子都比右半小。若 $n=2m$，只余中央质量未知。从重加权总质量中减去普通总质量的 $\rho^m$ 倍就消去中央项，得到 $Z-\rho^m=-Lw_0+Rw_n$，其中 $L,R>0$ 已知。代入 $w_n=h/w_0$，右侧随 $w_0>0$ 严格递减并取遍实数，故两端和中心全部确定。取 $w_1,\ldots,w_n$ 为坐标，全正的归一化权重组成 $n$ 维开单纯形。少于 $n$ 个连续标量读数无法区分其中所有点。否则，将读数向量补零就得到从该开集到 $\mathbb R^n$ 的连续单射，其像落在真坐标子空间内，与区域不变性定理矛盾。偶数跨度的构造达到这一下界，奇数跨度的构造使用 $n+1$ 个读数。[任意跨度的重建与维数下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299293711)
+
+若仪器只给出有限个延时读数，设各道采用同一标定时间步长，读数为 $y_n=(1-\eta)b_n+\eta a_n$，其中 $0\le\eta\le1$。每条序列的背景始终使用同一个正自伴收缩 $0\le T\le I$ 和同一个单位制备 $v$，故 $b_n=\langle v,T^n v\rangle=\int_0^1 t^n\,d\nu(t)$，其中 $\nu$ 是概率测度。设相干读数为 $a_n=k_n\mathbb E_\mu[\Re(z^n)]$，其中 $\mu$ 是共轭对称的相位概率律。泰卦双侧门 $q\mapsto uqu$ 取 $u=(1+i+j+k)/2$、$q_0=1$，故 $q_n=u^{2n}$。由 $u^2=u-1$ 和 $u^3=-1$，第 $2,3,4$ 步依次得到 $-u,1,u^2$。它们在 $1,i$ 张成的实平面上的投影范数平方，就是与初态的旋子重叠平方，故 $(k_2,k_3,k_4)=(1/2,1,1/2)$。
 
 用实际零点定相位时，由临界线定理 [@thm-ou-ch03-imported-rh]，取 $|\gamma|\ge6$ 的零点 $\rho=1/2+i\gamma$。凯莱相位 $z=(\rho-1)/\rho$ 满足 $|z|=1$，且 $x=\Re z=(4\gamma^2-1)/(4\gamma^2+1)\ge c=143/145$。令 $\mu$ 支撑在这段弧上，取对比量 $J(s)=2s_3-s_2-s_4$。由 $z+z^{-1}=2x$ 和 $\Re(z^3)=x^3-3x(1-x^2)=4x^3-3x$，得到
 
@@ -629,108 +667,10 @@ $f$ 关于每个整数都是奇函数。正转移时，以 $p\mapsto 2-q-p$ 反�
 
 一次有标定的均值读数即可分开这对色散。取正转移 $q=1/2$，二次项的平均能差为 $1/2$，而 $\int_0^1 p^3(1-p)^3\,dp=1/140$。由反周期延拓和单位带的中点对称性，$\mathbb E[f(P+1/2)-f(P)]=-4\int_{1/2}^1 f(p)\,dp=-1/70$。两条色散的均值分别为 $17/35$ 和 $18/35$。绝对误差严格小于 $1/70$ 时，两种报告落在阈值 $1/2$ 的两侧。[占据带能差的原始推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
-## 十九站高斯壳的键流与通量反演 {#sec-ou-appa-shell-flux-current}
+## 十九站高斯壳的键流与通量反演
 
-沿用第 $11431$ 个正零点的荷五空间核 $H$，并在 $135$ 条定向边上分别增加实角 $\xi_e$。角度以荷五核中的相位弧度计，边的非对角元模长为一。时间采用连续复高斯作用，写 $F_\beta=-\beta^{-1}\log Z$，在零温用基态能量。实键流 $j_\beta=\nabla F_\beta$ 由自由能定义。令 $B$ 是边乘站点的有向关联矩阵。站点重相位对应 $\xi\mapsto\xi+B\theta$，自由能不变，于是 $B^Tj_\beta=0$。用 $S=\ker B^T$ 中的角向量表示局部规范类。
-
-**缺边读数的精确界。** 令 $D$ 为 $B$ 删去一个站点列后的矩阵。$Q=D(D^TD)^{-1}D^T$ 是割空间的正交投影，$I-Q$ 投影到 $S$。若 $F$ 为缺失边集、$M$ 为保留坐标的限制，则在本壳的单边和双边缺失情形有
-$$
-\min_{j\in S,\ \|j\|_2=1}\|Mj\|_2^2=\lambda_{\min}(Q_{FF}).
-$$
-确实，缺失坐标限制在 $S$ 上的算子范数平方是 $\lambda_{\max}((I-Q)_{FF})$，其余坐标承载余下的范数。由完全图的拉普拉斯上界 $B^TB\preceq19I$，在常数的正交补上取逆给出 $Q_{FF}\succeq B_F B_F^T/19$。单边的关联向量平方范数是 $2$，两条相邻边的 Gram 特征值为 $1,3$，不相邻时为 $2,2$。因此单边、双边的最小可见范数平方分别至少为 $2/19,1/19$。有理计算在单边 $(6,7)$、双边集合 $\{(0,6),(0,7)\}$ 取得等号，沿用零起算站点编号。最小二乘恢复的最坏误差放大分别恰为 $\sqrt{19/2}$ 和 $\sqrt{19}$。缺边集为森林时反复剥叶会消去其中的守恒流，有环时沿环流动则能隐去整个非零电流。三条缺边导致失效的集合恰为本壳的 $529$ 个三角形。[固定边集与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258913108) · [《OMEGA 数学》的 Gram 与舒尔消元](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity)
-
-**有限角度的反演。** 取 $x,y\in S$，$\|x\|_2,\|y\|_2\le10^{-5}$，且 $x\ne y$。对同一 $\beta>0$ 或同在零温，解析估计和区间复算给出
-$$
-\|M(j_\beta(y)-j_\beta(x))\|_2
- > 5.118\times10^{-6}\|y-x\|_2
-$$
-其中 $M$ 可以略去任意两条已知位置的边。在原点，把 $18$ 条辐边角固定为零，得到 $117$ 阶树规范 Hessian $K_T$。将全角送入树规范的矩阵 $C$ 含有单位列块，所以 $CC^T\succeq I$。全角 Hessian 为 $C^T K_T C$，其在 $S$ 上的逆范数至多为 $\|K_T^{-1}\|_{\mathrm{op}}$。这一步依靠逆范数，兼容正负曲率。
-
-在角球内，$\|H(\xi)-H(0)\|_{\mathrm{op}}\le\sqrt{2}\|\xi\|_2$，故空间特征值统一大于 $m=1.9$。对单位角方向，空间核的一阶和混合二阶插入的 Frobenius 范数都至多为 $\sqrt{2}$，三阶插入的迹范数至多为 $2$。对每一 Matsubara 频率写 $r=m+(2\pi n/\beta)^2$。对数行列式的三次角导数由一项三阶插入、三项一阶与二阶乘积和两项三重乘积组成，范数合计至多 $2/r+6/r^2+4\sqrt{2}/r^3$。将这个界按 $\beta^{-1}$ 求和得到 Hessian 的 Lipschitz 常数
-$$
-L(\beta)=\left(2+\frac6m+\frac{4\sqrt2}{m^2}\right)
-\frac{\coth(\beta\sqrt m/2)}{2\sqrt m}.
-$$
-零温由频率积分给出同式极限。在线段上积分 Hessian，键流差与原点 Hessian 作用在 $y-x$ 上的差距至多为 $10^{-5}L(\beta)\|y-x\|_2$。中温的 $32$ 个区间逐片扣除该余量，高温对 $\beta K_T$ 扣除相应缩放后的余量，低温用基态间隙扣除热误差和角度余量。三段合计得到完整键流割线下界 $2.2312\times10^{-5}\|y-x\|_2$。键流差也属 $S$，双缺边估计再乘 $1/\sqrt{19}$ 即给所示下界。该反演以给定温度和指定高斯核为条件。相互作用下的曲率控制仍待建立。[全温区原点间隙](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258767240) · [有限角导数界和区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7258925234)
-
-**温度与相互作用也未知时。** 沿用第 $11431$ 枚正零点的连续时间空间核，取动能算子 $-\Delta/4$，加入共同的逐站势 $\lambda\sum_j|\phi_j|^4$，其中 $\lambda\ge0$。记 $A=\sum_j\langle|\phi_j|^2\rangle$，$E=\partial_\beta(\beta F_\beta)$。在 $117$ 条独立树规范键流之外，只补测 $A$ 时，即使已知 $\lambda=0$，也会在逆温 $3.29736434284<\beta<3.29736434296$ 附近失去局部唯一性。当地的高斯等流曲线中，$A$ 有严格极小值。改测 $E$ 后，高斯模型在原角背景的每个有限 $\beta>0$ 都局部可辨。令 $a_i$ 为 $H$ 的特征值，$g_i=\coth(\beta\sqrt{a_i}/2)/(2\sqrt{a_i})$，$b_i=\partial_\beta g_i<0$，$U_{ei}=(\partial_{\xi_e}H)_{ii}$ 在 $H$ 的本征基中取值。消去角速度后，等流能量导数为
-$$
-E_{\beta|j}=\sum_i b_i\big[2a_i-(U^T K_T^{-1}U(g+\beta b))_i\big].
-$$
-括号内每个模态系数在整个有限温区均大于 $1.54625$，因此等流能量严格下降。[振幅极小值](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259004413) · [全温区等流能量证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259068525)
-
-若 $\lambda$ 也未知，则同时读 $A$ 和 $E$。在 $\lambda=0$，自由能的耦合右导数由复高斯四阶矩给出，$W_4=2\sum_i[g_\beta(H)_{ii}]^2$，其中对角元取在站点基下，$g_\beta(a)=\coth(\beta\sqrt a/2)/(2\sqrt a)$。耦合列的三块分别是 $\nabla_\xi W_4$、$\partial_h W_4$、$W_4+\beta\partial_\beta W_4$，其中 $h$ 是加到空间核上的统一对角源。把完整雅可比的角块 $K_T$ 消去，记剩余两行 $A,E$ 与两列 $\beta,\lambda$ 组成的舒尔补为 $J_2$。在第 $11431$ 枚背景，$\det J_2<0$ 对每个有限 $\beta>0$ 成立。区间证书在高温侧缩放行列后用 Matsubara 级数包围，在中温以 $126$ 个闭区间和 Taylor 余项验证预条件矩阵可逆，在低温从 $\beta=12$ 起用谱频率的指数尾界。因 $E_{\beta|j}<0$，固定键流与能量时剩余导数 $A_{\lambda|j,E}=-\det J_2/E_{\beta|j}$ 严格为负。有限逆温下，正定高斯环路的有限矩控制这些读数的导数，使它们连续延伸到 $\lambda=0$。在每个边界点附近，将读数差沿参数线段积分，可把非线性余量控制在该点雅可比最小奇异值以下。因此原角高斯边界的每一点都有一个相对邻域，联合读数在其中唯一确定通量、逆温和非负耦合。[全雅可比的书面推导与区间程序](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259329150)
-
-第 $45$ 枚正零点在同一图、动能和逐站势下出现秩降。原角高斯边界在 $2.82237672<\beta_c<2.82237697$ 内有唯一的临界点，联合雅可比的秩为 $118$，而 $K_T$ 仍可逆且等流能量斜率非零。故在当地可用 $(j,E,\lambda)$ 作坐标。记 $y_c=(j_c,E_c)$ 为临界读数。在固定 $y_c$ 后，$A$ 的耦合一阶右导数为零，二阶右导数在 $(12.84490,12.84491)$ 内。因此临界读数组本身在物理半邻域内只有高斯边界解。若取原角高斯背景上略小于 $\beta_c$ 的逆温来设定 $(j,E)$，则 $A_{\lambda|j,E}$ 在零耦合处为负，且在一个小的正耦合处穿过零。极小值上方的相近振幅读数有两个严格正的耦合解。这样，任意靠近临界背景都存在两组参数给出相同的全部 $119$ 个读数。第 $11431$ 枚背景的单射邻域随逆温而定。原生重子流与接触项仍需从主配分函数确定。[秩降证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259329150) · [固定键流与能量的二阶耦合响应](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259420207)
-
-### 逐站四次耦合的连通四阶读数 {#sec-ou-appa-shell-site-cumulants}
-
-在同一连续时间模型中把共同势换成 $\sum_j\lambda_j|z_j|^4$，各 $\lambda_j\ge0$ 独立。等时连通四阶矩 $C_i=\langle |z_i|^4\rangle-2\langle|z_i|^2\rangle^2$ 在高斯边界对所有通量和逆温都为零。令 $G(u)=g_u(\sqrt H)$ 为双时间传播子，其中 $g_u(s)=(e^{-su}+e^{-s(\beta-u)})/[2s(1-e^{-s\beta})]$，$0\le u\le\beta$。在 $\lambda_j=0$ 从稳定侧对第 $j$ 个站势求导，等于插入一次时间积分的四次项并取负协方差。连通减项消去只用两条传播线连接两时刻的配对，余下四条线全部跨越两时刻，共有 $2!2!$ 种配对。因此
-
-$$
--\left.\partial_{\lambda_j} C_i\right|_{\lambda=0^+}=Q_{ij}
-=4\int_0^\beta |G_{ij}(u)|^4\,du .
-$$
-
-将站点基 $e_i$ 等距嵌入为 $e_i^{\otimes4}$。矩阵 $[|G_{ij}(u)|^4]$ 是 $G(u)\otimes\overline{G(u)}\otimes G(u)\otimes\overline{G(u)}$ 在该子空间上的压缩，最小特征值至少为 $g_u(S)^4$，其中 $S=\sqrt{\lambda_{\max}(H)}$。这里 $g_u(s)$ 随 $s>0$ 递减。仅保留 $(e^{-Su}+e^{-S(\beta-u)})^4$ 中两个纯四次项并积分，得到
-
-$$
-Q\succeq \frac{1-e^{-4S\beta}}{8S^5(1-e^{-S\beta})^4}I
-\succ \frac{1}{8S^5}I .
-$$
-
-十九站无权磁拉普拉斯的最大度为 $18$，故 $S\le6$。对任意正定的该图空间核与有限正逆温，$Q$ 的最小特征值均大于 $1/62208$。连通矩的角度与温度导数在高斯边界为零，所以联合雅可比呈分块上三角，对角块是上文的键流与能量块和 $-Q$。第 $11431$ 枚的原角背景在每个有限正逆温，以及第 $45$ 枚的临界背景，前一块均可逆。稳定侧的热导数连续到高斯边界，在足够小的凸相对邻域内沿线段积分即可得联合读数的局部单射。温度一致的下界只用于四次响应块，完整反演的条件随背景和逆温而变。[书面推导、固定几何与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259579162)
-
-若每站的裸势为 $a_j|z_j|^4+b_j|z_j|^6$，仅测四阶矩会混淆两种耦合。再测同站的六阶连通矩即可区分它们。记 $m_k=\langle |z_i|^{2k}\rangle$，由圆对称性，$C_{6,i}=m_3-9m_1m_2+12m_1^3$。固定 $H\succ0$ 与有限 $\beta>0$，令 $D=\operatorname{diag}(G_{jj}(0))$。在高斯边界从非负耦合一侧求导，得到
-
-$$
-\begin{aligned}
-\delta C_4&=-Q(\delta a+9D\,\delta b),\\
-\delta C_6&=-R\,\delta b,\qquad R_{ij}=36\int_0^\beta |G_{ij}(u)|^6\,du .
-\end{aligned}
-$$
-
-六次插入对四条外线有贡献时，余下的一对场在插入站收缩为 $D_{jj}$，这对场有 $3^2$ 种选法。六条外线全部连接插入时则有 $(3!)^2$ 种配对，四次插入无法提供六条线。与四次情形一样，把三个 $G\otimes\overline G$ 的张量积压缩到同站坐标，得到 $R\succeq36I\int_0^\beta g_u(S)^6\,du$。保留两个纯指数项并积分即得 $\lambda_{\min}(R)>3/(16S^7)$。取 $H=S^2I_{19}$ 并令 $\beta\to\infty$，两个端点各贡献此常数的一半，故这个温度一致的下界在全体正定核上是锐的。先由六阶读数解出 $\delta b$，再由四阶读数解出 $\delta a$，就能辨识全部 $38$ 个耦合的一阶变化。[逐站六次响应推导](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260261434)
-
-要从有限次测量区分这两种耦合，还须知道连通矩的抽样误差。取 $M\ge3$ 张独立同分布的十九站等时快照。在每站令 $X=|z|^2$，用 $U(p_1,\ldots,p_k)$ 表示在互异快照编号的所有有序组上对 $X_{n_1}^{p_1}\cdots X_{n_k}^{p_k}$ 取平均。由快照独立性，$A=U(2)-2U(1,1)$ 和 $B=U(3)-9U(2,1)+12U(1,1,1)$ 分别无偏估计四阶与六阶连通矩。在中心化、联合圆对称的复高斯边界，手工推导给出
-
-$$
-\begin{aligned}
-\operatorname{Cov}(A_i,A_j)&=\frac{4(M+1)}{M(M-1)}\,|G_{ij}(0)|^4,\\
-\operatorname{Cov}(A_i,B_j)&=0,\\
-\operatorname{Cov}(B_i,B_j)&=\frac{36(M+2)(M+4)}{M(M-1)(M-2)}\,|G_{ij}(0)|^6 .
-\end{aligned}
-$$
-
-按各快照上的 Wick 次数展开时，只有快照集合相同且逐个次数匹配的两项才有非零内积。六阶估计量分别含有次数分拆 $3$、$2+1$ 和 $1+1+1$，对协方差系数的贡献依次为 $36/M$、$162/\binom{M}{2}$ 和 $144/\binom{M}{3}$。四阶估计量的总次数为二，故交叉块为零。反演裸耦合时，两种误差又通过 $9D$ 混合。固定 $H,\beta$，令 $V_6=R^{-1}\operatorname{Cov}(B)R^{-1}$，则无约束线性估计满足 $\operatorname{Cov}(\widehat a,\widehat b)=-9DV_6$。时间相关的快照或有限耦合下的采样需要相应的联合矩。[有限样本推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7260654098)
-
-快照之间的相关性本身就能产生连通矩信号。仍取中心正规复高斯场，假设第 $t,s$ 张快照在同一站的协方差为 $\mu r^{|t-s|}$，其中 $\mu=G_{ii}(0)>0$，$-1<r<1$。总体四阶与六阶连通矩均为零。令 $q=r^2$，则连续 $M$ 张快照给出的估计偏差为
-
-$$
-\begin{aligned}
-\mathbb E[A]&=-\frac{2\mu^2}{\binom{M}{2}}\sum_{h=1}^{M-1}(M-h)q^h,\\
-\mathbb E[B]&=\frac{24\mu^3}{\binom{M}{3}}\sum_{h=2}^{M-1}(M-h)(h-1)q^h .
-\end{aligned}
-$$
-
-间隔 $h$ 的一对快照有 $M-h$ 种选法。对按时间排序的三张快照，两端相距 $h$ 时还有 $h-1$ 个位置可放中间一张。高斯配对展开中，每对快照在三元组内出现的次数相同，故 $B$ 中的二元相关项相消，只留下两种方向的三循环，各贡献 $\mu^3q^h$。例如 $\mu=1$、$r=1/2$、$M=3$ 时，两项偏差分别为 $-3/8$ 和 $3/2$。固定 $0<|r|<1$ 时，两项偏差分别按 $M^{-1}$ 和 $M^{-2}$ 衰减。[条件期望推导与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261575357)
-
-扣除这项偏差后，重复采样还会有多大波动？对 $M\ge2$，写 $X_i=|z_i|^2$，按有序对展开 $A=\sum_{i,j}w_{ij}X_iX_j$，其中 $w_{ii}=1/M$，而 $i\ne j$ 时 $w_{ij}=-2/[M(M-1)]$。对 $d$ 个时间标签 $t=(t_1,\ldots,t_d)$，令 $P(t)=\sum_{\pi\in S_d}\prod_{a=1}^d r^{|t_a-t_{\pi(a)}|}$，零次幂取一。正规复高斯配对给出 $\mathbb E[\prod_a X_{t_a}]=\mu^d P(t)$，于是
-
-$$
-\operatorname{Var}(A)=\mu^4\sum_{i,j,k,l=1}^{M}w_{ij}w_{kl}
-\bigl[P(i,j,k,l)-P(i,j)P(k,l)\bigr].
-$$
-
-减去的乘积恰好消去四种局限在各自一对内部的配对。即使时间标签重合，配对仍按因子的位置计数。上例中 $\mathbb E[A^2]=107/32$，减去偏差平方 $9/64$ 得方差 $205/64$。取 $r=0$ 恢复独立快照的方差 $4\mu^4(M+1)/[M(M-1)]$。固定 $M$ 令 $|r|\to1$，所有强度趋于同一个均值为 $\mu$ 的指数变量 $X$，此时 $A$ 趋于 $-X^2$，方差趋于 $20\mu^4$。[有限样本推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7261995131)
-
-若只在同一观测窗内加密采样，快照增多后还会留下多少涨落？取 $\mu=1$，在单位时间窗上令 $r=e^{-\lambda/M}$，固定 $\lambda\ge0$。记连续场的强度为 $X(t)$。用全体有序对取代互异有序对，两种估计量之差为 $2(\overline{X^2}-\bar X^2)/(M-1)$，其中横线表示样本平均。指数分布的四阶矩有限，故此差在均方意义下趋于零。高斯矩核连续，余下的黎曼和在均方意义下趋于 $C=\int_0^1 X(t)^2\,dt-2(\int_0^1 X(t)\,dt)^2$。
-
-在 $\lambda>0$ 时，把上式中的二十种配对按时间先后积分，得到 $V(\lambda)=\operatorname{Var}(C)$。例如 $V(1)=232e^{-2}+\tfrac{15}{2}e^{-4}-\tfrac{51}{2}\approx6.035153$。在完全相关的一端，整个窗口只有一个指数强度，故 $V(0)=20$。先取连续极限再增大 $\lambda$，方差以 $2/\lambda$ 为首项衰减。这些读数依赖联合高斯假设；仅测得场的两点协方差仍不足以确定强度的高阶矩。[全参数公式与独立矩计算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7262406123)
-
-在第 $45$ 枚的临界背景和第 $11431$ 枚的 $\beta=5/2$ 背景，可以保留原来的 $117$ 个独立键流和总能量，改用三站 $(1,5,29)$、$(13,23,13)$、$(23,7,17)$ 的全部等时相干四阶矩。用无序可重复站点对 $a=(i,k)$、$b=(l,m)$ 给平衡连通矩 $\operatorname{cum}(z_i,z_k,\bar z_l,\bar z_m)$ 编号。第 $h$ 个耦合的负响应是 $4\int_0^\beta v_{a,h}(u)\overline{v_{b,h}(u)}\,du$，其中 $v_{a,h}=G_{ih}G_{kh}$。三站给出一个 $6\times6$ 厄米矩阵。测量相干项需要稳定的站间相位参考。以 Frobenius 范数度量读数，区间计算给出两例的最小奇异值分别约为 $5.42\times10^{-10}$ 与 $8.59\times10^{-10}$。两站只有三个无序对，至多提供九个额外实读数，因而无法在十九耦合的满维内部实现这种连续局部反演。[三站响应与维数下界](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259658948)
-
-若改读 $(1,5,29)$ 一站的整条虚时间复路径，同一两背景可用归一化 Fourier 模态 $0,1,2,3,4$。时间平移使相干连通矩只出现在总频率相同的两对之间。写 $r_{n,h}=[(H+(2\pi n/\beta)^2I)^{-1}]_{ih}$，其中 $i$ 是观测站，则对应的负响应为 $4r_{a,h}r_{b,h}\overline{r_{c,h}r_{d,h}}/\beta^3$，其中 $a+b=c+d$。仅取相同频率对的功率读数时，两个循环像站的响应列相等。保留同一总频率块中不同配对间的相干矩后，$29$ 个实读数的耦合块满列秩，最小奇异值在两例仅约为 $6.36\times10^{-19}$ 和 $1.80\times10^{-19}$。任选四个互异频率只有十个配对对角元。等和关系只能来自两个内频之一作为中点，或最外一对与中间一对等和，所以至多有三个复交叉元，合计至多十六个额外实读数。这些站数与频率数下界限定在相应的平衡连通四阶观测方案，矩由热系综给出。[单站频域响应与完整秩证书](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7259730158)
+- <a id="sec-ou-appa-shell-flux-current"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
+- <a id="sec-ou-appa-shell-site-cumulants"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)
 
 ## 三个电荷的一步与两步轻模空间共用一个酉变换 {#sec-ou-appa-three-charge-transport}
 
@@ -944,36 +884,4 @@ $$
 
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
-在第 $11431$ 个正零点处取电荷为五的十九站磁拉普拉斯 $H$。用复标量场 $\phi_n\in\mathbb C^{19}$，取固定时间步长 $h=1/4$ 和周期 $\phi_N=\phi_0$。给每站加入相同强度的四次势，作用为
-$$
-S=h\sum_{n=0}^{N-1}\left[\left\|\frac{\phi_{n+1}-\phi_n}{h}\right\|^2
-+\phi_n^*H\phi_n+\lambda\sum_j|\phi_{nj}|^4\right],\qquad \lambda\ge0.
-$$
-令 $\Phi_N=\sqrt{h/N}\sum_n\phi_n$，极点源为 $p=e_{14}$，均匀参考源为 $u=e_0+e_3+e_4$。记 $C_{N,\lambda}=\mathbb E[(p^*\Phi_N)\overline{u^*\Phi_N}]$。共同相位对称使两源均值为零，因此这是连通交换。
-
-指定路径源为 $J(w)=we_0+(1-w)(qe_3+\bar q e_4)/2$，其中 $w$ 为实数，$q=((-83+13i\sqrt3)/86)^5$。将它在三重轮换下取平均，得到 $(1-\operatorname{Re}q)(w-w_0)u/3$，其中 $w_0=-\operatorname{Re}q/(1-\operatorname{Re}q)=71672243/365689129$。极点源和作用均保持轮换，所以扣除直接接触后的静态交换是该实系数乘 $C_{N,\lambda}$。[固定空间核与路径源](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7256686057)
-
-手工推导和区间计算给出对所有整数 $N\ge64$ 成立的严格界
-$$
-\operatorname{Re}C_{N,\lambda}>
-\begin{cases}
-0.0026030,&0\le\lambda\le10,\\
-0.02822\,h/\lambda,&10\le\lambda\le20,\\
-0.01896\,h/\lambda,&\lambda\ge20.
-\end{cases}
-$$
-在弱耦合段，令 $v_j^0$ 为 $64$ 层自由场的单层方差。凸四次势与 Brascamp–Lieb 界把有相互作用的协方差压在自由协方差之下。反向估计来自分部积分。全场实坐标 $X$ 和作用梯度的协方差是单位阵，梯度自身的协方差是平均 Hessian。对联合 Gram 作 Schur 补，再投影时间零模，得到
-$$
-L=\big(H+40\operatorname{diag}(v^0)\big)^{-1}
-\preceq\mathbb E[\Phi_N\Phi_N^*]\preceq H^{-1}=G .
-$$
-对 $0\preceq E\preceq G-L$，写 $E=(G-L)^{1/2}T(G-L)^{1/2}$，其中 $0\preceq T\preceq I$。最小的 $\operatorname{Re}(p^*Eu)$ 由相应厄米外积的负特征空间取得。这样便能从矩阵序中提取交叉实部的下界。[《OMEGA 数学》的 Gram 与舒尔正性](https://github.com/the-omega-institute/trureturing-books/blob/caec051cd203c35c509501348c144ebdd8411b47/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#sec-ch12-lagrange-schur-positivity) · [弱耦合复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463)
-
-对中、强耦合，复场分部积分把交换展开为带磁相位的路径和。同一时空站被访问多次时，按访问次数迭代单站尾积分。保留一组实部为正的路径，另给所有负贡献统一上界。用于控制单站方差的时间平均可按空间谱分解成标量项。若 $a>b>0$，令 $\rho=b/(a+\sqrt{a^2-b^2})$，则
-$$
-\frac1N\sum_{k=0}^{N-1}\frac{1}{a-b\cos(2\pi k/N)}
-=\frac{1+\rho^N}{(1-\rho^N)\sqrt{a^2-b^2}}.
-$$
-右端随 $N$ 递减，故 $64$ 层的自由方差上界和绝对路径对角上界都可沿用。保留的有限时间路径在所有 $N\ge64$ 上有相同的访问计数。负贡献的界使用时间零模，因此也与 $N$ 无关。[中耦合路径计数](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257162463) · [强耦合界](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257111806) · [任意长周期的复算](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427)
-
-固定 $\lambda$ 时，一步时间转移是高斯热核两侧乘以半层势的权重。它是严格保正的非负迹类算子，最大本征值单重且隔离。将热迹中的归一转移幂分成基态投影与其余部分。含一个基态投影的项按几何级数收敛，两端均激发的总贡献随 $N$ 消失，故静态交换有零温极限。上式各数值界都有严格余量，并传到该极限。在固定 $h=1/4$ 下，三条极点直连边给出 $\lambda C_{N,\lambda}\to3h/\pi$，对所有 $N\ge64$ 一致，因而也适用于零温。在连续时间的零温极限中，强耦合缩放另给出 $\lambda^{-4/3}$ 首项，整个耦合轴的连续时间正性仍开放。将这里单独指定的插入和直接接触从物理配分函数导出也是第三问的一项条件。[零温极限与一致首项](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257214427) · [连续时间缩放](https://github.com/the-omega-institute/trureturing-books/issues/3716#issuecomment-7257275933)
+见[十九站四次作用的静态源标定](appendix-a-shell-projection.md#sec-ou-appa-quartic-static-exchange)。

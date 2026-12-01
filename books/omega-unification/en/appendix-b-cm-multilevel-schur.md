@@ -1,4 +1,4 @@
-# CM Multilevel Elimination and Signed Gamma Comparison
+# I.6 CM Multilevel Elimination and Signed Gamma Comparison
 
 The [cell Schur reduction](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur) leaves an inverse-operator cost between finite-cell positivity and continuous Weil positivity. Enlarging the finite space must also update the remaining operator. This page derives the complete two-level elimination identity and certifies the corrected $5/8$ Gamma comparison in a $2048$-cell probe; the continuous remainder still needs separate control. All continuous arguments below are manual derivations (`ARGUED`); finite computation is not Lean verification.
 

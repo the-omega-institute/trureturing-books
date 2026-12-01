@@ -348,6 +348,8 @@
     - [O.2.5 Alternating substitution discrepancy and log-squared bounds](ch39-s05-s08-s05-substitution-discrepancy.md)
     - [O.2.6 Tridiagonal localization and open-chain spectral distance](ch39-s05-s08-s06-open-chain-spectrum.md)
     - [O.2.7 Entanglement lower bounds for half-filled open chains](ch39-s05-s08-s07-entanglement-lower-bounds.md)
+    - [O.2.8 Maximal cut entropy of half-filled open chains](ch39-s05-s08-s08-maximal-cut-entropy.md)
+    - [O.2.9 Counting exponents for one-sided deviations of midpoint entropy](ch39-s05-s08-s09-midpoint-tail-exponents.md)
 - [Appendix P Static Ontological QRAM Routing, Physical Record Profiles, and Signed Fourier Proofs](appendix-p.md)
   - [P.1 Reversible routing and clean queries](ch38-s01-s01-routing-and-query.md)
   - [P.2 Physical record profiles and fidelity minimizers](ch38-s01-s02-physical-profiles.md)

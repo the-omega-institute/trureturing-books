@@ -348,6 +348,8 @@
     - [O.2.5 替代词交替偏差与对数平方界](ch39-s05-s08-s05-substitution-discrepancy.md)
     - [O.2.6 三对角局部化与开链谱距离](ch39-s05-s08-s06-open-chain-spectrum.md)
     - [O.2.7 半填充开链的纠缠下界](ch39-s05-s08-s07-entanglement-lower-bounds.md)
+    - [O.2.8 半填充开链的最大切口熵](ch39-s05-s08-s08-maximal-cut-entropy.md)
+    - [O.2.9 中点熵单侧偏差的计数指数](ch39-s05-s08-s09-midpoint-tail-exponents.md)
 - [附录 P 静态本体 QRAM 路由、物理记录轮廓与带符号 Fourier 证明](appendix-p.md)
   - [P.1 可逆路由与干净查询](ch38-s01-s01-routing-and-query.md)
   - [P.2 物理记录轮廓与保真度极小输入](ch38-s01-s02-physical-profiles.md)
