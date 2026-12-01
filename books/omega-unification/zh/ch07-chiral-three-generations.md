@@ -745,6 +745,8 @@ $$
 
 在余下的自旋 $(0,0,1/2,1/2)$ 上，预先以相邻两步之和取点，得到另一族五点轨道 $u(v_i+v_{i+1})\bmod\mathbb Z^4$（下标模五，$u=x$ 为首钟）。沿用上述极化、$1\,\mathrm{TeV}$ 中心边界和五塔的绝对一圈有限固有时匹配，固定 $M_{\rm KK}=2\times10^{16}\,\mathrm{GeV}$。取 $d=1/2$ 时，存在连续相位 $0<u_*<1/2$，使相邻步族中的一个光滑不可约荷三 $SU(2)$ 联络恰有三个正手征零模、无负手征零模，且三支逆耦合在 $\mu_*=6.6994323374\ldots\times10^{14}\,\mathrm{GeV}$ 处以正值相交。对上述周期味单态希格斯探针，$d=1/2$ 时 $3d$ 距最近整数为 $1/2$，故其最低几何质量为 $M_{\rm KK}/\sqrt2$，非负附加质量平方只会提高或保持这一界。对每个预先给定的 $\varepsilon>0$，按重数计有正下自然密度的实际正零点在这两个固定标尺下保有同样的手征核，且三支正逆耦合的最大值与最小值相差小于 $\varepsilon$。精确命中交点的实际编号尚未知，从动力学选出相邻步对以及原四问仍待解决。 [相邻步对的固定标尺交点与实际零点逼近](https://github.com/the-omega-institute/trureturing-experiments/blob/4a0fd49b801d95db84805d4a145287d4cba1ca04/experiments/ch39-omega-research/replay/ch39-adjacent-pair-fixed-scale-actual-zero-unification-test.md)
 
+保持相邻步、自旋、$d=1/2$、$1\,\mathrm{TeV}$ 中心输入和 KK 标尺固定，让每个费米子层的一圈与两圈物质系数共用同一固有时热权重，并只保留纯规范的两圈反馈。这个插值省略汤川反馈与有限匹配项。存在一个稳定相位，其联络同时给出三个正手征零模和三支正逆耦合的交点，交点能量满足 $4.14\times10^{14}<\mu/\mathrm{GeV}<6.19\times10^{14}$，公共逆耦合在 $(38.4,39.1)$ 内。固定这个交点能量与 KK 标尺后，对每个预定容差 $\varepsilon>0$，按重数计都有正下自然密度的实际正零点保留三重手征核，且三支逆耦合的极差小于 $\varepsilon$。 [纯规范两圈阈值与交点](https://github.com/the-omega-institute/trureturing-experiments/blob/42e2f45c86e596588a316e8bc464edfd0aa6161c/experiments/ch39-omega-research/replay/ch39-adjacent-fixed-kk-coupled-two-loop-threshold-flow.md)
+
 三射线边界伙伴和五步单纯形重叠核的推导见[格点外尔构造与味匹配](ch07-s02-lattice-weyl-and-taste-matching.md)。
 
 ## 7.3 粗糙规范测度障碍、正交希格斯标架与纯弱十二费米子顶点 {#sec-ch07-rough-measure}
