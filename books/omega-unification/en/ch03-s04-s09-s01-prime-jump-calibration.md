@@ -1,8 +1,8 @@
-# 3.4.1.1.9.7 Clock Calibration from Prime-Power Jumps
+# C.9.7 Clock Calibration from Prime-Power Jumps
 
 The [bound for the smoothed prime remainder](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-rh-prime-smoothing-window) fixes the background for the local differences below. The spectral scan uses the [paired-zero preparation and reference paths](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock).
 
-## 3.4.1.1.9.7.1 Recovering prime powers from local second differences {#jump-local-prime-power-recovery}
+## C.9.7.1 Recovering prime powers from local second differences {#jump-local-prime-power-recovery}
 
 At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The [finite sum for the integrated remainder](ch03-s04-s11-composable-smoothing-windows.md#ou-window-fejer-tails) gives
 
@@ -34,7 +34,7 @@ Let $\Delta_-,\Delta_+$ be the distances from $\log p$ to the nearest other log 
 
 The four directions can still be read separately when the sampling positions are known only to a fraction of the bin spacing. Suppose both preparations are measured at $\log p+(i+b_i)h$, with each $|b_i|\le E<1/2$. Give the window a flat top of height one on $|u|\le E$ and let it vanish for $|u|\ge1-E$. If $h\le\min(\Delta_-/4,\Delta_+/9)$, only the central prime can contribute. Bin $i$ lands on the flat top, while every other bin lies at least $1-E$ from the center. The four readings therefore still give the individual $d_i$. Half a bin is the sharp limit for four independently positioned samples. With alternating shifts of plus and minus half a bin, the first two samples coincide and so do the last two. This leaves at most two independent readings for the four direction masses. Even knowing that the first sign is fair can leave different direction distributions with identical data. [Flat-top windows, an exact half-bin collision and the cost in bandwidth](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280129512) [Reversing a scan under common linear drift](appendix-c.md#ou-prime-reversed-clock-scans) still distinguishes two preparations with the same absolute displacement law and signed mean. If the window width stays fixed while the bin spacing $h$ shrinks, three mirror bins can cancel to fifth order in the pooled reading. Each bin still has a first-order signal, and the transport distance between the two signed preparations is $h/5$. [Fixed-window example and zero-tail bound](appendix-a-window-cutoffs-and-path-memory.md#ou-appc-pooled-direction-bins)
 
-## 3.4.1.1.9.7.2 The prime-power jump clock {#jump-prime-power-clock}
+## C.9.7.2 The prime-power jump clock {#jump-prime-power-clock}
 
 The same orthogonal composition rule permits a different error response. Take geometric time $t=-\log\cos a$ and $\beta>1$. For each prime $p$ and integer $k\ge1$, run an independent Poisson process of rate $p^{-k\beta}/k$. At each jump choose displacement $+k\log p$ or $-k\log p$ with equal probability, independently. The rates sum to $\log\zeta(\beta)<\infty$, so only finitely many jumps occur in a finite time almost surely. Write $K_t$ for the total displacement law at time $t$. This clock satisfies
 
@@ -70,7 +70,7 @@ $$
 
 For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout gap $J_t(\xi)-G_t(\xi)\ge G_t(\xi)tM_4\xi^4/48$. With the same known prime-power input $\mu_\beta$, the absolute difference of the output Fourier readings has the additional factor $|\widehat\mu_\beta(\xi)|$, positive near the origin. If the error radius of one complex reading is less than half the resulting separation, the error disks of the two models are disjoint. This test operates directly on the observations.
 
-## 3.4.1.1.9.7.3 Can three unlabeled prime-power jumps calibrate a frame angle? {#jump-three-label-calibration}
+## C.9.7.3 Can three unlabeled prime-power jumps calibrate a frame angle? {#jump-three-label-calibration}
 
 `MODEL` Use the frozen critical-line theorem and count all paired zero ordinates with multiplicity in the real characteristic function $F_\eta$ of the centered Poisson preparation. Suppose an instrument scans a positive lag interval along a control coordinate $u$, reporting $Y(u)=aF_\eta(b+vu)+B(u)$. The constants $a,v$ are positive, the lag origin $b$ is unknown and the background $B$ has a continuous first derivative. The explicit formula gives a derivative jump of height $H_i=av(\eta/Z)\Lambda(n_i)/\sqrt{n_i}$ at $b+vu_i=\log n_i$ for each prime power $n_i$. The factor $v$ comes from differentiation in the control coordinate. [Frozen critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Explicit formula and local slope jumps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
@@ -103,7 +103,7 @@ Using all three positions, uniform discrimination is possible exactly for $\epsi
 
 `CERT` For $M=32$, enumerate $n=p^k\le32$ and group the ordered triples. Exactly five belong to $\mathcal A$. Comparing the two minima by integer cross multiplication gives $R_{32}=32/31$, attained by $(2,4,8)$ and $(8,16,31)$, and $D_{32}=289/288$, attained by $(9,17,32)$. At each threshold a midpoint record is compatible with both classes, so the bounds are sharp for their respective observables.
 
-## 3.4.1.1.9.7.4 Can two prime powers measure curvature of a nonlinear clock? {#jump-nonlinear-clock-curvature}
+## C.9.7.4 Can two prime powers measure curvature of a nonlinear clock? {#jump-nonlinear-clock-curvature}
 
 `MODEL` Allow a smooth lag $s(u)>0$ with $s'(u)>0$ throughout the observation window. The amplitude $a>0$ is constant and the background has a continuous first derivative. Independently identify two jump labels $n_i=p_i^{k_i}$ and put $D_i=H_i\sqrt{n_i}/\log p_i$. Differentiation of $aF_\eta(s(u))$ gives $D_i=(a\eta/Z)s'(u_i)$. Thus
 $$
@@ -144,7 +144,7 @@ To find the scans responsible for this error, extend the velocity periodically a
 
 An estimator free to choose its interpolant can take the midpoint of this interval at each position and add it to $\ell$. Since $F$ is concave, the largest half-width is $F(d/2)$. Centering the triangular velocity on the first and second semicircles gives two clocks with identical endpoint speeds and midpoint readings separated by $2F(d/2)$. Mixing both velocities with an arbitrarily small fraction of the constant speed $v$ makes both strictly positive. The same instrument amplitude then gives the same positive endpoint heights for both clocks. Thus $F(d/2)$ is the minimax uniform error with unknown overall amplitude. It equals $vd/2$ for $0<v\le Ld/16$ and $d(H-v)/2-Ld^2/16$ for $Ld/16\le v\le Ld/4$. For instance, at $L=d=1$ and $v=1/64$, the worst error drops from $49/4096$ for the straight interpolant to $1/128$ for the pointwise midpoint. The bounds describe the closure of the possible readings. When an extreme velocity vanishes on an interval, mixing it with the constant speed approaches the bound with positive speeds. For any prescribed equal positive readings, a single positive gain can match both velocities in each mixed pair.
 
-## 3.4.1.1.9.7.5 How do three noisy function values recover a jump height? {#jump-noisy-function-values}
+## C.9.7.5 How do three noisy function values recover a jump height? {#jump-noisy-function-values}
 
 `ARGUED` The calibrations above use derivative jump heights. If the instrument reports function values, a known jump center admits a worst-case error calculation. Translate that center to $0$ and take an interval $[-w,w]$ containing no other jump. Let the true curve $f$ be continuous with derivative Lipschitz constant at most $L>0$ on each side. Each reported function value has absolute error at most $\delta>0$. To estimate $H=f'(0+)-f'(0-)$, take
 $$
@@ -155,7 +155,7 @@ Each secant slope differs from its one-sided derivative by at most $Lh/2$, and t
 
 For sharpness put $f_*(\pm x)=-\delta+(2\delta/h+Lh/2)x-Lx^2/2$ for $0\le x\le h$. Since $h\le2\sqrt{\delta/L}$, this curve increases from $-\delta$ to $\delta$ as $x$ increases. If $h<w$ its slope reaches zero at $h$, so extend it as the constant $\delta$. The curve satisfies $|f_*|\le\delta$ on the whole interval and its jump at the center is exactly $Lh+4\delta/h$. Both $f_*$ and $-f_*$ admit the identically zero observation, forcing this error on any estimator. Adding the same sufficiently large multiple of $|x|$ to both curves gives an example with two positive jump heights. The sharp bound allows the local background to vary. Extra information about the full prime spectrum or the explicit-formula background can impose additional constraints.
 
-## 3.4.1.1.9.7.6 At what scale do discrete prime-power jumps give a smooth density? {#readout-ou-local-prime-jump-density}
+## C.9.7.6 At what scale do discrete prime-power jumps give a smooth density? {#readout-ou-local-prime-jump-density}
 
 `ARGUED` Let $g\in C_c^2(\mathbb R)$ be nonnegative, even, supported in $[-1,1]$, and of integral one. For a central log lag $S\ge2$ and half-width $0<w\le1$, use the actual prime-power jumps to define the normalized reading
 $$

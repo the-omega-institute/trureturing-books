@@ -1,4 +1,4 @@
-# Frequencies of Individual 64-Gate Words
+# D.8 Frequencies of Individual 64-Gate Words
 
 ## Sharp-cutoff zero-ordinate sampling {#ou-six-prime-individual-gate-words}
 

@@ -1,4 +1,4 @@
-# 有限温转移谱的辨识与误差 {#sec-ou-appa-transfer-spectrum}
+# H.2 有限温转移谱的辨识与误差 {#sec-ou-appa-transfer-spectrum}
 
 谱的可辨识性取决于读数怎样度量误差。先用第 3.2 节与蒙哥马利受限频带配对统计相容的单区间占据，比较均方谱误差与最大分位误差。随后从共同重质量证书的六极点合成中心出发，说明固定时间转移矩阵及两局域源时，可以从哪些读数恢复谱线、跃迁端点与相对能级。[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [六极点合成中心](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
 

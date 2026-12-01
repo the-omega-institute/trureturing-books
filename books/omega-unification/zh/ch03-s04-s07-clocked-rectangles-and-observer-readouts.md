@@ -1,8 +1,8 @@
-# 3.4.1.1.7 带时钟的矩形与观察者读数
+# G.5 带时钟的矩形与观察者读数
 
 从[两种旋转顺序围成的矩形](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-rectangle-flux)出发，观察者可以固定总时间、读取中间指令，或抹去门地址。不同选择决定了哪些路径差异和谱差异保留在读数中。
 
-## 3.4.1.1.7.1 固定总时间的矩形重复实验 {#clock-ou-native-rectangle-fixed-time}
+## G.5.1 固定总时间的矩形重复实验 {#clock-ou-native-rectangle-fixed-time}
 
 `ARGUED` 一个宏观时钟能否读到极小矩形的输运？把上面的四边矩形重复 $N$ 圈，每圈回到同一输入，圈间无需重置。对数钟每圈读数为 $-2K\log(\cos a\cos b)$。固定总时长 $T>0$ 和比例 $r=a/b>0$；每个 $N$ 都可唯一选取 $b$ 使总读数精确等于 $T$，因为每圈时间随 $b$ 严格增加，从零到无穷。于是
 
@@ -16,7 +16,7 @@ $$
 
 在共同恒速 $v_0$ 下，每圈耗时 $2(a+b)/v_0$。若固定 $N$ 圈总时间且两边都趋零，累计积分模至多为 $2Nab\leq v_0T\min(a,b)$，故所有纤维方向的读数都趋于零。两种时钟均逐弧计时，极限差别来自自身对短弧的一阶或二阶响应。
 
-## 3.4.1.1.7.2 从矩形输运扫描到素数幂 {#clock-ou-native-rectangle-prime-slopes}
+## G.5.2 从矩形输运扫描到素数幂 {#clock-ou-native-rectangle-prime-slopes}
 
 `MODEL` 固定上面的对数总时长，给矩形的实数提升积分乘以已校准的增益 $\kappa>0$。对 $n_k\ne0$，改变比例 $0<r<1$ 可使极限参数 $s=2Lr/(1+r^2)$ 取遍 $(0,L)$，其中 $L=\kappa |n_k|T/K$。算术读数取 $F_\eta(s)=Z^{-1}\sum_\gamma\eta e^{i\gamma s}/(\eta^2+\gamma^2)$，$Z=Z_\eta(0)$，$\eta>0$。由经典黎曼猜想，非平凡零点都在临界线上。求和取全体带符号纵坐标 $\gamma$ 并计重数，按共轭配对使读数为实数。
 
@@ -283,7 +283,7 @@ $$
 
 若仪器只提供正谱宽，在很小的 $k$ 下可平均两个中心化矩。其相对质量偏差至多为 $\cosh(kd/2)-1$，而固定网格上有效增益有正下界时，六点校准的误差系数在 $k\to0$ 时有界。因此取 $k=O(\sqrt\varepsilon)$ 即可保留 $O(\varepsilon)$ 的质量精度。 [零宽推导与误差复算](https://github.com/the-omega-institute/trureturing-books/issues/4447#issuecomment-7286378072)
 
-## 3.4.1.1.7.3 何时重新抽取零点纵坐标？ {#clock-ou-native-rectangle-spectral-memory}
+## G.5.3 何时重新抽取零点纵坐标？ {#clock-ou-native-rectangle-spectral-memory}
 
 `MODEL` 在同一套矩形程序中改变算术抽样的时间。令 $s_j$ 为第 $j$ 块累计的带符号滞后。若全程共用同一条零点纵坐标，则终点读数为 $F_\eta(\sum_j s_j)$。如果块内共用、块间独立重抽，则读数为 $\prod_jF_\eta(s_j)$，因为在给定纵坐标后每块只积累一个相位。两种读数都使用同一个归一化正谱。
 
@@ -345,7 +345,7 @@ $$
 
 `ARGUED` 每枚门的两条腿各长 $h$，各腿取对应测量符号。记 $K=(\sigma_1+\tau_1+\sigma_2+\tau_2)/2$，其中 $\sigma_r,\tau_r$ 为第 $r$ 枚门的首测和次测符号。每批总有符号时间是 $2hK$，且 $(-1)^K=W$。只存端点的奇偶已经保留这个检验所需的信息。冻结的经典 RH 将归一化零点写为 $\rho-1/2=i\gamma$。取该实纵标 $\gamma$ 作相位标尺，逐批读取 $\cos(2\gamma hK)$，偶数档为 $1,\cos(4\gamma h)$，奇数档为 $\cos(2\gamma h)$。允许的逐批绝对误差须严格小于最近异奇偶两档距离的一半，方能保证无错解码。在第一枚正零点取 $h=1/128$，此阈值约为 $0.01214$（`CERT`）。若先对各批余弦取期望，两种制备的期望只差约 $7.80\times10^{-8}$。按 $h=\pi/(2\gamma)$ 配准时，每批余弦恰等于 $W$。[最少重复数、区间复算与相位刻度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282777176)
 
-## 3.4.1.1.7.4 每条指令都读取一次，哪个霍普夫方向最灵敏？ {#clock-ou-native-padding-hopf-ticks}
+## G.5.4 每条指令都读取一次，哪个霍普夫方向最灵敏？ {#clock-ou-native-padding-hopf-ticks}
 
 `MODEL` 对等边输入 $q=e^{iu}e^{ju}$，令 $a=2u\in(0,\pi/2)$。观察者在每条指令结束时读取 $h_m(p)=pm\bar p$，其中 $m$ 是固定单位虚四元数。比较两轴程序 $W=(1,33,1,65)$ 与直接程序 $D=(1,14)$。允许在 $D$ 的开头、中间或结尾插入任一逆对 $(g,30030/g)$。以各时刻两个球面读数间的最大欧氏弦长判别程序，再让填充选择使这一差别最小。所得读数为
 
@@ -644,7 +644,7 @@ $$
 
 这些等式也能检验输入数据。先要求 $h_s\in[0,1]$ 且 $S\le1$。若三个积均非零，则 $ABC>0$ 且 $AB/C+AC/B+BC/A=1$ 为可实现的充要条件。若仅有一个非零积（例如 $A$），须有 $|A|\le1/2$；第三坐标为零，另两个坐标的平方是 $u^2-u+A^2=0$ 的两根。交换两根会产生两条可能的轴线，在重根处合一。恰有两个非零积不相容。若三个积都为零而 $S>0$，三条坐标轴都能给出这些读数。各情形的充分性来自四种符号的正交性，恢复的积会逐项重现 $C_s$。有向旋转与其逆给出相同的四个角度；在半周转动处两者本就相等。
 
-## 3.4.1.1.7.5 线性化在何时放大误差？ {#clock-ou-native-word-error-transport}
+## G.5.5 线性化在何时放大误差？ {#clock-ou-native-word-error-transport}
 
 `ARGUED` 对两个采用同一门字的输入，原生左右单位旋子的作用精确保实内积，所以输入的球面距离与忽略整体符号后的射影距离都原样保留。在上一实验的对角门上，若每条指令执行时又引入新误差，情况就取决于误差如何相关。用 $G_j$ 表示理想空间旋转，令实际执行的是 $\exp(\epsilon[Z_j]_\times)G_j$，其中 $[z]_\times v=z\times v$。把理想乘积写成 $P=G_m\cdots G_1$，实际乘积为 $\widehat P$。在固定指令数和有界扰动下，沿余下程序把每个误差方向转到终点，得到
 
@@ -656,7 +656,7 @@ $$
 
 独立、均值为零且满足 $\mathbb E|Z_j|^2=1$ 的局部扰动，使括号中向量的均方长度为 $m$。因此直接两指令程序和四指令程序的一阶均方根角误差分别为 $\sqrt2|\epsilon|$ 和 $2|\epsilon|$。对每步单位有界的扰动，若让 $H_jZ_j$ 总沿同一个单位向量，最坏一阶误差为 $m|\epsilon|$。也可让偶数步的输运后方向成对反向，一阶项便完全抵消。这些读数采用同一线性化，放大、保距或抵消分别取决于误差注入位置与相关性。
 
-## 3.4.1.1.7.6 固定对数钟时与固定速率下的标架输运 {#clock-ou-native-right-loop-frame-budget}
+## G.5.6 固定对数钟时与固定速率下的标架输运 {#clock-ou-native-right-loop-frame-budget}
 
 `MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
 
@@ -886,7 +886,7 @@ $$
 
 背景与信号相近时，还能直接求极限误判率。若 $q/p\to\kappa\ge0$ 且 $Np\to t<\infty$，则两种假设的总点击数分别在总变差意义下趋于 $\operatorname{Pois}(t\kappa)$ 与 $\operatorname{Pois}(t(\kappa+1))$。这是因为两者每轮点击率 $x=q,r$ 均有 $Nx^2\to0$，使二项分布的泊松逼近误差趋于零。总数是充分统计量，故极限最优平均误判率为这两个泊松律逐点较小概率之和的一半。单轮亲和度也有 $1-\rho\sim p(\sqrt{\kappa+1}-\sqrt\kappa)^2/2$。
 
-## 3.4.1.1.7.7 擦去地址后还能辨认什么 {#clock-ou-unlabeled-native-return-histogram}
+## G.5.7 擦去地址后还能辨认什么 {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` 设观察者每个地址恰测一次，只保留 $64$ 个精确回返读数的多重集。用四个四面体符号向量 $v_i$ 组成 $M_{ij}=v_i^\mathsf{T}O_qv_j$。由中心化数值 $8b-5$ 的绝对值可得这 $16$ 项无序幅值，每项的已知重复数为四。在旋转群上去掉有限个例外的线性截面后，该多重集可以确定旋转，剩余自由度为左右两侧各自的立方体正旋转与转置。
 
@@ -914,7 +914,7 @@ $$
 
 在一般位置，还可明确界定反演容许的误差。令 $g>0$ 取以下正数中的最小值：十六个幅值、它们的两两间距，以及在幅值表中选四个不同项组成的所有非零带符号和的绝对值。设恢复的各幅值误差均至多为 $\varepsilon<g/8$，则次序不变。每个真实四项恒等式的实测和绝对值至多为 $4\varepsilon$，每个错误符号组合的实测和绝对值至少为 $g-4\varepsilon>4\varepsilon$。因而仍可恢复相同的行、列和相对符号。在识别允许的对称后，线性估计 $V\widehat M V^\mathsf{T}/16$ 与真实矩阵的 Frobenius 距离至多为 $\varepsilon$，因为 $\|\widehat M-M\|_{\rm F}\leq4\varepsilon$，而 $V$ 的算子范数为 $2$。这一一般位置的误差保证依赖组合间距 $g$。
 
-## 3.4.1.1.7.8 用配对零点读出无地址门数据 {#clock-ou-unlabeled-native-spectral-probe}
+## G.5.8 用配对零点读出无地址门数据 {#clock-ou-unlabeled-native-spectral-probe}
 
 `MODEL` 从[全谱中心泊松制备](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)取带符号纵标 $\Gamma$，并与均匀抽取的门相互独立。取中心化回返值 $Z=8b-5$ 为相位增益，记录 $G_q(t)=\mathbb E\cos(t\Gamma Z)$。这一步指定了门读数与算术参照的耦合方式。配对纵标的尖点系数为 $A_{\rm P}/2$；对有限种门增益求平均，得
 
@@ -952,7 +952,7 @@ $$
 
 三项分别来自 $h$ 以下的尖点上界、窗口内的一致误差，以及 $L$ 以上的 $1-G_q\leq2$。例如在 $\varepsilon\to0$ 时取 $h=\varepsilon/\log(1/\varepsilon)$、$L=1/\varepsilon$，则恢复的十六个幂和均有误差 $O(\varepsilon^{1/17}[\log(1/\varepsilon)]^{16/17})$，常数取决于已校准的算术制备。牛顿系数是这些有界幂和的多项式函数。当十六个变换后增益互异时，单根反演局部满足 Lipschitz 条件，根 $u_j$ 的灵敏度含因子 $1/|\prod_{i\ne j}(u_j-u_i)|$。因此要为各增益逐个确定精度，还需要控制它们之间的间距。即使增益重合，积分估计本身仍然适用。
 
-## 3.4.1.1.7.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
+## G.5.9 两条路线的抵达时刻与固有时 {#clock-ou-proper-time-spacetime-routes}
 
 可以构造两路抵达时刻与固有时均严格相等的时空模型。取时间与半径为 $R$ 的圆球面的静态直积度规，速率为 $v$ 的点钟积累 $d\tau=dt\sqrt{1-v^2/c^2}$。记一条八分球面边的长度为 $L=\pi R/2$，令 $b=L/c$。允许分段类时行进和停留，沿每条指定路线不折返。对长度为 $L$ 与 $2L$ 的两路，若共同抵达时刻为 $T$，则能取得相同固有时的充要条件是 $T>5b/2$。折行路线能取得的最大固有时为 $\sqrt{T^2-4b^2}$，由匀速行进达到。直达路线的固有时下确界为 $T-b$，通过停留并以越来越接近光速的速率走完全弧可以逼近。直达路线匀速行进时的固有时大于折行路线的最大值，连续调整直达速率与停留时间即可取遍中间值。
 

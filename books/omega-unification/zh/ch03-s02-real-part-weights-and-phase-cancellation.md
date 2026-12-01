@@ -1,4 +1,4 @@
-# 3.2.1 零点实部权重与频率相位抵消
+# C.6 零点实部权重与频率相位抵消
 
 固定 $X=e^\lambda>1$，要求冯·曼戈尔特函数满足 $\Lambda(X)=0$，即 $X$ 不是素数幂。记 $\rho=\beta+i\gamma$、$\delta_\rho=\beta-1/2$，零点按重数计。带权和 $W_\lambda$、无权和 $S_\lambda$ 及其差 $C_\lambda=W_\lambda-S_\lambda$ 沿用[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)的定义。
 

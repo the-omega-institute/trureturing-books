@@ -1,4 +1,4 @@
-# Boundary transport and clocks on the minimal arc body
+# G.10 Boundary Transport and Clocks on the Minimal Arc Body
 
 The boundary of the minimal arc body and the round $S^3$ reference model give two kinds of transport. We first compute the boundary connection and its normal clock, then use round tangent frames to compare direct and folded arcs.
 

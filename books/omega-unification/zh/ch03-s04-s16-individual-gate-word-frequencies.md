@@ -1,4 +1,4 @@
-# 完整 64 门词的逐词频率
+# D.8 完整 64 门词的逐词频率
 
 ## 尖截断零点纵坐标抽样 {#ou-six-prime-individual-gate-words}
 

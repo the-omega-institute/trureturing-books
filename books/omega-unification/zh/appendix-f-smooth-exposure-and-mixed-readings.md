@@ -1,4 +1,4 @@
-# 平滑暴露与真空、牛顿混合读数
+# F.7 平滑暴露与真空、牛顿混合读数
 
 ## 平滑预算下的整数谱 {#sec-ou-appf-integer-smooth-budget}
 

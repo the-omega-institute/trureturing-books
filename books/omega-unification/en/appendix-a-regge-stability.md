@@ -1,4 +1,4 @@
-# Regge Stability Regions and Four-Graviton Tests
+# H.1 Regge Stability Regions and Four-Graviton Tests
 
 Starting from the volume means in [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), this appendix finds the rate moment extrema at six fixed readings and then analyzes seven confluent readings. The later sections continue the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization).
 

@@ -1,4 +1,4 @@
-# 雷吉稳定域与四引力子检验
+# H.1 雷吉稳定域与四引力子检验
 
 本附录从[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)的体积均值出发，先求六个读数固定时的速率矩极值，再分析七项合流读数。后半部分承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的稳定域与在壳散射。
 

@@ -1,8 +1,8 @@
-# 3.4.1.1.6 Periodic Probes and Rotation Axes
+# G.4 Periodic Probes and Rotation Axes
 
 The [repeated S-arc readings](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-s-arc-repeated-observations) record a phase modulo its period. Which arithmetic observations survive this identification? After treating rotations about one axis, the calculation compares independent and coupled choices of axes.
 
-## 3.4.1.1.6.1 Arithmetic probes on a projective phase {#periodic-ou-projective-periodic-harmonics}
+## G.4.1 Arithmetic probes on a projective phase {#periodic-ou-projective-periodic-harmonics}
 
 `ARGUED` Which arithmetic probe is a well-defined function of the projective transport phase? Write $F(t)=\mathbb E e^{it\Gamma}$ for the full centered Poisson distribution of signed zero ordinates, with positive weight at each ordinate. We have $|F(t)|<1$ at every fixed $t\ne0$. To see this take $x=e^{|t|}>1$. Landau's fixed-$x$ explicit formula gives
 
@@ -82,7 +82,7 @@ For the major-arc count, classical Dirichlet GRH also supplies a route to a squa
 
 Here the endpoints at integer prime ticks carry equal weights. The character reading modulo $3$ for a fixed native bilateral gate uses prime powers with weights $\Lambda(p^k)=\log p$. Classical RH and Dirichlet GRH [@thm-ou-ch03-imported-rh] control the corresponding zero terms in its explicit formula. The derivation appears in [Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md). [Original worked example](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
-## 3.4.1.1.6.2 From a single phase axis to arbitrary frame rotations {#periodic-ou-periodic-so3-extension}
+## G.4.2 From a single phase axis to arbitrary frame rotations {#periodic-ou-periodic-so3-extension}
 
 For the comparison of one turn with two, start with the [native words and constant-speed clock](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock), then apply the [spinor-sphere right-angle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) to a particular input. When the two legs have different observers, the [cost of coupling their axis laws](#periodic-ou-axis-law-transport) quantifies the residual loss.
 
@@ -468,7 +468,7 @@ Choose the finite list to leave arbitrarily small tail mass. Then along a sequen
 
 The set of $k$ admitting a negative value is open by continuity at its witnessing $u$, and its complement lies in the countable set $E$. Its inverse image under the continuous bijection $t\mapsto k$ with continuous inverse is open and dense in $(0,1)$. Every open subinterval of native input parameters consequently contains rational $t$ admitting an exact agreement. This argument proves existence for rational spinors without having to decide membership in $E$ for a particular rational input. For any sequence of these agreements with $\ell\downarrow0$, the positive pre-prime excess forces $w=\sqrt2 g\sin\ell>\log2$. Therefore the gains must diverge at least as fast as $(\log2)/(\sqrt2\sin\ell)$. At bounded gain the short-arc separation persists.
 
-### 3.4.1.1.6.2.3 At what delay can the raw losses first agree? {#periodic-ou-first-agreement}
+### G.4.2.3 At what delay can the raw losses first agree? {#periodic-ou-first-agreement}
 
 `CERT` What is the earliest direct delay at which an acute equal-leg right corner can have exactly additive raw losses? Allow the gain and the real input $0<t<1$ of the native family to vary. For a given direct delay $w$, the available leg delays are $w/\sqrt2<u<w$. The first agreement occurs at
 $$
@@ -536,7 +536,7 @@ $$
 $$
 Below it at least one pair of error caps is disjoint. At equality, at the worst orientation, the two routes can report a common midpoint for each labelled direction. The interval bounds use the full-clock enclosures for $U,W$. They describe a tangent-frame experiment with this specified connection and readout.
 
-### 3.4.1.1.6.2.4 How does a finite zero spectrum shift the first agreement? {#periodic-ou-truncated-first-agreement}
+### G.4.2.4 How does a finite zero spectrum shift the first agreement? {#periodic-ou-truncated-first-agreement}
 
 `ARGUED` How accurately can a finite zero spectrum locate this first agreement? Require each leg delay to be at least $1/8$ and let $\tau$ be the omitted Poisson probability. Renormalize the remaining spectrum and assume $0<\tau\le10^{-4}$. Its earliest agreeing direct delay $W_N$ over this range exists and obeys
 $$
@@ -572,7 +572,7 @@ To see this, integrate $\gamma a_\gamma\sin(s\gamma)$ against the zero count. Ab
 
 For bounded $vT$ and $uT\to\infty$, let $M$ bound $vT$. Ordinates below $T/(2+M)$ give $D_T(v)\ge c_M v^2T\log T$ by the same positive quadratic bound. Meanwhile the derivative estimate and $w-u\le v^2/(2u)$ give $D_T(w)-D_T(u)=O(v^2\log T/u)=o(D_T(v))$. Finally if $vT\to\infty$, omission and renormalization give $|D_T(v)-D(v)|\le2\tau_T$. Since $\log(1/v)\ge\log(1/\delta_T)\sim\frac12\log T$, this error is $o(v\log(1/v))$. The full cusp gives $D_T(v)\sim Cv\log(1/v)$, whereas $w-u\le(\sqrt2-1)v$ bounds the direct increment by $(\sqrt2-1+o(1))Cv\log(1/v)$. This rules out a sequence of small-delay agreements in all three regimes. Thus, for all sufficiently large height cutoffs, the bounds $|W_T-W|\le\tau_T$ and $(u-U)^2+(v-U)^2\le0.9\tau_T$ hold for the global earliest agreement over all positive acute legs. The argument gives an asymptotic bandwidth guarantee.
 
-### 3.4.1.1.6.2.5 Which frame observations survive repeated route substitutions? {#periodic-ou-frame-substitutions}
+### G.4.2.5 Which frame observations survive repeated route substitutions? {#periodic-ou-frame-substitutions}
 
 `ARGUED` Suppose the first spectrally agreeing pair of routes is treated as interchangeable under path concatenation. What information could then remain in a scalar depending only on the final transported frame? Express all relative transports in one calibrated tangent frame. First allow every spatial orientation of the triangle. Its relative Levi-Civita rotations are all the $R_n(\alpha)$ with unit axis $n$ and the same angle $1.19523<\alpha<1.19524$. Reversing the axis supplies the inverse. These rotations generate the entire rotation group, and exactly three factors suffice in the worst case.
 
@@ -609,7 +609,7 @@ Linear readings attain equality. A small mean squared change under this specifie
 
 Use this fixed $t$, vary the common gain, and evaluate $2D(u)-D(ku)$ at $u=1.78107925046$ and $1.78107925048$. The finite prime formula with $200$-bit intervals gives a positive value at the first endpoint and a negative value at the second. At an intervening exact agreement the direct delay $w=ku$ satisfies $5.8\times10^{-7}<w-W<6.3\times10^{-7}$, using the enclosure of $W$ above. Thus in this model a small change of preparation and gain can give both exact spectral agreement and zero mean in every off-diagonal quadratic frame channel. The underlying rotation angle is positive and the linear and diagonal quadratic channels retain a signal for inputs in their respective subspaces.
 
-## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
+## G.4.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the [isotropic multiplet cusp](#periodic-ou-periodic-so3-extension) gives
 
@@ -630,7 +630,7 @@ $$
 
 Indeed, $\int|u\cdot v|\,d\sigma(u)=|v|/2$. Write the distance between projections as the integral of the indicator that they fall on opposite sides of a threshold. Expanding for the signed measure $\mu-\sigma$ of total mass zero gives the displayed square. Each uniform projection is uniform on $[-1,1]$, and the mean chord distance from any fixed point is $4/3$. Equality forces almost every directional projection to agree with the uniform sphere's projection. Continuity of the characteristic function in the direction gives agreement for every projection, hence $\mu=\sigma$. This uniqueness concerns the loss measured with two independently chosen axes. [Bilyk, Dai & Matzke](https://arxiv.org/abs/1611.04420)
 
-## 3.4.1.1.6.4 Which native frames give the smallest loss? {#periodic-ou-native-axis-cusp-minimum}
+## G.4.4 Which native frames give the smallest loss? {#periodic-ou-native-axis-cusp-minimum}
 
 `ARGUED` Suppose the axis law has zero mean and isotropic second moment, so $\mathbb EX=0$ and $\mathbb E[XX^\top]=I/3$. Take four alternating corners of a cube centered at the origin and normalize them. Equal mass on these four directions gives the regular tetrahedron as a reference law. For any independent axes $X,Y$ obeying the moment conditions, write $t=X\cdot Y$. Then $\mathbb Et=0$ and $\mathbb Et^2=1/3$, the latter from $\mathrm{tr}[(I/3)^2]$. The following remainder is nonnegative,
 
@@ -651,7 +651,7 @@ $$
 
 Averaging gives $D(\mu)\geq(1+2\sqrt2)/3$. Equality requires $t^2\in\{0,1\}$, so the support consists of mutually orthogonal lines. Isotropy requires exactly three lines of mass $1/3$ each, and antipodal symmetry assigns mass $1/6$ to each direction. Both configurations are native tetrahedral rotation orbits, starting at a body diagonal or a coordinate axis, respectively. Their second moments agree. Each orbit minimizes the leading inverse-pair loss in its specified class of axis laws.
 
-## 3.4.1.1.6.5 Can two observers recover the inverse pair by sharing their random frames? {#periodic-ou-axis-law-transport}
+## G.4.5 Can two observers recover the inverse pair by sharing their random frames? {#periodic-ou-axis-law-transport}
 
 `MODEL` Allow the two legs to share randomness, with axis laws $\mu,\nu$. Let $\pi$ be the joint distribution of their axis choices and $\Pi(\mu,\nu)$ the set of couplings with these marginals. Keep one spin for the pair and read at its endpoint. The relative-angle formula holds for each pair, so the small-angle loss satisfies
 
