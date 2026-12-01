@@ -205,6 +205,22 @@ $$
 $$
 固定正增益时，弧缩小会使平均代价按对数发散。若允许仪器选择 $g(t)>0$，使 $h\to0$ 且 $\limsup\mathbb EQ\le P$，则 $\mathbb E(1-W)/(u\tau)$ 的上极限至多为 $P/(8\log2)$。当 $P>0$，取 $g(t)\sim PK/[4C(\log2)\log(1/\alpha)]$ 即可渐近达到此值，因为 $\tau/\alpha\to K$。这里的 $P$ 约束每次比较的期望积分代价。再除以比较用时，才得到单位时间的预算。
 
+### 逐步记录提升会怎样改变执行代价？ {#ou-corner-signed-actuator}
+
+`MODEL` 沿用[执行器实验](#ou-corner-quadratic-control)对每个回路指定的 $SO(3)$ 旋转、每回路 $4\tau$ 的用时及角速率平方积分。在 $SU(2)$ 上取角度度量，沿固定轴转过 $x$ 角的提升以 $4\pi$ 为周期。把两次旋转按程序设定的提升记为 $A,B$，对应转角 $x,y$。在两种次序中复用同一对提升。改变绕圈数可以给某个回路的指定提升乘以中心符号。记 $r=\operatorname{dist}(x,4\pi\mathbb Z)$、$s=\operatorname{dist}(y,4\pi\mathbb Z)$，并令 $d(z)=\min(z,2\pi-z)$，$0\le z\le2\pi$。
+
+`ARGUED` 可对有符号读数作三种规定。只固定相对交换子时，两路的符号可以各自选择。同时固定有符号乘积 $AB,BA$ 时，若要变号，两个因子必须一起变号，因为每个乘积都要乘上这两个符号之积。在两个次序中均记录有符号的中间端点，则每个因子的提升都被固定。按恒定速率走最短提升，四个回路合计的最小代价依次为
+$$
+Q_{\rm rel}=\frac{d(r)^2+d(s)^2}{2\tau},\qquad
+Q_{\rm end}=\frac{\min\{r^2+s^2,(2\pi-r)^2+(2\pi-s)^2\}}{2\tau},
+\qquad Q_{\rm step}=\frac{r^2+s^2}{2\tau}.
+$$
+两个因子一起变号可以节省代价当且仅当 $r+s>2\pi$。在 $(r,s)=(\pi/2,3\pi/2)$ 时，固定两个有符号乘积的代价为 $5\pi^2/(4\tau)$，只固定交换子的代价为 $\pi^2/(4\tau)$。若 $r=s$，这两项最优代价在每条记录上都相等。
+
+等增益 $x=y=h\Gamma$ 时，沿用上文的 $C=\eta/(2Z)$。到 $4\pi\mathbb Z$ 的距离等于 $x/2$ 到 $2\pi\mathbb Z$ 的距离的两倍。缩放前一节的折叠积分得 $\int_0^\infty\operatorname{dist}(x,4\pi\mathbb Z)^2\,dx/x^2=4\pi\log2$。当 $h\downarrow0$ 时，逐步指定符号的平均代价因此渐近于 $8C(\log2)(h/\tau)\log(1/h)$，是指定两个有符号乘积时代价的两倍。
+
+若两路增益为 $h\Gamma_1,h\Gamma_2$，其中两纵坐标从相同中心分布独立抽取，则指定两个有符号乘积的代价已具有逐步指定符号的整个首项。事实上，缩放后的节省量 $2\tau(Q_{\rm step}-Q_{\rm end})$ 等于 $4\pi(r+s-2\pi)_+$。这里正部至多为 $\min(r,s)$，且只在 $r\ge\pi$ 或 $s\ge\pi$ 时才可能非零。由泊松尾估计，$\Pr(r\ge\pi)=O(h\log(1/h))$，而有界收敛给出 $\mathbb Er\to0$。由独立性，该正部的期望至多为 $2\Pr(r\ge\pi)\mathbb Er=o(h\log(1/h))$。因此，仪器保留的相位信息和两路增益的耦合都会影响控制代价的首项。
+
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
