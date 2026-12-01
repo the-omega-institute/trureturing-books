@@ -289,7 +289,7 @@ $$
 
 For a positive lower bound on the odd classes, apply the same two-site formula directly to the physical midpoint bond. Its hopping lies in $[\rho^2,1]$, and each adjacent hopping is at most one. For $1\le t\le2$, both self-energies are at most $1/t$. The denominator is at most $3^2+1=10$, giving a real resolvent entry across the bond of at least $\rho^2/10$. Its fixed positive sign makes the full integral at least $\rho^2/10$, giving $S_j\ge\rho^4/(50\pi^2)$.
 
-This classifies the prescribed even sizes at $s=0$, indexed by the substitution count $j$. The odd indices give a bounded subsequence and the even indices give a logarithmically growing subsequence. At typical physical half-lengths, logarithmic growth holds outside a power-saving exceptional set. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] The two even residue classes have the common logarithmic coefficient computed below. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] Convergence of the unscaled entropy in the odd classes remains open. [@prob-ch39-p2e-fractal-horizon]
+This classifies the prescribed even sizes at $s=0$, indexed by the substitution count $j$. The odd indices give a bounded subsequence and the even indices give a logarithmically growing subsequence. At typical physical half-lengths, logarithmic growth holds outside a power-saving exceptional set. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] The two even residue classes have the common logarithmic coefficient computed below. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] The unscaled entropy in each odd class has two subsequential limits differing by $\log 2$. [@rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits] [@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-typical-midpoint-order title="Actual Midpoint Entropy Has Logarithmic Order at Typical Half-Lengths"}
@@ -541,5 +541,133 @@ To identify the spectral variable, put $B_R=Q^\perp\operatorname{sgn}(H)Q^\perp$
 
 Finally $1+2b\cos\theta=((1+d)/2)|1+\xi e^{i\theta}|^2$ for $\xi=2b/(1+d)<1$. The logarithm series gives mean $\log((1+d)/2)$ and first cosine moment $\xi$ for the logarithm of the left side. By translating the angle by $\pi$, the two terms in the binary entropy have equal means. Hence the mean entropy equals $\log 2-\log((1+d)/2)-2b\xi=\log(4/(1+d))-1+d$.
 
-For $r=1,3$, the bounded entropy gives $S_j/\log N_j\to0$. It remains open whether the unscaled entropy converges in either odd class and whether the logarithmic midpoint entropy has a definite leading coefficient at typical half-lengths. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
+For $r=1,3$, the bounded entropy gives $S_j/\log N_j\to0$. The subsequential limits of the unscaled entropy in both odd classes are computed below. [@rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits] Whether the logarithmic midpoint entropy has a definite leading coefficient at typical half-lengths remains open. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits title="Two Midpoint Entropy Limits for Prescribed Even Prefixes at Odd Substitution Levels"}
+**Manual derivation**
+
+Fix $0<\rho<1$ and take the actual half-filled open chain of $N_j=2\lfloor|\sigma^j(A)|/2\rfloor$ sites starting at site $0$. For $j=4(K+1)+r$, $r\in\{1,3\}$, its midpoint entropy satisfies
+
+$$
+S_j=S_{\rm loc}(\rho)+(K\bmod 2)\log 2+o_\rho(1).
+$$
+
+Both prefix classes share the same finite local term $S_{\rm loc}(\rho)$. Write $Q$ for the projection onto the physical left half and $X=QP_-Q^\perp$ for the occupied cross block. The hopping, energy, and entropy conventions are those of the actual chain. [@rem-ch39-p2e-physical-tribonacci-interface] [@rem-ch39-p2e-tribonacci-half-filled-interval]
+
+**The physical cut and the complete tiles**
+
+Put $J=K+1$ and write $A_h=R^h(A)$, $B_h=R^h(B)$, $C_h=R^h(C)$. The decomposition $W=D_JR^J(W)$, with $D_J=C_1\cdots C_J$, gives the initial $C_h$ spans. After them, take the complete tile $A_J$ for $r=1$ or the complete tiles $A_JB_JA_JC_JA_J$ for $r=3$, and retain every physical site beyond these tiles. Indeed, $\sigma(A)=AB$, $\sigma^3(A)=ABACABA$, and $R$ and $\sigma^4$ have the same letter counts. The physical bond count is $|R^J(\sigma^r(A))|$ less $1$ or $2$ for $r=1$ or $3$, respectively. The identity
+
+$$
+|B_J|-|C_J|=2|A_{J-1}|+|B_{J-1}|+|C_{J-1}|
+$$
+
+and $|D_0|=0=|B_0|-1$ give $|D_J|\le |B_J|-1$ by induction. Thus $|D_J|+1\le |B_J|$ and $|D_J|+2\le |B_J|+|A_J|$. These inequalities ensure that the complete spans fit in the actual chain for the two residues, respectively.
+
+At level $K$, child $4$ or $8$ of the chosen level-$J$ $A$ tile has index $7+4=11$ or $7+13+11+8=39$, counting from the end of $D_K$. The midpoint address identity therefore places the actual midpoint bond inside the chosen $A_J$, repeating child $4$ or $8$ through all $J$ levels. In the level-$K$ midpoint formula, $|D_K|$ has parity $K$, the tile indices $11,39$ are odd, the descendant indices $4,8$ are even, and every tile length is odd. Thus the left half has $n=N_j/2\equiv K\pmod 2$ sites. [@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]
+
+**The low-frequency Schur complement**
+
+Eliminate the interiors of the complete odd bond spans above. Write $D$ for the direct sum of their interior blocks, $V$ for the normalized harmonic lift, and $T$ for the normalized signed path. Use the hopping exponents
+
+$$
+c_k=2k^2+4k,\qquad b_k=c_k+2k+1,\qquad a_k=b_k+1,
+$$
+
+and the squared lift norm bounds $m_k,M_k\asymp_\rho(1+2\rho^2)^k$. At a site $i$ between complete retained spans $R^h(U),R^\ell(U')$, the unnormalized lift has squared norm $\mu_i=1+h_h(U)+h_\ell(U')$, where $h_k(U)$ is the mass in the interior of $R^k(U)$ from a seed at one end. A side without a complete span contributes zero. In particular the initial mass in the denominator is $1+h_1(C)$, and at a level-$J$ endpoint with a single collapsed span it is $1+h_J(U)$. The one-sided mass satisfies
+
+$$
+\frac{m_k}{2}\le 1+h_k(U)=\frac{1+g_k(U,U)}2\le M_k.
+$$
+
+Thus a junction mass is comparable to $m_k$ at the larger of the two incident levels. A complete span of type $U$ at level $k$ has normalized hopping magnitude exactly $\rho^{e_k(U)}/\sqrt{\mu_i\mu_{i+1}}$, where $e_k(A)=a_k,\ e_k(B)=b_k,\ e_k(C)=c_k$. The blocks of $D$ are individual span interiors. Applying the same pivot bound to each span and taking the direct sum gives $\|D^{-1}\|\le C_\rho m_J\rho^{-b_{J-1}}$. [@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+Set $\tau_k=\rho^{c_k-k}/m_k$ and define
+
+$$
+F_\eta(H)=-\frac1\pi\int_0^\eta\operatorname{Re}(H-it)^{-1}\,dt,\qquad
+Y=QF_{\tau_J}(H)Q^\perp.
+$$
+
+Here $\operatorname{Re}$ is the Hermitian real part, which agrees with the entrywise real part. The spectral function of $F_\eta$ is $-\pi^{-1}\arctan(\eta/\lambda)$ for $\lambda\ne0$ and its operator norm is at most $1/2$. The normalized Schur resolvent comparison gives an operator norm error of $O(\|D^{-1}\|)$. The physical complex cross resolvent has rank at most one. Clip the two columns of $V$ that straddle the cut to the sides of their seeds, giving $\widetilde V$ with $\|V-\widetilde V\|=O_\rho(\rho^{2J+1})$. With $\widetilde V$, the lifted coarse complex cross resolvent has rank at most one. Restoring $V$ adds at most four to the rank because $V-\widetilde V$ has rank at most two. Taking real parts at most doubles the rank. The integrated cross-block comparison thus costs $O_\rho(\tau_J\|D^{-1}\|)=O_\rho(\rho^{J+3})$ in trace norm. After the comparison, clipping the integrated lift costs another $O_\rho(\rho^{2J+1})$ by $\|F_{\tau_J}(T)\|\le 1/2$ and the same rank bound. Hence $Y$ is approximated in trace norm, with vanishing error, by the cross block of $F_{\tau_J}(T)$ lifted by $\widetilde V$. [@rem-ch39-p2e-tribonacci-bounded-midpoints] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+**The left spectral gap**
+
+The left coarse path $T_L$ has bonds $C_1,\ldots,C_J$, with $A_J,B_J$ appended for $r=3$. Its site count is $J+1$ or $J+3$, and its kernel has dimension $\varepsilon=K\bmod 2$ in both cases. To see the rank and the gap, delete the last site if the path is odd. Number the bonds of the remaining even path from $1$ and write their signed hoppings as $w_i$. The parity block is $(I+L)\operatorname{diag}(w_1,w_3,\ldots)$ with $L_{\ell+1,\ell}=w_{2\ell}/w_{2\ell-1}$, indexing rows and columns from $1$. The mass denominators above bound the shift ratios between $C_h,C_{h+1}$ by $O_\rho(\rho^{4h+6})$. For $r=3$ and odd $J$, the last shift ratio is $O_\rho(\rho^{2J+2})$ from $A_J/C_J$. For even $J$, the last matched bond is $A_J$, and the preceding shift comes from $C_J/C_{J-1}$. Outside a fixed number of early terms these ratios are at most $1/2$, so their products give a uniform bound on $\sum_{p\ge0}\|L^p\|$. The smallest matched magnitude is bounded below by a constant times $\rho^{c_J}/m_J$ for $r=1$ or $\rho^{b_J}/m_J$ for $r=3$, using $\rho^{a_J}=\rho\,\rho^{b_J}$. Restoring a deleted site adds a positive semidefinite term to the Gram matrix on the smaller parity subspace. Consequently the nonzero energies of $T_L$ have magnitude at least $g$, with
+
+$$
+g=\kappa_\rho\,\rho^{c_J}/m_J\quad(r=1),\qquad
+g=\kappa_\rho\,\rho^{b_J}/m_J\quad(r=3)
+$$
+
+for some $\kappa_\rho>0$ independent of $J$.
+
+**Low frequencies on the nonzero left rows**
+
+On the coarse path let $P_{\rm nz}$ project onto the nonzero spectral space of $T_L$, and let $Q_{c,R}$ project onto the right. Write $e_L,e_R$ for the two coordinates at the cut and $d$ for the cut hopping magnitude. Set $t_0=g\rho^J$. For $r=1$, $d/g=O_\rho(\rho^{2J+2})$. Project the left block equation of the full resolvent onto $P_{\rm nz}$ and use $\|P_{\rm nz}(T_L-it)^{-1}\|\le 1/g$. The projected cross block has norm at most $d/(gt)$. For $r=3$, the cut adjoins a right $C_J$ dimer with sites $R,F$, followed by site $G$. The three relevant magnitudes are $d=\rho^{a_J}/\sqrt{\mu_L\mu_R}$, $f=\rho^{c_J}/\sqrt{\mu_R\mu_F}$, and $d_{\rm out}=\rho^{a_J}/\sqrt{\mu_F\mu_G}$. All four masses are comparable to $m_J$, so $f\asymp_\rho\rho^{c_J}/m_J$ and both $A_J$ attachments have magnitude at most $C_\rho g$. Disconnecting both attachments gives a zero cross block. The dimer resolvent comparison integrated over $[t_0,\tau_J]$ costs
+
+$$
+O_\rho\!\left(\frac{g}{f}\log\frac{\tau_J}{t_0}+\frac{g^2}{ft_0}\right)
+=O_\rho\bigl(J\rho^{2J+1}+\rho^{J+1}\bigr).
+$$
+
+Here $g/f=O_\rho(\rho^{2J+1})$ and $\log(\tau_J/t_0)=O_\rho(J)$ for both residues. The actual coarse complex cross resolvent has rank at most one, so these norm integrals also bound the trace norm after projection and taking real parts. For $r=1$ the corresponding bound is $O_\rho(J\rho^{2J+2})$. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+On $[0,t_0]$ put $E=\mathbf 1_{\{|T|\le g/2\}}$. The operator norm of $F_{t_0}(T)(I-E)$ is at most $2t_0/(\pi g)$. Restricting to the $O(J)$ rows of $P_{\rm nz}$ costs $O(Jt_0/g)$ in trace norm. Extend a normalized eigenvector $v$ of $T_L$ with nonzero eigenvalue $\lambda_v$ to the coarse path by zero. Then $(T-\lambda_v)v=\pm d\,v(e_L)e_R$. Since $|\lambda_v|\ge g$,
+
+$$
+\|Ev\|\le \frac{2d}{g}|v(e_L)|\,\|Ee_R\|,\qquad
+\|P_{\rm nz}E\|_{\rm HS}\le \frac{2d}{g}\|Ee_R\|.
+$$
+
+The second inequality sums the squared bounds over an orthonormal eigenbasis and uses $\sum_v |v(e_L)|^2\le1$. For $r=1$, use $\|Ee_R\|\le1$. For $r=3$, let $e_F$ be the far dimer site. The two components of $Te_F$ are $\pm f e_R$ and a hopping of magnitude $O_\rho(g)$ to the next site. Hence $f\|Ee_R\|\le \|TEe_F\|+O_\rho(g)\le g/2+O_\rho(g)$. The finite row rank gives
+
+$$
+\|P_{\rm nz} F_{t_0}(T)E Q_{c,R}\|_1
+\le \tfrac12\sqrt{\operatorname{rank}P_{\rm nz}}\,\|P_{\rm nz}E\|_{\rm HS}.
+$$
+
+The right side is $O_\rho(\sqrt J\,\rho^{2J+2})$ for $r=1$ and $O_\rho(\sqrt J\,\rho^{2J+1})$ for $r=3$. The projected trace norm tends to zero over the two frequency ranges together. The remaining left subspace is the kernel of $T_L$. Hence $Y$ is within $o_\rho(1)$ in trace norm of a matrix of rank at most $\varepsilon$. This bound controls the possible paired terminal singular values.
+
+**The local limit and separation in space**
+
+Center the cut at $0\mid 1$ and embed both sides in the same integer lattice. For every $k<J$, the crossed $R^k(A)$ span and both attachments of the adjacent $C$ dimer lie inside a complete $R^{k+1}(A)$ parent. The existing cross trace-norm integral bound $O_\rho((k+1)\rho^{k-1})$ on $[\tau_{k+1},\tau_k]$ therefore applies for $k_0(\rho)\le k\le J-1$. Each fixed band and the high-frequency tail have trace-norm limits. In fact, the repeated child choices stabilize each bond in a fixed window about the cut. Within its parent, child $4$ or $8$ has at least four siblings on each side, so the nested spans exhaust every fixed window. The palindrome $R(A)$ reflects child $4$ to child $8$, and $x\mapsto1-x$ interchanges the two limiting paths.
+
+At a fixed $t>0$, let $J_L,J_R$ be the disconnected physical halves. Write $G_\alpha^\pm=(J_\alpha\mp it)^{-1}$ and $z_\alpha=\langle e_\alpha,G_\alpha^+e_\alpha\rangle$, where $e_L,e_R$ are the physical cut coordinates, and let $u$ be the physical cut hopping. The cross block is
+
+$$
+-\frac{u}{1-u^2z_Lz_R}\,G_L^+e_L(G_R^-e_R)^*.
+$$
+
+Chiral symmetry gives $z_\alpha=i\eta_\alpha$ with $\eta_\alpha\ge0$, so the denominator is at least one. Local bond stabilization and a uniform operator norm bound give strong convergence of the two half-paths. The resolvent identity then gives norm convergence of the two endpoint vectors. The rank-one factorization gives trace-norm convergence at each fixed $t$. At high frequency the real cross block has trace norm at most $4/t^2$. The lower band bounds are summable, so $X-Y$ converges in trace norm to a local cross block $X_{\rm loc}^{(r)}$. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+For a fixed centered coordinate $x$, eliminate only the interiors of fixed level-$k$ spans within the chosen large tile. Write $D^{(k)}$ for this removed block and $V_k$ for the normalized lift. For the near-zero spectral projection $E_\delta=\mathbf 1_{\{|H|\le\delta\}}$, subtract the zero-energy extension of a vector's retained values to obtain
+
+$$
+\|(I-V_kV_k^*)E_\delta\|\le\delta\|(D^{(k)})^{-1}\|.
+$$
+
+The difference lives on removed coordinates and equals $(D^{(k)})^{-1}$ applied to the output of $H$ on those coordinates. Orthogonal projection gives the inequality. Eventually $x$ lies in the large tile. Every physical coordinate belongs to at most one lift column, with unnormalized coefficient of magnitude at most one. Thus $\|E_\delta e_x\|\le\sqrt{2/m_k}+\delta\|(D^{(k)})^{-1}\|$, with a uniform inverse bound at fixed $k$. Choose $k$ large and then $\delta$ small. The bound $|F_{\tau_J}(\lambda)|\le\tau_J/(\pi\delta)$ for $|\lambda|>\delta$ now gives vanishing of $Y$ and $Y^*$ on every fixed window. For a continuous spectral cutoff supported in $[-\delta,\delta]$ and equal to one at zero, pass to the strong limit of the stabilized full paths in the same estimate. This excludes a zero-energy eigenspace of the limiting path. The sign integral therefore identifies $X_{\rm loc}^{(r)}$ with the cross block of its negative-energy projection. Reflection exchanges the two halves between the residues, so the local singular values agree.
+
+Let $P_L^w,P_R^w$ project onto fixed centered windows in the two halves. The trace norm of the selected rows or columns of $Y$ is bounded by the sum of their individual norms and tends to zero at fixed $w$. The compression $P_L^w X_{\rm loc}^{(r)}P_R^w$ approximates $X_{\rm loc}^{(r)}$ in trace norm as the windows grow. Taking the $J$ limit first and then enlarging the windows approximates $X$ by the direct sum of the local window block and the block of $Y$ outside both windows, with arbitrarily small trace-norm error. This separation also applies to the row restrictions on either left sublattice.
+
+**The chiral trace and the entropy**
+
+In centered coordinates write the finite $\operatorname{sgn}H$ in parity order with off-diagonal blocks $U,U^*$, where $U$ is unitary because the even path has a nonzero matching and is invertible. Let $B$ be the compression of $U$ from left odd sites to left even sites, and let $X_{\rm e},X_{\rm o}$ be the corresponding left row restrictions of $X$. Unitarity gives
+
+$$
+4 X_{\rm e}X_{\rm e}^*=I_{\rm e}-BB^*,\qquad
+4 X_{\rm o}X_{\rm o}^*=I_{\rm o}-B^*B .
+$$
+
+The left site at the cut has coordinate $0$, so the number of left even sites exceeds the number of left odd sites by $\varepsilon$. Taking traces yields $4(\|X_{\rm e}\|_{\rm HS}^2-\|X_{\rm o}\|_{\rm HS}^2)=\varepsilon$. Along even $K$, $Y$ tends to zero in trace norm, so the two local row restrictions have equal squared Hilbert–Schmidt norms for each $r$. Along odd $K$, window separation and the trace identity give $\|Y_{\rm e}\|_{\rm HS}^2-\|Y_{\rm o}\|_{\rm HS}^2\to1/4$. Since $\|Y\|\le1/2$ and the sum of all but its largest singular value tends to zero, the largest tends to $1/2$. Each singular vector can be written as the image of the other under $Y$ or $Y^*$, divided by the singular value. Hence both have vanishing norm on every fixed midpoint window.
+
+For the binary entropy $h$, put $\phi(s)=h((1+\sqrt{1-4s^2})/2)$ for $0\le s\le1/2$. The occupied projection identity $C(I-C)=XX^*$, with $C=QP_-Q$, gives $S_j=\sum_i\phi(s_i(X))$. We have $\phi(0)=0$, $\phi(1/2)=\log 2$, and $\phi$ is $2$-Lipschitz. Indeed, with $u=\sqrt{1-4s^2}$, $\phi'(s)=4s\,\operatorname{atanh}(u)/u\le2$, using $\operatorname{atanh}(u)\le u/\sqrt{1-u^2}$ by comparison of derivatives, with continuity at the endpoints. The trace-norm variation bound for singular values transfers the window separation to the entropy. The local term is
+
+$$
+S_{\rm loc}(\rho)=\sum_i\phi(s_i(X_{\rm loc}^{(r)})),
+$$
+
+and the entropy of the terminal singular values tends to zero along even $K$ and to $\log 2$ along odd $K$. Each prefix class thus has two distinct subsequential limits. The local term is expressed by the limiting projection. Its evaluation in closed form and the leading logarithmic entropy coefficient at typical half-lengths remain open here. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@rem-ch39-p2e-tribonacci-typical-midpoint-order] [@prob-ch39-p2e-fractal-horizon]
 :::
