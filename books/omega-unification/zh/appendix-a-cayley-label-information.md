@@ -83,6 +83,21 @@ $$
 
 两个括号均严格为正，因为左组指标小于 $m$，右组指标大于 $m$，且两端权重为正。右侧在 $x>0$ 上严格递减，由 $+\infty$ 降至 $-\infty$，故唯一确定 $x$。随后 $y=h/x$，最后由总质量求 $w_m$。偶数跨度时，这个读数数目在能区分所有严格正概率律的固定连续标量读出中最少。严格正概率律构成一个 $n$ 维开单纯形。若连续读出只有 $q<n$ 个标量，把输出补零嵌入 $\mathbb R^n$ 会得到一个连续单射，其像落在真线性子空间里，与区域不变性定理要求像为开集矛盾。
 
+### 零点纵坐标增益能否分辨两个直角回路的顺序？ {#ou-native-spectral-order-deficit}
+
+在[两个原生直角回路](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)中，公共弧参数为 $0<t<1$。每个回路使平行输运的标架转过大小为 $\alpha=2\arctan(t^2)$ 的角。两个有向转轴的内积为 $-a^2$，其中 $a=(1-t^2)/(1+t^2)$。在这个 `MODEL` 中，仪器用同一个有符号零点纵坐标 $\Gamma$ 乘上两个单回路各自的转角 $\alpha$。采用以书中冻结的经典 RH 为输入的完整中心泊松配备。两种顺序仍给出同样的累计钟时，新增的假设指定了仪器如何作用于切标架。记 $u=1-a^4$，令 $W$ 为相对旋转的单位四元数提升的标量部。顶点取自[有理半转构造](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)。将[共用纵坐标的交换子公式](ch03-s04-s04-prime-frequency-clock-filters.md)应用到这两个随尺度变化的转轴，得到
+$$
+W=1-2u\sin^4(\alpha\Gamma/2),\qquad
+\mathbb E(1-W)=\frac{u}{4}\,[4D(\alpha)-D(2\alpha)] ,
+$$
+其中 $D(x)=1-\mathbb E\cos(x\Gamma)$。将四次幂展开为余弦即可得第二式。
+
+`ARGUED` 对正 $x$，将[短时延展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)写作 $D(x)=Cx[\log(1/x)+B]+O(x^2\log^2(1/x))$，其中 $C=A/2$，$A$ 沿用该节记号。由 $\alpha=2\arctan(t^2)$ 和 $u=8t^2+O(t^4)$，代入得
+$$
+\mathbb E(1-W)=16Ct^4\log(1/t)+8CBt^4+O(t^6\log^2(1/t)).
+$$
+来自 $D(2\alpha)$ 的 $\log2$ 与 $\log(1/\alpha)$ 中的常数相消。若固定纵坐标高度截断 $|\Gamma|\le H$，其接收概率为正， 并记条件四阶矩为 $\mu_4$，对各条记录作泰勒展开则得到 $16\mu_4t^{10}+O_H(t^{12})$。相对三维旋转 $R$ 的迹为 $4W^2-1$，因此 $1-\operatorname{tr}R/3=(4/3)(1+W)(1-W)$。因 $0\le1-W\le2u$，乘在提升标量亏损上的因子一致为 $8/3+O(t^2)$。即使几何路径固定，接收的零点高度范围也会改变这两种读数。
+
 ### 全部零点能否共用一个辨识增益？ {#ou-cayley-full-spectrum-gain}
 
 `ARGUED` 令 $S$ 为所有有符号主值半角 $\pm\arctan(1/(2\gamma))$ 连同其唯一聚点 $0$，其中 $\gamma$ 遍历不同的正零点纵坐标。把 $0$ 添入是为了也能比较任意高零点给出的极限读数。在 $0<t<1$ 范围内，精确的实数读数 $X+tY$ 能区分 $S^2$ 中每个有序半角对，除去以下增益集合：
