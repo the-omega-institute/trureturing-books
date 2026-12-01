@@ -261,6 +261,24 @@ $$
 
 在 $[H,2H]$ 中，若要求分开相距至少 $Hd$ 的高度，$0<d\le1$，最佳尺度为 $(\lambda/2)^2=H^2(4-2d)$。顶端高度对决定最小盒距离。当每项报告误差至多为 $\epsilon\le2/9$，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$，精确最坏高度误差为 $2Ht_\epsilon/(1+t_\epsilon)$。当 $\epsilon\ge2/9$ 时，误差为 $H/2$。 [相位几何与最佳高度估计](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)
 
+### 三个无标号的素数幂跳跃能否给标架转角定标？ {#readout-ou-three-prime-jump-calibration}
+
+`MODEL` 取书中冻结的临界线定理，以重数计入所有成对的零点纵坐标，使用前面中心泊松制备的实特征函数 $F_\eta$。设仪器在一个正延迟区间内沿控制坐标 $u$ 报出 $Y(u)=aF_\eta(b+vu)+B(u)$。这里 $a,v>0$ 为常数，延迟原点 $b$ 未知，背景 $B$ 有连续的一阶导数。由显式公式，当 $b+vu_i=\log n_i$ 且 $n_i$ 为素数幂时，导数的跳跃高度为 $H_i=av(\eta/Z)\Lambda(n_i)/\sqrt{n_i}$。求导时的因子 $v$ 来自控制坐标。[冻结的临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [显式公式与局部斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` 从扫描中选三个等距的跳跃位置 $u_1<u_2<u_3$，允许其间另有跳跃。等距给出整数等式 $n_2^2=n_1n_3$。唯一分解迫使 $n_i$ 是同一个素数 $p$ 的幂，三个指数成等差数列，公差为某个正整数 $k$。所以
+$$
+r=(H_1/H_2)^2=p^k,\qquad H_2^2=H_1H_3,\qquad
+v=\frac{\log r}{u_2-u_1}.
+$$
+测得的 $r$ 确定素数和指数公差，初始指数仍然未知。常数幅度、谱归一化和延迟原点在这个比值中全都消去。若两次扫描使用同一增益 $g$ 且 $v=g\Theta$，在已知的直弧与正交折路标架差 $\Theta_0=2\arctan(1/5)$ 上得到 $v_0$，则未知转角为 $\Theta_0v/v_0$；两次背景可各不相同。这个读数使用正转角，并假定控制坐标与延迟呈上述仿射关系。[正交折路的几何定标](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-small-native-latitude-trace)
+
+若已知 $n_i\le M$、$v\le V$，并能把三个真实跳跃各自定位在所报位置 $\tilde u_i$ 的 $\epsilon$ 以内，则以下严格判准能把近似等距提升为精确等距。
+$$
+V\bigl(|\tilde u_1-2\tilde u_2+\tilde u_3|+4\epsilon\bigr)
+ <\log\!\frac{M^2}{M^2-1}.
+$$
+若 $n_1n_3$ 和 $n_2^2$ 是不同整数，两者均至多为 $M^2$，其对数之差绝对值至少为右端。对单个已定位的跳跃，若高度另有相对误差至多 $0\le e<1$，则真实 $r$ 就在以 $(\tilde H_1/\tilde H_2)^2$ 为中心、两侧分别乘以 $((1-e)/(1+e))^2$ 与其倒数的区间内；其中若只有一个正素数幂，就能恢复 $p^k$。这些误差条件分别作用于已定位的位置和高度。
+
 ## 3.4.1.1.9.2 缩短弧时，零点相位比较还剩多少分辨率？ {#readout-ou-native-frame-phase-gram}
 
 `ARGUED` 取这个有理直角三角形的输运角，使用固定增益 $g>0$ 和中心对称的带符号零点谱。记录同一纵标 $\Gamma$ 的 $m\geq2$ 个相位 $e^{ijt\Gamma}$，其中 $0\leq j<m$，$t=g\Phi$。相位的 Gram 矩阵为 $G_{jk}=F_\eta((j-k)t)$。平坦输运给出全一矩阵。若 $t>0$，全带宽谱的每个零点都有正质量，且其纵标相位在圆周稠密。因此任一非零的有限相位多项式均有正的平均模方，$G$ 严格正定。
