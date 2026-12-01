@@ -203,7 +203,7 @@ $$
 
 Here the eigenvalue inequality used in the trace estimate bounds the normalized arctangent filter. Combining the ranges in the sign formula gives $\|Q\operatorname{sgn}H(1-Q)\|_1=O_\rho(1)$. The even chain is invertible, and $P_-=(1-\operatorname{sgn}H)/2$, so the entropy inequality $S\le2\|QP_-(1-Q)\|_1$ gives the claimed bound. For the finitely many smaller $K$, the uniform length upper bound and $S\le n\log2$ suffice.
 
-For each $s$ the union of the selected half-lengths has natural density zero. The count up to $x$ is at most the sum of $2^K$ over $K\le \log x/\log\Lambda+O(1)$, which is $O(x^{\log 2/\log\Lambda})$ with $\Lambda>2$. These lengths refute divergence through all even lengths at every start. The density-one divergence in Appendix O.2.6 still holds, and the logarithmic midpoint lower subsequence above gives unbounded entropy at the same start. The growth rate on the density-one set remains open.
+For each $s$ the union of the selected half-lengths has natural density zero. The count up to $x$ is at most the sum of $2^K$ over $K\le \log x/\log\Lambda+O(1)$, which is $O(x^{\log 2/\log\Lambda})$ with $\Lambda>2$. These lengths refute divergence through all even lengths at every start. The density-one divergence in Appendix O.2.6 still holds, and the logarithmic midpoint lower subsequence above gives unbounded entropy at the same start. The logarithmic order at typical half-lengths is established below. [@rem-ch39-p2e-tribonacci-typical-midpoint-order]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="Midpoint Entropy Alternates with the Substitution Index on the Prescribed Even Prefixes"}
@@ -289,5 +289,98 @@ $$
 
 For a positive lower bound on the odd classes, apply the same two-site formula directly to the physical midpoint bond. Its hopping lies in $[\rho^2,1]$, and each adjacent hopping is at most one. For $1\le t\le2$, both self-energies are at most $1/t$. The denominator is at most $3^2+1=10$, giving a real resolvent entry across the bond of at least $\rho^2/10$. Its fixed positive sign makes the full integral at least $\rho^2/10$, giving $S_j\ge\rho^4/(50\pi^2)$.
 
-This classifies the prescribed even sizes at $s=0$, indexed by the substitution count $j$. The odd indices give a bounded subsequence and the even indices give a logarithmically growing subsequence. The growth rate at typical physical half-lengths and the leading constants on these subsequences remain open. [@prob-ch39-p2e-fractal-horizon]
+This classifies the prescribed even sizes at $s=0$, indexed by the substitution count $j$. The odd indices give a bounded subsequence and the even indices give a logarithmically growing subsequence. At typical physical half-lengths, logarithmic growth holds outside a power-saving exceptional set. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] The leading constants on the prescribed subsequences remain open. [@prob-ch39-p2e-fractal-horizon]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-typical-midpoint-order title="Actual Midpoint Entropy Has Logarithmic Order at Typical Half-Lengths"}
+**Manual derivation.** Fix $0<\rho<1$. Let $E_s(n)$ be the entropy of the left half of the actual half-filled open chain on $2n$ sites starting at $s$, with hoppings $(\rho^2,\rho,1)$ and natural logarithms. There are $c_\rho,C_\rho>0$ and an integer $M_\rho$ such that every integer $M\ge M_\rho$ satisfies
+
+$$
+\sup_{s\ge0}\#\{\,M\le n<2M:E_s(n)<c_\rho\log n\,\}
+\le C_\rho M^{1-\eta},
+\qquad
+\eta=\frac{-\log(1-63p/64)-(p/64)\log 64}{2\log\Lambda}>0,
+\qquad p=\frac1{131},\quad \Lambda=\beta^4 .
+$$
+
+Here $s,n$ are integers and $\beta$ is the Tribonacci root. The uniform interval upper bound gives $E_s(n)=\Theta_\rho(\log n)$ outside the counted exceptions. For any fixed sufficiently large $n$, in every block of $L\ge n$ consecutive starts, at most $C_\rho L n^{-\eta}$ starts have midpoint entropy below $c_\rho\log n$. [@rem-ch39-p2e-tribonacci-half-filled-interval] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+**Frequency bands at one physical cut.** Use the tiling $W=D_KR^K(W)$, where $D_K=R(C)R^2(C)\cdots R^K(C)$, and write $\ell_j(X)=|R^j(X)|$. Fix a physical bond cut in a complete tile $R^K(X)$ contained in the chain. Record a hit at level $k$, with $1\le k<K$, if the cut lies in a $C$ child $R^k(C)$ of $R^{k+1}(Y)$ and also in the central child $R^{k-1}(C)$ of that $C$ tile. Every such $C$ is flanked by $A$ on each side in $R(Y)$, and the four sites of the three coarse bonds are strictly inside that image. [@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+Eliminate sites inside the complete level-$K$ tile, retaining both tile endpoints and all exterior sites. The pivots at each step are the same local odd-span eliminations for all three tile types. Let $H$ be the actual chain matrix, $D$ the block on all eliminated sites, $L_k$ the zero-energy lift, $V=L_k(L_k^*L_k)^{-1/2}$ its normalization, and $T$ the Schur matrix normalized by the same factors. The hopping exponents and squared lift-column norm bounds from the preceding derivations give
+
+$$
+\begin{gathered}
+c_k=2k^2+4k,\qquad b_k=c_k+2k+1,\qquad a_k=b_k+1,\qquad
+\gamma=1+2\rho^2,\\
+\gamma^k\le m_k\le M_k\le B_\rho\gamma^k,\qquad
+\|D^{-1}\|=O_\rho(m_k\rho^{-b_{k-1}}),\\
+t\|(H-it)^{-1}-V(T-it)^{-1}V^*\|=O(t\|D^{-1}\|)
+\qquad (t\|D^{-1}\|\le 1/2).
+\end{gathered}
+$$
+
+For a hit, write $w_k$ for the signed normalized $C$ hopping and $f_k=|w_k|$. The two dimer sites and their outer neighbors are interior junctions, with squared lift-column norms in $[m_k,M_k]$. Thus $f_k\asymp_\rho\rho^{c_k}/m_k$ and the two adjacent normalized $A$ hoppings have magnitude $O_\rho(\rho^{a_k}/m_k)$. Delete just these two $A$ edges from $T$ to obtain $T_0$. The selected $C$ bond becomes an isolated dimer and the exterior is identical in the two matrices. Both matrices are self-adjoint, so their resolvents at $it$ have norm at most $1/t$. The resolvent identity gives
+
+$$
+t\|(T-it)^{-1}-(T_0-it)^{-1}\|\le\frac{\|T-T_0\|}{t}.
+$$
+
+On the band $\mathcal B_k=[f_k,2f_k]$, the right side is $O_\rho(\rho^{a_k-c_k})=O_\rho(\rho^{2k+2})$ and the lift comparison has $t\|D^{-1}\|=O_\rho(\rho^{c_k-b_{k-1}})=O_\rho(\rho^{2k+3})$. For sufficiently large $k$, comparison of the actual resolvent with $V(T_0-it)^{-1}V^*$ therefore costs $O_\rho(\rho^{2k+2})$ in integrated operator norm on the band. These bounds allow actual exteriors of arbitrary length. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+**Probes on opposite sides.** Both flanks of the central child are $R^{k-1}(ABA)$, of length $2\ell_{k-1}(A)+\ell_{k-1}(B)$. Looking inward from either end of $R^k(C)$, the level-$(k-1)$ lift column reaches only into the first $R^{k-1}(A)$ span. Each of these two columns therefore stays wholly on the side of its seed, including cuts at the first and last bonds of the central child. Normalize these columns to obtain physical unit vectors $l_k,r_k$. If their seeds are $u,v$, each finer column enters the corresponding level-$k$ column with coefficient one. Because the finer column supports are disjoint,
+
+$$
+V^*l_k=\alpha_k e_u,\qquad V^*r_k=\zeta_k e_v,\qquad
+\alpha_k,\zeta_k\ge\sqrt{\mu_\rho},\qquad
+\mu_\rho=(2B_\rho\gamma)^{-1}.
+$$
+
+For example, $\alpha_k=\|L_{k-1}e_u\|/\|L_ke_u\|$, with square at least $m_{k-1}/(2M_k)$. The isolated dimer has real cross-bond resolvent entry $w_k/(f_k^2+t^2)$, so its integrated probe pairing has magnitude at least $\mu_\rho(\arctan 2-\pi/4)$. Choose an integer $k_0\ge4$, depending only on $\rho$, large enough that for every $k\ge k_0$ the integrated error is at most half this constant. Increase $k_0$ so the bands for distinct hit levels are disjoint. This follows from $f_k\asymp_\rho\rho^{c_k}/\gamma^k$ and $c_{k+1}-c_k=4k+6$, uniformly over the hit locations. Let $b_\rho=\frac12\mu_\rho(\arctan 2-\pi/4)>0$ be the lower bound for the magnitude of the actual integrated probe pairing. [@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+All hits use the same physical cut. For physical sites $x<y$, the actual real resolvent entry vanishes at even distance and has sign $(-1)^{(y-x-1)/2}$ at odd distance, by the cofactor formula for $t>0$. On their supports, the probes have signs $(-1)^{(x-u)/2}$ and $(-1)^{(y-v)/2}$ by the alternating zero-energy ratios for positive hoppings. Since $v-u$ is odd, every nonzero summand in the physical probe pairing has the same sign $(-1)^{(v-u-1)/2}$. The probe contributions within a band thus add in magnitude. Across bands, use the sign property entry by entry in the physical coordinates. Let $Q$ project onto the left of the cut, $Q^\perp=1-Q$, and $P_-$ be the actual negative-energy projection. If $Z$ is the number of counted hits, the sign integral and the half-filled entropy inequality give
+
+$$
+S\ge 2\|QP_-Q^\perp\|_{\mathrm{HS}}^2
+\ge \frac{2}{\pi^2}\sum_{\mathcal B_k}
+ \left\|\int_{\mathcal B_k} Q\,\operatorname{Re}(H-it)^{-1}Q^\perp\,dt\right\|_{\mathrm{HS}}^2
+\ge A_\rho Z,\qquad A_\rho=\frac{2b_\rho^2}{\pi^2}.
+$$
+
+The second inequality holds entry by entry because the bands are disjoint and the integrands have fixed signs. The last inequality uses the two unit probes for each band. [@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+**Counting pairs of address steps by bond length.** Sample a physical bond uniformly from a complete level-$K$ tile. Descend from the top, revealing two address steps at a time. A hit selects any $C$ child and then its central $C$ child. Conditional on the full prefix already revealed, the bond remains uniform in the current tile. If that tile is $R^{k+1}(Y)$, put $j=k-1$. For parent types $A,B,C$, respectively, the numbers of hit bonds are $2\ell_j(C),2\ell_j(C),\ell_j(C)$.
+
+Let $J$ be the row matrix of letter counts and $\boldsymbol{1}=(1,1,1)^{\mathsf T}$. The column of the three level-$j$ lengths is $J^j\boldsymbol{1}$. Each of the first two rows is bounded entry by entry by twice the third, so $\ell_{j+2}(A),\ell_{j+2}(B)\le2\ell_{j+2}(C)$. For the third row, use the entrywise inequality
+
+$$
+J=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix},\qquad
+(J^3)_{C,*}=(504,274,149),\qquad
+(J^5)_{C,*}=(66012,35890,19513)\le131(J^3)_{C,*}.
+$$
+
+Multiplying on the right by $J^{j-3}\boldsymbol{1}$ gives $\ell_{j+2}(C)\le131\ell_j(C)$ for $j\ge3$. Each trial therefore has hit probability at least $p=1/131$ conditional on any previously revealed prefix.
+
+From level $K$, count at $k=K-1,K-3,\ldots$, stopping when the next term would be smaller than $k_0$. For $K\ge k_0$ this gives $m=\lfloor(K-k_0+1)/2\rfloor$ trials. A hit multiplies $64^{-Z}$ by $1/64$, so successive conditional expectations give $\mathbb E(64^{-Z})\le(1-63p/64)^m$. With $\kappa=2\eta\log\Lambda$, Markov's inequality gives
+
+$$
+\mathbb P\{Z<\lceil pm/64\rceil\}
+\le 64^{pm/64}(1-63p/64)^m=e^{-\kappa m},
+\qquad
+\kappa\ge\frac{p}{64}(63-\log 64)>0 .
+$$
+
+This bounds the fraction of physical bonds in a complete tile that fall short of the integer threshold. For integer $Z$, the event in the bound is exactly $Z<pm/64$.
+
+**From tile counts to actual midpoints.** For sufficiently large $M$, take $K=\lfloor\log_\Lambda((M-1)/4)\rfloor$. The letter-weight comparison for the bounded subsequence gives $\ell_K(X)\le\beta\Lambda^K<2\Lambda^K$. Since $\beta<2$ and $\Lambda>3$, summing $\ell_j(C)$ gives $|D_K|<3\Lambda^K$. For $M\le n<2M$, the actual midpoint bond $b=s+n-1$ is therefore past $D_K$ and has $n-1$ bonds available to either side within the chain. Its complete level-$K$ tile is at most $(M-1)/2$ bonds long, so the tile and both its endpoints lie within that chain.
+
+These midpoint bonds form one consecutive interval of $M$ indices. Charge every intersecting level-$K$ tile at full length, including the two tiles that may meet only part of the interval. Their total length is at most $M+2\max_X\ell_K(X)\le2M$, so at most $2M e^{-\kappa m}=O_\rho(M^{1-\eta})$ midpoints fall short of the hit threshold. Here $m=\log M/(2\log\Lambda)+O_\rho(1)$, so rounding affects only the counting constant. In particular, when $\log_\Lambda M\ge2(k_0+1+\log_\Lambda 8)$ and $M\ge2$, we have $m\ge\log M/(4\log\Lambda)$. Reaching $\lceil pm/64\rceil$ hits then gives $E_s(n)\ge c_\rho\log n$ with $c_\rho=A_\rho p/(512\log\Lambda)$, using $\log n\le2\log M$.
+
+For fixed $n$, set $M=n$. Any $L\ge n$ consecutive starts also give $L$ consecutive midpoint bonds. The same containment holds for each bond and the total length of the intersecting complete tiles is at most $L+2\max_X\ell_K(X)\le2L$. This gives $O_\rho(Ln^{-\eta})$ exceptions. Summing over dyadic half-length intervals also gives
+
+$$
+\sup_{s\ge0}\#\{\,1\le n\le x:E_s(n)<c_\rho\log n\,\}=O_\rho(x^{1-\eta}).
+$$
+
+At each start, the logarithmic order thus holds on a set of natural density one, and the exceptional fraction tends to zero uniformly over starts. In the tiles used to construct the bounded subsequences, the addresses that choose $A$ child $4$ or $8$ at every level contain no such hits. The bounded subsequences persist at every start. Whether $E_s(n)/\log n$ has a definite leading value on a density-one set, and what that value is, remain open. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
 :::

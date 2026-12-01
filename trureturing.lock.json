@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c1cea6d090d6580b7add42c20b52c4a8f9e47261",
-  "pinned_at": "2026-12-01T04:21:17Z",
+  "pinned_at": "2026-12-01T04:47:09Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -8008,6 +8008,19 @@
       "statement_id": "sha256:cf4c19ba9b063f062753e431f5eeb15c7ca30aca6d97afe2bb98d4a84bc5cfe2",
       "line": 82,
       "signature": "theorem nonneg_of_discrim_le_zero {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {a b c : R} (ha : 0 < a) (hd : discrim a b c ≤ 0) (x y : R) : 0 ≤ a * x ^ 2 + b * x * y + c * y ^ 2"
+    },
+    "D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold.collision_threshold": {
+      "module": "D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold",
+      "name": "D5.S3.Geometry.AngularReadouts.AngularCollisionThreshold.collision_threshold",
+      "kind": "theorem",
+      "statement_id": "sha256:e809c73655db7f08cde2de4be72fd2187fb585914bf9cc0f59cb85bd02e71c27",
+      "line": 69,
+      "signature": "theorem collision_threshold {ι : Type*} (A B : ι → ℝ) (S : ℝ) (hA : ∀ i, 0<A i) (hS : IsLUB (range (fun i => B i/A i)) S) : IsGLB (collisions A B) (angle S) ∧ (∀ i E, E ∈ Icc 0 π → (reading (A i) (B i) E < cos E ↔ E < angle (B i/A i)) ∧ (reading (A i) (B i) E = cos E ↔ E = angle (B i/A i))) ∧ (∀ i, reading (A i) (B i) (angle S) = cos (angle S) ↔ B i/A i=S) ∧ ((¬∃ i, B i/A i=S) → (∀ i, reading (A i) (B i) (angle S) < cos (angle S)) ∧ ∀ ε>0, ∃ E ∈ collisions A B, angle S<E ∧ E<angle S+ε) ∧ (0<S → angle S=arctan (1/S))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
