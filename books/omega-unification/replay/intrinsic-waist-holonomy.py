@@ -133,7 +133,7 @@ def transfer_terms(start, end, angular=None):
     return move
 
 
-def analyzer(route, axis):
+def rotation_vector(route):
     zero, one = Polynomial.cast(0), Polynomial.cast(1)
     basis = ((one, (zero, zero, zero)), (zero, (zero, one, zero)), (zero, (zero, zero, one)))
     columns = []
@@ -147,7 +147,7 @@ def analyzer(route, axis):
         columns[2][0] - columns[0][2],
         columns[0][1] - columns[1][0],
     )
-    return dot(skew, multiply(axis, ONE / 2))
+    return multiply(skew, ONE / 2)
 
 
 def bounds(lo, hi):
@@ -197,8 +197,10 @@ def check():
     squared_sum = 1 + b.square() + c.square()
     quartic_sum = 1 + b.square().square() + c.square().square()
     axis = multiply((-a - d, b, c * x - s), ONE / squared_sum.sqrt())
-    one_join = analyzer((BA, AK, KD, DA, AB), axis)
-    two_joins = analyzer((BC, CD, DA, AB), axis)
+    one_axis = rotation_vector((BA, AK, KD, DA, AB))
+    two_axis = rotation_vector((BC, CD, DA, AB))
+    one_join = dot(one_axis, axis)
+    two_joins = dot(two_axis, axis)
     # Calibration: epsilon^2 = linear * gamma^-2 + quadratic * gamma^-4.
     linear = ONE / (4 * squared_sum)
     quadratic = -ONE / (32 * squared_sum) - (quartic_sum / 12 - b * nu) / (8 * squared_sum * squared_sum.square())
@@ -216,6 +218,23 @@ def check():
     expected_difference = bounds("0.0015500653", "0.0015500660")
     assert expected_difference.low < difference.low <= difference.high < expected_difference.high
     print("Verified the actual transport's quartic coefficient and its gap from the normal readout.")
+
+    leading_axis = multiply(
+        (-b * (c * x + s), -(a * s + 2 * d * s - d * c * x), -2 * b * d),
+        ONE / (8 * squared_sum),
+    )
+    leading_from_edges = tuple((one - two)[2] * linear for one, two in zip(one_axis, two_axis))
+    for from_edges, from_area in zip(leading_from_edges, leading_axis):
+        assert max(from_edges.low, from_area.low) <= min(from_edges.high, from_area.high)
+    leading_projection = replay.coefficient(c, b)
+    perpendicular = (dot(leading_axis, leading_axis) - leading_projection.square()).sqrt()
+    lower = bounds("0.05718985109", "0.05718985112")
+    assert lower.low < perpendicular.low <= perpendicular.high < lower.high
+    crossover = difference / perpendicular
+    expected_crossover = bounds("0.02710385", "0.02710387")
+    assert expected_crossover.low < crossover.low <= crossover.high < expected_crossover.high
+    print("Verified the sharp leading cone error and its quartic crossover.")
+
 
 
 if __name__ == "__main__":

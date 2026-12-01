@@ -270,6 +270,31 @@ $$
 
 重放将端点与折点的三次展开代入，包括 $b=b_*-\nu\epsilon^2+O(\epsilon^4)$，并把各边输运复合至四次。在腰部配准标架中取反对称部分，再代入 Cayley 时钟展开。同时反转纬度和两个角坐标固定腰部顶点，并在该点作用为负恒等。它将 $\epsilon$ 异号时的闭路互相共轭，故配准后的矩阵是 $\epsilon$ 的偶函数。代入时钟即得所述余项。在仓库根目录运行 `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` 可复算区间界。
 
+### 共同分析轴偏角下的锐损失 {#ou-body-intrinsic-waist-analyzer-cone}
+
+`ARGUED` 在同一对内在等时构造中，记 $V(\gamma)$ 为腰部标架下一次接合闭路与两次接合闭路之差的反对称旋转向量。对充分大的 $\gamma$，配准后的带符号间隔为 $u\cdot V(\gamma)>0$。若两次读数用同一个单位轴，其与 $u$ 的夹角至多为 $\alpha\in[0,\pi/2]$，最小的绝对间隔恰为
+$$
+\max\bigl(0,(u\cdot V)\cos\alpha-\|V-(u\cdot V)u\|\sin\alpha\bigr).
+$$
+最不利的轴横向分量指向 $V$ 的横向部分的反方向。偏角从零变化到 $\alpha$ 时，带符号间隔连续地从 $u\cdot V$ 降到上式截断前的数值。两次读数各有至多 $\eta$ 的加性误差时，确定区分的充要条件是两倍 $\eta$ 小于此间隔。
+
+记 $a=x$、$d=c_*s_*$、$A=s_*$、$D=c_*x$ 和 $S=1+b_*^2+c_*^2$。在腰部经向与两个角向上，旋转向量的首项为
+$$
+V(\gamma)=\gamma^{-2}W+O(\gamma^{-4}),\qquad
+W=-\frac{(b_*(D+A),\ aA+2dA-dD,\ 2b_*d)}{8S}.
+$$
+以 $B$ 为原点，两次接合闭路的首阶有向面积由相邻顶点位置 $C,D$ 和 $D,A$ 的叉积之和除以二给出。一次接合闭路的切空间折点为 $(-hd,0,RA)$，三角形面积是折点与端点相对 $A$ 的两个位移叉积的一半。将腰部曲率算子和尺度 $\epsilon^2\sim\gamma^{-2}/(4S)$ 作用于两者之差即得 $W$。它在 $u$ 上的投影为 $C_*$，区间重放给出
+$$
+0.05718985109<P_\perp<0.05718985112,\qquad
+P_\perp=\|W-C_*u\| .
+$$
+
+在关键标定尺度 $\alpha=\kappa\gamma^{-2}$ 下，固定 $\kappa\ge0$，可保证的间隔为
+$$
+C_*\gamma^{-2}-(B_{\mathrm{body}}+\kappa P_\perp)\gamma^{-4}+O(\gamma^{-6}).
+$$
+相对于理想法向读数，在四阶保有实际读数优势的充要条件为 $\kappa<(B_*-B_{\mathrm{body}})/P_\perp$。临界值落在 $(0.02710385,0.02710387)$。这给出了共同线性读数轴偏移时损失的分辨率。
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。

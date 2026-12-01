@@ -270,6 +270,31 @@ To obtain it, parameterize the short geodesic affinely on $[0,1]$ with leading l
 
 The replay inserts the cubic endpoint and corner expansions, including $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and composes the edge transfers through degree four. It reads the antisymmetric part in the registered waist frame and substitutes the Cayley clock expansion. Simultaneous reversal of latitude and both angular coordinates fixes the waist vertex and acts there as minus the identity. It conjugates the loops at opposite signs of $\epsilon$, so the registered matrices are even in $\epsilon$. This gives the stated remainder after clock substitution. Run `python3 books/omega-unification/replay/intrinsic-waist-holonomy.py` from the repository root to reproduce the interval bounds.
 
+### Sharp loss under a common analyzer axis error {#ou-body-intrinsic-waist-analyzer-cone}
+
+`ARGUED` On the same intrinsic equal-time pair, let $V(\gamma)$ be the antisymmetric rotation vector of the difference between the one-join and two-join loops in the waist frame. The calibrated signed gap is $u\cdot V(\gamma)>0$ for sufficiently large $\gamma$. Suppose both route readings use one common unit axis within an angle $\alpha\in[0,\pi/2]$ of $u$. The smallest possible absolute gap is exactly
+$$
+\max\bigl(0,(u\cdot V)\cos\alpha-\|V-(u\cdot V)u\|\sin\alpha\bigr).
+$$
+Indeed the adverse transverse component of the axis points opposite the transverse part of $V$. As the tilt varies from zero to $\alpha$, the signed gap varies continuously from $u\cdot V$ down to the displayed value before truncation. With additive error at most $\eta$ on each report, certain separation holds exactly when twice $\eta$ is smaller than this gap.
+
+Write $a=x$, $d=c_*s_*$, $A=s_*$, $D=c_*x$, and $S=1+b_*^2+c_*^2$. In the meridian and two angular waist directions the vector term is
+$$
+V(\gamma)=\gamma^{-2}W+O(\gamma^{-4}),\qquad
+W=-\frac{(b_*(D+A),\ aA+2dA-dD,\ 2b_*d)}{8S}.
+$$
+For the two-join loop the leading oriented area is half the sum of the crosses of the consecutive vertex positions $C,D$ and $D,A$, taking $B$ as origin. For the one-join loop the tangent corner is $(-hd,0,RA)$, and its triangle area is half the cross of the corner and endpoint displacements from $A$. Applying the waist curvature operator and the scale $\epsilon^2\sim\gamma^{-2}/(4S)$ to their difference gives $W$. Its projection onto $u$ is $C_*$, and the interval replay gives
+$$
+0.05718985109<P_\perp<0.05718985112,\qquad
+P_\perp=\|W-C_*u\| .
+$$
+
+At the critical calibration scale $\alpha=\kappa\gamma^{-2}$ with fixed $\kappa\ge0$, the guaranteed gap is
+$$
+C_*\gamma^{-2}-(B_{\mathrm{body}}+\kappa P_\perp)\gamma^{-4}+O(\gamma^{-6}).
+$$
+Relative to the ideal normal readout, the actual readout retains its fourth-order advantage exactly when $\kappa<(B_*-B_{\mathrm{body}})/P_\perp$ at this order. The crossover is in $(0.02710385,0.02710387)$. This quantifies the resolution lost when the common linear readout axis is perturbed.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
