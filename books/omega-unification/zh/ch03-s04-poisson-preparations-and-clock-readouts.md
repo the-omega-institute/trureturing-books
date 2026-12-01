@@ -824,7 +824,7 @@ $$
 
 `ARGUED` 严格正性还可推广到任意有限通道数 $d$ 与固定延时 $t\ne0$。正零点相位 $e^{it\gamma}$ 在圆上等分布，取遍每段开弧。制备给每个零点正权重，而非零的有限次多项式在圆上只有有限个根，因此其模方期望严格为正。这里用等分布判断相位的支撑，数值界仍按实际的泊松权重计算。[Ford 与 Zaharescu，等分布及偏差](https://arxiv.org/abs/math/0405459)
 
-带标签卦门可以从克利福德环面的记忆份额读取旋子的旋转矩阵。固定及自适应读数的数目与误差界见[带标签卦门的旋子读出](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout).
+带标签卦门可以从克利福德环面的记忆份额读取旋子的旋转矩阵。固定及自适应读数的数目与误差界见[带标签卦门的旋子读出](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout).
 
 各向同性制备能使一次正交步进与两步转弯具有相同的终点分布。完整旋子和固定轴投影各能辨认哪些转角，见[各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)。
 

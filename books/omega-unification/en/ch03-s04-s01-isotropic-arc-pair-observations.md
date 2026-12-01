@@ -949,7 +949,7 @@ The third reading falls beyond both seams. Along unit directions on those four l
 
 ### Choosing coordinates to recover the rotation of one spinor {#ou-adaptive-hopf-coordinate-recovery}
 
-With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
 
 ### Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-layer}
 

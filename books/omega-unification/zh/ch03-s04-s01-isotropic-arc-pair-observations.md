@@ -949,7 +949,7 @@ $$
 
 ### 选择坐标以确定单个旋子的转动 {#ou-adaptive-hopf-coordinate-recovery}
 
-若每次读出都在同一旋子的新副本上进行，两条已标定的门指令就能把有符号的霍普夫读数化为转动矩阵的一个坐标。依次选取探针轴时，五项自适应坐标足以确定单个输入的转动矩阵，旋子由此确定到整体符号 $q\sim -q$。 [带标签卦门的旋子读出：坐标选择、误差估计与四项反例](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
+若每次读出都在同一旋子的新副本上进行，两条已标定的门指令就能把有符号的霍普夫读数化为转动矩阵的一个坐标。依次选取探针轴时，五项自适应坐标足以确定单个输入的转动矩阵，旋子由此确定到整体符号 $q\sim -q$。 [带标签卦门的旋子读出：坐标选择、误差估计与四项反例](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
 
 ### 无向霍普夫读数的口径阈值 {#ou-unoriented-hopf-layer}
 
