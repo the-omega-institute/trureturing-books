@@ -570,6 +570,19 @@ $$
 
 令 $a=\min(M,\min_j\delta_j/D_j)$。函数 $w(t)=at$ 说明 $d(x)\ge a|x|$。若某条光路以 $\delta_m/D_m=a$ 达到此值，重复使用这条光路至距离 $|x|$ 的整数步，再用斜率界补余，得 $d(x)\le a|x|+(M-a)D_m$。若 $a=M$，则 $d(x)=M|x|$。例如取 $D_0=M=1$、各路 $\delta_j=0.01$。在 $x=1$ 时，组合 $3-2$ 的误差为 $0.02$，比它更低的代价只能至多用一次光路，而任何单路或零次都达不到，故 $d(1)=0.02$。在 $x=3n$、$n$ 为非负整数时，精确值为 $0.01n$。不同观察时长因而具有不同的最坏可辨识幅度。
 
+<a id="ou-native-echo-landau-prime-clock"></a>
+
+**改变钟的标度，素数幂能否在三路回波中留下可计算的读数？** 在[三路谱钟](#ou-native-rh-echo-conditioning)中固定一个标度 $u=D_0>0$，取 $D\in\{2u,3u,\sqrt2 u\}$。给频率 $\gamma$ 一个单位复振幅，三路响应的能量和为 $H(\gamma)=\sum_D|1-e^{i\gamma D}|^2$。按重数对 $0<\gamma\le T$ 的正纵坐标取平均，记为 $\overline H(T)$。
+
+`ARGUED` 在书中[经典 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)下，$X^\rho=\sqrt X e^{i\gamma\log X}$。对每个固定 $X=e^D>1$ 应用朗道公式，主项为 $-T\Lambda(X)/(2\pi)$。其中 $X=p^a$、$p$ 为素数、$a$ 为正整数时 $\Lambda(X)=\log p$，其余取零。将 $|1-e^{i\gamma D}|^2=2-2\cos(\gamma D)$ 代入读数即得
+$$
+\overline H(T)=6+\frac{T}{\pi N(T)}\sum_D e^{-D/2}\Lambda(e^D)
+ +O_u\!\left(\frac{\log T}{N(T)}\right).
+$$
+三个标度的极限平均均为六；首项修正取决于光程的指数是否击中素数幂。[朗道公式及零点的固定频率和](https://arxiv.org/abs/math/0405459)
+
+取 $u=\log 2$ 时，前两路分别击中 $4,8$，第三路的 $2^{\sqrt2}$ 为超越数。因 $N(T)\sim T\log T/(2\pi)$，此时 $\log T\,(\overline H(T)-6)\to(1+1/\sqrt2)\log2$。改取 $u=(\log4)/\sqrt2$，则只有第三路击中 $4$，同一极限为 $\log2$。若 $u=1$，三路的时长均为非零代数数，其指数均为超越数，极限为零。用高度 $10000$ 以下的 10142 个表列纵坐标，以 $3\cdot10^{-9}$ 为各值的误差半径，逐项区间求和，以上三个标度的实测平均分别在 $(6.1847188,6.1847189)$、$(6.1040177,6.1040178)$、$(5.9998690,5.9998692)$。这里测量的是平均响应能量；单个频率的恢复精度还取决于该频率自己的 $H(\gamma)$。[零点表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **各地钟速和钟面零点都不同时，一次对钟与两次对钟能否始终一致？** `MODEL` 在十二条射线的每条边上，用保向仿射函数 $f_{pq}(t)=a_{pq}t+b_{pq}$ 换算两个静止钟的时间戳，$a_{pq}>0$，逆向用逆函数。假定读数指向同一个授时事件，或信号传播延迟已经校正。在[十二射线图的每个真正三角面](#ou-native-face-phase-torsion)上，用两个相异的起点时间戳检验直达换算 $f_{pr}$ 和经 $q$ 的换算 $f_{qr}\circ f_{pq}$。两者都是仿射函数，两个样本相等就处处相等。若只在起点的零时刻测试，即使每条边都有错误的倍率，所有零截距换算仍可通过。
