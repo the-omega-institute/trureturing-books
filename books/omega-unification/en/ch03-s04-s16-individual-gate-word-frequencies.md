@@ -368,6 +368,33 @@ $$
 
 If $g$ is nonconstant, the connected grid has an edge on which it changes. Summing over all such oriented edges bounds the even-step gain strictly below the single-step loss. Thus the only optimal encodings are $\pm P$. A private channel with a randomized row puts positive weight on two tables differing only at that row, so at least one is suboptimal. For example, $0<s<1/(14n\max_p\lambda_p)$ suffices. Each of the five other coordinates has $t_j\le1/6$, so the odd-subset sum is at most $5/6+10/6^3+1/6^5<1$.
 
+The transition spectrum gives a larger sufficient interval in the same adjacent-bin model. Take $d\ge2$, put $h=1+\cos(\pi/N)$, and choose one coordinate $q$. If $0<\beta_i\le1/2$ for every $i\ne q$ and $0<\beta_q\le1/h$, the only optimal deterministic tables are $\pm P$, even when both upper bounds are attained.
+
+Neighboring bins have opposite parities. With $S=\operatorname{diag}((-1)^u)$, the matrix $B_i=SK_iS$ has entry $-\beta_i/2$ on each neighboring pair. Let $D_i$ be the diagonal matrix of its row sums, so $D_i(u,u)=1-\beta_i\deg(u)$. Then $B_i-D_i=(\beta_i/2)L$, where $L$ is the Laplacian of the bin path. Write $B=\bigotimes_i B_i$ and $D=\bigotimes_i D_i$. Conjugation takes $f$ to $g=fP$ and $P$ to the constant table $\mathbf1$. Since $B\mathbf1=D\mathbf1$ and $g(u)^2=1$, the cut masses under the uniform word law satisfy
+
+$$
+C(P)-C(f)=\frac{g^\top B g-\mathbf1^\top B\mathbf1}{2N^6}
+         =\frac{g^\top(B-D)g}{2N^6}.
+$$
+
+For $i\ne q$, we have $D_i\succeq0$, and $B_i$ has the same least eigenvalue $1-h\beta_i>0$ as $K_i$. Let $B_o,D_o$ be the respective tensor products over these coordinates. Replace each $B_i$ by $D_i$ in turn. Each step subtracts a tensor product of positive semidefinite matrices, so $B_o-D_o\succeq0$. Any $i$ can be replaced first, subtracting $(\beta_i/2)L\otimes\bigotimes_{j\ne i,q}B_j$ in that coordinate order. The other $B_j$ are positive definite, $\beta_i>0$, and the path is connected. Thus a vector in the kernel of the total difference must be constant along $i$. Applying this to every $i\ne q$ gives exactly the constant tables as $\ker(B_o-D_o)$.
+
+At coordinate $q$, the interior entries of $D_q$ can be negative, while $1-h\beta_q\ge0$ gives $B_q\succeq0$. Ordering $q$ last gives
+
+$$
+B-D=(B_o-D_o)\otimes B_q+D_o\otimes(\beta_q/2)L\succeq0 .
+$$
+
+Equality forces both quadratic forms on the right to vanish. Fix the other coordinates $x$ and write $g_x$ for the sign column along $q$. The first form vanishes only if all columns $B_q^{1/2}g_x$ agree, since the kernel of $B_o-D_o$ consists of constants. Hence $g_x-g_y\in\ker B_q$. For $\beta_q<1/h$ this kernel is zero. At $\beta_q=1/h$ only the least cosine mode has eigenvalue zero. After conjugation it spans the kernel with vector $v(u)=(-1)^u\phi_{N-1}(u)=\sin(\pi(u+1/2)/N)$. For $N\ge4$ its entries are positive and vary in magnitude. Every nonzero entry of a difference of sign columns has magnitude $2$, so the only multiple of $v$ that can occur is zero. All columns therefore agree. At a corner $x$ of the other coordinates, $D_o(x,x)=\prod_{i\ne q}(1-\beta_i)>0$. Vanishing of the second form there forces the common column to be constant along the path since $\beta_q>0$. Thus $g=\pm\mathbf1$.
+
+For the six primes take $q=13$. Since $\beta_p=2n\lambda_p s$ and $\lambda_{11}$ is largest among the other five rates, the certified height interval is
+
+$$
+0<s\le s_N=\min\!\left\{\frac{1}{4n\lambda_{11}},\frac{1}{2nh\lambda_{13}}\right\}.
+$$
+
+The first term gives the endpoint for $d=2$ and the second for $d\ge3$, since $1+\cos(\pi/4)<2\log 11/\log 13<1+\cos(\pi/8)$. Both terms strictly exceed $1/(4n\lambda_{13})$. At that smaller height $\beta_{13}=1/2$, so $t_{13}=1$. For every $i\ne13$ the singleton $\{13\}$ already contributes $1$ to the path test, while the tensor bound gives uniqueness beyond this height. [Tensor comparison for folded bins](https://github.com/the-omega-institute/trureturing-books/issues/4780#issuecomment-7296392176)
+
 Coordinates change independently with probabilities $\rho_p=\beta_p(1-1/N)=2(n-2)\lambda_p s$. Full calibration distinguishes the words when $J>0$, and parity distinguishes them when $J$ is odd. Wherever parity is optimal in this regime, the loss is exactly half the probability of a positive even count. At fixed depth as $s\downarrow0$, exactly two changes give the leading term
 
 $$
@@ -377,7 +404,7 @@ $$
 
 For a source-phase reference the center cut is optimal at every source word for sufficiently small offsets. A source bin has $2-2/N$ neighbors on average, so the earlier $e_p$ has mean $\bar e_p=(n-2)\lambda_p s$. Independence of source bins gives the mean center-cut loss $P_{\rm full}-P_{\rm phase}=[1-2\prod_p(1-\bar e_p)+\prod_p(1-2\bar e_p)]/2$. Its quadratic coefficient is half that of the forward-word loss. [Source-phase center cut](#ou-poisson-word-height-reference-two-label-cut)
 
-At depths two and above the gap to the spectral bound is already linear. Put $r=2(1-1/N)$ and $h=1+\cos(\pi/N)$. On the explicit interval above, parity has correlation $\prod_p(1-r\beta_p)$ and $m=\prod_p(1-h\beta_p)$. Together these give
+At depths two and above the gap to the spectral bound is already linear. Put $r=2(1-1/N)$. On $0<s\le s_N$, parity has correlation $\prod_p(1-r\beta_p)$ and all coordinate spectra are nonnegative, so $m=\prod_p(1-h\beta_p)$. Together these give
 
 $$
 \begin{aligned}

@@ -379,6 +379,36 @@ $$
 $$
 The angle is positive at every sufficiently small positive scale.
 
+`MODEL` For the same two routes, how much of this angle comes from the chosen connection? Keep all vertices, arcs and clocks fixed and use the [bi-invariant family](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-invariant-frame-rectangle) $\nabla^\lambda_XY=\lambda[X,Y]$ on left-invariant fields, with $0\le\lambda\le1$. In the principal branch the relative frame rotation angle of the two broken routes is
+$$
+\Phi_\lambda=4\arcsin b,\qquad
+b=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)} .
+$$
+The two flat endpoints of the parameter interval give identical transport on the two routes. Every interior parameter separates them. The angle is largest at the Levi-Civita value $\lambda=1/2$, since twice the sine product equals $\cos((2\lambda-1)h)-\cos h$. At fixed $\lambda$ the angle is $2\lambda(1-\lambda)c^2+O(c^4)$.
+
+`ARGUED` To compute it, write $U_+=e^{hp}$ and $U_+^{-1}Q=e^{hv}$ for the unit imaginary body directions, and put $B=p\times v$. The right corner gives $p\cdot v=0$. The vector part of $Q$ gives $\sin c\,j=\sin h\cos h(p+v)+\sin^2 h B$. With $\perp$ denoting projection perpendicular to $j$, this yields $(p+v)_\perp=-\tan h\,B_\perp$, $B\cdot j=\sin^2 h/\sin c$, and $|B_\perp|=\cos h/\cos(c/2)$. Along a leg with body direction $p$, the parallel equation in left coordinates transports by conjugation with $e^{-\lambda hp}$. On the plus route the product is $T_+=e^{-\lambda hv}e^{-\lambda hp}$. The minus route is its conjugate by $j$, since the reflection takes $U_+$ to $U_-$ and fixes $Q$. Multiplication gives $\operatorname{Re}T_+=\cos^2(\lambda h)$ and $(\operatorname{Im}T_+)_\perp=b e$ with $e=B_\perp/|B_\perp|$. Hence the relative rotor $R=T_-^{-1}T_+$ has real part $1-2b^2$. Here $b\le(1-\cos h)/(2\cos(c/2))<1/\sqrt2$, so $R$ has positive real part and its rotation angle is the one displayed above.
+
+A detector measuring only $\Phi_\lambda$ gives the same answer for $\lambda$ and $1-\lambda$. Suppose it also measures the relative rotation in the labeled initial frame and the first route fixes the sign of $e$. Then quaternion multiplication gives $(\operatorname{Im}R)\cdot e=2b\cos^2(\lambda h)$. For $0<\lambda<1$, one pair of routes at any fixed $0<c<\pi/2$ therefore determines the parameter,
+$$
+\lambda=\frac1h\arccos\sqrt{\frac{(\operatorname{Im}R)\cdot e}{2\sin(\Phi_\lambda/4)}} .
+$$
+The angle and the signed component use different information from the same transport experiment.
+
+`ARGUED` How precisely must a labeled frame be read to distinguish the two values giving the same angle? Put $\mu=1-\lambda$, $d=\sin((2\lambda-1)h)$ and $C=\cos h$. In the usual rotation-angle metric on $SO(3)$, the distance between the two candidate relative rotations is
+$$
+d_{\rm rot}(R_\lambda,R_\mu)=2\arccos|1-4b^2d^2|.
+$$
+Consequently the first angular error radius at which a common measured frame can fit both is half this distance. The triangle inequality gives necessity, and the midpoint of a shortest rotation arc attains the bound.
+
+Indeed, writing $a_\lambda=\operatorname{Re}T_+=\cos^2(\lambda h)$ and $y_\lambda=(\operatorname{Im}T_+)\cdot j$, the multiplication above gives
+$$
+y_\lambda=-\frac{C\sin h\sin(2\lambda h)+\sin^2h\sin^2(\lambda h)}{\sin c},\qquad
+\operatorname{Im}R_\lambda=2b(a_\lambda e-y_\lambda\,j\times e).
+$$
+The differences of $a_\lambda$ and $y_\lambda$ from their values at $\mu$ are $-\sin h\,d$ and $-\sqrt{1+C^2}\,d$, respectively. Both candidate rotors have the same real part. Their Euclidean quaternion distance is therefore $2\sqrt2\,b|d|$, giving the displayed rotation distance after accounting for the common sign convention of a rotation lift.
+
+For fixed $0<\lambda<1$, $\lambda\ne1/2$, the rotation distance is $2\lambda(1-\lambda)|2\lambda-1|c^3+O(c^5)$. The difference of the $e$ components alone is only $-2b\sin h\,d=O(c^4)$. The component along $j\times e$ already changes at cubic order. The two components therefore require different measurement precisions to distinguish the complementary parameters.
+
 One extra reading at the midpoint of the first leg resolves the ambiguity. Its unit quaternion is $(1+U_\pm)/\sqrt{2(1+\cos h)}$. Substitution into $H$ gives opposite $j$ components, separated by
 $$
 \frac{2\sin(c/2)\sin\beta}{1+\cos h}=\tfrac14c^2+O(c^4),
@@ -404,6 +434,65 @@ $$
 For compatible exact readings, rank two determines the spinor uniquely. At rank one the remaining line cuts the unit circle in two points or is tangent at one. At rank zero both distances equal $\pi/2$ and the entire fiber is possible. For a specified angular gap $\Delta\in[0,\pi]$, the smallest Euclidean separation of the two cosine records over all pairs with that gap is $2\sigma_{\min}(A)\sin(\Delta/2)$. Their chord has length $2\sin(\Delta/2)$ and can point in any direction in the coefficient plane. Rotating the chosen lift changes the basis of that plane and preserves the singular values.
 
 A reference spinor gives a different measurement of the middle point. Add the cosine of its distance to $P i$, retaining its cosine relative to $P$. If the row for $P$ is $(a,b)$, the row for $Pi$ is $(-b,a)$ by orthogonality of right multiplication by $i$. Together these readings scale every chord on the fiber by $\sqrt{a^2+b^2}$, the length of the projection of $P$ onto its plane. For the reflected routes, $P=1$ and the extra reference is $i$. Its cosine readings at $U_-,M,U_+$ are $-\sin(c/2),0,\sin(c/2)$. The adjacent gap is first order in $c$. The quarter-route Hopf sample above resolves the same alternatives with a second-order gap and uses only the projected path. For the two broken routes alone, the greatest possible difference from one fixed unit reference is $\|U_+-U_-\|=2\tan(c/2)$, attained by $Mi$ because it points along their chord.
+
+### When can one direct arc and two orthogonal legs give exactly the same frame? {#clock-ou-one-right-route-flatness}
+
+`ARGUED` Compare just the plus broken route with the direct arc to $Q$. All real $\lambda$ in the bi-invariant connection family are now admissible. Their endpoints coincide. For the logarithmic clock $\tau(x)=-K\log\cos x$ with $K>0$, their times also coincide, since $\cos c=\cos^2h$. Their parallel transports have rotors $T_\lambda=e^{-\lambda hv}e^{-\lambda hp}$ and $e^{-\lambda cj}$ in the same left frames. The direct rotor has zero component transverse to $j$. The preceding product gives the transverse component of $T_\lambda$ as $e\sin(\lambda h)\sin((1-\lambda)h)/\cos(c/2)$ for real $\lambda$. Equality of the two frame rotations, which identifies opposite rotor signs, therefore requires one sine to vanish. If $\lambda h\in\pi\mathbb Z$, then $T_\lambda=1$. If $(1-\lambda)h\in\pi\mathbb Z$, the two integral-turn signs cancel and $T_\lambda=e^{-hv}e^{-hp}=Q^{-1}$. Consequently the two frame rotations agree precisely when
+$$
+\{\lambda h,\lambda c\}\subset\pi\mathbb Z
+\quad\text{or}\quad
+\{(1-\lambda)h,(1-\lambda)c\}\subset\pi\mathbb Z .
+$$
+When $c/h$ is irrational, the only solutions are the two flat connections, $\lambda=0,1$.
+
+There are explicit tests at arbitrarily small scales. For $0<h<\pi/2$ with $h/\pi$ rational, the ratio $c/h$ is irrational except at $h=\pi/4$. Indeed, if $c/\pi$ were rational, $2\cos c$ would be a sum of two roots of unity and hence an algebraic integer. The relation $\cos(2h)=2\cos c-1$ would then make $\cos(2h)$ an algebraic integer as well. Write $\zeta=e^{2ih}$. Its order exceeds two, and each conjugate of $(\zeta+\zeta^{-1})/2$ is the real part of a primitive root of the same order. All have absolute value strictly less than one. A nonzero algebraic integer has nonzero integer norm, contradicting this product bound. The remaining case $\cos(2h)=0$ gives $h=\pi/4,\ c=\pi/3$ and the exact solutions $\lambda\in12\mathbb Z\cup(1+12\mathbb Z)$. Thus $h_n=\pi/(3\cdot2^n)$, $n\ge0$, gives an explicit family in which a single direct-versus-broken comparison at any one scale tests flatness exactly.
+
+For positive measurement error this inference requires control of the range of $\lambda$. At any of the irrational ratios choose convergents $n/m$ to $c/h$ and set $\lambda=m\pi/h$. The broken rotor equals one, while the direct frame differs from the identity by at most $2\pi|mc/h-n|$, tending to zero for unbounded $m$. The curvature coefficient $|\lambda(1-\lambda)|$ grows without bound along this sequence. The exact test and its finite-precision limitation both use the specified paths, clock and connection family.
+
+Suppose each of the two final frames, transported from the same labeled initial frame, is measured with angular error at most $\epsilon$. How much curvature is compatible with a common reading? Let $d$ be the principal rotation-angle distance between the true final frames in $SO(3)$, in radians. The right spherical triangle on the unit sphere has area $E=2\arctan(\tan^2(h/2))$. For every real parameter,
+$$
+2\arcsin\frac{|\sin(\lambda h)\sin((1-\lambda)h)|}{\cos(c/2)}
+\ \le d\le\ 4|\lambda(1-\lambda)|E .
+$$
+The imaginary part of the relative rotor gives the lower bound. Left multiplication by the inverse direct transport rotates the plane perpendicular to $j$ and preserves the magnitude of the transverse component computed above. For the upper bound, sweep the opposite side of the triangle by short geodesics from the start, interpolating between the direct and broken transports. On each narrow strip, the angular velocity of transport is the integral of curvature transported back to a common frame along the sweep geodesics. This follows by commuting the covariant derivatives in the two surface parameters and also applies to the connections with torsion here. Since $R^\lambda(X,Y)Z=\lambda(\lambda-1)[[X,Y],Z]$, its infinitesimal rotation per unit area has norm $4|\lambda(1-\lambda)|$. Parallel transport preserves this norm. Integrating first along a geodesic and then over the sweep gives the area bound.
+
+Fix $L$ and take $|\lambda|\le L$. Expanding both bounds gives $d=2|\lambda(1-\lambda)|h^2(1+O_L(h^2))$, uniformly throughout the parameter interval, with zero distance at the flat parameters. If $h(L+1)\le\pi/2$ and $0\le\epsilon\le\pi/2$, a common reading requires $d\le2\epsilon$. Applying $|\sin x|\ge2|x|/\pi$ to both sine factors gives
+$$
+|\lambda(1-\lambda)|\le
+\frac{\pi^2\cos(c/2)\sin\epsilon}{4h^2}.
+$$
+Thus an angular error of $o(h^2)$ per instrument suffices to force the compatible curvature coefficient to zero as the legs shrink. The observable is the full labeled frame, with endpoint and logarithmic time already matched.
+
+The near coincidences above use an unbounded sequence of parameters. A prior bound $|\lambda|\le L$ gives a computable exclusion threshold even at a fixed, large angle. Take $h=\pi/3$ and $c=\arccos(1/4)$. If each measurement has angular error at most $\epsilon\in[0,\pi/2]$ and the two routes admit a common reading, the transverse component computed above has magnitude at most $\sin\epsilon$. The angles $\lambda h$ and $(1-\lambda)h$ sum to $h$. Their distances to $\pi\mathbb Z$ therefore sum to at least $h$, so at least one absolute sine reaches $\sin(h/2)=1/2$. When $2\cos(c/2)\sin\epsilon<1$, the distance of the other angle to $\pi\mathbb Z$ gives
+$$
+|\lambda-\ell|\le u=\frac{\arcsin(2\cos(c/2)\sin\epsilon)}{h},
+\qquad \ell=a+3m,\quad a\in\{0,1\},\quad m\in\mathbb Z.
+$$
+At each candidate $\ell$ the direct and broken transports have rotation-angle distance exactly $2\arcsin|\sin(3mc)|$. Moving the parameter from $\lambda$ to $\ell$ changes the direct transport by at most $2c|\lambda-\ell|$ and each of the two leg transports by at most $2h|\lambda-\ell|$. Thus $d$ is Lipschitz in the parameter with constant $K_{\rm rot}=2(c+2h)$.
+
+Set $M=\lfloor(L+1+u)/3\rfloor$ and let $W_M$ be the minimum of $2\arcsin|\sin(3mc)|$ over $1\le m\le M$, with $W_0=+\infty$. If $2\epsilon+K_{\rm rot}u<W_M$, the candidate above must have $m=0$, giving $\min(|\lambda|,|\lambda-1|)\le u$. Integer arithmetic suffices to rank this finite set. For $k\ge1$ write $\sin(kc)=\sqrt{15}\,S_k/2^{k+1}$. Sine addition gives $S_1=S_2=1$ and $S_{k+1}=S_k-4S_{k-1}$ for $k\ge2$. Every $S_k$ is odd, so every candidate angle in the minimum is positive and the squared sines are exact rationals. For example, with $L=100$ and $\epsilon=10^{-3}$ radians, $M=33$. The minimum occurs at $m=27$, with $W_{33}>0.0934$ radians and $2\epsilon+K_{\rm rot}u<0.0124$ radians. A common reading therefore places $\lambda$ within $0.00151$ of one of the flat parameters.
+
+### How many equal arcs can distinguish connections from the total turn alone? {#clock-ou-five-native-torsion-trace}
+
+`ARGUED` For parallel transport around a closed path on the unit round $S^3$, recording the principal angle is equivalent to recording the trace of the frame rotation. Every loop of at most four equal short geodesic arcs gives the same trace for complementary parameters $\lambda$ and $1-\lambda$. Indeed $\nabla^\lambda_XY=\nabla^{1/2}_XY+(2\lambda-1)X\times Y$, where the metric and orientation define the cross product. An orientation-reversing round isometry interchanges the two connections. The vertices of a geodesic triangle lie in a three-dimensional linear subspace through the origin. Reflection in that subspace fixes the three short arcs pointwise, conjugating their transports. For an equilateral quadrilateral write the vertices in cyclic order as $v_0,v_1,v_2,v_3$. If $v_1\ne v_3$, reflection with normal $v_1-v_3$ fixes $v_0,v_2$ and exchanges $v_1,v_3$, since consecutive vertices have equal inner products. It reverses the loop, and an inverse rotation has the same trace. If $v_1=v_3$, retraced arcs cancel in pairs. A two-leg loop also retraces its arc. All short arcs here are unique minimizing geodesics.
+
+Five equal arcs suffice for every complementary pair with $0<\lambda<1$, $\lambda\ne1/2$. In the bilateral rotor convention of *Quantum Geometry* §38.18, execute gate addresses $(2,2,5,5,66)$ from $1$. In coordinates $(1,i,j,k)$ the successive vertices, multiplied by two, are
+$$
+(2,0,0,0),\ (1,1,-1,1),\ (1,-1,-1,1),\
+(0,-2,0,0),\ (1,-1,-1,-1),\ (2,0,0,0).
+$$
+Consecutive unit vertices have inner product $1/2$, so each leg has length $\pi/3$ and the total logarithmic time is $5K\log2$. Put $t=\tan(\lambda\pi/3)/\sqrt3$. Write $\bar v_r v_{r+1}=(1+w_r)/2$, where the three coordinates of the imaginary quaternion $w_r$ are all $\pm1$. To compose the frame transports in path order, the last leg contributes the leftmost factor. The real part of $(1-tw_4)\cdots(1-tw_0)$ is $P(t)=1-2t^2+20t^3+t^4+12t^5$. Each factor has norm $\sqrt{1+3t^2}$, giving frame-rotation trace $4P(t)^2/(1+3t^2)^5-1$. [Definition of the bilateral rotors and gate addresses](https://github.com/the-omega-institute/trureturing-books/blob/3e45b3cc242f0f2c425424298b18f21aeb958d8f/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+The complementary parameter gives $t'=(1-t)/(1+3t)$. Set $Q=(1+3t)^5P(t')$. Since $1+3t'^2=4(1+3t^2)/(1+3t)^2$, the traces match exactly when $(32P-Q)(32P+Q)=0$. Expansion gives
+$$
+32P-Q=128t^2(3t-1)(t-1)^2,\qquad
+32P+Q=64(1+t)^3(6t^2-3t+1).
+$$
+The only solution in $0<t<1$ is $t=1/3$, corresponding to $\lambda=1/2$. For example, the total angles for $\lambda=1/4$ and $3/4$ are about $1.05431$ and $0.92444$ radians. The word closes at the chosen signed initial state, and the reading requires only the total rotation angle.
+
+What information survives if repeated loops yield only a histogram of total angles? Inversion $I(q)=\bar q$ of unit quaternions fixes $1$ and reverses the orientation of $S^3$, carrying the connection at $\lambda$ to that at $1-\lambda$. Every bilateral gate $G_{L,R}(q)=Lq\bar R$ satisfies $IG_{L,R}I=G_{R,L}$. Thus any word distribution invariant under swapping the two sign triples in every address gives the same distribution of total angles for closed loops from $1$ under the two connections. One may first condition on closure and leg lengths, which inversion preserves. The mirror of the five-step example uses $(7,7,13,13,231)$, and the two routes exchange their angle readings between parameters. The symmetry holds at every word length.
+
+`CERT` With route labels retained, we can count exactly how many five-step samples discriminate the two parameters. Starting at $1$, select at each step a distinct signed endpoint with inner product $1/2$ with the present unit vertex. Apply all 64 gates at the vertex, retain distinct successors satisfying the inner-product condition, recurse to depth five and keep sequences returning to $1$. Compare vertices using doubled coordinates. For each loop multiply the five linear quaternion polynomials as above and group by their scalar part $P$. There are $8^5$ routes, of which $1440$ close. The example polynomial accounts for $120$ loops and its mirror $Q/32=1+2t^2+29t^4$ accounts for another $120$. The three remaining scalar parts are $1-6t^2+16t^3+21t^4$ ($120$ loops), $1+2t^2+8t^3+13t^4+8t^5$ ($240$), and $1+6t^2+4t^3+9t^4+12t^5$ ($840$). Substitution gives $(1+3t)^5P(t')=32P(t)$ for each of these three. Thus for a uniformly sampled closed vertex sequence with its label recorded, exactly one sixth of the routes give different angles for every distinct interior complementary pair. Erasing the labels exchanges two classes of weight $1/12$ each and leaves the entire histogram identical.
 
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
@@ -541,7 +630,7 @@ $$
 
 ### How many zero-spectrum readings resolve a shrinking arc? {#clock-ou-tent-cusp-route-sampling}
 
-`ARGUED` Use the signed triangular-window preparation above with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem supplies the ordinates in this computation. For $s\downarrow0$ the full spectrum satisfies
+`ARGUED` Use the signed triangular-window preparation above with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
 $$
 1-F(s)=\frac{s}{\eta Z}
  \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
@@ -615,6 +704,37 @@ $$
 V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
 $$
 The variance retains the all-shared leading coefficient precisely when $q=o(v(s))$. It stays of order $v(s)$ precisely when $q=O(v(s))$, since each unit of failure probability contributes between $2V_t+o(1)$ and $8V_t+o(1)$. Preserving the outer pair alone produces four times the limiting variance of preserving either adjacent pair alone.
+
+`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the previously isolated delay $s_*$ with $F(s_*)=0$, measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
+$$
+\max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
+ \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
+$$
+Indeed each pair-only probability equals its link probability minus $a$, and the all-separate probability equals $1-\ell_{12}-\ell_{13}-\ell_{23}+2a$. With all three links equal to $1/3$, for example, both $a=0$ and $a=1/3$ are possible. Even the full variance of the three-cosine difference at any fixed delays uses only the single-slot and pair distributions, by expansion of its square.
+
+A joint phase measurement supplies the missing value. Write $f=|F(2s_*)|^2$ and measure the calibrated mean $H=\mathbb E e^{is_*(\Gamma_1-2\Gamma_2+\Gamma_3)}$. It equals one on the all-shared partition. If only the two outer slots share, the conditional mean is $f$. Every other partition contains an independent singleton with coefficient $1$, supplying a factor $F(s_*)=0$. Hence
+$$
+H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
+$$
+The doubled-delay enclosure above gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
+
+### How do background clicks affect discrimination of two connections? {#clock-ou-rotation-background-clicks}
+
+`MODEL` Fix a null parameter $0<\lambda<1$, $\lambda\ne1/2$. At each known arc scale $c$, fix the order of the mirrored routes and a common oriented, labeled initial frame. Before measurement, preset a reference to the predicted $R_\lambda(c)$. The comparator reads the principal angle of $R_\lambda(c)^{-1}R_{\rm actual}(c)$, the mismatch between the observation and the preset. If the actual connection has parameter $\lambda$, the angular mismatch is zero. At $1-\lambda$ the input is the distance of the full labeled frame from the reference, $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$, where $a=2\lambda(1-\lambda)|2\lambda-1|$. This reading needs a directional reference. The unsigned angle between the routes alone is identical at both parameters. Prepare a fresh trial of the preceding zero-spectrum detector each time, at fixed gain $g>0$. The triangular-window cusp on the critical line gives the signal-click probability under the alternative,
+$$
+p=(1-F(g\Delta))/2\sim\frac{3ga}{2\eta Z}\,c^3\log(1/c).
+$$
+Allow an independent background click with known probability $q$ on each trial, and record one when either signal or background fires. The two parameter values now give Bernoulli laws with click probabilities $q$ and $r=q+(1-q)p$.
+
+`ARGUED` Give the two parameters equal prior probability. Let $N_\alpha$ be the least number of trials for which the optimal average error is at most a fixed $0<\alpha<1/2$. Put $\rho=\sqrt{qr}+\sqrt{(1-q)(1-r)}$. The affinity of the two laws for $N$ independent trials is $\rho^N$. Bounding the pointwise minimum by the geometric mean and bounding total variation by Cauchy–Schwarz place the optimal average error between $(1-\sqrt{1-\rho^{2N}})/2$ and $\rho^N/2$. Also $2(1-\rho)=(\sqrt r-\sqrt q)^2+(\sqrt{1-r}-\sqrt{1-q})^2$. Rationalizing each difference shows that $1-\rho$ is bounded above and below by positive multiples of $p^2/(q+p)$ uniformly for $0\le q\le q_{\max}<1$. Consequently
+$$
+N_\alpha=\Theta_{\alpha,q_{\max}}\!\left(\frac{q+p}{p^2}\right).
+$$
+A background probability of order $p$ or smaller preserves the trial count of order $1/p$. A fixed positive background raises it to order $1/p^2$, or $c^{-6}/\log^2(1/c)$ for these connections. The background probability, fresh preparations and reference frame are conditions on the detector model.
+
+For fixed $0<q<1$ the leading constant is also accessible. Write $z_{1-\alpha}$ for the standard normal quantile at $1-\alpha$. The likelihood-ratio threshold for the observed click fraction expands to $q+(r-q)/2+O_q((r-q)^2)$. If $N(r-q)^2$ tends to a finite positive limit, the centered and standardized binomial counts under both parameters converge to the standard normal law. Monotonicity of the optimal error in $N$ then gives $N_\alpha\sim4q z_{1-\alpha}^2/((1-q)p^2)$. At $q=0$ the optimal average error is exactly $(1-p)^N/2$, giving $N_\alpha\sim\log(1/(2\alpha))/p$.
+
+When background and signal are comparable, the limiting error has a direct count interpretation. If $q/p\to\kappa\ge0$ and $Np\to t<\infty$, the total counts under the two hypotheses converge in total variation to $\operatorname{Pois}(t\kappa)$ and $\operatorname{Pois}(t(\kappa+1))$, respectively. Indeed, both one-trial probabilities $x=q,r$ satisfy $Nx^2\to0$, so the binomial-to-Poisson approximation error vanishes. The count is sufficient, and the limiting optimal average error is half the sum of the pointwise minimum of the two Poisson mass functions. The single-trial affinity also satisfies $1-\rho\sim p(\sqrt{\kappa+1}-\sqrt\kappa)^2/2$.
 
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
