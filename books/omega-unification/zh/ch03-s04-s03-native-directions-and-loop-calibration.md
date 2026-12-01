@@ -599,6 +599,16 @@ $$
 
 固定重走圈数 $n\ge0$ 时，迹差渐近为 $4(2n+1)t^4$。若 $S(t)\to0$ 且 $S(t)/(Kt^2)\to\infty$，最优迹差渐近为 $S(t)t^2/K$。正的固定预算给出 $t^2$ 阶迹差，要保证区分仍须使绝对迹误差严格小于实际迹差的一半。钟时界取决于完整边的计时方式。若允许任意中间制备，并在每个分点重新启动对数钟，将长为 $\ell$ 的弧等分成 $M$ 段，所计钟时为 $-KM\log\cos(\ell/M)\to0$，而全弧的平行输运保持相同。
 
+`MODEL / ARGUED` 假定每次调用都走同一条未知路线，每次结束时沿公共直达逆弧返回。一次调用的输运为 $I$ 或 $H$，耗时均为 $\tau$。连续调用 $m$ 次才读出一位，期间保持标架，读完后重新制备。直达总是成功，折线的成功概率为 $\cos^2(m\theta/2)$。若将至多 $B$ 次调用分为预先确定的若干条记录，长度为 $m_i$，则相等先验下的最优平均错误率恰为 $\tfrac12\prod_i\cos^2(m_i\theta/2)$。在 $B\theta\le\pi$ 时，把全部调用连成一条记录即为最优。事实上，$x,y\ge0$ 且 $x+y\le\pi/2$ 时有 $0\le\cos(x+y)\le\cos x\cos y$，可逐次合并相邻记录。
+
+若 $t\to0$ 且可用总钟时 $B\tau\to S<\infty$，则最优平均错误率趋于
+$$
+ \frac12\cos^2\!\left(\min\!\left\{\frac{S}{8K},\frac{\pi}{2}\right\}\right).
+$$
+因为 $\tau/\theta\to4K$，当 $S\ge4\pi K$ 时，从可用块数中选择最接近 $\pi/\theta$ 的整数即可使一条记录的错误率趋零。这给出了理想读出模型的临界钟时。在有限的有理制备 $0<t<1$ 上，$e^{i\theta}=(1+it^2)/(1-it^2)$ 属于 $\mathbb Q(i)$，且 $0<\theta<\pi/2$。该域中的单位根只有 $\pm1,\pm i$，故有限整数次调用都无法恰好达到半转。临界值描述的是小弧极限。
+
+`MODEL / ARGUED` 若每次读出的位还独立地以固定概率 $0<\beta<1/2$ 翻转，则错误率趋零的充要条件变为 $B\tau\to\infty$。直达的失败概率是 $\beta$，长 $m$ 的折线记录则为 $\beta+(1-2\beta)\sin^2(m\theta/2)$。后者相对前者的相对熵至多为 $(1-2\beta)^2\sin^4(m\theta/2)/[\beta(1-\beta)]$。由 $\sin^4 u\le u$（$u\ge0$），任意分配的总相对熵均至多为常数乘 $B\theta$，有界钟时因而排除了错误率趋零。若预算趋于无穷，取每条记录的块数最接近 $\pi/\theta$，每条耗时趋于 $4\pi K$。这时独立记录数可趋于无穷，两路的失败概率分别趋于 $\beta$ 和 $1-\beta$，由样本均值即可区分。上述钟时只计算整段路径的输运。
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。
