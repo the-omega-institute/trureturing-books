@@ -464,10 +464,10 @@ $$
 
 $T$ is symmetric and each row sums to $d/n+3(m-1)^2/(nd)+4(m-1)/(nd)=1$. Vectors summing to zero within each class have eigenvalue $\lambda_w=2(m+1)/d$, obtained by subtracting a same-class off-diagonal entry from the diagonal. Vectors constant within classes and summing to zero overall have eigenvalue $\lambda_c=3m/d$, obtained by adding three same-class off-diagonal entries to the diagonal and subtracting four cross-class entries. Together with the constant vectors of eigenvalue one, these subspaces have dimensions $3m,m-1,1$ and exhaust all $n$ dimensions. Thus the spectral values are $1,6/7$ for $m=2$ and $1,9/10,4/5$ for $m=3$, with least eigenvalues $6/7,4/5$, respectively.
 
-The inverse can be implemented explicitly by class averages. Let $J_k$ be the $k\times k$ all-ones matrix and let $B=\operatorname{diag}(J_4/4,\ldots,J_4/4)$ have $m$ blocks. Define the three orthogonal projections by
+The inverse can be implemented explicitly by class averages. Let $J_k$ be the $k\times k$ all-ones matrix and let $H=\operatorname{diag}(J_4/4,\ldots,J_4/4)$ have $m$ blocks. Define the three orthogonal projections by
 
 $$
-\Pi_0=J_n/n,\qquad \Pi_w=I-B,\qquad \Pi_c=B-\Pi_0,
+\Pi_0=J_n/n,\qquad \Pi_w=I-H,\qquad \Pi_c=H-\Pi_0,
 \qquad
 T^{-1}=\Pi_0+\frac{d}{2(m+1)}\Pi_w+\frac{d}{3m}\Pi_c.
 $$
@@ -488,6 +488,71 @@ C_3=\left(\frac54\right)^2=\frac{25}{16}.
 $$
 
 These are the exact inverse Lipschitz constants in the $\ell^2$ norm of vectorized probabilities. Take $v=(e_1-e_2)/\sqrt2$, using two coordinate unit vectors in the same class. In both cases it belongs to the least-eigenvalue subspace. For $0<\varepsilon<2/n^2$, both $P_\pm=J_n/n^2\pm\varepsilon vv^{\mathsf T}$ are strictly positive probability laws, since the perturbation has total mass zero and changes each entry by at most $\varepsilon/2$. Their difference is multiplied by exactly $\lambda_w^2$ under $T(\cdot)T^{\mathsf T}$, attaining the bound within probability laws. When the conditional process model is accurate, the same linear inverse propagates report-probability error by $\|T^{-1}\widehat QT^{-\mathsf T}-P\|_F\le C_m\|\widehat Q-Q\|_F$. This is an error bound within that model and gives no universal hardware or finite-sample guarantee.
+
+`ARGUED` The same fixed response also has an exact sharp amplification constant in total variation. Write $B=T^{-1}$ and $C=B\otimes B$, and define $\operatorname{TV}(P,P')=\tfrac12\|\operatorname{vec}(P-P')\|_1$. Any bilateral population laws and their report laws satisfy
+
+$$
+\operatorname{TV}(P,P')\le K_m\operatorname{TV}(Q,Q'),\qquad
+K_2=\frac{77}{48},\qquad K_3=\frac{10145}{5184}.
+$$
+
+The key is the induced $\ell^1$ norm of $C$ on signed vectors of total mass zero,
+
+$$
+K_m=\sup_{\substack{z\ne0\\\mathbf1^{\mathsf T}z=0}}
+\frac{\|Cz\|_1}{\|z\|_1}
+=\frac12\max_{u,v}\|Ce_u-Ce_v\|_1.
+$$
+
+Indeed, split a nonzero $z$ into its positive and negative parts and put $t=\|z\|_1/2$, $\mu=z^+/t$ and $\nu=z^-/t$. The zero-mass condition makes $\mu,\nu$ probability vectors, so $Cz=t\sum_{u,v}\mu_u\nu_v(Ce_u-Ce_v)$. The triangle inequality and $\sum_{u,v}\mu_u\nu_v=1$ give the upper bound. Taking $z=e_u-e_v$ for a pair maximizing the column-difference norm attains equality on this subspace.
+
+The projector inverse above gives the diagonal, same-class off-diagonal and cross-class entries of $B$ as $a/D,b/D,c/D$, respectively, where
+
+$$
+(a,b,c,D)=
+\begin{cases}
+(55,-1,-1,48),&m=2,\\
+(521,-19,-4,432),&m=3.
+\end{cases}
+$$
+
+Let $S,W,A$ denote identical local column labels, distinct labels within one class, and labels across classes. Pairing two columns row by row gives the following multisets $\mathcal M_X$ of numerator pairs, with bracketed superscripts denoting multiplicities.
+
+| Type $X$ | Multiset $\mathcal M_X$ |
+|---|---|
+| $S$ | $(a,a)^{[1]},(b,b)^{[3]},(c,c)^{[4(m-1)]}$ |
+| $W$ | $(a,b)^{[1]},(b,a)^{[1]},(b,b)^{[2]},(c,c)^{[4(m-1)]}$ |
+| $A$ | $(a,c)^{[1]},(c,a)^{[1]},(b,c)^{[3]},(c,b)^{[3]},(c,c)^{[4(m-2)]}$ |
+
+For a bilateral column pair with local types $X,Y$, half its column-difference norm is
+
+$$
+F_m(X,Y)=\frac1{2D^2}
+\sum_{(x,x')\in\mathcal M_X}\sum_{(y,y')\in\mathcal M_Y}
+|xy-x'y'|.
+$$
+
+The sums include multiplicities. The symmetry $F_m(X,Y)=F_m(Y,X)$ reduces all nine types to the following six.
+
+| $(X,Y)$ | $4608F_2(X,Y)$ | $373248F_3(X,Y)$ |
+|---|---|---|
+| $(S,S)$ | $0$ | $0$ |
+| $(S,W)$ | $6944$ | $658800$ |
+| $(S,A)$ | $6944$ | $695400$ |
+| $(W,W)$ | $7392$ | $693360$ |
+| $(W,A)$ | $7392$ | $729960$ |
+| $(A,A)$ | $7392$ | $730440$ |
+
+The respective denominators are $2\cdot48^2=4608$ and $2\cdot432^2=373248$. Taking maxima and reducing the fractions gives the stated $K_2,K_3$.
+
+Equality is attained by strictly positive feasible probability laws. Choose a maximizing column pair $(u,v)$ and let $q_0=\mathbf1/n^2$ be the uniform report vector. The unit row and column sums of $T$ imply that $C$ preserves the uniform vector and total mass, so
+
+$$
+q_\pm=q_0\pm\varepsilon(e_u-e_v),\qquad
+p_\pm=Cq_\pm=q_0\pm\varepsilon C(e_u-e_v).
+$$
+
+For $0<\varepsilon<[n^2\max\{1,\|C(e_u-e_v)\|_\infty\}]^{-1}$, all four vectors are strictly positive with total mass one. The populations $p_\pm$ produce the reports $q_\pm$, and the ratio of their total-variation distances is $\|C(e_u-e_v)\|_1/2=K_m$. These are the exact inverse constants for the specified probe and fixed product measurement. For arithmetic and Haar laws on the same label set and with this conditional response, a report error $\operatorname{TV}(Q_{\mathrm{arith}},Q_{\mathrm{Haar}})\le\delta$ therefore gives population error $\operatorname{TV}(P_{\mathrm{arith}},P_{\mathrm{Haar}})\le K_m\delta$.
 
 The one-call obstruction already occurs for two uniform coset laws. Take the two nonzero four-element classes $C_1,C_2$ of the cyclic quotient, fix the same right octant label $b_0$, and distribute the left label uniformly on either $C_1$ or $C_2$. These are distinct bilateral population laws available in both candidate sets. Each $C_j$ is a left coset of the Klein four subgroup, so its four unitary conjugations are the Pauli conjugations followed by a fixed unitary conjugation. Hence every single-qubit operator $A$ satisfies
 
