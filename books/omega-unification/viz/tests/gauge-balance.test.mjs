@@ -254,13 +254,17 @@ for (const lang of ['zh', 'en']) {
   await st.context().close();
 }
 
-/* ---------- reduced motion: the sweep steps in whole stops and ends on its still ---------- */
+/* ---------- reduced motion: the sweep steps in whole stops of the rail and parks on its still ---------- */
 {
   const calm = await T.open(BOOK, ID, '?lang=zh', { reducedMotion: 'reduce' });
   await settle(calm, 300);
   await calm.click('[data-preset="split-threshold"]');
   const moved = await until(calm, () => { const d = window.GB_DEBUG.state; return d.t > 0 && Math.abs(d.t / 0.5 - Math.round(d.t / 0.5)) < 1e-9; });
   check('reduced motion: the split card steps by whole stops of 0.5', moved);
+  // a step lands every 0.45 s of frames, so a busy runner may take long: wait for the page, not for a fixed time
+  const parked = await until(calm, () => { const d = window.GB_DEBUG.state; return !d.playing && Math.abs(d.t - d.max) < 1e-12; }, undefined, 180000);
+  const end = await calm.evaluate(() => window.GB_DEBUG.state.split);
+  check('reduced motion: the sweep stops on its still, m_C = 100 m_H', parked && Math.abs(end.ratio - 100) < 1e-9, JSON.stringify(end));
   await calm.context().close();
 }
 

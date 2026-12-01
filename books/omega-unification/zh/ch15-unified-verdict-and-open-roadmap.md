@@ -205,6 +205,8 @@ $$
 
    对门户线性近似的介子振幅，令 $z=\lambda-\lambda_*(S)$，把相对于实验约束圆盘中心的偏移写成 $b+c z$。精确的圆盘判据为 $|c|^2z^2+2\operatorname{Re}(\bar b c)z+|b|^2\le R^2$。中子电偶极矩取二次响应时，$|d_*+D_1z+D_2z^2|\le d_{\max}$ 再给出两个二次不等式。在固定 $S$ 时，将各允许集与强相位区间 $(-w,w)$ 取交。有限阈值中心、演化后的介子系数与匹配后的电偶极矩响应仍待确定。 [#3774](https://github.com/the-omega-institute/trureturing-books/issues/3774#issuecomment-7259476625)
 
+<a id="watch-four-question-ledger"></a>
+
 ::: {.film src="four-question-ledger"}
 **合上全书的总账：四问各有模型内见证，却无一能无拟合地推出。** 开场两块计数板：紫色 `4/4` 是模型内见证，红色 `0/4` 是无拟合推导。总账每格一个数：紫色左栏是依赖指定场表、阈值与标定的模型内见证（$\alpha_s(M_Z) \approx 0.1184$、前 $8{,}192$ 枚零点中的 $67$ 枚、$+1.33 / +0.81\;\mathrm{ppm}$、目标曲率的 $0.99941058$ 倍），红色右栏是尚未推出的缺口。五边形的五个节点是五重结构张力，右侧青色卡片给出区间与精确证书的数字（强迫码 `32071996606` 偏离参考值 $4{,}130$ 格、$105$ 圈之后的 $100$ 维可行族、五枚不同的优胜零点、汤川范数 $> 16.63$、$\Lambda G > 0.01180$ 对 $10^{-122}$），按下浮木的一幕只是示意。四张红色卡片是 [@prob-ou-q1-action-and-ew]–[@prob-ou-q4-lorentzian-gravity-and-dark-energy]，品红箭头画出它们如何彼此牵制。片中没有绿色 Lean 验证徽章。在变爻壳镜头中，按[附录 G.7 的门址编号](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-shell-residues)将六十四格按模十六的余数分组，可读出 $8,24,24,8$ 四个壳层数。
 :::

@@ -309,7 +309,7 @@
     g.line([[1 / 3, 0], [1 / 3, 4 / 27]], P.magenta, { width: 1.3, dash: [4, 3] });
     g.line([[DX[0], 4 / 27], [1 / 3, 4 / 27]], P.magenta, { width: 1, dash: [4, 3], alpha: 0.55 });
     g.dot(1 / 3, 4 / 27, P.magenta, 5.5);
-    if (labels()) g.text(1 / 3, 4 / 27, L('势垒 4/27', 'barrier 4/27'), P.magenta, { align: 'center', base: 'bottom', dy: -11, size: fs, face: 'body' });
+    if (labels()) g.text(1 / 3, 4 / 27, L('势垒 4/27', 'barrier 4/27'), P.magenta, { align: 'center', base: 'bottom', dy: -14, size: fs, face: 'body' });
     for (const x of [0, 1]) {
       g.dot(x, 0, P.cyan, 6);
       if (labels()) g.text(x, 0, L(`阱 x = ${x}`, `well x = ${x}`), P.cyan, { align: x ? 'center' : 'left', base: 'top', dx: x ? 0 : 5, dy: 8, size: fs, face: 'body' });

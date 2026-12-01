@@ -78,3 +78,6 @@ dl.ro dt { text-transform: none; }
   #basis .lean { display: block; }
   #basis .lean .ok { float: left; margin-right: 8px; }
 }
+
+/* Reserve both caption lines so entering free play keeps the plot under the pointer. */
+:root[data-embed][data-figure] .lab .tour .tour-note { min-height: 2lh; }

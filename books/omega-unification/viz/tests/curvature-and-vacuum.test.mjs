@@ -99,7 +99,7 @@ check('Home: q = 3', s.q === 3, `${s.q}`);
 await page.keyboard.press('End'); s = await state();
 check('End: q = 7, an overlap of −168.66°', s.q === 7 && Math.abs(s.deficitDeg - deficitDeg(7)) < 1e-9 && s.kind === 'overlap');
 await seek(2);   // q = 5: the press below is unwrapped next to the current sweep
-const at44 = await page.evaluate((deg) => window.OCV_DEBUG.hingePoint(deg, 0.6), 4.4 * THETA * DEG - 360 + 360);
+const at44 = await page.evaluate((deg) => window.OCV_DEBUG.hingePoint(deg, 0.6), 4.4 * THETA * DEG);
 await page.mouse.move(at44.x, at44.y); await page.mouse.down(); s = await state();
 check('a press on the fan at the angle 4.4θ turns the leading face there', Math.abs(s.q - 4.4) < 0.02 && s.preset === null, `${s.q}`);
 await page.mouse.up(); s = await state();
@@ -123,6 +123,10 @@ check('the vacuum scene is drawn (canvas not blank)', (await inkShare(page, '#cv
 // layers, running sums, net, sign, bound and onset over a range of X, against the series
 const report = [];
 let prev = 0;
+const fixedBar = await page.evaluate(() => window.OCV_DEBUG.barPoint(0, -0.5));
+await page.mouse.click(fixedBar.x, fixedBar.y);
+s = await state();
+check('the fixed massless layer leaves the heat time at zero', s.X === 0, String(s.X));
 for (const X of [1e-6, 1e-3, 0.05, 0.1, 0.25, 0.5, 1, 1.5, 2, 2.5, 3]) {
   s = await seek(X);
   const y = Math.exp(-X), layers = W.map((w, k) => w * y ** k), ref = netRef(X);
@@ -158,15 +162,16 @@ check('→ steps X by 0.25 (2.5)', Math.abs(s.X - 2.5) < 1e-12, `${s.X}`);
 const on2 = await page.evaluate(() => window.OCV_DEBUG.netPoint(2, -0.5));
 await page.mouse.move(on2.x, on2.y); await page.mouse.down(); await page.mouse.up(); s = await state();
 check('a press on the net trace chart at X = 2 sets X there', Math.abs(s.X - 2) < 0.02, `${s.X}`);
+const before = s.X, below = (Math.ceil(before / 0.25 - 1e-9) - 1) * 0.25;
 await page.focus('#stageHandle'); await page.keyboard.press('ArrowUp'); s = await state();
-check('↑ on the ring raises the second bar: X falls by 0.25', Math.abs(s.X - 1.75) < 0.02 + 1e-9 && s.X < 2, `${s.X}`);
+check('↑ on the ring raises the second bar: X falls to the 0.25 step below', Math.abs(s.X - below) < 1e-12 && s.X < before, `${before} → ${s.X}, expected ${below}`);
 await page.click('[data-lang-set="en"]'); s = await state();
 check('English: the title reads FOUR LAYERS', s.hud.startsWith('FOUR LAYERS'), s.hud);
 
 /* ---------- inside a chapter: drag the amber ring in a cited figure ---------- */
 const fig = await T.open(BOOK, ID, '?embed=1&lang=en&preset=hinge-deficit', { viewport: { width: 740, height: 500 }, locale: 'en-US' });
 await settle(fig, 300);
-check('cited HINGE-DEFICIT plays once in view and parks at q = 5', await until(fig, () => { const d = window.OCV_DEBUG.state; return !d.playing && d.t === 2; }));
+check('cited HINGE-DEFICIT plays once in view and parks at q = 5', await until(fig, () => { const d = window.OCV_DEBUG.state; return d.boot === 'done' && !d.playing && d.t === 2; }));
 let h = await fig.evaluate(() => window.OCV_DEBUG.handle());
 const tip5 = await fig.evaluate((deg) => window.OCV_DEBUG.hingePoint(deg, 1.2), 5 * THETA * DEG - 360);
 check('the ring sits on the leading face of the fifth wedge (17.61° up, on the outer layer)', !h.hidden && Math.hypot(h.x - tip5.x, h.y - tip5.y) < 2, JSON.stringify({ h, tip5 }));
@@ -179,7 +184,7 @@ await fig.context().close();
 
 const figV = await T.open(BOOK, ID, '?embed=1&lang=zh&preset=vacuum-stencil', { viewport: { width: 740, height: 500 } });
 await settle(figV, 300);
-check('cited VACUUM-STENCIL plays once in view and parks at X = 1', await until(figV, () => { const d = window.OCV_DEBUG.state; return !d.playing && d.t === 1; }));
+check('cited VACUUM-STENCIL plays once in view and parks at X = 1', await until(figV, () => { const d = window.OCV_DEBUG.state; return d.boot === 'done' && !d.playing && d.t === 1; }));
 h = await figV.evaluate(() => window.OCV_DEBUG.handle());
 const top1 = await figV.evaluate((v) => window.OCV_DEBUG.barPoint(1, v), 3 * Math.exp(-1));
 check('the ring sits on the top of the second bar, 3e^{−1}', !h.hidden && Math.hypot(h.x - top1.x, h.y - top1.y) < 2, JSON.stringify({ h, top1 }));

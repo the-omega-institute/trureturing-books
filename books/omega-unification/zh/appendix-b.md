@@ -1,6 +1,6 @@
 # 附录 B 受控术语词典、六层证据总账与实时形式化统计
 
-本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供五份核心速查总表：全书受控中英术语与数学符号词典（B.1）、六层认识论证据分层总账（B.2）、各章实验、影片与静态图索引（B.3）、基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建期实时生成的全书形式化验证统计（B.4），以及**全书重组章节与九篇附录对十大已知物理支柱的全景匹配与跨卷组合总图**（[B.5](appendix-b-known-physics-atlas.md)）。原附于本附录下的自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书现已独立归入 [附录 I](appendix-i.md)；上游复算仓库与脚本索引见 [附录 A](appendix-a.md)。[第十五章的影片与工作台](ch15-unified-verdict-and-open-roadmap.md)用同一组算例说明模型内见证与开放问题。
+本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供五份核心速查总表：全书受控中英术语与数学符号词典（B.1）、六层认识论证据分层总账（B.2）、各章实验、影片与静态图索引（B.3）、基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建期实时生成的全书形式化验证统计（B.4），以及**全书重组章节与九篇附录对十大已知物理支柱的全景匹配与跨卷组合总图**（[B.5](appendix-b-known-physics-atlas.md)）。原附于本附录下的自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书现已独立归入 [附录 I](appendix-i.md)；上游复算仓库与脚本索引见 [附录 A](appendix-a.md)。[第十五章的影片与工作台](ch15-unified-verdict-and-open-roadmap.md#watch-four-question-ledger)用同一组算例说明模型内见证与开放问题。
 
 ## B.1 受控双语术语与核心符号词典 {#sec-ou-appb-glossary}
 
@@ -939,7 +939,7 @@ $$
 
 ## B.3 各章实验、影片与静态图 {#sec-ou-appb-media-map}
 
-从本章实验卡可打开完整工作台。影片菜单使用双语镜头标题，便于从图中的算例跳到讲解。
+从本章实验卡可打开完整工作台。各章影片提供双语镜头菜单，可按主题选看。
 
 | 实验室代号与实验卡 ID | 核心实验对象与实时读数 | 正文嵌入章 | 综合工作台入口 |
 | :--- | :--- | :---: | :---: |

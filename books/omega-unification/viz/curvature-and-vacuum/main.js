@@ -70,7 +70,14 @@
     max: RAILS.hinge.max, t: state.at.hinge, rate: RAILS.hinge.rate, step: RAILS.hinge.step,
     format: (t, max) => (state.scene === 'hinge' ? `q ${fix(Q0 + t, 2)} <small>/ ${Q1}</small>` : `X ${fix(t, 2)} <small>/ ${fix(max, 0)}</small>`),
     onChange: (t, c) => {
-      if (stopAt != null && c.playing && t >= stopAt - 1e-9) { const s = stopAt; stopAt = null; c.pause(); c.set(s); return; }
+      if (stopAt != null && c.playing && t >= stopAt - 1e-9) {
+        const s = stopAt;
+        stopAt = null;
+        if (boot === 'running') boot = 'done';
+        c.pause();
+        c.set(s);
+        return;
+      }
       if (!c.playing) stopAt = null;
       state.at[state.scene] = t;
       paint();
@@ -90,18 +97,19 @@
 
   /* a card that plays inside a book starts once its stage is half in view and parks on its still frame when it
      leaves; the first touch of the reader ends this for good (kit.autoplay keeps its observer: this one is dropped) */
-  let bootIO = null;
+  let bootIO = null, boot = 'none';   // boot: none | armed | running | done | stopped (read by the browser suite)
   function bootAutoplay(from, to) {
     if (TRV.still || !window.IntersectionObserver) return;
     let started = false;
+    boot = 'armed';
     bootIO = new IntersectionObserver((entries) => {
       const seen = entries[entries.length - 1].intersectionRatio >= 0.5;
-      if (seen && !started) { started = true; clock.set(from); stopAt = to; clock.play(); }
-      else if (!seen && clock.playing) { clock.pause(); clock.set(to); }
+      if (seen && !started) { started = true; boot = 'running'; clock.set(from); stopAt = to; clock.play(); }
+      else if (!seen && clock.playing) { clock.pause(); clock.set(to); boot = 'done'; }
     }, { threshold: [0, 0.5, 1] });
     bootIO.observe(stage);
   }
-  function stopBootPlay() { if (bootIO) { bootIO.disconnect(); bootIO = null; } }
+  function stopBootPlay() { if (bootIO) { bootIO.disconnect(); bootIO = null; if (boot !== 'done') boot = 'stopped'; } }
   $('play').addEventListener('click', () => { stopBootPlay(); stopAt = null; }, true);
   $('rew').addEventListener('click', () => { stopBootPlay(); cancelSnap(); clock.pause(); clock.set(0); });
   $('now').addEventListener('input', () => { stopBootPlay(); cancelSnap(); cards.mark(null); });
@@ -425,7 +433,10 @@
     const b = cv.getBoundingClientRect(), px = ev.clientX - b.left, py = ev.clientY - b.top;
     const inside = (g) => px >= g.pl - 8 && px <= g.pl + g.iw + 8 && py >= g.pt - 8 && py <= g.pt + g.ih + 8;
     if (inside(frame.gN)) return { kind: 'net' };
-    if (inside(frame.gB)) return { kind: 'bar', k: clamp(Math.round(frame.gB.invX(px)), 1, 3) };
+    if (inside(frame.gB)) {
+      const k = Math.round(frame.gB.invX(px));
+      if (k >= 1 && k < W4.length) return { kind: 'bar', k };
+    }
     return null;
   }
   let drag = null;
@@ -538,7 +549,7 @@
   const viewport = (g, x, y) => { const b = cv.getBoundingClientRect(); return { x: b.left + g.X(x), y: b.top + g.Y(y) }; };
   window.OCV_DEBUG = Object.freeze({
     get state() {
-      const t = clock.t, base = { scene: state.scene, preset: cards.current, t, max: clock.max, playing: clock.playing,
+      const t = clock.t, base = { scene: state.scene, preset: cards.current, t, max: clock.max, playing: clock.playing, boot,
         hud: $('hudBig').textContent, sub: $('hudSub').textContent, key: $('roKey').textContent, drawn: frame.scene };
       if (state.scene === 'hinge') {
         const h = hinge(qOf(t));

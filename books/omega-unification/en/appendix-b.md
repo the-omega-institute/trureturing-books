@@ -1,6 +1,6 @@
 # Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics
 
-This appendix provides five rapid-reference ledgers for `Omega Unification` (`OMEGA//UNIFY`): a controlled glossary and symbol dictionary (B.1), a six-tier epistemic evidence stratification ledger (B.2), a guide to the chapter experiments, films and static figures (B.3), live build-generated verification statistics compiled from the pinned `trureturing@dev` commit [{commit}](trureturing:) (B.4), and the **Panoramic Matching and Cross-Volume Synthesis with Known Physics** across ten established physical domains ([B.5](appendix-b-known-physics-atlas.md)). The automorphic theta-lift, Hecke-frontier, and CM Weil positivity certificates formerly filed here now form [Appendix I](appendix-i.md); for the upstream replay repository layout and script index, see [Appendix A](appendix-a.md). [The Chapter 15 film and workbench](ch15-unified-verdict-and-open-roadmap.md) illustrate how the ledger classifies model witnesses and open questions.
+This appendix provides five rapid-reference ledgers for `Omega Unification` (`OMEGA//UNIFY`): a controlled glossary and symbol dictionary (B.1), a six-tier epistemic evidence stratification ledger (B.2), a guide to the chapter experiments, films and static figures (B.3), live build-generated verification statistics compiled from the pinned `trureturing@dev` commit [{commit}](trureturing:) (B.4), and the **Panoramic Matching and Cross-Volume Synthesis with Known Physics** across ten established physical domains ([B.5](appendix-b-known-physics-atlas.md)). The automorphic theta-lift, Hecke-frontier, and CM Weil positivity certificates formerly filed here now form [Appendix I](appendix-i.md); for the upstream replay repository layout and script index, see [Appendix A](appendix-a.md). [The Chapter 15 film and workbench](ch15-unified-verdict-and-open-roadmap.md#watch-four-question-ledger) illustrate how the ledger classifies model witnesses and open questions.
 
 ## B.1 Controlled Glossary and Core Symbol Dictionary {#sec-ou-appb-glossary}
 
@@ -939,7 +939,7 @@ This combination identifies the task for an arithmetic estimate; it does not sup
 
 ## B.3 Chapter Experiments, Films and Static Figures {#sec-ou-appb-media-map}
 
-Each embedded experiment opens into its full laboratory. The film menus name the scenes in both languages so readers can find the corresponding worked example.
+Each embedded experiment opens into its full laboratory. The chapter films offer complementary explanations. Use their bilingual scene menus to choose a topic.
 
 | Laboratory Code & Preset Card ID | Interactive Subject & Live Readouts | Embedded Chapter | Full Workbench |
 | :--- | :--- | :---: | :---: |
