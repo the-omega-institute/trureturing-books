@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c1cea6d090d6580b7add42c20b52c4a8f9e47261",
-  "pinned_at": "2026-12-01T02:38:30Z",
+  "pinned_at": "2026-12-01T04:21:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1472,6 +1472,19 @@
       "statement_id": "sha256:ced2505033fbc3c54ce3c2d12826f1a89030a1d3ab72d8fd62948368fe3a9a88",
       "line": 47,
       "signature": "theorem first_distinguishing_precision (p : Nat) (x y : Int) (hp : p.Prime) (hxy : x ≠ y) : IsLeast {k : Nat | precisionReading p k x ≠ precisionReading p k y} (padicValInt p (x - y) + 1)"
+    },
+    "D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size": {
+      "module": "D5/S3/Arith/Congruence/RationalTangentPanel",
+      "name": "D5.S3.Arith.Congruence.RationalTangentPanel.sharp_panel_size",
+      "kind": "theorem",
+      "statement_id": "sha256:909b23460a07bac319fb915600d5676b58dcdfd3eac372222393dde324af9159",
+      "line": 172,
+      "signature": "theorem sharp_panel_size {n : ℕ} (w : Fin n → ℕ) (a b : Fin n → ℤ) (r : ℕ) (hr : 0<r) (circle : ∀ i, (a i)^2+(b i)^2=(r:ℤ)^2) (re : ∑ i, (w i:ℤ)*(harmonic (a i) (b i)).1=0) (im : ∑ i, (w i:ℤ)*(harmonic (a i) (b i)).2=0) : (2304:ℤ) ∣ panelCount w ∧ (let weights : Fin 3 → ℕ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Arith/ExponentExchange/PrefixNormalForm.exists_antitone_exponent_form": {
       "module": "D5/S3/Arith/ExponentExchange/PrefixNormalForm",
