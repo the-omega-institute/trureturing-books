@@ -337,6 +337,44 @@ O_S=(T,\tau(T),q_0^{-1}q(T)),
 $$
 其中 $H_i(q)=qi\bar q$，$\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$。共同左作用 $q\mapsto gq$ 是等距的，若基球坐标也随 $g$ 共轭，则 $O_H$ 只作同一坐标搬运而 $O_S$ 的相对旋子不变。端点映射 $H_i$ 的等值集是整条 $qU(1)_i$ 纤维。给定起点 $q_0$、坐标时 $T$ 与固有时 $\tau$ 后，$O_H$ 的可能终点是该纤维与这三项条件下可达集的交。对整条路径作右乘搬运时，起点也随之搬运。$O_S$ 的带符号相对旋子配合 $q_0$ 唯一确定终点。若 $q,-q$ 均可达，射影读数仍将二者认同。把双侧门写成 $q\mapsto Lq\bar R$，要求它在全部输入上等于右乘 $-i$ 时，只有 $(L,R)=(1,i)$ 与 $(-1,-i)$ 两个同一作用的标签；只固定一个输入则有稳定子族。因此“唯一”必须指全输入算子作用类。以下比较的是同一 $T$、同一终点纤维校准、同一 $\tau(T)$ 和带符号终端旋子，途中基球位置和 $\tau(t)$ 仍是更细观测。
 
+## 两条霍普夫方向如何共用制备误差？ {#ou-fiber-shared-rotor-two-directions}
+
+### 共同旋子与联合盒距 {#ou-fiber-shared-rotor-box}
+
+沿用 [同钟太极路径的侧向霍普夫读出](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)，取校准端点为 $1,-i$。使用同一旋子制备的两条正交报告 $H_j,H_k$。把 $j$ 探针经 Hurwitz 右因子的三循环改为 $k$，就能在同一实验室标架读取第二条方向。要求每个候选的两条报告共用一次 $\operatorname{SO}(3)$ 转角误差。两球中心是恒等与绕 $i$ 的半转，半径为 $\alpha-\nu/2$ 和 $\pi-\alpha-\nu/2$。在 $i,j,k$ 的轴向坐标中，逐坐标误差预算使用六坐标的最大绝对值。写 $s=\sin\alpha$、$c=\cos\alpha$。
+
+联合清洁盒距满足 $D_{\rm joint}/\nu\to\max(s,|c|)$。只读一个方向时转角球的投影是完整球冠，故单次清洁盒距的一次系数为 $\max(s,|c|/\sqrt2)$。当 $s<|c|/\sqrt2$，两正交报告的闭误差阈值在首阶提高 $\sqrt2$ 倍。取绕 $i$ 的两个测地线边界报告可达联合上界。反向由所读的两列恢复第三列，报告最近对趋向绕 $i$ 的 $\pm\alpha$ 两个接触旋转之一。相对扰动的 $i$ 分量至少补足角隙 $\nu$。观察两列的 $jk$ 块便得同一首阶下界。当 $s\ge|c|$，$jk$ 块的对角差给出精确有限盒距 $2s\sin(\nu/2)$。 [联合下界和对角取等](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297045597)
+
+### 共享制备的二次项 {#ou-fiber-shared-rotor-quadratic}
+
+取 $0<\alpha<\pi/4$，记 $C=\cos(\alpha/2)$、$r=\tan(\alpha/2)$、$P=r^{-1}-r$。非对角读数给出的首阶系数为 $c$，而横向旋子分量可以降低二次项。两报告的横向差为 $O(\nu)$。把非对角元的边界差完成平方，得到两个横向分量本身均为 $O(\nu)$。将其分别除以 $\nu$ 得到向量 $u,v$。令 $w=v-u$ 和 $K=r^{-1}+r$。前两坐标的盒预算限制旋转后的 $w$，其转动矩阵两行为 $(\sin(\alpha/2),-C)$、$(C,\sin(\alpha/2))$。其余非对角差包含一个绝对值。先把它写成 $|z|\le1$ 上的最大值，再用二次极小极大式对 $u$ 完全平方。得目标 $[-(1+z^2)\|w\|^2+2Kzw_1w_2]/P$。 [二次极小极大推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
+令 $\xi$ 为较小的横向绝对分量与较大的分量之比。比较符号及坐标交换，最优点有 $0<\xi<r$。比值满足唯一根方程 $r(r^2-\xi^2)(1+\xi^2)=\xi(1+r^2)(1-r^2\xi^2)$。此时
+
+$$
+D_{\rm joint}
+=2c\sin(\nu/2)
+-\frac{c^2}{4C^2P}\,
+\frac{1+r\xi}{1-r\xi}\frac{1-\xi^2/r^2}{1+\xi^2}\,\nu^2
++O(\nu^3).
+$$
+
+该根来自正有理因子的对数导数，该导数从正值严格降至负无穷。$\alpha>3\pi/4$ 时先交换两制备并左乘半转，便把公式中的 $\alpha$ 换为 $\pi-\alpha$。若 $\alpha-\pi/4=O(\nu)$，对角与非对角读数同阶限制误差，需在同一横向盒约束下同时比较两项。 [四次根](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297196180) · [两块共同限制时的过渡](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297286062)
+
+### 有限角间隙中的探针倾角 {#ou-fiber-taiji-finite-probe}
+
+若只读取一条可倾斜的几何探针，保持球冠半径 $\alpha-\nu/2,\pi-\alpha-\nu/2$。令两名义方向为 $\pm n\cos\epsilon+l\sin\epsilon$，$\epsilon=\lambda\nu/2$，$0\le\lambda\le1$。写 $F(\lambda)$ 为接触圆上的完整盒距一次系数。将最近报告的中点投向接触圆，其差向量向切平面的投影只改变 $O(\nu^2)$。反向用切向差并留出二次高度余量，构造两个球冠报告。于是 $D_3=\nu F(\lambda)+O(\nu^2)$，余项在整个闭区间一致。
+
+取 $n=(a,b,0),l=(b,-a,0)$，$a>b>0$、$a^2+b^2=1$。当 $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$ 且 $0<\alpha<\pi/2$ 时，$F$ 在 $\lambda_*=sb/(ca)$ 两侧均有线性下降下界。因此任何有限间隙的最优物理角为 $\lambda_*\nu/2+O(\nu^2)$。反之平面盒距在充分小的 $\nu$ 下的精确值为
+
+$$
+D_{\rm p}
+=\frac{2\sin(\nu/2-\epsilon)\sin(\alpha+\epsilon)}
+       {(a+b)\cos\epsilon+(a-b)\sin\epsilon}.
+$$
+
+平面最近对由第一球冠的短弧边界点与第二球冠的投影弦取得。对数导数由 $-\cot(\nu/2-\epsilon)$ 项支配，故平面最优倾角恰为零。 [有限倾角和精确平面式](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
 ## 有限纤维变速率下的同钟区间 {#ou-fiber-clock-finite-slew}
 
 **MODEL 可证伪命题。** 将 §38.18.2 的零 $\pi$ S 弧固定在 $R=1$ 的标定上。以共同平面弧长 $s\in[0,L]$（$L=\pi$）参数化，外路 $|z|=1$，内路 $|z|=|\cos s|$，两路取同一平面速率 $v$，S 路保持水平，外路相对于自身水平提升附加右相位 $\chi$，以 $x(s)=-bv\,\chi'(s)\ge0$ 补足净纤维相位 $-\pi/2$。令 $\beta=av\in(0,1)$、$A=\sqrt{1-\beta^2/4}$、$\mu=\beta(b/a)/2$，并令

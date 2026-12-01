@@ -337,6 +337,44 @@ O_S=(T,\tau(T),q_0^{-1}q(T)),
 $$
 where $H_i(q)=qi\bar q$ and $\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$. The common left action $q\mapsto gq$ is an isometry. When base coordinates are conjugated by the same $g$, $O_H$ is only transported in that common coordinate frame, while the relative spinor in $O_S$ is unchanged. The level set of the endpoint map $H_i$ is the whole fiber $qU(1)_i$. At fixed initial state $q_0$, coordinate time $T$ and proper time $\tau$, the possible endpoints for $O_H$ form the intersection of this fiber with the reachable set for that triple. Right multiplication transports the initial state together with the path. The signed relative spinor in $O_S$ recovers the endpoint from $q_0$. A projective reading identifies $q$ with $-q$ whenever both are reachable. Write a bilateral gate as $q\mapsto Lq\bar R$. Requiring its action on every input to equal right multiplication by $-i$ leaves only $(L,R)=(1,i)$ and $(-1,-i)$, which are the same action. A single fixed input has a larger stabilizer family. Thus uniqueness refers to the full-input operator class. The comparison below uses the same $T$, the same calibrated endpoint fiber, the same $\tau(T)$, and the signed terminal spinor. Base position and $\tau(t)$ along the route are finer observations.
 
+## How can two Hopf directions share one preparation error? {#ou-fiber-shared-rotor-two-directions}
+
+### A common rotor and the joint box distance {#ou-fiber-shared-rotor-box}
+
+Use the [off-fiber Hopf readout of the equal-clock Taiji paths](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398), with calibrated endpoints $1,-i$. Take two orthogonal reports $H_j,H_k$ of the same rotor preparation. A three-cycle from a right Hurwitz factor changes the $j$ probe to $k$ in the same laboratory frame. Both reports of a candidate share a single $\operatorname{SO}(3)$ rotation-angle error. The centers are the identity and a half-turn about $i$, with radii $\alpha-\nu/2$ and $\pi-\alpha-\nu/2$. In the axial coordinates $i,j,k$, the joint error uses the maximum absolute value of the six coordinates. Put $s=\sin\alpha$ and $c=\cos\alpha$.
+
+The clean joint box distance satisfies $D_{\rm joint}/\nu\to\max(s,|c|)$. A single direction projects a rotation ball onto the entire spherical cap. Its clean distance therefore has linear coefficient $\max(s,|c|/\sqrt2)$. When $s<|c|/\sqrt2$, the two orthogonal reports improve the closed-error threshold by a factor of $\sqrt2$ at leading order. Two boundary reports on a geodesic about $i$ give the upper bound. For the lower bound, the two reported columns recover the third. A closest pair approaches one of the contacts at rotation angles $\pm\alpha$ about $i$. The $i$ component of the relative rotation must account for the angle gap $\nu$. The $jk$ block gives the matching linear lower bound. When $s\ge|c|$, the diagonal gaps in that block give the exact finite distance $2s\sin(\nu/2)$. [Joint lower bound and diagonal attainment](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297045597)
+
+### Quadratic correction with shared preparation {#ou-fiber-shared-rotor-quadratic}
+
+Take $0<\alpha<\pi/4$, and write $C=\cos(\alpha/2)$, $r=\tan(\alpha/2)$, and $P=r^{-1}-r$. The off-diagonal readouts give linear coefficient $c$, and transverse rotor components can reduce the quadratic term. The transverse difference between the reports is $O(\nu)$. Completing the square in the off-diagonal boundary gap shows that both transverse vectors are $O(\nu)$. Divide them by $\nu$ to obtain $u,v$. Put $w=v-u$ and $K=r^{-1}+r$. The first two coordinate budgets constrain a rotated $w$, with matrix rows $(\sin(\alpha/2),-C)$ and $(C,\sin(\alpha/2))$. Write the absolute value in the off-diagonal difference as a maximum over $|z|\le1$. The quadratic minimax formula then lets us complete the square in $u$ at fixed $w$. The resulting objective is $[-(1+z^2)\|w\|^2+2Kzw_1w_2]/P$. [Quadratic minimax derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
+Let $\xi$ be the ratio of the smaller absolute transverse component to the larger. Comparing signs and coordinate swaps gives an optimum with $0<\xi<r$. The ratio is the unique root of $r(r^2-\xi^2)(1+\xi^2)=\xi(1+r^2)(1-r^2\xi^2)$ in that interval. Then
+
+$$
+D_{\rm joint}
+=2c\sin(\nu/2)
+-\frac{c^2}{4C^2P}\,
+\frac{1+r\xi}{1-r\xi}\frac{1-\xi^2/r^2}{1+\xi^2}\,\nu^2
++O(\nu^3).
+$$
+
+The root comes from the logarithmic derivative of the positive rational factor. That derivative decreases strictly from a positive value to minus infinity. For $\alpha>3\pi/4$, exchange the preparations and left-multiply by the half-turn, replacing $\alpha$ in the formula by $\pi-\alpha$. If $\alpha-\pi/4=O(\nu)$, the diagonal and off-diagonal readouts constrain the error at the same order. Both terms then enter the minimum under the same transverse box constraint. [Quartic root](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297196180) · [Transition with both blocks active](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297286062)
+
+### Probe tilt at a finite angular gap {#ou-fiber-taiji-finite-probe}
+
+For a single tiltable geometric probe keep the radii $\alpha-\nu/2,\pi-\alpha-\nu/2$. Take nominal directions $\pm n\cos\epsilon+l\sin\epsilon$, with $\epsilon=\lambda\nu/2$ and $0\le\lambda\le1$. Let $F(\lambda)$ be the linear coefficient from the limiting contact circle. Project the closest pair's midpoint to that circle. Projecting its report difference to the tangent plane changes it by $O(\nu^2)$. Conversely a tangent difference with a quadratic height margin yields an admissible pair of cap reports. Hence $D_3=\nu F(\lambda)+O(\nu^2)$ uniformly on the closed interval.
+
+Take $n=(a,b,0),l=(b,-a,0)$ with $a>b>0$ and $a^2+b^2=1$. If $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$ and $0<\alpha<\pi/2$, $F$ decreases at least linearly on either side of its optimum $\lambda_*=sb/(ca)$. Every optimum physical angle at finite gap is therefore $\lambda_*\nu/2+O(\nu^2)$. For sufficiently small $\nu$, the planar box distance is exactly
+
+$$
+D_{\rm p}
+=\frac{2\sin(\nu/2-\epsilon)\sin(\alpha+\epsilon)}
+       {(a+b)\cos\epsilon+(a-b)\sin\epsilon}.
+$$
+
+A closest planar pair consists of a short-arc boundary point of the first cap and a point on the projected chord of the second. The negative term $-\cot(\nu/2-\epsilon)$ dominates the logarithmic derivative, so the optimal planar tilt is exactly zero. [Finite tilt and exact planar formula](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
 ## A common-clock interval with finite fiber slew {#ou-fiber-clock-finite-slew}
 
 **MODEL falsifiable claim.** Fix the zero-$\pi$ S arc of §38.18.2 at the $R=1$ calibration. Parameterize both paths by common planar arclength $s\in[0,L]$ with $L=\pi$. The outer path has $|z|=1$, the inner path has $|z|=|\cos s|$, both use the same planar speed $v$, the S path stays horizontal, and the outer path adds right phase $\chi$ relative to its horizontal lift and uses $x(s)=-bv\,\chi'(s)\ge0$ to supply net fiber phase $-\pi/2$. Put $\beta=av\in(0,1)$, $A=\sqrt{1-\beta^2/4}$, $\mu=\beta(b/a)/2$, and
