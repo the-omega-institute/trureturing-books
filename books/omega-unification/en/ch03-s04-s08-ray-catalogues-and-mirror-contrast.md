@@ -493,6 +493,25 @@ The displacement fixes the mean velocity vector on each half, with magnitude $rc
 
 For $\nu=1/3$ we have $r=3/5,\ q=4/5$. Now travel a full circle of diameter $d$ at constant speed, passing the start, its antipode and the start again at exactly the same three times. The required speed is $\pi r c/2$, giving $\tau/T=\sqrt{1-9\pi^2/100}\simeq0.33427$. At $\nu=1/2$ the rational upper bound is $3/5$, while completing this circle on time would require $2\pi c/5>c$. Interpreting equality as the reading of a particular clock therefore requires its path and speed protocol. The specified equatorial displacement and reunion event give the sharp bound above. [Reunion clocks on equal-length Taiji paths](#mirror-s-arc-reunion-gyroscope)
 
+<a id="mirror-s-arc-null-speed"></a>
+
+**Can one find the speed that makes the clocks agree using a single guide radius?** `MODEL` Use the [section whose curvature is hidden at one speed](#mirror-s-arc-two-speed-all-radii), $N(y)^2=\beta_*^2+(a+hy)^2$ with $0<\beta_*<1$, $a=\sqrt{1-\beta_*^2}$ and $h\ne0$. Fix any guide radius $R$ with $a+hy>0$ throughout the section, and keep the trial speed $\beta c$ timelike.
+
+`ARGUED` The accumulation rate and its second derivative are
+$$
+F_\beta(y)=\sqrt{(a+hy)^2+\beta_*^2-\beta^2},\qquad
+F_\beta''(y)=\frac{h^2(\beta_*^2-\beta^2)}{F_\beta(y)^3}.
+$$
+For $\beta<\beta_*$ the function is strictly convex and its even part increases strictly on the positive half-axis. For $\beta>\beta_*$ the inequalities reverse. The round trip compares this even part at $R\sin\theta$ and $R\sin\theta/2$, so at every admissible radius the outer minus inner clock difference has sign $\operatorname{sgn}(\beta_*^2-\beta^2)$. At $\beta=\beta_*$, $F_\beta(y)=a+hy$. The full paths take equal proper time while the signed outer lead at their first meeting satisfies $v_*\Delta\tau_{\rm far}=2hR^2$. Within this family a continuous speed sweep finds $\beta_*$ at the zero, the intermediate reading yields signed $h$, and these determine the central tidal component $N''(0)=\beta_*^2 h^2$.
+
+The sensitivity of a finite speed scan also admits bounds. Let $F_{\min},F_{\max}$ be the extremes of the rate at the tested speed over the section. Integrating the second-derivative bounds twice and averaging around the circle gives
+$$
+\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\max}^3}
+\le|\Delta\tau_v|\le
+\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\min}^3}.
+$$
+If two speed settings give reliably opposite signs, they bracket $\beta_*$.
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
