@@ -148,14 +148,14 @@ For instance take $\eta=\pi/12$, $m=M=5\pi/12$, and $\epsilon=F=5\pi/24$. In uni
 
 ### Bounding the score threshold with a finite report grid and zero cutoff {#ou-wrapped-fold-margin-certificate}
 
-**Hand derivation.** Take a finite grid in the report interval $T$ with covering radius $r$. Compute each grid value of $H(\theta)$ within error $e$ and write $\widehat H$ for the smallest computed value. Then
+**Hand derivation.** Under the short-arc conditions above, $T$ and all phase intervals are nonempty. Take a finite grid in $T$ with covering radius $r$. Compute each grid value of $H(\theta)$ within error $e$ and write $\widehat H$ for the smallest computed value. Then
 $$
 H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
 H_{\rm hi}=\widehat H+e.
 $$
 Moving the report angle by $t$ moves each phase interval endpoint by at most $t$. Clamp an original phase to the new closed interval. The two unit phase vectors have chord distance at most $2\sin(t/2)$. Each slope has Euclidean norm at most $a$, so every upper or lower score endpoint changes by at most $2a\sin(t/2)$. Each adjacent half-gap has the same bound, which is preserved when optimizing over score orders and slopes. For a uniform grid containing both ends, $r$ is half the mesh spacing. A singleton interval has $r=0$.
 
-In the [same triangular-window experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin), let $D_Q=R_Q(2)-R_Q(-2)$, and let $D_\infty$ denote the same difference using all zeros. Both use the normalization $MS$. The frozen critical-line theorem [@thm-ou-ch03-imported-rh] gives the real parts used in the sum over nontrivial zeros. For $Q\ge4096$, partial summation with the positive-ordinate count $N_+(t)\le t\log t$ gives $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$. The product of the two squared sinc windows is at most $16/(d^2g^2|\gamma-Y|^4)$. Count both signs of the ordinates and bound the absolute difference of the two endpoint cosines by $2$ to obtain
+In the [same triangular-window experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin), let $D_Q=R_Q(2)-R_Q(-2)$, and let $D_\infty$ denote the same difference using all zeros. The window constants $M,S,d,g$ are positive. Set readings at $|\gamma|>Q$ to zero, using the original sampling distribution and the same normalization $MS$. The real part of every nontrivial zero is $1/2$ by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). For $Q\ge4096$ and $Q>Y$, partial summation with the positive-ordinate count $N_+(t)\le t\log t$ gives $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$. The product of the two squared sinc windows is at most $16/(d^2g^2|\gamma-Y|^4)$. Count both signs of the ordinates and bound the absolute difference of the two endpoint cosines by $2$ to obtain
 $$
 |D_\infty-D_Q|\le E_Q=
 \frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}

@@ -148,14 +148,14 @@ $$
 
 ### 用有限报告网格与零点截断夹住得分阈值 {#ou-wrapped-fold-margin-certificate}
 
-**手工推导。** 在报告区间 $T$ 上取有限网格，覆盖半径为 $r$。逐点将 $H(\theta)$ 算到误差至多 $e$，记所得近似值的最小值为 $\widehat H$。则
+**手工推导。** 在上述短弧条件下，$T$ 与各相位区间非空。在 $T$ 上取有限网格，覆盖半径为 $r$。逐点将 $H(\theta)$ 算到误差至多 $e$，记所得近似值的最小值为 $\widehat H$。则
 $$
 H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
 H_{\rm hi}=\widehat H+e.
 $$
 报告角移动 $t$ 时，上面的每个相位区间端点至多移动 $t$。将原相位夹到新闭区间中，两个单位相位向量的弦距至多为 $2\sin(t/2)$。斜率的欧氏范数至多为 $a$，所以每个得分区间的上下端点至多改变 $2a\sin(t/2)$。相邻间隔的半值保有同一个界。依次比较各顺序与斜率时，这个界仍成立。对包含两端的均匀网格，$r$ 是网格间距的一半。$T$ 为单点时 $r=0$。
 
-在[同一三角窗实验](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin)中，令 $D_Q=R_Q(2)-R_Q(-2)$，并用 $D_\infty$ 表示保留全部零点时的同一差值。两者共用归一化 $MS$。冻结的临界线定理 [@thm-ou-ch03-imported-rh] 给出谱和所用的非平凡零点实部。当 $Q\ge4096$ 时，由正纵坐标计数上界 $N_+(t)\le t\log t$ 分部求和，得 $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$。两项平方 sinc 窗的乘积至多为 $16/(d^2g^2|\gamma-Y|^4)$。把正负纵坐标均计入，两端余弦读数之差的绝对值至多为 $2$，所以
+在[同一三角窗实验](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin)中，令 $D_Q=R_Q(2)-R_Q(-2)$，并用 $D_\infty$ 表示保留全部零点时的同一差值。窗口常数 $M,S,d,g$ 为正。把 $|\gamma|>Q$ 的读数置零，沿用原采样分布和同一个归一化 $MS$。[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出非平凡零点的实部 $1/2$。当 $Q\ge4096$ 且 $Q>Y$ 时，由正纵坐标计数上界 $N_+(t)\le t\log t$ 分部求和，得 $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$。两项平方 sinc 窗的乘积至多为 $16/(d^2g^2|\gamma-Y|^4)$。把正负纵坐标均计入，两端余弦读数之差的绝对值至多为 $2$，所以
 $$
 |D_\infty-D_Q|\le E_Q=
 \frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
