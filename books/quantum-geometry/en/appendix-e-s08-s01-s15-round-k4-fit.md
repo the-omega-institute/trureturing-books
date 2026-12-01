@@ -21,7 +21,7 @@ t_*=\frac1{\sqrt3},\qquad r_*=\arccos t_*,\qquad c_*=\frac{2r_*}{\pi},\qquad
 q=\frac{\sqrt{17}-1}{8},\qquad \alpha=\frac{2\arccos q}{\pi}.
 $$
 
-The written proofs below establish the sharp coefficient $c_*$ for commuting normalized rims (including unequal angles) and the sharp coefficient $\alpha$ for any prescribed exact edge. Both have equality, at positive defect, precisely in the cyclic quarter-turn gauge class. For unrestricted gains they also give $c_*\le C_{\mathrm{SU}(2)}(K_4)<27/40$. The sharp $c_*$ bound holds on the entire closed range $e\le\pi/2$, and on a further neighborhood above it, as well as strictly for $e\ge5\pi/8$. The new assertions await Lean formalization.
+The written proofs below establish the sharp coefficient $c_*$ for commuting normalized rims (including unequal angles) and the sharp coefficient $\alpha$ for any prescribed exact edge. Both have equality, at positive defect, precisely in the cyclic quarter-turn gauge class. For unrestricted gains they also give $c_*\le C_{\mathrm{SU}(2)}(K_4)<13/20$. The sharp $c_*$ bound holds on the entire closed range $e\le\pi/2$, and on a further neighborhood above it, as well as strictly for $e\ge939/500$. The following bounds are manual derivations.
 
 ## E.8.1.15.1 Commuting curvature and the two possible lift sectors
 
@@ -260,96 +260,137 @@ $$
 
 For the inequality the denominator is at least $3(9/10)$ and the numerator at most $1/4$. Hence $R<c_*e$ throughout this closed high-defect range.
 
-For a uniform relative bound, put $\kappa=27/40$ and $r=\kappa e$. We give the sufficient inequalities for a finite exact certificate, using the full four-center geometry. For $r\ge\pi/2$ the absolute bound just proved is strictly below $r$. For $e<\pi$ retain $a,b,m,n,U,V,K,h,D$ from the two pairs and introduce
+**A sharp-coefficient bound for $e\ge939/500$.** We show that $R<c_*e$ in this range by constructing potentials for three possible configurations of the cycle traces. Throughout, the trace of a cycle means the real part of its quaternion holonomy.
 
+Suppose all four face traces are at least $x$, where $-1<x<0$, and choose a target edge cosine $1/3<\tau<1/\sqrt3$. Define
 $$
-S=\sin(D/2),\quad W=\cos(D/2),\quad
-P=a m-b n,\quad Q=U-V,\quad L=\|P\|,\quad l=2KS.
+ B_0=\frac{1+\tau x}{2},\qquad Y=\frac{4\tau^2}{1-\tau}-1,\qquad
+ Q=2\left(x^2+\frac{\max(0,Y-\tau x)^2}{1-\tau^2}\right)-1,\qquad
+ U=2\tau+4B_0\left(1-\frac{(1-\tau)B_0}{\tau^2}\right).
 $$
-
-The cross chords are $P\pm Q$, so $\|Q\|^2+2|P\cdot Q|\le h^2-L^2$ and $l\le L\le h$. The direct midpoint construction suffices strictly if $D<(3\kappa-1)e$. For $0<e\le43/100$ this always holds by convexity of $\arcsin(\tan x)$ and $\tan(43/200)<\sin((3\kappa-1)43/200)$. Also $\kappa(12/5)>\pi/2$, so only the rectangle $43/100\le e\le12/5$, $0\le S\le1$ needs further checking. Exclude infeasible points with $l>h$. In the remaining constructions suppose $D\ge(3\kappa-1)e>r$ and $r<\pi/2$. Write
-
+The construction requires $\tau^2<B_0$, $-1<Q<0$, $U\le0$, and a number $0<z_0<1$ satisfying
 $$
-u=\cos r,\quad H=\sin(r/2),\quad T=\cos(r/2),\quad M_0=\sqrt{h^2-l^2}.
-$$
-
-For the range $e<\pi/2$, displacement of the midpoints along their arc by $\delta=(D-r)/2$ gives the sufficient strict center test
-
-$$
-K(WT+SH)-\frac{M_0}{2S}(ST-WH)>u.
+ 3z_0^2\le1-2Q,\qquad
+ W=\frac{\sqrt{3(1-x^2)}}2
+ \left((1-\tau^2)z_0-\tau\sqrt{(1-\tau^2)(1-z_0^2)}\right)\ge\tau .
 $$
 
-To verify it, put $M=h^2-L^2$ and $d_0=\cos D$. If $d_0\le0$, then $L^2-2K(b-ad_0)=(a^2-K^2)+(b-K)^2-2ad_0(b-K)\ge0$. Since $h\le2K$, we have $L^2\ge h|P\cdot n|$, also with $m$ in place of $n$. If $d_0\ge0$, then $\sin D\ge\sin((3\kappa-1)e)>\tan(e/2)$. The latter follows from the decreasing ratio $\sin((3\kappa-1)e)/\tan(e/2)$ up to $(3\kappa-1)e=\pi/2$, whose endpoint exceeds one (its logarithmic derivative is $(3\kappa-1)\cot((3\kappa-1)e)-1/\sin e<0$). Now $L^2=(b-ad_0)^2+a^2\sin^2 D\ge h|P\cdot n|$ by the arithmetic-geometric mean, and likewise for $m$. For the absolute parallel and perpendicular components $n_\parallel,n_\perp$ relative to $P/L$, this gives $Ln_\perp\ge n_\parallel\sqrt M$. Writing $X=|P\cdot Q|/L$, the cross-chord inequality gives
-
+Normalize the spokes to $1$ and label the directed rim gains $A,B,C$ on $12,23,31$. For potentials $(1,P,yB^{-1},z)$, the cosines on $01$ and $23$ are $\operatorname{Re}P$ and $y\cdot z$. The other four edges compare $y$ with $B,PAB$ and $z$ with $1,PC^{-1}$. Write $b_1,b_2$ for the norms of the two half-sums and $m,n$ for their unit directions. Whenever $b_i^2\ge H\ge\tau^2>0$, the common perpendicular construction of Section E.8.1.15.2, with $\lambda=\tau/\sqrt H$, gives unit $y,z$ with all four center cosines at least $\tau$ and
 $$
-|Q\cdot n|\le n_\parallel X+n_\perp\sqrt{M-2LX-X^2}\le n_\perp\sqrt M
-$$
-
-by the tangent inequality for the square root (if $M=0$, $Q=0$). As $n_\perp=a\sin D/L$ and $Q\cdot n=U\cdot n$, the arc-displaced center cosine is at least $a(\cos\delta-\sqrt M\sin\delta/L)$, and likewise with $b$. Use $\sqrt M/L\le M_0/l$ and $a,b\ge K$ when the displayed strict test holds, so its bracket is positive. A small further displacement preserves all strict center inequalities.
-
-For another test set $\lambda=H/S$ and use the common perpendicular construction with this midpoint coefficient, choosing $y=\lambda m+\beta w$ and $z=\lambda n+\beta w$, where $\beta$ is determined as before from $\lambda$. The difference is $\lambda(m-n)$, giving $y\cdot z=u$. All four center cosines are at least $\mu=KH/S$. If $\mu>u$, no further movement is required. Otherwise allow each of $x_0,x_1$ to move by at most $r/2$ from $1$, which controls edge $01$ by the triangle inequality.
-
-Consider one of the two transported center pairs $v_1,v_2$ for these vertices, each with projection onto $1$ at least $\mu>0$. Let $B_0^2=(1+v_1\cdot v_2)/2$ and let $m_0$ be its unit midpoint, at angle $\theta$ from $1$. A sufficient test is
-
-$$
-B_0^2>F_0,\qquad
-F_0=\mu^2+\bigl(\max(0,u-\mu T)/H\bigr)^2.
+ y\cdot z=1-\frac{\tau^2}{H}(1-m\cdot n).
 $$
 
-Indeed if $\theta\le r/2$, choose $m_0$ itself. Then $B_0>u$ by Cauchy–Schwarz when $u>\mu T$, and directly when $u\le\mu T$. Otherwise move toward $m_0$ by $r/2$. Interpolation along the shorter arc bounds each center cosine below by $\mu T+H(B_0-\mu\cos\theta)/\sin\theta$. Since $\cos\theta\ge\mu/B_0$, the second fraction is at least $\sqrt{B_0^2-\mu^2}$ (differentiate in $\cos\theta$). Thus the test gives strict center margins. The choices for the two endpoints are independent.
+**A four-cycle with trace at least $Q$.** Relabel the vertices so that this trace is $\operatorname{Re}(AC)$. Set $h_0=1$, $h_1=A^{-1}$ and $h_2=C$. We seek a unit $P$ with projections at least $(\tau,Y,Y)$ on these three normals. To see that one exists, take orthonormal imaginary units $i,j$ and use the model normals
+$$
+ 1,\quad x+di+fj,\quad x+di-fj,\qquad
+ d=\frac{\max(0,Y-\tau x)}{\sqrt{1-\tau^2}},\qquad f=\sqrt{1-x^2-d^2}.
+$$
+Here $f^2=(1-Q)/2>0$. The unit vector $\tau+\sqrt{1-\tau^2}\,i$ meets the three targets in the model. The model’s three off-diagonal Gram entries are $x,x,Q$, each at most the corresponding actual entry. For any nonnegative weights $\lambda_k$, Gram comparison bounds $\|\sum_k\lambda_k h_k\|$ below by its model value, hence by $\lambda_0\tau+(\lambda_1+\lambda_2)Y$. These inequalities imply feasibility in the closed unit ball. Otherwise the compact image of the ball under the three projections and the orthant $(\tau,Y,Y)+[0,\infty)^3$ would admit a strictly separating normal with nonnegative entries, contradicting the inequality for those weights. Project a feasible point onto the span of the three normals and add a component perpendicular to that span to obtain a unit $P$ with the same projections. The two within-pair cosines are $P\cdot h_1$ and $P\cdot h_2$, both at least $Y$. Taking $H=(1+Y)/2=2\tau^2/(1-\tau)$ gives $y\cdot z\ge1-2\tau^2/H=\tau$.
 
-It remains to bound the transported midpoint cosines from the known pair data. Put $k_0=(m-n)/(2S)$, $j_0=(y+z)/(2T)$, so $y=Tj_0+Hk_0$, $z=Tj_0-Hk_0$ with $j_0,k_0$ orthonormal. For $(v,w_0)=(p,s)$ or $(q_1,t)$ write $x=Q\cdot k_0$ or $-Q\cdot k_0$ respectively. Then the longitudinal component of $v-w_0$ is $\ell=(a+b)S+x$ and
+**Two face traces with sum at least $U$.** Label the common edge of the other two faces as $01$, so the two chosen traces are $\operatorname{Re}B$ and $\operatorname{Re}(ABC)$. Take $P=\tau+\sqrt{1-\tau^2}\,i$ with $i$ perpendicular to $\operatorname{Im}A,\operatorname{Im}C$. The within-pair cosines are $\tau\operatorname{Re}A,\tau\operatorname{Re}C$, so $b_i^2\ge B_0$. The average of $(B+PAB)\cdot(1+PC^{-1})$ over the two signs of $i$ is
+$$
+ \operatorname{Re}B+\operatorname{Re}(ABC)+\tau(\operatorname{Re}(AB)+\operatorname{Re}(BC))\ge U-2\tau .
+$$
+Choose the sign attaining at least this average. Since $U-2\tau<0$ and $4b_1b_2\ge4B_0$, we get $m\cdot n\ge(U-2\tau)/(4B_0)$. With $H=B_0$ the formula for $y\cdot z$ gives a lower bound of $\tau$ by the definition of $U$.
+
+**The remaining traces.** Choose the vertex opposite a face of maximum trace as the new hub and normalize its spokes. The three rim gains now have real parts equal to the other three face traces. Since the sum of the two largest traces is below $U\le0$, write the cyclic rim gains as $A_j=a_j+b_j u_j$ with $x\le a_j\le0$, $b_j=\sqrt{1-a_j^2}>0$ and $u_j$ unit imaginary. For $j\ne k$, $\operatorname{Re}(A_jA_k)$ is a four-cycle trace, so
+$$
+ b_jb_k\,u_j\cdot u_k=a_ja_k-\operatorname{Re}(A_jA_k)>-Q>0.
+$$
+In particular $u_j\cdot u_k\ge-Q$. If $w$ is the closest point of their convex hull to the origin, every convex combination with weights $\lambda_j$ has squared norm at least $-Q+(1+Q)\sum_j\lambda_j^2\ge(1-2Q)/3$. Along each segment from $w$ to $u_j$ the squared norm has nonnegative initial derivative. Hence $n=w/\|w\|$ satisfies $n\cdot u_j\ge\|w\|\ge z_0$ for all three axes.
+
+Keep the hub potential at $1$. Take unit imaginary vectors $v_j$ perpendicular to $n$, advancing cyclically by a rotation of $-2\pi/3$ about $n$, and assign rim potentials $X_j=\tau+\sqrt{1-\tau^2}\,v_j$. With $d_j=(v_{j+1}-v_j)/\sqrt3$, quaternion multiplication gives
+$$
+ X_j^{-1}X_{j+1}=\frac{3\tau^2-1}{2}
+ +\frac{\sqrt3}{2}(1-\tau^2)n+\sqrt3\,\tau\sqrt{1-\tau^2}\,d_j .
+$$
+Rotate the three $v_j$ together. For each nonzero transverse projection of $u_j$, the phases for which $u_j\cdot d_j<-\sqrt{1-(n\cdot u_j)^2}/2$ form an open arc of length $2\pi/3$. The midpoint of the largest gap between the at most three arc centers is at angular distance at least $\pi/3$ from every center. Choose this phase, or any phase if all transverse projections vanish. The real-part contribution $(3\tau^2-1)a_j/2$ to each rim cosine is nonnegative. Its imaginary-part contribution is at least
+$$
+ \frac{\sqrt3\,b_j}{2}
+ \left((1-\tau^2)(n\cdot u_j)-\tau\sqrt{(1-\tau^2)(1-(n\cdot u_j)^2)}\right)\ge W .
+$$
+The bracket increases on $[z_0,1]$ and is positive at $z_0$ by $W\ge\tau$. Also $b_j\ge\sqrt{1-x^2}$. This gives the three rim cosines, and all three spoke cosines equal $\tau$.
+
+For the five closed intervals below the replay at the end of this section checks every scalar hypothesis, together with $x<\cos h$ and $\tau>\cos(c_*l)$ for each row $[l,h]$. Thus every actual defect $e\in[l,h]$ has face traces at least $x$ and $R\le\arccos\tau<c_*e$. All entries are exact rationals in radians or dimensionless cosines.
+
+| $l$ | $h$ | $\tau$ | $x$ | $z_0$ |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.878 | 1.880 | 0.415641 | −0.30431 | 0.85006 |
+| 1.880 | 1.886 | 0.414540 | −0.31100 | 0.85040 |
+| 1.886 | 1.900 | 0.411220 | −0.32400 | 0.85300 |
+| 1.900 | 1.940 | 0.403440 | −0.36200 | 0.85700 |
+| 1.940 | 2.025 | 0.381060 | −0.43900 | 0.85170 |
+
+At $e\ge81/40$ the absolute fit $R\le\arccos(1/3)$ and the certified inequality $\cos(c_*81/40)<1/3$ give the strict bound through $e=\pi$.
+
+For the uniform coefficient, cover the remaining defect range with the larger closed band $\pi/2\le e\le5\pi/8$. Set $\kappa=13/20$, $r=\kappa e$, $u=\cos r$, $H=\sin(r/2)$ and $T=\cos(r/2)$. Here $e/2<r<\pi/2$. If $D<3r-e$, midpoint motion from Section E.8.1.15.2 gives a strict fit. Otherwise $D\ge3r-e>r$. Put $S=\sin(D/2)$, $W=\cos(D/2)$ and $l=2KS$. In the common perpendicular construction of that section take $\lambda=H/S<1$. Then $y-z=\lambda(m-n)$, so $y\cdot z=u$, and each of the four transported centers has projection onto $1$ at least $\mu=KH/S$. The choice $x_0=x_1=1$ suffices when $\mu>u$.
+
+We can also move each of $x_0,x_1$ through at most $r/2$ from $1$, preserving the bound on edge $01$. For either pair of transported centers $v_1,v_2$, write $B_0^2=(1+v_1\cdot v_2)/2$. A sufficient test for both center angles to be strictly less than $r$ is
 
 $$
-|x|\le X_0=\min(h-l,hW/S),\qquad
-j_0\cdot(v+w_0)\ge \frac{\lambda}{T}\bigl((a+b)W^2-Sx\bigr).
+B_0^2>F_0,\qquad F_0=\mu^2+\left(\frac{(u-\mu T)_+}{H}\right)^2,
+\qquad t_+=\max(t,0).
 $$
 
-The first bound follows from the two cross-chord projections and $(m+n)\cdot(U+V)=-2S Q\cdot k_0$, using $\|U+V\|\le h$. For the second, expand $j_0$ from the common perpendicular construction and use $w\cdot(v+w_0)\ge0$. The component of $v-w_0$ perpendicular to $k_0$ is at most $|a-b|W+\|Q\|$. A uniform upper bound on it is
+Indeed the unit midpoint $m_0$ has angle $\theta$ from $1$ with $\cos\theta\ge\mu/B_0>0$. If $\theta\le r/2$, take $m_0$ itself. Its center cosine $B_0$ exceeds $u$, since $u\le\mu T+H\sqrt{F_0-\mu^2}\le\sqrt{F_0}$. Otherwise move toward $m_0$ by $r/2$. Spherical interpolation gives each center cosine at least $\mu T+H(B_0-\mu\cos\theta)/\sin\theta$. The fraction is at least $\sqrt{B_0^2-\mu^2}$, since $(B_0-\mu t)/\sqrt{1-t^2}$ increases for $t\ge\mu/B_0$. Thus either endpoint can be chosen independently with both center cosines strictly above $u$.
+
+To bound $B_0$ for both pairs, put $k=(m-n)/(2S)$ and $j=(y+z)/(2T)$. These are orthonormal and $y=Tj+Hk$, $z=Tj-Hk$. For $(v,w_0)=(p,s)$ or $(q_1,t)$ decompose
 
 $$
-E_0'=\begin{cases}
-M_0,&WM_0\le2KS^2,\\
-(1-K)W+M_0,&\text{otherwise}.
+\Sigma=v+w_0,\qquad v-w_0=\ell k+N,\quad N\perp k,\qquad
+\ell=(a+b)S+x,\quad x=\pm(U-V)\cdot k.
+$$
+
+The longitudinal projections of the two matched chords are $(a+b)S\pm x$ and both chord lengths are at most $h$. Also $(m+n)\cdot(U+V)=-2S(U-V)\cdot k$ and $\|U+V\|\le h$. Hence $|x|\le X=\min(h-l,hW/S)$. On a closed band $[x_0',x_1']\subseteq[-X,X]$ put
+
+$$
+f=l+x_0',\qquad L=l+\max(0,x_0',-x_1'),\qquad P=\sqrt{h^2-L^2}.
+$$
+
+Use bands with $f>0$. The larger longitudinal projection is $(a+b)S+|x|\ge L+Sd$, where $d=|a-b|$. The transverse parts of the two chords sum to $(a-b)(m+n)$, of norm $2dW$. Thus either transverse norm is at most $\sqrt{h^2-(L+Sd)^2}+2dW$. Maximizing this expression over $d\ge0$ with $L+Sd\le h$ gives the bound
+
+$$
+E=\begin{cases}
+P,&2WP\le SL,\\
+(h\sqrt{S^2+4W^2}-2WL)/S,&2WP>SL .
 \end{cases}
+\qquad E_0=\min(E,\sqrt{h^2-f^2}).
 $$
 
-For the first branch use $L^2\ge l^2+4KS^2|a-b|+|a-b|^2$ and the tangent bound on the square root of $h^2-L^2$ (if $M_0=0$, both terms vanish). The second follows from $a,b\in[K,1]$.
+The first case follows by concavity at $d=0$ (if $P=0$, feasibility forces $d=0$). In the second case apply Cauchy–Schwarz to $(\sqrt{h^2-v^2},v)$ with $v=L+Sd$. Since $\ell\ge f$, we have $\|N\|\le E_0$ in both cases.
 
-For any band $x\in[x_L,x_H]\subseteq[-X_0,X_0]$, set
-
-$$
-f=l+x_L,\quad J_0=2KW^2-Sx_H,\quad E_0=\min(E_0',\sqrt{h^2-f^2}).
-$$
-
-Use only feasible bands with $f>0$. Define
+Write $J(x)=2KW^2-Sx$, $J_1=J(x_1')$. The formula for $y+z$ and $w\cdot\Sigma=(a+b)\sigma\ge0$ in the common perpendicular construction give $j\cdot\Sigma\ge HJ(x)/(ST)$, using $(m+n)\cdot\Sigma=2(a+b)W^2-2Sx$. The following quantities bound the longitudinal and transverse contributions respectively.
 
 $$
-D_0=\begin{cases}
-E_0\sqrt{4-f^2-E_0^2},&2E_0^2\le4-f^2,\\
-E_0\sqrt{4-f^2},&\text{otherwise}.
-\end{cases}
+\begin{aligned}
+M&=\min\{(l+x_0')J(x_0'),(l+x_1')J_1,hJ_1\},\\
+C&=4-f^2-\bigl(HJ_1/(ST)\bigr)_+^2,\quad
+b_0=\min(E_0^2,C/2),\quad P_0=\sqrt{b_0(C-b_0)} .
+\end{aligned}
 $$
 
-The transported center cosine satisfies
+Indeed $\ell J(x)\ge M$. For $J(x)\ge0$ use $\ell\ge l+x$ and the concavity of $(l+x)J(x)$, and for $J(x)<0$ use $\ell\le h$. Now
 
 $$
-( y v^{-1})\cdot(z w_0^{-1})\ge
-Z=u\cos e+\frac{H^2}{S}\min(fJ_0,hJ_0)-HTD_0.
+yv^{-1}-zw_0^{-1}=Hk\bar\Sigma+Tj\overline{(v-w_0)} .
 $$
 
-To see this, subtract the centers as
-$yv^{-1}-zw_0^{-1}=H k_0\overline{(v+w_0)}+T j_0\overline{(v-w_0)}$.
-The two squared terms sum to $2(1-u)+u\|v-w_0\|^2\le2-2u\cos e$. Their unscaled cross inner product is at most $-\ell j_0\cdot(v+w_0)+\|(v-w_0)_\perp\|\|v+w_0\|$, by $k_0\bar a k_0=2(k_0\cdot a)k_0-a$ and $j_0\perp k_0$. The last product is at most $D_0$, using $\|v+w_0\|^2=4-\ell^2-\|(v-w_0)_\perp\|^2$ and maximizing the quadratic in the squared perpendicular norm. Finally $f\le\ell\le h$ gives the stated lower bound, valid also for $J_0<0$. Thus the simultaneous strict tests $(1+Z)/2>F_0$ on sixteen equal bands of $[-X_0,X_0]$ certify both endpoints at once.
+The two squared norms sum to $2(1-u)+u\|v-w_0\|^2\le2-2u\cos e$. The unscaled mixed inner product is $\langle v-w_0,\Sigma\bar k j\rangle$. Its coefficient along $k$ is $-j\cdot\Sigma$, since $k\bar j k=-j$. Its coefficient vector has norm $\|\Sigma\|$, so its transverse contribution is at most $\|N\|\sqrt{\|\Sigma\|^2-(j\cdot\Sigma)^2}$. With $t=\|N\|^2$ and $\|\Sigma\|^2=4-\ell^2-t$, the latter is at most $\sqrt{t(C-t)}\le P_0$. Therefore
 
-**Exact scalar replay.** The accompanying standard-library program `quaternion-k4-fit-certificate.py` verifies the endpoint inequalities and the following finite covering. On the rectangle above it bisects the two coordinates alternately, accepting a closed box when one of six sufficient tests is uniformly strict, or when the box is infeasible. All fixed-point interval endpoints have denominator $10^{12}$, arithmetic is outward rounded, square roots use integer roots and trigonometric values use adjacent alternating Taylor sums. Negative radicands are clipped to zero only in upper/lower enclosures over the feasible points. The six tests in order are $r>\pi/2$, direct midpoint displacement, $l>h$, $\mu>u$, the arc test, and the endpoint test on sixteen bands. For the acute arc test it uses only boxes wholly below $\pi/2$. The covering has respectively $0,274,55,159,913,786$ accepted leaves, maximum depth $21$. These are closed boxes covering the entire rectangle, so no interpolation between sample configurations is needed. The program proves the rational enclosure of $\pi$ by Machin's formula and alternating arctangent sums.
+$$
+(yv^{-1})\cdot(zw_0^{-1})\ge Z=u\cos e+(H^2/S)M-HTP_0.
+$$
+
+For every fixed $(e,S)$, checking $(1+Z)/2>F_0$ on eighty equal closed bands covering $[-X,X]$ guarantees the required inequality for both endpoint pairs.
+
+**Exact scalar replay.** The program below verifies the high-defect endpoint and the three fit tests on $[1.57079,1.96350]\times[0,1]$ in $(e,S)$. Machin's formula and alternating arctangent sums enclose $\pi$ and certify that the rectangle includes the whole required angular band. The program alternately bisects the coordinates of each closed box. Interval operations round outward at denominator $10^{12}$, square roots use integer roots, and adjacent alternating Taylor sums enclose sine and cosine on their monotonicity intervals. Nonnegative parts extend square roots across boxes that contain unrealizable data. Midpoint motion accepts $34$ leaves, the common perpendicular construction with fixed endpoints accepts $241$, and moving both endpoints accepts $5651$. The maximum depth is $26$.
 
     python3 books/quantum-geometry/replay/quaternion-k4-fit-certificate.py
 
-Each successful fit test has strict slack in its scalar inequality, and recomputing the same construction as $r$ decreases slightly preserves the tests at the fixed configuration. The midpoint and endpoint movements bound the unconstrained edges by $r$ itself. Configurations with $r\ge\pi/2$ were already handled by the absolute bound. Consequently $R<(27/40)e$ for every $e>0$.
+For each configuration, a successful strict scalar test persists when $r$ decreases slightly. Recomputing $y,z$ and the two endpoint choices at that radius bounds all six edges, so $R<(13/20)e$ throughout the middle band.
 
 ## E.8.1.15.5 Remaining unrestricted question
 
-Near flat gains the direct midpoint bound gives $R/e\le(1+2\arcsin(\tan(e/2))/e)/3$, whose limit is $2/3<27/40$. On positive defect the ratio is continuous, and normalized gains form a compact space. Therefore the uniform strict pointwise estimate and the strict limit bound at zero imply $C_{\mathrm{SU}(2)}(K_4)<27/40<\alpha<4/5$. The exact quarter-turn lower bound gives $C_{\mathrm{SU}(2)}(K_4)\ge c_*$. The prescribed-edge coefficient is exactly $\alpha$, independently of whether the prescribed edge is fixed beforehand or may be selected for each instance.
+The normalized gains with $\pi/2\le e\le5\pi/8$ form a compact set, and $R/e$ is continuous there. Its maximum on that set is strictly below $13/20$. Outside the band the ratio is at most $c_*<13/20$ for positive defect. Together with the quarter-turn lower bound, this gives $c_*\le C_{\mathrm{SU}(2)}(K_4)<13/20<\alpha<4/5$. The prescribed-edge coefficient is exactly $\alpha$, independently of whether the prescribed edge is fixed beforehand or may be selected for each instance.
 
-The remaining question [@prob-appe-round-quaternion-k4-optimal-constant] is the sharp unrestricted coefficient. Any assignment violating $R\le c_*e$, or any additional positive-defect equality case, must have noncommuting normalized rim gains, $R>r_*$, and $\pi/2+\eta_0<e<5\pi/8$ for some fixed $\eta_0>0$ (shrinking the neighborhood if necessary). The two-pair certificate establishes $27/40$ on this band. Reaching $c_*$ requires further estimates or a different global fit construction.
+The remaining question [@prob-appe-round-quaternion-k4-optimal-constant] is the sharp unrestricted coefficient. Any assignment violating $R\le c_*e$, or any additional positive-defect equality case, must have noncommuting normalized rim gains, $R>r_*$, and $\pi/2+\eta_0<e<939/500$ for some fixed $\eta_0>0$ (shrinking the neighborhood if necessary). The two-pair certificate establishes $13/20$ on this band. Reaching $c_*$ requires further estimates or a different global fit construction.
