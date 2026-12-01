@@ -197,7 +197,7 @@ $$
 
 该构造采用经过标定的圆球标架，并明确了允许的空间续接。AXIOM-Ω 的端点映射 $T_{xy}(w)=[y,x,w]$ 满足 $T_{yz}T_{xy}=T_{xz}$，因此在这组端点映射的合成中，任何闭路都只给出恒等作用。比较一般极小圆弧的观测量，需要指定观测使用的输运和钟。前述双回零筛选可从每条保留门字记录读出相应平方项，路线制备在门字抽样时保持固定。
 
-[直达与折行切标架输运的 Gram 公式](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit)给出了共用圆球切标架下的精确投影差值与盲轴。
+[直达与折行切标架输运的 Gram 公式](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)给出了共用圆球切标架下的精确投影差值与盲轴。
 
 `MODEL` 在同一八分体中，还可以把一根材料切向带到终点，并擦去它的初始相位。起点切向 $j$ 经直达输运变成 $j$，经折行输运变成 $-i$。相位写作 $a+ib=e^{i\omega\gamma}$，其中带符号的零点高度有共同的偶分布，$\mu=\mathbb E[b^2]>0$。制备两个纯单位旋子 $ak+bj$ 与 $ak-bi$。由于 $\mathbb E[ab]=0$，擦去相位后，两路的平均三维旋转矩阵之差为 $D=2\mu\,\operatorname{diag}(-1,1,0)$。
 
