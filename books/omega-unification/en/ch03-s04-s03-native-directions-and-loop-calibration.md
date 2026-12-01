@@ -637,6 +637,12 @@ $$
 $$
 For the two flat transports alone, $L=4u$ on $0<u\le\pi/4$, raising the critical uncertainty to $\varepsilon_2(u)=\sin^2 u\sim u^2$. Instrument resolution can thus account for identical reported frame components on very small arcs. Distinguishing all three transports with this experiment requires a two-component uncertainty radius strictly below $\sin u\sin(u/2)$.
 
+`MODEL` How can a transport difference be resolved if the instrument’s phase origin moves between the two reversed preparations? Write $\theta=(1-2\lambda)h$ for the phase at first-leg length $h$. Both signed planar readings have radius $\sin b$. Allow the phase origins in the two preparations to differ by at most $\kappa$, with unknown mean origin. `ARGUED` If $L$ is the shortest angular separation between the ideal quotient phases $2\theta$ of two candidates, their raw planar error disks first allow identical reports at
+$$
+\varepsilon_*=\sin b\,\sin\!\left(\frac{(L-2\kappa)_+}{4}\right),\qquad (y)_+=\max(y,0).
+$$
+The quotient of either candidate can move by up to $\kappa$. Moving the two toward each other attains separation $(L-2\kappa)_+$. Fitting the mean origins and reporting the corresponding chord midpoints then attains the bound. For equal arcs $h=b=u\le\pi/3$, the least $L$ for the two flat transports and the Levi-Civita transport is $2u$. If $\kappa=cu$ with $0\le c<1$, the critical disk radius is asymptotic to $(1-c)u^2/2$. If $\kappa\ge u$, two candidates already permit identical ideal vector readings.
+
 ### When do one direct arc and two orthogonal legs transport the same frame? {#ou-native-direct-broken-frame-alias}
 
 `ARGUED` Compare the two routes in a triangle directly. In left coordinates let the leg increments be $g=e^{aU}$ and $h=e^{bV}$ with nonparallel unit imaginary axes $U,V$ and $0<a,b<\pi$. The direct short arc has increment $gh$ and angle $0<d<\pi$. Use the logarithm of each short arc to define real powers. For the bi-invariant connection $\nabla^\lambda$, the two full tangent-frame transports agree exactly when at least one of the following conditions holds:
