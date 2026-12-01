@@ -83,6 +83,21 @@ $$
 
 Both parenthesized coefficients are strictly positive because the left group lies below $m$, the right group lies above $m$, and both endpoint weights are positive. The right side strictly decreases from $+\infty$ to $-\infty$ on $x>0$, so it determines $x$ uniquely. Then $y=h/x$ and total mass gives $w_m$. For even spans, the count is minimal among fixed continuous scalar reading schemes that distinguish all strictly positive laws. These laws form an open $n$-simplex. If a continuous scheme used only $q<n$ readings, padding its output with zeros would give a continuous injection into $\mathbb R^n$ whose image lies in a proper linear subspace. Invariance of domain requires that image to be open.
 
+### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
+
+For the [two right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order), the common arc parameter is $0<t<1$. Each loop rotates the transported frame by an angle of magnitude $\alpha=2\arctan(t^2)$. The two oriented axes have inner product $-a^2$ with $a=(1-t^2)/(1+t^2)$. As a `MODEL`, let the apparatus multiply each single-loop rotation angle $\alpha$ by one common signed zero ordinate $\Gamma$. Use the full centered Poisson preparation based on the book's frozen classical RH input. The clock still records the same elapsed times in the two orders. The new assumption concerns how the instrument acts on the tangent frame. Put $u=1-a^4$ and denote the scalar part of the relative unit-quaternion lift by $W$. The vertices come from the [rational half-turn construction](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner). Applying the [common-ordinate commutator formula](ch03-s04-s04-prime-frequency-clock-filters.md) to these moving axes gives
+$$
+W=1-2u\sin^4(\alpha\Gamma/2),\qquad
+\mathbb E(1-W)=\frac{u}{4}\,[4D(\alpha)-D(2\alpha)] ,
+$$
+where $D(x)=1-\mathbb E\cos(x\Gamma)$. The second identity follows by expanding the fourth power into cosines.
+
+`ARGUED` Write the [short-delay expansion](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) as $D(x)=Cx[\log(1/x)+B]+O(x^2\log^2(1/x))$ for positive $x$, with $C=A/2$ in that section's notation. Since $\alpha=2\arctan(t^2)$ and $u=8t^2+O(t^4)$, substitution gives
+$$
+\mathbb E(1-W)=16Ct^4\log(1/t)+8CBt^4+O(t^6\log^2(1/t)).
+$$
+The $\log2$ from $D(2\alpha)$ cancels the constant in $\log(1/\alpha)$. For a fixed height cutoff $|\Gamma|\le H$ of positive acceptance probability with fourth conditional moment $\mu_4$, the same calculation gives $16\mu_4t^{10}+O_H(t^{12})$ by Taylor expansion record by record. The trace of the relative three-dimensional rotation $R$ is $4W^2-1$. Thus $1-\operatorname{tr}R/3=(4/3)(1+W)(1-W)$, and the factor multiplying the lift deficit is uniformly $8/3+O(t^2)$ since $0\le1-W\le2u$. The choice of admitted zero heights therefore affects both measurements even though all the geometric routes are fixed.
+
 ### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
 
 `ARGUED` Let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:
