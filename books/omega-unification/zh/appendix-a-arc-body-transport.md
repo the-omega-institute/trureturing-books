@@ -213,6 +213,18 @@ $$
 
 [首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
 
+### 同一正法线钟下的有向分辨 {#ou-mirror-normal-loop-probe}
+
+`ARGUED` 闭路的逐边钟相同，末态仍可能被一根有向探针分开。取法线 $N=(1,7,0,0)/\sqrt{50}$、$P=(7,49,24,32)/(9\sqrt{50})$、$Q=(7,49,-32,24)/(9\sqrt{50})$。把短弧 $N\to P\to Q\to N$ 和它的 $k$ 坐标镜像沿逆 Gauss 图拉回体面。三段法线内积依次为 $7/9,49/81,7/9$，整段留在正则带。逐边双侧旋子相乘后固定 $T=(7,-1,0,0)/\sqrt{50}$，在 $j,k$ 平面旋转 $\pm\theta$，其中 $(\cos\theta,\sin\theta)=(63/65,16/65)$。因此同一 $j$ 初态在两路有相同的逐边法线钟和姿态钟，末态的 $k$ 分量却相反。
+
+在每一路，允许未知单位切向 $q$ 落在同一个球帽 $\langle j,q\rangle\ge\cos r$，其中 $0\le r\le\theta$。所有逐边姿态内积仍在 $(0,1)$。两类可分别选取未知初态。固定的 $k$ 探针将两类理想读数各自限制在 $[\sin(\theta-r),1]$ 和 $[-1,-\sin(\theta-r)]$。镜像初态 $\cos r\,j\mp\sin r\,k$ 给出这两个最近端点，同时有相同的逐边双钟。它们的末态差仅沿 $k$，所以任何单个线性单位探针的最坏间距都至多为 $2\sin(\theta-r)$。按每份报告的绝对误差计，误差小于 $\sin(\theta-r)$ 时可严格分辨，取等时两路可共报中点。取 $(\cos r,\sin r)=(99/101,20/101)$，这个锐误差半径为 $324/6565$。在 $r=\theta$，两个最坏初态给出相同的完整末态与逐边双钟。
+
+在临界球帽 $r=\theta$，若每份末态读数容许绝对误差 $\epsilon$，一次有向初姿参考可以恢复路线的分辨。记 $c=\cos\theta$、$s=\sin\theta$，把每路真实初态写为 $q_\sigma=t_\sigma T+x_\sigma j+z_\sigma k$，其中 $x_\sigma\ge c$、$\sigma=\pm1$。末态读数是 $\sigma s x_\sigma+c z_\sigma$。当 $0\le\epsilon<cs$，末态共报要求 $z_--z_+\ge2\xi$，其中 $\xi=s-\epsilon/c$。两初态的球面角距至少为 $2\arcsin\xi$。两有向纬角 $\arcsin z_\sigma$ 的差也至少为此值，因为给定正弦值之差时，以零为中心的区间使反正弦增量最小。
+
+取 $q_\sigma=cj+\sqrt{s^2-\xi^2}\,T-\sigma\xi k$ 即达到界。镜像保持每段的两种时钟，末态读数 $\pm\epsilon$ 可共报零。因此单次有向纬角参考可保证判路，当且仅当每份角误差 $\eta<\arcsin(s-\epsilon/c)$。完整初姿采用球面角误差时有相同阈值。$\epsilon=0$ 给出锐角误差界 $\theta$。无向极角在取等对上相同。若 $\epsilon\ge cs$，取 $z_+=z_-=0$，两路可用同一个初姿共报。 [取等构造与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307315570)
+
+`MODEL` 可另将有向读数 $y$ 配准为素数窗心 $t(y)=\log[(19683/2401)(1+y/64)]$。在正半轴上读 $W(y)=\sum_{n\ge2}\Lambda(n)K(\log n-t(y))/\sqrt n$。核在 $15/16\le e^v\le17/16$ 内取 $K(v)=(1-(16(e^v-1))^2)^6$，其余处取零。对 $-1\le y\le1$，窗内只有 $8=2^3$，加权窗值随 $y$ 严格递减。`CERT` 取 $(\cos r,\sin r)=(99/101,20/101)$ 的那一对镜像初态，误差前的读数为 $y=\pm324/6565$，相应窗值相差 $0.012192358$ 至 $0.012192359$ 个原加权单位。临界球帽 $r=\theta$ 的零误差末态碰撞给出同一个窗心。由[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写成 $\rho=1/2+i\gamma$，其中 $\gamma\in\mathbb R$。因此显式公式中的归一化因子 $e^{(\rho-1/2)t}=e^{i\gamma t}$ 为纯相位。这里的数值界由素数侧直接求和，体面输运也可独立推得。把同一台仪器的读数接到窗心所需的配准仍是物理输入。[输运、取等与实际素数幂的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306091657)
+
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
 
 `ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失

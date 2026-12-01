@@ -58,7 +58,7 @@ $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
 $$
 
-在上半平面解析，并连续延至实边界，因为分母在闭上半平面无零点。每个实零点到 $z+i\epsilon$ 的距离至少等于它到 $z-i\epsilon$ 的距离，比较各配对因子可得 $|B_\epsilon(z)|\le1$。实边界上，共轭对称给出 $|B_\epsilon(t)|=1$。
+在上半平面解析，并连续延至实边界，因为分母在闭上半平面无零点。每个实零点到 $z+i\epsilon$ 的距离至少等于它到 $z-i\epsilon$ 的距离，比较各配对因子可得 $|B_\epsilon(z)|<1$（$\Im z>0$）。实边界上，共轭对称给出 $|B_\epsilon(t)|=1$。[上半平面的严格模长界](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_scattering_norm_lt_one)
 
 对 $a>0$ 记 $P_a(t)=a/[\pi(t^2+a^2)]$，这是中心为零、尺度为 $a$ 的柯西概率密度。[上半平面 Poisson 能量恒等式](lean:D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy)适用于上半平面内解析、在闭上半平面连续且模不超过一的 $F$，给出
 
@@ -67,14 +67,14 @@ $$
 =2(1-\Re F(ia))-\int_{\mathbb R}(1-|F(t)|^2)P_a(t)\,dt .
 $$
 
-取 $F=B_\epsilon$，单位模边界使末项为零，得到
+取 $F=B_\epsilon$，单位模边界使末项为零，得到下式。[实轴上的移位商能量](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy)
 
 $$
 \int_{\mathbb R}|1-B_\epsilon(t)|^2P_a(t)\,dt
 =2(1-\Re B_\epsilon(ia)).
 $$
 
-取 $a=1/2$。由 $\xi(s)=\xi(1-s)$，右侧为 $2(1-\xi(1-\epsilon)/\xi(1+\epsilon))=4\epsilon\,\xi'(1)/\xi(1)+O(\epsilon^2)$。加权误差的 Mellin 读数是 $\mathcal M\bigl(x^{-\epsilon}f_{2\epsilon}+\chi\bigr)(s_0)=(1-\overline{B_\epsilon(t)}Q_\epsilon(t))/s_0$，其中 $Q_\epsilon(t)=A(s_+)s_0/(A(s_-)s_-)$。在固定带 $1/4\le\Re s\le3/4$ 上，Gamma 对数导数给出 $|A'(s)/A(s)|\ll\log(2+|\Im s|)$。沿横向线段积分，再估计指数之差，可得 $|Q_\epsilon(t)-1|\ll\epsilon\log(2+|t|)(2+|t|)^{C\epsilon}$，其中 $C$ 为常数。对充分小的 $\epsilon$，$(Q_\epsilon-1)/s_0$ 在 $L^2(dt/(2\pi))$ 的范数为 $O(\epsilon)$。同时 $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$，故去掉 $Q_\epsilon$ 后的平方范数等于上述 Poisson 能量。交叉项为 $O(\epsilon^{3/2})$，于是
+取 $a=1/2$。由 $\xi(s)=\xi(1-s)$，右侧为 $2(1-\xi(1-\epsilon)/\xi(1+\epsilon))=4\epsilon\,\xi'(1)/\xi(1)+O(\epsilon^2)$。加权误差的 Mellin 读数是 $\mathcal M\bigl(x^{-\epsilon}f_{2\epsilon}+\chi\bigr)(s_0)=(1-\overline{B_\epsilon(t)}Q_\epsilon(t))/s_0$，其中 $Q_\epsilon(t)=A(s_+)s_0/(A(s_-)s_-)$。对 $0\le\epsilon\le1/8$，[完备化因子的统一误差界](lean:D5/S3/Weil/Analytic/NymanCompletionFactorError.uniform_completion_factor_mellin_error) 在 $s_-=s_0-\epsilon$、$s_+=s_0+\epsilon$ 时给出 $\|(Q_\epsilon-1)/s_0\|_{L^2(dt/(2\pi))}\le K\epsilon$。证明用 Gamma 对数导数与 Grönwall 不等式控制横向线段上的复数商。由于 $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$，去掉 $Q_\epsilon$ 后的平方范数等于上述 Poisson 能量。交叉项为 $O(\epsilon^{3/2})$，于是
 
 $$
 \|x^{-\epsilon}f_{2\epsilon}+\chi\|_2^2
@@ -86,7 +86,7 @@ $$
 
 **去权后读出重数。** 有限去权逼近的 Mellin 变换使用 $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)及莫比乌斯狄利克雷级数在 $\Re s>1/2$ 的收敛判据，此级数逐点趋于 $1/\zeta(s_0+2\epsilon)$，固定阻尼的 $L^2$ 收敛给出去权误差的变换 $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$。完备化将该 ζ 比值写为 $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$。对充分小的 $\epsilon$，同一对数导数估计将移除 $A$ 比值的范数误差控制为 $O(\epsilon)$。
 
-令 $\mathcal Z$ 为不同的带符号零点纵坐标集合，$c_m=\binom{2m}{m}/4^m$。把同一能量恒等式用于 $F=B_\epsilon(\,\cdot+i\epsilon)$，再用配对乘积写出模平方，得到
+令 $\mathcal Z$ 为不同的带符号零点纵坐标集合，$c_m=\binom{2m}{m}/4^m$。对 $\epsilon>0$，把同一能量恒等式用于 $F=B_\epsilon(\,\cdot+i\epsilon)$，再用配对乘积写出模平方，得到下式。各带符号纵坐标按解析重数计入乘积，公式涵盖分子为零的点。[高度 $\epsilon$ 的移位商能量](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_interior_energy)
 
 $$
 \begin{aligned}
@@ -118,7 +118,7 @@ $$
 {(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
 $$
 
-完备化以后，ζ 比值中的完备函数之商为 $\overline{B_\epsilon(t+ik\epsilon)}$。两条横向位移的长度均至多 $2\epsilon$，原有的固定带对数导数估计对 $k$ 一致，给出 $O(\epsilon)$ 的范数修正。取 $a=1/2$ 对应 Mellin 范数。对每个固定 $a>0$，记 $S_1=\sum_\gamma m_\gamma P_a(\gamma)$。Poisson 恒等式的第一项是 $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$，其中余项对 $k$ 一致。
+完备化以后，ζ 比值中的完备函数之商为 $\overline{B_\epsilon(t+ik\epsilon)}$。将上面的完备化因子误差界应用于 $s_-=s_0-(1-k)\epsilon$、$s_+=s_0+(1+k)\epsilon$，同一个 $K$ 对全部 $k\in[0,1]$ 给出 $K\epsilon$ 的范数修正。取 $a=1/2$ 对应 Mellin 范数。对每个固定 $a>0$，记 $S_1=\sum_\gamma m_\gamma P_a(\gamma)$。Poisson 恒等式的第一项是 $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$，其中余项对 $k$ 一致。
 
 模平方亏损中，第 $\gamma$ 个因子为
 $\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$。
