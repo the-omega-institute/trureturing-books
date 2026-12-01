@@ -189,6 +189,20 @@ $$
 
 The parity character $\chi_4$ cancels in the mean fidelity and survives in the second moment. Under the same smoothed arithmetic weights, the deviation of the mean from $1/4$ is at most $\sqrt6/8$ times the Euclidean norm of the corresponding six values $W_\chi/W_0$, with each character lifted to modulus $128$. The weight bound above gives $O(X^{-1/2})$. At $X=4096$, rational enclosures place the mean deviation between $-0.001568299$ and $-0.001568298$. [Residue labels and fidelity moments](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
 
+### Optimal registration averages that preserve change-of-line parity {#ou-native-parity-registration-averaging}
+
+For an arithmetic sample with residue $r$ modulo $16$, draw $j=0,1,2,3$ independently and look up the address at $5^jr$. The registration probabilities are $\nu_j$, and each registration preserves change-of-line parity modulo $4$. The averaged fidelity is $\nu_j$ at $r=5^{-j}$ and $1/4$ on the odd shells. Subtract $1/4$ to obtain a function $g$ which takes values $\nu_j-1/4$ on the four residues with even change-of-line parity and zero elsewhere. Thus $g$ is orthogonal to the principal character and $\chi_4$.
+
+For an arbitrary address law, let $\mathcal E$ be the Euclidean norm of its six character expectations other than the principal and parity characters. For the smoothed prime-power law these are $W_\chi/W_0$. The deviation of the averaged fidelity from $1/4$ is at most $\mathcal E\,\sqrt{(\sum_j\nu_j^2-1/4)/8}$. This is the product of the norm of $g$ in the uniform inner product and the norm of the six modes of the address law. On the eight residues modulo $16$, probabilities $(1+\varepsilon g(r))/8$ attain equality for all sufficiently small nonzero real $\varepsilon$. With at most $k$ registrations, $\sum_j\nu_j^2\ge1/k$ gives the smallest universal coefficient
+
+$$
+\sqrt{\frac{4-k}{32k}},\qquad 1\le k\le4.
+$$
+
+Equal weights on any $k$ distinct registrations attain this coefficient. With four equal weights the mean is $1/4$ pointwise, for every finite $X$. For the other fixed registrations, the arithmetic error is $O(X^{-1/2})$ by the frozen classical RH and Dirichlet GRH used earlier in this section. When the address law is known in advance, the four pure-registration means average to $1/4$. Weighting the smallest and largest of those means also gives $1/4$ exactly.
+
+Square the fidelity after one random registration and then take its expectation. With four equally weighted registrations this second moment still differs from $5/32$ by $(3/32)\mathbb E[\chi_4(r)]$. To give both uniform-registration moments for every address law, all seven nonprincipal character expectations of the registration law must vanish, since the two moments together contain all seven modes. Character inversion then requires equal weights on all eight units modulo $16$. Multiplication here changes the gate address selected by an arithmetic sample. Both moments refer to the address statistics on the identity seed. [Sharp bounds for registration averaging and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
+
 ## Accumulated error and path time
 
 ### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}

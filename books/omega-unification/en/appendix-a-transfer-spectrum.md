@@ -251,6 +251,60 @@ One joint native model uses a fixed gain $\kappa>0$ and the blocked transfer $T=
 
 Likewise, put $r_{n,\lambda}(q)=\Pr_\lambda(S_n=n\log(50/49)\mid X_0=q)$. At every finite mark, $r_{n,\lambda}(x)=0<r_{n,\lambda}(v)$ because reweighting removes no legal edge. With the mark visible, the raw-clock conditional variance is strictly positive at each mark of positive probability. With it hidden, the variance is that of $r_{n,\lambda}(q)$ under $\mu(q)p_\lambda$ conditional on $\sigma(q)$ and is again strictly positive. Thus the full persistent RH reweighting retains the joint endpoint/duration obstruction for every state coarser than $\rho$. The bound $0\le r_{n,\lambda}\le1$ ensures convergence of the infinite mark mixture. Projective equality retains the geometric successor and duration of each given address; the current ray alone does not determine the hidden persistent mark's predictive law. Geometric $F$ also has no involutive lift through $\rho$ on this uncollapsed full projective carrier, by the [tip-fiber test](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection); its ordinary rational formula and square-class restrictions retain their stated scope.
 
+<a id="ou-native-persistent-posterior"></a>
+
+**Predictive state of the same persistent native process.** `ARGUED` How much predictive information belongs to the current complete ray and to the hidden mark? The [exact classification in spinor reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) answers this: away from the 24 real binary-octahedral rays, the least deterministic predictive state retaining the ray must also retain the effective mark $z=\kappa\lambda$. The original rational-unit preparation contains only the 12 Hurwitz exception rays. An observer who does not read the mark instead retains the current ray and its history-conditioned posterior. We derive that posterior from the original normalizer.
+
+Keep the full rational unit sphere, orbit-height law $\mu$, complete absolute-ordinate probabilities $p_\lambda$ and fixed positive gain $\kappa$ above. The probabilities still aggregate all signed occurrences with $|\gamma|=\lambda$, counting multiplicities, at the original Poisson center and width. There is no truncation, resampling or refresh. Observe at every instruction epoch, recording each complete ray $x_j=[q_j]$ and each actual raw duration; address labels may be retained or erased. Rays identify antipodal points without collapsing the whole imaginary subspace. Adjacent legal rays determine the unique positive overlap $u=|q_j\cdot q_{j+1}|$ and $\tau=-\log u$, since the actual guard requires positive signed overlap. This contract does not cover endpoint-only records, hidden intermediate instructions or cuts at random physical times.
+
+On the unit carrier write $a=(\ell,r)$ and $g_aq=L_\ell q\overline{R_r}$, where $L_\ell=(1+\ell_1i+\ell_2j+\ell_3k)/2$ and $R_r$ has the same form. Admit exactly $0<u_a(q)=q\cdot g_aq<1$, without turning negative overlaps into legal edges. With the original finite strictly positive weight $w(u)$, define on a native $G$-orbit $O$
+
+$$
+\begin{aligned}
+D_O(z)&=\sum_{a\text{ legal at }q}w(u_a(q))e^{-z\tau_a(q)},\\
+K_z(q,a)&=\frac{w(u_a(q))e^{-z\tau_a(q)}}{D_O(z)},\qquad q\in O.
+\end{aligned}
+$$
+
+Every address and its multiplicity remains in the sum. Acute-edge existence above gives $0<D_O(z)<\infty$. For $h\in G$, the map $a\mapsto hah^{-1}$ bijects the actual alphabet and satisfies $u_{hah^{-1}}(hq)=u_a(q)$. Thus the entire histogram of legal durations is constant on $O$, beyond constancy of the row sum. Write $T_O$ for its finite duration set and $c_O(t)$ for the number of addresses of duration $t$. Given the same persistent mark and the full past, the next duration always has law
+
+$$
+f_{O,z}(t)=\frac{c_O(t)w(e^{-t})e^{-zt}}{D_O(z)},\qquad t\in T_O.
+$$
+
+Multiplication of conditional probabilities proves that successive durations are IID conditional on the mark and starting orbit. The rays need not be independent, and no irreducibility of the acute graph is required. This conditional composition law comes from the original kernel; matching single-step marginals cannot replace it.
+
+For a legal record of length $n$, put $S_n=\sum_{j=1}^n\tau_j$. Conditional on the initial ray and mark, its likelihood is
+
+$$
+\left(\prod_{j=1}^n w(e^{-\tau_j})\right)
+\frac{e^{-zS_n}}{D_O(z)^n}.
+$$
+
+After address erasure, all legal addresses reaching the same successor ray have the same positive overlap. Multiply the leading product by their known multiplicities at each step; this factor is still independent of the mark. The initial ray and mark are independent under the specified product preparation, so Bayes' formula gives
+
+$$
+\pi_n(\lambda)=
+\frac{p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}}
+{\displaystyle\sum_\nu p_\nu e^{-\kappa\nu S_n}D_O(\kappa\nu)^{-n}}.
+$$
+
+The denominator is finite and strictly positive: after restoring the common positive factor, each summand is prior mass times an actual record probability bounded by one. At $n=0$, $\pi_0=p$. On the binary-octahedral exception, each row has 24 equally weighted addresses and every duration is $\log2$. All marks therefore have the same record likelihood and $\pi_n=p$ throughout.
+
+At the current ray, the predictive probability of the next address is $\sum_\lambda\pi_n(\lambda)K_{\kappa\lambda}(q_n,a)$. Update the posterior with the conditional probability of the next observed record. Hence $(x_n,\pi_n)$ closes all future prediction, and $(x_n,n,S_n)$ realizes it from the specified prior, since the current ray determines its native orbit. A posterior truncation has predictive error controlled by its current posterior tail mass; the initial prior tail mass generally cannot replace it.
+
+Minimality here concerns all future laws. The [infinite raw-clock history proof](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification) shows that the future duration mean recovers $z$ almost surely on each nonexceptional orbit. Different posteriors therefore give different infinite future mixture laws. If all finite cylinder probabilities agreed, their countable-product path laws would agree, contradicting the different distributions of the recovered mark. With the ray retained, posterior equality is thus exactly predictive equivalence; on the exception the posterior can be discarded altogether.
+
+Finite-history statistics have an exact equivalence classification as well. Put $\ell_O(z)=\log D_O(z)$. Differentiating the finite sum gives $\ell_O''(z)=\operatorname{Var}_{O,z}(\tau)>0$, with strictness exactly on nonexceptional orbits. At fixed $n$, equality of posteriors, by taking the ratio of any two positive prior masses, forces equality of $S_n$. If $(n,S)$ and $(n',S')$ give the same posterior, then on every supported mark
+
+$$
+-(S-S')z-(n-n')\ell_O(z)=\text{constant}.
+$$
+
+With at least three distinct marks, strict convexity excludes $n\ne n'$, and then $S=S'$. The original complete zero law has infinitely many distinct marks. With only two supported marks, one posterior odds realizes the state across different $n$; with one mark there is no hidden-mark uncertainty. These statements classify predictive equivalence and do not bound the number of numerical storage registers.
+
+These conclusions assume exact relative weights $w$, known $\kappa$, and exact ray and clock readings. If $\kappa$ is unknown, a single persistent path identifies $z$. It distinguishes neither the sign of the original ordinate nor an occurrence label within an aggregated absolute ordinate. If relative weights are also unknown, $z\mapsto z+c$ and $w(u)\mapsto w(u)u^{-c}$ preserve every conditional kernel wherever $z+c>0$, giving further calibration ambiguity. The real-unit extension keeps finite strictly positive Borel weights. The classification, likelihood and limits are written deductions on the specified `MODEL`, valid for any finite or countable law of distinct finite positive marks with positive masses. Proved RH [@thm-ou-ch03-imported-rh] supplies the actual critical-line zero identity in the original model; these probability deductions are not new RH proofs.
+
 **Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
 
 $$

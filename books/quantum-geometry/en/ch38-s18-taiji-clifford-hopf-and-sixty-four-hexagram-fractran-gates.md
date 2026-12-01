@@ -411,6 +411,48 @@ Today, `OmegaMath` welds both lineages into one: **using *Taiji*'s exteriorless 
 
 ---
 
+### Matching joint fourth moments for any two sections {#sec-ch38-18-native-joint-curvature-moments}
+
+`ARGUED` The quartic radial-clock error coefficient depends on the squared projection of the normal onto the meridional axis. Two sections that share a random rotor also depend on a joint moment. For uniform $x\in S^2$ and any unit normals $n,m$,
+
+$$
+\mathbb E[(x\cdot n)^2(x\cdot m)^2]=\frac{1+2(n\cdot m)^2}{15}.
+$$
+
+Reweighting the native gates gives one calibration for all pairs. From the identity spinor, each projective output in $V$ has eight gate preimages, while each output in $T\setminus V$ has four. Assign weight $1/96$ per gate of the first kind and $1/48$ per gate of the second kind. The final rotor is then uniform on $T$. Calibrate the probe frame so that its meridional direction lies along $(0,1,\varphi)$, where $\varphi=(1+\sqrt5)/2$. The conjugation orbit contains three cyclic placements, each with independent sign changes on the two nonzero coordinates. Their squared values $r,1-r$ satisfy $r(1-r)=1/5$. Each coordinate has second moment $1/3$ and fourth moment $[r^2+(1-r)^2]/3=1/5$. The product of squared coordinates on distinct axes has moment $1/15$. Sign symmetry removes the remaining quartic monomials. The calibration therefore gives the displayed joint moment for any two prescribed sections.
+
+The design uses six projective directions, attaining the lower bound for positive weights. Write $P_x=xx^{\mathsf T}$. On the six-dimensional space of real symmetric matrices the fourth moment operator of the uniform sphere is $\mathcal M(A)=(2A+\operatorname{tr}(A)I)/15$, of rank six. Each probe direction contributes one rank-one operator. If there are six directions with weights $w_i$, the outer products of $\sqrt{w_i}\mathcal M^{-1/2}P_{x_i}$ sum to the identity, so these vectors form an orthonormal basis. Substituting $\mathcal M^{-1}(A)=(15A-3\operatorname{tr}(A)I)/2$ gives $w_i=1/6$ and squared cosine $1/5$ between each pair of distinct lines.
+
+With a nonzero rational representative required on each line, six lines are impossible. Choose three rational representatives $v_1,v_2,v_3$. Every distinct pair satisfies $5(v_i\cdot v_j)^2=\|v_i\|^2\|v_j\|^2$. Multiplication over the three pairs would make $5^3$ a rational square. Seven rational lines suffice. Give each coordinate axis weight $2/15$ and each of the four body diagonals weight $3/20$. The fourth moment on an axis is $2/15+(3/5)/9=1/5$, the mixed squared-coordinate moment is $(3/5)/9=1/15$, and sign balance removes the remaining terms.
+
+### How many directions match the joint sixth moments of three sections? {#sec-ch38-18-native-joint-sixth-moments}
+
+When three sections share one rotor, the joint moment for a uniform unit direction $x$ is
+
+$$
+\mathbb E[(x\cdot n)^2(x\cdot m)^2(x\cdot p)^2]
+=\frac{1+2(a^2+b^2+c^2)+8abc}{105},
+\qquad
+(a,b,c)=(n\cdot m,m\cdot p,p\cdot n).
+$$
+
+The normals $n,m,p$ are unit vectors. Decompose a standard three-dimensional Gaussian into its independent length and direction. The Gaussian pairings give the numerator, and the sixth moment of its length is $105$.
+
+A positive-weight design exact on all homogeneous sixth moments needs at least eleven projective lines. Cubic homogeneous polynomials on $S^2$ decompose into spherical harmonics of degrees one and three, with dimension $3+7=10$. Sixth-order exactness makes the finite weighted evaluation an isometry, so at least ten lines are necessary. At ten lines the evaluation matrix is square and orthogonal. The reproducing kernel $3P_1(z)+7P_3(z)=5z(7z^2-3)/2$ forces weight $1/10$ per line and squared cosine $0$ or $3/7$ between distinct lines. Apply the second-moment condition to the squared projection onto any design line. It requires $(1+3k/7)/10=1/3$, giving the nonintegral number $k=49/9$ of nonorthogonal neighbors.
+
+Eleven lines suffice. Take the north pole and two five-point rings with azimuths offset by $\pi/5$ and squared heights
+　
+$$
+u=\frac{35-3\sqrt{105}}{140},\qquad
+v=\frac{35+3\sqrt{105}}{140}.
+$$
+　
+Assign total weights $49/108-\sqrt{105}/324$ and $49/108+\sqrt{105}/324$ uniformly within the respective rings, and weight $5/54$ at the pole. Write $z$ for the axial coordinate and $w=X+iY$. Averaging the homogeneous sixth-degree monomials $w^j\bar w^k z^\ell$ under fivefold rotation retains only $j-k=0,\pm5$. The axisymmetric terms become polynomials of degree at most three in $z^2$, whose moments $1/(2m+1)$ for $0\le m\le3$ the three nodes match exactly. The two remaining monomials are $zw^5,z\bar w^5$. The offset rings supply equal amplitudes $W_u\sqrt u(1-u)^{5/2}$ and $W_v\sqrt v(1-v)^{5/2}$ with opposite signs, so both terms cancel.
+
+For a design with rational representatives, take the three coordinate axes, six face diagonals and four body diagonals with per-line weights $2/21,8/105,9/140$, respectively. Sign and permutation symmetry reduce the sixth-degree moments to $X^6,X^4Y^2,X^2Y^2Z^2$, which evaluate to $1/7,1/35,1/105$. This gives a rational construction with thirteen lines.
+
+If the support must be invariant under the native tetrahedral group $T$, thirteen lines are optimal. Its projective orbits are the unique three axes, the unique four body diagonals, size-six orbits with exactly one zero coordinate, and generic size-twelve orbits. Averaging the weights over $T$ preserves the support and the target moments. The general lower bound excludes fewer than eleven lines, and the orbit sizes cannot sum to eleven. Twelve lines must form two size-six orbits or a single size-twelve orbit. In the first case $X^2Y^2Z^2$ vanishes. In the second, write $a,b,c$ for the three squared coordinates. Equality of the $X^4Y^2$ and $X^2Y^4$ moments forces $(a-b)(b-c)(c-a)=0$. Set the two equal values to $s$. The fourth moment gives $s=(5-\sqrt{10})/15$, but $s^2(1-2s)\ne1/105$. The rational thirteen-line design above has $T$-invariant support and attains the bound.
+
 ## 38.18.4 64-Hexagram Rational Rotor Transitions and Minimal Two-Tier Gate Encoding in $\Omega\text{-FRACTRAN}$ {#sec-ch38-18-4}
 
 We now answer our closing research question head-on: **does there exist a minimal gate encoding between all $64$ rational rotor transitions and the elementary instruction gates of $\Omega\text{-FRACTRAN}$?** Yes—and across both the Abelian scalar register layer and the three-dimensional non-Abelian spinor layer, it attains the sharp information-theoretic and group-theoretic floors (`manual derivation` / `NUM`, two-tier architecture `MODEL`):
