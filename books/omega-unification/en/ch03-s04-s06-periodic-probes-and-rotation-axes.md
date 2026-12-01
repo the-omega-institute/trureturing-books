@@ -140,6 +140,26 @@ $$
 
 Indeed $\int_0^1u\,du=1/2$ and $u\log(1/u)$ is integrable. Compared at the same gain, the equiweighted multiplet gives half the axial coefficient. Doubling $\kappa$ in this multiplet preparation matches the axial leading coefficient. The complete rotation response still depends on which preparation is used.
 
+### Does folding the actual zero ordinates at the principal angle preserve positive definiteness? {#periodic-ou-finite-zero-angle-fold}
+
+`MODEL` Retain the positive zeta ordinates through a finite height and combine repetitions into weights $w_j>0$. The [frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) fixes the real part of the zeros. Their ordinates $\gamma_j$ and the chosen gain $g>0$ give the distinct frequencies $\lambda_j=g\gamma_j$. Feed the principal angle $\theta(t)=\arccos(\cos t)$ of a rotation about one fixed axis into the unrounded spectrum. The response $K(t)=c+\sum_jw_j\cos(\lambda_j\theta(t))$ is periodic and agrees with the original cosine sum, including its constant $c$, throughout $|t|\le\pi$.
+
+`ARGUED` For any integer $n>\max_j\lambda_j$, the complex Fourier coefficient is
+$$
+ \widehat K(n)=\frac1\pi\int_0^\pi K(t)\cos(nt)\,dt
+ =\frac{(-1)^n}{\pi}\sum_j\frac{w_j\lambda_j\sin(\pi\lambda_j)}{\lambda_j^2-n^2}.
+$$
+This follows by integrating the product of two cosines. Each noninteger $\lambda_j$ gives a distinct pole with nonzero residue in the rational function of $n^2$ on the right after the factor $(-1)^n/\pi$ is removed. If any such frequency occurs, the rational function has a fixed nonzero sign for all sufficiently large $n$. The Fourier coefficients then alternate in sign, whereas positive definiteness on the circle requires every coefficient to be nonnegative. An added constant changes only the zero mode, and any nonzero real rescaling of the common contrast still leaves negative coefficients. The argument uses the frequencies at the specified gain and requires no arithmetic hypothesis about ratios of zero ordinates.
+
+If all $\lambda_j$ are integers and $c\ge0$, the axis response is positive definite. For these integer frequencies the zero mode also makes $c\ge0$ necessary. Its Fourier masses are $p_0=c$ and $p_{\pm m}=w_j/2$ at each retained integer $m=\lambda_j$, with zero mass at missing modes. Dividing by $K(0)$ normalizes the masses. A conjugation-invariant positive-definite extension to $SO(3)$ exists precisely when $p_0\ge p_1\ge p_2\ge\cdots$, by the [axis character criterion](#periodic-ou-periodic-so3-extension). For one pair with normalized response $1-v+v\cos(m\theta)$, $0\le v\le1$, mode $m=1$ therefore allows visibility through $v=2/3$. For any $m\ge2$ the intervening missing mode forces $v=0$.
+
+`CERT` At unit gain retain only the first zero pair and take $c=0$, $w_1=1$. Use five rotations about the calibrated axis at $t_j=2\pi j/5$, $0\le j<5$. The matrix $K(t_j-t_k)/5$ has eigenvector $(e^{4\pi i j/5})_j$. Its eigenvalue is
+$$
+ \frac{1+2\cos(4\pi/5)\cos(2\pi\gamma_1/5)
+        +2\cos(8\pi/5)\cos(4\pi\gamma_1/5)}5.
+$$
+Using $\gamma_1\in14.134725142\pm0.000000003$ gives an eigenvalue between $-0.020616$ and $-0.020615$. The same five rotations detect the failure at every positive visibility after adding a constant, since the test vector sums to zero. [First positive zero ordinate](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
 `ARGUED` Which observation can distinguish doing two frame transports in opposite orders? Let $A,B$ be rotations through principal angles $a,b$ about axes with angle $\beta$. The two products $AB$ and $BA$ are conjugate, so every central spectrometer gives $K(AB)=K(BA)$ when each arm is read on its own. Comparing the arms in a common frame instead samples $K((BA)^{-1}AB)$. Put
 
 $$
