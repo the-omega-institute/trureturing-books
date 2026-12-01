@@ -550,6 +550,15 @@ $$
 $$
 Its ratio to the full deficit tends to zero. In the detector model above, take $T=c^{-2}$ and $s=g\Delta$. The initial bearing reaches the full-spectrum limit. Relative transport and the quarter-route chord retain the transition fractions at $b=g/2$ and $b=g/4$, respectively. The projected-length difference lies in the $sT\to0$ regime. The same instrumental bandwidth thus retains different fractions of the signal for each geometric measurement.
 
+`ARGUED` A specified retention fraction $0<\lambda<1$ of the full-spectrum click probability determines an asymptotic cutoff for the instrument. Integration by parts gives
+$$
+J(b)=\frac2\pi\left[\operatorname{Si}(b)-\frac{1-\cos b}{b}\right],
+\qquad \operatorname{Si}(b)=\int_0^b\frac{\sin x}{x}\,dx.
+$$
+Since $J'(b)=2(1-\cos b)/(\pi b^2)$ vanishes only at isolated points, $J$ increases strictly from zero to one. There is a unique $b_\lambda$ with $J(b_\lambda)=\lambda$. Along a route with $\Delta\sim a c^m$, choosing $T\sim b_\lambda/(ga c^m)$ retains the specified fraction in the small-arc limit. The cutoff $T$ is the largest absolute ordinate recorded.
+
+`CERT` Evaluate $\operatorname{Si}$ with $128$-bit ball arithmetic and bisect $[0,128]$, verifying on which side of the target each interval for $J(b)$ lies. This gives $1.69957004<b_{1/2}<1.69957005$, $5.33147663<b_{0.9}<5.33147664$ and $13.02469127<b_{0.95}<13.02469128$. For example, taking $T=c^{-2}$ and $g=1$ in the respective measurement units retains about $15.81\%$ of the full signal for the relative transport angle of the mirrored routes, and about $7.94\%$ for their quarter-route chord. These fractions are $J(1/2)$ and $J(1/4)$, respectively.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
