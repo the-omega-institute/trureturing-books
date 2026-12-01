@@ -364,7 +364,7 @@ U=\frac{\overline{\mathcal B}}{|\mathcal B|}=e^{-i\phi}.
 $$
 这里 $U$ 是折线水平提升相对于直达提升的相位。沿各短弧输运时依次取内积为正实数的旋量代表，即得到 $U$ 中的反向相位。
 
-`ARGUED` 两臂等振幅相干，合束器平衡，可见度为一。按折线臂、直达臂排序，归一化路径密度矩阵为 $\frac12\left(\begin{smallmatrix}1&U\\\bar U&1\end{smallmatrix}\right)$，它是正半定的。在两臂上接同一段续路，两条提升接受同样的纤维输运，端口概率始终等于原读数。现在**只在折线臂**施加已标定相位 $e^{i\alpha}$。对称端口的概率变为 $P_\alpha=(1+\operatorname{Re}(e^{i\alpha}U))/2$。取有向立体角为 $-\pi/2$ 的[球面卦限环](#ou-octant-orthogonal-routes)，即得 $\alpha=\pi/4$。把三条测地线边各分成两段 $\pi/4$ 弧可保持输运。不分段时，整条边按粗粒度对数钟计为 $-K\log\cos(\pi/2)=+\infty$。六段标定保留相同的闭路输运，可加钟代价为 $3K\log2$。两臂到达时刻由独立标定的参考延时匹配。实验还需要相干分束、稳相合束及附加动力学相位的标定。
+`ARGUED` 两臂等振幅相干，合束器平衡，可见度为一。按折线臂、直达臂排序，归一化路径密度矩阵为 $\frac12\left(\begin{smallmatrix}1&U\\\bar U&1\end{smallmatrix}\right)$，它是正半定的。在两臂上接同一段续路，两条提升接受同样的纤维输运，端口概率始终等于原读数。现在**只在折线臂**施加已标定相位 $e^{i\alpha}$。对称端口的概率变为 $P_\alpha=(1+\operatorname{Re}(e^{i\alpha}U))/2$。取有向立体角为 $-\pi/2$ 的[球面卦限环](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)，即得 $\alpha=\pi/4$。把三条测地线边各分成两段 $\pi/4$ 弧可保持输运。不分段时，整条边按粗粒度对数钟计为 $-K\log\cos(\pi/2)=+\infty$。六段标定保留相同的闭路输运，可加钟代价为 $3K\log2$。两臂到达时刻由独立标定的参考延时匹配。实验还需要相干分束、稳相合束及附加动力学相位的标定。
 
 由 $|\phi|<\pi/4$，一个已标定概率就给出 $\phi=\pi/4-\arccos(2P_{\pi/4}-1)$，和钟读数合起来便确定 $\mathcal B$。取两腿半角正切 $1/2,1/3$，两条镜像路线有相同的 $q=12/25$，而 $\mathcal B=(18\pm3i)/25$、$U=(6\mp i)/\sqrt{37}$。两者的 $P_0$ 相同，已标定端口的概率分别为 $(1+7/\sqrt{74})/2$ 和 $(1+5/\sqrt{74})/2$，相差 $1/\sqrt{74}$。
 
