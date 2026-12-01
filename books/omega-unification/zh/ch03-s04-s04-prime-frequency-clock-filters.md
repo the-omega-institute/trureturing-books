@@ -76,6 +76,23 @@ $$
 
 例如左、右旋子分别取 $(1,-1,-1,-1)/2$ 与 $(1,-1,-1,1)/2$，前两拍读出 $-\mathbf j,+\mathbf k$。在 $x=30$，三类素数幂分别把底素数相乘，得到 $27,34580,2494580$，即 $V=\mathbf i\log27-\mathbf j\log34580+\mathbf k\log2494580$。在一般 $x$，由 [@thm-ou-ch03-imported-rh] 中经典 $\zeta$ 与模三 $L(s,\chi)$ 的冻结临界线结论，经典显式公式分别给出 $P-x$ 和 $D$ 的 $O(\sqrt{x}\log^2(2x))$ 界。上面的有限恒等式把两项误差合为同一有向读数的欧氏误差，反过来也逐项控制它们。[Schoenfeld 的总量界](https://doi.org/10.1090/S0025-5718-1976-0457374-X) · [特征和的显式公式](https://arxiv.org/pdf/2003.01925v4#page=13) · [门与整数积的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
+<a id="ou-two-gate-directed-weight-readout"></a>
+
+**两轮姿态略有不同，还能读出两类权重吗？** `MODEL` 取同一截止 $x\ge1$，按模三余数分组。令 $U=\sum_{n\le x,\ n\equiv1\ (3)}\Lambda(n)$、$V=\sum_{n\le x,\ n\equiv2\ (3)}\Lambda(n)$。每拍读取更新后的有向向量 $v_n=q_ni\bar q_n$；每轮的报告是 $\sum_{n\le x}\Lambda(n)v_n-Bi$，其中 $B=\lfloor\log_3 x\rfloor\log 3$。每轮重复施加本轮的固定双侧门 $q\mapsto Lq\bar R$，两轮共用左旋子 $L=(1-i-j-k)/2$，右旋子依次取 $(1-i-j-k)/2$、$(1+i+j-k)/2$。探针固定为 $i$，初始旋子分别为 $e^{ia/2}$、$e^{ib/2}$，在同一有向标架中读出三分量。在 $a=b=0$ 时，两轮沿探针轴分别给出前述三拍分组的总量与差额。两类权重之和 $W=U+V=P-B$ 扣除了三的幂的贡献，差 $T=U-V=D$ 是模三特征和。三拍循环给出
+
+$$
+\begin{aligned}
+X&=(W\cos a,U\sin a,-V\sin a),\\
+Y&=(T\cos b,U\sin b,V\sin b).
+\end{aligned}
+$$
+
+在四分之一转的制备上，两类权重分别落到正交的横向轴上。若制备偏离，第一轮的轴向分量读到总量，第二轮读到差额，两轮的横向分量仍随各自的转角变化。比较两套候选时，每套可独立选 $U,V\ge0$ 和姿态，但套内两轮共享权重，且两角的圆周短弧距离至多为 $\delta$。在 $N>0$ 的候选对上取 $N/E$ 的上确界，其中 $N$ 是两对 $(W,T)$ 的欧氏距离，$E$ 是六分量报告的欧氏距离。
+
+`ARGUED` 共同制备 $a=b$ 时，轴向与横向的平方差合在一起给出 $E\ge N$，两套用同一角时取等。连续角允许任意非零小漂移 $0<\delta\le\pi/3$ 时，最坏增益升为 $\sqrt2$。两类等重时，稍改第二轮的角度并补偿总权，可以使第二份三分量报告不动，第一份只剩两项大小各为总权变化量一半的分量差。对 $\pi/3<\delta<\pi$，异号差额给出更大的锐常数 $(1-\sin(\delta/2))^{-1/2}$。因此严格小于半圈才能保证完全辨认两类权重。允许半圈时，$(U,V;a,b)=(3,1;0,0)$ 与 $(1,3;0,\pi)$ 都报 $X=4i,Y=2i$。
+
+`CERT` 若每个物理转角的 $(\cos,\sin)$ 最小正公分母 $H\le5$，允许的姿态只有四个轴点与八个 $3$–$4$–$5$ 圆点。令 $t_1=2\arctan(1/7)$、$t_2=2\arctan(1/3)$。在 $\delta<t_1$、$t_1\le\delta<t_2$、$t_2\le\delta\le\pi/3$ 三段内，锐增益依次为 $1$、$5/\sqrt{17}$、$\sqrt2$。第一道间隔连接相邻的两个非轴点，第二道才允许轴点转向邻点。可手算中间档的取等例。取 $T=T'=0$、$W=4,W'=3$，让 $a=a'=b'$ 的正余弦为 $(3/5,4/5)$，$b$ 的正余弦为 $(4/5,3/5)$。两套 $Y$ 相同，$X-X'=(3,2,-2)/5$，所以 $N^2=1$、$E^2=17/25$。中间档的上界用整数行列式检验覆盖全部非负实权重。固定算术截止和加权规则后，真实的 $U,V$ 已定。这里的稳定性只用门乘法、圆周几何与整数运算。 [连续角的完整书面证明](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299768656) · [三档的书面证明与整数检查](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300047000)
+
 当两轴夹角未知时，闭路读数能否检验两臂是否共用高度？设有限正绝对高度 $X,Y$ 的边缘律同为 $p$。在与高度相同的单位下取两个刻度 $0<a<b$，记 $f_s(x)=s^2/(x^2+s^2)$、$R(s)=\mathbb E_p[1-f_s]$。作为 `MODEL`，取 $U=(X+a\mathbf n)/\sqrt{X^2+a^2}$、$V=(Y+b\mathbf m)/\sqrt{Y^2+b^2}$，其中 $\mathbf n,\mathbf m$ 是同一标架中的单位纯四元数，$c=\mathbf n\cdot\mathbf m$。记 $U,V$ 的虚部为 $u,v$。四元数乘法给出 $UV-VU=2u\times v$，而实向量的拉格朗日—格拉姆恒等式给出 $\|u\times v\|^2=\|u\|^2\|v\|^2-(u\cdot v)^2$。因此闭路亏损为 $C_{ab}=1-\operatorname{Re}(UV\bar U\bar V)=\tfrac12\|UV-VU\|^2=2(1-c^2)f_a(X)f_b(Y)$。[《Omega Math》的拉格朗日—格拉姆恒等式](https://github.com/the-omega-institute/trureturing-books/blob/457d6cb945957f6cf86a3ae8a8b97c0fd73557af/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L52)
 
 保持高度与轴的联合律不变，交换两个刻度，记 $C=(\mathbb E C_{ab}+\mathbb E C_{ba})/2$。在同一高度上有 $(b^2-a^2)f_af_b=b^2 f_a-a^2 f_b$。由相同边缘律，$2\mathbb E_p[f_af_b]$ 等于分别在 $X$ 和 $Y$ 处取两核乘积后相加的期望。减去 $C$ 并展开，得下式（手工推导，`ARGUED`）。

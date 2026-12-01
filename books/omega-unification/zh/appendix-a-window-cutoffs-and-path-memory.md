@@ -55,6 +55,19 @@ $$
 
 按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 用于[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的实频表示。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
 
+## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
+
+`MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部均为 $1/2$。取其正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
+
+$$
+T(B_+(T)-B_0(T))=-\pi A+2\pi D\,\frac{\log\log T}{\log T}+O_{p,c}(1/\log T),\qquad
+A=\frac{2\log p}{\pi^2}\arctan r,\quad D=\frac{2\log p}{\pi^2 c}\frac{r}{1+r^2},\quad r=p^{-1/2}.
+$$
+
+`ARGUED` 素数 $3$ 给出极限 $-\pi A\approx-0.3662041$。若用积分归一的平方费耶尔核并取 $0<c<1/\log p$，极限相同，余项为 $O_{p,c}(1/\log T)$。差别来自符号函数的奇次谐波。普通核将第 $m$ 项乘以 $(1-m/(M+1))_+$，其中 $x_+=\max(x,0)$。对下端为 $V$ 的每个倍频程（含截于 $T$ 的末段），在 $p^m$ 处用一致陆道公式，素数项带有 $r^m$ 因子。谐波至多取到 $M$（普通核）或 $2M$（平方核）。给定的 $c$ 使 $p^{m/2}$ 连同对数因子可由 $O_{p,c}(V^{1-\eta})$ 控制，取某一 $\eta>0$ 即可对该段全部谐波求和。由 $\sum_{m\ {\rm odd}}(-1)^{(m-1)/2}r^m/m=\arctan r$ 得主项，乘子的线性损失给出 $D$。令 $n=M+1$、$u_j=(1-|j|/n)_+$。平方核的乘子是归一化自相关 $J_m=\sum_j u_j u_{j-m}/\sum_j u_j^2$。把 $u_j-u_{j-m}$ 写作 $m$ 个一阶差分之和，应用柯西不等式，再代入 $\sum_j(u_{j+1}-u_j)^2=2/n$ 与 $\sum_j u_j^2=(2n^2+1)/(3n)$，得到 $0\le1-J_m\le3m^2/(2(M+1)^2+1)$，因此这一次损失从二阶起算。再按 $b_\gamma$ 分部求和就得到上述两个误差阶。[一致陆道公式，引理 1](https://arxiv.org/abs/math/0405459) · [两个符号噪声模型的钟差推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297275307)
+
+快门的宽度决定哪些谐波进入平均值。反过来，固定读数函数并改变两次抽样的相关性，可以从协方差追溯各高度的概率。
+
 ## 从有向协方差恢复正高度的概率 {#ou-app-two-axis-weight-recovery}
 
 `ARGUED` 设 $\mu=\sum_jp_j\delta_{g_j}$ 是不同正零点高度上的概率律，$g_1<g_2<\cdots$，且 $p_1p_2p_3>0$。同一时延下，共用高度减去独立重抽给出 $\sin(tG),\cos(tG)$ 的协方差块。写 $m(t)=\mathbb E e^{itG}$，将 $e^{itG}=\cos(tG)+i\sin(tG)$ 的中心化值平方再取均值，得
