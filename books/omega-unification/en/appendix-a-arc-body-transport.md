@@ -487,6 +487,35 @@ L_{\rm fold}-L_{\rm direct}=
 $$
 The coefficient is positive. Traversal at the same constant actual arclength speed gives different durations even when the normal clocks agree.
 
+### How much trace does a closed native gate average lose? {#ou-native-closed-average-trace-loss}
+
+The literal 64 bilateral Hurwitz letters act after normalization by $X\mapsto aXb^{-1}$ with signed Hurwitz units $a,b$. Consider words that individually fix a registered base normal $N$. The closure condition is $a=NbN^{-1}$. Thus on the imaginary tangent coordinates $X=Ny$ each closed word acts as $y\mapsto byb^{-1}$ in the rotational tetrahedral subgroup. An exact integer program can further restrict the available words. [The 64 gate operators](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
+
+Let $M$ be the positive normalized average of these closed tangent actions in the frame $(Ni,Nj,Nk)$. Define $v(M)$ by $(M-M^\top)y/2=v(M)\times y$. The identity has trace three and zero skew. A coordinate half-turn has trace minus one and zero skew. The eight order-three actions have trace zero and skew vectors $(\pm1,\pm1,\pm1)/2$. This follows from the conjugation formula for a unit quaternion $w+x$, whose trace is $4w^2-1$ and whose axial skew is $2wx$. If the total order-three and half-turn weights are $p$ and $q$, respectively, then
+
+$$
+3-\operatorname{tr} M=3p+4q\geq 6\|v(M)\|_\infty.
+$$
+
+For the full tetrahedral stabilizer this is the exact least trace deficit at each admissible prescribed skew in $[-1/2,1/2]^3$. The eight order-three skews are the cube vertices. Mix their convex combination with the identity using total order-three weight $2\|v(M)\|_\infty$. For a true rotation by angle $\theta$ about unit $n$, the skew is $\sin\theta\,n$ and the trace deficit is $2(1-\cos\theta)$. Matching that skew by averaging closed native gates therefore produces a trace deficit linear in $\theta$ at small angles. Applied to the actual short-arc rotation of order $t^2$, this changes the trace deficit from order $t^4$ to order $t^2$.
+
+**Directional operator error.** Let $G$ be the full tetrahedral stabilizer, let $C=\operatorname{cone}\{g-I:g\in G\}$, and let $K_n y=n\times y$. The directional first-order error is $\delta(n)=\operatorname{dist}_{\rm op}(K_n,C)$. Indeed all nonidentity generators have negative trace at most $-3$, so a bounded cone element has bounded total coefficient. For $0<\theta\leq 1/2$, the center $(R_n(\theta)-I)/\theta$ has norm at most one and a closest cone element has norm at most two. Its nonnegative coefficients sum to at most two, so multiplying them by $\theta$ gives a convex combination with the remaining weight on the identity. Hence the scaled distance to the convex hull equals the cone distance at that center. The center tends to $K_n$.
+
+Compress to the oriented plane $n^\perp$ and average the compression over planar rotations. This contracts operator norm and gives one complex scalar. A positive order-three rotation about a native unit axis $a$ has planar loss $3(1+(a\cdot n)^2)/4$ and planar skew $\sqrt3(a\cdot n)/2$. The half-turns have nonnegative loss and zero skew. Thus the cone projects to a wedge of slope at most $\kappa=2x/[\sqrt3(1+x^2)]$, where $x=\|n\|_1/\sqrt3$. Distance from the projected $K_n$ gives $\delta(n)\geq 1/\sqrt{1+\kappa^2}\geq\sqrt3/2$. On a body diagonal the positive rotation about that same axis achieves equality by mixing its generator with zero. All other axes have a strictly larger lower bound.
+
+For an upper bound let $m$ be the sum of the two largest absolute coordinates of $n$ and put $\mu=n/m$. There is a law on the eight sign vectors $s$ with $\mathbb E s=\mu$ and $\mathbb E(ss^\top)=I$. Take weights $(1+\mu\cdot s+\lambda s_1s_2s_3)/8$. On the four signs of product one, the range of $\mu\cdot s$ has length at most two, since any two differ at exactly two coordinates. Choose $\lambda$ to center the range in $[-1,1]$. The opposite signs then also give nonnegative weights. The sign characters give the moments. The corresponding mean order-three generator is $-I+K_n/(2m)$, as the generator indexed by $s$ is $(ss^\top-3I+K_s)/2$. Optimizing along this ray of $C$ gives $\delta(n)\leq 2m/\sqrt{1+4m^2}\leq 2\sqrt2/3$.
+
+The latter upper bound is attained on a face diagonal. Take $n=(1,1,0)/\sqrt2$ and use the two perpendicular axes along $(1,-1,0)$ and $(0,0,1)$. The half-turn about $n$ normalizes the group. Average its conjugation to remove the cross terms with $n$. Conjugating the transpose by the reflection interchanging the first two coordinates also preserves the group and fixes the target. Averaging it removes the symmetric planar off-diagonal entry. Write $P,Q$ for the two planar loss entries and $v$ for the planar skew. For order-three generators their triples are $(3/2,1,\pm1/\sqrt2)$ and $(1/2,1,0)$, while the half-turn triples are $(1,2,0)$ and $(2,0,0)$. Hence $2P-Q\geq 2\sqrt2 v$. The compression of the error has norm
+
+$$
+\sqrt{((P+Q)/2)^2+(1-v)^2}+|P-Q|/2
+\geq (2P-Q)/3+(2\sqrt2/3)(1-v)\geq 2\sqrt2/3.
+$$
+
+The first inequality uses the supporting unit vector $(1/3,2\sqrt2/3)$ for the Euclidean norm. Thus the smallest and largest directional error constants are exactly $\sqrt3/2$ on the body diagonals and $2\sqrt2/3$ on the face diagonals, respectively. The equalities concern the full normalized stabilizer. A restricted physical or integer stabilizer inherits the lower bounds. The operation studied here is a convex average of individually closed words.
+
+The affine tetrahedron permutation representation preserves this operator-norm problem. If $B$ consists of the four tetrahedron vertex rows $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ divided by two, then $B^\top B=I$. The map $M\mapsto J_4/4+BMB^\top$ identifies the tetrahedral matrix polytope with the even-permutation polytope and preserves the operator norm of differences. Collins and Perkinson describe its free-sum structure as three tetrahedra. [Frobenius Polytopes, Theorem 4.4](https://arxiv.org/pdf/1102.0988v1)
+
 ### Error in recovering the normal clock from transport {#ou-body-normal-clock-transport-inverse}
 
 `ARGUED` For the balanced split $u=v=\sqrt w$, put $\tau=-\log w$ and use the orientation with $J\ge0$. The two readouts of the relative transport are
