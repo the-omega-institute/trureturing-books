@@ -2,6 +2,10 @@
 
 In the [clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), two successive native gates can produce a right turn on the unit spinor sphere. Which turns survive when the initial spinor must have a rational homogeneous representative?
 
+`ARGUED` Can a word of native gates take a rational ray to a state at projective angle $\pi/4$ from it, with projective fidelity $\kappa=1/2$? Write $N(X)=X\cdot X$ and $h_a=2u_a=(1,\pm1,\pm1,\pm1)$ for twice the unit trigram rotor $u_a$. Since $N(h_a)=4$, each bilateral gate $X\mapsto h_aX\bar h_b/4$ preserves rational coordinates and squared norm. Take the norm-preserving representatives $X,Y$ at any two points along the same gate sequence. Their fidelity is $\kappa(X,Y)=[(X\cdot Y)/N(X)]^2$. A rational square cannot equal $1/2$, and rescaling either homogeneous representative leaves $\kappa$ unchanged. The additional projective operation $F(X)=(1+i)X$ multiplies the squared norm by $2$. Reading $v\mapsto qvq^{-1}$ along $[1],[1+i],[i]$, the probe $i$ gives $i$ throughout, while $j$ gives $j,k,-j$. [Quarter turn in OMEGA Math](https://github.com/the-omega-institute/trureturing-books/blob/fed683dcd2ae2ca272934e554f88096da4004bb6/books/omega-math/en/ch03-canonical-ternion-manifold.md#ex-ch03-five-anchors-and-closure)
+
+How closely can one native gate approach the half-step reading? Vary the integer input $X=(a,b,-b,0)$ with $b>0$, using the same trigram $h=1+i+j+k$ for both sides of the gate. The rotation cycles the three imaginary coordinates, giving $Y=(a,0,b,-b)$ and passing the mod-$4$ divisibility test on every trial. With $t=a/b$ the fidelity is $\kappa(X,Y)=[(t^2-1)/(t^2+2)]^2$. Taking rational $t$ tending to $\sqrt{4+3\sqrt2}$ makes this one-gate fidelity arbitrarily close to $1/2$. At $t=23/8$ it exceeds $1/2$ by $89/95922$. This family varies the input. We now fix the two gates in the clock experiment and require equal leg lengths with a right turn at their common vertex.
+
 ## Equal legs and the integer approximation
 
 `ARGUED` Requiring rational projective inputs for these same two gates gives an explicit lower bound on angular length. Take homogeneous coordinates $(w,x,y,z)$. The leg cosine numerators differ by $2z(x+y)$, so equal legs require $z=0$ or $y=-x$. On $z=0$ the right-angle equation is $w^2(x^2+y^2-3xy)=xy(x^2+xy+y^2)$. If $xy\ne0$, write $x=gm,y=gn$ with coprime integers $m,n$. Put $M=mn$, $D=m^2-3mn+n^2$, $C=D+4M$. Then $(w/g)^2=MC/D$. Since $C>0$, a rational solution requires $M,D>0$. The denominator $D$ is odd and satisfies $\gcd(D,M)=1$, making it coprime to $MC$. A reduced rational square has square denominator, so $D$ is a square. Thus $X=m/n>0$ would give a rational point on $Y^2=X^3+X^2+X$. This elliptic curve has rational rank $0$ and its only finite rational point is $(0,0)$, excluding that case. When $xy=0$ only fixed points or quarter arcs occur. [Equation and rational point group of elliptic curve 48.a5](https://www.lmfdb.org/EllipticCurve/Q/48.a5)
@@ -156,7 +160,7 @@ Let $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ and $v=(1+i+j+k)/2$. The Hurwitz unit group
 
 In this orientation the directed words $(1,26),(55,10),(26,10)$ realize $X\to Y,Y\to Z,X\to Z$. Their coordinate actions are $(x,w,z,y)$, $(-x,-w,z,y)$, and $(-w,-x,y,z)$, respectively. The concatenation of the first two agrees with the third as a signed map on arbitrary input. The successive integer overlaps for the first two words are each $t^2+2t,t^2+t$, and for the third they are $t^2+t,t^2+t$. All are positive and below $N$ for $t\ge2$. An integral single gate has underlying coordinate permutation a three-cycle, since the right factor is half-integral and the even permutation from the left factor belongs to the double-transposition subgroup. None of the required endpoint permutations can be a three-cycle, since the set of tail coordinates must be preserved. Thus all three word lengths are minimal. Any signed coordinate relabeling normalizes the alphabet: decompose it into left multiplication by a basis unit and a map fixing the scalar coordinate, which is a quaternion automorphism or anti-automorphism. Conjugating by these maps preserves the spinor scalar parts and the magnitudes of the three signs, possibly interchanging and conjugating the two factors. The relabeled words retain integral prefixes and all their overlaps.
 
-The whole-arc Gram determinant at equality is $4(N-1)$. By the [round transport formula](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit), the folded versus direct Levi-Civita transport loss is exactly
+The raw integer Gram determinant at equality is $4(N-1)$, and the determinant on unit representatives is $4(N-1)/N^3$. By the [round transport formula](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit), the folded versus direct Levi-Civita transport loss is exactly
 
 $$
 1-\kappa(F,D)=\frac{1}{(2N-1)^2}.
@@ -203,6 +207,32 @@ N\left|\kappa(X,Y)-\frac12\right|\ \longrightarrow\ \frac1{\sqrt2}.
 $$
 
 On any sequence in this seed family with $\kappa\to1/2$, both $|D|/N$ and $2|ab|/N$ tend to $1/\sqrt2$. The smaller factor has absolute value at least one, so the limiting constant is optimal. The optimal $N^{-1}$ order is for this fixed word and two-coordinate family. At the intermediate state the two segment fidelities are both $a^4/N^2$, while the cosine of the angle between the two tangents at the join is $-b^2/(2a^2+b^2)$. The two-segment path thus has its own geometric readings as the endpoint comparison approaches a half-step.
+
+**Hopf readouts of the half-step error.** `ARGUED` For the attaining family with word $(1,26)$, express both outputs in the common initial frame. The actual relative rotor is $r=\bar X Y/N=(D+i+Dk)/N$. For an oriented unit imaginary probe $e$, report the vector $H_e(r)=re\bar r$. Given a second unit rotor $u$, write $\bar u r=a+b$ with imaginary part $b$. Conjugation preserves the norm, so $\|H_e(r)-H_e(u)\|^2=4(\|b\|^2-(b\cdot e)^2)$. With a calibrated ideal axis $k$, take $u=(1+k)/\sqrt2$. Then $b=(i-j)/(\sqrt2 N)$, giving chords $\sqrt2/N,\sqrt2/N,2/N$ for $i,j,k$ and joint Euclidean chord $\sqrt6/N$ for $(i,k)$. Recording only $H_e(r)\cdot e$ gives deviations from the ideal of $1/N^2,-1/N^2,-2/N^2$ on the three axes.
+
+If the ideal is specified only by fidelity $1/2$, its single-probe image is exactly the hemisphere $e\cdot z\ge0$. Write $u=w+v$ with imaginary part $v$. Then $H_e(u)\cdot e=2w^2-1+2(v\cdot e)^2$. Along the fiber of a report $z$, right rotation about $e$ varies the scalar component sinusoidally with amplitude $\sqrt{(1+e\cdot z)/2}$. Thus every direction in the hemisphere is attained with $w^2=1/2$. The actual reports on $i$ and $k$ each lie in the hemisphere. Axis $j$ gives an optimal single-probe separation because it minimizes $H_e(r)\cdot e$ at $-N^{-2}$. Its nearest point in the hemisphere is the normalized equatorial projection, at chord distance
+
+$$
+L_N=\sqrt{2\bigl(1-\sqrt{1-N^{-4}}\bigr)}\sim N^{-2}.
+$$
+
+With $(i,k)$ and one shared ideal rotor, the minimum joint chord also equals $L_N$. Its square is $4(\|b\|^2+b_j^2)$. Writing $r=w+v$, the absolute overlap with an ideal rotor is at most $(w+\|v\|)/\sqrt2$, attained by $u=(1+v/\|v\|)/\sqrt2$. Here $b$ is parallel to $v$ and $b_j=0$, attaining the bound. If each report may move within a closed ball in the ambient Euclidean space, guaranteed discrimination holds exactly when twice the error radius is strictly below the corresponding minimum chord. At equality the midpoint of the nearest reports is common to both candidates.
+
+**Axis calibration and probe choice.** `ARGUED` With only the $k$ probe, suppose the ideal half-step axis $n$ makes an angle at most $\phi\in[0,\pi/2]$ with $k$. Its reports fill the spherical cap of polar radius $\beta=\arccos(\cos^2\phi)$. Indeed $u=(1+n)/\sqrt2$ gives $H_k(u)=n(n\cdot k)+n\times k$, with polar cosine $(n\cdot k)^2$. Rotating $n$ about $k$ at a fixed tilt sweeps the corresponding latitude. The actual report has polar angle $\alpha=2\arcsin(1/N)$. The shortest chord to the cap stays on its meridian and has length
+
+$$
+2\sin\!\left(\frac{\max(0,\alpha-\beta)}2\right).
+$$
+
+The first noiseless collision occurs at $\phi=\arcsin(\sqrt2/N)$. For $\phi=\gamma/N$ with fixed $\gamma\ge0$, the chord times $N$ tends to $\max(0,2-\sqrt2\gamma)$.
+
+If the ideal axis is unknown and the two real orthogonal probes may be chosen for the specified actual endpoint, the largest minimum joint chord is $\sqrt2 L_N$. Write $r=w+v$, $s=\|v\|$, and $m=v/s$. For any probe pair with common unit normal $\ell$, the coaxial ideal rotor $(1+m)/\sqrt2$ makes the squared joint chord at most $8\|b\|^2=2L_N^2$. To attain this bound, choose $\ell=m$. For any ideal axis $n$, put $t=n\cdot m$. The expressions $a=(w+st)/\sqrt2$ and $b\cdot m=(s-wt)/\sqrt2$ give one quarter of the squared joint chord as
+
+$$
+1+\frac{s^2-w^2}{2}(1-t^2)-2ws t.
+$$
+
+Since $s>w>0$, the minimum occurs at $t=1$. One attaining pair is $j$ and $(Di-k)/\sqrt{1+D^2}$. These probes are chosen for the seed. For closed Euclidean error balls, the collision radius again equals half the corresponding minimum chord.
 
 ## The minimum nonzero transport loss on a native Pell shell {#ou-native-pell-gram-minimum}
 

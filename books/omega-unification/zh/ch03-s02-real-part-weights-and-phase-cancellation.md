@@ -21,6 +21,26 @@ $$
 
 实轴上的截断修正可用零点计数公式分部积分。上端点留下 $e^{it\lambda}S(t)$，其余为有界项和 $S_1(t)=\int_0^t S(u)\,du$ 与一个有限测度的卷积。该测度在原点有一个原子，其余部分的密度呈立方衰减。Selberg 对 $S_1$ 的均方界控制后一项，对 $S$ 的二阶矩给出上式的渐近常数。因此，对任意固定 $\varepsilon>0$，误差超过 $\varepsilon\log t$ 的高度在 $[U,2U]$ 中所占比例至多为 $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$。逐高度界仍需控制这些例外处的误差。[Selberg（1946），定理 6、7，见 Chirre 与 Quesada-Herrera 的 *The Second Moment of $S_n(t)$ on the Riemann Hypothesis*（2021），式 (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
 
+保留复读数的虚分量，还可以进一步分离高阶端点涨落（手工推导，`ARGUED`）。以 [@thm-ou-ch03-imported-rh] 的经典 RH 为输入，固定 $h=\log 6$，令 $U_j(T)=e^{-ijhT}R_{6^j}(T)$（$j=1,2$），两道使用同一右闭截止 $T$。记 $S_n$ 为 $S$ 的标准第 $n$ 次原函数，积分常数采用 Carneiro 与 Chirre 的式 (1.1)。第三原函数也可由横向积分读出，即 $S_3(t)=-\frac{1}{2\pi}\int_{1/2}^\infty(\sigma-1/2)^2\log|\zeta(\sigma+it)|\,d\sigma$。对所有充分大的实高度 $T$，
+
+$$
+\operatorname{Im}\bigl(U_2(T)-2U_1(T)\bigr)
+=6h^3S_3(T)+O_h\!\left(\frac{\log T}{(\log\log T)^6}\right).
+$$
+
+先将零点高度窗与带宽为一的实偶快速衰减核 $K$ 卷积，$\int K=1$。记 $q(u)=\mathbf1_{u>0}-\int_{-\infty}^uK(v)\,dv$，其跳跃为一。带内素数幂的振荡积分一致有界，因为 $6$ 和 $36$ 均含两个不同素因子。恢复硬窗后，共同的实端点项 $S(T+)$ 在虚分量中消失，余下的合成卷积核为 $(qF)'$，其中 $F(u)=\sin(2hu)-2\sin(hu)$。$F$ 的零至二阶导数与四阶导数在零处均为零，三阶导数为 $-6h^3$。三次分部积分给出 $6h^3S_3(T)$，密度部分可再分部积分两次，由 $S_5$ 的点态界和核尾控制。这一推导也处理上端点恰落在零点高度的情形。
+
+若两道复读数的误差模均不超过 $\varepsilon$，除以 $6h^3$ 后的读数误差至多为 $\varepsilon/(2h^3)$，此外还有公式中的解析余项。两道虚误差反向时达到该测量误差界。[Carneiro 与 Chirre，*Bounding $S_n(t)$ on the Riemann Hypothesis*，定理 1 和引理 2](https://arxiv.org/pdf/1702.04099#page=2)
+
+以 [@thm-ou-ch03-imported-rh] 的经典 RH 为输入，可在同一右闭截止处同时消去前两层端点涨落（手工推导，`ARGUED`）。令 $h=\log 6$，$U_j(T)=e^{-ijhT}R_{6^j}(T)$，其中 $j=1,2,3$。记 $S_2$ 为辐角项的标准第二原函数，即 $S_2'=S_1^{\mathrm{std}}$，$S_2(0)=1/8$，且 $S_1^{\mathrm{std}}(t)=\pi^{-1}\int_{1/2}^\infty\log|\zeta(\sigma+it)|\,d\sigma$。对所有充分大的实高度 $T$，
+
+$$
+U_1(T)-2U_2(T)+U_3(T)
+=-2h^2S_2(T)+O_h\!\left(\frac{\log T}{(\log\log T)^4}\right).
+$$
+
+三道读数的上端项都为 $S(T+)$，因而相消。把移动窗的阶跃减去其平滑值，记所得尾差为 $q(u)$，其原点跳跃为一。旋回后的卷积核叠加为 $(qF)'$，其中 $F(u)=e^{ihu}(1-e^{ihu})^2$。$F(0)=F'(0)=0$ 使两次分部积分只留下 $F''(0)S_2(T)=-2h^2S_2(T)$ 这一原子项。密度部分再分部积分一次，由 $S_3$ 的点态界和核的立方衰减给出余项。带宽仍为一，素数侧只有 $|\log n-jh|<1$ 的有限个素数幂。$6^j$ 含两个不同素因子，各项的振荡积分一致有界。若每道读数的复误差模至多为 $\varepsilon$，二阶差分的误差模至多为 $4\varepsilon$，两外道同向、中道反向时取等。[Carneiro 与 Chirre，*Bounding $S_n(t)$ on the Riemann Hypothesis*，式 (1.1)、定理 1 和引理 2](https://arxiv.org/pdf/1702.04099#page=2)
+
 经典临界线定理 [@thm-ou-ch03-imported-rh] 给出每个非平凡零点的实部为 $1/2$，故实部权重恒为一。此时可在每个充分大的实数高度分离同一个辐角项（手工推导，`ARGUED`）。记 $S(T+)$ 为右极限，使它与右闭窗口采用相同的计重方式。对于固定的非共振频率 $\lambda=\log X$，有
 
 $$

@@ -21,6 +21,26 @@ Here the bandwidth is fixed at $B=1$. The unconditional Guinand–Weil formula s
 
 On the real axis, integration by parts against the zero-counting formula isolates the upper-endpoint term $e^{it\lambda}S(t)$. The remaining terms consist of bounded terms and a convolution of $S_1(t)=\int_0^t S(u)\,du$ against a finite measure. The measure has an atom at zero and a density that decays cubically. Selberg's mean-square bound for $S_1$ controls the convolution, and his second moment for $S$ supplies the asymptotic constant. Thus for fixed $\varepsilon>0$, the fraction of heights in $[U,2U]$ with error greater than $\varepsilon\log t$ is at most $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$. A bound at every height requires further control of the error at those exceptional heights.  [Selberg (1946), Theorems 6 and 7, as stated by Chirre and Quesada-Herrera in *The Second Moment of $S_n(t)$ on the Riemann Hypothesis* (2021), Eqs. (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
 
+Keeping the imaginary part of the complex readings reveals a higher-order endpoint fluctuation (direct derivation, `ARGUED`). Assume classical RH from [@thm-ou-ch03-imported-rh]. Fix $h=\log 6$ and set $U_j(T)=e^{-ijhT}R_{6^j}(T)$ for $j=1,2$, with a shared right-closed cutoff $T$. Let $S_n$ denote the standardized $n$-fold primitive of $S$, with the integration constants in Carneiro and Chirre's Eq. (1.1). The third primitive also has the horizontal-integral representation $S_3(t)=-\frac{1}{2\pi}\int_{1/2}^\infty(\sigma-1/2)^2\log|\zeta(\sigma+it)|\,d\sigma$. At every sufficiently large real height $T$,
+
+$$
+\operatorname{Im}\bigl(U_2(T)-2U_1(T)\bigr)
+=6h^3S_3(T)+O_h\!\left(\frac{\log T}{(\log\log T)^6}\right).
+$$
+
+First convolve the window in zero height with a real, even, rapidly decaying kernel $K$ of bandwidth one, with $\int K=1$. Write $q(u)=\mathbf1_{u>0}-\int_{-\infty}^uK(v)\,dv$, whose jump at zero is one. The oscillatory integrals for prime powers in the bands are uniformly bounded because both $6$ and $36$ have two distinct prime factors. Restoring the sharp window leaves a shared real endpoint term $S(T+)$, which disappears in the imaginary parts. The resulting convolution kernel is $(qF)'$, where $F(u)=\sin(2hu)-2\sin(hu)$. Its derivatives of orders zero through two and of order four vanish at zero, while $F'''(0)=-6h^3$. Three integrations by parts produce $6h^3S_3(T)$. Integrating the density term twice more allows the pointwise bound for $S_5$ and the kernel's decay to control the remainder. The derivation also applies when the cutoff is exactly a zero ordinate.
+
+If the complex error in each reading has modulus at most $\varepsilon$, dividing by $6h^3$ gives a measurement error of at most $\varepsilon/(2h^3)$, in addition to the analytic remainder in the formula. Opposite imaginary errors attain this measurement bound. [Carneiro and Chirre, *Bounding $S_n(t)$ on the Riemann Hypothesis*, Theorem 1 and Lemma 2](https://arxiv.org/pdf/1702.04099#page=2)
+
+With classical RH from [@thm-ou-ch03-imported-rh], a common right-closed cutoff allows both leading endpoint fluctuations to cancel (hand derivation, `ARGUED`). Set $h=\log 6$ and $U_j(T)=e^{-ijhT}R_{6^j}(T)$ for $j=1,2,3$. Let $S_2$ be the standard second primitive of the argument term, with $S_2'=S_1^{\mathrm{std}}$, $S_2(0)=1/8$, and $S_1^{\mathrm{std}}(t)=\pi^{-1}\int_{1/2}^\infty\log|\zeta(\sigma+it)|\,d\sigma$. For every sufficiently large real height $T$,
+
+$$
+U_1(T)-2U_2(T)+U_3(T)
+=-2h^2S_2(T)+O_h\!\left(\frac{\log T}{(\log\log T)^4}\right).
+$$
+
+The three readings share the upper-endpoint term $S(T+)$, which cancels. Write $q(u)$ for the step at the moving endpoint minus its smoothed value, so its jump at zero is one. After rotating the phases back, the combined convolution kernel is $(qF)'$, where $F(u)=e^{ihu}(1-e^{ihu})^2$. Since $F(0)=F'(0)=0$, two integrations by parts give a single atomic term $F''(0)S_2(T)=-2h^2S_2(T)$. Integrating the density term by parts once more bounds the remainder by the pointwise estimate for $S_3$ and cubic kernel decay. With bandwidth one, the prime side sees only the finitely many prime powers with $|\log n-jh|<1$. Each oscillatory integral is uniformly bounded because $6^j$ has two distinct prime factors. If each complex reading has error of modulus at most $\varepsilon$, the second difference has error of modulus at most $4\varepsilon$. Equality occurs when the errors on the outer channels agree and the middle error has the opposite sign. [Carneiro and Chirre, *Bounding $S_n(t)$ on the Riemann Hypothesis*, Eq. (1.1), Theorem 1, and Lemma 2](https://arxiv.org/pdf/1702.04099#page=2)
+
 By the classical critical-line theorem [@thm-ou-ch03-imported-rh], every nontrivial zero has real part $1/2$, so its real-part weight is one. The argument term can then be isolated at every sufficiently large real height (direct derivation, `ARGUED`). Write $S(T+)$ for the right limit so that it counts multiplicity in the same way as the right-closed window. At a fixed nonresonant frequency $\lambda=\log X$,
 
 $$
