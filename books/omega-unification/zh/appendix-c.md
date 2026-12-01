@@ -86,6 +86,14 @@ $$
 
 对于三个未知参数 $(y,Y,\beta)$，两个固定标量窗读数在参数开集上是连续的。若它们联合单射，补一个恒零坐标就会给出三维开集到 $\mathbb R^3$ 的连续单射，但像落在平面内，与域不变性矛盾。三个精确普通读数正好达到下限。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，同一平滑读数可经 Guinand–Weil 显式公式写为实纵标的相位和以及极点、伽马项。这里的反演使用指定制备律。
 
+
+<a id="ou-prime-reversed-clock-scans"></a>
+
+**用反序扫描抵消一阶时漂（`MODEL / ARGUED / CERT`）。** 若窗心随时间漂移，同样六拍的读取次序会改变能分辨的制备。取 $h=1/1024$，两种制备在 $\pm jh$（$j=1,2,3$）分别放置 $1/6$ 和 $1/6\pm d_j$ 的质量，其中 $d=(5,-4,1)/60$。它们的绝对位移律与有向均值相同。把相对公平制备的差与 $\sum_{m\ge2}\Lambda(m)m^{-1/2}\delta_{\log m}$ 及半宽 $w=1/16$ 的峰高一核 $(1-u^2/w^2)_+^6$ 卷积。第 $i$ 档取 $\log2+ih+\delta_t$ 与 $\log(5/2)+ih+\delta_t$ 的窗值之差，除以 $(\log2)/\sqrt2$。每拍的公平参照和两窗共用 $\delta_t=\delta+\beta t$，其中 $|\beta|\le h/2$，六拍为 $t=-5,-3,-1,1,3,5$。每扫取第三档减第一档，报告两扫的平均值。
+
+两扫都按 $(1,2,3)$ 读取时，$\beta=-h/2$ 使各扫的三个有效窗心重合，两种制备可精确同读。第二扫改按 $(3,2,1)$ 读取后，同一档的两拍关于中点对称，平均值为 $\beta$ 的偶函数。在下述半径内，亮窗只含素数幂 $2$，暗窗无整数地址。取 $x=\delta/h$、$b=\beta/h$，以及 $f(u)=\sum_j d_j[(1-(u-j)^2/64^2)^6-(1-(u+j)^2/64^2)^6]$。信号是 $[f(x+3+b)+f(x+3-b)-f(x+1+5b)-f(x+1-5b)]/2$。制备差的零至四阶矩消失，留下七次多项式，且零失准的信号严格为正。这借用了斯捷潘诺夫方法中先安排低阶消失、再验证非退化的一步。[固定导读 §3.1](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov)
+
+每扫扣去参照后的归一化误差 $e$ 满足 $e^\top\operatorname{diag}(9,15/4,2/3)e\le10^{-28}$，两扫误差可相关。由对偶范数，平均报告误差的最大绝对值为 $10^{-14}\sqrt{29/18}$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正时延显式公式的零点项是实频相位。纳入所有 $|\gamma|\le2^{18}$ 的纵标后，零点尾和解析背景近似的报告误差合计小于 $1.1\times10^{-19}$。有理多项式包围核实，在 $|\delta|\le0.012956711486$ 时两种报告集合严格分离。把半宽增加 $10^{-12}$，零斜率时两种报告可取同一中点。这个网格界适用于规定的制备与误差合同。把几何路线映到这两个时延律，以及核实实际目录和仪器误差，仍需独立标定。[有理证书与带外估计](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7296617550)
 <a id="ou-prime-sarc-weak-ruler"></a>
 
 **素数窗中的弱标尺读数（手工推导）。** 取半径 $1/4$ 的太极 S 弧，令 $s\in[-\pi/4,\pi/4]$ 为从接点 $J$ 量起的带符号弧长。用同一切向坐标系，取非空闭区间 $I\subset(0,\pi/2)$ 内的有向标尺 $v_\theta=(\cos\theta,-\sin\theta)$。令 $p_\theta(s)=v_\theta\cdot(\gamma(s)-J)$，并将 $bp_\theta(s)$ 输入正文的素数平滑读数 $R_Q$，其中 $0<b\le4$，故输入在 $[-2,2]$ 内。取 $Q\ge4096$，包括 $Q=\infty$。观测报告为 $(T(s)/4,\lambda R_Q(bp_\theta(s)))$，其中 $\lambda>0$，两路的差分别按欧氏距离和绝对值测量，再取较大者。记 $G_Q(\lambda)$ 为报告差除以 $|s-t|$ 的下确界，两个候选可各自在 $I$ 内取角度。[太极 S 弧的标尺角度界](https://github.com/the-omega-institute/trureturing-books/blob/fb133afb1b4be34db2375829d30cd41afaf5649b/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
