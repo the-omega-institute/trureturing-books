@@ -103,7 +103,7 @@ $$
 \qquad(s\to+\infty).
 $$
 
-把未归一型乘 $B^{-s}$，较大权发散、较小权消失。取分量常数的试探函数给出上界 $\Lambda_B$。有界缩放能量的单位零均值极小元可取收敛子列，极限在每个分量内为常数。保留临界权项得匹配的下界。行和为 $m_U U^s(1+o(1))$。当 $B=U$ 时，严格大于 $B$ 的图只有单点，公式仍成立。在显式以 RH 为输入的有限标记模型中，对保留的正零点纵坐标 $\gamma$ 取 $s=\kappa\gamma$，固定轨道沿大纵坐标的速率为 $\exp[-\kappa\gamma\log(U/B)]$，首系数使用该固定轨道的重叠数据。[大标记谱隙与分量质量](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7313335318) · [条件 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+把未归一型乘 $B^{-s}$，较大权发散、较小权消失。取分量常数的试探函数给出上界 $\Lambda_B$。有界缩放能量的单位零均值极小元可取收敛子列，极限在每个分量内为常数。保留临界权项得匹配的下界。行和为 $m_U U^s(1+o(1))$。当 $B=U$ 时，严格大于 $B$ 的图只有单点，公式仍成立。冻结模块 `D5.S3.Zeros.GRH` 的定理 `riemannHypothesis` 给出 $\zeta$ 的每个非平凡零点位于临界线。在这个纯幂核中，固定 $\kappa>0$，在正纵坐标 $\gamma$ 处取 $s=\kappa\gamma$ 作为模型的权重标定。沿趋向无穷的正零点纵坐标序列，$s\to\infty$，固定轨道的速率为 $\exp[-\kappa\gamma\log(U/B)]$，首系数由该轨道的重叠数据给出。[大标记谱隙与分量质量](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7313335318) · [临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ### 实际弧体到合并类的距离 {#ou-boundary-actual-acute-tip-metric}
 
