@@ -460,7 +460,48 @@ Distinct high-level sums are separated by at least $u_{k+1}$, since $u_r-4\sum_{
 
 For a lower estimate uniform down to $\gamma=0$, keep $c=\log_\Lambda6<1$. All constructed lengths satisfy $\log_\Lambda(m+2)\le n+c$ by the same length bound. The excess of $2(n+1)^2$ over $(2-\gamma)(n+c)^2$ is at least $4(1-c)n+\gamma n^2$. Thus $k=\lfloor\delta\sqrt{n+\gamma n^2}\rfloor$ for a sufficiently small absolute $\delta>0$ satisfies $2k(k+1)<4(1-c)n+\gamma n^2$ and $k<n$ for all sufficiently large $n$. Taking the largest $n$ with $2\ell_n\le M$ gives $\log M=n\log\Lambda+O(1)$. The $5^{n-k}h_k(C)$ distinct witnesses give a log count of at least $n\log5+k\log(\Lambda/5)-O(1)$. This proves the lower estimate, including its positive correction at $\gamma=0$. For fixed $\gamma>0$ one may take $k/n\to\alpha$ for any $0<\alpha<\sqrt{\gamma/2}$, giving lower counting exponent at least $d+(1-d)\sqrt{\gamma/2}$.
 
-Since $5<\Lambda$, one can fix a positive $\gamma$ for which the near-peak length count has a power saving. Together with the exact peaks at fourth-iterate lengths, this places the liminf of $E(m)/(\log(m+2))^2$ strictly below its limsup.
+**An explicit sequence below the peak.** Let $m_n=h_n(A)+h_n(C)$ with $h_n(X)=|\tau^n(X)|$. For the actual fixed word,
+
+$$
+E(m_n)=\tfrac23n^2+O(n),\qquad
+\lim_{n\to\infty}\frac{E(m_n)}{(\log(m_n+2))^2}
+=\frac1{24(\log\beta)^2}.
+$$
+
+These lengths have one third of the leading coefficient at the peaks $\ell_n$. To bound all starts we follow the two endpoint offsets together.
+
+Write $h_k$ as a column in the order $A,B,C$, and let $P_i$ be the row of letter counts in the first $i$ letters of $\tau(A)=\mathtt{ABACABAABACAB}$. The same prefix occurs in every parent admitting child $i$. The matrix $M$ taking $h_k$ to $h_{k+1}$ has rows $(7,4,2),(6,3,2),(4,2,1)$. Every adjacent pair of letters in $W$ contains an $A$ because a non-$A$ ends a $\sigma$ image and the next image starts with $A$. Thus two consecutive level-$n$ blocks have combined length at least $m_n$. A length-$m_n$ interval crosses one or two boundaries. It exceeds the longest block, and three crossings would also include a positive suffix before two full blocks. At the top level let $d=(1,0,1)$ minus the count row of the blocks whose right boundaries were crossed. With endpoints on boundaries assigned to the following block, their proper offsets $t,v$ satisfy $v-t=d h_n$.
+
+For left and right child indices $i,j$ the row at the next level and the left endpoint sign are
+
+$$
+d'=dM+P_i-P_j,\qquad p'=p(-1)^{i+1}.
+$$
+
+Indeed the skipped prefix lengths are subtracted from the respective offsets. Write $T_k=-Z_k$ and $\chi_i=\mathbf1_{\{4\le i\le10\}}$. The recursion above gives $T_k=2k\chi_i+(-1)^{i+1}T_{k-1}+O(1)$. Up to an overall sign and the whole-block terms of size $O(n)$, the interval charge is $pT_n(t)+qT_n(v)$, where $p=\pm1$ and $q=-p(-1)^{\sum d}$. Here $\sum d$ denotes the sum of the three coordinates. Its parity is that of the number of crossed blocks, since the initial row sums to two before subtracting those blocks. The odd row sums of $M$ and $\sum P_i=i$ preserve this relation after descent. The leading contribution at level $k$ is therefore $2k w$, with $w=p\chi_i-p(-1)^{\sum d}\chi_j$.
+
+The following finite table bounds the sum along every possible address. For $k\ge1$, $h_k(B)/h_k(A)\in[3/4,1]$ and $h_k(C)/h_k(A)\in[1/2,2/3]$. In fact $4M_B-3M_A=(3,0,2)$, $2M_C-M_A=(1,0,0)$ and $2M_A-3M_C=(2,2,1)$ for the named rows. Put $\mathcal V=\{(12,b,c)^{\mathsf T}: b\in\{9,12\},\ c\in\{6,8\}\}$. At level $k\ge1$ a necessary condition for a row $z$ is
+
+$$
+\min_{V\in\mathcal V}zV\le12,\qquad \max_{V\in\mathcal V}zV\ge-12 .
+$$
+
+Indeed the difference of two proper offsets has absolute value less than $h_k(A)$, and a linear function attains its extremes at corners of the ratio rectangle. Use the same table row for $d$ and $-d$.
+
+| $d$ up to sign | $H(d,+1)$ | $H(d,-1)$ |
+|---|---:|---:|
+| $(0,0,0)$ | 1 | 1 |
+| $(1,0,0)$ | 0 | 0 |
+| $(0,1,0)$ | 1 | 0 |
+| $(0,0,1)$ | 4 | 0 |
+| $(1,-1,0)$ | 3 | 3 |
+| $(1,0,-1)$ | 4 | 4 |
+| $(0,1,-1)$ | 2 | 2 |
+| $(1,-1,1)$ | 2 | 0 |
+
+Here are finite checks for the table. For the initial row subtract the counts of one of $A,B,C,AA,AB,AC,BA,CA$ and apply the corner test. This leaves $(1,0,0),(0,0,1),(1,-1,1),(-1,0,1),(0,-1,1),(0,0,0)$. For each signed representative and each $p$, form $d',p',w$ above for $0\le i,j\le12$, keeping $d'$ when it passes the two corner inequalities. All retained rows appear in the table. Taking the maximum of zero and all $3w-2+H(d',p')$ for each $(d,p)$ reproduces its displayed entry. For example from $(d,p)=((0,-1,1),-1)$ the pair $(8,4)$ gives $d'=(1,0,-1)$, $p'=+1$ and $w=0$, hence $3w-2+H(d',p')=2$. The 30 signed states have 284 distinct directed pairs of states in this check; when a pair repeats, its largest gain suffices. This includes every actual descent from $k$ to $k-1\ge1$. The last step contributes $O(1)$. Multiplying $3w-2\le H(d,p)-H(d',p')$ by $2k/3$ and summing leaves an $O(n)$ boundary and telescoping term because $0\le H\le4$. The bounded single-level errors also sum to $O(n)$. This gives $E(m_n)\le(2/3)n^2+O(n)$.
+
+For a matching factor start from the actual top triple $ABA$, with its endpoints in the two $A$ blocks. The row is $d=(0,-1,1)$ and take $p=-1$. Repeat the successive index pairs $(8,4),(6,12),(11,9)$. Before these three steps the endpoint types, row and left sign are respectively $(AA,(0,-1,1),-1)$, $(BA,(1,0,-1),+1)$ and $(AB,(-1,1,0),-1)$. All indices exist in their parents. The third step returns to the first state, and the gains repeat $0,1,1$. Stop after exactly $n$ steps. Every one of the three rows has coordinate sum zero, so the two zero offsets at level zero have exactly the required displacement. Lifting through the chosen children gives proper offsets with $v-t=d h_n$ at the two top endpoints. The interval crosses the first $A,B$ blocks and has length exactly $m_n$. The sum of $2k w$ differs by $O(n)$ from $(2/3)\sum_{k=1}^n2k$ by grouping complete triples. This proves the lower bound for every residue of $n$ modulo three. Finally $\log(m_n+2)=n\log\Lambda+O(1)$.
 
 **Manual derivation.** A lower bound between the peaks also holds at almost every length. For each fixed $0<c<4/(8\log\beta)^2$, there is some $\delta>0$ such that, as the integer $M\to\infty$,
 
@@ -545,5 +586,5 @@ Hermisson's discussion of multi-letter substitutions with marginal renormalizati
 :::
 
 ::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
-What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction gives the lower bound $1/[48(\log\beta)^2]$, and the near-peak count places this liminf strictly below the known limsup $1/[8(\log\beta)^2]$.
+What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $m_n=h_n(A)+h_n(C)$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[24(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
 :::
