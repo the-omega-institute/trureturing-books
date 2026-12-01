@@ -141,6 +141,15 @@ For instance one may take $H=h^{-3}$. The frozen classical RH input gives $\rho=
 
 `ARGUED` Reaching the target requires $m\sim4\sqrt2(\log2)h^{-4}$ blocks. The total scalar time of either path is $12m[-K\log(\cos h)]\sim24\sqrt2 K(\log2)h^{-2}$. Although the single-block rotation becomes arbitrarily small, the total time required for the prime lag increases as the arcs shrink.
 
+`MODEL` The same relative rotation also permits a comparison of products and prime powers. For $j=2,3,4,6$ take $m_j$ nearest $\log j/\kappa_1$. Count blocks either by adding previously selected counts or by rounding the target directly. The integers $2m_2$ and $m_4$ differ by at most one, as do $m_2+m_3$ and $m_6$. Every limiting angle involved lies below $\pi$. At each chosen block count, compare with an equal number of the backtracking reference blocks.
+
+`ARGUED` Write $X_j=\cos(\Gamma m_j\kappa_1)$ with a single ordinate $\Gamma$ sampled uniformly from the positive zeros through $H$. Under the height condition above, rounding any of these lags by $O(\kappa_1)$ changes its mean by $o(1/\log H)$. At twice the lag for $2$, the fixed-lag Landau coefficient is $-\log2/2$, because the limiting exponential is $4$. Adding the lags for $2,3$ gives coefficient zero at $6$. Their difference likewise gives zero at $3/2$. It follows from the cosine product identity that
+$$
+(\log H)\operatorname{Cov}(X_2,X_3)\longrightarrow0,\qquad
+(\log H)\bigl(\operatorname{Var}(X_2)-\tfrac12\bigr)\longrightarrow-\frac{\log2}{4}.
+$$
+Indeed each marginal mean is $O(1/\log H)$, and $X_2^2=[1+\cos(2\Gamma m_2\kappa_1)]/2$. The repeated and mixed records both add the same kind of geometric angle. Their distinct first corrections measure the prime-power support of the spectral readout.
+
 ### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
 
 For the [two right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order), the common arc parameter is $0<t<1$. Each loop rotates the transported frame by an angle of magnitude $\alpha=2\arctan(t^2)$. The two oriented axes have inner product $-a^2$ with $a=(1-t^2)/(1+t^2)$. As a `MODEL`, let the apparatus multiply each single-loop rotation angle $\alpha$ by one common signed zero ordinate $\Gamma$. Use the full centered Poisson preparation based on the book's frozen classical RH input. The clock still records the same elapsed times in the two orders. The new assumption concerns how the instrument acts on the tangent frame. Put $u=1-a^4$ and denote the scalar part of the relative unit-quaternion lift by $W$. The vertices come from the [rational half-turn construction](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner). Applying the [common-ordinate commutator formula](ch03-s04-s04-prime-frequency-clock-filters.md) to these moving axes gives

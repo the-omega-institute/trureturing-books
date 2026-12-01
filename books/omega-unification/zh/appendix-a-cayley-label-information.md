@@ -141,6 +141,15 @@ $$
 
 `ARGUED` 达到这个固定时差需要 $m\sim4\sqrt2(\log2)h^{-4}$ 块。每条路径的标量总用时为 $12m[-K\log(\cos h)]\sim24\sqrt2 K(\log2)h^{-2}$。因此单块转角虽可任意小，匹配素数时差所需的总用时随缩弧增长。
 
+`MODEL` 用同一个相对转动还可以比较素数的乘积与幂。对 $j=2,3,4,6$，取 $m_j$ 为距 $\log j/\kappa_1$ 最近的整数。块数既可由先前选好的次数相加得到，也可直接对目标取整。$2m_2$ 与 $m_4$ 至多差一块，$m_2+m_3$ 与 $m_6$ 也至多差一块。这里涉及的极限转角均小于 $\pi$。对于每一种块数，都取同样多的原路回返块作为对照。
+
+`ARGUED` 令 $X_j=\cos(\Gamma m_j\kappa_1)$，两项使用同一个在高度 $H$ 以内按重数等权抽取的正零点纵坐标 $\Gamma$。在上面的高度条件下，任一时差因取整而改变 $O(\kappa_1)$，其均值只改变量级为 $o(1/\log H)$ 的一项。将 $2$ 的时差加倍，极限时差的指数为 $4$，固定时差的朗道系数为 $-\log2/2$。把 $2,3$ 的时差相加，在 $6$ 处该系数为零。两时差的差对应 $3/2$，系数也为零。用余弦乘积恒等式可得
+$$
+(\log H)\operatorname{Cov}(X_2,X_3)\longrightarrow0,\qquad
+(\log H)\bigl(\operatorname{Var}(X_2)-\tfrac12\bigr)\longrightarrow-\frac{\log2}{4}.
+$$
+事实上，每项的均值均为 $O(1/\log H)$，且 $X_2^2=[1+\cos(2\Gamma m_2\kappa_1)]/2$。同一路径重复和两种块数组合都只用到转角相加，读数的一阶修正则测出了谱响应在素数幂上的支撑。
+
 ### 零点纵坐标增益能否分辨两个直角回路的顺序？ {#ou-native-spectral-order-deficit}
 
 在[两个原生直角回路](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)中，公共弧参数为 $0<t<1$。每个回路使平行输运的标架转过大小为 $\alpha=2\arctan(t^2)$ 的角。两个有向转轴的内积为 $-a^2$，其中 $a=(1-t^2)/(1+t^2)$。在这个 `MODEL` 中，仪器用同一个有符号零点纵坐标 $\Gamma$ 乘上两个单回路各自的转角 $\alpha$。采用以书中冻结的经典 RH 为输入的完整中心泊松配备。两种顺序仍给出同样的累计钟时，新增的假设指定了仪器如何作用于切标架。记 $u=1-a^4$，令 $W$ 为相对旋转的单位四元数提升的标量部。顶点取自[有理半转构造](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)。将[共用纵坐标的交换子公式](ch03-s04-s04-prime-frequency-clock-filters.md)应用到这两个随尺度变化的转轴，得到
