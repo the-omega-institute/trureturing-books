@@ -293,6 +293,18 @@ The distinction between joint draws and separate mean curves matters even with t
 
 On any bounded height interval the continuous injective joint map has a continuous inverse on its image. Over unbounded heights, take $x=mT_1$. Simultaneous pigeonholing of the fractional parts of $jT_1/T_2$ and $jT_1/T_3$ for $0\le j\le Q^2$ into $Q^2$ equal boxes gives $1\le m\le Q^2$ with $f_{T_i}(x)\le T_i/Q$ for $i=2,3$ and $f_{T_1}(x)=0$. As $Q$ grows these $m$ must become unbounded since no positive $mT_1$ is a multiple of $T_2$. Heights arbitrarily far from zero can therefore produce joint readings arbitrarily close to its reading.
 
+### How accurately must three folded readings be measured on a bounded height range? {#ou-folded-height-stability}
+
+Use the [joint acquisition on one stored ordinate](#ou-corner-folded-height-gains). In a fixed height unit choose periods $T_1=1$, $T_2=\sqrt2$ and $T_3=\sqrt3$. Write $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$. Suppose a single reported triple fits two heights $0\le x\le y\le H$ with absolute error at most $\varepsilon$ per reported folded height. Then
+$$
+16H\varepsilon+16\varepsilon^2<1\quad\Longrightarrow\quad y-x\le2\varepsilon.
+$$
+In fact, throughout this precision range the largest difference between the two exact folded readings equals $y-x$.
+
+To prove this, put $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$. Each fold is 1-Lipschitz, so $r\le y-x$. For a single period its reading difference equals $\min\{f_T(y-x),f_T(y+x)\}$. Indeed, take representatives of $x,y$ up to reflection on $[0,T/2]$. The distance between these representatives is at most either their sum or $T$ minus that sum. If $y-x>r$, at least two of the three channels use the same sign to attain this minimum. For these channels some $z\in\{y-x,y+x\}$ is within $r$ of both $b=mT_i$ and $c=nT_j$. Since $z>r$, both multiples are positive. Their squares are distinct integers, while $|b-c|\le2r$ and $b+c\le4H+2r$. Thus $1\le |b^2-c^2|\le8Hr+4r^2$, contradicting the stated precision condition.
+
+The leading constant $1/16$ in the large-$H$ error tolerance is sharp for unrestricted heights. Take $M+N\sqrt2=(3+2\sqrt2)^k$ for $k\ge1$, put $s=(M+N\sqrt2)/2$, and choose $x=(s-\sqrt3)/2$, $y=(s+\sqrt3)/2$, $H=y$. Their separation stays $\sqrt3$. The third periods agree after shifting from $x$ to $y$ by one period. In each of the other two channels the sum $s$ is within $1/[2(M+N\sqrt2)]$ of a period multiple, since $M^2-2N^2=1$. It follows that $\limsup Hr\le1/8$. The lower bound $1\le8Hr+4r^2$ for this separated pair gives $Hr\to1/8$. The coordinatewise midpoint of the two triples fits both at error $r/2$, with $H r/2\to1/16$. The uniform bound applies to every zeta height in $[0,H]$. Sharpness here concerns arbitrary real inputs to the detector.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
