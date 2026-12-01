@@ -100,6 +100,35 @@ $$
 
 To identify this fixed-threshold rate, take $x=a\log\Lambda$ and hold its small nonzero tilt $t$ fixed. Equations (4), (8) and (10) give $\mathbb E e^{tE_s(n)}\le C_t e^{K\psi(t)}$ by summing $p_i\exp[O_\rho(|t|)(1+i)]$. The threshold $a\log n$ differs from $Kx$ by $O(1)$, so exponential Markov gives the upper rate $-I(x)$ per depth. Tiles with $i$ below a sufficiently large fixed cutoff carry at least half the mass. In each such tile, under the tilt, the interval $1\le q(S_L-Lx)/\sqrt{Lv_t}\le2$ has uniformly positive probability by the tilted normal estimate. For large $K$ this interval lies beyond the required physical threshold by (4), and undoing the tilt costs at most $e^{KI(x)+O_t(\sqrt K)}$. This gives the matching lower rate. Since the count is $M$ times the probability and $\log M=K\log\Lambda+O(1)$, the first identity follows. The analytic inverse of $\psi'$ has derivative $1/\sigma^2$ at $\mu$, hence $I'(\mu)=0$, $I''(\mu)=1/\sigma^2$ and the common curvature at $c$ is $-1/V_\rho$.
 
+**The cubic tail correction and growing entropy windows**
+Let $Z=(E_s(n)-c(\rho)\log n)/\sqrt{V_\rho\log n}$, $q\in\{-1,1\}$, and $\kappa_3=\psi'''(0)$. For $y=y_K\to\infty$ with $y=o(K^{1/4})$, uniformly in the starting site,
+
+$$
+\frac{\mathbb P(qZ\ge y)}{1-\Phi(y)}
+=\exp\!\left(\frac{q\kappa_3 y^3}{6\sigma^3\sqrt K}+o(1)\right).
+$$
+
+Indeed put $x=\mu+q\sigma y/\sqrt K$. The difference between the physical threshold and $Kx$ is uniformly $O_\rho(1+y/\sqrt K)$. Analytic inversion of $\psi'(t)=x$ gives $I(\mu+d)=d^2/(2\sigma^2)-\kappa_3d^3/(6\sigma^6)+O_\rho(d^4)$, while $|t|\sqrt{K\psi''(t)}=y(1+O_\rho(y/\sqrt K))$. In the tail formula the fourth-order error in the exponent is $O_\rho(y^4/K)=o(1)$. Mills' ratio gives the result, also for a strict inequality. Thus Gaussian relative tails hold for $y=o(K^{1/6})$ with $y\to\infty$. At $y\sim\alpha K^{1/6}$, $\alpha>0$, the limiting ratio is $\exp(q\alpha^3\kappa_3/(6\sigma^3))$.
+
+The cubic term is positive for sufficiently small positive $\rho$. With $Y=R_T-\mu T$, differentiating the return identity $\mathbb E e^{tR_T-\psi(t)T}=1$ three times gives $\kappa_3=(\mathbb E Y^3-3\sigma^2\mathbb E[TY])/\mathbb E T$. On each return word $R_T$ converges as $\rho\downarrow0$ to $b_0$ times its count of $B,C$ children. The parameter-independent exponential tail of $T$ and $|R_T|\le b_0T$ justify passage to this endpoint in all three moments. For the count define $x(u)$ by $P(x(u),e^u)=0$, $x(0)=\Lambda$, with $P(x,z)=x^3-(7+4z)x^2-(4z+z^2)x-z^2$ from the three-type substitution matrix. At the endpoint $\sigma^2=b_0^2 A$, $\kappa_3=b_0^3 B$, where
+
+$$
+A=(\log x)''(0)=\frac{65\Lambda-300-37/\Lambda}{1936},\qquad
+B=(\log x)'''(0)=\frac{1175\Lambda-8960-2791/\Lambda}{85184}.
+$$
+
+For example, put $v=x'(0)$, $w=x''(0)$, $l=\Lambda$, $D=3l^2-22l-5$. The third derivative of $P(x(u),e^u)=0$ gives $Dx'''(0)=4l^2+12l+8+(24l+24)v+24v^2-6v^3-3((6l-22)v-8l-6)w$. Substitute the first two derivatives from the endpoint calculation and reduce powers by $l^3=11l^2+5l+1$. Since $11<l<12$, $B>0$, and the iterated strong-modulation limit of $\kappa_3/(6\sigma^3)$ is $B/(6A^{3/2})\approx0.07645575$.
+
+A growing bin resolves the probability of an actual entropy interval around the center or in either moderate tail. Let $x_K\to\mu$, $t=(\psi')^{-1}(x_K)$, $h=|t|$, and take $q=\operatorname{sgn}t$ when $t\ne0$, either sign when $t=0$. If $d=d_K\to\infty$ in raw entropy units and $d=o(\sqrt K)$, then uniformly in $s$,
+
+$$
+\mathbb P\{0\le q(E_s(n)-Kx_K)<d\}
+\sim\frac{e^{-KI(x_K)}}{\sqrt{2\pi K\psi''(t)}}\,Q(h,d),\qquad
+Q(h,d)=\int_0^d e^{-h v}\,dv .
+$$
+
+Here $Q(0,d)=d$. In the tilted tile integral of the preceding proof, restrict the oriented displacement $v=q(S_L-Kx_K)$ to the bin. The physical comparison moves either endpoint by at most $C_i=C_\rho(1+i)$, where $L=K-i$. For fixed $i$, the normal density in the integral tends uniformly to $1/\sqrt{2\pi}$ on the expanded bin since $d=o(\sqrt K)$. Expanding or contracting by $C_i$ changes its weighted length by $O(C_i e^{hC_i})$. The tilted Kolmogorov error costs at most $O_\rho(e^{hC_i}/\sqrt L)$ before restoring the exponential prefactor. Both errors are relatively negligible because $Q(h,d)\to\infty$. For $L\ge K/2$ the expanded weighted length is at most $e^{hC_i}(Q(h,d)+2C_i)$. Including the tilt factor gives a ratio to the displayed equivalent of at most $C_\rho(1+i)e^{C_\rho h(1+i)}$, summable against $p_i\le C\Lambda^{-i}$. The smaller tiles again have exponentially small total mass. This proof also covers either convention at either bin endpoint.
+
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-midpoint-low-endpoint title="Four Address Choices at the Low-Entropy Endpoint and the Count of Bounded Entropies"}

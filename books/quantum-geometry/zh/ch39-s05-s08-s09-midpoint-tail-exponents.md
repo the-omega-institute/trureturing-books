@@ -100,6 +100,35 @@ $$
 
 为确定这个固定阈值的指数，取 $x=a\log\Lambda$，并固定其对应的小非零倾斜参数 $t$。由式 (4)、(8)、(10) 对 $p_i\exp[O_\rho(|t|)(1+i)]$ 求和，得到 $\mathbb E e^{tE_s(n)}\le C_t e^{K\psi(t)}$。阈值 $a\log n$ 与 $Kx$ 仅相差 $O(1)$，指数马尔可夫不等式给出每层对数概率上界 $-I(x)$。将 $i$ 限于充分大的固定截断值以下，保留的块至少占一半质量。在每个这样的块内，倾斜正态估计保证区间 $1\le q(S_L-Lx)/\sqrt{Lv_t}\le2$ 的概率有一致正下界。由式 (4)，当 $K$ 足够大时，这个区间内的实际熵均越过所需阈值，解除倾斜的代价至多为 $e^{KI(x)+O_t(\sqrt K)}$。由此得到相同的指数下界。计数等于概率乘以 $M$，又有 $\log M=K\log\Lambda+O(1)$，得到第一个等式。$\psi'$ 的解析反函数在 $\mu$ 处的导数为 $1/\sigma^2$，故 $I'(\mu)=0$、$I''(\mu)=1/\sigma^2$，从而两侧在 $c$ 处的曲率相同，均为 $-1/V_\rho$。
 
+**熵尾概率的三次修正与增长窗口**
+记 $Z=(E_s(n)-c(\rho)\log n)/\sqrt{V_\rho\log n}$、$q\in\{-1,1\}$、$\kappa_3=\psi'''(0)$。当 $y=y_K\to\infty$ 且 $y=o(K^{1/4})$ 时，关于起点一致地有
+
+$$
+\frac{\mathbb P(qZ\ge y)}{1-\Phi(y)}
+=\exp\!\left(\frac{q\kappa_3 y^3}{6\sigma^3\sqrt K}+o(1)\right).
+$$
+
+取 $x=\mu+q\sigma y/\sqrt K$。实际阈值与 $Kx$ 之差一致为 $O_\rho(1+y/\sqrt K)$。对 $\psi'(t)=x$ 作解析反演得到 $I(\mu+d)=d^2/(2\sigma^2)-\kappa_3d^3/(6\sigma^6)+O_\rho(d^4)$，且 $|t|\sqrt{K\psi''(t)}=y(1+O_\rho(y/\sqrt K))$。尾概率公式指数中的四阶误差为 $O_\rho(y^4/K)=o(1)$。代入正态尾的 Mills 比即得结论，严格不等号也适用。因此，当 $y=o(K^{1/6})$ 且 $y\to\infty$ 时，实际尾概率与高斯尾概率之比趋于一。当 $y\sim\alpha K^{1/6}$、$\alpha>0$ 时，该比值趋于 $\exp(q\alpha^3\kappa_3/(6\sigma^3))$。
+
+对充分小的正 $\rho$，三次项系数为正。令 $Y=R_T-\mu T$，对返回恒等式 $\mathbb E e^{tR_T-\psi(t)T}=1$ 求三次导数得 $\kappa_3=(\mathbb E Y^3-3\sigma^2\mathbb E[TY])/\mathbb E T$。当 $\rho\downarrow0$ 时，每个返回词的 $R_T$ 趋于该词中 $B,C$ 子类型的个数乘以 $b_0$。由于 $T$ 有与参数无关的指数尾界，且 $|R_T|\le b_0T$，可在三个矩中均取端点极限。采用三型替换矩阵的多项式 $P(x,z)=x^3-(7+4z)x^2-(4z+z^2)x-z^2$，由 $P(x(u),e^u)=0$、$x(0)=\Lambda$ 确定计数的 Perron 根 $x(u)$。在端点有 $\sigma^2=b_0^2 A$、$\kappa_3=b_0^3 B$，其中
+
+$$
+A=(\log x)''(0)=\frac{65\Lambda-300-37/\Lambda}{1936},\qquad
+B=(\log x)'''(0)=\frac{1175\Lambda-8960-2791/\Lambda}{85184}.
+$$
+
+例如，记 $v=x'(0)$、$w=x''(0)$、$l=\Lambda$、$D=3l^2-22l-5$。将 $P(x(u),e^u)=0$ 求三次导数得到 $Dx'''(0)=4l^2+12l+8+(24l+24)v+24v^2-6v^3-3((6l-22)v-8l-6)w$。代入端点计算中的一、二阶导数，再用 $l^3=11l^2+5l+1$ 将幂次降低即可得上式。由 $11<l<12$ 知 $B>0$，故 $\kappa_3/(6\sigma^3)$ 的强调制顺序极限为 $B/(6A^{3/2})\approx0.07645575$。
+
+取实际熵单位下的增长窗口，可求出中心附近或任一侧中偏差尾部的区间概率。设 $x_K\to\mu$、$t=(\psi')^{-1}(x_K)$、$h=|t|$。当 $t\ne0$ 时取 $q=\operatorname{sgn}t$，当 $t=0$ 时任选一侧。若窗口宽度 $d=d_K\to\infty$ 且 $d=o(\sqrt K)$，则关于 $s$ 一致地有
+
+$$
+\mathbb P\{0\le q(E_s(n)-Kx_K)<d\}
+\sim\frac{e^{-KI(x_K)}}{\sqrt{2\pi K\psi''(t)}}\,Q(h,d),\qquad
+Q(h,d)=\int_0^d e^{-h v}\,dv .
+$$
+
+此处 $Q(0,d)=d$。在前述倾斜块积分中，将有向位移 $v=q(S_L-Kx_K)$ 限于所取窗口。实际熵比较可使任一端点移动至多 $C_i=C_\rho(1+i)$，其中 $L=K-i$。固定 $i$ 时，由 $d=o(\sqrt K)$，积分中的正态密度在扩张窗口上一致趋于 $1/\sqrt{2\pi}$。将窗口扩大或缩小 $C_i$，其加权长度改变 $O(C_i e^{hC_i})$。在乘回指数因子之前，倾斜分布的 Kolmogorov 误差至多为 $O_\rho(e^{hC_i}/\sqrt L)$。由于 $Q(h,d)\to\infty$，这两个误差的相对贡献均趋零。对 $L\ge K/2$，扩张窗口的加权长度至多为 $e^{hC_i}(Q(h,d)+2C_i)$。将倾斜因子计入后，概率相对所示渐近式的比值至多为 $C_\rho(1+i)e^{C_\rho h(1+i)}$，与 $p_i\le C\Lambda^{-i}$ 相乘后可求和。更浅的块的总质量仍为指数小量。窗口两端无论是否包含端点，此证明均适用。
+
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-midpoint-low-endpoint title="低熵端点的四种地址选择与有界熵计数"}
