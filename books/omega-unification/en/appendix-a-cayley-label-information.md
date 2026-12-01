@@ -141,6 +141,31 @@ The same relative variance holds for the measured loss $2uY$. The relative error
 
 If each comparison also takes a fixed preparation time $d>0$, then $N=\lfloor S/(16\tau+d)\rfloor$ stays bounded. Whenever at least one acquisition fits for all sufficiently small $t$, the sample mean divided by its positive expectation tends to zero in probability. To see this, use one fixed finite list of sampled ordinates for all $t$. Every ordinate on the list is finite, so its $Y$ is $O_\Gamma(h^4)$, while the ensemble mean has order $h\log(1/h)$. The normalized sample mean has expectation one at every such $t$.
 
+A preparation time that decreases with arc size gives the intermediate regime treated in the [critical record-count calculation](#ou-native-order-critical-levy).
+
+### What is the limiting sum at the critical number of records? {#ou-native-order-critical-levy}
+
+`MODEL` Keep the same signed zero in both loops and orderings within each record, and redraw independently between records. With fixed Poisson half-width $\eta>0$, set $Z=\sum_\gamma \eta/(\eta^2+\gamma^2)$ over signed ordinates with multiplicity, and give each occurrence probability $\eta/[Z(\eta^2+\gamma^2)]$. Write $f(x)=\sin^4(x/2)$ and let $S_h=\sum_{j=1}^{N} f(h\Gamma_j)$, the sum after dividing out the known geometric factor $2u$. Consider $h\downarrow0$ with $Nh\log(1/h)\to\lambda\in(0,\infty)$. For fixed acquisition time $S_0>0$ and effective scale $h=g\alpha$, a preparation cost $d(h)\sim(S_0/\lambda)h\log(1/h)$ realizes this scaling since the geometric time is $16\tau=O(h)$ and $N=\lfloor S_0/(16\tau+d(h))\rfloor$. [Record normalization and the acquisition clock](#ou-native-order-sampling-time)
+
+`ARGUED` Put $a=\lambda\eta/(\pi Z)$. The measures $N\Pr(h|\Gamma|\in dx)$ converge against continuous compactly supported tests on $(0,\infty)$ to $a\,dx/x^2$. Indeed the positive zero count through $T$ equals $T[\log(T/(2\pi))-1]/(2\pi)+O(\log T)$. After scaling the ordinates by $h$, this gives density $dx/(2\pi)$ in the limit after multiplying the counting measures by $h/\log(1/h)$. On each compact subinterval of $(0,\infty)$ the paired probability weight divided by $h^2$ tends uniformly to $2\eta/(Zx^2)$. [Paired zero count and Poisson weights](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+There are two endpoints to control. The zero-count bound gives $\Pr(|\Gamma|>T)=O(\log(2+T)/T)$ by summation by parts. Consequently $\limsup_{h\downarrow0}N\Pr(h|\Gamma|>M)=O(1/M)$ for $M\ge1$. For $0<d<1$, $f(x)\le x^4/16$ and the bound $\sum_{0<\gamma\le T}\gamma^2=O(T^3\log(2+T))$ give
+$$
+N\mathbb E[f(h\Gamma)\mathbf1_{h|\Gamma|\le d}]
+=O\!\left(Nh\,d^3\log(2+d/h)\right),\qquad
+\limsup_{h\downarrow0}N\mathbb E[f(h\Gamma)\mathbf1_{h|\Gamma|\le d}]=O(d^3).
+$$
+Thus for $s\ge0$, compact truncation applies to $1-e^{-sf(x)}\le\min(1,sf(x))$. Taking the $N$th power of the single-record Laplace transform gives $S_h\Rightarrow S$ with
+$$
+-\log\mathbb E e^{-sS}=a\int_0^\infty (1-e^{-s f(x)})\,\frac{dx}{x^2}.
+$$
+
+The limiting signal sums the jumps of a Poisson random measure, with zero drift. Its jump intensity $\nu$ is the image of $a\,dx/x^2$ under $f$. For $0<y<1$, put $b=2\arcsin(y^{1/4})$. The event $f(x)>y$ consists of the intervals $(2\pi k+b,2\pi(k+1)-b)$, $k\ge0$. Integrating $x^{-2}$ and using the partial fractions of the cotangent gives
+$$
+\nu((y,1])=\tfrac a2\cot(b/2)=\frac{a}{2y^{1/4}}\sqrt{1-\sqrt y}.
+$$
+For example, the limiting probability of at least one normalized record exceeding $1/4$ is $1-e^{-a/2}$. The prelimit exceedance count is binomial, and its mean tends to $\nu((1/4,1])=a/2$ since the threshold preimages have zero limiting measure. For $\lambda=1$, $\eta=1/2$, the chapter’s normalization $2Z=2+\gamma_{\rm E}-\log(4\pi)$ puts this probability in $(0.96811,0.96812)$ by interval evaluation. The tail diverges as $y\downarrow0$ and is integrable in $y$ at zero, giving infinitely many jumps with an almost surely finite sum. The $k$th cumulant is $k\int_0^1 y^{k-1}\nu((y,1])\,dy$. With the substitution $v=\sqrt y$, the first three are $a\pi/8,\,5a\pi/64,\,63a\pi/1024$. The first two are the limiting mean and variance of $S_h$ by the same endpoint bounds applied to $f$ and $f^2$. The positive third cumulant distinguishes this law from a Gaussian at critical sampling.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
