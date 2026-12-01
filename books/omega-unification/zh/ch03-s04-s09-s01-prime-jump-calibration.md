@@ -215,6 +215,25 @@ $$
 
 若每个采样时刻能独自发生未记录的钟差，则即使函数值完全精确，也可能出现三点都相同的读数。对原子模型，取三点均在设定时刻采样。对空窗模型，只让中点发生足够小的非零允许偏移。第一种模型的齐次读数空间为 $\ker Q$。在第二种模型中，连 $e^{\eta s}$ 的三个值都不属于该平面，因为只有中间值发生了变化。两个仿射平面的方向空间不同，故它们在 $\mathbb R^3$ 中相交。此反例使用了自由的局部齐次系数，并允许两种候选模型分别采用各自与读数相容的采样时刻。
 
+### 接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？ {#jump-native-finite-clock-near-equality}
+
+`MODEL` 在[有限次三角回路扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-right-loop-frame-budget)中，记两腿的无量纲钟时为 $r_i=-\log\cos a_i$、$s_i=-\log\cos b_i$。一圈耗时 $L_i=2K(r_i+s_i)$。对 $N\ge2$，令 $X=T/(4K)$、$x_i=L_i/(4K)$、$v_i=(r_i-s_i)/2$、$\mu=X/N$，于是 $\sum_i x_i=X$、$|v_i|\le x_i$。置 $f(x)=\arctan(\sinh x)$，设 $S=Nf(\mu)\le\pi$。若测得的主转角保证 $A\ge S-\epsilon$，则任意一圈的耗时与两腿失衡量 $(x,v)$ 满足
+$$
+ \arccos\frac{\cosh v}{\cosh x}+(N-1)f\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon .
+$$
+第一项是这一圈的球面盈角。由凹性，第二项是其余回路的转角之和所能达到的上界。给定该圈两腿后，令其余各圈均分总剩余钟时，每圈内两腿等长，再让各圈法向对齐。这一构造同时达到两项，其和不超过 $S\le\pi$。因此，对实测角的下界，上式给出的区域是精确的，含零长度腿的边界取作极限。[两腿钟时与球面盈角](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-rational-lag-rank)
+
+`ARGUED` 同一读数还能给出全部偏差的联合界
+$$
+ \sum_i\left[\frac{(x_i-\mu)^2(x_i+2\mu)}{6\cosh^2 X}
+      +\frac{v_i^2}{2\sinh x_i}\right]\le\epsilon .
+$$
+当 $x_i=0$ 时第二项取零。因为在 $[0,X]$ 上有 $-f''(x)=\sinh(x)/\cosh^2(x)\ge x/\cosh^2 X$，函数 $f(x)+x^3/(6\cosh^2 X)$ 为凹函数。对它在 $\mu$ 处的切线界求和即得第一项。记第 $i$ 圈转角为 $\Phi_i$，则 $(\cosh v_i-1)/\cosh x_i=\cos\Phi_i-\cos f(x_i)\le(f(x_i)-\Phi_i)\tanh x_i$。用 $\cosh v_i-1\ge v_i^2/2$ 并把两种损失相加，再用 $A\le\sum_i\Phi_i$ 即得所示界。
+
+在总时间缩小、偶数 $N$ 固定时，取两腿平衡、法向对齐的各圈，将耗时交替设为 $x_i=(1\pm c)\mu$，其中 $0<c<1$ 固定。由展开 $f(x)=x-x^3/6+O(x^5)$ 得 $S-A=Nc^2\mu^3/2+O(N\mu^5)$。此时 $A/S\to1$，各圈耗时仍偏离均值固定的比例。还可直接读出 $N^{-1}\sum_i[(x_i-\mu)/\mu]^2\le3\cosh^2(X)\epsilon/(N\mu^3)$。若 $X$ 有界且 $\epsilon=o(N\mu^3)$，前述界保证各圈耗时的相对均方偏差趋于零。若 $S>\pi$，则精确达到主角 $A=\pi$ 也允许各圈耗时不等。将等时分配稍微调成不等，仍有 $\sum_i f(x_i)>\pi$。在保持法向对齐时连续调节两腿之比，即可把转角之和降到 $\pi$。
+
+`CERT` 取 $K=1$、$N=3$、$T=12$、$\epsilon=0.001$ 弧度，各圈耗时的精确可行区间两端近似为 $3.79225810$ 和 $4.20811941$。在第一个不等式中取 $v=0$，分别在 $x=1$ 的两侧二分求根即可复算。若所选一圈恰好耗时 $4$，则两腿耗时差的绝对值至多为 $2\operatorname{arcosh}[\cosh(1)\cos(f(1)-0.001)]$，约为 $0.09693177$。
+
 ## C.9.7.6 离散的素数幂跳跃在什么尺度显出平滑密度？ {#readout-ou-local-prime-jump-density}
 
 `ARGUED` 取非负偶函数 $g\in C_c^2(\mathbb R)$，支集在 $[-1,1]$ 内，积分为一。对中心对数延迟 $S\ge2$ 和半宽 $0<w\le1$，用素数幂处的真实跳跃定义归一化读数
