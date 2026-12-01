@@ -386,6 +386,24 @@ R^2 k_{\min}\|q\|_2\le \left(\|M q\|_2^2+\|M_\perp q\|_2^2\right)^{1/2}.
 $$
 在这个已知频带上，两次平面扫描给出了全方向均适用的误差控制。对未标定的常数背景，两种朝向的差分读数仍为零。
 
+<a id="mirror-s-arc-two-speed-curvature"></a>
+
+**同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？** `MODEL` 将[加速实验室中的等分太极回路](#mirror-s-arc-rindler-reunion)置于静态度量 $ds^2=-c^2N(y)^2dt^2+dx^2+dy^2$ 中，设正函数 $N$ 四次连续可微，中心处 $N(0)=1$。写 $g=N'(0),\ k=N''(0)$。每次实验取固定坐标弧速 $v$，静止观察者测得的局部速率为 $v/N(y)$。令 $\beta=v/c,\ \gamma=(1-\beta^2)^{-1/2}$，选取 $N>\beta$ 的圆盘。两路在同一事件重逢，外路固有时减内路固有时记作 $\Delta\tau_v$。
+
+`ARGUED` 令 $F_v(y)=\sqrt{N(y)^2-\beta^2}$，$G_v(y)=(F_v(y)+F_v(-y))/2$。上下半圆的精确钟差为 $(2R/v)\int_0^\pi [G_v(R\sin\theta)-G_v(R\sin\theta/2)]\,d\theta$。取归一化读数 $D_v(R)=8v\Delta\tau_v/(3\pi\gamma R^3)$，则
+$$
+\left|D_v(R)-\big[k-(\gamma^2-1)g^2\big]\right|
+\le \frac{5R^2}{64\gamma}\max_{|y|\le R}|F_v^{(4)}(y)|.
+$$
+二阶系数来自 $F_v''(0)=\gamma k-\beta^2\gamma^3 g^2$。对偶函数 $G_v$ 取三阶泰勒展开。对 $u\ge0$，积分余项在 $u$ 和 $u/2$ 的核之差非负，因而余项之差至多为 $\max|F_v^{(4)}|(u^4-(u/2)^4)/24$（按绝对值）。代入 $u=R\sin\theta$ 并用 $\int_0^\pi\sin^4\theta\,d\theta=3\pi/8$ 即得上界。
+
+令两次实验的 $\lambda_i=\gamma_i^2-1$ 满足 $\lambda_2>\lambda_1$，对应的小半径极限为 $d_i$。两次读数给出
+$$
+g^2=\frac{d_1-d_2}{\lambda_2-\lambda_1},\qquad
+k=\frac{\lambda_2 d_1-\lambda_1 d_2}{\lambda_2-\lambda_1}.
+$$
+实验室中心的固有加速度大小为 $c^2|g|$。取 $R^\rho{}_{\sigma\mu\nu}$ 的导数项为 $\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}$，直接计算中心处的正交标架分量 $R_{\hat0\hat y\hat0\hat y}=N''(0)/N(0)=k$。例如线性 $N$ 可以给出非零钟差而 $k=0$。在有限半径，将测量误差和上式的四阶余项一并带入两条线性公式。这一判据依赖指定的静态度量与速率协议。
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？** `MODEL` 取[固定端点的钟场实验](#mirror-s-arc-fixed-clock-field)，设半径 $R>0$，分点 $p=1/2$，外半圆向上，S 弧左臂向上、右臂向下。将整个装置平移到平面上各个中心 $a$，保持参考弧速 $v$。设钟速为常数背景 $L_0$ 加局部扰动 $q\in L^2(\mathbb R^2)$。记 $\mu$ 为外弧的弧长测度减去 S 弧的弧长测度，$M q(a)$ 为两路钟差乘以 $v$。于是
