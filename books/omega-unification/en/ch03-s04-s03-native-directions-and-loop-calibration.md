@@ -672,65 +672,15 @@ At any fixed triangle in this family, finite resolution can still produce a fals
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-native-finite-frame-symmetry}
 
-`ARGUED` The single-triangle criterion above assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
-
-$$
-f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
-$$
-
-Each gate acts orthogonally and permutes the planes, so $f$ is gate-invariant. It vanishes on every tested arc. A finite union of proper planes cannot cover the sphere, so choose $c>0$ to give $\max f=M$ for any prescribed $M>1$.
-
-In the left translation frame, add the bilinear tensor $f(q)[X,Y]$ to the flat connection $\nabla^0$, obtaining $\nabla^f$. Each bilateral rotation acts on left coordinates by a single bracket-preserving rotation, so every native gate preserves this connection. The cross-product term preserves the metric and, since $[X,X]=0$, preserves every parametrized great-circle geodesic. Along each chosen arc the frame transport of $\nabla^f$ agrees pointwise with that of $\nabla^0$. Its curvature on left-invariant fields is
-
-$$
-R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
-$$
-
-At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
+The [finite-arc counterexample](appendix-a-native-gate-calibration-and-clocks.md#ou-app-native-finite-frame-symmetry) gives an analytic gate-invariant connection with arbitrarily large curvature.
 
 ### What do measurements throughout the sphere determine? {#ou-frame-spatial-curvature-control}
 
-`ARGUED` What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
-
-Take arbitrary orthonormal left-invariant fields $X,Y$ and put $Z=X\times Y$. Substitution in the curvature expression gives
-
-$$
-R^f(X,Y)Y=4f(1-f)X-2(Yf)Z .
-$$
-
-At a given point one infinitesimal orthogonal direction pair suffices to recover the in-plane component $K(q)=\langle R^f(X,Y)Y,X\rangle=4f(q)(1-f(q))$ from frame transport. If this component vanishes at every point, then $f(q)\in\{0,1\}$. Connectedness leaves precisely two global possibilities $f\equiv0,1$, and both give flat transport. This conclusion uses infinitesimal comparisons throughout the sphere.
-
-There is also a stability bound. Suppose $|K(q)|\leq\epsilon<1$ on the entire sphere. The function $f$ cannot cross $1/2$, where $K=1$, and continuity keeps the entire image on one side. Using $(2f-1)^2=1-K$ gives a single $j\in\{0,1\}$ such that
-
-$$
-\sup_q |f(q)-j|\leq \frac{1-\sqrt{1-\epsilon}}2 .
-$$
-
-The constant choice $f=(1-\sqrt{1-\epsilon})/2$ attains the bound. This estimate controls the connection coefficient. Its spatial derivatives also enter the transverse component of the frame rotation above.
-
-How can sampling at different basepoints yield a global bound? Assume $0\leq f\leq1$, let $L>0$ bound its Lipschitz constant in round angular distance, and denote by $\mu$ the average of $K=4f(1-f)$ in normalized spherical volume. A ball of radius $r\in[0,\pi]$ in the unit three-sphere has volume fraction $v(r)=(r-\sin r\cos r)/\pi$. If $f=1/2$ at some point, then $1/4\leq f\leq3/4$ throughout the ball of radius $r_0=\min(\pi,1/(4L))$ around it. Consequently $\mu\geq3v(r_0)/4$. A mean below this threshold forces the whole sphere onto the same side between the two flat branches.
-
-Choose the flat constant $j\in\{0,1\}$ on that side, and let $m=\max_q|f(q)-j|$. In a ball of radius $\min(\pi,m/(2L))$ about a maximizer, $|f-j|\geq m/2$, while $K\geq2|f-j|$. Thus
-
-$$
-\mu\geq m\,v\!\left(\min\!\left(\pi,\frac{m}{2L}\right)\right).
-$$
-
-For fixed $L$, the expansion $v(r)\sim2r^3/(3\pi)$ gives $m=O((L^3\mu)^{1/4})$ as $\mu\to0$. The fourth-root order can be attained. In a small geodesic ball use a fixed smooth radial bump of height $m$ and radius proportional to $m/L$, vanishing outside the ball. A bound on the slope of the normalized profile fixes the required Lipschitz constant. The bump has height at least $m/2$ on a central ball of fixed relative radius, so its mean curvature has order $m^4/L^3$. The bound uses the true spatial mean. Finite sampling also contributes uncertainty.
+The [global curvature estimate](appendix-a-native-gate-calibration-and-clocks.md#ou-app-spatial-curvature-control) uses measurements of the in-plane response throughout the sphere.
 
 ### Recovering spatial variation from one calibrated plane {#ou-frame-horizontal-recovery}
 
-`ARGUED` If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
-
-$$
-Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
-Yf=-\tfrac12\langle R^f(X,Y)Y,Z\rangle,\qquad
-Zf=\tfrac12\{X(Yf)-Y(Xf)\}.
-$$
-
-The first two identities follow from the curvature formula and the third from the bracket of the left-invariant fields. If a second smooth connection $\nabla^g$ gives the same operator on this one plane at every point, then all three directional derivatives of $f-g$ vanish. Hence $g=f+c$ for a constant $c$. The common in-plane component $K=4f(1-f)$ yields $c(1-2f-c)=0$. Thus these data uniquely determine every nonconstant $f$. A constant coefficient has precisely the ambiguity between $f$ and $1-f$, with the two coinciding at $f=1/2$.
-
-There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
+The [signed recovery formula](appendix-a-native-gate-calibration-and-clocks.md#ou-app-horizontal-curvature-recovery) determines every nonconstant coefficient from one calibrated plane at all basepoints.
 
 [Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md).
 
