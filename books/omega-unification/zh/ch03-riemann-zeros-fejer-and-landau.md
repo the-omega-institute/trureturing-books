@@ -66,6 +66,10 @@
 第三款先用 $\zeta$ 在 $0$ 附近的连续性与非零性给出全部 $|\rho_n|$ 的一致正下界，从而使凯莱系数有界；逐坐标取共轭得到伴随与缺陷公式。当全部 $|c_n|=1$ 时，共轭系数还给出双侧逆，因此这里的等距条件确实推出酉性。反向在每个零点的任一重数坐标上测试范数，并用额外的完整覆盖假设回到 RH 的全部量化域。完整证明由 Lean 内核检查。
 :::
 
+::: {.viz src="phase-readouts" preset="cayley-circle" height="500"}
+让测试点 $s=\beta+i$ 穿过临界线。在 $\beta=1/2$ 处，像点 $(s-1)/s$ 恰好落在单位圆上。
+:::
+
 **用三次读数限制失效时刻的直径（手工推导，`ARGUED`）。** 仍用上面的完整余项 $U$ 与第一李质量 $M$。令 $d(y)=ye^{-y/2}$、$A(y)=yd(y)$，取共同漂移 $q(y)=A(y)/(65536M)$。三个标称偏移为 $s_j=-1/4,0,1/4$，相应权重为 $p_j=1/4,1/2,1/4$。在 $t_j(y)=y+q(y)+d(y)(s_j+e_j(y))$ 读数，允许各 $e_j(y)\to0$，增益仍取 $e^{-s_jd(y)/2}$。
 
 合成读数为 $V(y)=E(y)+\sum_j p_j e^{-s_jd(y)/2}U(e^{t_j(y)})$，其中向上误差 $E(y)\le y^2/192$。令 $S_Y$ 为单位窗 $[Y,Y+1]$ 内满足 $M e^{y/2}-V(y)<y^2/32$ 的失效时刻集合。
@@ -92,11 +96,7 @@ $$
 费耶尔与凯莱判据刻画零点应满足的条件；算术证明还需要把可构造的形式同可估计的范数连接起来。Theta 提升提供一种具体机制：用 Weil 表示的 theta 核对源空间上的自守形式积分，得到目标空间上的形式。Rallis 倍增公式把两个提升的内积还原为源群上的矩阵系数积分。这里的 Weil 表示与显式公式中的 Weil 二次型是不同对象，不能仅凭同名互换正性结论。
 
 ::: {.theorem #thm-ou-ch03-rallis-bridge title="Rallis 倍增内积公式" lean="D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula"}
-设 $E$ 带有所引库的域、CM 型及 Weil 数据结构，$n,m$ 为有限指标类型，$S=\operatorname{Space}(E,n,s)$、$T=\operatorname{Space}(E,m,t)$ 为相应空间。取自守特征 $a,b$、Schwartz 数据 $f,f'$ 与源空间上的自守形式 $y,y'$。假设 $2|n|<|m|$，$f$ 满足库中洁净条件 `IsClean`，且 $y,y'$ 属于 `S.rapidFunctions`，即快速衰减自守形式。记 $R(g)$ 为右平移，$\omega_{1,b}$ 为相应 Weil 表示，$\langle\cdot,\cdot\rangle_S$、$\langle\cdot,\cdot\rangle_T$ 为库中的 Petersson 内积，则
-
-$$
-k(g)=\langle f',\omega_{1,b}(g,1)f\rangle\,\langle y',R(g)y\rangle_S
-$$
+设 $E$ 带有所引库的域、CM 型及 Weil 数据结构，$n,m$ 为有限指标类型，$S=\operatorname{Space}(E,n,s)$、$T=\operatorname{Space}(E,m,t)$ 为相应空间。取自守特征 $a,b$、Schwartz 数据 $f,f'$ 与源空间上的自守形式 $y,y'$。假设 $2|n|<|m|$，$f$ 满足库中洁净条件 `IsClean`，且 $y,y'$ 属于 `S.rapidFunctions`，即快速衰减自守形式。记 $R(g)$ 为右平移，$\omega_{1,b}$ 为相应 Weil 表示，$\langle\cdot,\cdot\rangle_S$、$\langle\cdot,\cdot\rangle_T$ 为库中的 Petersson 内积，则 $k(g)=\langle f',\omega_{1,b}(g,1)f\rangle\,\langle y',R(g)y\rangle_S$
 
 在 $U(S)(\mathbb A)$ 上可积，且参数为 $a,b$ 的 theta 提升满足
 

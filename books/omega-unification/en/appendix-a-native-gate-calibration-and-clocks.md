@@ -181,8 +181,7 @@ To distinguish the change-of-line shells, register the addresses so that the res
 On the identity seed, the relative rotor's scalar fidelity is $\kappa=(1-d_H/2)^2$. With $H=\{r\equiv1\bmod16\}$ and $K=\{r\equiv1\bmod4\}$, write $\kappa=1_H+\tfrac14 1_{K^{\mathrm c}}$. Let $S$ be the sum of the six characters modulo $16$ other than the principal character and $\chi_4$. Orthogonality gives $S=8\,1_H-1-\chi_4$, so
 
 $$
-\kappa=\frac14+\frac18S,\qquad
-\kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
+\kappa=\frac14+\frac18S,\qquad \kappa^2=\frac5{32}+\frac3{32}\chi_4+\frac18S.
 $$
 
 The parity character $\chi_4$ cancels in the mean fidelity and survives in the second moment. Under the same smoothed arithmetic weights, the deviation of the mean from $1/4$ is at most $\sqrt6/8$ times the Euclidean norm of the corresponding six values $W_\chi/W_0$, with each character lifted to modulus $128$. The weight bound above gives $O(X^{-1/2})$. At $X=4096$, rational enclosures place the mean deviation between $-0.001568299$ and $-0.001568298$. [Residue labels and fidelity moments](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)

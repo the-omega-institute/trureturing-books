@@ -31,6 +31,10 @@ $$
 Topology-preserving local retriangulations that replace a cluster of four-simplices sharing interior faces by the complementary subdivision (such as $1\to 5$ and $2\to 4$ moves) are called four-dimensional **Pachner moves**; comparing partition probabilities across independent moves identifies the bare couplings $(b, s)$.
 :::
 
+::: {.viz src="curvature-and-vacuum" preset="hinge-deficit" height="500"}
+Vary the number of equilateral four-simplices around a hinge. Going from four to five turns the gap in its normal section into an overlap and reverses the sign of the deficit. [Watch the chapter film](ch10-s03-finite-hinge-loads.md#watch-deficit-angles-and-spin-two).
+:::
+
 [@def-ou-ch10-regge-action] immediately enforces an identifiability law that is easy to overlook: in any conditional ensemble with fixed $(V, K)$, the factor $\exp[-sV - bK]$ cancels identically in normalization. Even complete knowledge of all normalized matter spectra inside that conditional ensemble leaves $(s, b)$ completely unconstrained, and fixing only the volume still leaves $s$ unidentifiable. Extracting bare $G$ and $\Lambda$ therefore requires comparing partition weights across geometries with different $(N_4, N_2)$.
 
 ::: {.example #ex-ou-ch10-pachner-and-dual-walks title="Inverting Bare Couplings via Two Pachner Moves and Full-Spectrum Walk Resolution"}

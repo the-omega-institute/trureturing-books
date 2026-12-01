@@ -21,12 +21,12 @@ $$
 
 where $a, b, c \in \{0, 1, 2\}$ are $SU(3)_c$ color indices, $i, j, k, l \in \{0, 1\}$ are $SU(2)_L$ weak-isospin indices, and $\alpha, \beta, \gamma, \delta \in \{0, 1\}$ are left-handed spinor indices. Its total hypercharge is $3\cdot \tfrac{1}{6} - \tfrac{1}{2} = 0$, and it carries $\Delta B = \Delta L = 1$.
 
-Moreover, on a low-energy spectrum with one Higgs doublet $H$, all standard Yukawa couplings, and the Weinberg neutrino-mass operator $(LH)^2$, let $(q, l, h)$ denote the generation-universal $\mathbb{Z}_3$ charges of the left quark doublet, left lepton doublet, and Higgs doublet. Fixing conjugate singlets by Yukawa invariance and enforcing $2(l + h) \equiv 0 \pmod 3$ (so $l \equiv -h$) from the Weinberg operator yields the complete classification of generation-universal $\mathbb{Z}_3$ charges:
+Moreover, on a low-energy spectrum with one Higgs doublet $H$, all standard Yukawa couplings, and the Weinberg neutrino-mass operator $(LH)^2$, let $(q, l, h)$ denote the generation-universal $\mathbb{Z}_3$ charges of the left quark doublet, left lepton doublet, and Higgs doublet. Fixing conjugate singlets by Yukawa invariance and enforcing $2(l + h) \equiv 0 \pmod 3$ (so $l \equiv -h$) from the Weinberg operator yields the complete classification of generation-universal $\mathbb{Z}_3$ charges: $X \equiv h(2Y - B) + q(3B) \pmod 3$.
 
-$$
-X \equiv h(2Y - B) + q(3B) \pmod 3.
-$$
+:::
 
+::: {.viz src="phase-readouts" preset="baryon-triality" height="500"}
+Set $h=1$ and step through the integer $\Delta B$ of a hypercharge-neutral colour singlet. Its phase returns to $1$ every third step, marking the sectors allowed by triality.
 :::
 
 ### 9.1.1 Thirty-Six Nonzero Grassmann Monomials and Inverse Unidentifiability
