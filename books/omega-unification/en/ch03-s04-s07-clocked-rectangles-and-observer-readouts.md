@@ -444,6 +444,14 @@ $$
 $$
 To enclose the right side, assign each tabulated ordinate an interval of radius $3\times10^{-9}$ and take the smaller lower bound for its two neighboring gaps. The least tabulated gap exceeds $0.01470146$, and the sum uses the individual $g_j$ for each row. For example, a scan to $R=100$ places the coincidence probability in $[J_R-0.002335,J_R]$. This bounds the bias from finite scan length. Sampling error in estimating $G$ depends on the experimental preparation. [Odlyzko’s zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+`ARGUED` A single delay measures the reuse probability $\rho$ in the reuse-or-independent-redraw preparation. Keep the geometric angle $\theta$ fixed across trials and allow each trial its own affine clock drift. Let $I$ be the unit complex number from the three exposures. The preceding calculation gives $|\mathbb E I|=\rho+(1-\rho)|F(s)|^2$. The signed zero weights are symmetric, so $F(s)=S(s)/Z$. Set $s_*=pT=\log 8+d_*$, where $0.02089<d_*<0.02090$ is the first positive offset that gives a zero of the window centered at $\log 8$. Then $S(s_*)=0$ and $|\mathbb E I|=\rho$. Average the complex readings before taking their modulus. This eliminates the unknown fixed geometric phase. Independent draws can land on the same ordinate, yet their total complex mean vanishes at this delay. [Sign change of the prime-power window](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+At the nominal setting $s_0=\log 8+0.020895$ the error $|s_0-s_*|$ is less than $5\times10^{-6}$. For $|s-s_0|\le10^{-4}$ the only contributing prime power is $8$, whose term has slope $20\log 2/\sqrt 8$. For the background kernel $A(x)$ of the preceding section, $s<2.101$, $s-\eta>2$ and $-A'(x)=A(x)(1/2+2/(e^{2x}-1))$ give $0<B'(s)<0.08$. Consequently $|S'(s)|<5$. With $Z>1.6663$ this gives
+$$
+0\le|\mathbb E I|-\rho\le (1-\rho)\left(\frac{5|s-s_*|}{1.6663}\right)^2 .
+$$
+The bias is below $2.26\times10^{-10}$ at $s_0$ and below $10^{-7}$ with an additional delay error of up to $10^{-4}$. The latter bound also covers overall timing jitter independent of the draws and the reuse decision, provided the exposures retain the proportions $0,pT/q,T$ and $\theta$ stays fixed across trials.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
