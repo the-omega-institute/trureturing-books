@@ -320,3 +320,54 @@ For $(2,5,10,20)/23$ at $K=9$ the integer evaluation matrix on that support has 
 **Inversion-symmetric outcomes.** For laws invariant under $g\mapsto g^{-1}$, the generic 3192-point support has 1597 inversion classes, including the two self-inverse endpoints. At $K=7$, inversion-even monomials have dimension $8^4/2$ before quotienting by the sphere equation. Its multiples by even monomials of separate degree at most five remove $6^4/2$ dimensions, giving rank at most 1400. For the same rational seed, at $K=8$ the integer evaluation on inversion classes has rank 1597 modulo 65521. Thus eight is the exact generic minimum in this symmetric class. In a genuine positive autocorrelation $UV^{-1}$ with $U,V$ independently sampled from one native law, the Jacobian at root weights proportional to $1+(i^3\bmod101)$ on the lexicographically ordered numerators gives local output dimension at least 276. A common fundamental mean leaves local dimension 275, while the $K=4$ inversion-even readout has affine dimension at most 272. This yields five as a lower bound in the genuine calibrated autocorrelation class, with eight as its upper bound.
 
 The rank computations enumerate the signed Hurwitz units as the eight coordinate vectors of both signs and the sixteen half-coordinate sign vectors. Multiply their numerators, scaled by two, on both sides of $(2,5,10,20)$ and deduplicate the results. For the inverse-product support, multiply every resulting numerator by each conjugate numerator and deduplicate again. The evaluation columns are all monomials with exponents from $0$ through $K$ in each coordinate. Gaussian elimination modulo the prime 65521 suffices, since normalization rescales each column by a nonzero number over the reals. In the symmetric case keep inversion-even columns and one row per inversion pair. For the Jacobian, the column at a root numerator sums the weights of all partner roots whose product with its conjugate lies in the indexed inversion class. Subtract one fixed column from each other column to impose zero total change in root mass. This matrix has modular rank 276.
+
+## Actual microscopic normal loops generate two different signed-frame limits {#ou-actual-microloop-spin-limits}
+
+`MODEL` On a compact regular normal band, retain the actual normal clock $-\log(N\cdot P)$ and the coherent signed frame. For a local oriented tangent plane at $N$, use the actual normal triangle
+
+$$
+N\to P=cN+s u\to Q=cN+s v\to N,\qquad c=\frac{1-r^2}{1+r^2},\quad s=\frac{2r}{1+r^2},
+$$
+
+where $u,v$ are orthogonal unit tangents. All its shortest normal arcs lie in a slightly larger regular band for sufficiently small $r$. The inverse Gauss map supplies the corresponding actual body paths. In the quaternion gauge that sends $N$ to $1$, the chronological left rotor numerator is
+
+$$
+(1+\bar Q)(1+Q\bar P)(1+P)=2[(1+c)^2+s^2 uv].
+$$
+
+Its positive unit normalization is $\exp(uv\,\phi_r)$ with $\phi_r=\arctan(r^2)$. Reversal gives the exact inverse signed factor. Divide each of the three normal great-circle legs into $M$ equal-angle subarcs. Normal-geodesic transport preserves the full signed rotor under subdivision, while its measured elapsed clock becomes
+
+$$
+\tau(r,M)=M[-2\log\cos(\alpha_r/M)-\log\cos(\beta_r/M)],\quad
+\alpha_r=2\arctan r,\quad\beta_r=\arccos(c^2).
+$$
+
+In particular $\tau=(8r^2/M)(1+O(r^2)+O(r^2/M^2))$.
+
+**Continuous signed fiber diffusion.** Use a persistent finite absolute zero mark $\lambda>0$ and a gain $\kappa>0$. At each loop choose one of the three coordinate planes in the current oriented frame and either direction, with probability $1/6$ each. For a diffusivity $D>0$ choose $M=\max(1,\lceil48D/r^2\rceil)$, so $\phi_r^2/(6\tau)\to D$. If $X_j$ are the vector fields of right translation by the unit imaginary quaternions, the transition of any smooth test divided by its loop time satisfies
+
+$$
+\frac{T_r-I}{\tau} f=\frac{\phi_r^2}{6\tau}\sum_{j=1}^3 X_j^2 f+O(\phi_r^4/\tau).
+$$
+
+The embedded quaternion increments have drift and second moment $O(\tau)$ and maximum size $O(\phi_r)$. The stopped-increment second moment is bounded by $C(u+\tau+(u+\tau)^2)$ on intervals of duration $u$. Martingale tightness and the unique compact smooth diffusion with generator $D\sum X_j^2$ give continuous path convergence. At $D=\kappa\lambda/3$ the fundamental signed representation has energy $\kappa\lambda$ because $\sum X_j^2 q=-3q$. Higher irreducibles of degree $m$ have energy $D m(m+2)$.
+
+These paths have exact rational approximations. Choose the horizontal grid and loop vertices in the same rational normal norm class. In the rational-unit chart take $N=(z,\rho v)$, with rational $z$ and $\rho>0$ satisfying $z^2+\rho^2=1$, and rational unit direction $v$. Its actual projective body ray is $[(\rho-z)+(\rho+z)v]$. The sign of $z$ can vary across the band. Dense rational circle and sphere coordinates permit a perturbation of every subdivision vertex by at most $r^8$, retaining the exact rational root. Adjacent coherent signed factors and the log clock are uniformly Lipschitz on the acute compact carrier, so the loop factor and clock errors are $O(Mr^8)=o(\tau)$. Exact reversals give inverse signed factors. Over $O(\tau^{-1})$ loops the cumulative error vanishes. The rational tangent matrices and integer quaternion numerators with positive normalization tags specify the action even on real frame coordinates.
+
+For a moving base, replace the horizontal grid's nominal radial centers by symmetric rational circle pairs within $O(h^5)$ of the original centers, and use the same rational angular rotations. Its mass and conductance approximations have the preceding horizontal limit. Each lifted edge test or clock perturbation changes its generator or drift by $O(h^3)$ since rates are $O(h^{-2})$. The number of horizontal departures in bounded recorded time is $O_{\mathbb P}(1+h^{-2})$: at each departure a radial move of clock at least $c h^2$ has probability bounded below. A compatible signed lift converges by the continuous double-cover path-lifting property. The two rational normal charts $\mathbb Q^4$ and $(\mathbb Q/\sqrt2)^4$ are both dense, but a nonzero vector in one cannot be moved into the other by a rational matrix. Chart compatibility is required at each finite rational edge.
+
+Allocate fraction $\alpha\in(0,1)$ of elapsed time to the horizontal diffusion. After a horizontal edge of recorded duration $\sigma_j$, append $\lfloor(1-\alpha)\sigma_j/(\alpha\tau)\rfloor$ vertical loops with $D=\kappa\lambda/[3(1-\alpha)]$ and $\tau=o(h^2)$. The accumulated rounding-clock loss is $o_{\mathbb P}(1)$ by the departure bound. The vertical choices use the current oriented frame, so their ideal right actions commute with the horizontal left transports and the independent vertical walk. Actual spin and clock errors vanish by the preceding telescoping estimate, and intra-loop displacement is $O(r)$. The time allocation converges uniformly on bounded intervals, giving the actual full continuous position/frame limit with generator
+
+$$
+\alpha\mathcal L_H^N+\frac{\kappa\lambda}{3}\Delta_{\mathrm{Spin}(3)}.
+$$
+
+**A signed Haar jump from actual closed paths.** At each small rational $r$ use the lazy two-triangle word law with mass $1/2$ on the triangle followed by its inverse, and mass $1/12$ on each pair of same-axis same-orientation triangles for the six oriented coordinate choices. The six noncentral increments are $\exp(\pm2\phi_r e_j)$. For small nonzero rational $r$, twice the cosine of $2\phi_r$ is rational strictly between one and two. A finite-order angle would make it a rational algebraic integer, so the rotations generate dense axis circles, hence all of $\mathrm{Spin}(3)$. On any nontrivial irreducible representation the lazy symmetric average has spectrum in $[0,1)$ since a unit eigenvalue would imply a vector invariant under all generators. Consequently sufficiently long finite convolution words tend weakly to signed Haar, by Peter–Weyl. Each sample has the same number of original acute normal arcs.
+
+Choose increasingly well-mixed words and subdivide every constituent normal arc enough that the entire word's recorded clock tends to zero. Round vertices in the compatible rational chart with total spin and clock errors tending to zero. The actual excursion stays $O(r)$. At each fixed finite $\lambda$, insert these independent actual bursts at the next horizontal vertex after arrivals of an independent Poisson process of intensity $\kappa\lambda$ in horizontal time. Keep all arrivals and their order. On bounded time intervals the count is finite almost surely. The added clock and the snap-to-vertex error tend to zero, and the conditional endpoint laws tend to Haar in the compact group metric. The completed-burst path converges in the Skorokhod $J_1$ topology after each burst is represented by its completion jump. The continuously interpolated physical frame has the same deterministic finite-dimensional limits and convergent indexed burst pre/post states and times. The limit has generator
+
+$$
+\mathcal L_H^N+\kappa\lambda(\Pi_{\mathrm{Haar}}-I).
+$$
+
+The two limits are reversible for the normal-time stationary base law and conditional signed Haar. They give nonnegative ordinary chronological reflection pairings in the stationary limit. For the fundamental signed mode their additional energy is $\kappa\lambda$. The full persistent RH occurrence law then gives the exact Euclidean factor $\mathbb E e^{-\kappa\Lambda t}$ and its reconstructed real-time cosine after removing geometric energy. The Brownian and jump modes have different higher representation energies. The specified mark-dependent variance and burst intensity are preparation laws. The actual normal metric and logarithmic overlap clock determine the geometric transport of every implemented path. Both constructions use diverging physical path variation as resolution increases. For example, at fixed finite mark the Brownian loops have length of order $r$ per loop, elapsed time of order $r^4$, and total elementary count of order $r^{-6}$ over a fixed positive vertical time. A finite fixed physical arclength rate cannot implement this same vertical limit.
