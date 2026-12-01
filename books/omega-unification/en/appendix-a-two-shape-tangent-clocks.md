@@ -93,6 +93,24 @@ For $m=0$ the normalized coefficient $A_0(r)/r^2$ is invariant under scaling by 
 
 Each solution extends continuously to zero at the origin. Taking half the difference $[F(x,y)-F(-x,-y)]/2$ extracts $ux+vy$. If all readings in a punctured neighborhood of the origin are nonnegative, a nonzero linear term would dominate the squared length for small displacements in the opposite direction. Thus $u=v=0$ and $c\ge0$.
 
+## How far can a resampled variance hide a signed-clock difference? {#ou-clock-random-variance-moment-bound}
+
+`ARGUED` Let $A=\ell_1+\ell_2>D=|\ell_1-\ell_2|\ge0$ for two positive leg lengths. One signed clock is equally likely to be $\pm A$. The two-read clock is equally signed at each magnitude and assigns probability $1-q$ to magnitude $A$ and $q>0$ to $D$. At scale $\epsilon$, add independent Gaussian noise with variance $1+\delta\epsilon^2$. Each record draws a new independent $\delta$ from an unknown law on $[-c,c]$. The two preparations can use different laws. Compare errors uniformly over each preparation's allowed variance laws.
+
+Put $v=\epsilon^2u^2/2$, $C_A(v)=\cosh(A\sqrt{2v})$ and $C_D(v)=\cosh(D\sqrt{2v})$, interpreted by their entire power series. Removing the standard Gaussian factor from the observed moment generating functions leaves
+
+$$
+F_A(v)=C_A(v)M_A(v),\qquad F_B(v)=[(1-q)C_A(v)+qC_D(v)]M_B(v),
+$$
+
+where $M_A,M_B$ are the variance-parameter moment generating functions. They are entire for bounded $c$. Equality of the observed laws would extend the equality $F_A=F_B$ to all complex $v$. At $v_0=-\pi^2/(8A^2)$ the factor $C_A$ is zero, while $C_D(v_0)=\cos(D\pi/(2A))>0$ and $M_B(v_0)>0$. The exact signed-clock laws therefore differ at any bounded variance half-width.
+
+For finite moments the width can trade off against the order. A standard Brownian motion started at $D$ has exit time $\tau$ from $(-A,A)$ with Laplace transform $C_D(v)/C_A(v)$ for $v\ge0$. This follows from solving $f''=2vf$ with value one at both boundaries. Let $W$ be zero with probability $1-q$ and have the law of $\tau$ with probability $q$. For any finite $k$, positive Gaussian quadrature gives a finite law $\widetilde W$ on $[0,L]$ with the same first $k$ moments. Take $c=L/2$, $\delta_B=c$, and $\delta_A=c-\widetilde W$. The exit-time identity now makes $F_A,F_B$ agree through $v^k$, giving exact matching through order $2k$ in the noisy clock. For equal legs and $q=1/4$, a two-node rule matches through order six at sufficient $c\simeq4.9698775$.
+
+For a fixed $c$, the first unattainable match gives the trial order. Let $S_A(k),S_B(k)$ be the feasible vectors with entries $\epsilon^{-2j}\mathbb E H_{2j}(Y)$ for $1\le j\le k$, using probabilists' Hermite polynomials. The generating functions make entry $j$ equal to $(2j)!2^{-j}[v^j]F_A(v)$ or its $B$ counterpart. The sets are compact and convex because these coordinates are affine functions of the moments of a probability law on $[-c,c]$. There is a first finite $k$ for which the sets are disjoint. Otherwise compactness of the allowed law pairs would produce a pair matching every coefficient, contradicting the spectral zero.
+
+Among pairs matching the first $k-1$ coordinates, let $\Delta$ be the smallest absolute gap at coordinate $k$. Compactness and disjointness give $\Delta>0$, and convexity fixes the sign of the gap. The first trial count for target error $\Phi(-z)$ is $4(2k)!z^2\epsilon^{-4k}/\Delta^2$. For the upper bound, separate the compact convex difference set from the point a distance $\xi>0$ below its nearest positive intersection with the last coordinate axis. The separating normal has a positive last coefficient and can be normalized to one. Its Hermite score weights coordinate $j$ by $\epsilon^{2(k-j)}$, yielding a mean gap at least $(\Delta-\xi)\epsilon^{2k}$ and limiting variance $(2k)!$. The scalar normal threshold gives the upper bound as $\xi\downarrow0$. A fixed pair attaining $\Delta$ gives the matching lower bound. Its single-reading chi-squared distance has leading term $\epsilon^{4k}\Delta^2/(2k)!$, from the first unmatched Hermite coefficient, and the independent likelihood ratio gives the normal error limit.
+
 ## How do native words prepare the two shapes? {#ou-two-shape-native-preparation}
 
 `CERT` Start from a rational homogeneous spinor $q=(1,t,\sigma s,\sigma ts)$, normalize for observation, and choose $\sigma=\pm1$. Apply the $i$ and $j$ half-turns in order using conjugating gate words $(1,33)$ and $(1,65)$. The $k$ half-turn word $(1,14)$ gives the direct endpoint. Prescribe a short round great-circle arc between consecutive half-turn endpoints. The normalized endpoint inner products of the three arcs are
