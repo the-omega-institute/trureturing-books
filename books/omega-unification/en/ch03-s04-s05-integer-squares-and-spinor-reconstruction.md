@@ -342,6 +342,15 @@ A single channel loses its leading signal at each nonzero multiple of $2\pi$ in 
 
 For sampling in place of the full catalogue, take $n$ independent records per channel and multiply the sample phase mean by $-2\pi N(H)/(HW_Q)$. A unit phase has variance at most one, so the root mean square error of each complex input is $O_m(\log H/\sqrt n)$. If $n/(\log H)^2\to\infty$, both inputs converge in probability to the required values, and selection by their larger modulus consistently recovers the signed drift on each fixed bounded range.
 
+The bounded drift range matters when the two channels have finite precision. Put $\alpha=\log23/\log13$. There are infinitely many $k\ge1$ and integers $l$ with $|k\alpha-l|<1/k$ by rational approximation of an irrational number. At the two opposite drifts $s=\pm s_k$, with $s_k=2\pi k/\log13$, the $13$ channel vanishes for both signs. In the $23$ channel their limiting complex readings differ by
+$$
+2|\Im F(2\pi k\alpha)|=\frac{2(1-\cos(2\pi k\alpha))}{2\pi k\alpha}
+<\frac{2\pi}{\alpha k^3}.
+$$
+Here $1-\cos(2\pi k\alpha)\le(2\pi(k\alpha-l))^2/2$. An instrument allowing absolute error $\pi/(\alpha k^3)$ on each complex input can give the midpoint of the two readings for either drift. For $k=9$, $l=11$, the actual separation in the $23$ channel is about $2.17449\times10^{-6}$. Thus any fixed positive error admits opposite signs that the two channels cannot distinguish over the whole real line.
+
+This comparison also has a finite-height regime. The preceding partial summation bound controls the difference between each normalized catalogue sum and $F$ by $O_m((1+k)\log(2+H)/H)$ at both signs. Along the approximants above, if $k\to\infty$ and $k^4\log H/H\to0$, the two normalized catalogue vectors still differ by $O_m(k^{-3})$ in the maximum of the two channel distances. The two physical gains $m\pm s_k/H$ then remain positive.
+
 ### Can the same exact lag occur for infinitely many rational preparations? {#square-ou-rational-clock-doubling}
 
 `ARGUED` Keep $c=(Q-1)/(Q+1)$ and a positive slope $X$ satisfying the [two-square test](#square-ou-rational-clock-ratios). Write $x=X^2$, $D=2X\sqrt{x+1}\sqrt{x+c^2}$ and form
