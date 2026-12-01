@@ -151,6 +151,24 @@ $$
 
 The coefficient of $z^{j-1}$ in $1/F_n$ is $\binom nj/n^j$ for odd positive $j\le n$. For $j\ge3$ each such coefficient increases strictly once it appears. Thus $F_1=F_2=1$. With a single interior observation the polygon simply retraces its first segment. Two interior times already give $F_3=1/(1+z^2/27)$, while four segments give $F_4=1/(1+z^2/16)$. For fixed $z>0$, each extra segment from $n=2$ onward strictly decreases the mean polygonal phase, with limit $F(z)=z/\sinh z$. Expanding $n\log(1\pm z/n)$ gives $F_n/F=1+z^2/(2n)+O(n^{-2})$. The finite-slice bias consequently has a definite sign and a calculable convergence rate.
 
+<a id="ou-native-bridge-weil-prime-trace"></a>
+
+**How does the same closed-loop area phase appear on the Riemann-zero side and the prime side?** In the [planar bridge](#ou-native-brownian-bridge-area), the mean phase at a signed zero ordinate $\gamma$ is $h_b(\gamma)$, where $h_b(t)=bt/\sinh(bt)$, $h_b(0)=1$, and $b=|g|T\sqrt{\det\Sigma}/2$. Use the book's [frozen classical RH declaration](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) to write the nontrivial zeros as $1/2+i\gamma$, with multiplicity. Set $Z_b=\sum_\gamma h_b(\gamma)$, including both signs. For every positive $b$ this sum converges absolutely by exponential decay and the zero count $O(Y\log Y)$. It is the unnormalized spectral trace obtained by adding the mean of each mode.
+
+`ARGUED` Take $0<b<2\pi$. In the convention $\widehat h(x)=\int_{\mathbb R}h(t)e^{-ixt}dt$, the transform is $\widehat h_b(x)=(\pi^2/2b)\operatorname{sech}^2(\pi x/(2b))$. This is the transform pair for the signed-area density of a closed bridge and also follows from the Fourier integral of the squared hyperbolic secant. The nearest poles are at distance $\pi/b>1/2$ from the real axis. Inserting this test in the Guinand–Weil explicit formula and using $h_b(i/2)+h_b(-i/2)=b/\sin(b/2)$ gives
+
+$$
+Z_b=\frac{b}{\sin(b/2)}
++\frac1{2\pi}\int_{\mathbb R} h_b(t)
+  \bigl[\Re\psi(1/4+it/2)-\log\pi\bigr]dt
+-\frac{\pi}{2b}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+ \operatorname{sech}^2\!\left(\frac{\pi\log n}{2b}\right).
+$$
+
+Here $\psi=\Gamma'/\Gamma$ and $\Lambda(p^k)=\log p$, with $\Lambda$ zero at other integers. The last term converges absolutely since $\pi/b>1/2$. The same area reading thus assigns an explicit positive smoothing weight to each prime power. [Explicit formula and Fourier convention](https://arxiv.org/pdf/1309.1526)
+
+At $b=\pi/4$, the subtracted prime term becomes $8\sum_{n\ge2}\Lambda(n)n^{7/2}/(1+n^4)^2$. For an integer cutoff $X\ge2$, using $\Lambda(n)\le\log n$ and an integral comparison bounds the omitted magnitude between zero and $8X^{-7/2}(2\log X/7+4/49)$. At $X=10000$ the sum includes $1280$ prime powers, with a prime tail below $2.18\times10^{-13}$. As a numerical check, the right side at this cutoff is approximately $0.0006748367059953$, while the first $25$ pairs of zeros on the left give approximately $0.0006748367059726$. The analytic estimate concerns the omitted prime terms. The displayed decimals are numerical evaluations.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
