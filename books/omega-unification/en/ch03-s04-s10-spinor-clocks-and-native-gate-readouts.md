@@ -312,6 +312,20 @@ $$
 
 This gap is positive at every $t>0$. If the endpoint is independently redrawn before each binary measurement, the joint law of the four outcomes is again determined by the individual means. Thus four readings of the same random endpoint are minimal for distinguishing these two exactly composable clocks in the stated readout model.
 
+<a id="ou-native-sampled-lift-kernel"></a>
+
+**How much of a hidden lift survives a gap in the ray record?** `MODEL` Start at a signed Hurwitz unit $x$. At each step draw uniformly among native addresses whose action has signed overlap $1/2$ with the current state. The $24$ units are the eight signed coordinate vectors and the sixteen vectors $(\pm1,\pm1,\pm1,\pm1)/2$. Each vertex has eight neighbors of overlap $1/2$. Trying the $64$ bilateral gates shows that exactly three addresses reach each neighbor. Every accepted step costs $K\log2$. For a reachable ray $[y]$ after $m\ge1$ steps, the signed output is $\sigma y$ for a chosen representative $y$. Its conditional mean sign is
+$$
+\mathbb E[\sigma\mid x,[y],m]=2^{2-m}\,x\cdot y.
+$$
+In particular a return to $[x]$ after three steps has probability $1/4$ of ending at $-x$. After $m\ge2$ steps this conditional probability is $(1-2^{2-m})/2$. The signed start, sampling rule and elapsed step count are part of this inference.
+
+`ARGUED` Let $A$ be the adjacency matrix of the overlap-$1/2$ graph and $J$ exchange antipodes. For fixed $x,y$, let $S_m,D_m$ be the sum and difference of the entries of $A^m$ from $x$ to $y,-y$. The ray graph has three parts of four vertices each. The coordinate rays form one part. Among rays with all components $\pm1/2$, their sign product gives the other two parts. A ray has one lifted neighbor over each ray outside its part and none inside. For $m\ge1$, diagonalizing this complete tripartite adjacency gives $S_m=(8^m+2(-4)^m)/12$ within a part, and $S_m=(8^m-(-4)^m)/12$ across parts. Indeed the constant mode has eigenvalue $8$, the two independent differences of part means have eigenvalue $-4$, and vectors with zero mean in every part are killed in one step.
+
+For the signed difference, counting two-step neighbors gives $(A^2-2A-8I)(I-J)=0$. This identity can be checked from the displayed $24$ vertices by counting their common neighbors: the differences between targets $y$ and $-y$ are $8,2,0,-2,-8$ for $x\cdot y=1,1/2,0,-1/2,-1$, respectively. Hence $D_{m+2}=2D_{m+1}+8D_m$ with the directly known $D_0,D_1$. At $y=x$ this yields $(4^m+2(-2)^m)/3$, at $x\cdot y=1/2$ it gives $(4^m-(-2)^m)/6$, and at $x\cdot y=0$ it gives zero. Negating $y$ changes the sign. Division by $S_m$ gives the conditional mean.
+
+If exact rays are retained at several gate boundaries, choose representatives $y_0=x,y_1,\ldots,y_k$ and let $m_j$ be the positive number of steps across gap $j$. For a record of positive probability the final sign, relative to $y_k$, has conditional mean $\prod_{j=1}^k 2^{2-m_j}(y_{j-1}\cdot y_j)$. The chance of the next ray is the same from either starting lift, so successive conditional sign means multiply by the Markov property. Changing any intermediate representative changes two signs in this expression. In particular one observed pair of orthogonal rays erases the terminal sign bias, while observing every boundary recovers the lift exactly.
+
 `ARGUED` The same depth of four readings also recovers an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
 
 $$
