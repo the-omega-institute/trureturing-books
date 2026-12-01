@@ -1,4 +1,4 @@
-# 有限温转移谱的辨识与误差 {#sec-ou-appa-transfer-spectrum}
+# H.2 有限温转移谱的辨识与误差 {#sec-ou-appa-transfer-spectrum}
 
 谱的可辨识性取决于读数怎样度量误差。先用第 3.2 节与蒙哥马利受限频带配对统计相容的单区间占据，比较均方谱误差与最大分位误差。随后从共同重质量证书的六极点合成中心出发，说明固定时间转移矩阵及两局域源时，可以从哪些读数恢复谱线、跃迁端点与相对能级。[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [六极点合成中心](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
 
@@ -240,6 +240,10 @@ $$
 $$
 
 此和在开右半平面给出解析函数，由可和概率权重延至连续边界值。在时间 $it$ 处的实部即为 $C(t)$。等价地，在平方可和谱空间上取正乘法 Hamiltonian $H_\Gamma(\lambda)=\lambda$ 及坐标 $\sqrt{p_\lambda}$ 的向量，其实时酉关联的实部为 $C(t)$。正能量处方给出了这一指定谱观测的精确时间延拓。
+
+### 同斜率的零点谱反射 {#ou-same-tilt-zero-reflection}
+
+将同一只钟按正斜率 $r$ 向实时方向倾斜，一端取共轭时的反射矩阵仍是 Gram 矩阵。两端使用同号斜率时，最低层可使反射读数出现负值。[零点谱的证据与有限曝光](appendix-a-window-cutoffs-and-path-memory.md#ou-tilted-zero-reflection-shutters)
 
 一种联合原生模型取固定增益 $\kappa>0$ 及分块转移 $T=P^2$。在乘积 Hilbert 空间上，$T\otimes e^{-a\kappa H_\Gamma}$ 为正，且在谱支撑上的能量为 $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$。另一种联合模型在整条路径上保留同一零点虚部，以实际对数内积钟 $\tau(X,Y)=-\log((X\cdot Y)/N)$ 重加权每条锐角边。对于绝对虚部 $\lambda$，将 $w(u)$ 替换为 $w(u)e^{-\kappa\lambda\tau(X,Y)}$。由于此权重仅依赖内积，条件原生转移 $P_\lambda$ 仍在各轨道对称且已归一化。沿用完整谱概率及轨道测度，扩大后的持久谱标签载体具有自伴压缩 $\bigoplus_\lambda P_\lambda$。两指令的正转移为 $\bigoplus_\lambda P_\lambda^2$，反射配对为各标签上的和 $\sum_\lambda p_\lambda\|P_\lambda g_\lambda\|^2$。隐藏标签的观测也保持非负。Pell 轨道上各条件类反差在分块前仍有特征值 $-1/2$，分块后为 $1/4$。两种构造明确指定了谱与路径的耦合。将重构分块时间物理认同为可变边时长之和，还需进一步构造其时间演化。
 

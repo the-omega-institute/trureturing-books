@@ -1,4 +1,4 @@
-# CM 素数误差、显式公式与 Weil 正性
+# I.3 CM 素数误差、显式公式与 Weil 正性
 
 [Hecke 边界](appendix-b-hecke-frontier.md#sec-ou-appb-cubic-hecke)把 $K=\mathbb Q(\sqrt{-23})$ 的非平凡三阶类角色诱导为 $S_3$ 的二维标准表示 $\rho$。本节沿用其惯性不变空间上的幂迹 $b_\rho(p,m)$，并把同一零点障碍写成素数误差、平滑显式公式与 Weil 二次型。它接续[紧凑证明的算术接口](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，所有新增分析均为手工推导（`ARGUED`），不把 Dirichlet GRH 的已知范围扩大到这些不可约 CM 因子。
 

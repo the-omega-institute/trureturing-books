@@ -1,4 +1,4 @@
-# Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
+# H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
 What spectral readings can identify depends on how their errors are measured. The single occupied interval in §3.2, compatible with Montgomery’s restricted-band pair correlation, gives a comparison between root-mean-square and maximum quantile errors. The six-pole synthetic center of the common heavy-mass certificate then illustrates which readings recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources. [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Six-pole synthetic center](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
 
@@ -240,6 +240,10 @@ $$
 $$
 
 The sum defines an analytic function on the open right half-plane, with continuous boundary values by the summable probability weights. Its real part at time $it$ is $C(t)$. Equivalently the squared-summable spectral space has positive multiplication Hamiltonian $H_\Gamma(\lambda)=\lambda$ and vector with coordinates $\sqrt{p_\lambda}$. Its real-time unitary correlation has real part $C(t)$. The positive-energy prescription gives a precise time continuation for this specified spectral observable.
+
+### Reflecting the zero spectrum at a common tilt {#ou-same-tilt-zero-reflection}
+
+Tilt the same clock toward real time with positive slope $r$. With conjugation at one end the reflection matrix remains a Gram matrix. Applying the same slope at both ends allows the lowest level to give a negative reflection reading. [The spectral argument and finite exposures](appendix-a-window-cutoffs-and-path-memory.md#ou-tilted-zero-reflection-shutters)
 
 One joint native model uses a fixed gain $\kappa>0$ and the blocked transfer $T=P^2$. On the product Hilbert space, $T\otimes e^{-a\kappa H_\Gamma}$ is positive and has energy $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$ on the spectral support. A different joint model retains the same ordinate throughout each path and reweights each acute edge by its actual logarithmic overlap clock $\tau(X,Y)=-\log((X\cdot Y)/N)$. For an absolute ordinate $\lambda$, replace $w(u)$ by $w(u)e^{-\kappa\lambda\tau(X,Y)}$. The conditional native transition $P_\lambda$ is again symmetric and normalized on each orbit, since the weight depends only on the overlap. With the same full spectral probabilities and orbit measure, the enlarged persistent-mark carrier has self-adjoint contraction $\bigoplus_\lambda P_\lambda$. Two native instructions have the positive transfer $\bigoplus_\lambda P_\lambda^2$. Its reflection pairing is the sum over the marks of $p_\lambda\|P_\lambda g_\lambda\|^2$. This remains nonnegative for observations that hide the mark. Each conditional class contrast on the Pell orbit still has eigenvalue $-1/2$ before blocking and $1/4$ afterward. Both constructions specify the spectral and path couplings explicitly. A physical identification of the reconstructed block time with the sum of variable edge durations requires an additional time construction.
 

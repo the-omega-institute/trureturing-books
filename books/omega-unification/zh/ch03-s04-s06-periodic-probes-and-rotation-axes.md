@@ -1,8 +1,8 @@
-# 3.4.1.1.6 周期探针与旋转轴
+# G.4 周期探针与旋转轴
 
 [重复 S 弧的读数](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-s-arc-repeated-observations)记录按周期取模的相位。哪些算术观测在取模后仍有确定值？从绕单轴的旋转出发，以下比较独立选轴与关联选轴的读数。
 
-## 3.4.1.1.6.1 投影相位上的算术探针 {#periodic-ou-projective-periodic-harmonics}
+## G.4.1 投影相位上的算术探针 {#periodic-ou-projective-periodic-harmonics}
 
 `ARGUED` 哪些算术探针能在投影输运相位上给出单值读数？记 $F(t)=\mathbb E e^{it\Gamma}$，其中 $\Gamma$ 服从带符号零点纵标的全谱中心泊松分布，每个纵标的权重均为正。对每个固定 $t\ne0$，有 $|F(t)|<1$。为证明这一点，取 $x=e^{|t|}>1$。在固定 $x$ 的 Landau 显式公式中代入经典 RH 定理（[@thm-ou-ch03-imported-rh]）给出的 $\rho=1/2+i\gamma$，得
 
@@ -76,7 +76,7 @@ $$
 
 这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
 
-## 3.4.1.1.6.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
+## G.4.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
 只比较一次与两次的读者可从[原生门字与恒速钟](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)入手，再用[旋量球上的直角判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)检验具体输入。若两条腿由不同观察者选轴，可查[轴分布的输运成本](#periodic-ou-axis-law-transport)。
 
@@ -257,7 +257,9 @@ $$
 \|xx^\mathsf{T}-yy^\mathsf{T}\|_F\le\frac3{\sqrt\ell}\|\mathcal A(D)\|_2
 \le6\sqrt{5/\ell}\,\varepsilon.
 $$
-再用上文的向量不等式，在整个球内得到允许整体变号的平方根误差界。若两向量长度均有正下界，则得到线性误差界。在单位旋转附近，即使增加重复次数，只要正确读数的误差条件仅为绝对值有界，平方根指数就有必要，因为所有理想读数均随 $\|x\|$ 的平方缩放。
+由矩阵界求半角向量误差时，选择 $y$ 的符号使 $x\cdot y\ge0$。记 $r=\|x\|$、$s=\|y\|$、$b=x+y$、$d=\|x-y\|$。展开 $2D=b(x-y)^\mathsf T+(x-y)b^\mathsf T$ 得 $2\|D\|_F^2=\|b\|^2d^2+[b\cdot(x-y)]^2$。由 $\|b\|\ge d$，得到 $d\le2^{1/4}\sqrt{\|D\|_F}$。若 $r,s\ge m>0$，则 $\|b\|^2\ge2m^2$，故 $d\le\|D\|_F/m$。当 $r,s$ 都非零时，设 $\gamma\in[0,\pi/2]$ 为两条无向转轴的夹角，则 $\|D\|_F^2=(r^2-s^2)^2+2r^2s^2\sin^2\gamma$，从而 $\sin\gamma\le\|D\|_F/(\sqrt2\,rs)$。单位旋转没有唯一的转轴。
+
+对于主旋角 $\theta=2\arcsin r$ 和 $\phi=2\arcsin s$，由最大特征值的扰动界得 $|r^2-s^2|\le\|D\|_{\rm op}$。又因 $\theta,\phi\in[0,\pi]$，有 $|r^2-s^2|=\sin((\theta+\phi)/2)\sin(|\theta-\phi|/2)\ge\sin^2(|\theta-\phi|/2)$。因此 $|\theta-\phi|\le2\arcsin\sqrt{\min(1,\|D\|_{\rm op})}$。固定单位转轴 $n$，取 $x=n$、$y=\sqrt{1-\xi}\,n$，其中 $0<\xi<1$。各方向的亏损相差至多 $\xi$，主旋角却恰好相差 $2\arcsin\sqrt\xi$。在单位旋转处，取 $x=0$、$y=\sqrt{\xi}\,n$ 同样达到平方根量级。确定性误差界允许每次重复都出现同样的误差。若 $m\le r,s\le M<1$ 且 $m>0$，对 $2\arcsin\sqrt z$ 求导即可得到内部区间的线性角差界 $|\theta-\phi|\le\|D\|_{\rm op}/[m\sqrt{1-M^2}]$。
 
 ### 谱时钟怎样记录直角拼接？ {#periodic-ou-spectral-clock-corners}
 
@@ -493,7 +495,7 @@ $$
 
 使 $A_k$ 取过负值的 $k$ 组成开集，因为可固定取得负值的 $u$ 再连续改变 $k$。其补集包含于可数集 $E$。映射 $t\mapsto k$ 连续、双射且有连续逆，所以上述开集在 $(0,1)$ 内的原像开且稠密。原生输入参数的每个开子区间中因而都有有理数 $t$ 可实现精确相等。这个有理旋子存在性结论容许个别指定输入是否落在例外集中仍待判定。对任何 $\ell\downarrow0$ 的这种相等序列，首个素数之前的正差额迫使 $w=\sqrt2 g\sin\ell>\log2$，于是增益至少按 $(\log2)/(\sqrt2\sin\ell)$ 的下界发散。增益有界时，小弧上的分离仍然成立。
 
-### 3.4.1.1.6.2.3 原始谱损失最早在哪个延迟相等？ {#periodic-ou-first-agreement}
+### G.4.2.3 原始谱损失最早在哪个延迟相等？ {#periodic-ou-first-agreement}
 
 `CERT` 对两条等长锐弧构成的直角折路，原始谱损失最早能在哪个直达延迟处精确可加？允许增益及原生族的实输入 $0<t<1$ 一同变化。给定直达延迟 $w$ 后，可选单段延迟满足 $w/\sqrt2<u<w$。首次相等发生在
 $$
@@ -561,7 +563,7 @@ $$
 $$
 误差小于该值时，至少一对误差球冠不相交。在最不利定向并恰取阈值时，两条路径可对各个有标号方向均报告共同的中点。数值区间取自 $U,W$ 的全谱界，指向采用这一联络与读出方式的切标架实验。
 
-### 3.4.1.1.6.2.4 有限零点谱怎样改变首次相等的位置？ {#periodic-ou-truncated-first-agreement}
+### G.4.2.4 有限零点谱怎样改变首次相等的位置？ {#periodic-ou-truncated-first-agreement}
 
 `ARGUED` 有限零点谱能以怎样的精度找到首次相等？要求两条单段延迟均至少为 $1/8$，令 $\tau$ 为遗漏的泊松概率，保留谱重新归一化，并设 $0<\tau\le10^{-4}$。在此范围内有限谱的首次相等直达延迟 $W_N$ 可以取到，且每个极小化单段延迟对都满足
 $$
@@ -597,7 +599,7 @@ $$
 
 若 $vT$ 由 $M$ 界住而 $uT\to\infty$，则 $T/(2+M)$ 以下的纵标由同一正二次下界给出 $D_T(v)\ge c_M v^2 T\log T$。由导数估计及 $w-u\le v^2/(2u)$，$D_T(w)-D_T(u)=O(v^2\log T/u)=o(D_T(v))$。最后若 $vT\to\infty$，截断与重新归一化给出 $|D_T(v)-D(v)|\le2\tau_T$。因 $\log(1/v)\ge\log(1/\delta_T)\sim\frac12\log T$，这一误差为 $o(v\log(1/v))$。全谱尖点展开遂给出 $D_T(v)\sim Cv\log(1/v)$，而 $w-u\le(\sqrt2-1)v$ 给出直达读数增量至多为 $(\sqrt2-1+o(1))Cv\log(1/v)$。三种范围均排除了趋向零延迟的相等序列。因此，充分大高度截断下，在所有正长度锐弧中首次相等的直达延迟与单段延迟都满足 $|W_T-W|\le\tau_T$、$(u-U)^2+(v-U)^2\le0.9\tau_T$。这是关于带宽的渐近保证。
 
-### 3.4.1.1.6.2.5 反复替换路径后，哪些标架读数仍然不变？ {#periodic-ou-frame-substitutions}
+### G.4.2.5 反复替换路径后，哪些标架读数仍然不变？ {#periodic-ou-frame-substitutions}
 
 `ARGUED` 若把首次谱读数相等的两条路径视作在拼接中可互换，单凭最终输运标架的标量还能保留哪些信息？将相对输运都写在同一已标定切标架中，先允许三角形取任意空间定向。它的列维–奇维塔相对旋转遍及所有单位轴 $n$ 上同一转角 $1.19523<\alpha<1.19524$ 的 $R_n(\alpha)$，反向取轴即可给出逆旋转。这些旋转生成整个旋转群，最坏情况下恰需三个因子。
 
@@ -634,7 +636,7 @@ $$
 
 固定这个 $t$，改变公共增益，在 $u=1.78107925046$ 与 $1.78107925048$ 两端计算 $2D(u)-D(ku)$。用 $200$ 位区间运算代入有限素数和，在前一端得到正值，在后一端得到负值。中间存在一次精确相等，由上面 $W$ 的包围区间知，届时直达延迟 $w=ku$ 满足 $5.8\times10^{-7}<w-W<6.3\times10^{-7}$。所以在该模型中，略调制备与增益，可以同时获得精确的谱读数相等和所有非对角二次标架通道的零均值。实际的转角仍为正，线性及对角二次通道在各自子空间的输入上仍有响应。
 
-## 3.4.1.1.6.3 两条腿各自选轴时，什么分布给出最大损失？ {#periodic-ou-axis-cusp-maximum}
+## G.4.3 两条腿各自选轴时，什么分布给出最大损失？ {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` 把两根有向单位轴的起点放在一起。两根轴越接近，各自执行等角正转和逆转后的合成越接近恒等。设 $X,Y$ 在球面上按同一分布 $\mu$ 独立抽取，整对操作共用一次抽取的算术自旋，$B_\mu$ 是终点的平均迹读数。小角处，相对旋转角精确为 $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$。代入[各向同性多重态的尖点展开](#periodic-ou-periodic-so3-extension)可得
 
@@ -655,7 +657,7 @@ $$
 
 确实，$\int|u\cdot v|\,d\sigma(u)=|v|/2$。把投影距离写成两点落在阈值不同侧的指标积分，对质量为零的有符号测度 $\mu-\sigma$ 展开平方，即得上式。在均匀分布下，任一投影均匀分布于 $[-1,1]$，从任一定点到随机点的平均弦长均为 $4/3$。取等迫使几乎所有方向的投影分布与均匀球投影一致。特征函数对方向连续，故所有方向均一致，从而 $\mu=\sigma$。这个唯一性描述两次独立选轴的误差读数。[Bilyk, Dai & Matzke](https://arxiv.org/abs/1611.04420)
 
-## 3.4.1.1.6.4 哪种原生标架给出最小损失？ {#periodic-ou-native-axis-cusp-minimum}
+## G.4.4 哪种原生标架给出最小损失？ {#periodic-ou-native-axis-cusp-minimum}
 
 `ARGUED` 假设轴分布无平均方向且二阶矩各向同性，即 $\mathbb EX=0$ 且 $\mathbb E[XX^\top]=I/3$。从单位坐标立方体的八个顶角中交替取四个方向就得到一个参照分布，它在正四面体的四个顶点各占相同概率。对任意满足上述矩条件的独立轴 $X,Y$，令 $t=X\cdot Y$。于是 $\mathbb Et=0$ 且 $\mathbb Et^2=1/3$，后者来自 $\mathrm{tr}[(I/3)^2]$。利用以下非负余项，
 
@@ -676,7 +678,7 @@ $$
 
 取期望得到 $D(\mu)\geq(1+2\sqrt2)/3$。等号要求 $t^2\in\{0,1\}$，故支撑由彼此正交的无向直线组成。各向同性要求恰好三条，每条总质量 $1/3$，反向对称再将每个方向的质量定为 $1/6$。这正是原生四面体旋转分别作用在体对角线和坐标轴上所给出的两个轨道。它们有相同二阶矩，各自在所指定的分布类中使两腿回返的一阶损失最小。
 
-## 3.4.1.1.6.5 两个观察者能通过共用随机标架恢复回返吗？ {#periodic-ou-axis-law-transport}
+## G.4.5 两个观察者能通过共用随机标架恢复回返吗？ {#periodic-ou-axis-law-transport}
 
 `MODEL` 允许两条腿共用随机信息，分别按轴分布 $\mu,\nu$ 选轴。设 $\pi$ 是两次选轴的联合分布，$\Pi(\mu,\nu)$ 表示所有保留指定边缘分布的耦合。沿用一对操作共用一个自旋和终点读数的约定。相对转角逐对成立，此时的小角损失满足
 

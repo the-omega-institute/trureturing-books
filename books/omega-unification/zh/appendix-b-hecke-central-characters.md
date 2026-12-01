@@ -1,4 +1,4 @@
-# 所选级别的中心特征与 Hecke 投影
+# I.2.1 所选级别的中心特征与 Hecke 投影
 
 从[正重数类型与分裂 Hecke 分离](appendix-b-hecke-frontier.md#ou-aux-theta-mixed-gram)出发，考察同一构造对所有所选级别中心特征的作用。以下为纸面推导。
 

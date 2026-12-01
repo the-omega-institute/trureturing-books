@@ -1,4 +1,4 @@
-# Tangent-plane clocks from two right triangles
+# G.11 Tangent-Plane Clocks from Two Right Triangles
 
 In a Euclidean tangent plane, measure the displacements along two perpendicular legs and add their readings. Compare the sum with the reading of the direct displacement. The tests require equality as the two legs rotate together or change scale together. [The two-shape experiment in Chapter 3](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-two-shape-clock-readings)
 
