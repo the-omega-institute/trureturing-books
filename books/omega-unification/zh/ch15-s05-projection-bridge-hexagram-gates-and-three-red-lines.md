@@ -568,6 +568,132 @@ $$
 
 两个平均四能级信道均为左侧完全退极化信道 $\mathcal D$ 与同一右侧固定信道的张量积。张量上辅助系统的恒等信道后仍相等。跨试验独立重抽使每次调用在给定已有记录后仍有同一平均信道，故带辅助系统和确定性自适应处理的任意多次独立试验也有相同统计。一次调用不能辨识任意总体律，两次由上述反演达到最小值。三次调用则实现另一项精确任务，即以确定性读出每次保留抽样的完整过程标签。
 
+### 三元传输中可读出的三阶素数偏差 {#ou-zero-ternary-cubic-bias}
+
+`ARGUED` 零点驱动的门钟经过 TFT 三元运算 $XY^{-1}Z$ 后，还保留哪一阶素数偏差？在三个槽独立抽样时，完整的 $144$ 类双侧过程律在一阶、二阶都与独立 Haar 相位基线相同，三阶项非零。上节的两次调用读出可以恢复这项偏差。下面固定[第 3 章的一阶谐波偏移模型](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-repeated-arc-parity)，给出系数与证明。形式来源输入是经典 RH [@thm-ou-ch03-imported-rh]，只使用其 $\rho=1/2+i\gamma$ 的临界线结论。
+
+每个门抽取一枚 $0<\gamma\le T$ 的非平凡零点纵坐标，按解析重数均匀抽样。该门的六个素数共用这枚纵坐标，另各抽一个独立圆周偏移 $v_p$，密度为 $1+\cos(2\pi v_p)$，偏移与零点独立。取 $s_p=\operatorname{sgn}_+\cos(\gamma\log p+2\pi v_p)$，正号包含平局。按 $L=(2,3,5)$、$R=(7,11,13)$ 的顺序，把符号赋给两侧的 $i,j,k$ 坐标。记
+
+$$
+k=\frac2\pi,\qquad a_T=\frac{T}{2\pi N(T)},\qquad
+e_T=\frac{\log^2(3T)}{N(T)},\qquad
+\ell_p=-\frac{2\log p}{\pi\sqrt p}.
+$$
+
+$N(T)$ 是上述含重数零点数。零点计数给出 $a_T\sim1/\log T$ 与 $e_T=o(a_T^3)$。在固定相位处积分偏移密度，得到
+
+$$
+\mathbb E[s_p\mid\gamma]=k\cos(\gamma\log p),\qquad
+\Pr_T(s_p=\sigma)=\frac12+\frac{a_T\sigma\ell_p}{2}+O(e_T)
+\quad(\sigma\in\{-1,1\}).
+$$
+
+系数 $k$ 来自 $\int_0^1\operatorname{sgn}_+\cos(2\pi x)\cos(2\pi x)\,dx=2/\pi$。给定纵坐标，六个符号独立，故一份六符号记录的条件概率为 $2^{-6}\prod_p(1+ks_p\cos(\gamma\log p))$。[附录 C.1](appendix-c.md#尖截断的陆道和)的尖截断公式在固定 $r>1$ 处给出
+
+$$
+\mathbb E_T e^{i\gamma\log r}
+=-a_T\frac{\Lambda(r)}{\sqrt r}+O_r(e_T),
+$$
+
+其中 $\Lambda(r)$ 在 $r$ 不是整数素数幂时取零。对负频率取共轭。展开条件概率只留下指数 $0,\pm1$。由唯一分解，非零频率对应的有理数只有在单个素数坐标非零时才是素数幂。因此混合坐标没有 $a_T$ 项，全部 $64$ 个输入的带符号展开为
+
+$$
+\Pr_T(s)=\frac1{64}\left(1+a_T\sum_{p\in L\cup R}\ell_p s_p\right)+R_T(s),
+\qquad \sum_s|R_T(s)|\le C e_T.
+$$
+
+$C$ 只依赖这六个固定素数。它由有限的 $3^6-1$ 个非零频率的尖截断余项求和得到，无随 $T$ 增长的截频误差。[Ford、Soundararajan 与 Zaharescu 的公式 (1.6)](https://arxiv.org/html/0805.2745v3#S1.E6)给出这里使用的文献估计。六个系数向量明确为
+
+$$
+\ell_L=-\frac2\pi\left(\frac{\log2}{\sqrt2},\frac{\log3}{\sqrt3},\frac{\log5}{\sqrt5}\right),\qquad
+\ell_R=-\frac2\pi\left(\frac{\log7}{\sqrt7},\frac{\log11}{\sqrt{11}},\frac{\log13}{\sqrt{13}}\right).
+$$
+
+**完整过程律的三阶项。** 取 $A=2T/\{\pm1\}\cong A_4$，$V=V_4\subset A$，$W=A\setminus V$。$u_s$ 表示 $(1+s_1i+s_2j+s_3k)/2$ 的射线，恰遍历 $W$。令 $U$ 在 $W$ 上每点质量为 $1/8$，在 $V$ 上为零。对 $J=L,R$ 定义带符号测度 $\delta_J(u_s)=\ell_J\cdot s/8$，在 $V$ 上延为零。用 $*$ 表示群乘法的卷积，用 $\nu^\vee(g)=\nu(g^{-1})$ 表示反演。于是单门在 $G=A\times A$ 上的律为
+
+$$
+\mu_T=B+a_TD+O_{\ell^1}(e_T),\qquad
+B=U\otimes U,\qquad D=\delta_L\otimes U+U\otimes\delta_R.
+$$
+
+三个槽 $X,Y,Z$ 各自独立抽零点及六个偏移。每个标签 $(g,h)$ 的过程是 $F_{g,h}(q)=gqh^{-1}$，过程复合对应 $G$ 中逐分量乘法。令 $H=XY^{-1}Z$。相对于三个槽独立采用乘积 Haar 相位的基线，其完整律满足
+
+$$
+\begin{aligned}
+\mathcal L_T(H)&=\mu_T*\mu_T^\vee*\mu_T
+=U^{*3}\otimes U^{*3}+a_T^3 C+O_{\ell^1}(e_T),\\
+C&=\frac{\|\ell_L\|^2}{4}\,\delta_L\otimes U^{*3}
++\frac{\|\ell_R\|^2}{4}\,U^{*3}\otimes\delta_R.
+\end{aligned}
+$$
+
+下面的有限群计算解释低阶抵消。反演将 $u_s$ 变为 $u_{-s}$，故 $U^\vee=U$、$\delta_J^\vee=-\delta_J$。商 $A/V$ 的两个非零类由 $s_1s_2s_3$ 区分，每类四个符号向量的每个坐标之和都为零。因此 $\delta_J$ 在三个商类上的总质量全为零。$U$ 在每个商类内为常数，直接求和便得 $U*\delta_J=\delta_J*U=0$。
+
+在三维旋转表示 $\rho$ 中，四元数共轭给出 $\rho(u_s)v=-v/2+s(s\cdot v)/2+(s\times v)/2$。乘以 $\ell_J\cdot s/8$ 并对八个符号求和，前两项消失，故
+
+$$
+\sum_{g\in A}\delta_J(g)\rho(g)=\frac{[\ell_J]_\times}{2},\qquad
+[\ell_J]_\times v=\ell_J\times v,\qquad
+\delta_J^{*3}=-\frac{\|\ell_J\|^2}{4}\delta_J.
+$$
+
+最后一个等式使用 $[\ell]_\times^3=-\|\ell\|^2[\ell]_\times$。三个一维不可约表示都经过 $A/V$，其 $\delta_J$ 变换为零。三维表示也不可约，因为与三个坐标半转对易的矩阵必为对角阵，再与坐标循环对易便只能是标量阵。它们的维数平方和为 $3+9=12$，所以群 Fourier 反演确定整个带符号测度，得到该卷积等式。在 $G$ 上因而有 $BD=DB=0$、$D^\vee=-D$，以及
+
+$$
+(B+aD)*(B-aD)*(B+aD)=B^{*3}-a^3D^{*3},\qquad
+D^{*3}=\delta_L^{*3}\otimes U^{*3}+U^{*3}\otimes\delta_R^{*3}.
+$$
+
+这给出所列的 $C$。卷积满足 $\|\alpha*\beta\|_1\le\|\alpha\|_1\|\beta\|_1$，反演保持范数，所以输入的 $O_{\ell^1}(e_T)$ 余项仍给输出的同阶余项。一阶、二阶系数严格为零。$U^{*3}$ 在 $V$ 的每点为 $1/16$，在 $W$ 的每点为 $3/32$，来自商群中三个独立 $\pm1$ 增量的计数及类内均匀性。$C$ 的左边缘在 $u_{+++}$ 的质量为 $\|\ell_L\|^2(\ell_2+\ell_3+\ell_5)/32<0$，右边缘同样非零，故这确实是首个非零阶。
+
+**矩阵、圆弧与报告。** 在 $\mathbb R^G$ 的标准基上取实左正则置换矩阵 $M_Xe_K=e_{XK}$，维数为 $144\times144$。TFT 运算准确地满足
+
+$$
+M_H=M_XM_Y^{\mathsf T}M_Z,\qquad HZ^{-1}=XY^{-1},\qquad
+(Y,X)\sim_\Omega(Z,H).
+$$
+
+最后一个关系是 [§15.5.2](#sec-ou-ch15-5-2) 的有向弧条件逐分量作用于两侧原生旋子因子，因为 $YX^{-1}H=Z$。$HZ^{-1}$ 是从 $Z$ 到 $H$ 的右位移。正则平均矩阵的单位元列恰为 $H$ 的完整概率向量。
+
+若只取原生射线上的 $12\times12$ 作用矩阵 $P_{g,h}(y,x)=\mathbf1_{y=gxh^{-1}}$，其平均会丢掉 $C$。例如左项在每个种子与输出处的贡献含有 $\sum_g\delta_L(g)U^{*3}(y^{-1}gx)=0$，因为第二因子只依赖 $g$ 的商类。右项同理。因此平均原生射线矩阵与其基线仅差 $O(e_T)$。
+
+[上节的校准两次调用响应](#ou-bilateral-process-population-inversion)在 $144$ 类上可逆，对完整过程概率矩阵 $P$ 及报告概率矩阵 $Q$ 有 $Q=\mathcal T P\mathcal T^{\mathsf T}$，其中 $\mathcal T$ 是该节 $m=3$ 的响应。于是 $\|\Delta P\|_F\le(25/16)\|\Delta Q\|_F$。还可直接读取一个非零对比量。定义 $f_i(u_s)=s_i$，在 $V$ 上为零。它在每个类内和为零，故响应特征值为 $4/5$。报告的单侧边缘相对于独立 Haar 基线满足
+
+$$
+\Delta\mathbb E[f_i(\text{report}_J)]
+=\frac{a_T^3}{5}\|\ell_J\|^2\ell_{J,i}+O(e_T)\ne o(a_T^3).
+$$
+
+这里每次实验先构造并保留同一个 $H$，再用两次普通调用测量它，实验之间重新独立抽样。构造 $XY^{-1}Z$ 另需能够实现所抽过程的逆，例如已知标签后的合成或额外给定逆过程访问。两次读出调用的计数针对保留的复合过程。制备、保留、逆访问与校准响应都是理想访问模型的假设。
+
+**共用纵坐标的可检验阻碍。** 现在三个槽共用一枚 $\Gamma$，全部 $18$ 个偏移仍独立。选定商生成元使 $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$，同时反转两个类的名称不改变结果。对一侧 $J$ 记
+
+$$
+b_J(\gamma)=k^3\prod_{p\in J}\cos(\gamma\log p),\qquad
+\Pr(c=\pm1\mid\gamma)=\frac{1\pm b_J(\gamma)}2.
+$$
+
+给定 $\Gamma$ 后各槽独立。$c(X_J)-c(Y_J)+c(Z_J)=0$ 恰有类模式 $(+,-,+)$ 与 $(-,+,-)$，所以返回 $V$ 的单侧概率分别为
+
+$$
+P_{J,\mathrm{shared}}=\frac{1-\mathbb E_T b_J^2}{4},\qquad
+P_{J,\mathrm{ind}}=\frac{1-(\mathbb E_T b_J)^2}{4},\qquad
+P_{J,\mathrm{shared}}-P_{J,\mathrm{ind}}=-\frac{\operatorname{Var}_T(b_J)}4.
+$$
+
+$\mathbb E_T b_J=O(e_T)$，因为三个不同素数的混合频率都不是素数幂。展开 $\prod_{p\in J}\cos^2(\gamma\log p)=2^{-3}\prod_{p\in J}(1+\cos(2\gamma\log p))$ 后，有限频率指数为 $0,\pm2$。纯单坐标给出素数平方 $p^2$，其 Landau 系数为 $-a_T\log p/p$，混合坐标仍无主项。因此
+
+$$
+\begin{aligned}
+P_{J,\mathrm{shared}}
+&=\frac14-\frac2{\pi^6}
++a_T\frac2{\pi^6}\sum_{p\in J}\frac{\log p}{p}+O(e_T),\\
+P_{J,\mathrm{ind}}&=\frac14+O(e_T^2).
+\end{aligned}
+$$
+
+共用 Haar 相位时 $\mathbb E b_J^2=k^6/8$，故其自身基线为 $1/4-2/\pi^6$。独立 Haar 相位的基线为 $1/4$。共用模型相对于自身基线有正的一阶素数平方项，独立模型的完整过程律有上述三阶素数项。[既有相位保持设置](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7312580483)与[完整旋转读出](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7312865736)研究了条件独立符号和持续相位。这里的比较固定一阶偏移密度及三元运算的中槽反演，单侧商类返回也可由上述两次调用的完整分布反演恢复。
+
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **64 卦双侧旋子 $\Omega\text{-FRACTRAN}$ 模 4 整除门 `8 + 24 + 32 = 64` 精确分裂实验卡（`hexagram-mod4-gates-and-red-lines`）。** 转动向量球标示中心青色恒等落点 `1 · κ = 1`（`8` 门八纯卦 $d_H = 0$ 通过）、外圈六枚紫色坐标轴极点 `i、j、k · κ = 0`（`24` 门双爻变 $d_H = 2$ 紫色实线箭头 `PASS`，默认静帧展示 `乾 · 震` 落于 `(0, 0, 0, 1) ∈ ℤ⁴`）与内层品红色半整数立方壳 `(±½, ±½, ±½, ±½) · κ = 1/4`（拖动琥珀色当前门手柄或时间轴遍历 `32` 门奇变卦时呈品红色虚线箭头与圆环 `BLOCKED`，锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]）。
 :::
