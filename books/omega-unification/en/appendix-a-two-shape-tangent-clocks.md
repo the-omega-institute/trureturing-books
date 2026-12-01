@@ -299,6 +299,21 @@ $$
 
 After multiplication by $e^{b\gamma_1}$, the first group contributes exactly $m_1\gamma_1$, and a summable exponential bound lets the higher contributions tend to zero. Subtracting $m_1\gamma_1e^{-b\gamma_1}$ allows the same two limits to recover the next distinct height and multiplicity in turn. At finite $b$, the ratio $G(2b)/G(b)$ is a positive weighted average of $e^{-b\gamma}$, so $-\log(G(2b)/G(b))/b$ is an upper bound for $\gamma_1$. Successive exact recovery uses the full gain function. Comparisons of finitely precise truncated curves require the measurement and truncation errors.
 
+<a id="ou-native-bridge-inversion-conditioning"></a>
+
+**With a finite precision on the trace, how far should the gain sum extend?** In the [odd-dilation inversion](#ou-native-bridge-trace-spectrum-recovery) fix $b\ge b_0>0$ and a known lower bound $a>0$ on the first positive ordinate. Suppose each **raw trace** $Z_{kb}$ is measured to the same absolute accuracy $\epsilon$. Stop the Möbius sum at odd $K$ and call the estimate from those measurements $\widehat G_K(b)$. Then
+
+$$
+|\widehat G_K(b)-G(b)|
+\le\frac{\epsilon}{4b}\!
+\sum_{\substack{k\le K\\ k\ {\rm odd}}}\frac{|\mu(k)|}{k}
++\frac{H(b_0)e^{-a((K+2)b-b_0)}}{1-e^{-2ab}} .
+$$
+
+`ARGUED` The first term uses $H(kb)=Z_{kb}/(4kb)$. If the instrument gives the same error bound $\epsilon_H$ on each normalized value $H(kb)$, that term becomes $\epsilon_H\sum|\mu(k)|$. The latter finite sum counts the odd squarefree integers up to $K$. Counting with $|\mu(k)|=\sum_{d^2\mid k}\mu(d)$ gives the main term $(K/2)\prod_{p>2}(1-p^{-2})=4K/\pi^2$. Integer rounding and the tail of the product's series contribute $O(\sqrt K)$. Partial summation gives $(4/\pi^2)\log K+O(1)$ for the sum with weight $1/k$. At fixed $b$ and in fixed reading units, as $\epsilon\to0$ choose an odd cutoff near $\log(1/\epsilon)/(ab)$. The resulting bound on the combined raw-trace noise and truncation is $O(\epsilon\log\log(1/\epsilon))$. This bound allows measurement errors at different gains to be correlated.
+
+For instance, suppose the estimates at $b,2b$ have absolute error bounds $D_b,D_{2b}$ and $\widehat G(2b)>D_{2b}$. Substituting the ratio lower bound $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ in the negative logarithm above gives an upper bound on the first positive ordinate. Fine structure high in a spectrum can be much smaller than the measurement precision. In a model spectrum, inserting one pair of ordinates $\pm Y$ changes every raw trace with $b\ge b_0$ by at most $2b_0Y/\sinh(b_0Y)$, which decays exponentially with $Y$. This compares candidate spectra at a specified observational precision. The Riemann ordinates used in the book are fixed by the imported arithmetic input.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
