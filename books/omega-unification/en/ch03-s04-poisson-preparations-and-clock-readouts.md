@@ -421,6 +421,20 @@ For $z>-1$, $G'(z)=-\int_0^1 u(1+uz)^{-2}du<0$. One exact trip therefore recover
 
 For orthonormal guides with an absolute timing error at most $\epsilon$ per trip, clip each normalized reading to $G([-kR,kR])$ before inversion. Since $-G'(z)\ge1/[2(1+kR)^2]$, the Euclidean error over all three recovered components is at most $2\sqrt3(1+kR)^2\epsilon/(AR^2)$. The bound increases as the guides shrink. It depends on the timing precision of the travelling clock and on the distance travelled along each guide.
 
+<a id="ou-native-einstein-right-turn-clock-slice"></a>
+
+**Which direction of a rate field does agreement between a direct route and a two-leg right turn test?** In the [stationary vacuum rate family](#ou-native-optical-einstein-clock), $F(\mathbf x)=1+\mathbf b\cdot\mathbf x$ and $\Omega=1/F$. Travel from the origin to $R(e_1+e_2)$, where $e_1,e_2$ are marked orthogonal unit vectors. Two clocks leave at the same event and meet again after coordinate time $T$. The direct clock moves uniformly at $\sqrt2 R/T$. The folded route travels distance $R$ along $e_1$ and then $R$ along $e_2$, at speed $2R/T<c$ on each leg. Assume $\rho=\sqrt2 R|\mathbf b|<1$. To compare the rate profiles sampled by the two routes, divide each proper time by its calibrated speed factor and the duration, writing $M=\tau/(T\sqrt{1-v^2/c^2})$.
+
+`ARGUED` Write $u=t/T$ and $b_j=\mathbf b\cdot e_j$. Use $D$ for the direct route and $B$ for the folded route. We have $M=\int_0^1du/F(\mathbf x(u))$. At each common coordinate time the difference between the two factors is $F_B-F_D=R(b_1-b_2)\min(u,1-u)$, giving
+
+$$
+M_D-M_B=R(b_1-b_2)\int_0^1\frac{\min(u,1-u)}{F_D F_B}\,du .
+$$
+
+The integral is strictly positive. The corrected readings agree exactly when $b_1=b_2$. Exchanging the order of the two axes on the folded route reverses the sign of the difference. Along both routes $1-\rho\le F\le1+\rho$, and $\int_0^1\min(u,1-u)du=1/4$. The magnitude lies between $R|b_1-b_2|/[4(1+\rho)^2]$ and $R|b_1-b_2|/[4(1-\rho)^2]$. With $\mathbf b$ fixed and the guides shrinking, $(M_D-M_B)/R$ tends to $(b_1-b_2)/4$.
+
+Testing all pairs from three orthonormal axes gives three equalities precisely when $b_1=b_2=b_3$. For example, $\mathbf b=k(1,1,1)/\sqrt3$ gives exact equality on every one of these right-turn tests while the stationary rate varies along the body diagonal. The equality concerns the corrected readings. Each raw proper time also includes its own speed factor, and both readings can be compared at the same reunion event.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
