@@ -670,6 +670,54 @@ $$
 
 The levels are distinct, so at least one plateau has a different mass. The remaining matrix rows make the integral difference zero at every prescribed speed. Both clocks therefore record exactly the same total proper time at their common arrival event $(L/v_i,B)$ for each $i$. Write $h_r(s)$ for the two smooth profiles. Inside the band, the routes share a smooth arclength coordinate $s=s(u)$. Using the angular cutoffs above with disjoint supports, set $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$ there and $n=m$ outside. Both profiles equal $m$ near the band edges, so this gives one smooth static field on the actual arc body realizing both measures. [Stability of clock-rate recovery from a noisy speed sweep](appendix-a-actual-normal-frame-dynamics.md#ou-clairaut-speed-noise)
 
+### How can arrival readings reveal the order of clock rates along a route? {#ou-clairaut-ordered-lapse}
+
+`ARGUED` Start two carried clocks together at zero at $A$ and compare them only when they meet at $B$. In the prescribed static metric $g=-c^2n^2dt^2+g_B$, write $N(s)=n(\Gamma(s))$ along a controlled route parametrized by arclength $s$, with the same bounds $0<m\le N\le M$ as in the speed sweep. Label $\Gamma_2$, which encounters the bump early, by $\mathrm e$ and $\Gamma_1$, which encounters it late, by $\mathrm l$. Reflection gives $N_{\mathrm{l}}(s)=N_{\mathrm{e}}(L-s)$, so the arrival readings agree at every admissible constant speed. [Reflected profiles](#ou-clairaut-static-lapse-proper-time) and [constant-speed sweep](#ou-clairaut-proper-time-speed-sweep)
+
+Run both clocks at coordinate speed $a=cm/4$ for the first half of the distance and switch instantaneously to $b=cm/2$ at the arclength midpoint. Each route has length $L$, so both clocks reach $B$ at $T=L(1/a+1/b)/2$. The coordinate clock increment $dU$ and the fixed-start normal potential increment $d\Phi_A$ each integrate to their respective endpoint differences. At speed $v$ the carried clock accrues proper time $q_v(N)=\sqrt{N^2/v^2-c^{-2}}$ per unit arclength. Put $h=q_a-q_b$ and substitute $s\mapsto L-s$ on the second half to obtain
+
+$$
+\tau_{\mathrm{e}}-\tau_{\mathrm{l}}
+=\int_0^{L/2}\bigl[h(N_{\mathrm{e}}(s))-h(N_{\mathrm{l}}(s))\bigr]\,ds>0.
+$$
+
+Indeed, $q_v'(N)=N/(v\sqrt{N^2-v^2/c^2})$. Since $N^2\ge m^2>(a^2+b^2)/c^2$, the squared denominators differ by
+
+$$
+\begin{aligned}
+&b^2(N^2-b^2/c^2)-a^2(N^2-a^2/c^2)\\
+&\qquad=(b^2-a^2)(N^2-(a^2+b^2)/c^2)>0.
+\end{aligned}
+$$
+
+Thus $h'=q_a'-q_b'>0$. Throughout the first half $N_{\mathrm{e}}\ge N_{\mathrm{l}}$, with strict inequality on an open interval inside the bump. This idealized midpoint switch distinguishes the two orders. On a small symmetric interval at the midpoint where the lapse profiles agree, both clocks can instead use the same smooth transition in slowness $p=1/v$. If slownesses at reflected positions sum to $1/a+1/b$, the transition preserves both the coordinate duration and the proper-time gap.
+
+To measure $N(x)$, repeat the trip along a single route, varying the speed only in a small interval around arclength $x$. Allow instantaneous turns at joins as in the piecewise route model. Choose $x$ in the interior of a smooth leg and a common constant baseline $1/b<p_0<1/a$ for the slowness $p=dt/ds=1/v$. Take a smooth $\psi$ compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$. Make one run at $p_0$ and one at each of the two slownesses
+
+$$
+p_\pm(s)=p_0\pm\kappa r\,\psi((s-x)/r).
+$$
+
+For sufficiently small $r>0$, the perturbation lies inside the leg and $1/b<p_\pm<1/a$, so $a<v<b<cm$. All three runs have initial and final speed $1/p_0$. The zero mean gives the same coordinate duration $\int_0^L p\,ds=Lp_0$ in each run. For any longitudinal coordinate acceleration cap $A_{\max}>0$, choose a fixed $\kappa>0$ with $\kappa b^3\|\psi'\|_\infty\le A_{\max}$, since $|dv/dt|=|p'|/p^3$. This cap controls changes of speed within a smooth leg.
+
+Use the raw arrival reading $\tau(p)=\int_0^L F(N(s),p(s))\,ds$, where $F(N,p)=\sqrt{N^2p^2-c^{-2}}$. Set
+
+$$
+Z(N)=-F_{pp}(N,p_0)=\frac{c^{-2}N^2}{(N^2p_0^2-c^{-2})^{3/2}}.
+$$
+
+Taylor expansion on either side of $p_0$ cancels the odd terms. The radicand stays uniformly positive for $m\le N\le M$ and $1/b\le p\le1/a$, so the fourth derivative $F_{pppp}$ is bounded there. With $y=(s-x)/r$, the quadratic term gives
+
+$$
+\begin{aligned}
+\frac{2\tau(p_0)-\tau(p_+)-\tau(p_-)}{\kappa^2 r^3}
+&=\int_{-1}^1 Z(N(x+ry))\psi(y)^2\,dy+O(r^2)\\
+&\longrightarrow Z(N(x))\qquad(r\downarrow0).
+\end{aligned}
+$$
+
+The limit uses continuity of $N$ at $x$ and $\int\psi^2=1$. On this range the denominator of $Z(N)=c^{-2}/[N(p_0^2-c^{-2}/N^2)^{3/2}]$ increases strictly with $N$, so $Z$ is strictly decreasing. Exact arrival data determine $N(x)$ uniquely. Varying $x$ along each leg recovers the profile in arclength order, with values at joins and endpoints supplied by continuity. If each raw reading has absolute error at most $\delta$, the error bound in the displayed quotient is $4\delta/(\kappa^2 r^3)$. At fixed positive $\delta$ this bound grows as the probe interval shrinks.
+
 ## One and two right joins on the actual boundary {#ou-waist-one-two-right-joins}
 
 `ARGUED` From the same starting point, one route runs obliquely to the midpoint of a waist arc and turns back. The other follows a meridian to the waist, traverses the arc and returns along a second meridian. Use the totally geodesic great-circle section of the actual boundary metric $g_B=du^2+f(u)^2g_{S^2}$, with width $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$. At departure and arrival use the same frame convention $e_1=\partial_u,\ e_2=f^{-1}\partial_\varphi,\ e_3=k$, where $k$ is perpendicular to the great-circle plane and parallel along the section. Put $r=f(0),\ p=r/\sqrt2$. For $0<a\le1/100$ we have $f(-a)>1/5>p$. Define the azimuth on the first leg and the two endpoints by
