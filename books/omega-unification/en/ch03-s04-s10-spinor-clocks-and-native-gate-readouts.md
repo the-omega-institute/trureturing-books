@@ -487,6 +487,30 @@ $$
 
 The bounds give the same error exponent $\lim_{N\to\infty}-N^{-1}\log P_{\rm err}^*(N)=-\log p$. [Derivation of the two-copy states and the symmetry test for a reused gate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290445116)
 
+### Four paired-parity readings with shared zeros {#ou-shared-haar-parity-quadratures}
+
+When two records share zeros, their paired parity can distinguish the routes after Haar averaging over the private phases. Compare the unit-sphere routes $D=e_3\to e_1$ and $B=e_3\to e_1\to e_2$, with the detector normal fixed at $n=(\sqrt{19/200},\sqrt{19/200},9/10)$. In the oriented orthonormal frame $(a_1,a_2,n)$, put $z_j=(a_1+ia_2)\cdot e_j$. Each record draws a fresh uniform cyclic index $j$, independently of both ordinates, its private delay, and the other record’s index. The two probes in that record share $j$. Use $w_j=z_j^{18}$ on the direct route or $w_j=(z_jz_{j+1})^9$ on the broken route.
+
+Use [@thm-ou-ch03-imported-rh] for the critical-line input. Draw two positive zero ordinates in $(2^{4096},2^{4097}]$ with equal weight per multiplicity and any coupling, and put $A_i=e^{2i\gamma_i\log13}$. Each record has two two-click probes, using $A_1,A_2$ respectively. In this calibrated model the four interval shutters have widths $(\pi/3,\pi/3,\pi,\pi/3)$ and Fejér degrees $(2,3,2,3)$. A ninth-root average followed by a phase shift and complement retains the coefficient $c=\sqrt3/(2592\pi^4)$. Draw the common coordinate sign gate independently of the slip, index, ordinates, and delays. Conditional on this gate and $j,A_i,T_i$, both probes use the same fixed $\eta$. The mean of the product of the two click signs, with the coordinate sign factor removed, is $4\operatorname{Re}(\eta w_j A_iT_i)$, with unit delay phase $T_i$ and $\eta=-2ic^2e^{6i\alpha}\beta_6$. Here $\alpha$ is the common phase origin and $\beta_k=\mathbb E[\sigma e^{ikU}]$ uses a Haar phase $U$ and a slip sign $\sigma$, with $\beta_0=\beta_3=0$ and $|\beta_6|\ge1/2$. The probes share the orientation-preserving coordinate sign gate. Given the shared variables, the probes use independent private randomness, and their coordinate sign factors multiply to one. Each route fit may choose its own coupling, phase origin, slip law, and gain $g\in[1/4,1]$, held fixed across the four settings. Independently replacing each record with four independent fair signs with probability $1-g$ implements the gain.
+
+Each setting retains one number $W=\mathbb E[\Pi\Pi']/256$, where $\Pi,\Pi'$ are the products of four click signs in the two records. The records share the same two ordinates. Given those ordinates, they use the same delay rule with independent private randomness. Using a private Haar phase $V$, take $(T_1,T_2)=(V,V),(V,-iV),(V,\bar V),(V,i\bar V)$ in turn. The first two settings measure the mean squares of the two orthogonal components of the difference phase. The last two do the same for the sum phase. Put $G=\mathbb E_j|w_j|^2$, $J=\mathbb E_j w_j^2$, and $K=|J|/G$. Conditional independence gives the square of the conditional mean before averaging over the ordinates. The squared real and imaginary parts of a unit complex number sum to one, so
+
+$$
+\begin{aligned}
+W_1+W_2&=F,\\
+W_3+W_4&=FK^2,\qquad F=4c^8|\beta_6|^4g^2G^2.
+\end{aligned}
+$$
+
+The square root of the ratio of the two totals gives $K$. The identity holds for each pair of circle phases, including draws with exact Haar marginals. At this mounting $K_D\approx0.31664832115$ and $K_B\approx0.99999712934$. Let $F_{D,\min}=c^8G_D^2/64$. Multiply the first total by $K_B^2$ and subtract the second. The resulting score is zero on the broken route and at least $F_{D,\min}(K_B^2-K_D^2)$ on the direct route. A cutoff halfway across this gap separates the routes when the absolute error in each normalized population reading is strictly below
+
+$$
+\epsilon_*=\frac{F_{D,\min}(K_B^2-K_D^2)}{4(1+K_B^2)}
+\approx 1.053459923\times10^{-46}.
+$$
+
+On this actual zero window the sharp-cutoff Landau estimate allows a coupling for which the two routes' error regions touch at $\epsilon_*$. If the Hopf endpoint is the unit state, the memory line is $\operatorname{span}(e_1)$, and these are the two possible routes, the memory and orthogonal-complement shares are $(1,0)$ for the direct route and $(0,1)$ for the broken one. [Shutter calculation, sharp error bound, and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307172792)
+
 <a id="spinor-ou-labeled-gate-spinor-readout"></a>[Spinor Readout with Labeled Gates](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
 
 <a id="spinor-ou-three-common-calibrations"></a>[Three Calibrated Frames for Squared Readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-three-common-calibrations)

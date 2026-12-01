@@ -454,6 +454,24 @@ $$
 
 For given $P,Q$, each distinct real root in the open interval gives one positive solution through $u=P(1-t)/A_2,\ v=Pt/B_2$, and these exhaust the solutions. In the independent coordinates $(P,t)$, a differentiable action $F(P,Q)$ has partial derivatives $F_P+2PRF_Q$ and $2P^2(a+b)(t-t_0)F_Q$. At $t=t_0$ only the first must vanish. This is precisely the multiplier $k\simeq2.10215$ found above. At any multiplier in the required window, joint stationarity is therefore equivalent to $F_P=F_Q=0$ at the observed moments. Even when the action selects a unique pair of readings, the scales can admit two solutions. As an independent example, take one odd mode and two even modes, each of unit shape and weight. In dimensionless units, $(P-5)^2+(Q-9)^2$ has exactly two isolated global minima at $(u,v)=(1,2),(7/3,4/3)$, giving $k^2=2,4/7$. [Derivation of the inverse and rational example](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
 
+If the two moments share an unknown positive gain, one controlled preparation can recover the scales (hand derivation, ARGUED). At the same zero, phase, and field table, measure $Y_0=gP$ and $Y_2=gQ$. Then multiply only the even-sector squared masses by a known $\chi>1$ and measure $Y_1=g(A_2u+\chi B_2v)$. The three readings must have the same multiplicative gain $g$ after conversion to fixed units, and the extra preparation must preserve $u$. Then $Y_1/Y_0=1+(\chi-1)t$. A strictly positive report has exactly one positive solution if and only if $1<Y_1/Y_0<\chi$. Recover $t$ from the ratio and use $Q=P^2R(t)$ to obtain
+
+$$
+P=\frac{Y_2}{Y_0R(t)},\qquad
+u=\frac{P(1-t)}{A_2},\qquad v=\frac{Pt}{B_2},\qquad
+d=(\bar M^2/u)^{1/4},\qquad k=\sqrt{v/u},\qquad g=Y_0/P.
+$$
+
+For the unit-shape example with one odd mode and two even modes, the report is $(Y_0,Y_1,Y_2)=(5,9,9)$ at $\chi=2$. The ratio gives $t=4/5$, and substitution gives $(u,v,g)=(1,2,1)$. If the gain can vary independently between preparations, the first two moments allow a continuum of scales. For example, $(u,v)=(9/5,9/5)$ with gain $25/27$ at baseline and $1$ in the extra preparation produces exactly the same three readings.
+
+Suppose each log reading has an error of at most $\eta$. Two multipliers, each with freely fitted scale and gain, can produce a common report exactly when their values of $\log(Y_1/Y_0)$ differ by at most $4\eta$. The two second-moment errors can have opposite signs, and the remaining scale freedom can match the fourth-moment reading. Put $r=t/(1-t)$. At a fixed ratio $\sqrt E>1$ between the multipliers, the two log ratios differ by
+
+$$
+\log\!\left(1+\frac{(\chi-1)(E-1)r}{(1+\chi r)(1+Er)}\right).
+$$
+
+For $r,Er\in[L,U]$, the fraction increases up to its maximum and decreases thereafter. The hardest pair to distinguish occurs at $r=L$ or $r=U/E$. At $\chi=E=2$ and $[L,U]=[1,4]$, the two differences are $\log(10/9)$ and $\log(27/25)$. This ratio of multipliers is always distinguishable for $\eta<\tfrac14\log(27/25)$, and equality allows a common report. Reading an absolute scale requires repeatable control of the even-sector multiplier, a fixed field table, and a shared gain. These are inputs to the observation model. The dynamics must still select the flagship vacuum.
+
 With a known gain, the sixth moment $W=A_6u^3+B_6v^3$ separates the two minima in this example. Their readings are $17$ and $157/9$. Can the three moments still identify the scales when the instrument multiplies all of them by the same unknown positive gain $g$?
 
 **Three-moment inversion with an unknown common gain (direct calculation).** Use the same unit-shape example with one odd mode and two even modes. Write $x=v/u=k^2$ and $Y_j=g u^j(1+2x^j)$ for $j=1,2,3$. The ratio
