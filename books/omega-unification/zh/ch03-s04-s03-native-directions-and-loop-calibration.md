@@ -575,6 +575,30 @@ $$
 $$
 当翻转概率与 $t^2$ 同阶时，两种方案所需钟时的量级相同。此处采用指定的一位读出律，制备与探测用时另计。
 
+### 只用三条收缩的小弧，给定参考钟时能取得多大的迹差？ {#ou-direct-broken-small-reference-clock}
+
+`MODEL` 沿用上文以 $p$ 为起点的直达与折线路线，并保留共同的直达逆弧。每条待测路线只走一次。两路共用的参考回路只沿同一三角形的三条边正向或反向行走，每次经过一条完整边都按 $-K\log(\text{重叠量})$ 计时。重复经过同一点时，继续输运已有的标架。绕三角形一圈的输运为 $H$，转角大小为 $\theta=2\arctan(t^2)$，耗时
+$$
+\tau=-4K\log a=8K\operatorname{artanh}(t^2),\qquad a=(1-t^2)/(1+t^2).
+$$
+从基点出发再返回基点的任意三边行走，删去连续的原路折返后，都化为带方向的 $n$ 圈。每次删除保持标架输运，并扣除正的钟时。因此绕数为 $n$ 的参考最少耗时 $|n|\tau$，沿对应方向连走即可达到。
+
+`ARGUED` 取参考 $H^n$ 后，两路终态输运分别为 $H^n$ 和 $H^{n+1}$。给定参考钟时预算 $S$，可达到的最大迹差绝对值恰为
+$$
+G_t(S)=4\sin(\theta/2)\max_{0\le n\le\lfloor S/\tau\rfloor}
+                 |\sin((n+\tfrac12)\theta)|.
+$$
+两迹分别为 $1+2\cos(n\theta)$ 和 $1+2\cos((n+1)\theta)$，相减得到上式。负绕数的迹差与非负绕数 $-n-1$ 相同，而后者耗时更少。前因子 $4\sin(\theta/2)$ 也是任意共同 $SO(3)$ 参考旋转所能取得的上限。用单位四元数表示时，每个迹等于内积的平方乘四再减一。对应 $I,H$ 两个提升的秩一投影之差限制在其张成平面上，两个非零特征值恰为 $\pm\sin(\theta/2)$。取 $t=1/2$ 时，参考绕三圈所得迹差恰为 $80188/83521$，零圈时为 $4/17$。
+
+固定 $S\ge0$，当 $t\to0$ 时，相位网格间距 $\theta$ 趋于零，且 $\theta/\tau\to1/(4K)$。可采样的相位在极限中填满 $[0,S/(4K)]$，因而
+$$
+\lim_{t\to0}\frac{G_t(S)}{4\sin(\theta/2)}
+=\sin\!\left(\min\{S/(4K),\pi/2\}\right).
+$$
+若要求达到理论上限的比例 $0<f<1$，所需参考钟时的极限最小值为 $4K\arcsin f$。当 $t$ 充分小时，首次达到该比例的圈数为 $\max(0,\lceil\arcsin(f)/\theta-1/2\rceil)$。首次使参考达到四分之一周的取向，渐近需要 $\pi/(4t^2)$ 圈，耗时趋于 $2\pi K$。在有限尺度恰好达到上限，还要求有整数 $n$ 使 $(n+1/2)\theta=\pi/2\bmod\pi$。对任意给定的重走方案，要在所有充分小的尺度上保持正比例的迹差，当且仅当这些相位与 $\pi\mathbb Z$ 的距离有正下界。
+
+固定重走圈数 $n\ge0$ 时，迹差渐近为 $4(2n+1)t^4$。若 $S(t)\to0$ 且 $S(t)/(Kt^2)\to\infty$，最优迹差渐近为 $S(t)t^2/K$。正的固定预算给出 $t^2$ 阶迹差，要保证区分仍须使绝对迹误差严格小于实际迹差的一半。钟时界取决于完整边的计时方式。若允许任意中间制备，并在每个分点重新启动对数钟，将长为 $\ell$ 的弧等分成 $M$ 段，所计钟时为 $-KM\log\cos(\ell/M)\to0$，而全弧的平行输运保持相同。
+
 ### 把两种正交次序拼成闭合矩形 {#ou-native-halfturn-rectangle-flux}
 
 在同一组四个顶点上，可以比较[有序三元补角](#ou-native-ternary-rectangle)、[重复绕圈的时钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time)和[输运的算术扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)。
