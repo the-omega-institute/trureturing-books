@@ -186,3 +186,29 @@ $$
 Indeed write the true end angle as $\theta$, with $\cos\theta=w$ and set $\beta=\cot(\theta/2)$. This inverse half-angle parameter ranges over an interval whose width and endpoints are all of order $\epsilon_0^{-1}$. The overlap is $(\beta^2-1)/(\beta^2+1)$ and its derivative in $\beta$ is of order $\epsilon_0^3$. Thus the required overlap accuracy is equivalent, up to constants, to approximating $\beta$ within $\delta$. For the upper bound, use a rational $q/p$ by rounding $p\beta$, with $p$ of order $\delta^{-1}$. The rational unit vector has coordinates $(q^2-p^2,2pq)/(q^2+p^2)$. Reducing the fraction can only lower the common denominator, so it is at most of order $\epsilon_0^{-2}\delta^{-2}$.
 
 For the lower bound, take an integer in the interior of the parameter interval and choose a target just above it by a sufficiently large constant times $\delta$. Any qualifying approximant is strictly above the integer and within a constant times $\delta$ of it. Since a reduced fraction $q/p$ strictly above an integer is at least $1/p$ away, $p$ is bounded below by a constant times $\delta^{-1}$. Its numerator is of order $p/\epsilon_0$. For a reduced parameter, the three integers $q^2-p^2,2pq,q^2+p^2$ have common factor at most two, so the primitive denominator has the claimed lower bound. For this one-plane encoding the primitive integer squared norm is the square of the denominator. The bound is uniform over the continuous band used for calibration error, while an individual known ordinate may admit a smaller denominator.
+
+## Rational calibration with all three angular coordinates {#ou-body-intrinsic-tip-rational-sphere}
+
+Allow the end normal to use the full rational unit three-sphere, and retain only its overlap with the registered axis. At the same uniform overlap tolerance $\epsilon_0^3\delta$, the least worst-case primitive denominator now has order
+
+$$
+\max\{\epsilon_0^{-2},\epsilon_0^{-1}\delta^{-1}\}.
+$$
+
+Write a reported overlap as $1-k/D$. Choose $k$ odd of order $\max\{1,\epsilon_0/\delta\}$, and choose an integer $D$ within a fixed additive constant of $k/(1-w)$. One can choose such a $D$ with $k(2D-k)\not\equiv7\pmod8$, since as $D$ runs over four consecutive integers these residues run over all four odd classes. The positive integer $k(2D-k)$ is odd. Legendre's three-square theorem therefore writes it as $x^2+y^2+z^2$ with integer coordinates. The unit quaternion $(D-k,x,y,z)/D$ has the required rational overlap. The rounding error is $O(\epsilon_0^4/k)$, so choosing the constant in the size of $k$ gives the stated tolerance. This uses all three imaginary coordinates of the same unit quaternion carrier as the Clifford–Hopf construction. [Clifford–Hopf carrier](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
+
+Conversely, throughout the band $1-w$ is comparable to $\epsilon_0^2$, so a qualifying rational overlap different from one has primitive denominator at least of order $\epsilon_0^{-2}$. For the second lower bound choose an integer $D_0$ of order $\epsilon_0^{-2}$ with $w_0=1-1/D_0$ in the interior of the band, and a target $w$ at distance $2\epsilon_0^3\delta$ above $w_0$. Any qualifying rational overlap differs from $w_0$ and is within $3\epsilon_0^3\delta$ of it. Fractions with denominators $D,D_0$ that differ have distance at least $1/(DD_0)$. This forces $D$ of order at least $\epsilon_0^{-1}\delta^{-1}$. Each lower bound concerns the registered scalar overlap, independent of how the other three coordinates are selected.
+
+## Two ordinate clocks remove the unknown common speed {#ou-body-intrinsic-tip-two-ordinate-speed}
+
+Repeat the actual equal-angle experiment at two known distinct angles $\epsilon_1,\epsilon_2$ in $[\epsilon_0,2\epsilon_0]$, using the same unknown constant speed $v\in[v_*,2v_*]$. Use just the two coordinate times $\mathcal T_i=\ell(\epsilon_i,t)/v$, each reported with error at most $\eta$. For radial ratios in a fixed compact interval with nonempty interior, the deterministic minimax error has order
+
+$$
+\min\left\{1,\frac{v_*\eta}{\epsilon_0|\epsilon_2-\epsilon_1|}\right\}.
+$$
+
+Write $F(\epsilon,t)=\ell(\epsilon,t)/\epsilon$ and $A(t)=(a+b)/(2\rho_0)$. The exact normalized time ratio is $R=\epsilon_1\mathcal T_2/(\epsilon_2\mathcal T_1)=F(\epsilon_2,t)/F(\epsilon_1,t)$. Its log derivative in $t$ equals the difference of the two values of $\partial_t\log F$. The mixed derivative $\partial_\epsilon\partial_t\log F$ is $A'(t)/h+O(\epsilon_0)$, bounded above and below by positive constants. Thus $|\partial_t R|\asymp|\epsilon_2-\epsilon_1|$, uniformly even when the angles almost coincide. Small report error changes $R$ by $O(v_*\eta/\epsilon_0)$. The exact monotone inverse with clipping to the allowed interval gives the upper bound.
+
+For the lower bound, choose two ratios and choose their speeds with identical $\mathcal T_1$. This is possible starting at an interior speed, since the lengths at the first angle have ratio $1+O(\epsilon_0)$. Their $\mathcal T_2$ difference is at most a constant times $\epsilon_0|\epsilon_2-\epsilon_1|/v_*$ times their ratio difference. The two time reports can therefore coincide when the ratios are separated by a sufficiently small constant times the stated error order.
+
+For comparable positive Cayley ordinates $\gamma_1,\gamma_2$ of size $\gamma$, the denominator scale is $\epsilon_0|\epsilon_2-\epsilon_1|\asymp|\gamma_2-\gamma_1|/\gamma^3$. This follows from differentiating the exact Cayley angle. Choosing ordinates separated by a constant fraction of $\gamma$ gives error of order $\min\{1,v_*\eta\gamma^2\}$ without measuring proper time.

@@ -186,3 +186,29 @@ $$
 记真实的端点法向夹角为 $\theta$，其中 $\cos\theta=w$，设 $\beta=\cot(\theta/2)$。该半角倒参数取值区间的宽度与端点均为 $\epsilon_0^{-1}$ 阶。重叠是 $(\beta^2-1)/(\beta^2+1)$，对 $\beta$ 的导数为 $\epsilon_0^3$ 阶。因此所需重叠精度等价于在常数倍 $\delta$ 内逼近 $\beta$。为得上界，取 $p$ 为 $\delta^{-1}$ 阶，将 $p\beta$ 取最近整数得到有理数 $q/p$。对应有理单位向量的坐标为 $(q^2-p^2,2pq)/(q^2+p^2)$。约分只会减小公分母，所以它至多为 $\epsilon_0^{-2}\delta^{-2}$ 阶。
 
 为得下界，在半角参数区间内部取一个整数，选比该整数大充分大常数乘 $\delta$ 的目标。精度合格的近似值严格高于整数，且距整数在常数倍 $\delta$ 内。既约分数 $q/p$ 严格高于整数时差至少为 $1/p$，所以 $p$ 至少为 $\delta^{-1}$ 的常数倍，分子为 $p/\epsilon_0$ 阶。对既约参数，三个整数 $q^2-p^2,2pq,q^2+p^2$ 的公因数至多为二，故本原公分母有上述下界。在这个单平面编码中，本原整数模方等于公分母的平方。该界对标定误差的连续带一致，单个已知纵坐标可有更小的分母。
+
+## 使用全部三个角向坐标的有理标定 {#ou-body-intrinsic-tip-rational-sphere}
+
+允许末端法向取在整个有理单位三球面上，只读取它与登记轴的重叠。在同一条带和同一重叠误差上限 $\epsilon_0^3\delta$ 下，最小的最坏情况本原分母量级为
+
+$$
+\max\{\epsilon_0^{-2},\epsilon_0^{-1}\delta^{-1}\}.
+$$
+
+将报告重叠写为 $1-k/D$。取奇数 $k$ 为 $\max\{1,\epsilon_0/\delta\}$ 阶，并在距 $k/(1-w)$ 的固定常数范围内选择整数 $D$。当 $D$ 遍历四个相邻整数时，对应余数遍历四种奇数类，故可取 $k(2D-k)\not\equiv7\pmod8$。正整数 $k(2D-k)$ 为奇数，Legendre 三平方定理将其写成整数坐标的 $x^2+y^2+z^2$。单位四元数 $(D-k,x,y,z)/D$ 给出所需有理重叠。舍入误差为 $O(\epsilon_0^4/k)$，调整 $k$ 的量级常数即达到要求。这里用到克利福德—霍普夫构造的同一单位四元数载体及其全部三个虚坐标。[克利福德—霍普夫载体](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
+
+反过来，带内的 $1-w$ 为 $\epsilon_0^2$ 阶，故精度合格且不同于一的有理重叠，其本原分母 $D$ 至少为 $\epsilon_0^{-2}$ 阶。为得第二个下界，取 $\epsilon_0^{-2}$ 阶的整数 $D_0$，使 $w_0=1-1/D_0$ 在带的内部，并取比 $w_0$ 高 $2\epsilon_0^3\delta$ 的目标 $w$。任一合格的有理重叠与 $w_0$ 相异且距离不超过 $3\epsilon_0^3\delta$。分母为 $D,D_0$ 的不同分数距离至少为 $1/(DD_0)$，因此 $D$ 至少为 $\epsilon_0^{-1}\delta^{-1}$ 阶。两项下界均约束已登记的标量重叠，允许其余三个坐标自由取值。
+
+## 两个纵坐标的坐标钟消去未知共同速度 {#ou-body-intrinsic-tip-two-ordinate-speed}
+
+在 $[\epsilon_0,2\epsilon_0]$ 内两个已知的不同角 $\epsilon_1,\epsilon_2$ 上，重复实际等角实验，使用相同的未知恒速 $v\in[v_*,2v_*]$。只用两个坐标时长 $\mathcal T_i=\ell(\epsilon_i,t)/v$，每个报告误差至多为 $\eta$。当径向比限制在有非空内部的固定紧区间时，确定性极小极大误差量级为
+
+$$
+\min\left\{1,\frac{v_*\eta}{\epsilon_0|\epsilon_2-\epsilon_1|}\right\}.
+$$
+
+记 $F(\epsilon,t)=\ell(\epsilon,t)/\epsilon$，$A(t)=(a+b)/(2\rho_0)$。精确的规一化时长比为 $R=\epsilon_1\mathcal T_2/(\epsilon_2\mathcal T_1)=F(\epsilon_2,t)/F(\epsilon_1,t)$。其对数关于 $t$ 的导数等于两个 $\partial_t\log F$ 的差。混合导数 $\partial_\epsilon\partial_t\log F$ 为 $A'(t)/h+O(\epsilon_0)$，有正的常数上下界。故 $|\partial_t R|\asymp|\epsilon_2-\epsilon_1|$，两角任意接近时仍一致。小报告误差使 $R$ 改变 $O(v_*\eta/\epsilon_0)$。用精确单调逆并截到允许区间即得上界。
+
+为得下界，选两个径向比并调速度使 $\mathcal T_1$ 相同。可以从内部速度开始，因为第一个角的长度比为 $1+O(\epsilon_0)$。两例的 $\mathcal T_2$ 之差至多为常数乘 $\epsilon_0|\epsilon_2-\epsilon_1|/v_*$ 再乘径向比差。因此在径向比相差充分小的常数乘上述误差阶时，两时长报告可以相同。
+
+对量级为 $\gamma$ 且彼此可比的两个正 Cayley 纵坐标 $\gamma_1,\gamma_2$，分母尺度为 $\epsilon_0|\epsilon_2-\epsilon_1|\asymp|\gamma_2-\gamma_1|/\gamma^3$。这由精确 Cayley 角的导数得到。取相隔 $\gamma$ 的常数比例的两个纵坐标，无需测固有时即可给出 $\min\{1,v_*\eta\gamma^2\}$ 阶误差。
