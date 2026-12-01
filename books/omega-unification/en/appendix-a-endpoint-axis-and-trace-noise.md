@@ -52,3 +52,121 @@ If either projection rank is zero, the split has no such ambiguity. If both rank
 For the noise lower bound, perturb a unit lift in $E$ by a transverse direction of magnitude $t$, multiplying its plane component by $\sqrt{1-t^2}$. All coordinate references change only at order $t^2$. For a half-unit group of fixed $s_1$, choose the lift in $E$ perpendicular to the common projected reference. If there is an additional half-unit reference, choose a transverse direction perpendicular to its transverse projection. For a group of fixed $s_2s_3$, choose a transverse direction perpendicular to the common transverse line. Any additional half-unit reference can be handled by choosing the initial lift perpendicular to its projection onto $E$. In either case every first-order term of the reports is zero, while the quotient chord is at least $t$. This proves the lower order $\sqrt\eta$ even when using the separate raw values. The four affine designs above still give the corresponding upper order, since the missing plane square in a seven-reference set is recovered from the known norm.
 
 For a Lipschitz design, use $1,i$, the four half-units with $s_1=1$, and the two half-units with $s_1=-1$, $s_2=1$ and either sign of $s_3$. Write $p=(c,x)$, $w=(y,z)$, $a=c+x$ and $b=c-x$. The first six reports give $pp^\mathsf T$, $yz$, $ay$ and $az$ by the sign averages of the four half-unit traces. The two additional traces give $b(y+z)$ and $b(y-z)$ after removing $b^2$, $y^2+z^2$ and the known signed cross term. Hence the observations give all of $pw^\mathsf T$ as well. For two unit lifts with close reports, either both plane norms or both transverse norms are bounded away from zero, since the two plane norm squares differ by at most a constant times the report difference. In the first case $pp^\mathsf T$ recovers $p$ up to sign with Lipschitz error, and $\|pw^\mathsf T\|_{\mathrm F}/\|p\|$ recovers the transverse norm. In the second case the unit norm identity recovers the transverse norm with Lipschitz error. Then divide $pw^\mathsf T$ by that norm. The Frobenius distance of these normalized tensors bounds the projective distance of the plane coordinates, since the inner product of the unit transverse factors has absolute value at most one. These estimates give a uniform linear bound on the quotient chord. A smooth perturbation of a regular quotient point gives the matching linear lower order.
+
+## The long-wall transition along axial-zero weak routes {#ou-body-intrinsic-tip-unequal-wall}
+
+`ARGUED` Prescribe normal-angle proportions $X,M,Y>0$ in the weak-branch construction. Use the signed register of the three-component transport calculation. Put $L=\log(1/\epsilon)$, and let $V$ be the skew vector of the exact relative transport. Its unit spin lift near identity is $q=w+\mathbf v$, with $V=2w\mathbf v$. Let $\chi$ denote the difference of the two endpoint-axis reports with their common return. Its difference from $e\cdot V$ is $O(\epsilon^4)$, since the separate loop transports are $I+O(\epsilon^2)$. [Unequal normal leg angles](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-unequal-angles)
+
+For the short and long wall products use the following positive choices of scale, where $q_0=w$ and $q_j=v_j$ for $1\le j\le3$.
+$$
+P_{\mathrm S}(q)=q_0q_1q_2q_3\!\!\prod_{s_i=\pm1}(q_0+s_1q_1+s_2q_2+s_3q_3),\qquad
+P_{\mathrm L}(q)=\prod_{0\le i<j\le3}(q_i^2-q_j^2).
+$$
+
+The zero-scale weak corner at latitude $b=a+M$ has angular coordinates $(k_y,k_z)$. The normal join and divided actual length equations are
+$$
+Xk_y+Yk_z=k_y^2+k_z^2,\qquad
+k_y^2+(k_z-Y)^2=\left(Y+aX/b\right)^2.
+$$
+Their linearizations give $k_y=Ya/M+O(a^2)$ and $k_z=-Xa/M+O(a^2)$. The second coordinate of the straight comparison polygon area is $-Mk_z/2$. The reversed spanning leg adds $k_z[\mu-(a+b)/2]$, where $\mu=(ab/M)\log(b/a)$. Thus the fixed-latitude second-coordinate coefficient is $A_2=k_z(\mu-b)=Xa+O(a^2\log(1/a))$. The uniform cubic transport coefficient at $a=0$ is $(-MXY/4,0,0)$. Its deviation from that value is $O(a\log(1/a))$, and the fourth-order transport remainder is uniform on compact sets of positive proportions.
+
+For a zero of $\chi$ near $a\sim M^2\epsilon/(4L)$, the preceding componentwise estimates give
+$$
+v_1\sim-\frac{MXY}{8}\epsilon^3,\qquad
+v_2\sim\frac{XM^2}{8L}\epsilon^3,\qquad
+v_3\sim\frac{XM^2}{8}\epsilon^3.
+$$
+The short-wall product $P_{\mathrm S}$ is therefore asymptotic to $-M^5X^3Y\epsilon^9/(512L)$. When $Y\ne M$, the squared imaginary coordinates are pairwise distinct for sufficiently small $\epsilon$, and
+$$
+\epsilon^{-18}P_{\mathrm L}\longrightarrow
+\frac{M^8X^6Y^2(M^2-Y^2)}{262144}.
+$$
+Here the scalar-coordinate factors tend to one, and the other factors are ordered by imaginary indices $1,2,3$ in the wall-product convention.
+
+The logarithmic corrections can also be resolved. The other two fixed-latitude components are $A_1=-(Yk_y+Xk_z)/2$ and $A_3=Mk_y+(X-k_y)(\mu-a)$. Their small-$a$ expansions give
+$$
+MA_1-XA_2+YA_3
+=XYa[\log(1/a)+\log M-1+c]+O(a^2\log(1/a)),
+\qquad c=\frac{Y^2-X^2}{2XY}.
+$$
+Let $B_*=M^2\epsilon/(4a_*)$ at an axial zero $a_*$. The cubic term in the axial contrast and the uniform remainder give $B_*-\log B_*=L+\log(4/M)-1+c+o(1)$. It follows that $B_*=B+o(1)$, where $B=L+\log L+\log(4/M)-1+c$. With $b_*=1/B_*$ and $d=c+X/Y$, the three lifted coordinates, with componentwise $O(\epsilon^4)$ errors, are
+$$
+\mathbf v=\frac{\epsilon^3}{8}\bigl(-MXY(1+cb_*),\ XM^2b_*,\ XM^2(1+db_*)\bigr)+O(\epsilon^4).
+$$
+The third coordinate uses $YV_3=-MV_1+XV_2+O(\epsilon^4)$. Since $c+d=Y/X$, the effective denominator of $P_{\mathrm S}$ is $B-Y/X+o(1)$ in place of $L$. At $Y=M$, the product of the three imaginary squared differences contributes $2(X/Y)b_*[1+5(c+d)b_*/2+O(b_*^2)]$ after factoring out $(XM^2\epsilon^3/8)^6$. The effective denominator of $P_{\mathrm L}$ there is $B-5Y/(2X)+o(1)$, with numerator $M^{11}X^7\epsilon^{18}/131072$.
+
+There is a narrower transition at $Y=M+\delta/\log\gamma$ for bounded real $\delta$, at actual conditional ordinates $\gamma$. The product calibration gives $\epsilon\gamma\to 1/(2\sqrt{X^2+2M^2})$, hence $L/\log\gamma\to 1$. The leading axis is $(M,-X,Y)/\sqrt{X^2+M^2+Y^2}$, with a uniform $O(\epsilon)$ error. At the axial zero,
+$$
+M(V_1+V_3)=(M-Y)V_3+XV_2+O(\epsilon^4),\qquad
+\frac{L(V_1+V_3)}{\epsilon^3}\longrightarrow\frac{XM}{4}(X-\delta).
+$$
+Since $(V_1-V_3)/\epsilon^3\to-M^2X/2$, this yields
+$$
+\frac{L}{\epsilon^{18}}P_{\mathrm L}\longrightarrow
+\frac{M^{11}X^6(X-\delta)}{131072}.
+$$
+In particular $Y=M$ is on the positive long-product side. At $X=M=Y=1$ the short and long coefficients are $-1/512$ and $1/131072$.
+
+An exact long-wall zero with $\chi=0$ exists for every sufficiently large conditional ordinate. To avoid assuming uniqueness of the axial zero, vary $(u,\delta)$ near $(M^2/4,X)$, with $a=\epsilon u/\log\gamma$ and $Y=M+\delta/\log\gamma$. Write $D=\sqrt{X^2+M^2+Y^2}$. The continuous pair of reports
+$$
+\left(\epsilon^{-3}\chi,
+\frac{\log\gamma}{\epsilon^3}[V_1+V_3-D\chi/M]\right)
+$$
+converges uniformly there to
+$$
+\left(\frac{XM(u-M^2/4)}{\sqrt{X^2+2M^2}},\
+\frac{Xu}{M}(X-\delta)\right).
+$$
+For the second limit use $D\chi=MV_1-XV_2+YV_3+O(\epsilon^4)$, $V_2\sim \epsilon^2Xa$, and $V_3/\epsilon^3\to Xu$. Both limits follow uniformly from the shared transport estimates. The limiting map has an invertible Jacobian at $(M^2/4,X)$. Pull back a small closed ball about zero by the local inverse of this map. The identity minus the exact reports in those coordinates maps the ball into itself, since the reports are uniformly close to the identity. Brouwer's theorem gives a fixed point, hence $\chi=0$ and $V_1+V_3=0$ exactly. At that point $P_{\mathrm L}=0$, all imaginary coordinates are nonzero, and $P_{\mathrm S}<0$. The reference identity has $P_{\mathrm S}=0$.
+
+At the simultaneous zero, $(Y-M)V_3=XV_2+O(\epsilon^4)$. The component expansions then give $Y-M=X/(B+d+o(1))$, since $\epsilon B^2\to0$. Converting $L$ to the conditional ordinate gives
+$$
+Y-M=
+\frac{X}{\log\gamma+\log\log\gamma+\log(8\sqrt{X^2+2M^2}/M)-1+M/X+o(1)}.
+$$
+
+### Local uniqueness and the precision of the two readings {#ou-body-intrinsic-tip-unequal-wall-stability}
+
+Fix $X,M>0$, let $\ell=\log\gamma$, and use $u,\delta$ with $a=\epsilon u/\ell$ and $Y=M+\delta/\ell$. Let $D_0=\sqrt{X^2+2M^2}$ and let $\epsilon_0$ be the scale from the product calibration at $Y=M$. Define $C=V_1+V_3$. The report pair in fixed units is
+$$
+F_\gamma=\left(\epsilon_0^{-3}\chi,
+\ell\epsilon_0^{-3}(C-D_0\chi/M)\right).
+$$
+It converges in $C^1$ on a neighborhood of $(u_0,\delta_0)=(M^2/4,X)$ to
+$$
+F_0(u,\delta)=\left(\frac{XM}{D_0}(u-u_0),\
+\frac{Xu}{M}(X-\delta)+\frac{\delta XM}{D_0^2}(u-u_0)\right).
+$$
+The last term is the correction from using $D_0$ in place of $D=\sqrt{X^2+M^2+Y^2}$, since $\ell(D-D_0)/M\to\delta/D_0$.
+
+For the derivative estimates, at fixed shooting variables take $\mathcal D=a\partial_a$. With $x=R_a/R$ on a spanning leg, the defining equation is $T f(\epsilon T)=aU f(\epsilon aU)/x$, where $U$ lies in a compact positive interval. The bounds $O(a/x)$ for $T$ and its scale and shape derivatives persist after applying $\mathcal D$. The lower integration endpoint is of order $a$, with derivative of that same order. Each ordinary $x$ derivative evaluated there costs at most one inverse power of $a$ and is accompanied by an endpoint derivative of order $a$. Thus the normalized angle integral has $\mathcal D$ derivative $O(a\log(1/a))$. The spanning length excess is $O(\epsilon^3a)$ with the same bound after applying $\mathcal D$. The common radial length cancels before the divided shooting equations are formed.
+
+For a short low leg, write the actual latitude as $\epsilon aU$ with $U=1+\epsilon^2Z$, and the angular parameter along the great circle as $\epsilon\Phi$. With primes on $Z,\Phi$ denoting affine-parameter derivatives and $r(t)=t f(t)$, the normalized equations are
+$$
+Z''=U f(\epsilon aU)r'(\epsilon aU)(\Phi')^2/h^2,\qquad
+\Phi''=-2\epsilon^2 r'(\epsilon aU)Z'\Phi'/[U f(\epsilon aU)].
+$$
+The zero-scale boundary-value problem is triangular, with $\Phi''=0$. The speed is $\epsilon^2aG$, where $G^2=h^2\epsilon^2(Z')^2+U^2 f^2(\Phi')^2$ has a positive lower bound near the prescribed chord. The normalized radial end tangents are $hZ'/G$ after dividing the radial unit component by $\epsilon$, and the length divided by $\epsilon^2$ is $a\int G$. The coefficients are regular at $a=0$ and their $\mathcal D$ derivatives are uniformly $O(a)$. The high short legs have regular latitude. Dividing the defects by their powers of $\epsilon$ uses Taylor remainders whose lower coefficients vanish for all $a$, so it preserves the estimates with one $\mathcal D$ derivative. The uniformly invertible shooting Jacobians transfer these bounds to the exact shape variables. An ordinary $Y$ derivative obeys the corresponding bounds on compact positive leg proportions.
+
+Applying the bounds to the exact velocity-angle transport gives the same remainder orders in the component expansions with one $\mathcal D$ or one $Y$ derivative. In the new chart, $\partial_u=\mathcal D/u$ and $\partial_\delta\epsilon=O(\epsilon/\ell)$. Substituting $a=\epsilon u/\ell$ gives the asserted $C^1$ limit and $\partial_\delta(F_\gamma)_1=O(1/\ell)$. The limiting Jacobian has determinant $-X^2u_0/D_0$ at its zero. On a small convex neighborhood all the Jacobians remain uniformly close to this invertible linear map. Integration along a line segment thus gives a uniform two-sided Lipschitz bound for $F_\gamma$. The simultaneous zero in this neighborhood is unique.
+
+Suppose each raw reading $\chi,C$ has absolute error at most $\eta$. The two-sided bound gives $|\Delta\delta|=O(\ell\eta/\epsilon_0^3)$. Then the nonzero $u$ derivative and small $\delta$ derivative of the first normalized reading give $|\Delta u|=O(\eta/\epsilon_0^3)$. In physical parameters the optimal local error orders are
+$$
+\left|\Delta Y\right|\asymp\min(1/\ell,\eta/\epsilon_0^3),\qquad
+\left|\Delta a\right|\asymp\min(\epsilon_0/\ell,\eta/(\ell\epsilon_0^2)).
+$$
+Here the upper bounds are worst-case errors on a fixed smaller chart. The lower bounds follow by varying $\delta$ at fixed $u$, or $u$ at fixed $\delta$, and using the midpoint of the two report pairs as a common noisy report. The raw derivatives along these directions are $O(\epsilon_0^3/\ell)$ and $O(\epsilon_0^3)$, respectively. The caps are the respective chart diameters.
+
+On the exact $\chi=0$ curve near the simultaneous zero, the long-wall product is $C$ times a factor of order $\epsilon_0^{15}$. Indeed $v_1^2-v_3^2=(V_1-V_3)C/(4w^2)$, the other two imaginary squared differences have order $\epsilon_0^6$ each, and the scalar-coordinate factors tend to one. This multiplier divided by $\epsilon_0^{15}$ tends to $M^{10}X^5/32768$ in $C^1$ along that curve. Hence $|d P_{\mathrm L}/dY|$ is of order $\epsilon_0^{18}$ there. Reading $P_{\mathrm L}$ alone on the axial-zero curve gives optimal $Y$ error of order $\min(1/\ell,\eta/\epsilon_0^{18})$. The signed linear coordinate $C$ on that curve has slope of order $\epsilon_0^3$. Its inverse amplifies absolute observation error by order $\gamma^3$, compared with order $\gamma^{18}$ for the raw wall product.
+
+### Gate words that remain exactly on the long wall {#ou-body-intrinsic-tip-exact-wall-gates}
+
+Use the one-sided Hurwitz units and the coordinate conjugates of $g_i^2$, where $g_i=(3+4i)/5$, in the common register. The long reflection $\tau(w,x,y,z)=(w,-z,y,-x)$ is quaternion conjugation followed by conjugation by the unit imaginary $(i+k)/\sqrt2$. It reverses multiplication and is an involution. It preserves the Hurwitz units and sends each coordinate connector to a coordinate connector or its inverse. Thus reversing a word and mapping each of its letters realizes $\tau$ with fixed overhead. [Pure factors from the bilateral rational connector](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+Let $q$ be the registered spinor on $x+z=0$ from the simultaneous axial and long-wall zero. Its positive square root $q^{1/2}$ is also on that wall, since its imaginary part has the same direction. Choose a gate word $h$ at distance at most $s$ from $q^{1/2}$. The new word $h\tau(h)$ lies exactly on the wall, because applying the involution reverses the factors. Its distance from $q$ is at most $2s$ by norm multiplicativity and the isometry of $\tau$. Take $s$ to be a sufficiently small fixed fraction of the short-wall distance, of order $\epsilon^3/\log(1/\epsilon)$. Then the gate spinor retains all three imaginary coordinate signs and its short-wall product is strictly negative.
+
+The finite symmetric algebraic alphabet has the same spectral-gap compilation bound as in the earlier gate readout. At fixed proportions $s$ is of order $\gamma^{-3}/\log\gamma$, so the compiled word has length $O(\log\gamma+\log\log\gamma)$.
+
+The coefficients of a unit gate spinor are rational. If $p$ is its primitive integral lift, the norm $N=\|p\|$ is rational and its square is an integer, so $N$ is integral. Its positive scalar component $w'=p_0/N$ has $1-w'$ of order $\gamma^{-6}$ because the imaginary norm is of order $\gamma^{-3}$. The difference $N-p_0$ is a positive integer. Consequently $N=\Omega(\gamma^6)$ and $N^2=\Omega(\gamma^{12})$. For $k$ pure connector letters of denominator $25$, the spinor multiplied by $25^k$ is in the Hurwitz order. The original word uses Hurwitz units and clearing denominators puts the connectors in the order. Thus $N\le 2\cdot25^k$, giving $k\ge (6/\log 25)\log\gamma-O(1)$.
+
+The short reflection $\rho(w,x,y,z)=(w,x,-y,z)$ is quaternion conjugation followed by conjugation by $j$, and also preserves the alphabet with fixed overhead. It commutes with $\tau$. It takes the compiled spinor to another gate spinor on the same long wall and reverses the short-wall product. These two exact gate spinors have the same extended acute return profile, since $\rho$ is an $F_4$ short reflection. Their signs distinguish the registered native classes. [Acute word reachability and the collapsed tip](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
