@@ -4,7 +4,15 @@
 
 ## 截断零点谱在临界带宽附近的误差 {#ou-app-window-tail}
 
-在中心 $u$、半宽 $a$ 的带符号零点泊松谱上，三门反转对比是 $\sum_{k=0}^{6} b_k\mathbb E\cos(kt\gamma)$，其中 $16(b_0,\ldots,b_6)=(3,-9,9,-4,3,-3,1)$。前文已求得全谱在小增益下的首项 $At(3/32)\log(65536/28125)$。以下追踪截断丢失的质量。
+**开临界带之外的一个素数幂权重。** 设 $L_2(z)=\zeta(z)(1-2^{-z})$ 为模 $2$ 的主特征 $L$ 函数。附加因子在开临界带内处处非零，所以两套零点连重数也相同。由经典 RH，在任一共同滞后与同一谱宽 $\eta>0$ 下，用开临界带零点作归一化的中心泊松读数，两者完全一致。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正滞后的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`MODEL` 取 $p_0=(4+2i+2j+k)/5$、$p_1=ip_0i^*$、$p_2=kp_0k^*=jp_1j^*$。从 $p_0$ 到 $p_2$ 可走直达短弧，也可经 $p_1$ 走两条正交短弧。固定 $u=(1+i+j+k)/2$，以 $G(q)=uqu^*$ 的 Hopf 向量 $G(q)kG(q)^*$ 在 $k$ 轴及其正交补上的平方投影作为记忆读数。两路都以 $p_2$ 为终点，读数都是 $(9/25,16/25)$。两路取相同的恒定速度，另行选定共同的仿射时长标定，使直达窗心为 $\log 8$，折路窗心为 $\log 6$。 [原生半转的直折三角形](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)
+
+令 $\ell=\log2$、$d=\ell/64$，用 $g_c(s)=e^{s/2}\max(1-|s-c|/d,0)$ 读取素数幂测度，再除以 $\ell$。直达窗只含 $8=2^3$，折路窗没有素数幂。删去 $2$ 的欧拉因子后，保留读数在两路都为零。若能另取边界项，就把 $\widehat g_c(w)=\int g_c(s)e^{iws}\,ds$ 在复中心坐标 $w=2\pi n/\ell+i/2$ 上求和并除以 $\ell$。周期化 $e^{-s/2}g_c(s)$ 后在 $s=0$ 处取 Fourier 级数，直达窗的边界项为 $1$，折路窗为 $0$。直达窗若只代入实纵标，会把这项多乘 $\sqrt8$。
+
+若制备以固定比例 $t$ 取 $\zeta$，其余取 $L_2$，并能分别取得保留项与边界项的归一化均值，则直达读成 $(t,1-t)$，折路读成 $(0,0)$。对给定的 $t$，逐项绝对误差小于 $\max(t,1-t)/2$ 时，两路可分。在所有混合比例中，最小的容限是 $1/4$。取 $t=1/2$ 并让误差达到 $1/4$，两路就都能报出 $(1/4,1/4)$。两项之和可由共同的全谱与极点、Gamma 背景求得，只保留路线差别。边界项仅保留 $|n|\le128$ 时，两路的总分仍至少相差 $0.94993934$。 [边界项推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300724382)
+
+接下来在同一个零点谱上设高度上限。在中心 $u$、半宽 $a$ 的带符号零点泊松谱上，三门反转对比是 $\sum_{k=0}^{6} b_k\mathbb E\cos(kt\gamma)$，其中 $16(b_0,\ldots,b_6)=(3,-9,9,-4,3,-3,1)$。前文已求得全谱在小增益下的首项 $At(3/32)\log(65536/28125)$。以下追踪截断丢失的质量。
 
 `ARGUED` 为在小相位增益下读出正的全谱信号，仪器需要多宽的零点带宽？取 $t=\pi h/3>0$、$L=\log(1/t)$，按 $|\gamma|\le H$ 接受标签并将读数重新归一化，记截断对比为 $\Delta_{u,H}(h)$。保持中心 $u$ 与宽度 $a$ 固定。若 $tH/L\to c\in(0,\infty)$，则
 
@@ -226,6 +234,14 @@ $$
 \delta<\frac{L}{2}\min_{x\in[V_-,V_+]}\max(a|x_x|,b|x_y|).
 $$
 在等号处可用一对相反提升构造共报。以 $\theta=0$ 为例，超过 $2\epsilon$ 后，纯余弦给出的阈值为 $(L/2)a\cos\epsilon$。在 $h=2\epsilon$，同一提升的端点对仍须区分，前一小节的四点最小值为 $\sin\epsilon\cos\epsilon/(2\sin\epsilon/a+\cos\epsilon/b)$，严格小于 $a\cos\epsilon$。这给出 $h=2\epsilon$ 处向右的阈值跳跃。 [完整圆周阈值与端点构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307864978)
+
+### 用六十四个双侧门址安排比较权重 {#ou-native-64-label-slope-grid}
+
+在共用标架中，从六十四个门址均匀抽取一个控制标签。标签的抽取独立于候选相位和算术得分的抽样。在斜率菱形的一条有符号边上，把 $n$ 个门址分给已选符号的余弦比较，把其余门址分给已选符号的正弦比较。得到斜率 $d(s)=(\sigma_xas,\sigma_yb(1-s))$，其中 $s=n/64$，$0\le n\le64$。对同一安排下的两项概率取差，混合基线消去。 [《量子几何》§38.18.3 的六十四个双侧旋子门址](https://github.com/the-omega-institute/trureturing-books/blob/79d3970974ce7dee229c07d4cde7ede2198725a3/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+设 $M$ 为上述任一角距问题的最优概率半间距。若 $M>0$，最优斜率可取在菱形边上。该边上目标函数是若干线性函数的最小值，各系数向量的范数至多为 $1$，所以目标函数关于 $s$ 的利普希茨常数至多为 $\sqrt{a^2+b^2}$。将最优权重舍入到最近的 $n/64$，权重误差至多 $1/128$。有限安排的各符号分支若都没有正间距，就取阈值为零。所得概率半间距的损失至多为 $\sqrt{a^2+b^2}/128$。由两项参考的精确共报条件，取 $a=1/2$、$b=1/4$ 时，得分误差阈值 $LM/2$ 的损失至多为 $L\sqrt5/1024$。在取向已知的单提升问题中，切向系数的范数为 $\sin(h/2)$，损失界还可乘以这一因子。若纯正弦或纯余弦在均匀安排下已最优，有限门址可精确达到该阈值。
+
+若预先选定的标签分布距均匀分布的总变差至多为 $\tau$，所选门址集的概率至多再偏离 $\tau$。在两候选状态共用该分布时，概率半间距至多额外损失 $\tau\sqrt{a^2+b^2}$，单提升情形仍有同一个 $\sin(h/2)$ 因子。若用算术标签，抽取过程仍须独立于候选相位和算术得分的抽样，$\tau$ 则由其标签分布给出。 [有限安排和总变差界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308229720)
 
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
