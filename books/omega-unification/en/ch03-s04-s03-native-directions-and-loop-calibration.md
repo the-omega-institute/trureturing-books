@@ -344,7 +344,7 @@ $$
 H=\sqrt{\frac{1+R^2}{1+R^2x^2}},\qquad x=1-2p .
 $$
 
-Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split.
+Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split. For the symmetric split at $R=1$, fix the oriented endpoints and allow a single global rotation. The best maximum chord gap on the unit Hopf sphere is $\sqrt{2-\sqrt2}$ with order-preserving matching, and about $0.783349$ at equal clock times. `ARGUED` [Derivation and numerical replay](appendix-a-hopf-fiber-clocks.md#ou-s-arc-ordered-hopf-tracks)
 
 Let $\xi=(P_p-P_{1-p})/(P_p+P_{1-p})$ with both oriented unwrapped fluxes measured at the same gain. Substituting the complementary flux formula above gives $\xi=xH$. This phase ratio and one duration ratio recover
 
