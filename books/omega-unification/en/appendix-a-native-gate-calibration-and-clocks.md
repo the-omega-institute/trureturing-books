@@ -224,6 +224,35 @@ Evaluating the $64$ recalibrated gates at $q$ gives only the signed overlaps $1,
 
 For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The word $(154,1,154)$ is admissible for every such preparation. Its implemented step chords are at most $2\delta$, so its total implemented time is at most $-3K\log(1-2\delta^2)<0.00061K$. Its reference overlaps are at least $5/6-2\delta,2/3-2\delta,1/2-2\delta$, respectively, and its reference time is below $2K$. This word gives endpoint discrepancy at least $0.98$, while every word satisfying both budgets gives discrepancy at most $1.02$.
 
+### The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
+
+`ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
+
+$$
+L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
+$$
+
+Reparameterize by arc length so that minimizing $L$ is equivalent to minimizing the energy $\frac12\int_0^1|u|^2\,dt$. A bounded-energy sequence has weakly convergent controls and uniformly convergent rotations along a subsequence. Its integral equation and endpoint constraints pass to the limit. For a nonidentity terminal rotation, the derivatives of the joint constraints $\int u=0$ and $R(1)$ are onto. Otherwise a nonzero endpoint multiplier would give a constant vector of the form $R(t)R(1)^{-1}b$. Then $u(t)$ lies on its fixed axis and the zero integral forces $R(1)=I$.
+
+The energy multiplier therefore has the form $u=p+R(t)w$ for constant $p,w$. Differentiating gives $u'=p\times u$. A nontrivial closed control must lie perpendicular to $p$ and complete $k$ revolutions, with $|p|=2\pi k$ and $k\ge1$. In this case
+
+$$
+R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
+$$
+
+Its terminal rotation has unfolded angle $\sqrt{L^2+4\pi^2k^2}$. To have principal angle $\phi$, the smallest unfolded angle exceeding $2\pi k$ is $2\pi k+\phi$. Minimizing over $k$ gives the bound and a one-revolution control attains it. Conjugating the solution sets the prescribed axis. This argument also bounds every piecewise constant gate-error control. The small-budget maximum angle has leading coefficient $1/(4\pi)$ in $L^2$.
+
+The signed spinor equation $Q'=uQ/2$ has the same constraint derivative argument and rotating minimizers, now with $Q(1)=(-1)^k\exp((u(0)-p)/2)$. For signed angle $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$, the minimum length is $\sqrt{\psi(4\pi+\psi)}$. In particular, $Q(1)=-1$ first becomes possible at $L=2\pi\sqrt3$. The two signs yield identical Hopf readings on every axis, while the signed spinor comparison distinguishes them. [The native gate error model](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
+
+For a regular polygon of $m\ge3$ equal perturbations and total length $L$, put $A=\exp(p/(2m))$ and $B=\exp(u(0)/(2m))$, where $|p|=2\pi$. The signed product telescopes to $A^m(A^{-1}B)^m$. Perpendicular axes give $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$. At fixed $L$, write $S=\sqrt{4\pi^2+L^2}$. The unfolded angle, measured from the full turn, is
+
+$$
+2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
+=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
+$$
+
+The signed and projective principal angles use their respective branches. The correction describes the convergence of this polygon family. [Independent review and quaternion replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+
 ### Relative composition error between subdivision scales {#ou-clock-relative-subdivision}
 
 `ARGUED` Use the logarithmic angle coordinate $x=-\log\cos a$, which adds across the two legs of a spherical right triangle. Let $f(0)=0$ and suppose the tolerated defect satisfies $|f(x+y)-f(x)-f(y)|\le\varepsilon(x+y)$ for $x+y\le L$. For a positive integer $n$, put $k=\lfloor\log_2 n\rfloor$. The sharp bound on the difference of calibrated slopes is

@@ -224,6 +224,35 @@ $$
 
 例如，取 $\delta=0.01$、$T_{\rm imp}=0.3K$、$T_{\rm ref}=2K$。门词 $(154,1,154)$ 对每个这样的制备都可执行。实际侧每步的移动弦长至多 $2\delta$，所以总钟时至多为 $-3K\log(1-2\delta^2)<0.00061K$。参考侧三个重叠分别至少为 $5/6-2\delta,2/3-2\delta,1/2-2\delta$，总钟时小于 $2K$。这个词的末态差至少为 $0.98$，而所有符合两侧期限的词都至多为 $1.02$。
 
+### 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
+
+`ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
+
+$$
+L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
+$$
+
+按弧长重参数化后，最短角长等价于最小能量 $\frac12\int_0^1|u|^2\,dt$。能量有界时，可取控制弱收敛、旋转一致收敛的子列，其积分方程和端点约束都传到极限。末端旋转非恒等时，联合约束 $\int u=0$ 与 $R(1)$ 的端点微分满秩。否则非零端点乘子会给出形如 $R(t)R(1)^{-1}b$ 的常向量，使 $u(t)$ 限在其固定轴。一阶积分为零便迫使 $R(1)=I$。
+
+能量乘子条件因此给出 $u=p+R(t)w$，其中 $p,w$ 为常向量。求导得 $u'=p\times u$。非平凡闭合控制垂直于 $p$ 并完整转过 $k$ 圈，$|p|=2\pi k$ 且 $k\ge1$。此时
+
+$$
+R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
+$$
+
+末端旋转的展开角为 $\sqrt{L^2+4\pi^2k^2}$。要取得主角 $\phi$，大于 $2\pi k$ 的最小展开角是 $2\pi k+\phi$。对 $k$ 取最小得上式，一圈控制达到等号。用共同共轭可指定末端轴。这个界适用于任意分段常值门误差控制，小预算时最大转角的 $L^2$ 首项系数为 $1/(4\pi)$。
+
+带符号旋子的方程 $Q'=uQ/2$ 有相同的满秩论证与旋转极值，而末端公式为 $Q(1)=(-1)^k\exp((u(0)-p)/2)$。若用 $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$ 表示带符号转角，最短角长为 $\sqrt{\psi(4\pi+\psi)}$。特别地，$Q(1)=-1$ 首次能在 $L=2\pi\sqrt3$ 达到。两种符号在任意轴上的 Hopf 读数相同，带符号旋子比较仍能区分。[原生门误差模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
+
+对 $m\ge3$ 个等长扰动组成的正多边形，令总角长为 $L$，$A=\exp(p/(2m))$、$B=\exp(u(0)/(2m))$，其中 $|p|=2\pi$。带符号乘积化为 $A^m(A^{-1}B)^m$。两轴垂直给出 $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$。固定 $L$，写 $S=\sqrt{4\pi^2+L^2}$。扣除一整圈后的展开角为
+
+$$
+2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
+=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
+$$
+
+带符号与射影主角各取相应分支。修正项刻画这族正多边形的收敛速度。[独立核对与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+
 ### 相对拼接误差下的细分标定 {#ou-clock-relative-subdivision}
 
 `ARGUED` 取对数角坐标 $x=-\log\cos a$，球面直角三角形的两条腿在该坐标上相加。设 $f(0)=0$，且 $x+y\le L$ 时有 $|f(x+y)-f(x)-f(y)|\le\varepsilon(x+y)$。对正整数 $n$ 令 $k=\lfloor\log_2 n\rfloor$。两个尺度的标定斜率之差有如下锐界。
