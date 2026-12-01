@@ -853,11 +853,7 @@ For fixed compatible weights, write $\eta_k=e^{i(\sum_j\phi_j-3\phi_k)}$, taking
 The entries $X_{ab}=\eta_0^{a_1-b_1}\eta_1^{a_2-b_2}$ give real-linear readings of the nine nonleading characteristic coefficients of $H_f=M_fM_f^*$, the four traces $\operatorname{tr}(H_u^iH_d^j)$ with $i,j\in\{1,2\}$, and $\operatorname{Im}\det[H_u,H_d]$. With distinct masses within each sector and interior mixing angles, two Vandermonde inversions recover the squared CKM moduli, and the determinant fixes the CP branch. Unitary rephasing of the cyclic blocks makes each full vertex $\widetilde Y$ real affine in the moments for $\eta_k$ and their conjugates, so a shared cap $\tau$ gives three order-38 constraints $\left(\begin{smallmatrix}\tau I_{19}&\widetilde Y\\\widetilde Y^*&\tau I_{19}\end{smallmatrix}\right)\succeq0$ at each zero.
 In the relaxation, require $X\succeq0$, unit diagonal, and equal entries for equal index differences. If $X_{(1,0),0}$ and $X_{(0,1),0}$ both have unit modulus, Cauchy–Schwarz is an equality along every coordinate step in $E$. These steps connect all twelve indices, so the two entries recover the entire phase matrix. The Higgs phases follow by solving $\phi_1+\phi_2=\arg\eta_0$ and $-2\phi_1+\phi_2=\arg\eta_1$ with $\phi_0=0$. Thus imposing both unit-modulus equations gives an exact, nonconvex test at the fixed direction and weights. Whether shared coefficients can match all 39 original readings within $4\pi$ remains open.
 
-At positive zeros $11661$, $11934$ and $22027$, use the same twenty-seven complex coefficients for up to two nearest-neighbour transports per leg, with a separately normalized light Higgs direction at each zero. Let $T$ be the largest spectral norm of the nine full $19\times19$ Yukawa vertices, one per sector and zero. To track the PDG phase while varying $|V_{ub}|$, write $x=|V_{us}|^2$, $y=|V_{cb}|^2$, $c=|V_{ub}|^2$ and $Q=V_{us}V_{cb}\overline{V_{ub}V_{cs}}$. Substituting $V_{cs}=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}$ into $Q$ cancels its real offset in the combination
-
-$$
-(1-c)Q+xyc=s_{12}c_{12}s_{23}c_{23}s_{13}c_{13}^4e^{i\delta},
-$$
+At positive zeros $11661$, $11934$ and $22027$, use the same twenty-seven complex coefficients for up to two nearest-neighbour transports per leg, with a separately normalized light Higgs direction at each zero. Let $T$ be the largest spectral norm of the nine full $19\times19$ Yukawa vertices, one per sector and zero. To track the PDG phase while varying $|V_{ub}|$, write $x=|V_{us}|^2$, $y=|V_{cb}|^2$, $c=|V_{ub}|^2$ and $Q=V_{us}V_{cb}\overline{V_{ub}V_{cs}}$. Substituting $V_{cs}=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}$ into $Q$ cancels its real offset in the combination $(1-c)Q+xyc=s_{12}c_{12}s_{23}c_{23}s_{13}c_{13}^4e^{i\delta}$,
 
 where $s_{ij}$ and $c_{ij}$ are the sines and cosines of the mixing angles. The amplitude is positive for angles in $(0,\pi/2)$, so the argument fixes the phase.
 
@@ -898,6 +894,10 @@ In `OmegaCayleyRotation`, let `Cayley s` denote the $3 \times 3$ rational Cayley
 
 ::: {.proof}
 For the first statement, expand `Cayley s` into its integer numerator matrix over the common denominator $1 + s_1^2 + s_2^2 + s_3^2$ and check all nine entries of $\operatorname{Cayley}(s)^\top \operatorname{Cayley}(s)$: after cross-multiplying, the three diagonal entries equal the squared denominator and all six off-diagonal entries vanish by polynomial ring identities. For the second statement, combine quaternion associativity, conjugation anti-multiplicativity $\overline{pq} = \bar{q}\bar{p}$, and multiplicativity of the four-square norm $\|pq\|^2 = \|p\|^2 \|q\|^2$, canceling the nonzero norm factors under rational vector equivalence to reduce $\operatorname{Ad}(pq)(v)$ to $\operatorname{Ad}(p)(\operatorname{Ad}(q)(v))$. The full proof is checked by the Lean kernel.
+:::
+
+::: {.viz src="phase-readouts" preset="cayley-fold" height="500"}
+Fix the axis and vary the half-angle parameter $t$. Follow both basis vectors through a rotation of $2\arctan t$ and check the angle between them.
 :::
 
 ::: {.theorem #thm-ou-ch08-gram-unitary title="Left Unitary Extension from Equal Complex Gram Matrices" lean="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq"}
@@ -997,4 +997,4 @@ The diagonal of the commutator vanishes, and each of the two cyclic products con
 
 Applying this test to the three-zero fit requires exact matrices in a common calibration and a derivation of the tick counts from shell dynamics. A physical model must also satisfy the heavy-block perturbativity bounds under the same dynamics.
 
-Supplementary boundary audits covering lepton–neutrino witnesses, covariant functional-calculus obstructions, multi-character Higgs gates, and dynamical $\mathbb{Z}_3$-breaking shell quartics (Sections 8.4.3–8.4.6) are collected in [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md).
+Supplementary boundary audits covering lepton–neutrino witnesses, covariant functional-calculus obstructions, multi-character Higgs gates, and dynamical $\mathbb{Z}_3$-breaking shell quartics (Sections 8.5.1–8.5.4) are collected in [Section 8.5: Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md).

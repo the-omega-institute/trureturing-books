@@ -1,4 +1,4 @@
-# Newton Calibration and Vacuum Curvature for the SU(567) Parent Spectrum
+# 11.4 Newton Calibration and Vacuum Curvature for the SU(567) Parent Spectrum
 
 The full parent spectrum in the gauge-threshold chapter gives a case where the vacuum energy changes sign. Take the one-loop mass fit at $\epsilon=1/100$ and $\alpha_{567}^{-1}=500$, with minimal coupling, zero bare terms and no hidden fields. At the electroweak-symmetric origin there are $45$ massless Weyl fermions, $4$ real Higgs components and $12$ massless gauge vectors. Use the fitted masses for the remaining matter, with all heavy matter outside the extra fives, including gauge singlets, at $gf$. Counting physical scalars and Proca vectors gives $321502$ real scalar components, $321476$ massive vectors and $796635$ Weyl components in total.
 

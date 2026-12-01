@@ -1,6 +1,6 @@
 # 附录 C 固定哈尔窗计数的显式常数
 
-设 $W$ 为第 2 章的固定四相位接受区域，$A_W(T)$ 为不超过高度 $T$ 且落入该区域的正零点纵坐标计数，计入重数。C.2 节给出对每个 $T\ge1$ 均成立的 $|A_W(T)-cm(T)|<4.65T$，其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$（PROVED / CERT）。
+设 $W$ 为第 2 章的固定四相位接受区域，$A_W(T)$ 为不超过高度 $T$ 且落入该区域的正零点纵坐标计数，计入重数。C.2 节给出对每个 $T\ge1$ 均成立的 $|A_W(T)-cm(T)|<4.65T$，其中 $c=1/(4\pi^2)$，$m(T)=T(\log(T/(2\pi))-1)$（PROVED / CERT）。[第二章的双钟实验与影片](ch02-quaternion-clocks-and-haar-zeros.md)给出了本附录哈尔窗计数所用的时钟背景。
 
 方向 Vaaler 与沿流线 Beurling 估计给出 $\limsup_{T\to\infty}|A_W(T)-cm(T)|/T<0.059273$（将 $<0.060$ 收紧并确立纵向首项误差常数）。该全高度常数适用于任意 $H\ge1$ 的[第 12 章分部求和](ch12-shared-arithmetic-clock.md#rem-ou-ch12-windowed-rate)。 [#3533](https://github.com/the-omega-institute/trureturing-books/issues/3533#issuecomment-7254185013) · [#3645](https://github.com/the-omega-institute/trureturing-books/issues/3645#issuecomment-7256352925)
 
@@ -997,3 +997,4 @@ $$
 改用局部调和权，将 $\gamma_j/(1/4+\gamma_j^2)$ 在十九零点窗内归一化，并以相应的占据对角为阈值。在 $\eta=10^{-3}$ 时，完整读数与仅保留对角及中点配对的读数分别首次严格过阈于 $111532$ 和 $111535$。把带宽降至 $0.000999992750$ 的过程中，完整读数先切换，次序与等权情形相反。两处临界带宽分别为 $\eta_I^{\mathrm{harm}}\in(0.000999997267,0.000999997268)$ 与 $\eta_J^{\mathrm{harm}}\in(0.000999992819,0.000999992820)$。在 $\eta\le\eta_I^{\mathrm{harm}}$ 时，完整读数的首过半径升至 $111533$。在 $\eta\le\eta_J^{\mathrm{harm}}$ 时，中点读数的首过半径升至 $111536$。两次切换之间（$\eta_J^{\mathrm{harm}}<\eta\le\eta_I^{\mathrm{harm}}$），首过半径只差两个单位，整线孤立配对依旧相同。 若把严格阈值提高到 $[I_{0.001}(111532),J_{0.001}(111535))$ 内，完整读数的首过半径从 $111533$ 起步。带宽降至 $\ell=0.000999988$ 时，阈值低于 $I_\ell(111535)$ 则恰有两次切换，首过半径为 $111535$。阈值达到或超过 $I_\ell(111535)$ 则恰有三次切换，首过半径为 $111536$，相等时第三次切换恰在 $\ell$ 发生。半径 $111536$ 的读数随带宽严格递增，即使在 $\ell$ 处也比阈值区间的上端高出 $1.77569\times10^{-10}$ 以上。[首过半径区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3292#issuecomment-7250260870) [局部调和权区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/2243#issuecomment-7241230555)
 
 固定这些局部调和权，把共同阈值提高到 $B+\epsilon$，也能把第一次与第二次切换的次序分开。记 $h=0.001$、$\ell=0.000999988$、$a=I_h(111532)-B$、$b=J_h(111535)-B$。当 $a\le\epsilon<b$ 时，完整读数与中点读数的起始半径分别为 $111533$ 和 $111535$。把带宽从 $h$ 降到 $\ell$，中点读数先完成第一次切换。若 $\epsilon\ge d=J_\ell(111536)-B\approx1.273323064\times10^{-10}$，两个读数都会完成第二次切换，此时完整读数先切换，两处临界带宽相差超过 $2.48\times10^{-9}$。在 $\epsilon=d$ 处，中点读数恰在 $\ell$ 切换，因为等于阈值不算严格通过。若 $a\le\epsilon<d$，完整读数仍会完成第二次切换，而中点读数在 $\ell$ 处仍以 $111536$ 为首过半径。整线积分始终只保留同一非对角碰撞。[区间证书与复算脚本](https://github.com/the-omega-institute/trureturing-books/issues/3216)
+[C.11 双钟共同真空的绕数证书与临界计数](appendix-c-winding-vacua.md)

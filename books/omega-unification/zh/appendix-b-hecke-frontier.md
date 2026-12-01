@@ -1,4 +1,4 @@
-# Hecke 特殊值、范数下降与 GRH 边界
+# I.2 Hecke 特殊值、范数下降与 GRH 边界
 
 本节展开[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)所用的 Hecke 特殊值，并区分可经范数下降到 Dirichlet GRH 的有限阶角色与仍需新零点控制的角色。
 

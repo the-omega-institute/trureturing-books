@@ -1,4 +1,4 @@
-# 3.4.1.1.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
+# G.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
 
 After traversing a pair of arcs on the unit three-sphere, an observer can record the endpoint spinor or its projection onto the Hopf sphere for a fixed axis. This section studies how leg length and pair count affect recovery of the turn distribution from each record. The clock experiments use the characteristic function $F$, cusp coefficient $A$ and four-center law of the [Poisson preparation and its short-delay expansion](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
 
@@ -151,7 +151,7 @@ Can the same endpoint and clock reading hide a difference in transport? On the u
 $$
 8\sin^2(\phi/2)=\frac{4h}{(1+c)(1+k)A}.
 $$
-The resulting bounds $h/2\le \operatorname{dist}^2\le4h$ are sharp as both legs shrink and at the octant, respectively. For example, $c=k=3/5$ gives $h=256/625$ and $\operatorname{dist}^2=8/17$.
+The resulting bounds $h/2\le \operatorname{dist}^2\le4h$ are sharp as both legs shrink and at the octant, respectively. For example, $c=k=3/5$ gives $h=256/625$ and $\operatorname{dist}^2=8/17$. When the input and output frames can be adjusted separately, one scale can be hidden entirely. Any three distinct sufficiently high critical-line heights separate the routes. Selecting heights in each high octave whose normalized scales tend to $1/2,5/6,1$ gives a fourth-order lower bound uniform over frames. [Common-frame criterion and bound](appendix-a-arc-body-transport.md#ou-transport-remounted-heights)
 
 Now rotate both routes about $e_1$ while holding the instrument axes fixed. By the bilateral sign classification, the nine variances agree precisely if $B=LDE$ for even diagonal sign matrices $L,E$. Equality in column one requires $Lv=E_{11}v$. When $v_1>0$, a nonidentity $L$ can occur only if one transverse component vanishes. Its axis is that missing coordinate axis, which $D$ fixes, so $D$ commutes with $L$. The relative rotation would have angle zero or $\pi$, which excludes equality. When $v_1=0$ and both transverse entries are nonzero, the additional $L$ is the half-turn about $e_1$. Conjugation by $D$ makes it the half-turn about $v$, and $E$ must be the half-turn about one of the two transverse coordinate axes. On their plane this product is a rotation through twice the endpoint bearing $\beta$ modulo $\pi$. Hence the variances agree exactly when $2\beta=\phi\bmod\pi$, with $\beta$ measured from $e_2$ toward $e_3$. A transverse coordinate endpoint makes $D$ a signed permutation and gives no such equality for $\phi>0$, consistent with this condition.
 
@@ -966,7 +966,7 @@ The third reading falls beyond both seams. Along unit directions on those four l
 
 ### Choosing coordinates to recover the rotation of one spinor {#ou-adaptive-hopf-coordinate-recovery}
 
-With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
+With a fresh copy of the same spinor at every setting, two calibrated gate instructions turn a signed Hopf reading into a coordinate of the rotation matrix. Five adaptively chosen coordinates determine the rotation matrix of an individual input and hence its spinor up to the overall sign $q\sim -q$. [Spinor readout with labeled gates, including coordinate selection, error bounds, and a four-reading counterexample](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
 
 ### Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-layer}
 
@@ -980,7 +980,7 @@ A third labeled unoriented axis can remove all these ambiguities. For example, t
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 
-With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. For a known seed whose three coordinates of $R_{q_*}i$ have nonzero, pairwise distinct absolute values, repeat all [four labelled settings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings) on the same unknown bilateral gate at $t_k=\phi+2\pi k/3$, $k=0,1,2$, with one common unknown offset $\phi$. The twelve readings recover the constant and the two first-harmonic coefficients relative to that offset. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
 
 [Double-gate clock equivalence and Hopf transport derivations](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 
