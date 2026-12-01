@@ -696,6 +696,22 @@ H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
 $$
 The doubled-delay enclosure above gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
 
+### How do background clicks affect discrimination of two connections? {#clock-ou-rotation-background-clicks}
+
+`MODEL` Calibrate the detector’s labeled reference frame to the relative rotation $R_\lambda$ of the mirrored routes at fixed $0<\lambda<1$, $\lambda\ne1/2$. If the actual connection has parameter $\lambda$, the angular mismatch is zero. At $1-\lambda$ the input is the distance of the full labeled frame from the reference, $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$, where $a=2\lambda(1-\lambda)|2\lambda-1|$. This reading needs a directional reference. The unsigned angle between the routes alone is identical at both parameters. Prepare a fresh trial of the preceding zero-spectrum detector each time, at fixed gain $g>0$. The triangular-window cusp on the critical line gives the signal-click probability under the alternative,
+$$
+p=(1-F(g\Delta))/2\sim\frac{3ga}{2\eta Z}\,c^3\log(1/c).
+$$
+Allow an independent background click with known probability $q$ on each trial, and record one when either signal or background fires. The two parameter values now give Bernoulli laws with click probabilities $q$ and $r=q+(1-q)p$.
+
+`ARGUED` Give the two parameters equal prior probability. Let $N_\alpha$ be the least number of trials for which the optimal average error is at most a fixed $0<\alpha<1/2$. Put $\rho=\sqrt{qr}+\sqrt{(1-q)(1-r)}$. The affinity of the two laws for $N$ independent trials is $\rho^N$. Bounding the pointwise minimum by the geometric mean and bounding total variation by Cauchy–Schwarz place the optimal average error between $(1-\sqrt{1-\rho^{2N}})/2$ and $\rho^N/2$. Also $2(1-\rho)=(\sqrt r-\sqrt q)^2+(\sqrt{1-r}-\sqrt{1-q})^2$. Rationalizing each difference shows that $1-\rho$ is bounded above and below by positive multiples of $p^2/(q+p)$ uniformly for $0\le q\le q_{\max}<1$. Consequently
+$$
+N_\alpha=\Theta_{\alpha,q_{\max}}\!\left(\frac{q+p}{p^2}\right).
+$$
+A background probability of order $p$ or smaller preserves the trial count of order $1/p$. A fixed positive background raises it to order $1/p^2$, or $c^{-6}/\log^2(1/c)$ for these connections. The background probability, fresh preparations and reference frame are conditions on the detector model.
+
+For fixed $0<q<1$ the leading constant is also accessible. Write $z_{1-\alpha}$ for the standard normal quantile at $1-\alpha$. The likelihood-ratio threshold for the observed click fraction expands to $q+(r-q)/2+O_q((r-q)^2)$. If $N(r-q)^2$ tends to a finite positive limit, the centered and standardized binomial counts under both parameters converge to the standard normal law. Monotonicity of the optimal error in $N$ then gives $N_\alpha\sim4q z_{1-\alpha}^2/((1-q)p^2)$. At $q=0$ the optimal average error is exactly $(1-p)^N/2$, giving $N_\alpha\sim\log(1/(2\alpha))/p$.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
