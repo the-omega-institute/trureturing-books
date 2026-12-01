@@ -335,19 +335,19 @@ $$
 
 若两段在实际计时度量中也正交，则两段长度的比在 $1/\sqrt K$ 与 $\sqrt K$ 之间。勾股公式将尖锐下界提高至 $(1+\sqrt K)/\sqrt{1+K}$，令两段分别沿主轴即取等。因此在这条微弧上，只要局部正定度量的条件数有界，缩小路径也会留下相对时间差。改变时间法则会改变结论。例如切平面上的最大值范数给两段位移各计一个单位，直接位移 $-2i$ 计两个单位，在切空间便实现精确等时。哪种时间法则描述实际路径需要观测。
 
-<a id="ou-fiber-clock-affine-references-calculation"></a>[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fiber-clock-affine-references-calculation)。
+<a id="ou-fiber-clock-affine-references-calculation"></a>[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration)。
 
-<a id="ou-fiber-reference-errors-calculation"></a>[参考射线的误差](appendix-a-native-frame-return-tests.md#ou-fiber-reference-errors-calculation)。
+<a id="ou-fiber-reference-errors-calculation"></a>[参考射线的误差](appendix-a-native-frame-return-tests.md#ou-fixed-lag-reference-errors)。
 
-<a id="ou-fiber-common-reference-rotation-calculation"></a>[共同转动的参考射线](appendix-a-native-frame-return-tests.md#ou-fiber-common-reference-rotation-calculation)。
+<a id="ou-fiber-common-reference-rotation-calculation"></a>[共同转动的参考射线](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation)。
 
-<a id="ou-two-shape-three-exposure-affine-phase"></a>[三次曝光能否消去随时间漂移的相位零点？](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-two-shape-three-exposure-affine-phase)。
+<a id="ou-two-shape-three-exposure-affine-phase"></a>[三次曝光能否消去随时间漂移的相位零点？](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-affine-phase-calibration)。
 
-<a id="ou-three-exposure-signed-tent"></a>[带符号三角窗](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-signed-tent)。
+<a id="ou-three-exposure-signed-tent"></a>[带符号三角窗](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-signed-window)。
 
-<a id="ou-three-exposure-calibrated-zero"></a>[零点标定](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-calibrated-zero)。
+<a id="ou-three-exposure-calibrated-zero"></a>[零点标定](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-zero-calibration)。
 
-<a id="ou-three-exposure-doubled-delay"></a>[加倍延时](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-doubled-delay)。
+<a id="ou-three-exposure-doubled-delay"></a>[加倍延时](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-double-delay)。
 
 ## 有限组标架下的时钟校准 {#shape-ou-finite-frame-clock}
 

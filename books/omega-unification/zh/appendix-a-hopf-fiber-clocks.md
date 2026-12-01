@@ -250,15 +250,15 @@ $$
 
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
-推导与校准界见[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fiber-clock-affine-references-calculation).
+推导与校准界见[用两根原生参考射线标定固定时滞读出](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
 
 ### 参考射线有误差时的高度区间 {#ou-fiber-reference-errors}
 
-推导与校准界见[参考射线有误差时的高度区间](appendix-a-native-frame-return-tests.md#ou-fiber-reference-errors-calculation).
+推导与校准界见[参考射线有误差时的高度区间](appendix-a-native-frame-return-tests.md#ou-fixed-lag-reference-errors).
 
 ### 两根参考射线共同转动时 {#ou-fiber-common-reference-rotation}
 
-推导与校准界见[两根参考射线共同转动时](appendix-a-native-frame-return-tests.md#ou-fiber-common-reference-rotation-calculation).
+推导与校准界见[两根参考射线共同转动时](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
 
 ## 换一条水平联络，哪些纤维计时仍然可见？ {#ou-fiber-clock-connection-alias}
 
