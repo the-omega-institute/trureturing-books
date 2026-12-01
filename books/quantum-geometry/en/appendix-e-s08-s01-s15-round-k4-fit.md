@@ -392,7 +392,7 @@ Form $B_m$ from $m$ copies of $K_4$ by identifying the edge $01$ in all of them 
 
 $$
  C_1=c_*,\qquad C_m<\alpha\quad(m<\infty),\qquad
- C_m\uparrow\alpha,\qquad C_m\ge 2/3>c_*\quad(m\ge2).
+ C_m\ge 2/3>c_*\quad(m\ge2),\qquad \alpha-C_m=\Theta(m^{-1}).
 $$
 
 For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix the common endpoint potentials $x_0=x_1=1$. The single-page pinned bound gives a fit of radius at most $\alpha e$ on each page. Their private potentials combine to give the same bound on $B_m$. Duplicating a page preserves the defect and radius of an assignment, so $C_m$ is nondecreasing.
@@ -441,22 +441,50 @@ $$
 
 Thus a collection of quarter-turn pages attains radius $r_*$ exactly when their axes lie in a common plane through the origin. Any two axes do. Three independent axes give $R>r_*$ by attainment of the minimum on the compact potential space. All these assignments have $e=\pi/2$.
 
-To prove strictness at $\alpha$ for a finite book, first pin $01$. For $e>0$ any page attaining radius $\alpha e$ must itself have defect $e=\pi/2$ and have quarter-turn rims $A=B=C=I$, by the pinned equality classification. All remaining pages have strict slack. Choose a unit imaginary $T$ parallel to none of the finitely many equality-page axes and move the shared endpoint to $w(\varepsilon)=\exp(\varepsilon T)$. On an equality page the private potentials are $(yI^{-1},z)$. Four edges compare $y$ with $I,-w$ and $z$ with $1,-wI$. The fifth compares $y,z$. Put $\beta=\sqrt{1-2q^2}$. At $\varepsilon=0$ choose
+**How much a finite book gains by moving its shared endpoint.** There is an absolute $c>0$ such that $\alpha-C_m\ge c/m$ for all $m\ge1$. Write $E$ for the book defect and $e$ for a single page defect. With $x_0=1$, choose the shared potential $W=\exp(v)$ from the ball $|v|\le r$ in imaginary three-space. A page has centers $p=B$, $Q=AB$, $s=1$, $T=C^{-1}$. Its private vertex potentials $yB^{-1},z$ give five cosines
 
 $$
- y_0=q(I-1)+\beta J,\qquad z_0=q(1-I)+\beta J,
+ y\cdot p,\qquad y\cdot WQ,\qquad z\cdot s,\qquad z\cdot WT,\qquad y\cdot z .
 $$
 
-where $J\perp I$ is unit imaginary. These five cosines are $q$, using $4q^2+q=1$. Choose $J$ so that $T\cdot(J+I\times J)=-\sqrt2\,\|T-(T\cdot I)I\|$ by rotating $J$ in $I^\perp$. Write $Y,Z$ for tangent velocities of $y,z$, and denote their coordinates along $1,I$ by subscripts $0,I$. To give the four center cosines a common derivative $\gamma>0$, prescribe
+Let $M(v)$ be the largest achievable minimum of these five cosines over unit $y,z$. Near a quarter-turn page we will bound the volume of offsets for which $M(v)<\cos(\alpha e-r^2)$. All constants below are independent of the page, its axis and the page count.
+
+Put $k=\cos e$, $D_1=p+T$, $D_2=s+Q$, $L=D_1+D_2$, and $\Delta^2=|D_1|^2+|D_2|^2$. The four adjacent inner products of $(p,Q,T,s)$ are the face cosines. Their sum $H=D_1\cdot D_2$ is at least $4k$, so
 
 $$
- Y_I=Z_0=\gamma,\qquad Y_0=-\gamma-y_0\cdot T,\qquad
- Z_I=-\gamma-z_0\cdot(TI).
+ \Delta^2\le |L|^2-8k,\qquad 16k\le |L|^2 .
 $$
 
-Their $J$ coordinates can then enforce $Y\perp y_0$ and $Z\perp z_0$ since $\beta>0$. The derivative of $y\cdot z$ is $-2q(4\gamma+y_0\cdot T+z_0\cdot(TI))$. The last two terms sum to $\beta T\cdot(J+I\times J)$, so the derivative is positive for sufficiently small $\gamma$. Moving along the corresponding sphere geodesics raises all five cosines. The shared edge starts at cosine $1$. By finiteness, one sufficiently small $\varepsilon>0$ works on all pages, including those with initial slack. Thus $R/e<\alpha$ at every positive-defect assignment.
+In a fixed small neighborhood of the quarter-turn family take $I=\operatorname{Im}p/|\operatorname{Im}p|$ and let $P$ project onto $\operatorname{span}_{\mathbb R}(1,I)^\perp$. Each face cosine lies in $[k,H-3k]$, with $|H|\le\Delta^2/2$. In particular $|p-I|=O(|k|+\Delta^2)$ by the bound on $p\cdot s$. Also $p\cdot D_2$ and $s\cdot D_1$ are sums of two face cosines, while $p\cdot D_1=|D_1|^2/2$ and $s\cdot D_2=|D_2|^2/2$. Thus $(1-P)D_i=O(|k|+\Delta^2)$. The centers $(p,Q,s,T)$ differ from $(I,-1,1,-I)$ by $O(|k|+\Delta)$.
 
-This remains strict after taking the supremum for a fixed $m$. For small $e>0$ the pinned midpoint estimate of Section E.8.1.15.2 gives $D\le2\arcsin(\tan(e/2))$ and allows $r=\max\{e/2,(D+e)/3\}$ on each page, so $\limsup_{e\downarrow0}R/e\le2/3<\alpha$ uniformly. On defects bounded away from zero the normalized gains form a compact set. Both $e$ and $R$ are continuous there by the triangle inequality.
+Write $\beta=\sqrt{1-2q^2}$ and take any unit vector $J$ in the range of $P$. At the reference centers the pinned pair $y_0=q(I-1)+\beta J$, $z_0=-q(I-1)+\beta J$ has all five cosines equal to $q$. Moving the centers to $(p,WQ,s,WT)$ changes the first four cosines at this fixed pair by $d_1,\ldots,d_4$. Put $h=(\sum_i d_i)/(4+1/(2q))$. Tangent increments $Y,Z$ at $y_0,z_0$ can give the first four reference cosines any prescribed linear increments $t_i$. Simply set $Y_I=t_1$, $Y_0=-t_2$, $Z_0=t_3$, $Z_I=-t_4$ in the coordinates along $I,1$, and use their $J$ components to impose tangency. Their norms are $O(\max|t_i|)$. The fifth increment is then $Y\cdot(z_0-y_0)+(y_0-z_0)\cdot Z=-2q\sum_i t_i$. Taking $t_i=h-d_i$ makes the total first-order increment $h$ in all five cosines. Normalizing $y_0+Y,z_0+Z$ and comparing with the moved centers costs $O((|k|+\Delta+r)^2)$ in each cosine.
+
+Let $L(v)=p+s+W(Q+T)$, so $L(0)=L$. The $J$ component in $\sum_i d_i$ is $\beta J\cdot L(v)$. The other component is $q(I-1)$ dotted with the change in the first pair sum minus the change in the second. At $v=0$ that difference is $2(p-I)+D_2-D_1$, whose in-plane part is $O(|k|+\Delta^2)$. The additional term is $(W-1)(Q-T)$. Since $Q-T=I-1+O(|k|+\Delta)$ and $(I-1)\cdot((W-1)(I-1))=2(\operatorname{Re}W-1)=O(r^2)$, choosing $J$ in the direction of $PL(v)$ (arbitrarily if it vanishes) yields
+
+$$
+ M(v)\ge q+\gamma |PL(v)|-C(|k|+\Delta^2+r^2),\qquad
+ \gamma=\frac{\beta}{4+1/(2q)}>0 .
+$$
+
+A second bound controls negative $k$. For two center pairs with half-sum lengths $a,b>0$, unit midpoints $n_1,n_2$, and half-differences $U_1,U_2$, choose a unit $j$ perpendicular to $U_1,U_2,n_1-n_2$, with $\sigma=j\cdot n_i\ge0$. For target $u\le\min(a,b)$ set $\lambda=u/a$ and $y=\lambda n_1+(\sqrt{1-\lambda^2(1-\sigma^2)}-\lambda\sigma)j$, and similarly take $z$ with $\lambda=u/b$ and $n_2$. For $u\ge0$ the four center cosines are at least $u$, and $d(y,j)\le\arcsin(u/a)$, $d(z,j)\le\arcsin(u/b)$. Here
+
+$$
+ a^2=(1+\operatorname{Re}(WA))/2,\qquad b^2=(1+\operatorname{Re}(WT))/2 .
+$$
+
+Set $K^2=(1+k)/2$ and take the positive root $u=u(k)$ of $4u^2+(1+k)u-(1+k)=0$, so $2\arcsin(u/K)=\arccos u$. The two squared half-sum lengths are bounded below by $K^2+\ell_1,K^2+\ell_2$, with $\ell_1=\operatorname{Re}((W-1)A)/2$, $\ell_2=\operatorname{Re}((W-1)T)/2$. Both are $O(r)$ in absolute value, and their sum is $O(r(|k|+\Delta))$ since $A=Qp^{-1}=I+O(|k|+\Delta)$ and $T=-I+O(|k|+\Delta)$. The decreasing function $x\mapsto\arcsin(u/\sqrt{x})$ has uniformly bounded first two derivatives near $K^2$, as $K^2\to1/2$ and $u\to q$. Expanding at $K^2$ and applying the triangle inequality through $j$ gives
+
+$$
+ M(v)\ge u(k)-C\big(r^2+r(|k|+\Delta)\big).
+$$
+
+At $k=0$ both $u(k)$ and $\cos(\alpha\arccos k)$ equal $q$. Their derivatives there are $(1-q)/(8q+1)<1/3$ and $\alpha\sqrt{1-q^2}>1/2$, respectively. Thus for $k<0$ near zero we have $u(k)-\cos(\alpha e)\ge c_0|k|$ for some $c_0>0$.
+
+Now suppose $M(v)<\cos(\alpha e-r^2)$ at some $|v|\le r$. The first bound gives $|PL(v)|=O(|k|+\Delta^2+r^2)$, since the target differs from $q$ by $O(|k|+r^2)$. Using $L(v)-L=O(r)$ and the in-plane estimate gives $|L|\le C(|k|+\Delta^2+r)$. For $k\ge0$ the face inequalities imply $\Delta^2\le|L|^2$ and $k\le|L|^2/16$. Shrink the fixed neighborhood so that the quadratic term in the bound for $|L|$ can be absorbed. Then $|L|=O(r)$, $k=O(r^2)$ and $\Delta=O(r)$. For $k<0$ use instead $\Delta^2\le |L|^2+8|k|$ to obtain $|L|=O(|k|+r)$ and $\Delta^2=O(|k|+r^2)$. The second bound gives $c_0|k|\le C(r^2+r(|k|+\Delta))$. Absorbing $Cr|k|$ and using $r\sqrt{|k|}\le\varepsilon|k|+r^2/(4\varepsilon)$ with fixed small $\varepsilon$ again gives $|k|=O(r^2)$ and $\Delta=O(r)$.
+
+If the page misses the target anywhere, it therefore has $|k|=O(r^2)$ and $\Delta=O(r)$, and at every offset missing the target $PL(v)=O(r^2)$. Since $W=1+v+O(r^2)$ and $Q+T=-(1+I)+O(r)$, we have $PL(v)=PL-(Pv)(1+I)+O(r^2)$. Right multiplication by $1+I$ preserves the transverse plane and multiplies lengths by $\sqrt2$. All failing offsets therefore have transverse projection within $Cr^2$ of the single point $(PL)(1+I)^{-1}$. Their volume in the three-dimensional ball is at most $2r\,\pi(Cr^2)^2$, a fraction at most $C' r^2$ of the whole.
+
+Outside this neighborhood the pinned bound improves uniformly to $R_f\le(\alpha-\eta)e$ for some $0<\eta<\alpha$. Indeed the quarter turns are the only positive-defect equality cases, and normalized gains with defect bounded away from zero form a compact set. Near zero the pinned midpoint bound gives $\limsup R_f/e\le2/3<\alpha$. If all pages lie outside the neighborhood, pinning already gains $\eta$ in the coefficient. Otherwise $E$ has a fixed positive lower bound. Take $r=\rho/\sqrt m$ with fixed $\rho>0$ small enough that $m C'r^2<1$. The union of the failing sets leaves an offset meeting the target on every page in the neighborhood. Other pages cost at most $R_f+r$ when their shared endpoint moves, and their initial margin $\alpha E-R_f\ge\eta E$ covers $r+r^2$ for sufficiently small $\rho$. The shared edge itself costs at most $r\le\alpha E-r^2$. Combining the private fits gives $R\le\alpha E-r^2$. As $E\le\pi$, we may take $c=\min\{\eta,\rho^2/\pi\}$ in the asserted bound for every finite book.
 
 For the lower bound as the page count grows, take quarter-turn pages whose axis lines form a $\theta$-net in the real projective plane. For a fixed endpoint $w=x_1$ let $v=d(1,w)$, the error on the shared edge. Suppose $v<r_p$. First consider $w'=\cos v\pm I\sin v$ aligned with a page axis. The sums of the two center pairs are $I-w'$ and $1-w'I$, and they point in opposite directions since $\cos v>0$. The norms $a,b$ of the half-sums have squares $(1\mp\sin v)/2,(1\pm\sin v)/2$, so $a^2+b^2=1$ and $2ab=c=\cos v$. If all five private edge cosines are at least $u>0$, then the projections of $y,z$ onto those opposite directions are respectively at least $u/a,u/b$. By decomposing along their common line and bounding the transverse inner product,
 
