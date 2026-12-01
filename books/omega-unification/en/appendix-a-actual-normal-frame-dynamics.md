@@ -212,6 +212,33 @@ $$
 
 At $b=b_*$ the replay encloses $J_3(a)-T_3$ in $(-0.179629,-0.179627)$ and $J_3(d)-T_3$ in $(-0.045054,-0.045053)$. Both branches are shorter than the three-leg route, and the $d$ branch has the larger length. Reflection of latitude and signed longitude under $\epsilon\mapsto-\epsilon$ makes the scaled lengths even analytic functions. The length gap divided by $\epsilon$ has leading derivative $R(b_*/k-1)<0$ in $b$. The implicit function theorem now gives the displayed threshold with $\nu=(T_3-J_3(d))/[R(1-b_*/k)]$. An interior angular setting with smaller tangent length stays below the three-leg sum. Together with the smooth local maximum, this gives the stated bracketing and the exact match at the threshold. At a large RH zero the same result applies after Cayley calibration, since the positive scale still satisfies $\epsilon^2\sim1/[4(1+b_*^2+c_*^2)\gamma^2]$.
 
+### The next Cayley term in the normal transport readout {#ou-body-intrinsic-waist-cayley-correction}
+
+`ARGUED` For the angular-middle equal-time designs above, the maximum normal-sphere transverse readout at the Cayley overlap of a large positive RH ordinate satisfies
+$$
+\chi_{\max}(\gamma)=C_*\gamma^{-2}-B_*\gamma^{-4}+O(\gamma^{-6}),
+\qquad
+0.00291316702<B_*<0.00291316703 .
+$$
+The leading coefficient $C_*$ agrees with the curvature-calibrated leading coefficient. Here the measured transport is the exact spherical transport of the vertex normals. The vertices and travel times still arise from the intrinsic body geodesics. [Spherical transverse analyzer](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+Set $S=1+b_*^2+c_*^2$ and $P=1+b_*^4+c_*^4$. At $c_*,s_*$ the finite-scale length cap gives $b=b_*-\nu\epsilon^2+O(\epsilon^4)$, and the clock is
+$$
+-\log(\cos\epsilon\cos(b\epsilon)\cos(c_*\epsilon))
+=\tfrac12 S\epsilon^2+(P/12-b_*\nu)\epsilon^4+O(\epsilon^6).
+$$
+The Cayley overlap gives clock $\gamma^{-2}/8-\gamma^{-4}/64+O(\gamma^{-6})$. The determinant of the four normals has absolute value $\sin\epsilon\sin(b\epsilon)\sin(c_*\epsilon)$, and the angular endpoint separation has sine $1/\sqrt{4\gamma^2+1}$. Dividing that determinant by twice this sine and substituting the clock gives
+$$
+C_*=\frac{b_*c_*}{8S^{3/2}},\qquad
+B_*=C_*\left(\frac5{48}+\frac{P}{16S^2}
+          +\frac{\nu(S-3b_*^2)}{4b_*S^2}\right).
+$$
+The last term accounts for the intrinsic equal-time constraint. Its contribution to $B_*$ lies in $(0.00026691279,0.00026691281)$ by the same interval replay.
+
+To see why reoptimizing the shape leaves these two coefficients intact, normalize the three normal angles by their Euclidean norm. These ratios and the angular orientation belong to a compact set, allowing vanishing leg ratios at its boundary. The exact product clock sends the norm to zero uniformly, and the normalized readout converges uniformly to the leading coefficient. Any sequence of intrinsic matches with nonzero limiting coefficients has a tangent match after passing to a subsequence. Indeed the scaled corner stays bounded and the exact right-join and length equations reduce to their tangent equations. Thus the unique limiting optimum forces every maximizing sequence to approach $(c_*,s_*,b_*)$. Nearby, the same implicit functions give a smooth finite length cap at fixed $\gamma^{-2}$, with the same longer branch. The exact readout increases in $b$ up to the cap by continuity of its strict leading derivative. On the cap the scaled readout is a smooth perturbation of $F(c,s)$ with parameter $\gamma^{-2}$. Its critical point moves by $O(\gamma^{-2})$ by the invertible Hessian of $F$, and strict concavity persists locally. Because the first derivatives of $F$ vanish at $(c_*,s_*)$, this displacement changes the scaled readout only by $O(\gamma^{-4})$.
+
+The one-join normal transport readout vanishes exactly. With additive error bounded by $\eta$ on each of two readings, deterministic separation therefore holds exactly when $\eta<\chi_{\max}(\gamma)/2$ for the maximizing pair. At equality the readings can coincide at their midpoint.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.

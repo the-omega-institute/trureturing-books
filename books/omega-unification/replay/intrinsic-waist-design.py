@@ -427,6 +427,17 @@ def verify_intrinsic_cap():
     assert Interval.cast(Fraction("0.65338161")).high < retreat.low
     assert retreat.high < Interval.cast(Fraction("0.65338162")).low
     print("Certified two strictly negative intrinsic length gaps and the boundary retreat")
+    squared_sum = 1 + b.square() + c.square()
+    quartic_sum = 1 + b.square().square() + c.square().square()
+    leading = coefficient(c,b)
+    intrinsic_loss = retreat*(squared_sum-3*b.square())/(4*b*squared_sum.square())
+    quartic = leading*(Interval.cast(Fraction(5,48)) + quartic_sum/(16*squared_sum.square()) + intrinsic_loss)
+    assert Interval.cast(Fraction("0.00291316702")).high < quartic.low
+    assert quartic.high < Interval.cast(Fraction("0.00291316703")).low
+    loss = leading*intrinsic_loss
+    assert Interval.cast(Fraction("0.00026691279")).high < loss.low
+    assert loss.high < Interval.cast(Fraction("0.00026691281")).low
+    print("Certified the quartic normal-readout coefficient and the equal-time contribution")
 
 
 def main():
