@@ -241,6 +241,46 @@ $$
 
 在此实验族内，两个新增读数为最少。固定 $c>0$，由非退化性有 $J=L(c)^2/L(2c)\in(0,1)$。模型 A 采用持久标记，令 $s_1=c$、$s_2=c+e$。对充分小的 $e>0$，连续性与严格对数凸性给出 $J<C(c,c+e)<1$。模型 B 令两延时均为 $c$，以权重 $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$ 混合对角耦合与独立耦合。其归一化读数同为 $C(c,c+e)$。独立部分权重为正且边际非退化，故标记不持久。对任意共同基线范数平方 $q_i>0$，各模型取 $a_i=\sqrt{q_i/L(2s_i)}$，便同时匹配两范数及交叉矩 $rC(c,c+e)\sqrt{q_1q_2}$。第一路在两模型中还对每个新增有效延时 $x>0$ 给出相同的 $Q_1(x)=q_1L(2c+2x)/L(2c)$，故只在该路增加任意多个范数读数仍不足。交换路标即得第二路的反例。由于 $q_i$ 可任取且 $C$ 对称，即使读取基线后才选择唯一新增测量所在路线，同一反例仍适用。这个最小读数计数适用于上述总体边际范数平方实验族。
 
+`ARGUED` **完整 RH 边际下的固定指令时长倍乘。** 对已知的完整绝对纵坐标 Poisson 律，一个固定整数倍乘即可替代独立校准的加性有效延时。沿用上述正响应总体模型，假设指令将路径时长乘以 $k$，同时保持未知增益、探测幅度、配准几何与完整标记边际不变。每个重定时试次全程保留自己的同一标记，响应为 $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$。不同设置可使用不同样本，但制备须可复现。存在仅依赖该已知边际、与任一未知 $s_i>0$ 无关的整数 $k>1$，使
+
+$$
+R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
+\quad\text{在 }(0,\infty)\text{ 上连续严格递减，值域为 }(0,1),
+\qquad
+\frac{\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2}
+{\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
+$$
+
+以下给出这样的 $k$ 的存在判据。冻结的 [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供实纵坐标。按解析重数计入全部带符号纵坐标 $\gamma$，仍取本节的固定宽度 $b>0$ 与归一量 $A=b/Z_b(0)$，使每次出现的权重为 $A/(b^2+\gamma^2)$，并令 $\Lambda=|\gamma|\ge\lambda_0>0$。这里 $\lambda_0$ 是前述最小绝对纵坐标。记 $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$。Riemann–von Mangoldt 计数给出 $N(x)\lesssim x\log(2+x)$ 及 $N(2R)-N(R)\sim R\log R/\pi$。对倾斜律 $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$，记 $m(t)=\mathbb E_t\Lambda$、$f(t)=tm(t)$。正 $t$ 处的指数支配允许求导，得到 $m'(t)=-\operatorname{Var}_t\Lambda$ 和
+
+$$
+f'(t)=m(t)-t\operatorname{Var}_t\Lambda.
+$$
+
+充分大的二进壳层 $R<|\gamma|\le2R$ 含有渐近为 $R\log R/\pi$ 的出现数，每项未倾斜加权一阶矩为 $A|\gamma|/(b^2+\gamma^2)\gtrsim1/R$，故整层贡献至少为常数乘以 $\log R$。取 $2R\le1/t$，指数因子至少为 $e^{-1}$。对这些互不相交的二进壳层求和得到 $\gtrsim\log^2(1/t)$，再除以 $L(t)\le1$ 保留下界。另一方面，$\gamma^2/(b^2+\gamma^2)\le1$，且 $L(t)\to1$。Stieltjes 分部求和遂给出，当 $t\downarrow0$ 时
+
+$$
+\mathbb E_t\Lambda\gtrsim\log^2(1/t),
+\qquad
+t\mathbb E_t\Lambda^2
+\lesssim t\sum_\gamma e^{-t|\gamma|}
+=t^2\int_0^\infty e^{-tx}N(x)dx
+=O(\log(1/t)).
+$$
+
+因此 $f'(t)>0$ 在某个 $(0,B]$ 上成立，其中 $0<B<1$。又因 $0\le t\Lambda e^{-t\Lambda}\le1/e$ 且逐点趋零，有界收敛与 $L(t)\to1$ 给出 $f(t)\to0$。选取 $0<\epsilon<B$ 使 $f(\epsilon)<\lambda_0B$，再选整数 $k>\max(1,m(\epsilon)/\lambda_0)$。若 $0<t\le\epsilon$ 且 $kt\le B$，局部严格递增给出 $f(kt)>f(t)$。若 $0<t\le\epsilon$ 且 $kt>B$，则 $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$。若 $t\ge\epsilon$，则 $m(t)\le m(\epsilon)<k\lambda_0$，所以仍有 $f(kt)\ge k\lambda_0t>tm(t)=f(t)$。这证明了全局比较 $f(kt)>f(t)$，无需 $f$ 全局递增。于是
+
+$$
+\frac{d}{ds}\log R_k^{\rm mult}(s)
+=\frac{f(2s)-f(2ks)}s<0,
+\qquad
+R_k^{\rm mult}(s)
+=\mathbb E_{2s}e^{-2(k-1)s\Lambda}
+\le e^{-2(k-1)s\lambda_0}.
+$$
+
+$s\downarrow0$ 时由控制收敛，$R_k^{\rm mult}(s)\to1$，上界则使 $s\to\infty$ 时该比值趋零。这完成严格递减及值域的证明。两路局部比值各自消去固定幅度，在 $(0,1)$ 上反演即可恢复 $s_i$，继而如上恢复 $\kappa_i$ 与 $a_i$。使用基线交叉矩，前述锐上限仍给出 $\rho/r=C(s_1,s_2)$ 当且仅当 $\Lambda_1=\Lambda_2$ 几乎处处。前述单路下界也保留，在两种备选模型中令受控路延时同为 $c$，则任意指令倍乘 $\ell>1$ 都给出相同的该路均值 $q_1L(2\ell c)/L(2c)$。交换路标及基线后的选路论证仍适用，故此实验族内最少需要两个新增总体范数平方均值。仪器模型要求指令将 $s_i$ 精确变为 $ks_i$，并沿用同一配准模型。这里对 $k$ 的选择是存在性的，所有读数及反演均在精确总体层面。
+
 这些核还直接连接原书素数平滑。令 $P_v(s)$ 为在 $\pm\log n$ 的双侧素数幂权重的方差 $v$ Gaussian 平滑，按可复合平滑窗口一节的约定去除极点与 gamma 项，得余项 $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$。导入 RH 使频率为实数。由 $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$，Poisson 律的绝对可和性允许对该整体余项积分，得到
 
 $$
