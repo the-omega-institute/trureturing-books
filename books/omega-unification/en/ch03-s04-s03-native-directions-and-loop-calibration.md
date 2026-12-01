@@ -625,6 +625,24 @@ $$
 $$
 All frequencies lie in a fixed compact interval because $B\theta$ is bounded. Along a further subsequence their probability measures converge weakly to a probability measure with characteristic function $\chi$. It extends to an entire function and satisfies $\chi(0)=1$. If both worst-case errors vanished, the pure-state discrimination bound would force $\chi(a)=0$ throughout $[1-\lambda,1+\lambda]$. The identity theorem excludes this for a positive-length interval. The fixed width of the calibration range is essential to the diverging clock requirement.
 
+`MODEL / ARGUED` Suppose the corner angle is known exactly but the observer has no calibrated axis. The direct return acts as the identity. The broken return rotates by the same angle $\theta$ about the same unknown oriented axis $n$ on every call. Allow at most $B$ parallel spin probes, an auxiliary system that bypasses the route, and a joint measurement. Require the instrument to report the direct route correctly with certainty. In this model the smallest worst-case probability of missing the broken route is
+$$
+ \begin{cases}
+ \left[\dfrac{\sin((B+1)\theta/2)}{(B+1)\sin(\theta/2)}\right]^2, & B<B_* ,\\
+ 0, & B\ge B_* ,
+ \end{cases}
+ \qquad B_*=\left\lceil\frac{2\pi}{\theta}\right\rceil-1 .
+$$
+
+To see what information an arbitrary probe can carry, purify its state using the auxiliary system and let $\rho$ be its reduced state on the probes. The overlap between the two possible outputs is $z(n)=\operatorname{tr}(\rho U_n^{\otimes B})$. Any measurement accepting the input with certainty accepts the rotated output with probability at least $|z(n)|^2$. Average $z(n)$ over the unit sphere. In each spin-$j$ sector the averaged rotation is a scalar by rotational invariance. Its scalar is the normalized trace of the rotation,
+$$
+ f_j=\frac{1}{2j+1}\sum_{m=-j}^j e^{im\theta}
+     =\frac{\sin((2j+1)\theta/2)}{(2j+1)\sin(\theta/2)} .
+$$
+The mean overlap is a convex combination of these scalars with weights equal to the probe's sector probabilities. For $B<B_*$ they are positive and decrease up to $j=B/2$, since $\sin x/x$ decreases on $(0,\pi)$. Some axis thus gives a miss probability at least $f_{B/2}^2$. A purification of the maximally mixed state in the largest spin sector has overlap $f_{B/2}$ for every axis. Projecting onto that input attains the bound.
+
+At $B_*$ the largest spin sector has $f_{B_*/2}\le0$, while the smallest sector, of spin zero or one half, has $f_j>0$. Choose a mixture of their normalized identity states with weighted trace zero and purify it. The same input projection distinguishes the routes perfectly for every axis. Additional calls may be omitted. For $t=1/2$ the threshold is twelve calls. For $t\to0$ and $B\tau\to S$, the worst-case miss tends to $[\sin x/x]^2$ with $x=\min\{S/(8K),\pi\}$ and value one at $x=0$. A calibrated axis gives a limiting cumulative cost of $4\pi K$ for perfect discrimination. Uniform discrimination over all axes costs $8\pi K$ under the stated measurement assumptions.
+
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
 The same four corners support three different measurements. Compare the [ordered ternary completion](#ou-native-ternary-rectangle), the [clock over repeated laps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time), and the [arithmetic scan](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
