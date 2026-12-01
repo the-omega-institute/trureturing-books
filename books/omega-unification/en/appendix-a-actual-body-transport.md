@@ -80,8 +80,45 @@ Retain the full 64-address kernel $P$, group $G$, full-support height law $\mu$ 
 
 <a id="ou-boundary-native-endpoint-limit"></a>
 
-**Endpoint observations and continuous body paths.** `ARGUED` The [finite-range proof](appendix-a-transfer-spectrum.md#ou-native-endpoint-continuous-limit)
-applies to the static endpoint reading $\rho$, with $M=144$ in the induced Euclidean metric of one fixed actual boundary.
+**Continuous limits of finite endpoint ranges.** `ARGUED` Fix a metric space $(E,d)$ and $I=[0,T]$, $T>0$.
+Let random paths $Y_n:I\to E$ satisfy $|Y_n(I)|\le M$ almost surely, for one positive integer $M$
+independent of $n$ and the sample; the finite ranges may vary between paths.
+If all joint finite-dimensional distributions converge weakly to a process $Y$ with almost surely continuous paths,
+then $Y(t)=C$ simultaneously for all $t\in I$, almost surely, for an $E$-valued random variable $C$.
+This conditional conclusion asserts neither convergence nor tightness, and needs no uniform separation of values.
+
+For the proof, at any fixed $M+1$ times use the bounded continuous function
+
+$$
+\Phi(x_0,\ldots,x_M)=\min\!\left(1,\min_{i<j}d(x_i,x_j)\right).
+$$
+
+The tuple from every $Y_n$ has a repeated value, so $\mathbb E\Phi=0$; joint weak convergence preserves this expectation.
+Since $\Phi\ge0$, the limiting tuple also has a repeated value almost surely. Take the countable dense set
+$D=(\mathbb Q\cap I)\cup\{0,T\}$ and discard the null exceptions for all its $M+1$ tuples at once.
+Then $|Y(D)|\le M$. On the same probability-one event, continuity gives
+$Y(I)\subseteq\overline{Y(D)}=Y(D)$, since a finite set is closed.
+If the path left $Y(0)$, the continuous function $t\mapsto d(Y(t),Y(0))$ would take every value
+in a nondegenerate interval, contradicting the finite range. Thus the path is constant, with a possibly random law.
+
+In the native `MODEL` on the rational or real unit carrier, every signed path stays in $Gq_0$, with at most 288 states.
+Since $G$ contains $q\mapsto-q$ and no nonzero state is fixed by it, an antipodal static reading has at most 144 values.
+For each $n$, allow a random initial state and persistent mark $z_n$, with preparations varying with $n$,
+compose the [original conditional kernel](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior) instruction by instruction, and use an observation $f_n(q,z_n)\in E$
+fixed throughout that path to define
+
+$$
+Y_n(t)=f_n(q_{n,N_n(t)},z_n),\qquad N_n(t)\in\mathbb N_0.
+$$
+
+Each sampling index is finite and may depend on the path; endpoint time changes, blocking and stopping select endpoints.
+Keep the actual signed acute guard $0<q\cdot g_aq<1$, without admitting negative overlaps or resampling the persistent mark.
+Use $M=288$ for a general static reading, or $M=144$ if $f_n(-q,z)=f_n(q,z)$; further body collapse can only reduce the bound.
+Every continuous joint finite-dimensional limit of these readings is therefore a random constant, even after mixing
+preparations and marks. The proof needs no stationarity, Markov observation, irreducibility or spectral moment.
+
+**Endpoint observations and continuous body paths.** The preceding proof applies to the static endpoint reading $\rho$,
+with $M=144$ in the induced Euclidean metric of one fixed actual boundary.
 For the full native alphabet use the whole-imaginary-space boundary analogue. On the original spindle with
 $V=\operatorname{span}(i,j)$, every registered endpoint must lie in $\mathbb P(\mathbb R1\oplus V)$;
 the full alphabet cannot be assumed to preserve that domain. Further tip collapse cannot increase the path's range.
