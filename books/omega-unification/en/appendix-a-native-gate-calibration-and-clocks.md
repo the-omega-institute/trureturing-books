@@ -679,6 +679,25 @@ For samples a uniform time $h$ apart on a fixed constant-speed great circle, the
 
 ## Spatial curvature from frame comparisons
 
+### How do two native replacement errors constrain the variance of a frame reading? {#ou-native-corner-haar-gap}
+
+`MODEL` At the $t=1/2$ right corner, close both the direct and broken routes with the reverse direct arc. A replacement right-multiplies the net frame by $H_k$. Prepare a second corner by native cyclic conjugation and identify the two calibrated frame spaces. A replacement there gives $H_i$. Orient the loops so that both turns have angle $\theta=2\arctan(1/4)$. The continuous spin lifts and their inverses are $(4\pm i)/\sqrt{17}$ and $(4\pm k)/\sqrt{17}$. The average below includes both traversal directions. [Angle and orientation of the closed routes](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-direct-broken-biased-trace)
+
+`ARGUED` Both lifts have algebraic matrix entries in $SU(2)$. Since $e^{i\theta}=(15+8i)/17$ and the only roots of unity in $\mathbb Q(i)$ are $\pm1,\pm i$, the angle $\theta/(2\pi)$ is irrational. The powers of each lift are dense in its spin circle. The circles about these perpendicular axes generate $SU(2)$ by Euler-angle decomposition. Theorem 1 of Bourgain and Gamburd therefore applies to this pair. Their operator sums four left translations and has eigenvalue $4$ on constants. Inversion changes that sum into the sum of right translations, and division by $4$ gives the normalization used here. [Bourgain and Gamburd, *A spectral gap theorem in SU(d)*, p. 1455](https://doi.org/10.4171/JEMS/337)
+
+Write $g_s=H_s$ on $G=SO(3)$. An apparatus that also records a spin lift of the net frame may instead use $g_s=(4+s)/\sqrt{17}$ on $G=SU(2)$, for $s=i,k$. Use probability Haar measure, a square-integrable readout $F$ and right translations $R_gF(x)=F(xg)$. Set $T=(R_{g_i}+R_{g_i^{-1}}+R_{g_k}+R_{g_k^{-1}})/4$. Define $\gamma_G$ as the infimum of $\langle F,(I-T)F\rangle$ over mean-zero functions of unit norm. This is the gap between $1$ and the top of the nonconstant spectrum. The cited theorem gives $\gamma_{SU(2)}>0$. Pullback along the double cover identifies frame readings isometrically with the even spin functions, so $\gamma_{SO(3)}\ge\gamma_{SU(2)}$. For $\Delta_s^2=\int_G|F(xg_s)-F(x)|^2\,dx$,
+$$
+\langle F,(I-T)F\rangle=\frac{\Delta_i^2+\Delta_k^2}{4},
+\qquad
+\operatorname{Var}_{\rm Haar} F\le
+\frac{\Delta_i^2+\Delta_k^2}{4\gamma_G}.
+$$
+A translation and its inverse give the same squared residual. Subtracting the mean of $F$ preserves each residual, which extends the inequality to every square-integrable reading.
+
+Linear frame readings provide an upper bound on the gap. The average of the four spatial rotation matrices in the $i,j,k$ basis is $\operatorname{diag}(16,15,16)/17$. For any fixed unit vector $u$, the reading $F(R)=u\cdot Ri$ has Haar mean zero and variance $1/3$. It satisfies $TF=(16/17)F$, giving $\gamma_{SO(3)}\le1/17$. The lift-sensitive reading $F(q)=\operatorname{Re}q$ satisfies $TF=(4/\sqrt{17})F$, giving $\gamma_{SU(2)}\le1-4/\sqrt{17}$. This odd function applies only to the spin apparatus. A numerical variance tolerance requires a certified **lower** bound on the gap.
+
+Both residuals are mean squares over Haar-distributed starting frames. An experiment can pair the readings before and after each replacement at the same starting frame and bound the residuals using its calibrated sampling and detector errors. For a fixed finite set of starting frames, one can choose a continuous reading supported in an open set disjoint from all visited frames. Its measured residuals vanish although its Haar variance is positive.
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
