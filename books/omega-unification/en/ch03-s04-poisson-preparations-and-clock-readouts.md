@@ -439,6 +439,18 @@ $$
 
 For small $h$ the difference is $-2\kappa(k^3-k)h^3+O(h^5)$. Flat spacetime already gives a clock difference $d(h)-2h=2(k-1)h$. Comparing the two scales cancels this contribution from the bend. If $\eta=0$, the routes coincide and the difference between scales vanishes for every curvature. This experiment uses travelling clocks. A regional comparison of stationary rates also requires the two observers' worldlines and a protocol for exchanging signals.
 
+<a id="ou-native-right-turn-observer"></a>
+
+**Which observers see the same bend as a right angle?** At the turn in the [two-scale clock experiment](#ou-native-timelike-double-scale), write the incoming and outgoing future unit four-velocities as $U=(k,s,\mathbf0)$ and $V=(k,-s,\mathbf0)$, with $k=\cosh(\eta/2)$, $s=\sinh(\eta/2)>0$, and at least two spatial dimensions. They determine $\Gamma=-g(U,V)=2k^2-1$. Take an observer of future unit velocity $W=(w_0,w_1,\mathbf w_\perp)$. Put $\gamma_U=-g(U,W)$ and $\gamma_V=-g(V,W)$. The observed spatial directions lie along $U-\gamma_U W$ and $V-\gamma_V W$.
+
+`ARGUED` The inner product of these projected vectors is $\gamma_U\gamma_V-\Gamma$. Substituting $w_0^2=1+w_1^2+|\mathbf w_\perp|^2$ gives the condition for a right angle,
+$$
+w_1^2+k^2|\mathbf w_\perp|^2=s^2 .
+$$
+Exclude the two tips $W=U,V$, where one leg is at rest and has no spatial direction. Observers inside the ellipsoid see an obtuse angle, and those outside see an acute angle. Requiring equal speeds for the two legs gives $\gamma_U=\gamma_V$, hence $w_1=0$ and $|\mathbf w_\perp|=s/k$. Each leg then has squared speed $1-1/\Gamma$. With just one spatial dimension the only solutions are the two excluded tips.
+
+For example, at $k=5/4$ an equal-speed observer measures a right angle and speed $3/\sqrt{17}$ on each leg. In flat spacetime the broken clock records $2h$ and the direct clock $5h/2$. Changing observer changes the spatial angle. The proper times on the two worldlines can be compared at reunion and are invariant under that change.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
