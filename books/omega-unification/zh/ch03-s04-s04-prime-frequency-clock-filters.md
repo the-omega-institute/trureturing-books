@@ -66,6 +66,16 @@ $$
 
 两条恒等式同时成立的指示函数是 $(1+STH)(1+SUG)/4$。取固定非负光滑窗 $W$，紧支于 $(0,\infty)$，归一化为 $\int_0^\infty W(x)\,dx=1$。在未分歧的素数幂上，以 $\Lambda(n)W(n/X)$ 加权求和，兼容项的主项为 $X/4$。展开指示函数有一项主特征和三项非主特征。主项来自极点。按 [@thm-ou-ch03-imported-rh]，经典 RH 控制主特征的零点项，狄利克雷 GRH 控制另外三项。Mellin 变换的快速衰减使固定 $W,Q$ 的误差为 $O_{W,Q}(\sqrt X\log^2(2QX))$。这是群体读数。要让每个新地址仍服从原生方向公式，可以在同一素数样本上同时读取 $S,T,U$，以 $ST,SU$ 取代 $H,G$。物理上如何实现这项共同取样，仍须由制备给出。[兼容筛选与显式公式](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7278591573)
 
+同样的特征分解也能用一枚反复作用的门来读出。`MODEL` 取乘法单位元 $q_0=1$，每拍施加同一双侧门 $q_{n+1}=u_aq_n\bar u_b$，其中 $u_a,u_b$ 各从 $(1,\pm1,\pm1,\pm1)/2$ 选定。始终用同一探针 $\mathbf i$，读出有向轴 $v_n=q_n\mathbf i\bar q_n$。左右旋子都满足 $u^3=-1$，两个负号在第三拍抵消，故 $q_{n+3}=q_n$。用冯·曼戈尔特权重形成 $V(x)=\sum_{n\le x}\Lambda(n)v_n$，其中 $\Lambda(p^k)=\log p$，其余为零。
+
+`ARGUED` 记 $P=\sum_{n\le x}\Lambda(n)$、$D=\sum_{n\le x}\chi(n)\Lambda(n)$，其中模三非主实特征在余数 $0,1,2$ 上依次取 $0,1,-1$。对 $x\ge1$，三的幂贡献 $B=\lfloor\log_3x\rfloor\log3$。令 $A=(v_1+v_2)/2$、$C=(v_1-v_2)/2$，按三拍分组得 $V=\mathbf i B+A(P-B)+CD$。逐一相乘核对 $64$ 个有序门，其中 $32$ 门的 $v_1,v_2,\mathbf i$ 两两正交。这时 $A,C$ 正交且模方均为 $1/2$，所以
+$$
+2\|V(x)-\mathbf i B-A(x-B)\|^2=(P-x)^2+D^2.
+$$
+其余两类各有 $16$ 门。扣除已知的 $B$ 项后，$v_1=v_2$ 时只留下总量，$v_1=-v_2$ 时只留下差额。
+
+例如左、右旋子分别取 $(1,-1,-1,-1)/2$ 与 $(1,-1,-1,1)/2$，前两拍读出 $-\mathbf j,+\mathbf k$。在 $x=30$，三类素数幂分别把底素数相乘，得到 $27,34580,2494580$，即 $V=\mathbf i\log27-\mathbf j\log34580+\mathbf k\log2494580$。在一般 $x$，由 [@thm-ou-ch03-imported-rh] 中经典 $\zeta$ 与模三 $L(s,\chi)$ 的冻结临界线结论，经典显式公式分别给出 $P-x$ 和 $D$ 的 $O(\sqrt{x}\log^2(2x))$ 界。上面的有限恒等式把两项误差合为同一有向读数的欧氏误差，反过来也逐项控制它们。[Schoenfeld 的总量界](https://doi.org/10.1090/S0025-5718-1976-0457374-X) · [特征和的显式公式](https://arxiv.org/pdf/2003.01925v4#page=13) · [门与整数积的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
+
 当两轴夹角未知时，闭路读数能否检验两臂是否共用高度？设有限正绝对高度 $X,Y$ 的边缘律同为 $p$。在与高度相同的单位下取两个刻度 $0<a<b$，记 $f_s(x)=s^2/(x^2+s^2)$、$R(s)=\mathbb E_p[1-f_s]$。作为 `MODEL`，取 $U=(X+a\mathbf n)/\sqrt{X^2+a^2}$、$V=(Y+b\mathbf m)/\sqrt{Y^2+b^2}$，其中 $\mathbf n,\mathbf m$ 是同一标架中的单位纯四元数，$c=\mathbf n\cdot\mathbf m$。记 $U,V$ 的虚部为 $u,v$。四元数乘法给出 $UV-VU=2u\times v$，而实向量的拉格朗日—格拉姆恒等式给出 $\|u\times v\|^2=\|u\|^2\|v\|^2-(u\cdot v)^2$。因此闭路亏损为 $C_{ab}=1-\operatorname{Re}(UV\bar U\bar V)=\tfrac12\|UV-VU\|^2=2(1-c^2)f_a(X)f_b(Y)$。[《Omega Math》的拉格朗日—格拉姆恒等式](https://github.com/the-omega-institute/trureturing-books/blob/457d6cb945957f6cf86a3ae8a8b97c0fd73557af/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#L52)
 
 保持高度与轴的联合律不变，交换两个刻度，记 $C=(\mathbb E C_{ab}+\mathbb E C_{ba})/2$。在同一高度上有 $(b^2-a^2)f_af_b=b^2 f_a-a^2 f_b$。由相同边缘律，$2\mathbb E_p[f_af_b]$ 等于分别在 $X$ 和 $Y$ 处取两核乘积后相加的期望。减去 $C$ 并展开，得下式（手工推导，`ARGUED`）。
