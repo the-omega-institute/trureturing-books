@@ -304,6 +304,20 @@ $$
 $$
 More generally set $Y_t=Z_{ht}-Z_0$. For any finite selection of signed $s,t$, the full Gram entries $\langle Y_s,Y_t\rangle/[A hL]$ tend to $(|s|+|t|-|s-t|)/2$. At fixed bandwidth the entries divided by $\mu_2h^2$ tend to $st$. Both limits follow from $D(hs)+D(ht)-D(h(t-s))$. These are second moments of a specified detector. Any identification with physical transport requires a measurement law for the common ordinate.
 
+Can repeated acquisitions resolve the obtuse angle? In each acquisition, keep the common ordinate for all three readings at $0,h,2h$. Draw an independent ordinate for each of $m$ acquisitions. Set $c=\cos(h\Gamma)$, $X=1-c$ and $Y=2c(1-c)$. Then the empirical cosine is $\bar Y/(2\bar X)$ whenever $\bar X>0$, where bars denote sample means. If the same finite set of ordinates is reused as $h\downarrow0$, this empirical cosine tends to $1$ almost surely. Indeed it is a weighted average of the finitely many $c$ with weights $1-c$ and every sampled nonzero ordinate eventually has $1-c>0$.
+
+`ARGUED` The full-population cosine approaches zero from below. To measure its sign, let $m=m(h)$ and set $C=A/2$, $L=\log(1/h)$. The short-delay cusp and the cosine product formula give
+$$
+\begin{aligned}
+\mathbb E X&=D(h)\sim ChL,& \mathbb E Y&=D(2h)-2D(h)\sim-2Ch\log2,\\
+\mathbb E X^2&=2D(h)-D(2h)/2,&
+\mathbb E Y^2&=6D(h)-4D(2h)+2D(3h)-D(4h)/2.
+\end{aligned}
+$$
+The variances of $X,Y$ are consequently asymptotic to $ChL$ and $2ChL$. The relative mean-square error of $\bar X$ tends to zero exactly when $mhL\to\infty$. For $\bar Y$ the criterion is $mh/L\to\infty$. The acquisition scales therefore differ by a factor of order $L^2$.
+
+When $mhL\to\infty$ and $mh/L\to\kappa\in[0,\infty)$, the probability that the sample gives a negative numerator tends to $\Phi(\sqrt{2C\kappa}\,\log2)$, where $\Phi$ is the standard normal distribution function. The centered summands $Y-\mathbb EY$ are bounded, so the diverging total variance $m\operatorname{Var}Y$ gives the triangular-array central limit theorem. At $mh/L\to\infty$ the probability tends to one by Chebyshev's inequality. Thus recording more points in one fixed set of smooth phase trajectories and independently preparing more spectral records have different effects on the measured angle.
+
 Can a detector with a finite range of zero heights resolve this cusp at short delays? Keep records with $|\Gamma|\le H$ from the same Poisson mixture and renormalize. Let the actual delay be $tU$, where the rate $U$ has a fixed law independent of the ordinate, $0<m\le U\le M$, and $\mathbb E U=1$. Write $D_H^U(t)=\mathbb E[1-\cos(tU\Gamma)\mid |\Gamma|\le H]$. At fixed $H$ of positive acceptance probability the first term is $t^2\mathbb E[U^2]\mathbb E[\Gamma^2\mid |\Gamma|\le H]/2$. If $t\to0$ and $H|t|\to\lambda\in(0,\infty)$, the leading coefficient depends on the observable frequency range,
 
 $$
