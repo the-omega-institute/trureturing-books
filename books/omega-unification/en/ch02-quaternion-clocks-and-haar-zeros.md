@@ -267,6 +267,14 @@ p_{2n}\sim\frac3{\sqrt\pi}(3/4)^n n^{-3/2},\qquad p_{2n+1}=0 .
 $$
 In $u=z^2$, the first nonanalytic term at $u=4/3$ is $-6\sqrt{1-3u/4}$. Its binomial coefficients give the stated asymptotic constant. The first two possible return times have $p_2=1/4$ and $p_4=7/64$. The probability of ever returning exactly after departure is $D(1)=1/3$. [Kesten, *Symmetric random walks on groups*, Theorem 3](https://doi.org/10.1090/S0002-9947-1959-0109367-6)
 
+`MODEL / ARGUED` With the clock and final frame both known, how much of the executed route remains undetermined? The clock gives the raw number $m$ of laps. The exact frame, or the calibrated $j$-ray, gives the reduced word $w$ of length $n$. Let $G(z)=\sum_{m\ge0}p_m z^m$ and use the neighboring-vertex hitting function $D(z)$ above. The number of raw histories giving this particular record is
+$$
+C_{m,n}=4^m[z^m]D(z)^nG(z).
+$$
+The walk must first visit the $n$ successive vertices on the tree geodesic to $w$. By tree symmetry and the strong Markov property, each successive first passage has generating function $D$. After reaching $w$ the generating function for being back there is $G$. Multiplying the probability by $4^m$ counts the equiprobable histories. For instance, $C_{n+2,n}=3n+4$ follows from $D(z)=z/4+3z^3/64+O(z^5)$ and $G(z)=1+z^2/4+O(z^4)$. A clock reading of three laps and a final one-letter word leave seven equally likely histories.
+
+Let $N_m$ be the reduced length and $R_m$ the spatial frame after $m$ laps. Write $H$ for Shannon entropy in bits and $s_0=1$, $s_n=4\cdot3^{n-1}$ for $n>0$. Conditioned on its length, the reduced word is uniform among $s_n$ endpoints. Hence $H(R_m)=H(N_m)+\mathbb E\log_2 s_{N_m}$. At positive radius the mean radial increment is $1/2$, while at the root it is $1$. Thus $\mathbb E N_m=m/2+\tfrac12\sum_{j<m}p_j=m/2+3/4+o(1)$ since $G(1)=3/2$. The bound $H(N_m)\le\log_2(m+1)$ gives an endpoint entropy rate of $\tfrac12\log_2 3$ bits per lap, the usual free-group walk value. The raw route supplies two bits per lap, so the mean conditional entropy of the executed labels given the exact clock and frame tends, **per lap**, to $2-\tfrac12\log_2 3\simeq1.2075$ bits. [Gouëzel, Mathéus and Maucourant, *Sharp lower bounds for the asymptotic entropy of symmetric random walks*](https://doi.org/10.4171/GGD/325)
+
 For a fixed detector window $0<\varepsilon<\pi$ and the same identity start,
 $$
 \lim_{m\to\infty}\Pr(\alpha_m\le\varepsilon)=\frac{\varepsilon-\sin\varepsilon}{\pi}.
