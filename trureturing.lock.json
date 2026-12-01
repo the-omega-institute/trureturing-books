@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9a55199d10c44245480ca1bb7c7110aa9a7e70bb",
-  "pinned_at": "2026-12-01T15:39:16Z",
+  "commit": "178fab78ea904a08fb6ea07119e5b3da4136661c",
+  "pinned_at": "2026-12-01T19:12:53Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -490,8 +490,8 @@
       "module": "D5/S1/Deficit/Displacement/ZeckendorfNormSign",
       "name": "D5.S1.Deficit.Displacement.ZeckendorfNormSign.betaGolden_norm_sign_of_least_zeckendorf_index",
       "kind": "theorem",
-      "statement_id": "sha256:2aacb9544de445c7a33212f95d8597209daded1af99b7949cda907ca08d06aa8",
-      "line": 338,
+      "statement_id": "sha256:d39f79e39123e717c139ef8d4fc0796a8720cb8c7f2982e7525574e2a9798738",
+      "line": 281,
       "signature": "theorem betaGolden_norm_sign_of_least_zeckendorf_index {v k : ℕ} (hv : 0 < v) (hk : k ∈ wdigits v) (hmin : ∀ j ∈ wdigits v, k ≤ j) : (0 < norm (betaGolden v) ↔ Even k) ∧ (norm (betaGolden v) < 0 ↔ Odd k)"
     },
     "D5/S1/Deficit/ModelSet/GoldenCutAndProject.golden_model_set_subset_cut_and_project": {
@@ -14106,6 +14106,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap.equal_radius_angle_order": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.WaistSpinGap.equal_radius_angle_order",
+      "kind": "theorem",
+      "statement_id": "sha256:91c653c50acfe493f4680efe7eba0c98f1fb6f5f808a3ace954597d327139f50",
+      "line": 28,
+      "signature": "theorem equal_radius_angle_order (s t : ℝ × ℝ) (sx : 0<s.1) (tx : 0<t.1) (sy : 0≤s.2) (ty : 0≤t.2) (radius : s.1^2+s.2^2=t.1^2+t.2^2) : spinAngle t < spinAngle s ↔ s.1-s.2 < t.1-t.2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap.waist_spin_strict": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/WaistSpinGap",
+      "name": "D5.S3.Geometry.WrappedGyroscope.WaistSpinGap.waist_spin_strict",
+      "kind": "theorem",
+      "statement_id": "sha256:91c653c50acfe493f4680efe7eba0c98f1fb6f5f808a3ace954597d327139f50",
+      "line": 241,
+      "signature": "theorem waist_spin_strict (a b c p q : ℝ) (same : Bool) (ha : 0<a) (hb : 0<b) (hc : 0<c) (lengths : p+q=a+b+c) (angles : p<π/2 ∧ q<π/2) (sameEndpoint : cos (2*p)*cos (2*q) = cos (2*a)*cos (2*b)*cos (2*c) + (if same then 1 else -1)*sin (2*a)*sin (2*c)) : spinAngle (twoSpin a b c same) < spinAngle (oneSpin p q)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/HilbertOperators/DavisKahanProjector.opNorm_le_div_of_comp_sub_comp_eq": {
       "module": "D5/S3/HilbertOperators/DavisKahanProjector",
       "name": "TauCeti.ContinuousLinearMap.opNorm_le_div_of_comp_sub_comp_eq",
@@ -23412,7 +23438,7 @@
       "module": "D5/S3/Quantum/Entanglement/BipartiteSectorDecomposition",
       "name": "D5.S3.Quantum.Entanglement.BipartiteSectorDecomposition.hermitian_space_finrank",
       "kind": "theorem",
-      "statement_id": "sha256:d91fddbb5c9b9831b63bbf0112e5066e47b05a0c3016f153d5a44bbeeec3109e",
+      "statement_id": "sha256:2db14f059f9808775bed4a7bcd26bc9f0f94603d2d52db7ee256b053f5f21e90",
       "line": 133,
       "signature": "theorem hermitian_space_finrank (d : Nat) : Module.finrank ℝ (HermitianSpace d) = d ^ 2"
     },
