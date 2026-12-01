@@ -1,4 +1,4 @@
-"""Enclose the first two positive zeta ordinates under classical RH."""
+"""Enclose the first two positive zeta ordinates using the frozen theorem D5/S3/Zeros/GRH.riemannHypothesis."""
 from math import comb, factorial
 
 from flint import acb, arb, ctx, fmpq, fmpq_poly

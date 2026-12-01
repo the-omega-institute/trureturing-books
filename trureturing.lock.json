@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "5c9d6426bb1db08c26b23bdc7a1c90acfd061bd4",
-  "pinned_at": "2026-12-01T22:52:42Z",
+  "pinned_at": "2026-12-01T23:33:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14191,6 +14191,32 @@
       "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
       "line": 104,
       "signature": "theorem readout_energy_peak (m : Frame) : meanSquare m=(energy m+diagonalEnergy m)/16 ∧ energy m≤10*(peak m)^2 ∧ (energy m=10*(peak m)^2 ↔ twoAt m.x m.y (third m) (peak m) ∧ oneAt m.a m.b m.c (2*peak m))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.odd_quarter_turn_antipodes",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 83,
+      "signature": "theorem odd_quarter_turn_antipodes (g η : ℝ) (hturn : ∃ k : ℤ, 2 * η = (2 * (k : ℝ) + 1) * π) : (∀ δ, readout δ g η - readout δ (g + 2) η = (π : Real.Angle)) ∧ IsLeast (Set.range fun δ : ℝ => separation δ g 2 η) (π / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.two_speed_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 42,
+      "signature": "theorem two_speed_minimax (g h η : ℝ) : IsLeast (Set.range fun δ : ℝ => separation δ g h η) (dist ((h * η : ℝ) : Real.Angle) 0 / 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
