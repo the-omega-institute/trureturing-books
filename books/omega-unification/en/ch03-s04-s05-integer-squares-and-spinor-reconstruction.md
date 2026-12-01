@@ -134,6 +134,20 @@ $$
 
 Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
 
+### Can projected areas locate the junction of two orthogonal legs? {#square-ou-gnomonic-junction-area}
+
+`MODEL` Fix a unit spinor $p$ and an oriented orthonormal frame on $p^\perp$, obtained by left translation of the body frame. In the hemisphere $p\cdot z>0$ put $C_p(z)=z/(p\cdot z)-p$. This central projection sends a short great-circle arc to a straight segment because its plane intersects the affine chart in a line. Let $X=C_p(q)$ be the junction and $Y=C_p(r)\ne0$ the endpoint. Along the projected route an instrument accumulates $m_n=\tfrac12\int n\cdot(x\times dx)$ for each calibrated unit direction $n$. The straight route from $0$ to $Y$ gives zero. Along $0,X,Y$ the reading is $n\cdot A$ with $A=X\times Y/2$. This integral measures signed area in the chosen chart. [Timing and orientation at a right junction](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-timed-right-junction-location)
+
+`ARGUED` The spherical tangents toward $p,r$ at $q$ are orthogonal precisely when $p\cdot r=(p\cdot q)(q\cdot r)$. Substituting $q=(p+X)/\sqrt{1+|X|^2}$ and the analogous formula for $r$ gives $X\cdot Y=|X|^2$. The overlap identity also makes the positive clock $-K\log(p\cdot r)$, $K>0$, additive across the junction. Take the four body diagonals $n_j$ with signs $(+++),(+--),(-+-),(--+)$ divided by $\sqrt3$. Since $\sum_jn_jn_j^\mathsf T=4I/3$, the readings $m_j=m_{n_j}$ give $A=\tfrac34\sum_jm_jn_j$. At least one has $|m_j|\ge |A|/\sqrt3$.
+
+The component of $X$ perpendicular to $Y$ is $b=2Y\times A/|Y|^2$. Writing $X=b+\lambda Y$ in the right-angle identity gives $\lambda(1-\lambda)=|b|^2/|Y|^2$. Thus $A\cdot Y=0$ and $|A|\le |Y|^2/4$. Conversely, any $A$ satisfying these two constraints gives all its junctions by
+$$
+\lambda_\pm=\frac{1\pm\sqrt{1-16|A|^2/|Y|^4}}2,\qquad X_\pm=b+\lambda_\pm Y,\qquad q_\pm=\frac{p+X_\pm}{\sqrt{1+|X_\pm|^2}} .
+$$
+For $0<|A|<|Y|^2/4$ both junctions give the prescribed area and the same total clock. At maximum area the branches meet. At zero area one leg collapses and $X$ equals $0$ or $Y$. The first-leg reading $T_1=\tfrac K2\log(1+\lambda|Y|^2)$ selects the junction uniquely. These possibilities describe spherical arcs in the chart. Realization by a specified word of the 64 gates requires its own reachability check.
+
+`CERT` For $p=(1,0,0,0)$ and $r=(2,0,6,9)/11$, consider $q_1=(2,4,2,1)/5$ and $q_2=(13,26,38,44)/65$. The pairs of overlaps $(p\cdot q_i,q_i\cdot r)$ are $(2/5,5/11)$ and $(1/5,10/11)$, both with product $2/11$. With $Y=(0,3,9/2)$ the two areas are both $A=(3/2,-9/2,3)$, giving $\sqrt{3}(m_1,m_2,m_3,m_4)=(0,3,-9,6)$. The first diagonal sees zero on all three routes. The other three distinguish the direct route from either broken route. The common total time is $K\log(11/2)$, while the two first-leg times are $K\log(5/2)$ and $K\log5$.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
