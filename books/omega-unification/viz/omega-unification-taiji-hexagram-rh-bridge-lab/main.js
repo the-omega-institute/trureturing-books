@@ -185,7 +185,7 @@
     }
     return { pts, sup, at, at100: resid(100), psi100: chebPsi(100) };
   })();
-  /** Schoenfeld's bound under the Riemann hypothesis, |ψ(X) − X| < √X ln² X/(8π) for X ≥ 73.2 (a literature result). */
+  /** Schoenfeld's Theorem 10 applied with the frozen classical Riemann hypothesis theorem gives |ψ(X) − X| < √X ln² X/(8π) for X ≥ 73.2 (a literature result). */
   const SCHOENFELD = sample(40, (u) => {
     const X = 73.2 + (100 - 73.2) * u;
     return [X, Math.log(X) ** 2 / (8 * PI)];

@@ -45,6 +45,16 @@ Write $S(u)=\sum_\gamma H(\gamma)\cos(u\gamma)$ for the cosine reading of the fu
 
 Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. After drawing a height, use a single fair draw for both signs $\sigma,\tau$ with probability $r$, and draw them independently otherwise. Given the height and the signs, generate two independent $\pm1$ readings $U,V$ with means $\sigma\sin(\gamma/2)$ and $\tau\sin((\ell_0-1/2)\gamma)$. The mean of $UV$ is $(3/4)\mathbb E f_0+(1/4)\mathbb E(f_0f_1)$. For a binary reading the total variation is half the absolute difference of means. Since the first moments agree, the total variation between the product laws is one eighth of the mixed-moment gap. For every preparation on the segment it exceeds $0.01346$. [Explicit formula and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291405279)
 
+
+
+<a id="ou-appc-pooled-direction-bins"></a>
+
+**A fixed window for three signed duration bins.** With fixed window width and shrinking bin spacing, direction differences can cancel in the pooled report. Take $0<h\le1/1024$ and assign mass $1/6$ to each mirror point $\pm jh$ in three duration bins ($j=1,2,3$). A second preparation adds $\pm d_j$ at those points, with $d=(5,-4,1)/60$. The two preparations have the same duration distribution, zero mean and the same second moment. Their one-dimensional transport distance is $W_1=h/5$, obtained by integrating the absolute cumulative mass difference over the five intervening intervals. Keeping the bins separate fixes the duration in each bin and still allows its direction probabilities to vary.
+
+`ARGUED / CERT` Let $\mu$ put mass $\Lambda(n)/\sqrt n$ at each of $\pm\log n$ for $n\ge2$. Use the peak-one kernel $K(u)=(1-u^2/w^2)_+^6$ of fixed half-width $w=1/16$. Put $M=\sum_\gamma(1/4+\gamma^2)^{-1}$, counting both signs of the zero ordinates with multiplicity. The full pooled report convolves the preparation's displacement law with $\mu$ and $K$ and divides by $M$. Writing $zf(s)=f(s-h)$, the signed mass difference gives the shift operator $z^{-3}(z+1)(z-1)^5/60$. The maximum absolute gap over $s\in[1/2,17/8]$ is therefore at most $78336(h/w)^5/M$. At $s=\log 2+w/2$ only the prime 2 contributes, and the kernel's fifth derivative is nonzero. The gap is consequently of exact order five. Separate bin reports retain nonzero first-order gaps at the same point. Along this family of shrinking bin spacings, any Lipschitz constant for recovery of the displacement law from pooled reports grows at least as fast as $h^{-4}$.
+
+As in Stepanov's construction of high-multiplicity zeros, first make the low-order moments vanish and then check the first surviving term. Frozen classical RH supplies the real frequencies in the [positive-delay explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes). For the difference between preparations, restricting to $|\gamma|\le T$ ($T\ge2$) leaves a zero tail of $O_w(h^5\log(2+T)/T)$ in units multiplied by $M$, since the kernel spectrum decays as $|\gamma|^{-7}$ and the shift factor is at most $h^5|\gamma|^5/30$. Identifying the directed delays of actual orthogonal routes with these preparation laws requires an independent calibration. [Stepanov construction](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [Exact differences, leading term and executable check](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
+
 ## Recovering positive-height probabilities from signed covariances {#ou-app-two-axis-weight-recovery}
 
 `ARGUED` Let $\mu=\sum_jp_j\delta_{g_j}$ be a probability law on the distinct positive zero heights, with $g_1<g_2<\cdots$ and $p_1p_2p_3>0$. At equal delays, subtracting independent redraws from a shared draw gives the covariance block of $\sin(tG),\cos(tG)$. Write $m(t)=\mathbb E e^{itG}$. Center $e^{itG}=\cos(tG)+i\sin(tG)$, square and average to obtain
@@ -224,6 +234,28 @@ $$
 At $h=2^{-8},2^{-12}$ this contribution is approximately $-2.37252810,-2.34124663$, respectively. The full finite-step reading also contains the difference between the two slopes of the smooth remainder.
 
 If the actual spectrum is restricted to $G\le T$ and renormalized, let $\tau_T=\Pr(G>T)$ be the omitted mass. Each sine or cosine mean changes by at most $2\tau_T$, giving a single $C_{12}$ error at most $5\tau_T$. If each signed projection difference also has absolute readout error at most $\varepsilon$, the total error in $D(h)-D(2h)$ is at most $3(5\tau_T+\varepsilon)/(2h)$. Taking $T=h^{-2}$ and $\varepsilon=o(h)$ suffices for this bound to vanish, since $\tau_T=O(\log T/T)$. To distinguish the two spectra at a fixed nonzero $h$, enclose each finite-step reading using certified ordinate intervals or intervals for the midpoint roots plus an explicit tail bound, and test whether the intervals are disjoint. Implementing the comparison with the discrete hexagram gates or a physical instrument also requires reachability of the rotations, both joint preparations, and calibration of the signed projection.
+
+### Separating two prime-power weights with one real reading {#ou-li-five-delay-prime-weights}
+
+`ARGUED` Use the full positive-height first Li law, with $m(t)=F(t)+iS(t)$ and $M=2+\gamma_E-\log(4\pi)$. For $a>0$ set $J(a)=\Lambda(e^a)/(M e^{a/2})$ if $e^a$ is a prime power, and $J(a)=0$ otherwise. Put $A=J(a)$ and $B=J(2a)$. At equal delays the sine diagonal entry of the covariance block is $C_{11}(t)=[1-F(2t)]/2-S(t)^2$. For each $0<h<a/2$, form the symmetric difference $D(u)=C_{11}(a+u)+C_{11}(a-u)-2C_{11}(a)$ at $u=h,2h$. This family of five-delay readings gives the limits
+
+$$
+B=-\lim_{h\downarrow0}\frac{D(h)}h,\qquad
+A=\frac{\pi}{2}\sqrt{-\lim_{h\downarrow0}
+\frac{D(2h)-2D(h)}{h^2\log^2h}} .
+$$
+
+To obtain both coefficients, work near each center in an interval containing no other prime-power logarithm. The integrated explicit formula gives $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$ for real analytic $f$. Positive frequency support fixes the sign in the Hilbert transform for the sine reading, giving $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$ with real analytic $s$. Subtract the value of the analytic factor at $h$ in the numerator of the local integral. The remaining divided difference is analytic, and integrating the kernel $1/[\pi(h-v)]$ on a positive half-interval supplies the logarithm. In the far part, subtracting the constant term of the kernel gives an increment with integrable bound $O(|v|^{-2})$. [Explicit formula for the cosine slope jump](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)
+
+In the symmetric difference the doubled-delay knot contributes $-B\sinh h$. The odd term involving $S(a)h\log|h|$ in the squared sine mean cancels. Adding the squares from the two sides gives
+
+$$
+D(h)=-Bh+h^2[-2(A/\pi)^2\log^2h+c_1\log h+c_0]+O(h^3).
+$$
+
+Doubling $h$ and subtracting twice the original expression changes the leading logarithmic coefficient to $-4(A/\pi)^2$. Since $A\ge0$, the nonnegative square root recovers the weight. If $a=\log(p^k)/2$, then $B=\log p/(M p^{k/2})$. Odd $k$ gives $A=0$ and even $k$ gives $A=\log p/(M p^{k/4})$. At $a=\log2$ the limit of $[D(2h)-2D(h)]/(h^2\log^2h)$ is approximately $-45.6308527023$.
+
+In the order $a-2h,a-h,a,a+h,a+2h$, the coefficients of the readings in $D(2h)-2D(h)$ are $(1,-2,2,-2,1)$. If each reading has absolute error at most $\eta$, the worst-case absolute error in this combination is exactly $8\eta$, attained by errors of magnitude $\eta$ with the coefficient signs. Thus $\eta=o(h^2\log^2h)$ suffices to preserve both limits. For the cutoff $G\le H$ with renormalization, put $\tau=\Pr(G>H)$. For $X=\sin(tG)$ and an independent copy $X'$, $\operatorname{Var}(X)=\mathbb E[(X-X')^2/2]$. The integrand lies in $[0,2]$. The truncated pair law is the full pair law conditioned on both draws satisfying the cutoff, an event of probability $(1-\tau)^2$. Thus each $C_{11}$ reading changes by at most $2[1-(1-\tau)^2]\le4\tau$. The Li tail mass is $O(\log H/H)$, so $H=h^{-2}$ gives a cutoff error per reading of $O(h^2\log(1/h))=o(h^2\log^2h)$. A fixed height cutoff gives a smooth trigonometric sum whose local differences lose the nonzero limits above. [Five-delay expansion and numerical example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296011339)
 
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height-proof}
 
