@@ -407,7 +407,7 @@ For even $N$, partition the sites into blocks of length $L$ and a possibly empty
 Take $K_\rho\ge6/c_\rho$. For $N\ge K_\rho e^u$, the bounds give $(c_\rho/2)e^{-u}\le p_{N,s}(\varepsilon)\le(C_\rho+1/K_\rho)e^{-u}$, and taking logarithms yields the stated estimate. In an even chain the energies pair with opposite signs and zero is absent, so $p_{N,s}(\varepsilon)$ is also the fraction of occupied negative energies in $[-\varepsilon,0)$ at half filling.
 :::
 
-On the planar patches, the proximity graph state has gap $1$ and entropy $\Theta(R_n^{D_F})$ across the subtile cut under one local rule independent of the cut. See [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy). The half-filled chain has the interval entropy bound derived below. [@rem-ch39-p2e-tribonacci-half-filled-interval] Stricter interaction rules and the sharp growth of half-filled entropy remain open. [@prob-ch39-p2e-fractal-horizon]
+On the planar patches, the proximity graph state has gap $1$ and entropy $\Theta(R_n^{D_F})$ across the subtile cut under one local rule independent of the cut. See [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy). The half-filled chain has the interval entropy bound derived below, and for each fixed threshold the half-lengths $n$ whose $2n$-site midpoint entropy exceeds it have natural density one. [@rem-ch39-p2e-tribonacci-half-filled-interval] Stricter interaction rules, the sharp growth rate of midpoint entropy, and its full-sequence divergence remain open. [@prob-ch39-p2e-fractal-horizon]
 
 The following full-sequence convergence theorem needs only the actual prefixes constructed in the proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation]: their charge is positive and unbounded at odd levels, making one entry of the full inverse sufficiently large.
 
@@ -575,7 +575,270 @@ $$
 
 Continuity covers the endpoints. Thus $S(I)\le2\|Y\|_1\le12bk$. The local inverse estimate gives $\log(2/\delta)\le\log(2\ell)+C_0\log(1/\rho)[\log(\ell+2)]^2$, so $S(I)=O_\rho([\log(\ell+2)]^2)$.
 
-For an odd interval, remove one endpoint. Subadditivity bounds its entropy by that of the remaining even interval plus $\ln 2$. The single-site case was computed above, and an empty interval or the full chain has zero entropy. Finally, purity gives $S(I)=S(I^c)$. The complement consists of two end segments $L,R$, either of which may be empty, so $S(I^c)\le S(L)+S(R)$. Each length is at most $N-|I|$. Combining this with the direct estimate in $|I|$ proves the stated bound in the smaller size. Whether the half-filled entropy can grow without bound as the smaller size grows, and its sharp order of growth, remain open. [@prob-ch39-p2e-fractal-horizon]
+For an odd interval, remove one endpoint. Subadditivity bounds its entropy by that of the remaining even interval plus $\ln 2$. The single-site case was computed above, and an empty interval or the full chain has zero entropy. Finally, purity gives $S(I)=S(I^c)$. The complement consists of two end segments $L,R$, either of which may be empty, so $S(I^c)\le S(L)+S(R)$. Each length is at most $N-|I|$. Combining this with the direct estimate in $|I|$ proves the stated bound in the smaller size.
+
+**Midpoint entropy.** The upper bound allows the entropy to grow with chain length. To prove that actual open chains reach arbitrarily high entropy, take a short segment on either side of the cut and sum the squared entries of the negative-energy projection between them. A large enough sum on these two segments gives a lower bound for the entropy of the whole finite-chain cut.
+
+Fix $0<\rho<1$. Write $E_s(n)$ for the entropy of the left $n$ sites in the actual half-filled open chain of length $2n$ starting at $s$. For every finite $M$,
+
+$$
+\lim_{L\to\infty}\sup_{s\ge0}
+\frac{1}{L}\#\{1\le n\le L:E_s(n)\le M\}=0.
+$$
+
+At each start, including the prefix start $s=0$, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one. This rules out a uniform area-law bound for the actual half-filled open chains.
+
+**Parity phases of the substitution.** Let $X$ be the set of two-sided words whose finite factors all occur in $W$, with left shift $(Tx)_j=x_{j+1}$. Use $\tau=\sigma^4$ from Appendix O.2.5. Its images are $ABACABAABACAB$, $ABACABAABAC$, and $ABACABA$, of lengths $13,11,7$. Each contains every letter, so $\tau$ is primitive. Its language is exactly the factor language of $W$ because the prefixes $\tau^k(A)$ tend to $W$, and every $\tau^k(a)$ appears in $\tau^{k+1}(A)$. The standard primitive-substitution theorem gives the two-sided hull $X$ its unique invariant probability measure $\mu$ and cylinder frequencies that are uniform over starting positions. Every prefix of $W$ recurs arbitrarily far along $W$, so taking a diagonal limit of shifts to such occurrences gives a two-sided extension $w\in X$ of $W$. [Queffélec, substitution dynamical systems](https://doi.org/10.1007/BFb0081894) and [Damanik, Proposition 2.8 and Theorem 2.21](https://arxiv.org/abs/math/0509197)
+
+Use letters $(a,p)$ with $p\in\{0,1\}$. If $\tau(a)=a_0\cdots a_{\ell-1}$, label entry $i$ of its decorated image by $(a_i,p+i\bmod 2)$. All image lengths are odd, so expanding a word with alternating labels preserves alternation across image boundaries. In both the $A$ and $B$ images, each letter appears in both parities. Counting from zero, $B$ appears at $1,8$, $C$ at $3,10$, and $A$ at $0,7$. The $C$ image contains a decorated $A$, so every image of the squared decorated substitution contains all six letters. The decorated substitution commutes with flipping all parity labels. Each factor of $W$ appears in some $\tau^k(A)$, so both alternating lifts of the factor occur in the decorated language. Every word in that language is alternating and projects to a factor of $W$. The decorated two-sided hull is therefore $X\times\{0,1\}$ with shift $(x,p)\mapsto(Tx,1-p)$.
+
+Primitivity makes the decorated hull uniquely ergodic. For any $T^2$-invariant probability measure $\nu$, placing half of $\nu$ on phase $0$ and half of $T_*\nu$ on phase $1$ gives an invariant measure for the decorated shift. Uniqueness forces $\nu=\mu$. In particular, $\mu$ is ergodic under $T^2$.
+
+**Squared mass of the projection across the whole-line cut.** On $\ell^2(\mathbb Z)$ define
+
+$$
+(H_x\psi)_j=t_{x_{j-1}}\psi_{j-1}+t_{x_j}\psi_{j+1},
+\qquad (t_A,t_B,t_C)=(\rho^2,\rho,1).
+$$
+
+This is self-adjoint with norm at most $2$. All hoppings are positive, so two adjacent components determine a solution of the zero-energy recurrence and $\dim\ker H_x\le2$. Let $K_x=1_{\{0\}}(H_x)$. The map $x\mapsto H_x$ is strongly continuous by finite support and the uniform norm bound. Matrix entries of the kernel projection and sign operator are measurable by bounded pointwise approximation of the spectral functions by continuous functions and the spectral theorem. For $Re_j=e_{j+1}$ we have $H_{Tx}=R^*H_xR$. Thus all diagonal entries of $K_x$ have the same expectation $a\ge0$. Tonelli's theorem gives $\sum_{j\in\mathbb Z}a=\int\operatorname{Tr}K_x\,d\mu(x)\le2$. Hence $a=0$. The diagonal entries of the positive projection $K_x$ are all zero almost surely, so $K_x=0$ on a shift-invariant set of full measure.
+
+On that set $S_x=\operatorname{sgn}(H_x)$ is a self-adjoint unitary. The alternating site signs $D$ give $DH_xD=-H_x$, so $S_x$ only connects sites of opposite parity. In odd–even order,
+
+$$
+S_x=\begin{pmatrix}0&U_x^*\\ U_x&0\end{pmatrix},
+\qquad U_x:\ell^2(2\mathbb Z+1)\longrightarrow\ell^2(2\mathbb Z)
+\ \text{is unitary}.
+$$
+
+Index the two spaces by $m\in\mathbb Z$ using $e_{2m+1}$ and $e_{2m}$, respectively. In both spaces the physical cut between $j<0$ and $j\ge0$ corresponds to the projection $q=1_{\{m\ge0\}}$. Suppress $x$ briefly and write $A=qUq$, $B=(1-q)Uq$, and $C=qU(1-q)$. The whole-line negative projection is $P_{-,x}=(1-S_x)/2$, so its squared mass from the left half-line to the right is $(\|B\|_2^2+\|C\|_2^2)/4$, where $\|\cdot\|_2^2$ denotes the squared Hilbert–Schmidt norm, possibly infinite. The event $\mathcal F$ on which both norms are finite is measurable since each squared norm is the increasing limit of finite sums of squared matrix entries.
+
+On $\mathcal F$, unitarity gives $1-A^*A=B^*B$ and $1-AA^*=CC^*$, with $1$ the identity on the $q$ subspace. Both defects are trace class, so $A^*$ is a two-sided inverse modulo compact operators and $A$ is Fredholm. The polar decomposition gives a unitary from $(\ker A)^\perp$ onto $(\ker A^*)^\perp$ intertwining the defects on those subspaces. Their traces cancel there, leaving the difference of the kernel dimensions.
+
+$$
+\begin{aligned}
+k(x)&=\|B_x\|_2^2-\|C_x\|_2^2\\
+&=\operatorname{Tr}(1-A_x^*A_x)-\operatorname{Tr}(1-A_xA_x^*)\\
+&=\dim\ker A_x-\dim\ker A_x^*=\operatorname{ind}A_x\in\mathbb Z .
+\end{aligned}
+$$
+
+This gives a measurable integer index. [Avron, Seiler, and Simon, Proposition 2.4 and Eq. (2.16) on unitary compressions](https://arxiv.org/abs/physics/9803014)
+
+In these coordinates $R$ takes even site $2m$ to odd site $2m+1$ and odd site $2m+1$ to even site $2(m+1)$. Thus $U_{Tx}=U_x^*S_+$, where $S_+e_m=e_{m+1}$, and $(U_{Tx})_{ij}=\overline{(U_x)_{j+1,i}}$. The block $B_{Tx}$ has $i<0,\ j\ge0$, so after transposing back to $U_x$ it uses the rows of $C_x$ numbered at least $1$. The block $C_{Tx}$ has $i\ge0,\ j<0$, so it uses all rows of $B_x$ and the right part of row $0$. Therefore $\mathcal F$ is $T$-invariant. In the difference of squared block norms the omitted and added parts together contribute the squared norm of row $0$ of $U_x$:
+
+$$
+k(Tx)=-k(x)-\sum_{i\in\mathbb Z}|(U_x)_{0i}|^2=-k(x)-1 .
+$$
+
+Consequently $k(T^2x)=k(x)$. If $\mu(\mathcal F)>0$, ergodicity under $T^2$ gives $\mu(\mathcal F)=1$ and makes the measurable integer $k$ almost surely constant. The shift identity would force that constant to equal $-1/2$. Thus the squared mass of the whole-line negative projection across the cut is infinite almost surely.
+
+**Finite chains and density of lengths.** Use the finite-chain $C_I$ and $Y$ above. The inequality $-\log u\ge1-u$ and continuity at the endpoints give $h(u)\ge2u(1-u)$. Hence
+
+$$
+S(I)\ge2\operatorname{Tr}\bigl(C_I(1-C_I)\bigr)
+=2\|Y\|_2^2.
+$$
+
+Fix $M$. For almost every $x$, there is an $r$ for which the squared projection mass between sites $[-r,-1]$ and $[0,r-1]$ strictly exceeds $M/2$. There is a $b\ge r$ such that this strict inequality persists in every open chain on $[-n,n-1]$ with $n>b$ whose bonds agree with $x$ on $[-b,b-1]$. Otherwise choose a counterexample for each $b$ and extend each operator by zero outside its chain. On every finitely supported vector these bounded self-adjoint operators eventually agree with $H_x$. The uniform norm bound then gives strong convergence. Because $K_x=0$, their negative spectral projections converge strongly to $P_{-,x}$. The extra zero modes from the extension leave the negative projection unchanged. The sum on the fixed $r\times r$ block therefore converges to a value strictly above $M/2$, contradicting the choice of counterexamples. The finite negative projection is exactly the one used at half filling. Each such cylinder therefore certifies $E_s(n)>M$ at a matching midpoint once the chain is sufficiently wide. [Teschl, Mathematical Methods in Quantum Mechanics, Lemmas 6.36 and 6.39](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf)
+
+The witness cylinders are countable and cover a full-measure set. For any $\varepsilon>0$, take a finite union $\mathcal C$ with $\mu(\mathcal C)>1-\varepsilon$ and let $b_0$ be its largest cylinder half-width. In midpoint coordinates the actual chain has sites $[-n,n-1]$, with bond $j$ read from $w_{s+n+j}$. Thus $n>b_0$ and $T^{s+n}w\in\mathcal C$ imply $E_s(n)>M$. The indicator $1_{\mathcal C}$ is continuous, so unique ergodicity gives an average visit frequency converging to $\mu(\mathcal C)$ uniformly in the start. At most $b_0$ initial lengths need separate counting, so the upper limit of the low-entropy fraction, with the supremum over starts, is at most $\varepsilon$. Letting $\varepsilon$ tend to zero proves the limit.
+
+The sharp growth rate and divergence along the full sequence of midpoint lengths remain open. Divergence along the prescribed sparse even lengths $N_j$ in Appendix O.2.3 also remains open. [@prob-ch39-p2e-fractal-horizon]
+
+The next argument uses the count of near-zero modes to sharpen this bound to a single logarithm of the smaller size. [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-log-interval-entropy title="Uniform Logarithmic Bound on Half-Filled Interval Entropy"}
+**Manual derivation.** In the half-filled ground state of an actual Tribonacci open chain, even as the spectral distance to zero decays faster than any inverse power of chain length, the entanglement across a spatial interval grows at most logarithmically in the smaller side. Use the hoppings, site tensor product, and entropy of [@rem-ch39-p2e-tribonacci-half-filled-interval]. For each fixed $0<\rho<1$, there is a finite constant $C_\rho$ such that every actual open chain with even $N\ge2$ and start $s\ge0$, and every contiguous site interval $I$, satisfy
+
+$$
+S(I)\le C_\rho\log(2+\min\{|I|,N-|I|\}).
+$$
+
+The local count of near-zero modes controls the sites near each cut, and the Green function on the imaginary axis controls the sites farther away. All logarithms are natural.
+
+**Length and energy scales.** Write $\Lambda=\beta^4$ and $a_\rho=2\log(1/\rho)/(\log\Lambda)^2>0$. For the finite actual open chain $H_A$ (the principal submatrix on a contiguous site interval $A$ obtained by deleting its exterior bonds), let $n_A(\varepsilon)$ count eigenvalues of absolute energy at most $\varepsilon$, with multiplicity. By [@rem-ch39-p2e-tribonacci-near-zero-mode-fraction], there are $\varepsilon_0(\rho)\in(0,1)$ and $C_\rho'>0$ such that for every nonempty $A$ and every $0<\varepsilon<\varepsilon_0(\rho)$,
+
+$$
+n_A(\varepsilon)\le C_\rho' |A|
+ \exp\!\left(-\sqrt{\log(1/\varepsilon)/a_\rho}\right)+1.
+$$
+
+This upper count includes odd lengths and single sites. The additive one in particular accommodates the zero mode of an odd chain. An empty block has zero count and trace. The upper estimate used here holds for every length. The two-sided relative scale estimate in that near-zero count requires $|A|\ge K_\rho\exp(\sqrt{\log(1/\varepsilon)/a_\rho})$. By [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic], there are $B_\rho>0$ and a length threshold such that the spectral distance $\delta_B=\min_{\lambda\in\operatorname{Spec}H_B}|\lambda|>0$ of each sufficiently long even site block $B$ satisfies
+
+$$
+\log(1/\delta_B)\ge a_\rho(\log|B|)^2-B_\rho\log|B|.
+$$
+
+The length threshold and constants are uniform in the start. Reversing the site order in a block gives a permutation-similar matrix, so both estimates also apply to actual blocks read in reverse order.
+
+Choose a constant $D_\rho>1+B_\rho/(2a_\rho)$ and define an energy and an even length at each integer scale $j$ by
+
+$$
+T_j=e^{-a_\rho j^2},\qquad m_j=2\left\lceil e^{j+D_\rho}/2\right\rceil .
+$$
+
+There is an integer $j_0\ge1$, depending only on $\rho$, such that $m_j$ exceeds the length threshold for every $j\ge j_0$. The function $x\mapsto a_\rho x^2-B_\rho x$ is increasing for $x\ge j+D_\rho$ when $j$ is sufficiently large, and
+
+$$
+a_\rho(j+D_\rho)^2-B_\rho(j+D_\rho)\ge a_\rho(j+1)^2.
+$$
+
+Indeed, the coefficient of $j$ in the difference between the two sides is $2a_\rho(D_\rho-1)-B_\rho>0$. Increasing $j_0$ if necessary, every actual even block of length $m_j$ has $\delta_B\le T_{j+1}$.
+
+**From the count to the trace norm.** Fix $0<\varepsilon_*<\varepsilon_0(\rho)/2$ and further require $T_{j_0}<\varepsilon_*$. For every contiguous interval $A$, including short and odd blocks,
+
+$$
+\operatorname{Tr}\!\left[T_j(H_A^2+T_j^2)^{-1/2}\right]
+\le C_\rho''(1+|A|e^{-j}),\qquad j\ge j_0.
+$$
+
+To prove this, sum over the eigenvalues $\lambda$. The part with $|\lambda|\le T_j$ is bounded by $n_A(T_j)$. In the energy shell $2^kT_j<|\lambda|\le2^{k+1}T_j$, $k\ge0$, we need only count levels with $|\lambda|\le\varepsilon_*$. The upper end of each such shell is at most $2\varepsilon_*<\varepsilon_0(\rho)$, and each summand has weight at most $2^{-k}$. Using $\sqrt{j^2-d}\ge j-\sqrt d$ ($0\le d\le j^2$), the contribution of each such shell is at most
+
+$$
+2^{-k}\!\left[C_\rho' |A|e^{-j}
+ \exp\!\left(\sqrt{(k+1)\log 2/a_\rho}\right)+1\right].
+$$
+
+The series multiplying $|A|e^{-j}$ converges, since the linear negative term in $-k\log 2+\sqrt{(k+1)\log 2/a_\rho}$ dominates the square-root term. The remaining levels $|\lambda|>\varepsilon_*$ contribute at most $|A|T_j/\varepsilon_*$, and $e^jT_j$ is bounded for $j\ge j_0$. This proves the trace estimate with a constant independent of the start, length, and parity of $A$.
+
+The full chain $H$ is real symmetric and invertible, with $\|H\|\le2$. Write $G(t)=(H-it)^{-1}$ ($t>0$), where $\operatorname{Re}G=(G+G^*)/2=H(H^2+t^2)^{-1}$. Since $G$ is symmetric, this is also its entrywise real part. For an integration interval $\mathcal B\subset(0,T]$ on the positive imaginary axis, define
+
+$$
+F_{\mathcal B}=\frac{2}{\pi}\int_{\mathcal B}\operatorname{Re}G(t)\,dt,
+\qquad \operatorname{sgn}H=\frac{2}{\pi}\int_0^\infty\operatorname{Re}G(t)\,dt.
+$$
+
+On a nonzero energy $\lambda$, the latter integral equals $\operatorname{sgn}\lambda$. The absolute value of the former is at most $(2/\pi)\arctan(T/|\lambda|)$, and at $\lambda=0$ the integrand is zero. For $\theta=\arctan(T/|\lambda|)\in[0,\pi/2]$, concavity of the sine gives $(2/\pi)\theta\le\sin\theta$. Thus
+
+$$
+F_{\mathcal B}^2\le T^2(H^2+T^2)^{-1}.
+$$
+
+Let $J_A$ include the coordinates of $A$ into the full space, and $Q_A=J_AJ_A^*$. For any set of sites $E$ disjoint from $A$ and its coordinate projection $Q_E$, use adjoints, contractive projections, and the operator inequality above to compare Gram matrices and obtain
+
+$$
+\|Q_A F_{\mathcal B}Q_E\|_1
+\le\|F_{\mathcal B}J_A\|_1
+\le\|T G(T)J_A\|_1.
+$$
+
+The last inequality follows from $(F_{\mathcal B}J_A)^*F_{\mathcal B}J_A\le (TG(T)J_A)^*TG(T)J_A$ by comparing eigenvalues individually, taking square roots, and summing.
+
+After isolating $A$, write $G_A(T)=(H_A-iT)^{-1}$ and let $b_A$ denote the number of physical bonds connecting $A$ to its exterior. The resolvent identity gives
+
+$$
+G(T)J_A-J_A G_A(T)
+=-G(T)(HJ_A-J_AH_A)G_A(T).
+$$
+
+Each cut bond contributes just one rank-one term to the matrix in parentheses, so the difference has rank at most $b_A$. By the min–max principle for singular values, two matrices $X,Y$ differing by rank at most $b_A$ satisfy $s_{k+b_A}(X)\le s_k(Y)$ (in decreasing order, extended by zeros). This follows by intersecting the subspace in the min–max characterization with the kernel of the difference. Using $\|TG(T)J_A\|\le1$, bound the at most $b_A$ extra singular values by one each to get
+
+$$
+\|Q_A F_{\mathcal B}Q_E\|_1
+\le b_A+\operatorname{Tr}\!\left[T(H_A^2+T^2)^{-1/2}\right].
+$$
+
+In particular, for an interval $A$ of near-cut rows of length at most $m_j$, we have $b_A\le2$ and $m_je^{-j}\le e^{D_\rho}+2e^{-j}$. For $T=T_j$, the trace norm across the cut on these rows for any integration interval ending at or below $T_j$ is bounded by a constant depending only on $\rho$.
+
+**Mass far from one physical cut.** Choose any actual bond of the full chain as the cut. Denote the sending side by $L$ and the receiving side by $R$, with the sites of $R$ numbered $0,\ldots,d-1$ from the cut to the physical endpoint. Write its internal hoppings as $b_i>0$ ($0\le i<d-1$). Let $c>0$ be the unique hopping between the two sides and let $e$ be the site of $L$ at the cut. Write $G_{RL}$ for the block of the full $G(t)$ from $L$ to $R$. The corresponding block equation of $(H-it)G(t)=1$ gives
+
+$$
+G_{RL}=-c(H_R-it)^{-1}e_0 e_e^*G_{LL}.
+$$
+
+Here $e_0,e_e$ are the corresponding unit coordinate vectors. Thus $G_{RL}$ has rank at most one, with $\|G_{RL}\|_1=\|G_{RL}\|\le1/t$. Its receiving vector is proportional to the endpoint Green function column $(H_R-it)^{-1}e_0$ of the isolated side.
+
+To compute the relative tail mass of this column, take the diagonal phase matrix $U=\operatorname{diag}((-i)^r)_{r=0}^{d-1}$. Since $(H_R-it)^{-1}=i(t+iH_R)^{-1}$, the matrix $U^*(t+iH_R)U$ has diagonal $t$, upper off-diagonal $+b_r$, and lower off-diagonal $-b_r$. The column is then $iUv$, where the real vector $v$ satisfies
+
+$$
+\begin{aligned}
+tv_0+b_0v_1&=1,\\
+b_{r-1}v_{r-1}&=tv_r+b_rv_{r+1},\qquad 1\le r<d.
+\end{aligned}
+$$
+
+Set $b_{d-1}=0$ and $v_d=0$ (for $d=1$ the first equation is $tv_0=1$). Starting with any positive value of $v_{d-1}$, backward substitution in the second equation gives positive values at every site. Divide by the positive left-hand side of the first equation to normalize it to one. This also covers short sides near the physical ends. Define
+
+$$
+\Phi_r=t\sum_{k=r}^{d-1}v_k^2
+=(tv_r+b_rv_{r+1})v_r.
+$$
+
+The identity follows by multiplying the second equation by $v_r$, summing from $r+1$ to the last site, telescoping using the endpoint condition, and adding $tv_r^2$. For $r\ge1$, the right-hand side also equals $b_{r-1}v_{r-1}v_r$.
+
+Let $B=[p,q]$ be an even site block in the receiving side, with $0\le p<q<d-1$. Put $\Pi=\prod_{r=p}^{q-1}b_r$ and $B^\circ=[p+1,q-1]$. For any subblock $[r,z]$, write
+
+$$
+D_{[r,z]}(t)=\det(t+iH_{[r,z]}),\qquad
+D_\varnothing(t)=1,\qquad D_{[r,r]}(t)=t.
+$$
+
+Expanding the tridiagonal determinant along the first row, the product of the adjacent off-diagonal entries is $-b_r^2$, yielding the recurrence $D_{[r,z]}(t)=tD_{[r+1,z]}(t)+b_r^2D_{[r+2,z]}(t)$ ($r<z$). These determinants are polynomials with nonnegative coefficients and strictly positive for $t>0$. Write $D_B=D_{[p,q]}$. Applying the recurrence for the receiving vector backward from $q$ to $p$ gives
+
+$$
+\begin{pmatrix}tv_p+b_pv_{p+1}\\v_p\end{pmatrix}
+=\frac{1}{\Pi}
+\begin{pmatrix}
+D_{[p,q]}(t)&D_{[p,q-1]}(t)\\
+D_{[p+1,q]}(t)&D_{[p+1,q-1]}(t)
+\end{pmatrix}
+\begin{pmatrix}v_q\\b_qv_{q+1}\end{pmatrix}.
+$$
+
+Specifically, a backward step uses the matrix $b_r^{-1}\begin{pmatrix}t&b_r^2\\1&0\end{pmatrix}$ acting on $(tv_{r+1}+b_{r+1}v_{r+2},v_{r+1})^{\mathsf T}$, starting with the column $(tv_q+b_qv_{q+1},v_q)^{\mathsf T}$ at $q$. The product coefficients obey the determinant recurrence above, with initial values given by the single-site and empty blocks, which proves the formula. Every term is nonnegative. Retain the first term of the first row and the second term of the second row, multiply the resulting inequalities, and use $\Phi_{q+1}=b_qv_qv_{q+1}$ to obtain
+
+$$
+\Phi_p\ge
+\frac{D_B(t)D_{B^\circ}(t)}{\Pi^2}\Phi_{q+1}.
+$$
+
+At $t=0$, the recurrence on an even path must select a pair of adjacent sites at every step. The products $D_B(0)$ and $D_{B^\circ}(0)$ use squared hoppings at $p,p+2,\ldots,q-1$ and at $p+1,p+3,\ldots,q-2$, respectively. Thus $D_B(0)D_{B^\circ}(0)=\Pi^2$, including the empty interior of a two-site block. The nonnegative polynomial coefficients give $D_{B^\circ}(t)\ge D_{B^\circ}(0)>0$. The even block has nonzero energy pairs $\pm\lambda$, the smallest positive energy being $\delta_B$, so
+
+$$
+\frac{\Phi_{q+1}}{\Phi_p}
+\le\frac{D_B(0)}{D_B(t)}
+=\prod_{\lambda>0,\ \lambda\in\operatorname{Spec}H_B}
+ \frac{\lambda^2}{\lambda^2+t^2}
+\le\frac{1}{1+t^2/\delta_B^2}.
+$$
+
+The product counts multiplicities. Now take $p=0$ and let $B$ consist of the first $m_j$ sites from the cut, with $q=m_j-1$, assuming there are receiving sites beyond it. Since $\Phi_{q+1}/\Phi_0$ is exactly the ratio of the squared norm of the receiving column on the tail to its full squared norm, the tail coordinate projection $Q_{\mathrm{tail}}$ satisfies
+
+$$
+\|Q_{\mathrm{tail}} G_{RL}\|_1
+\le \frac{1}{t}\sqrt{\frac{\Phi_{q+1}}{\Phi_0}}
+\le\frac{\delta_B}{t^2}.
+$$
+
+This uses the rank-one factorization and the fact that the unitary $iU$ preserves coordinate magnitudes. If there are no sites beyond the first block, the far projection is zero. Because the full chain is real symmetric, the corresponding block of $\operatorname{Re}G$ is the average of the complex matrix block and its entrywise conjugate, so the trace norm obeys the same bound. Further restricting the tail to any subset of sites can only reduce the trace norm.
+
+**Summing the integrals.** First bound a nonempty proper contiguous interval $I$ in terms of $\ell=|I|$. Its complement consists of at most two end segments $E$. For each nonempty $E$, use its physical bond to $I$ as the cut, take the sending side $L=E$, and take the receiving side $R$ to be the entire chain segment on the other side of the cut. In each case restrict the receiving rows to $I$, so there are at most two cross-cut blocks. Write
+
+$$
+J=\max\{j_0,\lceil\log(2+\ell)\rceil\}.
+$$
+
+For each $j_0\le j<J$, divide the receiving rows of $I$ into the first $\min\{\ell,m_j\}$ sites $A$ from the cut and the remaining rows, on the integration band $\mathcal B=[T_{j+1},T_j]$. The trace estimate above controls the entire band integral on the near rows at a cost of $O_\rho(1)$. If far rows remain, the first $m_j$ sites form an actual even block $B$ with $\delta_B\le T_{j+1}$. Integrate the Green function bound for the far rows. Omitting the common factor $2/\pi$, their contribution is at most
+
+$$
+\int_{T_{j+1}}^{T_j}\frac{\delta_B}{t^2}\,dt
+=\delta_B(1/T_{j+1}-1/T_j)\le1.
+$$
+
+Counting to the left from the right-hand cut uses the reversed block order, which preserves the spectral distance. Each integration band thus contributes a constant for each of at most two cuts.
+
+For the lowest range $(0,T_J]$, take $A=I$ and $E=I^c$ in the trace estimate. The bounds $b_I\le2$ and $\ell e^{-J}\le1$ give a constant trace-norm bound. In the highest range $[T_{j_0},\infty)$, the cross block $G_{RL}$ has rank at most one per cut, so the corresponding block of $\operatorname{Re}G$ has rank at most two. Moreover, $\|\operatorname{Re}G(t)\|\le\|H\|/t^2\le2/t^2$. The integral trace norm per cut is therefore at most $(2/\pi)\int_{T_{j_0}}^\infty 4/t^2\,dt=8/(\pi T_{j_0})$, which depends only on the fixed $\rho$. Combine the ranges by the triangle inequality for the trace norm to obtain
+
+$$
+\|Q_I(\operatorname{sgn}H)Q_{I^c}\|_1
+\le C_\rho'''(1+J-j_0).
+$$
+
+The full chain is even and invertible, so $P_-=(1-\operatorname{sgn}H)/2$. Since $Q_IQ_{I^c}=0$, the entropy inequality $S(I)\le2\|Q_IP_-Q_{I^c}\|_1$ of [@rem-ch39-p2e-tribonacci-half-filled-interval] gives $S(I)=O_\rho(\log(2+\ell))$. This argument directly covers odd intervals and single sites.
+
+The full state is pure, so $S(I)=S(I^c)$. Write the complement as two possibly empty end segments $L,R$. By subadditivity, $S(I^c)\le S(L)+S(R)$, and both segments have length at most $N-\ell$. Combining their logarithmic bounds with the bound in $\ell$ and absorbing a factor of at most two into the constant gives the uniform bound in $\min\{\ell,N-\ell\}$. Empty intervals, the full chain, and empty end segments have zero entropy. All constants and scale thresholds depend only on the fixed $\rho$. Determining sharp growth requires corresponding lower bounds, as discussed in [@prob-ch39-p2e-fractal-horizon].
 :::
 
 We can now gather all eight concepts into a single line-break-free epistemic alignment table so that the formal core, classical literature, numerical evaluations, and interpretive boundaries of every link stand side by side:
@@ -589,6 +852,6 @@ We can now gather all eight concepts into a single line-break-free epistemic ali
 | **5. Clifford Line–Plane Split** | Cubic Minkowski real-linear coordinate embedding $E_\parallel^1 \oplus E_\perp^2$ and internal damped rotor $\beta_3^{-1/2}(\cos\vartheta + B_\perp\sin\vartheta)$ | `MODEL` (requires declared basis/metric; observer line–plane dictionary in [@rem-ch39-p2e-unification-model]) |
 | **6. Self-Referential Scale Comparison** | Positive cosine fixed-point endpoint $\cos\theta^* = \theta^*$ [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint) alongside Tribonacci conjugate norm $|\alpha| = \beta_3^{-1/2}$ [`tribonacci_secondary_root_mul_conjugate`](lean:D5/S3/Constants/Irrationality/TribonacciTraceLattice.tribonacci_secondary_root_mul_conjugate) | `LEAN ✓` (separate identities) + `Literature` (transcendence of $\theta^*$) + `NUM` ($\approx 0.234\%$ proximity, strictly unequal) + `MODEL` ($\psi=\psi(\psi)$ motif, [@ex-ch39-p2e-pisot-dottie-numerics]) |
 | **7. Cross-Cut Direct-Encoder Ranks** | Attainable page-rank rectangle $1 \le r_b \le R_b$ and sharp entropy bound $\ln R_b$ under $\tau(x)+\iota(y)<K$ [`complete_original_direct_rank_entropy`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectRankEntropy.complete_original_direct_rank_entropy) ([@thm-ch39-p2e-direct-encoder-ranks]) with spectral necessity [`actual_encoder_spectral_obstruction`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectSupportObstruction.actual_encoder_spectral_obstruction) | `LEAN ✓` (rank $K$ conditional on $K \le R_b$, not universal) + `NUM` (e.g. $R_0=6, R_1=5$) + `Literature` (golden chain & Rydberg arrays, [@rem-ch39-p2e-rydberg-anyon-literature]) |
-| **8. Parry Law, Escape Pairs & Entropy** | Signed reset-chain Parry stationary law [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law) ([@thm-ch39-p2e-parry-escape-laws]), actual bilateral law and cylinders ([@thm-ch39-p2e-native-bilateral-parry-law]), boundary cylinder bound [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound), and finite escape-pair criterion [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | cited probability laws and counts + [@thm-ch39-p2e-parry-ks-entropy] (KS bound and attainment for the same unsigned law) + [@thm-ch39-p2e-parry-ks-maximizer] (uniqueness of the maximizing law) + `Literature` (topological-entropy identification & first-return Abramov formula, [@rem-ch39-p2e-abramov-literature]) + `manual derivation` (interval ceiling, planar Bell pairs, a cut-independent graph state, the strong-$C$ band gap with the one-dimensional area-law bound, and the squared-logarithmic interval bound and odd-interval lower bound at half filling, [@rem-ch39-p2e-tribonacci-half-filled-interval]) + `OPEN` (existence and value of a leading coefficient, stricter interactions, unboundedness and sharp growth at half filling, spatial entanglement at other fillings, general anisotropic Pisot windows with $K\ge4$, and criteria for area-law failure, [@prob-ch39-p2e-fractal-horizon]) |
+| **8. Parry Law, Escape Pairs & Entropy** | Signed reset-chain Parry stationary law [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law) ([@thm-ch39-p2e-parry-escape-laws]), actual bilateral law and cylinders ([@thm-ch39-p2e-native-bilateral-parry-law]), boundary cylinder bound [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound), and finite escape-pair criterion [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | cited probability laws and counts + [@thm-ch39-p2e-parry-ks-entropy] (KS bound and attainment for the same unsigned law) + [@thm-ch39-p2e-parry-ks-maximizer] (uniqueness of the maximizing law) + `Literature` (topological-entropy identification & first-return Abramov formula, [@rem-ch39-p2e-abramov-literature]) + `manual derivation` (interval ceiling, planar Bell pairs, a cut-independent graph state, the strong-$C$ band gap with the one-dimensional area-law bound, and the logarithmic interval bound [@rem-ch39-p2e-tribonacci-log-interval-entropy], odd-interval lower bound, and density-one divergence of midpoint entropy among even chain lengths at half filling, [@rem-ch39-p2e-tribonacci-half-filled-interval]) + `OPEN` (existence and value of a leading coefficient, stricter interactions, sharp growth and full-sequence divergence of midpoint entropy at half filling, spatial entanglement at other fillings, general anisotropic Pisot windows with $K\ge4$, and criteria for area-law failure, [@prob-ch39-p2e-fractal-horizon]) |
 
 Stepping the order dial from $K = 2$ to $K = 3$ and beyond in the [full laboratory in §35.6.7](ch39-s05-s09-entanglement-entropy-sandtable.md) brings the multi-facet geometry of carry-free self-referential table expansion into immediate visual focus: at $K = 2$, the transverse contracting space is still a one-dimensional segment; the instant $K$ reaches $3$, complex conjugate roots spin out the three-branch self-covering, null-boundary Rauzy fractal window in the orthogonal plane; and across every order, kernel-verified counts, unit-disk root bounds, refinement ultrametrics, attainable rank rectangles, and Parry stationary weights form the green formal backbone supporting clearly demarcated classical literature, numerical experiments, and geometric synthesis. Beyond this discrete self-referential sandtable, we step into Chapter 35's closing section, [§35.7 `trureturing`'s "Golden Cut-and-Project" Formal Primitives and the Geometric Interpretation of Soul–Ruin Attractors](coda-s03-golden-cut-observers.md), completing the chapter across Minkowski model sets and bounded-gap torus returns before entering [Chapter 36](ch38-observer-memory-pointer-and-ontological-qram.md) on dream quantum erasure and ontological QRAM.

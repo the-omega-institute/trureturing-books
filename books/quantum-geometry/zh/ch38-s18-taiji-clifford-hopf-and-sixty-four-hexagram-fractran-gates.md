@@ -240,6 +240,55 @@ $$
    \langle\kappa\rangle_{64} \;=\; \frac{8(1) + 24\bigl(\frac{1}{4}\bigr) + 24(0) + 8\bigl(\frac{1}{4}\bigr)}{64} \;=\; \frac{16}{64} \;=\; \mathbf{\frac{1}{4}} \;=\; \langle\kappa\rangle_{\mathrm{Haar}}!
    $$
 
+   <a id="ch38-native-cycle-finite-loss"></a>
+
+   **有限原生循环究竟损失哪一部分读数？（手工推导 / ARGUED）** 上述 $64$ 地址均值与 Haar 一阶矩相等，但对一般读出，损失还留下一个三维的零空间。我们在同一个有理载体上给出完整分解，并用它把实际 RH 响应接到一个固定输入的比较上。
+
+   记 $\mathcal H=\{\pm1,\pm i,\pm j,\pm k\}\cup\{(\pm1\pm i\pm j\pm k)/2\}$ 为 $24$ 枚带符号 Hurwitz 单位。比较两种已给出的制备律：$\mu_{12}$ 在 $\mathcal H/\{\pm1\}$ 上均匀，等价于对这些偶读出使用均匀 $24$ 带符号制备；$\mu_{64}$ 则均匀选取地址 $(\alpha,\beta)$，制备 $q=u_\alpha\bar u_\beta$。后者在 $[1],[i],[j],[k]$ 各给质量 $1/8$，在八枚卦限射影状态各给 $1/16$，并非均匀十二点。固定原生门 $C(q)=u q\bar u$，$u=(1+i+j+k)/2$，以及同一参考系的读数 $X=H_i(q)=qi\bar q$、$Y=H_i(Cq)$。
+
+   **六个有向轴的完整联合律。** 令 $\mathcal S=\{\pm i,\pm j,\pm k\}$。对每个 $a\in\{i,j,k\}$ 和 $s,t\in\{\pm1\}$，
+
+   $$
+   \Pr(X=sa,Y=ta)=\frac{p_a}{4},\qquad
+   (p_i,p_j,p_k)=
+   \begin{cases}(1/3,1/3,1/3),&\mu_{12},\\(1/2,1/4,1/4),&\mu_{64}.
+   \end{cases}
+   $$
+
+   其余有序对的概率均为零。证明可直接在射影四面体群 $T$ 中进行。写 $U=\operatorname{Ad}_u$，每个旋转唯一写成 $D U^r$，其中 $r=0,1,2$，$D$ 是行列式为正的四个对角符号矩阵之一。$U$ 循环坐标轴；$X=D U^r i$，$Y=U D U^{r-1}i$，两者无向轴相同，符号则来自 $D$ 的两个不同分量。均匀 $D$ 使这两个符号独立且公平。均匀十二点使 $r$ 均匀。对 $64$ 地址，记 $\tau,v$ 分别为 $T$ 与坐标半转子群 $V$ 的均匀测度。八枚卦的射影律为 $g_T=(3\tau-v)/2$；逆元保持该律，故相对旋子律为 $g_T*g_T=(3\tau+v)/4$，使用 $\tau*\tau=\tau*v=v*\tau=\tau$、$v*v=v$。因此 $r$ 的质量为 $1/2,1/4,1/4$，各层内 $D$ 仍均匀，得到全部十二个非零联合概率。
+
+   任取实函数 $\phi:\mathcal S\to\mathbb R$，定义每条轴的偶、奇部分及均值
+
+   $$
+   a_e=\frac{\phi(e)+\phi(-e)}2,\quad
+   b_e=\frac{\phi(e)-\phi(-e)}2,\quad
+   m=\sum_e p_ea_e,\quad
+   D_\mu^2=\mathbb E_\mu(\phi(Y)-\phi(X))^2.
+   $$
+
+   给定轴 $e$ 后，写 $\phi(se)=a_e+sb_e$。四个符号对平均给出差的平方 $2b_e^2$，条件方差为 $b_e^2$，条件均值为 $a_e$。全方差公式于是给出完整恒等式
+
+   $$
+   D_\mu^2=2\sum_ep_eb_e^2,\qquad
+   \operatorname{Var}_\mu\phi(X)=\frac{D_\mu^2}{2}
+   +\sum_ep_e(a_e-m)^2.
+   $$
+
+   因三项 $p_e$ 都为正，$D_\mu=0$ 当且仅当 $\phi(e)=\phi(-e)$ 对三轴都成立。这正是整个三维零空间 $\mathcal K$；在 $L^2(\Pr_X)$ 中，到 $\mathcal K$ 的距离平方恰为 $D_\mu^2/2$。全部方差等于 $D_\mu^2/2$ 当且仅当 $a_i=a_j=a_k$，包含常函数和所有奇读出加常数。这里的条件核为 $\Pr(Y=te\mid X=se)=1/2$。它描述这一次两时读数；实际 $C^3=\mathrm{id}$，重复施门并不会反复独立地抽取该核。
+
+   对仿射球面读出 $\phi(v)=b+\ell\cdot v$，三项偶部分都等于 $b$，故上述等号总成立；在 $\mu_{12}$ 下方差为 $\|\ell\|^2/3$，与实 Haar 方差相同，非零 $\ell$ 使系数 $1/2$ 取等。在 $\mu_{64}$ 下方差为 $\ell_i^2/2+(\ell_j^2+\ell_k^2)/4$。二次读出已经越过此适用域：$\phi(v)=v_i^2-1/3$ 是二次球谐函数（其齐次调和延拓为 $v_i^2-\|v\|^2/3$），在两种制备上都有 $D_\mu=0$，方差却分别为 $2/9,1/4$。所以不存在有限常数把此域上全部方差控制于损失。
+
+   还有一个涉及任意长门字的边界。Hurwitz 单位在乘法与取逆下闭合，每个原生双侧门都把 $\mathcal H$ 留在自身中。从这些制备出发，任意门字的 $H_i$ 像始终在 $\mathcal S$。二次球谐函数 $v_i v_j$ 在整个 $\mathcal S$ 上为零，故所有这些有限轨道观测都看不见它；在均匀球面上，它的均值为零、方差为 $1/15$。后值可写 $A=\mathbb E v_i^4$、$B=\mathbb E v_i^2v_j^2$。将轴转过 $45^\circ$，奇次项由反射相消，得 $A=(2A+6B)/4$，故 $A=3B$；再展开 $(v_i^2+v_j^2+v_k^2)^2=1$ 即得。因而有限原生制备不能为任意球面函数提供 Haar 范数保证，也不能直接对没有点值的 Haar $L^2$ 等价类取这六个值。
+
+   对实际算术响应，只需三个实值，无需把它近似成仿射函数。取《OMEGA 统一》的 $R_Q$（$Q\ge4096$，含无穷截止），其割线界为 $[c,3c]$。令 $\phi(v)=R_Q(v\cdot i)$、$\Delta_Q=R_Q(1)-R_Q(-1)\ge2c$，上式精确给出
+
+   $$
+   D_{12}^2=\frac{\Delta_Q^2}{6},\qquad
+   D_{64}^2=\frac{\Delta_Q^2}{4}.
+   $$
+
+   [端点方差、锐常数与标定预算](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/appendix-a-native-gate-calibration-and-clocks.md#ou-native-cycle-rh-loss)说明为什么两种制备分别有 $7/12$ 与 $9/16$ 的锐割线类常数，并给出保守有理增益 $1/100000<c$。两种制备律都被 $C$ 保持，所以擦去制备标签后的输出边际同分布。正损失属于保留标签的比较。最小的现有固定输入是 $q=i$：恒等操作读到 $+i$，$C(i)=j$ 则读到 $-i$，理想均值间隔正是 $\Delta_Q$。因此只需这一个可控重置输入下的两个候选均值报告；系综恒等式本身不要求另行执行十二或六十四组实验。制备、重置、参考系与得分标定属于 `MODEL`。这个标量比较保留既有十二参照重建在完整可组合状态识别中的职责，也不与同时变换两个状态时的双侧保真不变性冲突：此处参考轴固定。
+
    <a id="ch38-native-projective-norm-character"></a>
 
    **保留什么算术读数，才能在原生门后继续比较？** `ARGUED` 先区分载体。对非零有理四元数的射影群 $P=\mathbb H(\mathbb Q)^\times/\mathbb Q^\times$，无需开平方归一化就能定义约化范数特征
