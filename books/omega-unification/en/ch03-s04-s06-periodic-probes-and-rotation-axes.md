@@ -293,6 +293,15 @@ For $u\le1/8$, all three delays lie below $0.18$. On this interval $D''=-F/4+B/(
 
 In the same geometry the logarithmic time adds exactly. The bound applies when the detector records one raw loss on each leg and adds them. If all three losses have absolute errors at most $\epsilon$, even the sign of the measured excess is guaranteed when $3\epsilon\le0.49v$. A leg of zero delay gives exact equality.
 
+`ARGUED` A native gate family puts three observables on the same shrinking right triangle. Use the [bilateral half-turn words on the spinor sphere](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner), starting at $q_t=(1+ti+tj+t^2k)/(1+t^2)$ for $0<t<1$. Each leg has length $\ell=2\arctan t$ and the shortcut has length $d=\arccos(\cos^2\ell)$. The paths share endpoints and logarithmic time. For the orientation and reference Hopf connection specified there, the loop integral is $J=-\ell\cos\ell+d/\sqrt{1+\cos^2\ell}=(2/3)\ell^3+O(\ell^5)$. Define the excess of separately recorded spectral losses by $\Delta=2D(u)-D(w)$ with $u=2g\sin(\ell/2)$ and $w=\sqrt2g\sin\ell$ at fixed common gain $g>0$. The full-spectrum cusp gives $\Delta\sim Cg(2-\sqrt2)\ell\log(1/\ell)$. Eliminating the arc length yields
+$$
+\lim_{t\downarrow0}\frac{\Delta}{|J|^{1/3}\log(1/|J|)}
+=\frac{Cg(2-\sqrt2)}{3}\left(\frac32\right)^{1/3}.
+$$
+This compares the signed connection integral and the spectral loss at that specified preparation and orientation. The factor $1/3$ comes from $\log(1/|J|)\sim3\log(1/\ell)$.
+
+`CERT` At $t=g=1/2$ the two delays are $u=1/\sqrt5$ and $w=\sqrt8/5$, both below $\log2$. Substitution in the elementary half-width solution with $200$-bit interval arithmetic gives $0.77091<\Delta<0.77092$, $-0.26170<D'(u)<-0.26169$ and $1.89257<D'(w)<1.89258$. Here $0.47478<J<0.47479$ and the common logarithmic time is $K\log(25/9)$. As $t$ increases locally at fixed gain both delays increase, since $\ell$ increases in the acute range. Each separate leg reading therefore decreases while the direct reading increases. The same prescribed motion admits these opposite slopes in the stated detector model.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
