@@ -169,6 +169,25 @@ $$
 $$
 The truncated threshold lies in $[D_QH_{\rm lo},D_QH_{\rm hi}]$. A score error strictly below the corresponding lower endpoint allows classification for all admissible reports. At or above the upper endpoint a shared report and score are possible. [Derivation of the grid and fixed-lag tail bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
 
+### The decision threshold with two noisy reference scores {#ou-wrapped-fold-noisy-references}
+
+**Derivation within the model.** Keep the three phase bands. Choose a slope after seeing the projective line report and before reading the arithmetic scores. The click probability is $p=1/2+d_x\cos\phi+d_y\sin\phi$. The same triangular window gives no-click and click reference means $A$ and $A+D$, and route mean $A+Dp$. The instrument reports all three means, each with an independently admissible error of at most $\delta$. Let $A$ lie in an interval of radius $\beta$ and let $D$ range independently over $[D_-,D_-+w]$, where $D_->0$. An unbounded offset has $\beta=\infty$.
+
+For $0\le p<q\le1$, two candidate routes can give the same three scores exactly when
+$$
+D_-(q-p)\le 2\delta+x_0+p\min(w,2\delta-x_0),
+\qquad x_0=\min(2\beta,2\delta).
+$$
+Compare two parameter choices and put $x=A-A'$ and $s=D-D'$. The reference scores require $|x|\le x_0$ and $|x+s|\le2\delta$. For $s\le0$ we have $x+ps\le x_0$. For $s\ge0$ we have $s\le\min(w,2\delta-x)$, and the resulting upper bound is nondecreasing in $x$. The route mean difference $x+ps-D'(q-p)$ must be at least $-2\delta$, so $D'\ge D_-$ gives the necessary bound. To attain the bound, take $x=x_0$, $s=\min(w,2\delta-x_0)$ and $D'=D_-$. If the inequality holds, all three mean differences for this choice lie in $[-2\delta,2\delta]$. Their coordinatewise midpoints give a shared report.
+
+For a fixed projective report and slope, check the nearest endpoints of adjacent ordered probability intervals. If $\beta\ge\delta$, ambiguity reduces to $D_-(q-p)\le4\delta$. Optimizing over slopes and reports in the wrapped range gives the strict condition $\delta<D_-H_*/2$, with a shared report at equality. With known gain $D$, the strict condition at any offset radius is $\delta+\min(\beta,\delta)<DH_*$. Knowing the offset as well recovers $\delta<DH_*$.
+
+For full-spectrum calibration, center the offset interval at $A_Q=R_Q(-2)$. The tail at one fixed lag contains one cosine, so $|A_\infty-A_Q|\le E_Q/2$. The [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the zeros in the spectral sum. The same zero count and normalization as above then enclose the calibration with $\beta=E_Q/2$, $D_-=\max(4c,D_Q-E_Q)$ and $D_-+w=D_Q+E_Q$. The shared-report construction applies to the rectangle model with independently variable offset and gain. If a joint feasible set is available, take both parameter choices from that set and test whether all three absolute differences can be at most $2\delta$. With fixed probabilities and a polytope of feasible parameters, this is a linear feasibility test. [Derivation, equality witnesses and exact examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304336604)
+
+The two fixed-lag tails also give intervals for the two reference means themselves. Put $B=A+D$ and $B_Q=R_Q(2)$. Let $A$ and $B$ vary in intervals of radius $\beta$ centered at $A_Q$ and $B_Q$, respectively. This model preserves the constraint $D=B-A$ between offset and gain. Taking $\beta=E_Q/2$ encloses both full-spectrum means. For $D_Q=B_Q-A_Q>2\beta$, write $h=q-p$ and $X=2\min(\beta,\delta)$. Subject to both reference readings being shared, the largest route mean difference is $-h(D_Q-2\beta)+(1-h)X$. It is attained by $A=A_Q+\beta$, $A'=A-X$, $B'=B_Q-\beta$ and $B=B'+X$. This maximum is at most $2\delta$, so a shared report exists exactly when it is at least $-2\delta$.
+
+Use the worst adjacent probability gap $2H_*$ in this criterion. For $\delta\ge\beta$, strict classification requires $\delta+\beta<D_QH_*$. For $\delta\le\beta$, it requires $\delta<H_*(D_Q-2\beta)/(2(1-H_*))$. The two conditions agree at $\delta=\beta$. Equality allows a shared report. The classification guarantee applies to the full-spectrum calibration, with equality witnesses constructed within the stated reference intervals. [Exact separation under two reference intervals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304416888)
+
 ## Finite-precision return tests
 
 `ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,

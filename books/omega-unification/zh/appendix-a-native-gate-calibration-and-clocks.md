@@ -169,6 +169,25 @@ $$
 $$
 中。截断实验的区间为 $[D_QH_{\rm lo},D_QH_{\rm hi}]$。得分误差严格小于相应下端时，任何允许报告都可分辨路径。达到或超过上端时，存在共用报告和得分。 [网格界与固定滞后谱尾推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
 
+### 两个参考读数也有误差时的判别阈值 {#ou-wrapped-fold-noisy-references}
+
+**模型内推导。** 沿用三类相位带。收到射影线报告后、读取算术分数前，选定一个斜率并得到点击概率 $p=1/2+d_x\cos\phi+d_y\sin\phi$。同一三角窗给出不点击和点击的参考均值 $A$ 与 $A+D$，路线均值为 $A+Dp$。仪器报告这三个均值，每个报告可独立偏离至多 $\delta$。设 $A$ 落在半径为 $\beta$ 的区间，$D$ 独立落在 $[D_-,D_-+w]$，其中 $D_->0$。$\beta=\infty$ 表示偏置没有先验上界。
+
+对于 $0\le p<q\le1$，两条候选路线能给出同一个三项报告，当且仅当
+$$
+D_-(q-p)\le 2\delta+x_0+p\min(w,2\delta-x_0),
+\qquad x_0=\min(2\beta,2\delta).
+$$
+比较两组参数并写 $x=A-A'$、$s=D-D'$。参考读数要求 $|x|\le x_0$、$|x+s|\le2\delta$。当 $s\le0$ 时，$x+ps\le x_0$。当 $s\ge0$ 时，$s\le\min(w,2\delta-x)$，代入后的上界随 $x$ 不减。路线均值之差 $x+ps-D'(q-p)$ 至少为 $-2\delta$ 才能共报，因此 $D'\ge D_-$ 给出必要界。反之，取 $x=x_0$、$s=\min(w,2\delta-x_0)$ 与 $D'=D_-$ 达到上界。若上式成立，这组三项均值之差都在 $[-2\delta,2\delta]$ 中，逐项取中点就是共同报告。
+
+给定射影线报告和斜率，只需检验排序后相邻概率区间的最近端点。若 $\beta\ge\delta$，条件简化为 $D_-(q-p)\le4\delta$。在跨接缝区间对斜率和报告优化，严格判别条件为 $\delta<D_-H_*/2$，等号已经允许共报。若增益 $D$ 已知，任意偏置半径下的严格判别条件为 $\delta+\min(\beta,\delta)<DH_*$。偏置也已知时，恢复 $\delta<DH_*$。
+
+全谱标定可用 $A_Q=R_Q(-2)$ 作区间中心。一项固定滞后的余项只含一个余弦，故 $|A_\infty-A_Q|\le E_Q/2$。由[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)定位谱和中的零点，再沿用上节零点计数与相同归一化，得到 $\beta=E_Q/2$、$D_-=\max(4c,D_Q-E_Q)$ 和 $D_-+w=D_Q+E_Q$ 的外包区间。共同报告的构造适用于偏置与增益可独立变化的矩形模型。若已有两参数的联合可行域，就在该域中各取一组参数，检验三个均值的逐项差的绝对值是否都能不超过 $2\delta$。对固定概率和多面体可行域，这是线性可行性检验。 [推导、等号见证与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304336604)
+
+两个滞后的余项也可直接用于两个参考均值。令 $B=A+D$，$B_Q=R_Q(2)$，并设 $A$ 和 $B$ 分别落在以 $A_Q$ 与 $B_Q$ 为中心、半径为 $\beta$ 的区间。这个模型在偏置和增益之间保留了约束 $D=B-A$。取 $\beta=E_Q/2$ 可覆盖全谱的两个参考均值。若 $D_Q=B_Q-A_Q>2\beta$，写 $h=q-p$、$X=2\min(\beta,\delta)$。在两项参考读数均可共报的条件下，路线均值之差的最大值是 $-h(D_Q-2\beta)+(1-h)X$。取 $A=A_Q+\beta$、$A'=A-X$、$B'=B_Q-\beta$、$B=B'+X$ 达到它。此最大值不超过 $2\delta$，因此共报恰在它至少为 $-2\delta$ 时发生。
+
+用最坏相邻概率间隔 $2H_*$ 代入，当 $\delta\ge\beta$ 时，严格判别条件化为 $\delta+\beta<D_QH_*$。当 $\delta\le\beta$ 时，条件是 $\delta<H_*(D_Q-2\beta)/(2(1-H_*))$。两式在 $\delta=\beta$ 一致，等号都允许共报。判别保证适用于全谱标定，等号见证在给定的参考区间内构造。 [两项参考区间的精确分离界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304416888)
+
 ## 有限精度的回返检验
 
 `ARGUED` 若标架在参考标定附近，有限精度的三条回路读数能把标架转角限制到多小？设已由独立标定确定 $R$ 的主转角 $\beta\in[0,\pi/2]$。记上述三个回路的有符号旋子弦长残差中的最大值为 $E$。在所有转角恰为 $\beta$ 的旋转中，
