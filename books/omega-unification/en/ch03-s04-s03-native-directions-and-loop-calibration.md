@@ -448,64 +448,10 @@ For the proof put $x=\tfrac12|\arg(z\bar w)|\in[0,\pi/2]$. Each chord is twice t
 - <a id="ou-native-axis-cusp-minimum"></a>[Which native frames give the smallest loss?](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-axis-cusp-minimum)
 - <a id="ou-axis-law-transport"></a>[Can two observers recover the inverse pair by sharing their random frames?](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-axis-law-transport)
 
-### One clock for two rotations about orthogonal axes {#ou-native-orthogonal-turn-clock}
+For a unit rotor $u$, write $C_u(q)=u q\bar u$.
 
-`MODEL` Give the one-step and two-step comparison an explicit frame calibration. The single leg turns through $0<\theta\leq\pi$ in time $T$ at constant angular speed about a freely chosen axis. The other path uses the same speed and total time, turning for half the time about each of the perpendicular coordinate axes $i,j$. Start both at the same frame and measure the relative rotation of their endpoints. Orthogonality here refers to the two oriented rotation axes. The discrete gates of §38.18 supply reference directions and the angle along each leg is continuously adjustable.
-
-`ARGUED` The real part of the quaternion for the two legs is $\cos^2(\theta/4)$, giving principal angle $\beta$. Choosing the composite axis for the single leg attains the minimum relative angle $\delta_{\min}$. The reverse triangle inequality for rotation distance supplies the lower bound for every axis. Explicitly,
-
-$$
-\beta(\theta)=2\arccos(\cos^2(\theta/4)),\qquad
-\delta_{\min}=\theta-\beta(\theta)
-\sim (1-1/\sqrt2)\theta .
-$$
-
-Since $\cos^2(\theta/4)=(1+\cos(\theta/2))/2>\cos(\theta/2)$, a positive gap remains at every positive angle. With this clock, the arithmetic loss at the best aligned axis, $1-K(\delta_{\min})$, divided by $\theta\log(1/\theta)$ tends to $(A_{\rm P}\kappa/4)(1-1/\sqrt2)$. The geometric gap is determined before a Riemann zero is sampled.
-
-For matching endpoints alone, assign angle $\alpha$ to each orthogonal leg and use the composite axis for the single turn. Then
-
-$$
-\alpha=2\arccos\sqrt{\cos(\theta/2)},\qquad
-q_j(\alpha)q_i(\alpha)=c^2+sc(i+j)-s^2 k,\quad
-c=\cos(\alpha/2),\ s=\sin(\alpha/2).
-$$
-
-Now $2\alpha/\theta\to\sqrt2$. At fixed angular speed the total duration of the two legs divided by the duration of the single leg also tends to $\sqrt2$. Within $0<\alpha<\pi$, the composite axis is a body diagonal exactly at $\alpha=\pi/2$, when $\theta=2\pi/3$. At $\alpha=\pi$ it is the coordinate axis $-k$. Matching these directions is a geometric check. Implementing a particular intermediate angle with a single native discrete gate requires a separate gate-word check.
-
-`ARGUED` At the endpoint $\alpha=\pi$ the equivalence can be tested with the addresses of §38.18 itself. Write $C_u(q)=u q u^{-1}$ and use native gates with equal left and right rotors. Execute each address pair from left to right,
-
-$$
-W_i=(1,33),\qquad W_j=(1,65),\qquad W_k=(1,14).
-$$
-
-giving $-i,-j,-k$ in both rotor factors, respectively. Executing $W_i$ and then $W_j$ gives $(-j)(-i)=-k$ on each side, exactly as for $W_k$. Reversing the order gives $(-i)(-j)=k$. Both orders act as the same $C_k(q)$ on every input quaternion, while an observer who can track one rotor factor's sign can distinguish them. Enumeration of the eight diagonal addresses gives eight two-instruction realizations of each coordinate half-turn conjugation within this set. Every elementary gate has order three, so the order-two coordinate half-turn needs at least two instructions.
-
-`MODEL` If every address takes a common duration $\tau>0$, the direct program $W_k$ takes $2\tau$ on the instruction clock and the two-leg program takes $4\tau$. These words witness endpoint gate equivalence for a single turn and a pair about orthogonal axes. Measuring a single-sided lift, instruction time, or an intermediate vertex adds an observable absent from the endpoint action.
-
-`ARGUED` The same gates test whether the endpoint and the instruction clock can be matched together. Flipping every sign in the six lines inverts both rotor factors. Address $n$ thus has inverse address $30030/n$. Compare the following two four-instruction programs,
-
-$$
-(1,33,1,65),\qquad(1,14,30030,1).
-$$
-
-The first turns about $i$ and then about $j$, through a half-turn each. The second turns through a half-turn about $k$ and applies a gate followed by its inverse. Both have the signed rotor pair $(-k,-k)$ and finish at $4\tau$ for a common instruction duration $\tau$. Any address followed by its inverse can fill the last two slots of the second program, giving $64$ ordered paddings with the same endpoint and duration.
-
-For the rational input $q=(3+4i)/5$, the first route returns to $q$ at $2\tau$, while the second reaches $(3-4i)/5$. Their real inner product is $-7/25$, so even after identifying overall signs the projective midpoint distance is $\arccos(7/25)>0$. An observer retaining the terminal state and total instruction time identifies the programs. A midpoint reading distinguishes them. Padding inserts an observable excursion and its return into the route. The unpadded single constant-speed arc has its own duration.
-
-### Can the nineteen-site shell realize equal clock readings with shortest lifts? {#ou-fixed-shell-log-clock-gap}
-
-Use the [nineteen-site shell of Chapter One](ch01-behrend-shell-and-frequencies.md#def-ou-ch01-behrend-shell), with squared radius $R=867$, retaining edges of squared chord length at most $804$. On each edge choose the shortest rotor generating the spherical rotation, take its spinor angle $\alpha$ to be half the central angle, and use the clock $T(\alpha)=-K\log\cos\alpha$ with $K>0$. For the direct route $AC$ and the broken route $ABC$ on a retained triangle, let $x,y,z$ be the squared chord lengths of $AB,BC,AC$ in that order. No triple gives equal clock readings under this prescription.
-
-`ARGUED` The half-angle identity $\cos^2\alpha=1-x/(4R)$ gives
-
-$$
-\frac{T_{AB}+T_{BC}-T_{AC}}{K}=-\frac12\log r,\qquad
-r=\frac{(4R-x)(4R-y)}{4R(4R-z)}.
-$$
-
-If $r=1$, then $4R(x+y-z)=xy$, so $3\cdot17^2$ divides $xy$. The only retained squared chords divisible by $17$ are $68,136,544$. Each contains a single factor of $17$ and none is divisible by $3$. Each chord would therefore have to supply one factor of $17$, leaving the product without a factor of $3$. The same divisibility obstruction rules out a right angle at $B$ on the spherical shell triangle, whose condition is $2R(x+y-z)=xy$.
-
-`CERT` Exact comparison gives the size of the gap. Enumerate all triples of shell vertices and retain the $529$ whose three edges satisfy the chord bound. Taking each vertex as the middle site gives $1587$ comparisons. The least value of $\max(r,1/r)$ for the rational numbers above is $868/867$, attained in $6$ cases. The least absolute clock discrepancy is therefore $(K/2)\log(868/867)$. One witness is $A=(1,5,29), B=(13,13,23), C=(17,7,23)$ with $(x,y,z)=(244,52,296)$. This quantifies the restriction imposed by the fixed discrete shell, shortest lifts and the chosen timing law.
+- <a id="ou-native-orthogonal-turn-clock"></a>[One clock for two rotations about orthogonal axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)
+- <a id="ou-fixed-shell-log-clock-gap"></a>[Can the nineteen-site shell realize equal clock readings with shortest lifts?](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-fixed-shell-log-clock-gap)
 
 ### When do orthogonal axes give a right angle on the spinor sphere? {#ou-native-halfturn-spinor-corner}
 
@@ -524,6 +470,52 @@ a=b=\frac{1-t^2}{1+t^2},\qquad c=a^2,\qquad 0<t<1.
 $$
 
 Each leg has length $\ell=2\arctan t$ and the direct arc has length $d=\arccos(a^2)$. As positive rational $t$ decreases to zero, the quaternion coordinates stay rational and the corner remains exactly right. The two-leg and direct times agree exactly for the logarithmic clock $-K\log(\text{overlap})$. At common constant speed their time ratio $2\ell/d$ tends to $\sqrt2$. Taking $t=1/2$ gives $q=(4+2i+2j+k)/5$, $a=b=3/5$ and $c=9/25$, a hand check with three distinct vertices. This tests both gate-axis and state-path orthogonality with an explicit choice of clock on each observed arc.
+
+<a id="ou-native-corner-interior-return"></a>
+
+**Which native gate readings distinguish the two paths before arrival?**
+
+`MODEL` For the family $q_t$ above, fix the same logarithmic clock on both routes and reproduce the spinor at one chosen clock time on two independent trials. At that checkpoint read the real overlap $C_{LR}(q)=\langle q,u_Lq\bar u_R\rangle_{\mathbb R^4}$ for the two trigram addresses $(L,R)$ and $(R,L)$, where $L=(+,+,+)$ and $R=(+,+,-)$. This probe acts on copies of the intermediate state. The clock budget being compared is the clock of the original path. The real overlap is invariant under $q\mapsto-q$ and assumes a calibrated sign for the gate lift. [Bilateral gate convention in §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/b1cca0159ae799efc499b2e98d7ad55be6c1bb6e/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+`ARGUED` Quaternion multiplication gives, for $q=w+xi+yj+zk$,
+$$
+ C_{LR}-C_{RL}=2w(x-y),\qquad C_{LR}+C_{RL}=w^2+(x+y)^2-z^2 .
+$$
+The entire direct arc lies in $x=y$. Along each open leg of the broken route $w>0$ and $x-y>0$, since the shorter geodesic uses positive linear combinations of its endpoint spinors. At the junction $x-y=2t/(1+t^2)$. Thus the signed difference is zero at the common endpoints and on the whole direct arc, and positive everywhere inside the broken route, also when traversed backward. This conclusion permits any strictly increasing interpolation of elapsed time within each leg. At half the common duration the broken route is at its junction, where the difference is $4t/(1+t^2)^2$. A detector recording only the squared real overlaps still gives a junction contrast of $4t(1-t^2)/(1+t^2)^3$. Both contrasts tend to zero as the exact corners shrink.
+
+`CERT` At $t=1/2$ the junction gives the two real returns $47/50,-17/50$. Their difference is $32/25$, and the difference of their squares is $96/125$. If only the signed difference is retained and each raw return can have any absolute error up to $\delta$, the two possible difference intervals at half time are disjoint exactly for $\delta<8/25$.
+
+Two addresses are necessary among affine combinations of these signed returns that vanish on **every** direct arc of the family and respond at a junction. For one address, a constant return on this family would have to be constant on the whole unit sphere in $x=y$. Indeed the direct arcs sweep an open subset of that sphere, with $0<z/w=t^2<1$ and $-t<x/w=y/w<t$, and each return is quadratic. For any two sign triples $\ell,r$ one has $4C_{\ell r}(q)=1+\ell\cdot(qr\bar q)$ at unit $q$, viewing $r$ as an imaginary vector. Comparing $q=1$ and $q=k$ forces $\ell_1 r_1+\ell_2 r_2=0$. Comparison with $q=(i+j)/\sqrt2$ then requires $\ell_1r_2+\ell_2r_1=2\ell_3r_3$. The first equality makes the two signs on the left of the second opposite. This proves minimality for a fixed linear readout with a common baseline across this family.
+
+<a id="ou-native-corner-shutter"></a>
+
+**How much of the corner signal survives a finite exposure?** `MODEL` Use the preceding two gate addresses. Both replicas share the same opening and closing times and the detector averages their signed difference $R=2w(x-y)$ uniformly over the actual interval. Let $t$ be the half-angle parameter, $\ell=2\arctan t$ the leg length, and $T=-2K\log\cos\ell$ the total duration. Write the shutter interval as $T[1/2-a,1/2+b]$. For a concrete timing tolerance, give the nominal shutter $[T/4,3T/4]$ independent edge errors of at most $T/8$. Thus $a,b\in[1/8,3/8]$. The direct-route average is zero for every such interval. Separate shutters for the two addresses would require a further synchronization estimate.
+
+`ARGUED` Specifying only the elapsed time of each leg gives **zero infimum** for the broken-route mean, even at fixed $t>0$ with the junction inside the shutter. Let $v\in[0,1]$ be elapsed time as a fraction of one leg. The strictly increasing angular fractions $v^n$ on the first leg and $1-(1-v)^n$ on the second concentrate the positive signal near the junction. Elsewhere the spinors converge to the two endpoints and $R$ tends to zero. Bounded convergence applies to the shutter average. Every individual run still has positive mean.
+
+To quantify the effect of calibration, suppose a leg has progressed through an angle $h=f(v)\ell$. In spherical interpolation the starting and ending spinors have coefficients $p=\sin(\ell-h)/\sin\ell$ and $q=\sin h/\sin\ell$. The common scalar vertex coordinate is $1/(1+t^2)$, and the coordinate difference $x-y$ at the junction is $2t/(1+t^2)$. On the first leg $R/(4t)=q(p+q)/(1+t^2)^2=f(v)+O(t^2)$, uniformly in $v$. On the second leg $q$ in the numerator is replaced by $p$, giving $1-f(v)+O(t^2)$.
+
+At constant angular speed within each allotted leg duration, $f(v)=v$. The leading shutter average divided by $4t$ is $1-(a^2+b^2)/(a+b)$, with minimum $5/8$ at $a=b=3/8$. A different calibration resets the elapsed-time law $-K\log\cos h$ at the start of **each** leg. Then $\cos h=(\cos\ell)^v$. The expansion $-\log\cos h=(h^2/2)(1+O(\ell^2))$ yields $f(v)=\sqrt v(1+O(t^2))$ uniformly up to $v=0$. Integration now gives the leading coefficient
+$$
+ \frac{1-(1-2a)^{3/2}+3b-2\sqrt2\,b^{3/2}}{3(a+b)} .
+$$
+The numerator is concave in each variable. Holding the other fixed, its ratio to the positive affine denominator is at least the smaller endpoint ratio, by concavity. Checking the four corners gives the minimum $17/12-\sqrt3/2$ at $(a,b)=(1/8,3/8)$. In either calibration the worst mean equals $4t$ times the corresponding minimum plus $O(t^3)$. These angular schedules keep the logarithmic leg budgets above. The constant planar arclength speed in the S-arc experiment specifies its own physical clock. [S-arc clock in §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/b1cca0159ae799efc499b2e98d7ad55be6c1bb6e/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+A shutter of **fixed physical width** gives a different order. Center its nominal width $W>0$ at $T/2$, with each edge independently uncertain by at most $e<W/2$. Hold the endpoint spinor stationary before departure and after arrival. Every allowed shutter covers the entire run exactly when $T\le W-2e$, which holds for sufficiently small $t$. In this case, equal actual widths suffice for direct-route cancellation even if the openings differ, because the two raw returns agree along the direct arc, and their common value at both parked endpoints is the same. In either calibrated schedule the mean over the run is $2t+O(t^3)$, since the two leading profiles $f(v)$ and $1-f(v)$ integrate to one together. The total duration is $T=4Kt^2+O(t^6)$. The smallest mean uses the longest shutter and is $8Kt^3/(W+2e)+O(t^5)$.
+
+<a id="ou-native-right-trace-distance"></a>
+
+**How far apart do the routes stay if their clocks can be relabelled?** `MODEL` Record the entire spinor trace in a common frame and keep its order. Allow arbitrary continuous, monotone matching of the two runs from beginning to end. The smallest possible maximum angular separation in such a matching is their Fréchet distance. The Hausdorff distance uses only the sets of visited points. These measurements require spatial data along the route. [Native spinor right corner](#ou-native-halfturn-spinor-corner)
+
+`ARGUED` Write $A,B,C$ for the initial, corner and final unit spinors. Allow unequal acute legs, with overlaps $a=A\cdot B$, $b=B\cdot C$ in $(0,1)$ and $A\cdot C=ab$. The two distances between the broken route and the direct arc are both the altitude $h$ from $B$ to the direct arc, where
+$$
+\sin^2 h=\frac{(1-a^2)(1-b^2)}{1-a^2b^2},\qquad 0<h<\frac{\pi}{2}.
+$$
+Indeed, the orthogonal projection of $B$ onto the plane of $A,C$ is $\big[a(1-b^2)A+b(1-a^2)C\big]/(1-a^2b^2)$. Both coefficients are positive, so normalizing gives the nearest point inside the direct arc. Subtracting the squared projection norm from one gives the formula. The corner alone forces a separation of at least $h$.
+
+Project every point of the broken route onto the same plane and normalize. On the first leg, at angle $u$ from $A$, the component perpendicular to the plane has norm $\sin h\,\sin u/\sin(\arccos a)$. This increases up to the corner. On the second leg the same formula with $C,b$ applies in reverse. The projected directions sweep the direct arc in order. On the first leg the coefficient ratio for $B$ versus $A$ in spherical interpolation is $\sin u/\sin(\arccos a-u)$, which increases from zero to infinity. Projection sends $B$ to a positive multiple of its foot, preserving this order, and the second leg covers the rest. This matching attains $h$ and also covers both traces as sets. All inner products between the two traces are positive by interpolation from the vertices, so identifying the two signs of a spinor gives the same distances.
+
+For the equal native legs $\ell=2\arctan t$, one gets $\tan h=\tan\ell/\sqrt2$. Thus $h=\sqrt2\,t+O(t^3)$, and at $t=1/2$ one has $\sin^2h=8/17$. If a reported continuous trace may deviate from its true route by at most $e$ in Fréchet distance, the first ambiguous radius is exactly $h/2$. Below it the triangle inequality separates the possibilities. At equality, the pointwise shortest-arc midpoints of the optimal matching form one continuous report within $h/2$ of both, even with the endpoints held exact. This radius allows free monotone matching. A detector that retains the original time stamps specifies a different comparison.
 
 **How short an arc can clock drift hide? (Model, hand derivation, ARGUED.)** In the equal-leg right corner above, write $u$ for the length of each leg. Vary it continuously from zero to $A<\pi/2$. The direct arc has length $2\arcsin(\sin u/\sqrt2)$. Put $x(u)=2u-2\arcsin(\sin u/\sqrt2)$. An angular clock taking time $\alpha>0$ per radian gives a route gap of $\alpha x(u)$ before drift. The logarithmic clock gives equal route times. Suppose we observe the absolute time gap. Allow each clock its own arbitrary constant offset and a gap error with Lipschitz constant $\kappa$ in $u$, measured in time per radian. Assume the allowed time interval accommodates the extremizing profiles.
 
@@ -993,6 +985,6 @@ There is also a finite-band distinction between one latitude and two. A hemisphe
 
 Continue with [the spherical clock law](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-positive-right-clock).
 
-- <a id="ou-labeled-gate-spinor-readout"></a>[Spinor Readout with Labeled Gates](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
-- <a id="ou-three-common-calibrations"></a>[Three Calibrated Frames for Squared Readings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-three-common-calibrations)
-- <a id="ou-three-common-frames-near-identity"></a>[Error amplification near the identity](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-three-common-frames-near-identity)
+- <a id="ou-labeled-gate-spinor-readout"></a>[Spinor Readout with Labeled Gates](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
+- <a id="ou-three-common-calibrations"></a>[Three Calibrated Frames for Squared Readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-three-common-calibrations)
+- <a id="ou-three-common-frames-near-identity"></a>[Error amplification near the identity](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-common-frames-near-identity)

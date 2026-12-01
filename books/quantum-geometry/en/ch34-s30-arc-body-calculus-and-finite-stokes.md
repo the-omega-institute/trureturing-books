@@ -516,6 +516,78 @@ Each of the statements above either concerns finite families or is an equivalent
 
 With single-step rotor derivatives and one-dimensional product integrals unified, we arrive at the architectural crown of calculus: exterior differentiation and the generalized Stokes theorem on curved manifolds.
 
+### Integral-operator limit of the high Li–Cayley tail {#sec-ch34-li-cayley-tail-operator}
+
+**Hand derivation under classical RH.** By the frozen declaration [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero is $\rho=1/2+i\gamma$, so $1-1/\rho$ lies on the unit circle. Count positive ordinates $\gamma$ with multiplicity and put $a(\gamma)=2\arctan(1/(2\gamma))$. Fix an integer $r\ge1$ and a cutoff ratio $\Lambda>0$. For $0\le j,k<n$, form the matrix
+
+$$
+M_{n,\Lambda}^{(r)}[j,k]
+=2\sum_{\gamma>\Lambda n}(\gamma^2+1/4)^{-r}\cos((j-k)a(\gamma)).
+$$
+
+The $r=1$ weight is proportional to the Li curvature weight of [@prop-ch34-li-curvature-toeplitz]. The matrix is positive semidefinite because every positive ordinate contributes the sum of two real rank-one matrices. Embed $n^{2r-2}M_{n,\Lambda}^{(r)}/\log n$ in $L^2[0,1]$ using the orthonormal vectors $\sqrt n\,1_{[j/n,(j+1)/n)}$, with zero action on their orthogonal complement. In trace norm the resulting operator equals
+
+$$
+\mathcal K_{r,\Lambda}+\frac{1}{\log n}\mathcal L_{r,\Lambda}
++O_{r,\Lambda}(n^{-1}),
+$$
+
+where, for $h=x-y$, the two kernels are
+
+$$
+K(h)=\frac{1}{\pi}\int_0^{1/\Lambda}v^{2r-2}\cos(hv)\,dv,\qquad
+L(h)=\frac{1}{\pi}\int_0^{1/\Lambda}v^{2r-2}
+\log\!\frac{1}{2\pi v}\cos(hv)\,dv.
+$$
+
+The factor $n$ from the two grid basis functions makes the step-kernel normalization $n^{2r-1}/\log n$. Write the step kernel at height $t$ using the two rank-one projectors for the unit functions $x\mapsto e^{\mathrm{i}\lfloor nx\rfloor a(t)}$ and its conjugate. For unit functions $u,v$, the trace norm of their projector difference is at most $2\|u-v\|_2$, by splitting the difference into two rank-one terms. Hence the derivative of the weighted projector sum has trace norm $O_r(t^{-2r-1}+nt^{-2r-2})$.
+
+The classical Riemann–von Mangoldt formula gives the positive zero count with multiplicity $N(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$. Stieltjes integration by parts against its error term gives a trace-norm bound of $O_{r,\Lambda}(n^{-2r}\log n)$ before normalization. The boundary term uses $N(\Lambda n)$ for the strict cutoff. Under the smooth counting density, replace the weight by $t^{-2r}$ and the two functions by $e^{\pm\mathrm{i}nx/t}$. The error in each exponent is $O(t^{-1}+nt^{-3})$ uniformly in $x$. The same projector estimate therefore gives a normalized error $O_{r,\Lambda}(1/n)$. The substitution $v=n/t$ gives the two displayed kernels.
+
+The leading operator has trace $\Lambda^{1-2r}/[\pi(2r-1)]$ by integrating the positive sine and cosine features. At $r=1$ its kernel is $\sin(h/\Lambda)/(\pi h)$, with the diagonal value obtained by continuity. This is the standard time and band restriction kernel on the unit interval. For every fixed eigenvalue index the operator norm estimate gives convergence of the scaled matrix eigenvalue to the corresponding eigenvalue of the leading operator.
+
+**Eigenvalues in the small-band limit.** Normalize $\mathcal K_{r,\Lambda}$ by its trace and recenter its time interval at zero. Put $b=1/\Lambda$ and give $u\in[-1,1]$ the law $d\mu_r(u)=(2r-1)|u|^{2r-2}\,du/2$. The trace-one operator is $F_b^*F_b$, where $F_b$ takes the Fourier integral of a time function against $e^{-\mathrm{i}bux}$. Let $h_j^{\rm time}$ and $h_j^{\rm freq}$ be the squared norms of the monic degree-$j$ orthogonal polynomials for Lebesgue measure on $[-1/2,1/2]$ and for $\mu_r$. For each fixed $j\ge0$, its $(j+1)$-st largest eigenvalue is
+
+$$
+\frac{h_j^{\rm time}h_j^{\rm freq}}{(j!)^2}\,
+b^{2j}\bigl(1+O_{r,j}(b^2)\bigr),\qquad
+h_j^{\rm time}=\frac{1}{(2j+1)\binom{2j}{j}^2}.
+$$
+
+Expand the Fourier operator into the rank-one terms $(-\mathrm{i}b)^m\,|u^m\rangle\langle x^m|/m!$. The norm of its $k$-th exterior power is the product of its largest $k$ singular values. The unique lowest-order term uses degrees $0,\ldots,k-1$. Its two wedge norms are the square roots of the corresponding moment Gram determinants. The only term one order higher replaces $k-1$ by $k$. Time and frequency reflection place that term in the opposite parity block on both sides, so it does not change the leading norm at relative order $b$. All further terms are bounded by absolute convergence of the rank-one series. Taking consecutive exterior-power ratios gives the displayed law.
+
+The frequency moments of even order $2m$ are $(2r-1)/(2r-1+2m)$ and the odd moments vanish. Thus the second eigenvalue is $C_rb^2+O_r(b^4)$ with $C_r=(2r-1)/(12(2r+1))$, and the third starts with $(2r-1)b^4/[180(2r+3)(2r+1)^2]$. The top eigenvalue is $1-C_rb^2+O_r(b^4)$. To see its coefficient directly, expand the normalized kernel through order $b^2$ and take its constant-vector quadratic form. The normalized second moment of $(x-y)$ on the unit square is $1/6$, and the constant eigenvalue is isolated by a unit gap at $b=0$.
+
+**A growing cutoff with relative errors at each eigenvalue.** Now cut the actual tail at $T$ with $n,T\to\infty$ and $b=n/T\to0$. Set $p=2r-1$ and $L=\log(T/(2\pi))$. Use the uniform time measure at $x_j=(j-(n-1)/2)/n$. Use the tail probability measure $\nu_T$ at $u=\pm T a(\gamma)$, with weights proportional to $(\gamma^2+1/4)^{-r}$ for $\gamma>T$. The actual tail matrix divided by its trace is exactly $F_b^*F_b$ for these two measures. In the time basis $\sqrt n\,1_{\{x_j\}}$, its entries are $n^{-1}\int e^{\mathrm{i}b(x_j-x_k)u}\,d\nu_T(u)$.
+
+For fixed integer $m\ge0$, the same counting estimate gives the unnormalized $2m$-th frequency moment
+
+$$
+\frac{T^{-p}}{\pi}
+\left(\frac{L}{p+2m}+\frac{1}{(p+2m)^2}\right)
++O_{r,m}(T^{-p-1}\log T).
+$$
+
+Dividing by the $m=0$ expression gives $p/(p+2m)$ plus its negative $p$ derivative divided by $L$, with error $O_{r,m}(L^{-2}+T^{-1})$. The norm of each fixed-degree monic orthogonal polynomial depends smoothly on the moments through a ratio of two positive Gram determinants. Its frequency factor is therefore $h_j(p)-h'_j(p)/L+O_{r,j}(L^{-2}+T^{-1})$. The limiting norm is
+
+$$
+h_j(p)=\frac{p}{p+2j}\binom{j+p/2-1}{\lfloor j/2\rfloor}^{-2}.
+$$
+
+Indeed for $j=2k+e$, $e\in\{0,1\}$, the monic polynomial is $u^eQ_k(u^2)$. After the substitution $v=u^2$ its norm uses the weight $(p/2)v^{p/2+e-1}$ on $[0,1]$. The shifted Jacobi norms give the formula.
+
+The exterior-power estimate is uniform for these time and frequency measures, since the supports stay bounded and each fixed-order limiting Gram determinant is positive. The midpoint time moments differ from the continuous ones by $O_j(n^{-2})$. Thus the actual $(j+1)$-st trace-normalized eigenvalue is
+
+$$
+\frac{h_j^{\rm time}h_j(p)}{(j!)^2} b^{2j}
+\left[
+1-\frac{h_j'(p)}{Lh_j(p)}
++O_{r,j}\!\left(b^2+n^{-2}+L^{-2}+T^{-1}\right)
+\right].
+$$
+
+For the second eigenvalue one can keep the exact midpoint time factor $(1-n^{-2})/12$. Its relative logarithmic correction is $-2/[p(p+2)L]$. The estimate is relative to the individual eigenvalue even when its magnitude is below the absolute kernel error of the fixed-ratio limit.
+
 ## 30.3.3 Zero-Error Finite-Mesh Stokes Exactness on `1—3—3—1`, a Three-Line Gauss–Bonnet Proof, and Non-Abelian Surface Whiskering {#sec-ch34-30-3}
 
 Conventional numerical analysis teaches a deeply ingrained habit of thought: *"Continuum calculus is exact, whereas partitioning a curved surface into a finite mesh makes the discretized Stokes's theorem $\int_{\partial\Sigma}\omega = \int_\Sigma d\omega$ carry an $\mathcal{O}(h^2)$ error that disappears only in the infinite-refinement limit $h \to 0, M \to \infty$."*
