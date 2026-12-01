@@ -980,4 +980,8 @@ Use the full signed Poisson law $\mu$ from the preceding calculation for two det
 
 For the two-gate phase with $\tau\sim\lambda(1+\sqrt5)a^2/4$, these two record counts have orders $1/[a^2\log(1/a)]$ and $a^{-4}$ respectively. They refer to the stated ideal binary detector with no background clicks and the same one-record spectral law. Either protocol uses the geometric phase as an extra clock input.
 
-[Return to the constant-speed timing and parallel transport experiment.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+### First clicks and observation length {#ou-first-click-refreshed-zero}
+
+In the single-detector model, the probability of redrawing the ordinate between trials is proportional to the square of the delay. [Single-detector refresh rule and survival estimates](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+
+<a id="ou-first-click-log-horizon"></a>High ordinates can change the first-click rate at the logarithmic observation horizon. [Derivation for the single-detector logarithmic horizon](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [Two detectors with different gains on one route](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [Return to the constant-speed timing and parallel transport experiment.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
