@@ -463,6 +463,15 @@ $$
 $$
 Thus an angular error of $o(h^2)$ per instrument suffices to force the compatible curvature coefficient to zero as the legs shrink. The observable is the full labeled frame, with endpoint and logarithmic time already matched.
 
+The near coincidences above use an unbounded sequence of parameters. A prior bound $|\lambda|\le L$ gives a computable exclusion threshold even at a fixed, large angle. Take $h=\pi/3$ and $c=\arccos(1/4)$. If each measurement has angular error at most $\epsilon\in[0,\pi/2]$ and the two routes admit a common reading, the transverse component computed above has magnitude at most $\sin\epsilon$. The angles $\lambda h$ and $(1-\lambda)h$ sum to $h$. Their distances to $\pi\mathbb Z$ therefore sum to at least $h$, so at least one absolute sine reaches $\sin(h/2)=1/2$. When $2\cos(c/2)\sin\epsilon<1$, the distance of the other angle to $\pi\mathbb Z$ gives
+$$
+|\lambda-\ell|\le u=\frac{\arcsin(2\cos(c/2)\sin\epsilon)}{h},
+\qquad \ell=a+3m,\quad a\in\{0,1\},\quad m\in\mathbb Z.
+$$
+At each candidate $\ell$ the direct and broken transports have rotation-angle distance exactly $2\arcsin|\sin(3mc)|$. Moving the parameter from $\lambda$ to $\ell$ changes the direct transport by at most $2c|\lambda-\ell|$ and each of the two leg transports by at most $2h|\lambda-\ell|$. Thus $d$ is Lipschitz in the parameter with constant $K_{\rm rot}=2(c+2h)$.
+
+Set $M=\lfloor(L+1+u)/3\rfloor$ and let $W_M$ be the minimum of $2\arcsin|\sin(3mc)|$ over $1\le m\le M$, with $W_0=+\infty$. If $2\epsilon+K_{\rm rot}u<W_M$, the candidate above must have $m=0$, giving $\min(|\lambda|,|\lambda-1|)\le u$. Integer arithmetic suffices to rank this finite set. For $k\ge1$ write $\sin(kc)=\sqrt{15}\,S_k/2^{k+1}$. Sine addition gives $S_1=S_2=1$ and $S_{k+1}=S_k-4S_{k-1}$ for $k\ge2$. Every $S_k$ is odd, so every candidate angle in the minimum is positive and the squared sines are exact rationals. For example, with $L=100$ and $\epsilon=10^{-3}$ radians, $M=33$. The minimum occurs at $m=27$, with $W_{33}>0.0934$ radians and $2\epsilon+K_{\rm rot}u<0.0124$ radians. A common reading therefore places $\lambda$ within $0.00151$ of one of the flat parameters.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
