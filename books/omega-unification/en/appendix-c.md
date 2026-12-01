@@ -40,7 +40,7 @@ $$
 
 The numerator is $b^2\eta_h(t)\mathbb E V_t^2$ and the denominator is $b^2\eta_h(t)\mathbb E V_t$. For example, equal active weights on $1/4,3/4$ give $(5/16)/(1/2)=5/8$ at every positive active fraction. [Conditional click probabilities on the two routes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
 
-`ARGUED` Write $\Delta_h(t)=\sum_\gamma G_h(\gamma)(1-\cos(t\gamma))$. The double-angle identity gives $S_h=1-\Delta_h(2t)/(4\Delta_h(t))$. Under [classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), partial summation applied to the Landau sum above and the zero count gives, for fixed $h$ and $C_0=1-\gamma_{\rm E}-\log(2\pi)$,
+`ARGUED` Write $\Delta_h(t)=\sum_\gamma G_h(\gamma)(1-\cos(t\gamma))$. The double-angle identity gives $S_h=1-\Delta_h(2t)/(4\Delta_h(t))$. The [classical RH theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) gives $\rho=1/2+i\gamma$ for every nontrivial zero. At $x=e^h$ each term in the Landau sum has the form $x^\rho=\sqrt x\,e^{ih\gamma}$. Taking real parts and applying partial summation to the Landau sum above and the zero count gives, for fixed $h$ and $C_0=1-\gamma_{\rm E}-\log(2\pi)$,
 
 $$
 \Delta_h(t)=t\cosh h\,(\log(1/t)+C_0)+t e^{-h/2}\Lambda(e^h)+O_h(t^2\log^3(2/t)).

@@ -40,7 +40,7 @@ $$
 
 分子为 $b^2\eta_h(t)\mathbb E V_t^2$，分母为 $b^2\eta_h(t)\mathbb E V_t$。例如，活跃制备等概率取 $1/4,3/4$ 时，所得比值是 $(5/16)/(1/2)=5/8$，与活跃比例无关。[双路条件点击概率](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
 
-`ARGUED` 写 $\Delta_h(t)=\sum_\gamma G_h(\gamma)(1-\cos(t\gamma))$，平方余弦恒等式给 $S_h=1-\Delta_h(2t)/(4\Delta_h(t))$。在[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 下对上面的陆道和及零点计数分部求和。对固定 $h$，令 $C_0=1-\gamma_{\rm E}-\log(2\pi)$，得到
+`ARGUED` 写 $\Delta_h(t)=\sum_\gamma G_h(\gamma)(1-\cos(t\gamma))$，平方余弦恒等式给 $S_h=1-\Delta_h(2t)/(4\Delta_h(t))$。[经典 RH 定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 给出每个非平凡零点 $\rho=1/2+i\gamma$。取 $x=e^h$ 时，陆道和中的 $x^\rho=\sqrt x\,e^{ih\gamma}$。取实部后，对上面的陆道和及零点计数分部求和。对固定 $h$，令 $C_0=1-\gamma_{\rm E}-\log(2\pi)$，得到
 
 $$
 \Delta_h(t)=t\cosh h\,(\log(1/t)+C_0)+t e^{-h/2}\Lambda(e^h)+O_h(t^2\log^3(2/t)).
