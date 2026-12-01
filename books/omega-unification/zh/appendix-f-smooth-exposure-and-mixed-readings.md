@@ -320,7 +320,7 @@ $$
 H(t)=t^j P(t)+\sum_z w_z\int_{[a,b]}\int_y^\infty r^{-j-1}e^{-ztr}\,dr\,d\nu(y).
 $$
 
-对诱导部分作用 $j-t\,d/dt$，得到 $\sum_z w_z\int y^{-j}e^{-zty}\,d\nu(y)$。设 $S_\ell=\sum_z w_z z^\ell$，在 $\ell=0$ 时把零质量层计入。按指数射流的系数律，第 $\ell$ 个强迫系数为 $f_\ell=(-1)^\ell S_\ell\int y^{\ell-j}d\nu/\ell!$。解截断方程时，$\ell\ne j$ 的系数除以 $j-\ell$，第 $j$ 项生成 $-f_j t^j\log t$；另有由原始水平确定的齐次项 $c_jt^j$。已知总权时，可先扣除已知的对数项。截断到次数 $J\ge j+p$ 后，未知对数系数需要比普通多项式插值多一个点。[《OMEGA 数学》§8.1 的形式指数律](https://github.com/the-omega-institute/trureturing-books/blob/b0774e5124f2dc7f97983d34a1ee97b5c573bf9a/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws)
+对诱导部分作用 $j-t\,d/dt$，得到 $\sum_z w_z\int y^{-j}e^{-zty}\,d\nu(y)$。设 $S_\ell=\sum_z w_z z^\ell$，在 $\ell=0$ 时把零质量层计入。按指数射流的系数律，第 $\ell$ 个强迫系数为 $f_\ell=(-1)^\ell S_\ell\int y^{\ell-j}d\nu/\ell!$。解截断方程时，$\ell\ne j$ 的系数除以 $j-\ell$，第 $j$ 项生成 $-f_j t^j\log t$；另有由原始水平确定的齐次项 $c_jt^j$。已知总权时，可先扣除已知的对数项。截断到次数 $J\ge j+p$ 后，若多项式部分可在所有次数不超过 $J$ 的多项式中自由取值，普通插值可在任意 $J+1$ 个互异正节点上复制对数项的读数。增加一个互异正节点后，$J+1$ 阶除差消去多项式并确定对数系数。若已知谱矩约束了多项式系数，所需读点数可能减少。[《OMEGA 数学》§8.1 的形式指数律](https://github.com/the-omega-institute/trureturing-books/blob/b0774e5124f2dc7f97983d34a1ee97b5c573bf9a/books/omega-math/zh/ch08-dfinite-jets-and-cayley-unification.md#thm-ch08-dfinite-calculus-laws)
 
 对完整读数可直接校准有限阶的偏差。取 $n+1$ 个互异读点 $t_i\in[u,v]$，其中 $n>j+p$，记 $L=[t_0,\ldots,t_n]$，$\sigma(t)=t^j\log t$，$S_j\ne0$。定义 $m=n-j$ 和 $q_m(x)=e^{-x}\sum_{k=0}^{m-1}x^k/k!$。记 $\ell_i=1/\prod_{k\ne i}(t_i-t_k)$。在逐点误差至多 $\varepsilon$ 的报告 $\widetilde R_j$ 上，计算
 
