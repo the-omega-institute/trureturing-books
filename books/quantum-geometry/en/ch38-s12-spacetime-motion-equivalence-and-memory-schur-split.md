@@ -155,6 +155,26 @@ Fold each principal angle $\theta$ to $\min(\theta,\pi/2-\theta)$. Folding is 1-
 
 In the one-moving-window extremizer at fixed $P$, the cross-block perturbation is $\sin^2\alpha$, while the change of $E_k$ is $\sin\alpha\cos\alpha$. This gives the square-root inverse law for the projected report even though the energy discrepancy varies to first order in the window angle.
 
+### The critical-line Cayley phase as a memory-window input {#sec-ch38-12-memory-rh-cayley}
+
+**Conditional finite projection model (`MODEL`).** Assume the classical Riemann hypothesis. For a positive zero ordinate $\gamma>1/2$ set $\rho=1/2+i\gamma$. Use the [§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) phase $\arg((\rho-1)/\rho)=2\arctan(1/(2\gamma))$. In a real Euclidean plane choose the two window lines at half this angle. The spectral endpoint distance and the positive cross-block singular value are then
+
+$$
+d(\gamma)=\frac{1}{1+4\gamma^2},\qquad s(\gamma)=\frac{2\gamma}{1+4\gamma^2}.
+$$
+
+Both decrease with $\gamma$. On an orthogonal sum of finitely many such planes, the optimal auxiliary error $E_k$ therefore selects the $(k+1)$-st smallest source ordinate when that index exists, with multiplicities. On $[T,2T]$ for $T\ge1$, their derivatives have absolute values of orders $T^{-3}$ and $T^{-2}$, respectively. Hence a height difference $h$ gives readout differences of orders $hT^{-3}$ and $hT^{-2}$. Under absolute noise $\varepsilon$ on the continuous band, inverse height errors have orders $\min(T,\varepsilon T^3)$ and $\min(T,\varepsilon T^2)$. For the upper bounds invert the compatible interval by monotonicity. For the lower bounds take two heights separated by a sufficiently small constant times the claimed scale and use the midpoint of their readouts as a common noisy value. A known discrete list has its own resolution threshold. Any two distinct ordinate candidates are uniformly distinguishable exactly when their scalar values differ by more than $2\varepsilon$.
+
+The phase projection has an exact fiber away from the critical line. Take $\sigma=1/2+u$ with $|u|<1/2$, and set $z=(\sigma-1+i\gamma)/(\sigma+i\gamma)$. At a fixed critical-line height $\gamma_0>1$, write $r=\gamma_0-1/(4\gamma_0)$. Multiplication by $\sigma-i\gamma$ shows that the ratio of the real and imaginary parts is $(\gamma^2+u^2-1/4)/\gamma$. The phase of the critical-line input thus recurs at the unique positive solution of
+
+$$
+\gamma^2-r\gamma+u^2-\tfrac14=0,\qquad \gamma_0-\gamma=\frac{u^2}{\gamma+1/(4\gamma_0)}.
+$$
+
+The two memory readouts are identical for these comparison inputs on the first-quadrant phase branch. The complex modulus supplies additional information since $|z|^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. It vanishes exactly on the critical line.
+
+The native bilateral letter with $a=b=(1+i+j+k)/2$ fixes $1$ and sends $i$ to $j$ by quaternion conjugation. With a separately prepared real unit input $v_\gamma=\sqrt c+\sqrt{1-c}\,i$ for $c=\cos(\tfrac12\arg((\rho-1)/\rho))$, the inner product of the input and its image is exactly $c$. The two lines therefore realize the required half-angle. This construction uses a height-dependent preparation, one orthogonal copy per input occurrence, and the ability to project onto the two lines. With rational projective preparation, the overlap of a line with its native image must be rational. Exact realization in that setting requires $\gamma^2\in\mathbb Q$. A procedure that supplies the height-dependent preparations and all memory readouts from the native gates alone remains `OPEN`.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
