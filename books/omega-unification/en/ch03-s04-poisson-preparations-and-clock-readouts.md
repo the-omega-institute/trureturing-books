@@ -767,6 +767,21 @@ Indeed $\operatorname{sinc}(cx)=\int_0^1\cos(cxt)\,dt$, and $\kappa\le\operatorn
 
 Now sample the two flanks at nominal offsets $\pm h$, with $h=\pi/6$. Their signed difference is $D(w)=F(h+w)-F(h-w)$. It satisfies $D(0)=0$ and $2\kappa Kh\le-D'(w)\le2Kh$, since $h\pm w$ stay in $[\pi/12,\pi/4]$ where the two slopes have the same sign. If each reading has total error at most $\epsilon$, clip the measured difference to the range of $D$ and invert. The resulting offset obeys $|\widehat w-w|\le\epsilon/(\kappa Kh)$. Divide by $T$ to obtain the error in log scale. The signed measurement has a first-order response where the single peak reading changes quadratically. For a finite zero table the error budget must include the finite-height bias at this peak.
 
+<a id="ou-native-certified-finite-flanks"></a>
+
+**Can the two flank readings of an actual finite zero table be inverted directly?** `ARGUED` In the [two-flank experiment](#ou-native-two-flank-clock), fix $T=10000$ and use the $10142$ ordinates with $0<\gamma\le T$. Keep $h=\pi/6$ and assume $|w|\le W=\pi/12$. Let $F_T(x)$ be the mean energy at log scale $\log2+x/T$, minus six, multiplied by $2\pi N(T)/T$. The flank difference is
+$$
+D_T(w)=F_T(w+h)-F_T(w-h)=\frac{8\pi}{T}\sum_{\gamma,c}\sin(A+bw)\sin(bh),
+\qquad A=c\gamma\log2,\quad b=c\gamma/T,
+$$
+with $c=2,3,\sqrt2$. Interval arithmetic at the [tabulated precision](#ou-native-echo-landau-prime-clock) of $3\cdot10^{-9}$ per ordinate gives $0.0003282<D_T(0)<0.0003285$ and, throughout the window, $-2.334<D_T'(w)<-1.758$. At this finite height the reference for determining the sign of the offset is the calibrated $D_T(0)$.
+
+For a reproducible derivative bound, expand $D_T'$ through degree eight. With $C=8\pi/T$, the coefficient of degree $j$ is
+$$
+k_j=\frac C{j!}\sum_{\gamma,c} b^{j+1}\sin(bh)\cos(A+j\pi/2).
+$$
+On $|w|\le W$ the remainder is at most $C\sum_{\gamma,c}b|\sin(bh)|(bW)^9/9!<0.000002486$. Expanding the interval for $k_0$ in both directions by $\sum_{j=1}^8|k_j|W^j$ plus this remainder gives the derivative bound on the whole window. The finite table thus supplies a strictly monotone calibration. Give each flank a total error allowance $\epsilon$, including the numerical error of using representative tabulated values. Clipping the difference to the calibration range and inverting gives an offset error at most $2\epsilon/1.758$. Divide by $10000$ for the error in log scale. This inversion uses the specified window and table. Identifying an exact prime-power center is still subject to the [nearby-scale ambiguity at finite height](#ou-native-finite-height-prime-alias).
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
