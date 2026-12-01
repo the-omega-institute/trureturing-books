@@ -177,6 +177,24 @@ $$
 $$
 The clock gap follows from $\Delta T_1/K=\log(u_1/u_2)$. In the cosine gap the factors $u_1-u_2$ and $c/(u_1u_2)-1$ are asymptotic to $\alpha R^2/2$ and $\beta R^4/2$. Both angles have leading term $\sqrt\beta\,R^2/2$ by the half-angle formula. Dividing the cosine gap by the sine of an intermediate angle gives the angle gap. For either instrument, absolute error strictly below half its own gap separates the two predicted readings.
 
+### Can a spatially weighted area distinguish the two junctions? {#square-ou-weighted-junction-area}
+
+Keep the endpoints and the nonzero oriented area of the [gnomonic right-corner reconstruction](#square-ou-gnomonic-junction-area). In the chart the route runs from $0$ through $X$ to $Y$. The two candidate junctions are $X=b+\lambda Y$ and $X'=b+(1-\lambda)Y$, with $b\perp Y$. For a unit normal $n$ in the calibrated tangent frame write $m_n=n\cdot(X\times Y)/2$, the same for both candidates. Consider a detector whose area response at chart position $z$ is multiplied by a known real sensitivity $f(z)$. Its reading along the route is
+$$
+I_{n,f}=\tfrac12\int f(z)\,n\cdot(z\times dz)
+=m_n\int_0^1 f((1-s)X+sY)\,ds .
+$$
+The first segment is radial, so its contribution vanishes. On the second, $z\times dz=(X\times Y)\,ds$. The direct arc has zero reading. This assumes the instrument can weight the path as it is traversed.
+
+Let $L>0$ bound the change in sensitivity per unit Euclidean chart distance. Compare the two route integrals at the same $s$. Their sample positions are $(1-s)|X-X'|$ apart, giving
+$$
+\sup_{\operatorname{Lip}(f)\le L}|I_{n,f}(X)-I_{n,f}(X')|
+=\frac{L}{2}|m_n|\,|1-2\lambda|\,|Y|.
+$$
+Equality follows from $f(z)=L z\cdot Y/|Y|$. Its reading is $m_n L|Y|(1+\lambda)/2$, so a channel with $m_n\ne0$ determines the longitudinal fraction directly. This choice of weight needs only the known endpoint direction. The four native diagonal reference axes include at least one with $|m_n|\ge|X\times Y|/(2\sqrt3)$, by their frame identity.
+
+If any normal can be selected, take it along $X\times Y$. The largest reading gap for this sensitivity budget is then $L|Y|^3|1-2\lambda|\sqrt{\lambda(1-\lambda)}/4$. Here $|X\times Y|=|Y|^2\sqrt{\lambda(1-\lambda)}$ follows from the right-corner condition. With the endpoints and area known exactly, absolute error $\sigma$ on this additional reading distinguishes the two branches precisely when its gap exceeds $2\sigma$. If the maximum gap is at most $2\sigma$, even taking multiple such readings with separate bounded errors permits a common report at every setting. The cubic dependence on $|Y|$ holds for fixed shape and fixed sensitivity gradient.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
