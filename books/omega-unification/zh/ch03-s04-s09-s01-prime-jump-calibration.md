@@ -130,3 +130,31 @@ $$
 两侧割线与单侧导数各相差至多 $Lh/2$，三次读数的误差贡献至多 $4\delta/h$，得到 $|\widehat H-H|\le Lh+4\delta/h$。这也是在上述局部函数类上，即使读取全区间也能保证的最小最坏情形误差。特别地，窗宽足够时为 $4\sqrt{L\delta}$。
 
 为见锐性，在 $0\le x\le h$ 令 $f_*(\pm x)=-\delta+(2\delta/h+Lh/2)x-Lx^2/2$。由于 $h\le2\sqrt{\delta/L}$，曲线从 $-\delta$ 单调升至 $\delta$。若 $h<w$，到达 $h$ 时斜率恰为零，可将其延拓为常数 $\delta$。整个区间内 $|f_*|\le\delta$，而中心的导数跳跃恰为 $Lh+4\delta/h$。两条曲线 $\pm f_*$ 都允许每点读数为零，迫使任何估计器至少承担这个误差。给两条曲线同时加上同一斜率足够大的 $c|x|$，也可使两个待估高度都为正。这一锐界使用可独立变化的局部背景。若已知完整素数谱或显式公式中的背景，还可使用那些额外约束。
+
+## 3.4.1.1.9.7.6 离散的素数幂跳跃在什么尺度显出平滑密度？ {#readout-ou-local-prime-jump-density}
+
+`ARGUED` 取非负偶函数 $g\in C_c^2(\mathbb R)$，支集在 $[-1,1]$ 内，积分为一。对中心对数延迟 $S\ge2$ 和半宽 $0<w\le1$，用素数幂处的真实跳跃定义归一化读数
+$$
+R(S,w)=\frac{e^{-S/2}}{w}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,
+ g\!\left(\frac{\log n-S}{w}\right).
+$$
+窗口内仍逐个计入素数及其幂。令 $\widehat g(t)=\int g(u)e^{itu}\,du$。将前述正延迟显式公式作用在平移和缩放后的 $g$ 上，冻结的临界线结论使每个零点项成为一个实频率相位，得到
+$$
+R(S,w)=M(w)-e^{-S/2}\sum_\gamma e^{i\gamma S}\widehat g(w\gamma)-E(S,w),
+\quad M(w)=\int g(u)\cosh(wu/2)\,du .
+$$
+这里 $\gamma$ 计入重数和两个符号，$E(S,w)\ge0$ 是平滑背景中 $e^{-5s/2}/(1-e^{-2s})$ 一项的归一化平均，至多为 $e^{-3S+5w/2}/(1-e^{-2(S-w)})$。这来自恒等式 $2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})=e^{s/2}-e^{-5s/2}/(1-e^{-2s})$。两次分部积分给出 $|\widehat g(t)|\le\min(1,\lVert g''\rVert_1/t^2)$。把零点按 $|\gamma|\le1/w$ 和其外的二倍高度区间求和，利用含重数的零点计数 $N(T)=O(T\log(2+T))$，得
+$$
+|R(S,w)-M(w)|=O_g\!\left(e^{-S/2}\frac{\log(2/w)}{w}+e^{-3S}\right).
+$$
+因此，只要 $w\to0$ 且 $e^{S/2}w/\log(2/w)\to\infty$，这个局部跳跃平均就趋于一。换到整数尺度，窗口的半宽约为 $e^S w$；这里的平滑结论明确规定了观测宽度。[冻结的临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Guinand–Weil 显式公式，引理 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
+
+令 $\mu_j=\int u^jg(u)\,du$。对称窗给出 $M(w)=1+\mu_2 w^2/8+\mu_4w^4/384+O_g(w^6)$。例如 $w=S^{1/3}e^{-S/6}$ 给出 $R(S,w)=1+O_g(S^{2/3}e^{-S/3})$。若 $0<w\le1/2$，在同一中心各读一次半宽 $w$ 和 $2w$，则 $(4R(S,w)-R(S,2w))/3$ 的平滑项为 $1-\mu_4w^4/96+O_g(w^6)$。取 $w=S^{1/5}e^{-S/10}$，这个有符号组合与一之差为 $O_g(S^{4/5}e^{-2S/5})$。线性组合在此消去了已知的二次偏差。若两个实测读数可各有绝对误差 $\epsilon$，组合的额外误差可达 $5\epsilon/3$。
+
+若希望给有限窗口的误差写出可计算的常数，可直接使用泊松质量。令 $D=\lVert g''\rVert_1$，$Z_\eta=\sum_\gamma\eta/(\eta^2+\gamma^2)$。因为 $(\eta^2+\gamma^2)|\widehat g(w\gamma)|\le\eta^2+D/w^2$，对任意 $\eta>0$ 有
+$$
+|R(S,w)-M(w)+E(S,w)|\le e^{-S/2}\left(\eta+\frac{D}{\eta w^2}\right) Z_\eta .
+$$
+Hadamard 乘积给出 $Z_\eta=(\xi'/\xi)(1/2+\eta)$。若取 $\eta=\sqrt D/w$，写 $t=1/2+\eta>1$，则对 $\xi(t)$ 的实对数导数使用 $\zeta'(t)/\zeta(t)\le0$ 及 $\psi(t/2)\le\log(t/2)$，可将 $Z_\eta$ 上界为 $1/t+1/(t-1)+\tfrac12\log(t/(2\pi))$。因此同一个可计算界也给出前述小窗的 $\log(1/w)/w$ 量级。这里 $\psi$ 为 digamma 函数。
+
+`CERT` 令 $g(u)=35(1-u^2)^3/32$（$|u|\le1$，以外为零），则 $D=84/(5\sqrt5)$，由 $g'$ 在 $\pm1/\sqrt5$ 的极值和总变差可得。取 $S=\log65536,\ w=1/8$。在素数侧用筛法生成截至 $\lceil65536e^{1/8}\rceil$ 的素数，逐一乘方，保留 $|\log(n/65536)|<1/8$ 的项，共 $1476$ 项。用 $180$ 位区间运算得到 $0.98809086<R<0.98809088$。独立计算平滑项得 $1.00021703<M<1.00021704$。例如令 $\mu_0=1,\ \mu_{2j}=(2j-1)\mu_{2j-2}/(2j+7)$，对 $\cosh$ 作偶次展开，截断后的尾项受指数级数控制。取 $\eta=1/2$，由 $2Z_{1/2}=2+\gamma_{\rm E}-\log(4\pi)$，得零点项绝对值小于 $0.08681$，平滑背景余项小于 $4.9\times10^{-15}$。素数侧的有限读数落在这个利用全体零点得到的误差区间内。
