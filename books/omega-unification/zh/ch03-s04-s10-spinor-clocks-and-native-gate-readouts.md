@@ -706,6 +706,14 @@ $$
 
 以 $|v-v'|$ 为搬运代价，两源的一阶 Wasserstein 距离等于其累积分布函数之差的绝对值积分。因为 $\sum_{i=0}^{j}(-1)^i\binom ni=(-1)^j\binom{n-1}{j}$，每个相邻节点区间上的绝对差为 $2^{1-n}\binom{n-1}{j}$，对全部间隔积分恰得 $h$。让 $L$ 趋近 $3/4$，可知所有记录律相同的源对中，距离的上确界至少为 $3/[4(m+1)]$。这个下界适用于允许自由选频的模型和命中概率坐标。经典 RH 仍是上文用实际零点制备频率源时的输入。[有限二值记录的矩与距离下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7318921816)
 
+### 有限素数幂和能分辨小弧上的次序差吗？ {#ou-prime-power-small-arc}
+
+`ARGUED / CERT` [正交双段与直达单弧](#ou-single-arc-orthogonal-order)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
+
+展开 $H(16-y)=\sum_{j\ge0}B_j y^j$，其中 $B_j=\sum_{\gamma>0}(\gamma^2+16)^{-j-1}$。取整数截断点 $X\ge2$，在 $s=1/2+\sqrt{16-y}$ 处计入 $\xi$ 的伽马因子和初等因子，并用素数幂和 $-\sum_{p^m\le X}(\log p)p^{-ms}$ 计算 $\zeta$ 的对数导数。在 $|y|\le8$ 内有 $\Re s\ge\sigma=1/2+\sqrt8$。截去的级数对 $H$ 的贡献绝对值至多为 $E=(2\sqrt8)^{-1}\int_X^\infty(\log v)v^{-\sigma}\,dv$。由柯西估计，$B_j$ 的误差至多为 $E/8^j$。
+
+从素数端还能算出 $q=16\sqrt{B_1}<0.092$。每项 $(\gamma^2+16)^{-1}$ 均不超过 $\sqrt{B_1}$，故在整个 $0\le y\le16$ 上，$J$ 次截断的余项介于零与 $B_0q^{J+1}/(1-q)$ 之间。取 $y=16$ 可夹住 $H(0)$，并核实 $A^2/4<16$。将 $(16-A^2/(4n^2))^j/n^2$ 对所有 $n$ 求和，只需用伯努利数算出至 $\zeta(2j+2)$ 的各偶数点值。权重 $1/(2\pi^2 n^2)$ 的总和为 $1/12$，故除以 $H(0)$ 之前，这一截断对分子的误差贡献至多为上述一致余项界的十二分之一。取 $X=2^{20}$、$J=10$，所得区间给出 $0.08241472216<C<0.08241472235$。这一包围使用 82,267 个素数幂以及无穷处因子。[区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/27c94ba2c4250c72413de3a1e63bd78b3324b6bc/experiments/ch39-omega-research/replay/native-axis-order/prime-power-small-arc.py)
+
 ### 单弧与两段正交路线的哪些读数相同？ {#ou-single-arc-orthogonal-order}
 
 `MODEL / ARGUED` 从单位四元数的恒等元出发。固定一个正零点纵标 $\gamma$，用速率同为 $A>0$ 的三个独立指数时延构造角度 $\Theta=\gamma H$ 和 $\Theta'=\gamma(H_2-H_1)$，角度按 $2\pi$ 取模。两个时延之差的密度为 $Ae^{-A|h|}/2$，故 $\Theta'$ 与乘上独立均匀正负号的 $\Theta$ 同分布。把每个角折叠到它在圆上距零的角距离 $s\in[0,\pi]$，两种制备所得的距离同分布。在成对制备中，给定 $s$ 后主值角的正负号各占一半。[角时钟与频率归一化](#ou-angular-sector-frequency-source)
