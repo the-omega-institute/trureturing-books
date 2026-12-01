@@ -225,19 +225,12 @@ $$
 
 此值在中心外为零，在 $g=1,-1$ 时分别为 $1,-1$，所以十二个射影标签仍给出十二个正交纯态。对这些已知态的投影测量精确识别端点。由此，在保留同一个端点、已知输入制备与输出测量的理想普通信道模型中，三次并行调用所需的辅助系统恰为一个比特。
 
-对三个被查询比特与任意有限辅助系统 $A$ 上的归一化纯探针 $\lvert\psi\rangle$，令 $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ 为被查询比特的约化密度矩阵。在上述分解中写 $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$，其中 $D_\alpha=\alpha U$，$M_\alpha$ 是重数空间，$\Pi_\alpha$ 是对应等型块的正交投影。先把 $R$ 压缩到该块，再对重数空间取部分迹，定义
-
-$$
-R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha),\qquad
-f(g)=\operatorname{tr}(R U^{\otimes3}(g))
-=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g)).
-$$
+对三个被查询比特与任意有限辅助系统 $A$ 上的归一化纯探针 $\lvert\psi\rangle$，令 $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ 为被查询比特的约化密度矩阵。在上述分解中写 $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$，其中 $D_\alpha=\alpha U$，$M_\alpha$ 是重数空间，$\Pi_\alpha$ 是对应等型块的正交投影。先把 $R$ 压缩到该块，再对重数空间取部分迹，定义 $R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha)$。于是 $f(g)=\operatorname{tr}(R U^{\otimes3}(g))=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g))$。
 
 输出内积为 $f(q^{-1}q')$，所以十二个射影标签的 Gram 矩阵为单位阵，当且仅当 $f(\pm1)=\pm1$ 且 $f$ 在中心外为零。有限群矩阵系数的正交关系给出
 
 $$
-R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger
-=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
+R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
 $$
 
 反之，若三个 $R_\alpha$ 均为 $I_2/6$，则 $f(g)=t(g)(1+\chi(g)+\bar\chi(g))/6=(t(g)^3-t(g))/6$，恰好满足上述 Gram 条件。

@@ -225,19 +225,12 @@ $$
 
 This is zero off the center and equals $1,-1$ at $g=1,-1$, respectively. Hence the twelve projective labels still give twelve orthogonal pure states, and projection onto these known states identifies the endpoint exactly. One ancillary qubit is therefore necessary and sufficient for three parallel calls in the ideal ordinary-channel model with the same retained endpoint, known input preparation and known output measurement.
 
-For a normalized pure probe $\lvert\psi\rangle$ on the three queried qubits and any finite ancilla $A$, let $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ be the reduced density matrix of the queried qubits. Write the decomposition above as $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$, where $D_\alpha=\alpha U$, $M_\alpha$ is the multiplicity space, and $\Pi_\alpha$ is the orthogonal projection onto the corresponding isotypic block. Compress $R$ to that block, then take the partial trace over the multiplicity space to define
-
-$$
-R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha),\qquad
-f(g)=\operatorname{tr}(R U^{\otimes3}(g))
-=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g)).
-$$
+For a normalized pure probe $\lvert\psi\rangle$ on the three queried qubits and any finite ancilla $A$, let $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ be the reduced density matrix of the queried qubits. Write the decomposition above as $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$, where $D_\alpha=\alpha U$, $M_\alpha$ is the multiplicity space, and $\Pi_\alpha$ is the orthogonal projection onto the corresponding isotypic block. Compress $R$ to that block, then take the partial trace over the multiplicity space to define $R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha)$. Then $f(g)=\operatorname{tr}(R U^{\otimes3}(g))=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g))$.
 
 The output inner product is $f(q^{-1}q')$, so the Gram matrix for the twelve projective labels is the identity exactly when $f(\pm1)=\pm1$ and $f$ vanishes off the center. Finite-group matrix coefficient orthogonality gives
 
 $$
-R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger
-=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
+R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
 $$
 
 Conversely, if all three $R_\alpha$ equal $I_2/6$, then $f(g)=t(g)(1+\chi(g)+\bar\chi(g))/6=(t(g)^3-t(g))/6$, which satisfies precisely these Gram conditions.
