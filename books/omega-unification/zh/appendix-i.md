@@ -1,6 +1,6 @@
 # 附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书 {#sec-ou-appi}
 
-本附录集中收录围绕[第三章 §3.1.1 Rallis 桥](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)展开的七篇自守谱与算术正性技术证书（原挂接在术语词典附录 B 之下）。与普通欧氏希尔伯特空间中的非负范数不同，自守 theta 提升通过 Petersson 与 Rallis 混合内积把复谱体积与有限素数处的整性结合起来，使体积比转化为算术高度；同时通过 Hecke 算子特征多项式与 CM（复乘）显式公式检验 Weil 正性的短窗边界。
+本附录集中收录围绕[第三章 §3.1.1 Rallis 桥](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)展开的七篇自守谱与算术正性技术证书（原挂接在术语词典附录 B 之下）。与普通欧氏希尔伯特空间中的非负范数不同，自守 theta 提升通过 Petersson 与 Rallis 混合内积把复谱体积与有限素数处的整性结合起来，使体积比转化为算术高度；同时通过 Hecke 算子特征多项式与 CM（复乘）显式公式检验 Weil 正性的短窗边界。[第三章的凯莱实验与影片](ch03-riemann-zeros-fejer-and-landau.md)给出零点谱端的临界线判据。
 
 在数学物理与已知物理体系中，本附录与**量子混沌谱迹公式（Selberg / Gutzwiller / Weil 素周期—零点对偶）、自守与模形式 Hecke–Ramanujan 谱隙（二维共形场论与三维纯引力配分函数的谱界核心工具）以及格拉姆／舒尔正定性反演方法**直接呼应，构成[附录 B.5](appendix-b-known-physics-atlas.md)第十条已知物理支柱的自守算术侧翼，并对接姊妹卷《OMEGA 数学》[第十二章](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md)与[第十五章](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch15-rational-hecke-ramanujan-spectrum.md)。
 

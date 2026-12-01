@@ -19,6 +19,7 @@
  "scenes": [
   {
    "id": "hook",
+   "chapter": {"zh": "希格斯质量的阈值修正", "en": "Threshold corrections to the Higgs mass"},
    "name": "THE SECOND EXAM",
    "lead": 1.9,
    "tail": 0.5,
@@ -95,6 +96,7 @@
   },
   {
    "id": "rank",
+   "chapter": {"zh": "中性门户的秩界", "en": "The neutral portal rank bound"},
    "name": "RANK FIVE FLOOR",
    "lead": 0.5,
    "tail": 0.6,
@@ -176,6 +178,7 @@
   },
   {
    "id": "pinch",
+   "chapter": {"zh": "轻伙伴与对撞机约束", "en": "Light partners and collider constraints"},
    "name": "LOW-ENERGY PINCH",
    "lead": 0.5,
    "tail": 0.6,

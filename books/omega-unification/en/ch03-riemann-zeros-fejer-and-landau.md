@@ -66,6 +66,10 @@ For part 1, in the forward direction of the equivalence, nonnegativity of the di
 For part 3, continuity and nonvanishing of $\zeta$ near $0$ give a uniform positive lower bound for all $|\rho_n|$, hence bounded Cayley coefficients. Coordinatewise conjugation gives the adjoint and the defect formula. When all $|c_n|=1$, the conjugate coefficients also give a two-sided inverse, so isometry here does imply unitarity. Conversely, testing any multiplicity coordinate for each zero recovers the critical-line condition; the additional exhaustiveness hypothesis then covers the full domain of RH. The full proof is checked by the Lean kernel.
 :::
 
+::: {.viz src="phase-readouts" preset="cayley-circle" height="500"}
+Move the test point $s=\beta+i$ across the critical line. Its image $(s-1)/s$ meets the unit circle at $\beta=1/2$.
+:::
+
 **A bound on the diameter of failures with three readings (hand derivation, `ARGUED`).** Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the complete remainder $U$ and first Li mass $M$ above. Set $d(y)=ye^{-y/2}$ and $A(y)=yd(y)$, with common drift $q(y)=A(y)/(65536M)$. Take nominal offsets $s_j=-1/4,0,1/4$ with weights $p_j=1/4,1/2,1/4$. Read at $t_j(y)=y+q(y)+d(y)(s_j+e_j(y))$, allowing each $e_j(y)\to0$, and keep the gains $e^{-s_jd(y)/2}$.
 
 The combined reading is $V(y)=E(y)+\sum_j p_j e^{-s_jd(y)/2}U(e^{t_j(y)})$, with upward error $E(y)\le y^2/192$. Let $S_Y$ be the set of times in $[Y,Y+1]$ for which $M e^{y/2}-V(y)<y^2/32$.
@@ -92,11 +96,7 @@ Now take two labelled orthonormal probes and fix eight distinct synthetic spectr
 The Fejér and Cayley criteria describe conditions on the zeros; an arithmetic proof also needs to connect constructible forms to norms that can be estimated. Theta lifting supplies a concrete mechanism: integrating a Weil-representation theta kernel against an automorphic form on a source space produces a form on a target space. The Rallis doubling formula expresses the inner product of two lifts as a matrix-coefficient integral on the source group. The Weil representation here and the Weil quadratic form of the explicit formula are different objects; their shared name does not transfer positivity between them.
 
 ::: {.theorem #thm-ou-ch03-rallis-bridge title="Rallis Doubling Inner-Product Formula" lean="D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula"}
-Let $E$ carry the cited library's field, CM-type, and Weil-data structures, let $n,m$ be finite index types, and let $S=\operatorname{Space}(E,n,s)$ and $T=\operatorname{Space}(E,m,t)$ be the corresponding spaces. Take automorphic characters $a,b$, Schwartz data $f,f'$, and automorphic forms $y,y'$ on the source space. Assume $2|n|<|m|$, that $f$ satisfies the library's clean condition `IsClean`, and that $y,y'$ belong to `S.rapidFunctions`, the rapidly decreasing automorphic forms. Write $R(g)$ for right translation, $\omega_{1,b}$ for the corresponding Weil representation, and $\langle\cdot,\cdot\rangle_S$, $\langle\cdot,\cdot\rangle_T$ for the library's Petersson inner products. Then
-
-$$
-k(g)=\langle f',\omega_{1,b}(g,1)f\rangle\,\langle y',R(g)y\rangle_S
-$$
+Let $E$ carry the cited library's field, CM-type, and Weil-data structures, let $n,m$ be finite index types, and let $S=\operatorname{Space}(E,n,s)$ and $T=\operatorname{Space}(E,m,t)$ be the corresponding spaces. Take automorphic characters $a,b$, Schwartz data $f,f'$, and automorphic forms $y,y'$ on the source space. Assume $2|n|<|m|$, that $f$ satisfies the library's clean condition `IsClean`, and that $y,y'$ belong to `S.rapidFunctions`, the rapidly decreasing automorphic forms. Write $R(g)$ for right translation, $\omega_{1,b}$ for the corresponding Weil representation, and $\langle\cdot,\cdot\rangle_S$, $\langle\cdot,\cdot\rangle_T$ for the library's Petersson inner products. Then $k(g)=\langle f',\omega_{1,b}(g,1)f\rangle\,\langle y',R(g)y\rangle_S$
 
 is integrable on $U(S)(\mathbb A)$, and the theta lifts with parameters $a,b$ satisfy
 
