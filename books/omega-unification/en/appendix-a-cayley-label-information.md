@@ -355,6 +355,24 @@ Here the derivative of $w(u)e^{iDu}$ has integral of absolute value at most $1+|
 
 `ARGUED` The limiting reading determines $|D|$ uniquely. It is even and strictly positive, with $F(D)=1-D^2/20+O(D^4)$ near the origin. For $D>0$ its derivative is $-6g(D)/D^4$, where $g(D)=D(2+\cos D)-3\sin D$. On $(0,\pi)$, $g'(D)=2\sin(D/2)[2\sin(D/2)-D\cos(D/2)]>0$ since $\tan(D/2)>D/2$. For $D\ge\pi$, $g(D)\ge D-3>0$. Thus the smallest limiting reading on $|D|\le R$ occurs at $|D|=R$. In the growing range $R\to\infty$, $R^3\log H/H\to0$, the infimum of the actual normalized readings is asymptotic to $6/R^2$. For the upper bound, in the preceding construction take a target $D=R-1$, round the same way and approximate by a rational preparation inside $|H\eta|<R$. The uniform remainder is $o(R^{-2})$. Dividing the weighted sum by $Z(H)$ shows that the smallest magnitude of the accepted bit mean is asymptotic to $6A/(R^2\log H)$. Comparison with fair bits therefore has the same necessary and sufficient budget $N/[R^4(\log H)^2]\to\infty$, now with $N$ independent accepted records from a single height law.
 
+`MODEL / ARGUED` With a calibrated gain the cosine reading identifies the magnitude of the lag error. To recover its sign, keep the same positive-ordinate weights and also read the sine at the same lag. Assume the two instruments share a positive gain, with known relative scale and phase. After the same Landau normalization, their limiting readings are proportional to $F(D)$ and
+$$
+G(D)=3\int_0^1 (1-u)^2\sin(Du)\,du
+=\frac{3(D^2-2+2\cos D)}{D^3},\qquad G(0)=0 .
+$$
+The gain cancels in the sine-to-cosine ratio $P(D)=G(D)/F(D)$. This ratio gives a unique signed $D$ even across many full periods. It is odd, $P(D)=D/4+O(D^3)$ at zero, and $P(D)\sim D/2$ as $|D|\to\infty$. Differentiating $P(D)=(D^2-2+2\cos D)/(2(D-\sin D))$ gives, for $D\ne0$,
+$$
+ P'(D)=\frac{[D\cos(D/2)-2\sin(D/2)]^2}{(D-\sin D)^2}.
+$$
+The derivative is positive except at isolated points, which gives strict increase. If opposite ordinates enter with equal weights, their sine readings cancel. The remaining value is the product of the gain and $F(D)$. An unknown positive gain allows any finite magnitude to match any positive value. If they enter in known fixed proportions $(1+b)/2$ and $(1-b)/2$, the ratio is $bP(D)$, and a known $b\ne0$ still permits inversion.
+
+`ARGUED` At a nonzero solution $D_*$ of $\tan(D_*/2)=D_*/2$, the inverse has a sharp loss of precision. Differentiating the numerator inside the square gives $-(D/2)\sin(D/2)$, which is nonzero at $D_*$. Thus
+$$
+P(D_*+x)-P(D_*)=
+\frac{D_*^2\sin^2(D_*/2)}{12(D_*-\sin D_*)^2}\,x^3+O(x^4).
+$$
+Here a ratio error of order $\epsilon$ permits a lag error of order $\epsilon^{1/3}$, and this power is attained. At an ordinary point with $P'(D)>0$, the local error is linear to first order. Both statements describe the inverse of the limiting response in the specified instrument.
+
 ### Can a third native triangle reveal the order from one scalar frame reading? {#ou-native-equilateral-third-trace}
 
 `MODEL` Fix a family of readouts and allowable paths. Call two histories with the same initial and final spinors operationally equivalent if every common admissible prefix and suffix gives the same readouts. For an apparatus reporting the endpoints and total additive clock, equality of these data is sufficient because the common pieces add the same times. The empty prefix and suffix give necessity. For the two loops $AB,BA$ above even the traces of the two frame rotations agree, since the rotations are conjugate. Enlarge the experiment by first running one fixed loop $C$ and retaining one scalar, the trace of the total frame rotation. The frame is carried through all three blocks. Each history still has the same signed endpoints and nine identical edge times. [Continuous path replacement rules and their clock](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-continuous-right-retracing)
