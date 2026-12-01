@@ -320,7 +320,7 @@ $$
 
 对共用端点的四次条件独立有符号二值读数 $Y_1,\ldots,Y_4$，前 $k$ 个结果乘积的条件均值为 $x^k$。用这些乘积代入展开的多项式，再对新制备的独立记录取平均，就得到端点质量 $\Pr(q=e)$ 的无偏估计。两个候选时钟若在每个参考的各阶乘积均值上相差至多 $\eta$，每个点质量的差至多为 $5\eta/3$，总变差距离至多为 $20\eta$。这是确定性的误差传递，有限样本还要给出各乘积均值的统计误差。若只允许条件均值为线性分数 $\langle q,e\rangle$ 的有符号二值读数，上述两种原生跳钟说明，要恢复任意有符号端点律，最坏情形需要对同一端点读取四次。
 
-`ARGUED` 同一次实验中的位移 $X$ 与原生旋子 $Q$ 如何耦合？对每个带符号参考 $e$，要恢复的量是 $\nu_e(A)=\Pr(X\in A,Q=e)$，比较两条路径时取这两个测度之差。用方差 $g>0$ 的中心高斯密度 $G$ 平滑位移，记 $m(\xi)=e^{-g\xi^2/2}$。给定 $(X,Q)$，令各次二值读数条件独立，条件均值均为 $\langle Q,e\rangle$。用[两个标定素数权重](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-mangoldt-probe-stability) $\beta\in\{a,b\}$，记录每个实频率上的复振幅
+`ARGUED` 同一次实验中的位移 $X$ 与原生旋子 $Q$ 如何耦合？对每个带符号参考 $e$，要恢复的量是 $\nu_e(A)=\Pr(X\in A,Q=e)$，比较两条路径时取这两个测度之差。用方差 $g>0$ 的中心高斯密度 $G$ 平滑位移，记 $m(\xi)=e^{-g\xi^2/2}$。给定 $(X,Q)$，令各次二值读数条件独立，条件均值均为 $\langle Q,e\rangle$。用[两个标定素数权重](ch03-s04-s09-s01-prime-jump-calibration.md#jump-mangoldt-probe-stability) $\beta\in\{a,b\}$，记录每个实频率上的复振幅
 
 $$
 H_{\beta,k}(\xi)=P_\beta(\xi)m(\xi)\,\mathbb E\!\left[e^{i\xi X}\prod_{j=1}^kY_j\right],
