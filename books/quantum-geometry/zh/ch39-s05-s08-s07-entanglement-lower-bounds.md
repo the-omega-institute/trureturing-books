@@ -242,9 +242,9 @@ p_K=|D_K|+u\ell_K=\sum_{h=1}^{K}e_C\ell_h+u\ell_K,\qquad
 h_K=\sum_{h=0}^{K-1}q\ell_h.
 $$
 
-每行代入矩阵均得到 $vM(M-I)=2[e_CM+u(M-I)+q]$。由于 $R$ 与 $\sigma^4$ 的计数矩阵相同，$L_j=vM\ell_K$。将矩阵恒等式右乘 $\ell_K$，即得 $L_j$ 在 $K$ 增加一时的增量等于 $2(p_K+h_K)$ 的增量。由于 $R$ 的每个像都是奇长词，$\ell_K$ 的每个分量均为奇数。因此四行的 $L_j$ 奇偶性分别恒为奇、偶、偶、奇。$K=0$ 时 $\lfloor L_{4+r}/2\rfloor-1=p$，故对所有 $K$，$p_K+h_K=N_j/2-1$，恰为物理中点键。又因 $u\ge e_X$（逐分量），整块的末站点 $p_K+e_X\ell_K\le 2p_K\le N_j-2$，而首站点 $p_K\ge0$。由 [@rem-ch39-p2e-tribonacci-bounded-midpoints] 的字母权重比较，$N_j\asymp\Lambda^K$，其中 $\Lambda=\beta^4$。$1\le j\le3$ 仅给出有限条短链。
+每行代入矩阵均得到 $vM(M-I)=2[e_CM+u(M-I)+q]$。由于 $R$ 与 $\sigma^4$ 的计数矩阵相同，$L_j=vM\ell_K$。将矩阵恒等式右乘 $\ell_K$，即得 $L_j$ 在 $K$ 增加一时的增量等于 $2(p_K+h_K)$ 的增量。由于 $R$ 的每个像都是奇长词，$\ell_K$ 的每个分量均为奇数。因此四行的 $L_j$ 奇偶性分别恒为奇、偶、偶、奇。$K=0$ 时 $\lfloor L_{4+r}/2\rfloor-1=p$，故对所有 $K$，$p_K+h_K=N_j/2-1$，恰为物理中点键。又因 $u\ge e_X$（逐分量），整块的末站点 $p_K+e_X\ell_K\le 2p_K\le N_j-2$，而首站点 $p_K\ge0$。由 [@rem-ch39-p2e-tribonacci-bounded-midpoints] 的字母权重比较，$N_j\asymp\Lambda^K$，其中 $\Lambda=\beta^4$。$1\le j\le3$ 仅给出有限条短链。 表中四行的初值与这个递推还给出 $L_j-2(p_K+h_K)=3,2,2,3$（依次对应 $r=0,1,2,3$）。
 
-**在实际链内消元。** 只消去所选块内部的站点，保留两端和外部所有站点。在第 $k$ 级（$1\le k<K$），保留站点以奇长段 $R^k(Y)$ 相连。零能 Schur 补给出块内的跃迁指数 $(a_k,b_k,c_k)$，其中 $c_k=2k^2+4k$、$b_k=c_k+2k+1$、$a_k=b_k+1$。沿用局部延拓列的平方范数界 $m_k,M_k$，块内结点的平方范数在 $[m_k,M_k]$ 内，块端点在 $[m_k/2,M_k]$ 内，外部站点的列为单位坐标列。每一列局限于种子和相邻段内部，且只用与种子同奇偶性的站点，因此各列支撑互不相交。$m_k,M_k\asymp_\rho(1+2\rho^2)^k$。[@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+**在实际链内消元。** 只消去所选块内部的站点，保留两端和外部所有站点。在第 $k$ 级（$1\le k<K$），块内保留站点以奇长段 $R^k(Y)$ 相连。零能 Schur 补给出块内的跃迁指数 $(a_k,b_k,c_k)$，其中 $c_k=2k^2+4k$、$b_k=c_k+2k+1$、$a_k=b_k+1$。沿用局部延拓列的平方范数界 $m_k,M_k$，块内结点的平方范数在 $[m_k,M_k]$ 内，块端点在 $[m_k/2,M_k]$ 内，外部站点的列为单位坐标列。每一列局限于种子和相邻段内部，且只用与种子同奇偶性的站点，因此各列支撑互不相交。$m_k,M_k\asymp_\rho(1+2\rho^2)^k$。[@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
 记 $H$ 为全链矩阵，$G(t)=(H-it)^{-1}$，$Q$ 为物理左半链投影，$Q^\perp=1-Q$。将延拓列归一化得等距映射 $V$，用同一对角因子在两侧归一化 Schur 补，得带符号的零对角路径矩阵 $T$。消去块 $D$ 的逆满足 $\|D^{-1}\|=O_\rho(m_k\rho^{-b_{k-1}})$。外部键保留在未归一化的 Schur 补中，$D$ 的各枢轴都在块内。取 $T$ 为比较矩阵，归一化的 Schur 余项范数至多为 $t^2\|D^{-1}\|$，两侧的依频率延拓各自与 $V$ 相差至多 $t\|D^{-1}\|$。因此在 $t\|D^{-1}\|\le1/2$ 时，
 
@@ -279,7 +279,13 @@ $$
 \left|\int_{\mathcal B_k} l_k^*\operatorname{Re}G(t)r_k\,dt\right|\ge c_\rho'>0 .
 $$
 
-物理链的正跃迁给出固定的实预解式符号。对 $x<y$，偶距离时实部为零，奇距离时符号为 $(-1)^{(y-x-1)/2}$。设物理种子站点为 $a<b$。两列在有贡献的站点 $x,y$ 上的符号分别为 $(-1)^{(x-a)/2}$、$(-1)^{(y-b)/2}$，由零能交替比值递推得到。三项相乘恒为 $(-1)^{(b-a-1)/2}$，因此物理探针的各项同号。各频带最终互不相交，因为 $f_{k+1}/f_k=O_\rho(\rho^{4k+8})$。对每个物理矩阵元，固定符号也使全积分的平方至少为各频带积分的平方和。由 $QP_-Q^\perp=-\pi^{-1}\int_0^\infty Q\operatorname{Re}G(t)Q^\perp\,dt$ 与 $S_j\ge2\|QP_-Q^\perp\|_{\mathrm{HS}}^2$，这 $K-O_\rho(1)$ 个频带给出 $S_j\ge c_\rho'' K$。附录 O.2.6 的统一区间上界给出匹配的对数阶。[@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+令 $Y_k=\int_{\mathcal B_k}Q\operatorname{Re}G(t)Q^\perp\,dt$。两支探针的范数均为一，故 $\|Y_k\|_{\mathrm{HS}}\ge |l_k^*Y_kr_k|\ge c_\rho'$。 物理链的正跃迁给出固定的实预解式符号。对 $x<y$，偶距离时实部为零，奇距离时符号为 $(-1)^{(y-x-1)/2}$。设物理种子站点为 $a<b$。两列在有贡献的站点 $x,y$ 上的符号分别为 $(-1)^{(x-a)/2}$、$(-1)^{(y-b)/2}$，由零能交替比值递推得到。三项相乘恒为 $(-1)^{(b-a-1)/2}$，因此物理探针的各项同号。各频带最终互不相交，因为 $f_{k+1}/f_k=O_\rho(\rho^{4k+8})$。对每个物理矩阵元，固定符号也使全积分的平方至少为各频带积分的平方和。由 $QP_-Q^\perp=-\pi^{-1}\int_0^\infty Q\operatorname{Re}G(t)Q^\perp\,dt$ 与 $S_j\ge2\|QP_-Q^\perp\|_{\mathrm{HS}}^2$，这 $K-O_\rho(1)$ 个频带给出 $S_j\ge c_\rho'' K$。附录 O.2.6 的统一区间上界给出匹配的对数阶。[@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+取上述互不相交的频带，逐项求和即得
+
+$$
+\|QP_-Q^\perp\|_{\mathrm{HS}}^2\ge\pi^{-2}\sum_k\|Y_k\|_{\mathrm{HS}}^2\ge\pi^{-2}(c_\rho^{\prime})^2(K-O_\rho(1)).
+$$
 
 对奇数类的正下界，可直接在物理中点键上用同一两站点公式。此时所跨跃迁在 $[\rho^2,1]$，两条相邻跃迁至多为一。在 $1\le t\le2$ 上，两侧自能至多为 $1/t$，公式的分母至多为 $3^2+1=10$，所跨实预解式元至少为 $\rho^2/10$。固定正号使其全积分至少为 $\rho^2/10$，从而 $S_j\ge\rho^4/(50\pi^2)$。
 
