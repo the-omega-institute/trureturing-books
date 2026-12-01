@@ -300,7 +300,7 @@ $$
 
 若谱源不提供符号位，可增设二值参考 $R$，使其条件均值为 $\sin(t\Gamma)$，并使信号 $Y$ 在给定同一带符号抽样后与 $R$ 条件独立。两者单独看都等概率取正负一，乘积的均值为 $\sigma H(t)$，其中由[余弦尖点公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)得 $H(t)=[1-F_\eta(2t)]/2\sim t\log(1/t)/(4W)$。此法连零点的正负号也无需读取。同样的亲和度计算给出试验数条件 $NH(t)^2\to\infty$。符号标签与这种共用抽样参考的对比度之比满足 $A(t)/H(t)\sim\log(1/t)/\pi$。
 
-`CERT` 在 $\eta=1/2$、$g=1$、$n=8$ 时，简单符号位给出 $0.44735<A(t)<0.44927$，乘积均值绝对值的最大值介于 $0.65676$ 与 $0.65773$ 之间。在此半宽下 $W=1+\gamma_{\rm E}/2-\log(4\pi)/2$。将前 $100000$ 个正纵标各放入半径为 $3\times10^{-9}$ 的区间，分别对加权正弦及其绝对值求和。剩余质量小于 $0.000956$，因此其余零点的贡献绝对值也在此界内。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+`CERT` 在 $\eta=1/2$、$g=1$、$n=8$ 时，简单符号位给出 $0.44735<A(t)<0.44927$，乘积均值绝对值的最大值介于 $0.65676$ 与 $0.65773$ 之间。在此半宽下，由[冻结的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，每对共轭零点为 $1/2\pm i\gamma$。在 $s=1$ 处，它们对配对 $\xi$ 乘积的对数导数贡献 $1/(1/4+\gamma^2)$，故 $W=\xi'(1)/\xi(1)=1+\gamma_{\rm E}/2-\log(4\pi)/2$。将前 $100000$ 个正纵标各放入半径为 $3\times10^{-9}$ 的区间，分别对加权正弦及其绝对值求和。剩余质量小于 $0.000956$，因此其余零点的贡献绝对值也在此界内。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
 ### 一位谱窗口标签能达到读取完整纵标的样本量级吗？ {#ou-native-right-rare-sign-window}
 
@@ -347,7 +347,32 @@ $$
 
 `CERT` 在 $\eta=1/2$、$K=64$ 时，固定正侧尾部的概率在 $0.18047$ 与 $0.18048$ 之间。其亲和度缺量的渐近系数为符号位对应系数的 $1.69031$ 至 $1.69033$ 倍。取 $n=8$、$g=1$，接收方选中 $[32,64)$，恰含第五至第十四个正纵标。它们的正侧总质量在 $0.10437$ 与 $0.10438$ 之间，条件正弦均值在 $0.94632$ 与 $0.94634$ 之间。这些界使用上节零点表区间与正侧精确总质量 $1/2$。
 
-`ARGUED` 重复两个门字时，什么量会累积？各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
+### 哪些素数幂能校准等时两路的正向窗口？ {#ou-native-right-window-prime-calibration}
+
+`MODEL` 在中心泊松半宽 $\eta=1/2$ 下，[正向窗口](#ou-native-right-rare-sign-window)报告 $J=\mathbf1_I(\Gamma)$，其中 $I=[a/t,b/t]$、$a=\pi/4$、$b=3\pi/4$、$t=g\Phi_n>0$。可在总体上测量命中率 $p=\mathbb EJ$ 与带符号的矩 $m=\mathbb E[J\sin(t\Gamma)]$。按正向参考制备，对 $JY$ 取样本均值即可估计后者。由冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh]，显式公式中的每个非平凡零点都可写为 $\rho=1/2+i\gamma$。[中心余弦均值的有限素数幂公式](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
+
+`ARGUED` 固定角频宽 $B>0$。用单位质量核 $K_B(u)=3B\operatorname{sinc}^4(Bu/4)/(8\pi)$ 平滑示性函数，令 $S=K_B*\mathbf1_I$，其中 $\operatorname{sinc}v=\sin(v)/v$ 在零处取连续延拓。两个平滑读数 $p_B=\mathbb E S(\Gamma)$ 与 $m_B=\mathbb E[S(\Gamma)\sin(t\Gamma)]$ 满足
+$$
+ |p_B-p|+|m_B-m|=O_B\!\left(t^2\log(1/t)\right).
+$$
+对 $|u|\le a/(2t)$ 的平移，$I$ 与 $I+u$ 的对称差包含在两个宽为 $|u|$ 的区间内，其高度均与 $1/t$ 同阶。由黎曼–冯·曼戈尔特公式，两处连同端点的零点个数为 $O((1+|u|)\log(1/t))$，每个带符号零点的泊松权重为 $O(t^2)$。该核的一阶绝对矩为 $O(1/B)$，在 $|u|>a/(2t)$ 的尾质量为 $O(B^{-3}t^3)$。按核平均即控制 $\mathbb E|S(\Gamma)-J|$ 及上述两项误差。由 $p\asymp t\log(1/t)$，条件正弦均值 $m_B/p_B$ 与 $m/p$ 的绝对误差为 $O_B(t)$。[平滑核与窗口平移估计](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+两个平滑检验函数的傅里叶支撑都在 $[-B-t,B+t]$ 中。取 $\widehat h(s)=\int h(x)e^{-isx}\,dx$，则各自的均值为 $(2\pi)^{-1}\int\widehat h(s)F(s)\,ds$，其中 $F(s)=\mathbb E\cos(s\Gamma)$。对 $s>0$、$x=e^s$，半宽 $1/2$ 的显式公式在阿基米德背景项上加 $\sum_{2\le k\le x}\Lambda(k)(x/k-1)/(2W\sqrt x)$。故这两个积分仅需 $k\le e^{B+t}$ 的素数幂。对这两个平滑读数，该截断是精确的。当 $B+t<\log2$ 时，仅靠背景项即可达到上述精度。对于单次抽样，$\Gamma$ 与 $-\Gamma$ 给出完全相同的余弦向量 $(\cos(\Gamma\log k))_k$。取 $n=8$、$g=1$，有 $0.95069<t\gamma_4<0.95071$。硬窗口接受 $+\gamma_4$、拒绝 $-\gamma_4$，故这些实素数读数不能为该次抽样判定标签。
+
+### 一个定向的素数相位能否实现可校准的随机标签？ {#ou-native-right-prime-phase-tag}
+
+`MODEL` 若可读取同一抽样的相干参考相位 $x=t\Gamma$ 模 $2\pi$，以概率 $Q(x)=(1-\cos x)(1+\sin x)/4$ 报告二值标签命中，并使给定 $\Gamma$ 后该随机选择与信号独立。两个因子均在 $[0,2]$ 内。由配对谱的对称性，精确的总体校准值可由三个谐波表示为
+$$
+ p_Q=\mathbb E Q=\frac{1-F(t)}4,\qquad
+ m_Q=\mathbb E[Q\sin x]=\frac{1-F(2t)}8-\frac{F(t)-F(3t)}{16}.
+$$
+由 $\Pr_\sigma(J=1,Y=y)=(p_Q+y\sigma m_Q)/2$ 与 $\Pr_\sigma(Y=y)=1/2$，可得到四个联合概率。所用恒等式为 $\sin^2x=(1-\cos2x)/2$ 与 $\cos x\sin^2x=(\cos x-\cos3x)/4$。若 $1-F(t)\sim Ct\log(1/t)$，则 $p_Q\sim Ct\log(1/t)/4$ 且 $m_Q/p_Q\to1/2$，取命中信号的多数即可达到完整纵标的样本量级。在给出合法概率、形状固定且命中率趋于零的三角多项式中，能够辨识取向的最低次数为二。由有界收敛得 $Q(0)=0$，非负性又给出 $Q'(0)=0$。一次或零次多项式在这两个条件下的正弦系数为零，故 $m_Q=0$。
+
+`CERT` 在半宽 $1/2$ 下，精确公式只需计算到 $e^{3t}$ 的素数幂。取匹配延迟 $t=\log2$，同一抽样上的素数 $2$ 定向相位 $e^{i\Gamma\log2}$ 可为 $Q$ 提供正弦与余弦。原生三角形需取增益 $g=(\log2)/\Phi_n$。素数幂截断为 $8$，端点 $8$ 的贡献为零。有限公式给出 $0.34380<p_Q<0.34381$ 与 $0.44032<m_Q/p_Q<0.44033$。若固定 $g=1$、$n=8$，则 $3t<\log2$，单用背景项即得 $0.17801<p_Q<0.17802$、$0.54913<m_Q/p_Q<0.54914$。此时逐次参考应提供几何延迟 $t$ 所对应的相位。
+
+### 重复两种三角回路次序时，什么量会累积？ {#ou-equilateral-repeated-order-transport}
+
+`ARGUED` 取[等边三角回路的两种次序 $AB$、$BA$](#ou-native-equilateral-order-four)，以 $\theta$ 表示单个三角回路的转角。各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 将每个走完的门字各重复 $m$ 次，相应提升的向量部都乘以 $\sin(m\alpha)/\sin\alpha$，相对提升的标量部为 $1-2D^2\sin^2(m\alpha)$。当 $h$ 足够小时，对每个 $m$ 它均为正。因此两个终态标架的夹角为 $4\arcsin(D|\sin(m\alpha)|)$。由 $\alpha\sim\theta\sqrt{(1+s)/2}$ 与 $D\sim\theta\sqrt{1-s}/(2\sqrt2)$ 可知，任取重复次数，一切重复次数上的角差上确界为 $h^2/2+O(h^4)$。取距 $\pi/(2\alpha)$ 最近的整数即能达到此首项，且 $mh^2\to\sqrt2\pi$。两条路径 $(AB)^m,(BA)^m$ 的终点、逐边计时记录及各自的主转角仍完全相同。
 
@@ -529,7 +554,9 @@ $$
 $$
 U=(A^nD^{-n})^r,\qquad V=(A^nB^{-n})^r .
 $$
-两条词均含 $2nr$ 个块。单位轴满足 $n_A-n_D=\lambda j$、$n_A-n_B=\lambda k$。重复之前，由恒等元处的一阶乘积展开，两组旋转向量分别为 $\lambda\alpha j+O(\alpha^2)$ 与 $\lambda\alpha k+O(\alpha^2)$。重复 $r$ 次后，在指数表示中两个旋转向量分别趋于 $\pi j$ 与 $\pi k$。于是由连续性得到上述极限。例如取指数 $46$、$r=15794$，每个词有 $1453048$ 个块，两者的角距离约为 $3.141592651$ 弧度，四个原始迹读数的最大间距约为 $2.3420\times10^{-5}$。因此对任意固定正迹误差，只要允许块数增长，角距离接近 $\pi$ 的两种原生输运也可与同一组测量读数相容。
+两条词均含 $2nr$ 个块。单位轴满足 $n_A-n_D=\lambda j$、$n_A-n_B=\lambda k$。重复之前，由恒等元处的一阶乘积展开，两组旋转向量分别为 $\lambda\alpha j+O(\alpha^2)$ 与 $\lambda\alpha k+O(\alpha^2)$。重复 $r$ 次后，在指数表示中两个旋转向量分别趋于 $\pi j$ 与 $\pi k$。于是由连续性得到上述极限。因此对任意固定正迹误差，只要允许块数增长，角距离接近 $\pi$ 的两种原生输运也可与同一组测量读数相容。
+
+`NUM` 例如取指数 $46$、$r=15794$，每个词有 $1453048$ 个块，两者的角距离约为 $3.141592651$ 弧度，四个原始迹读数的最大间距约为 $2.3420\times10^{-5}$。
 
 六个探针 $E,A,B,D,AB,AD$ 给出统一的角误差界。令 $p_i$ 为这六行的单位四元数，置
 $$

@@ -248,6 +248,34 @@ $$
 
 This follows by expanding the ratio error numerator into the mixed contrast error and $-c_T(\widehat h-h)$. In the Landau units $2\pi N(T)/T$, the calibration error is governed by the bounded fixed-$n$ quantity $2\pi N(T)|c_T|/T$, and the mixed error carries the factor $2\pi N(T)/T$. At fixed $n,T$ this calibrated estimator therefore retains the fourth inverse power in $t$ for fixed accuracy and confidence.
 
+### A common waist frame and exact integer execution of its gate words {#ou-short-waist-native-replay}
+
+Fix a positive short-arc shape in the matching range of the common-clock construction. Write $A,B,C$ for the triple proportions and $a\leq b$ for the limiting pair proportions, the roots of $X^2-sX+(AB+AC+BC)$ with $s=A+B+C$. The largest triple proportion is greater than $s/2$. At any triple proportion the polynomial equals the product of the other two. Consequently the smaller two proportions are strictly below $a$, while the largest is strictly above $b$.
+
+Suppose a matched pair and triple start on the waist and satisfy their actual right joins. In the adapted residual frame, the body's latitude axis has components $(0,k_1,k_2,k_3)$ because the waist height is zero at the start. Let $c_j,s_j$ denote the triple leg cosines and sines. The two products of height derivatives at the triple joins are
+
+$$
+c_1 k_1 k_2,\qquad (-s_2s_1k_1+c_2k_2)k_3.
+$$
+
+The angular and meridian inverse Gauss scales are distinct. Each actual right join forces the corresponding product to vanish. Thus the latitude axis has just one nonzero $k_j$, with magnitude one. Let $L$ be the triple proportion of that leg. At short scale $t$, the endpoint height difference has magnitude $tL+O(t^3)$. The triple's limiting length divided by $t$ is $\mu s+Lg(1)$, with $g(k)=\sqrt{\mu^2+(\lambda^2-\mu^2)k^2}-\mu$ for the waist scales $\lambda>\mu>0$.
+
+An actual right join of the pair requires one angular tangent. The leg meeting in that direction contributes $O(t^3)$ to the endpoint height difference, since its endpoint derivative vanishes and its height obeys $h''=-h$ in unit normal arclength. The other leg has limiting proportion $\ell\in\{a,b\}$ and carries height slope of limiting magnitude $L/\ell$. The largest triple proportion exceeds both possible $\ell$, making such a pair infeasible there. For either smaller proportion $L<\ell$, so the pair's limiting length divided by $t$ is $\mu s+\ell g(L/\ell)<\mu s+L g(1)$ by strict convexity. This excludes a common waist start for every sufficiently small equal-length mounting of the fixed shape. The same argument at the other end follows by reversal. The reversed chain still has orthogonal residual directions because the cosine product for every contiguous normal subpath is unchanged by reversal.
+
+The equal-length construction places the triple's middle arc on the waist. Its first join gives a common reference for both already closed transports. Precede each closed route with the same inverse-Gauss arc from that waist point to the common start and follow it by the reverse arc. If $L_0$ is the tangent transport of the common leading arc, the new closed actions are $L_0^{-1}U_jL_0$. Their trace gap is preserved, and the directed closing chord can be carried by $L_0^{-1}$. The identical added paths preserve elapsed time, proper time and any additive leg-clock equality. Rotating the angular coordinates places the common registered waist normal at $i$.
+
+At this exact base the rational extension by $g=(3+4i)/5$ gives normalized words fixing $i$ of the form $(ib\bar i,b)$. Their tangent conjugation actions are dense. The right-factor generators and their inverses are a fixed dense generating set of $\mathrm{SU}(2)$, and their pure left and right realizations have bounded word length. Solovay–Kitaev therefore approximates a supplied signed tangent lift within $\epsilon$ using $O(\log(1/\epsilon)^c)$ letters, with $c=\log 5/\log(3/2)$. The projected tangent operator changes by at most $2\epsilon$. Taking $\epsilon=t^{2+\eta}$ with fixed $\eta>0$ preserves the second-order separation at fixed shape. [Dawson and Nielsen's Solovay–Kitaev algorithm](https://arxiv.org/pdf/quant-ph/0505030v2)
+
+The optimal word length is logarithmic for this short-scale task. The generator matrices have algebraic entries and generate a dense subgroup of $\mathrm{SU}(2)$, hence a Zariski dense subgroup of $\mathrm{SL}_2(\mathbb C)$ because the complex span of $\mathfrak{su}(2)$ is $\mathfrak{sl}_2(\mathbb C)$. Bourgain–Gamburd's spectral gap applies. For the lazy symmetric walk, the mean-zero operator norm after $L$ steps is at most $(1-\kappa)^L$. Test it on the normalized indicators of radius-$\epsilon$ balls at the identity and the target. Each has squared $L^2$ norm of order $\epsilon^{-3}$, so their correlation after the walk is positive for $L=O(\log(1/\epsilon))$ with a sufficiently large constant. Some such word moves a point of one ball into the other. Bi-invariance gives target error at most $2\epsilon$. Conversely, a nonidentity normalized word of length $L$ differs from the identity in a matrix entry by at least $25^{-L}$, since each step divisor is at most 25. A gate approximant of the relative short transport to a sufficiently small fraction of its $t^2$ scale must be nonidentity and within $O(t^2)$ of the identity. Thus it needs $L\geq[2\log(1/t)-O(1)]/\log 25$. The spectral gap gives existence at logarithmic length and Solovay–Kitaev supplies the compiling algorithm above. [Bourgain–Gamburd, Theorem 1](https://arxiv.org/pdf/1108.6264v1)
+
+**Ordered integer execution.** The literal fixed-priority list of 64 rules has an invariant enabled set. A normalized bilateral letter is integral when its two factors agree modulo the coordinate unit subgroup, and otherwise its matrix entries are all $\pm1/2$. In the second case the exact divisibility domain is the even coordinate-sum lattice. Every executed rule preserves squared norm, whose parity is that coordinate sum. Thus a fixed list repeatedly chooses its initial first enabled gate $G$. Each literal $G$ has order three, so its accumulated actions are $I,G,G^2$. This is a precise execution restriction on the literal list.
+
+A prescribed finite normalized word can instead be compiled into an ordered list with scalar prime tags. Write its length as $L$, its integer numerator matrices as $B_i$, and its divisors as $d_i>0$ for $0\leq i<L$. The normalized map $B_i/d_i$ is orthogonal, so $\det B_i=\pm d_i^4$. Start with a primitive integer representative $x$ of the rational ray, multiplied by $\prod_i d_i$. The intended intermediate data $x_i$ are integral because the denominator of each prefix divides the product of its step denominators.
+
+Choose four distinct guard primes $p,q,r,s$ coprime to all $d_i$. At even $i<L$ use $c_i=p^i q^{L-i}$ and at odd $i<L$ use $c_i=r^i s^{L-i}$. Set $c_L=1$. Give the ordered machine the rules $Q\mapsto c_{i+1}B_i Q/(c_i d_i)$, with initial state $Q=c_0 x_0$. An integer numerator multiplied by the positive output tag is still bilateral. The intended rule takes $c_i x_i$ to $c_{i+1}x_{i+1}$ exactly.
+
+For each guard prime the minimum valuation across the coordinates of $x_i$ is zero. It starts at zero by primitivity and remains zero because $B_i$ is invertible modulo that prime and $d_i$ is a unit there. In rule $j$, the next tag $c_{j+1}$ is coprime to every prime of $c_j$. Thus at state $c_i x_i$, the rule can pass only if $c_j\mid c_i$. All nonterminal tags have total exponent $L$ and the two tag families have disjoint support, so this holds only for $j=i$. At $c_L=1$ all guards fail. Exactly the prescribed normalized word is executed and the final halt is forced. For the native-plus-rational divisors $4,25$, the four guard primes can be fixed throughout. The added radial scale and each guard have $O(L)$ bits, and the whole direct rule list has $O(L^2)$ bits. [Ordered divisibility semantics in Omega Math](../../omega-math/en/ch16-omega-fractran-and-nonabelian-stack.md#def-om-ch16-omega-fractran-machine)
+
 ### Sectional curvature and the fourth-order radial clock error {#ou-body-radial-clock-curvature}
 
 `ARGUED` On the three-dimensional regular boundary of the four-dimensional revolved arc body, keep both angular directions. The embedding above gives the induced metric $du^2+f(u)^2g_{S^2}$, where $u$ is signed meridian arclength and $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2>0$. Differentiating the unit normal above gives principal curvature magnitudes $\sqrt2$ in the meridian direction and $(2f+1)/(\sqrt2 f)$ in both angular directions. The Gauss equation gives the two sectional curvatures
@@ -487,6 +515,35 @@ L_{\rm fold}-L_{\rm direct}=
 $$
 The coefficient is positive. Traversal at the same constant actual arclength speed gives different durations even when the normal clocks agree.
 
+### How much trace does a closed native gate average lose? {#ou-native-closed-average-trace-loss}
+
+The literal 64 bilateral Hurwitz letters act after normalization by $X\mapsto aXb^{-1}$ with signed Hurwitz units $a,b$. Consider words that individually fix a registered base normal $N$. The closure condition is $a=NbN^{-1}$. Thus on the imaginary tangent coordinates $X=Ny$ each closed word acts as $y\mapsto byb^{-1}$ in the rotational tetrahedral subgroup. An exact integer program can further restrict the available words. [The 64 gate operators](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
+
+Let $M$ be the positive normalized average of these closed tangent actions in the frame $(Ni,Nj,Nk)$. Define $v(M)$ by $(M-M^\top)y/2=v(M)\times y$. The identity has trace three and zero skew. A coordinate half-turn has trace minus one and zero skew. The eight order-three actions have trace zero and skew vectors $(\pm1,\pm1,\pm1)/2$. This follows from the conjugation formula for a unit quaternion $w+x$, whose trace is $4w^2-1$ and whose axial skew is $2wx$. If the total order-three and half-turn weights are $p$ and $q$, respectively, then
+
+$$
+3-\operatorname{tr} M=3p+4q\geq 6\|v(M)\|_\infty.
+$$
+
+For the full tetrahedral stabilizer this is the exact least trace deficit at each admissible prescribed skew in $[-1/2,1/2]^3$. The eight order-three skews are the cube vertices. Mix their convex combination with the identity using total order-three weight $2\|v(M)\|_\infty$. For a true rotation by angle $\theta$ about unit $n$, the skew is $\sin\theta\,n$ and the trace deficit is $2(1-\cos\theta)$. Matching that skew by averaging closed native gates therefore produces a trace deficit linear in $\theta$ at small angles. Applied to the actual short-arc rotation of order $t^2$, this changes the trace deficit from order $t^4$ to order $t^2$.
+
+**Directional operator error.** Let $G$ be the full tetrahedral stabilizer, let $C=\operatorname{cone}\{g-I:g\in G\}$, and let $K_n y=n\times y$. The directional first-order error is $\delta(n)=\operatorname{dist}_{\rm op}(K_n,C)$. Indeed all nonidentity generators have negative trace at most $-3$, so a bounded cone element has bounded total coefficient. For $0<\theta\leq 1/2$, the center $(R_n(\theta)-I)/\theta$ has norm at most one and a closest cone element has norm at most two. Its nonnegative coefficients sum to at most two, so multiplying them by $\theta$ gives a convex combination with the remaining weight on the identity. Hence the scaled distance to the convex hull equals the cone distance at that center. The center tends to $K_n$.
+
+Compress to the oriented plane $n^\perp$ and average the compression over planar rotations. This contracts operator norm and gives one complex scalar. A positive order-three rotation about a native unit axis $a$ has planar loss $3(1+(a\cdot n)^2)/4$ and planar skew $\sqrt3(a\cdot n)/2$. The half-turns have nonnegative loss and zero skew. Thus the cone projects to a wedge of slope at most $\kappa=2x/[\sqrt3(1+x^2)]$, where $x=\|n\|_1/\sqrt3$. Distance from the projected $K_n$ gives $\delta(n)\geq 1/\sqrt{1+\kappa^2}\geq\sqrt3/2$. On a body diagonal the positive rotation about that same axis achieves equality by mixing its generator with zero. All other axes have a strictly larger lower bound.
+
+For an upper bound let $m$ be the sum of the two largest absolute coordinates of $n$ and put $\mu=n/m$. There is a law on the eight sign vectors $s$ with $\mathbb E s=\mu$ and $\mathbb E(ss^\top)=I$. Take weights $(1+\mu\cdot s+\lambda s_1s_2s_3)/8$. On the four signs of product one, the range of $\mu\cdot s$ has length at most two, since any two differ at exactly two coordinates. Choose $\lambda$ to center the range in $[-1,1]$. The opposite signs then also give nonnegative weights. The sign characters give the moments. The corresponding mean order-three generator is $-I+K_n/(2m)$, as the generator indexed by $s$ is $(ss^\top-3I+K_s)/2$. Optimizing along this ray of $C$ gives $\delta(n)\leq 2m/\sqrt{1+4m^2}\leq 2\sqrt2/3$.
+
+The latter upper bound is attained on a face diagonal. Take $n=(1,1,0)/\sqrt2$ and use the two perpendicular axes along $(1,-1,0)$ and $(0,0,1)$. The half-turn about $n$ normalizes the group. Average its conjugation to remove the cross terms with $n$. Conjugating the transpose by the reflection interchanging the first two coordinates also preserves the group and fixes the target. Averaging it removes the symmetric planar off-diagonal entry. Write $P,Q$ for the two planar loss entries and $v$ for the planar skew. For order-three generators their triples are $(3/2,1,\pm1/\sqrt2)$ and $(1/2,1,0)$, while the half-turn triples are $(1,2,0)$ and $(2,0,0)$. Hence $2P-Q\geq 2\sqrt2 v$. The compression of the error has norm
+
+$$
+\sqrt{((P+Q)/2)^2+(1-v)^2}+|P-Q|/2
+\geq (2P-Q)/3+(2\sqrt2/3)(1-v)\geq 2\sqrt2/3.
+$$
+
+The first inequality uses the supporting unit vector $(1/3,2\sqrt2/3)$ for the Euclidean norm. Thus the smallest and largest directional error constants are exactly $\sqrt3/2$ on the body diagonals and $2\sqrt2/3$ on the face diagonals, respectively. The equalities concern the full normalized stabilizer. A restricted physical or integer stabilizer inherits the lower bounds. The operation studied here is a convex average of individually closed words.
+
+The affine tetrahedron permutation representation preserves this operator-norm problem. If $B$ consists of the four tetrahedron vertex rows $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ divided by two, then $B^\top B=I$. The map $M\mapsto J_4/4+BMB^\top$ identifies the tetrahedral matrix polytope with the even-permutation polytope and preserves the operator norm of differences. Collins and Perkinson describe its free-sum structure as three tetrahedra. [Frobenius Polytopes, Theorem 4.4](https://arxiv.org/pdf/1102.0988v1)
+
 ### Error in recovering the normal clock from transport {#ou-body-normal-clock-transport-inverse}
 
 `ARGUED` For the balanced split $u=v=\sqrt w$, put $\tau=-\log w$ and use the orientation with $J\ge0$. The two readouts of the relative transport are
@@ -532,3 +589,58 @@ where $\Delta$ is the small-circle length minus the return length. Integrating t
 Set $A=\sqrt{1-s^2\sin^2 d}$. The derivative ratio is $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$. The derivative of $\cos d/A$ is $-c^2\sin d/A^3<0$. Since both measurements vanish at $d=0$ and $\Delta'>0$, the ratio $\Phi/\Delta$ is the $\Delta'$-weighted mean of this decreasing derivative ratio. It decreases strictly from $\tan b/r$ to $(\pi/2)(1-c)/(2r((\pi/2)s-b))$. Both measurements vanish cubically as $d$ tends to zero, with $\Phi=cs^2d^3/3+O(d^5)$ and $\Delta=rsc^2d^3/3+O(d^5)$.
 
 For the S-divider endpoints $(u,w)=(1/8,\sqrt3/8)$ and $(3/8,\sqrt3/8)$, the unit base directions have dot product $27/35$, so $\tan d=2\sqrt6/9$. The phase is $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$, between $0.0149430072310882017639$ and $0.0149430072310882017641$ radians by interval quadrature. Reversing traversal negates the phase. In the static product metric with the round base as space, at common positive speed $v<1$, the coordinate and proper time differences have magnitudes $\Delta/v$ and $\sqrt{1-v^2}\Delta/v$. These lengths use the round base metric. The planar zero-$\pi$ arclength clock needs a metric conversion for this comparison.
+
+### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock}
+
+`ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
+
+$$
+\frac{d\ell_B}{d\ell_P}=\frac{8r}{3-\cos\theta},
+\qquad \varphi(\theta)=2\arctan\!\left(\sqrt2\tan\frac{\theta}{2}\right),
+$$
+
+with $\varphi(\pi)=\pi$ by continuity. The multiplier decreases from $4r$ to $2r$. The unit $S^3$ submersion uses $r=1/2$. A constant round speed makes $\varphi$ linear in clock time. At a positive constant planar speed $v_P$ the round speed is $V(\theta)=8rv_P/(3-\cos\theta)$.
+
+Use the proper-time functional in the static product metric $-dt^2+g_B$, where $g_B$ is the round spatial metric and the speed of light is $1$. Let the small-circle traveller keep constant planar speed with round speed below $1$. Choose the shorter geodesic between the same endpoints and let its traveller arrive at the same coordinate time $T$ using constant round speed. Write $L_a,L_g$ for the two round lengths. The small-circle mean speed is $L_a/T$ and $L_g<L_a$. For $g(v)=\sqrt{1-v^2}$, concavity and strict decrease give
+
+$$
+\tau_a/T=\mathbb E g(V)\le g(L_a/T)<g(L_g/T)=\tau_g/T.
+$$
+
+For a symmetric planar interval $[\theta_0-\eta,\theta_0+\eta]$ inside the open arm put $\omega=4v_P$, $V_0=V(\theta_0)<1$ and $C=r\varphi'(\theta_0)^3/(6\sqrt2)$. Then $T=2\eta/\omega$ and $L_a-L_g=C\eta^3+O(\eta^5)$ by the subarc formula. Averaging uniformly in $\theta$ gives $\operatorname{Var}V=V'(\theta_0)^2\eta^2/3+O(\eta^4)$. Expand $g$ about the mean speed, using $g'=-v/\sqrt{1-v^2}$ and $g''=-(1-v^2)^{-3/2}$. The symmetric interval gives even averaged expansions, so for fixed $V_0<1$,
+
+$$
+\tau_g-\tau_a
+=\left(\frac{V_0C}{\sqrt{1-V_0^2}}
++\frac{V'(\theta_0)^2}{3\omega(1-V_0^2)^{3/2}}\right)\eta^3+O(\eta^5).
+$$
+
+The first summand comes from the geodesic length saving. The second comes from the variation in round speed induced by the planar preparation.
+
+The two contributions also split at finite arc size. Set $\mu=L_a/T$, $v_g=L_g/T$, $\Delta=L_a-L_g$, $\sigma^2=\operatorname{Var}V$, and $m=\min V$, $M=\max V$. Then
+
+$$
+\tau_g-\tau_a=\Delta\,\frac{\mu+v_g}{g(\mu)+g(v_g)}+D,\qquad
+\frac{T\sigma^2}{2(1-m^2)^{3/2}}\le D\le\frac{T\sigma^2}{2(1-M^2)^{3/2}} .
+$$
+
+Here $D=T[g(\mu)-\mathbb E g(V)]$. Taylor's formula with integral remainder about $\mu$ bounds the concavity loss using the minimum and maximum of $-g''$ on $[m,M]$. On a finite interval $[\theta_a,\theta_b]$ the second moment follows from $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$. Both contributions are positive on the open arm.
+
+### Native gate words and the planar clock {#ou-taiji-gate-planar-clock}
+
+`ARGUED` Use the directed Hopf quotient $\pi_i(q)=qi\bar q$ and the 64 bilateral gates $H(q)=aq\bar b$, where the left and right spinors are independently chosen from the eight trigrams. For a fixed gate word the same form holds with the corresponding ordered products $a,b$. The output of the Hopf quotient is $\operatorname{Ad}_a(q\bar b i b\bar q)$. It is constant on each right fibre $qS^1_i$ exactly when $\bar b i b=\epsilon i$, $\epsilon=\pm1$. The descended map is $G(N)=\epsilon\operatorname{Ad}_a N$ and preserves round lengths. For the connection $A_i=\langle i,q^{-1}dq\rangle$ the word satisfies $H^*A_i=\epsilon A_i$. A transported horizontal loop has its phase multiplied by $\epsilon$ modulo $2\pi$. [Native bilateral gates, §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+The eight trigram actions are the two nontrivial cosets of the diagonal subgroup $V_4$ in $A_4$. A right two-factor product lies in $V_4$ exactly when its cosets are different. Each of the four diagonal actions has eight ordered realizations. No single native gate descends to the fixed-axis quotient. Of 4096 ordered two-step words, 2048 descend, split equally between $\epsilon=+1$ and $\epsilon=-1$. [Same-fibre gate-depth experiment](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292753389)
+
+Let $P=-i$ be the pole at infinity of the unit planar chart, with $z=0$ lifted to $q=1$. From the stereographic metric, $d\ell_B=2r(1-P\cdot N)d\ell_P$. For a descended word the planar rate at corresponding path points is multiplied by $(1-P\cdot N)/(1-(G^{-1}P)\cdot N)$ away from the chart poles. The vectors on any open Taiji small-circle arc span $\mathbb R^3$. Their differences span the circle plane, which has nonzero offset. Hence preserving the planar rate on an open arc requires and suffices for $GP=P$. For each of the 32 ordered right products that descend, exactly two elements of $V_4$ give the requisite sign of $\operatorname{Ad}_a i$, each with eight ordered left realizations. There are $512$ ordered words satisfying both conditions.
+
+The transported pole $Q=G^{-1}P$ takes six signed coordinate values. Use the section $q=(1+jz)/\sqrt{1+|z|^2}$ and axes $(i,-j,k)$. At the two points $\tan(\theta_A/2)=2/3$ and $\tan(\theta_B/2)=1/2$, the directions are $(9,12,8)/17$ and $(2,2,1)/3$. In pole order $(+i,-i,-j,+j,+k,-k)$ the rate multipliers are
+
+$$
+u_A=(26/8,1,26/5,26/29,26/9,26/25),\qquad
+u_B=(5,1,5,1,5/2,5/4).
+$$
+
+One calibrated rate at $\theta_A$ separates the six poles by at least $1/25$. The six ratios at the two points have the same minimum gap and cancel a common positive gain. If the gain is unknown and bounded below by $g_0>0$, the raw speed pairs with signatures $u,v$ form half-rays. Their sup-norm distance is $g_0|u_1v_2-u_2v_1|/\min(u_1+u_2,v_1+v_2)$. To minimize over both gains, scale them down until one equals $g_0$. Fix that gain for the signature with the larger coordinate sum, then choose the other gain so the two coordinate errors are equal and opposite. With the smaller-sum gain fixed instead, the minimum is at both gains equal to $g_0$. The closest of the six pairs comes from $+j,-k$. Its distance is $117g_0/2750$, so the sharp radius for additive error in each raw speed is $117g_0/5500$. At equality their midpoint is ambiguous.
+
+For a fixed gate, tracking the target axis $i'=bi\bar b$ gives $\pi_{i'}(H(q))=\operatorname{Ad}_a\pi_i(q)$ and preserves the corresponding horizontal spaces. With time-dependent factors the comparison of connection readings includes $\langle\pi_i(q),a^{-1}\dot a\rangle-\langle i,b^{-1}\dot b\rangle$ from differentiating $aqb^{-1}$. A time-dependent transport comparison therefore needs the interpolating paths as well as the gate word.
