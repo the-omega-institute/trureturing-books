@@ -247,7 +247,7 @@ The [positive zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou
 
 ### Can three speed settings measure the weight of an isolated zero? {#ou-corner-three-cap-test}
 
-Take the [speed scan](#ou-corner-speed-cap-scan) at fixed arc size and gain. Use the calibrated threshold coordinate $p=k_h(H)$ and set $V=k_h(F_h)$. Since $k_h$ increases on $[0,\pi/h]$, the normalized mean at this setting is $J_h(p)=\mathbb E\min(V,p)$. Choose $0<d<p$ with $p+d<k_h(\pi/h)$. Set the three physical speed caps using $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ in turn. Then
+`ARGUED` Take the [speed scan](#ou-corner-speed-cap-scan) at fixed arc size and gain. Use the calibrated threshold coordinate $p=k_h(H)$ and set $V=k_h(F_h)$. Since $k_h$ increases on $[0,\pi/h]$, the normalized mean at this setting is $J_h(p)=\mathbb E\min(V,p)$. Choose $0<d<p$ with $p+d<k_h(\pi/h)$. Set the three physical speed caps using $H=k_h^{-1}(p-d),k_h^{-1}(p),k_h^{-1}(p+d)$ in turn. Then
 $$
 B_h(p,d)=\frac{2J_h(p)-J_h(p-d)-J_h(p+d)}d
 =\mathbb E\left(1-\frac{|V-p|}d\right)_+ .
@@ -261,6 +261,18 @@ $$
 This uses the full centered Poisson preparation at fixed width.
 
 Allow an absolute error at most $\sigma$ in the mean **raw commutator scalar** at each of the three settings. The errors in $B_h$ sum in absolute value to at most $32\sigma/(u h^4d)$ after normalization. If $w_*=2\eta/[Z(\eta^2+H_*^2)]$ is known, rounding the measured contrast divided by $w_*$ returns the multiplicity whenever the sum of the alias bound and the propagated error is below $w_*/2$. With fixed $d$ this holds eventually for $\sigma=o(u h^4)$. For $h=g\alpha$ at fixed $g>0$, one has $u h^4\sim128g^4t^{10}$. To see the effect of a fixed error floor, every raw mean for $H\le H_+$ lies between $1-u h^4H_+^4/8$ and $1$. Once the width of this interval is at most $2\sigma$, its midpoint is an admissible reading for every preparation at every setting in the range. Repeating a reading can reproduce the same error under this deterministic bound.
+
+### A three-scale prediction from prime powers for fixed-length spinor endpoints {#ou-shell-prime-power-ratio}
+
+**`MODEL`** Select a positive zeta zero ordinate $\gamma_n$ with probability $w_n=\gamma_n^{-2}/S_2$, counting multiplicity, where $S_2=\sum_n\gamma_n^{-2}$. At scale $a>0$ prescribe arc length $r=\arctan(a/\gamma_n)$. From a common center on the round unit sphere $S^3$, three independent isotropic tangent directions give three endpoints $q_i$ at this exact distance as a reference law. At each fixed radius put $P_i=q_iq_i^\top$, $A_i=P_i-E P_i$, and $F=\operatorname{tr}(A_1A_2A_3)$. Use the two conditional densities $1\pm cF/\|F\|_\infty$ with the same strength $0<c<1$ at every scale. Integrating out any endpoint preserves the reference pair law. The observable is the product $B=(q_1\cdot q_2)(q_2\cdot q_3)(q_3\cdot q_1)$ on a single triple. Three conditionally independent sign comparisons with positive-sign probabilities $(1+q_i\cdot q_j)/2$ also yield $B$ as their conditional product mean. [Shell response](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312898737)
+
+**`ARGUED`** Write $\Delta_a$ for the difference of the two population means of $B$. At fixed shell radius the difference divided by $2c$ is $g(s)=s^2[(1-s)^2+7s^2/225]/(9-8s)$ with $s=\sin^2r=a^2/(\gamma_n^2+a^2)$. Under the imported RH theorem [@thm-ou-ch03-imported-rh], the centered xi product gives $R(z)=\sum_n(\gamma_n^2+z)^{-1}=\xi^{\prime}(1/2+\sqrt z)/(2\sqrt z\,\xi(1/2+\sqrt z))$. Partial fractions applied to the mean $\sum_n w_n g(s)$ give, at $z=a^2$,
+
+$$
+\frac{S_2\Delta_a}{2c}=\frac{7S_2}{225}+\frac{443}{14400}R(z)-\frac{43z}{1800}R^{\prime}(z)+\frac{29z^2}{450}R^{\prime\prime}(z)-\frac{99}{1600}R(z/9).
+$$
+
+**`CERT`** At $a=6,9,12$ the smallest real part used to evaluate the logarithmic derivatives is $5/2$. The ratio of differences cancels $c$ and the common spectral normalization. Enumerating $p^k\le50{,}000$, adding the real gamma factors, and bounding each Taylor-coefficient tail of order $j=0,1,2$ by $\int_{50{,}000}^{\infty}(\log t)^{j+1}t^{-\sigma}\,dt/j!$ gives $1.227<(\Delta_{12}-\Delta_9)/(\Delta_9-\Delta_6)<1.229$. Direct interval evaluation of xi gives $[1.227798413688,1.227798413690]$. The prescribed map from ordinate to arc length and a common preparation strength are hypotheses of this prediction. [Prime-power calculation and interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/dcab780a0936f000fbae56a7b45ecb3a59210c07/experiments/ch39-omega-research/replay/ch39-shell-prime-readout.md)
 
 ### How much observation time does a binary order detector need? {#ou-corner-speed-cap-clicks}
 
@@ -285,9 +297,9 @@ For fixed gain $g>0$, $\rho\sim8g^4t^{10}$ and $\tau\sim2Kt^2$. The total actuat
 
 ### How many gain settings resolve a height folded by full turns? {#ou-corner-folded-height-gains}
 
-The [speed scan](#ou-corner-speed-cap-scan) at gain scale $h$ reads the folded height $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$ for $x=|\Gamma|$ and $T=2\pi/h$. Consider a device that can keep one preparation fixed while comparing gains. For example, an ideal sweep of the cap on one stored draw gives a reading proportional to $k_h(\min(f_T(x),H))$. Its increasing part ends at $H=f_T(x)$, including the limiting cases of an identically zero signal and saturation at $T/2$. This is a joint measurement assumption.
+`MODEL` The [speed scan](#ou-corner-speed-cap-scan) at gain scale $h$ reads the folded height $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$ for $x=|\Gamma|$ and $T=2\pi/h$. Consider a device that can keep one preparation fixed while comparing gains. For example, an ideal sweep of the cap on one stored draw gives a reading proportional to $k_h(\min(f_T(x),H))$. Its increasing part ends at $H=f_T(x)$, including the limiting cases of an identically zero signal and saturation at $T/2$. This is a joint measurement assumption.
 
-Two heights $x,y\ge0$ coincide in channel $i$ exactly when $y-x\in T_i\mathbb Z$ or $y+x\in T_i\mathbb Z$. If $T_1/T_2$ is irrational, the same choice of sign in both channels implies $x=y$. With opposite choices the distinct candidates are precisely the pairs
+`ARGUED` Two heights $x,y\ge0$ coincide in channel $i$ exactly when $y-x\in T_i\mathbb Z$ or $y+x\in T_i\mathbb Z$. If $T_1/T_2$ is irrational, the same choice of sign in both channels implies $x=y$. With opposite choices the distinct candidates are precisely the pairs
 $$
 \left\{\tfrac12|kT_1-\ell T_2|,\ \tfrac12|kT_1+\ell T_2|\right\},\qquad k,\ell\in\mathbb Z,\quad k\ell\ne0 .
 $$

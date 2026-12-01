@@ -75,6 +75,7 @@
 - [附录 G 旋量输运、霍普夫纤维几何相位与相对论固有时运动学](appendix-g.md)
   - [G.1 各向同性弧对的终点与霍普夫观测](ch03-s04-s01-isotropic-arc-pair-observations.md)
   - [G.2 四段正交路径的几何与计时](ch03-s04-s02-four-leg-orthogonal-routes.md)
+    - [G.2.1 双探测器的增益比与首次点击](ch03-s04-s17-paired-first-click-detectors.md)
   - [G.3 原生方向与闭路校准](ch03-s04-s03-native-directions-and-loop-calibration.md)
   - [G.4 周期探针与旋转轴](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
   - [G.5 带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
