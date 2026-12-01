@@ -340,6 +340,19 @@ $$
 $$
 It is positive throughout this interval. In the limiting distribution the fraction within $\eta$ of the lower boundary is asymptotic to $2\sqrt\eta/(I_c\sqrt c)$ as $\eta\downarrow0$. The fraction above $L$ is asymptotic to $4e^{-L/2}/(I_c\sqrt{1-c^2})$ as $L\to\infty$. These fractions describe the specified deterministic sequence of rational preparations, taking the catalogue length $N$ to infinity first. Every preparation preserves the same junction lag and the same relative phase on each common zero draw.
 
+The same rational sequence also predicts a transport reading. On the unit round sphere, close each right route by the reversed direct short arc. Measure the magnitude $E$ of the rotation from Levi-Civita transport in the plane tangent to its great two-sphere. With leg cosines $a,b$, the [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives $\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$. Writing $v=\log Q$, $a=e^{-(T+v)/2}$ and $b=e^{-(T-v)/2}$ therefore gives
+$$
+\cos E=\frac{a+b}{1+ab}=\frac{\cosh(v/2)}{\cosh(T/2)}.
+$$
+At a prescribed lag and total clock time both leg orders yield the same unsigned angle. A transported oriented frame can also record the rotation axis and sense.
+
+For the consecutive even multiples above, the unsigned angles are dense between zero and $\pi/2$, and every preparation has $0<E<\pi/2$. More precisely, in their limiting distribution,
+$$
+\Pr(E<e)\sim\frac{2e}{I_c c},\qquad
+\Pr(E>\pi/2-e)\sim\frac{2e}{I_c}\qquad(e\downarrow0).
+$$
+At the lower end $E^2\sim c(T-v)$ since $\tanh(v/2)=c$. At the upper end $\pi/2-E\sim 2\cosh(v/2)e^{-T/2}$. Substitution in the two clock proportions gives the displayed constants. Thus equal, small angle windows at the two ends collect limiting proportions in the ratio $1/c$ while the junction lag stays fixed.
+
 The exact exclusions for $Q_0=2,3$ leave a question for a finite-height experiment. Can rational preparations approach the corresponding prime reading while the gain stays at one? Take the rational circle slope $X=3/4$ and set $Y_*=(Q_0-1)/[X(Q_0+1)]$, which gives $4/9$ and $2/3$ respectively. The half-angle parameter $t_*=Y_*/(1+\sqrt{1+Y_*^2})$ is $(\sqrt{97}-9)/4$ or $(\sqrt{13}-3)/2$. For its positive continued-fraction convergents $p_j/q_j=t_j$, put
 $$
 Y_j=\frac{2t_j}{1-t_j^2},\qquad r_j=\frac{1+XY_j}{1-XY_j},\qquad e_j=\log r_j-\log Q_0.
