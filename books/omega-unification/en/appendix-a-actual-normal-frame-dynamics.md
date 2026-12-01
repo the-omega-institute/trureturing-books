@@ -498,6 +498,25 @@ Since $M^2+U^2=1$, the unit analyzer divides by $\|d\|=1$ and Cayley calibration
 
 Together with the regular-point analysis this gives the global leading supremum for the specified intrinsic equal-time comparison and endpoint-normal analyzer. Every shrinking sequence has a subsequence whose normals converge either to a regular point or to one of the tips in the closed normal belt. At a regular point the inverse-curvature axis is the endpoint normal differential applied to the physical displacement, up to its positive scalar factor. Its leading coefficient is at most the waist value found above. The singular-tip value $1/(12\sqrt3)$ exceeds it and is approached by the explicit equal-time construction.
 
+### An exact finite-scale maximum for the normal readout {#ou-body-intrinsic-tip-finite-normal-max}
+
+`ARGUED` The tip construction can make all three consecutive normal angles exactly equal while preserving intrinsic equal travel times. For fixed endpoint normal overlap $w\in(0,1)$ sufficiently close to one, the maximum exact spherical transverse separation is
+$$
+\chi_{\max}(w)=\frac{(1-w^{2/3})^{3/2}}{2\sqrt{1-w^2}}.
+$$
+The comparison uses one and two actual right joins, with the round normal right conditions and full normal overlap product, in the same static constant-speed experiment as above.
+
+In the tip shooting construction allow the three leading leg lengths to vary near one. At zero scale they are independent coordinates $X,M,Y$ of the reference vertices $(1/4,X,0),(1/4,0,0),(1/4+M,0,0),(1/4+M,0,Y)$. Keep the previous five adjustment variables. Add three equations prescribing each of the three normal overlaps to be $\cos\epsilon$. For a leg with endpoints $N_i,N_j$ the added defect is $2(\cos\epsilon-N_i\cdot N_j)/\epsilon^2$. It extends smoothly, and its limiting value is the squared length of the corresponding scaled normal leg minus one. The limiting Jacobian in the three length coordinates is $2I$. The original five limiting defects vanish for all three reference lengths, so their derivatives in these new coordinates vanish. The combined Jacobian is block triangular with invertible diagonal blocks. This gives exact normal angles $\epsilon$ on all three legs and leaves the reference shapes and second-order length bracket intact. The competing one-join lengths therefore still straddle the three-leg length, producing the exact match. Choosing $\epsilon=\arccos(w^{1/3})$ realizes the desired overlap.
+
+To prove optimality, write $t_i>0$ for minus the logarithm of each consecutive positive normal overlap. Their sum is $-\log w$. The determinant in the exact transverse formula has magnitude $\prod_i(1-e^{-2t_i})^{1/2}$. The function $t\mapsto\log(1-e^{-2t})$ has strictly negative second derivative, so the determinant is maximized exactly at equal $t_i$. The one-join normal readout is zero and the endpoint denominator is fixed. The equal-angle tip design realizes the resulting upper bound.
+
+At Cayley overlap $w=\gamma/\sqrt{\gamma^2+1/4}$ from a large positive RH ordinate, the exact maximum gives
+$$
+\chi_{\max}(w)=\frac{1}{24\sqrt3}\gamma^{-2}
+-\frac{1}{192\sqrt3}\gamma^{-4}+O(\gamma^{-6}).
+$$
+If each of the two readings has additive error of magnitude at most $\eta$, deterministic separation for the optimal design holds exactly when $2\eta<\chi_{\max}(w)$. The two reports can coincide at equality.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
