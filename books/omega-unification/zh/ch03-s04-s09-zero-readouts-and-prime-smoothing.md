@@ -148,14 +148,14 @@ $$
 
 <a id="ou-fold-touching-bands-margin"></a>
 
-**两条线带相接时的闭式阈值（手工推导）。** 当 $D=\pi/2$ 时，令 $\ell=\pi/2-u>0$、$\beta=\arctan(b/a)=\arctan(1/2)$。在 $0\le\epsilon<G/2$ 下，统一得分条件仍是 $\delta<D_QH$，其中
+**两条线带相接或分离时的闭式阈值（手工推导）。** 令 $\ell=\pi/2-u$、$\beta=\arctan(b/a)$。当 $D\le\pi/2$ 时，取 $g=\pi/2-D$。两条折线带沿无向角在 $\pi/2$ 两侧相隔 $2g$。在 $\epsilon<G/2$ 下，若 $\epsilon<g$，仅凭无向读数便可区分直达与两类折线。若 $\epsilon\ge g$，则精确得分阈值为 $\delta<D_QH$，其中
 $$
 H=\begin{cases}
 b\cos\ell,&\ell\le\epsilon,\\
-b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon,\ell-\epsilon,\beta\}\bigr),&\ell>\epsilon.
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
 \end{cases}
 $$
-由反射对称，可取报告角 $\theta=\pi/2+s$、$0\le s\le\epsilon$。两弧在 $\pi/2$ 两侧截出的长度分别为 $\min(\ell,\epsilon-s)$ 和 $\min(\ell,\epsilon+s)$。若 $\ell\le\epsilon$，两长度在 $s=0$ 同时取到 $\ell$，端点平均的纵坐标给出精确阈值。若 $\ell>\epsilon$，在右弧尚未裁到 $\ell$ 时，端点平均为 $\cos\epsilon(-\sin s,\cos s)$。直到 $s=\beta$，纵坐标仍决定赋权范数。越过该角度后，令 $t=\tan((\epsilon+s)/2)$，用斜率 $b(-t,1)/(1+(b/a)t)$ 给出递增的下界，并在 $s=\beta$ 与原界接合。右弧裁到 $\ell$ 后保持原长，左弧继续缩短，两弧凸包之和随之缩小，最小范数只增不减。 [闭式推导与各分界情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301072477)
+共报角可取 $\pi/2+r$，$0\le r\le\epsilon-g$。两侧最远的可行偏差为 $-h,k$，其中 $h=\min(\ell,\epsilon-r)$、$k=\min(\ell,\epsilon+r)$，端点平均的纵坐标给出下界。若 $\ell\le\epsilon$，中心报告恰好取到这个界。否则，最不利报告可取 $r=\min(\epsilon-g,\ell-\epsilon)$。在此之前纵坐标随 $r$ 下降，且 $2\epsilon+\ell<\pi/2$ 保证该段的 $r<\pi/8<\beta$，因此它也决定端点平均的赋权范数。若还能继续偏转，右弧保持而左弧收缩，最小范数不降。$\epsilon=g$ 时首次共报，阈值为 $D_Q b\cos g$。 [分离线带、共报边界与匹配见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
 
 <a id="ou-fold-overlap-vertical-margin"></a>
 

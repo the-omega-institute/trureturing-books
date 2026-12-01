@@ -148,14 +148,14 @@ At a fixed report angle, $C_\theta$ is half the sum of two endpoint segments and
 
 <a id="ou-fold-touching-bands-margin"></a>
 
-**A closed threshold where the line bands touch (manual derivation).** For $D=\pi/2$ set $\ell=\pi/2-u>0$ and $\beta=\arctan(b/a)=\arctan(1/2)$. When $0\le\epsilon<G/2$, the uniform score condition is $\delta<D_QH$ with
+**A closed threshold for touching or separated line bands (hand derivation).** Put $\ell=\pi/2-u$ and $\beta=\arctan(b/a)$. For $D\le\pi/2$ set $g=\pi/2-D$. The two folded line bands have a gap of $2g$ across $\pi/2$. With $\epsilon<G/2$, the line reading alone distinguishes all three routes when $\epsilon<g$. When $\epsilon\ge g$, the exact score threshold is $\delta<D_QH$, where
 $$
 H=\begin{cases}
 b\cos\ell,&\ell\le\epsilon,\\
-b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon,\ell-\epsilon,\beta\}\bigr),&\ell>\epsilon.
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
 \end{cases}
 $$
-Reflection reduces the report angle to $\theta=\pi/2+s$ with $0\le s\le\epsilon$. The two arcs on either side of $\pi/2$ have lengths $\min(\ell,\epsilon-s)$ and $\min(\ell,\epsilon+s)$. If $\ell\le\epsilon$, both reach $\ell$ at $s=0$, where the vertical coordinate of the endpoint average gives the exact threshold. If $\ell>\epsilon$, before the right arc clips at $\ell$ the endpoint average is $\cos\epsilon(-\sin s,\cos s)$. Its weighted norm is determined by the vertical coordinate through $s=\beta$. Beyond this angle the slope $b(-t,1)/(1+(b/a)t)$ with $t=\tan((\epsilon+s)/2)$ gives an increasing lower bound, agreeing with the earlier bound at $s=\beta$. Once the right arc clips, it stays fixed while the left arc shrinks. The sum of their convex hulls shrinks accordingly, and the minimum norm can only increase. [Closed formula and its boundary cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301072477)
+A shared report can be taken at $\pi/2+r$, with $0\le r\le\epsilon-g$. The extreme feasible deviations are $-h,k$, where $h=\min(\ell,\epsilon-r)$ and $k=\min(\ell,\epsilon+r)$. Their average vertical coordinate gives a lower bound. If $\ell\le\epsilon$, the center report attains it. Otherwise a worst report has $r=\min(\epsilon-g,\ell-\epsilon)$. Up to this report the vertical coordinate decreases, and $2\epsilon+\ell<\pi/2$ keeps $r<\pi/8<\beta$. The vertical coordinate therefore determines the weighted norm of that endpoint average. At any remaining reports one arc stays fixed while the other shrinks, so the minimum norm cannot decrease. At $\epsilon=g$ the bands first share a report, and the threshold is $D_Q b\cos g$. [Separated bands, first shared report and matching bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
 
 <a id="ou-fold-overlap-vertical-margin"></a>
 
