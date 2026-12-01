@@ -315,6 +315,75 @@ $$
 
 Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$; the same map retains each legal edge's raw duration and every finite sum. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
 
+<a id="ou-boundary-body-reflection-dependencies"></a>
+
+**Variation and duration mismatch visible after tip collapse.** `ARGUED` Use the full imaginary space
+$V=\operatorname{Im}\mathbb H$ and write $K=\rho(\mathbb{RP}^3)\subset\mathbb R^4$;
+this is a compact three-dimensional boundary in a four-dimensional ambient space. Denote its future tip by $C$.
+Every point of $K\setminus\{C\}$ has a unique complete-ray preimage, including the past tip;
+call these points uncollapsed. The original selected spindle uses the different domain
+$E=\operatorname{span}(1,i,j)$.
+No nonempty full $G$ orbit lies in $E$: for any nonzero spinor, left multiplication by a coordinate unit
+can move a nonzero coordinate into the $k$ slot, and [acute reachability](#ou-boundary-full-acute-orbits)
+realizes that endpoint. The following argument does not restrict, project or condition the full native process to that spindle.
+
+First take the reading that respects actual registration,
+
+$$
+k(\rho([q]))=\frac{q_0^2}{\|q\|^2}
+=(1+|W|-U)^2,\qquad k(C)=0.
+$$
+
+It is continuous on $K$ and nonconstant on every full native orbit.
+Otherwise left multiplication by $1,i,j,k$ would force all four squared coordinates of a unit representative
+to equal $1/4$. That representative would be a Hurwitz half-unit, whose orbit also contains the scalar unit,
+where $k=1$, a contradiction. Connectivity of the finite acute graph therefore gives a legal edge changing $k$
+on every orbit. For every finite persistent mark and strictly positive weight, the mean squared edge increment
+$(k(x_1)-k(x_0))^2$ under the uniform source law and original conditional epoch transition is strictly positive;
+here $k$ on rays means $k\circ\rho$.
+
+The reversal test also needs a mismatch entirely among uncollapsed points.
+Let $\mathcal H$ be the twelve Hurwitz unit rays, using unit representatives as wall normals.
+Write $e_0=1,e_1=i,e_2=j,e_3=k$; these normals comprise four coordinate axes and eight half-unit sign rays.
+Outside the [constant-duration exception $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure),
+any nonzero $q$ is perpendicular to at most three such normals. Count by the number of nonzero coordinates.
+With one nonzero coordinate there are exactly three coordinate walls.
+With two there are two coordinate walls, and half-unit walls occur only when the two absolute coordinates agree;
+that case is $[e_a\pm e_b]\in\mathcal E$ and is excluded here.
+With three nonzero coordinates there is one coordinate wall, while half-unit walls require one of the three
+positive magnitudes to equal the sum of the other two, giving at most two further walls.
+With four nonzero coordinates, half-unit walls correspond to unordered equal-sum partitions of four positive magnitudes.
+There is at most one one-versus-three partition or three two-versus-two partitions.
+The two types cannot coexist: a magnitude equal to the sum of the other three exceeds the sum of any two of them.
+This proves the three-wall bound, including the zero-coordinate boundaries.
+
+For $q\notin\mathcal E$, the existing constant-duration classification gives legal edges $q\to y,q\to z$
+of different durations. The exception and its complement are $G$-invariant, so all three rays lie outside it.
+At most nine Hurwitz normals are perpendicular to one of the three. Choose $h\in\mathcal H$ with
+$\langle h,q\rangle,\langle h,y\rangle,\langle h,z\rangle$ all nonzero.
+The native word endpoint $L(v)=\bar h v$ gives all three nonzero scalar coordinate.
+Conjugation by a Hurwitz factor preserves the letter-factor set of real part $1/2$;
+thus $L$ conjugates the 64 addresses among themselves, preserving overlaps, multiplicities and durations.
+Inverse addresses are legal too, so
+
+$$
+Ly\longrightarrow Lq\longrightarrow Lz,\qquad
+\tau(Ly,Lq)\ne\tau(Lq,Lz)
+$$
+
+is a legal two-edge path entirely among uncollapsed points of the same orbit.
+No hidden direction within the tip is recovered in this argument.
+
+The finite acute chain in each fixed component almost surely visits this path repeatedly.
+From each state choose a legal route to $Ly$ and append the two edges.
+Finitely many states and strictly positive transitions give a finite length bound $M$
+and a positive success probability bound $c$.
+In consecutive trials of these at most $M$ steps, the conditional probability of no occurrence in the first $n$ trials
+is at most $(1-c)^n$. Repeating after every initial step gives infinitely many occurrences, without aperiodicity.
+The stationary cut's initial length bias affects the first pending edge; subsequent complete instructions use the same conditional kernel.
+The positive minimum and finite maximum duration on each orbit put these occurrences at elapsed times tending to infinity.
+These geometric and measurable-reading dependencies enter the [registered-body reversal and OS test](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail).
+
 <a id="ou-native-stationary-mark-memory"></a>
 
 **Persistent-mark memory remains with the complete ray retained.** `ARGUED` The Haar factor above concerns a fixed conditional kernel. Hiding the original persistent mark also requires the [exact predictive-state classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure), with exception set $\mathcal E$. In the original stationary product preparation $\bar\mu(x)p_\lambda$, $x$ is the uncollapsed complete ray and $\bar\mu$ is the projective image of the original unit preparation. Conditional on the mark, the transition is reversible under this law. Although $x_j$ and $\lambda$ are independent at each individual epoch, the full ray sequence fails every finite-order Markov property on the nonexceptional part.
@@ -513,11 +582,14 @@ This does not make the epoch-started experiment a stationary suspension:
 its initial age is zero surely, whereas stationary phase has zero probability of age zero.
 
 The [ordinary elapsed-time reversal and full-ray OS test](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-holding-reflection-detail)
-distinguish these stationary source-holding preparations precisely: reversal invariance requires component probability
-supported on $\mathcal E$, whereas every stipulated component mixture has a negative pairing in its complete-ray cylinder algebra.
+and its [registered-body version](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail)
+distinguish these stationary source-holding preparations precisely: both complete-ray and actual registered-body laws
+are reversal invariant exactly when their component probability is supported on $\mathcal E$.
+Every stipulated component mixture has a strictly negative two-time body-coordinate polynomial pairing in every positive future window.
 Consequently, an OS-positive target theory admits no intertwiner that preserves this preparation probability,
-the actual clock and ordinary time reflection, and pulls back its observable algebra onto all complete-ray cylinders:
+the actual clock and ordinary time reflection, and pulls back its observable algebra onto all registered-body coordinate polynomial cylinders:
 such a pullback would preserve the strictly negative pairing.
+The stronger contract requiring all complete-ray cylinders is therefore excluded as well.
 This constraint concerns the full stated contract; coarser observations and geometric reflection $F$ require their own tests.
 
 ### Complete future prediction at a source-holding cut {#ou-native-raw-cut-prediction}
