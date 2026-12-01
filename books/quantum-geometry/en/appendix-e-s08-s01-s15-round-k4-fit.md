@@ -21,7 +21,7 @@ t_*=\frac1{\sqrt3},\qquad r_*=\arccos t_*,\qquad c_*=\frac{2r_*}{\pi},\qquad
 q=\frac{\sqrt{17}-1}{8},\qquad \alpha=\frac{2\arccos q}{\pi}.
 $$
 
-The written proofs below establish the sharp coefficient $c_*$ for commuting normalized rims (including unequal angles) and the sharp coefficient $\alpha$ for any prescribed exact edge. Both have equality, at positive defect, precisely in the cyclic quarter-turn gauge class. For unrestricted gains they also give $c_*\le C_{\mathrm{SU}(2)}(K_4)<13/20$. The sharp $c_*$ bound holds on the entire closed range $e\le\pi/2$, and on a further neighborhood above it, as well as strictly for $e\ge939/500$. The following bounds are manual derivations.
+The sharp unrestricted coefficient is $C_{\mathrm{SU}(2)}(K_4)=c_*=2\arccos(1/\sqrt3)/\pi$. For any prescribed exact edge $f$, the sharp coefficient for $R_f/e$ is $\alpha=2\arccos((\sqrt{17}-1)/8)/\pi$. At positive defect each bound has equality precisely for the cyclic quarter turn up to gauge. The proofs in this section are written derivations. Lean verification applies to the frozen statements cited in the text.
 
 ## E.8.1.15.1 Commuting curvature and the two possible lift sectors
 
@@ -240,9 +240,9 @@ Every hub-normalized assignment with $e\le\pi/2$ is a limit of strictly acute as
 
 In fact there exists $\eta_0>0$ such that the same assertion holds for $e\le\pi/2+\eta_0$. If violations or additional positive-defect equality cases existed with defects decreasing to $\pi/2$, compactness of the normalized triples would give a limiting equality assignment at $\pi/2$. The equality classification makes it a cyclic quarter turn, and the strict local result [@thm-appe-round-quaternion-local-sharpness] excludes such nearby distinct assignments.
 
-## E.8.1.15.4 Moving both endpoints and a uniform improvement
+## E.8.1.15.4 An absolute fit bound and the high-defect range
 
-For general defects we may use the two pairs from Section E.8.1.15.2 while allowing $x_0,x_1$ to move independently. Set $x_2=yB^{-1}, x_3=z$. Edge $23$ still compares $y,z$. The preferred centers for $x_0$ are $yp^{-1},zs^{-1}$, and for $x_1$ they are $yq_1^{-1},zt^{-1}$. Edge $01$ compares $x_0,x_1$.
+Normalize at $0$ as before and take $x_2=yB^{-1}$, $x_3=z$. Then edge $23$ compares $y,z$.
 
 A useful absolute bound follows by fixing $x_0=1$ but choosing $x_1=u+\sqrt{1-u^2}\,I_0$ with imaginary unit $I_0$ perpendicular to $\operatorname{Im}A,\operatorname{Im}C$. Apply the common perpendicular construction to the pairs $B,x_1 AB$ and $1,x_1 C^{-1}$. Their within-pair cosines are $u\operatorname{Re}A,u\operatorname{Re}C$, at least $u\cos e$ for $u\ge0$. Their half-sum norms are at least $\sqrt{(1+u\cos e)/2}$. The positive root $u(e)$ of
 
@@ -260,139 +260,128 @@ $$
 
 For the inequality the denominator is at least $3(9/10)$ and the numerator at most $1/4$. Hence $R<c_*e$ throughout this closed high-defect range.
 
-**A sharp-coefficient bound for $e\ge939/500$.** We show that $R<c_*e$ in this range by constructing potentials for three possible configurations of the cycle traces. Throughout, the trace of a cycle means the real part of its quaternion holonomy.
-
-Suppose all four face traces are at least $x$, where $-1<x<0$, and choose a target edge cosine $1/3<\tau<1/\sqrt3$. Define
-$$
- B_0=\frac{1+\tau x}{2},\qquad Y=\frac{4\tau^2}{1-\tau}-1,\qquad
- Q=2\left(x^2+\frac{\max(0,Y-\tau x)^2}{1-\tau^2}\right)-1,\qquad
- U=2\tau+4B_0\left(1-\frac{(1-\tau)B_0}{\tau^2}\right).
-$$
-The construction requires $\tau^2<B_0$, $-1<Q<0$, $U\le0$, and a number $0<z_0<1$ satisfying
-$$
- 3z_0^2\le1-2Q,\qquad
- W=\frac{\sqrt{3(1-x^2)}}2
- \left((1-\tau^2)z_0-\tau\sqrt{(1-\tau^2)(1-z_0^2)}\right)\ge\tau .
-$$
-
-Normalize the spokes to $1$ and label the directed rim gains $A,B,C$ on $12,23,31$. For potentials $(1,P,yB^{-1},z)$, the cosines on $01$ and $23$ are $\operatorname{Re}P$ and $y\cdot z$. The other four edges compare $y$ with $B,PAB$ and $z$ with $1,PC^{-1}$. Write $b_1,b_2$ for the norms of the two half-sums and $m,n$ for their unit directions. Whenever $b_i^2\ge H\ge\tau^2>0$, the common perpendicular construction of Section E.8.1.15.2, with $\lambda=\tau/\sqrt H$, gives unit $y,z$ with all four center cosines at least $\tau$ and
-$$
- y\cdot z=1-\frac{\tau^2}{H}(1-m\cdot n).
-$$
-
-**A four-cycle with trace at least $Q$.** Relabel the vertices so that this trace is $\operatorname{Re}(AC)$. Set $h_0=1$, $h_1=A^{-1}$ and $h_2=C$. We seek a unit $P$ with projections at least $(\tau,Y,Y)$ on these three normals. To see that one exists, take orthonormal imaginary units $i,j$ and use the model normals
-$$
- 1,\quad x+di+fj,\quad x+di-fj,\qquad
- d=\frac{\max(0,Y-\tau x)}{\sqrt{1-\tau^2}},\qquad f=\sqrt{1-x^2-d^2}.
-$$
-Here $f^2=(1-Q)/2>0$. The unit vector $\tau+\sqrt{1-\tau^2}\,i$ meets the three targets in the model. The model’s three off-diagonal Gram entries are $x,x,Q$, each at most the corresponding actual entry. For any nonnegative weights $\lambda_k$, Gram comparison bounds $\|\sum_k\lambda_k h_k\|$ below by its model value, hence by $\lambda_0\tau+(\lambda_1+\lambda_2)Y$. These inequalities imply feasibility in the closed unit ball. Otherwise the compact image of the ball under the three projections and the orthant $(\tau,Y,Y)+[0,\infty)^3$ would admit a strictly separating normal with nonnegative entries, contradicting the inequality for those weights. Project a feasible point onto the span of the three normals and add a component perpendicular to that span to obtain a unit $P$ with the same projections. The two within-pair cosines are $P\cdot h_1$ and $P\cdot h_2$, both at least $Y$. Taking $H=(1+Y)/2=2\tau^2/(1-\tau)$ gives $y\cdot z\ge1-2\tau^2/H=\tau$.
-
-**Two face traces with sum at least $U$.** Label the common edge of the other two faces as $01$, so the two chosen traces are $\operatorname{Re}B$ and $\operatorname{Re}(ABC)$. Take $P=\tau+\sqrt{1-\tau^2}\,i$ with $i$ perpendicular to $\operatorname{Im}A,\operatorname{Im}C$. The within-pair cosines are $\tau\operatorname{Re}A,\tau\operatorname{Re}C$, so $b_i^2\ge B_0$. The average of $(B+PAB)\cdot(1+PC^{-1})$ over the two signs of $i$ is
-$$
- \operatorname{Re}B+\operatorname{Re}(ABC)+\tau(\operatorname{Re}(AB)+\operatorname{Re}(BC))\ge U-2\tau .
-$$
-Choose the sign attaining at least this average. Since $U-2\tau<0$ and $4b_1b_2\ge4B_0$, we get $m\cdot n\ge(U-2\tau)/(4B_0)$. With $H=B_0$ the formula for $y\cdot z$ gives a lower bound of $\tau$ by the definition of $U$.
-
-**The remaining traces.** Choose the vertex opposite a face of maximum trace as the new hub and normalize its spokes. The three rim gains now have real parts equal to the other three face traces. Since the sum of the two largest traces is below $U\le0$, write the cyclic rim gains as $A_j=a_j+b_j u_j$ with $x\le a_j\le0$, $b_j=\sqrt{1-a_j^2}>0$ and $u_j$ unit imaginary. For $j\ne k$, $\operatorname{Re}(A_jA_k)$ is a four-cycle trace, so
-$$
- b_jb_k\,u_j\cdot u_k=a_ja_k-\operatorname{Re}(A_jA_k)>-Q>0.
-$$
-In particular $u_j\cdot u_k\ge-Q$. If $w$ is the closest point of their convex hull to the origin, every convex combination with weights $\lambda_j$ has squared norm at least $-Q+(1+Q)\sum_j\lambda_j^2\ge(1-2Q)/3$. Along each segment from $w$ to $u_j$ the squared norm has nonnegative initial derivative. Hence $n=w/\|w\|$ satisfies $n\cdot u_j\ge\|w\|\ge z_0$ for all three axes.
-
-Keep the hub potential at $1$. Take unit imaginary vectors $v_j$ perpendicular to $n$, advancing cyclically by a rotation of $-2\pi/3$ about $n$, and assign rim potentials $X_j=\tau+\sqrt{1-\tau^2}\,v_j$. With $d_j=(v_{j+1}-v_j)/\sqrt3$, quaternion multiplication gives
-$$
- X_j^{-1}X_{j+1}=\frac{3\tau^2-1}{2}
- +\frac{\sqrt3}{2}(1-\tau^2)n+\sqrt3\,\tau\sqrt{1-\tau^2}\,d_j .
-$$
-Rotate the three $v_j$ together. For each nonzero transverse projection of $u_j$, the phases for which $u_j\cdot d_j<-\sqrt{1-(n\cdot u_j)^2}/2$ form an open arc of length $2\pi/3$. The midpoint of the largest gap between the at most three arc centers is at angular distance at least $\pi/3$ from every center. Choose this phase, or any phase if all transverse projections vanish. The real-part contribution $(3\tau^2-1)a_j/2$ to each rim cosine is nonnegative. Its imaginary-part contribution is at least
-$$
- \frac{\sqrt3\,b_j}{2}
- \left((1-\tau^2)(n\cdot u_j)-\tau\sqrt{(1-\tau^2)(1-(n\cdot u_j)^2)}\right)\ge W .
-$$
-The bracket increases on $[z_0,1]$ and is positive at $z_0$ by $W\ge\tau$. Also $b_j\ge\sqrt{1-x^2}$. This gives the three rim cosines, and all three spoke cosines equal $\tau$.
-
-For the five closed intervals below the replay at the end of this section checks every scalar hypothesis, together with $x<\cos h$ and $\tau>\cos(c_*l)$ for each row $[l,h]$. Thus every actual defect $e\in[l,h]$ has face traces at least $x$ and $R\le\arccos\tau<c_*e$. All entries are exact rationals in radians or dimensionless cosines.
-
-| $l$ | $h$ | $\tau$ | $x$ | $z_0$ |
-| ---: | ---: | ---: | ---: | ---: |
-| 1.878 | 1.880 | 0.415641 | −0.30431 | 0.85006 |
-| 1.880 | 1.886 | 0.414540 | −0.31100 | 0.85040 |
-| 1.886 | 1.900 | 0.411220 | −0.32400 | 0.85300 |
-| 1.900 | 1.940 | 0.403440 | −0.36200 | 0.85700 |
-| 1.940 | 2.025 | 0.381060 | −0.43900 | 0.85170 |
-
-At $e\ge81/40$ the absolute fit $R\le\arccos(1/3)$ and the certified inequality $\cos(c_*81/40)<1/3$ give the strict bound through $e=\pi$.
-
-For the uniform coefficient, cover the remaining defect range with the larger closed band $\pi/2\le e\le5\pi/8$. Set $\kappa=13/20$, $r=\kappa e$, $u=\cos r$, $H=\sin(r/2)$ and $T=\cos(r/2)$. Here $e/2<r<\pi/2$. If $D<3r-e$, midpoint motion from Section E.8.1.15.2 gives a strict fit. Otherwise $D\ge3r-e>r$. Put $S=\sin(D/2)$, $W=\cos(D/2)$ and $l=2KS$. In the common perpendicular construction of that section take $\lambda=H/S<1$. Then $y-z=\lambda(m-n)$, so $y\cdot z=u$, and each of the four transported centers has projection onto $1$ at least $\mu=KH/S$. The choice $x_0=x_1=1$ suffices when $\mu>u$.
-
-We can also move each of $x_0,x_1$ through at most $r/2$ from $1$, preserving the bound on edge $01$. For either pair of transported centers $v_1,v_2$, write $B_0^2=(1+v_1\cdot v_2)/2$. A sufficient test for both center angles to be strictly less than $r$ is
-
-$$
-B_0^2>F_0,\qquad F_0=\mu^2+\left(\frac{(u-\mu T)_+}{H}\right)^2,
-\qquad t_+=\max(t,0).
-$$
-
-Indeed the unit midpoint $m_0$ has angle $\theta$ from $1$ with $\cos\theta\ge\mu/B_0>0$. If $\theta\le r/2$, take $m_0$ itself. Its center cosine $B_0$ exceeds $u$, since $u\le\mu T+H\sqrt{F_0-\mu^2}\le\sqrt{F_0}$. Otherwise move toward $m_0$ by $r/2$. Spherical interpolation gives each center cosine at least $\mu T+H(B_0-\mu\cos\theta)/\sin\theta$. The fraction is at least $\sqrt{B_0^2-\mu^2}$, since $(B_0-\mu t)/\sqrt{1-t^2}$ increases for $t\ge\mu/B_0$. Thus either endpoint can be chosen independently with both center cosines strictly above $u$.
-
-To bound $B_0$ for both pairs, put $k=(m-n)/(2S)$ and $j=(y+z)/(2T)$. These are orthonormal and $y=Tj+Hk$, $z=Tj-Hk$. For $(v,w_0)=(p,s)$ or $(q_1,t)$ decompose
-
-$$
-\Sigma=v+w_0,\qquad v-w_0=\ell k+N,\quad N\perp k,\qquad
-\ell=(a+b)S+x,\quad x=\pm(U-V)\cdot k.
-$$
-
-The longitudinal projections of the two matched chords are $(a+b)S\pm x$ and both chord lengths are at most $h$. Also $(m+n)\cdot(U+V)=-2S(U-V)\cdot k$ and $\|U+V\|\le h$. Hence $|x|\le X=\min(h-l,hW/S)$. On a closed band $[x_0',x_1']\subseteq[-X,X]$ put
-
-$$
-f=l+x_0',\qquad L=l+\max(0,x_0',-x_1'),\qquad P=\sqrt{h^2-L^2}.
-$$
-
-Use bands with $f>0$. The larger longitudinal projection is $(a+b)S+|x|\ge L+Sd$, where $d=|a-b|$. The transverse parts of the two chords sum to $(a-b)(m+n)$, of norm $2dW$. Thus either transverse norm is at most $\sqrt{h^2-(L+Sd)^2}+2dW$. Maximizing this expression over $d\ge0$ with $L+Sd\le h$ gives the bound
-
-$$
-E=\begin{cases}
-P,&2WP\le SL,\\
-(h\sqrt{S^2+4W^2}-2WL)/S,&2WP>SL .
-\end{cases}
-\qquad E_0=\min(E,\sqrt{h^2-f^2}).
-$$
-
-The first case follows by concavity at $d=0$ (if $P=0$, feasibility forces $d=0$). In the second case apply Cauchy–Schwarz to $(\sqrt{h^2-v^2},v)$ with $v=L+Sd$. Since $\ell\ge f$, we have $\|N\|\le E_0$ in both cases.
-
-Write $J(x)=2KW^2-Sx$, $J_1=J(x_1')$. The formula for $y+z$ and $w\cdot\Sigma=(a+b)\sigma\ge0$ in the common perpendicular construction give $j\cdot\Sigma\ge HJ(x)/(ST)$, using $(m+n)\cdot\Sigma=2(a+b)W^2-2Sx$. The following quantities bound the longitudinal and transverse contributions respectively.
-
-$$
-\begin{aligned}
-M&=\min\{(l+x_0')J(x_0'),(l+x_1')J_1,hJ_1\},\\
-C&=4-f^2-\bigl(HJ_1/(ST)\bigr)_+^2,\quad
-b_0=\min(E_0^2,C/2),\quad P_0=\sqrt{b_0(C-b_0)} .
-\end{aligned}
-$$
-
-Indeed $\ell J(x)\ge M$. For $J(x)\ge0$ use $\ell\ge l+x$ and the concavity of $(l+x)J(x)$, and for $J(x)<0$ use $\ell\le h$. Now
-
-$$
-yv^{-1}-zw_0^{-1}=Hk\bar\Sigma+Tj\overline{(v-w_0)} .
-$$
-
-The two squared norms sum to $2(1-u)+u\|v-w_0\|^2\le2-2u\cos e$. The unscaled mixed inner product is $\langle v-w_0,\Sigma\bar k j\rangle$. Its coefficient along $k$ is $-j\cdot\Sigma$, since $k\bar j k=-j$. Its coefficient vector has norm $\|\Sigma\|$, so its transverse contribution is at most $\|N\|\sqrt{\|\Sigma\|^2-(j\cdot\Sigma)^2}$. With $t=\|N\|^2$ and $\|\Sigma\|^2=4-\ell^2-t$, the latter is at most $\sqrt{t(C-t)}\le P_0$. Therefore
-
-$$
-(yv^{-1})\cdot(zw_0^{-1})\ge Z=u\cos e+(H^2/S)M-HTP_0.
-$$
-
-For every fixed $(e,S)$, checking $(1+Z)/2>F_0$ on eighty equal closed bands covering $[-X,X]$ guarantees the required inequality for both endpoint pairs.
-
-**Exact scalar replay.** The program below verifies the high-defect endpoint and the three fit tests on $[1.57079,1.96350]\times[0,1]$ in $(e,S)$. Machin's formula and alternating arctangent sums enclose $\pi$ and certify that the rectangle includes the whole required angular band. The program alternately bisects the coordinates of each closed box. Interval operations round outward at denominator $10^{12}$, square roots use integer roots, and adjacent alternating Taylor sums enclose sine and cosine on their monotonicity intervals. Nonnegative parts extend square roots across boxes that contain unrealizable data. Midpoint motion accepts $34$ leaves, the common perpendicular construction with fixed endpoints accepts $241$, and moving both endpoints accepts $5651$. The maximum depth is $26$.
+The endpoint test uses Machin’s formula to enclose $\pi$ and alternating Taylor sums to bound both cosines in the polynomial at $5\pi/8$. The same program checks the face-stress inequality in Section E.8.1.15.5 on 32 closed $\nu$ intervals at each of two $t$ endpoints. Both computations use rational arithmetic. [Arithmetic certificate](../replay/quaternion-k4-fit-certificate.py)
 
     python3 books/quantum-geometry/replay/quaternion-k4-fit-certificate.py
 
-For each configuration, a successful strict scalar test persists when $r$ decreases slightly. Recomputing $y,z$ and the two endpoint choices at that radius bounds all six edges, so $R<(13/20)e$ throughout the middle band.
+## E.8.1.15.5 Face stresses at a local maximum
 
-## E.8.1.15.5 Remaining unrestricted question
+**Stress on one face.** Suppose $\pi/2<e<5\pi/8$ and $r=R\ge c_*e$. Write $t=\cos r$ and $s=\sin r$. Then $r>r_*$ gives $t<1/\sqrt3<7/12$. The absolute bound above gives $t\ge u(e)>11/30$. Indeed $\cos e>\cos(5\pi/8)=-\sqrt{2-\sqrt2}/2>-2/5$, and the polynomial defining $u(e)$ at $11/30$ equals $(-86-209\cos e)/900<0$.
 
-The normalized gains with $\pi/2\le e\le5\pi/8$ form a compact set, and $R/e$ is continuous there. Its maximum on that set is strictly below $13/20$. Outside the band the ratio is at most $c_*<13/20$ for positive defect. Together with the quarter-turn lower bound, this gives $c_*\le C_{\mathrm{SU}(2)}(K_4)<13/20<\alpha<4/5$. The prescribed-edge coefficient is exactly $\alpha$, independently of whether the prescribed edge is fixed beforehand or may be selected for each instance.
+Fix any optimal potential and gauge it to the constant $1$. A normalized stress assigns nonnegative weights summing to one to its tight edges and annihilates their potential derivatives. Such a stress exists by first-order separation. By the dual representation in Section E.8.1.15.3 the weights are distances between pairs of four dual points. The total weight $W_f$ on a face $f$ is the sum $A$ of the three distances from its dual point divided by the sum $A+B$ of all six distances, where $B$ is the opposite triangle perimeter. We claim $W_f<3/5$ for every such stress and every face.
 
-The remaining question [@prob-appe-round-quaternion-k4-optimal-constant] is the sharp unrestricted coefficient. Any assignment violating $R\le c_*e$, or any additional positive-defect equality case, must have noncommuting normalized rim gains, $R>r_*$, and $\pi/2+\eta_0<e<939/500$ for some fixed $\eta_0>0$ (shrinking the neighborhood if necessary). The two-pair certificate establishes $13/20$ on this band. Reaching $c_*$ requires further estimates or a different global fit construction.
+The dual vectors also record the quaternion directions. For an optimal potential $x$ pass to $\tilde g_{ij}=x_i g_{ij}x_j^{-1}$. A face product is conjugated by its starting $x_i$, which preserves its real part. On a tight edge, $\tilde g_{ij}=t+s\,v_{ij}$ with $s=\sin R>0$ and $v_{ji}=-v_{ij}$. Varying the constant potential by $\exp(\tau h_i)$ gives the cosine derivative $s\,v_{ij}\cdot(h_j-h_i)$. Thus the vector flow $F_{ij}=w_{ij}v_{ij}$ is divergence free, with $F_{ij}=0$ on edges of zero weight. Orient the four faces by the boundary of $[0123]$. The face boundaries span the cycle space on these edges. Write the three coordinates of $F$ in this span, and collect the coefficients at a face into $p_f\in\mathbb R^3$. On an edge traversed by $f$ as $ij$ and by $h$ as $ji$ this gives $F_{ij}=p_f-p_h$. Hence along the three consecutive edges of $f$ that have positive weight the actual quaternion axes are $(p_f-p_h)/\|p_f-p_h\|$. All point toward the same $p_f$. If a weight vanishes then $p_f=p_h$, and the perimeter argument below treats that case before normalizing any spoke. For axes $v_1,v_2,v_3$ around the face, expanding the product gives real part $t^3-ts^2\sum_{i<j}v_i\cdot v_j-s^3\det(v_1,v_2,v_3)$. This identifies the dot products and bounds the determinant for either orientation.
 
-For the supremum one may also take all three rim angles equal to $e$. Suppose $R/e>1/2$ at a local maximum with $0<e<\pi$. If only one or two faces attain $e$, each has at least two edges exclusive to it among the maximizing faces. Choose two such edges per face. Varying one edge with the others fixed makes its face holonomy an isometric image of the edge gain by left and right multiplication and possibly inversion. A unit-speed geodesic variation can therefore give the face angle derivative $-1$ on that edge. Apply all the chosen variations simultaneously for time $\delta$. Each maximal face angle becomes $e-2\delta+O(\delta^2)$, and the other faces start with strict slack. Each gain moves by at most $\delta$, so the triangle inequality bounds the new minimum fit radius below by $R-\delta$. Since $2R>e$, the ratio strictly increases for small positive $\delta$, contradicting local maximality. At least three faces thus attain $e$. Choose the vertex common to three of them as hub. The normalized rims have the form $A_j=\cos e+\sin e\,u_j$ with unit imaginary $u_j$, and the fourth face imposes $\operatorname{Re}(A_1A_2A_3)\ge\cos e$. If the supremum exceeds $c_*$, compact attainment supplies a maximizing assignment of this form in the remaining band.
+If $W_f\ge3/5$, rescale to $A=1$, so $B\le2/3$. All three incident lengths $a_i$ are positive, since a zero one gives $B\ge A$. Write their vectors from the dual point as $a_i n_i$. The three unit axes of the oriented face gains agree with the $n_i$ up to a common reversal. Let $x,y,z$ be their three half-chords $h_{ij}=\|n_i-n_j\|/2$, put $T=x+y+z$ and $v=x^2+y^2+z^2-T^2/3$. For $d_{ij}=\|a_i n_i-a_j n_j\|$ we have
+
+$$
+d_{ij}^2=(a_i+a_j)^2h_{ij}^2+(a_i-a_j)^2(1-h_{ij}^2).
+$$
+
+In particular $B\ge\sum_i a_i c_i$ for $c_i=\sum_{j\ne i}h_{ij}$. Each $c_i$ is at least the largest half-chord and at least $T/2$ by the triangle inequality. Hence $h_{ij}\le2/3$ and $T\le4/3$. Because $d_{ij}\le B/2$, the difference-of-squares denominator $d_{ij}+(a_i+a_j)h_{ij}$ is at most $B$. This gives $d_{ij}\ge(a_i+a_j)h_{ij}+5(a_i-a_j)^2/6$, also when $d_{ij}=0$. The $c_i$ have mean $2T/3$ and squared deviations summing to $v$. Summing the last inequality and completing squares in $a_i-1/3$ gives $B\ge2T/3-v/10$, since $\sum_{i<j}(a_i-a_j)^2=3\sum_i(a_i-1/3)^2$.
+
+Since each half-chord is at most $T/2$, $v\le T^2/6$. Thus $T\le1+3v/20\le47/45$. Put $\nu=v/T^2$, taking $\nu=0$ when $T=0$. Since $3(47/45)^2/20<1/6$, we have $T\le\tau=1+\nu/6$ and $0\le\nu\le1/6$.
+
+Let $J$ be the area of the Euclidean triangle of sides $x,y,z$ and $\Delta=|\det(n_1,n_2,n_3)|$. Expanding the Gram determinant with entries $1-2h_{ij}^2$ gives $\Delta^2=64J^2-16(xyz)^2$. Put $\sigma=T/2$. If $u_i$ are the deviations of $x,y,z$ from $T/3$, then $\sum u_i=0$ and $\sum u_i^2=v$. The cubic discriminant identity $\prod_{i<j}(u_i-u_j)^2=v^3/2-27(\prod_i u_i)^2$ yields $|\prod_i u_i|\le v^{3/2}/(3\sqrt6)\le Tv/18$. Expanding both products gives
+
+$$
+(\sigma-x)(\sigma-y)(\sigma-z)\le\sigma^3/27-\sigma v/18,
+\qquad xyz\ge T^3/27-2Tv/9\ge0.
+$$
+
+Heron's identity now gives $\Delta^2\le CT^4(1-CT^2)$ for $C=4(1-6\nu)/27$. This bound increases in both $T$ and $C$ here since $C\tau^2<1/2$. Put $U=\tau^2(1/3+\nu)$ and $D=\sqrt{C\tau^4(1-C\tau^2)}$. The scalar part of the three face gains multiplied in order is at most
+
+$$
+G(t,\nu)=4t^3-3t+2t(1-t^2)U+(1-t^2)^{3/2}D.
+$$
+
+Indeed the sum of the three pairwise axis cosines is $3-2(x^2+y^2+z^2)$ and the signed determinant term is at most $s^3\Delta$. At fixed $\nu$, the second derivative of $G$ in $t$ equals $6t(4-2U)+3D(2t^2-1)/\sqrt{1-t^2}>0$ because throughout $[11/30,7/12]$ we have $U<3/5$, $D<1$ and $\sqrt{1-t^2}>4/5$. It suffices to check the two endpoints. The accompanying rational replay partitions $[0,1/6]$ into 32 equal closed intervals for $\nu$, takes the larger $\tau$ and $C$ on each interval, and verifies $G<-2/5$ at each endpoint in $t$ by squaring the positive remaining margin. Every face has scalar part at least $\cos e>-2/5$. This proves $W_f<3/5$.
+
+**At a local maximum all four faces attain the defect.** Let $g$ be a local maximum of $R/e$ in the stated band with $k=R(g)/e(g)\ge c_*>3/5$. Suppose a face $f$ has defect less than $e$. For every face attaining $e$, move its unique edge shared with $f$ in the direction of the negative gradient of that face's angle, leaving all other edges fixed. The gradient in this edge block has norm one because quaternion multiplication and inversion are isometries and the angle lies in $(0,\pi)$. Each maximizing face contains exactly one moving edge. Along the resulting smooth path $g_h$ we have $e(g_h)=e(g)-h+o(h)$ for $h\downarrow0$, since the other faces start with strict gaps.
+
+Choose actual optimal potentials $y_h$ at $g_h$. Along a sequence $h\downarrow0$, compactness gives a limit $y$ that is optimal at $g$, by continuity of the six edge errors and their minimum worst value. For each edge $a$ tight at $(g,y)$ let $A_a$ denote its angular error derivative in the potential variables and $b_a$ its gain derivative in the reverse direction $-g'_0$. Its angular error $r$ is in $(0,\pi)$, so these derivatives exist. We have $|b_a|\le1$ on the moving edges of $f$ and $b_a=0$ elsewhere. Write $\mathcal A$ for the set of tight edges. There is a potential velocity $\xi$ such that
+
+$$
+A_a\xi+b_a<3/5\qquad(a\in\mathcal A).
+$$
+
+Otherwise separation of the affine space $(A_a\xi+b_a)_a$ from the open box $(-\infty,3/5)^{\#\mathrm{tight}}$ supplies normalized $w_a\ge0$ with $\sum w_a A_a=0$ and $\sum w_a b_a\ge3/5$. This is a stress, since all tight angular derivatives are the tight cosine derivatives times the same nonzero factor. But $\sum w_a b_a\le W_f<3/5$.
+
+Return from $g_h$ to $g$, changing $y_h$ by $h\xi$ in one local potential chart at $y$. On an edge tight in the limit, the error changes by $h(A_a\xi+b_a)+o(h)$ by continuity of its derivative. The other edges retain strict gaps. The resulting fit gives $R(g)\le R(g_h)+(3/5)h+o(h)$. Local maximality gives $R(g_h)\le k e(g_h)=R(g)-kh+o(h)$, contradicting $k>3/5$. Thus all four face angles are equal at $g$, allowing any multiplicity of optimal potentials.
+
+## E.8.1.15.6 Equal face defects and the sharp unrestricted coefficient
+
+**Four equal face defects.** Suppose that all four face angles equal $e$, with $\pi/2<e\le5\pi/8$. Put $k=\cos e=-\delta$. We construct four unit quaternion potentials satisfying
+
+$$
+ \cos R\ \ge\ \frac1{\sqrt3}-\sqrt{\frac{24}{125}}\,\delta
+ \ >\ \cos(c_*e).
+$$
+
+First choose a gauge suited to opposite edges. Normalize the spokes and let $A,B,C$ be the cyclic rim gains. Write $x=\operatorname{Re}(AB)$, $y=\operatorname{Re}(BC)$ and $z=\operatorname{Re}(CA)$. The imaginary parts of $A,B,C$ have squared norms $1-k^2$ and pairwise products $k^2-x,k^2-y,k^2-z$ in cyclic order. From $\operatorname{Re}(ABC)=k$, their signed determinant is $k(x+y+z-2k^2-1)$. Equating its square to their Gram determinant and expanding gives
+
+$$
+ (1+2k^2-x-y-z)^2=2(1-x)(1-y)(1-z).
+$$
+
+Choose three real numbers $d_{13},d_{12},d_{23}$ whose squares are $(1-x)/2,(1-y)/2,(1-z)/2$ respectively and whose product is $(1+2k^2-x-y-z)/4$. The identity allows these signs even when a factor vanishes. The symmetric matrix with diagonal $1$ and entries $d_{ij}$ has nonnegative principal minors of order two and determinant $1+2d_{12}d_{23}d_{13}-\sum_{i<j}d_{ij}^2=k^2$. Realize it by unit imaginary vectors $a_1,a_2,a_3$, choosing the ambient orientation so that $\det(a_1,a_2,a_3)=k$. Set
+
+$$
+ g_{0i}=-a_i,\qquad (g_{12},g_{23},g_{31})=(-a_3,-a_1,-a_2).
+$$
+
+Normalizing these spokes gives rims $a_1a_3a_2,a_2a_1a_3,a_3a_2a_1$. Their four face cosines equal $k$ and their pair-product real parts are $1-2d_{13}^2,1-2d_{12}^2,1-2d_{23}^2$. The normalized imaginary triple thus has the original Gram matrix and signed determinant. The isometry of its span extends to a proper rotation (use the orthogonal complement if the span has dimension below three). Quaternion conjugation realizes this rotation, proving gauge equivalence. For any positively oriented orthonormal frame $(b_1,b_2,b_3)$ in imaginary space, use the potentials $(1,-b_1,-b_2,-b_3)$ in the displayed gauge. The two opposite edges of type $i$ both have cosine $a_i\cdot b_i$. For instance $(0,3)$ has cosine $a_3\cdot b_3$, and $(1,2)$ gives $\operatorname{Re}(b_1a_3b_2)=a_3\cdot(b_1\times b_2)=a_3\cdot b_3$.
+
+Let $O\in\mathrm{SO}(3)$ have columns $b_i$ and put $q_i(O)=a_i\cdot b_i$. For probability weights $w=(w_1,w_2,w_3)$ define $F(w)=\max_O\sum_iw_iq_i(O)$ and take a minimizing $w$ with $f=F(w)$. The compact convex hull of the score triples meets $[f,\infty)^3$. Otherwise strict separation would give a nonnegative normal, normalized to sum one, whose maximum weighted score was below $f$. At the minimizing weights, a convex combination in this intersection uses maximizing frames only, and its $i$th score equals $f$ whenever $w_i>0$.
+
+Put $M=[w_1a_1,w_2a_2,w_3a_3]$. Its singular values are $\lambda\ge\mu\ge\nu\ge0$ and $F(w)=\max_O\operatorname{tr}(O^TM)$. Since $|\det(a_1,a_2,a_3)|=\delta<1$, some two columns $a_i,a_j$ have nonzero inner product. Giving each weight $1/2$ yields $F(w)<1$ because an orthonormal frame cannot match both exactly. At a vertex of the simplex $F=1$, so the minimizing $M$ has rank at least two by $\delta>0$. Write $M=US$ with $S=(M^TM)^{1/2}$ and $\det U=-1$ (choose the sign in the null direction at rank two). For $H=U^TQ$, choose a unit $n$ with $Hn=-n$. On $n^\perp$ the map $H$ is a planar rotation of angle $\theta$. Its trace pairing with $S$ is
+
+$$
+ \operatorname{tr}(H^TS)=-n^TSn+\cos\theta\,(\operatorname{tr}S-n^TSn).
+$$
+
+The coefficient of $\cos\theta$ is positive. Thus $f=\lambda+\mu-\nu$, and every maximizing frame is $U(I-2nn^T)$ for $n$ in the $\nu$-eigenspace of $S$. If $\mu>\nu$, this frame is unique, so each of its scores is at least $f$ by the convex combination above. Here
+
+$$
+ f^2\ge\sum_iw_i^2-2\mu\nu
+ =\sum_iw_i^2-\frac{2\delta w_1w_2w_3}{\lambda}
+ \ge \frac13-\frac{2\delta}9 .
+$$
+
+Indeed $\lambda\ge\max_i w_i$, and the two remaining weights have sum at most $2/3$. Using $\sqrt{1-2\delta/3}\ge1-2\delta/3$ and $2/(3\sqrt3)<\sqrt{24/125}$ gives the required cosine bound.
+
+If $\mu=\nu$, rank at least two implies $\nu>0$, so all weights are positive. The case $\lambda=\nu$ would force the columns of $M$ to be orthogonal and $\delta=1$. Write $S=\lambda[\rho I+(1-\rho)vv^T]$ with $v$ unit and $\rho=\nu/\lambda\in(0,1)$. Now $f=\lambda$. In the convex combination of maximizing frames write $N$ for a reflection normal, so $N\perp v$, and put $h_i=\mathbb E N_i^2$. The diagonal of $O^TM=(I-2NN^T)S$ has entries $w_iq_i(O)$. As all three average scores are $\lambda$, we obtain
+
+$$
+ 2\rho h_i=\rho+(1-\rho)v_i^2-w_i,\qquad \sum_i h_i=1 .
+$$
+
+The numbers $|v_i|\sqrt{h_i}$ satisfy the triangle inequalities by the $L^2$ triangle inequality applied to $\sum_i v_iN_i=0$. Also $\sum_i v_i^2h_i\le1/2$. Indeed the positive and negative terms $v_iN_i$ each have total absolute value at most $1/2$ by Cauchy–Schwarz, and the sum of squares in each group is at most $1/4$.
+
+To produce a single frame, put $C_i=\rho(1-\rho)w_i+(1-\rho)^2v_i^2/4$ and $B_i(y)=|v_i|\sqrt{h_i+C_i y^2}$. Choose signs $\epsilon_i$ with a minus sign at a largest $B_i(1)$ and plus signs elsewhere. At $y=0$ the signed sum is nonnegative by the triangle inequalities. At $y=1$ it is at most $\min_i B_i(1)$, which is at most $(1+\rho)/2$ because
+
+$$
+ \sum_i B_i(1)^2\le \tfrac12+\rho(1-\rho)+(1-\rho)^2/4
+ \le 3(1+\rho)^2/4 .
+$$
+
+Continuity gives $y\in[0,1]$ with $\sum_i\epsilon_i B_i(y)=(1+\rho)y/2$. Set
+
+$$
+ n_i=-\frac{1-\rho}{2}yv_i+\epsilon_i\operatorname{sgn}(v_i)\sqrt{h_i+C_i y^2},
+ \qquad \operatorname{sgn}(0)=1 .
+$$
+
+Then $u=v\cdot n=\rho y$. Squaring after moving the linear term to the other side gives $\rho n_i^2+(1-\rho)uv_i n_i=\rho h_i+(1-\rho)w_i u^2$. Summing shows $\|n\|=1$. Substitution in the diagonal of $(I-2nn^T)S$ now gives the same three scores $q_i=\lambda[1-2(1-\rho)u^2]\ge\lambda(1-2\rho^2)$ for the proper frame $U(I-2nn^T)$.
+
+Put $s=\rho^2$ and $t_i=w_i/\lambda$. Taking the absolute determinant and the squared Frobenius norm of $M/\lambda$ gives $s=\delta t_1t_2t_3$ and $\sum_i t_i^2=1+2s$. Hence $s\le\delta((1+2s)/3)^{3/2}$. The function $s/((1+2s)/3)^{3/2}$ is strictly increasing on $(0,1)$ and its value at $1/10$ is $\sqrt{5/32}>\sin(\pi/8)\ge\delta$. Therefore $s<1/10$ and $s\le(2/5)^{3/2}\delta$. From $\sum_iw_i=1$ we have $\lambda\ge[3(1+2s)]^{-1/2}$. Using $(1+2s)^{-1/2}\ge1-s$ in the three scores gives
+
+$$
+ q_i\ge\frac{1-3s}{\sqrt3}\ge\frac1{\sqrt3}-\sqrt{\frac{24}{125}}\,\delta .
+$$
+
+Finally $e=\pi/2+\arcsin\delta$ and $c_*e<\pi/2$ since $c_*<2/3$. The tangent bound for cosine at $r_*=c_*\pi/2$ gives $\cos(c_*e)\le1/\sqrt3-c_*\sqrt{2/3}\,\delta$. Since $c_*>3/5$ and $6/25>24/125$, the constructed edge cosines strictly exceed $\cos(c_*e)$ for $\delta>0$. Undoing the gauge supplies the four potentials for the given assignment.
+
+**The global maximum.** The cyclic quarter turn $Q$ has $e=\pi/2$ and $R=r_*$. Its ratio is $c_*$. On the compact set of normalized rim triples with $\pi/2\le e\le5\pi/8$, the ratio $R/e$ is continuous. Its maximum is at least $c_*$ because this set contains $Q$. The acute bound in Section E.8.1.15.3 and the strict high-defect bound in Section E.8.1.15.4 show that this maximum is the unrestricted supremum.
+
+If the maximum exceeded $c_*$, or if it equaled $c_*$ at a positive-defect assignment outside the gauge class of $Q$, the preceding bounds and their equality cases would give a global maximizer outside that class with $\pi/2<e<5\pi/8$. As a local maximizer it would have four equal face defects by Section E.8.1.15.5. The proper frame constructed above gives $R<c_*e$ at every such assignment, a contradiction. Thus $C_{\mathrm{SU}(2)}(K_4)=c_*$. Section E.8.1.15.2 gives the larger coefficient $\alpha$ even when the exact edge may be selected after the gains are known. Both coefficients are attained at positive defect exactly on the cyclic quarter-turn gauge class.
