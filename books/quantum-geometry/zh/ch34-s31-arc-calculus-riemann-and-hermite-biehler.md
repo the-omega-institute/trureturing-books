@@ -325,7 +325,7 @@ $$
    * 反之，若在 $\delta = 0.20,\; \gamma_0 = \gamma_1$ 处反事实注入上述离轴四元组因子，其右半带零点 $\rho_+ = 0.70 + \hat{\mathbf{i}}\gamma_1$ 恰好落入 $\mathcal{R}(+0.10)$ 腹地，立刻激发出 $2\pi \approx \mathbf{6.2831853072}$ 的非零涡旋（$N = \mathbf{1}$）。上表的 $\Delta_{\epsilon,\mathrm{rogue},4}^{\mathrm{HB}}(0.10, \gamma_1) = -4.78267581\times 10^{-7} < 0$ 是单独的四元组因子在左墙 $u_0 = 0.10$ 处的双壳差；乘上 $\xi$ 之后，由于 $\xi$ 自己的零点 $\frac{1}{2} + \hat{\mathbf{i}}\gamma_1$ 也在这一高度，同一点的径向斜率反而为正，负坡只出现在约 $0.1155 < u < 0.20$ 一段（`NUM`）。正如第 31.3.3 节的反证所说，负坡必然出现在 $(0, \delta)$ 的某处，但不必出现在每一处。
 :::
 
-由 [@conj-riemann-hypothesis] 和第 34.31.3 节等价式的正向推导，径向单调性在所有高度都成立。下面另给一个有限高度的论证，它利用已发表的数值验证，将每个假想的离线零点 $\rho$ 与其镜像 $1-\overline\rho$ 配对。
+由 [@conj-riemann-hypothesis] 和第 31.3.3 节等价式的正向推导，径向单调性在所有高度都成立。下面另给一个有限高度的论证，它利用已发表的数值验证，将每个假想的离线零点 $\rho$ 与其镜像 $1-\overline\rho$ 配对。
 
 ::: {.remark #rem-ch34-radial-lock-pair-disks title="径向单调的无条件窗口：一对离线零点只在一个圆盘内产生负坡（手工推导，依赖文献结果）"}
 **手工推导**，依赖三项文献结果（未在本书形式化）：$\xi$ 的阿达马乘积，即 $\frac{\xi'}{\xi}(s)=\sum_\rho\frac{m_\rho}{s-\rho}$ 按 $\{\rho,1-\rho\}$ 成对求和（第 31.3.2 节所引 Davenport 第 12 章）；D. Platt, T. Trudgian, *The Riemann hypothesis is true up to $3\cdot10^{12}$*, *Bull. London Math. Soc.* **53**, 792–797, 2021（DOI [10.1112/blms.12460](https://doi.org/10.1112/blms.12460)）：满足 $0<\gamma\le3\cdot10^{12}$ 的零点 $\beta+i\gamma$ 都有 $\beta=\tfrac12$（严格区间算术）；M. J. Mossinghoff, T. S. Trudgian, A. Yang, *Explicit zero-free regions for the Riemann zeta-function*, *Res. Number Theory* **10**, 论文号 11, 2024（DOI [10.1007/s40993-023-00498-y](https://doi.org/10.1007/s40993-023-00498-y)）：$\lvert t\rvert\ge2$ 时，$\zeta(\sigma+it)$ 在 $\sigma\ge1-\dfrac{1}{5.558691\log\lvert t\rvert}$ 上不为零。
