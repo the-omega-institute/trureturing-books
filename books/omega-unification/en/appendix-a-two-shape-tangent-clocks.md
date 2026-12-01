@@ -106,6 +106,26 @@ The function $z/\sinh z$ decreases strictly for $z>0$ since $z\cosh z-\sinh z$ h
 
 There is an exact endpoint test for a `MODEL` with random directions. At each point on the sphere, choose the next tangent direction with zero conditional mean and take a fixed angle $a$ for every step. The conditional mean of the next position is $\cos a$ times the present position. After $N$ steps the mean projection onto the initial position is $(\cos a)^N$. Hence setting $\cos a=\exp[-t/(KN)]$ for $K>0$ gives an accumulated clock reading exactly $t$ and a mean endpoint projection exactly $\exp(-t/K)$ for every $N$. The zero conditional mean of the tangent direction is a physical hypothesis that can be tested separately.
 
+<a id="ou-native-bridge-free-pinned-cut"></a>
+
+**Does cutting a random loop at its midpoint give the same path integral as requiring that midpoint to pass through a marked position?** Use the [tangent-plane Brownian bridge and its area readout](#ou-native-brownian-bridge-area). Let the diffusion duration be $T$, put $h=T/2$, and take $X=\Sigma^{1/2}B$ with $\Sigma$ positive definite, where $B$ is a standard planar Brownian bridge from the origin back to the origin. A zero ordinate $\gamma>0$ and a nonzero gain $g$ give the phase $e^{ig\gamma\mathcal A}$ of the signed area $\mathcal A=\frac12\int(X_1\circ dX_2-X_2\circ dX_1)$. Write $u=|g\gamma| h\sqrt{\det\Sigma}/2$, $F(u)=u/\sinh u$ and $a=u\coth u>1$.
+
+`ARGUED` Given midpoint $X_h=x$, let $y=\Sigma^{-1/2}x$. The two legs are independent endpoint bridges. Lévy's conditional area formula gives the mean phase of the first leg as $F(u)\exp[-|y|^2(a-1)/(2h)]$. The second leg is the time reversal of a bridge of that same kind. Its area changes sign and its mean phase equals the same real number. Multiplying the leg means and integrating over the midpoint recovers the original loop. Indeed, $B_h$ has covariance $(h/2)I$, so $V=|B_h|^2/h$ is exponential with mean one. Hence
+
+$$
+\mathbb E e^{ig\gamma\mathcal A}
+=F(u)^2\int_0^\infty e^{-(a-1)v}e^{-v}dv
+=F(u)^2/a=F(2u).
+$$
+
+Requiring the midpoint to return to the origin gives the conditional reading $F(u)^2$. Its value at a probability-zero point is specified by the continuous family of endpoint bridges. A finite aperture accepts only paths with $V\le s$, for $s>0$. Its acceptance probability is $1-e^{-s}$ and its conditional mean phase is
+
+$$
+F(2u)\frac{1-e^{-as}}{1-e^{-s}}.
+$$
+
+At $u=\log2$, integration over all midpoints gives $16\log2/15$, while a fixed midpoint at the origin gives $16(\log2)^2/9$. Both preparations have the same endpoints and the same native elapsed time defined by quadratic variation. Selecting a midpoint changes the area distribution. Here the phase average uses the specified Brownian bridge probability. Diffusion duration and light propagation time along a guide are separate readings. [Lévy's conditional area formula, §1.3](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf)
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
