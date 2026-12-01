@@ -332,6 +332,65 @@ $$
 
 where the quadratic term comes from exactly two mismatches. The optimal source-phase center cut loses $4s^2\sum_{p<q}\lambda_p\lambda_q+O(s^3)$ relative to full calibration, so the forward-word restriction costs that much again relative to the center cut. These coefficients describe the folded Haar calibration. The earlier finite-window estimate uses classical RH to control zero sampling. [Full calibration and the finite-window estimate](#ou-poisson-word-height-sign-calibration)
 
+### The Folded-Bin Spectrum and Optimal Parity at Small Offsets {#ou-poisson-word-folded-bin-spectrum}
+
+`ARGUED` Take six independent Haar phases and equal sign priors. The encoder sees only $V_+$ and the decoder retains the source word $U$. At depth $d\ge1$, put $n=2^{d+1}$ and $N=n/2$. After averaging over $U$, each folded coordinate of $V_+$ is uniform on $0,\ldots,N-1$. For prime $p$, going from the forward phase to the backward phase means moving back $2n\lambda_p s=a_p+\beta_p$ cells, with $a_p$ integral and $0\le\beta_p<1$. Given forward bin $u$, the two original cells $u,n-1-u$ are equally likely, with uniform position inside each. Fractions $1-\beta_p,\beta_p$ land respectively $a_p,a_p+1$ cells back. Reduce $k$ modulo $n$ to $0,\ldots,n-1$ and write $b(k)=\min(k,n-1-k)$. Reflection interchanges the two original cells, giving the transition operator
+
+$$
+A_j h(u)=\tfrac12[h(b(u+j))+h(b(u-j))],\qquad
+K_p=(1-\beta_p)A_{a_p}+\beta_p A_{a_p+1}.
+$$
+
+At the endpoints $b(-1)=0$ and $b(N)=N-1$, so crossing a fold can preserve the bin. Extending $\phi_\ell(u)=\cos(2\pi\ell(u+1/2)/n)$ by reflection through $b$ gives the same periodic cosine. Cosine addition gives $A_j\phi_\ell=\cos(2\pi\ell j/n)\phi_\ell$. Fourier orthogonality on the circle gives an orthogonal basis of $N$ folded modes (DCT-II), indexed by $0\le\ell<N$. Independence gives the full-word operator $K=\bigotimes_p K_p$. Its least eigenvalue is the minimum over all products of coordinate eigenvalues,
+
+$$
+\begin{aligned}
+\eta_{p,\ell}&=(1-\beta_p)\cos(2\pi\ell a_p/n)+\beta_p\cos(2\pi\ell(a_p+1)/n),\\
+\mu_{\boldsymbol\ell}&=\prod_p\eta_{p,\ell_p},\qquad m=\min_{\boldsymbol\ell}\mu_{\boldsymbol\ell}.
+\end{aligned}
+$$
+
+In the uniform word inner product, $\langle f,Kf\rangle=\mathbb E[f(V_+)f(V_-)]$. By the preceding decision rule, a deterministic sign encoding $f$ has accuracy $(3-\langle f,Kf\rangle)/4$. Since $\|f\|=1$, we have $P_{\rm word}\le(3-m)/4$, with equality exactly when the least eigenspace contains a function taking values $\pm1$ at every word. A private channel is a mixture of deterministic tables, so convexity of Bayes accuracy gives the same optimum. For $d\ge2$, if every $a_p=0$ and $0<\beta_p<1/2$, each coordinate spectrum is positive and strictly decreasing in $\ell$. The unique least mode uses $\ell=N-1$ in every coordinate. Its factors have varying modulus $|\phi_{N-1}(u)|=|\sin(\pi(u+1/2)/N)|$, so no multiple of their product is sign-valued and the bound is strict. [Forward-word decision rule](#ou-poisson-word-forward-two-label-spectrum)
+
+Now suppose every $a_p=0$ and $0<\beta_p<1$. Each changed coordinate traverses one neighboring edge. Write $J$ for the number changed, $P(u)=(-1)^{\sum_p u_p}$ for bin parity and $g=fP$. The cut mass $C(f)=\Pr[f(V_+)\ne f(V_-)]$ satisfies
+
+$$
+C(f)-C(P)=\mathbb E\!\left[(-1)^J\mathbf 1_{\{g(V_+)\ne g(V_-)\}}\right].
+$$
+
+Starting at $V_+$, update coordinates to their $V_-$ values in a fixed order. If $J$ is even and the endpoint values of $g$ differ, the path crosses at least one edge on which $g$ changes. Fix such an oriented edge along coordinate $i$, with other coordinates $x_j$ at this step. The prescribed move in coordinate $i$ has mass $\beta_i/(2N)$. Let $\deg(x)$ count the neighbors of a bin, one at an endpoint and two in the interior. For coordinate $j$, the mass of a change with specified endpoint $x$ is $c_j(x)=\beta_j\deg(x)/(2N)$, and the mass of a hold there is $h_j(x)=1/N-c_j(x)$. Both orientations of each neighboring pair have equal mass, so these formulas apply whether the path uses the initial or final value.
+
+Changing only $i$ loses $w=\beta_i\prod_{j\ne i}h_j(x_j)/(2N)>0$ at this edge. An even-length path through it changes an odd subset of the other coordinates. By independence the total mass of these paths divided by $w$ is the sum over odd subsets of $\prod_{j\in S}c_j(x_j)/h_j(x_j)$. Put $t_j=\max_x c_j(x)/h_j(x)$. For $N\ge3$ this is $t_j=\beta_j/(1-\beta_j)$, and for $N=2$ it is $t_j=\beta_j/(2-\beta_j)$. A sufficient condition is therefore that for every $i$,
+
+$$
+\sum_{\substack{S\subseteq\{j:j\ne i\}\\ |S|\ {\rm odd}}}\prod_{j\in S}t_j<1.
+$$
+
+If $g$ is nonconstant, the connected grid has an edge on which it changes. Summing over all such oriented edges bounds the even-step gain strictly below the single-step loss. Thus the only optimal encodings are $\pm P$. A private channel with a randomized row puts positive weight on two tables differing only at that row, so at least one is suboptimal. For example, $0<s<1/(14n\max_p\lambda_p)$ suffices. Each of the five other coordinates has $t_j\le1/6$, so the odd-subset sum is at most $5/6+10/6^3+1/6^5<1$.
+
+Coordinates change independently with probabilities $\rho_p=\beta_p(1-1/N)=2(n-2)\lambda_p s$. Full calibration distinguishes the words when $J>0$, and parity distinguishes them when $J$ is odd. Wherever parity is optimal in this regime, the loss is exactly half the probability of a positive even count. At fixed depth as $s\downarrow0$, exactly two changes give the leading term
+
+$$
+P_{\rm full}-P_{\rm word}=\tfrac12\Pr[J\in\{2,4,6\}]
+=2(n-2)^2s^2\sum_{p<q}\lambda_p\lambda_q+O_d(s^3).
+$$
+
+For a source-phase reference the center cut is optimal at every source word for sufficiently small offsets. A source bin has $2-2/N$ neighbors on average, so the earlier $e_p$ has mean $\bar e_p=(n-2)\lambda_p s$. Independence of source bins gives the mean center-cut loss $P_{\rm full}-P_{\rm phase}=[1-2\prod_p(1-\bar e_p)+\prod_p(1-2\bar e_p)]/2$. Its quadratic coefficient is half that of the forward-word loss. [Source-phase center cut](#ou-poisson-word-height-reference-two-label-cut)
+
+At depths two and above the gap to the spectral bound is already linear. Put $r=2(1-1/N)$ and $h=1+\cos(\pi/N)$. On the explicit interval above, parity has correlation $\prod_p(1-r\beta_p)$ and $m=\prod_p(1-h\beta_p)$. Together these give
+
+$$
+\begin{aligned}
+\frac{3-m}{4}-P_{\rm word}
+&=\tfrac14\left[\prod_p(1-r\beta_p)-\prod_p(1-h\beta_p)\right]\\
+&=\tfrac14(h-r)\sum_p\beta_p+O_d(s^2).
+\end{aligned}
+$$
+
+For $d\ge2$, strict concavity of cosine on $[0,\pi/2]$ gives $h>r$. [Gap to the spectral bound](https://github.com/the-omega-institute/trureturing-books/issues/4755#issuecomment-7295658025)
+
+These identities use product Haar measure. For a finite zero window, the earlier joint-law estimate for the three words uses classical RH. Under either phase law, conditioning a source-phase label on the three words reproduces its report law. Both optimizations can therefore use the same class of rules. Each fixed rule has a $[0,1]$-valued payoff on the three words, so total variation error $\epsilon$ changes each optimum by at most $\epsilon$. Resolving the quadratic term requires only $\epsilon=o((n-2)^2s^2)$. [Finite-window calibration](#ou-poisson-word-height-sign-calibration)
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
