@@ -236,7 +236,7 @@ $$
 
 <a id="ou-native-hopf-full-poisson-spectrum"></a>
 
-**同一套球面导路能否逼近全部零点纵坐标上的平均相位？** `MODEL` 固定桥时长 $T>0$、已标定增益 $g\ne0$ 和泊松宽度 $w>0$。独立于随机桥抽取带符号的零点纵坐标 $\Gamma=\gamma$，每个纵坐标的归一化权重正比于 $(w^2+\gamma^2)^{-1}$，两种符号及重数均计入。[书中冻结的经典 RH 声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出临界线上的纵坐标。对所有标签使用相同的球极投影尺度 $\rho$ 与 $n$ 个时间段。记 $\delta=2\rho^2$，将 $|g\gamma|/\delta$ 舍入最近整数 $m_\gamma$，等距时采用固定规则。读出纤维回返 $P_{\rho,n}$ 的 $\operatorname{sgn}(g\gamma)m_\gamma$ 次幂。目标是总体均值 $\mathbb E_\Gamma F(T|g\Gamma|/2)$，其中 $F(z)=z/\sinh z$、$F(0)=1$。
+**同一套球面导路能否逼近全部零点纵坐标上的平均相位？** `MODEL` 固定桥时长 $T>0$、已标定增益 $g\ne0$ 和泊松宽度 $w>0$。独立于随机桥抽取带符号的零点纵坐标 $\Gamma=\gamma$，每个纵坐标的归一化权重正比于 $(w^2+\gamma^2)^{-1}$，两种符号及重数均计入。由[书中冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\zeta$ 的每个非平凡零点的实部都等于 $1/2$。制备按上述权重抽取这些零点的虚部。对所有标签使用相同的球极投影尺度 $\rho$ 与 $n$ 个时间段。记 $\delta=2\rho^2$，将 $|g\gamma|/\delta$ 舍入最近整数 $m_\gamma$，等距时采用固定规则。读出纤维回返 $P_{\rho,n}$ 的 $\operatorname{sgn}(g\gamma)m_\gamma$ 次幂。目标是总体均值 $\mathbb E_\Gamma F(T|g\Gamma|/2)$，其中 $F(z)=z/\sinh z$、$F(0)=1$。
 
 `ARGUED` 对每个标签，[逐边相位误差界](#ou-native-hopf-polygon-martingale)将读数均值与平面多边形均值 $F_n(Tm_\gamma\delta/2)$ 的差控制在 $\sqrt7\,m_\gamma\rho^4T^2+8e^{-1/(\delta T)}$ 内。随机桥的反射对称使两个符号对应的均值均为实数，零次幂精确等于一。频率舍入的代价至多为 $\delta\,\mathbb E|A_n|/2$，其中 $A_n$ 是多边形面积。给定节点，各小段的平均有向面积等于其弦段的有向面积。小段扣除线性插值后的桥波动均值为零，反射又使波动自身的面积变号。因此，对连续面积 $A$ 有 $A_n=\mathbb E(A\mid\text{节点})$。把[两个面积特征函数](#ou-native-bridge-polygon-area-spectrum)在零点展开，取其方差之差得
 $$
@@ -313,7 +313,7 @@ $$
 
 `ARGUED` 第一项来自 $H(kb)=Z_{kb}/(4kb)$。若仪器反而给每个已归一化的 $H(kb)$ 相同误差 $\epsilon_H$，这一项须换成 $\epsilon_H\sum|\mu(k)|$。后一有限和就是奇数无平方因子整数的个数。用 $|\mu(k)|=\sum_{d^2\mid k}\mu(d)$ 计数，主项为 $(K/2)\prod_{p>2}(1-p^{-2})=4K/\pi^2$，取整与级数截尾共给 $O(\sqrt K)$。分部求和随后给出带 $1/k$ 的和为 $(4/\pi^2)\log K+O(1)$。固定 $b$ 时，按固定读数单位令 $\epsilon\to0$，将奇数截点选在 $\log(1/\epsilon)/(ab)$ 附近，原始谱迹误差贡献和截尾之和为 $O(\epsilon\log\log(1/\epsilon))$。该界容许不同增益的测量误差相关。
 
-例如已在 $b,2b$ 得到带有绝对误差界 $D_b,D_{2b}$ 的两份 $G$ 估计，且 $\widehat G(2b)>D_{2b}$。把真实比值用下界 $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ 代入前述负对数表达式，即得到首个正纵坐标的上界。更高处的谱细节可以远小于仪器精度。在模型谱中增加一对纵坐标 $\pm Y$，所有 $b\ge b_0$ 的原始迹改变量都不超过 $2b_0Y/\sinh(b_0Y)$，它随 $Y$ 增大指数衰减。这是在给定观测精度下比较候选谱的方法；书中实际使用的黎曼零点由冻结输入指定。
+例如已在 $b,2b$ 得到带有绝对误差界 $D_b,D_{2b}$ 的两份 $G$ 估计，且 $\widehat G(2b)>D_{2b}$。把真实比值用下界 $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ 代入前述负对数表达式，即得到首个正纵坐标的上界。更高处的谱细节可以远小于仪器精度。在模型谱中增加一对纵坐标 $\pm Y$，所有 $b\ge b_0$ 的原始迹改变量都不超过 $2b_0Y/\sinh(b_0Y)$，它随 $Y$ 增大指数衰减。这是在给定观测精度下比较候选谱的方法。书中采用 $\zeta$ 的实际非平凡零点的虚部。由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，这些零点的实部等于 $1/2$。
 
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
 
