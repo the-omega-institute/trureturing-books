@@ -681,6 +681,17 @@ To bracket the jump on both sides one needs $\log m<g\pi$ and a budget strictly 
 
 For fixed $g,m$ in the interior, put $x=\log m/g$. Expanding the inverse clock gives $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$. At unit gain, three suitably timed returns can bracket the jump at $\log 23$, while $\log29>\pi$ exceeds the delay range for any number of returns. This last boundary comes from the instrument's principal-angle setting. [Frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
 
+`MODEL / ARGUED` The net rotation can also reveal an error in the orientation of the loops. Work below the principal-angle cap, so $U=Nf(T/N)\le\pi$. In a common frame let $\beta_j$ be the measured angle of loop $j$, and let $\alpha_j$ be the net angle after the first $j$ loops, with $\alpha_0=0$. Set $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$. Each $\delta_j$ is nonnegative by the triangle inequality. Their sum is $\sum_j\beta_j-\alpha_N\le U-\alpha_N$. The individual clock and shape losses can therefore use part of the same deficit budget.
+
+When $\alpha_{j-1}>0$, let $u$ denote the oriented rotation axis of the preceding product and $v$ that of the next loop. In the same frame their weighted disagreement is measured exactly by three angles,
+$$
+ w_j=\sin(\alpha_{j-1}/2)\sin(\beta_j/2)(1-u\cdot v)
+     =\cos(\alpha_j/2)-\cos((\alpha_{j-1}+\beta_j)/2).
+$$
+Put $w_j=0$ at a zero prefix angle. The scalar part of the product of the near-identity quaternion lifts gives the identity, since $\alpha_{j-1}+\beta_j\le U\le\pi$. Writing $x=(\alpha_{j-1}+\beta_j)/2$ gives $w_j=2\sin(x-\delta_j/4)\sin(\delta_j/4)\le(\delta_j/2)\sin(U/2)$. Consequently $2\sum_j w_j\le (U-\alpha_N)\sin(U/2)$. Measuring intermediate net angles locates the loss along the word. The weight becomes small if a loop angle or the preceding net angle is small.
+
+For two equal-cost isosceles loops with the same angle $\phi$ and oriented normals separated by $\psi$, the deficit satisfies $2\phi-\alpha_2\sim\tfrac12\tan(\phi/2)\psi^2$ as $\psi\to0$. This follows by substituting $u\cdot v=\cos\psi$ in the identity. At the rational corner $t=1/2$ the coefficient is $1/8$. Above two loops the normal appearing in $w_j$ is that of the entire preceding product.
+
 In the continuous control model allow each loop to start again at the common basepoint with its tangent plane and orientation freely chosen. At fixed total log time $t$, the attainable limiting frame rotations for shrinking right triangles are exactly those with principal angle at most $\min(\pi,t/(4K))$. For attainability choose $n$ equal-sided triangles with $4nT(a)=t$. Then $n\Phi\to t/(4K)$ since $\Phi\sim a^2/2$. In a common plane each loop orientation supplies either sign, so the total angles form a mesh of spacing $2\Phi$ on $[-n\Phi,n\Phi]$. Choosing the plane sets the desired rotation axis. Under a fixed physical time and the same constant arc speed, the total traversed length is bounded. If all legs shrink, $\sum\Phi\to0$, since each $\Phi$ is bounded by a constant times the largest leg length times its loop perimeter. This leaves only the identity frame rotation in that limit.
 
 `ARGUED` Repetition tests extend to frame transports about different axes. For two proper rotations $A,B$ let $D(A,B)=\|A-B\|_{\rm F}/8$, the root-mean-square difference of their labeled returns. Repeating each route with its own transport gives $A^k$ or $B^k$. Two and three repetitions satisfy the sharp bound
