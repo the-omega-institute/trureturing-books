@@ -452,6 +452,19 @@ $$
 $$
 The first step uses the derivative bound of one for recovering $N=\sqrt{Y^2+\beta_1^2}$ from $Y$. Strong concavity gives $\kappa\operatorname{Var}(Y)/2\le f(\mathbb E Y)-\mathbb E f(Y)$, and the two mean bounds control the right side. The resulting mean-square rate difference is weighted by uniform angle on the outer circle. If $\eta_i=O(\eta)$ with the other scales and positive derivative bounds fixed, balancing the two terms gives a final dyadic radius of order $\eta^{1/3}$ and a root-mean-square error bound of order $\eta^{1/3}$.
 
+<a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
+
+**Can exact two-speed agreement on an arbitrary finite list of radii exclude a smooth, nonuniform lapse?** `ARGUED` If the apparatus records only the [difference at reunion](#mirror-s-arc-two-speed-all-radii), a smooth nonconstant $N$ can pass every test on the list. Write $M_s d=\mathbb E d(s\sin\Theta)$ for uniform angle $\Theta$. List all distinct radii occurring as $r$ or $r/2$ in decreasing order $s_1>\cdots>s_m>0$, and add $s_{m+1}=0$.
+
+First construct a smooth nonnegative even function $d$, zero near the center, with $M_{s_i}d=1$ for every listed radius. Start with an even cutoff $\chi$ that vanishes near zero and equals one outside a slightly larger neighborhood, with $0\le\chi\le1$. In each shell $s_{j+1}<|y|<s_j$ choose a nonzero smooth nonnegative even bump $u_j$ compactly supported inside the shell. The matrix $M_{s_i}u_j$ is upper triangular with positive diagonal. As the transition neighborhood shrinks, every $M_{s_i}\chi^2$ tends to one, so the corrections $\alpha_j$ obtained by solving this matrix system tend to zero. Take $d=\chi^2+\sum_j\alpha_j u_j$. The corrections are supported where $\chi=1$. For sufficiently small coefficients $d$ stays positive there and $\sqrt d$ is smooth everywhere.
+
+Set $a=\sqrt{1-\beta_1^2}$ and $f(z)=\sqrt{z^2-(\beta_2^2-\beta_1^2)}$. Put $q(t)=f(a)-[f(a+t)+f(a-t)]/2$. Strict concavity and analyticity give $q(t)=t^2h(t^2)$ with $h(0)>0$ and $h$ analytic near zero. On a small nonnegative interval the inverse $q^{-1}(z)$ is therefore $\sqrt z$ times a smooth function. For sufficiently small $\lambda>0$ take
+$$
+H(y)=\operatorname{sgn}(y)q^{-1}(\lambda d(y)),\qquad
+N(y)=\sqrt{\beta_1^2+(a+H(y))^2}.
+$$
+The odd function $H$ vanishes near the center and is smooth, $N(0)=1$, and $N>\beta_2$ can be maintained. At the first speed the mean rate on every listed circle is $a$. At the second speed the even part of the rate is $f(a)-\lambda d(y)$, giving mean $f(a)-\lambda$ on each circle. Every radius test takes the difference of two such means. All clock differences at both speeds consequently vanish. The absolute mean at the second speed lies $\lambda$ below its central calibration, supplying a measurement that reveals the spatial variation in this example.
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
