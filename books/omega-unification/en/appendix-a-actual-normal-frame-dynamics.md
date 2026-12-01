@@ -517,6 +517,31 @@ $$
 $$
 If each of the two readings has additive error of magnitude at most $\eta$, deterministic separation for the optimal design holds exactly when $2\eta<\chi_{\max}(w)$. The two reports can coincide at equality.
 
+### Recovering the tip scale ratio from actual transport {#ou-body-intrinsic-tip-ratio-inverse}
+
+`ARGUED` In the meridian-middle tip family with equal leading normal lengths, normalize the meridian displacement to one and put $t=a/b$, where the scaled endpoint latitudes satisfy $b=a+1$. Use the once-joined comparison with its angular leg last. Strict tangent bracketing holds for $0<t<t_0=\sqrt2-1$. The leading normal transverse coefficient is $C_0=1/(24\sqrt3)$ for every $t$ and both corner choices. The leading actual coefficient in the same endpoint-normal axis is
+
+$$
+C_\pm(t)=C_0\pm\frac{H(t)}{12\sqrt3},\qquad
+H(t)=\left[\frac{1+t}{2(1-t)}-\frac{t\log(1/t)}{(1-t)^2}\right]
+(1+t)\sqrt{2-(1+t)^2}.
+$$
+
+The sign distinguishes the two corner locations. The coefficient determines $t$ uniquely on either branch, and the two open coefficient ranges are disjoint. The two leading normal angles of the one-join comparison can vary through the angular length condition. The common endpoint normal clock and the leading actual meridian length alone do not determine $t$.
+
+Indeed the length match fixes final angular length $v=1+t$. Its two orthogonal angular components give determinant magnitude $v\sqrt{2-v^2}$. The mixed-area term for the varying-latitude edge is the difference $D=(a+b)/2-\mu(a,b)$, which gives the bracketed factor. Write $u=T-a$ so $0\le u\le1$. Then $D=1/2-\mathbb E_a[u]$ for the probability weight proportional to $(a+u)^{-2}$. Differentiating with respect to $a$ gives the derivative of $\mathbb E_a[u]$ as the covariance of $u$ and $-2/(a+u)$, which is strictly positive. The two factors are increasing functions of $u$, so the covariance is half the positive mean of the product of their differences on two independent draws. Thus $D$ decreases strictly. The other factor decreases strictly since its square is $1-((1+t)^2-1)^2$. Consequently $H$ decreases from $1/2$ to zero, with strictly negative derivative throughout the branch.
+
+For the lower endpoint and the upper endpoint respectively, expansion gives
+
+$$
+\begin{aligned}
+\tfrac12-H(t)&=t\log(1/t)-t+O(t^2\log(1/t)),\\
+H(t)&=2^{5/4}D(t_0)\sqrt{t_0-t}+O((t_0-t)^{3/2}).
+\end{aligned}
+$$
+
+These laws describe the inverse resolution of the limiting coefficient. A coefficient difference $e\downarrow0$ from the extreme at $t=0$ gives $t\asymp e/\log(1/e)$. A difference $e$ from the common value at $t=t_0$ gives $t_0-t\asymp e^2$. The branch sign is retained by the signed difference from $C_0$. These inversions refer to the limiting coefficients of an equal-time family with fixed $t$ before taking the Cayley scale to zero.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
