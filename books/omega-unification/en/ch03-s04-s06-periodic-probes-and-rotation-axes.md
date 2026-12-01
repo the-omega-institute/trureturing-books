@@ -302,6 +302,17 @@ This compares the signed connection integral and the spectral loss at that speci
 
 `CERT` At $t=g=1/2$ the two delays are $u=1/\sqrt5$ and $w=\sqrt8/5$, both below $\log2$. Substitution in the elementary half-width solution with $200$-bit interval arithmetic gives $0.77091<\Delta<0.77092$, $-0.26170<D'(u)<-0.26169$ and $1.89257<D'(w)<1.89258$. Here $0.47478<J<0.47479$ and the common logarithmic time is $K\log(25/9)$. As $t$ increases locally at fixed gain both delays increase, since $\ell$ increases in the acute range. Each separate leg reading therefore decreases while the direct reading increases. The same prescribed motion admits these opposite slopes in the stated detector model.
 
+`ARGUED` The prime contribution can also be read at finite delay from a finite arithmetic sum. Keep $\eta=1/2$, $x=e^s>1$. Continue the elementary expression $G_0(s)=E(e^s)/(4e^{s/2})$ above to all $s>0$. It solves the smooth part of the differential equation throughout the positive half-line. At $s=\log n$ the [positive-delay explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives $ZF$ a slope jump of $\Lambda(n)/(2\sqrt n)$. The response to each jump vanishes up to its position and solves the homogeneous equation afterwards. Consequently
+$$
+ZF(s)-G_0(s)=\sum_{2\le n\le x}\frac{\Lambda(n)}{\sqrt n}\sinh\!\left(\frac{s-\log n}{2}\right)
+=\frac{1}{2\sqrt x}\sum_{2\le n\le x}\Lambda(n)(x/n-1).
+$$
+At each prime power the incoming summand starts at zero. On compact delay intervals the sum is finite. Subtracting the sum cancels every slope jump. Put $c_0=1-\gamma_{\rm E}-\log(2\pi)$. Both $ZF(s)$ and $G_0(s)$ have expansion $Z+(s/4)\log s-c_0s/4+o(s)$ at zero. The remaining homogeneous solution is $o(s)$ there, so both its coefficients vanish. This also bounds inversion on each interval between logarithms of consecutive prime powers. Four delays at one level would force at least three distinct zeros of $D'$ by Rolle's theorem, exceeding the two-zero bound above.
+
+Let $\psi(x)=\sum_{n\le x}\Lambda(n)$, with the value just after each jump. The rescaled difference $R(x)=2[ZF(\log x)-G_0(\log x)]/\sqrt x$ equals $\int_1^x\psi(t)t^{-2}\,dt$, since the integral of each summand begins at $n$. Thus $R$ is continuous and nondecreasing and $x^2R'_+(x)=\psi(x)$ for every $x>1$, including prime powers. The averaging that smooths the prime staircase is explicit, as is the one-sided derivative that recovers its jumps.
+
+For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
