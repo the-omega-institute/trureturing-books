@@ -148,7 +148,7 @@ This proves the lower bound proportional to $K$ at the physical cut of the palin
 
 Every block $R^{K+1}(X)$ contains $R^K(C)$ because each $R(X)$ contains $C$. In $W=D_{K+1}R^{K+1}(W)$, the initial word has length at most $(13/12)13^{K+1}$ and each subsequent block has length at most $13^{K+1}$. Every bond interval of length $4\cdot13^{K+1}$ therefore contains a whole block $R^{K+1}(X)$. After the initial word, it has room for the remainder of its first block and one complete next block. In an $N$-site chain, the sites from $\lceil N/3\rceil$ to $\lfloor 2N/3\rfloor$ contain at least $N/3-2$ bonds. Choose the largest $K$ for which $4\cdot13^{K+1}$ fits in those bonds. Then $K=\log_{13}N+O(1)$, and the cut from the contained palindrome lies in the middle third. Also, for any sufficiently large even $N$, taking the largest $K$ with $13^K+1\le N$ yields $K=\log_{13}N+O(1)$. The occurrences of $R^K(C)$ arbitrarily far to the right allow an extension by $(N-N_K)/2$ sites on each end, giving a midpoint witness at some start for that length.
 
-At each prescribed start the next argument also gives an infinite sequence of half-lengths with bounded midpoint entropy. The prescribed prefixes of Appendix O.2.3 are treated in [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]. Lower bounds for other prescribed moving cuts and leading entropy coefficients remain open. See [@prob-ch39-p2e-fractal-horizon].
+At each prescribed start the next argument also gives an infinite sequence of half-lengths with bounded midpoint entropy. The prescribed prefixes of Appendix O.2.3 are treated in [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]. The even substitution levels have the coefficient computed in [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]. Lower bounds for other prescribed moving cuts and the coefficient at typical half-lengths remain open. See [@prob-ch39-p2e-fractal-horizon].
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-bounded-midpoints title="Bounded Midpoint Entropy on a Subsequence at Every Start"}
@@ -289,7 +289,7 @@ $$
 
 For a positive lower bound on the odd classes, apply the same two-site formula directly to the physical midpoint bond. Its hopping lies in $[\rho^2,1]$, and each adjacent hopping is at most one. For $1\le t\le2$, both self-energies are at most $1/t$. The denominator is at most $3^2+1=10$, giving a real resolvent entry across the bond of at least $\rho^2/10$. Its fixed positive sign makes the full integral at least $\rho^2/10$, giving $S_j\ge\rho^4/(50\pi^2)$.
 
-This classifies the prescribed even sizes at $s=0$, indexed by the substitution count $j$. The odd indices give a bounded subsequence and the even indices give a logarithmically growing subsequence. At typical physical half-lengths, logarithmic growth holds outside a power-saving exceptional set. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] The leading constants on the prescribed subsequences remain open. [@prob-ch39-p2e-fractal-horizon]
+This classifies the prescribed even sizes at $s=0$, indexed by the substitution count $j$. The odd indices give a bounded subsequence and the even indices give a logarithmically growing subsequence. At typical physical half-lengths, logarithmic growth holds outside a power-saving exceptional set. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] The two even residue classes have the common logarithmic coefficient computed below. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] Convergence of the unscaled entropy in the odd classes remains open. [@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-typical-midpoint-order title="Actual Midpoint Entropy Has Logarithmic Order at Typical Half-Lengths"}
@@ -383,4 +383,163 @@ $$
 $$
 
 At each start, the logarithmic order thus holds on a set of natural density one, and the exceptional fraction tends to zero uniformly over starts. In the tiles used to construct the bounded subsequences, the addresses that choose $A$ child $4$ or $8$ at every level contain no such hits. The bounded subsequences persist at every start. Whether $E_s(n)/\log n$ has a definite leading value on a density-one set, and what that value is, remain open. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-prefix-entropy-coefficient title="The Logarithmic Midpoint Entropy Coefficient of the Prescribed Tribonacci Prefixes"}
+**Manual derivation.** Fix $0<\rho<1$. Take the actual half-filled open chain starting at $s=0$, with hopping magnitudes $(\rho^2,\rho,1)$ and even site count $N_j=2\lfloor|\sigma^j(A)|/2\rfloor$. Let $S_j$ be its entropy across the physical midpoint and let $h(p)=-p\log p-(1-p)\log(1-p)$, with $0\log 0=0$. All logarithms are natural. Write $\Lambda=\beta^4$, with $\beta^3=\beta^2+\beta+1$, $\beta>1$, and set
+
+$$
+\gamma=1+2\rho^2,\qquad q=\gamma^{-1/2},\qquad
+\alpha=\rho q,\qquad a=\frac{1+q}{2},\qquad b=\alpha a,\qquad
+d=\sqrt{1-4b^2}.
+$$
+
+For $j=4(K+1)+r$, $r\in\{0,2\}$, both limits are
+
+$$
+\lim_{K\to\infty}\frac{S_j}{\log N_j}
+=\frac{1}{2\pi\log\Lambda}\int_0^{2\pi} h\!\left(\tfrac12+b\cos\theta\right)\,d\theta
+=\frac{\log(4/(1+d))-1+d}{\log\Lambda}.
+$$
+
+The proof keeps $\rho$ fixed and gives $S_j=K(2\pi)^{-1}\int_0^{2\pi}h(\tfrac12+b\cos\theta)\,d\theta+o_\rho(K)$.
+
+**Location of the finite-chain cut.** The substitution is $\sigma(A)=AB,\ \sigma(B)=AC,\ \sigma(C)=A$, with fixed word $W$ starting at $A$. Use $R(A)=ABACABABACABA,\ R(B)=ABACABACABA,\ R(C)=ABACABA$. With $P=R(C)$, one checks $\sigma^4(X)P=PR(X)$ on the three letters, so $W=P R(P)\cdots R^{K-1}(P)R^K(W)$. The midpoint address in the selected $R^K(B)$ tile repeats child $9$ for $r=0$ and child $1$ for $r=2$, with indices starting at zero. To verify the address, let $M$ have rows $(7,4,2),(6,3,2),(4,2,1)$, put $\ell_h=M^h(1,1,1)^{\mathsf T}$, and let $e_C=(0,0,1)$. The rows $v,u,w$ counting $\sigma^r(A)$, the prefix of $W$ before the selected $B$, and the prefix of $R(B)$ before the selected child are $((1,0,0),(3,1,1),(5,2,2))$ and $((2,1,1),(12,6,3),(1,0,0))$, respectively. The bond index is $x_K=\sum_{h=1}^K e_C\ell_h+u\ell_K+\sum_{h=0}^{K-1}w\ell_h$. Both rows satisfy $vM(M-I)=2(e_CM+u(M-I)+w)$, so $vM\ell_K-2x_K$ is constant in $K$, equal to $3$ and $2$, respectively. This gives $x_K=N_j/2-1$. The tile begins at $p_K=\sum_{h=1}^K e_C\ell_h+u\ell_K$. Since $u$ dominates the unit row for $B$, its last site is at most $2p_K\le N_j-2$. Positive letter weights $(1,\beta-1,\beta^{-1})$ multiply by $\Lambda$ under $R$. Thus $N_j\asymp\Lambda^K$ and $\log N_j=K\log\Lambda+O(1)$. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]
+
+Reflect the entire finite chain in the child-$9$ case. The tile images are palindromes, and reflection exchanges the two halves and preserves the singular values across the cut. In this orientation the address always repeats child $1$. For $k\le K-2$ the crossed level-$(k+1)$ $B$ tile follows an $A$ tile in the same $R^{k+2}(B)$ parent. At level $k$ the suffix and prefix at this junction are $\mathrm{ACABA}\mid\mathrm{ABACA}$. Deleting the two $A$ attachments of each flanking $C$ dimer leaves the bonds $BAAB$ on sites $-2,-1,0,1,2$ around that junction, with the cut in the span between $1$ and $2$. The attachments and their endpoints lie strictly inside the selected tile.
+
+**Zero-energy lifts and the five-site resolvent.** At level $k$ keep all sites outside the selected tile, its endpoints, and the junctions of its $R^k(X)$ spans. Write $L_k$ for the map that extends values at these sites by the zero-energy equations inside the spans. In a span with odd length and hoppings $u_i$, the lift from its left endpoint has coefficients obtained from $v_{2i+2}=-u_{2i}v_{2i}/u_{2i+1}$, with all odd coordinates zero. The signed hopping after elimination has magnitude given by the product of the even-indexed magnitudes divided by the product of the odd-indexed ones. Thus the hopping exponents at level $k$ are
+
+$$
+c_k=2k^2+4k,\qquad b_k=c_k+2k+1,\qquad a_k=b_k+1
+$$
+
+for $C,B,A$, respectively. Indeed the alternating counts in the three images give the recurrence $(7a_k-4b_k-2c_k,\,6a_k-3b_k-2c_k,\,4a_k-2b_k-c_k)$ from the initial $(2,1,0)$. At each step the removed pivot inside an image is an even path. Its parity block is bidiagonal, with diagonal magnitudes at least $\rho^{b_k}$ and shift norm at most $\rho^{a_k}$. Its inverse norm is at most $\rho^{-b_k}/(1-\rho)$.
+
+The lift columns have disjoint supports. Adjacent seeds have opposite parity, and each column extends only into its incident spans. The squared norm at an interior junction of types $U,V$ is $g_k(U,V)=1+h_k(U)+h_k(V)$, where $h_k(X)$ is the interior mass of the lift from either end of $R^k(X)$. Endpoint masses lie between $m_k/2$ and $M_k$, where $m_k=\min g_k,\ M_k=\max g_k$ over the nine pairs. In a single refinement from level $k+1$ to $k$, the unnormalized coefficients at the seed and offsets $\pm2$ have magnitudes $1,\rho,\rho$. The next pair within either incident image is $AC$, so every remaining nonzero coefficient has magnitude at most $\rho^{2k+3}$. There are at most ten such coefficients. Disjointness gives
+
+$$
+g_{k+1}(U,V)=g_k(A,A)+2\rho^2g_k(A,B)+r_k(U,V),
+\qquad 0\le r_k(U,V)\le 10\rho^{4k+6}M_k .
+$$
+
+Consequently $\gamma^k\le m_k\le M_k\le C_\rho\gamma^k$ by the convergent product of $1+10\rho^{4k+6}/\gamma$. The spread of $g_k$ is at most $10\rho^{4k+2}M_{k-1}$ for $k\ge1$. In particular $M_k/m_k=1+O_\rho(\rho^{4k+2})$, and $g_{k+1}(U,V)/g_k(U',V')=\gamma+O_\rho(\rho^{4k+2})$.
+
+Let $D_{\rm el}$ be the block on sites eliminated up to level $k$, and write the physical matrix $H$ in removed–retained order as $\bigl(\begin{smallmatrix}D_{\rm el}&E\\E^*&A_0\end{smallmatrix}\bigr)$. Its removed-block pivots are exactly the successive internal pivots above. Applying the block inverse formula at zero writes $D_{\rm el}^{-1}$ as the sum of the pivot inverses conjugated by the earlier lift columns restricted to the removed rows. Each conjugating map at level $\ell$ has squared norm at most $M_\ell$. Thus $\|D_{\rm el}^{-1}\|\le (1-\rho)^{-1}\sum_{\ell<k}M_\ell\rho^{-b_\ell}=O_\rho(m_k\rho^{-b_{k-1}})$. The exterior hoppings are retained in the Schur complement. Since the removed part of $L_k$ is $-D_{\rm el}^{-1}E$, its Gram matrix is $L_k^*L_k=I+E^*D_{\rm el}^{-2}E$. Set $V_k=L_k(L_k^*L_k)^{-1/2}$ and $T=(L_k^*L_k)^{-1/2}(A_0-E^*D_{\rm el}^{-1}E)(L_k^*L_k)^{-1/2}$. The normalized Schur matrix at $z=it$ is $T-z-z^2F^*(D_{\rm el}-z)^{-1}F$, with $F=D_{\rm el}^{-1}E(L_k^*L_k)^{-1/2}$ and $\|F\|\le1$. This follows by expanding $(D_{\rm el}-z)^{-1}$ through its linear term. Each frequency-dependent normalized lift differs from $V_k$ by at most $t\|D_{\rm el}^{-1}\|$. Since $\|(T-it)^{-1}\|\le1/t$, the resolvent identity bounds the difference of the two retained inverses by $2\|D_{\rm el}^{-1}\|$ when $t\|D_{\rm el}^{-1}\|\le1/2$. The direct removed-block inverse has norm at most $\|D_{\rm el}^{-1}\|$. Combining these bounds in the block inverse gives
+
+$$
+t\|(H-it)^{-1}-V_k(T-it)^{-1}V_k^*\|=O(t\|D_{\rm el}^{-1}\|).
+$$
+
+[@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+For one $C$ dimer let $f\asymp_\rho \rho^{c_k}/m_k$ be its normalized hopping magnitude and $D_A=O_\rho(\rho^{a_k}/m_k)$ bound its two attachments. Their coupling matrix $E_C$ has norm at most $D_A$, as the two attachments meet distinct exterior coordinates of that dimer. The isolated dimer inverse $B_C$ at $it$ has norm at most $1/f$. If $Y,Y_0$ are the complementary resolvent blocks with and without the attachments, then $Y-Y_0=Y_0E_CB_C E_C^*Y$. The mixed blocks have norms at most $D_A/(ft)$, and the change to the dimer block has norm at most $D_A^2/(f^2t)$, since $\|Y\|,\|Y_0\|\le1/t$. The resolvent error multiplied by $t$ is at most $D_A^2/(ft)+2D_A/f+(D_A/f)^2$. Use this twice to detach the flanking dimers. Only the columns at the two ends of the crossed span can straddle the physical cut, and both lie in the isolated five-site component. Hence that component supplies the entire lifted cross block after the detachment.
+
+Use $t_k=\rho^{c_k-k}/m_k$, $f_k=\rho^{b_k}/m_k$, and bands $\mathcal I_k=[t_{k+1},t_k]$ for $k_0\le k\le K-2$, with $k_0(\rho)$ fixed sufficiently large. The identities
+
+$$
+c_k-k-b_{k-1}=k+3,\quad a_k-c_k=2k+2,\quad
+2a_k-c_k-(c_{k+1}-(k+1))=k-1
+$$
+
+bound the scaled Schur and detachment errors by $O_\rho(\rho^{k-1})$. The physical complex cross resolvent has rank at most one. In the block equation for its left rows and right columns, multiplication by $H_L-it$ gives the product of the rank-one cut hopping with the right-right resolvent block, up to a minus sign. Here $H_L$ is the physical matrix restricted to the left half. Its real part has cross rank at most two, and the lifted five-site comparison has cross rank at most five. The real cross-block difference therefore has integrated trace norm $O_\rho((k+1)\rho^{k-1})$, using $\log(t_k/t_{k+1})=O_\rho(k+1)$.
+
+For the static five-site sign, gauge a physical site $x$ by $(-1)^{\lfloor x/2\rfloor}$, using the same sign on its seed coordinate. The raw harmonic coefficients become nonnegative. An odd span of length $\ell$ starting at $x$ has ungauged hopping sign $(-1)^{(\ell-1)/2}$ by direct elimination of its positive physical hoppings. Multiplying by the two endpoint gauges changes it to $(-1)^x$. Let $\epsilon_k$ be this sign at the first bond of the core, equivalently the parity sign at its center. The finer center is the coarser site $+1$, so $\epsilon_{k+1}=-\epsilon_k$. Set $g=g_k(A,B)$, $g_0=g_k(A,A)$, and $u_k=\rho\sqrt{g/g_0}$. All core junctions other than the center have squared norm $g$. The exact core $J_k$ has bonds $\epsilon_k(\rho^{b_k}/g)(1,-u_k,u_k,-1)$. Its two positive and two negative energies have magnitudes $\rho^{b_k}/g$ and $(\rho^{b_k}/g)\sqrt{1+2u_k^2}$. To see this, in even-slot rows $(-2,0,2)$ and odd-slot columns $(-1,1)$ the bond block after rescaling is
+
+$$
+F(u)=\begin{pmatrix}1&0\\-u&u\\0&-1\end{pmatrix}.
+$$
+
+The eigenvectors $(1,1)$ and $(1,-1)$ of $F(u)^*F(u)$ have eigenvalues $1$ and $1+2u^2$. The remaining core eigenvalue is zero and its real resolvent is zero there. The sign matrix has the polar block $F(u)(F(u)^*F(u))^{-1/2}$. Since $u_k=\rho+O_\rho(\rho^{4k+2})$, this explicit block differs by $O_\rho(\rho^{4k+2})$ from its value at $\rho$. Denote the limiting sign by $U_0$. With $\eta=(1-q)/2$, its even-by-odd block is
+
+$$
+\begin{pmatrix}a&\eta\\-\alpha&\alpha\\-\eta&-a\end{pmatrix}.
+$$
+
+The odd-by-even block is its adjoint, the parity-diagonal blocks vanish, and its unit kernel vector is $\zeta=(\alpha,0,q,0,\alpha)^{\mathsf T}$.
+
+Each core's four nonzero energies are comparable to $f_k$. Extending its real resolvent integral from $\mathcal I_k$ to all positive $t$ costs $O_\rho(t_{k+1}/f_k+f_k/t_k)=O_\rho(\rho^{k+4}+\rho^{3k+1})$ in trace norm, by integrating $|\lambda|/(\lambda^2+t^2)$ on the two tails. For the full physical resolvent above $t_{k_0}$, the rank-two bound and $\|H(H^2+t^2)^{-1}\|\le2/t^2$ give a finite uniform cost. Below $t_{K-1}$, use the O.2.6 trace estimate at $J=\lfloor(K-1)\log\Lambda\rfloor$. With $T_J=\exp[-2\log(1/\rho)J^2/(\log\Lambda)^2]$, one has $t_{K-1}\le\rho^{2(K-1)^2}\le T_J$. The absolute arctangent multiplier $(2/\pi)\arctan(t_{K-1}/|\lambda|)$ is bounded by $T_J/\sqrt{\lambda^2+T_J^2}$, using $(2/\pi)\theta\le\sin\theta$ for $0\le\theta\le\pi/2$. Its trace is $O_\rho(1+N_je^{-J})=O_\rho(1)$ on the full actual chain by the O.2.6 estimate. Reflection preserves this trace. [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+Let $Q$ be the projection on the oriented physical left half, $Q^\perp=I-Q$, and $W_k$ the five core columns of $V_k$ in the chosen gauge. The preceding summable estimates and the spectral sign integral give
+
+$$
+Z=Q\operatorname{sgn}(H)Q^\perp,\qquad
+\left\|Z-\sum_{k=k_0}^{K-2}\epsilon_k QW_k U_0W_k^*Q^\perp\right\|_1
+=O_\rho(1),
+\qquad
+\operatorname{sgn}(H)=\frac{2}{\pi}\int_0^\infty H(H^2+t^2)^{-1}\,dt .
+$$
+
+The rank bounds used in the integral are pointwise in $t$. The resulting physical cross block can have many more singular values than the comparison sum.
+
+**Overlap of the physical lift columns.** Let $e_i$ denote core coordinate $i\in\{-2,-1,0,1,2\}$. The normalized single-refinement coefficients for an interior column are $\alpha,q,\alpha$ at offsets $-2,0,2$, with errors $O_\rho(\rho^{4k+2})$ for the transition from $k+1$ to $k$. This follows by multiplying each raw coefficient by the square root of the finer-to-coarser mass ratio. Its other coefficients have total norm $O_\rho(\rho^{2k+3})$. The exact matrix $D_k=W_k^*QW_k$ is diagonal. The three columns before the left end of the crossed span lie wholly on the left. In the crossed $R^k(B)$ span, the finer grid runs from $0$ to $11$ with the cut in child $1$. From the right end the dominant inward coordinates $11,9$ and their finer supports stay right, so the right seed's left mass is $O_\rho(\rho^{4k+2})$. From the left end the seed and its outward offset-two column stay left. Its inward offset-two column is the finer right seed, whose right mass is $1-O_\rho(\rho^{4(k-1)+2})$ by the same right-end estimate at level $k-1$. The other contributions are bounded by squared tails because the finer columns are disjoint. This proves
+
+$$
+D_k=D+O_\rho(\rho^{4k-2}),\qquad D=\operatorname{diag}(1,1,1,1-\alpha^2,0).
+$$
+
+
+In the fine grid at level $k$, the center of $W_k$ is the coarser site $+1$ of $W_{k+1}$. The nearest other coarser seeds lie $13$ fine bonds to its left and $11$ to its right, the lengths of $R(A)$ and $R(B)$. Thus the only leading overlap with the five fine slots is the triple $\zeta$ from this coarser $+1$. The fine slots $-1,+1$ lie at offsets $12,10$ from their respective same-parity coarser endpoints. Their raw coefficients are exactly $\rho^{4k+8}$ and $\rho^{4k+7}$ in this gauge. The first offset uses four $AB$ and two $AC$ pairs in $R(A)$, and the second uses three $AB$ and two $AC$ pairs from the right of $R(B)$. These coefficients are nonzero. The fine odd slots belong to the nonzero sector of its five-site sign, and the coarser even slot $0$ has a nonzero component in the coarser nonzero sector because the coarser null vector has nonzero outer coordinates. Thus the two exact nonzero sectors are already nonorthogonal where the slot $-1$ overlaps the coarser slot $0$. In the following refinement the intervening $+1$ slot is at offset $1$ from the left seed of the next parent $R(B)$, and therefore at offset $10$ from its same-parity right seed. A path across two refinement steps from a fine core slot either takes a small coefficient in the first step or takes that offset-$10$ coefficient in the second.
+
+The ranges of the full lifts are nested by uniqueness of the interpolation equations. The support of a finer column belongs to at most one coarser column in each refinement. Consequently an overlap entry across several refinements is a single product of raw coefficients of magnitude at most one, times the square root of the fine-to-coarse squared mass ratio. Since the starting and ending core junctions are interior, the latter is $O_\rho(\gamma^{-(\ell-k)/2})$. Together these observations give
+
+$$
+W_k^*W_{k+1}=\zeta e_1^*+O_\rho(\rho^{2k+3}),\qquad
+\|W_k^*W_\ell\|\le C_\rho \rho^{2k+3}\gamma^{-(\ell-k)/2}\quad(\ell\ge k+2).
+$$
+
+For every $\ell>k$, $W_k^*QW_\ell=D_k W_k^*W_\ell$ exactly. In fact $W_\ell$ expands in the full level-$k$ isometry, and $Q$ preserves disjointness of its column supports. The identity with $Q^\perp$ uses $I-D_k$. These identities retain the overlaps before any spectral limit.
+
+**Periodic matrix and entropy.** Concatenate $L=[QW_k]_k$, $R_0=[\epsilon_k Q^\perp W_k]_k$, and let $\mathcal U$ be block diagonal with $U_0$ on each of the $m=K-1-k_0$ blocks. The sign comparison is $\widetilde Z=L\mathcal U R_0^*$. The two Grams $L^*L$ and $R_0^*R_0$ are within $O_\rho(1)$ in trace norm of their finite Toeplitz sections. The diagonal and first off-diagonal errors sum by the exponential estimates. At greater lags the sum of block trace norms is bounded by $C_\rho\sum_k\rho^{2k+3}\sum_{d'\ge2}\gamma^{-d'/2}$. The comparison also gives uniform operator norms, since the sections have bounded block row sums and the errors have bounded trace norm.
+
+Take $z=e^{i\theta}$, with $z$ marking the block from row $k$ to column $k+1$. The two symbols are
+
+$$
+G_L(z)=D+z(\alpha e_{-2}+qe_0)e_1^*+\bar z e_1(\alpha e_{-2}+qe_0)^*,
+\qquad
+G_R(z)=vv^*,\qquad v=e_2-\alpha\bar z e_1 .
+$$
+
+The minus on the right comes from $\epsilon_k\epsilon_{k+1}=-1$. The left symbol is positive semidefinite since $\alpha^2+q^2=1-\alpha^2$, which is its $+1$ diagonal entry and the squared norm of the vector coupling to that entry. The right symbol is positive semidefinite by its factorization. Replacing the two finite sections by their block circulants costs only the two corner blocks in each Gram, a uniformly bounded trace-norm change. The circulants diagonalize by the Fourier modes $z^k$ with $z^m=1$, with symbols as displayed.
+
+For any two positive Grams $A,B$, the squared singular values of $A^{1/2}\mathcal U B^{1/2}$ have $p$-th power sum $\operatorname{Tr}[(\mathcal U A\mathcal U B)^p]$ for integer $p\ge1$, by cyclicity. For the true Grams these are the moments of $\widetilde Z^*\widetilde Z$ by the polar decompositions of $L,R_0$, with zeros inserted as needed. Replacing either Gram by its circulant changes each fixed power trace by $O_{\rho,p}(1)$. Indeed, telescope the products with one Gram difference in each term, and use its trace norm times the product of the bounded operator norms of the remaining factors.
+
+The circulants reduce to one scalar branch per frequency because $G_R=vv^*$. To compute it, use
+
+$$
+U_0e_2=-\eta e_{-1}-ae_1,\qquad U_0e_1=\eta e_{-2}+\alpha e_0-ae_2.
+$$
+
+The diagonal contribution to $(U_0v)^*G_L(U_0v)$ is $\eta^2+(1-\alpha^2)a^2+\alpha^2(\eta^2+\alpha^2)=1-2b^2$, using $\eta^2+\alpha^2=1-a^2$. If $l=\alpha e_{-2}+qe_0$, then $l^*U_0v=-\alpha\bar z\,\alpha(\eta+q)=-\alpha b\bar z$, while $e_1^*U_0v=-a$. Hence the two off-diagonal terms are $b^2(z^2+\bar z^2)$. Equivalently, on $m$ scalar frequency coordinates the squared sign-cross matrix is Fourier equivalent to $(1-2b^2)I+b^2(T_m^2+(T_m^*)^2)$, where $T_m$ is the cyclic shift. Its eigenvalues are
+
+$$
+y(\theta)=1-2b^2+2b^2\cos(2\theta)=1-4b^2\sin^2\theta .
+$$
+
+
+The even physical chain is invertible because in parity order the off-diagonal block is square bidiagonal with nonzero diagonal. Its negative-energy projection is $P_-=(I-\operatorname{sgn}H)/2$, so the occupied cross block is $X=QP_-Q^\perp=-Z/2$. For $C=QP_-Q$ on the left, $C(I-C)=XX^*$, and its entropy is $\operatorname{Tr}h(C)$. Define
+
+$$
+\varphi(s)=h\!\left(\frac{1+\sqrt{1-s^2}}{2}\right),\qquad 0\le s\le1 ,
+$$
+
+extended constantly to $s>1$. The physical entropy is the sum of $\varphi$ on the singular values of $Z$, with $\varphi(0)=0$. For $u=\sqrt{1-s^2}$, the derivative is $s\,\operatorname{atanh}(u)/u\le1$, because $\operatorname{atanh}(u)\le u/\sqrt{1-u^2}$. The bound follows by integrating the derivative of $u/\sqrt{1-u^2}-\operatorname{atanh}(u)$ from zero and extends to both endpoints by continuity. The singular-value trace-norm inequality $\sum_i |s_i(A)-s_i(B)|\le\|A-B\|_1$ now gives an $O_\rho(1)$ physical-to-model entropy error independent of $N_j$.
+
+For the model, approximate the continuous function $y\mapsto\varphi(\sqrt y)$ uniformly by polynomials with zero constant term on a fixed compact interval containing all squared singular values of the model and the circulants. One obtains such polynomials by subtracting their value at zero from ordinary uniform approximants. There are at most $5m$ nonzero model singular values. At any fixed approximation error $\varepsilon$, the polynomial trace comparison costs $O_{\rho,\varepsilon}(1)$, and the uniform approximation costs at most $10m\varepsilon$ in comparing the sums. Taking $K\to\infty$ and then $\varepsilon\to0$ gives an $o_\rho(K)$ comparison. The Fourier sum divided by $m$ converges to the circular mean of $\varphi(\sqrt{y(\theta)})=h(\tfrac12+b\sin\theta)$, by continuity and the symmetry of $h$. This is the same mean with cosine.
+
+**The mixed fourth moment and the competing integral.** In the actual occupied normalization the nonzero bulk squared singular-value branch is $y(\theta)/4=1/4-b^2\sin^2\theta$. In particular the power traces give
+
+$$
+\frac1K\operatorname{Tr}(X^*X)\longrightarrow\frac{1-2b^2}{4},
+\qquad
+\frac1K\operatorname{Tr}[(X^*X)^2]\longrightarrow\frac{1-4b^2+6b^4}{16}.
+$$
+
+These polynomial moments also transfer from $\widetilde Z/2$ to $X$ by singular-value trace-norm variation on their bounded spectral range. For a single broad band, the limiting squared sign-cross singular values are $x=1-\alpha^2-b^2$ and $y_0=\alpha^2-b^2$. Indeed the two right coordinates have weights $1,\alpha^2$, and their images under $D^{1/2}U_0$ are in opposite parities. Their squared lengths with those weights are $\eta^2+(1-\alpha^2)a^2$ and $\alpha^2(\eta^2+\alpha^2)$. The band estimates and the bounds on $D_k$ give summable errors in the individual fourth moments. The total occupied fourth moment per scale exceeds the sum of the separate broad-band fourth moments per scale by the limit $(2xy_0+2b^4)/16>0$. This follows from $x+y_0=1-2b^2$ and the mean of $y(\theta)^2$. The mixed terms survive at order $K$.
+
+To identify the spectral variable, put $B_R=Q^\perp\operatorname{sgn}(H)Q^\perp$ on the right half. The full sign squares to the identity, giving $Z^*Z=I_R-B_R^2$. Thus the complementary bulk branch $4b^2\sin^2\theta$ belongs to the square of the compressed sign, while the occupied-cross squared branch is $(1-4b^2\sin^2\theta)/4$. Inserting $b^2\sin^2\theta$ as a squared occupied-cross singular value gives the competing mean of $h((1+\sqrt{1-4b^2\sin^2\theta})/2)$. After shifting the angle by $\pi/2$ in the competing mean, the true squared branch exceeds that input by $1/4-b^2>0$ at every angle. In fact $4b^2=(1-q)(1+q)^3/2\le27/32$, by maximizing on $0\le q\le1$. The function of the squared cross singular value is strictly increasing on $[0,1/4]$, so the competing mean is strictly smaller at every fixed $0<\rho<1$.
+
+Finally $1+2b\cos\theta=((1+d)/2)|1+\xi e^{i\theta}|^2$ for $\xi=2b/(1+d)<1$. The logarithm series gives mean $\log((1+d)/2)$ and first cosine moment $\xi$ for the logarithm of the left side. By translating the angle by $\pi$, the two terms in the binary entropy have equal means. Hence the mean entropy equals $\log 2-\log((1+d)/2)-2b\xi=\log(4/(1+d))-1+d$.
+
+For $r=1,3$, the bounded entropy gives $S_j/\log N_j\to0$. It remains open whether the unscaled entropy converges in either odd class and whether the logarithmic midpoint entropy has a definite leading coefficient at typical half-lengths. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
 :::
