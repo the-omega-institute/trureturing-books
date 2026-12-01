@@ -455,6 +455,20 @@ The coefficients of the remaining unknowns $H_{12},H_{13},H_{23}$ in these three
 
 If every $F$ reading has magnitude at most $\epsilon$, then $|T_i|\le\epsilon$, $|D_i|\le\epsilon/2$ and $|y|\le\tfrac32(2+\sqrt3)\epsilon$. Adding or subtracting pairs of the three equations bounds each spatial off-diagonal entry by the same bound. These measurements are directional derivatives at the specified event and frequency normalization. An endpoint law across a region requires the local condition along the rays throughout that region.
 
+<a id="ou-native-delayed-redshift-relay"></a>
+
+**Does a relay that waits on its own clock preserve the same frequency ratio?** In the [optical relay experiment](#ou-native-redshift-relay-sphere), allow a time-dependent conformal factor $L(t,x)$. The field $\partial_t$ remains conformal Killing, so $L\nu$ is conserved in free flight. Observer $B$ receives at coordinate time $s$, waits for local proper time $D$, and retransmits at the local frequency recorded on reception. The transmission time $f(D)$ satisfies $\int_s^{f(D)}L(t,B)\,dt=D$. Independently calibrate the emitter $A$ and receiver $C$ at their actual events. Multiplying the two frequency transfers gives
+$$
+M(D)=\frac{\nu_C(D)}{\nu_A}\frac{L(t_C(D),C)}{L(t_A,A)}
+=\frac{L(f(D),B)}{L(s,B)}.
+$$
+
+`ARGUED` If the relay preserves the coordinate frequency $L\nu$ instead, then $M(D)=1$. When it preserves the stored local frequency, $f'(D)=1/L(f(D),B)$ reconstructs the coordinate interval scaled by the initial relay clock rate,
+$$
+L(s,B)[f(D)-s]=\int_0^D \frac{dy}{M(y)} .
+$$
+For example take a spatially uniform $L(t)=L_0 e^{H(t-s)}$. Then $M(D)=1+HD/L_0$ wherever $1+HD/L_0>0$. With fixed coordinate light travel time $\ell$ from relay to receiver, $L(t_C(D),C)=e^{H\ell}L(f(D),B)$. The raw received frequency ratio $\nu_C(D)/\nu_A$ is independent of the dwell even when $M(D)$ has nonzero slope. Resolving this time dependence requires a receiver reference that can supply the separate calibrations at the different reception events.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
