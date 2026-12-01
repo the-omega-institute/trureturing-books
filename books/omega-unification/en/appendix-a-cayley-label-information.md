@@ -83,6 +83,23 @@ $$
 
 Both parenthesized coefficients are strictly positive because the left group lies below $m$, the right group lies above $m$, and both endpoint weights are positive. The right side strictly decreases from $+\infty$ to $-\infty$ on $x>0$, so it determines $x$ uniquely. Then $y=h/x$ and total mass gives $w_m$. For even spans, the count is minimal among fixed continuous scalar reading schemes that distinguish all strictly positive laws. These laws form an open $n$-simplex. If a continuous scheme used only $q<n$ readings, padding its output with zeros would give a continuous injection into $\mathbb R^n$ whose image lies in a proper linear subspace. Invariance of domain requires that image to be open.
 
+## Can a scalar clock detect the order of two native right corners? {#ou-native-corner-holonomy}
+
+Use the [rational right corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $q=(1,t,t,t^2)/(1+t^2)$ with $0<t<1$. Traverse $q,C_iq,C_kq,q$ along short great-circle arcs and call that closed path $A$. Exchanging $i$ and $j$ gives a second path $B$. On each loop the middle corner is right, because the overlaps on the legs are both $a=(1-t^2)/(1+t^2)$ and the direct overlap is $a^2$. Thus both concatenations $AB$ and $BA$ return to $q$ with exactly the same six successive logarithmic times, two copies of $(\tau,\tau,2\tau)$ for $\tau=-K\log a$. Any fixed abelian connection gives the same terminal holonomy for these two concatenations. This includes a fixed Hopf fiber phase. The record of elapsed times also gives the same phases at all six endpoints for a spectral clock using one common zero ordinate.
+
+`ARGUED` The round tangent frame resolves the order. At $q$ the unit normals to the two great two-spheres can be taken to be
+$$
+n_A=\frac{(-t^2,t,-t,1)}{1+t^2},\qquad n_B=\frac{(-t^2,-t,t,1)}{1+t^2}.
+$$
+Each normal is perpendicular to the three vertices of its triangle, so round transport fixes it. These choices of normal have scalar product $a^2$. Orienting both normals consistently with the two traversals gives $-n_A,n_B$ up to simultaneous reversal, whose scalar product is $-a^2$. On the orthogonal tangent plane each loop rotates by the spherical excess, of magnitude $\alpha=2\arctan(t^2)$ since the two perpendicular legs have half-angle tangent $t$. Write $R_A,R_B$ for the frame rotations. The relative rotation between $R_BR_A$ and $R_AR_B$ is a commutator up to inversion or conjugation. For rotations with half-angle sine $s$ about unit axes $n,m$, the scalar part of the lifted commutator is $1-2s^4(1-(n\cdot m)^2)$, as in the [frame comparison by reordered rotations](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension). Reversing the sign convention on either axis preserves this scalar. Hence for sufficiently small $t$ the principal angle of the difference is
+$$
+\kappa(t)=4\arcsin\!\left[\frac{t^4}{1+t^4}\sqrt{1-a^4}\right]
+=8\sqrt2\,t^5+O(t^7).
+$$
+It is positive at arbitrarily small rational scales. The fifth power comes from the product of two factors. The commutator compares two rotations of order $t^2$, and the sine between their axes is $\sqrt{1-a^4}=2\sqrt2\,t+O(t^3)$. The clock, the fiber phase and the frame are specified readouts of the same paths.
+
+[Repeating and reordering loops at fixed elapsed time](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders) gives the frame-angle bounds for repeated blocks and arbitrary orderings.
+
 ### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
 
 For the [two right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order), the common arc parameter is $0<t<1$. Each loop rotates the transported frame by an angle of magnitude $\alpha=2\arctan(t^2)$. The two oriented axes have inner product $-a^2$ with $a=(1-t^2)/(1+t^2)$. As a `MODEL`, let the apparatus multiply each single-loop rotation angle $\alpha$ by one common signed zero ordinate $\Gamma$. Use the full centered Poisson preparation based on the book's frozen classical RH input. The clock still records the same elapsed times in the two orders. The new assumption concerns how the instrument acts on the tangent frame. Put $u=1-a^4$ and denote the scalar part of the relative unit-quaternion lift by $W$. The vertices come from the [rational half-turn construction](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner). Applying the [common-ordinate commutator formula](ch03-s04-s04-prime-frequency-clock-filters.md) to these moving axes gives
