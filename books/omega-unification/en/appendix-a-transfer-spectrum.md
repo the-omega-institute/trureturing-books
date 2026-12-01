@@ -298,7 +298,22 @@ The first shell $k=2$ has a wider duration range and permits both sides of the t
 
 ## How much zero mass do finitely many readings determine? {#sec-ou-appa-finite-spectral-readings}
 
-Suppose the same calibrated time step is used for all readings, with $y_n=(1-\eta)b_n+\eta a_n$ and $0\le\eta\le1$. Within each sequence, the background uses a fixed positive self-adjoint contraction $0\le T\le I$ and a fixed unit preparation $v$. Thus $b_n=\langle v,T^n v\rangle=\int_0^1 t^n\,d\nu(t)$ for a probability measure $\nu$. Write the coherent reading as $a_n=k_n\mathbb E_\mu[\Re(z^n)]$, where $\mu$ is a conjugation-symmetric phase probability law. The bilateral gate $q\mapsto uqu$, with $u=(1+i+j+k)/2$ and $q_0=1$, gives $q_n=u^{2n}$. Since $u^2=u-1$ and $u^3=-1$, steps $2,3,4$ give $-u,1,u^2$. The squared norms of their projections onto the real span of $1,i$ give the squared spinor overlaps with the initial state, so $(k_2,k_3,k_4)=(1/2,1,1/2)$.
+**Recovering a four-point spectrum from reweighted pair readings (`ARGUED`).** In the complete pair observation of §3.2, let $d_k=\Pr(Y-X=k)$ for independent draws from one preparation. On the synthetic frequencies $0,1,2,3$, the weights $p=(1,2,2,4)/9$ and $q=(2,1,4,2)/9$ give the same $(d_0,d_1,d_2,d_3)=(25,14,10,4)/81$. The negative lags follow from $d_{-k}=d_k$. Reflecting $p$ on this support reverses its weights and gives a third sequence. At $t=\pi$, the coherent sum $K_w(t)=\sum_j w_j e^{ijt}$ gives $-1/3$ and $1/3$, respectively. [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+Retain frequency $j$ with probability $2^{j-3}$, then take two independent draws from the retained law. The new weights are $2^jw_j/Z$, where $Z=\sum_j2^jw_j$. Write $e_k$ for the new lag masses. The largest lag comes from the two endpoints alone, so $e_3=8d_3/Z^2$. For $p$ and $q$, $(e_2,e_3)$ equals $(136,32)/2025$ and $(4,2)/81$, respectively. The value of $e_3$ gives $Z=5$ and $4$.
+
+With positive masses at both endpoints, lag $2$ then suffices to recover the remaining weights. Set $x=w_0w_2$ and $y=w_1w_3$. The equations $x+y=d_2$ and $4x+16y=Z^2e_2$ determine both products. Thus $w_1=rw_0$ and $w_2=sw_3$, where $r=y/d_3$ and $s=x/d_3$. Two equations determine the endpoint weights.
+
+$$
+\begin{aligned}
+(1+r)w_0+(1+s)w_3&=1,\\
+(1+2r)w_0+(8+4s)w_3&=Z.
+\end{aligned}
+$$
+
+The reweighting factors in the two frequency groups $\{0,1\}$ and $\{2,3\}$ lie in $[1,2]$ and $[4,8]$, respectively, so the equations are independent. For instance, the readings from $p$ give $r=2$, $s=1/2$, $w_0=1/9$, and $w_3=4/9$, recovering $K_p(\pi)=-1/3$. [Exact replay and proof for finite spectra](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298974415)
+
+For a finite set of clock delays, suppose the same calibrated time step is used for all readings, with $y_n=(1-\eta)b_n+\eta a_n$ and $0\le\eta\le1$. Within each sequence, the background uses a fixed positive self-adjoint contraction $0\le T\le I$ and a fixed unit preparation $v$. Thus $b_n=\langle v,T^n v\rangle=\int_0^1 t^n\,d\nu(t)$ for a probability measure $\nu$. Write the coherent reading as $a_n=k_n\mathbb E_\mu[\Re(z^n)]$, where $\mu$ is a conjugation-symmetric phase probability law. The bilateral gate $q\mapsto uqu$, with $u=(1+i+j+k)/2$ and $q_0=1$, gives $q_n=u^{2n}$. Since $u^2=u-1$ and $u^3=-1$, steps $2,3,4$ give $-u,1,u^2$. The squared norms of their projections onto the real span of $1,i$ give the squared spinor overlaps with the initial state, so $(k_2,k_3,k_4)=(1/2,1,1/2)$.
 
 For actual zeros, use [@thm-ou-ch03-imported-rh] and restrict to heights $|\gamma|\ge6$. Then $\rho=1/2+i\gamma$ gives a Cayley phase $z=(\rho-1)/\rho$ with $|z|=1$ and $x=\Re z=(4\gamma^2-1)/(4\gamma^2+1)\ge c=143/145$. Take $\mu$ supported on this arc. Set $J(s)=2s_3-s_2-s_4$. Since $z+z^{-1}=2x$ and $\Re(z^3)=x^3-3x(1-x^2)=4x^3-3x$, the contrast is
 
