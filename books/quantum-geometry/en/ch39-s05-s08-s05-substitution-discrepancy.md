@@ -412,6 +412,56 @@ $$
 
 The upper bound on the exact-length limsup follows from $E(m)\le R(m)$, with equality in the limit along $m=\ell_n$.
 
+**How many lengths approach the peak?** Write $\log_\Lambda x=\log x/\log\Lambda$. For $0\le\gamma<1$ put
+
+$$
+A_\gamma(M)=\#\{1\le m\le M:E(m)\ge(2-\gamma)(\log_\Lambda(m+2))^2\}.
+$$
+
+With $d=\log_\Lambda5$, uniformly for $0\le\gamma<1$ and all sufficiently large $M$,
+
+$$
+\log A_\gamma(M)=d\log M+
+  \Theta\!\left(\sqrt{\log M+\gamma(\log M)^2}\right).
+$$
+
+Here the second term lies between two positive absolute constants times the displayed square root. In particular the count at the peak coefficient is $M^d\exp(\Theta(\sqrt{\log M}))$. The exponent tends to $d$ along every sequence $\gamma(M)\to0$.
+
+First fix $\ell_{n-1}<m\le\ell_n$, so $\log_\Lambda(m+2)=n+O(1)$. The formula above for crossing at most two block boundaries gives $|Q(s,m)|\le |Z_n(t)|+|Z_n(u)|+O(n)$ at the two endpoint offsets $t,u$. For a length counted by $A_\gamma$ choose a factor attaining $E(m)$. Since each endpoint has $|Z_n|\le n^2+O(n)$, both must have $|Z_n|\ge(1-\gamma)n^2-O(n)$.
+
+Expand $Z_r=K_i-(-1)^i Z_{r-1}$ along each endpoint address, choosing the initial sign to expand $|Z_n|$. With $r$ levels remaining, the table gives $K_i=-2r\,\mathbf1_{\{4\le i\le10\}}+O(1)$. Write the leading contribution as $2r c_r$, where $c_r\in\{-1,0,1\}$. A level with $c_r=1$ enters with a negative sign and has index between $4$ and $10$. The two endpoint expansions together can lose at most $\gamma n^2+O(n)$ from $2\sum_{r=1}^n2r$, by the bound on $|Q|$ and the uniform $O(n)$ total error. At a level with $c_r<1$ the loss is at least $2r$. Let $B$ be the union for both endpoints of these deficient levels and their immediately coarser neighbors when present, together with level $1$. Each deficient level and its neighbor contribute at most $2r+1$, giving $\sum_{r\in B}r\le\gamma n^2+Cn$. At every level outside $B$, the coefficients here and at the next finer level are both one on both addresses. The sign must stay negative, forcing each index to be odd. Both indices belong to $\{5,7,9\}$.
+
+Write $a_r=|\tau^r(A)|,\ b_r=|\tau^r(B)|,\ c'_r=|\tau^r(C)|$. In each parent admitting the index, the lengths skipped before children $5,7,9$ are respectively $g_r,g_r+u_r,g_r+2u_r$, where
+
+$$
+g_r=3a_{r-1}+b_{r-1}+c'_{r-1},\qquad u_r=a_{r-1}+b_{r-1}.
+$$
+
+All parent images are prefixes of $\tau(A)$, and between indices $5$ and $7$ and again between $7$ and $9$ one skips one $A$ and one $B$. The difference of the two endpoint contributions at this level has just five possible values $d_ru_r$, $-2\le d_r\le2$. At a level in $B$ each index still determines the skipped prefix, so there are at most $13^2$ differences. The length $m$ is the terminal offset minus the initial offset plus the lengths of zero, one or two crossed blocks. The latter sum has boundedly many choices. For $W_n=\gamma n^2+Cn$ and $y=13^2/5$, the count in this range is therefore at most $O(5^n)$ times
+
+$$
+\sum_{\sum_{r\in B}r\le W_n}y^{|B|}
+ \le e^{\lambda W_n}\prod_{r=1}^n(1+y e^{-\lambda r})
+ \le \exp(\lambda W_n+y/\lambda)\qquad(\lambda>0).
+$$
+
+The last inequality uses $\sum_{r\ge1}e^{-\lambda r}=1/(e^\lambda-1)\le1/\lambda$. Taking $\lambda=\sqrt{y/W_n}$ and summing the shells up to $M$ gives $A_\gamma(M)\le C M^{\log_\Lambda5}\exp(C[\sqrt\gamma\log M+\sqrt{\log M}])$ for $M\ge2$, uniformly in $0\le\gamma<1$. Here $\log\ell_n=n\log\Lambda+O(1)$ and the factor $5^n$ grows geometrically.
+
+For the lower bound, choose one offset in each of the actual adjacent blocks $\tau^n(AA)$, using $5,7,9$ independently at each level on each side. Starting in $A$, these choices always lead to $B,A,A$, so all are admissible. For these odd indices $K_i=-2r-1-\mathbf1_{\{i=7\}}$. Starting from $Z_0=-1$, each endpoint has $Z_n=-(n+1)^2-v_7$, where $v_7$ counts its choices of index $7$. The one-boundary formula across the first $A$ block gives $|Q|\ge2(n+1)^2$. The resulting lengths are $\ell_n+\sum_{r=1}^n d_ru_r$ with five independent difference digits at each level. Every $\tau$ image has length at least seven, so $u_{r+1}\ge7u_r$ and hence $u_r>4\sum_{i<r}u_i$. The largest differing digit distinguishes any two sums. Thus these are $5^n$ distinct lengths between $1$ and $2\ell_n$. The length recurrence gives $|\sigma^k(A)|\le2\beta^k$ by induction from $k=0,1,2$. Since $\beta>\sqrt3$, we have $2\ell_n+2\le6\Lambda^n<\Lambda^{n+1}$. Every one of these lengths therefore lies strictly above the threshold even at $\gamma=0$.
+
+To get more distinct lengths, fix $0\le k<n$. At levels $n$ down to $k+1$ choose the same three odd indices on both sides, independently. In the remaining two level-$k$ blocks choose index $7$ at every remaining left step and any offset $0\le v<h_k(C)$ on the right. The left offset is the same for either possible parent $A,B$ and has $Z_k=-D_k$ by the exact formula above. With $Z_k(v)\le D_{k-1}$, the one-boundary formula gives
+
+$$
+|Q|\ge 2[(n+1)^2-(k+1)^2]+D_k-D_{k-1}
+      =2(n+1)^2-2k(k+1) .
+$$
+
+Distinct high-level sums are separated by at least $u_{k+1}$, since $u_r-4\sum_{k<i<r}u_i\ge u_{k+1}$ by the same growth bound. The added offsets range over at most $u_{k+1}$ consecutive integers. Therefore there are $5^{n-k}h_k(C)$ distinct lengths. Here $h_k(C)\asymp\Lambda^k$ by the block-length identity above.
+
+For a lower estimate uniform down to $\gamma=0$, keep $c=\log_\Lambda6<1$. All constructed lengths satisfy $\log_\Lambda(m+2)\le n+c$ by the same length bound. The excess of $2(n+1)^2$ over $(2-\gamma)(n+c)^2$ is at least $4(1-c)n+\gamma n^2$. Thus $k=\lfloor\delta\sqrt{n+\gamma n^2}\rfloor$ for a sufficiently small absolute $\delta>0$ satisfies $2k(k+1)<4(1-c)n+\gamma n^2$ and $k<n$ for all sufficiently large $n$. Taking the largest $n$ with $2\ell_n\le M$ gives $\log M=n\log\Lambda+O(1)$. The $5^{n-k}h_k(C)$ distinct witnesses give a log count of at least $n\log5+k\log(\Lambda/5)-O(1)$. This proves the lower estimate, including its positive correction at $\gamma=0$. For fixed $\gamma>0$ one may take $k/n\to\alpha$ for any $0<\alpha<\sqrt{\gamma/2}$, giving lower counting exponent at least $d+(1-d)\sqrt{\gamma/2}$.
+
+Since $5<\Lambda$, one can fix a positive $\gamma$ for which the near-peak length count has a power saving. Together with the exact peaks at fourth-iterate lengths, this places the liminf of $E(m)/(\log(m+2))^2$ strictly below its limsup.
+
 **Manual derivation.** A lower bound between the peaks also holds at almost every length. For each fixed $0<c<4/(8\log\beta)^2$, there is some $\delta>0$ such that, as the integer $M\to\infty$,
 
 $$
@@ -495,5 +545,5 @@ Hermisson's discussion of multi-letter substitutions with marginal renormalizati
 :::
 
 ::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
-What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction gives the lower bound $1/[48(\log\beta)^2]$, while the exact cutoff maxima give limsup $1/[8(\log\beta)^2]$.
+What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction gives the lower bound $1/[48(\log\beta)^2]$, and the near-peak count places this liminf strictly below the known limsup $1/[8(\log\beta)^2]$.
 :::
