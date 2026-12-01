@@ -151,6 +151,88 @@ $$
 对每个指定的起点，下文还构造了一列中点熵一致有界的半链长。附录 O.2.3 指定前缀的中点熵见 [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]。偶数替代层的首项系数见 [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]。其他预定移动切口的下界和典型半链长的首项系数仍是开放问题。见 [@prob-ch39-p2e-fractal-horizon]。
 :::
 
+::: {.remark #rem-ch39-p2e-tribonacci-centered-palindrome-entropy title="中央 C 回文切口的对数熵系数"}
+**手工推导。** 固定 $0<\rho<1$。在跃迁为 $(\rho^2,\rho,1)$ 的实际偶长 Tribonacci 半填充开链中，若键词包含完整的 $R^K(C)$，记 $S$ 为该块中央键处的切口熵。令 $\Lambda=\beta^4$，其中 $\beta>1$ 且 $\beta^3=\beta^2+\beta+1$。对于任意两侧外段，
+$$
+S\ge K\log 2-O_\rho(1).
+$$
+若站点数满足 $N\le B\Lambda^K$，其中 $B$ 固定，则
+$$
+S=K\log 2+O_{\rho,B}(1)
+ =\frac{\log 2}{\log\Lambda}\log N+O_{\rho,B}(1).
+$$
+误差对出现位置和起点一致。对数均为自然对数。
+
+只消去所选块内部的站点，保留块的端点、外段和第 $k$ 级交界站点。沿用 O.2.7 中的归一化零能延拓 $V_k$、九种内部交界类型的列平方范数极值 $m_k,M_k$ 和跃迁指数
+$$
+c_k=2k^2+4k,\qquad b_k=c_k+2k+1,\qquad a_k=b_k+1,\qquad
+\gamma=1+2\rho^2.
+$$
+各列支撑互不相交，$\gamma^k\le m_k\le M_k\le C_\rho\gamma^k$。对 $k\ge1$，累计消去块 $D_{\rm el}$ 的逆满足 $\|D_{\rm el}^{-1}\|=O_\rho(m_k\rho^{-b_{k-1}})$。当 $t\|D_{\rm el}^{-1}\|\le1/2$ 时，用第 $k$ 级归一化 Schur 矩阵在 $it$ 处的预解式经 $V_k$ 延拓，所得近似与物理预解式之差乘以 $t$ 后，算子范数为 $O(t\|D_{\rm el}^{-1}\|)$。这些估计保留全部外部跃迁。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]
+
+对每个 $k<K$，中央 $C$ 键是七键父块 $ABACABA$ 的第 $3$ 键（从零编号），连接站点 $3,4$。它的两条 $A$ 连接通往 $2,5$，四个站点都在父块内部，对 $k=K-1$ 也成立。中央二聚体的归一化跃迁幅值 $f_k\asymp_\rho\rho^{c_k}/m_k$，两条连接的耦合矩阵范数 $d_k=O_\rho(\rho^{a_k}/m_k)$。令
+$$
+t_k=\rho^{c_k-k}/m_k,\qquad \mathcal I_k=[t_{k+1},t_k],\qquad k_0\le k<K,
+$$
+其中 $k_0\ge1$ 仅依赖于 $\rho$，取充分大。用 O.2.7 的二聚体块求逆估计，断开两条 $A$ 连接产生的预解式误差乘以 $t$ 后至多为 $d_k^2/(f_kt)+2d_k/f_k+(d_k/f_k)^2$。二聚体逆的范数至多为 $1/f_k$，其余部分的预解式块的范数至多为 $1/t$。频带上端的 Schur 误差为 $O_\rho(\rho^{k+3})$，下端的二阶连接误差为 $O_\rho(\rho^{k-1})$，因为
+$$
+c_k-k-b_{k-1}=k+3,\qquad
+2a_k-c_k-(c_{k+1}-(k+1))=k-1.
+$$
+此外 $d_k/f_k=O_\rho(\rho^{2k+2})$。由 $m_{k+1}\ge\gamma m_k$ 和质量上界，$t_{k+1}<t_k$，且 $\log(t_k/t_{k+1})=O_\rho(k+1)$。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]
+
+令 $Q$ 为切口左侧的投影，$Q^\perp=I-Q$。只有中央二聚体的两列可能跨切口。在跨切口的 $R^k(C)$ 段内，细一级网格的 $0,2$ 号列支撑至多到 $3$，$7,5$ 号列支撑最早从 $4$ 开始。其余向内的未归一化系数从偏移四格起，绝对值至多为 $\rho^{2k+1}$。结合细级列范数和支撑，把两列各截取到种子一侧并重新归一化，范数误差为 $O_\rho(\rho^{2k+1})$。第 $0$ 级两列本来就是单站点。截取后，断开模型的跨切口块仅来自中央二聚体。物理复预解式的跨块秩至多为一，因为左侧块方程的右端只含一条切口跃迁。实部的跨块秩至多为二，截取后的比较矩阵秩至多为一。记 $F_{\mathcal I}=(2/\pi)\int_{\mathcal I}\operatorname{Re}(H-it)^{-1}\,dt$。逐频率用上述秩界，将算子范数误差积分为迹范数误差 $O_\rho((k+1)\rho^{k-1})$。把二聚体的积分延至全正轴另耗费
+$$
+O_\rho(f_k/t_k+t_{k+1}/f_k)=O_\rho(\rho^k+\rho^{3k+5}).
+$$
+完整积分给出一项带符号的单位向量外积。这些误差可求和，最后一个频带延伸至 $t_K$。孤立块在第 $K$ 级只剩两个保留站点，$t_K$ 以下的物理积分统一由下文的迹估计处理。
+
+为控制任意外段，直接计算物理预解式的符号。设物理站点 $x<y$，连接键的跃迁为 $w_j>0$，并记 $d_J(t)=\det(t+iH_J)$，空块的行列式取一。余子式展开给出
+$$
+(H-it)^{-1}_{xy}
+ =i(-i)^{y-x}\,
+ \frac{d_{<x}(t)\,d_{>y}(t)}{d_{\rm full}(t)}
+ \prod_{j=x}^{y-1}w_j .
+$$
+其中 $<x$、$>y$ 是两端的连续站点块。由递推 $d_{[r,q]}=t d_{[r+1,q]}+w_r^2d_{[r+2,q]}$ 及单站点值 $t$，$t>0$ 时行列式均为正。实部在 $y-x$ 为偶数时为零，否则符号为 $(-1)^{(y-x-1)/2}$。在物理站点及其种子坐标上施加规范因子 $(-1)^{\lfloor x/2\rfloor}$，零能延拓列由交替符号变为非负。再将跨切口块的左行乘以 $(-1)^x$，物理实预解式跨块逐项非负。若二聚体的种子为 $x,x+\ell$，奇长段消元后的跃迁符号为 $(-1)^{(\ell-1)/2}$，乘上两端规范因子后为 $(-1)^x$。左侧延拓列只支撑在与种子同奇偶的站点上，故再乘左行符号后外积为正。记 $\widehat F_{\mathcal I}$ 为施加这两步变换后的积分跨块，$\widehat Z$ 为相应的 $\operatorname{sgn}H$ 跨块，$u_k,v_k$ 为截取后的非负单位列。于是
+$$
+\|\widehat F_{\mathcal I_k}-u_kv_k^*\|_1\le\epsilon_k,
+\qquad
+\epsilon_k=O_\rho((k+1)\rho^{k-1}),
+\qquad
+u_k^*\widehat Z v_k\ge 1-\epsilon_k .
+$$
+最后一个不等式来自逐项符号，频带外的积分在这个配对中也非负。[@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+跨级重叠由同一七键网格确定。从第 $k+1$ 级细化至第 $k$ 级时，中央站点 $3,4$ 分别只能由同奇偶性的粗级种子 $7,0$ 延拓得到。两条路径均为四格，未归一化系数的绝对值为 $\rho^{2a_k-b_k-c_k}=\rho^{2k+3}$。在 $\ell>k$ 的重叠中，之后各步的未归一化系数绝对值至多为一，归一化质量之比开方后为 $O_\rho(\gamma^{-(\ell-k)/2})$。因为粗级列属于细级延拓的值域，而 $V_k^*QV_k$ 为对角阵，投影只以细列的本侧平方质量乘重叠，重新归一化只带来有界因子。因此每侧的跨级重叠为 $O_\rho(\rho^{2k+3}\gamma^{-(\ell-k)/2})$。将 $u_k,v_k$ 排成列矩阵 $U,V$，记列数 $m=K-k_0$。两个 Gram 矩阵与单位阵之差的迹范数均由非对角元的绝对值之和控制，为 $O_\rho(1)$。增大固定的 $k_0$，可使此和小于 $1/2$。若 $U_o,V_o$ 为相应的极分解等距因子，则由 $|\sqrt{x}-1|\le|x-1|$，
+$$
+\|U-U_o\|_1+\|V-V_o\|_1=O_\rho(1).
+$$
+
+偶长物理链可逆，半填充投影为 $(I-\operatorname{sgn}H)/2$。其左侧压缩 $C_I$ 满足 $C_I(I-C_I)=ZZ^*/4$，其中 $Z=Q\operatorname{sgn}(H)Q^\perp$ 与 $\widehat Z$ 的奇异值相同。因此 $S=\sum_i\varphi(s_i(\widehat Z))$，其中
+$$
+\varphi(s)=h\!\left(\frac{1+\sqrt{1-s^2}}{2}\right),\qquad 0\le s\le1 .
+$$
+这里 $h$ 为二元熵，$\varphi$ 常值延拓到 $s>1$ 后仍为 $1$-Lipschitz，且 $\varphi(0)=0$、$\varphi(1)=\log 2$。由于 $\|\widehat Z\|\le1$，用 $U_o,V_o$ 替换 $U,V$ 在配对和中只损失 $O_\rho(1)$。Ky Fan 不等式于是给出
+$$
+\sum_{i=1}^m s_i(\widehat Z)\ge
+ \operatorname{Re}\operatorname{Tr}(U_o^*\widehat Z V_o)
+ \ge m-O_\rho(1).
+$$
+前 $m$ 个奇异值距一的总亏量有界，故 $S\ge m\log 2-O_\rho(1)$，适用于任意外段。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]
+
+上界还需控制物理链的频带外积分。在 $t_{k_0}$ 以上，用跨块秩二和 $\|\operatorname{Re}(H-it)^{-1}\|\le2/t^2$ 得到 $O_\rho(1)$ 的迹范数。低频取 $J=\lfloor K\log\Lambda\rfloor$ 和 O.2.6 的
+$$
+a_\rho=\frac{2\log(1/\rho)}{(\log\Lambda)^2},\qquad
+T_J=e^{-a_\rho J^2},\qquad t_K\le\rho^{2K^2}\le T_J .
+$$
+在全链能量 $\lambda$ 上，低于 $t_K$ 的积分乘子绝对值至多为 $(2/\pi)\arctan(t_K/|\lambda|)\le T_J/\sqrt{\lambda^2+T_J^2}$。取 $k_0$ 足够大，使 $K>k_0$ 时 $J$ 到达 O.2.6 的适用门槛。其全链迹估计给出 $O_\rho(1+Ne^{-J})=O_{\rho,B}(1)$。连同频带误差和极分解估计，$\|\widehat Z-U_oV_o^*\|_1=O_{\rho,B}(1)$。后者有 $m$ 个单位奇异值，其余为零。奇异值的迹范数变差不等式和 $\varphi$ 的 Lipschitz 界给出 $S=m\log 2+O_{\rho,B}(1)$。有限个 $K\le k_0$ 由 $S\ge0$ 和在长度受限时的 $S\le(N/2)\log 2$ 吸收。孤立的 $K=0$ 块是两站点链，中央熵为 $\log 2$。[@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+O.2.7 的回文前缀满足 $p_{4K-1}=D_{K-1}R^K(C)\operatorname{rev}(D_{K-1})$。孤立块的站点数为 $|R^K(C)|+1$。前缀链从两端各删去 $s$ 个站点，在 $0\le s\le |D_{K-1}|$ 时保留同一中央块，站点数为 $|p_{4K-1}|+1-2s$。字母长度权重 $(1,\beta-1,\beta^{-1})$ 在 $R$ 下放大 $\Lambda$ 倍，因而 $\beta^{-1}\Lambda^K\le |R^K(X)|\le\beta\Lambda^K$。两族的站点数均为 $\Theta(\Lambda^K)$，常数对允许的 $s$ 一致。每个固定起点 $s$ 最终都能取这些对称截短，中点的系数均为 $\log 2/\log\Lambda$。[@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+在 $W=D_jR^j(W)$ 中，$|D_j|<3\Lambda^j$，各后续块至多长 $\beta\Lambda^j$。任一含至少 $7\Lambda^j$ 条键的区间都越得过初始前缀或首个不完整块，并容纳一个完整的第 $j$ 级块。取满足 $7\Lambda^{K+1}\le N/3-2$ 的最大整数 $K$。充分长的链的中间三分之一区间于是包含一整个第 $K+1$ 级块，而每个这样的块都含有 $R^K(C)$。由 $K=\log N/\log\Lambda+O(1)$ 且 $N=O(\Lambda^K)$，所选中央切口的熵为 $(\log 2/\log\Lambda)\log N+O_\rho(1)$，误差对起点一致。这给出最大切口熵的同系数下界。指定的偶数 $B$ 前缀中点的系数严格较小，因为其二元熵平均中 $b>0$，且只有参数为 $1/2$ 时才取 $\log 2$。这些前缀的中点在充分大时达不到最大值。最大切口熵的匹配上界系数和典型半链长的中点系数仍是开放问题。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
+:::
+
 ::: {.remark #rem-ch39-p2e-tribonacci-bounded-midpoints title="每个起点都有中点熵有界的子序列"}
 **手工推导。** 在实际半填充链中，固定 $0<\rho<1$，记 $\Lambda=\beta^4$。对每个起始键 $s\ge0$ 和整数 $K\ge1$，都有 $2^K$ 个互异的半链长 $n\asymp\Lambda^K$，使从 $s$ 开始的 $2n$ 站点链的中点熵至多为 $C_\rho$。长度比较中的常数是绝对常数，熵上界对 $s,K$ 一致，所选长度仅取决于 $s,K$ 和替代词。
 
@@ -289,7 +371,7 @@ $$
 
 对奇数类的正下界，可直接在物理中点键上用同一两站点公式。此时所跨跃迁在 $[\rho^2,1]$，两条相邻跃迁至多为一。在 $1\le t\le2$ 上，两侧自能至多为 $1/t$，公式的分母至多为 $3^2+1=10$，所跨实预解式元至少为 $\rho^2/10$。固定正号使其全积分至少为 $\rho^2/10$，从而 $S_j\ge\rho^4/(50\pi^2)$。
 
-这个分类适用于 $s=0$ 时按替代次数 $j$ 选取的指定偶尺寸。奇数 $j$ 给出有界子序列，偶数 $j$ 给出对数增长子序列。典型物理半链长的中点熵为对数阶，未达此阶的长度个数有幂次节省。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 下文给出两个偶数余类共同的对数首项系数。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] 奇数余类中未归一化的熵是否收敛仍待解决。[@prob-ch39-p2e-fractal-horizon]
+这个分类适用于 $s=0$ 时按替代次数 $j$ 选取的指定偶尺寸。奇数 $j$ 给出有界子序列，偶数 $j$ 给出对数增长子序列。典型物理半链长的中点熵为对数阶，未达此阶的长度个数有幂次节省。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 下文给出两个偶数余类共同的对数首项系数。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] 两个奇数余类中的熵各有两个相差 $\log 2$ 的子列极限。[@rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits][@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-typical-midpoint-order title="典型半链长上的实际中点熵为对数阶"}
@@ -541,5 +623,135 @@ $$
 
 最后，令 $\xi=2b/(1+d)<1$，有 $1+2b\cos\theta=((1+d)/2)|1+\xi e^{i\theta}|^2$。展开对数级数可知，左侧的对数的平均值为 $\log((1+d)/2)$，一阶余弦矩为 $\xi$。将角变量平移 $\pi$，二元熵的两项平均值相等。因此熵的平均值为 $\log 2-\log((1+d)/2)-2b\xi=\log(4/(1+d))-1+d$。
 
-对 $r=1,3$，由熵有界得 $S_j/\log N_j\to0$。这两类未归一化的熵是否收敛，以及典型半链长的对数中点熵是否有确定的首项系数，仍是开放问题。[@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
+对 $r=1,3$，由熵有界得 $S_j/\log N_j\to0$。下文给出这两个奇数余类中未归一化熵的子列极限。[@rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits] 典型半链长的对数中点熵是否有确定的首项系数仍是开放问题。[@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits title="指定偶前缀在奇数替代层上的两个中点熵极限"}
+**手工推导**
+
+固定 $0<\rho<1$。从站点 $0$ 开始，取 $N_j=2\lfloor|\sigma^j(A)|/2\rfloor$ 个站点的实际半填充开链。对 $j=4(K+1)+r$、$r\in\{1,3\}$，其中点熵满足
+
+$$
+S_j=S_{\rm loc}(\rho)+(K\bmod 2)\log 2+o_\rho(1).
+$$
+
+两类前缀共享同一个有限的局部项 $S_{\rm loc}(\rho)$。记 $Q$ 为物理左半链投影，$X=QP_-Q^\perp$ 为占据投影的交叉块。以下沿用实际链的跃迁、能量与熵约定。[@rem-ch39-p2e-physical-tribonacci-interface] [@rem-ch39-p2e-tribonacci-half-filled-interval]
+
+**实际切口与完整块**
+
+令 $J=K+1$，记 $A_h=R^h(A)$、$B_h=R^h(B)$、$C_h=R^h(C)$。由 $W=D_JR^J(W)$，其中 $D_J=C_1\cdots C_J$，链首由这些 $C_h$ 段形成。在它们之后，$r=1$ 取完整块 $A_J$，$r=3$ 取完整块 $A_JB_JA_JC_JA_J$，并保留其后的每个物理站点。事实上，$\sigma(A)=AB$、$\sigma^3(A)=ABACABA$，而 $R$ 和 $\sigma^4$ 的计数相同。物理键数等于 $|R^J(\sigma^r(A))|$ 减去 $1$ 或 $2$，分别对应 $r=1,3$。由
+
+$$
+|B_J|-|C_J|=2|A_{J-1}|+|B_{J-1}|+|C_{J-1}|
+$$
+
+和 $|D_0|=0=|B_0|-1$，递推得到 $|D_J|\le |B_J|-1$。于是 $|D_J|+1\le |B_J|$，且 $|D_J|+2\le |B_J|+|A_J|$。这两个不等式分别保证两种情形下所取的完整段都放得进实际链。
+
+在第 $K$ 级，所选的第 $J$ 级 $A$ 块内，子块 $4$ 或 $8$ 的下标分别是 $7+4=11$ 和 $7+13+11+8=39$，从 $D_K$ 之后数起。中点地址恒等式给出实际中点键，其在所选 $A_J$ 内连续 $J$ 次选择子块 $4$ 或 $8$。在第 $K$ 级的中点公式中，$D_K$ 的长度与 $K$ 同奇偶，块下标 $11,39$ 为奇数，逐级子块下标 $4,8$ 为偶数，而各级块长恒为奇数。因此左半链站点数 $n=N_j/2$ 满足 $n\equiv K\pmod 2$。[@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]
+
+**低频 Schur 补**
+
+消去上述完整奇长键段的内部站点，记其直和块为 $D$，归一化调和延拓为 $V$，归一化后的带符号路径为 $T$。沿用跃迁指数
+
+$$
+c_k=2k^2+4k,\qquad b_k=c_k+2k+1,\qquad a_k=b_k+1,
+$$
+
+并沿用延拓列平方范数界 $m_k,M_k\asymp_\rho(1+2\rho^2)^k$。若站点 $i$ 两侧保留的完整键段分别为 $R^h(U),R^\ell(U')$，其未归一化列的平方范数为 $\mu_i=1+h_h(U)+h_\ell(U')$，其中 $h_k(U)$ 是从 $R^k(U)$ 一端延拓所得的段内平方质量。缺少完整段的一侧贡献零。特别地，链首的分母质量为 $1+h_1(C)$，在第 $J$ 级块尾部只有一段参与时为 $1+h_J(U)$。单侧质量满足
+
+$$
+\frac{m_k}{2}\le 1+h_k(U)=\frac{1+g_k(U,U)}2\le M_k.
+$$
+
+于是有完整段相接的站点，其 $\mu_i$ 与两段较高一级的 $m_k$ 同阶。完整段 $U_k$ 的归一化键幅值恰为 $\rho^{e_k(U)}/\sqrt{\mu_i\mu_{i+1}}$，其中 $e_k(A)=a_k,\ e_k(B)=b_k,\ e_k(C)=c_k$。各消去块为单段内部，对每一段应用同一枢轴界并取直和，得 $\|D^{-1}\|\le C_\rho m_J\rho^{-b_{J-1}}$。[@rem-ch39-p2e-tribonacci-log-entropy-lower] [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+令 $\tau_k=\rho^{c_k-k}/m_k$，并记
+
+$$
+F_\eta(H)=-\frac1\pi\int_0^\eta\operatorname{Re}(H-it)^{-1}\,dt,\qquad
+Y=QF_{\tau_J}(H)Q^\perp.
+$$
+
+$\operatorname{Re}$ 表示厄米实部，此处也等于逐元素实部。$F_\eta$ 的谱函数为 $-\pi^{-1}\arctan(\eta/\lambda)$（$\lambda\ne0$），算子范数至多 $1/2$。归一化 Schur 预解式比较给出 $O(\|D^{-1}\|)$ 的算子范数误差。物理复预解式的交叉块秩至多为一。将 $V$ 的两根跨切口列截在各自种子一侧，得 $\widetilde V$，满足 $\|V-\widetilde V\|=O_\rho(\rho^{2J+1})$。使用 $\widetilde V$ 时，提升后的粗链复预解式交叉块秩至多为一，换回 $V$ 至多增加四阶秩，因为 $V-\widetilde V$ 秩至多为二。取实部后的秩至多加倍。故积分比较的交叉块迹范数误差为 $O_\rho(\tau_J\|D^{-1}\|)=O_\rho(\rho^{J+3})$。比较后再截列，利用 $\|F_{\tau_J}(T)\|\le 1/2$ 和同一秩界，另耗 $O_\rho(\rho^{2J+1})$。因此 $Y$ 在迹范数下可由粗链 $F_{\tau_J}(T)$ 的交叉块经 $\widetilde V$ 提升来逼近，误差趋于零。[@rem-ch39-p2e-tribonacci-bounded-midpoints] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+**左侧谱隙**
+
+粗链左侧 $T_L$ 的键序列是 $C_1,\ldots,C_J$，在 $r=3$ 时再接 $A_J,B_J$。其站点数为 $J+1$ 或 $J+3$，核维数均为 $\varepsilon=K\bmod 2$。每条非零跃迁的零对角路径按奇偶站点排序后，矩形跃迁块的秩可由相邻站点配对得到。具体地，若站点数为奇数，先删最后一站。把余下偶路径的键从 $1$ 起记为 $w_i$，其奇偶块为 $(I+L)\operatorname{diag}(w_1,w_3,\ldots)$，其中 $L_{\ell+1,\ell}=w_{2\ell}/w_{2\ell-1}$（行列从 $1$ 起）。阶梯中的移位比值由上述质量分母控制，在 $C_h,C_{h+1}$ 处为 $O_\rho(\rho^{4h+6})$。$r=3$、$J$ 奇时最后的移位比值为 $O_\rho(\rho^{2J+2})$，来自 $A_J/C_J$。$J$ 偶时最后保留的配对键为 $A_J$，其前一移位来自 $C_J/C_{J-1}$。这些比值除固定数目的早期项外均至多为 $1/2$，因此累乘给出一致有界的 $\sum_{p\ge0}\|L^p\|$。最小配对幅值下界在 $r=1$ 为常数倍 $\rho^{c_J}/m_J$，在 $r=3$ 为常数倍 $\rho^{b_J}/m_J$，因为 $\rho^{a_J}=\rho\,\rho^{b_J}$。若补回删去的站点，较小奇偶子空间上的 Gram 矩阵只增加一个半正定项。故 $T_L$ 的非零能量绝对值至少为 $g$，可取
+
+$$
+g=\kappa_\rho\,\rho^{c_J}/m_J\quad(r=1),\qquad
+g=\kappa_\rho\,\rho^{b_J}/m_J\quad(r=3)
+$$
+
+且 $\kappa_\rho>0$ 与 $J$ 无关。
+
+**非零左侧行的低频积分**
+
+在粗链上令 $P_{\rm nz}$ 投影到 $T_L$ 的非零谱空间，$Q_{c,R}$ 投影到粗链右侧。令 $e_L,e_R$ 为切口两侧相邻坐标，$d$ 为切口键的幅值。设 $t_0=g\rho^J$。在 $r=1$，$d/g=O_\rho(\rho^{2J+2})$。将全预解式左块方程投到 $P_{\rm nz}$，用 $\|P_{\rm nz}(T_L-it)^{-1}\|\le 1/g$，得交叉块范数至多 $d/(gt)$。在 $r=3$，右侧紧邻切口的是 $C_J$ 二聚体，站点依次为 $R,F$，再下一站为 $G$。三个相关幅值分别为 $d=\rho^{a_J}/\sqrt{\mu_L\mu_R}$、$f=\rho^{c_J}/\sqrt{\mu_R\mu_F}$ 及 $d_{\rm out}=\rho^{a_J}/\sqrt{\mu_F\mu_G}$。四处质量均与 $m_J$ 同阶，故 $f\asymp_\rho\rho^{c_J}/m_J$，而两个 $A_J$ 连接的幅值均至多 $C_\rho g$。断开二者后交叉块为零。二聚体的预解式比较在 $[t_0,\tau_J]$ 上给出积分误差
+
+$$
+O_\rho\!\left(\frac{g}{f}\log\frac{\tau_J}{t_0}+\frac{g^2}{ft_0}\right)
+=O_\rho\bigl(J\rho^{2J+1}+\rho^{J+1}\bigr).
+$$
+
+这里 $g/f=O_\rho(\rho^{2J+1})$，而两个余数类均有 $\log(\tau_J/t_0)=O_\rho(J)$。粗链实际复预解式的交叉块秩至多为一，故投影并取实部后，上述范数积分也控制迹范数。在 $r=1$，相应界为 $O_\rho(J\rho^{2J+2})$。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+在 $[0,t_0]$ 上，令 $E=\mathbf 1_{\{|T|\le g/2\}}$。$F_{t_0}(T)(I-E)$ 的算子范数至多 $2t_0/(\pi g)$，限制到秩为 $O(J)$ 的 $P_{\rm nz}$ 行后，迹范数为 $O(Jt_0/g)$。对 $T_L$ 的任一非零特征向量 $v$，视为粗链上的向量，有 $(T-\lambda_v)v=\pm d\,v(e_L)e_R$。由于 $|\lambda_v|\ge g$，
+
+$$
+\|Ev\|\le \frac{2d}{g}|v(e_L)|\,\|Ee_R\|,\qquad
+\|P_{\rm nz}E\|_{\rm HS}\le \frac{2d}{g}\|Ee_R\|.
+$$
+
+后一式对正交特征基平方求和，使用 $\sum_v |v(e_L)|^2\le1$。在 $r=1$ 用 $\|Ee_R\|\le1$。在 $r=3$，令 $e_F$ 为二聚体远端。$Te_F$ 的两个分量分别是 $\pm f e_R$ 和到下一站的幅值 $O_\rho(g)$。故 $f\|Ee_R\|\le\|TEe_F\|+O_\rho(g)\le g/2+O_\rho(g)$。由有限行秩，
+
+$$
+\|P_{\rm nz} F_{t_0}(T)E Q_{c,R}\|_1
+\le \tfrac12\sqrt{\operatorname{rank}P_{\rm nz}}\,\|P_{\rm nz}E\|_{\rm HS}.
+$$
+
+于是此项在 $r=1$ 为 $O_\rho(\sqrt J\,\rho^{2J+2})$，在 $r=3$ 为 $O_\rho(\sqrt J\,\rho^{2J+1})$。合并两段频率，投到非零左侧行的迹范数趋零。补空间是 $T_L$ 的核，所以 $Y$ 与一个秩至多 $\varepsilon$ 的矩阵相差 $o_\rho(1)$（迹范数）。这个估计直接控制了成对的潜在末端奇异值。
+
+**局部极限与空间分离**
+
+将切口定在 $0\mid 1$，把两侧嵌入同一个整数格点空间。对每个 $k<J$，跨切口的 $R^k(A)$ 段及相邻 $C$ 二聚体的两条连接都位于完整的 $R^{k+1}(A)$ 父块内。故从 $k_0(\rho)$ 到 $J-1$，已有 $[\tau_{k+1},\tau_k]$ 的交叉迹范数积分界 $O_\rho((k+1)\rho^{k-1})$ 适用。每一固定频带以及高频尾部都有迹范数极限。具体地，连续的子块选择使固定中点窗口上的键逐个稳定。在第 $k$ 级父块内，子块 $4$ 或 $8$ 两侧各有至少四个子块，故这些嵌套段覆盖任意固定窗口。$R(A)$ 的回文结构将地址 $4$ 反射成 $8$，两条极限链由 $x\mapsto1-x$ 互换。
+
+在任意固定 $t>0$，令 $J_L,J_R$ 为断开切口后的两半，$G_\alpha^\pm=(J_\alpha\mp it)^{-1}$，$z_\alpha=\langle e_\alpha,G_\alpha^+e_\alpha\rangle$，此处 $e_L,e_R$ 为物理切口坐标，$u$ 为物理切口跃迁。交叉块为
+
+$$
+-\frac{u}{1-u^2z_Lz_R}\,G_L^+e_L(G_R^-e_R)^*.
+$$
+
+手征对称性给出 $z_\alpha=i\eta_\alpha$、$\eta_\alpha\ge0$，分母至少为一。局部键稳定及统一的算子范数界给出两半链强收敛，预解式恒等式给出这两个端点向量的范数收敛。因秩一分解，交叉块在固定 $t$ 时以迹范数收敛。高频实部交叉块的迹范数至多 $4/t^2$，而较低的频带上界可求和。因此 $X-Y$ 在迹范数下收敛到局部交叉块 $X_{\rm loc}^{(r)}$。[@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+具体地，在第 $k$ 带内记 $D$ 为父块内部的消去块，$f,d$ 为相邻 $C$ 二聚体的归一化键幅值和最大连接幅值。保留任意两端时，截取延拓并断开两条连接后的交叉块为零。故原交叉预解式范数乘以 $t$ 至多为常数倍的 $t\|D^{-1}\|+\rho^{2k+1}+2d/f+(d/f)^2+d^2/(ft)$。在带的两个端点分别代入 $\tau_k,\tau_{k+1}$，得 $O_\rho(\rho^{k-1})$。这些界只用完整父块内部的键；两端任意续接部分的预解式范数至多为 $1/t$。物理实部交叉秩至多为二，且 $\log(\tau_k/\tau_{k+1})=O_\rho(k+1)$。因此对 $J>L\ge k_0$，从 $\tau_J$ 到 $\tau_L$ 的交叉积分的迹范数一致地至多为 $C_\rho\sum_{k\ge L}(k+1)\rho^{k-1}$，随 $L$ 增大趋零。固定 $L$ 后在 $[\tau_L,T]$ 上用端点向量的收敛和上界 $2/t$ 作控制收敛，再用 $4/T$ 控制高频尾部。先令链长趋于无穷，再令 $T,L$ 趋于无穷，即得上述迹范数极限。
+
+对固定的中点坐标 $x$，在所选大块内只消去固定第 $k$ 级完整段的内部。记其消去块为 $D^{(k)}$，归一化延拓为 $V_k$。对近零谱投影 $E_\delta=\mathbf 1_{\{|H|\le\delta\}}$，从向量中减去其保留坐标的零能延拓，得到
+
+$$
+\|(I-V_kV_k^*)E_\delta\|\le\delta\|(D^{(k)})^{-1}\|.
+$$
+
+确切地说，差向量只在消去的坐标上有值，在这些坐标上等于 $(D^{(k)})^{-1}$ 作用于 $H$ 的输出。再作正交投影即可得此界。$x$ 最终位于大块内，每个物理坐标至多属于一根延拓列，未归一化系数的绝对值至多为一。因此 $\|E_\delta e_x\|\le\sqrt{2/m_k}+\delta\|(D^{(k)})^{-1}\|$。固定 $k$ 时消去块逆范数有统一上界。先选大 $k$，再令 $\delta$ 小，最后用 $|F_{\tau_J}(\lambda)|\le\tau_J/(\pi\delta)$（$|\lambda|>\delta$），便得 $Y,Y^*$ 在任何固定窗口上趋零。用支撑于 $[-\delta,\delta]$ 且在零点取一的连续谱截断，并对稳定后的整链取强极限，同一估计排除了极限链的零能本征空间。为明确识别该极限，取有界连续函数 $p_\delta$，在 $[-\delta,\delta]$ 外与负能指标函数相同，区间内作从一到零的线性插值。将有限链在外部补零，对任意固定 $e_x$，$p_\delta(H)$ 由连续函数演算随链长强收敛。有限链上它与负能投影之差作用在 $e_x$ 上的范数至多为 $\|E_\delta e_x\|$。上述一致估计使其上极限随 $\delta\downarrow0$ 趋零；在极限链上，谱定理及零点处无谱原子给出同样的趋零结论。因此负能投影在每个 $e_x$ 上收敛，并由一致有界性强收敛。结合 $Y$ 在固定坐标上的趋零和 $X-Y$ 的迹范数收敛，$X_{\rm loc}^{(r)}$ 等于极限链负能投影的交叉块。两种 $r$ 由反射交换左右，因此局部奇异值列相同。
+
+令 $P_L^w,P_R^w$ 投影到左右各自的固定中点窗口。$Y$ 的这些行或列的迹范数至多为相应行范数或列范数之和，故在固定 $w$ 时趋零。另一方面，$X_{\rm loc}^{(r)}$ 可在迹范数下由 $P_L^w X_{\rm loc}^{(r)}P_R^w$ 逼近。先取 $J$ 极限再扩大窗口，$X$ 于是可由局部窗口块与窗口外的 $Y$ 直和逼近，误差在迹范数下可任意小。这一分离也适用于按左侧奇偶子晶格取行。
+
+**手征奇偶迹与熵**
+
+以切口中心坐标为准，将有限 $\operatorname{sgn}H$ 写成奇偶交叉的酉块 $U$ 及其伴随。零对角偶路径的非零匹配保证其可逆。令 $B$ 是 $U$ 从左奇站点到左偶站点的压缩，$X_{\rm e},X_{\rm o}$ 为 $X$ 的相应左行。酉性给出
+
+$$
+4 X_{\rm e}X_{\rm e}^*=I_{\rm e}-BB^*,\qquad
+4 X_{\rm o}X_{\rm o}^*=I_{\rm o}-B^*B .
+$$
+
+因中心左端坐标为 $0$，左侧偶站点数减去奇站点数等于 $\varepsilon$。取迹得 $4(\|X_{\rm e}\|_{\rm HS}^2-\|X_{\rm o}\|_{\rm HS}^2)=\varepsilon$。沿偶 $K$，$Y$ 的迹范数趋零，故每个 $r$ 的局部块两种左行的平方 Hilbert–Schmidt 范数相等。沿奇 $K$，窗口分离与此恒等式给出 $\|Y_{\rm e}\|_{\rm HS}^2-\|Y_{\rm o}\|_{\rm HS}^2\to1/4$。$Y$ 的范数至多 $1/2$，且除最大者外的奇异值之和趋零，所以最大奇异值趋于 $1/2$。将两侧奇异向量分别写成 $Y$ 或 $Y^*$ 的像除以该奇异值，可知它们在任意固定中点窗口上的范数趋零。
+
+设 $h$ 为二元熵，$\phi(s)=h((1+\sqrt{1-4s^2})/2)$，$0\le s\le 1/2$。由占据投影恒等式 $C(I-C)=XX^*$（$C=QP_-Q$），$S_j=\sum_i\phi(s_i(X))$。$\phi(0)=0$，$\phi(1/2)=\log 2$，且 $\phi$ 是 $2$-Lipschitz，因为令 $u=\sqrt{1-4s^2}$，有 $\phi'(s)=4s\,\operatorname{atanh}(u)/u\le2$，其中 $\operatorname{atanh}(u)\le u/\sqrt{1-u^2}$ 可由比较两边导数得到，两端按连续性处理。奇异值的迹范数变差界遂将窗口分离传给熵。局部项为
+
+$$
+S_{\rm loc}(\rho)=\sum_i\phi(s_i(X_{\rm loc}^{(r)})),
+$$
+
+而末端奇异值列的熵沿偶 $K$ 趋于零，沿奇 $K$ 趋于 $\log 2$。两类前缀各有两个不同的子列极限。局部项在此由极限投影给出，其闭式求值与典型半链长的对数熵首项系数仍待确定。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@rem-ch39-p2e-tribonacci-typical-midpoint-order] [@prob-ch39-p2e-fractal-horizon]
 :::

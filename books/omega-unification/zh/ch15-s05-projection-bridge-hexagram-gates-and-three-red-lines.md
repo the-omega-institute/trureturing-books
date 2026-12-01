@@ -125,6 +125,8 @@ $$
   $$
   终态 $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ 在四维齐次内积下与过去锚严格正交（$\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$，对应一维射影闭环的对径极点 $[1:0]$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），在三维空间伴随旋转下完成 $180^\circ$ 相位翻转并闭合成 **`1` 阶未来极点**，触发 `1 ↦ 0'` 写入新记忆帧——在 `MODEL` 物理诠释中，**连续两次空间正交半旋（$\perp^2$）恒等于向前走完一拍结构时间闭合（$\Delta\tau$）**，揭示了相对论量子力学中“一阶空间旋量狄拉克算符平方等于二阶因果演化拉普拉斯算符（$\mathcal{D}^2 = \Delta$）”的零公理几何根源。
 
+给相邻点对作同一个三元搬运，保真度随之保持。若仪器只记录一条路线的某些时刻，判断两路同读还要指定它保留哪些量。`MODEL` 取单位球面直角等腰原胞，每条墙边长 $e$，在直达大圆和经直角的两段大圆上使用标准 Hopf 联络。起点与本路半程各读一次有序双轴。即使每次试验都有未知而固定的实验室方向、双侧卦门与初始纤维相位，两次姿态间的转角仍能读出。它在直路上是 $\arcsin(\sin e/\sqrt2)$，在墙路上是 $e$。用零点的 Cayley 角选定 $e$ 后，若观察者也知道零点编号，两角之差给出仪器的精度尺度。隐藏编号时，同一读数还须同另一条路线在其他谱高的读数作比较。[球面两路的读钟约定与取等构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296401941) · [有限目录中的最小分辨角](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-affine-references)
+
 `ARGUED` 第二段与第一段等长，怎样检验它是否沿同一大圆同向延续？在单位 $S^3$ 的球面度量下，取 $0<\theta<\pi/2$，记 $r(u)=c+su$，其中 $c=\cos\theta$、$s=\sin\theta$。固定已知的首步单位纯虚轴 $u$，两次沿大圆右乘的站点依次为 $1,\ q_1=r(u),\ Q=q_1r(v)$，其中 $v\in S^2$。两段弧长均为 $\theta$，以同一恒速行进时耗时相等。同向延续的参照终点为 $Q_*=q_1^2$。由 $[1,q_1,Q]=\bar q_1 Q=r(v)$，且 $r(u),r(v)$ 的实部同为 $c>0$，流群射线等价 $[1,q_1,Q]\sim_{\mathrm{ray}}q_1$ 恰好要求 $v=u$。平面太极 S 弧的无 $\pi$ 恒速律比较的是两段半圆的总弧长与外半圆弧长。见 [`ORTHO//QUANTUM` §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。
 
 令 $w=v-u$、$z=\lVert w\rVert^2$，则 $u\cdot w=-z/2$。分别取 $Q$ 与相对旋子 $R=\bar Q_*Q=\overline{r(u)}r(v)$ 的实部平方，得到相对种子与相对延续终点的保真度。
