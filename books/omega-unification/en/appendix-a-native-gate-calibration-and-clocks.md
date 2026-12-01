@@ -475,6 +475,23 @@ Their exponent vectors are $(3,3,-3),(2,4,-2),(1,5,-2),(3,4,-2)$. The phases for
 
 The worst local amplification factor $4$ is the smallest possible under these constraints. For a replay enumerate all $5985$ four-element subsets of the $21$ closed exponent vectors above. Subtract the first selected row from the others. Retain the subsets whose difference determinant has magnitude $1$, exactly those allowing globally unique recovery for arbitrary independent unit phases and a common offset. For each row $r$ of the integer inverse the exponents on the four raw readings are $(-\sum r_j,r)$. Take the sum of their absolute values, then the maximum over the three rows. Four subsets attain the minimum $4$. For sufficiently small independent angular errors the signs of a worst row realize this local amplification.
 
+### Endpoint residual and clock range for two local right angles {#ou-two-local-right-turn-clock}
+
+`ARGUED` Suppose a three-leg route has right angles at its two adjacent turns. Write $s_j=\cos a_j$ and let $u=q_0-s_1q_1$, $w=q_3-s_3q_2$. The two right angles give $q_0\cdot q_2=s_1s_2$ and $q_1\cdot q_3=s_2s_3$. Thus $u,w$ lie in $\operatorname{span}(q_1,q_2)^\perp$, and the endpoint residual is
+
+$$
+q_0\cdot q_3-s_1s_2s_3=u\cdot w.
+$$
+
+After replacing the first two legs by their direct arc, the unnormalized tangents at $q_2$ pointing toward $q_0$ and $q_3$ also have inner product $u\cdot w$. The remaining turn is therefore right exactly when $u\perp w$. For $q_0\cdot q_3>0$, use the clock $T(x)=-K\log\cos x$ with $K>0$. The sum of the three leg readings minus the direct reading is
+
+$$
+K\log(1+\eta\cos\theta),\qquad
+\eta=\frac{\tan a_1\tan a_3}{\cos a_2},
+$$
+
+where $\theta$ is the angle between $u$ and $w$, and the clocks agree at $\cos\theta=0$. For fixed leg lengths the middle two vertices have a two-dimensional orthogonal complement, so every $\theta$ can be realized. If $\eta<1$, the exact range of the time difference is $[K\log(1-\eta),K\log(1+\eta)]$. If $\eta\ge1$, the difference can be arbitrarily negative while the endpoint inner product stays positive. [A native rotor phase witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
 ### Endpoint tangents and frame transport on routes with identical clock readings {#ou-transverse-route-transport}
 
 On the unit rotor sphere $S^3\subset\mathbb R^4$, let the leg lengths be $0<a_i<\pi/2$ and put $s_i=\cos a_i$. Assume that on every contiguous subpath the endpoint inner product equals the product of the leg cosines. First compare endpoint tangents on routes of equal length. Then compare a three-leg route with its first two legs merged to compute the rotation of a full frame.
