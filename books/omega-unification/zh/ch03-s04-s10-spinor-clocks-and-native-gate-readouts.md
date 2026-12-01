@@ -734,13 +734,9 @@ $$
 
 **一个固定的观察标架能交换两种次序吗？** 设 $R(w,x,y,z)=(w,x,y,-z)$。固定 $L$ 后，对每个 $s$ 都把 $Q_+(s)$ 送到 $Q_-(s)$ 的正向正交变换唯一，等于 $G_L=R(I-2nn^\mathsf{T})$，其中 $n=(\sin L,-\cos L,-\cos L,-\sin L)/\sqrt2$。正序弧满足 $w-z=\cos L$、$x+y=\sin L$，故落在 $n^\perp$ 内。它的两个端点线性无关，中点又有非零 $k$ 分量，因此这条弧张成整个超平面。超平面上的限制与行列式共同确定四个坐标上的作用。特别地，$G_L$ 将共同起点移动角距离 $\arccos(\cos^2 L)$。在 $L=\pi/2$ 时，$G(w,x,y,z)=(z,x,y,-w)$，以它共轭会置换原生的 64 个门址。独立公平抽选恒等或 $G$ 作用于正序端点，得到成对制备的端点律。单一确定标架会保持支撑的拓扑，而这里两种支撑分别是一条闭弧和两条仅在两端相接的弧。[整数实现与原生门置换](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320657691)
 
-### 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-variable-scale-native-observer}
+<a id="ou-variable-scale-native-observer"></a>
 
-`MODEL / ARGUED` 沿用上一节的两个端点和唯一观察标架 $G_L$，其中 $0<L\le\pi/2$、$a+b=L$。两端点的弦距为 $2\sin a\sin b=\cos(a-b)-\cos L$，在 $a=b$ 时达到最大值 $1-\cos L$。观察标架本身移动了多远？定义 $G_L$ 的两个反射超平面的单位法向量为 $k$ 和 $n$，满足 $\langle k,n\rangle=-\sin L/\sqrt2$。两次反射在法向量张成的平面内旋转，转角是法向量夹角的两倍，在正交补上固定每一点。因此 $G_L$ 到恒等变换的欧氏算子距离为 $\|G_L-I\|=2\sqrt{1-\sin^2 L/2}$。当弧长趋零，端点的最大弦距按二阶趋零，观察标架的算子距离趋于二。[一般尺度下的观察标架](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
-
-用 $G_L$ 共轭恰在 $L=\pi/4$ 和 $L=\pi/2$ 时置换全部 64 个双侧原生门址。要看门字典怎样约束角度，记 $s=\sin L$、$c=\cos L$。在四元数基底 $(1,i,j,k)$ 上，取 $P=(s,c,-c,-s)/\sqrt2$、$R=(s,c,-c,s)/\sqrt2$，则 $G_L(q)=Pq\bar R$。原生门因子形如 $(1,\alpha)/2$，其中 $\alpha\in\{\pm1\}^3$。左右两侧的共轭都须保持这八个符号顶点。$P$ 对纯虚四元数所诱导的旋转第一行为 $(0,-\cos 2L,-\sin 2L)$。在其余允许尺度上，总能选择符号使像的第一坐标绝对值为 $|\cos 2L|+\sin 2L>1$。在 $\pi/4$ 处，两个因子都是原生半单位，$G_L$ 本身就是单门 $182=2\cdot7\cdot13$。在 $\pi/2$ 处，两侧的伴随旋转都置换立方体顶点，门址置换由十六个四周期组成。此时因子 $(1\mp k)/\sqrt2$ 在原生因子所在的二元四面体群之外，因而仅在 $\pi/4$ 处可用门字实现 $G_L$。严格整数计算核对了未归一化的行恒等式和四元数分子的范数平方。[门址置换与严格整数恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
-
-也可以逐点选择不同的原生门字。在参数区间的两个端点，一条腿长为零，两种次序相同。在内点，存在将 $Q_+$ 送到 $Q_-$ 的原生门字，当且仅当 $a+b,a,b,|a-b|$ 至少有一项等于 $\pi/4$。因此在 $0<L<\pi/4$ 时，任何内点都没有这样的门字。为得到这一判据，对 $q=(w,x,y,z)$ 取 $D(q)=wxyz\prod_{e,f,g=\pm1}(w+ex+fy+gz)$。这是二十四胞体十二个短根线性形式的乘积，原生群保持其值，反射 $z\mapsto-z$ 使其变号。它的零集是相应反射超平面的并。位于其中任一超平面上的点被该面的反射固定，再与 $z$ 反射复合，所得变换属于原生群，故 $D=0$ 也充分。在内点用 $\cos a\cos b$ 除 $Q_+$，得到 $(1,\tan a,\tan b,\tan a\tan b)$，其余八个因子恰给出上述角度条件。原生群包含 $-I$，因此同一判据也适用于这些单位旋子的投影射线。[逐点分类与单门见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321951865)
+[两腿总长与原生门字典](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
 
 ### 哪些旋子对称性可以唯一确定制备？ {#spinor-ou-gate-invariant-radial-preparations}
 
