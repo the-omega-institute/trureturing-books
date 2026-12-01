@@ -6,7 +6,7 @@ $$
 H_L(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v .
 $$
 
-取指数从零开始的 Tribonacci 子窗 $U_1=\alpha\mathcal R$，以落在 $U_1$ 内的格点定义切割。记 $S_L$ 为唯一基态在该切割处的 von Neumann 纠缠熵，使用自然对数。将网格旋转 $\theta$，在网格基本胞内对相对平移 $\xi\in[0,1)^2$ 均匀取平均。实际格点为 $he^{i\theta}(k+\xi_1+i\xi_2)$，其中 $k\in\mathbb Z[i]$。每条周期接缝与 $U_1$ 的物理距离都有一个与 $\xi,\theta$ 无关的严格正下界。例如，可取以原点为中心、包含 $U_1$ 的半径 $R_0$ 圆盘，令 $C>8(R_0+1)$，选取以格点数计的边长 $L=2^{\lceil\log_2(C/h)\rceil}$，并使基本正方形的中心距离原点至多一个网格步长。证明也适用于边长为二的幂、$L$ 位于 $1/h$ 的两个固定正倍数之间且满足同一隔离条件的环面。[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md)
+取指数从零开始的 Tribonacci 子窗 $U_1=\alpha\mathcal R$，以落在 $U_1$ 内的格点定义切割。记 $S_L$ 为唯一基态在该切割处的 von Neumann 纠缠熵，使用自然对数。将网格旋转 $\theta$，在网格基本胞内对相对平移 $\xi\in[0,1)^2$ 均匀取平均。实际格点为 $he^{i\theta}(k+\xi_1+i\xi_2)$，其中 $k\in\mathbb Z[i]$。用物理基本正方形 $F_{h,\theta,\xi}$ 中的代表格点进行离散化。存在 $d_0>0$，使得对于所有充分小的 $h$、任意朝向 $\theta$ 和偏移 $\xi$，$U_1$ 的闭 $d_0$ 邻域都包含在该正方形内部。例如，可取以原点为中心、包含 $U_1$ 的半径 $R_0$ 圆盘，令 $C>8(R_0+1)$，选取以格点数计的边长 $L=2^{\lceil\log_2(C/h)\rceil}$，并使基本正方形的中心距离原点至多一个网格步长。证明也适用于边长为二的幂、$L$ 位于 $1/h$ 的两个固定正倍数之间且满足同一隔离条件的环面。[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md)
 
 设 $\beta>1$ 与 $\alpha$ 分别是 $p_3(X)=X^3-X^2-X-1$ 的实根和上半平面根。设 $\rho>0,\nu<0,\lambda,\bar\lambda$ 是 $p_4(X)=X^4-2X-1$ 的根，其中 $\operatorname{Im}\lambda>0$。记
 
@@ -169,7 +169,7 @@ $$
 
 令 $\kappa=\log(1/|\omega|)/\log(1/r)\in(0,1)$，并令 $d_\gamma=\log(\rho/\gamma)/\log(1/r)>1$。由于 $r^{-b_{2\ell}}\asymp\ell$，式 (7) 将两个剖面的相邻增量分别控制在 $C u(g)\ell^{-1}$ 和 $C u(g)\ell^{\kappa-1}$ 内。边长为一的方块熵为零。累加二进增量便一致地定义了连续函数 $A_g,B_g$，从边长 $\ell$ 起的尾和仍分别满足这两个界。式 (7) 中每个增量在第 $n$ 步的余项至多为 $C u(g)(\gamma/\rho)^n\ell^{d_\gamma-1}$。
 
-给定网格 $h=r^{n+1}t$，将和截到满足 $\ell\le c r^{-n}$ 的最大二进边长。相对于物理隔离宽度和 $hL$ 的下界，取充分小的 $c$。则 $n\ge b_\ell,\ \ell\le L/16$，且 $\ell\asymp r^{-n}$。实际分块误差为 $O(u(g)/\ell)$，环面与无限格项之差在归一化后为 $O_p(g r^{pn})$。给第二个剖面的尾和乘上 $|\omega|^n$ 后，两种尾和均为 $O(u(g)r^n)$。由于 $d_\gamma-1>0$，按二进边长累加的几何余项至多为 $C u(g)(\gamma/\rho)^n\ell^{d_\gamma-1}=O(u(g)r^n)$。这证明式 (1)。
+给定网格 $h=r^{n+1}t$，将和截到满足 $\ell\le c r^{-n}$ 的最大二进边长。结合 $hL$ 的正下界，选取充分小的 $c$，使 $\sqrt{2}\ell h<d_0$。则 $n\ge b_\ell,\ \ell\le L/16$，且 $\ell\asymp r^{-n}$。实际分块误差为 $O(u(g)/\ell)$，环面与无限格项之差在归一化后为 $O_p(g r^{pn})$。给第二个剖面的尾和乘上 $|\omega|^n$ 后，两种尾和均为 $O(u(g)r^n)$。由于 $d_\gamma-1>0$，按二进边长累加的几何余项至多为 $C u(g)(\gamma/\rho)^n\ell^{d_\gamma-1}=O(u(g)r^n)$。这证明式 (1)。
 
 在径向区间的两端，改变网格索引得到相容关系
 
