@@ -410,7 +410,7 @@ $$
 取 $K_\rho\ge6/c_\rho$，则 $N\ge K_\rho e^u$ 时，$p_{N,s}(\varepsilon)$ 介于 $(c_\rho/2)e^{-u}$ 和 $(C_\rho+1/K_\rho)e^{-u}$ 之间，取对数即得结论。偶数链的能级正负成对且零能级缺席，因此半填充占据的负能级中，落在 $[-\varepsilon,0)$ 的比例也为 $p_{N,s}(\varepsilon)$。
 :::
 
-对平面斑块，[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy) 的邻近图态用独立于切口的统一局域规则，在子瓦片切口上实现 $\Theta(R_n^{D_F})$ 熵与谱隙 $1$。下文 [@rem-ch39-p2e-tribonacci-half-filled-interval] 给出半填充跃迁链的区间熵上界，并证明在 $2n$ 个格点的链中，中点熵超过任意固定阈值的半链长 $n$ 占自然密度一。每个起点都存在中点熵有界的子序列。[@rem-ch39-p2e-tribonacci-bounded-midpoints] 典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 更严格的相互作用条件与首项系数仍见 [@prob-ch39-p2e-fractal-horizon]。
+对平面斑块，[附录 O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy) 的邻近图态用独立于切口的统一局域规则，在子瓦片切口上实现 $\Theta(R_n^{D_F})$ 熵与谱隙 $1$。下文 [@rem-ch39-p2e-tribonacci-half-filled-interval] 给出半填充跃迁链的区间熵上界，并证明在 $2n$ 个格点的链中，中点熵超过任意固定阈值的半链长 $n$ 占自然密度一。每个起点都存在中点熵有界的子序列。[@rem-ch39-p2e-tribonacci-bounded-midpoints] 典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 典型首项系数见 [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]，更严格的相互作用条件见 [@prob-ch39-p2e-fractal-horizon]。
 
 下面的全序列收敛定理只需 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 中构造的实际前缀：奇数层的正电荷无界，因而可使完整逆矩阵的一个条目充分大。
 
