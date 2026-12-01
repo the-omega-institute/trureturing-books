@@ -771,3 +771,29 @@ $$
 在一个张成 $\mathbb R^3$ 的单轴子载体上，假设候选三元输运满足《OMEGA MATH》§1.3 的 AXIOM-Ω 第一条的消去律和三元结合律。固定基点 $e$，用 $x*z=[x,e,z]$ 得到一个群。若保真度 $(1+u\cdot v)/2$ 再满足第二条的双侧不变性，群的左右平移便成为彼此交换的正交作用。非半转旋转的正交中心化子为交换群。若保向右平移的非恒等元全是半转，任意两个不同半转的轴垂直，其共同中心化子也交换。保向子群至多有两个元素时，整个群至多四阶。三种情形下群均交换，因而无法实现第三条的外槽非交换性。这些几何推导独立于 RH。 [单轴误差与双轴纤维](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [双侧保真的限制](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
 
 在这些双门上取均匀平均，记忆读数还有一个精确性质。任意实线性观察算子都可展开到十六个映射 $L_aR_b(q)=aqb$ 上，$a,b\in\{1,i,j,k\}$。双侧门共轭分别旋转两端的虚单位。每种循环移位的四个偶符号版本平均为零。对上面允许的双门，右侧在四个偶符号上均匀，左侧对每种循环移位仍均匀覆盖四个符号，且两侧独立。故观察算子 $A$ 的平均为 $(\operatorname{tr}A)I/4$。秩二记忆面的平均份额对任一单位输入都是 $1/2$。均匀取单个原生门也给出同一平均。
+
+## 有速率余量时的固有时稳定性 {#ou-native-proper-time-speed-margin}
+
+对相容的带符号端点，沿用[最长固有时问题](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756)与[一般变差估计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721)。两条绝对连续的计时 Hopf 迹时长均为 $L$，统一弦差至多为 $\epsilon<2$，导数全变差之和至多为 $B$。
+
+`ARGUED` 保持相同的带符号端点和变差预算 $B$，再要求两迹的水平速率至多为 $v_*<v$。令 $s_v=\sqrt{1-v^2}$，则最长固有时满足
+
+$$
+|V_1-V_2|
+\le \frac{v^3\epsilon B}{8s_v(v^2-v_*^2)^{3/2}}
++\frac{\epsilon v^2L}{s_v(1-\epsilon^2/4)}.
+$$
+
+对 $z=\dot h$，设 $R=\sqrt{1-|z|^2/4}$、$W=\sqrt{v^2-|z|^2/4}$。最长固有时是 $\int\Phi_\mu(z)\,dT-\mu D$ 在 $0\le\mu\le v/s_v$ 上的下确界，其中 $\Phi_\mu=\max_{0\le u\le W}[\sqrt{R^2-u^2}+\mu u]$，$D$ 为绝对值最小的净相位。选取乘子可满足相位的积分约束。$\Phi_\mu$ 的两段分别为 $R\sqrt{1+\mu^2}$ 与 $s_v+\mu W$，两梯度在 $\mu=W/s_v$ 一致。在 $|z|\le2v_*$ 上，其 Hessian 范数均有上界 $v^3/[4s_v(v^2-v_*^2)^{3/2}]$。沿用变差分部积分与曲率界即得线性估计。[对偶公式与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301642579)
+
+统一线性界的速度余量必须含 $3/2$ 次幂。交替速率例的移动段改用 $v_*$、$v_*-2\delta$ 与两者均值 $v_*-\delta$，其中 $\delta=v_*/(4n)$。两条路径要求相同的带符号末端相位，导数全变差之和至多为 $8v^2+6v$。固定 $v_*$，相位容量增益渐近 $v^2\delta^2/[2(v^2-v_*^2)^{3/2}]$。将相应固有时增益除以最大投影弦差，极限是 $v_*v^3/[8s_v(v^2-v_*^2)^{3/2}]$，由此得到 $v_*$ 趋近 $v$ 时的发散阶。[饱和条件与锐阶](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301871846)
+
+在速度上限处，四分之一次锐例可在全部周期数上固定同一带符号起终点。取 $0<a<b<v<1/2$ 与 $W(c)=\sqrt{v^2-c^2}$。交替例的首个移动单位之后，两路再用共同水平速率 $a+\xi,b+\delta-\xi$ 各走一个单位，最后一单位投影静止。选 $\xi$ 使 $W(a+\xi)+W(b+\delta-\xi)+\sqrt{v\delta-\delta^2}=W(a)+W(b)$。因 $W'(a)-W'(b)>0$，对 $\sqrt\delta$ 可用隐函数定理。累计水平路长固定为 $v+a+b$，所需相位固定为 $v+W(a)+W(b)$。第一路用尽相位容量，第二路能在末段少用 $\sqrt\delta$ 阶的相位速率，投影弦差仍为 $\delta^2$ 阶。因此固定整个比较序列的带符号端点仍能取得四分之一次下界。[固定端点构造与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301987204)
+
+实验室总时为二，导数变差预算固定且至少为 $8v^2+6v$ 时，两种规律有统一的锐阶。对水平速率上界 $b\in[v/2,v]$，令 $\eta=v^2-b^2$。当弦误差容限 $\epsilon$ 充分小时，两条路径最长固有时的最大差值为下式的量级，且常数对 $b$ 一致。
+
+$$
+\frac{\epsilon}{(\eta+\sqrt{\epsilon})^{3/2}}.
+$$
+
+上界取线性与四分之一次估计中较小的一项。下界在交替速率构造中取 $b,b-2\delta$ 及两者均值 $b-\delta$，其中 $\delta=b/(4n)$。由 $W$ 的对称二次差分，相位容量增益至少为 $v^2\delta^2/[2(\eta+4v\delta)^{3/2}]$。弦差 $2\sin(\delta/(2n))$ 是 $\delta^2$ 阶，相邻 $n$ 对应的误差容限之比有界，故下界覆盖任意充分小的容限。[统一锐阶与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302153812)
