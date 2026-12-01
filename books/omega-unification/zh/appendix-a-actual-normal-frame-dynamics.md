@@ -77,6 +77,37 @@ $$
 
 该三腿族的端点法向重叠从一开始下降，其二次项严格为负。光滑展开给出小正尺度下重叠严格递减。对足够高的正零点选定 Cayley 重叠 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ 时，尺度为 $\gamma^{-1}$ 阶，输运分离量为 $\gamma^{-2}$ 阶。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
+
+`ARGUED` 固定 G.10 中两条等长的 Clairaut 路线 $\Gamma_1,\Gamma_2$，以 $s$ 表示实际空间度规 $g_B$ 下的弧长，$L$ 表示共同路长。在静态度规 $g=-c^2n^2dt^2+g_B$ 中，$c$ 为光速，$n$ 是两路共用的光滑静止钟速场。固定钟速界 $0<m<M$，要求 $m\le n\le M$。沿第 $i$ 条路线，$\mu_i=(n\circ\Gamma_i)_*ds$ 给出钟速分布，即 $\mu_i(E)$ 是钟速落在 $E$ 中的路段总长。每次以恒定坐标速度 $v=ds/dt$ 行进，记 $\tau_i(v)$ 为随行钟到达终点时累计的固有时。由 $dt=ds/v$ 得到扫描读数
+
+$$
+v\tau_i(v)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu_i(\lambda),
+\qquad z=(v/c)^2,\quad 0<v<cm.
+$$
+
+在两路角向轨迹分离的正则带内，固定长为 $B>0$ 的共同弧长区间。固定速度上限 $0<v_*<cm$，记 $q=(v_*/(cm))^2<1$。 [G.10 的常速扫描与钟速分布](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+给定整数 $K\ge0$，取 $\lambda_j=m+j\Delta$，其中 $0\le j\le K+2$，$\Delta=(M-m)/(K+2)$。全 $1$ 行与 $(\lambda_j^{1-2k})_j$（$0\le k\le K$）共 $K+2$ 行、$K+3$ 列，故有非零实核向量 $d$。由首行知其正负部分质量相等，可缩放 $d=d^+-d^-$ 使 $\sum_j d_j^+=\sum_j d_j^-=1$。
+
+取 $A=B/4$。两路在第 $j$ 个平台分别分配弧长 $b_j+A d_j^+$ 和 $b_j+A d_j^-$，其中公共长度 $b_j>0$ 与两端钟速为 $m$ 的公共短段合计 $B/4$。从 $m$ 逐级升至 $M$，每次过渡占 $B/[4(K+2)]$，最后从 $M$ 返回 $m$ 占 $B/4$。这样每条剖面恰占 $B$。
+
+所有过渡均缩放自同一条两端平坦的光滑单调曲线 $\theta:[0,1]\to[0,1]$，从 $0$ 升至 $1$。每次上升的高度为 $\Delta$，整段回落的高度为 $M-m$，故两种过渡的弧长导数绝对值均至多为 $4(M-m)\|\theta'\|_\infty/B$。沿用 G.10 的光滑延拓，记两条钟速剖面为 $h_i(s)$，并在所选区间外取值 $m$。在正则带内，两路弧长是经向坐标 $u$ 的同一光滑函数 $s(u)$。记角位置为 $\omega$，用支撑互不相交、在各自轨迹上取 $1$ 的固定角向截断函数 $0\le\chi_i\le1$，令 $n_K=m+\sum_{i=1}^2\chi_i(\omega)[h_i(s(u))-m]$，带外令 $n_K=m$。这样每个 $K$ 都得到两路共用的光滑场 $m\le n_K\le M$。因 $s(u)$ 和截断函数在固定正则带上导数有界，$\|\nabla_{g_B}n_K\|_\infty$ 有与 $K$ 无关的上界。
+
+两路的过渡段、公共平台长度和端段对分布的贡献相消，故 $\mu_1-\mu_2=A\sum_j d_j\delta_{\lambda_j}$。以 $|\lambda-\lambda'|$ 为搬运代价，比较概率分布 $\mu_i/L$ 的一阶 Wasserstein 距离 $W_1$。到集合 $\{\lambda_j:d_j>0\}$ 的距离是 $1$-Lipschitz 函数，在正质量差处为零，在负质量差处至少为 $\Delta$。两分布对此函数的积分差的绝对值给出 $W_1(\mu_1/L,\mu_2/L)\ge A\Delta/L$。
+
+矩阵各行使两路积分的泰勒项在 $0\le k\le K$ 时逐项相消。记核 $\lambda\sqrt{1-z/\lambda^2}$ 略去这些项后的余项为 $R_K(\lambda,z)$。$\sqrt{1-x}$ 的非常数系数全为负，由 $x\uparrow1$ 知其绝对值之和为 $1$。于是对每个 $0<v\le v_*$ 都有
+
+$$
+0\le -R_K(\lambda,z)\le\lambda(z/\lambda^2)^{K+1}\le m q^{K+1}.
+$$
+
+正负两部分的质量各为 $A$，各自的余项积分都落在 $[-Amq^{K+1},0]$ 内。因此读数差 $D_K=\sup_{0<v\le v_*}|v\tau_1(v)-v\tau_2(v)|\le Amq^{K+1}$。
+
+在绝对误差限 $Amq^{K+1}/2$ 下，两条扫描曲线的逐点中值与两种分布都相容。由三角不等式，从这条中值曲线重建的分布至少与其中一种相距 $A\Delta/(2L)$（按 $W_1$ 计）。
+
+分布间距的下界按 $1/(K+2)$ 衰减，而对每个 $\alpha>0$，$D_K^\alpha$ 的上界都指数衰减。即使固定上述空间梯度界，任何有限常数 $C$ 都不能在这类场上给出一致的 Hölder 估计 $W_1(\mu_1/L,\mu_2/L)\le C D_K^\alpha$，其中 $\alpha=1$ 即 Lipschitz 情形。
+
 ## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
 
 [实际直角接合与端点法线钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
