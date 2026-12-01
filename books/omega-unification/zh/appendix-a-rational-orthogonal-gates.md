@@ -120,6 +120,10 @@ $$
 
 [五种有理单位提升组合的出处](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309208147)
 
+`ARGUED` 若两腿的半角正切之积是有理平方，写成 $st=(a/b)^2$，其中 $a,b$ 为互素正整数。若相对旋转有有理单位提升，则 $Q=1/R$ 是有理平方，因而 $b^4Q=a^4+b^4$ 也有有理平方根。整数的有理平方根必为整数，这与费马的四次幂和定理矛盾。特别地，等腿时 $s=t$，折行的 $F=(1+s^2)^{-2}$ 是有理平方，而 $R$ 不是有理平方。由 $F=DR$，$D$ 也不是有理平方，所以每个严格锐角的有理等腿样本都只有折行旋转具有有理单位提升，组合恒为 `010`。
+
+只读同一单位切向探针沿两路输运后的末端内积 $K=2R-1$，无法区分所有提升组合。取 $(s,t)=(1/4,1/4)$ 与 $(1/2,1/8)$。两者的 $st$ 均为 $1/16$，故 $R=256/257$，$K=255/257$。代入上式，两者的 $(D,F)$ 分别为 $(257/289,256/289)$ 与 $(257/325,256/325)$。后一对是既约分数，分母 $325$ 不是平方，故第二个样本的组合为 `000`。[等腿分类与同读数反例的证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
+
 ## 固定总用时下的回路重放与换序 {#ou-native-repeated-corner-orders}
 
 沿用[两个原生直角回路的构造](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)，$A,B$ 共用基点，单次回路耗时均为 $4\tau$。
