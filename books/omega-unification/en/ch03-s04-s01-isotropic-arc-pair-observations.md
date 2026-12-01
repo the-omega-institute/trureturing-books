@@ -1,4 +1,4 @@
-# 3.4.1.1.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
+# G.1 Endpoints and Hopf Observations of Isotropic Arc Pairs
 
 After traversing a pair of arcs on the unit three-sphere, an observer can record the endpoint spinor or its projection onto the Hopf sphere for a fixed axis. This section studies how leg length and pair count affect recovery of the turn distribution from each record. The clock experiments use the characteristic function $F$, cusp coefficient $A$ and four-center law of the [Poisson preparation and its short-delay expansion](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
 

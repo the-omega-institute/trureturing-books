@@ -1,4 +1,4 @@
-# 3.2.1 Zero Real-Part Weights and Phase Cancellation
+# C.6 Zero Real-Part Weights and Phase Cancellation
 
 Fix $X=e^\lambda>1$ and assume the von Mangoldt function satisfies $\Lambda(X)=0$, so $X$ is not a prime power. Write $\rho=\beta+i\gamma$ and $\delta_\rho=\beta-1/2$, and count zeros with multiplicity. The weighted sum $W_\lambda$, the unweighted sum $S_\lambda$, and their difference $C_\lambda=W_\lambda-S_\lambda$ are defined in [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2).
 
