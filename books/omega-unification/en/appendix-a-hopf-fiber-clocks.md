@@ -250,15 +250,15 @@ Three circuits with separate leg timings supply the six directional readings nee
 
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
-For the derivation and calibration bounds, see [Calibrating the fixed-lag comparison with two native rays](appendix-a-two-shape-tangent-clocks.md#ou-fiber-clock-affine-references-calculation).
+For the derivation and calibration bounds, see [Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fiber-clock-affine-references-calculation).
 
 ### Height intervals with imperfect reference rays {#ou-fiber-reference-errors}
 
-For the derivation and calibration bounds, see [Height intervals with imperfect reference rays](appendix-a-two-shape-tangent-clocks.md#ou-fiber-reference-errors-calculation).
+For the derivation and calibration bounds, see [Height intervals with imperfect reference rays](appendix-a-native-frame-return-tests.md#ou-fiber-reference-errors-calculation).
 
 ### When the two reference rays rotate together {#ou-fiber-common-reference-rotation}
 
-For the derivation and calibration bounds, see [When the two reference rays rotate together](appendix-a-two-shape-tangent-clocks.md#ou-fiber-common-reference-rotation-calculation).
+For the derivation and calibration bounds, see [When the two reference rays rotate together](appendix-a-native-frame-return-tests.md#ou-fiber-common-reference-rotation-calculation).
 
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
