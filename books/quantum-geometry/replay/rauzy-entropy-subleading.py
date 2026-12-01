@@ -170,9 +170,14 @@ def verify_graphs():
         roots, lambda state: triple_successors(state, allowed)
     )
     assert (len(triples), sum(map(len, triple_edges))) == (171, 257)
+    prefix_counts = [len({ZERO_CARRY, first, second})
+                     for _, _, _, first, second in triples]
+    for source, targets in enumerate(triple_edges):
+        assert all(prefix_counts[target] >= prefix_counts[source]
+                   for target in targets)
     counts = Counter()
     for component in cyclic_components(triple_edges):
-        distinct = {len({ZERO_CARRY, *triples[v][3:]}) for v in component}
+        distinct = {prefix_counts[v] for v in component}
         assert len(distinct) == 1
         cardinality = distinct.pop()
         internal_degrees = [
