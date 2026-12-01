@@ -26,6 +26,7 @@
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
 - [第四章 磁球壳质量算子、三力交汇阈值与单调质量障碍](ch04-gauge-crossings-and-monotone-barriers.md)
+  - [4.5 用低动量系数标定四个中心偶质量倍率](ch04-s05-center-even-low-momentum.md)
 - [第五章 规范动能谱迹、双尺度配平与微扰紫外封顶](ch05-kinetic-trace-and-uv-ceilings.md)
   - [5.4 微扰紫外封顶与简单统一群嵌入障碍](ch05-04-perturbative-uv-ceilings.md)
 - [第六章 希格斯质量匹配、中性门户秩五界与低能实验约束](ch06-higgs-portals-and-electroweak-scale.md)
@@ -68,11 +69,13 @@
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
   - [霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
+  - [极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
   - [两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
   - [谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
   - [有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
+  - [实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
   - [Hecke 特殊值、范数下降与 GRH 边界](appendix-b-hecke-frontier.md)
