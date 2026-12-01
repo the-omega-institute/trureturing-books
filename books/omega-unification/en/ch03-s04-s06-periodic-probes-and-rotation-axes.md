@@ -269,6 +269,16 @@ D'(s)\ge C[\log(1/s)-\gamma_{\rm E}-\log(2\pi)]+Ms .
 $$
 Since $M<8C$, the right side decreases on the entire interval. Evaluating its lower endpoint in value at $s=1/8$ with $200$-bit interval arithmetic gives $1.02758<m<1.02759$ for this lower bound $m$. In units with $g=K=1$, the calibration reaches time $\log(128/127)$. The identity $H'(D(s))=s/[(1-s^2/2)D'(s)]$ gives $0\le H'<16/(127\times1.02758)<0.12261$, with a one-sided derivative at zero. Thus on the actual reading interval $[0,D(1/8)]$, an absolute raw-loss error of $0.001$ gives calibrated time error at most $0.00012261$, including readings first clipped to that interval.
 
+`CERT` At width $\eta=1/2$, how far from zero can a single full-spectrum loss determine the delay? Put $x=e^s$ and let $\gamma_{\rm E}$ denote Euler's constant. On $0<s<\log 2$ one has $ZF(s)=E(x)/(4\sqrt x)$, where
+$$
+E(x)=(x-1)\log(x-1)-(x+1)\log(x+1)-2(x-1)\log x+2x(1+\gamma_{\rm E})+2-2\log(2\pi).
+$$
+This expression can be checked directly. For $G=E(e^s)/(4e^{s/2})$ it gives $G''-G/4=-\cosh(s/2)+e^{s/2}/(4\sinh s)$, with $G(0+)=Z$ and $G'(s)=(\log s+\gamma_{\rm E}+\log(2\pi))/4+o(1)$. Two solutions with these data differ by a linear combination of $e^{s/2}$ and $e^{-s/2}$ with zero value and slope at the origin, so they coincide.
+
+To count every turn, write the equation for $y=D'$ as $y''-\eta^2y=(\eta/Z)B'(s)$ with $B=2\cosh(s/2)-e^{s/2}/(2\sinh s)$. Between successive logarithms of prime powers $B'>0$, since $\coth s>1/2$. Set $h=e^{-\eta s}y$. Then $(e^{2\eta s}h')'>0$, and Rolle's theorem gives at most two distinct zeros of $y$ in each such interval, including the interval before the first prime. Evaluating the expression above at rational decimal endpoints in $200$-bit interval arithmetic gives signs $+,-$ for $D'$ at the ends of $(0.15256548578,0.15256548581)$ and $-,+$ at the ends of $(0.46403133169,0.46403133172)$. These intervals therefore contain the only local maximum $s_1$ and local minimum $s_2$ in the open interval. Their losses satisfy $1.20888<D(s_1)<1.20889$ and $0.85845<D(s_2)<0.85846$.
+
+The maximal interval of strict increase starting at zero is $[0,s_1]$. Over the entire $[0,\log 2]$ the same reading $D=1$ occurs at exactly three delays, in $(0.06377,0.06378)$, $(0.31518,0.31519)$ and $(0.58885,0.58886)$. Substitution in $E$ gives opposite signs for $D-1$ at each pair of endpoints. At known gain $g$ these delays represent three distinct arc lengths whenever all three lie in the instrument's range. The timing information in a single loss reading depends on the observation interval.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
