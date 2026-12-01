@@ -161,7 +161,7 @@ $$
 
 ### 平行输运能否区分投影面积相同的两处接缝？ {#square-ou-area-branches-round-transport}
 
-`ARGUED` 在[投影面积重建](#square-ou-gnomonic-junction-area)中固定两个端点，并令面积非零且严格小于最大值。两个候选接缝的图面坐标都在 $b,Y$ 张成的平面内，故它们与端点同在一个大二球面上。分别沿折线前行，再沿直达弧返回，在该二球面的切平面内用切向探针读取 Levi-Civita 返回转角的大小 $E_i$。记 $c=p\cdot r$、$R=|Y|$、$u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$，其中 $0<\lambda_1<1/2$、$\lambda_2=1-\lambda_1$。第二段的内积为 $q_i\cdot r=c/u_i$。若两段弧长为 $a_i,b_i$，圆球面的输运公式 $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ 给出 $\cos E_i=(u_i+c/u_i)/(1+c)$。[球面直角三角形上的平行输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+`ARGUED` 在[投影面积重建](#square-ou-gnomonic-junction-area)中固定两个端点，并令面积非零且严格小于最大值。两个候选接缝的图面坐标都在 $b,Y$ 张成的平面内，故它们与端点同在一个大二球面上。分别沿折线前行，再沿直达弧返回，在该二球面的切平面内用切向探针读取 Levi-Civita 返回转角的大小 $E_i$。记 $c=p\cdot r$、$R=|Y|$、$u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$，其中 $0<\lambda_1<1/2$、$\lambda_2=1-\lambda_1$。第二段的内积为 $q_i\cdot r=c/u_i$。若两段弧长为 $a_i,b_i$，圆球面的输运公式 $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ 给出 $\cos E_i=(u_i+c/u_i)/(1+c)$。[球面直角三角形上的平行输运](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
 图面参数较小的一支总有较大的返回转角。事实上，$c=(1+R^2)^{-1/2}$ 且 $(u_1u_2)^{-2}=1+R^2+R^4\lambda_1\lambda_2$，因此 $u_1u_2<c$，而 $u_1>u_2$。于是
 $$
@@ -354,7 +354,7 @@ $$
 
 `MODEL` 在单位圆球上，用反向的直达短弧闭合每条直角折线。设仪器可以测量 Levi-Civita 输运在所在大二球切平面上产生的旋转角大小 $E$。
 
-`ARGUED` 对同一列有理制备，记两段弧的余弦为 $a,b$。由[球面超额公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，$\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$。记 $v=\log Q$，代入 $a=e^{-(T+v)/2}$ 与 $b=e^{-(T-v)/2}$，得到
+`ARGUED` 对同一列有理制备，记两段弧的余弦为 $a,b$。由[球面超额公式](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)，$\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$。记 $v=\log Q$，代入 $a=e^{-(T+v)/2}$ 与 $b=e^{-(T-v)/2}$，得到
 $$
 \cos E=\frac{a+b}{1+ab}=\frac{\cosh(v/2)}{\cosh(T/2)}.
 $$

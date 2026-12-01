@@ -660,7 +660,7 @@ For independent centered local errors with $\mathbb E|Z_j|^2=1$, the expected sq
 
 ## G.5.6 Transported frames at fixed log time and fixed speed {#clock-ou-native-right-loop-frame-budget}
 
-`MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
+`MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
 
 `ARGUED` Close each triangle by the reversed direct arc. Put $T(u)=-K\log\cos u$ with $K>0$. The complete loop costs $L=2[T(a)+T(b)]$ in log time. Each loop satisfies $\Phi<L/(4K)$, and the limiting coefficient is sharp. Indeed with $x=\tan(a/2),y=\tan(b/2)$ one has $2\arctan(xy)<2xy\leq x^2+y^2$, and $T(a)/K=\log[(1+x^2)/(1-x^2)]\geq2x^2$, with the same inequality for $b$. The principal angle of a product of loop rotations is at most the sum of their angles, by the triangle inequality for rotation distance.
 
@@ -672,7 +672,7 @@ To maximize a single rotation of cost $L$, put $r=-\log\cos a$ and $s=-\log\cos 
 
 In particular the least clock cost for a prescribed principal angle $0<A\le\pi$ is $4KN\operatorname{arsinh}(\tan(A/N))$ when $A<N\pi/2$. For $A\ge N\pi/2$ no finite cost suffices. Put $x=T/(4K)$. For fixed $T$, the maximal aligned angle before reduction to its principal value is $Nf(T/N)=x-x^3/(6N^2)+O(N^{-4})$. The quadratic convergence rate in lap count quantifies the error of the linear small-arc prediction for this optimized geometry.
 
-The earlier single-triangle bound uses the direct-arc cost $U=L/2$ and gives $\arccos(1/\cosh(U/(2K)))=f(L)$. Here it supplies the one-loop input to the optimization over $N$ loops. With rational half-angle controls, exact clock budgets form a countable set, since $e^{-T/(2K)}$ is a product of rational leg cosines. The rational choice $t=1/2$ attains the one-loop maximum at $L=4K\log(5/3)$. [Single-triangle frame angle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+The earlier single-triangle bound uses the direct-arc cost $U=L/2$ and gives $\arccos(1/\cosh(U/(2K)))=f(L)$. Here it supplies the one-loop input to the optimization over $N$ loops. With rational half-angle controls, exact clock budgets form a countable set, since $e^{-T/(2K)}$ is a product of rational leg cosines. The rational choice $t=1/2$ attains the one-loop maximum at $L=4K\log(5/3)$. [Single-triangle frame angle](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
 ### How closely does a large measured angle constrain each loop clock? {#clock-ou-finite-clock-near-equality}
 
@@ -694,6 +694,8 @@ At small total time with fixed even $N$, choose balanced, aligned loops of alter
 `CERT` For $K=1$, $N=3$, $T=12$ and $\epsilon=0.001$ radian, the sharp endpoints for each loop cost are approximately $3.79225810$ and $4.20811941$. They are obtained by setting $v=0$ in the first inequality and bisecting on each side of $x=1$. If the chosen loop costs exactly $4$, its two leg durations differ by at most $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$, approximately $0.09693177$.
 
 The [orientation-loss bound](#clock-ou-finite-loop-orientation-loss) controls the remaining loss from unequal loop normals.
+
+### Reading the prime scan, orientation and signed lift from triangular returns {#clock-ou-calibrated-triangular-returns}
 
 `MODEL / ARGUED` Suppose the instrument sets the delay of the [explicit-formula readout](#clock-ou-native-rectangle-prime-slopes) to $s=gA$, where $g>0$ is calibrated and $A\in[0,\pi]$ is the principal frame angle after $N$ triangular returns. By the frozen classical Riemann hypothesis theorem, the nontrivial zeros used in this readout lie on the critical line. The formula gives a derivative jump at $s=\log m$ of size $\eta\Lambda(m)/(Z\sqrt m)$ for each prime power $m$. Varying the leg ratio at fixed cost reaches every positive angle up to the maximum just computed. Hence the least clock budget per setting for reaching the jump is
 $$
