@@ -120,6 +120,10 @@ In the order direct, two-leg, relative, a $1$ marks the existence of a rational 
 
 [Source for the five rational unit lift patterns](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309208147)
 
+`ARGUED` If the product of the half-angle tangents is a rational square, write $st=(a/b)^2$ with coprime positive integers $a,b$. A rational unit lift of the relative rotation would make $Q=1/R$ a rational square, so $b^4Q=a^4+b^4$ would have a rational square root. A rational square root of an integer is an integer, which contradicts Fermat's theorem on sums of two fourth powers. For equal legs, $s=t$, so the folded rotation has $F=(1+s^2)^{-2}$, a rational square, while $R$ is nonsquare. Since $F=DR$, $D$ is also nonsquare. Thus every strictly acute equal-leg sample with rational half-angle tangent has a rational unit lift only for the folded rotation, giving pattern `010`.
+
+The endpoint inner product $K=2R-1$ for the same unit tangent probe transported along the two routes cannot distinguish all lift patterns. Take $(s,t)=(1/4,1/4)$ and $(1/2,1/8)$. Both have $st=1/16$, giving $R=256/257$ and $K=255/257$. Substitution gives $(D,F)=(257/289,256/289)$ and $(257/325,256/325)$, respectively. The latter two fractions are reduced and their denominator $325$ is nonsquare, so the second sample has pattern `000`. [Proof of the equal-leg classification and equal-reading counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
+
 ## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
 
 Use the [two native right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order) based at the same point. Each of $A,B$ takes time $4\tau$.
