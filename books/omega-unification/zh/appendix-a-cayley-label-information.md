@@ -141,6 +141,31 @@ $$
 
 若每次比较还需固定准备时间 $d>0$，则 $N=\lfloor S/(16\tau+d)\rfloor$ 始终有界。只要对充分小的 $t$ 仍能采集至少一条记录，样本均值除以其正期望就依概率趋于零。可对所有 $t$ 共用一个长度有界的纵坐标样本表。表中每个纵坐标都是有限值，相应的 $Y$ 为 $O_\Gamma(h^4)$，而总体均值的量级是 $h\log(1/h)$。这个归一化样本均值在每个这样的 $t$ 上期望仍为一。
 
+若准备时间随弧长缩短，介于这两种采集方式之间的情形见[临界记录数的计算](#ou-native-order-critical-levy)。
+
+### 临界记录数下，归一化总读数趋于什么分布？ {#ou-native-order-critical-levy}
+
+`MODEL` 一次记录的两个回路和两种次序共用同一个有符号零点，各次记录独立重抽。固定泊松半宽 $\eta>0$，置 $Z=\sum_\gamma \eta/(\eta^2+\gamma^2)$，对有符号纵坐标按重数求和，每次出现的概率是 $\eta/[Z(\eta^2+\gamma^2)]$。记 $f(x)=\sin^4(x/2)$，将已知几何因子 $2u$ 除去后，$N$ 次记录的总读数是 $S_h=\sum_{j=1}^{N} f(h\Gamma_j)$。令 $h\downarrow0$，使 $Nh\log(1/h)\to\lambda\in(0,\infty)$。固定采集时间 $S_0>0$，若取有效尺度 $h=g\alpha$ 并假定每次准备时间满足 $d(h)\sim(S_0/\lambda)h\log(1/h)$，则 $16\tau=O(h)$，从而 $N=\lfloor S_0/(16\tau+d(h))\rfloor$ 实现这个临界尺度。[记录的归一化与采集时钟](#ou-native-order-sampling-time)
+
+`ARGUED` 置 $a=\lambda\eta/(\pi Z)$。在 $(0,\infty)$ 上对任意连续紧支撑测试函数，测度 $N\Pr(h|\Gamma|\in dx)$ 收敛于 $a\,dx/x^2$。事实上，高度 $T$ 以下（含端点）的正零点计数为 $T[\log(T/(2\pi))-1]/(2\pi)+O(\log T)$。将纵坐标缩放为原来的 $h$ 倍，再将计数测度乘以 $h/\log(1/h)$，便得到极限密度 $dx/(2\pi)$。在 $(0,\infty)$ 的每个紧子区间内，配对权重除以 $h^2$ 一致趋于 $2\eta/(Zx^2)$。[配对零点计数与泊松权重](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+还需控制两个端点。由零点计数界及分部求和得 $\Pr(|\Gamma|>T)=O(\log(2+T)/T)$，因此对 $M\ge1$ 有 $\limsup_{h\downarrow0}N\Pr(h|\Gamma|>M)=O(1/M)$。对 $0<d<1$，利用 $f(x)\le x^4/16$ 和 $\sum_{0<\gamma\le T}\gamma^2=O(T^3\log(2+T))$ 得
+$$
+N\mathbb E[f(h\Gamma)\mathbf1_{h|\Gamma|\le d}]
+=O\!\left(Nh\,d^3\log(2+d/h)\right),\qquad
+\limsup_{h\downarrow0}N\mathbb E[f(h\Gamma)\mathbf1_{h|\Gamma|\le d}]=O(d^3).
+$$
+因此对于 $s\ge0$，可以用紧区间截断 $1-e^{-sf(x)}\le\min(1,sf(x))$。将单次记录的拉普拉斯变换取 $N$ 次方，可得 $S_h\Rightarrow S$ 且
+$$
+-\log\mathbb E e^{-sS}=a\int_0^\infty (1-e^{-s f(x)})\,\frac{dx}{x^2}.
+$$
+
+极限信号是泊松随机测度的跳幅之和，漂移为零。跳幅强度 $\nu$ 是 $a\,dx/x^2$ 在 $f$ 下的像测度。对 $0<y<1$，置 $b=2\arcsin(y^{1/4})$。事件 $f(x)>y$ 由各区间 $(2\pi k+b,2\pi(k+1)-b)$ 组成，$k\ge0$。逐段积分 $x^{-2}$ 并用余切函数的部分分式展开，得
+$$
+\nu((y,1])=\tfrac a2\cot(b/2)=\frac{a}{2y^{1/4}}\sqrt{1-\sqrt y}.
+$$
+例如，至少有一次归一化读数超过 $1/4$ 的概率趋于 $1-e^{-a/2}$。取极限前的超限次数服从二项分布，由于阈值的原像有零极限测度，其均值趋于 $\nu((1/4,1])=a/2$。取 $\lambda=1$、$\eta=1/2$，用本书的归一化式 $2Z=2+\gamma_{\rm E}-\log(4\pi)$ 作区间计算，这个概率落在 $(0.96811,0.96812)$。该强度尾在 $y\downarrow0$ 时发散，但在零附近对 $y$ 可积，所以跳跃有无穷多次，跳幅总和几乎必然有限。第 $k$ 阶累积量为 $k\int_0^1 y^{k-1}\nu((y,1])\,dy$。代入 $v=\sqrt y$ 得前三项 $a\pi/8,\,5a\pi/64,\,63a\pi/1024$。对 $f$ 和 $f^2$ 使用同一组端点估计，可知前两项也是 $S_h$ 的均值和方差的极限。第三阶累积量严格为正，故临界记录数下得到非高斯律。
+
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
