@@ -450,6 +450,17 @@ On the two branches the absolute second component is respectively $D$ and $aD$. 
 
 `ARGUED` For a device that reconstructs components from the 64 labeled returns, a uniform bound $\delta$ on each return gives the sufficient component bound $8\delta$ by the signed averages above.
 
+### Which two native addresses distinguish the eight preparations? {#square-ou-eight-native-address-pairings}
+
+`ARGUED` Fix $0<a<b<1$ and direct signed overlap $ab$. Write $q=(w,v)$ with $w>0$ and $v=(x,y,z)$. All eight preparations have the same coordinate magnitudes. The branch is the sign of $xyz$. For any native address $(\ell,r)$, let $J=\operatorname{diag}(\ell_i r_i,\ell_j r_j,\ell_k r_k)$ and $S=(\det J)J$. Then $J\ell=r$, $Jr=\ell$, and $S$ is a proper rotation. Conjugating the inverse rotation $O_q^{\mathsf T}$ by $S$ gives the rotation of $q'=(w,-Sv)$. Since $S$ differs from $J$ by an overall sign,
+$$
+O_{q'}=J O_q^{\mathsf T}J,\qquad
+\ell^{\mathsf T}O_{q'}r=r^{\mathsf T}O_q^{\mathsf T}\ell=\ell^{\mathsf T}O_qr.
+$$
+Thus $q$ and $q'$ have the same signed return $(5+\ell^{\mathsf T}O_qr)/8$. The three diagonal entries of $-S$ have product $-1$, so $q'$ lies on the opposite branch. Applying the same transformation again gives $q$. Each address already distinguishes the four preparations on the positive branch. Consequently it takes exactly four values on the eight preparations, pairing each positive-branch state with its negative-branch partner.
+
+Two addresses give the same pairing precisely when their matrices $J$ agree up to sign. Indeed $J$ and $-J$ give the same $S$. Different $S$ give different partners for every preparation because all three coordinates of $v$ are nonzero. Each of the four classes contains 16 addresses. To obtain any fixed $J$, choose one of eight left triples $\ell$ and set $r=J\ell$, and $-J$ supplies eight more. Two exact labeled returns distinguish all eight preparations precisely when the addresses belong to different classes. Of the $\binom{64}{2}=2016$ unordered pairs, $\binom42\,16^2=1536$ do so. The four distinct partners of a given preparation exhaust the opposite branch, so any two preparations on opposite branches agree at exactly 16 addresses, one entire class.
+
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
 `MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
