@@ -370,6 +370,28 @@ $$
 $$
 The replay evaluates the right side by interval differentiation and the two-dimensional inverse formula. The Hessian is negative definite, so the adjustment increases the optimized readout relative to keeping the limiting tilt fixed. The contribution from this adjustment first appears at order $z^3$, with coefficient $-\nabla B^{\mathsf T}(\nabla^2 F)^{-1}\nabla B/2>0$. The replay bounds the positive coefficient in $(0.0000235,0.0000237)$. This contribution is defined relative to the fixed-tilt readout at the same finite-scale cap.
 
+### Gate resolution for the fourth-order transport comparison {#ou-body-intrinsic-waist-quartic-gates}
+
+`ARGUED` Register the four loops for the actual and normal-sphere comparison in the tangent space at the waist normal $i$. For each instrument first carry the frame into the indicated measurement basis, and then use the same two coordinate directions in that register. Choose signs so the calibrated separation is positive. The difference of actual and normal separation is $\Delta B\gamma^{-4}+O(\gamma^{-6})$, with $\Delta B=B_*-B_{\mathrm{body}}>0$. This comparison uses only tangent rotations at a common normal. [One rational connector and exact waist stabilizers](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+If a compiled loop differs from its target by at most $\delta$ in operator norm, its antisymmetric coordinate readout differs by at most $\delta$. The total error for the four-loop subtraction is at most $4\delta$. Thus taking $\delta\le10^{-4}\gamma^{-4}$ preserves the sign of the fourth-order comparison for large $\gamma$. The waist stabilizer construction compiles each target rotation using the normalized factor pair $(ib\bar i,b)$ for a target unit quaternion $b$. Replacing $b$ by an approximant within $\varepsilon$ changes the action by at most $2\varepsilon$, since both factors are unit quaternions and the left factor is obtained by isometric conjugation. The one-sided generating set consists of the Hurwitz units and the coordinate-axis copies of $g^2$ and their inverses. Each generator has constant implementation cost by the pure-factor identities.
+
+The one-sided generating set is finite, inverse-closed, algebraic and dense in $SU(2)$. Bourgain–Gamburd therefore gives an $L^2$ spectral gap for its lazy averaging operator $T$ on Haar probability. Write $\rho<1$ for the norm on functions of mean zero. For a target $b$, let $E$ and $F$ be the bi-invariant balls of radius $\varepsilon/2$ about the identity and $b$. Their common measure satisfies $\mu\asymp\varepsilon^3$. Then
+$$
+\langle \mathbf 1_F,T^N\mathbf 1_E\rangle
+\ge\mu^2-\rho^N\mu(1-\mu)>0
+$$
+for $N=O(\log(1/\varepsilon))$. Some word of length at most $N$ takes a point of $E$ into $F$. Its distance from $b$ is less than $\varepsilon$ by the bi-invariant triangle inequality. Choosing $\varepsilon$ to be a sufficiently small constant times $\gamma^{-4}$ gives logarithmic bilateral word length with exact waist registration, and a polynomial bound on the product of step denominators. Multiplying a rational probe's integer lift by that product makes every prescribed prefix integral. [Bourgain–Gamburd spectral gap theorem](https://arxiv.org/abs/1108.6264)
+
+For a lower bound on this prescribed compilation, let $n$ and $m$ be the respective maxima of native and connector letter counts among the four words. Every matrix entry in the waist register has denominator dividing $D=4^n25^m$. Their nonzero antisymmetric scalar difference must then have magnitude at least $1/(2D)$. Any compilation guaranteeing a relative error of at most one half on the true fourth-order difference therefore satisfies
+$$
+4^n25^m=\Omega(\gamma^4),\qquad
+\sum_{j=1}^4 \text{length}(W_j)\ge\frac{4\log\gamma}{\log25}+O(1).
+$$
+If the frame is also implemented by a common rational word with denominator bound $D_f$, the same proof uses $D_f^2D$, since the frame acts on both sides of each measured matrix. The native alphabet alone has a finite normalized action. A sequence of its loop rotations converging to the identity must eventually equal the identity, so it cannot approximate these shrinking nonzero holonomies through quartic accuracy.
+
+The required register size has an analogous bound. Use the two fixed coordinate probes with one common integer amplitude $H$. Each exact integer output coordinate is divided by $H$ in its normalized report. The antisymmetric difference of four such reports therefore lies in $(2H)^{-1}\mathbb Z$. Relative accuracy on the nonzero fourth-order signal requires $H=\Omega(\gamma^4)$, so the squared integer norm is $\Omega(\gamma^8)$. A common multiple of the four word denominator products makes both coordinate probes integral at every prescribed prefix and gives a polynomial upper bound in $\gamma$.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
