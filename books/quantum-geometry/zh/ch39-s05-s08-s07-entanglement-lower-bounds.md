@@ -895,5 +895,5 @@ $$
 
 **每个长度窗中的偏低见证。** 同取上述 $K$。中点键区间 $[s+M-1,s+2M-2]$ 已越过长小于 $3\Lambda^K$ 的初始前缀。略过左端可能截断的块，接下来的两个完整块中必有一个 $R^K(A)$，因为 $W$ 中每个非 $A$ 字母后紧接 $A$。三个块的总长小于 $6\Lambda^K<M$。在此 $A$ 块中每层任选子块 $4$ 或 $8$，得到 $2^K$ 条不同的中点键。每个中点两侧各有 $n-1\ge M-1$ 条物理键，容纳整个长小于 $2\Lambda^K$ 的块；又有 $2n=O(\Lambda^K)$。故有界中点证明的逐层切断与全链低频迹估计对这些地址给出同一上界 $E_s(n)\le C_\rho$。当 $0<\varepsilon<c(\rho)$ 且 $M$ 充分大时，每一条都满足 $E_s(n)/\log n<c(\rho)-\varepsilon$。由于 $2^K\asymp M^{\log 2/\log\Lambda}$，得到所述下界。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
-在典型系数与两个极值之间，逐窗例外计数的对数指数有受约束的熵率变分表达。系数的闭式求值仍是开放问题。 [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+在典型系数与两个极值之间，逐窗例外计数的对数指数有受约束的熵率变分表达。从整数窗 $[M,2M)$ 均匀抽取半链长时，围绕 $c(\rho)\log n$ 的波动以 $\sqrt{\log n}$ 为尺度，具有正方差的高斯极限，且对链起点一致。 [@rem-ch39-p2e-tribonacci-midpoint-clt] [附录 O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md) 给出典型系数的标量积分和几何截断误差界。有限初等表达式仍有待确定。 [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::
