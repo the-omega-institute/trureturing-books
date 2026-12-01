@@ -237,6 +237,14 @@ $$
 
 对 $\varepsilon>0$，在 $0<x\le L$ 上取连续递增读数 $f(x)=\varepsilon x\log_2(eL/x)$，并令 $f(0)=0$，也满足同一误差界。其缺陷除以 $\varepsilon(x+y)$ 就是 $x/(x+y)$ 的二元熵，至多为一。当 $x$ 趋于零，斜率 $f(x)/x$ 无界增长。 [细分锐界与取等读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7291740351)
 
+### 重新校时后能让两条球面路线靠得多近？ {#ou-clock-full-right-arc-error}
+
+取单位球面上的拐角 $O=(0,0,1)$，端点 $P=(0,\sin a,\cos a)$、$Q=(\sin b,0,\cos b)$，其中 $0<a,b<\pi/2$。比较直达短弧 $PQ$ 与折线短弧 $PO,OQ$。`ARGUED` 在保持顺序和端点的连续时间匹配中，最小的全程最大球面距离（弗雷歇距离）与两条轨迹像集的豪斯多夫距离相等，都是球面高 $h=\arctan((\cot^2 a+\cot^2 b)^{-1/2})$。拐角必须与直达弧上的某点匹配，因此 $h$ 是下界。让直达路在折行者经过 $O$ 时经过垂足 $F$，并在匹配的两对弧上分别保持匀速。这样距离在走向拐角时单调增加，离开时单调减少，最大值恰为 $h$。
+
+若每条完整路线都须匀速，令 $d=\arccos(\cos a\cos b)$、$s_F=\arccos(\cos a/\cos h)$。走到拐角时，直达者从 $P$ 走了 $s_0=ad/(a+b)$。此时全程最大距离为 $\arccos(\cos h\cos(s_0-s_F))$，且恰在 $a=b$ 时等于 $h$。[两种时钟的全程极差与标量观察窗](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299530418)
+
+等腿 $a=b=\epsilon$ 时，保持两路分别匀速，在均匀归一化时刻读取同一固定单位轴上的位置。记 $G=\int_0^1 D(t)D(t)^{\mathsf T}\,dt$，其中 $D$ 为直达位置减去折行位置。$G$ 的三个特征值的平方根就是三个主方向的均方根差。由大到小，它们在 $\epsilon\to0$ 时分别渐近于 $\epsilon/\sqrt6$、$\epsilon^2/(16\sqrt5)$ 和 $\epsilon^3/(6\sqrt{105})$。交换前后半程互换 $x,y$ 两坐标，故弦方向 $(1,-1,0)/\sqrt2$ 恰为特征向量，并在充分小的正 $\epsilon$ 下给出最小误差。沿同一条轴若允许自由校时，两条标量轨迹完全匹配。[格拉姆矩阵、方向与误差系数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299545641)
+
 ## 闭合路径的时钟比较
 
 `CERT` 这些在一侧停驻的门词能否检验一次直达与两段正交拼接的等时性？回到精确制备 $q$ 与上述临界标架。对参考侧可达的 $17$ 个状态，取连续两次正重叠、非零长度的原生步 $x\to y\to z$，要求实际侧仍停在 $q$。令 $h=x\cdot y,\ k=y\cdot z,\ g=x\cdot z$。在 $y$ 处，向 $x$ 和 $z$ 的两根单位切向量的夹角 $\phi$ 满足
