@@ -277,6 +277,19 @@ The integral is strictly positive. The corrected readings agree exactly when $b_
 
 Testing all pairs from three orthonormal axes gives three equalities precisely when $b_1=b_2=b_3$. For example, $\mathbf b=k(1,1,1)/\sqrt3$ gives exact equality on every one of these right-turn tests while the stationary rate varies along the body diagonal. The equality concerns the corrected readings. Each raw proper time also includes its own speed factor, and both readings can be compared at the same reunion event.
 
+<a id="ou-native-einstein-three-right-turn-axes"></a>
+
+**Which three marked right turns detect every direction of the rate field?** `MODEL` Repeat the [direct and folded clock comparison](#ou-native-einstein-right-turn-clock-slice) at the same $R,T$ for three settings. Start with the marked ordered axes $(i,j)$. The §38.18 conjugations at addresses $30030$ and $910$ have rotors $(1+i+j+k)/2$ and $(1+i-j+k)/2$. They send $(i,j)$ to $(j,k)$ and $(k,-i)$ respectively. The gates select orientations of the guides. The experiment separately prescribes their spacetime paths and moving clocks. [Native axis cycles](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-gradient)
+
+`ARGUED` Let $H$ have one row $e-f$ per ordered setting. Here the rows are $(1,-1,0),(0,1,-1),(1,0,1)$. For $s=(1,-1,1)^{\mathsf T}$, the Gram matrix $HH^{\mathsf T}=I+ss^{\mathsf T}$ has eigenvalues $1,1,4$. The smallest singular value $1$ is optimal among all three-setting designs with equally weighted signed coordinate axes and perpendicular legs. Each row has two nonzero entries of magnitude one. Rows with different supports share one coordinate and have inner product $\pm1$. Three rows on the same support lie in a plane. Thus some two rows have inner product $d$ with $|d|\ge1$. The smaller eigenvalue of their $2$-by-$2$ Gram matrix is $2-|d|$, bounding the full smallest eigenvalue from above.
+
+Write $\delta_\ell=M_D-M_B$ for each corrected reading and $\rho=\sqrt2 R|\mathbf b|<1$. Its positive integral factor gives $|\delta_\ell|\ge R|(H\mathbf b)_\ell|/(4(1+\rho)^2)$. Hence
+$$
+\|\delta\|_2\ge\frac{R|\mathbf b|}{4(1+\rho)^2},\qquad
+\max_\ell|\delta_\ell|\ge\frac{R|\mathbf b|}{2\sqrt{11}(1+\rho)^2}.
+$$
+For the second bound, $(HH^{\mathsf T})^{-1}=I-ss^{\mathsf T}/4$. The convex function $\|H^{-1}y\|_2^2$ reaches a maximum on the unit cube at a vertex. There it equals $3-(s^{\mathsf T}y)^2/4$, with maximum $11/4$. The largest-channel bound has a sharp leading coefficient for this design as $R\to0$ with $\mathbf b$ fixed. Along $(3,1,-1)/\sqrt{11}$ all three row projections equal $2/\sqrt{11}$, and each integral factor tends to $1/4$. If each corrected contrast has absolute error at most $\epsilon$, a lower bound greater than $2\epsilon$ separates every possible record of this field from every possible record of the constant-rate field.
+
 <a id="ou-native-mirror-clock-einstein-hessian"></a>
 
 **What does the sum of the two opposite orders of a right turn measure?** `MODEL` Consider the wider family of stationary spacetimes $g=\Omega(\mathbf x)^2\eta$, where $\eta$ is Minkowski and $\Omega>0$ is three times continuously differentiable. Use one marked optical Cartesian chart. Calibrate at the starting point $p$ by its stationary clock and set $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$. Use the schedules of the [right-turn comparison](#ou-native-einstein-right-turn-clock-slice), with $R$ measured in the fixed optical chart. Divide each elapsed proper time by $\Omega(p)T\sqrt{1-v^2/c^2}$ to obtain the route average $M=\int_0^1 f(\mathbf x(u))du$, with $u=t/T$. For orthogonal unit vectors $e,j$, the direct route is $\mathbf x_D=p+Ru(e+j)$. The folded routes start along $e$ and $j$, respectively. With $w=e-j$ and $m(u)=\min(u,1-u)$ their coordinates are $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$.
