@@ -230,7 +230,7 @@ $$
 
 O.2.7 的回文前缀满足 $p_{4K-1}=D_{K-1}R^K(C)\operatorname{rev}(D_{K-1})$。孤立块的站点数为 $|R^K(C)|+1$。前缀链从两端各删去 $s$ 个站点，在 $0\le s\le |D_{K-1}|$ 时保留同一中央块，站点数为 $|p_{4K-1}|+1-2s$。字母长度权重 $(1,\beta-1,\beta^{-1})$ 在 $R$ 下放大 $\Lambda$ 倍，因而 $\beta^{-1}\Lambda^K\le |R^K(X)|\le\beta\Lambda^K$。两族的站点数均为 $\Theta(\Lambda^K)$，常数对允许的 $s$ 一致。每个固定起点 $s$ 最终都能取这些对称截短，中点的系数均为 $\log 2/\log\Lambda$。[@rem-ch39-p2e-tribonacci-log-entropy-lower]
 
-在 $W=D_jR^j(W)$ 中，$|D_j|<3\Lambda^j$，各后续块至多长 $\beta\Lambda^j$。任一含至少 $7\Lambda^j$ 条键的区间都越得过初始前缀或首个不完整块，并容纳一个完整的第 $j$ 级块。取满足 $7\Lambda^{K+1}\le N/3-2$ 的最大整数 $K$。充分长的链的中间三分之一区间于是包含一整个第 $K+1$ 级块，而每个这样的块都含有 $R^K(C)$。由 $K=\log N/\log\Lambda+O(1)$ 且 $N=O(\Lambda^K)$，所选中央切口的熵为 $(\log 2/\log\Lambda)\log N+O_\rho(1)$，误差对起点一致。这给出最大切口熵的同系数下界。指定的偶数 $B$ 前缀中点的系数严格较小，因为其二元熵平均中 $b>0$，且只有参数为 $1/2$ 时才取 $\log 2$。这些前缀的中点在充分大时达不到最大值。最大切口熵的匹配上界系数仍是开放问题。典型半链长的中点系数见 [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
+在 $W=D_jR^j(W)$ 中，$|D_j|<3\Lambda^j$，各后续块至多长 $\beta\Lambda^j$。任一含至少 $7\Lambda^j$ 条键的区间都越得过初始前缀或首个不完整块，并容纳一个完整的第 $j$ 级块。取满足 $7\Lambda^{K+1}\le N/3-2$ 的最大整数 $K$。充分长的链的中间三分之一区间于是包含一整个第 $K+1$ 级块，而每个这样的块都含有 $R^K(C)$。由 $K=\log N/\log\Lambda+O(1)$ 且 $N=O(\Lambda^K)$，所选中央切口的熵为 $(\log 2/\log\Lambda)\log N+O_\rho(1)$，误差对起点一致。这给出最大切口熵的同系数下界。指定的偶数 $B$ 前缀中点的系数严格较小，因为其二元熵平均中 $b>0$，且只有参数为 $1/2$ 时才取 $\log 2$。这些前缀的中点在充分大时达不到最大值。附录 O.2.8 给出匹配的上界，并将最大熵的加性误差控制为只依赖键比的常数。[@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]典型半链长的中点系数见 [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-bounded-midpoints title="每个起点都有中点熵有界的子序列"}
