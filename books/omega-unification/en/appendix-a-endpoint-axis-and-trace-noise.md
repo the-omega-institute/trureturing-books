@@ -240,3 +240,42 @@ The analytic slope function is nonconstant on every open subinterval in $t$, bec
 Every rational slope has a discrete preimage in the analytic interval. Thus the profiles with a nonidentity exact preparation in the near-identity region form a countable dense set. For almost every profile the slope is irrational and the identity is the only rational unit spinor with positive scalar part that satisfies both equations.
 
 The interval of physical slopes also gives examples with bounded arithmetic cost. In an interval of width of order $(\log\gamma)^{-2}$, choose $s\equiv1\pmod5$ of order $(\log\gamma)^2$ so the interval multiplied by $s$ contains an integer $r\equiv1\pmod5$. Reduction of $r/s$ retains the nonsquare condition and can only decrease $s$. For this physical profile the modulus bound on the direct axis residual of any nonidentity near-identity long-wall gate is $\Omega(1/(N(\log\gamma)^2))$. For a realizable slope in the same interval, take a real wall spinor whose slope is the interval midpoint and whose first imaginary coordinate is a small fixed positive constant. Compile it on the wall to chord error a sufficiently small multiple of the interval width. The ratio of its middle and first imaginary coordinates varies Lipschitz-continuously in this neighborhood, so the compiled slope lies in the physical interval. The wall compilation requires $O(\log\log\gamma)$ letters to exhibit a non-torsion gate spinor on such an axis circle. Conversely, the primitive lift of any prepared spinor with a slope in this interval has $0<|p_2/p_1|=O(1/\log\gamma)$. Thus $|p_1|\ge c\log\gamma$, and the uniform word-denominator bound forces $\Omega(\log\log\gamma)$ letters to exhibit a spinor with that slope.
+
+### Which signed transport coordinates survive native trace collisions? {#ou-body-native-skew-collision-spaces}
+
+Let $\ell\ne0$ be a fixed real vector in the three-coordinate register, and let $V=2w\mathbf v$ be the signed skew vector of a rotation. The least number of fixed native traces needed globally to recover $\ell\cdot V$ is two if the three absolute coordinates of $\ell$ are equal, four if exactly two are equal, and six if they are pairwise distinct. The least number for the full $V$ is six. Exactly sixteen six-reference sets attain full recovery, obtained by taking three half-unit references from each of the two sign-parity bases.
+
+For the upper bounds, a half-unit pair of opposite imaginary triples $s,-s$ gives $s\cdot V=(T_{r_s}-T_{r_{-s}})/2$. Normalize $\ell$ by $\|\ell\|_\infty$ and take a square face of the sign cube on which one coordinate attains its maximum absolute value. Every point in that face is a convex combination of at most three sign vertices. If two absolute coordinates are equal, the point lies on an edge or a diagonal and is a convex combination of two vertices. If all three absolute coordinates are equal it is a vertex. Therefore the respective two, four and six traces recover the contrast with absolute error at most $\|\ell\|_\infty\eta$ when the chosen traces have error at most $\eta$. Each sign-parity half-unit set is an orthonormal basis of the four-dimensional spinor space. Three traces determine the fourth because the four traces sum to zero. Three traces in each parity therefore give all eight and recover the full $V$.
+
+For exact lower bounds, take unit lifts $q,p$ with identical native reports. Set $u=q+p$ and $v=q-p$. Then $u\cdot v=0$, and every reference $r$ has either $u\cdot r=0$ or $v\cdot r=0$. Conversely, for any partition of the references between these two conditions, a nonzero compatible pair $u,v$ with $u\cdot v=0$ gives equal-report lifts by normalizing $u\pm v$. Their skew-vector difference is proportional to
+$$
+u_0\mathbf v+v_0\mathbf u .
+$$
+Write $U,W$ for the orthogonal complements of the two parts of a partition. The rank-one tensors $u\otimes v$ with zero pairing span the kernel of the pairing on $U\otimes W$. To see this choose bases in which the pairing has an identity block of its rank and all other entries zero. Off-diagonal basis tensors are already in the kernel, and the paired diagonal differences follow from $(e_i+e_j)\otimes(f_i-f_j)$ and the off-diagonal tensors. It follows that for each partition the collision differences span the image of this tensor kernel under the displayed linear map on tensors.
+
+The replay uses rational coordinates to sum these images over all partitions. The recoverable contrasts form the orthogonal complement of the resulting collision space. The counts of reference sets are as follows.
+
+| References | Collision rank 0 | Collision rank 1 | Collision rank 2 | Collision rank 3 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 0 | 0 | 0 | 12 |
+| 2 | 0 | 0 | 4 | 62 |
+| 3 | 0 | 0 | 40 | 180 |
+| 4 | 0 | 6 | 182 | 307 |
+| 5 | 0 | 72 | 416 | 304 |
+| 6 | 16 | 240 | 504 | 164 |
+
+At two and three references the only nonzero recoverable spaces are the four body-diagonal rays. At four and five references the rank-one collision spaces have normals corresponding to the six coordinate equality planes $\ell_i=\pm\ell_j$ of recoverable contrasts. The rank-two collision spaces have recoverable rays only among the four body diagonals and three coordinate rays. Thus any additional contrast requires six reports. The sixteen rank-zero cases are exactly the two parity triples above.
+
+For the joint physical reports $e\cdot V$ and $V_1+V_3$, a four- or five-trace design can recover the pair globally only when $e_1=e_3$, because the only equality plane containing $(1,0,1)$ is $\ell_1=\ell_3$. On the simultaneous-zero physical branch, $e_3-e_1=(Y-M)/\sqrt{X^2+M^2+Y^2}+O(\epsilon)$ is nonzero for sufficiently large ordinates, so the pair requires six fixed native traces globally. Near identity three independent half-unit traces recover the full imaginary vector by the inverse function theorem. Two fixed traces cannot recover two independent skew contrasts there. The common fibers would force the reference span to contain the range $\operatorname{span}\{1,\ell\}$ of each corresponding rank-two quadratic form, which is impossible for independent $\ell$.
+
+With the whole native library, the exact minimax error for the contrast, at any absolute noise budget $\eta$, is
+$$
+\max_{\|v\|_2\le1,\ \|v\|_1\le\eta}\ell\cdot v .
+$$
+For two states compatible with the same noisy reports, the signed-pair differences give $\|\Delta V/2\|_1\le\eta$, while $\|\Delta V/2\|_2\le1$. The midpoint of the feasible contrast range gives the upper bound. Conversely every vector in the displayed intersection is the skew vector of a unit lift whose opposite imaginary lift has skew $-v$ at the same scalar part. The coordinate-reference traces agree and half-unit trace differences are $2s\cdot v$. Their shared midpoints have errors at most $\eta$, yielding the matching lower bound. For $0\le\eta\le1$, the value is $\|\ell\|_\infty\eta$ and the minimum-size designs above already attain it.
+
+Run the collision-space enumeration from the repository root.
+
+```sh
+python3 books/omega-unification/replay/native-skew-collision-spaces.py
+```
