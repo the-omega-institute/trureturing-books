@@ -269,6 +269,21 @@ If $\mathbb E T_4(U)=1$, $e^{4i\phi}$ is almost surely constant, placing all mas
 
 General preparations can have larger ambiguities. Divide the circle into $24$ ticks and draw uniformly from either $\{0,1,4,6\}+\{0,12\}$ or $\{0,1,3,7\}+\{0,12\}$. In each four-element set modulo $12$, every unordered circular distance from one through six occurs once. Lifting to $24$ ticks gives equal counts to the two lifts of each directed difference modulo $12$. Hence the entire law of $Y_2$ agrees. The largest gap between successive headings is six ticks in the first set and five in the second, which distinguishes them under rotations and reflections. [Amiot and Sethares, Example 9, sets with the same counts of circular differences](https://sethares.engr.wisc.edu/paperspdf/AlgofScales.pdf)
 
+### How far can the heading law lie from a uniform square when the three readings have errors? {#ou-norm17-two-lap-square-stability}
+
+`MODEL` In the [two-lap heading experiment](#ou-norm17-two-lap-azimuth), draw both headings independently from the same law $\mu$. Write $m_k=\int e^{ik\phi}\,d\mu$ and $t_k=\mathbb E T_k(U)=|m_k|^2$. Suppose the three population means satisfy $t_4\ge1-\delta$, $t_1\le\varepsilon_1$, $t_2\le\varepsilon_2$, with all error parameters in $[0,1]$. Give the circle its shortest-arc distance in radians, and let $W_1$ be the corresponding Wasserstein distance. Write $\sigma_\theta$ for the uniform law on $\theta+j\pi/2$, $j=0,1,2,3$. Some orientation $\theta$ then satisfies
+$$
+W_1(\mu,\sigma_\theta)\le a+\frac{\pi}{2}
+\sqrt{2(\sqrt{\varepsilon_1}+a)^2+(\sqrt{\varepsilon_2}+2a)^2},
+\qquad a=\frac{\pi}{4\sqrt2}\sqrt{1-\sqrt{1-\delta}} .
+$$
+
+`ARGUED` Choose $\theta=\arg(m_4)/4$, or any orientation if $m_4=0$. Move each heading to the nearest square vertex by an arc of length $r\le\pi/4$. Since $1-\cos(4r)\ge32r^2/\pi^2$ and its mean is $1-|m_4|$, the mean transport cost is at most $a$. Write $p_j$ for the vertex weights and $b_k$ for their Fourier coefficients. The function $e^{ik\phi}$ is $k$-Lipschitz, so $|b_k|\le\sqrt{\varepsilon_k}+ka$ for $k=1,2$. Parseval on four points gives $4\sum_j(p_j-1/4)^2=2|b_1|^2+|b_2|^2$. Moving the excess weight to deficient vertices costs at most $\pi$ per unit of mass. Cauchy–Schwarz now gives the bound. The two-lap means provide only $|m_4|$, so this certifies distance to a square up to rotation.
+
+Each square-root order is attained separately. First mix $\sigma_t$ and $\sigma_{-t}$ with equal weights, $0<t\le\pi/8$. Then $m_1=m_2=0$ and $\delta=\sin^2(4t)$. The distance to the nearest uniform square is exactly $t$. Indeed, modulo $\pi/2$ the two headings lie $2t$ apart, giving mean distance at least $t$ to any point, and transport to the original square costs $t$. Next keep the vertices fixed and take $0<t<1/4$. The weights $(1/4+t,1/4,1/4-t,1/4)$ have $|m_1|=2t$ as their only low-order discrepancy among the three readings. The alternating weights $1/4+(-1)^jt$ have only $|m_2|=4t$ at low order. Every uniform rotated square has vanishing first and second coefficients, so Lipschitz continuity bounds the respective distances below by $|m_1|$ and $|m_2|/2$.
+
+For an experiment with $N$ independent two-lap records, suppose $c=15/17$ and $s=8/17$ are calibrated and each $Y_2$ has absolute readout error at most $e$. Clip $(c^2-Y_2)/s^2$ to $[-1,1]$. Since $\max_{[-1,1]}|T_k'|=k^2$, the detector contributes at most $k^2 e/s^2$ to the error in the $k$th mean. For $0<\alpha<1$, Hoeffding's inequality and a union bound give simultaneous coverage of at least $1-\alpha$, with error at most $k^2 e/s^2+\sqrt{2\log(6/\alpha)/N}$ between each measured sample mean and its population value. Intersect each confidence interval with $[0,1]$, then use the upper limits for the first two means and the lower limit for the fourth in the distance certificate.
+
 ## 2.2 Hearing Non-Commutativity: Inverse Spectral Uniqueness and Three-Probe Global Injectivity {#sec-ou-2-2}
 
 We now answer our first physical question: **from the two-component spectrum of the 19-point shell alone, can one tell whether $(U, V)$ commute—and recover $(x, y, z)$ uniquely?**
