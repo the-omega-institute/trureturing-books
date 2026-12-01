@@ -380,6 +380,19 @@ w_{\min}(g)=W+\frac{a}{b}\left(\frac rp\right)^2(g-G)^2+O(|g-G|^3),\qquad
 $$
 The bounds follow from the same $200$-bit delay enclosures. Both expansions concern an adjustable preparation with the same specified gain on each of its three readings.
 
+`ARGUED` What does transporting a frame reveal at the very first scalar agreement? Use the round unit spinor sphere and its Levi-Civita connection. The agreeing legs have the same length $\ell$ and $\cos\ell=c=(W/U)^2-1$. The two arcs and their shortcut lie on the great two-sphere cut out by the linear span of the three vertices. Its constant unit normal in that span's orthogonal complement is tangent to the spinor sphere and parallel along all three arcs. On the tangent two-plane, parallel transport around this geodesic triangle rotates through its spherical excess. For a right triangle with equal legs the solid-angle formula gives the principal angle
+$$
+\alpha=2\arctan\frac{\sin^2\ell}{1+2\cos\ell+\cos^2\ell}
+=2\arctan\frac{1-c}{1+c},\qquad 1.19523<\alpha<1.19524 .
+$$
+Indeed the numerator in the solid-angle formula is the absolute determinant of the three unit vertices in their span. The denominator is one plus their three pairwise inner products. This angle applies to every orientation of the first agreeing triangle in the round geometry.
+
+`MODEL` Send four labelled unit tetrahedral directions along each route from the same frame, and compare the directions at the common endpoint. For relative rotation axis $n$ and unit test direction $e$, the angular separation $\beta_e$ obeys $\sin(\beta_e/2)=\sin(\alpha/2)\sqrt{1-(n\cdot e)^2}$. The tetrahedral second moments give $\sum_e(n\cdot e)^2=4/3$, so some separation is at least $2\arcsin(\sqrt{2/3}\sin(\alpha/2))$. A coordinate-axis orientation of $n$ attains this bound for every tetrahedral direction. With arbitrary triangle orientation and independently bounded angular errors on each reported direction, the sharp per-direction error threshold is therefore
+$$
+\epsilon_*=\arcsin(\sqrt{2/3}\sin(\alpha/2)),\qquad 0.47734<\epsilon_*<0.47735\ \text{radians}.
+$$
+Below it at least one pair of error caps is disjoint. At equality, at the worst orientation, the two routes can report a common midpoint for each labelled direction. The interval bounds use the full-clock enclosures for $U,W$. They describe a tangent-frame experiment with this specified connection and readout.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the [isotropic multiplet cusp](#periodic-ou-periodic-so3-extension) gives
