@@ -371,6 +371,22 @@ $$
 
 `CERT` 固定 $a=(16,21,12)/29$ 时，改用无量纲算子误差 $\Delta=\lVert R_bR_a-T\rVert_{\mathrm{op}}=2\sin(\delta/2)$。其下确界满足 $\Delta_*^2=2-41\sqrt{1683}/841$。使 $\Delta\le2\Delta_*$ 的第二轴最小高度为 $1477$，在该高度唯一达标的是 $(181,-1332,612)/1477$。复算由 $g=(5,-37,17)$ 给出 $\Delta^2=4-(41+g\cdot b)^2/1682$，使用有理区间把达标轴限制在距 $g/\sqrt{1683}$ 小于 $1/400$ 的球冠，再逐分母检验整平方与误差门槛。这里固定第一轴并使用算子范数。空间角换算成历时还须指定钟律。 [公开的定向筛法、整数门槛与见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301577583)
 
+### 用有理连接字精确制备长壁 {#ou-native-exact-long-wall-word}
+
+`ARGUED` 把带符号的单位旋量写成 $(w,x,y,z)$，称这里的 $x+z=0$ 为长壁。采用允许 Hurwitz 单位及 $g_i^2$ 作为单侧因子作用的有理扩充，其中 $g_i=(3+4i)/5$。所得有理单位字可逼近近恒等的实长壁点，同时精确满足壁方程。[有理连接门扩充](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+令 $\tau(w,x,y,z)=(w,-z,y,-x)$。在虚部上，这是先做四元数共轭，再绕 $(i+k)/\sqrt2$ 旋转 $\pi$。因此 $\tau$ 反转乘法且自身为逆。它置换 Hurwitz 单位，并把 $g_i^2$ 送到 $g_k^2$ 的逆，后者可经原生循环共轭取得。近恒等长壁旋量的正平方根保有虚方向。用单侧因子字 $h$ 以弦误差 $\delta$ 逼近该根，对字母逐个施加 $\tau$ 再倒序，得到 $\tau(h)$。于是 $\tau(h\tau(h))=h\tau(h)$，且 $h\tau(h)$ 的单位四元数弦误差至多为 $2\delta$。代数生成元的谱隙给出 $O(\log(1/\delta))$ 字长。[Bourgain–Gamburd 定理 1](https://arxiv.org/pdf/1108.6264v1)
+
+取这样制备的 $q$，只反转中间虚坐标，得 $q'=\sigma(q)$。该反射也逆转乘法并保持单侧因子群，所以 $q'$ 也能在同一长壁上有理制备。它把字面地址的实际端点 $a q\bar b$ 送至 $\overline{\sigma(b)}q'\sigma(a)$。这个地址双射保持重叠、实际端点重合关系及严格锐角守卫 $0<u<1$，故对每个标记都保持两步回返量，包括不同地址落在同一端点时的贡献。采用本章的临界线输入，在正零点纵标上取 $s=\kappa\gamma$ 时，该等式仍然成立。[黎曼零点与临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+令两个起点到恒等元的弦距离均小于 $1/2$，且三个虚坐标均非零。两者的轨道都避开坍缩尖点。对实部非零的 Hurwitz 单位，起点与它的内积相对恒等元的内积变化小于 $1/2$。对纯虚 Hurwitz 单位，内积是带符号的坐标。若 Hurwitz 单位 $L,R$ 满足 $Lq\bar R=q'$，则 $L\bar R$ 到恒等元的距离小于 $1$，所以 $L=R$。这种共轭只作偶数个坐标换号和循环置换，保持 $xyz$。反射使这个非零乘积反号，因此登记后两个起点属于不同原生类。[原生轨道登记](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
+
+`CERT` 取 $h=(g_i^2)^{61}(g_j^2)^{61}$，其中 $g_j=(3+4j)/5$。精确复算核对两个长壁起点、全部 64 个实际端点和全部 576 个 Hurwitz 因子对。从仓库根目录运行下列命令。
+
+```sh
+python3 books/omega-unification/replay/native-long-wall-word-certificate.py
+```
+
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义
