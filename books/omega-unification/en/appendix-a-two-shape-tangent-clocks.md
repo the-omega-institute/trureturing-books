@@ -314,6 +314,32 @@ $$
 
 For instance, suppose the estimates at $b,2b$ have absolute error bounds $D_b,D_{2b}$ and $\widehat G(2b)>D_{2b}$. Substituting the ratio lower bound $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ in the negative logarithm above gives an upper bound on the first positive ordinate. Fine structure high in a spectrum can be much smaller than the measurement precision. In a model spectrum, inserting one pair of ordinates $\pm Y$ changes every raw trace with $b\ge b_0$ by at most $2b_0Y/\sinh(b_0Y)$, which decays exponentially with $Y$. This compares candidate spectra at a specified observational precision. The book uses the imaginary parts of the actual nontrivial zeros of $\zeta$. Their real part is $1/2$ by the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis).
 
+<a id="ou-native-orthogonal-bridge-area-contrast"></a>
+
+**Between the same two endpoints, which path integral changes when the midpoint forms a right angle?** On a planar angular tangent space take a standard Brownian bridge with unit covariance per unit time of diffusion duration $T$ from $0$ to a marked $y\ne0$. Close the path by its direct chord to measure the signed area $\mathcal A=\frac12\int(X_1\circ dX_2-X_2\circ dX_1)$. The chord from $y$ back to zero contributes zero area. Choose the phase orientation $g\gamma>0$. At a calibrated zero frequency $\lambda=|g\gamma|>0$, write $\theta=\lambda T/4$, $a=\theta\coth\theta$ and $F(v)=v/\sinh v$. The [conditional area formula](#ou-native-bridge-free-pinned-cut) with only the endpoints specified gives the mean phase
+
+$$
+D=F(2\theta)\exp\!\left[-\frac{|y|^2}{2T}
+       (2\theta\coth(2\theta)-1)\right].
+$$
+
+Let $J$ rotate the plane through a positive right angle and specify the position $x=(y+Jy)/2$ at $T/2$. The two chords $x$ and $y-x$ are perpendicular and have equal length. This exact midpoint has probability zero. Use the continuous family of endpoint bridges as its regular conditional distribution and normalize the average within that preparation. The legs are independent, and translating the second leg adds $x\wedge y/2=-|y|^2/4$ to its area. Since $|x|^2+|y-x|^2=|y|^2$, the complex mean is
+
+$$
+P=e^{-i\lambda|y|^2/4} F(\theta)^2
+  \exp\!\left[-\frac{|y|^2}{T}(a-1)\right].
+$$
+
+`ARGUED` Both preparations have the same endpoints, diffusion duration and native quadratic-variation time $KT$. Their mean phase magnitudes satisfy
+
+$$
+\log\frac{|P|}{D}
+=\log(\theta\coth\theta)
+ +\frac{|y|^2}{2T}\left(1-\frac{2\theta}{\sinh(2\theta)}\right)>0 .
+$$
+
+Pinning this right-angle midpoint therefore strictly increases the magnitude of the signed area reading. The mirror midpoint $(y-Jy)/2$ conjugates the phase. Equal pairing over positive and negative zero heights returns $\cos(\lambda|y|^2/4)|P|$. At gain $\lambda|y|^2/4=\pi/2$ this paired reading vanishes for both mirrored corners, while the endpoint-only reading $D$ stays positive. A signed sine reading distinguishes the corners. The direct and right-angle descriptions specify recorded positions and chords. Each segment between them uses its corresponding bridge law.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
