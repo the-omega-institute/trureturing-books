@@ -601,6 +601,18 @@ $$
 
 Take $L(A)=1,L(B)=2,L(C)=3/2$. Both transmissions arrive at two thirds of the emitted frequency. In the same coordinate interval the clock at $B$ accumulates twice as much proper time as the one at $A$. If the signals depart simultaneously, the direct beam arrives first. Stationarity permits the frequency ratios to be compared even at these different reception times. The metric and relay rule specify which observable composes along the route and which pair of clocks records a regional difference. [Clock comparisons and the relativistic redshift potential](https://doi.org/10.1103/PhysRevD.95.104037)
 
+<a id="ou-native-nine-null-redshift-probes"></a>
+
+**How many light-ray directions test the endpoint frequency law at a single event?** For the [relayed redshift experiment](#ou-native-redshift-relay-sphere) fix a smooth candidate field $\xi=L u$. In an orthonormal tetrad normalize the affine light tangent to $k=(1,\mathbf n)$ with $|\mathbf n|=1$. The local observable is $F(\mathbf n)=-d(L\nu)/d\lambda=H(k,k)$, where $H_{ab}=\nabla_{(a}\xi_{b)}$ and frequency units give $\nu=-g(u,k)$. Testing for zero in all directions tests the conformal Killing equation $H=\psi g$ at this event.
+
+`ARGUED` In three spatial dimensions first read the six signed coordinate axes. Put $T_i=[F(e_i)+F(-e_i)]/2=H_{00}+H_{ii}$ and $D_i=[F(e_i)-F(-e_i)]/4=H_{0i}$. Then take three body diagonals $\mathbf n=\mathbf s/\sqrt3$ with successive sign vectors $(+,+,+),(+,-,-),(-,+,-)$. For each sign vector compute
+$$
+y(\mathbf s)=\tfrac32\left[F(\mathbf s/\sqrt3)-\tfrac13\sum_iT_i-\tfrac2{\sqrt3}\sum_i s_iD_i\right].
+$$
+The coefficients of the remaining unknowns $H_{12},H_{13},H_{23}$ in these three equations are $(1,1,1),(-1,-1,1),(-1,1,-1)$, a nonsingular matrix. If all nine readings vanish, all off-diagonal components vanish and $H_{ii}=-H_{00}$. The six axes alone miss, for example, $H_{12}$. A symmetric form in four dimensions has ten components. Since every multiple of $g$ disappears on every light ray, at least nine independent scalar readings are required to test this condition for arbitrary local data. One can prescribe any symmetric derivative at a point while keeping $\xi$ timelike on a neighborhood.
+
+If every $F$ reading has magnitude at most $\epsilon$, then $|T_i|\le\epsilon$, $|D_i|\le\epsilon/2$ and $|y|\le\tfrac32(2+\sqrt3)\epsilon$. Adding or subtracting pairs of the three equations bounds each spatial off-diagonal entry by the same bound. These measurements are directional derivatives at the specified event and frequency normalization. An endpoint law across a region requires the local condition along the rays throughout that region.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
