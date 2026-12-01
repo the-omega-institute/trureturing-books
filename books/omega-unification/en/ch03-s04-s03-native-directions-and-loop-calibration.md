@@ -643,6 +643,19 @@ The mean overlap is a convex combination of these scalars with weights equal to 
 
 At $B_*$ the largest spin sector has $f_{B_*/2}\le0$, while the smallest sector, of spin zero or one half, has $f_j>0$. Choose a mixture of their normalized identity states with weighted trace zero and purify it. The same input projection distinguishes the routes perfectly for every axis. Additional calls may be omitted. For $t=1/2$ the threshold is twelve calls. For $t\to0$ and $B\tau\to S$, the worst-case miss tends to $[\sin x/x]^2$ with $x=\min\{S/(8K),\pi\}$ and value one at $x=0$. A calibrated axis gives a limiting cumulative cost of $4\pi K$ for perfect discrimination. Uniform discrimination over all axes costs $8\pi K$ under the stated measurement assumptions.
 
+`MODEL / ARGUED` Can the probes themselves supply the reference if every prepared spin must pass through the route? Keep the unknown common axis and the requirement that the direct route never gives a false alarm. Write $e_R(B)$ for the worst-case miss optimized with an auxiliary system, as above, and $e_P(B)$ for the optimum with only a pure joint input on the probes and a joint readout. For $B\ge2$,
+$$
+ e_R(B)\le e_P(B)\le e_R(B-2).
+$$
+The first inequality follows because a probe-only measurement is available in both experiments. For the second, take $k=\min\{B-2,B_*\}$ and use $N=k+2$ spins. The common rotation acts on each irreducible spin space and leaves its copy index fixed. Spin $j=N/2-r$ has multiplicity
+$$
+ M_N(j)=\binom Nr-\binom N{r-1}
+       =\frac{2j+1}{N-r+1}\binom Nr .
+$$
+The difference counts states of spin projection $j$ after subtracting those already contributed by larger spins. Every spin sector needed for $k$ probes also occurs for $N$ probes with $1\le r\le\lfloor N/2\rfloor$. Here $\binom Nr\ge N$, so there are at least $2j+1$ copies. Within each such sector choose a pure state that pairs each of its $2j+1$ spin basis vectors with a different copy index, all with equal amplitude. For every axis its overlap after transport is the normalized trace $f_j$. A superposition of these states across sectors, with squared amplitudes equal to the optimal sector weights for $k$ probes, has the required weighted overlap. Projecting onto this input gives the upper bound.
+
+Thus the first perfect probe-only experiment needs between $B_*$ and $B_*+2$ calls. At $t=1/2$ this gives twelve to fourteen calls. In the small-arc limit the extra two calls cost $2\tau\to0$. Squeezing between the two error curves gives the same limiting worst-case miss and the same $8\pi K$ cumulative transport threshold even when every spin traverses the route. Joint preparation and measurement of the spin and copy degrees of freedom are part of this model.
+
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
 The same four corners support three different measurements. Compare the [ordered ternary completion](#ou-native-ternary-rectangle), the [clock over repeated laps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time), and the [arithmetic scan](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
