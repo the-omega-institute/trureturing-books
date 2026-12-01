@@ -352,6 +352,24 @@ $$
 $$
 Differentiating the pure-leg coefficient on the limiting length cap gives this polynomial as its derivative sign. As in the waist meridian case, its derivative is strictly negative, and its values at zero and one have opposite signs. The sharp leading value is the coefficient at $s=s_e$ and $m=(1-s_e)^2$, approached by strict designs. It decreases strictly as $|\lambda_0|$ increases because the coefficient increases strictly with $e$ and $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ decreases. The limit as nonzero latitudes tend to zero is the meridian-middle waist value in $(0.00209484,0.00209486)$. At zero latitude the tilted branch is feasible and gives the larger value in $(0.02032509493820270,0.02032509493820285)$. These are limits of families approaching regular points.
 
+### The optimal tilt shifts at finite Cayley scale {#ou-body-intrinsic-waist-optimal-tilt-shift}
+
+`ARGUED` Write $z=\gamma^{-2}$ and maximize the exact normal transverse readout at fixed $z$ in the angular-middle intrinsic equal-time family. The maximizing tilt has
+$$
+\begin{aligned}
+c(z)&=c_*+u_c z+O(z^2),& 0.0107754515&<u_c<0.0107754520,\\
+s(z)&=s_*+u_s z+O(z^2),& -0.0179171483&<u_s<-0.0179171479 .
+\end{aligned}
+$$
+Thus the longer outer normal leg grows relative to the shorter one, and the angular tilt decreases.
+
+Near the limiting maximizer let $F(c,s)$ denote the leading coefficient on the tangent length cap, and $B(c,s)$ the normal readout's quartic loss on the corresponding finite-scale cap. The longer one-join branch has the same order throughout this neighborhood, so the formulas for the cubic length gap, the retreat and the quartic loss all extend smoothly in $c,s$. The scaled exact readout is $F(c,s)-z B(c,s)+O(z^2)$ there. The first derivative of its stationarity equation in $z$ gives
+$$
+\begin{pmatrix}u_c\\u_s\end{pmatrix}
+=\bigl[\nabla^2 F(c_*,s_*)\bigr]^{-1}\nabla B(c_*,s_*).
+$$
+The replay evaluates the right side by interval differentiation and the two-dimensional inverse formula. The Hessian is negative definite, so the adjustment increases the optimized readout relative to keeping the limiting tilt fixed. The contribution from this adjustment first appears at order $z^3$, with coefficient $-\nabla B^{\mathsf T}(\nabla^2 F)^{-1}\nabla B/2>0$. The replay bounds the positive coefficient in $(0.0000235,0.0000237)$. This contribution is defined relative to the fixed-tilt readout at the same finite-scale cap.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.

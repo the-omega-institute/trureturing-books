@@ -464,6 +464,52 @@ def verify_latitude_obstruction_example():
     print("Certified a strict tangent bracket at nonzero latitude and a nonzero latitude obstruction")
 
 
+def quartic_loss(c, s):
+    b = aligned_cap(c, s)
+    h, R = Derivative.cast(MERIDIAN), Derivative.cast(RADIUS)
+    x = (1 - s.square()).sqrt()
+    a, d = x, c * s
+    A, B = s, c * x
+    k = (b.square() + (B - A).square()).sqrt()
+    longitude = (
+        (B - A) * (c * c.square() * x * s.square() - s * x.square()) / 3
+        - b.square() * (A.square() + A * B + B.square()) / 6
+    ) / k
+    latitude = -h * (x * s.square() + s * x.square() * c * c.square()) / 6
+    first = (h.square() * x.square() + R.square() * s.square()).sqrt()
+    last = (h.square() * s.square() + R.square() * x.square()).sqrt()
+    fold = (
+        x.square() * s.square() * (2 * R.square() - R * h - h.square())
+        * (1 / first + c * c.square() / last) / 6
+    )
+    largest = latitude + R * longitude - h * d.square() * k / 2 + h * R * d * k * (k + a + d) / (2 * (h + R))
+    retreat = (fold - largest) / (R * (1 - b / k))
+    squared_sum = 1 + b.square() + c.square()
+    quartic_sum = 1 + b.square().square() + c.square().square()
+    term = Derivative.cast(Fraction(5, 48)) + quartic_sum / (16 * squared_sum.square())
+    term += retreat * (squared_sum - 3 * b.square()) / (4 * b * squared_sum.square())
+    return coefficient(c, b) * term
+
+
+def verify_maximizer_shift():
+    zero = Interval(0, 0)
+    c = interval_cover(Fraction("1.612565231464"), Fraction("1.612565231467"))
+    s = interval_cover(Fraction("0.386359355248"), Fraction("0.386359355251"))
+    first = quartic_loss(Derivative(c, ONE, zero), Derivative(s, zero, ONE))
+    hessian = boundary_objective(c, s)
+    determinant = hessian.dcc * hessian.dss - hessian.dcs.square()
+    dc = (hessian.dss * first.dc - hessian.dcs * first.ds) / determinant
+    ds = (hessian.dcc * first.ds - hessian.dcs * first.dc) / determinant
+    bound_c = interval_cover(Fraction("0.0107754515"), Fraction("0.0107754520"))
+    bound_s = interval_cover(Fraction("-0.0179171483"), Fraction("-0.0179171479"))
+    assert bound_c.low < dc.low <= dc.high < bound_c.high
+    assert bound_s.low < ds.low <= ds.high < bound_s.high
+    improvement = -(first.dc * dc + first.ds * ds) / 2
+    improvement_bound = interval_cover(Fraction("0.0000235"), Fraction("0.0000237"))
+    assert improvement_bound.low < improvement.low <= improvement.high < improvement_bound.high
+    print("Certified the displacement of the maximizing tilt at finite Cayley scale.")
+
+
 def main():
     # If c>=2 or b is outside [1/2,2], maximize over the third leg directly.
     outside = Interval.cast(Fraction(2, 5)) / (12 * Interval.cast(3).sqrt())
@@ -478,6 +524,7 @@ def main():
     verify_unique()
     verify_intrinsic_cap()
     verify_latitude_obstruction_example()
+    verify_maximizer_shift()
 
 
 if __name__ == "__main__":
