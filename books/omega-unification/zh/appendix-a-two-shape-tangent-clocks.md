@@ -87,6 +87,23 @@ $$
 
 对具有角度二次变差的路径，对数钟存在有限的连续极限。对一系列划分，令 $\delta$ 为最大步进张角，并设 $\delta\to0$ 时 $\sum_j a_j^2\to Q$。在 $[0,\delta]$ 上，$-\log\cos a$ 的二阶导数介于 $1$ 与 $\sec^2\delta$ 之间，由此得到 $a^2/2\le-\log\cos a\le a^2\sec^2\delta/2$。累积读数因而收敛到 $KQ/2$。长度有界的路径按张角细分时有 $Q=0$。若取 $N$ 个张角为 $1/\sqrt N$ 的等步长，则 $Q=1$，读数趋于 $K/2$。这些结论均针对指定的细分方式。
 
+<a id="ou-native-brownian-bridge-area"></a>
+
+**随机闭路的端点和原生钟时相同，面积相位还能读出什么？** `MODEL` 在平坦的二维角切平面上，令 $B$ 为时长 $T>0$、两端固定在原点的标准布朗桥，两坐标独立，单坐标协方差为 $\min(s,t)-st/T$。取常数半正定扩散矩阵 $\Sigma$，置 $X=\Sigma^{1/2}B$。沿等分二进网格以 $a_j=\|\Delta X_j\|$ 作步角，取原生对数钟 $-K\sum_j\log\cos a_j$，$K>0$。轨迹连续，故细分到足够深时所有步角均小于 $\pi/2$。这里对闭路采用布朗桥概率律。
+
+`ARGUED` 二进角二次变差几乎必然为 $T\operatorname{tr}\Sigma$。事实上，标准桥可表示为 $W_s-sW_T/T$，线性修正具有有限变差，布朗运动沿二进网格的二次协变差矩阵为 $TI_2$。上述对数钟估计于是给出极限 $C=KT\operatorname{tr}\Sigma/2$。若迹为正，则 $\sum_j a_j\ge\sum_j a_j^2/\max_j a_j\to\infty$，光学折线行程已发散。
+
+给有向面积取 Stratonovich 约定 $A=\tfrac12\int(X_1\circ dX_2-X_2\circ dX_1)$。选定一个实际正零点纵坐标 $\gamma$ 及非零的面积相位增益 $g$，测量重复制备下的平均相位。线性变换把面积乘以 $\sqrt{\det\Sigma}$。Lévy 对闭合平面布朗曲线求得的条件特征函数，在原文时长 $2\pi$ 下为 $\pi u/\sinh(\pi u)$。将桥用布朗尺度变换到时长 $T$，面积随时长成比例，所得读数为
+$$
+ F=\mathbb E e^{i\gamma g A}=\frac{z}{\sinh z},\qquad
+ z=\frac{|\gamma g|\,T\sqrt{\det\Sigma}}{2},\qquad F(0)=1 .
+$$
+[Lévy（1951），§§1.2–1.3，式 (1.3.3)–(1.3.4)](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf#page=3)
+
+$z/\sinh z$ 在 $z>0$ 上严减，因为 $z\cosh z-\sinh z$ 的导数为 $z\sinh z>0$。因此在 $K,T,\gamma,g$ 已标定时，一个总体平均相位给出 $\det\Sigma$，钟时 $C$ 给出 $\operatorname{tr}\Sigma$。两个扩散特征值是 $x^2-(\operatorname{tr}\Sigma)x+\det\Sigma$ 的两根。旋转扩散本征标架保持两个读数。
+
+`CERT` 令 $T=1$，取 $\Sigma_1=\operatorname{diag}(2r^2,0)$ 与 $\Sigma_2=r^2I_2$，$r>0$。两钟均读 $Kr^2$。以首个正纵坐标 $\gamma_1$ 设 $g=2/(\gamma_1 r^2)$，则两桥的平均相位分别为 $1$ 与 $1/\sinh(1)\in(0.85091,0.85093)$。若在 $r\downarrow0$ 时固定增益，间隔为 $(\gamma_1g)^2 r^4/24+O(r^8)$。只读取四等分的顶点 $p_j=X(jT/4)$ 时也有独立检验。闭合四边形面积为 $A_4=\det(p_2,p_3-p_1)/2$。两条对角向量由桥的协方差可知独立且均服从 $N(0,T\Sigma/4)$。先固定第一条标准高斯向量对第二条求期望，再用第一条长度平方的 $\chi^2_2$ 分布，得到 $\mathbb E e^{i\gamma g A_4}=1/(1+z^2/16)$。在上述标定下，四顶点的平均相位分别为 $1$ 与 $16/17$。
+
 在随机方向 `MODEL` 中，还可精确检验终点。每步在球面当前位置取条件均值为零的单位切向方向，所有步进使用同一张角 $a$。下一位置的条件均值为当前位置乘以 $\cos a$。经过 $N$ 步，终点在起点方向上的平均投影是 $(\cos a)^N$。于是对 $K>0$ 取 $\cos a=\exp[-t/(KN)]$，对每个 $N$ 都得到精确的累积时钟读数 $t$ 与平均终点投影 $\exp(-t/K)$。切向方向的条件均值为零是可以单独检验的物理假设。
 
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
