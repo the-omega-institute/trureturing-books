@@ -415,7 +415,9 @@ $$
 
 例如取 $r=(\sqrt5-1)/2$、$h=\pi/6$。三种候选输运的成对差异可取 $D/\pi=j/6$，$j=1,2$。取最近的 $m$，令 $b=6kr-6m-j$，则 $|b|\le3$。它与二次共轭 $b'$ 的积为非零整数，且 $|b'|\le3+6\sqrt5N$，所以每对都有 $\delta_N\ge\pi/[12(3+6\sqrt5N)]$。反向上界可由 $r$ 的斐波那契连分数收敛分数 $p/q$ 求出。取 $q\le N+1$ 最大的斐波那契分母，$kp/q$（$0\le k<q$）在圆周上遍历间距 $1/q$ 的格点，且 $|r-p/q|<1/q^2$，于是 $\delta_N\le3\pi/(4q)$。`CERT` 对 $N=20$ 枚举整周，$j=1,2$ 的半径分别为 $0.021478$ 与 $0.011145$ 弧度（取六位小数）。可见在这组观测切片中，有限斜率使不同输运的理想记录保持正距离，允许的相对绕数增大时该距离逐渐缩小。
 
-`MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。边缘分布都取自前述三角窗：由本书引用的[经典临界线定理](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) 写零点为 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
+<a id="ou-three-exposure-signed-tent"></a>
+
+`MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
 
 `ARGUED` 设扫描 $s$ 时两次抽取的联合分布固定，归一化因子的均值记为 $G(s)$。将 $\operatorname{Re}G(s)$ 在 $0\le s\le R$ 上积分并除以 $R$。对于每个非零差 $d$，对应的平均为 $\sin(Rd)/(Rd)$，在 $d=0$ 时为一。由有界收敛，极限恰为 $\Pr(\Gamma_1=\Gamma_2)$。若以概率 $\rho$ 沿用原抽样，其余情况独立重抽，写 $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$，则 $G(s)=\rho+(1-\rho)|F(s)|^2$，平均的极限为 $\rho+(1-\rho)Q$，其中 $Q=\sum_\gamma\pi_\gamma^2$ 是独立抽样偶然取到相同值的概率。
 
@@ -441,9 +443,11 @@ $$
 $$
 `CERT` 计算右端时，把每行纵坐标扩为误差半径 $3\times10^{-9}$ 的区间，在相邻两间隔的下界中取较小者。由此得到表中最小间隔大于 $0.01470146$，但求和保留每行各自的 $g_j$。例如扫描至 $R=100$，偶合率就在 $[J_R-0.002335,J_R]$ 内。该界量化有限扫描长度造成的系统偏差，有限样本估计 $G$ 时的抽样误差还需按实际制备评估。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+<a id="ou-three-exposure-calibrated-zero"></a>
+
 `ARGUED` 在“以概率 $\rho$ 复用，否则独立重抽”的制备下，只用一个延迟也可读出 $\rho$。在各次试验中固定几何角 $\theta$，允许每次试验有各自的仿射时钟漂移。记三次曝光给出的单位复数为 $I$。由上式，$|\mathbb E I|=\rho+(1-\rho)|F(s)|^2$。有符号零点的权重对称，故 $F(s)=S(s)/Z$。取 $s_*=pT=\log 8+d_*$，其中 $0.02089<d_*<0.02090$ 是中心在 $\log 8$ 的窗向右移动时的首个变号偏移。此时 $S(s_*)=0$，所以 $|\mathbb E I|=\rho$。计算时要先平均复读数再取模。固定的未知几何相位在取模后消去。独立重抽有时也会碰到同一纵坐标，它的整个复均值在这个延迟恰好为零。[素数幂窗的变号点](ch03-s04-s04-prime-frequency-clock-filters.md)
 
-若把延迟设在 $s_0=\log 8+0.020895$，则 $|s_0-s_*|<5\times10^{-6}$。在 $|s-s_0|\le10^{-4}$ 内只有 $8$ 的素数幂项有贡献。其斜率是 $20\log 2/\sqrt 8$。沿用前节的背景核 $A(x)$，由 $s<2.101$、$s-\eta>2$ 和 $-A'(x)=A(x)(1/2+2/(e^{2x}-1))$ 得 $0<B'(s)<0.08$，故 $|S'(s)|<5$。再用 $Z>1.6663$，
+若把延迟设在 $s_0=\log 8+0.020895$，则 $|s_0-s_*|<5\times10^{-6}$。在 $|s-s_0|\le10^{-4}$ 内只有 $8$ 的素数幂项有贡献。其斜率是 $20\log 2/\sqrt 8$。取[背景项 $B$ 及其核 $A(x)=e^{-x/2}/(1-e^{-2x})$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-background-kernel)，由 $s<2.101$、$s-\eta>2$ 和 $-A'(x)=A(x)(1/2+2/(e^{2x}-1))$ 得 $0<B'(s)<0.08$，故 $|S'(s)|<5$。再用 $Z>1.6663$，
 $$
 0\le|\mathbb E I|-\rho\le (1-\rho)\left(\frac{5|s-s_*|}{1.6663}\right)^2 .
 $$
@@ -459,7 +463,9 @@ $$
 \operatorname{Var}_{\rho=0}(U_n)=\frac{1+|F(2s_*)|^4}{n(n-1)} .
 $$
 
-`CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。设 $g$ 是前节的三角窗，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
+<a id="ou-three-exposure-doubled-delay"></a>
+
+`CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
 
 ## 多少截面能确定三维方向上的钟？ {#ou-two-shape-meridian-clock}
 
