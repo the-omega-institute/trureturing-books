@@ -753,6 +753,113 @@ Hermisson's discussion of multi-letter substitutions with marginal renormalizati
 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. Estimating the full-inverse mass on actual odd repeated windows gives the parameter-uniform bound $73728/N_j$ for the specified prefixes. See [@ex-ch39-p2e-tribonacci-prefix-rate]. At an arbitrary start, the bidiagonal inverse relates the spectral distance to the maximum signed charge among odd-length intervals starting at locally even bonds. For fixed $0<\rho<1$, the sharp asymptotic shows that the zero-energy spectral distance decays faster than any inverse power. The length of the internal interval is free to vary, while $E(m)$ above prescribes an exact length $m$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. At half filling, the alternating-charge bound controls the local inverse on an even interval. This in turn controls the spatial compression of the full negative-energy projection and gives a squared-logarithmic interval entropy bound. [@rem-ch39-p2e-tribonacci-half-filled-interval] The relation between the spatial cut of the chain and its internal window remains to be established. At half filling, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one, uniformly over starts. At every start a subsequence has bounded midpoint entropy. [@rem-ch39-p2e-tribonacci-bounded-midpoints] At typical half-lengths the midpoint entropy has logarithmic order. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] Stationary moments determine the typical coefficient. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
 :::
 
-::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
-What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $L_r=(h_{2r}(C)-1)/4$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[32(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
+::: {.remark #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
+**Manual derivation.** What is the sharp lower coefficient of $E(m)$ when the length is fixed before taking the supremum over starts? For the actual Tribonacci word,
+
+$$
+\begin{aligned}
+\liminf_{m\to\infty}\frac{E(m)}{(\log_\Lambda(m+2))^2}
+&=\frac12,\\
+\liminf_{m\to\infty}\frac{E(m)}{(\log(m+2))^2}
+&=\frac{1}{32(\log\beta)^2}.
+\end{aligned}
+$$
+
+For every integer $m\ge1$, take $n=\min\{k\ge0:m<h_k(A)\}$. There is a length-$m$ interval starting at $s$ and contained in the actual prefix $\tau^{n+1}(A)$ such that
+
+$$
+\bigl|F(W_{[s,s+m)})\bigr|\ge\frac{n(n+1)}2-7n-4.
+$$
+
+The empty interval gives $E(0)=0$.
+
+Let $I(X)=\{0,\ldots,|\tau(X)|-1\}$, and write $X[i]$ for letter $i$ of $\tau(X)$, numbered from zero. Let $P_i$ count the first $i$ letters of $\tau(A)$ as a row, and let $h_k$ be the length column, both in the order $A,B,C$. The finite calculation uses
+
+$$
+\begin{aligned}
+(\tau(A),\tau(B),\tau(C))
+&=(\mathtt{ABACABAABACAB},\mathtt{ABACABAABAC},\mathtt{ABACABA}),\\
+h_0&=(1,1,1)^{\mathsf T},\qquad h_k=Mh_{k-1},\\
+M&=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix}.
+\end{aligned}
+$$
+
+Locate $m$ as an offset in $\tau^n(A)$ by following the child containing it at each level. The resulting address is $g_n,\ldots,g_1$, and the residual offsets $R_k$ satisfy
+
+$$
+R_n=m,\qquad R_k=P_{g_k}h_{k-1}+R_{k-1},\qquad R_0=0.
+$$
+
+Minimality of $n$ gives $m\ge h_{n-1}(A)$, so $g_n\in\{1,\ldots,12\}$.
+
+At level $k$, write the state as $u=(c,a,b,d,p,q)$. The letters $c,a,b$ label the target block and the left and right endpoint blocks, $d\in\mathbb Z^3$ is the displacement row, and $p,q\in\{-1,1\}$ are the endpoint signs. The proper endpoint offsets $t,v$ must satisfy $v-t=R_k+d h_k$. For a root take a factor $Y=X_0\cdots X_J\in\{\mathtt A,\mathtt{CA},\mathtt{AA},\mathtt{ACA}\}$ of $\tau(A)$. Set $(c,a,b)=(A,X_0,X_J)$ and let $d$ be the negative count row of $X_0\cdots X_{J-1}$. For each $Y$ take both signs $p$ and set $q=-p(-1)^J$. Then adding the lengths of the $J$ crossed blocks back to $v-t$ gives $m$.
+
+Given $g=g_k\in I(c)$, for each $i\in I(a)$ and $j\in I(b)$ subtract the skipped prefix lengths from their respective offsets. The successor state $u'=(c',a',b',d',p',q')$ is given by
+
+$$
+\begin{aligned}
+d'&=dM+P_g+P_i-P_j,\\
+(c',a',b')&=(c[g],a[i],b[j]),\\
+(p',q')&=\bigl(p(-1)^{i+1},q(-1)^{j+1}\bigr).
+\end{aligned}
+$$
+
+At level one the terminal condition is $\sum_X d'_X=0$, since all three proper offsets at level zero are zero.
+
+In the notation $T_k=-Z_k$, the concatenation formula for the resulting interval reads
+
+$$
+p\epsilon_n(-1)^t Q(s,m)
+=pT_n(t)+qT_n(v)-p\sum_{\ell=0}^{J-1}(-1)^\ell d_n(X_\ell).
+$$
+
+The complete-block correction has absolute value at most $2n+2$. Its sum has zero, one or two terms, with all $d_n(X)$ in $[0,2n+2]$ and opposite signs in the two-term case. Put $\chi_i=\mathbf1_{\{4\le i\le10\}}$. Descent through child $i$ gives
+
+$$
+\begin{aligned}
+T_k &=2k\chi_i+c_i+(-1)^{i+1}T_{k-1},\qquad T_0=1,\\
+(c_i)_{i=0}^{12}&=(0,0,1,1,1,1,2,2,2,1,1,1,1).
+\end{aligned}
+$$
+
+The two endpoints contribute $2kw+pc_i+qc_j$ at level $k$, where $w=p\chi_i+q\chi_j$. Assign this move the cost $1-2w$ in the finite calculation.
+
+Starting from the eight roots, enumerate all the pairs $(i,j)$ above for every state $u$ reached and each $g\in I(c)$. Let $D(u,g)$ be the minimum cost among moves satisfying the terminal condition. Record terminal moves before closing the state set under successors satisfying both tests
+
+$$
+\begin{aligned}
+\max_{1\le r\le3}\bigl(d'h_r+h_r(a')+h_r(c')\bigr)&>0,\\
+\min_{1\le r\le3}\bigl(d'h_r-h_r(b')\bigr)&<0.
+\end{aligned}
+$$
+
+Here $h_1,h_2,h_3$ are $(13,11,7)^{\mathsf T}$, $(149,125,81)^{\mathsf T}$ and $(1705,1431,927)^{\mathsf T}$, respectively. Write $(u,g)\to u'$ for a retained transition and keep the least cost $C(u,g,u')$ when transitions coincide. The tests restrict the enumeration. The interval construction uses the legal child indices and the terminal equality.
+
+Every empty minimum is $6$. Initialize $B_0(u,g)=\max\{0,D(u,g)\}$ on entries with $D(u,g)\le5$, leaving the other entries undefined. For $r=0,\ldots,6$, update synchronously. For every $(u,g)$ in the domain of $B_r$, compute
+
+$$
+\begin{aligned}
+N_r(u,g;g')
+&=\min_{\substack{u':\ (u,g)\to u'\\ (u',g')\in\operatorname{dom} B_r}}
+\bigl(C(u,g,u')+B_r(u',g')\bigr),\\
+\widetilde B_{r+1}(u,g)
+&=\max\left\{B_r(u,g),\ \max_{g'\in I(c[g])}N_r(u,g;g')\right\}.
+\end{aligned}
+$$
+
+Store $\widetilde B_{r+1}(u,g)$ in $B_{r+1}$ if it is at most $5$. Leave all other entries of $B_{r+1}$ undefined. The closure has $948$ states and $80\,256$ transitions. With $H=B_7$, the counts for budgets $0,1,2,3,4,5$ are $2094,952,1068,494,619,3$, totaling $5230$. Direct checks on every retained entry give $D(u,g)\le H(u,g)$ and $N_7(u,g;g')\le H(u,g)$ for each $g'\in I(c[g])$. Among the eight roots there is no retained entry for $g=0$. The minimum root budget is $1$ for $g=1$ and $0$ for each $g=2,\ldots,12$.
+
+For a given target address, choose a root with budget at most $1$ after reading $g_n$. At each $k>1$, use the next digit $g_{k-1}$ to choose a pair of endpoint children satisfying the successor inequality. At level one take a terminal move. Starting from the two zero offsets at level zero, add back the skipped prefix lengths at each level. The recovered offsets lie in their chosen parent blocks, and the displacement relation lifts at each step. If $\tau(A)=UYV$, take $s=|\tau^n(U)|+t$, where $t$ is the recovered left offset at level $n$. Both endpoints lie within $\tau^n(Y)$, and their displacement plus the crossed-block lengths is exactly $m$.
+
+Write $H_k$ for the budget along the chosen path at level $k$ and put $H_0=0$. Each step satisfies $2w_k-1\ge H_{k-1}-H_k$. Multiplying by $k$ and summing gives
+
+$$
+\begin{aligned}
+\sum_{k=1}^n2k w_k
+&\ge\frac{n(n+1)}2-nH_n+\sum_{k=0}^{n-1}H_k\\
+&\ge\frac{n(n+1)}2-n .
+\end{aligned}
+$$
+
+The endpoint constants cost at most $4n$ in total, level zero at most $2$, and the complete blocks at most $2n+2$. This gives the stated charge bound. Since $h_{n-1}(A)\le m<h_n(A)$, we have $\log_\Lambda(m+2)=n+O(1)$, so the base-$\Lambda$ lower limit is at least $1/2$. The even-level quarter-$C$ lengths $L_r=(h_{2r}(C)-1)/4$ above satisfy $E(L_r)=2r(r+1)$ and $\log_\Lambda(L_r+2)=2r+O(1)$, giving equality.
 :::
