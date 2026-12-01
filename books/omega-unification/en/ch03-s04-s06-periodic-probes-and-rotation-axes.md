@@ -258,6 +258,17 @@ H(z)\sim\frac{Kz^2}{2g^2 C^2\log^2(1/z)}\quad(z\downarrow0).
 $$
 Indeed $z\sim Cs\log(1/s)$ implies $\log(1/z)/\log(1/s)\to1$ and then $D^{-1}(z)\sim z/[C\log(1/z)]$. Differentiating at positive losses gives $H'(z)\sim Kz/[g^2C^2\log^2(1/z)]$. Thus the local slope of the calibrated clock in raw loss units tends to zero at a rate fixed by this spectral preparation.
 
+`CERT` For $\eta=1/2$ one can certify a calibration interval with explicit endpoints. Here $2Z=2+\gamma_{\rm E}-\log(4\pi)$. For $0<s\le1/8<\log2$, use $\sinh s\ge s$ and the exponential mean value theorem to obtain
+$$
+\frac{e^{s/2}}{2\sinh s}-\frac{1}{2s}
+\le \frac{e^{s/2}-1}{2s}\le \frac{e^{1/16}}4 .
+$$
+Substitution in the positive-delay differential equation and $|F|\le1$ give $D''(s)+C/s\ge M=(2-e^{1/16}/4)/(2Z)-1/4$. Integrating from the known derivative constant at zero yields
+$$
+D'(s)\ge C[\log(1/s)-\gamma_{\rm E}-\log(2\pi)]+Ms .
+$$
+Since $M<8C$, the right side decreases on the entire interval. Evaluating its lower endpoint in value at $s=1/8$ with $200$-bit interval arithmetic gives $1.02758<m<1.02759$ for this lower bound $m$. In units with $g=K=1$, the calibration reaches time $\log(128/127)$. The identity $H'(D(s))=s/[(1-s^2/2)D'(s)]$ gives $0\le H'<16/(127\times1.02758)<0.12261$, with a one-sided derivative at zero. Thus on the actual reading interval $[0,D(1/8)]$, an absolute raw-loss error of $0.001$ gives calibrated time error at most $0.00012261$, including readings first clipped to that interval.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
