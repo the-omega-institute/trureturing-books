@@ -252,6 +252,18 @@ Start with the $(t,x)$ rectangle $[0,2]\times[0,1]$. Discard a rectangle if the 
 
 ## Accumulated error and path time
 
+### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
+
+`ARGUED` Let $m\ge3$ be fixed. The transported angular error vectors satisfy $\sum_jz_j=0$ and $\sum_j|z_j|^2=E>0$. For sufficiently small $0<|\epsilon|\sqrt E$, the largest principal angle of $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$ is attained by the edge sequence of a regular planar $m$-gon. All maximizing sequences lie in its common-rotation orbit. With $a=|\epsilon|\sqrt{E/m}$ the angle is
+
+$$
+m\left[2\arccos\big(\cos(\pi/m)\cos(a/2)\big)-2\pi/m\right].
+$$
+
+Normalize $E$ to one. On the compact sphere of zero-sum sequences, the squared norm of the principal logarithm divided by $\epsilon^4$ extends smoothly to $\epsilon=0$ because its linear term vanishes. The limit is the squared vector area. In a local section through the regular polygon, rotate the area axis to a fixed normal and fix the phase of its first planar Fourier mode. Write $E_k$ for planar mode energies, $E_\perp$ for normal energy and $C=\cot(\pi/m)/4$. The exact area deficit is $CE_\perp+\sum_{k=2}^{m-1}[C-\cot(\pi k/m)/4]E_k$. All these coefficients are positive. The discarded modes give an injective differential on the section. If they vanish to first order, only the first mode varies, whose real and imaginary variations are fixed by energy and phase. The Hessian of the squared area is therefore negative definite in the section.
+
+The finite-angle objective is invariant under common rotations and cyclic shifts. At a regular edge sequence, one shift combined with the inverse rotation through $2\pi/m$ fixes the sequence. Its fixed tangent space consists only of changes to the common planar phase. The gradient lies in that space, and rotation invariance makes it zero. The implicit function theorem now makes the regular class the only nearby stationary class for small amplitude. Compactness places all maxima nearby because the limit objective is maximized exactly on that orbit. The regular polygon product gives the displayed angle on its small principal branch. [Second-order area bound](https://github.com/the-omega-institute/trureturing-books/pull/4842) · [Derivation and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298886889)
+
 `ARGUED` What do the return tests guarantee along a longer gate path? Keep the common bilateral frame $W$ and suppose the preceding error-adjusted root mean square bound is $e<\sqrt{2/3}$, giving $\beta_L,\beta_R\le B$. For a specified word let $m$ be its number of maximal consecutive runs of negative-component gates. On every signed unit input the chord between the ideal and recalibrated endpoints is at most
 
 $$

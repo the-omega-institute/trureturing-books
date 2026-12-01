@@ -26,6 +26,7 @@
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
 - [第四章 磁球壳质量算子、三力交汇阈值与单调质量障碍](ch04-gauge-crossings-and-monotone-barriers.md)
+  - [4.5 用低动量系数标定四个中心偶质量倍率](ch04-s05-center-even-low-momentum.md)
 - [第五章 规范动能谱迹、双尺度配平与微扰紫外封顶](ch05-kinetic-trace-and-uv-ceilings.md)
   - [5.4 微扰紫外封顶与简单统一群嵌入障碍](ch05-04-perturbative-uv-ceilings.md)
 - [第六章 希格斯质量匹配、中性门户秩五界与低能实验约束](ch06-higgs-portals-and-electroweak-scale.md)

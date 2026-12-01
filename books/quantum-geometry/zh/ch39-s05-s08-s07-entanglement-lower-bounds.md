@@ -203,7 +203,7 @@ $$
 
 这里用迹估计中的本征值不等式控制归一化的反正切滤波。按符号函数的积分公式合并各频段，得到 $\|Q\operatorname{sgn}H(1-Q)\|_1=O_\rho(1)$。偶数链可逆，且 $P_-=(1-\operatorname{sgn}H)/2$，所以用熵不等式 $S\le2\|QP_-(1-Q)\|_1$ 即得所求上界。对有限个较小的 $K$，用一致的长度上界和 $S\le n\log2$ 即可。
 
-对每个 $s$，所选半链长的并集具有自然密度零。到 $x$ 为止，其个数至多为对 $K\le \log x/\log\Lambda+O(1)$ 求和所得的 $\sum_K 2^K$，即 $O(x^{\log 2/\log\Lambda})$，且 $\Lambda>2$。这些长度否定了每个起点处沿全体偶数长度的中点熵发散。附录 O.2.6 的密度一发散仍成立，上文的中点熵对数下界子序列也给出同一起点处的无界性。密度一集合上的增长速率仍是开放问题。
+对每个 $s$，所选半链长的并集具有自然密度零。到 $x$ 为止，其个数至多为对 $K\le \log x/\log\Lambda+O(1)$ 求和所得的 $\sum_K 2^K$，即 $O(x^{\log 2/\log\Lambda})$，且 $\Lambda>2$。这些长度否定了每个起点处沿全体偶数长度的中点熵发散。附录 O.2.6 的密度一发散仍成立，上文的中点熵对数下界子序列也给出同一起点处的无界性。典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="指定 Tribonacci 偶前缀的中点熵随替代次数交替"}
@@ -289,5 +289,98 @@ $$
 
 对奇数类的正下界，可直接在物理中点键上用同一两站点公式。此时所跨跃迁在 $[\rho^2,1]$，两条相邻跃迁至多为一。在 $1\le t\le2$ 上，两侧自能至多为 $1/t$，公式的分母至多为 $3^2+1=10$，所跨实预解式元至少为 $\rho^2/10$。固定正号使其全积分至少为 $\rho^2/10$，从而 $S_j\ge\rho^4/(50\pi^2)$。
 
-这个分类适用于 $s=0$ 时按替代次数 $j$ 选取的指定偶尺寸。奇数 $j$ 给出有界子序列，偶数 $j$ 给出对数增长子序列。典型物理半链长的增长阶和这些子序列的首项常数仍是开放问题。[@prob-ch39-p2e-fractal-horizon]
+这个分类适用于 $s=0$ 时按替代次数 $j$ 选取的指定偶尺寸。奇数 $j$ 给出有界子序列，偶数 $j$ 给出对数增长子序列。典型物理半链长的中点熵为对数阶，未达此阶的长度个数有幂次节省。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 这些指定子序列的首项常数仍是开放问题。[@prob-ch39-p2e-fractal-horizon]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-typical-midpoint-order title="典型半链长上的实际中点熵为对数阶"}
+**手工推导。** 固定 $0<\rho<1$。记 $E_s(n)$ 为从站点 $s$ 开始的实际 $2n$ 站点开链在半填充时左半链的熵，沿用跃迁 $(\rho^2,\rho,1)$ 和自然对数。存在 $c_\rho,C_\rho>0$ 及整数门槛 $M_\rho$，使每个整数 $M\ge M_\rho$ 都满足
+
+$$
+\sup_{s\ge0}\#\{\,M\le n<2M:E_s(n)<c_\rho\log n\,\}
+\le C_\rho M^{1-\eta},
+\qquad
+\eta=\frac{-\log(1-63p/64)-(p/64)\log 64}{2\log\Lambda}>0,
+\qquad p=\frac1{131},\quad \Lambda=\beta^4 .
+$$
+
+这里 $s,n$ 取整数，$\beta$ 为 Tribonacci 根。结合统一区间上界，在计数界之外有 $E_s(n)=\Theta_\rho(\log n)$。同样，固定充分大的 $n$，在任意 $L\ge n$ 个连续起点中，至多 $C_\rho L n^{-\eta}$ 个起点的中点熵低于 $c_\rho\log n$。[@rem-ch39-p2e-tribonacci-half-filled-interval] [@rem-ch39-p2e-tribonacci-log-interval-entropy]
+
+**一个物理切口上的频带。** 沿用分块 $W=D_KR^K(W)$，其中 $D_K=R(C)R^2(C)\cdots R^K(C)$，并写 $\ell_j(X)=|R^j(X)|$。在链内一个完整的 $R^K(X)$ 块中，固定一条物理键作为切口。若 $R^{k+1}(Y)$ 的一个 $C$ 型子块 $R^k(C)$ 包含切口，且切口又落在它的中央子块 $R^{k-1}(C)$ 内，就在第 $k$ 级记一次命中，其中 $1\le k<K$。每个这样的 $C$ 在 $R(Y)$ 中的两侧都是 $A$，且这三条粗粒化键的四个端点都严格位于该像内。[@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+只消去完整第 $K$ 级块内的站点，保留块端点与外段全部站点。各级消元仍逐个处理局部奇长段，因而对三种块型都可沿用前文的消元和延拓公式。记 $H$ 为实际全链矩阵，$D$ 为累计消去的子块，$L_k$ 为零能延拓，$V=L_k(L_k^*L_k)^{-1/2}$ 为归一化延拓，$T$ 为以同样因子归一化的 Schur 矩阵。沿用前文的跃迁指数与延拓列平方范数界，则
+
+$$
+\begin{gathered}
+c_k=2k^2+4k,\qquad b_k=c_k+2k+1,\qquad a_k=b_k+1,\qquad
+\gamma=1+2\rho^2,\\
+\gamma^k\le m_k\le M_k\le B_\rho\gamma^k,\qquad
+\|D^{-1}\|=O_\rho(m_k\rho^{-b_{k-1}}),\\
+t\|(H-it)^{-1}-V(T-it)^{-1}V^*\|=O(t\|D^{-1}\|)
+\qquad (t\|D^{-1}\|\le 1/2).
+\end{gathered}
+$$
+
+对命中的 $C$ 键，令带符号的归一化跃迁为 $w_k$，$f_k=|w_k|$。四个端点是块内交界站点，其延拓列平方范数在 $[m_k,M_k]$ 内，因此 $f_k\asymp_\rho\rho^{c_k}/m_k$，两条相邻 $A$ 键的归一化跃迁绝对值均为 $O_\rho(\rho^{a_k}/m_k)$。在 $T$ 中只断开这两条 $A$ 键，得到 $T_0$，于是选中的 $C$ 键成为孤立二聚体，外段在两矩阵中相同。由两个自伴矩阵的预解式范数均至多为 $1/t$，预解式恒等式给出
+
+$$
+t\|(T-it)^{-1}-(T_0-it)^{-1}\|\le\frac{\|T-T_0\|}{t}.
+$$
+
+在频带 $\mathcal B_k=[f_k,2f_k]$ 上，右侧为 $O_\rho(\rho^{a_k-c_k})=O_\rho(\rho^{2k+2})$，延拓比较中的 $t\|D^{-1}\|$ 为 $O_\rho(\rho^{c_k-b_{k-1}})=O_\rho(\rho^{2k+3})$。因此对充分大的 $k$，用 $V(T_0-it)^{-1}V^*$ 比较实际预解式，在整个频带上的算子范数积分误差为 $O_\rho(\rho^{2k+2})$。这些界允许任意长度的实际外段。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+**切口两侧的探针。** 中央子块两边各有 $R^{k-1}(ABA)$，长度均为 $2\ell_{k-1}(A)+\ell_{k-1}(B)$。从 $R^k(C)$ 任一端的站点向内看，第 $k-1$ 级延拓列只进入首个 $R^{k-1}(A)$ 的内部。两列因此各自完全留在种子一侧，即使切口取中央子块的首键或末键。以这两列归一化得到物理单位向量 $l_k,r_k$。若种子站点为 $u,v$，则第 $k-1$ 级的列以系数一进入同一种子的第 $k$ 级延拓列。细一级各列支撑互不相交，所以
+
+$$
+V^*l_k=\alpha_k e_u,\qquad V^*r_k=\zeta_k e_v,\qquad
+\alpha_k,\zeta_k\ge\sqrt{\mu_\rho},\qquad
+\mu_\rho=(2B_\rho\gamma)^{-1}.
+$$
+
+例如 $\alpha_k=\|L_{k-1}e_u\|/\|L_ke_u\|$，其平方至少为 $m_{k-1}/(2M_k)$。孤立二聚体的实预解式跨键元为 $w_k/(f_k^2+t^2)$，故频带积分的探针对应元绝对值至少为 $\mu_\rho(\arctan 2-\pi/4)$。取只依赖 $\rho$ 的整数 $k_0\ge4$，使所有 $k\ge k_0$ 的积分误差至多为该常数的一半。再增大 $k_0$，使不同命中层的频带互不相交。后一条件来自 $f_k\asymp_\rho\rho^{c_k}/\gamma^k$ 和 $c_{k+1}-c_k=4k+6$，对所有命中的位置一致。记实际频带探针对应元绝对值的下界为 $b_\rho=\frac12\mu_\rho(\arctan 2-\pi/4)>0$。[@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+所有命中都使用同一个物理切口。对物理站点 $x<y$，实际实预解式元在偶距离时为零，在奇距离时由余子式公式给出符号 $(-1)^{(y-x-1)/2}$，与 $t>0$ 无关。两个物理探针在支撑上的符号分别为 $(-1)^{(x-u)/2}$ 和 $(-1)^{(y-v)/2}$，这是零能递推中正跃迁的交替比值所给出的。由于 $v-u$ 为奇数，探针配对的每个非零项具有同一符号 $(-1)^{(v-u-1)/2}$。因此带内的物理探针贡献取绝对值后相加。在不同频带之间，按物理矩阵元使用同样的定号性质。设 $Q$ 投影到切口左侧，$Q^\perp=1-Q$，$P_-$ 为实际负能投影，$Z$ 为所计的命中数。由符号函数积分公式以及半填充熵下界，得到
+
+$$
+S\ge 2\|QP_-Q^\perp\|_{\mathrm{HS}}^2
+\ge \frac{2}{\pi^2}\sum_{\mathcal B_k}
+ \left\|\int_{\mathcal B_k} Q\,\operatorname{Re}(H-it)^{-1}Q^\perp\,dt\right\|_{\mathrm{HS}}^2
+\ge A_\rho Z,\qquad A_\rho=\frac{2b_\rho^2}{\pi^2}.
+$$
+
+第二个不等式逐矩阵元成立，因为频带互不相交且被积元符号固定。最后一个不等式用频带各自的两支单位探针。[@rem-ch39-p2e-tribonacci-log-entropy-lower]
+
+**按键数数两级地址。** 在任一完整第 $K$ 级块内等概率取一条物理键。从顶层往下，每次揭示两级地址。一次命中指先进入任一 $C$ 型子块，再进入该子块中央的 $C$ 型子块。给定已揭示的完整地址前缀，所取的键在当前子块内仍均匀分布。若当前块为 $R^{k+1}(Y)$，令 $j=k-1$。三种父块 $A,B,C$ 的命中键数分别为 $2\ell_j(C),2\ell_j(C),\ell_j(C)$。
+
+用行计数矩阵 $J$ 计算总键数，记 $\boldsymbol{1}=(1,1,1)^{\mathsf T}$。三个第 $j$ 级长度组成列向量 $J^j\boldsymbol{1}$。第一、第二行逐项都至多为第三行的两倍，因此 $\ell_{j+2}(A),\ell_{j+2}(B)\le2\ell_{j+2}(C)$。对第三行再用
+
+$$
+J=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix},\qquad
+(J^3)_{C,*}=(504,274,149),\qquad
+(J^5)_{C,*}=(66012,35890,19513)\le131(J^3)_{C,*}
+$$
+
+的逐项不等式，右乘 $J^{j-3}\boldsymbol{1}$，得 $\ell_{j+2}(C)\le131\ell_j(C)$，其中 $j\ge3$。所以每次试验在给定此前任意地址前缀的条件下，命中率都至少为 $p=1/131$。
+
+从 $K$ 级开始，在 $k=K-1,K-3,\ldots$ 上计数，直到下一项小于 $k_0$。对 $K\ge k_0$ 共取 $m=\lfloor(K-k_0+1)/2\rfloor$ 次。每次命中令 $64^{-Z}$ 多乘一个 $1/64$，所以逐次取条件期望得到 $\mathbb E(64^{-Z})\le(1-63p/64)^m$。令 $\kappa=2\eta\log\Lambda$。由 Markov 不等式，
+
+$$
+\mathbb P\{Z<\lceil pm/64\rceil\}
+\le 64^{pm/64}(1-63p/64)^m=e^{-\kappa m},
+\qquad
+\kappa\ge\frac{p}{64}(63-\log 64)>0 .
+$$
+
+这给出完整块内未达到整数门槛的物理键比例上界。由于 $Z$ 是整数，这一事件恰好是 $Z<pm/64$。
+
+**从块内计数到实际中点。** 当 $M$ 充分大时，取 $K=\lfloor\log_\Lambda((M-1)/4)\rfloor$。由有界子序列证明中的字母权重比较，$\ell_K(X)\le\beta\Lambda^K<2\Lambda^K$。又因 $\beta<2$、$\Lambda>3$，对 $\ell_j(C)$ 求和得 $|D_K|<3\Lambda^K$。对 $M\le n<2M$，实际中点键 $b=s+n-1$ 因此已越过 $D_K$，且在链内两侧各还有 $n-1$ 条键。包含 $b$ 的整个第 $K$ 级块长至多 $(M-1)/2$ 条键，故该块连同两个端点都在链内。
+
+这些中点键依次组成一个长为 $M$ 的整数区间。把与区间相交的每个第 $K$ 级块按完整长度计入，包括两端可能只相交一部分的块。总键数至多 $M+2\max_X\ell_K(X)\le2M$，所以未达到命中门槛的中点总数至多 $2M e^{-\kappa m}=O_\rho(M^{1-\eta})$。这里 $m=\log M/(2\log\Lambda)+O_\rho(1)$，保留取整只改变计数常数。具体地，当 $\log_\Lambda M\ge2(k_0+1+\log_\Lambda 8)$ 且 $M\ge 2$ 时，有 $m\ge \log M/(4\log\Lambda)$。于是达到 $\lceil pm/64\rceil$ 次命中就给出 $E_s(n)\ge c_\rho\log n$，可取 $c_\rho=A_\rho p/(512\log\Lambda)$，其中用了 $\log n\le2\log M$。
+
+固定 $n$ 并取 $M=n$，任意 $L\ge n$ 个连续起点也对应 $L$ 条连续中点键。每条键的包含条件相同，相交完整块的总长至多 $L+2\max_X\ell_K(X)\le2L$，因此例外数为 $O_\rho(Ln^{-\eta})$。对半链长的二进区间求和还给出
+
+$$
+\sup_{s\ge0}\#\{\,1\le n\le x:E_s(n)<c_\rho\log n\,\}=O_\rho(x^{1-\eta}).
+$$
+
+因此在每个起点，满足对数阶的半链长占自然密度一，例外比例对起点一致趋于零。在构造有界子序列所用的块内，每一级都选择 $A$ 型子块 $4$ 或 $8$ 的地址没有这种命中。每个起点的有界子序列仍然存在。是否存在一个密度一的半链长集合，使 $E_s(n)/\log n$ 沿该集合趋于确定的首项系数，以及系数的值为何，仍是开放问题。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
 :::
