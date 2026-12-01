@@ -518,7 +518,7 @@ $$
 
 ### 高位 Li–Cayley 尾矩的积分算子极限 {#sec-ch34-li-cayley-tail-operator}
 
-**以经典 RH 为条件的手工推导。** 按重数计正高度 $\gamma$，令 $a(\gamma)=2\arctan(1/(2\gamma))$。固定整数 $r\ge1$ 和截断比 $\Lambda>0$，对 $0\le j,k<n$ 构造矩阵
+**以经典 RH 为条件的手工推导。** 由冻结声明 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写为 $\rho=1/2+i\gamma$，故 $1-1/\rho$ 位于单位圆。按重数计正高度 $\gamma$，令 $a(\gamma)=2\arctan(1/(2\gamma))$。固定整数 $r\ge1$ 和截断比 $\Lambda>0$，对 $0\le j,k<n$ 构造矩阵
 
 $$
 M_{n,\Lambda}^{(r)}[j,k]
@@ -542,7 +542,7 @@ $$
 
 两个网格基向量的乘积多出一个 $n$，所以阶梯核的缩放是 $n^{2r-1}/\log n$。高度 $t$ 对应的阶梯核由单位函数 $x\mapsto e^{\mathrm{i}\lfloor nx\rfloor a(t)}$ 及其共轭的两个秩一投影给出。单位函数 $u,v$ 的投影差可拆为两个秩一算子，所以迹范数至多为 $2\|u-v\|_2$。由此可把加权投影和的导数迹范数控制在 $O_r(t^{-2r-1}+nt^{-2r-2})$。
 
-正高度零点计数为 $N(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$。对计数余项作 Stieltjes 分部积分，得到归一化前的迹范数误差 $O_{r,\Lambda}(n^{-2r}\log n)$。严格截断的边界项以 $N(\Lambda n)$ 计算。在光滑计数密度下，把权重换为 $t^{-2r}$，把两个函数换为 $e^{\pm\mathrm{i}nx/t}$。指数误差对 $x$ 一致为 $O(t^{-1}+nt^{-3})$。由同一投影估计，归一化误差为 $O_{r,\Lambda}(1/n)$。换元 $v=n/t$ 即得到两项积分核。
+由经典 Riemann–von Mangoldt 公式，按重数计的正高度零点数为 $N(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$。对计数余项作 Stieltjes 分部积分，得到归一化前的迹范数误差 $O_{r,\Lambda}(n^{-2r}\log n)$。严格截断的边界项以 $N(\Lambda n)$ 计算。在光滑计数密度下，把权重换为 $t^{-2r}$，把两个函数换为 $e^{\pm\mathrm{i}nx/t}$。指数误差对 $x$ 一致为 $O(t^{-1}+nt^{-3})$。由同一投影估计，归一化误差为 $O_{r,\Lambda}(1/n)$。换元 $v=n/t$ 即得到两项积分核。
 
 对频域的正弦、余弦特征积分取迹，首项算子的迹为 $\Lambda^{1-2r}/[\pi(2r-1)]$。在 $r=1$ 时，核为 $\sin(h/\Lambda)/(\pi h)$，对角处取连续延拓。这是单位时间区间上的标准时频限制核。对任一固定序号，算子范数估计给出缩放矩阵特征值向首项算子同序特征值的收敛。
 

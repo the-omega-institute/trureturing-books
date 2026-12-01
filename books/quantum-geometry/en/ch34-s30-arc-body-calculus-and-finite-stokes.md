@@ -518,7 +518,7 @@ With single-step rotor derivatives and one-dimensional product integrals unified
 
 ### Integral-operator limit of the high Li–Cayley tail {#sec-ch34-li-cayley-tail-operator}
 
-**Hand derivation under classical RH.** Count positive ordinates $\gamma$ with multiplicity and put $a(\gamma)=2\arctan(1/(2\gamma))$. Fix an integer $r\ge1$ and a cutoff ratio $\Lambda>0$. For $0\le j,k<n$, form the matrix
+**Hand derivation under classical RH.** By the frozen declaration [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero is $\rho=1/2+i\gamma$, so $1-1/\rho$ lies on the unit circle. Count positive ordinates $\gamma$ with multiplicity and put $a(\gamma)=2\arctan(1/(2\gamma))$. Fix an integer $r\ge1$ and a cutoff ratio $\Lambda>0$. For $0\le j,k<n$, form the matrix
 
 $$
 M_{n,\Lambda}^{(r)}[j,k]
@@ -542,7 +542,7 @@ $$
 
 The factor $n$ from the two grid basis functions makes the step-kernel normalization $n^{2r-1}/\log n$. Write the step kernel at height $t$ using the two rank-one projectors for the unit functions $x\mapsto e^{\mathrm{i}\lfloor nx\rfloor a(t)}$ and its conjugate. For unit functions $u,v$, the trace norm of their projector difference is at most $2\|u-v\|_2$, by splitting the difference into two rank-one terms. Hence the derivative of the weighted projector sum has trace norm $O_r(t^{-2r-1}+nt^{-2r-2})$.
 
-The positive zero count is $N(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$. Stieltjes integration by parts against its error term gives a trace-norm bound of $O_{r,\Lambda}(n^{-2r}\log n)$ before normalization. The boundary term uses $N(\Lambda n)$ for the strict cutoff. Under the smooth counting density, replace the weight by $t^{-2r}$ and the two functions by $e^{\pm\mathrm{i}nx/t}$. The error in each exponent is $O(t^{-1}+nt^{-3})$ uniformly in $x$. The same projector estimate therefore gives a normalized error $O_{r,\Lambda}(1/n)$. The substitution $v=n/t$ gives the two displayed kernels.
+The classical Riemann–von Mangoldt formula gives the positive zero count with multiplicity $N(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$. Stieltjes integration by parts against its error term gives a trace-norm bound of $O_{r,\Lambda}(n^{-2r}\log n)$ before normalization. The boundary term uses $N(\Lambda n)$ for the strict cutoff. Under the smooth counting density, replace the weight by $t^{-2r}$ and the two functions by $e^{\pm\mathrm{i}nx/t}$. The error in each exponent is $O(t^{-1}+nt^{-3})$ uniformly in $x$. The same projector estimate therefore gives a normalized error $O_{r,\Lambda}(1/n)$. The substitution $v=n/t$ gives the two displayed kernels.
 
 The leading operator has trace $\Lambda^{1-2r}/[\pi(2r-1)]$ by integrating the positive sine and cosine features. At $r=1$ its kernel is $\sin(h/\Lambda)/(\pi h)$, with the diagonal value obtained by continuity. This is the standard time and band restriction kernel on the unit interval. For every fixed eigenvalue index the operator norm estimate gives convergence of the scaled matrix eigenvalue to the corresponding eigenvalue of the leading operator.
 
