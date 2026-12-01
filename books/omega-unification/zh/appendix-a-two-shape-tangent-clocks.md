@@ -560,7 +560,7 @@ $$
 
 ## 有限组标架下的时钟校准 {#shape-ou-finite-frame-clock}
 
-`ARGUED` 哪些有限的正交比较能检出二次切空间钟的全部方向误差？设 $F(x)=x^\mathsf{T}Hx$，记 $H_0=H-\operatorname{tr}(H)I/3$。两条正交单位腿 $u,v$ 的可加误差为 $2u^\mathsf{T}Hv$。固定 $u=(\cos\theta,\sin\theta,0)$、$v=(-\sin\theta,\cos\theta,0)$，初始分析方向是标定的一部分。施加由坐标循环置换和偶数次符号翻转生成的十二个保定向四面体标架旋转 $R$，原生共轭旋子可实现这些标架变化。令 $d_R=2(Ru)^\mathsf{T}H(Rv)$。在这组原生标架中将 $H_0=D+O$ 分为对角与非对角两部分，则
+`ARGUED` 哪些有限的正交比较能检出二次切空间钟的全部方向误差？将二次型写成 $F(x)=x^\mathsf{T}Hx$，其中 $H$ 是表示该二次型的对称矩阵。记 $H_0=H-\operatorname{tr}(H)I/3$。两条正交单位腿 $u,v$ 的可加误差为 $2u^\mathsf{T}Hv$。固定 $u=(\cos\theta,\sin\theta,0)$、$v=(-\sin\theta,\cos\theta,0)$，初始分析方向是标定的一部分。施加由坐标循环置换和偶数次符号翻转生成的十二个保定向四面体标架旋转 $R$，原生共轭旋子可实现这些标架变化。令 $d_R=2(Ru)^\mathsf{T}H(Rv)$。在这组原生标架中将 $H_0=D+O$ 分为对角与非对角两部分，则
 
 $$
 \frac1{12}\sum_R d_R^2=\sin^2(2\theta)\|D\|_{\mathrm F}^2+\frac23\cos^2(2\theta)\|O\|_{\mathrm F}^2.
