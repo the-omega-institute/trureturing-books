@@ -487,6 +487,20 @@ To reproduce the finite comparison, form the eight sign choices from the numerat
 
 `CERT` For a finite check, take the rational endpoint readings of each pair from the preceding construction and enclose $\cos(\pi b_n/2)$ at both endpoints. For example, the alternating series in $\pi/4=4\arctan(1/5)-\arctan(1/239)$ enclose $\pi$ to $10^{-35}$. The degree 38 and degree 40 cosine polynomials then give lower and upper bounds. The resulting intervals separate all 49 distinct gaps, including zero. Marking pairs that reach the full catalogue's minimum separation gives 12 distinct marked subsets. One to four subsets cover at most $20,24,26,28$ pairs respectively. Four fixed addresses are therefore necessary to attain this phase tolerance.
 
+### Which two addresses should one choose with an interval calibration for a shared gain? {#square-ou-native-common-gain-interval}
+
+`MODEL` Use the first paired-zero phase detector with one unknown gain $g\in[g_0,g_1]$ shared by all selected addresses, and put $G=g_1/g_0$. Assume $g_0>0$ and $\gamma_1g_1\max b_n\le\pi$ so that the principal inverse cosine is single-valued on the measured phase interval. For the ideal $F_n=\cos(\gamma_1g b_n)$, the converted coordinate is $z_n=\log(\arccos(F_n)/\gamma_1)=\log b_n+\log g$. Bound the absolute error on each converted coordinate by $\varepsilon$. A proposed preparation must use one gain for all its addresses.
+
+`ARGUED` For two candidate preparations $q,q'$, let $m,M$ be the minimum and maximum of $b_n(q)/b_n(q')$ over the selected addresses. Each prediction set is a segment in the all-ones direction. The log gain difference between competing explanations ranges over $[-\log G,\log G]$. If this difference can centre the two extreme log ratios at zero, their maximum residual is $\tfrac12\log(M/m)$. Otherwise the nearest gain difference is an endpoint. The minimum $\ell^\infty$ distance between the two segments is therefore $\max\{\tfrac12\log(M/m),\log(M/G),\log(1/(mG))\}$. Half the smallest distance over candidate pairs is the sharp error threshold. At equality the midpoint of two closest predictions fits both candidates.
+
+`CERT` At $Q=13$ let $\rho_2(G)$ be the optimal threshold for two preselected addresses from the 64. Exact comparison of the preceding rational returns gives
+$$
+e^{4\rho_2(G)}=\max\{T,U/G^2\},\qquad T=\frac{838128739851}{800354804146},\qquad U=\frac{217554146329}{204707382916}.
+$$
+Addresses $\{1,6\}$ attain the bound for $1\le G\le\sqrt{U/T}$, and $\{3,22\}$ attain it for $G\ge\sqrt{U/T}$. The crossover is about $1.00740207$. For the wider gain intervals the log difference of the latter two readings distinguishes all eight candidates, with a per-coordinate error threshold $\tfrac14\log T\approx0.0115291$.
+
+`ARGUED` To verify the whole interval, tabulate $A=M/m,\ B=\max(M,1/m)^2$ for the 28 candidate pairs of each address choice. Every choice has at least one pair with both $A\le T$ and $B\le U$, giving the upper bound. The minimum $A$ for addresses $\{3,22\}$ is $T$, and the minimum $\max(A,B)$ for $\{1,6\}$ is $U$. Since $G\ge1$, we have $\max(A,B/G^2)\ge\max(A,B)/G^2$. The two exhibited choices give the required lower bounds.
+
 `MODEL` Each query uses a fresh identically prepared copy with known absolute error bound $\delta$. The instrument may choose the next address from previously observed returns. The [address-pairing criterion](#square-ou-eight-native-address-pairings) describes which pairs suffice for exact readings.
 
 `CERT` At $Q=13$, three adaptive queries suffice for every $0\le\delta<\rho=196185/1623602$ and are necessary in the worst case over this range. Number the eight candidates from $0$ to $7$ in lexicographic order on $(h,s,t)$, taking $+1$ before $-1$ in each position, with $wz=hxy$.
