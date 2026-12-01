@@ -50,7 +50,7 @@ In a finite difference, the reciprocal zeta terms cancel. The bound above, $|u-v
 $$
 \|G-G_X\|_{L^2(0,\infty)}\ll_{\epsilon,b} X^{-b}\qquad (X\ge1).
 $$
-Thus the limit is the stated fractional-part series in $L^2$. This estimate fixes the damping. Letting $\epsilon$ tend to zero requires separate control of the zeta quotient discussed below. [Lean formalization](https://github.com/the-omega-institute/trureturing/issues/37012)
+For $0<X<1$, the cutoff sum is empty. Its only weight at $X=1$ is zero, and $X^{-2b}\ge1$, so the same constant covers every $X>0$. Thus the limit is the stated fractional-part series in $L^2$. This estimate fixes the damping. Letting $\epsilon$ tend to zero requires separate control of the zeta quotient discussed below. [Fixed-damping Riesz rate on the positive half-line](lean:D5/S3/Weil/Analytic/NymanRieszHalflineRate.halfline_rate_fixed_damping)
 
 **Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) places all zeros of $\Xi$ on the real axis. Pairing opposite zeros gives the Hadamard product $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
 

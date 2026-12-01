@@ -140,6 +140,41 @@ $$
 
 比较纯角向截面与子午截面的四阶系数，可消去共同的 $\beta$，得到 $G(u)=\alpha(K_t-K_m)/3$。给定 $\alpha$ 后，这个差值确定 $f$，因为 $K_t-K_m=(2+1/f)/(2f)$ 随 $f$ 严格递减。在固定角向射线上，$f$ 严格随 $|u|$ 递减，因此读数恰好识别过去—未来反射类。在腰部，$f(0)-f(u)=u^2/\sqrt2+O(u^4)$，且 $K_t-K_m$ 对 $f$ 的导数在 $f(0)$ 处非零。于是 $G(u)-G(0)=Cu^2+O(u^4)$，其中 $C>0$。反演 $|u|$ 在腰部的最坏误差为平方根量级。离开腰部和尖端后，在任一闭子带上有线性误差界。[正交计时的曲率展开](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
+## 同钟路线的端点切向与标架输运 {#ou-equal-clock-route-frame-details}
+
+该比较沿用[原生门闭路标定](appendix-a-native-gate-calibration-and-clocks.md#ou-transverse-route-transport)的归一化。
+
+在单位旋子球 $S^3\subset\mathbb R^4$ 上，设各腿角长为 $0<a_i<\pi/2$、$s_i=\cos a_i$，每个连续子路径的首末内积等于各腿余弦之积。先用可配平路长的路线求首末切向面积，再把同一条三腿路线与其首两腿合并后的路线比较，计算完整标架的回转。
+
+在同一余弦乘积律下，一次和两次正交可以有相同的端点、路长和时钟读数。取 $0<b<\pi/4$，设 $x=2\arctan(\sin 2b)$、$a=x/2+b$。让两段取角长 $(a,a)$，三段取 $(x,b,b)$。两条路线总角长都是 $x+2b$。由 $1-\cos x=\sin x\sin 2b$ 得 $\cos^2a=\cos x\cos^2 b$，所以也有相同的首末内积。可将两路旋到同一对端点。按[静态乘积时空](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)取同一恒速，允许在接缝改变方向，两路便同时到达且累积同一固有时。
+
+若把两条路线都沿同一最短弧闭合，再撤去实验室方向标记，仍可读三根正交切向的初末内积平均，即闭路输运迹的三分之一。更一般地，两腿 $p,q$ 和三腿 $x,y,z$ 可各取正锐角，保持相同总长 $s$ 和余弦积 $H$。给定三腿，存在匹配的两腿恰当 $s<\pi$ 且 $\max(0,\cos s)<H\le\cos^2(s/2)$，因为 $2H=\cos s+\cos(p-q)$。以 $A_1,A_2$ 表示一转、二转的主回转角。球面直角三角形的半超额满足 $\tan(H_{uv}/2)=\tan(u/2)\tan(v/2)$。三腿扇形分解所得两条回转轴互相垂直，旋子乘积的实部就是两个半超额余弦之积。因而两路分别满足 $\cos^2(A_j/2)=2\prod_{v\in I_j}\cos^2(v/2)/(1+H)$，其中 $I_1=(0,p,q)$、$I_2=(x,y,z)$。
+
+全部可匹配的正三腿都有 $A_1>A_2$。将三腿按长短排序，保持总长和余弦积，从最短腿为零的边界向内增加它。中、长腿由这两个约束确定。沿途 $\sum_v\log\cos(v/2)$ 严格上升，因为函数 $t\mapsto t/(1+\sqrt{1+t^2})$ 在 $t=\tan v>0$ 上严格凹。于是三腿路线的初末内积平均也严格较大。对于上面的 $(a,a)$ 与 $(x,b,b)$，$b\downarrow0$ 时，主角差的首项为 $(9-\sqrt{33})b^2/2$，内积平均差的首项为 $4b^4$。按同一正零点高度 $\gamma$ 选 $b=\arctan(\log 2/\gamma)$，两路的算术钟均读 $\cos(-\gamma\log H)$。在第一枚正零点处，初末内积平均仍相差约 $2.28836\times10^{-5}$。选腿规则是实验接线，回转计算使用本节的圆联络。[全参数不等式与逐边输运](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304486775) · [小弧展开与实际零点读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304397721)
+
+在起点取出发单位切向 $v$，在终点取沿行进方向的到达单位切向 $w$。将两者都投到端点张成平面的正交补，用由起点 $q_0$ 和指向终点的单位切向 $n$ 确定的定向，读有向面积 $D=\det(q_0,n,v,w)$。设首末角距为 $d$。将 $n=(q_m-\cos d\,q_0)/\sin d$ 代入，沿首末两腿分别展开 $v,w$，得到
+
+$$
+D=-\frac{\det(q_0,q_m,q_1,q_{m-1})}{\sin d\,\sin a_1\,\sin a_m}.
+$$
+
+两段时行列式的两个内点参数是同一个折点，$D=0$。三段时，逐段正交余量给出分子绝对值 $\sin a_1\sin a_2\sin a_3$，所以 $|D|=\sin a_2/\sin d$，可恢复中间腿。共同保定向转动保持 $D$，共同反射只改其符号。这个实验在两端各测一根切向，只报告一个标量。取 $\cos b=24/25$、$\sin b=7/25$，三段的 $|D|$ 约为 $0.32514$。两路报告的绝对误差各小于 $|D|/2$ 时必能分开，达到这个误差时可在两值的中点同读。
+
+在标架比较中，三腿路线的顶点为 $q_0,q_1,q_2,q_3$，合并后的路线为 $q_0,q_2,q_3$。记 $t=\arccos(s_1s_2)$、$d=\arccos(s_1s_2s_3)$。
+
+`ARGUED` 要读出被端点和总钟省去的方向信息，让两条路线从 $q_0$ 的同一切标架出发。对每条路线的依次顶点 $v_0=q_0,\ldots,v_m=q_3$，沿每一条前向短弧平行移动标架，再沿直接短弧从 $q_3$ 返回 $q_0$。若 $P_{uv}$ 为单位球上沿短弧从 $u$ 到 $v$ 的 Levi–Civita 平行输运，则回转为 $F=P_{v_m v_0}\circ P_{v_{m-1}v_m}\circ\cdots\circ P_{v_0v_1}$。令 $n$ 为 $q_0q_3$ 的起始单位切向。取横向正交单位向量 $e,f$，使 $e\times f=n$。互换入射与分析方向各测一次，取两项之差的一半，得到
+
+$$
+\chi=\tfrac12(\langle f,Fe\rangle-\langle e,Ff\rangle)
+=\frac{\det(q_0,q_1,q_2,q_3)}{2\sin d}.
+$$
+
+一次转弯的回转留在含 $n$ 的三角切平面，故其 $\chi=0$。对三段路线，沿 $q_0q_2$ 分解成两个三角回转。单位球上两腿为 $A,B$ 的直角三角形给出球面超额 $H$，其中 $\tan(H/2)=\sin A\sin B/[(1+\cos A)(1+\cos B)]$。在 $q_0$ 取正向基 $(E_1,E_2,E_3)$，令 $E_1$ 指向 $q_2$，$q_1$ 的 $E_2$ 分量为负。记 $\sigma=\operatorname{sgn}\det(q_0,q_1,q_2,q_3)$。两个回转依序绕 $E_3$ 与 $-\sigma E_2$，超额分别对应腿长 $(a_1,a_2)$ 与 $(t,a_3)$。把乘积旋子的虚部乘以其实部的两倍，再投影到 $n=(s_3\sin t\,E_1+\sigma\sin a_3\,E_3)/\sin d$，即得 $\chi=\sigma\sin a_1\sin a_2\sin a_3/(2\sin d)$。三个正交余量的模长积正是行列式的绝对值。
+
+固定有序腿长，共同保向等距变换留下两个镜向类，由 $\chi$ 的符号区分。允许共同反射时两类合并，$|\chi|$ 仍可区分两种转弯数。固定首末参考方向时，$F\mapsto\chi$ 在算子范数下的增益恰为一，恢复行列式的增益为 $2\sin d$。两路的标量误差若各至多 $\eta$，恰在 $2\eta<|\chi|$ 时保证分离。等腿缩小为 $a$ 时，间距为 $a^2/(2\sqrt3)+o(a^2)$。例如令每腿余弦为 $3/5$，三个相继的正交余量取正取向，则 $\sin d\,\chi=32/125$，一次转弯时为零。
+
+[首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
+
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
 
 `ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失

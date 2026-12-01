@@ -128,67 +128,15 @@ Both uniform twelve-point and uniform sixty-four-address preparation are preserv
 
 ### Three-label score thresholds across the projective seam {#ou-wrapped-fold-algebraic-score}
 
-**Hand derivation.** Use the [phase bands and native comparators in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin). Set $F=(\pi-D-\eta)/2$. When $F\le\epsilon<u$, it suffices to check the three-label reports $\theta\in T=[\pi-D-\epsilon,\eta+\epsilon]$ and their reflections. The three physical phase intervals are
-$$
-I_0=[\max(-\eta,\theta-\epsilon),\eta],\qquad
-I_+=[u,\min(D,\theta+\epsilon)],\qquad
-I_-=[-D,\min(-u,\theta+\epsilon-\pi)].
-$$
-A report shared by just the two folds has normalized half-gap at least $b\sin u$ with the sine comparator. An ordinary direct–fold overlap has half-gap $H_{\rm df}$ from the nearest phases $\eta,u$. The wrapped three-label reports also admit this pair, so their optimum is at most $H_{\rm df}<b\sin u$.
-
-At fixed $\theta$, the slope $d$ maps each phase interval to a score interval. For each score order take the smaller of the two adjacent gaps and maximize over the slope diamond. Denote half the resulting gap by $H(\theta)$. Sine gives a positive gap, so a maximizing slope can lie on the boundary. Write each edge as $d=(\sigma_x a(1-s),\sigma_y bs)$ for $0\le s\le1$ and $\sigma_x,\sigma_y=\pm1$. Put $\rho(s)=\sqrt{a^2(1-s)^2+b^2s^2}$.
-
-For a short arc with unit endpoints $P,Q$, a nonzero direction $z$ lies in the arc when $\det(P,z)\ge0$, $\det(z,Q)\ge0$ and $(P+Q)\cdot z\ge0$. The last test also handles $P=Q$. Each upper score endpoint is therefore the maximum of the two endpoint scores and $\rho(s)$ when $d$ passes the direction test. For the lower endpoint use the minimum and include $-\rho(s)$ when $-d$ passes.
-
-For one report the direction tests and endpoint score comparisons split $s$ at linear breakpoints. On each piece the adjacent gaps have the form $A+Bs+C\rho(s)$. Evaluating the smaller gap at segment endpoints, branch crossings and stationary points gives $H(\theta)$. Crossing and stationary equations reduce to at most quadratic equations after squaring, with candidate roots checked in the original equations. When $\epsilon=F$, $T$ is a point and these steps give the exact threshold.
-
-To cover all of $T$, split at changes of clipping and set $w=\tan(\theta/2)$. After clearing positive denominators, the direction, gap and radius conditions are polynomial. For each report $w$ require a slope on some edge and a score order whose eligible endpoint and extremal scores give adjacent intervals at least $2h$ apart. With real algebraic sines and cosines for the endpoints and shifts, real quantifier elimination finds the largest such $h$. This equals $H_*=\min_T H(\theta)$. Continuous interval endpoints give an attained minimum. The exact score condition is $\delta<D_QH_*$, with a shared score at equality in a worst report.
-
-For instance take $\eta=\pi/12$, $m=M=5\pi/12$, and $\epsilon=F=5\pi/24$. In units of the same $D_Q$, the optimal half-gap is about $0.08342298$, and the sine comparator gives about $0.07590079$. The maximizing slope uses both components. [Piecewise equations, quantifier elimination and the closed example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303318792)
+See [Three-label score thresholds across the projective seam](appendix-a-window-cutoffs-and-path-memory.md#ou-wrapped-fold-algebraic-score) in the spectral-cutoff appendix.
 
 ### Bounding the score threshold with a finite report grid and zero cutoff {#ou-wrapped-fold-margin-certificate}
 
-**Hand derivation.** Under the short-arc conditions above, $T$ and all phase intervals are nonempty. Take a finite grid in $T$ with covering radius $r$. Compute each grid value of $H(\theta)$ within error $e$ and write $\widehat H$ for the smallest computed value. Then
-$$
-H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
-H_{\rm hi}=\widehat H+e.
-$$
-Moving the report angle by $t$ moves each phase interval endpoint by at most $t$. Clamp an original phase to the new closed interval. The two unit phase vectors have chord distance at most $2\sin(t/2)$. Each slope has Euclidean norm at most $a$, so every upper or lower score endpoint changes by at most $2a\sin(t/2)$. Each adjacent half-gap has the same bound, which is preserved when optimizing over score orders and slopes. For a uniform grid containing both ends, $r$ is half the mesh spacing. A singleton interval has $r=0$.
-
-In the [same triangular-window experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin), let $D_Q=R_Q(2)-R_Q(-2)$, and let $D_\infty$ denote the same difference using all zeros. The window constants $M,S,d,g$ are positive. Set readings at $|\gamma|>Q$ to zero, using the original sampling distribution and the same normalization $MS$. The real part of every nontrivial zero is $1/2$ by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). For $Q\ge4096$ and $Q>Y$, partial summation with the positive-ordinate count $N_+(t)\le t\log t$ gives $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$. The product of the two squared sinc windows is at most $16/(d^2g^2|\gamma-Y|^4)$. Count both signs of the ordinates and bound the absolute difference of the two endpoint cosines by $2$ to obtain
-$$
-|D_\infty-D_Q|\le E_Q=
-\frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
-\left(\frac{\log Q}{3}+\frac19\right).
-$$
-This bound applies to the two fixed lags and is of order $O(\log Q/Q^3)$.
-
-Let $c>0$ be the established lower secant slope for this experiment. The full-spectrum threshold $D_\infty H_*$ lies in
-$$
-[\max(4c,D_Q-E_Q)H_{\rm lo},\ (D_Q+E_Q)H_{\rm hi}].
-$$
-The truncated threshold lies in $[D_QH_{\rm lo},D_QH_{\rm hi}]$. A score error strictly below the corresponding lower endpoint allows classification for all admissible reports. At or above the upper endpoint a shared report and score are possible. [Derivation of the grid and fixed-lag tail bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
+See [Bounding the score threshold with a finite report grid and zero cutoff](appendix-a-window-cutoffs-and-path-memory.md#ou-wrapped-fold-margin-certificate) in the spectral-cutoff appendix.
 
 ### The decision threshold with two noisy reference scores {#ou-wrapped-fold-noisy-references}
 
-**Derivation within the model.** Keep the three phase bands. Choose a slope after seeing the projective line report and before reading the arithmetic scores. The click probability is $p=1/2+d_x\cos\phi+d_y\sin\phi$. The same triangular window gives no-click and click reference means $A$ and $A+D$, and route mean $A+Dp$. The instrument reports all three means, each with an independently admissible error of at most $\delta$. Let $A$ lie in an interval of radius $\beta$ and let $D$ range independently over $[D_-,D_-+w]$, where $D_->0$. An unbounded offset has $\beta=\infty$.
-
-For $0\le p<q\le1$, two candidate routes can give the same three scores exactly when
-$$
-D_-(q-p)\le 2\delta+x_0+p\min(w,2\delta-x_0),
-\qquad x_0=\min(2\beta,2\delta).
-$$
-Compare two parameter choices and put $x=A-A'$ and $s=D-D'$. The reference scores require $|x|\le x_0$ and $|x+s|\le2\delta$. For $s\le0$ we have $x+ps\le x_0$. For $s\ge0$ we have $s\le\min(w,2\delta-x)$, and the resulting upper bound is nondecreasing in $x$. The route mean difference $x+ps-D'(q-p)$ must be at least $-2\delta$, so $D'\ge D_-$ gives the necessary bound. To attain the bound, take $x=x_0$, $s=\min(w,2\delta-x_0)$ and $D'=D_-$. If the inequality holds, all three mean differences for this choice lie in $[-2\delta,2\delta]$. Their coordinatewise midpoints give a shared report.
-
-For a fixed projective report and slope, check the nearest endpoints of adjacent ordered probability intervals. If $\beta\ge\delta$, ambiguity reduces to $D_-(q-p)\le4\delta$. Optimizing over slopes and reports in the wrapped range gives the strict condition $\delta<D_-H_*/2$, with a shared report at equality. With known gain $D$, the strict condition at any offset radius is $\delta+\min(\beta,\delta)<DH_*$. Knowing the offset as well recovers $\delta<DH_*$.
-
-For full-spectrum calibration, center the offset interval at $A_Q=R_Q(-2)$. The tail at one fixed lag contains one cosine, so $|A_\infty-A_Q|\le E_Q/2$. The [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the zeros in the spectral sum. The same zero count and normalization as above then enclose the calibration with $\beta=E_Q/2$, $D_-=\max(4c,D_Q-E_Q)$ and $D_-+w=D_Q+E_Q$. The shared-report construction applies to the rectangle model with independently variable offset and gain. If a joint feasible set is available, take both parameter choices from that set and test whether all three absolute differences can be at most $2\delta$. With fixed probabilities and a polytope of feasible parameters, this is a linear feasibility test. [Derivation, equality witnesses and exact examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304336604)
-
-The two fixed-lag tails also give intervals for the two reference means themselves. Put $B=A+D$ and $B_Q=R_Q(2)$. Let $A$ and $B$ vary in intervals of radius $\beta$ centered at $A_Q$ and $B_Q$, respectively. This model preserves the constraint $D=B-A$ between offset and gain. Taking $\beta=E_Q/2$ encloses both full-spectrum means. For $D_Q=B_Q-A_Q>2\beta$, write $h=q-p$ and $X=2\min(\beta,\delta)$. Subject to both reference readings being shared, the largest route mean difference is $-h(D_Q-2\beta)+(1-h)X$. It is attained by $A=A_Q+\beta$, $A'=A-X$, $B'=B_Q-\beta$ and $B=B'+X$. This maximum is at most $2\delta$, so a shared report exists exactly when it is at least $-2\delta$.
-
-Use the worst adjacent probability gap $2H_*$ in this criterion. For $\delta\ge\beta$, strict classification requires $\delta+\beta<D_QH_*$. For $\delta\le\beta$, it requires $\delta<H_*(D_Q-2\beta)/(2(1-H_*))$. The two conditions agree at $\delta=\beta$. Equality allows a shared report. The classification guarantee applies to the full-spectrum calibration, with equality witnesses constructed within the stated reference intervals. [Exact separation under two reference intervals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304416888)
-
-The worst-case thresholds in both calibration models also hold when the observer reads the references before choosing a slope. In each equality construction the midpoint reference reports are independent of the slope and of $p,q$. Presenting this common pair fixes the chosen slope. If its adjacent probability intervals admit a shared report, the midpoint of the two route means gives the third common reading. Any finite number of repeated reference readings can repeat the same midpoints, so the threshold also holds when the errors on successive readings are independently admissible. [Shared-report witness for adaptive comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304992485)
+See [The decision threshold with two noisy reference scores](appendix-a-window-cutoffs-and-path-memory.md#ou-wrapped-fold-noisy-references) in the spectral-cutoff appendix.
 
 ## Finite-precision return tests
 
@@ -640,34 +588,17 @@ Their exponent vectors are $(3,3,-3),(2,4,-2),(1,5,-2),(3,4,-2)$. The phases for
 
 The worst local amplification factor $4$ is the smallest possible under these constraints. For a replay enumerate all $5985$ four-element subsets of the $21$ closed exponent vectors above. Subtract the first selected row from the others. Retain the subsets whose difference determinant has magnitude $1$, exactly those allowing globally unique recovery for arbitrary independent unit phases and a common offset. For each row $r$ of the integer inverse the exponents on the four raw readings are $(-\sum r_j,r)$. Take the sum of their absolute values, then the maximum over the three rows. Four subsets attain the minimum $4$. For sufficiently small independent angular errors the signs of a worst row realize this local amplification.
 
+### A two-frame clock after a hidden gate {#ou-postgate-two-frame-progress}
+
+`MODEL` Place an attitude sensor after one of the 64 gates. It reads two ordered, oriented orthogonal axes in calibrated native coordinates. Under standard horizontal Hopf transport, the outer semicircle and the S-arc start at $q_0=(1-j)/\sqrt2$ and end at $i q_0$ and $q_0j$, respectively. Two gates can give the same single frame at departure and arrival. Take $b=(1+i-j+k)/2$. For any left trigram $a$, the departure reading $a q_0\bar b$ equals the S-arrival reading $a(q_0j)\overline{bj}$. With initial right phase calibrated to zero, a noiseless gate tag can distinguish these events. `CERT` Enumeration of the full alphabet requires at least four tag values. With four through seven tags, the principal angular error per frame must be strictly below $60^\circ$ for guaranteed endpoint classification. Eight tags raise the sharp threshold to $90^\circ$. Within a tag class, the midpoint on a shortest rotation between the nearest departure and arrival attitudes gives the first common report. [Minimum tag count and endpoint error certificates](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298753839)
+
+`ARGUED` Save a reference frame at departure. The address and initial right phase can both be unknown if each stays fixed during a trial. Multiply the current attitude by the inverse reference on the right. The resulting rotation is represented by $a q(t)\bar q_0\bar a$. On the outer arc its angle is $\pi t$ and its axis is a native coordinate axis. On the S-arc the angle also increases strictly from zero to $\pi$, and the axis has at least two nonzero coordinates at every interior point. The axis selects the appropriate inverse angle function. Both inverses agree at the endpoints and together give a continuous progress reading. Angle alone gives the same value halfway along the S-arc and at about $0.56317$ of the outer arc.
+
+`CERT` Whenever two true progress values differ by at least $1/180$, their relative attitudes are separated by more than $0.99^\circ$ for every choice of gates and routes. `ARGUED` Two explanations of the same pair of noisy frames can have relative attitudes at most $4\eta$ apart if each frame has angular error at most $\eta$. At $\eta=0.2475^\circ$, the midpoint of the feasible progress range therefore errs by less than $1/360$ in one trial. Drive the uniformly calibrated prime-two window of bandwidth parameter $Q=4096$ and total range $B$ with that estimate. Even with an additional absolute error of $B/360\approx1.18436\times10^{-5}$ per raw window reading, a common report implies a true progress difference below $1/90$. The geometric decoder can be checked directly. Expressing the prime window in terms of the actual zero ordinates uses the book’s frozen classical RH theorem and the explicit formula with its pole and gamma terms. [Continuous decoder and interval angular separation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298839800) · [Prime window calibration](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298482544)
+
 ### Endpoint tangents and frame transport on routes with identical clock readings {#ou-transverse-route-transport}
 
-On the unit rotor sphere $S^3\subset\mathbb R^4$, let the leg lengths be $0<a_i<\pi/2$ and put $s_i=\cos a_i$. Assume that on every contiguous subpath the endpoint inner product equals the product of the leg cosines. First compare endpoint tangents on routes of equal length. Then compare a three-leg route with its first two legs merged to compute the rotation of a full frame.
-
-Under the same cosine product rule, routes with one and two right turns can share endpoints, length, and clock readings. Take $0<b<\pi/4$ and set $x=2\arctan(\sin 2b)$ and $a=x/2+b$. Use leg angles $(a,a)$ and $(x,b,b)$. Both angular lengths are $x+2b$. The identity $1-\cos x=\sin x\sin 2b$ gives $\cos^2a=\cos x\cos^2 b$, so the endpoint inner products agree as well. Rotate the routes into the same pair of endpoints. In the [static product spacetime](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport), let them travel at a common constant speed with changes of direction allowed at the joins. They then arrive together and accumulate the same proper time.
-
-Take the outgoing unit tangent $v$ at the start and the forward unit tangent $w$ on arrival. Project both onto the orthogonal complement of the plane spanned by the endpoints. Its orientation comes from the starting point $q_0$ and the direct unit tangent $n$ toward the endpoint. Read the signed area $D=\det(q_0,n,v,w)$. For endpoint angle $d$, substitute $n=(q_m-\cos d\,q_0)/\sin d$ and expand $v,w$ along their first and last legs to obtain
-
-$$
-D=-\frac{\det(q_0,q_m,q_1,q_{m-1})}{\sin d\,\sin a_1\,\sin a_m}.
-$$
-
-For two legs, both inner entries of the determinant refer to the same corner and $D=0$. For three legs, the successive orthogonal residuals give the numerator magnitude $\sin a_1\sin a_2\sin a_3$. Thus $|D|=\sin a_2/\sin d$ recovers the middle leg. A common orientation-preserving rotation preserves $D$, and a common reflection changes its sign. The experiment measures one tangent at each endpoint and reports a single scalar. For $\cos b=24/25$ and $\sin b=7/25$, the three-leg reading has $|D|\approx0.32514$. Absolute reporting errors below $|D|/2$ on both routes guarantee separation. At that threshold the midpoint is a possible report for either route.
-
-For the frame measurement the original vertices are $q_0,q_1,q_2,q_3$ and the merged route follows $q_0,q_2,q_3$. Put $t=\arccos(s_1s_2)$ and $d=\arccos(s_1s_2s_3)$.
-
-`ARGUED` To recover directional information lost by the endpoint and total clock, start both routes with the same tangent frame at $q_0$. Along each route with successive vertices $v_0=q_0,\ldots,v_m=q_3$, transport this frame forward along each short arc and return directly along the short arc from $q_3$ to $q_0$. Writing $P_{uv}$ for Levi–Civita parallel transport from $u$ to $v$ along the short arc of the unit sphere, the resulting rotation is $F=P_{v_m v_0}\circ P_{v_{m-1}v_m}\circ\cdots\circ P_{v_0v_1}$. Let $n$ denote the initial unit tangent of $q_0q_3$. Choose orthonormal transverse vectors $e,f$ with $e\times f=n$. Take two readings with the input and analyzer exchanged, and halve their difference.
-
-$$
-\chi=\tfrac12(\langle f,Fe\rangle-\langle e,Ff\rangle)
-=\frac{\det(q_0,q_1,q_2,q_3)}{2\sin d}.
-$$
-
-A single turn rotates in a triangular tangent plane containing $n$, so its $\chi$ vanishes. For the three-leg route, split the rotation into two triangular rotations along $q_0q_2$. A right triangle on the unit sphere with legs $A,B$ has spherical excess $H$ with $\tan(H/2)=\sin A\sin B/[(1+\cos A)(1+\cos B)]$. At $q_0$, choose a positive frame $(E_1,E_2,E_3)$ with $E_1$ pointing toward $q_2$ and with the $E_2$ component of $q_1$ negative. Set $\sigma=\operatorname{sgn}\det(q_0,q_1,q_2,q_3)$. The two rotations act successively about $E_3$ and $-\sigma E_2$, with excesses from legs $(a_1,a_2)$ and $(t,a_3)$. Multiply the vector part of their rotor product by twice its scalar part and project onto $n=(s_3\sin t\,E_1+\sigma\sin a_3\,E_3)/\sin d$. This gives $\chi=\sigma\sin a_1\sin a_2\sin a_3/(2\sin d)$. The product of the three perpendicular residual lengths is the absolute determinant.
-
-With fixed ordered leg lengths, the sign of $\chi$ distinguishes the two mirror classes under common orientation-preserving isometries. Allowing a common reflection merges these classes, while $|\chi|$ still distinguishes the two turn counts. For a fixed endpoint reference direction, $F\mapsto\chi$ has gain exactly one in operator norm, and recovering the determinant has gain $2\sin d$. If each route's scalar reading has error at most $\eta$, the two error intervals are disjoint exactly when $2\eta<|\chi|$. For equal legs of length $a$ shrinking to zero, the gap is $a^2/(2\sqrt3)+o(a^2)$. For instance, if each leg has cosine $3/5$, choosing positive orientation for the three successive perpendicular residuals gives $\sin d\,\chi=32/125$. A single turn gives zero.
-
-[Endpoint tangent calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [Frame transport calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
+Equal-length routes can share endpoints and clock readings. Endpoint tangents, the rotation angle around a closed path and the signed area read from a frame provide separate measurements. The [tangent and frame transport calculation](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) compares paths with one and two turns.
 
 ### Registering continuous attitudes on the two equal-length arcs {#ou-continuous-gate-tag-registration}
 
@@ -684,6 +615,49 @@ The intermediate radii satisfy $56.8629^\circ<R_2<56.8631^\circ$ and $55.8432^\c
 The same progress register can drive the [finite-band window at prime two](ch03-s04-s09-zero-readouts-and-prime-smoothing.md). Take $Q=4096$ and clock the trial by the signed reading $R_Q(x)$ of the actual zeros. This reading is strictly increasing on $[-2,2]$. Write $B=R_Q(2)-R_Q(-2)$ and set the window parameter to $x(t)=R_Q^{-1}(R_Q(-2)+Bt)$. With absolute error $\epsilon$ per window reading, a common report allows a progress difference of at most $2\epsilon/B$. To resolve progress to $1/90$, this calibration tolerates $\epsilon=B/180$. Every increasing calibration that covers the entire range must distribute $B$ across ninety equal progress steps. At least one step has a reading increment of at most $B/90$, so a larger error cannot guarantee the required resolution. Summing the $3573$ positive ordinates and their negative partners gives $B\approx0.0042637076513$ and an error bound of about $2.36872647\times10^{-5}$ per raw prime-window reading. [Prime-two contribution, optimal window calibration and finite-spectrum calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298482544)
 
 The pre-gate position in the same trial can drive the progress register. In the unit chart, orient the outer semicircle and the S-arc from left to right. On the union of the two arcs the common arclength progress at $z\ne0$ is $T(z)=\arccos(-\Re z/|z|)/\pi$, with $T(0)=1/2$. For a progress difference $a\le1/2$, the minimum chord length between true positions on either route is exactly $\sin(\pi a)$. Given a Euclidean position error $\sigma<1/2$, return the midpoint of the range of progress values at all feasible arc points in the error disk. The worst error of this estimate is exactly $\arcsin(2\sigma)/(2\pi)$. Driving the prime-two window by this estimate and allowing error $\epsilon$ in each raw window reading gives a progress mismatch of at most $\arcsin(2\sigma)/\pi+2\epsilon/B$ for a common report. For example, at a position error of $0.01$, each window reading can still tolerate an error of $1.01145\times10^{-5}$ while retaining progress resolution $1/90$. The sensor uses the calibrated pre-gate chart and supplies only the scalar progress to the attitude instrument. [Chord distances on both arcs and the position error budget](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298589778)
+
+### Native gates with the same vertex readings {#ou-native-closed-vertex-readings}
+
+`CERT` For the $64$ bilateral gates in [Clifford–Hopf geometry and the six-prime register](https://github.com/the-omega-institute/trureturing-books/blob/f464d19f12437e14b3bd2bffcf911bb4d237a85d/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md), keep the lab frame fixed and require each of the six octant sign sums to vanish. Each sign fixes a component of the fixed-angle generator, so the sum tests first-order closure on both sides. In doubled quaternion coordinates, the one-side recurrence starts at $(0,1)$ and takes $(s,Q)$ to $(s+a,u_a Q)$ for every $a\in\{\pm1\}^3$. At closed depths $0,2,4,6$ it gives $1,1,15,24$ signed endpoints. The four-gate endpoints have nonnegative real part. Every odd depth has a nonzero sign sum. Opposite signed actions that agree projectively on every input first occur at depth four. Reaching $-I$ or the specified lift $(-1,-1)$ first requires six gates.
+
+Apply $(13,715,2310,42)$ or $(195,429,154,70)$ to the signed preparation $1$. Their lifts are $(-k,-j)$ and $(k,-j)$, so the signed terminal spinors are $i$ and $-i$. The isometry $x+yi+zj+wk\mapsto x-yi-wj+zk$ matches all five vertices and preserves all pairwise overlaps. Every consecutive overlap is $1/2$, giving equal signed short-arc lengths and a common log time $4K\log 2$. Both words give the $i$-axis Hopf report $(i,-j,i,-k,i)$ at the vertices. Their first arc midpoints have reports $(2i-2j\pm k)/3$. [Exact endpoint recurrence, vertices and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300158587)
+
+`ARGUED` A midpoint of each positive-overlap short arc resolves the signed trajectory on this preparation. All vertices are signed Hurwitz units. Starting at a known $p$, two possible endpoints with the same $i$-axis Hopf value differ by a right phase in $\{1,-1,i,-i\}$. An unchanged Hopf value and positive overlap force the endpoint to be $p$. On a moving leg the two positive-overlap candidates have relative quaternions $r=(1+ai+bj+ck)/2$ and $r(-ai)$, with $a,b,c\in\{\pm1\}$. The midpoint of $1$ and $r$ has Hopf value
+
+$$
+\tfrac23 i+\tfrac{ab+3c}{6}j+\tfrac{ac-3b}{6}k .
+$$
+
+The second candidate reverses the transverse coefficient of magnitude $1/3$, preserving the other two coefficients. Left multiplication by $p$ rotates both readings together, so the midpoint separation is $2/3$. Vertex reports are signed coordinate axes and are separated by at least $\sqrt2$. Successive nearest-candidate reconstruction works with Euclidean report errors below $1/3$. The two four-gate words above attain this threshold for ambient vector reports, since their four pairs of midpoint readings are all separated by $2/3$.
+
+`ARGUED` Exact reconstruction extends to every known signed unit preparation. For one native gate $q=u_ap\bar u_b$, suppose $h_i(q)=h_i(p)$, so $r=\bar p q=w+xi$. The real part of $ru_b=\bar p u_ap$ gives $w-b_1x=1$. The unit circle and positive overlap $w>0$ then force $r=1$. On a moving arc, $p,q$ are independent over the complex numbers acting on the right in $\mathbb R+\mathbb R i$. A competing endpoint with the same Hopf reading is $qc$ for a unit right phase $c$. Equality of the two midpoint readings gives $p+qc=(p+q)d$ for a nonzero complex $d$ absorbing the normalization. Independence forces $c=d=1$. Inducting from the known seed recovers the signed trajectory. With the body-diagonal axis $(i+j+k)/\sqrt3$, addresses $165$ and $455$ at $p=1$ give distinct positive-overlap endpoints while keeping the Hopf reading constant on both arcs. A zero-spectrum preparation of these words would require the classical RH input and a rule realizing the addresses in order. [Arbitrary-seed derivation, independent review and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300298124)
+
+### Joint clock and transport readings for two local right angles {#ou-two-local-right-turn-transport}
+
+`ARGUED` On the signed unit rotor sphere $S^3$, let the three leg angles be $a_i\in(0,\pi/2)$, with $s_i=\cos a_i$ and $t_i=\sin a_i$. Put $g=q_0\cdot q_3$, $d=\arccos g$, $r=g-s_1s_2s_3$, and $D=\det(q_0,q_1,q_2,q_3)$. When both local turns are right, the endpoint residuals $q_0-s_1q_1$ and $q_3-s_3q_2$ are perpendicular to the middle plane. Their oriented angle $\theta$ in the complement, oriented by $q_1,q_2$ and the ambient orientation, satisfies
+
+$$
+\left(\frac{r}{t_1t_3},\frac{D}{t_1t_2t_3}\right)=(\cos\theta,\sin\theta).
+$$
+
+For fixed leg lengths, an orthonormal frame for the middle plane, the normalized initial residual and its positive complement recover all four vertices from these readings. Each point of the unit circle corresponds to one ordered $SO(4)$ orbit. At clock agreement, $r=0$ and $|D|$ is maximal. When $D=0$, the route has rank three and $r=\pm t_1t_3$.
+
+Transport along the three legs and return along the direct short arc. For the transverse exchange reading $\chi$ of the preceding section, the exact formula throughout this family is
+
+$$
+\chi=\frac{D}{2\sin d}\left(1+\frac{r}{(1+s_1)(1+s_3)}\right).
+$$
+
+To compute it, write $J_i=(q_{i-1}+q_i)q_i^\top/(1+s_i)$ so that transport along leg $i$ is $I-J_i$. Define the linear functional $\mathcal L(ab^\top)=\det(q_0,q_3,b,a)$. The direct return correction lies along $q_0+q_3$ and vanishes in $\mathcal L$, so $2\sin d\,\chi=\mathcal L[(I-J_3)(I-J_2)(I-J_1)]$. With $A=1+s_1$, $B=1+s_2$, $C=1+s_3$, the terms $-J_2,J_2J_1,J_3J_1,-J_3J_2J_1$ contribute $D/B,s_2D/B,(g+s_2s_3)D/(AC),-s_2s_3D/C$, respectively. All other terms have repeated columns. Summing gives the formula. Since $|r|\le t_1t_3<(1+s_1)(1+s_3)$, $\chi$ has the same sign as $D$. Given $r$, its sign distinguishes the two mirror routes. At zero volume there is just one orbit for each $r$.
+
+For short equal legs the inverse error has a definite order. Take $0<a_1=a_2=a_3=a\le\pi/6$, set $s=\cos a,t=\sin a$, and write $(x,y)=(\cos\theta,\sin\theta)$. Then $g=s^3+t^2x$ and $\chi=t^2 f_a(x)y$, where
+
+$$
+f_a(x)=\frac{1+[(1-s)/(1+s)]x}{2\sqrt{(\rho-x)(1+s^3+t^2x)}},\qquad
+\rho=\frac{1+s+s^2}{1+s}.
+$$
+
+On this angle range $f_a$ has a uniform positive lower bound, and $f_a,f_a'$ are uniformly bounded. Recovering $x$ from $g$ and then $y$ from $\chi$ shows that the distance between reading pairs is of the same order as $t^2$ times the unit circle chord. The endpoint overlap is bounded away from zero, so the direct logarithmic clock has the same order in place of $g$. The inverse gain is of order $a^{-2}$, attained in order by keeping $x$ fixed and reversing a nonzero $y$. [Four-leg Gram calculation](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
 
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
