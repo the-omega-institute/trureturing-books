@@ -422,6 +422,8 @@ $$
 
 若锚点周围有半径 $R_*$ 的正则逆 Gauss 球，令 $h=h(\gamma)$、$j=\lfloor R_*/(4(p+5)h)\rfloor$。当 $T$ 充分大时，上述两路的总法线角至多为 $(2j+1)(p+5)h<R_*$。它们共享端点与参考总时间，并有采样差 $ph/2\le e_T$。第 $j$ 个排序角的差为 $(p+2)h(\gamma)(1-1/j)$，与目标上包络 $(p+2)h(T)$ 相差 $O(T^{-2})$。冻结定理提供零点的实部，计数余项控制高度选择，Cayley 半角给出具体法线钟的标定。
 
+[从有理高度证书标定法线钟阈值](appendix-a-actual-normal-frame-dynamics.md#ou-certified-cayley-clock-thresholds)
+
 `MODEL` 区域间的物理比钟另由时空度规定义。若静态模型的度规为 $-c^2\mathcal N(q)^2dt^2+g_{\rm body}$，其中 $\mathcal N(q)>0$，同一静态坐标下两地静止钟的速率分别为各地的 $\mathcal N(q)$。运动钟沿各自的类时世界线积分 $d\tau/dt=\sqrt{\mathcal N(q)^2-\|\dot q\|_{g_{\rm body}}^2/c^2}$。法线钟势给出一个端点等价类。把它解释为物理比钟读数，需要另外给出度规和钟的耦合。[两条路线的抵达时刻与固有时](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
 
 若把两条路线都沿同一最短弧闭合，再撤去实验室方向标记，仍可读三根正交切向的初末内积平均，即闭路输运迹的三分之一。更一般地，两腿 $p,q$ 和三腿 $x,y,z$ 可各取正锐角，保持相同总长 $s$ 和余弦积 $H$。给定三腿，存在匹配的两腿恰当 $s<\pi$ 且 $\max(0,\cos s)<H\le\cos^2(s/2)$，因为 $2H=\cos s+\cos(p-q)$。以 $A_1,A_2$ 表示一转、二转的主回转角。球面直角三角形的半超额满足 $\tan(H_{uv}/2)=\tan(u/2)\tan(v/2)$。三腿扇形分解所得两条回转轴互相垂直，旋子乘积的实部就是两个半超额余弦之积。因而两路分别满足 $\cos^2(A_j/2)=2\prod_{v\in I_j}\cos^2(v/2)/(1+H)$，其中 $I_1=(0,p,q)$、$I_2=(x,y,z)$。
