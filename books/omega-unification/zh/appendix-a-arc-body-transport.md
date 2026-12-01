@@ -780,6 +780,31 @@ $$
 
 取 S 分界弧端点 $(u,w)=(1/8,\sqrt3/8)$ 与 $(3/8,\sqrt3/8)$。其底空间单位方向点积为 $27/35$，故 $\tan d=2\sqrt6/9$。相位为 $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$，区间积分将其夹在 $0.0149430072310882017639$ 与 $0.0149430072310882017641$ 弧度之间。反向绕行使相位变号。在以圆球底空间为空间的静态积度量下，若两路共同速度为 $0<v<1$，则坐标时与固有时之差的大小分别为 $\Delta/v$ 与 $\sqrt{1-v^2}\Delta/v$。这些弧长采用底空间的圆度量。此处若使用平面零 $\pi$ 弧长钟，需要换算度量。
 
+### 由相位和弧长差恢复 Cayley 尺度 {#ou-taiji-cayley-phase-length-inverse}
+
+`ARGUED` 在太极上半弧取 $z=R(e^{i\theta}-1)/2$，其中 $R>0$。圆方程 $|z|^2+R\operatorname{Re}z=0$ 经逆立体投影变成 $N_i+R N_k=1$，这里 $N_i=(1-|z|^2)/(1+|z|^2)$、$N_k=-2\operatorname{Re}z/(1+|z|^2)$。因此余纬满足 $\tan b=R$。圆球半径为 $r$ 时，弧长倍率是 $8rR/[2+R^2(1-\cos\theta)]$，从接合点起算的经度是 $2\arctan(\sqrt{1+R^2}\tan(\theta/2))$，连续延拓到终点取 $\pi$。
+
+取经度半跨 $0<d<\pi/2$ 的子弧，读取正向相位 $\Phi$ 与弧长差 $\Delta$。记 $c=\cos b$、$s=\sin b$、$u=\sin d$、$w=\cos d$、$A=\sqrt{1-s^2u^2}$。子弧公式给出
+
+$$
+\Phi_b=s(d-uw/A^2),\quad \Phi_d=cs^2u^2/A^2,\quad
+\Delta_b=2rc(d-u/A),\quad \Delta_d=2rs(1-w/A).
+$$
+
+用 $A^2-w^2=c^2u^2$ 化简得
+
+$$
+\det D_{b,d}(\Phi,\Delta)=2rs^2(1-w/A)(u-dw)/A>0.
+$$
+
+其中 $A>w$。又因 $(\sin d-d\cos d)'=d\sin d$，有 $u-dw>0$。固定 $\Delta>0$ 后，可行余纬满足 $E(b)>\Delta$，其中 $E(b)=2r((\pi/2)\sin b-b)$。严格凹性使可行集为区间。沿该区间的相位导数为 $s(u-dw)/A>0$。因此 $R=\tan b$ 与 $d$ 都由读数唯一确定。绕轴转动保持这两个读数，允许子弧沿小圆移位。
+
+$E$ 在 $\arccos(2/\pi)$ 处最大。低于最大值时，记 $b_-<b_+$ 为 $E(b)=\Delta$ 的两根。固定该弧长差的相位取值区间以 $(\pi/2)(1-\cos b_\pm)$ 为开端点，对应 $d$ 趋于 $\pi/2$。这给出开子弧反演的精确存在条件。
+
+小弧反演的分辨率降低。固定弧长差有 $b_\Phi=A/[s(u-dw)]$，固定相位有 $b_\Delta=-(A+w)/[2rc(u-dw)]$，在内部余纬均为 $d^{-3}$ 阶。若两项绝对误差各至多 $\xi$，且 $\xi$ 至多为 $\Delta$ 的固定小倍数，则内部紧余纬区间上的锐尺度误差为 $\xi/d^3$ 阶。固定弧长差时相位导数与 $\Delta$ 同阶，固定余纬时相位对 $\Delta$ 的导数有界。先比较共同弧长差，再比较共同余纬，即得上界。保持弧长差、变动余纬可使两相位相差至多 $2\xi$，同时尺度相隔 $\xi/d^3$ 阶。共同中点报告给出下界。直接使用弧长之比还有 $d^2$ 阶有限跨度偏差，具体为 $\Phi/\Delta=(R/r)(1-3c^2d^2/20+O(d^4))$。
+
+对已知高度 $\gamma>0$ 的 $\rho=\sigma+i\gamma$，Cayley 尺度满足 $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$。它在 $\sigma\in[0,1]$ 上严格递减，经典 RH 输入给出 $R=1$。固定高度扰动图册尺度时，反演在 $R=1$ 处的导数为 $-(\gamma^2+1/4)$。故在临界带中央附近恢复实部，局部误差增益为 $(\gamma^2+1/4)d^{-3}$ 阶。 [钉版 Cayley 范数判据](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
+
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
