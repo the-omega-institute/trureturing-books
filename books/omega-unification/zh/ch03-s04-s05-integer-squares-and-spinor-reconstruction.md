@@ -334,6 +334,25 @@ $$
 $$
 两项钟读数已精确给定、投影的绝对误差至多为 $\varepsilon$ 时，最坏情况下能辨别四种制备，当且仅当这一间距大于 $2\varepsilon$。
 
+### 哪些原生读数能够分辨四个旋量？ {#square-ou-four-clock-branches-native-readouts}
+
+`MODEL` 设已精确知道有序时钟重叠量 $0<a<b<1$。上文的四个霍普夫向量为 $(a,\pm B,\pm C)$。§38.18 实现的射线比较给出 $(1+H(q)\cdot H(r))/2$。若参考态 $r$ 必须由 $1$ 经 64 门的门字制备，则它是 Hurwitz 单位，其共轭作用置换六个带符号的坐标轴。故单个参考态至多读取两个符号之一。分别对 $1$ 使用地址 $11$、$2$，所得参考方向依次为 $+j$、$+k$。两个射线读数即可确定两个符号，$B=C$ 时仍然有效。各读数绝对误差的尖锐条件是 $\varepsilon<\min(B,C)/2$。取等号时两个误差区间可相接。[§38.18 的四元数与射线核实现](https://github.com/the-omega-institute/trureturing-books/blob/00e5dc897eccde0c18ccdc234f680cee24283632/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+对本体对角方向 $\ell/\sqrt3$（$\ell_i=\pm1$），四个标量投影的最小间距为 $2\min(B,C,|B-C|)/\sqrt3$。此投影可由下文的带地址回返读数 $b_{\ell r}$ 合成。两个右卦 $r=(+++),(+--)$ 的符号向量之和为 $2i$，故归一化投影为 $(4(b_{\ell,+++}+b_{\ell,+--})-5)/\sqrt3$。这个合成需要不同门设置的读数。横向符号取 $(+,+)$、$(+,-)$ 的两条对角方向，其联合读数按最大范数计算的最小间距为 $2\min(B,C)/\sqrt3$，该式也覆盖 $B=C$。单对角投影的重合发生在 $b=1/\sqrt2$。实旋量可以达到此值。有理单位旋量的 $b$ 为有理数，改变两个有理圆因子可以无限逼近此值。
+
+`ARGUED` 若仪器读取整个旋量的带符号回返，单个基本地址也足够。此读数为 $b_{\ell r}=(1+\langle q,g_{\ell r}q\rangle)/2=(5+\ell^\mathsf{T}O_q r)/8$，采用已校准的回返重叠量提升。置 $A=\sqrt{1-a^2}$、$D=\sqrt{1-b^2}$，则 $B=AD$、$C=bA$。四个候选旋量对应 $O_q=R_i(\sigma\arccos b)R_j(\tau\arccos a)$，其中 $\sigma,\tau\in\{-1,1\}$。在 $\ell^\mathsf{T}O_qr$ 中，$\tau,\sigma,\sigma\tau$ 的系数依次为
+$$
+A(\ell_i r_k-b\ell_k r_i),\qquad
+D(\ell_k r_j-a\ell_j r_k),\qquad AD\ell_j r_i .
+$$
+三个系数的绝对值除以 $B$ 后分别为 $u^{\pm1},v^{\pm1},1$，其中 $u=\sqrt{(1+b)/(1-b)}>v=\sqrt{(1+a)/(1-a)}>1$。改变分支恰使三项中的两项反号。四个回返读数之间的最小间距等于 $B/4$ 乘以这三个归一化数之间的最小距离。因此 64 个地址中的每一个都能区分四支，$B=C$ 时也成立。[带地址的回返读数](#square-ou-native-return-tomography)
+
+固定时钟读数时，单地址所能给出的最大间距为
+$$
+G=\frac B4\min\bigl(v-1,\max(u-v,1-u^{-1})\bigr).
+$$
+取 $(u,v,1)$、$(u^{-1},v,1)$ 时，归一化间距分别为 $\min(u-v,v-1)$、$\min(1-u^{-1},v-1)$。另两种选择的间距至多为 $1-v^{-1}$，小于第二种选择的间距。取 $\ell=(+++)$，前两种选择由 $r=(++-)$、$(+-+)$ 实现，门地址依次为 $2310$、$2730$。从这两个地址中选取间距较大的一个，最坏情形下能容忍的绝对误差恰为 $\varepsilon<G/2$。当 $a\downarrow0$ 时 $v\to1$，所以整个时钟范围没有统一的正容差。在 $Q=13$ 的有理算例中，$B=405449/811801$、$C=701220/811801$，两个地址都达到 $G=13981/1623602$。
+
 ### 三组接缝读数能校准同一个谱增益吗？ {#square-ou-three-prime-gain}
 
 `MODEL` 在[三组有理制备](#square-ou-rational-clock-ratios)中分别取 $Q=13,16,23$，保持几何路线固定，给谱钟施加同一个正增益 $g$。记 $M_Q(H,g)$ 为两个接缝的平均平方相位距离，所用纵坐标从高度不超过 $H$ 的正零点中按重数等权抽取，两路共用。

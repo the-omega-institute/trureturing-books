@@ -334,6 +334,25 @@ $$
 $$
 With the clocks given exactly and scalar error at most $\varepsilon$, the four candidates are distinguishable in the worst case precisely when this separation exceeds $2\varepsilon$.
 
+### Which native readings distinguish the four spinors? {#square-ou-four-clock-branches-native-readouts}
+
+`MODEL` Suppose the ordered clock overlaps $0<a<b<1$ are known exactly. The four Hopf vectors above are $(a,\pm B,\pm C)$. The ray comparison implemented in §38.18 returns $(1+H(q)\cdot H(r))/2$. If the reference $r$ must be prepared from $1$ by a word in the 64 gates, it is a Hurwitz unit. Its conjugation permutes the six signed coordinate axes. A single such reference therefore detects at most one of the two signs. Addresses $11$ and $2$ applied separately to $1$ give reference directions $+j$ and $+k$, respectively. The two ray readings determine both signs even when $B=C$. The sharp condition on the absolute error of each reading is $\varepsilon<\min(B,C)/2$. Equality allows two error intervals to meet. [§38.18 quaternion and ray-kernel implementation](https://github.com/the-omega-institute/trureturing-books/blob/00e5dc897eccde0c18ccdc234f680cee24283632/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+For a body diagonal $\ell/\sqrt3$ with $\ell_i=\pm1$, the four scalar projections have smallest gap $2\min(B,C,|B-C|)/\sqrt3$. Such a projection can be synthesized from the labeled return readings $b_{\ell r}$ below. The two right triples $r=(+++),(+--)$ sum to $2i$, so the normalized projection is $(4(b_{\ell,+++}+b_{\ell,+--})-5)/\sqrt3$. Multiple copies or settings enter this synthesis. Two diagonals with transverse signs $(+,+)$ and $(+,-)$ give a smallest joint gap of $2\min(B,C)/\sqrt3$ in the maximum norm, including at $B=C$. The collision in a single diagonal occurs at $b=1/\sqrt2$. Real preparations allow that value. Rational unit spinors have rational $b$ and can approach it by varying their two rational circle factors.
+
+`ARGUED` One elementary address also suffices if the instrument reads the signed return of the full spinor, $b_{\ell r}=(1+\langle q,g_{\ell r}q\rangle)/2=(5+\ell^\mathsf{T}O_q r)/8$. This observation uses a calibrated lift of the return overlap. Put $A=\sqrt{1-a^2}$, $D=\sqrt{1-b^2}$, so $B=AD$ and $C=bA$. The four choices give $O_q=R_i(\sigma\arccos b)R_j(\tau\arccos a)$ for $\sigma,\tau\in\{-1,1\}$. In $\ell^\mathsf{T}O_qr$ the coefficients of $\tau,\sigma,\sigma\tau$ are
+$$
+A(\ell_i r_k-b\ell_k r_i),\qquad
+D(\ell_k r_j-a\ell_j r_k),\qquad AD\ell_j r_i .
+$$
+Their magnitudes, divided by $B$, are $u^{\pm1},v^{\pm1},1$, with $u=\sqrt{(1+b)/(1-b)}>v=\sqrt{(1+a)/(1-a)}>1$. Any change of branch reverses exactly two character signs. The smallest gap of the four return readings equals $B/4$ times the minimum separation of the three normalized magnitudes. All 64 addresses consequently work, including at $B=C$. [Labeled return readings](#square-ou-native-return-tomography)
+
+The largest one-address gap at these clocks is
+$$
+G=\frac B4\min\bigl(v-1,\max(u-v,1-u^{-1})\bigr).
+$$
+The choices $(u,v,1)$ and $(u^{-1},v,1)$ give normalized gaps $\min(u-v,v-1)$ and $\min(1-u^{-1},v-1)$. The other two choices have gap at most $1-v^{-1}$, smaller than the second of these gaps. For $\ell=(+++)$ the first two choices are realized at $r=(++-)$ and $(+-+)$, addresses $2310$ and $2730$. Selecting the better of those two thus tolerates exactly $\varepsilon<G/2$ in the worst case. There is no positive tolerance uniform over the entire clock range since $v\to1$ as $a\downarrow0$. In the rational $Q=13$ example, $B=405449/811801$, $C=701220/811801$. Both addresses attain $G=13981/1623602$.
+
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
 `MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
