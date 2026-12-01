@@ -407,7 +407,7 @@ For even $N$, partition the sites into blocks of length $L$ and a possibly empty
 Take $K_\rho\ge6/c_\rho$. For $N\ge K_\rho e^u$, the bounds give $(c_\rho/2)e^{-u}\le p_{N,s}(\varepsilon)\le(C_\rho+1/K_\rho)e^{-u}$, and taking logarithms yields the stated estimate. In an even chain the energies pair with opposite signs and zero is absent, so $p_{N,s}(\varepsilon)$ is also the fraction of occupied negative energies in $[-\varepsilon,0)$ at half filling.
 :::
 
-On the planar patches, the proximity graph state has gap $1$ and entropy $\Theta(R_n^{D_F})$ across the subtile cut under one local rule independent of the cut. See [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy). The half-filled chain has the interval entropy bound derived below. [@rem-ch39-p2e-tribonacci-half-filled-interval] Stricter interaction rules and the sharp growth of half-filled entropy remain open. [@prob-ch39-p2e-fractal-horizon]
+On the planar patches, the proximity graph state has gap $1$ and entropy $\Theta(R_n^{D_F})$ across the subtile cut under one local rule independent of the cut. See [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy). The half-filled chain has the interval entropy bound derived below, and its midpoint entropy exceeds each fixed threshold on a density-one set of lengths. [@rem-ch39-p2e-tribonacci-half-filled-interval] Stricter interaction rules, the sharp growth rate of midpoint entropy, and its full-sequence divergence remain open. [@prob-ch39-p2e-fractal-horizon]
 
 The following full-sequence convergence theorem needs only the actual prefixes constructed in the proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation]: their charge is positive and unbounded at odd levels, making one entry of the full inverse sufficiently large.
 
@@ -575,7 +575,76 @@ $$
 
 Continuity covers the endpoints. Thus $S(I)\le2\|Y\|_1\le12bk$. The local inverse estimate gives $\log(2/\delta)\le\log(2\ell)+C_0\log(1/\rho)[\log(\ell+2)]^2$, so $S(I)=O_\rho([\log(\ell+2)]^2)$.
 
-For an odd interval, remove one endpoint. Subadditivity bounds its entropy by that of the remaining even interval plus $\ln 2$. The single-site case was computed above, and an empty interval or the full chain has zero entropy. Finally, purity gives $S(I)=S(I^c)$. The complement consists of two end segments $L,R$, either of which may be empty, so $S(I^c)\le S(L)+S(R)$. Each length is at most $N-|I|$. Combining this with the direct estimate in $|I|$ proves the stated bound in the smaller size. Whether the half-filled entropy can grow without bound as the smaller size grows, and its sharp order of growth, remain open. [@prob-ch39-p2e-fractal-horizon]
+For an odd interval, remove one endpoint. Subadditivity bounds its entropy by that of the remaining even interval plus $\ln 2$. The single-site case was computed above, and an empty interval or the full chain has zero entropy. Finally, purity gives $S(I)=S(I^c)$. The complement consists of two end segments $L,R$, either of which may be empty, so $S(I^c)\le S(L)+S(R)$. Each length is at most $N-|I|$. Combining this with the direct estimate in $|I|$ proves the stated bound in the smaller size.
+
+**Midpoint entropy.** The upper bound allows the entropy to grow with chain length. To prove that actual open chains reach arbitrarily high entropy, take a short segment on either side of the cut and sum the squared entries of the negative-energy projection between them. A large enough sum on these two segments gives a lower bound for the entropy of the whole finite-chain cut.
+
+Fix $0<\rho<1$. Write $E_s(n)$ for the entropy of the left $n$ sites in the actual half-filled open chain of length $2n$ starting at $s$. For every finite $M$,
+
+$$
+\lim_{L\to\infty}\sup_{s\ge0}
+\frac{1}{L}\#\{1\le n\le L:E_s(n)\le M\}=0.
+$$
+
+At each start, including the prefix start $s=0$, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one. This rules out a uniform area-law bound for the actual half-filled open chains.
+
+**Parity phases of the substitution.** Let $X$ be the set of two-sided words whose finite factors all occur in $W$, with left shift $(Tx)_j=x_{j+1}$. Use $\tau=\sigma^4$ from Appendix O.2.5. Its images are $ABACABAABACAB$, $ABACABAABAC$, and $ABACABA$, of lengths $13,11,7$. Each contains every letter, so $\tau$ is primitive. Its language is exactly the factor language of $W$ because the prefixes $\tau^k(A)$ tend to $W$, and every $\tau^k(a)$ appears in $\tau^{k+1}(A)$. The standard primitive-substitution theorem gives the two-sided hull $X$ its unique invariant probability measure $\mu$ and cylinder frequencies that are uniform over starting positions. Every prefix of $W$ recurs arbitrarily far along $W$, so taking a diagonal limit of shifts to such occurrences gives a two-sided extension $w\in X$ of $W$. [Queffélec, substitution dynamical systems](https://doi.org/10.1007/BFb0081894) and [Damanik, Proposition 2.8 and Theorem 2.21](https://arxiv.org/abs/math/0509197)
+
+Use letters $(a,p)$ with $p\in\{0,1\}$. If $\tau(a)=a_0\cdots a_{\ell-1}$, label entry $i$ of its decorated image by $(a_i,p+i\bmod 2)$. All image lengths are odd, so expanding a word with alternating labels preserves alternation across image boundaries. In both the $A$ and $B$ images, each letter appears in both parities. Counting from zero, $B$ appears at $1,8$, $C$ at $3,10$, and $A$ at $0,7$. The $C$ image contains a decorated $A$, so every image of the squared decorated substitution contains all six letters. The decorated substitution commutes with flipping all parity labels. Each factor of $W$ appears in some $\tau^k(A)$, so both alternating lifts of the factor occur in the decorated language. Every word in that language is alternating and projects to a factor of $W$. The decorated two-sided hull is therefore $X\times\{0,1\}$ with shift $(x,p)\mapsto(Tx,1-p)$.
+
+Primitivity makes the decorated hull uniquely ergodic. For any $T^2$-invariant probability measure $\nu$, placing half of $\nu$ on phase $0$ and half of $T_*\nu$ on phase $1$ gives an invariant measure for the decorated shift. Uniqueness forces $\nu=\mu$. In particular, $\mu$ is ergodic under $T^2$.
+
+**Squared mass of the projection across the whole-line cut.** On $\ell^2(\mathbb Z)$ define
+
+$$
+(H_x\psi)_j=t_{x_{j-1}}\psi_{j-1}+t_{x_j}\psi_{j+1},
+\qquad (t_A,t_B,t_C)=(\rho^2,\rho,1).
+$$
+
+This is self-adjoint with norm at most $2$. All hoppings are positive, so two adjacent components determine a solution of the zero-energy recurrence and $\dim\ker H_x\le2$. Let $K_x=1_{\{0\}}(H_x)$. The map $x\mapsto H_x$ is strongly continuous by finite support and the uniform norm bound. Matrix entries of the kernel projection and sign operator are measurable by bounded pointwise approximation of the spectral functions by continuous functions and the spectral theorem. For $Re_j=e_{j+1}$ we have $H_{Tx}=R^*H_xR$. Thus all diagonal entries of $K_x$ have the same expectation $a\ge0$. Tonelli's theorem gives $\sum_{j\in\mathbb Z}a=\int\operatorname{Tr}K_x\,d\mu(x)\le2$. Hence $a=0$. The diagonal entries of the positive projection $K_x$ are all zero almost surely, so $K_x=0$ on a shift-invariant set of full measure.
+
+On that set $S_x=\operatorname{sgn}(H_x)$ is a self-adjoint unitary. The alternating site signs $D$ give $DH_xD=-H_x$, so $S_x$ only connects sites of opposite parity. In odd–even order,
+
+$$
+S_x=\begin{pmatrix}0&U_x^*\\ U_x&0\end{pmatrix},
+\qquad U_x:\ell^2(2\mathbb Z+1)\longrightarrow\ell^2(2\mathbb Z)
+\ \text{is unitary}.
+$$
+
+Index the two spaces by $m\in\mathbb Z$ using $e_{2m+1}$ and $e_{2m}$, respectively. In both spaces the physical cut between $j<0$ and $j\ge0$ corresponds to the projection $q=1_{\{m\ge0\}}$. Suppress $x$ briefly and write $A=qUq$, $B=(1-q)Uq$, and $C=qU(1-q)$. The whole-line negative projection is $P_{-,x}=(1-S_x)/2$, so its squared mass from the left half-line to the right is $(\|B\|_2^2+\|C\|_2^2)/4$, where $\|\cdot\|_2^2$ denotes the squared Hilbert–Schmidt norm, possibly infinite. The event $\mathcal F$ on which both norms are finite is measurable since each squared norm is the increasing limit of finite sums of squared matrix entries.
+
+On $\mathcal F$, unitarity gives $1-A^*A=B^*B$ and $1-AA^*=CC^*$, with $1$ the identity on the $q$ subspace. Both defects are trace class, so $A^*$ is a two-sided inverse modulo compact operators and $A$ is Fredholm. The polar decomposition gives a unitary from $(\ker A)^\perp$ onto $(\ker A^*)^\perp$ intertwining the defects on those subspaces. Their traces cancel there, leaving the difference of the kernel dimensions.
+
+$$
+\begin{aligned}
+k(x)&=\|B_x\|_2^2-\|C_x\|_2^2\\
+&=\operatorname{Tr}(1-A_x^*A_x)-\operatorname{Tr}(1-A_xA_x^*)\\
+&=\dim\ker A_x-\dim\ker A_x^*=\operatorname{ind}A_x\in\mathbb Z .
+\end{aligned}
+$$
+
+This gives a measurable integer index. [Avron, Seiler, and Simon, Proposition 2.4 and Eq. (2.16) on unitary compressions](https://arxiv.org/abs/physics/9803014)
+
+In these coordinates $R$ takes even site $2m$ to odd site $2m+1$ and odd site $2m+1$ to even site $2(m+1)$. Thus $U_{Tx}=U_x^*S_+$, where $S_+e_m=e_{m+1}$, and $(U_{Tx})_{ij}=\overline{(U_x)_{j+1,i}}$. The block $B_{Tx}$ has $i<0,\ j\ge0$, so after transposing back to $U_x$ it uses the rows of $C_x$ numbered at least $1$. The block $C_{Tx}$ has $i\ge0,\ j<0$, so it uses all rows of $B_x$ and the right part of row $0$. Therefore $\mathcal F$ is $T$-invariant. In the difference of squared block norms the omitted and added parts together contribute the squared norm of row $0$ of $U_x$:
+
+$$
+k(Tx)=-k(x)-\sum_{i\in\mathbb Z}|(U_x)_{0i}|^2=-k(x)-1 .
+$$
+
+Consequently $k(T^2x)=k(x)$. If $\mu(\mathcal F)>0$, ergodicity under $T^2$ gives $\mu(\mathcal F)=1$ and makes the measurable integer $k$ almost surely constant. The shift identity would force that constant to equal $-1/2$. Thus the squared mass of the whole-line negative projection across the cut is infinite almost surely.
+
+**Finite chains and density of lengths.** Use the finite-chain $C_I$ and $Y$ above. The inequality $-\log u\ge1-u$ and continuity at the endpoints give $h(u)\ge2u(1-u)$. Hence
+
+$$
+S(I)\ge2\operatorname{Tr}\bigl(C_I(1-C_I)\bigr)
+=2\|Y\|_2^2.
+$$
+
+Fix $M$. For almost every $x$, there is an $r$ for which the squared projection mass between sites $[-r,-1]$ and $[0,r-1]$ strictly exceeds $M/2$. There is a $b\ge r$ such that this strict inequality persists in every open chain on $[-n,n-1]$ with $n>b$ whose bonds agree with $x$ on $[-b,b-1]$. Otherwise choose a counterexample for each $b$ and extend each operator by zero outside its chain. On every finitely supported vector these bounded self-adjoint operators eventually agree with $H_x$. The uniform norm bound then gives strong convergence. Because $K_x=0$, their negative spectral projections converge strongly to $P_{-,x}$. The extra zero modes from the extension leave the negative projection unchanged. The sum on the fixed $r\times r$ block therefore converges to a value strictly above $M/2$, contradicting the choice of counterexamples. The finite negative projection is exactly the one used at half filling. Each such cylinder therefore certifies $E_s(n)>M$ at a matching midpoint once the chain is sufficiently wide. [Teschl, Mathematical Methods in Quantum Mechanics, Lemmas 6.36 and 6.39](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf)
+
+The witness cylinders are countable and cover a full-measure set. For any $\varepsilon>0$, take a finite union $\mathcal C$ with $\mu(\mathcal C)>1-\varepsilon$ and let $b_0$ be its largest cylinder half-width. In midpoint coordinates the actual chain has sites $[-n,n-1]$, with bond $j$ read from $w_{s+n+j}$. Thus $n>b_0$ and $T^{s+n}w\in\mathcal C$ imply $E_s(n)>M$. The indicator $1_{\mathcal C}$ is continuous, so unique ergodicity gives an average visit frequency converging to $\mu(\mathcal C)$ uniformly in the start. At most $b_0$ initial lengths need separate counting, so the upper limit of the low-entropy fraction, with the supremum over starts, is at most $\varepsilon$. Letting $\varepsilon$ tend to zero proves the limit.
+
+The sharp growth rate and divergence along the full sequence of midpoint lengths remain open. Divergence along the prescribed sparse even lengths $N_j$ in Appendix O.2.3 also remains open. [@prob-ch39-p2e-fractal-horizon]
 
 The next argument uses the count of near-zero modes to sharpen this bound to a single logarithm of the smaller size. [@rem-ch39-p2e-tribonacci-log-interval-entropy]
 :::
@@ -783,6 +852,6 @@ We can now gather all eight concepts into a single line-break-free epistemic ali
 | **5. Clifford Line–Plane Split** | Cubic Minkowski real-linear coordinate embedding $E_\parallel^1 \oplus E_\perp^2$ and internal damped rotor $\beta_3^{-1/2}(\cos\vartheta + B_\perp\sin\vartheta)$ | `MODEL` (requires declared basis/metric; observer line–plane dictionary in [@rem-ch39-p2e-unification-model]) |
 | **6. Self-Referential Scale Comparison** | Positive cosine fixed-point endpoint $\cos\theta^* = \theta^*$ [`rational_inverse_endpoint`](lean:D5/S3/Analytic/PowerSeries/DottieInverseSeries.rational_inverse_endpoint) alongside Tribonacci conjugate norm $|\alpha| = \beta_3^{-1/2}$ [`tribonacci_secondary_root_mul_conjugate`](lean:D5/S3/Constants/Irrationality/TribonacciTraceLattice.tribonacci_secondary_root_mul_conjugate) | `LEAN ✓` (separate identities) + `Literature` (transcendence of $\theta^*$) + `NUM` ($\approx 0.234\%$ proximity, strictly unequal) + `MODEL` ($\psi=\psi(\psi)$ motif, [@ex-ch39-p2e-pisot-dottie-numerics]) |
 | **7. Cross-Cut Direct-Encoder Ranks** | Attainable page-rank rectangle $1 \le r_b \le R_b$ and sharp entropy bound $\ln R_b$ under $\tau(x)+\iota(y)<K$ [`complete_original_direct_rank_entropy`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectRankEntropy.complete_original_direct_rank_entropy) ([@thm-ch39-p2e-direct-encoder-ranks]) with spectral necessity [`actual_encoder_spectral_obstruction`](lean:D5/S3/Quantum/Entanglement/KBonacciDirectSupportObstruction.actual_encoder_spectral_obstruction) | `LEAN ✓` (rank $K$ conditional on $K \le R_b$, not universal) + `NUM` (e.g. $R_0=6, R_1=5$) + `Literature` (golden chain & Rydberg arrays, [@rem-ch39-p2e-rydberg-anyon-literature]) |
-| **8. Parry Law, Escape Pairs & Entropy** | Signed reset-chain Parry stationary law [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law) ([@thm-ch39-p2e-parry-escape-laws]), actual bilateral law and cylinders ([@thm-ch39-p2e-native-bilateral-parry-law]), boundary cylinder bound [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound), and finite escape-pair criterion [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | cited probability laws and counts + [@thm-ch39-p2e-parry-ks-entropy] (KS bound and attainment for the same unsigned law) + [@thm-ch39-p2e-parry-ks-maximizer] (uniqueness of the maximizing law) + `Literature` (topological-entropy identification & first-return Abramov formula, [@rem-ch39-p2e-abramov-literature]) + `manual derivation` (interval ceiling, planar Bell pairs, a cut-independent graph state, the strong-$C$ band gap with the one-dimensional area-law bound, and the squared-logarithmic interval bound and odd-interval lower bound at half filling, [@rem-ch39-p2e-tribonacci-half-filled-interval]) + `OPEN` (existence and value of a leading coefficient, stricter interactions, unboundedness and sharp growth at half filling, spatial entanglement at other fillings, general anisotropic Pisot windows with $K\ge4$, and criteria for area-law failure, [@prob-ch39-p2e-fractal-horizon]) |
+| **8. Parry Law, Escape Pairs & Entropy** | Signed reset-chain Parry stationary law [`parry_stationary_law`](lean:D5/S3/TotalVariation/ParryResetLaw.parry_stationary_law) ([@thm-ch39-p2e-parry-escape-laws]), actual bilateral law and cylinders ([@thm-ch39-p2e-native-bilateral-parry-law]), boundary cylinder bound [`parry_boundary_cylinder_bound`](lean:D5/S3/TotalVariation/ParryBoundaryCylinderBound.parry_boundary_cylinder_bound), and finite escape-pair criterion [`lowersEscape_iff_uniqueCaptureCount_pos`](lean:D5/S3/ConceptDynamics/InformationEscape/ExactRate.lowersEscape_iff_uniqueCaptureCount_pos) | cited probability laws and counts + [@thm-ch39-p2e-parry-ks-entropy] (KS bound and attainment for the same unsigned law) + [@thm-ch39-p2e-parry-ks-maximizer] (uniqueness of the maximizing law) + `Literature` (topological-entropy identification & first-return Abramov formula, [@rem-ch39-p2e-abramov-literature]) + `manual derivation` (interval ceiling, planar Bell pairs, a cut-independent graph state, the strong-$C$ band gap with the one-dimensional area-law bound, and the logarithmic interval bound [@rem-ch39-p2e-tribonacci-log-interval-entropy], odd-interval lower bound, and density-one divergence of midpoint entropy among even chain lengths at half filling, [@rem-ch39-p2e-tribonacci-half-filled-interval]) + `OPEN` (existence and value of a leading coefficient, stricter interactions, sharp growth and full-sequence divergence of midpoint entropy at half filling, spatial entanglement at other fillings, general anisotropic Pisot windows with $K\ge4$, and criteria for area-law failure, [@prob-ch39-p2e-fractal-horizon]) |
 
 Stepping the order dial from $K = 2$ to $K = 3$ and beyond in the [full laboratory in §35.6.7](ch39-s05-s09-entanglement-entropy-sandtable.md) brings the multi-facet geometry of carry-free self-referential table expansion into immediate visual focus: at $K = 2$, the transverse contracting space is still a one-dimensional segment; the instant $K$ reaches $3$, complex conjugate roots spin out the three-branch self-covering, null-boundary Rauzy fractal window in the orthogonal plane; and across every order, kernel-verified counts, unit-disk root bounds, refinement ultrametrics, attainable rank rectangles, and Parry stationary weights form the green formal backbone supporting clearly demarcated classical literature, numerical experiments, and geometric synthesis. Beyond this discrete self-referential sandtable, we step into Chapter 35's closing section, [§35.7 `trureturing`'s "Golden Cut-and-Project" Formal Primitives and the Geometric Interpretation of Soul–Ruin Attractors](coda-s03-golden-cut-observers.md), completing the chapter across Minkowski model sets and bounded-gap torus returns before entering [Chapter 36](ch38-observer-memory-pointer-and-ontological-qram.md) on dream quantum erasure and ontological QRAM.
