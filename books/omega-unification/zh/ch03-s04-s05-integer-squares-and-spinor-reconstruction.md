@@ -159,6 +159,24 @@ $$
 
 两候选的数值间隔仍会缩小。记 $D=1-a^2+a^4$，则 $a-b=a(1-a^2)^2/[\sqrt D(\sqrt D+a)]\sim8t^4$，其中 $t\downarrow0$。若首段重叠量的绝对测量误差至多为 $e$，两候选的读数区间互不相交，当且仅当 $2e<a-b$。因而，有理轨道在这个族上提供了精确辨识依据。若用仪表区分连续空间里的两个候选，还需达到相应精度。
 
+### 平行输运能否区分投影面积相同的两处接缝？ {#square-ou-area-branches-round-transport}
+
+`ARGUED` 在[投影面积重建](#square-ou-gnomonic-junction-area)中固定两个端点，并令面积非零且严格小于最大值。两个候选接缝的图面坐标都在 $b,Y$ 张成的平面内，故它们与端点同在一个大二球面上。分别沿折线前行，再沿直达弧返回，在该二球面的切平面内用切向探针读取 Levi-Civita 返回转角的大小 $E_i$。记 $c=p\cdot r$、$R=|Y|$、$u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$，其中 $0<\lambda_1<1/2$、$\lambda_2=1-\lambda_1$。第二段的内积为 $q_i\cdot r=c/u_i$。若两段弧长为 $a_i,b_i$，圆球面的输运公式 $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ 给出 $\cos E_i=(u_i+c/u_i)/(1+c)$。[球面直角三角形上的平行输运](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+
+图面参数较小的一支总有较大的返回转角。事实上，$c=(1+R^2)^{-1/2}$ 且 $(u_1u_2)^{-2}=1+R^2+R^4\lambda_1\lambda_2$，因此 $u_1u_2<c$，而 $u_1>u_2$。于是
+$$
+\cos E_2-\cos E_1=\frac{(u_1-u_2)(c/(u_1u_2)-1)}{1+c}>0 .
+$$
+上面的有理算例给出两个余弦值 $47/65$、$61/65$。已知端点和投影面积时，补测返回转角即可选定接缝。投影面积为零时，两条退化折线的返回转角均为零，此时首段时钟仍能区分位于两个端点的标记。
+
+短弧上，两种观测所需的分辨率不同。令 $R\downarrow0$，固定 $\lambda=\lambda_1\in(0,1/2)$，置 $\alpha=1-2\lambda$、$\beta=\lambda(1-\lambda)$，用 $\Delta$ 表示两支读数差的绝对值。此时
+$$
+\frac{\Delta T_1}{K}\sim\frac{\alpha R^2}{2},\qquad
+\Delta E\sim\frac{\alpha\sqrt\beta\,R^4}{4},\qquad
+\Delta(\cos E)\sim\frac{\alpha\beta R^6}{8}.
+$$
+首段钟差满足 $\Delta T_1/K=\log(u_1/u_2)$。余弦差中的两个因子 $u_1-u_2$、$c/(u_1u_2)-1$ 分别等价于 $\alpha R^2/2$、$\beta R^4/2$。半角公式给出两个转角共有的首项 $\sqrt\beta\,R^2/2$。以两角之间某个角的正弦除余弦差，即得角差。对每种读数，若仪器的绝对误差严格小于对应差值的一半，两支的预测读数便可区分。
+
 ## D.6.2 用保留地址的门读数重建旋子 {#square-ou-native-return-tomography}
 
 `ARGUED` 如果两个制备从未对齐坐标符号，应怎样比较？在每个六爻地址上用新制备的副本读出 $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$，保留地址标签。这里 $\ell,r\in\{\pm1\}^3$ 为两个虚部符号三元组，$O_q$ 表示旋子 $q$ 的共轭作用在纯虚四元数上给出的正旋转。重叠等于两个单位四元数 $(1+\ell)/2$ 与 $q(1+r)\bar q/2$ 的点积。因此
