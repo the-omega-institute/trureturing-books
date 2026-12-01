@@ -126,7 +126,7 @@ in a nondegenerate interval, contradicting the finite range. Thus the path is co
 In the native `MODEL` on the rational or real unit carrier, every signed path stays in $Gq_0$, with at most 288 states.
 Since $G$ contains $q\mapsto-q$ and no nonzero state is fixed by it, an antipodal static reading has at most 144 values.
 For each $n$, allow a random initial state and persistent mark $z_n$, with preparations varying with $n$,
-compose the [original conditional kernel](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior) instruction by instruction, and use an observation $f_n(q,z_n)\in E$
+compose the [original conditional kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) instruction by instruction, and use an observation $f_n(q,z_n)\in E$
 fixed throughout that path to define
 
 $$
@@ -248,7 +248,7 @@ Since $G$ is finite, its complement is a finite union of projective hyperplanes 
 
 **Persistent-mark memory remains with the complete ray retained.** `ARGUED` The Haar factor above concerns a fixed conditional kernel. Hiding the original persistent mark also requires the [exact predictive-state classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure), with exception set $\mathcal E$. In the original stationary product preparation $\bar\mu(x)p_\lambda$, $x$ is the uncollapsed complete ray and $\bar\mu$ is the projective image of the original unit preparation. Conditional on the mark, the transition is reversible under this law. Although $x_j$ and $\lambda$ are independent at each individual epoch, the full ray sequence fails every finite-order Markov property on the nonexceptional part.
 
-To prove this, put $t_*=\min T_O$ and $r_z=\Pr_z(\tau=t_*)$ on a nonexceptional native orbit. The [orbit-constant duration law](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior) gives
+To prove this, put $t_*=\min T_O$ and $r_z=\Pr_z(\tau=t_*)$ on a nonexceptional native orbit. The [orbit-constant duration law](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail) gives
 
 $$
 \frac{d}{dz}\log r_z=m_O(z)-t_*>0.
@@ -264,6 +264,240 @@ $$
 Both events are recovered from adjacent complete rays without address labels; the segment determines the orbit and $t_*$. If the ray sequence were $m$th-order Markov, then conditioning on a segment of at least $m$ states would make the next ray independent of the earlier past, forcing this covariance to vanish. A single current ray has $\pi_h=p$ and already disproves first-order closure. Thus the inference that epochwise independence of ray and mark allows multiplication of the prior-averaged kernel to recover the original persistent path law is false. The prior average supplies the stationary one-time conditional transition.
 
 Under the rational height law, every nonexceptional ray and legal finite segment has positive mass, so this is an actual failure for the original preparation. Under the real Haar product law, the same factorization holds for almost every current ray and its conditional legal segments, and the finite exception is null. The bounds $0\le r_z\le1$ control every infinite mark sum. On $\mathcal E$ all conditional kernels coincide, and the ray process on a blind-only preparation is Markov. This non-Markov conclusion uses the specified stationary reversible product preparation. A known fixed mark, or another preparation in which the visible invariant orbit determines the mark, has different hypotheses and is not excluded.
+
+### Stationary raw-clock preparations and the epoch Palm law {#ou-native-raw-clock-preparations}
+
+`ARGUED` Reading a native endpoint at a random time requires a preparation of that time.
+The same kernel admits arbitrary invariant-component mixtures; a prescribed epoch Palm law
+instead determines a unique stationary preparation of finite intensity.
+Here Palm law means the law at a typical instruction epoch pooled by event intensity,
+rather than at one arbitrarily chosen epoch per path.
+Keep every legal address, multiplicity, finite strictly positive weight and complete countable
+spectral probability $p_\lambda$ of the [original persistent kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail),
+and put $z=\kappa\lambda$, $\kappa>0$.
+Proved classical RH [@thm-ou-ch03-imported-rh] still supplies the critical-line identity of the actual zeros;
+the following are written deductions on this `MODEL`.
+
+Let $Q_{O,\lambda}$ be the two-sided stationary epoch path law at signed native orbit $O$ and mark,
+with uniform initial point on $O$, the original conditional sampling $K_z$ at every step,
+and one mark throughout the path.
+[Acute reachability](#ou-boundary-full-acute-orbits) makes this finite chain connected.
+A stationary vector for a symmetric transition attains a maximum; the averaging identity
+forces every neighbor to have that value, and connectivity makes the vector uniform.
+Thus its component epoch law is unique, without an aperiodicity assumption.
+Write $\eta$ for the original rational height law or the separately specified real Haar law,
+and $\nu$ for its orbit distribution. Invariance under $G$ makes its conditional law on an orbit uniform:
+averaging any function over the finite group gives its orbit average.
+Orbit integrals are countable sums for the rational preparation and integrals against the Haar orbit distribution otherwise.
+
+On an epoch path $\omega$ write $x_n=[q_n]$, $S_0=0$ and
+$S_{n+1}-S_n=\tau_n$ for every integer $n$, using the same actual positive durations.
+For phase $r\in[0,\tau_0)$ choose the unique $N_r(t)$ with
+
+$$
+S_{N_r(t)}\le r+t<S_{N_r(t)+1},\qquad
+X(t)=x_{N_r(t)},\qquad A(t)=r+t-S_{N_r(t)}.
+$$
+
+The observation holds the source ray on each half-open interval, using the arriving source
+and age zero at an epoch. On each fixed orbit,
+$0<t_*(O)=\min T_O\le\max T_O<\infty$ ensures nonexplosion in both directions,
+so the inverse clock exists for every real time.
+This pathwise fact supplies neither a uniform duration floor across orbits nor global integrability.
+It supplies no arc interior and differs from the existing nearest-endpoint reflection observation of Pell blocks.
+
+**The original preparations have finite positive global mean.** Put
+$m_O(z)=\sum_{t\in T_O}t f_{O,z}(t)$ and define
+
+$$
+B_\eta(z)=\int m_O(z)\,\nu(dO),\qquad
+M_\eta=\sum_\lambda p_\lambda B_\eta(\kappa\lambda).
+$$
+
+At a minimum-height representative $q=v/h$, every native gate matrix has coefficients in
+$\tfrac14\mathbb Z$. A positive overlap is therefore an integer divided by $4h^2$,
+and is at least $1/(4h^2)$. The orbit-constant complete overlap histogram propagates
+$\tau\le\log(4h^2)$ throughout the orbit. Every normalized positive weighted mean obeys this bound.
+The existing height count gives
+
+$$
+\frac{24\log2}{Z}\le M_\mu
+\le\frac{288}{Z}\sum_{h\ge1}(2h+1)^4h^{-6}\log(4h^2)<\infty.
+$$
+
+The lower bound uses the Hurwitz orbit of mass $24/Z$ and constant duration $\log2$;
+the upper series is dominated by $\sum h^{-2}(1+\log h)$.
+
+For real Haar preparation reuse the [one-address overlap law](appendix-a-hopf-fiber-clocks.md#ou-bilateral-gate-continuation-fibers):
+each signed overlap $u_b$ has density $2/3$ on $[-1/2,1]$.
+Set $b_b(q)=-\log u_b(q)$ when $0<u_b(q)<1$, and zero on illegal edges.
+The finite sum $\sum_{b=1}^{64}b_b(q)$ dominates every $m_O(z)$, and
+
+$$
+M_{\mathrm{Haar}}\le\frac{128}{3}\int_0^1-\log u\,du=\frac{128}{3}.
+$$
+
+The improper integral is the limit of $1+\epsilon\log\epsilon-\epsilon$ as $\epsilon\downarrow0$, namely one.
+No independence among addresses is used. For a uniform positive lower bound take $c=253/256$.
+For one address $\Pr(u_b>c)=1/128$, so the union bound gives probability at least one half
+that every overlap is at most $c$. Every legal duration on this event is at least $\log(256/253)$;
+hence $B_{\mathrm{Haar}}(z)\ge\tfrac12\log(256/253)>0$.
+Both geometric dominators are independent of the weights and finite $z$.
+Tonelli's theorem therefore handles the full mark mixture without bounded weights,
+spectral moments or ordinate cutoffs; weights on the real carrier remain Borel as stipulated in the original kernel.
+
+**Component mixtures and a prescribed Palm preparation.** Abbreviate $i=(O,\lambda)$ and $m_i=m_O(\kappa\lambda)$.
+If $\Phi_t$ denotes the phase flow above, the stationary time law of one component is
+
+$$
+P_i(F)=\frac1{m_i}\mathbb E_{Q_i}\int_0^{\tau_0}F(\Phi_r(\omega,0))\,dr.
+$$
+
+To check stationarity directly, put $f_\omega(v)=F(\Phi_v(\omega,0))$ for bounded $F$.
+Translation by $t\ge0$ changes the unnormalized integral by
+$\int_{\tau_0}^{\tau_0+t}f_\omega(v)dv-\int_0^t f_\omega(v)dv$.
+After crossing $\tau_0$, the first term equals $\int_0^t f_{\theta\omega}(v)dv$,
+where $\theta$ shifts the epoch path. Their expectations agree by epoch stationarity.
+Each term is bounded by $t\|F\|_\infty$; the inverse flow gives all real translations.
+Given an edge, phase is uniform, while the edge selected at a time cut is weighted by its duration.
+
+Every component probability $\alpha(di)$ gives a stationary mixture $P_\alpha=\int P_i\,\alpha(di)$.
+Within a fixed component, stationary phase has translation-invariant density inside holding intervals,
+hence constant density; the unique epoch law and normalization then give $P_i$.
+Disintegration over the invariant labels shows that these mixtures exhaust stationary preparations on this suspension.
+Its event intensity is $J_\alpha=\int m_i^{-1}\alpha(di)$, possibly infinite.
+If $0<J_\alpha<\infty$, its normalized epoch Palm component law is
+$\beta(di)=\alpha(di)/(m_iJ_\alpha)$.
+Conversely, take a stationary law with finite positive intensity $j$ and prescribed Palm law
+$Q_\beta=\int Q_i\,\beta(di)$. Partition a unit time integral into the actual holding intervals,
+and apply the event intensity measure $j\,ds\,Q_\beta$ at their initial epochs.
+Tonelli's theorem gives the occupation identity
+
+$$
+\mathbb E_P F=j\mathbb E_{Q_\beta}\int_0^{\tau_0}F(\Phi_r(\omega,0))\,dr.
+$$
+
+Putting $F=1$ yields $j\int m_i\beta(di)=1$.
+Thus a finite-intensity stationary suspension with that Palm law exists exactly when
+$0<M_\beta:=\int m_i\beta(di)<\infty$, and is unique:
+$\alpha(di)=m_i\beta(di)/M_\beta$ and $j=1/M_\beta$.
+This necessity argument assumes neither ergodicity of the mixture nor a uniform orbitwise duration floor.
+
+For the original product epoch law $\beta(dO,\lambda)=\nu(dO)p_\lambda$, the bounds above prove existence.
+Its unique suspension $P^{\mathrm{Palm}}$ has
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(dO,\lambda)&=\frac{m_O(\kappa\lambda)}{M_\eta}\nu(dO)p_\lambda,\\
+P^{\mathrm{Palm}}(dq,\lambda)&=\frac{m_{O(q)}(\kappa\lambda)}{M_\eta}\eta(dq)p_\lambda,\\
+P^{\mathrm{Palm}}(\lambda)&=\frac{p_\lambda B_\eta(\kappa\lambda)}{M_\eta}.
+\end{aligned}
+$$
+
+The second line sums outgoing edges, leaving the orbit-constant mean $m_O$ at the source.
+It preserves the original mark marginal exactly when $B_\eta(\kappa\lambda)=M_\eta$ at every positive-mass mark.
+Preserving the entire original source/mark product requires the stronger condition
+$m_O(\kappa\lambda)=M_\eta$ almost everywhere.
+The existing finite-sum derivative is $m_O'(z)=-\operatorname{Var}_{O,z}(\tau)$:
+it vanishes on the [invariant exception $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure),
+where $m_O=\log2$, and is strictly negative elsewhere.
+Compare two finite $z$ term by term. Positive mass on nonexceptional orbits makes $B_\eta$ strictly decreasing,
+without differentiating an infinite sum. Both original preparations have this strictness.
+Their original complete multiple-mark spectra therefore change marginal under this Palm suspension,
+increasing the relative weights of smaller $z$.
+For product preparations with $\kappa>0$ and at least two distinct marks, mark preservation
+is equivalent to $\eta(\mathcal E)=1$. One mark always preserves its marginal but can still bias the source law;
+an exception-only preparation preserves the entire product. At the boundary $\kappa=0$ the mark marginal
+is also preserved, while source bias can remain.
+
+Another explicit preparation first normalizes each component and then mixes with the original weights:
+$P^{\mathrm{comp}}=\sum_\lambda p_\lambda\int P_{O,\lambda}\nu(dO)$.
+It preserves the original source/mark product at every stationary cut. If
+$J=\sum_\lambda p_\lambda\int m_O(\kappa\lambda)^{-1}\nu(dO)<\infty$,
+its Palm component law is instead $\nu(dO)p_\lambda/(m_O(\kappa\lambda)J)$.
+If $J=\infty$, it remains a stationary probability without a finite-intensity global Palm probability normalization.
+It equals $P^{\mathrm{Palm}}$ exactly when $m_i$ is constant almost everywhere on the original component support.
+One may also normalize within each mark first:
+
+$$
+P^{\mathrm{mark}}=\sum_\lambda p_\lambda
+\int\frac{m_O(\kappa\lambda)}{B_\eta(\kappa\lambda)}P_{O,\lambda}\,\nu(dO).
+$$
+
+It preserves time mark law $p$, has intensity $J_{\mathrm{mark}}=\sum_\lambda p_\lambda/B_\eta(\kappa\lambda)$,
+and Palm mark law $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$.
+The uniform positive bounds above make this intensity finite. These are distinct preparations, without a physical selection rule.
+For the rational law the exception mass is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$
+and $24/Z$ under $P^{\mathrm{comp}}$; both have conditional mark law $p$ within the exception.
+The finite Haar exception remains null under these absolutely continuous suspensions.
+
+This comparison of preparations is not a dynamical redistribution of the persistent mark.
+Starting from the original epoch product, its marginal is $p$ at every deterministic elapsed time
+because the mark is constant on each path. The source marginal also remains $\eta$:
+conditional on one duration, inverse addresses make the successor matrix symmetric,
+and orbit-constant multiplicities make it stochastic and uniform-law preserving.
+Given any duration sequence and mark, its matrix products still preserve that law;
+$N_0(t)$ depends only on durations, so averaging gives the product marginal at every fixed $t$.
+This does not make the epoch-started experiment a stationary suspension:
+its initial age is zero surely, whereas stationary phase has zero probability of age zero.
+
+### Complete future prediction at a source-holding cut {#ou-native-raw-cut-prediction}
+
+`ARGUED` Under this raw-clock convention, what information predicts the complete future?
+Fix the uncollapsed current complete ray $x$ and retain every jump's exact time and complete successor ray.
+Every legal instruction changes the ray: otherwise its absolute overlap would be one and the guard would exclude it.
+Thus this observation sees every completion, unlike sparse sampling that hides intermediate jumps.
+The cut may be a nonanticipating choice from the observed past or one of the explicit stationary preparations above.
+Let $R>0$ be the pending edge's residual duration and $Y$ its successor ray;
+after its completion, sampling continues with the original $K_z$.
+
+Put $z^\dagger=z$ off $\mathcal E$ and the common symbol $*$ on $\mathcal E$.
+Given the actually observed information $\mathscr H$, the exact state for complete future prediction is
+
+$$
+\Lambda_{\mathscr H}=\operatorname{Law}(R,Y,z^\dagger\mid x,\mathscr H).
+$$
+
+Two histories at the same $x$ give equal complete future laws if and only if these joint posteriors agree.
+For sufficiency, hold $x$ until $R$, jump to $Y$, then compose the original conditional epoch kernels;
+on $\mathcal E$ that continuation is mark independent.
+For necessity, read $R,Y$ from the first future jump.
+Discard that first residual and use the [proved complete-duration mean limit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification):
+off invariant $\mathcal E$, subsequent conditional IID durations have mean converging almost surely
+to the strictly decreasing $m_O(z)$, recovering the unique $z$.
+The complete future therefore recovers the triple almost surely, so its distribution must agree.
+The limit holds at each finite mark and orbit; integration over the preparation retains probability one.
+If addresses are also reported at completion, replace $Y$ by the pending address; the same recovery proves the corresponding equivalence.
+This classifies complete future laws, rather than one-step averaged rows or identification from one finite realization.
+
+**When does the joint age/mark posterior suffice?** Impose the further contract that the pending edge
+has no advance preview and that, conditional on $x,z,A=a$, its only revealed information is survival.
+Completed records from the original epoch start and the phase preparations above satisfy this contract;
+other encoded preparations require their own check.
+Put $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$. For $0\le a<\max T_O$ this is strictly positive, and
+
+$$
+\Pr(b\mid x,z,A=a)=
+\frac{K_z(x,b)1_{\{\tau_b(x)>a\}}}{H_{O,z}(a)},\qquad
+R=\tau_b(x)-a,\quad Y=[g_bq].
+$$
+
+Either unit lift $q$ of the current ray gives the same law.
+At an age equal to a supported duration, survival still means strict $\tau_b>a$; that edge has already completed.
+Age $a=\max T_O$ is inadmissible inside an interval, and $H=1$ for $a<\min T_O$.
+Integrate this kernel against $\Theta=\operatorname{Law}(z,A\mid x,\mathscr H)$ to predict the entire future.
+An unobserved age must be integrated, rather than inserted as data.
+For example, no jump for another $h$ has likelihood $H_{O,z}(a+h)/H_{O,z}(a)$ and shifts age to $a+h$.
+
+This reduction is exact as well. At the first jump the complete ray pair determines
+$\tau(x,Y)=-\log|q\cdot q_Y|$, so the future recovers $A=\tau(x,Y)-R$.
+The absolute value decodes an already legal positive overlap and admits no negative edge.
+Subsequent durations recover $z$. Predictive equivalence off $\mathcal E$ is therefore exactly equality of $\Theta$;
+on $\mathcal E$ it is equality of the age marginal, because all durations are $\log2$ and all continuation kernels agree.
+An arbitrary input correlation between age and mark can still encode information in the residual time;
+erasure here concerns the mark needed for conditional continuation, rather than history independence under every preparation.
+If only one duration exceeds $a$, the first surviving-edge law can be independent of $z$,
+yet later complete durations still distinguish $z$ off the exception. The first-jump law cannot replace complete future equivalence.
 
 ### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
 
@@ -310,6 +544,38 @@ For continuous physical-time position paths, the [full position-algebra criterio
 
 The actual body already has two positive comparison results. [RH energy on actual normal-time frames](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh) keeps actual horizontal transport and its accrued normal clock, adds a selected conditional Haar refresh of rate $\kappa\lambda$, and characterizes that rate through one/two-time mode tests. The [positive path Grams](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram) combine a common mark, actual transport matrices and path clocks with the complete prime-power heat smoothing, giving exact clock/transport nullspaces and quantitative separation. These results retain their specified dynamics and calibration conditions. The present classification uses the same original 64-address process, height preparation, instruction clock and persistent tilt kernel; refresh has not been added to that kernel. The remaining task is an intertwiner from this original process to those actual-body dynamics or features that preserves paths, connection, reflection, probabilities, preparation and clock together, and derives physical weight and gain selection. Predictive-state classification does not supply that intertwiner or change the unfinished status of the [four physical derivations without fitting](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4).
 
+### A single observation pair and the ternary comparison {#ou-ternary-single-pair-closure}
+
+`ARGUED` Work on the projective rotor group $G=\operatorname{Sp}(1)/\{\pm1\}\cong\mathrm{SO}(3)$, the unit quaternions with only their overall signs identified. Assume the observation equivalence is compatible globally with each of the three slots of the Omega comparison $[x,y,z]=xy^{-1}z$. It is then preserved by arbitrary left and right translations, since fixing the middle slot at the identity gives multiplication.
+
+Suppose an identified pair $x,y$ has relative rotation $h=x^{-1}y$ of principal angle $\alpha>0$. Let $\mathcal C_\alpha$ denote its conjugacy class. For two rotations from this class, the product of their positively oriented angle-$\alpha$ lifts with unit axes $u,v$ has scalar part $\cos^2(\alpha/2)-\sin^2(\alpha/2)u\cdot v$. Its absolute value ranges from $\max(0,\cos\alpha)$ to one. Conjugating the product allows any axis. Thus two factors give exactly the rotations of angle at most $\min(2\alpha,\pi)$. Inductively $k\ge2$ factors give the ball of angle $\min(k\alpha,\pi)$. To increase the number of factors, split an angle at least $\alpha$ along a common axis, and realize a smaller angle by two factors before expanding one of them by induction. The triangle inequality for the rotation angle also gives the necessary upper bound.
+
+The minimum factor count for a relative angle $\beta$ is
+
+$$
+N_\alpha(\beta)=
+\begin{cases}
+0,&\beta=0,\\
+1,&\beta=\alpha,\\
+\max(2,\lceil\beta/\alpha\rceil),&\text{otherwise}.
+\end{cases}
+$$
+
+Every such factor propagates the original identification, so one nontrivial pair makes the full ternary-compatible observation space a single class. For a metric report distance $\ell$, assume $\ell(axb,ayb)\le\ell(x,y)+\varepsilon$ for all $a,b,x,y$. If the seed has $\ell(x,y)\le\delta$, then a jump from $p$ to $pghg^{-1}$ has cost at most $\delta+\varepsilon$, by taking $a=pgx^{-1}$ and $b=g^{-1}$. A pair of relative angle $\beta$ therefore satisfies $\ell(p,q)\le N_\alpha(\beta)(\delta+\varepsilon)$. For vanishing $\alpha$, the condition $(\delta+\varepsilon)/\alpha\to0$ forces the report diameter to tend to zero.
+
+For each prescribed $\beta$ the factor count is attainable by a continuous report metric. With $\theta$ the ordinary rotation-angle distance, define
+
+$$
+d_M(p,q)=\inf_{k\ge0}\bigl(k+M\,\operatorname{dist}_\theta(p^{-1}q,\mathcal C_\alpha^k)\bigr),\qquad
+\mathcal C_\alpha^0=\{1\}.
+$$
+
+Inversion and conjugation preserve these sets. Multiplying a $k$-factor approximation and an $\ell$-factor approximation adds at most their angular errors and their factor counts, giving the triangle inequality. When $\theta(p,q)<1/M$, the zero-factor term is strictly smaller than every positive-factor term, so $d_M=M\theta$ locally and induces the ordinary topology. For a fixed angle $\beta$, the sets with fewer than $N_\alpha(\beta)$ factors are compact and separated from that rotation. Choose $M$ large enough to make all those terms cost at least $N_\alpha(\beta)$ and take $M\alpha\ge1$. This gives seed distance one, $\varepsilon=0$ by bi-invariance, and distance exactly $N_\alpha(\beta)$ at the prescribed angle.
+
+For the actual boundary registration $\rho$, both $[i]$ and $[j]$ register at the future tip. Left multiplication by $-i$ sends them to $[1]$ and $[-k]$, which register at the past and future tips respectively. This left translation is obtained by fixing two slots of the ternary comparison. It separates points in one registration fiber, so the full ternary comparison fails to descend to the actual boundary. Each proposed action on the boundary requires its own descent condition.
+
+Before boundary registration, the twelve native projected attitudes carry the left and right translations of the tetrahedral group $T\cong A_4$. The identity class of a translation-compatible equivalence is a normal subgroup. A half-turn seed normally generates the four-element subgroup, so three classes remain, with relative angle $2\pi/3$ between different classes. A three-cycle seed normally generates the whole group. When the same finite gate group acts on all attitudes, propagating a single pair only touches the two finite orbits through the seed. On a free orbit of size $144$, also before boundary registration, a seed from an element of order two leaves $72$ two-point classes, the maximum number of classes on one orbit containing a nontrivial pair.
+
 ### Clock recovery from a finite set of zeta zero frequencies {#ou-actual-body-finite-frequency-clock}
 
 `ARGUED` The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$ for every nontrivial zeta zero. Fix a regular spindle meridian and take a finite set $\Gamma$ of these real ordinates. Take the signed report height from the fixed real space $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$, of dimension $d$, on a fixed interval. This is the model with a prescribed finite spectral height. The disk radius is $\sqrt{1-z^2}$ for height $z$, and the regular meridian speed squared is $z'^2/[8(1-z^2)]$. [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
@@ -327,6 +593,24 @@ For generic fixed schedules with $2d-2$ times and $d\ge2$, even the clock can be
 For one positive ordinate $\gamma$, take duration $L=2\pi/\gamma$ and the five times with half-angle tangent $p=0,1/2,1,2,-1$, using phase $3\pi/2$ for the last. The basis rows are $(1,(1-p^2)/(1+p^2),2p/(1+p^2))$. The smallest absolute three-row determinant is $6/25$, and the least singular value is at least $2/25$ since the squared Frobenius norm is six. At the first four times, $f=-1+\cos(\gamma t)+\sin(\gamma t)$ and $g=-4/5+\sin(\gamma t)$ vanish on complementary pairs. The heights $a(f+g)$ and $a(g-f)$ have identical four disk reports and both signed endpoints, but their clock difference is $-\pi\gamma a^2/4+O(a^4)$. [Exact one-ordinate replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305713452)
 
 The clock error changes when the experiment may select an actual ordinate below a growing cutoff $\Lambda$. Compare one-frequency heights with the stationary waist and fix a uniform $C^{3,1}$ budget. The maximum clock deficit for disk discrepancy $\delta$ has order $\min(\Lambda^2\delta,\delta^{3/4})$ as $\min(\Lambda,\delta^{-1/8})$ grows. The height amplitude is $O(\sqrt\delta)$. The oscillatory derivative is bounded both by $O(\Lambda\sqrt\delta)$, using a full period for each sufficiently high frequency, and by the four-point interpolation bound $O(\delta^{3/8})$. A matching profile uses $a[\cos(\gamma(t-L/2))-\cos(\gamma L/2)]$ with $a$ of order $\sqrt\delta$ and an actual ordinate $\gamma$ comparable to $\min(\Lambda,c_0a^{-1/4})$ for sufficiently small fixed $c_0>0$. The Riemann–von Mangoldt formula supplies an actual ordinate in every sufficiently high interval $[Y/2,Y]$. Both signed endpoints are at the waist, and the clock deficit is asymptotic to $La^2\gamma^2/32$. [Actual-zero cutoff estimate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305897123)
+
+### Chamber coordinates for the native orbit equivalence {#ou-boundary-native-d4-quotient}
+
+`ARGUED` Use the full four-coordinate spinor carrier and the equivalence generated by every native word endpoint and registration. The native words generate the finite bilateral Hurwitz group above. Registration collapses the projective pure-imaginary plane, so the equivalence closes together exactly those orbits meeting this plane. Their union on the unit spinor sphere is the arrangement $F=\bigcup_h\{q:h\cdot q=0\}$, with $h$ ranging over the twelve Hurwitz unit rays. Indeed the scalar coordinate of $Lq\bar R$ is $\langle\bar L R,q\rangle$. Each orbit outside $F$ remains one class.
+
+The twelve walls form the $D_4$ reflection arrangement. The orthogonal change of frame with columns $(e_1\pm e_2)/\sqrt2,(e_3\pm e_4)/\sqrt2$ sends the standard $D_4$ unit roots to the eight coordinate units and sixteen half-units. Reflection in the wall normal to $h$ is $q\mapsto-h\bar qh$. The product of two such reflections belongs to the bilateral Hurwitz group $G$. Thus the even Weyl subgroup $W^+$ of order 96 lies in $G$ of order 288. The full Weyl group acts simply transitively on the 192 open chambers. The even subgroup has two chamber orbits, and its index-three overgroup $G$ preserves their two types because it normalizes $W^+$ and the quotient has order three. The stabilizer of any one chamber in $G$ has order three. It fixes the central wall normal and cycles the three outer wall normals of the $D_4$ diagram. The simultaneous sign change of all four coordinates lies in $W^+$, so these types also apply to projective rays.
+
+Fix one reference chamber for each type and take the unique $W^+$ movement to it. Write $c$ for the central wall coordinate and $a_1,a_2,a_3$ for the outer wall coordinates in cyclic order. Set $m=(a_1+a_2+a_3)/3$, $z=a_1+\omega a_2+\omega^2a_3$, and $\omega=e^{2\pi i/3}$. The type and $(c,m,z^3)$ determine exactly the native orbit. Its projective size is 144 when $z\ne0$ and 48 when $z=0$. The cube multiplies three cyclic comparison gaps, so $\min_j|z-\omega^j z'|\le|z^3-z'^3|^{1/3}$. The inverse exponent is sharp near the threefold fixed locus. On the unit sphere take two small transverse perturbations with equal magnitude and phase difference $\pi/3$ at an interior fixed point. Their $c,m$ agree and the cubic difference has order the cube of the quotient separation. A direct readout $z^3/|z|^2$, extended by zero, instead measures cyclic chord distance to factors between one and three. For nearest relative phase $\Delta\in[0,\pi/3]$ it compares $\sin(3\Delta/2)$ with $\sin(\Delta/2)$, retaining the two radii. [Chamber proof and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309115000)
+
+Give the unit spinor carrier its round path length and charge zero for the identifications. With $\delta(q)=\arcsin\min_h|h\cdot q|$, its quotient distance is
+
+$$
+d([q],[p])=\min\left\{\min_{g\in G}\arccos(q\cdot gp),\ \delta(q)+\delta(p)\right\}.
+$$
+
+The two terms are the usual finite-group orbit distance and the shortest route through $F$. In a reference chamber the four wall readings give the minimum defining $\delta$. For points of the same type, the usual orbit term reduces to the three cyclic comparisons in the target chamber. Reflect an orbit point across any violated inward wall. Its inner product with the target increases strictly. The finite Weyl orbit makes this process end in the target chamber, and even parity preserves its native orbit. For opposite types the quotient distance equals $\delta(q)+\delta(p)$, because every arc between their representatives meets $F$. [Exact sphere quotient distance](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309176220)
+
+Removing the merged point leaves two copies of $\mathbb R^3$. The logarithms of $a_i/c$ give three real coordinates, and the chamber stabilizer fixes their mean and rotates their two-dimensional difference plane. Dividing this plane by its threefold rotation leaves a plane by tripling the polar angle. Restoring the merged point gives the wedge of two three-spheres. Its $r$-ball at the merged point needs $\Theta(r^{-2})$ balls of radius $r/2$. A fixed number of normal layers of an $r$-net on the twelve walls gives the upper bound. For the lower bound push a regular two-dimensional wall patch with trivial stabilizer to distance $3r/4$ from the wall. An $\Omega(r^{-2})$-point separated grid there has pairwise ordinary orbit distance greater than $r$, while its shortcut through the wall costs $3r/2$. Thus finite-dimensional Euclidean coordinates cannot give a bi-Lipschitz readout near the merged point in the round quotient metric. [Topology and covering estimate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309272400)
 
 ## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
 
@@ -412,3 +696,21 @@ Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound. Equali
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 
 See the corresponding appendix section on [The Gram determinant measures direct and folded tangent transport](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport).
+
+## Signed transport at a prescribed square clock in the rational normal chart {#ou-dyadic-square-clock-joint}
+
+**`MODEL`** Use a common rational raw norm shell, a fixed signed frame, and a small convex cap in the regular normal chart of the actual body. Keep all stereographic coordinates in $2^mR^3$, where $m\ge1$, $R=\mathbb Z_{(2)}$, and $p(u)=(1-|u|^2+2u)/(1+|u|^2)$. Let $d=2^{2m+1}$. The clock is the product $C^2$ of positive edge overlaps for the listed normal vertices, with $C\in\mathbb Q\cap(0,1)$.
+
+**`ARGUED`** The signed endpoint $g$ and that clock are jointly attainable exactly when
+$$
+g=\pm(1+k)/\sqrt{1+|k|^2},\qquad k\in 2^{2m}R^3,\qquad C\equiv\pm1\pmod{dR}.
+$$
+Indeed the overlap from $p(2^m A)$ to $p(2^m W)$ is congruent to $1-d|A-W|^2$ modulo $2dR$. Around a closed cycle the correction sums to zero modulo two. Thus $C^2\equiv1$ modulo $2dR$, which is equivalent to the stated condition on the odd root $C$. For signed transport, radial triangulation uses the positive normalized factor $1+u\cdot w+u\times w$ of each oriented fan. The stated class of tangent ratios is a group, since the scalar of $(1+k)(1+\ell)$ is the unit $1-k\cdot\ell$ and the imaginary part is in $2^{2m}R^3$.
+
+For sufficiency, an orthogonal fan $u\cdot w=0$ gives ratio $u\times w$ and square overlap product $(c_uc_w)^2$, with $c_u=(1-|u|^2)/(1+|u|^2)\equiv1\pmod{dR}$. Each sufficiently small target ratio can be attained with one or two such fans. For $k=2^{2m}K\ne0$, write $K=2^sH$ with an odd coordinate. Choose $A\perp H$ by solving one coordinate with an odd coefficient. Choose $A$ with one odd coordinate at a position where $H$ is even, or two odd coordinates if all of $H$ is odd. The free coordinates, in their chosen residue classes, are dense over the reals. Put $U=K\times A/|A|^2$. It lies in $R^3$ except when $K$ is all odd. The pair $u=2^mA,w=2^mU$ can be as close as needed to real perpendicular vectors of norm $\sqrt{|k|}$ and gives the exact cross $k$. In the all-odd case, factor off a real-small target of ratio $2^{2m}e_1/M$ for an odd $M$. The remainder has one even coordinate in its scaled residue and uses the first construction. Both fan clocks tend to one as the desired real residual tends to identity.
+
+The allowed signed ratios are real dense on the signed quaternion sphere. By splitting a real path into small pieces and approximating its interior points in this exact ratio group, every allowed $h$ has a finite cap path. The chart vertices themselves form a subgroup of rational unit quaternions, with scalar $1$ modulo $dR$ and vector in $2^{m+1}R^3$. An acute side $X\to Xp(b)$ admits arbitrary fine exact subdivisions $Xp(sb)$ with increasing $s\in R$. Along the same side these subdivisions preserve the signed transport and actual arclength. Their summed log overlaps tend to zero. Choose $h$ close to a real signed square root of $g$. Traverse a highly refined exact path for $h$ twice, then the small orthogonal fans for the exact residual $gh^{-2}$. This reaches $g$ with positive square clock root $B$ as close to one as needed and $B\equiv1\pmod{dR}$.
+
+It remains to pad the ratio $C/B<1$ by an identity route. For a positive residue root, factor it into acute radial overlaps $c_i=1-d\delta_i$ and retrace each side. The scaled norm square of the corresponding tangent is $\delta_i/(1-2^{2m}\delta_i)$. Modulo eight this can be chosen from $1,2,3,5,6$, which is sufficient for representation by three squares with odd denominator. There are five permitted residue classes for $\delta_i$, and their two-fold sumset is the full residue ring. The $\delta$ residue is additive on products. Pick factors close to equal, fix the residues, and adjust the final overlap by division. For a negative residue root first add a small collinear identity triangle $1,p(u),p(-u),1$ with overlaps $c,2c^2-1,c$ and exact positive root $cs$. Set $v=(d+1/M)/2^{2m}$ with $M$ large and $M\equiv1\pmod8$. The conic parameters $c=(v^2-2v+2)/(v^2-2)$ and $s=(-v^2+4v-2)/(v^2-2)$ give $s^2=2c^2-1$, radial norm residue $1$ or $5$ as above, and $cs\equiv-1\pmod{dR}$. They approach one in the real topology, so the remaining positive-class padding is available. The whole signed endpoint and prescribed clock are exact.
+
+Under the persistent RH mark calibration the same logged clock gives the same scalar $e^{-\kappa\lambda \tau}$ with $\tau=-2\log C$ for each of these different signed endpoints. Equality of physical duration at fixed speed is a separate arclength constraint. The construction uses rational raw normals on a common shell and the regular inverse Gauss image of each actual arc.
