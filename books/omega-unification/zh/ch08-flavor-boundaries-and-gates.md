@@ -128,15 +128,15 @@ $$
 
 同一希格斯同时作用于多个部门，还可以分离右手配对与左手谱线的变化。在十九点壳的局部点乘模型中，固定共同夸克左轻模、各右轻模及带电轻子矩阵。取一套只劈裂上型的归一背景，另取一条只劈裂下型的归一背景路径。两处劈裂共用左本征线，两型旧质量始终与各自的平面谱分离。手工构造给出下型右投影的恒定重叠 $169/610$，上型右投影的重叠则连续走过 $[0,1]$，从反向重合变为同向重合。若把参与汤川乘积的两条轨道上的中性振幅限制在第一套背景的中性复直线上，此构造的上型重叠只能取 $1/1090$。壳算符和希格斯势如何选取这些剖面仍是动力学问题。 [逐站构造与复算](appendix-a.md#sec-ou-appa-dynamical-flavor-checks)
 
-在同一两方向模型中，即使两处劈裂左轴不同，也可用对侧端点的左质量线作分析线，直接测出一侧的右标记重叠（手工推导）。在待测部门用二重端的酉因子识别左右平面，令其二重块为 $sI$、劈裂块为 $C$。写 $A=CC^\dagger$，其两枚平方质量为 $\alpha>\beta>0$，较大根投影为 $P$。取 $Q$ 为对侧部门在本部门二重端的较大左质量投影，记 $a_Q=\operatorname{tr}(QA)=\beta+(\alpha-\beta)\operatorname{tr}(QP)$。两个背景各用实际劈裂部门的较大左线标记，故待测重叠为 $\kappa=(\operatorname{tr}(QC^\dagger C)-\beta)/(\alpha-\beta)$。
+在同一两方向模型中，即使两处劈裂左轴不同，也可用对侧端点的左质量线作分析线，直接测出一侧的右标记重叠（手工推导）。在待测部门用二重端的酉因子识别左右平面，令其二重块为 $sI$、劈裂块为 $C$。写 $A=CC^\dagger$，其平方质量为 $\alpha>\beta>0$，较大根投影为 $P$。取 $Q$ 为对侧部门在本部门二重端的较大左质量投影，令 $q=\operatorname{tr}(QP)$。每个背景都用当端实际劈裂部门的大根线作标记。记 $A_0=A-(\operatorname{tr}A)I/2$，其余去迹矩阵同样记号。
 
-以 $Y_z=sI+rzC$ 作相干探针，$r>0$、$|z|=1$，上型使用共轭的物理系数。统一乘回探针归一所用的背景范数平方。在 $z=1,i$ 读取平面谱和即可标定 $\tau=\operatorname{tr}C$，因为谱和为 $2s^2+r^2(\alpha+\beta)+2sr\operatorname{Re}(z\tau)$。二维伴随矩阵满足 $\operatorname{adj}C=\tau I-C$，对其取右 Gram 得 $C^\dagger C=\overline\tau C+\tau C^\dagger+(\alpha+\beta-|\tau|^2)I-A$。若 $\tau\ne0$，取 $z=\overline\tau/|\tau|$，一次读取 $m=\operatorname{tr}(QY_zY_z^\dagger)$ 即得
+用 $Y_z=sI+rzC$ 作相干探针，其中 $r>0$、$|z|=1$，上型使用共轭的物理系数。将平方质量及投影能量乘回归一所用的背景范数平方。由 $z=1,i$ 的谱和 $2s^2+r^2(\alpha+\beta)+2sr\operatorname{Re}(z\tau)$ 求得 $\tau=\operatorname{tr}C$。由 $\operatorname{adj}C=\tau I-C$ 得 $C^\dagger C=\bar\tau C+\tau C^\dagger+(\alpha+\beta-|\tau|^2)I-A$。因此 $\kappa=(\operatorname{tr}(QC^\dagger C)-\beta)/(\alpha-\beta)=1-q+2\operatorname{Re}(\bar\tau\operatorname{tr}[C(Q-I/2)])/(\alpha-\beta)$。
 
-$$
-\kappa=\frac{|\tau|(m-s^2-r^2a_Q)/(sr)+\alpha-|\tau|^2-a_Q}{\alpha-\beta}.
-$$
+若 $\tau\ne0$，取 $z=\bar\tau/|\tau|$，读取 $m=\operatorname{tr}(QY_zY_z^\dagger)$，便有 $2sr\operatorname{Re}(z\operatorname{tr}(QC))=m-s^2-r^2[\beta+(\alpha-\beta)q]$。探针补平面为单谱时，可用两枚平方质量和较大质量线与 $Q$ 的带标签重叠取得 $m$。若 $\tau=0$，直接得到 $\kappa=1-q$。
 
-若 $\tau=0$，则 $\kappa=1-\operatorname{tr}(QP)$。探针补平面是单谱时，可由其两枚平方质量和大根左线与 $Q$ 的带标签重叠计算 $m$。这一读数依赖跨背景左质量线及相干系数的标定。共同壳作用如何提供这种标定仍待推导。
+若仪器在每次制备只比较同一次的两条左质量线，仍可用两份相干振幅档同时恢复两侧重叠（手工推导）。固定两条线性独立的单位希格斯方向 $h_0,h_1$ 与两型响应。通过各自二重端的酉因子识别平面后，$h_0+rz h_1$ 给出线性侧 $sI+rzT$ 和共轭线性侧 $B+ru\bar z I$，其中 $s,u>0$。令 $A=TT^\dagger$、$D=BB^\dagger$，端点谱隙 $\Delta_A,\Delta_D>0$ 和跨端大根重叠 $q=\operatorname{tr}(P_AP_D)$ 须标定。对探针的左格拉姆矩阵 $H,K$，乘回归一因子后的两谱隙 $g_H,g_K$ 与同次带标签重叠 $p$ 给出 $M=\operatorname{tr}(H_0K_0)=g_Hg_K(p-1/2)$。各相位都须能区分旧线和两枚正的单谱平面质量。
+
+取两个不同正幅度 $r$，各在 $z=1,i,-1,-i$ 读谱和与 $M$。对四值取 $\frac14\sum_z\bar z(\cdot)$，谱和给出 $rs\operatorname{tr}T$ 与 $ru\operatorname{tr}B$。展开 $M$ 后，同一平均除以 $r$ 给出 $s m_T+r^2u m_B$，其中 $m_T=\operatorname{tr}(TD_0)$、$m_B=\operatorname{tr}(A_0B)$。两档相减先求 $m_B$，回代再求 $m_T$。用 $Q-I/2=D_0/\Delta_D$ 代入前式，线性侧重叠为 $1-q+2\operatorname{Re}(\overline{\operatorname{tr}T}\,m_T)/(\Delta_A\Delta_D)$，另侧将 $T,m_T$ 换成 $B,m_B$。谱积可省，两种共轴标签 $q=0,1$ 也包含在内。共同壳作用如何提供相干制备与跨端标定仍待推导。
 
 若两轨各自保有中性振幅，而两个背景都只允许同一个非零希格斯荷，右手配对的可达范围会缩小（手工推导）。在两轨有效点乘模型中，固定共同的可逆对角左腿及各部门的可逆对角右腿。令各轨响应为 $c_{r,0}I+c_{r,k}S^k$，其中 $Se_j=e_{j+1\bmod 3}$，上型取伴随核。两个背景都保持第零字符的旧左右配对，旧质量为正且与平面谱隔离。两部门在不同背景劈裂，所有平面质量均为正，未劈裂端为二重值。
 
