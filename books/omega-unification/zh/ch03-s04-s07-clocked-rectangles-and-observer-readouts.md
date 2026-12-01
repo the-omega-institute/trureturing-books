@@ -776,7 +776,7 @@ $$
 
 ### 背景点击会怎样改变两种联络的可辨性？ {#clock-ou-rotation-background-clicks}
 
-`MODEL` 取固定的零假设参数 $0<\lambda<1,\ \lambda\ne1/2$。对每个已知弧长 $c$，固定两条镜像路线的顺序和带标号的定向初始标架。在测量前将参考装置设为该参数预测的 $R_\lambda(c)$。比较器读出实际相对旋转与预设值之差，即 $R_\lambda(c)^{-1}R_{\rm actual}(c)$ 的主转角。若实际联络参数为 $\lambda$，输入的转角差为零。若为 $1-\lambda$，输入完整带标号标架与参考的距离 $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$，其中 $a=2\lambda(1-\lambda)|2\lambda-1|$。这个读数需要方向参考。只测两条路之间的无符号转角，会给出完全相同的结果。在前面的零点谱检测器中，每轮重新制备，取固定增益 $g>0$。由临界线上的三角窗尖点，备择参数产生信号点击的概率为
+`MODEL` 取固定的零假设参数 $0<\lambda<1,\ \lambda\ne1/2$。对每个已知弧长 $c$，固定两条镜像路线的顺序和带标号的定向初始标架。在测量前将参考装置设为该参数预测的 $R_\lambda(c)$。比较器读出实际相对旋转与预设值之差，即 $R_\lambda(c)^{-1}R_{\rm actual}(c)$ 的主转角。若实际联络参数为 $\lambda$，输入的转角差为零。若为 $1-\lambda$，输入完整带标号标架与参考的距离 $\Delta=d_{\rm rot}(R_\lambda,R_{1-\lambda})\sim a c^3$，其中 $a=2\lambda(1-\lambda)|2\lambda-1|$。这个读数需要方向参考。只测两条路之间的无符号转角，会给出完全相同的结果。在[分辨缩小弧段的零点谱检测器](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts)中，每轮重新制备，取固定增益 $g>0$。由临界线上的三角窗尖点，备择参数产生信号点击的概率为
 $$
 p=(1-F(g\Delta))/2\sim\frac{3ga}{2\eta Z}\,c^3\log(1/c).
 $$
