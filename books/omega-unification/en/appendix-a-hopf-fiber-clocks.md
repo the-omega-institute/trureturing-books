@@ -293,6 +293,31 @@ With three queries across the two endpoints, this rule can make an endpoint's on
 
 At the noise boundary there is a common transcript for every possible tag. Use the same hidden word and one initial $q_0$. Compare $q_D=q_B=q_0$ at phase zero with $q_D=q_0e^{-i\alpha/4}$ and $q_B=q_0e^{i\alpha/4}$ at phase $\alpha$. Each ideal report changes by a spatial rotation of magnitude $\alpha/2$ about the same registered axis, so the Euclidean difference is at most $2\sin(\alpha/4)$. Its midpoint is a valid report for both hypotheses when $\eta\ge\sin(\alpha/4)$. Their sine and full phases differ, proving the threshold even with arbitrarily many repeat exposures. The resulting signed value can be passed to the calibrated fixed RH Fejér readout when its independent zero law and lag command are available.
 
+## Distinguishing radii with one probe after a hidden native word {#ou-hidden-word-radius-probe}
+
+`MODEL` Under classical RH, the Cayley radius of every actual nontrivial zero is one. Compare its horizontal outer semicircle with a transverse calibration trajectory at radius $R$, writing $c=(1-R^2)/(1+R^2)$ with $0<|c|<1$. Each preparation may have its own fixed native word of arbitrary length, constant initial fiber phase, and unknown fixed spatial rotation. The instrument records the full spherical direction of a unit probe $v=(v_1,v_2,v_3)$.
+
+`ARGUED` Conjugation by a native right trigram acts by a signed permutation of the coordinate axes. Any right word retains this property, and some such word sends any given coordinate axis to the $i$ axis. Let $a$ be the resulting axial component of the probe and $B=\sqrt{1-a^2}$ its transverse length. The worst-case transverse length over all hidden words is therefore
+
+$$
+\min B=\sqrt{1-\max_j v_j^2}\le\sqrt{2/3}.
+$$
+
+Equality holds precisely when all three coordinates have absolute value $1/\sqrt3$, corresponding to a probe mounted along a body diagonal of the cube.
+
+Put $s=\sqrt{1-c^2}$ and $\psi=\delta+c\phi$, where $\delta$ is the constant initial phase. Before the fixed spatial rotation, the three direction components of the calibration trajectory satisfy
+
+$$
+\begin{aligned}
+n_i&=ac-Bs\cos\psi,\\
+n_j+\mathrm i n_k&=e^{\mathrm i\phi}[\mathrm i as+B(\sin\psi+\mathrm i c\cos\psi)].
+\end{aligned}
+$$
+
+When $B>0$, the coefficients of frequencies $1+c$ and $1-c$ in the horizontal complex coordinate are $\mathrm i B(c-1)e^{\mathrm i\delta}/2$ and $\mathrm i B(c+1)e^{-\mathrm i\delta}/2$, respectively. Both are nonzero. Any affine plane equation with a nonzero horizontal normal component thus contains the uncancelled highest frequency $1+|c|$. A purely axial normal cannot give a constant plane reading either, since $Bs>0$. The calibration trajectory is therefore noncoplanar, whereas at $c=0$ the constant value of $n_i$ places the trajectory in a plane. Fixed spatial rotations preserve this distinction.
+
+Take nine exposures at $\phi=m\pi/8$, $m=0,\ldots,8$. Any affine plane equation involves only frequencies $0,\pm c,\pm1,\pm(1+c),\pm(1-c)$. After combining coincident frequencies, at most nine distinct frequencies remain. Their nodes $e^{\mathrm i\omega\pi/8}$ are distinct because every frequency lies in $(-2,2)$. Taking as many initial exposures as there are nodes gives an invertible Vandermonde matrix. Hence if the nine exact photographs are coplanar, the entire trajectory must be coplanar. Every probe off the three native coordinate axes guarantees $B>0$ uniformly over hidden words, and a body diagonal maximizes this transverse-length guarantee. [Derivation for hidden native words and nine exposures](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300152336)
+
 ## How much uncertainty does one Hopf direction leave in a signed comparison? {#ou-fiber-clock-signed-score-interval}
 
 `ARGUED` Fix the reference imaginary axis $i$. Keep only $H_i(p),H_i(q)$ for two unit spinor preparations $p,q$, and let $\beta\in[0,\pi]$ be the angle between the two base directions. The signed AXIOM-Ω score is $K=(1+\langle p,q\rangle)/2$. Write the relative spinor as $\bar p q=w+xi+yj+zk$. The dot product on the base is $\cos\beta=2(w^2+x^2)-1$. Moving $q$ on its fiber by right multiplication by $e^{ti}$ preserves the two recorded directions and changes the signed overlap to $w\cos t-x\sin t$. Thus for the given pair of directions the attainable scores form exactly the interval
