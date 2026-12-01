@@ -276,6 +276,30 @@ $$
 
 括号内的量在零与 $2n^{-1/2}$ 之间，对整数 $X\ge2$ 的截尾至多为 $4(\log X+2)/\sqrt X$。对任意给定 $b>0$，取 $M=\lfloor b/(2\pi)\rfloor$ 即足够。在上述按幂分离的方法中，少取一项会使剩余核在无穷远与非零常数乘 $n^{-p}$ 等价，其中 $p\le1$；由素数定理，这时带 $\Lambda(n)$ 的剩余和不绝对收敛。由此可按增益选择适用的素数平滑公式。
 
+<a id="ou-native-bridge-trace-spectrum-recovery"></a>
+
+**面积读数的完整增益曲线保留了哪些零点信息？** 设 $Z_b$ 是[闭桥面积的零点谱迹](#ou-native-bridge-weil-prime-trace)，按重数计入正负两种高度。每个所需增益 $kb$ 都可使用[全增益素数公式](#ou-native-bridge-weil-critical-band)，取 $M=\lfloor kb/(2\pi)\rfloor$ 个欧拉项和相应的收敛余项。对 $b>0$，令 $H(b)=Z_b/(4b)$、$G(b)=\sum_{\gamma>0}\gamma e^{-b\gamma}$。将 $1/\sinh(b\gamma)$ 展为奇数倍指数的级数，得
+
+$$
+H(b)=\sum_{k\ge1,\ k\ {\rm odd}}G(kb),\qquad
+G(b)=\sum_{k\ge1,\ k\ {\rm odd}}\mu(k)H(kb).
+$$
+
+`ARGUED` 第一式右侧各项为正。第二式取普通算术莫比乌斯函数 $\mu$，对每个奇数倍的系数使用 $\sum_{d\mid n}\mu(d)=\mathbf1_{n=1}$。绝对收敛来自首个正纵坐标 $\gamma_1>0$ 及指数衰减。更具体地说，若已知 $0<a\le\gamma_1$、$b\ge b_0>0$，那么 $H(kb)\le H(b_0)e^{-a(kb-b_0)}$。只取 $k=1,3,\ldots,2J-1$ 所遗漏的绝对值至多为
+
+$$
+H(b_0)\frac{\exp[-a((2J+1)b-b_0)]}{1-e^{-2ab}}.
+$$
+
+由所有增益的精确谱迹得到 $G$ 后，首个正高度及其重数 $m_1$ 分别为
+
+$$
+\gamma_1=-\lim_{b\to\infty}\frac{\log G(b)}b,\qquad
+m_1=\lim_{b\to\infty}\frac{e^{b\gamma_1}G(b)}{\gamma_1}.
+$$
+
+这是因为乘 $e^{b\gamma_1}$ 后，第一组贡献恰为 $m_1\gamma_1$，更高的零点贡献由收敛的指数和控制并趋零。扣除 $m_1\gamma_1e^{-b\gamma_1}$，同样的两步恢复下一个不同的高度和重数。对有限 $b$，$G(2b)/G(b)$ 是 $e^{-b\gamma}$ 的正权平均，故 $-\log(G(2b)/G(b))/b$ 给出 $\gamma_1$ 的上界。逐个恢复使用了全部增益的精确函数；两条截断曲线的有限精度符合，只能按实测误差与截尾界比较。
+
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
 
 标定范围有界时，锐常数随之改变。若只在 $x+y\le L$ 上已知同一误差界，其中 $L>0$，则在 $[0,L]$ 上有 $|f(x)-xf(L)/L|\le2\varepsilon$。对 $0\le r<L$，把 $nL+r$ 处的函数值延拓为 $nf(L)+f(r)$。相加后越过 $L$ 的整数倍时，按距 $L$ 的余量切分其中一个加数，即可两次应用原误差界。延拓所得非负函数的拼接误差至多为 $2\varepsilon$，极限斜率为 $f(L)/L$。取 $L=\varepsilon=1$，对 $x>0$ 令 $f(x)=2\lceil Mx\rceil-1$，其中 $M$ 为正整数，另令 $f(0)=0$。其拼接误差至多为一。在略大于 $1-1/M$ 处，与端点标定之差可随 $M$ 增大逼近二。若可用全范围选择斜率，最小一致误差的锐界为 $\varepsilon$。这些结论都要求误差界在相应连续范围内的所有双弧组合上一致成立。 [有限范围内的拟合](#ou-clock-free-finite-calibration)
