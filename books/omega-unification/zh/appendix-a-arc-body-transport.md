@@ -309,6 +309,36 @@ $$
 
 `MODEL` 可另将有向读数 $y$ 配准为素数窗心 $t(y)=\log[(19683/2401)(1+y/64)]$。在正半轴上读 $W(y)=\sum_{n\ge2}\Lambda(n)K(\log n-t(y))/\sqrt n$。核在 $15/16\le e^v\le17/16$ 内取 $K(v)=(1-(16(e^v-1))^2)^6$，其余处取零。对 $-1\le y\le1$，窗内只有 $8=2^3$，加权窗值随 $y$ 严格递减。`CERT` 取 $(\cos r,\sin r)=(99/101,20/101)$ 的那一对镜像初态，误差前的读数为 $y=\pm324/6565$，相应窗值相差 $0.012192358$ 至 $0.012192359$ 个原加权单位。临界球帽 $r=\theta$ 的零误差末态碰撞给出同一个窗心。由[经典黎曼猜想的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写成 $\rho=1/2+i\gamma$，其中 $\gamma\in\mathbb R$。因此显式公式中的归一化因子 $e^{(\rho-1/2)t}=e^{i\gamma t}$ 为纯相位。这里的数值界由素数侧直接求和，体面输运也可独立推得。把同一台仪器的读数接到窗心所需的配准仍是物理输入。[输运、取等与实际素数幂的复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306091657)
 
+## 隐藏门地址时的单端点击 {#ou-transport-hidden-port-clicks}
+
+`MODEL` 固定单位球面上的三个顶点 $e_1$、$(\cos(rx),\sin(rx),0)$ 和 $(\cos(rx)\cos x,\sin(rx)\cos x,\sin x)$，其中 $r>0$ 固定、$x\downarrow0$。比较沿两腿的直角折路与连接首末点的短弧。将沿各路的切向平行输运扩展为同时携带单位球面法向的三维旋转。在上述固定坐标系中，以旋转矩阵各表项的平方为条件转移概率，输入为列，输出为行。每一块各取两个独立均匀的三循环标号，一个重排输入，另一个重排输出。块内各次制备在给定地址后相互独立，观察者选择一个输入端并取得一个输出端的点击。块与块之间重新抽取地址。单次点击在两路上都是均匀的。若完整记录一个地址下的九个精确概率，则折路有一个零表项，直路全正。[精确转移表](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304783614)
+
+`ARGUED` 对一块 $m$ 次点击，记 $H_m^2=1-\sum_y\sqrt{P_D(y)P_B(y)}$。两次点击若给出不同的循环偏移，只知道至少有一次稀有跳转。在三次或更多点击中，若只有一个观测偏移偏离众数，首阶由一次异常跳转贡献；众数给出公共偏移，由此可读出跳转方向。给定另一潜在偏移时，至少需要两次稀有跳转。这种解释可给记录概率贡献 $O(x^4)$，但其在两路间的概率差仅为 $O(x^6)$。具体地，每个方向的跳转概率首项为 $(1+r^2)x^2/3$，两路在这两个方向的差分别为 $5r^2x^4/12$ 与 $-7r^2x^4/12$。两次点击将两项相加后平方，三次及以上能分别平方再相加。用稀有读数质量 $q$ 和差 $\delta=o(q)$ 的贡献 $\delta^2/(8q)$，可得每次点击的首项
+
+$$
+\lim_{x\downarrow0}\frac{H_m^2}{m x^6}
+=\frac{r^4}{192(1+r^2)}
+\begin{cases}1,&m=2,\\37,&m\ge3.\end{cases}
+$$
+
+这里 $m\ge2$ 固定，输入端可按此前的点击确定性地选择。每块若只有一次点击，每次重新抽取的地址都给出均匀输出，任意多个这样的独立块仍无法辨路。对于给定的非平凡辨识水平，独立块所需总点击数因而与 $x^{-6}$ 同阶。[固定块长的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304887337)
+
+若同一地址能保持更久，在每个输入端取 $L$ 次且 $Lx^2\to c>0$。用输出端减输入端的众数估计公共偏移，再检测三个指定方向的跳转是否均出现，得到
+$$
+\liminf_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}\ \ge\
+\frac{r^2}{24}(1-e^{-cr^2})(1-e^{-c}).
+$$
+在直路上，两个较强方向各出现至少一次的概率分别趋于 $1-e^{-cr^2}$、$1-e^{-c}$，第三个方向每块只以 $cr^2x^2/4+o(x^2)$ 出现。以真实偏移为准时，折路的第三个方向缺失。若由众数估计偏移，有限块也可能误报三种转移均已出现；在 $Lx^2\to c$ 的标度下，错判概率比 $x$ 的任意正次幂衰减得更快。反过来，即使给出地址，单次点击的条件总变差也至多为 $\sin^2(rx)\sin^2x$。逐次耦合所有匹配历史，$N=o(x^{-4})$ 时总变差趋于零。于是按这套制备规则，达到固定辨识度所需的总点击数与 $x^{-4}$ 同阶。[逆二次保持时长与样本数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304958627)
+
+等腿 $r=1$ 时，还能求出保留完整块的系数。记 $u=1-e^{-2c}$、$s=2c/(e^{2c}-1)$，令 $K=1+\operatorname{Binomial}(2,s)$ 且 $J\mid K\sim\operatorname{Binomial}(K,1/2)$。三个无向边都出现时，较弱的那条在首阶只出现一次。另两条的总点击数各趋向均值 $2c$ 的泊松分布，给定非空时只出现一次的概率正是 $s$。在 $K$ 条只出现一次的边中，$J$ 条方向为折路所容许，两路记录的首阶概率比为 $P_B/P_D=4J/K$。于是
+$$
+\lim_{x\downarrow0}\frac{H_{\rm block}^2}{3Lx^4}
+=\frac{u^2}{12}\,\mathbb E[(1-2\sqrt{J/K})^2].
+$$
+取 $c=1/4,1,3$，分别保留已知地址下均匀轮询系数 $1/12$ 的 $7.7823\%,57.1172\%,98.2811\%$。先取小弧极限，再让 $c$ 增大，保留比例趋于一。[等腿极限与有限计数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305023713)
+
+`MODEL` 若探测器在每次点击时独立读错，以概率 $q$ 分别报告另外两个端口，单个概率 $p$ 就变为 $q+(1-3q)p$。固定 $c>0$，在 $0\le q\le q_0<1/3$ 时，等腿完整块的每次点击平方赫林格距离与 $x^8/(q+x^4)$ 同阶。于是当误读率有固定正下界时，总点击数升至 $x^{-8}$ 量级。若 $q/x^4\to\lambda<\infty$，上式的系数变为 $u^2\mathbb E[(\sqrt{\lambda+1/4}-\sqrt{\lambda+J/K})^2]/3$，在 $\lambda=0$ 恢复无背景公式。[独立误读下的区间和极限](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7305278182)
+
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit-transport}
 
 `ARGUED` 在四元数圆单位 $S^3$ 上取三个单位点 $x,y,z$，相邻点对及端点对均非对跖。记 $u=x\cdot y$、$v=y\cdot z$、$w=x\cdot z$。将切空间用共用的左平移标架坐标化，比较从 $x$ 直达 $z$ 与经过 $y$ 的实际最短弧 Levi-Civita 平行输运。它们的单位旋子之间的投影保真度具有精确损失
@@ -429,3 +459,20 @@ $\xi$ 足够小时，下端控制损失，给出 $\sqrt{8\xi}+O(\xi^{3/2})$。�
 以半长为 $r$ 的弧上三个独立均匀端点作参考，对三项谐波的平均逐坐标中心化并用其上确界归一。取正负两种倾斜密度，强度 $0<c<1$，三组成对边缘均保持原样。全失败率分别为 $(8+c)r^6/45+O(r^8)$ 和 $(8-c)r^6/45+O(r^8)$，两率之比趋于 $(8+c)/(8-c)$。对于保持交换、共同转动与反射对称的固定光滑读数，低于六阶的项都由成对边缘决定。若制备之初选定一个端点，可保留四阶三点项。在已可交换的制备上事后指定端点，两种读法的期望仍与循环平均一致。[圆弧上的三体谐波、锐六阶与读数比](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313124445)
 
 在预先指定端点的实验中，制备时让首两点对称，并给第三点一个固定角色。参考角独立均匀分布于 $[-r,r]$，其中 $0<r\le\pi/8$。令 $m=\sin(4r)/(4r)$、$U(t)=\sin(2t)/\sin(2r)$、$V(t)=(m-\cos(4t))/(1-\cos(4r))$。由于 $U,V$ 均值均为零，密度 $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ 保持每一组两点边缘。令 $d_{ij}=2\kappa_{ij}-1$，用同组三点的三个平方重叠可读得 $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$。两种制备的 $H$ 均值相差 $(256c/405)r^4+O(cr^6)$。共同转动整段圆弧保持 $H$。 [指定端点的制备与有限半径计算](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
+
+## 太极子弧的霍普夫相位与超长 {#ou-taiji-subarc-holonomy-excess}
+
+`ARGUED` 采用单位 $S^3$ 的定轴霍普夫联络与[太极 S 分界弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。在图册 $z=2u-1+2iw$ 中，上半弧满足 $|z|^2+\operatorname{Re}z=0$。逆立体投影把它送到余纬 $b=\pi/4$ 的小圆。若用 Cayley 标定，经典 RH [@thm-ou-ch03-imported-rh] 通过 $|(\rho-1)/\rho|=1$ 给出单位图册尺度。
+
+一般取余纬 $0<b<\pi/2$、半经度跨度 $0<d<\pi/2$ 的小圆子弧。记 $c=\cos b$、$s=\sin b$。沿较短大圆弧返回并闭合，返回弧所在过球心的平面给出经度 $\varphi$ 处的余纬 $\tan b_g(\varphi)=\tan b\cos d/\cos\varphi$。按图册定向，霍普夫曲率为单位立体角形式的一半。顺时针绕行时，水平提升给出正相位 $\Phi$。以半径 $r$ 的圆球底空间度量路径长度，单位 $S^3$ 的黎曼浸没有 $r=1/2$。于是
+
+$$
+\Phi=\arctan(c\tan d)-cd,\qquad
+\Delta=2r\bigl(sd-\arcsin(s\sin d)\bigr),
+$$
+
+其中 $\Delta$ 为小圆弧比返回弧多出的长度。两弧之间积分曲率得 $\Phi=\tfrac12\int_{-d}^d(\cos b_g-c)\,d\varphi$。以 $\sin\varphi$ 换元，第一项为 $\arcsin(\sin d/\sqrt{1+\tan^2 b\cos^2d})=\arctan(c\tan d)$。端点单位方向的点积为 $1-2s^2\sin^2 d$，故较短返回弧长为 $2r\arcsin(s\sin d)$。
+
+记 $A=\sqrt{1-s^2\sin^2 d}$，导数比为 $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$。其中 $\cos d/A$ 的导数为 $-c^2\sin d/A^3<0$。两读数在 $d=0$ 都为零，且 $\Delta'>0$，故 $\Phi/\Delta$ 是递减导数比关于 $\Delta'$ 的加权平均。从 $\tan b/r$ 到 $(\pi/2)(1-c)/(2r((\pi/2)s-b))$，该比值严格递减。$d$ 趋零时，两项均按三次消失，$\Phi=cs^2d^3/3+O(d^5)$、$\Delta=rsc^2d^3/3+O(d^5)$。
+
+取 S 分界弧端点 $(u,w)=(1/8,\sqrt3/8)$ 与 $(3/8,\sqrt3/8)$。其底空间单位方向点积为 $27/35$，故 $\tan d=2\sqrt6/9$。相位为 $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$，区间积分将其夹在 $0.0149430072310882017639$ 与 $0.0149430072310882017641$ 弧度之间。反向绕行使相位变号。在以圆球底空间为空间的静态积度量下，若两路共同速度为 $0<v<1$，则坐标时与固有时之差的大小分别为 $\Delta/v$ 与 $\sqrt{1-v^2}\Delta/v$。这些弧长采用底空间的圆度量。此处若使用平面零 $\pi$ 弧长钟，需要换算度量。

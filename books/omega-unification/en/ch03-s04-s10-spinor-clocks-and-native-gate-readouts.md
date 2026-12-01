@@ -749,6 +749,17 @@ For support sizes $(3,3,3)$, use half-integer columns of norm $4$. On each of th
 
 For the smoothed prime-power address law $\mu_X$, use $U_X(r)=(1+\eta_X\chi_4(r))/8$ as the reference, where $\eta_X=W_{\chi_4}/W_0$ is the parity character expectation. The laws have matching parity masses, and $U_X$ is uniform within each parity class. With three distinct pure registrations, $D_P(\mu_X,U_X)\le\operatorname{TV}(\mu_X,U_X)\le3D_P(\mu_X,U_X)$. Parseval and Cauchy–Schwarz also give $\operatorname{TV}(\mu_X,U_X)\le\bigl(\sum_{\chi\notin\{1,\chi_4\}}|\mathbb E_{\mu_X}\chi|^2\bigr)^{1/2}/2$, with the sum over the six remaining characters modulo $16$. [Sharp bound with matching parity and the reference law](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7315081797)
 
+**Inversion with an inexact parity match.** For the same two address laws, let $D$ be the largest report total variation for the design being used, and set $t=|T|/D$ when $D>0$. At fixed $t$, three pure registrations have sharp factor $3+2t$ and the three equal-weight pairs have sharp factor $\max\{4-t/2,3+t\}$. The latter formula comes from expanding the two inverse columns against sign vectors. Each pair of sign vectors gives one affine function of $t$ from the clipped squares and residual diamonds. Comparing these functions gives the two pieces of the bound. The two designs have equal factors at $t=2/5$. If only $0\le t\le\tau\le1$ is known, the sharp factors are $3+2\tau$ and $4$, respectively. When the same probability of choosing the common registration is used in all three rows, the minimum factor is the smaller of these two values, with crossover at $\tau=1/2$. Over all designs with independently chosen row weights, the optimum is bounded below by $\max\{3,(5+3\tau)/2\}$. Each bound uses the $D$ of its own design. [Exact piecewise bound, weight comparison and replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317962620)
+
+Suppose the smoothed prime-power reference uses an estimate $\widehat\eta\in[-1,1]$. Let $\Delta=|\eta_X-\widehat\eta|/2$ and let $\mathcal E_6$ be the Euclidean norm of the six character expectations above. For three pure registrations, write $D$ for the maximum report total variation against this estimated reference. Then
+
+$$
+D\le\operatorname{TV}(\mu_X,U_{\widehat\eta})
+ \le\min\left\{3D+2\Delta,\ \frac12\sqrt{\mathcal E_6^2+4\Delta^2}\right\}.
+$$
+
+The second bound uses the seven Fourier differences against the same reference. If only $|\eta_X-\widehat\eta|\le\epsilon$ is known, the first bound can be written as $3D+\min(\epsilon,2D)$. [Error bound for an estimated reference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317962620)
+
 ## A positive native law that needs eight shots {#ou-native-eight-counts}
 
 `MODEL / CERT` Fix the signed Hurwitz unit group $H$, the seed $q=(2,5,10,20)/23$ and the 288 signed native roots $F=HqH$. Draw $X,Y$ independently from one law on $F$ and retain the signed endpoint $z=XY^{-1}$. At each of $1,i,j,k$, take $K$ conditionally independent signed shots on that same endpoint with positive probability $(1+z_j)/2$. Eight shots per reference recover the signed autocorrelation for every strictly positive root law on this seed. Seven can give identical counts for distinct autocorrelations even at a common small positive fundamental readout.
