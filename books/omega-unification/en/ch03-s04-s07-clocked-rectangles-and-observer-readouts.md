@@ -518,6 +518,25 @@ $$
 
 `CERT` The prime side determines the variance factor. Put $t=2s_*=\log 64+v$, where $0.04178<v<0.04180$. The only prime powers in the window are $64$ and $67$. With the tent $g$ of the preceding section, $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$. Use $\eta=1/20$ and $H(i/2)=8(\cosh(\eta/2)-1)/\eta$. Enclose the integral in the background between $\eta A(t+\eta)$ and $\eta A(t-\eta)$, and bound $Z$ by its retained mass and tail bound above. This gives $-0.0471<F(t)<-0.0466$, so the variance numerator is below $1.000005$. For example, with $100$ independent trials, declaring reuse when $U_{100}\ge0.04382$ has a false-positive probability of at most $5\%$ under pure redraw by the one-sided Chebyshev inequality. This test uses the exact window zero and ideal complex readings from the three exposures.
 
+### How many zero-spectrum readings resolve a shrinking arc? {#clock-ou-tent-cusp-route-sampling}
+
+`ARGUED` Use the signed triangular-window preparation above with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem supplies the ordinates in this computation. For $s\downarrow0$ the full spectrum satisfies
+$$
+1-F(s)=\frac{s}{\eta Z}
+ \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
+ +O_\eta\!\left(s^2\log(1/s)\right),
+$$
+where $\gamma_{\rm E}$ is Euler’s constant. Conjugate pairing extends the expansion to negative delays by replacing $s$ with $|s|$. [Frozen critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)
+
+To derive the coefficient, put $f(x)=(1-\cos x)/x^2$ with $f(0)=1/2$, and $k_s(y)=s^2 f(sy)$. Summing over positive ordinates with multiplicity gives $1-F(s)=4(\eta Z)^{-1}\sum_{\gamma>0}(1-\cos(\eta\gamma))k_s(\gamma)$. The zero count is $N(y)=(y/(2\pi))[\log(y/(2\pi))-1]+O(\log(2+y))$. As $1<e^\eta<2$, the von Mangoldt term in Landau’s fixed-argument formula vanishes, and using the critical line gives $\sum_{0<\gamma\le y}\cos(\eta\gamma)=O_\eta(\log(2+y))$. In Stieltjes integration against $k_s$, both logarithmic error terms contribute $O_\eta(s^2\log(1/s))$. Indeed $f'(x)=O(x)$ near zero and $O(x^{-2})$ at infinity. The remaining integral is $s(2\pi)^{-1}\int_0^\infty f(x)[\log(1/s)+\log x-\log(2\pi)]\,dx$. Integration by parts gives $\int_0^\infty x^z f(x)\,dx=\Gamma(z)\sin(\pi z/2)/(1-z)$ for $0<z<1$. The integral and its derivative extend to $z=0$ by dominated convergence. Its value there is $\pi/2$ and its derivative is $\pi(1-\gamma_{\rm E})/2$. Substitution gives the expansion. [Landau’s fixed-argument formula and the zero count, equations (1.1) and (1.6)](https://www.ford126.web.illinois.edu/wwwpapers/fz.pdf)
+
+`MODEL` In each independent trial draw one signed ordinate for both arms, and let a positive signal difference $\Delta$ produce a click with conditional probability $(1-\cos(g\Gamma\Delta))/2$, at fixed gain $g>0$. At a vanishing difference the ideal detector never clicks. For $\Delta\sim a c^m$ the number $n_\alpha$ of trials required for at least one click with probability $1-\alpha$, $0<\alpha<1$, satisfies
+$$
+n_\alpha\sim\frac{2\eta Z\log(1/\alpha)}
+ {mga\,c^m\log(1/c)} .
+$$
+Indeed the mean click probability is $p=(1-F(g\Delta))/2$, and the no-click probability is $(1-p)^n$. For the reflected routes the initial bearing uses $(m,a)=(1,1)$, the relative parallel transport $(2,1/2)$, and the quarter-route chord $(2,1/4)$. Comparing the projected length of either broken route with the direct one gives $(3,1/12)$. Each comparison requires a gain calibrated in its own units. Under a fixed finite spectral preparation with positive second moment $\mu_2$, the same click probability instead behaves as $\mu_2g^2a^2c^{2m}/4$. The bandwidth and independent trial preparation belong to the detector model.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
