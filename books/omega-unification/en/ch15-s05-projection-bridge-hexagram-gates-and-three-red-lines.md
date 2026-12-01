@@ -396,6 +396,45 @@ For $\alpha,\beta\in\{\chi,\bar\chi\}$ the multiplicity is one, so this partial 
 
 This ancillary lower bound concerns exactly three parallel calls. To estimate a random process law by label frequencies, retain one draw within each trial and redraw independently across trials. These resource counts belong to the ideal access model and give no hardware runtime or performance bounds.
 
+### Optimal worst-case success from zero to three calls {#ou-bilateral-process-minimax-success}
+
+`ARGUED` In the same ideal access model, let $p_k$ be the optimal worst-case probability of identifying the exact process label with at most $k$ ordinary calls. Each trial retains the same unknown process, allowing ordered adaptive known operations and arbitrary finite ancillas. The probability concerns the protocol's measurement randomness, minimized over promised labels, separately from a sampling law for process labels or hardware noise. Its exact values are
+
+| Candidate count $N$ / ordinary calls $k$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $64$ | $1/64$ | $1/4$ | $49/64$ | $1$ |
+| $144$ | $1/144$ | $1/9$ | $25/36$ | $1$ |
+
+Purify and pad any protocol as above, and pull its final readout back to a POVM $\{E_x\}_{x=1}^N$ on the purified outputs. Let $P$ project onto the shared span of all unit outputs $\lvert\Psi_x\rangle$, with $d=\operatorname{tr}P$. Since $\lvert\Psi_x\rangle\langle\Psi_x\rvert\le P$ and $\sum_xE_x=I$,
+
+$$
+\min_x\langle\Psi_x\rvert E_x\lvert\Psi_x\rangle
+\le\frac1N\sum_x\operatorname{tr}\bigl(E_x\lvert\Psi_x\rangle\langle\Psi_x\rvert\bigr)
+\le\frac{\operatorname{tr}P}{N}.
+$$
+
+The uniform prior serves only this upper bound. With no calls $d=1$. One call has four linear coordinates per side, giving $d\le4^2=16$. For two calls the preceding result gives $d\le49$ or $100$, proving every nontrivial upper bound in the table.
+
+Fixed parallel probes and measurements attain these bounds. Partition the twelve native rays into the three four-element classes of the cyclic quotient above, taking its two nonzero classes for the elementary set. Put $m=2$ or $3$, so each side has $N_0=4m$ labels and $N=N_0^2$. For one call use the Bell probe $\Phi$ on each side, conjugated on the right. D.6's normalized Choi vectors form a four-dimensional orthonormal basis within each class. Their $m$ bases therefore have projector sum $mI_4$, a local tight frame of rank four.
+
+For two parallel calls use any purification of the following reduced state of each side's two queried qubits, conjugating both probe and readout on the right,
+
+$$
+R=\alpha P_{\mathrm{singlet}}+\frac{1-\alpha}{3}P_{\mathrm{sym}},\qquad
+\alpha=\frac1{3m+1}.
+$$
+
+The singlet and symmetric irreducible blocks have dimensions one and three, with weights $1/7,6/7$ for the elementary set and $1/10,9/10$ for the full set. For a relative unitary of trace $t$, their characters are $1,t^2-1$, so the local output overlap is $\alpha+(1-\alpha)(t^2-1)/3$. The native coordinates give $t=0$ for distinct labels in the same class and $t=\pm1$ across classes. Thus the Gram matrix has diagonal one, same-class off-diagonal $u=(4\alpha-1)/3$ and cross-class entry $\alpha$. On the within-class zero-sum subspaces its eigenvalue is $1-u=4(1-\alpha)/3$ with multiplicity $3m$. On normalized class-constant vectors every matrix entry is $4\alpha$, giving eigenvalue $4m\alpha$ and $m-1$ zeros. Both nonzero eigenvalues equal $4m/(3m+1)$, so the local outputs form a tight frame of rank $d_0=3m+1$.
+
+For either local unit tight frame $\{\lvert v_x\rangle\}_{x=1}^{N_0}$ with support projection $P_0$, take the fixed measurement
+
+$$
+\sum_x\lvert v_x\rangle\langle v_x\rvert=\frac{N_0}{d_0}P_0,\qquad
+E_x=\frac{d_0}{N_0}\lvert v_x\rangle\langle v_x\rvert+\frac{I-P_0}{N_0}.
+$$
+
+These positive effects sum to $I$ and succeed with probability $d_0/N_0$ for every label. Taking products of the left and right probes and measurements gives $16/N$ for one call and $(7/8)^2=49/64$ or $(10/12)^2=25/36$ for two. Uniform guessing attains $1/N$ with no calls, and the preceding exact identification protocol attains one with three calls.
+
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **Exact `8 + 24 + 32 = 64` Mod-4 Divisibility Split of the 64 Bilateral Hexagram Rotor Gates (`hexagram-mod4-gates-and-red-lines`).** Inside the rotation-vector ball, the central cyan bead marks the identity landing `1 · κ = 1` (`8` pure $d_H = 0$ gates), the six violet axial poles mark `i, j, k · κ = 0` (`24` double-flip $d_H = 2$ solid violet `PASS` arrows, with the default still showing `Qian · Zhen` at `(0, 0, 0, 1) ∈ ℤ⁴`), and the inner magenta cube and shell mark `(±½, ±½, ±½, ±½) · κ = 1/4` (where dragging the amber current-gate handle or bottom rail across the `32` odd-flip gates switches to dashed magenta `BLOCKED` arrows and rings; anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]).
 :::
