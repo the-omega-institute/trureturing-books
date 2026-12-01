@@ -295,6 +295,15 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
+What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$. In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
+$$
+T=\log\frac{1+c^2+2c\cosh h}{1-c^2},\qquad
+\{X,Y\}=\{\sqrt c\,e^{h/2},\,\sqrt c\,e^{-h/2}\}.
+$$
+Indeed $a=(1-c)/\sqrt{(1+X^2)(1+Y^2)}$ and $b=Qa$, while $XY=c$ gives $X^2+Y^2=2c\cosh h$. Thus $Q,T$ recover the unordered pair of absolute slopes. They also give the two first-leg times $(T+\log Q)/2$ and $(T-\log Q)/2$. Signs of the spinor coordinates need separate observations.
+
+The lower boundary $T_0=\log Q$ corresponds to equal slopes and a zero-length leg. Above it, $h$ is the inverse hyperbolic cosine of $((1-c^2)e^T-1-c^2)/(2c)$. If the measured endpoint time has a bounded error, intersect its interval with $T>T_0$ and apply this increasing inverse. If the upper endpoint is at most $T_0$, there is no compatible positive-length route. Otherwise this gives the compatible interval of slope imbalances for real preparations. For rational preparations one must additionally apply the square conditions above. Near the boundary, $T-T_0=\log(1+2c(\cosh h-1)/(1+c)^2)$, so $h\sim(1+c)\sqrt{(T-T_0)/c}$. A clock uncertainty of order $\varepsilon$ just above $T_0$ can therefore leave a slope imbalance of order $\sqrt\varepsilon$ unresolved.
+
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
 Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$. For each fixed $g$, the [fixed-frequency Landau formula](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) gives the normalized coefficient
