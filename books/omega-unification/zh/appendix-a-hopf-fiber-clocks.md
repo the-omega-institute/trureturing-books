@@ -763,7 +763,7 @@ $$
 
 一次直角折行就能让固定阈值的所有通过位与恒等旋转相同。取模长 $25$ 的三个四元数 $25,\ 20+15i,\ 16+12i+15j$，除以 $25$ 得圆单位 $S^3$ 上的 $x,y,z$。两段短弧和直达短弧的内积依次为 $u=v=4/5,\ w=16/25=uv$，故接角为直角，两路的书内对数钟同读 $-K_0\log(16/25)$。由 Gram 公式，直达与折行的输运保真度损失为 $1/82$。在共用的左平移标架中，先走折行输运再作直达的逆输运，其旋子正比于 $9+k$。把此标架的 $i,j,k$ 对准门所用立方体的三条坐标轴，取相对旋子 $X=(9+k)/\sqrt{82}$ 作门种子，与 $X=1$ 比较。前者的最近节点角为 $\tau=2\arctan(1/9)$，后者为零。前者八个自身匹配余弦均为 $121/123$，其余转角至少为 $\gamma-\tau$。固定 $\delta=\arccos(49/50)$，因 $121/123>49/50$ 且 $\tau,\delta<\delta_0<\gamma/2$，两种种子都恰好在 $u_a=-u_b$ 的八个地址通过。[直达与折行输运的 Gram 公式](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport)
 
-两种种子连带标签的通过位都相同，故在任一共用的地址权重下，通过概率完全相等。由冻结的临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点全在临界线上。先固定种子与容差，再按解析重数抽取零点，已有的深度一地址律仅为每个标签给出 $(1+O(1/\log T))/64$ 的权重，这里的 $T$ 为零点高度上限。几何上测得的 $\tau$ 是 $\mathrm{SO}(3)$ 转角，单位 $S^3$ 上到最近节点的两个提升之中较近者的测地距离为 $\tau/2$。平面 S 分界弧的半径由其自身的长度标定给出。要把这个比较用于极小圆弧体上的一次、两次正交路线，还须在体的实际度量和联络中指定对应路径与端点标架。把书内钟读数换成物理耗时，还须给出沿路的速率与时钟标定。[固定门词的六素数地址律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [一次与两次直角转弯](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [实际体边界的联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+两种种子连带标签的通过位都相同，故在任一共用的地址权重下，通过概率完全相等。由冻结的临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点全在临界线上。先固定种子与容差，再按解析重数抽取零点，已有的深度一地址律仅为每个标签给出 $(1+O(1/\log T))/64$ 的权重，这里的 $T$ 为零点高度上限。几何上测得的 $\tau$ 是 $\mathrm{SO}(3)$ 转角，单位 $S^3$ 上到最近节点的两个提升之中较近者的测地距离为 $\tau/2$。平面 S 分界弧的半径由其自身的长度标定给出。在实际圆弧体上，腰部的配准比较给出了一次与两次正交的等时例子。 [固定门词的六素数地址律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [一次与两次直角转弯](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [实际体边界的联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport) · [实际边界的腰部路线](appendix-a-arc-body-transport.md#ou-waist-one-two-right-joins)
 
 ### 多个轴的点积能恢复符号吗？ {#ou-fiber-scalar-triad}
 
@@ -779,7 +779,7 @@ $$
 
 这些针可分别旋转标定方向，记录每根针的回返点积。若实验同时保留八个带标签的原生读数，额外一根针可分辨原生读数相同的不同闭路旋转。两路共用一套安装与分别安装时，可容许的方向误差不同。[第九探针的选择与安装误差](appendix-a-arc-body-transport.md#ou-native-tangent-probe-calibration)
 
-固定相对半角 $0<c\le\pi/6$ 后，还可以问相同的几点读数能否确定整条方向响应。采用[两段正交轴旋转的同钟标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)，把折线末端写作 $q=e^{dU}$，其中两腿各长 $a$、$d=\arccos(\cos^2a)$。直弧沿同一合成轴行进至 $p=e^{2aU}$。两路同速走完相同弧长 $2a$，而相对半角 $c=2a-d$ 随 $a$ 从零增至 $\pi/4$ 严格增至 $\pi/6$。把整对路径共同旋转，可以在保持时钟与 $c$ 的同时改变相对轴。探针标架在比较这些制备时固定。
+固定相对半角 $0<c\le\pi/6$ 后，还可以问相同的几点读数能否确定整条方向响应。采用[两段正交轴旋转的同钟标定](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)，把折线末端写作 $q=e^{dU}$，其中两腿各长 $a$、$d=\arccos(\cos^2a)$。直弧沿同一合成轴行进至 $p=e^{2aU}$。两路同速走完相同弧长 $2a$，而相对半角 $c=2a-d$ 随 $a$ 从零增至 $\pi/4$ 严格增至 $\pi/6$。把整对路径共同旋转，可以在保持时钟与 $c$ 的同时改变相对轴。探针标架在比较这些制备时固定。
 
 `ARGUED` 写 $\bar p q=\cos c+\sin c\,u$，其中 $u$ 为单位虚轴。令 $P=uu^\mathsf T$、$g=2\sin^2c$，则 $d_n=1-g+g\,n^\mathsf T P n$。全方向读数确定投影矩阵 $P$，即无向轴。若 $\bar p q$ 的轴分别沿 $i$ 和 $j$，四条体对角针均给出 $1-2g/3$，沿 $i$ 的读数却分别为 $1$ 和 $1-g$。
 

@@ -724,23 +724,26 @@ $$
 
 这两项残差都是以 Haar 分布抽取初始标架的均方量。实验上可为每个初始标架配对记录替换前后的读数，再用标定后的抽样误差与仪器误差给出残差上界。单独检验一组固定的有限初始标架时，可以取一个连续读数，仅在全部被访问标架以外的一处开集上非零。它的被测残差都为零，Haar 方差仍为正。
 
+### 只允许绕同一根轴替换，能控制多大的标架波动？ {#ou-native-corner-single-axis-bandwidth}
+
+`MODEL` 只保留 $t=1/2$ 时绕 $k$ 轴的末端替换。记 $C_\phi$ 为绕 $k$ 的正向旋转，一次替换将 $R$ 变为 $RC_\theta$，其中 $\theta=2\arctan(1/4)$。给 $SO(3)$ 配概率 Haar 测度。对平方可积读数 $F$，定义
+$$
+(PF)(R)=\frac1{2\pi}\int_0^{2\pi} F(RC_\phi)\,d\phi .
+$$
+这是给定末端方向 $Rk$ 的条件均值。因为 $\theta/(2\pi)$ 无理，固定一次替换的读数恰是只依赖 $Rk$ 的函数，等式按 Haar 几乎处处理解。增加第二根轴时方差由两项残差控制。[双轴方差界](#ou-native-corner-haar-gap)
+
+`ARGUED` 设标定后的读数沿上述右作用的圆只有 $|m|\le B$ 的傅里叶分量，其中 $B\ge1$ 为整数。各权分量正交，权 $m$ 上一次替换的残差乘子的绝对值为 $2|\sin(m\theta/2)|$。因此相对纤维均值的精确界为
+$$
+d_B\,\|F-PF\|_2\le \|F(\,\cdot\, C_\theta)-F\|_2,\qquad
+d_B=\min_{1\le m\le B}2|\sin(m\theta/2)|.
+$$
+每一项都能由标架本身的实读数达到。令 $z(R)=R_{11}+\mathrm i R_{12}$，则 $z(RC_\phi)=e^{-\mathrm i\phi}z(R)$。对 $m\ge1$，$\operatorname{Re}(z^m)$ 是非零的连续读数，在每条圆纤维上均值为零，且其两个共轭权的残差乘子大小相同。取达到极小值的 $m$ 即得到等号。[平面角向带宽的残差计算](appendix-a-two-shape-tangent-clocks.md#ou-clock-precision-harmonics)
+
+这个角度允许整数复算。因为 $e^{\mathrm i\theta/2}=(4+\mathrm i)/\sqrt{17}$，故 $|\sin(m\theta/2)|=|\operatorname{Im}((4+\mathrm i)^m)|/17^{m/2}$，分子为非零整数。模 $2\pi$ 的 $B+1$ 个点 $0,\theta,\ldots,B\theta$ 中，相邻两点的最短圆弧至多为 $2\pi/(B+1)$。于是 $2\,17^{-B/2}\le d_B\le 2\sin(\pi/(B+1))$。例如 $B=13$ 时极小值在 $m=13$ 取得，$d_{13}\approx0.08623$。随着带宽增大，将相应的实读数归一为单位范数，即得到一列逐纤维均值为零且替换残差趋于零的标架读数。
+
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
 
-`ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义
-
-$$
-f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
-$$
-
-每个原生门正交地置换这些平面，故 $f$ 在门群下不变。它沿所有测试弧为零，而有限个真平面不能覆盖整个球，所以可选 $c>0$ 使 $\max f=M$，其中 $M>1$ 任取。
-
-在左平移坐标中，给平坦联络 $\nabla^0$ 加上双线性张量 $f(q)[X,Y]$，得到 $\nabla^f$。每个双侧旋转对左坐标施加同一个保括号旋转，因此全部原生门仍保持该联络。叉积形式的附加项保持度量，并因 $[X,X]=0$ 而保留所有带原参数的大圆测地线。沿预先选择的每一条弧，$\nabla^f$ 的标架输运与 $\nabla^0$ 逐点相同。对左不变场，其曲率却为
-
-$$
-R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
-$$
-
-在 $f=M$ 的最大点前两项消失，后一项的系数是 $M(M-1)$，可任意大。故即使给出所有原生门的对称、相同的大圆速率、相同的对数钟及有限次理想标架检验，仍须另外约束联络的空间变化，才可从这些局部观测推出全局平坦性。
+只保留有限原生门的对称性时，三角形抽检允许局部曲率逃逸。[有限门对称下的反例与证明](appendix-a-native-frame-return-tests.md#ou-app-native-finite-frame-symmetry)
 
 ### 遍及球面的标架比较能确定什么？ {#ou-app-spatial-curvature-control}
 
@@ -796,75 +799,10 @@ $$
 
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
-## 四个独立相位差足以辨别十二种标架 {#ou-native-character-visibility}
-
-`MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
-
-固定十二个 Hurwitz 射线标架之一，记其带符号矩阵为 $O$。每次试验独立于 $\theta$ 抽取一组偏移 $(v,w)$，并在两次施行同一个深度一的门字时沿用这组偏移。各标架共用同一相关密度，以归一化 Haar 测度为基准，
-
-$$
-1+\frac19\sum_{i,j=0}^{2}\cos(v_i-w_j-a_i+b_j),
-\qquad a=(0,18,57)\pi/32,\quad b=(14,43,13)\pi/32 .
-$$
-
-以比特 $Y$ 记录初始射线与随后两条射线是否两两正交。其条件概率为
-
-$$
-\Pr(Y=1\mid\theta,O)=\frac38-\frac{1}{18\pi^2}
-\sum_{i,j=0}^{2} O_{ji}\cos(\theta_i-\theta_{3+j}+a_i-b_j).
-$$
-
-$O$ 的每个非零条目都给出非零傅里叶系数。哪些线性观测 $H=A\theta\pmod{2\pi}$（$A$ 为整数矩阵）能使各标架下 $(H,Y)$ 的联合分布互不相同？[六素数制备与条件概率的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
-
-`ARGUED` 最小秩是**四**。达到最小秩的整数行格有六种。删去六个相位中的任意一个，保留其余五个之间的全部整系数差分，即得到其中一种。例如，以这五个时钟之一为参考，记录另外四个时钟与它的相位差。
-
-记 $\Lambda=A^\top\mathbb Z^m$，其中 $m$ 为行数。在 $H$ 的纤维上取平均，环面特征标得以保留，当且仅当其频率向量属于 $\Lambda$。由平移不变性，在核上非平凡的特征标取平均后为零。秩为四时，核中含单位元的连通分支是二维环面。核的有限分支群是 $\Lambda_{\mathrm{sat}}/\Lambda$ 的特征标对偶，其中 $\Lambda_{\mathrm{sat}}=(\operatorname{span}_{\mathbb Q}\Lambda)\cap\mathbb Z^6$。例如，把四个参考相位差都乘以二，分支群为 $(\mathbb Z/2\mathbb Z)^4$，九个频率在条件平均中全部消失。深度一事件中，所有依赖标架的项都是余弦，其九个频率向量为 $e_i-e_{3+j}$，其中 $0\le i,j<3$。不同坐标对的频率即使允许相反号也互不相同。因此，条件概率恰按带符号矩阵中保留下来的条目区分标架。
-
-若两个相位坐标的差属于 $\Lambda$，就把它们分到同一块。每一块内的左右坐标对可见。标架的非零位置构成循环支撑 $j=i+k\pmod3$，三个符号的乘积为一。在三个循环支撑中的**每一个**上至少看到两对，是辨别全部标架的充要条件。两个符号确定第三个。只看到一个符号时，该支撑上有两个标架的联合分布相同。含 $a$ 个左坐标和 $b$ 个右坐标的块贡献 $ab$ 对。块内差分的秩为 $r_0=6-\#\{\text{blocks}\}\le\operatorname{rank}A$。每块选一个参考坐标，读取同块其余坐标与它的相位差，就能以秩 $r_0$ 实现该分块。$r_0\le3$ 时，最多看到四对。$r_0=4$ 时，分成 $4+2$ 或 $3+3$ 分别最多看到五对或四对。按 $5+1$ 分块，每个支撑恰好保留两对。五元块的内部差分生成这五个坐标上的零和整格。这个秩四格是饱和的，任何包含它的秩四行格都等于它，从而得到上述分类。
-
-`CERT` 穷举 203 种分块，测量秩从零到四，最多分别能区分 **1、3、5、8、12** 种标架分布。若允许解码者使用任意多次独立试验，相应的最优最差标架识别率趋于 $1/12,1/8,1/4,1/2,1$。对测量秩 $r$，穷举所有 $r_0\le r$ 的分块给出上界。两个最优值都可由 $r_0=r$ 的分块达到。这两个统计量分别反映分布等价类的数目和最大类的大小。秩三虽可产生八种分布，仍至少有一对标架不可区分。上述分类适用于 Haar 实验。在有限个精确高度上，查表还可能恢复其他信息。[证明、各秩的界与穷举代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301940809)
-
-## 两个球心的独立校准误差与共同轴向漂移 {#ou-native-independent-and-shared-calibration}
-
-名义比较及小误差比较均使用原生横向探针 $j,k$。两个名义制备为以恒等旋转和绕 $i$ 轴的半转为球心、半径分别为 $r_1=\alpha-t$ 和 $r_2=\pi-\alpha-t$ 的转角球。在对称同钟 S 弧模型中，冻结的临界线定理通过 Cayley 半径给出名义半转。以下两种比较的差别在于同一对报告如何共享实际的球心偏移。[单球心轴向校准](https://github.com/the-omega-institute/trureturing-books/pull/4959)
-
-### 两个球心独立偏移 {#ou-native-independent-center-offsets}
-
-`ARGUED` 允许第一个和第二个球心沿轴独立偏移，幅度分别至多为 $2v$ 和 $2u$。对充分小的 $u,v$ 和靠近 $\pi/4$ 的角度，用半径为 $r_1+2v$ 的球代替第一个并集，所得最优盒距是精确的。第二个并集仍使用真实边界。这个替换把单球心问题的参数 $(\alpha,t)$ 改为 $(\alpha+v,t-v)$，同时保留 $r_2$。
-
-包含第一个并集的球给出下界。用于上界的每个第一提升都是扩大球的一个轴向极端点，属于相应的极端偏移球。标架作小幅微扰时，平衡见证仍可固定第一提升，只改变第二提升的实部与横向相位来调平活跃项。两个带符号的测地线见证也保持可行，并且对每个标架给出上界。在名义交接附近，紧致性与名义最大化标架的唯一性把平衡见证的比较限在该标架的邻域。在交接下方，包括靠近零间隙处，只要两个扩大球仍在测地线支上，就给出同一测地线下界。$t\le u+v$ 时，两个真实并集沿轴已有公共点。
-
-在正间隙的交接区间，测地线支为
-
-$$
-2\sin(t-v-u)\cos(\alpha+v-u-\pi/4).
-$$
-
-平衡支仍用单球心方程 $b\cos u+a_+(b)\sin u=B$，其中 $B=\cos(r_2/2)$，而 $h,K$ 改用 $r_1+2v$ 的正弦和余弦。若 $t_{\rm union}(\alpha,2u)$ 是单球心交接位置，则独立误差下的交接位置为 $v+t_{\rm union}(\alpha+v,2u)$。在名义交接处，对第一和第二个转角预算 $2v,2u$ 的斜率分别介于 $(0.26249,0.26250)$ 和 $(1.18637,1.18638)$。[名义分支与有限间隙见证](https://github.com/the-omega-institute/trureturing-books/pull/4940)
-
-### 两个制备共用一个偏移 {#ou-native-shared-center-offset}
-
-`ARGUED` 现在比较共用同一个偏移 $s\in[-e,e]$ 的两组报告。两个球心都由绕 $i$ 轴的旋转 $A_s$ 左乘。如果 $d(F)$ 是标架 $F$ 中的名义盒距，则共同偏移下的最优值为 $\max_F\min_{|s|\le e}d(A_s^{-1}F)$。共同旋转保持两个球心的角距离 $\pi$。
-
-在每个固定的中央严格测地线间隙附近，小参数邻域内的精确最优值为 $2\sin t\cos(|\alpha-\pi/4|+e)$。带符号的轴向见证各有两个相互正交的横向列，长度均为 $2\sin t$。在两个极端取向之间，列线的射影角距离只能为 $2E$ 或 $\pi/2-2E$，其中 $E=|\alpha-\pi/4|+e<\pi/8$。若一个标架对两个见证的盒距都超过给定界，就必须分别选一条标架线，使其与该取向中某条见证列线的距离严格小于 $E$。若选同一条标架线，三角不等式与 $2E$ 的下界矛盾。若选两条正交标架线，则与 $\pi/2-2E$ 的上界矛盾。对角标架下，紧致性把名义极小对定位在两组轴向见证附近。在邻近方位角 $\phi$，轴向投影论证分别给出下界 $2\sin t\cos(\alpha-\phi)$ 和 $2\sin t\cos(\alpha+\phi-\pi/2)$，并由各自的轴向对达到。代入 $\phi=\pi/4-s$ 得到所述结果。在 $\alpha=\pi/4$，损失为 $\sin t\,e^2+O(e^4)$。[名义轴向极小对](https://github.com/the-omega-institute/trureturing-books/pull/4906)
-
-在每个固定的中央严格平衡间隙处，小漂移下的最优值为 $F_{\alpha,t}(\pi/4-e)$。在名义交接附近，取这个值与上述测地线表达式的较小值。定义 $c=\cos\phi$、$s_\phi=\sin\phi$、$U=c+s_\phi$、$C=c-s_\phi$、$M=2\sin\alpha\sin t$ 和 $B=\cos(r_2/2)$。平衡对的第一提升沿轴，第二提升的轴向分量为 $B$、实部为 $a$。在名义正号平衡根附近，令 $S=1-B^2-a^2$、$p=M+S$、$q=2Ba-\sin r_1$。平衡根与目标值满足
-
-$$
-qU=(1+C)S+MC,\qquad F_{\alpha,t}(\phi)=ps_\phi+qc=\frac{M+(1+c)S}{U}.
-$$
-
-为求平衡见证邻域内的极小值，固定带符号的 $q$ 和轴向分量 $b$，替换第一提升，使平面分量 $p$ 与横向分量平方差的最小半径都不增。严格比值 $a/b>\tan(r_1/2)$ 保证第二提升实部的平方增量足以补偿第一提升去除的横向平方质量。令 $P=pc-qs_\phi$、$Q=ps_\phi+qc$。固定横向平方质量 $S$，平衡见证附近的最优相位在 $Q\ge P+S$ 时给出 $Q$，另一侧给出 $(P+Q+\sqrt{2S^2-(Q-P)^2})/2$。到达等号时，两侧对 $a$ 的单侧导数分别为正和负，因此极小点落在边界 $Q=P+S$ 上。沿此边界，目标值在 $B$ 附近随 $b$ 上升，与零漂移时一致，故极小点取 $b=B$。轴向项仍有严格余量。反射给出另一个方位角 $\pi/2-\phi$。因 $F_{\alpha,t}$ 在 $\pi/4$ 附近递增，对角标架的较小平衡值取在极端漂移处。
-
-固定极端漂移并转动实验室标架后，仍可调平三个活跃项，得到光滑的试探上界。绕 $i$ 轴的四分之一转共轭把标架导数的横向分量转过四个方位。绕 $j$ 轴的半转共轭把轴向导数反号，并交换两个可行的漂移极端。由于零漂移时的严格不等式，这些导数对任意非零小标架改变量都给出一致的严格一阶下降。紧致性使最优标架邻近名义标架的带符号置换轨道。在名义交接附近，逐标架轴向上界仍然成立，所以共同漂移给出上述全局最优值。
-
-在中央交接点，共同漂移下的交接位置对 $e$ 的导数恰为 $-\cos(\pi/8)$。令 $\Delta_0=F_{\pi/4,t}(\pi/4)-2\sin t$。因测地线支在此处的一阶漂移损失为零，该导数为 $-\partial_\phi F_{\pi/4,t_*}(\pi/4)/(-\partial_t\Delta_0)$。为求该比值，令 $r=\sqrt2$、$d=\sqrt{1-B^2}/B$。在交接点，$a/B=2-d$，且 $d^2+(2+2r)d-(5+2r)=0$。该正比值化为 $N/D$，其中
-
-$$
-N=8d(4+3r)-64-40r,\qquad D=-24d(r+2)+32+24r.
-$$
-
-差 $N^2-(2+r)D^2/4$ 等于 $(-704-480r)[d^2+(2+2r)d-(5+2r)]$，故正比值为 $\cos(\pi/8)$。交接斜率的符号可用于检验同钟读数是否共用同一旋转误差，或是两个误差独立变化。
+- <a id="ou-native-character-visibility"></a>[四个独立相位差足以辨别十二种标架](appendix-a-native-frame-return-tests.md#frame-ou-native-character-visibility)
+- <a id="ou-native-independent-and-shared-calibration"></a>[两个球心的独立校准误差与共同轴向漂移](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)
+- <a id="ou-native-independent-center-offsets"></a>[两个球心独立偏移](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-center-offsets)
+- <a id="ou-native-shared-center-offset"></a>[两个制备共用一个偏移](appendix-a-native-frame-return-tests.md#frame-ou-native-shared-center-offset)
 
 <a id="ou-native-six-state-continuation"></a>[原生词与半拍词的六个精确算术状态](appendix-a-hopf-fiber-clocks.md#ou-fiber-six-state-native-continuation)。
 
