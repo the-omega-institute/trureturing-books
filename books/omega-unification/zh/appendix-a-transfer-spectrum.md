@@ -266,6 +266,9 @@ $$
 
 保持上述全有理单位球、轨道高度律 $\mu$、完整绝对纵坐标概率 $p_\lambda$ 和固定正增益 $\kappa$。$p_\lambda$ 仍由原 Poisson 中心、宽度及全部带符号出现按 $|\gamma|=\lambda$ 汇总，计入重数；没有截断、重抽或刷新。观察在逐指令历元进行，记录每个完整射线 $x_j=[q_j]$ 及每条实际原始时长，地址标签可以保留或擦去。射线只识别反足点，不塌缩整个纯虚子空间。相邻合法射线给出唯一正重叠 $u=|q_j\cdot q_{j+1}|$ 和 $\tau=-\log u$，因为实际守卫要求带符号重叠为正。本段不涉及仅记录最终端点、隐藏中间指令或随机物理时刻切片的观测。
 
+[源保持切口的联合后验](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)与
+[年龄删失滤波](appendix-a-hopf-fiber-clocks.md#ou-native-censored-epoch-filter)另行给出该观测及准备合同。
+
 在单位载体写 $a=(\ell,r)$、$g_aq=L_\ell q\overline{R_r}$，其中 $L_\ell=(1+\ell_1i+\ell_2j+\ell_3k)/2$，$R_r$ 同式。只接受 $0<u_a(q)=q\cdot g_aq<1$，不将负重叠翻成合法边。沿用有限严格正的原权重 $w(u)$，对原生 $G$ 轨道 $O$ 定义
 
 $$

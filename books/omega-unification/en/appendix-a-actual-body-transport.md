@@ -265,6 +265,240 @@ Both events are recovered from adjacent complete rays without address labels; th
 
 Under the rational height law, every nonexceptional ray and legal finite segment has positive mass, so this is an actual failure for the original preparation. Under the real Haar product law, the same factorization holds for almost every current ray and its conditional legal segments, and the finite exception is null. The bounds $0\le r_z\le1$ control every infinite mark sum. On $\mathcal E$ all conditional kernels coincide, and the ray process on a blind-only preparation is Markov. This non-Markov conclusion uses the specified stationary reversible product preparation. A known fixed mark, or another preparation in which the visible invariant orbit determines the mark, has different hypotheses and is not excluded.
 
+### Stationary raw-clock preparations and the epoch Palm law {#ou-native-raw-clock-preparations}
+
+`ARGUED` Reading a native endpoint at a random time requires a preparation of that time.
+The same kernel admits arbitrary invariant-component mixtures; a prescribed epoch Palm law
+instead determines a unique stationary preparation of finite intensity.
+Here Palm law means the law at a typical instruction epoch pooled by event intensity,
+rather than at one arbitrarily chosen epoch per path.
+Keep every legal address, multiplicity, finite strictly positive weight and complete countable
+spectral probability $p_\lambda$ of the [original persistent kernel](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior),
+and put $z=\kappa\lambda$, $\kappa>0$.
+Proved classical RH [@thm-ou-ch03-imported-rh] still supplies the critical-line identity of the actual zeros;
+the following are written deductions on this `MODEL`.
+
+Let $Q_{O,\lambda}$ be the two-sided stationary epoch path law at signed native orbit $O$ and mark,
+with uniform initial point on $O$, the original conditional sampling $K_z$ at every step,
+and one mark throughout the path.
+[Acute reachability](#ou-boundary-full-acute-orbits) makes this finite chain connected.
+A stationary vector for a symmetric transition attains a maximum; the averaging identity
+forces every neighbor to have that value, and connectivity makes the vector uniform.
+Thus its component epoch law is unique, without an aperiodicity assumption.
+Write $\eta$ for the original rational height law or the separately specified real Haar law,
+and $\nu$ for its orbit distribution. Invariance under $G$ makes its conditional law on an orbit uniform:
+averaging any function over the finite group gives its orbit average.
+Orbit integrals are countable sums for the rational preparation and integrals against the Haar orbit distribution otherwise.
+
+On an epoch path $\omega$ write $x_n=[q_n]$, $S_0=0$ and
+$S_{n+1}-S_n=\tau_n$ for every integer $n$, using the same actual positive durations.
+For phase $r\in[0,\tau_0)$ choose the unique $N_r(t)$ with
+
+$$
+S_{N_r(t)}\le r+t<S_{N_r(t)+1},\qquad
+X(t)=x_{N_r(t)},\qquad A(t)=r+t-S_{N_r(t)}.
+$$
+
+The observation holds the source ray on each half-open interval, using the arriving source
+and age zero at an epoch. On each fixed orbit,
+$0<t_*(O)=\min T_O\le\max T_O<\infty$ ensures nonexplosion in both directions,
+so the inverse clock exists for every real time.
+This pathwise fact supplies neither a uniform duration floor across orbits nor global integrability.
+It supplies no arc interior and differs from the existing nearest-endpoint reflection observation of Pell blocks.
+
+**The original preparations have finite positive global mean.** Put
+$m_O(z)=\sum_{t\in T_O}t f_{O,z}(t)$ and define
+
+$$
+B_\eta(z)=\int m_O(z)\,\nu(dO),\qquad
+M_\eta=\sum_\lambda p_\lambda B_\eta(\kappa\lambda).
+$$
+
+At a minimum-height representative $q=v/h$, every native gate matrix has coefficients in
+$\tfrac14\mathbb Z$. A positive overlap is therefore an integer divided by $4h^2$,
+and is at least $1/(4h^2)$. The orbit-constant complete overlap histogram propagates
+$\tau\le\log(4h^2)$ throughout the orbit. Every normalized positive weighted mean obeys this bound.
+The existing height count gives
+
+$$
+\frac{24\log2}{Z}\le M_\mu
+\le\frac{288}{Z}\sum_{h\ge1}(2h+1)^4h^{-6}\log(4h^2)<\infty.
+$$
+
+The lower bound uses the Hurwitz orbit of mass $24/Z$ and constant duration $\log2$;
+the upper series is dominated by $\sum h^{-2}(1+\log h)$.
+
+For real Haar preparation reuse the [one-address overlap law](appendix-a-hopf-fiber-clocks.md#ou-bilateral-gate-continuation-fibers):
+each signed overlap $u_b$ has density $2/3$ on $[-1/2,1]$.
+Set $b_b(q)=-\log u_b(q)$ when $0<u_b(q)<1$, and zero on illegal edges.
+The finite sum $\sum_{b=1}^{64}b_b(q)$ dominates every $m_O(z)$, and
+
+$$
+M_{\mathrm{Haar}}\le\frac{128}{3}\int_0^1-\log u\,du=\frac{128}{3}.
+$$
+
+The improper integral is the limit of $1+\epsilon\log\epsilon-\epsilon$ as $\epsilon\downarrow0$, namely one.
+No independence among addresses is used. For a uniform positive lower bound take $c=253/256$.
+For one address $\Pr(u_b>c)=1/128$, so the union bound gives probability at least one half
+that every overlap is at most $c$. Every legal duration on this event is at least $\log(256/253)$;
+hence $B_{\mathrm{Haar}}(z)\ge\tfrac12\log(256/253)>0$.
+Both geometric dominators are independent of the weights and finite $z$.
+Tonelli's theorem therefore handles the full mark mixture without bounded weights,
+spectral moments or ordinate cutoffs; weights on the real carrier remain Borel as stipulated in the original kernel.
+
+**Component mixtures and a prescribed Palm preparation.** Abbreviate $i=(O,\lambda)$ and $m_i=m_O(\kappa\lambda)$.
+If $\Phi_t$ denotes the phase flow above, the stationary time law of one component is
+
+$$
+P_i(F)=\frac1{m_i}\mathbb E_{Q_i}\int_0^{\tau_0}F(\Phi_r(\omega,0))\,dr.
+$$
+
+To check stationarity directly, put $f_\omega(v)=F(\Phi_v(\omega,0))$ for bounded $F$.
+Translation by $t\ge0$ changes the unnormalized integral by
+$\int_{\tau_0}^{\tau_0+t}f_\omega(v)dv-\int_0^t f_\omega(v)dv$.
+After crossing $\tau_0$, the first term equals $\int_0^t f_{\theta\omega}(v)dv$,
+where $\theta$ shifts the epoch path. Their expectations agree by epoch stationarity.
+Each term is bounded by $t\|F\|_\infty$; the inverse flow gives all real translations.
+Given an edge, phase is uniform, while the edge selected at a time cut is weighted by its duration.
+
+Every component probability $\alpha(di)$ gives a stationary mixture $P_\alpha=\int P_i\,\alpha(di)$.
+Within a fixed component, stationary phase has translation-invariant density inside holding intervals,
+hence constant density; the unique epoch law and normalization then give $P_i$.
+Disintegration over the invariant labels shows that these mixtures exhaust stationary preparations on this suspension.
+Its event intensity is $J_\alpha=\int m_i^{-1}\alpha(di)$, possibly infinite.
+If $0<J_\alpha<\infty$, its normalized epoch Palm component law is
+$\beta(di)=\alpha(di)/(m_iJ_\alpha)$.
+Conversely, take a stationary law with finite positive intensity $j$ and prescribed Palm law
+$Q_\beta=\int Q_i\,\beta(di)$. Partition a unit time integral into the actual holding intervals,
+and apply the event intensity measure $j\,ds\,Q_\beta$ at their initial epochs.
+Tonelli's theorem gives the occupation identity
+
+$$
+\mathbb E_P F=j\mathbb E_{Q_\beta}\int_0^{\tau_0}F(\Phi_r(\omega,0))\,dr.
+$$
+
+Putting $F=1$ yields $j\int m_i\beta(di)=1$.
+Thus a finite-intensity stationary suspension with that Palm law exists exactly when
+$0<M_\beta:=\int m_i\beta(di)<\infty$, and is unique:
+$\alpha(di)=m_i\beta(di)/M_\beta$ and $j=1/M_\beta$.
+This necessity argument assumes neither ergodicity of the mixture nor a uniform orbitwise duration floor.
+
+For the original product epoch law $\beta(dO,\lambda)=\nu(dO)p_\lambda$, the bounds above prove existence.
+Its unique suspension $P^{\mathrm{Palm}}$ has
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(dO,\lambda)&=\frac{m_O(\kappa\lambda)}{M_\eta}\nu(dO)p_\lambda,\\
+P^{\mathrm{Palm}}(dq,\lambda)&=\frac{m_{O(q)}(\kappa\lambda)}{M_\eta}\eta(dq)p_\lambda,\\
+P^{\mathrm{Palm}}(\lambda)&=\frac{p_\lambda B_\eta(\kappa\lambda)}{M_\eta}.
+\end{aligned}
+$$
+
+The second line sums outgoing edges, leaving the orbit-constant mean $m_O$ at the source.
+It preserves the original mark marginal exactly when $B_\eta(\kappa\lambda)=M_\eta$ at every positive-mass mark.
+Preserving the entire original source/mark product requires the stronger condition
+$m_O(\kappa\lambda)=M_\eta$ almost everywhere.
+The existing finite-sum derivative is $m_O'(z)=-\operatorname{Var}_{O,z}(\tau)$:
+it vanishes on the [invariant exception $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure),
+where $m_O=\log2$, and is strictly negative elsewhere.
+Compare two finite $z$ term by term. Positive mass on nonexceptional orbits makes $B_\eta$ strictly decreasing,
+without differentiating an infinite sum. Both original preparations have this strictness.
+Their original complete multiple-mark spectra therefore change marginal under this Palm suspension,
+increasing the relative weights of smaller $z$.
+For product preparations with $\kappa>0$ and at least two distinct marks, mark preservation
+is equivalent to $\eta(\mathcal E)=1$. One mark always preserves its marginal but can still bias the source law;
+an exception-only preparation preserves the entire product. At the boundary $\kappa=0$ the mark marginal
+is also preserved, while source bias can remain.
+
+Another explicit preparation first normalizes each component and then mixes with the original weights:
+$P^{\mathrm{comp}}=\sum_\lambda p_\lambda\int P_{O,\lambda}\nu(dO)$.
+It preserves the original source/mark product at every stationary cut. If
+$J=\sum_\lambda p_\lambda\int m_O(\kappa\lambda)^{-1}\nu(dO)<\infty$,
+its Palm component law is instead $\nu(dO)p_\lambda/(m_O(\kappa\lambda)J)$.
+If $J=\infty$, it remains a stationary probability without a finite-intensity global Palm probability normalization.
+It equals $P^{\mathrm{Palm}}$ exactly when $m_i$ is constant almost everywhere on the original component support.
+One may also normalize within each mark first:
+
+$$
+P^{\mathrm{mark}}=\sum_\lambda p_\lambda
+\int\frac{m_O(\kappa\lambda)}{B_\eta(\kappa\lambda)}P_{O,\lambda}\,\nu(dO).
+$$
+
+It preserves time mark law $p$, has intensity $J_{\mathrm{mark}}=\sum_\lambda p_\lambda/B_\eta(\kappa\lambda)$,
+and Palm mark law $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$.
+The uniform positive bounds above make this intensity finite. These are distinct preparations, without a physical selection rule.
+For the rational law the exception mass is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$
+and $24/Z$ under $P^{\mathrm{comp}}$; both have conditional mark law $p$ within the exception.
+The finite Haar exception remains null under these absolutely continuous suspensions.
+
+This comparison of preparations is not a dynamical redistribution of the persistent mark.
+Starting from the original epoch product, its marginal is $p$ at every deterministic elapsed time
+because the mark is constant on each path. The source marginal also remains $\eta$:
+conditional on one duration, inverse addresses make the successor matrix symmetric,
+and orbit-constant multiplicities make it stochastic and uniform-law preserving.
+Given any duration sequence and mark, its matrix products still preserve that law;
+$N_0(t)$ depends only on durations, so averaging gives the product marginal at every fixed $t$.
+This does not make the epoch-started experiment a stationary suspension:
+its initial age is zero surely, whereas stationary phase has zero probability of age zero.
+
+### Complete future prediction at a source-holding cut {#ou-native-raw-cut-prediction}
+
+`ARGUED` Under this raw-clock convention, what information predicts the complete future?
+Fix the uncollapsed current complete ray $x$ and retain every jump's exact time and complete successor ray.
+Every legal instruction changes the ray: otherwise its absolute overlap would be one and the guard would exclude it.
+Thus this observation sees every completion, unlike sparse sampling that hides intermediate jumps.
+The cut may be a nonanticipating choice from the observed past or one of the explicit stationary preparations above.
+Let $R>0$ be the pending edge's residual duration and $Y$ its successor ray;
+after its completion, sampling continues with the original $K_z$.
+
+Put $z^\dagger=z$ off $\mathcal E$ and the common symbol $*$ on $\mathcal E$.
+Given the actually observed information $\mathscr H$, the exact state for complete future prediction is
+
+$$
+\Lambda_{\mathscr H}=\operatorname{Law}(R,Y,z^\dagger\mid x,\mathscr H).
+$$
+
+Two histories at the same $x$ give equal complete future laws if and only if these joint posteriors agree.
+For sufficiency, hold $x$ until $R$, jump to $Y$, then compose the original conditional epoch kernels;
+on $\mathcal E$ that continuation is mark independent.
+For necessity, read $R,Y$ from the first future jump.
+Discard that first residual and use the [proved complete-duration mean limit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification):
+off invariant $\mathcal E$, subsequent conditional IID durations have mean converging almost surely
+to the strictly decreasing $m_O(z)$, recovering the unique $z$.
+The complete future therefore recovers the triple almost surely, so its distribution must agree.
+The limit holds at each finite mark and orbit; integration over the preparation retains probability one.
+If addresses are also reported at completion, replace $Y$ by the pending address; the same recovery proves the corresponding equivalence.
+This classifies complete future laws, rather than one-step averaged rows or identification from one finite realization.
+
+**When does the joint age/mark posterior suffice?** Impose the further contract that the pending edge
+has no advance preview and that, conditional on $x,z,A=a$, its only revealed information is survival.
+Completed records from the original epoch start and the phase preparations above satisfy this contract;
+other encoded preparations require their own check.
+Put $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$. For $0\le a<\max T_O$ this is strictly positive, and
+
+$$
+\Pr(b\mid x,z,A=a)=
+\frac{K_z(x,b)1_{\{\tau_b(x)>a\}}}{H_{O,z}(a)},\qquad
+R=\tau_b(x)-a,\quad Y=[g_bq].
+$$
+
+Either unit lift $q$ of the current ray gives the same law.
+At an age equal to a supported duration, survival still means strict $\tau_b>a$; that edge has already completed.
+Age $a=\max T_O$ is inadmissible inside an interval, and $H=1$ for $a<\min T_O$.
+Integrate this kernel against $\Theta=\operatorname{Law}(z,A\mid x,\mathscr H)$ to predict the entire future.
+An unobserved age must be integrated, rather than inserted as data.
+For example, no jump for another $h$ has likelihood $H_{O,z}(a+h)/H_{O,z}(a)$ and shifts age to $a+h$.
+
+This reduction is exact as well. At the first jump the complete ray pair determines
+$\tau(x,Y)=-\log|q\cdot q_Y|$, so the future recovers $A=\tau(x,Y)-R$.
+The absolute value decodes an already legal positive overlap and admits no negative edge.
+Subsequent durations recover $z$. Predictive equivalence off $\mathcal E$ is therefore exactly equality of $\Theta$;
+on $\mathcal E$ it is equality of the age marginal, because all durations are $\log2$ and all continuation kernels agree.
+An arbitrary input correlation between age and mark can still encode information in the residual time;
+erasure here concerns the mark needed for conditional continuation, rather than history independence under every preparation.
+If only one duration exceeds $a$, the first surviving-edge law can be independent of $z$,
+yet later complete durations still distinguish $z$ off the exception. The first-jump law cannot replace complete future equivalence.
+
 ### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
 
 **Does geometric $F$ lift to the required projective state?** `ARGUED` On the full projective carrier there is no involution $J$ satisfying $\rho J=F\rho$. Since $F$ sends the future tip to the past tip and the latter has only the scalar ray $[1]$ as its inverse image, $J$ would send every pure-imaginary ray to $[1]$. The distinct inputs $[i],[j]$ already contradict injectivity of an involution. This proof applies to the original rational unit rays, all rational rays and real projective space. It is a set-theoretic obstruction for the stipulated global registration and tip swap.

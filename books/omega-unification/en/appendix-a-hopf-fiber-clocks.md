@@ -452,6 +452,90 @@ $$
 
 If one additionally assumes error at most $\delta$ in each reported duration, the sample-mean error increases to at most $\varepsilon+\delta$. Project the reported mean onto $m_O(I)$ and invert. The mean value theorem bounds the $z$ error by $(\varepsilon+\delta)/c_I$, and the $\lambda$ error by this quantity divided by known $\kappa$. These bounds require true $z\in I$, calibrated relative weights and the declared duration-error contract. They do not control noisy ray reconstruction near guard boundaries. Variance tends to zero as $z\to\infty$, so this inverse bound has no uniform positive variance floor across the full spectrum.
 
+<a id="ou-native-censored-epoch-filter"></a>
+
+**Age censoring of an unfinished instruction.** `ARGUED` Extend the epoch record to a
+[source-holding raw-clock cut](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)
+under its contract of no advance preview of the pending edge.
+Starting from the original epoch product preparation, suppose $n$ instructions have completed,
+with sum $S_n$, observed current age $a$ and no subsequent jump.
+Then $H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ gives the exact posterior
+
+$$
+\pi_{n,a}(\lambda)=
+\frac{\pi_n(\lambda)H_{O,\kappa\lambda}(a)}
+{\sum_\nu\pi_n(\nu)H_{O,\kappa\nu}(a)}.
+$$
+
+Substitution of $\pi_n$ normalizes the likelihood
+$p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}H_{O,\kappa\lambda}(a)$;
+the remaining factors from completed ray/address records are mark independent.
+Feasible ages satisfy $0\le a<\max T_O$. Every finite mark has a positive survival factor at most one,
+so the denominator is finite and positive. At $a=0$, $H=1$ recovers the epoch posterior;
+at a supported duration use strict $t>a$.
+The first edge after the cut is conditioned on survival; after completion the original persistent kernel continues.
+
+A stationary preparation needs its own initial law. Put $\bar m_O=\sum_\lambda p_\lambda m_O(\kappa\lambda)$.
+Given the complete current ray, the joint mark/age densities under the
+[two stationary preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations) are
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{\bar m_O}\,da,\\
+P^{\mathrm{comp}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{m_O(\kappa\lambda)}\,da.
+\end{aligned}
+$$
+
+Both normalize because $\int_0^\infty H_{O,z}(a)da=m_O(z)$.
+Observed age gives mark posteriors proportional to $p_\lambda H_{O,z}(a)$ and
+$p_\lambda H_{O,z}(a)/m_O(z)$, respectively. Hidden age instead gives, after integration,
+posteriors proportional to $p_\lambda m_O(z)$ and $p_\lambda$.
+The age conditionals are regular conditional densities almost everywhere;
+the survival formula supplies a natural version at every feasible age.
+Further actual history must condition the joint law again.
+
+**Finite records, population laws and unbounded elapsed time.** Under the original epoch preparation
+or these two stationary preparations, finite data still do not certify the realized mark.
+Given the initial ray, every legal finite word and feasible survival factor is positive at every mark.
+For an exact stationary waiting time with unknown age, use Lebesgue density rather than
+positive point probability of an exact reading. Record laws at different marks are mutually
+absolutely continuous on every finite time window. A fixed orbit's positive minimum duration
+bounds its number of jumps, legal words are countable, and the feasible density support is mark independent.
+An almost surely finite nonanticipating stopping rule also gives no zero-error certificate:
+a positive-probability certificate event meets some finite-time stopping event in positive probability,
+and absolute continuity makes that same event possible at another mark.
+
+At known age, the exact first-jump population ratio at two distinct surviving total durations
+$t_1,t_2>a$ still inverts the earlier formula for $z$, replacing $f_j$ by
+$f_{O,z}(t_j)/H_{O,z}(a)$. If only one duration survives, this first-jump law does not identify $z$;
+subsequent complete instructions still can.
+Under the specified stationary phase contract, given $x,z$ with age hidden,
+
+$$
+\Pr(R>r\mid x,z)=\frac{\sum_t(t-r)_+f_{O,z}(t)}{m_O(z)},\qquad
+\Pr(R\le r\mid x,z)=\frac r{m_O(z)}\quad(0<r<t_*(O)).
+$$
+
+Integrating phase within each edge proves these formulas. The exact conditional population law
+therefore determines $m_O(z)$, and then $z$ off the exception.
+It uses no unobserved age as data and makes no assertion for arbitrary alternative age laws
+or assignment of an individual mark from an already mixed population.
+
+From any such cut the time to the $n$th completion is $U_n=R_0+\sum_{j=1}^{n-1}\tau_j$.
+The first residual is bounded, so $R_0/n\to0$; the complete-duration limit gives $U_n/n\to m_O(z)$.
+If $C(t)$ counts completions after the cut, nonexplosion and bounded maximum duration give $C(t)\to\infty$.
+The inequalities $U_{C(t)}\le t<U_{C(t)+1}$ imply $C(t)/t\to1/m_O(z)$ almost surely.
+This requires $t\to\infty$ and recovers $z$ off the exception even with hidden initial age.
+The rational exception mass remains $24/Z$ under the epoch preparation and $P^{\mathrm{comp}}$,
+and is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$; recovery applies to the respective complements.
+Known gain is needed for $\lambda=z/\kappa$. Ordinate sign, occurrence labels sharing an absolute ordinate,
+and the calibration ambiguity $z\mapsto z+c$, $w(u)\mapsto w(u)u^{-c}$ with unknown relative weights
+remain as in the epoch argument.
+Source holding changes none of the observation contracts of the geometric results,
+continuous endpoint limit or nearest-endpoint reflection test.
+
 Raw-clock histories concern the persistent spectral mark along one random path. The next experiment uses fresh copies of one calibrated input and known continuations to identify an unknown gate action.
 
 ## Identifying a gate action from four scalar readings {#ou-four-projective-continuation-readings}

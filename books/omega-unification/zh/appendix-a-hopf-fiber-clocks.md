@@ -452,6 +452,81 @@ $$
 
 若另假定每条时长报告误差至多为 $\delta$，样本均值误差只增至 $\varepsilon+\delta$。先将报告均值投影至区间 $m_O(I)$ 再反演，均值定理给出 $z$ 误差至多 $(\varepsilon+\delta)/c_I$，$\lambda$ 误差再除以已知 $\kappa$。这些界要求真实 $z\in I$、相对权重已标定及已声明的时长误差合同。它们不控制守卫边界附近的带噪射线重建；$z\to\infty$ 时方差趋零，上述反演常数没有全谱统一下界。
 
+<a id="ou-native-censored-epoch-filter"></a>
+
+**未完成指令的年龄删失。** `ARGUED` 将历元记录延至一个
+[源保持原始钟切口](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)，
+并采用其中没有提前预览未完成边的合同。
+从原历元乘积准备出发，已完成 $n$ 条指令、总时长 $S_n$，当前已观测年龄为 $a$，
+且此后没有新跳跃时，$H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ 给出精确后验
+
+$$
+\pi_{n,a}(\lambda)=
+\frac{\pi_n(\lambda)H_{O,\kappa\lambda}(a)}
+{\sum_\nu\pi_n(\nu)H_{O,\kappa\nu}(a)}.
+$$
+
+将前述 $\pi_n$ 代入，即得似然
+$p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}H_{O,\kappa\lambda}(a)$
+的归一化；已完成射线／地址记录的其他因子与标记无关。
+可行年龄满足 $0\le a<\max T_O$，每个有限标记的存活因子均正且至多一，
+所以分母有限且正。在 $a=0$ 时 $H=1$，恢复原历元后验；
+在支持时长处用严格 $t>a$。切口后的首条边按存活条件化，完成后仍用原持久核。
+
+平稳准备须采用自己的初始律。
+令 $\bar m_O=\sum_\lambda p_\lambda m_O(\kappa\lambda)$。
+给定完整当前射线，
+[两种平稳准备](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)
+的标记／年龄联合密度分别为
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{\bar m_O}\,da,\\
+P^{\mathrm{comp}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{m_O(\kappa\lambda)}\,da.
+\end{aligned}
+$$
+
+因为 $\int_0^\infty H_{O,z}(a)da=m_O(z)$，两式均归一。
+观察年龄时，标记后验分别正比于 $p_\lambda H_{O,z}(a)$ 和
+$p_\lambda H_{O,z}(a)/m_O(z)$；隐藏年龄时，积分所得分别正比于
+$p_\lambda m_O(z)$ 和 $p_\lambda$。年龄条件式是几乎处处的正规条件密度，
+存活公式在每个可行年龄给出自然版本。实际历史改变后须继续条件化其联合律。
+
+**有限记录、总体律与无界流逝时间。** 在原历元准备或这两种平稳准备下，
+有限数据仍不证明实际标记：给定初始射线，合法有限词及可行存活因子对每个标记均正。
+平稳未知年龄的精确等待时间应使用 Lebesgue 密度，而非声称每个精确读数有正点概率；
+在任意有限时间窗，各标记的记录律互相绝对连续。
+固定轨道的正最小时长使该窗只含有限跳跃，合法词可数，密度的可行支撑与标记无关。
+任何几乎必然有限、非预见的停止规则也无零错误证书：
+若证书事件有正概率，它与某个有限时间停止事件的交集已有正概率，
+上述绝对连续性使同一事件在另一标记下仍有正概率。
+
+已知年龄时，精确首跳总体律在两个不同存活总时长 $t_1,t_2>a$ 上的概率比
+仍按前述 $z$ 公式反演，其中 $f_j$ 换为 $f_{O,z}(t_j)/H_{O,z}(a)$。
+若只存活一种时长，首跳总体律不识别 $z$，其后完整指令仍可识别。
+在明确的平稳相位合同下，给定 $x,z$、隐藏年龄时则有
+
+$$
+\Pr(R>r\mid x,z)=\frac{\sum_t(t-r)_+f_{O,z}(t)}{m_O(z)},\qquad
+\Pr(R\le r\mid x,z)=\frac r{m_O(z)}\quad(0<r<t_*(O)).
+$$
+
+这是对边内相位积分，故精确条件总体律先给出 $m_O(z)$，再在例外外恢复 $z$。
+它不把未观测年龄当作数据，也不适用于任意另选的年龄律或已混合标记的个体归属。
+
+从任一切口到第 $n$ 次完成的时间为 $U_n=R_0+\sum_{j=1}^{n-1}\tau_j$。
+首残余有界，故 $R_0/n\to0$；复用完整时长极限得 $U_n/n\to m_O(z)$。
+若 $C(t)$ 为切口后已完成数，非爆炸及有限最大时长使 $C(t)\to\infty$，
+而 $U_{C(t)}\le t<U_{C(t)+1}$ 推出 $C(t)/t\to1/m_O(z)$ 几乎必然。
+这需要 $t\to\infty$；在例外外，它连隐藏初始年龄时也恢复 $z$。
+例外质量在原历元准备及 $P^{\mathrm{comp}}$ 下仍为 $24/Z$，
+在 $P^{\mathrm{Palm}}$ 下为 $(24/Z)\log2/M_\mu$，恢复结论分别作用于其补集。
+已知增益才给出 $\lambda=z/\kappa$；正负号、同绝对纵坐标的出现标签和相对权重未知时的
+$z\mapsto z+c$、$w(u)\mapsto w(u)u^{-c}$ 校准歧义仍如原历元论证。
+源保持切口没有改变原有几何、连续端点极限或最近端点反射检验的观测合同。
+
 原始钟历史考察的是同一随机路径上的持久谱标记。接下来改用同一标定输入的独立副本和已知续接词，辨认未知门作用。
 
 ## 用四项标量读数辨认门作用 {#ou-four-projective-continuation-readings}
