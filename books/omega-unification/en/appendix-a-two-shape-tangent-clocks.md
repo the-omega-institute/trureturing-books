@@ -518,7 +518,7 @@ For the two routes above the target is $(q,z)=(7/20,13/56)$. The bounds at this 
 
 A controller given a single height threshold bit can match moments two, four and six simultaneously. Let $F_k(v)=(v^{k-1}-2^{1-k})/(1-2^{1-k})$, and choose the root of $7(8v^3+12v^2+14v+15)/(31(2v+3))=25/14$ in $(1/2,1)$. Put $J=F_2(v)-F_4(v)$. Take $t=1/2+3(1-F_2(v))/(20J)$ on $x\le v$ and $t=1/2-3F_2(v)/(20J)$ elsewhere. The cutoff is approximately $0.74870921$ and the two probabilities are approximately $0.96935790$ and $0.03546393$. Integration over the two intervals verifies all three moments. The threshold bit reports the realized height bin. The signs of six prime phases give 64 native addresses, whose association with height is constrained by the phase law when an address alone controls the choice. [Height threshold](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302269847) · [Six-prime addresses](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302168787)
 
-When the controller's height bit can flip, one must choose both the encoder mass and the two output probabilities. For an admissible selector as above write $m=2M_0(t)$ and $\ell=m/2$. Set
+Now let the encoder send bit $1$ with probability $t(x)$ at height $x$. It may use any admissible measurable function with values in $[0,1]$ almost everywhere. A single threshold is one such choice. The mass of bit $1$ under the normalized second-moment weight is $m=2M_0(t)$. Write $\ell=m/2$ and set
 $$
 Q_-(m)=\tfrac87[(1/2+\ell)^3-1/8],\qquad Q_+(m)=\tfrac87[1-(1-\ell)^3],
 $$
