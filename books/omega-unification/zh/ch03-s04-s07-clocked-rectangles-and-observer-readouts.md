@@ -418,6 +418,17 @@ $$
 
 若允许零点有曲率 $|\chi''|\le A$，线性插值余项使不变量增加的角度至多为 $K=qAT^2r(1-r)/2$。每个介于 $-K$ 和 $K$ 的值均可由二次零点函数取到，其上还可叠加任意仿射项。因此临界半径变为 $(L-2K)_+/(4q)$。时刻比例的精确性也有作用。若 $r$ 无理且斜率无界，对齐两端后，改变末端绕数使中间相位转过 $2\pi kr$，这些角在圆上稠密。于是对于任意给定的两种输运，任意正的误差半径都允许一组共同报告。
 
+`MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。边缘分布都取自前述三角窗：由本书引用的[经典临界线定理](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) 写零点为 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
+
+`ARGUED` 设扫描 $s$ 时两次抽取的联合分布固定，归一化因子的均值记为 $G(s)$。将 $\operatorname{Re}G(s)$ 在 $0\le s\le R$ 上积分并除以 $R$。对于每个非零差 $d$，对应的平均为 $\sin(Rd)/(Rd)$，在 $d=0$ 时为一。由有界收敛，极限恰为 $\Pr(\Gamma_1=\Gamma_2)$。若以概率 $\rho$ 沿用原抽样，其余情况独立重抽，写 $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$，则 $G(s)=\rho+(1-\rho)|F(s)|^2$，平均的极限为 $\rho+(1-\rho)Q$，其中 $Q=\sum_\gamma\pi_\gamma^2$ 是独立抽样偶然取到相同值的概率。
+
+对于这里的窗，$0.01385<Q<0.01392$。复算可截在 $T_0=74000$，表内低于此高度的正纵坐标共 $98625$ 个，误差半径 $3\times10^{-9}$ 的区间彼此分离。累加 $Z_0=2\sum_{0<\gamma\le T_0}H(\gamma)$ 与 $B_0=2\sum_{0<\gamma\le T_0}H(\gamma)^2$，以 $96$ 位球算术得到 $1.66637813<Z_0<1.66637816$、$0.03863275<B_0<0.03863276$。[三角窗的零点尾界](ch03-s04-s04-prime-frequency-clock-filters.md)给出遗漏总权重 $D\le U(T_0)<0.003571$。共轭配对使正负两侧各占 $D/2$，即使高处有重零点，按相同坐标分组后的平方和也至多为 $D^2/2$。故
+$$
+\frac{B_0}{(Z_0+U(T_0))^2}\le Q\le
+\frac{B_0+U(T_0)^2/2}{Z_0^2}.
+$$
+用上述复用与独立重抽的混合模型解释长扫描时，应把这项偶合率计入读数。[零点表及精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [零点尾界](https://doi.org/10.1090/mcom/3652)
+
 `ARGUED` 有限扫描也可给出相同纵坐标概率的上下界。设 $D_0=\Pr(\Gamma_1=\Gamma_2)$，在理想的均值曲线上取三角加权平均
 $$
 J_R=\frac{2}{R}\int_0^R(1-s/R)\operatorname{Re}G(s)\,ds .

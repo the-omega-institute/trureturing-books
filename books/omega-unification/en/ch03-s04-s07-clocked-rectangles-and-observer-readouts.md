@@ -418,6 +418,17 @@ If the ideal invariant phases of two candidates have angular separation $L\in[0,
 
 If the origin has bounded curvature $|\chi''|\le A$, the linear interpolation remainder bounds the additional invariant phase by $K=qAT^2r(1-r)/2$. Quadratic origins attain every value from $-K$ to $K$ and still allow an arbitrary affine term. The critical radius thus becomes $(L-2K)_+/(4q)$. Exact timing ratios matter. For irrational $r$ and an unbounded slope, adding $k$ turns at the last exposure after aligning the endpoints rotates the middle phase by $2\pi kr$. These angles are dense on the circle. For any prescribed pair of transports, every positive raw error radius then allows a common record.
 
+`MODEL` Three exposures can also test whether two draws retain the same zero record. In the rational timing experiment above, fix $p/q$ and the geometric angle $\theta$. Add spectral phases $rT\Gamma_1$ and $T\Gamma_2$ at the two nonzero exposure times. Give both draws the preceding tent distribution. The [classical critical-line theorem](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) writes each zero as $1/2+\mathrm i\gamma$. Give the signed ordinate $\gamma$ probability $\pi_\gamma=m_\gamma H(\gamma)/Z$, with multiplicity $m_\gamma$, $H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$ and $Z=\sum_\gamma m_\gamma H(\gamma)$ summed over distinct ordinates. Use affine instrumental drift and divide the three-exposure invariant by its calibrated factor $e^{2q\mathrm i\theta}$. What remains is exactly $e^{\mathrm is(\Gamma_2-\Gamma_1)}$ with $s=pT$.
+
+`ARGUED` Keep the joint law fixed as $s$ varies and call the mean of that normalized factor $G(s)$. Average $\operatorname{Re}G(s)$ over $0\le s\le R$. At each nonzero difference $d$ the average is $\sin(Rd)/(Rd)$, and at $d=0$ it is one. Bounded convergence gives the limit $\Pr(\Gamma_1=\Gamma_2)$. If the second exposure reuses the draw with probability $\rho$ and otherwise redraws independently, put $F(s)=\sum_\gamma\pi_\gamma e^{\mathrm is\gamma}$. Then $G(s)=\rho+(1-\rho)|F(s)|^2$, and the averaged limit is $\rho+(1-\rho)Q$, where $Q=\sum_\gamma\pi_\gamma^2$ is the probability that independent draws coincide by chance.
+
+For this tent, $0.01385<Q<0.01392$. To reproduce the enclosure, truncate at $T_0=74000$. The first $98625$ positive ordinates are below this height and their tabulated intervals of radius $3\times10^{-9}$ are disjoint. Accumulate $Z_0=2\sum_{0<\gamma\le T_0}H(\gamma)$ and $B_0=2\sum_{0<\gamma\le T_0}H(\gamma)^2$. With $96$-bit ball arithmetic the enclosures give $1.66637813<Z_0<1.66637816$ and $0.03863275<B_0<0.03863276$. The [tail bound for the tent](ch03-s04-s04-prime-frequency-clock-filters.md) gives omitted mass $D\le U(T_0)<0.003571$. Conjugation puts mass $D/2$ on each side, so the omitted sum of squared masses after grouping equal ordinates is at most $D^2/2$, even with multiple high zeros. Hence
+$$
+\frac{B_0}{(Z_0+U(T_0))^2}\le Q\le
+\frac{B_0+U(T_0)^2/2}{Z_0^2}.
+$$
+This chance-coincidence rate enters the interpretation of a long scan in the reuse-or-redraw model. [Zero table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Zero-sum tail bound](https://doi.org/10.1090/mcom/3652)
+
 `ARGUED` A finite scan also bounds the probability of equal ordinates. Put $D_0=\Pr(\Gamma_1=\Gamma_2)$ and take the triangularly weighted average of the ideal mean curve,
 $$
 J_R=\frac{2}{R}\int_0^R(1-s/R)\operatorname{Re}G(s)\,ds .
