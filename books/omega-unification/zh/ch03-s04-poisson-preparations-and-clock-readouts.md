@@ -286,6 +286,24 @@ $$
 
 `ARGUED` 对完整的四中心泊松时钟，令 $J_0=\int_0^\infty G_\beta(x)\,dx/x^2$，$J_1=\int_0^\infty G_\beta(x)\log(x/(2\pi))\,dx/x^2$。上文的配对零点密度给出 $\mathbb E G_\beta(t|\Gamma|)=(At/\pi)[J_0\log(1/t)+J_1]+O_\beta(t^2\log(1/t))$。积分只涉及 $\min(\beta,\pi-\beta)\le x\le\pi+\beta$。恰有一个起点能消去对数项。当 $\beta\le\pi/2$ 时，朝内出发的切向偏角始终较小或相等，故 $J_0>0$。此后，随着起点外移，朝内路线越过接点带来的正贡献严格减小，朝外路线提前停在端点带来的负贡献绝对值严格增大。两者在 $\beta/\pi\approx0.58922149$ 处抵消。此时 $G_\beta$ 先负后正，把对数写成 $\log(x/(3\beta-\pi))$ 不改变 $J_1$，而被积函数处处非负且在一段区间上为正。因此平均读数仍在线性阶区分两处起点。[积分推导、唯一性与区间核验](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271483542)
 
+在用 §38.18 的门构造的原生直角折线上，直达弧与两段正交弧的累计钟时相同。在接缝处多读一次，能测出什么？在下面的仪器模型中，三次观测共用同一个有符号零点纵坐标 $\Gamma$，其分布取自上文以书中冻结的经典 RH 为输入的泊松配备。记 $Z_t=e^{it\Gamma}$，取实内积 $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$。比较读数 $(1+\Re F(t-s))/2$ 非负，共同平移时间后保持不变，而且半正定，因为它就是 $(1,Z_t)/\sqrt2$ 的格拉姆核。这给出了 AXIOM-Ω 第二律中格拉姆正性条款的一个读数实例。
+
+`MODEL` 在 $0,hu,h(u+v)$ 三个时刻读数，其中 $u,v>0$ 固定，$h\downarrow0$。原生等长双弧对应 $u=v=1$，此时 $h$ 是一段弧的钟时乘以标定的相位增益。记 $\rho$ 为 $Z_{hu}-Z_0$ 与 $Z_{h(u+v)}-Z_{hu}$ 的夹角余弦。由极化恒等式，
+$$
+\rho=\frac{D(h(u+v))-D(hu)-D(hv)}{2\sqrt{D(hu)D(hv)}} .
+$$
+因此，即使终点读数相同，也能利用中途的观测比较两个增量。令 $L=\log(1/h)$，全配对谱给出
+$$
+L\rho\longrightarrow-\frac{(u+v)\log(u+v)-u\log u-v\log v}{2\sqrt{uv}} .
+$$
+`ARGUED` 代入短时延展开后，分子中 $hL$ 项和正比于 $Bh$ 的项都相消。由于 $(u+v)\log(u+v)-u\log u-v\log v>0$，小 $h$ 时分子为负。两段等长时，增量的夹角从钝角一侧趋向直角，且 $L\rho\to-\log2$。
+
+若固定接收频带，记条件矩 $\mu_j=\mathbb E[\Gamma^j\mid |\Gamma|\le H]$ 并要求 $\mu_2>0$，同一组读数的两个增量就趋于同向。将 $D_H(x)=\mu_2x^2/2-\mu_4x^4/24+O(x^6)$ 代入比值得
+$$
+1-\rho_H=\frac{\mu_4}{8\mu_2}(u+v)^2h^2+O(h^4).
+$$
+更一般地，置 $Y_t=Z_{ht}-Z_0$。任取有限多个可正可负的时刻 $s,t$，全谱格拉姆矩阵元 $\langle Y_s,Y_t\rangle/[A hL]$ 趋于 $(|s|+|t|-|s-t|)/2$。固定频带后，矩阵元除以 $\mu_2h^2$ 则趋于 $st$。两式都来自 $D(hs)+D(ht)-D(h(t-s))$。这些量是指定仪器的二阶矩。若要解释为物理输运，还需要给出三次测量如何共用零点的测量规律。
+
 若仪器只保留有限高度的零点，缩短时延后还能读到上述尖点吗？在同一泊松混合中，只接收 $|\Gamma|\le H$ 的记录并重新归一化。设实际时延为 $tU$，速率 $U$ 与纵坐标独立，分布固定，满足 $0<m\le U\le M$ 和 $\mathbb E U=1$。记 $D_H^U(t)=\mathbb E[1-\cos(tU\Gamma)\mid |\Gamma|\le H]$。固定一个能接收到记录的 $H$，则首项为 $t^2\mathbb E[U^2]\mathbb E[\Gamma^2\mid |\Gamma|\le H]/2$。若 $t\to0$ 且 $H|t|\to\lambda\in(0,\infty)$，主系数随可见频带而变，
 
 $$
