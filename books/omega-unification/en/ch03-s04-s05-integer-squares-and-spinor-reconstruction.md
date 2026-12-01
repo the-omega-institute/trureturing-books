@@ -329,6 +329,17 @@ The point $(c,c(1+c))$ thus doubles to $(0,0)$ and has order four. The three rat
 
 Conversely, take a rational point $R$ of infinite order. For $n=1,2,\ldots$, each $2nR$ satisfies the three square conditions and has infinite order. Its abscissa is positive, since zero gives a point of order two, and it differs from $c$, where both points have order four. Its positive square root is an admissible slope $X$. At most two curve points share an abscissa, and swapping $X$ and $c/X$ identifies at most two slopes. Thus infinitely many distinct preparations remain even after forgetting that ordering.
 
+How much freedom remains in the endpoint clock when a rational $Q$ is realizable? Choose an infinite-order rational point $R$ on $E_c$ and prepare the consecutive even multiples $2R,4R,\ldots,2NR$. Their endpoint times are dense in $[\log Q,\infty)$. More precisely, the fraction in any fixed time interval tends to the mass of that interval for the density below.
+
+The real identity component is a circle group. The point $2R$ lies in it and has infinite order, so its consecutive multiples become uniformly distributed with respect to the circle’s normalized invariant measure. The finite points on this component have $x\ge0$. On the two sheets $y=\pm\sqrt{x(x+1)(x+c^2)}$ the invariant length is $|dx/(2y)|$. Consequently the abscissa has limiting density $1/[I_c\sqrt{x(x+1)(x+c^2)}]$ for $x>0$, where $I_c$ is the integral of $1/\sqrt{x(x+1)(x+c^2)}$ over the positive half-line. For the circle group description see [Husemöller, *Elliptic Curves*, Chapter 1](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf#page=43).
+
+Set $v=\log(x/c)$. The density in $v$ is $1/[I_c\sqrt{1+c^2+2c\cosh v}]$. The total time satisfies $(1-c^2)e^T=1+c^2+2c\cosh v$. Summing the contributions at $v$ and $-v$ gives the following density for $T>\log Q$.
+$$
+\frac{2\sqrt D}{I_c\sqrt{(D-(1+c)^2)(D-(1-c)^2)}},
+\qquad D=(1-c^2)e^T.
+$$
+It is positive throughout this interval. In the limiting distribution the fraction within $\eta$ of the lower boundary is asymptotic to $2\sqrt\eta/(I_c\sqrt c)$ as $\eta\downarrow0$. The fraction above $L$ is asymptotic to $4e^{-L/2}/(I_c\sqrt{1-c^2})$ as $L\to\infty$. These fractions describe the specified deterministic sequence of rational preparations, taking the catalogue length $N$ to infinity first. Every preparation preserves the same junction lag and the same relative phase on each common zero draw.
+
 The exact exclusions for $Q_0=2,3$ leave a question for a finite-height experiment. Can rational preparations approach the corresponding prime reading while the gain stays at one? Take the rational circle slope $X=3/4$ and set $Y_*=(Q_0-1)/[X(Q_0+1)]$, which gives $4/9$ and $2/3$ respectively. The half-angle parameter $t_*=Y_*/(1+\sqrt{1+Y_*^2})$ is $(\sqrt{97}-9)/4$ or $(\sqrt{13}-3)/2$. For its positive continued-fraction convergents $p_j/q_j=t_j$, put
 $$
 Y_j=\frac{2t_j}{1-t_j^2},\qquad r_j=\frac{1+XY_j}{1-XY_j},\qquad e_j=\log r_j-\log Q_0.
