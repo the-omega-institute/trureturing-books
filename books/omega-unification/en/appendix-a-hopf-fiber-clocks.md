@@ -477,6 +477,36 @@ $$
 
 After division by $BDN(q)N(p)>0$ this is the exact change of projective fidelity. Along a meridian the direction factor vanishes. For noncollinear imaginary directions the overlap is preserved precisely when the two positive radial ratios are reciprocal. Its increase or decrease follows from the first factor. The actual Euclidean boundary metric has a different transverse scale: put $x=\cos\theta$, $y=\sin\theta$ and $r(\theta)=(\cos\theta+\sin\theta-1)/2$. Since $U'^2+r'^2=1/2$, the induced line element is $d\theta^2/2+r(\theta)^2d\Omega_V^2$, where $d\Omega_V^2$ is the unit direction-sphere metric. It is invariant under $\theta\mapsto\pi/2-\theta$. The meridian factor implements constant geometric arc speed for constant angular speed. The round spinor line element has transverse factor $\sin^2\theta$, which generally differs across the reflection. The two exact metric readings specify the geometric condition for an actual path-clock registration.
 
+**Which native actions descend through this quotient?** `ARGUED` Write $\rho$ for the boundary registration above, and let $E=\mathbb R1\oplus V$, with $\dim V\ge2$. An orthogonal automorphism $L$ of $E$ makes $\rho L$ constant on the collapsed fiber $\mathbb P(V)$ exactly when $L(V)=V$. Indeed an invertible linear map sends distinct rays to distinct rays, so the whole image of $\mathbb P(V)$ cannot lie in an ordinary singleton fiber. It must remain in the collapsed fiber, and equal dimension gives equality. Conversely, preserving the sole nonsingleton fiber respects the equivalence relation. Orthogonality makes this equivalent to preserving the scalar ray. For a native operator initially defined on all quaternions, applying this criterion to a selected $E$ also requires $L(E)=E$.
+
+Put $S=\{(1+\alpha_1i+\alpha_2j+\alpha_3k)/2:\alpha_j=\pm1\}$. On the whole-imaginary-space analogue, a native word endpoint $L(q)=Aq\bar B$, $A,B\in H$, descends exactly when
+
+$$
+L(1)=A\bar B=\pm1,\qquad A=\pm B,\qquad L=\pm\operatorname{Ad}_B.
+$$
+
+Here $H=Q_8\cup\{(\pm1\pm i\pm j\pm k)/2\}$ is the existing Hurwitz unit group, with $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$. For $s=(1+i+j+k)/2$, the relations $s^3=-1$ and $sQ_8s^{-1}=Q_8$ give the three cosets $Q_8,Q_8s,Q_8s^2$ and their 24 elements. Native words generate all of $G=(H\times H)/\{\pm(1,1)\}$: ratios of two letters with a common second factor give $(u\bar v,1)$. The Hamming-distance-two ratios generate $Q_8$, while $u=s,v=\bar s$ gives $s^2$, where $s=(1+i+j+k)/2$ and $s^3=-1$. These ratios therefore generate $H$, and the same argument applies on the right. Conjugation $H\to\mathrm{SO}(3)$ has kernel exactly $\{\pm1\}$; its image consists of the four even sign changes from $Q_8$ and the three cyclic coordinate permutations from $s$. Thus exactly 24 signed word operators, or 12 projective actions, descend on the full-imaginary boundary. They act as $(U,W)\mapsto(U,R_BW)$, preserve the boundary metric above, fix both tips, and commute with $F$ because they preserve the scalar coordinate and imaginary squared norm. Since $F$ exchanges the tips, it is not one of these native actions.
+
+For a single address both factors belong to $S$ and have scalar part $1/2$, excluding $A=-B$. Precisely the **8 of 64** letters with $A=B$ descend on this larger boundary. On the original selected $V=\operatorname{span}(i,j)$ one additionally needs $R_B(V)=V$. In the even-sign cyclic-permutation group, both nontrivial coordinate cycles move the $k$-axis. Only the four diagonal rotations $\operatorname{Ad}(Q_8)$ preserve the plane. The selected spindle therefore has 8 signed compatible word operators, or 4 projective actions; each equal-factor single letter is a nontrivial three-cycle, so **0 of 64** single letters qualifies globally. Even a word with a compatible net endpoint can have intermediate instructions leaving the selected plane. This classification changes neither the full alphabet nor its instruction paths.
+
+**When does the same addressed clock survive reflection?** For a positive conjugation representative $L=\operatorname{Ad}_B$, write an ordinary ray as $q=a+b$, with $a>0$, $D=b\cdot b>0$, $N=a^2+D$, and $c=b\cdot R_Bb/D$. Applying the existing $F$ overlap formula to $q,Lq$ gives the raw normalized signed overlaps
+
+$$
+u=\frac{a^2+Dc}{N},\qquad u_F=\frac{D+a^2c}{N},\qquad
+u_F-u=\frac{(D-a^2)(1-c)}{N}.
+$$
+
+When both edges belong to the actual acute domain $0<u,u_F<1$, injectivity of $-\log u$ makes clock equality equivalent to $D=a^2$ or $c=1$. The latter means $R_Bb=b$: a fixed edge of overlap one, excluded by the acute rule. The exact equality domain for nontrivial common-acute edges is therefore the waist. Every nonidentity such conjugation has moved directions with $0<c<1$, arbitrarily near a fixed axis; choosing unequal scalar and imaginary magnitudes there gives two acute edges with unequal clocks. The real projective waist contains every direction; the rational projective waist includes points such as $[1+i]$, but contains no rational unit spinor, since that would require rational $a$ with $a^2=1/2$. Although $F$ preserves rational rays, it need not preserve the subset admitting rational unit normalization.
+
+Clock inequality also occurs with rational unit states on both sides. Take address $30030$, conjugation by $s$, with $q=(3+4i)/5$ and $Lq=(3+4j)/5$. The positive unit representatives of their reflected rays are $(4+3i)/5$ and $(4+3j)/5$. Hence
+
+$$
+u=9/25,\qquad u_F=16/25,\qquad
+\tau=\log(25/9),\qquad \tau_F=\log(25/16).
+$$
+
+All four points lie in the selected $i,j$ plane; this local edge example does not make the address a global plane-preserving action. The ordinary formula is not evaluated at the tips: positive conjugation fixes a scalar input with overlap one, whereas distinct pure-imaginary directions can have positive acute duration although both registered endpoints are the future tip. The operator $-\operatorname{Ad}_B$ has the same projective endpoint action as the positive representative but reverses the raw signed overlap, so the two cannot be interchanged in the acute clock. A word endpoint also does not determine the sum of its instruction clocks. The boundary-metric isometry, signed overlap, word endpoint and summed instruction clock thus have distinct scopes; descent of the complete weighted kernel is tested in the [transfer-spectrum appendix](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection).
+
 The finite connector group has an intrinsic arithmetic limit. Every rational projective similarity has a positive rational squared-norm multiplier, so any finite alphabet of such maps and their inverses can change squared-norm class only by an element of a finite subgroup generated by those classes. The actual boundary reflection has multiplier $[B]$ varying with direction. On rational unit inputs this realizes infinitely many classes even for the two-coordinate blind plane. For any nonzero small rational vector $t\in V$, the unit spinor
 
 $$
