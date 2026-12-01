@@ -342,6 +342,8 @@
   - [O.2 帕里平稳律、逃逸对计数与分形视界熵问题](ch39-s05-s08-parry-law-and-entropy.md)
     - [O.2.1 双向帕里源、柱集律与混合性](ch39-s05-s08-s01-bilateral-source.md)
     - [O.2.2 最大熵测度、回返时长与视界问题](ch39-s05-s08-s02-maximal-entropy.md)
+      - [O.2.2.1 旋转相位与切口熵的首项系数](ch39-s05-s08-s02-s01-rauzy-cut-phases.md)
+      - [O.2.2.2 Rauzy Ising 纠缠熵的振荡次项](ch39-s05-s08-s02-s02-rauzy-ising-subleading.md)
     - [O.2.3 物理 Tribonacci 模型与 Slater 前缀](ch39-s05-s08-s03-slater-prefix.md)
     - [O.2.4 非连续切口、纯度与方向复形](ch39-s05-s08-s04-cuts-and-circuits.md)
       - [O.2.4.1 新增同行三元组的最小数](ch39-s05-s08-s04-s01-minimum-internal-additions.md)

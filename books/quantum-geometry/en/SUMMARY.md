@@ -342,6 +342,8 @@
   - [O.2 Parry Stationary Law, Escape-Pair Counting, and the Fractal Horizon Entropy Problem](ch39-s05-s08-parry-law-and-entropy.md)
     - [O.2.1 The bilateral Parry source, cylinder laws, and mixing](ch39-s05-s08-s01-bilateral-source.md)
     - [O.2.2 Maximal entropy, return durations, and the horizon problem](ch39-s05-s08-s02-maximal-entropy.md)
+      - [O.2.2.1 Rotational phases and the leading cut-entropy coefficient](ch39-s05-s08-s02-s01-rauzy-cut-phases.md)
+      - [O.2.2.2 An oscillating subleading term in the Rauzy Ising entropy](ch39-s05-s08-s02-s02-rauzy-ising-subleading.md)
     - [O.2.3 Physical Tribonacci models and Slater prefixes](ch39-s05-s08-s03-slater-prefix.md)
     - [O.2.4 Noncontiguous cuts, purity, and direction complexes](ch39-s05-s08-s04-cuts-and-circuits.md)
       - [O.2.4.1 The minimum number of internal additions](ch39-s05-s08-s04-s01-minimum-internal-additions.md)
