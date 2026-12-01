@@ -480,6 +480,22 @@ Executing every edge separately once requires $27$ identities, $14$ left multipl
 
 One traversal of the oriented loop $A_0B_0C_0A_0$ distinguishes the classes. Calibrate the signed $i$ axis at the root and prepare any unit spinor $q$. The two outputs are $iq$ and $-iq$. Their real inner products with the reference $iq$ are $+1$ and $-1$, giving AXIOM-Ω readings $1$ and $0$. In the two tree-gauge representatives the native words $2,10010$ and $1,3003$ implement the respective transports. Comparison with the input $q$ itself gives zero in both cases. Traversing the loop twice ends at $-q$ in either class. The single traversal and signed reference axis supply the distinction.
 
+<a id="ou-native-signed-loop-coherent-port"></a>
+
+**How well does one interference measurement identify the lift when the signed reference axis is known within an angular cap?** `MODEL` Give the [two lifts of the generating loop](#ou-native-central-lift-twist) equal prior probabilities and write $\sigma=\pm1$ for their sign. A balanced splitter takes the same unknown unit input $q$ into both arms. Express the relative calibration error in a common real four-dimensional frame. The signal arm returns $\sigma w$ with $\angle(w,iq)\le\varepsilon$, and the reference arm executes a hexagram word $G$. Phase-lock the arms with calibrated path visibility $v\in[0,1]$. Read a binary output port after recombination and retain the setting used. Its probability is
+$$
+\Pr(+\mid\sigma,G,q,w)=\tfrac12[1+\sigma v\langle w,Gq\rangle].
+$$
+At full coherence this is one quarter of the squared norm of the sum of the two amplitudes. Partial coherence scales the interference term by $v$. A projective reading confined to the signal arm gives the same projector for both signs. The physical measurement also requires a coherent splitter, phase lock and recombiner in addition to the native gates.
+
+`ARGUED` Fix the input and the relative calibration error before the reader privately chooses a setting. The reader knows the cap, the setting and the port. Write $c_\varepsilon=\max(0,\cos\varepsilon)$ for $0\le\varepsilon\le\pi$. Express the discrimination bias as $2P_{\rm correct}-1$. With two reference gates, $2,10010$ give $Gq=iq$ and the optimal worst-case bias is $v c_\varepsilon$. For one fixed gate the worst-case bias is zero. Indeed for $G(q)=Lq\bar R$ one has $\langle iq,Gq\rangle=\Re(-iLq\bar R\bar q)$. Varying $q$ makes $q\bar R\bar q$ range over the sphere with real part $1/2$ and imaginary radius $\sqrt3/2$. The overlap therefore ranges over an interval centered at $\pm1/4$ with half-width $3/4$. Even at $w=iq$ some input makes the port independent of the sign.
+
+With a single reference gate and a randomized setting, the optimal bias is exactly $v c_\varepsilon/4$. Draw the addresses $30,30030,15,15015$ with equal probabilities, reversing the port labels for the last two. Adding the bilateral trigram actions with these signs gives the following identity for every $q$.
+$$
+G_{30}q+G_{30030}q-G_{15}q-G_{15015}q=iq .
+$$
+The resulting mean signed port contrast is $v\langle w,iq\rangle/4$. For optimality, draw $q$ uniformly on the unit spinor sphere and $w$ uniformly at angle $\min(\varepsilon,\pi/2)$ from $iq$. Then $\mathbb E[w\mid q]=c_\varepsilon\,iq$. Every single native gate satisfies $|\mathbb E_q\langle iq,Gq\rangle|=1/4$ because the imaginary part of $q\bar R\bar q$ averages to zero. A binary decoder depending on the labelled gate multiplies that setting's contrast by a number in $[-1,1]$. The resulting average bounds the worst case from above for every randomized one-gate strategy. With any two-gate word, the same argument uses $|\langle iq,Gq\rangle|\le1$ to give the two-gate upper bound. Once the cap reaches the equator, a fair guess attains zero bias. At $\varepsilon=\pi/3,\ v=4/5$, the worst-case single-shot success probabilities are $7/10$ for two gates, $11/20$ for one randomized gate and $1/2$ for one fixed gate.
+
 <a id="ou-native-spin-defect-zero-spectrum"></a>
 
 **After randomizing the edge lift signs, does counting the negative faces distinguish the two frame classes?** `MODEL` Fix a face-flat spatial frame table. Use $b=0,1$ for identity or half-turn frame transport around the generator. Independently choose either spin lift with equal probability on each of the $48$ undirected edges, using its inverse on reversal. Let $W$ count the faces with spin product $-1$ among the $48$ faces. One trial uses the same edge sign in every face that contains it.
