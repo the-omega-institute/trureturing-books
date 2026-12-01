@@ -161,7 +161,7 @@ The exact averaged solution cancels all three readings. These weights describe a
 Continue with [the index of replay scripts and certificates](appendix-a.md#sec-ou-appa-script-index).
 
 - <a id="sec-ou-appa-shell-flux-current-shell"></a>[Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
-- <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[Connected fourth moments for site-dependent quartic couplings](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)
+- <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[Connected fourth moments for site-dependent quartic couplings](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants). The uniform quartic-response bound applies to positive definite unweighted magnetic Laplacians on this graph at finite positive inverse temperature.
 
 ## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
 

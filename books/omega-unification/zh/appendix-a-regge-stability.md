@@ -433,6 +433,12 @@ $$
 
 硬选择 $Q=\pm1$ 给出两个相反配准。所述射影校准下，一个可测相对符号数据即足以确定所有缝符号通道。缝输运反差及联合权重明确给出此相互作用。各边缘律与射影圆弧几何仍留下其系数待定。
 
+在重复的共切口实验中，用[两条有理腰部环路](appendix-a-actual-body-transport.md#ou-waist-central-refinement)携带中心状态 $\sigma_n$，其共同法线钟时长为 $\tau=2\log(625/63)$。取持续的绝对纵坐标 $\Lambda$，服从全体临界零点的 Poisson 出现律，记 $L_{\mathrm{RH}}(u)=\mathbb E e^{-u\Lambda}$。给定 $\Lambda$，初态 $\sigma_0$ 等概率取 $\pm1$，各次环路独立以概率 $(1-e^{-\kappa\Lambda\tau})/2$ 翻转中心状态，其中 $\kappa>0$。
+
+给定 $\Lambda$ 与整条中心状态路径后，各块独立进行联合抽样。第 $n$ 块先从原生平稳律均匀抽取带符号中点 $z_n$，再选扇区 $s=\sigma_n S(z_n)$，从该扇区的归一化 Regge 律抽取局部切片。于是八个扇区在每个给定中心状态下仍等概率，且 $\operatorname{sgn}T_n=\sigma_n S_1(z_n)$，故 $Q_n=\sigma_n$。点切时给定共享的 $\Lambda,\sigma_n,z_n$ 和 Regge 缝变量 $b_n$，用上述镜像半权重得到条件范数平方。链切时给定 $\Lambda$，将两半历程分别按相邻中心状态平均，其反射形式由特征值为 $1,e^{-\kappa\Lambda\tau}$ 的对称转移矩阵给出。对持续标记积分保留两种块切口的正性。
+
+于是 $\mathbb E[Q_0 Q_n]=L_{\mathrm{RH}}(\kappa n\tau)$。在固定曲联络扇区，写 $t_*=(31+3/\sqrt{10})/32$，则 $S_1(z_n)T_n=t_*\sigma_n$，校准迹的乘积期望为 $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$。当 $n\ge1$ 时，两块公平原生符号的条件乘积期望为零，因此 $\mathbb E[T_0 T_n]=0$。
+
 ## 接近平凡平坦联络时的临界尺度 {#ou-regge-flat-holonomy-critical-scale}
 
 `MODEL` 保留同一基本双重态和仿射作用，允许八层格上的任意固定平坦 $SU(2)$ 联络。四个周期矩阵彼此交换。记它们在 $[0,\pi]$ 中的最大主本征角为 $r$，取 $\epsilon=\Gamma-\Gamma_c\ge0$，并保持 $\beta=\xi v_*^2$。当 $\epsilon+r^4\downarrow0$ 时，对每个固定的 $k\ge0$，第 $k$ 阶未归一化体积积分 $Z_k$ 有一致的双侧量级

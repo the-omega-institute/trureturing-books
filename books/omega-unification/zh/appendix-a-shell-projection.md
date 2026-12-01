@@ -161,7 +161,7 @@ $$
 接续阅读[复算脚本与证书索引](appendix-a.md#sec-ou-appa-script-index)。
 
 - <a id="sec-ou-appa-shell-flux-current-shell"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
-- <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)
+- <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)。四次响应的一致下界适用于该图上正定的无权磁拉普拉斯与有限正逆温。
 
 ## 十九站四次作用的静态源标定 {#sec-ou-appa-quartic-static-exchange}
 
