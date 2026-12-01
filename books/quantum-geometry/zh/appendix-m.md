@@ -34,6 +34,16 @@ $$
 
 去权时，在 $(0,1]$ 乘 $x^\epsilon$ 只会缩小范数，在 $(1,\infty)$ 则直接用尾和 $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$。端点 $\epsilon=1/4$ 得到 $N^{-1/12}$ 的范数误差。这里的常数允许依赖固定的阻尼参数。 [Báez–Duarte，§2，引理 2.1 与式 (2.7)](https://arxiv.org/abs/math/0202141v2)
 
+**一阶 Riesz 加权截断。** 在同一有限伸缩空间中，可给第 $a$ 项乘上权重 $1-a/X$。令 $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$。移线估计给出：固定 $0<\epsilon<1/2$、$0<b<\epsilon$ 和 $\delta>0$，存在单个 $C>0$，对所有实数 $X\ge1$ 与 $t$ 都有
+
+$$
+|S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
+$$
+
+移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，该半平面内 ζ 的非极点都不为零。倒数在 ζ 的极点处解析延拓，因此移线只跨越 Perron 核在移线变量 $z=0$ 的极点。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
+
+对固定 $0<\epsilon\le1/4$，取 $\delta=1/16$。右侧 ζ 增长界在大高度给出指数 $1/16$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。这是书面推导，仍待将这一整条估计、有限加权合成的 Mellin 恒等式和正半轴收敛在 Lean 中接起来。这里的常数可依赖 $\epsilon$ 和 $b$，随后令 $\epsilon$ 趋于零需要单独控制极限 ζ 比值。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+
 **阻尼趋零时的 Poisson 能量。** 令 $s_0=1/2+it$，$\xi(s)=A(s)\zeta(s)$，其中 $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$。置 $\Xi(z)=\xi(1/2+iz)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\Xi$ 的零点均为实数。将相反的零点配对，Hadamard 乘积写为 $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$，其中 $\gamma$ 遍历不同的正零点纵坐标，$m_\gamma$ 为解析重数。由 $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$，乘积在紧集上一致收敛。商
 
 $$

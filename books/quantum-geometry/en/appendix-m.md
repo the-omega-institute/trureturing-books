@@ -34,6 +34,16 @@ $$
 
 Multiplication by $x^\epsilon$ can only decrease the norm on $(0,1]$. On $(1,\infty)$ the unweighted tail is bounded by $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$. At $\epsilon=1/4$ the norm error is $O(N^{-1/12})$. The constants here may depend on the fixed damping parameter. [Báez–Duarte, §2, Lemma 2.1 and Eq. (2.7)](https://arxiv.org/abs/math/0202141v2)
 
+**First-order Riesz weights.** In the same finite dilation space, give term $a$ the weight $1-a/X$. Let $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$. Fix $0<\epsilon<1/2$, $0<b<\epsilon$, and $\delta>0$. The contour estimate gives a single $C>0$ such that for every real $X\ge1$ and $t$,
+
+$$
+|S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
+$$
+
+The shifted contour stops at real part $-b$, so the reciprocal zeta factor is evaluated at real part at least $1/2+\epsilon-b$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives nonvanishing at each point in this half-plane where zeta is analytic. The reciprocal extends analytically through the zeta pole. The shift crosses only the pole of the Perron kernel at the contour variable $z=0$. [Main repository formalization](https://github.com/the-omega-institute/trureturing/issues/36666)
+
+For fixed $0<\epsilon\le1/4$, take $\delta=1/16$ and use the right-line zeta growth bound with exponent $1/16$ at large heights. Continuity covers the remaining compact segment. Reflection and $|s_-|\ge(1+|t|)/5$ bound the squared error after multiplication by $\zeta(s_-)/s_-$ by $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$. Integration gives $O_{\epsilon,b}(X^{-2b})$. This is a written derivation. Connecting the full estimate, the Mellin identity for the finite weighted synthesis, and half-line convergence in Lean remains open. The constants may depend on $\epsilon$ and $b$. The subsequent limit as $\epsilon$ tends to zero uses separate control of the limiting zeta quotient. [Right-line zeta growth](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+
 **Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) places all zeros of $\Xi$ on the real axis. Pairing opposite zeros gives the Hadamard product $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
 
 $$
