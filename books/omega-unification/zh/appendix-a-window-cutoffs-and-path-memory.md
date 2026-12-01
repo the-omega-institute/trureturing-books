@@ -243,6 +243,8 @@ $$
 
 若预先选定的标签分布距均匀分布的总变差至多为 $\tau$，所选门址集的概率至多再偏离 $\tau$。在两候选状态共用该分布时，概率半间距至多额外损失 $\tau\sqrt{a^2+b^2}$，单提升情形仍有同一个 $\sin(h/2)$ 因子。若用算术标签，抽取过程仍须独立于候选相位和算术得分的抽样，$\tau$ 则由其标签分布给出。 [有限安排和总变差界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308229720)
 
+模 $128$ 的奇素数幂也可以给六十四个门址分配控制权重。用一次线性平滑后，主特征在精确归一化中相消。冻结的经典 RH 和狄利克雷 GRH 给出 $O(X^{-1/2})$ 的附加阈值损失，其中 $X$ 为素数幂截止。 [用平滑素数幂分配门址](appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
+
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部均为 $1/2$。取其正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
