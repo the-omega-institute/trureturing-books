@@ -1,0 +1,4 @@
+/* OMEGA//PHASE: the shared lab layout (../assets/theme.css) carries the page. Only what belongs to this visualization
+   alone is here; colours come from the tokens, never from hex values. */
+#cv { cursor: grab; touch-action: none; }
+#cv.dragging { cursor: grabbing; }

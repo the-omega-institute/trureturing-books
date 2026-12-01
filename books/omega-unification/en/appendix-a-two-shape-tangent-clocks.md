@@ -1,4 +1,4 @@
-# Tangent-plane clocks from two right triangles
+# G.11 Tangent-Plane Clocks from Two Right Triangles
 
 In a Euclidean tangent plane, measure the displacements along two perpendicular legs and add their readings. Compare the sum with the reading of the direct displacement. The tests require equality as the two legs rotate together or change scale together. [The two-shape experiment in Chapter 3](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-two-shape-clock-readings)
 
@@ -493,7 +493,7 @@ This calculation assumes a fixed scale on every trial and zero dark counts for t
 
 ## Which moment distinguishes the routes when the height label is erased? {#ou-clock-untagged-octave-even-moments}
 
-`MODEL` Sample a positive zero ordinate $\gamma\in[T,2T)$ with analytic multiplicity. Under the critical-line input, write $x=T/\gamma$ for the normalized scale. Zero counting gives the limiting octave density $x^{-2}$ on $[1/2,1]$. Take legs in the ratio $3:1$. With the angular clock calibration used here the direct route has scaled radius $y=\sqrt{10}\,x$. Each of the two orthogonal steps has a fair marginal sign. Their dependence may vary with height, so the broken route selects $4x$ with probability $t(x)$ and $2x$ otherwise. Only $y$ is retained in the report. [Critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Octave model and low moments](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
+`MODEL` Sample a positive zero ordinate $\gamma\in[T,2T)$ with analytic multiplicity. Under the critical-line input, write $x=T/\gamma$ for the normalized scale. Zero counting gives the limiting octave density $x^{-2}$ on $[1/2,1]$. Fix $\kappa>0$ and take the short leg $b=\kappa\gamma/(\gamma^2+1/4)$ and the long leg $3b$. The direct arc has length $\arccos(\cos(3b)\cos b)$. After multiplication by $T/\kappa$, the sum and difference of the legs converge uniformly over the octave to $4x,2x$, and the direct arc converges uniformly to $y=\sqrt{10}\,x$. The moment equations below use these limiting radii. Each of the two orthogonal steps has a fair marginal sign. Their dependence may vary with height, so the broken route selects $4x$ with probability $t(x)$ and $2x$ otherwise. Only $y$ is retained in the report. [Critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Octave model and low moments](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
 
 `ARGUED` To match moment $2j$, the selector for the outer radius must satisfy
 
@@ -534,7 +534,7 @@ Suppose the bit flips independently with probability $\eta$. On receiving $0$ or
 Let $0\le\eta<1/2$ and let $X,Y$ be real. There exist an admissible selector $t$ and probabilities $0\le p_0\le p_1\le1$ for which $D$ takes the values $1/2,1/2+X,1/2+Y$ at $2M_0(t),24M_2(t)/7,160M_4(t)/31$, respectively, if and only if some $0<m<1$ satisfies $(m+X/w_m,m+Y/w_m)\in\mathcal R_m$.
 :::
 
-Adding the eighth moment gives a single polynomial reading that always distinguishes the routes. Take
+The routes can match their second, fourth and sixth moments together. Once the eighth moment is included, the expected values of a single polynomial reading have a strict gap. Take
 
 $$
 W(y)=-\frac{25y^2}{1728}+\frac{4921y^4}{1244160}-\frac{35y^6}{82944}+\frac{y^8}{65280}.

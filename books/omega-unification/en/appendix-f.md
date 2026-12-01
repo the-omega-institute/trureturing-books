@@ -1,6 +1,6 @@
 # Appendix F Finite-Spectrum Heat and Vacuum Ambiguities
 
-Matching the full Euclidean gauge response constrains the short-time heat trace. In four dimensions, take minimally coupled complex scalars and Dirac fields in the same charged representation. Write $x=M_*^2/m^2\in[a,1]$ with $0<a<1$, and weight their spectra $S,D$ by their ultraviolet gauge slopes. Let the scalar reference $S_0$ have total slope one. With $h=z(1-z)$ and $r=p_E^2x/M_*^2$, the slope-normalized one-loop kernels subtracted at zero momentum are
+[The Chapter 11 experiment and film](ch11-induced-gravity-and-dark-energy.md) show how signed spectral layers cancel. Matching the full Euclidean gauge response constrains the short-time heat trace. In four dimensions, take minimally coupled complex scalars and Dirac fields in the same charged representation. Write $x=M_*^2/m^2\in[a,1]$ with $0<a<1$, and weight their spectra $S,D$ by their ultraviolet gauge slopes. Let the scalar reference $S_0$ have total slope one. With $h=z(1-z)$ and $r=p_E^2x/M_*^2$, the slope-normalized one-loop kernels subtracted at zero momentum are
 $$
 K_S(r)=3\int_0^1(1-2z)^2\log(1+rh)\,dz,\qquad K_D(r)=6\int_0^1h\log(1+rh)\,dz.
 $$
@@ -117,7 +117,7 @@ Write $R=(qm-b)/(q-m)$ and $Y=b/m$. On the nine-mass, two-cutoff locus (allowing
 
 For $q=2/3$ the fixed reading maximizing the guaranteed gap has inverse cutoff in $(3.71386466244758,3.71386466244760)$. Its guaranteed gap is about $3.63735724535\times10^{-5}$ for the disjoint spectra of total weight $27$. [#3625](https://github.com/the-omega-institute/trureturing-books/issues/3625#issuecomment-7255233460)
 
-## Trace budgets and crossing scales for independently variable masses {#sec-ou-appf-trace-budgets}
+## F.1 Trace budgets and crossing scales for independently variable masses {#sec-ou-appf-trace-budgets}
 
 Now allow the heavy masses of a finite spectrum to vary independently. At each mass take nonnegative integer copies of whole complex-scalar and vectorlike Dirac blocks in the $L,R,H,C$ representations of [@def-ou-ch05-kinetic-trace]. Each complex scalar and each Weyl constituent counts once in the internal trace, so a Dirac field counts twice. Use the central inputs of §4.1, including $\alpha_s(M_Z)=0.118$, with continuous sharp one-loop matching and equal heavy thermal traces at every cutoff.
 
@@ -229,7 +229,7 @@ A finite spectrum built from the four whole blocks $L,R,H,C$ of §5.1 isolates t
 
 Put two units, each made of one Dirac $L$ and two scalar $R$ blocks, at the same mass $M_{\min}=Qe^{-11\pi\delta}$. They attain the largest common inverse coupling $A_*=a_3+7t-22\delta$. For any feasible mass ceiling $M_{\min}\le M<Q$, each negative $L/R$ exposure adds four times its exposure to the fixed color contribution. Every other charged combination has a color coefficient of at least $1/6$, achieved by a same-mass scalar $H+C$ pair. Placing this pair at $M$ attains the nearest common inverse coupling below the maximum, at distance exactly $\log(Q/M)/(12\pi)$. At $M=Q$, keep the two $L/R$ units fixed and give four Dirac $H+C$ pairs one adjustable mass in $[m_0,Q]$. This sweeps the entire attainable set $[A_*-\frac{4}{3\pi}\log(Q/m_0),A_*]$. For example, at $M=Q/e$ the gap lies in $(0.02652582,0.02652583)$. [Hand derivation and rational interval replay](https://github.com/the-omega-institute/trureturing-books/issues/3457#issuecomment-7252208751)
 
-## Stability of mixed readings for two-layer spectra {#sec-ou-appf-mixed-stability}
+## F.2 Stability of mixed readings for two-layer spectra {#sec-ou-appf-mixed-stability}
 
 How stable is exact identification when both spectra are probabilities on at most two squared masses $z\in[0,1]$? Read the value and slope at each inverse cutoff $1,2$, allowing each spectrum its own unknown bare constant. If the largest pairwise difference among the four raw readings is $\varepsilon$, the transport distance in squared mass satisfies $W_1\le C\varepsilon^{1/3}$ uniformly in weights and spacings (hand derivation, `ARGUED`). Put $x=e^{-z}$, let $\Delta$ denote the difference of integrals against the two pushforward probabilities, and set $g(x)=\int_1^2 x^t t^{-3}\,dt$. The slopes and the difference between values give $|\Delta x|\le\varepsilon$, $|\Delta x^2|\le8\varepsilon$ and $|\Delta g|\le2\varepsilon$. Throughout $[e^{-1},1]$ we have $-g'''(x)=\int_1^2(t-1)(2-t)x^{t-3}t^{-2}\,dt\ge1/24$.
 
@@ -250,7 +250,7 @@ First fix $q(\sigma)=m+\delta$. Normalizing the thermal weights at the first sca
 
 At the central reading, $0\le q''(u)\le Y^2$. Replacing each curve by its tangent therefore shifts the upper and lower reading extrema by remainders between $0$ and $Y^2t^2/2$. Their difference has absolute value at most $Y^2t^2/2$. The tangent readings span exactly $\Delta|t|$. If $\Delta>0$, then at $|t|=2\varepsilon/\Delta$ the reading tolerance and the cutoff displacement make equal first-order contributions to the width.
 
-## A squared-mass midpoint with vanishing quadratic correction {#sec-ou-appf-vacuum-midpoint}
+## F.3 A squared-mass midpoint with vanishing quadratic correction {#sec-ou-appf-vacuum-midpoint}
 
 Fix the inverse cutoff at $1$ and take nine squared masses $z_i=m+(i-4)h$, with $i=0,\ldots,8$ and $0<h<m/4$. Set the bare term to zero. Use the same positive weights in the heat trace $H(t)$ and in the proper-time integrals $J_p=\int_1^\infty H(t)t^{p-3}\,dt$. Here $J_0$ is the vacuum integral with its overall factor suppressed, and $J_1$ uses those same weights. For sufficiently small $h$, the construction below gives two disjoint spectra of total weight $27$ each. They agree in the heat derivatives of orders $0$ through $4$ at $t=1$ and in $J_0,J_1$. Their $J_2$ gap is still positive, and the squared-mass midpoint controls how quickly its halving ratio converges.
 
@@ -413,11 +413,11 @@ $$
 
 For sufficiently small $h>0$, both $f$ and $f(u)+uf'(u)$ are negative on this interval, so $|r_1|>|r_2|>\cdots$. The successive contraction factor is $Q(u)=f(u/4)/(4f(u))$. The leading terms in $u$ cancel in the derivative numerator $f'(u/4)f(u)/4-f(u/4)f'(u)$, leaving $36720d_*^2s+O(s^2)>0$. Thus for $j\ge1$, the factors $|r_{j+1}|/|r_j|$ strictly decrease to $1/4$. At fixed $h$, the first factor gives the least upper bound. Evaluating at $u=s/4$ and $u=s/16$ gives the first two factors, which approach $21/64$ and $89/336$ as $h$ tends to $0$. This decay describes the $J_2$ ambiguity that remains after matching the heat readings and the two reduced integrals.
 
-## Finite-cap correction for earlier heat traces {#sec-ou-appf-finite-cap-correction}
+## F.4 Finite-cap correction for earlier heat traces {#sec-ou-appf-finite-cap-correction}
 
 For fixed heat-trace readings, the mass cap constrains the trace at earlier times. [Derivations and spectra attaining the bounds](appendix-f-finite-cap-heat-traces.md).
 
-## Contact spectra for heat-trace shortfalls from 5.052 to 6.255 {#sec-ou-appf-contact-spectra}
+## F.5 Contact spectra for heat-trace shortfalls from 5.052 to 6.255 {#sec-ou-appf-contact-spectra}
 
 Use the subthreshold heat weight, exponent, and exposure budget of [Section 5.2](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s02).
 
@@ -618,7 +618,7 @@ From $6.255$ through $6.274$, rank seven reaches its four-equal-hot packing seam
 
 The rank-six one-hot family is separated from the retained witness by more than $0.0121059862$ on the full rectangle. The stationary-family cutoff leaves no rank-six, rank-seven, or rank-twelve family untested, and the rank-twenty-five Jensen margin exceeds $0.0449515304$ with shifted prefix increment below $0.963$. These are written interval certificates for the stated window. The remaining formalization and the continuation beyond $6.274$ stay open. [Issue #2657](https://github.com/the-omega-institute/trureturing-books/issues/2657)
 
-## Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
+## F.6 Neutral thresholds, gravitational partial waves and cutoff dependence {#sec-ou-appf-neutral-threshold-partial-waves}
 
 Use the spectator benchmark of Chapter 8, with one-loop gauge matching, the free proper-time vacuum and Newton moments, and coherent tree-level spin-zero and spin-two gravitational partial waves. Write $\mu$ for the matching scale. Each new neutral set contains two real scalar degrees of freedom and one Weyl field with a common mass. The mass and scalar-curvature coupling assumptions are specified for each calculation below.
 

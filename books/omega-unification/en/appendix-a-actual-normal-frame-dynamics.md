@@ -1,4 +1,4 @@
-# Actual Normal Time and Coherent Frame Dynamics
+# G.12 Actual Normal Time and Coherent Frame Dynamics
 
 ## A positive diffusive limit of the rational waist clock {#ou-waist-log-diffusion}
 
@@ -187,3 +187,136 @@ $$
 The coefficient $A/4$ is sharp as a constant valid for every fixed finite $j$. Take equally spaced effective times and the book's cusp $C(t)=1-(A/2)|t|\log(1/|t|)+o(|t|\log(1/|t|))$. For $u_0=u_j=0$, $u_k=(-1)^k$ for $1\le k<j$, let $z_k=u_k-u_{k-1}$. This vector sums to zero, has squared norm $4j-6$, and $-\sum_{k,l}\bar z_k|k-l|z_l=2(j-1)$ by summing the cuts between successive indices. Its Rayleigh leading coefficient is $A(j-1)/(4j-6)$, tending to $A/4$ as $j$ increases. Such equally spaced positive clock differences can be realized by repeating a shrinking rational acute normal arc and its reverse at a fixed ordinary waist point. Each backtrack has identity coherent transport and exact rational-overlap total delay, so the same sharpness example exists on the actual path carrier. The bound concerns grouped transport norm, with a separate finite singular-value factor for coefficient-space conditioning as above.
 
 For a fixed nonzero lag $\nu$, as $H$ grows the last sum contains exactly its prime-power resonance if $e^\nu$ is a prime power, and otherwise vanishes once the window isolates the lag. For actual rational normal clocks $e^{\nu}=X^{p/q}$ with reduced positive rational $X>1$ and reduced rational gain $p/q>0$. This is a prime-power integer exactly when $X$ is an integer power of a single prime whose exponent is divisible by $q$. This follows by integer prime valuations after raising to power $q$. Thus the exact multiplicative clocks carry an arithmetic resonance dictionary for the smooth observed Gram. This is the same full RH occurrence law on the specified path features.
+
+## Persistent zero marks selected by the actual scalar route equality {#ou-normal-mark-persistence}
+
+`ARGUED` Use an actual normal-clock additive two-leg join with positive times $t_1,t_2$. There is an ordinary rational chart witness with exactly equal leg times. At $A,B$ choose direction $i$ and angular spinor coordinates
+
+$$
+(x_A,y_A)=(20013224,10642257)/22666865,\quad
+(x_B,y_B)=(3904,2697)/4745.
+$$
+
+At $C$ take $(x_C,y_C)=(231,160)/281$ and direction $(287,24,24)/289$. Let $a=4745/4777$, $s=552/4777$, so $a^2+s^2=1$. The cleared normals $n_X=(-h_X,M_X v_X)$ have squared norm two. Exact rational arithmetic gives $N_A\cdot N_B=N_B\cdot N_C=a$ and $N_A\cdot N_C=a^2$. The difference $n_C-a n_B=(0,0,s,s)$ is pure angular at $B$, and the other leg is meridional. All three endpoint $|h_X|<1/2$, so normalizing positive chord combinations on the acute great-circle arcs keeps their first unit-normal coordinate below $1/2$ in absolute value, within the regular belt. The inverse-Gauss routes are actual body paths meeting in a metric right angle. Their two exact leg times are $t=\log(4777/4745)$ and the direct time is $2t$.
+
+Use the actual full absolute zero-ordinate Poisson law $\mu$ for the marginal of each of two leg preparations $\Lambda_1,\Lambda_2$ and the direct preparation $\Lambda$. Allow any coupling of the two leg marks. Fix $\kappa>0$, put $b=\kappa t_1$, $c=\kappa t_2$ and write $L(d)=\mathbb E e^{-d\Lambda}$. The positive direct amplitude is $L(b+c)$, while the folded amplitude is $\mathbb E e^{-b\Lambda_1-c\Lambda_2}$. Let $w=b/(b+c)$ and $h(z)=e^{-(b+c)z}$. The unchanged marginal laws give their difference exactly as
+
+$$
+D=L(b+c)-\mathbb E e^{-b\Lambda_1-c\Lambda_2}
+=\mathbb E[w h(\Lambda_1)+(1-w)h(\Lambda_2)-h(w\Lambda_1+(1-w)\Lambda_2)].
+$$
+
+Strict convexity gives $D\ge0$, with equality exactly when $\Lambda_1=\Lambda_2$ almost surely. On the equal-leg witness this also reads $D=\frac12\mathbb E(e^{-b\Lambda_1}-e^{-b\Lambda_2})^2$. Independent nondegenerate marginal draws give a strictly positive deficit. The positive scalar once/twice equivalence at a single additive join therefore identifies persistence of the absolute ordinate in this calibrated instrument. For any positive $M,d$, on the event $\Lambda_i\le M$ the convexity bound $h''\ge(b+c)^2 e^{-(b+c)M}$ gives a Jensen gap at least $(bc/2)e^{-(b+c)M}(\Lambda_1-\Lambda_2)^2$. It follows that
+
+$$
+\Pr(|\Lambda_1-\Lambda_2|\ge d)\le
+2\mu((M,\infty))+\frac{2D e^{(b+c)M}}{bc d^2}.
+$$
+
+The actual Poisson tail is $O(\log M/M)$ at fixed width. This provides a finite precision test without a minimum spacing assumption on the zeros. Conversely a persistent mark gives multiplicative scalar amplitude at every additive normal-clock join.
+
+With the absolute persistence established, write the signed spectral marks $\Gamma_i=S_i\Lambda$, $S_i\in\{-1,+1\}$. On the equal-leg witness take $b=\kappa t$. The folded cosine minus the direct cosine equals
+
+$$
+D_R=\mathbb E[\cos(b\Gamma_1+b\Gamma_2)-\cos(2b\Lambda)]
+=2\mathbb E[1_{S_1\ne S_2}\sin^2(b\Lambda)].
+$$
+
+The cosine equality forces signed persistence at one gain for which every support ordinate satisfies $b\lambda\notin\pi\mathbb Z$. The excluded gains form a countable set. Two calibrated gains with irrational ratio and the same coupled preparation also suffice, since no positive ordinate can resonate at both. Agreement of the real-time scalar phases then holds on each record at arbitrary additive joins. A resonant atom can carry opposite signs without changing this one cosine. The positive Euclidean test and the signed dephased comparison establish separate aspects of the calibrated mark coupling.
+
+Full isolated reset equality can also be tested by three exact population expectations of a single rational pair score. For oriented frames in $SO(3)$ use $s(g,h)=(1+\operatorname{tr}(g^Th))/4\in[0,1]$ and $k_\eta=(1-\eta)s/(1-\eta s)$ for rational $0<\eta<1$. The score is invariant under common orthogonal registrations and rational on rational rotations. For a one-reset law $\nu$ and its two-reset convolution $\nu*\nu$, take independent pairs $X,X'\sim\nu$, $Y,Y'\sim\nu*\nu$, and form
+
+$$
+D_\eta=\mathbb E k_\eta(X,X')+\mathbb E k_\eta(Y,Y')-2\mathbb E k_\eta(X,Y).
+$$
+
+Put $v(g)=(1,\operatorname{vec}g)/2$, a real unit vector with $v(g)\cdot v(h)=s(g,h)$. Uniform geometric expansion expresses $D_\eta$ as $(1-\eta)\sum_{r\ge1}\eta^{r-1}\|\int v(g)^{\otimes r}\,d(\nu-\nu*\nu)(g)\|^2$. Therefore it is nonnegative, and zero forces equality of all coordinate polynomial moments. These polynomials separate points on the compact group, so Stone–Weierstrass gives equality of the two measures. The converse follows directly. With generating support the idempotent reset is full Haar by the preceding contractive projection proof. On the coherent signed unit-quaternion group the same argument uses $s=(1+g\cdot h)/2$ and $v(g)=(1,g)/\sqrt2$, retaining the central sign. The pair score is a full-population criterion. A finite number of polynomial moments alone cannot identify Haar idempotence, since a positive Haar density perturbation $1+\epsilon\chi_l$ at an unmeasured irreducible degree leaves the lower polynomial moments unchanged while its convolution multiplier is nonidempotent. The rational score tests all degrees through its convergent expansion.
+
+Together with the conditional two-time normal-elapsed mode test, these give exact observable conditions selecting the carried mark, isolated Haar refresh and marked rate within the stated actual body frame dynamics. The path's actual noncommuting tangent transport remains an observable of the same registered experiment.
+
+## An actual signed central transfer at equal-clock block epochs {#ou-actual-central-transfer}
+
+`ARGUED` Use the two rational waist routes of the [coherent loop experiment](appendix-a-hopf-fiber-clocks.md#ou-waist-central-refinement), with common prescribed elapsed normal-clock duration $\tau>0$. Their endpoint positions, scalar elapsed times and terminal projected tangent frame agree. Let the carried coherent central state be $\sigma\in\{-1,1\}$. A path of central sign $\chi$ updates it by $\sigma\mapsto\chi\sigma$. Conditional on a persistent absolute ordinate $\Lambda$ of the full critical-zero Poisson occurrence law, specify the probability of the negative loop by
+
+$$
+p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
+$$
+
+This is the unique negative-loop probability giving the calibrated one-block signed amplitude $e^{-\kappa\Lambda\tau}$. Independently choose the loops at successive blocks conditional on the same $\Lambda$. With the initial central state fair, its conditional transfer matrix has diagonal $1-p_\Lambda$ and off-diagonal $p_\Lambda$, with eigenvalues $1,e^{-\kappa\Lambda\tau}$. It is symmetric, stochastic and positive. Conditioning on the shared cut state gives a squared conditional norm for site reflection forms, and its positive matrix gives the link form. Integrating over the persistent mark preserves positivity. The signed correlation at block epochs is
+
+$$
+\mathbb E[\sigma_0\sigma_n]=\mathbb E e^{-\kappa n\tau\Lambda}=L_{\mathrm{RH}}(\kappa n\tau).
+$$
+
+The nonnegative spectral logarithm of this transfer has energy $\kappa\Lambda$ on the sign mode. Its reconstructed unitary cosine gives the full signed RH cosine law at all real spectral times. At unbounded heights the direct-integral logarithm is generally unbounded. The calibrated selection law, persistent mark, common signed reference and block epochs specify this physical preparation. Positivity above concerns its block-cut observation algebra. Actual positions inside the prescribed routes require an additional reversible bridge law and cut positivity tests.
+
+For the Regge shared-cut sector experiment choose the calibrated relative sign $Q_n=S_1(z_n)\operatorname{sgn}T_n$ equal to the carried central state $\sigma_n$ by a common signed reference at the chosen seam winding. Use fresh conditionally independent native midpoints and Regge local slice emissions given $(\sigma_n,\Lambda)$, with the native signed sectors uniform. The local slice law retains the earlier Regge cut positivity and the repeated block forms are then positive by conditional integration. Its relative seam correlation is exactly $L_{\mathrm{RH}}(\kappa n\tau)$. In fixed curved sectors $T_n=t_*S_1(z_n)Q_n$, $t_*=(31+3/\sqrt{10})/32$, so the calibrated trace product $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ is $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$. The uncalibrated trace product has mean zero for $n\ge1$ with the specified fresh balanced native signs.
+
+A matched Wilson matrix comparison of two sectors differing by the prescribed flat center twist and using the same underlying curved links gives $H_sH_{\mathrm{ref}}^{-1}=\chi I$ on the selected winding under this registration. Both matrices require the same based spin frame. The actual negative waist loop is contractible in the regular band, and a flat relative central character gives $+1$ on contractible loops. Global identification with that character is therefore obstructed. The finite selected signed experiment specifies a curvature-sensitive geometric bit that can be registered to the relative Regge seam. At every block the center-only transfer preserves all even representations of the Spin fiber and multiplies odd ones by $e^{-\kappa\Lambda\tau}$. A full Haar refresh at the same odd eigenvalue also changes nonconstant even modes, and an adjoint matrix coefficient detects this difference.
+
+## A reflection-even coherent Spin mode with an exact RH energy shift {#ou-coherent-spin-rh-mode}
+
+`ARGUED` On the compact regular reflected three-dimensional body band write $\rho=\sqrt2u$, $N=\sin\rho+v\cos\rho$, $f(u)=(\sqrt2\cos\rho-1)/2$ and $a=2+2\cos^2\rho/f^2$ for the normal time speed. Set $S_v=\exp[(\pi/2-\rho)v/2]$, so $S_v^2=N$. Every signed registered frame pair has the unique global form $(A,B)=(S_vq,\bar qS_v)$, $q\in\operatorname{Spin}(3)$. The orientation-corrected spatial reflection acts on the signed pair by $(A,B)\mapsto(\bar B i,i\bar A)$, an exact involution, and on this gauge by
+
+$$
+(u,v,q)\mapsto(-u,v,-vqi).
+$$
+
+The normal-plane rotor differential equation $dA=(dN\bar N/2)A$ gives $dq=b(v\times dv)q$, $b=(1-\sin\rho)/2$. Let $X_i=e_i\times v$ and $Y_i=e_i-v_i v$ for the three unit coordinate directions. The horizontal fields are $H_i=(X_i,bY_iq)$. The identities $\sum_i X_i(Y_i)=0$, $\sum_iY_i^2=-2$, $vY_i=-X_i$, $\sum_i X_i^2(v)=-2v$ and $\sum_iX_iY_i=2v$ (the last sum uses quaternion multiplication) give
+
+$$
+\sum_iH_i^2 q=-2b^2 q,\qquad
+\sum_iH_i^2(vq)=-2(1-b)^2vq.
+$$
+
+For the reversible normal-clock horizontal diffusion with reflecting radial boundary, the two orthogonal radial sectors have Hamiltonians in $L^2(af^2\,du)$
+
+$$
+H_-=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2b^2}{af^2},\qquad
+H_+=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2(1-b)^2}{af^2}.
+$$
+
+Their positive ground states $g_-,g_+$ with Neumann conditions have the same strictly positive energy $E$ since the two operators are interchanged by $u\mapsto-u$. Existence follows from compactness of the regular interval form embedding, and positivity from the scalar ODE. Select $g_+(u)=g_-(-u)$. The quaternion-valued observable
+
+$$
+F_{\mathrm{spin}}=g_-q-g_+vqi
+$$
+
+is reflection-even, odd under $q\mapsto-q$ and has Haar fiber mean zero. It is an exact eigenmode of energy $E$ and has positive squared norm. The orthogonality of its two sectors follows from Haar averaging $\bar qvq$ to zero. Its pointwise signed separation has a precise scope. For $u>0$ the Wronskian $W=f^2(g_-'g_+-g_-g_+')$ satisfies $W'=-2\sin\rho\,g_-g_+<0$ and $W(L)=0$ at the positive radial boundary. Thus $(g_-/g_+)'=W/(f^2g_+^2)>0$, and the ratio is one at zero. The two terms have different norms off the waist. On the waist the observable vanishes exactly at $q^{-1}vq=-i$, where reflection itself identifies the two signed states. Every reflection-even state observation aliases that pair.
+
+The specified persistent absolute-ordinate law $\Lambda$ and conditionally uniform signed Haar refresh at rate $\kappa\Lambda$ add $\kappa\Lambda$ to this mode energy, since the Haar projection kills the mode and commutes with the horizontal diffusion. The conditional Euclidean scalar is $e^{-(E+\kappa\Lambda)t}$. Its reconstructed real-time unitary scalar with the geometric phase removed gives the full RH cosine law. The statement uses the reversible actual normal-time diffusion and independently specified mark-rate calibration.
+
+There is an exact quantitative rate test on this same coherent mode. Normalize $F_{\mathrm{spin}}$ and consider a bounded nonnegative even radial refresh rate $r\in H^1$. On its two reducing radial sectors set $K=H-E\ge0$ and write $d\eta$ for the normalized radial weight $af^2(g_-^2+g_+^2)du$. Since $KF_{\mathrm{spin}}=rF_{\mathrm{spin}}$, testing the ground state ODE with $r^2g_\pm$ gives shifted spectral moments $S_1=\int r\,d\eta$, $S_2=\int r^2d\eta$ and
+
+$$
+S_3=\int [r^3+|r'|^2/a]d\eta.
+$$
+
+Let $M(t)$ be the unshifted normalized mode amplitude and $\Delta=M(2t)-M(t)^2$. In terms of independent samples $X,Y$ of the shifted mode spectral law, $e^{2Et}\Delta=\frac12\mathbb E(e^{-tX}-e^{-tY})^2$. Comparing the integral slope $\int_Y^X e^{-ts}ds$ with $X-Y$ gives
+
+$$
+0\le \operatorname{Var}_{\eta}(r)-e^{2Et}\Delta/t^2
+\le t(S_3-S_1S_2)\le tS_3.
+$$
+
+The middle error divided by $t$ tends to $S_3-S_1S_2$ as $t\downarrow0$ by dominated convergence. For $R>0$, splitting at $\max(X,Y)\le R$ also gives $\operatorname{Var}_\eta(r)\le e^{2t(E+R)}\Delta/t^2+S_3/R$. The exact equality $\Delta=0$ at any positive time forces a point spectral law and a constant rate. These moment estimates hold conditional on a recorded mark or with an explicit finite moment budget. The full untruncated Poisson height mixture has divergent higher moments even for a spatially constant rate proportional to height.
+
+## Exact signed recovery at finite shot counts {#ou-rank-five-rational-native-counts}
+
+Fix a signed frame and use the four rank-five references $1,i,j,k$. At each reference take $K$ independent Bernoulli trials conditional on one retained signed endpoint $g$. The success probabilities are $(1+g_\ell)/2$. The count law gives the integrals of all polynomials of separate degree at most $K$ in the four coordinates. This follows from the tensor Bernstein basis, whose basis functions are the conditional count probabilities.
+
+**Exact ambiguity with rational endpoints.** Fix $x\in[0,1)$ and set $N=4K+1$. In the $(1,i)$ coordinate circle, start with uniform root laws on the cyclic groups of order $N$ and $2N$. Their Fourier coefficients at orders $1$ through $2K$ vanish. Perturb the nodes onto the rational unit circle and retain the same moments by solving for weights. The moment matrix has full row rank because a trigonometric polynomial of degree $2K$ with at least $4K+1$ distinct zeros vanishes identically. Keep the weights outside a full minor fixed. The remaining weights still solve a rational linear system and stay positive by continuity. Averaging with inversion preserves the moments. The two rational root laws $R,S$ can therefore approximate their respective uniform cyclic laws arbitrarily well.
+
+The squares of $\sqrt{x}\,\delta_1+(1-\sqrt{x})R$ and $\sqrt{x}\,\delta_1+(1-\sqrt{x})S$ have the same Fourier coefficients $x$ at orders $1$ through $2K$. Their full signed convolution operators are positive by symmetry of their roots. The four-reference count probabilities on the circle have Fourier degree at most $2K$, so all count probabilities agree exactly. Both outputs have signed fundamental mean $x$. The ideal square laws place a common atom of weight $x$ at the identity and give weight $1-x$ to the respective uniform cyclic laws. Their chord Wasserstein distance is $(1-x)\sin(\pi/(2N))$, obtained by matching the common nodes and moving the remaining mass to the nearest node. The same bound up to a factor of two survives sufficiently small perturbations, because convolution squaring is two-Lipschitz in chord Wasserstein distance. Thus restricting the signed endpoints to rational coordinates preserves ambiguity of order $(1-x)/K$. In the RH preparation $x$ is the calibrated persistent mark readout. The argument about finite counts is valid for every $x$ in its stated range.
+
+**Reachability by the 64 letters.** The eight positive real-part Hurwitz half units form a conjugation-closed set $O$. The chapter's Hamming strata give $OO=H\setminus\{-1\}$. Hence two bilateral letters realize every signed action modulo simultaneous sign except the antipodal action. Three suffice for that action. A positive half unit cubed gives $-1$. Choosing two positive halves whose product is still a positive half, followed by the conjugate of that product, gives $1$ on the other side. Thus all 288 actions are available from the stated 64 letters.
+
+**Recovery on a known native orbit.** For the 24 Hurwitz units $H$ and a known seed $q$, the direct orbit is $F(q)=\{aqb^{-1}:a,b\in H\}$. For each reference $e\in\{1,i,j,k\}$, the corresponding coordinate is $\Re(e^{-1}aqb^{-1})=\Re(b^{-1}e^{-1}aq)$. It runs through at most $24$ values. Lagrange interpolation separately in each coordinate gives exact recovery of any law on this addressed orbit with $K=23$. The stronger finite rank calculation uses all monomials of separate degree at most $K$. For the $288$ distinct endpoints of the rational seed $(2,5,10,20)/23$, at $K=4$ the integer numerator evaluation matrix has full row rank modulo $65521$. The same minor, as a polynomial in the seed coordinates, gives full rank on an open dense set. The dimension bound $4^4<288$ at $K=3$ proves that four shots per reference are necessary for recovery of arbitrary laws on a generic direct orbit. At $q=1$, the corresponding ranks at $K=1,2$ are $16,24$, so two shots per reference suffice and one is insufficient. These counts concern the direct endpoint observation.
+
+**Recovery on the inverse-product support.** The full support of $g h^{-1}$ with $g,h\in F(q)$ is a union of bilateral orbits through $qaq^{-1}$ for $a\in H$ up to the overall sign of a. Generically it has $24+11\cdot288=3192$ points. The identity gives the 24 central-orbit points, while three pure axes and eight positive-scalar half quaternions give the eleven other orbits. Their bilateral stabilizers and mutual intersections are generically trivial: a fixed bilateral isometry preserving each conjugate point would fix the pure space, and a coincidence between two nonparallel axes fails upon varying conjugation within the stabilizer of one axis. For the remaining antiparallel half axes, a coincidence for every conjugation would force an orientation-preserving rotation of the pure space to be its negative identity.
+
+For $(2,5,10,20)/23$ at $K=9$ the integer evaluation matrix on that support has rank 3192 modulo 65521, and its full minor again yields generic recovery. At $K=8$ the support is preserved by every coordinate sign flip, using inversion and even sign flips. Its component that changes sign under any single flip has at least 181 dimensions generically, since the explicit seed has 181 different squared coordinate tuples with all coordinates nonzero. In that component the observable polynomials are $g_0g_1g_2g_3P(g_0^2,g_1^2,g_2^2,g_3^2)$ with each degree of $P$ at most three. The sphere relation in the squared coordinates leaves dimension at most $4^4-3^4=175$, since its multiples by monomials of separate degree at most two vanish. Thus nine shots per reference are necessary and sufficient generically for all laws on this full support. The minimum over the narrower class of probability-square laws may differ.
+
+**Inversion-symmetric outcomes.** For laws invariant under $g\mapsto g^{-1}$, the generic 3192-point support has 1597 inversion classes, including the two self-inverse endpoints. At $K=7$, inversion-even monomials have dimension $8^4/2$ before quotienting by the sphere equation. Its multiples by even monomials of separate degree at most five remove $6^4/2$ dimensions, giving rank at most 1400. For the same rational seed, at $K=8$ the integer evaluation on inversion classes has rank 1597 modulo 65521. Thus eight is the exact generic minimum in this symmetric class. In a genuine positive autocorrelation $UV^{-1}$ with $U,V$ independently sampled from one native law, the Jacobian at root weights proportional to $1+(i^3\bmod101)$ on the lexicographically ordered numerators gives local output dimension at least 276. A common fundamental mean leaves local dimension 275, while the $K=4$ inversion-even readout has affine dimension at most 272. This yields five as a lower bound in the genuine calibrated autocorrelation class, with eight as its upper bound.
+
+The rank computations enumerate the signed Hurwitz units as the eight coordinate vectors of both signs and the sixteen half-coordinate sign vectors. Multiply their numerators, scaled by two, on both sides of $(2,5,10,20)$ and deduplicate the results. For the inverse-product support, multiply every resulting numerator by each conjugate numerator and deduplicate again. The evaluation columns are all monomials with exponents from $0$ through $K$ in each coordinate. Gaussian elimination modulo the prime 65521 suffices, since normalization rescales each column by a nonzero number over the reals. In the symmetric case keep inversion-even columns and one row per inversion pair. For the Jacobian, the column at a root numerator sums the weights of all partner roots whose product with its conjugate lies in the indexed inversion class. Subtract one fixed column from each other column to impose zero total change in root mass. This matrix has modular rank 276.
