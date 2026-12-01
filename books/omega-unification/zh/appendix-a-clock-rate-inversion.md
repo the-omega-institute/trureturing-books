@@ -267,7 +267,7 @@ $$
 $$
 |\tau_N(p)-\tau_{\widetilde N}(\widetilde p)|
 \le C\bigl(L\|N-\widetilde N\|_\infty+\|p-\widetilde p\|_1\bigr).
-$
+$$
 
 第一个读数是剖面的连续函数。若前 $j-1$ 次读数连续，则所选慢度及第 $j$ 次读数也连续。因此在前文平移隆起的参数立方体边界上，整个 $q$ 读数向量仍是连续映射。Borsuk–Ulam 反极点对给出同一读数历史和 $\Omega(q^{-1})$ 的剖面间距，同一历史也决定同一组控制。
 

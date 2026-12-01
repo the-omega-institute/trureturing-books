@@ -267,7 +267,7 @@ For exact readings, bounded partial derivatives on the compact timelike range gi
 $$
 |\tau_N(p)-\tau_{\widetilde N}(\widetilde p)|
 \le C\bigl(L\|N-\widetilde N\|_\infty+\|p-\widetilde p\|_1\bigr).
-$
+$$
 
 The first reading is continuous in the profile. Whenever the preceding $j-1$ readings are continuous, so are the selected slowness and the $j$th reading. Thus the full vector of $q$ readings is continuous on the boundary of the cube of bump translations used above. The Borsuk–Ulam antipodes give the same reading history and profile separation $\Omega(q^{-1})$. The shared history also selects the same controls.
 
