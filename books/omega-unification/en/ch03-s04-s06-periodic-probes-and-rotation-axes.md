@@ -159,6 +159,18 @@ $$
 $$
 Substitute the cusp expansions in numerator and denominator, whose leading term is $Cg\lambda q_0L$ for the reference. If $q_i=0$, its loss is identically zero. The limiting ratios from a scan with a reference recover all five chords. Without a reference, take any nonzero rotation and normalize the four tetrahedral $Y_i^2$ by their sum. Their limits are $3[1-(n\cdot t_i)^2]/8$, recovering the set of unoriented axes compatible with the four directions. Choose the fifth direction with pairwise distinct squared coordinates as above. Normalizing its squared loss by the same sum selects a single axis line. With unknown overall gain, scaling $p$ by $k>0$ and dividing $g$ by $k$ leaves every point on every scan unchanged provided $k\|p\|\le1$. Thus the ambiguity in the absolute angle persists at every delay. For the direct arc and right-corner example, the ratio of the $(+++)$ and $(-+-)$ spectral losses tends to $\sqrt{117/37}$.
 
+`ARGUED` The five readings also give an inverse error bound on the entire unit ball. Fix $a=(0,1,\sqrt2)/\sqrt3$ and write $\mathcal A(D)_t=\langle I-tt^\mathsf T,D\rangle_{\!F}$ for the entrywise matrix inner product. Measure the five errors in $h_t$ by their Euclidean norm. The unit matrix vector $K=\operatorname{diag}(-1,2,-1)/\sqrt6$ spans the kernel. The row Gram entries are $1+(t_i\cdot t_j)^2$. Its tetrahedral block has diagonal $2$ and off-diagonal $10/9$. Combine the first four rows into their normalized sum and three orthogonal sign contrasts. Only the $yz$ contrast couples to the fifth row. In the sum, $yz$, and fifth coordinates the remaining block is
+$$
+\begin{pmatrix}16/3&0&8/3\\0&8/9&4\sqrt2/9\\8/3&4\sqrt2/9&2\end{pmatrix}.
+$$
+The other two eigenvalues are $8/9$. Subtracting $I/9$ from the displayed block gives successive leading minors $47/9,329/81,19/243$, all positive. Thus $\mathcal A$ retains at least one third of the input norm on the orthogonal complement of its kernel.
+
+Two actual rotations give $D=pp^\mathsf T-qq^\mathsf T$ of rank at most two. Choose a unit $v$ with $Dv=0$ and put $P=I-vv^\mathsf T$. Then $|\langle D,K\rangle_{\!F}|=|\langle D,KP\rangle_{\!F}|\le\|D\|_F\sqrt{1-\|Kv\|^2}\le\sqrt{5/6}\|D\|_F$. This gives the observable bound
+$$
+\|pp^\mathsf T-qq^\mathsf T\|_F\le3\sqrt6\,\|h(p)-h(q)\|_2 .
+$$
+Put $e=\min(\|p-q\|,\|p+q\|)$. With $a_0=\|p\|$, $b_0=\|q\|$ and $c=|p\cdot q|$, expansion gives $2\|D\|_F^2-e^4=(a_0^2-b_0^2)^2+4c\,e^2\ge0$. If $a_0,b_0\ge\rho>0$, then $\|D\|_F^2=(a_0-b_0)^2(a_0+b_0)^2+2(a_0b_0-c)(a_0b_0+c)\ge\rho^2e^2$. The unoriented vector thus has a linear error bound away from the identity. Taking $q=0$ and sending $p$ to zero on a fixed ray makes every reading proportional to $\|p\|^2$, proving sharpness of the square-root exponent on the full ball. The noise units here are those of the reported squared half-angle sines.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
