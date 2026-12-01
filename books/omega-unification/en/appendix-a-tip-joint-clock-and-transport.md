@@ -464,3 +464,49 @@ The local normal-sphere logarithm at the limiting tip normal, divided by $\epsil
 For a spanning leg the normalized angular sweep density in $T$ is bounded by $C u/T^2$. Its mean excess latitude above $u$ is $O(a\log(1/a))$. Thus in scaled logarithm coordinates the oriented area is within $O(a\log(1/a))$ of the broken path which first sweeps the angular chord at the lower latitude, then moves meridionally. Indeed the angular and meridional components of the area difference are controlled by the integral of $T-u$ against the angular sweep measure. The smooth quadratic chart correction obeys the same bound by integration along the strip between the spanning leg and this broken path. A short angular leg has constant scaled latitude and straight scaled angular chord up to $O(\epsilon^2)$ in position and first derivative. The replacement errors are therefore $O(\epsilon^2)$ in the scaled total area for $a=\epsilon^3$.
 
 Close the comparison by following the long route and then reversing the short one. For a piecewise linear scaled segment $X\to Y$ with endpoint first corrections $X_1,Y_1$, its contribution to the leading area vector is $X\times Y/2$. Its first correction for the closed loop is the cross product of the segment mean of the linear endpoint correction plus $Q$ with $Y-X$. This follows by integrating the variation of $\frac12\oint P\times dP$. The resulting strong area vectors are $(-1,-1,1)$ and $(1/4,0,-1)$, and the weak ones are $(0,0,0)$ and $(-1/4,0,0)$. The common endpoint axis before normalization has coefficients $(1,-1,1)$ and $(0,1/2,1/2)$, which are orthogonal. In a radial parallel frame the curvature connection of the unit normal sphere has a linear term and remainder cubic in logarithm coordinates, by its symmetry under reversal of these coordinates. Transport with a loop of length $O(\epsilon)$ thus evaluates this oriented area up to $O(\epsilon^4)$. Transporting the endpoint axis to the radial frame changes the normalized axis by $O(\epsilon^2)$. Dotting the area vectors with the axis and using $\gamma^2\epsilon^2=1/12+O(\epsilon^2)$ gives the stated two expansions.
+
+## Where the weak transport branch changes sign {#ou-body-intrinsic-tip-weak-sign}
+
+Let the positive lower scaled latitude $a$ tend to zero together with the calibrated normal angle $\epsilon$. With the preceding orientation, set $a=\lambda\epsilon/\log(1/\epsilon)$ for a fixed $\lambda>0$. The weak branch satisfies
+
+$$
+\frac{12\sqrt3\,\gamma^2}{\epsilon}\chi_{\rm weak}
+\longrightarrow \lambda-\tfrac14 .
+$$
+
+The sign is negative for $\lambda<1/4$ and positive for $\lambda>1/4$. There is a zero of the weak contrast at a lower scaled latitude $a_*(\epsilon)$ with $a_*(\epsilon)\sim\epsilon/[4\log(1/\epsilon)]$. The two comparison routes at this zero still satisfy the exact equal-length and right-join conditions.
+
+The integral and shooting arguments above can hold $a$ fixed while expanding in $\epsilon$, uniformly for small positive $a$. In the spanning-leg integrals substitute $x=R_a/R$ and use $r(\epsilon T)=\epsilon T/2+O(\epsilon^2 T^2)$. For the endpoint angular velocities and the divided length and angle equations, the derivatives in $\epsilon$ through the required orders stay bounded. In particular $R_a/x$ is $O(\epsilon)$ over the entire integration region, and the lower integration limit and its scale derivatives are $O(a)$. In the low angular legs first rescale latitude by $a$ as above. The two scaled shooting systems and their first scale derivatives extend continuously to $a=0$ with invertible limiting shape Jacobians. For the transport integral, the angular density in scaled latitude, divided by the total sweep, has a bound $Ca/T^2$. Its scale derivatives at fixed scaled endpoints obey the same bound, since the density before normalization is proportional to $r(\epsilon T)^{-2}(1-J^2/r(\epsilon T)^2)^{-1/2}$. Under differentiation, terms from moving endpoints have bounded size in the scaled shooting variables. Write $r(z)=zf(z)$ with $f(0)=1/2$. After changing variables, $T f(\epsilon T)=u f(\epsilon u)/x$. The relative derivative of $u$ is bounded, so implicit differentiation gives $\partial_\epsilon T=O(T)$ throughout the region. The transformed sweep density and its scale derivative are bounded, and at each fixed $x>0$ both $T$ and its scale derivative tend to zero. In the area integral, integration by parts moves the $dT$ terms onto the angular sweep and the endpoints. The transformed integral then has dominated convergence in its first scale derivative. The angular measure and its scale correction concentrate at the lower latitude. The weighted excess latitude is $O(a\log(1/a))$. At zero scale the normalized angular density is $d\mu_a(T)\propto T^{-2}dT$. The scaled radial endpoint derivatives vanish to first order. Since $r(\epsilon T)=\epsilon T/2-\epsilon^2T^2/4+O(\epsilon^3)$ and $j=O(\epsilon)$, the derivative of this density in scale is $(T-\mathbb E_{\mu_a}[T])d\mu_a(T)$. Its total variation is $O(a\log(1/a))$. The logarithm chart area and endpoint axis therefore have continuous first scale corrections down to $a=0$, where the preceding cubic calculation supplies the correction.
+
+Consequently the fixed-latitude leading coefficient and the cubic correction combine as
+
+$$
+12\sqrt3\,\gamma^2\chi_{\rm weak}
+=\tfrac12-H\!\left(\frac{a}{1+a}\right)-\tfrac14\epsilon+o(\epsilon),
+$$
+
+where the scale remainder holds jointly as $a,\epsilon\downarrow0$. The fixed-latitude expansion gives $\tfrac12-H(a/(1+a))=a\log(1/a)-a+O(a^2\log(1/a))$. Substitution gives the stated limit, uniformly for $\lambda$ in a compact positive interval. The shooting branches vary continuously in $a$, so opposite signs on each side of $\lambda=1/4$ enclose a zero. Any zero in one fixed such bracket satisfies the claimed asymptotic by the uniform limit.
+
+## Actual transport remains nonzero at the axial zero {#ou-body-intrinsic-tip-weak-hidden}
+
+At the weak branch zero $a_*(\epsilon)$, compose actual transport along the long route with the inverse actual transport along the short one. In the same oriented frame as the signed cubic calculation, the vector of its antisymmetric part is
+
+$$
+\epsilon^3(-1/4,0,1/4)+o(\epsilon^3).
+$$
+
+Its norm is asymptotic to $\sqrt2\,\epsilon^3/4$, and the full transport differs between the two routes even at an exact zero of the endpoint-axis contrast. The displayed vector is perpendicular to the limiting endpoint axis $(1,-1,1)$.
+
+To obtain the vector, keep the mixed-area correction of the weak spanning leg before projecting onto the axis. The limiting forward angular chord of that leg is $p=(-1,0)$. Relative to the broken path which sweeps at the lower latitude $a$, its mixed-area vector is $(0,-p_2,p_1)(\mu-a)$, where $\mu=a(1+a)\log((1+a)/a)$. The comparison reverses that leg, giving $(0,0,1)(\mu-a)$ in the closed-loop area to first order in $a\log(1/a)$. The weak leading broken-polygon area vanishes at $a=0$. Its change is $O(a)$ because the limiting angular-last corner varies smoothly with $a$ at this end of the family. The long route has a purely meridional middle leg at leading scale. The cubic area term at $a=0$ is $(-1/4,0,0)$ in the preceding calculation. The joint first-order expansion applies component by component before axial projection. Since $a_*\log(1/a_*)/\epsilon\to1/4$ and $a_*=o(\epsilon)$, the mixed-area term and the cubic term give the asserted vector.
+
+## Compiling the transport that vanishes in the axial readout {#ou-body-intrinsic-tip-weak-hidden-gates}
+
+At the axial zero, carry the full relative transport into the exact waist register and use the same axes as in the area calculation. Its antisymmetric vector has a coordinate of magnitude $\epsilon^3/4+o(\epsilon^3)=\Theta(\gamma^{-3})$. To retain its sign, the rational connector and the native bilateral gates can approximate this rotation to operator error at most a fixed small multiple of $\gamma^{-3}$ using $O(\log\gamma)$ letters. The algebraic pure-factor spectral gap gives this word length, and the antisymmetric coordinate changes by at most the operator error.
+
+For a word of $n$ native and $m$ connector letters, the nonzero antisymmetric coordinate has magnitude at least $1/(2\cdot4^n25^m)$ in the same exact register. Relative error at most one half requires
+
+$$
+n\log4+m\log25\ \ge\ 3\log\gamma+O(1).
+$$
+
+With an integer coordinate probe of common amplitude $H$, exact integral output puts the antisymmetric report in $(2H)^{-1}\mathbb Z$. The squared norm of such an encoding is therefore $\Omega(\gamma^6)$. These precision bounds concern a registered direction perpendicular to the endpoint axis in the limit. The endpoint-axis report itself remains zero in this experiment.
