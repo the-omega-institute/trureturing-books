@@ -196,6 +196,18 @@ $$
 $$
 事实上，每项的均值均为 $O(1/\log H)$，且 $X_2^2=[1+\cos(2\Gamma m_2\kappa_1)]/2$。同一路径重复和两种块数组合都只用到转角相加，读数的一阶修正则测出了谱响应在素数幂上的支撑。
 
+`ARGUED` 当零点窗上端的纵标已经能分辨单块转角时，会读到什么？对 $j=2,3$ 仍用最近整数块数 $m_j$，令 $H\kappa_1\to C\in(0,\infty)$。沿着 $m_j-\log(j)/\kappa_1\to d_j$ 的子列，记 $s_j=\operatorname{sinc}(C d_j)$，其中 $\operatorname{sinc}(u)=\sin(u)/u$，在零处取一。令 $A_j=\log(j)/\sqrt j$，则两路均值、共用同一纵标的协方差及重复 $2$ 所测的方差满足
+$$
+\begin{aligned}
+(\log H)\,\mathbb E X_j&\longrightarrow -A_js_j,\\
+(\log H)^2\operatorname{Cov}(X_2,X_3)&\longrightarrow-A_2A_3s_2s_3,\\
+(\log H)\big(\operatorname{Var}(X_2)-\tfrac12\big)&\longrightarrow-\tfrac{\log 2}{4}\operatorname{sinc}(2C d_2).
+\end{aligned}
+$$
+这里 $\eta$ 是时差的舍入误差。对截至高度 $u$ 的固定频率 Landau 和以 $e^{i\eta u}$ 作分部求和，取实部后，线性主项多出因子 $\operatorname{sinc}(H\eta)$。除以零点数之前，余项为 $O((1+H|\eta|)\log(2+H))$。在 $\log6$ 与 $\log(3/2)$ 处主项为零，因此两路读数乘积的均值为 $O(1/H)$。减去两个边际均值之积就得到第二式。将 $2$ 的舍入时差走两遍，频率误差也加倍，第三式中随之读到 $4$ 的素数幂权重。[固定频率的失谐计算](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-prime-detuning)
+
+`ARGUED` 方形 $[-1/2,1/2]^2$ 中的每一对 $(d_2,d_3)$ 都可由一列原生制备实现。在任意充分靠后的正半轴上，$(x\log2,x\log3)$ 模一都会经过二维环面的每个开集，因为素因子分解唯一性排除了两个频率之间的非零整数关系。沿小弧族趋向端点时，转角的倒数 $1/\kappa_1$ 连续且趋于无穷，因此取值覆盖一条半轴。圆的有理参数稠密，可以落在每次指定访问所处的开舍入区间内，边界的半整数可从两侧分别逼近。沿选定序列取 $H=C/\kappa_1$。当 $C<2\pi$ 时，两路素数均值的首项系数在整个舍入范围内都与零保持正距离。但当 $\pi\le C<2\pi$ 时，可取 $d_2=\pi/(2C)$、$d_3=0$。此时素数平方的首项修正消失，两个素数均值仍分别保留精确时差系数的 $2/\pi$ 倍和 $1$ 倍。当 $C\ge2\pi$ 时，取 $d_2=\pi/C$ 也能消去 $2$ 的首项系数。
+
 ### 加一个原生三角探针，能否只读一个标架标量就辨出次序？ {#ou-native-equilateral-third-trace}
 
 `MODEL` 固定容许的路径和读数。两段历史若有相同的起点和终点旋量，且在前后拼接任何共同容许的前段、后段后，所有指定读数仍相同，就称它们在这组观测下等价。若仪器记录端点和可加的总钟时，这些数据相同已足够，因为共同拼接的部分增加相同的钟时。前后段都取空即得必要性。对上文的 $AB,BA$，两条路径的标架旋转互为共轭，连各自的迹也相同。现在先走一个固定回路 $C$，让标架连续经过三段回路，最后只读总旋转的迹。两条历史仍共享带符号的端点，九条边的钟时也逐项相同。[连续路径替换的规则与时钟](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-continuous-right-retracing)
