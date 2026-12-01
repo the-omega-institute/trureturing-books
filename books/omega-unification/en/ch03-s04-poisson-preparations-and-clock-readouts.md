@@ -166,7 +166,7 @@ A baseline reading $d(0)=0$ is compatible with different stationary rates at the
 For normalized arm weights $p_h,1-p_h$ and path-marker states $a_h,b_h$, the fringe contains the factor $2\sqrt{p_h(1-p_h)}\langle a_h|b_h\rangle$. Combine it with the dwell-dependent apparatus phase into $C_h$. Assume that calibration gives the same $C_h$ for both internal levels at a given dwell setting. Allow an additional dwell-independent phase $L_j$ for each level. Under this condition the proper-time action gives $F_{jh}=C_hL_j e^{-iE_jd_h/\hbar}$. If all four fringes are nonzero, their cross ratio cancels the two visibilities, the environmental phases and the level offsets, giving
 $$
 Q=\frac{F_{11}F_{00}}{F_{01}F_{10}}
-=\exp\!\left[-i\,\frac{E_1-E_0}{\hbar}\,[N(k)-N(1)](D_1-D_0)\right].
+=\exp\!\left[-i\,\frac{E_1-E_0}{\hbar}\,\bigl(N(k)-N(1)\bigr)\,(D_1-D_0)\right].
 $$
 This gives a doubly differential phase measurement on the same pair of gate paths. A quantum-clock interferometry proposal compares the gravitational redshift using two internal levels and two clock initialization times. [Doubly differential quantum-clock measurement](https://doi.org/10.1103/PhysRevX.10.021014)
 
