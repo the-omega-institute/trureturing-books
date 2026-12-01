@@ -70,6 +70,7 @@
   - [D.6 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
   - [D.8 Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
+  - [Marked Prime Frequencies in Native Gate Words](appendix-d-marked-native-words.md)
   - [D.9 Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
   - [D.10 Minimum Mutual Information for Finite Cayley Labels](appendix-a-cayley-label-information.md)
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
