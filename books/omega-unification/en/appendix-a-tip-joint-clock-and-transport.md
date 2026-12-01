@@ -597,3 +597,38 @@ Three of the four diagonals are enough to reconstruct the vector, with singular 
 There is also a sharp cost to dropping the fourth reference when each contrast has its own error bound. Let $A$ be the contrast matrix with any three of the four rows. Then $AA^\mathsf T=16I-4\mathbf 1\mathbf 1^\mathsf T$, and $\|A^{-1}m\|^2=(\|m\|^2+(\sum_i m_i)^2)/16$. On the report cube $\|m\|_\infty\le1$, this expression has maximum $3/4$, attained when all three coordinates are one. Hence $\min_{\|v\|=r}\|Av\|_\infty=2r/\sqrt3$. The sharp three-reference distinction condition is accordingly $\eta<r/\sqrt3$, compared with $\eta<r$ for four. Replacing a diagonal representative by its negative only changes the corresponding report sign.
 
 The reconstruction formulas also give the exact minimax Euclidean error for an unrestricted vector with deterministic contrast errors. With four references, apply the transpose contrast matrix divided by $16$ to the reports. Its operator norm is $1/4$, and the four-dimensional error has Euclidean norm at most $2\eta$. This achieves error at most $\eta/2$. Two opposite coordinate-axis vectors of norm $\eta/2$ have the same admissible report zero, giving the matching lower bound. With three references, inverse reconstruction and the corresponding report cube instead give the sharp error $\sqrt3\eta/2$. The lower bound uses the opposites of the inverse image of the corner with all report errors equal to $\eta$. These two errors also hold on any fixed ball of skew vectors once $\eta$ is small enough for the lower-bound pairs to lie in that ball.
+
+## Sharp trace sensitivity under independent reference tilts {#ou-body-intrinsic-tip-reference-mounting}
+
+Give each native reference axis an unknown independent angular error at most $\alpha\in[0,\pi/2]$, and keep its rotation angle equal to $2\pi/3$. Let the true skew vector have norm $r$. For the sets of either four or three diagonal axes above, the least possible value of the largest absolute trace contrast is
+
+$$
+2\sqrt3\,r\,
+\left[s_k\cos\alpha-\sqrt{1-s_k^2}\sin\alpha\right]_+,
+\qquad s_4=\frac1{\sqrt3},\quad s_3=\frac13 ,
+$$
+
+where $[x]_+=\max\{x,0\}$. This takes the minimum over the direction of the skew vector and all allowed axis tilts. Thus the reference tilts alone can give a zero contrast at every reference exactly when $\alpha\ge\arcsin s_k$.
+
+For a fixed unit skew direction $n$ and nominal unit axis $u$, let $x=|u\cdot n|$. The shortest rotation of $u$ into the plane orthogonal to $n$ has angle $\arcsin x$. Rotating toward that plane by at most $\alpha$ gives the least possible absolute dot product $\sin([\arcsin x-\alpha]_+)$. This quantity is nondecreasing in $x$. Independence of the tilts lets each reference attain its own minimum, so the largest contrast is controlled by $\max_j|u_j\cdot n|$. The corresponding minimum over directions is $s_k$ by the exact report-cube calculations for three and four references. Taking a direction attaining $s_k$ and tipping each axis toward the plane gives equality.
+
+If the reported contrasts themselves additionally have independent absolute errors at most $\eta$, uniform deterministic distinction from zero skew is possible exactly when
+
+$$
+\eta<\sqrt3\,r\,
+\left[s_k\cos\alpha-\sqrt{1-s_k^2}\sin\alpha\right]_+.
+$$
+
+The null report box has coordinate radii $\eta$. It intersects the box for a possible nonzero skew precisely when every true contrast has magnitude at most $2\eta$. This angular-tolerance model treats the tilt as an instrument error on the ideal native reference. The skew-axis rotation of the unknown laboratory frame can still be common to the measured and reference carriers.
+
+## The order of a smooth frame-invariant readout {#ou-body-intrinsic-tip-frame-invariant-precision}
+
+Let $F$ be any twice continuously differentiable scalar observable of the relative tangent rotation on a neighborhood of the identity. Assume it is invariant under conjugation by the unknown laboratory rotation. In the small-rotation coordinates $F(\exp K_b)$, where $K_bx=b\times x$, there is a real constant $\kappa_F$ with
+
+$$
+F(\exp K_b)=F(I)+\kappa_F\|b\|^2+o(\|b\|^2).
+$$
+
+Conjugation sends $b$ to $Qb$ for a laboratory rotation $Q$. The derivative at zero is an invariant linear functional on the three-dimensional rotation representation, so it vanishes. The invariant Hessian is a scalar multiple of the identity, as follows by testing coordinate half-turns and cyclic permutations. Therefore every such smooth observable changes by at most order $\epsilon^6$ at the axial zero, and the trace deficit has a nonzero coefficient at that order.
+
+The rotation angle is also a conjugacy invariant and changes by order $\epsilon^3$. In the same local coordinates it is exactly $\|b\|$, with a nondifferentiable point at zero. If the instrument outputs a trace with absolute error at most $\eta$, inverting the trace to report the angle near identity allows error of order $\sqrt\eta$. The exact deficit is monotone in the angle, and at zero the adverse trace error $\eta$ corresponds to an angle of order $\sqrt\eta$. Thus the angle need not carry first-order directional information even when it can be measured directly. A joint reference as in the preceding experiment gives a smooth observable linear in the skew vector by keeping a relative direction.
