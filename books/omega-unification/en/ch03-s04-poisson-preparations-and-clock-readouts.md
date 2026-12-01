@@ -384,6 +384,23 @@ Exclude the two tips $W=U,V$, where one leg is at rest and has no spatial direct
 
 For example, at $k=5/4$ an equal-speed observer measures a right angle and speed $3/\sqrt{17}$ on each leg. In flat spacetime the broken clock records $2h$ and the direct clock $5h/2$. Changing observer changes the spatial angle. The proper times on the two worldlines can be compared at reunion and are invariant under that change.
 
+<a id="ou-native-timelike-sectional-clock"></a>
+
+**If curvature varies across space, what does shrinking a pair of reunion experiments measure?** Keep the [turn event and both unit tangents](#ou-native-timelike-double-scale) fixed in a smooth Lorentzian metric. Let $d(h)$ be the local direct proper time from $\exp_B(-hU)$ to $\exp_B(hV)$. Write $k=\cosh(\eta/2)>1$ and let $K$ be the sectional curvature at $B$ of the timelike plane spanned by $U,V$. Use the convention $\mathcal R(U,V,V,U)=K[g(U,U)g(V,V)-g(U,V)^2]=-K\sinh^2\eta$. In normal coordinates at $B$ the signed squared geodesic interval satisfies
+$$
+-d(h)^2=-4k^2h^2-\tfrac13 h^4\mathcal R(U,V,V,U)+O(h^5).
+$$
+
+The fourth-order term comes from integrating the quadratic curvature term of the metric along the straight coordinate chord. The true geodesic differs from this chord by $O(h^3)$, and the first variation of flat energy at the chord vanishes with endpoints fixed. The fourth-order coefficient therefore agrees. [Geodesic interval expansions in normal coordinates](https://arxiv.org/abs/0903.2087)
+
+`ARGUED` Taking the positive square root and using $\sinh^2\eta=4k^2(k^2-1)$ gives $d(h)=2kh-K(k^3-k)h^3/3+O(h^4)$. The bend rapidity can be estimated from the same two measurements. Put
+$$
+\widehat k=\frac{8d(h)-d(2h)}{12h},\qquad
+\widehat K=-\frac{d(2h)-2d(h)}{2h^3(\widehat k^3-\widehat k)}.
+$$
+
+For a fixed nonzero bend, $\widehat k=k+O(h^3)$ and $\widehat K=K+O(h)$. If each proper-time reading has absolute error at most $\epsilon$, the noise in $\widehat k$ is at most $3\epsilon/(4h)$. Before division by the bend factor, the noise in $[d(2h)-2d(h)]/(2h^3)$ is at most $3\epsilon/(2h^3)$. Taking the bend towards zero also sends $\widehat k^3-\widehat k$ towards zero in the noiseless limit. Shrinking the arcs selects the local curvature of this tangent plane, while fixed clock precision limits the usable scale.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
