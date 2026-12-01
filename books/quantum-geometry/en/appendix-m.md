@@ -58,7 +58,7 @@ $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
 $$
 
-is analytic in the upper half-plane and extends continuously to the real boundary because its denominator is nonzero on the closed half-plane. Each real zero lies at least as far from $z+i\epsilon$ as from $z-i\epsilon$, so comparison of the paired factors gives $|B_\epsilon(z)|\le1$. On the real boundary conjugation symmetry gives $|B_\epsilon(t)|=1$.
+is analytic in the upper half-plane and extends continuously to the real boundary because its denominator is nonzero on the closed half-plane. Each real zero lies at least as far from $z+i\epsilon$ as from $z-i\epsilon$, so comparison of the paired factors gives $|B_\epsilon(z)|<1$ for $\Im z>0$. On the real boundary conjugation symmetry gives $|B_\epsilon(t)|=1$. [Strict modulus bound in the upper half-plane](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_scattering_norm_lt_one)
 
 For $a>0$, let $P_a(t)=a/[\pi(t^2+a^2)]$, the centered Cauchy probability density of scale $a$. The [upper half-plane Poisson energy identity](lean:D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy) applies to $F$ holomorphic in the open upper half-plane, continuous on its closure and bounded there in modulus by one. It gives
 
@@ -67,7 +67,7 @@ $$
 =2(1-\Re F(ia))-\int_{\mathbb R}(1-|F(t)|^2)P_a(t)\,dt .
 $$
 
-Taking $F=B_\epsilon$ makes the last term zero by unit boundary modulus, so
+Taking $F=B_\epsilon$ makes the last term zero by unit boundary modulus. [Shifted-quotient energy on the real line](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy)
 
 $$
 \int_{\mathbb R}|1-B_\epsilon(t)|^2P_a(t)\,dt
@@ -75,7 +75,7 @@ $$
 $$
 
 At $a=1/2$, functional symmetry gives the right side as $2(1-\xi(1-\epsilon)/\xi(1+\epsilon))=4\epsilon\,\xi'(1)/\xi(1)+O(\epsilon^2)$. The weighted error has Mellin readout $\mathcal M\bigl(x^{-\epsilon}f_{2\epsilon}+\chi\bigr)(s_0)=(1-\overline{B_\epsilon(t)}Q_\epsilon(t))/s_0$, where $Q_\epsilon(t)=A(s_+)s_0/(A(s_-)s_-)$.
-On the fixed strip $1/4\le\Re s\le3/4$, the Gamma logarithmic derivative gives $|A'(s)/A(s)|\ll\log(2+|\Im s|)$. Integrating along the horizontal segment and estimating the exponential difference gives $|Q_\epsilon(t)-1|\ll\epsilon\log(2+|t|)(2+|t|)^{C\epsilon}$ for a constant $C$. For sufficiently small $\epsilon$, the norm of $(Q_\epsilon-1)/s_0$ in $L^2(dt/(2\pi))$ is $O(\epsilon)$. Since $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$, removing $Q_\epsilon$ gives the Poisson energy above. The cross term is $O(\epsilon^{3/2})$, so
+For $0\le\epsilon\le1/8$, the [uniform completion-factor error bound](lean:D5/S3/Weil/Analytic/NymanCompletionFactorError.uniform_completion_factor_mellin_error) at $s_-=s_0-\epsilon$ and $s_+=s_0+\epsilon$ gives $\|(Q_\epsilon-1)/s_0\|_{L^2(dt/(2\pi))}\le K\epsilon$. The proof controls the complex quotient along the horizontal segment using the logarithmic derivative of Gamma and Grönwall's inequality. Since $dt/(2\pi|s_0|^2)=P_{1/2}(t)\,dt$, removing $Q_\epsilon$ gives the Poisson energy above. The cross term is $O(\epsilon^{3/2})$, so
 
 $$
 \|x^{-\epsilon}f_{2\epsilon}+\chi\|_2^2
@@ -87,7 +87,7 @@ The last equality expands $\zeta(s)$ and $A(s)$ at $s=1$ and uses $\Gamma'(1/2)/
 
 **The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the convergence criterion for the Möbius Dirichlet series in $\Re s>1/2$. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
 
-Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. Apply the same energy identity to $F=B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. This gives
+Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. For $\epsilon>0$, apply the same energy identity to $F=B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. Each signed ordinate enters with its analytic multiplicity. The identity includes points where the numerator vanishes. [Shifted-quotient energy at height $\epsilon$](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_interior_energy)
 
 $$
 \begin{aligned}
@@ -119,7 +119,7 @@ $$
 {(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
 $$
 
-The completed zeta ratio is $\overline{B_\epsilon(t+ik\epsilon)}$. Both horizontal shifts have length at most $2\epsilon$. The fixed-strip logarithmic derivative estimate is uniform in $k$ and gives an $O(\epsilon)$ norm correction. The Mellin norm uses $a=1/2$. For any fixed $a>0$, let $S_1=\sum_\gamma m_\gamma P_a(\gamma)$. The first term of the Poisson identity is $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$ uniformly in $k$.
+The completed zeta ratio is $\overline{B_\epsilon(t+ik\epsilon)}$. Apply the completion-factor estimate above at $s_-=s_0-(1-k)\epsilon$ and $s_+=s_0+(1+k)\epsilon$. The same $K$ bounds the norm correction by $K\epsilon$ for all $k\in[0,1]$. The Mellin norm uses $a=1/2$. For any fixed $a>0$, let $S_1=\sum_\gamma m_\gamma P_a(\gamma)$. The first term of the Poisson identity is $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$ uniformly in $k$.
 
 The factor at $\gamma$ in the squared-modulus product is
 $\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$.
