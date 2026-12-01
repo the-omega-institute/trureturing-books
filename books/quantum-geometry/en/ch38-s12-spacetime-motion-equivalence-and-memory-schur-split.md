@@ -119,6 +119,26 @@ The first two tests use the determinant and Hasse invariants of the standard for
 
 At any positive rank $r$, use $r-1$ scalar energy values $1/2$ and a last value among $1/2,1/3,1/4,1/8$. The last defects $1/4,2/9,3/16,7/64$ require respectively one, two, three or four rational squares. For $3/16$ the two-square obstruction follows from descent modulo three, and for $7/64$ the three-square obstruction is the one above. Rational Householder alignment puts the preceding $r-1$ scaled unit rows on coordinate axes, so the last defect gives the exact overhead. An energy value $1/j$ arises by projecting first onto a coordinate axis and then onto the all-ones ray in $\mathbb Q^j$. Thus each overhead occurs in the two-window model.
 
+### Recovering the energy budget from the cross block {#sec-ch38-12-memory-cross-block}
+
+**Finite projection model (`MODEL`).** For a full input split into $U=\operatorname{ran}P$ and $V=\ker P$, write the second projection as $Q=\bigl(\begin{smallmatrix}A&B\\ B^*&D\end{smallmatrix}\bigr)$ in this order. The energy operator $PQP$ is $A$ on $U$ and zero on $V$. Suppose the observer reads only the cross block $B\colon V\to U$. At a positive singular value $s$, let $J_s=B|_{V_s}/s$ identify its right and left singular spaces. The fiber consists of
+
+$$
+A_s=\tfrac12 I+\sqrt{\tfrac14-s^2}\,H_s,\qquad D_s=I-J_s^*A_sJ_s,
+$$
+
+where $H_s$ is any self-adjoint involution on $U_s$. To see this, expand $Q^2=Q$ to get $A(I-A)=BB^*$, $D(I-D)=B^*B$ and $AB+BD=B$. Both diagonal blocks preserve their respective singular spaces. On each positive singular pair the displayed formulas solve all three identities. On the two kernels one may choose independent orthogonal projections. In particular every rectangular $B$ of norm at most $1/2$ occurs. A singular value of multiplicity $r$ with $0<s<1/2$ permits a choice of any positive eigenspace of $H_s$. The full energy is unique exactly when $\ker B^*=0$ and every positive singular value is $1/2$.
+
+The optimal energy error with $k$ auxiliary coordinates is constant on this fiber. For $k<\min(\dim U,\dim V)$ it is $E_k(B)=f(\sigma_{k+1}(B))$, with $f(s)=(1-\sqrt{1-4s^2})/2$. For larger $k$ it is zero. The exact modulus of $E_k$ for a report perturbation of size $\delta\in[0,1/2]$ in operator norm is $\sqrt{\delta(1-\delta)}$. Singular values move by at most $\delta$. By convexity of $f$ the largest increment is between $1/2-\delta$ and $1/2$. Equality is attained with $k+1$ identical entries at each of these two values, on common singular directions. For rational $t\in[0,1]$, the single-direction choices $s=(1-t^2)/(2(1+t^2))$ and $A_s=1/2\pm t/(1+t^2)$ show equality along rational projections at $\delta=t^2/(1+t^2)$.
+
+If a compatible observation $\widetilde B$ is known within $\varepsilon$ in operator norm, write $\tilde s=\sigma_{k+1}(\widetilde B)$. The compatible energy interval is exactly
+
+$$
+\left[f\bigl(\max(0,\tilde s-\varepsilon)\bigr),f\bigl(\min(1/2,\tilde s+\varepsilon)\bigr)\right].
+$$
+
+For any target singular value in the indicated interval before applying $f$, keep the observed singular vectors and clip all singular values to $[0,1/2]$. Place the target in slot $k+1$, raising earlier entries or lowering later entries as needed. The observed order ensures that each change stays within $\varepsilon$. The resulting matrix is a realizable cross block, so every interval value is attainable. The interval midpoint is minimax under absolute loss. Its worst error over all compatible observations is $\tfrac12\sqrt{w(1-w)}$ for $w=\min(2\varepsilon,1/2)$. A midpoint observation of the two common-direction extremizers at distance $w$ attains this bound.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
