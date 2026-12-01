@@ -234,6 +234,31 @@ For factor angles $\alpha,\beta$, align both imaginary axes with $i$. In coordin
 
 At $c=15/16$ the two ratios are $1/31$ and $1/46$. The inert primes $31$ and $2$ obstruct the respective norms. For the critical-line Cayley overlap $c=2\gamma/\sqrt{1+4\gamma^2}$, this is the model input $\gamma=15/(2\sqrt{31})$. The rational overlap criterion applies conditionally to actual zero ordinates. It needs rational $c$, which implies $\gamma^2\in\mathbb Q$, together with the stated norm valuations.
 
+### Rational overlap across the full angle range {#sec-ch38-12-memory-native-mixed-overlap}
+
+**Finite gate and projection model (`MODEL`).** For a word with one pure factor and one half-scalar factor, rational similarities and quaternion conjugation reduce the signed overlap to the case $a=i$, $b=(1+i+j+k)/2$. In coordinates $u_1+u_2i+w_1j+w_2k$, twice the symmetric part is
+
+$$
+K=\begin{pmatrix}I_2&C\\ C^{\mathsf T}&-I_2\end{pmatrix},\qquad C=\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+$$
+
+This is the matrix of $v\mapsto-iv(i+j+k)$. Since $C^{\mathsf T}C=2I_2$, the signed range has endpoints $\pm\sqrt3/2$. A rational input has rational signed overlap. For a rational target $s$ strictly within the range, put $k=2s$ and $a_0=1-k$. When $k\ne1$, completing the square in $v^{\mathsf T}(K-kI)v=0$ yields
+
+$$
+a_0\left\|u+\frac{Cw}{a_0}\right\|^2+\frac{k^2-3}{a_0}\|w\|^2=0.
+$$
+
+For a nonzero solution the ratio of the positive squared norms must be $(3-k^2)/a_0^2$. A quotient of sums of two rational squares is a Gaussian norm. Conversely, a required norm written as two squares gives the shifted $u$ with $w=(1,0)$, and undoing the shift gives the input. Since $a_0^2$ is itself a norm, this is equivalent to $3-4s^2$ being a Gaussian norm. At $k=1$, the input $v=1$ realizes the target and $3-k^2=2$ is a Gaussian norm.
+
+Together with the pure and half-scalar cases, a rational acute overlap $0\le c<1$ occurs in the full group exactly when one of these conditions holds.
+
+- $(1-c)/(1+c)$ is a Gaussian norm.
+- $(1-c)/(1+2c)$ is an Eisenstein norm.
+- $c<1/2$ and $(1+c)/(1-2c)$ is an Eisenstein norm, from the negative signed branch.
+- $c<\sqrt3/2$ and $3-4c^2$ is a Gaussian norm.
+
+The identity realizes $c=1$. The scalar factors only give magnitudes $0,1/2,1$, already included. At $c=1/4$, the Gaussian candidates $3/5$ and $11/4$ fail at inert primes $3$ and $11$, and the Eisenstein candidates $1/2$ and $5/2$ fail at $2$. At $c=7/10$, only the mixed case works. The input $v=3+5i+j$ gives $v^{\mathsf T}Kv=49$ and $\|v\|^2=35$, so this case attains $7/10$ exactly.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
