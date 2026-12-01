@@ -608,7 +608,7 @@ $$
 
 ### 分辨逐渐缩小的弧需要多少次零点谱读数？ {#clock-ou-tent-cusp-route-sampling}
 
-`ARGUED` 沿用前述有符号纵坐标的三角窗制备，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。纵坐标来自书中已冻结的临界线定理。当 $s\downarrow0$ 时，全谱满足
+`ARGUED` 沿用前述有符号纵坐标的三角窗制备，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。本书引用的临界线定理给出每个非平凡零点的表示 $1/2+i\gamma$，其中 $\gamma$ 是该零点的纵坐标。当 $s\downarrow0$ 时，全谱满足
 $$
 1-F(s)=\frac{s}{\eta Z}
  \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
