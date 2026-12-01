@@ -537,6 +537,26 @@ The square-root order is attainable. Along these convergent denominators use $w_
 
 On the shorter window $W=3.02$ there are different smooth clocks with identical readings on all three routes. Put $r=2-P$ and mark $t_j=28/25+jr\bmod P$, $0\le j\le5$, on a circle of circumference $P$. Center five identical smooth bumps of support radius below $0.004$ at $t_1,\ldots,t_5$ and extend their sum as a $P$-periodic function $w$. The six centers in order are approximately $1.120,0.292,0.877,0.049,0.635,1.221$. The duration-two comparison starts only in $[0,1.02]$. Translation by two carries center $j$ to center $j+1$ on the circle. The only possible mismatches start in neighborhoods of $t_0,t_5$, both outside that interval. Duration three compares $[0,0.02]$ with its translate, which reduces modulo $P$ to $[3-2P,3-2P+0.02]$. Both intervals avoid the bumps. Thus $L=1$ and $L=e^w$ yield unit frequency ratio in every admissible trial on this window. All three durations are observed here. The result depends on which comparisons can be joined within the window.
 
+<a id="ou-native-finite-echo-sharp-window"></a>
+
+**What is the shortest window that identifies a continuous clock rate up to scale?** `ARGUED` For the [three echo durations](#ou-native-finite-echo-blind-window) $P=\sqrt2,2,3$ the exact length is $W_*=3\sqrt2-1\approx3.24264$, including equality. Use exact ratios at every admissible emission time. A single absolute rate calibration then fixes the remaining factor.
+
+Call $p$ a local period of $w$ on $[0,L]$ if $w(t+p)=w(t)$ for $0\le t\le L-p$. When $p$ is the shortest period in the list and $L>2p$, restrict to $[0,L-p]$. The new list retains $p$ and replaces each larger $q$ by $q-p$, since $w(t)=w(t+q)=w(t+q-p)$ for $t\le L-q$. Conversely the shorter interval contains a full $p$-period. Its periodic extension recovers every $q$ comparison by the same identity. The strict overlap propagates smooth derivatives across the seam. Put $a=5P-7$ and $b=3-2P$. The successive reductions, with duplicates removed, are
+$$
+\begin{array}{c|l}
+\text{length removed}&\text{remaining periods}\\
+0&P,\ 2,\ 3\\
+P&2-P,\ P,\ 3-P\\
+2&2-P,\ 2P-2,\ 1\\
+4-P&3P-4,\ P-1,\ 2-P\\
+2P&3-2P,\ 3P-4,\ 6-4P\\
+3&a,\ b
+\end{array}
+$$
+Every reduction has the required overlap for $W>6-2P$. At $W=W_*$ the final length is $a+b$. Extend periodically with period $a$. The $b$ comparison then tests every residue modulo $a$, including the endpoints. Since $b/a=1+\sqrt2$, iteration is dense and continuity forces constancy. Periodic extension gives constancy back on the original interval, and overlapping windows of length $W_*$ cover every longer record.
+
+For $6-2P<W<W_*$ the last interval has length $\ell=W-3$ with $b<\ell<a+b$. On the period-$a$ circle the $b$ comparison tests origins in $[0,\ell-b]$. Its complement is an open arc $G$. Let $R$ be rotation by $b$. Choose $t_0\in G$ and let $R^m t_0$ be its first positive return to $G$. Irrational rotation ensures a return. Choose one narrow smooth bump around $t_0$, with its first $m$ translates and its original support mutually disjoint, and with the original and last supports inside $G$. Sum the translates numbered $1,\ldots,m$. The sum changes under $R$ only at origins in the original and last supports, both outside the observed arc. It therefore gives a nonconstant smooth log-rate satisfying both remaining periods. Lift back through the five reductions. For any shorter positive window, translate and restrict one such example around a point with nonzero derivative. Exponentiating gives two positive rates, $1$ and $e^w$, with identical echo readings. [Fine and Wilf, *Uniqueness theorems for periodic functions*](https://doi.org/10.1090/S0002-9939-1965-0174934-9)
+
 <a id="ou-native-all-noisy-echo-metric"></a>
 
 **How much clock-rate variation over a specified interval can three noisy light paths conceal?** In the [echo frequency experiment](#ou-native-redshift-return-periods), let $w(t)$ be the log difference between two candidate rates with $\operatorname{Lip}(w)\le M$. The three round-trip durations are $D=(2,3,\sqrt2)D_0$, where $D_0>0$. Suppose data are available at every departure time and the two predicted log frequency ratios differ by at most $\delta_j>0$ on path $j$. The quantity $|w(t+x)-w(t)|$ is independent of the overall clock-rate calibration.
