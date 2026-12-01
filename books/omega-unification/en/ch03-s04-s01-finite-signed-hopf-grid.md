@@ -232,9 +232,9 @@ A fifth channel retains a strictly positive signal. Take the $12$ neighboring po
 
 ## Recovering a gate action from phase samples {#ou-finite-hopf-phase-sample-identification}
 
-Keep the [labeled gate settings](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md) fixed across the following phase samples.
+Keep the [four labeled axis-pair settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings) fixed across the following phase samples.
 
-**What gate action can three constant-rate phases identify?** Start from a known spinor $q_*$ and use $q(t)=q_*\exp(it/2)$ for preparation about the fixed axis $i$. At each phase repeat the four labelled readings above on the same unknown bilateral Hurwitz action. Here $t$ is the rotation angle. Every imbalance has the form $A+B\cos t+C\sin t$ because the right factor rotates the last two columns of $R_{q_*}$ about its first column. Three equally spaced phases $t_k=\phi+2\pi k/3$ recover this function with weights $(1+2\cos(t-t_k))/3$. The weights sum to one, at most one is negative, and each is at least $-1/3$, giving maximum error amplification $5/3$. For known common phase $\phi$, a four-reading imbalance gap $\Delta_*$ at $q_*$ gives a gap of at least $3\Delta_*/5$ across all twelve readings.
+**What gate action can three constant-rate phases identify?** Start from a known spinor $q_*$ and use $q(t)=q_*\exp(it/2)$ for preparation about the fixed axis $i$. At each phase repeat these four labelled readings on the same unknown bilateral Hurwitz action. Here $t$ is the rotation angle. Every imbalance has the form $A+B\cos t+C\sin t$ because the right factor rotates the last two columns of $R_{q_*}$ about its first column. Three equally spaced phases $t_k=\phi+2\pi k/3$ recover this function with weights $(1+2\cos(t-t_k))/3$. The weights sum to one, at most one is negative, and each is at least $-1/3$, giving maximum error amplification $5/3$. For known common phase $\phi$, a four-reading imbalance gap $\Delta_*$ at $q_*$ gives a gap of at least $3\Delta_*/5$ across all twelve readings.
 
 **Why use equal phase intervals?** For three distinct sampling points $t_j$, the weights for interpolating an affine first harmonic are
 $$
@@ -247,15 +247,19 @@ The product of sines has a constant term and first harmonics, and its values at 
 **How much does extra phase sampling reduce the worst error?** For $n\ge3$ distinct phases, suppose each sample of $f(t)=a+b\cos t+c\sin t$ has absolute error at most $\epsilon$. The sharp worst-phase prediction error is $\epsilon K$, where $K$ is the largest $\|f\|_\infty$ among first harmonics with all sample magnitudes at most one. At zero observed data, opposite extremizing signals are both feasible. For any observed data, the difference of two feasible signals has sample magnitudes at most $2\epsilon$, so predicting the midpoint of the feasible values at the requested phase attains the bound.
 
 Let $x$ and $y$ be the distances from a direction $\phi$ and its antipode to their nearest samples. A reading $a+r\cos(t-\phi)$ with $r\ge0$ has all samples in $[-1,1]$ precisely when $a+r\cos x\le1$ and $a-r\cos y\ge-1$. Maximizing $a+r$ gives
-$
+
+$$
 K=\max_{\phi} F(x,y),\qquad F(x,y)=1+\frac{2(1-\cos x)}{\cos x+\cos y}.
-$
+$$
+
 For an equally spaced design, put $L=\pi/n$. With even $n$, the two distances agree, so the maximum is $F(L,L)=\sec L$. With odd $n$ they satisfy $x+y=L$, and $F(x,L-x)$ increases with $x$, reaching $F(L,0)=1+2\tan^2(L/2)$. The derivative has positive sign for $x>0$ because $\cot(x/2)>\tan((L-x)/2)$.
 
 To compare arbitrary designs take the midpoint of a largest gap $2x$, so $x\ge L$. For odd $n$, $F(x,0)$ is a lower bound and is strictly larger than $F(L,0)$ if $x>L$. For even $n$, set $y_0=\max(0,\pi-(n-1)x)$. Number the nodes from $t_0=0$ to $t_1=2x$ and onward around the circle. When $y_0>0$, the antipode $\pi+x$ lies between $t_{n/2}\le nx$ and $t_{n/2+1}\ge 2\pi-(n-2)x$, so $y\ge y_0$. For $L\le x\le\pi/(n-1)$, $F(x,\pi-(n-1)x)$ is strictly increasing because
-$
+
+$$
 \cot(x/2)\ge\sqrt3>4(\sqrt2-1)\ge(n-1)\tan(y_0/2).
-$
+$$
+
 The last inequality follows from convexity of $\tan$ on $[0,\pi/8]$. For larger $x$, the increasing bound $F(x,0)$ takes over. Hence equal spacing uniquely minimizes the gain, up to common rotation, for each $n$. Here the error is for predicting an individual phase of the affine first harmonic.
 
 For unknown common phase, let $x=R_{q_*}i$ and suppose its three absolute coordinates are positive and distinct. The four settings cover all three columns. Sample means identify the constant column and hence the right cyclic permutation. The magnitude of any constant reading then identifies the left cyclic permutation. Matching records require equal harmonic coefficients after applying the relative left and right signs, so the phase difference is $0$ or $\pi$ modulo $2\pi$. The four pairs determine the corresponding axis signs uniquely. At difference $\pi$, the right factor changes from $B$ to $Bi$, since $q(t+\pi)=q(t)i$. The readings identify the gate and phase up to this equivalence.
