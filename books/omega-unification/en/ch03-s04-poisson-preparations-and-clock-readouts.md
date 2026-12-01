@@ -468,6 +468,24 @@ $$
 
 For a fixed nonzero bend, $\widehat k=k+O(h^3)$ and $\widehat K=K+O(h)$. If each proper-time reading has absolute error at most $\epsilon$, the noise in $\widehat k$ is at most $3\epsilon/(4h)$. Before division by the bend factor, the noise in $[d(2h)-2d(h)]/(2h^3)$ is at most $3\epsilon/(2h^3)$. Taking the bend towards zero also sends $\widehat k^3-\widehat k$ towards zero in the noiseless limit. Shrinking the arcs selects the local curvature of this tangent plane, while fixed clock precision limits the usable scale.
 
+<a id="ou-native-coherent-two-route-clock"></a>
+
+**If the phase at an interference port has zero frequency slope, did either clock record elapsed time?** `MODEL` Recombine two prescribed routes coherently and use an angular frequency $\omega$ to label the proper times $\tau_1,\tau_2$ by phases. Keep the complex arm amplitudes $a,b$ fixed as the frequency is scanned, with $a+b\ne0$. Measure both quadratures against a known phase reference and normalize by the zero-frequency amplitude to obtain
+$$
+A(\omega)=\frac{a e^{i\omega\tau_1}+b e^{i\omega\tau_2}}{a+b}.
+$$
+This experiment adds amplitudes from two selected guides. Applying a Feynman path integral to a broader class of histories also requires their action and a preparation specifying which histories contribute. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
+
+`ARGUED` The zero-frequency phase slope is $\Re[-iA'(0)]=\Re[(a\tau_1+b\tau_2)/(a+b)]$. Interference can place it outside the interval between the clock readings. For example, take $\tau_1=1,\tau_2=2$ in common time units and $a=2/3,b=-1/3$. The normalized amplitude $A=2e^{i\omega}-e^{2i\omega}$ has $A'(0)=0$ while both proper times are positive. The physical port intensity is $|a+b|^2|A|^2$.
+
+To test whether two contributing times are distinguishable, set $C=A A''-(A')^2$. Direct expansion gives
+$$
+C=-\frac{ab}{(a+b)^2}(\tau_1-\tau_2)^2 e^{i\omega(\tau_1+\tau_2)}.
+$$
+For an ideal continuous scan with $ab\ne0$, $C=0$ holds precisely for equal times. If $C\ne0$, evaluate $S=-iC'/C$ and $P=(A''-iS A')/A$ at zero frequency. These are the sum and product of the proper times. Their unordered values are the roots of $z^2-Sz+P=0$. The example gives $C(0)=2,S=3,P=2$. With intensity measurements alone, shifting both times by $\delta$ multiplies $A$ by $e^{i\omega\delta}$ and preserves the entire intensity curve. If an arm has zero amplitude at the port, its time is also inaccessible there.
+
+An intensity scan still gives the gap magnitude. With $I=|A|^2$ and $q=a\bar b/|a+b|^2$, the oscillating part is $2\Re(q e^{i\omega(\tau_1-\tau_2)})$. Wherever $I'\ne0$ the squared gap equals $-I'''/I'$, while at an extremum with $I''\ne0$ it equals $-I''''/I''$. Sampling only at multiples of $\Delta$ aliases gaps differing by $2\pi/\Delta$. To infer absolute times from the complex scan, calibrate the frequency-dependent reference delay, since an instrumental factor $e^{i\omega\delta}$ would add $\delta$ to both inferred times.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
