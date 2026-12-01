@@ -80,7 +80,7 @@ $$
 B_\pm=\frac{\sqrt w(A+C)\pm A\times C}{1+w}.
 $$
 
-Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$.
+Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$. For unequal legs at known total clock time, the cosine contrast recovers the unordered split. Near an equal split the inverse error scales as the square root of the reporting error. [Unequal legs and inverse error](appendix-c.md#ou-unequal-fold-clock-minimax)
 
 `ARGUED` Label the bends by the signed phase in the registered frame. The two folded spinor endpoints, relative to the direct lift from a common start, have phases $\pm\theta$, where the oriented spherical excess formula gives
 

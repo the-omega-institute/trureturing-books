@@ -84,6 +84,38 @@ The reflected pairs give the upper bound. For an opposite-arm pair with magnitud
 
 Write $\beta_Q=\sup_{[-2,2]}|R_Q'-R_\infty'|$. The spectral tail estimate in the main text gives $\beta_Q=O(Q^{-2}\log Q)$. It changes the reflected secant infimum by at most $b\beta_Q$. When $\lambda K\le k$, opposite-arm pairs already give an infimum at most $k$, and the same-arm tangent bound suffices. Every opposite-arm pair differs in its inputs by at most $b|s-t|$, giving $|G_Q(\lambda)-G_\infty(\lambda)|\le\lambda b\beta_Q$. For example, the monotone control $R(x)=x+x^3/6$ has whole-window mean slope $5/3$. With $b=1$ and an exactly balanced ruler, secants approaching the join have limiting slope $1$ and determine $M=2/\sqrt{\pi^2+4}$. Classical RH supplies the actual critical-line zeros in the arithmetic expression for $R_Q$. The instrument model specifies the conversion from position to lag. [Full derivation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297273860)
 
+<a id="ou-unequal-fold-clock-minimax"></a>
+
+**Unequal legs and inverse error (manual derivation).** Let $a,b$ be the short leg angles of the [equal-clock right fold](ch03-s04-s09-zero-readouts-and-prime-smoothing.md). Fix $w=\cos a\cos b\in(0,1)$ and dimensionless total clock time $\tau=-\log w$. The absolute difference between the leg times is $\delta=|\log\cos a-\log\cos b|\in[0,\tau]$. The endpoint $\tau$ represents a collapsed leg. Write $p,r=\cos(a/2),\sin(a/2)$ and $q,s=\cos(b/2),\sin(b/2)$. Take the pivot $i$, with endpoint lifts $z=p-rj$, $e=q+sk$ and base endpoints $A=H_i(z)$, $C=H_i(e)$. The direct route ends at $(1-CA)z/\sqrt{2(1+w)}$ and the fold ends at $e$. Using $Az=zi$ and $\bar e C=i\bar e$ gives $\bar e(1-CA)z=2(pq-rs i)$. The magnitude of the relative phase therefore has tangent $rs/(pq)$ and changes sign for the reflected fold. Both routes use the same initial lift.
+
+Write $C_0=\operatorname{sech}(\tau/2)$. In the registered frame, the two fold orientations give contrasts
+$$
+X(\delta)=\frac{\cos a+\cos b}{1+w}=C_0\cosh(\delta/2),
+\qquad Y_\pm(\delta)=\pm\sqrt{1-X(\delta)^2}.
+$$
+Inverting $X$ gives $\delta$ and the unordered leg times $(\tau\pm\delta)/2$. The sign of the sine identifies the orientation of a nondegenerate fold. A fold agrees with the direct reference $(1,0)$ only at $\delta=\tau$.
+
+Use the main text's smoothed prime score $F_Q(\delta)=R_Q(X(\delta))$ with full-spectrum normalization and common secant bounds $[c,3c]$ for $Q\ge4096$, including $Q=\infty$. Given absolute reporting error at most $\epsilon$, the minimax error $E_Q(\epsilon)$ for estimating $\delta$ is half the largest separation of two candidates that can give the same report. Equivalently, take the largest $h$ for which some pair with $0\le t\le t+h\le\tau$ satisfies $F_Q(t+h)-F_Q(t)\le2\epsilon$, and divide it by two. The midpoint of the compatible parameter interval gives the upper bound. The midpoint of the two scores gives the lower witness.
+
+For fixed $\tau>0$ and sufficiently small $\epsilon$, a farthest compatible pair starts at the equal split $\delta=0$. The two squared sinc windows bound $R_Q''$ uniformly in $Q$, because the second derivative series has a tail controlled by $|\gamma|^{-2}$. Thus $F_Q''(0)=C_0 R_Q'(C_0)/4>0$, and $F_Q$ is strictly convex on a common neighborhood of zero. For a short interval starting in the first half of that neighborhood, convexity places the smallest gap at the equal split. For intervals starting farther away, $F_Q'\ge c X'$ has a common positive lower bound. An interval of small length there gives a first-order score gap, whereas the interval starting at the equal split gives a second-order gap. Using $F_Q(h)-F_Q(0)=C_0 R_Q'(C_0)h^2/8+O_\tau(h^4)$ yields
+$$
+E_Q(\epsilon)=2\sqrt{\frac{\epsilon}{C_0 R_Q'(C_0)}}+O_\tau(\epsilon^{3/2}).
+$$
+This holds uniformly for $Q\ge4096$. The square-root amplification occurs in inversion. The forward reading has vanishing first derivative at the equal split.
+
+For $Q\ge2^{20}$ the whole function $F_Q$ is strictly convex. Write $d_{\rm win}=6g$ for the inner tent width and $\rho_Q=1-Y/Q$. On $0\le x\le1$ the prime term is affine. The second derivative of the background is bounded using the inner tent's second derivative measure, whose total variation is $4/d_{\rm win}^2$, and the main text's $|B|\le2$. For the spectral tail, differentiate twice and sum by parts using the count of positive and negative zeros. This gives
+$$
+\frac{\sup_{[0,1]}|R_Q''|}{c}
+\le \frac{16g}{A_2}+\frac{128(\log Q+1)}{g A_2\,\rho_Q^2 Q}<1.
+$$
+Using $0.0253<g<0.02535$, $A_2>0.49$, $Y<73$, and $\log(2^{20})+1<14.87$ gives a bound below $0.975$ at $Q=2^{20}$. The second term decreases with $Q$. Since $(X')^2/X''=(X^2-C_0^2)/X<1$, the bound together with $R_Q'\ge c$ yields strict convexity. A farthest compatible pair starts at the equal split for every $\epsilon\ge0$, so
+$$
+E_Q(\epsilon)=\operatorname{arcosh}\left(
+\frac{R_Q^{-1}(\min\{R_Q(1),R_Q(C_0)+2\epsilon\})}{C_0}
+\right).
+$$
+Take the inverse on the scores corresponding to $[C_0,1]$. The frozen classical RH theorem supplies actual critical-line zeros for the prime window. The sphere, horizontal lifts and conversion from the position contrast to lag are specified by the instrument model. [Convexity bound and full derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297799161)
+
 **Box and tent weights on one height band (manual derivation).** In a fixed Hopf frame, compare the quarter great circle from the pole $e_3$ to the equatorial point $e_1$ with the path that continues through a perpendicular quarter turn to $e_2$. The projection weights onto the polar axis and its orthogonal complement are $(0,1)$ at both endpoints. If the instrument independently calibrates equatorial azimuth $\phi$ to nominal detuning $z_0=2\pi+4\phi$, the two routes correspond to $2\pi$ and $4\pi$, respectively. [Frozen declaration in Section 3.1](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 Take $H=2^{60}$ and $c=3H/2$. On $(H,2H]$ use the box weight $w_B(t)=1$ or the tent weight $w_T(t)=2-4|t-c|/H$, with zero weight outside the band. Both integrate to $H$ over height. For actual detuning $z$, set $x=\exp(\log 2+z/H)$. Coherently sum the weighted positive zeros with multiplicity and read $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$. The center phase reference for this signed reading tracks the actual detuning.
