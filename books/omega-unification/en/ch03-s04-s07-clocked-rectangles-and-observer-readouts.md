@@ -449,6 +449,20 @@ There are explicit tests at arbitrarily small scales. For $0<h<\pi/2$ with $h/\p
 
 For positive measurement error this inference requires control of the range of $\lambda$. At any of the irrational ratios choose convergents $n/m$ to $c/h$ and set $\lambda=m\pi/h$. The broken rotor equals one, while the direct frame differs from the identity by at most $2\pi|mc/h-n|$, tending to zero for unbounded $m$. The curvature coefficient $|\lambda(1-\lambda)|$ grows without bound along this sequence. The exact test and its finite-precision limitation both use the specified paths, clock and connection family.
 
+Suppose each of the two final frames, transported from the same labeled initial frame, is measured with angular error at most $\epsilon$. How much curvature is compatible with a common reading? Let $d$ be the principal rotation-angle distance between the true final frames in $SO(3)$, in radians. The right spherical triangle on the unit sphere has area $E=2\arctan(\tan^2(h/2))$. For every real parameter,
+$$
+2\arcsin\frac{|\sin(\lambda h)\sin((1-\lambda)h)|}{\cos(c/2)}
+\ \le d\le\ 4|\lambda(1-\lambda)|E .
+$$
+The imaginary part of the relative rotor gives the lower bound. Left multiplication by the inverse direct transport rotates the plane perpendicular to $j$ and preserves the magnitude of the transverse component computed above. For the upper bound, sweep the opposite side of the triangle by short geodesics from the start, interpolating between the direct and broken transports. On each narrow strip, the angular velocity of transport is the integral of curvature transported back to a common frame along the sweep geodesics. This follows by commuting the covariant derivatives in the two surface parameters and also applies to the connections with torsion here. Since $R^\lambda(X,Y)Z=\lambda(\lambda-1)[[X,Y],Z]$, its infinitesimal rotation per unit area has norm $4|\lambda(1-\lambda)|$. Parallel transport preserves this norm. Integrating first along a geodesic and then over the sweep gives the area bound.
+
+Fix $L$ and take $|\lambda|\le L$. Expanding both bounds gives $d=2|\lambda(1-\lambda)|h^2(1+O_L(h^2))$, uniformly throughout the parameter interval, with zero distance at the flat parameters. If $h(L+1)\le\pi/2$ and $0\le\epsilon\le\pi/2$, a common reading requires $d\le2\epsilon$. Applying $|\sin x|\ge2|x|/\pi$ to both sine factors gives
+$$
+|\lambda(1-\lambda)|\le
+\frac{\pi^2\cos(c/2)\sin\epsilon}{4h^2}.
+$$
+Thus an angular error of $o(h^2)$ per instrument suffices to force the compatible curvature coefficient to zero as the legs shrink. The observable is the full labeled frame, with endpoint and logarithmic time already matched.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
