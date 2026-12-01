@@ -95,6 +95,7 @@
 - [Appendix H Discrete Regge Gravity Stability, Four-Graviton Vertices, and Transfer-Spectrum Reflection Positivity](appendix-h.md)
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
     - [The squared-edge inner product and the transverse traceless residue](appendix-h-regge-edge-norm.md)
+    - [H.1.1 Rate Moments and Curvature Signs from Finite Volume Readings](appendix-h-regge-volume-readings.md)
   - [H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
     - [H.2.1 Reflection Positivity and Elapsed Time for Native Arc Paths](appendix-h-native-reflection-and-elapsed-time.md)
     - [The fixed-delay test on a stopped semicircle](appendix-h-stopped-semicircle-test.md)

@@ -579,11 +579,22 @@ $$
 $$
 若 $\rho$ 是黎曼 $\zeta$ 函数的非平凡零点，则由经典 RH 有 $u=0$。固定高度并扰动 $u$ 可以检查标定本身的误差传播。固定非零高度且 $0\le\sigma\le1$ 时，该读数的导数为 $\pi(b-u^2)/(b+u^2)^2$。它介于 $\pi\gamma^2/(\gamma^2+1/2)^2$ 与 $\pi/(\gamma^2+1/4)$，下界出现在条带端点，上界出现在中线。因此靠近中线反解横向偏移时，角误差的一次增益为 $(\gamma^2+1/4)/\pi$。
 
-`MODEL` 若只保留外半圆的两张端点照片，还能测出上述偏移吗？令 $c=(1-R^2)/(1+R^2)=u/(b+u^2)$，外弧的两根有向轴一起通过固定的未知双侧标架。`ARGUED` 取 $\lambda=R^2/(1+R^2)$，从出发走过平面角 $\phi$ 时，外弧的水平旋子是 $q_R(\phi)=(e^{i\lambda\phi}-jR e^{-i(1-\lambda)\phi})/\sqrt{1+R^2}$。两端旋子的实内积为 $c\sin(\pi c/2)$，故两端姿态的主转角偏离半转的量为 $\Delta=2\arcsin[c\sin(\pi c/2)]$。冻结 RH 使每个实际非平凡零点给出半转。对邻近的标定点，$\Delta=\pi c^2+O(c^4)$。整段影片在半径 $R$ 与 $1/R$ 时满足 $q_{1/R}(\phi)=i q_R(\phi) k$。这两个固定半转会置换原生左右卦，因此隐藏门也能吸收这项反射。两端主转角严格确定 $|c|$。[水平提升、倒数半径的配准与端点误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299048306)
+`MODEL` 若只保留外半圆的两张端点照片，还能测出上述偏移吗？令 $c=(1-R^2)/(1+R^2)=u/(b+u^2)$。沿上外半圆 $z(\phi)=-Re^{-i\phi}$ 观测两根有序、有向的正交轴。每段录像共用一对固定而未知的左右标架。以弧长比例 $\tau$ 编号，$\phi=\pi\tau$。恒定平面弧长速度下，弧长半程就是一半用时。
 
-`ARGUED` 加拍一张等时的半程照片，分别计算前、后半程的姿态增量 $U=F_0^{-1}F_m$、$V=F_m^{-1}F_1$。两次增量的差 $U^{-1}V$ 有主转角 $4\arcsin(\sqrt{(1-c^2)/2}\,|\sin(\pi c/4)|)$，在中线附近的首项为 $\pi|c|/\sqrt2$。比较标定半径 $R$ 与单位半径 $R=1$ 的两条外弧。若两种解释各自允许任意固定左右标架，两端照片首次能给出相同报告的逐帧角误差为 $\Delta/4$。比较全部三张原始照片时，这个锐误差在中线附近变为 $\pi|c|/[4(1+\sqrt2)]+o(|c|)$。`CERT` 在测试点 $u=1/4,\ \gamma=14$，对应的两帧阈值约为 $1.27372\times10^{-6}$ 弧度，三帧约为 $4.14292\times10^{-4}$ 弧度。新增读数提高了对偏移幅值的分辨力，反射给出的符号歧义仍由同一对半转实现。[三帧最优配准及原始角误差复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299082748)
+`ARGUED` 令 $\lambda=R^2/(1+R^2)$。水平旋子是 $q_R(\phi)=(e^{i\lambda\phi}-jR e^{-i(1-\lambda)\phi})/\sqrt{1+R^2}$。相隔平面角 $s$ 的旋子实内积是两项余弦的加权和 $w_c(s)=(1-\lambda)\cos(\lambda s)+\lambda\cos((1-\lambda)s)$。
+
+两根轴确定姿态 $F$，相对姿态的主转角为 $2\arccos|w_c(s)|$。两端的内积 $w_c(\pi)=c\sin(\pi c/2)$ 非负，故主转角偏离半转的量为 $\Delta=2\arcsin[c\sin(\pi c/2)]$。由 [@thm-ou-ch03-imported-rh]，每个实际非平凡零点给出半转。对邻近的标定点，$\Delta=\pi c^2+O(c^4)$。端点角严格确定 $|c|$，从而给出一对互倒候选半径，在 $R=1$ 时两者合一。整段录像都满足 $q_{1/R}(\phi)=i q_R(\phi) k$。这两个固定半转各自置换原生卦的射影标签，因此未知的原生双侧门也能吸收该反射。[水平提升、倒数半径的配准与端点误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299048306)
+
+`ARGUED` 加拍一张位于 $\phi=\pi/2$ 的半程照片，计算前、后半程增量 $U=F_0^{-1}F_m$ 和 $V=F_m^{-1}F_1$。两个半程旋子的实部相等，两者相乘所得的 $UV$ 提升实部为 $w_c(\pi)$。由此，$U^{-1}V$ 的主转角为
+
+$$
+W=4\arcsin\left(\sqrt{(1-c^2)/2}\,|\sin(\pi c/4)|\right).
+$$
+
+在中线附近首项为 $\pi|c|/\sqrt2$。比较 $R=1$ 和测试半径，并允许两种解释各自选任意固定左右标架。若每帧的误差都按姿态主转角计，两端照片首次能共报的逐帧误差为 $\Delta/4$。比较全部三张照片时，锐阈值在中线附近为 $\pi|c|/[4(1+\sqrt2)]+o(|c|)$。`CERT` 在标定点 $u=1/4,\ \gamma=14$，两帧阈值约为 $1.27372\times10^{-6}$ 弧度，三帧约为 $4.14292\times10^{-4}$ 弧度。半程帧提高了对偏移幅值的分辨力。整段录像仍与互倒半径共报，故定向相位保留的符号在这里发生合并。[三帧最优配准与逐帧角误差](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299082748)
 
 `CERT` 若仍比较半径 $R$ 与 $1$ 并拍摄整条外弧，能否再提高这个阈值？把每张照片的误差仍按主转角计，两路录像共用同一进度，各自沿用同一对标架。对所有 $|c|\le1/256$，连续录像与三张定时照片的共报阈值恰好相同。三帧的最优标架已在所有中间时刻达到误差要求。将两条单位旋子的差除以 $c$ 后，六个时间区间便可同时核验整个非零参数带。这个带覆盖 $|u|\le1/2,\ \gamma^2\ge255/2$，因为此时 $|c|\le1/(2\gamma^2+1)$。在 $c=0$ 处两路姿态逐帧重合。[连续录像的统一区间证书](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299735718)
+
 
 在测量前可用已知高度重新标定圆弧图，取 $\widetilde R=R^b$。中心位置仍由 $\widetilde R=1$ 选定，而且偏差为 $\widetilde\delta+\pi=\pi\tanh h(u)$，其中 $h(u)=b\operatorname{artanh}(u/(b+u^2))$。当 $|\gamma|\ge1$ 且 $|u|\le1/2$ 时，
 $$

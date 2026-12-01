@@ -297,6 +297,39 @@ If $T$ is nonorthogonal, the unit vectors satisfying $\|Tz\|=1$ comprise at most
 
 If $m=0$, then $E$ is spanned by the columns of $G=B^{-1}$ on $A$, so $t=7$ is necessary. Its principal block is $G_{A,A}=-V_A^{-1}$, hence $G$ vanishes on all nonzero differences of $A$. For each missing unoriented lag $h$, let $L_h$ be the corresponding real symmetric circulant lag matrix. The matrix $B L_h B$ has zero compression on $E$ because $L_h$ vanishes on $A\times A$. These matrices are independent because $B$ is invertible. The two-dimensional compression kernel already contains the noncirculant matrix $S$, so at most one unoriented lag is missing. Each column of $G$ on $A$ therefore has at most three nonzero sites. Full coordinate support requires these seven columns to cover all twenty sites. There are at most twenty-one column-site incidences, so at most one site is covered by two columns. In this basis all other coordinate projections are diagonal. The coordinate measurements span at most eight dimensions. With the eleven real Fourier measurements, the total is at most nineteen, contradicting the required twenty-eight.
 
+### D.2.3 Gram interval and orientation for a two-port response with three poles {#sec-ou-appd-three-pole-gram-trace}
+
+**Hand derivation.** Fourier readings add matrix entries with the same index difference. The unordered spectrum of a three-pole response has a related collision, this time between Gram entries with the same index sum. Use the two complex ports and zero visible block $A=0$ of Chapter 14, and fix three distinct active poles $t_j\in(-1,1)$. Put $D(w)=\prod_j(w-t_j)$ and write $M(w)=D(w)S(w)$ as $a(w)I+(Ve(w))\cdot\sigma$, with $\sigma=(\sigma_x,\sigma_y,\sigma_z)$, $e(w)=(1,w,w^2)^{\mathsf T}$, and a real three-by-three matrix $V$. Five distinct real clocks away from the poles determine the half-trace polynomial $a$ of degree at most two and the squared half-gap polynomial of degree at most four $Q(w)=\|Ve(w)\|^2$. Write $Q(w)=\sum_{j=0}^4 q_jw^j$. Comparing coefficients gives
+$$
+G=V^{\mathsf T}V=
+G_0+hN=
+\begin{pmatrix}q_0&q_1/2&h\\q_1/2&q_2-2h&q_3/2\\h&q_3/2&q_4\end{pmatrix},
+\qquad
+N=\begin{pmatrix}0&0&1\\0&-2&0\\1&0&0\end{pmatrix}.
+$$
+Here $G_0$ is obtained at $h=0$. With indices starting at zero, the only merged coefficient is $q_2=G_{11}+2G_{02}$.
+
+Suppose the five-clock data come from a strictly contractive self-adjoint realization. Whenever $G_0+hN\succeq0$, the corresponding $h$ yields a response by taking a Gram factor $V$. The spectrum of each residue $R_j=M(t_j)/D'(t_j)$, as well as the spectra of $I-S(1)$ and $I+S(-1)$, depend only on $a,Q$. They therefore retain the nonzero positive semidefinite residues and positive definite endpoints of the original realization. Factor each residue as $R_j=B_j^*B_j$, take the hidden block $H=\bigoplus_j t_j I_{\operatorname{rank}R_j}$, and stack the blocks $B_j$ to form $B$. Schur complementation over $I\mp H$ makes positivity at the two endpoints equivalent to strict contraction of the propagation block. The hidden eigenspaces for distinct poles are orthogonal, so this realization has minimum memory dimension $\sum_j\operatorname{rank}R_j$, constant across the entire isospectral family. [Response model in Chapter 14](ch14-624-channels-and-memory-rank.md#sec-ch14)
+
+The feasible values of $h$ form a closed interval, possibly a singleton. Positive semidefiniteness is a convex constraint, and $|h|\le\sqrt{q_0q_4}$. If a strict convex combination of two feasible matrices has a kernel vector, both matrices annihilate that vector. Their difference is a nonzero multiple of the invertible matrix $N$, so every interior point of a nondegenerate interval is positive definite. Both endpoints must be singular, since positive definiteness would extend the interval. Two factors with the same $G$ are related by an isometry of their images. At full rank the sign of $\det V$ determines whether the isometry preserves orientation. At lower rank it can be extended using the orthogonal complement to preserve orientation. The action of $SO(3)$ on Pauli vectors is the conjugation action of a single $SU(2)$ matrix on the ports. Thus there are two orbits of opposite orientation at every interior point and one orbit at each singular point.
+
+Take $1\le x<y<z$ and read $T=\operatorname{tr}(S(x)S(y)S(z))$ in a shared port frame. Write $P=D(x)D(y)D(z)$ and $W=(y-x)(z-x)(z-y)$, with the cyclic sum over $(x,y,z),(y,z,x),(z,x,y)$. Pauli multiplication and $e(u)^{\mathsf T}Ne(w)=(u-w)^2$ give
+$$
+\begin{aligned}
+(P/2)\operatorname{Re}T&=a(x)a(y)a(z)+
+ \sum_{\rm cyc}a(x)e(y)^{\mathsf T}G_0e(z)+Ch,\\
+C&=\sum_{\rm cyc}a(x)(y-z)^2>0,\\
+(P/2)\operatorname{Im}T&=W\det V.
+\end{aligned}
+$$
+At each clock to the right of the spectrum, $S$ is nonzero and positive semidefinite, and $D>0$, so $a>0$. The last line expands the oriented volume of the three vectors $Ve(w)$ using the Vandermonde determinant. The two components recover $h$ and $\det V$, respectively. With the exact unordered spectra and poles held fixed, absolute errors bounded by $\eta_{\rm re},\eta_{\rm im}$ in the two components give errors at most $P\eta_{\rm re}/(2C)$ in $h$ and $P\eta_{\rm im}/(2W)$ in $\det V$. The operator-norm error of the Gram matrix is $2|\delta h|$.
+
+For the worked example take $t_j=-1/2,0,1/2$, $a(w)=(3w^2-1/4)/32$, and $Q(w)=(w^2+1/4)^2/32^2$. Put $s=16384h$. The diagonal of $16384G$ is $(1,8-2s,16)$, and its only possibly nonzero off-diagonal entries are the two symmetric entries $s$. Positive semidefiniteness gives exactly $-4\le s\le4$. The jointly diagonal and non-jointly diagonal examples from Chapter 14 have $s=4,-4$, respectively. Their raw complex traces at $1,2,3$ are $741/1433600$ and $431/860160$. At the interior point $s=28/25$, take the two Gram factors
+$$
+Ve(w)=\frac1{128}\bigl(1+(28/25)w^2,\ \pm(12/5)w,\ (96/25)w^2\bigr)^{\mathsf T}.
+$$
+Every residue has spectrum $(0,1/16)$. Substituting $w=1,2,3$ in the triple-product formula gives $T=18321/35840000\pm i/8400000$. Recording just the real part or just the modulus therefore merges these two mirror responses. With residue $I/32$ at each pole instead, $Q=0$ and positivity forces $G=0$. Both endpoint Schur complements are $85I/96$. This strict contraction has a singleton set of feasible Gram matrices.
+
 ## D.3 Pure-State Radius on Three Sites and Minimum Rank on Four Consecutive Sites {#sec-ou-appd-three-site-radius}
 
 Fix positive coordinate probabilities $p_1,p_2,p_3$ on three sites of $\mathbb Z_d$, with zero probability elsewhere. Let $R$ be the smallest Euclidean distance from the uniform Fourier probability vector $u$ to a pure state's Fourier readout $q$ at these fixed probabilities. Label the edges around the triangle and set $A=\sqrt{p_1p_2}$, $B=\sqrt{p_2p_3}$, $C=\sqrt{p_3p_1}$. In a progression, site 2 is the midpoint. Write $T=\max(0,2\max(A,B,C)-A-B-C)$.

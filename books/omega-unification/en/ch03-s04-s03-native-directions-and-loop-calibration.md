@@ -371,6 +371,17 @@ The first equality follows from the radius inversion formula and the second from
 
 Write $\mathcal E=H^2+\xi^2-2$. At fixed $R$ the magnitude $|\mathcal E|$ is maximized by the symmetric split $p=1/2$, where $\xi=0$. For $R=1$ every split gives zero. If both ratios have absolute measurement error at most $\epsilon$, then $|\widehat{\mathcal E}-\mathcal E|\le 2\epsilon(H+|\xi|)+2\epsilon^2$. On the RH arc one has $H+|\xi|\le2$. For an artificially displaced off-line parameter the residual is suppressed by $|\rho|^{-2}$, so greater precision is needed at higher spectral frequencies to resolve the same horizontal displacement.
 
+`MODEL / ARGUED` The same radius also controls whether the clocks can agree throughout the trip. Use the symmetric split, the standard Hopf connection, and a homogeneous Berger metric with horizontal and vertical scales $a,b>0$. Both paths use $s=vt\in[0,\pi]$ at coordinate time $t$, so their planar speed is $Rv$. Starting from the same signed spinor, give each path its own continuous right-fiber angular velocity. Use the outer horizontal lift $h_O$ as the common reference and divide each complex overlap with $h_O$ by its modulus to obtain the phase reading. Require equal phase readings and equal accrued proper time at every instant. A strictly timelike schedule at a common positive constant speed exists exactly for $0<R<\sqrt3$. For a specified admissible speed and initial phase the controls are unique. The midpoint Hopf positions still distinguish the paths.
+
+Put $m=R^2$, $x=|\cos s|$, $B=1+m$, and $H_x=1+mx^2$. In the section $(1,z)/\sqrt{1+|z|^2}$, the phase $P$ between the two horizontal lifts is the argument of $1+\bar z_Oz_S$ plus the difference of the integrated connection terms. Write $X_r=-(b/a)\chi_r'$ for the rescaled derivative of the fiber angle $\chi_r$, $g=-(b/a)P'$, and $D=m(H_x^{-2}-B^{-2})$. Cancel the factor $(av)^2$ in the squared speeds. The two matching conditions then read $X_O-X_S=g$ and $g(X_O+X_S)=D$. For $g\ne0$ the controls are $X_O=(g+D/g)/2$ and $X_S=(-g+D/g)/2$. At fixed $g$, the error in the squared-speed deficit is amplified by exactly $1/(2|g|)$ in the maximum norm on the control pair.
+
+On the first half $d=-P'=m(1-x^2)/(BH_x)$. On the second half $N=1+mx e^{2is}$ satisfies $N\ne0$, and $P'=\operatorname{Im}(N'/N)-m/B-mx^2/H_x$ gives
+$$
+d=\frac{m(1-x)Q_m(x)}{BH_x|N|^2},\qquad
+Q_m(x)=1+5x+6x^2+2mx(1+x+x^2+x^3)-m^2x^2(1+x+2x^2).
+$$
+The polynomial $Q_m$ is concave in $m$, with $Q_0>0$ and $Q_3=(1-x)(1+12x+15x^2+12x^3)$. Thus for $0<m<3$, $d>0$ on the open arc and $D/d$ has endpoint limits $2m/(1+m)$ and $m/(3-m)$. The strict condition $av\sqrt{m/B^2+\max_s X_O^2}<1$ keeps the entire trip timelike. For $m>3$, $Q_m(0)=1$ while $Q_m(1)=4(3-m)(m+1)<0$, so the phase has a stationary point where $D>0$. At $m=3$ the open arc has no stationary point, but $(1-x)D/d\to6/5$. The required fiber angular velocity diverges on approach to the endpoint. The RH Cayley calibration gives $m=1$, inside the feasible range.
+
 ### How can we time the Hopf fiber? {#ou-native-fiber-clock-readouts}
 
 The Hopf map $H(q)=qi\bar q$ projects a whole fiber circle to one point. Fix the standard horizontal distribution and a horizontal length scale $a$, so the base sphere has radius $a/2$. How can we measure the fiber scale $b$? Starting at $1$, apply addresses $(15,6,6,10)$. Join successive signed spinors by short round great-circle arcs and traverse them all at the same metric speed $v>0$. The first two steps pass through $j$ to $-1$, tracing one great circle on the base in time $T_H=\pi a/v$. The last two steps return through $-i$ to $1$ while the base reading stays at $i$. With a homogeneous Berger metric their duration divided by $T_H$ equals $b/a$. [Paths and timings for three four-gate circuits](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-circuits)
@@ -390,6 +401,25 @@ p_*=\frac12\left[1-\frac1{\sqrt{a(a^2+a-1)}}\right].
 $$
 
 For $a\leq1$ the difference is positive at every interior split. The formula follows by inverting the unwrapped phase at $\pi$. At $a\downarrow1$ the unique fraction satisfies $p_*=a-1+O((a-1)^2)$. Thus the Cayley calibration of critical-line zeros gives equal traversal times and distinct projective transport for every nondegenerate single S-arc comparison.
+
+**The split threshold for matching phases and clocks throughout the trip (hand derivation).** In the calibration $R=1$ above, let $r=1-p$ and use the common planar arc length $s\in[0,\pi]$. The outer route follows $z_O=-e^{-is}$. The S-arc follows $z_S=-r-pe^{-is/p}$ and then $z_S=p+re^{i(s-\pi)/r}$, joining at $s_j=\pi p$. Both routes travel at the same constant speed $v>0$. Add continuously differentiable right phases $\chi_O,\chi_S$ to their standard Hopf horizontal lifts, starting with the same signed phase. At each instant read the normalized complex overlap against the outer horizontal lift. Let $P$ be the unwrapped angle between the two readings before these phase adjustments. With $N=1-e^{is}z_S$ and $A_R=\operatorname{Im}(\bar z_R z'_R)/(1+|z_R|^2)$, we have $P=\arg N+\int_0^s(A_O-A_S)\,du$. Since $|z_S|<1$ in the interior, $N$ has positive real part there, and the phase extends continuously to the endpoints.
+
+Use the [Berger calibration of the fiber clock](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-circuits) with horizontal scale $a$ and vertical scale $b$. Write $k=b/a$, $x_R=-k\chi_R'$, and $D=(1+|z_S|^2)^{-2}-1/4$. With metric $-dt^2+g_{a,b}$, two strictly timelike routes with matching phases and clocks at every instant satisfy
+$$
+g=-kP'=x_O-x_S,\qquad g(x_O+x_S)=D .
+$$
+The first equation uses the common coherent reference. The second follows by equating the proper clock rates and cancelling the common factor $(av)^2$. Since $D>0$ in the interior, one stationary point of the phase prevents a match. The derivative at the join has the sign of $f(p)=2\cos(\pi p)-1-(2p-1)^2$. The function $f$ has one root $p_c\approx0.304415514$ in $(0,1)$. For $p<p_c$ the derivative is positive at the join and negative near both endpoints. At $p=p_c$ it vanishes at the join.
+
+To show that $p>p_c$ suffices, set $\theta=s/p$ on the first arc and $\theta=(\pi-s)/r$ on the second. On both arcs write $x=\theta/2$, $H=2-4pr\sin^2x$, and let $C_L=r\cos(p\theta)+p\cos(r\theta)$. Cancelling positive factors in $P'=\operatorname{Im}(N'/N)+A_O-A_S$ gives the respective signs of $-P'$ as the signs of
+$$
+\begin{aligned}
+Q_L&=p+2rC_L/H-\sin((r-p)x)/\sin x,\\
+Q_R&=rH/2+(1-p\sin^2x)\sin((1+2r)x)/\sin x-p\cos((1+2r)x)\cos x .
+\end{aligned}
+$$
+Since $C_L\ge0$, we have $Q_L>0$ if $p\ge r$. For $p<r$, the ratio $C_L/H$ decreases and $\sin((r-p)x)/\sin x$ increases, so $Q_L$ is at least its positive value at the join. On the second arc, if $\cos((1+2r)x)>0$, then $Q_R\ge rH/2+r$. Otherwise $\sin((1+2r)x)/\sin x\ge\cos(\pi r)$ gives the affine lower bound $r(1-2pru)+(1-pu)\cos(\pi r)$ in $u=\sin^2x$. At $u=0,1$ its values are the positive $r+\cos(\pi r)$ and the positive value of $Q_R$ at the join, respectively. Thus $g$ is positive at every interior point.
+
+The unique matching rates are $x_O=(g+D/g)/2$ and $x_S=(-g+D/g)/2$. The ratio $D/(-P')$ tends to $1$ at the start and $1/2$ at the finish, so both rates extend continuously. When the constant speed is selectable, a sufficiently low speed makes both routes timelike. For a given speed the exact condition is $v<1/[a\sqrt{1/4+\max_s x_O^2}]$. For example, at the join for $p=1/3$, $P'=-2/65$ and $D=14/25$. At fixed $g$, an absolute error in $D$ is amplified by $1/(2|g|)$ in the maximum norm of the control pair. This amplification at the join diverges as the split approaches the threshold. The comparison retains the common coordinate clock, the entire proper clock, the terminal base point, and the coherent phase. Intermediate positions on the base sphere can still distinguish the routes.
 
 `ARGUED` A shutter can distinguish paths during one traversal by comparing tangent lines. Normalize the constant-speed trip to unit time. The outer route is a semicircle, while the two legs of the S-arc have radii $pR$ and $(1-p)R$, $0<p<1$. Shutters at $s,t$ record the cosine of twice the relative angle of their unoriented tangents. The outer route gives $\cos(2\pi(t-s))$. On the S-arc replace $t-s$ by $F(t)-F(s)$, where $F(t)=t/p$ up to the join and $F(t)=(1-t)/(1-p)$ thereafter.
 
@@ -613,7 +643,7 @@ If $t\to0$ with available scalar time $B\tau\to S<\infty$, the optimal average e
 $$
  \frac12\cos^2\!\left(\min\!\left\{\frac{S}{8K},\frac{\pi}{2}\right\}\right).
 $$
-Since $\tau/\theta\to4K$, for $S\ge4\pi K$ the feasible integer nearest $\pi/\theta$ yields a single record with error tending to zero. This is the critical scalar time for the ideal detector. At a finite rational preparation $0<t<1$, we have $e^{i\theta}=(1+it^2)/(1-it^2)\in\mathbb Q(i)$ and $0<\theta<\pi/2$. The only roots of unity in this field are $\pm1,\pm i$, so an exact half-turn is unattainable in any finite number of calls. The threshold describes the small-arc limit.
+Since $\tau/\theta\to4K$, for $S\ge4\pi K$ the integer in $\{1,\ldots,B\}$ nearest $\pi/\theta$ yields a single record with error tending to zero. This is the critical scalar time for the ideal detector. At a finite rational preparation $0<t<1$, we have $e^{i\theta}=(1+it^2)/(1-it^2)\in\mathbb Q(i)$ and $0<\theta<\pi/2$. The only roots of unity in this field are $\pm1,\pm i$, so an exact half-turn is unattainable in any finite number of calls. The threshold describes the small-arc limit.
 
 `MODEL / ARGUED` If each recorded bit flips independently with a fixed probability $0<\beta<1/2$, vanishing error requires and suffices that $B\tau\to\infty$. The direct failure probability is $\beta$, and the broken failure probability for a record of length $m$ is $\beta+(1-2\beta)\sin^2(m\theta/2)$. The relative entropy of the latter bit against the former is at most $(1-2\beta)^2\sin^4(m\theta/2)/[\beta(1-\beta)]$. Since $\sin^4 u\le u$ for $u\ge0$, the total relative entropy under any allocation is at most a constant times $B\theta$. Bounded scalar time thus precludes vanishing error. With diverging time, use the integer nearest $\pi/\theta$ for every record. Each costs asymptotically $4\pi K$ and their number can tend to infinity. The failure probabilities tend to $\beta$ and $1-\beta$, so the sample mean distinguishes the routes. These clock costs count traversal of the whole sides.
 
