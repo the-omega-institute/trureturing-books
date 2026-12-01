@@ -731,6 +731,21 @@ Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$
 
 To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
 
+## Can a scalar clock detect the order of two native right corners? {#ou-native-right-corner-order}
+
+Use the [rational right corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $q=(1,t,t,t^2)/(1+t^2)$ with $0<t<1$. Traverse $q,C_iq,C_kq,q$ along short great-circle arcs and call that closed path $A$. Exchanging $i$ and $j$ gives a second path $B$. On each loop the middle corner is right, because the overlaps on the legs are both $a=(1-t^2)/(1+t^2)$ and the direct overlap is $a^2$. Thus both concatenations $AB$ and $BA$ return to $q$ with exactly the same six successive logarithmic times, two copies of $(\tau,\tau,2\tau)$ for $\tau=-K\log a$. Any fixed abelian connection gives the same terminal holonomy for these two concatenations. This includes a fixed Hopf fiber phase. The record of elapsed times also gives the same phases at all six endpoints for a spectral clock using one common zero ordinate.
+
+`ARGUED` The round tangent frame resolves the order. At $q$ the unit normals to the two great two-spheres can be taken to be
+$$
+n_A=\frac{(-t^2,t,-t,1)}{1+t^2},\qquad n_B=\frac{(-t^2,-t,t,1)}{1+t^2}.
+$$
+Each normal is perpendicular to the three vertices of its triangle, so round transport fixes it. These choices of normal have scalar product $a^2$. Orienting both normals consistently with the two traversals gives $-n_A,n_B$ up to simultaneous reversal, whose scalar product is $-a^2$. On the orthogonal tangent plane each loop rotates by the spherical excess, of magnitude $\alpha=2\arctan(t^2)$ since the two perpendicular legs have half-angle tangent $t$. Write $R_A,R_B$ for the frame rotations. The relative rotation between $R_BR_A$ and $R_AR_B$ is a commutator up to inversion or conjugation. For rotations with half-angle sine $s$ about unit axes $n,m$, the scalar part of the lifted commutator is $1-2s^4(1-(n\cdot m)^2)$, as in the [frame comparison by reordered rotations](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension). Reversing the sign convention on either axis preserves this scalar. Hence for sufficiently small $t$ the principal angle of the difference is
+$$
+\kappa(t)=4\arcsin\!\left[\frac{t^4}{1+t^4}\sqrt{1-a^4}\right]
+=8\sqrt2\,t^5+O(t^7).
+$$
+It is positive at arbitrarily small rational scales. The fifth power comes from the product of two factors. The commutator compares two rotations of order $t^2$, and the sine between their axes is $\sqrt{1-a^4}=2\sqrt2\,t+O(t^3)$. The clock, the fiber phase and the frame are specified readouts of the same paths.
+
 ## Spatial curvature from frame comparisons
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
