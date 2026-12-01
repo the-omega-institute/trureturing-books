@@ -616,6 +616,49 @@ $$
 
 进度寄存器也可由同一试次的门前位置直接驱动。设单位图中的外半圆和 S 弧都从左端向右端行进。两弧并集上，位置 $z\ne0$ 的共同弧长进度为 $T(z)=\arccos(-\Re z/|z|)/\pi$，在原点取 $T(0)=1/2$。当两次进度相差 $a\le1/2$ 时，两路任选真位置之间的最小弦距恰为 $\sin(\pi a)$。若测得的位置有欧氏误差 $\sigma<1/2$，可取误差圆盘内所有可行弧点的进度中点。每次的最坏进度误差恰为 $\arcsin(2\sigma)/(2\pi)$。把它送入素数二窗后，两份原始窗读数的误差各为 $\epsilon$ 时，共报允许的进度差至多为 $\arcsin(2\sigma)/\pi+2\epsilon/B$。例如位置误差为 $0.01$ 时，窗读数每份仍可容许 $1.01145\times10^{-5}$ 的误差，同时保持 $1/90$ 的进度分辨率。传感器使用已标定的门前平面图，交给姿态仪的只有进度标量。[两条弧的距离公式与位置误差预算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298589778)
 
+### 逐顶点同读的原生门词 {#ou-native-closed-vertex-readings}
+
+`CERT` 在[克利福德–霍普夫几何与六素数寄存器](https://github.com/the-omega-institute/trureturing-books/blob/f464d19f12437e14b3bd2bffcf911bb4d237a85d/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的 $64$ 个双侧门上固定实验室标架，要求六个卦爻符号的分量和分别为零。每一符号给出定角生成元的一个分量，因此符号和检验两侧各自的一阶闭合。用加倍四元数坐标从单侧状态 $(0,1)$ 出发，对每个 $a\in\{\pm1\}^3$ 将 $(s,Q)$ 推到 $(s+a,u_aQ)$。闭合深度 $0,2,4,6$ 的带符号端点数依次为 $1,1,15,24$。四门端点的实部均非负。所有奇数深度的符号和均非零。相反的带符号动作要在所有输入上有相同的射影作用，至少需四门。到达 $-I$ 或指定双提升 $(-1,-1)$ 至少需六门。
+
+在带符号制备 $1$ 上依次应用 $(13,715,2310,42)$ 或 $(195,429,154,70)$。两词提升分别为 $(-k,-j)$ 与 $(k,-j)$，故带符号末旋子分别为 $i$ 与 $-i$。等距变换 $x+yi+zj+wk\mapsto x-yi-wj+zk$ 对应五个顶点并保持全部两两重叠。相邻重叠均为 $1/2$，故带符号短弧逐段等长，且对数时间同为 $4K\log 2$。两词在各顶点的 $i$ 轴霍普夫读数均为 $(i,-j,i,-k,i)$。两词第一段短弧中点的读数分别为 $(2i-2j\pm k)/3$。[端点递推、顶点精确复算与独立评审](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300158587)
+
+`ARGUED` 每段正重叠短弧加一个中点读数，即可恢复此制备的带符号轨迹。所有顶点都是带符号 Hurwitz 单位。给定起点 $p$，有相同 $i$ 轴霍普夫读数的两个候选端点只差右相位 $\{1,-1,i,-i\}$。若霍普夫读数与起点相同，正重叠迫使端点就是 $p$。在移动的一段上，两个正重叠候选的相对四元数为 $r=(1+ai+bj+ck)/2$ 和 $r(-ai)$，其中 $a,b,c\in\{\pm1\}$。$1$ 与 $r$ 的中点霍普夫读数为
+
+$$
+\tfrac23 i+\tfrac{ab+3c}{6}j+\tfrac{ac-3b}{6}k .
+$$
+
+第二候选使绝对值为 $1/3$ 的横向分量换号，其余两个分量相同。左乘 $p$ 将两读数共同旋转，故候选中点相距 $2/3$。顶点读数都是带符号坐标轴，最小距离为 $\sqrt2$。欧氏读数误差小于 $1/3$ 时，逐段选最近候选即可恢复。上述两词有四对相距 $2/3$ 的中点读数，在允许报告值落在环境欧氏空间时达到该误差阈值。
+
+`ARGUED` 精确恢复可推广至任意已知带符号单位制备。对原生门 $q=u_ap\bar u_b$，若 $h_i(q)=h_i(p)$，则 $r=\bar p q=w+xi$。由 $ru_b=\bar p u_ap$ 的实部得 $w-b_1x=1$。单位圆与正重叠 $w>0$ 迫使 $r=1$。移动弧的 $p,q$ 在右乘的复数域 $\mathbb R+\mathbb R i$ 上线性独立。霍普夫读数相同的另一候选形如 $qc$，其中 $c$ 是单位右相位。两个短弧中点同读给出 $p+qc=(p+q)d$，非零复数 $d$ 吸收了归一化因子。线性独立迫使 $c=d=1$。从已知制备逐段递推即可恢复带符号轨迹。若测量体对角轴 $(i+j+k)/\sqrt3$，制备 $1$ 上的地址 $165$ 与 $455$ 产生不同的正重叠端点，但两条弧上的霍普夫读数各处相同。若用零点谱制备这些门词，还须以经典 RH 为输入，并验证制备规则能够依序实现这些地址。[任意制备的推导、独立复核与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300298124)
+
+### 两处局部直角的时钟与输运联合读数 {#ou-two-local-right-turn-transport}
+
+`ARGUED` 在带符号单位旋子球 $S^3$ 上，设三段角长 $a_i\in(0,\pi/2)$，记 $s_i=\cos a_i$、$t_i=\sin a_i$。令 $g=q_0\cdot q_3$、$d=\arccos g$、$r=g-s_1s_2s_3$，并记 $D=\det(q_0,q_1,q_2,q_3)$。当两处相邻转角为直角时，首末余向量 $q_0-s_1q_1$ 和 $q_3-s_3q_2$ 都垂直于中间平面。在由 $q_1,q_2$ 和环境定向确定的正交补内，其有向夹角 $\theta$ 满足
+
+$$
+\left(\frac{r}{t_1t_3},\frac{D}{t_1t_2t_3}\right)=(\cos\theta,\sin\theta).
+$$
+
+固定腿长时，取中间平面的正交标架、归一化的首端余向量及其正向补向量，即可按该对读数恢复四个顶点。每个单位圆点对应一个有序 $SO(4)$ 轨道。对数钟相等时 $r=0$，而 $|D|$ 最大。$D=0$ 时路线恰为秩三，$r=\pm t_1t_3$。
+
+沿三段前进，再沿直接短弧返回，采用上一节的横向交换读数 $\chi$。全区间的精确式为
+
+$$
+\chi=\frac{D}{2\sin d}\left(1+\frac{r}{(1+s_1)(1+s_3)}\right).
+$$
+
+为计算该读数，写 $J_i=(q_{i-1}+q_i)q_i^\top/(1+s_i)$，逐段输运为 $I-J_i$。设线性泛函 $\mathcal L(ab^\top)=\det(q_0,q_3,b,a)$。直接回程沿 $q_0+q_3$ 的修正在 $\mathcal L$ 中消失，故 $2\sin d\,\chi=\mathcal L[(I-J_3)(I-J_2)(I-J_1)]$。令 $A=1+s_1$、$B=1+s_2$、$C=1+s_3$。展开后 $-J_2,J_2J_1,J_3J_1,-J_3J_2J_1$ 的收缩依次为 $D/B,s_2D/B,(g+s_2s_3)D/(AC),-s_2s_3D/C$，其余项含重复列。求和即得公式。由于 $|r|\le t_1t_3<(1+s_1)(1+s_3)$，$\chi$ 与 $D$ 同号。已知 $r$ 时，$\chi$ 的一位符号就区分两种镜像，有向体积为零时只剩一种。
+
+短等长弧给出反演误差的精确量级。令 $0<a_1=a_2=a_3=a\le\pi/6$，记 $s=\cos a,t=\sin a$ 及 $(x,y)=(\cos\theta,\sin\theta)$。有 $g=s^3+t^2x$ 和 $\chi=t^2 f_a(x)y$，其中
+
+$$
+f_a(x)=\frac{1+[(1-s)/(1+s)]x}{2\sqrt{(\rho-x)(1+s^3+t^2x)}},\qquad
+\rho=\frac{1+s+s^2}{1+s}.
+$$
+
+在该角长范围内，$f_a$ 有统一正下界，$f_a,f_a'$ 一致有界。先用 $g$ 求 $x$，再用 $\chi$ 求 $y$，得到读数对的距离与 $t^2$ 倍单位圆弦距同阶。$g$ 有统一正下界，故以直接对数钟替代 $g$ 仍有同一阶。反演增益为 $a^{-2}$ 量级，取相同的 $x$ 和相反的非零 $y$ 即达到该量级。[四段路径的 Gram 计算](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
 ## 同一原生钟时的有理求积 {#ou-app-exact-native-prefix-cubature}
 
 这里的前缀、闭路时钟和标架分布沿用[同钟原生前缀标定](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration)。 [两步混合](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)给出有理闭路对 $g,h$、平均算子 $P$、两步范数 $q$ 与覆盖指数 $\beta$。[有限标架检验](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame)给出带限空间的矩条件。

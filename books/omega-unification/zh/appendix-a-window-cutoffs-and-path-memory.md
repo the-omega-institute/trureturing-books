@@ -153,6 +153,33 @@ $$
 
 对同一三角窗的全谱读数，可取 $L=\max(4c,D_Q-E_Q)$、$U=D_Q+E_Q$。谱和所需的非平凡零点实部由[已冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出。共同漂移模型中的可行增益区间沿用上节的归一化和截断界。 [参考读数的完整推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305963790)
 
+### 从三项读数反演精确的概率区间 {#ou-common-offset-probability-inversion}
+
+设观测值为 $z_0,z_1,z_R$，分别对应两项参考与路线。令 $u=z_R-z_0$、$v=z_1-z_R$、$z=u+v$。这两个差值确定了共同平移下的读数等价类。写 $x=pD$、$y=(1-p)D$，再令
+$$
+\begin{aligned}
+x_0&=\max(0,u-\delta_0-\delta_R),& x_1&=u+\delta_0+\delta_R,\\
+y_0&=\max(0,v-\delta_1-\delta_R),& y_1&=v+\delta_1+\delta_R,\\
+d_0&=\max(L,z-\delta_0-\delta_1),& d_1&=\min(U,z+\delta_0+\delta_1).
+\end{aligned}
+$$
+共同偏置须同时落在以 $z_0,z_R-x,z_1-x-y$ 为中心的三个误差区间。两两相交恰等价于 $x\in[x_0,x_1]$、$y\in[y_0,y_1]$、$d_0\le x+y\le d_1$。所以三段区间都须非空，且 $[x_0+y_0,x_1+y_1]$ 必须与 $[d_0,d_1]$ 相交。
+
+若这些条件成立，令
+$$
+(x_-,y_+)=(\max(x_0,d_0-y_1),\min(y_1,d_1-x_0)),\qquad
+(x_+,y_-)=(\min(x_1,d_1-y_0),\max(y_0,d_0-x_1)).
+$$
+第一点同时取到最小 $x$ 与最大 $y$。若 $x_-=x_0$，它的坐标和恰为 $\min(x_0+y_1,d_1)\ge d_0$。否则 $y_+=y_1$，坐标和恰为 $d_0$。交换两个坐标可验证第二点。因此 $p=x/(x+y)$ 的可行区间精确为 $[x_-/(x_-+y_+),\,x_+/(x_++y_-)]$。两端都可达，两点之间的线段给出所有中间概率。
+
+将此区间与给定射影报告和比较器下每条路线的概率区间相交。只有一项相交时便可识别路线。两项相交时，同一组三项读数与两种路线都相容。若交集全为空，则这组报告与模型不相容。例如 $z_0=0,z_1=1,z_R=1/4$、已知 $D=1$、$\delta_0=0$、$\delta_1=\delta_R=1/16$，精确区间为 $[3/16,5/16]$。若丢掉 $x+y=1$，则区间扩大为 $[3/17,1/3]$。 [概率反演的闭式推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306276657)
+
+在 $p$ 可取遍 $[0,1]$ 的标定模型中，记 $c_*=\min(a,b)$、$m_*=\min(T,|a-b|)$。同一组三项读数可容纳的最大概率差为
+$$
+J=\min\{1,(c_*+m_*)/(L+m_*)\}.
+$$
+给定间隔 $h=q-p$，若 $a\le b$，共报条件的右端为 $a+pm_*$，在 $p=1-h,q=1$ 达到最大。若 $b\le a$，右端为 $b+(1-q)m_*$，在 $p=0,q=h$ 达到最大。两种情形都给出 $(L+m_*)h\le c_*+m_*$。当 $J>0$ 时，可在 $h=J$ 用前面的中点方法构造共报。$J=0$ 时，每个非空区间都是单点。因此可行概率区间的最大长度恰为 $J$。用区间中点估计，最坏绝对误差为 $J/2$。当同一报告允许相差 $J$ 的两种概率时，任何估计在其中至少一种情形下的误差都达到或超过 $J/2$。三项误差上限均为 $\delta$ 时，最坏误差恰为 $\min(1/2,2\delta/L)$。具体路线的相位区间还会限制可取概率。 [最大误差及达到上界的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306627380)
+
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部均为 $1/2$。取其正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
