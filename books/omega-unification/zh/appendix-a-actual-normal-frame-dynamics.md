@@ -235,7 +235,7 @@ $$
 
 ## 等时钟块时刻的实际有符号中心转移 {#ou-actual-central-transfer}
 
-`ARGUED` 采用[相干环路实验](appendix-a-actual-body-transport.md#ou-waist-central-refinement)的两条有理腰部路径，公共给定法线钟时长为 $\tau>0$。两者的终点位置、标量时长和终端投影切标架相同。令随路径携带的相干中心状态为 $\sigma\in\{-1,1\}$，中心符号为 $\chi$ 的路径使其更新为 $\sigma\mapsto\chi\sigma$。从完整临界零点 Poisson 出现律选取持续的绝对纵坐标 $\Lambda$，条件负号路径概率指定为
+`ARGUED` 采用[相干环路实验](appendix-a-actual-body-transport.md#ou-waist-central-refinement)的两条有理腰部路径，共同法线钟时长为 $\tau=2\log(625/63)$。两者的终点位置、标量时长和终端投影切标架相同。令随路径携带的相干中心状态为 $\sigma\in\{-1,1\}$，中心符号为 $\chi$ 的路径使其更新为 $\sigma\mapsto\chi\sigma$。从完整临界零点 Poisson 出现律选取持续的绝对纵坐标 $\Lambda$，条件负号路径概率指定为
 
 $$
 p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
