@@ -735,6 +735,20 @@ The first term comes from area normalization. The second is $H$ times the mean d
 
 If $H,\epsilon>0$ and the triangle fits inside the chart, the minimizing leg size is $h_*=[4\epsilon/(CH)]^{1/3}$. Smaller right turns eventually increase the noise term. Inferring a regional potential error from this local curvature component also requires observations at the other positions and orthogonal planes throughout the region.
 
+<a id="ou-native-finite-height-prime-alias"></a>
+
+**Can a finite table of zeros distinguish a central scale of exactly $\log2$ from a nearby one?** `ARGUED` Read two settings of the [detuning scan](#ou-native-echo-prime-detuning), $v=0,\pi/2$. Label a center by $X=e^u$, write $P_X$ for the vector of the two height-limit readings and set $s=2/(3\pi)$. At $X=2$ the vector is $(A+B,-sB)$ with $A=\log2,\ B=\log2/\sqrt2$. Among the **limiting** vectors, the closest competitor to $P_2$ is $P_3$. If only multiplier $2$ or $\sqrt2$ contributes, or all routes are silent, the second reading is nonnegative. If only multiplier $3$ contributes, the readings are $(t,-st)$. Getting within $0.03$ in the first coordinate requires $t>1.15$, putting the second coordinate more than $0.13$ away. When [both integer routes contribute](#ou-native-joint-prime-clock), $X=m$ is an integer prime power. For $m\ge4$ the first reading is at most $2(\log m)(1+m^{-1/2})/m\le3\log4/4$. The remaining candidate, $m=3$, differs from the target by about $0.0280120,0.0142758$ in the two coordinates. With separate equal absolute error allowances on these raw readings, the sharp decision radius is half the first difference, about $0.0140060$. At that radius the midpoint is compatible with either vector.
+
+For the finite table use $R_T(X,v)=(2\pi N(T)/T)(\overline H(T;\log X+v/T)-6)$. At $T=10000$, interval summation of the $10142$ positive ordinates at the [stated table precision](#ou-native-echo-landau-prime-clock) gives $1.17710,-0.10821$ for $X=2$ at $v=0,\pi/2$, and $1.17710,-0.10823$ for $X=2+10^{-8}$, rounded to five decimal places. Both pairs are within $0.00618$ of $P_2$ in maximum coordinate distance.
+
+Why does the second center fall inside the same radius? For every integer $T\ge2$, the rational noninteger $X_T=2+T^{-2}$ has nonintegral square and cube, and $X_T^{\sqrt2}$ is transcendental. Holding this center fixed while taking the height limit gives two zero readings. At height $T$ itself, however, $|\cos x-\cos y|\le|x-y|$ and $\gamma\le T$ give
+$$
+|R_T(X_T,v)-R_T(2,v)|
+\le 4\pi N(T)(5+\sqrt2)\log(X_T/2)
+\le 2\pi(5+\sqrt2)N(T)/T^2 \longrightarrow 0 .
+$$
+The estimate is uniform in the common detuning $v$. As the table grows, a new center with no prime-power resonance can reproduce the resonant center's finite readings to increasing accuracy. Applying the separation radius of the limiting vectors at finite height requires an error bound covering the candidate centers.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
