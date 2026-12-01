@@ -1,9 +1,12 @@
 /* OMEGA//UNIFY · OMEGA 统一交互实验室 · the Omega Unification laboratory (Chapters 1, 7, 12, 13, 14)
-   One object, the 19-point Behrend shell x² + y² + z² = 867 = 3·17², read five ways:
+   One object, the 19-point Behrend shell x² + y² + z² = 867 = 3·17², read six ways:
      shell   (kit.solid) the shell turned so that the pole (17, 17, 17) is on top: the pole and six orbits of the cyclic
              shift of coordinates, the chord arcs d² = 12, 244, 724, 804, and the current triad with its Gram
              determinant det G₃ = det(a, b, c)²/867³ and its signed solid angle Ω; the rail is the dual-clock time t,
              and the clock beads sit at the fractions φ/2π of the 724 and 804 arcs, (φ₁, φ₂) = t·(θ₇₂₄ − θ₂₄₄, θ₈₀₄ − θ₂₄₄);
+     pairs   (2D) the whole shells x² + y² + z² = 3u², u = 15, 17, 41, on the unit sphere seen along the pole, with their
+             closest pairs found by integer comparison, and the least squared chord over R on a number line against the
+             open window (8/675, 24/1681) of the bundled certificate; the rail is the squared-chord cutoff τ;
      gap     (2D) the spectra of the magnetic Laplacians H_q(φ₁, φ₂), q ∈ {1, 2, −3, −4, 6}, block by block in the three
              characters of the cyclic shift; the amber spectral cut Λ and the site-variance cut T; the rail is t;
      bands   (2D) the three height bands of the certificates and the bracket of 2³⁵F₇ from six input cells, computed
@@ -503,24 +506,102 @@
   }
   const CONNECT = CLASSES.find((d) => chordGraph(d).comps === 1);
 
+  /* ---------- 6. whole shells x² + y² + z² = 3u²: every nonnegative integer point and the closest pairs ---------- */
+  /** All nonnegative integer points of x² + y² + z² = R in lexicographic order (z² is compared with an integer). */
+  function shellPoints(Rs) {
+    const out = [];
+    for (let x = 0; x * x <= Rs; x++)
+      for (let y = 0; x * x + y * y <= Rs; y++) {
+        const r = Rs - x * x - y * y,
+          z = Math.round(Math.sqrt(r));
+        if (z * z === r) out.push([x, y, z]);
+      }
+    return out;
+  }
+  const sq3 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  /** The whole shell R = 3u²: its sites, every pair with its squared chord (an integer), the least one found by integer
+      comparison, the closest pairs, and the least squared chord over R as a reduced fraction. */
+  function wholeShell(u) {
+    const Rs = 3 * u * u,
+      sites = shellPoints(Rs),
+      pairs = [];
+    let least = Infinity;
+    for (let i = 0; i < sites.length; i++)
+      for (let j = i + 1; j < sites.length; j++) {
+        const d = sq3(sites[i], sites[j]);
+        pairs.push({ i, j, d });
+        if (d < least) least = d;
+      }
+    const closest = pairs.filter((p) => p.d === least).map((p) => [p.i, p.j]);
+    return { u, R: Rs, sites, pairs, least, closest, min: frac(least, Rs), unit: sites.map((p) => scale(p, 1 / Math.sqrt(Rs))) };
+  }
+  const PSHELLS = [15, 17, 41].map(wholeShell);
+  const PSHELL = (u) => PSHELLS.find((s) => s.u === u) || PSHELLS[1];
+  if (PSHELLS.map((s) => s.sites.length).join() !== '28,19,43' || !PSHELLS.every((s) => s.sites.some((p) => p[0] === s.u && p[1] === s.u && p[2] === s.u))) throw new Error('x² + y² + z² = 3u² must have 28, 19, 43 points with the diagonal point for u = 15, 17, 41');
+  // the open window of the bundled certificate (not checked by the page); the page compares the three examples with it
+  const PWIN = [frac(8, 675), frac(24, 1681)];
+  const placeOf = (q) => {
+    const a = cmp(q, PWIN[0]),
+      b = cmp(q, PWIN[1]);
+    return a > 0 && b < 0 ? 'inside' : a === 0 ? 'left' : b === 0 ? 'right' : 'outside';
+  };
+  const ORDERED = cmp(PSHELLS[0].min, PSHELLS[1].min) < 0 && cmp(PSHELLS[1].min, PSHELLS[2].min) < 0;
+  /** u = 34 = 2·17: every point of the shell is twice a point of u = 17, and d²/R is the same. */
+  const SCALED = (() => {
+    const s = wholeShell(34),
+      base = PSHELL(17),
+      halves = new Set(base.sites.map((p) => p.join()));
+    const doubled = s.sites.length === base.sites.length && s.sites.every((p) => p.every((v) => v % 2 === 0) && halves.has(p.map((v) => v / 2).join()));
+    return { u: 34, R: s.R, sites: s.sites.length, least: s.least, min: s.min, doubled, same: cmp(s.min, base.min) === 0 };
+  })();
+  /** The squared-chord cutoff τ = n/10⁶ of the rail, n a whole number; a pair is within τ when d²·10⁶ ≤ n·R. */
+  const SR0 = 11000,
+    SR_UNIT = 1e6,
+    SR_LO = SR0 / SR_UNIT,
+    SR_HI = 0.015;
+  const tauNumOf = (t) => SR0 + Math.round(100 * t);
+  const tauText = (n) => (n / SR_UNIT).toFixed(6);
+  const within = (s, d, n) => d * SR_UNIT <= n * s.R;
+  const litCount = (s, n) => s.pairs.reduce((c, p) => c + (within(s, p.d, n) ? 1 : 0), 0);
+  /** The unit sphere seen along the pole: the components along E1 and E2 (the memory card draws the same projection). */
+  const flat = (v) => [dot(v, E1), dot(v, E2)];
+  const OCTANT = [
+    [
+      [1, 0, 0],
+      [0, 1, 0]
+    ],
+    [
+      [0, 1, 0],
+      [0, 0, 1]
+    ],
+    [
+      [0, 0, 1],
+      [1, 0, 0]
+    ]
+  ];
+
   /* ---------- state, cards, rails ---------- */
-  const SCENES = ['shell', 'gap', 'bands', 'ladder', 'memory'];
+  const SCENES = ['shell', 'pairs', 'gap', 'bands', 'ladder', 'memory'];
   const G1 = 14.134725141734694,
     G3 = 25.010857580145689;
   const RAILS = {
     shell: { max: 50, rate: 4.2, step: 0.5, rangeStep: 'any' },
+    // τ = 0.011 + t/10⁴: the rail runs τ from 0.011 to 0.015
+    pairs: { max: 40, rate: 8, step: 0.5, rangeStep: 'any' },
     gap: { max: 50, rate: 6, step: 0.5, rangeStep: 'any' },
     bands: { max: BITS1 - BITS0, rate: 3, step: 1, rangeStep: '1' },
     ladder: { max: MMAX - M0, rate: 32, step: 1, rangeStep: '1' },
     memory: { max: DMAX, rate: 520, step: 4, rangeStep: '4' }
   };
-  const STILL = { shell: G1, gap: G3, bands: 44 - BITS0, ladder: 105 - M0, memory: DMAX };
+  // the closest-pair card parks at τ = 0.0148, past 24/1681 and short of every next squared chord of the three shells
+  const STILL = { shell: G1, pairs: 38, gap: G3, bands: 44 - BITS0, ladder: 105 - M0, memory: DMAX };
   const TRIADS = { clock: [POLE, 0, 7], inner: [6, 7, 8], mirror: [POLE, 6, 11] };
-  const FRESH = { hl: 'clocks', triad: TRIADS.clock, free: false, f1: 0, f2: 0, charge: 'all', cut: 'compare', lambda: 9, stiff: 0.01, exact: true, weights: 'free' };
+  const FRESH = { hl: 'clocks', triad: TRIADS.clock, free: false, f1: 0, f2: 0, shellU: 17, win: 'cert', charge: 'all', cut: 'compare', lambda: 9, stiff: 0.01, exact: true, weights: 'free' };
   const copy = (o) => JSON.parse(JSON.stringify(o));
   const state = { ...copy(FRESH), scene: 'shell', at: { ...STILL } };
   const PRESETS = {
     'shell-clocks': { scene: 'shell', play: true, still: STILL.shell, set: { hl: 'clocks', triad: TRIADS.clock } },
+    'closest-pair': { scene: 'pairs', play: true, still: STILL.pairs, set: { shellU: 17, win: 'cert' } },
     'three-gen-gap': { scene: 'gap', play: true, still: STILL.gap, set: { charge: 'all', cut: 'compare', lambda: 9 } },
     'clock-bands': { scene: 'bands', play: true, still: STILL.bands, set: { stiff: 0.01, exact: true } },
     'winding-ladder': { scene: 'ladder', play: true, still: STILL.ladder, set: { weights: 'free' } },
@@ -536,6 +617,20 @@
 
   function compute() {
     switch (state.scene) {
+      case 'pairs': {
+        const n = tauNumOf(state.at.pairs);
+        return {
+          scene: 'pairs',
+          t: state.at.pairs,
+          tau: n / SR_UNIT,
+          tauNum: n,
+          u: PSHELL(state.shellU).u,
+          win: state.win,
+          shells: PSHELLS.map((s) => ({ u: s.u, R: s.R, sites: s.sites.length, pairs: s.pairs.length, least: s.least, min: s.min, closest: s.closest.map(([i, j]) => [s.sites[i], s.sites[j]]), lit: litCount(s, n), on: within(s, s.least, n), place: placeOf(s.min) })),
+          ordered: ORDERED,
+          scaled: SCALED
+        };
+      }
       case 'gap': {
         const [f1, f2] = gapPhases(),
           spec = CHARGES.map((q) => spectrum(q, f1, f2)),
@@ -744,7 +839,7 @@
   const LMAXY = 24;
   const uOf = (v) => (v <= 7 ? (0.22 * Math.max(0, v)) / 7 : v <= 11.5 ? 0.22 + (0.56 * (v - 7)) / 4.5 : 0.78 + 0.22 * Math.min(1, (v - 11.5) / (LMAXY - 11.5)));
   const vOfU = (u) => (u <= 0.22 ? (7 * u) / 0.22 : u <= 0.78 ? 7 + (4.5 * (u - 0.22)) / 0.56 : 11.5 + ((LMAXY - 11.5) * (u - 0.78)) / 0.22);
-  const frame = { scene: null, g: null, g2: null, anchor: null };
+  const frame = { scene: null, g: null, g2: null, anchor: null, discs: null };
   /** Two panels of the canvas, side by side on a wide stage, one above the other on a narrow one. */
   function split(r, share = 0.56) {
     const wide = r.W > 1.2 * (r.bottom - r.top) && r.W > 560;
@@ -970,6 +1065,164 @@
     WORLD.forEach((p, i) => g2.dot(p[0], p[1], i === POLE ? P.ink : P.ink, i === POLE ? 4.2 * w : 3.2 * w));
   }
 
+  /* the closest-pair card: three unit spheres seen along the pole above, the number line of d²/R below */
+  const PAIR_DASH = [[5, 3], [], [1.5, 3]];
+  /** Width of a canvas text (the _{…} and ^{…} markers dropped), to keep a label inside the stage. */
+  const textWidth = (g, str, size, face) => {
+    g.ctx.font = `${size}px ${face === 'body' ? TRV.fonts.body : TRV.fonts.data}`;
+    return g.ctx.measureText(String(str).replace(/[_^]\{([^{}]*)\}/g, '$1')).width;
+  };
+  /** A text at (x, y) of a chart, moved sideways as little as needed to stay 4px inside the canvas. */
+  function label(g, x, y, str, color, s) {
+    const size = s.size || 10,
+      face = s.face || 'data',
+      align = s.align || 'center',
+      wpx = textWidth(g, str, size, face),
+      left = align === 'center' ? wpx / 2 : align === 'right' ? wpx : 0,
+      right = align === 'center' ? wpx / 2 : align === 'left' ? wpx : 0,
+      px = clamp(g.X(x) + (s.dx || 0), 4 + left, Math.max(4 + left, g.W - 4 - right));
+    g.text(g.invX(px), y, str, color, { align, size, face });
+  }
+  /** A triangle with its tip at (x, y) of a chart, pointing down: filled once the squared-chord cutoff has reached it. */
+  function tip(g, x, y, size, color, filled) {
+    const c = g.ctx,
+      px = g.X(x),
+      py = g.Y(y);
+    c.save();
+    c.beginPath();
+    c.moveTo(px, py);
+    c.lineTo(px - size * 0.62, py - size);
+    c.lineTo(px + size * 0.62, py - size);
+    c.closePath();
+    c.strokeStyle = c.fillStyle = color;
+    c.lineWidth = 1.4;
+    c.lineJoin = 'round';
+    if (filled) c.fill();
+    else c.stroke();
+    c.restore();
+  }
+  function drawPairs(m, r) {
+    const span = r.bottom - r.top,
+      wide = r.W >= 560,
+      lineH = clamp(span * 0.32, 72, 104),
+      bottomA = r.bottom - lineH - 6,
+      cw = (r.right - r.left - 16) / 3,
+      lab = wide ? 30 : 16,
+      w = THICK();
+    frame.discs = [];
+    PSHELLS.forEach((s, k) => {
+      const rect = [r.left + k * (cw + 8), r.top, r.left + k * (cw + 8) + cw, bottomA],
+        cur = s.u === m.u;
+      frame.discs.push({ u: s.u, box: rect });
+      const g = kit.plot(cv, { x: [-0.74, 0.74], y: [-0.86, 0.62], equal: true, pad: padOf(r, rect, [3, 3, lab, 3]), clear: k === 0, minHeight: 30 });
+      // the edge of the nonnegative octant: three quarter great circles
+      for (const [a, b] of OCTANT)
+        g.line(
+          range(25).map((i) => flat(slerp(a, b, i / 24))),
+          P.ink,
+          { width: w, alpha: 0.3 }
+        );
+      // every pair within τ as a great-circle arc: the closest pairs bold, any other thin
+      for (const p of s.pairs) {
+        if (!within(s, p.d, m.tauNum)) continue;
+        const best = p.d === s.least;
+        g.line(
+          range(9).map((i) => flat(slerp(s.unit[p.i], s.unit[p.j], i / 8))),
+          P.cyan,
+          { width: (best ? 3.2 : 1.2) * w, alpha: best ? 1 : 0.6 }
+        );
+      }
+      for (const v of s.unit) {
+        const [x, y] = flat(v);
+        g.dot(x, y, P.ink, 2.2 * w);
+      }
+      if (m.shells[k].on)
+        for (const [i, j] of s.closest)
+          for (const v of [s.unit[i], s.unit[j]]) {
+            const [x, y] = flat(v);
+            g.dot(x, y, P.cyan, 3.1 * w);
+          }
+      g.text(0, g.y1, `u = ${s.u}`, cur ? P.amber : P.ink, { align: 'center', dy: wide ? -21 : -8, size: 11, face: 'data' });
+      if (wide) g.text(0, g.y1, `R = ${s.R} · ${s.sites.length} ${L('点', 'sites')}`, P.dim, { align: 'center', dy: -7, size: 9.5, face: 'data' });
+      // the current shell: an amber frame
+      if (cur) {
+        const c = g.ctx;
+        c.save();
+        c.strokeStyle = P.amber;
+        c.globalAlpha = 0.85;
+        c.lineWidth = 1.5;
+        c.strokeRect(rect[0] + 0.75, rect[1] + 0.75, rect[2] - rect[0] - 1.5, rect[3] - rect[1] - 1.5);
+        c.restore();
+      }
+    });
+    drawWindow(m, r, [r.left, r.bottom - lineH, r.right, r.bottom]);
+  }
+  /** The number line of d²/R: the three shells as triangles, the open window of the certificate, the squared-chord cutoff.
+      Its rows are laid out in pixels from the axis (62px in all: the caption, the shell names, the triangles, the band,
+      the fractions), centred in the panel. */
+  function drawWindow(m, r, rect) {
+    const g = kit.plot(cv, { x: [SR_LO, SR_HI], y: [0, 1], pad: padOf(r, rect, [18, 18, 2, 2]), clear: false, minHeight: 62 }),
+      w = THICK(),
+      axis = g.pt + Math.max(0, (g.ih - 62) / 2) + 42,
+      at = (dpx) => g.invY(axis + dpx),
+      AX = at(0),
+      lo = fval(PWIN[0]),
+      hi = fval(PWIN[1]),
+      xs = m.shells.map((s) => fval(s.min));
+    frame.g = g;
+    const bar = (x, a, b, color, s) =>
+      g.line(
+        [
+          [x, at(a)],
+          [x, at(b)]
+        ],
+        color,
+        s
+      );
+    // the axis, a tick every 0.001
+    g.line(
+      [
+        [SR_LO, AX],
+        [SR_HI, AX]
+      ],
+      P.ink,
+      { width: w, alpha: 0.55 }
+    );
+    for (let k = 0; k <= 4; k++) bar(SR_LO + k / 1000, -4, 4, P.ink, { width: 1, alpha: 0.45 });
+    label(g, SR_LO, at(14.5), 'd²/R', P.dim, { align: 'left', size: 9.5 });
+    // the open window: a violet band with hollow ends
+    if (m.win === 'cert') {
+      g.rect(lo, at(-7), hi, at(7), P.violet, { alpha: 0.3 });
+      g.line(
+        [
+          [lo, AX],
+          [hi, AX]
+        ],
+        P.violet,
+        { width: 2.4 * w }
+      );
+      for (const v of [lo, hi]) {
+        g.dot(v, AX, P.stage, 4.8 * w);
+        g.dot(v, AX, P.violet, 4.8 * w, { ring: true, width: 1.8 * w });
+      }
+      label(g, (lo + hi) / 2, at(-35.5), L('开区间（证书）：只认出 u = 17·2^{k}', 'open window (certificate): only u = 17·2^{k}'), P.violet, { size: 10, face: 'body' });
+    }
+    // the squared-chord cutoff: a short amber mark across the axis (the handle sits on it)
+    bar(m.tau, -15, 12, P.amber, { width: 2 * w });
+    // the three shells: a triangle over d²/R, filled once τ has reached it; a dot where the value is not an open end
+    const tight = g.X(xs[2]) - g.X(xs[1]) < 84;
+    m.shells.forEach((s, k) => {
+      const x = xs[k],
+        align = tight && k === 1 ? 'right' : tight && k === 2 ? 'left' : 'center',
+        dx = align === 'right' ? -3 : align === 'left' ? 3 : 0;
+      if (m.win !== 'cert' || s.place === 'inside' || s.place === 'outside') g.dot(x, AX, P.cyan, 3.4 * w);
+      tip(g, x, at(-8), 8, P.cyan, s.on);
+      label(g, x, at(-23.5), `u = ${s.u}`, s.u === m.u ? P.amber : P.ink, { align, dx, size: 10 });
+      label(g, x, at(14.5), fstr(s.min), P.cyan, { align, dx, size: 10 });
+    });
+    frame.anchor = [g.X(m.tau), axis];
+  }
+
   function drawStage(m) {
     if (state.scene === 'shell') {
       sc.active(true);
@@ -982,15 +1235,18 @@
       handle.hidden = true;
       fitLabels();
       frame.scene = 'shell';
+      frame.discs = null;
       return;
     }
     sc.active(false);
     const r = hudRoom();
     frame.scene = state.scene;
     frame.g2 = null;
+    frame.discs = null;
     if (state.scene === 'gap') drawGap(m, r);
     else if (state.scene === 'bands') drawBands(m, r);
     else if (state.scene === 'ladder') drawLadder(m, r);
+    else if (state.scene === 'pairs') drawPairs(m, r);
     else drawMemory(m, r);
     handle.hidden = TRV.still || !frame.anchor;
     if (frame.anchor) {
@@ -1002,8 +1258,13 @@
   /* ---------- the title, the legend and the stage button ---------- */
   const kept = (html) => html.replace(/(?:&lt;|&gt;|[=≈≥≤<>]) [−+]?\d[\d./,]*/g, '<span class="nb">$&</span>');
   const lv = (k) => L(...LEVEL_NAMES[k]);
+  const pairOf = (m) => m.shells.find((s) => s.u === m.u);
   function bigline(m) {
     switch (m.scene) {
+      case 'pairs': {
+        const q = fstr(pairOf(m).min);
+        return L(`全壳最近点对 · u = ${m.u}：d²/R = ${q}`, `Closest pair on the whole shell · u = ${m.u}: d²/R = ${q}`);
+      }
       case 'gap': {
         const all3 = m.below.every((n) => n === 3);
         return all3 ? L(`磁拉普拉斯 H_q · 每荷 3 个轻模 < Λ`, `Magnetic Laplacian H_q · 3 light modes per charge < Λ`) : L(`磁拉普拉斯 H_q · Λ 之下 ${m.below.join('、')} 个模`, `Magnetic Laplacian H_q · ${m.below.join(', ')} modes < Λ`);
@@ -1022,6 +1283,12 @@
   }
   function subline(m) {
     switch (m.scene) {
+      case 'pairs': {
+        const lits = m.shells.map((s) => s.lit),
+          tau = tauText(m.tauNum),
+          head = L(`τ = ${tau}，亮起 ${lits.join('、')} 对：青色粗线是 τ 以内的全壳最近点对；`, `τ = ${tau}, ${lits.join(', ')} lit: bold cyan marks the closest pairs within τ; `);
+        return head + (m.win === 'cert' ? L('紫色开区间的两个空心端点正是 u = 15 与 u = 41 的值。', 'the hollow ends of the violet open window are the values of u = 15 and u = 41.') : L('三角标出三个壳的 d²/R。', 'triangles mark d²/R of the three shells.'));
+      }
       case 'gap': {
         const extra = m.belowT.map((n, c) => [n, CHARGES[c]]).filter(([n]) => n > 3).map(([, q]) => minus1(q));
         const tail = state.cut !== 'compare' ? L('浅色带里没有本征值。', 'no eigenvalue enters the pale band.') : extra.length ? L(`品红 T = 10 之下荷 ${extra.join('、')} 多出第四个模。`, `under the magenta T = 10, charge ${extra.join(', ')} admits a fourth mode.`) : L('品红 T = 10 之下此相位也恰为三个。', 'under the magenta T = 10, also three at this phase.');
@@ -1046,6 +1313,13 @@
   }
   function legendItems(m) {
     switch (m.scene) {
+      case 'pairs':
+        return [
+          ['cy', L('τ 以内的最近点对 · 三角是 d²/R', 'closest pairs within τ · triangles: d²/R')],
+          ['ik box', L('整点（沿极点方向看）', 'integer points, seen along the pole')],
+          ['am', L('当前壳 · 平方弦长阈值 τ', 'current shell · squared-chord cutoff τ')],
+          ...(m.win === 'cert' ? [['vi box', L('开区间（证书）', 'open window (certificate)')]] : [])
+        ];
       case 'gap':
         return [
           ['cy', L('轻模 1、ω、ω²', 'light modes 1, ω, ω²')],
@@ -1093,6 +1367,7 @@
   }
   const ACTS = {
     shell: ['下一组三点 ▸', 'Next triad ▸'],
+    pairs: ['下一个壳 ▸', 'Next shell ▸'],
     gap: ['换一种荷 ▸', 'Next charge ▸'],
     bands: ['多一位 ▸', 'One more bit ▸'],
     ladder: ['下一门槛 ▸', 'Next threshold ▸'],
@@ -1118,6 +1393,28 @@
   const yes = '<span class="nummark">✓</span>';
   function rows(m) {
     switch (m.scene) {
+      case 'pairs': {
+        const s = pairOf(m),
+          [a, b] = s.closest[0],
+          where = {
+            inside: L('严格在开区间内', 'strictly inside the open window'),
+            left: L('等于左端点，不在开区间内', 'equal to the left end, not in the open window'),
+            right: L('等于右端点，不在开区间内', 'equal to the right end, not in the open window'),
+            outside: L('在开区间外', 'outside the open window')
+          }[s.place];
+        return {
+          key: [L('当前壳的全壳最近点对 d²/R（约分）', 'Closest pair of the current whole shell: d²/R, reduced'), fstr(s.min), `${s.min[1] === BigInt(s.R) ? '' : ` = ${s.least}/${s.R}`} ≈ ${fix(fval(s.min), 6)}`],
+          r: [
+            [L('站点 · 点对 · 最近点对', 'Sites · pairs · closest pairs'), `${s.sites} · ${s.pairs} · ${s.closest.length}`],
+            [L('一对最近点（整数平方弦长）', 'One closest pair (integer squared chord)'), `(${a.join(', ')})–(${b.join(', ')}) · d² = ${s.least}`],
+            [L('三个壳的 d²/R（整数交叉相乘比较）', 'd²/R of the three shells (compared by integer cross-multiplication)'), m.shells.map((x) => fstr(x.min)).join(' &lt; ') + (m.ordered ? ` ${yes}` : ' ✗')],
+            [L('相对开区间 (8/675, 24/1681)', 'Against the open window (8/675, 24/1681)'), where],
+            [L('u = 34 = 2 × 17：坐标整体乘 2', 'u = 34 = 2 × 17: every coordinate doubled'), `${m.scaled.sites} ${L('点，都是 u = 17 的 2 倍', 'points, each twice one of u = 17')} · ${fstr(m.scaled.min)}` + (m.scaled.doubled && m.scaled.same ? ` ${yes}` : ' ✗')],
+            [L('全部候选壳（证书）', 'All candidate shells (certificate)'), L('含正对角点、至少两个站点：开区间里只有 u = 17 乘以 2 的幂', 'with a positive diagonal point and two or more sites: only u = 17 times a power of 2 in the open window'), 'v']
+          ],
+          note: L('三个壳的数由脚本现算；对全部候选壳的判定是随页打包的复算证书，页面不检验它。寻找全壳最近点对是一项额外的全局观测，物质作用如何选定这项观测仍是开放问题。', 'The numbers of the three shells are computed by the script; the verdict over all candidate shells is a bundled replay certificate, which the page does not check. Searching the whole shell for its closest pair is an extra global observation; how the matter action would select it remains open.')
+        };
+      }
       case 'gap': {
         const pickC = CHARGES.indexOf(Number(state.charge));
         return {
@@ -1214,11 +1511,11 @@
       if ($('roRow' + (i + 1)).className !== cls) $('roRow' + (i + 1)).className = cls;
     });
     put('roNote', Rw.note);
-    const names = { shell: ['球壳', 'Shell'], gap: ['谱隙', 'Gap'], bands: ['算术钟', 'Clock'], ladder: ['阶梯', 'Ladder'], memory: ['记忆', 'Memory'] };
-    $('scenePill').innerHTML = `${L(...names[state.scene])} <strong>${SCENES.indexOf(state.scene) + 1}/5</strong>`;
-    const keyShort = { shell: `det G₃ ${fix(fval(m.tri ? m.tri.detG : ZERO), 4)}`, gap: `Λ ${fix(state.lambda, 2)}`, bands: `${bitsNow()} bits`, ladder: `K ${mNow()}`, memory: `D ${dNow()}` }[state.scene];
+    const names = { shell: ['球壳', 'Shell'], pairs: ['最近点对', 'Pairs'], gap: ['谱隙', 'Gap'], bands: ['算术钟', 'Clock'], ladder: ['阶梯', 'Ladder'], memory: ['记忆', 'Memory'] };
+    $('scenePill').innerHTML = `${L(...names[state.scene])} <strong>${SCENES.indexOf(state.scene) + 1}/${SCENES.length}</strong>`;
+    const keyShort = { shell: `det G₃ ${fix(fval(m.tri ? m.tri.detG : ZERO), 4)}`, pairs: `u ${PSHELL(state.shellU).u}`, gap: `Λ ${fix(state.lambda, 2)}`, bands: `${bitsNow()} bits`, ladder: `K ${mNow()}`, memory: `D ${dNow()}` }[state.scene];
     $('keyPill').innerHTML = `<strong>${keyShort}</strong>`;
-    $('ctlAside').textContent = `${SCENES.indexOf(state.scene) + 1}/5`;
+    $('ctlAside').textContent = `${SCENES.indexOf(state.scene) + 1}/${SCENES.length}`;
     for (const gr of document.querySelectorAll('#ctlPanel .grp')) gr.hidden = gr.dataset.scene !== state.scene;
     const setF = (id, v, d) => {
       if (Math.abs(parseFloat($(id).value) - v) > 1e-9) $(id).value = String(v);
@@ -1231,6 +1528,8 @@
     setF('stiff', state.stiff, 3);
     hlChips.set(state.hl, true);
     triadChips.set(Object.keys(TRIADS).find((k) => TRIADS[k].join() === state.triad.join()) || null, true);
+    shellChips.set(String(PSHELL(state.shellU).u), true);
+    windowChips.set(state.win, true);
     chargeChips.set(state.charge, true);
     cutChips.set(state.cut, true);
     exactChips.set(state.exact ? 'on' : 'off', true);
@@ -1239,6 +1538,7 @@
     $('hint').textContent = L('Space 播放 · ← → 一步 · 拖动琥珀标记或转动球', 'Space plays · ← → one step · drag the amber mark or turn the ball');
     $('formula').textContent = {
       shell: 'det G₃ = det(a, b, c)² / 867³',
+      pairs: `min d²/R : ${PSHELLS.map((s) => fstr(s.min)).join(ORDERED ? ' < ' : ', ')}`,
       gap: 'λ₃(H_q) < 8.685 < 9.6 < λ₄(H_q)',
       bands: '⌊2³⁵ F₇⌋ = 32071996606',
       ladder: 'W_K = Σ_T cos K(c_T + n·φ) / 529',
@@ -1290,6 +1590,46 @@
       }
       g.line(pts, P.cyan, { width: 1.2, alpha: m.free ? 0.35 : 0.8 });
       g.dot(m.f1, m.f2, P.amber, 4.5);
+      return;
+    }
+    if (m.scene === 'pairs') {
+      setHead('沿 τ：τ 以内的点对数', 'Along τ: pairs within τ', `τ = ${tauText(m.tauNum)}`);
+      const g = kit.plot(pc, { x: [SR_LO, SR_HI], y: [0, 7.6], pad: PAD }),
+        lo = fval(PWIN[0]),
+        hi = fval(PWIN[1]);
+      g.axes({ xTicks: [0.011, 0.012, 0.013, 0.014, 0.015].map((v) => [v, fix(v, 3)]), yTicks: [0, 3, 6].map((v) => [v, String(v)]) });
+      // the open window of the certificate, its two ends hollow
+      if (m.win === 'cert') {
+        g.rect(lo, 0, hi, 7.6, P.violet, { alpha: 0.1 });
+        g.line(
+          [
+            [lo, 0.55],
+            [hi, 0.55]
+          ],
+          P.violet,
+          { width: 2 }
+        );
+        for (const v of [lo, hi]) {
+          g.dot(v, 0.55, P.stage, 3.8);
+          g.dot(v, 0.55, P.violet, 3.8, { ring: true, width: 1.6 });
+        }
+      }
+      // the number of pairs within τ, a step at every squared chord (exact counts), one dash pattern per shell
+      PSHELLS.forEach((s, k) => {
+        const cur = s.u === m.u,
+          steps = [...new Set(s.pairs.map((p) => p.d))].sort((a, b) => a - b).filter((d) => !within(s, d, SR0) && d / s.R <= SR_HI),
+          pts = [[SR_LO, litCount(s, SR0)]];
+        for (const d of steps) {
+          const x = d / s.R,
+            before = pts[pts.length - 1][1];
+          pts.push([x, before], [x, s.pairs.filter((p) => p.d <= d).length]);
+        }
+        pts.push([SR_HI, pts[pts.length - 1][1]]);
+        g.line(pts, P.cyan, { width: cur ? 2.2 : 1.1, alpha: cur ? 1 : 0.7, dash: PAIR_DASH[k] });
+        g.text(fval(s.min), s.closest.length, `u = ${s.u}`, cur ? P.amber : P.dim, { dx: 4, dy: -8, size: 9.5, face: 'data' });
+      });
+      g.vline(m.tau, P.amber, { width: 1.4 });
+      g.dot(m.tau, pairOf(m).lit, P.amber, 4);
       return;
     }
     if (m.scene === 'gap') {
@@ -1366,6 +1706,8 @@
     t: STILL.shell,
     format: (t) => {
       switch (state.scene) {
+        case 'pairs':
+          return `τ = ${tauText(tauNumOf(t))}`;
         case 'gap':
           return `γ = ${fix(t, 2)}`;
         case 'bands':
@@ -1487,6 +1829,8 @@
   }
   const hlChips = kit.chips($('hlChips'), 'hl', (v) => steer('shell', () => (state.hl = ['clocks', 'short', 'mid', 'orbits'].includes(v) ? v : 'clocks')));
   const triadChips = kit.chips($('triadChips'), 'triad', (v) => steer('shell', () => (state.triad = (TRIADS[v] || TRIADS.clock).slice())));
+  const shellChips = kit.chips($('shellChips'), 'shell', (v) => steer('pairs', () => (state.shellU = PSHELL(Number(v)).u)));
+  const windowChips = kit.chips($('windowChips'), 'window', (v) => steer('pairs', () => (state.win = v === 'examples' ? 'examples' : 'cert')));
   for (const [id, k] of [
     ['phi1', 'f1'],
     ['phi2', 'f2']
@@ -1523,6 +1867,11 @@
           k = keys.findIndex((x) => TRIADS[x].join() === state.triad.join());
         state.triad = TRIADS[keys[(k + 1) % keys.length]].slice();
       });
+    else if (scene === 'pairs')
+      steer('pairs', () => {
+        const list = PSHELLS.map((s) => s.u);
+        state.shellU = list[(list.indexOf(PSHELL(state.shellU).u) + 1) % list.length];
+      });
     else if (scene === 'gap')
       steer('gap', () => {
         const list = ['all', ...CHARGES.map(String)];
@@ -1551,7 +1900,23 @@
   });
 
   /* ---------- picking on the ball, dragging the flat cards ---------- */
+  // the closest-pair card: a press on a disc picks that shell, a press elsewhere drags the squared-chord cutoff
+  let pairDrag = false;
   function pick(ev) {
+    if (state.scene === 'pairs') {
+      if (TRV.still) return true;
+      const b = cv.getBoundingClientRect(),
+        x = ev.clientX - b.left,
+        y = ev.clientY - b.top,
+        hit = (frame.discs || []).find((d) => x >= d.box[0] && x <= d.box[2] && y >= d.box[1] && y <= d.box[3]);
+      leave();
+      pairDrag = !hit;
+      if (hit) {
+        state.shellU = hit.u;
+        paint();
+      } else dragTo(ev.clientX, ev.clientY);
+      return true;
+    }
     if (state.scene === 'shell') {
       const k = sc.nearest(
         ev,
@@ -1570,7 +1935,7 @@
     return true;
   }
   function drag(ev) {
-    if (state.scene === 'shell' || TRV.still) return;
+    if (state.scene === 'shell' || TRV.still || (state.scene === 'pairs' && !pairDrag)) return;
     dragTo(ev.clientX, ev.clientY);
   }
   /** Move the parameter of a flat card to a pointer position (viewport pixels). */
@@ -1589,6 +1954,8 @@
     } else if (state.scene === 'memory') {
       const D = Math.round(clamp(g.invX(x), 0, DMAX) / 4) * 4;
       clock.set(D);
+    } else if (state.scene === 'pairs') {
+      clock.set((clamp(g.invX(x), SR_LO, SR_HI) - SR_LO) * 1e4);
     } else if (state.scene === 'bands') {
       const g2 = frame.g2;
       if (!g2) return;
@@ -1654,6 +2021,10 @@
     'shell-clocks': [
       '琥珀是当前三点（含极点 (17, 17, 17)）与它的品红球面三角形；青色 724 弧与紫色 804 弧上的珠子是两只钟的相位，γ 走到第一个零点高度 γ₁ ≈ 14.13；墨色是 244 弧与最短弧 12。',
       'Amber marks the current triad, with the pole (17, 17, 17), and magenta its spherical triangle; the beads on the cyan 724 and violet 804 arcs are the two clock phases, run up to the first zero height γ₁ ≈ 14.13; ink marks the 244 arcs and the shortest arcs 12.'
+    ],
+    'closest-pair': [
+      '平方弦长阈值 τ 从 0.011 扫到 0.0148：沿极点方向看三个单位球，u = 15、17、41 的全壳最近点对依次在 8/675、4/289、24/1681 亮成青色粗线（3、3、6 对）。紫色开区间 (8/675, 24/1681) 的两个空心端点正是 u = 15 与 u = 41 的值，三个壳里只有原壳 u = 17 落在里面。',
+      'The squared-chord cutoff τ sweeps from 0.011 to 0.0148: on the three unit spheres seen along the pole, the closest pairs of the whole shells u = 15, 17, 41 light up as bold cyan arcs at 8/675, 4/289 and 24/1681 (3, 3 and 6 pairs). The two hollow ends of the violet open window (8/675, 24/1681) are the values of u = 15 and u = 41; of the three shells only the original u = 17 lies inside.'
     ],
     'three-gen-gap': [
       '五列各有三根青色轻模在琥珀 Λ = 9 之下，浅色带 [8.685, 9.6] 里没有本征值；在第三个零点高度 γ₃ ≈ 25.01，品红虚线 T = 10 之下荷 −4 多出第四个模。',
@@ -1734,7 +2105,10 @@
       qLower: fval(LOWER.coeff),
       qUpper: fval(UPPER.coeff),
       wclasses: [...WCLASSES.values()].map((K) => [K.n1, K.n2, K.list.length]),
-      connect: CONNECT
+      connect: CONNECT,
+      pairShells: PSHELLS.map((s) => ({ u: s.u, R: s.R, sites: s.sites.length, least: s.least, min: s.min, closest: s.closest.length, place: placeOf(s.min) })),
+      pairOrdered: ORDERED,
+      scaled: SCALED
     };
   }
   BENCH = benchmarks();
@@ -1764,13 +2138,31 @@
         .sort((a, b) => b[2] - a[2])
         .map(([a, b, n]) => `(${minus1(a)}, ${minus1(b)}) ${n}`)
         .join(' · ') + say(' 共 529 个', ', 529 in all'),
-    connect: () => String(BENCH.connect)
+    connect: () => String(BENCH.connect),
+    pairSites: (say) => BENCH.pairShells.map((s) => s.sites).join(say('、', ', ')),
+    pairLeast: (say) => BENCH.pairShells.map((s) => s.least).join(say('、', ', ')),
+    pairMins: (say) => BENCH.pairShells.map((s) => fstr(s.min)).join(say('、', ', ')),
+    pairCounts: (say) => BENCH.pairShells.map((s) => s.closest).join(say('、', ', ')),
+    scaledSites: () => String(BENCH.scaled.sites)
   };
+  /** The sentence of the live NUM box on the three whole shells, every word of it read off the computation. */
+  function pairText(say) {
+    const B = BENCH,
+      S = B.scaled,
+      list = (f, zh = '、') => B.pairShells.map(f).join(say(zh, ', ')),
+      chain = B.pairShells.map((s) => fstr(s.min)).join(' < '),
+      word = (p) => say({ inside: '严格在内', left: '等于左端点', right: '等于右端点', outside: '在开区间外' }[p], { inside: 'lies strictly inside', left: 'equals the left end', right: 'equals the right end', outside: 'lies outside' }[p]),
+      [w0, w1, w2] = B.pairShells.map((s) => word(s.place));
+    return say(
+      `整壳：枚举 x² + y² + z² = 3u² 的非负整点，u = 15、17、41 各得 ${list((s) => s.sites)} 个，逐对用整数比较得最小平方弦长 ${list((s) => s.least)}，约分后 d²/R = ${list((s) => fstr(s.min))}，最近点对各 ${list((s) => s.closest)} 对；交叉相乘比较${B.pairOrdered ? `得 ${chain}` : '不是递增次序'}；相对证书的开区间 (8/675, 24/1681)，u = 15 的值${w0}，u = 17 的值${w1}，u = 41 的值${w2}；u = 34 的 ${S.sites} 个整点${S.doubled ? '都是' : '不全是'} u = 17 整点的 2 倍，d²/R = ${fstr(S.min)}。`,
+      `Whole shells: enumerating the nonnegative integer points of x² + y² + z² = 3u² gives ${list((s) => s.sites)} points for u = 15, 17, 41; integer comparison over all pairs gives the least squared chords ${list((s) => s.least)}, so d²/R = ${list((s) => fstr(s.min))} reduced, with ${list((s) => s.closest)} closest pairs; cross-multiplication ${B.pairOrdered ? `gives ${chain}` : 'does not give an increasing order'}; against the open window (8/675, 24/1681) of the certificate, the value of u = 15 ${w0}, that of u = 17 ${w1} and that of u = 41 ${w2}; the ${S.sites} integer points of u = 34 are ${S.doubled ? 'all' : 'not all'} twice those of u = 17, with d²/R = ${fstr(S.min)}. `
+    );
+  }
   function numText(say) {
     const B = BENCH;
     return say(
-      `打开页面时由脚本现算。球壳：枚举 x² + y² + z² = 867 的非负整点得 ${B.sites} 个，全为正，极点 (17, 17, 17) 与 ${B.orbits} 条三点轨道；${B.classes} 种平方弦距，d² ≤ 804 的 ${B.edgeClasses} 种给出 ${B.edges} 条边与 ${B.triangles} 个三角形。谱：每个字符块的厄米矩阵用实嵌入的雅可比迭代对角化（双精度）；在 ${B.grid} × ${B.grid} 相位网格与五种荷上 max λ₃ = ${fix(B.max3, 4)}、min λ₄ = ${fix(B.min4, 4)}，λ₃ < 8.685 < 9.6 < λ₄ 不成立的格点 ${B.bad} 个，三个轻模不是三种特征标的格点 ${B.charBad} 个，最大本征值 ${fix(B.top, 3)}；站点方差 T = ${fix(B.siteT, 0)} 之下出现第四个模的格点数为 ${B.intrude.join('、')}。第七时间：乘子与括号全用大整数分数，两组 Q 为 ${fix(B.qLower, 6)} 与 ${fix(B.qUpper, 9)}（都小于 0）；44 位时两端都落在 32071996606，43 位时括号跨 ${B.codes43} 格，288 位输入的括号宽 ${sci(B.exactW, 4)}（相对 ${sci(B.exactRel, 3)}），参考码 ${B.refCode}。记忆：使弦图连通的最小截止 D = ${B.connect}。网格只覆盖有限多个相位；环面上处处成立的结论与其余证书数见下方随页面打包的复算证书 NUM 框，那些数不由本页脚本现算。`,
-      `Computed by the script when the page opens. Shell: enumerating the nonnegative integer points of x² + y² + z² = 867 gives ${B.sites}, all positive: the pole (17, 17, 17) and ${B.orbits} orbits of three; ${B.classes} squared chord lengths, of which the ${B.edgeClasses} with d² ≤ 804 give ${B.edges} edges and ${B.triangles} triangles. Spectra: the Hermitian matrix of each character block is diagonalised by Jacobi iteration on its real embedding (double precision); over a ${B.grid} × ${B.grid} grid of phases and the five charges, max λ₃ = ${fix(B.max3, 4)} and min λ₄ = ${fix(B.min4, 4)}, ${B.bad} grid points fail λ₃ < 8.685 < 9.6 < λ₄, at ${B.charBad} the three light modes do not carry the three characters, and the largest eigenvalue is ${fix(B.top, 3)}; the grid points with a fourth mode below the site variance T = ${fix(B.siteT, 0)} number ${B.intrude.join(', ')}. Seventh time: multipliers and brackets in big-integer fractions, the two Q are ${fix(B.qLower, 6)} and ${fix(B.qUpper, 9)} (both below 0); at 44 bits both ends fall in 32071996606, at 43 bits the bracket spans ${B.codes43} cells, with 288-bit inputs the bracket is ${sci(B.exactW, 4)} wide (relative ${sci(B.exactRel, 3)}), and the reference code is ${B.refCode}. Memory: the least cutoff that connects the chord graph is D = ${B.connect}. The grid covers finitely many phases; for the statement on the whole torus and the other certified numbers see the bundled replay-certificate NUM box below, whose numbers the page script does not compute.`
+      `打开页面时由脚本现算。球壳：枚举 x² + y² + z² = 867 的非负整点得 ${B.sites} 个，全为正，极点 (17, 17, 17) 与 ${B.orbits} 条三点轨道；${B.classes} 种平方弦距，d² ≤ 804 的 ${B.edgeClasses} 种给出 ${B.edges} 条边与 ${B.triangles} 个三角形。谱：每个字符块的厄米矩阵用实嵌入的雅可比迭代对角化（双精度）；在 ${B.grid} × ${B.grid} 相位网格与五种荷上 max λ₃ = ${fix(B.max3, 4)}、min λ₄ = ${fix(B.min4, 4)}，λ₃ < 8.685 < 9.6 < λ₄ 不成立的格点 ${B.bad} 个，三个轻模不是三种特征标的格点 ${B.charBad} 个，最大本征值 ${fix(B.top, 3)}；站点方差 T = ${fix(B.siteT, 0)} 之下出现第四个模的格点数为 ${B.intrude.join('、')}。第七时间：乘子与括号全用大整数分数，两组 Q 为 ${fix(B.qLower, 6)} 与 ${fix(B.qUpper, 9)}（都小于 0）；44 位时两端都落在 32071996606，43 位时括号跨 ${B.codes43} 格，288 位输入的括号宽 ${sci(B.exactW, 4)}（相对 ${sci(B.exactRel, 3)}），参考码 ${B.refCode}。记忆：使弦图连通的最小截止 D = ${B.connect}。${pairText(say)}网格只覆盖有限多个相位；环面上处处成立的结论与其余证书数见下方随页面打包的复算证书 NUM 框，那些数不由本页脚本现算。`,
+      `Computed by the script when the page opens. Shell: enumerating the nonnegative integer points of x² + y² + z² = 867 gives ${B.sites}, all positive: the pole (17, 17, 17) and ${B.orbits} orbits of three; ${B.classes} squared chord lengths, of which the ${B.edgeClasses} with d² ≤ 804 give ${B.edges} edges and ${B.triangles} triangles. Spectra: the Hermitian matrix of each character block is diagonalised by Jacobi iteration on its real embedding (double precision); over a ${B.grid} × ${B.grid} grid of phases and the five charges, max λ₃ = ${fix(B.max3, 4)} and min λ₄ = ${fix(B.min4, 4)}, ${B.bad} grid points fail λ₃ < 8.685 < 9.6 < λ₄, at ${B.charBad} the three light modes do not carry the three characters, and the largest eigenvalue is ${fix(B.top, 3)}; the grid points with a fourth mode below the site variance T = ${fix(B.siteT, 0)} number ${B.intrude.join(', ')}. Seventh time: multipliers and brackets in big-integer fractions, the two Q are ${fix(B.qLower, 6)} and ${fix(B.qUpper, 9)} (both below 0); at 44 bits both ends fall in 32071996606, at 43 bits the bracket spans ${B.codes43} cells, with 288-bit inputs the bracket is ${sci(B.exactW, 4)} wide (relative ${sci(B.exactRel, 3)}), and the reference code is ${B.refCode}. Memory: the least cutoff that connects the chord graph is D = ${B.connect}. ${pairText(say)}The grid covers finitely many phases; for the statement on the whole torus and the other certified numbers see the bundled replay-certificate NUM box below, whose numbers the page script does not compute.`
     );
   }
   for (const [lang, say] of [
@@ -1806,6 +2198,8 @@
         hl: state.hl,
         triad: state.triad,
         free: state.free,
+        shellU: state.shellU,
+        win: state.win,
         charge: state.charge,
         cut: state.cut,
         lambda: state.lambda,
@@ -1828,6 +2222,20 @@
     bracket: (bits) => plain(bits === 'exact' ? EXACT : BRACKETS.get(bits)),
     ranks: () => plain(RANKS),
     steps: () => plain(STEPS),
+    /** The three whole shells of the closest-pair card: sites, least squared chord, d²/R, closest pairs, and u = 34. */
+    pairs: () =>
+      plain({
+        shells: PSHELLS.map((s) => ({ u: s.u, R: s.R, sites: s.sites, least: s.least, min: s.min, closest: s.closest.map(([i, j]) => [s.sites[i], s.sites[j]]), place: placeOf(s.min) })),
+        window: PWIN,
+        ordered: ORDERED,
+        scaled: SCALED
+      }),
+    /** Viewport coordinates of the middle of the disc of shell u on the closest-pair card (null on other cards). */
+    discTarget: (u) => {
+      const d = (frame.discs || []).find((x) => x.u === u),
+        b = cv.getBoundingClientRect();
+      return d ? { x: b.left + (d.box[0] + d.box[2]) / 2, y: b.top + (d.box[1] + d.box[3]) / 2 } : null;
+    },
     /** Viewport coordinates of the integer point i on the ball (shell card), with its depth (> 0 faces the viewer). */
     pointTarget: (i) => {
       const q = sc.p(scale(WORLD[i], 1.006)),

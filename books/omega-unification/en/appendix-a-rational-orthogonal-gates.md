@@ -100,6 +100,120 @@ A half-integral midpoint makes the numerator odd. Thus an exact right angle with
 
 The two-to-one identities test each component separately. [Calibration and clocks for native gate paths](appendix-a-native-gate-calibration-and-clocks.md) uses words that mix the components to test the frame and compare elapsed times.
 
+## The projective gate quotient has no multiplicative signed lift {#ou-native-signed-extension}
+
+`ARGUED` Keep the signed group of $288$ native bilateral gate actions and its quotient of $144$ actions that agree in all future Hopf readings. The quotient map identifies exactly the overall signs of an action. It has no group-homomorphic section, even on the four-element subgroup exhibited below. Thus recovering a projective representative with every future Hopf experiment still leaves a sign that cannot be chosen coherently with multiplication.
+
+Write $u=(1+i+j+k)/2$ and $T(a,b)(q)=aq\bar b$. The native address $30030$ is $U=T(u,u)$, which fixes $1$ and cycles $i,j,k$. Hamilton multiplication gives $i\bar u=(1+i+j-k)/2$ and $j\bar u=(1-i+j+k)/2$. Therefore address $6$ is $L_i U^{-1}$ and address $15$ is $L_j U^{-1}$, where $L_i(q)=iq$ and $L_j(q)=jq$. In execution order the words $A=(30030,6)$ and $B=(30030,15)$ are exactly the signed left actions $L_i,L_j$. All prefix actions of these words are signed coordinate permutations. They meet the bilateral integer-prefix condition on every integer input.
+
+The projective classes $\pi(A),\pi(B)$ are distinct commuting involutions, since $A^2=B^2=-I$ and $AB=-BA$. They generate a Klein four subgroup. Its signed inverse image consists of
+
+$$
+\{\pm I,\pm L_i,\pm L_j,\pm L_k\}\simeq Q_8.
+$$
+
+A multiplicative section would send the order-two element $\pi(A)$ to an element squaring to $I$. Both of its lifts $\pm A$ square to $-I$. This rules out the section. Explicitly, index the four projective elements by $(a,b)\in\{0,1\}^2$ and take the signed representatives $S(a,b)=L_{i^a j^b}$. Their sign defect is
+
+$$
+S(a,b)S(a',b')=(-1)^{aa'+bb'+ba'}S(a\mathbin{\oplus}a',b\mathbin{\oplus}b').
+$$
+
+The first two terms record the squares of axial quaternions, and the third records their anticommutation. In particular every sign convention retains the square obstruction. Executing block $A$ before block $B$ sends $1$ to $-k$, while reversing the blocks sends it to $k$. The two words have the same address multiset and the same projective action. Their signed comparison to $k$, given by $(1+\langle q,k\rangle)/2$, is respectively $0$ and $1$. The exact signed distinction thus requires ordered lift information in addition to the commutative prime-register ledger and the all-continuation quotient.
+
+A shortest literal reversal already realizes this obstruction with three addresses. In execution order take $W=(6,30030,15)$ and $V=(15,30030,6)$. From the two axial factorizations, $V$ is address $10$ and $W$ is its negative. All prefixes act by signed coordinate permutations. No two-letter reversal can give opposite signed operators: equality of bilateral actions up to sign would force one pair of octant units $u=(1+s)/2$, $v=(1+t)/2$ to anticommute. For imaginary sign triples $s,t$, $2(uv+vu)=1-s\cdot t+s+t$. A vanished imaginary part forces $t=-s$, for which the scalar part is $4$. Zero- and one-letter reversals are identical. Thus three letters are minimal. With any nonzero common input, use the normalized output of address $10$ as the signed reference $r$. The two scores are $0,1$. If the reference may have Euclidean chord error at most $e\in[0,\sqrt2]$ and the additive score error is at most $\eta$, their closed possible score intervals are disjoint exactly for $2\eta+e^2/2<1$, by $r\cdot r'=1-\lVert r-r'\rVert^2/2$.
+
+## A sharp integer gap for a nonorthogonal native clock {#ou-native-integral-clock-gap}
+
+`ARGUED` Take three integer quaternion states $X,Y,Z$ with common squared norm $N\ge3$. Their normalized points on round $S^3$ have positive adjacent overlaps strictly below one and positive endpoint overlap. Set $U=X\cdot Y$, $V=Y\cdot Z$, $W=X\cdot Z$. The normalized difference between the folded and direct logarithmic clocks is
+
+$$
+\Delta=\log\frac{NW}{UV}.
+$$
+
+It vanishes exactly when the nondegenerate join at $Y$ is orthogonal, since the projected endpoint tangents at $Y/\sqrt N$ have dot product $W/N-UV/N^2$. Otherwise, with $Q=(N-1)^2$,
+
+$$
+|\Delta|\ge\delta_N=\log\frac{Q}{Q-1}.
+$$
+
+Indeed $1\le UV\le Q$ and $NW$ is a positive multiple of $N$. If $NW<UV$, their inverse ratio is at least $UV/(UV-1)\ge Q/(Q-1)$. If $NW>UV$ and $UV\le Q-1$, the ratio is at least $1+1/(Q-1)$. If $NW>UV=Q$, then $Q\equiv1\pmod N$, so $NW-UV\ge N-1\ge2$, giving the same bound. All three integer states have the same positive norm and no arithmetic approximation is used in this criterion.
+
+The bound is attained by actual integer-prefix native words for an infinite sequence of norms. Take $Y=(0,0,1,k)$, $X=(1,0,0,k)$ and $Z=(-1,0,0,k)$ for integer $k\ge2$, so $N=k^2+1$. Address $1430$ has left trigram $(+,-,+)$ and right $(-,+,+)$, and acts by $(w,x,y,z)\mapsto(y,w,x,z)$. Address $6$ has left $(+,+,-)$ and right $(-,-,-)$, and acts by $(w,x,y,z)\mapsto(-y,w,-x,z)$. The first sends $Y$ to $X$, its inverse address $21$ sends $X$ to $Y$, and the second sends $Y$ to $Z$. Every intermediate state is integral. The overlaps are $U=V=N-1,W=N-2$, yielding $NW-UV=-1$ and $\Delta=-\delta_N$.
+
+The sharp gap occurs also on rational unit spinors for infinitely many square norms. Choose $h,t>0$ with $h^2-2t^2=1$, starting at $(h,t)=(3,2)$ and iterating $(h',t')=(3h+4t,2h+3t)$. Take $Y=(1,0,t,t)$, $X=(0,1,t,t)$ and $Z=(0,-1,t,t)$, so $N=h^2$. The two native words $(1,26)$ and $(1,35)$ send $Y$ to $X$ and $Z$, respectively. The coordinate maps are $(w,x,y,z)\mapsto(x,w,z,y)$ and $(w,x,y,z)\mapsto(-x,-w,z,y)$. The individual gates are signed coordinate permutations, and the inverse first word is $(1155,30030)$. Once again $NW-UV=-1$, and normalization by $h$ is exactly rational. Here each complete word supplies the endpoint of one shortest round arc, as in the stated clock comparison. The integer prefixes certify executability of the word. A route that visits every instruction prefix has its own intermediate arc lengths and clock.
+
+Equality in the arithmetic bound is equivalent to $UV=Q$ and $NW=Q-1$, hence $U=V=N-1$ and $W=N-2$. The first case in the proof requires $NW=UV-1$ and $UV=Q$. The second would require $UV=Q-1$ and $NW=Q$, contrary to divisibility by $N$. In the third case the inequality is strict since $Q\ge4$.
+
+For square norms $N=h^2$, $h\ge2$, with endpoints in one native-word orbit, the Pell family gives every attaining triple up to signed coordinate relabeling. To see this, write $a=X-Y,b=Z-Y$. The equality data give
+
+$$
+a\cdot a=b\cdot b=2,\qquad a\cdot b=0,\qquad Y\cdot a=Y\cdot b=-1.
+$$
+
+Both differences have two nonzero entries $\pm1$. Their supports coincide or are disjoint. In the disjoint case the two coordinates of $Y$ in each support pair have opposite parity, so $N\equiv2\pmod4$, impossible for a square. With equal supports, a signed coordinate relabeling gives $Y=(1,0,s,t)$, $X=(0,1,s,t)$, $Z=(0,-1,s,t)$. The equation $h^2=1+s^2+t^2$ implies that $h$ is odd and $s,t$ are even. Neither tail entry can vanish, since a difference of two nonnegative integer squares equal to one has only the solution $(1,0)$.
+
+Let $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ and $v=(1+i+j+k)/2$. The Hurwitz unit group consists of the cosets $Q_8,vQ_8,v^2Q_8$: $v^3=-1$ and $vQ_8\bar v=Q_8$, and the last two cosets comprise the sixteen half-integral units. A native word acts as $q\mapsto A q\bar B=(A\bar B)(Bq\bar B)$ for two such units. Conjugation by $B$ induces an even signed permutation, since conjugation by $v$ is a three-cycle and that by a basis unit changes only signs. For $A\bar B\in Q_8$, left multiplication contributes an identity or double transposition. Otherwise its coordinate matrix has all entries $\pm1/2$. The odd squared norm implies an odd coordinate sum, so the latter case produces half-integral output on any integer endpoint. Therefore the native endpoint map here has an even underlying permutation. The distinct absolute values $0,1$ exchange positions and the other two coordinates must simultaneously exchange, requiring $|s|=|t|$. The exact condition is $h^2-2t^2=1$, with $t\ge2$ after sign relabeling. Multiplication by $3-2\sqrt2$ sends a positive solution $(h,t)$ to $(3h-4t,3t-2h)$ with first entry positive and second in $[0,t)$, giving the entire sequence generated from $(1,0)$ by $3+2\sqrt2$.
+
+In this orientation the directed words $(1,26),(55,10),(26,10)$ realize $X\to Y,Y\to Z,X\to Z$. Their coordinate actions are $(x,w,z,y)$, $(-x,-w,z,y)$, and $(-w,-x,y,z)$, respectively. The concatenation of the first two agrees with the third as a signed map on arbitrary input. The successive integer overlaps for the first two words are each $t^2+2t,t^2+t$, and for the third they are $t^2+t,t^2+t$. All are positive and below $N$ for $t\ge2$. An integral single gate has underlying coordinate permutation a three-cycle, since the right factor is half-integral and the even permutation from the left factor belongs to the double-transposition subgroup. None of the required endpoint permutations can be a three-cycle, since the set of tail coordinates must be preserved. Thus all three word lengths are minimal. Any signed coordinate relabeling normalizes the alphabet: decompose it into left multiplication by a basis unit and a map fixing the scalar coordinate, which is a quaternion automorphism or anti-automorphism. Conjugating by these maps preserves the spinor scalar parts and the magnitudes of the three signs, possibly interchanging and conjugating the two factors. The relabeled words retain integral prefixes and all their overlaps.
+
+The whole-arc Gram determinant at equality is $4(N-1)$. By the [round transport formula](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit), the folded versus direct Levi-Civita transport loss is exactly
+
+$$
+1-\kappa(F,D)=\frac{1}{(2N-1)^2}.
+$$
+
+Its ratio to $|\Delta|$ tends to $1/4$ along the unbounded Pell sequence. Summing the separate instruction-prefix arcs of the same words yields clock difference $2\log(N/(t^2+2t))$, tending to $\log4$.
+
+`MODEL` For a spectral observation of that clock defect, use the same independently calibrated exponential-gain observer as in the [four-leg route comparison](ch03-s04-s02-four-leg-orthogonal-routes.md). Draw a shared signed zero $\Gamma$ from the fixed full Poisson mixture and an independent unit-rate exponential variable $E$. Give a bit success probability $(1-\cos(\lambda E\Gamma\Delta))/2$ with fixed $\lambda>0$. Its unconditional probability is
+
+$$
+p(\lambda|\Delta|)=\frac12\mathbb E\frac{\Gamma^2\lambda^2\Delta^2}{1+\Gamma^2\lambda^2\Delta^2}.
+$$
+
+It vanishes at the orthogonal join and strictly increases with $|\Delta|$. Thus the exact worst nonzero-defect probability on the integer carrier is bounded below by $p(\lambda\delta_N)$, attained by the given native families at their norms. Let $A_P=\sum_j p_j a/Z_a(u_j)$ be the coefficient of the signed Poisson weight. The full signed zero law gives $p(s)\sim(A_P/4)s\log(1/s)$ as $s\downarrow0$. Indeed, the cosine deficit is asymptotic to $(A_P/2)r\log(1/r)$ at $r\downarrow0$. Integrate it against the exponential density at $r=sE$, using $\int_0^\infty ye^{-y}dy=1$ and splitting at $y=s^{-1/2}$ to discard the exponentially small tail. Since $\delta_N\sim N^{-2}$, applying the classical critical-line theorem [@thm-ou-ch03-imported-rh] to the zero law above gives the sharp probability scale
+
+$$
+p(\lambda\delta_N)\sim\frac{A_P\lambda\log N}{2N^2}.
+$$
+
+With independent repetitions, $m\ge\log(1/\varepsilon)/p(\lambda\delta_N)$ yields missed-detection probability at most $\varepsilon$ for any nonorthogonal join in this model. The ideal orthogonal join always produces zero. The integer geometric gap itself is independent of the distribution of zero labels.
+
+**Approximating a half-step on an integral orbit.** `ARGUED` For a native word that passes the mod-$4$ test at every step, its integer initial and final states $X,Y$ have the same squared norm $N$. Each gate has two unit factors after normalization, and [quaternion squared norms multiply](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul). Writing $D=X\cdot Y$ gives
+
+$$
+\left|\kappa(X,Y)-\frac12\right|=\frac{|2D^2-N^2|}{2N^2}\ \ge\ \frac1{2N^2}.
+$$
+
+The numerator is a nonzero integer since $N>0$ and $\sqrt2$ is irrational. This bound holds for every word length from a fixed integer seed.
+
+The lower bound is attained for infinitely many squared norms. Reuse the word $(1,26)$ above, which acts by $(w,x,y,z)\mapsto(x,w,z,y)$ and preserves the integer lattice at each step. For positive integers $p,q$ satisfying $p^2-2q^2=1$, let $X=(p,q,q,0)$. Then $Y=(q,p,0,q)$, $N=p^2+2q^2$ and $D=2pq$. The identity
+
+$$
+N^2-2D^2=(p^2-2q^2)^2=1
+$$
+
+gives error exactly $1/(2N^2)$. Starting at $(p,q)=(3,2)$, the update $(p,q)\mapsto(3p+4q,2p+3q)$ preserves the Pell equation and primitivity while $N$ grows without bound. Each seed uses the same two instructions.
+
+A two-coordinate seed $X=a+bj$ gives a word with integral prefixes that approaches a half-step. Use the two gates with matching left and right trigrams $(+,-,-)$ and $(+,-,+)$, in that order, with addresses $14,910$. Direct quaternion multiplication gives $a+bj\mapsto a+bk\mapsto a-bj$. Both mod-$4$ tests pass. Here $N=a^2+b^2$ and $D=a^2-b^2$. The gap numerator factors as $|(D-2ab)(D+2ab)|$. Both factors are nonzero integers, and the larger absolute value is $|D|+2|ab|\ge N$, so the error in this seed family is at least $1/(2N)$.
+
+Starting at $(a,b)=(2,1)$, iterate $(a,b)\mapsto(2a+b,a)$. Coprimality is preserved, and $D-2ab$ changes sign while its absolute value stays one. Since $D^2+4a^2b^2=N^2$,
+
+$$
+N\left|\kappa(X,Y)-\frac12\right|\ \longrightarrow\ \frac1{\sqrt2}.
+$$
+
+On any sequence in this seed family with $\kappa\to1/2$, both $|D|/N$ and $2|ab|/N$ tend to $1/\sqrt2$. The smaller factor has absolute value at least one, so the limiting constant is optimal. The optimal $N^{-1}$ order is for this fixed word and two-coordinate family. At the intermediate state the two segment fidelities are both $a^4/N^2$, while the cosine of the angle between the two tangents at the join is $-b^2/(2a^2+b^2)$. The two-segment path thus has its own geometric readings as the endpoint comparison approaches a half-step.
+
+**Hopf readouts of the half-step error.** `ARGUED` For the attaining family with word $(1,26)$, express both outputs in the common initial frame. The actual relative rotor is $r=\bar X Y/N=(D+i+Dk)/N$. For an oriented unit imaginary probe $e$, report the vector $H_e(r)=re\bar r$. Given a second unit rotor $u$, write $\bar u r=a+b$ with imaginary part $b$. Conjugation preserves the norm, so $\|H_e(r)-H_e(u)\|^2=4(\|b\|^2-(b\cdot e)^2)$. With a calibrated ideal axis $k$, take $u=(1+k)/\sqrt2$. Then $b=(i-j)/(\sqrt2 N)$, giving chords $\sqrt2/N,\sqrt2/N,2/N$ for $i,j,k$ and joint Euclidean chord $\sqrt6/N$ for $(i,k)$. Recording only $H_e(r)\cdot e$ gives deviations from the ideal of $1/N^2,-1/N^2,-2/N^2$ on the three axes.
+
+If the ideal is specified only by fidelity $1/2$, its single-probe image is exactly the hemisphere $e\cdot z\ge0$. Write $u=w+v$ with imaginary part $v$. Then $H_e(u)\cdot e=2w^2-1+2(v\cdot e)^2$. Along the fiber of a report $z$, right rotation about $e$ varies the scalar component sinusoidally with amplitude $\sqrt{(1+e\cdot z)/2}$. Thus every direction in the hemisphere is attained with $w^2=1/2$. The actual reports on $i$ and $k$ each lie in the hemisphere. Axis $j$ gives an optimal single-probe separation because it minimizes $H_e(r)\cdot e$ at $-N^{-2}$. Its nearest point in the hemisphere is the normalized equatorial projection, at chord distance
+
+$$
+L_N=\sqrt{2\bigl(1-\sqrt{1-N^{-4}}\bigr)}\sim N^{-2}.
+$$
+
+With $(i,k)$ and one shared ideal rotor, the minimum joint chord also equals $L_N$. Its square is $4(\|b\|^2+b_j^2)$. Writing $r=w+v$, the absolute overlap with an ideal rotor is at most $(w+\|v\|)/\sqrt2$, attained by $u=(1+v/\|v\|)/\sqrt2$. Here $b$ is parallel to $v$ and $b_j=0$, attaining the bound. If each report may move within a closed ball in the ambient Euclidean space, guaranteed discrimination holds exactly when twice the error radius is strictly below the corresponding minimum chord. At equality the midpoint of the nearest reports is common to both candidates.
+
 ## Coincidence at one initial state {#sec-ou-gate-coincidences}
 
 **Can a single initial state identify the direct gate?** `CERT` Fix native gates $F,G,H$ and follow the path from $q$ through $Fq$ to $GFq$. If only $Hq=GFq$ is required, a distinct map $H\ne GF$ can reach the same full spinor. Among the $64^3$ ordered triples, the real dimension of $\ker(GF-H)$ is $0,2,4$ in $173952,87552,640$ cases, respectively. The coincidences in the middle class lie on a great circle. Require nondegenerate legs of equal length that meet at a right angle. On those circles the cosine of their common angular length $a$ can then take only $0,1/2$ or the two real roots of the following equation. All four values occur.
