@@ -12,6 +12,27 @@ $$
 
 The same example quantifies when a linear operation amplifies errors. On square-integrable reading errors, forward convolution with variance $V>0$ is a contraction because the multiplier has magnitude at most one. For recovery from the smoothed reading with error spectrum confined to $|\xi|\leq B$, the inverse has exact norm $e^{VB^2/2}$ on that space. Concentrating errors near the band edge approaches this value. Without the band restriction the inverse is unbounded. RH supplied the preceding arithmetic remainder bound. The different forward and inverse error behavior here follows from the specified observation window.
 
+**Reading two prime powers in a fixed band (hand derivation).** Use classical RH [@thm-ou-ch03-imported-rh]. Set $B=\log(9/8)$ and read at $c_1=\log8+B/4$ and $c_2=\log9-B/4$. Put $b=7B/8$ and $d=B/8$. Let $W_n$ be the convolution of the tent $(1-|x|/b)_+$ with $n$ uniform probability densities, each supported on $[-d/n,d/n]$. The two windows have half-width $B$, and their positive logarithmic supports contain only the integer addresses $8$ and $9$. At offsets $B/4$ and $3B/4$ the averaging stays on the same linear segment of the tent. The sum of the uniform displacements has zero mean, so the responses at those offsets are $5/7$ and $1/7$ for every $n$.
+
+At each center $c$, sum the prime-power masses $\Lambda(m)/\sqrt m$ against $W_n(\log m-c)$. In angular Fourier frequency, use
+
+$$
+h_c(t)=\frac b\pi\cos(ct)\operatorname{sinc}^2(bt/2)\operatorname{sinc}^n(dt/n),
+\qquad \operatorname{sinc}(x)=\frac{\sin x}{x}\quad(x\ne0),\quad \operatorname{sinc}(0)=1 .
+$$
+
+The explicit formula gives this prime-power sum as $\pi$ times the pole and gamma background minus $\pi\sum_\gamma h_c(\gamma)$, with both signs of the ordinates counted with multiplicity. The two full readings multiply $(\Lambda(8)/\sqrt8,\Lambda(9)/3)$ by a matrix with diagonal $5/7$ and off-diagonal $1/7$. Both the sum and the difference can be recovered. The inverse gain in the maximum norm is exactly $7/4$, attained by reading errors of opposite signs. [Explicit formula, Lemma 5](https://arxiv.org/pdf/1309.1526#page=6)
+
+Cut the spectrum at integer height $H$, retaining $|\gamma|\le H$. The magnitude of each omitted term after multiplication by $\pi$ is bounded by $4/(b\gamma^2)\,[n/(d|\gamma|)]^n$. Summing over shells with the unit-height count in [Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) gives a truncation bound of $O(H^{-3}\log H)$ for fixed $n=2$. When $H\ge6/d$, choose $n=\lfloor dH/3\rfloor$. The omitted terms now have a factor of at most $3^{-n}$, giving a truncation bound of $O(H^{-1}\log H\,e^{-(d\log3)H/3})$. Calibrate the background for each kernel. With additional absolute error $\eta$ in the background-corrected readings, the mass error is at most $7/4$ times the sum of the reading and truncation error bounds.
+
+Put $q=2^{-n-1}$. Two geometric series give the tail bound for one reading
+
+$$
+\frac{400}{bH}\left(\frac{n}{dH}\right)^n\left[\frac{\log(5H)}{1-q}+\frac{q\log2}{(1-q)^2}\right].
+$$
+
+At $H=4096$, the two bounds on the recovered mass error from truncation alone are below $0.020900$ and $4.267\times10^{-9}$, respectively.
+
 A clock with finitely many possible displacements admits a local calibration at the prime 2. For example, let $R$ of the 64 hexagram gates act in succession. Reset the spin to an unbiased state before each gate and record the signs on two orthogonal measurement legs of equal length $h$. The total signed time takes values $2hk$ with probabilities $p_k$, where $-R\le k\le R$. Place weights $w_n=\Lambda(n)/\sqrt n$ at both $\pm\log n$, smooth with a Gaussian of standard deviation $h$, and translate the reading by the clock displacement. At $x_j=\log2+2hj$, divide by the isolated peak height $w_2/(\sqrt{2\pi}h)$. The contribution from the positive atom at $\log2$ is then $\sum_k e^{-2(j-k)^2}p_k$. A neighboring lattice site has coefficient $e^{-2}$, and a site two steps away has coefficient $e^{-8}$.
 
 For $R\le63$ and $0<h\le1/2048$, all other atoms together, including those at negative positions, contribute at most $16\exp[-\log^2(3/2)/(16h^2)]$ to each matrix entry. Even after including these atoms and the off-diagonal terms from the prime 2, the $2R+1$ readings recover every displacement mass. An absolute error of at most $\varepsilon>0$ in each normalized reading gives an error below $1.373\varepsilon$ in each recovered mass. The estimate assumes the positions and the width of the window track the arc length accurately. With a fixed window width, two feasible preparations that remove $m$ gates in secret ($1\le m\le16$) can instead give a maximum difference of order $h^{4m}$ in the raw readings on a fixed interval of positive length. The explicit formula connects the same prime-power heat reading to the actual zeta zeros. The precision of its inversion also depends on the spatial resolution of the measurement. [Prime-2 peak height, translation matrix and error units](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7281969027)

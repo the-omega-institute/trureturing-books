@@ -34,6 +34,24 @@ $$
 
 去权时，在 $(0,1]$ 乘 $x^\epsilon$ 只会缩小范数，在 $(1,\infty)$ 则直接用尾和 $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$。端点 $\epsilon=1/4$ 得到 $N^{-1/12}$ 的范数误差。这里的常数允许依赖固定的阻尼参数。 [Báez–Duarte，§2，引理 2.1 与式 (2.7)](https://arxiv.org/abs/math/0202141v2)
 
+**一阶 Riesz 加权截断。** 在同一有限伸缩空间中，可给第 $a$ 项乘上权重 $1-a/X$。令 $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$。移线估计给出：固定 $0<\epsilon<1/2$、$0<b<\epsilon$ 和 $\delta>0$，存在单个 $C>0$，对所有实数 $X\ge1$ 与 $t$ 都有
+
+$$
+|S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
+$$
+
+移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，该半平面内 ζ 的非极点都不为零。倒数在 ζ 的极点处解析延拓，因此移线只跨越 Perron 核在移线变量 $z=0$ 的极点。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
+
+对固定 $0<\epsilon\le1/4$，取 $\delta=1/16$。右侧 ζ 增长界在大高度给出指数 $1/16$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。常数可以依赖 $\epsilon$ 和 $b$。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+
+**正半轴上的截断速率（书面推导）。** 固定 $0<b<\epsilon\le1/4$，令 $G_X(x)=x^{-\epsilon}\sum_{a\le\lfloor X\rfloor}\mu(a)a^{-2\epsilon}(1-a/X)\rho_a(x)$，并令 $G(x)=x^{-\epsilon}f_{2\epsilon}(x)$。当 $0<\Re s<1$ 时，全正半轴恒等式为 $\int_0^\infty x^{s-1}\rho_1(x)\,dx=-\zeta(s)/s$。换元 $u=ax$，在角频率约定 $\mathcal M g(t)=\int_0^\infty x^{-1/2+it}g(x)\,dx$ 下得到 $\mathcal M G_X(t)=-(\zeta(s_-)/s_-)S_X(t)$。每个有限和在零附近为 $O(x^{-\epsilon})$，在无穷远为 $O(x^{-1-\epsilon})$，所以有限和及其差都满足 Mellin–Plancherel 所需的平方可积与绝对收敛条件。[Báez–Duarte，第 2.2 节，式 (2.6)–(2.7)](https://arxiv.org/pdf/math/0202141v2#page=4)
+
+作有限差时，倒数 ζ 项抵消。由上面的估计、$|u-v|^2\le2(|u|^2+|v|^2)$ 及使用测度 $dt/(2\pi)$ 的 Mellin–Plancherel 恒等式，得到 $\|G_Y-G_X\|_2^2\ll_{\epsilon,b}Y^{-2b}+X^{-2b}$。对每个 $x>0$，$\rho_a(x)\le1/(ax)$ 给出与截断无关的可和上界 $x^{-1-\epsilon}a^{-1-2\epsilon}$，所以沿整数 $Y\to\infty$ 有 $G_Y(x)\to G(x)$。对有限差的平方应用 Fatou 引理，得到
+$$
+\|G-G_X\|_{L^2(0,\infty)}\ll_{\epsilon,b} X^{-b}\qquad (X\ge1).
+$$
+因此上述分数部分级数就是 $L^2$ 极限。这里固定阻尼，令 $\epsilon$ 趋零需要另行控制下文的 ζ 比值。[Lean 形式化](https://github.com/the-omega-institute/trureturing/issues/37012)
+
 **阻尼趋零时的 Poisson 能量。** 令 $s_0=1/2+it$，$\xi(s)=A(s)\zeta(s)$，其中 $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$。置 $\Xi(z)=\xi(1/2+iz)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\Xi$ 的零点均为实数。将相反的零点配对，Hadamard 乘积写为 $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$，其中 $\gamma$ 遍历不同的正零点纵坐标，$m_\gamma$ 为解析重数。由 $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$，乘积在紧集上一致收敛。商
 
 $$
