@@ -407,6 +407,49 @@ These four thresholds increase strictly with $m$. Since $81/123<2/3$, even the l
 
 If $X,\delta$ are fixed before drawing a zero with $0<\operatorname{Im}\rho\le T$, weighted by analytic multiplicity, the classical RH six-prime address law assigns probability $(1+O(1/\log T))/64$ to each depth-one address. Summing over the $N$ passing labels gives acceptance probability $(N/64)(1+O(1/\log T))$. The zero selects the gate label, and the seed and label determine the geometric turn. Converting that angle to a physical duration requires a clock calibration. [Six-prime word frequencies in Chapter 3](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
+### Which rotation can be recovered after the gate addresses are erased? {#ou-anonymous-gate-turn-spectrum}
+
+`ARGUED` At one fixed seed $X$, let each signed gate report the angle between its two oriented arcs at the join. Erase the addresses, keeping all $64$ readings with multiplicity. If the instrument reads two fidelities, first pair them within each gate to form its cosine score $s_{uv}=4(F_*-F)/3=u\cdot Rv$. Here $R=\operatorname{Ad}_X$, and the target $u=u_a$ and source $v=-u_b$ each range over the set $V$ of eight directed unit body diagonals. With labels, the identity $\sum_{v\in V}vv^{\mathsf T}=(8/3)I$ recovers the whole matrix as $R=(9/64)\sum_{u,v}s_{uv}uv^{\mathsf T}$. The anonymous angles still give the distance to the nearest cube node throughout the following range.
+
+Choose a nearest proper cube rotation $C$ and let $\tau$ be the principal angle of $E=C^{-1}R$. The eight turns with $u=Cv$ are at most $\tau$. Every other turn is at least $\gamma-\tau$ by the spherical triangle inequality, where $\gamma=\arccos(1/3)$. Hence for $\tau\le\gamma/2$ the largest eight cosines are precisely the values $v\cdot Ev$, including multiplicities. Ties at the boundary leave those values unchanged. Their mean $M$ follows from the second moment of the diagonals,
+
+$$
+M=\tfrac18\sum_{v\in V}v\cdot Ev=\tfrac13\operatorname{tr}E,
+\qquad \cos\tau=\tfrac{3M-1}{2}.
+$$
+
+The readings can certify the range without identifying $C$. If at least four exact turns pass a tolerance $0\le\delta<\delta_0=\arcsin(1/3)$, at least two source lines pass, since each line contributes at most one antipodal pair of addresses. The two-line bound gives $\cos\tau\ge3\cos\delta-2>2\sqrt2-2>\sqrt{2/3}=\cos(\gamma/2)$. With sorted angular errors at most $\epsilon$, the certificate still applies if the fourth smallest reported angle plus $\epsilon$ is at most $\delta$. The radius $\gamma/2$ is sharp over all axes. Take $x,y\in V$ with $x\cdot y=1/3$ and rotate $x$ toward $y$ about $x\times y$ through $\gamma/2<\tau<\pi/4$. The identity remains the unique nearest node. The self-match of $x$ has turn $\tau$, while the turn to $y$ is only $\gamma-\tau$. The largest eight cosines now have a strictly greater sum than the eight self-matches. [Continuation bound from two source lines](appendix-a-hopf-fiber-clocks.md#ou-bilateral-gate-continuation-fibers)
+
+For positive $\tau$ in the closed band, put the absolute coordinates of the unit axis $n$ of $E$ in order $a\ge b\ge c$. Each matching score satisfies $s=\cos\tau+(1-\cos\tau)(n\cdot v)^2$. For each of the upper eight scores form $t=\sqrt{3(s-\cos\tau)/(1-\cos\tau)}$. Halve the multiplicity of each value to account for antipodes. The four numbers in decreasing order are $a+b+c,\ a+b-c,\ a-b+c,\ |a-b-c|$. Writing the first three as $t_1,t_2,t_3$ gives
+
+$$
+(a,b,c)=\tfrac12(t_2+t_3,\ t_1-t_3,\ t_1-t_2).
+$$
+
+This identifies the remaining ambiguity on the band. Independent proper cube rotations of the source and target frames permute the scores, and transposing $R$ exchanges their two indices. Conversely, equal spectra give the same $\tau$ and $(a,b,c)$. After removing the respective nearest nodes, the axes differ by a signed coordinate permutation. A permutation of positive determinant gives cube conjugation. One of negative determinant gives the same axis map after transposing the rotation to reverse its axis and applying a proper cube conjugation. At $\tau=0$ the distance is zero and the residual axis is undefined.
+
+The error bound depends on what is read. Suppose $\tau\le T\le\gamma/2$ is known and each reported angle differs from its true angle by at most $\epsilon$ under sorted matching. Sorting preserves any such entrywise error bound. Average the cosines of the eight smallest reported angles and clip the resulting estimate of $(3M-1)/2$ to $[\cos T,1]$ before taking its arccosine. Then
+
+$$
+|\widehat\tau-\tau|\le L(T)\epsilon,\qquad
+L(T)=\sqrt{\frac{2+\cos T}{1+\cos T}}.
+$$
+
+Where the inverse is unclipped, its partial derivatives in the eight angles are nonnegative. At an inferred angle $t$ they sum to $3\,\overline{\sin\theta}/(2\sin t)$, with the bar denoting the eight-entry mean. Since $\overline{\sin\theta}\le\sqrt{1-M^2}$, this sum is at most $L(t)\le L(T)$. Integrate along the segment between the sorted angle lists and extend by continuity at the endpoints. A coordinate-axis rotation has eight equal matching angles, and varying them together attains the local slope. If the instrument instead reports only the scalar mean with additive error $|\widehat M-M|\le\eta$, the same clipped inverse has error at most $\arccos(\max\{\cos T,1-3\eta/2\})$. A given angular increment changes the cosine least at zero on this band. Reporting $1-\eta$ at zero attains the bound, which is asymptotic to $\sqrt{3\eta}$ for fixed $T>0$.
+
+Keeping all $64$ cosines restores linear angular stability near zero. For $\tau<\delta_0$, sort the scores and the cube-node scores in decreasing order and take the Euclidean distance $D$ between the two lists. The node values $1,1/3,-1/3,-1$ have multiplicities $8,24,24,8$. The two end groups come from matching and antipodal directions. Each middle group starts an angular distance $\delta_0$ from a right angle, so its scores keep their sign. Sorting thus permutes entries only within equal baseline values. Applying the frame identity in both indices gives
+
+$$
+D^2=\sum_{u,v\in V}\bigl(u\cdot(E-I)v\bigr)^2
+=\tfrac{64}{9}\|E-I\|_F^2=\tfrac{512}{9}\sin^2(\tau/2).
+$$
+
+If every cosine in the complete reported spectrum is within $\eta$ of its sorted match in the true spectrum, then $|\widehat D-D|\le8\eta$. Invert by $2\arcsin(3D/(16\sqrt2))$, clipping $D$ first to the interval for the known angular range. The absolute angular error is at most $(3/\sqrt2)\sec(\delta_0/2)\eta$.
+
+A single right join can give exactly the same passage bits as the identity. Divide the three norm-$25$ quaternions $25,\ 20+15i,\ 16+12i+15j$ by $25$ to obtain $x,y,z$ on round unit $S^3$. The two short legs and the direct arc have overlaps $u=v=4/5$ and $w=16/25=uv$. The join is orthogonal and the two logarithmic book clocks both read $-K_0\log(16/25)$. The Gram formula gives a transport fidelity loss of $1/82$. In the common left-trivialized frame, folded transport followed by inverse direct transport has rotor proportional to $9+k$. Align that frame's $i,j,k$ with the three coordinate axes of the gate cube and use the relative rotor $X=(9+k)/\sqrt{82}$ as the gate seed. Compare it with the seed $X=1$. Their nearest-node angles are $\tau=2\arctan(1/9)$ and zero. For the former seed all eight self-match cosines are $121/123$, and every other turn is at least $\gamma-\tau$. Fix $\delta=\arccos(49/50)$. Since $121/123>49/50$ and $\tau,\delta<\delta_0<\gamma/2$, both seeds pass exactly the eight labels with $u_a=-u_b$. [Gram formula for direct and folded transport](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit)
+
+The labelled passage bits coincide, so the acceptance probabilities are exactly equal under any shared address weights. Conditional on classical RH, fixing the seed and tolerance before sampling zeros with analytic multiplicity gives the existing depth-one weight $(1+O(1/\log T))/64$ per label, with $T$ now the zero-height cutoff. The recovered $\tau$ is an $\mathrm{SO}(3)$ angle. The geodesic distance on unit $S^3$ to the closer of the two lifts of the nearest node is $\tau/2$. The radius of the planar S-divider arc has its own length calibration. Applying this comparison to routes with one or two right joins on the minimal arc body requires corresponding paths and endpoint frames in the body's actual metric and connection. Converting the book reading to physical elapsed time also requires a speed law and clock calibration along those paths. [Six-prime law for fixed gate words](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [Routes with one and two right turns](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [Connection on the actual body boundary](appendix-a-hopf-fiber-clocks.md#ou-actual-body-holonomy)
+
 ### Can dot products from several axes recover the sign? {#ou-fiber-scalar-triad}
 
 `ARGUED` Let two preparations rotate identical sets of reference needles. Each needle reports only the dot product $d_n=H_n(p)\cdot H_n(q)$ of its two final directions. Write the relative spinor as $\bar p q=w+v$ with imaginary part $v$. Quaternion conjugation gives $d_n=2w^2-1+2(v\cdot n)^2$. For two orthogonal needles $i,j$, put $A=(1+d_i)/2,\ B=(1+d_j)/2$. The attainable values of $t=w^2$ fill precisely
