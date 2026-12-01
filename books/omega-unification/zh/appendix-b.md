@@ -1,6 +1,6 @@
 # 附录 B 受控术语词典、六层证据总账与实时形式化统计
 
-本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供四份核心速查总表：全书受控中英术语与数学符号词典、六层认识论证据分层总账、双座五卡交互实验室 `OMEGA//UNIFY`（`behrend-unification-lab`）与 `OMEGA//UNIFY-BRIDGE`（`omega-unification-taiji-hexagram-rh-bridge-lab`）及九幅双语定制静态图索引，以及基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建时实时生成的全书形式化验证统计。上游复算仓库结构、`ShellProjection.lean` 与 34 支代表性脚本索引见 [附录 A](appendix-a.md)。
+本附录为《OMEGA 统一》（`OMEGA//UNIFY`）全书五卷十五章提供五份核心速查总表：全书受控中英术语与数学符号词典（B.1）、六层认识论证据分层总账（B.2）、双座五卡交互实验室 `OMEGA//UNIFY` 与 `OMEGA//UNIFY-BRIDGE` 及九幅双语定制静态图索引（B.3）、基于所钉 `trureturing@dev` 提交 [{commit}](trureturing:) 在构建期实时生成的全书形式化验证统计（B.4），以及**全书重组章节与九篇附录对十大已知物理支柱的全景匹配与跨卷组合总图**（[B.5](appendix-b-known-physics-atlas.md)）。原附于本附录下的自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书现已独立归入 [附录 I](appendix-i.md)；上游复算仓库与脚本索引见 [附录 A](appendix-a.md)。
 
 ## B.1 受控双语术语与核心符号词典 {#sec-ou-appb-glossary}
 

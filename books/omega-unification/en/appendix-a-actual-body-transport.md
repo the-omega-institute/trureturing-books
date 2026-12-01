@@ -1,4 +1,4 @@
-# Actual Arc-Body Registration and Tangent Transport
+# G.9 Actual Arc-Body Registration and Tangent Transport
 
 ## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
 
