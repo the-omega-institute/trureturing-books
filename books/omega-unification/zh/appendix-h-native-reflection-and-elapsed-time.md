@@ -43,6 +43,91 @@ $$
 
 对两指令模型，重构空间为加权直和中 $P$ 的像之闭包。在各有限轨道上对角化，保留 $P^2$ 中特征值 $\lambda>0$ 的特征向量。对指定分块时长 $a$，各模式能量定义为 $-a^{-1}\log\lambda$。其定义域由能量加权系数平方可和的向量组成。这个稠密定义的对角 Hamiltonian 自伴且非负，各分量乘单位相位 $e^{it\log\lambda/a}$ 给出实时酉群，即使非零特征值积聚于零。构造也可按同一高度处方归一化限制在任一非空完整原生轨道并集。若要将原定义 $\mathcal B_\Omega$ 选定的子午线认同为这些路径，还须给出保持定义域及联络的映射，并推导物理时长及权重。高度指数六是此存在性构造中指定的测度选择。
 
+<a id="ou-native-body-support-retention-detail"></a>
+
+**正支撑上保留哪些实际体信息？** `ARGUED` 对[两个完整恒时长例外分量](appendix-a-actual-body-transport.md#ou-native-exception-body-algebras)，最大等距可重构体读数代数分别是 Hurwitz 分量的三类代数 $\mathcal A_H\cong\mathbb C^3$ 与第二个实旋子例外分量的常量 $\mathcal A_R=\mathbb C1$。关键是将上述正支撑对数构造的支撑与实际注册纤维相交；正的两指令转移本身并不保留全部等时信息。[共同钟的零谱原子判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890)给出同一机制的一般形式，以下给出本例所需的完整有限维论证及精确损失。
+
+先固定其中一个完整分量 $O$，保留二十四个带符号单位状态、全部 64 地址及重数、严格带符号守卫、有限严格正权和原持久标记准备。体读数反极不变，故可在十二条射线上计算，原分量概率为 $\pi(x)=1/12$，内积为 $\langle f,g\rangle_\pi=\frac1{12}\sum_{x\in O}\bar f(x)g(x)$。记 $P$ 为此射影转移，$T=P^2$，$\mathcal B=\{f\circ\rho:f:\rho(O)\to\mathbb C\}$ 为全部体读数的拉回空间。读数与其拉回沿用同一符号。原始时长恒为 $\ell=\log2$；对任一有限有效标记 $z=\kappa\lambda$，合法权共有正因子 $w(1/2)e^{-z\ell}$，它在逐行归一化时消去，所以原完整持久标记混合在这些分量上也给出同一个核，$z=0$ 时亦然。原平稳源保持射线过程 $X(t)$ 在间隔 $a=2\ell$ 上恰前进两次 $P$ 转移，也适用于平稳随机相位；令 $Y(t)=\rho(X(t))$。
+
+精确保留合同如下：对含常量且在共轭下封闭的子代数 $\mathcal A\subseteq\mathcal B$，存在到 Hilbert 空间 $\mathscr H$ 的线性等距映射 $J$，以及 $S(0)=I$ 的强连续半群 $S(t)$，其中每个 $S(t)$（$t\ge0$）都是正自伴压缩，使全部 $f,g\in\mathcal A$ 和 $n\in\mathbb Z$ 满足
+
+$$
+\langle Jf,S(|n|a)Jg\rangle_{\mathscr H}
+=\mathbb E[\overline{f(Y(0))}g(Y(na))]
+=\langle f,T^{|n|}g\rangle_\pi.
+$$
+
+$n=0$ 保留原等时内积；平稳可逆性给出负采样间隔的同一公式。这是两时刻重构合同，观测过程的自主 Markov 因子及未采样路径的认同是另外的要求。
+
+**从字面地址得到三类转移。** 在 Hurwitz 输入 $1$ 处，每个合法后继 $h=(1+\epsilon_1i+\epsilon_2j+\epsilon_3k)/2$ 有内积 $1/2$。令右因子 $B=(1+\beta_1i+\beta_2j+\beta_3k)/2$，则左因子必须是 $A=hB$。条件 $\operatorname{Re}A=1/2$ 等价于 $\sum_j\epsilon_j\beta_j=-1$，恰有三个符号三元组解；相应的 $A$ 均为字面半单位因子。左乘任一 Hurwitz 单位经共轭置换左因子字母表，所以每点都有相同计数。$H/Q_8$ 的三类正是 $C_0,C_+,C_-$，八个合法增量各到达另外两类中的一条射线。因此每个异类后继恰有三个地址，概率为 $3/24=1/8$，同类转移为零。
+
+第二个实轨道的带符号单位提升为 $rH$，其中 $r=(1+i)/\sqrt2$。$r$ 的共轭是坐标轴的带符号置换，故保持 Hurwitz 因子及字母表；左乘 $r$ 将上述地址计数和内积原样运到这个轨道。直接相乘把三个类送到 $D_1,D_2,D_3$，即三种互补坐标支撑配对，每类四条射线。这个比较映射不把 $r$ 加入原生门集。两个分量上的共同转移因而为完全三部图转移。记 $\mathcal Q$ 为各四射线类内平均的正交投影，$\Pi$ 为十二条射线上的总平均，则
+
+$$
+P=\frac{3\Pi-\mathcal Q}{2},\qquad
+T=\frac{3\Pi+\mathcal Q}{4}
+=\Pi+\frac14(\mathcal Q-\Pi),\qquad
+\operatorname{ran}T=\operatorname{ran}\mathcal Q.
+$$
+
+这里 $P$ 的谱为 $1,-1/2,0$，重数依次为 $1,2,9$；这是十二射线上的反极偶扇区谱，不是完整二十四状态带符号算子的谱。全部原生带符号路径及地址重数仍被保留。
+
+**等距保留的必要性与充分性。** 对合同中的 $R=S(a)$，若 $Rv=0$，则 $\|S(a/2)v\|^2=\langle v,Rv\rangle=0$。逐次二分并用强连续性得到 $v=0$，故 $R$ 单射。取实多项式 $h(t)=(t-1)(t-1/4)$。上述转移有 $Th(T)=0$ 及 $h(T)=(I-\mathcal Q)/4$。采样合同给出所有非负整数矩，因而对任意 $v=Jf$ 有
+
+$$
+\|Rh(R)v\|^2=\|Th(T)f\|_\pi^2=0,\qquad
+\|h(R)v\|^2=\|h(T)f\|_\pi^2
+=\frac1{16}\|(I-\mathcal Q)f\|_\pi^2.
+$$
+
+这些等式由展开实多项式平方得到。单射性先迫使 $h(R)v=0$，再迫使 $(I-\mathcal Q)f=0$。因此扩大目标 Hilbert 空间也不能保留带零模分量的体读数。反之，在 $\operatorname{ran}\mathcal Q$ 上，原内积下的正支撑对数给出
+
+$$
+S(t)=\Pi+e^{-t}(I-\Pi),\qquad
+\mathsf H=I-\Pi,\qquad e^{-a}=1/4.
+$$
+
+取 $J$ 为包含映射即可满足全部合同。故精确保留恰要求 $\mathcal A\subseteq\mathcal B\cap\operatorname{ran}\mathcal Q$。Hurwitz 的注册纤维包含于各类，交集是三类函数代数；第二个实分量的未来尖端纤维同时遇到三个类，交集恰为常量。这证明两个最大性结论。Hurwitz 保留空间的原始钟能量为 $0,1,1$；常量空间上 $S(t)=I$。
+
+**等时 Gram 矩阵的精确损失。** 正支撑正交投影在应用对数前删除的信息为
+
+$$
+\begin{aligned}
+L(f,g)&=\langle f,g\rangle_\pi-\langle\mathcal Qf,\mathcal Qg\rangle_\pi
+=\langle(I-\mathcal Q)f,(I-\mathcal Q)g\rangle_\pi,\\
+D(f)&=L(f,f)=\frac1{12}\sum_{E}\sum_{x\in E}|f(x)-m_E|^2,
+\qquad m_E=\frac14\sum_{x\in E}f(x).
+\end{aligned}
+$$
+
+这里 $E$ 遍历所选分量的三个类。全部正采样间隔有 $\langle f,T^ng\rangle=\langle\mathcal Qf,T^n\mathcal Qg\rangle$，$n\ge1$，而 $n=0$ 的差恰为 $L(f,g)$。任意有限读数列的损失 Gram 矩阵 $[L(f_i,f_j)]$ 正半定，且为零恰当且仅当每个 $f_i$ 都类常值。$\mathcal Qf$ 在第二个实分量上未必是体读数：它可以区分同一未来尖端的隐藏代表元；只有上述交集内的读数等距保留。
+
+在 Hurwitz 体上，令 $p,c$ 分别为过去、未来尖端值，$b_\epsilon$ 为八分区值，$m_\sigma=\frac14\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}b_\epsilon$。因 $C_0$ 的四个射线值为 $p,c,c,c$，精确损失为
+
+$$
+D_H(f)=\frac{|p-c|^2}{16}
++\frac1{12}\sum_{\sigma=\pm1}\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}|b_\epsilon-m_\sigma|^2.
+$$
+
+十维体空间因此有七个独立的丢失方向；零损失恰要求 $p=c$ 且每个符号积组内四值相同，也就是 $f\in\mathcal A_H$。
+
+在第二个实分量的注册体上，令 $c=f(C)$、$x_{j,\pm}=f(\rho[1\pm e_j])$，$u_j=(x_{j,+}+x_{j,-})/2$、$d_j=(x_{j,+}-x_{j,-})/2$、$\bar u=\frac13\sum_j u_j$，并记 $\operatorname{Var}_\pi(f)=\|f-\Pi f\|_\pi^2$。类平均为 $m_j=(u_j+c)/2$。将各类的四值代入上式，得到
+
+$$
+\begin{aligned}
+D_R(f)&=\frac1{12}\sum_j|u_j-c|^2+\frac16\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)&=\frac16\sum_j|u_j-\bar u|^2+\frac16\sum_j|d_j|^2+\frac14|\bar u-c|^2,\\
+D_R(f)-\tfrac12\operatorname{Var}_\pi(f)&=\frac18|\bar u-c|^2+\frac1{12}\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)-D_R(f)&=\frac1{12}\sum_j|u_j-\bar u|^2.
+\end{aligned}
+$$
+
+所以 $\operatorname{Var}_\pi(f)/2\le D_R(f)\le\operatorname{Var}_\pi(f)$。下界取等恰当且仅当每对普通点同值且 $\bar u=c$；上界取等恰当且仅当三个对均值相同。零损失恰为常量。在七维体空间内，$u_j=-c$ 与任意 $d_j$ 给出四维完全零转移空间；$c=0,d_j=0,\sum_j u_j=0$ 给出另外二维中心化空间，其正支撑投影恰保留一半模平方。因此损失二次型的秩为六，而不是六个体方向全为转移零模。
+
+两分量共享一个实际坐标见证：[连续体读数](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies) $k=(1+|W|-U)^2=q_0^2/\|q\|^2$。Hurwitz 上它在四轴类的值为 $1,0,0,0$，在半单位类恒为 $1/4$；第二个实分量的每类值为 $1/2,1/2,0,0$。因此两者均有 $\mathcal Qk=1/4$、$\|k-1/4\|_\pi^2=1/16$ 及 $P(k-1/4)=0$。这 $1/16$ 等时信息在每个正采样间隔完全消失，故完整体代数均不满足等距合同。
+
+进一步偶数分块仍有相同零模。Hurwitz 的非零中心化保留读数 $g$（$\Pi g=0$）在原始时刻 $\ell$ 的关联为 $-\|g\|^2/2$，而重构 $S(\ell)$ 给出 $+\|g\|^2/2$。因此所得半群精确插值所述偶历元关联，未将源保持原生路径在采样之间认同为该半群。这些是原 `MODEL` 上的书面推导；经典 RH 保持为 [@thm-ou-ch03-imported-rh] 的已证冻结输入，原过程与实际体动力学之间的完整交织映射仍须另行构造。
+
 <a id="ou-native-endpoint-continuous-limit-detail"></a>
 
 **有限端点值域的连续极限。** `ARGUED` 原生端点路径的静态观测至多取 288 个值；
@@ -380,6 +465,117 @@ $-(\ell/Z)\sum_\lambda p_\lambda/B_\mu(\kappa\lambda)$；全路径反演距离�
 两者都不把出边相关的源保持区间变成普通用时上的正反射形式。
 [真实位置的局部绝对连续判据](#ou-actual-position-os-obstruction-detail)适用于连续路径，不能直接用于这里的跳跃路径。
 经典 RH 仍为 [@thm-ou-ch03-imported-rh] 的已证输入；这里对指定原生过程的概率推导不增加物理认同或新的 Lean 验证声明。
+
+<a id="ou-native-registered-body-reflection-detail"></a>
+
+**实际注册体上的反演与两时刻负配对。** `ARGUED` 塌缩未来尖端会隐藏部分指令；
+它是否也会隐藏普通用时反演的障碍？对上述同一个过程，答案由下列精确结论给出。
+采用[整个虚部空间的实际边界与几何依赖](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies)，
+令 $Y(t)=\rho(X(t))\in K$、$P_\alpha^Y=\rho_*P_\alpha$，这里推前逐时作用于路径。
+沿用原 64 地址、重数、严格带符号守卫 $0<u<1$、原时长 $\tau=-\log u$、有限严格正权重
+（实载体上为 Borel）、每路径一个有限持久标记 $z=\kappa\lambda$ 及原条件逐指令组合。
+允许 $\kappa=0$、任意轨道／标记相关的分量概率 $\alpha$、隐藏标记、无统一时长下界及 $J_\alpha=\infty$。
+有理单位准备与另行指定的实／Haar 准备各在自己的载体上使用相同论证，不增加其他平方类的有理准备。
+反射仍为普通时间反射 $\Theta Y(t)=Y((-t)-)$，不含几何 $F$。
+沿用 $e_\alpha=\alpha\{i:O\subset\mathcal E\}$，则
+
+$$
+P_\alpha^Y=\Theta_*P_\alpha^Y\ \Longleftrightarrow\ e_\alpha=1,
+\qquad
+\|P_\alpha^Y-\Theta_*P_\alpha^Y\|_{\mathrm{TV}}=1-e_\alpha,
+\quad \|P-Q\|_{\mathrm{TV}}=\sup_B|P(B)-Q(B)|.
+$$
+
+此外，对每个 $\alpha$ 及每个 $T>0$，存在不同的 $s,t\in(0,T)$、实际环境坐标
+$(U,W_1,W_2,W_3)$ 的实多项式 $p$ 及实数 $c$，使
+
+$$
+F=p(Y_s)-c\,p(Y_t),\qquad
+Q_\alpha^Y(F):=\mathbb E_{P_\alpha^Y}[\overline{F(\Theta Y)}F(Y)]<0.
+$$
+
+下面分别证明全路径事件与有限柱函数的结论。
+
+**只读取非塌缩区间的路径事件。** 令 $\mathscr S_K$ 要求：每个完整的、极大的恒值区间，
+若当前体状态 $b\ne C$ 且紧接着的体状态 $c\ne C$，其长度必须等于
+$\tau(\rho^{-1}b,\rho^{-1}c)=-\log|q_b\cdot q_c|$，其中取单位射线代表。
+在正向过程的这些区间上，相邻原像是一条已经合法的边；绝对值仅复原其正重叠，不接纳负重叠边。
+该事件完全不约束 $C$ 的保持区间：一个这样的区间可以合并多条不可见的尖端内指令。
+非塌缩纤维是单点，且合法边改变完整射线，所以每个被检验的非塌缩区间恰为一条原始源保持区间。
+由此 $P_\alpha^Y(\mathscr S_K)=1$。
+
+这个事件是体路径可测的。每个紧时间窗内只有有限次原始跳跃，故也只有有限次可见跳跃。
+每个非空恒值开区间都含有理时刻；从这些读数可用有理上下确界复原该区间的两端、长度及紧接着的状态。
+例如，对区间内有理时刻 $r$，右端是满足所有 $v\in[r,a)\cap\mathbb Q$ 都有 $Y(v)=Y(r)$ 的有理 $a>r$ 的上确界，
+左端同理；右端后的有理读数极限给出后继。按有理时刻枚举并去重，便得到全部完整区间。
+所有这些运算及非塌缩逆映射均为 Borel，因此对全部这些区间施加所列等式定义可测事件。
+未完成或无穷长区间不参加检验；在所述分量律下，有限不可约链反复到达非塌缩点，尖端内的连续隐藏运行也几乎必然终止。
+
+对每个非例外分量，体页证明的非塌缩路径 $Ly\to Lq\to Lz$ 几乎必然反复出现，且
+$\tau(Ly,Lq)\ne\tau(Lq,Lz)$。正向中央区间保持 $\rho(Lq)$，长度是 $\tau(Lq,Lz)$；
+反向后其后继变为 $\rho(Ly)$，所以 $\mathscr S_K$ 要求另一个不等的长度 $\tau(Lq,Ly)$。
+因此 $\Theta_*P_i^Y(\mathscr S_K)=0$。
+在 $\mathcal E$ 上，已有的全射线反演证明给出恒时长 $\ell=\log2$ 的可逆平稳律，
+逐时确定性注册保持这个反演不变性，即使若干尖端区间合并亦然。
+故 $\Theta_*P_\alpha^Y(\mathscr S_K)=e_\alpha$。
+这个事件给出全变差下界 $1-e_\alpha$；正反两律共有的可逆例外子测度质量为 $e_\alpha$，给出相同上界，
+并证明所列充要条件。事件无需读取标记、轨道标签、地址或尖端内方向，任意隐藏分量混合也不能抵消此障碍。
+
+**在原准备中局部化体读数。** 保留全射线证明的 $\delta(O)=\min T_O>0$、
+$B_n=\{O:\delta(O)\ge1/n\}$。它们是有限合法重叠公式定义的 Borel 轨道不变量，递增覆盖所有轨道。
+选 $\alpha(B_n)>0$，置 $\epsilon=1/n$，使用体页的连续读数 $k$，并定义
+
+$$
+h(b)=\begin{cases}
+1_{B_n}(O(\rho^{-1}b))\,k(b),&b\ne C,\\
+0,&b=C.
+\end{cases}
+$$
+
+这是有界 Borel 体读数。由于 $k(C)=0$，其拉回在所有射线上恰为 $1_{B_n}(O(x))k(\rho x)$，
+包括来自不同轨道而注册到同一尖端的输入。
+它在未选分量的整条路径上为零，没有改换或条件化物理准备；以下历元表达式中将 $k(\rho x)$ 简写为 $k(x)$。
+对选中分量及 $0\le u<\epsilon$，前述平稳相位积分的至多一次原始跳跃公式适用，给出
+
+$$
+\begin{aligned}
+R_h(u)&=\mathbb E[h(Y_0)h(Y_u)]=A-bu,\\
+A&=\int_{B_n}\pi_O(k^2)\,\alpha(di)>0,\\
+b&=\int_{B_n}\frac{\mathbb E_{Q_i}(k(x_1)-k(x_0))^2}{2m_i}\,\alpha(di)>0.
+\end{aligned}
+$$
+
+正性由 $k$ 在每个轨道的严格正边能量保证，且 $0\le k\le1$、$m_i\ge\epsilon$ 给出 $b\le1/(2\epsilon)<\infty$。
+尖端到尖端的隐藏边贡献零增量，未把合并的体保持区间当作单条原始指令。
+因此即使全局强度发散，此积分也只使用受控的局部强度。
+在任意 $(0,T)$ 内选不同的充分小正数 $s,t$，使 $2\max(s,t)<\epsilon$ 及 $A-2bt>0$。
+平稳性给出反射矩阵的行列式 $-b^2(s-t)^2$，故取 $c=(A-b(s+t))/(A-2bt)$ 就有
+
+$$
+Q_\alpha^Y\bigl(h(Y_s)-c h(Y_t)\bigr)
+=-\frac{b^2(s-t)^2}{A-2bt}<0.
+$$
+
+最后将这个实际体读数换为坐标多项式。时间切口边际 $\mu_K$ 是紧 $K$ 上的 Borel 概率，
+即使准备只在有理单位射线上支撑也如此。
+连续实函数在 $L^2(\mu_K)$ 中稠密；环境坐标分离 $K$ 的点且含常数，
+Stone–Weierstrass 定理使坐标多项式一致稠密于连续函数。
+故可取实多项式 $p_j\to h$ 于该 $L^2$，并令 $F_j=p_j(Y_s)-c p_j(Y_t)$。
+平稳性给出正向及反射两侧的误差均至多 $(1+|c|)\|p_j-h\|_2$；
+Cauchy–Schwarz 将 $Q(F_j)-Q(F)$ 控制为这两个误差乘以有界的 $L^2$ 范数之和。
+于是 $Q(F_j)\to Q(F)<0$，某个有限次多项式便是所需见证。
+次数、测试时间和负值大小可依赖 $\alpha$；这里没有统一实验分辨率或次数上界。
+
+在有理 Hurwitz 例外上，原来的 $h_H$ 正是过去尖端的指示函数，因其原像只有 $[1]$，
+所以已有显式值 $Q(4h_H(Y_{\ell/8})-5h_H(Y_{\ell/4}))=-e_H/24$ 原样成立。
+实载体例外中的其他平方类即使有不可见尖端内边，也由一般 $k$ 论证覆盖。
+原有三种有理准备的 $e$ 及其 $1-e$ 公式均保留；三种实 Haar 悬挂仍有 $e=0$，所以完整正反体路径律互相奇异。
+这一个无穷路径结论不表示每个有限窗口、每种稀疏采样都奇异，也不给出有限记录辨别速率。
+当 $e<1$，有理时刻柱事件生成路径可测结构，故至少某个有限确定时刻体柱律不反演不变。
+当选定读数边能量为零或 $s=t$，行列式为零；沿路径恒定的不变量代数仍有 $Q(F)=\mathbb E|F|^2$。
+完整体代数始终包含上面构造的正能量读数，故包括 $e=1$ 在内都不满足普通 OS 正性。
+这些是已有 `MODEL` 上的书面推导；经典 RH 保持为 [@thm-ou-ch03-imported-rh] 的已证冻结输入。
+[四项零拟合物理推导](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4)仍为 $0/4$。
 
 **实际总弧钟的哪些筛选保持正性？** 在有限状态空间上取对称非负边核 $A$ 及对称正边时长 $\tau_{xy}$。对正总时长上的实函数 $f$，构造未归一化两指令核
 

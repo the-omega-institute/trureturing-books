@@ -105,6 +105,56 @@ $$
 
 Scaling the unnormalized form by $B^{-s}$ makes its larger weights diverge and its smaller weights vanish. A component-constant trial function gives the upper bound $\Lambda_B$. A convergent subsequence of unit mean-zero minimizers with bounded scaled energy must become constant on each component. Keeping the critical weights gives the matching lower bound. The row sum is $m_U U^s(1+o(1))$. This remains valid when $B=U$, in which case the strict-above graph has only singletons. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` places each nontrivial zero of $\zeta$ on the critical line. In this pure-power kernel, fix $\kappa>0$ and use $s=\kappa\gamma$ as the model calibration at positive ordinates $\gamma$. Along a sequence of positive ordinates tending to infinity, one has $s\to\infty$ and the fixed-orbit rate is $\exp[-\kappa\gamma\log(U/B)]$. The prefactor uses the overlaps of that fixed orbit. [Large-mark gap and component masses](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7313335318) · [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### The worst large-mark gap and its normalizer profile {#ou-boundary-native-acute-minimax-gap}
+
+`ARGUED` Let $\delta_T=1/2$ on signed spinors and $\delta_T=1$ on projective spinors. This is the gap of the uniform walk $T$ by the eight scalar-$1/2$ Hurwitz half-units, using antipodal-even functions in the projective case. The infimum of the whole-orbit gap over seeds is $3\delta_T/(2^s+3)$ for all sufficiently large $s$. It is approached by free seeds tending to a normalizer element. Every individual orbit then has strictly larger gap.
+
+Lift a function on the orbit of $q$ to $F(g)=f(gq)$ on $G=(H\times H)/\{\pm(1,1)\}$, with uniform group mass and even parity under the central antipodal map in the projective case. The $64$ literal addresses give right-convolution increments with weights $w_a=u_a^s$ under the strict guard and zero elsewhere. Write $Z=\sum_a w_a$. The unnormalized energy is $\frac12\sum_a w_a\|F(\cdot a)-F\|_2^2$.
+
+A sequence of unit mean-zero minimizers with bounded $2^s$-scaled energy must have seeds tending to the normalizer. Otherwise the limiting seed has generating addresses with $1/2<u_a<1$ and their scaled weights diverge. Those translations force every limiting minimizer to be constant. Left multiplication by the inverse of a normalizer element permutes the alphabet, so near such an element take $q=\exp(v)$ near $1$. At $q=1$ the guard discards exact identity edges and the gap is $\delta_T$. For small nonzero $v$, the equal-factor overlaps are $1-O(\|v\|^2)$. Either all eight are eligible or two are excluded on one of the four imaginary diagonal axes. The eligible factors generate the diagonal stabilizer $K$ of $1$ in $G$, since two different factors of the same nontrivial $H/Q_8$ label have a noncentral quaternion ratio. Bounded scaled energy forces the limit to be constant on each coset $gK$.
+
+The 24 addresses whose factor signs differ at one coordinate satisfy $u_a(\exp(v))=1/2+d_a\cdot v+O(\|v\|^2)$, where $d_a=-\alpha\times\beta/2$ and $\alpha,\beta$ are the two imaginary sign triples. These gradients are the twelve directions $(0,\pm1,\pm1)$ and cyclic permutations, each twice. If $s\|v\|\to\infty$, some fixed critical address on a subsequence has $d_a\cdot v\ge c\|v\|$ and again has divergent scaled weight. This address and $K$ generate $G$, because its image of $1$ is a half-unit $h$, and adjoining $(h,1)$ and its $K$-conjugates supplies the four half-units of one coset label.
+
+If $sv\to t$ is finite, let $m$ be the number of eligible equal-factor addresses, fixed along a subsequence. Then $Z\to m$. A function constant on $gK$ has the form $F(g)=f(g1)$. At a fixed $g1=x$, write $g=(xb,b)$ with $b$ uniform up to sign. The image under a critical right increment is $x\,b h\bar b$, with $h$ a half-unit. This is uniform over the four half-units of its label. The two label classes are mutual inverses, which makes their averaged squared differences equal under uniform $x$. Hence each critical right increment contributes twice the $T$-energy to the integrated squared difference. The sum of the limiting scaled weights is $8C(t)$, where
+
+$$
+C(t)=\cosh(2t_1)\cosh(2t_2)+\cosh(2t_1)\cosh(2t_3)+\cosh(2t_2)\cosh(2t_3).
+$$
+
+Retaining only the critical terms for limiting minimizers gives a lower bound on $2^s(1-\lambda_2)$ of $8C(t)\delta_T/m$. For an upper bound use the $T$ eigenfunction with gap $\delta_T$ on $g1$. This descends to the orbit of $q$ near $1$, because its stabilizer is contained in $K$ in the signed case, and in $K$ times the central antipodal subgroup in the projective case. The equal-factor energies vanish on this test function. The two-sign-difference overlaps tend to zero and their scaled weights vanish. Thus the lower bound is the limit. Normalizer approaches of scale $o(1/s)$ off the diagonal axes give $3\delta_T$. Every sequence attaining this leading constant has this scale and is eventually off the axes.
+
+At fixed $s>0$, free seeds tending to $1$ give the upper bound $\lambda_*=\delta_T W_0/(8+W_0)$, where $W_0=24\cdot2^{-s}$. Indeed the limiting critical weights are $2^{-s}$, and the eight equal-factor weights tend to one. To rule out individual gaps at or below $\lambda_*$ for arbitrarily large $s$, the preceding profile restricts any candidate sequence to small $r=\|v\|>0$ with $sr\to0$ and all eight equal-factor addresses eligible. The total critical weight $W$ satisfies $W-W_0\ge c2^{-s}s^2r^2$. To see this, put $\xi_a=2u_a-1$. The zero sum and spanning property of the gradients give $\sum_a\xi_a\ge-Cr^2$ and $\sum_a\xi_a^2\ge c r^2$. The second-order lower estimate for $(1+\xi_a)^s$ on $|s\xi_a|\le1$ gives the claim.
+
+Decompose a lifted function into its coset average $F_0$ and orthogonal complement $F_1$. The equal-factor unnormalized energy bounds $c_0\|F_1\|_2^2$ for a fixed $c_0>0$. At equal critical weights the convolution commutes with $K$-averaging, because that address set is invariant under conjugation by $K$. Each perturbed critical weight changes by $O(2^{-s}sr)$. Absorbing its cross term into half the equal-factor bound leaves a coefficient on $\|F_0\|_2^2$ of at least $W\delta_T-O(2^{-2s}s^2r^2)$, using the conjugacy average on the critical energy. The weak addresses have total weight $V\le24(Cr)^s$. Since $Z\le8+W+V$, the excess of this first coefficient over $\lambda_* Z$ is at least
+
+$$
+\frac{8\delta_T}{8+W_0}(W-W_0)-\lambda_* V-O(2^{-2s}s^2r^2)>0.
+$$
+
+Here $\lambda_* V=o(2^{-s}s^2r^2)$ uniformly for $r\le1/s$, and the remaining coefficient $c_0/2$ also exceeds $\lambda_*Z$. This contradiction proves the eventual exact infimum. The frozen classical RH theorem places each nontrivial zero of $\zeta$ on the critical line. Fix $\kappa>0$ and calibrate this pure-power kernel by $s=\kappa\gamma$ along an unbounded sequence of positive ordinates $\gamma$. Then $s\to\infty$ and the exact eventual worst-orbit gap applies. [One-side walk and spectral multiplicities](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7313202990) · [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### Two finite-mark obstructions for the signed gap {#ou-boundary-native-acute-finite-mark-obstructions}
+
+`ARGUED` At fixed $s>0$, the infimum over strict native orbits agrees with the minimum of a continuous group matrix on the unit sphere. Give every literal increment weight $(u_a)_+^s$, including weight one when it fixes the seed. On the lift of an actual orbit function, every such fixed increment contributes zero energy, and removing it decreases the denominator. Thus the strict orbit gap bounds the continuous group gap below. For free seeds the two gaps agree. Free seeds are dense, and the continuous group gap is continuous because its row sum stays positive and the symmetric matrix has fixed dimension. The projective case applies the same argument on the antipodal-even functions.
+
+For the signed natural quaternion block, set $M=\sum_a p_a\alpha_a\beta_a^{\mathsf T}$, where $p_a$ is the normalized continuous weight and $\alpha_a,\beta_a$ are the imaginary sign triples. Inverse addresses cancel the linear terms of the quaternion action. For a real unit trial quaternion the remaining quadratic form is $(1+\operatorname{tr} M^{\mathsf T}Q)/4$, with $Q$ its proper rotation in three coordinates. Maximizing over $Q$ yields $(1+\sigma_1+\sigma_2+\operatorname{sgn}(\det M)\sigma_3)/4$ for the block's largest eigenvalue, with the singular values in decreasing order.
+
+Take $q$ proportional to $(2+\sqrt5,1,1,1)$ and put $h=2^{-s}$, $p=[(1+\sqrt5)/4]^s$. The positive overlap multiplicities are $18,12,2$ at $1/2,(1+\sqrt5)/4,1$, respectively. The unnormalized moment matrix is circulant, with first row $(2,2,2)+h(2,2,10)+p(8,-8,0)$. Its eigenvalues have moduli $6+14h$ and $8\sqrt{h^2+3p^2}$ twice, with positive determinant. The natural block gap is consequently
+
+$$
+\frac{10h+9p-4\sqrt{h^2+3p^2}}{2+18h+12p}.
+$$
+
+Free seeds tending to this spinor give the same limit for the block bound on the actual gap. This lies below the signed normalizer-limit gap $12h/(8+24h)$ for $0<s<s_0$, where $s_0\approx0.857764$. To see this, put $x=p/h$ and $v=\sqrt{1+3x^2}$. The sign of the difference is that of $7+9x-4v+h(3+9x-12v)$. Its first three terms increase with $x$. For $G(x)=3+9x-12v$, one has $-G(x)\ge9x+3$ and $|G'(x)|\le12\sqrt3-9$. Therefore $hG(x)$ increases with $s$ because $9\log 2>(12\sqrt3-9)\log[(1+\sqrt5)/2]$. The expression starts at $-4$ and tends to infinity, giving one positive root.
+
+There is also a signed obstruction above mark two. In the continuous kernel at $q=\exp(r\omega)$, $\|\omega\|=1$, the total equal-factor and one-sign-difference weights are $8-8sr^2+O(r^4)$ and $24h+16hs(2s-3)r^2+O(r^4)$. For fixed $s>2$ the two-sign-difference weights are $o(r^2)$. In the signed gap eigenspace at $r=0$, the four modes are the real linear coordinates of $g1$. The first-order critical adjacency with weights $d_a\cdot\omega$ maps a coordinate $f(g1)$, for $g=(xb,b)$, to $8f(xb\omega\bar b)$. Its image has eigenvalues $0,4$ for the limiting equal-factor and critical integer adjacencies. The first follows by averaging the imaginary conjugates. The second follows from $\sum L\omega\bar R=4\omega$ over the 24 critical addresses. Its norm on each coordinate mode is eight times the original norm. Eliminating this image in the eigenvalue equation supplies the quadratic correction $-4h^2s^2\cdot64/(8+8h)$ to the unnormalized gap. After row normalization, the sign of the quadratic coefficient is that of
+
+$$
+(4s-3)-(4s+3)h-24sh^2.
+$$
+
+It is negative for $2<s<s_*$, where $s_*\approx2.100186113$ is its unique root above two. Thus actual free signed spinors again have smaller gaps than the normalizer limit in this range. At $s=2$ the weak weights contribute at quadratic order and the signed coefficient is $2/5$. This gives two finite-mark ranges where the large-mark formula fails to extend.
+
 ### Distance to the merged class in the actual body {#ou-boundary-actual-acute-tip-metric}
 
 `ARGUED` Use the full imaginary space $V=\operatorname{Im}\mathbb H$. Its revolved spindle has a three-dimensional boundary in the four-dimensional ambient space. Take intrinsic length on this boundary and assign zero cost to the acute native identifications above. In the original selected carrier $E=\operatorname{span}(1,i,j)$, allowing words to leave $E$ identifies every registered point with the merged class, since $\operatorname{Re}(kq)=0$ for all $q\in E$. The induced quotient on that selected carrier is a singleton with covering number one. Let $a\le b$ be the two least of the twelve absolute unit-Hurwitz wall pairings with a unit spinor. Write $o$ for the merged class. The distance to $o$ is bounded above and below by constant multiples of $ab$.
@@ -116,6 +166,31 @@ Let $d_A,d_R$ be the actual and round quotient distances using the same identifi
 As $q$ approaches a regular rank-two wall intersection from outside the wall union, $d_A([q],o)/(ab)\to1/(2\beta)$, with $\beta=1$ for orthogonal walls and $\beta=\sqrt3/2$ for an $A_2$ intersection. To attain this coefficient, make $a$ scalar and reach the second wall along a fixed-radius meridian of angle $(1+o(1))b/(s\beta)$. The round-neighborhood actual derivative of $ab$ is bounded by $2\beta+o(1)$ near the wall orbit. When a selected wall is scalar, the other has imaginary norm $\beta$. At an $A_2$ intersection, if the third wall is scalar it has absolute value $a+b$, which cancels the sum of the two angular derivative coefficients. All other scalar presentations have scalar bounded away from zero and the product derivative tends to zero. To localize near the wall orbit, keep the product above a fixed positive fraction of its starting value. Its second factor is at most $b+\ell$ after cumulative round length $\ell$. A fixed round excursion therefore costs at least a constant times $ab\log(1+\ell/b)$ before the first drop, exceeding the upper-bound cost as $b\to0$. The first drop stays local, and then the fraction and neighborhood can be taken arbitrarily small. This argument permits unequal rates of approach to the two walls. [Two-wall leading coefficient](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309500391)
 
 Let $R$ denote the radius of a ball about $o$. Its covering number by balls of radius $R/2$ is $\Theta(R^{-1/2})$. For the upper bound discard the inner ball and use $ab\asymp R$. On a dyadic band $b\asymp B$, $a\asymp R/B$. The two chosen wall coordinates and their intersection-circle angle form a uniform chart for small $B$. Freeze $b$ as scalar when varying $a$, and freeze $a$ as scalar when varying $b$ or the angle. Respective grid spacings of order $R/B,B,B$ cost order $R$ in actual length and give $O(1/B)$ centers. Larger $B$ uses a fixed finite cover in one-wall coordinates. Summing from $B\asymp\sqrt R$ gives the upper bound. For the lower bound take a regular patch of the intersection circle of the walls normal to $1$ and $i$. Push its points into a chamber by angles of order $\sqrt R$, chosen to give quotient distance $3R/4$ from $o$. A mesh of spacing $M\sqrt R$ has ordinary round orbit distances at least $cM\sqrt R$. A short actual chain between mesh points must stay at distance of order $R$ from $o$, and thus at $ab\gtrsim R$. With $b\lesssim\sqrt R+\ell$ along its cumulative round length, its cost is at least $cR\log(1+M)$. Choosing $M$ sufficiently large makes the points pairwise more than $R$ apart. [Actual covering estimate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309428218)
+
+### Overlap levels and return probabilities on a native orbit {#ou-boundary-native-acute-spectral-levels}
+
+`ARGUED` Fix a complete signed or projective orbit. Let $v_1>\cdots>v_k>0$ be its distinct strictly eligible overlaps and set $U=v_1$. Write $m_U$ for the number of eligible addresses of overlap $U$ at each vertex. Denote by $K_j$ the functions constant on the components of edges with overlap at least $v_j$. Write $K_0$ for all functions and $n_j=\dim K_j$. The Laplacian $L_j$ counts every address at overlap $v_j$, with uniform original vertex mass. On $K_{j-1}$ its compression has kernel $K_j$. Order its positive eigenvalues as $\mu_{j,\ell}$ for $1\le\ell\le n_{j-1}-n_j$. If $0=\lambda_1(s)\le\cdots\le\lambda_{n_0}(s)$ are the eigenvalues of $I-P_s$, then
+
+$$
+\lambda_{n_j+\ell}(s)=\frac{(v_j/U)^s}{m_U}\bigl[\mu_{j,\ell}+o(1)\bigr].
+$$
+
+For the unnormalized Laplacian divided by $v_j^s$, the stronger layers vanish on $K_{j-1}$. Their sum diverges uniformly on the unit sphere of its orthogonal complement. The layer at $v_j$ remains fixed and all lower layers vanish. The min-max principle bounds the first $n_{j-1}$ eigenvalues above by testing on subspaces of $K_{j-1}$. Limits of orthonormal bounded-energy eigenvectors lie in $K_{j-1}$, and keeping their critical energy gives the matching lower bounds. The remaining eigenvalues diverge in this scaling. A function in the compressed kernel has zero differences on the stronger edges and the current layer, so it lies in $K_j$. The row weight is $m_U U^s(1+o(1))$, giving the normalization. Testing the eigenvector equation against $K_{j-1}$ also identifies the limiting compressed eigenspace. For an isolated positive eigenvalue of that compression, the corresponding spectral projections converge in operator norm since the dimensions agree.
+
+A moving sequence of free unit spinors $q_s=q_0+t/s+o(s^{-1})$ has the same formulas on the common address group, or on its antipodal quotient. Use the positive limiting overlaps $v_j$, including addresses tending to overlap one that remain eligible at every free seed. For each such address $a$, set $d_a=\langle t,aq_0\rangle+\langle q_0,at\rangle$. The weight at level $v_j$ after division by $v_j^s$ tends to $e^{d_a/v_j}$. Give $L_j$ that weight for each address, and replace $m_U$ by the sum $Z_U$ of the corresponding top-level weights. Zero limiting overlaps give weights smaller than any positive layer. The same finite-dimensional argument applies with these weights.
+
+On a fixed orbit the return probability of the continuous-time kernel $e^{-t(I-P_s)}$ is the same at each state. Native conjugation permutes the literal addresses and preserves their weights under the change of starting point, so this probability is the heat trace divided by $n_0$. For $t=\exp(sb)$ and $b>0$ distinct from all occupied exponents $\log(U/v_j)$, it tends to $n_j/n_0$, where $j$ is the last layer whose exponent is less than $b$. On the transition scale $t=\tau(U/v_j)^s$, for fixed $\tau>0$, the return probability tends to
+
+$$
+\frac{1}{n_0}\left[n_j+\sum_{\ell=1}^{n_{j-1}-n_j}
+\exp(-\tau\mu_{j,\ell}/m_U)\right].
+$$
+
+The faster eigenvalues make vanishing contributions and the slower ones tend to one after exponentiation. The same limits hold for $\lfloor t\rfloor$ discrete native steps whenever the time scale tends to infinity. The eigenvalues of $P_s$ with negative sign have magnitude at most $1/2$ by the inverse-pair bound. For positive transition eigenvalues tending to one, $(1-\lambda)^{\lfloor t\rfloor}$ has the heat-kernel limit at bounded $t\lambda$ and vanishes at divergent $t\lambda$. The return experiment therefore sees which overlap layers actually decrease the component count.
+
+At $v_j<U$ the component process itself also converges in Skorokhod $J_1$ on the scale $(U/v_j)^s$. In right-convolution coordinates let $K$ be the subgroup generated by strictly stronger addresses. Their walk remains on each coset and mixes there with rate bounded below by a constant times $(C/U)^s$, with $C$ the smallest stronger overlap. This follows from a spanning tree and the lower spectral bound $-1/2$. Critical increments occur at independent Bernoulli times of probability asymptotic to a positive constant times $(v_j/U)^s$. Weaker moves disappear on bounded intervals of the rescaled step count. Averaging each critical increment over the uniform law of its current coset gives the limiting continuous-time transition with generator $-L_j|_{K_{j-1}}/m_U$, where the restriction denotes compression. The geometric waiting times converge to the corresponding Poisson arrivals. The probability of a mixing error is of order of the critical rate divided by the strong mixing rate on a bounded rescaled horizon. For a fixed nonfree seed, its stabilizer conjugates the stronger subgroup and preserves the critical weights. The generator therefore descends to the component graph of the actual orbit, with each component weighted by its number of states.
+
+Under fixed positive pure-power calibration $s=\kappa\gamma$ at unbounded positive zero ordinates, a layer $v_j$ has rescaled address time $\exp[\kappa\gamma\log(U/v_j)]$. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies the critical-line positions. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ### Boundary registration and native stationary observations {#ou-boundary-native-observation}
 
@@ -264,6 +339,99 @@ $$
 $$
 
 Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$; the same map retains each legal edge's raw duration and every finite sum. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
+
+<a id="ou-native-exception-body-algebras"></a>
+
+**Exact body readings on the constant-duration exceptions.** `ARGUED` Once two-instruction transfer is positive, which actual registered-body readings can retain both equal-time inner products and every integer sampled two-time correlation? Under the original stationary component probabilities, the complete Hurwitz component retains exactly a three-class function algebra; the other real exception component retains exactly the constants. This applies the positive-support construction to the actual registration fibers. The [retention contract, maximality and loss proof](appendix-h-native-reflection-and-elapsed-time.md#ou-native-body-support-retention-detail) specifies the required isometric strongly continuous reconstruction.
+
+Use the [constant-duration exception classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) and the full-imaginary-space registration $\rho$, with $e_0=1,e_1=i,e_2=j,e_3=k$. The two complete projective components are $O_H=H/\{\pm1\}$ and $O_R=\{[e_a\pm e_b]:0\le a<b\le3\}$, each with twelve rays and twenty-four signed unit lifts. Retain all 64 literal addresses and their multiplicities, the guard $0<u<1$, the original finite strictly positive overlap weights and persistent mark. Each state has twenty-four legal addresses of probability $1/24$ and duration $\ell=\log2$, so the original stationary component law gives each ray mass $\pi=1/12$. Constant duration makes the phase and length bias of the [stationary raw-clock preparation](#ou-native-raw-clock-preparations) leave this component law unchanged; sampling at raw spacing $a=2\ell$ advances exactly two instructions. The one-shot uniform 64-address reference law is different. The uniform $O_R$ law means its separately specified finite stationary component preparation; this orbit is null under real Haar preparation and outside the original rational-unit carrier.
+
+On $O_H$ take the three four-ray classes
+
+$$
+C_0=\{[1],[i],[j],[k]\},\qquad
+C_\sigma=\{[1+\epsilon_1i+\epsilon_2j+\epsilon_3k]:\epsilon_j=\pm1,\ \epsilon_1\epsilon_2\epsilon_3=\sigma\},\quad \sigma=\pm1.
+$$
+
+Registration merges only $[i],[j],[k]$, giving ten body points: mass $1/12$ at the past tip, $1/4$ at the future tip $C$, and $1/12$ at each of eight ordinary octant points. The exactly retained algebra consists of functions constant on each of $\rho(C_0),\rho(C_+),\rho(C_-)$, whose masses are all $1/3$. An actual coordinate polynomial generates it: with $b=(\sqrt3-1)/(4\sqrt3)$, put
+
+$$
+\chi(U,W)=\frac{W_1W_2W_3}{b^3},\qquad
+\mathcal A_H=\operatorname{span}_{\mathbb C}\{1,\chi,\chi^2\}\cong\mathbb C^3.
+$$
+
+The ordinary octant points have $W_j=b\epsilon_j$, so $\chi$ takes the respective class values $0,+1,-1$. Thus this nontrivial algebra is read from registered body coordinates. Exact retention identifies the two tips and identifies each group of four octants with the same sign product.
+
+On $O_R$ the three four-ray classes are $D_j=\{[1+e_j],[1-e_j],[e_k+e_l],[e_k-e_l]\}$, where $\{j,k,l\}=\{1,2,3\}$. The six ordinary points $\rho[1\pm e_j]$ lie on the waist, each with mass $1/12$; the six imaginary rays all register at the future tip $C$ of mass $1/2$, giving seven body points. Each $D_j$ contains two rays registering at $C$, so a class-constant function that is also a body reading must have all three class values equal. The maximal exactly retained algebra is therefore $\mathcal A_R=\mathbb C1$. These are complete native orbits. The [five-state plane example](#ou-boundary-outer-top-five-state) separately retains intermediate states in the selected plane and has a different kernel and probability.
+
+<a id="ou-boundary-body-reflection-dependencies"></a>
+
+**Variation and duration mismatch visible after tip collapse.** `ARGUED` Use the full imaginary space
+$V=\operatorname{Im}\mathbb H$ and write $K=\rho(\mathbb{RP}^3)\subset\mathbb R^4$;
+this is a compact three-dimensional boundary in a four-dimensional ambient space. Denote its future tip by $C$.
+Every point of $K\setminus\{C\}$ has a unique complete-ray preimage, including the past tip;
+call these points uncollapsed. The original selected spindle uses the different domain
+$E=\operatorname{span}(1,i,j)$.
+No nonempty full $G$ orbit lies in $E$: for any nonzero spinor, left multiplication by a coordinate unit
+can move a nonzero coordinate into the $k$ slot, and [acute reachability](#ou-boundary-full-acute-orbits)
+realizes that endpoint. The following argument does not restrict, project or condition the full native process to that spindle.
+
+First take the reading that respects actual registration,
+
+$$
+k(\rho([q]))=\frac{q_0^2}{\|q\|^2}
+=(1+|W|-U)^2,\qquad k(C)=0.
+$$
+
+It is continuous on $K$ and nonconstant on every full native orbit.
+Otherwise left multiplication by $1,i,j,k$ would force all four squared coordinates of a unit representative
+to equal $1/4$. That representative would be a Hurwitz half-unit, whose orbit also contains the scalar unit,
+where $k=1$, a contradiction. Connectivity of the finite acute graph therefore gives a legal edge changing $k$
+on every orbit. For every finite persistent mark and strictly positive weight, the mean squared edge increment
+$(k(x_1)-k(x_0))^2$ under the uniform source law and original conditional epoch transition is strictly positive;
+here $k$ on rays means $k\circ\rho$.
+
+The reversal test also needs a mismatch entirely among uncollapsed points.
+Let $\mathcal H$ be the twelve Hurwitz unit rays, using unit representatives as wall normals.
+Write $e_0=1,e_1=i,e_2=j,e_3=k$; these normals comprise four coordinate axes and eight half-unit sign rays.
+Outside the [constant-duration exception $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure),
+any nonzero $q$ is perpendicular to at most three such normals. Count by the number of nonzero coordinates.
+With one nonzero coordinate there are exactly three coordinate walls.
+With two there are two coordinate walls, and half-unit walls occur only when the two absolute coordinates agree;
+that case is $[e_a\pm e_b]\in\mathcal E$ and is excluded here.
+With three nonzero coordinates there is one coordinate wall, while half-unit walls require one of the three
+positive magnitudes to equal the sum of the other two, giving at most two further walls.
+With four nonzero coordinates, half-unit walls correspond to unordered equal-sum partitions of four positive magnitudes.
+There is at most one one-versus-three partition or three two-versus-two partitions.
+The two types cannot coexist: a magnitude equal to the sum of the other three exceeds the sum of any two of them.
+This proves the three-wall bound, including the zero-coordinate boundaries.
+
+For $q\notin\mathcal E$, the existing constant-duration classification gives legal edges $q\to y,q\to z$
+of different durations. The exception and its complement are $G$-invariant, so all three rays lie outside it.
+At most nine Hurwitz normals are perpendicular to one of the three. Choose $h\in\mathcal H$ with
+$\langle h,q\rangle,\langle h,y\rangle,\langle h,z\rangle$ all nonzero.
+The native word endpoint $L(v)=\bar h v$ gives all three nonzero scalar coordinate.
+Conjugation by a Hurwitz factor preserves the letter-factor set of real part $1/2$;
+thus $L$ conjugates the 64 addresses among themselves, preserving overlaps, multiplicities and durations.
+Inverse addresses are legal too, so
+
+$$
+Ly\longrightarrow Lq\longrightarrow Lz,\qquad
+\tau(Ly,Lq)\ne\tau(Lq,Lz)
+$$
+
+is a legal two-edge path entirely among uncollapsed points of the same orbit.
+No hidden direction within the tip is recovered in this argument.
+
+The finite acute chain in each fixed component almost surely visits this path repeatedly.
+From each state choose a legal route to $Ly$ and append the two edges.
+Finitely many states and strictly positive transitions give a finite length bound $M$
+and a positive success probability bound $c$.
+In consecutive trials of these at most $M$ steps, the conditional probability of no occurrence in the first $n$ trials
+is at most $(1-c)^n$. Repeating after every initial step gives infinitely many occurrences, without aperiodicity.
+The stationary cut's initial length bias affects the first pending edge; subsequent complete instructions use the same conditional kernel.
+The positive minimum and finite maximum duration on each orbit put these occurrences at elapsed times tending to infinity.
+These geometric and measurable-reading dependencies enter the [registered-body reversal and OS test](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail).
 
 <a id="ou-native-stationary-mark-memory"></a>
 
@@ -463,11 +631,14 @@ This does not make the epoch-started experiment a stationary suspension:
 its initial age is zero surely, whereas stationary phase has zero probability of age zero.
 
 The [ordinary elapsed-time reversal and full-ray OS test](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-holding-reflection-detail)
-distinguish these stationary source-holding preparations precisely: reversal invariance requires component probability
-supported on $\mathcal E$, whereas every stipulated component mixture has a negative pairing in its complete-ray cylinder algebra.
+and its [registered-body version](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail)
+distinguish these stationary source-holding preparations precisely: both complete-ray and actual registered-body laws
+are reversal invariant exactly when their component probability is supported on $\mathcal E$.
+Every stipulated component mixture has a strictly negative two-time body-coordinate polynomial pairing in every positive future window.
 Consequently, an OS-positive target theory admits no intertwiner that preserves this preparation probability,
-the actual clock and ordinary time reflection, and pulls back its observable algebra onto all complete-ray cylinders:
+the actual clock and ordinary time reflection, and pulls back its observable algebra onto all registered-body coordinate polynomial cylinders:
 such a pullback would preserve the strictly negative pairing.
+The stronger contract requiring all complete-ray cylinders is therefore excluded as well.
 This constraint concerns the full stated contract; coarser observations and geometric reflection $F$ require their own tests.
 
 ### Complete future prediction at a source-holding cut {#ou-native-raw-cut-prediction}
@@ -636,6 +807,29 @@ L\alpha\begin{cases}
 (1-x^2)/2,&1/3\le x\le1.
 \end{cases}
 $$
+
+### Joint budgets at several seed angles {#ou-ternary-mixed-seed-cost}
+
+`ARGUED` When the transported bounds are available at several principal angles, their conjugacy classes can be multiplied together. For a finite list $a_1,\ldots,a_n\in[0,\pi]$, write $S=\sum_i a_i$ and $M=\max_i a_i$, taking $S=M=0$ for an empty list. The product $\mathcal C_{a_1}\cdots\mathcal C_{a_n}$ consists of every rotation whose angle lies in
+
+$$
+[\max(0,2M-S),\min(\pi,S)].
+$$
+
+Two angles $a,b$ give the interval $[|a-b|,\min(\pi,a+b)]$ by varying the dot product of the two quaternion axes in the scalar part of the product. When a class of angle $a$ is appended to a product with interval $[l,u]$, the new minimum is $\max(0,l-a,a-u)$, while the new maximum is $\min(\pi,u+a)$. Every angle between them is attained because each conjugacy class is connected and the angle of the product is continuous. Conjugation realizes all axes. Substitution gives the stated interval by induction.
+
+Suppose $c(a_i)\le\delta_i$ for each seed and $\ell\le L\theta$. For any finite list of seed indices, let $\Delta$ be its sum of costs, and let $I$ be its attainable angle interval above. The exact upper envelope at angle $\beta$ is $\inf(\Delta+L\operatorname{dist}(\beta,I))$ over all such lists, including the empty list. The angular correction can be performed about the same axis. Inverting and concatenating lists proves symmetry and the triangle inequality. The empty list supplies the global bound and each single-element list supplies the corresponding seed bound. Thus the envelope is an admissible bi-invariant pseudodistance and realizes all pointwise bounds simultaneously.
+
+The mixed bound can be strictly stronger than either budget alone. With seed angles $2\pi/5$ and $3\pi/5$, costs $1$ and $3/2$, and $L=15/\pi$, the mixed pair reaches $\pi$ at cost $5/2$. Each angle alone gives cost $3$. The zero-factor, one-factor and two-cheaper-factor choices cost at least $3$ once the angular correction is included, and any list of three or more factors costs at least $3$.
+
+For an infinite collection suppose $\inf_{a_i\ge\eta}\delta_i>0$ at every $\eta>0$, interpreting an empty infimum as $+\infty$. Then the angular Lipschitz gain of the envelope $D$ is
+
+$$
+\operatorname{Lip}_{\theta}(D)
+=\lim_{\eta\downarrow0}\min\left(L,\inf_{0<a_i<\eta}\frac{\delta_i}{a_i}\right).
+$$
+
+For a sufficiently small target angle $\beta$, the price of any factor at angle at least $\eta$ exceeds the empty-list cost $L\beta$. For the remaining lists, the triangle inequality for angles bounds the cost below by $\beta$ times the minimum on the right. The upper bound follows from $D\le L\theta$ and from sampling $D$ along seed angles tending to zero with cost ratios tending to the limiting infimum. If some seed costs instead tend to zero at angles bounded below by $\eta>0$, a bounded number of factors from any of those classes reaches any target, and the entire envelope vanishes.
 
 ### Clock recovery from a finite set of zeta zero frequencies {#ou-actual-body-finite-frequency-clock}
 
