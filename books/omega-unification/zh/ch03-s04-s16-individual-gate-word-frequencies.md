@@ -37,6 +37,26 @@ $$
 
 `ARGUED` 由经典 RH [@thm-ou-ch03-imported-rh]，对 $0<\gamma\le T$ 按解析重数等权取样。在本节固定深度四且 $T$ 充分大的范围内，逐词频率相加给出同步且具有上述读出的总质量 $(3/16384)(1+O(1/\log T))$。Odlyzko 的 zeros4、zeros5 各列一万行，首行编号分别为 $10^{21}+1$ 与 $10^{22}+1$。将每行偏移量加回本表表头的整数基数得到 $\gamma$，按 $p=2,3,5,7,11,13$ 的顺序取 $\cos(k\gamma\log p)$ 的符号。倍频 $k=1,2,4,8$ 给出四枚门。两表分别命中三行和一行。用原作者给出的可能精度作敏感性检验，每个表值独立移动至多 $10^{-6}$ 时，命中名单相同。[命中行、原表与有理区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292206279)
 
+### 五次点击的最优输入方向 {#ou-native-five-click-optimal-input}
+
+`MODEL` 固定一个单位输入四元数 $X$。每次试验抽取一枚双侧门 $X\mapsto LX\bar R$，然后在这枚隐藏门上制备五份条件独立的副本。原生制备保留输出符号，公平反号制备则为整个试验抽取一个公平符号，让五份副本共用。给定有向内积 $t$，每份副本的点击率为 $(1+t)/2$。记两种制备的点击总数分布的总变差距离为 $D_5(X)$。
+
+`ARGUED` 在经典 RH [@thm-ou-ch03-imported-rh] 提供的临界线输入下，取本节六素数、深度一的均匀极限律。左右门分别为 $L=(1+s)/2$ 和 $R=(1+r)/2$，其中纯虚部的坐标 $s,r\in\{\pm1\}^3$ 独立均匀。以 $O\in SO(3)$ 表示 $X$ 在纯虚部上的共轭旋转。取 $LX\bar R\bar X$ 的实部，得到原生内积 $t=(1+u)/4$，其中 $u=s\cdot Or$。
+
+对任意实向量 $z$，展开四次方并只保留各符号出现偶数次的项，得 $\mathbb E_s(s\cdot z)^4=3\|z\|^4-2\sum_i z_i^4$。因 $\|Or\|^2=3$，再将同一公式用于 $O$ 的各行，可得 $\mathbb Eu^4=27-2\sum_i(3-2\sum_j O_{ij}^4)=9+4H$，其中 $H=\sum_{ij}O_{ij}^4$。又有 $\mathbb Eu^2=3$，且 $u$ 的奇数阶矩由反号对称性消去。因此
+
+$$
+a=\mathbb Et=\frac14,\qquad b=\mathbb Et^3=\frac5{32},\qquad c=\mathbb Et^5=\frac{76+20H}{1024}.
+$$
+
+给定原生 $t$，令 $p=(1+t)/2$。原生与公平反号制备在 $j$ 次点击处的概率差是 $\binom5j\mathbb E[p^j(1-p)^{5-j}-p^{5-j}(1-p)^j]/2$。展开可得 $j=5,4,3$ 三格的概率差依次为
+
+$$
+\frac{5a+10b+c}{32},\qquad \frac{5(3a-2b-c)}{32},\qquad \frac{10(a-2b+c)}{32}.
+$$
+
+其余三格与这三格互为反号。每行的平方和为一，所以由 Cauchy–Schwarz 不等式及 $O_{ij}^4\le O_{ij}^2$ 得 $1\le H\le3$。代入 $96/1024\le c\le136/1024$，上述三格均为正。总变差因而等于三格之和 $(15a-10b+3c)/16$，随 $H$ 严格增加。在 $H=3$ 处取得最大值 $331/2048$。此时每个非零元的绝对值都为一，正交性迫使每行每列恰有一个非零元。因此全部最优输入恰是共轭旋转为保定向带符号置换的单位四元数。[五次点击的矩展开与锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313343317)
+
 ### 相对整格的首次返回 {#ou-first-return-to-integral-coordinates}
 
 上面的同步构造比较两条路线末态 Hopf 向量在固定实验室 $i$ 轴上的分量，以及两路总时。沿门词逐拍观察，还可以问状态何时第一次回到初态标架的整格。`ARGUED` 取单位种子 $q_0=1$ 或 Clifford 等份分界种子 $q_0=(1+j)/\sqrt2$，令 $z=q_0^{-1}q$。允许半整的相对中间态，记 $\tau$ 为 $z$ 首次回到 $\mathbb Z^4$ 的正拍数，始终未回时取 $\infty$。若在单位种子上启用逐拍整除守卫，绝对状态一离开整格便会被拒绝。 [卦门、整除守卫与 Clifford 分界（§15.5.3）](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)

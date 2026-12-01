@@ -37,6 +37,26 @@ The four-gate construction also poses a counting question. Keep the signed-spher
 
 `ARGUED` Use classical RH [@thm-ou-ch03-imported-rh] and sample $0<\gamma\le T$ uniformly with analytic multiplicity. At fixed depth four and for the sufficiently large $T$ of this section, summing individual word frequencies gives these synchronous words of varying height readout mass $(3/16384)(1+O(1/\log T))$. Odlyzko’s zeros4 and zeros5 each contain 10,000 entries, starting at zero numbers $10^{21}+1$ and $10^{22}+1$. Add the integer base in each table header to its printed row offset to obtain $\gamma$. Take the signs of $\cos(k\gamma\log p)$ in prime order $p=2,3,5,7,11,13$ at harmonics $k=1,2,4,8$ for the four gates. Three rows qualify in zeros4 and one in zeros5. Using the author’s probable accuracy as a sensitivity range, the list persists when each tabulated value varies independently by at most $10^{-6}$. [Matching rows, source tables and rational interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292206279)
 
+### Optimal input directions for five clicks {#ou-native-five-click-optimal-input}
+
+`MODEL` Fix a unit input quaternion $X$. Each trial draws one bilateral gate $X\mapsto LX\bar R$ and prepares five conditionally independent copies using that hidden gate. The native preparation retains the output sign. The fair sign preparation draws one fair sign for the entire trial and applies it to all five copies. Given a signed inner product $t$, each copy clicks with probability $(1+t)/2$. Write $D_5(X)$ for the total variation distance between the two click-count laws.
+
+`ARGUED` With classical RH [@thm-ou-ch03-imported-rh] supplying the critical-line input, take the depth-one uniform limit of the six-prime law in this section. The two gate factors are $L=(1+s)/2$ and $R=(1+r)/2$, with independent uniform imaginary sign vectors $s,r\in\{\pm1\}^3$. Let $O\in SO(3)$ be conjugation by $X$ on the imaginary coordinates. Taking the real part of $LX\bar R\bar X$ gives the native inner product $t=(1+u)/4$, where $u=s\cdot Or$.
+
+For any real vector $z$, expand the fourth power and keep the terms in which each sign occurs an even number of times. This gives $\mathbb E_s(s\cdot z)^4=3\|z\|^4-2\sum_i z_i^4$. Since $\|Or\|^2=3$, applying the same formula to the rows of $O$ gives $\mathbb Eu^4=27-2\sum_i(3-2\sum_j O_{ij}^4)=9+4H$, with $H=\sum_{ij}O_{ij}^4$. Also $\mathbb Eu^2=3$, and sign symmetry makes the odd moments of $u$ vanish. Hence
+
+$$
+a=\mathbb Et=\frac14,\qquad b=\mathbb Et^3=\frac5{32},\qquad c=\mathbb Et^5=\frac{76+20H}{1024}.
+$$
+
+Given the native $t$, set $p=(1+t)/2$. At $j$ clicks the native probability minus the fair sign probability is $\binom5j\mathbb E[p^j(1-p)^{5-j}-p^{5-j}(1-p)^j]/2$. Expanding at $j=5,4,3$ gives the three differences
+
+$$
+\frac{5a+10b+c}{32},\qquad \frac{5(3a-2b-c)}{32},\qquad \frac{10(a-2b+c)}{32}.
+$$
+
+The other three differences have opposite signs to their reflected partners. Each row has squared norm one, so Cauchy–Schwarz and $O_{ij}^4\le O_{ij}^2$ give $1\le H\le3$. Substituting $96/1024\le c\le136/1024$ makes all three displayed differences positive. Total variation is therefore their sum, $(15a-10b+3c)/16$, which increases strictly with $H$. At $H=3$ the maximum is $331/2048$. Equality forces every nonzero entry to have absolute value one, and orthogonality then gives exactly one nonzero entry in every row and column. Thus the optimal inputs are exactly the unit quaternions whose conjugation rotations are orientation-preserving signed permutations. [Moment expansion and sharp bound for five clicks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313343317)
+
 ### First Return to the Relative Integer Lattice {#ou-first-return-to-integral-coordinates}
 
 The synchronization construction above compares the final Hopf reading along the fixed laboratory $i$ axis and the total time for each route. Reading the states along a word also tells us when a route first returns to the integer lattice in its initial frame. `ARGUED` Start at the unit seed $q_0=1$ or the balanced Clifford divider seed $q_0=(1+j)/\sqrt2$, and set $z=q_0^{-1}q$. Allow half-integral intermediate states in these relative coordinates. Let $\tau$ be the first positive tick at which $z$ belongs to $\mathbb Z^4$, with $\tau=\infty$ if the route never returns. With the unit seed, a strict per-gate divisibility guard rejects the first step out of the lattice in absolute coordinates. [Gates, divisibility guard, and Clifford divider (§15.5.3)](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
