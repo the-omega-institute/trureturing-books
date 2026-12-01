@@ -189,6 +189,53 @@ $$
 
 在 G.10 的两条分离轨迹上，可用同一个光滑钟速场实现这对平台分布。两路均从 $m$ 出发，依次经过全部 $\lambda_i$ 再回到 $m$，对应过渡段的弧长固定、剖面相同、两端各阶导数为零。给每路留出相同的平台总弧长 $A>0$，按各自的概率权重分配，未用钟速的平台长度取零。过渡段沿弧长平移保持其分布，两路其余部分均取 $m$。用 G.10 的角向截断延拓后，完整弧长分布为 $\mu_i=\beta+A P_i$，其中 $\beta$ 是过渡段与其余路段的共同分布。扣除已知的 $\beta$ 对读数的贡献并除以 $A$，就得到上述有限支撑问题。非恒定的连续钟速在过渡中经过一整段中间值，每个开子区间都占有正弧长。这里的采样数针对精确读数，上一节的对数误差界适用于带噪的连续速度窗。[G.10 的共用场构造](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
 
+### 钟速可以任意接近时，有限次测量能把分布确定到什么精度？ {#ou-clairaut-sparse-speed-noise}
+
+`ARGUED` 固定钟速界 $0<m<M$、整数 $r\ge1$ 和 $n=2r-1$ 个互异的恒定坐标速度 $0<v_i<cm$。设 $P,Q$ 是 $[m,M]$ 上各至多取 $r$ 个钟速的概率分布。用已知路长 $L>0$ 归一化，记固有时读数及其最大差为
+
+$$
+S_i(P)=\frac{v_i\tau_P(v_i)}{L}=\int\sqrt{\lambda^2-z_i}\,dP(\lambda),
+\qquad z_i=(v_i/c)^2,\qquad \delta=\max_{1\le i\le n}|S_i(P)-S_i(Q)|.
+$$
+
+则 $W_1(P,Q)\le C\delta^{1/n}$。常数只依赖 $m,M,r$ 和固定的 $z_i$，同一估计覆盖任意接近的钟速和任意小的权重。若每个归一化读数的确定性误差至多为 $\varepsilon$，则当 $\varepsilon\downarrow0$ 时，最优的最坏情形 $W_1$ 恢复误差为 $\Theta(\varepsilon^{1/n})$。
+
+**节点合并时的上界。** 令 $I=[m^2,M^2]$，将 $P-Q$ 沿 $x=\lambda^2$ 推前为 $\nu$。由质量相等，$W_1$ 对偶公式中的任意 $1$-Lipschitz 函数 $u$ 都可取 $u(m)=0$。令 $g(x)=u(\sqrt{x})$，在 $I$ 两侧分别用相应端点值作常数延拓。这样 $\|g\|_\infty\le M-m$，且 $\operatorname{Lip}(g)\le1/(2m)$。取支撑在 $[-1,1]$ 上、积分为一的光滑非负函数 $\rho$，令 $g_\eta=g*\rho_\eta$，其中 $\rho_\eta(t)=\eta^{-1}\rho(t/\eta)$，$0<\eta\le1$。卷积只平均距离至多 $\eta$ 的值，故 $\|g-g_\eta\|_\infty\le C\eta$。对 $k\ge1$，在导数卷积中用 $g(x-t)-g(x)$ 替换 $g(x-t)$，因为 $\int\rho_\eta^{(k)}=0$。由 Lipschitz 界得到 $\|g_\eta^{(k)}\|_\infty\le C_k\eta^{1-k}$。
+
+若 $\nu\ne0$，将它的 $s\le 2r$ 个节点排为 $x_1<\cdots<x_s$。沿用 $f_0=1$、$f_j(x)=\sqrt{x-z_j}$，在这些节点上用 $p=\sum_{j=0}^{s-1}a_j f_j$ 插值 $g_\eta$。将条件写成前缀差商方程
+
+$$
+D_{kj}=[x_1,\ldots,x_{k+1}]f_j,\qquad
+b_k=[x_1,\ldots,x_{k+1}]g_\eta,\qquad Da=b
+\quad(0\le k,j<s).
+$$
+
+$k$ 阶差商等于 $F^{(k)}(\sum_{\ell=1}^{k+1}t_\ell x_\ell)$ 在标准重心单纯形上的积分，其中 $F$ 为取差商的函数，积分测度的总质量为 $1/k!$。因此 $D$ 连续延伸到 $I$ 内所有弱递增节点组，包括重合节点。对 $F=\sum_j a_j f_j$，$Da=0$ 表示其 Newton 插值多项式的系数全为零。由 Newton 形式的 Hermite 插值，这等价于每个重复 $d$ 次的节点处 $F,F',\ldots,F^{(d-1)}$ 全为零。
+
+前一小节已算出各前缀的 Wronskian 处处非零。每步除以处处非零的首函数保留零点重数，求导后其余函数的各前缀 Wronskian 仍非零。若原组合有 $s$ 个按重数计的零点，则归一化后的导数在每个 $d$ 重零点至少保留 $d-1$ 重，并在相邻不同零点之间至少再有一个零点。若该导数恒为零，则归一化后的组合是常数，有一个零点便恒为零。归纳到单个处处非零的函数，便知前 $s$ 个函数的非平凡组合至多有 $s-1$ 个按重数计的零点。因此 $D$ 在弱递增节点组构成的整个紧集上可逆，$\|D^{-1}\|$ 一致有界，对有限多个 $s\le2r$ 可取同一上界。
+
+零阶项 $b_0$ 一致有界，其余差商满足 $|b_k|\le\|g_\eta^{(k)}\|_\infty/k!$，故 $\max_j|a_j|\le C\eta^{-(n-1)}$。在 $\nu$ 的支撑上有 $p=g_\eta$，质量项满足 $\int f_0\,d\nu=0$，各探针满足 $|\int f_j\,d\nu|\le\delta$，于是
+
+$$
+\left|\int u\,d(P-Q)\right|
+\le 2\|g-g_\eta\|_\infty+\left|\int p\,d\nu\right|
+\le C\bigl(\eta+\delta\,\eta^{-(n-1)}\bigr).
+$$
+
+对 $u$ 取上确界。当 $0<\delta\le1$ 时取 $\eta=\delta^{1/n}$，当 $\delta=0$ 时令 $\eta\downarrow0$。对 $\delta>1$ 用 $W_1\le M-m$ 即可。$r=1$ 时系数界与 $\eta$ 无关，一次读数给出 Lipschitz 估计。
+
+**达到误差阶的一对分布。** 固定 $\lambda_0=(m+M)/2$，取充分小的 $h>0$，使 $\lambda_j=\lambda_0+jh$（$0\le j\le n$）均在 $[m,M]$ 内。在 $\lambda_j$ 处放置有符号权重 $(-1)^j\binom nj/2^{n-1}$，以 $P_+,P_-$ 表示所得测度的正、负部分。偶数项和奇数项的二项式系数之和各为 $2^{n-1}$，故两者各是恰有 $r$ 个原子的概率分布。任何耦合都须把质量移动至少 $h$，故 $W_1(P_+,P_-)\ge h$。令 $K_i(\lambda)=\sqrt{\lambda^2-z_i}$。两读数之差在符号和因子 $2^{1-n}$ 之外，正是 $K_i$ 的 $n$ 阶向前差分。反复用微积分基本定理得
+
+$$
+|\Delta_h^n K_i(\lambda_0)|=
+\left|\int_{[0,h]^n} K_i^{(n)}(\lambda_0+t_1+\cdots+t_n)\,dt_1\cdots dt_n\right|
+\le h^n\|K_i^{(n)}\|_{\infty,[m,M]} .
+$$
+
+所有固定探针都满足 $z_i<m^2$，故存在固定 $B>0$ 使最大读数差至多为 $Bh^n$。对充分小的 $\varepsilon>0$ 取 $h=(2\varepsilon/B)^{1/n}$。两个读数向量的中点与任一真值都相差至多 $\varepsilon$，而对同一个估计，由三角不等式，至少有一侧的 $W_1$ 误差达到 $h/2$。反过来，允许重合钟速和零权重时，$[m,M]^r$ 与概率权重单纯形的乘积紧致，读数向量随参数连续。故在此类中可取读数向量与观测的最大范数距离最小的分布。它的各读数与真值之差至多为 $2\varepsilon$，上界给出恢复误差至多 $C(2\varepsilon)^{1/n}$。
+
+在光滑路线模型 $\mu=\beta+AP$ 中，上述两界针对平台分布 $P$。应从每个原始读数 $v_i\tau(v_i)$ 扣除已知背景 $\int K_i\,d\beta$，再除以平台总弧长 $A$。对下界中的每一对，令两条剖面依次经过全部 $\lambda_j$，共用相同的过渡段、其余背景和平台总弧长，平台长度分别按 $P_+$ 与 $P_-$ 分配。若允许任意钟速分布，并测量有正宽度的整个亚临界速度窗，前文得到的最优误差阶为对数的倒数。[连续速度窗的误差界](#ou-clairaut-speed-log-stability)
+
 ## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
 
 [实际直角接合与端点法线钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)

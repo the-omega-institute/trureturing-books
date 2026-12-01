@@ -189,6 +189,53 @@ For sharpness, fix any $2r-2$ distinct positive subcritical speeds and any level
 
 One smooth lapse field realizes these plateau distributions on the disjoint tracks of G.10. Both profiles start at $m$, visit all $\lambda_i$ in order and return to $m$, using identical smooth transitions of fixed arclength with all derivatives zero at the ends. Reserve the same total plateau length $A>0$ on each track and allocate it in proportion to its weights, allowing zero length at unused levels. Translating a transition in arclength preserves its distribution. Set the lapse to $m$ on the rest of each route. The angular cutoffs of G.10 extend both profiles to one field, with full arclength distributions $\mu_i=\beta+A P_i$ for the common background $\beta$ from transitions and the rest of the route. Subtracting the known contribution of $\beta$ from each reading and dividing by $A$ gives the finite-support problem above. A nonconstant continuous transition traverses an interval of rates and spends positive arclength in every open subinterval. The probe count concerns exact readings. The preceding logarithmic error bound concerns noisy readings across a continuous speed window. [Shared lapse construction in G.10](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
 
+### How accurately do finitely many speeds resolve nearly coincident clock rates? {#ou-clairaut-sparse-speed-noise}
+
+`ARGUED` Fix lapse bounds $0<m<M$, an integer $r\ge1$ and $n=2r-1$ distinct constant coordinate speeds $0<v_i<cm$. Let $P,Q$ be probability laws on $[m,M]$, each supported on at most $r$ rates. With the known route length $L>0$, write the normalized proper-time readings and their largest discrepancy as
+
+$$
+S_i(P)=\frac{v_i\tau_P(v_i)}{L}=\int\sqrt{\lambda^2-z_i}\,dP(\lambda),
+\qquad z_i=(v_i/c)^2,\qquad \delta=\max_{1\le i\le n}|S_i(P)-S_i(Q)|.
+$$
+
+Then $W_1(P,Q)\le C\delta^{1/n}$. The constant depends only on $m,M,r$ and the fixed $z_i$. The bound holds for arbitrarily close rates and arbitrarily small weights. If each normalized reading has deterministic error at most $\varepsilon$, the optimal worst-case $W_1$ recovery error is $\Theta(\varepsilon^{1/n})$ as $\varepsilon\downarrow0$.
+
+**An upper bound through collisions.** Set $I=[m^2,M^2]$ and push $P-Q$ forward by $x=\lambda^2$ to obtain $\nu$. Equal masses allow us to set $u(m)=0$ for each $1$-Lipschitz test function $u$ in the dual formula for $W_1$. Extend $g(x)=u(\sqrt{x})$ from $I$ to the real line by its endpoint values. Then $\|g\|_\infty\le M-m$ and $\operatorname{Lip}(g)\le1/(2m)$. Choose a smooth nonnegative function $\rho$ supported on $[-1,1]$ with integral one. Put $g_\eta=g*\rho_\eta$, where $\rho_\eta(t)=\eta^{-1}\rho(t/\eta)$ and $0<\eta\le1$. The convolution averages values within distance $\eta$, so $\|g-g_\eta\|_\infty\le C\eta$. For $k\ge1$, the identity $\int\rho_\eta^{(k)}=0$ lets us replace $g(x-t)$ by $g(x-t)-g(x)$ in the derivative integral. The Lipschitz bound gives $\|g_\eta^{(k)}\|_\infty\le C_k\eta^{1-k}$.
+
+If $\nu\ne0$, order its $s\le 2r$ support nodes as $x_1<\cdots<x_s$. Use the first $s$ functions from the preceding subsection, $f_0=1$ and $f_j(x)=\sqrt{x-z_j}$, to interpolate $g_\eta$ at these nodes by $p=\sum_{j=0}^{s-1}a_j f_j$. In terms of successive divided differences the equations are
+
+$$
+D_{kj}=[x_1,\ldots,x_{k+1}]f_j,\qquad
+b_k=[x_1,\ldots,x_{k+1}]g_\eta,\qquad Da=b
+\quad(0\le k,j<s).
+$$
+
+The divided difference of order $k$ of a function $F$ is the integral of $F^{(k)}(\sum_{\ell=1}^{k+1}t_\ell x_\ell)$ over the standard barycentric simplex, with measure of total mass $1/k!$. Hence $D$ extends continuously to every weakly increasing tuple in $I$, including repeated nodes. For $F=\sum_j a_j f_j$, the entries of $Da$ are the Newton coefficients of its interpolating polynomial. By the Newton form of Hermite interpolation, they all vanish exactly when $F,F',\ldots,F^{(d-1)}$ vanish at each node occurring $d$ times.
+
+Every leading Wronskian is nonzero by the preceding calculation. At each step of the induction, dividing by the nowhere-zero first function preserves zero multiplicities, and the derivatives of the remaining normalized functions again have nonzero leading Wronskians. If a combination has $s$ zeros counted with multiplicity, the derivative after normalization retains at least $d-1$ zeros at each $d$-fold zero and has a zero between consecutive distinct zeros by Rolle's theorem. If this derivative vanishes identically, the normalized combination is constant and a single zero makes it identically zero. Induction down to one nowhere-zero function bounds the number of zeros of a nontrivial combination of the first $s$ functions by $s-1$, counting multiplicity. Thus $D$ is invertible on the entire compact set of weakly increasing tuples. Its inverse is uniformly bounded there, and we can take the largest bound over the finitely many $s\le2r$.
+
+The value $b_0$ is uniformly bounded, and $|b_k|\le\|g_\eta^{(k)}\|_\infty/k!$ for $k\ge1$. Hence $\max_j|a_j|\le C\eta^{-(n-1)}$. The interpolant agrees with $g_\eta$ on the support of $\nu$. The mass term integrates to zero, and each remaining $\int f_j\,d\nu$ has magnitude at most $\delta$. Therefore
+
+$$
+\left|\int u\,d(P-Q)\right|
+\le 2\|g-g_\eta\|_\infty+\left|\int p\,d\nu\right|
+\le C\bigl(\eta+\delta\,\eta^{-(n-1)}\bigr).
+$$
+
+Take the supremum over $u$. For $0<\delta\le1$ choose $\eta=\delta^{1/n}$, and for $\delta=0$ let $\eta\downarrow0$. For $\delta>1$ use $W_1\le M-m$. When $r=1$, the coefficient bound is independent of $\eta$ and a single reading gives a Lipschitz estimate.
+
+**A pair attaining the error rate.** Fix $\lambda_0=(m+M)/2$ and take $h>0$ small enough that $\lambda_j=\lambda_0+jh$ lies in $[m,M]$ for $0\le j\le n$. Place signed weights $(-1)^j\binom nj/2^{n-1}$ at $\lambda_j$ and call the positive and negative parts $P_+,P_-$. The even and odd binomial coefficients each sum to $2^{n-1}$, so both laws are probabilities with exactly $r$ atoms. Every coupling moves mass by at least $h$, giving $W_1(P_+,P_-)\ge h$. Write $K_i(\lambda)=\sqrt{\lambda^2-z_i}$. Up to sign, the discrepancy at speed $v_i$ is $2^{1-n}$ times the $n$th forward difference of $K_i$. Iterating the fundamental theorem of calculus gives
+
+$$
+|\Delta_h^n K_i(\lambda_0)|=
+\left|\int_{[0,h]^n} K_i^{(n)}(\lambda_0+t_1+\cdots+t_n)\,dt_1\cdots dt_n\right|
+\le h^n\|K_i^{(n)}\|_{\infty,[m,M]} .
+$$
+
+Since every fixed $z_i<m^2$, a fixed $B>0$ bounds the largest discrepancy by $Bh^n$. For sufficiently small $\varepsilon>0$ choose $h=(2\varepsilon/B)^{1/n}$. The midpoint of the two reading vectors lies within $\varepsilon$ of each in sup norm. By the triangle inequality, any estimate from this observation has $W_1$ error at least $h/2$ for one of the two laws. Conversely, the $r$ rates and their weights range over the compact product of $[m,M]^r$ and the probability simplex, allowing coincident rates and zero weights. The readings depend continuously on these parameters, so some law in the class minimizes the sup-norm distance to the observation. Its readings are within $2\varepsilon$ of the true readings, giving recovery error at most $C(2\varepsilon)^{1/n}$.
+
+In the smooth route model $\mu=\beta+AP$, both bounds concern the plateau law $P$. Subtract the known background contribution $\int K_i\,d\beta$ from each raw reading $v_i\tau(v_i)$ and divide by the total plateau arclength $A$. For each lower-bound pair, both profiles visit every $\lambda_j$ with the same transitions, remaining background and total plateau length. Their individual plateau lengths follow $P_+$ and $P_-$. For unrestricted rate laws observed over a whole subcritical window of positive width, the optimal error has reciprocal-logarithmic order. [Error bound for a continuous speed window](#ou-clairaut-speed-log-stability)
+
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 
 [Actual right joins and their endpoint normal clock](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)

@@ -810,6 +810,10 @@ $$
 
 从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
 
+`ARGUED` 若门字固定，端标尺相同，只计留存试次足以检验一拍与两拍是否等价吗？取绕 $i$ 的共轭半转 $R$，在 $E_n=\operatorname{span}(1,n)$ 制备单位实振幅 $u+vn$。每拍施加同一门字，再作理想正交投影。单拍投回 $E_n$，两拍依次投到 $E_w$ 和 $E_n$。失败即终止，成功时保留实标量分量与 $n$ 分量的相干性。成功支路作用于 $(u,v)$ 的两个矩阵分别为 $\operatorname{diag}(1,k)$ 与 $\operatorname{diag}(1,s)$，其中 $k=n\cdot Rn$，$s=(w\cdot Rn)^2$。回到同一端标尺时，自伴性使两拍的两个投影因子相等。任一输入的留存率只取决于乘数的平方。取有整齐次坐标的轴 $n=(i+2j)/\sqrt5$、$w=(i-j+ij)/\sqrt3$，则 $k=-3/5$、$s=3/5$。若每试次只报告最终成败，两条路线对每份制备给出相同的成败概率。[两次投影的乘数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7322498418)
+
+相对相位可由成功末态的干涉检验。记 $a=3/5$，两种路线等先验且失败只报同一符号。两份未归一化成功密度矩阵之差对角为零，非对角元的绝对值均为 $2a|uv|$。共同失败项相消，差矩阵的特征值为 $\pm2a|uv|$，因此任意末态测量的总变差至多为 $2a|uv|$。在 $(1\pm n)/\sqrt2$ 基中测量便达到总变差距离 $2a|uv|$。平衡输入使其达到最大值 $a$，因此一次独立试验且每次都须二选一时的最小总错误率为 $1/5$。若取 $|u|:|v|=3:5$，两种成功末态正交，成功时可无误判别，两种路线的成功率均为 $9/17$。两项数值对应不同的计分方式。[有符号的留存与干涉判读](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7325915094)
+
 <a id="ou-unread-spin-input-registration"></a>
 
 **按门号转动输入的未读态。** `MODEL`
