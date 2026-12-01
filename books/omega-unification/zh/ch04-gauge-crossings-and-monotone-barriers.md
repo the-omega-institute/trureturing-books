@@ -945,7 +945,7 @@ $$
 \det\frac{\partial(H,S)}{\partial(a,q)}>0.055.
 $$
 
-两项规范差固定为零时，再固定 $H$ 就固定了全部三个末端逆耦合。消去低能色逆耦合的变分后，电弱两行给出阈值的补偿量。$\tau$ 初值对超荷和弱倒耦合的直接作用不同，比较两行时可用同一个顶汤川变分积分控制回传。这个比较还适用于两组阈值及初值之间线段上的平均响应。因此任意两组等 $H$ 的候选解，较大的 $q$ 都对应较小的 $S$，即使阈值重合或位于输入盒边界也成立。给定可行的 $(H,S)$，就唯一确定 $a,q$ 和两道质量。
+两项规范差在交汇处为零，公共读数 $H$ 给出三个末端逆耦合。消去初始色行后，两条电弱行共享同一个顶汤川变分积分。沿两候选的输入线段先平均响应列再消元，得到 $\Delta s_i=h_i\Delta H-u_i\Delta q$，其中 $0<h_2<h_1<0.88$、$u_2>0$、$u_1-u_2>0.0008$。因此等 $H$ 时 $S$ 随 $q$ 严格下降，$(H,S)$ 唯一恢复 $a,q$ 和两道质量。若刻度只给出一次测量中共享的未知正倍率，可保留场标签与开启次序，用先后次序把钟零点放在低能端或交汇端，使第一道的时长较短。具体取 $C=S/s_2$（$S\le0$）或 $C=S/(T-s_2)$（$S>0$），时长的比值消去倍率。手工推导给出 $|\Delta q|\le1100|\Delta H|+50000|\Delta C|$。同支写 $S=DC$，$D$ 为所用分母。对乘积取差后，$\Delta q$ 的系数为 $u_1-(1-|C_0|)u_2>0.0008$，$C_0$ 为一端候选的读数。异支沿同一条割线在 $S=0$ 处分开即可相加。于是 $(H,C)$ 也唯一恢复两项初值与两道质量，覆盖阈值重合及低能初值闭盒。选定的钟零点和辨识开启次序是测量条件。[两电弱行的共同响应](https://github.com/the-omega-institute/trureturing-books/issues/3032#issuecomment-7247324082) · [有理矩阵包络](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7249481281)
 
 若两道质量的场标签未知，固定同一相交能标 $T$ 和前述四项低能输入，取 $m=(s_1+s_2)/2=\log(\sqrt{M_1M_2}/M_Z)$。消去色行后，电弱两行给出阈值对 $q$ 的补偿量。取逆矩阵的行平均，两项权重均为正。手工推导与有理包络给出割线式 $\Delta m=h\Delta H-u\Delta q$，其中 $0.00659<u<0.104$。同一 $T$ 下任意两组可行读数满足
 
@@ -955,7 +955,7 @@ $$
 |\Delta a|\le0.10|\Delta H|+0.13|\Delta m|.
 $$
 
-若两项读数的误差沿 $\Delta m\approx 0.55\Delta H$，可直接比较 $W=m-0.55H$。手工取界时，这两个系数的克拉默分子和共同的正分母对包络盒的各变量分别仿射，因此顶点比值同时给出上述 $u$ 的界和 $0.428<h<0.674$。于是 $|\Delta q|\le19|\Delta H|+152|\Delta W|$。$(H,m)$ 仍唯一恢复可行的 $a,q$ 与两道带标签质量，包含阈值重合及候选的开启次序不同的情形。只保留一圈规范跑动时，$H$、$S$ 和 $m$ 均与 $q$ 无关。 [割线推导与原始有理包络](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7249481281) · [联合校准界的有理顶点计算](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7275137254)
+若两项读数的误差沿 $\Delta m\approx 0.55\Delta H$，用 $W=m-0.55H$ 可得 $|\Delta q|\le19|\Delta H|+152|\Delta W|$。若仪器允许选择漂移方向 $\lambda$，并对候选之差给出 $|\Delta H|\le\varepsilon$、$|\Delta m-\lambda\Delta H|\le r\varepsilon$（$r\ge0$），可以在同一个割线包络盒内求最小的最坏误差系数。手工推导中，$(\pm(h-\lambda)+r)/u$ 的分子、分母清去共同的克拉默分母后分别对每个盒变量仿射，且分母为正，故只须检查顶点。系数至多为 $C$ 当且仅当各顶点的区间 $[h_i+r-Cu_i,h_i-r+Cu_i]$ 有公共点。比较左、右端点可得 $C_*=\max_{i,j}(h_i-h_j+2r)/(u_i+u_j)$，达到最大值的两端相碰并确定唯一校准。取 $r=0.01$，对所引有理盒逐顶点代入得到 $\lambda_*\approx0.53285125$，于是 $|\Delta q|\le17.381\varepsilon$，固定斜率 $0.55$ 时相同预算的盒系数约为 $19.9814$。这个最优值适用于给定的包络盒及可调误差族。$(H,m)$ 仍唯一恢复可行的 $a,q$ 与两道带标签质量，包含重合阈值及不同开启次序。只保留一圈规范跑动时，$H$、$S$ 和 $m$ 均与 $q$ 无关。 [割线推导与原始有理包络](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7249481281) · [固定斜率的有理顶点计算](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7275137254) · [可调斜率的最优顶点证书](https://github.com/the-omega-institute/trureturing-books/issues/3122#issuecomment-7317821283)
 
 例如取 $T=37$、低能电磁及弱混合中心输入、顶和底平方初值 $(0.9,0.01)$。$a=0.1180$、$q=0$ 的公共逆耦合落在 $(26.47986683824,26.47986683836)$。改取 $q=0.002$ 时，同一 $H$ 在 $a\in(0.11800008,0.11800015)$ 恰取得一次，等 $H$ 的差商 $\Delta S/\Delta q$ 落在 $(-0.05,-0.03)$。[系数出处、全域推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3032#issuecomment-7247324082)
 
