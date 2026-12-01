@@ -8,7 +8,7 @@
 
 ## 前两个共轭对 {#ou-cayley-four-label-information}
 
-`MODEL` 设正角 $a>b$ 来自最初两个正纵坐标 $\gamma_1,\gamma_2$，角为 $2\arctan(1/(2\gamma))$。依次排列 $a,-a,b,-b$，两个简单零点对给出条件化李权 $w=(p,p,q,q)$，其中 $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$，$2p+2q=1$。取表中 $\gamma_1\approx14.13472514$、$\gamma_2\approx21.02203964$，得到 $a\approx0.07071826$、$b\approx0.04756016$ 弧度，$p\approx0.34425780$、$q\approx0.15574220$。[LMFDB 零点表](https://www.lmfdb.org/zeros/zeta/)
+`MODEL` 设正角 $a>b$ 来自最初两个正纵坐标 $\gamma_1,\gamma_2$，角为 $2\arctan(1/(2\gamma))$。依次排列 $a,-a,b,-b$，两个简单零点对给出条件化李权 $w=(p,p,q,q)$，其中 $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$，$2p+2q=1$。取标定框中点 $14.134725142$ 与 $21.022039639$，得到 $a\approx0.07071826$、$b\approx0.04756016$ 弧度，$p\approx0.34425780$、$q\approx0.15574220$。[首两枚正纵标的素数幂标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 不同标签的中点只能为 $0,\pm(a-b)/2,\pm(a+b)/2$。因 $b<a<2b$，它们到直达角集合的最小距离为 $g=(a-b)/2\approx0.01157905$ 弧度。令仪器只返回一位，记录实测总角到直达集合的圆周距离是否大于 $g/2$。若绝对读数误差严格小于 $g/2\approx0.00578953$ 弧度，这一位恰好指示 $I\ne J$。记其概率为 $d$。直达角 $\theta_i$ 上保留的质量为联合概率 $\pi_{ii}\le w_i$，漏掉的总质量 $d$ 都转移到集合外，因此真实总角与直达角分布的总变差也等于 $d$。
 
@@ -300,7 +300,7 @@ $$
 
 若谱源不提供符号位，可增设二值参考 $R$，使其条件均值为 $\sin(t\Gamma)$，并使信号 $Y$ 在给定同一带符号抽样后与 $R$ 条件独立。两者单独看都等概率取正负一，乘积的均值为 $\sigma H(t)$，其中由[余弦尖点公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)得 $H(t)=[1-F_\eta(2t)]/2\sim t\log(1/t)/(4W)$。此法连零点的正负号也无需读取。同样的亲和度计算给出试验数条件 $NH(t)^2\to\infty$。符号标签与这种共用抽样参考的对比度之比满足 $A(t)/H(t)\sim\log(1/t)/\pi$。
 
-`CERT` 在 $\eta=1/2$、$g=1$、$n=8$ 时，简单符号位给出 $0.44735<A(t)<0.44927$，乘积均值绝对值的最大值介于 $0.65676$ 与 $0.65773$ 之间。在此半宽下 $W=1+\gamma_{\rm E}/2-\log(4\pi)/2$。将前 $100000$ 个正纵标各放入半径为 $3\times10^{-9}$ 的区间，分别对加权正弦及其绝对值求和。剩余质量小于 $0.000956$，因此其余零点的贡献绝对值也在此界内。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+`CERT` 在 $\eta=1/2$、$g=1$、$n=8$ 时，简单符号位给出 $0.44735<A(t)<0.44927$，乘积均值绝对值的最大值介于 $0.65676$ 与 $0.65773$ 之间。在此半宽下，由[冻结的临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，每对共轭零点为 $1/2\pm i\gamma$。在 $s=1$ 处，它们对配对 $\xi$ 乘积的对数导数贡献 $1/(1/4+\gamma^2)$，故 $W=\xi'(1)/\xi(1)=1+\gamma_{\rm E}/2-\log(4\pi)/2$。将前 $100000$ 个正纵标各放入半径为 $3\times10^{-9}$ 的区间，分别对加权正弦及其绝对值求和。剩余质量小于 $0.000956$，因此其余零点的贡献绝对值也在此界内。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
 
 ### 一位谱窗口标签能达到读取完整纵标的样本量级吗？ {#ou-native-right-rare-sign-window}
 
@@ -347,7 +347,32 @@ $$
 
 `CERT` 在 $\eta=1/2$、$K=64$ 时，固定正侧尾部的概率在 $0.18047$ 与 $0.18048$ 之间。其亲和度缺量的渐近系数为符号位对应系数的 $1.69031$ 至 $1.69033$ 倍。取 $n=8$、$g=1$，接收方选中 $[32,64)$，恰含第五至第十四个正纵标。它们的正侧总质量在 $0.10437$ 与 $0.10438$ 之间，条件正弦均值在 $0.94632$ 与 $0.94634$ 之间。这些界使用上节零点表区间与正侧精确总质量 $1/2$。
 
-`ARGUED` 重复两个门字时，什么量会累积？各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
+### 哪些素数幂能校准等时两路的正向窗口？ {#ou-native-right-window-prime-calibration}
+
+`MODEL` 在中心泊松半宽 $\eta=1/2$ 下，[正向窗口](#ou-native-right-rare-sign-window)报告 $J=\mathbf1_I(\Gamma)$，其中 $I=[a/t,b/t]$、$a=\pi/4$、$b=3\pi/4$、$t=g\Phi_n>0$。可在总体上测量命中率 $p=\mathbb EJ$ 与带符号的矩 $m=\mathbb E[J\sin(t\Gamma)]$。按正向参考制备，对 $JY$ 取样本均值即可估计后者。由冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh]，显式公式中的每个非平凡零点都可写为 $\rho=1/2+i\gamma$。[中心余弦均值的有限素数幂公式](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
+
+`ARGUED` 固定角频宽 $B>0$。用单位质量核 $K_B(u)=3B\operatorname{sinc}^4(Bu/4)/(8\pi)$ 平滑示性函数，令 $S=K_B*\mathbf1_I$，其中 $\operatorname{sinc}v=\sin(v)/v$ 在零处取连续延拓。两个平滑读数 $p_B=\mathbb E S(\Gamma)$ 与 $m_B=\mathbb E[S(\Gamma)\sin(t\Gamma)]$ 满足
+$$
+ |p_B-p|+|m_B-m|=O_B\!\left(t^2\log(1/t)\right).
+$$
+对 $|u|\le a/(2t)$ 的平移，$I$ 与 $I+u$ 的对称差包含在两个宽为 $|u|$ 的区间内，其高度均与 $1/t$ 同阶。由黎曼–冯·曼戈尔特公式，两处连同端点的零点个数为 $O((1+|u|)\log(1/t))$，每个带符号零点的泊松权重为 $O(t^2)$。该核的一阶绝对矩为 $O(1/B)$，在 $|u|>a/(2t)$ 的尾质量为 $O(B^{-3}t^3)$。按核平均即控制 $\mathbb E|S(\Gamma)-J|$ 及上述两项误差。由 $p\asymp t\log(1/t)$，条件正弦均值 $m_B/p_B$ 与 $m/p$ 的绝对误差为 $O_B(t)$。[平滑核与窗口平移估计](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+两个平滑检验函数的傅里叶支撑都在 $[-B-t,B+t]$ 中。取 $\widehat h(s)=\int h(x)e^{-isx}\,dx$，则各自的均值为 $(2\pi)^{-1}\int\widehat h(s)F(s)\,ds$，其中 $F(s)=\mathbb E\cos(s\Gamma)$。对 $s>0$、$x=e^s$，半宽 $1/2$ 的显式公式在阿基米德背景项上加 $\sum_{2\le k\le x}\Lambda(k)(x/k-1)/(2W\sqrt x)$。故这两个积分仅需 $k\le e^{B+t}$ 的素数幂。对这两个平滑读数，该截断是精确的。当 $B+t<\log2$ 时，仅靠背景项即可达到上述精度。对于单次抽样，$\Gamma$ 与 $-\Gamma$ 给出完全相同的余弦向量 $(\cos(\Gamma\log k))_k$。取 $n=8$、$g=1$，有 $0.95069<t\gamma_4<0.95071$。硬窗口接受 $+\gamma_4$、拒绝 $-\gamma_4$，故这些实素数读数不能为该次抽样判定标签。
+
+### 一个定向的素数相位能否实现可校准的随机标签？ {#ou-native-right-prime-phase-tag}
+
+`MODEL` 若可读取同一抽样的相干参考相位 $x=t\Gamma$ 模 $2\pi$，以概率 $Q(x)=(1-\cos x)(1+\sin x)/4$ 报告二值标签命中，并使给定 $\Gamma$ 后该随机选择与信号独立。两个因子均在 $[0,2]$ 内。由配对谱的对称性，精确的总体校准值可由三个谐波表示为
+$$
+ p_Q=\mathbb E Q=\frac{1-F(t)}4,\qquad
+ m_Q=\mathbb E[Q\sin x]=\frac{1-F(2t)}8-\frac{F(t)-F(3t)}{16}.
+$$
+由 $\Pr_\sigma(J=1,Y=y)=(p_Q+y\sigma m_Q)/2$ 与 $\Pr_\sigma(Y=y)=1/2$，可得到四个联合概率。所用恒等式为 $\sin^2x=(1-\cos2x)/2$ 与 $\cos x\sin^2x=(\cos x-\cos3x)/4$。若 $1-F(t)\sim Ct\log(1/t)$，则 $p_Q\sim Ct\log(1/t)/4$ 且 $m_Q/p_Q\to1/2$，取命中信号的多数即可达到完整纵标的样本量级。在给出合法概率、形状固定且命中率趋于零的三角多项式中，能够辨识取向的最低次数为二。由有界收敛得 $Q(0)=0$，非负性又给出 $Q'(0)=0$。一次或零次多项式在这两个条件下的正弦系数为零，故 $m_Q=0$。
+
+`CERT` 在半宽 $1/2$ 下，精确公式只需计算到 $e^{3t}$ 的素数幂。取匹配延迟 $t=\log2$，同一抽样上的素数 $2$ 定向相位 $e^{i\Gamma\log2}$ 可为 $Q$ 提供正弦与余弦。原生三角形需取增益 $g=(\log2)/\Phi_n$。素数幂截断为 $8$，端点 $8$ 的贡献为零。有限公式给出 $0.34380<p_Q<0.34381$ 与 $0.44032<m_Q/p_Q<0.44033$。若固定 $g=1$、$n=8$，则 $3t<\log2$，单用背景项即得 $0.17801<p_Q<0.17802$、$0.54913<m_Q/p_Q<0.54914$。此时逐次参考应提供几何延迟 $t$ 所对应的相位。
+
+### 重复两种三角回路次序时，什么量会累积？ {#ou-equilateral-repeated-order-transport}
+
+`ARGUED` 取[等边三角回路的两种次序 $AB$、$BA$](#ou-native-equilateral-order-four)，以 $\theta$ 表示单个三角回路的转角。各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 将每个走完的门字各重复 $m$ 次，相应提升的向量部都乘以 $\sin(m\alpha)/\sin\alpha$，相对提升的标量部为 $1-2D^2\sin^2(m\alpha)$。当 $h$ 足够小时，对每个 $m$ 它均为正。因此两个终态标架的夹角为 $4\arcsin(D|\sin(m\alpha)|)$。由 $\alpha\sim\theta\sqrt{(1+s)/2}$ 与 $D\sim\theta\sqrt{1-s}/(2\sqrt2)$ 可知，任取重复次数，一切重复次数上的角差上确界为 $h^2/2+O(h^4)$。取距 $\pi/(2\alpha)$ 最近的整数即能达到此首项，且 $mh^2\to\sqrt2\pi$。两条路径 $(AB)^m,(BA)^m$ 的终点、逐边计时记录及各自的主转角仍完全相同。
 
@@ -529,7 +554,9 @@ $$
 $$
 U=(A^nD^{-n})^r,\qquad V=(A^nB^{-n})^r .
 $$
-两条词均含 $2nr$ 个块。单位轴满足 $n_A-n_D=\lambda j$、$n_A-n_B=\lambda k$。重复之前，由恒等元处的一阶乘积展开，两组旋转向量分别为 $\lambda\alpha j+O(\alpha^2)$ 与 $\lambda\alpha k+O(\alpha^2)$。重复 $r$ 次后，在指数表示中两个旋转向量分别趋于 $\pi j$ 与 $\pi k$。于是由连续性得到上述极限。例如取指数 $46$、$r=15794$，每个词有 $1453048$ 个块，两者的角距离约为 $3.141592651$ 弧度，四个原始迹读数的最大间距约为 $2.3420\times10^{-5}$。因此对任意固定正迹误差，只要允许块数增长，角距离接近 $\pi$ 的两种原生输运也可与同一组测量读数相容。
+两条词均含 $2nr$ 个块。单位轴满足 $n_A-n_D=\lambda j$、$n_A-n_B=\lambda k$。重复之前，由恒等元处的一阶乘积展开，两组旋转向量分别为 $\lambda\alpha j+O(\alpha^2)$ 与 $\lambda\alpha k+O(\alpha^2)$。重复 $r$ 次后，在指数表示中两个旋转向量分别趋于 $\pi j$ 与 $\pi k$。于是由连续性得到上述极限。因此对任意固定正迹误差，只要允许块数增长，角距离接近 $\pi$ 的两种原生输运也可与同一组测量读数相容。
+
+`NUM` 例如取指数 $46$、$r=15794$，每个词有 $1453048$ 个块，两者的角距离约为 $3.141592651$ 弧度，四个原始迹读数的最大间距约为 $2.3420\times10^{-5}$。
 
 六个探针 $E,A,B,D,AB,AD$ 给出统一的角误差界。令 $p_i$ 为这六行的单位四元数，置
 $$
@@ -809,6 +836,97 @@ $$
 `CERT` 对有限目录，记 $g_H$ 为同一坐标内不同数值之间的最小正间距，再取三个坐标的最小值。若每个读数的绝对误差至多为 $\delta$，则在三个坐标上都能找到与同一目录项相差至多 $\delta$ 的读数时接受。若 $2\delta<g_H$，每次判定均与无噪情形相同，因为被匹配的坐标与真实读数之差至多为 $2\delta$。取 $H=44$，共有八个正零点。以 $p_i=2,3,5$、$k_i=1$ 为通道，用 $192$ 位区间计算余弦，各通道的最小间距依次属于 $(0.04931,0.04932)$、$(0.01066,0.01067)$ 和 $(0.02292,0.02293)$。每个通道的八个值均不同。即使 $\delta=0.005$，全共享、恰有一对共享和全独立时的接受概率仍依次为 $1,1/8,1/64$，因为独立抽取的块必须恰好选中同一标签。
 
 `ARGUED` 固定任意有限网格的分辨率，在 $H$ 足够大后，真实零点目录会命中 $[-1,1]^3$ 内每个边长均为正的格子。事实上，共用一次抽取的目录分布弱收敛到三个反正弦分布的乘积。切比雪夫多项式的乘积可化成前述固定频率的余弦和。只要该乘积非常数，各活跃频率的素数赋值与 Landau 估计就使其期望趋于零，再用多项式逼近即得弱收敛。每个格子的极限概率均为正，边界概率为零。因此，若只检查读数所在格子是否出现过目录项，最终每条记录都会被接受。网格直径若小于一个固定容差，则还可知，当 $H$ 足够大时，立方体内任一无噪读数都在某个真实目录项的容差内。有限 $H$ 时各格子的出现频率仍可能不同。有限目录的容错间距与高度增长时的网格饱和对应不同的分辨率。
+
+### 两次正交旋转的平方投影 {#ou-cayley-squared-orthogonal-projections}
+
+`ARGUED` 沿用正文的固定轴取样模型。以 $\delta\mathbb E$ 表示共享减独立。对单位向量 $w$ 令 $Q_w=ww^{\mathsf T}-I/3$。 [四相位算例](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-four-phase-squared-probe)
+
+$$
+(n^{\mathsf T}Rv)^2=\frac13+\operatorname{tr}(Q_n RQ_vR^{\mathsf T}).
+$$
+
+实对称 $3\times3$ 矩阵有六个坐标，零迹条件留下五维空间。在这个空间中，$Q_{e_i}$ 张成对角部分，从 $Q_{(e_i+e_j)/\sqrt2}$ 减去 $(Q_{e_i}+Q_{e_j})/2$ 得到各非对角方向。因此所有平方差为零，等价于算子 $B(U)=\delta\mathbb E[RUR^{\mathsf T}]$ 在该空间为零。
+
+在复化空间使用希尔伯特–施密特内积 $\langle A,B\rangle=\operatorname{tr}(A^*B)$。令 $u_x=(e_y-i e_z)/\sqrt2$、$u_y=(e_z-i e_x)/\sqrt2$。绕 $j$ 轴转 $\theta$ 时，$u_j$ 乘上 $e^{i\theta}$，所以单位特征张量
+
+$$
+E^j_2=u_j\otimes u_j,\qquad
+E^j_1=\frac{e_j\otimes u_j+u_j\otimes e_j}{\sqrt2}
+$$
+
+分别乘上 $e^{2i\theta}$ 和 $e^{i\theta}$。它们的共轭给出 $-2,-1$ 模态，$Q_{e_j}$ 归一化后给出零模态。第一臂作用在 $E^x_\ell$ 上，第二臂沿 $E^y_k$ 取分量。由此
+
+$$
+\langle E^y_k,B(E^x_\ell)\rangle
+=\langle E^y_k,E^x_\ell\rangle
+\bigl[m(kb+\ell a)-m(kb)m(\ell a)\bigr].
+$$
+
+任一指标为零时，括号因边缘律相同而为零。对 $|k|,|\ell|\in\{1,2\}$，用 $\langle u\otimes v,p\otimes q\rangle=\langle u,p\rangle\langle v,q\rangle$ 展开得
+
+$$
+\bigl|\langle E^y_k,E^x_\ell\rangle\bigr|=
+\begin{cases}
+1/4,& |k|=|\ell|=2,\\
+1/2,& \min(|k|,|\ell|)=1.
+\end{cases}
+$$
+
+十六个重叠都非零。因此算子 $B$ 为零恰好要求十六个混合谐波差逐项为零。即使某一臂的增益为零，或其相位模 $2\pi$ 几乎处处恒定，矩阵元式仍成立，此时全体差都为零。两臂都变化时也可能同读。给 $X=2\pi j/15$（$j=0,\ldots,14$）等权，取 $(a,b)=(1,3)$。整数频率的 $m(t)$ 只在 $15\mid t$ 时非零。十六对指标中的 $3k+\ell$ 都非零且绝对值小于 $15$，边缘频率 $3k$ 与 $\ell$ 也如此。因此差全为零，而 $m(a)=m(b)=0$ 表明两臂相位都在变化。
+
+上述重叠系数也给出复谐波测量误差的传播界。若每个所需的 $m(t)$ 都由单位圆盘内的数近似，绝对误差至多 $\epsilon$，则每个 $d_{k,\ell}$ 的误差至多 $3\epsilon$。重叠模长的平方和为 $4/16+12/4=13/4$，故算子差的 Frobenius 范数误差至多 $3\epsilon\sqrt{13/4}$。由 $\|Q_w\|_{\mathrm F}^2=2/3$，任一对单位探针的平均平方投影之差的估计误差至多 $\sqrt{13}\epsilon$。
+
+在正文的短弧区间内，取 $X$ 的独立副本 $X'$。有向 $xy$ 读数差的两倍是 $(\sin(bX)-\sin(bX'))(\sin(aX)-\sin(aX'))$ 的期望。该乘积非负，且在 $X\ne X'$ 时严格为正。只要 $X$ 非恒定，这个事件的概率就为正。
+
+用 $c_1,s_1$ 表示第一臂的余弦、正弦，$c_2,s_2$ 表示第二臂的对应值，逐对复算用
+
+$$
+R=\begin{pmatrix}
+c_2 & s_2s_1 & s_2c_1\\
+0 & c_1 & -s_1\\
+-s_2 & c_2s_1 & c_2c_1
+\end{pmatrix}.
+$$
+
+四相位算例的第一臂 $(c_1,s_1)$ 依次为 $(1,0),(0,1),(-1,0),(0,-1)$，第二臂 $s_2=0$，$c_2$ 依次为 $1,-1,1,-1$。共享矩阵按相差 $\pi$ 的行把含 $c_1,s_1$ 的项对消，其余项也平均为零。独立矩阵的均值由两臂均值相乘，其乘积为零矩阵。所选探针给出 $50n^{\mathsf T}Rv=(18+32c_2)c_1+24(c_2-1)s_1$。对径向探针，$n^{\mathsf T}Rv=c_1c_2$。用 $\cos^2\theta=(1+\cos2\theta)/2$ 并消去只含单臂的项，可得径向的平均平方投影之差为 $\tfrac14\operatorname{Cov}(\cos(2aX),\cos(2bX))$，即在同一 $X$ 的律下将两臂实增益加倍所得的 $zz$ 有向均值差的四分之一。
+
+还可把径向读轴转过固定角度。令 $v_\phi=R_x(-\phi)e_z$、$n_\psi=R_y(\psi)e_z$，其中 $\phi,\psi\in\{0,\pi/4\}$。有向读数为 $\cos(aX_1-\phi)\cos(bX_2-\psi)$。记 $\phi=i\pi/4$、$\psi=j\pi/4$ 的平均平方投影之差为 $S_{ij}$（$i,j\in\{0,1\}$）。倍角后，偏移 $0$ 选出余弦，偏移 $\pi/4$ 选出正弦。于是
+
+$$
+d_{2,2}=4\bigl[(S_{00}-S_{11})+i(S_{01}+S_{10})\bigr].
+$$
+
+在正文抹去中心标签的四因子接受律下，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。同一归一化律的界 $|m(\omega)|<1.14\times10^{-9}$ 和 $|m(2\omega)|>0.00867$ 给出 $|d_{2,2}|>0.00866$。由上式，四组预定探针中最大绝对差至少为 $|d_{2,2}|/(8\sqrt2)$。
+
+对无偏移径向探针，记 $r_j=\operatorname{Re}m(j\omega)$。两臂的倍角响应都是 $\cos(\omega X)$，所以共享减独立的差为
+
+$$
+S_{00}=\frac14\operatorname{Var}(\cos(\omega X))
+=\frac{1+r_2-2r_1^2}{8}.
+$$
+
+由 $|m(\omega)|<1.14\times10^{-9}$ 和 $|m(2\omega)|\le0.00869$，得 $0.12391374<S_{00}<0.1260863$。正文同一归一化律的正交回路均值 $L=(3-4r_1+r_2)/4$ 满足 $0.74799<L<0.74801$。代入 $S_{00}=L/2-1/4+r_1/2-r_1^2/4$，得 $0.1239949994<S_{00}<0.1240050006$。
+
+接受归一化处的频率为零，频带不含 $\log 2$。频率 $\omega$ 的频带也不含 $\log 2$，所以在显式公式中只去掉该项并保持分母固定时，只有 $r_2$ 改变。完整 $S_{00}$ 减去去项后的值，等于素数 $2$ 对 $L$ 的贡献的一半，介于 $-0.001005$ 和 $-0.000995$ 之间。这个探针的区间只用谐波实部。其他相位偏移可涉及虚部。若要在同一归一化下分别从有限零点端和素数幂端把 $d_{2,2}$ 的实部和虚部各围到宽度不超过 $10^{-5}$，仍需给出极点、伽马项和所用截断的严格误差界。 [四因子接受律与正交回路的输入界](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+保持每条记录的两臂角不变并换序。令 $J=\operatorname{diag}(-1,-1,1)$，则对每个角，$J R_x^{\mathsf T}J=R_x$、$J R_y^{\mathsf T}J=R_y$，故反序旋转为 $JR^{\mathsf T}J$。反序在同一对 $n,v$ 上的平方均值差，等于正序在探测轴 $Jv$、制备 $Jn$ 上的差。全体探针是否同读与门序无关，固定探针的差可随门序改变。
+
+例如取 $X=\pm1$ 等权，两臂增益均为 $\delta=\arctan(3/4)$，固定制备 $e_y$。记两臂的符号为 $\sigma_1,\sigma_2$。正序输出为 $(9\sigma_1\sigma_2/25,4/5,12\sigma_1/25)$，反序输出为 $(0,4/5,3\sigma_1/5)$。沿 $n=(e_x+e_y)/\sqrt2$，正序的平均平方投影在共享和独立制备下依次为 $841/1250$ 和 $481/1250$，差为 $36/125$。反序只取决于第一臂的边缘，沿该方向两均值均为 $8/25$。
+
+若把原生实现限于固定 Hopf 标架的 Hurwitz 共轭，逐腿实现这对相位有一个迹障碍。二十四个 Hurwitz 单位的三维共轭只有恒等、坐标半转和体对角线三分之一转，迹只能为 $3,-1,0$。每臂的两支相差 $2\delta$，其相对矩阵的迹为 $1+2\cos(2\delta)=39/25$。共同的逐腿前后旋转标定只共轭相对矩阵，保留此迹。 [双侧 Hurwitz 门字](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+**有限窗的界与取等。** 设 $x_i$ 的概率为 $p_i>0$，令 $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$。共享减独立的平方均值差可写成
+
+$$
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]
+=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+$$
+
+每个 $f_{ij}\in[0,1]$，故差的绝对值至多 $1-\sum_i p_i^2$。任意两点 $x_1<x_2$ 的正权窗都可取等。取 $a=\pi/[2(x_2-x_1)]$、$b=2a$，令 $u=(0,1,1)/\sqrt2$、$v=R_x(-ax_1)u$、$n=R_y(bx_1)u$。消去首相位后，有向读数的两行是 $(1,0)$ 和 $(0,-1)$。平方后共享均值为 $1$，独立均值为 $p_1^2+p_2^2$，而同一探针的有向均值均为 $p_1-p_2$。
+
+**半转的射影读出。** 取两个等权相位，第一臂用有理单位四元数 $1,i$，第二臂用 $1,j$，依次作共轭。以 $v=e_z$ 为输入，按 $(1,1),(1,j),(i,1),(i,j)$ 的顺序，输出为 $e_z,-e_z,-e_z,e_z$。共享只取首尾两对，独立重抽等权取四对，所以 $z$ 向有向均值分别为 $1$ 和 $0$。以纯虚四元数 $k,-k$ 表示这两个有向 Hopf 输出。非零整数因子 $1,-1$ 满足 $1k=(-1)(-k)$，所以两者在 $\operatorname{RayEquiv}$ 下给出同一条直线。对这个输入，任意固定读头 $n$ 的平方投影对四种配对都等于 $(n^{\mathsf T}e_z)^2$。 [《OMEGA 数学》的有符号整比例射影关系](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/omega-math/zh/ch03-canonical-ternion-manifold.md#thm-ch03-quaternion-norm-and-heap-laws)
+
+第二种设置同时改变输入和读头，取 $v=n=(e_x+e_y)/\sqrt2$。按同一顺序，四个输出为 $v,w,-w,-v$，其中 $w=(-e_x+e_y)/\sqrt2$ 与 $v$ 正交。因此有向投影为 $1,0,0,-1$，共享与独立重抽的平均平方投影分别为 $1$ 和 $1/2$。
 
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 

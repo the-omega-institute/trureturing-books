@@ -371,6 +371,17 @@ The first equality follows from the radius inversion formula and the second from
 
 Write $\mathcal E=H^2+\xi^2-2$. At fixed $R$ the magnitude $|\mathcal E|$ is maximized by the symmetric split $p=1/2$, where $\xi=0$. For $R=1$ every split gives zero. If both ratios have absolute measurement error at most $\epsilon$, then $|\widehat{\mathcal E}-\mathcal E|\le 2\epsilon(H+|\xi|)+2\epsilon^2$. On the RH arc one has $H+|\xi|\le2$. For an artificially displaced off-line parameter the residual is suppressed by $|\rho|^{-2}$, so greater precision is needed at higher spectral frequencies to resolve the same horizontal displacement.
 
+`MODEL / ARGUED` The same radius also controls whether the clocks can agree throughout the trip. Use the symmetric split, the standard Hopf connection, and a homogeneous Berger metric with horizontal and vertical scales $a,b>0$. Both paths use $s=vt\in[0,\pi]$ at coordinate time $t$, so their planar speed is $Rv$. Starting from the same signed spinor, give each path its own continuous right-fiber angular velocity. Use the outer horizontal lift $h_O$ as the common reference and divide each complex overlap with $h_O$ by its modulus to obtain the phase reading. Require equal phase readings and equal accrued proper time at every instant. A strictly timelike schedule at a common positive constant speed exists exactly for $0<R<\sqrt3$. For a specified admissible speed and initial phase the controls are unique. The midpoint Hopf positions still distinguish the paths.
+
+Put $m=R^2$, $x=|\cos s|$, $B=1+m$, and $H_x=1+mx^2$. In the section $(1,z)/\sqrt{1+|z|^2}$, the phase $P$ between the two horizontal lifts is the argument of $1+\bar z_Oz_S$ plus the difference of the integrated connection terms. Write $X_r=-(b/a)\chi_r'$ for the rescaled derivative of the fiber angle $\chi_r$, $g=-(b/a)P'$, and $D=m(H_x^{-2}-B^{-2})$. Cancel the factor $(av)^2$ in the squared speeds. The two matching conditions then read $X_O-X_S=g$ and $g(X_O+X_S)=D$. For $g\ne0$ the controls are $X_O=(g+D/g)/2$ and $X_S=(-g+D/g)/2$. At fixed $g$, the error in the squared-speed deficit is amplified by exactly $1/(2|g|)$ in the maximum norm on the control pair.
+
+On the first half $d=-P'=m(1-x^2)/(BH_x)$. On the second half $N=1+mx e^{2is}$ satisfies $N\ne0$, and $P'=\operatorname{Im}(N'/N)-m/B-mx^2/H_x$ gives
+$$
+d=\frac{m(1-x)Q_m(x)}{BH_x|N|^2},\qquad
+Q_m(x)=1+5x+6x^2+2mx(1+x+x^2+x^3)-m^2x^2(1+x+2x^2).
+$$
+The polynomial $Q_m$ is concave in $m$, with $Q_0>0$ and $Q_3=(1-x)(1+12x+15x^2+12x^3)$. Thus for $0<m<3$, $d>0$ on the open arc and $D/d$ has endpoint limits $2m/(1+m)$ and $m/(3-m)$. The strict condition $av\sqrt{m/B^2+\max_s X_O^2}<1$ keeps the entire trip timelike. For $m>3$, $Q_m(0)=1$ while $Q_m(1)=4(3-m)(m+1)<0$, so the phase has a stationary point where $D>0$. At $m=3$ the open arc has no stationary point, but $(1-x)D/d\to6/5$. The required fiber angular velocity diverges on approach to the endpoint. The RH Cayley calibration gives $m=1$, inside the feasible range.
+
 ### How can we time the Hopf fiber? {#ou-native-fiber-clock-readouts}
 
 The Hopf map $H(q)=qi\bar q$ projects a whole fiber circle to one point. Fix the standard horizontal distribution and a horizontal length scale $a$, so the base sphere has radius $a/2$. How can we measure the fiber scale $b$? Starting at $1$, apply addresses $(15,6,6,10)$. Join successive signed spinors by short round great-circle arcs and traverse them all at the same metric speed $v>0$. The first two steps pass through $j$ to $-1$, tracing one great circle on the base in time $T_H=\pi a/v$. The last two steps return through $-i$ to $1$ while the base reading stays at $i$. With a homogeneous Berger metric their duration divided by $T_H$ equals $b/a$. [Paths and timings for three four-gate circuits](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-circuits)
@@ -390,6 +401,25 @@ p_*=\frac12\left[1-\frac1{\sqrt{a(a^2+a-1)}}\right].
 $$
 
 For $a\leq1$ the difference is positive at every interior split. The formula follows by inverting the unwrapped phase at $\pi$. At $a\downarrow1$ the unique fraction satisfies $p_*=a-1+O((a-1)^2)$. Thus the Cayley calibration of critical-line zeros gives equal traversal times and distinct projective transport for every nondegenerate single S-arc comparison.
+
+**The split threshold for matching phases and clocks throughout the trip (hand derivation).** In the calibration $R=1$ above, let $r=1-p$ and use the common planar arc length $s\in[0,\pi]$. The outer route follows $z_O=-e^{-is}$. The S-arc follows $z_S=-r-pe^{-is/p}$ and then $z_S=p+re^{i(s-\pi)/r}$, joining at $s_j=\pi p$. Both routes travel at the same constant speed $v>0$. Add continuously differentiable right phases $\chi_O,\chi_S$ to their standard Hopf horizontal lifts, starting with the same signed phase. At each instant read the normalized complex overlap against the outer horizontal lift. Let $P$ be the unwrapped angle between the two readings before these phase adjustments. With $N=1-e^{is}z_S$ and $A_R=\operatorname{Im}(\bar z_R z'_R)/(1+|z_R|^2)$, we have $P=\arg N+\int_0^s(A_O-A_S)\,du$. Since $|z_S|<1$ in the interior, $N$ has positive real part there, and the phase extends continuously to the endpoints.
+
+Use the [Berger calibration of the fiber clock](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-circuits) with horizontal scale $a$ and vertical scale $b$. Write $k=b/a$, $x_R=-k\chi_R'$, and $D=(1+|z_S|^2)^{-2}-1/4$. With metric $-dt^2+g_{a,b}$, two strictly timelike routes with matching phases and clocks at every instant satisfy
+$$
+g=-kP'=x_O-x_S,\qquad g(x_O+x_S)=D .
+$$
+The first equation uses the common coherent reference. The second follows by equating the proper clock rates and cancelling the common factor $(av)^2$. Since $D>0$ in the interior, one stationary point of the phase prevents a match. The derivative at the join has the sign of $f(p)=2\cos(\pi p)-1-(2p-1)^2$. The function $f$ has one root $p_c\approx0.304415514$ in $(0,1)$. For $p<p_c$ the derivative is positive at the join and negative near both endpoints. At $p=p_c$ it vanishes at the join.
+
+To show that $p>p_c$ suffices, set $\theta=s/p$ on the first arc and $\theta=(\pi-s)/r$ on the second. On both arcs write $x=\theta/2$, $H=2-4pr\sin^2x$, and let $C_L=r\cos(p\theta)+p\cos(r\theta)$. Cancelling positive factors in $P'=\operatorname{Im}(N'/N)+A_O-A_S$ gives the respective signs of $-P'$ as the signs of
+$$
+\begin{aligned}
+Q_L&=p+2rC_L/H-\sin((r-p)x)/\sin x,\\
+Q_R&=rH/2+(1-p\sin^2x)\sin((1+2r)x)/\sin x-p\cos((1+2r)x)\cos x .
+\end{aligned}
+$$
+Since $C_L\ge0$, we have $Q_L>0$ if $p\ge r$. For $p<r$, the ratio $C_L/H$ decreases and $\sin((r-p)x)/\sin x$ increases, so $Q_L$ is at least its positive value at the join. On the second arc, if $\cos((1+2r)x)>0$, then $Q_R\ge rH/2+r$. Otherwise $\sin((1+2r)x)/\sin x\ge\cos(\pi r)$ gives the affine lower bound $r(1-2pru)+(1-pu)\cos(\pi r)$ in $u=\sin^2x$. At $u=0,1$ its values are the positive $r+\cos(\pi r)$ and the positive value of $Q_R$ at the join, respectively. Thus $g$ is positive at every interior point.
+
+The unique matching rates are $x_O=(g+D/g)/2$ and $x_S=(-g+D/g)/2$. The ratio $D/(-P')$ tends to $1$ at the start and $1/2$ at the finish, so both rates extend continuously. When the constant speed is selectable, a sufficiently low speed makes both routes timelike. For a given speed the exact condition is $v<1/[a\sqrt{1/4+\max_s x_O^2}]$. For example, at the join for $p=1/3$, $P'=-2/65$ and $D=14/25$. At fixed $g$, an absolute error in $D$ is amplified by $1/(2|g|)$ in the maximum norm of the control pair. This amplification at the join diverges as the split approaches the threshold. The comparison retains the common coordinate clock, the entire proper clock, the terminal base point, and the coherent phase. Intermediate positions on the base sphere can still distinguish the routes.
 
 `ARGUED` A shutter can distinguish paths during one traversal by comparing tangent lines. Normalize the constant-speed trip to unit time. The outer route is a semicircle, while the two legs of the S-arc have radii $pR$ and $(1-p)R$, $0<p<1$. Shutters at $s,t$ record the cosine of twice the relative angle of their unoriented tangents. The outer route gives $\cos(2\pi(t-s))$. On the S-arc replace $t-s$ by $F(t)-F(s)$, where $F(t)=t/p$ up to the join and $F(t)=(1-t)/(1-p)$ thereafter.
 
@@ -418,64 +448,10 @@ For the proof put $x=\tfrac12|\arg(z\bar w)|\in[0,\pi/2]$. Each chord is twice t
 - <a id="ou-native-axis-cusp-minimum"></a>[Which native frames give the smallest loss?](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-axis-cusp-minimum)
 - <a id="ou-axis-law-transport"></a>[Can two observers recover the inverse pair by sharing their random frames?](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-axis-law-transport)
 
-### One clock for two rotations about orthogonal axes {#ou-native-orthogonal-turn-clock}
+For a unit rotor $u$, write $C_u(q)=u q\bar u$.
 
-`MODEL` Give the one-step and two-step comparison an explicit frame calibration. The single leg turns through $0<\theta\leq\pi$ in time $T$ at constant angular speed about a freely chosen axis. The other path uses the same speed and total time, turning for half the time about each of the perpendicular coordinate axes $i,j$. Start both at the same frame and measure the relative rotation of their endpoints. Orthogonality here refers to the two oriented rotation axes. The discrete gates of §38.18 supply reference directions and the angle along each leg is continuously adjustable.
-
-`ARGUED` The real part of the quaternion for the two legs is $\cos^2(\theta/4)$, giving principal angle $\beta$. Choosing the composite axis for the single leg attains the minimum relative angle $\delta_{\min}$. The reverse triangle inequality for rotation distance supplies the lower bound for every axis. Explicitly,
-
-$$
-\beta(\theta)=2\arccos(\cos^2(\theta/4)),\qquad
-\delta_{\min}=\theta-\beta(\theta)
-\sim (1-1/\sqrt2)\theta .
-$$
-
-Since $\cos^2(\theta/4)=(1+\cos(\theta/2))/2>\cos(\theta/2)$, a positive gap remains at every positive angle. With this clock, the arithmetic loss at the best aligned axis, $1-K(\delta_{\min})$, divided by $\theta\log(1/\theta)$ tends to $(A_{\rm P}\kappa/4)(1-1/\sqrt2)$. The geometric gap is determined before a Riemann zero is sampled.
-
-For matching endpoints alone, assign angle $\alpha$ to each orthogonal leg and use the composite axis for the single turn. Then
-
-$$
-\alpha=2\arccos\sqrt{\cos(\theta/2)},\qquad
-q_j(\alpha)q_i(\alpha)=c^2+sc(i+j)-s^2 k,\quad
-c=\cos(\alpha/2),\ s=\sin(\alpha/2).
-$$
-
-Now $2\alpha/\theta\to\sqrt2$. At fixed angular speed the total duration of the two legs divided by the duration of the single leg also tends to $\sqrt2$. Within $0<\alpha<\pi$, the composite axis is a body diagonal exactly at $\alpha=\pi/2$, when $\theta=2\pi/3$. At $\alpha=\pi$ it is the coordinate axis $-k$. Matching these directions is a geometric check. Implementing a particular intermediate angle with a single native discrete gate requires a separate gate-word check.
-
-`ARGUED` At the endpoint $\alpha=\pi$ the equivalence can be tested with the addresses of §38.18 itself. Write $C_u(q)=u q u^{-1}$ and use native gates with equal left and right rotors. Execute each address pair from left to right,
-
-$$
-W_i=(1,33),\qquad W_j=(1,65),\qquad W_k=(1,14).
-$$
-
-giving $-i,-j,-k$ in both rotor factors, respectively. Executing $W_i$ and then $W_j$ gives $(-j)(-i)=-k$ on each side, exactly as for $W_k$. Reversing the order gives $(-i)(-j)=k$. Both orders act as the same $C_k(q)$ on every input quaternion, while an observer who can track one rotor factor's sign can distinguish them. Enumeration of the eight diagonal addresses gives eight two-instruction realizations of each coordinate half-turn conjugation within this set. Every elementary gate has order three, so the order-two coordinate half-turn needs at least two instructions.
-
-`MODEL` If every address takes a common duration $\tau>0$, the direct program $W_k$ takes $2\tau$ on the instruction clock and the two-leg program takes $4\tau$. These words witness endpoint gate equivalence for a single turn and a pair about orthogonal axes. Measuring a single-sided lift, instruction time, or an intermediate vertex adds an observable absent from the endpoint action.
-
-`ARGUED` The same gates test whether the endpoint and the instruction clock can be matched together. Flipping every sign in the six lines inverts both rotor factors. Address $n$ thus has inverse address $30030/n$. Compare the following two four-instruction programs,
-
-$$
-(1,33,1,65),\qquad(1,14,30030,1).
-$$
-
-The first turns about $i$ and then about $j$, through a half-turn each. The second turns through a half-turn about $k$ and applies a gate followed by its inverse. Both have the signed rotor pair $(-k,-k)$ and finish at $4\tau$ for a common instruction duration $\tau$. Any address followed by its inverse can fill the last two slots of the second program, giving $64$ ordered paddings with the same endpoint and duration.
-
-For the rational input $q=(3+4i)/5$, the first route returns to $q$ at $2\tau$, while the second reaches $(3-4i)/5$. Their real inner product is $-7/25$, so even after identifying overall signs the projective midpoint distance is $\arccos(7/25)>0$. An observer retaining the terminal state and total instruction time identifies the programs. A midpoint reading distinguishes them. Padding inserts an observable excursion and its return into the route. The unpadded single constant-speed arc has its own duration.
-
-### Can the nineteen-site shell realize equal clock readings with shortest lifts? {#ou-fixed-shell-log-clock-gap}
-
-Use the [nineteen-site shell of Chapter One](ch01-behrend-shell-and-frequencies.md#def-ou-ch01-behrend-shell), with squared radius $R=867$, retaining edges of squared chord length at most $804$. On each edge choose the shortest rotor generating the spherical rotation, take its spinor angle $\alpha$ to be half the central angle, and use the clock $T(\alpha)=-K\log\cos\alpha$ with $K>0$. For the direct route $AC$ and the broken route $ABC$ on a retained triangle, let $x,y,z$ be the squared chord lengths of $AB,BC,AC$ in that order. No triple gives equal clock readings under this prescription.
-
-`ARGUED` The half-angle identity $\cos^2\alpha=1-x/(4R)$ gives
-
-$$
-\frac{T_{AB}+T_{BC}-T_{AC}}{K}=-\frac12\log r,\qquad
-r=\frac{(4R-x)(4R-y)}{4R(4R-z)}.
-$$
-
-If $r=1$, then $4R(x+y-z)=xy$, so $3\cdot17^2$ divides $xy$. The only retained squared chords divisible by $17$ are $68,136,544$. Each contains a single factor of $17$ and none is divisible by $3$. Each chord would therefore have to supply one factor of $17$, leaving the product without a factor of $3$. The same divisibility obstruction rules out a right angle at $B$ on the spherical shell triangle, whose condition is $2R(x+y-z)=xy$.
-
-`CERT` Exact comparison gives the size of the gap. Enumerate all triples of shell vertices and retain the $529$ whose three edges satisfy the chord bound. Taking each vertex as the middle site gives $1587$ comparisons. The least value of $\max(r,1/r)$ for the rational numbers above is $868/867$, attained in $6$ cases. The least absolute clock discrepancy is therefore $(K/2)\log(868/867)$. One witness is $A=(1,5,29), B=(13,13,23), C=(17,7,23)$ with $(x,y,z)=(244,52,296)$. This quantifies the restriction imposed by the fixed discrete shell, shortest lifts and the chosen timing law.
+- <a id="ou-native-orthogonal-turn-clock"></a>[One clock for two rotations about orthogonal axes](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-native-orthogonal-turn-clock)
+- <a id="ou-fixed-shell-log-clock-gap"></a>[Can the nineteen-site shell realize equal clock readings with shortest lifts?](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-fixed-shell-log-clock-gap)
 
 ### When do orthogonal axes give a right angle on the spinor sphere? {#ou-native-halfturn-spinor-corner}
 
@@ -520,6 +496,12 @@ V=\left(f-\ell\cos\ell,\quad f\cos\ell-\ell,\quad \ell\sin\ell\right),
 $$
 
 `ARGUED` As $\ell$ tends to zero, $V_k=\ell^2+O(\ell^4)$, $V_i=2\ell^3/3-\ell^5/15+O(\ell^7)$ and $V_j=-\ell^3/3-\ell^5/15+O(\ell^7)$. An observer fixed at $n_k\ne0$ thus distinguishes the paths at second order. If $n_k=0$ and $2n_i\ne n_j$, the first difference is cubic. The remaining fixed unit directions are parallel to $(1,2,0)$, giving $J_n=-n_i\ell^5/5+O(\ell^7)$. Each fixed direction separates this family at all sufficiently small positive scales. At a single prescribed scale one can still choose a direction perpendicular to that particular $V$ and obtain an exactly vanishing readout.
+
+`MODEL / ARGUED` Can three experiments of the same size recover a fixed unknown fiber direction $n$? Assume each detector supplies the calibrated signed phase integral, or its principal phase at sufficiently small $\ell$. Measure the native triangle and its two cyclic relabelings $i\mapsto j\mapsto k\mapsto i$, while keeping the observer axis fixed. With $h=(1+i+j+k)/2$, conjugating every vertex by $h$ realizes this relabeling, preserves both route times, and rotates $q^{-1}dq$ by the corresponding three-dimensional rotation $P$. A rational preparation $q_t$ gives rational coordinates in all three settings. Each setting compares its own direct and broken routes.
+
+Write $V=(a,b,c)$ for the phase vector above. The three measurements form $y=Mn$, with rows $V,PV,P^2V$. The matrix $M^\mathsf{T}M$ has diagonal $a^2+b^2+c^2$ and off-diagonal $ab+bc+ca$. The singular values are therefore $|a+b+c|$ along $(1,1,1)$ and $\sqrt{a^2+b^2+c^2-ab-bc-ca}$ on its orthogonal plane. Since $a,b=O(\ell^3)$ and $c=\ell^2+O(\ell^4)$, each singular value is $\ell^2(1+O(\ell))$. Thus $M$ is invertible for sufficiently small positive $\ell$, its condition number tends to one, and an absolute Euclidean error $\epsilon$ in the phase vector gives an error at most $\epsilon/\sigma_{\min}(M)$ in the reconstructed axis.
+
+For every unit $n$ at least one of the three phase magnitudes is at least $\sigma_{\min}(M)/\sqrt3$. This lower bound has sharp leading term $\ell^2/\sqrt3$, since $n=(1,1,1)/\sqrt3$ gives three equal readings. Any two orientations at a fixed scale admit a unit direction perpendicular to both measured vectors. The third orientation therefore supplies the measurement needed to detect every fixed axis with a signal of order $\ell^2$. This comparison assumes the three preparations can be relabeled in a common observer frame.
 
 **Keeping the magnitude of each individual reading (model, hand derivation).** Use the round metric and a calibrated quaternion frame. Take the actual ordinate $\gamma$ in the [first positive zero enclosure](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings). The classical RH theorem gives the zero’s real part, and the enclosure separately bounds its ordinate. Give the signs $\epsilon=\pm1$ equal probabilities and put $a=2\arctan(1/(2\gamma))$, $C=\cos a$, $S=\sin a$. Starting at the unit spinor, the broken route passes through $C+\epsilon iS$ and turns at a right angle to reach $B=(C+\epsilon iS)(C+\epsilon jS)$. The direct shortest arc runs from the unit spinor to $D=B\exp(-2\epsilon ia)$. Both endpoints have real part $C^2$ and the same $H_i(q)=qi\bar q$. The logarithmic clock $T(L)=-\log\cos L$ gives equal elapsed times. At unit angular speed the length gap $2a-\arccos(C^2)$ lies in $(0.0414674,0.0414677)$.
 
@@ -599,13 +581,15 @@ The least limiting reference time for a fraction $0<f<1$ of the ceiling is $4K\a
 
 At fixed replay count $n\ge0$ the gap is asymptotic to $4(2n+1)t^4$. If $S(t)\to0$ and $S(t)/(Kt^2)\to\infty$, the optimal gap is asymptotic to $S(t)t^2/K$. A positive fixed budget yields a gap of order $t^2$ and the absolute trace error must still be less than half the actual gap for guaranteed discrimination. Counting whole sides matters to the clock bound. If arbitrary intermediate preparations are allowed and the clock restarts at each subdivision, splitting an arc of length $\ell$ into $M$ equal parts charges $-KM\log\cos(\ell/M)\to0$ while its total parallel transport stays the same.
 
+### What does a fixed number of calls to the unknown route resolve? {#ou-unknown-route-call-budget}
+
 `MODEL / ARGUED` Suppose each call traverses the same unknown route and closes it by the common direct return. A call costs $\tau$ and implements either $I$ or $H$. Keep the frame through $m$ successive calls, read one bit and reset before the next record. The direct route always succeeds and the broken route succeeds with probability $\cos^2(m\theta/2)$. For predetermined record lengths $m_i$ using at most $B$ calls, the optimal equal-prior error is exactly $\tfrac12\prod_i\cos^2(m_i\theta/2)$. When $B\theta\le\pi$, one record using the whole budget is optimal. Indeed $0\le\cos(x+y)\le\cos x\cos y$ for $x,y\ge0$ and $x+y\le\pi/2$, so successive records can be combined.
 
 If $t\to0$ with available scalar time $B\tau\to S<\infty$, the optimal average error tends to
 $$
  \frac12\cos^2\!\left(\min\!\left\{\frac{S}{8K},\frac{\pi}{2}\right\}\right).
 $$
-Since $\tau/\theta\to4K$, for $S\ge4\pi K$ the feasible integer nearest $\pi/\theta$ yields a single record with error tending to zero. This is the critical scalar time for the ideal detector. At a finite rational preparation $0<t<1$, we have $e^{i\theta}=(1+it^2)/(1-it^2)\in\mathbb Q(i)$ and $0<\theta<\pi/2$. The only roots of unity in this field are $\pm1,\pm i$, so an exact half-turn is unattainable in any finite number of calls. The threshold describes the small-arc limit.
+Since $\tau/\theta\to4K$, for $S\ge4\pi K$ the integer in $\{1,\ldots,B\}$ nearest $\pi/\theta$ yields a single record with error tending to zero. This is the critical scalar time for the ideal detector. At a finite rational preparation $0<t<1$, we have $e^{i\theta}=(1+it^2)/(1-it^2)\in\mathbb Q(i)$ and $0<\theta<\pi/2$. The only roots of unity in this field are $\pm1,\pm i$, so an exact half-turn is unattainable in any finite number of calls. The threshold describes the small-arc limit.
 
 `MODEL / ARGUED` If each recorded bit flips independently with a fixed probability $0<\beta<1/2$, vanishing error requires and suffices that $B\tau\to\infty$. The direct failure probability is $\beta$, and the broken failure probability for a record of length $m$ is $\beta+(1-2\beta)\sin^2(m\theta/2)$. The relative entropy of the latter bit against the former is at most $(1-2\beta)^2\sin^4(m\theta/2)/[\beta(1-\beta)]$. Since $\sin^4 u\le u$ for $u\ge0$, the total relative entropy under any allocation is at most a constant times $B\theta$. Bounded scalar time thus precludes vanishing error. With diverging time, use the integer nearest $\pi/\theta$ for every record. Each costs asymptotically $4\pi K$ and their number can tend to infinity. The failure probabilities tend to $\beta$ and $1-\beta$, so the sample mean distinguishes the routes. These clock costs count traversal of the whole sides.
 
@@ -642,6 +626,62 @@ $$
 The mean overlap is a convex combination of these scalars with weights equal to the probe's sector probabilities. For $B<B_*$ they are positive and decrease up to $j=B/2$, since $\sin x/x$ decreases on $(0,\pi)$. Some axis thus gives a miss probability at least $f_{B/2}^2$. A purification of the maximally mixed state in the largest spin sector has overlap $f_{B/2}$ for every axis. Projecting onto that input attains the bound.
 
 At $B_*$ the largest spin sector has $f_{B_*/2}\le0$, while the smallest sector, of spin zero or one half, has $f_j>0$. Choose a mixture of their normalized identity states with weighted trace zero and purify it. The same input projection distinguishes the routes perfectly for every axis. Additional calls may be omitted. For $t=1/2$ the threshold is twelve calls. For $t\to0$ and $B\tau\to S$, the worst-case miss tends to $[\sin x/x]^2$ with $x=\min\{S/(8K),\pi\}$ and value one at $x=0$. A calibrated axis gives a limiting cumulative cost of $4\pi K$ for perfect discrimination. Uniform discrimination over all axes costs $8\pi K$ under the stated measurement assumptions.
+
+`MODEL / ARGUED` Can the probes themselves supply the reference if every prepared spin must pass through the route? Keep the unknown common axis and the requirement that the direct route never gives a false alarm. Write $e_R(B)$ for the worst-case miss optimized with an auxiliary system, as above, and $e_P(B)$ for the optimum with only a pure joint input on the probes and a joint readout. For $B\ge2$,
+$$
+ e_R(B)\le e_P(B)\le e_R(B-2).
+$$
+The first inequality follows because a probe-only measurement is available in both experiments. For the second, take $k=\min\{B-2,B_*\}$ and use $N=k+2$ spins. The common rotation acts on each irreducible spin space and leaves its copy index fixed. Spin $j=N/2-r$ has multiplicity
+$$
+ M_N(j)=\binom Nr-\binom N{r-1}
+       =\frac{2j+1}{N-r+1}\binom Nr .
+$$
+The difference counts states of spin projection $j$ after subtracting those already contributed by larger spins. Every spin sector needed for $k$ probes also occurs for $N$ probes with $1\le r\le\lfloor N/2\rfloor$. Here $\binom Nr\ge N$, so there are at least $2j+1$ copies. Within each such sector choose a pure state that pairs each of its $2j+1$ spin basis vectors with a different copy index, all with equal amplitude. For every axis its overlap after transport is the normalized trace $f_j$. A superposition of these states across sectors, with squared amplitudes equal to the optimal sector weights for $k$ probes, has the required weighted overlap. Projecting onto this input gives the upper bound.
+
+Thus the first perfect probe-only experiment needs between $B_*$ and $B_*+2$ calls. At $t=1/2$ this gives twelve to fourteen calls. In the small-arc limit the extra two calls cost $2\tau\to0$. Squeezing between the two error curves gives the same limiting worst-case miss and the same $8\pi K$ cumulative transport threshold even when every spin traverses the route. Joint preparation and measurement of the spin and copy degrees of freedom are part of this model.
+
+`MODEL / ARGUED` Now let the same hidden route act successively on a chosen spin. Allow known unitary controls between calls, an auxiliary system and a final joint measurement. The unknown axis stays fixed, the angle is known, and the direct route must be reported correctly with certainty. For $B\theta<\pi$ the optimal worst-case miss is $\cos^2(B\theta/2)$. It is zero starting at $m=\lceil\pi/\theta\rceil$ calls.
+
+For the lower bound, compare the two pure circuit states after each call using the angle $d(\psi,\phi)=\arccos|\langle\psi\mid\phi\rangle|$. One use of $U_n$ moves any joint state through an angle of at most $\theta/2$, since its overlap with that state is a convex combination of $e^{\pm i\theta/2}$. Common controls preserve $d$. The triangle inequality therefore bounds the final separation by $B\theta/2$. The direct-acceptance effect contains the projector onto the direct output, which gives the claimed lower bound on the miss. It is attained below the threshold by applying every call to the same member of a maximally entangled pair. The overlap is $\operatorname{tr}(U_n^B)/2=\cos(B\theta/2)$ for every axis.
+
+At $m$ calls add a pair in the spin singlet and a control qubit. Apply the first $m-2$ calls to the original target. In one coherent branch aim both remaining calls at that target. In the other branch aim one at each member of the singlet. Controlled swaps before and after ordinary calls implement this routing. The singlet is invariant under $U_n\otimes U_n$, so the overlaps of the branches with their direct outputs are respectively $a=\cos(m\theta/2)\le0$ and $b=\cos((m-2)\theta/2)>0$. Give the first branch squared amplitude $b/(b-a)$ and the other the remaining weight. The overall overlap vanishes at every axis. Each branch uses the same number of calls, so changing the sign of the spin lift multiplies the whole state by a common phase. For $t=1/2$ this sequential instrument needs seven calls. Its small-arc cumulative transport threshold is $4\pi K$. Applying this result to a particular gate code requires a realization of the controlled swaps and the joint readout.
+
+`MODEL / ARGUED` A common oriented axis on all calls is an experimental assumption. To test its role, keep the angle $\theta$ fixed and allow the broken route's axis $n_j$ to vary arbitrarily from one call to the next. A direct return still acts as the identity. With arbitrary auxiliary systems and adaptive controls, and with zero false alarms on a direct return, the optimal worst-case miss in $B$ calls is
+$$
+ e(B)=\cos^{2B}(\theta/2)=(1+t^4)^{-B}.
+$$
+
+For the lower bound, average over a family of admissible histories. On each call choose either orientation of one fixed axis independently with equal probability. Write $c=\cos(\theta/2)$, $s=\sin(\theta/2)$ and $P=n\cdot\boldsymbol\sigma$ for the Pauli operator along that axis. Averaging the two conjugations by $cI\pm isP$ cancels their cross terms. The resulting channel mixes identity with weight $c^2$ and conjugation by $P$ with weight $s^2$. Across $B$ calls this mixture gives the all-identity history weight $c^{2B}$, including in an adaptive experiment. Unused calls may be routed through a disposable probe. On the all-identity history the instrument must report direct. At least one admissible orientation history therefore has miss probability at least $c^{2B}$.
+
+For the upper bound use a fresh maximally entangled pair on each call and send one of its spins through the route. Project each output onto its input pair and report broken if any projection fails. Every axis gives the same per-call acceptance $|\operatorname{tr}(U_{n_j})/2|^2=c^2$, so the product attains the bound on every history. To attain a fixed miss at most $0<\delta<1$, the minimum number of calls is $\lceil\log(1/\delta)/\log(1+t^4)\rceil$. Its cumulative cost is asymptotic to $8K\log(1/\delta)/t^2$. Thus an uncontrolled reversal of the spin axis between traversals can change the small-arc clock law even when each traversal has the prescribed angle and scalar time.
+
+`MODEL / ARGUED` The effect of a finite persistence time can also be measured in a single record. Send the same member of a maximally entangled pair through $B$ successive returns and then project onto the input. On the broken route, let the initial orientation along one fixed axis line be equally likely to have either sign. At each transition reverse that sign independently with probability $p$. Write $\varepsilon_j\in\{-1,1\}$ for the orientation on call $j$. The miss probability averaged over this model is $(1+u_B)/2$, where $u_B=\mathbb E\cos(\theta\sum_{j=1}^B\varepsilon_j)$. The two orientations give the recursion
+$$
+ u_0=1,\qquad u_1=\cos\theta,\qquad
+ u_{b+2}=2(1-p)\cos\theta\,u_{b+1}-(1-2p)u_b .
+$$
+Indeed, to update the two conditional phase amplitudes, switch the sign with probability $p$, then multiply by $e^{i\theta}$ or $e^{-i\theta}$ according to the new sign. The transfer matrix has trace $2(1-p)\cos\theta$ and determinant $1-2p$.
+
+Let $p/\theta\to\lambda\ge0$ and $B\theta\to x$. The transfer matrix is $I+\theta A+o(\theta)$, with diagonal entries $-\lambda\pm i$ and off-diagonal entries $\lambda$ in $A$. Its powers converge to $e^{xA}$. The sum of the limiting phase amplitudes solves $u''+2\lambda u'+u=0$ with $u(0)=1$ and $u'(0)=0$. For $0\le\lambda<1$, its first minimum occurs at $x=\pi/\sqrt{1-\lambda^2}$ and has value $-\exp(-\lambda\pi/\sqrt{1-\lambda^2})$. Each later trough has absolute value no greater. For $\lambda\ge1$ the solution decreases to zero. At $\lambda=1$ it is $(1+x)e^{-x}$. A finite budget $S$ permits $0\le x\le S/(4K)$ in the small-arc limit. Stop at the first minimum if it lies within the budget, and use the full budget otherwise. With a positive reversal rate on this scale, the average miss stays positive even at the optimal stopping length of this single-record instrument.
+
+### Which hexagram reference maximizes both spinor readings? {#ou-direct-broken-finite-spinor-kernels}
+
+`MODEL` Append the same reverse direct arc to the direct arc and the orthogonally broken route. In the oriented frame $(pi,pj,pk)$ at their base point, the two closed transports are the identity and the rotation through $-2\arctan(t^2)$ about the third axis, with $0<t<1$. Suppose a register records a spin lift of the transported frame. Its two possible inputs are $1$ and $u=(1-t^2 k)/\sqrt{1+t^4}$. Both kernels below are independent of the lift sign. The spatial paths share an endpoint. Recording the frame transport requires the additional measurement specified here. [Native paths and orientation](#ou-direct-broken-biased-trace)
+
+`CODE` For unit inputs, §38.18 of *Quantum Geometry* implements the quaternion projective kernel $K_Q(q,r)=\langle q,r\rangle^2$ and the ray kernel $K_i(q,r)=(1+h(q)\cdot h(r))/2$, where $h(q)=qi\bar q$. Hold a single reference $r$ fixed and let $(\Delta_Q,\Delta_i)$ be the absolute differences between the respective readings on the two inputs. Prepare the reference separately from $1$ using any word in the 64 hexagram gates. Each left and right gate factor is a Hurwitz unit, so a word of any length yields either a signed coordinate unit or a unit with all four coordinates equal to $\pm1/2$. [§38.18 gate and kernel implementation](https://github.com/the-omega-institute/trureturing-books/blob/00e5dc897eccde0c18ccdc234f680cee24283632/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+`ARGUED` Put $x=t^2/(1+t^4)$ and $y=t^4/(1+t^4)$. The gap pair for every reference is bounded coordinatewise by one of the following two rows. A single gate attains each row.
+
+| Reference address | $r$ | $h(r)$ | $\Delta_Q$ | $\Delta_i$ |
+| --- | --- | --- | ---: | ---: |
+| $1$ | $1$ | $i$ | $y$ | $y$ |
+| $11$ | $(1-i-j+k)/2$ | $j$ | $x/2$ | $x$ |
+
+Indeed, $h(u)=(1-2y)i-2xj$. The signed coordinate units have Hopf image $\pm i$, giving ray gap $y$. Their quaternion gap is $y$ for $\pm1,\pm k$ and zero for $\pm i,\pm j$. The remaining units have Hopf image $\pm j$ or $\pm k$, giving ray gap $x$ or zero, respectively. Writing $r=(r_0,r_1,r_2,r_3)$ gives quaternion gap $\left| (r_0-t^2r_3)^2/(1+t^4)-r_0^2\right|$. For half-integer coordinates $r_0^2=r_3^2=1/4$, leaving only a cross term of absolute value $x/2$.
+
+The two separate maxima are therefore $\max(y,x/2)$ and $x$. Address $11$ attains both exactly when $t^2\le1/2$. Above that threshold the quaternion gap is maximized at address $1$ and the ray gap at address $11$, with no common maximizer. For example, at $t=3/4$ the two rows give $(81,81)/337$ and $(72,144)/337$. For a known $t$ and either scalar kernel alone, worst-case discrimination is possible precisely when the absolute error bound is strictly below half that kernel's maximal gap.
+
+If any unit spinor can serve as the reference, the maximal gap for each kernel is $\sqrt y$. For the quaternion kernel this is the spectral radius of $uu^\mathsf{T}-e_0e_0^\mathsf{T}$, with $e_0=(1,0,0,0)$. Its restriction to $\operatorname{span}(e_0,u)$ has trace zero and determinant $-y$. For the ray kernel the maximal gap is $|h(u)-i|/2=\sqrt y$, attained by choosing a Hopf image along the difference vector. The native ray reference thus retains a fraction $1/\sqrt{1+t^4}$ of the continuous optimum. For the quaternion kernel the fraction is $\max(t^2,1/2)/\sqrt{1+t^4}$. It decreases up to $t^2=1/2$ and then increases, giving a sharp minimum of $1/\sqrt5$.
 
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
