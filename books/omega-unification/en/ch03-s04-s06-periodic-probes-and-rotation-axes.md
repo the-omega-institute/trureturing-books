@@ -210,6 +210,16 @@ D=T\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&-1\end{pmatrix}.
 $$
 The constant matrix has determinant $-4$. An outer-product difference has rank at most two, forcing $T=0$ and recovering a unique input up to sign. The count refers to the seven lines available to the instrument when preparing and reading directions in a common frame.
 
+`MODEL` The spectral reading gives a direct test of additivity for one direct traverse and two orthogonal legs. Let two short arcs of lengths $a,b$ meet at a right angle on the unit sphere, and let their direct shortcut have length $c$, with all three lengths in the acute range. Spherical Pythagoras gives $\cos c=\cos a\cos b$, so the geometric clock $-K\log\cos c$ equals the sum of the two leg times exactly. Now let an observation use the endpoint chord $2\sin(a/2)$ of each recorded leg times a fixed gain $g>0$ as the zero-spectrum delay. For two observations add the separate losses. Write $u=4\sin^2(a/2)$ and $v=4\sin^2(b/2)$. The squared chord of the direct leg is exactly $u+v-uv/2$.
+
+At a fixed finite band $T$, put $f(x)=\mathbb E_T[1-\cos(g\gamma\sqrt x)]$ and require positive second moment $\mu_2$. If $gT\sqrt{u+v}\le\pi/2$, then $f$ is concave on $[0,u+v]$ and $f'(x)\ge\mu_2g^2/\pi$. Indeed $f'(x)=(g^2/2)\mathbb E_T[\gamma^2\operatorname{sinc}(g\gamma\sqrt x)]$, and on the relevant nonnegative interval the sinc function decreases from one and is at least $2/\pi$. Concavity and $f(0)=0$ give $f(u)+f(v)\ge f(u+v)$. The derivative bound then yields
+$$
+f(u)+f(v)-f(u+v-uv/2)\ \ge\ \mu_2g^2uv/(2\pi).
+$$
+More precisely the left side equals $(\mu_2g^2/4+\mu_4g^4/12)uv+O_{T,g}(uv(u+v))$. Substitute $f(x)=\mu_2g^2x/2-\mu_4g^4x^2/24+O(x^3)$ for the leading terms. Finite bandwidth makes $f$ analytic at zero. The difference vanishes when either variable is zero, so its remainder of total degree at least three contains a factor $uv$. Thus the losses for the two recording protocols differ for positive short arcs.
+
+Now shrink equal legs $a=b$ to zero. With fixed finite bandwidth the direct loss divided by the sum of the equal-leg losses tends to one. In the full centered Poisson preparation of paired zeros the leading loss is proportional to chord length times the logarithm of its reciprocal, and the same ratio tends to $1/\sqrt2$. The two calculations use the same endpoints and logarithmic elapsed time and take frozen classical RH as the spectral input. The bandwidth and the choice to record losses separately on each leg specify the additivity being tested.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
