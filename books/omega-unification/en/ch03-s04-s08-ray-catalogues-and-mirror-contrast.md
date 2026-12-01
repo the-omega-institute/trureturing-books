@@ -414,6 +414,25 @@ On the outer circle put $Y=\sqrt{N(R\sin\Theta)^2-\beta_1^2}$ and $f(z)=\sqrt{z^
 
 Equal times at all radii for one speed are compatible with genuine tidal curvature. Fix $\beta_1$, choose a sufficiently small nonzero $h$, set $a=\sqrt{1-\beta_1^2}$ and take $N(y)=\sqrt{\beta_1^2+(a+hy)^2}$ with $a+hy>0$ throughout the section. The accumulation rate is $a+hy$, with mean $a$ on every circle, while $N''(0)=\beta_1^2h^2>0$. The second speed tests spatial variation left undetermined by these identical readings at the first speed.
 
+<a id="mirror-s-arc-planar-tidal-clock"></a>
+
+**With only one speed setting, can rotated guides and an intermediate clock reading recover tidal curvature?** `MODEL` Allow the smooth static lapse $N(x,y)$ of the [two-speed experiment](#mirror-s-arc-two-speed-curvature) to vary in both planar directions, keeping the spatial metric Euclidean. Fix coordinate speed $0<v<c$ and normalize $N(0)=1$. Set $\boldsymbol g=\nabla N(0),\ H=\nabla^2N(0)$ and $K=H-(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$. For the equal split let $t$ be the oriented unit diameter, and let $n$ be its counterclockwise quarter-turn. The outward outer arc bends toward $n$. At each radius record outer minus inner proper time both at the first meeting on the far side and at final reunion. Define
+$$
+B_t=\lim_{R\downarrow0}\frac{v\Delta\tau_{\rm far}}{2\gamma R^2},\qquad
+D_t=\lim_{R\downarrow0}\frac{8v\Delta\tau_{\rm loop}}{\pi\gamma R^3}.
+$$
+
+`ARGUED` The outward arclength difference has first moment $2R^2 n$. Over the full trip the signed measure is the outer circle minus two circles of radius $R/2$ centered at $\pm Rt/2$. Its odd moments vanish. Its second moment matrix in the $(t,n)$ basis is $\pi R^3\operatorname{diag}(1,3)/4$. The local accumulation rate $\sqrt{N^2-\beta^2}$ has gradient $\gamma\boldsymbol g$ and Hessian $\gamma K$ at the center. Thus
+$$
+B_t=\boldsymbol g\cdot n,\qquad D_t=3\operatorname{tr}K-2t^\mathsf T Kt.
+$$
+Use $t=e_1,e_2,(e_1+e_2)/\sqrt2$ and call the full-loop readings $D_1,D_2,D_{45}$. With $S=(D_1+D_2)/4$ the components are
+$$
+\boldsymbol g=(-B_{e_2},B_{e_1}),\qquad
+K_{11}=(3S-D_1)/2,\quad K_{22}=(3S-D_2)/2,\quad K_{12}=S-D_{45}/2 .
+$$
+Adding $(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$ recovers all three in-plane tidal components $R_{\hat0 i\hat0 j}=H_{ij}$ under the curvature convention of the two-speed experiment. With only the two axial orientations, the mixed curvature $H_{12}$ can vary without affecting either full-loop limit. At fixed speed a $C^4$ lapse gives truncation errors of order $R$ and $R^2$ for the normalized intermediate and full-loop readings, respectively. [A general clock protocol for measuring the gravitational field](https://doi.org/10.1103/PhysRevD.98.024032)
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
