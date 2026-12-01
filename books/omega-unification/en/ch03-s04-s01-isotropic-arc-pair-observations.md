@@ -203,7 +203,7 @@ Write both inputs as integer four-vectors of length $r$ divided by $r$. At every
 
 The construction uses the calibrated spherical frame and the allowed spatial continuations. The endpoint maps $T_{xy}(w)=[y,x,w]$ of AXIOM-Ω obey $T_{yz}T_{xy}=T_{xz}$, so every closed route acts as the identity under their composition. Identifying observations on general minimal circular arcs requires specifying which transport and clock the observers use. The preceding double-return experiment acquires each squared entry on a retained word with its route preparation held fixed.
 
-The [Gram determinant formula for direct and folded tangent transport](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit) gives the exact projective comparison and the blind axis in common round tangent frames.
+The [Gram determinant formula for direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit) gives the exact projective comparison and the blind axis in common round tangent frames.
 
 `MODEL` In the same octant one can carry a material tangent to the endpoint and erase its initial phase. The initial tangent $j$ is transported to $j$ on the direct route and to $-i$ on the broken route. Write the phase as $a+ib=e^{i\omega\gamma}$, with a shared even law for the signed zero ordinate and $\mu=\mathbb E[b^2]>0$. Prepare the pure unit spinors $ak+bj$ and $ak-bi$. Since $\mathbb E[ab]=0$, the difference of the averaged three-dimensional rotation matrices after phase erasure is $D=2\mu\,\operatorname{diag}(-1,1,0)$.
 
