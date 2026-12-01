@@ -26,6 +26,7 @@
 # Volume II Question 1: Gauge Crossing, Kinetic Traces, and Higgs Portals
 
 - [Chapter 4 Magnetic Shell Mass Operators, Gauge Crossing Thresholds, and Monotone Mass Obstructions](ch04-gauge-crossings-and-monotone-barriers.md)
+  - [4.5 Calibrating four center-even mass multipliers at low momentum](ch04-s05-center-even-low-momentum.md)
 - [Chapter 5 Gauge Kinetic Traces, Two-Scale Balancing, and Perturbative UV Ceilings](ch05-kinetic-trace-and-uv-ceilings.md)
   - [5.4 Perturbative UV Ceilings and Simple-Group Embedding Barriers](ch05-04-perturbative-uv-ceilings.md)
 - [Chapter 6 Higgs Mass Matching, the Rank-Five Neutral Portal Floor, and Low-Energy Experimental Bounds](ch06-higgs-portals-and-electroweak-scale.md)

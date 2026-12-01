@@ -110,6 +110,62 @@ $$
 
 `ARGUED` Put $D_Q=R_Q(2)-R_Q(-2)\ge4c$. The three equal-clock route means are now separated by exactly $D_Q\sin2\theta/4$. Closed absolute reporting-error intervals are disjoint exactly when their common radius is strictly smaller than $D_Q\sin2\theta/8$. These two fixed delay settings maximize the mean gap among pairs of settings in the available interval $[-2,2]$ by the monotonicity of $R_Q$. The bit can also be simulated exactly from a rational projective fidelity by uniform integer sampling over its reduced denominator. This uses access to the spinor-coordinate calculation. The physical experiment needs a reproducible direct reference and the stipulated comparison-bit law. If the input for selecting the lag is only the common base endpoint and log clock, every such randomized selection rule gives the same distribution on all three routes.
 
+<a id="ou-fold-two-native-orientation"></a>
+
+**Orienting a Hopf line with two native references (manual derivation).** In the common direct frame write the transverse Hopf vector as $v=(\cos\psi,\sin\psi)$. Comparing against $q_D$ and the ray $q_D(1+i+j+k)/2$ from the word above gives click probabilities $(1+\cos\psi)/2$ and $(1+\sin\psi)/4$. The centered mean-score gains are consequently $D_Q a,D_Q b$ with $a=1/2,b=1/4$. Complementing a comparison bit changes the corresponding baseline and reverses the sign of its gain.
+
+When the reported line has angular error at most $\epsilon<\pi/4$, project it onto the known transverse plane and normalize. This can only increase the absolute inner product. Let $\alpha$ be the projected line representative's angle after reflecting into the first quadrant. With a single chosen reference the guaranteed centered score margin in units of $D_Q$ is the greater of $a\cos(\alpha+\epsilon)$ and $b\sin(\alpha-\epsilon)$. The worst $\alpha$ balances the two expressions. The resulting absolute error threshold for orienting an arbitrary candidate on the real circle is
+$$
+\delta<D_Q\,\frac{\cos(2\epsilon)}{2\sqrt{5+4\sin(2\epsilon)}}.
+$$
+
+One can also randomize the reference for each comparison bit and report a single pooled mean. Write $w=(w_x,w_y)$ for the line representative. Mix the two settings in proportion to $|w_x|/a$ and $|w_y|/b$, and complement each bit according to the sign of its component. After subtraction of the baseline the mean is $D_Q(w\cdot v)/(|w_x|/a+|w_y|/b)$. This gives the exact uniform threshold $\delta<D_Q\cos\epsilon/(2\sqrt5)$ on the real circle. Every such mixture has a centered slope $(d_x,d_y)$ in the region $|d_x|/a+|d_y|/b\le1$. For $w=(b,a)/\sqrt{a^2+b^2}$ the two angular endpoints average to $\cos\epsilon\,w$, which yields the same upper bound. At equality in either protocol, opposite orientations can share a report. If also $\epsilon<G/2$, with $G=m-2\eta$ the smallest angular gap between labels, the oriented report distinguishes the direct route and the two folds. Attainment on the fold subset requires the antipodal witnesses to belong to different labels. [Angle bands for line reports](appendix-c.md#ou-fold-native-line-signed-score) · [Finite references, mixture weights, and equality conditions](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300465178)
+
+<a id="ou-fold-clipped-native-margin"></a>
+
+**Optimizing the mixture for known fold bands (manual derivation).** If $0\le\epsilon<G/2$ and $D\ge\pi/2$, the direct and either folded band have projective angular separation at least $G$. The nearest forward gap is $G$, and $\pi-(D+\eta)>G$. For a projected line report compatible with both folds let $\theta\in[0,\pi]$ be its angle. The positive phases and the antipodes of the negative phases lie in
+$$
+J_+=[u,D]\cap[\theta-\epsilon,\theta+\epsilon],\qquad
+J_-=[\pi-D,\pi-u]\cap[\theta-\epsilon,\theta+\epsilon].
+$$
+Both sets are nonempty precisely on $T=[A-\epsilon,\pi-A+\epsilon]$ with $A=\max(u,\pi-D)$. Let $C_\theta$ be the convex hull of the at most four points $(v(p)+v(q))/2$ formed from the two intervals' endpoints. The best normalized half-gap between scores is
+$$
+h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
+$$
+A positive multiple of $v(\theta)$ gives a positive gap. If the opposite direction to a slope that maximizes the endpoint gap lay inside either interval, all endpoints would be within $2\epsilon<\pi/2$ of that opposite direction and all four differences would be negative. Thus the actual minima occur at the interval endpoints. Minimax exchanges the slope and convex-hull optimizations, with support function $\max(a|x_x|,b|x_y|)$ for $|d_x|/a+|d_y|/b\le1$. Selecting a mixture from the reported line and reading one pooled mean gives the exact error condition $\delta<D_Q\min_{\theta\in T}h(\theta)$. At equality a minimizing line admits a common report from the two folds. For $\epsilon=0$ and $D=\pi/2$, the normalized threshold is $1/4$. [Endpoint calculation and the sharp error threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
+
+<a id="ou-fold-clipped-margin-equality"></a>
+
+**When the fold bands raise the error threshold (manual derivation).** Write $H=\min_T h$, $H_0=\cos\epsilon/(2\sqrt5)$, and $\alpha_0=\arctan 2$. In the angle range above, $H\ge H_0$, with
+$$
+H=H_0
+\quad\Longleftrightarrow\quad
+u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
+$$
+For the reported direction $w=v(\theta)$ the largest admissible slope along $w$ gives $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$. Equality in Cauchy–Schwarz forces $\theta=\alpha_0$ or its reflection about $\pi/2$. At $\theta=\alpha_0$, equality in both bounds requires the convex hull to contain $\cos\epsilon\,v(\alpha_0)$. Each clipped interval must supply one of the opposite endpoints whose average is this vector. Since the positive band starts and ends earlier than the antipodal negative band, the left endpoint can be assigned to the positive band and the right endpoint to the antipodal negative band. This gives the two stated conditions. If either fails, the attained minimum of $h$ on the compact interval $T$ is strictly larger.
+
+At a fixed report angle, $C_\theta$ is half the sum of two endpoint segments and may collapse to a segment or point. It lies in the upper half-plane, so the minimum of the weighted norm is on the boundary. On each edge compare its endpoints and its intersections with $ax_x=\pm bx_y$. If the supplied angular sines and cosines are real algebraic numbers, split at clipping transitions and set $t=\tan(\theta/2)$. Each candidate value is a rational function of degree at most four in its numerator and denominator. Taking the minimum over the admissible piece boundaries and the stationary values gives the global minimum. The stationary equations have degree at most six. [Equality criterion, subdivisions, and degenerate cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
+
+<a id="ou-fold-touching-bands-margin"></a>
+
+**A closed threshold where the line bands touch (manual derivation).** For $D=\pi/2$ set $\ell=\pi/2-u>0$ and $\beta=\arctan(b/a)=\arctan(1/2)$. When $0\le\epsilon<G/2$, the uniform score condition is $\delta<D_QH$ with
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon,\ell-\epsilon,\beta\}\bigr),&\ell>\epsilon.
+\end{cases}
+$$
+Reflection reduces the report angle to $\theta=\pi/2+s$ with $0\le s\le\epsilon$. The two arcs on either side of $\pi/2$ have lengths $\min(\ell,\epsilon-s)$ and $\min(\ell,\epsilon+s)$. If $\ell\le\epsilon$, both reach $\ell$ at $s=0$, where the vertical coordinate of the endpoint average gives the exact threshold. If $\ell>\epsilon$, before the right arc clips at $\ell$ the endpoint average is $\cos\epsilon(-\sin s,\cos s)$. Its weighted norm is determined by the vertical coordinate through $s=\beta$. Beyond this angle the slope $b(-t,1)/(1+(b/a)t)$ with $t=\tan((\epsilon+s)/2)$ gives an increasing lower bound, agreeing with the earlier bound at $s=\beta$. Once the right arc clips, it stays fixed while the left arc shrinks. The sum of their convex hulls shrinks accordingly, and the minimum norm can only increase. [Closed formula and its boundary cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301072477)
+
+<a id="ou-fold-overlap-vertical-margin"></a>
+
+**When does the vertical reading set the threshold for overlapping bands? (hand derivation).** For $D\ge\pi/2$, put $w=D-\pi/2$. Measured from $\pi/2$, the two bands span $[-\ell,w]$ and $[-w,\ell]$. Set $B=\min(\ell,w+2\epsilon)$, $L=\min(\ell,2\epsilon)$ and $K=\min(\ell,\max(0,2\epsilon-\ell))$. Two deviations can share a report when they differ by at most $2\epsilon$. Cosine is strictly concave on the deviation range. The smallest vertical coordinate on each branch comes from the same-side pair $(-B,-w)$ or the opposite-side pair $(-L,K)$, or from their reflected pairs.
+$$
+Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
+H\ge b\min(Y_s,Y_o).
+$$
+Equality holds when $Y_s\le Y_o$ and $(B+w)/2\le\beta$, or when $Y_o\le Y_s$ and $(L-K)/2\le\beta$. These tests apply to the same-side and opposite-side pairs, respectively. When the two vertical coordinates tie, averaging pairs that share a report cannot reduce the absolute horizontal coordinate below that of the opposite-side pair. In particular, if $\ell\le\beta$, the exact decision threshold is $\delta<D_Q b\min(Y_s,Y_o)$. Here $D_Q$ uses the same prime-smoothing window. [Endpoint minima, equality and mixtures](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
+
 **Resolution with the full record.** `ARGUED` In this two-lag experiment let $C$ be the comparator bit. Conditional on $C=i$, let $K_i$ be the law of the full record $X$, which can retain the raw score and the independently drawn zero label. If the routes share the comparator calibration, spectral sampling law, and acceptance rule, the route enters the record only through the click probability $p$, giving $P_p=(1-p)K_0+pK_1$.
 
 Take $q\in(0,1)$ as the reference click probability and put $w(X)=\Pr_q(C=1\mid X)$. Bayes' rule gives the likelihood ratio $dP_p/dP_q=1+(p-q)(w-q)/(q(1-q))$. The chi-square divergence $\chi^2(P_p\Vert P_q)=\mathbb E_q[(dP_p/dP_q-1)^2]$ equals $(p-q)^2\operatorname{Var}_q(w)/[q^2(1-q)^2]$. Total variance bounds this divergence above by $(p-q)^2/[q(1-q)]$. For $p\ne q$, equality holds exactly when the full record determines the comparator bit almost surely. If the record retains the original score $S\in[-1,1]$, its two conditional means differ by $D_Q$. Apply Cauchy–Schwarz to the centered score and the likelihood ratio minus one, and use $\operatorname{Var}_q(S)\le1$ to get $D_Q^2(p-q)^2\le\chi^2(P_p\Vert P_q)$.
