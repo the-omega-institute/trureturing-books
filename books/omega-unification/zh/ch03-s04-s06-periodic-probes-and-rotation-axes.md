@@ -60,6 +60,22 @@ $$
 
 `ARGUED` 将该路径重复 $m$ 次。若整个实验保持纵标，只在每条腿上重新舍入，则当 $x\to0$ 且 $mx^2\to\lambda>0$ 时，由有界收敛可知平均可见度趋于 $\mathbb E e^{-\lambda r(1-r)}$。若每条腿上都独立重抽纵标与舍入随机数，则可见度为 $|H(x)|^{2m}$。在全谱中心泊松制备中，每对往返的损失渐近为 $A_{\rm P}\kappa |x|\log(1/|x|)$，因此这种可见度在上述二次尺度上趋于零。在更细的尺度 $m|x|\log(1/|x|)\to\lambda$ 下，后者趋于 $e^{-A_{\rm P}\kappa\lambda}$，而只重抽舍入的协议趋于一。每种情形中几何路径都精确闭合。这些不同读数检验接缝两侧实际保留了哪一种随机选择。
 
+`ARGUED` 固定观察截面的法向量 $m=(0,1,2)$，在单位球的大圆 $C=\{v:\|v\|=1,\ m\cdot v=0\}$ 上从 $e_1=(1,0,0)$ 出发。给定有理数 $t,h$，满足 $t^4+5h^2=1$ 和 $0<|t|<1$，令每拍端点更新为 $w=R(v)=t^2v+h(m\times v)$。截面上的转角 $\theta$ 满足 $\cos\theta=t^2$、$\sin\theta=\sqrt5h$。实际步进是绕有理单位轴 $a=[t(v+w)+v\times w]/(1+t^2)$ 的正向 $90^\circ$ 转动。由 $v\cdot w=t^2$ 得 $\|a\|=1$、$a\cdot v=t$，代入四分之一转公式得 $a\times v+ta=w$。每拍按当前端点重算轴，拍间轨迹可以离开截面。[单步构造](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298342225)
+
+先固定这个转角，再让观测窗增长。若 $e^{i\theta}$ 是单位根，则 $2t^2$ 是介于 $0$ 与 $2$ 之间的有理代数整数，只能等于 $1$，与 $t$ 有理矛盾。故 $\theta/(2\pi)$ 无理，Vinogradov 的素数等分布定理给出 $p\theta/(2\pi)$ 模 $1$ 等分布。因此，对任意连续函数 $f$，素数拍 $R^p(e_1)$ 上的等权平均趋于 $f$ 对 $C$ 上归一化弧长的积分。这一步是无条件的。[Vinogradov，第 XI 章的定性定理](https://books.google.com/books?id=VT0sA-gE6f4C) · [定量区间计数，R. C. Vaughan，*On the distribution of αp modulo 1*（1977），推论 2.2，第 136 页](https://personal.science.psu.edu/rcv4/personal/Publications/on_the_distribution_of_p_modulo_1.pdf#page=2)
+
+若先定整数 $N\ge2$，再从同一截面的上述可达角中选一个角用于整窗，则首谐波满足
+
+$$
+\sup_{\theta}\left|\frac{1}{\pi(N)}\sum_{p\le N}e^{ip\theta}\right|=1 ,
+$$
+
+其中 $p$ 遍历素数，$\pi(N)$ 计数。三角不等式给出上界。为逼近上界，取椭圆曲线 $y^2=x^3-25x$ 上的 $P=(25/4,75/8)$。对横坐标二进赋值 $k=v_2(x)<0$ 的点，曲线方程给出 $2v_2(y)=3k$。倍点式 $(x^2+25)^2/(4y^2)$ 的赋值为 $k-2$。因此 $P$ 反复倍点的横坐标赋值一直下降，$P$ 有无限阶。在紧的实射影曲线上，从 $P$ 的互异整数倍中取收敛子列。相邻项之差趋于无穷远单位元，仿射横坐标 $x$ 趋于 $+\infty$。令 $A=x^2+10x-25$、$B=x^2-10x-25$，则 $A^4-B^4=80y^2(x^2+25)^2$，故 $t=B/A$、$h=4y(x^2+25)/A^2$ 给出 $0<t<1$ 且 $t\to1$ 的一列可达角。此时 $|e^{ip\theta}-1|\le N|e^{i\theta}-1|$ 对窗内每个素数拍成立，首谐波均值可任意接近 $1$。当 $N\ge3$ 时，素数拍 $2$ 和 $3$ 的相位不同，模长达不到 $1$。[书面证明与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299385731)
+
+例如取 $(t,h)=(1/3,4/9)$。截面以 $e_1$ 和 $(m\times e_1)/\sqrt5$ 作正交标架，每拍的复乘子是 $(1+4\sqrt{-5})/9$。将第 $n$ 拍写成 $(a_n+b_n\sqrt{-5})/9^n$，从 $(1,0)$ 按 $(a,b)\mapsto(a-20b,4a+b)$ 更新，第 $2$、$3$ 拍的实部依次为 $-79/81$、$-239/729$。所以 $N=3$ 的首谐波实部为 $-475/729$。
+
+这里按整数素数拍给截面端点等权。固定原生双侧门的模 $3$ 特征读数采用素数幂与 $\Lambda(p^k)=\log p$ 权重，并由经典 RH 与狄利克雷 GRH [@thm-ou-ch03-imported-rh] 控制显式公式中相应的零点项。[素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)给出该读数的推导。[原始算例](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298667721)
+
 ## 3.4.1.1.6.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
 只比较一次与两次的读者可从[原生门字与恒速钟](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-orthogonal-turn-clock)入手，再用[旋量球上的直角判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)检验具体输入。若两条腿由不同观察者选轴，可查[轴分布的输运成本](#periodic-ou-axis-law-transport)。
@@ -404,7 +420,7 @@ $$
 $$
 M(J_n-\alpha)=\frac S3(2n_i-n_j)\ell+O_S(\ell^2).
 $$
-一阶差异只在 $(n_i,n_j)=\pm\sqrt{3/20}(1,2)$ 时消失。此时 $n_i V_i+n_j V_j=O(\ell^5)$。又有 $V_k/2=\ell^2/2-\ell^4/12+O(\ell^6)$ 及 $\alpha=2\arctan(\tan^2(\ell/2))=\ell^2/2+\ell^4/12+O(\ell^6)$，故重复实验的差值为 $-S\ell^2/6+O_S(\ell^3)$。因此对每个固定方向，在充分小的正弧长上都能区分两个有号读数，即使其极限相等。门字的终点和沿用坐标的素数幂计数均与此处的纤维标定无关。
+一阶差异只在 $(n_i,n_j)=\pm\sqrt{3/20}(1,2)$ 时消失。此时 $n_i V_i+n_j V_j=O(\ell^5)$。又有 $V_k/2=\ell^2/2-\ell^4/12+O(\ell^6)$ 及 $\alpha=2\arctan(\tan^2(\ell/2))=\ell^2/2+\ell^4/12+O(\ell^6)$，故重复实验的差值为 $-S\ell^2/6+O_S(\ell^3)$。因此对每个固定方向，在充分小的正弧长上都能区分两个有号读数，即使其极限相等。门字终点以及沿用坐标的两类计数器（素数幂计数 $P_A$ 和素数计数 $Q_A$）均与此处的纤维标定无关。
 
 `MODEL` 混合原生观测方向能否重现圆度量标架的相位？取第 38.18 节的三条坐标轴和四条四面体直线，每条均允许正反两个方向。在整组 $M$ 次重放中固定选定的方向，其竖直分量属于 $\{-1,-1/\sqrt3,0,1/\sqrt3,1\}$。固定 $0<S<\pi$，则极限平均复相位的所有可能值组成五个点 $e^{iS n_k}$ 的凸包。目标相位 $z=e^{iS/2}$ 到该凸包的距离为
 $$
@@ -414,7 +430,7 @@ $$
 
 在单个有向轴中，最小的圆周角误差为 $(1/\sqrt3-1/2)S$，由 $n_k=1/\sqrt3$ 取得。不取模时最大的绝对角误差为 $3S/2$，故相差非零整圈后的误差至少为 $2\pi-3S/2>\pi/2$。允许混合时，在 $e^{i\beta}$ 上放置 $[1+\sin((S-\beta)/2)/\sin(\beta/2)]/2$ 的概率，余量放在 $1$，即可得到连弦上的垂足，因为这恰好匹配旋转后的虚部。
 
-单看**提升到实数的角度均值**，以概率 $\sqrt3/2$ 选 $n_k=1/\sqrt3$，其余时候选 $n_k=0$，便可匹配目标。此时平均复相位到目标的距离仍以刚算得的正数为下界。若仪器在**每次重放**时独立重抽这个方向，平均复相位的极限则会改变。此时 $\mathbb E\exp(i\sum_{j=1}^M J_{n_j})=(\mathbb E e^{iJ_n})^M$。每圈积分一致为 $O(\ell^2)$，且 $M\mathbb EJ_n\to S/2$。在零点作展开得 $M\log\mathbb E e^{iJ_n}=iM\mathbb EJ_n+O(M\ell^4)\to iS/2$。因此逐圈重抽能够在极限中重现圆度量标架相位。两种方向抽取方式使用相同的素数幂计数路径与对数时钟。
+单看**提升到实数的角度均值**，以概率 $\sqrt3/2$ 选 $n_k=1/\sqrt3$，其余时候选 $n_k=0$，便可匹配目标。此时平均复相位到目标的距离仍以刚算得的正数为下界。若仪器在**每次重放**时独立重抽这个方向，平均复相位的极限则会改变。此时 $\mathbb E\exp(i\sum_{j=1}^M J_{n_j})=(\mathbb E e^{iJ_n})^M$。每圈积分一致为 $O(\ell^2)$，且 $M\mathbb EJ_n\to S/2$。在零点作展开得 $M\log\mathbb E e^{iJ_n}=iM\mathbb EJ_n+O(M\ell^4)\to iS/2$。因此逐圈重抽能够在极限中重现圆度量标架相位。两种方向抽取方式下，两类计数器和对数时钟沿同样的路径取得读数。
 
 `MODEL` 只用两个原生方向也能在采集全程跟踪提升到实数的标架转角。每次重放时沿 $i$ 或 $w=(i+j+k)/\sqrt3$ 记录霍普夫标量，始终采用同一组参考轴，将选出的实读数相加。记 $a=J_i$、$b=J_w$ 及 $H=b-a=\ell^2/\sqrt3+O(\ell^3)$。由 $\alpha=\ell^2/2+O(\ell^4)$ 和 $a=O(\ell^3)$，在充分小的正弧长上有 $a<\alpha<b$。取 $p=(\alpha-a)/H$。前 $j$ 圈中沿 $w$ 记录的累计次数取为 $k_j=\lfloor jp+1/2\rfloor$。相邻累计次数之差为零或一，故可逐圈实现。任一前缀的实数差值为 $H(k_j-jp)$，其绝对值至多为 $H/2$。固定 $j$ 时，此法取得可达的最小绝对差值 $H\,\operatorname{dist}(jp,\mathbb Z)$。
 
