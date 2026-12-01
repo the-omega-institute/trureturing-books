@@ -8,7 +8,7 @@ A direct run draws a signed angle $\theta_i$ with its Li weight. Condition on th
 
 ## The first two conjugate pairs {#ou-cayley-four-label-information}
 
-`MODEL` Let $a>b$ be the positive Cayley angles for the first two positive ordinates $\gamma_1,\gamma_2$, with angle $2\arctan(1/(2\gamma))$. In the order $a,-a,b,-b$, the two simple conjugate pairs have conditional Li weights $w=(p,p,q,q)$, where $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$ and $2p+2q=1$. The tabulated ordinates $\gamma_1\approx14.13472514$ and $\gamma_2\approx21.02203964$ give $a\approx0.07071826$, $b\approx0.04756016$ radians, $p\approx0.34425780$ and $q\approx0.15574220$. [LMFDB table of zeros](https://www.lmfdb.org/zeros/zeta/)
+`MODEL` Let $a>b$ be the positive Cayley angles for the first two positive ordinates $\gamma_1,\gamma_2$, with angle $2\arctan(1/(2\gamma))$. In the order $a,-a,b,-b$, the two simple conjugate pairs have conditional Li weights $w=(p,p,q,q)$, where $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$ and $2p+2q=1$. The calibration box centers $14.134725142$ and $21.022039639$ give $a\approx0.07071826$, $b\approx0.04756016$ radians, $p\approx0.34425780$ and $q\approx0.15574220$. [Prime-power calibration of the first two positive ordinates](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 The midpoints of distinct labels belong to $0,\pm(a-b)/2,\pm(a+b)/2$. Since $b<a<2b$, their smallest distance to the set of direct angles is $g=(a-b)/2\approx0.01157905$ radians. Let the instrument return one bit indicating whether the measured sum has circular distance greater than $g/2$ from the direct set. An absolute readout error strictly below $g/2\approx0.00578953$ radians makes this bit exactly the indicator of $I\ne J$. Write $d$ for its probability. The mass retained at each direct angle $\theta_i$ is the diagonal joint probability $\pi_{ii}\le w_i$. The missing mass $d$ all moves outside the direct set, so the total variation distance between the true sum and direct laws is also $d$.
 
@@ -823,6 +823,14 @@ For the unknown preparation set $r_{ij}=\mathbb E(Z_iZ_j)/C_{ij}$ and $t=\mathbb
 
 With known calibration and $n=n(H)\to\infty$ independent records, the empirical centered triple divided by $D$ estimates $t$ consistently exactly when $n b_H^6\to\infty$, equivalently $n/(\log H)^6\to\infty$. Each pair ratio similarly needs $n b_H^4\to\infty$. To see the sampling cost, use $\cos^2 x=(1+\cos 2x)/2$. For each partition the single active prime terms vanish in the limit and the mixed terms vanish by Landau within each block and independence across blocks. As $\mu_i\to0$, the triple product has limiting variance $1/8$ and each pair product has limiting variance $1/4$. The bounded independent observations in each row satisfy the central limit theorem as $H$ varies. Their sample means thus fluctuate on the scale $n^{-1/2}$, which must be small compared with the respective calibration. These thresholds apply to the moment-ratio estimators with known marginal means.
 
+**How does the observation window reveal the order of shared heights?** `MODEL / ARGUED`　Compare returns along a direct path and a right-corner path. The direct return is the identity. Each gate on the broken path acts on one spin by $\cos\theta+v\sin\theta$, with $\theta=\arctan(\gamma^{-2})$. Choose the first signed coordinate axis $v$ uniformly from six axes. At each subsequent step choose uniformly from the five axes other than the negative of the preceding one. Heights are independent of axes. Each consecutive block draws one independent height for all its gates. Prepare a two-spin singlet and retain only the terminal singlet outcome. For any angle sequence, reversing an allowed axis word and negating every axis takes the quaternion product to its inverse under the reversed angles. Its squared scalar part stays fixed. The detector thus gives identical probabilities under reversal. Through three gates, any two arrangements of the same block lengths coincide or are reversals.
+
+At four gates the two-gate block can come last ($112$) or in the middle ($121$). Write $p$ for the singlet return probability on the broken path and $H=(4p-1)/3$. Giving each block equal chances of calibration heights $1,2$, summing over $6\cdot5^3$ allowed words and eight height assignments gives $H_{112}=H_{211}=808849/10440125$ and $H_{121}=942826/10440125$. [Reversal symmetry and four-gate example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7309140511)
+
+Now draw each block's positive zero ordinate uniformly with multiplicity in $T<\gamma<2T$ and put $q=1-p$. The Riemann–von Mangoldt count makes $\gamma/T$ asymptotically uniform on $[1,2]$. Axes separated by $j$ steps have mean dot product $5^{-j}$. Each schedule has one adjacent pair sharing a height, so the full measurement gives $T^4q\to2291/1500$ for both. Expanding the squared scalar part to the next even order gives $T^8(q_{112}-q_{121})\to517/45000$. Keep the clocks and axes running but prepare the singlet just before gate three and detect it after gate four. The last two heights are then shared in $112$ and independent in $121$, giving limits $7/10$ and $41/60$ for $T^4q$, respectively.
+
+Draw fresh independent axes and block heights for each trial. The affinity of two Bernoulli records is $F=\sqrt{qr}+\sqrt{(1-q)(1-r)}$. Rationalizing the square-root differences gives $1-F=\Theta(T^{-12})$ for the full word and $\Theta(T^{-4})$ for its last pair. The affinity over $N$ independent trials is $F^N$, and total variation lies between $1-F^N$ and $\sqrt{1-F^{2N}}$. To reach a fixed equal-prior error $0<\delta<1/2$, the two observation windows thus require $\Theta(T^{12})$ and $\Theta(T^4)$ trials, respectively. [Trial counts for the two observation windows](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7309201701)
+
 ### Did all three readings match one zero in the catalogue? {#ou-folded-prime-catalogue-membership}
 
 `MODEL` Retain the three simultaneous cosine readings from the [prime-channel partition experiment](#ou-folded-prime-three-partitions). For each distinct positive zero height $x\le H$, store the triple $z(x)=(\cos(k_i x\log p_i))_{i=1}^3$ in $S_H$. A height of multiplicity $m$ has drawing probability $m/N(H)$. The instrument accepts a record if its three entries match one catalogue triple. Independent draws can give the same height. An accepted record certifies compatibility with a common draw.
@@ -836,6 +844,97 @@ Every other partition has a singleton block. Condition on the two other readings
 `CERT` For a finite catalogue let $g_H$ be the smallest positive separation between distinct values within any one coordinate. If each reading has absolute error at most $\delta$, accept when some catalogue triple lies within $\delta$ in every coordinate. For $2\delta<g_H$ this gives exactly the noiseless decisions, since any matched coordinate differs from its true value by at most $2\delta$. At $H=44$ there are eight positive zeros. With $p_i=2,3,5$ and $k_i=1$, evaluating their cosine coordinates with $192$-bit intervals gives minimum gaps in $(0.04931,0.04932)$, $(0.01066,0.01067)$ and $(0.02292,0.02293)$ respectively. All eight values are distinct in every channel. At $\delta=0.005$ the three-sharing, single-pair and all-independent acceptance probabilities are exactly $1,1/8,1/64$, since the independent block labels must coincide.
 
 `ARGUED` At any fixed finite grid resolution, the actual catalogue eventually meets every box with positive side lengths in $[-1,1]^3$. Indeed the shared-draw catalogue law converges to the product of three arcsine laws. Products of Chebyshev polynomials reduce to the fixed-frequency cosine sums above. Each nonconstant product has expectation tending to zero, by the prime valuations of its active frequencies and Landau's estimate. Polynomial approximation gives weak convergence. Every grid box has positive limiting mass and boundary of measure zero. Thus checking only whether a recorded box contains a catalogue triple eventually accepts every record. Taking cells of diameter smaller than a fixed tolerance also shows that, eventually, every noiseless reading in the cube lies within that tolerance of an actual catalogue triple. The cell frequencies may still differ at finite $H$. The finite-catalogue error margin and the growing-height limit concern different resolutions.
+
+### Squared projections of two orthogonal rotations {#ou-cayley-squared-orthogonal-projections}
+
+`ARGUED` Use the fixed-axis sampling model of the four-phase example. Write $\delta\mathbb E$ for shared minus independent. For a unit vector $w$, set $Q_w=ww^{\mathsf T}-I/3$. [The four-phase example](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-four-phase-squared-probe)
+
+$$
+(n^{\mathsf T}Rv)^2=\frac13+\operatorname{tr}(Q_n RQ_vR^{\mathsf T}).
+$$
+
+A real symmetric $3\times3$ matrix has six coordinates, and the zero-trace constraint leaves five dimensions. The $Q_{e_i}$ span the diagonal part of this space. Subtracting $(Q_{e_i}+Q_{e_j})/2$ from $Q_{(e_i+e_j)/\sqrt2}$ gives each off-diagonal direction. Thus every squared gap vanishes exactly when the operator $B(U)=\delta\mathbb E[RUR^{\mathsf T}]$ vanishes on this space.
+
+Use the Hilbert–Schmidt inner product $\langle A,B\rangle=\operatorname{tr}(A^*B)$ on the complexified space. Set $u_x=(e_y-i e_z)/\sqrt2$ and $u_y=(e_z-i e_x)/\sqrt2$. A rotation about axis $j$ through $\theta$ multiplies $u_j$ by $e^{i\theta}$, so the unit tensors
+
+$$
+E^j_2=u_j\otimes u_j,\qquad
+E^j_1=\frac{e_j\otimes u_j+u_j\otimes e_j}{\sqrt2}
+$$
+
+acquire factors $e^{2i\theta}$ and $e^{i\theta}$, respectively. Their conjugates give modes $-2,-1$, and normalizing $Q_{e_j}$ gives mode zero. The first arm acts on $E^x_\ell$ and the second acts on the component along $E^y_k$. This gives
+
+$$
+\langle E^y_k,B(E^x_\ell)\rangle
+=\langle E^y_k,E^x_\ell\rangle
+\bigl[m(kb+\ell a)-m(kb)m(\ell a)\bigr].
+$$
+
+Matching marginals make the bracket zero whenever either index is zero. For $|k|,|\ell|\in\{1,2\}$, expanding with $\langle u\otimes v,p\otimes q\rangle=\langle u,p\rangle\langle v,q\rangle$ gives
+
+$$
+\bigl|\langle E^y_k,E^x_\ell\rangle\bigr|=
+\begin{cases}
+1/4,& |k|=|\ell|=2,\\
+1/2,& \min(|k|,|\ell|)=1.
+\end{cases}
+$$
+
+All sixteen overlaps are nonzero. Thus $B$ vanishes exactly when the sixteen mixed harmonic differences vanish individually. The matrix-element formula also covers zero gain or an almost surely constant angle modulo $2\pi$ in either arm, in which case all differences vanish. Agreement can also occur with two varying phases. Give equal weight to $X=2\pi j/15$ for $j=0,\ldots,14$ and take $(a,b)=(1,3)$. At integer frequencies $m(t)$ is nonzero only when $15\mid t$. Across the sixteen index pairs, $3k+\ell$ is nonzero with absolute value below $15$, as are the marginal frequencies $3k$ and $\ell$. All differences therefore vanish, and $m(a)=m(b)=0$ shows that both phases vary.
+
+The overlap coefficients also bound propagation of errors in the complex harmonics. Suppose each required $m(t)$ is approximated by a number in the unit disk with absolute error at most $\epsilon$. Each $d_{k,\ell}$ then has error at most $3\epsilon$. The sum of the squared overlap magnitudes is $4/16+12/4=13/4$, so the operator estimate has Frobenius norm error at most $3\epsilon\sqrt{13/4}$. Since $\|Q_w\|_{\mathrm F}^2=2/3$, the estimated difference in mean squared projections for any unit probe pair has absolute error at most $\sqrt{13}\epsilon$.
+
+On the short-arc interval in the main text, take an independent copy $X'$ of $X$. Twice the signed $xy$ gap is the expectation of $(\sin(bX)-\sin(bX'))(\sin(aX)-\sin(aX'))$. The product is nonnegative and is strictly positive whenever $X\ne X'$, which has positive probability for a nonconstant $X$.
+
+Write $c_1,s_1$ for the cosine and sine of the first angle and $c_2,s_2$ for those of the second. For each pair the replay uses
+
+$$
+R=\begin{pmatrix}
+c_2 & s_2s_1 & s_2c_1\\
+0 & c_1 & -s_1\\
+-s_2 & c_2s_1 & c_2c_1
+\end{pmatrix}.
+$$
+
+The first-arm pairs $(c_1,s_1)$ in the four-phase example are $(1,0),(0,1),(-1,0),(0,-1)$ in order. The second arm has $s_2=0$ and the sequence $1,-1,1,-1$ for $c_2$. In the shared mean, rows separated by $\pi$ cancel terms involving $c_1,s_1$, and the remaining terms also average to zero. The product of the two arm means gives the independent mean and is the zero matrix. The probe in the table gives $50n^{\mathsf T}Rv=(18+32c_2)c_1+24(c_2-1)s_1$. For the radial probe, $n^{\mathsf T}Rv=c_1c_2$. Using $\cos^2\theta=(1+\cos2\theta)/2$ cancels the single-arm terms. The difference in mean squared radial projections is $\tfrac14\operatorname{Cov}(\cos(2aX),\cos(2bX))$, one quarter of the signed $zz$ gap at doubled real gains under the same law of $X$.
+
+The radial directions can also be rotated by fixed offsets. Take $v_\phi=R_x(-\phi)e_z$ and $n_\psi=R_y(\psi)e_z$, with $\phi,\psi\in\{0,\pi/4\}$. The signed projection is $\cos(aX_1-\phi)\cos(bX_2-\psi)$. Write $S_{ij}$ for the difference in mean squared projections at $\phi=i\pi/4$ and $\psi=j\pi/4$, where $i,j\in\{0,1\}$. At doubled angles the offset $0$ selects a cosine and the offset $\pi/4$ selects a sine. This gives
+
+$$
+d_{2,2}=4\bigl[(S_{00}-S_{11})+i(S_{01}+S_{10})\bigr].
+$$
+
+Use the four-factor acceptance law with the center label erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For this same normalized law the bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|>0.00867$ give $|d_{2,2}|>0.00866$. By the identity, the largest absolute difference among the four preset probes is at least $|d_{2,2}|/(8\sqrt2)$.
+
+For the unshifted radial probe, write $r_j=\operatorname{Re}m(j\omega)$. Both doubled-angle responses are $\cos(\omega X)$, so the shared-minus-independent gap is
+
+$$
+S_{00}=\frac14\operatorname{Var}(\cos(\omega X))
+=\frac{1+r_2-2r_1^2}{8}.
+$$
+
+The bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|\le0.00869$ give $0.12391374<S_{00}<0.1260863$. For the same normalized law, the chapter gives $0.74799<L<0.74801$ for the orthogonal-loop mean $L=(3-4r_1+r_2)/4$. Substituting into $S_{00}=L/2-1/4+r_1/2-r_1^2/4$ gives $0.1239949994<S_{00}<0.1240050006$.
+
+The Fourier support at frequency zero, which supplies the acceptance normalization, excludes $\log 2$, as does the support at $\omega$. Omitting just the $\log 2$ term from the explicit formula with the denominator held fixed changes only $r_2$. The full $S_{00}$ minus the value with that term omitted is half the prime-2 contribution to $L$, between $-0.001005$ and $-0.000995$. The radial interval uses only real parts. Other offsets can involve imaginary parts. Independent enclosures from the finite zero sum and the prime-power formula, each of width at most $10^{-5}$ for both components of $d_{2,2}$, still require rigorous bounds on the pole, gamma, and truncation errors with the same normalization. [Four-factor acceptance and orthogonal-loop bounds](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+Reverse the rotations while keeping each record's two angles fixed. With $J=\operatorname{diag}(-1,-1,1)$, we have $J R_x^{\mathsf T}J=R_x$ and $J R_y^{\mathsf T}J=R_y$ at every angle. The reversed rotation is therefore $JR^{\mathsf T}J$. Its difference in mean squared projections for $n,v$ equals the forward difference for analyzer $Jv$ and source $Jn$. Agreement across the full family of probes is invariant under reversal. The difference for a fixed probe can change.
+
+For example, give $X=\pm1$ equal weights, use gain $\delta=\arctan(3/4)$ on both arms, and fix source $e_y$. Write $\sigma_1,\sigma_2$ for the two signs. The forward output is $(9\sigma_1\sigma_2/25,4/5,12\sigma_1/25)$, and the reversed output is $(0,4/5,3\sigma_1/5)$. Along $n=(e_x+e_y)/\sqrt2$, the forward mean squared projections are $841/1250$ under sharing and $481/1250$ under independent redraws, with difference $36/125$. The reversed output depends only on the first-arm marginal and both means along this direction are $8/25$.
+
+If implementation is restricted to Hurwitz conjugations in a fixed Hopf frame, a trace obstruction rules out these pairs of phases on each arm. The three-dimensional conjugations from the twenty-four Hurwitz units are the identity, coordinate half-turns and one-third turns about body diagonals, with traces $3,-1,0$. The two branches on each arm differ by $2\delta$, so their relative matrix has trace $1+2\cos(2\delta)=39/25$. Common pre- and post-rotations of an arm only conjugate the relative matrix and preserve its trace. [Bilateral Hurwitz gate words](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+**A finite-window bound attained on two points.** Let $p_i>0$ be the probability of $x_i$ in a finite window and put $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$. The shared-minus-independent gap is
+
+$$
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]
+=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+$$
+
+Since $f_{ij}\in[0,1]$, the absolute gap is at most $1-\sum_i p_i^2$. Every positive-weight window on two points $x_1<x_2$ can attain this bound. Choose $a=\pi/[2(x_2-x_1)]$, $b=2a$, $u=(0,1,1)/\sqrt2$, $v=R_x(-ax_1)u$ and $n=R_y(bx_1)u$. After canceling the first phase offsets, the signed readings have rows $(1,0)$ and $(0,-1)$. The mean squared projection is $1$ under sharing and $p_1^2+p_2^2$ under independent redraws. The signed means for this probe both equal $p_1-p_2$.
+
+**Projective readout of half-turns.** Give the two phases equal weight and conjugate first by the rational unit quaternion $1$ or $i$, then by $1$ or $j$. With source $v=e_z$, the pairs $(1,1),(1,j),(i,1),(i,j)$ give $e_z,-e_z,-e_z,e_z$, respectively. Sharing selects the first and last pairs, while independent redraws weight all four equally. The signed $z$ component therefore has mean $1$ under sharing and $0$ under independent redraws. The pure imaginary quaternions $k,-k$ represent the two directed Hopf outputs. The nonzero integer factors $1,-1$ give $1k=(-1)(-k)$, so the outputs define the same line under $\operatorname{RayEquiv}$. For this source, any fixed analyzer $n$ gives the same squared projection $(n^{\mathsf T}e_z)^2$ for all four pairs. [Signed integer ray equivalence in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/omega-math/en/ch03-canonical-ternion-manifold.md#thm-ch03-quaternion-norm-and-heap-laws)
+
+In a second setting, change both the source and the analyzer to $v=n=(e_x+e_y)/\sqrt2$. In the same pair order, the outputs are $v,w,-w,-v$, where $w=(-e_x+e_y)/\sqrt2$ is orthogonal to $v$. The signed projections are $1,0,0,-1$, so the mean squared projections are $1$ under sharing and $1/2$ under independent redraws.
 
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 

@@ -77,6 +77,8 @@ $$
 
 固定窗心 $k=0$ 时，$\Phi_m(0)=1/(m-1)$，两矩阵 $Q_m$ 的特征值分别为 $(1/4,3/4)$ 与 $(7/16,5/16)$，故真实两质量的最大坐标截断偏差为 $\Theta(H^{1-m})$。分部积分给出 $\Phi_2(k)=\cos k-k(\pi/2-\operatorname{Si}(k))$ 及 $\Phi_4(k)=\cos k/3-k\sin k/6-k^2\Phi_2(k)/6$，其中 $\operatorname{Si}(k)=\int_0^k\sin v\,dv/v$。端点 Taylor 交错余项验证 $\Phi_2$ 在 $(0.87547510432583495,0.87547510432583500)$、$\Phi_4$ 在 $(1.14562955559984078,1.14562955559984082)$ 变号。对各核选该区间内的一个确切根 $k_m$，两窗的截断首项同时消失，反演偏差分别为 $O(H^{-2}\log H)$ 与 $O(H^{-4}\log H)$。若窗心用近似根 $k'_H/H$，要求 $|k'_H-k_m|=O(\log H/H)$ 即可维持上述界，因为在根附近 $\Phi'_m$ 有界。用实际窗心反演时，附加读数误差 $\eta$ 按 $G_m\eta$ 传入最大范数误差。这里的渐近常数依赖固定带宽和频率，窗口能够被准确标定以及几何时延如何实现两次算术读数仍属于仪器模型。
 
+四次核和[六次核](appendix-c.md#ou-overlapping-prime-power-windows)若共用一个窗心标尺，消偏仍有代价。把上式用于这两核时，六次核的 $Q_6$ 对角元为 $20/64$、非对角元为 $-1/64$。令 $P_m(k)=(m-1)\Phi_m(k)$。用 $v^{-m}$ 的拉普拉斯积分展开 $\Phi_m$，其被积式中依赖 $k$ 的因子是 $(t\cos k-k\sin k)/(t^2+k^2)$，其余权为 $t^{m-1}e^{-t}/(m-1)!$。对原余弦积分先求导再作同样展开，可见 $P_m$ 在 $(0,\pi/2)$ 严格递减。四次核的零点处，六次积分多乘了 $t^2/20$，使变号点 $t=k\tan k$ 右侧的正贡献占优。六次核因而在更大的 $k_6\approx1.279350431549$ 才消去首项，反演余项为 $O(H^{-6}\log H)$。若四次和六次核分别反演却只准共用一个 $k\in[0,\pi/2]$，将各自的最大坐标截断误差除以该核固定窗心的首项。两项归一误差的较大值在首阶恰由 $-P_4(k)=P_6(k)$ 最小化。唯一解为 $k\approx1.214552914886$，仍留下 $0.073177717307$ 的归一首项。这个数是无外加噪声的渐近值。用实际窗心反演时，四次与六次核另外把逐路测量误差放大 $1+6z^2+O(z^3)$ 和 $1+90z^2/11+O(z^4)$ 倍，其中 $z=k/(BH)$。
+
 `ARGUED` 连续读取整段窗口能否放宽上述阈值？把可疑位置 $\log m$ 平移到 $0$，扫描 $[-a,b]$，其中 $a,b>0$。假设窗口的解析背景已知，并把窗外信息留下的两个齐次解系数看作自由参数。比较空窗与位于 $0$ 的单一已知斜率跳变 $J=(\eta/Z)\Lambda(m)/\sqrt m>0$。两类局部曲线之间最小的一致距离为
 
 $$
@@ -658,7 +660,7 @@ $$
 
 ## G.5.6 固定对数钟时与固定速率下的标架输运 {#clock-ou-native-right-loop-frame-budget}
 
-`MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
+`MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
 
 `ARGUED` 沿直达弧逆向返回，将每个三角形闭合。取 $T(u)=-K\log\cos u$、$K>0$，则一整圈耗费的对数钟时为 $L=2[T(a)+T(b)]$。每圈转角都满足 $\Phi<L/(4K)$，其极限系数最优。事实上，记 $x=\tan(a/2),y=\tan(b/2)$，则 $2\arctan(xy)<2xy\leq x^2+y^2$，且 $T(a)/K=\log[(1+x^2)/(1-x^2)]\geq2x^2$，对 $b$ 同理。由旋转距离的三角不等式，多圈旋转之积的主转角至多为各圈转角之和。
 
@@ -670,7 +672,30 @@ $$
 
 由此，对给定的主转角 $0<A\le\pi$，若 $A<N\pi/2$，最少钟时为 $4KN\operatorname{arsinh}(\tan(A/N))$。若 $A\ge N\pi/2$，任何有限钟时都达不到。令 $x=T/(4K)$。当 $T$ 固定时，共同法向上的最大累计转角在折回主值前为 $Nf(T/N)=x-x^3/(6N^2)+O(N^{-4})$。这给出了这种最优几何下线性小弧预报的误差，它随回路次数按平方反比衰减。
 
-前面的单三角形界使用直达弧钟时 $U=L/2$，给出 $\arccos(1/\cosh(U/(2K)))=f(L)$，这里将它作为 $N$ 个回路最优化的单圈输入。若半角参数限于有理数，可精确达到的钟时预算只有可数多个，因为 $e^{-T/(2K)}$ 是各条腿的有理余弦之积。取有理参数 $t=1/2$ 时，便能在 $L=4K\log(5/3)$ 处达到单圈最大值。[单三角形的标架转角](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+前面的单三角形界使用直达弧钟时 $U=L/2$，给出 $\arccos(1/\cosh(U/(2K)))=f(L)$，这里将它作为 $N$ 个回路最优化的单圈输入。若半角参数限于有理数，可精确达到的钟时预算只有可数多个，因为 $e^{-T/(2K)}$ 是各条腿的有理余弦之积。取有理参数 $t=1/2$ 时，便能在 $L=4K\log(5/3)$ 处达到单圈最大值。[单三角形的标架转角](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+
+### 接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？ {#clock-ou-finite-clock-near-equality}
+
+`MODEL` 在[有限次三角回路扫描](#clock-ou-native-right-loop-frame-budget)中，记两腿的无量纲钟时为 $r_i=-\log\cos a_i$、$s_i=-\log\cos b_i$。一圈耗时 $L_i=2K(r_i+s_i)$。对 $N\ge2$，令 $X=T/(4K)$、$x_i=L_i/(4K)$、$v_i=(r_i-s_i)/2$、$\mu=X/N$，于是 $\sum_i x_i=X$、$|v_i|\le x_i$。置 $\psi(x)=f(4Kx)=\arctan(\sinh x)$，设 $S=N\psi(\mu)\le\pi$。若测得的主转角保证 $A\ge S-\epsilon$，则任意一圈的耗时与两腿失衡量 $(x,v)$ 满足
+$$
+ \arccos\frac{\cosh v}{\cosh x}+(N-1)\psi\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon .
+$$
+第一项是这一圈的球面盈角。由凹性，第二项是其余回路的转角之和所能达到的上界。给定该圈两腿后，令其余各圈均分总剩余钟时，每圈内两腿等长，再让各圈法向对齐。这一构造同时达到两项，其和不超过 $S\le\pi$。因此，对实测角的下界，上式给出的区域是精确的，含零长度腿的边界取作极限。[两腿钟时与球面盈角](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-rational-lag-rank)
+
+`ARGUED` 同一读数还能给出全部偏差的联合界
+$$
+ \sum_i\left[\frac{(x_i-\mu)^2(x_i+2\mu)}{6\cosh^2 X}
+      +\frac{v_i^2}{2\sinh x_i}\right]\le\epsilon .
+$$
+当 $x_i=0$ 时第二项取零。因为在 $[0,X]$ 上有 $-\psi''(x)=\sinh(x)/\cosh^2(x)\ge x/\cosh^2 X$，函数 $\psi(x)+x^3/(6\cosh^2 X)$ 为凹函数。对它在 $\mu$ 处的切线界求和即得第一项。记第 $i$ 圈转角为 $\Phi_i$，则 $(\cosh v_i-1)/\cosh x_i=\cos\Phi_i-\cos \psi(x_i)\le(\psi(x_i)-\Phi_i)\tanh x_i$。用 $\cosh v_i-1\ge v_i^2/2$ 并把两种损失相加，再用 $A\le\sum_i\Phi_i$ 即得所示界。
+
+在总时间缩小、偶数 $N$ 固定时，取两腿平衡、法向对齐的各圈，将耗时交替设为 $x_i=(1\pm c)\mu$，其中 $0<c<1$ 固定。由展开 $\psi(x)=x-x^3/6+O(x^5)$ 得 $S-A=Nc^2\mu^3/2+O(N\mu^5)$。此时 $A/S\to1$，各圈耗时仍偏离均值固定的比例。还可直接读出 $N^{-1}\sum_i[(x_i-\mu)/\mu]^2\le3\cosh^2(X)\epsilon/(N\mu^3)$。若 $X$ 有界且 $\epsilon=o(N\mu^3)$，前述界保证各圈耗时的相对均方偏差趋于零。若 $S>\pi$，则精确达到主角 $A=\pi$ 也允许各圈耗时不等。将等时分配稍微调成不等，仍有 $\sum_i \psi(x_i)>\pi$。在保持法向对齐时连续调节两腿之比，即可把转角之和降到 $\pi$。
+
+`CERT` 取 $K=1$、$N=3$、$T=12$、$\epsilon=0.001$ 弧度，各圈耗时的精确可行区间两端近似为 $3.79225810$ 和 $4.20811941$。在第一个不等式中取 $v=0$，分别在 $x=1$ 的两侧二分求根即可复算。若所选一圈恰好耗时 $4$，则两腿耗时差的绝对值至多为 $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$，约为 $0.09693177$。
+
+[朝向损失界](#clock-ou-finite-loop-orientation-loss)控制各回路法向不同所造成的其余角度亏损。
+
+### 由三角回路读取素数扫描、朝向和有符号提升 {#clock-ou-calibrated-triangular-returns}
 
 `MODEL / ARGUED` 设仪器把[显式公式读出](#clock-ou-native-rectangle-prime-slopes)的延迟设为 $s=gA$，其中 $g>0$ 为已标定的增益，$A\in[0,\pi]$ 是 $N$ 个三角回程后的标架主转角。由已冻结的经典黎曼猜想定理，此读出所用的非平凡零点都在临界线上。显式公式给出每个素数幂 $m$ 在 $s=\log m$ 处造成的导数跳跃，大小为 $\eta\Lambda(m)/(Z\sqrt m)$。保持耗时而改变两腿之比，可以得到从任意接近零到上述最大值的每个正转角。因此，一个设置抵达该跳点所需的最少钟时为
 $$
@@ -681,7 +706,9 @@ $$
 
 固定处于量程内部的 $g,m$，令 $x=\log m/g$。逆钟时展开为 $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$。增益为一时，三个适当计时的回程即可在 $\log 23$ 两侧取样，而 $\log29>\pi$，任何回程次数都达不到这个延迟。这个边界来自仪器采用的主转角读出。 [经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
 
-`MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=Nf(T/N)\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
+<a id="clock-ou-finite-loop-orientation-loss"></a>
+
+`MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
 
 若 $\alpha_{j-1}>0$，记此前各圈之积的有向转轴为 $u$，下一圈的有向转轴为 $v$。在同一标架中，它们的加权偏离由三个转角精确给出，
 $$
@@ -691,6 +718,12 @@ $$
 若此前净转角为零，取 $w_j=0$。因为 $\alpha_{j-1}+\beta_j\le U\le\pi$，在近恒等的四元数提升中取乘积的实部即得此式。记 $x=(\alpha_{j-1}+\beta_j)/2$，则 $w_j=2\sin(x-\delta_j/4)\sin(\delta_j/4)\le(\delta_j/2)\sin(U/2)$。因此 $2\sum_j w_j\le (U-\alpha_N)\sin(U/2)$。记录中间净转角便能定位损失出现在哪一步。单圈转角或此前净转角很小时，相应的权重也很小。
 
 若两圈为耗时相同的等腰直角三角形，均转过 $\phi$，其有向法向夹角为 $\psi$，则 $\psi\to0$ 时亏量满足 $2\phi-\alpha_2\sim\tfrac12\tan(\phi/2)\psi^2$。将 $u\cdot v=\cos\psi$ 代入上式即可得到。取有理角点 $t=1/2$，首项系数为 $1/8$。圈数多于二时，$w_j$ 中的前一法向来自此前所有圈的乘积。
+
+`MODEL / ARGUED` 输运后的标架回到原位而自旋提升变号，需要多少钟时？以初始自旋标架为参考，从零尺寸三角形连续选取每个三角回路的提升。以相对相位受控的相干支路为参考，可以测得这个符号。在固定的标架平凡化下连续记录旋转路径，也能确定它。对指定单位四元数 $q$，令 $D(q)=2\arccos(\operatorname{Re}q)$，即 $SU(2)$ 中它到 $1$ 的球面距离的两倍。主角为 $\alpha$ 的空间旋转有两个提升，按这一尺度的距离分别为 $\alpha$ 与 $2\pi-\alpha$。负中心提升表明，底空间中的可缩回路在切标架输运中形成了非平凡的标架闭路。[制备态在射影空间中的闭路](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-projective-clock-sign)另有自己的提升符号。
+
+若按完整的三角形边计时，总对数钟时预算为 $T$，至多允许 $N\ge1$ 个可自由选轴的三角回程，则 $q$ 可达当且仅当 $D(q)\le N\arctan(\sinh(T/(4KN)))$。乘积到单位元的距离至多为各圈转角之和。若 $D(q)>0$ 且在可达范围内，沿 $q$ 的轴作 $N$ 个全等的等腰直角回路，每圈转过 $D(q)/N$。$q=-1$ 时可任选轴。其提升之积为 $q$，空路径则到达 $1$。故在 $0<D(q)<N\pi/2$ 时最小钟时为 $4KN\,\operatorname{arsinh}(\tan(D(q)/N))$。每个两条直角边弧长均在 $(0,\pi/2)$ 内的三角回路所产生的转角均严格小于 $\pi/2$。
+
+因此，空间标架精确回到恒等旋转而自旋提升为 $-1$，最少需要五圈，五圈的最小钟时为 $20K\,\operatorname{arsinh}(\tan(2\pi/5))$。[四个八分球面三角形的例子](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)也能得到负号，其边长为 $\pi/2$，对数代价为无穷。允许增加圈数时，由逆钟时公式，代价递减至下确界 $8\pi K$。这个可达性结论采用连续可调的回路角度和轴。若只使用[两种固定角点输运](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding)，任意有限长度的拼接都不能精确到达 $-1$。空间旋转为恒等的词都可约到空词，其提升为 $+1$。
 
 在连续控制模型中，允许每圈从同一基点重新出发，自由选择切平面和方向。固定总对数钟时 $t$，收缩直角三角形可达到的极限标架旋转，恰为主转角至多 $\min(\pi,t/(4K))$ 的全部旋转。为证明可达性，取 $n$ 个等腿三角形，令 $4nT(a)=t$。由 $\Phi\sim a^2/2$ 得 $n\Phi\to t/(4K)$。在同一平面内每圈可选正负方向，累计角在 $[-n\Phi,n\Phi]$ 上构成间距 $2\Phi$ 的网格。选取平面即可指定旋转轴。若固定物理时间并以同一恒定弧速运动，则走过的总长度有界。所有腿都收缩时，$\sum\Phi\to0$，因为每圈的 $\Phi$ 至多为常数乘以最大腿长和该圈周长的乘积。因此在这种极限下，标架旋转只能趋于恒等。
 
@@ -735,11 +768,11 @@ $$
 
 对目标对数钟时 $t>0$，走 $m=\lfloor t/\tau_M\rfloor$ 圈。实际钟时趋于 $t$，各圈保持同一绕向时，带符号转角趋于 $t/(4K)$。若每次回到基点都独立、等概率地选取绕向，记 $D_m$ 为与起始标架相比的带标签读数差均方根，则在这种抽样下 $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$。这是因为带符号转角之和的特征函数在单位自变量处为 $(\cos\Phi_M)^m$，且 $m\Phi_M^2\to0$。在每一个有限高度、相同走圈次数下，两种绕向程序的门字钟时完全一样。
 
-<a id="clock-ou-three-exposure-affine-phase"></a>[三次曝光能否消去随时间漂移的相位零点？](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-three-exposure-affine-phase)。
+<a id="clock-ou-three-exposure-affine-phase"></a>[三次曝光能否消去随时间漂移的相位零点？](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-affine-phase-calibration)。
 
 ### 分辨逐渐缩小的弧需要多少次零点谱读数？ {#clock-ou-tent-cusp-route-sampling}
 
-`ARGUED` 取[有符号纵坐标的三角窗制备](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-signed-tent)，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。本书引用的临界线定理给出每个非平凡零点的表示 $1/2+i\gamma$，其中 $\gamma$ 是该零点的纵坐标。当 $s\downarrow0$ 时，全谱满足
+`ARGUED` 取[有符号纵坐标的三角窗制备](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-signed-window)，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。本书引用的临界线定理给出每个非平凡零点的表示 $1/2+i\gamma$，其中 $\gamma$ 是该零点的纵坐标。当 $s\downarrow0$ 时，全谱满足
 $$
 1-F(s)=\frac{s}{\eta Z}
  \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
@@ -814,7 +847,7 @@ V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
 $$
 保留完全共用时的方差首项系数，当且仅当 $q=o(v(s))$。方差保持 $v(s)$ 的阶，当且仅当 $q=O(v(s))$，因为每单位失败概率贡献的方差介于 $2V_t+o(1)$ 与 $8V_t+o(1)$ 之间。仅首尾共用时的极限方差是仅相邻两次共用时的四倍。
 
-`ARGUED` 能否用读数确定全部五种分组的概率？在下面几种已标定的探针间保持分组规律不变。在[已标定的零点延迟 $s_*$，即 $F(s_*)=0$](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-calibrated-zero) 上，分别测量三对曝光的均值 $\ell_{ij}=\mathbb E e^{is_*(\Gamma_j-\Gamma_i)}$。共用时贡献一，分别独立抽取时贡献 $|F(s_*)|^2=0$，故 $\ell_{ij}$ 恰为两处同组的概率。设 $a$ 为三次全部共用的概率。仅凭成对测量，下面区间内的每个 $a$ 都可行。
+`ARGUED` 能否用读数确定全部五种分组的概率？在下面几种已标定的探针间保持分组规律不变。在[已标定的零点延迟 $s_*$，即 $F(s_*)=0$](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-zero-calibration) 上，分别测量三对曝光的均值 $\ell_{ij}=\mathbb E e^{is_*(\Gamma_j-\Gamma_i)}$。共用时贡献一，分别独立抽取时贡献 $|F(s_*)|^2=0$，故 $\ell_{ij}$ 恰为两处同组的概率。设 $a$ 为三次全部共用的概率。仅凭成对测量，下面区间内的每个 $a$ 都可行。
 $$
 \max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
  \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
@@ -825,7 +858,7 @@ $$
 $$
 H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
 $$
-[双倍延迟的区间界](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-doubled-delay)给出 $f<0.00223$。在这个制备模型中，三份成对均值与一份联合均值可恢复全部五个概率，独立抽取偶然得到相同纵坐标的情形也已计入。
+[双倍延迟的区间界](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-double-delay)给出 $f<0.00223$。在这个制备模型中，三份成对均值与一份联合均值可恢复全部五个概率，独立抽取偶然得到相同纵坐标的情形也已计入。
 
 ### 背景点击会怎样改变两种联络的可辨性？ {#clock-ou-rotation-background-clicks}
 
