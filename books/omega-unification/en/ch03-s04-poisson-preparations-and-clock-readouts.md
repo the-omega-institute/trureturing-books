@@ -589,6 +589,18 @@ The roots of $z^2-Sz+P$ recover the unordered times, and $A_0,A_1$ then give the
 
 Many three-reading experiments already distinguish the pair. For $m=A_1,n=A_2$ and $H\ne0$, a candidate unit root $z$ requires its partner to be $w=(n-mz)/(m-z)$. Put $c=m-\bar m n$. Expanding $|w|=1$ gives $2\Re(\bar c z)=1-|n|^2$. For $c\ne0$ this line meets the unit circle in at most two points, and each physical distinct pair uses both intersections. For $c=0$ compatible data have $|n|=1$ and the circle constraint leaves a continuum, as in the example. The absolute unnormalized arm amplitudes require the original normalization reading.
 
+<a id="ou-native-redshift-relay-sphere"></a>
+
+**Can direct transmission and a right-angle relay be exactly equivalent while regional clocks run at different rates?** `MODEL` Set $c=1$ and use the metric $g=L(x)^2[-dt^2+R^2 h_{\rm round}]$ on a patch of the unit sphere, where $R>0$ and $L(x)>0$ is smooth and independent of $t$. A stationary clock at $x$ accumulates $L(x)\,dt$ in a coordinate interval $dt$. Place stationary observers at $A,B,C$ so the shorter great-circle arcs $AB,BC$ meet at a right angle at $B$ and each has positive length below one quarter of a great circle. Send one beam directly from $A$ to $C$ and another through an ideal relay at $B$. The relay redirects the signal instantaneously and preserves the carrier frequency measured in its rest frame. Null geodesic paths survive conformal rescaling and the optical metric is round. Each route's coordinate light travel time is therefore $R$ times its total angular length.
+
+`ARGUED` Let $k$ be an affinely parametrized light-ray tangent. If $\xi=L u$ is a conformal Killing field along the observer four-velocity $u$, so $\nabla_{(a}\xi_{b)}=\psi g_{ab}$, then $g(\xi,k)$ is conserved along each null geodesic. With observed frequency proportional to $\nu=-g(u,k)$, the product $L\nu$ is conserved on each leg. In the static spherical experiment $\xi=\partial_t$ is Killing. The direct and relayed **frequency ratios** are respectively
+$$
+\frac{\nu_C}{\nu_A}=\frac{L(A)}{L(C)},\qquad
+\frac{L(A)}{L(B)}\frac{L(B)}{L(C)}=\frac{L(A)}{L(C)} .
+$$
+
+Take $L(A)=1,L(B)=2,L(C)=3/2$. Both transmissions arrive at two thirds of the emitted frequency. In the same coordinate interval the clock at $B$ accumulates twice as much proper time as the one at $A$. If the signals depart simultaneously, the direct beam arrives first. Stationarity permits the frequency ratios to be compared even at these different reception times. The metric and relay rule specify which observable composes along the route and which pair of clocks records a regional difference. [Clock comparisons and the relativistic redshift potential](https://doi.org/10.1103/PhysRevD.95.104037)
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
