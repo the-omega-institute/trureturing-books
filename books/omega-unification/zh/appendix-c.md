@@ -240,6 +240,252 @@ $$
 
 计入两个次序及三个谐波的振幅，得到 $-4t^3x^5\cos(\tau t)$。要用有限个辅助零点估算修正项，还需控制零点和的尾部。若 $g(s)=e^{s/2}\sum_j\mu(j)f(js)$，则在其余弦变换中换元 $t=js$ 后，第 $j$ 项的频率为 $\gamma/j$。例如在上述平滑窗的低频方差项中，取第 $642$ 个正零点 $\gamma\approx991.374294$ 和 $j=2$，置 $u=(1-1/(2j)+i\gamma/j)/198$。单个均匀密度的因子 $\lvert(1-e^{-u})/u\rvert$ 约为 $0.75714$，大于 $1/3$。因此，要为这一截断给出一致精度，必须估计所有这些膨缩频率下的尾项。 [变频计算与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268343021)
 
+### 完整素数尾项与预定成功的有理 Robin 证书 {#sec-ou-appc-robin-explicit-precision}
+
+**手工推导（`ARGUED`）。** 固定窗口估计控制选定的谱读数；本节改用完整素数尾项，回答另一项精度问题：对每个 $n>5040$，能否预先给出使现有有理判官成功的有限索引？答案是可以，且不限制素数秩或指数。记 $\sigma(n)=\sum_{d\mid n}d$，$\omega(n)$ 为不同素因子数，$\gamma$ 为欧拉常数，并定义
+
+$$
+\mu(n)=\gamma+\log\log\log n-\log(\sigma(n)/n),\qquad
+\Delta(n)=e^\gamma n\log\log n-\sigma(n).
+$$
+
+下文证明 $\mu(n)>1/(4000n)$、$\Delta(n)>1/4000$，并构造索引上界 $400000(n+1)^2$ 的成功证书。另给只依赖 $\omega(n)$ 上界的索引。这里的索引数有限，但不作实用运行时间估计。
+
+**来源与依赖。** 经典 RH 由 [Levent Alpöge 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供；经 [`RHSharpActualEnvelope.on_line`][ou-rh-line] 得实际零点实部均为 $1/2$。它在下文三处使用：已有 `effective_robin_margin` 的全域正性用于极小值的取得；大素数带的 Abel／根估计用于统一算术储备；`actual_weighted_tail_lower` 用于完整带权尾项的下界。[第 22 章的全秩接口](https://github.com/the-omega-institute/trureturing-books/blob/cc677c03d6ede9b1c446fd12213a074834accbc6/books/quantum-geometry/zh/ch22-s04-critical-line-and-rh.md#thm-robin-of-rh) 已给原 Robin 不等式；本节增加预定成功精度，不重复证明 RH。冻结 RH 与有效 Robin 声明的公理记录为 `{Classical.choice, Quot.sound, propext}`；以下扰动和成功索引是额外书面数学，不是新的冻结定理或 `axioms=[]` 证明。
+
+**1. 从原证明提取两项统一储备。** 对 $z\ge100$ 置
+
+$$
+\begin{aligned}
+D(z)&=\sqrt z\log z,&P_z&=\{p\text{ prime}:p\le z,\ p^2>2z\},\\
+w_p&=\frac{p-2}{2(p-1)p^2},&B(z)&=D(z)\sum_{p\in P_z}w_p,\\
+A(z)&=\frac1{20}\left(1+\frac1{\log z}\right)+\frac2{\sqrt z},&
+C(z)&=\frac{1+1/\log z}{8z\sqrt z}.
+\end{aligned}
+$$
+
+[`EffectivePrimeBandCertificates.interval_certificate`][ou-band] 的五个闭区间使用下列 $(L,U,r,\ell;P)$。每行 $P\subseteq P_z$、$r\le\sqrt z$、$\ell\le\log z$，未列素数的权重非负：
+
+- $(100,144,10,115129/25000;\ \{17,19,23,29,31,37,41,43\})$；
+- $(144,264,12,24849/5000;\ \{23,29,31,37,41,43,47,53,59,61,67,71,73\})$；
+- $(264,800,16,557593/100000;\ \{41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137\})$；
+- $(800,2000,28,33423/5000;\ \{67,71,73,79,83,89,97,101,103,107\})$；
+- $(2000,10000,44,760089/100000;\ \{149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277\})$。
+
+每行均有 $r^2\le L$，且对所列素数 $p$ 有 $p\le L$、$2U<p^2$。相应对数下界由源文件的八项 atanh 证书给出。精确有理减法得到
+
+$$
+r\ell\sum_{p\in P}w_p-\left[\frac1{20}(1+1/\ell)+\frac2r+
+\frac{1+1/\ell}{8Lr}\right]>\frac1{1000}.
+$$
+
+故保留 `interval_certificate` 证明中的差值即可覆盖 $100\le z\le10000$。对 $z\ge10000$，[`RobinEffectiveLargeBand`][ou-large] 的 `normalized_square_band` 与 $w_p\ge(49/100)p^{-2}$ 给出 $B(z)\ge17692481023/192060000000$。其 `cutoff_geometry` 给 $\log z\ge9$、$\sqrt z\ge100$，于是
+
+$$
+B(z)-A(z)-C(z)\ge\frac{17692481023}{192060000000}
+-\left[\frac1{20}\frac{10}{9}+\frac2{100}+\frac{10/9}{8\cdot10000\cdot100}\right]
+=\frac{265104529}{16005000000}>\frac1{1000}.
+$$
+
+这沿用实际的 $10000$ 截断以及 `RobinEffectiveAbel` 的 $j=2,4,6,10$ 带权修正；没有把仅保证正性的定理改读成定量声明。
+
+第二项储备是
+
+$$
+n>5040,\quad \log n\le101\quad\Longrightarrow\quad\mu(n)>1/4000.
+$$
+
+先在已有至多八素因子的证明中保留 $\sigma(n)/n<(89/50)\log\log n$。[`FewDistinctPrimes`][ou-few] 的正规形表在十二段上给 $\sigma(m)/m\le K/100$，各段下端的 $\log\log$ 下界为 $\ell$，并且 $K/100\le(89/50)\ell$。这十二对 $(K,\ell)$ 是
+
+$$
+\begin{gathered}
+(381,1071/500),(395,111/50),(411,1157/500),(425,2389/1000),\\
+(436,2451/1000),(452,2541/1000),(471,53/20),(490,1379/500),\\
+(513,577/200),(530,149/50),(549,386/125),(568,639/200).
+\end{gathered}
+$$
+
+它们依次覆盖下端 $5040,10080,25200,55440,110880,332640,1441440,7207200,61261200,367567200,3491888400,41902660800$ 至 $10^{12}$ 的原有正规形区间。$m\ge10^{12}$ 的饱和分支使用 $(K,\ell)=(585,3317/1000)$。正规形满足 $m\le n$ 且除数比不减，故此界传回原整数。若 $m\le5040$、$n\ge6000$，使用 $403/105<(89/50)(54/25)$。若 $5040<n<6000$ 且存在 $p\ge13$，原证明分离 $p^a$ 与小于 $462$ 的互素余因子，得到 $\sigma(n)/n\le169/48<(89/50)(1071/500)$。
+
+剩余的 $11$-光滑分支由 [`ElevenSmooth.finish`][ou-eleven] 的七行给出：$(K,\ell)=(375,1071/500),(387,111/50),(406,229/100),(419,1179/500),(426,121/50),(440,62/25),(455,259/100)$，下端依次为 $5040,10000,20000,40000,80000,160000,640000$；从 $4194304$ 起用 $77/16<(89/50)(271/100)$。指数 $v_{11}=0$ 时，[`SevenSmooth`][ou-seven] 在 $[5040,10000)$、$[10000,20000)$、$[20000,131072)$ 的除数比上界分别为 $381/100,197/50,407/100$，配对的严格对数下界分别为 $1071/500,111/50,229/100$；最后的饱和分支从 $131072$ 起用 $35/8<(89/50)(123/50)$。这里第二坐标表示原有严格对数下界；每一行均在替换 $e^\gamma$ 之前已经成立。
+
+由源文件的 $\gamma>5772155/10000000$ 和指数级数前六项，$e^\gamma>1781/1000$。所以整个至多八素因子域满足
+
+$$
+\mu(n)>\log(1781/1780)\ge1/1781>1/4000,
+$$
+
+其中 $\log(1+t)\ge t/(1+t)$。系数 $89/50$ 在这里仅用于有限底座；全秩目标仍是 $e^\gamma$。[第 22 章的 Gronwall 下包络](https://github.com/the-omega-institute/trureturing-books/blob/cc677c03d6ede9b1c446fd12213a074834accbc6/books/quantum-geometry/zh/ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature) 说明任一固定较小系数都有任意大的违例：取 $\varepsilon>0$ 使 $(1-\varepsilon)e^\gamma>89/50$ 即可。
+
+全秩有限高度的其余部分来自 [`RobinRow01`][ou-row01] 和 [`EffectiveRobinTangentRows`][ou-rows]。记 $J_q(m)=W(m)-q\log m$、$W(m)=\log(\sigma(m)/m)$，阈值为 $\theta(H)=\gamma+\log\log H$。Row 01 的优化整数 $R=321253732800$、价格 $q_0=2565510579241/250000000000000$，满足 $\theta(H)-q_0H-J_{q_0}(R)>1/80$ 于 $22\le H\le36$。对 $q\ge q_0$，任一严格或最大优化端点 $E>5040$ 都整除 $R$。若其素因子数至少九，它恰好含 $R$ 的九个素因子，故 $223092870\mid E$；否则已由上段覆盖。九素因子时，$q\ge q_b$ 将迫使 $E\mid55440$ 而矛盾，这里 $q_b$ 是原边界价格。故 $q<q_b$，从而 $5040\mid E$，进而 $5354228880=\operatorname{lcm}(5040,223092870)\mid E$。因此 $22<\log E<36$，Row 01 的支撑线给 $\mu(E)>1/80$。
+
+[`ActualRobinInterval.optimizer_interval_transfer`][ou-interval] 的凹性不等式保留两个端点储备的最小值，包括端点重合与同时发生的素数层平局。其 `coverage_above_5040` 先覆盖 $n\le55440$；此段有至多八素因子。对 $55440<n\le R$，同价端点 $B\le n\le U$ 的价格若 $q\ge q_0$，使用刚得的端点界；若 $q<q_0$，交叉价格整除性给 $R\mid B$，结合 $B\le n\le R$ 得 $n=R$。这就把共同储备 $1/4000$ 传至全部 $5040<n\le R$，没有把正性转移偷换成定量转移。
+
+其余高度由三条支撑线覆盖：Row 01 覆盖 $[22,36]$，Row 02 覆盖 $[36,70]$，Row 03 覆盖 $[70,101]$。后两行价格分别为 $9793/2000000$、$54619/25000000$；原证明中的目标上界分别为 $2093793/1250000$、$233587/125000$。保留原有有理对数下界后，四个端点差值依次为
+
+$$
+22517/10000000,\quad11981/2000000,\quad21507/10000000,\quad214953/12500000,
+$$
+
+均大于 $1/4000$。$\theta$ 的凹性与优化目标的全整数支撑把端点最小值传至整个闭区间。又 $\log R>22$，所以 $n>R$ 时没有遗漏的低高度段。至此第二项储备的所有边界均已覆盖。
+
+**2. 扰动极小值确实取得。** 置 $c=1/4000$、$F(n)=\mu(n)-c/n$，定义域始终为整数 $n>5040$。假设某处 $F\le0$。若没有负值，一个等号见证已是全局极小值。若 $F(n_0)=a<0$，已有有效 Robin 定理给所有 $m>5040$ 的 $\mu(m)>0$，故当 $m>2c/(-a)$ 时 $F(m)>-c/m>a/2$。取含 $n_0$ 且越过此界的有限整数段，段内极小值也是全局极小值 $N$，并满足 $F(N)\le0$。上节的有限高度储备强迫 $H=\log N>101$。这个反证用的极小值不进入证书公式。
+
+**3. 新价格下的全正整数支撑。** 置
+
+$$
+\phi(h)=\gamma+\log\log h-ce^{-h},\qquad
+q=\phi'(H)=\frac1{H\log H}+ce^{-H}>0.
+$$
+
+在 $h>1$ 上 $\phi''(h)=-(\log h+1)/(h^2(\log h)^2)-ce^{-h}<0$。由 $F(N)\le F(m)$ 与严格切线不等式，所有 $m>5040$、$m\ne N$ 均有 $J_q(m)<J_q(N)$。这一步包含不同整数具有相同 $F$ 值的情形。
+
+令原边界优化整数 $B_0=55440$、价格 $q_b$；其全正整数支撑在 [`ActualBalancedExtremizer`][ou-minimum] 中实际使用。$e^{101}>101^3/6>55440$，故 $B_0<N$；而 $J_q(B_0)<J_q(N)$ 及 $J_{q_b}(N)\le J_{q_b}(B_0)$ 合起来给
+
+$$
+0<J_q(N)-J_q(B_0)\le(q_b-q)(\log N-\log B_0),
+$$
+
+故 $q<q_b$。对每个 $1\le m\le5040$，
+
+$$
+J_q(m)-J_q(B_0)=J_{q_b}(m)-J_{q_b}(B_0)
+ +(q_b-q)(\log m-\log B_0)<0.
+$$
+
+于是 $N$ 是**所有正整数**上的唯一优化者；$m=1$ 也已包含。已有严格／最大层库存的最优性将两者都识别为 $N$。若任何素数层边际等于 $q$，严格库存排除而最大库存包含该层，与相同整数矛盾。因此全部层平局均被排除；没有套用以原始 $\mu\le0$ 为前提的失败选择器。
+
+更显式地，对素数 $p$ 与 $k\ge1$ 定义层边际
+
+$$
+m_{p,k}=\frac{\log[(1-p^{-(k+1)})/(1-p^{-k})]}{\log p}.
+$$
+
+$J_q(m)$ 分解为各个已占层的 $(m_{p,k}-q)\log p$ 之和。对固定 $p$，$m_{p,k}$ 严格递减，且 $0<m_{p,k}\le1/(p^k\log p)$；因为新增项 $p^{-k}$ 与此前几何和之比不超过 $p^{-k}$，此界由 $\log(1+x)\le x$ 得到。因此 $q>0$ 时可取的非负层有限：先由 $p\log p\le1/q$ 限制素数，再逐个限制 $k$。严格库存取所有 $m_{p,k}>q$ 的层，最大库存取所有 $m_{p,k}\ge q$ 的层；两者各自在每根素数轴上取前缀。逐项最大化上述有限正贡献，并排除任何负贡献，证明这两个整数都在全正整数域优化 $J_q$。故这里对现有库存的使用不另加最优者存在或可达性的假设。
+
+**4. 截断、支撑与加宽的曲率。** 设 $f(t)=\log(1+1/t)/\log t$。它在 $t>1$ 连续且严格递减（[`ActualBalancedCutoff.firstLayerPrice_strictAnti`][ou-cutoff]）。显然 $f(H)<1/(H\log H)<q$。用 $\log(1+x)>2x/(2+x)$ 得
+
+$$
+f(H-1)>\frac1{(H-1/2)\log H}>
+\frac1{H\log H}+\frac1{2H^2\log H}>q.
+$$
+
+最后一步由 $e^H>H^3/6$ 与 $12c\log H<H$ 得到；后者来自 $12c<1$、$\log H<H$。介值与严格单调性给唯一 $z\in(H-1,H)$ 使 $f(z)=q$。第一层边际就是 $f(p)$，故最大库存的包含条件 $q\le f(p)$ 等价于 $p\le z$。所以 $N$ 的素因子集恰为 $P(N)=\{p\text{ prime}:p\le\lfloor z\rfloor\}$；若 $z$ 本身是素数便产生已排除的平局。
+
+令 $a=H-z\in(0,1)$，则 $z>100$。设
+
+$$
+\mathcal K=\log\log z+\frac a{z\log z}-\log\log(z+a).
+$$
+
+这里必须把原半单位位移改成单位位移。令 $u=a/z$、$v=\log(1+u)/\log z$；有 $0\le v\le u/\log z$。连续两次使用 $\log(1+x)\ge x-x^2/2$，得到
+
+$$
+\begin{aligned}
+0<\mathcal K&\le\frac u{\log z}-\frac{u-u^2/2}{\log z}+\frac{u^2}{2(\log z)^2}\\
+&=\frac{a^2(\log z+1)}{2z^2(\log z)^2},\\
+D(z)\mathcal K&<4C(z).
+\end{aligned}
+$$
+
+正性由严格切线给出；二次上界正是 [`CurvatureCorrectedArithmeticSurplus`][ou-curvature] 的中间式 `hquad`，其推导不使用 $a<1/2$，只有随后的旧常数使用它。这里用 $a^2<1$ 支付四倍曲率。
+
+**5. 回到同一个整数的原裕度。** [`CompleteSignedLedger.robin_margin_eq_complete_signed_ledger`][ou-ledger] 在 $z\ge4$、$N>0$ 与上述精确素数支撑下给
+
+$$
+\mu(N)=T(z)+S(z,N)-\mathcal K.
+$$
+
+其中 $T(z)=\int_z^\infty(\psi(t)-t)(\log t+1)/(t^2(\log t)^2)\,dt$ 是完整带权尾项，$S(z,N)$ 是 [`EffectivePrimeSquareSurplus.arithmeticSurplus`][ou-surplus] 的完整算术余量，即 Euler 层尾项加 $(\log N-\psi(z))/(z\log z)$ 再减完整素数幂余项。这里 $\psi(t)=\sum_{p^k\le t}\log p$。更显式地，记 $v_p(N)$ 为素数指数，则
+
+$$
+\begin{aligned}
+\tau(N)&=-\sum_{p\mid N}\log(1-p^{-v_p(N)-1}),\\
+R(z)&=\sum_{p\le z}\ \sum_{\substack{k\ge2\\p^k>z}}\frac1{kp^k},\\
+S(z,N)&=\tau(N)+\frac{\log N-\psi(z)}{z\log z}-R(z).
+\end{aligned}
+$$
+
+外层和仅取素数，内层绝对收敛，因为 $p\ge2$。恒等式不删去任何素数幂层。其 `prime_band_le_full_surplus` 给 $D(z)S(z,N)\ge B(z)$；实际带权零点估计 [`actual_weighted_tail_lower`][ou-weighted] 给 $D(z)T(z)\ge-A(z)$。因此
+
+$$
+D(z)\mu(N)>B(z)-A(z)-4C(z)>\frac1{1000}-3C(z)>
+\frac{17}{32000}.
+$$
+
+最后一步用 $z>100$、$\log z>4$、$\sqrt z>10$，故 $C(z)<1/6400$。另一方面 $F(N)\le0$ 给 $\mu(N)\le c/N$，而 $D(z)<z^2<H^2<e^H=N$，故 $D(z)\mu(N)<c=8/32000$，矛盾。于是所有 $n>5040$ 都有 $\mu(n)>1/(4000n)$，等号失败也已排除。原加法归一化为
+
+$$
+\Delta(n)=\sigma(n)(e^{\mu(n)}-1)\ge\sigma(n)\mu(n)>1/4000,
+$$
+
+因为 $\sigma(n)\ge n$。不能把 $\mu$ 与 $\Delta$ 当成同一量。
+
+**6. 给现有判官的显式有理输入。** 取 $s=100000(n+1)^2$、$K=4s$。对任意有理数 $1\le x\le s$，在 $0\le i\le s$ 中取满足 $2^i\le x$ 的最大 $k$，置 $y=x/2^k$。$2^s>s$ 保证 $k<s$ 且 $1\le y<2$。定义
+
+$$
+\begin{aligned}
+T_K(y)&=2\sum_{j=0}^{K-1}\frac{((y-1)/(y+1))^{2j+1}}{2j+1},\\
+L_s(x)&=k[T_K(3/2)+T_K(4/3)]+T_K(y),\\
+U_s(x)&=L_s(x)+(2k+1)9^{-K}.
+\end{aligned}
+$$
+
+[`RobinRationalBasis.log_expansion_remainder_bound`][ou-rational] 给 $0\le\log y-T_K(y)\le9^{-K}$：将参数 $0\le t<1/3$ 代入其 $2t^{2K+1}/((2K+1)(1-t^2))$ 余项即可。$\log2=\log(3/2)+\log(4/3)$ 避免固定小数宽度的误差底。故 $L_s(x)\le\log x\le U_s(x)$，且由 $9^K\ge K^2$、$k\le s$ 得宽度不超过 $3/(16s)$。这个整数幂界可由 $K=1$ 起归纳，不需计算大幂。
+
+令 $H_s=\sum_{j=1}^s1/j$，构造
+
+$$
+\begin{aligned}
+\Gamma&=[H_s-U_s(s)-1/(2s),\ H_s-L_s(s)-1/(2(s+1))],\\
+a_n&=L_s(n),\quad b_n=U_s(n),\\
+\Lambda&=[L_s(a_n),\ U_s(b_n)].
+\end{aligned}
+$$
+
+同一源文件的 `eulerMascheroni_remainder_bounds` 给 $1/(2(s+1))<H_s-\log s-\gamma<1/(2s)$，故 $\Gamma$ 包含 $\gamma$，且 $0\le\gamma-\Gamma.lower<1/s$。$n>5040$ 给 $1<a_n\le b_n<n\le s$，因为 $\log n>\log5040>2$、宽度小于 $1$ 且 $\log n<n-1$；所有嵌套调用都在已声明定义域。$\log$ 在 $[a_n,b_n]$ 上导数不超过 $1$，所以 $\Lambda$ 包含 $\log\log n$，且向下误差不超过两个对数宽度之和 $3/(8s)<1/s$。又 $\gamma>5772155/10000000$、$\log\log n>1071/500$，两区间下端均非负，并有 $g=\Gamma.lower\in[0,1]$。
+
+令 $E=\sum_{j<K}g^j/j!$、$\ell=\Lambda.lower$、$L=\log\log n$。指数尾项的相邻比不超过 $1/(K+1)$，故 $0\le e^g-E\le2/K!\le1/(2s)$；末步用 $K!\ge K=4s$。再用 $e^\gamma<3$ 与均值定理，$0\le e^\gamma-E<4/s$。因此
+
+$$
+0\le e^\gamma nL-En\ell<\frac{n(4n+3)}s\le\frac7{100000},\qquad
+En\ell-\sigma(n)>\frac1{4000}-\frac7{100000}=\frac9{50000}>0.
+$$
+
+这里 $0\le E<3$、$0<L<n$。现有 `RobinPositiveJudge n K Γ Λ` 恰检查两个区间的端点顺序、两个下端非负，以及 $\sigma(n)<\operatorname{expPartial}(g,K)n\ell$；其 `expPartial` 就是上述 $E$。因此所有合取项成立，且索引为 $K=400000(n+1)^2$。区间构造使用的调和项数与各级数项数均不超过此界；它是总的有限公式，不是“搜索直到成功”。
+
+**7. 仅由秩决定的有限头部与饱和尾部。** 对任意 $r\in\mathbb N$ 置
+
+$$
+B_r=2^{\,2^{\,4(2^r+1)}},\qquad K_r=400000(B_r+1)^2.
+$$
+
+对输入 $n>5040$、$\omega(n)\le r$，若 $n<B_r$，使用第 6 步但统一取 $s=100000(B_r+1)^2$、$K=K_r$；同一误差界仍小于 $7/100000$。若 $n\ge B_r$，取 $\Gamma=[0,1]$、$\Lambda=[2^r+1,n]$、`terms` $=1$。有限 Euler 乘积给
+
+$$
+\frac{\sigma(n)}n=\prod_{p\mid n}\sum_{j=0}^{v_p(n)}p^{-j}
+\le\prod_{p\mid n}\frac p{p-1}\le2^{\omega(n)}\le2^r.
+$$
+
+这正是现有 `factor_repr`／`geomProd_le` 饱和方法对任意有限素因子集的应用，无指数上限。又 $\log2>2/3$、$\log\log2>-1$，故 $\log\log B_r=4(2^r+1)\log2+\log\log2>2^r+1$。区间有效，$\operatorname{expPartial}(0,1)=1$，且 $\sigma(n)\le2^rn<n(2^r+1)$，判官成功。$r=0$ 时没有满足 $n>5040$ 的输入；$n=B_r$ 属尾部分支。此构造直接处理给定 $n$，不枚举 $B_r$ 以下整数。所有秩都已覆盖，但严格零公理形式化及物理四项零拟合义务仍分别保持 `OPEN` 与 `0/4`。
+
+[ou-rh-line]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/RHSharpActualEnvelope.lean
+[ou-band]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/EffectivePrimeBandCertificates.lean
+[ou-large]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/RobinEffectiveLargeBand.lean
+[ou-few]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/FewDistinctPrimes.lean
+[ou-eleven]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/ElevenSmooth.lean
+[ou-seven]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/SevenSmooth.lean
+[ou-row01]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/Finite/RobinRow01.lean
+[ou-rows]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/Finite/EffectiveRobinTangentRows.lean
+[ou-interval]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/ActualRobinInterval.lean
+[ou-minimum]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/ActualBalancedExtremizer.lean
+[ou-cutoff]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/ActualBalancedCutoff.lean
+[ou-curvature]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/CurvatureCorrectedArithmeticSurplus.lean
+[ou-ledger]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/CompleteSignedLedger.lean
+[ou-surplus]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/EffectivePrimeSquareSurplus.lean
+[ou-weighted]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean
+[ou-rational]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/GoldenResource/RobinRationalBasis.lean
+
 ## C.2 带限夹逼和求和常数 {#带限夹逼和求和常数}
 
 用单位周期坐标取环面的上确界距离。接受阈值 $F=\sin^2p\sin^2q|\sin v|$ 在三维底面上 Lipschitz 常数至多 $6\pi$，其中角度用弧度。$u=0$ 的接缝邻域宽度至多 $2r$，$u=F$ 的图面邻域在每个竖直截面上的宽度至多 $2(1+6\pi)r$。故 $\partial W$ 的厚 $r$ 邻域测度小于 $42r$。
