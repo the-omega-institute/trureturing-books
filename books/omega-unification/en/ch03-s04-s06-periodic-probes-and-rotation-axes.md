@@ -388,6 +388,22 @@ In particular the whole interval $p-3/8\le A\le p-1/8$ works. On it, $(p-3/8)(v-
 
 Repeat the two-route comparison $M=\lfloor S/(2\tau)\rfloor$ times as for the powers of four. Since $p\tau\to1/2$, a reset on every recorded arc gives direct and broken totals asymptotic to $S\log p$ and $2S\log p$. The counter carrying its coordinate through the acquisition tends to $S$ on both routes, uniformly for these starting coordinates. The spinors are rational at every $p$. In particular the divergence persists with an absolute starting-coordinate tolerance of $1/8$ about $p-1/4$.
 
+`MODEL` Another observer may choose a different unit fiber direction $n=(n_i,n_j,n_k)$ at the same rational native corner. Calibrate the phase of its signed Hopf integral as $e^{iMJ_n}$ and read the round-frame rotation as $e^{iM\alpha}$ using the positive loop orientation. These are scalar readings of two specified transports. Take $0<S<\pi$. In the [three-component loop calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner), $J_n=n\cdot V$ where, putting $f=d/\sqrt{1+\cos^2\ell}$,
+$$
+V=(f-\ell\cos\ell,\ f\cos\ell-\ell,\ \ell\sin\ell).
+$$
+In the repeated experiment the limit is uniform over observer directions,
+$$
+MJ_n\longrightarrow S n_k,\qquad M\alpha\longrightarrow S/2 .
+$$
+Indeed $M=S/\ell^2+O_S(1)$ and $V=\ell^2 k+O(\ell^3)$. The limiting signed phases agree precisely on the latitude $n_k=1/2$, since the range of possible angle differences excludes nonzero multiples of $2\pi$. If the observer reports only the magnitude of the principal angle, agreement occurs at $|n_k|=1/2$.
+
+`ARGUED` At any sufficiently small fixed $\ell>0$, the directions giving exact equality of the lifted single-loop readings obey $n\cdot V=\alpha$. They form a circle since $\alpha/|V|=1/2+O(\ell^2)$. Can one direction stay on these circles as the arcs shrink? For a fixed $n$ with $n_k=1/2$, the expansion of the three components gives
+$$
+M(J_n-\alpha)=\frac S3(2n_i-n_j)\ell+O_S(\ell^2).
+$$
+The first-order discrepancy vanishes only for $(n_i,n_j)=\pm\sqrt{3/20}(1,2)$. At those directions $n_i V_i+n_j V_j=O(\ell^5)$. Meanwhile $V_k/2=\ell^2/2-\ell^4/12+O(\ell^6)$ and $\alpha=2\arctan(\tan^2(\ell/2))=\ell^2/2+\ell^4/12+O(\ell^6)$. The repeated discrepancy is consequently $-S\ell^2/6+O_S(\ell^3)$. Every fixed direction therefore distinguishes the two signed readings at sufficiently small positive scales, including directions where their limits agree. The gate endpoints and the carried prime count are independent of this fiber calibration.
+
 For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
 
 `CERT` The positive excess before the first prime can change sign when the gain is increased. Keep the same two native half-turn words and fix the rational input $t=5/6$. Now $\cos\ell=11/61$, the leg delay is $u=10g/\sqrt{61}$ and the direct delay is $ku$ with $k=\sqrt{72/61}$. The paths, their logarithmic times, and their reference Hopf transport all stay fixed as the detector gain $g$ varies. In particular the signed integral above satisfies $1.26329<J<1.26330$ throughout.
