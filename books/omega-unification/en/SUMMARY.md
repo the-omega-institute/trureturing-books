@@ -55,6 +55,7 @@
 - [Chapter 13 The 529-Triangle Dual-Clock Action, the Winding Ladder, and the Joint Zero Witness](ch13-winding-ladder-and-joint-vacuum.md)
 - [Chapter 14 The 624 Internal Channels, Local Memory Rank, and Inverse-Identifiability Limits](ch14-624-channels-and-memory-rank.md)
 - [Chapter 15 The Four-Question Balance Sheet, Five Structural Tensions, and the Open Roadmap](ch15-unified-verdict-and-open-roadmap.md)
+  - [15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
 
 # Coda and Appendix
 
@@ -64,6 +65,7 @@
   - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
   - [A wall-site source on the nineteen-site Gaussian shell](appendix-a-gaussian-wall-source.md)
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
+  - [Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
   - [Timing the Hopf fiber with native gates](appendix-a-hopf-fiber-clocks.md)
   - [Tangent-plane clocks from two right triangles](appendix-a-two-shape-tangent-clocks.md)
   - [Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)

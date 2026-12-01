@@ -58,6 +58,20 @@ Identify all nodes to a single point. Each gap becomes a circle with its endpoin
 
 If the absolute residual of each comparison is at most $\eta$, the sharp bound still has a geometric description. Give each circular arc cost $L$ times its length and join each compared pair of nodes by a bidirectional edge of cost $\eta$. Write $d$ for shortest-path distance with these costs. Every admissible reading satisfies $|h(u)-h(v)|\le d(u,v)$. Conversely, choose an endpoint $u_*$ of a diameter. The function $h(v)=C+d(u_*,v)$ satisfies every rate and comparison constraint and is positive for $C>0$. Hence half the diameter in this distance is the worst error from the best constant. This conclusion requires an independent calibration of $L$.
 
+## Fitting the logarithmic clock on a finite band {#ou-clock-free-finite-calibration}
+
+`ARGUED` For spherical right triangles, use $x=-\log\cos a$ so that the direct coordinate is the sum of the two leg coordinates. Suppose the nonnegative reading $f$ on $[0,L]$ has $f(0)=0$ and every pair with $x+y\le L$ obeys the composition defect bound $|f(x+y)-f(x)-f(y)|\le\varepsilon$. When the scale $K\ge0$ can be fitted from the whole band, its best uniform fitting error is
+
+$$
+E_*=\sup_{0<x,y\le L}\frac{|yf(x)-xf(y)|}{x+y}\le\varepsilon.
+$$
+
+The error budget $E$ permits a slope in $[(f(x)-E)/x,(f(x)+E)/x]$ at each $x>0$. All these intervals meet exactly when each lower endpoint is at most every upper endpoint. This gives the displayed formula, with a nonnegative slope because all the upper endpoints are nonnegative.
+
+For any two coordinates $0<x\le y\le L$, let $g$ be their greatest common scale if $y/x$ is rational, and set $g=0$ otherwise. The sharp two-reading bound is $|yf(x)-xf(y)|\le\varepsilon(x+y-2g)$. Write $y=qx+r$. Repeated addition costs at most $q\varepsilon$ for $r>0$, and $(q-1)\varepsilon$ for $r=0$. Replacing the pair by $(r,x)$ gives a weighted cost of $qx\varepsilon=(y-r)\varepsilon$ at each step, with one extra $x\varepsilon$ saved in the terminal step. These costs telescope. In the irrational case the residual tends to zero since the remainders shrink and $0\le f\le f(L)+\varepsilon$.
+
+For $x=mg$, $y=ng$ with coprime $m<n$, take $\alpha g=j/n$ with $mj\equiv-1\bmod n$. The clock $f(z)=\varepsilon(1+2\lfloor\alpha z\rfloor)$ for $z>0$ has the required defect and attains the pair bound. For an irrational ratio, choose $\alpha y$ integral and the fractional part of $\alpha x$ arbitrarily close to one. The resulting pair error approaches its bound. The free-fit constant $\varepsilon$ is also sharp for continuous nondecreasing readings. For $f(z)=\varepsilon\min(z/\delta,1)$ with $0<\delta<L$, the best uniform error is $\varepsilon(L-\delta)/(L+\delta)$, using the readings at $\delta$ and $L$. [Proof and attaining clocks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290914353)
+
 ## Classifying signed readings {#ou-clock-signed-shapes}
 
 `ARGUED` A directed projection such as $F(x,y)=x$ is exactly additive for both right triangles and their mirror orientations. Fix any $R>0$ and let $F$ be real and continuous on the punctured disk $0<r<R$. Impose the composition tests for the isosceles triangle and both mirrored $2:1$ triangles in every orientation and at every scale for which all three displacements lie in the disk. The possible readings are exactly
@@ -141,7 +155,7 @@ $$
 
 The constant term has $h_0=0$. Rational evaluation over even degrees $2\le\ell\le126$ gives the minimum $h_2=3$. For $\ell\ge128$ the preceding circle-integral estimate yields $h_\ell\ge6-(2\sqrt{\pi/2}+8\sqrt\pi)/\sqrt{\ell}>3$. Summation over degrees proves the inequality, and the degree-two harmonic attains the constant. If the root mean square error in the reported timing residuals is at most $\delta$, their reported root mean square plus $\delta$ bounds the true root mean square.
 
-`MODEL` How much directional timing error can a single bit per preparation reveal? Keep the uniform orthogonal frames and the even function $f$ above. Assume a known bound $\operatorname{ess\,sup}f-\operatorname{ess\,inf}f\le W$ with $W>0$. Under the classical RH input, draw one signed zero ordinate $\Gamma$ from the full centered Poisson preparation and use it on both the direct and the broken route of that trial. Draw an exponential gain $Y$ of mean $1$, with frame, ordinate and gain mutually independent. At effective phase scale $\tau>0$ the ideal detector clicks with conditional probability $[1-\cos(Y\tau\Gamma D)]/2$. If the equal legs have radius $r$, the timing scale $r^2$ is included in $\tau$.
+`MODEL` How much directional timing error can a single bit per preparation reveal? Keep the uniform orthogonal frames and the even function $f$ above. Assume a known bound $\operatorname{ess\,sup}f-\operatorname{ess\,inf}f\le W$ with $W>0$. Draw one signed zero ordinate $\Gamma$ from the full centered Poisson preparation and use it on both the direct and the broken route of that trial. Draw an exponential gain $Y$ of mean $1$, with frame, ordinate and gain mutually independent. At effective phase scale $\tau>0$ the ideal detector clicks with conditional probability $[1-\cos(Y\tau\Gamma D)]/2$. If the equal legs have radius $r$, the timing scale $r^2$ is included in $\tau$.
 
 Let $M(x)=\mathbb E[(1+\Gamma^2x^2)^{-1}]$ be the [full-spectrum response to randomized gain](ch03-s04-s02-four-leg-orthogonal-routes.md), and put $\sigma^2=\|f-\bar f\|_2^2$. The overall click probability $q$ per preparation satisfies
 
@@ -152,3 +166,42 @@ $$
 `ARGUED` Integrating over the gain gives conditional click probability $\tau^2\Gamma^2D^2/[2(1+\tau^2\Gamma^2D^2)]$. Since $|D|\le2W$, replacing $D^2$ by $4W^2$ in the denominator gives a lower bound. The frame and the ordinate are independent, and the preceding pathwise estimate gives $\mathbb E D^2\ge3\sigma^2$. The full spectrum has nonzero ordinates, so at every $\tau>0$ the click probability vanishes exactly for clocks that are isotropic almost everywhere.
 
 For example, take a known positive lower bound $\gamma_*\le|\Gamma|$ and set $\tau=(2W\gamma_*)^{-1}$. Then $M(2W\tau)\le1/2$. For clocks with $\sigma\ge W/10$, the click probability is at least $3/1600$. In this ideal detector model the probability of observing no clicks in $2454$ independent preparations is at most $(1-3/1600)^{2454}<1/100$. An isotropic clock has zero click probability. This threshold bounds the miss rate of the proposed experiment. An application requires calibration of gain, dark counts and detection efficiency.
+
+`ARGUED` What else does scanning the effective scale $\tau$ reveal in this ideal one-bit experiment? Put $X=|D|$ and write $q(\tau)$ for the overall click probability above. For $0<s<1$,
+
+$$
+\mathbb E X^s=
+\frac{4\sin(\pi s/2)}{\pi\,\mathbb E|\Gamma|^s}
+\int_0^\infty q(\tau)\,\tau^{-1-s}\,d\tau .
+$$
+
+In the full centered Poisson preparation each ordinate carries weight of order its inverse height squared, and the count of positive ordinates is $O(T\log T)$. Thus the spectral moment is finite and strictly positive in this strip. Substitute the nonnegative conditional click probability, interchange integration and expectation, and change variable to $y=\tau|\Gamma|X$. The constant comes from $\int_0^\infty y^{1-s}/(1+y^2)\,dy=\pi/[2\sin(\pi s/2)]$. The case $X=0$ contributes zero. Independent sampling factors the moment of the product. Since $0\le X\le2W$, its moment is holomorphic in the complex variable $s$ for $\Re s>0$. Exact values on a real open interval determine all positive integer moments. Together with the total mass these determine the distribution of $X$ on its bounded interval. This conclusion uses the entire exact gain curve. Analytic continuation alone gives no stable inversion for noisy data.
+
+The fraction of paths with exactly equal times can also be read at high gain as $\Pr(D=0)=1-2\lim_{\tau\to\infty}q(\tau)$. Each nonzero residual contributes vanishing mean cosine in this limit. Suppose in addition that every nonzero $X$ is at least $h>0$, and $|\Gamma|\ge\gamma_*>0$. At a finite gain put $b=(1+\tau^2\gamma_*^2h^2)^{-1}$ and $m=1-2q(\tau)$. Then $\max\{0,(m-b)/(1-b)\}\le\Pr(D=0)\le m$. This interval follows by bounding the remaining cosine from each nonzero residual in $[0,b]$.
+
+`ARGUED` How accurately can a finite record identify the fraction of paths with exactly equal times? Consider two tangent clocks in the stated model, $T_0(x)=|x|^2$ and $T_\epsilon(x)=|x|^2+\epsilon x_3^2$, with $\epsilon>0$. Both are positive definite, smooth and reversible. On a uniform orthogonal frame $(u,v)$ the first clock has zero residual, and the second has $D=2\epsilon u_3v_3$. This residual is nonzero almost surely, and $|D|\le\epsilon$ since $u_3^2+v_3^2\le1$. The exact-equality fraction changes from $1$ to $0$ under an arbitrarily small perturbation of the clock rate.
+
+Give the ideal one-bit detector at most $N$ independent preparations. Each scale may depend on earlier records, subject to $\tau\le\tau_{\max}$. For $0<s<1$ the total variation distance between the full record laws of these clocks is at most
+
+$$
+\min\!\left\{1,\ \frac{N}{2}(\tau_{\max}\epsilon)^s\mathbb E|\Gamma|^s\right\}.
+$$
+
+Indeed, after averaging the exponential gain, the conditional click probability at $z=\tau|\Gamma D|$ obeys $z^2/[2(1+z^2)]\le z^s/2$. Couple the random choices of both experiments until the first click. The flat clock always gives a blank record. Even with adaptive changes of scale the chance that the records diverge is bounded by the sum of at most $N$ such bounds. Here the record includes the chosen scale, the click and optionally the frame label. Each preparation uses a fresh independent gain and ordinate. Taking $\epsilon$ small makes the record laws arbitrarily close. With equal priors, every test then has mean error at least arbitrarily close to $1/2$. Uniform inference of the exact-equality fraction at fixed sample count and maximum gain requires further control on nonzero residuals, or a timing tolerance can be specified instead.
+
+`ARGUED` For the quadratic clock above, the full zero spectrum gives a sample scale for detection. Fix the effective scale $\tau>0$, write $t=\tau\epsilon$, and use dimensionless phase units. Put $F(z)=\mathbb E\cos(z\Gamma)$ and let $c=\lim_{z\to0}(1-F(z))/(|z|\log(1/|z|))>0$ be the [cusp coefficient of the centered Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). The click probability per preparation satisfies
+
+$$
+q_\epsilon\sim\frac{2c}{3\pi}\,t\log(1/t)\qquad(t\downarrow0).
+$$
+
+Put $B=2|u_3v_3|$, so $q_\epsilon=\mathbb E[1-F(tYB)]/2$. The third row of a uniform frame is uniform on the sphere, and we can write $u_3=\sin\theta\cos\phi,\ v_3=\sin\theta\sin\phi$. Thus $\mathbb E B=\mathbb E\sin^2\theta\,\mathbb E|\sin(2\phi)|=4/(3\pi)$, while $\mathbb E Y=1$. On $Y\le t^{-1/2}$ the relative error in the cusp expansion tends uniformly to zero. The moment $\mathbb E[YB|\log(YB)|]$ is finite, with the integrand defined by continuity at zero. The remaining exponential tail contributes at most $e^{-t^{-1/2}}$ to the click probability. Averaging the cusp gives the displayed coefficient.
+
+For $0<\alpha<1$, distinguish the two specified simple hypotheses by declaring anisotropy at the first click. The minimum number of independent preparations for this rule to attain a miss rate at most $\alpha$ satisfies
+
+$$
+N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
+\sim\frac{3\pi\log(1/\alpha)}{2c\,t\log(1/t)}.
+$$
+
+This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.

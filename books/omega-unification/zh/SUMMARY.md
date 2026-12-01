@@ -55,6 +55,7 @@
 - [第十三章 五百二十九面双钟作用、绕数阶梯与联合零点见证](ch13-winding-ladder-and-joint-vacuum.md)
 - [第十四章 六百二十四内部通道、局部记忆秩与反演辨识极限](ch14-624-channels-and-memory-rank.md)
 - [第十五章 四问全景总账、五重结构张力与第一性原理未解路线](ch15-unified-verdict-and-open-roadmap.md)
+  - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
 
 # 终章与附录
 
@@ -64,6 +65,7 @@
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
   - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
+  - [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
   - [霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
   - [两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
   - [谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)

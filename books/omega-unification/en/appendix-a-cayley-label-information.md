@@ -62,7 +62,7 @@ Hold the first label fixed and compare second labels $A,B$. Their centers are $t
 
 ### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
 
-`ARGUED` Under the classical RH input, let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:
+`ARGUED` Let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:
 
 $$
 \left\{\frac{x'-x}{y-y'}: x,x',y,y'\in S,\ y\ne y'\right\}\cap(0,1).
@@ -71,3 +71,15 @@ $$
 The set is countable because equality of two distinct readings forces the indicated ratio. It is also dense. For positive half-angles $u,v$ set $t=u/v$. Both $(u,-v)$ and $(-u,v)$ then give $0$. For any target gain $t_0\in(0,1)$, choose zeros near heights $T$ and $T/t_0$ tending to infinity, with the ratio of each chosen ordinate to its target height tending to $1$. The Riemann–von Mangoldt counting asymptotic permits these choices. For every fixed $\delta>0$ there is a zero between $T$ and $(1+\delta)T$ for all sufficiently large $T$. Since $\arctan(1/(2\gamma))\sim1/(2\gamma)$, the ratio of the smaller to the larger half-angle approaches $t_0$. Every gain interval of positive width thus contains a gain with an actual collision.
 
 Fix an exact gain outside this exceptional set. The reading of any specified ordered pair of nonzero half-angles has positive distance from all competing readings. The pair is isolated in the compact set $S^2$. Removing it leaves a compact set, whose image under the continuous injective reading map is compact and excludes the target reading. For finitely many specified pairs of nonzero labels one can take the minimum of their individual gaps. Across the full spectrum that margin falls to zero. Fix $X$ and take two distinct values of $Y$ simultaneously tending to zero. The labels here identify distinct signed ordinates. Multiplicity at the same ordinate is included in its weight.
+
+`ARGUED` Which explicit gain keeps the ordered readings of the first two conjugate pairs distinguishable in the full spectrum? In the half-angle calibration above put $a_n=\arctan(1/(2\gamma_n))$, numbering positive ordinates in increasing order and assigning signed labels $\pm a_n$. Write $a=a_1,\ b=a_2,\ d=b-a_3$. For $0.060\le g\le0.061$ the least angular distance from any of the $16$ targets $X+gY$, with $X,Y\in\{\pm a,\pm b\}$, to a different ordered label pair anywhere in the spectrum is
+
+$$
+D(g)=\min\{gd,\ d-g(a+b)\}.
+$$
+
+All phase differences have magnitude below $\pi$. With the first label fixed, the smallest second-slot gap occurs between $b,a_3$. If the first label changes, simultaneous sign reversal lets us take its target value positive. Apart from $b\to a_3$, the first slot changes by at least $\min(a-b,b-a_4)$. The second slot can compensate by at most $2ga$, leaving more than $0.003$. For $b\to a_3$, moving the second slot from $-a$ to $a$ leaves an absolute difference $2ga-d>0.00045$. All other changes can compensate by at most $g(a+b)$, attained by $(b,-a)$ and $(a_3,b)$. Keeping the first slot at $a$ and moving the second slot from $b$ to $a_3$ attains $gd$.
+
+`CERT` Enclose the first four tabulated ordinates $14.134725142,21.022039639,25.010857580,30.424876126$ with half-width $0.000000003$ and apply the alternating arctangent series at each endpoint. For $g=0.0602476$ this gives $D(g)>0.0002284241$ radians. Angular error below $0.00011421205$ therefore permits nearest-signature identification of all $16$ targets against the full spectrum. Labels distinguish signed ordinate values. [Tabulated zero heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+Within the stated gain interval the greatest margin occurs at $g=d/(a+b+d)$. The finite-label setting $g=1/2$ has a different limit. Target $(X,-X)$ reads $X/2$, and the readings of $(a_n,X)$ tend to the same value as $n$ increases. These four targets have zero isolation margin in the full spectrum.
