@@ -809,3 +809,31 @@ At that scale, the critical-line $k$-coordinate secant bound gives $\|D\|_\infty
 For $0<\epsilon\le2/9$, let $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$ and $d_\epsilon=4t_\epsilon/(1+t_\epsilon)$. The top pair at separation $Hd_\epsilon$ can share a report at any scale because its best distance equals $2\epsilon$. Choosing the optimal scale for $d_\epsilon$ excludes any larger separation within the compact set of heights compatible with each report. Its extreme midpoint attains worst-case error $Hd_\epsilon/2$. At zero noise the height is identified exactly. When $\epsilon\ge2/9$, the two band endpoints can share a report at every scale, and returning the band center attains error $H/2$. [Continuous-height derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
 
 [Actual arc-body registration and tangent transport](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) continues the geometric construction and its exact normal clock.
+
+## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
+
+See [The global rational projective reflection of the minimal arc body](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection).
+
+### Boundary registration and native stationary observations {#ou-boundary-native-observation}
+
+See [Boundary registration and native stationary observations](appendix-a-actual-body-transport.md#ou-boundary-native-observation).
+
+### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
+
+See [Geometric reflection and native path pairings](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection).
+
+## The actual boundary transport of a short orthogonal pair {#ou-actual-body-holonomy}
+
+See [The actual boundary transport of a short orthogonal pair](appendix-a-actual-body-transport.md#ou-actual-body-holonomy).
+
+## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor}
+
+See [Bilateral rational rotors for the actual normal connection](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor).
+
+## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
+
+See [Exact right-join normal clocks on actual arc paths](appendix-a-actual-body-transport.md#ou-body-normal-right-join).
+
+## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
+
+See [The Gram determinant measures direct and folded tangent transport](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit).
