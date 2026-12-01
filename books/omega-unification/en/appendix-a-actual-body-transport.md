@@ -441,6 +441,14 @@ $N_0(t)$ depends only on durations, so averaging gives the product marginal at e
 This does not make the epoch-started experiment a stationary suspension:
 its initial age is zero surely, whereas stationary phase has zero probability of age zero.
 
+The [ordinary elapsed-time reversal and full-ray OS test](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-holding-reflection-detail)
+distinguish these stationary source-holding preparations precisely: reversal invariance requires component probability
+supported on $\mathcal E$, whereas every stipulated component mixture has a negative pairing in its complete-ray cylinder algebra.
+Consequently, an OS-positive target theory admits no intertwiner that preserves this preparation probability,
+the actual clock and ordinary time reflection, and pulls back its observable algebra onto all complete-ray cylinders:
+such a pullback would preserve the strictly negative pairing.
+This constraint concerns the full stated contract; coarser observations and geometric reflection $F$ require their own tests.
+
 ### Complete future prediction at a source-holding cut {#ou-native-raw-cut-prediction}
 
 `ARGUED` Under this raw-clock convention, what information predicts the complete future?
