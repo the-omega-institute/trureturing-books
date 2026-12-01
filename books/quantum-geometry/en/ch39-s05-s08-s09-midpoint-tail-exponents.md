@@ -195,6 +195,48 @@ $$
 
 uniformly in $s\ge0$ as $M\to\infty$. Every finite chain has strictly positive entropy at its physical midpoint. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
+**The minimum after removing the parity contribution.** On a half of odd length, chiral symmetry forces one entanglement eigenvalue to be $1/2$. Remove its contribution and write $F_s(n)=E_s(n)-(n\bmod2)\log2$. Among all actual chains of half-length $n\ge2$, at every fixed $0<\rho<1$ the minimum of $F_s(n)$ is attained precisely by the six-site bond word $CABAC$. If $d>1$ is the unique root above one of $(d^2-1)(d+\rho)=\rho^4d$, put
+
+$$
+ z_*=\frac{\rho^5 d}{(1+d^2)(d+\rho)^2+\rho^4d^2},\qquad
+ \varphi(z)=h\bigl((1-\sqrt{1-z^2})/2\bigr).
+$$
+
+The minimum is $2\varphi(z_*)$. At $\rho=1/2$ it is about $0.000275435$ nats. As $\rho\downarrow0$ it is asymptotic to $(5/4)\rho^{10}\log(1/\rho)$. For each fixed ratio the chains with $n\ge4$ stay a positive distance above this value.
+
+Center the cut at $0\mid1$, let $Q$ project onto the left half, and set $Z=Q\operatorname{sgn}(H)(1-Q)$. The even path is invertible because its perfect matching has nonzero hoppings. The left compression of the sign has only its two off-diagonal parity blocks, $B$ and $B^*$. The paired eigenvalues $\pm s_j(B)$ contribute $2h((1-s_j(B))/2)$ each pair, and the extra zero for odd $n$ contributes $\log2$. On the left parity containing site $-1$ there are $\lfloor n/2\rfloor$ sites. The corresponding cross block $Z_-$ satisfies $Z_-Z_-^*=I-B^*B$ with $B$ defined from this parity to the other. Thus $F_s(n)=2\sum_j\varphi(s_j(Z_-))\ge2\varphi(|Z_{-1,2}|)$. When $n=3$ this parity cross block is one by one and equality holds.
+
+Denote the five successive hoppings nearest the cut by $D,B_1,A,C_1,G$, with $A$ crossing the cut. For $n=2$ put the two absent outer hoppings equal to zero. Delete sites $0,1$. At spectral parameter $it$, $t>0$, write $iu$ and $iv$ for the endpoint diagonal entries of the two tail resolvents. Their symmetric spectral measures give $u=t\mathbb E[(t^2+\lambda^2)^{-1}]$ and the same formula for $v$. Jensen's inequality and the second moments $D^2,G^2$ give $t/u\le t^2+D^2$, $t/v\le t^2+G^2$. Schur complementation at the two deleted sites gives
+
+$$
+ -\operatorname{Re}(H-it)^{-1}_{-1,2}=
+ \frac{A B_1 C_1}{(t/u+B_1^2)(t/v+C_1^2)+ A^2/(uv)} .
+$$
+
+This entry has fixed sign. Its integral times $2/\pi$ is $|Z_{-1,2}|$. For $w=t^2$ it is bounded below by $w A B_1 C_1/P(w)$, where
+
+$$
+ P(w)=w(w+D^2+B_1^2)(w+G^2+C_1^2)+A^2(w+D^2)(w+G^2).
+$$
+
+On a six-site chain the two tails are dimers, so both Jensen bounds are equalities.
+
+The length-five factors of the word, up to reversal, are $AABAC,ABAAB,ABABA,ABACA,BABAC,BACAB,CABAC$. Indeed $W=R(C)R(W)$, each image has length at least seven, begins with $ABAC$ and ends with $CABA$. Read five consecutive letters within the three images or across the junction $CABAABAC$. In particular $CABAC$ occurs (at bond $23$, indexing from zero). For $n=2$ one can extend the three observed letters to such a factor and use positive outer hoppings in the denominator, strictly weakening the lower bound. The initial length-three prefix $ABA$ also occurs at the center of $CABAC$.
+
+To compare the denominators, write $(d_1,b,a,c,g)$ for the hopping exponents of a factor in powers of $\rho$ and put $l=5-a-b-c$. In $\rho^5P(w)/(A B_1 C_1)$ the exponent lists of the coefficients of $w^3,w^2,w,1$ are respectively
+
+$$
+ (l),\quad l+2(d_1,b,a,c,g),\quad
+ l+2(d_1+g,d_1+c,b+g,b+c,a+d_1,a+g),\quad
+ (l+2(a+d_1+g)).
+$$
+
+For $CABAC$ the four sorted lists are $(0),(0,0,2,4,4),(0,2,2,4,4,8),(2)$. Substituting the other six displayed words gives lists coordinatewise greater than or equal to these, with at least one strict coordinate in each word. For example $BABAC$ gives $(0),(0,0,2,4,4),(2,2,4,4,6,8),(4)$. Since $0<\rho<1$, the denominator divided by $A B_1 C_1$ is largest for $CABAC$ at every $w>0$. Thus the six-site $CABAC$ entry gives the sharp lower bound.
+
+For $n\ge4$ each tail contains at least three sites. At its endpoint the variance of $\lambda^2$ is the squared product of the first two hoppings from that endpoint, at least $\rho^8$, because $H_{\rm tail}^2$ maps that coordinate to itself and the site two steps away. The support of $\lambda^2$ lies in $[0,4]$. On $1\le t\le2$, Taylor's inequality for $(t^2+x)^{-1}$ strengthens Jensen by at least $\rho^8/(t^2+4)^3$ in $u/t$ and $v/t$. The Schur denominator increases strictly with $t/u,t/v$. By continuity on this compact $t$-interval and the finite set of local hopping words the integrated lower bound improves by a positive amount depending only on $\rho$. This separates all longer chains and proves the equality classification.
+
+On the minimizing word, reflection splits $H$ into three-site blocks $H_\pm$ with off-diagonal entries $1,\rho^2$ and final diagonal entry $\pm\rho$. With $J=\operatorname{diag}(1,-1,1)$ one has $H_-=-JH_+J$. The determinant of $H_+$ is $-\rho$ and its leading two-site submatrix has eigenvalues $\pm1$, so it has exactly one negative eigenvalue $-d$. Its eigenvector is proportional to $(1,-d,d\rho^2/(d+\rho))$ and the eigenvalue equation gives the cubic above. The function $(d^2-1)(1+\rho/d)$ increases strictly from zero for $d\ge1$. The left sign compression is $(\operatorname{sgn}H_+-J\operatorname{sgn}H_+J)/2$. For the normalized negative eigenvector $v$, $\operatorname{sgn}H_+=I-2vv^*$. The parity cross singular value is therefore $|1-2|v_2|^2|$, with $v_2$ the middle coordinate. Substituting the vector and cubic gives $z_*$. Finally $d\to1$, so $z_*\sim\rho^5/2$. Since $2\varphi(z)=z^2\log(1/z)+O(z^2)$, the stated asymptotic follows.
+
 **Entropy cost of splitting a component.** For $M\le n<2M$ put $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The midpoint belongs to a complete level-$K$ tile whose two neighbors also lie in the actual chain. Let $V$ count steps of the $K$-step address at which the selected bond survives detachment of the $A$ attachments of the $C$ dimers. At such a step the fine-grid cut splits a component. There are constants $g_\rho>0$ and $C_\rho<\infty$ such that
 
 $$
