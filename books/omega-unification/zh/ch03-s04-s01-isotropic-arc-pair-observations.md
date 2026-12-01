@@ -60,7 +60,19 @@ $$
 
 把方位偏移 $\pi/4$ 后重读 $(1,2)$ 方差。两路矩阵第一行的横向部分长度相同，均为 $r=\sqrt{1-v_1^2}$，相对转角为 $\phi$。给定方位的平方差是方位两倍角的正弦函数，振幅为 $r^2\sin\phi$。相容门深 $d\ge2$ 时，第二次读数比第一次相差四分之一周期，两项方差差值的欧氏范数为 $r^2\sin\phi/(4\cdot2^d)$。对任意偏移 $\delta$，在最不利方位下，两项绝对差值的较大者等于 $r^2\sin\phi/(4\cdot2^d)$ 乘以 $\sin(\operatorname{dist}(2\delta,\pi\mathbb Z)/2)$，最小值在两个差值函数最接近的零点之间的中点取得。因此偏移 $\pi/4$ 给出这两道标量读数的最优统一闭误差阈值 $\eta<r^2\sin\phi/(8\sqrt2\,2^d)$。将此比较用于实际零点门字时，沿用[六素数门字分布](ch03-s04-poisson-preparations-and-clock-readouts.md)。将比较用于一般极小圆弧，还需标定从路径到输运制备的映射。
 
-**用门读数测量球面超额。** 取两腿 $0<a,b\le\pi/2$ 的球面直角三角形，在同一有向切平面内比较直达与折行输运。两根终端切向的夹角 $E$ 满足 $\tan(E/2)=\tan(a/2)\tan(b/2)$。共同制备把直达切向及其有向单位垂线分别送到 $u=(2,-6,-5,-4)/9$ 与 $v=(5,6,-2,-4)/9$。给两根切向分别施行六符号原生门 $H_s,H_t$，读取跨路内积。若只知道 $0\le E\le\xi<\arctan(1/6)$，这一次读数仍能区分同址与异址，两组可能值的锐间距为 $(\cos\xi-6\sin\xi)/27$。在 $\tan E=1/6$ 处，按负号在前的字典序编号，门 $0,63$ 给出与同址相同的内积。
+**用门读数测量球面超额。** 取两腿 $0<a,b\le\pi/2$ 的球面直角三角形，在同一有向切平面内比较直达与折行输运。两根终端切向的夹角 $E$ 满足 $\tan(E/2)=\tan(a/2)\tan(b/2)$。共同制备把直达切向及其有向单位垂线分别送到 $u=(2,-6,-5,-4)/9$ 与 $v=(5,6,-2,-4)/9$。给两根切向分别施行六符号原生门 $H_s,H_t$，读取跨路内积。若只知道 $0\le E\le\xi<\arctan(1/6)$，这一次读数仍能区分同址与异址，两组可能值的锐间距为 $(\cos\xi-6\sin\xi)/27$。
+
+为什么最早重合的角只取决于一个斜率？对一对异址门，记 $A=1-\langle H_su,H_tu\rangle$，$B=\langle H_su,H_tv\rangle$。倾转角为 $E$ 时，异址读数为 $(1-A)\cos E+B\sin E$，同址读数为 $\cos E$。同时比较许多这样的通道时，最早的碰撞由斜率 $B/A$ 最高处决定。
+
+::: {.theorem #thm-ou-ch03-angular-collision-threshold title="有符号角读数的碰撞阈值" lean="D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold.collision_threshold"}
+给定任意指标族，设每个指标 $i$ 对应实数 $A_i>0,B_i$，且所有 $B_i/A_i$ 有实数上确界 $S$。写 $\theta(s)=\pi/2-\arctan s$，$D_i(E)=(1-A_i)\cos E+B_i\sin E$。在 $0\le E\le\pi$ 内，$D_i(E)<\cos E$ 当且仅当 $E<\theta(B_i/A_i)$，相等当且仅当 $E=\theta(B_i/A_i)$。至少一个指标读数相等的角组成的集合，其下确界为 $\alpha=\theta(S)$。指标 $i$ 在 $\alpha$ 处达到相等当且仅当 $B_i/A_i=S$。若无指标取得 $S$，则所有读数在 $\alpha$ 处仍严格小于参考读数，且对每个 $\epsilon>0$，在 $(\alpha,\alpha+\epsilon)$ 内有实际碰撞角。若 $S>0$，则 $\alpha=\arctan(1/S)$。
+:::
+
+::: proof
+把 $D_i(E)-\cos E$ 乘以正数 $\cos(\arctan(B_i/A_i))$，得到 $A_i\sin(E-\theta(B_i/A_i))$。角差在 $(-\pi,\pi)$ 内，正弦与角差同号。函数 $\theta$ 连续且严格递减，将斜率上确界送到碰撞角下确界。完整证明由 Lean 内核检查。
+:::
+
+在这组门的 $4032$ 对有序异址中，精确枚举得到 $S=6$，共有十对取到它。门对 $(0,63)$ 给出 $A=1/27,B=2/9$，从而实际在 $\arctan(1/6)$ 相碰。[整数枚举与见证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293636363)
 
 将有向垂线的制备改送到 $-v$，保持相同的一对地址，得到两次读数 $D_+,D_-$。同址读数均为 $\cos E$，而对全部异址与 $0\le E\le\pi/2$，两次读数至少有一次偏离 $\cos E$ 达 $5/162$。若没有 $\cos E$ 的几何标定，差值本身在 $E>0$ 时仍可辨别同址，其分辨间距随 $E$ 缩小。也可从坐标切向对出发，共同等权抽取其原生轨道中的有序线对。对同一标架与门对反转有向垂线，以八分体作参考。两边标架和地址律相同、探测增益共用且参考均值为正时，两次读数差的平方均值与参考值之比给出 $M=\sin^2 E$。[盲角、双制备与参考比值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293636363)
 
