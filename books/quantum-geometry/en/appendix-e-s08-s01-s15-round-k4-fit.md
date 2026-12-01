@@ -385,3 +385,59 @@ Finally $e=\pi/2+\arcsin\delta$ and $c_*e<\pi/2$ since $c_*<2/3$. The tangent bo
 **The global maximum.** The cyclic quarter turn $Q$ has $e=\pi/2$ and $R=r_*$. Its ratio is $c_*$. On the compact set of normalized rim triples with $\pi/2\le e\le5\pi/8$, the ratio $R/e$ is continuous. Its maximum is at least $c_*$ because this set contains $Q$. The acute bound in Section E.8.1.15.3 and the strict high-defect bound in Section E.8.1.15.4 show that this maximum is the unrestricted supremum.
 
 If the maximum exceeded $c_*$, or if it equaled $c_*$ at a positive-defect assignment outside the gauge class of $Q$, the preceding bounds and their equality cases would give a global maximizer outside that class with $\pi/2<e<5\pi/8$. As a local maximizer it would have four equal face defects by Section E.8.1.15.5. The proper frame constructed above gives $R<c_*e$ at every such assignment, a contradiction. Thus $C_{\mathrm{SU}(2)}(K_4)=c_*$. Section E.8.1.15.2 gives the larger coefficient $\alpha$ even when the exact edge may be selected after the gains are known. Both coefficients are attained at positive defect exactly on the cyclic quarter-turn gauge class.
+
+## E.8.1.15.7 Tetrahedra sharing one edge {#sec-appe-round-k4-edge-books}
+
+Form $B_m$ from $m$ copies of $K_4$ by identifying the edge $01$ in all of them and keeping their other vertices distinct. Each triangle lies in a single copy, called a page. Let $C_m$ be the supremum of $R/e$ over its positive-defect gain assignments, for the same round metric, maximum triangle defect $e$, and unrestricted vertex potentials. With $q=(\sqrt{17}-1)/8$, $r_p=\arccos q$, and $\alpha=2r_p/\pi$, one has
+
+$$
+ C_1=c_*,\qquad C_m<\alpha\quad(m<\infty),\qquad
+ C_m\uparrow\alpha,\qquad C_m>c_*\quad(m\ge3).
+$$
+
+For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix the common endpoint potentials $x_0=x_1=1$. The single-page pinned bound gives a fit of radius at most $\alpha e$ on each page. Their private potentials combine to give the same bound on $B_m$. Duplicating a page preserves the defect and radius of an assignment, so $C_m$ is nondecreasing.
+
+Three pages already distinguish $C_m$ from $c_*$. Give a page the cyclic rim gains $A=B=C=I$ for a unit imaginary axis $I$. By the quarter-turn optimizer classification, after fixing $x_0=1$ the possible values of $x_1$ at the single-page optimum $r_*=\arccos(1/\sqrt3)$ form exactly the circle
+
+$$
+ \left\{\,1/\sqrt3+\sqrt{2/3}\,J:\ J\in\operatorname{Im}\mathbb H,\ \|J\|=1,\ J\perp I\,\right\}.
+$$
+
+Thus a collection of quarter-turn pages attains radius $r_*$ exactly when their axes lie in a common plane through the origin. Any two axes do. Three independent axes give $R>r_*$ by attainment of the minimum on the compact potential space. All these assignments have $e=\pi/2$.
+
+To prove strictness at $\alpha$ for a finite book, first pin $01$. For $e>0$ any page attaining radius $\alpha e$ must itself have defect $e=\pi/2$ and have quarter-turn rims $A=B=C=I$, by the pinned equality classification. All remaining pages have strict slack. Choose a unit imaginary $T$ parallel to none of the finitely many equality-page axes and move the shared endpoint to $w(\varepsilon)=\exp(\varepsilon T)$. On an equality page the private potentials are $(yI^{-1},z)$. Four edges compare $y$ with $I,-w$ and $z$ with $1,-wI$. The fifth compares $y,z$. Put $\beta=\sqrt{1-2q^2}$. At $\varepsilon=0$ choose
+
+$$
+ y_0=q(I-1)+\beta J,\qquad z_0=q(1-I)+\beta J,
+$$
+
+where $J\perp I$ is unit imaginary. These five cosines are $q$, using $4q^2+q=1$. Choose $J$ so that $T\cdot(J+I\times J)=-\sqrt2\,\|T-(T\cdot I)I\|$ by rotating $J$ in $I^\perp$. Write $Y,Z$ for tangent velocities of $y,z$, and denote their coordinates along $1,I$ by subscripts $0,I$. To give the four center cosines a common derivative $\gamma>0$, prescribe
+
+$$
+ Y_I=Z_0=\gamma,\qquad Y_0=-\gamma-y_0\cdot T,\qquad
+ Z_I=-\gamma-z_0\cdot(TI).
+$$
+
+Their $J$ coordinates can then enforce $Y\perp y_0$ and $Z\perp z_0$ since $\beta>0$. The derivative of $y\cdot z$ is $-2q(4\gamma+y_0\cdot T+z_0\cdot(TI))$. The last two terms sum to $\beta T\cdot(J+I\times J)$, so the derivative is positive for sufficiently small $\gamma$. Moving along the corresponding sphere geodesics raises all five cosines. The shared edge starts at cosine $1$. By finiteness, one sufficiently small $\varepsilon>0$ works on all pages, including those with initial slack. Thus $R/e<\alpha$ at every positive-defect assignment.
+
+This remains strict after taking the supremum for a fixed $m$. For small $e>0$ the pinned midpoint estimate of Section E.8.1.15.2 gives $D\le2\arcsin(\tan(e/2))$ and allows $r=\max\{e/2,(D+e)/3\}$ on each page, so $\limsup_{e\downarrow0}R/e\le2/3<\alpha$ uniformly. On defects bounded away from zero the normalized gains form a compact set. Both $e$ and $R$ are continuous there by the triangle inequality.
+
+For the lower bound as the page count grows, take quarter-turn pages whose axis lines form a $\theta$-net in the real projective plane. For a fixed endpoint $w=x_1$ let $v=d(1,w)$, the error on the shared edge. Suppose $v<r_p$. First consider $w'=\cos v\pm I\sin v$ aligned with a page axis. The sums of the two center pairs are $I-w'$ and $1-w'I$, and they point in opposite directions since $\cos v>0$. The norms $a,b$ of the half-sums have squares $(1\mp\sin v)/2,(1\pm\sin v)/2$, so $a^2+b^2=1$ and $2ab=c=\cos v$. If all five private edge cosines are at least $u>0$, then the projections of $y,z$ onto those opposite directions are respectively at least $u/a,u/b$. By decomposing along their common line and bounding the transverse inner product,
+
+$$
+ u+\frac{u^2}{ab}\le
+ \sqrt{1-u^2/a^2}\sqrt{1-u^2/b^2},\qquad
+ F(u,c):=4u^2+4cu^3-c^2(1-u^2)\le0 .
+$$
+
+The second inequality follows by squaring. Now $F(q,1)=0$, and $F(q,c)=(1-c)[(1-q^2)(1+c)-4q^3]\ge(1-c)/2$ since $q<2/5$. As $F$ increases in positive $u$, we have $u\le q$. On $0\le u\le q$ its derivative is at most $10q+12q^2<6$. Hence $q-u\ge(1-c)/12\ge\sin^2v/24$. The derivative of $\arccos$ has magnitude at least $1$, so the radius required at $w'$ is at least $r_p+\sin^2v/24$. A nonpositive cosine also gives this bound since $\pi/2-r_p=\arcsin q>1/24$.
+
+Choose a page and sign making its oriented axis differ from that of $w$ by an angle $\phi\le\theta$ (at $v=0$ choose any page). The corresponding $w'$ has $d(w,w')=2\arcsin(\sin v\sin(\phi/2))\le\sin v\,\theta$, by convexity of $\arcsin$. In the two center pairs only $-w,-wI$ change. The triangle inequality therefore bounds the conditional radius at $w$ below by $r_p+\sin^2v/24-\theta\sin v\ge r_p-6\theta^2$. This also holds when $v\ge r_p$ by the shared edge.
+
+A maximal $\theta$-separated set of lines is a $\theta$-net. Its projective disks of radius $\theta/2$ have disjoint interiors, each of area $2\pi(1-\cos(\theta/2))$ in a projective plane of area $2\pi$. Thus for $m\ge4$ we may use $\theta=2\arccos(1-1/m)<\pi/2$ and at most $m$ pages, duplicating a page to reach $m$. Since $e=\pi/2$,
+
+$$
+ 0<\alpha-C_m\le\frac{48}{\pi}\arccos^2(1-1/m)=O(m^{-1}).
+$$
+
+Thus arbitrarily many finite pages force the pinned coefficient as a uniform bound. If countably many pages are allowed, one assignment with dense axis lines has radius exactly $r_p$, by the same comparison with arbitrarily close axes and the pinned upper bound.
