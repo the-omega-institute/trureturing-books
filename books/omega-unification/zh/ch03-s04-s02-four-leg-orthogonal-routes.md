@@ -980,4 +980,8 @@ $$
 
 对于满足 $\tau\sim\lambda(1+\sqrt5)a^2/4$ 的两门相位，上述两种记录数的量级分别为 $1/[a^2\log(1/a)]$ 与 $a^{-4}$。两种方案使用相同的单次谱律，以及上述无背景点击的理想二元探测器，并把几何相位作为额外的时钟输入。
 
-[回到恒速计时与平行输运实验。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+### 首次点击与观测时长 {#ou-first-click-refreshed-zero}
+
+在单探测器模型中，试验之间重抽纵坐标的概率与时延的平方成正比。[单探测器的重抽规则与生存概率估计](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+
+<a id="ou-first-click-log-horizon"></a>观测时长达到对数尺度时，高处零点可能改变首次点击的速率。[单探测器的对数时长推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [回到恒速计时与平行输运实验。](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)

@@ -1,6 +1,65 @@
 # H.1 Regge Stability Regions and Four-Graviton Tests
 
-This appendix develops the confluent readings for the finite rate model of [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), then continues the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization) for local parameter rectangles, the full momentum zone, and the zero-shift band.
+The opening section establishes the rank of the bare four-dimensional Regge kinetic Hessian, constructs its spectrally rotated Gaussian covariance, and gives a finite-support vector witness against diagonal site-reflection positivity. The appendix then develops the confluent readings for the finite rate model of [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), then continues the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization) for local parameter rectangles, the full momentum zone, and the zero-shift band.
+
+## The spectrally rotated Gaussian and site reflection on the bare four-dimensional lattice {#ou-regge-infinite-gaussian-reflection}
+
+On the flat chain triangulation with $g=I-\mathbf1\mathbf1^{\mathsf T}/5$, set $H=D_q^2(S_R/\sqrt5)$ for the fifteen squared-edge coordinates $q$, where $S_R=\sum_h A_h\delta_h$, and put $K=-H$. The spectral-rotation prescription (`MODEL`) takes $C=|K|^+$ in the standard Euclidean inner product on the original edge coordinates. This assigns zero covariance on the kernel and $1/|\lambda|$ on each eigendirection with $\lambda\ne0$.
+
+**Rank and inertia on the momentum torus.** Use the basepoint Fourier convention, with the phase assigned at the starting vertex of each edge. Put $z_i=e^{ik_i}$ and $Z=\prod_i z_i$. Delete the four single-coordinate edges from the rows and columns of $H$ and multiply every entry of the remaining eleven-dimensional block by $240Z$. `NUM` Assembling the normalized simplex Hessian over the $24$ step orderings and performing fraction-free elimination gives the determinant
+
+$$
+4458050224128\,Z^7\prod_i(z_i-1)^2P(z).
+$$
+
+`NUM` The integer polynomial $P$ has $781$ terms and degree six in each variable. Set $p=Z^{-3}P$, substitute the half-angles $z_i=(1+iu_i)/(1-iu_i)$ and multiply by $\prod_i(1+u_i^2)^3$. The real polynomial obtained has lowest homogeneous term $2160000[\sum_i u_i^2+(\sum_i u_i)^2]^2$. Order the $|u_i|$ and express them as cumulative sums of nonnegative gaps. Up to simultaneous sign reversal there are eight sign patterns. Subdivide the $+++-$ case according to the order of the first and last gaps. In each resulting chart all nonzero coefficients are positive and each pure fourth power of a gap occurs. When a coordinate has $z_i=-1$, take the coefficient of degree six in the corresponding $u_i$ for each such coordinate. Every boundary chart has positive constant term. Hence $p$ is strictly positive at each nontrivial character and $p\asymp|k|^4$ near the origin. The discussion snapshot with SHA-256 `b947a11b98dc4223cc8e3dca13ab3bc44c518fec3c2bf37e4b414c7347f82756` contains the exact replay in `determinant()` and `charts()`. [Determinant and half-angle replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159) · [Pinned simplex Hessian, `canonical()`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py#L11-L41)
+
+`ARGUED` Write $G$ for the four-column vertex-displacement symbol, whose image lies in the kernel of $H$. Where all singleton phases differ from one, the eleven-dimensional minor above is nonzero. Taking the eleventh exterior power shows that the principal minor complementary to any four edge rows $I$ is the same positive constant times $p|\det G_I|^2$. Continuity extends this identity to the whole torus. At a nontrivial character a nonneutral singleton and its pairs with each neutral singleton, together with the other nonneutral singletons, measure all four displacement components. At least one minor is then nonzero, and the kernel is precisely the four-dimensional displacement space. `NUM` At $z=(-1,-1,-1,-1)$ the nonzero eigenvalues of $240K$ are $240,96,144$ with multiplicities $4,2,3$, and $48\pm48\sqrt{10}$. Direct evaluation at the origin gives $(5,0,10)$. `ARGUED` The punctured four-dimensional torus is connected, so the inertia in positive, negative and zero order is $(10,1,4)$ at all nonzero momenta.
+
+`ARGUED` Summing the principal minors gives the absolute product of the eleven nonzero eigenvalues as a positive constant times $p\det(G^*G)$. As $k\to0$, the limiting rows of $G/|k|$ along each direction are proportional to $(e\cdot\widehat k)e^{\mathsf T}$ for edge steps $e$. The same singleton and pair argument gives full column rank in every direction. Compactness of the unit sphere gives $\det(G^*G)\asymp|k|^8$ uniformly. In the edge-midpoint Fourier convention inversion gives $K(k)=K(0)+O(|k|^2)$. Five eigenvalues stay bounded away from zero, and each of the other six nonzero eigenvalues has absolute value $O(|k|^2)$. Since the product of their absolute values is comparable to $|k|^{12}$, each also has a lower bound proportional to $|k|^2$. The positive semidefinite symbol $C$ is continuous off the origin, and its $O(|k|^{-2})$ upper bound near the origin is integrable in four dimensions. Fourier inversion therefore gives a real translation-invariant Gaussian covariance on the infinite lattice with finite variance for each local edge.
+
+**A source supported strictly at positive time.** Write $T_a$ for translation and $D_a=T_a-I$. Use the lattice site reflection $\Theta x=-(13)(24)x$. It maps both endpoints of an unoriented edge and reindexes the resulting edge by its positive step. For coordinate steps $a=e_i,b=e_j$, write $\mathcal L_{ij}=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$ for the local hinge reading of the squared-edge perturbations. Substitution of a vertex displacement $h_e=2D_e\langle e,\xi\rangle_g$ gives zero. Take
+
+$$
+A=T_{e_1}(\mathcal L_{13}-\mathcal L_{14}+\mathcal L_{23}-\mathcal L_{24}),
+\qquad B=T_{4(e_1+e_3)}\Theta A,\qquad F=A-B .
+$$
+
+`ARGUED` In diagonal time $n=\sum_i x_i$, all edge endpoints of $A,B$ lie in $1\le n\le5$ and $3\le n\le7$, respectively. On the time circle $z_1=z_2=iX,\ z_3=z_4=-iX$ with $X=e^{it}$, the signs of $A$ and $\Theta A$ under the two permutations $(12),(34)$ are $(+,-)$ and $(-,+)$, respectively. The diagonal terms in the reflection pairing vanish, and the cross term is the ordinary autocorrelation at a separation of eight time layers. The vector block is positive modulo displacements, so the spectrally rotated covariance on this conserved projection is the inverse there. `NUM` The projected spectral density has even part under $X\mapsto-X$ given by
+
+$$
+S_{\rm even}(X)=\frac{40(2X^8+33X^6+170X^4+33X^2+2)}
+{(X^2+4)(4X^2+1)(X^4+7X^2+1)} .
+$$
+
+`NUM` With time average $dt/(2\pi)$, the eighth coefficient is the sum of the residues of $X^7S_{\rm even}(X)$ at $\pm i/2$ and $\pm i(3-\sqrt5)/2$, exactly $1263375/64-8828\sqrt5>0$. For this normalization the reflection average for $F$ on the circle is $-2(1263375/64-8828\sqrt5)\approx-0.45253926$. The same discussion snapshot gives the residue replay in `calc()` and `verify()`. [Local hinge rows](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058) · [Residue replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159) · [Pinned vector-sector stencil and basis](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py#L44-L97)
+
+`ARGUED` This circle avoids zero momentum. Its spatial character is real and fixed by $\Theta x=-(13)(24)x$. Continuity keeps the real part of the time average negative in a spatial neighborhood. Choose a nonzero real, even and reflection-invariant smooth filter supported there. Its squared modulus weights the reflection average, leaving a strictly negative integral. Implement the filter with translations at $n=0$ and truncate its absolutely summable coefficients on a finite reflection-invariant set. Finite local variance and Cauchy–Schwarz give convergence of the reflection pairing under truncation. Some finite spatial radius therefore suffices, with all endpoints in the seven strictly positive layers and with the displacement identity preserved.
+
+### Interval calculation for the two site reflections {#ou-regge-double-reflection-interval-replay}
+
+`ARGUED` By Appendix A the full covariance is continuous off zero, and the $s=\pi/4$ time circle avoids zero. The double-even block is invariant under the full Hessian on this circle, so the restriction of the full spectral covariance agrees with the reduced covariance above. Here $f=T_{e_1}f_1$ is the pinned probe $f_1$ translated by $e_1$. Write $P=(12)(34)$, $\Theta_1=-(13)(24)$, and $\Theta_2=-(14)(23)$. Then $\Theta_2=P\Theta_1=\Theta_1P$. Since $P$ fixes the momenta and the projected symbol of $f$ on the circle, the two reflected symbols agree there. `NUM` The replay below uses the translated probe with normalization $dt/(2\pi)$. Arb arithmetic at $3200$ nodes gives a trapezoid error below $0.000972$ for the spectral correction. The reflected time average of $f$ is below $-0.100$ for both reflections, so the average for $J$ is below $-0.400$. `ARGUED` The strict negative sign persists in an open transverse neighborhood, including an interval around $s=\pi/4$. Using a spatial filter invariant under both reflections and taking a sufficiently large finite truncation gives a real, finite-support conserved source with all edge endpoints in $1\le n\le3$ and a strictly negative pairing under both reflections. [Definition of $f_1$](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py#L392) · [Interval method](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py) · [Full-lattice covariance](appendix-a-regge-stability.md#ou-regge-infinite-gaussian-reflection)
+
+Run the following in the directory containing the pinned interval script and its sibling replay modules. It recomputes the rational base separately for each reflection and uses a strip half-width of $1/250$.
+
+```python
+from runpy import run_path
+
+r = run_path("ch39-regge-plus-sector-infinite-volume-reflection.py")
+K, Gd, W, _, _ = r["PS"]["symbols"]()
+ex = r["Exact"](K, Gd, W)
+f = [((n + 1, m + 1), mask, r["Fr"](int(c.p), int(c.q)))
+     for (n, m), mask, c in r["PS"]["F1"]]
+s = r["fmpq"](1, 4)
+Y = r["acb"].exp_pi_i(r["acb"](s))
+wits = [ex.witness(f, r["theta"](f, pi)) for pi in r["SITE_REFL"]]
+base = [r["Trace"](ex, w, Y).integral("base") for w in wits]
+results, _, _ = r["spectral_block"](
+    ex, wits, s, r["arb"](r["fmpq"](1, 250)), 3200, [], None, None, base)
+for result in results:
+    assert result["err"] < r["arb"]("0.000972")
+    assert result["Einf"] < r["arb"]("-0.100")
+```
 
 ## Seven volume readings with a common rate marginal {#sec-ou-appa-regge-seven-reading-bound}
 
@@ -310,6 +369,110 @@ $$
 
 The hard selection $Q=\pm1$ gives the two opposite registrations. This identifies one measurable relative sign datum sufficient for all the signed seam channels under the stated projective calibration. The seam transport contrast and joint weight specify the interaction. Neither marginal nor the projective arc geometry determines its coefficient.
 
+## Newtonian calibration and the scalar monopole {#ou-regge-lens-monopole}
+
+**What does a light ray measure?** `ARGUED` Assume one unscreened, universally coupled metric in the Lorentzian weak-field regime with signature $(-,+,+,+)$. In the three-to-one bare Gaussian the pole between conserved stresses has numerator proportional to $T:S-c\,\operatorname{tr}T\operatorname{tr}S$ with $c=1/6$. Einstein exchange has $c=1/2$. For a static unit dust source $T^{00}=1$ and all other components vanish. The corresponding metric perturbation is proportional, up to gauge, to $T_{\mu\nu}-c\,\eta_{\mu\nu}\operatorname{tr}T$. The time-time coefficient is $1-c$ and each spatial diagonal coefficient is $c$. In isotropic coordinates the PPN parameter is consequently $\gamma=c/(1-c)=1/5$. Dust–dust exchange changes from $1/2$ to $5/6$ at the same overall coupling. A null ray with unit energy has traceless stress $\ell^\mu\ell^\nu$, so its exchange with the same dust retains coefficient one. At fixed Newtonian acceleration the lensing ratio is therefore $(1/2)/(5/6)=3/5$. Equivalently, for impact parameter $b$ (the shortest distance from the source to the undeflected ray) and units with light speed one the first-order deflection is $2(1+\gamma)G_NM/b$. [Conserved-stress curvature pole](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296371675) · [B. Bertotti, L. Iess, and P. Tortora, *A test of general relativity using radio links with the Cassini spacecraft* (2003), abstract](https://doi.org/10.1038/nature01997)
+
+**Can a local stress improvement remove the additional pole?** `ARGUED` Consider the elastic symmetric stress vertex of an isolated massive spin-zero particle of mass $m$, with no preferred background tensors. Put $q=p'-p$, $P=(p'+p)/2$ on the equal-mass shell, so $P\cdot q=0$ and $P^2=-m^2-q^2/4$. Assume Lorentz covariance, conservation, form factors analytic at $q^2=0$, and the translation-charge normalization for relativistically normalized one-particle states. The symmetric tensors built from $P,q,\eta$ are $P^\mu P^\nu$, $q^\mu q^\nu$, $\eta^{\mu\nu}$ and $P^{(\mu}q^{\nu)}$. At nonzero spacelike transfer conservation eliminates the mixed term and fixes the metric coefficient in terms of the double-transfer coefficient. Analyticity gives
+
+$$
+T^{\mu\nu}=A(q^2)P^\mu P^\nu+
+ B(q^2)(q^\mu q^\nu-\eta^{\mu\nu}q^2),\qquad A(0)=2 .
+$$
+
+The trace is $A(q^2)P^2-3q^2B(q^2)$ and tends to $-2m^2$. Thus the extra scalar term proportional to $\operatorname{tr}T\operatorname{tr}S/q^2$ retains its long-range residue for two massive probes. Changing analytic form factors at higher order changes the regular part of the exchange. Canceling a nonzero forward trace through the improvement term would require a singular form factor or a change in the specified monopole coupling.
+
+**An edge variation of the free affine radial mode.** `ARGUED` Use a piecewise affine Higgs field with the identity gauge connection and zero hinge coupling. At its constant broken minimum choose one real radial fluctuation. In units of the lattice spacing let $\mu^2>0$ be its quadratic mass divided by the kinetic normalization, removing the common field and flat cell-volume factors. At fixed flat geometry use the translation-invariant continuation of the local chain-simplex action. A mode depending only on $x_1$ has vertex values proportional to $z^n$ on successive coordinate layers. Its affine interpolant across the unit cell is $1-x_1+zx_1$ up to the common layer factor, since it agrees at every chain vertex. Thus integration over all simplices amounts to integration over $0\le x_1\le1$. On the unit circle conjugation sends $z$ to $z^{-1}$. With $g=I-\mathbf1\mathbf1^{\mathsf T}/5$ we have $g^{11}=2$. The stiffness and consistent mass symbols are $K=2(2-y)$ and $M=(4+y)/6$, where $y=z+z^{-1}$. The latter follows by integrating the squared modulus of the interpolant. A uniform conformal variation $g\mapsto e^{2\sigma}g$ scales the gradient and mass terms differently, giving inverse symbol
+
+$$
+D_\sigma(y)=e^{2\sigma}2(2-y)+e^{4\sigma}\mu^2(4+y)/6 .
+$$
+
+For $0<\mu^2<12$ the analytically continued free pole $D_0(y_*)=0$ satisfies $y_*=(24+4\mu^2)/(12-\mu^2)>2$. At that pole the forward conformal vertex is $\partial_\sigma D_\sigma(y_*)|_0=2\mu^2M(y_*)=24\mu^2/(12-\mu^2)>0$. This tests one massive mode on the flat identity-connection background. Establishing a physical one-particle state after continuing the interacting lattice theory, its coupling relative to the photon, and the persistence of the same pole at solar-system distances requires additional dynamics. [Model context in Chapter 11](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors) · [Pinned Higgs model reference](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/%E7%A0%B4%E7%BC%BA%E5%B8%8C%E6%A0%BC%E6%96%AF%E5%8A%BF%E4%BD%BF%E6%9C%89%E9%99%90Regge%E9%85%8D%E5%88%86%E5%87%BD%E6%95%B0%E5%87%BA%E7%8E%B0%E4%B8%A5%E6%A0%BC%E4%BD%93%E7%A7%AF%E9%98%88%E5%80%BC.md) · [Exact pole and edge-variation calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296683172)
+
+### Light bending with a positive spin spectrum {#ou-regge-spectrum-lensing}
+
+`ARGUED` Work in four-dimensional linearized metric gravity around a static point source. All probes couple universally to the same unscreened conserved-stress vertex, and light follows the metric null cone. Assume a rotation-covariant, ordinarily positive Euclidean curvature covariance, the distributional differential Bianchi identity at both insertions and a positive Lorentzian spin spectrum with the local subtractions of Chapter 10. The massless tensor and scalar pole weights $a,b$ then satisfy $b\ge a/6$ by the transverse-trace inequality. Let $d\rho_2,d\rho_0$ be the positive tensor and scalar measures on $m>0$. Assume that the exterior potentials and the ray integral converge.
+
+For two conserved stresses, the massless tensor exchange has numerator $T:S-\tfrac12\operatorname{tr}T\operatorname{tr}S$. The massive tensor has trace coefficient $1/3$ in place of $1/2$, and the scalar numerator is $\operatorname{tr}T\operatorname{tr}S$. A pair of unit static dust sources therefore has coefficients $1/2,2/3,1$ in those three channels. A unit-energy null ray has zero trace, giving coefficients $1,1,0$ against the same dust. At radius $r>0$ the local contact terms have vanished. In the static weak metric write $g(r)=\Phi'(r)$ for the inward acceleration magnitude and $h(r)=\Phi'(r)+\Psi'(r)$ for the radial derivative governing light bending. With $W(x)=(1+x)e^{-x}$, differentiation of the Yukawa potential $-e^{-mr}/r$ gives, for one common normalization $C>0$,
+
+$$
+\frac{r^2g(r)}{C}=\frac a2+b+
+ \int_{(0,\infty)}W(mr)\left(\tfrac23\,d\rho_2(m)+d\rho_0(m)\right),
+\qquad
+\frac{r^2h(r)}{C}=a+\int_{(0,\infty)}W(mr)\,d\rho_2(m).
+$$
+
+Subtracting cancels the entire massive tensor contribution and gives
+
+$$
+\frac{r^2}{C}\left(\tfrac32g(r)-h(r)\right)=
+ \tfrac32 b-\tfrac14a+\tfrac32\int_{(0,\infty)}W(mr)\,d\rho_0(m)\ge0 .
+$$
+
+Let $d>0$ be the impact parameter and put $r=\sqrt{d^2+z^2}$ along the unbent ray. The first-order deflection is $\alpha=\int_{\mathbb R}(d/r)h(r)\,dz$. The Einstein inference from the measured acceleration profile is $\alpha_{\rm E}=2\int_{\mathbb R}(d/r)g(r)\,dz$. The pointwise inequality gives $\alpha/\alpha_{\rm E}\le3/4$ for a nonzero denominator. A spectrum supported at zero mass with $a>0,\ b=a/6$ attains equality. Its Euclidean stress numerator is proportional to $T:T-|\operatorname{tr}T|^2/3$, the squared norm of the traceless part on the three-dimensional transverse space. Applying the linear curvature operator at both insertions gives the Bianchi identities, and the Lorentzian tensor and scalar weights are positive. The pure massless pole of the three-to-one edge prescription has $b/a=1/3$, giving $\alpha/\alpha_{\rm E}=3/5$.
+
+For calibration at a single radius $r_0$, set $G_NM=r_0^2g(r_0)$. Since $W'(x)=-xe^{-x}$, the function $r^2g(r)$ is nonincreasing. If $r_0\le d$, the whole ray satisfies $g(r)\le G_NM/r^2$. Integrating the preceding bound on $h$ gives $\alpha\le3G_NM/d$ and hence at most three quarters of the Einstein point-mass deflection $4G_NM/d$.
+
+For a single massive tensor of mass $m$ and unit weight, the substitution $z=d\sinh t$ gives $\int_{\mathbb R}e^{-mr}\,dz/r=2K_0(md)$, where $K_\nu$ is the modified Bessel function. Differentiating in $d$ gives $\alpha=2CmK_1(md)$, while $G_NM=2C W(mr_0)/3$. Their comparison with the calibrated Einstein value is
+
+$$
+\frac{\alpha}{4G_NM/d}=\frac{3md\,K_1(md)}{4W(mr_0)} .
+$$
+
+Since $K_1(x)\sim\sqrt{\pi/(2x)}e^{-x}$, the ratio diverges as $m\to\infty$ at fixed $r_0>d$. A required positive massless pole can be added with $b=a/6$ and $a$ sufficiently small at each fixed mass, by continuity of the ratio. The source strength can be reduced in each example to stay in the linear regime.
+
+`NUM` For the single massive tensor of unit weight, take $md=5$. The enclosures $0.00404458<K_1(5)<0.00404465$ and $0.00673794<e^{-5}<0.00673795$, with $e^{-10}=(e^{-5})^2$, put the ratio between $0.3751$ and $0.3752$ at $r_0=d$, and between $30.37$ and $30.38$ at $r_0=2d$. [Spectral contractions and calibration examples](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297076849)
+
+### Recovering both spin spectra from acceleration and bending {#ou-regge-exterior-spectral-inversion}
+
+`ARGUED` In the same static point-source model, suppose one knows the inward acceleration $g(r)$ and the first-order deflection angle $A(d)$ at all nonzero radii and impact parameters. Fix the common source normalization $C>0$. Assume smooth exterior profiles with the convergence needed for the integrals below, for instance inverse-square acceleration and inverse-impact bending falloff with the corresponding derivative falloff at infinity. Form two functions directly from the observations,
+
+$$
+V(r)=\frac r{\pi C}\int_r^\infty\frac{A(d)}{\sqrt{d^2-r^2}}\,dd,\qquad
+X(r)=\frac rC\int_r^\infty g(s)\,ds-\frac23 V(r).
+$$
+
+The curves have a positive exterior Yukawa representation with the massless bound $b\ge a/6$ exactly when $V$ and $X$ are both completely monotone, meaning $(-1)^k f^{(k)}(r)\ge0$ for every integer $k\ge0$. With $C$ fixed, the data determine the tensor and scalar spectra and their zero-mass weights separately. For tempered exchange with finitely many local subtractions, the criterion also requires both functions to grow at most polynomially as $r\downarrow0$.
+
+Indeed the straight-line bending integral is $A(d)=2d\int_d^\infty h(s)/\sqrt{s^2-d^2}\,ds$ for $h=\Phi'+\Psi'$. Integrating first in $d$ gives $V(r)=(r/C)\int_r^\infty h(s)\,ds$, since the inner kernel integral equals $\pi$. Integration of $W(mr)/r^2=-\partial_r(e^{-mr}/r)$ gives
+
+$$
+V(r)=a+\int_{(0,\infty)} e^{-mr}\,d\rho_2(m),\qquad
+X(r)=b-a/6+\int_{(0,\infty)} e^{-mr}\,d\rho_0(m).
+$$
+
+The Bernstein–Widder representation theorem characterizes these Laplace transforms and gives their unique measures. Their zero-mass atoms yield $a=V(\infty)$ and $b=X(\infty)+a/6$. Differentiation recovers the acceleration. For the bending integral substitute $x=1/r^2$ and $y=1/d^2$. After division by $\sqrt x$ the transform integrates $A(1/\sqrt y)/y$ against $1/(2\sqrt{x-y})$ from zero to $x$. Applying a second half-integral gives an ordinary primitive, which establishes injectivity. Exterior experiments leave contact contributions at the origin undetermined. [René L. Schilling, Renming Song, and Zoran Vondraček, *Bernstein Functions: Theory and Applications* (2nd ed., 2012), Theorem 1.4](https://doi.org/10.1515/9783110269338)
+
+Take three equally spaced values of either transformed curve $f=V$ or $X$, at positive radii $r,r+s,r+2s$ with $s>0$. Cauchy–Schwarz for its representing measure requires $f(r)f(r+2s)\ge f(r+s)^2$. As defined above, $V$ integrates the exterior bending profile $A$, and $X$ also uses an integral of the exterior acceleration profile $g$. For a nonzero curve equality holds precisely when its representing measure is supported at one mass.
+
+In dimensionless units take $V(r)=1/1000+(1+r/4)e^{-r}$ and $X(r)=0$. Set $h=C(V-rV')/r^2$, $g=2h/3$, and take the straight-line bending of $h$. The curves have a nonzero long-range tail and saturate the matched-acceleration bending ratio $3/4$ at every impact radius, with $(r^2h/C)'=-(r/2+r^2/4)e^{-r}<0$.
+
+`CERT` The enclosure $0.36787944117144232159<e^{-1}<0.36787944117144232160$ puts the tensor determinant at radii $1,2,3$ in $(-0.00102,-0.00099)$, which excludes a positive tensor spectrum. [Three-radius interval replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297791906)
+
+### The largest massless pole compatible with finite radial data {#ou-regge-massless-christoffel}
+
+`ARGUED` Keep the unscreened universal linear point source and its fixed normalization. Take $2n+1$ transformed values of either $f=V$ or $f=X$ at radii $r_j=r_0+jh$ with $r_0,h>0$. Each value uses the curve integrals defined above over the whole exterior beyond that radius. Write $d\rho$ for the positive spectral measure of the selected profile, including any atom at zero mass, and assume $f(r_0)<\infty$. Push $e^{-r_0m}d\rho(m)$ forward by $x=e^{-hm}$ to a finite measure $\mu$ on $(0,1]$. Its moments through degree $2n$ are the given samples, and its endpoint mass $\mu(\{1\})$ is the massless tensor weight $a$ for $V$ or the excess scalar weight $b-a/6$ for $X$.
+
+Let $H_{ij}=f(r_{i+j})$ for $0\le i,j\le n$, and write $\mathbf1$ for the column of ones. If the support contains at least $n+1$ distinct finite masses, $H$ is positive definite. Every real polynomial $P$ of degree at most $n$ with $P(1)=1$ satisfies $\mu(\{1\})\le\int P^2\,d\mu$. Minimizing this quadratic form over its coefficients with one linear constraint gives the endpoint Christoffel function
+
+$$
+ \Lambda_n=(\mathbf1^TH^{-1}\mathbf1)^{-1}.
+$$
+To see that a positive physical spectrum attains the bound, take the endpoint $1$ and the $n$ Gauss–Radau interior nodes. If $(1-x)d\mu$ has exactly $n$ support points, use those points. Otherwise use the roots of its monic orthogonal polynomial $\pi_n$ of degree $n$, all strictly between zero and one. Division by $(x-1)\pi_n(x)$ and orthogonality show that the interpolatory quadrature is exact through degree $2n$. Each weight equals the integral of the square of its Lagrange basis polynomial and is positive. The endpoint Lagrange polynomial has value one there and vanishes at the other nodes, so its squared integral attains the minimum. Each node gives a finite mass $m=-\log x/h$ and undoing the tilt gives positive physical weights. If $H$ is singular, a nonzero kernel polynomial vanishes on the support of every representing measure. Its at most $n$ distinct zeros are candidate nodes and the Vandermonde equations fix their weights, including zero weights. For fixed $r_0,h$ the exact upper bounds decrease to the true massless weight, since $P(x)=x^n$ gives $\int x^{2n}d\mu\to\mu(\{1\})$.
+
+In dimensionless units set $X=0$ and consider the tensor profile $V(r)=1/(1+r)$, given by $e^{-m}dm$ with no atom at zero. For $r_0=h=1$ the moment measure is $x\,dx$. The shifted Jacobi polynomials $P_j^{(0,1)}(2x-1)$ take the value one at the endpoint and have squared norm $1/(2j+2)$. The inverse of the endpoint evaluation kernel gives $\Lambda_n=1/((n+1)(n+2))$. At the three radii $1,2,3$, both the continuous spectrum and the discrete spectrum $\tfrac16\delta_0+\tfrac23\delta_{\log 2}$ yield $(1/2,1/3,1/4)$. Taking $b=a/6$ in each model keeps the scalar excess zero. Convex mixtures realize every massless tensor weight between zero and $1/6$ with those same three transformed readings. [Moment bound, Gauss–Radau construction and exact three-radius comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299299056)
+
+If each of the three integrated values has an independent absolute error allowance $\varepsilon$, the maximum on $0\le\varepsilon<1/24$ is $(1+102\varepsilon)/(6+288\varepsilon)$. For $n\ge1$, the following construction gives the noisy-moment formula and its two thresholds for data centered at $f(r)=1/(1+r)$ at the integer radii $1,\ldots,2n+1$. Use $H_{ij}=1/(i+j+2)$ for $0\le i,j\le n$, and $D_{ij}=1/(i+j+3)-1/(i+j+4)$ for $0\le i,j<n$. Put $v_j=(-1)^j$, let $v'$ omit the last entry of $v$, and set $A=\mathbf1^TH^{-1}\mathbf1$, $B=v^TH^{-1}v$, $C_1=\mathbf1^TH^{-1}v$. Then the sharp bound is
+
+$$
+ \Lambda_n(\varepsilon)=\frac{1+B\varepsilon}{A+(AB-C_1^2)\varepsilon},
+ \qquad 0\le\varepsilon<[2(v')^TD^{-1}v']^{-1}.
+$$
+At the corner $m'_j=1/(j+2)+(-1)^j\varepsilon$ the moment matrix is $H+\varepsilon vv^T$ and the matrix of moments weighted by $x(1-x)$ is $D-2\varepsilon v'(v')^T$. Both are positive definite on this interval. The Markov–Lukács representation of a degree-at-most-$2n$ polynomial nonnegative on $[0,1]$ as sums of squares plus $x(1-x)$ times sums of squares therefore puts this moment vector in the interior of the truncated moment cone. Subtracting a small uniform component still gives representable moments, so there is a representing measure of full support after adding the component back. Its Radau rule has positive interior nodes, giving finite physical masses. Its endpoint polynomial $P_*$ has only positive roots. The coefficient of $x^j$ in $P_*^2$ consequently has sign $(-1)^j$, so every other moment vector in the error box gives a no larger integral of this same polynomial square. The corner measure attains the bound, and the rank-one inverse formula gives the displayed expression. At zero error its derivative is $(C_1/A)^2$, giving $9,121,2025$ for three, five and seven integral readings respectively. For five readings the formula applies throughout $0\le\varepsilon<1/1560$. Propagating errors from the raw acceleration and bending curves into these integrals requires their own error model. [Sharp perturbation bound and exact moment matrices](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299334833)
+
+For the same integer radii the final sample alone gives $a\le U=1/(2n+2)+\varepsilon$. The supremum first reaches $U$ at $\varepsilon_{\rm sup}=(1/3-1/(2n+2))/2$, and a physical spectrum actually attains $U$ exactly when $\varepsilon\ge\varepsilon_{\rm att}=(1/2-1/(2n+2))/2$. Indeed a sequence approaching $U$ has a weakly convergent subsequence of tilted measures on $[0,1]$, since the first reading bounds their total mass. The limiting atom at one weighs at least $U$ and the last moment is at most $U$, so the remaining support lies at zero. Every positive-degree moment consequently equals $U$, which must be at least $1/3-\varepsilon$. For an actual finite-mass spectrum all its nodes satisfy $x>0$, so equality requires the pure pole, whose constant signal must also reach $1/2-\varepsilon$. To approach the upper bound between these thresholds put $T=\max(U,1/2-\varepsilon)$ and use tilted weights $a_x=(U-Tx^{2n})/(1-x^{2n})$ at one and $T-a_x$ at $x>0$. The first and last readings are $T,U$. As $x$ decreases to zero the intermediate moments approach $U$ from above, fitting all the error intervals for sufficiently small $x$. Each such measure has a finite massive node $m=-\log x$. For three readings the supremum is therefore $1/4+\varepsilon$ for every $\varepsilon\ge1/24$, agreeing with the small-error formula at $7/24$. In the interval $1/24\le\varepsilon<1/8$ it is approached by taking the massive node to infinity. At $\varepsilon\ge1/8$ the pure massless spectrum attains it. [Supremum and attainment thresholds for positive physical spectra](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299366060)
+
 ## The critical scale near trivial flat holonomy {#ou-regge-flat-holonomy-critical-scale}
 
 `MODEL` Keep the same fundamental doublet and affine action, and allow an arbitrary fixed flat $SU(2)$ connection on the eight-layer lattice. Its four period matrices commute. Let $r$ be their largest principal eigenangle in $[0,\pi]$ and let $\epsilon=\Gamma-\Gamma_c\ge0$. Keep $\beta=\xi v_*^2$. For the unnormalized $k$-th volume integral $Z_k$, with $k\ge0$ fixed, the uniform two-sided order as $\epsilon+r^4\downarrow0$ is
@@ -386,6 +549,37 @@ in the shape and rate convention. Every fixed nonnegative power moment converges
 In the Fourier estimate for the phases, the frozen classical RH theorem `riemannHypothesis` gives $\operatorname{Re}\rho=1/2$ at each nontrivial zero $\rho$, hence $X^\rho/\sqrt X=X^{i\gamma}$ with $\gamma=\operatorname{Im}\rho$ [@thm-ou-ch03-imported-rh]. Put $w=\epsilon^{1/4}$ and $d=12803/4$, and let $\mu_T$ be the distribution of the $m$ signed prime angles in radians. For this marginal, the box bound and its boundary-strip estimate give $w^{-m}\mu_T(wQ)\to |Q|/(2\pi)^m$ on each fixed rectangular angular box $Q$ when $w\log T\to\infty$. [Sharp-cutoff phase-box and boundary-strip estimates](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 Write $E:\mathbb R^m\to\mathbb R^4$ for the fixed period assignment that repeats prime-angle coordinates as needed and inserts zeros for identity periods. Thus $\|Eu\|_\infty=\|u\|_\infty$. By the directional limit above, $\epsilon^d Z_0(\epsilon,wEu)$ converges locally uniformly to a positive function. The fixed-sector bound gives $\epsilon^d Z_0(\epsilon,wEu)\le C(1+\|u\|_\infty^4)^{-d}$ near the identity. On each annulus $R<\|u\|_\infty\le2R$ near the identity with $R\ge1$, the box bound gives an upper bound of $C'R^{m-4d}$ for the integral of $\epsilon^d Z_0(\epsilon,wEu)$ against the rescaled measure $w^{-m}\mu_T(w\,\cdot)$. For angles away from the identity, the partition functions are uniformly bounded. Hence the averaged partition function is asymptotic to $C_E\epsilon^{-(d-m/4)}$ for a positive constant depending on the period assignment. At fixed $T$, shifting $\epsilon$ to $(1+t)\epsilon$ inserts $e^{-t\epsilon V}$. The ratio gives the Gamma Laplace transform. The ratio at $t=-1/2$ controls all the moments. [Arithmetic box estimates and the averaged volume law](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
+
+### Recovering shared clock registrations from several volumes {#ou-regge-volumes-integer-clocks}
+
+`ARGUED` Prepare $n$ copies of the flat model with the same matched affine action, squared-length, shape and field measures, and $\epsilon=\Gamma-\Gamma_c>0$. Use the common generator $J$ above. In copy $i$, each of the four period matrices is $\exp(J\gamma\log x_i)$, where $x_i=\prod_jp_j^{A_{ij}}$, the $p_j$ are distinct primes in $\{2,3,5,7,11,13\}$, and each row of $A$ is a nonzero integer row. Draw one ordinate uniformly from the nontrivial $\zeta$ zeros with $0<\gamma\le T$, giving each analytic occurrence equal weight. Use that ordinate in every copy. Conditional on the periods, integrate fields, shapes and scales independently across copies. Average the product of the unnormalized weights over the zero draw, then normalize the resulting measure.
+
+Put $d=12803/4$ and $r=\operatorname{rank}_{\mathbb Q}A$. Take the joint limit $\epsilon\downarrow0$ and $T\to\infty$ with $\epsilon^{1/4}\log T\to\infty$. The sum of the limiting scaled volumes $X_i=\epsilon V_i$ has a unit-rate Gamma law of shape $nd-r/4$ and is independent of the vector of volume fractions. If all copies share the same single carrier, each distinct pair of volumes has positive limiting covariance. Conditional on the scaled angle the copies are independent, while their conditional mean varies from $d$ at the origin to zero at infinity. Drawing one zero independently for each copy gives independent limiting volumes.
+
+In an integer basis of the lattice generated by the rows, let $D_i$ denote the coordinates of row $i$. Write $G(v)$ for the positive one-copy limit of $\epsilon^d Z_0$ with angle $\epsilon^{1/4}v$ repeated on all four periods. The joint Laplace transform is $C(\mathbf1+t)/C(\mathbf1)$, where
+
+$$
+ C(c)=\int_{\mathbb R^r}\prod_{i=1}^n c_i^{-d}G(D_i u/c_i^{1/4})\,\frac{du}{(2\pi)^r}.
+$$
+
+The frozen classical RH theorem in Chapter 3 gives $\rho=\tfrac12+i\gamma$. Thus $x^\rho/\sqrt x$ in the sharp-cutoff Landau formula is the phase $e^{i\gamma\log x}$ for $x>1$. Squared Fejér smoothing of the prime angles at bandwidth $H\asymp\log T$ gives density $1+O(1/\log T)$ uniformly with respect to normalized Haar measure. Let $L$ have the chosen lattice basis as its rows, so $A=DL$. The basis-angle map $\theta\mapsto L\theta$ is onto by full row rank and pushes Haar to Haar, preserving the same density estimate. [@thm-ou-ch03-imported-rh] · [Sharp-cutoff six-prime sampling](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+Let $\mu_T$ be the unsmoothed empirical measure of the basis angles and let $Y$ be the smoothing displacement pushed forward by $L$. Using torus distances, $\mathbb E\operatorname{dist}(Y_i,0)=O_L(H^{-1})$ and $\Pr(\|Y\|_\infty\le C_L/H)\ge c_L>0$. On the small-displacement event, any basis-angle box $Q$ moves into its enlargement by $C_L/H$ along each axis. The smoothed density bound therefore gives $\mu_T(Q)\ll_L\prod_j(\ell_j+H^{-1})$ for any box of side lengths $\ell_j$. Shifting one coordinate at a time changes box membership only in two strips of width $O(\operatorname{dist}(Y_i,0))$ at that coordinate's endpoints. Apply the box bound to the strips and average over the displacement to obtain
+
+$$
+\left|\mu_T(Q)-(\mu_T*\operatorname{law}(Y))(Q)\right|
+=O_L\!\left(H^{-1}\sum_i\prod_{j\ne i}(\ell_j+H^{-1})\right).
+$$
+
+For $\ell_j\asymp w=\epsilon^{1/4}$, division by $w^r$ gives an unsmoothing error of $O_L((wH)^{-1})$ and a smoothed density error of $O(1/\log T)$. Both tend to zero, so $w^{-r}\mu_T(wQ_0)\to |Q_0|/(2\pi)^r$ for any fixed box $Q_0$ in $\mathbb R^r$. The one-copy preparation can use up to four distinct prime phases on its four periods and uses the same sharp-cutoff box estimate. [One-copy preparation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
+
+The effective rows generate $\mathbb Z^r$, so their joint phase map has an integer left inverse. On a rescaled dyadic annulus near the identity, some $|D_i u|$ is of order the annulus radius $R$. The fixed-sector estimate bounds its factor by $O(R^{-4d})$ and the other factors are bounded. The box bound gives rescaled mass $O(R^r)$, yielding the summable integral bound $O(R^{r-4d})$. Outside a fixed neighborhood of the identity, at least one copy has a period angle bounded away from identity, and the rescaled contribution is $O(\epsilon^{d-r/4})$. Homogeneity gives the total Gamma law. Exponential tilting by the total simply dilates the whole vector, proving independence of its fractions.
+
+For any $r$ retained copies $B$, measure $H_B=\lim_{s\to\infty}(1+s)^{(n-r)d}\mathbb E\exp(-s\sum_{i\notin B}X_i)$ in that limiting joint law. If the retained square matrix is nonsingular this is a common positive constant divided by $|\det D_B|$, by the change of variables $v=D_Bu$. If $D_B$ is singular, the everywhere-positive limiting integrand depends on $u$ only through $D_Bu$. It is constant on every translate of $\ker D_B$. Integrating over the nonzero kernel and its orthogonal complement by Fubini gives an infinite integral. Fatou's lemma then gives $H_B=+\infty$. The maximal minors have gcd one, so their absolute values are determined by these readings.
+
+For labelled copies, the recovered data are the coordinates of the rows in a basis of their generated lattice. The ambiguity is exactly independent row sign changes and a common $GL(r,\mathbb Z)$ change of basis. Cauchy–Binet recovers every principal minor of the real orthogonal column projection from the squared maximal minors. The minors on chordless cycles determine its edge signs up to vertex signs. The resulting equality of signed column spaces gives a real change of basis, which is unimodular because both sets of rows generate $\mathbb Z^r$. Conversely, simultaneous conjugation of all four period matrices within one copy by an element of $SU(2)$ can reverse their angles, so $G(-v)=G(v)$. A unimodular change of variables in $C(c)$ has unit absolute Jacobian. Thus both operations preserve the limiting joint law. The embedding in the ambient prime coordinates and the absolute prime labels are undetermined. For example, the exponent columns $(2,4)^{\mathsf T}$ and $(3,6)^{\mathsf T}$ using only prime $2$ both have coordinates $D=(1,2)^{\mathsf T}$ in their respective generated lattices.
+
+For $(x_1,x_2,x_3)=(2,3,6)$ and $(2,3,18)$, every separately prepared pair has the same independent two-volume limit and both three-copy totals have shape $3d-1/2$. The three-copy retained-pair readings are all equal in the first case. In the second case $H_{\{1,3\}}/H_{\{1,2\}}=1/2$. Set $z_x=e^{i\gamma\log x}$ and define the circle ternary operation by $[a,b,c]=ab^{-1}c$. Multiplication of circle phases gives the transport $[z_x,1,z_y]=z_{xy}$. A composite carrier requires no von Mangoldt line at its frequency. These assignments of periods and weights are part of the model. [Shared draws](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301875984) · [Determinant readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301927157) · [Classification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301975190)
 
 ## Sharp on-shell trace bounds with readout error {#sec-ou-regge-trace-readout-tolerance}
 

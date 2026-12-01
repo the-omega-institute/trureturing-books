@@ -37,6 +37,26 @@ The four-gate construction also poses a counting question. Keep the signed-spher
 
 `ARGUED` Use classical RH [@thm-ou-ch03-imported-rh] and sample $0<\gamma\le T$ uniformly with analytic multiplicity. At fixed depth four and for the sufficiently large $T$ of this section, summing individual word frequencies gives these synchronous words of varying height readout mass $(3/16384)(1+O(1/\log T))$. Odlyzko’s zeros4 and zeros5 each contain 10,000 entries, starting at zero numbers $10^{21}+1$ and $10^{22}+1$. Add the integer base in each table header to its printed row offset to obtain $\gamma$. Take the signs of $\cos(k\gamma\log p)$ in prime order $p=2,3,5,7,11,13$ at harmonics $k=1,2,4,8$ for the four gates. Three rows qualify in zeros4 and one in zeros5. Using the author’s probable accuracy as a sensitivity range, the list persists when each tabulated value varies independently by at most $10^{-6}$. [Matching rows, source tables and rational interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292206279)
 
+### Optimal input directions for five clicks {#ou-native-five-click-optimal-input}
+
+`MODEL` Fix a unit input quaternion $X$. Each trial draws one bilateral gate $X\mapsto LX\bar R$ and prepares five conditionally independent copies using that hidden gate. The native preparation retains the output sign. The fair sign preparation draws one fair sign for the entire trial and applies it to all five copies. Given a signed inner product $t$, each copy clicks with probability $(1+t)/2$. Write $D_5(X)$ for the total variation distance between the two click-count laws.
+
+`ARGUED` With classical RH [@thm-ou-ch03-imported-rh] supplying the critical-line input, take the depth-one uniform limit of the six-prime law in this section. The two gate factors are $L=(1+s)/2$ and $R=(1+r)/2$, with independent uniform imaginary sign vectors $s,r\in\{\pm1\}^3$. Let $O\in SO(3)$ be conjugation by $X$ on the imaginary coordinates. Taking the real part of $LX\bar R\bar X$ gives the native inner product $t=(1+u)/4$, where $u=s\cdot Or$.
+
+For any real vector $z$, expand the fourth power and keep the terms in which each sign occurs an even number of times. This gives $\mathbb E_s(s\cdot z)^4=3\|z\|^4-2\sum_i z_i^4$. Since $\|Or\|^2=3$, applying the same formula to the rows of $O$ gives $\mathbb Eu^4=27-2\sum_i(3-2\sum_j O_{ij}^4)=9+4H$, with $H=\sum_{ij}O_{ij}^4$. Also $\mathbb Eu^2=3$, and sign symmetry makes the odd moments of $u$ vanish. Hence
+
+$$
+a=\mathbb Et=\frac14,\qquad b=\mathbb Et^3=\frac5{32},\qquad c=\mathbb Et^5=\frac{76+20H}{1024}.
+$$
+
+Given the native $t$, set $p=(1+t)/2$. At $j$ clicks the native probability minus the fair sign probability is $\binom5j\mathbb E[p^j(1-p)^{5-j}-p^{5-j}(1-p)^j]/2$. Expanding at $j=5,4,3$ gives the three differences
+
+$$
+\frac{5a+10b+c}{32},\qquad \frac{5(3a-2b-c)}{32},\qquad \frac{10(a-2b+c)}{32}.
+$$
+
+The other three differences have opposite signs to their reflected partners. Each row has squared norm one, so Cauchy–Schwarz and $O_{ij}^4\le O_{ij}^2$ give $1\le H\le3$. Substituting $96/1024\le c\le136/1024$ makes all three displayed differences positive. Total variation is therefore their sum, $(15a-10b+3c)/16$, which increases strictly with $H$. At $H=3$ the maximum is $331/2048$. Equality forces every nonzero entry to have absolute value one, and orthogonality then gives exactly one nonzero entry in every row and column. Thus the optimal inputs are exactly the unit quaternions whose conjugation rotations are orientation-preserving signed permutations. [Moment expansion and sharp bound for five clicks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7313343317)
+
 ### First Return to the Relative Integer Lattice {#ou-first-return-to-integral-coordinates}
 
 The synchronization construction above compares the final Hopf reading along the fixed laboratory $i$ axis and the total time for each route. Reading the states along a word also tells us when a route first returns to the integer lattice in its initial frame. `ARGUED` Start at the unit seed $q_0=1$ or the balanced Clifford divider seed $q_0=(1+j)/\sqrt2$, and set $z=q_0^{-1}q$. Allow half-integral intermediate states in these relative coordinates. Let $\tau$ be the first positive tick at which $z$ belongs to $\mathbb Z^4$, with $\tau=\infty$ if the route never returns. With the unit seed, a strict per-gate divisibility guard rejects the first step out of the lattice in absolute coordinates. [Gates, divisibility guard, and Clifford divider (§15.5.3)](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
@@ -58,6 +78,81 @@ $$
 The capped mean tends to $3$ when $d\to\infty$ and $d=o(L^\alpha)$. Eventual return at an individual ordinate and a limit for the uncapped mean remain open. [Unit-seed survival law, word error, and growing cap](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295706600)
 
 `CERT` Use the Odlyzko table certificate for the unit seed at $d=12$. The 10,000 rows in each of zeros4 and zeros5 give capped means of $2.9139$ and $2.9082$, respectively, at the printed heights. Let the heights vary independently across rows in the closed $\pm10^{-6}$ bands about the printed values, with one height shared by all 12 ticks in each row. The endpoints of $[2.9132,2.9141]$ and $[2.9082,2.9089]$ are the attainable minima and maxima, respectively. Every mean on the $1/10000$ grid in each interval is attained. With categories $1,\ldots,12$ and $>12$ for the first return, the label can change in 7 and 9 rows, respectively. The capped tick count can change in 6 and 5 of those rows, respectively. [Source tables, conditional height bands, and row-by-row replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295247953)
+
+### An even–odd correction for repeated directed arcs {#ou-six-prime-repeated-arc-parity}
+
+`ARGUED` Sample one nontrivial zero $\rho$ with $0<\operatorname{Im}\rho=\gamma\le T$, counting analytic multiplicity, and let $N(T)$ count the eligible zeros. For $p\in\mathcal P=\{2,3,5,7,11,13\}$ read $x_p=\gamma\log p/(2\pi)\bmod 1$. Draw six independent offsets $v_p$, independent of the zero, each with circle density $K(v)=1+\cos(2\pi v)$ relative to normalized Haar measure. Keep the same offsets throughout the trial. At step $j=0,\ldots,d-1$ take the signs of $\cos(2\pi\,2^j(x_p+v_p))$, with a positive sign at a tie. In prime order the first three signs label $i,j,k$ on the left, and the last three label $i,j,k$ on the right. A trigram $s$ gives $u_s=(1+s_1i+s_2j+s_3k)/2$. A bilateral letter acts by $q\mapsto u_s q\,\bar u_t$. [Six-prime gate calibration](ch03-s04-poisson-preparations-and-clock-readouts.md)
+
+Start at any fixed native ray $q\in 2T/\{\pm1\}\simeq A_4$, where $2T$ is the group of Hurwitz units. Apply the sampled word $F(q)=gqh^{-1}$ twice in the same order. Let $p_d(T)$ be the probability that $q^{-1}F(q)=F(q)^{-1}F^2(q)$ in the ray group. The two increments are conjugate by $h$, so this event asks whether $q^{-1}gq$ commutes with $h$. Put
+
+$$
+ z=(-1/2)^d,\qquad u=(1+2z)/3,\qquad P_d=(1+z+z^2)/3,\qquad
+ k_d=\begin{cases}0&d\ \text{odd},\\(1-u)(-1)^{d/2}/2^{d+1}&d\ \text{even}.\end{cases}
+$$
+
+Here $P_d$ is the acceptance probability under product Haar phases. For the offset zero clock the critical-line input [@thm-ou-ch03-imported-rh] gives, uniformly for integers $d\ge1$ as $T\to\infty$,
+
+$$
+ p_d(T)=P_d-\frac{T}{2\pi N(T)}\,k_d\,\frac{2}{\pi}
+ \tan\!\left(\frac{\pi}{2^{d+1}}\right)
+ \sum_{p\in\mathcal P}\frac{\log p}{\sqrt p}
+ +O\!\left(\frac{\log^2(3T)}{N(T)}\right).
+$$
+
+Odd depths have zero coefficient at order $1/\log T$. At depths two and four the baselines are $7/16$ and $91/256$, and the coefficients multiplying $T/(2\pi N(T))$ are approximately $+0.06615557$ and $-0.00491576$, respectively. [Directed increments and their Haar count](https://github.com/the-omega-institute/trureturing-books/pull/4870)
+
+To find the correction, condition under product Haar measure on all $d$ signs $b_1,\ldots,b_d$ of one prime coordinate. All other bits are independent and fair, since a half-turn flips only the first sign almost surely and doubling preserves Haar measure. On the conditioned side the four letters at each step split equally between the two nonidentity cosets of the Klein four group $V_4$ in $A_4$. The coset is determined by the product of the three signs. The two nontrivial quotient characters thus each have mean $-1/2$, so the endpoint has $V_4$ mass $u$. In the three-dimensional rotation representation, the one-letter mean with fixed sign $b$ on axis $a$ is $(b/2)J_a$, where $J_a v=e_a\times v$. Indeed the rotation of the quaternion $(1+\mathbf s)/2$ sends $v$ to $-v/2+\mathbf s(\mathbf s\cdot v)/2+(\mathbf s\times v)/2$. Averaging the two free signs cancels the first two terms.
+
+The regular character of $A_4$ contains the three quotient characters once and the rotation character three times. Dividing it by $12$ gives the identity indicator. Independence between steps makes the conditional rotation trace $2^{-d}(\prod_j b_j)\operatorname{tr}(J_a^d)$. The trace of $J_a^d$ is zero at odd depth and $2(-1)^{d/2}$ at even depth. Consequently the conditioned identity mass is $u/4$ plus $(-1)^{d/2}2^{-d-1}\prod_j b_j$ at even depths, with the extra term zero at odd depths. On the other side the law is conjugation invariant. Its identity mass is $u/4$, and the total mass $1-u$ of the elements of order three splits equally among the four rotation axes. Its probabilities of commuting with a given identity, nonidentity involution or 3-cycle are therefore $1$, $u$ and $u/4+(1-u)/4=1/4$. Conjugation by the starting ray preserves these probabilities. Moving conditional mass from involutions to the identity changes acceptance by $1-u$ per unit mass. Thus the conditional event probability is $P_d+k_d\prod_j b_j$ for any of the six prime coordinates.
+
+Define the sign product at every phase by $w_d(x)=\prod_{j=0}^{d-1}\operatorname{sgn}_+(\cos(2\pi\,2^j x))$, where $\operatorname{sgn}_+(t)=+1$ for $t\ge0$ and $-1$ for $t<0$. The sine doubling formula gives $w_d(x)=\operatorname{sgn}(\sin(2\pi\,2^d x)\sin(2\pi x))$ wherever both sine factors are nonzero, hence almost everywhere. Its first Fourier coefficient is real. On the first half-circle the sign of $w_d$ alternates in the interiors of $2^d$ intervals of length $2^{-d-1}$. Integrating $\cos(2\pi x)$ on these intervals with alternating signs and doubling by reflection gives $\widehat w_d(1)=2\tan(\pi/2^{d+1})/\pi$. Thus the unsmoothed indicator has coefficient $k_d\widehat w_d(1)$ at both signs of each coordinate frequency. Averaging the six offsets halves each such coefficient and retains only the frequencies $m\in\{-1,0,1\}^6$. The constant is $P_d$.
+
+Each of the $728$ nonzero modes gives $\pm\log r$ for a rational $r>1$, since its frequency is $\sum_p m_p\log p$. By unique factorization $r$ is a prime power only for a single nonzero coordinate, when $r=p$. On the critical line $r^\rho/\sqrt r=e^{i\gamma\log r}$. At a fixed prime the sharp-cutoff Landau sum consequently has main term $-T\log p/(2\pi\sqrt p)$, and the two conjugate modes give the displayed coefficient. For every other fixed $r$ the oscillatory integral in that estimate is bounded independently of $T$. All retained Fourier coefficients have modulus at most one and the finite list of frequencies is independent of $d$, giving the stated uniform error after division by $N(T)$. This probability refers to the specified offset law and repeated algebraic gate action. [Sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Six-prime arc calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299755253)
+
+### When the phase offsets shrink with height {#ou-six-prime-narrow-arc-parity}
+
+`ARGUED` Replace the preceding offset density by the Fejér density $K_H(x)=H^{-1}(\sin(\pi Hx)/\sin(\pi x))^2$, with $H=\lfloor\log T/(2\log30030)\rfloor$. Draw the independent offset for each prime once and retain it for the entire word and its repetition. For fixed $0<\delta<1/2$, the chance that any offset exceeds $\delta$ in circle distance is $O(1/(H\delta))$. Write $p_{d,H}(T)$ for the new probability of equal consecutive directed arcs, with $P_d,k_d$ as in the preceding subsection. For every odd depth,
+
+$$
+ p_{d,H}(T)=P_d+O(T^{-3/4}\log^7(3T)).
+$$
+
+At even depth,
+
+$$
+ p_{d,H}(T)=P_d+\frac{T}{2\pi N(T)}C_d+
+ O\!\left(\frac{|k_d|}{H\log T}+T^{-3/4}\log^7(3T)\right),\qquad
+ C_d=-2k_d\sum_p\log p\sum_{\substack{n\ge1\\ n\ {\rm odd}}}
+ \frac{2p^{-n/2}}{\pi n}\tan\!\frac{\pi n}{2^{d+1}}.
+$$
+
+The outer sum uses the same six primes. Both error constants are uniform in $d$. The sign of $C_d$ is $(-1)^{d/2+1}$ at every even depth. At depths two, four and six the coefficients are approximately $+0.17561233,-0.01313731,+0.00084304$.
+
+For every fixed phase $x$ of one coordinate, the conditional probability is $P_d+k_dw_d(x)$, with $w_d$ the cosine sign product defined above. This product is even, and the sine identity gives $w_d(x+1/2)=-w_d(x)$ almost everywhere. On the first half-circle its sign alternates in the interiors of $2^d$ equal intervals. Integration yields $\widehat w_d(n)=2\tan(\pi n/2^{d+1})/(\pi n)$ for positive odd $n$, with all even coefficients zero. Set $m=2^d$. Within each block of length $2m$, pairing the odd offsets $n$ and $2m-n$ for $0<n<m$ gives opposite tangents of equal magnitude. The positive one receives strictly larger weight. Each prime's inner sum is therefore positive.
+
+The Fourier multiplier of $K_H$ is $(1-|n|/H)_+$. The book's six-prime Landau window leaves an error $O(T^{-3/4}\log T)$ per retained mode, and there are fewer than $(2H)^6$ such modes. Only the pure-axis frequencies $\pm n e_p$ give a prime power. On an odd depth every such event coefficient vanishes. At even depth the difference between the finite weighted sum and the stated series is $O(1/H)$ before multiplying by $k_d T/N(T)$, since $|\widehat w_d(n)|\le1$ and $\sum n p^{-n/2}<\infty$. The offset probability bound follows from $K_H(x)\ll1/(H\|x\|^2)$. Resolving the first correction for the sharp sign event with exactly zero offset requires finer boundary estimates. [Six-prime Landau window](ch03-s04-poisson-preparations-and-clock-readouts.md) · [Narrowing offsets and parity](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300103430)
+
+### Distinguishing two starting frames with one prime {#ou-six-prime-rational-seed-parity}
+
+`ARGUED` Allow any nonzero rational quaternion ray $x$ as the start. For coordinate imaginary axes $e_i$ let $D_{ij}=1$ when the lines through $x^{-1}e_i x$ and $e_j$ are parallel or perpendicular, and zero otherwise. Write $r_i,c_i$ for the row and column sums. Use $a=(1+2(-1/2)^d)/12$. For any fixed value of a single prime phase $z_p$, averaging over the other five Haar phases gives the probability $P_d(x)+k_p w_d(z_p)$ of equal directed arcs. Here $P_d(x)$ is the Haar probability at this start, and $w_d$ is the cosine sign product with a positive sign at ties. All six $k_p$ vanish at odd depth. At even depth, in the order $(2,3,5)$ for the left and $(7,11,13)$ for the right, they are
+
+$$
+ k_{L,i}=\frac{(-1)^{d/2}}{2^{d+1}}\,[1-a(1+r_i)],\qquad
+ k_{R,i}=\frac{(-1)^{d/2}}{2^{d+1}}\,[1-a(1+c_i)] .
+$$
+
+Each prime carries its own coefficient in the two Landau estimates above.
+
+To see this, use Fourier inversion on $A_4$. The one-dimensional characters retain their Haar-word expectations when the bits $b_1,\ldots,b_d$ on a single axis are fixed. The rotation representation supplies the matrix $2^{-d}(\prod b_j)J_i^d$, where $J_iv=e_i\times v$. At odd depth this matrix is skew-symmetric, so its two inversion terms at $g,g^{-1}$ cancel in every test invariant under inversion of the constrained endpoint. At even depth $J_i^d=(-1)^{d/2}(I-e_ie_i^T)$. The trace of a tetrahedral rotation on that plane is $2$ at identity, $-2$ at the half turn about $i$, and zero for all other elements. Since Fourier inversion gives the rotation character weight $3/12$, conditioning adds signed mass $2^{-d-1}(-1)^{d/2}\prod b_j$ at identity and removes it from the indicated half turn. A left half turn then accepts the identity and the $r_i$ compatible right half turns, each of mass $a$. It cannot share an axis with a third turn, since its conjugated coordinate axis has rational unit coordinates while a unit body diagonal has coordinates of absolute value $1/\sqrt3$. Exchanging sides gives the column sums.
+
+For $x=(1,2,2,4)$ the row sums are $(1,0,0)$ and the column sums $(0,1,0)$. Its conjugate $\bar x$ transposes $D$ and preserves the Haar baseline. Use uniform offsets on five primes and density $1+\cos(2\pi v)$ on prime two alone. At even depth the two order-$T/(2\pi N(T))$ coefficients then differ in absolute value by
+
+$$
+ \frac{a}{2^{d+1}}\,\frac2\pi\tan\!\frac{\pi}{2^{d+1}}\,
+ \frac{\log2}{\sqrt2}.
+$$
+
+This comparison assumes the two starting rays can be prepared and the six offsets controlled separately. [Rational seeds, quaternion enumeration and the prime-two comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300195599)
 
 ## Finite zero prefixes change the gate-depth boundary {#ou-finite-zero-gate-depth}
 
@@ -650,7 +745,9 @@ Take $D=\operatorname{diag}(1,2,3)/60$ and let $R$ rotate the first two axes wit
 
 ### The Joint Law of Local Height and the Six Terminal Readings {#ou-poisson-word-terminal-joint-law}
 
-`ARGUED` Keep the same height window and take bandwidth $H\ge C2^d$. Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
+`ARGUED` Use the Poisson height window $I=[U-a,U+a]$ with local half-width $a$ and bandwidth $H=H_a\ge C2^d$. [Finite-height interval setup](#ou-poisson-stable-words-in-finite-window)
+
+Write $Y=(\gamma-U)/a$ and $Z_p=|\cos(2\pi\,2^{d-1}x_p)|$ for the six terminal magnitudes. For a prescribed word $E$, any subinterval $J$ of $[-1,1]$, and thresholds $0\le z_p\le1$,
 
 $$
 \Pr_I\{Y\in J,\ Z_p\le z_p\text{ for every }p\mid E\}
