@@ -160,6 +160,18 @@ $$
 
 `ARGUED` 对本节 $\kappa=(\sqrt2/8)h^4+O(h^6)$ 的实际门块，固定正衰减时，存在使两种错误率均趋零的预算分配，当且仅当 $Bh^8\to\infty$。反复独立测量首项最优的固定长度记录即可达到此尺度。若 $\lambda\to0$ 且 $\kappa/\lambda\to0$，取 $m$ 最接近 $1/(2\lambda)$，则 $c\sim\kappa^2/(4e\lambda)$，相应条件为 $B\kappa^2/\lambda\to\infty$。这里 $m e^{-\lambda m}\kappa\le\kappa/(e\lambda)\to0$，保证对数展开一致有效。该预算条件还给出 $B/m\to\infty$。若仪器能维持单位可见度，取 $m$ 最接近 $\pi/(2\kappa)$，单条二值记录便有 $O(\kappa^2)$ 的错误率。可见度、方向标定和记录的独立性都属于仪器模型。
 
+`ARGUED` 若标定得到的是每单位标量钟时的衰减率 $\beta>0$，一块的用时为 $\tau=-12K\log(\cos h)\sim6Kh^2$，每块衰减参数随之成为 $\lambda=\beta\tau$。这时 $\kappa/\lambda\to0$。每条记录宜连走约 $1/(2\beta\tau)$ 块，使记录用时 $m\tau\to1/(2\beta)$。设总标量钟时为 $L=B\tau$，则每单位钟时的最优负对数亲和度满足
+$$
+\frac{c(\kappa,\beta\tau)}{\tau}\sim\frac{\kappa^2}{4e\beta\tau^2}\sim\frac{h^4}{4608e\beta K^2}.
+$$
+因此两方向的错误率都趋零的充要预算条件是 $Lh^4\to\infty$，按块计数等价于 $Bh^6\to\infty$。
+
+`ARGUED` 在临界尺度 $Lh^4\to C\in(0,\infty)$ 上也能求出误差。令 $\Phi$ 表示标准正态分布函数。在所有预先选定的记录长度中，最佳等先验错误率趋于
+$$
+\Phi\!\left(-\frac{\sqrt C}{48K\sqrt{e\beta}}\right).
+$$
+为说明这条界，记 $z_m=e^{-\beta m\tau}\sin(m\kappa)$。有 $\max_m|z_m|\le\kappa/(e\beta\tau)\to0$。对任意记录分配，用 $|\sin(m\kappa)|\le m\kappa$ 优化 $m e^{-2\beta m\tau}$，得到 $V=\sum_i z_{m_i}^2\le L\kappa^2/(2e\beta\tau^2)$。将记录长度取为最接近 $1/(2\beta\tau)$ 的整数，留下不足一条记录的预算，则 $V\to C/(2304e\beta K^2)$。若沿子列 $V\to v>0$，在正向制备下，各比特的对数似然比之和趋于均值 $2v$、方差 $4v$ 的正态分布。因为单项似然比的对数为带观测符号的 $2\operatorname{arctanh}(z_m)$，最大绝对值趋零，独立三角阵列满足林德伯格条件。负向制备对应其相反数。当 $v=0$，亲和度趋一，等先验错误率趋于 $1/2$。故最大的 $v$ 给出上式。
+
 `MODEL` 用一个预先选定的素数检验这个拼接仪器。用同一初始切标架标定两条路径，把终态的相对主转角作为单位增益谱钟的时差输入。沿上文的有理圆参数族缩弧，旋量坐标和边的重叠量 $\cos h$ 均为有理数。取 $m$ 为距 $\log2/\kappa_1$ 最近的整数，令 $t_h=m\kappa_1$。当 $h$ 充分小时，$t_h<\pi$，不发生主转角折返，且 $|t_h-\log2|\le\kappa_1/2$。在两个 12 边门块中逐项比较标量钟，它们的时差始终为零。取得 $t_h$ 需要跨块保留同一输运标架，并读取实验块与对照块的相对转角。
 
 `ARGUED` 以实验另行提供的零点谱为输入，在高度 $H$ 以内按重数等权采样正零点纵坐标，并读取 $\cos(\gamma t_h)$。因每一项对时差的变化率至多为 $H$，用 $t_h$ 替代 $\log2$ 导致的均值误差至多为 $H\kappa_1/2$。若让 $H\to\infty$ 且 $H\kappa_1\log H\to0$，则由固定时差的朗道公式和零点计数，
