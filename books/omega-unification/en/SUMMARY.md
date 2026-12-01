@@ -74,6 +74,7 @@
   - [Minimum mutual information for finite Cayley labels](appendix-a-cayley-label-information.md)
   - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
   - [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
+  - [Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
   - [Hecke Special Values, Norm Descent, and the GRH Frontier](appendix-b-hecke-frontier.md)
