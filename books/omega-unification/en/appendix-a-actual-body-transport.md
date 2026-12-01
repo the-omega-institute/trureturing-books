@@ -340,6 +340,99 @@ $$
 
 Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$; the same map retains each legal edge's raw duration and every finite sum. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
 
+<a id="ou-native-exception-body-algebras"></a>
+
+**Exact body readings on the constant-duration exceptions.** `ARGUED` Once two-instruction transfer is positive, which actual registered-body readings can retain both equal-time inner products and every integer sampled two-time correlation? Under the original stationary component probabilities, the complete Hurwitz component retains exactly a three-class function algebra; the other real exception component retains exactly the constants. This applies the positive-support construction to the actual registration fibers. The [retention contract, maximality and loss proof](appendix-h-native-reflection-and-elapsed-time.md#ou-native-body-support-retention-detail) specifies the required isometric strongly continuous reconstruction.
+
+Use the [constant-duration exception classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) and the full-imaginary-space registration $\rho$, with $e_0=1,e_1=i,e_2=j,e_3=k$. The two complete projective components are $O_H=H/\{\pm1\}$ and $O_R=\{[e_a\pm e_b]:0\le a<b\le3\}$, each with twelve rays and twenty-four signed unit lifts. Retain all 64 literal addresses and their multiplicities, the guard $0<u<1$, the original finite strictly positive overlap weights and persistent mark. Each state has twenty-four legal addresses of probability $1/24$ and duration $\ell=\log2$, so the original stationary component law gives each ray mass $\pi=1/12$. Constant duration makes the phase and length bias of the [stationary raw-clock preparation](#ou-native-raw-clock-preparations) leave this component law unchanged; sampling at raw spacing $a=2\ell$ advances exactly two instructions. The one-shot uniform 64-address reference law is different. The uniform $O_R$ law means its separately specified finite stationary component preparation; this orbit is null under real Haar preparation and outside the original rational-unit carrier.
+
+On $O_H$ take the three four-ray classes
+
+$$
+C_0=\{[1],[i],[j],[k]\},\qquad
+C_\sigma=\{[1+\epsilon_1i+\epsilon_2j+\epsilon_3k]:\epsilon_j=\pm1,\ \epsilon_1\epsilon_2\epsilon_3=\sigma\},\quad \sigma=\pm1.
+$$
+
+Registration merges only $[i],[j],[k]$, giving ten body points: mass $1/12$ at the past tip, $1/4$ at the future tip $C$, and $1/12$ at each of eight ordinary octant points. The exactly retained algebra consists of functions constant on each of $\rho(C_0),\rho(C_+),\rho(C_-)$, whose masses are all $1/3$. An actual coordinate polynomial generates it: with $b=(\sqrt3-1)/(4\sqrt3)$, put
+
+$$
+\chi(U,W)=\frac{W_1W_2W_3}{b^3},\qquad
+\mathcal A_H=\operatorname{span}_{\mathbb C}\{1,\chi,\chi^2\}\cong\mathbb C^3.
+$$
+
+The ordinary octant points have $W_j=b\epsilon_j$, so $\chi$ takes the respective class values $0,+1,-1$. Thus this nontrivial algebra is read from registered body coordinates. Exact retention identifies the two tips and identifies each group of four octants with the same sign product.
+
+On $O_R$ the three four-ray classes are $D_j=\{[1+e_j],[1-e_j],[e_k+e_l],[e_k-e_l]\}$, where $\{j,k,l\}=\{1,2,3\}$. The six ordinary points $\rho[1\pm e_j]$ lie on the waist, each with mass $1/12$; the six imaginary rays all register at the future tip $C$ of mass $1/2$, giving seven body points. Each $D_j$ contains two rays registering at $C$, so a class-constant function that is also a body reading must have all three class values equal. The maximal exactly retained algebra is therefore $\mathcal A_R=\mathbb C1$. These are complete native orbits. The [five-state plane example](#ou-boundary-outer-top-five-state) separately retains intermediate states in the selected plane and has a different kernel and probability.
+
+<a id="ou-boundary-body-reflection-dependencies"></a>
+
+**Variation and duration mismatch visible after tip collapse.** `ARGUED` Use the full imaginary space
+$V=\operatorname{Im}\mathbb H$ and write $K=\rho(\mathbb{RP}^3)\subset\mathbb R^4$;
+this is a compact three-dimensional boundary in a four-dimensional ambient space. Denote its future tip by $C$.
+Every point of $K\setminus\{C\}$ has a unique complete-ray preimage, including the past tip;
+call these points uncollapsed. The original selected spindle uses the different domain
+$E=\operatorname{span}(1,i,j)$.
+No nonempty full $G$ orbit lies in $E$: for any nonzero spinor, left multiplication by a coordinate unit
+can move a nonzero coordinate into the $k$ slot, and [acute reachability](#ou-boundary-full-acute-orbits)
+realizes that endpoint. The following argument does not restrict, project or condition the full native process to that spindle.
+
+First take the reading that respects actual registration,
+
+$$
+k(\rho([q]))=\frac{q_0^2}{\|q\|^2}
+=(1+|W|-U)^2,\qquad k(C)=0.
+$$
+
+It is continuous on $K$ and nonconstant on every full native orbit.
+Otherwise left multiplication by $1,i,j,k$ would force all four squared coordinates of a unit representative
+to equal $1/4$. That representative would be a Hurwitz half-unit, whose orbit also contains the scalar unit,
+where $k=1$, a contradiction. Connectivity of the finite acute graph therefore gives a legal edge changing $k$
+on every orbit. For every finite persistent mark and strictly positive weight, the mean squared edge increment
+$(k(x_1)-k(x_0))^2$ under the uniform source law and original conditional epoch transition is strictly positive;
+here $k$ on rays means $k\circ\rho$.
+
+The reversal test also needs a mismatch entirely among uncollapsed points.
+Let $\mathcal H$ be the twelve Hurwitz unit rays, using unit representatives as wall normals.
+Write $e_0=1,e_1=i,e_2=j,e_3=k$; these normals comprise four coordinate axes and eight half-unit sign rays.
+Outside the [constant-duration exception $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure),
+any nonzero $q$ is perpendicular to at most three such normals. Count by the number of nonzero coordinates.
+With one nonzero coordinate there are exactly three coordinate walls.
+With two there are two coordinate walls, and half-unit walls occur only when the two absolute coordinates agree;
+that case is $[e_a\pm e_b]\in\mathcal E$ and is excluded here.
+With three nonzero coordinates there is one coordinate wall, while half-unit walls require one of the three
+positive magnitudes to equal the sum of the other two, giving at most two further walls.
+With four nonzero coordinates, half-unit walls correspond to unordered equal-sum partitions of four positive magnitudes.
+There is at most one one-versus-three partition or three two-versus-two partitions.
+The two types cannot coexist: a magnitude equal to the sum of the other three exceeds the sum of any two of them.
+This proves the three-wall bound, including the zero-coordinate boundaries.
+
+For $q\notin\mathcal E$, the existing constant-duration classification gives legal edges $q\to y,q\to z$
+of different durations. The exception and its complement are $G$-invariant, so all three rays lie outside it.
+At most nine Hurwitz normals are perpendicular to one of the three. Choose $h\in\mathcal H$ with
+$\langle h,q\rangle,\langle h,y\rangle,\langle h,z\rangle$ all nonzero.
+The native word endpoint $L(v)=\bar h v$ gives all three nonzero scalar coordinate.
+Conjugation by a Hurwitz factor preserves the letter-factor set of real part $1/2$;
+thus $L$ conjugates the 64 addresses among themselves, preserving overlaps, multiplicities and durations.
+Inverse addresses are legal too, so
+
+$$
+Ly\longrightarrow Lq\longrightarrow Lz,\qquad
+\tau(Ly,Lq)\ne\tau(Lq,Lz)
+$$
+
+is a legal two-edge path entirely among uncollapsed points of the same orbit.
+No hidden direction within the tip is recovered in this argument.
+
+The finite acute chain in each fixed component almost surely visits this path repeatedly.
+From each state choose a legal route to $Ly$ and append the two edges.
+Finitely many states and strictly positive transitions give a finite length bound $M$
+and a positive success probability bound $c$.
+In consecutive trials of these at most $M$ steps, the conditional probability of no occurrence in the first $n$ trials
+is at most $(1-c)^n$. Repeating after every initial step gives infinitely many occurrences, without aperiodicity.
+The stationary cut's initial length bias affects the first pending edge; subsequent complete instructions use the same conditional kernel.
+The positive minimum and finite maximum duration on each orbit put these occurrences at elapsed times tending to infinity.
+These geometric and measurable-reading dependencies enter the [registered-body reversal and OS test](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail).
+
 <a id="ou-native-stationary-mark-memory"></a>
 
 **Persistent-mark memory remains with the complete ray retained.** `ARGUED` The Haar factor above concerns a fixed conditional kernel. Hiding the original persistent mark also requires the [exact predictive-state classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure), with exception set $\mathcal E$. In the original stationary product preparation $\bar\mu(x)p_\lambda$, $x$ is the uncollapsed complete ray and $\bar\mu$ is the projective image of the original unit preparation. Conditional on the mark, the transition is reversible under this law. Although $x_j$ and $\lambda$ are independent at each individual epoch, the full ray sequence fails every finite-order Markov property on the nonexceptional part.
@@ -538,11 +631,14 @@ This does not make the epoch-started experiment a stationary suspension:
 its initial age is zero surely, whereas stationary phase has zero probability of age zero.
 
 The [ordinary elapsed-time reversal and full-ray OS test](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-holding-reflection-detail)
-distinguish these stationary source-holding preparations precisely: reversal invariance requires component probability
-supported on $\mathcal E$, whereas every stipulated component mixture has a negative pairing in its complete-ray cylinder algebra.
+and its [registered-body version](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail)
+distinguish these stationary source-holding preparations precisely: both complete-ray and actual registered-body laws
+are reversal invariant exactly when their component probability is supported on $\mathcal E$.
+Every stipulated component mixture has a strictly negative two-time body-coordinate polynomial pairing in every positive future window.
 Consequently, an OS-positive target theory admits no intertwiner that preserves this preparation probability,
-the actual clock and ordinary time reflection, and pulls back its observable algebra onto all complete-ray cylinders:
+the actual clock and ordinary time reflection, and pulls back its observable algebra onto all registered-body coordinate polynomial cylinders:
 such a pullback would preserve the strictly negative pairing.
+The stronger contract requiring all complete-ray cylinders is therefore excluded as well.
 This constraint concerns the full stated contract; coarser observations and geometric reflection $F$ require their own tests.
 
 ### Complete future prediction at a source-holding cut {#ou-native-raw-cut-prediction}
@@ -837,20 +933,7 @@ $$
 
 For even $k\ge6$ the infimum is attained in the limit by rational matched preparations. Partition a half-circle into $k/2$ angles approaching $2\pi/k$ with rational intermediate directions and exact antipodal endpoint, then use the two respective orientations of the second half-circle. This retains the paired sign observations and approaches the displayed bound. The cumulative log clock can tend to zero as the matched words are refined while the coherent sign difference and length $2\pi f_0$ remain fixed. In fact any rational refinement along the same arcs with maximal angle $\epsilon\le1/2$ has $\tau\le\epsilon\sum_j\theta_j$. The finite edge list is part of the logarithmic clock protocol. The independently specified arclength rate law holds throughout each arc. A continuous-time sign observation on the refined paths needs a time law that controls their sampling, such as the quadratic-variation time of the horizontal diffusion construction.
 
-## A stronger integer gap on the ordinary rational normal chart {#ou-registered-normal-integer-gap}
-
-`ARGUED` Use a common positive denominator $D$ for the three ordinary rational chart registrations. Each integer normal has form $a=(Y-X,b)$, with $X,Y$ positive integers, $X^2+Y^2=D^2$ and $b\cdot b=(X+Y)^2$ in two or three transverse coordinates. Its squared norm is $N=2D^2$. For distinct, pairwise acute normal vertices $a,b_0,c$, put $U=a\cdot b_0$, $V=b_0\cdot c$, $W=a\cdot c$, $P=UV$, $R=NW$. The exact folded-minus-direct normal-clock difference is $\log(R/P)$. All three overlaps lie between 1 and $N-1$.
-
-The formal integer mixed-Gram gap allows the extreme pattern $U=V=N-1,W=N-2$ on a general integer shell. The ordinary body chart excludes that pattern. The first coordinates of all registered normals have parity $D$. If that pattern occurred, $a-b_0$ and $c-b_0$ would have squared norms two and mutual dot zero. Their first coordinates must vanish by parity. In at most three transverse coordinates, two vectors supported on exactly two coordinates with entries $\pm1$ and mutual dot zero must share their support. A signed coordinate permutation puts them at $(1,1,0),(1,-1,0)$. Equal norms force the first two transverse coordinates of $b_0$ to be $(-1,0)$ in this permutation. Its remaining transverse coordinate $z$ would then give the integer transverse length $m=X+Y$ with $m^2-z^2=1$. Factoring forces $m=1$, contradicting $m>D$.
-
-Let $t=\lceil2\sqrt{N-1}\rceil$ and $Q=\lfloor(2N-t)^2/4\rfloor$. If $|P-R|=1$, put $i=N-U$, $j=N-V$. Then $ij\equiv\pm1\pmod N$. The excluded corner is the only possibility with $ij=1$. Hence $ij\ge N-1$ and $i+j\ge t$. The arithmetic mean bound gives $4P\le(2N-i-j)^2\le(2N-t)^2$, so $P\le Q$. If $|P-R|\ge2$, write $N=2h$, $h\ge4$. The bound $t\le h+2$ gives $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$. Since an integer square is 0 or 1 modulo 4, $2Q>(N-1)^2\ge P$. In all cases $P\ne R$ yields the exact certificate
-
-$$
-Q|P-R|\ge\min(P,R),\qquad
-|\log(R/P)|\ge\log(1+1/Q).
-$$
-
-Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound. Equality is realized at $D=5$ by normals $a=(1,2,3,6)$, $b_0=(1,0,0,7)$, $c=(1,-3,2,6)$, where $N=50,U=V=43,W=37$ and $R/P=1850/1849$. Each is registered by $X=3,Y=4$ and a length-seven integer transverse vector. More generally if $m^2=2D^2-1$ and $2m-1=r^2+s^2$ for integers $r,s$, these registered examples have the form $b_0=(1,0,0,m)$, $a=(1,r,s,m-1)$, $c=(1,-s,r,m-1)$, with $X=(m-1)/2,Y=(m+1)/2$. For them $P=(N-m)^2$, $R=P+1$, and the integer bound is attained. The shells $D=5,29,169,985$ admit such examples. This certificate uses ordinary rational normalized chart data. The rational projective waist examples can have irrational normalized spinor coordinates and require their own denominator convention.
+<a id="ou-registered-normal-integer-gap"></a>[A stronger integer gap on the ordinary rational normal chart](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap).
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 

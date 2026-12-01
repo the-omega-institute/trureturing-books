@@ -1,0 +1,264 @@
+# O.2.7.2 Gaussian fluctuations of half-filled midpoint entropy {#sec-ch39-s05-s08-s07-s02-midpoint-clt}
+
+::: {.remark #rem-ch39-p2e-tribonacci-midpoint-clt title="A Uniform Midpoint Central Limit Law for Actual Open Chains"}
+**Manual derivation.** Fix $0<\rho<1$. On the actual $2n$-site open chain from integer site $s\ge0$, the bonds are consecutive letters of the infinite Tribonacci word $W$, with hoppings $\rho^2,\rho,1$ on $A,B,C$. Let $E_s(n)$ be the entropy of the first $n$ sites at half filling, and $c(\rho)$ the typical coefficient of O.2.7. Write $\beta^3=\beta^2+\beta+1$ with $\beta>1$, $\Lambda=\beta^4$, and let $\Phi$ be the standard normal distribution function. All logarithms are natural. There is a finite $V_\rho>0$ such that for all sufficiently large integers $M$, [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+$$
+\sup_{s\in\mathbb Z_{\ge0}}\ \sup_{x\in\mathbb R}
+\left|
+\frac1M\#\left\{M\le n<2M:\frac{E_s(n)-c(\rho)\log n}{\sqrt{V_\rho\log n}}\le x\right\}
+-\Phi(x)
+\right|
+\le \frac{C_\rho}{\sqrt{\log M}} .
+\tag{1}
+$$
+
+For $n$ uniform on the integers in this window, the variance of $(E_s(n)-c(\rho)\log n)/\sqrt{\log n}$ also tends to $V_\rho$, uniformly in $s$. The proof gives a convergent first-return formula for $V_\rho$.
+
+### Physical comparison and local entropy increments
+
+Set $b_0=\log 2$ and $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The midpoint bonds $s+n-1$ lie beyond the initial prefix $D_K$ of $W=D_K R^K(W)$. Here $|D_K|<3\Lambda^K$ and the three images are $R(A)=ABACABABACABA$, $R(B)=ABACABACABA$, and $R(C)=ABACABA$. The regular depth-$K$ tile containing a midpoint and both its neighbors fit in the corresponding physical chain. Every midpoint is at least $M-1\ge16\Lambda^K$, and the first regular tile ends before $5\Lambda^K$, so both neighbors are regular. Throughout the window $\log n=K\log\Lambda+O(1)$, uniformly in $s$. The O.2.8 comparison can use this common $K$ since the buffer fits and the shorter side has $n=O(\Lambda^K)$ sites. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+
+The three-tile cross-block estimate and clipped isometries of O.2.8 give an **absolute** $O_\rho(1)$ entropy difference between the physical midpoint and the rotated pure sign model at the seed cut on grid $k_0$, for fixed $k_0=k_0(\rho)$. For the physical sign cross block $Z=Q\operatorname{sgn}(H)Q^\perp$, its clipped model counterpart differs by at most $C_\rho$ in trace norm for all buffered positions and lengths. A cross singular value $z$ contributes $\varphi(z)=h((1+\sqrt{1-z^2})/2)$ to the entropy, where $h$ is the binary entropy in nats. With $u=\sqrt{1-z^2}$, the derivative $z\operatorname{atanh}(u)/u$ is at most one because $\operatorname{atanh}(u)\le u/\sqrt{1-u^2}$. The endpoint bounds follow by continuity. Thus the singular-value variation inequality bounds the absolute entropy error by the same $C_\rho$. We can remove all the rotations at an additional $O_\rho(1)$ cost. Remove them from fine to coarse. At grid $k$ let $J$ be the product of the finer, now unrotated, kernel isometries into grid $k_0$. The lower local sign modes are orthogonal to $\operatorname{ran}J$, so the conjugation induced by $E_k$ on grid $k_0$ is $I+J(E_k-I)J^*$. Each seed column of $J$ stays in the two incident grid-$k$ spans. Indeed, each kernel column reaches only within its incident finer spans, and refinement of a span retains its endpoints. The lifted disjoint rotation supports are still orthogonal. Supports confined to one side preserve the entropy. If the seed cut crosses the grid-$k$ bond $p,p+1$, columns with indices $\le p-1$ or $\ge p+2$ lie on their respective sides. A rotation support of diameter at most $24$ whose lift meets both sides therefore uses only a bounded number of coordinates near $p,p+1$. The crossing conjugation differs from identity by bounded rank and operator norm at most $\epsilon_k$. Expanding its conjugation of a sign bounds the change in cross trace norm by $O(\epsilon_k)$. The sum is finite by O.2.8. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+With rotations removed, write the fine sign as $X=D+B\Sigma B^*$, with $\Sigma$ the coarse sign, $D$ the local component signs, and $B$ the kernel isometry. Each is in the parity gauge of O.2.8. At each coarse cut keep two functions, one for each boundary seed $g$ in its own side. If $C$ is the compression of $\Sigma$ to that side, write $G_g(u)=\langle g,(uI-C)^{-1}g\rangle$ for $u>1$. Detaching the $A$ attachments of the $C$ dimers leaves $C,B,BAB,BAAB$ in the interior. The middle site of each $BAAB$ is a coarse seed. If a fine cut touches such a component, that seed is one of the two endpoints of the parent bond. The common ends $ABACABA$ of the neighboring images determine the slices across the parent junctions, including for the first or last child. Thus the indexed child and parent parity determine the signed local matrices for both endpoint queries. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+For either fine endpoint in a kernel-free component its diagonal resolvent is local. In a $BAAB$ component let $U$ be its slice on the queried side, $D_U$ the compressed local sign, and $v_U$ the slice of its unit kernel vector. Removing pure modes of whole components and eliminating the remaining whole kernel coordinates shows that the fine endpoint diagonal is the corresponding diagonal of $(uI-D_U-mv_Uv_U^*)^{-1}$. Writing $\mathcal S$ for the queried side, the scalar is
+
+$$
+m=
+\begin{cases}
+u-1/G_g(u),&g\in\mathcal S,\\
+u-(u^2-1)G_g(u),&g\notin\mathcal S .
+\end{cases}
+\tag{2}
+$$
+
+In the first case, $\Sigma_{gg}=0$ and the Schur complement at $g$ gives the formula. In the second, write $\Sigma=\left(\begin{smallmatrix}S&A\\ A^*&C\end{smallmatrix}\right)$ with $g$ on the $C$ side. The identities $SA=-AC$ and $A^*A=I-C^2$ give $m=\langle g,(I-C^2)(uI+C)^{-1}g\rangle$. Chirality gives $\langle g,Cg\rangle=0$ and identifies the diagonal resolvents of $C$ and $-C$, yielding (2).
+
+Let $r$ be the fine entropy minus the coarse entropy. A cut between components has $r=0$. A split kernel-free component contributes its fixed slice entropy. For a split $BAAB$ choose the side omitting $g$. On this side the whole local modes contribute zero entropy and the whole kernel coordinates have compression $S$. Schur elimination gives the determinant ratio $\det(uI-D_U-mv_Uv_U^*)/u^{|U|}$ after dividing the normalized fine determinant by the normalized coarse one. For any chiral compressed sign $C$ of dimension $d$, with $h(p)=-p\log p-(1-p)\log(1-p)$, its entropy minus $db_0$ is $\int_1^\infty\log\big(\det(uI-C)/u^d\big)\,du$. In fact each eigenvalue pair $\pm\lambda$ uses $\int_1^\infty\log(1-\lambda^2/u^2)\,du=2h((1-\lambda)/2)-2b_0$, including $\lambda=1$ by integrability. It follows that
+
+$$
+r=|U|b_0+\int_1^\infty
+\log\!\left(\frac{\det(uI-D_U-mv_Uv_U^*)}{u^{|U|}}\right)\,du
+.
+\tag{3}
+$$
+
+For a split component the difference from the whole-component marginal entropy has absolute value bounded by the slice marginal entropy, by subadditivity and the entropy triangle inequality. The one- and two-site slice bounds of O.2.8 give $|r|\le b_0$. Equations (2) and (3) therefore give a bounded reward and exact boundary update from the two incoming functions and one indexed edge. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+Fix the unrotated model separately on each three-tile buffer, with the fixed pair sign at grid $K-1$ of O.2.8. Extend the same unrotated component recursion below $k_0$ through grid zero. This adds only $k_0$ bounded increments. A subtile of depth $L\le K-1$ inside the central tile fixes its seed cut at grid $L$, hence fixes both incoming functions for all its physical bonds. Write $S_L=\sum_{j=1}^L r_j$ for its internal score, taken in order from coarse to fine. The omitted entropy at grid $L$ is at most the bounded terminal entropy plus $(K-1-L)b_0$. We have the pointwise comparison
+
+$$
+|E_s(n)-S_L|\le C_\rho(1+K-L)
+\tag{4}
+$$
+
+whenever the midpoint lies in that subtile. The comparison uses the true exterior in the physical estimate and holds for every such midpoint.
+
+### Address law, returns, and variance
+
+Use the vertex $x=(X,e)$ of type $X$ and first-site parity $e$. An indexed child $i$, starting at zero, goes to $(R(X)_i,e+i\bmod 2)$ with probability $w_{R(X)_i}/(\Lambda w_X)$, where $w=(1,\beta-1,\beta^{-1})^{\mathsf T}$. Write $X_j$ for the vertex after $j$ choices and $P$ for the vertex transition. The two-step choices $(0,0),(1,0),(1,1),(0,1),(1,3),(0,3)$ reach all six vertices from each root, so $P^2$ is positive. With $v=(1,\beta^{-1},\beta^{-2})$, the stationary law is $\pi(X,e)=v_X w_X/(2vw)$. The two-sided law $\Pi$ has these starting weights and the indexed transition products on every finite interval. A full depth-$L$ tile with root $x$ gives the exact path law
+
+$$
+\frac{d\mathbb U_{x,L}}{d\mathbb P_x}
+=\frac{g(X_L)}{(P^L g)(x)},\qquad g(Y,e)=1/w_Y .
+\tag{5}
+$$
+
+Indeed the path probabilities telescope, and each indexed path corresponds to one physical bond. For a block of edges with $a$ steps before it and $b$ after it, summing the last $b$ replaces $g(X_L)$ by $P^bg$ at the block's end. Positivity of $P^2$ gives $\|P^jg-\pi g\|_\infty=O(\theta^j)$ and the corresponding total variation mixing for root distributions, for some $\theta<1$. Thus the block law differs from its stationary law by $O(\theta^a+\theta^b)$ in total variation, uniformly in the root and block length. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+Mark index $4$ from $(A,0)$ to itself. It cuts a detached $A$ attachment between a whole $C$ dimer and a whole $BAB$, giving zero reward and both new functions $u/(u^2-1)$. Use a two-edge path to $(A,0)$ and then the marked edge. The probability of this prescribed triple is at least $p=(\min w/(\Lambda\max w))^3>0$, so the chance of waiting more than $3j$ steps for a mark is at most $(1-p)^j$, uniformly in the initial vertex. The past of a stationary path almost surely contains a mark. Starting just after its last mark defines the stationary reward at the next step, because every occurrence fixes the vertex and both entire boundary functions. From the marked state let $T$ be the time to the next mark and $R_T$ its accumulated reward including that mark. Successive pairs $(T,R_T)$ are independent copies under the indexed Markov law, and $|R_T|\le b_0 T$. Set
+
+$$
+\mu=\frac{\mathbb E R_T}{\mathbb E T},\qquad
+\sigma^2=\frac{\mathbb E(R_T-\mu T)^2}{\mathbb E T},\qquad
+V_\rho=\frac{\sigma^2}{\log\Lambda}.
+\tag{6}
+$$
+
+These expectations can be taken over first-return words, each of probability $\Lambda^{-T}$. Truncation at length $d$ in the moments through degree two costs $O_\rho((d+1)^2\theta_0^d)$ for some $\theta_0<1$, by the exponential tail.
+
+**Four choices by hand.** From either parity of $A$, $4444$ always cuts the detached attachment and earns zero. The word $3344$ follows $A\to C\to C\to A\to A$. The first two cuts split isolated $C$ dimers and each earns $b_0$. The third is the detached attachment after the central dimer of $R(C)$, and the fourth is the marked type of attachment in $R(A)$. Both earn zero. Both words preserve terminal parity, end at $A$, and leave both functions equal to $u/(u^2-1)$. The reward difference is $2b_0$ even with any common continuation. In (6), the one-step return $4$ and the four-step return $3344$ from $(A,0)$ have respectively $(T,R_T)=(1,0)$ and $(4,2b_0)$ with positive probabilities. Thus $\sigma^2>0$.
+
+For a physical four-site example, the triples $ABA$ and $ACA$ both occur in $R(A)$. With outer hopping $a=\rho^2$ and central hopping $b=\rho$ or $1$, the even-to-odd hopping block has rows $(a,0)$ and $(b,a)$. Its orthogonal polar factor has diagonal $2a/\sqrt{4a^2+b^2}$, so the left two sites have entropy $2h((1-2a/\sqrt{4a^2+b^2})/2)$. The midpoint with central $C$ has strictly larger entropy at this length.
+
+### Complete-tile estimate with the endpoint weight
+
+Let $t$ be a complex moment parameter and $z$ mark the number of steps. From the reset state put $F(z,t)=\mathbb E[z^T e^{tR_T}]$, and let $B(z,t)$ have coefficient at $z^m$ equal to $\mathbb E[e^{t S_m}g(X_m);T>m]$. From an admissible initial state $\xi$ (vertex and two boundary functions), use its first mark time $D_\xi$ and define $A_\xi(z,t)=\mathbb E_\xi[z^{D_\xi}e^{tS_{D_\xi}}]$. Define $B_\xi$ as $B$ with this initial state and with $D_\xi$ in place of $T$. A state coming from a finite buffer can be continued for any number of steps by refining its grids. The local rules depend on the incoming functions and indexed edge only, and the mark makes every such continuation agree with the same reset dynamics. The generating function of the endpoint-weighted moment from $\xi$ is
+
+$$
+U_\xi(z,t)=\sum_{m\ge0}z^m\mathbb E_\xi[e^{tS_m}g(X_m)]
+=B_\xi(z,t)+\frac{A_\xi(z,t)B(z,t)}{1-F(z,t)} .
+\tag{7}
+$$
+
+Condition on the first mark and use its fixed outgoing data to obtain (7). Uniform exponential tails and $|S_m|\le b_0m$ give absolutely convergent series for $F,A_\xi,B,B_\xi$, uniformly bounded and holomorphic on the interior of a closed product of disks $|z|\le r_0$ and $|t|\le\delta_0$, for some $r_0>1$ and $\delta_0>0$. This applies also to all initial states in (4). At $t=0$, $F(1,0)=1$ and $F_z(1,0)=\mathbb E T>0$. For $|z|<1$ its modulus is less than one. On $|z|=1$, equality $F(z,0)=1$ would require $z^T=1$ on the support, and $T=1$ has positive probability. Hence $1$ is the only zero of $1-F(z,0)$ on the closed unit disk. Isolation of the simple zero and compactness allow a circle of radius $r\in(1,r_0)$ enclosing this zero alone. By the implicit function theorem and Rouché's theorem, for a smaller disk in $t$ the sole zero inside this circle is simple and has the form $z_0(t)=e^{-\psi(t)}$ with $\psi(0)=0$. Implicit differentiation of $\mathbb E e^{tR_T-\psi(t)T}=1$ gives $\psi'(0)=\mu$ and $\psi''(0)=\sigma^2$.
+
+Subtract from (7) the pole term $\kappa_\xi(t)/(1-z/z_0(t))$, where $\kappa_\xi=A_\xi(z_0,t)B(z_0,t)/(z_0F_z(z_0,t))$. The remainder is holomorphic inside the circle and uniformly bounded on it, since its denominators stay away from zero there. Cauchy's estimate yields coefficients bounded by $C r^{-L}$. Shrink the disk so $|z_0(t)|<\sqrt r$. Dividing the coefficient by the exact denominator in (5), which is bounded above and away from zero, gives
+
+$$
+\mathbb E_{\mathbb U_{x,L}} e^{tS_L}
+=e^{L\psi(t)}a_{\xi,L}(t),\qquad
+a_{\xi,L}(0)=1,\qquad |a_{\xi,L}(t)-1|\le C_\rho |t| .
+\tag{8}
+$$
+
+Indeed the amplitude after factoring out $e^{L\psi(t)}$ is uniformly bounded and holomorphic on a fixed disk. Cauchy estimates on a smaller disk give the stated bound and uniformly bounded first and second derivatives at zero. A further fixed shrink makes its logarithm holomorphic. Thus the mean is $L\mu+O_\rho(1)$ and the variance $L\sigma^2+O_\rho(1)$, uniformly in $\xi$. The same proof with terminal observable identically one gives those moment estimates under the Markov law. It applies to the stationary reward by conditioning on its past and averaging the uniformly bounded amplitudes.
+
+This gives a second variance bound from the two equal-terminal words. For $4m$ stationary steps, condition on the preceding past and on the endpoints of successive four-edge blocks. For blocks equal to $4444$ or $3344$ starting at $A$, reveal only membership in that pair, and reveal every other word. Each eligible block has two equally likely choices, independently conditioned on this record, by the Markov product and equal endpoints. Changing one choice leaves all other block rewards fixed and changes the total by $2b_0$. The expected number of eligible blocks is $2m\,\pi_A\Lambda^{-4}$, where $\pi_A=\pi(A,0)+\pi(A,1)$. Total variance and the stationary moment estimate from (8) give
+
+$$
+\sigma^2\ \ge\ \frac{\pi_A b_0^2}{2\Lambda^4}.
+\tag{9}
+$$
+
+For the tile normal approximation let $\sigma=\sqrt{\sigma^2}$. Use $t=iy/(\sigma\sqrt L)$ in (8). Taylor expansion of $\psi$ through order two gives a remainder at most $C_\rho|y|^3/\sqrt L$ in the centered exponent. For $|y|\le\delta\sqrt L$ with fixed sufficiently small $\delta>0$, that exponent has real part at most $-y^2/4$. Integrating the exponential along the segment between that exponent and $-y^2/2$, and using (8), bounds the characteristic function difference by $C_\rho (|y|+|y|^3)e^{-y^2/4}/\sqrt L$. Esseen's smoothing inequality bounds the Kolmogorov distance by a constant times the integral of this difference divided by $|y|$ over that interval, plus $C/(\delta\sqrt L)$ for the bounded normal density. This proves a uniform $C_\rho/\sqrt L$ bound for $(S_L-\mu L)/(\sigma\sqrt L)$.
+
+### From complete tiles to arbitrary physical windows
+
+Start by subdividing the intersected depth-$K$ tiles once, so every retained root has depth at most $K-1$. Recursively subdivide only fragments straddling an endpoint of the physical window, retaining complete tiles at their first eligible depth. At most two fragments need subdivision at any depth, and each has at most thirteen children. The initial number of intersected tiles is bounded because each depth-$K$ length is comparable to $\Lambda^K$. Treat a single bond as a depth-zero tile. If $p_i$ is the fraction of sampled bonds in retained depth $L=K-i$ tiles, there are boundedly many at each depth and
+
+$$
+p_i\le C\Lambda^{-i},\qquad
+\sum_i p_i(1+i)^2\le C,\qquad 1\le i\le K .
+\tag{10}
+$$
+
+All bounds are uniform in the start. In each retained tile the conditional sampling law is exactly (5). The same decomposition gives the two-sided stationary law in the interior of a physical address. A fixed block far from both ends has the tile mixing estimate above unless its coarse position fell in the omitted prefix. The fraction with omitted prefix longer than $i$ is $O(\Lambda^{-i})$, so the block law converges uniformly to $\Pi$ as its distances to the ends grow.
+
+For $L\ge K/2$, the tile estimate compares $(S_L-\mu L)/(\sigma\sqrt L)$ to $\Phi$. The scale change to $\sqrt K$ changes the normal distribution function by $O(i/K)$ uniformly in its argument, using boundedness of $|x|\Phi'(x)$. The center change and the deterministic comparison (4) shift the normalized variable by at most $C_\rho(1+i)/\sqrt K$. Bounding the distribution of a pointwise perturbed variable between the two shifted distributions and using the bounded normal density gives a conditional error $C_\rho(1+i)/\sqrt K$ for $(E_s(n)-\mu K)/(\sigma\sqrt K)$. The total weight of $L<K/2$ is exponentially small. Summing by (10) gives $C_\rho/\sqrt K$.
+
+For the second moment, (8) and (10) give mean $O_\rho(1)$ and second moment $K\sigma^2+O_\rho(1)$ for the mixture of $S_L-\mu K$. The mean within depth $L$ is $-\mu i+O_\rho(1)$, and its conditional variance is $L\sigma^2+O_\rho(1)$. The difference in (4) has bounded $L^2$ norm under the mixture, so by Cauchy–Schwarz the physical second moment differs by $O_\rho(\sqrt K)$ and its mean is still $O_\rho(1)$. These bounds also imply $E_s(n)/\log n\to\mu/\log\Lambda$ in probability uniformly over starts. The density limit in O.2.7 identifies this with $c(\rho)$. Finally, $\log n=K\log\Lambda+O(1)$ and $E_s(n)=O_\rho(K)$ give a uniform pointwise difference $O_\rho(K^{-1/2})$ upon changing the normalization and center to those in (1). The same change preserves the second-moment limit. This proves (1) and the variance claim. The bounded physical error leaves the order-one fluctuation law and any phase-dependent bounded term in the mean open. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+### How does the variance depend on the hopping ratio?
+
+The mean coefficient $c(\rho)$ and variance coefficient $V_\rho$ extend continuously to $0\le\rho\le1$ when the chain-length limit is taken first. In particular, both one-sided variance limits retain the strictly positive lower bound $\pi_A b_0^2/(2\Lambda^4\log\Lambda)$ of (9).
+
+To see continuity, fix one first-return word and follow its two boundary responses from the mark. For each $t>1$, set $u=t^{-2}$. The five rational updates in O.2.7.1 have denominators at least $1-u$ throughout $0\le\rho\le1$ and $0\le z\le1$, since $a^2+A_0=1-b^2\le1$ in that section's notation. The same bound holds for the two-site $BAB$ reset denominator $1-ua_4^2$. The incoming responses after the mark are fixed. Induction therefore extends each finite history continuously to both endpoints. The one- and two-site logarithmic losses are bounded in absolute value by $-\log(1-t^{-2})$, integrable on $(1,\infty)$. The kernel-free slice contributions are continuous by continuity of the binary entropy, including pure occupancies. Thus its total reward $R_\rho$ is continuous for this return word. [Scalar updates and slice integrals in Appendix O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md)
+
+The word probabilities $\Lambda^{-T}$ and exponential tail of $T$ are independent of $\rho$. Since $|R_\rho|\le b_0T$, the sums for $\mathbb E R_\rho$, $\mathbb E(TR_\rho)$ and $\mathbb E R_\rho^2$ converge uniformly on $[0,1]$. Truncating to $T\le d$ discards at most $C(d+1)^2\theta_0^d$ from any of these moments, for constants $C<\infty$, $\theta_0<1$ independent of $\rho$. In (6) the denominator is fixed as well. The stationary frequency of the marked transition is $\pi(A,0)/\Lambda$, and consecutive marks delimit independent cycles of mean length $\mathbb ET$, so $\mathbb ET=\Lambda/\pi(A,0)$. Formula (6) now gives the two continuous extensions, using $c(\rho)=\mu/\log\Lambda$.
+
+At $\rho\downarrow0$ a single indexed step contributes exactly $b_0$ in the limit if its child is $B$ or $C$, and zero if it is $A$. Indeed $A_0\to0$, $a,a_4\to1$ in the slice formulas, so the singleton increment tends to $b_0$, the pair and the middle $BAB$ increments to zero. The isolated dimers and outer $BAB$ bonds contribute $b_0$ throughout. This reduces the endpoint variance to the fluctuations of a child-type count. The parent-to-child count matrix and its tilted characteristic polynomial are
+$$
+M=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix},\qquad
+P(x,z)=\det\!\bigl(xI-M\operatorname{diag}(1,z,z)\bigr)
+=x^3-(7+4z)x^2-(4z+z^2)x-z^2 .
+$$
+Let $x(t)$ be the positive Perron root at $z=e^t$, so $x(0)=\Lambda$. The type transition is $D_w^{-1}MD_w/\Lambda$ with $D_w=\operatorname{diag}(w_A,w_B,w_C)$. Weighting each visit to $B,C$ by $e^t$ therefore gives limiting log moment per step $\log x(t)-\log\Lambda$. The eigenvalue is simple and isolated near $t=0$. Its spectral projection gives a bounded analytic prefactor nonzero at zero. Differentiating twice gives the limiting variance per step. Equivalently, the same bounded-reward path at $\rho=0$ has the first-return moment formula (6). Thus
+$$
+c(0^+)=\frac{b_0}{\log\Lambda}\frac{x'(0)}{\Lambda},\qquad
+V_{0^+}=\frac{b_0^2}{\log\Lambda}
+\left[\frac{x''(0)}{\Lambda}-\left(\frac{x'(0)}{\Lambda}\right)^2\right].
+$$
+For a numerical check, put $l=\Lambda$, $d=3l^2-22l-5$ and $v=x'(0)=(4l^2+6l+2)/d$. Implicit differentiation of $P(x(t),e^t)=0$ gives
+$$
+x''(0)=\frac{4l^2+8l+4+(16l+12)v-(6l-22)v^2}{d}.
+$$
+These expressions give $c(0^+)\approx0.10850868$ and $V_{0^+}\approx0.04486459$ in natural-log units.
+
+At $\rho\uparrow1$, the limits are given by the same first-return law with $q=1/\sqrt3$, $A_0=1/3$ and $a_4=2/\sqrt5$ in its slice rewards. The return words $4$ and $3344$ still collect $0$ and $2b_0$, respectively. This is an iterated limit of coefficients measured on the physical chains at fixed $0<\rho<1$. At exactly $\rho=1$ all microscopic hoppings equal one, and the physical comparison used for the CLT assumes fixed $0<\rho<1$. At exactly $\rho=0$ only the disjoint $C$ bonds hop. For example, on $2n$ sites containing $k$ such bonds one half-filled ground state occupies each negative-energy dimer mode and any $n-k$ isolated site orbitals. In this state the physical midpoint entropy equals $b_0$ if a $C$ dimer crosses the cut and zero otherwise, uniformly in chain length.
+
+### The first variance correction at strong modulation
+
+Take the physical window limit at fixed $\rho>0$ as in (6), then let $\rho\downarrow0$. Set $\epsilon=\rho^2$ and $L=\rho^2\log(1/\rho)$. For all sufficiently small positive $\rho$, the variance lies below its endpoint value and satisfies
+
+$$
+V_\rho=V_{0^+}+\kappa L+O(\rho^2),\qquad
+\kappa=\frac{2\log 2}{\log\Lambda}\,
+\frac{58\Lambda-1003-87/\Lambda}{3872}
+=-0.0509421030\ldots .
+$$
+
+On a marked return word write $k=1$ for a $B$ or $C$ child and $k=0$ for an $A$ child. At $\epsilon=0$ the two scalar responses of O.2.7.1 are bits, both zero at the mark. A $B$ or $C$ child sets both bits to one. An interior $A$ child clears both. A first or last $A$ child copies the corresponding incoming bit to the same side and clears the other. If that bit is $\eta$, this extreme edge earns the coefficient $g=1-\eta$ of $L$. Index $6$ in $R(A)$ earns $g=1/4$, and all other indices earn zero. These are the local slices used for the strong-modulation mean in O.2.9. [@rem-ch39-p2e-tribonacci-strong-modulation-coefficient]
+
+For a return of length $T$ write $K_T=\sum k$, $G_T=\sum g$, and let $R_\rho$ be its total entropy reward. The estimate needed for the variance is
+
+$$
+|R_\rho-b_0K_T-LG_T|\le C\epsilon(T+1)^{3/2}.
+$$
+
+To prove it, set $u=t^{-2}$ for $t>1$. The five response maps tend to $z,1,0,1,0$. Uniformly in $0\le z\le1$ their errors and the reset errors are at most $C\epsilon/(1-u)$. For $F_0(z)-z$ the numerator is $A_0(1-2z+uz^2)$, and $F_4$ has numerator between zero and $1-a^2$. Both denominators are at least $1-u$. The two-site $BAB$ reset is $(1-a_4^2)/(1-ua_4^2)$, while the remaining bounds follow from $A_0=O(\epsilon)$ and $1-a^2=O(\epsilon)$. The limiting maps copy or forget, so after $j$ steps $|z-\eta|\le\min(1,C(j+1)\epsilon/(1-u))$. In a two-site $BAAB$ reward, replacing $z$ by $\eta$ thus changes the log integrand by at most $\log(1+C(j+1)\epsilon^2u/(1-u)^2)$, since both log arguments are at least $1-u$. On $1<t\le2$ its integral is $O(\epsilon\sqrt{j+1})$ by $1-u\asymp t-1$ and the integrability of $\log(1+x^{-2})$ on $(0,\infty)$. On $t\ge2$, using $|z-\eta|\le1$ costs at most $C\epsilon\int_2^\infty t^{-2}\,dt$.
+
+The constant-bit pair reward $2h((1-\sqrt{a^2+A_0\eta})/2)$ equals $(1-\eta)L+O(\epsilon)$ because $a=1-\epsilon/2+O(\epsilon^2)$ and $1-a^2-A_0=O(\epsilon^2)$. The singleton differs from $b_0$ by $O(\epsilon)$, from its integrable bound $C\epsilon u$. The middle $BAB$ bond gives $2h((1-a_4)/2)=L/4+O(\epsilon)$ and all other slices are constant. Summation gives the word estimate. Its remainder is $O(\epsilon)$ in $L^2$ by the exponential tail of $T$.
+
+Distinguish the four states $A_0^{\rm bit},A_1^{\rm bit},B,C$, where the subscript counts the nonzero bits. Reflecting an $A_1^{\rm bit}$ state exchanges its two extreme indices and preserves the joint reward counts. Put $z=e^t$. Counting each indexed child with weight $e^{tk+sg}$ gives
+
+$$
+N(t,s)=\begin{pmatrix}
+4+2e^s+e^{s/4}&0&4z&2z\\
+4+e^s+e^{s/4}&1&4z&2z\\
+4&2&3z&2z\\
+2&2&2z&z
+\end{pmatrix},\qquad
+\Psi(t,s)=\log\bigl(\lambda_{\rm PF}(N(t,s))/\Lambda\bigr).
+$$
+
+The indexed transition probabilities differ from $N/\Lambda$ by the type-weight diagonal conjugation. Equivalently the positive Perron eigenvector of $N$ gives tilted indexed probabilities proportional to $e^{tk+sg}$ times its child-to-parent ratio, normalized by $\lambda_{\rm PF}(N)$. A return to the marked edge resets the full state, so this ratio telescopes. The tilt still gives positive probability to the bounded paths to a mark, and summing the tilted return probabilities yields $\mathbb E e^{tK_T+sG_T-\Psi(t,s)T}=1$. With $m=\mathbb ET$, put $U=K_T-(\mathbb EK_T/m)T$ and $W=G_T-(\mathbb EG_T/m)T$. Differentiating this identity at zero gives $\Psi_{ts}(0,0)=\mathbb E[UW]/m$. Applying (6) to the centered return reward $b_0U+LW+O_{L^2}(\epsilon)$ and using $L^2=o(\epsilon)$ gives $\kappa=2b_0\Psi_{ts}(0,0)/\log\Lambda$.
+
+For the explicit value, at $s=0$ the characteristic polynomial is $(x-1)P(x,z)$, where $P=x^3-(7+4z)x^2-(4z+z^2)x-z^2$. Put $H=x^2-4xz-z^2$. Differentiating the determinant in $s$ gives $12xz+4z^2-9(x-1)H/4$ at $s=0$. Thus on the Perron root $P(x,e^t)=0$ one has
+
+$$
+\Psi_s(t,0)=\frac{9(x-1)H-48xz-16z^2}{4x(x-1)P_x}.
+$$
+
+At $z=1$, $x=\Lambda$ and $x'(0)=(4\Lambda^2+6\Lambda+2)/(3\Lambda^2-22\Lambda-5)$. Differentiating the fraction and reducing by $\Lambda^3=11\Lambda^2+5\Lambda+1$ gives $\Psi_{ts}(0,0)=(-87\Lambda^2+1015\Lambda-568)/3872$. Dividing the cubic by $\Lambda$ gives the displayed form for $\kappa$, which is negative since $\Lambda<12$.
+
+The order-$\rho^2$ remainder also has a coefficient. For each fixed return word set $x=(1-u)/\epsilon>0$ and propagate the limiting response $Z(x)$ from the two zero mark values. With $u=1-\epsilon x$ the five maps tend, in order, to
+
+$$
+z\mapsto\frac{1+(x-1)z}{x+1-z},\quad 1,\quad 0,\quad 1,\quad
+z\mapsto\frac{1-z}{x+1-z}.
+$$
+
+The two- and three-site $BAB$ resets tend to $1/(1+4x)$ and $1$. These limits follow directly by dividing the vanishing numerators and denominators by $\epsilon$, with $x+1-z\ge x$. For a pair, the difference of its log integrand from the constant-bit integrand tends to $\log[(x+1-Z(x))/(x+1-\eta)]$. On $1<t\le2$, the Jacobian $dt/(\epsilon\,dx)=\tfrac12(1-\epsilon x)^{-3/2}$ is at most four and the previous log bound is at most $\log(1+C(j+1)/x^2)$. Beyond $t=2$ the integrated difference is $O((j+1)\epsilon^2)$ for a fixed word. Dominated convergence and the constant-bit entropy expansion therefore give the pair’s next coefficient
+
+$$
+J_{\rm pair}=\frac{(1-\eta)(1+\log4)}{2}
++\frac12\int_0^\infty\log\frac{x+1-Z(x)}{x+1-\eta}\,dx .
+$$
+
+For a singleton the coefficient is $-\eta$ by dominated convergence with $Ct^{-2}$, for the middle $BAB$ bond it is $(1+\log16)/8$ by binary entropy expansion, and for the constant rewards it is zero. Sum these terms over the word to obtain $J_T$. The return-word error bound already proved dominates the scaled remainder by $C(T+1)^{3/2}$, hence convergence to $J_T$ holds in $L^2$. Expanding (6) once more gives the convergent first-return expression
+
+$$
+V_\rho=V_{0^+}+\kappa L+\rho^2 V_2+o(\rho^2),\qquad
+V_2=\frac{2b_0}{m\log\Lambda}
+\mathbb E\!\left[U\left(J_T-\frac{\mathbb E J_T}{m}T\right)\right].
+$$
+
+### Numerical intervals for the midpoint coefficients
+
+With natural logarithms, the physical coefficients satisfy
+
+$$
+\begin{aligned}
+0.0248686&<V_{1/2}<0.0248794,\\
+0.0181475&<V_{1^-}<0.0181584,\qquad
+0.1362718<c(1^-)<0.1362722 .
+\end{aligned}
+$$
+
+Here the midpoint window tends to infinity first at each fixed $0<\rho<1$, uniformly over starting sites. The marked return time $T$ in (6) has a law independent of $\rho$ and an exponential tail. For each finite return word, the scalar maps and reward integrals in O.2.7.1 are continuous up to $\rho=1$ (the integrands after $y=1/t$ stay bounded near this endpoint). Its total reward has absolute value at most $T\log 2$. Dominated convergence in (6) therefore evaluates the two iterated limits by setting $\rho=1$ in the address process.
+
+Write $b_0=\log 2$, $k=a_4^2$, $\tau=(1-k)/(1-ky^2)$ and $H_4=2h((1-a_4)/2)$. The scalar rules forget parity. Summing the two parities gives type mass $\pi_X=v_X w_X/(v\cdot w)$, and every specific index from $X$ to $Y$ still has probability $w_Y/(\Lambda w_X)$. For the first three indices in each image the outgoing pairs are $(F_0(L),F_4(L)),(F_1(L),F_3(L)),(F_2(L),0)$ with types $A,B,A$ and rewards $\Delta_A(L),\Delta_B(L),0$. The last three give the reflected choices using $R$. All other indices reset both functions. Below a tuple gives the child type, pair and reward, with its multiplicity in front.
+
+| Parent | Reset outcomes |
+|---|---|
+| $A$ | $2(C,(1,1),b_0),\ 2(A,(0,0),0),\ (B,(1,k),b_0),\ (A,(\tau,\tau),H_4),\ (B,(k,1),b_0)$ |
+| $B$ | $2(C,(1,1),b_0),\ 2(A,(0,0),0),\ (B,(1,1),b_0)$ |
+| $C$ | $(C,(1,1),b_0)$ |
+
+Keep the last reset and up to $D-1$ subsequent choices. If the last $D$ choices all read a response, evaluate just these choices from $(1/2,1/2)$. The resulting finite chain has $6\sum_{j=0}^{D-1}6^j+6^D$ states. Let $m_i$ be the stationary probability of taking reset $i$, whose child type is $X_i$. A particular word of $j<D$ choices following this reset and ending in $Y$ has mass $m_i\Lambda^{-j}w_Y/w_{X_i}$. A length-$D$ word without a remembered reset has mass $\Lambda^{-D}w_Y\sum_X\pi_X/w_X$. Both formulas telescope the indexed probabilities. They give the stationary law of the finite chain.
+
+For a word $w$ of $D$ maps from $F_0,\ldots,F_4$, let $W_X(w)=|\Delta_X(F_w(1))-\Delta_X(F_w(0))|$ for $X=A,B$. Each $F_i$ has fixed monotonicity in its input for every $0<y<1$ (the determinant for $F_0$ is $(q-y^2a^2)^2$). The loss integrands increase in the response. Consequently these two seeds bound the entire reward even for a $y$-dependent older response. For a fixed queried side, each of the five update names occurs once per parent and fixes its child type. Reading the dependencies backwards fixes the side at each step, and reading forward from a given initial type then fixes the actual indexed edges. There are two possible queried sides for the final reward. Its $D+1$ indexed probabilities telescope to $w_X/(\Lambda^{D+1}w_{\rm initial})$. Since $1/w_{\rm initial}\le\beta$, the following bounds the conditional expected absolute difference between the true and truncated rewards given any state before these $D$ choices:
+
+$$
+\delta_D=\frac{2\beta}{\Lambda^{D+1}}\sum_{|w|=D}\bigl(W_A(w)+w_B W_B(w)\bigr).
+$$
+
+Every type admits the common reset $(C,(1,1),b_0)$ with probability at least $\epsilon=1/\Lambda$. Splitting off this same probability couples two chains from arbitrary states, leaving mismatched states after $m$ choices with probability at most $\theta^m$, $\theta=1-\epsilon$. The true stationary reward $r_j$ and the finite-history reward $r^D_j$ both lie in $[0,b_0]$. For $d_j=r_j-r^D_j$, expand the change in lag-$j$ covariance as $\operatorname{Cov}(d_0,r_j)+\operatorname{Cov}(r^D_0,d_j)$. For $j\ge1$, the first term is bounded by $b_0\delta_D\theta^{j-1}$ using the oscillation of the future conditional mean. The second is bounded by $b_0\delta_D$ for $1\le j\le D$. For $j>D$, condition before the $D$ preceding choices. The conditional expectation from there has absolute value at most $\delta_D$, so its oscillation at time zero is at most $2\delta_D\theta^{j-D-1}$. Since $\mathbb E|r^D_0-\mathbb E r^D_0|\le b_0/2$, the second term is then bounded by $b_0\delta_D\theta^{j-D-1}$. At lag zero the variance changes by at most $2b_0\delta_D$. Summing gives error $b_0[2(1+D)+4\Lambda]\delta_D/\log\Lambda$ in $V$.
+
+The [replay](../replay/tribonacci-midpoint-variance.js) uses $D=6$, $J=200$ covariance lags and the positive-weight eight-node rule of O.2.7.1 on 26 dyadic panels. Every finite loss has nonnegative power-series coefficients by the chiral compression formula. The artificial constant response $1/2$ is realized by assigning equal spectral weights to $C^2=0,1$ at each boundary. Use one dimer across the cut and one whole dimer on each side, and mix the two same-parity sites locally with equal amplitudes. The seeds $0,1$ use only whole or crossing dimers. Finite refinements preserve chirality. The loss is bounded by $B=5$ at $\rho=1/2$ and $B=4$ at $\rho=1$ since its maximum is at most $-\log(1-a^2-A_0)$. The argument in O.2.7.1 gives single-integral error $\eta=B(2/3^{16}+10^{-14}+2^{-26})$. For each extreme-seed width the program sums absolute differences at the nodes and adds $2\eta$. Clipping the quadrature reward to $[0,b_0]$ leaves its error at most $\eta$.
+
+For the finite chain let $P$ be its transition operator, $g(S_0)=\mathbb E[r_1\mid S_0]$, $\mu=\mathbb E g$, and let $r_0$ be the quadrature reward ending at $S_0$. Starting with $h_0=0$, iterate $h_{j+1}=g-\mu+Ph_j$. The finite sum is $[\mathbb E r_0^2-\mu^2+2\mathbb E((r_0-\mu)h_J(S_0))]/\log\Lambda$. The coupling bound ensures absolute covariance summability, so the infinite sum gives (6). The omitted tail is bounded by $b_0^2\Lambda\theta^J/\log\Lambda$. For a uniform reward error $\eta$ on the same chain, the covariance expansion above bounds the change by $b_0\eta$ at lag zero and $2b_0\eta\theta^{j-1}$ at lag $j\ge1$. Thus quadrature adds at most $b_0(1+4\Lambda)\eta/\log\Lambda$ to the variance error, and the total mean coefficient error is at most $(\eta+\delta_D)/\log\Lambda$. The outward-rounded binary64 replay verifies the rational quadrature moments and algebraic root brackets by integer arithmetic and encloses logarithms with the odd atanh series. It obtains $\delta_D<7.19\cdot10^{-8}$ for $\rho=1/2$ and $\delta_D<1.23\cdot10^{-7}$ at the endpoint.
+:::
