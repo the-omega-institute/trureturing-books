@@ -637,6 +637,16 @@ $$
 $$
 `ARGUED` If the difference in log transfer between broken and direct paths is $o(h^2)$ at every point and in every orthogonal plane, all components of $d\alpha$ vanish. On a simply connected region $\alpha=df$. Taking $L=e^{-f}$ gives the factor $L(A)/L(C)$ on every path, with its overall scale fixed by a single rate calibration. For a cylinder with angular coordinate $\theta\bmod2\pi$, take $\alpha=k\,d\theta$ with $k\ne0$. Every small right-triangle comparison gives one, while one winding around the cylinder gives $e^{2\pi k}$. Extending local agreement to the entire region therefore requires control of noncontractible loops. This inference uses the stipulated oriented integral. Proper time on a physical clock also depends on its worldline.
 
+<a id="ou-native-right-bend-rate-stability"></a>
+
+**How accurately can a regional rate potential account for right turns that close only approximately?** Use the [oriented transfer one-form](#ou-native-right-bend-redshift-potential) on a ball of radius $r$ centered at the origin of a Euclidean tangent chart. Suppose every shrinking right triangle on every orthonormal pair at each point satisfies $|\lim_{h\to0}2h^{-2}\log R_{\partial\triangle}|\le B$. Equivalently, $d\alpha$ has magnitude at most $B$ on every oriented unit area element. Define $F(x)=\int_0^1\alpha_{tx}(x)\,dt$ using the observed transfer on rays from the origin. For a path from $A$ to $C$, the fitted endpoint model predicts $L(A)/L(C)=e^{F(C)-F(A)}$ with $L=e^{-F}$.
+
+`ARGUED` Differentiate $F$ in direction $v$ and integrate by parts in $t\,\alpha_{tx}(v)$ to obtain
+$$
+(\alpha-dF)_x(v)=\int_0^1 t\,(d\alpha)_{tx}(x,v)\,dt .
+$$
+On any piecewise smooth path $c$ in the ball the error between the log transfer and the endpoint potential difference is at most $\tfrac12 B\int|c\wedge dc|$, and it vanishes along radial paths. The worst error per unit tangent is at most $Br/2$. On a two-dimensional disk the form $\alpha=B(x\,dy-y\,dx)/2$ shows this uniform bound is sharp even after optimizing over all potentials. On a circle of radius $\rho<r$, every gradient integrates to zero while $\oint\alpha=B\pi\rho^2$. Divide by the circumference and let $\rho\uparrow r$ to obtain the same lower bound $Br/2$. These estimates concern area-normalized infinitesimal readings within the prescribed model. Inferring such a bound from measurements at finite scale also requires control of the scale error.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
