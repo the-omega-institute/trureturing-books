@@ -104,6 +104,21 @@ In standard rational coordinates the infimum remains $d_{k+1}$. A rational matri
 
 For that scalar example restrict the single window to a primitive integer ray $(q,p_1,\ldots,p_k)$ of height at most $H$. The discrepancy is $|7q^2-\sum_i p_i^2|/[8(q^2+\sum_i p_i^2)]$, at least $1/[8(k+1)H^2]$ when $1\le k\le3$. For the matching upper bound use $p_j+q_j\sqrt7=(8+3\sqrt7)^j$ with all other auxiliary coordinates zero. The rays have heights $p_j$ and consecutive heights satisfy $p_{j+1}<16p_j$. Their discrepancies are $1/[8(p_j^2+q_j^2)]$. The optimum is therefore of order $H^{-2}$ for $1\le k\le3$, while $k=4$ gives exact energy at height two via the ray $(1,2,1,1,1)$.
 
+### The four rational auxiliary overheads {#sec-ch38-12-rational-overhead-classes}
+
+`ARGUED` Let $H=\langle h_1,\ldots,h_r\rangle$ be the positive definite part of a rational diagonalization of the energy defect $A(I-A)$. Its least rational Gram column count is $r+s$, where $s$ is the least dimension of a positive definite rational form $W$ with $H\oplus W\simeq\langle1\rangle^{r+s}$. A rational isometric embedding gives a rational orthogonal complement, and a direct-sum isometry gives the reverse implication.
+
+Write $d$ for a positive representative of the determinant class of $H$. At each place $v$ write $(\cdot,\cdot)_v$ for the Hilbert symbol, $\epsilon_v(H)=\prod_{i<j}(h_i,h_j)_v$ and $\tau_v=\epsilon_v(H)(d,d)_v$. Test the following possibilities in order:
+
+1. $s=0$ is possible exactly when $d$ is a square and every $\epsilon_v(H)=1$.
+2. $s=1$ is possible exactly when every $\tau_v=1$, because the complement must be $\langle d\rangle$ up to isometry.
+3. $s=2$ is possible exactly when $\tau_v=1$ at each place where $-d$ is a square.
+4. $s=3$ suffices by the preceding Meyer argument.
+
+The first two tests use the determinant and Hasse invariants of the standard form. For the third test, a binary complement of determinant class $d$ has local presentation $\langle a,d/a\rangle$ and Hasse sign $(a,-d)_v$. At split places this forces sign $1$, and at the other finite places either sign is attainable by nondegeneracy of the Hilbert pairing. Choose a positive definite complement at the real place. The signs $\tau_v$ are trivial outside finitely many places and have product one by Hilbert reciprocity. The existence theorem for rational quadratic forms gives a positive definite binary complement with these invariants. The determinant of the sum is a square and its Hasse signs are all one, so Hasse–Minkowski identifies it with the standard form. The finite tests only need the place $2$ and odd primes appearing in the numerators or denominators of the $h_i$.
+
+At any positive rank $r$, use $r-1$ scalar energy values $1/2$ and a last value among $1/2,1/3,1/4,1/8$. The last defects $1/4,2/9,3/16,7/64$ require respectively one, two, three or four rational squares. For $3/16$ the two-square obstruction follows from descent modulo three, and for $7/64$ the three-square obstruction is the one above. Rational Householder alignment puts the preceding $r-1$ scaled unit rows on coordinate axes, so the last defect gives the exact overhead. An energy value $1/j$ arises by projecting first onto a coordinate axis and then onto the all-ones ray in $\mathbb Q^j$. Thus each overhead occurs in the two-window model.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
