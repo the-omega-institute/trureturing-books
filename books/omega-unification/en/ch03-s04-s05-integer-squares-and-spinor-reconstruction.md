@@ -48,7 +48,7 @@ The reference Hopf connection retains the order of the swaps. Its pullback is $\
 
 `CERT` The factorization also matters. For each swap there are $32$ shortest words implementing its action on every spinor. To enumerate them, form the ordered pairs of the $64$ elementary gates, multiplying the left factors and the right factors separately in execution order and identifying a simultaneous sign change. Exactly $8$ of the $32$ possible first instructions in these factorizations fix the limiting state $(1,1,1,1)/2$. Among their words the ratios of the summed instruction clock to the endpoint clock tend to $1,2,3$. Indeed write $\alpha=y^2$, $\beta=x^2$, $\gamma=3n^2+3n+1$. Multiplying the rotors gives the unordered pairs of overlap deficits times $N$ as $\{\alpha,\beta\},\{\alpha,\gamma\},\{\beta,\gamma\},\{\gamma,\gamma\}$, each occurring twice. For the other factorizations the first overlap tends to $0$ or $1/2$, so their internal arcs do not all shrink.
 
-`MODEL` The square gives an operational test for an arithmetic projection. Assume classical RH and use the centered, full [Poisson preparation of the paired zero ordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), with characteristic function $F$ and positive cusp coefficient $A_{\rm P}$. In each trial use one signed ordinate $\Gamma$ for both arms and count a click with conditional probability $(1-\cos(\Gamma z))/2$. Calibrate the two probes separately. A timing probe compares a broken route with the direct route using $z=\kappa_t(2a-c)/v_0$. A transport probe compares the two orders of the swaps using $z=\kappa_J J$. The positive gains convert the two respective readings to the phase argument. At height $H=H_n$ the arguments are asymptotic to $C_t/\sqrt H$ and $C_J/H$, where $C_t=(2-\sqrt2)\kappa_t/v_0$ and $C_J=2\kappa_J$. Substitution in $(1-\Re F(z))/2\sim(A_{\rm P}/4)|z|\log(1/|z|)$ yields the single-trial probabilities
+`MODEL` The square gives an operational test for an arithmetic projection. Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the centered, full [Poisson preparation of the paired zero ordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), with characteristic function $F$ and positive cusp coefficient $A_{\rm P}$. In each trial use one signed ordinate $\Gamma$ for both arms and count a click with conditional probability $(1-\cos(\Gamma z))/2$. Calibrate the two probes separately. A timing probe compares a broken route with the direct route using $z=\kappa_t(2a-c)/v_0$. A transport probe compares the two orders of the swaps using $z=\kappa_J J$. The positive gains convert the two respective readings to the phase argument. At height $H=H_n$ the arguments are asymptotic to $C_t/\sqrt H$ and $C_J/H$, where $C_t=(2-\sqrt2)\kappa_t/v_0$ and $C_J=2\kappa_J$. Substitution in $(1-\Re F(z))/2\sim(A_{\rm P}/4)|z|\log(1/|z|)$ yields the single-trial probabilities
 
 $$
 p_t\sim \frac{A_{\rm P}C_t\log H}{8\sqrt H},\qquad
@@ -56,6 +56,22 @@ p_J\sim \frac{A_{\rm P}C_J\log H}{4H}.
 $$
 
 `ARGUED` Draw the ordinate afresh on each trial and generate its conditional click with fresh randomness, independently across trials. If the ratio of the trial count $m$ to $\sqrt H/\log H$ tends to infinity and its ratio to $H/\log H$ tends to zero, the probability of at least one click tends to one for the timing probe and to zero for the transport probe. This follows from the no-click probability $(1-p)^m$. For example $m=\lfloor H^{3/4}\rfloor$ lies in this window. With a fixed finite spectral band of second moment $\mu_2>0$, the two single-trial probabilities are instead asymptotic to $\mu_2 C_t^2/(4H)$ and $\mu_2 C_J^2/(4H^2)$ by Taylor expansion. The bandwidth, coupling and independent preparation of trials are experimental assumptions in this comparison.
+
+### Rational additive readings for the native clock {#square-ou-native-clock-prime-rank}
+
+`ARGUED` At the integer-square preparation $(4,2,2,1)/5$, the leg-additive logarithmic clock has a finite rational description. When a recorded leg has positive overlap $p$, its cost is $-K\log p$. The prime valuations of $p$ add along a recorded route. Unique factorization makes equality of their totals equivalent to equality of the logarithmic times at a common $K>0$.
+
+`CERT` The following counts use the 64 bilateral gates with independently selected trigrams $(1,\pm1,\pm1,\pm1)/2$. Breadth-first multiplication of their two unit factors from $(1,1)$ gives $1,64,464,47$ new signed pairs at depths zero through three, totaling $24^2$. Simultaneous negation gives the same action, and the starting spinor has 288 signed images. For the overlap replay use twice each unit as an integer quaternion $A$ or $B$. For $Q=(4,2,2,1)$ form $A Q\overline B$ and take its dot product with $Q$, divided by $100$. Take absolute values when projective acute lifts are allowed. For a single-instruction experiment restrict the pair to the 64 elementary choices before forming the overlap. Keep only values strictly between zero and one. Across all three conventions each overlap is an integer divided by $50$.
+
+| Recorded arcs | Distinct positive overlaps | Prime valuation rank |
+| --- | ---: | ---: |
+| One endpoint arc per complete native word, with acute lifts | 28 | 15 |
+| One arc per instruction, with projective acute lifts | 19 | 12 |
+| One arc per instruction, with positive signed overlaps | 12 | 9 |
+
+Conjugating by an orbit action moves any starting point to the chosen base and preserves the alphabet of elementary gates, since conjugation in each Hurwitz factor preserves the real part $1/2$ of the trigrams. Thus these counts cover the whole orbit. The 28 numerators are $1,4,5,6,7,11,12,13,17,18,19,22,23,24,25,29,30,31,32,35,36,37,40,41,42,43,47,48$. The single-instruction projective list is $1,4,6,7,11,12,13,17,22,23,24,29,31,32,36,37,42,47,48$, and its signed-positive sublist is $1,12,13,24,29,31,32,36,37,42,47,48$. The last list already generates the prime directions $2,3,5,7,13,29,31,37,47$. Use the numerators $1,32$ for primes $2,5$, then $12,42$ for primes $3,7$, and take the remaining prime numerators. The projective list adds the directions $11,17,23$. The complete-word list adds $19,41,43$.
+
+`ARGUED` Each dimension is minimal for rational additive readings that determine clock equality over arbitrarily long recorded walks. For each independent overlap choose an out-and-back walk from the base realizing it. The inverse of each elementary instruction is elementary, and the inverse of a complete native word is realizable in the finite generated group. Thus each walk belongs to the same arc convention, returns to the base with identity tangent transport, and has twice the overlap's valuation vector. If the number of rational coordinates were smaller than the rank, the readings of these walks would satisfy a nonzero integer relation. Splitting its positive and negative multiplicities gives two concatenations with identical readings. Their prime totals differ by independence, so their log times differ. This applies even when the endpoint and tangent transport are already fixed.
 
 ### 3.4.1.1.5.1.2 Two preparations with the same square readouts {#square-ou-native-square-reflection}
 
@@ -140,5 +156,132 @@ The five adaptive queries can also be selected with a uniform noise margin. Supp
 Choose the two left triples for the last queries to maximize $|e\cdot(\ell\times\ell')|$. The six crosses give twice the face diagonals with coordinate patterns $(\pm1,\pm1,0)$ up to signs and permutations. The maximum is twice the sum of the two largest absolute coordinates of $e$, hence at least $2$. The matrix with rows $\ell,\ell',e$ has squared Frobenius norm $7$ and determinant of magnitude at least $2$. Its two largest singular values have product at most $7/2$, so its smallest singular value is at least $4/7$. Solve for $u=O_qr_2$ using the two measured projections and $e\cdot u\approx(r_1\cdot r_2)/\sqrt3$. The error of this third projection is at most $16\sqrt3\,\varepsilon$. Consequently $\|\hat u-u\|\leq14\sqrt{14}\,\varepsilon$.
 
 In particular, any two states fitting all five readings to accuracy $\varepsilon$ satisfy $\sin d\leq14\sqrt{14}\,\varepsilon$. Indeed the separation of the two rotated copies of an input vector of norm $\sqrt3$ is $2\sqrt3\sin d$ times the sine of its angle to the relative axis. The two tetrahedral input lines have acute separation $\arccos(1/3)$, so at least one input has that sine at least $1/\sqrt3$. Comparing both fits to the same reconstructed images gives the stated bound. This error constant is sufficient for uniform stability of the five-query protocol.
+
+`ARGUED` **What can a fixed reference see?** Let $q,q'$ be the terminal spinors of two paths in the same calibrated frame. Prepare a separate unit reference $h$. On a fresh copy at each labeled bilateral gate $q\mapsto a q\bar b$ of §38.18, read the squared overlap $P_{ab}(q)=|\langle h,a q\bar b\rangle_{\mathbb R^4}|^2$. Give all $64$ addresses equal weight. Two paths with the same projective endpoint give identical intensities at every address. Conversely, the table distinguishes any two different projective endpoints, even with the reference held fixed.
+
+Write $Q=O_q,\ U=O_h,\ V=O_a^{\mathsf T}UO_b$. The rotation trace identity gives $4P_{ab}-1=\langle V,Q\rangle_{\rm F}$. A uniformly sampled trigram rotation sends coordinate axis $i$ uniformly to the four oriented ends of the other two axes. Multiplication on either side by a diagonal Klein four rotation permutes the addresses, so products of distinct entries of $V$ have mean zero. The mean of $V_{ij}^2$ is the mean square of the four entries left after removing row $i$ and column $j$ of $U$. By row and column normalization this equals $(1+U_{ij}^2)/4$. Multiplying $4P_{ab}-1$ by $V_{ij}$ and averaging thus recovers each entry of $Q$.
+
+How accurately must the instrument resolve a short arc? Let $D$ be the root-mean-square difference between the two intensity tables at corresponding addresses and $d=\arccos|\langle q,q'\rangle|$. The second moments above and $\|O_q-O_{q'}\|_{\rm F}^2=8\sin^2d$ give $\sin^2d/8\le D^2\le\sin^2d/4$. For $h=1$, opposite quarter turns about $k$ attain the lower bound. Identity and a half turn about that axis attain the upper bound. Two reference settings can remove this directional dependence. Use $1$ on a quarter of the trials and $(i+j+k)/\sqrt3$ on the rest, retaining the reference label. The weighted mean of $U_{ij}^2$ is then $1/3$ at every entry, giving $D^2=\sin^2d/6$. These endpoint readings apply separately to each zero-ordinate preparation. Distinguishing a direct arc from an orthogonal broken path with the same projective endpoint requires an attitude or clock reading along the way.
+
+Using these two labelled reference settings, reading along the direct arc $xz$ and the broken path through a right corner $y$ gives an exact resolution scale even if either clock can be retimed monotonically. Let both legs $a,b$ be acute and positive, with $\cos c=\cos a\cos b$. Set $y=e_0$, $x=\cos a\,e_0+\sin a\,e_1$, and $z=\cos b\,e_0+\sin b\,e_2$. The component of $y$ normal to the plane of $x,z$ is $\sin a\sin b/\sin c$. It is largest at the corner, increasing along the first leg with the sine of the angle traveled and decreasing along the second with the sine of the angle remaining. Orthogonally project each point onto the plane and normalize. The projected points run through the direct minor arc in order, since the projection of $y$ has positive coefficients in the basis $x,z$. Matching each point to its projection therefore attains the discrepancy forced at the corner under any matching. The smallest possible maximum RMS difference between the two records is exactly $\sin a\sin b/(\sqrt6\sin c)$. For two legs of $\pi/4$ it is $1/\sqrt{18}$, while the final tables agree. [Fixed-reference reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7275951305) · [Optimal matching for the right-corner path](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276204721)
+
+<a id="ou-twelve-native-rh-readout"></a>
+
+**How do twelve native references feed the RH readout?** `ARGUED` The fixed-reference reconstruction and two-reference isotropy above explain what squared overlaps retain. Twelve rational Hurwitz rays give an isotropic complete record that can feed the [channel with two fixed arithmetic lags](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock). We reuse the projective reconstruction mechanism; the additional result is its arithmetic readout on these finite native settings and the [three-input composition bound](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition).
+
+Take the carrier $\mathcal P=\mathbb H(\mathbb Q)^\times/\mathbb Q^\times$: identify nonzero rational quaternions exactly when they differ by a nonzero rational scalar. Write
+
+$$
+N(q)=q\bar q,\qquad P_q=\frac{qq^{\mathsf T}}{N(q)},\qquad
+\kappa(q,r)=\frac{(q\cdot r)^2}{N(q)N(r)}=\operatorname{tr}(P_qP_r).
+$$
+
+This is the projective kernel and rank-one projector representation of *Omega Math* §4.3.1. In the matrix expression $q$ is a real four-dimensional column. The entries of $P_q$ are rational, even when the ray has no rational unit representative. In one calibrated quaternion reference frame use the labeled unit representatives
+
+$$
+V=\{1,i,j,k\}\cup
+\left\{\frac{1+\sigma_1i+\sigma_2j+\sigma_3k}{2}:\sigma\in\{-1,1\}^3\right\}.
+$$
+
+These twelve rays already occur in the native catalogue of §38.18. Alternatively, keep the physical reference at $1$ and switch twelve elementary gates: for $g_d(q)=L_dq\bar R_d$, the effective reference is $g_d^{-1}(1)=\bar L_dR_d$. For the axial references $1,i,j,k$ choose addresses $1,10,6,15$, respectively. For the sign triples in the order $---,--+,-+-, -++,+--,+-+,++-,+++$ choose $66,2,5,11,3,13,7,30$. Converting divisibility of $d$ by $2,3,5,7,11,13$ into the left and right trigram signs and multiplying gives these references up to overall sign. Each reference below has weight $1/12$; uniform sampling of all $64$ addresses has different ray multiplicities.
+
+`MODEL` At every setting reproduce the same deterministic endpoint, or the same deterministic endpoint conditioned on a retained label, and generate a comparator bit with click probability $p_r(q)=\kappa(q,r)$. This reads the squared real quaternion-line overlap; a phase-erasing comparison of a single Hopf direction does not supply this contract. Draw each zero sample independently of the comparator bit, use lag $s(2)$ on a click and $s(-2)$ otherwise, and keep the same acceptance weight and cutoff $Q\ge4096$. Retain the reference label and use known common offset and gain
+
+$$
+A=R_Q(-2),\qquad D=R_Q(2)-R_Q(-2)\ge4c>0,\qquad
+F(q)_r=A+D\kappa(q,r).
+$$
+
+The positive gain comes from the cited channel's RH secant estimate. Repeatable preparation, the physical comparator, the common reference frame, calibration and independent spectral sampling remain experimental model premises. Twelve settings supply twelve expectation values, rather than an exact encoding in a finite outcome alphabet. The finite algebra below holds for every $A\in\mathbb R,D>0$.
+
+**A process realization of the squared-overlap bit.** `ARGUED` Reuse the [normalized qubit Choi comparison](https://github.com/the-omega-institute/trureturing-books/blob/a35f6a2d043478b65fcd5bbf32d1d3586ff771f3/books/quantum-geometry/en/ch39-s22-ternion-field-transformer-and-rational-rotor-dynamics.md?plain=1#L191) to encode the real ray in two qubits. For $q=a+bi+cj+dk\ne0$, put
+
+$$
+U(q)=\frac1{\sqrt{N(q)}}
+\begin{pmatrix}a+bi&c+di\\-c+di&a-bi\end{pmatrix},\qquad
+\lvert J(q)\rangle=(U(q)\otimes I_2)\lvert\Phi\rangle,\qquad
+\lvert\Phi\rangle=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}.
+$$
+
+Inside the matrix, $i$ is the complex unit. The four basis matrices obey the quaternion multiplication relations, so $U(xy)=U(x)U(y)$ and $U(\bar q)=U(q)^\dagger$. Expanding $\Phi$ gives $\langle\Phi\rvert(M\otimes I_2)\lvert\Phi\rangle=\operatorname{tr}M/2$, hence
+
+$$
+\langle J(r)\mid J(q)\rangle
+=\frac{\operatorname{tr}(U(r)^\dagger U(q))}{2}
+=\frac{r\cdot q}{\sqrt{N(r)N(q)}}.
+$$
+
+Projection onto $J(r)$ therefore has Born click probability exactly $\kappa(q,r)$. The four vectors $J(1),J(i),J(j),J(k)$ form a complex orthonormal basis. The encoded real coefficients are $q/\sqrt{N(q)}$, so equality of their projectors identifies exactly the real rays. Rational rays without rational unit lifts are included. For unit $L,R$, the identity $(A\otimes B)\Phi=(AB^{\mathsf T}\otimes I_2)\Phi$ gives
+
+$$
+J(Lq\bar R)=(U(L)\otimes\overline{U(R)})J(q).
+$$
+
+Apply the known native left and right controls and project onto the fixed $\Phi$ to obtain $\kappa(q,\bar L R)$ at the twelve addresses above. Equivalently, apply known reference compensation $U(r)^\dagger$ on the first half before Bell return detection. This specializes the standard normalized process-state trace pairing. [Process-comparison normalization, §§II and IV](https://doi.org/10.1103/PhysRevA.71.062310)
+
+`MODEL` This realization requires a common multiplication frame, Bell preparation and detection, and either a call to $U(q)$ on each trial or repeatable preparation of the encoded endpoint $J(q)$. Executing known native words on a Bell input prepares their endpoints; an arbitrary rational endpoint requires its corresponding calibrated preparation. A known initial quaternion endpoint $q_0$ can be removed by calibrated left inverse control. An unknown reference state does not supply an inverse operation. Controlled access to an unknown unitary is unnecessary here, and a single unknown state is not a repeatable process. A single $H_i(q)=qi\bar q/N(q)$ agrees at $q=1,i$, whereas $\kappa(1,i)=0$, so it fails this real-ray comparison contract. The encoding also measures an endpoint: the four-dimensional bilateral action $G(q)=iq\bar i$ and the identity both send $1$ to $1$, but $G=\operatorname{diag}(1,1,-1,-1)$ has full-process Choi fidelity $|\operatorname{tr}G/4|^2=0$ against identity. Endpoint and full bilateral-process comparisons require separate specifications.
+
+**Pauli return suffices for means.** `ARGUED` Given the same qubit process and known reference controls, choose one of the three Pauli axes uniformly and either eigenstate with equal probability, prepare it, apply the relative process, and test return. Write the relative unit quaternion as $x=x_0+v$. Its rotation matrix has symmetric part $(2x_0^2-1)I_3+2vv^{\mathsf T}$ and a traceless antisymmetric part. Since $\|v\|^2=1-x_0^2$, its trace is $\operatorname{tr}R_x=4x_0^2-1$. Return along axis $e$ has probability $(1+e^{\mathsf T}R_xe)/2$. Averaging the six inputs gives
+
+$$
+p^{\rm P}_r(q)=\frac12+\frac{\operatorname{tr}R_x}{6}
+=\frac{1+2\kappa(q,r)}3,\qquad x=r^{-1}q\ \text{(normalized)}.
+$$
+
+Known native settings can also act as controls before and after the process. The Pauli bit is not a $\kappa$ bit, but its mean through the same spectral channel is $B+G\kappa$: Bell uses $(B,G)=(A,D)$, while Pauli uses $(B,G)=(A+D/3,2D/3)$. Apply the inversion and composition formulas below to Pauli means by consistently replacing $A,D$ with $B,G$. This sufficient scheme uses no entangled probe; no resource-minimality or measured cost advantage is asserted. [Average and entanglement fidelities, Eq. (3)](https://arxiv.org/abs/quant-ph/0205035)
+
+**A preparation-to-mean budget.** `ARGUED` Within this `MODEL`, use trace distance $T(\sigma,\tau)=\|\sigma-\tau\|_1/2$. Suppose the input preparation has trace-distance error at most $b$, the endpoint process and reference controls have half-diamond-norm errors at most $u,g_r$, and the final detector effect has operator-norm error at most $h_r$. States and detector effects must be valid. For Pauli return, $b,h_r$ are bounds averaged over the six input settings. If the encoded endpoint is prepared directly, include its total preparation error in $b$ and set $u=0$. Contractivity of trace distance under channels, successive replacement, and the detector-effect bound give actual click-rate error
+
+$$
+|\widetilde p_r-p_r^{\rm ideal}|\le\delta_r:=b+u+g_r+h_r.
+$$
+
+Suppose each actual conditional spectral mean differs from its prescribed value by at most $a_r$, and the report differs from the actual mean by at most $s_r$. Retain the conditional-law and independent spectral-sampling contract with the preparation/comparator randomness. The convex combination of the two conditional-mean errors costs at most $a_r$; click bias is multiplied by the original spectral gain $D$. Thus either scheme satisfies
+
+$$
+|\widehat m_r-(B+G\kappa(q,r))|\le\varepsilon_r
+:=s_r+a_r+D\delta_r,\qquad
+\varepsilon=\left(\frac1{12}\sum_r\varepsilon_r^2\right)^{1/2}.
+$$
+
+If actual spectral offset and gain errors are at most $\alpha,\beta$, take $a_r=\alpha+\beta$, since the actual click probability is in $[0,1]$. These calibration conditions require independent certification; no hardware measurements are supplied here. Finite sampling needs its own confidence argument. For $n$ IID spectral scores in $[-1,1]$ per reference, Hoeffding and a union bound over twelve settings give simultaneous $s_r=\sqrt{2\log(24/\xi)/n}$ with probability at least $1-\xi$, $0<\xi<1$. If calibration bounds are probabilistic too, combine their failure probabilities separately. Classical RH is proved and supplies $D>0$; it does not certify these experimental premises.
+
+`ARGUED` The twelve means recover $P_q$ exactly, with root-mean-square distance
+
+$$
+\begin{aligned}
+P_q&=\sum_{r\in V}\frac{F(q)_r-A}{D}\,rr^{\mathsf T}-\frac{I_4}{2},\\
+d_F(q,q')^2&:=\frac1{12}\sum_{r\in V}|F(q)_r-F(q')_r|^2
+=\frac{D^2}{6}\bigl(1-\kappa(q,q')\bigr).
+\end{aligned}
+$$
+
+Finite sign summation proves both identities. For indices $a,b,c,d\in\{0,1,2,3\}$,
+
+$$
+\sum_{r\in V}r_ar_b=3\delta_{ab},\qquad
+\sum_{r\in V}r_ar_br_cr_d
+=\frac{\delta_{ab}\delta_{cd}+\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc}}2.
+$$
+
+When all four indices agree, the fourth-order sum is $1+8/16=3/2$. Two distinct pairs give $8/16=1/2$. In every other case an odd sign power cancels. These exhaust the cases. Hence every symmetric $4\times4$ matrix $X$ satisfies $\sum_r(r^{\mathsf T}Xr)rr^{\mathsf T}=X+(\operatorname{tr}X)I_4/2$. Substituting the trace-one projector $P_q$ gives the inverse. For the traceless matrix $X=P_q-P_{q'}$, pairing this identity with $X$ under the trace gives $\sum_r(r^{\mathsf T}Xr)^2=\operatorname{tr}(X^2)=2(1-\kappa(q,q'))$, proving the distance formula.
+
+Equal tables give equal rank-one projectors, so the two rational vectors are collinear. The ratio of any corresponding nonzero coordinate is rational. Conversely, one ray gives one table. Any nonzero column of $P_q$ is a rational representative, so decoding requires no square root. This proves injectivity for every nonzero rational input. The projector and distance identities also hold on real projective space as a separate geometric extension, which drops Law II's rational-valued requirement.
+
+A known native continuation $g(q)=Lq\bar R$ permutes the table labels: $F(gq)_r=F(q)_{\bar LrR}$, with the reference on the right identified by its ray. To check closure, multiplication by an axial Hurwitz unit permutes coordinates and signs. A product of two half-integral units has half-integral coordinates, and norm one forces either an axial unit or four coordinates $\pm1/2$. Conjugation preserves the units too. Thus every native gate and word permutes $V$ and preserves RMS errors exactly. A common bilateral frame change must transform the state and every actual reference together; after an arbitrary frame change the references need not retain the original twelve coordinate labels.
+
+If a reference is redrawn independently and uniformly on every trial and its label erased, $\sum_r rr^{\mathsf T}=3I_4$ gives mean click probability $1/4$. In the common two-channel model, let $K_b$ be the conditional law of the entire spectral record when the comparator bit is $b$. The unlabeled record law is then $(3/4)K_0+(1/4)K_1$, identical for every endpoint. Reusing one hidden reference across records defines a different experiment. The finite fourth-moment identity justifies this projector reconstruction; it supplies no general Haar average or coercivity estimate for nonpolynomial spectral observables.
+
+### 3.4.1.1.5.2.1 How small an endpoint difference can four calibrated gate settings detect? {#ou-four-native-hopf-gain}
+
+`ARGUED` Use the same unit Hopf axis $v=(x,y,z)$ on every prepared copy and read the output direction in three dimensions. Apply the empty instruction and addresses $30030,462,2730$, undoing the known left rotation on each reading. For a gate $q\mapsto Lq\bar R$, the effective body axis is then $\bar RvR$. The four body axes $M_jv$ are, in order,
+
+$$
+(x,y,z),\qquad(y,z,x),\qquad(-z,x,-y),\qquad(z,-x,-y).
+$$
+
+Suppose two candidate endpoints have projective spinor distance $\theta\in[0,\pi/2]$. Their relative action in body coordinates is a rotation by $2\theta$ around a unit axis $u$. Setting $j$ gives vector chord separation $2\sin\theta\sqrt{1-(u^\mathsf{T}M_jv)^2}$. For every $u,v$ the largest of the four measured chords is at least $2\sin\theta/\sqrt3$, with optimal coefficient. Hence two endpoints fitting the same observation within chord error $\epsilon$ must satisfy $\sin\theta\le\sqrt3\,\epsilon$.
+
+`ARGUED` The required extremum is $\max_{u,v}\min_j|u^\mathsf{T} M_jv|=\sqrt{2/3}$ for unit vectors. Let $e_j$ be the signs of the projections. Reverse $u$ to make the first sign positive and allow either sign for a zero projection. For positive $w_j$, the minimum is at most $\|\sum_j w_j e_j M_j\|_{\mathrm{op}}/\sum_jw_j$. Use weights $(2,2,1,1)$ for sign patterns $+-+-$ and $+--+$. Both weighted sums have squared largest singular value $24$. Use equal weights for the other patterns. The squared largest singular value is $9$ for $++--$ and at most $10$ for the others, as one can check in those other cases by the maximum absolute row sum after multiplying the sum matrix by its transpose. This proves the upper bound. At $u=(1,-1,0)/\sqrt2$ and $v=(1,-1,1)/\sqrt3$, the four projections multiplied by $\sqrt6$ are $2,-2,-2,2$ in order, attaining the claimed endpoint bound.
 
 Continue with [calibration of the constant-speed S-arc](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration).

@@ -27,10 +27,10 @@ $$
 
 把窗内和窗外接到两盏相同的灯，读出亮度，再拿掉灯的标签。实平面上，记忆窗的轴向为 $\alpha$，输入的方位为 $\phi$，较暗的灯给出 $m_\alpha(\phi)=\min\{\cos^2(\phi-\alpha),\sin^2(\phi-\alpha)\}$。转动输入 $90^\circ$ 只会交换两灯。即使转动 $45^\circ$，也有两扇不同的窗在两次观察中都给出相同结果。例如轴向分别取 $-\pi/16$ 和 $\pi/16$，在 $\phi=0$ 和 $\phi=\pi/4$ 都无法辨别它们。改在 $\phi=\pi/8$ 复测，这对窗给出的较小份额分别为 $\sin^2(3\pi/16)$ 和 $\sin^2(\pi/16)$。
 
-这个 $22.5^\circ$ 间隔也使两次观察的最坏分辨能力达到最大。设两扇窗在允许交换正交补后相差 $h\in[0,\pi/4]$，以 $s=\sin h$ 衡量距离。只要两次输入的相对方位是 $\pi/8$，两次较暗读数中至少有一次相差 $s\sin(\pi/8)$ 或更多。取窗轴 $-\pi/16$ 与 $3\pi/16$ 就能达到等号。以经典 RH 为输入，若用第一个正零点纵坐标 $\gamma_1$ 的归一化相位驱动平面探针，$\phi=\gamma_1 t$，那么两次采样的最短最优对数时间间隔为 $\pi/(8\gamma_1)\approx0.02778257644$。这里的误差系数对应这个平面实验；把互补的读数命名为空间和时间仍属于本节的观察者模型。[最坏情形的推导和零点复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264050619)
+这个 $22.5^\circ$ 间隔也使两次观察的最坏分辨能力达到最大。设两扇窗在允许交换正交补后相差 $h\in[0,\pi/4]$，以 $s=\sin h$ 衡量距离。只要两次输入的相对方位是 $\pi/8$，两次较暗读数中至少有一次相差 $s\sin(\pi/8)$ 或更多。取窗轴 $-\pi/16$ 与 $3\pi/16$ 就能达到等号。若用第一个正零点纵坐标 $\gamma_1$ 的归一化相位驱动平面探针，$\phi=\gamma_1 t$，那么两次采样的最短最优对数时间间隔为 $\pi/(8\gamma_1)\approx0.02778257644$。这里的误差系数对应这个平面实验；把互补的读数命名为空间和时间仍属于本节的观察者模型。[最坏情形的推导和零点复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264050619)
 
 ::: {.example #ex-ch38-positive-spectrum-four-reads title="四次读数分辨两扇记忆窗"}
-在复二维空间中，一扇秩一窗由单位布洛赫向量 $x$ 表示。交换两盏灯的标签会把 $x$ 换成 $-x$。在对数时间 $0,h,2h,3h$ 各制备一次探针，记录较暗灯的份额 $m_x(t)=(1-|a(t)\cdot x|)/2$。固定轴向分量 $3/5$，让黎曼零点的正纵坐标 $\gamma$ 驱动横向相位。假设经典黎曼猜想，将零点按重数计入。给定非负归一化权 $w_\gamma$，制备的布洛赫向量为
+在复二维空间中，一扇秩一窗由单位布洛赫向量 $x$ 表示。交换两盏灯的标签会把 $x$ 换成 $-x$。在对数时间 $0,h,2h,3h$ 各制备一次探针，记录较暗灯的份额 $m_x(t)=(1-|a(t)\cdot x|)/2$。固定轴向分量 $3/5$，让黎曼零点的正纵坐标 $\gamma$ 驱动横向相位。由 [@conj-riemann-hypothesis]，将零点按重数计入。给定非负归一化权 $w_\gamma$，制备的布洛赫向量为
 $$
 F(t)=\sum_{\gamma>0}w_\gamma e^{i\gamma t},\qquad
 a(t)=\bigl(\tfrac45\operatorname{Re}F(t),\tfrac45\operatorname{Im}F(t),\tfrac35\bigr).
@@ -86,6 +86,12 @@ $$
 ::: {.viz src="spacetime-memory-schur-split-sandbox" preset="minkowski-minus-from-pythagorean-budget" height="540"}
 **正定勾股预算移项生出闵可夫斯基减号实验卡（`minkowski-minus-from-pythagorean-budget`）。** 同台对照三元球面上的正定加号总账 $\Delta\tau^2 + \Delta x^2 = \Delta t^2$ 与观察者求余移项后的闵氏双曲轨迹 $\cosh^2 r - \sinh^2 r = 1$（有理参数 $u = 1/2$ 时给出精确分数 $\gamma = 5/3$、$\gamma v = 4/3$，$(5/3)^2 - (4/3)^2 = 9/9 = 1$），并可拨动视界负载滑杆观察 $\eta_{\mathrm{load}} = 1/2$ 分水岭与 $\eta_{\mathrm{load}} \to 1$ 的 $90^\circ$ 归档翻转（`eq_smul_minkowski_of_null` 与 `bogoliubov_norm_conservation` 标绿色 `LEAN ✓`）。
 :::
+
+**从钟史反演空间速率（手工推导）。** 在共同坐标钟下，取两条值域在 $[p,q]$ 内的无量纲速率曲线，其中 $0\le p\le q<1$。两路在起点同速，在终点也同速。设 $A>0$，两条曲线均为 $A$-Lipschitz，等价地，均绝对连续且几乎处处满足 $|u_i'|\le A$。若 $A=0$，共同起始速率使两条曲线完全重合。令 $h=\|u_1-u_0\|_\infty$、$m=p+h/2$，并记钟亏率 $F(u)=1-\sqrt{1-u^2}$。两条累计固有时曲线的最大绝对差至少为
+$$
+C_p(h)=\frac{1}{2A}\int_0^h [F(m+r/2)-F(m-r/2)]\,dr.
+$$
+在最大速差时刻的两侧，速率包络迫使累计钟差至少变化 $2C_p(h)$。若 $T\ge4h/A$，可用三个交替的三角速差脉冲与共同斜坡，使最大钟差等于 $C_p(h)$，同时保持两路等长、同终钟且起止速率均为 $p$。两条候选若都在累计误差 $\eta$ 内拟合同一记录，须满足 $C_p(h)\le2\eta$。当 $p=0$ 时，$C_0(h)=h^3/(8A)+O(h^5/A)$。固定 $p>0$ 时，首项为 $ph^2/(4A\sqrt{1-p^2})$。因此允许静止会把最坏速率反演的误差阶从平方根变成立方根。这个读数条件也适用于 [§29.5.1 的两条正交路径](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-1) 所用的超静态圆球时钟。 [锐界构造与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7271281653)
 
 进一步审视**双观察者同时性错位与引力视界翻转（`MODEL` 对照经典相对论边界）**：携带着不同运动状态的观察者 $A$ 与 $B$，在本书模型中对应三元流形上相差一枚有理凯莱旋子 $\mathbf{R}(\boldsymbol{\sigma}_{AB}) \in \mathrm{SO}(3, \mathbb{Q})$ 的两套记忆子空间 $\mathcal{W}_A$ 与 $\mathcal{W}_B = \mathbf{R}(\boldsymbol{\sigma}_{AB})\mathcal{W}_A$。对宇宙中完全相同的两起事件圆弧 $\Gamma$，落入 $\mathcal{W}_A^\perp$ 正交盲区的分量被 $A$ 归类为“同时并存的纯空间距离”（$\kappa_{\mathrm{time}}^{(A)} = 0,\; \kappa_{\mathrm{space}}^{(A)} = 1$），而同一段圆弧斜切入 $\mathcal{W}_B$ 的记忆槽内，立即被 $B$ 归类为“先后演化的时间历史”（$\kappa_{\mathrm{time}}^{(B)} > 0$）。注意数学精度边界：在共享节拍圆 $\Delta\tau^2 + \Delta x^2 = \Delta t^2$（爱泼斯坦时空图）上旋转记忆切面是紧致正交变换，而物理惯性系之间的亚光速洛伦兹助推 $\mathrm{SO}^+(1,3)$（$u \in [0, 1),\; \lvert v\rvert < 1$）是严格保持不定间隔符号 $\operatorname{sgn}(\Delta t^2 - \Delta x^2)$ 不变的非紧双曲变换（对类空间隔产生同时性相对性 $\Delta t_B \neq 0$，但不会将类空间隔翻转为类时因果序；紧致 `MODEL` 中完整的 $90^\circ$ 空时互换 $\sigma = 1$ 则对应超出亚光速 $\mathrm{SO}^+(1,3)$ 的光锥／视界极限 $u \to 1$）；同样地，在史瓦西外度规 $ds^2 = -(1 - r_s/r)dt^2 + (1 - r_s/r)^{-1}dr^2 + r^2 d\Omega^2$ 中，全息负载比 $\eta_{\mathrm{load}}(r) := \frac{r_s}{r}$ 在 $r = 2r_s$ 处跨过 `1/2` 半载分水岭（$\kappa_{\mathrm{time}} = \kappa_{\mathrm{space}} = \frac{1}{2}$），并在视界 $r = r_s$（$\eta_{\mathrm{load}} = 1$）处达到满载饱和，越过视界进入 $r < r_s$ 后渐近平直时间基灵矢量 $\partial_t$ 转为类空、径向向内递减方向转为类时（克鲁斯卡尔—塞凯赖什延拓消除 $r = r_s$ 坐标奇点但保留内部因果锥倾倒，`文献结果`；从离散记忆窗完整导出 $3+1$ 维爱因斯坦场方程与视界幺正性仍属 `OPEN`：[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]）。
 

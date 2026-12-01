@@ -16,6 +16,11 @@
     - [3.4.1.1.5 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
     - [3.4.1.1.6 周期探针与旋转轴](ch03-s04-s06-periodic-probes-and-rotation-axes.md)
     - [3.4.1.1.7 带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
+    - [3.4.1.1.8 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
+    - [3.4.1.1.9 零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
+    - [3.4.1.1.10 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+    - [3.4.1.1.11 可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)
+    - [完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
 
 # 第二卷 第一问：规范耦合交汇、动能谱迹与希格斯门户
 
@@ -50,6 +55,7 @@
 - [第十三章 五百二十九面双钟作用、绕数阶梯与联合零点见证](ch13-winding-ladder-and-joint-vacuum.md)
 - [第十四章 六百二十四内部通道、局部记忆秩与反演辨识极限](ch14-624-channels-and-memory-rank.md)
 - [第十五章 四问全景总账、五重结构张力与第一性原理未解路线](ch15-unified-verdict-and-open-roadmap.md)
+  - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
 
 # 终章与附录
 
@@ -59,6 +65,11 @@
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
   - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
+  - [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
+  - [霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
+  - [两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
+  - [谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
+  - [有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
