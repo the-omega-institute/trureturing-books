@@ -257,3 +257,18 @@ $$
 The mixed derivative bound gives $|\partial_p D(h,p)|\le\Lambda h$. The acceleration cap gives $|p'|\le A p_+^3$, so the slownesses at the paired points differ by at most $A p_+^3 r$. Integrating over the interval of length $r$ gives $|\tau_{N_1}(p)-\tau_{N_2}(p)|\le\Lambda A p_+^3 a r^2=C r^3$ for every control, with $C=\Lambda A p_+^3\alpha$ independent of the number of readings.
 
 For sufficiently small $\varepsilon>0$ take $r=(2\varepsilon/C)^{1/3}$. The coordinatewise midpoint of the exact reading vectors lies within $\varepsilon$ of each vector in every coordinate. An estimate from this common observation has uniform error at least $a/2$ on one profile. Zero errors are also admissible. For each predeclared set of controls in this band, the preceding Borsuk–Ulam construction gives two profiles with identical readings and yields a lower bound of order $\min\{M-m,KB/q\}$. The larger of the two lower bounds matches the upper bound.
+
+## Can feedback from earlier readings improve localization? {#ou-lapse-adaptive-budget-order}
+
+`ARGUED` Keep the lapse range, slowness band and acceleration cap from the previous section. The $j$th control may depend on the first $j-1$ raw readings and must still give the same coordinate arrival. If each deterministic rule selecting a slowness function from the history is continuous into $L^1([0,L])$, the optimal worst-case uniform error with feedback remains $\Theta(\max\{q^{-1},\varepsilon^{1/3}\})$.
+
+For exact readings, bounded partial derivatives on the compact timelike range give
+
+$$
+|\tau_N(p)-\tau_{\widetilde N}(\widetilde p)|
+\le C\bigl(L\|N-\widetilde N\|_\infty+\|p-\widetilde p\|_1\bigr).
+$
+
+The first reading is continuous in the profile. Whenever the preceding $j-1$ readings are continuous, so are the selected slowness and the $j$th reading. Thus the full vector of $q$ readings is continuous on the boundary of the cube of bump translations used above. The Borsuk–Ulam antipodes give the same reading history and profile separation $\Omega(q^{-1})$. The shared history also selects the same controls.
+
+The noise lower bound allows any deterministic selection rule. In the construction that translates a bump between adjacent intervals, the two exact readings differ by at most $Cr^3$ for every admissible control. If $Cr^3\le2\varepsilon$, report their midpoint at each step. The two profiles have the same history, so the next control is shared and each error stays within the allowed bound. The resulting common transcript gives the uniform error lower bound $\Omega(\varepsilon^{1/3})$. The preassigned controls already attain the matching upper bound and are constant functions of the history.
