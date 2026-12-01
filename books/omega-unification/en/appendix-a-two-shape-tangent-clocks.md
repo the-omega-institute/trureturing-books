@@ -251,6 +251,30 @@ O_{T,g,w}\left(\epsilon(1+\log^2(1/\epsilon))+\frac1n\right).
 $$
 An instrument with finite harmonic range may retain only $|\gamma|\le Y$, using powers of magnitude at most $\lceil|g|Y/\delta\rceil$ and accounting for the discarded mass. Arbitrarily high ordinates use unbounded harmonic order. Each power is an operation on the measured fiber phase. The gate count for realizing the guide is a separate resource. [Poisson tail and truncated moments](appendix-a-cayley-label-information.md#ou-native-right-paired-ordinate-sign-tag)
 
+<a id="ou-native-bridge-weil-critical-band"></a>
+
+**Does the pole in the prime formula make the area reading diverge at $b=2\pi$?** The [zero trace](#ou-native-bridge-weil-prime-trace) $Z_b$ above converges absolutely for every $b>0$. The original prime sum reaches its convergence boundary at $b=2\pi$. Write $r=\pi/b$, $s_j=1/2+jr$, $L(s)=-\zeta'(s)/\zeta(s)$, and let $A_b$ denote the gamma integral above. The subtracted prime kernel is $2r\,n^{-s_1}(1+n^{-r})^{-2}$, multiplied by $\Lambda(n)$.
+
+`ARGUED` For an integer $M\ge0$, set $c_j=(-1)^{j-1}j$ and $S_M(x)=((M+1)+Mx)/(1+x)^2$. Removing the first $M$ powers of $(1+x)^{-2}$ leaves precisely $(-1)^Mx^MS_M(x)$. For $b<2\pi$, the absolutely convergent Euler sum for each extracted power gives $L(s_j)$. This yields a formula valid for $0<b<2\pi(M+1)$
+
+$$
+Z_b=A_b+\frac b{\sin(b/2)}-2r\sum_{j=1}^M c_jL(s_j)
++(-1)^{M+1}2r\sum_{n\ge2}
+\frac{\Lambda(n)S_M(n^{-r})}{n^{1/2+(M+1)r}} .
+$$
+
+The remaining prime sum converges absolutely and locally uniformly in this range. A sufficiently small complex neighborhood of each positive real parameter keeps the real part of its exponent above one. Exponential decay also gives analyticity of the zero sum and the gamma integral there. On the real axis $s>1/2$, the only pole of $L$ is at $s=1$. Nonvanishing of $\zeta$ on $0<s<1$ follows from the alternating Dirichlet series. At $b=2\pi j$ with $1\le j\le M$, take the limit of $b/\sin(b/2)$ together with $-2rc_jL(s_j)$. The expansion $L(s)=1/(s-1)-\gamma_{\rm E}+O(s-1)$ gives the finite combined limit $(-1)^{j-1}(\gamma_{\rm E}-2)$. After removal of these singularities the analytic identity extends throughout the interval.
+
+For example, $M=1$ gives the first boundary value directly
+
+$$
+Z_{2\pi}=A_{2\pi}+\gamma_{\rm E}-2+
+\sum_{n\ge2}\frac{\Lambda(n)}n
+\left[1-(1+n^{-1/2})^{-2}\right].
+$$
+
+The bracket lies between zero and $2n^{-1/2}$, giving a tail at integer $X\ge2$ of at most $4(\log X+2)/\sqrt X$. For any given $b>0$, $M=\lfloor b/(2\pi)\rfloor$ suffices. Within this power-subtraction method, removing one fewer term whenever $M\ge1$ leaves a kernel asymptotic to a nonzero constant times $n^{-p}$ with $p\le1$. The prime number theorem then implies that the remaining sum with weights $\Lambda(n)$ fails to converge absolutely. The gain thus determines which prime smoothing formula applies.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
