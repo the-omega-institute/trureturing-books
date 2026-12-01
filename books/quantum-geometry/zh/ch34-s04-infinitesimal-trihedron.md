@@ -165,6 +165,18 @@ $$
 **品红球面帽比青色平削面多出的角超 $\Omega(\epsilon)$，让绕行一圈的箭头转着回来。** 沿测地回路 $A \to B \to C \to A$ 拖动回路滑块 $t$：切向量平行移动一周精确偏转吉拉尔角超 $\Omega(\epsilon) = 2\arctan(\tan^2(\epsilon/2))$，旋量闭环相位精确记下一半 $-\Omega(\epsilon)/2$（高斯—博内与贝里和乐标 `ARGUED`）。
 :::
 
+沿两条路线输运切向后，若共同方位未知，怎样让同一组设置在每个方位都给出相同的平方读数？设制备方向为 $\beta$，两条路线的点击率差为 $d(\beta)=C\sin(s+2\beta)$。其中 $s$ 是未知的共同角，$C>0$ 是固定振幅。从 $N>0$ 个标签中等概率取一个，每个标签指定一个有理单位方向 $(\cos\beta,\sin\beta)$。固定该标签，独立重复两次成对测量。两次点击差乘积的条件均值为 $d(\beta)^2$。由 $\sin^2 t=(1-\cos 2t)/2$，标签平均恰在 $\mathbb E e^{4i\beta}=0$ 时对所有 $s$ 都相同，此时均值为 $C^2/2$。[成对切向测量与方位平均](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292727276)
+
+::: {.theorem #thm-ch34-rational-tangent-panel-fourth-harmonic title="四次谐波相消时有理方向标签数的锐整除界" lean="D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size"}
+给定正整数 $r$、有限列整点 $(a_j,b_j)$ 与非负整数重数 $w_j$，满足每点 $a_j^2+b_j^2=r^2$。若 $\sum_j w_j(a_j+i b_j)^4$ 的实部与虚部均为零，则 $2304\mid \sum_j w_j$。在半径 $5$ 上，点 $(5,0),(3,4),(3,-4)$ 分别取重数 $1054,625,625$，两项均消去，重数之和恰为 $2304$。
+:::
+
+::: proof
+写 $H+iK=(a+ib)^4$。当 $r$ 与 $6$ 互素时，圆方程给出 $12\mid ab$ 且 $a^2-b^2$ 为奇数。由 $r^4-H=8(ab)^2$ 与 $K=4ab(a^2-b^2)$ 得 $2304\mid r^4-H-24K$。按重数求和，利用两谐波分量相消，再约去与 $2304$ 互素的 $r^4$。若 $2$ 或 $3$ 整除 $r$，圆方程迫使它也整除每点的两个坐标；同时约去此因子可降至互素情形。半径 $5$ 的三点给出实部 $625,-527,-527$ 与虚部 $0,-336,336$，按所列重数两和均为零。完整证明由 Lean 内核检查。
+:::
+
+有限组有理方向可以通分到同一个整数半径。因此要使上述平方均值与方位无关，最少需要 $2304$ 个等概率标签。达到下界的装置只需三个不同的方向。
+
 三个内积与品红帽还能装进同一个复数。把三根射线代入[§29.7](ch34-s06-berry-sectors-and-path-integrals.md#sec-ch34-berry-sector-volume-and-path-integral)的单比特三点巴格曼迹（[@thm-ch34-berry-sector-holonomy-and-bargmann-lift] 第 1 款），得到 $\operatorname{Tr}\bigl(P(\mathbf{A})P(\mathbf{B})P(\mathbf{C})\bigr) = \frac{(1+\cos\epsilon)^2}{4} + i\,\frac{\sin^2\epsilon}{4}$：实部只含三个内积，其中一步直达的 $\cos^2\epsilon$ 恰是两步内积 $\cos\epsilon$ 之积；虚部是有向体积 $\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C}) = \sin^2\epsilon$ 的四分之一；辐角满足 $\tan(\arg) = \tan^2\frac{\epsilon}{2}$，恰为角超的一半 $\frac{1}{2}\Omega(\epsilon)$（手工推导）。
 
 ::: {.film src="minimal-arc-trihedron"}
