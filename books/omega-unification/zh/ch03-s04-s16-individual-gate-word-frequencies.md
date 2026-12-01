@@ -36,11 +36,19 @@ $$
 $$
 :::
 
+::: {.proof #proof-ou-agreement-finite-walsh-moment}
+给定两个高度和复用集合后，每一位的相符符号是两次独立抛币的乘积。把 $S$ 中各位的条件均值相乘，依高度 $h$、$k$ 分组；两个高度独立，故平均可拆为所示两因子。 完整证明由 Lean 内核检查。
+:::
+
 ::: {.theorem #ou-agreement-finite-cell-recovery title="由相符矩恢复逐格概率" lean="D5/S3/TotalVariation/SharedHeightAgreement.agreement_cell_reconstruction"}
 在同一设置中，若共有 $n$ 个位置，则每个指定记录 $r\in\{-1,+1\}^n$ 的条件概率为
 $$
 \Pr(o=r\mid M)=2^{-n}\sum_{S\subseteq\{1,\ldots,n\}}\chi_S(r)\,\mathbb E_h[c_S(h)c_{S\cap M}(h)]\,\mathbb E_k[d_{S\setminus M}(k)].
 $$
+:::
+
+::: {.proof #proof-ou-agreement-finite-cell-recovery}
+记录恰为 $r$ 的指示函数等于 $\prod_i(1+r_i o_i)/2^n$。展开乘积，每选取一个子集 $S$ 就得到一项 $\chi_S(r)\chi_S(o)$，再取条件平均并代入前一式即可。 完整证明由 Lean 内核检查。
 :::
 
 以 $M$ 为列、$r$ 为行，此式给出实际有限截高信道的每一项。
@@ -67,9 +75,13 @@ $$
 对 $n+1$ 个位置取 $V=(K^{-1})^{\otimes(n+1)}$，其中 $n\ge0$ 为整数。给定 $C\ge0$，对所有零和实误差 $e$ 有 $\|Ve\|_{\mathrm{TV}}\le C\|e\|_{\mathrm{TV}}$ 的充要条件为 $4\cdot5^n\le C$。
 :::
 
+::: {.proof #proof-ou-agreement-tensor-inverse-gain}
+含 $k$ 个相符的逆列的绝对值和为 $5^{n+1-k}3^k$。全不符列与仅一处相符的列逐行异号，且两者的列质量最高，故任意两列的总变差距离至多为 $(5^{n+1}+3\cdot5^n)/2=4\cdot5^n$，这对列恰好取等。 完整证明由 Lean 内核检查。
+:::
+
 六个位置时，含 $k$ 个相符标记的逆矩阵列其 $\ell^1$ 范数为 $5^{6-k}3^k$。取没有相符标记的列 $v_0$ 和仅在素数 $13$ 处相符的列 $v_1$，它们的对应项异号，给出 $(5^6+3\cdot5^5)/2=12500$。从均匀混合 $u$ 出发，$u+(v_0-v_1)/10^5$ 的最小权重为 $1181/200000$，两种混合的总变差为 $1/8$，记录分布仅差 $10^{-5}$。这个增益是极限值，实际标定信道的增益随截高增大而趋于它。对上面两个有限截高，逐对比较实际逆矩阵的列，最坏放大倍数约为 $87890.55$ 与 $49121.21$。两次均由全不符与仅在素数 $13$ 相符的记录唯一达到。 [六位信道推导与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306051951)
 
-保留六个门的标签。设第 $i$ 门的相符位独立地以标定概率 $\eta_i\in[0,1]$ 翻转，翻转也与掩码和相位独立。新抽样门报告相符的概率仍为 $1/2$，复用门则为 $3/4-\eta_i/2$。当 $\eta_i=1/2$ 时两列相同，无法恢复此门的复用状态。当 $\eta_i>1/2$ 时将报告位取反，所得误报率为 $1-\eta_i$。在处理后的各率均小于 $1/2$ 时，令 $t_i=2/(1-2\eta_i)$、$w_i=1+2t_i$。按不符、相符排列两列，单门逆矩阵的新抽样行为 $(1+t_i,1-t_i)$，复用行为 $(-t_i,t_i)$。取达到最高误报率的一门 $j$，乘积逆矩阵对零和误差的锐总变差放大倍数为 $\prod_i w_i-\prod_{i\ne j}w_i$。全不符与仅在门 $j$ 相符的两份记录达到此界。若每门均有一成误报，放大倍数由 $12500$ 增至 $6^6-6^5=38880$。[冻结的单门反演](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips) · [冻结的锐增益](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain)
+回到给定复用掩码后各门独立的极限实验，保留六个门的标签。有限截高时应把逐门翻转施加在前面标定的联合信道上。设第 $i$ 门的相符位独立地以标定概率 $\eta_i\in[0,1]$ 翻转，翻转也与掩码和相位独立。新抽样门报告相符的概率仍为 $1/2$，复用门则为 $3/4-\eta_i/2$。当 $\eta_i=1/2$ 时两列相同，无法恢复此门的复用状态。当 $\eta_i>1/2$ 时将报告位取反，所得误报率为 $1-\eta_i$。在处理后的各率均小于 $1/2$ 时，令 $t_i=2/(1-2\eta_i)$、$w_i=1+2t_i$。按不符、相符排列两列，单门逆矩阵的新抽样行为 $(1+t_i,1-t_i)$，复用行为 $(-t_i,t_i)$。取达到最高误报率的一门 $j$，乘积逆矩阵对零和误差的锐总变差放大倍数为 $\prod_i w_i-\prod_{i\ne j}w_i$。全不符与仅在门 $j$ 相符的两份记录达到此界。若每门均有一成误报，放大倍数由 $12500$ 增至 $6^6-6^5=38880$。[冻结的单门反演](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips) · [冻结的锐增益](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain)
 
 若只记录六门中共有多少门相符，记 $p_k$ 为恰有 $k$ 门相符的概率。在同质、给定掩码后各门独立的极限实验中，求出多项式 $\sum_{k=0}^6 p_k(3-2X)^{6-k}(2X-1)^k$ 即得复用数的分布，其 $X^j$ 系数为恰好复用 $j$ 门的概率。每个新抽样门平均给因子 $1$，每个复用门平均给因子 $X$，所以这条反演允许任意带标签掩码的初始分布。两个只在不同素数处复用一门的掩码有相同的计数读数。对计数分布的零和误差，逆变换的锐总变差放大仍为 $4\cdot5^5=12500$，在零个与一个相符两列的差上达到。有限截高共用纵坐标的实验须沿用其标定信道。[计数分布的冻结反演](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_law_reconstruction) · [计数误差的冻结锐增益](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_inverse_gain)
 

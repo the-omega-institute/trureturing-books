@@ -36,11 +36,19 @@ $$
 $$
 :::
 
+::: {.proof #proof-ou-agreement-finite-walsh-moment}
+Given the two heights and the reuse mask, the agreement sign at each position is the product of two independent sign coins. Multiply the conditional means over $S$ and collect the factors depending on $h$ and $k$. Independence of the two heights factors the resulting average. The full proof is checked by the Lean kernel.
+:::
+
 ::: {.theorem #ou-agreement-finite-cell-recovery title="Recovering the probability of each agreement word" lean="D5/S3/TotalVariation/SharedHeightAgreement.agreement_cell_reconstruction"}
 With $n$ positions in the same setting, the conditional probability of a particular record $r\in\{-1,+1\}^n$ is
 $$
 \Pr(o=r\mid M)=2^{-n}\sum_{S\subseteq\{1,\ldots,n\}}\chi_S(r)\,\mathbb E_h[c_S(h)c_{S\cap M}(h)]\,\mathbb E_k[d_{S\setminus M}(k)].
 $$
+:::
+
+::: {.proof #proof-ou-agreement-finite-cell-recovery}
+The indicator of the record $r$ is $\prod_i(1+r_i o_i)/2^n$. A term in its expansion corresponds to a subset $S$ and equals $\chi_S(r)\chi_S(o)/2^n$. Take the conditional expectation and insert the preceding moment formula. The full proof is checked by the Lean kernel.
 :::
 
 With columns indexed by $M$ and rows by $r$, this gives every entry of the actual finite-cutoff channel.
@@ -67,9 +75,13 @@ What precision does the inversion require? For a finite real matrix $L$, put $\|
 For $n+1$ positions put $V=(K^{-1})^{\otimes(n+1)}$, where $n$ is a nonnegative integer. For $C\ge0$, the inequality $\|Ve\|_{\mathrm{TV}}\le C\|e\|_{\mathrm{TV}}$ holds for every zero-sum real error $e$ if and only if $4\cdot5^n\le C$.
 :::
 
+::: {.proof #proof-ou-agreement-tensor-inverse-gain}
+The absolute column sum for $k$ agreements is $5^{n+1-k}3^k$. The all-disagreement column and a column with one agreement have opposite signs in every row and have the two largest masses. Their total variation distance is $(5^{n+1}+3\cdot5^n)/2=4\cdot5^n$, which bounds every other pair and is attained here. The full proof is checked by the Lean kernel.
+:::
+
 At six positions an inverse-matrix column with $k$ agreements has $\ell^1$ norm $5^{6-k}3^k$. The all-disagreement column $v_0$ and the column $v_1$ for agreement only at prime $13$ have opposite signs in every corresponding entry. They give $(5^6+3\cdot5^5)/2=12500$. Starting from the uniform mixture $u$, the weights of $u+(v_0-v_1)/10^5$ have minimum $1181/200000$. The two mixtures are $1/8$ apart in total variation and their record laws are only $10^{-5}$ apart. The gain for a calibrated finite channel tends to this limiting value as the cutoff increases. At the two finite cutoffs, all column pairs of the calibrated inverse give maximum gains of about $87890.55$ and $49121.21$. In each case the unique maximizing unordered pair consists of all disagreements and agreement only at prime $13$. [Six-bit channel derivation and exact example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306051951)
 
-Keep the six gate labels and suppose the agreement bit at gate $i$ flips independently with calibrated probability $\eta_i\in[0,1]$, independently of the mask and phases. An observed agreement now has probability $1/2$ at a fresh gate and $3/4-\eta_i/2$ at a reused gate. At $\eta_i=1/2$ these two columns coincide, so the reuse status there cannot be recovered. For $\eta_i>1/2$, complement the reported bit to obtain rate $1-\eta_i$. With the resulting rates below $1/2$, put $t_i=2/(1-2\eta_i)$ and $w_i=1+2t_i$. In column order disagreement, agreement, the single-gate inverse has rows $(1+t_i,1-t_i)$ for refresh and $(-t_i,t_i)$ for reuse. If $j$ has a largest rate, the sharp amplification of zero-sum errors in total variation for the product inverse is $\prod_i w_i-\prod_{i\ne j}w_i$. The extremal reports are all disagreements and agreement only at gate $j$. At a ten-percent flip rate at every gate the gain rises from $12500$ to $6^6-6^5=38880$. [Frozen single-gate inverse](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips) · [Frozen sharp gain](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain)
+Return to the limiting experiment with gates independent conditional on the reuse mask, and retain the six gate labels. At finite cutoff, apply the reporting flips to the calibrated joint channel above. Suppose the agreement bit at gate $i$ flips independently with calibrated probability $\eta_i\in[0,1]$, independently of the mask and phases. An observed agreement now has probability $1/2$ at a fresh gate and $3/4-\eta_i/2$ at a reused gate. At $\eta_i=1/2$ these two columns coincide, so the reuse status there cannot be recovered. For $\eta_i>1/2$, complement the reported bit to obtain rate $1-\eta_i$. With the resulting rates below $1/2$, put $t_i=2/(1-2\eta_i)$ and $w_i=1+2t_i$. In column order disagreement, agreement, the single-gate inverse has rows $(1+t_i,1-t_i)$ for refresh and $(-t_i,t_i)$ for reuse. If $j$ has a largest rate, the sharp amplification of zero-sum errors in total variation for the product inverse is $\prod_i w_i-\prod_{i\ne j}w_i$. The extremal reports are all disagreements and agreement only at gate $j$. At a ten-percent flip rate at every gate the gain rises from $12500$ to $6^6-6^5=38880$. [Frozen single-gate inverse](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips) · [Frozen sharp gain](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain)
 
 Suppose the observer keeps only the number of agreements among the six gates. Write $p_k$ for the probability of exactly $k$ agreements. In the homogeneous limiting experiment, with gates independent given the mask, the coefficient of $X^j$ in $\sum_{k=0}^6 p_k(3-2X)^{6-k}(2X-1)^k$ gives the probability that exactly $j$ gates reused the height. A fresh gate contributes an expected factor of $1$, and a reused gate contributes $X$, for any initial law of the labeled mask. Two masks that each reuse one height at a different prime have identical count readings. For zero-sum errors in the count distribution, the sharp inverse gain in total variation is again $4\cdot5^5=12500$, attained by the difference between the zero-agreement and one-agreement columns. The finite-cutoff experiment with a shared ordinate uses its own calibrated channel. [Frozen count reconstruction](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_law_reconstruction) · [Frozen sharp count gain](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_inverse_gain)
 
