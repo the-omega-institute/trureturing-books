@@ -232,7 +232,7 @@ A fifth channel retains a strictly positive signal. Take the $12$ neighboring po
 
 ## Recovering a gate action from phase samples {#ou-finite-hopf-phase-sample-identification}
 
-Keep the [four labeled axis-pair settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings) fixed across the following phase samples.
+Keep the [four labeled axis-pair settings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings), $(i,i),(j,j),(j,k),(i,j)$, fixed across the following phase samples.
 
 **What gate action can three constant-rate phases identify?** Start from a known spinor $q_*$ and use $q(t)=q_*\exp(it/2)$ for preparation about the fixed axis $i$. At each phase repeat these four labelled readings on the same unknown bilateral Hurwitz action. Here $t$ is the rotation angle. Every imbalance has the form $A+B\cos t+C\sin t$ because the right factor rotates the last two columns of $R_{q_*}$ about its first column. Three equally spaced phases $t_k=\phi+2\pi k/3$ recover this function with weights $(1+2\cos(t-t_k))/3$. The weights sum to one, at most one is negative, and each is at least $-1/3$, giving maximum error amplification $5/3$. For known common phase $\phi$, a four-reading imbalance gap $\Delta_*$ at $q_*$ gives a gap of at least $3\Delta_*/5$ across all twelve readings.
 
