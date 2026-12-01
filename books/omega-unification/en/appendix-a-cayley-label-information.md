@@ -258,6 +258,27 @@ This uses the full centered Poisson preparation at fixed width.
 
 Allow an absolute error at most $\sigma$ in the mean **raw commutator scalar** at each of the three settings. The errors in $B_h$ sum in absolute value to at most $32\sigma/(u h^4d)$ after normalization. If $w_*=2\eta/[Z(\eta^2+H_*^2)]$ is known, rounding the measured contrast divided by $w_*$ returns the multiplicity whenever the sum of the alias bound and the propagated error is below $w_*/2$. With fixed $d$ this holds eventually for $\sigma=o(u h^4)$. For $h=g\alpha$ at fixed $g>0$, one has $u h^4\sim128g^4t^{10}$. To see the effect of a fixed error floor, every raw mean for $H\le H_+$ lies between $1-u h^4H_+^4/8$ and $1$. Once the width of this interval is at most $2\sigma$, its midpoint is an admissible reading for every preparation at every setting in the range. Repeating a reading can reproduce the same error under this deterministic bound.
 
+### How much observation time does a binary order detector need? {#ou-corner-speed-cap-clicks}
+
+`MODEL` At each of the [three calibrated speed settings](#ou-corner-three-cap-test), take $n$ independent comparisons. A comparison draws one signed ordinate and reuses it in both orders. Given its commutator scalar $W_c$, a binary detector clicks with probability $(1-W_c)/2$. The reported bit then flips independently with known probability $0\le\beta=\beta_h\le\beta_*<1/2$. This specifies both the detector and its noise. Each comparison takes $16\tau$ of actuator time.
+
+Write $\rho=u h^4/16$ and $p_j=p+jd$ for $j=-1,0,1$. Set $J_j=J_h(p_j)$ and let $\widehat q_j$ be the observed click fraction for that setting. Its expectation is $q_j=\beta+(1-2\beta)\rho J_j$. With coefficients $(a_{-1},a_0,a_1)=(-1,2,-1)$, an unbiased estimate of the triangular-window mass is
+$$
+\widehat B=\frac{\sum_j a_j\widehat q_j}{(1-2\beta)\rho d},\qquad
+\operatorname{Var}\widehat B=
+\frac{\sum_j a_j^2 q_j(1-q_j)}{n(1-2\beta)^2\rho^2d^2}.
+$$
+To measure a known isolated height $H_*$, center the scan at $p=k_h(H_*)$ for each $h$. Fix $d>0$ small enough that all three physical thresholds stay positive and strictly inside the known gap around $H_*$. Since $0\le J_j\le p_j$, the variance is $O((\beta+\rho)/(n\rho^2))$. If $n\rho^2/(\beta+\rho)\to\infty$, Chebyshev's inequality gives convergence to the finite-scale mass in probability. At an isolated known height of the full centered Poisson preparation, the alias error tends to zero. Rounding by the known single-pair weight then recovers the multiplicity with probability tending to one.
+
+To see the limitation of this instrument, compare two calibration preparations from the same spectrum. One puts equal weights on the two signs of the chosen height $H_*$, the other on a fixed pair above $H_+$. For small $h$ their heights stay unwrapped, and their three-setting contrasts are one and zero. The three $J_j$ values of both preparations are bounded above and bounded away from zero. For either pair of corresponding click probabilities $q,r$, one has $|q-r|=O(\rho)$ and $q,r\ge c(\beta+\rho)$ for some $c>0$. Both probabilities also stay away from one. Their Bernoulli affinity $A=\sqrt{qr}+\sqrt{(1-q)(1-r)}$ satisfies
+$$
+1-A=\tfrac12[(\sqrt q-\sqrt r)^2+(\sqrt{1-q}-\sqrt{1-r})^2]
+=O\!\left(\frac{\rho^2}{\beta+\rho}\right).
+$$
+The joint affinity is the product over the $3n$ independent reports. If $n\rho^2/(\beta+\rho)$ stays bounded, that product stays bounded away from zero. Cauchy–Schwarz bounds total variation distance by the square root of one minus the squared joint affinity. Hence there is a positive lower bound on the sum of the two testing errors. The two alternatives change the preparation weights on known zeros.
+
+For fixed gain $g>0$, $\rho\sim8g^4t^{10}$ and $\tau\sim2Kt^2$. The total actuator time is $48n\tau$, with preparation and readout time accounted for separately. For vanishing testing errors in the two-preparation experiment this time divided by $t^{-8}$ must diverge when $\beta=O(\rho)$. For a fixed $0<\beta<1/2$ it must instead grow faster than $t^{-18}$. The estimator above achieves consistency in these respective regimes.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
