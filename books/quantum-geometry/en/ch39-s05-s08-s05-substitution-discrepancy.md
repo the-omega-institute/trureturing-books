@@ -322,7 +322,7 @@ $$
 \end{aligned}
 $$
 
-Squaring and dividing by the positive number $4(\log39)^2$ proves the required lower bound. For $1\le M\le12$, use the actual one-letter prefix $W_{[0,1)}=A$, whose charge is $Q(0,1)=2$, so $P(M)\ge2$. Meanwhile, $\log(M+2)\le\log14<\log39$, so the required lower bound's left side is less than $1/4$. For the upper bound, for every $m\le M$ and arbitrary $s\in\mathbb N$, apply the uniform estimate and $0<\log(m+2)\le\log(M+2)$, then take the maximum or supremum. Taking $s=0$ gives $P(M)\le R(M)$. Thus the prefix running maximum and the running supremum over all starts both have squared-logarithmic order: the uniform upper bound has sharp worst-case order. No constant is optimized here. At $M=0$, we have $P(0)=R(0)=0$, so the displayed positive lower bound fails.
+Squaring and dividing by the positive number $4(\log39)^2$ proves the required lower bound. For $1\le M\le12$, use the actual one-letter prefix $W_{[0,1)}=A$, whose charge is $Q(0,1)=2$, so $P(M)\ge2$. Meanwhile, $\log(M+2)\le\log14<\log39$, so the required lower bound's left side is less than $1/4$. For the upper bound, for every $m\le M$ and arbitrary $s\in\mathbb N$, apply the uniform estimate and $0<\log(m+2)\le\log(M+2)$, then take the maximum or supremum. Taking $s=0$ gives $P(M)\le R(M)$. Thus the prefix running maximum and the running supremum over all starts both have squared-logarithmic order: the uniform upper bound has sharp worst-case order. The displayed two-sided bounds use coarse constants. At $M=0$, we have $P(0)=R(0)=0$, so the displayed positive lower bound fails.
 
 Statements at every exact length require a separate distinction. Complete $A$ images supply another family of actual prefixes: put $\ell_n=|\sigma^{4n}(A)|$. The preceding identity $a_n=2$ and actual prefix containment give
 
@@ -340,9 +340,9 @@ $$
 
 The proof uses the charges of complete blocks and the prefix charges at the two endpoints. At $n=0$, we have $\ell_0=1$. The empty interval has zero charge and the largest single-letter charge is $2$, attained by the initial $A$.
 
-Write $h_n(X)=|\tau^n(X)|$ and $\epsilon_n=(-1)^n$. For $n\ge1$, the literal images $\tau(C)$ and $\tau(B)$ are prefixes of $\tau(A)$. Applying $\tau^{n-1}$ shows that $\tau^n(C)$ and $\tau^n(B)$ are prefixes of $\tau^n(A)$. Thus $S(t)=Q(0,t)$ gives the prefix charge at any offset in any of the three blocks. For every $n\ge0$, the complete-block formulas above give $F(\tau^n(X))=2-\epsilon_n d_n(X)$, where $(d_n(A),d_n(B),d_n(C))=(0,1,2n+2)$.
+Write $h_n(X)=|\tau^n(X)|$ and $\epsilon_n=(-1)^n$. The literal images show that $\tau(C)$ is a proper prefix of $\tau(B)$, which is a proper prefix of $\tau(A)$. Applying $\tau^{n-1}$ preserves these proper inclusions because every letter image under $\tau$ is nonempty. Thus $h_n(C)<h_n(B)<h_n(A)=\ell_n$ for $n\ge1$. For each block $\tau^n(X)$, its prefix charge at an offset $0\le t<h_n(X)$ is $S(t)=Q(0,t)$. At level zero the only offset in each block is zero, giving the empty prefix. For every $n\ge0$, the complete-block formulas above give $F(\tau^n(X))=2-\epsilon_n d_n(X)$, where $(d_n(A),d_n(B),d_n(C))=(0,1,2n+2)$.
 
-Use proper offsets $0\le t<\ell_n$, each of which describes a cut before a letter in the block. Put $Z_n(t)=\epsilon_n(S(t)-1)$ and $D_{-1}=-1$. Then
+Put $Z_n(t)=\epsilon_n(S(t)-1)$ and $D_{-1}=-1$. We prove the bound for $0\le t<\ell_n$ in the $A$ block, which covers the offset range of each of the three blocks.
 
 $$
 -D_n\le Z_n(t)\le D_{n-1}.
@@ -368,7 +368,7 @@ $$
 
 By induction, $\lvert Z_{n-1}(u)\rvert\le D_{n-1}$. For either parity of $i$, the recurrence gives the upper bound $D_{n-1}$ and the lower bound $-(2n+2)-D_{n-1}=-D_n$.
 
-Now decompose the actual word into level-$n$ blocks using $W=\tau^n(W)$. The letter counts of $\tau(A)$ and $\tau(C)$ are $(7,4,2)$ and $(4,2,1)$, so $2h_n(C)=\ell_n+\ell_{n-1}>\ell_n$. The $C$ image is shortest, so any two blocks have combined length strictly greater than $\ell_n$. An interval of length $m\le\ell_n$ crosses at most two block boundaries, because three crossings would contain at least two complete intervening blocks.
+For $n\ge1$, decompose the actual word into level-$n$ blocks using $W=\tau^n(W)$. The letter counts of $\tau(A)$ and $\tau(C)$ are $(7,4,2)$ and $(4,2,1)$, so $2h_n(C)=\ell_n+\ell_{n-1}>\ell_n$. Since the $C$ block is shortest, any two blocks have combined length at least $2h_n(C)$. An interval of length $m\le\ell_n$ crosses at most two block boundaries, because three crossings would contain at least two complete intervening blocks.
 
 Assign an endpoint at a boundary to offset zero in the block that follows it. Suppose the interval starts at offset $t$ in block $X_0$, crosses $j$ boundaries, and ends at offset $r$ in block $X_j$, where the $X_i$ are the letters that label the blocks. Each block has odd length, and the factor $(-1)^t$ restores the local sign at the start. The concatenation formula subtracts the starting prefix and adds the ending prefix, giving
 
@@ -393,7 +393,7 @@ $$
 
 Since $2n+2=D_n-D_{n-1}$, the lower bound for $j=1$ is also at least $-2D_n$. This bounds the absolute charge for every start and every $m\le\ell_n$.
 
-For equality, take the adjacent $AA$ at zero-based positions $6$ and $7$ in $\tau(A)$. Applying $\tau^n$ gives adjacent copies of $\tau^n(A)$ in the actual word. Use offset $m_n=|U_n|$ in both copies, so that the interval has length exactly $\ell_n$. The offset is strictly less than the block length. In the prefix construction, $\tau^0(A)=U_0 A$, and if $\tau^n(A)=U_n R_n$, the next remainder is $R_{n+1}=R_n\tau^n(BACAB)$, which stays nonempty. Since $U_n$ is a concatenation of $n$ odd-length blocks, $(-1)^{m_n}=\epsilon_n$. With the sign reset at the start, the interval has charge
+For equality, take the adjacent $AA$ at zero-based positions $6$ and $7$ in $\tau(A)$. Applying $\tau^n$ gives adjacent copies of $\tau^n(A)$ in the actual word. Use offset $m_n=|U_n|$ in both copies, so that the interval has length exactly $\ell_n$. The offset is strictly less than the block length. In the prefix construction, $\tau^0(A)=U_0 A$, and if $\tau^n(A)=U_n R_n$, the next remainder is $R_{n+1}=R_n\tau^n(BACAB)$, which stays nonempty. Since $U_n$ is a concatenation of $n$ odd-length blocks, $(-1)^{m_n}=\epsilon_n$. The proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation] gives $q_n=1-\epsilon_n D_n$. With the sign reset at the start, the interval has charge
 
 $$
 Q\bigl(|\tau^n(ABACAB)|+m_n,\ell_n\bigr)
@@ -402,7 +402,7 @@ $$
 
 The same $m_n$ gives $Z_n(m_n)=-D_n$, and for $n\ge1$ the offset $u=m_{n-1}$ in the first child gives $D_{n-1}$. The first three positive levels give $E(13)=10$, $E(149)=22$, and $E(1705)=38$, in agreement with the independent finite calculation. [Upstream finite certificate](https://github.com/the-omega-institute/trureturing/issues/30692#issuecomment-6889220282)
 
-Let $\beta>1$ satisfy $\beta^3=\beta^2+\beta+1$, and put $\Lambda=\beta^4$. The literal identity $\sigma^3(A)=\sigma^2(A)\sigma(A)A$ gives $L_{k+3}=L_{k+2}+L_{k+1}+L_k$ for $L_k=|\sigma^k(A)|$. The minimum and maximum of $L_k/\beta^k$ for $k=0,1,2$ give positive bounds, which the recurrence propagates to every $k$. Hence $\log(\ell_n+2)=n\log\Lambda+O(1)$ and the ratio of the logarithms at adjacent cutoffs tends to $1$. For $\ell_n\le M<\ell_{n+1}$, we have $2D_n\le R(M)\le2D_{n+1}$. It follows that
+Let $\beta>1$ satisfy $\beta^3=\beta^2+\beta+1$, and put $\Lambda=\beta^4$. The literal identity $\sigma^3(A)=\sigma^2(A)\sigma(A)A$ gives $L_{k+3}=L_{k+2}+L_{k+1}+L_k$ for $L_k=|\sigma^k(A)|$. The minimum and maximum of $L_k/\beta^k$ for $k=0,1,2$ give positive bounds, which the recurrence propagates to every $k$. Since $\ell_n=L_{4n}$, we have $\log(\ell_n+2)=n\log\Lambda+O(1)$ and the ratio of the logarithms at adjacent cutoffs tends to $1$. For $\ell_n\le M<\ell_{n+1}$, we have $2D_n\le R(M)\le2D_{n+1}$. It follows that
 
 $$
 \lim_{M\to\infty}\frac{R(M)}{(\log(M+2))^2}
@@ -412,7 +412,7 @@ $$
 
 The upper bound on the exact-length limsup follows from $E(m)\le R(m)$, with equality in the limit along $m=\ell_n$.
 
-**Open.** Do there exist $c>0$ and $m_\ast\in\mathbb N$ such that $E(m)\ge c(\log(m+2))^2$ for every $m\ge m_\ast$? The formula gives peaks at particular lengths. The lower bound at every intervening length remains unresolved. [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
+The lower bound at every length between these peaks remains open. See [@prob-ch39-p2e-tribonacci-exact-length-lower-bound].
 
 The bond-word prefix length $m_n$ cannot be identified directly with the specified even site count $N_j$.
 
@@ -423,4 +423,8 @@ For physical spectral quantities, Juhász derives an auxiliary-matrix method fro
 Hermisson's discussion of multi-letter substitutions with marginal renormalization eigenvalues and infinite dynamical exponent ([10.1088/0305-4470/33/1/304](https://doi.org/10.1088/0305-4470/33/1/304), [arXiv:cond-mat/9808238](https://arxiv.org/abs/cond-mat/9808238), p. 11) gives no specific scaling for this word in that passage. In Hida's Fibonacci XXZ analysis ([10.1143/JPSJ.73.2296](https://doi.org/10.1143/JPSJ.73.2296), [arXiv:cond-mat/0404606v2](https://arxiv.org/abs/cond-mat/0404606v2)), the scale $\Delta E\sim\exp[-\kappa(\log N)^2]$ in Eq. (38) comes from perturbative renormalization of the interacting isotropic model with separated strong and weak couplings. The free XY case in Eq. (28) instead gives a finite power-law exponent, $\Delta E\sim N^{-z}$. These conclusions do not replace checks of this chain's actual finite matrices, endpoints, parity truncations, and spectral quantity.
 
 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. Estimating the full-inverse mass on actual odd repeated windows gives the parameter-uniform bound $73728/N_j$ for the specified prefixes. See [@ex-ch39-p2e-tribonacci-prefix-rate]. At an arbitrary start, the bidiagonal inverse relates the spectral distance to the maximum signed charge among odd-length intervals starting at locally even bonds. For fixed $0<\rho<1$, the sharp asymptotic shows that the zero-energy spectral distance decays faster than any inverse power. The length of the internal interval is free to vary, while $E(m)$ above prescribes an exact length $m$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. At half filling, the alternating-charge bound controls the local inverse on an even interval. This in turn controls the spatial compression of the full negative-energy projection and gives a squared-logarithmic interval entropy bound. [@rem-ch39-p2e-tribonacci-half-filled-interval] The relation between the spatial cut of the chain and its internal window remains to be established. Whether the half-filled entropy is unbounded and what its sharp order of growth is remain open. [@prob-ch39-p2e-fractal-horizon]
+:::
+
+::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="Exact-Length Alternating-Charge Lower Bound for the Actual Tribonacci Word"}
+For the actual Tribonacci word $W$ and weights $w$ fixed in this section, let $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$. Do there exist $c>0$ and $m_\ast\in\mathbb N$ such that $E(m)\ge c(\log(m+2))^2$ for every $m\ge m_\ast$? [Upstream question](https://github.com/the-omega-institute/trureturing/issues/30692)
 :::

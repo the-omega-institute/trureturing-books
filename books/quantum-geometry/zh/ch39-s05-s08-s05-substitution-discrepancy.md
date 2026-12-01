@@ -322,7 +322,7 @@ $$
 \end{aligned}
 $$
 
-平方并除以正数 $4(\log39)^2$ 即得所需下界。当 $1\le M\le12$ 时，用实际单字母前缀 $W_{[0,1)}=A$，其电荷 $Q(0,1)=2$，故 $P(M)\ge2$；同时 $\log(M+2)\le\log14<\log39$，所需下界的左端小于 $1/4$。上界则对每个 $m\le M$ 与任意 $s\in\mathbb N$ 使用统一界和 $0<\log(m+2)\le\log(M+2)$，再取最大值或上确界；$s=0$ 的情形给出 $P(M)\le R(M)$。因此，前缀累计最大值与所有起点的累计上确界都是对数平方阶，统一上界的最坏情形阶已经是锐的。这里没有优化常数；$M=0$ 时 $P(0)=R(0)=0$，上述正下界不成立。
+平方并除以正数 $4(\log39)^2$ 即得所需下界。当 $1\le M\le12$ 时，用实际单字母前缀 $W_{[0,1)}=A$，其电荷 $Q(0,1)=2$，故 $P(M)\ge2$；同时 $\log(M+2)\le\log14<\log39$，所需下界的左端小于 $1/4$。上界则对每个 $m\le M$ 与任意 $s\in\mathbb N$ 使用统一界和 $0<\log(m+2)\le\log(M+2)$，再取最大值或上确界；$s=0$ 的情形给出 $P(M)\le R(M)$。因此，前缀累计最大值与所有起点的累计上确界都是对数平方阶，统一上界的最坏情形阶已经是锐的。这组双侧界采用粗略常数。$M=0$ 时 $P(0)=R(0)=0$，上述正下界不成立。
 
 这仍须与每个精确长度上的断言区分开。完整 $A$ 像给出另一族实际前缀：令 $\ell_n=|\sigma^{4n}(A)|$，则前面的 $a_n=2$ 与实际前缀包含关系给出
 
@@ -340,9 +340,9 @@ $$
 
 下面用完整块的电荷和块内两端的前缀电荷证明这个等式。$n=0$ 时 $\ell_0=1$，空区段的电荷为零，单字母电荷最大为 $2$，由起点零的 $A$ 达到。
 
-记 $h_n(X)=|\tau^n(X)|$、$\epsilon_n=(-1)^n$。对 $n\ge1$，字面像 $\tau(C)$ 和 $\tau(B)$ 都是 $\tau(A)$ 的前缀，再施加 $\tau^{n-1}$ 可知 $\tau^n(C)$ 和 $\tau^n(B)$ 都是 $\tau^n(A)$ 的前缀。因而三种块都可用 $S(t)=Q(0,t)$ 读取前缀电荷。对每个 $n\ge0$，上面的完整块公式给出 $F(\tau^n(X))=2-\epsilon_n d_n(X)$，其中 $(d_n(A),d_n(B),d_n(C))=(0,1,2n+2)$。
+记 $h_n(X)=|\tau^n(X)|$、$\epsilon_n=(-1)^n$。从字面像可见，$\tau(C)$ 是 $\tau(B)$ 的真前缀，$\tau(B)$ 是 $\tau(A)$ 的真前缀。由于 $\tau$ 的每个字母像均非空，施加 $\tau^{n-1}$ 保持真前缀关系。故对 $n\ge1$，$h_n(C)<h_n(B)<h_n(A)=\ell_n$。对每种块 $\tau^n(X)$，在它自己的偏移范围 $0\le t<h_n(X)$ 内，前缀电荷都等于 $S(t)=Q(0,t)$。零层时三种块都只有偏移零，前缀均为空。对每个 $n\ge0$，上面的完整块公式给出 $F(\tau^n(X))=2-\epsilon_n d_n(X)$，其中 $(d_n(A),d_n(B),d_n(C))=(0,1,2n+2)$。
 
-只取 $0\le t<\ell_n$，即截到块内某个字母之前。令 $Z_n(t)=\epsilon_n(S(t)-1)$ 及 $D_{-1}=-1$。有
+令 $Z_n(t)=\epsilon_n(S(t)-1)$ 及 $D_{-1}=-1$。下面在 $A$ 块的偏移范围 $0\le t<\ell_n$ 内证明这个界，因而它也适用于三种块各自的偏移范围。
 
 $$
 -D_n\le Z_n(t)\le D_{n-1}.
@@ -368,7 +368,7 @@ $$
 
 由归纳假设，$\lvert Z_{n-1}(u)\rvert\le D_{n-1}$。于是无论 $i$ 的奇偶性如何，递推给出上界 $D_{n-1}$，下界为 $-(2n+2)-D_{n-1}=-D_n$。
 
-现在用 $W=\tau^n(W)$ 把实际词分成 $n$ 层块。比较 $\tau(A)$ 与 $\tau(C)$ 的字母计数 $(7,4,2)$ 和 $(4,2,1)$，得到 $2h_n(C)=\ell_n+\ell_{n-1}>\ell_n$。最短块是 $C$ 像，所以任意两块的总长严格大于 $\ell_n$。长度 $m\le\ell_n$ 的区段至多跨过两道块边界，否则其中至少包含两块完整的中间块。
+对 $n\ge1$，用 $W=\tau^n(W)$ 把实际词分成 $n$ 层块。比较 $\tau(A)$ 与 $\tau(C)$ 的字母计数 $(7,4,2)$ 和 $(4,2,1)$，得到 $2h_n(C)=\ell_n+\ell_{n-1}>\ell_n$。因为 $C$ 块最短，任意两块的总长至少为 $2h_n(C)$。长度 $m\le\ell_n$ 的区段至多跨过两道块边界，否则其中至少包含两块完整的中间块。
 
 把边界上的端点记为后一块的偏移零。设区段从块 $X_0$ 的偏移 $t$ 开始，跨 $j$ 道边界，在块 $X_j$ 的偏移 $r$ 结束，此处 $X_i$ 表示该块对应的字母。每块都为奇长，起点的局部符号由 $(-1)^t$ 恢复。按拼接公式减去起点前缀，再加上终点前缀，有
 
@@ -393,7 +393,7 @@ $$
 
 又因 $2n+2=D_n-D_{n-1}$，$j=1$ 的下界也至少是 $-2D_n$。这就控制了所有起点和所有 $m\le\ell_n$。
 
-取等的区段由 $\tau(A)$ 中零编号第 $6$、$7$ 位的相邻 $AA$ 给出。施加 $\tau^n$ 后，实际词中出现两块相邻的 $\tau^n(A)$。在两块中各取偏移 $m_n=|U_n|$ 作为端点，区段长恰为 $\ell_n$。偏移是严格小于块长的，因为前缀构造中 $\tau^0(A)=U_0 A$，每次由 $\tau^n(A)=U_n R_n$ 得到新余字 $R_{n+1}=R_n\tau^n(BACAB)$，它始终非空。$U_n$ 由 $n$ 个奇长块拼成，故 $(-1)^{m_n}=\epsilon_n$。区段以局部正号计得的电荷为
+取等的区段由 $\tau(A)$ 中零编号第 $6$、$7$ 位的相邻 $AA$ 给出。施加 $\tau^n$ 后，实际词中出现两块相邻的 $\tau^n(A)$。在两块中各取偏移 $m_n=|U_n|$ 作为端点，区段长恰为 $\ell_n$。偏移是严格小于块长的，因为前缀构造中 $\tau^0(A)=U_0 A$，每次由 $\tau^n(A)=U_n R_n$ 得到新余字 $R_{n+1}=R_n\tau^n(BACAB)$，它始终非空。$U_n$ 由 $n$ 个奇长块拼成，故 $(-1)^{m_n}=\epsilon_n$。由 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 的证明，$q_n=1-\epsilon_n D_n$。区段以局部正号计得的电荷为
 
 $$
 Q\bigl(|\tau^n(ABACAB)|+m_n,\ell_n\bigr)
@@ -402,7 +402,7 @@ $$
 
 同一个 $m_n$ 也使 $Z_n(m_n)=-D_n$，而 $n\ge1$ 时第一子块内取 $u=m_{n-1}$ 即达到 $D_{n-1}$。前三个正层数给出 $E(13)=10$、$E(149)=22$、$E(1705)=38$，可与独立的有限计算核对。[上游有限证书](https://github.com/the-omega-institute/trureturing/issues/30692#issuecomment-6889220282)
 
-令 $\beta>1$ 满足 $\beta^3=\beta^2+\beta+1$，并记 $\Lambda=\beta^4$。由字面恒等式 $\sigma^3(A)=\sigma^2(A)\sigma(A)A$，长度 $L_k=|\sigma^k(A)|$ 满足 $L_{k+3}=L_{k+2}+L_{k+1}+L_k$。在 $k=0,1,2$ 上取 $L_k/\beta^k$ 的最小值和最大值作为正界，递推把两界传给所有 $k$。因此 $\log(\ell_n+2)=n\log\Lambda+O(1)$，相邻两个截止长度的对数之比趋于 $1$。当 $\ell_n\le M<\ell_{n+1}$ 时，$2D_n\le R(M)\le2D_{n+1}$。于是
+令 $\beta>1$ 满足 $\beta^3=\beta^2+\beta+1$，并记 $\Lambda=\beta^4$。由字面恒等式 $\sigma^3(A)=\sigma^2(A)\sigma(A)A$，长度 $L_k=|\sigma^k(A)|$ 满足 $L_{k+3}=L_{k+2}+L_{k+1}+L_k$。在 $k=0,1,2$ 上取 $L_k/\beta^k$ 的最小值和最大值作为正界，递推把两界传给所有 $k$。由 $\ell_n=L_{4n}$ 得 $\log(\ell_n+2)=n\log\Lambda+O(1)$，相邻两个截止长度的对数之比趋于 $1$。当 $\ell_n\le M<\ell_{n+1}$ 时，$2D_n\le R(M)\le2D_{n+1}$。于是
 
 $$
 \lim_{M\to\infty}\frac{R(M)}{(\log(M+2))^2}
@@ -412,9 +412,9 @@ $$
 
 其中精确长度的上极限由 $E(m)\le R(m)$ 从上方控制，并沿 $m=\ell_n$ 达到。
 
-**仍开放。** 是否存在 $c>0$ 与 $m_\ast\in\mathbb N$，使每个 $m\ge m_\ast$ 都满足 $E(m)\ge c(\log(m+2))^2$？等式给出特定长度上的峰值，这些长度之间的逐长度下界仍待确定。[上游问题](https://github.com/the-omega-institute/trureturing/issues/30692)
+这些峰值之间的逐长度下界仍是开放问题。见 [@prob-ch39-p2e-tribonacci-exact-length-lower-bound]。
 
-$m_n$ 是键字的前缀长度，不能直接等同于前面指定的偶数格点数 $N_j$。
+$m_n$ 是键序列的前缀长度，不能直接等同于前面指定的偶数格点数 $N_j$。
 
 Adamczewski，*Symbolic discrepancy and self-similar dynamics*（[10.5802/aif.2079](https://doi.org/10.5802/aif.2079)，定理 1、命题 10–11）提供替代系统偏差与临界谱消去的一般框架。其加权下界中存在合适零均值字母权重的结论，并不自动指定这里随位置交替的权重；若把位置奇偶性编码进扩充字母表，还须另行核对本原性、频率、权重与消去条件。上面的证明直接计算原始字，既不借用该存在性结论来指定权重，也不据此主张机制或具体公式的文献新颖性。
 
@@ -423,4 +423,8 @@ Adamczewski，*Symbolic discrepancy and self-similar dynamics*（[10.5802/aif.20
 Hermisson 对多字母替代的边缘重整化特征值与无穷动力学指数的讨论（[10.1088/0305-4470/33/1/304](https://doi.org/10.1088/0305-4470/33/1/304)，[arXiv:cond-mat/9808238](https://arxiv.org/abs/cond-mat/9808238)，第 11 页）没有在该处给出本字的特定标度。Hida 的 Fibonacci XXZ 分析（[10.1143/JPSJ.73.2296](https://doi.org/10.1143/JPSJ.73.2296)，[arXiv:cond-mat/0404606v2](https://arxiv.org/abs/cond-mat/0404606v2)）中，式 (38) 的 $\Delta E\sim\exp[-\kappa(\log N)^2]$ 属于强弱耦合分离下的相互作用各向同性模型的微扰重整化；式 (28) 的自由 XY 情形给出的是有限指数幂律 $\Delta E\sim N^{-z}$。这些结论不替代对本链实际有限矩阵、端点、奇偶截断与所求谱量的核对。
 
 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 排除了把该统一对数区段界当作逆矩阵估计前提的路线。[@thm-ch39-p2e-tribonacci-uniform-log-squared] 提供的是实际词上、对起点一致的交替电荷控制；结合前面的有限乘积恒等式，它可作为分析跃迁比值的组合输入。用实际奇数重复窗口估计完整逆矩阵的质量，可得指定前缀的参数一致界 $73728/N_j$。见 [@ex-ch39-p2e-tribonacci-prefix-rate]。对任意起点，双对角逆把谱距离联系到链内从局部偶数键起始的奇长区段的最大带符号交替电荷。对固定 $0<\rho<1$，其锐渐近式表明零能谱距离衰减快于任意反幂。这里允许选择链内区段的长度，而上文的 $E(m)$ 先固定精确长度 $m$。见 [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]。半填充时，[@rem-ch39-p2e-tribonacci-half-filled-interval] 用交替电荷界控制偶数区间的局部逆矩阵，再估计全链负能投影的空间压缩，得到区间熵的对数平方上界。该链的空间切口与内部窗的关系仍须建立。半填充熵的无界性与精确增长阶仍见 [@prob-ch39-p2e-fractal-horizon]。
+:::
+
+::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="实际 Tribonacci 词的逐长度交替电荷下界"}
+对本节的实际 Tribonacci 词 $W$ 和权重 $w$，令 $E(m)=\sup_{s\in\mathbb N}|F(W_{[s,s+m)})|$。是否存在 $c>0$ 与 $m_\ast\in\mathbb N$，使每个 $m\ge m_\ast$ 都满足 $E(m)\ge c(\log(m+2))^2$？[上游问题](https://github.com/the-omega-institute/trureturing/issues/30692)
 :::
