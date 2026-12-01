@@ -127,7 +127,7 @@ $$
 
 ### 放大两个零点对应的标架差后，一个原生地址能否读出取向？ {#ou-equilateral-two-zero-address}
 
-`MODEL` 取地址 $30030$ 和 $462$ 各自重复三次形成的两个三角回路。将两种执行顺序的终标架写在共同的切空间基 $(-\rho+wi,j,k)$ 中。交换作为参照的终标架，相对旋转就变为其逆。选取在 $n_0=(-1,1,0)/\sqrt2$ 上投影为正的轴向 $n$，记主转角为 $\kappa$。假定已校准的仪器可把绕 $n$ 转过 $z\kappa$ 的旋转编码为旋量，其中 $z\in\{\pm\gamma_1,\pm\gamma_2\}$，$\gamma_1,\gamma_2$ 为前两个正黎曼零点纵标。符号记录比较取向，绝对值给出所选谱增益。仪器先测量并放大标架差，随后读取[带地址的基本门回返](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography)。[原生三角回路的标架输运](#ou-native-equilateral-order-four)
+`MODEL` 令 $A,B$ 分别为地址 $30030,462$ 各自重复三次所得的三角回路。从同一已标定标架出发，分别执行 $AB$ 和 $BA$，将两条六边路径的终标架写在共同的切空间基 $(-\rho+wi,j,k)$ 中。交换作为参照的终标架，相对旋转就变为其逆。选取在 $n_0=(-1,1,0)/\sqrt2$ 上投影为正的轴向 $n$，记主转角为 $\kappa$。假定已校准的仪器可把绕 $n$ 转过 $z\kappa$ 的旋转编码为旋量，其中 $z\in\{\pm\gamma_1,\pm\gamma_2\}$，$\gamma_1,\gamma_2$ 为前两个正黎曼零点纵标。符号记录比较取向，绝对值给出所选谱增益。仪器先测量并放大标架差，随后读取[带地址的基本门回返](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography)。[原生三角回路的标架输运](#ou-native-equilateral-order-four)
 
 `ARGUED` 在共同基中，这两个三角形的法向量分别正比于 $(1,w,w)$ 和 $(1,w,-w)$，两者的叉积正比于 $(-w,1,0)$。相对旋转的对数以两个无穷小旋转的交换子为首个非零项，量级为 $\theta^2$，余项为 $O(\theta^3)$。因 $\theta=O(h^2)$ 且 $w=1+O(h^2)$，所选轴满足 $n=n_0+O(h^2)$。地址 $2310$ 的两组符号为 $\ell=(1,1,1)$、$r=(1,1,-1)$。其回返读数为 $\beta(z)=(5+\ell^\mathsf{T}R_n(z\kappa)r)/8$。由 Rodrigues 公式得到
 $$
@@ -184,6 +184,8 @@ R_\mu(\beta)=\frac{e\big(e^{-\beta/(bq)}-e^{-q\beta/a}\big)}{\log r+2\log q}
 \ \ge\ \frac{e\big(e^{-1/q}-e^{-q}\big)}{\log r+2\log q}.
 $$
 实际可在 $\log t$ 上取有限等距网格，对整个衰减率区间一致逼近这个下界。将每档时长舍入为整数块，再给各格分配相等的钟时。在固定范围和网格上，随 $h\to0$、$L\to\infty$，舍入误差趋零。先取小弧极限，再令 $r\to\infty$ 并取 $q=\log r$，便有 $E(r)\sim e/\log r$。它量化了在标定前就要安排钟时所损失的信息。计算某一已标定速率下的误判率时，似然函数使用该速率。
+
+### 舍入后的原生门块如何读出素数时差？ {#ou-rounded-native-block-prime-lags}
 
 `MODEL` 用一个预先选定的素数检验这个拼接仪器。用同一初始切标架标定两条路径，把终态的相对主转角作为单位增益谱钟的时差输入。沿上文的有理圆参数族缩弧，旋量坐标和边的重叠量 $\cos h$ 均为有理数。取 $m$ 为距 $\log2/\kappa_1$ 最近的整数，令 $t_h=m\kappa_1$。当 $h$ 充分小时，$t_h<\pi$，不发生主转角折返，且 $|t_h-\log2|\le\kappa_1/2$。在两个 12 边门块中逐项比较标量钟，它们的时差始终为零。取得 $t_h$ 需要跨块保留同一输运标架，并读取实验块与对照块的相对转角。
 
