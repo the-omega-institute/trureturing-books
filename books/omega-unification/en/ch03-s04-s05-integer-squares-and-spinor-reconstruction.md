@@ -150,7 +150,7 @@ For $0<|A|<|Y|^2/4$ both junctions give the prescribed area and the same total c
 
 ### Can the native gate orbit select the junction from its two area reconstructions? {#square-ou-gnomonic-native-branch}
 
-Take the [rational half-turn corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $p=(1,t,t,t^2)/(1+t^2)$, with junction $C_i p$ and endpoint $r=C_k p$. Its successive overlaps are $a=(1-t^2)/(1+t^2)$ and its end-to-end overlap is $a^2$. In the [signed-area reconstruction](#square-ou-gnomonic-junction-area), the chart vectors of the junction and endpoint satisfy $|X|^2=a^{-2}-1$ and $|Y|^2=a^{-4}-1$. Thus the actual junction has longitudinal fraction $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$. The second candidate has fraction $1-\lambda$ and overlap with $p$ equal to
+`ARGUED` Take the [rational half-turn corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $p=(1,t,t,t^2)/(1+t^2)$, with junction $C_i p$ and endpoint $r=C_k p$. Its successive overlaps are $a=(1-t^2)/(1+t^2)$ and its end-to-end overlap is $a^2$. In the [signed-area reconstruction](#square-ou-gnomonic-junction-area), the chart vectors of the junction and endpoint satisfy $|X|^2=a^{-2}-1$ and $|Y|^2=a^{-4}-1$. Thus the actual junction has longitudinal fraction $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$. The second candidate has fraction $1-\lambda$ and overlap with $p$ equal to
 $$
 b=\frac1{\sqrt{1+(1-\lambda)|Y|^2}}=\frac{a^2}{\sqrt{1-a^2+a^4}}.
 $$
@@ -179,14 +179,14 @@ The clock gap follows from $\Delta T_1/K=\log(u_1/u_2)$. In the cosine gap the f
 
 ### Can a spatially weighted area distinguish the two junctions? {#square-ou-weighted-junction-area}
 
-Keep the endpoints and the nonzero oriented area of the [gnomonic right-corner reconstruction](#square-ou-gnomonic-junction-area). In the chart the route runs from $0$ through $X$ to $Y$. The two candidate junctions are $X=b+\lambda Y$ and $X'=b+(1-\lambda)Y$, with $b\perp Y$. For a unit normal $n$ in the calibrated tangent frame write $m_n=n\cdot(X\times Y)/2$, the same for both candidates. Consider a detector whose area response at chart position $z$ is multiplied by a known real sensitivity $f(z)$. Its reading along the route is
+`MODEL` Keep the endpoints and the nonzero oriented area of the [gnomonic right-corner reconstruction](#square-ou-gnomonic-junction-area). In the chart the route runs from $0$ through $X$ to $Y$. The two candidate junctions are $X=b+\lambda Y$ and $X'=b+(1-\lambda)Y$, with $b\perp Y$. For a unit normal $n$ in the calibrated tangent frame write $m_n=n\cdot(X\times Y)/2$, the same for both candidates. Consider a detector whose area response at chart position $z$ is multiplied by a known real sensitivity $f(z)$. Its reading along the route is
 $$
 I_{n,f}=\tfrac12\int f(z)\,n\cdot(z\times dz)
 =m_n\int_0^1 f((1-s)X+sY)\,ds .
 $$
 The first segment is radial, so its contribution vanishes. On the second, $z\times dz=(X\times Y)\,ds$. The direct arc has zero reading. This assumes the instrument can weight the path as it is traversed.
 
-Let $L>0$ bound the change in sensitivity per unit Euclidean chart distance. Compare the two route integrals at the same $s$. Their sample positions are $(1-s)|X-X'|$ apart, giving
+`ARGUED` Let $L>0$ bound the change in sensitivity per unit Euclidean chart distance. Compare the two route integrals at the same $s$. Their sample positions are $(1-s)|X-X'|$ apart, giving
 $$
 \sup_{\operatorname{Lip}(f)\le L}|I_{n,f}(X)-I_{n,f}(X')|
 =\frac{L}{2}|m_n|\,|1-2\lambda|\,|Y|.
@@ -197,20 +197,24 @@ If any normal can be selected, take it along $X\times Y$. The largest reading ga
 
 ### Can a native junction give an exact prime-power clock lag? {#square-ou-native-prime-thirteen}
 
-Consider the [two native half-turn conjugations](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$ on the rational unit spinor
+`CERT` Consider the [two native half-turn conjugations](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$ on the rational unit spinor
 $$
 p=(1271,341,1189,319)/1802 .
 $$
-Its numerator is $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$, with $41^2+11^2=31^2+29^2=1802$. Write its coordinates as $(w,x,y,z)$. Both orders reach $C_k p$, and $wz=xy$ makes the shorter arcs meet at right angles at both candidate junctions. The successive overlaps in the route through $C_i p$ are $a=60/901$ and $b=780/901$. In the route through $C_j p$ they are $b,a$, and the direct overlap is $ab$. With spectral time calibrated to minus the logarithm of the overlap, all three routes reach the same endpoint at time $-\log(ab)$. Their two intermediate readings occur at times $t_i=-\log a$ and $t_j=-\log b$, separated by exactly $\log13$.
+Its numerator is $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$, with $41^2+11^2=31^2+29^2=1802$. Write its coordinates as $(w,x,y,z)$. Both orders reach $C_k p$, and $wz=xy$ makes the shorter arcs meet at right angles at both candidate junctions. The successive overlaps in the route through $C_i p$ are $a=60/901$ and $b=780/901$. In the route through $C_j p$ they are $b,a$, and the direct overlap is $ab$.
 
-Sample one positive zero ordinate $\Gamma$ uniformly through height $H$, counting multiplicities, and use it for both route records. The relative endpoint phase is one in every record. At the junctions the squared phase distance equals $2-2\cos(\Gamma\log13)$. With $N(H)$ the count used in the preparation, the [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-lag Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yield
+`MODEL` With spectral time calibrated to minus the logarithm of the overlap, all three routes reach the same endpoint at time $-\log(ab)$. Their two intermediate readings occur at times $t_i=-\log a$ and $t_j=-\log b$, separated by exactly $\log13$.
+
+`MODEL` Sample one positive zero ordinate $\Gamma$ uniformly through height $H$, counting multiplicities, and use it for both route records. The relative endpoint phase is one in every record. At the junctions the squared phase distance equals $2-2\cos(\Gamma\log13)$.
+
+`ARGUED` With $N(H)$ the count used in the preparation, the [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-lag Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yield
 $$
 \mathbb E_H|e^{i\Gamma t_i}-e^{i\Gamma t_j}|^2
 =2+\frac{H\log13}{\pi N(H)\sqrt{13}}+O(H^{-1}).
 $$
 The term of order $1/\log H$ comes from the prime power $13$. Halving the spectral time scale preserves the geometry and changes the lag to $(\log13)/2$. Its exponential is $\sqrt{13}$, where the prime-power weight vanishes. The corresponding mean squared distance is $2+O(H^{-1})$.
 
-There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
+`ARGUED` There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
 
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
