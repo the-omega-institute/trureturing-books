@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "e99b5ba5f70c5ba4c8de8bd6f185d68491f72558",
-  "pinned_at": "2026-12-01T19:50:11Z",
+  "commit": "57a18ab5658fe3577ac36762dda39cefb2a756b3",
+  "pinned_at": "2026-12-01T20:23:27Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1397,7 +1397,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_boundary_energy",
       "kind": "theorem",
-      "statement_id": "sha256:40e7cae74fd05d682ae6fcd7561dc5cd1ee64f2efaacf701d89794028ea78a5a",
+      "statement_id": "sha256:1d7f8cb7ed56db6dceac748033587dd1452f778f0fa71b815ae1035406d4659a",
       "line": 332,
       "signature": "theorem shifted_xi_boundary_energy (ε : ℝ) (he : 0 < ε) (a : NNReal) (ha : 0 < a) : (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) (t : ℂ)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (shiftedXiScattering (ε : ℂ) (I * (a : ℝ))).re)",
       "axioms": [
@@ -1410,7 +1410,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_interior_energy",
       "kind": "theorem",
-      "statement_id": "sha256:40e7cae74fd05d682ae6fcd7561dc5cd1ee64f2efaacf701d89794028ea78a5a",
+      "statement_id": "sha256:1d7f8cb7ed56db6dceac748033587dd1452f778f0fa71b815ae1035406d4659a",
       "line": 339,
       "signature": "theorem shifted_xi_interior_energy (ε : ℝ) (he : 0 < ε) (a : NNReal) (ha : 0 < a) : (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) ((t : ℂ) + ε * I)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (shiftedXiScattering (ε : ℂ) (I * (a : ℝ) + ε * I)).re) - (∫ t : ℝ, (1 - ∏' k : repeatedIndex zetaZeroData, (t - (zetaZeroData.gamma k.1).re) ^ 2 / ((t - (zetaZeroData.gamma k.1).re) ^ 2 + 4 * ε ^ 2)) ∂cauchyMeasure 0 a)",
       "axioms": [
@@ -1423,7 +1423,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_scattering_norm_lt_one",
       "kind": "theorem",
-      "statement_id": "sha256:40e7cae74fd05d682ae6fcd7561dc5cd1ee64f2efaacf701d89794028ea78a5a",
+      "statement_id": "sha256:1d7f8cb7ed56db6dceac748033587dd1452f778f0fa71b815ae1035406d4659a",
       "line": 250,
       "signature": "theorem shifted_xi_scattering_norm_lt_one (ε : ℝ) (z : ℂ) (he : 0 < ε) (hz : 0 < z.im) : ‖shiftedXiScattering (ε : ℂ) z‖ < 1",
       "axioms": [
@@ -1436,7 +1436,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.HalfPlanePoissonEnergy.cauchy_poisson_energy",
       "kind": "theorem",
-      "statement_id": "sha256:9734345b55cf7c27d79b1d1cd695df6733b2f4843617806e1d2403a9eed1e43f",
+      "statement_id": "sha256:e15b8b4c5b31b029d337a032683c9ca127275c7355af12460b47a3b39de7741e",
       "line": 310,
       "signature": "theorem cauchy_poisson_energy (a : NNReal) (ha : 0 < a) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f {z : ℂ | 0 < z.im}) (hc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hbound : ∀ z : ℂ, 0 ≤ z.im → ‖f z‖ ≤ 1) : (∫ t : ℝ, ‖1 - f (t : ℂ)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (f (I * (a : ℝ))).re) - (∫ t : ℝ, (1 - ‖f (t : ℂ)‖ ^ 2) ∂cauchyMeasure 0 a)",
       "axioms": [
@@ -1483,7 +1483,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ZeroDeficitOverlap.poisson_deficit_overlap",
       "kind": "theorem",
-      "statement_id": "sha256:cd6ad652b1e356b326add07d9d245059f09238bcaca659009b4e674878d70019",
+      "statement_id": "sha256:6f2fa97775457a85d277a10b2ace60e5324db8b71cd93b65fb6a85b829bc6559",
       "line": 131,
       "signature": "theorem poisson_deficit_overlap {a h : ℝ≥0} (ha : 0 < a) (hh : 0 < h) (γ η : ℝ) (m n : ℕ) {r s : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) (hs : s ∈ Icc (0 : ℝ) 1) : Integrable (fun t : ℝ => deficit m r ((t - γ) / h) * deficit n s ((t - η) / h) * cauchyPDFReal 0 a t) ∧ (∫ t : ℝ, deficit m r ((t - γ) / h) * deficit n s ((t - η) / h) * cauchyPDFReal 0 a t) ≤ 2 * (m : ℝ) * (n : ℝ) * r * s * (h : ℝ) ^ 3 / ((a : ℝ) * ((γ - η) ^ 2 + 4 * (h : ℝ) ^ 2))",
       "axioms": [
