@@ -171,6 +171,18 @@ $$
 $$
 Put $e=\min(\|p-q\|,\|p+q\|)$. With $a_0=\|p\|$, $b_0=\|q\|$ and $c=|p\cdot q|$, expansion gives $2\|D\|_F^2-e^4=(a_0^2-b_0^2)^2+4c\,e^2\ge0$. If $a_0,b_0\ge\rho>0$, then $\|D\|_F^2=(a_0-b_0)^2(a_0+b_0)^2+2(a_0b_0-c)(a_0b_0+c)\ge\rho^2e^2$. The unoriented vector thus has a linear error bound away from the identity. Taking $q=0$ and sending $p$ to zero on a fixed ray makes every reading proportional to $\|p\|^2$, proving sharpness of the square-root exponent on the full ball. The noise units here are those of the reported squared half-angle sines.
 
+`ARGUED` Restrict the instrument to ordinates $|\gamma|\le T$ and renormalize their weights. The same paths now give a different short-delay ratio. Require positive retained mass with $\mu_2=\mathbb E_T\gamma^2>0$ and put $\mu_4=\mathbb E_T\gamma^4$, $x_i=g\lambda q_i$, and $U_i=\mu_2x_i^2/2$. For $Y_i^{(T)}=\mathbb E_T(1-\cos(x_i\gamma))$, the quadratic and quartic cosine bounds give
+$$
+U_i-\mu_4x_i^4/24\ \le\ Y_i^{(T)}\ \le\ U_i .
+$$
+For $q_i,q_0>0$ set $b_j=x_j^2\mu_4/(12\mu_2)\le (Tx_j)^2/12$. If $b_0<1$, then
+$$
+1-b_i\le \frac{Y_i^{(T)}/Y_0^{(T)}}{(q_i/q_0)^2}\le\frac1{1-b_0}.
+$$
+For example, if $Tg\lambda q_j\le1/2$ on both channels, the displayed ratio lies in $[47/48,48/47]$. This bound uses only the bandwidth and the common gain. Along a scan with $\lambda T\to0$, $Y_i^{(T)}/Y_0^{(T)}$ tends to the squared chord ratio. In this regime normalizing the four raw tetrahedral losses by their sum recovers the normalized directional readings above.
+
+Sending $T$ to infinity first, at fixed delay, gives convergence of the conditional expectations of the bounded cosine to the full-spectrum readings. Then shortening the delay gives the limit $q_i/q_0$. Shortening the delay first at fixed finite bandwidth and then increasing the bandwidth gives $(q_i/q_0)^2$. For the native right-corner example the two ordered limits are $\sqrt{117/37}$ and $117/37$, respectively. In both comparisons the paths and their transports stay fixed. The difference comes from how many zero ordinates the instrument retains as the delay shrinks.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
