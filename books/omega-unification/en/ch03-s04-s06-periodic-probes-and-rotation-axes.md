@@ -448,6 +448,10 @@ $$
 $$
 Linear readings attain equality. A small mean squared change under this specified ensemble therefore bounds how much any such low-degree frame reading can vary across directions.
 
+`CERT` On a nearby native preparation the off-diagonal quadratic reading can be erased **exactly** in one averaging step while the two routes give exactly the same raw spectral loss. Choose $c_0=(\sqrt3-1)/2$ and set $\cos\alpha=c_0$. Then $2c_0+2c_0^2-1=0$. On the equal-leg family the geometric angle is $\alpha=2\arctan(t^2)$, so set $t^2=\sqrt{(1-c_0)/(1+c_0)}$ and $k=\sqrt{2/(1+t^2)}$. This is a real preparation using the same pair of native gate words. The other two eigenvalues are $\lambda_1=1/\sqrt3$ and $\lambda_d=c_0^2>0$.
+
+Use this fixed $t$, vary the common gain, and evaluate $2D(u)-D(ku)$ at $u=1.78107925046$ and $1.78107925048$. The finite prime formula with $200$-bit intervals gives a positive value at the first endpoint and a negative value at the second. At an intervening exact agreement the direct delay $w=ku$ satisfies $5.8\times10^{-7}<w-W<6.3\times10^{-7}$, using the enclosure of $W$ above. Thus in this model a small change of preparation and gain can give both exact spectral agreement and zero mean in every off-diagonal quadratic frame channel. The underlying rotation angle is positive and the linear and diagonal quadratic channels retain a signal for inputs in their respective subspaces.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the [isotropic multiplet cusp](#periodic-ou-periodic-so3-extension) gives
