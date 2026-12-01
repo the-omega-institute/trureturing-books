@@ -77,6 +77,94 @@ Consequently both routes share the endpoint normal clock, their coordinate time 
 
 The endpoint normal overlap along the constructed three-leg family decreases from one with a strictly negative quadratic term. The smooth expansion gives a strictly decreasing overlap for sufficiently small positive scale. Choosing the prescribed Cayley overlap $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ at a sufficiently high positive zero makes the scale of order $\gamma^{-1}$ and the transport separation of order $\gamma^{-2}$. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-clairaut-speed-noise}
+
+`ARGUED` Fix the two equal-length Clairaut routes $\Gamma_1,\Gamma_2$ of G.10. Let $s$ denote arclength in the actual spatial metric $g_B$ and $L$ their common length. In the static metric $g=-c^2n^2dt^2+g_B$, $c$ is the speed of light and $n$ is a smooth lapse shared by the routes. Fix clock-rate bounds $0<m<M$ and require $m\le n\le M$. Along route $i$, the measure $\mu_i=(n\circ\Gamma_i)_*ds$ assigns to each set $E$ of clock rates the length of the route on which the rate lies in $E$. On each run, hold the coordinate speed $v=ds/dt$ constant and let $\tau_i(v)$ be the total proper time on the carried clock at arrival. Substituting $dt=ds/v$ gives the scan reading
+
+$$
+v\tau_i(v)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu_i(\lambda),
+\qquad z=(v/c)^2,\quad 0<v<cm.
+$$
+
+Fix a common arclength interval of length $B>0$ inside the regular band where the angular tracks are disjoint. Fix a speed cap $0<v_*<cm$ and put $q=(v_*/(cm))^2<1$. [Constant-speed sweeps and clock-rate distributions in G.10](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+For an integer $K\ge0$, take $\lambda_j=m+j\Delta$ for $0\le j\le K+2$, with $\Delta=(M-m)/(K+2)$. The row of ones and the rows $(\lambda_j^{1-2k})_j$ for $0\le k\le K$ give $K+2$ rows and $K+3$ columns, hence a nonzero real null vector $d$. The first row balances its positive and negative parts. Scale $d=d^+-d^-$ so that $\sum_j d_j^+=\sum_j d_j^-=1$.
+
+Put $A=B/4$. Give plateau $j$ lengths $b_j+A d_j^+$ and $b_j+A d_j^-$ on the respective routes. The common lengths $b_j>0$ and two common end collars at rate $m$ together occupy $B/4$. Ascend from $m$ to $M$ in steps of arclength $B/[4(K+2)]$ each, then return from $M$ to $m$ over $B/4$. Each profile thus occupies exactly $B$.
+
+Rescale the same smooth monotone shape $\theta:[0,1]\to[0,1]$, rising from $0$ to $1$ with flat ends, for every transition. Each rise has height $\Delta$ and the single return has height $M-m$, so both have absolute arclength derivative at most $4(M-m)\|\theta'\|_\infty/B$. Use the smooth extension of G.10. Write $h_i(s)$ for the two clock-rate profiles and set both equal to $m$ outside the chosen interval. In the regular band, arclength on both routes is the same smooth function $s(u)$ of the meridian coordinate $u$. Let $\omega$ denote angular position and take the fixed angular cutoffs $0\le\chi_i\le1$ with disjoint supports, each equal to $1$ on its own track. Set $n_K=m+\sum_{i=1}^2\chi_i(\omega)[h_i(s(u))-m]$ there and $n_K=m$ outside the band. This gives one smooth field $m\le n_K\le M$ shared by both routes for each $K$. Since $s(u)$ and the cutoffs have bounded derivatives on the fixed regular band, $\|\nabla_{g_B}n_K\|_\infty$ is bounded independently of $K$.
+
+The transitions, common plateau lengths and collars cancel from the difference, giving $\mu_1-\mu_2=A\sum_j d_j\delta_{\lambda_j}$. Compare the probability measures $\mu_i/L$ in the Wasserstein distance $W_1$ with cost $|\lambda-\lambda'|$. Distance to the set $\{\lambda_j:d_j>0\}$ is $1$-Lipschitz. It vanishes on the positive part of the difference and is at least $\Delta$ on the negative part. The absolute difference of its integrals therefore gives $W_1(\mu_1/L,\mu_2/L)\ge A\Delta/L$.
+
+The moment rows cancel the integrated Taylor terms for $0\le k\le K$. Write $R_K(\lambda,z)$ for the remaining tail of $\lambda\sqrt{1-z/\lambda^2}$. All nonconstant coefficients of $\sqrt{1-x}$ are negative, and letting $x\uparrow1$ shows that their magnitudes sum to $1$. Thus for every $0<v\le v_*$,
+
+$$
+0\le -R_K(\lambda,z)\le\lambda(z/\lambda^2)^{K+1}\le m q^{K+1}.
+$$
+
+The positive and negative parts each have mass $A$, so both tail integrals lie in $[-Amq^{K+1},0]$. Hence the scan discrepancy satisfies $D_K=\sup_{0<v\le v_*}|v\tau_1(v)-v\tau_2(v)|\le Amq^{K+1}$.
+
+At absolute error radius $Amq^{K+1}/2$, the pointwise midpoint of the scans is compatible with both distributions. By the triangle inequality, any reconstruction from this midpoint has $W_1$ error at least $A\Delta/(2L)$ for one of them.
+
+The distribution gap has a lower bound proportional to $1/(K+2)$, while the upper bound on $D_K^\alpha$ decays exponentially for every $\alpha>0$. Even with the common spatial gradient bound, no finite $C$ gives a uniform Hölder estimate $W_1(\mu_1/L,\mu_2/L)\le C D_K^\alpha$ on this class, including the Lipschitz case $\alpha=1$.
+
+### How accurately does a fixed subcritical speed window determine the clock-rate distribution? {#ou-clairaut-speed-log-stability}
+
+`ARGUED` Traverse each route of length $L$ at constant coordinate speed $v$ in the static metric above. For $P_i=\mu_i/L$, the probability $P_i(E)$ is the fraction of arclength spent at rates in $E$. Fix $0<m<M$ and a window $I=[z_0,z_1]$ with $0\le z_0<z_1<m^2$. Dividing the arrival readings throughout the window by the route length gives
+
+$$
+s_i(z)=\frac{v\tau_i(v)}{L}=\int_{[m,M]}\sqrt{\lambda^2-z}\,dP_i(\lambda),
+\qquad z=(v/c)^2,\qquad \delta=\sup_{z\in I}|s_1(z)-s_2(z)|.
+$$
+
+If the window includes zero, $s_i(0)$ is the limit from positive speeds. Take $C_0=2M$. For all sufficiently small $\delta>0$, a constant $C$ depending only on the lapse bounds and the window gives
+
+$$
+W_1(P_1,P_2)\le \frac{C}{\log(C_0/\delta)}.
+$$
+
+At $\delta=0$ the distributions coincide. The estimate holds for any two probability measures on $[m,M]$. Reversing a lapse profile preserves the fraction of arclength spent at every rate and hence every arrival reading. The two clocks can still accumulate different proper times partway along the routes. [Equal rate distributions in G.10](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+First put $t=z-z_0$ and push both measures forward by $\lambda'=\sqrt{\lambda^2-z_0}$. The kernel becomes $\sqrt{(\lambda')^2-t}$ on $[0,z_1-z_0]$, with lapse bounds $\sqrt{m^2-z_0}$ and $\sqrt{M^2-z_0}$. The return map $r\mapsto\sqrt{r^2+z_0}$ has derivative at most one, so taking any coupling back to the original rates can only decrease its cost. In the proof let $m,M,z_1$ denote the translated bounds and window width, keeping the original $C_0$. Write $\eta=\delta/C_0$.
+
+**From the real interval to a complex disk.** Set $F=s_1-s_2$, $R=m^2/2$ and $b=\min(z_1,m^2/16)>0$. On $|z|<m^2$ the square-root branch positive at zero has a power series that converges uniformly in $\lambda$ on each compact subdisk. Thus $F$ is analytic, with $|F(z)|\le2\sqrt{M^2+R}$ on $|z|\le R$. Interpolate $F$ by the Lagrange polynomial $p_N$ at $x_j=jb/N$ for $0\le j\le N$, $N\ge1$. For $|z|\le b$ each numerator factor in the cardinal polynomial $\ell_j$ has magnitude at most $2b$, and its denominator has magnitude $(b/N)^N j!(N-j)!$. Since $N!\ge(N/e)^N$,
+
+$$
+\sum_{j=0}^N|\ell_j(z)|\le (2N)^N\sum_{j=0}^N\frac{1}{j!(N-j)!}
+=\frac{(4N)^N}{N!}\le(4e)^N,\qquad |p_N(z)|\le\delta(4e)^N.
+$$
+
+The contour formula for the interpolation remainder gives
+
+$$
+F(z)-p_N(z)=\frac{1}{2\pi i}\oint_{|\zeta|=R}
+\frac{F(\zeta)}{\zeta-z}\prod_{j=0}^N\frac{z-x_j}{\zeta-x_j}\,d\zeta .
+$$
+
+Each numerator factor has magnitude at most $2b$, each denominator factor has magnitude at least $R-b$, and $|\zeta-z|\ge R-b$. The remainder is therefore bounded by $C\rho^{N+1}$ with $\rho=2b/(R-b)\le2/7$. Take $N=\lfloor\log(1/\eta)/(2\log(4e))\rfloor$. The interpolant is bounded by $C_0\eta^{1/2}$. With $\gamma=\min\{1/2,\log(1/\rho)/(2\log(4e))\}>0$ this gives $\sup_{|z|\le b}|F(z)|\le C\eta^\gamma$, a constant times $\delta^\gamma$.
+
+**From Taylor coefficients to transport distance.** Put $x=\lambda^{-2}$, $J=[M^{-2},m^{-2}]$ and $\nu=(\lambda\mapsto\lambda^{-2})_*(\lambda\,d(P_1-P_2))$. The coefficient of $z^k$ in $F$ is $(-1)^k\binom{1/2}{k}\int_J x^k\,d\nu$. The binomial magnitudes start at $1$, with first ratio $1/2$ and subsequent ratios $(k-1/2)/(k+1)\ge1/4$ for $k\ge1$. The $k$th magnitude is thus at least $4^{-k}$. Cauchy's estimate at radius $b$ gives
+
+$$
+\left|\int_J x^k\,d\nu\right|\le C\eta^\gamma(4/b)^k,\qquad k\ge0.
+$$
+
+Take a $1$-Lipschitz test $h$ and subtract a constant so that $h(m)=0$. Then $g(x)=\sqrt{x}\,h(x^{-1/2})$ satisfies $\int h\,d(P_1-P_2)=\int_J g\,d\nu$. Both the sup norm and the Lipschitz constant of $g$ are bounded independently of $h$, since $|h|\le M-m$ and $\sqrt{x}$ and $x^{-1/2}$ have bounded derivatives on $J$. Let $u:J\to[-1,1]$ be the increasing affine bijection and write $u(x)=\cos\theta$. Convolving the resulting even periodic function with the normalized even Jackson kernel of degree at most $K$ gives a cosine polynomial, hence a polynomial $p$ in $x$. The convolution error is bounded by the Lipschitz constant in $\theta$ times the first absolute moment of the kernel, giving $\|g-p\|_{\infty,J}\le C/K$. [First absolute moment of the Jackson kernel in §3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+Write $p(x)=\sum_{j=0}^K p_jx^j=\sum_{k=0}^K a_k T_k(u(x))$. Cosine orthogonality gives $|a_k|\le2\|p\|_{\infty,J}\le C$. With $t=\max(1,4/b)$, use the weighted monomial norm $\|p\|_t=\sum_j|p_j|t^j$. Convolution of coefficients gives $\|pq\|_t\le\|p\|_t\|q\|_t$. Put $D=\|u\|_t$ and $A=2D+1>1$. Starting from $T_0=1,T_1=u$, the recurrence $T_{k+1}=2uT_k-T_{k-1}$ gives $\|T_k(u)\|_t\le A^k$ by induction, since $2D+A^{-1}\le A$. Summing the geometric series bounds $\sum_j|p_j|t^j$ by $CA^K$.
+
+Use $\|\nu\|_{\rm TV}\le2M$ to bound the integral of $g-p$, and the moment estimates to bound the integral of $p$. Taking the supremum over $h$ in the dual formula for $W_1$ gives
+
+$$
+W_1(P_1,P_2)\le C/K+C\eta^\gamma A^K.
+$$
+
+Taking $K=\lfloor\gamma\log(1/\eta)/(2\log A)\rfloor$ bounds the second term by $C\eta^{\gamma/2}$ and yields the stated logarithmic estimate. If $\delta=0$, the analytic function $F$ vanishes on the interval, so all its Taylor coefficients vanish. Every polynomial then integrates to zero against $\nu$, and letting $K\to\infty$ gives $W_1=0$.
+
+Return to the original lapse bounds and window. Suppose the raw readings $v\tau(v)$ have deterministic error at most $\varepsilon$ throughout the window. Divide the data by $L$. Probability measures on $[m,M]$ form a weakly compact set, and joint continuity of the kernel on the compact rectangle of rates and scan parameters makes weak convergence imply uniform convergence of scans. Some probability measure therefore has a scan nearest to the data in sup norm. The true scan is within $\varepsilon/L$ of the data, so the nearest scan and the true scan differ by $\delta\le2\varepsilon/L$.
+
+Take $v_*=c\sqrt{z_1}$ and $q=z_1/m^2<1$ in the smooth route examples above. Restricting their scans to $[z_0,z_1]$ keeps the raw discrepancy at most $C_1q^{k+1}$ and the distribution gap at least $c_1/(k+2)$. Choose the least nonnegative $k$ with $C_1q^{k+1}\le2\varepsilon$. The pointwise mean of the two scans is compatible with both distributions, so the recovery error for one of them is at least $c_1/[2(k+2)]$. As $\varepsilon$ tends to zero, $k$ grows proportionally to $\log(C_1/(2\varepsilon))$. Thus for fixed lapse bounds, route length and a fixed subcritical window of positive width, the optimal worst-case $W_1$ error for deterministic continuum readings has reciprocal-logarithmic order. [Lower-bound examples for the speed sweep](#ou-clairaut-speed-noise)
+
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 
 [Actual right joins and their endpoint normal clock](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)

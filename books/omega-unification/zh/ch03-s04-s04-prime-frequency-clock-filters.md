@@ -275,7 +275,59 @@ $$
 
 这个全角域算例是合成制备。若 $a,b>0$、两臂相位均落在 $[-\pi/2,\pi/2]$，且 $X$ 非恒定，两臂正弦严格同向单调，故有向的 $e_y\to e_x$ 投影已能区分共享与重抽。若改取 $X=\gamma/T$（$T>0$），经典 RH 给出零点的实部条件。每个满足 $\zeta(s)=0$、$s\ne1$ 且排除负偶整数的 $s$ 都有 $\operatorname{Re}s=1/2$。归一化窗、联合抽样和读轴仍由模型指定。
 
-在本节抹去中心标签的四因子接受律下，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+若按高斯权抽取实际正纵标，只用前两枚正纵标的认证区间和高斯总质量，就能用两个固定的平方读头区分两种制备。
+
+::: {.example #ex-ou-centered-gaussian-mirror-readout title="用零频素数读数认证镜像平方差"}
+`MODEL` 给每个实际正纵坐标 $\gamma$ 赋概率 $n_\gamma H(\gamma)/Z_0$，其中 $n_\gamma$ 是解析重数，$H(u)=e^{-u^2/128}$，$Z_0=\sum_{\gamma>0}n_\gamma H(\gamma)$。临界线位置由 [@thm-ou-ch03-imported-rh] 给出。用 [@ex-ou-first-two-ordinates-prime-certificate] 中的首两枚正纵坐标 $\gamma_1,\gamma_2$，设 $m=(\gamma_1+\gamma_2)/2$、$d=(\gamma_2-\gamma_1)/2$。两臂都用角标定 $A(\gamma)=\delta(\gamma-m)/d$，其中 $\delta=\arctan(3/4)$。共用制备在两臂保留同一纵坐标，独立制备对同一个完整边缘律抽两次。
+
+固定单位正交右手标架。例如在第一章的最短壳弧上，取 $e_x$ 沿 $Q-P$、$e_y$ 沿 $P+Q$，并取 $e_z=e_x\times e_y$，其中 $P=(11,11,25)$、$Q=(13,13,23)$。[最短壳弧](ch01-behrend-shell-and-frequencies.md#ex-ou-ch01-shell-arithmetic)
+
+从 $e_y$ 出发，先绕 $x$ 轴主动转 $A_1$，再绕 $y$ 轴主动转 $A_2$，其中 $A_i=A(G_i)$、$G_i$ 是第 $i$ 臂抽到的纵坐标。对末向量 $u$，用两个固定读头 $n_\pm=(e_x\pm e_y)/\sqrt2$，每次报告 $(n_+\cdot u)^2-(n_-\cdot u)^2=2u_xu_y$。各平方对末向量整体反号不变，交换读头标签则会反转差的符号。
+
+`ARGUED` 正序末向量为 $(\sin A_1\sin A_2,\cos A_1,\sin A_1\cos A_2)$。记 $f(A)=\sin A$、$g(A)=\sin A\cos A$，读数就是 $2f(A_2)g(A_1)$。共用制备的读数均值减去独立制备的读数均值给出 $\Delta=2\operatorname{Cov}(f,g)$。换序时，$y$ 轴的旋转先作用在自己的轴向量 $e_y$ 上，随后绕 $x$ 轴得到的分量恒为 $u_x=0$。因此反序的两个平方读数逐次相等。
+
+设首两枚单零点的概率为 $p,q$，剩余质量为 $r=1-p-q$。在边缘律的两个独立副本 $A,A'$ 上，有 $\Delta=\mathbb E[(f(A)-f(A'))(g(A)-g(A'))]$。首两枚的角为 $\mp\delta$，正弦为 $\mp3/5$，余弦为 $4/5$，所以首对的两种有序组合合计贡献 $288pq/125$。其余含尾部的组合概率为 $2r-r^2$，每个差乘积的绝对值至多 $2$。这就把所有未知尾部相位的影响包在
+
+$$
+\left|\Delta-\frac{288pq}{125}\right|\le 4r-2r^2 .
+$$
+
+`ARGUED` 同窗的 [D.9 质量公式](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments) 在 $v=1/64$ 给出零频残值 $-2Z_0$。按本节的角频率约定，$\widehat H(x)=\sqrt{128\pi}\,e^{-32x^2}$。代入得
+
+$$
+\begin{aligned}
+2Z_0
+ &= 2e^{1/512}+\frac1\pi\int_0^\infty
+ H(u)\bigl(\operatorname{Re}\psi(1/4+iu/2)-\log\pi\bigr)\,du\\
+ &\quad-2\sqrt{32/\pi}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+             e^{-32(\log n)^2}.
+\end{aligned}
+$$
+
+高斯是整函数，并在固定水平带内快速衰减，满足吉南–韦伊公式的检验函数条件。共轭零点成对，D.9 用交错 $\eta$ 级数排除了中央零点。素数和只显式计算 $n=2$。对 $n\ge3$，$32\log n>35$ 且 $\Lambda(n)\le\log n<n$，所以乘上前因子后，余项由 $7\sum_{n\ge3}n^{-34.5}$ 控制，用积分判别法得上界 $7[3^{-34.5}+3^{-33.5}/33.5]<2.65\times10^{-16}$。
+
+`CERT` 伽马项在 $[0,64]$ 每 $4$ 为一段，用 128 位 Acb 积分。复积分回调把实部延拓为 $\psi(1/4\pm iu/2)$ 的平均。实轴上 $|\operatorname{Re}\psi(1/4+iu/2)-\log\pi|\le10+u$，由上文的级数与递推式可得。取 $z=1/4+iu/2$，逐项用 $|n+z|\ge n$，再用 $|1/z|\le 4$ 和 $\sum_{n\ge1}n^{-2}<2$。在 $u\ge64$ 时用 $10+u\le74u/64$，积分后除以 $\pi$，得到尾部上界 $74e^{-32}/\pi$。以首两枚开区间的端点向外包住 $p=H(\gamma_1)/Z_0$ 和 $q=H(\gamma_2)/Z_0$，得
+
+$$
+\begin{aligned}
+0.2501138587677005 &< Z_0 < 0.2501138587679992,\\
+0.03396129979 &< r < 0.03396130116,\\
+0.11130 &< \Delta < 0.37842.
+\end{aligned}
+$$
+
+将两个证书程序下载到同一目录，用 Python 和 python-flint 0.9.0 先运行 `first-two-ordinates-prime-certificate.py`，再运行 `centered-gaussian-mirror-certificate.py`。后一程序读取前一程序的两个标定框。若两种制备各自报告的读数差均值的总绝对误差小于 $0.05565$，则正序的共用报告仍严格大于独立报告。[吉南–韦伊公式，引理 5](https://arxiv.org/abs/1309.1526v1) · [首两枚纵坐标的证书](../assets/first-two-ordinates-prime-certificate.py) · [高斯平方差的证书](../assets/centered-gaussian-mirror-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/)
+
+`ARGUED / CERT` 固定抽样权律，只把标定换为盒中心给出的 $\widehat m,\widehat d$。若角变化为 $\varepsilon(\gamma)$，由 $f,g$ 的 Lipschitz 常数至多 $1$，以及 $|f|\le1$、$|g|\le1/2$，可得 $|\Delta_{\rm new}-\Delta|\le6\mathbb E|\varepsilon|$。两标定参数各改变至多 $3\times10^{-9}$，且 $d,\widehat d>3.44$、$m<18$。将两条仿射标定相减，得到 $|\varepsilon(G)|\le\delta\bigl(|G-m|\,|\widehat d-d|/(d\widehat d)+|\widehat m-m|/\widehat d\bigr)$。同窗的 $\mathbb E G^2\le247$ 给出 $\mathbb E|G-m|<34$，故标定替代引起的差值变化小于 $6\cdot0.65(34/3.44^2+1/3.44)\cdot3\times10^{-9}<3.71\times10^{-8}$。上面的区间已包住真实纵坐标在各盒内引起的权重变化。差值包围区间 $288pq/125\pm(4r-2r^2)$ 的下、上端分别大于 $0.11131724549$ 和小于 $0.37839417604$，因此即使改用盒中心标定，原来的 $0.11130<\Delta_{\rm new}<0.37842$ 仍成立。[同窗二阶矩](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments)
+
+`ARGUED / CERT` 若边缘律集中在一个相位，差为零。若边缘律只含这两个居中相位，令 $p,q$ 为该两点律的概率，则 $\Delta=288pq/125>0$。如果把两臂所有角共同平移 $\phi$，两点公式变为 $4pq\cos\phi\cos(2\phi)\sin\delta\sin(2\delta)$。取 $\phi=\pi/4$ 得零，取 $\phi=\pi/3$ 得负值。即使保留居中和逐份高斯权，合成高度 $1,3,5$ 取重数 $1,8,8$ 时，第三相位 $3\delta$ 给出 $(\sin(3\delta),\cos(3\delta))=(117/125,-44/125)$。无序对 $(1,3),(1,5),(3,5)$ 的差乘积依次为 $144/125,451584/1953125,-531216/1953125$，代入归一化质量得 $-0.029335<\Delta<-0.029334$。真实谱的正号由标定与剩余质量界一起保证。[合成输入的区间复算](../assets/centered-gaussian-mirror-certificate.py)
+
+`MODEL` 以 Ω 的三元比较为背景，局部标架中的有理伴随作用把双侧不变保真度落实为射线间的归一化平方内积。首两角的 $x$、$y$ 转动分别由齐次整数旋子 $(3,\pm1,0,0)$、$(3,0,\pm1,0)$ 经 $v\mapsto a v\bar a/\lVert a\rVert^2$ 给出。D.10 另一个以 $e_z$ 入射的半转例中，有向端点 $+k,-k$ 在 `RayEquiv` 下属于同一射线，因而任一固定平方读头在该例的四种端点选择上同读。全谱的转角和抽样律是本例指定的实角模型。§38.18.2 的等弧长恒速比较需要给定路径与速率，§38.18.4 的原生门制备需要给定门址字与采样律。[Ω 的母公理](https://github.com/the-omega-institute/trureturing-books/blob/c758179a8f9df324c2a5da425d0ffd294b63aedd/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L96-L112) · [无根号伴随作用](https://github.com/the-omega-institute/trureturing-books/blob/c758179a8f9df324c2a5da425d0ffd294b63aedd/books/omega-math/zh/ch05-rational-cayley-rotations.md?plain=1#L214-L235) · [平方投影、半转例与门限制](appendix-a-cayley-label-information.md#ou-cayley-squared-orthogonal-projections) · [恒速弧长与原生门，§38.18](https://github.com/the-omega-institute/trureturing-books/blob/c758179a8f9df324c2a5da425d0ffd294b63aedd/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`OPEN` 能否沿用这套居中高斯抽样和带标签的平方读头，用有限原生门字使两种制备的对应臂仍有相同边缘，各自的平方差均值都落在上述误差预算内，且每次试验都具有经认证的同一总钟时？这需要门址抽样、端姿、定向标架和从弧长到读钟的标定。[双轴与同边缘时钟问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
+:::
+
+回到上文抹去中心标签的四因子接受律，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
 **有限个余弦读数能把短时方差定到多准？** `MODEL` 沿用右手标架、先绕 $x$ 后绕 $y$ 的顺序和两种同边缘制备。两臂都用转角增益 $t$，以 $e_y$ 入射，沿有向轴 $e_x$ 分析。分析轴换号也会使单次投影换号，因此探针保留轴的方向标记。选中的矩阵元为 $\sin(tG_2)\sin(tG_1)$。于是，共用减独立的平均投影差为 $\operatorname{Var}(\sin(tG))$（`ARGUED`）。若 $\mathbb E G^2<\infty$，除以 $t^2$ 后趋于 $\operatorname{Var}(G)$。若另有 $\mathbb E G^4\le M_4$，这个商与方差相差至多 $2M_4t^2/3$。
 
