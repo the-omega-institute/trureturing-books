@@ -30,6 +30,29 @@ $$
 
 取支撑紧含于正半轴的光滑测试函数 $\varphi$，代入 $h(z)=\int\varphi(s)e^{izs}\,ds$。微分算子先消去泊松权的分母。显式公式的极点给出 $2\cosh(s/2)$，Gamma 因子的对数导数积分给出 $-e^{-s/2}/(1-e^{-2s})$，角频率约定使每个正素数幂对应一个位于 $\log m$ 的原子。原点的分布项在此测试范围内消失。[Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
 
+<a id="ou-native-rh-area-cosine-inversion"></a>
+
+**只读零点加权余弦，能恢复直角两腿的长度吗？** `MODEL` 在单位布洛赫球上取两条垂直相接的短弧，腿长 $0<a,b<\pi/2$。对两端射线作 §38.18 的比较，令 $q=2\kappa_{\rm ray}-1=\cos a\cos b$。这使用与 64 门读头相同的射线比较，门地址 $11$ 和 $2$ 可给出已标定的坐标参考。令 $E$ 为正的球面盈余，闭路的霍普夫纤维相位幅值为 $\theta=E/2$。设仪器把主值范围内的 $\theta$ 转换为实延迟 $s=g\theta$，$g>0$ 已知，然后用选定的实际零点测余弦。这一增益是额外的仪器标定。单一正纵坐标 $\gamma$ 的读数 $\cos(\gamma s)$ 在 $[0,\pi/\gamma]$ 上严格递减，在此区间取反余弦即可。对支撑在 $0<\gamma\le H$ 的非负归一权重，所有参与的余弦在 $[0,\pi/H]$ 都严格递减，其均值也严格递减。[原生射线比较与地址](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
+
+`ARGUED` 直角恒等式 $\tan(E/2)=\tan(a/2)\tan(b/2)$ 给出 $(1+q)\cos E=\cos a+\cos b$。因此一旦从读数确定 $E$，$\cos a,\cos b$ 就是 $X^2-(1+q)\cos(E)X+q=0$ 的两根，可恢复无序腿长。镜像和交换两腿均保留这些观测。
+
+`CERT` 对宽度一、中心为零的全谱泊松制备，取
+$$
+ Y(s)=2\sum_{\gamma>0}\frac{\cos(\gamma s)}{1+\gamma^2},\qquad M(s)=Y(s)/Y(0),
+$$
+按重数计正纵坐标。在首个素数幂位置之前，显式公式给出 $Y''=Y-B$，其中 $B=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$。对 $0<s\le0.12$，以右端点估计第一项的上界和第二项的下界得 $B<-2.41$。又 $|Y(s)|\le Y(0)<0.04614$，故 $Y''>2.36$。下面的包围区间计入全谱尾项。
+
+| $s$ | $Y(s)$ |
+|---|---|
+| $0.10$ | $(-0.007181,-0.006647)$ |
+| $0.12$ | $(-0.008957,-0.008422)$ |
+| $0.15$ | $(-0.009882,-0.009348)$ |
+| $0.25$ | $(-0.005254,-0.004720)$ |
+
+对 $H=10000$ 以下的 $10142$ 个纵坐标各取表值加减 $3\cdot10^{-9}$，累加相应的余弦区间，再对每个和加入半径 $2L_H<0.000266610$ 的尾界，在 $s=0$ 也同样计算。凸性使 $0<s\le0.10$ 的导数不大于 $[Y(0.12)-Y(0.10)]/0.02<-0.062$。因此 $M$ 在 $[0,0.10]$ 严减，内部有 $-M'>1.34$。给定读数绝对误差 $\epsilon$，此分支的相容 $E$ 区间直径至多为 $4\epsilon/(1.34g)$。[该探测器的显式公式](#clock-ou-native-rectangle-prime-slopes) · [有限目录所用尾界](ch03-s04-s09-s01-prime-jump-calibration.md#jump-native-lap-finite-zero-certificate) · [冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [纵坐标表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [正纵坐标尾界](https://doi.org/10.1090/mcom/3652)
+
+在 $(0.10,0.15)$ 与 $(0.15,0.25)$ 内分别至少有一个延迟给出 $Y=-0.008$。取 $q=1/4,\ g=1$。在该端点内积下，令 $\cos b=q/\cos a$ 连续变化，$\theta$ 的可达值从趋近零到等腿时的 $\arctan[(1-\sqrt q)/(1+\sqrt q)]=\arctan(1/3)>0.25$。两段延迟因而都可由连续的底球直角三角形实现，端点读数和归一余弦均相同，而无序腿长不同。这个反例的连续制备范围与给定门字可达的离散轨道须分别核验。
+
 由于泊松权可求和，$F_\eta$ 连续。在任一正素数幂位置 $s_0=\log m$ 将恒等式局部积分，得到 $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$；相邻原子之间读数光滑。对矩形比例的理想连续扫描，可达的内部跳跃恰为 $0<\log m<L$ 的素数幂，每个跳跃对 $r$ 的导数还要乘以 $2L(1-r^2)/(1+r^2)^2$。若 $L\leq\log2$，内部没有素数幂跳跃。连续扫描的分辨率与重复实验的噪声属于另行给定的观测条件。
 
 `ARGUED` 有限圈数时，实际能达的扫描区间也可校准。取 $q_+$，规定 $h=T/(2KN)>0$。约束为 $\cos a\cos b=e^{-h}$，累计向量积分的模为 $2Na\sin b$。当 $a$ 从零增至 $\arccos(e^{-h})$，$b$ 随之降至零。目标在两端为零，唯一内点极大值满足
