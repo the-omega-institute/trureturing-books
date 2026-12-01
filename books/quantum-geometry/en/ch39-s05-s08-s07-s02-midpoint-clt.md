@@ -159,6 +159,73 @@ These expressions give $c(0^+)\approx0.10850868$ and $V_{0^+}\approx0.04486459$ 
 
 At $\rho\uparrow1$, the limits are given by the same first-return law with $q=1/\sqrt3$, $A_0=1/3$ and $a_4=2/\sqrt5$ in its slice rewards. The return words $4$ and $3344$ still collect $0$ and $2b_0$, respectively. This is an iterated limit of coefficients measured on the physical chains at fixed $0<\rho<1$. At exactly $\rho=1$ all microscopic hoppings equal one, and the physical comparison used for the CLT assumes fixed $0<\rho<1$. At exactly $\rho=0$ only the disjoint $C$ bonds hop. For example, on $2n$ sites containing $k$ such bonds one half-filled ground state occupies each negative-energy dimer mode and any $n-k$ isolated site orbitals. In this state the physical midpoint entropy equals $b_0$ if a $C$ dimer crosses the cut and zero otherwise, uniformly in chain length.
 
+### The first variance correction at strong modulation
+
+Take the physical window limit at fixed $\rho>0$ as in (6), then let $\rho\downarrow0$. Set $\epsilon=\rho^2$ and $L=\rho^2\log(1/\rho)$. For all sufficiently small positive $\rho$, the variance lies below its endpoint value and satisfies
+
+$$
+V_\rho=V_{0^+}+\kappa L+O(\rho^2),\qquad
+\kappa=\frac{2\log 2}{\log\Lambda}\,
+\frac{58\Lambda-1003-87/\Lambda}{3872}
+=-0.0509421030\ldots .
+$$
+
+On a marked return word write $k=1$ for a $B$ or $C$ child and $k=0$ for an $A$ child. At $\epsilon=0$ the two scalar responses of O.2.7.1 are bits, both zero at the mark. A $B$ or $C$ child sets both bits to one. An interior $A$ child clears both. A first or last $A$ child copies the corresponding incoming bit to the same side and clears the other. If that bit is $\eta$, this extreme edge earns the coefficient $g=1-\eta$ of $L$. Index $6$ in $R(A)$ earns $g=1/4$, and all other indices earn zero. These are the local slices used for the strong-modulation mean in O.2.9. [@rem-ch39-p2e-tribonacci-strong-modulation-coefficient]
+
+For a return of length $T$ write $K_T=\sum k$, $G_T=\sum g$, and let $R_\rho$ be its total entropy reward. The estimate needed for the variance is
+
+$$
+|R_\rho-b_0K_T-LG_T|\le C\epsilon(T+1)^{3/2}.
+$$
+
+To prove it, set $u=t^{-2}$ for $t>1$. The five response maps tend to $z,1,0,1,0$. Uniformly in $0\le z\le1$ their errors and the reset errors are at most $C\epsilon/(1-u)$. For $F_0(z)-z$ the numerator is $A_0(1-2z+uz^2)$, and $F_4$ has numerator between zero and $1-a^2$. Both denominators are at least $1-u$. The two-site $BAB$ reset is $(1-a_4^2)/(1-ua_4^2)$, while the remaining bounds follow from $A_0=O(\epsilon)$ and $1-a^2=O(\epsilon)$. The limiting maps copy or forget, so after $j$ steps $|z-\eta|\le\min(1,C(j+1)\epsilon/(1-u))$. In a two-site $BAAB$ reward, replacing $z$ by $\eta$ thus changes the log integrand by at most $\log(1+C(j+1)\epsilon^2u/(1-u)^2)$, since both log arguments are at least $1-u$. On $1<t\le2$ its integral is $O(\epsilon\sqrt{j+1})$ by $1-u\asymp t-1$ and the integrability of $\log(1+x^{-2})$ on $(0,\infty)$. On $t\ge2$, using $|z-\eta|\le1$ costs at most $C\epsilon\int_2^\infty t^{-2}\,dt$.
+
+The constant-bit pair reward $2h((1-\sqrt{a^2+A_0\eta})/2)$ equals $(1-\eta)L+O(\epsilon)$ because $a=1-\epsilon/2+O(\epsilon^2)$ and $1-a^2-A_0=O(\epsilon^2)$. The singleton differs from $b_0$ by $O(\epsilon)$, from its integrable bound $C\epsilon u$. The middle $BAB$ bond gives $2h((1-a_4)/2)=L/4+O(\epsilon)$ and all other slices are constant. Summation gives the word estimate. Its remainder is $O(\epsilon)$ in $L^2$ by the exponential tail of $T$.
+
+Distinguish the four states $A_0^{\rm bit},A_1^{\rm bit},B,C$, where the subscript counts the nonzero bits. Reflecting an $A_1^{\rm bit}$ state exchanges its two extreme indices and preserves the joint reward counts. Put $z=e^t$. Counting each indexed child with weight $e^{tk+sg}$ gives
+
+$$
+N(t,s)=\begin{pmatrix}
+4+2e^s+e^{s/4}&0&4z&2z\\
+4+e^s+e^{s/4}&1&4z&2z\\
+4&2&3z&2z\\
+2&2&2z&z
+\end{pmatrix},\qquad
+\Psi(t,s)=\log\bigl(\lambda_{\rm PF}(N(t,s))/\Lambda\bigr).
+$$
+
+The indexed transition probabilities differ from $N/\Lambda$ by the type-weight diagonal conjugation. Equivalently the positive Perron eigenvector of $N$ gives tilted indexed probabilities proportional to $e^{tk+sg}$ times its child-to-parent ratio, normalized by $\lambda_{\rm PF}(N)$. A return to the marked edge resets the full state, so this ratio telescopes. The tilt still gives positive probability to the bounded paths to a mark, and summing the tilted return probabilities yields $\mathbb E e^{tK_T+sG_T-\Psi(t,s)T}=1$. With $m=\mathbb ET$, put $U=K_T-(\mathbb EK_T/m)T$ and $W=G_T-(\mathbb EG_T/m)T$. Differentiating this identity at zero gives $\Psi_{ts}(0,0)=\mathbb E[UW]/m$. Applying (6) to the centered return reward $b_0U+LW+O_{L^2}(\epsilon)$ and using $L^2=o(\epsilon)$ gives $\kappa=2b_0\Psi_{ts}(0,0)/\log\Lambda$.
+
+For the explicit value, at $s=0$ the characteristic polynomial is $(x-1)P(x,z)$, where $P=x^3-(7+4z)x^2-(4z+z^2)x-z^2$. Put $H=x^2-4xz-z^2$. Differentiating the determinant in $s$ gives $12xz+4z^2-9(x-1)H/4$ at $s=0$. Thus on the Perron root $P(x,e^t)=0$ one has
+
+$$
+\Psi_s(t,0)=\frac{9(x-1)H-48xz-16z^2}{4x(x-1)P_x}.
+$$
+
+At $z=1$, $x=\Lambda$ and $x'(0)=(4\Lambda^2+6\Lambda+2)/(3\Lambda^2-22\Lambda-5)$. Differentiating the fraction and reducing by $\Lambda^3=11\Lambda^2+5\Lambda+1$ gives $\Psi_{ts}(0,0)=(-87\Lambda^2+1015\Lambda-568)/3872$. Dividing the cubic by $\Lambda$ gives the displayed form for $\kappa$, which is negative since $\Lambda<12$.
+
+The order-$\rho^2$ remainder also has a coefficient. For each fixed return word set $x=(1-u)/\epsilon>0$ and propagate the limiting response $Z(x)$ from the two zero mark values. With $u=1-\epsilon x$ the five maps tend, in order, to
+
+$$
+z\mapsto\frac{1+(x-1)z}{x+1-z},\quad 1,\quad 0,\quad 1,\quad
+z\mapsto\frac{1-z}{x+1-z}.
+$$
+
+The two- and three-site $BAB$ resets tend to $1/(1+4x)$ and $1$. These limits follow directly by dividing the vanishing numerators and denominators by $\epsilon$, with $x+1-z\ge x$. For a pair, the difference of its log integrand from the constant-bit integrand tends to $\log[(x+1-Z(x))/(x+1-\eta)]$. On $1<t\le2$, the Jacobian $dt/(\epsilon\,dx)=\tfrac12(1-\epsilon x)^{-3/2}$ is at most four and the previous log bound is at most $\log(1+C(j+1)/x^2)$. Beyond $t=2$ the integrated difference is $O((j+1)\epsilon^2)$ for a fixed word. Dominated convergence and the constant-bit entropy expansion therefore give the pair’s next coefficient
+
+$$
+J_{\rm pair}=\frac{(1-\eta)(1+\log4)}{2}
++\frac12\int_0^\infty\log\frac{x+1-Z(x)}{x+1-\eta}\,dx .
+$$
+
+For a singleton the coefficient is $-\eta$ by dominated convergence with $Ct^{-2}$, for the middle $BAB$ bond it is $(1+\log16)/8$ by binary entropy expansion, and for the constant rewards it is zero. Sum these terms over the word to obtain $J_T$. The return-word error bound already proved dominates the scaled remainder by $C(T+1)^{3/2}$, hence convergence to $J_T$ holds in $L^2$. Expanding (6) once more gives the convergent first-return expression
+
+$$
+V_\rho=V_{0^+}+\kappa L+\rho^2 V_2+o(\rho^2),\qquad
+V_2=\frac{2b_0}{m\log\Lambda}
+\mathbb E\!\left[U\left(J_T-\frac{\mathbb E J_T}{m}T\right)\right].
+$$
+
 ### Numerical intervals for the midpoint coefficients
 
 With natural logarithms, the physical coefficients satisfy
