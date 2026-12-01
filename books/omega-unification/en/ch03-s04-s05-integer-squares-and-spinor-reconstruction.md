@@ -309,6 +309,95 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
+`MODEL` What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$.
+
+`ARGUED` In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
+$$
+T=\log\frac{1+c^2+2c\cosh h}{1-c^2},\qquad
+\{X,Y\}=\{\sqrt c\,e^{h/2},\,\sqrt c\,e^{-h/2}\}.
+$$
+Indeed $a=(1-c)/\sqrt{(1+X^2)(1+Y^2)}$ and $b=Qa$, while $XY=c$ gives $X^2+Y^2=2c\cosh h$. Thus $Q,T$ recover the unordered pair of absolute slopes. They also give the two first-leg times $(T+\log Q)/2$ and $(T-\log Q)/2$. Signs of the spinor coordinates need separate observations.
+
+The lower boundary $T_0=\log Q$ corresponds to equal slopes and a zero-length leg. Above it, $h$ is the inverse hyperbolic cosine of $((1-c^2)e^T-1-c^2)/(2c)$. If the measured endpoint time has a bounded error, intersect its interval with $T>T_0$ and apply this increasing inverse. If the upper endpoint is at most $T_0$, there is no compatible positive-length route. Otherwise this gives the compatible interval of slope imbalances for real preparations. For rational preparations one must additionally apply the square conditions above. Near the boundary, $T-T_0=\log(1+2c(\cosh h-1)/(1+c)^2)$, so $h\sim(1+c)\sqrt{(T-T_0)/c}$. A clock uncertainty of order $\varepsilon$ just above $T_0$ can therefore leave a slope imbalance of order $\sqrt\varepsilon$ unresolved.
+
+### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
+
+`MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
+
+`ARGUED` For each fixed $g$, the [fixed-frequency Landau formula](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) gives the normalized coefficient
+$$
+W_Q(g)=\lim_{H\to\infty}\frac{\pi N(H)}{H}\bigl(M_Q(H,g)-2\bigr)
+=\frac{\Lambda(Q^g)}{\sqrt{Q^g}},
+$$
+where $\Lambda$ is extended by zero off positive integer prime powers. All three coefficients are positive exactly when $g$ is a positive integer.
+
+If all three are positive, then $13^g,16^g,23^g$ are integers. Unique factorization makes $\log13,\log16,\log23$ linearly independent over the rationals. If $g$ were irrational, $1,g$ would also be independent over the rationals. The six exponentials theorem applied to these two sets would make at least one of the six exponentials of their pairwise products transcendental, while all six here are integers. Thus $g=m/n$ is a positive fraction in lowest terms. Writing $13^{m/n}=k$ gives $k^n=13^m$, and comparison of the powers of $13$ forces $n=1$. Conversely, every positive integer gain takes all three bases to integer prime powers. The classical input is stated in [Waldschmidt, Theorem 10](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf).
+
+At positive integer gain $m$, the ratio $W_{13}/W_{23}=(\log13/\log23)(23/13)^{m/2}$ increases strictly with $m$ and identifies the integer. Given this integer-gain promise, substituting the two exact finite-height mean corrections in the ratio gives an estimate of $m$ that rounds to the correct integer for all sufficiently large $H$.
+
+`CERT` At the control gain $g=1/2$ only the $16$ channel has a positive coefficient, equal to $(\log2)/2$.
+
+`ARGUED` These criteria compare limiting coefficients at a fixed gain. A finite-height mean also contains its truncation error.
+
+`MODEL` Once an integer gain $m\ge1$ is calibrated, can the junctions tell which way the gain drifts? Measure the *complex* relative phase in each of the $Q=13,23$ preparations. Assume a deterministic gain $g_H=m+s/H$ and bounded unknown $s$. Set $z_Q=s\log Q$, $W_Q=(\log Q)Q^{-m/2}$, and form
+$$
+Z_Q=-\frac{2\pi}{H W_Q}\sum_{0<\gamma\le H}e^{i\gamma g_H\log Q}.
+$$
+`ARGUED` The [fixed-frequency Landau sum](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) at $Q^m$ through height $U$ is $-W_QU/(2\pi)+O_{Q,m}(\log(2+U))$. Partial summation against $e^{iz_Q U/H}$ therefore gives
+$$
+Z_Q=F(z_Q)+O_{Q,m}\bigl((1+|z_Q|)\log(2+H)/H\bigr),\qquad
+F(z)=\int_0^1e^{izu}\,du .
+$$
+The real part of $F$ is even. Its imaginary part retains the sign of $z$ wherever $F(z)\ne0$ and $z\ne0$. In fact $1+izF(z)=e^{iz}$ gives $z=2\Im F(z)/|F(z)|^2$ when $F(z)\ne0$, including at $z=0$.
+
+A single channel loses its leading signal at each nonzero multiple of $2\pi$ in $z_Q$. The two channels have no common null because $\log13/\log23$ is irrational. On any fixed interval $|s|\le S$, compactness therefore bounds $\max_Q|F(s\log Q)|$ below by a positive constant. Choose the channel with larger $|Z_Q|$ and report $2\Im Z_Q/(|Z_Q|^2\log Q)$. For large $H$ the selected denominator stays bounded away from zero. The inversion gives $s$ with error $O_{S,m}(\log H/H)$ for exact zero sums.
+
+`MODEL` For sampling in place of the full catalogue, take $n$ independent records per channel and multiply the sample phase mean by $-2\pi N(H)/(HW_Q)$.
+
+`ARGUED` A unit phase has variance at most one, so the root mean square error of each complex input is $O_m(\log H/\sqrt n)$. If $n/(\log H)^2\to\infty$, both inputs converge in probability to the required values, and selection by their larger modulus consistently recovers the signed drift on each fixed bounded range.
+
+`ARGUED` The bounded drift range matters when the two channels have finite precision. Put $\alpha=\log23/\log13$. There are infinitely many $k\ge1$ and integers $l$ with $|k\alpha-l|<1/k$ by rational approximation of an irrational number. At the two opposite drifts $s=\pm s_k$, with $s_k=2\pi k/\log13$, the $13$ channel vanishes for both signs. In the $23$ channel their limiting complex readings differ by
+$$
+2|\Im F(2\pi k\alpha)|=\frac{2(1-\cos(2\pi k\alpha))}{2\pi k\alpha}
+<\frac{2\pi}{\alpha k^3}.
+$$
+Here $1-\cos(2\pi k\alpha)\le(2\pi(k\alpha-l))^2/2$. An instrument allowing absolute error $\pi/(\alpha k^3)$ on each complex input can give the midpoint of the two readings for either drift.
+
+`CERT` For $k=9$, $l=11$, the actual separation in the $23$ channel is about $2.17449\times10^{-6}$.
+
+`ARGUED` Thus any fixed positive error admits opposite signs that the two channels cannot distinguish over the whole real line.
+
+This comparison also has a finite-height regime. The preceding partial summation bound controls the difference between each normalized catalogue sum and $F$ by $O_m((1+k)\log(2+H)/H)$ at both signs. Along the approximants above, if $k\to\infty$ and $k^4\log H/H\to0$, the two normalized catalogue vectors still differ by $O_m(k^{-3})$ in the maximum of the two channel distances. The two physical gains $m\pm s_k/H$ then remain positive.
+
+### Can the same exact lag occur for infinitely many rational preparations? {#square-ou-rational-clock-doubling}
+
+`ARGUED` Keep $c=(Q-1)/(Q+1)$ and a positive slope $X$ satisfying the [two-square test](#square-ou-rational-clock-ratios). Write $x=X^2$, $D=2X\sqrt{x+1}\sqrt{x+c^2}$ and form
+$$
+X'=\frac{|x^2-c^2|}{D}.
+$$
+For $x\ne c$ this gives another positive rational slope with both required squares, since
+$$
+(x^2-c^2)^2+D^2=(x^2+2x+c^2)^2,\qquad
+(x^2-c^2)^2+c^2D^2=(x^2+2c^2x+c^2)^2 .
+$$
+The update is also the square root of the doubled point's first coordinate on $y^2=x(x+1)(x+c^2)$. The two displayed identities verify the square conditions directly.
+
+Let $v_2$ denote the exponent of $2$ in a nonzero rational number, and assume $s=v_2(X)<\min(0,v_2(c))$. Then $\sqrt{x+1}$ and $\sqrt{x+c^2}$ both have valuation $s$. The numerator has valuation $4s$ because $4s<2v_2(c)$, while $v_2(D)=1+3s$. Thus $v_2(X')=s-1$. Iterating gives infinitely many distinct positive slopes, always with $X^2\ne c$. The companion $c/X$ has positive valuation, so interchanging the two slopes cannot identify two iterates. The overlaps are distinct as well. The smaller one obeys
+$$
+a^2=\frac{(1-c)^2}{1+c^2+X^2+c^2/X^2},\qquad b=Qa.
+$$
+Equal values of $a$ force the same unordered pair $\{X,c/X\}$. Each iterate therefore gives a different pair of positive leg angles at the same lag $\log Q$. The adjustable input is the rational preparation spinor. The two conjugation words and the clock gain stay fixed.
+
+`CERT` Choosing the indicated order of the slopes from the preceding table gives the following updates.
+
+| $Q$ | Initial $X$ | $v_2(X)$ | Next $X'$ |
+|---:|---:|---:|---:|
+| $13$ | $45/28$ | $-2$ | $405449/756840$ |
+| $16$ | $495/952$ | $-3$ | $2575337119/4382217840$ |
+| $23$ | $105/208$ | $-4$ | $13061332951/19937604960$ |
+
+Here $v_2(c)$ is respectively $1,0,-2$, so all three rows generate infinite families. For the next preparation in the $Q=13$ row the overlaps are $43837145880/656830623601$ and $569882896440/656830623601$. Their ratio is exactly $13$.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
