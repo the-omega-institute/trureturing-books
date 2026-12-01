@@ -253,3 +253,121 @@ The nonnegative spectral logarithm of this transfer has energy $\kappa\Lambda$ o
 For the Regge shared-cut sector experiment choose the calibrated relative sign $Q_n=S_1(z_n)\operatorname{sgn}T_n$ equal to the carried central state $\sigma_n$ by a common signed reference at the chosen seam winding. Use fresh conditionally independent native midpoints and Regge local slice emissions given $(\sigma_n,\Lambda)$, with the native signed sectors uniform. The local slice law retains the earlier Regge cut positivity and the repeated block forms are then positive by conditional integration. Its relative seam correlation is exactly $L_{\mathrm{RH}}(\kappa n\tau)$. In fixed curved sectors $T_n=t_*S_1(z_n)Q_n$, $t_*=(31+3/\sqrt{10})/32$, so the calibrated trace product $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ is $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$. The uncalibrated trace product has mean zero for $n\ge1$ with the specified fresh balanced native signs.
 
 A matched Wilson matrix comparison of two sectors differing by the prescribed flat center twist and using the same underlying curved links gives $H_sH_{\mathrm{ref}}^{-1}=\chi I$ on the selected winding under this registration. Both matrices require the same based spin frame. The actual negative waist loop is contractible in the regular band, and a flat relative central character gives $+1$ on contractible loops. Global identification with that character is therefore obstructed. The finite selected signed experiment specifies a curvature-sensitive geometric bit that can be registered to the relative Regge seam. At every block the center-only transfer preserves all even representations of the Spin fiber and multiplies odd ones by $e^{-\kappa\Lambda\tau}$. A full Haar refresh at the same odd eigenvalue also changes nonconstant even modes, and an adjoint matrix coefficient detects this difference.
+
+## A reflection-even coherent Spin mode with an exact RH energy shift {#ou-coherent-spin-rh-mode}
+
+`ARGUED` On the compact regular reflected three-dimensional body band write $\rho=\sqrt2u$, $N=\sin\rho+v\cos\rho$, $f(u)=(\sqrt2\cos\rho-1)/2$ and $a=2+2\cos^2\rho/f^2$ for the normal time speed. Set $S_v=\exp[(\pi/2-\rho)v/2]$, so $S_v^2=N$. Every signed registered frame pair has the unique global form $(A,B)=(S_vq,\bar qS_v)$, $q\in\operatorname{Spin}(3)$. The orientation-corrected spatial reflection acts on the signed pair by $(A,B)\mapsto(\bar B i,i\bar A)$, an exact involution, and on this gauge by
+
+$$
+(u,v,q)\mapsto(-u,v,-vqi).
+$$
+
+The normal-plane rotor differential equation $dA=(dN\bar N/2)A$ gives $dq=b(v\times dv)q$, $b=(1-\sin\rho)/2$. Let $X_i=e_i\times v$ and $Y_i=e_i-v_i v$ for the three unit coordinate directions. The horizontal fields are $H_i=(X_i,bY_iq)$. The identities $\sum_i X_i(Y_i)=0$, $\sum_iY_i^2=-2$, $vY_i=-X_i$, $\sum_i X_i^2(v)=-2v$ and $\sum_iX_iY_i=2v$ (the last sum uses quaternion multiplication) give
+
+$$
+\sum_iH_i^2 q=-2b^2 q,\qquad
+\sum_iH_i^2(vq)=-2(1-b)^2vq.
+$$
+
+For the reversible normal-clock horizontal diffusion with reflecting radial boundary, the two orthogonal radial sectors have Hamiltonians in $L^2(af^2\,du)$
+
+$$
+H_-=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2b^2}{af^2},\qquad
+H_+=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2(1-b)^2}{af^2}.
+$$
+
+Their positive ground states $g_-,g_+$ with Neumann conditions have the same strictly positive energy $E$ since the two operators are interchanged by $u\mapsto-u$. Existence follows from compactness of the regular interval form embedding, and positivity from the scalar ODE. Select $g_+(u)=g_-(-u)$. The quaternion-valued observable
+
+$$
+F_{\mathrm{spin}}=g_-q-g_+vqi
+$$
+
+is reflection-even, odd under $q\mapsto-q$ and has Haar fiber mean zero. It is an exact eigenmode of energy $E$ and has positive squared norm. The orthogonality of its two sectors follows from Haar averaging $\bar qvq$ to zero. Its pointwise signed separation has a precise scope. For $u>0$ the Wronskian $W=f^2(g_-'g_+-g_-g_+')$ satisfies $W'=-2\sin\rho\,g_-g_+<0$ and $W(L)=0$ at the positive radial boundary. Thus $(g_-/g_+)'=W/(f^2g_+^2)>0$, and the ratio is one at zero. The two terms have different norms off the waist. On the waist the observable vanishes exactly at $q^{-1}vq=-i$, where reflection itself identifies the two signed states. Every reflection-even state observation aliases that pair.
+
+The specified persistent absolute-ordinate law $\Lambda$ and conditionally uniform signed Haar refresh at rate $\kappa\Lambda$ add $\kappa\Lambda$ to this mode energy, since the Haar projection kills the mode and commutes with the horizontal diffusion. The conditional Euclidean scalar is $e^{-(E+\kappa\Lambda)t}$. Its reconstructed real-time unitary scalar with the geometric phase removed gives the full RH cosine law. The statement uses the reversible actual normal-time diffusion and independently specified mark-rate calibration.
+
+There is an exact quantitative rate test on this same coherent mode. Normalize $F_{\mathrm{spin}}$ and consider a bounded nonnegative even radial refresh rate $r\in H^1$. On its two reducing radial sectors set $K=H-E\ge0$ and write $d\eta$ for the normalized radial weight $af^2(g_-^2+g_+^2)du$. Since $KF_{\mathrm{spin}}=rF_{\mathrm{spin}}$, testing the ground state ODE with $r^2g_\pm$ gives shifted spectral moments $S_1=\int r\,d\eta$, $S_2=\int r^2d\eta$ and
+
+$$
+S_3=\int [r^3+|r'|^2/a]d\eta.
+$$
+
+Let $M(t)$ be the unshifted normalized mode amplitude and $\Delta=M(2t)-M(t)^2$. In terms of independent samples $X,Y$ of the shifted mode spectral law, $e^{2Et}\Delta=\frac12\mathbb E(e^{-tX}-e^{-tY})^2$. Comparing the integral slope $\int_Y^X e^{-ts}ds$ with $X-Y$ gives
+
+$$
+0\le \operatorname{Var}_{\eta}(r)-e^{2Et}\Delta/t^2
+\le t(S_3-S_1S_2)\le tS_3.
+$$
+
+The middle error divided by $t$ tends to $S_3-S_1S_2$ as $t\downarrow0$ by dominated convergence. For $R>0$, splitting at $\max(X,Y)\le R$ also gives $\operatorname{Var}_\eta(r)\le e^{2t(E+R)}\Delta/t^2+S_3/R$. The exact equality $\Delta=0$ at any positive time forces a point spectral law and a constant rate. These moment estimates hold conditional on a recorded mark or with an explicit finite moment budget. The full untruncated Poisson height mixture has divergent higher moments even for a spatially constant rate proportional to height.
+
+## Exact signed recovery at finite shot counts {#ou-rank-five-rational-native-counts}
+
+Fix a signed frame and use the four rank-five references $1,i,j,k$. At each reference take $K$ independent Bernoulli trials conditional on one retained signed endpoint $g$. The success probabilities are $(1+g_\ell)/2$. The count law gives the integrals of all polynomials of separate degree at most $K$ in the four coordinates. This follows from the tensor Bernstein basis, whose basis functions are the conditional count probabilities.
+
+**Exact ambiguity with rational endpoints.** Fix $x\in[0,1)$ and set $N=4K+1$. In the $(1,i)$ coordinate circle, start with uniform root laws on the cyclic groups of order $N$ and $2N$. Their Fourier coefficients at orders $1$ through $2K$ vanish. Perturb the nodes onto the rational unit circle and retain the same moments by solving for weights. The moment matrix has full row rank because a trigonometric polynomial of degree $2K$ with at least $4K+1$ distinct zeros vanishes identically. Keep the weights outside a full minor fixed. The remaining weights still solve a rational linear system and stay positive by continuity. Averaging with inversion preserves the moments. The two rational root laws $R,S$ can therefore approximate their respective uniform cyclic laws arbitrarily well.
+
+The squares of $\sqrt{x}\,\delta_1+(1-\sqrt{x})R$ and $\sqrt{x}\,\delta_1+(1-\sqrt{x})S$ have the same Fourier coefficients $x$ at orders $1$ through $2K$. Their full signed convolution operators are positive by symmetry of their roots. The four-reference count probabilities on the circle have Fourier degree at most $2K$, so all count probabilities agree exactly. Both outputs have signed fundamental mean $x$. The ideal square laws place a common atom of weight $x$ at the identity and give weight $1-x$ to the respective uniform cyclic laws. Their chord Wasserstein distance is $(1-x)\sin(\pi/(2N))$, obtained by matching the common nodes and moving the remaining mass to the nearest node. The same bound up to a factor of two survives sufficiently small perturbations, because convolution squaring is two-Lipschitz in chord Wasserstein distance. Thus restricting the signed endpoints to rational coordinates preserves ambiguity of order $(1-x)/K$. In the RH preparation $x$ is the calibrated persistent mark readout. The argument about finite counts is valid for every $x$ in its stated range.
+
+**Reachability by the 64 letters.** The eight positive real-part Hurwitz half units form a conjugation-closed set $O$. The chapter's Hamming strata give $OO=H\setminus\{-1\}$. Hence two bilateral letters realize every signed action modulo simultaneous sign except the antipodal action. Three suffice for that action. A positive half unit cubed gives $-1$. Choosing two positive halves whose product is still a positive half, followed by the conjugate of that product, gives $1$ on the other side. Thus all 288 actions are available from the stated 64 letters.
+
+**Recovery on a known native orbit.** For the 24 Hurwitz units $H$ and a known seed $q$, the direct orbit is $F(q)=\{aqb^{-1}:a,b\in H\}$. For each reference $e\in\{1,i,j,k\}$, the corresponding coordinate is $\Re(e^{-1}aqb^{-1})=\Re(b^{-1}e^{-1}aq)$. It runs through at most $24$ values. Lagrange interpolation separately in each coordinate gives exact recovery of any law on this addressed orbit with $K=23$. The stronger finite rank calculation uses all monomials of separate degree at most $K$. For the $288$ distinct endpoints of the rational seed $(2,5,10,20)/23$, at $K=4$ the integer numerator evaluation matrix has full row rank modulo $65521$. The same minor, as a polynomial in the seed coordinates, gives full rank on an open dense set. The dimension bound $4^4<288$ at $K=3$ proves that four shots per reference are necessary for recovery of arbitrary laws on a generic direct orbit. At $q=1$, the corresponding ranks at $K=1,2$ are $16,24$, so two shots per reference suffice and one is insufficient. These counts concern the direct endpoint observation.
+
+**Recovery on the inverse-product support.** The full support of $g h^{-1}$ with $g,h\in F(q)$ is a union of bilateral orbits through $qaq^{-1}$ for $a\in H$ up to the overall sign of a. Generically it has $24+11\cdot288=3192$ points. The identity gives the 24 central-orbit points, while three pure axes and eight positive-scalar half quaternions give the eleven other orbits. Their bilateral stabilizers and mutual intersections are generically trivial: a fixed bilateral isometry preserving each conjugate point would fix the pure space, and a coincidence between two nonparallel axes fails upon varying conjugation within the stabilizer of one axis. For the remaining antiparallel half axes, a coincidence for every conjugation would force an orientation-preserving rotation of the pure space to be its negative identity.
+
+For $(2,5,10,20)/23$ at $K=9$ the integer evaluation matrix on that support has rank 3192 modulo 65521, and its full minor again yields generic recovery. At $K=8$ the support is preserved by every coordinate sign flip, using inversion and even sign flips. Its component that changes sign under any single flip has at least 181 dimensions generically, since the explicit seed has 181 different squared coordinate tuples with all coordinates nonzero. In that component the observable polynomials are $g_0g_1g_2g_3P(g_0^2,g_1^2,g_2^2,g_3^2)$ with each degree of $P$ at most three. The sphere relation in the squared coordinates leaves dimension at most $4^4-3^4=175$, since its multiples by monomials of separate degree at most two vanish. Thus nine shots per reference are necessary and sufficient generically for all laws on this full support. The minimum over the narrower class of probability-square laws may differ.
+
+**Inversion-symmetric outcomes.** For laws invariant under $g\mapsto g^{-1}$, the generic 3192-point support has 1597 inversion classes, including the two self-inverse endpoints. At $K=7$, inversion-even monomials have dimension $8^4/2$ before quotienting by the sphere equation. Its multiples by even monomials of separate degree at most five remove $6^4/2$ dimensions, giving rank at most 1400. For the same rational seed, at $K=8$ the integer evaluation on inversion classes has rank 1597 modulo 65521. Thus eight is the exact generic minimum in this symmetric class. In a genuine positive autocorrelation $UV^{-1}$ with $U,V$ independently sampled from one native law, the Jacobian at root weights proportional to $1+(i^3\bmod101)$ on the lexicographically ordered numerators gives local output dimension at least 276. A common fundamental mean leaves local dimension 275, while the $K=4$ inversion-even readout has affine dimension at most 272. This yields five as a lower bound in the genuine calibrated autocorrelation class, with eight as its upper bound.
+
+The rank computations enumerate the signed Hurwitz units as the eight coordinate vectors of both signs and the sixteen half-coordinate sign vectors. Multiply their numerators, scaled by two, on both sides of $(2,5,10,20)$ and deduplicate the results. For the inverse-product support, multiply every resulting numerator by each conjugate numerator and deduplicate again. The evaluation columns are all monomials with exponents from $0$ through $K$ in each coordinate. Gaussian elimination modulo the prime 65521 suffices, since normalization rescales each column by a nonzero number over the reals. In the symmetric case keep inversion-even columns and one row per inversion pair. For the Jacobian, the column at a root numerator sums the weights of all partner roots whose product with its conjugate lies in the indexed inversion class. Subtract one fixed column from each other column to impose zero total change in root mass. This matrix has modular rank 276.
+
+## Actual microscopic normal loops generate two different signed-frame limits {#ou-actual-microloop-spin-limits}
+
+`MODEL` On a compact regular normal band, retain the actual normal clock $-\log(N\cdot P)$ and the coherent signed frame. For a local oriented tangent plane at $N$, use the actual normal triangle
+
+$$
+N\to P=cN+s u\to Q=cN+s v\to N,\qquad c=\frac{1-r^2}{1+r^2},\quad s=\frac{2r}{1+r^2},
+$$
+
+where $u,v$ are orthogonal unit tangents. All its shortest normal arcs lie in a slightly larger regular band for sufficiently small $r$. The inverse Gauss map supplies the corresponding actual body paths. In the quaternion gauge that sends $N$ to $1$, the chronological left rotor numerator is
+
+$$
+(1+\bar Q)(1+Q\bar P)(1+P)=2[(1+c)^2+s^2 uv].
+$$
+
+Its positive unit normalization is $\exp(uv\,\phi_r)$ with $\phi_r=\arctan(r^2)$. Reversal gives the exact inverse signed factor. Divide each of the three normal great-circle legs into $M$ equal-angle subarcs. Normal-geodesic transport preserves the full signed rotor under subdivision, while its measured elapsed clock becomes
+
+$$
+\tau(r,M)=M[-2\log\cos(\alpha_r/M)-\log\cos(\beta_r/M)],\quad
+\alpha_r=2\arctan r,\quad\beta_r=\arccos(c^2).
+$$
+
+In particular $\tau=(8r^2/M)(1+O(r^2)+O(r^2/M^2))$.
+
+**Continuous signed fiber diffusion.** Use a persistent finite absolute zero mark $\lambda>0$ and a gain $\kappa>0$. At each loop choose one of the three coordinate planes in the current oriented frame and either direction, with probability $1/6$ each. For a diffusivity $D>0$ choose $M=\max(1,\lceil48D/r^2\rceil)$, so $\phi_r^2/(6\tau)\to D$. If $X_j$ are the vector fields of right translation by the unit imaginary quaternions, the transition of any smooth test divided by its loop time satisfies
+
+$$
+\frac{T_r-I}{\tau} f=\frac{\phi_r^2}{6\tau}\sum_{j=1}^3 X_j^2 f+O(\phi_r^4/\tau).
+$$
+
+The embedded quaternion increments have drift and second moment $O(\tau)$ and maximum size $O(\phi_r)$. The stopped-increment second moment is bounded by $C(u+\tau+(u+\tau)^2)$ on intervals of duration $u$. Martingale tightness and the unique compact smooth diffusion with generator $D\sum X_j^2$ give continuous path convergence. At $D=\kappa\lambda/3$ the fundamental signed representation has energy $\kappa\lambda$ because $\sum X_j^2 q=-3q$. Higher irreducibles of degree $m$ have energy $D m(m+2)$.
+
+These paths have exact rational approximations. Choose the horizontal grid and loop vertices in the same rational normal norm class. In the rational-unit chart take $N=(z,\rho v)$, with rational $z$ and $\rho>0$ satisfying $z^2+\rho^2=1$, and rational unit direction $v$. Its actual projective body ray is $[(\rho-z)+(\rho+z)v]$. The sign of $z$ can vary across the band. Dense rational circle and sphere coordinates permit a perturbation of every subdivision vertex by at most $r^8$, retaining the exact rational root. Adjacent coherent signed factors and the log clock are uniformly Lipschitz on the acute compact carrier, so the loop factor and clock errors are $O(Mr^8)=o(\tau)$. Exact reversals give inverse signed factors. Over $O(\tau^{-1})$ loops the cumulative error vanishes. The rational tangent matrices and integer quaternion numerators with positive normalization tags specify the action even on real frame coordinates.
+
+For a moving base, replace the horizontal grid's nominal radial centers by symmetric rational circle pairs within $O(h^5)$ of the original centers, and use the same rational angular rotations. Its mass and conductance approximations have the preceding horizontal limit. Each lifted edge test or clock perturbation changes its generator or drift by $O(h^3)$ since rates are $O(h^{-2})$. The number of horizontal departures in bounded recorded time is $O_{\mathbb P}(1+h^{-2})$: at each departure a radial move of clock at least $c h^2$ has probability bounded below. A compatible signed lift converges by the continuous double-cover path-lifting property. The two rational normal charts $\mathbb Q^4$ and $(\mathbb Q/\sqrt2)^4$ are both dense, but a nonzero vector in one cannot be moved into the other by a rational matrix. Chart compatibility is required at each finite rational edge.
+
+Allocate fraction $\alpha\in(0,1)$ of elapsed time to the horizontal diffusion. After a horizontal edge of recorded duration $\sigma_j$, append $\lfloor(1-\alpha)\sigma_j/(\alpha\tau)\rfloor$ vertical loops with $D=\kappa\lambda/[3(1-\alpha)]$ and $\tau=o(h^2)$. The accumulated rounding-clock loss is $o_{\mathbb P}(1)$ by the departure bound. The vertical choices use the current oriented frame, so their ideal right actions commute with the horizontal left transports and the independent vertical walk. Actual spin and clock errors vanish by the preceding telescoping estimate, and intra-loop displacement is $O(r)$. The time allocation converges uniformly on bounded intervals, giving the actual full continuous position/frame limit with generator
+
+$$
+\alpha\mathcal L_H^N+\frac{\kappa\lambda}{3}\Delta_{\mathrm{Spin}(3)}.
+$$
+
+**A signed Haar jump from actual closed paths.** At each small rational $r$ use the lazy two-triangle word law with mass $1/2$ on the triangle followed by its inverse, and mass $1/12$ on each pair of same-axis same-orientation triangles for the six oriented coordinate choices. The six noncentral increments are $\exp(\pm2\phi_r e_j)$. For small nonzero rational $r$, twice the cosine of $2\phi_r$ is rational strictly between one and two. A finite-order angle would make it a rational algebraic integer, so the rotations generate dense axis circles, hence all of $\mathrm{Spin}(3)$. On any nontrivial irreducible representation the lazy symmetric average has spectrum in $[0,1)$ since a unit eigenvalue would imply a vector invariant under all generators. Consequently sufficiently long finite convolution words tend weakly to signed Haar, by Peter–Weyl. Each sample has the same number of original acute normal arcs.
+
+Choose increasingly well-mixed words and subdivide every constituent normal arc enough that the entire word's recorded clock tends to zero. Round vertices in the compatible rational chart with total spin and clock errors tending to zero. The actual excursion stays $O(r)$. At each fixed finite $\lambda$, insert these independent actual bursts at the next horizontal vertex after arrivals of an independent Poisson process of intensity $\kappa\lambda$ in horizontal time. Keep all arrivals and their order. On bounded time intervals the count is finite almost surely. The added clock and the snap-to-vertex error tend to zero, and the conditional endpoint laws tend to Haar in the compact group metric. The completed-burst path converges in the Skorokhod $J_1$ topology after each burst is represented by its completion jump. The continuously interpolated physical frame has the same deterministic finite-dimensional limits and convergent indexed burst pre/post states and times. The limit has generator
+
+$$
+\mathcal L_H^N+\kappa\lambda(\Pi_{\mathrm{Haar}}-I).
+$$
+
+The two limits are reversible for the normal-time stationary base law and conditional signed Haar. They give nonnegative ordinary chronological reflection pairings in the stationary limit. For the fundamental signed mode their additional energy is $\kappa\lambda$. The full persistent RH occurrence law then gives the exact Euclidean factor $\mathbb E e^{-\kappa\Lambda t}$ and its reconstructed real-time cosine after removing geometric energy. The Brownian and jump modes have different higher representation energies. The specified mark-dependent variance and burst intensity are preparation laws. The actual normal metric and logarithmic overlap clock determine the geometric transport of every implemented path. Both constructions use diverging physical path variation as resolution increases. For example, at fixed finite mark the Brownian loops have length of order $r$ per loop, elapsed time of order $r^4$, and total elementary count of order $r^{-6}$ over a fixed positive vertical time. A finite fixed physical arclength rate cannot implement this same vertical limit.

@@ -18,6 +18,7 @@
  "scenes": [
   {
    "id": "hook",
+   "chapter": {"zh": "四费米子算符", "en": "The four-fermion operator"},
    "name": "WILL IT DECAY",
    "lead": 1.9,
    "tail": 0.5,
@@ -128,6 +129,7 @@
   },
   {
    "id": "triality",
+   "chapter": {"zh": "重子三重对称", "en": "The triality selection rule"},
    "name": "BARYON TRIALITY",
    "lead": 0.5,
    "tail": 0.6,
@@ -209,6 +211,7 @@
   },
   {
    "id": "lift",
+   "chapter": {"zh": "反常与提升", "en": "Anomalies and the lift"},
    "name": "TWENTY-FIVE STATES",
    "lead": 0.5,
    "tail": 0.6,

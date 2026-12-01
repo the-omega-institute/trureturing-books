@@ -13,6 +13,7 @@
  "scenes": [
   {
    "id": "hook",
+   "chapter": {"zh": "可见谱与牛顿标定", "en": "The visible spectrum and Newton calibration"},
    "name": "INDUCED GRAVITY",
    "lead": 1.6,
    "tail": 0.5,
@@ -166,6 +167,7 @@
   },
   {
    "id": "stencil",
+   "chapter": {"zh": "四个热迹项的抵消", "en": "Cancellation of four heat-trace terms"},
    "name": "FOUR LAYERS",
    "lead": 0.5,
    "tail": 0.6,
@@ -208,6 +210,7 @@
   },
   {
    "id": "higgs",
+   "chapter": {"zh": "电弱真空的代价", "en": "The electroweak vacuum shift"},
    "name": "HIGGS CLIFF",
    "lead": 0.5,
    "tail": 0.6,

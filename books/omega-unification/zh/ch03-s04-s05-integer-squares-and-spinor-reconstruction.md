@@ -150,7 +150,7 @@ $$
 
 ### 已知原生门轨道，能从面积重建的两个接缝中选出哪一个？ {#square-ou-gnomonic-native-branch}
 
-取[有理半周转动直角](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)，起点为 $p=(1,t,t,t^2)/(1+t^2)$，接缝为 $C_i p$，终点为 $r=C_k p$。两段重叠量均为 $a=(1-t^2)/(1+t^2)$，首尾重叠量为 $a^2$。在[有向面积重建](#square-ou-gnomonic-junction-area)中，接缝和终点的投影向量满足 $|X|^2=a^{-2}-1$、$|Y|^2=a^{-4}-1$。实际接缝在终点方向的投影比例为 $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$。另一个候选接缝的比例为 $1-\lambda$，它与 $p$ 的重叠量等于
+`ARGUED` 取[有理半周转动直角](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)，起点为 $p=(1,t,t,t^2)/(1+t^2)$，接缝为 $C_i p$，终点为 $r=C_k p$。两段重叠量均为 $a=(1-t^2)/(1+t^2)$，首尾重叠量为 $a^2$。在[有向面积重建](#square-ou-gnomonic-junction-area)中，接缝和终点的投影向量满足 $|X|^2=a^{-2}-1$、$|Y|^2=a^{-4}-1$。实际接缝在终点方向的投影比例为 $\lambda=|X|^2/|Y|^2=a^2/(1+a^2)$。另一个候选接缝的比例为 $1-\lambda$，它与 $p$ 的重叠量等于
 $$
 b=\frac1{\sqrt{1+(1-\lambda)|Y|^2}}=\frac{a^2}{\sqrt{1-a^2+a^4}}.
 $$
@@ -179,14 +179,14 @@ $$
 
 ### 给面积读数加上空间权重，能区分两个接缝吗？ {#square-ou-weighted-junction-area}
 
-固定[中心投影直角重建](#square-ou-gnomonic-junction-area)的首尾端点和非零有向面积。在投影坐标中，路线从 $0$ 经 $X$ 到 $Y$。两个候选接缝为 $X=b+\lambda Y$ 与 $X'=b+(1-\lambda)Y$，其中 $b\perp Y$。在校准的切标架中取单位法向 $n$，令 $m_n=n\cdot(X\times Y)/2$。两候选的 $m_n$ 相同。设探测器在投影位置 $z$ 的面积响应乘以已知的实灵敏度 $f(z)$。沿路线得到的读数为
+`MODEL` 固定[中心投影直角重建](#square-ou-gnomonic-junction-area)的首尾端点和非零有向面积。在投影坐标中，路线从 $0$ 经 $X$ 到 $Y$。两个候选接缝为 $X=b+\lambda Y$ 与 $X'=b+(1-\lambda)Y$，其中 $b\perp Y$。在校准的切标架中取单位法向 $n$，令 $m_n=n\cdot(X\times Y)/2$。两候选的 $m_n$ 相同。设探测器在投影位置 $z$ 的面积响应乘以已知的实灵敏度 $f(z)$。沿路线得到的读数为
 $$
 I_{n,f}=\tfrac12\int f(z)\,n\cdot(z\times dz)
 =m_n\int_0^1 f((1-s)X+sY)\,ds .
 $$
 第一段沿径向，贡献为零。第二段满足 $z\times dz=(X\times Y)\,ds$。直达弧的读数为零。这里假设仪器能在行进过程中按位置给路线加权。
 
-以 $L>0$ 限定每单位投影坐标欧氏距离上的灵敏度变化。在两个路线积分中比较同一 $s$，取样位置相距 $(1-s)|X-X'|$。于是
+`ARGUED` 以 $L>0$ 限定每单位投影坐标欧氏距离上的灵敏度变化。在两个路线积分中比较同一 $s$，取样位置相距 $(1-s)|X-X'|$。于是
 $$
 \sup_{\operatorname{Lip}(f)\le L}|I_{n,f}(X)-I_{n,f}(X')|
 =\frac{L}{2}|m_n|\,|1-2\lambda|\,|Y|.
@@ -197,13 +197,17 @@ $$
 
 ### 原生门路线的接缝能给出精确的素数幂时延吗？ {#square-ou-native-prime-thirteen}
 
-对有理单位旋量
+`CERT` 对有理单位旋量
 $$
 p=(1271,341,1189,319)/1802
 $$
-施行[两个原生半周共轭](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$。分子为 $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$，且 $41^2+11^2=31^2+29^2=1802$。记坐标为 $(w,x,y,z)$。两种顺序都到达 $C_k p$。由 $wz=xy$，两个候选接缝处的短弧均成直角。先经 $C_i p$ 的路线，连续两段的重叠量为 $a=60/901$、$b=780/901$。先经 $C_j p$ 时顺序为 $b,a$，直接从首至尾的重叠量为 $ab$。取重叠量的负对数为谱时间，三条路线到终点的时刻都为 $-\log(ab)$。两个接缝的读数时刻分别为 $t_i=-\log a$ 与 $t_j=-\log b$，恰好相差 $\log13$。
+施行[两个原生半周共轭](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$。分子为 $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$，且 $41^2+11^2=31^2+29^2=1802$。记坐标为 $(w,x,y,z)$。两种顺序都到达 $C_k p$。由 $wz=xy$，两个候选接缝处的短弧均成直角。先经 $C_i p$ 的路线，连续两段的重叠量为 $a=60/901$、$b=780/901$。先经 $C_j p$ 时顺序为 $b,a$，直接从首至尾的重叠量为 $ab$。
 
-在高度不超过 $H$ 的正零点纵坐标中按重数等权抽取一个 $\Gamma$，两条路线的记录共用它。每次记录中，终点相对相位都是一。两个接缝相位的距离平方为 $2-2\cos(\Gamma\log13)$。设 $N(H)$ 是制备所用的计数，由[经典临界线定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)和[固定时延的兰道公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)可得
+`MODEL` 取重叠量的负对数为谱时间，三条路线到终点的时刻都为 $-\log(ab)$。两个接缝的读数时刻分别为 $t_i=-\log a$ 与 $t_j=-\log b$，恰好相差 $\log13$。
+
+`MODEL` 在高度不超过 $H$ 的正零点纵坐标中按重数等权抽取一个 $\Gamma$，两条路线的记录共用它。每次记录中，终点相对相位都是一。两个接缝相位的距离平方为 $2-2\cos(\Gamma\log13)$。
+
+`ARGUED` 设 $N(H)$ 是制备所用的计数，由[经典临界线定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)和[固定时延的兰道公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)可得
 $$
 \mathbb E_H|e^{i\Gamma t_i}-e^{i\Gamma t_j}|^2
 =2+\frac{H\log13}{\pi N(H)\sqrt{13}}+O(H^{-1}).
@@ -305,11 +309,11 @@ $$
 
 三行沿用同一个谱钟，靠改变有理制备得到三个不同的时差。零点余弦和的兰道权重为 $\Lambda(Q)/\sqrt Q$。时差 $\log16$ 取素数幂权重 $(\log2)/4$，时差 $\log23$ 取 $(\log23)/\sqrt{23}$。
 
-同一族有理制备在单位增益下能否给出 $\log2$ 或 $\log3$ 的时差？在 $wz=xy$ 上，两者都可排除。对 $Q=2$，平方检验取 $c=1/3$。对 $Q=3$，取 $c=1/2$。写成 $c=1/d$，则 $d$ 依次为 $3$、$2$。若存在通过检验的正有理斜率 $X$，则 $u=dX$ 使 $u^2+1$ 与 $u^2+d^2$ 均为有理数的平方，从而给出有理点
+`ARGUED` 同一族有理制备在单位增益下能否给出 $\log2$ 或 $\log3$ 的时差？在 $wz=xy$ 上，两者都可排除。对 $Q=2$，平方检验取 $c=1/3$。对 $Q=3$，取 $c=1/2$。写成 $c=1/d$，则 $d$ 依次为 $3$、$2$。若存在通过检验的正有理斜率 $X$，则 $u=dX$ 使 $u^2+1$ 与 $u^2+d^2$ 均为有理数的平方，从而给出有理点
 $$
 (x,y)=(u^2,u\sqrt{u^2+1}\sqrt{u^2+d^2}),\qquad y^2=x(x+1)(x+d^2).
 $$
-Cremona 表中这两条曲线的秩均为零，挠子群均有八个元素。对 $d=3$，代入 $x=v-3$ 得 $y^2=v^3+v^2-24v+36$，对应曲线 [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115)。对 $d=2$，代入 $x=v-2$ 得 $y^2=v^3-v^2-4v+4$，对应曲线 [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35)。在原坐标中，无穷远点和下列七个点已经列尽全部有理点。
+`CERT` Cremona 表中这两条曲线的秩均为零，挠子群均有八个元素。对 $d=3$，代入 $x=v-3$ 得 $y^2=v^3+v^2-24v+36$，对应曲线 [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115)。对 $d=2$，代入 $x=v-2$ 得 $y^2=v^3-v^2-4v+4$，对应曲线 [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35)。在原坐标中，无穷远点和下列七个点已经列尽全部有理点。
 $$
 (0,0),\quad(-1,0),\quad(-d^2,0),\quad(d,\pm d(d+1)),\quad(-d,\pm d(d-1)).
 $$

@@ -184,7 +184,7 @@ The fraction increases strictly from zero to one because the integrand is positi
 
 `CERT` Sine-integral evaluation and interval bisection at $192$ bits enclose $R^{-1}(1/2)$ in $(2.64819298,2.64819300)$ and $R^{-1}(0.9)$ in $(9.57514842,9.57514845)$.
 
-At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
+`ARGUED` At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
 $$
 M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
 $$
@@ -299,21 +299,21 @@ On any bounded height interval the continuous injective joint map has a continuo
 
 ### How accurately must three folded readings be measured on a bounded height range? {#ou-folded-height-stability}
 
-Use the [joint acquisition on one stored ordinate](#ou-corner-folded-height-gains). In a fixed height unit choose periods $T_1=1$, $T_2=\sqrt2$ and $T_3=\sqrt3$. Write $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$. Suppose a single reported triple fits two heights $0\le x\le y\le H$ with absolute error at most $\varepsilon$ per reported folded height. Then
+`MODEL` Use the [joint acquisition on one stored ordinate](#ou-corner-folded-height-gains). In a fixed height unit choose periods $T_1=1$, $T_2=\sqrt2$ and $T_3=\sqrt3$. Write $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$. Suppose a single reported triple fits two heights $0\le x\le y\le H$ with absolute error at most $\varepsilon$ per reported folded height. Then
 $$
 16H\varepsilon\le1\quad\Longrightarrow\quad y-x\le2\varepsilon.
 $$
 In fact, throughout this precision range the largest difference between the two exact folded readings equals $y-x$.
 
-To prove this, put $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$. Each fold is 1-Lipschitz, so $r\le y-x$. For a single period its reading difference equals $\min\{f_T(y-x),f_T(y+x)\}$. Indeed, take representatives of $x,y$ up to reflection on $[0,T/2]$. The distance between these representatives is at most either their sum or $T$ minus that sum. If $y-x>r$, at least two of the three channels use the same sign to attain this minimum. For these channels some $z\in\{y-x,y+x\}$ is within $r$ of both $b=mT_i$ and $c=nT_j$. Since $z>r$, both multiples are positive. Their squares are distinct integers and $|b-c|\le2r$. Since $r<y-x$, both multiples are at most $z+r<2y\le2H$. Hence $r>0$ and $1\le |b^2-c^2|<8Hr$, contradicting $r\le2\varepsilon$ under the stated condition. Equality $16H\varepsilon=1$ is included.
+`ARGUED` To prove this, put $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$. Each fold is 1-Lipschitz, so $r\le y-x$. For a single period its reading difference equals $\min\{f_T(y-x),f_T(y+x)\}$. Indeed, take representatives of $x,y$ up to reflection on $[0,T/2]$. The distance between these representatives is at most either their sum or $T$ minus that sum. If $y-x>r$, at least two of the three channels use the same sign to attain this minimum. For these channels some $z\in\{y-x,y+x\}$ is within $r$ of both $b=mT_i$ and $c=nT_j$. Since $z>r$, both multiples are positive. Their squares are distinct integers and $|b-c|\le2r$. Since $r<y-x$, both multiples are at most $z+r<2y\le2H$. Hence $r>0$ and $1\le |b^2-c^2|<8Hr$, contradicting $r\le2\varepsilon$ under the stated condition. Equality $16H\varepsilon=1$ is included.
 
 The leading constant $1/16$ in the large-$H$ error tolerance is sharp for unrestricted heights. Take $M+N\sqrt2=(3+2\sqrt2)^k$ for $k\ge1$, put $s=(M+N\sqrt2)/2$, and choose $x=(s-\sqrt3)/2$, $y=(s+\sqrt3)/2$, $H=y$. Their separation stays $\sqrt3$. Their readings in the third channel agree because the two heights differ by exactly one of its periods. In each of the other two channels the sum $s$ is within $1/[2(M+N\sqrt2)]$ of a period multiple, since $M^2-2N^2=1$. It follows that $\limsup Hr\le1/8$. For this separated pair $r<y-x$ for large $k$, so $1<8Hr$ gives $Hr\to1/8$. The coordinatewise midpoint of the two triples fits both at error $r/2$, with $H r/2\to1/16$. The uniform bound applies to every zeta height in $[0,H]$. Sharpness here concerns arbitrary real inputs to the detector.
 
 ### Can two prime gains detect whether the channels shared one zero? {#ou-folded-prime-channel-covariance}
 
-Set the periods of the [folded-height readout](#ou-corner-folded-height-gains) to $T_p=2\pi/\log p$ for distinct primes. A channel returns $f_{T_p}(X)$, and hence gives $C_{p,k}=\cos(k X\log p)$ at every positive integer harmonic $k$. Reflection and adding whole periods preserve this cosine. The periods for $2,3,5$ are pairwise incommensurable by unique factorization. For this experiment choose $X$ uniformly among positive zero ordinates through $H$, counting multiplicities. Reusing the same draw across channels and redrawing independently give identical marginal distributions.
+`MODEL` Set the periods of the [folded-height readout](#ou-corner-folded-height-gains) to $T_p=2\pi/\log p$ for distinct primes. A channel returns $f_{T_p}(X)$, and hence gives $C_{p,k}=\cos(k X\log p)$ at every positive integer harmonic $k$. Reflection and adding whole periods preserve this cosine. The periods for $2,3,5$ are pairwise incommensurable by unique factorization. For this experiment choose $X$ uniformly among positive zero ordinates through $H$, counting multiplicities. Reusing the same draw across channels and redrawing independently give identical marginal distributions.
 
-Let $N(H)$ be the number of occurrences and $b_H=H/(2\pi N(H))\sim1/\log H$. The book’s [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-frequency Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) give, for fixed $p,k$,
+`ARGUED` Let $N(H)$ be the number of occurrences and $b_H=H/(2\pi N(H))\sim1/\log H$. The book’s [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-frequency Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) give, for fixed $p,k$,
 $$
 \mathbb E C_{p,k}=-b_H(\log p)p^{-k/2}+O_{p,k}(H^{-1}).
 $$
@@ -331,7 +331,7 @@ Across $n$ independent records, estimate the covariance by the sample mean of th
 
 ### Can three prime channels recover which zero draws were shared? {#ou-folded-prime-three-partitions}
 
-`MODEL` Take three distinct primes $p_i$ and fixed positive integer harmonics $k_i$. Before each record, draw a partition of the three channels. Each block independently draws one positive zero ordinate uniformly through height $H$, counting multiplicity. All channels in that block use its draw $X$. Write $V_i=\cos(k_i X\log p_i)$, $Z_i=V_i-\mu_i$ with the calibrated marginal mean $\mu_i$, and $A_i=p_i^{-k_i/2}\log p_i$. This experiment reads all three channels in one record. The four-leg clock in Chapter 3 recovers its partition law by varying a terminal phase. [Two-channel prime calibration](#ou-folded-prime-channel-covariance) · [Four-leg partition experiment](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+`MODEL` Take three distinct primes $p_i$ and fixed positive integer harmonics $k_i$. Before each record, draw a partition of the three channels. Each block independently draws one positive zero ordinate uniformly through height $H$, counting multiplicity. All channels in that block use its draw $X$. Write $V_i=\cos(k_i X\log p_i)$, $Z_i=V_i-\mu_i$ with the calibrated marginal mean $\mu_i$, and $A_i=p_i^{-k_i/2}\log p_i$. This experiment reads all three channels in one record. The four-leg clock in Appendix G.5.2 recovers its partition law by varying a terminal phase. [Two-channel prime calibration](#ou-folded-prime-channel-covariance) · [Four-leg partition experiment](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 `ARGUED` Let $C_{ij}$ and $D$ be the exact centered pair and triple moments when all three channels share one draw. Put $b_H=H/(2\pi N(H))$. The single-channel means are $\mu_i=-b_H A_i+O(H^{-1})$. Every shared raw product on two or three distinct channels is $O(H^{-1})$. In the product-to-sum expansion each signed frequency has at least two nonzero prime valuations after exponentiation, so Landau's prime-power term vanishes. Centering therefore gives
 $$

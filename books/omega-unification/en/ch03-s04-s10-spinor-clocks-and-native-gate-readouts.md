@@ -367,3 +367,92 @@ $$
 Classify the endpoint as the target when the difference is strictly below $\gamma/2$. Applying Hoeffding's bound to the $2n$ independent Bernoulli variables, each with range length $1/n$ in the frequency difference, bounds each endpoint's misclassification probability by $e^{-n\gamma^2/4}$. This holds uniformly in $\eta$. The calibration may change between records if each paired measurement shares a calibration within the stated bound. The mean decision estimates the target mass of any endpoint law with the same bias bound.
 
 The quadratic depth cost is necessary near random flipping. Fix $\eta=\eta_0$ and compare a pure target with a nearest nontarget. The unknown readings have success probabilities $c=1-\eta_0$ and $c-\gamma$, respectively. The known-endpoint records have the same law in both experiments. Let $D=\sqrt{c(c-\gamma)}+\sqrt{(1-c)(1-c+\gamma)}$. For $n$ independent unknown readings the square-root overlap between the two record laws is $D^n$. Cauchy–Schwarz applied to the sum and difference of their square roots bounds total variation by $\sqrt{1-D^{2n}}$. The worst absolute bias of any $[0,1]$-valued estimate at these two endpoints is therefore at least $D^{2n}/4$. As $\eta_0\uparrow1/2$, Taylor expansion of the square roots gives $-2\log D\sim\gamma^2$. For $0<\epsilon<1/4$, the necessary depth is at least $\log(1/(4\epsilon))/(-2\log D)$, giving the same order $\gamma^{-2}$ as the upper bound.
+
+### Optimal registration averages that preserve change-of-line parity {#ou-native-parity-registration-averaging-details}
+
+Use the [change-of-line registration and character decomposition modulo $16$](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-shell-residues).
+
+For an arithmetic sample with residue $r$ modulo $16$, draw $j=0,1,2,3$ independently and look up the address at $5^jr$. The registration probabilities are $\nu_j$, and each registration preserves change-of-line parity modulo $4$. The averaged fidelity is $\nu_j$ at $r=5^{-j}$ and $1/4$ on the odd shells. Subtract $1/4$ to obtain a function $g$ which takes values $\nu_j-1/4$ on the four residues with even change-of-line parity and zero elsewhere. Thus $g$ is orthogonal to the principal character and $\chi_4$.
+
+For an arbitrary address law, let $\mathcal E$ be the Euclidean norm of its six character expectations other than the principal and parity characters. For the smoothed prime-power law these are $W_\chi/W_0$. The deviation of the averaged fidelity from $1/4$ is at most $\mathcal E\,\sqrt{(\sum_j\nu_j^2-1/4)/8}$. This is the product of the norm of $g$ in the uniform inner product and the norm of the six modes of the address law. On the eight residues modulo $16$, probabilities $(1+\varepsilon g(r))/8$ attain equality for all sufficiently small nonzero real $\varepsilon$. With at most $k$ registrations, $\sum_j\nu_j^2\ge1/k$ gives the smallest universal coefficient
+
+$$
+\sqrt{\frac{4-k}{32k}},\qquad 1\le k\le4.
+$$
+
+Equal weights on any $k$ distinct registrations attain this coefficient. With four equal weights the mean is $1/4$ pointwise, for every finite $X$. For the other fixed registrations, the arithmetic error is $O(X^{-1/2})$ by the frozen classical RH and Dirichlet GRH used in the calibration appendix. When the address law is known in advance, the four pure-registration means average to $1/4$. Weighting the smallest and largest of those means also gives $1/4$ exactly.
+
+Square the fidelity after one random registration and then take its expectation. With four equally weighted registrations this second moment still differs from $5/32$ by $(3/32)\mathbb E[\chi_4(r)]$. To give both uniform-registration moments for every address law, all seven nonprincipal character expectations of the registration law must vanish, since the two moments together contain all seven modes. Character inversion then requires equal weights on all eight units modulo $16$. Multiplication here changes the gate address selected by an arithmetic sample. Both moments refer to the address statistics on the identity seed. [Sharp bounds for registration averaging and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
+
+### Joint registration for signed scalar and squared fidelity {#ou-native-joint-registration-averaging-details}
+
+On the identity seed the signed scalar part $\sigma=1-d_H/2$ is $1/2$ on the one-line-change shell and $-1/2$ on the three-line-change shell. Squared fidelity $\kappa=\sigma^2$ agrees on these two shells. Use the same independent registration $r\mapsto5^jr$ and put $e_j=\nu_j-1/4$. After averaging over the registration and subtracting the uniform baseline $(1/4,1/4)$, the two readouts $(\sigma,\kappa)$ give $(e_j,e_j)$ at $5^{-j}$ and $(-e_j,0)$ at $3\cdot5^{-j}$.
+
+Both columns are orthogonal to the principal character and $\chi_4$. Write $D^2=(\sum_j\nu_j^2-1/4)/8$. The Gram matrix in the uniform inner product and its largest eigenvalue are
+
+$$
+D^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+\lambda_{\max}=D^2\frac{3+\sqrt5}{2}.
+$$
+
+The Euclidean norm of the joint mean error is at most $\tfrac{1+\sqrt5}{2}D\mathcal E$, with $\mathcal E$ the same norm of the six character expectations. The address law with probabilities $(1+\varepsilon f(r))/8$ attains equality. Here $f$ is the real linear readout in the top eigenvalue direction and $\varepsilon$ is nonzero and small enough to keep the probabilities nonnegative. With at most $k$ registrations for $1\le k\le4$, equal weights on any $k$ distinct registrations give the minimum $D=\sqrt{(4-k)/(32k)}$.
+
+For $X>3$, weight odd prime powers $m\le X$ by $\Lambda(m)(1-m/X)$ and normalize. The six modes lie in the nonprincipal spectrum modulo $128$, so $\mathcal E\le E_X=O(X^{-1/2})$. The earlier estimate uses Ethan S. Lee’s integrated explicit formula in §4 before equation (22). Frozen classical RH controls the principal zeta term and frozen Dirichlet GRH controls the nonprincipal terms. [Smoothed weights and their remainder bounds](https://github.com/the-omega-institute/trureturing-books/blob/c52de86154cad97450819d0bf852782fa3c80bbf/books/omega-unification/en/appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
+
+When the address law is known, write $M=\mu(K)$, $x_j=\mu(5^{-j})-M/4$ and $y_j=\mu(3\cdot5^{-j})-(1-M)/4$. The four pure-registration deviations $(x_j-y_j,x_j)$ average to zero with equal weights. By planar convexity, at most three registrations balance both readouts. For $M=1/2$, take $64x=(3,-1,-1,-1)$ and $64y=(1,2,-2,-1)$. All eight probabilities are positive and no two deviation vectors are collinear. This law needs at least three registrations, and weights $(4,5,7,0)/16$ give exact balance. [Sharp joint mean bound and three-registration witness](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
+
+### How do three registrations recover the signed address law? {#spinor-ou-signed-residue-law}
+
+`ARGUED` At the identity seed, record the four categories of the signed scalar $\sigma=1-d_H/2$. Each batch samples the same address law $\mu$ modulo $16$ and keeps the index $j$ of the registration $r\mapsto5^jr$. Write $K=\langle5\rangle$, $M=\mu(K)$, $a_j=\mu(5^{-j})$, and $b_j=\mu(3\cdot5^{-j})$. In the order $1,0,-1/2,1/2$, the probabilities are
+
+$$
+P_j(\mu)=(a_j,M-a_j,b_j,1-M-b_j).
+$$
+
+The first two categories sum to the even change-of-line mass $M$. Any three distinct registrations read six address masses directly and recover the two unmeasured masses from their parity totals. With two registrations, a transfer between two unmeasured addresses of the same parity leaves the signed reports identical. [Change-of-line registration modulo sixteen and the signed scalar](#ou-native-joint-registration-averaging-details)
+
+For two candidate laws, write $T=M-M'$, $A_j=a_j-a'_j$, and $B_j=b_j-b'_j$. Let $\delta$ be the maximum total variation between corresponding reports at the three registrations. Parity is an event in each report, so $|T|\le\delta$. The unmeasured differences are $\sum_j(T-A_j)-2T$ and $\sum_j(-T-B_j)+2T$, summing only the three measured indices. Thus
+
+$$
+\operatorname{TV}(\mu,\mu')\le
+\sum_j\operatorname{TV}(P_j(\mu),P_j(\mu'))+2|T|\le5\delta.
+$$
+
+The factor $5$ is attained. For sufficiently small $t>0$, take $A_j=t,B_j=-t$ at the three measured positions and $T=t$. The unmeasured differences are $(-2t,2t)$, giving address total variation $5t$ and report total variation $t$ at each registration. When both laws share a known parity mass, $T=0$ gives the sharp factor $3$. Take $A_j=t$ at the measured positions, $A_*=-3t$ at the remaining position and all $B_j=0$. Both witnesses are small perturbations of the uniform address law.
+
+Keeping all four registrations lowers the sharp factor to $2$, including when the two parity masses differ. Exchange the laws so $T\ge0$. Each report TV equals $T$ plus the distances of $A_j$ and $-B_j$ from $[0,T]$. Group the eight entries by sign and use the distance budget $\delta-T$ in each row to obtain $\operatorname{TV}(\mu,\mu')\le2\delta$. With $T=0$, $A=(t,t,-t,-t)$, and $B=0$, every report has TV $t$ and the address TV is $2t$. [Sign decomposition and the sharp four-registration bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310843240)
+
+Squaring gives the probabilities $(a_j,M-a_j,1-M)$ for $1,0,1/4$. Even with all four registrations, the odd classes containing the one-line and three-line changes contribute a single total. Redistributing mass within those classes leaves every squared readout unchanged. The recovery concerns the law modulo $16$. With the smoothed prime-power preparation, reducing addresses modulo $128$ to these eight classes gives that law. [Inversion, sharp factors, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310764063)
+
+### How can three settings use four registrations? {#spinor-ou-mixed-residue-settings}
+
+For setting $i=1,2,3$, use the common baseline registration $0$ with probability $a$, and registration $i$ with probability $1-a$. The choice is independent of the address. Each record consists of setting $i$ and the signed scalar. The internal registration choice is unrecorded. Exchange the candidate laws so $T\ge0$. Put $e_j=A_j$ and $f_j=-B_j$, so both columns sum to $T$. The two report entries are $y_i=ae_0+(1-a)e_i$ and $z_i=af_0+(1-a)f_i$. Each report TV is $T$ plus the distances of $y_i,z_i$ from $[0,T]$. Invert the first column from its three $y_i$
+
+$$
+e_0=\frac{\sum_i y_i-(1-a)T}{4a-1},
+\qquad e_i=\frac{y_i-ae_0}{1-a}.
+$$
+
+The second column has the same inverse. The choices $a=1/4$ and $a=1$ allow nonzero invisible redistributions. With $a=1/2$, clip $y_i,z_i$ to $[0,T]$. Invert the clipped part with parity difference $T$ and the residual part with parity difference $0$. The worst clipped part occurs at vertices of the two $[0,T]^3$ cubes and has TV at most $4T$. The two residuals in each row have absolute values summing to at most $\delta-T$. Checking the vertices of the three diamonds bounds the residual TV by $4(\delta-T)$, so the address TV is at most $4\delta$. Taking $T=t$ and all three $y_i=z_i=t$ gives the same inverse column $(5t,-t,-t,-t)/2$ twice and attains factor $4$.
+
+The weight $a=1/2$ is uniquely optimal within this family of mixtures with a common baseline. Normalize the maximum report TV to $1$ and take $T=1$. For invertible $a<1/2$, set all $y_i=z_i=1$. The inverse gives address TV greater than $4$. For $1/2<a<1$, take both columns to be $(1,1,0)$ to get the same strict lower bound. With arbitrary parity masses, equal mixing lowers the sharp factor from $5$ for three pure registrations to $4$ for three mixed settings. For laws of equal parity mass, the respective sharp factors are $3$ and $4$. [Mixture inversion, optimal weight, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311075311)
+
+### How can we test any three mixtures of registrations? {#spinor-ou-general-mixed-residue-settings}
+
+`ARGUED / CERT` For each setting, draw the internal registration independently of the address. Let the three rows of $P$ give the probabilities on the four registrations. Retain the difference columns $e,f$, each summing to $T\ge0$. The three reports yield $Pe,Pf$ and $T$. Form $H$ with an all-ones first row followed by the rows of $P$. If $H$ is singular, use a nonzero kernel vector for the first difference column and zero for the second to obtain identical reports. If $H$ is invertible, write $L(t,w)=H^{-1}(t,w)^{\mathsf T}$.
+
+Normalize the maximum report total variation to $1$. Clip each entry of $Pe,Pf$ to $[0,T]$. The clipped columns lie in a cube scaled by $T$, and the two residuals in each row have absolute values summing to at most $1-T$. Thus only the vertices for $T=1$ and $T=0$ need to be compared. Let $\mathcal D=\{(1,0),(-1,0),(0,1),(0,-1)\}$. The two maxima are
+
+$$
+\begin{aligned}
+C_1&=\max_{w\in\{0,1\}^3}\|L(1,w)\|_1,\\
+C_0&=\frac12\max_{(y_i,z_i)_{i=1}^3\in\mathcal D^3}
+       \bigl(\|L(0,y)\|_1+\|L(0,z)\|_1\bigr).
+\end{aligned}
+$$
+
+Both endpoint maximizers can be scaled to differences of strictly positive probability laws. The sharp factor is $C(P)=\max(C_1,C_0)$ for arbitrary parity masses and $C_0$ for equal parity masses.
+
+Suppose each setting draws uniformly from its own nonempty registration support. Repeated supports make $H$ singular. Choosing three distinct supports from the 15 possible supports gives 455 unordered designs, of which 232 are invertible. Exact rational evaluation of the 8 cube vertices and 64 diamond-product vertices gives minimum factor $4$, attained by four designs. In each, a common registration is paired at equal weights with each of the other three. For arbitrary probabilities, at most one entry per row exceeds $1/2$, so some column $j$ has all entries at most $1/2$. Take both difference columns to be $-2$ at that coordinate and $1$ elsewhere. The address total variation is $5$ and the maximum report total variation is at most $2$. Thus the optimum for arbitrary probability rows lies between $5/2$ and $4$. [Vertex proof and exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312498727)
+
+Let $D_P$ be the maximum report total variation, $\mu_X$ the address law of the smoothed prime powers modulo $16$, and $U$ the uniform law. Stochastic contraction and finite inversion give $D_P(\mu_X,U)\le\operatorname{TV}(\mu_X,U)\le C(P)D_P(\mu_X,U)$. The seven nontrivial characters modulo $16$ lift to distinct nonprincipal characters modulo $128$. Character orthogonality and Cauchy–Schwarz yield $\operatorname{TV}(\mu_X,U)\le E_X/2$. The explicit formula in the appendix applies the frozen classical RH and Dirichlet GRH theorems to obtain $E_X=O(X^{-1/2})$. The matrix inversion uses the calibrated finite signed readout. [Smoothed prime powers and their remainder](appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
