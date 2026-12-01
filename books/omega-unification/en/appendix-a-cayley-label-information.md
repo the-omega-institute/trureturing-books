@@ -172,6 +172,19 @@ $$
 $$
 To see this, put $z_m=e^{-\beta m\tau}\sin(m\kappa)$. Then $\max_m|z_m|\le\kappa/(e\beta\tau)\to0$. For any allocation, use $|\sin(m\kappa)|\le m\kappa$ and maximize $m e^{-2\beta m\tau}$ to obtain $V=\sum_i z_{m_i}^2\le L\kappa^2/(2e\beta\tau^2)$. Taking the integer nearest $1/(2\beta\tau)$ as the record length and leaving less than one record unused gives $V\to C/(2304e\beta K^2)$. Along any subsequence with $V\to v>0$, the log likelihood ratio under the positive preparation converges to a normal variable with mean $2v$ and variance $4v$. Each bit contributes $2\operatorname{arctanh}(z_m)$ times its observed sign. The largest absolute contribution tends to zero, giving the Lindeberg condition for the independent triangular array. The negative preparation gives its reflection. If $v=0$, the affinity tends to one and the error to $1/2$. Maximizing $v$ yields the displayed error.
 
+`ARGUED` Suppose the decay rate will be calibrated for decoding, but when planning the clock budget we know only $0<a\le\beta\le b$, with $r=b/a>1$. How much information can a single schedule guarantee across this range? Let $\mu$ give the fraction of total scalar time spent on records of duration $t$. Write $V=\sum_i z_{m_i}^2$ as above. To leading order the information per unit clock time, relative to the optimum at the actual rate, is
+$$
+R_\mu(\beta)=\int 2e\beta t\,e^{-2\beta t}\,d\mu(t).
+$$
+Indeed $z_m^2/t\le(\kappa/\tau)^2t e^{-2\beta t}$ for $t=m\tau$, with asymptotic equality for $t$ in a fixed bounded positive interval as $h\to0$. The known-rate optimum is $(\kappa/\tau)^2/(2e\beta)$ to leading order. A schedule assigning half its clock budget to each of two durations uses more records at the shorter duration.
+
+`ARGUED` Set $E(r)=\sup_\mu\inf_{a\le\beta\le b}R_\mu(\beta)$. Averaging $R_\mu$ over $d\beta/\beta$ gives $\int_a^b R_\mu(\beta)\,d\beta/\beta=e\int(e^{-2at}-e^{-2bt})\,d\mu(t)\le e$. Hence $E(r)\le\min(1,e/\log r)$. For any $q>1$, spread the available clock time uniformly in $\log t$ from $t=1/(2bq)$ to $q/(2a)$. Direct integration yields
+$$
+R_\mu(\beta)=\frac{e\big(e^{-\beta/(bq)}-e^{-q\beta/a}\big)}{\log r+2\log q}
+\ \ge\ \frac{e\big(e^{-1/q}-e^{-q}\big)}{\log r+2\log q}.
+$$
+A finite mesh in $\log t$ approximates this guarantee uniformly in $\beta$. Round each duration to an integer number of blocks and allot equal clock shares to the mesh cells. At fixed range and mesh the rounding errors vanish as $h\to0$ and $L\to\infty$. Taking the small-arc limit first, then letting $r\to\infty$ with $q=\log r$, gives $E(r)\sim e/\log r$. This is the loss in collected information from choosing the clock schedule before calibration. The error formula for a specific calibrated rate uses that rate in the likelihood.
+
 `MODEL` Test the concatenation with a prime chosen in advance. Register both paths to the same initial tangent frame and take the relative principal angle of the final frames as the time input of a unit-gain spectral clock. Shrink the arcs along the rational circle family above, for which the spinor coordinates and the edge overlap $\cos h$ are rational. Let $m$ be the nearest integer to $\log2/\kappa_1$ and set $t_h=m\kappa_1$. For small $h$ we have $t_h<\pi$, so the principal angle has not folded and $|t_h-\log2|\le\kappa_1/2$. Comparing the scalar edge clocks of the two twelve-edge blocks gives zero time difference throughout. To obtain $t_h$, the instrument preserves the frame between blocks and reads the relative rotation of the experimental and reference frames.
 
 `ARGUED` Supply the zero spectrum separately and sample the positive ordinates up to height $H$ with equal weight per zero, counting multiplicity, and read $\cos(\gamma t_h)$. Each term has derivative in time bounded by $H$, so replacing $\log2$ by $t_h$ changes the mean by at most $H\kappa_1/2$. If $H\to\infty$ with $H\kappa_1\log H\to0$, the fixed-lag Landau formula and the zero count give
