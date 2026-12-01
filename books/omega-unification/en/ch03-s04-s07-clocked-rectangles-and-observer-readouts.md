@@ -504,7 +504,7 @@ At the nominal setting $s_0=\log 8+0.020895$ the error $|s_0-s_*|$ is less than 
 $$
 0\le|\mathbb E I|-\rho\le (1-\rho)\left(\frac{5|s-s_*|}{1.6663}\right)^2 .
 $$
-`CERT` The bias is below $2.26\times10^{-10}$ at $s_0$ and below $10^{-7}$ with an additional delay error of up to $10^{-4}$. The latter bound also covers overall timing jitter independent of the draws and the reuse decision, provided the exposures retain the proportions $0,pT/q,T$ and $\theta$ stays fixed across trials.
+`CERT` The bias is below $2.26\times10^{-10}$ at $s_0$ and below $10^{-7}$ with an additional delay error of up to $10^{-4}$. The latter bound also covers timing jitter independent of the draws and the reuse decision if every trial has $|pT-s_0|\le10^{-4}$, the exposures retain the proportions $0,pT/q,T$, and $\theta$ stays fixed across trials. The corresponding bound on total-duration error is $|T-s_0/p|\le10^{-4}/p$.
 
 `ARGUED` Repeat the experiment independently $n\ge2$ times at the exact delay $s_*$, and write $\bar I=n^{-1}\sum_{j=1}^n I_j$. Even under pure redraw, $|\bar I|^2$ has expectation $1/n$. Pairing each reading with the others gives an unbiased estimator of $\rho^2$ at any fixed geometric phase,
 $$
