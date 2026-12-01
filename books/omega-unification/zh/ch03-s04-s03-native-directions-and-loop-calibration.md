@@ -955,6 +955,6 @@ $$
 
 接续阅读[球面时钟定律](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-positive-right-clock)。
 
-- <a id="ou-labeled-gate-spinor-readout"></a>[带标签卦门的旋子读出](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
+- <a id="ou-labeled-gate-spinor-readout"></a>[带标签卦门的旋子读出](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
 - <a id="ou-three-common-calibrations"></a>[用三个标定标架恢复平方读数中的旋转](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-three-common-calibrations)
 - <a id="ou-three-common-frames-near-identity"></a>[恒等旋转附近的误差放大](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-common-frames-near-identity)
