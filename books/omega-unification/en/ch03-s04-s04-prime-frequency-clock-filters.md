@@ -383,6 +383,8 @@ With the zeros on the critical line, the smoothed explicit formula also recovers
 
 Even deciding whether the three gauge couplings cross requires enough information to recover both clock phases. Fix the reference tower at the actual ordinate of zero 35 and use the matter model above. Search the full parameter window $-0.45\le w\le-0.40$, $10^{15}\le Q/\mathrm{GeV}\le10^{16}$. Suppose the only readings of the target phases are the full complex harmonics $Z_1^{a_j}Z_2^{b_j}$ with integer exponents. A decision rule based only on these readings gives the correct answer throughout the target phase torus if and only if the exponent rows $(a_j,b_j)$ generate $\mathbb Z^2$. When they do, products of integer powers of the readings recover both clocks. The rows supplied by 27 and 41 above form such a basis. When the rows generate a proper subgroup, some phase translations preserve every reading. The character-lattice argument and the interval certificates for this model then give two points of the phase torus related by such a translation, one with a crossing in the window and one with none anywhere in it. [Character-lattice argument and interval certificates for the full window](https://github.com/the-omega-institute/trureturing-experiments/blob/e97d5cb96b9bcaff2e21927c1d6caf51b13eb349/experiments/ch39-omega-research/replay/%E5%88%A4%E5%AE%9A%E5%85%A8%E7%9B%B8%E4%BD%8D%E7%8E%AF%E9%9D%A2%E7%9A%84%E8%A7%84%E8%8C%83%E4%BA%A4%E7%82%B9%E6%81%B0%E9%9C%80%E7%94%9F%E6%88%90%E6%95%B4%E4%B8%AA%E5%8F%8C%E9%92%9F%E5%AD%97%E7%AC%A6%E6%A0%BC.md)
 
+<a id="ou-prime-frequency-triangular-window"></a>
+
 `ARGUED` Can the two transports around the [spinor triangle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) resolve a prime power after smoothing? Write $E$ for their nonzero relative tangent-plane angle and $K=1-\cos E$. Use the [frozen classical RH theorem](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) to write each nontrivial zero as $1/2+i\gamma$. Take $\eta=1/20$, $g(x)=(1-|x|/\eta)_+$ and
 $$
 H(y)=\int_{\mathbb R}g(x)e^{ixy}\,dx=\eta\,\operatorname{sinc}^2(\eta y/2),\qquad Z=\sum_\gamma H(\gamma),
@@ -398,6 +400,8 @@ $$
 R(t)=-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g(\log n-t).
 $$
 At $t=\log4,\log6,\log8$, the three residuals are $-(\log2)/2$, $0$ and $-(\log2)/\sqrt8$. Indeed the nearest other integer log at any of the three centers is at least $\log(9/8)>2\eta$ away. A common additive timing offset $\Delta$ with $|\Delta|<\eta$ multiplies both nonzero residuals by $1-|\Delta|/\eta$, so their ratio stays $\sqrt2$ and the $\log6$ control stays zero. The sum of the two unscaled detector means remains $2K$ on all three windows. Their difference contains the prime-power information after the stated background subtraction. [Guinand–Weil formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+<a id="ou-prime-frequency-background-kernel"></a>
 
 `ARGUED` Are the prime-power windows distinguishable before background subtraction? For $t>\eta$, let $S(t)=\sum_\gamma H(\gamma)\cos(t\gamma)$ and $A(x)=e^{-x/2}/(1-e^{-2x})$. The explicit background here is
 $$
