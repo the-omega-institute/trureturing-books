@@ -448,6 +448,61 @@ For $d\ge2$, strict concavity of cosine on $[0,\pi/2]$ gives $h>r$. [Gap to the 
 
 These identities use product Haar measure. For a finite zero window, the earlier joint-law estimate for the three words uses classical RH. Under either phase law, conditioning a source-phase label on the three words reproduces its report law. Both optimizations can therefore use the same class of rules. Each fixed rule has a $[0,1]$-valued payoff on the three words, so total variation error $\epsilon$ changes each optimum by at most $\epsilon$. Resolving the quadratic term requires only $\epsilon=o((n-2)^2s^2)$. [Finite-window calibration](#ou-poisson-word-height-sign-calibration)
 
+`ARGUED` How accurately must the three-word law be calibrated for parity to remain optimal in a finite zero window? Let $A_H(f)$ be the highest Haar accuracy a decoder can attain with the forward-word table $f$. Keep $d\ge2$, $0<\beta_i\le1/2$ for $i\ne q$, and $0<\beta_q\le1/h$. Since $A_H(f)=(1+C(f))/2$, the loss in accuracy relative to parity is
+
+$$
+A_H(P)-A_H(f)=\frac{g^\top(B-D)g}{4N^6},\qquad g=fP .
+$$
+
+Along the exceptional coordinate $q$, half the difference of two sign columns is a ternary column. Write $b=\beta_q$. Split the nonzero entries of $z\in\{-1,0,1\}^N$ into maximal consecutive runs of one sign. A run of length $\ell$ containing $e$ path endpoints has diagonal contribution $\ell(1-b)+be/2$. Each of its $\ell-1$ internal edges contributes $-b$, giving run energy $\ell(1-2b)+b(1+e/2)$. Where opposite runs touch, their crossing edge contributes an additional $+b$. For $b\le1/2$, one interior bin attains the minimum run energy $1-b$. For $b>1/2$, fixing $e$ gives the least energy at the greatest length $\ell=N-2+e$, with value $(N-2)(1-2b)+b+e(1-3b/2)$. Since $b\le1/h\le2-\sqrt2<2/3$, a run covering exactly the interior bins attains the minimum.
+
+$$
+\mu_q=\min_{0\ne z\in\{-1,0,1\}^N}z^\top B_qz
+=\begin{cases}
+1-b,&0<b\le1/2,\\
+(N-2)(1-2b)+b,&1/2<b\le1/h .
+\end{cases}
+$$
+
+The second branch decreases with $b$. At $b=1/h$ it equals $[1-(N-2)(1-\cos(\pi/N))]/h$. Since $1-\cos(\pi/N)\le\pi^2/(2N^2)<5/N^2$, $8(N-2)\le N^2$, and $h<2$, this value exceeds $3/16$. Thus $\mu_q>1/6$ on both branches. Every run costs positive energy, and crossings can only increase the sum. The one-run minimum is therefore the exact minimum for all nonzero ternary columns, even when $B_q$ is singular.
+
+Fix the five ordinary coordinates $x$ and write $g_x$ for the sign column along $q$. Suppose $g_x\ne g_y$ across an edge $x\sim_i y$ in ordinary coordinate $i$. Replace factor $i$ first in $B_o-D_o$ and bound the tensor product of the remaining ordinary factors below by $\tau_i=\prod_{j\ne i,q}(1-h\beta_j)>0$ times the identity. The path Laplacian counts each undirected edge once. Since $B_q\succeq0$, we may retain just this edge. With $z=(g_x-g_y)/2$ we obtain
+
+$$
+\begin{aligned}
+g^\top(B-D)g &\ge 2\beta_i\tau_i\,z^\top B_qz,\\
+A_H(P)-A_H(f)&\ge\frac{\beta_i\mu_q\tau_i}{2N^6}.
+\end{aligned}
+$$
+
+If the columns agree across every ordinary edge, connectedness gives one common column $v$. For $f\ne\pm P$, it changes sign at least once, so $v^\top Lv\ge4$. Only the term containing $D_o$ contributes, giving a loss of at least $\beta_q\operatorname{tr}(D_o)/(2N^6)$, where $\operatorname{tr}(D_o)=\prod_{i\ne q}[N-2(N-1)\beta_i]\ge1$. The minimum of the five edge bounds and the common-column bound is a positive lower bound for the deterministic gap $\Delta_H=\min_{f\ne\pm P}[A_H(P)-A_H(f)]$, even when both upper bounds on the steps are attained.
+
+For the six primes at a common height offset $0<s\le s_N$, take $q=13$ and put $r_p=\log p/\log13$. Then $\beta_p=r_p\beta_{13}$ and $h\beta_{13}\le1$. The $r_p$ increase with $p$, so $\beta_i/\beta_{13}\ge r_2$ and $\tau_i\ge\prod_{p\in\{3,5,7,11\}}(1-r_p)$. The integer comparisons $2^4>13$, $3^7<13^3$, $5^3<13^2$, $7^9<13^7$ and $11^{16}<13^{15}$ give
+
+$$
+\begin{aligned}
+\frac{\beta_i\mu_q\tau_i}{2\beta_{13}}
+&>\frac12\cdot\frac14\cdot\frac16\cdot\frac47\cdot\frac13\cdot\frac29\cdot\frac1{16}\\
+&=\frac1{18144}>\frac1{20000}.
+\end{aligned}
+$$
+
+The corresponding coefficient for the common column is at least $1/2$. Hence throughout $0<s\le s_N$, including $s=s_N$, the deterministic accuracy gap satisfies
+
+$$
+\Delta_H>\frac{\beta_{13}}{20000N^6}.
+$$
+
+Suppose the finite-window calibration gives a total variation bound $\epsilon$ between the zero-window and Haar laws of $(U,V_+,V_-)$. For a fixed table $f$, both laws admit the same decoder class. Write $\delta(u,v,a)$ for the probability of deciding positive given the source word, shifted word and label. With $a=f(v_+)$, the equal-prior success payoff on the triple is $[1+\delta(u,v_+,a)-\delta(u,v_-,a)]/2\in[0,1]$. Its expectation changes by at most $\epsilon$ for each decoder. Maximizing separately over the common class gives $|A_Z(f)-A_H(f)|\le\epsilon$, where $A_Z(f)$ is the best accuracy for $f$ in the window. The finite law may be asymmetric and the maximizing decoders may differ.
+
+Every nonparity table therefore loses at least $\Delta_H-2\epsilon$ in the window. For $\epsilon<\Delta_H/2$ the only optimal tables are the two relabelings $\pm P$. On the six-prime height interval, it suffices to certify that the window satisfies
+
+$$
+\epsilon<\frac{\beta_{13}}{40000N^6}.
+$$
+
+For a binary channel $Q$ with private randomness, independently sample a label at each input word according to its row probabilities. This realizes $Q$ as a mixture of deterministic tables. Let $w$ be its mass outside $\{\pm P\}$. Bayes accuracy is convex in the channel, and exchanging the two parity labels preserves accuracy. Hence $A_Z(P)-A_Z(Q)\ge w(\Delta_H-2\epsilon)$. If a row is randomized, fix positive-probability labels on the other rows. The resulting two positive-weight tables differ only at that row, so at most one is a parity table. Thus $w>0$ and the loss is strict under the stated calibration.
+
 ### The Exact Parity Frontier for Two Haar Coordinates {#ou-poisson-word-two-axis-parity-frontier}
 
 `ARGUED` Take two independent Haar phases with $N=2^d\ge4$ folded bins per axis. Prescribe the two adjacent-bin offsets independently as $0<x<1$ and $0<y\le1/2$. In the six-prime model a single height shift determines all six offsets. Here the encoding table has just two coordinates. Under the equal-prior forward-word decision rule, put $u_N=N/[2(N-1)]$ and $y_c=N/(3N-4)$. Parity $P(i,j)=(-1)^{i+j}$ is optimal among deterministic Boolean tables exactly when $x\le x_*(y)$, where
