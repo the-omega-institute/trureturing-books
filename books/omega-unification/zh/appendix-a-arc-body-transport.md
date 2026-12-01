@@ -271,6 +271,31 @@ $$
 
 相关实 Bloch 三角形旋子恒等式见钉版形式化 [ShortestGateHolonomy](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Information/GroupInvariantPsi/ShortestGateHolonomy.lean) 中的 `triangle_gram` 与 `shortest_gate_triangle_holonomy`。
 
+### 几组端架读数足以辨出正交转角？ {#ou-transport-remounted-heights}
+
+`MODEL / ARGUED` 在单位球面上取初始法向 $e_1$，将折行的两条正交短边固定为 $rx,x$，其中 $r>0$。记折行与同端点的最短弧的完整输运为 $B(x),D(x)\in SO(3)$。两条路线共用输入、输出端架。用可独立调节的旋转 $U,V$ 表示两端的坐标变换后，仪器读出 $UD(x)V$ 与 $UB(x)V$ 各自的逐项平方。只测一个三角形时，可把输出端架对准两次输运的中间位置，再把相对旋转轴对准一条坐标轴。两张表于是对应绕该轴转过相反半角，所有读数相等。[单高度端架构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302635746)
+
+取两个尺度 $x_i$，记 $D_i=D(x_i),B_i=B(x_i)$，并设两次相对扭转的角度均在 $(0,\pi)$。令 $M_i=D_i(D_i^\top B_i)^{1/2}$，平方根取主值。若 $R=M_1^\top M_2$ 的转角小于 $\pi/2$，在初始坐标中以单位四元数 $(s,X,Y,Z)$ 表示 $R$，则同一对端架能使两种输运在两个尺度上均读数相等，当且仅当
+
+$$
+|2sX|\le Y^2+Z^2 .
+$$
+
+双侧符号分类给出这个判据的几何含义。两张平方表相同，等价于用输入、输出的某两条坐标轴作半周转动，使两次输运吻合。将输出轴拉回起点，两条半周转轴的乘积是绕 $e_1$ 的相对扭转，因而这两条轴线都在初始切面中，夹角是相对扭转角的一半。可选择的输入切线 $v_i$ 恰须满足 $M_iv_i$ 是输出轴线。若两次使用同一输入线，小转角迫使两条输出线也相同，此时 $X=0$。若使用垂直输入线 $v=(0,\cos t,\sin t)$、$w=(0,-\sin t,\cos t)$，输出线也须互相垂直，反过来这四条轴线即可完成安装。由旋转公式，$v^\top Rw$ 是关于 $2t$ 的正弦曲线，中心为 $-2sX$，振幅为 $Y^2+Z^2$。它的零点便给出所需的两条垂线。[双尺度推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302879263)
+
+用 [@thm-ou-ch03-imported-rh] 中的临界线高度定标。取 $\kappa>0$，在 $\gamma\in[T,2T)$ 处置 $x=\kappa\gamma/(\gamma^2+1/4)$、$\epsilon=\kappa/T$。黎曼–冯·曼戈尔特计数保证可选三个高度，使 $x/\epsilon$ 分别趋于 $1/2,5/6,1$。允许看过三个高度后为这个倍频程重装一次端架。记 $g_T(U,V)$ 为三次测量中所有平方表项差的最大绝对值，则
+
+$$
+\liminf_{T\to\infty}\ \inf_{U,V\in SO(3)}
+\frac{g_T(U,V)}{\epsilon^4}\ \ge\ \frac{25r^2}{9288}.
+$$
+
+其中四阶来自球面几何。每个表项差都有展开 $a_2x^2+a_3x^3+a_4x^4+O_r(x^5)$，因为两条路线在零尺度的输运和一阶变化相同。余项在端架的紧空间上一致。用两条内禀输运矩阵的迹差 $W=\operatorname{tr}D-\operatorname{tr}B=(1-\cos(rx))(1-\cos x)$ 归一化。固定输入和输出端架后，所报告的矩阵逐项平方最大差 $g(x)$ 满足 $\liminf_{x\downarrow0}g(x)/W\ge2/3$。若 $g_T/\epsilon^4$ 有界，三个不同尺度上的插值迫使端架极限处的 $a_2,a_3$ 逐项为零，故某项的 $|a_4|\ge r^2/6$。在三个极限节点上，从 $y^2(\alpha+\beta y+\chi y^2)$ 恢复 $\chi$ 的插值权重为 $24,-648/25,12$，其绝对值之和为 $1548/25$。这就给出上式。固定 $r$ 并取 $x$ 足够小使两腿均为锐角时，对齐原坐标轴所得最大逐项平方差为 $\sin^2(rx)\sin^2x$，从而达到四阶量级。[固定端架的迹估计](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302684140) · [三高度推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7302855401)
+
+若读数精确，三个高度也可以靠得很近。在足够高的三个互异高度处，共用一对端架总会留下平方表项差。初始切面至多包含输入标架的两条坐标轴线。如果三个高度都看不出差异，就有两个高度共用同一条切轴；对应的输出线也须相同，因而 $M_i^\top M_j$ 须固定一条切轴。设 $x$ 是两尺度中较大者，$d>0$ 是其差。相对中点四元数的法向分量满足 $|X_{ij}|=r(2x-d)d/8+O_r(x^2d)$。中点输运关于尺度解析，且两尺度相等时相对旋转为恒等，所以余项带因子 $d$。首项至少为 $rxd/8$，故在充分小的互异尺度上 $X_{ij}\ne0$，排除了共同切轴。
+
+`CERT` 两两可重合的实例如此产生。取 $r=6,\ \kappa=1$，按正零点序号分别选三组 $(80,128,202)$、$(342,529,813)$、$(1070,1629,2469)$。逐对用区间算术求中点四元数，九个判据余量 $Y^2+Z^2-|2sX|$ 均严格为正，九个 $|X|$ 也均严格为正。于是每组内任选一对都能另选端架使读数重合，但整组三次测量没有共同的盲测端架。对于三个间隔很小的高度，实际仪器所需的分辨率仍取决于表项差的大小。[实际零点、区间证书与三高度证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7304153492)
+
 ## 哪些输运读数在共同续接后仍然相等？ {#ou-round-frame-common-continuation}
 
 上节用圆 $S^3$ 的转子比较两条路线的输运。在圆 $S^2$ 的八分体实验中，还可以给两路接上同一段弧，再比较标架各项的平方。

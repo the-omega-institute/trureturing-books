@@ -100,7 +100,13 @@ $$
 \varepsilon(0,1,4,10,12,17),\qquad
 \varepsilon(0,1,8,11,13,17).
 $$
-Both have the positive differences $\varepsilon\{1,2,\ldots,13,16,17\}$, each once. They have common endpoints, and reflection about the temporal midpoint does not map one list to the other. Their intensities agree at every frequency. The unweighted positive-zero average of their squared amplitude difference tends to $6$ for every fixed $\varepsilon>0$, since exactly six coefficients of the difference measure have magnitude one. At $\varepsilon=1/7$, evaluating at the first positive zero with $192$-bit intervals gives an amplitude separation in $(2.25904,2.25906)$. For the centered Poisson law write $1-\Re F(t)\sim c|t|\log(1/|t|)$ as $t\to0$. If $d_i$ are the signed coefficients at the unscaled times $x_i$, then $\sum_i d_i=0$ and $-\sum_{i,j}d_i d_j|x_i-x_j|=12$. Expanding the weighted mean square over these finitely many delays gives a separation of $12c\varepsilon\log(1/\varepsilon)(1+o(1))$ as $\varepsilon\downarrow0$. These two finite timing records illustrate the readout ambiguity without requiring prescribed native paths through all six times. [Bloom's six-point example](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [Poisson clock at short delays](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+Both have the positive differences $\varepsilon\{1,2,\ldots,13,16,17\}$, each once. They have common endpoints, and reflection about the temporal midpoint does not map one list to the other. Their intensities agree at every frequency.
+
+`ARGUED` The unweighted positive-zero average of their squared amplitude difference tends to $6$ for every fixed $\varepsilon>0$, since exactly six coefficients of the difference measure have magnitude one.
+
+`CERT` At $\varepsilon=1/7$, evaluating at the first positive zero with $192$-bit intervals gives an amplitude separation in $(2.25904,2.25906)$.
+
+`ARGUED` For the centered Poisson law write $1-\Re F(t)\sim c|t|\log(1/|t|)$ as $t\to0$. If $d_i$ are the signed coefficients at the unscaled times $x_i$, then $\sum_i d_i=0$ and $-\sum_{i,j}d_i d_j|x_i-x_j|=12$. Expanding the weighted mean square over these finitely many delays gives a separation of $12c\varepsilon\log(1/\varepsilon)(1+o(1))$ as $\varepsilon\downarrow0$. These two finite timing records illustrate the readout ambiguity without requiring prescribed native paths through all six times. [Bloom's six-point example](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [Poisson clock at short delays](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
 ## G.4.2 From a single phase axis to arbitrary frame rotations {#periodic-ou-periodic-so3-extension}
 

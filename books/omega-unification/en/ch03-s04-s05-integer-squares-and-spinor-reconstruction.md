@@ -309,6 +309,138 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
+`ARGUED` Can the same rational preparations give lags $\log2$ or $\log3$ at unit gain? Both are excluded on $wz=xy$. The square test for $Q=2$ has $c=1/3$, and for $Q=3$ it has $c=1/2$. Write $c=1/d$, so $d$ is respectively $3$ or $2$. If a positive rational slope $X$ met the test, $u=dX$ would make $u^2+1$ and $u^2+d^2$ rational squares. It would yield the rational point
+$$
+(x,y)=(u^2,u\sqrt{u^2+1}\sqrt{u^2+d^2}),\qquad y^2=x(x+1)(x+d^2).
+$$
+`CERT` Both curves have rank zero and torsion order eight in Cremona’s tables. For $d=3$ substitute $x=v-3$ to obtain $y^2=v^3+v^2-24v+36$, curve [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115). For $d=2$, the substitution $x=v-2$ gives $y^2=v^3-v^2-4v+4$, curve [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35). In the original coordinates the point at infinity and
+$$
+(0,0),\quad(-1,0),\quad(-d^2,0),\quad(d,\pm d(d+1)),\quad(-d,\pm d(d-1))
+$$
+already account for all eight rational points. Their only positive $x$ is $d$, whereas $u^2$ would be a positive rational square. Neither $2$ nor $3$ is such a square. The obstruction concerns exact lags for rational initial spinors at fixed unit gain. Changing the gain, as in the shrinking-arc construction above, changes that arithmetic condition.
+
+`MODEL` What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$.
+
+`ARGUED` In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
+$$
+T=\log\frac{1+c^2+2c\cosh h}{1-c^2},\qquad
+\{X,Y\}=\{\sqrt c\,e^{h/2},\,\sqrt c\,e^{-h/2}\}.
+$$
+Indeed $a=(1-c)/\sqrt{(1+X^2)(1+Y^2)}$ and $b=Qa$, while $XY=c$ gives $X^2+Y^2=2c\cosh h$. Thus $Q,T$ recover the unordered pair of absolute slopes. They also give the two first-leg times $(T+\log Q)/2$ and $(T-\log Q)/2$. Signs of the spinor coordinates need separate observations.
+
+The lower boundary $T_0=\log Q$ corresponds to equal slopes and a zero-length leg. Above it, $h$ is the inverse hyperbolic cosine of $((1-c^2)e^T-1-c^2)/(2c)$. If the measured endpoint time has a bounded error, intersect its interval with $T>T_0$ and apply this increasing inverse. If the upper endpoint is at most $T_0$, there is no compatible positive-length route. Otherwise this gives the compatible interval of slope imbalances for real preparations. For rational preparations one must additionally apply the square conditions above. Near the boundary, $T-T_0=\log(1+2c(\cosh h-1)/(1+c)^2)$, so $h\sim(1+c)\sqrt{(T-T_0)/c}$. A clock uncertainty of order $\varepsilon$ just above $T_0$ can therefore leave a slope imbalance of order $\sqrt\varepsilon$ unresolved.
+
+How many projective spinors can share these two clock readings? Fix the ordered overlaps $0<a<b<1$ recovered from $Q$ and $T$. On the locus $wz=xy$, the direct overlap is $ab$. Inverting the four signed sums $1,a,b,ab$ of squared coordinates gives
+$$
+(w^2,x^2,y^2,z^2)=\tfrac14\big((1+a)(1+b),(1+a)(1-b),(1-a)(1+b),(1-a)(1-b)\big).
+$$
+All four entries are positive. Choose the overall sign so that $w>0$. Then the signs of $x,y$ are free and their product fixes the sign of $z$. The resulting four projective spinors are exactly the positive-coordinate preparation and its conjugates by $i,j,k$. This describes real preparations for the given clocks and, when the rational square test succeeds, all four are rational.
+
+A calibrated Hopf measurement of the initial body axis $i$ separates these four choices. For the positive-coordinate representative, $H(p)=pi\bar p=(a,B,-C)$ in the $(i,j,k)$ frame, where $B=2(xy+wz)=\sqrt{1-a^2}\sqrt{1-b^2}$ and $C=2(wy-xz)=b\sqrt{1-a^2}$. The other choices complete the rectangle $(a,\pm B,\pm C)$. Thus one measured direction vector, together with the clocks, determines the initial spinor up to its overall sign. The frame and the body axis must be recorded with the preparation.
+
+Even a scalar projection of the Hopf vector can resolve the four choices. For a unit probe direction $n$, put $U=|n_j|B$ and $V=|n_k|C$. The four readings, after subtracting $n_i a$, are $\pm U\pm V$. Their smallest separation is $2\min(U,V,|U-V|)$. If $U\ge V$, a half-separation $d$ requires $V\ge d$ and $U\ge2d$, hence $1\ge (U/B)^2+(V/C)^2\ge d^2(4/B^2+1/C^2)$. Setting $U=2V=2d$ attains the bound. Swapping the roles covers $V\ge U$. The best scalar probe has separation
+$$
+2\max\left\{\frac{1}{\sqrt{4/B^2+1/C^2}},\,\frac{1}{\sqrt{1/B^2+4/C^2}}\right\}.
+$$
+With the clocks given exactly and scalar error at most $\varepsilon$, the four candidates are distinguishable in the worst case precisely when this separation exceeds $2\varepsilon$.
+
+### Which native readings distinguish the four spinors? {#square-ou-four-clock-branches-native-readouts}
+
+`MODEL` Suppose the ordered clock overlaps $0<a<b<1$ are known exactly. The four Hopf vectors above are $(a,\pm B,\pm C)$. The ray comparison implemented in §38.18 returns $(1+H(q)\cdot H(r))/2$. If the reference $r$ must be prepared from $1$ by a word in the 64 gates, it is a Hurwitz unit. Its conjugation permutes the six signed coordinate axes. A single such reference therefore detects at most one of the two signs. Addresses $11$ and $2$ applied separately to $1$ give reference directions $+j$ and $+k$, respectively. The two ray readings determine both signs even when $B=C$. The sharp condition on the absolute error of each reading is $\varepsilon<\min(B,C)/2$. Equality allows two error intervals to meet. [§38.18 quaternion and ray-kernel implementation](https://github.com/the-omega-institute/trureturing-books/blob/00e5dc897eccde0c18ccdc234f680cee24283632/books/quantum-geometry/viz/taiji-clifford-hopf-hexagram-fractran-sandbox/main.js)
+
+For a body diagonal $\ell/\sqrt3$ with $\ell_i=\pm1$, the four scalar projections have smallest gap $2\min(B,C,|B-C|)/\sqrt3$. Such a projection can be synthesized from the labeled return readings $b_{\ell r}$ below. The two right triples $r=(+++),(+--)$ sum to $2i$, so the normalized projection is $(4(b_{\ell,+++}+b_{\ell,+--})-5)/\sqrt3$. Multiple copies or settings enter this synthesis. Two diagonals with transverse signs $(+,+)$ and $(+,-)$ give a smallest joint gap of $2\min(B,C)/\sqrt3$ in the maximum norm, including at $B=C$. The collision in a single diagonal occurs at $b=1/\sqrt2$. Real preparations allow that value. Rational unit spinors have rational $b$ and can approach it by varying their two rational circle factors.
+
+`ARGUED` One elementary address also suffices if the instrument reads the signed return of the full spinor, $b_{\ell r}=(1+\langle q,g_{\ell r}q\rangle)/2=(5+\ell^\mathsf{T}O_q r)/8$. This observation uses a calibrated lift of the return overlap. Put $A=\sqrt{1-a^2}$, $D=\sqrt{1-b^2}$, so $B=AD$ and $C=bA$. The four choices give $O_q=R_i(\sigma\arccos b)R_j(\tau\arccos a)$ for $\sigma,\tau\in\{-1,1\}$. In $\ell^\mathsf{T}O_qr$ the coefficients of $\tau,\sigma,\sigma\tau$ are
+$$
+A(\ell_i r_k-b\ell_k r_i),\qquad
+D(\ell_k r_j-a\ell_j r_k),\qquad AD\ell_j r_i .
+$$
+Their magnitudes, divided by $B$, are $u^{\pm1},v^{\pm1},1$, with $u=\sqrt{(1+b)/(1-b)}>v=\sqrt{(1+a)/(1-a)}>1$. Any change of branch reverses exactly two character signs. The smallest gap of the four return readings equals $B/4$ times the minimum separation of the three normalized magnitudes. All 64 addresses consequently work, including at $B=C$. [Labeled return readings](#square-ou-native-return-tomography)
+
+The largest one-address gap at these clocks is
+$$
+G=\frac B4\min\bigl(v-1,\max(u-v,1-u^{-1})\bigr).
+$$
+The choices $(u,v,1)$ and $(u^{-1},v,1)$ give normalized gaps $\min(u-v,v-1)$ and $\min(1-u^{-1},v-1)$. The other two choices have gap at most $1-v^{-1}$, smaller than the second of these gaps. For $\ell=(+++)$ the first two choices are realized at $r=(++-)$ and $(+-+)$, addresses $2310$ and $2730$. Selecting the better of those two thus tolerates exactly $\varepsilon<G/2$ in the worst case. There is no positive tolerance uniform over the entire clock range since $v\to1$ as $a\downarrow0$. In the rational $Q=13$ example, $B=405449/811801$, $C=701220/811801$. Both addresses attain $G=13981/1623602$.
+
+### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
+
+`MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
+
+`ARGUED` For each fixed $g$, the [fixed-frequency Landau formula](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) gives the normalized coefficient
+$$
+W_Q(g)=\lim_{H\to\infty}\frac{\pi N(H)}{H}\bigl(M_Q(H,g)-2\bigr)
+=\frac{\Lambda(Q^g)}{\sqrt{Q^g}},
+$$
+where $\Lambda$ is extended by zero off positive integer prime powers. All three coefficients are positive exactly when $g$ is a positive integer.
+
+If all three are positive, then $13^g,16^g,23^g$ are integers. Unique factorization makes $\log13,\log16,\log23$ linearly independent over the rationals. If $g$ were irrational, $1,g$ would also be independent over the rationals. The six exponentials theorem applied to these two sets would make at least one of the six exponentials of their pairwise products transcendental, while all six here are integers. Thus $g=m/n$ is a positive fraction in lowest terms. Writing $13^{m/n}=k$ gives $k^n=13^m$, and comparison of the powers of $13$ forces $n=1$. Conversely, every positive integer gain takes all three bases to integer prime powers. The classical input is stated in [Waldschmidt, Theorem 10](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf).
+
+At positive integer gain $m$, the ratio $W_{13}/W_{23}=(\log13/\log23)(23/13)^{m/2}$ increases strictly with $m$ and identifies the integer. Given this integer-gain promise, substituting the two exact finite-height mean corrections in the ratio gives an estimate of $m$ that rounds to the correct integer for all sufficiently large $H$.
+
+`CERT` At the control gain $g=1/2$ only the $16$ channel has a positive coefficient, equal to $(\log2)/2$.
+
+`ARGUED` These criteria compare limiting coefficients at a fixed gain. A finite-height mean also contains its truncation error.
+
+`MODEL` Once an integer gain $m\ge1$ is calibrated, can the junctions tell which way the gain drifts? Measure the *complex* relative phase in each of the $Q=13,23$ preparations. Assume a deterministic gain $g_H=m+s/H$ and bounded unknown $s$. Set $z_Q=s\log Q$, $W_Q=(\log Q)Q^{-m/2}$, and form
+$$
+Z_Q=-\frac{2\pi}{H W_Q}\sum_{0<\gamma\le H}e^{i\gamma g_H\log Q}.
+$$
+`ARGUED` The [fixed-frequency Landau sum](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) at $Q^m$ through height $U$ is $-W_QU/(2\pi)+O_{Q,m}(\log(2+U))$. Partial summation against $e^{iz_Q U/H}$ therefore gives
+$$
+Z_Q=F(z_Q)+O_{Q,m}\bigl((1+|z_Q|)\log(2+H)/H\bigr),\qquad
+F(z)=\int_0^1e^{izu}\,du .
+$$
+The real part of $F$ is even. Its imaginary part retains the sign of $z$ wherever $F(z)\ne0$ and $z\ne0$. In fact $1+izF(z)=e^{iz}$ gives $z=2\Im F(z)/|F(z)|^2$ when $F(z)\ne0$, including at $z=0$.
+
+A single channel loses its leading signal at each nonzero multiple of $2\pi$ in $z_Q$. The two channels have no common null because $\log13/\log23$ is irrational. On any fixed interval $|s|\le S$, compactness therefore bounds $\max_Q|F(s\log Q)|$ below by a positive constant. Choose the channel with larger $|Z_Q|$ and report $2\Im Z_Q/(|Z_Q|^2\log Q)$. For large $H$ the selected denominator stays bounded away from zero. The inversion gives $s$ with error $O_{S,m}(\log H/H)$ for exact zero sums.
+
+`MODEL` For sampling in place of the full catalogue, take $n$ independent records per channel and multiply the sample phase mean by $-2\pi N(H)/(HW_Q)$.
+
+`ARGUED` A unit phase has variance at most one, so the root mean square error of each complex input is $O_m(\log H/\sqrt n)$. If $n/(\log H)^2\to\infty$, both inputs converge in probability to the required values, and selection by their larger modulus consistently recovers the signed drift on each fixed bounded range.
+
+`ARGUED` The bounded drift range matters when the two channels have finite precision. Put $\alpha=\log23/\log13$. There are infinitely many $k\ge1$ and integers $l$ with $|k\alpha-l|<1/k$ by rational approximation of an irrational number. At the two opposite drifts $s=\pm s_k$, with $s_k=2\pi k/\log13$, the $13$ channel vanishes for both signs. In the $23$ channel their limiting complex readings differ by
+$$
+2|\Im F(2\pi k\alpha)|=\frac{2(1-\cos(2\pi k\alpha))}{2\pi k\alpha}
+<\frac{2\pi}{\alpha k^3}.
+$$
+Here $1-\cos(2\pi k\alpha)\le(2\pi(k\alpha-l))^2/2$. An instrument allowing absolute error $\pi/(\alpha k^3)$ on each complex input can give the midpoint of the two readings for either drift.
+
+`CERT` For $k=9$, $l=11$, the actual separation in the $23$ channel is about $2.17449\times10^{-6}$.
+
+`ARGUED` Thus any fixed positive error admits opposite signs that the two channels cannot distinguish over the whole real line.
+
+This comparison also has a finite-height regime. The preceding partial summation bound controls the difference between each normalized catalogue sum and $F$ by $O_m((1+k)\log(2+H)/H)$ at both signs. Along the approximants above, if $k\to\infty$ and $k^4\log H/H\to0$, the two normalized catalogue vectors still differ by $O_m(k^{-3})$ in the maximum of the two channel distances. The two physical gains $m\pm s_k/H$ then remain positive.
+
+### Can the same exact lag occur for infinitely many rational preparations? {#square-ou-rational-clock-doubling}
+
+`ARGUED` Keep $c=(Q-1)/(Q+1)$ and a positive slope $X$ satisfying the [two-square test](#square-ou-rational-clock-ratios). Write $x=X^2$, $D=2X\sqrt{x+1}\sqrt{x+c^2}$ and form
+$$
+X'=\frac{|x^2-c^2|}{D}.
+$$
+For $x\ne c$ this gives another positive rational slope with both required squares, since
+$$
+(x^2-c^2)^2+D^2=(x^2+2x+c^2)^2,\qquad
+(x^2-c^2)^2+c^2D^2=(x^2+2c^2x+c^2)^2 .
+$$
+The update is also the square root of the doubled point's first coordinate on $y^2=x(x+1)(x+c^2)$. The two displayed identities verify the square conditions directly.
+
+Let $v_2$ denote the exponent of $2$ in a nonzero rational number, and assume $s=v_2(X)<\min(0,v_2(c))$. Then $\sqrt{x+1}$ and $\sqrt{x+c^2}$ both have valuation $s$. The numerator has valuation $4s$ because $4s<2v_2(c)$, while $v_2(D)=1+3s$. Thus $v_2(X')=s-1$. Iterating gives infinitely many distinct positive slopes, always with $X^2\ne c$. The companion $c/X$ has positive valuation, so interchanging the two slopes cannot identify two iterates. The overlaps are distinct as well. The smaller one obeys
+$$
+a^2=\frac{(1-c)^2}{1+c^2+X^2+c^2/X^2},\qquad b=Qa.
+$$
+Equal values of $a$ force the same unordered pair $\{X,c/X\}$. Each iterate therefore gives a different pair of positive leg angles at the same lag $\log Q$. The adjustable input is the rational preparation spinor. The two conjugation words and the clock gain stay fixed.
+
+`CERT` Choosing the indicated order of the slopes from the preceding table gives the following updates.
+
+| $Q$ | Initial $X$ | $v_2(X)$ | Next $X'$ |
+|---:|---:|---:|---:|
+| $13$ | $45/28$ | $-2$ | $405449/756840$ |
+| $16$ | $495/952$ | $-3$ | $2575337119/4382217840$ |
+| $23$ | $105/208$ | $-4$ | $13061332951/19937604960$ |
+
+Here $v_2(c)$ is respectively $1,0,-2$, so all three rows generate infinite families. For the next preparation in the $Q=13$ row the overlaps are $43837145880/656830623601$ and $569882896440/656830623601$. Their ratio is exactly $13$.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
