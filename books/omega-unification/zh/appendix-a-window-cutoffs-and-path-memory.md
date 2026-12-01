@@ -57,7 +57,7 @@ $$
 
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
-`MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。按 [@thm-ou-ch03-imported-rh] 取正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
+`MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部均为 $1/2$。取其正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
 
 $$
 T(B_+(T)-B_0(T))=-\pi A+2\pi D\,\frac{\log\log T}{\log T}+O_{p,c}(1/\log T),\qquad

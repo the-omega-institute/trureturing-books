@@ -541,7 +541,7 @@ $$
 
 以上各条本身只是等价改写，并未独立测定 $\zeta$ 的零点位置：它们把同一个数 $\kappa$（临界线右侧零点的个数）用核、托普利茨矩阵与牛顿—汉克尔矩阵三种方式表示出来；应用冻结定理 [@conj-riemann-hypothesis]，$\kappa=0$ 在这三种读法中同步落地。
 
-另有三种经典表述，同样既可在有限尺寸上无条件检查，又在引入 [@conj-riemann-hypothesis] 后获得全局推论：Nyman–Beurling 距离、Jensen 多项式与 de Bruijn–Newman 热流。第一种的几个有限尺寸事实在所钉仓库中已经冻结。
+另有三种经典表述，同样既可在有限尺寸上无条件检查，又可由已证的 [@conj-riemann-hypothesis] 得到全局推论：Nyman–Beurling 距离、Jensen 多项式与 de Bruijn–Newman 热流。第一种的几个有限尺寸事实在所钉仓库中已经冻结。
 
 ::: {.proposition #prop-ch34-nyman-beurling-frozen-facts title="Nyman–Beurling 距离：小数部分的梅林恒等式、格拉姆距离公式与离线零点给出的下界" lean="D5/S3/Weil/ZetaPntBounds/NymanFractionalMellin.fractionalMellin_eq_zeta D5/S3/Constants/InnerProducts/FractionalReciprocalInnerProduct.fractional_reciprocal_inner_product D5/S3/Observer/Hilbert/NymanBeurlingFiniteGramDistance.nyman_beurling_finite_gram_distance D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation.nyman_halfline_distance_bound D5/S3/Observer/Hilbert/NymanHalflineZeroSeparation.nyman_halfline_radius_chain"}
 在 $L^2(0,\infty)$ 中记 $\chi=\mathbf 1_{(0,1)}$，$\rho_k(x)=\{1/(kx)\}$（$k\ge1$，$\{\cdot\}$ 为小数部分），$V_N=\operatorname{span}_{\mathbb C}\{\rho_1,\dots,\rho_N\}$（$V_0=\{0\}$），$d_N=\operatorname{dist}(\chi,V_N)$，$G_N=[\langle\rho_j,\rho_k\rangle]_{j,k\le N}$，$c=(\langle\rho_k,\chi\rangle)_{k\le N}$。
