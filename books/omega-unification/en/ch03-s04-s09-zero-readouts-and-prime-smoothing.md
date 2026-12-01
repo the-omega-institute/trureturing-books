@@ -68,7 +68,7 @@ $$
 <\frac{A_2}{8d^2}.
 $$
 
-The bound decreases for $Q\ge4096$. At $4096$ use $Y<73$, $g>0.025$, $A_2>0.48$, and $\log4096<8.4$. The same summable majorant justifies termwise differentiation. The background and truncation errors together cost less than half the prime slope. Multiplying by $g/(MS)$ proves the secant bounds. [Zero-count estimate, Corollary 1.2](https://arxiv.org/abs/2107.06506)
+The bound decreases for $Q\ge4096$. At $4096$ use $Y<73$, $g>0.025$, $A_2>0.48$, and $\log4096<8.4$. The same summable majorant justifies termwise differentiation. The background and truncation errors together cost less than half the prime slope. Multiplying by $g/(MS)$ proves the secant bounds. [Zero-count estimate, Corollary 1.2](https://arxiv.org/abs/2107.06506) At controlled reset input $q=i$, identity and the native conjugation cycle have scalar inputs $+1,-1$, so their mean gap is $\Delta_Q=R_Q(1)-R_Q(-1)\ge2c$. The [finite-preparation loss, sharp variance constants, and error budget](appendix-a-native-gate-calibration-and-clocks.md#ou-native-cycle-rh-loss) give the complete derivation and conservative rational bound $1/100000<c$.
 
 Apply $R_Q$ to each contrast. The expected score vectors of the two routes at any geometric height $h\le H$ are at least $2c/\sqrt{16H^4+1}$ apart. For $h$ equal to an actual zero height, classical RH supplies the Cayley angle used for the step. The same arithmetic cutoff and lag gain work across the height band. A physical instrument still needs a calibrated conversion from the signed inner products to lag and enough readout precision to resolve this gap.
 
