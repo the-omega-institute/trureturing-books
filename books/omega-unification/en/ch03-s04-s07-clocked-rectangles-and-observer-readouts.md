@@ -30,6 +30,29 @@ $$
 
 Take a smooth test function $\varphi$ compactly supported inside the positive half-line and substitute $h(z)=\int\varphi(s)e^{izs}\,ds$. The differential operator first cancels the Poisson denominator. The pole terms give $2\cosh(s/2)$, the digamma integral gives $-e^{-s/2}/(1-e^{-2s})$, and the angular-frequency convention places one atom at $\log m$ for every positive prime power. Terms supported at the origin vanish on these tests. [Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
 
+<a id="ou-native-rh-area-cosine-inversion"></a>
+
+**Can a zero-weighted cosine recover the legs of a right triangle?** `MODEL` On the unit Bloch sphere take two short arcs of lengths $0<a,b<\pi/2$ meeting at right angles. Compare the endpoint rays by the §38.18 rule and set $q=2\kappa_{\rm ray}-1=\cos a\cos b$. This is the ray comparison used by the 64-gate readout, with gate addresses $11$ and $2$ furnishing calibrated coordinate references. Let $E$ be the unsigned spherical excess, so the magnitude of the Hopf fiber phase around the closed triangle is $\theta=E/2$. The instrument converts the principal angle $\theta$ to a real delay $s=g\theta$ at known gain $g>0$, then probes it with the selected zeta ordinates. This gain is a separate instrument calibration. For a single positive ordinate $\gamma$, the reading $\cos(\gamma s)$ decreases strictly on $[0,\pi/\gamma]$ and the principal arccosine recovers $s$ there. For nonnegative weights on a finite band $0<\gamma\le H$, each active cosine decreases on $[0,\pi/H]$, so their normalized mean does as well. [Native ray comparison and gate addresses](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
+
+`ARGUED` The right-angle identity $\tan(E/2)=\tan(a/2)\tan(b/2)$ gives $(1+q)\cos E=\cos a+\cos b$. Once the reading determines $E$, the roots of $X^2-(1+q)\cos(E)X+q=0$ give the unordered leg cosines. Reflection and leg exchange preserve the observations.
+
+`CERT` For the centered full-spectrum Poisson preparation of width one, put
+$$
+ Y(s)=2\sum_{\gamma>0}\frac{\cos(\gamma s)}{1+\gamma^2},\qquad M(s)=Y(s)/Y(0),
+$$
+counting positive ordinates with multiplicity. Before the first prime-power lag the explicit formula gives $Y''=Y-B$ with $B=2\cosh(s/2)-e^{-s/2}/(1-e^{-2s})$. On $0<s\le0.12$, evaluating an upper bound for the first term and a lower bound for the subtracted term at the right endpoint gives $B<-2.41$. Also $|Y(s)|\le Y(0)<0.04614$, hence $Y''>2.36$. The following enclosures include the full spectral tail.
+
+| $s$ | $Y(s)$ |
+|---|---|
+| $0.10$ | $(-0.007181,-0.006647)$ |
+| $0.12$ | $(-0.008957,-0.008422)$ |
+| $0.15$ | $(-0.009882,-0.009348)$ |
+| $0.25$ | $(-0.005254,-0.004720)$ |
+
+Enclose each of the $10142$ tabulated heights below $H=10000$ within $3\cdot10^{-9}$, sum the cosine intervals and enlarge each sum by tail radius $2L_H<0.000266610$, including at $s=0$. By convexity, the derivative for $0<s\le0.10$ is at most $[Y(0.12)-Y(0.10)]/0.02<-0.062$. Thus $M$ decreases strictly on $[0,0.10]$, with $-M'>1.34$ in its interior. Given absolute reading error $\epsilon$, compatible values of $E$ on this branch lie in an interval of diameter at most $4\epsilon/(1.34g)$. [Explicit formula for this detector](#clock-ou-native-rectangle-prime-slopes) · [Tail radius used for the finite catalogue](ch03-s04-s09-s01-prime-jump-calibration.md#jump-native-lap-finite-zero-certificate) · [Frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [Tabulated zero heights and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Positive-ordinate tail bound](https://doi.org/10.1090/mcom/3652)
+
+Each of $(0.10,0.15)$ and $(0.15,0.25)$ contains a delay giving $Y=-0.008$. Take $q=1/4,\ g=1$. At this endpoint inner product, varying $\cos b=q/\cos a$ continuously takes $\theta$ from arbitrarily close to zero up to the equal-leg value $\arctan[(1-\sqrt q)/(1+\sqrt q)]=\arctan(1/3)>0.25$. Both delays therefore occur for continuous right triangles on the base sphere with the same endpoint and normalized cosine readings but different unordered leg lengths. Realization on a specified discrete gate orbit requires a separate reachability check.
+
 Summability of the Poisson weights makes $F_\eta$ continuous. Integrating locally across a prime-power position $s_0=\log m$ gives $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$. The response is smooth between adjacent atoms. An ideal continuous aspect-ratio scan reaches exactly the interior prime powers with $0<\log m<L$. For the derivative with respect to $r$, each jump acquires the factor $2L(1-r^2)/(1+r^2)^2$. When $L\leq\log2$ there is no interior prime-power jump. The resolution of a continuous scan and the noise of repeated measurements require separate observational specifications.
 
 `ARGUED` The available scan range at finite lap count can also be calibrated. Use $q_+$ and put $h=T/(2KN)>0$. The constraint is $\cos a\cos b=e^{-h}$ and the cumulative integral has magnitude $2Na\sin b$. As $a$ runs from zero to $\arccos(e^{-h})$, $b$ decreases to zero. The objective vanishes at both endpoints and has a unique interior maximum satisfying
