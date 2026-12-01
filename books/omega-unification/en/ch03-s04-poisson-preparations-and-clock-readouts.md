@@ -546,6 +546,19 @@ Take perpendicular legs of angular length $\pi/4$ each. Their endpoints have dir
 
 At fixed log-frequency precision, different rates can still yield arbitrarily close records. Take $w_n(t)=\sin(2\pi n t/D_0)$. The first two routes are insensitive to it. On the third route the change in log frequency ratio is bounded by $2\pi\|n\sqrt2\|_{\mathbb Z}$, where $\|x\|_{\mathbb Z}$ denotes distance to the nearest integer. Rational approximation makes this bound tend to zero along a subsequence while $w_n$ retains unit amplitude. Stable recovery therefore needs a restriction on how rapidly the rate may vary.
 
+<a id="ou-native-rh-echo-conditioning"></a>
+
+**How much does one further light path improve a clock calibrated at tabulated zero frequencies?** `MODEL` Use the [three optical echo durations](#ou-native-redshift-return-periods) in units with $D_0=1$. Select a finite list of distinct positive ordinates $\gamma_j$ indexed by the book's [classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and prepare $\log L(t)=b_0+\Re\sum_j c_j e^{i\gamma_jt}$. This is an adjustable clock-rate model whose coefficients depend on the preparation. Write $z_D=\log F_D$ and let $y_{jD}$ be the infinite-time mean of $2z_D(t)e^{-i\gamma_jt}$. Orthogonality of distinct frequencies gives $y_{jD}=h_{jD}c_j$, with $h_{jD}=1-e^{i\gamma_jD}$. All measurements cancel the constant $b_0$.
+
+`ARGUED` For $\mathcal D=\{2,3,\sqrt2\}$ put $d_j^2=\sum_{D\in\mathcal D}|h_{jD}|^2$. Then
+$$
+c_j=\frac{\sum_D\overline{h_{jD}}\,y_{jD}}{d_j^2},\qquad
+|\delta c_j|\le\frac{\|\delta y_j\|_2}{d_j}.
+$$
+The irrational ratio of $2$ to $\sqrt2$ makes $d_j$ positive at every positive frequency. The error here is in the extracted complex coefficients. A finite window mixes neighboring frequencies. For a single nonzero frequency difference $\delta$, the magnitude of its mean on a rectangular window of duration $T$ is at most $\min(1,2/(T|\delta|))$.
+
+For the 10142 tabulated ordinates with $0<\gamma_j<10000$, enclose each height within $3\cdot10^{-9}$ and add the interval values of $4\sin^2(\gamma_jD/2)$. With only durations $2,3$, the minimum of $d_j^2$ occurs at ordinate number 9808 and lies between $0.0000043029$ and $0.0000043031$. Adding $\sqrt2$ moves the minimum to ordinate number 5128, between $0.00211017$ and $0.00211018$. At the same norm of extracted coefficient errors, the worst amplification on this finite catalogue drops from about $482$ to below $22$. The bound depends on the chosen catalogue. [Zero data and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
