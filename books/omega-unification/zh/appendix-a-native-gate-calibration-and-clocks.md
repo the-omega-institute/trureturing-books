@@ -218,6 +218,8 @@ $$
 
 若事先知道门址分布，记 $M=\mu(K)$，$x_j=\mu(5^{-j})-M/4$，$y_j=\mu(3\cdot5^{-j})-(1-M)/4$。四个单独登记的偏差 $(x_j-y_j,x_j)$ 的等权平均为零。由平面凸包定理，至多三个登记就能同时配平两项。取 $M=1/2$，$64x=(3,-1,-1,-1)$，$64y=(1,2,-2,-1)$，八个概率全为正，四条偏差向量的任意一对都不共线。这时至少需要三个登记，权重 $(4,5,7,0)/16$ 精确配平。 [联合均值的锐界及三登记见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
 
+保留登记编号并记录有向标量的四类频率，还可以从[三个登记恢复模 $16$ 的门址分布](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-signed-residue-law)。
+
 ## 累积误差与路径用时
 
 ### 固定门数下的最坏闭合误差 {#ou-closed-error-finite-polygon-optimum}

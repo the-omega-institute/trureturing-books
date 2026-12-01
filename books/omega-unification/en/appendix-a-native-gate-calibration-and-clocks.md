@@ -218,6 +218,8 @@ For $X>3$, weight odd prime powers $m\le X$ by $\Lambda(m)(1-m/X)$ and normalize
 
 When the address law is known, write $M=\mu(K)$, $x_j=\mu(5^{-j})-M/4$ and $y_j=\mu(3\cdot5^{-j})-(1-M)/4$. The four pure-registration deviations $(x_j-y_j,x_j)$ average to zero with equal weights. By planar convexity, at most three registrations balance both readouts. For $M=1/2$, take $64x=(3,-1,-1,-1)$ and $64y=(1,2,-2,-1)$. All eight probabilities are positive and no two deviation vectors are collinear. This law needs at least three registrations, and weights $(4,5,7,0)/16$ give exact balance. [Sharp joint mean bound and three-registration witness](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
 
+Keeping the registration label and all four signed frequencies also lets [three registrations recover the address law modulo $16$](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-signed-residue-law).
+
 ## Accumulated error and path time
 
 ### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
