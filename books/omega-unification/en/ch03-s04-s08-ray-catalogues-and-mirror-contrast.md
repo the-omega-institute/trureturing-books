@@ -465,6 +465,21 @@ N(y)=\sqrt{\beta_1^2+(a+H(y))^2}.
 $$
 The odd function $H$ vanishes near the center and is smooth, $N(0)=1$, and $N>\beta_2$ can be maintained. At the first speed the mean rate on every listed circle is $a$. At the second speed the even part of the rate is $f(a)-\lambda d(y)$, giving mean $f(a)-\lambda$ on each circle. Every radius test takes the difference of two such means. All clock differences at both speeds consequently vanish. The absolute mean at the second speed lies $\lambda$ below its central calibration, supplying a measurement that reveals the spatial variation in this example.
 
+<a id="mirror-s-arc-absolute-ring-lapse"></a>
+
+**If two absolute clock readings are retained, is a whole sequence of radii needed?** `MODEL` In the [two-speed section](#mirror-s-arc-two-speed-curvature), travel once around the same outer circle of radius $R$ at each of two speeds $v_i=c\beta_i$, $0<\beta_1<\beta_2$, retaining both elapsed proper times $\tau_i$. Assume the static lapse $N(y)$ is continuous and satisfies $\beta_2<L\le N\le U$ throughout the section, with $L<U$. Then $A_i=v_i\tau_i/(2\pi R)$ is the circular average of $F_i(y)=\sqrt{N(y)^2-\beta_i^2}$.
+
+`ARGUED` Put $\delta=\beta_2^2-\beta_1^2$, $f(z)=\sqrt{z^2-\delta}$ and $Y=F_1(R\sin\Theta)$ for uniform angle $\Theta$. Strict concavity gives
+$$
+G=f(A_1)-A_2\ge0,\qquad
+\frac{2G}{M}\le\operatorname{Var}(Y)\le\frac{2G}{\kappa},\qquad
+M=\frac{\delta}{(L^2-\beta_2^2)^{3/2}},\quad
+\kappa=\frac{\delta}{(U^2-\beta_2^2)^{3/2}} .
+$$
+Indeed $A_1=\mathbb E Y$, $A_2=\mathbb E f(Y)$ and $\kappa\le-f''\le M$. Apply Taylor's formula at the mean and take expectations. At a single radius, $G=0$ already forces constant $N$ on the entire height interval because the circular height distribution has full support there. If $G>0$, the two elapsed times quantify the variance of the rates sampled around the circle at the first speed.
+
+For interval readings $A_i\in[a_i,b_i]$, first intersect each interval with the physical range at its speed. If both intersections are nonempty, the true $G$ lies in the intersection of $[f(a_1)-b_2,f(b_1)-a_2]$ and $[0,\infty)$. A positive lower endpoint excludes a uniform lapse even with measurement error. [A finite list of relative clock differences can miss a nonuniform lapse](#mirror-s-arc-finite-radii-hidden-lapse)
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives

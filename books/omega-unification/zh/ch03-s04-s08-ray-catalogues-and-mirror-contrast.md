@@ -465,6 +465,21 @@ N(y)=\sqrt{\beta_1^2+(a+H(y))^2}.
 $$
 $H$ 在中心邻域为零，是光滑奇函数，$N(0)=1$，且可使 $N>\beta_2$。第一种速率下，所有给定圆的平均积累率都是 $a$。第二种速率的偶部为 $f(a)-\lambda d(y)$，故这些圆的平均值都为 $f(a)-\lambda$。每一个测试只读取两个平均值之差，所以两种速率的全部钟差都为零。第二种速率的绝对平均值却比中心标定值少 $\lambda$，这指出了本例中会显露空间变化的另一项读数。
 
+<a id="mirror-s-arc-absolute-ring-lapse"></a>
+
+**如果保留两个绝对钟面读数，是否还需要一系列半径？** `MODEL` 在[两种坐标弧速的截面](#mirror-s-arc-two-speed-curvature)上，用半径 $R$ 的同一个外圆，分别以 $0<\beta_1<\beta_2$ 对应的速率 $v_i=c\beta_i$ 走一圈，保存各自的固有时 $\tau_i$。假设静态钟速 $N(y)$ 连续，并在截面上满足 $\beta_2<L\le N\le U$，其中 $L<U$。置 $A_i=v_i\tau_i/(2\pi R)$，这是 $F_i(y)=\sqrt{N(y)^2-\beta_i^2}$ 沿圆周的平均值。
+
+`ARGUED` 令 $\delta=\beta_2^2-\beta_1^2$、$f(z)=\sqrt{z^2-\delta}$ 和 $Y=F_1(R\sin\Theta)$，其中 $\Theta$ 为均匀角。由严格凹性，
+$$
+G=f(A_1)-A_2\ge0,\qquad
+\frac{2G}{M}\le\operatorname{Var}(Y)\le\frac{2G}{\kappa},\qquad
+M=\frac{\delta}{(L^2-\beta_2^2)^{3/2}},\quad
+\kappa=\frac{\delta}{(U^2-\beta_2^2)^{3/2}} .
+$$
+这是因为 $A_1=\mathbb E Y$、$A_2=\mathbb E f(Y)$，且 $\kappa\le-f''\le M$；在平均值处用泰勒公式并取期望即得。一个半径上 $G=0$ 就能断定整个高度区间的 $N$ 恒定，因为圆周所扫过的高度以整个区间为支撑。若 $G>0$，两次绝对计时给出的数值还界定了一种速率下沿圆周所见的钟速方差。
+
+对有误差的读数，将 $A_i$ 的各自区间 $[a_i,b_i]$ 先与该速率的物理范围相交。若相交后均非空，则真实的 $G$ 在 $[f(a_1)-b_2,f(b_1)-a_2]$ 与 $[0,\infty)$ 的交集中。下端点为正时，即使考虑读数误差也能排除均匀钟场。[有限组相对钟差的反例](#mirror-s-arc-finite-radii-hidden-lapse)
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？** `MODEL` 取[固定端点的钟场实验](#mirror-s-arc-fixed-clock-field)，设半径 $R>0$，分点 $p=1/2$，外半圆向上，S 弧左臂向上、右臂向下。将整个装置平移到平面上各个中心 $a$，保持参考弧速 $v$。设钟速为常数背景 $L_0$ 加局部扰动 $q\in L^2(\mathbb R^2)$。记 $\mu$ 为外弧的弧长测度减去 S 弧的弧长测度，$M q(a)$ 为两路钟差乘以 $v$。于是
