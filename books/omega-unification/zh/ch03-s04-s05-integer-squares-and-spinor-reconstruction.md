@@ -309,11 +309,11 @@ $$
 
 三行沿用同一个谱钟，靠改变有理制备得到三个不同的时差。零点余弦和的兰道权重为 $\Lambda(Q)/\sqrt Q$。时差 $\log16$ 取素数幂权重 $(\log2)/4$，时差 $\log23$ 取 $(\log23)/\sqrt{23}$。
 
-同一族有理制备在单位增益下能否给出 $\log2$ 或 $\log3$ 的时差？在 $wz=xy$ 上，两者都可排除。对 $Q=2$，平方检验取 $c=1/3$。对 $Q=3$，取 $c=1/2$。写成 $c=1/d$，则 $d$ 依次为 $3$、$2$。若存在通过检验的正有理斜率 $X$，则 $u=dX$ 使 $u^2+1$ 与 $u^2+d^2$ 均为有理数的平方，从而给出有理点
+`ARGUED` 同一族有理制备在单位增益下能否给出 $\log2$ 或 $\log3$ 的时差？在 $wz=xy$ 上，两者都可排除。对 $Q=2$，平方检验取 $c=1/3$。对 $Q=3$，取 $c=1/2$。写成 $c=1/d$，则 $d$ 依次为 $3$、$2$。若存在通过检验的正有理斜率 $X$，则 $u=dX$ 使 $u^2+1$ 与 $u^2+d^2$ 均为有理数的平方，从而给出有理点
 $$
 (x,y)=(u^2,u\sqrt{u^2+1}\sqrt{u^2+d^2}),\qquad y^2=x(x+1)(x+d^2).
 $$
-Cremona 表中这两条曲线的秩均为零，挠子群均有八个元素。对 $d=3$，代入 $x=v-3$ 得 $y^2=v^3+v^2-24v+36$，对应曲线 [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115)。对 $d=2$，代入 $x=v-2$ 得 $y^2=v^3-v^2-4v+4$，对应曲线 [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35)。在原坐标中，无穷远点和下列七个点已经列尽全部有理点。
+`CERT` Cremona 表中这两条曲线的秩均为零，挠子群均有八个元素。对 $d=3$，代入 $x=v-3$ 得 $y^2=v^3+v^2-24v+36$，对应曲线 [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115)。对 $d=2$，代入 $x=v-2$ 得 $y^2=v^3-v^2-4v+4$，对应曲线 [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35)。在原坐标中，无穷远点和下列七个点已经列尽全部有理点。
 $$
 (0,0),\quad(-1,0),\quad(-d^2,0),\quad(d,\pm d(d+1)),\quad(-d,\pm d(d-1)).
 $$
