@@ -354,6 +354,21 @@ A meeting specifies the images of two nonparallel signed axes. Those axes and th
 
 Conversely, each cube rotation selects one target for each of the four source axes, so four circles pass through it. Conjugation sends $X$ and $-X$ to the same rotation, and these are its two lifts. The $24$ projective nodes thus lift to $48$ signed seeds on $S^3$. Transitivity on the eight signed diagonals gives $24/8=3$ projective nodes (six signed points) per circle. Each node contributes three other circles, all distinct across the three nodes. Each circle meets nine others, giving $32\cdot9/2=144$ intersecting pairs. A seed off the circles, on just one circle, or at a node admits $0,2,8$ same-oriented gate labels, respectively.
 
+**Continuation with a finite turn tolerance.** Allow a turn at most $\theta$ and put $r=\theta/2$. A seed then qualifies for a gate when its projective distance to the corresponding continuation circle is at most $r$. One tube has Haar probability $\sin^2r$. If $0\le\theta<\arcsin(1/3)$, tubes for incompatible pairs remain disjoint. All overlaps lie in disjoint neighborhoods of the $24$ cube rotations. In each neighborhood count the nearest of its four incident directions once and subtract the remaining multiplicity. The nearest body-diagonal line is selected by the signs of the three imaginary coordinates at the node. In round Hopf coordinates the volume element is $\rho\,d\rho\,dt\,da$. Integrating one tube outside its two nearest octants, then summing the four directions, gives the exact probability
+$$
+P(\theta)=32\sin^2r-\frac{24}{\pi^2}E(r),\qquad
+E(r)=24\int_0^{\sin r}\rho\,d\rho
+ \int_{-\pi/3}^{\pi/3}
+ \arcsin\!\left(\frac{\sqrt2\,\rho\cos a}{\sqrt{1-\rho^2}}\right) da.
+$$
+In particular, $P(\theta)=32\sin^2(\theta/2)-(24\sqrt6/\pi^2)\theta^3+O(\theta^5)$. The cubic correction measures how often the same seed qualifies near a node for more than one continuation circle. [Tube geometry and volume calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
+**Preparing the seed from actual zeros.** Assume classical RH. Draw three independent positive zero ordinates $\gamma\le T$ uniformly with multiplicity and set $U=\{\gamma\log6/(2\pi)\}$ for each. The uniform Landau formula at the non-prime powers $6^j$ and the Erdős–Turán inequality give interval discrepancy $D_T=O(1/\log T)$. Use the three draws as the squared plane radius and two phases of the Hopf chart. Premultiply by a fixed unit quaternion $A$ with $Ai\bar A=(i+j+k)/\sqrt3$. Both pole fibers are then separated from every continuation circle. For each of the three coordinates, the angle inequalities with the other two fixed give only a bounded number of interval pieces. The set of the other two coordinates with a nonempty section lies within $O(r)$ of finitely many projected curves. Replacing the three marginal laws in turn therefore gives
+$$
+|P_T(\theta)-P(\theta)|=O\bigl(D_T(r+D_T)\bigr).
+$$
+For $\theta\to0$ with $\theta^2\log T\to\infty$, the actual-zero preparation retains the Haar cubic correction. The estimate uses independent draws and this specific seed map. [Proof of the zero-sampling transfer](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
 ### Can dot products from several axes recover the sign? {#ou-fiber-scalar-triad}
 
 `ARGUED` Let two preparations rotate identical sets of reference needles. Each needle reports only the dot product $d_n=H_n(p)\cdot H_n(q)$ of its two final directions. Write the relative spinor as $\bar p q=w+v$ with imaginary part $v$. Quaternion conjugation gives $d_n=2w^2-1+2(v\cdot n)^2$. For two orthogonal needles $i,j$, put $A=(1+d_i)/2,\ B=(1+d_j)/2$. The attainable values of $t=w^2$ fill precisely
