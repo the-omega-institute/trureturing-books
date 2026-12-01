@@ -93,6 +93,24 @@ For $m=0$ the normalized coefficient $A_0(r)/r^2$ is invariant under scaling by 
 
 Each solution extends continuously to zero at the origin. Taking half the difference $[F(x,y)-F(-x,-y)]/2$ extracts $ux+vy$. If all readings in a punctured neighborhood of the origin are nonnegative, a nonzero linear term would dominate the squared length for small displacements in the opposite direction. Thus $u=v=0$ and $c\ge0$.
 
+## How far can a resampled variance hide a signed-clock difference? {#ou-clock-random-variance-moment-bound}
+
+`ARGUED` Let $A=\ell_1+\ell_2>D=|\ell_1-\ell_2|\ge0$ for two positive leg lengths. One signed clock is equally likely to be $\pm A$. The two-read clock is equally signed at each magnitude and assigns probability $1-q$ to magnitude $A$ and $q>0$ to $D$. At scale $\epsilon$, add independent Gaussian noise with variance $1+\delta\epsilon^2$. Each record draws a new independent $\delta$ from an unknown law on $[-c,c]$. The two preparations can use different laws. Compare errors uniformly over each preparation's allowed variance laws.
+
+Put $v=\epsilon^2u^2/2$, $C_A(v)=\cosh(A\sqrt{2v})$ and $C_D(v)=\cosh(D\sqrt{2v})$, interpreted by their entire power series. Removing the standard Gaussian factor from the observed moment generating functions leaves
+
+$$
+F_A(v)=C_A(v)M_A(v),\qquad F_B(v)=[(1-q)C_A(v)+qC_D(v)]M_B(v),
+$$
+
+where $M_A,M_B$ are the variance-parameter moment generating functions. They are entire for bounded $c$. Equality of the observed laws would extend the equality $F_A=F_B$ to all complex $v$. At $v_0=-\pi^2/(8A^2)$ the factor $C_A$ is zero, while $C_D(v_0)=\cos(D\pi/(2A))>0$ and $M_B(v_0)>0$. The exact signed-clock laws therefore differ at any bounded variance half-width.
+
+For finite moments the width can trade off against the order. A standard Brownian motion started at $D$ has exit time $\tau$ from $(-A,A)$ with Laplace transform $C_D(v)/C_A(v)$ for $v\ge0$. This follows from solving $f''=2vf$ with value one at both boundaries. Let $W$ be zero with probability $1-q$ and have the law of $\tau$ with probability $q$. For any finite $k$, positive Gaussian quadrature gives a finite law $\widetilde W$ on $[0,L]$ with the same first $k$ moments. Take $c=L/2$, $\delta_B=c$, and $\delta_A=c-\widetilde W$. The exit-time identity now makes $F_A,F_B$ agree through $v^k$, giving exact matching through order $2k$ in the noisy clock. For equal legs and $q=1/4$, a two-node rule matches through order six at sufficient $c\simeq4.9698775$.
+
+For a fixed $c$, the first unattainable match gives the trial order. Let $S_A(k),S_B(k)$ be the feasible vectors with entries $\epsilon^{-2j}\mathbb E H_{2j}(Y)$ for $1\le j\le k$, using probabilists' Hermite polynomials. The generating functions make entry $j$ equal to $(2j)!2^{-j}[v^j]F_A(v)$ or its $B$ counterpart. The sets are compact and convex because these coordinates are affine functions of the moments of a probability law on $[-c,c]$. There is a first finite $k$ for which the sets are disjoint. Otherwise compactness of the allowed law pairs would produce a pair matching every coefficient, contradicting the spectral zero.
+
+Among pairs matching the first $k-1$ coordinates, let $\Delta$ be the smallest absolute gap at coordinate $k$. Compactness and disjointness give $\Delta>0$, and convexity fixes the sign of the gap. The first trial count for target error $\Phi(-z)$ is $4(2k)!z^2\epsilon^{-4k}/\Delta^2$. For the upper bound, separate the compact convex difference set from the point a distance $\xi>0$ below its nearest positive intersection with the last coordinate axis. The separating normal has a positive last coefficient and can be normalized to one. Its Hermite score weights coordinate $j$ by $\epsilon^{2(k-j)}$, yielding a mean gap at least $(\Delta-\xi)\epsilon^{2k}$ and limiting variance $(2k)!$. The scalar normal threshold gives the upper bound as $\xi\downarrow0$. A fixed pair attaining $\Delta$ gives the matching lower bound. Its single-reading chi-squared distance has leading term $\epsilon^{4k}\Delta^2/(2k)!$, from the first unmatched Hermite coefficient, and the independent likelihood ratio gives the normal error limit.
+
 ## How do native words prepare the two shapes? {#ou-two-shape-native-preparation}
 
 `CERT` Start from a rational homogeneous spinor $q=(1,t,\sigma s,\sigma ts)$, normalize for observation, and choose $\sigma=\pm1$. Apply the $i$ and $j$ half-turns in order using conjugating gate words $(1,33)$ and $(1,65)$. The $k$ half-turn word $(1,14)$ gives the direct endpoint. Prescribe a short round great-circle arc between consecutive half-turn endpoints. The normalized endpoint inner products of the three arcs are
@@ -205,3 +223,19 @@ N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
 $$
 
 This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.
+
+## Separating one signed arc from two with a variance calibration {#ou-signed-orthogonal-noise-boundary}
+
+`ARGUED` Use the shared constant-speed timing convention for the [one-arc and two-step signed readouts](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates). Let the positive normalized leg lengths be $\ell_1,\ell_2$, and write $A=\ell_1+\ell_2$, $D=|\ell_1-\ell_2|$, $S=A^2$, and $\Delta=A^2-D^2=4\ell_1\ell_2$. At a relative short-arc scale $\epsilon$, one arc has a fair signed report $\pm\epsilon A$. The two-step readout is symmetric under common sign reversal. Its absolute report is $\epsilon A$ with probability $1-q$ and $\epsilon D$ with probability $q$, where $q$ is the probability that the two signs disagree. Add independent Gaussian readout noise of variance $1+\delta\epsilon^2$, with unknown $\delta\in[-c,c]$. Require each hypothesis's error to meet a common target uniformly over its own calibrations.
+
+For $q=0$ the entire signed increment law agrees. For $q>0$ the two second-moment coefficients differ by $q\Delta$. The fourth cumulant of the one-arc signal is $-2S^2\epsilon^4$. The two-step signal has second and fourth moment coefficients $S-q\Delta$ and $S^2-2Sq\Delta+q\Delta^2$. Therefore the fourth cumulant gap is $\epsilon^4\Delta_4$, with
+
+$$
+\Delta_4=q\Delta\,[4S+(1-3q)\Delta]>0.
+$$
+
+Gaussian noise adds to the second cumulant and leaves the fourth cumulant fixed. Put $g=q\Delta-2c$ and $z=\Phi^{-1}(1-\eta)$ for target error $0<\eta<1/2$. If $g>0$, the two variance bands have a gap $g\epsilon^2$. The sample second moment has limiting per-reading variance $2$. The nearest endpoint pair has single-reading chi-squared distance with leading term $g^2\epsilon^4/2$. The normal threshold at the gap midpoint and the endpoint likelihood lower bound give leading count $8z^2\epsilon^{-4}/g^2$.
+
+For $g\le0$ two allowed calibrations give equal variance. The sample fourth cumulant uses $\overline{Y^4}-3(\overline{Y^2})^2$, whose centered influence at the standard normal limit is $H_4(Y)=Y^4-6Y^2+3$ and has variance $24$. Its mean gap is asymptotically $\Delta_4\epsilon^4$, uniformly over the compact calibration band. At exactly matched variance, the two densities' relative Hermite expansions first differ in $H_4$, giving single-reading chi-squared leading term $\Delta_4^2\epsilon^8/24$. The independent likelihood limit meets the same error as the midpoint cumulant test. Thus the leading count is $96z^2\epsilon^{-8}/\Delta_4^2$, including variance bands that touch.
+
+If $c>0$ and $q=q(\epsilon)$ decreases to zero, the matched-variance density difference has a factor $q$, since the two laws coincide at $q=0$. The Hermite remainder after the fourth term can be bounded by $O(q\epsilon^6)$ in Gaussian weighted norms by differentiating the matched densities in $q$. The same threshold and likelihood comparisons give leading count $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$. When actual zero ordinates select the gate labels, use classical RH for the zero preparation and calibrate the sign-disagreement probability in that protocol. [Zero-window gate preparation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)

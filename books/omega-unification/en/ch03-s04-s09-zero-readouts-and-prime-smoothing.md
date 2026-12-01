@@ -1,6 +1,6 @@
 # 3.4.1.1.9 Zero-Spectrum Readouts and Prime Smoothing
 
-[Frame transport on a rational right triangle](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) gives two paths to compare. Turning their transport difference into a time lag makes it accessible to paired zeros. On the prime side, the width of the observation window determines which features of the reading can be recovered.
+[Frame transport on a rational right triangle](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) gives two paths to compare. Turning their transport difference into a time lag makes it accessible to paired zeros. On the prime side, the width of the observation window determines which features of the reading can be recovered. For local prime-power recovery and calibration of the scan speed, see [Clock Calibration from Prime-Power Jumps](ch03-s04-s09-s01-prime-jump-calibration.md).
 
 ## 3.4.1.1.9.1 Can paired zeros detect transport on the rational triangle? {#readout-ou-native-right-frame-rh-clock}
 
@@ -68,11 +68,11 @@ $$
 <\frac{A_2}{8d^2}.
 $$
 
-The bound decreases for $Q\ge4096$. At $4096$ use $Y<73$, $g>0.025$, $A_2>0.48$, and $\log4096<8.4$. The same summable majorant justifies termwise differentiation. The background and truncation errors together cost less than half the prime slope. Multiplying by $g/(MS)$ proves the secant bounds. [Zero-count estimate, Corollary 1.2](https://arxiv.org/abs/2107.06506)
+The bound decreases for $Q\ge4096$. At $4096$ use $Y<73$, $g>0.025$, $A_2>0.48$, and $\log4096<8.4$. The same summable majorant justifies termwise differentiation. The background and truncation errors together cost less than half the prime slope. Multiplying by $g/(MS)$ proves the secant bounds. [Zero-count estimate, Corollary 1.2](https://arxiv.org/abs/2107.06506) At controlled reset input $q=i$, identity and the native conjugation cycle have scalar inputs $+1,-1$, so their mean gap is $\Delta_Q=R_Q(1)-R_Q(-1)\ge2c$. The [finite-preparation loss, sharp variance constants, and error budget](appendix-a-native-gate-calibration-and-clocks.md#ou-native-cycle-rh-loss) give the complete derivation and conservative rational bound $1/100000<c$.
 
 Apply $R_Q$ to each contrast. The expected score vectors of the two routes at any geometric height $h\le H$ are at least $2c/\sqrt{16H^4+1}$ apart. For $h$ equal to an actual zero height, classical RH supplies the Cayley angle used for the step. The same arithmetic cutoff and lag gain work across the height band. A physical instrument still needs a calibrated conversion from the signed inner products to lag and enough readout precision to resolve this gap.
 
-With the same calibrated axes, the zero $\pi$ S arc and the outer semicircle have equal travel time at the prescribed constant speed. At $R=1$ the horizontal spinor endpoints differ by right multiplication by $-i$, so their contrast is $(-1,0)$ and the two expected score vectors differ by at least $2c$. The sine coordinate alone has the same value for both candidates. Classical RH makes $R=|(\rho-1)/\rho|$ equal to one when the chart is calibrated by the Cayley modulus of an actual nontrivial zero. [Equal-clock S arc and horizontal phase](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105)
+With the same calibrated axes, the zero $\pi$ S arc and the outer semicircle have equal travel time at the prescribed constant speed. At $R=1$ the horizontal spinor endpoints differ by right multiplication by $-i$, so their contrast is $(-1,0)$ and the two expected score vectors differ by at least $2c$. The sine coordinate alone has the same value for both candidates. Classical RH makes $R=|(\rho-1)/\rho|$ equal to one when the chart is calibrated by the Cayley modulus of an actual nontrivial zero. To estimate signed arclength on the S arc, combine the tangent with signed position encoded as the lag input of $R_Q$. The leading sensitivity of a weak ruler channel then comes from the score secants at the reflected positions it actually samples. [Equal-clock S arc and horizontal phase](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105) · [Weak ruler readings and the prime-window tail](appendix-c.md#ou-prime-sarc-weak-ruler)
 
 **Two orientations of a right fold.** `MODEL` Fix ordered unit endpoint directions $A,C$ with $w=A\cdot C\in(0,1)$ in the equal-log-clock spherical model. The direct short arc and both equal-leg right folds reach the same endpoint at the same log time. In fact $A\cdot B=B\cdot C=\sqrt w$ for a short equal-leg right fold, since the tangent inner product at $B$ vanishes. The only two possibilities are
 
@@ -80,7 +80,7 @@ $$
 B_\pm=\frac{\sqrt w(A+C)\pm A\times C}{1+w}.
 $$
 
-Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$.
+Their projection onto $\operatorname{span}(A,C)$ fixes both inner products, and the unit-norm condition determines the two opposite normal components. The right triangle identity $\cos c=\cos^2 a=w$ for the direct angle $c$ and leg angle $a$ gives equality for the clock $T(a)=-K\log\cos a$, $K>0$. For unequal legs at known total clock time, the cosine contrast recovers the unordered split. Near an equal split the inverse error scales as the square root of the reporting error. [Unequal legs and inverse error](appendix-c.md#ou-unequal-fold-clock-minimax)
 
 `ARGUED` Label the bends by the signed phase in the registered frame. The two folded spinor endpoints, relative to the direct lift from a common start, have phases $\pm\theta$, where the oriented spherical excess formula gives
 
@@ -109,6 +109,64 @@ $$
 $$
 
 `ARGUED` Put $D_Q=R_Q(2)-R_Q(-2)\ge4c$. The three equal-clock route means are now separated by exactly $D_Q\sin2\theta/4$. Closed absolute reporting-error intervals are disjoint exactly when their common radius is strictly smaller than $D_Q\sin2\theta/8$. These two fixed delay settings maximize the mean gap among pairs of settings in the available interval $[-2,2]$ by the monotonicity of $R_Q$. The bit can also be simulated exactly from a rational projective fidelity by uniform integer sampling over its reduced denominator. This uses access to the spinor-coordinate calculation. The physical experiment needs a reproducible direct reference and the stipulated comparison-bit law. If the input for selecting the lag is only the common base endpoint and log clock, every such randomized selection rule gives the same distribution on all three routes.
+
+<a id="ou-fold-two-native-orientation"></a>
+
+**Orienting a Hopf line with two native references (manual derivation).** In the common direct frame write the transverse Hopf vector as $v=(\cos\psi,\sin\psi)$. Comparing against $q_D$ and the ray $q_D(1+i+j+k)/2$ from the word above gives click probabilities $(1+\cos\psi)/2$ and $(1+\sin\psi)/4$. The centered mean-score gains are consequently $D_Q a,D_Q b$ with $a=1/2,b=1/4$. Complementing a comparison bit changes the corresponding baseline and reverses the sign of its gain.
+
+When the reported line has angular error at most $\epsilon<\pi/4$, project it onto the known transverse plane and normalize. This can only increase the absolute inner product. Let $\alpha$ be the projected line representative's angle after reflecting into the first quadrant. With a single chosen reference the guaranteed centered score margin in units of $D_Q$ is the greater of $a\cos(\alpha+\epsilon)$ and $b\sin(\alpha-\epsilon)$. The worst $\alpha$ balances the two expressions. The resulting absolute error threshold for orienting an arbitrary candidate on the real circle is
+$$
+\delta<D_Q\,\frac{\cos(2\epsilon)}{2\sqrt{5+4\sin(2\epsilon)}}.
+$$
+
+One can also randomize the reference for each comparison bit and report a single pooled mean. Write $w=(w_x,w_y)$ for the line representative. Mix the two settings in proportion to $|w_x|/a$ and $|w_y|/b$, and complement each bit according to the sign of its component. After subtraction of the baseline the mean is $D_Q(w\cdot v)/(|w_x|/a+|w_y|/b)$. This gives the exact uniform threshold $\delta<D_Q\cos\epsilon/(2\sqrt5)$ on the real circle. Every such mixture has a centered slope $(d_x,d_y)$ in the region $|d_x|/a+|d_y|/b\le1$. For $w=(b,a)/\sqrt{a^2+b^2}$ the two angular endpoints average to $\cos\epsilon\,w$, which yields the same upper bound. At equality in either protocol, opposite orientations can share a report. If also $\epsilon<G/2$, with $G=m-2\eta$ the smallest angular gap between labels, the oriented report distinguishes the direct route and the two folds. Attainment on the fold subset requires the antipodal witnesses to belong to different labels. [Angle bands for line reports](appendix-c.md#ou-fold-native-line-signed-score) · [Finite references, mixture weights, and equality conditions](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300465178)
+
+<a id="ou-fold-clipped-native-margin"></a>
+
+**Optimizing the mixture for known fold bands (manual derivation).** If $0\le\epsilon<G/2$ and $D\ge\pi/2$, the direct and either folded band have projective angular separation at least $G$. The nearest forward gap is $G$, and $\pi-(D+\eta)>G$. For a projected line report compatible with both folds let $\theta\in[0,\pi]$ be its angle. The positive phases and the antipodes of the negative phases lie in
+$$
+J_+=[u,D]\cap[\theta-\epsilon,\theta+\epsilon],\qquad
+J_-=[\pi-D,\pi-u]\cap[\theta-\epsilon,\theta+\epsilon].
+$$
+Both sets are nonempty precisely on $T=[A-\epsilon,\pi-A+\epsilon]$ with $A=\max(u,\pi-D)$. Let $C_\theta$ be the convex hull of the at most four points $(v(p)+v(q))/2$ formed from the two intervals' endpoints. The best normalized half-gap between scores is
+$$
+h(\theta)=\min_{x\in C_\theta}\max\{a|x_x|,b|x_y|\}.
+$$
+A positive multiple of $v(\theta)$ gives a positive gap. If the opposite direction to a slope that maximizes the endpoint gap lay inside either interval, all endpoints would be within $2\epsilon<\pi/2$ of that opposite direction and all four differences would be negative. Thus the actual minima occur at the interval endpoints. Minimax exchanges the slope and convex-hull optimizations, with support function $\max(a|x_x|,b|x_y|)$ for $|d_x|/a+|d_y|/b\le1$. Selecting a mixture from the reported line and reading one pooled mean gives the exact error condition $\delta<D_Q\min_{\theta\in T}h(\theta)$. At equality a minimizing line admits a common report from the two folds. For $\epsilon=0$ and $D=\pi/2$, the normalized threshold is $1/4$. [Endpoint calculation and the sharp error threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300576506)
+
+<a id="ou-fold-clipped-margin-equality"></a>
+
+**When the fold bands raise the error threshold (manual derivation).** Write $H=\min_T h$, $H_0=\cos\epsilon/(2\sqrt5)$, and $\alpha_0=\arctan 2$. In the angle range above, $H\ge H_0$, with
+$$
+H=H_0
+\quad\Longleftrightarrow\quad
+u\le\alpha_0-\epsilon,\qquad D\ge\pi-\alpha_0-\epsilon.
+$$
+For the reported direction $w=v(\theta)$ the largest admissible slope along $w$ gives $h(\theta)\ge\cos\epsilon/(|w_x|/a+|w_y|/b)\ge H_0$. Equality in Cauchy–Schwarz forces $\theta=\alpha_0$ or its reflection about $\pi/2$. At $\theta=\alpha_0$, equality in both bounds requires the convex hull to contain $\cos\epsilon\,v(\alpha_0)$. Each clipped interval must supply one of the opposite endpoints whose average is this vector. Since the positive band starts and ends earlier than the antipodal negative band, the left endpoint can be assigned to the positive band and the right endpoint to the antipodal negative band. This gives the two stated conditions. If either fails, the attained minimum of $h$ on the compact interval $T$ is strictly larger.
+
+At a fixed report angle, $C_\theta$ is half the sum of two endpoint segments and may collapse to a segment or point. It lies in the upper half-plane, so the minimum of the weighted norm is on the boundary. On each edge compare its endpoints and its intersections with $ax_x=\pm bx_y$. If the supplied angular sines and cosines are real algebraic numbers, split at clipping transitions and set $t=\tan(\theta/2)$. Each candidate value is a rational function of degree at most four in its numerator and denominator. Taking the minimum over the admissible piece boundaries and the stationary values gives the global minimum. The stationary equations have degree at most six. [Equality criterion, subdivisions, and degenerate cases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300913807)
+
+<a id="ou-fold-touching-bands-margin"></a>
+
+**A closed threshold for touching or separated line bands (hand derivation).** Put $\ell=\pi/2-u$ and $\beta=\arctan(b/a)$. For $D\le\pi/2$ set $g=\pi/2-D$. The two folded line bands have a gap of $2g$ across $\pi/2$. With $\epsilon<G/2$, the line reading alone distinguishes all three routes when $\epsilon<g$. When $\epsilon\ge g$, the exact score threshold is $\delta<D_QH$, where
+$$
+H=\begin{cases}
+b\cos\ell,&\ell\le\epsilon,\\
+b\cos\epsilon\,\cos\!\bigl(\min\{\epsilon-g,\ell-\epsilon\}\bigr),&g\le\epsilon<\ell.
+\end{cases}
+$$
+A shared report can be taken at $\pi/2+r$, with $0\le r\le\epsilon-g$. The extreme feasible deviations are $-h,k$, where $h=\min(\ell,\epsilon-r)$ and $k=\min(\ell,\epsilon+r)$. Their average vertical coordinate gives a lower bound. If $\ell\le\epsilon$, the center report attains it. Otherwise a worst report has $r=\min(\epsilon-g,\ell-\epsilon)$. Up to this report the vertical coordinate decreases, and $2\epsilon+\ell<\pi/2$ keeps $r<\pi/8<\beta$. The vertical coordinate therefore determines the weighted norm of that endpoint average. At any remaining reports one arc stays fixed while the other shrinks, so the minimum norm cannot decrease. At $\epsilon=g$ the bands first share a report, and the threshold is $D_Q b\cos g$. [Separated bands, first shared report and matching bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302225135)
+
+<a id="ou-fold-overlap-vertical-margin"></a>
+
+**When does the vertical reading set the threshold for overlapping bands? (hand derivation).** For $D\ge\pi/2$, put $w=D-\pi/2$. Measured from $\pi/2$, the two bands span $[-\ell,w]$ and $[-w,\ell]$. Set $B=\min(\ell,w+2\epsilon)$, $L=\min(\ell,2\epsilon)$ and $K=\min(\ell,\max(0,2\epsilon-\ell))$. Two deviations can share a report when they differ by at most $2\epsilon$. Cosine is strictly concave on the deviation range. The smallest vertical coordinate on each branch comes from the same-side pair $(-B,-w)$ or the opposite-side pair $(-L,K)$, or from their reflected pairs.
+$$
+Y_s=\frac{\cos B+\cos w}{2},\qquad Y_o=\frac{\cos L+\cos K}{2},\qquad
+H\ge b\min(Y_s,Y_o).
+$$
+Equality holds when $Y_s\le Y_o$ and $(B+w)/2\le\beta$, or when $Y_o\le Y_s$ and $(L-K)/2\le\beta$. These tests apply to the same-side and opposite-side pairs, respectively. When the two vertical coordinates tie, averaging pairs that share a report cannot reduce the absolute horizontal coordinate below that of the opposite-side pair. In particular, if $\ell\le\beta$, the exact decision threshold is $\delta<D_Q b\min(Y_s,Y_o)$. Here $D_Q$ uses the same prime-smoothing window. [Endpoint minima, equality and mixtures](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
+
+**The remaining case is determined by clipping (hand derivation).** Both earlier equality tests fail precisely when $\ell<\beta+\epsilon$, $2\epsilon<\ell+w$ and $B+w>2\beta$. A worst report is $r_*=\ell-\epsilon$ away from $\pi/2$, where the outer endpoint first enters the report's angular range. With $\phi_*=(\ell+w)/2-\epsilon$, the value is $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$. Up to this point the optimal pooled score is nonincreasing as the report moves away from $\pi/2$. Beyond it both feasible arcs shrink, so the minimum weighted norm cannot decrease. The three cases give the decision threshold $\delta<D_QH$ throughout the overlap range. [Closed threshold, matching witnesses and boundaries](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189) If the angular error reaches $G/2$ but $\epsilon<\min\{u,(\pi-D-\eta)/2\}$, each report admits at most two route labels. Every report shared by the direct route and the positive fold admits the nearest phases $\eta,u$. With the same prime-smoothing window, the better of the native cosine and sine comparators gives the exact score threshold $\delta<D_Q\sin(G/2)\max\{a\sin(m/2),b\cos(m/2)\}$. When both folds share a report, the sine comparator gives a half-gap of at least $D_Qb\sin u$, strictly above this threshold. At equality the nearest phase pair and report angle $m/2$ give an ambiguous score. [First overlap of direct and folded reports](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302370362) When $\epsilon\ge u$, the line report at angle zero admits all three routes. The exact score threshold is then $\delta<D_Q b(\sin u-\sin\eta)/2$, which the sine comparator attains for every report. The two folds and the continuous interval of direct phases at the shared report bound the smallest inter-label gap for every mixture. [Three-label reports and the optimal sine comparator](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302616889) The first common line report for all three routes occurs at angular radius $\min\{u,(\pi-D-\eta)/2\}$. The second radius gives a report across the projective seam. It admits physical phases $\eta,u,-D$, with $\pi-D$ used for $-D$ when checking cap membership. If $(\pi-D-\eta)/2\le\epsilon<u$ and $D\le\pi/2$, the same report also admits $+D$. In this range, sharing the report lowers the permissible score error whenever the cosine component strictly determines the direct–fold threshold. For equal fold angles $m=M=2\pi/5$ and $\eta=0$, the exact threshold at the first shared report is $D_Qb\sin(2\pi/5)/2$. [First wrapped report, score bound and example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886153) · [Exact evaluation across the projective seam](appendix-a-native-gate-calibration-and-clocks.md#ou-wrapped-fold-algebraic-score)
 
 **Resolution with the full record.** `ARGUED` In this two-lag experiment let $C$ be the comparator bit. Conditional on $C=i$, let $K_i$ be the law of the full record $X$, which can retain the raw score and the independently drawn zero label. If the routes share the comparator calibration, spectral sampling law, and acceptance rule, the route enters the record only through the click probability $p$, giving $P_p=(1-p)K_0+pK_1$.
 
@@ -260,6 +318,12 @@ In a height band $[H,KH]$ with $K>1$, an optimized single axis retains at least 
 `ARGUED` **Four height readings with an unknown common right phase.** After correcting the known signs, the readings at addresses $1,30,1001,30030$ form the matrix $uW(h)^{\mathsf T}$ with a shared unit phase vector $u$. For actual zeros, the frozen critical-line theorem [@thm-ou-ch03-imported-rh] gives $\rho=1/2+ih$. Substitution into the calibrated Hopf readout gives $W(h)$. For two positive heights, write $D=W(y)-W(x)$ and $S=W(y)+W(x)$. The minimum box distance over the candidate phases is $\min\{\|D\|_\infty,\|S\|_\infty,\|D\|_2\|S\|_2/2\}/\sqrt2$. Closed error boxes can share a midpoint when twice the error bound reaches this distance. For reciprocal heights $xy=(\lambda/2)^2$, the vectors are $(-k,j)$ and $(k,j)$ with $k,j>0$, giving the threshold $\epsilon<kj/\sqrt2$. [Derivation of the four-exposure threshold](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
 
 Over $[H,2H]$, the best scale for separating heights at least $Hd$ apart is $(\lambda/2)^2=H^2(4-2d)$ for $0<d\le1$. The top pair determines the smallest box distance. For per-coordinate error at most $\epsilon\le2/9$, set $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$. The exact worst-case height error is $2Ht_\epsilon/(1+t_\epsilon)$. For $\epsilon\ge2/9$, the error is $H/2$. [Phase geometry and optimal height estimation](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)
+
+<a id="readout-ou-three-prime-jump-calibration"></a>[Can three unlabeled prime-power jumps calibrate a frame angle?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-three-label-calibration)
+
+<a id="readout-ou-prime-jump-clock-curvature"></a>[Can two prime powers measure curvature of a nonlinear clock?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-nonlinear-clock-curvature)
+
+<a id="readout-ou-prime-jump-value-noise"></a>[How do three noisy function values recover a jump height?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-noisy-function-values)
 
 ## 3.4.1.1.9.2 What phase resolution survives as the arc shrinks? {#readout-ou-native-frame-phase-gram}
 
@@ -425,73 +489,9 @@ This follows by averaging the pointwise inequality against a positive probabilit
 
 <a id="ou-composable-prime-windows"></a>[Composable smoothing windows](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)
 
-### 3.4.1.1.9.5.2 Recovering prime powers from local second differences {#ou-local-prime-power-recovery}
+<a id="ou-local-prime-power-recovery"></a>[Recovering prime powers from local second differences](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)
 
-At what scale is the integrated reading smooth? Write $r_+=\max(r,0)$ on the positive real axis. The [finite sum for the integrated remainder](ch03-s04-s11-composable-smoothing-windows.md#ou-window-fejer-tails) gives
-
-$$
-H(x):=U(x)+x\log x-(1+\gamma_E)x
-=\sum_{n\ge 2}\frac{\Lambda(n)}{n}(x-n)_+,\qquad
-U''=\sum_{n\ge 2}\frac{\Lambda(n)}n\,\delta_n-\frac{dx}{x}.
-$$
-
-`ARGUED` Only finitely many hinges contribute on each bounded interval. The first identity gives continuity of $U$. Each hinge has a step as its first derivative and a unit point mass at $n$ as its distributional second derivative, giving the second identity. The background curvature $-1/x$ is smooth everywhere. Each prime power contributes a definite jump in slope. RH controls the large-scale remainder in the bound above. The local identity follows from the definition.
-
-Set $\Delta_h^2 f(x)=f(x+h)-2f(x)+f(x-h)$. A window of width parameter $h$ responds to a single hinge by $(h-|x-n|)_+$. At an integer $m\ge 2$, taking $0<h<1$ gives
-
-$$
-\frac{\Delta_h^2 H(m)}h=\frac{\Lambda(m)}m.
-$$
-
-If each of the three readings of $U$ has absolute error at most $\delta$ and the analytic background is known exactly, the recovered value has error at most $4\delta/h$. Endpoint errors $+\delta$ and midpoint error $-\delta$ attain the bound. When the smoothing window covers two prime powers, shifting the window provides a second reading. Use the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) to express the zero terms in the explicit formula as a sum over real ordinates. Evaluate the fourth-power sinc window of half-width $B=\log(9/8)$ at $\log 8+B/4$ and $\log 9-B/4$. The difference of the readings is $11/16$ of the difference in the weights. Recovering that component amplifies opposing errors by $16/11$. [Two-window readings and finite-height error bounds](appendix-c.md#ou-overlapping-prime-power-windows) The same prime-power measure can calibrate a short-arc split. Measure the signed difference of the mean direct and broken readings through a Gaussian window of variance $192^{-2}$. Suppose both leg durations and the probability of opposite signs are positive. When the total duration is $1/32$, the height and curvature readings at the prime $2$ determine the unordered durations and the probability of opposite signs. When only the upper bound $1/32$ is known, three exact ordinary readings, starting at $\log2$ and moving one window width to the right each time, suffice. When the signs always agree, every split gives zero signed mean difference. [Calibration, degenerate cases and a two-window collision](appendix-c.md#ou-prime-two-short-arc-calibration)
-
-**Equal slope jumps and different clock levels (four actual zeros, `MODEL / ARGUED / CERT`).** Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Fold conjugate zero pairs onto the positive ordinates. The reference probability law $p_0$ gives $\gamma$ mass $w_\gamma=2m_\gamma/[M(1/4+\gamma^2)]$, where $m_\gamma$ is its multiplicity and $M=2+\gamma_{\rm E}-\log(4\pi)$ is the total reciprocal-square mass over both signs. Use the four positive-ordinate enclosures of radius $10^{-6}$ centered at $14.134725,21.022040,25.010858,30.424876$. For these four ordinates $\gamma_j$ put $c_j=(4\gamma_j^2-1)/(4\gamma_j^2+1)$ and $d_j=1/\prod_{k\ne j}(c_j-c_k)$. Set $b_j=d_j/\sum_k|d_k|$. Write $w_j=w_{\gamma_j}$. Add $\tau b_j$ at these four sites and retain every other weight to obtain the model preparation $p_\tau$. For the comparison choose distinct $\tau,\sigma$ in $(-\min_{b_j>0}w_j/b_j,\ \min_{b_j<0}w_j/(-b_j))$, so all masses stay positive. [Classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Ordinate enclosures](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
-
-Quadratic interpolation gives $\sum_j b_j c_j^k=0$ for $k=0,1,2$. The first three normalized Li readings, defined as the means of $(1-T_n(c))/(1-c)$ for Chebyshev polynomials $T_n$, therefore agree for every $\tau$. In a calibrated Hopf frame the tilt gives $(r,0,c)$ and a quarter turn about the third axis gives $(0,r,c)$, where each sampled ordinate $\gamma$ gives $c=(4\gamma^2-1)/(4\gamma^2+1)$ and $r=\sqrt{1-c^2}$. Assign $p_\tau$ to the first route and $p_\sigma$ to the second. The axial squared projection has the same mean on both routes. A labelled window along the first axis reads $\mathbb E_{p_\tau}r^2>0$ on the first route and zero on the second.
-
-In log-time $y=\log x$, read $F_\tau(y)=\mathbb E_{p_\tau}\cos(\gamma y)$. The integrated explicit formula gives $F_0$ from $U(e^y)$ with the constant and trivial-zero corrections. At $y=\log(p^k)$ its derivative jumps by $\log p/(M\sqrt{p^k})$. The added term $\tau B(y)$, with $B(y)=\sum_j b_j\cos(\gamma_j y)$, is smooth, so every slope jump agrees. At $\log 2$ the ordinate enclosures give $-0.270735<B(\log 2)<-0.270731$. With the reference level and $B(\log 2)$ calibrated, an absolute clock error of at most $\eta$ gives an error below $3.7\eta$ in $\tau$ for $\eta>0$. [Integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [Derivation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284810974)
-
-A compactly supported window can also read four short-arc directions independently. In logarithmic coordinates, put mass $\Lambda(n)/\sqrt n$ at each of $\pm\log n$. Suppose the total duration of the two legs is one of $jh$ for $j=1,2,3,4$, and the right trigram aligns the two orthogonal probe readings so that their signs agree. Write $d_j$ for the probability mass with positive direction minus that with negative direction at the $j$th duration. The single-step reference chooses an independent fair sign at the same duration. Use the kernel $W(t/h)/h$ with $W(u)=(1-(u/r)^2)_+^4$ and $r=1/4$. At $\log p+ih$, take the two-step reading minus the single-step reading and multiply by $2h\sqrt p/\log p$. The coefficient of $d_j$ contributed by the central prime $p$ is exactly $W(i-j)-W(i+j)=\mathbf1_{i=j}$. The normalization accounts for the weight of the central prime.
-
-Let $\Delta_-,\Delta_+$ be the distances from $\log p$ to the nearest other log prime-power site on each side in the two-sided measure, including the negative sites. Starting from scale zero, all four readings equal their respective $d_i$ exactly while $h\le\min\{\Delta_-/(3+r),\Delta_+/(8+r)\}$. Throughout this range each window receives only the central prime's contribution. The denominators come from the two extreme offsets $1-4$ and $4+4$. At $p=127$ the first site to enter is $128=2^7$ on the right. At $p=257$ it is $256=2^8$ on the left. The normalized linear readout of the short-arc directions then has condition number one. Window width also determines the bandwidth needed to reproduce it using the explicit formula with critical-line zeros. At a fixed center, truncating to $|\gamma|\le B/h$ for $B\ge2$ gives a normalized zero tail of $O_p(\log(2+B/h)/B^3)$ by four integrations by parts and the zero count in unit frequency intervals. [Compact windows, neighboring prime powers and the frequency cutoff](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7279752537)
-
-The four directions can still be read separately when the sampling positions are known only to a fraction of the bin spacing. Suppose both preparations are measured at $\log p+(i+b_i)h$, with each $|b_i|\le E<1/2$. Give the window a flat top of height one on $|u|\le E$ and let it vanish for $|u|\ge1-E$. If $h\le\min(\Delta_-/4,\Delta_+/9)$, only the central prime can contribute. Bin $i$ lands on the flat top, while every other bin lies at least $1-E$ from the center. The four readings therefore still give the individual $d_i$. Half a bin is the sharp limit for four independently positioned samples. With alternating shifts of plus and minus half a bin, the first two samples coincide and so do the last two. This leaves at most two independent readings for the four direction masses. Even knowing that the first sign is fair can leave different direction distributions with identical data. [Flat-top windows, an exact half-bin collision and the cost in bandwidth](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7280129512)
-
-### 3.4.1.1.9.5.3 The prime-power jump clock {#ou-prime-power-jump-clock}
-
-The same orthogonal composition rule permits a different error response. Take geometric time $t=-\log\cos a$ and $\beta>1$. For each prime $p$ and integer $k\ge1$, run an independent Poisson process of rate $p^{-k\beta}/k$. At each jump choose displacement $+k\log p$ or $-k\log p$ with equal probability, independently. The rates sum to $\log\zeta(\beta)<\infty$, so only finitely many jumps occur in a finite time almost surely. Write $K_t$ for the total displacement law at time $t$. This clock satisfies
-
-$$
-\widehat K_t(\xi)=\left(\frac{|\zeta(\beta+i\xi)|}{\zeta(\beta)}\right)^t,\qquad
-\big\|(K_t*)^{-1}\big\|_{L^2\to L^2}
-=\left(\frac{\zeta(\beta)^2}{\zeta(2\beta)}\right)^t.
-$$
-
-`ARGUED` In the log characteristic function, one jump species contributes $t p^{-k\beta}(\cos(k\xi\log p)-1)/k$. Summing and expanding the Euler product gives the first identity. Independent increments give $K_s*K_t=K_{s+t}$, so the direct and orthogonally broken routes produce the same output law from the same prime reading. This clock has variance $t(\log\zeta)''(\beta)$, which can be matched at every time by the preceding Gaussian clock.
-
-Bounding each prime factor by $|1-p^{-\beta-i\xi}|\le 1+p^{-\beta}$ gives $|\zeta(\beta+i\xi)|\ge\zeta(2\beta)/\zeta(\beta)$. This infimum can be approached. The logarithms of any finite set of primes are rationally independent. Continuous Kronecker approximation therefore brings all their phases $\xi\log p$ arbitrarily close to $\pi$ modulo $2\pi$. Absolute uniform convergence of the Euler product controls the truncation error uniformly in $\xi$. The reciprocal multiplier consequently has the supremum in the second identity, and continuity makes it the essential supremum. This independent-increment observation model has a finite inverse error constant over the entire frequency axis. Route equivalence and matched variance alone leave inverse stability undetermined.
-
-Letting the prime-weight exponent approach $1$ gives a third resolution law within the same model. Set $\beta=1+\varepsilon$ with $\varepsilon\downarrow0$, multiply the total displacement by $\varepsilon$, and keep geometric time $t>0$ fixed. At any fixed frequency $\xi$,
-
-$$
-\left(\frac{|\zeta(1+\varepsilon+i\varepsilon\xi)|}{\zeta(1+\varepsilon)}\right)^t
-\longrightarrow (1+\xi^2)^{-t/2}.
-$$
-
-`ARGUED` The pole expansion $\zeta(1+z)=1/z+O(1)$ gives uniform convergence on each bounded frequency band. The limit is a characteristic function. Draw a gamma variable $G$ of shape $t/2$ and rate $1$, then draw a centered Gaussian displacement of conditional variance $2G$. Its characteristic function is $\mathbb E e^{-G\xi^2}=(1+\xi^2)^{-t/2}$. The continuity theorem for characteristic functions gives convergence in law. Direct and orthogonally broken routes still obey the same composition law because geometric time adds.
-
-On $|\xi|\le B$ the limiting observation has inverse norm exactly $(1+B^2)^{t/2}$, which is unbounded across the entire frequency axis. At every fixed $\varepsilon>0$ the displacement rescaling preserves the range of the full-frequency multiplier. Its full-frequency inverse norm from the preceding calculation is asymptotic to $\zeta(2)^{-t}\varepsilon^{-2t}$ as $\varepsilon\downarrow0$. Thus the same prime-power observation passes from a bounded inverse at fixed weight to polynomial error amplification in the limit. This step uses the Euler product and the pole residue.
-
-At fixed $\beta>1$ and $t>0$, a single frequency can distinguish the two variance-matched clocks above. Write $q_{p,k}=p^{-k\beta}/k$, $b_{p,k}=k\log p$, and $M_j=\sum_{p,k}q_{p,k} b_{p,k}^j$. All these moments are finite. Write $J_t$ for the Fourier multiplier of the symmetric jump clock and $G_t$ for that of the Gaussian clock of variance $tM_2$. At every $\xi\ne0$ one has $J_t(\xi)>G_t(\xi)$, giving a discrepancy with a definite sign. More precisely,
-
-$$
-0\le \frac{tM_4\xi^4}{24}-\log\frac{J_t(\xi)}{G_t(\xi)}
-\le \frac{tM_6|\xi|^6}{720}.
-$$
-
-`ARGUED` The log ratio is $t\sum_{p,k}q_{p,k}[\cos(b_{p,k}\xi)-1+(b_{p,k}\xi)^2/2]$. Each summand is strictly positive by $1-\cos u<u^2/2$ for $u\ne0$. The fourth-degree Taylor polynomial of cosine is an upper bound on the entire real axis, with error at most $|u|^6/720$. The upper bound follows by integrating the second-derivative inequality twice, and Taylor's remainder gives the error bound. Summing termwise yields the displayed enclosure.
-
-For $0<\xi^2\le15M_4/M_6$, the inequality $e^u-1\ge u$ gives a forward readout gap $J_t(\xi)-G_t(\xi)\ge G_t(\xi)tM_4\xi^4/48$. With the same known prime-power input $\mu_\beta$, the absolute difference of the output Fourier readings has the additional factor $|\widehat\mu_\beta(\xi)|$, positive near the origin. If the error radius of one complex reading is less than half the resulting separation, the error disks of the two models are disjoint. This test operates directly on the observations.
+<a id="ou-prime-power-jump-clock"></a>[The prime-power jump clock](ch03-s04-s09-s01-prime-jump-calibration.md#jump-prime-power-clock)
 
 ### 3.4.1.1.9.5.4 Can a critical-line zero be a null of an independently subdivisible clock? {#ou-rh-null-independent-clock}
 
@@ -898,7 +898,7 @@ $$
 G_0(z)=\frac1z\int_0^z\Re F(t)\,dt,\qquad \Im G_\eta(z)=\frac{\eta}{z^2}\int_0^z t\,\Im F(t)\,dt.
 $$
 
-Uniform frames therefore identify $\Re F$ by differentiating $zG_0(z)$. They cannot distinguish the spectral law from its sign reflection. The tilt gives $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$. This recovers the complete characteristic function whenever the scans cover every positive $z$. Continuity suffices for these integral inversions.
+Uniform frames therefore identify $\Re F$ by differentiating $zG_0(z)$. They cannot distinguish the spectral law from its sign reflection. The tilt gives $\Im F(z)=(z^2\Im G_\eta(z))'/(\eta z)$. This recovers the complete characteristic function whenever the scans cover every positive $z$. Continuity suffices for these integral inversions. An instrument that reports absolute distance can also recover a signed clock law on $[-S,S]$ using the support midpoint $0$ as the first origin and $a>0$ as the second. If each distance law has total variation error at most $\eta$, the sharp worst-case gain is $2\lceil S/a\rceil-1$. [Reflection argument and transport bounds for two origins](appendix-c.md#ou-appc-folded-clock-origins)
 
 Near zero, [the full-spectrum cusp for the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives $1-G_0(z)=(A/4)z[\log(1/z)+B+1/2]+O(z^2\log^2(1/z))$. The paired-ordinate derivative $\mu$ gives $\Im G_\eta(z)=\eta\mu z/3+o(z)$. These conclusions compare the same geometric angle and the same signed spectral law. The observation requires calibrated frame labels and a real lift of the geometric phase. A source of sign information is the controlled orientation bias.
 

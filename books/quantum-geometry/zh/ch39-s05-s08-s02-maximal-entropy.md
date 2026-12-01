@@ -382,6 +382,68 @@ $$
 
 撤去单位平移不变性，偶边长环面上的互不重叠贝尔二聚体可在跨过二聚体的柱形切口上产生非零熵。容许基态简并时，对角铁磁 Ising 模型的两个全同向基态的相干叠加也可有非零熵。一般的相互作用代数结构见 Bravyi 与 Vyalyi 的[论文第 5 节](https://doi.org/10.26421/QIC5.3-2)。
 
+**正方环面上的非对易两点实现（手工推导，用到文献结果）。** 在任意偶边长 $L\ge4$ 的正方环面上，每点放一个量子比特，取最近邻哈密顿量
+
+$$
+H(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v.
+$$
+
+存在与 $L$ 无关的 $g_*>0$，使每个固定的 $0<g<g_*$ 都具有如下性质：$H(g)$ 有唯一基态和一致正谱隙，且对任意切口 $A\mid B$，记基态在 $A$ 上的约化态为 $\rho_A$，若 $m$ 为跨边数，则以自然对数计有
+
+$$
+c_gm\le S(\rho_A)\le C_gm,\qquad 0<c_g\le C_g<\infty,
+$$
+
+其中常数与 $L$ 和切口均无关。以下是将四篇已发表论文的结果应用于这个模型的手工推导。
+
+令 $N=L^2$，沿 $s\in[0,1]$ 考虑 $H(sg)$。取 $Q_v=(I-Z_v)/2$，在每个平移的三点块 $\{v,v+\hat x,v+\hat y\}$ 上写
+
+$$
+\begin{aligned}
+h_v^0&=Q_v+Q_{v+\hat x}+Q_{v+\hat y},\\
+\phi_v(s)&=-\tfrac32 sg X_v(X_{v+\hat x}+X_{v+\hat y}),\\
+\sum_v(h_v^0+\phi_v(s))&=\tfrac32(H(sg)+NI).
+\end{aligned}
+$$
+
+每个 $h_v^0$ 在计算基下对角，零本征态唯一，局部谱隙为 $1$。每点被计三次，每条无向边被计一次。扰动满足 $\|\phi_v(s)\|\le3g$。Yarotsky 定理 1(1) 适用于周期方盒，要求其式 (1)–(2) 的局部条件。取其固定的小扰动界 $\alpha_*,\beta_*>0$，例如限制 $0<g<g_*=\min(1/4,\beta_*/6)$。同一组局部界可用于证明中的时间步长和簇展开衰减常数（第 2 节、式 (8)），所以缩放后的谱隙下界一致于 $s,L$。乘回 $2/3$ 即得原路径的一致正谱隙及沿途唯一基态。[Yarotsky，Ground states in relatively bounded quantum perturbations of classical lattice systems](https://arxiv.org/abs/math-ph/0412040v1)
+
+为求下界，把能量按边分摊为 $H(g)=\sum_e h_e$，其中 $e=uv$，$h_e=-(Z_u+Z_v)/4-gX_uX_v$。对两点乘积态的布洛赫分量 $x_i,z_i$，有 $1-z_i\ge x_i^2/2$，从而
+
+$$
+\langle h_e\rangle+\tfrac12
+\ge \tfrac18(x_u^2+x_v^2)-gx_ux_v\ge0
+\qquad (0<g\le1/4).
+$$
+
+由凸性，所有两比特可分态的能量都不低于 $-1/2$，全零态达到这一阈值。在偶边长环面上取水平完美匹配，每个二聚体置于 $-Z_u-Z_v-gX_uX_v$ 的基态。偶宇称块的本征值为 $\pm\sqrt{4+g^2}$，奇宇称块的本征值为 $\pm g$。二聚体基态具有偶宇称，故每点的 $X$ 期望为零，匹配外的边对这一试探乘积态的相互作用能贡献为零。变分原理给出 $E_0\le-(N/2)\sqrt{4+g^2}$。唯一基态的密度矩阵保持全部平移和四分之一转动对称性，因而 $2N$ 条边的 $h_e$ 期望相等。每条边的基态边缘 $\rho_e$ 遂满足
+
+$$
+\operatorname{tr}(h_e\rho_e)\le-\tfrac12-\delta_g,\qquad
+\delta_g=\frac{\sqrt{4+g^2}-2}{4}>0.
+$$
+
+令 $d_\to(\rho_e,\mathrm{Sep})=\inf_{\sigma\in\mathrm{Sep}}\|\rho_e-\sigma\|_{\mathrm{LOCC}\to}$ 为至两比特可分态集的单向局域操作与经典通信（LOCC）范数距离。单独测量 $Z_u$、单独测量 $Z_v$，或同时测量两点的 $X$ 并输出乘积，每一种二值测量都可由单向 LOCC 完成。因此对任意可分态 $\sigma$，能量期望差的绝对值至多为 $(1/2+g)\|\rho_e-\sigma\|_{\mathrm{LOCC}\to}$。上面的见证间隙给出 $d_\to\ge\delta_g/(1/2+g)$。Brandão、Christandl 与 Yard 修正版的式 (12)（推论 1）给出压缩纠缠 $E_{\rm sq}\ge d_\to^2/(16\ln2)$（比特单位），换成纳特即得 $E_{\rm sq}(\rho_e)\ge\delta_g^2/[16(1/2+g)^2]$。[Faithful Squashed Entanglement，推论 1、式 (29) 及脚注 3](https://arxiv.org/abs/1010.1750v5)
+
+在 $m$ 条跨边中贪心选取匹配 $M$。每选择一条边，连同自身至多排除 $7$ 条边（两端度数至多为 $4$），故 $|M|\ge m/7$。压缩纠缠的纯态归一化给出 $E_{\rm sq}(A:B)=S(\rho_A)$。对互不重叠的跨边两端反复应用强超可加性，并利用剩余子系统的纠缠非负，得到
+
+$$
+S(\rho_A)\ge\sum_{e\in M}E_{\rm sq}(\rho_e)
+\ge\frac{\delta_g^2}{112(1/2+g)^2}\,m.
+$$
+
+这给出了统一的正下界常数 $c_g$。[Christandl 与 Winter，Squashed Entanglement，例 2 与命题 4](https://arxiv.org/abs/quant-ph/0308088v3)
+
+为求上界，沿上述一致有隙路径用准绝热延拓输运从 $\lvert0\rangle^{\otimes N}$ 出发的唯一基态。Van Acoleyen、Mariën 与 Verstraete 的式 (16)–(19) 将延拓生成元写成支撑在以站点 $v$ 为中心、整数半径 $r$ 的曼哈顿距离球上的项 $k_v(s,r)$ 之和。路径的局部项、导数、作用范围和谱隙均有一致界，故可选滤波器使 $\|k_v(s,r)\|\le F_g(r)$，其中 $F_g$ 以快于任意幂的速度衰减，且与 $s,L,v$ 无关。该支撑球至多有 $b_r=1+2r(r+1)$ 个站点，周期取模只会减少其基数。球连通，若同时遇到 $A,B$，便包含一条跨边。对每条这样的边，球心离其 $A$ 端点至多为 $r$，所以至多有 $mb_r$ 个球心需要计入半径 $r$ 的熵增率。完全在一侧的项无贡献。微小增量纠缠界（式 (2)）把每项的绝对熵增率控制在 $18b_r\log2\,F_g(r)$ 内。从乘积态的零熵沿 $s$ 积分，得到
+
+$$
+S(\rho_A)\le C_gm,\qquad C_g=18\log2\sum_{r\ge0}b_r^2F_g(r)<\infty.
+$$
+
+这里的求和收敛，因为 $b_r^2=O((1+r)^4)$。这一球计数直接处理任意形状的切口。[Van Acoleyen、Mariën 与 Verstraete，Entanglement rates and area laws，式 (2)、(16)–(19)](https://arxiv.org/abs/1304.5931v3)
+
+故对上面数字化的劳齐瓦片切口，取具有足够保护带的偶边长环面，在固定的充分小 $g>0$ 下有 $S(\rho_A)=\Theta(h^{-D_F})$。该哈密顿量严格平移不变，作用距离为 $1$，各项至多作用于两点，每点只有一个量子比特。其真两体系数图为度数四的最近邻图，而任一有跨边的切口熵为正，因此前面的对易障碍排除了两两对易的至多两点厄米项分解。这就给出了该非对易条件下的主项幂律量级。
+
 ::: {.problem #prob-ch39-p2e-fractal-horizon title="开放问题：皮索切投量子多体系统的劳齐分形视界纠缠标度"}
-**仍待解决（`OPEN`）。** 这些实现的熵是否有确定的首项系数？在上述相互作用距离上界 $R$ 固定、边长 $L>2R$ 的正方环面上，若严格平移不变、每点一个量子比特、基态唯一且每项至多作用于两点，而哈密顿量无法作这样的对易分解，能否得到同样的主项幂律或分形次主项？在 $0<\rho<(\sqrt5-1)/2$ 的强 $C$ 键填充以外，实际 Tribonacci 开链在其他填充、特别是半填充（$\mu=0$）时，空间纠缠如何标度？强 $C$ 键填充的区间熵上界见[附录 O.2.6](ch39-s05-s08-s06-open-chain-spectrum.md#sec-ch39-s05-s08-s06-open-chain-spectrum)。一般的 $K\ge4$ 非各向同性皮索接受窗能否产生这类标度？在指定空间切口后，还需哪些条件才能判定按欧氏线性尺度计的余维一面积律是否失效？
+**仍待解决（`OPEN`）。** 这些实现的熵是否有确定的首项系数？对于上述严格平移不变、每点一个量子比特、基态唯一的非对易两点模型，充分小的固定正耦合已给出主项幂律量级。其分形次主项是否存在，又如何确定？附录 O.2.6 给出强 $C$ 键填充的面积律上界，以及实际偶数 Tribonacci 开链半填充（$\mu=0$）的统一区间熵对数上界。[@rem-ch39-p2e-tribonacci-log-interval-entropy] 对每个固定阈值，在 $2n$ 个格点的半填充链中，中点熵超过该阈值的半链长 $n$ 占自然密度一，且对起点一致（[@rem-ch39-p2e-tribonacci-half-filled-interval]）。典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 典型首项系数由平稳矩确定。[@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] 它有闭式表达式吗？每个起点也都有无穷多个中点熵一致有界的半链长。[@rem-ch39-p2e-tribonacci-bounded-midpoints]其他填充的空间纠缠如何标度？一般的 $K\ge4$ 非各向同性皮索接受窗能否产生这类标度？在指定空间切口后，还需哪些条件才能判定按欧氏线性尺度计的余维一面积律是否失效？
 :::

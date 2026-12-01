@@ -344,7 +344,7 @@ $$
 H=\sqrt{\frac{1+R^2}{1+R^2x^2}},\qquad x=1-2p .
 $$
 
-Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split.
+Every interior split takes longer on the broken route. The symmetric split uniquely maximizes the ratio at $\sqrt{1+R^2}$, and the ratio tends to one toward either endpoint. A constant-speed planar clock gives ratio one at every split. For the symmetric split at $R=1$, fix the oriented endpoints and allow a single global rotation. The best maximum chord gap on the unit Hopf sphere is $\sqrt{2-\sqrt2}$ with order-preserving matching, and about $0.783349$ at equal clock times. `ARGUED` [Derivation and numerical replay](appendix-a-hopf-fiber-clocks.md#ou-s-arc-ordered-hopf-tracks)
 
 Let $\xi=(P_p-P_{1-p})/(P_p+P_{1-p})$ with both oriented unwrapped fluxes measured at the same gain. Substituting the complementary flux formula above gives $\xi=xH$. This phase ratio and one duration ratio recover
 
@@ -637,6 +637,12 @@ $$
 $$
 For the two flat transports alone, $L=4u$ on $0<u\le\pi/4$, raising the critical uncertainty to $\varepsilon_2(u)=\sin^2 u\sim u^2$. Instrument resolution can thus account for identical reported frame components on very small arcs. Distinguishing all three transports with this experiment requires a two-component uncertainty radius strictly below $\sin u\sin(u/2)$.
 
+`MODEL` How can a transport difference be resolved if the instrument’s phase origin moves between the two reversed preparations? Write $\theta=(1-2\lambda)h$ for the phase at first-leg length $h$. Both signed planar readings have radius $\sin b$. Allow the phase origins in the two preparations to differ by at most $\kappa$, with unknown mean origin. `ARGUED` If $L$ is the shortest angular separation between the ideal quotient phases $2\theta$ of two candidates, their raw planar error disks first allow identical reports at
+$$
+\varepsilon_*=\sin b\,\sin\!\left(\frac{(L-2\kappa)_+}{4}\right),\qquad (y)_+=\max(y,0).
+$$
+The quotient of either candidate can move by up to $\kappa$. Moving the two toward each other attains separation $(L-2\kappa)_+$. Fitting the mean origins and reporting the corresponding chord midpoints then attains the bound. For equal arcs $h=b=u\le\pi/3$, the least $L$ for the two flat transports and the Levi-Civita transport is $2u$. If $\kappa=cu$ with $0\le c<1$, the critical disk radius is asymptotic to $(1-c)u^2/2$. If $\kappa\ge u$, two candidates already permit identical ideal vector readings.
+
 ### When do one direct arc and two orthogonal legs transport the same frame? {#ou-native-direct-broken-frame-alias}
 
 `ARGUED` Compare the two routes in a triangle directly. In left coordinates let the leg increments be $g=e^{aU}$ and $h=e^{bV}$ with nonparallel unit imaginary axes $U,V$ and $0<a,b<\pi$. The direct short arc has increment $gh$ and angle $0<d<\pi$. Use the logarithm of each short arc to define real powers. For the bi-invariant connection $\nabla^\lambda$, the two full tangent-frame transports agree exactly when at least one of the following conditions holds:
@@ -666,65 +672,15 @@ At any fixed triangle in this family, finite resolution can still produce a fals
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-native-finite-frame-symmetry}
 
-`ARGUED` The single-triangle criterion above assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
-
-$$
-f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
-$$
-
-Each gate acts orthogonally and permutes the planes, so $f$ is gate-invariant. It vanishes on every tested arc. A finite union of proper planes cannot cover the sphere, so choose $c>0$ to give $\max f=M$ for any prescribed $M>1$.
-
-In the left translation frame, add the bilinear tensor $f(q)[X,Y]$ to the flat connection $\nabla^0$, obtaining $\nabla^f$. Each bilateral rotation acts on left coordinates by a single bracket-preserving rotation, so every native gate preserves this connection. The cross-product term preserves the metric and, since $[X,X]=0$, preserves every parametrized great-circle geodesic. Along each chosen arc the frame transport of $\nabla^f$ agrees pointwise with that of $\nabla^0$. Its curvature on left-invariant fields is
-
-$$
-R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
-$$
-
-At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
+The [finite-arc counterexample](appendix-a-native-gate-calibration-and-clocks.md#ou-app-native-finite-frame-symmetry) gives an analytic gate-invariant connection with arbitrarily large curvature.
 
 ### What do measurements throughout the sphere determine? {#ou-frame-spatial-curvature-control}
 
-`ARGUED` What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
-
-Take arbitrary orthonormal left-invariant fields $X,Y$ and put $Z=X\times Y$. Substitution in the curvature expression gives
-
-$$
-R^f(X,Y)Y=4f(1-f)X-2(Yf)Z .
-$$
-
-At a given point one infinitesimal orthogonal direction pair suffices to recover the in-plane component $K(q)=\langle R^f(X,Y)Y,X\rangle=4f(q)(1-f(q))$ from frame transport. If this component vanishes at every point, then $f(q)\in\{0,1\}$. Connectedness leaves precisely two global possibilities $f\equiv0,1$, and both give flat transport. This conclusion uses infinitesimal comparisons throughout the sphere.
-
-There is also a stability bound. Suppose $|K(q)|\leq\epsilon<1$ on the entire sphere. The function $f$ cannot cross $1/2$, where $K=1$, and continuity keeps the entire image on one side. Using $(2f-1)^2=1-K$ gives a single $j\in\{0,1\}$ such that
-
-$$
-\sup_q |f(q)-j|\leq \frac{1-\sqrt{1-\epsilon}}2 .
-$$
-
-The constant choice $f=(1-\sqrt{1-\epsilon})/2$ attains the bound. This estimate controls the connection coefficient. Its spatial derivatives also enter the transverse component of the frame rotation above.
-
-How can sampling at different basepoints yield a global bound? Assume $0\leq f\leq1$, let $L>0$ bound its Lipschitz constant in round angular distance, and denote by $\mu$ the average of $K=4f(1-f)$ in normalized spherical volume. A ball of radius $r\in[0,\pi]$ in the unit three-sphere has volume fraction $v(r)=(r-\sin r\cos r)/\pi$. If $f=1/2$ at some point, then $1/4\leq f\leq3/4$ throughout the ball of radius $r_0=\min(\pi,1/(4L))$ around it. Consequently $\mu\geq3v(r_0)/4$. A mean below this threshold forces the whole sphere onto the same side between the two flat branches.
-
-Choose the flat constant $j\in\{0,1\}$ on that side, and let $m=\max_q|f(q)-j|$. In a ball of radius $\min(\pi,m/(2L))$ about a maximizer, $|f-j|\geq m/2$, while $K\geq2|f-j|$. Thus
-
-$$
-\mu\geq m\,v\!\left(\min\!\left(\pi,\frac{m}{2L}\right)\right).
-$$
-
-For fixed $L$, the expansion $v(r)\sim2r^3/(3\pi)$ gives $m=O((L^3\mu)^{1/4})$ as $\mu\to0$. The fourth-root order can be attained. In a small geodesic ball use a fixed smooth radial bump of height $m$ and radius proportional to $m/L$, vanishing outside the ball. A bound on the slope of the normalized profile fixes the required Lipschitz constant. The bump has height at least $m/2$ on a central ball of fixed relative radius, so its mean curvature has order $m^4/L^3$. The bound uses the true spatial mean. Finite sampling also contributes uncertainty.
+The [global curvature estimate](appendix-a-native-gate-calibration-and-clocks.md#ou-app-spatial-curvature-control) uses measurements of the in-plane response throughout the sphere.
 
 ### Recovering spatial variation from one calibrated plane {#ou-frame-horizontal-recovery}
 
-`ARGUED` If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
-
-$$
-Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
-Yf=-\tfrac12\langle R^f(X,Y)Y,Z\rangle,\qquad
-Zf=\tfrac12\{X(Yf)-Y(Xf)\}.
-$$
-
-The first two identities follow from the curvature formula and the third from the bracket of the left-invariant fields. If a second smooth connection $\nabla^g$ gives the same operator on this one plane at every point, then all three directional derivatives of $f-g$ vanish. Hence $g=f+c$ for a constant $c$. The common in-plane component $K=4f(1-f)$ yields $c(1-2f-c)=0$. Thus these data uniquely determine every nonconstant $f$. A constant coefficient has precisely the ambiguity between $f$ and $1-f$, with the two coinciding at $f=1/2$.
-
-There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
+The [signed recovery formula](appendix-a-native-gate-calibration-and-clocks.md#ou-app-horizontal-curvature-recovery) determines every nonconstant coefficient function from one calibrated plane at all basepoints.
 
 [Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md).
 
@@ -790,7 +746,15 @@ If the instrument keeps the label of each zero height, a question arises across 
 
 How much can the two preparations differ if the measured distributions are only approximately equal? The first two scales are about $0.03537$ and $0.02378$. Between them choose $c=0.03$, set $h(t)=(t/c)^2\epsilon^2/((t-c)^2+\epsilon^2)$, and prepare the unit spin rotation $(1-h^2,2h,0,0)/(1+h^2)$ about a fixed axis. Its value and first derivative at zero scale agree with those of the identity preparation. Every sampled scale satisfies $|t_j-c|>1/200$. With $\epsilon=10^{-8}$, the total variation distance between the two output laws is less than $1.3\times10^{-21}$ for any six preset probes at any sampled height. At $c$, however, the scalar part of the spin rotation vanishes. Calibrate all six recombination phases to the bright port of the identity preparation. It gives six bright outcomes with probability one, while the other preparation gives them with probability $1/64$. Even for rational responses of degree four, the common calibration obtained from exact data can thus be highly sensitive to sampling error. [Error bound across all zero heights and a reading inside the gap](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7275078292)
 
-## 3.4.1.1.3.2 Closed gate words at fixed elapsed time {#calibration-ou-native-clock-loops}
+## 3.4.1.1.3.2 Gate words and closed loops at fixed elapsed time {#calibration-ou-native-clock-loops}
+
+`MODEL` Start at the signed unit spinor $1$. Join consecutive gate vertices by the shortest arcs of the round unit $S^3$, let each address take time $\tau>0$, and transport a tangent frame by the Levi-Civita connection along each arc. `ARGUED` Two words of two addresses already give the same final gate on every input and different transported frames at this preparation. In execution order take $W_+=(210,33)$ and $W_-=(39,14)$. Multiplying the left and right rotors in each word gives the same ordered pair $((1+i+j-k)/2,(1-i-j-k)/2)$, exactly the pair of address $6$. Their spinor vertices are $1\to k\to i$ and $1\to-k\to i$. Each path turns through a right angle, has length $\pi$, and takes $2\tau$. The endpoint overlap on each leg is zero, at which the logarithmic overlap clock diverges. For a single address with signs $\alpha,\beta$ the real part at this input is $(1+\alpha\cdot\beta)/4\ge-1/2$. Thus each single-address endpoint specifies a unique shortest arc, constant when the endpoint is $1$. Two is the shortest common word length exhibiting this transport ambiguity.
+
+On a quarter circle from unit $x$ to perpendicular unit $y$, parallel transport sends $y$ to $-x$ and fixes tangent vectors perpendicular to both. For the input tangent basis $(i,j,k)$, the final frames along $W_+,W_-$ are therefore $(-k,j,-1)$ and $(k,j,1)$, where $1$ is a tangent direction at the endpoint $i$. The relative rotation at $i$ is a half-turn about $j$. Address $6$ alone transports the basis to $(-1,j,k)$. Waiting for $\tau$ at the start before executing $6$ matches the two instruction times with one moving arc. Its transported frame differs from each broken-route frame by a quarter turn.
+
+For the Hopf map $H(q)=qi\bar q$, both words report $(i,-i,i)$ at the three gate vertices. At the midpoint of the first arc, $(1\pm k)/\sqrt2$ reports $\pm j$. At the midpoint of the second, $(i\pm k)/\sqrt2$ reports $\pm k$. Each projected route consists of two semicircles on the unit $S^2$. Along the first, spherical parallel transport sends $j$ to $-j$ and fixes $k$ for either sign. Along the second it fixes $j$ and sends $k$ to $-k$. The two closed Hopf routes consequently give the same half-turn on $T_iS^2$, even though the signed spinor paths give different maps on $T_1S^3$. [The bilateral gate alphabet and address convention](https://github.com/the-omega-institute/trureturing-books/blob/3e45b3cc242f0f2c425424298b18f21aeb958d8f/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+A second pair lies inside the finite domain of the logarithmic clock. `ARGUED` Execute $(7,66)$ or $(13,42)$ from $1$. Both implement address $3$ on all inputs. In coordinates $(1,i,j,k)$ the two middle vertices are $(1,-1,1,-1)/2$ and $(1,1,-1,-1)/2$, and the common endpoint is $(1,1,1,-1)/2$. In each triangle all three pairwise inner products are $1/2$. Each moving route has length $2\pi/3$ and elapsed logarithmic time $2K\log 2$, and each interior corner has cosine $1/3$ by the spherical cosine rule. For each successive pair of vertices $x,y$, parallel transport of a tangent vector $v$ is $P_{xy}v=v-(v\cdot y)(x+y)/(1+x\cdot y)$. Applying the formula twice sends $i$ to $(-1,15,-7,7)/18$ and $(-11,13,3,5)/18$, respectively. Extending the calculation to $(i,j,k)$ gives $\sum_{v=i,j,k} P_+v\cdot P_-v=175/81$, so the relative rotation has cosine $47/81$. This equal-time example has acute sides and an explicitly nonorthogonal corner.
 
 `ARGUED` Reading the intermediate instructions can change a Hopf phase even when a whole word acts as the identity. Use gate $30$, with left rotor $L=(1+i+j+k)/2$ and right rotor $\bar L$, so it sends $q$ to $LqL$. Three repetitions restore every input since $L^3=-1$. At input $q=1$ put $u=(i+j+k)/\sqrt3$. The gate visits $1,L^2,L^4,1$ in order, advancing each time through the short arc of angle $2\pi/3$ on the oriented great circle $e^{tu}$. Along that circle the reference Hopf connection reads $\langle u,i\rangle\,dt=dt/\sqrt3$. One full word has
 
@@ -895,6 +859,8 @@ The two right trigrams for the same oriented axis differ by a constant rotation 
 
 More generally take a double traversal of a circular latitude with a prescribed $-1<c<1$ and scan its center. On a spherical harmonic of degree $\ell$, the cap integral multiplies that component by $2\pi\int_c^1P_\ell(u)\,du$; this follows by rotation symmetry and evaluating a zonal harmonic about its pole. Here $P_\ell$ is the Legendre polynomial. For $\ell\geq1$ integration of its differential equation gives $(1-c^2)P'_\ell(c)/[\ell(\ell+1)]$ for the integral without $2\pi$. Consequently a harmonic is invisible precisely when $P'_\ell(c)=0$. At a hemisphere all positive even degrees disappear: an arbitrarily small multiple of $P_2(n\cdot i)$ added to the unit multiplier gives the same phases at every center. The native height $1/\sqrt3$ sees this mode. Outside a countable set of heights all degree multipliers are nonzero, so one exact continuous scan determines a smooth curvature and hence the connection up to gauge. This statement uses additional frame and latitude controls for the general scan. [NIST spherical harmonic addition formula](https://dlmf.nist.gov/14.30#E9)
 
+Use the native cap height $h=1/\sqrt3$ and the cap-phase formula above at four centers $e_3,e_1,u_+,u_-$, where $e_1,e_3$ are orthogonal unit vectors and $u_\pm=(5e_3\pm2e_1)/\sqrt{29}$. For this example take the curvature multiplier to be $\kappa(n)=1+Q(n)+aP_4(n\cdot e_3)$, with an unknown degree-two spherical harmonic $Q$ and $a$ equal to $0$ or $1/4$. Write the directly observed circle phase as $Z(p)=\exp(iM_h\kappa(p))$. The product $Z(e_3)^{50}Z(e_1)^8/[Z(u_+)Z(u_-)]^{29}$ cancels the constant and quadratic terms. Its principal arguments for the two preparations are $0$ and $-875\pi/(1044\sqrt3)$, respectively. If each of the four readings has angular error at most $\varepsilon$ radians along the shortest arc, the product has angular error at most $116\varepsilon$. The product error arcs for the two preparations are disjoint when $\varepsilon<875\pi/(242208\sqrt3)$. [NIST spherical harmonic addition formula](https://dlmf.nist.gov/14.30#E9)
+
 Exact recovery from a cap scan has a measurable noise cost. Subtract the known mean-curvature signal and write $f=\kappa-1$. Allow all cap heights as well as all centers and observe the real lifts $M_cf$. On scan data use squared norm $\int_{-1}^1\|M_cf\|_{L^2(S^2)}^2\,dc/(1-c^2)$. It is finite for smooth mean-zero curvature because both limiting caps have zero signal. On each harmonic degree $\ell\geq1$ the scan multiplies the input norm by the exact factor
 
 $$
@@ -913,7 +879,7 @@ Continue with [the spherical clock law](ch03-s04-s02-four-leg-orthogonal-routes.
 
 A labeled gate can turn the Clifford-torus split of §38.18 of *Quantum Geometry* into a probe of the hidden spinor. For a unit quaternion $q$ let $R_q$ act on imaginary quaternions by conjugation. The signed imbalance between the two solid tori is $2\kappa_+(q)-1=i\cdot R_q i$. A setting $q\mapsto a q\bar b$ gives the reading $(R_a^{-1}i)\cdot R_q(R_b^{-1}i)$. For a single hexagram each of the two probe axes runs independently through $\pm j,\pm k$. All single-gate settings therefore give the four entries of the transverse submatrix of $R_q$, with known signs. These readings leave a real ambiguity. The trigrams $u_{+++}$ and $u_{+--}$ have the same transverse submatrix and are distinct even up to sign.
 
-If each setting may apply two labeled gates to a fresh copy of the same input, either probe axis can be any of $\pm i,\pm j,\pm k$. This follows by composing the inverse trigram axis permutations twice, with independent choices on the two sides. The signed readings can now recover all nine matrix entries and hence $q$ up to sign. For the preceding ambiguous pair, applying code $30030$ followed by $2310$ gives imbalances $+1$ and $-1$. Two gates per setting are sufficient and one per setting is insufficient for this detector. This experiment requires known gate labels, preparation of repeat copies, and measurement of the signed continuous imbalance.
+If each setting may apply two labeled gates to a fresh copy of the same input, either probe axis can be any of $\pm i,\pm j,\pm k$. This follows by composing the inverse trigram axis permutations twice, with independent choices on the two sides. The signed readings can now recover all nine matrix entries and hence $q$ up to sign. For the preceding ambiguous pair, applying code $30030$ followed by $2310$ gives imbalances $+1$ and $-1$. Two gates per setting are sufficient and one per setting is insufficient for this detector. This experiment requires known gate labels, preparation of repeat copies, and measurement of the signed continuous imbalance. A separate experiment uses a probe spin and draws a gate address $(a,b)$ uniformly. Only the right trigram acts on this spin, by conjugation $R_b$. Measure along $i$, transport by $R_b$, then measure along a transverse axis $n$, discarding both signs. If the input is rotated by $R_b^{-1}$ before the first measurement, the final state averaged over gate labels retains half the polarization along $n$. Omitting the input rotation gives zero mean polarization. [Unread states, gate labels and reference spins](appendix-a-native-gate-calibration-and-clocks.md#ou-unread-spin-input-registration)
 
 **Six fixed coordinate readings suffice and five leave a collision.** Each setting here applies two labeled gates to a fresh copy of the same spinor and reads one signed imbalance. After correcting the known sign, each setting reads an entry of $R_q$. Read the two columns indexed by $j,k$. Their cross product gives the column indexed by $i$ because $R_q$ preserves orientation. For a lower bound, any five settings omit at least four cells. Among four cells there must be two in different rows and columns. Indeed, a set with every pair sharing a row or column is contained in one row or one column. Complete the two omitted cells to a permutation matrix and choose signs on its three nonzero entries for determinant $+1$. Reversing the signs in those two omitted cells preserves the determinant and every recorded entry. These are two distinct rotations and therefore two distinguishable spinors when compared up to sign.
 

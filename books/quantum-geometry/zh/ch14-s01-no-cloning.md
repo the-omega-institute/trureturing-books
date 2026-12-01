@@ -136,7 +136,17 @@ $$
 
 [Unique.lean](https://github.com/JD-Jones-ASES/qubit-cloning-lean/blob/f619a52e67849f80205127e3ba7877f7f7658e50/QubitCloning/Unique.lean) 的 `isGreatest_cloning_fidelity_internal` 还包含可达性：在“存在有限 Kraus 保迹信道，使每个单位输入都满足 $t\le F_1$ 且 $t\le F_2$”的所有实数 $t$ 中，$5/6$ 是最大元。其构造给出两算子的 Bužek–Hillery 信道，对所有单位输入都有 $F_1=F_2=5/6$；因此这里的 $5/6$ 是达到的共同保证，而非仅有上界。
 
-**验证边界。** 这份外部源码使用 Lean `4.35.0-rc2` 与 mathlib [`06535612`](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55)，本书所钉 trureturing 使用 Lean `4.35.0` 与 mathlib [`56a00585`](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679)。上述外部证明尚未移植、编译或冻结到本书所用的 trureturing 版本中；此处引用其明确陈述与证明源码，不主张本书工具链已独立完成内核复核。下文 [@thm-cloning-machine-spectrum] 的本地形式化范围仍是所定义机器约化态的谱与熵；克隆等距及三个边缘态的文献说明保持各自的适用边界。
+**双端口误差的手工推导。** 在两条几何路线上，若各端口应交付经已知旋子输运的完整自旋，观察者可先在两端各自撤去该旋转。此时联合信道要针对同一个未知输入，同时提供两个输出。允许两端有不同精度，以未减半的 diamond 范数记各自的通道误差预算 $\delta_A,\delta_B$。在两预算均介于 $0$ 与 $3/2$ 时，可以同时达到它们的条件为
+
+$$
+\delta_A+\delta_B+\sqrt{\delta_A\delta_B}\ge 3/2.
+$$
+
+两端采用相同精度时最小误差都是 $1/2$。若要求一端理想，另一端最小误差就是恒等与完全退极化通道的距离 $3/2$。
+
+把输入与参考自旋制成 Bell 对，可直接看见这个下界。记 $P_A,P_B$ 为分别检查参考与端口 $A,B$ 是否同处标准 Bell 态的投影。收缩 Bell 向量得到 $\|P_AP_B\|=1/2$，两个投影像之间的最小射影角为 $\pi/3$。设 $p_i$ 为第 $i$ 项 Bell 检查的通过率；由同一个纯化输出分别投向这两个像，两个射影角之和至少为 $\pi/3$。又有 $2(1-p_i)\le\delta_i$，故 $\arcsin\sqrt{\delta_A/2}+\arcsin\sqrt{\delta_B/2}\ge\pi/3$。取余弦即得所列界。对非负 $\alpha,\beta$ 满足 $\alpha^2+\alpha\beta+\beta^2=1$，等距映射 $|\psi\rangle\mapsto\alpha|\psi\rangle_A|\Phi\rangle_{BE}+\beta|\psi\rangle_B|\Phi\rangle_{AE}$ 达到边界，$\Phi$ 为归一 Bell 态。其两个边际分别掺入 $\beta^2$ 和 $\alpha^2$ 比例的完全混合态。这里比较的是同一输入上的两个同时输出端口。[两端口误差与有理数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7287926813)
+
+**验证边界。** 前文的纯态保真度结果来自外部 Lean 源码。双端口的 diamond 范数界由上面的手工推导给出。外部源码使用 Lean `4.35.0-rc2` 与 mathlib [`06535612`](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55)，本书所钉 trureturing 使用 Lean `4.35.0` 与 mathlib [`56a00585`](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679)。上述外部证明尚未移植、编译或冻结到本书所用的 trureturing 版本中；此处引用其明确陈述与证明源码，不主张本书工具链已独立完成内核复核。下文 [@thm-cloning-machine-spectrum] 的本地形式化范围仍是所定义机器约化态的谱与熵；克隆等距及三个边缘态的文献说明保持各自的适用边界。
 :::
 
 Lean 模块 `D5/S3/Quantum/CloningMachine` 直接把这一候选机器约化态矩阵定义出来，并证明它的谱与输入无关。

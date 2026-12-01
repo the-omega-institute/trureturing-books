@@ -28,6 +28,147 @@ $$
 
 If two words close, each unit axis maps to itself up to sign. Their inner product is $-1/3$, so its invariance forces the two signs to agree. Two positive signs give the identity rotation. Two negative signs give a half-turn about the common normal. For the first two axes take the normal $(0,1,-1)/\sqrt2$. The formula above gives return distance $\sqrt2$ on the third circuit at every unit input for this half-turn. If all three words close, the three independent axes must carry the same sign. Taking all signs negative would give determinant $-1$, so $R$ is the identity and $u=\pm1$. All gates then act as originally calibrated. Any two distinct body diagonals admit the half-turn just described, making three tests minimal within this family of four-gate commutators. The conclusion assumes the same left multiplication throughout the negative component and a full signed return reading.
 
+Why does a single slope determine the first angle of coincidence? Use the chapter’s prepared orthonormal pair $u=(2,-6,-5,-4)/9$, $v=(5,6,-2,-4)/9$. For two distinct addresses put $A=1-\langle H_su,H_tu\rangle$ and $B=\langle H_su,H_tv\rangle$. At tilt $E$ their reading is $(1-A)\cos E+B\sin E$, while equal addresses give $\cos E$. Comparing a family of such channels brings the largest transverse response per unit loss into view.
+
+::: {.theorem #thm-ou-ch03-angular-collision-threshold title="Collision threshold for signed angular readings" lean="D5/S3/Geometry/AngularReadouts/AngularCollisionThreshold.collision_threshold"}
+For an arbitrary index family, let $A_i>0$ and $B_i$ be real, and suppose the ratios $B_i/A_i$ have a real least upper bound $S$. Write $\theta(s)=\pi/2-\arctan s$ and $D_i(E)=(1-A_i)\cos E+B_i\sin E$. On $0\le E\le\pi$, the inequality $D_i(E)<\cos E$ holds exactly when $E<\theta(B_i/A_i)$, and equality holds exactly at $E=\theta(B_i/A_i)$. The set of angles at which any index gives equality has infimum $\alpha=\theta(S)$. Index $i$ gives equality at $\alpha$ exactly when $B_i/A_i=S$. If no index attains $S$, every reading at $\alpha$ is strictly below the reference, and for each $\epsilon>0$ an actual collision angle lies in $(\alpha,\alpha+\epsilon)$. If $S>0$, then $\alpha=\arctan(1/S)$.
+:::
+
+::: proof
+Multiplying $D_i(E)-\cos E$ by the positive factor $\cos(\arctan(B_i/A_i))$ gives $A_i\sin(E-\theta(B_i/A_i))$. The angle difference lies in $(-\pi,\pi)$, where its sine has the same sign. The continuous, strictly decreasing function $\theta$ takes the supremum of the slopes to the infimum of the collision angles. The full proof is checked by the Lean kernel.
+:::
+
+For these gates, an exact enumeration of the $4032$ ordered pairs of distinct addresses gives $S=6$, attained by ten pairs. Index the six-sign strings from $0$ to $63$ in lexicographic order with minus first, so $0$ is all minus and $63$ all plus. The pair $(0,63)$ has $A=1/27$ and $B=2/9$, so it collides at $\arctan(1/6)$. [Integer enumeration and witness](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293636363)
+
+<a id="ou-native-cycle-rh-loss"></a>
+
+## RH mean comparison for the finite native cycle
+
+One resettable native input already compares identity with the native conjugation cycle. Does the actual-zero response preserve a positive mean gap, and how much variance does finite-ensemble loss control? The following is a `written deduction / ARGUED`. Use [the response $R_Q$ in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock), with its full normalization, $Q\ge4096$ including $Q=\infty$, and all secant slopes in $[c,3c]$, where $c=gA_2/(2d^2MS)>0$. Signed zero occurrences, with multiplicity, follow the full Poisson law. Scores outside the cutoff are zero and the denominator remains the full-spectrum $MS$, without conditioning on the cutoff.
+
+Classical RH is a proved input: Levent Alpöge's [frozen theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) puts the actual nontrivial zeros on real part $1/2$, with official axiom record `{Classical.choice, Quot.sound, propext}`. The main text's explicit formula, background, and cutoff estimates provide the secant interface used here. The finite-group and variance deductions below add no Lean verification or strict Omega `axioms=[]` record. Rational preparation nodes do not make the spectral probabilities or $R_Q$ means rational.
+
+### Endpoint loss for both preparations and all equality cases
+
+The [six-direction joint law](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#ch38-native-cycle-finite-loss) uses $H_i(q)=qi\bar q$ and $C(q)=u q\bar u$, $u=(1+i+j+k)/2$. Uniform twelve-projective-state and uniform sixty-four-address preparation are different laws. Put $p=1/3$ or $1/2$, respectively. The scalar $x=H_i(q)\cdot i$ has masses $p/2,1-p,p/2$ at $-1,0,1$. The pair $(x,x(Cq))$ has mass $p/4$ at each of the four endpoint pairs $(\pm1,\pm1)$ and remaining mass $1-p$ at $(0,0)$.
+
+First take any real function $R$ with finite values at these three points. Set
+
+$$
+s=R(0)-R(-1),\quad t=R(1)-R(0),\quad
+\Delta=s+t,\quad h=t-s.
+$$
+
+After subtracting $R(0)$, the readings are $-s,0,t$, with mean $ph/2$ and second moment $p(s^2+t^2)/2$. Only the two opposite-sign endpoint pairs contribute to the loss, so
+
+$$
+D_p^2=\frac{p\Delta^2}{2},\qquad
+V_p=\frac{p\Delta^2}{4}+\frac{p(1-p)h^2}{4}
+=\frac{D_p^2}{2}+\frac{p(1-p)h^2}{4}.
+$$
+
+Thus twelve points give $D_{12}^2=\Delta^2/6$ and $V_{12}=\Delta^2/12+h^2/18$; sixty-four addresses give $D_{64}^2=\Delta^2/4$ and $V_{64}=\Delta^2/8+h^2/16$. Without secant restrictions, $D_p=0$ exactly when $R(1)=R(-1)$, and $V_p=0$ exactly when all three values agree. These statements do not control values between the nodes. If $\Delta=0$ but $h\ne0$, variance is still positive.
+
+Suppose every secant slope of $R$ on $[-1,1]$ lies in $[a,b]$, with $0<a\le b$. Then $s,t\in[a,b]$ and
+
+$$
+\frac{|t-s|}{t+s}\le\frac{b-a}{b+a},\qquad
+\frac12D_p^2\le V_p\le
+\left[\frac12+\frac{1-p}{2}\left(\frac{b-a}{b+a}\right)^2\right]D_p^2.
+$$
+
+The lower bound is equality exactly when $s=t$. For $a<b$, the upper bound is equality exactly when $(s,t)=(a,b)$ or $(b,a)$. For necessity, on $t\ge s$ the ratio $(t-s)/(t+s)$ increases with $t$ and decreases with $s$; the other half is symmetric. When an endpoint secant attains $a$, the function $R(x)-ax$ is nondecreasing with equal endpoints on that half-interval and hence constant throughout it. Apply the same argument to $bx-R(x)$ for an attained upper slope. Thus upper equality means precisely that $R$ is affine on the two half-intervals with slopes $a,b$ in either order. The loss range is $a\sqrt{2p}\le D_p\le b\sqrt{2p}$, with endpoint equality precisely when $R$ is affine on all of $[-1,1]$ with slope $a$ or $b$, respectively. If $a=b$, the whole class consists of affine functions of that slope, and both variance constants equal $1/2$.
+
+For the actual $R=R_Q$, take $a=c,b=3c$ to obtain
+
+$$
+\begin{aligned}
+&2c\le\Delta_Q\le6c,\\
+&\frac12D_{12}^2\le V_{12}\le\frac7{12}D_{12}^2,
+\qquad c\sqrt{2/3}\le D_{12}\le3c\sqrt{2/3},\\
+&\frac12D_{64}^2\le V_{64}\le\frac9{16}D_{64}^2,
+\qquad c\le D_{64}\le3c.
+\end{aligned}
+$$
+
+Every constant is sharp for the stated secant class: a continuous piecewise affine function with slopes $c,3c$ on the two halves attains each upper variance bound, and constant slope $c$ or $3c$ attains the loss endpoints. For the actual analytic response $R_Q$ we use the bounds without asserting attainment of these class extrema or treating it as a band-limited affine function. At the boundary $a=0<b$, the variance upper bound still holds for $D_p>0$; monotonicity makes $D_p=0$ force constancy on the interval. If $a=b=0$, both quantities vanish and their ratio is undefined.
+
+### A conservative rational gain without a zero table
+
+The main text normalizes with $L=\log2$, $g=\log(3/2)/16$, $d=6g$, $Y=16\pi/L$, $A_2=L/\sqrt2$, and $M=1/4+2Y^2+8/d^2$. The full-spectrum mass identity is $S=2+\gamma_{\rm E}-\log(4\pi)$; see [the Poisson mass in the same chapter](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery), where the letter $M$ denotes the present $S$. Only elementary strict bounds are needed below.
+
+In $\log((1+z)/(1-z))=2\sum_{n\ge0}z^{2n+1}/(2n+1)$, substitute $z=1/5,1/3$ to get $\log(3/2)>2/5$ and $L>2/3$. The integral $\int_1^{3/2}dt/t<1/2$ supplies the upper bound. Together with $\sqrt2<3/2$ and $\pi<22/7$, these give
+
+$$
+\frac1{40}<g<\frac1{32},\qquad
+A_2>\frac49,\qquad Y<\frac{528}{7}<76,
+\qquad M<\frac14+2\cdot76^2+\frac{3200}{9}
+=\frac{428681}{36}<12000.
+$$
+
+Positive full-spectrum mass gives $S>0$. Comparing harmonic sums with their integrals gives $\gamma_{\rm E}<1$; $e<3$ and $\pi>3$ give $e^2<9<4\pi$, hence $\log(4\pi)>2$ and $S<1$. Therefore
+
+$$
+c=\frac{A_2}{72gMS}
+>\frac{4/9}{72(1/32)12000}
+=\frac1{60750}>c_*:=\frac1{100000}.
+$$
+
+This conservative rational bound uses the full normalization and is uniform for $Q\ge4096$. It follows from the main text's secant constant, which already includes the cutoff error. It is not an instrument precision obtained by executing spectral sampling.
+
+### The strict error boundary at one fixed input
+
+`MODEL` Retain preparation labels, or reset to known input $q=i$ before each report, using one oriented reference axis and the same score law. Identity and $C$ have ideal scalar inputs $+1,-1$, candidate means $R_Q(1),R_Q(-1)$, and distance $\Delta_Q\ge2c$. Closed absolute-error balls of radius $\varepsilon$ around the two candidate means are disjoint exactly when $2\varepsilon<\Delta_Q$; at equality they share their midpoint. Thus $\varepsilon<c$ is a uniform sharp sufficient radius over the secant class, while $\varepsilon<c_*$ is a conservative choice requiring no zero table. This error is the radius of each candidate mean report. If a difference of two reports is used, its error must instead be added by the triangle inequality.
+
+For mean vectors retaining all preparation labels, use $\|z\|_{2,\mu}^2=\sum_q\mu(q)z_q^2$. The candidate distance is $D_{12}$ or $D_{64}$ above, so the exact conditions for equal-radius candidate balls are $\varepsilon<\Delta_Q/(2\sqrt6)$ and $\varepsilon<\Delta_Q/4$, respectively. Uniform sufficient conditions are $\varepsilon<c/\sqrt6$ and $\varepsilon<c/2$, with boundaries attained by an affine response of slope $c$ and midpoint reports. These are candidate-ball conditions, distinct from a protocol comparing zero residual with nonzero residual.
+
+Input calibration has a separate budget. If each candidate's actual scalar input differs from its ideal input by at most $\eta\in[0,1]$, the actual input stays in $[-2,2]$. If additional score-mean error is at most $\epsilon\ge0$, the $3c$-Lipschitz bound gives total radius at most $\epsilon+3c\eta$. A sufficient budget at the fixed input is $\epsilon+3c\eta<c$; the more conservative $\epsilon+3c\eta<c_*$ also suffices. For vectors, bound the additional error in the same weighted RMS norm and control input error at every label; replace the right side by $c/\sqrt6$ or $c/2$, respectively. This is a sufficient budget, not the exact input-error limit of the particular $R_Q$.
+
+Both uniform twelve-point and uniform sixty-four-address preparation are preserved by $C$. For any common output readout kernel, erasing preparation labels gives exactly the same full output law under identity and $C$. Positive ensemble loss therefore does not imply discrimination from unlabelled pooled samples. The two candidate mean reports at fixed $q=i$ already consume the existing mean-report contract, with no new twelve- or sixty-four-setting sampling schedule. Actual preparation, reset, frame, signed lag control, score law, and achieved errors still require model or experimental premises. The mathematical gap does not establish continuum gravitational dynamics or physical unification.
+
+### Three-label score thresholds across the projective seam {#ou-wrapped-fold-algebraic-score}
+
+**Hand derivation.** Use the [phase bands and native comparators in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin). Set $F=(\pi-D-\eta)/2$. When $F\le\epsilon<u$, it suffices to check the three-label reports $\theta\in T=[\pi-D-\epsilon,\eta+\epsilon]$ and their reflections. The three physical phase intervals are
+$$
+I_0=[\max(-\eta,\theta-\epsilon),\eta],\qquad
+I_+=[u,\min(D,\theta+\epsilon)],\qquad
+I_-=[-D,\min(-u,\theta+\epsilon-\pi)].
+$$
+A report shared by just the two folds has normalized half-gap at least $b\sin u$ with the sine comparator. An ordinary direct–fold overlap has half-gap $H_{\rm df}$ from the nearest phases $\eta,u$. The wrapped three-label reports also admit this pair, so their optimum is at most $H_{\rm df}<b\sin u$.
+
+At fixed $\theta$, the slope $d$ maps each phase interval to a score interval. For each score order take the smaller of the two adjacent gaps and maximize over the slope diamond. Denote half the resulting gap by $H(\theta)$. Sine gives a positive gap, so a maximizing slope can lie on the boundary. Write each edge as $d=(\sigma_x a(1-s),\sigma_y bs)$ for $0\le s\le1$ and $\sigma_x,\sigma_y=\pm1$. Put $\rho(s)=\sqrt{a^2(1-s)^2+b^2s^2}$.
+
+For a short arc with unit endpoints $P,Q$, a nonzero direction $z$ lies in the arc when $\det(P,z)\ge0$, $\det(z,Q)\ge0$ and $(P+Q)\cdot z\ge0$. The last test also handles $P=Q$. Each upper score endpoint is therefore the maximum of the two endpoint scores and $\rho(s)$ when $d$ passes the direction test. For the lower endpoint use the minimum and include $-\rho(s)$ when $-d$ passes.
+
+For one report the direction tests and endpoint score comparisons split $s$ at linear breakpoints. On each piece the adjacent gaps have the form $A+Bs+C\rho(s)$. Evaluating the smaller gap at segment endpoints, branch crossings and stationary points gives $H(\theta)$. Crossing and stationary equations reduce to at most quadratic equations after squaring, with candidate roots checked in the original equations. When $\epsilon=F$, $T$ is a point and these steps give the exact threshold.
+
+To cover all of $T$, split at changes of clipping and set $w=\tan(\theta/2)$. After clearing positive denominators, the direction, gap and radius conditions are polynomial. For each report $w$ require a slope on some edge and a score order whose eligible endpoint and extremal scores give adjacent intervals at least $2h$ apart. With real algebraic sines and cosines for the endpoints and shifts, real quantifier elimination finds the largest such $h$. This equals $H_*=\min_T H(\theta)$. Continuous interval endpoints give an attained minimum. The exact score condition is $\delta<D_QH_*$, with a shared score at equality in a worst report.
+
+For instance take $\eta=\pi/12$, $m=M=5\pi/12$, and $\epsilon=F=5\pi/24$. In units of the same $D_Q$, the optimal half-gap is about $0.08342298$, and the sine comparator gives about $0.07590079$. The maximizing slope uses both components. [Piecewise equations, quantifier elimination and the closed example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303318792)
+
+### Bounding the score threshold with a finite report grid and zero cutoff {#ou-wrapped-fold-margin-certificate}
+
+**Hand derivation.** Under the short-arc conditions above, $T$ and all phase intervals are nonempty. Take a finite grid in $T$ with covering radius $r$. Compute each grid value of $H(\theta)$ within error $e$ and write $\widehat H$ for the smallest computed value. Then
+$$
+H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
+H_{\rm hi}=\widehat H+e.
+$$
+Moving the report angle by $t$ moves each phase interval endpoint by at most $t$. Clamp an original phase to the new closed interval. The two unit phase vectors have chord distance at most $2\sin(t/2)$. Each slope has Euclidean norm at most $a$, so every upper or lower score endpoint changes by at most $2a\sin(t/2)$. Each adjacent half-gap has the same bound, which is preserved when optimizing over score orders and slopes. For a uniform grid containing both ends, $r$ is half the mesh spacing. A singleton interval has $r=0$.
+
+In the [same triangular-window experiment](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin), let $D_Q=R_Q(2)-R_Q(-2)$, and let $D_\infty$ denote the same difference using all zeros. The window constants $M,S,d,g$ are positive. Set readings at $|\gamma|>Q$ to zero, using the original sampling distribution and the same normalization $MS$. The real part of every nontrivial zero is $1/2$ by the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). For $Q\ge4096$ and $Q>Y$, partial summation with the positive-ordinate count $N_+(t)\le t\log t$ gives $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$. The product of the two squared sinc windows is at most $16/(d^2g^2|\gamma-Y|^4)$. Count both signs of the ordinates and bound the absolute difference of the two endpoint cosines by $2$ to obtain
+$$
+|D_\infty-D_Q|\le E_Q=
+\frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
+\left(\frac{\log Q}{3}+\frac19\right).
+$$
+This bound applies to the two fixed lags and is of order $O(\log Q/Q^3)$.
+
+Let $c>0$ be the established lower secant slope for this experiment. The full-spectrum threshold $D_\infty H_*$ lies in
+$$
+[\max(4c,D_Q-E_Q)H_{\rm lo},\ (D_Q+E_Q)H_{\rm hi}].
+$$
+The truncated threshold lies in $[D_QH_{\rm lo},D_QH_{\rm hi}]$. A score error strictly below the corresponding lower endpoint allows classification for all admissible reports. At or above the upper endpoint a shared report and score are possible. [Derivation of the grid and fixed-lag tail bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
+
 ## Finite-precision return tests
 
 `ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,
@@ -112,6 +253,8 @@ This quadratic form comes from restricting $cI+(1-c)nn^\mathsf T$ to the chosen 
 
 Suppose each reported unsigned magnitude differs from its true value by at most $\delta$. Clipping each report to $[0,1]$ and squaring gives sample errors of at most $2\delta$. For nodes $u_k=2\pi k/5$ the interpolation weights are $L_k(u)=(1+2\cos(u-u_k)+2\cos(2(u-u_k)))/5$. Orthogonality of the fifth roots of unity gives $\sum_k L_k(u)^2=1$, hence $\sum_k|L_k(u)|\le\sqrt5$. Both the uniform reconstruction error and the error in the minimum over the two circles are at most $2\sqrt5\,\delta$. When $\delta<a^2/(4\sqrt5)$, a reconstructed minimum above $a^2/2$ identifies $a$, and one below it identifies $b$. If the prepared unit vector $w$ deviates from the prescribed ray by $\min_{s=\pm1}\|w-sv\|\le\eta$, norm preservation by $Q$ gives $|q(w)-q(v)|\le2\eta$. The same test then uses $\delta+2\eta$ in the error condition, with $\delta$ measured relative to the prepared ray.
 
+`ARGUED` A pair of explicit axes gives equal magnitudes throughout an entire measurement plane. Take that plane as $xy$. At $c=a$ choose an axis whose projection points along $x$ and has squared length $s_a=1/[2(1-a)]$. At $c=b$ point the projection along $y$ with squared length $s_b=1/[2(1-b)]$. Both lie in $(0,1)$ since $a<1/2$ and $b<0$. Normal components $\sqrt{1-s_a}$ and $\sqrt{1-s_b}$ complete the unit axes. For any planar unit vector $(x,y,0)$ the signed readings are $q_a=a+x^2/2$ and $q_b=b+y^2/2=-a-x^2/2$, using $a+b=-1/2$. Thus any number of unsigned measurements confined to one plane admits this ambiguity, even when each new ray in the plane is chosen from previous readings.
+
 `ARGUED` In the model that recalibrates the negative component by one left multiplication, adding the fourth body diagonal gives an error bound at arbitrary rotation angles. Add the word $(78,462,385,65)$ to the three four-gate circuits above. For each word measure the return chord $d_j$ on any known signed unit spinor, and put $E^2=\sum_{j=1}^4 d_j^2/4$. Write $0\le\beta\le\pi$ for the spatial rotation angle of the frame and $t=1-\cos\beta$. Then
 
 $$
@@ -150,7 +293,29 @@ $$
 
 Start with the $(t,x)$ rectangle $[0,2]\times[0,1]$. Discard a rectangle if the range of $1-t(1-x)$ misses $[-1/3,1/3]$. On the remaining rectangles bound $K$ below by lower endpoints of its positive terms, using upper endpoints of the positive factors under the radical and rounding the square root up to a multiple of $10^{-7}$. For $2x(1-x)$ take the smaller endpoint value. Substitute the lower bound for $K$ in $E_i^2$. Concavity in $t$ leaves just the two endpoints to check. If the lower bound does not yet exceed $16/21$, bisect both coordinates. All $39$ retained terminal rectangles have lower bound greater than $16/21$.
 
+### Rational axis denominators and frame resolution {#ou-rational-quarter-turn-resolution}
+
+`CERT` In the [spatial quarter-turn experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-rational-quarter-turn-parity), let the target $T$ be one positive quarter turn about $k=e_3$. Turn first about $a=A/d$ and then about $b=B/e$. Let $\delta\in[0,\pi]$ be the principal angle of $T^{\mathsf T}R_bR_a$, measured in radians. The height of an axis is the least positive common denominator of its coordinates, so $(A,d)$ and $(B,e)$ are primitive integer tuples. For $29\le H\le41$, the minimum of $\sin^2(\delta/2)$ over all ordered pairs of axes of individual height at most $H$ is $1/1682$. To see the attaining value by hand, take $A=(-6,-2,3)$, $d=7$, $B=(11,24,12)$, and $e=29$. The Hamilton product $(e,B)(d,A)=(281,-1,5,293)$ is made unit by dividing by $2de$. Comparing with the target unit spinor $(1,0,0,1)/\sqrt2$ gives $\sin^2(\delta/2)=1-(281+293)^2/(8d^2e^2)=1/1682$, or $\delta\approx2.79436^\circ$. Allow each report to be any frame within $r$ radians of the true frame in $\mathrm{SO}(3)$. In this range of $H$, the target $T$ can be distinguished with certainty from every admissible two-beat output if and only if $2r<2\arcsin(1/\sqrt{1682})$. At equality the midpoint of a shortest path can be reported for either frame.
+
+Enumerating primitive integer sphere points with $d\le41$ gives $2{,}886$ oriented axes. For each of the $8{,}328{,}996$ ordered pairs, compare $1-M^2/(8d^2e^2)$, where $M=de-A\cdot B+eA_z+dB_z+(B\times A)_z$. Assign each pair to height $\max(d,e)$ to recover the minima for all cutoffs. If both axes must admit a common denominator at most $H$, assign the pair to $\operatorname{lcm}(d,e)$ instead. The minimum at $H=41$ is then $17/7938$, first attained at $H=21$. [Published enumeration for all cutoffs and matrix replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301290378)
+
+`ARGUED` Fix the first axis $a=(x,y,t)$ and let the second vary. The unit spinor for the target composed with the inverse of the first turn has scalar part $(1+t)/2$. When the vector part is nonzero, aligning the second axis with it minimizes angular error, and rational axes can approach this direction. At $t=1$ the compensating spinor is the identity and every second axis gives an error of $\pi/2$. In both cases the angular infimum is $d_*(t)=\lvert2\arccos((1+t)/2)-\pi/2\rvert$. If the first height is at most $H$, write $t=p/m$ in lowest terms. The nonzero integer $(p+m)^2-2m^2$ gives $d_*(t)\ge[(2+\sqrt2)H^2]^{-1}$ radians. With both axes free, the approximation can hold the target axis fixed. Take rational unit axes with $0<t<1$ and let their vertical component $t$ approach $\sqrt2-1$ on the rational unit sphere, put $C=(1-t^2)/(1+t^2)$ and $S=2t/(1+t^2)$, and choose $b=(-Cx+Sy,-Sx-Cy,t)$. Then $(1,b)(1,a)/2=(C,Sk)$, the spatial angle $4\arctan t$ tends to $\pi/2$, and the axial probe $k$ stays fixed. [Coaxial construction and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663)
+
+`CERT` Fix $a=(16,21,12)/29$ and use the dimensionless operator error $\Delta=\lVert R_bR_a-T\rVert_{\mathrm{op}}=2\sin(\delta/2)$. Its infimum satisfies $\Delta_*^2=2-41\sqrt{1683}/841$. The least second-axis height with $\Delta\le2\Delta_*$ is $1477$. The unique qualifying axis at that height is $(181,-1332,612)/1477$. To replay the search, set $g=(5,-37,17)$ and use $\Delta^2=4-(41+g\cdot b)^2/1682$. Rational bounds place every qualifying axis in the cap around $g/\sqrt{1683}$ at distance less than $1/400$. This leaves an integer square test and an error comparison at each denominator. This calculation fixes the first axis and measures operator error. Converting spatial angles to elapsed time requires a clock law. [Published cap search, integer threshold, and witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301577583)
+
 ## Accumulated error and path time
+
+### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
+
+`ARGUED` Let $m\ge3$ be fixed. The transported angular error vectors satisfy $\sum_jz_j=0$ and $\sum_j|z_j|^2=E>0$. For sufficiently small $0<|\epsilon|\sqrt E$, the largest principal angle of $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$ is attained by the edge sequence of a regular planar $m$-gon. All maximizing sequences lie in its common-rotation orbit. With $a=|\epsilon|\sqrt{E/m}$ the angle is
+
+$$
+m\left[2\arccos\big(\cos(\pi/m)\cos(a/2)\big)-2\pi/m\right].
+$$
+
+Normalize $E$ to one. On the compact sphere of zero-sum sequences, the squared norm of the principal logarithm divided by $\epsilon^4$ extends smoothly to $\epsilon=0$ because its linear term vanishes. The limit is the squared vector area. In a local section through the regular polygon, rotate the area axis to a fixed normal and fix the phase of its first planar Fourier mode. Write $E_k$ for planar mode energies, $E_\perp$ for normal energy and $C=\cot(\pi/m)/4$. The exact area deficit is $CE_\perp+\sum_{k=2}^{m-1}[C-\cot(\pi k/m)/4]E_k$. All these coefficients are positive. The discarded modes give an injective differential on the section. If they vanish to first order, only the first mode varies, whose real and imaginary variations are fixed by energy and phase. The Hessian of the squared area is therefore negative definite in the section.
+
+The finite-angle objective is invariant under common rotations and cyclic shifts. At a regular edge sequence, one shift combined with the inverse rotation through $2\pi/m$ fixes the sequence. Its fixed tangent space consists only of changes to the common planar phase. The gradient lies in that space, and rotation invariance makes it zero. The implicit function theorem now makes the regular class the only nearby stationary class for small amplitude. Compactness places all maxima nearby because the limit objective is maximized exactly on that orbit. The regular polygon product gives the displayed angle on its small principal branch. [Second-order area bound](https://github.com/the-omega-institute/trureturing-books/pull/4842) · [Derivation and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298886889)
 
 `ARGUED` What do the return tests guarantee along a longer gate path? Keep the common bilateral frame $W$ and suppose the preceding error-adjusted root mean square bound is $e<\sqrt{2/3}$, giving $\beta_L,\beta_R\le B$. For a specified word let $m$ be its number of maximal consecutive runs of negative-component gates. On every signed unit input the chord between the ideal and recalibrated endpoints is at most
 
@@ -222,6 +387,35 @@ Evaluating the $64$ recalibrated gates at $q$ gives only the signed overlaps $1,
 
 For example, take $\delta=0.01$, $T_{\rm imp}=0.3K$ and $T_{\rm ref}=2K$. The word $(154,1,154)$ is admissible for every such preparation. Its implemented step chords are at most $2\delta$, so its total implemented time is at most $-3K\log(1-2\delta^2)<0.00061K$. Its reference overlaps are at least $5/6-2\delta,2/3-2\delta,1/2-2\delta$, respectively, and its reference time is below $2K$. This word gives endpoint discrepancy at least $0.98$, while every word satisfying both budgets gives discrepancy at most $1.02$.
 
+### The length needed for a closed error to rotate the frame {#ou-closed-error-exact-holonomy}
+
+`ARGUED` Consider the continuous rotation model for transported gate errors. Let $u(t)$ be the laboratory angular perturbation and $R'(t)=[u(t)]_\times R(t)$, with $R(0)=I$. Impose first-order cancellation $\int_0^1 u(t)\,dt=0$. Write $L=\int_0^1|u(t)|\,dt$ for the accumulated angle. For any prescribed terminal principal angle $0<\phi\le\pi$, the least possible $L$ is
+
+$$
+L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
+$$
+
+Reparameterize by arc length so that minimizing $L$ is equivalent to minimizing the energy $\frac12\int_0^1|u|^2\,dt$. A bounded-energy sequence has weakly convergent controls and uniformly convergent rotations along a subsequence. Its integral equation and endpoint constraints pass to the limit. For a nonidentity terminal rotation, the derivatives of the joint constraints $\int u=0$ and $R(1)$ are onto. Otherwise a nonzero endpoint multiplier would give a constant vector of the form $R(t)R(1)^{-1}b$. Then $u(t)$ lies on its fixed axis and the zero integral forces $R(1)=I$.
+
+The energy multiplier therefore has the form $u=p+R(t)w$ for constant $p,w$. Differentiating gives $u'=p\times u$. A nontrivial closed control must lie perpendicular to $p$ and complete $k$ revolutions, with $|p|=2\pi k$ and $k\ge1$. In this case
+
+$$
+R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
+$$
+
+Its terminal rotation has unfolded angle $\sqrt{L^2+4\pi^2k^2}$. To have principal angle $\phi$, the smallest unfolded angle exceeding $2\pi k$ is $2\pi k+\phi$. Minimizing over $k$ gives the bound and a one-revolution control attains it. Conjugating the solution sets the prescribed axis. This argument also bounds every piecewise constant gate-error control. The small-budget maximum angle has leading coefficient $1/(4\pi)$ in $L^2$.
+
+The signed spinor equation $Q'=uQ/2$ has the same constraint derivative argument and rotating minimizers, now with $Q(1)=(-1)^k\exp((u(0)-p)/2)$. For signed angle $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$, the minimum length is $\sqrt{\psi(4\pi+\psi)}$. In particular, $Q(1)=-1$ first becomes possible at $L=2\pi\sqrt3$. The two signs yield identical Hopf readings on every axis, while the signed spinor comparison distinguishes them. [The native gate error model](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
+
+For a regular polygon of $m\ge3$ equal perturbations and total length $L$, put $A=\exp(p/(2m))$ and $B=\exp(u(0)/(2m))$, where $|p|=2\pi$. The signed product telescopes to $A^m(A^{-1}B)^m$. Perpendicular axes give $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$. At fixed $L$, write $S=\sqrt{4\pi^2+L^2}$. The unfolded angle, measured from the full turn, is
+
+$$
+2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
+=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
+$$
+
+The signed and projective principal angles use their respective branches. The correction describes the convergence of this polygon family. [Independent review and quaternion replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+
 ### Relative composition error between subdivision scales {#ou-clock-relative-subdivision}
 
 `ARGUED` Use the logarithmic angle coordinate $x=-\log\cos a$, which adds across the two legs of a spherical right triangle. Let $f(0)=0$ and suppose the tolerated defect satisfies $|f(x+y)-f(x)-f(y)|\le\varepsilon(x+y)$ for $x+y\le L$. For a positive integer $n$, put $k=\lfloor\log_2 n\rfloor$. The sharp bound on the difference of calibrated slopes is
@@ -260,6 +454,20 @@ Set $a=A\lambda\epsilon$, $b=B\lambda\epsilon$ with fixed $A,B>0$ and $0<r\le\la
 `MODEL / ARGUED` If all heights in an octave must share one clock alignment, how quickly must the clock change speed? Take legs of lengths $r\lambda\epsilon,\lambda\epsilon$, with $r\ge1$ and $1/2\le\lambda\le1$. Traverse the broken route at constant speed in total arclength. The normalized direct time $w:[0,1]\to[0,1]$ is increasing and onto, with velocity $w'$ Lipschitz of constant at most $L$. For a fixed unequal leg ratio $r>1$, the free-clock second-order coefficient above is attainable precisely when $\epsilon L\to\infty$. If $\epsilon L\to0$, the optimal coefficient equals the uniform-clock coefficient. When $\epsilon L$ tends to a finite positive limit, the discrepancy remains quadratic with a coefficient strictly above the free-clock value. Equal legs admit the free-clock value at uniform speed. With $\epsilon=\kappa/T$, the transition is on the scale $L$ of order $T$.
 
 The threshold comes from the difference in speed across the corner. In the tangent plane the exact matching clock has a speed jump of magnitude $J$. Its centered second difference at spacing $s$ has magnitude $Js$, while the acceleration bound allows at most $Ls^2$. Let $t_0=r/(r+1)$ be the corner time. For $0<s\le\min(t_0,1-t_0)$, the maximum time error at the three samples is at least $(Js-Ls^2)/4$. If $L>0$ and $J/(2L)\le\min(t_0,1-t_0)$, choosing $s=J/(2L)$ gives $J^2/(16L)$. For bounded $L$ one can use a sufficiently small fixed spacing within that interval. For fixed positive slopes and large $L$, a linear speed ramp with its positive and negative time errors centered attains the optimized bound to leading order. Since the horizontal screen span is of order $\epsilon$, the competition is between a screen error of order $\epsilon/L$ and the quadratic geometric discrepancy. For instance, at $r=2$ the free-clock coefficient is $1/10$ and the two flat matching speeds at the optimal azimuth are $6/5$ and $3/5$. [Variational formula for bounded acceleration and spherical examples](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301131078)
+
+### An explicit amplitude bound for every step count {#ou-closed-error-explicit-polygon-radius}
+
+`ARGUED` Let $m\ge3$, $\sum_jz_j=0$, and $E=\sum_j|z_j|^2>0$. If $0<|\epsilon|\sqrt{mE}\le2^{-21}$, a regular planar $m$-gon of error edges maximizes the principal angle of $\exp(\epsilon[z_m]_\times)\cdots\exp(\epsilon[z_1]_\times)$. Every maximizing sequence is a common rotation of that polygon. This is a sufficient amplitude bound.
+
+Normalize $E=1$ and set $t=\epsilon\sqrt m$. The complex cross-product operator satisfies $\|[z]_\times\|_{\rm op}=|z|$, so the sum of the factor exponent norms is at most $h=|t|\|z\|_2$. Cancellation gives $\|P_t-I\|\le e^h-1-h$. For $|t|\le1/8$ and $\|z\|_2\le2$, the logarithm series gives $\|\log P_t\|\le h^2$. Let $F_t$ be the square of the axis vector of $\log P_t/t^2$, extended holomorphically using the complex bilinear inner product. Then $|F_t|\le16$ on this domain. For $G_t=F_t-F_0$, Cauchy estimates in $t$ and in one or two edge directions of radius $1/2$ give $\|DG_t\|\le512|t|$ and $\|D^2G_t\|\le1024|t|$ on $\|z\|_2\le1$, for $|t|\le1/16$.
+
+The limit is $F_0=|B|^2/m^2$, where $B$ is the vector area of the closed polygon. Project onto the area plane and write $E_1$ for its first positive Fourier mode's edge energy. The normalized area-to-energy coefficient is $C_m=\cot(\pi/m)/(4m)>1/24$. The other planar modes and the perpendicular energy each lose at least $1/32$, from the Fourier coefficient gap $1/[4m\sin(2\pi/m)]\ge1/(8\pi)$. The normalized first mode is a regular polygon at squared edge distance at most $2(1-E_1)$. Taking a nearest regular polygon $r$ and $D=\|z-r\|_2$ gives
+
+$$
+F_0(r)-F_0(z)\ge D^2/1536.
+$$
+
+A cyclic shift followed by the inverse plane rotation fixes $r$. The fixed tangent vectors change only its phase, so rotational invariance makes $r$ stationary on the sphere for both $F_t$ and $F_0$. Thus $DG_t(r)$ is radial. On the straight segment from $r$ to $z$, use $\langle r,z-r\rangle=-D^2/2$ and the derivative bounds to get $|G_t(z)-G_t(r)|\le768|t|D^2$. For $|t|\le2^{-21}$ this is strictly smaller than the area deficit whenever $D>0$. [Explicit constants and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299417376)
 
 ## Clock comparisons on closed routes
 
@@ -325,9 +533,15 @@ $$
 
 Both chords vanish in the stationary implementation above. If the viewing axis can be chosen afresh each time, axes along $v,w$ hide the respective displacements individually.
 
-The chords are $2|v\times n|,2|w\times n|$. Here $v\cdot w=k-hg=k(1-h^2)>0$ and the squared cross product is $(1-h^2)(1-k^2)$. Projecting the axis into the plane of $v,w$ and normalizing increases the absolute axial projections, so it suffices to consider unoriented lines in that plane. The two vectors enclose an acute angle. For an axis to approach both lines within a given chord error, the two allowed angular widths must together cover the shorter intervening angle. At the minimum error the two widths just meet, at $n=(v+w)/|v+w|$, where the two cross products have equal length. For the integer example the squared minimum is $33782/147747$. For equal real leg angles $a$ and $s=\cos a$ the minimum is $2\sqrt{(1-s^2)/(2+2s+s^2)}\sim2a/\sqrt5$. This gives the angular resolution scale for distinguishing the moving and stationary paths with a common viewing axis.
+The chords are $2|v\times n|,2|w\times n|$. Here $v\cdot w=k-hg=k(1-h^2)>0$ and the squared cross product is $(1-h^2)(1-k^2)$. Projecting the axis into the plane of $v,w$ and normalizing increases the absolute axial projections, so it suffices to consider unoriented lines in that plane. The two vectors enclose an acute angle. For an axis to approach both lines within a given chord error, the two allowed angular widths must together cover the shorter intervening angle. At the minimum error the two widths just meet, at $n=(v+w)/|v+w|$, where the two cross products have equal length. For the integer example the squared minimum is $33782/147747$. For equal real leg angles $a$ and $s=\cos a$ the minimum is $2\sqrt{(1-s^2)/(2+2s+s^2)}\sim2a/\sqrt5$. Alongside angular resolution, the position of a measurement error relative to transport and normalization also matters.
 
-`MODEL` For the integer right-turn preparation, can a zero-spectrum detector register motion without knowing the direction of the Hopf axis? Fix one common axis before each record, choose the junction or endpoint with equal probability, and obtain its projected chord $d$. The choice is independent of the axis and spectral draw. Assume an ideal detector with conditional click probability $[1-\cos(b\Gamma d)]/2$ for a signed ordinate $\Gamma$, with calibrated gain $b=0.22226$. Either vertex of the stationary implementation gives $d=0$. On the reference route the preceding bound puts at least one vertex in the range
+`MODEL / ARGUED` Return to the round-sphere octant with routes $e_1\to e_3$ and $e_1\to e_2\to e_3$, and prepare the same unit tangent $e_2$ on both. Their transported vectors are $e_2,-e_1$. Measure the direct reading minus the broken one along the registered unit axis $p=(e_1+e_2)/\sqrt2$. For preparations with a radial component, use [the ambient rotations of the octant](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes). Each sends the initial normal $e_1$ to the final normal $e_3$ and acts by parallel transport on tangent vectors. The direct rotation thus sends the ordered basis $(e_1,e_2,e_3)$ to $(e_3,e_2,-e_1)$, and the broken rotation sends it to $(e_3,-e_1,-e_2)$. Allow a common vector offset of Euclidean norm at most $\sqrt2/8$ and normalize after adding it. If the offset is applied before transport, the exact contrast interval is $[\sqrt{31}/4,\sqrt2]$. If applied in laboratory coordinates after transport, each transported vector is normalized separately and the exact interval becomes $[8/\sqrt{41},8/5]$. The endpoints of the latter interval are attained at offsets $\pm(e_2-e_1)/8$. Its maximum exceeds the nominal contrast by more than the permitted raw offset norm.
+
+Along the common endpoint axis $e_3$, every shared pre-transport offset gives zero contrast. With the post-transport offset $(e_1+e_2+e_3)/16$, the contrast becomes $1/\sqrt{291}-1/\sqrt{227}$. The location of the offset therefore changes which scalar readings preserve endpoint equivalence. [Sharp finite error bounds and independent computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292853528)
+
+`MODEL / ARGUED` Use [@thm-ou-ch03-imported-rh] to prepare $x_\gamma=e_1\cos(t\gamma)+e_2\sin(t\gamma)$. For $h=\log(65/64)$, assign each signed ordinate with multiplicity the positive normalized weight $G(\gamma)/Z$, where $G(u)=2(\cosh h-\cos(hu))/(1+u^2)$ and $Z=\sum_\gamma G(\gamma)$. At the same analyzer $p$, the mean contrast vanishes under every fixed shared pre-transport offset orthogonal to $e_2$ of norm less than one. Its slope at zero offset in the $e_2$ direction is $(1+H(2t)/Z)/\sqrt2$, where $H(s)=\sum_\gamma G(\gamma)\cos(s\gamma)$. The explicit formula for the compact window $\sinh(h-|v|)$ on $|v|\le h$ yields $H(\log3)<-9/1280$ and $H(\log6)>0$. Thus preparation scales $(\log3)/2$ and $(\log6)/2$ have slopes on opposite sides of $1/\sqrt2$, while the nominal population mean contrast vanishes at both scales. The offset is shared across the signed spectral draws, and interpreting the preparation scale as elapsed physical time requires a separate calibration. [Prime smoothing and slope calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292853528)
+
+`MODEL` For the integer right-turn preparation, can a zero-spectrum detector register motion without knowing the direction of the Hopf axis? Fix one common axis before each record, choose the junction or endpoint with equal probability, and obtain its projected chord $d$. The choice is independent of the axis and spectral draw. Assume an ideal detector with conditional click probability $[1-\cos(b\Gamma d)]/2$ for a signed ordinate $\Gamma$, with calibrated gain $b=0.22226$. Either vertex of the stationary implementation gives $d=0$. On the reference route, the lower bound for the larger of the two Hopf chords projected along a common viewing axis puts at least one vertex in the range
 
 $$
 \sqrt{33782/147747}\ \le d\le 2\sqrt{1-(900/1387)^2}.
@@ -405,6 +619,35 @@ Their exponent vectors are $(3,3,-3),(2,4,-2),(1,5,-2),(3,4,-2)$. The phases for
 
 The worst local amplification factor $4$ is the smallest possible under these constraints. For a replay enumerate all $5985$ four-element subsets of the $21$ closed exponent vectors above. Subtract the first selected row from the others. Retain the subsets whose difference determinant has magnitude $1$, exactly those allowing globally unique recovery for arbitrary independent unit phases and a common offset. For each row $r$ of the integer inverse the exponents on the four raw readings are $(-\sum r_j,r)$. Take the sum of their absolute values, then the maximum over the three rows. Four subsets attain the minimum $4$. For sufficiently small independent angular errors the signs of a worst row realize this local amplification.
 
+### Endpoint tangents and frame transport on routes with identical clock readings {#ou-transverse-route-transport}
+
+On the unit rotor sphere $S^3\subset\mathbb R^4$, let the leg lengths be $0<a_i<\pi/2$ and put $s_i=\cos a_i$. Assume that on every contiguous subpath the endpoint inner product equals the product of the leg cosines. First compare endpoint tangents on routes of equal length. Then compare a three-leg route with its first two legs merged to compute the rotation of a full frame.
+
+Under the same cosine product rule, routes with one and two right turns can share endpoints, length, and clock readings. Take $0<b<\pi/4$ and set $x=2\arctan(\sin 2b)$ and $a=x/2+b$. Use leg angles $(a,a)$ and $(x,b,b)$. Both angular lengths are $x+2b$. The identity $1-\cos x=\sin x\sin 2b$ gives $\cos^2a=\cos x\cos^2 b$, so the endpoint inner products agree as well. Rotate the routes into the same pair of endpoints. In the [static product spacetime](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport), let them travel at a common constant speed with changes of direction allowed at the joins. They then arrive together and accumulate the same proper time.
+
+Take the outgoing unit tangent $v$ at the start and the forward unit tangent $w$ on arrival. Project both onto the orthogonal complement of the plane spanned by the endpoints. Its orientation comes from the starting point $q_0$ and the direct unit tangent $n$ toward the endpoint. Read the signed area $D=\det(q_0,n,v,w)$. For endpoint angle $d$, substitute $n=(q_m-\cos d\,q_0)/\sin d$ and expand $v,w$ along their first and last legs to obtain
+
+$$
+D=-\frac{\det(q_0,q_m,q_1,q_{m-1})}{\sin d\,\sin a_1\,\sin a_m}.
+$$
+
+For two legs, both inner entries of the determinant refer to the same corner and $D=0$. For three legs, the successive orthogonal residuals give the numerator magnitude $\sin a_1\sin a_2\sin a_3$. Thus $|D|=\sin a_2/\sin d$ recovers the middle leg. A common orientation-preserving rotation preserves $D$, and a common reflection changes its sign. The experiment measures one tangent at each endpoint and reports a single scalar. For $\cos b=24/25$ and $\sin b=7/25$, the three-leg reading has $|D|\approx0.32514$. Absolute reporting errors below $|D|/2$ on both routes guarantee separation. At that threshold the midpoint is a possible report for either route.
+
+For the frame measurement the original vertices are $q_0,q_1,q_2,q_3$ and the merged route follows $q_0,q_2,q_3$. Put $t=\arccos(s_1s_2)$ and $d=\arccos(s_1s_2s_3)$.
+
+`ARGUED` To recover directional information lost by the endpoint and total clock, start both routes with the same tangent frame at $q_0$. Along each route with successive vertices $v_0=q_0,\ldots,v_m=q_3$, transport this frame forward along each short arc and return directly along the short arc from $q_3$ to $q_0$. Writing $P_{uv}$ for Levi–Civita parallel transport from $u$ to $v$ along the short arc of the unit sphere, the resulting rotation is $F=P_{v_m v_0}\circ P_{v_{m-1}v_m}\circ\cdots\circ P_{v_0v_1}$. Let $n$ denote the initial unit tangent of $q_0q_3$. Choose orthonormal transverse vectors $e,f$ with $e\times f=n$. Take two readings with the input and analyzer exchanged, and halve their difference.
+
+$$
+\chi=\tfrac12(\langle f,Fe\rangle-\langle e,Ff\rangle)
+=\frac{\det(q_0,q_1,q_2,q_3)}{2\sin d}.
+$$
+
+A single turn rotates in a triangular tangent plane containing $n$, so its $\chi$ vanishes. For the three-leg route, split the rotation into two triangular rotations along $q_0q_2$. A right triangle on the unit sphere with legs $A,B$ has spherical excess $H$ with $\tan(H/2)=\sin A\sin B/[(1+\cos A)(1+\cos B)]$. At $q_0$, choose a positive frame $(E_1,E_2,E_3)$ with $E_1$ pointing toward $q_2$ and with the $E_2$ component of $q_1$ negative. Set $\sigma=\operatorname{sgn}\det(q_0,q_1,q_2,q_3)$. The two rotations act successively about $E_3$ and $-\sigma E_2$, with excesses from legs $(a_1,a_2)$ and $(t,a_3)$. Multiply the vector part of their rotor product by twice its scalar part and project onto $n=(s_3\sin t\,E_1+\sigma\sin a_3\,E_3)/\sin d$. This gives $\chi=\sigma\sin a_1\sin a_2\sin a_3/(2\sin d)$. The product of the three perpendicular residual lengths is the absolute determinant.
+
+With fixed ordered leg lengths, the sign of $\chi$ distinguishes the two mirror classes under common orientation-preserving isometries. Allowing a common reflection merges these classes, while $|\chi|$ still distinguishes the two turn counts. For a fixed endpoint reference direction, $F\mapsto\chi$ has gain exactly one in operator norm, and recovering the determinant has gain $2\sin d$. If each route's scalar reading has error at most $\eta$, the two error intervals are disjoint exactly when $2\eta<|\chi|$. For equal legs of length $a$ shrinking to zero, the gap is $a^2/(2\sqrt3)+o(a^2)$. For instance, if each leg has cosine $3/5$, choosing positive orientation for the three successive perpendicular residuals gives $\sin d\,\chi=32/125$. A single turn gives zero.
+
+[Endpoint tangent calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [Frame transport calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
+
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
 The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
@@ -453,6 +696,70 @@ Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$
 
 To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
 
+## Spatial curvature from frame comparisons
+
+### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
+
+`ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
+
+$$
+f(q)=c\prod_{P\in\mathcal P}\|\operatorname{pr}_{P^\perp}q\|^2 .
+$$
+
+Each gate acts orthogonally and permutes the planes, so $f$ is gate-invariant. It vanishes on every tested arc. A finite union of proper planes cannot cover the sphere, so choose $c>0$ to give $\max f=M$ for any prescribed $M>1$.
+
+In the left translation frame, add the bilinear tensor $f(q)[X,Y]$ to the flat connection $\nabla^0$, obtaining $\nabla^f$. Each bilateral rotation acts on left coordinates by a single bracket-preserving rotation, so every native gate preserves this connection. The cross-product term preserves the metric and, since $[X,X]=0$, preserves every parametrized great-circle geodesic. Along each chosen arc the frame transport of $\nabla^f$ agrees pointwise with that of $\nabla^0$. Its curvature on left-invariant fields is
+
+$$
+R^f(X,Y)Z=(Xf)[Y,Z]-(Yf)[X,Z]+f(f-1)[[X,Y],Z].
+$$
+
+At a maximum $f=M$ the first two terms vanish, leaving coefficient $M(M-1)$ in the last term, as large as desired. Even with all native gate symmetries, the same great-circle speeds, the same logarithmic clock and finitely many ideal frame comparisons, a deduction of global flatness therefore needs an additional constraint on spatial variation of the connection.
+
+### What do measurements throughout the sphere determine? {#ou-app-spatial-curvature-control}
+
+`ARGUED` What do the metric and parametrized great circles determine if comparisons extend to every point? Let a smooth connection preserve the round metric and have the same parametrized geodesics as $\nabla^0$. Form the difference tensor $A=\nabla-\nabla^0$. The geodesic equation gives $A(X,X)=0$, so polarization makes $A$ alternating in its first two inputs. Metric compatibility also makes $\langle A(X,Y),Z\rangle$ alternating in its last two inputs. This tensor is a three-form. On an oriented three-dimensional tangent space a three-form has just one independent coefficient, so in left coordinates there is a unique smooth real function $f$ with $A(X,Y)=f(q)[X,Y]$. The variable-coefficient family above therefore exhausts these connections.
+
+Take arbitrary orthonormal left-invariant fields $X,Y$ and put $Z=X\times Y$. Substitution in the curvature expression gives
+
+$$
+R^f(X,Y)Y=4f(1-f)X-2(Yf)Z .
+$$
+
+At a given point one infinitesimal orthogonal direction pair suffices to recover the in-plane component $K(q)=\langle R^f(X,Y)Y,X\rangle=4f(q)(1-f(q))$ from frame transport. If this component vanishes at every point, then $f(q)\in\{0,1\}$. Connectedness leaves precisely two global possibilities $f\equiv0,1$, and both give flat transport. This conclusion uses infinitesimal comparisons throughout the sphere.
+
+There is also a stability bound. Suppose $|K(q)|\leq\epsilon<1$ on the entire sphere. The function $f$ cannot cross $1/2$, where $K=1$, and continuity keeps the entire image on one side. Using $(2f-1)^2=1-K$ gives a single $j\in\{0,1\}$ such that
+
+$$
+\sup_q |f(q)-j|\leq \frac{1-\sqrt{1-\epsilon}}2 .
+$$
+
+The constant choice $f=(1-\sqrt{1-\epsilon})/2$ attains the bound. This estimate controls the connection coefficient. Its spatial derivatives also enter the transverse component of the frame rotation above.
+
+How can sampling at different basepoints yield a global bound? Assume $0\leq f\leq1$, let $L>0$ bound its Lipschitz constant in round angular distance, and denote by $\mu$ the average of $K=4f(1-f)$ in normalized spherical volume. A ball of radius $r\in[0,\pi]$ in the unit three-sphere has volume fraction $v(r)=(r-\sin r\cos r)/\pi$. If $f=1/2$ at some point, then $1/4\leq f\leq3/4$ throughout the ball of radius $r_0=\min(\pi,1/(4L))$ around it. Consequently $\mu\geq3v(r_0)/4$. A mean below this threshold forces the whole sphere onto the same side between the two flat branches.
+
+Choose the flat constant $j\in\{0,1\}$ on that side, and let $m=\max_q|f(q)-j|$. In a ball of radius $\min(\pi,m/(2L))$ about a maximizer, $|f-j|\geq m/2$, while $K\geq2|f-j|$. Thus
+
+$$
+\mu\geq m\,v\!\left(\min\!\left(\pi,\frac{m}{2L}\right)\right).
+$$
+
+For fixed $L$, the expansion $v(r)\sim2r^3/(3\pi)$ gives $m=O((L^3\mu)^{1/4})$ as $\mu\to0$. The fourth-root order can be attained. In a small geodesic ball use a fixed smooth radial bump of height $m$ and radius proportional to $m/L$, vanishing outside the ball. A bound on the slope of the normalized profile fixes the required Lipschitz constant. The bump has height at least $m/2$ on a central ball of fixed relative radius, so its mean curvature has order $m^4/L^3$. The bound uses the true spatial mean. Finite sampling also contributes uncertainty.
+
+### Recovering spatial variation from one calibrated plane {#ou-app-horizontal-curvature-recovery}
+
+`ARGUED` If the same left-invariant orthonormal directions $X,Y$ are available at every basepoint, the full **signed** infinitesimal frame response can determine spatial variation as well. Put $Z=X\times Y$, so $[X,Y]=2Z$. Besides the in-plane value $K$, the operator $R^f(X,Y)$ gives
+
+$$
+Xf=-\tfrac12\langle R^f(X,Y)X,Z\rangle,\qquad
+Yf=-\tfrac12\langle R^f(X,Y)Y,Z\rangle,\qquad
+Zf=\tfrac12\{X(Yf)-Y(Xf)\}.
+$$
+
+The first two identities follow from the curvature formula and the third from the bracket of the left-invariant fields. If a second smooth connection $\nabla^g$ gives the same operator on this one plane at every point, then all three directional derivatives of $f-g$ vanish. Hence $g=f+c$ for a constant $c$. The common in-plane component $K=4f(1-f)$ yields $c(1-2f-c)=0$. Thus these data uniquely determine every nonconstant $f$. A constant coefficient has precisely the ambiguity between $f$ and $1-f$, with the two coinciding at $f=1/2$.
+
+There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
+
 ## Calibration on real spinor rays
 
 `ARGUED` Which preparations can test the bilateral frame if the detector compares only real spinor rays $[q]=\{q,-q\}$? Use three independently calibrated states
@@ -485,9 +792,65 @@ Among the $12$ real rays determined by the $24$ Hurwitz units, this choice maxim
 
 [Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
+## The six exact arithmetic states of the native and half-beat words {#ou-native-six-state-continuation}
+
+`ARGUED` Extend the 64 bilateral native letters by the rational left and right half-beat multipliers $1+i$ and $1+j$, and their rational inverses. The two sheets are indexed by $s=v_2(N(q))\bmod2$ for a nonzero rational quaternion $q$, where $N(q)=q\cdot q$. Scale the representative by a power of two to make its norm valuation exactly $s$. The remaining odd clearing denominator $D$ is irrelevant to the residue and can be any positive odd integer for which the following coordinates are integral. On sheet zero write $2Dq=B(X)$, and on sheet one write $2Dq=(1+i)B(X)$, with
+
+$$
+B(a,b,c,d)=(2a+d,2b+d,2c+d,d),\qquad X=(a,b,c,d)\in\mathbb Z^4.
+$$
+
+To justify this chart, express the normalized quaternion with a primitive integral numerator over a denominator $2^j D$. According as one, two, three or four numerator coordinates are odd, its norm valuation is $0,1,0,2$ respectively by squares modulo eight. Thus on sheet zero it has either an odd-norm integral numerator over an odd denominator, or four odd half-integral coordinates over an odd denominator. On sheet one it has two odd integral coordinates over an odd denominator. In the second case multiplication by the conjugate of $1+i$ gives four coordinates of common parity in the doubled chart. The displayed $B$ is the exact common-parity coordinate chart in both cases. Its inverse uses $d=B_z$ and the three even differences $(B_l-d)/2$.
+
+The norm of $B(X)/2$ is $a^2+b^2+c^2+d(a+b+c)+d^2$. Modulo two this is $r+rd+d$ with $r=a+b+c\pmod2$. It is odd exactly when $(r,d\bmod2)\ne(0,0)$. Label the three possibilities $(1,0),(0,1),(1,1)$ by $k=0,1,2$ respectively. Odd rescaling acts trivially on these residues, so $(s,k)$ is intrinsic to the rational ray. Equivalently it records the integral or two strict half-integral Hurwitz residue classes after removing the sheet-one factor $1+i$.
+
+For a native letter $q\mapsto a q\bar b$, let $A,B\in\{1,-1\}\subset\mathbb Z/3$ be the products of the three signs of the respective doubled trigrams $(1,\pm1,\pm1,\pm1)$. The exact continuation rule is
+
+| Letter | Output from $(s,k)$ |
+|:--|:--|
+| native $(a,b)$ | $(s,k+(-1)^s A-B)$ |
+| left multiplication by $1+i$ | $(1-s,k)$ |
+| left multiplication by $1+j$ | $(1-s,k+(-1)^s)$ |
+| right multiplication by $1+i$ | $(1-s,-k)$ |
+| right multiplication by $1+j$ | $(1-s,1-k)$ |
+
+All second coordinates are modulo three; inverse letters use inverse permutations. The normalized connector factor divides by two exactly when the source sheet is one. An inverse literal connector also has its original denominator two, which must be tracked separately in literal execution.
+
+`CERT` The arbitrary-input rule has a finite integer certificate. Define $Q_0(X)=B(X),Q_1(X)=(1+i)B(X)$. The numerator matrix $M$ of a native letter is $Y\mapsto(2a)Y\overline{2b}$ with cleared denominator $E=4$, and for a connector it is the specified left or right integer multiplication with $E=2^s$. For each letter and source sheet, on each coordinate basis vector $e_l$ divide the integer output into the target chart and verify $M Q_s(e_l)=E Q_{s'}(v_l)$. The four decoded column vectors define the integer-linear map $C$ and hence the equality for every integer $X$. The kernel of the residue $(a+b+c,d)\bmod2$ is generated by $e_0+e_1,e_0+e_2$ and twice all integer vectors. Testing the two generators and the three residue representatives $(1,0,0,0),(0,0,0,1),(-1,0,0,1)$ proves the stated output rule for arbitrary $X$. Exact replay with all 64 native addresses and the eight forward/inverse connectors on both sheets gives 576 column identities, 288 kernel checks and 432 representative checks. These are finite cleared integer equalities and residue comparisons. The arbitrary word theorem then follows by induction on letters.
+
+More explicitly, write $P$ for the unreduced integer output numerator on a prefix containing $n$ native letters and $m$ connectors of either direction, starting from $Q_s(X)$. Let $s'=(s+m)\bmod2$, $e=\lfloor(s+m)/2\rfloor$. The repeated chart identity gives $P=4^n2^e Q_{s'}(X')$. Set $T=P$ on sheet zero and $T=\overline{(1+i)}P$ on sheet one, and $L=4^n2^{e+s'}$. Then $T=L B(X')$. All its coordinates are zero modulo $2L$ for $k'=0$ and all are $L$ modulo $2L$ for $k'=1,2$. In the latter two cases their sum is respectively zero or $2L$ modulo $4L$. This recovers the exact residue of every prefix without a real normalization.
+
+The six states are minimal for predicting the normalized residue test $k=0$ under all native continuations. Integer inputs $Q_s(R_k)$ for the six representatives in order $(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)$ give the actual vectors $(2,0,0,0),(1,1,1,1),(-1,1,1,1),(2,2,0,0),(0,2,0,2),(-2,0,0,2)$. Test after each single address in order $(2,1,14,7)$. Their four-bit signatures are $0110,1000,0001,1001,0100,0010$, all distinct. Hence no smaller deterministic quotient can predict all of those tests. In particular addresses 1 and 30030 have identical shift on sheet zero but different shifts on sheet one. The same two native operations after a left $1+i$ connector on input $1$ produce respectively $1+k$ and $1+j$, which a subsequent native residue test distinguishes.
+
+The four native shift pairs on the two sheets are $(0,\pm1),(\pm1,0)$, each from sixteen addresses. Thus the native words generate independent $C_3$ translations on the two sheets. The left $1+i$ connector swaps sheets, so the left-extended permutation group has order 18, isomorphic to $S_3\times C_3$. The right $1+i$ connector swaps sheets and negates the residue. The two commuting involutions act on the independent translation coordinates $(A,B)$ by separate signs, giving the group $S_3\times S_3$ of order 36. This is the exact arithmetic quotient of the corresponding $S_4\times S_4$ projective connector action (kernel the two Klein-four subgroups). Adding the half-beat diamond Householder yields the group of order 72 preserving or exchanging the two triples. These actions refer to specified normalized projective residues.
+
+**Literal integer prefixes also read scale.** On a nonzero fixed rational lift keep $h=v_2(N(q))$ itself. Each forward connector increments $h$ and each inverse decrements it, while native letters preserve it. Membership of all coordinates in the dyadic rationals is invariant under these invertible dyadic matrices. If some coordinate has an odd denominator in lowest terms, every literal integer guard fails. For a dyadic input the endpoint is integral exactly when $h>0$, or $h=0$ and $k=0$, by the primitive norm chart above. Apply this to every prefix, including the initial state, to decide literal all-prefix execution. With forward and inverse connectors this height together with $k$ is necessary for arbitrary endpoint continuation: adjust two equal-height states to height zero by copies of the $1+i$ connector or its inverse (preserving $k$), then use a native shift to send just one residue to zero. For unequal heights adjust the larger to zero and the smaller becomes negative. Thus the finite projective quotient and raw integrality are linked by an exact computable scale counter. The word of four left $1+i$ connectors is $-4I$ and has identity ray action. Appending the inverse connector to input $1$ then gives $-2+2i$, whereas appending it to the empty word gives $(1-i)/2$. Only the former passes the integer guard. The 64-gate word algebra therefore retains additional arithmetic data when actual integer prefixes are part of the physical execution.
+
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence-details}
 
 With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+
+<a id="ou-unread-spin-input-registration"></a>
+
+**Unread states with a gate-dependent input rotation.** `MODEL`
+
+When can two orthogonal measurements be reduced to one if the instrument retains the final state? Take the right trigram $q=b$ of a native address $(a,b)$ to rotate a separate probe spin. The left label $a$ has no action on this spin. Write $R_q x=q x\bar q$. Before the first measurement along $i$, rotate the common input by $R_q^{-1}$ using the gate label. Apply $R_q$ after that measurement, then measure along $n$ in the common frame. The first measurement thus selects the axis $u=R_q i$ on the common input. A clock-only experiment can discard the spin. Here the spin is retained and both measured signs are discarded. A single ideal unread measurement acts on the Bloch ball by $P_w=ww^{\mathsf T}$. [Idempotence of record pinching](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent) gives the reduction to one measurement when the same unoriented axis is repeated.
+
+`ARGUED` In this qubit model the two-step matrix is $P_nP_u=(n\cdot u)nu^{\mathsf T}$. Put $c=|n\cdot u|$. The diamond-norm distance to the closest single measurement with a common input and output basis is $(1-c+\sqrt{1-c^2})/2$, using the convention without a factor of one half. For oblique axes, choose signs to make their inner product positive and measure along their bisector. For perpendicular axes, two measurements give the completely mixed state and the distance to every single-axis measurement is 1. The distance follows from the largest singular value of the difference matrix. Its rank is at most two, and after diagonalization the absolute coefficients of its Pauli conjugation decomposition sum to that singular value.
+
+Can a change of viewing angle account for the two final states? Even if the input and output frames of the same spin can be rotated separately, the closest one-step channel is still at distance $1-c$ from the two-step channel. Rotations preserve polarization length. A one-step eigenstate input can give unit output polarization, whereas the two-step output has length at most $c$. Aligning the principal axes at the two ends attains the bound.
+
+If the observer can select either of two output spins $A,B$ of a single preparation, the routes are exactly its two marginals. Put $p=(1+n\cdot u)/2$ and $r=1-p$. Use $u$ as the eigenaxis of $A$ and $n$ as the eigenaxis of $B$. Send the first eigenstate $|+\rangle$ to $|+\rangle_A(\sqrt p|+,0\rangle+\sqrt r|-,1\rangle)_{BE}$ and $|-\rangle$ to $|-\rangle_A(\sqrt r|+,1\rangle+\sqrt p|-,0\rangle)_{BE}$. The two parenthesized vectors are orthogonal. Reading only $A$ gives the one-step unread projection, and reading only $B$ gives the two-step unread projection, including on coherent inputs. For $c<1$ the extra environment qubit $E$ is necessary as well. A pure eigenstate input leaves $A$ pure while $B$ has two positive eigenvalues, so a pure realization needs two orthogonal states in $E$. [Common pure preparation, minimal environment and matrix-unit calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7287811095)
+
+Now draw the 64 gates uniformly. Use the label for the input rotation before the first measurement and erase it at readout. Each gate acts on the common input by $P_n R_qP_iR_q^{-1}=P_nP_u$. If the laboratory input is kept fixed and the input rotation is omitted, the matrices are $P_nR_qP_i$. Their mean is zero because $\mathbb E[R_q i]=0$. With the input rotation, the transported axis $u$ takes $\pm j,\pm k$ with equal probability. For every transverse final axis $n$, the mean two-step channel is $P_n/2$. The closest single measurement uses $n$ and has diamond-norm distance $1/2$. If the gate is labeled and a sequence of axes is fixed, successive pinchings multiply the outer product of the endpoint axes by all the adjacent inner products. Exact equality with a single common-basis measurement requires every adjacent inner product to have absolute value 1, since a single projection has operator norm 1. This specifies the equivalence when the full unread state is retained. [Bisector argument, 64-gate average and fidelity calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7285874199)
+
+**Final spin signs and reference spins.** `MODEL` In the following experiment the two routes pass through the same native gate, after which the observer records the final spin sign and gate tag.
+
+When only the final spin sign is retained, the gate tag and a reference spin can still change how well the routes can be distinguished. Prepare the common input independently of the gate label. Draw the same uniform address $(a,b)$ on both routes and rotate the probe spin only by conjugation with its right trigram $b$. Use the same final axis $n=n_jj+n_kk$ on both routes. The broken route inserts an unread measurement along $i$ before the gate. Generate the tag $\tau$ with known conditional probability $K(\tau\mid a,b)$ given the gate. Write $v_b=R_b^{-1}n-(i\cdot R_b^{-1}n)i$ and $V_\tau=64^{-1}\sum_{a,b}K(\tau\mid a,b)v_b$. With access to a reference spin, the largest output trace distance for the channels recording the final sign and tag is $\sum_\tau|V_\tau|/2$, attained with a Bell input. With a single spin, every $V_\tau$ must be projected onto the same input vector $r$.
+
+`ARGUED` The vectors $v_b$ belong to four groups, $\pm n_k j,\pm n_j k$, with 16 gates per group. Put $s=|n_j|+|n_k|$. With at most one, two, three or four tag values, the best trace distances with a reference are $0,1/4,(1+s)/8,s/4$, respectively. A binary tag can group two perpendicular rays together and the remaining two together. With three tags, only one pair of perpendicular rays needs to be grouped. Even with the full gate label, a single spin attains at most $1/4$. If the final sign $Y=\pm1$ is encoded at a common duration $S$ as the zero phase $e^{i\gamma S Y}$, its cosine always reads $\cos(\gamma S)$. When $\sin(\gamma S)\ne0$, the signed sine preserves the sign and tag correlations needed for this comparison. [Exact discrimination with gate tags, a reference spin and the final sign](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7286039126)
+
+For a pure two-qubit input with concurrence $C\in[0,1]$, the diagonal axis $n=(j+k)/\sqrt2$ gives optimal trace distances $\sqrt{1+C^2}/4$ with four tags and $(1+\sqrt{1+C^2})/8$ with three. A tag vector $V$ contributes through the reference trace norm $\sqrt{C^2|V|^2+(1-C^2)(r\cdot V)^2}$, where $r$ is the Bloch direction of the reduced spin when defined. Mixing the pure input with the completely mixed state at visibility $p$ multiplies the reading difference by $p$. For instance, at $C=1$ the four-tag experiment exceeds the ideal single-spin value $1/4$ precisely when $p>1/\sqrt2$. [Optimal readings with partial entanglement and white noise](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7286129222)
 
 **Which further gates preserve the clock equivalence?** In the projective Hurwitz group put $h=(1,R_i(\pi))$. The unknown common phase pairs the gate actions $g$ and $gh$. A known output gate $k$ sends them to $kg$ and $kgh$, preserving the equivalence. Placing $k$ between the clock preparation and the unknown action instead gives $gk$ and $gk(k^{-1}hk)$. This preserves the equivalence exactly when $k^{-1}hk=h$. The right factor must therefore preserve the unoriented $i$ axis. The left factor is arbitrary. The four even sign changes on the right and the twelve rotations on the left give $48$ such actions.
 
@@ -563,3 +926,36 @@ For fixed axes, symmetric expansion gives $E(\eta)=KS\eta+O(K\eta^3)$, where $S=
 On a single-axis carrier spanning $\mathbb R^3$, suppose a candidate ternary transport satisfies cancellation and ternary associativity in the first law of AXIOM-Ω in OMEGA MATH §1.3. Fixing an origin $e$ gives the group law $x*z=[x,e,z]$. If the fidelity $(1+u\cdot v)/2$ also satisfies bilateral invariance in the second law, the group's left and right translations become commuting orthogonal actions. The orthogonal centralizer of a rotation other than the identity or a half-turn is abelian. If every nonidentity orientation-preserving right translation is a half-turn, any two distinct half-turns have perpendicular axes and their common centralizer is again abelian. When the orientation-preserving subgroup has at most two elements, the entire group has order at most four. All three cases force the group to be abelian, which rules out the third law's outer-slot noncommutativity. These geometric arguments are independent of RH. [Single-axis error and two-axis fibers](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271107481) · [Obstruction for bilateral fidelity](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271232412)
 
 Uniform averaging over these double gates gives an exact memory statistic. Expand a real-linear observer in the sixteen maps $L_aR_b(q)=aqb$ for $a,b\in\{1,i,j,k\}$. Bilateral conjugation rotates the left and right imaginary units independently. The four even signed versions of each cyclic shift have zero mean rotation. Among the permitted double gates the right side is uniform over the four even signs. The left side independently covers those four signs uniformly for each cyclic shift. Hence the average conjugate of an observer $A$ is $(\operatorname{tr}A)I/4$. A rank-two memory plane therefore has mean share $1/2$ on every unit input. Uniform averaging over the single native gates gives the same result.
+
+## Reading two CKM probabilities with two or three clock harmonics {#sec-ou-appa-ckm-harmonic-means}
+
+**`MODEL`** In the calibrated six-face model of Chapter 12 the height $g$ enters the two CKM probabilities through $c=C\cos\phi$, where $C=816/\sqrt{667443}$ and $\phi=(\theta_{804}-\theta_{724})g$, with $\theta_d=\arccos(1-d/1734)$. The drive continues through the whole angle at every height. **`ARGUED`** With actual spatial rotation angles $\alpha=j\phi$ and $\delta$ about the $x$ and $y$ axes, respectively, the $yy$ reading of $R_y(\delta)R_x(\alpha)$ equals $\cos\alpha$ for every $\delta$. Thus a fixed phase origin and normalization give $m_j=\mathbb E_\nu\cos(j\phi)$, with $m_0=1$. A frequency offset $\Delta\omega$ changes the first rotation by $jg\Delta\omega$ and requires its own calibration. [Two-axis readout](ch03-s04-s04-prime-frequency-clock-filters.md) · [Six-face model](ch12-shared-arithmetic-clock.md)
+
+**`CERT`** Multiply each row by $(1,m_1,\ldots,m_n)$ and divide by $10^{17}$. The last column bounds the pointwise approximation error for exact readings with the six-face model calibrated at any height in the interval below. The same bounds hold after averaging under any flavor law $\nu$. **`ARGUED`** If each measured mean has absolute error at most $\epsilon$, add $0.000911497\epsilon$ for the up row or $0.000781507\epsilon$ for the charm row. These factors bound the sums of the absolute nonconstant coefficients in either degree.
+
+| Quantity | $n$ | Constant | $m_1$ | $m_2$ | $m_3$ | Error below |
+|---|---:|---:|---:|---:|---:|---:|
+| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 2 | 91523392902452 | −91143526741350 | −6115759429 | — | $2.239\times10^{-12}$ |
+| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 2 | 97695580352502 | 78143873795638 | 6754972061 | — | $3.961\times10^{-12}$ |
+| $\mathbb E_\nu\lvert V_{ub}\rvert^2$ | 3 | 91523392902452 | −91143526741350 | −6115759418 | −223792 | $1.14\times10^{-16}$ |
+| $\mathbb E_\nu\lvert V_{cb}\rvert^2$ | 3 | 97695580352502 | 78143873795638 | 6754972068 | 396001 | $7.24\times10^{-17}$ |
+
+**`MODEL`** Write the reference matrix $Y(c)$ in the up-quark mass basis $(u,c,t)$ ordered by increasing mass. Let $V_0$ be the standard CKM matrix with exact sines of $\theta_{12},\theta_{23},\theta_{13}$ and CP phase $(0.22501,0.04183,0.003732,1.147)$, with phase in radians. Use the down-type Yukawa singular values at calibration $y=(0.0000135,0.000268,0.01401)$. Set $B_{ij}=(V_0)_{ij}y_j\,\overline{(V_0)_{jj}}/|(V_0)_{jj}|$ and fix $Y_{ii}=B_{ii}$. Put $s=e^{i\arccos(c)/3}$. For $i\ne j$, take $(u_s,v_s)=(s,\bar s^2)$ if $i-j\equiv1\pmod3$ and $(\bar s,s^2)$ otherwise. Set $Y_{ij}=a_{ij}u_s+b_{ij}v_s$, with the unique real coefficients fixed by $Y_{ij}(c_*)=B_{ij}$ at $c_*=C\cos((\theta_{804}-\theta_{724})\gamma_{11661})$. [Reference matrix calibration](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L38-L86)
+
+**`ARGUED`** Put $H=YY^\dagger/(0.01401)^2$ and write its characteristic polynomial as $p(t)=t^3-e_1t^2+e_2t-e_3$. When the largest eigenvalue $t$ is positive and simple, the first two diagonal entries of its spectral projector are the two probabilities. They equal $[(H^2)_{ii}+(t-e_1)H_{ii}+e_3/t]/p'(t)$. The table uses the polynomial basis $T_j(x)=\cos(j\phi)$ for $x=\cos\phi$.
+
+**`CERT`** Use the exact decimal endpoints $(a,b)=(11282.45619319082459115659611507693504937,\,11282.45619319082459115659611507693504938)$. At 256-bit precision, Python-flint 0.9.0 verifies that the imaginary part of `acb.zeta_zero(11661)` lies strictly in $(a,b)$. Applying `arb.zeta_nzeros` at the endpoints gives the cumulative positive-ordinate counts $N(a)=11660$ and $N(b)=11661$, counted with analytic multiplicity, so the enclosed zero is simple. The model error bounds use the exact parameters above and hold for any calibration height in $[a,b]$. The archived replay uses the enclosure of the indexed zero. To replay the full-interval checks, substitute an Arb enclosure of $[a,b]$ for the height inside `singlet(11661)` before constructing the reference matrix, and keep the printed estimator coefficients fixed. The probability calculation divides $x\in[-1,1]$ into 1024 equal cells. On each it checks $p(0.85)<0<p(1.15)$, $p'>0$ on $[0.85,1.15]$, and $p''(0.85)>0$, isolating a simple positive largest eigenvalue. It encloses the residual and its first derivative at each midpoint and the second derivative on the whole cell to obtain the tabulated bounds. [Calibration height in the pinned model](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L13-L17) · [Spectral projector and largest-eigenvalue checks](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-two-ckm-probabilities.py#L37-L58) · [Harmonic and four-phase replay at the indexed zero](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)
+
+**`ARGUED`** When arbitrary phase laws are allowed, take base weights $1,2,2,1$ at $\phi=k\pi/3$ for $k=0,1,2,3$ and normalize the even and odd indices separately. Both laws give $m_1=m_2=0$. For each observable, take half the absolute difference between the two mean probabilities. Any rule using only $m_1,m_2$ incurs at least that much error on one of the laws. **`CERT`** An Arb interval calculation at the four phases using the same calibration interval gives absolute half-gaps above $2.2379\times10^{-12}$ for up and $3.9600\times10^{-12}$ for charm. **`OPEN`** Sharpness on selected zeta ordinates remains open.
+
+**`MODEL`** For the signed Jarlskog invariant $J$, use the intrinsic flavor angle $\beta=\arccos c$ on the reference branch $e^{i\beta/3}$. A probe calibrated to $j\beta$ supplies $s_j=\mathbb E_\nu\sin(j\beta)$. The first arm for $m_j$ turns through $j\phi$.
+
+**`ARGUED`** Use one-based indices and write $H=V\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)V^\dagger$ in the up-quark mass basis above. For unitary $V$ and real eigenvalues $\lambda_1<\lambda_2<\lambda_3$, the CKM quartet convention $J=\operatorname{Im}(V_{12}V_{23}\overline{V_{13}V_{22}})$ gives
+
+$$
+J=\frac{\operatorname{Im}(H_{12}H_{23}H_{31})}{(\lambda_2-\lambda_1)(\lambda_3-\lambda_1)(\lambda_3-\lambda_2)}.
+$$
+
+The formula follows from the frozen cycle identity `down_cycle_im` by shifting to one-based indices and dividing by the positive Vandermonde product. The denominator is the positive square root of the discriminant of $p$. Reversing the cycle conjugates the product and flips its imaginary part. Conjugating the flavor branch also reverses the sign of $J$. For the reference matrix the numerator equals $\sin\beta\,Q(c)$ with $\deg Q\le3$. After factoring out $\sin\beta$, the estimator uses $\sin\beta\,U_{j-1}(\cos\beta)=\sin(j\beta)$. [Frozen cycle identity](https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Quantum/Gauge/KobayashiMaskawaJarlskogRigidity.lean#L483-L485) · [Reference readout sign convention](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py#L48-L64)
+
+**`CERT`** Using the same calibration interval, Arb verifies that the discriminant of $p$ is positive on each of 1024 equal cells covering $c\in[-1,1]$ and encloses the residual after factoring out $\sin\beta$. The estimate $(1573280984609831s_1+214106105710785s_2-2451200400255s_3)/10^{19}$ for $\mathbb E_\nu J$ has absolute error below $6.11\times10^{-9}$ for exact readings. [Signed readout replay at the indexed zero](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294369003)

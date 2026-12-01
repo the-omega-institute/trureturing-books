@@ -16,3 +16,4 @@ $$
 - [O.2.4 非连续切口、纯度与方向复形](ch39-s05-s08-s04-cuts-and-circuits.md)
 - [O.2.5 替代词交替偏差与对数平方界](ch39-s05-s08-s05-substitution-discrepancy.md)
 - [O.2.6 三对角局部化与开链谱距离](ch39-s05-s08-s06-open-chain-spectrum.md)
+- [O.2.7 半填充开链的纠缠下界](ch39-s05-s08-s07-entanglement-lower-bounds.md)

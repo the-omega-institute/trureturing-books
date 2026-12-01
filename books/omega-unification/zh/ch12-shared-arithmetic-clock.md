@@ -31,7 +31,7 @@ $$
 
 :::
 
-**参考读数、互为倒数的探测刻度与双时刻重叠（手工推导，ARGUED）。** 在尺度 $A=1$，给全部正零点高度按重数赋权 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$。由经典 RH 与配对的 $\xi$ 函数乘积得到 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[@thm-ou-ch03-imported-rh] · [Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+**参考读数、互为倒数的探测刻度与双时刻重叠（手工推导，ARGUED）。** 在尺度 $A=1$，给全部正零点高度按重数赋权 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$。由经典 RH 与配对的 $\xi$ 函数乘积得到 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[@thm-ou-ch03-imported-rh] · [Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) 第十一章公开十七点共同引力截止若经单位效率非减保端桥送入这只钟，第一、二拍不可能同时精确等于参考值。固定此布局时，两拍共同绝对误差的门槛约为 $4.827733659\times10^{-6}$，见[有序矩像与端点](appendix-a-transfer-spectrum.md#sec-ou-appa-ordered-gravity-clock)。
 
 **两臂的一致率（模型内算例，ARGUED）。** 取三组合成倒数谱对，每组总权为 $1/3$，两臂以概率 $1/3$ 共用谱点，其余时候独立抽样。给定各臂的谱点与独立等概率通道标签，点击相互独立。在下述标定与 $G(2)=0$ 的制备约束下，以交错平方刻度 $(2,4)$ 和 $(3,5)$ 分别测量双点击条件下的通道一致率，即可确定各谱点权重，只剩所有谱点同时与其倒数互换的歧义。若两次测量共用一个刻度，这个结论可能失效。[测量标定与倒数谱权的恢复](appendix-a-transfer-spectrum.md#sec-ou-appa-two-arm-reciprocal-pairs)
 
@@ -220,7 +220,7 @@ $$
 
 七点算例中，平均 $|V_{cb}|^2$ 还差一点。若要求它与平均 $|V_{ub}|^2$ 都精确，固定截断为 $9$ 的三窗模型就把问题转化为零点高度之间的算术关系。设参考高度 $h=\gamma_{11661}$，标号为 $724,804$ 的壳边的角频率之差为 $\omega$，周期为 $P=2\pi/|\omega|$。六个定向面的相位因子两两共轭，平均值为 $C=816/\sqrt{667443}>0$。记模型的两种跃迁概率为 $U(c),V(c)$，参考值为 $c_0=C\cos(\omega h)$。取 $\sigma=-U^\prime(c_0)/V^\prime(c_0)$，则 $U+\sigma V$ 在 $c_0$ 处导数为零，且在 $[-1,1]$ 上二阶导数严格为正。支撑线的等号因此要求缩放后的相位坐标 $C\cos(\omega t)$ 等于 $c_0$，故同一组非负概率若命中两个参考均值，每个有正权的高度 $t$ 都必须满足 $C\cos(\omega t)=C\cos(\omega h)$，即 $t=s h+kP$，其中 $s=\pm1$、$k\in\mathbb Z$。参考零点 $h$ 自身未通过曲率窗。逐项核对表明 $0<t\le 2^{23}$ 内没有合格零点满足这一相位条件。[有限高度的相位与曲率核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263717169) · [校准概率组合的全区间曲率](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-two-ckm-probabilities.py#L59)
 
-前两次算术读数又要求至少两个不同高度。在任意共同尺度 $A>0$，单个高度的两次读数为 $Y=1/(1+(A/t)^2)$ 和 $f(Y)=Y/(4-3Y)$，而参考读数满足 $T_2-f(T_1)=4.25177935\ldots\times10^{-5}>0$。任选两个有正权的不同高度 $t_j=s_jh+k_jP$，都有 $k_j\ne0$。消去周期得 $k_2t_1-k_1t_2+(k_1s_2-k_2s_1)h=0$，这是三个不同正纵坐标之间的非平凡整数关系。因此，若再假设非平凡 ζ 零点的不同正纵坐标在 $\mathbb Q$ 上线性无关，这两个概率均值与前两次算术读数在任何共同尺度都不能精确匹配。[六面相位、读数间隙与整数关系](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263798271)
+前两次算术读数又要求至少两个不同高度。在任意共同尺度 $A>0$，单个高度的两次读数为 $Y=1/(1+(A/t)^2)$ 和 $f(Y)=Y/(4-3Y)$，而参考读数满足 $T_2-f(T_1)=4.25177935\ldots\times10^{-5}>0$。任选两个有正权的不同高度 $t_j=s_jh+k_jP$，都有 $k_j\ne0$。消去周期得 $k_2t_1-k_1t_2+(k_1s_2-k_2s_1)h=0$，这是三个不同正纵坐标之间的非平凡整数关系。因此，若再假设非平凡 ζ 零点的不同正纵坐标在 $\mathbb Q$ 上线性无关，这两个概率均值与前两次算术读数在任何共同尺度都不能精确匹配。若只要求近似读出，可用两项或三项余弦均值估计这两项平均概率。在固定的参考味分支上，另行标定的正弦读数可估计带符号的 CP 不变量。[六面相位、读数间隙与整数关系](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263798271) · [谐波估计与误差界](appendix-a-native-gate-calibration-and-clocks.md#sec-ou-appa-ckm-harmonic-means)
 
 然而，只要试图往前多迈一步去命中**第五个算术时间 $T_5$**，整座“完全共用概率”的大厦便全线塌方。无论如何自由选择共同尺度 $A$、候选零点集合与非负权重，只要保住前四项时间与参考味驻点，第五项 $F(5)$ 在全域被死死锁在
 
@@ -378,6 +378,8 @@ M(t)&=\frac{t}{C}\left(\log\frac{t}{C}-1\right)+\frac78,\qquad n=\lfloor M(\tau)
 $$
 
 在 $a=\tau-h$、$b=\tau+h$ 之间，两钟相位始终留在 $U$ 内，故整个 $[a,b]$ 都通过原三窗。用临界线定理所推出的计数余项核对可知，$\tau$ 两侧各长 $h$ 的计数主项增量都覆盖相应端点的误差与取整损失，得到 $N(a+)<n\le N(b-)$。这里 $N(a+)$ 计入端点 $a$ 的重数，$N(b-)$ 只计 $b$ 以下的零点。因此 $a<\gamma_n<b$，且该零点在临界线上。取 $H=\gamma_n> A_{\mathrm{return}}>H_0$，上表的六个接触点与七个权重便实现十二个码和三带质量预算。该计数未判定 $\gamma_n$ 的重数奇偶，也未将它隔离为窗内唯一的零点。上述无条件奇阶结论来自间隙矩与相位回访。有限复算核验的是相位与计数余量和十二个格界。 [显式序号证明](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7275351052) · [有限复算](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7275353722)
+
+也可以从任意给定的高编号出发，问平滑中点能否代替实际零点判窗。令 $M_\vartheta(t)=1+\vartheta(t)/\pi$，其中 $\vartheta$ 是黎曼–西格尔相位，在上升支取 $M_\vartheta(t_n)=n-\tfrac12$。在零点之外，精确计数为 $N(t)=M_\vartheta(t)+S(t)$。由冻结的临界线定理 [@thm-ou-ch03-imported-rh]，可用 Carneiro、Chandee 与 Milinovich 的估计 $|S(t)|\le(1/4+o(1))\log t/\log\log t$。以下是书面推导。在高度 $\gamma_n$，计数从左、右两侧的极限分别为 $M_\vartheta(\gamma_n)+S(\gamma_n-)$ 和 $M_\vartheta(\gamma_n)+S(\gamma_n+)$。该高度的每个重复编号都使 $n-\tfrac12$ 夹在两者之间，因而同一余项界适用于每个编号。计数渐近式 $N(t)\sim t\log t/(2\pi)$ 给出 $\gamma_n/t_n\to1$。用中值定理将计数误差除以两高度间的斜率 $M_\vartheta'(t)\sim\log t/(2\pi)$，可得对任意 $\varepsilon>0$，充分大的 $T$ 上，凡 $T\le t_n\le2T$ 都有 $|\gamma_n-t_n|\le r_T=(\pi/2+\varepsilon)/\log\log T$。保持原三窗的阈值及端点取舍，沿闭区间 $[t_n-r_T,t_n+r_T]$ 检验双钟相位和辐边软化参数 $(\Phi(t),\delta(t))$。若沿途处处通过，或处处未通过，中点就给出第 $n$ 枚零点的判定。若区间内两种结果都出现，单凭该包围仍无法判定。在某个具体高度使用这条规则，须用有效计数界或独立认证的同编号高度区间核实包围。[文献估计，定理 2](https://doi.org/10.1007/s00208-012-0876-z) · [计重编号与闭窗的推导](https://github.com/the-omega-institute/trureturing-experiments/blob/bdcf4a9d75b1548b711273ffec2453d8c71e75d6/experiments/ch39-omega-research/replay/ch39-rh-capped-prime-grid.md)
 
 允许任意正实高度时，六个输入格与六个较高留出码所需的最少支撑点数恰为五。将同一组十二个码格代入五个有理核函数证书，可知五个互不相交的径向区间各有正质量。下表用每个区间各一点达到这一下界，同时满足 $9.99999\times10^{-11}<p(B)-W<10^{-10}$。[五区间下界](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7248962732) · [较高码表](https://github.com/the-omega-institute/trureturing-books/issues/1957#issuecomment-7244044435)
 

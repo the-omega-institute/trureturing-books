@@ -34,13 +34,40 @@ $$
 
 Multiplication by $x^\epsilon$ can only decrease the norm on $(0,1]$. On $(1,\infty)$ the unweighted tail is bounded by $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$. At $\epsilon=1/4$ the norm error is $O(N^{-1/12})$. The constants here may depend on the fixed damping parameter. [Báez–Duarte, §2, Lemma 2.1 and Eq. (2.7)](https://arxiv.org/abs/math/0202141v2)
 
+**First-order Riesz weights.** In the same finite dilation space, give term $a$ the weight $1-a/X$. Let $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$. Fix $0<\epsilon<1/2$, $0<b<\epsilon$, and $\delta>0$. The contour estimate gives a single $C>0$ such that for every real $X\ge1$ and $t$,
+
+$$
+|S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
+$$
+
+The shifted contour stops at real part $-b$, so the reciprocal zeta factor is evaluated at real part at least $1/2+\epsilon-b$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives nonvanishing at each point in this half-plane where zeta is analytic. The reciprocal extends analytically through the zeta pole. The shift crosses only the pole of the Perron kernel at the contour variable $z=0$. [Main repository formalization](https://github.com/the-omega-institute/trureturing/issues/36666)
+
+For fixed $0<\epsilon\le1/4$, take $\delta=1/16$ and use the right-line zeta growth bound with exponent $1/16$ at large heights. Continuity covers the remaining compact segment. Reflection and $|s_-|\ge(1+|t|)/5$ bound the squared error after multiplication by $\zeta(s_-)/s_-$ by $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$. Integration gives $O_{\epsilon,b}(X^{-2b})$. The constant may depend on $\epsilon$ and $b$. [Right-line zeta growth](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+
+**The cutoff rate on the positive half-line (written derivation).** Still fixing $0<b<\epsilon\le1/4$, put $G_X(x)=x^{-\epsilon}\sum_{a\le\lfloor X\rfloor}\mu(a)a^{-2\epsilon}(1-a/X)\rho_a(x)$, and let $G(x)=x^{-\epsilon}f_{2\epsilon}(x)$. The whole-half-line identity $\int_0^\infty x^{s-1}\rho_1(x)\,dx=-\zeta(s)/s$ for $0<\Re s<1$ and the substitution $u=ax$ give $\mathcal M G_X(t)=-(\zeta(s_-)/s_-)S_X(t)$ in the angular frequency convention $\mathcal M g(t)=\int_0^\infty x^{-1/2+it}g(x)\,dx$. Each finite sum is $O(x^{-\epsilon})$ near zero and $O(x^{-1-\epsilon})$ at infinity, so it and its finite differences satisfy the square-integrability and absolute-convergence hypotheses of Mellin–Plancherel. [Báez–Duarte, §2.2, (2.6)–(2.7)](https://arxiv.org/pdf/math/0202141v2#page=4)
+
+In a finite difference, the reciprocal zeta terms cancel. The bound above, $|u-v|^2\le2(|u|^2+|v|^2)$, and Mellin–Plancherel with measure $dt/(2\pi)$ give $\|G_Y-G_X\|_2^2\ll_{\epsilon,b}Y^{-2b}+X^{-2b}$. For each $x>0$, $\rho_a(x)\le1/(ax)$ gives a summable majorant $x^{-1-\epsilon}a^{-1-2\epsilon}$ independent of the cutoff, so $G_Y(x)\to G(x)$ along integer $Y\to\infty$. Fatou's lemma applied to the squared finite differences gives
+$$
+\|G-G_X\|_{L^2(0,\infty)}\ll_{\epsilon,b} X^{-b}\qquad (X\ge1).
+$$
+Thus the limit is the stated fractional-part series in $L^2$. This estimate fixes the damping. Letting $\epsilon$ tend to zero requires separate control of the zeta quotient discussed below. [Lean formalization](https://github.com/the-omega-institute/trureturing/issues/37012)
+
 **Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) places all zeros of $\Xi$ on the real axis. Pairing opposite zeros gives the Hadamard product $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
 
 $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
 $$
 
-is analytic and bounded in modulus by one in the upper half-plane. Each real zero lies at least as far from $z+i\epsilon$ as from $z-i\epsilon$, so each paired factor has this bound. On the real boundary conjugation symmetry gives $|B_\epsilon(t)|=1$. For $P_a(t)=a/[\pi(t^2+a^2)]$ and $a>0$, apply the Poisson formula to the bounded harmonic function $\Re B_\epsilon$ to obtain
+is analytic in the upper half-plane and extends continuously to the real boundary because its denominator is nonzero on the closed half-plane. Each real zero lies at least as far from $z+i\epsilon$ as from $z-i\epsilon$, so comparison of the paired factors gives $|B_\epsilon(z)|\le1$. On the real boundary conjugation symmetry gives $|B_\epsilon(t)|=1$.
+
+For $a>0$, let $P_a(t)=a/[\pi(t^2+a^2)]$, the centered Cauchy probability density of scale $a$. The [upper half-plane Poisson energy identity](lean:D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy) applies to $F$ holomorphic in the open upper half-plane, continuous on its closure and bounded there in modulus by one. It gives
+
+$$
+\int_{\mathbb R}|1-F(t)|^2P_a(t)\,dt
+=2(1-\Re F(ia))-\int_{\mathbb R}(1-|F(t)|^2)P_a(t)\,dt .
+$$
+
+Taking $F=B_\epsilon$ makes the last term zero by unit boundary modulus, so
 
 $$
 \int_{\mathbb R}|1-B_\epsilon(t)|^2P_a(t)\,dt
@@ -60,7 +87,7 @@ The last equality expands $\zeta(s)$ and $A(s)$ at $s=1$ and uses $\Gamma'(1/2)/
 
 **The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the convergence criterion for the Möbius Dirichlet series in $\Re s>1/2$. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
 
-Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. Apply the Poisson formula to $B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. This gives
+Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. Apply the same energy identity to $F=B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. This gives
 
 $$
 \begin{aligned}

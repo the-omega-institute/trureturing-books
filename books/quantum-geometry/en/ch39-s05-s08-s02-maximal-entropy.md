@@ -382,6 +382,68 @@ Each graph edge has at least one nonscalar coefficient at $v$. Choose such coeff
 
 Dropping unit translation invariance permits disjoint Bell dimers on an even-sided torus with nonzero entropy across a cylinder cut through dimers. Allowing ground-state degeneracy also permits nonzero entropy in a coherent superposition of the two aligned ground states of a diagonal ferromagnetic Ising model. For the general interaction-algebra structure, see [Bravyi and Vyalyi, Section 5](https://doi.org/10.26421/QIC5.3-2).
 
+**Noncommuting two-site realization on square tori (`manual derivation`, using `Literature`).** On any square torus of even side length $L\ge4$, place one qubit per site and take the nearest-neighbor Hamiltonian
+
+$$
+H(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v.
+$$
+
+There exists $g_*>0$ independent of $L$ such that, for each fixed $0<g<g_*$, $H(g)$ has a unique ground state and a uniform positive spectral gap. For every cut $A\mid B$ with $m$ crossing edges, let $\rho_A$ denote the reduced ground state on $A$. Using natural logarithms,
+
+$$
+c_gm\le S(\rho_A)\le C_gm,\qquad 0<c_g\le C_g<\infty,
+$$
+
+where the constants are independent of both $L$ and the cut. The following manual derivation applies results from four published papers to this model.
+
+Let $N=L^2$ and consider the path $H(sg)$ for $s\in[0,1]$. With $Q_v=(I-Z_v)/2$, write on each translated three-site block $\{v,v+\hat x,v+\hat y\}$
+
+$$
+\begin{aligned}
+h_v^0&=Q_v+Q_{v+\hat x}+Q_{v+\hat y},\\
+\phi_v(s)&=-\tfrac32 sg X_v(X_{v+\hat x}+X_{v+\hat y}),\\
+\sum_v(h_v^0+\phi_v(s))&=\tfrac32(H(sg)+NI).
+\end{aligned}
+$$
+
+Each $h_v^0$ is diagonal in the computational basis, has a unique zero eigenstate, and has local gap $1$. Each site is counted three times and each undirected edge once. The perturbation satisfies $\|\phi_v(s)\|\le3g$. Yarotsky's Theorem 1(1) applies to periodic boxes under the local hypotheses of Eqs. (1)–(2). Take its fixed small-perturbation bounds $\alpha_*,\beta_*>0$, for instance restricting to $0<g<g_*=\min(1/4,\beta_*/6)$. The same local bounds can be used to choose the time step and cluster-expansion decay constant in the proof (Section 2, Eq. (8)), yielding a gap bound for the rescaled Hamiltonians uniform in $s,L$. Multiplying by $2/3$ recovers a uniform positive gap and uniqueness of the ground state along the original path. [Yarotsky, Ground states in relatively bounded quantum perturbations of classical lattice systems](https://arxiv.org/abs/math-ph/0412040v1)
+
+For the lower bound, distribute the energy over the edges as $H(g)=\sum_e h_e$, where $e=uv$ and $h_e=-(Z_u+Z_v)/4-gX_uX_v$. For the Bloch components $x_i,z_i$ of a two-site product state, $1-z_i\ge x_i^2/2$, so
+
+$$
+\langle h_e\rangle+\tfrac12
+\ge \tfrac18(x_u^2+x_v^2)-gx_ux_v\ge0
+\qquad (0<g\le1/4).
+$$
+
+By convexity, all separable two-qubit states have energy at least $-1/2$, a threshold attained by the all-zero state. Choose a horizontal perfect matching on the even torus and put each dimer in the ground state of $-Z_u-Z_v-gX_uX_v$. The even-parity block has eigenvalues $\pm\sqrt{4+g^2}$ and the odd-parity block has eigenvalues $\pm g$. The dimer ground state has even parity, so each single-site $X$ expectation vanishes and bonds outside the matching contribute zero interaction energy to this trial product state. The variational principle gives $E_0\le-(N/2)\sqrt{4+g^2}$. The unique ground-state density matrix respects all translations and quarter-turn rotations, so the $h_e$ expectations are equal on all $2N$ edges. Thus every ground-state bond marginal $\rho_e$ satisfies
+
+$$
+\operatorname{tr}(h_e\rho_e)\le-\tfrac12-\delta_g,\qquad
+\delta_g=\frac{\sqrt{4+g^2}-2}{4}>0.
+$$
+
+Let $d_\to(\rho_e,\mathrm{Sep})=\inf_{\sigma\in\mathrm{Sep}}\|\rho_e-\sigma\|_{\mathrm{LOCC}\to}$ be the distance to the two-qubit separable set in the norm of local operations and one-way classical communication (LOCC). Measuring $Z_u$ alone, $Z_v$ alone, or both local $X$ observables and reporting their product gives binary measurements implementable by one-way LOCC. For every separable $\sigma$, the absolute energy difference is therefore at most $(1/2+g)\|\rho_e-\sigma\|_{\mathrm{LOCC}\to}$. The witness gap gives $d_\to\ge\delta_g/(1/2+g)$. Equation (12) (Corollary 1) of the corrected Brandão–Christandl–Yard paper bounds squashed entanglement by $E_{\rm sq}\ge d_\to^2/(16\ln2)$ in bits, yielding $E_{\rm sq}(\rho_e)\ge\delta_g^2/[16(1/2+g)^2]$ in nats. [Faithful Squashed Entanglement, Corollary 1, Eq. (29), and footnote 3](https://arxiv.org/abs/1010.1750v5)
+
+Greedily select a matching $M$ among the $m$ crossing edges. Each selection eliminates at most $7$ edges including itself, since both endpoint degrees are at most $4$. Thus $|M|\ge m/7$. Pure-state normalization of squashed entanglement gives $E_{\rm sq}(A:B)=S(\rho_A)$. Iterating strong superadditivity over the disjoint endpoints of the matching and using nonnegativity on the remaining subsystems yields
+
+$$
+S(\rho_A)\ge\sum_{e\in M}E_{\rm sq}(\rho_e)
+\ge\frac{\delta_g^2}{112(1/2+g)^2}\,m.
+$$
+
+This gives the uniform positive lower-bound constant $c_g$. [Christandl and Winter, Squashed Entanglement, Example 2 and Proposition 4](https://arxiv.org/abs/quant-ph/0308088v3)
+
+For the upper bound, transport the unique ground state from $\lvert0\rangle^{\otimes N}$ along the uniformly gapped path by quasi-adiabatic continuation. Van Acoleyen, Mariën, and Verstraete's Eqs. (16)–(19) decompose its generator into terms $k_v(s,r)$ supported on Manhattan-metric balls of integer radius $r$ centered at sites $v$. The path has uniform bounds on local terms, derivatives, interaction range, and gap, so the filter can be chosen with $\|k_v(s,r)\|\le F_g(r)$, where $F_g$ decays faster than any power and is independent of $s,L,v$. Each ball has at most $b_r=1+2r(r+1)$ sites, since taking coordinates modulo $L$ can only reduce its cardinality. The ball is connected, so if it meets both $A,B$, it contains a crossing edge. For each such edge, the center is within $r$ of its $A$ endpoint. Hence at most $mb_r$ centers contribute to the entropy rate at radius $r$. Terms supported entirely on either side contribute zero. The small incremental entangling bound (Eq. (2)) bounds the absolute rate contributed by each term by $18b_r\log2\,F_g(r)$. Integrating from the product state's zero entropy along $s$ gives
+
+$$
+S(\rho_A)\le C_gm,\qquad C_g=18\log2\sum_{r\ge0}b_r^2F_g(r)<\infty.
+$$
+
+The sum converges since $b_r^2=O((1+r)^4)$. This ball count applies directly to cuts of arbitrary shape. [Van Acoleyen, Mariën, and Verstraete, Entanglement rates and area laws, Eqs. (2), (16)–(19)](https://arxiv.org/abs/1304.5931v3)
+
+For the digitized Rauzy tile cut above, choose even tori with a sufficient guard band. At fixed sufficiently small $g>0$, $S(\rho_A)=\Theta(h^{-D_F})$. The Hamiltonian is strictly translation invariant, has interaction range $1$, and uses at most two-site terms with one qubit per site. Its genuine two-body coefficient graph is the degree-four nearest-neighbor graph, and every cut with a crossing edge has positive entropy. The preceding commuting obstruction therefore rules out a decomposition into mutually commuting Hermitian terms supported on at most two sites. This establishes the leading power-law order under the noncommuting condition.
+
 ::: {.problem #prob-ch39-p2e-fractal-horizon title="Open Problem: Rauzy Fractal-Horizon Entanglement Scaling in Pisot Cut-and-Project Quantum Many-Body Systems"}
-**Remaining questions (`OPEN`).** Do these realizations have definite leading entropy coefficients? On the square tori above with fixed interaction range bound $R$ and $L>2R$, can a strictly translation-invariant Hamiltonian with one qubit per site, a unique ground state, and at most two-site terms give the same leading power or a fractal subleading term when it admits no such commuting decomposition? Beyond the strong-$C$ filling established for $0<\rho<(\sqrt5-1)/2$, how does spatial entanglement scale at other fillings, in particular in the half-filled ($\mu=0$) Tribonacci open chain? The strong-$C$ interval bound is in [Appendix O.2.6](ch39-s05-s08-s06-open-chain-spectrum.md#sec-ch39-s05-s08-s06-open-chain-spectrum). Can such scaling occur for general anisotropic Pisot acceptance windows with $K\ge4$? For a given spatial cut, what further conditions characterize failure of the codimension-one area law in Euclidean scale?
+**Remaining questions (`OPEN`).** Do these realizations have definite leading entropy coefficients? For the strictly translation-invariant, one-qubit-per-site noncommuting two-site model with unique ground state above, the leading power-law order is established for sufficiently small fixed positive coupling. Does it have a fractal subleading term, and how can that term be determined? Appendix O.2.6 gives an area-law bound at strong-$C$ filling and a uniform logarithmic interval entropy bound [@rem-ch39-p2e-tribonacci-log-interval-entropy] at half filling ($\mu=0$) in the actual even Tribonacci open chain. At half filling, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one, uniformly over starts. [@rem-ch39-p2e-tribonacci-half-filled-interval] At typical half-lengths the midpoint entropy has logarithmic order. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] Stationary moments determine its leading coefficient. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] Does this coefficient have a closed form? At every start there are infinitely many half-lengths with bounded midpoint entropy. [@rem-ch39-p2e-tribonacci-bounded-midpoints] How does spatial entanglement scale at other fillings? Can such scaling occur for general anisotropic Pisot acceptance windows with $K\ge4$? For a given spatial cut, what further conditions characterize failure of the codimension-one area law in Euclidean scale?
 :::
