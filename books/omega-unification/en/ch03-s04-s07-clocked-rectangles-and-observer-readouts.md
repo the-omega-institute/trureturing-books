@@ -343,6 +343,28 @@ For front and middle insertions, reading $3$ is the state following the first ga
 
 `ARGUED` Hence, for any insertions of inverse pairs into both programs giving the same final instruction count, at least one synchronized Hopf chord is at least $\sqrt{32/125}$. If all distances were strictly smaller, the synchronized vertices would be in the same components and the component records would agree at every tick, contradicting their distinct reduced paths. This lower bound covers nested insertions. Its optimality remains open.
 
+### Do three matching Hopf readings determine transport on a small arc? {#clock-ou-mirrored-right-arcs}
+
+On the round unit $S^3$, take the short great-circle arc from $1$ to $Q=e^{jc}$ with $0<c<\pi/2$. Its midpoint is $M=e^{jc/2}$. Consider two broken routes with respective midpoints
+$$
+U_\pm=M e^{\pm i\beta},\qquad \cos h=\sqrt{\cos c},\qquad
+\cos\beta=\frac{\cos h}{\cos(c/2)},\quad 0<\beta<\pi/2 .
+$$
+Both legs of each route have length $h$ because the real inner products of $U_\pm$ with the endpoints equal $\cos h$. Since $\cos c=\cos^2h$, the spherical cosine law makes each corner a right angle. The Hopf readout $H(q)=qi\bar q$ gives $H(U_+)=H(M)=H(U_-)$. At fractions $0,1/2,1$ of each route’s own arclength the three projected samples agree point by point. At common speed $v$, both broken routes take time $2h/v$ and the direct route takes $c/v$.
+
+Use Levi-Civita transport for the round metric. All four vertices lie on the great two-sphere cut out by $\operatorname{span}_{\mathbb R}\{1,j,Mi\}$. The two triangles with the direct route as common edge are reflections with the same area $E$ and opposite orientations. In the spherical half-area formula the absolute determinant of the three unit vertices in that three-dimensional space is $1-\cos^2 h$. The denominator is $1+2\cos h+\cos c=(1+\cos h)^2$, giving $\tan(E/2)=\tan^2(h/2)$. The normal to the great two-sphere is parallel along the loop. The area formula for parallel transport on the unit sphere therefore gives the relative rotation angle of the frames transported along the two broken paths,
+$$
+2E=4\arctan\!\bigl(\tan^2(h/2)\bigr)=\tfrac12c^2+O(c^4).
+$$
+The angle is positive at every sufficiently small positive scale.
+
+One extra reading at the midpoint of the first leg resolves the ambiguity. Its unit quaternion is $(1+U_\pm)/\sqrt{2(1+\cos h)}$. Substitution into $H$ gives opposite $j$ components, separated by
+$$
+\frac{2\sin(c/2)\sin\beta}{1+\cos h}=\tfrac14c^2+O(c^4),
+\qquad \sin\beta=\tan(c/2).
+$$
+The direct route has zero $j$ component at the corresponding quarter of its arclength. Thus the additional sample distinguishes all three paths while the broken routes retain identical original Hopf readings and elapsed times. These arcs, the round metric and the speed law specify a continuous geometric model. Realization of the vertices by a particular program over the 64 gates requires checking its instructions.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
