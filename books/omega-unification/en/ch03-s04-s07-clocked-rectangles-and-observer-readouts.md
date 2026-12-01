@@ -595,6 +595,19 @@ Let $O_*$ align the two sum and difference directions exactly. Since $\beta+\gam
 
 Changing the initial state from $q$ to $q_*$ changes an inner product between the images of two specified gates by at most $2\cdot2^{1/4}\sqrt E$, including the case where one action is the identity. In the $288$-point critical orbit every overlap with the starting vertex other than $C=\cos h_*$ is at least $1-C$ away from $C$, by comparison of the quadratic-field coordinates. Here $2\cdot2^{1/4}\sqrt E+E<0.0375<C-C^2<1-C$ and $\cos h=C-E/2$. Consequently both legs at the corner must have overlap $C$ at $q_*$, using the inverse gate for the incoming leg. The overlap between the two neighbors at $q_*$ must be $1,C$, or $(2+\sqrt2)/4$, each at distance at least $C-C^2$ from $C^2$. At $q$ the right corner requires that overlap to equal $\cos^2 h$, and $|\cos^2 h-C^2|\le E$, contradicting the error bound. This gives a sufficient exclusion interval for right corners. The sharp right-corner threshold remains open here.
 
+Can one direct arc and two orthogonal legs be compared within a distinguishing loop at finite logarithmic time? Start at $q=(4,2,0,4)/6$ and execute $(30030,546,770,77,26,33)$. In order, the signed vertices multiplied by six are
+$$
+(4,2,0,4),\ (4,4,2,0),\ (0,4,4,2),\ (-2,4,0,4),\
+(0,2,-4,4),\ (4,0,-4,2),\ (4,2,0,4).
+$$
+Every consecutive overlap is $C=2/3$, and the first and third vertices have overlap $4/9=C^2$, so the first two legs form an exact right corner. Replace these two legs by the direct short arc to the third vertex. Both routes reach the same point in time $2K\log(3/2)$ under $\tau(x)=-K\log\cos x$. Appending the same four remaining legs also preserves total elapsed time. The original loop consists of six native steps of length $h=\arccos(2/3)$. Its direct replacement uses the round geodesic structure.
+
+The six-step native loop distinguishes every distinct interior complementary pair by its total rotation angle. Use the same $z,y,N$ with the present $h,C$. The six-factor polynomial recursion gives scalar part $P$ with $P(z)-P(1-z)=16y^2(1-2z)/27$. Its sign also matters since the angle reading discards the sign of a normalized rotor. In the degree-six Bernstein basis $\binom6j z^j(1-z)^{6-j}$, the coefficients of $P$ in order from $j=0$ to $6$ are
+$$
+1,\quad 2/3,\quad 473/1215,\quad 314/1215,\quad 85/243,\quad 2/3,\quad 1 .
+$$
+All coefficients are positive and the basis weights sum to one. As a numerical check, the full-loop frame traces at $\lambda=1/4$ and $3/4$ are $1.92312127$ and $1.81514973$, respectively, rounded to eight decimal places. Thus the infimum of distinguishing step lengths for loops containing a right corner lies in $[h_0,\arccos(2/3)]$, with the lower endpoint itself already excluded as a distinguishing step.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
