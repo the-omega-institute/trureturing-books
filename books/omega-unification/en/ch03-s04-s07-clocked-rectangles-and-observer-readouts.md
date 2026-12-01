@@ -77,6 +77,8 @@ $$
 
 At fixed centers $k=0$, $\Phi_m(0)=1/(m-1)$ and the eigenvalues of $Q_m$ are $(1/4,3/4)$ and $(7/16,5/16)$, respectively. The maximum coordinate truncation bias for the actual two masses is thus $\Theta(H^{1-m})$. Integration by parts gives $\Phi_2(k)=\cos k-k(\pi/2-\operatorname{Si}(k))$ and $\Phi_4(k)=\cos k/3-k\sin k/6-k^2\Phi_2(k)/6$, with $\operatorname{Si}(k)=\int_0^k\sin v\,dv/v$. Alternating Taylor remainder bounds verify a sign change of $\Phi_2$ in $(0.87547510432583495,0.87547510432583500)$ and of $\Phi_4$ in $(1.14562955559984078,1.14562955559984082)$. Choose an exact root $k_m$ in the corresponding interval for each kernel. The leading truncation bias cancels in both windows, giving reconstruction biases of $O(H^{-2}\log H)$ and $O(H^{-4}\log H)$, respectively. Using approximate roots $k'_H$ for the displacements $k'_H/H$ preserves these bounds when $|k'_H-k_m|=O(\log H/H)$, since $\Phi'_m$ is bounded near the root. When the actual centers are used in the inverse, additional reading errors bounded by $\eta$ contribute at most $G_m\eta$ to the maximum-norm error. The asymptotic constants depend on the fixed bandwidth and frequencies. Accurate window calibration and the realization of the two arithmetic readings through geometric lags belong to the instrument model.
 
+Sharing one center calibration across the fourth and sixth powers carries a cost. Apply the preceding formula using the [sixth-power kernel defined in Appendix C](appendix-c.md#ou-overlapping-prime-power-windows). The diagonal and off-diagonal entries of $Q_6$ are $20/64$ and $-1/64$. Put $P_m(k)=(m-1)\Phi_m(k)$. The Laplace representation of $v^{-m}$ gives the factor $(t\cos k-k\sin k)/(t^2+k^2)$ in the integral for $\Phi_m$, with weight $t^{m-1}e^{-t}/(m-1)!$. Differentiating the original cosine integral and applying the same representation shows that $P_m$ decreases strictly on $(0,\pi/2)$. At the fourth-power zero, the extra factor $t^2/20$ in the sixth-power integral gives more weight to the positive side of the sign change at $t=k\tan k$. The sixth power therefore cancels its leading term at the larger shift $k_6\approx1.279350431549$, leaving a reconstruction bias of $O(H^{-6}\log H)$. Suppose the two kernels are inverted separately with a single shared $k\in[0,\pi/2]$. Divide each maximum-coordinate truncation error by its own fixed-center leading term. The larger of the two normalized errors is minimized to leading order at $-P_4(k)=P_6(k)$. The unique solution is $k\approx1.214552914886$ and the residual leading fraction is $0.073177717307$. This is the asymptotic value in the absence of measurement noise. Inversion at the actual centers also amplifies per-channel measurement errors by factors $1+6z^2+O(z^3)$ and $1+90z^2/11+O(z^4)$ for the fourth and sixth powers, respectively, where $z=k/(BH)$.
+
 `ARGUED` Could a continuous scan of the entire window tolerate more noise? Translate the suspected position $\log m$ to $0$ and scan $[-a,b]$ with $a,b>0$. Assume the analytic background on the window is known and treat the two homogeneous coefficients left by data outside the window as free. Compare an empty window with a single known slope jump $J=(\eta/Z)\Lambda(m)/\sqrt m>0$ at $0$. The smallest uniform distance between the two classes of local curves is
 
 $$
@@ -658,7 +660,7 @@ For independent centered local errors with $\mathbb E|Z_j|^2=1$, the expected sq
 
 ## G.5.6 Transported frames at fixed log time and fixed speed {#clock-ou-native-right-loop-frame-budget}
 
-`MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
+`MODEL` On the unit round spinor sphere, carry an oriented tangent frame by Levi-Civita transport. Compare a positive acute right route of leg angles $a,b$ with the direct short arc between its endpoints. Read the transported frames as projective spinors in the same calibrated apparatus. The [spherical excess formula](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport) gives the magnitude $\Phi$ of their relative rotation about the triangle's normal, with $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$. The root-mean-square difference of the labeled native returns is exactly $k/\sqrt{8(1+k^2)}$. For two shrinking legs it is asymptotic to $ab/(4\sqrt8)$. This measures a frame discrepancy even when the one-leg and two-leg log times agree.
 
 `ARGUED` Close each triangle by the reversed direct arc. Put $T(u)=-K\log\cos u$ with $K>0$. The complete loop costs $L=2[T(a)+T(b)]$ in log time. Each loop satisfies $\Phi<L/(4K)$, and the limiting coefficient is sharp. Indeed with $x=\tan(a/2),y=\tan(b/2)$ one has $2\arctan(xy)<2xy\leq x^2+y^2$, and $T(a)/K=\log[(1+x^2)/(1-x^2)]\geq2x^2$, with the same inequality for $b$. The principal angle of a product of loop rotations is at most the sum of their angles, by the triangle inequality for rotation distance.
 
@@ -670,7 +672,7 @@ To maximize a single rotation of cost $L$, put $r=-\log\cos a$ and $s=-\log\cos 
 
 In particular the least clock cost for a prescribed principal angle $0<A\le\pi$ is $4KN\operatorname{arsinh}(\tan(A/N))$ when $A<N\pi/2$. For $A\ge N\pi/2$ no finite cost suffices. Put $x=T/(4K)$. For fixed $T$, the maximal aligned angle before reduction to its principal value is $Nf(T/N)=x-x^3/(6N^2)+O(N^{-4})$. The quadratic convergence rate in lap count quantifies the error of the linear small-arc prediction for this optimized geometry.
 
-The earlier single-triangle bound uses the direct-arc cost $U=L/2$ and gives $\arccos(1/\cosh(U/(2K)))=f(L)$. Here it supplies the one-loop input to the optimization over $N$ loops. With rational half-angle controls, exact clock budgets form a countable set, since $e^{-T/(2K)}$ is a product of rational leg cosines. The rational choice $t=1/2$ attains the one-loop maximum at $L=4K\log(5/3)$. [Single-triangle frame angle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+The earlier single-triangle bound uses the direct-arc cost $U=L/2$ and gives $\arccos(1/\cosh(U/(2K)))=f(L)$. Here it supplies the one-loop input to the optimization over $N$ loops. With rational half-angle controls, exact clock budgets form a countable set, since $e^{-T/(2K)}$ is a product of rational leg cosines. The rational choice $t=1/2$ attains the one-loop maximum at $L=4K\log(5/3)$. [Single-triangle frame angle](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
 ### How closely does a large measured angle constrain each loop clock? {#clock-ou-finite-clock-near-equality}
 
@@ -692,6 +694,8 @@ At small total time with fixed even $N$, choose balanced, aligned loops of alter
 `CERT` For $K=1$, $N=3$, $T=12$ and $\epsilon=0.001$ radian, the sharp endpoints for each loop cost are approximately $3.79225810$ and $4.20811941$. They are obtained by setting $v=0$ in the first inequality and bisecting on each side of $x=1$. If the chosen loop costs exactly $4$, its two leg durations differ by at most $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$, approximately $0.09693177$.
 
 The [orientation-loss bound](#clock-ou-finite-loop-orientation-loss) controls the remaining loss from unequal loop normals.
+
+### Reading the prime scan, orientation and signed lift from triangular returns {#clock-ou-calibrated-triangular-returns}
 
 `MODEL / ARGUED` Suppose the instrument sets the delay of the [explicit-formula readout](#clock-ou-native-rectangle-prime-slopes) to $s=gA$, where $g>0$ is calibrated and $A\in[0,\pi]$ is the principal frame angle after $N$ triangular returns. By the frozen classical Riemann hypothesis theorem, the nontrivial zeros used in this readout lie on the critical line. The formula gives a derivative jump at $s=\log m$ of size $\eta\Lambda(m)/(Z\sqrt m)$ for each prime power $m$. Varying the leg ratio at fixed cost reaches every positive angle up to the maximum just computed. Hence the least clock budget per setting for reaching the jump is
 $$
@@ -764,11 +768,11 @@ In the body frame at $q=q(\theta,\theta)$ from the square construction, the row 
 
 At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time tends to $t$ and coherent orientation gives a signed angle tending to $t/(4K)$. If orientations are instead sampled independently and uniformly at each return, let $D_m$ be the root-mean-square labeled reading difference from the initial frame. For this sampling law $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$. Indeed the characteristic function of the sum of the signed angles is $(\cos\Phi_M)^m$ at unit argument, and $m\Phi_M^2\to0$. The two orientation procedures have exactly the same word clock at every finite height and cycle count.
 
-<a id="clock-ou-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-three-exposure-affine-phase).
+<a id="clock-ou-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-affine-phase-calibration).
 
 ### How many zero-spectrum readings resolve a shrinking arc? {#clock-ou-tent-cusp-route-sampling}
 
-`ARGUED` Use the [signed triangular-window preparation](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-signed-tent) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
+`ARGUED` Use the [signed triangular-window preparation](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-signed-window) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
 $$
 1-F(s)=\frac{s}{\eta Z}
  \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
@@ -843,7 +847,7 @@ V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
 $$
 The variance retains the all-shared leading coefficient precisely when $q=o(v(s))$. It stays of order $v(s)$ precisely when $q=O(v(s))$, since each unit of failure probability contributes between $2V_t+o(1)$ and $8V_t+o(1)$. Preserving the outer pair alone produces four times the limiting variance of preserving either adjacent pair alone.
 
-`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the [calibrated delay $s_*$ with $F(s_*)=0$](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-calibrated-zero), measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
+`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the [calibrated delay $s_*$ with $F(s_*)=0$](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-zero-calibration), measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
 $$
 \max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
  \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
@@ -854,7 +858,7 @@ A joint phase measurement supplies the missing value. Write $f=|F(2s_*)|^2$ and 
 $$
 H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
 $$
-The [doubled-delay enclosure](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-doubled-delay) gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
+The [doubled-delay enclosure](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-double-delay) gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
 
 ### How do background clicks affect discrimination of two connections? {#clock-ou-rotation-background-clicks}
 

@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "93394d06a301dd998426a4ae852714d756ead3f8",
-  "pinned_at": "2026-12-01T21:35:01Z",
+  "pinned_at": "2026-12-01T22:13:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1479,6 +1479,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ZeroDeficitFirstOrder.poisson_deficit_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:9f1ed16ea61d7ef18a5ed3f959eddda235427788d90153d01b4f0bbee1de0dac",
+      "line": 318,
+      "signature": "theorem poisson_deficit_first_order {a : ℝ≥0} (ha : 0 < a) (γ : ℕ → ℝ) (hγ : Function.Injective γ) (m : ℕ → ℕ) (hs : Summable (fun i => (m i : ℝ) * cauchyPDFReal 0 a (γ i))) : TendstoUniformlyOn (fun h r : ℝ => h⁻¹ * (∫ t, 1 - ∏' i, (1 - deficit (m i) r ((t - γ i) / h)) ∂cauchyMeasure 0 a)) (fun r => ∑' i, cauchyPDFReal 0 a (γ i) * ∫ u : ℝ, deficit (m i) r u) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ZeroDeficitOverlap.poisson_deficit_overlap",
@@ -1486,6 +1499,19 @@
       "statement_id": "sha256:6f2fa97775457a85d277a10b2ace60e5324db8b71cd93b65fb6a85b829bc6559",
       "line": 131,
       "signature": "theorem poisson_deficit_overlap {a h : ℝ≥0} (ha : 0 < a) (hh : 0 < h) (γ η : ℝ) (m n : ℕ) {r s : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) (hs : s ∈ Icc (0 : ℝ) 1) : Integrable (fun t : ℝ => deficit m r ((t - γ) / h) * deficit n s ((t - η) / h) * cauchyPDFReal 0 a t) ∧ (∫ t : ℝ, deficit m r ((t - γ) / h) * deficit n s ((t - η) / h) * cauchyPDFReal 0 a t) ≤ 2 * (m : ℝ) * (n : ℝ) * r * s * (h : ℝ) ^ 3 / ((a : ℝ) * ((γ - η) ^ 2 + 4 * (h : ℝ) ^ 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ZeroDeficitTail.poisson_deficit_tail",
+      "kind": "theorem",
+      "statement_id": "sha256:46bc2907f65f69ed1ccd5d1fa041612046d76fda6745c20ddad12a93c234f20e",
+      "line": 198,
+      "signature": "theorem poisson_deficit_tail {a h : ℝ≥0} (ha : 0 < a) (hh : 0 < h) (γ : ℕ → ℝ) (m : ℕ → ℕ) (r : ℕ → ℝ) (hr : ∀ i, r i ∈ Icc (0 : ℝ) 1) (hs : Summable (fun i => (m i : ℝ) * cauchyPDFReal 0 a (γ i))) (F : Finset ℕ) : let factor (i : ℕ) (t : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
