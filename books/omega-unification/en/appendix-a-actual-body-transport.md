@@ -132,6 +132,27 @@ $$
 
 Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$; the same map retains each legal edge's raw duration and every finite sum. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
 
+<a id="ou-native-stationary-mark-memory"></a>
+
+**Persistent-mark memory remains with the complete ray retained.** `ARGUED` The Haar factor above concerns a fixed conditional kernel. Hiding the original persistent mark also requires the [exact predictive-state classification](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure), with exception set $\mathcal E$. In the original stationary product preparation $\bar\mu(x)p_\lambda$, $x$ is the uncollapsed complete ray and $\bar\mu$ is the projective image of the original unit preparation. Conditional on the mark, the transition is reversible under this law. Although $x_j$ and $\lambda$ are independent at each individual epoch, the full ray sequence fails every finite-order Markov property on the nonexceptional part.
+
+To prove this, put $t_*=\min T_O$ and $r_z=\Pr_z(\tau=t_*)$ on a nonexceptional native orbit. The [orbit-constant duration law](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior) gives
+
+$$
+\frac{d}{dz}\log r_z=m_O(z)-t_*>0.
+$$
+
+Another duration has positive probability, giving strictness. At least two distinct supported marks therefore make $r_{\kappa\lambda}$ have positive variance. Now condition on any finite legal full-ray segment $h=(x_0,\ldots,x_k)$, with mark posterior $\pi_h$. Every mark gives the segment strictly positive likelihood, so this posterior retains the entire original support. Given the segment and mark, the past before the segment and the future after it are independent, by factorization of the hidden Markov chain. Inverse gates preserve the original overlap and duration. Reversibility therefore makes both conditional probabilities that the immediately preceding or following duration equals $t_*$ equal to $r_z$. Writing these events as $E_-,E_+$ and conditioning over the mark gives
+
+$$
+\operatorname{Cov}(1_{E_-},1_{E_+}\mid h)
+=\operatorname{Var}_{\pi_h}(r_{\kappa\lambda})>0.
+$$
+
+Both events are recovered from adjacent complete rays without address labels; the segment determines the orbit and $t_*$. If the ray sequence were $m$th-order Markov, then conditioning on a segment of at least $m$ states would make the next ray independent of the earlier past, forcing this covariance to vanish. A single current ray has $\pi_h=p$ and already disproves first-order closure. Thus the inference that epochwise independence of ray and mark allows multiplication of the prior-averaged kernel to recover the original persistent path law is false. The prior average supplies the stationary one-time conditional transition.
+
+Under the rational height law, every nonexceptional ray and legal finite segment has positive mass, so this is an actual failure for the original preparation. Under the real Haar product law, the same factorization holds for almost every current ray and its conditional legal segments, and the finite exception is null. The bounds $0\le r_z\le1$ control every infinite mark sum. On $\mathcal E$ all conditional kernels coincide, and the ray process on a blind-only preparation is Markov. This non-Markov conclusion uses the specified stationary reversible product preparation. A known fixed mark, or another preparation in which the visible invariant orbit determines the mark, has different hypotheses and is not excluded.
+
 ### Geometric reflection and native path pairings {#ou-boundary-native-geometric-reflection}
 
 **Does geometric $F$ lift to the required projective state?** `ARGUED` On the full projective carrier there is no involution $J$ satisfying $\rho J=F\rho$. Since $F$ sends the future tip to the past tip and the latter has only the scalar ray $[1]$ as its inverse image, $J$ would send every pure-imaginary ray to $[1]$. The distinct inputs $[i],[j]$ already contradict injectivity of an involution. This proof applies to the original rational unit rays, all rational rays and real projective space. It is a set-theoretic obstruction for the stipulated global registration and tip swap.
@@ -174,6 +195,8 @@ $$
 Since $|h|\le1/2$ and each $P_\lambda$ is a contraction, the sum is dominated by $\sum p_\lambda/4$. When the mark is visible, the same mark-independent observable is already negative. This geometric candidate therefore differs from the existing positive OS reflection. It neither invalidates ordinary time reflection nor adds a geometric boundary clock or physical-time law to the model.
 
 For continuous physical-time position paths, the [full position-algebra criterion](appendix-a-transfer-spectrum.md#ou-actual-position-os-obstruction) gives a separate result under local absolute continuity and its other stated hypotheses. This exact fixed two-instruction pairing uses no continuity or velocity hypothesis.
+
+The actual body already has two positive comparison results. [RH energy on actual normal-time frames](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh) keeps actual horizontal transport and its accrued normal clock, adds a selected conditional Haar refresh of rate $\kappa\lambda$, and characterizes that rate through one/two-time mode tests. The [positive path Grams](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram) combine a common mark, actual transport matrices and path clocks with the complete prime-power heat smoothing, giving exact clock/transport nullspaces and quantitative separation. These results retain their specified dynamics and calibration conditions. The present classification uses the same original 64-address process, height preparation, instruction clock and persistent tilt kernel; refresh has not been added to that kernel. The remaining task is an intertwiner from this original process to those actual-body dynamics or features that preserves paths, connection, reflection, probabilities, preparation and clock together, and derives physical weight and gain selection. Predictive-state classification does not supply that intertwiner or change the unfinished status of the [four physical derivations without fitting](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4).
 
 ### Clock recovery from finitely many conditional zero-frequency readings {#ou-actual-body-finite-frequency-clock}
 
@@ -258,6 +281,21 @@ $$
 $$
 
 For even $k\ge6$ the infimum is attained in the limit by rational matched preparations. Partition a half-circle into $k/2$ angles approaching $2\pi/k$ with rational intermediate directions and exact antipodal endpoint, then use the two respective orientations of the second half-circle. This retains the paired sign observations and approaches the displayed bound. The cumulative log clock can tend to zero as the matched words are refined while the coherent sign difference and length $2\pi f_0$ remain fixed. In fact any rational refinement along the same arcs with maximal angle $\epsilon\le1/2$ has $\tau\le\epsilon\sum_j\theta_j$. The finite edge list is part of the logarithmic clock protocol. The independently specified arclength rate law holds throughout each arc. A continuous-time sign observation on the refined paths needs a time law that controls their sampling, such as the quadratic-variation time of the horizontal diffusion construction.
+
+## A stronger integer gap on the ordinary rational normal chart {#ou-registered-normal-integer-gap}
+
+`ARGUED` Use a common positive denominator $D$ for the three ordinary rational chart registrations. Each integer normal has form $a=(Y-X,b)$, with $X,Y$ positive integers, $X^2+Y^2=D^2$ and $b\cdot b=(X+Y)^2$ in two or three transverse coordinates. Its squared norm is $N=2D^2$. For distinct, pairwise acute normal vertices $a,b_0,c$, put $U=a\cdot b_0$, $V=b_0\cdot c$, $W=a\cdot c$, $P=UV$, $R=NW$. The exact folded-minus-direct normal-clock difference is $\log(R/P)$. All three overlaps lie between 1 and $N-1$.
+
+The formal integer mixed-Gram gap allows the extreme pattern $U=V=N-1,W=N-2$ on a general integer shell. The ordinary body chart excludes that pattern. The first coordinates of all registered normals have parity $D$. If that pattern occurred, $a-b_0$ and $c-b_0$ would have squared norms two and mutual dot zero. Their first coordinates must vanish by parity. In at most three transverse coordinates, two vectors supported on exactly two coordinates with entries $\pm1$ and mutual dot zero must share their support. A signed coordinate permutation puts them at $(1,1,0),(1,-1,0)$. Equal norms force the first two transverse coordinates of $b_0$ to be $(-1,0)$ in this permutation. Its remaining transverse coordinate $z$ would then give the integer transverse length $m=X+Y$ with $m^2-z^2=1$. Factoring forces $m=1$, contradicting $m>D$.
+
+Let $t=\lceil2\sqrt{N-1}\rceil$ and $Q=\lfloor(2N-t)^2/4\rfloor$. If $|P-R|=1$, put $i=N-U$, $j=N-V$. Then $ij\equiv\pm1\pmod N$. The excluded corner is the only possibility with $ij=1$. Hence $ij\ge N-1$ and $i+j\ge t$. The arithmetic mean bound gives $4P\le(2N-i-j)^2\le(2N-t)^2$, so $P\le Q$. If $|P-R|\ge2$, write $N=2h$, $h\ge4$. The bound $t\le h+2$ gives $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$. Since an integer square is 0 or 1 modulo 4, $2Q>(N-1)^2\ge P$. In all cases $P\ne R$ yields the exact certificate
+
+$$
+Q|P-R|\ge\min(P,R),\qquad
+|\log(R/P)|\ge\log(1+1/Q).
+$$
+
+Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound. Equality is realized at $D=5$ by normals $a=(1,2,3,6)$, $b_0=(1,0,0,7)$, $c=(1,-3,2,6)$, where $N=50,U=V=43,W=37$ and $R/P=1850/1849$. Each is registered by $X=3,Y=4$ and a length-seven integer transverse vector. More generally if $m^2=2D^2-1$ and $2m-1=r^2+s^2$ for integers $r,s$, these registered examples have the form $b_0=(1,0,0,m)$, $a=(1,r,s,m-1)$, $c=(1,-s,r,m-1)$, with $X=(m-1)/2,Y=(m+1)/2$. For them $P=(N-m)^2$, $R=P+1$, and the integer bound is attained. The shells $D=5,29,169,985$ admit such examples. This certificate uses ordinary rational normalized chart data. The rational projective waist examples can have irrational normalized spinor coordinates and require their own denominator convention.
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 

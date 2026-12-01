@@ -367,3 +367,26 @@ $$
 Classify the endpoint as the target when the difference is strictly below $\gamma/2$. Applying Hoeffding's bound to the $2n$ independent Bernoulli variables, each with range length $1/n$ in the frequency difference, bounds each endpoint's misclassification probability by $e^{-n\gamma^2/4}$. This holds uniformly in $\eta$. The calibration may change between records if each paired measurement shares a calibration within the stated bound. The mean decision estimates the target mass of any endpoint law with the same bias bound.
 
 The quadratic depth cost is necessary near random flipping. Fix $\eta=\eta_0$ and compare a pure target with a nearest nontarget. The unknown readings have success probabilities $c=1-\eta_0$ and $c-\gamma$, respectively. The known-endpoint records have the same law in both experiments. Let $D=\sqrt{c(c-\gamma)}+\sqrt{(1-c)(1-c+\gamma)}$. For $n$ independent unknown readings the square-root overlap between the two record laws is $D^n$. Cauchy–Schwarz applied to the sum and difference of their square roots bounds total variation by $\sqrt{1-D^{2n}}$. The worst absolute bias of any $[0,1]$-valued estimate at these two endpoints is therefore at least $D^{2n}/4$. As $\eta_0\uparrow1/2$, Taylor expansion of the square roots gives $-2\log D\sim\gamma^2$. For $0<\epsilon<1/4$, the necessary depth is at least $\log(1/(4\epsilon))/(-2\log D)$, giving the same order $\gamma^{-2}$ as the upper bound.
+
+### How do three registrations recover the signed address law? {#spinor-ou-signed-residue-law}
+
+`ARGUED` At the identity seed, record the four categories of the signed scalar $\sigma=1-d_H/2$. Each batch samples the same address law $\mu$ modulo $16$ and keeps the index $j$ of the registration $r\mapsto5^jr$. Write $K=\langle5\rangle$, $M=\mu(K)$, $a_j=\mu(5^{-j})$, and $b_j=\mu(3\cdot5^{-j})$. In the order $1,0,-1/2,1/2$, the probabilities are
+
+$$
+P_j(\mu)=(a_j,M-a_j,b_j,1-M-b_j).
+$$
+
+The first two categories sum to the even change-of-line mass $M$. Any three distinct registrations read six address masses directly and recover the two unmeasured masses from their parity totals. With two registrations, a transfer between two unmeasured addresses of the same parity leaves the signed reports identical. [Change-of-line registration modulo sixteen and the signed scalar](appendix-a-native-gate-calibration-and-clocks.md#ou-native-joint-registration-averaging)
+
+For two candidate laws, write $T=M-M'$, $A_j=a_j-a'_j$, and $B_j=b_j-b'_j$. Let $\delta$ be the maximum total variation between corresponding reports at the three registrations. Parity is an event in each report, so $|T|\le\delta$. The unmeasured differences are $\sum_j(T-A_j)-2T$ and $\sum_j(-T-B_j)+2T$, summing only the three measured indices. Thus
+
+$$
+\operatorname{TV}(\mu,\mu')\le
+\sum_j\operatorname{TV}(P_j(\mu),P_j(\mu'))+2|T|\le5\delta.
+$$
+
+The factor $5$ is attained. For sufficiently small $t>0$, take $A_j=t,B_j=-t$ at the three measured positions and $T=t$. The unmeasured differences are $(-2t,2t)$, giving address total variation $5t$ and report total variation $t$ at each registration. When both laws share a known parity mass, $T=0$ gives the sharp factor $3$. Take $A_j=t$ at the measured positions, $A_*=-3t$ at the remaining position and all $B_j=0$. Both witnesses are small perturbations of the uniform address law.
+
+Keeping all four registrations lowers the sharp factor to $2$, including when the two parity masses differ. Exchange the laws so $T\ge0$. Each report TV equals $T$ plus the distances of $A_j$ and $-B_j$ from $[0,T]$. Group the eight entries by sign and use the distance budget $\delta-T$ in each row to obtain $\operatorname{TV}(\mu,\mu')\le2\delta$. With $T=0$, $A=(t,t,-t,-t)$, and $B=0$, every report has TV $t$ and the address TV is $2t$. [Sign decomposition and the sharp four-registration bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310843240)
+
+Squaring gives the probabilities $(a_j,M-a_j,1-M)$ for $1,0,1/4$. Even with all four registrations, the odd classes containing the one-line and three-line changes contribute a single total. Redistributing mass within those classes leaves every squared readout unchanged. The recovery concerns the law modulo $16$. With the smoothed prime-power preparation, reducing addresses modulo $128$ to these eight classes gives that law. [Inversion, sharp factors, and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310764063)
