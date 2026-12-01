@@ -38,6 +38,355 @@ $$
 
 而且共同全模式谱律在旋转等变对称 Markov 半群中刻画此刷新机制。若每个 $m\ne0$ 的非恒定 Fourier 能量为 $2m^2+\kappa\lambda$，则在全部特征函数上相等推出半群为热半群乘以 $e^{-\kappa\lambda u}I+(1-e^{-\kappa\lambda u})\Pi$。对于总质量 $M$ 的有限对称角跳测度 $\nu$，共同位移要求对全部非零 $m$ 有 $\int(1-\cos m\theta)d\nu=\kappa\lambda$，由 Fourier 唯一性得 $\nu=\kappa\lambda\,\text{Haar}+(M-\kappa\lambda)\delta_0$。非负性要求 $M\ge\kappa\lambda$，零点原子对位置无影响。仅第一模式读数也可由速率 $\kappa\lambda/2$ 的反点跳跃得到，其仅使奇模式能量移动，或由条件 Brownian 系数 $2+\kappa\lambda$ 得到，其使模式 $m$ 移动 $m^2\kappa\lambda$。这些可逆正模型有相同第一模式 RH 余弦而有不同高模式预测。
 
+## 哪些法向大圆弧仍是实际弧体的测地线？ {#ou-body-normal-geodesic-class}
+
+`ARGUED` 用弧体 Gauss 映射拉回一条正则单位法向大圆弧。其逆 Gauss 像恰在经线和腰部赤道时为内在测地线。写 $N=(\sin\lambda,\cos\lambda\,v)$、$r(\lambda)=(\sqrt2\cos\lambda-1)/2$。大圆的虚部方向留在固定平面，因此非经向弧位于一个经纬截面。法向和实际截面度量分别是 $d\lambda^2+\cos^2\lambda\,d\varphi^2$ 与 $d\lambda^2/2+r(\lambda)^2d\varphi^2$。[实际法向旋子与正则带](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+按单位法向速率参数化，记法向 Clairaut 常数为 $p=\cos^2\lambda\,\varphi'$，并令 $z=\cos\lambda$。逆像路径的实际速度平方为
+$$
+v_B^2=\frac12+\frac{p^2(1-2\sqrt2 z)}{4z^4}.
+$$
+实际 Clairaut 读数的平方为
+$$
+\left(r^2\frac{d\varphi}{d\ell_B}\right)^2
+=\frac{p^2(\sqrt2 z-1)^4}{16[z^4/2+p^2(1-2\sqrt2 z)/4]}.
+$$
+当 $p\ne0$ 且 $z$ 变化时，该表达式无法在区间上保持常数。分子对 $z$ 的三次项和二次项均非零，分母中两项均为零。恒定纬度的法向大圆位于腰部，因为其第一坐标关于法向弧长满足单位圆简谐方程。$p=0$ 时，方向固定且逆像路径是经线。经线和腰部赤道都满足实际测地线方程。
+
+若法向弧在纬度 $\lambda$ 以纬向切向出发，规定纬度增加为正，则初始实际测地曲率为
+$$
+k_g=-\frac{\sin\lambda}{2r(\lambda)^2}.
+$$
+该点的法向纬度加速度为 $-\tan\lambda$，法向速率到实际速率的换算为 $r(\lambda)/\cos\lambda$。按实际弧长计，实际测地线方程要求纬度加速度为 $2r'(\lambda)/r(\lambda)$。从换算后的加速度减去此量，再乘纬度坐标向量的长度 $1/\sqrt2$，得到所列曲率。分类和曲率针对正则度量。指定的逆 Gauss 弧仍实现精确法向旋子和法向钟比较。
+
+## 实际边界上的一次与两次直角折行 {#ou-actual-boundary-joined-clock-calibration}
+
+`ARGUED` 从同一点出发，一条路线斜行至腰部中央再折回，另一条沿子午线抵达腰部，沿腰部横走一段，再沿子午线折回。取实际边界 $g_B=du^2+f(u)^2g_{S^2}$ 的全测地大圆截面，宽度 $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$。在出发点和到达点都用同一规则定标架 $e_1=\partial_u,\ e_2=f^{-1}\partial_\varphi,\ e_3=k$，其中 $k$ 垂直于大圆平面且沿截面平行。记 $r=f(0),\ p=r/\sqrt2$。在 $0<a\le1/100$ 上有 $f(-a)>1/5>p$，定义半程的方位角和两端点
+
+$$
+\Phi(u)=\int_{-a}^{u}\frac{p\,dt}{f(t)\sqrt{f(t)^2-p^2}},\qquad
+b=2\Phi(0),\qquad A=(-a,0),\quad B=(-a,b).
+$$
+
+**两条路线的直角。** $\Gamma_1$ 沿 $\varphi=\Phi(u)$ 到达 $C=(0,b/2)$，再沿 $\varphi=b-\Phi(u)$ 回到 $u=-a$ 的 $B$。第一段按弧长的速度满足 $\dot u=\sqrt{1-p^2/f^2},\ f^2\dot\varphi=p$，代入即得截面的测地线方程 $\ddot u=ff'\dot\varphi^2$。第二段是第一段反向后的方位角镜像 $\varphi\mapsto b-\varphi$，也是测地线。在 $C$，入射与出射单位切向量为 $(e_1+e_2)/\sqrt2$ 和 $(-e_1+e_2)/\sqrt2$，内积为零。$\Gamma_2$ 依次经过 $A,(0,0),(0,b),B$。两条子午线都是测地线，腰部大圆因 $f'(0)=0$ 也是测地线。两个接头依次将 $e_1$ 转到 $e_2$、将 $e_2$ 转到 $-e_1$，经过 $C$ 时保持直行。各段均在正则带内，每条完整路线都可在直角处局部缩短。[实际边界的标架与联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+两条路线的长度分别为 $L_1=2\int_{-a}^0 f(u)\,du/\sqrt{f(u)^2-p^2}$ 和 $L_2=2a+rb$。在第一条路线的上行段，$du,d\varphi>0$，故 $ds=\sqrt{du^2+f^2d\varphi^2}<du+r\,d\varphi$。积分并加上镜像段即得 $L_1<L_2$。
+
+**两只钟的标定。** 在静态乘积时空 $-c^2dt^2+g_B$ 中，$t$ 是外加时间，体的纵坐标是空间坐标。允许瞬时转向与静止等待。两路同时从 $A$ 出发。令 $\ell=L_1/c,\ h=L_2/L_1$，让 $\Gamma_1$ 以 $4c/5$ 行进，在 $C$ 停留 $W=\ell(h^2-1)$，让 $\Gamma_2$ 以 $ch/(h^2+1/4)$ 匀速行进。两路首次抵达 $B$ 的时刻与积累的固有时分别为
+
+$$
+T=5\ell/4+W=\ell(h^2+1/4),\qquad
+\tau=3\ell/4+W=\sqrt{T^2-(L_2/c)^2}=\ell(h^2-1/4).
+$$
+
+若两路都匀速且不停留，同时抵达将给出不同的 $\sqrt{T^2-(L_i/c)^2}$。这里的等价涵盖端点、到达事件、总固有时及用相同端点输入计算的 AXIOM-Ω 输出（例如端点堆平移）。太极 S 分界弧的恒速律有其自己的弧长标定。[S 弧的恒速标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
+
+令 $t=\sqrt2\,a$、$x=b/2$。端点法线给出 $N_A\cdot N_C=N_C\cdot N_B=\cos t\cos x$ 及 $N_A\cdot N_B=\sin^2 t+\cos^2 t\cos(2x)$，故
+
+$$
+N_A\cdot N_B-(N_A\cdot N_C)(N_C\cdot N_B)=\sin^2 t-\cos^2 t\sin^2 x.
+$$
+
+在 $0<a\le1/100$ 时，$1/5<f(u)\le r$ 给出 $1/r\le\Phi'(u)<6$，故 $4a<x<6a\le0.06$。于是 $\sin x>x/2>2a>\tan t$，上式严格为负。三个内积均为正，取负对数得 $\tau_N(A,B)>\tau_N(A,C)+\tau_N(C,B)$。[法线重叠钟的定义](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+**沿两路输运同一支探针。** 平行向量角满足 $d\theta=-f'(u)d\varphi$。接头处连续复合输运，静止等待贡献恒等映射。$\Gamma_2$ 每段均有 $d\varphi=0$ 或 $f'=0$，故 $P_2=I$。$\Gamma_1$ 两段贡献相等，在共同端点标架中 $P_1=\operatorname{diag}(R(-J),1)$，其中 $R(J)e_1=\cos J\,e_1+\sin J\,e_2$。利用 $\arccos(p/f)$ 的导数得到
+
+$$
+J=2\int_{-a}^0 f'(u)\Phi'(u)\,du=\pi/2-2\arccos(p/f(a)),\qquad
+\sin J=r^2/f(a)^2-1.
+$$
+
+取唯一满足 $f(a)=100r/\sqrt{10001}$ 的深度。宽度在正半带严格递减，而 $r-f(1/100)>1/80000>r-100r/\sqrt{10001}$（用 $1-\cos x\ge x^2/4$，$0\le x\le1$）。故 $0<a<1/100$，$J=\arcsin(1/10000)$。从 $A$ 沿 $\Gamma_2$ 去、逆 $\Gamma_1$ 回，比较算子为 $H=P_1^{-1}P_2=\operatorname{diag}(R(+J),1)$。用单位宽度梯度 $X=\nabla f/|\nabla f|=e_1$ 制备，沿 $e_2$ 读取，得 $\langle e_2,HX\rangle=+1/10000$，原路往返读零。实际过去—未来反射 $(u,\varphi)\mapsto(-u,\varphi)$ 将 $A$ 送至 $(a,0)$。反射处的自然标架中转角变为 $-J$，梯度变为 $-e_1$，沿 $e_2$ 的读数仍为 $+1/10000$。
+
+**在 64 个门地址上读取该转角。** 把 $A$ 处的 $(e_1,e_2,e_3)$ 依次对准门立方体的 $(i,j,k)$，以 $H$ 的提升 $\cos(J/2)+k\sin(J/2)$ 作种子，对照种子为 $1$。记 $d=\cos J,\ s=\sin J$。遍历源、靶单位体对角线 $v=-u_b,\ w=u_a$，在隐去标签前记录 $w\cdot Hv$。展开前两坐标，若两对坐标的符号乘积相同，余弦项贡献 $\pm2d/3$，反之正弦项贡献 $\pm2s/3$。第三坐标贡献 $\pm1/3$。由此八个值 $(\pm2d\pm1)/3,\ (\pm2s\pm1)/3$ 各出现八次。恒等种子的分数 $1,1/3,-1/3,-1$ 的重数依次为 $8,24,24,8$。[无标签转角谱](appendix-a-hopf-fiber-clocks.md#ou-anonymous-gate-turn-spectrum)
+
+按序匹配这两个谱，最大逐项差为 $2s/3$，最高八项均值差为 $2(1-d)/3$。两种种子允许相同的确定性闭误差半径时，完整余弦谱能保证区分当且仅当逐项误差半径小于 $s/3=1/30000$，单读均值时则须小于 $(1-d)/3$。在各自临界值，两份精确报告的中点可由任一种子产生。固定转角容差 $\delta=1/10$ 弧度，自身匹配的转角至多为 $J$，其余至少为 $\arccos(1/3)-J$。两种种子恰好通过同一组八个 $u_a=-u_b$ 标签，在任一共用地址分布下通过率都精确相等。
+
+冻结定理 [@thm-ou-ch03-imported-rh] 给出实际非平凡零点的 $\operatorname{Re}\rho=1/2$，从而提供固定深度六素数估计所用的经典 RH 输入。先固定种子与容差，再按解析重数在高度 $Z$ 以内抽取正零点纵坐标，深度一时每个固定标签的权重为 $(1+O(1/\log Z))/64$。这个权重仅用于按地址抽样。完整谱要求在同一种子上遍历所有地址，单个零点只选出一个地址。要让 64 门原生执行这两条实际路线，还须给出端点制备、沿各段的门指令及其空间轨迹和时序。在原环境坐标中还有一个精确障碍：$e_2(A)=j$，而 $Hj$ 的 $j$ 分量是 $\cos J=\sqrt{99999999}/10000$，为无理数。原生双边门的四元数因子均为半整坐标，任何有限门词都会把 $j$ 送到有理坐标。[固定门词的六素数地址律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+## 腰球面上的等长路线与转弯数 {#ou-waist-turn-count-by-transport}
+
+两条路线若连起同一对端点，长度又相等，输运还分得清它们吗？边界反射 $u\mapsto-u$ 的不动球面是全测地的，半径为 $r_0=f(0)=(\sqrt2-1)/2$。用单位方向表示球面上的点，弧段角乘 $r_0$ 即为实际长度。取充分小的 $b>0$，记 $c=\cos b$、$s=\sin b$，沿大圆依次连接
+$$
+ A=ci+sk,\qquad B=i,\qquad C=\cos(5b)i+\sin(5b)j,\qquad D=cC+\sigma sk,\quad \sigma=\pm1.
+$$
+三腿的角长为 $b,5b,b$，两处都转直角。端点余弦为 $H=A\cdot D=c^2\cos(5b)+\sigma s^2$。若在同一对端点之间只转一次直角，可令两腿角长 $p,q$ 满足 $p+q=7b$、$\cos(p-q)=2H-\cos(7b)$。对充分小的 $b$ 有 $\cos(7b)<H<(1+\cos(7b))/2$，故可取 $0<p,q<\pi/2$ 且 $\cos p\cos q=H$。以它们为直角边的球面三角形具有所需的端点张角，旋转即可将首末点分别放到 $A,D$。两条路线的实际长度都是 $7br_0$，端点法向钟均为 $-\log H$。在静态乘积时空中以相同恒速行进，经过的坐标时间与固有时间也分别相等。
+
+沿实际走过的每一腿平行输运出发单位切向，再与抵达单位切向取内积。一转路线在拐角处正交，读数为零。三腿路线上，输运向量到 $B$ 时为 $-k$，沿中腿保持不变，最后一腿从 $C$ 沿 $\sigma k$ 出发，故读数为 $-\sigma$。即使只读取绝对值，闭加性误差半径小于 $1/2$ 时仍能辨别两条路线。若腰球面切平面中每个直角的角误差至多为 $\epsilon$，且各腿仍是测地线，则在 $0\le\epsilon\le\pi/4$ 时，一转读数绝对值至多为 $\sin\epsilon$，二转至少为 $\cos(2\epsilon)$。在平行标架中相加各次有向转角即得这两个界。当 $\epsilon<\pi/6$ 时，两类读数分离。
+
+还可以让两次实验从同一根指针出发。在腰球面的同一起始切平面中选定一个单位向量，比较它沿两路抵达同一端点后的方向。将每条路线沿同一条直达测地线闭合，按 Gauss–Bonnet 公式，围成的有向球面面积除以 $r_0^2$ 就是指针的额外转角。更一般地，设二转路三腿的角长 $A_1,B_1,C_1$ 均正，总和 $L<\pi$，并且存在同端点、同总长的一转路。依次记一转、二转路额外转角的绝对值为 $E_1,E_2$，则严格有 $E_1>E_2$。记端点张角为 $D$，取 $F(E)=\cos(D/2)[\cos(E/2)-\sin(E/2)]$。两腿的旋子乘积给出 $F(E_1)=\cos(L/2)$。三腿乘积给出的差 $F(E_2)-\cos(L/2)$ 有两种取值，分别是 $2\cos(B_1/2)\sin(A_1/2)\sin(C_1/2)$ 和 $\sin(B_1/2)[\sin((A_1+C_1)/2)-|\sin((A_1-C_1)/2)|]$。两式均严格为正，而 $F$ 在这些转角的范围内严格递减。将一转路取镜像，指针可得的两种夹角为 $E_1-E_2$ 与 $E_1+E_2$。在上例中，较小夹角在 $\sigma=+1$ 时为 $b^2+O(b^4)$，在 $\sigma=-1$ 时为 $5b^2+O(b^4)$。[旋子乘积推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313026427) · [独立球面面积计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7313113855)
+
+把每段角长除以二，可把上述转角比较写成两个实分量的不等式。记 $\Phi(x,y)=2\arctan(y/x)$，$S=(\cos p\cos q,\sin p\sin q)$。二转路同向转弯时取 $\sigma=+1$、$T=(\cos b\cos(a-c),\sin b|\sin(a+c)|)$，异向转弯时取 $\sigma=-1$、$T=(\cos b\cos(a+c),\sin b|\sin(a-c)|)$。
+
+::: {.theorem #thm-ou-waist-spin-angle-order title="等半径旋子与两条路线的转角" lean="D5/S3/Geometry/WrappedGyroscope/WaistSpinGap.equal_radius_angle_order D5/S3/Geometry/WrappedGyroscope/WaistSpinGap.waist_spin_strict"}
+设 $s=(x,y)$、$t=(u,v)$，其中 $x,u>0$、$y,v\ge0$、$x^2+y^2=u^2+v^2$。则 $\Phi(t)<\Phi(s)$ 当且仅当 $x-y<u-v$。对于上述 $S,T$，若 $a,b,c>0$，$p,q<\pi/2$，$p+q=a+b+c$ 且 $\cos(2p)\cos(2q)=\cos(2a)\cos(2b)\cos(2c)+\sigma\sin(2a)\sin(2c)$，则 $\Phi(T)<\Phi(S)$。
+:::
+
+::: proof
+在同一半径的第一象限中，分量差越小，斜率越大。端点等式给出两个旋子半径相同，等长条件和正弦、余弦的加法公式给出所需的分量差次序。完整证明由 Lean 内核检查。
+:::
+
+若两路使用同一条腿，能否用同一套有理刻度匹配总长与端点？设三腿半角正切依次为 $a,b,c$。记 $C(x)=(1-x^2)/(1+x^2)$、$S(x)=2x/(1+x^2)$，以 $\sigma=\pm1$ 记录两次同向或异向转弯。写 $C_a=C(a)$、$S_a=S(a)$，其余下标同理。三腿的端点余弦是 $T=C_a C_b C_c+\sigma S_a S_c$。等长两腿路若保留第一条外腿，其端点余弦为 $U=C_a(C_bC_c-S_bS_c)$；若保留中腿，则为 $V=C_b(C_aC_c-S_aS_c)$。
+
+::: {.theorem #thm-ou-cayley-shared-leg-gap title="共用一腿时的端点余弦差" lean="D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap"}
+设 $a,b,c\in\mathbb Q$、$0<a\le1$、$b>0$、$c\ne0$。则 $U-T=-S_c(C_aS_b+\sigma S_a)$，$V-T=-(C_b+\sigma)S_aS_c\ne0$。$U=T$ 当且仅当 $\sigma=-1$ 且 $S_a=C_aS_b$；此时存在面积为一的正有理直角三角形。等参数恒等式的代数定义域更广。对任意 $p\in\mathbb Q$，取 $a=b=c=p^{-1}$、$\sigma=-1$，令 $g(p)=U-T$，约定 $0^{-1}=0$。则 $g(p)=8p^2/(p^2+1)^3$，且对任意 $q\in\mathbb Q$、$q^2\ge p^2$，
+$$
+\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}.
+$$
+:::
+
+::: proof
+展开两个端点差。在外腿匹配时，$t=S_b>0$、$X=1/C_a$、$Y=|C_b|$ 满足 $X^2=1+t^2$、$Y^2=1-t^2$。两条直角边 $(X+Y)/t,(X-Y)/t$ 与斜边 $2/t$ 给出所需三角形。取相同刻度时，令 $s=q^2/(1+q^2)$，则 $8-q^4g(q)=8(1+s+s^2)/(q^2+1)$，其中 $0\le s\le1$。完整证明由 Lean 内核检查。
+:::
+
+费马的面积定理排除上述有理三角形，因而排除有理刻度下的外腿精确匹配。取 $p=5$ 时两路余弦仍相差 $25/2197$；当 $|p|$ 增大，差值的四阶系数趋于 $8$。[费马的有理直角三角形定理](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf)
+
+这个角差也有一个全程可按分数核对的算例。取三腿角的半角正切为 $(1/18,1/21,11/24)$，两外腿伸向同侧。取两腿角的半角正切为 $(1/3,3/14)$，两条路线的总角半角正切均为 $23/39$，端点内积均为 $748/1025$。在上文的 $i,j,k$ 坐标中，从两路共同的初始单位指针 $j$ 出发。两腿路线选取端点两侧的两个镜像折点时，与三腿路线的终端指针弦距平方分别为 $17056900/1895470369$ 和 $1764/48841$。两种镜像都能分辨。[有理顶点与逐腿输运](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [用闭合路径的球面面积核对弦距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
+
+逐腿相加的时钟给出更小的信号。令 $P=c^2\cos(5b)$，三腿累加钟减端点钟为 $\log(H/P)=\log(1+\sigma\tan^2 b/\cos(5b))=\sigma b^2+O(b^4)$。当这项钟差趋于零时，随路输运的切向读数绝对值仍相差一。[路线构造与有限高度校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311543372)
+
+**共用采样步长的圆角路线。** 逐腿读数也可改为每隔同一段角长 $h$ 读一次。用分别与入、出大圆相切的小圆弧修去直角。在两弯路线的两个角各截去角长 $d$，在单弯路线选另一截长以保持两路等长。后者为 $2d+O(d^3)$。两路以同一速度行进时连续钟仍同读数。离散钟把相邻采样方向 $n,m$ 的 $-\log(n\cdot m)$ 相加。两路都从共同起点起算并包含末端，故相同步长的直弧基准和末尾不足一步的读数在求差时抵消。固定 $\lambda=h/d>0$，让 $d$ 趋零。把两弯钟减单弯钟再除以 $h^2$，极限只取决于三个圆角中心在网格内的位置。
+
+在以 $h$ 为单位的切平面中，半径为 $r/\lambda$ 的四分之一圆前后各接一根切线。若圆角中心相位为 $q$，记 $E_r(q)$ 为各受影响网格段的 $(1-|\Delta x|^2)/2$ 之和，$\Delta x$ 是该段的平面位移。两弯路线用 $r=1$，单弯路线用 $r=2$。圆角导致的三项损失给出钟差 $E_2(q_3)-E_1(q_1)-E_1(q_2)$。对 $0<\lambda\le2.958$，所有相位的差都严格为负。$\lambda=2.959$ 时，全为零的前两相位配上 $q_3=58/125$ 已给正值，$(1/2,1/2,0)$ 给负值。于是允许正极限的步长比之集，其下确界在 $[2.958,2.959]$ 内。[平面极限与相位区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315780331)
+
+可以固定同一对球面路线来实现全部相位。记三腿的角长为 $A,B,C$，两腿为 $P,Q$，总和均为 $L$。令 $v=(A/L,(A+B)/L,P/L)=(1/7+\sqrt2/10^4,6/7+\sqrt3/10^4,23/40+\sqrt5/10^4)$。两外腿同侧时，等端距方程 $\cos A\cos B\cos C+\sin A\sin C=\cos P\cos Q$ 在 $0.30<L<0.35$ 内有一根。旋转单弯路线可使其两端与另一条重合。对正零点纵标 $\gamma$，取 $h=2\pi L/(c\gamma)$、$d=h/\lambda$，其中 $c>0$ 固定。三相位等于 $c\gamma v/(2\pi)$ 加一常向量与 $O(\gamma^{-2})$ 误差。分别变换三个平方根的符号可知 $k\cdot v\ne0$ 对所有非零整数向量 $k$ 成立。由临界线定理 [@thm-ou-ch03-imported-rh]、固定频率 Landau 公式及 Weyl 判据，在 $(T,2T]$ 按解析重数计的三相位趋于环面上的均匀分布。故在 $\lambda=2.959$ 时，同一路对也能达到两种符号。
+
+正钟差究竟有多常见？把每个对称折叠后的相位均分成等长区间，逐格用端值与二阶导数界围住 $E_r$。严格正盒和无法排除正值的盒分别夹住正钟差比例的下极限与上极限。$\lambda=2.959$ 时，这两个界为 $356038/4096^3$ 与 $383625/4096^3$，约合每百万个纵标中五至六个。$\lambda=8$ 时，界为 $88549195/1024^3$ 与 $89407092/1024^3$，约为 $8.25\%$ 至 $8.33\%$。采用 $c=\log2/v_1$ 的三维球面直接计算，在 $\lambda=8$ 时，于 $(200,400]$ 与 $(600,1200]$ 分别得到 $7/123$ 和 $35/472$ 个正钟差；这两个有限窗口在 $\lambda=2.958$ 时全部为负。[零点采样构型](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315854785) · [相位体积与球面点积复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316010469)
+
+在这两种步长比下，正钟差的比例都存在极限。将 $q$ 折入 $[0,1/2]$，令 $a=\pi/(4\lambda)$。当 $q>a$ 时，同一格含有整个单位圆角，其损失是非常数二次式。在零与 $a$ 之间损失解析，其两端值之差在 $\lambda=2.959$ 时大于 $0.074$，在 $\lambda=8$ 时大于 $0.042$。因此每个水平集的长度为零。给定另外两个均匀相位可知，极限钟差取零的概率也为零。上述相位盒的上下界于是夹住各自的通常极限。[解析分段与端值证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316103582)
+
+能否在所有起始相位下都判定相同的次序？使用两个步长同为 $h$、彼此错开 $h/2$ 的网格。各自用完整的步长读钟，再把两次读数取平均。对每个固定 $\lambda>0$，极限的两弯钟减单弯钟均严格为负。在尖角极限，损失为 $[0,1]$ 上的 $S(q)=q(1-q)$ 作周期延拓。允许 $N$ 个相位设置并以总和为一的非负权取平均，最大的两弯减单弯差能压到的最小值为 $-1/6+5/(12N^2)$。各相位若平均损失的最小值、最大值分别为 $m,M$，单转角与另两个转角可独立取相位，故最坏差值为 $M-2m$。等间距、等权时，在格点有 $m=N^{-1}\sum_{k=0}^{N-1} S(k/N)=1/6-1/(6N^2)$；间隙中点给出 $M=m+1/(4N^2)$。这组设置达到下界，两种设置时 $M-2m=-1/16$。其理由是，各平移的 $S$ 加权后，在每个相位间隙内都是二阶导数为 $-2$ 的抛物线。间隙上的积分比端点线性插值的积分多出间隙长度立方的六分之一，最大间隙的中点又给出振幅的下界。等间隙与等导数跳跃恰能同时取等号。[双网格的全步长比符号](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316253223) · [粗网格的最优相位设置](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316299799)
+
+## 内在测地线上的等时路线 {#ou-body-intrinsic-equal-time}
+
+`ARGUED` 在弧体自身的短测地线上，可以构造实际一次与两次正交接合，保持实际弧长相等、端点相同，并满足全程法向钟乘积。在腰部附近取实际 Riemann 正规坐标，以经向为第一轴。令 $r_0=(\sqrt2-1)/2$。由经纬 Gauss 尺度，腰部的法向微分平方为 $G=\operatorname{diag}(2,r_0^{-2},r_0^{-2})$。以 $N_i$ 表示实际坐标为 $\epsilon x_i$ 的顶点的 Gauss 法向。[实际直角接合处的 Gauss 尺度](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+对以 $j$ 为中心的接合，把$j$ 点两条实际测地线对数的内积和法向误差 $N_i\cdot N_k-(N_i\cdot N_j)(N_j\cdot N_k)$ 都除以 $\epsilon^2$。记两项为 $B_{ijk},G_{ijk}$。每个投影法向差及测地线对数都至少一阶消失，故两式都光滑穿过 $\epsilon=0$。其极限形式分别是 $x_i-x_j$ 与 $x_k-x_j$ 在实际腰部度量和 $G$ 下的内积。
+
+令 $x_B=0$、$x_A=u$、$x_C=v$、$x_D=v+r$。令 $B_{ABC},G_{ABC},B_{BCD},G_{BCD}$ 为零，施加两个实际和两个法向直角。再令全程端点误差为零，写作
+$$
+J=\frac{N_A\cdot N_D-(N_A\cdot N_B)(N_B\cdot N_C)(N_C\cdot N_D)}{\epsilon^2}.
+$$
+在 $J$ 中减去 $G_{ABC}+G_{BCD}$ 后，极限形式为 $u^{\mathsf T}Gr$。取 $u=(u_0,X,0)$、$v=(M,v_1,v_2)$、$r=(r_m,r_1,Y)$，其中 $M,X,Y>0$。在五个变量全为零的参考点，前两条线性化方程为 $Mu_0+Xv_1$ 和 $2Mu_0+r_0^{-2}Xv_1$。随后两条是 $-Mr_m-Yv_2$ 和 $-2Mr_m-r_0^{-2}Yv_2$。末条是 $r_0^{-2}Xr_1$。因两种 Gauss 尺度不同，两个成对方程都可逆，末条系数非零。隐函数定理给出实际顶点，足够小的 $\epsilon>0$ 时五项误差都为零。三条内在腿长除以 $\epsilon$ 后趋向 $X,M,Y$。
+
+在每个尺度固定此族的实际端点。在切平面极限中，令一次接合路线的末腿为角向向量 $q$，且 $|q|=x$。正交要求 $|q|^2=d_{\rm ang}\cdot q$，其中 $d_{\rm ang}$ 是 $x_D-x_A$ 的角向部分。长度和除以 $\epsilon$ 后趋向 $x+\sqrt{M^2+X^2+Y^2-x^2}$。取 $X=1$、$M=Y=1/10$，沿 $1/10\le x\le1/2$ 的连续纬向族。令 $G_a=r_0^{-2}$，差 $G_{AKD}-G_a B_{AKD}$ 对接合点经向坐标的导数非零，因为首腿的经向分量幅度为 $M$。$B_{AKD}$ 在纬向平面内的导数垂直于圆 $|q|^2=d_{\rm ang}\cdot q$，在所取区间处处非零。由隐函数定理，小正尺度时得到满足两种直角条件的连续精确族。其两个区间端点的极限长度和为 $(1+\sqrt{101})/10$ 和 $(5+\sqrt{77})/10$，分列 $6/5$ 两侧。由连续性得到实际精确等长解。所有弧均为强凸正则邻域内唯一的短测地线。
+
+因此两条路线的端点法向钟、以同一恒定实际速率遍历的坐标时间，以及静态乘积时空中的固有时间都相同。剩下的输运差可用实际截面曲率校准分析器。腰部的经向平面曲率为 $K_m=\sqrt2/r_0$，纬向平面曲率为 $K_a=1/r_0^2$。经 Hodge 星，作用于有向面积的曲率算子化为作用于转轴向量的正自伴算子 $L$。令分析轴沿 $L^{-1}d$ 并归一化，其中 $d=(M,-X,Y)$ 是线性化端点方向。短测地多边形沿直达测地线返回后，其输运反对称部分的首项是 $\epsilon^2L$ 作用于极限多边形的有向面积向量。它由正规坐标中线性联络的积分及腰部曲率得出。故分析器首项把面积向量与 $d$ 收缩。一次接合三角形的收缩为零。两次折线的收缩幅度为 $XMY/2$，来自独立腿方向的混合积。一次接合的信号为 $o(\epsilon^2)$，两次接合的信号幅度为 $\epsilon^2XMY/(2\|L^{-1}d\|)+o(\epsilon^2)$。
+
+该三腿族的端点法向重叠从一开始下降，其二次项严格为负。光滑展开给出小正尺度下重叠严格递减。对足够高的正零点选定 Cayley 重叠 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ 时，尺度为 $\gamma^{-1}$ 阶，输运分离量为 $\gamma^{-2}$ 阶。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
+
+`ARGUED` 固定 G.10 中两条等长的 Clairaut 路线 $\Gamma_1,\Gamma_2$，以 $s$ 表示实际空间度规 $g_B$ 下的弧长，$L$ 表示共同路长。在静态度规 $g=-c^2n^2dt^2+g_B$ 中，$c$ 为光速，$n$ 是两路共用的光滑静止钟速场。固定钟速界 $0<m<M$，要求 $m\le n\le M$。沿第 $i$ 条路线，$\mu_i=(n\circ\Gamma_i)_*ds$ 给出钟速分布，即 $\mu_i(E)$ 是钟速落在 $E$ 中的路段总长。每次以恒定坐标速度 $v=ds/dt$ 行进，记 $\tau_i(v)$ 为随行钟到达终点时累计的固有时。由 $dt=ds/v$ 得到扫描读数
+
+$$
+v\tau_i(v)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu_i(\lambda),
+\qquad z=(v/c)^2,\quad 0<v<cm.
+$$
+
+在两路角向轨迹分离的正则带内，固定长为 $B>0$ 的共同弧长区间。固定速度上限 $0<v_*<cm$，记 $q=(v_*/(cm))^2<1$。 [G.10 的常速扫描与钟速分布](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+给定整数 $K\ge0$，取 $\lambda_j=m+j\Delta$，其中 $0\le j\le K+2$，$\Delta=(M-m)/(K+2)$。全 $1$ 行与 $(\lambda_j^{1-2k})_j$（$0\le k\le K$）共 $K+2$ 行、$K+3$ 列，故有非零实核向量 $d$。由首行知其正负部分质量相等，可缩放 $d=d^+-d^-$ 使 $\sum_j d_j^+=\sum_j d_j^-=1$。
+
+取 $A=B/4$。两路在第 $j$ 个平台分别分配弧长 $b_j+A d_j^+$ 和 $b_j+A d_j^-$，其中公共长度 $b_j>0$ 与两端钟速为 $m$ 的公共短段合计 $B/4$。从 $m$ 逐级升至 $M$，每次过渡占 $B/[4(K+2)]$，最后从 $M$ 返回 $m$ 占 $B/4$。这样每条剖面恰占 $B$。
+
+所有过渡均缩放自同一条两端平坦的光滑单调曲线 $\theta:[0,1]\to[0,1]$，从 $0$ 升至 $1$。每次上升的高度为 $\Delta$，整段回落的高度为 $M-m$，故两种过渡的弧长导数绝对值均至多为 $4(M-m)\|\theta'\|_\infty/B$。沿用 G.10 的光滑延拓，记两条钟速剖面为 $h_i(s)$，并在所选区间外取值 $m$。在正则带内，两路弧长是经向坐标 $u$ 的同一光滑函数 $s(u)$。记角位置为 $\omega$，用支撑互不相交、在各自轨迹上取 $1$ 的固定角向截断函数 $0\le\chi_i\le1$，令 $n_K=m+\sum_{i=1}^2\chi_i(\omega)[h_i(s(u))-m]$，带外令 $n_K=m$。这样每个 $K$ 都得到两路共用的光滑场 $m\le n_K\le M$。因 $s(u)$ 和截断函数在固定正则带上导数有界，$\|\nabla_{g_B}n_K\|_\infty$ 有与 $K$ 无关的上界。
+
+两路的过渡段、公共平台长度和端段对分布的贡献相消，故 $\mu_1-\mu_2=A\sum_j d_j\delta_{\lambda_j}$。以 $|\lambda-\lambda'|$ 为搬运代价，比较概率分布 $\mu_i/L$ 的一阶 Wasserstein 距离 $W_1$。到集合 $\{\lambda_j:d_j>0\}$ 的距离是 $1$-Lipschitz 函数，在正质量差处为零，在负质量差处至少为 $\Delta$。两分布对此函数的积分差的绝对值给出 $W_1(\mu_1/L,\mu_2/L)\ge A\Delta/L$。
+
+矩阵各行使两路积分的泰勒项在 $0\le k\le K$ 时逐项相消。记核 $\lambda\sqrt{1-z/\lambda^2}$ 略去这些项后的余项为 $R_K(\lambda,z)$。$\sqrt{1-x}$ 的非常数系数全为负，由 $x\uparrow1$ 知其绝对值之和为 $1$。于是对每个 $0<v\le v_*$ 都有
+
+$$
+0\le -R_K(\lambda,z)\le\lambda(z/\lambda^2)^{K+1}\le m q^{K+1}.
+$$
+
+正负两部分的质量各为 $A$，各自的余项积分都落在 $[-Amq^{K+1},0]$ 内。因此读数差 $D_K=\sup_{0<v\le v_*}|v\tau_1(v)-v\tau_2(v)|\le Amq^{K+1}$。
+
+在绝对误差限 $Amq^{K+1}/2$ 下，两条扫描曲线的逐点中值与两种分布都相容。由三角不等式，从这条中值曲线重建的分布至少与其中一种相距 $A\Delta/(2L)$（按 $W_1$ 计）。
+
+分布间距的下界按 $1/(K+2)$ 衰减，而对每个 $\alpha>0$，$D_K^\alpha$ 的上界都指数衰减。即使固定上述空间梯度界，任何有限常数 $C$ 都不能在这类场上给出一致的 Hölder 估计 $W_1(\mu_1/L,\mu_2/L)\le C D_K^\alpha$，其中 $\alpha=1$ 即 Lipschitz 情形。
+
+### 固定亚临界速度窗上，钟速分布的恢复精度 {#ou-clairaut-speed-log-stability}
+
+`ARGUED` 在上述静态度规中，以恒定坐标速度 $v$ 行完长为 $L$ 的路线。令 $P_i=\mu_i/L$，则 $P_i(E)$ 是钟速落在 $E$ 中的路段所占的弧长比例。固定 $0<m<M$ 和 $I=[z_0,z_1]$，其中 $0\le z_0<z_1<m^2$。把整个窗口上的到达读数除以路长，得到
+
+$$
+s_i(z)=\frac{v\tau_i(v)}{L}=\int_{[m,M]}\sqrt{\lambda^2-z}\,dP_i(\lambda),
+\qquad z=(v/c)^2,\qquad \delta=\sup_{z\in I}|s_1(z)-s_2(z)|.
+$$
+
+若窗口含零，$s_i(0)$ 取正速度趋于零的极限。取 $C_0=2M$。存在仅依赖钟速界和窗口的常数 $C$，使得对充分小的 $\delta>0$，有
+
+$$
+W_1(P_1,P_2)\le \frac{C}{\log(C_0/\delta)}.
+$$
+
+当 $\delta=0$ 时，两分布相等。这个结论适用于 $[m,M]$ 上任意两种概率测度。反向遍历同一钟速剖面会保持每种钟速所占的弧长，从而保持所有到达读数。两路在途中仍可以有不同的累计固有时。[G.10 的等分布路线](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+先令 $t=z-z_0$、$\lambda'=\sqrt{\lambda^2-z_0}$，把两测度沿此映射推前。核变成 $\sqrt{(\lambda')^2-t}$，窗口变成 $[0,z_1-z_0]$，钟速界变成 $\sqrt{m^2-z_0}$ 和 $\sqrt{M^2-z_0}$。返回原钟速的映射 $r\mapsto\sqrt{r^2+z_0}$ 导数至多为 $1$，故将任一耦合推回时，其搬运代价至多与原来相等。以下用 $m,M,z_1$ 表示变换后的两界与窗宽，并保留原先的 $C_0$。记 $\eta=\delta/C_0$。
+
+**从实区间到复圆盘。** 取 $F=s_1-s_2$、$R=m^2/2$ 和 $b=\min(z_1,m^2/16)>0$。在 $|z|<m^2$ 内，取在零点为正的平方根分支，其幂级数在每个紧子圆盘上对 $\lambda$ 一致收敛。故 $F$ 解析，且在 $|z|\le R$ 上有 $|F(z)|\le 2\sqrt{M^2+R}$。在 $x_j=jb/N$（$0\le j\le N$，$N\ge1$）处作拉格朗日插值 $p_N$。对 $|z|\le b$，第 $j$ 个基多项式 $\ell_j$ 的分子各因子至多为 $2b$（按绝对值计），分母绝对值是 $(b/N)^N j!(N-j)!$。由 $N!\ge(N/e)^N$ 得
+
+$$
+\sum_{j=0}^N|\ell_j(z)|\le (2N)^N\sum_{j=0}^N\frac{1}{j!(N-j)!}
+=\frac{(4N)^N}{N!}\le(4e)^N,\qquad |p_N(z)|\le\delta(4e)^N.
+$$
+
+在 $|\zeta|=R$ 上，插值余项的围道积分为
+
+$$
+F(z)-p_N(z)=\frac{1}{2\pi i}\oint_{|\zeta|=R}
+\frac{F(\zeta)}{\zeta-z}\prod_{j=0}^N\frac{z-x_j}{\zeta-x_j}\,d\zeta .
+$$
+
+每个分子因子的模至多为 $2b$，每个分母因子的模至少为 $R-b$，且 $|\zeta-z|\ge R-b$。故余项至多为 $C\rho^{N+1}$，其中 $\rho=2b/(R-b)\le2/7$。取 $N=\lfloor\log(1/\eta)/(2\log(4e))\rfloor$，插值部分至多为 $C_0\eta^{1/2}$。取 $\gamma=\min\{1/2,\log(1/\rho)/(2\log(4e))\}>0$，便有 $\sup_{|z|\le b}|F(z)|\le C\eta^\gamma$，亦即至多为常数乘以 $\delta^\gamma$。
+
+**从泰勒系数到搬运距离。** 写 $x=\lambda^{-2}$、$J=[M^{-2},m^{-2}]$，令 $\nu=(\lambda\mapsto\lambda^{-2})_*(\lambda\,d(P_1-P_2))$。$F$ 的 $z^k$ 系数是 $(-1)^k\binom{1/2}{k}\int_J x^k\,d\nu$。二项式系数的绝对值始于 $1$，第一次乘以 $1/2$，从第 $k$ 项到第 $k+1$ 项（$k\ge1$）乘以 $(k-1/2)/(k+1)\ge1/4$，故第 $k$ 项至少为 $4^{-k}$。在半径 $b$ 上作柯西估计，得到
+
+$$
+\left|\int_J x^k\,d\nu\right|\le C\eta^\gamma(4/b)^k,\qquad k\ge0.
+$$
+
+取 $1$-Lipschitz 函数 $h$，减去常数使 $h(m)=0$。令 $g(x)=\sqrt{x}\,h(x^{-1/2})$，则 $\int h\,d(P_1-P_2)=\int_J g\,d\nu$。因 $|h|\le M-m$，且 $\sqrt{x}$ 和 $x^{-1/2}$ 在 $J$ 上导数有界，$g$ 的上确界范数与 Lipschitz 常数都有与 $h$ 无关的界。用仿射映射 $u:J\to[-1,1]$ 将两端点依次对应，令 $u(x)=\cos\theta$。所得偶周期函数与次数至多为 $K$ 的归一化偶 Jackson 核卷积后成为余弦多项式，亦即 $x$ 的多项式 $p$。卷积误差至多为该周期函数的 Lipschitz 常数乘以核的一阶绝对矩，故 $\|g-p\|_{\infty,J}\le C/K$。[第 3.2 节的 Jackson 核一阶绝对矩](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+写 $p(x)=\sum_{j=0}^K p_jx^j=\sum_{k=0}^K a_k T_k(u(x))$。由余弦正交性，$|a_k|\le2\|p\|_{\infty,J}\le C$。令 $t=\max(1,4/b)$，在单项式系数上用范数 $\|p\|_t=\sum_j|p_j|t^j$。系数相乘的卷积公式给出 $\|pq\|_t\le\|p\|_t\|q\|_t$。取 $D=\|u\|_t$ 和 $A=2D+1>1$。从 $T_0=1,T_1=u$ 起，由 $T_{k+1}=2uT_k-T_{k-1}$ 归纳得 $\|T_k(u)\|_t\le A^k$，因为 $2D+A^{-1}\le A$。求几何级数即得 $\sum_j|p_j|t^j\le CA^K$。
+
+由 $\|\nu\|_{\rm TV}\le2M$ 控制 $g-p$ 的积分，再用矩估计控制 $p$ 的积分。对 $h$ 取上确界，$W_1$ 的对偶公式给出
+
+$$
+W_1(P_1,P_2)\le C/K+C\eta^\gamma A^K.
+$$
+
+取 $K=\lfloor\gamma\log(1/\eta)/(2\log A)\rfloor$，第二项至多为 $C\eta^{\gamma/2}$，即得所述对数上界。当 $\delta=0$ 时，解析函数 $F$ 在区间上为零，故全部泰勒系数为零。此时每个 $p$ 的积分都为零，令 $K\to\infty$ 即得 $W_1=0$。
+
+回到原来的钟速界和窗口。若整个窗口上 $v\tau(v)$ 的确定性测量误差至多为 $\varepsilon$，将原始数据除以 $L$。$[m,M]$ 上的概率测度族弱紧，核在钟速与扫描参数的紧矩形上联合连续，故测度的弱收敛给出扫描曲线的一致收敛。因此有一个概率测度使其扫描曲线到数据的上确界距离最小。真实分布的曲线到数据至多相距 $\varepsilon/L$，由三角不等式，最近曲线与真实曲线之间有 $\delta\le2\varepsilon/L$。
+
+在上一节的光滑路线例子中取 $v_*=c\sqrt{z_1}$、$q=z_1/m^2<1$。将扫描限制到 $[z_0,z_1]$ 后，原始读数差仍至多为 $C_1q^{k+1}$，分布间距仍至少为 $c_1/(k+2)$。取使 $C_1q^{k+1}\le2\varepsilon$ 的最小非负整数 $k$。两条曲线的逐点均值与两种分布都相容，故对其中一种分布，恢复误差至少为 $c_1/[2(k+2)]$。当 $\varepsilon$ 趋于零时，$k$ 与 $\log(C_1/(2\varepsilon))$ 同阶。于是固定钟速界、路长和正宽度的亚临界窗口后，连续扫描在确定性一致误差下恢复弧长分布的最优最坏误差恰为对数倒数阶。[速度扫描的下界例子](#ou-clairaut-speed-noise)
+
+### 钟速至多取 $r$ 个值时，需要测几个速度？ {#ou-clairaut-finite-speed-sparse-rates}
+
+`ARGUED` 固定整数 $r\ge1$、钟速界 $0<m<M$ 和已知路长 $L>0$。设钟速的弧长分布 $\mu$ 总质量为 $L$，且 $P=\mu/L$ 支撑在 $[m,M]$ 内至多 $r$ 个未知钟速上。任选 $2r-1$ 个互异的恒定坐标速度 $0<v_j<cm$，精确的 Clairaut 终点读数 $v_j\tau(v_j)$ 就唯一确定 $P$ 的支撑和权重。路长提供归一化条件 $\int 1\,dP=1$，每个速度再给出一条方程
+
+$$
+\frac{v_j\tau(v_j)}{L}=\int_{[m,M]}\sqrt{\lambda^2-z_j}\,dP(\lambda),\qquad z_j=(v_j/c)^2.
+$$
+
+令 $x=\lambda^2$，取 $f_0=1$、$f_j(x)=\sqrt{x-z_j}$。在 $x>\max_j z_j$ 上考察每个前缀的 Wronskian，函数按列排列。沿常数列展开，从第 $\ell$ 阶导数行提出非零下降阶乘 $a_\ell=\prod_{h=0}^{\ell-1}(1/2-h)$，从第 $j$ 列提出 $(x-z_j)^{-1/2}$。令 $t_j=(x-z_j)^{-1}$，余下矩阵的元素为 $t_j^{\ell-1}$，故
+
+$$
+W(f_0,\ldots,f_k)=
+\left(\prod_{\ell=1}^k a_\ell\right)\left(\prod_{j=1}^k(x-z_j)^{-1/2}\right)
+\prod_{1\le i<j\le k}(t_j-t_i)\ne0 .
+$$
+
+其中 $W(f_0)=1$，Vandermonde 乘积非零是因为各 $z_j$ 互异。由第 10 章的罗尔定理论证，前 $s$ 个函数的任何非平凡线性组合至多有 $s-1$ 个互异零点。每步先将各函数除以首函数，再求导。归一化保持各前缀的 Wronskian 非零，沿归一化后的常数列展开便得到导函数组的相应 Wronskian。罗尔定理遂逐阶给出零点上界。[第 10.2.2 节的有限混合分布证明](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)
+
+若两个候选分布的读数相同，将其差沿 $\lambda\mapsto x$ 推前。若差非零，其支撑有 $s\le2r$ 个节点 $x_i$。取前 $s$ 行方程（含质量行），矩阵 $(f_j(x_i))_{0\le j<s,\,1\le i\le s}$ 可逆，否则各行的某个非平凡线性组合会在全部 $s$ 个节点为零。因此差的所有权重都为零，矛盾。
+
+少测一次就可能有歧义。固定任意 $2r-2$ 个互异亚临界正速度，任选 $m<\lambda_1<\cdots<\lambda_{2r}<M$。在 $x_i=\lambda_i^2$ 上取质量行和全部读数行。删去矩阵的第 $i$ 列，记所得行列式为 $D_i$。各 $D_i$ 都是同一个行列式函数在严格递增的 $2r-1$ 元组上的取值。该函数连续，由零点上界知它处处非零，而有序元组的区域连通，故各 $D_i$ 同号。按余子式展开，$d_i=(-1)^iD_i$ 构成核向量，正负交替，各占 $r$ 个节点。质量行保证正负部分总质量相等。分别归一化回到钟速 $\lambda_i$ 上，即得读数相同、支撑互不相交的两个 $r$ 原子概率分布。$r=1$ 时只剩质量行，任意两个不同的单原子分布都满足它。
+
+在 G.10 的两条分离轨迹上，可用同一个光滑钟速场实现这对平台分布。两路均从 $m$ 出发，依次经过全部 $\lambda_i$ 再回到 $m$，对应过渡段的弧长固定、剖面相同、两端各阶导数为零。给每路留出相同的平台总弧长 $A>0$，按各自的概率权重分配，未用钟速的平台长度取零。过渡段沿弧长平移保持其分布，两路其余部分均取 $m$。用 G.10 的角向截断延拓后，完整弧长分布为 $\mu_i=\beta+A P_i$，其中 $\beta$ 是过渡段与其余路段的共同分布。扣除已知的 $\beta$ 对读数的贡献并除以 $A$，就得到上述有限支撑问题。非恒定的连续钟速在过渡中经过一整段中间值，每个开子区间都占有正弧长。这里的采样数针对精确读数，上一节的对数误差界适用于带噪的连续速度窗。[G.10 的共用场构造](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+### 钟速可以任意接近时，有限次测量能把分布确定到什么精度？ {#ou-clairaut-sparse-speed-noise}
+
+`ARGUED` 固定钟速界 $0<m<M$、整数 $r\ge1$ 和 $n=2r-1$ 个互异的恒定坐标速度 $0<v_i<cm$。设 $P,Q$ 是 $[m,M]$ 上各至多取 $r$ 个钟速的概率分布。用已知路长 $L>0$ 归一化，记固有时读数及其最大差为
+
+$$
+S_i(P)=\frac{v_i\tau_P(v_i)}{L}=\int\sqrt{\lambda^2-z_i}\,dP(\lambda),
+\qquad z_i=(v_i/c)^2,\qquad \delta=\max_{1\le i\le n}|S_i(P)-S_i(Q)|.
+$$
+
+则 $W_1(P,Q)\le C\delta^{1/n}$。常数只依赖 $m,M,r$ 和固定的 $z_i$，同一估计覆盖任意接近的钟速和任意小的权重。若每个归一化读数的确定性误差至多为 $\varepsilon$，则当 $\varepsilon\downarrow0$ 时，最优的最坏情形 $W_1$ 恢复误差为 $\Theta(\varepsilon^{1/n})$。
+
+**节点合并时的上界。** 令 $I=[m^2,M^2]$，将 $P-Q$ 沿 $x=\lambda^2$ 推前为 $\nu$。由质量相等，$W_1$ 对偶公式中的任意 $1$-Lipschitz 函数 $u$ 都可取 $u(m)=0$。令 $g(x)=u(\sqrt{x})$，在 $I$ 两侧分别用相应端点值作常数延拓。这样 $\|g\|_\infty\le M-m$，且 $\operatorname{Lip}(g)\le1/(2m)$。取支撑在 $[-1,1]$ 上、积分为一的光滑非负函数 $\rho$，令 $g_\eta=g*\rho_\eta$，其中 $\rho_\eta(t)=\eta^{-1}\rho(t/\eta)$，$0<\eta\le1$。卷积只平均距离至多 $\eta$ 的值，故 $\|g-g_\eta\|_\infty\le C\eta$。对 $k\ge1$，在导数卷积中用 $g(x-t)-g(x)$ 替换 $g(x-t)$，因为 $\int\rho_\eta^{(k)}=0$。由 Lipschitz 界得到 $\|g_\eta^{(k)}\|_\infty\le C_k\eta^{1-k}$。
+
+若 $\nu\ne0$，将它的 $s\le 2r$ 个节点排为 $x_1<\cdots<x_s$。沿用 $f_0=1$、$f_j(x)=\sqrt{x-z_j}$，在这些节点上用 $p=\sum_{j=0}^{s-1}a_j f_j$ 插值 $g_\eta$。将条件写成前缀差商方程
+
+$$
+D_{kj}=[x_1,\ldots,x_{k+1}]f_j,\qquad
+b_k=[x_1,\ldots,x_{k+1}]g_\eta,\qquad Da=b
+\quad(0\le k,j<s).
+$$
+
+$k$ 阶差商等于 $F^{(k)}(\sum_{\ell=1}^{k+1}t_\ell x_\ell)$ 在标准重心单纯形上的积分，其中 $F$ 为取差商的函数，积分测度的总质量为 $1/k!$。因此 $D$ 连续延伸到 $I$ 内所有弱递增节点组，包括重合节点。对 $F=\sum_j a_j f_j$，$Da=0$ 表示其 Newton 插值多项式的系数全为零。由 Newton 形式的 Hermite 插值，这等价于每个重复 $d$ 次的节点处 $F,F',\ldots,F^{(d-1)}$ 全为零。
+
+前一小节已算出各前缀的 Wronskian 处处非零。每步除以处处非零的首函数保留零点重数，求导后其余函数的各前缀 Wronskian 仍非零。若原组合有 $s$ 个按重数计的零点，则归一化后的导数在每个 $d$ 重零点至少保留 $d-1$ 重，并在相邻不同零点之间至少再有一个零点。若该导数恒为零，则归一化后的组合是常数，有一个零点便恒为零。归纳到单个处处非零的函数，便知前 $s$ 个函数的非平凡组合至多有 $s-1$ 个按重数计的零点。因此 $D$ 在弱递增节点组构成的整个紧集上可逆，$\|D^{-1}\|$ 一致有界，对有限多个 $s\le2r$ 可取同一上界。
+
+零阶项 $b_0$ 一致有界，其余差商满足 $|b_k|\le\|g_\eta^{(k)}\|_\infty/k!$，故 $\max_j|a_j|\le C\eta^{-(n-1)}$。在 $\nu$ 的支撑上有 $p=g_\eta$，质量项满足 $\int f_0\,d\nu=0$，各探针满足 $|\int f_j\,d\nu|\le\delta$，于是
+
+$$
+\left|\int u\,d(P-Q)\right|
+\le 2\|g-g_\eta\|_\infty+\left|\int p\,d\nu\right|
+\le C\bigl(\eta+\delta\,\eta^{-(n-1)}\bigr).
+$$
+
+对 $u$ 取上确界。当 $0<\delta\le1$ 时取 $\eta=\delta^{1/n}$，当 $\delta=0$ 时令 $\eta\downarrow0$。对 $\delta>1$ 用 $W_1\le M-m$ 即可。$r=1$ 时系数界与 $\eta$ 无关，一次读数给出 Lipschitz 估计。
+
+**达到误差阶的一对分布。** 固定 $\lambda_0=(m+M)/2$，取充分小的 $h>0$，使 $\lambda_j=\lambda_0+jh$（$0\le j\le n$）均在 $[m,M]$ 内。在 $\lambda_j$ 处放置有符号权重 $(-1)^j\binom nj/2^{n-1}$，以 $P_+,P_-$ 表示所得测度的正、负部分。偶数项和奇数项的二项式系数之和各为 $2^{n-1}$，故两者各是恰有 $r$ 个原子的概率分布。任何耦合都须把质量移动至少 $h$，故 $W_1(P_+,P_-)\ge h$。令 $K_i(\lambda)=\sqrt{\lambda^2-z_i}$。两读数之差在符号和因子 $2^{1-n}$ 之外，正是 $K_i$ 的 $n$ 阶向前差分。反复用微积分基本定理得
+
+$$
+|\Delta_h^n K_i(\lambda_0)|=
+\left|\int_{[0,h]^n} K_i^{(n)}(\lambda_0+t_1+\cdots+t_n)\,dt_1\cdots dt_n\right|
+\le h^n\|K_i^{(n)}\|_{\infty,[m,M]} .
+$$
+
+所有固定探针都满足 $z_i<m^2$，故存在固定 $B>0$ 使最大读数差至多为 $Bh^n$。对充分小的 $\varepsilon>0$ 取 $h=(2\varepsilon/B)^{1/n}$。两个读数向量的中点与任一真值都相差至多 $\varepsilon$，而对同一个估计，由三角不等式，至少有一侧的 $W_1$ 误差达到 $h/2$。反过来，允许重合钟速和零权重时，$[m,M]^r$ 与概率权重单纯形的乘积紧致，读数向量随参数连续。故在此类中可取读数向量与观测的最大范数距离最小的分布。它的各读数与真值之差至多为 $2\varepsilon$，上界给出恢复误差至多 $C(2\varepsilon)^{1/n}$。
+
+在光滑路线模型 $\mu=\beta+AP$ 中，上述两界针对平台分布 $P$。应从每个原始读数 $v_i\tau(v_i)$ 扣除已知背景 $\int K_i\,d\beta$，再除以平台总弧长 $A$。对下界中的每一对，令两条剖面依次经过全部 $\lambda_j$，共用相同的过渡段、其余背景和平台总弧长，平台长度分别按 $P_+$ 与 $P_-$ 分配。若允许任意钟速分布，并测量有正宽度的整个亚临界速度窗，前文得到的最优误差阶为对数的倒数。[连续速度窗的误差界](#ou-clairaut-speed-log-stability)
+
+## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
+
+[实际直角接合与端点法线钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+`ARGUED` 一个固定起点的法线钟给出末态在一个方向上的投影。要恢复完整法线，在反射腰取参考法线 $e_0=i$，用 $e_1=1,e_2=j,e_3=k$ 排列切向标架。取四个满足 $\epsilon_1\epsilon_2\epsilon_3=1$ 的符号三元组，定向原生赫维茨锚点 $a_\epsilon=(e_0+\sum_{j=1}^3\epsilon_j e_j)/2$。每个锚在正则带内。任两组三爻恰差两位，所以四锚成正交单位基。在共同正域 $q_i=a_i\cdot N>0$ 上，四个端点法线钟 $\tau_i=-\log q_i$ 恢复 $N=\sum_i e^{-\tau_i}a_i$。给两末态分别做这一读出，便得到法线内积 $\sum_i e^{-\tau_i-\tau_i'}$。对锚点和末态施加同一个原生双侧旋转，内积读数保持。省掉一锚后，翻转其坐标符号保留其余三个读数，且能选取正则带内的一对不同末态 $e_0$ 与 $e_0-a_k$，其中 $a_k$ 是省掉的锚。若预先知道缺项的符号，三个读数与单位范数已可确定该缺项。
+
+将带误差的钟值 $s_i$ 解码为 $\widehat N(s)=\sum_i a_i e^{-s_i}/\sqrt{\sum_i e^{-2s_i}}$，即可消去共同的加性钟差。记 $p_i=e^{-2s_i}/\sum_j e^{-2s_j}$，则扰动 $w$ 所致的弦距变化率平方等于 $w_i$ 在权重 $p_i$ 下的方差。方差至多是极差平方的四分之一，而极差至多是 $\sqrt2\|w\|_2$，故
+$$
+\|\widehat N(s)-\widehat N(s')\|_2\le \|s-s'\|_2/\sqrt2 .
+$$
+当两锚的权重趋于 $1/2,1/2$、其余趋于零，并取扰动方向 $(1,-1,0,0)/\sqrt2$，导数达到该常数的极限。参考腰点四钟平衡时，零和扰动的弦距变化率恰为 $\|w\|_2/2$。对于锚内积均至少为 $\eta>0$ 的两末态，反向误差界为 $\|\tau-\tau'\|_2\le\|N-N'\|_2/\eta$。单钟的斜率绝对值为 $1/q_i$，所以读出方向在正域边界处发散。
+
+`MODEL` 用[已冻结的经典黎曼猜想](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)把非平凡零点写作 $1/2+i\gamma$，取已标定的 $\gamma>0$ 并读 $z_i=e^{i\gamma\tau_i}$。若每对候选钟值均有已知的共同区间，长度至多 $\pi/\gamma$，则 $\|N-N'\|_2\le\pi\|z-z'\|_2/(2\sqrt2\,\gamma)$。若只读 $y_i=\cos(\gamma\tau_i)$，在各区间满足 $|\sin(\gamma\tau)|\ge\sigma>0$ 时，误差界为 $\|N-N'\|_2\le\|y-y'\|_2/(\sqrt2\,\gamma\sigma)$。若 $\gamma\log2\in\pi\mathbb Z$，交换 $q_1=e^t/2$ 与 $q_2=e^{-t}/2$，其余两坐标共同补足单位范数，可得到参考点附近任意接近而四项余弦完全相同的一对末态。[四锚重建、精确误差界与相位推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322001732)
+
+`MODEL` 若单锚读出用到整个正零点谱，可先减去参考钟 $\log2$，取 $u=\tau-\log2$。沿用第一 Li 权重 $w_\gamma=m_\gamma/[W(\gamma^2+1/4)]$，其中 $m_\gamma$ 为重数，$W=1+\gamma_{\rm E}/2-\log(4\pi)/2$ 为归一化常数。仪器读有符号正弦 $S(u)=\sum_{\gamma>0}w_\gamma\sin(\gamma u)$。当四项 $|u_i|\le1/H$ 时，有限标定保留 $\gamma\le H$ 的原权重。设 $S_H$ 为保留项的和，在标定曲线上补入光滑零点计数密度给出的尾积分
+$$
+F_H(u)=S_H(u)+\frac1{2\pi W}\int_H^\infty\frac{\sin(tu)}{t^2}\log\frac{t}{2\pi}\,dt .
+$$
+
+`ARGUED` 对黎曼–冯·曼戈尔特计数的 $O(\log t)$ 余项分部积分，得全窗的标定误差 $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$。有限和的斜率至少为 $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$，量级为 $\log^2H$。将尾积分的导数在无量纲相位 $1$ 处分段。低相位段给非负贡献，高相位段由分部积分控制，得到整个窗的增量斜率下界 $m_H\ge c\log^2H$，其中常数 $c>0$，且 $H$ 充分大。把读数投影到标定曲线的值域，再逐项反求钟值。四锚法线弦距误差至多为 $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$，其中 $e$ 为四项测量误差。无测量噪声时，补尾后的系统误差上界为 $O(1/(H^2\log H))$。 例如取 $H=65536$，可仅凭显式计数界证得 $Wm_H>0.18$ 和 $WR_H<9.5\cdot10^{-9}$，所以此模型的无噪声弦距误差小于 $8\cdot10^{-8}$。 [高度 65536 的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322859624)
+
+`ARGUED` 若四项非线性读数共享未知的加性零偏，可在反求每个钟之前一并求出这个偏移。设连续标定 $F$ 在钟窗内的增量斜率至少为 $m>0$，并在两端以斜率 $m$ 线性延拓。对读数 $y$，求 $\sum_i\exp[-2F^{-1}(y_i-\beta)]=4$ 的唯一实根 $\beta$，再取 $q_i=\exp[-F^{-1}(y_i-\beta)]/2$。方程左侧随 $\beta$ 从零严格递增到无穷。四项同加一个偏移时，根平移同一数值，重建的法线保持。
+
+比较两组读数，令 $d_i=y'_i-y_i$、$r=(\max_i d_i-\min_i d_i)/m$。单位范数保证各钟差的最大值非负、最小值非正。把标定斜率下界用于这两个分量，得到钟差的极差至多为 $r$。若两组锚坐标之比介于 $A$ 与 $B$，则 $B/A\le e^r$，单位范数与 $(q'_i/q_i-A)(q'_i/q_i-B)\le0$ 给出
+$$
+N\cdot N'\ge\operatorname{sech}(r/2),\qquad
+\|N-N'\|_2\le\sqrt{2(1-\operatorname{sech}(r/2))}\le r/2 .
+$$
+在线性标定下，反射腰上的两组四锚坐标分别与 $(v,v,1,1)$ 和 $(1,1,v,v)$ 成比例，其中 $v=e^{r/2}$，每组相等坐标所对应的两个锚取相反的子午首坐标。此时第一个弦距上界取等。对补尾标定，$r$ 至多为四项测量误差的极差加 $2R_H$，再除以 $m_H$。在 $H=65536$ 时，若四项测量误差为同一个常数，则弦距误差小于 $5.3\cdot10^{-8}$。[共同偏移反演与锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323787381)
+
+`MODEL / ARGUED` 若已知末态在反射腰，可以在有效线性标定 $y_i=a u_i+b$ 下同时检查共同正增益 $a$ 与零偏 $b$。前文四枚锚的首个子午法线坐标均为 $\pm1/2$，两正两负。将四项依此分为两组，腰部条件 $N\cdot1=0$ 就是两组的锚坐标和相等。令 $\lambda=1/a$，单位范数使 $q_i=e^{-\lambda y_i}/Z$，其中 $Z=(\sum_j e^{-2\lambda y_j})^{1/2}$。把原读数写为 $p\pm r$ 和 $s\pm t$，其中 $r,t\ge0$。腰部条件化成一维方程
+$$
+p-s=\frac{\log\cosh(\lambda r)-\log\cosh(\lambda t)}{\lambda}
+=\int_t^r\tanh(\lambda v)\,dv .
+$$
+若 $r\ne t$，右侧严格在零与 $r-t$ 之间单调变化，故恰在 $p-s$ 严格介于这两个极限时有唯一正增益。若 $r=t$ 且 $p=s$，每个正增益都相容，四项全相同则法线仍固定在平衡点。其余情形无相容解。给定增益后 $b=a\log(2/Z)$。例如两组读数为 $(0,-\log4)$ 与 $(-\log2,-\log3)$，唯一增益为一，对应齐次锚坐标 $(1,4,2,3)$。
+
+给定 $r\ne t$ 的参照数据，比较另一组相容读数。若两个反增益都至多为 $\Lambda$，则其差的绝对值至多为四项读数误差的极差除以 $\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))$。分母来自对上式积分求导。两组的对数指数和各自的变化都夹在组内误差的最小值与最大值之间，因此共同偏移不进入此界。[增益可辨识性、退化情形与法线误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324357184)
+
+`ARGUED` 若真法线稍离反射腰，令 $P_\pm$ 为两组锚坐标和、$P=P_++P_-$、$h=(P_+-P_-)/2=N\cdot1$。对真反增益 $\lambda$，记前式的积分为 $\Psi_y(\lambda)$、左侧为 $D=p-s$。指数和的比值给出精确失配
+$$
+D-\Psi_y(\lambda)=-\frac{2}{\lambda}\operatorname{artanh}(2h/P).
+$$
+无测量噪声、$r\ne t$ 且腰部估计存在时，反增益偏差的符号是 $-\operatorname{sgn}(h)\operatorname{sgn}(r-t)$。单位范数给 $P\ge\sqrt{2-4h^2}$，故当 $|h|<1/2$ 时可用这一下界代替 $P$ 来估计失配的绝对值。只用 $h$ 的界在正锚域的闭包上可取等。
+
+若测量还含四项误差 $e$，令 $E=\operatorname{osc}e+(2/\lambda)\operatorname{artanh}(2|h|/P)$，其中 $\operatorname{osc}e=\max_i e_i-\min_i e_i$。在 $0<\ell<\lambda<\Lambda$ 的标定区间，以上一段的斜率下界 $\kappa=\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))>0$ 计，若 $E<\kappa\min(\lambda-\ell,\Lambda-\lambda)$，则按腰部估计有唯一根，且 $|\widehat\lambda-\lambda|\le E/\kappa$。退化附近可以有 $h\to0$ 而估计误差固定。令 $r\downarrow t$，用两个不同的固定反增益分别生成真归一化法线和腰部方程。两组和之比趋于一，两个反增益仍相差固定值。[离腰失配、噪声界与退化算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324748842)
+
+`ARGUED` 全谱第一 Li 正弦读数在真末态位于反射腰时也可能不满足线性腰部方程。令 $0<d\ll1$，取 $a_d=\sqrt{1-2d^2}/2$，两组锚坐标分别为 $(a_d+d,a_d-d)$ 和 $(a_d,a_d)$。这四项的平方和为一，两组和相等。相应钟值为 $u_\pm=\pm2d+3d^2+O(d^3)$ 及 $u_0=d^2+O(d^4)$。
+
+固定前述截止高度 $H$，记 $C=1/(4\pi W)$。从光滑尾积分得 $F_H'(u)=C\log^2(1/u)+O_H(\log(1/u))$。全谱 $S$ 与 $F_H$ 的差在 $u=0$ 附近为 $O_H(u)$。在 $u$ 约为 $2d$、步长 $\delta=O(d^2)$ 的短增量上，对计数余项分部积分又给出两者增量之差 $O_H(d^2+d^3\log^2(1/d))$。结合奇性，两种标定的首组均值都以 $3C d^2\log^2(1/d)$ 为首项，第二组均值都以 $4C d^2\log^2(1/d)$ 为首项。因此充分小的 $d>0$ 给 $p-s<0$，而两组半宽满足 $r>t=0$。线性腰部方程此时没有正增益解。[全谱与光滑补尾的短增量推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325156568)
+
+用直接截断的 $S_H$ 反求时，钟值 $x/H$ 的主偏差是 $2J(x)/(H\log H)$，其中 $J(x)=\int_1^\infty\sin(xv)v^{-2}\,dv$，$|x|<1$。取四锚坐标与 $(e^{s/H},e^{-s/H},1,1)$ 成比例，$s>0$ 固定且充分小。两项相反的钟差使法线弦距误差达到 $1/(H\log H)$ 阶。这里使用冻结的经典黎曼猜想识别第一 Li 分母 $\rho(1-\rho)=\gamma^2+1/4$，尾积分使用正零点计数的显式界。[计数余量、统一逆界与达到截断误差阶的算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322504963)
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。
@@ -213,6 +562,74 @@ $$
 
 延时的紧区间限制不可忽略。当 $s_1=s_2\downarrow0$ 时，由有界收敛，任意固定耦合均有 $\rho/r\to1$，其中包括截断标记均方差为正的独立耦合。对完整绝对 RH 律，最小纵坐标 $\lambda_0$ 的质量为 $p_0>0$，由有界收敛，$u\to\infty$ 时 $e^{\lambda_0u}L(u)\to p_0$。持久标记配以 $s_2=ks_1$，其中固定 $k>0$、$k\ne1$，则 $s_1\to\infty$ 时 $\rho/r\to1$，尽管 $|s_1-s_2|\to\infty$。
 
+`ARGUED` **每路一次参考平移可区分两种机制。** 沿用上述总体模型，另设 $L$ 已知，并能对每路施加独立校准、以有效单位计量的加性延时 $d>0$，保持该路的探测幅度、标记边际与几何不变。每个平移试次在原响应上乘以 $e^{-d\Lambda_i}$，保留该试次的同一标记。不同实验设置无需共享逐个样本，但须可复现同一制备。未知增益下的指令路径时间平移需要另行校准。三个基线读数为两路范数平方及交叉矩，新增两个标量范数平方给出
+
+$$
+Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d),\qquad
+\frac{Q_i(d)}{Q_i(0)}=R_d(s_i),\qquad
+R_d(s)=\frac{L(2s+2d)}{L(2s)}.
+$$
+
+由上文 $h=\log L$ 的连续严格正二阶导数，对每个 $s>0$ 有
+
+$$
+\frac{d}{ds}\log R_d(s)
+=2\int_{2s}^{2s+2d}h''(u)du>0.
+$$
+
+故每个比值在其值域内唯一确定 $s_i$，继而恢复 $\kappa_i=s_i/t_i$ 与 $a_i=\sqrt{Q_i(0)/L(2s_i)}$。锐上限于是给出精确持久性判据
+
+$$
+\frac{\rho}{r}=C(s_1,s_2)
+=\frac{L(s_1+s_2)}{\sqrt{L(2s_1)L(2s_2)}}
+\quad\Longleftrightarrow\quad
+\Lambda_1=\Lambda_2\ \text{几乎处处},
+$$
+
+无需 $s_1=s_2$。若 $0<a\le s,\widehat s\le b<\infty$，令 $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$。上式导数至少为 $4dm_d$，故 $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ 蕴含 $|\widehat s-s|\le\eta/(4dm_d)$。
+
+在此实验族内，两个新增读数为最少。固定 $c>0$，由非退化性有 $J=L(c)^2/L(2c)\in(0,1)$。模型 A 采用持久标记，令 $s_1=c$、$s_2=c+e$。对充分小的 $e>0$，连续性与严格对数凸性给出 $J<C(c,c+e)<1$。模型 B 令两延时均为 $c$，以权重 $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$ 混合对角耦合与独立耦合。其归一化读数同为 $C(c,c+e)$。独立部分权重为正且边际非退化，故标记不持久。对任意共同基线范数平方 $q_i>0$，各模型取 $a_i=\sqrt{q_i/L(2s_i)}$，便同时匹配两范数及交叉矩 $rC(c,c+e)\sqrt{q_1q_2}$。第一路在两模型中还对每个新增有效延时 $x>0$ 给出相同的 $Q_1(x)=q_1L(2c+2x)/L(2c)$，故只在该路增加任意多个范数读数仍不足。交换路标即得第二路的反例。由于 $q_i$ 可任取且 $C$ 对称，即使读取基线后才选择唯一新增测量所在路线，同一反例仍适用。这个最小读数计数适用于上述总体边际范数平方实验族。
+
+`ARGUED` **完整 RH 边际下的固定指令时长倍乘。** 对已知的完整绝对纵坐标 Poisson 律，一个固定整数倍乘即可替代独立校准的加性有效延时。沿用上述正响应总体模型，假设指令将路径时长乘以 $k$，同时保持未知增益、探测幅度、配准几何与完整标记边际不变。每个重定时试次全程保留自己的同一标记，响应为 $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$。不同设置可使用不同样本，但制备须可复现。存在仅依赖该已知边际、与任一未知 $s_i>0$ 无关的整数 $k>1$，使
+
+$$
+R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
+\quad\text{在 }(0,\infty)\text{ 上连续严格递减，值域为 }(0,1),
+\qquad
+\frac{\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2}
+{\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
+$$
+
+以下给出这样的 $k$ 的存在判据。冻结的 [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供实纵坐标。按解析重数计入全部带符号纵坐标 $\gamma$，仍取本节的固定宽度 $b>0$ 与归一量 $A=b/Z_b(0)$，使每次出现的权重为 $A/(b^2+\gamma^2)$，并令 $\Lambda=|\gamma|\ge\lambda_0>0$。这里 $\lambda_0$ 是前述最小绝对纵坐标。记 $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$。Riemann–von Mangoldt 计数给出 $N(x)\lesssim x\log(2+x)$ 及 $N(2R)-N(R)\sim R\log R/\pi$。对倾斜律 $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$，记 $m(t)=\mathbb E_t\Lambda$、$f(t)=tm(t)$。正 $t$ 处的指数支配允许求导，得到 $m'(t)=-\operatorname{Var}_t\Lambda$ 和
+
+$$
+f'(t)=m(t)-t\operatorname{Var}_t\Lambda.
+$$
+
+充分大的二进壳层 $R<|\gamma|\le2R$ 含有渐近为 $R\log R/\pi$ 的出现数，每项未倾斜加权一阶矩为 $A|\gamma|/(b^2+\gamma^2)\gtrsim1/R$，故整层贡献至少为常数乘以 $\log R$。取 $2R\le1/t$，指数因子至少为 $e^{-1}$。对这些互不相交的二进壳层求和得到 $\gtrsim\log^2(1/t)$，再除以 $L(t)\le1$ 保留下界。另一方面，$\gamma^2/(b^2+\gamma^2)\le1$，且 $L(t)\to1$。Stieltjes 分部求和遂给出，当 $t\downarrow0$ 时
+
+$$
+\mathbb E_t\Lambda\gtrsim\log^2(1/t),
+\qquad
+t\mathbb E_t\Lambda^2
+\lesssim t\sum_\gamma e^{-t|\gamma|}
+=t^2\int_0^\infty e^{-tx}N(x)dx
+=O(\log(1/t)).
+$$
+
+因此 $f'(t)>0$ 在某个 $(0,B]$ 上成立，其中 $0<B<1$。又因 $0\le t\Lambda e^{-t\Lambda}\le1/e$ 且逐点趋零，有界收敛与 $L(t)\to1$ 给出 $f(t)\to0$。选取 $0<\epsilon<B$ 使 $f(\epsilon)<\lambda_0B$，再选整数 $k>\max(1,m(\epsilon)/\lambda_0)$。若 $0<t\le\epsilon$ 且 $kt\le B$，局部严格递增给出 $f(kt)>f(t)$。若 $0<t\le\epsilon$ 且 $kt>B$，则 $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$。若 $t\ge\epsilon$，则 $m(t)\le m(\epsilon)<k\lambda_0$，所以仍有 $f(kt)\ge k\lambda_0t>tm(t)=f(t)$。这证明了全局比较 $f(kt)>f(t)$，无需 $f$ 全局递增。于是
+
+$$
+\frac{d}{ds}\log R_k^{\rm mult}(s)
+=\frac{f(2s)-f(2ks)}s<0,
+\qquad
+R_k^{\rm mult}(s)
+=\mathbb E_{2s}e^{-2(k-1)s\Lambda}
+\le e^{-2(k-1)s\lambda_0}.
+$$
+
+$s\downarrow0$ 时由控制收敛，$R_k^{\rm mult}(s)\to1$，上界则使 $s\to\infty$ 时该比值趋零。这完成严格递减及值域的证明。两路局部比值各自消去固定幅度，在 $(0,1)$ 上反演即可恢复 $s_i$，继而如上恢复 $\kappa_i$ 与 $a_i$。使用基线交叉矩，前述锐上限仍给出 $\rho/r=C(s_1,s_2)$ 当且仅当 $\Lambda_1=\Lambda_2$ 几乎处处。前述单路下界也保留，在两种备选模型中令受控路延时同为 $c$，则任意指令倍乘 $\ell>1$ 都给出相同的该路均值 $q_1L(2\ell c)/L(2c)$。交换路标及基线后的选路论证仍适用，故此实验族内最少需要两个新增总体范数平方均值。仪器模型要求指令将 $s_i$ 精确变为 $ks_i$，并沿用同一配准模型。这里对 $k$ 的选择是存在性的，所有读数及反演均在精确总体层面。
+
 这些核还直接连接原书素数平滑。令 $P_v(s)$ 为在 $\pm\log n$ 的双侧素数幂权重的方差 $v$ Gaussian 平滑，按可复合平滑窗口一节的约定去除极点与 gamma 项，得余项 $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$。导入 RH 使频率为实数。由 $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$，Poisson 律的绝对可和性允许对该整体余项积分，得到
 
 $$
@@ -327,9 +744,21 @@ $$1_E+v(G)-(v(H)+v(K))/2\le 123440\,r(G,H,K).$$
 
 `CERT` 对等概率的两端分时，给定 $(g,h,k)$ 时的平均拒绝率为 $(r(A)+r(B))/2$，其中 $A=g-ah-(1-a)k$，$B=g-(1-a)h-ak$。若发生 $E$ 且其中一段达到或超过 $a_9$，则极差 $b=\max(g,h,k)-\min(g,h,k)$ 至少为 $a_9-a_5$。由两项线性差反解，在 $a\le1/3$ 时有 $b\le3(|A|+|B|)$。对 sinc 用截断平方下界，得平均拒绝率至少为 $(19/480)\min(2(b/600)^2,1)>0.00004994$，超过 $T(0)$。其余三元组仅涉及前八个高度，所有频差除以 $100$ 的绝对值均小于 $\pi/2$。每个三元组的条件平均都是分时比例的对称凸函数，在 $[0,1/3]$ 上单调不增。将该区间六等分。对发生 $E$ 的其余 263 个无序腿三元组，每个右端点上的条件平均都超过对应左端点的 $T$，区间核验给出的最小余量大于 $0.00000265$。三元组 $(a_4,a_4,a_5)$、$(a_5,a_4,a_5)$ 以及交换两腿所得的三元组在全区间上取等。由此得到对整个正谱逐点成立的锐界。[有序高度、区间端点及等号算例](https://github.com/the-omega-institute/trureturing-experiments/blob/115bcc72f0091f1f320a3634c74f2504a85700a2/experiments/ch39-omega-research/replay/ch39-sharp-two-split-design.py)
 
+### 抽取三路比较，能否检验四个部门是否共用频率？ {#ou-four-sector-shared-frequency-test}
+
+`MODEL` 假设每次制备在 $n\ge3$ 个寄存器中各提供一个正零点高度，联合律允许任意相依。选三个不同寄存器分别作为直达段、折线第一段和第二段。角色分配与第一段时间占比 $s\in[a,1-a]$ 的联合选取须独立于这些高度，其中 $0<a\le1/2$。另在 $[0,1/100]$ 上独立均匀抽取共用的对数钟读数 $U$，采用已标定的定向比较器。给定三段高度 $g,h,k$ 和分时 $s$，平均拒绝率为 $r(g-sh-(1-s)k)$，其中 $r(d)=(1-\operatorname{sinc}(d/100))/2$。令 $E_n$ 表示某个寄存器取前五个高度之一，且至少两个寄存器的高度不同。[共享频率测量](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-shared-frequency-right-corner)
+
+`ARGUED` 均匀无放回抽取有序的三个寄存器，并取 $s=a$。对全部允许的角色和分时联合设计，若以 $W$ 表示平均拒绝率，则 $\Pr(E_n)\le C\,W$ 的**最小锐系数**为
+$$C=\frac{n}{r(D)+r(aD)+r((1-a)D)},\qquad D=a_5-a_4.$$
+这里 $a_j$ 为第 $j$ 个正零点纵标。五个间距 $a_{j+1}-a_j$（$1\le j\le5$）中最小的是 $D$。取等号的制备只在均匀选中的一个寄存器内放入 $a_5$，其余全部放入 $a_4$。给定全部设置，这个特殊寄存器占据三个所选角色中任何一个的概率均为 $1/n$。固定分时下平均拒绝率为 $[r(D)+r(sD)+r((1-s)D)]/n$，它在 $[0,1]$ 上对称且凸，故至多等于 $s=a$ 时的值。各寄存器在此制备下的边缘相同，按正比例缩小制备后用全体寄存器同高度的对角项填充，可在固定的 RH 正纵标逆平方边缘下实现相同比值。
+
+为证明上界，固定满足 $E_n$ 的配置，记最高与最低高度之差为 $b$。若 $b/100\le\pi/2$，由平均余弦可知 $r$ 在 $[-b,b]$ 上凸。设 $m$ 个寄存器取最小高度 $x$，其余高度的平均为 $y$，则 $y-x\ge D$。给定抽出的三个位置中哪些取到最低高度，其余每个位置的条件均值都是 $y$。由 Jensen 不等式，条件平均拒绝率至少为把各高度换成 $m$ 个 $x$、$n-m$ 个 $y$ 后的值。在这个二值总体中，三个角色里任意指定的一个与另外两个不同的概率为 $m(n-m)/(n(n-1))\ge1/n$。三个角色各自与其余两路不同时，频差绝对值依次为 $y-x$、$a(y-x)$、$(1-a)(y-x)$。函数 $r$ 在 $[0,b]$ 上递增，因而拒绝率至少为 $1/C$。若 $b/100>\pi/2$，高度范围的一个闭半区至少容纳半数寄存器。选定相对一端的一个极值寄存器作直达段，并让权重 $1-a$ 的折线段取该半区的寄存器。这一事件出现的概率至少为 $1/(2n)$，此时频差绝对值至少为 $b/4$。由 sinc 下界，给定该配置的拒绝率乘以 $n$ 至少为 $(19/480)(\pi/8)^2$。因 $D<3$ 且 $r(d)\le(d/100)^2/12$，此值超过等号制备的三个拒绝率之和。[前五个间距、四寄存器枚举与系数](https://github.com/the-omega-institute/trureturing-experiments/blob/e55bf1b30c9e0c7f284e3540817fe46675df71a9/experiments/ch39-omega-research/replay/ch39-four-frequency-roles.py)
+
+当 $n=4$ 时，每段至少用四分之一的时间给出 $C=46879.97\ldots$。两段严格等分、均匀选取直达寄存器时，$C=50786.53\ldots$。在第十二章的共用算术钟模型中，此试验需要能在各部门的筛选之前读取同一回合制备的四个频率寄存器，并共同标定时钟、相位参照和设置。原章的预解式读数，包括按 $d\nu=\eta\,dp/\mathbb E_p\eta$ 求得的味平均，给出的是各自的边缘期望。上述比较还用到同一回合的联合制备。[第十二章算术钟与味重赋权](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
 ## 等时钟块时刻的实际有符号中心转移 {#ou-actual-central-transfer}
 
-`ARGUED` 采用[相干环路实验](appendix-a-hopf-fiber-clocks.md#ou-waist-central-refinement)的两条有理腰部路径，公共给定法线钟时长为 $\tau>0$。两者的终点位置、标量时长和终端投影切标架相同。令随路径携带的相干中心状态为 $\sigma\in\{-1,1\}$，中心符号为 $\chi$ 的路径使其更新为 $\sigma\mapsto\chi\sigma$。从完整临界零点 Poisson 出现律选取持续的绝对纵坐标 $\Lambda$，条件负号路径概率指定为
+`ARGUED` 采用[相干环路实验](appendix-a-actual-body-transport.md#ou-waist-central-refinement)的两条有理腰部路径，共同法线钟时长为 $\tau=2\log(625/63)$。两者的终点位置、标量时长和终端投影切标架相同。令随路径携带的相干中心状态为 $\sigma\in\{-1,1\}$，中心符号为 $\chi$ 的路径使其更新为 $\sigma\mapsto\chi\sigma$。从完整临界零点 Poisson 出现律选取持续的绝对纵坐标 $\Lambda$，条件负号路径概率指定为
 
 $$
 p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
@@ -343,7 +772,7 @@ $$
 
 此转移的非负谱对数在符号模态上能量为 $\kappa\Lambda$，其重建酉演化的余弦给出所有实谱时间的完整带符号 RH 余弦律。纵坐标无界时，直积分上的谱对数一般无界。校准的路径选择律、持续标记、共同符号参考及块时刻确定了这一物理制备。上述正性适用于块切口观测代数。若包含指定路径的内部位置，还需可逆桥律与各切口正性检验。
 
-对于 Regge 共切口扇区实验，在所选缝绕行上通过共同符号参考令经校准的相对符号 $Q_n=S_1(z_n)\operatorname{sgn}T_n$ 等于携带的中心状态 $\sigma_n$。在 $(\sigma_n,\Lambda)$ 条件下独立重新抽取原生中点与 Regge 局部切片，原生带符号扇区均匀。局部切片律保持此前的 Regge 切口正性，重复块形式则由条件积分保持正性。相对缝相关精确为 $L_{\mathrm{RH}}(\kappa n\tau)$。固定曲联络扇区有 $T_n=t_*S_1(z_n)Q_n$，$t_*=(31+3/\sqrt{10})/32$，故校准迹乘积 $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ 为 $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$。在指定的独立公平原生符号下，未经校准的迹乘积在 $n\ge1$ 时均值为零。
+对于 Regge 共切口扇区实验，在所选缝绕行上通过共同符号参考令经校准的相对符号 $Q_n=S_1(z_n)\operatorname{sgn}T_n$ 等于携带的中心状态 $\sigma_n$。每块先独立抽取公平符号 $s$，从 $S_1(z_n)=s$ 的扇区抽原生中点，再在符号为 $\sigma_n s$ 的 Regge 共切口扇区按既定律抽局部切片。于是 $\operatorname{sgn}T_n=\sigma_n s$，且 $Q_n=\sigma_n$ 逐次成立。给定整条中心状态路径与 $\Lambda$，不同块的联合观测独立。对同一切口扇区的两侧使用相同的条件核，逐块条件积分在站点反射形式中给出模方，在跨键形式中给出上文正转移矩阵的二次型。再对标记和切口扇区取正权平均，得到块切口正性。相对缝相关精确为 $L_{\mathrm{RH}}(\kappa n\tau)$。固定曲联络扇区有 $T_n=t_*S_1(z_n)Q_n$，$t_*=(31+3/\sqrt{10})/32$，故校准迹乘积 $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ 为 $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$。在指定的独立公平原生符号下，未经校准的迹乘积在 $n\ge1$ 时均值为零。
 
 在选定绕行上，若两扇区的 Wilson 矩阵比较采用同一底层曲联络，且相差指定的平坦中心扭曲，则此注册给出 $H_sH_{\mathrm{ref}}^{-1}=\chi I$。两个矩阵需使用同一基点旋量标架。真实负号腰部环路在规则带中可缩，而平坦相对中心特征在可缩环路上恒为 $+1$，所以此特征所给的整体对应受到阻碍。有限的共同符号实验精确指定了可向相对 Regge 缝注册的曲率敏感几何比特。每个块上的纯中心转移保持 Spin 纤维的偶表示，对奇表示乘以 $e^{-\kappa\Lambda\tau}$。具有相同奇表示特征值的全 Haar 刷新也改变非常数偶模态，可用伴随表示矩阵系数区分。
 
@@ -507,3 +936,27 @@ $$
 的充要条件是 $\sum_{j\ge1}1/H(j)<\infty$。上界取固定权重 $w_j\propto1/H(j+1)$，截止于 $R$ 的平方系数之和为 $O(R\log(2R)H(\log(2R)))$。若 $R$ 为 $(Q/(\epsilon H(Q)))^{1/3}$ 阶，倍增条件给出 $\log R\sim Q/3$ 及 $H(\log R)\asymp H(Q)$。平方根项与尾部均为 $O(Q/R)$。
 
 对任一固定标定分布 $\nu$，在 $R=2^j$ 处做同一构造，得到 $D_R\gtrsim\log R/R$ 和 $\bar G_\nu\lesssim(\log R)R^{-3}I_j$，其中 $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$。对所有 $c>0$，$2^jc\le1$ 的部分由几何级数控制，超过一的部分指数衰减，所以 $I_j$ 可和。若倒数级数发散，则有子列满足 $I_jH(j)\to0$。以交换估计给出的常数取 $\epsilon_j=C(\log R)R^{-3}I_j$。写 $b=\log R$、$a=-\log I_j$、$Q_j=\log(1/\epsilon_j)$。$D_R$ 与所求上界的比的立方由常数倍 $b^2 e^a/(Q_j^2 H(Q_j))$ 从下方控制。若 $a\le b$，则 $Q_j\asymp j$，由 $I_jH(j)\to0$ 得比值发散。若 $a>b$，则 $Q_j=O(a)$，倍增条件使分母至多按多项式增长，比值仍发散。例如 $H(u)=u(\log u)^\gamma$ 在大 $u$ 时给出迭代对数因子 $[\log\log(1/\epsilon)]^{\gamma/3}$，恰当且仅当 $\gamma>1$ 才能达到相应误差界。
+
+### 用有界高度标签标定时钟 {#ou-rh-mark-cayley-calibration-cutoff}
+
+`ARGUED` 下述截高最优阶由手工推导。冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出零点在临界线上的位置。Riemann–von Mangoldt 计数及其 $O(\log T)$ 余项保证宽度取为合适常数后，每个充分高的窗口都包含零点。耦合模型设定标定高度独立于潜在速率对抽取。
+
+下述标定和反演采用单位旋子的归一化对数时钟。对临界线上高度 $\gamma>0$，射影主转角为 $\alpha_\gamma=2\arctan(1/(2\gamma))$，旋子重叠为 $\cos(\alpha_\gamma/2)$，因而
+
+$$
+c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).
+$$
+
+实际腰线采用端点共轭时，重叠为 $\cos^2(\alpha_\gamma/2)$，标定为单位旋子标定的两倍。
+
+给出 $1/h$ 的连续高度为 $\gamma_\ast(h)=[2\sqrt{e^{2/h}-1}]^{-1}\sim\sqrt{h/8}$。按重数的零点计数保证在某个固定 $A$ 下，每个充分高的区间 $[T,T+A]$ 都含有一个零点。计数主项增量为 $(A/(2\pi))\log T+O_A(1)$，取足够大的 $A$ 即可超过余项之差。由 $c'_\gamma=-1/[\gamma(4\gamma^2+1)]$，选取 $\gamma_\ast(h)$ 处或其上方的第一个零点，得到 $c_\gamma=1/h+O(h^{-3/2})$。因此在大 $h$ 时，可用标定位于 $[1/(2h),1/h]$。在速率带 $[h,2h)$，指数报告差仍给出与二倍尺度证明同阶的截断距离下界。少数初始带可用固定的正标定，相应放大常数。
+
+记 $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$。按精度选权重时，最高标定标签取 $O(R_\ast^{1/2})$ 就能达到原来的锐误差阶。固定权重的构造也可沿这些标签实现。取保留至少一个正零点纵坐标的有限截高，令 $a$ 为保留下来的最小单位旋子标定，取 $U=aR_\ast$。若 $U$ 有界，最优误差仍与 $\log R_\ast/R_\ast$ 同阶。若 $U$ 很大，误差阶为
+
+$$
+\frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).
+$$
+
+大 $U$ 的下界在速率尺度 $R=2(\log U)/a$ 上交换质量。所有允许的 $c$ 都满足 $c\ge a$，核在 $aR\ge1$ 时递减，故交换给出的测量差最多为 $C(\log R)R^{-3}(aR)^2e^{-2aR}=O(\epsilon/(U\log U))$。此时截断速率差具有 $\log R/R$ 阶。
+
+上界取 $R=(\log U)/(2a)$，一半标定质量放在 $a$，另一半使用二倍尺度的最优权重，截止于最后一个起点 $h\le1/a$ 的速率带。此时最高许可零点至少为 $\gamma_\ast(h)$，取其处或其上方的第一个零点即可遵守截高。低段误差为 $O(\sqrt{\epsilon\log(2/a)/a})$。较小速率 $u$ 位于 $[1/a,R]$ 时，若 $v\ge u$，标定 $a$ 的指数差至少为常数乘以 $a e^{-aR}\min(1,v-u)$。此段质量为 $O(a\log(2/a))$。Cauchy–Schwarz 给出 $O(e^{aR}\sqrt{\epsilon\log(2/a)/a})=O(\log R_\ast/R_\ast)$ 的误差，尾部为 $O(\log R/R)$，故得到所求上界。要使锐误差阶一致成立，最高标签的尺度须至少为常数倍的 $R_\ast^{1/2}$。

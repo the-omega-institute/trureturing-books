@@ -43,6 +43,91 @@ The one-instruction obstruction persists on this carrier. The full $G$ orbit of 
 
 For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
 
+<a id="ou-native-body-support-retention-detail"></a>
+
+**Which actual body information survives on the positive support?** `ARGUED` On the [two complete constant-duration exception components](appendix-a-actual-body-transport.md#ou-native-exception-body-algebras), the maximal isometrically reconstructable body-reading algebras are the Hurwitz three-class algebra $\mathcal A_H\cong\mathbb C^3$ and the constants $\mathcal A_R=\mathbb C1$ on the second real component. The mechanism intersects the support of the positive-support logarithm above with the actual registration fibers. Positive two-instruction transfer alone does not preserve all equal-time information. The [shared-clock zero-spectral-atom criterion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890) gives the general mechanism; the following finite argument supplies the complete application and exact loss.
+
+Fix one complete component $O$, retaining its twenty-four signed unit states, all 64 addresses and multiplicities, strict signed guard, finite strictly positive weights and original persistent-mark preparation. Body readings are antipodal-even, so compute on the twelve rays with the original component probability $\pi(x)=1/12$ and inner product $\langle f,g\rangle_\pi=\frac1{12}\sum_{x\in O}\bar f(x)g(x)$. Let $P$ be this projective transfer, $T=P^2$, and $\mathcal B=\{f\circ\rho:f:\rho(O)\to\mathbb C\}$ the space of all body pullbacks. Use the same symbol for a reading and its pullback. The original duration is constantly $\ell=\log2$. For any finite effective mark $z=\kappa\lambda$, every legal weight shares the positive factor $w(1/2)e^{-z\ell}$, which cancels from each row; the entire original persistent-mark mixture therefore has the same kernel on these components, also at $z=0$. The original stationary source-holding ray process $X(t)$ advances two $P$ transitions at spacing $a=2\ell$, also at a stationary random phase. Put $Y(t)=\rho(X(t))$.
+
+The exact retention contract asks, for a unital conjugation-closed subalgebra $\mathcal A\subseteq\mathcal B$, for a linear isometry $J$ into a Hilbert space $\mathscr H$ and a strongly continuous semigroup $S(t)$, $t\ge0$, of positive self-adjoint contractions with $S(0)=I$, such that every $f,g\in\mathcal A$ and $n\in\mathbb Z$ satisfy
+
+$$
+\langle Jf,S(|n|a)Jg\rangle_{\mathscr H}
+=\mathbb E[\overline{f(Y(0))}g(Y(na))]
+=\langle f,T^{|n|}g\rangle_\pi.
+$$
+
+The case $n=0$ preserves the original equal-time inner product; stationary reversibility supplies the same formula for negative sampled lags. This is a two-time reconstruction contract. An autonomous Markov factor for the observed process and identification of its unsampled paths are separate requirements.
+
+**The three-class transfer from literal addresses.** At the Hurwitz input $1$, every legal successor $h=(1+\epsilon_1i+\epsilon_2j+\epsilon_3k)/2$ has overlap $1/2$. For right factor $B=(1+\beta_1i+\beta_2j+\beta_3k)/2$, the left factor must be $A=hB$. The condition $\operatorname{Re}A=1/2$ is $\sum_j\epsilon_j\beta_j=-1$, with exactly three sign-triple solutions; each resulting $A$ is a literal half-unit factor. Left multiplication by any Hurwitz unit conjugates and permutes the left-factor alphabet, transporting these counts to every state. The three cosets of $H/Q_8$ are exactly $C_0,C_+,C_-$, and the eight legal increments reach each ray of the other two classes. Every different-class successor therefore has three addresses and probability $3/24=1/8$, with no within-class transition.
+
+The signed unit lifts of the second real orbit are $rH$, where $r=(1+i)/\sqrt2$. Conjugation by $r$ is a signed coordinate-axis permutation and preserves the Hurwitz factors and alphabet. Left multiplication by $r$ therefore transports the same address counts and overlaps to this orbit. Direct multiplication sends the three classes to $D_1,D_2,D_3$, the three complementary coordinate-support matchings, each with four rays. This comparison does not adjoin $r$ as a native gate. Both components consequently have the same complete-tripartite transfer. Let $\mathcal Q$ be the orthogonal projection averaging within each four-ray class and $\Pi$ the mean over all twelve rays. Then
+
+$$
+P=\frac{3\Pi-\mathcal Q}{2},\qquad
+T=\frac{3\Pi+\mathcal Q}{4}
+=\Pi+\frac14(\mathcal Q-\Pi),\qquad
+\operatorname{ran}T=\operatorname{ran}\mathcal Q.
+$$
+
+Here $P$ has eigenvalues $1,-1/2,0$ with multiplicities $1,2,9$. This is the antipodal-even twelve-ray spectrum, rather than the spectrum of the complete twenty-four-state signed operator. All original signed paths and address multiplicities remain in the process.
+
+**Necessity and sufficiency for isometric retention.** For $R=S(a)$ in the contract, $Rv=0$ implies $\|S(a/2)v\|^2=\langle v,Rv\rangle=0$. Repeated halving and strong continuity give $v=0$, so $R$ is injective. Take the real polynomial $h(t)=(t-1)(t-1/4)$. The displayed transfer satisfies $Th(T)=0$ and $h(T)=(I-\mathcal Q)/4$. The sampling contract supplies all nonnegative integer moments, so for every $v=Jf$,
+
+$$
+\|Rh(R)v\|^2=\|Th(T)f\|_\pi^2=0,\qquad
+\|h(R)v\|^2=\|h(T)f\|_\pi^2
+=\frac1{16}\|(I-\mathcal Q)f\|_\pi^2.
+$$
+
+These identities follow by expanding the squares of the real polynomials. Injectivity first forces $h(R)v=0$ and then $(I-\mathcal Q)f=0$. Enlarging the target Hilbert space therefore cannot retain a body reading with a zero-mode component. Conversely, on $\operatorname{ran}\mathcal Q$ the positive-support logarithm in the original inner product gives
+
+$$
+S(t)=\Pi+e^{-t}(I-\Pi),\qquad
+\mathsf H=I-\Pi,\qquad e^{-a}=1/4.
+$$
+
+With $J$ the inclusion, this satisfies the entire contract. Exact retention is thus equivalent to $\mathcal A\subseteq\mathcal B\cap\operatorname{ran}\mathcal Q$. Hurwitz registration fibers lie within the classes, so this intersection is the three-class function algebra. On the second real component the future-tip fiber meets all three classes, so the intersection is exactly the constants. This proves both maximality statements. The Hurwitz retained energies in raw-clock units are $0,1,1$; on constants $S(t)=I$.
+
+**Exact loss of the equal-time Gram matrix.** Orthogonal support projection, before applying the logarithm, deletes exactly
+
+$$
+\begin{aligned}
+L(f,g)&=\langle f,g\rangle_\pi-\langle\mathcal Qf,\mathcal Qg\rangle_\pi
+=\langle(I-\mathcal Q)f,(I-\mathcal Q)g\rangle_\pi,\\
+D(f)&=L(f,f)=\frac1{12}\sum_{E}\sum_{x\in E}|f(x)-m_E|^2,
+\qquad m_E=\frac14\sum_{x\in E}f(x).
+\end{aligned}
+$$
+
+Here $E$ ranges over the three classes of the selected component. Every positive sampled lag has $\langle f,T^ng\rangle=\langle\mathcal Qf,T^n\mathcal Qg\rangle$, $n\ge1$, whereas the difference at $n=0$ is exactly $L(f,g)$. For any finite list of readings the loss Gram matrix $[L(f_i,f_j)]$ is positive semidefinite and vanishes exactly when every $f_i$ is class constant. On the second real component $\mathcal Qf$ need not itself be a body reading: it can distinguish hidden representatives of the same future tip. Isometric retention holds on the intersection computed above.
+
+On the Hurwitz body let $p,c$ be the past- and future-tip values, $b_\epsilon$ the octant values, and $m_\sigma=\frac14\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}b_\epsilon$. Since the four ray values in $C_0$ are $p,c,c,c$, the exact loss is
+
+$$
+D_H(f)=\frac{|p-c|^2}{16}
++\frac1{12}\sum_{\sigma=\pm1}\sum_{\epsilon_1\epsilon_2\epsilon_3=\sigma}|b_\epsilon-m_\sigma|^2.
+$$
+
+Thus the ten-dimensional body space has seven independent lost directions. Zero loss requires exactly $p=c$ and equality of the four values in each sign-product group, or $f\in\mathcal A_H$.
+
+On the second real body put $c=f(C)$, $x_{j,\pm}=f(\rho[1\pm e_j])$, $u_j=(x_{j,+}+x_{j,-})/2$, $d_j=(x_{j,+}-x_{j,-})/2$, and $\bar u=\frac13\sum_j u_j$, and write $\operatorname{Var}_\pi(f)=\|f-\Pi f\|_\pi^2$. The class mean is $m_j=(u_j+c)/2$. Substituting each class's four values gives
+
+$$
+\begin{aligned}
+D_R(f)&=\frac1{12}\sum_j|u_j-c|^2+\frac16\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)&=\frac16\sum_j|u_j-\bar u|^2+\frac16\sum_j|d_j|^2+\frac14|\bar u-c|^2,\\
+D_R(f)-\tfrac12\operatorname{Var}_\pi(f)&=\frac18|\bar u-c|^2+\frac1{12}\sum_j|d_j|^2,\\
+\operatorname{Var}_\pi(f)-D_R(f)&=\frac1{12}\sum_j|u_j-\bar u|^2.
+\end{aligned}
+$$
+
+Hence $\operatorname{Var}_\pi(f)/2\le D_R(f)\le\operatorname{Var}_\pi(f)$. Lower equality holds exactly when each ordinary pair has equal values and $\bar u=c$; upper equality holds exactly when the three pair means agree. Zero loss occurs exactly for constants. Within the seven-dimensional body space, $u_j=-c$ with arbitrary $d_j$ describes four completely zero-transfer directions. The further two-dimensional centered space $c=0,d_j=0,\sum_j u_j=0$ retains exactly half its squared norm under support projection. The loss form thus has rank six; the six nonconstant body directions are not all transfer zero modes.
+
+Both components have the same actual coordinate witness: the [continuous body reading](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies) $k=(1+|W|-U)^2=q_0^2/\|q\|^2$. On Hurwitz its values are $1,0,0,0$ on the axial class and constantly $1/4$ on the half-unit classes. On the second real component each class has values $1/2,1/2,0,0$. Both therefore satisfy $\mathcal Qk=1/4$, $\|k-1/4\|_\pi^2=1/16$, and $P(k-1/4)=0$. This $1/16$ of equal-time information disappears at every positive sampled lag, excluding isometric reconstruction of either full body algebra.
+
+Further even blocking retains the same zero modes. A nonzero centered retained Hurwitz reading $g$, with $\Pi g=0$, has original correlation $-\|g\|^2/2$ at raw time $\ell$, whereas $S(\ell)$ gives $+\|g\|^2/2$. The semigroup therefore interpolates precisely the stipulated even-epoch correlations; it does not identify the source-holding native path between samples with that semigroup. These are written deductions on the original `MODEL`. Classical RH remains the proved frozen input [@thm-ou-ch03-imported-rh], and a complete intertwiner between the original process and actual-body dynamics still requires a separate construction.
+
 <a id="ou-native-endpoint-continuous-limit-detail"></a>
 
 **Continuous limits of finite endpoint ranges.** `ARGUED` A static observation of a native endpoint path
@@ -241,6 +326,310 @@ and the calibration ambiguity $z\mapsto z+c$, $w(u)\mapsto w(u)u^{-c}$ with unkn
 remain as in the epoch argument.
 Source holding changes none of the observation contracts of the geometric results,
 continuous endpoint limit or nearest-endpoint reflection test.
+
+<a id="ou-native-source-holding-reflection-detail"></a>
+
+**Reversal and the full-ray reflection form in the source-held raw clock.** `ARGUED`
+In the [stationary raw-clock preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations),
+the source ray is read until its instruction completes. Ordinary elapsed-time reversal of this complete-ray process
+holds exactly for preparations supported on the
+[constant-duration exception $\mathcal E$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure).
+Nevertheless, every stipulated stationary component probability, including these reversible exceptions,
+has a strictly negative OS pairing on the complete-ray cylinder algebra; two positive-time readings suffice.
+The issue is which endpoint owns a holding interval and which interval lengths an elapsed-time cut sees.
+
+Dependence between holding time and successor direction is an established issue in semi-Markov reversal theory;
+see the direction-time independence condition in Ertel, van der Meer and Seifert,
+[*Operationally Accessible Uncertainty Relations for Thermodynamically Consistent Semi-Markov Processes*, Section II.5](https://arxiv.org/html/2111.13113#S2.SS5).
+The direct proof below gives the exact consequence for this native process, including atomic durations and hidden-mark mixtures,
+without importing an unchecked extension of that paper's density formulation.
+
+Keep all 64 addresses with multiplicity, the signed guard $0<u<1$, finite strictly positive weights,
+a finite mark value $z=\kappa\lambda$ on each path (retaining the full countable spectral mixture),
+and the original instruction-by-instruction conditional composition;
+weights on the real carrier are Borel functions.
+Write $i=(O,\lambda)$, $m_i=m_O(z)$ and $\delta(O)=\min T_O>0$ for the existing component data,
+$p_i(x,y)$ for the address-erased complete-ray epoch kernel, and $\pi_O$ for the uniform ray law on its orbit.
+Inverse addresses make $p_i$ symmetric. The full duration histogram is orbit constant, so the source-ray law
+at a time cut under $P_i$ is also $\pi_O$: summing the length bias at each source gives the same $m_i$.
+Take any component probability $\alpha(di)$, allowing orbit/mark correlations, and put
+$P_\alpha=\int P_i\alpha(di)$. Neither finite $J_\alpha=\int m_i^{-1}\alpha(di)$
+nor a uniform cross-orbit holding-time floor is assumed.
+
+Reflection here is $(\Theta X)(t)=X(-t)$, without the spatial reflection $F$.
+The full complete-ray future cylinder algebra contains all bounded Borel functions of rays at finitely many positive times;
+For every such $F$, OS positivity requires $Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]\ge0$.
+Every deterministic time has zero probability of being an epoch in each component and hence in the mixture.
+On the space of right-continuous paths with left limits, use $X((-t)-)$ for reversal;
+it has the same deterministic-time cylinder laws as the displayed convention.
+The full-path total variation below also uses this right-continuous version.
+Every legal address changes the complete ray: otherwise the absolute overlap is one, violating the guard.
+Adjacent legal rays therefore determine their duration
+$\tau(x,y)=-\log|q_x\cdot q_y|$, with unit representatives $q_x,q_y$.
+The absolute value decodes an already legal positive overlap and admits no negative-overlap edge.
+
+**Exact reversal classification.** Let $\mathscr S$ be the two-sided ray-path event that every complete interval
+holding $x_n$ has length $L_n=\tau(x_n,x_{n+1})$.
+Each path has only finitely many genuine jumps on compact time windows. Dense rational-time complete-ray readings
+therefore recover these intervals, neighboring rays and lengths, making $\mathscr S$ measurable;
+$P_\alpha(\mathscr S)=1$.
+After reversal the same interval has successor $x_{n-1}$, so the reversed path belongs to $\mathscr S$ exactly when
+$L_n=\tau(x_n,x_{n-1})=L_{n-1}$ for every $n$.
+Off $\mathcal E$, the [original conditional duration law](#ou-native-persistent-posterior-detail)
+is IID with at least two positive-probability values.
+The probability that all subsequent complete durations agree is zero: if their probabilities are $a_j$,
+the probability that the first $N$ agree is $\sum_j a_j^N\to0$.
+Stationary suspension length-biases the current edge; subsequent complete instructions retain the original conditional law.
+Thus $\Theta_*P_i(\mathscr S)=0$ off the exception.
+On $\mathcal E$ all durations are $\ell=\log2$, and the kernel is mark independent and reversible.
+Reversing the stationary epoch ray sequence and sending uniform phase $r\mapsto\ell-r$ preserves $P_i$.
+Writing $e_\alpha=\alpha\{i:O\subset\mathcal E\}$ gives
+
+$$
+P_\alpha=\Theta_*P_\alpha\quad\Longleftrightarrow\quad e_\alpha=1,
+\qquad
+\|P_\alpha-\Theta_*P_\alpha\|_{\mathrm{TV}}=1-e_\alpha,
+\quad \|P-Q\|_{\mathrm{TV}}:=\sup_B|P(B)-Q(B)|.
+$$
+
+The event $\mathscr S$ gives the lower bound, since $\Theta_*P_\alpha(\mathscr S)=e_\alpha$.
+The exceptional submeasure of mass $e_\alpha$ shared by the two laws gives the upper bound.
+The event does not read the mark, so the conclusion holds for hidden or visible marks and component mixtures.
+Rational-time cylinders generate the measurable structure of these paths; failure of reversal invariance therefore
+also appears in some finite cylinder law. The exact total variation formula concerns complete infinite paths.
+It asserts neither singularity in every finite window or sparse sampling nor a finite-record discrimination rate.
+
+**A negative cylinder without a uniform holding-time floor.** For a bounded real ray reading $f$,
+fix a component and take $0\le u<\delta(O)$. At most one jump is crossed.
+In the stationary phase integral the phases crossing the next epoch have length exactly $u$, so
+
+$$
+\begin{aligned}
+\mathbb E_{P_i}(f(X_u)-f(X_0))^2
+&=\frac{u}{m_i}\mathbb E_{Q_i}(f(x_1)-f(x_0))^2,\\
+R_i^f(u):=\mathbb E_{P_i}[f(X_0)f(X_u)]
+&=\pi_O(f^2)-\frac{u}{2m_i}\mathbb E_{Q_i}(f(x_1)-f(x_0))^2.
+\end{aligned}
+$$
+
+The second identity expands the squared increment using stationarity alone; it requires neither reversal invariance
+nor a Markov source-holding process.
+To obtain one test under the full mixture, put $B_n=\{O:\delta(O)\ge1/n\}$.
+The finite legal-overlap formulas make $\delta$ a Borel invariant readable from the current complete ray;
+$B_n$ increases to all orbits. Choose $\alpha(B_n)>0$ and set $\epsilon=1/n$.
+The ten projector coordinates $\phi_{ab}([q])=q_aq_b$ for unit $q$, $0\le a\le b\le3$, separate complete rays.
+Every legal edge changes at least one coordinate, so at least one $\phi=\phi_{ab}$ satisfies
+
+$$
+\begin{aligned}
+A&=\int_{B_n}\pi_O(\phi^2)\,\alpha(di)>0,\\
+b&=\int_{B_n}\frac{\mathbb E_{Q_i}(\phi(x_1)-\phi(x_0))^2}{2m_i}\,\alpha(di)>0.
+\end{aligned}
+$$
+
+Take $h(x)=1_{B_n}(O(x))\phi(x)$. This is a current-ray observable in the original law,
+not a separately conditioned physical preparation.
+It vanishes along the entire path outside $B_n$; inside $B_n$, $m_i\ge\epsilon$, so
+$b\le2\|\phi\|_\infty^2/\epsilon<\infty$.
+Integrating the preceding identities gives $R_h(u)=A-bu$ for $0\le u<\epsilon$.
+Only a bounded local intensity is integrated. The argument applies when $J_\alpha=\infty$
+and exchanges no divergent global derivative with an integral.
+
+In any prescribed future window $(0,T)$, choose distinct positive $s,t<T$ small enough that
+$2\max(s,t)<\epsilon$ and $R_h(2t)>0$.
+By stationarity, the ordinary reflection matrix of $h(X_s),h(X_t)$ and its determinant are
+
+$$
+H=\begin{pmatrix}A-2bs&A-b(s+t)\\A-b(s+t)&A-2bt\end{pmatrix},
+\qquad \det H=-b^2(s-t)^2<0.
+$$
+
+The actual two-time cylinder
+$F=h(X_s)-R_h(s+t)h(X_t)/R_h(2t)$ therefore has
+$Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]=\det H/R_h(2t)<0$.
+Negativity also holds in the full continuous complete-ray cylinder algebra and in the projector-coordinate polynomial cylinder algebra.
+Indeed, the time-cut marginal is a Borel probability on compact $\mathbb{RP}^3$, including for rationally supported preparations.
+Continuous functions are dense in its $L^2$ space. Projector coordinates separate points and their algebra contains constants,
+so Stone–Weierstrass makes their polynomials uniformly dense in continuous functions.
+Approximate $h$ by these polynomials in that $L^2$ norm.
+Stationarity gives the same approximation error at every positive and reflected test time;
+Cauchy–Schwarz makes the finitely many reflection products converge.
+A sufficiently good finite-degree approximation retains a strictly negative pairing.
+No continuity of the jump paths is required.
+
+**An explicit negative value in the reversible exception.** On the rational-unit carrier the exception consists of twelve Hurwitz rays.
+Set $h_H(x)=1_{\{x=[1]\}}$, which vanishes on every other native orbit.
+If this orbit has time mass $e_H>0$, the uniform source law and constant duration $\ell$ give
+$R_H(u)=(e_H/12)(1-u/\ell)$ for $0\le u<\ell$: a legal single jump must leave $[1]$.
+At $s=\ell/8,t=\ell/4$,
+
+$$
+Q_\alpha\bigl(4h_H(X_s)-5h_H(X_t)\bigr)=-\frac{e_H}{24}.
+$$
+
+The Hurwitz-only preparation thus gives $-1/24$, despite having reversible paths and an erasable mark.
+For the original rational height law the three preparations have exact exceptional time masses
+
+$$
+e_{\mathrm{comp}}=\frac{24}{Z},\qquad
+e_{\mathrm{Palm}}=\frac{24\ell}{ZM_\mu},\qquad
+e_{\mathrm{mark}}=\frac{24\ell}{Z}\sum_\lambda\frac{p_\lambda}{B_\mu(\kappa\lambda)}.
+$$
+
+Each lies strictly between zero and one: nonexceptional orbits also have positive mass,
+and every preparation density is finite and strictly positive.
+The explicit negative values are respectively $-1/Z$, $-\ell/(ZM_\mu)$ and
+$-(\ell/Z)\sum_\lambda p_\lambda/B_\mu(\kappa\lambda)$; the full-path reversal distances are respectively $1-e$.
+The real exception has 24 rays and is null in the separately specified Haar preparation,
+so all three absolutely continuous suspensions have $e=0$.
+Their forward and reversed complete path laws are mutually singular.
+Their OS obstruction follows from positive-mass localization by $B_n$; a Haar-null Hurwitz atom cannot establish it.
+
+For a general localized reading the slope vanishes exactly when its difference across every legal edge
+vanishes on almost every selected component.
+[Acute connectivity](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits) makes this equivalent to being orbit constant.
+Orbit invariants and the persistent mark alone, if visible, are constant along each path, and their algebra has
+$Q(F)=\mathbb E|F|^2$.
+The determinant vanishes in this zero-energy case or when $s=t$; the full complete-ray algebra always supplies a reading with $b>0$.
+Thus the conclusion does not exclude positivity on smaller algebras.
+A single finite mark, hidden marks or $\kappa=0$ leaves the geometric support and negativity arguments intact;
+zero weights or an infinite-tilt limit deleting edges changes the hypotheses.
+
+This calculation uses stationary source-holding preparations; the age-zero epoch-started experiment remains a different experiment.
+The two-instruction epoch theorem for $P_\lambda^2$ uses its Markov link cut.
+The Pell nearest-endpoint observation below uses a reversal-even block-midpoint convention.
+Neither identifies outgoing-edge-dependent source intervals with a positive ordinary elapsed-time reflection form.
+The [local absolute-continuity criterion for actual positions](#ou-actual-position-os-obstruction-detail)
+concerns continuous paths and cannot be applied directly to these jump paths.
+Classical RH remains the proved input [@thm-ou-ch03-imported-rh]; these probability deductions for the specified native process
+add neither a physical identification nor a new Lean-verified statement.
+
+<a id="ou-native-registered-body-reflection-detail"></a>
+
+**Reversal and a negative two-time pairing on the actual registered body.** `ARGUED`
+Collapsing the future tip hides some instructions. Does it also hide the obstruction to ordinary elapsed-time reversal?
+The following exact conclusions answer this for the same process.
+Use the [actual full-imaginary-space boundary and geometric dependencies](appendix-a-actual-body-transport.md#ou-boundary-body-reflection-dependencies),
+and put $Y(t)=\rho(X(t))\in K$, $P_\alpha^Y=\rho_*P_\alpha$, with registration applied pointwise to paths.
+Retain the original 64 addresses, multiplicities, strict signed guard $0<u<1$, raw duration $\tau=-\log u$,
+finite strictly positive weights (Borel on the real carrier), one finite persistent mark $z=\kappa\lambda$ per path,
+and the original conditional instruction composition.
+Allow $\kappa=0$, any component probability $\alpha$ with orbit/mark correlations, hidden marks,
+no uniform duration floor and $J_\alpha=\infty$.
+The rational-unit preparation and the separately specified real/Haar preparations use this argument on their respective carriers;
+no rational preparation on other square classes is added.
+Reflection is still ordinary time reflection $\Theta Y(t)=Y((-t)-)$, without geometric $F$.
+With the same $e_\alpha=\alpha\{i:O\subset\mathcal E\}$,
+
+$$
+P_\alpha^Y=\Theta_*P_\alpha^Y\ \Longleftrightarrow\ e_\alpha=1,
+\qquad
+\|P_\alpha^Y-\Theta_*P_\alpha^Y\|_{\mathrm{TV}}=1-e_\alpha,
+\quad \|P-Q\|_{\mathrm{TV}}=\sup_B|P(B)-Q(B)|.
+$$
+
+Moreover, for every $\alpha$ and every $T>0$ there are distinct $s,t\in(0,T)$,
+a real polynomial $p$ of the actual ambient coordinates $(U,W_1,W_2,W_3)$ and a real number $c$ such that
+
+$$
+F=p(Y_s)-c\,p(Y_t),\qquad
+Q_\alpha^Y(F):=\mathbb E_{P_\alpha^Y}[\overline{F(\Theta Y)}F(Y)]<0.
+$$
+
+We prove the complete-path event and finite-cylinder statements separately.
+
+**A path event reading only uncollapsed intervals.** Define $\mathscr S_K$ as follows.
+For every complete maximal constant interval whose current body state is $b\ne C$ and whose next body state is $c\ne C$,
+its length must equal $\tau(\rho^{-1}b,\rho^{-1}c)=-\log|q_b\cdot q_c|$, using unit ray representatives.
+On these intervals of the forward process, the neighboring preimages form an already legal edge;
+the absolute value decodes its positive overlap and admits no negative-overlap edge.
+The event puts no condition on lengths of $C$ intervals: one such interval can merge several invisible instructions within the tip.
+Uncollapsed fibers are singletons and a legal edge changes its complete ray.
+Thus every tested uncollapsed interval is exactly one raw source-holding interval, and $P_\alpha^Y(\mathscr S_K)=1$.
+
+This is a body-path measurable event. Every compact window has finitely many raw jumps and hence finitely many visible jumps.
+Every nonempty constant open interval contains a rational time; rational readings recover its endpoints, length and successor
+by rational suprema and infima. For example, for rational $r$ inside it, the right endpoint is the supremum of those rational $a>r$
+for which $Y(v)=Y(r)$ at every $v\in[r,a)\cap\mathbb Q$; use the analogous formula on the left.
+Limits of rational readings after the right endpoint give its successor.
+Enumeration by rational times, with duplicates removed, recovers all complete intervals.
+These operations and the uncollapsed inverse are Borel, so imposing the displayed equalities on all such intervals is measurable.
+Incomplete or infinite intervals are not tested. Under the stipulated component laws, finite-chain irreducibility
+gives recurrent visits to uncollapsed points, so a run of hidden instructions within the tip also terminates almost surely.
+
+On every nonexceptional component, the uncollapsed path $Ly\to Lq\to Lz$ proved in the body page recurs almost surely,
+with $\tau(Ly,Lq)\ne\tau(Lq,Lz)$.
+The forward central interval holds $\rho(Lq)$ for length $\tau(Lq,Lz)$.
+After reversal its successor is $\rho(Ly)$, so $\mathscr S_K$ requires the different length $\tau(Lq,Ly)$.
+Consequently $\Theta_*P_i^Y(\mathscr S_K)=0$.
+On $\mathcal E$, the existing full-ray reversal proof gives the reversible stationary law of constant duration $\ell=\log2$.
+Pointwise deterministic registration preserves its reversal invariance, including when tip intervals merge.
+Thus $\Theta_*P_\alpha^Y(\mathscr S_K)=e_\alpha$.
+This event gives the total variation lower bound $1-e_\alpha$.
+The common reversible exceptional submeasure of mass $e_\alpha$ gives the matching upper bound and the stated equivalence.
+The event reads no mark, orbit label, address or direction within the tip; arbitrary hidden-component mixtures cannot cancel the obstruction.
+
+**Localizing a body reading in the original preparation.** Retain $\delta(O)=\min T_O>0$ and
+$B_n=\{O:\delta(O)\ge1/n\}$ from the full-ray proof.
+The finite legal-overlap formulas make these Borel orbit invariants, and $B_n$ increases to all orbits.
+Choose $\alpha(B_n)>0$, put $\epsilon=1/n$, use the continuous body reading $k$ above, and define
+
+$$
+h(b)=\begin{cases}
+1_{B_n}(O(\rho^{-1}b))\,k(b),&b\ne C,\\
+0,&b=C.
+\end{cases}
+$$
+
+This is a bounded Borel body reading. Since $k(C)=0$, its pullback is exactly
+$1_{B_n}(O(x))k(\rho x)$ on every ray, including inputs from different orbits registered at the same tip.
+It vanishes along the whole path in every unselected component, without changing or conditioning the physical preparation.
+In the epoch expressions below, abbreviate $k(\rho x)$ to $k(x)$.
+For selected components and $0\le u<\epsilon$, the preceding stationary phase calculation crosses at most one raw instruction and gives
+
+$$
+\begin{aligned}
+R_h(u)&=\mathbb E[h(Y_0)h(Y_u)]=A-bu,\\
+A&=\int_{B_n}\pi_O(k^2)\,\alpha(di)>0,\\
+b&=\int_{B_n}\frac{\mathbb E_{Q_i}(k(x_1)-k(x_0))^2}{2m_i}\,\alpha(di)>0.
+\end{aligned}
+$$
+
+Strict positivity follows from the positive edge energy of $k$ on every orbit.
+The bounds $0\le k\le1$ and $m_i\ge\epsilon$ give $b\le1/(2\epsilon)<\infty$.
+An invisible tip-to-tip edge contributes zero increment; a merged body interval is never substituted for one raw instruction.
+Only bounded local intensity is integrated, even if the global intensity diverges.
+In any $(0,T)$ choose distinct sufficiently small positive $s,t$ with $2\max(s,t)<\epsilon$ and $A-2bt>0$.
+Stationarity gives reflection determinant $-b^2(s-t)^2$, so $c=(A-b(s+t))/(A-2bt)$ yields
+
+$$
+Q_\alpha^Y\bigl(h(Y_s)-c h(Y_t)\bigr)
+=-\frac{b^2(s-t)^2}{A-2bt}<0.
+$$
+
+Finally replace this actual body reading by a coordinate polynomial.
+The time-cut marginal $\mu_K$ is a Borel probability on compact $K$, including for rational-unit-supported preparations.
+Continuous real functions are dense in $L^2(\mu_K)$.
+Ambient coordinates separate points of $K$ and their algebra contains constants, so Stone–Weierstrass makes coordinate polynomials
+uniformly dense in the continuous functions.
+Take real polynomials $p_j\to h$ in this $L^2$ space, and put $F_j=p_j(Y_s)-c p_j(Y_t)$.
+Stationarity bounds the error on each of the forward and reflected sides by $(1+|c|)\|p_j-h\|_2$.
+Cauchy–Schwarz bounds $Q(F_j)-Q(F)$ by these errors times a sum of bounded $L^2$ norms.
+Hence $Q(F_j)\to Q(F)<0$, and some finite-degree polynomial supplies the required witness.
+The degree, test times and negative magnitude may depend on $\alpha$; there is no uniform experimental resolution or degree bound here.
+
+On the rational Hurwitz exception, the original $h_H$ is exactly the past-tip indicator, since that tip has preimage $[1]$ alone.
+Thus the existing explicit value $Q(4h_H(Y_{\ell/8})-5h_H(Y_{\ell/4}))=-e_H/24$ holds unchanged.
+Other square classes in the real exception are covered by the general $k$ argument, including invisible tip-to-tip edges.
+The original three rational preparations retain their stated $e$ and $1-e$ formulas.
+The three real Haar suspensions still have $e=0$, so their complete forward and reversed body path laws are mutually singular.
+This infinite-path statement asserts neither singularity in every finite window or sparse sampling nor a finite-record discrimination rate.
+If $e<1$, rational-time cylinders generate the path measurable structure, so some finite deterministic-time body cylinder law fails reversal invariance.
+The determinant vanishes for a chosen zero-edge-energy reading or $s=t$;
+the algebra of readings constant along paths still has $Q(F)=\mathbb E|F|^2$.
+The full body algebra always contains the positive-energy reading constructed above and fails ordinary OS positivity even when $e=1$.
+These are written deductions on the existing `MODEL`; classical RH remains the proved frozen input [@thm-ou-ch03-imported-rh].
+The [four zero-fit physical derivations](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4) remain at $0/4$.
 
 **Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
 

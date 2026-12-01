@@ -101,7 +101,7 @@ $$
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$。
 有限多个不同纵坐标的系数相加。对每一对固定的不同纵坐标，取尺度 $2\epsilon$、两项深度均为 $1$，[两零点亏损的重叠界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap)给出加权重叠积分为 $O(\epsilon^3)$。有限集内可逐对求和。
 
-对无穷尾，用各因子亏损之和控制乘积亏损，并用 $1-(1-u)^m\le mu$。Poisson 卷积 $P_a*P_{2\epsilon}=P_{a+2\epsilon}$ 使尾部积分除以 $\epsilon$ 后至多为 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$。对小 $\epsilon$，可用可和的常数倍 $m_\gamma P_a(\gamma)$ 一致控制每一项，故可以先处理有限和，再令纵坐标截断趋于无穷。取 $a=1/2$，将两项相减并传回 Mellin 范数，得
+对无穷尾，[Poisson 亏损的一致截断界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail)可取尺度 $h=2\epsilon$、深度为 $1$。先用各因子亏损之和及 Poisson 卷积 $P_a*P_h=P_{a+h}$，将全乘积与截断乘积的亏损之差在 $P_a(t)\,dt$ 下的积分除以 $\epsilon$ 后控制在 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$ 以内。由 $P_{a+h}\le(1+h/a)P_a$ 得所引一致界 $2\pi(1+2\epsilon/a)\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，可和尾项一致控制误差，故可先处理有限和，再令纵坐标截断趋于无穷。[无穷亏损乘积的一致首项极限](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order)统一给出该步骤，要求不同中心与可和权重 $m_\gamma P_a(\gamma)$，对深度 $r\in[0,1]$ 一致。取 $a=1/2$，将两项相减并传回 Mellin 范数，得
 
 $$
 \|f_{2\epsilon}+\chi\|_2^2
@@ -130,7 +130,7 @@ F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
 G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du.
 $$
 
-逐零点极限对 $k$ 一致，因为缩放后的亏损不超过 $m_\gamma/(1+u^2)$。有限不同零点间的交叠仍为 $O(\epsilon^3)$。Poisson 卷积将余下的亏损积分除以 $\epsilon$ 后控制在 $4\pi k/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_{a+(1+k)\epsilon}(\gamma)$ 以内，一致可和。因此在 $a=1/2$ 时，对全部 $k\in[0,1]$ 一致有
+逐零点极限对 $k$ 一致，因为缩放后的亏损不超过 $m_\gamma/(1+u^2)$。有限不同零点间的交叠仍为 $O(\epsilon^3)$。取 $h=(1+k)\epsilon$、$r=4k/(1+k)^2$，卷积先将余下的亏损积分除以 $\epsilon$ 后控制在 $4\pi k/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_{a+h}(\gamma)$ 以内，再由一致界得 $4\pi k(1+h/a)/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，此界对 $k$ 一致控制尾项。由于 $h/\epsilon=1+k\in[1,2]$，无穷亏损乘积的一致首项极限同时控制所有深度 $r=4k/(1+k)^2$。结合前述移位商与 Mellin 比较的书面推导，在 $a=1/2$ 时，对全部 $k\in[0,1]$ 一致有
 
 $$
 \|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
