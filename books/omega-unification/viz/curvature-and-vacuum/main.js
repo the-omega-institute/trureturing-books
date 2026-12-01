@@ -446,15 +446,19 @@
     ev.stopPropagation();
     leave();
     cancelSnap();
-    drag = Object.assign({ id: ev.pointerId, el }, mode);
+    const rect = cv.getBoundingClientRect();
+    const offsetX = el === handle ? rect.left + frame.anchor[0] - ev.clientX : 0;
+    const offsetY = el === handle ? rect.top + frame.anchor[1] - ev.clientY : 0;
+    drag = { id: ev.pointerId, el, offsetX, offsetY, ...mode };
     try { el.setPointerCapture(ev.pointerId); } catch (e) { /* a synthetic event carries no capturable pointer */ }
     el.classList.add('dragging');
-    moveDrag(ev);
+    if (el === cv) moveDrag(ev);
   }
   function moveDrag(ev) {
     if (!drag || ev.pointerId !== drag.id) return;
-    if (drag.kind === 'angle') { const q = qAt(ev.clientX, ev.clientY); if (q != null) clock.set(q - Q0); }
-    else clock.set(xAt(ev.clientX, ev.clientY, drag));
+    const x = ev.clientX + drag.offsetX, y = ev.clientY + drag.offsetY;
+    if (drag.kind === 'angle') { const q = qAt(x, y); if (q != null) clock.set(q - Q0); }
+    else clock.set(xAt(x, y, drag));
   }
   function endDrag(ev) {
     if (!drag || (ev && ev.pointerId !== drag.id)) return;
