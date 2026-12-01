@@ -204,57 +204,7 @@ The one-instruction obstruction persists on this carrier. The full $G$ orbit of 
 
 For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
 
-**When does boundary registration retain the transition law?** `ARGUED` Use the [minimal-arc registration $\rho$](appendix-a-hopf-fiber-clocks.md#ou-revolved-projective-reflection), first on the whole-imaginary-space analogue with the full 64-address kernel. A quotient transition requires strong lumpability: for any $x,v$ in one registration fiber and every boundary event $D$, one must have $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$. The existing full rational kernel fails this condition for every strictly positive acute weight and every finite $n\ge1$.
-
-Take rational unit spinors of the same squared-norm class one,
-
-$$
-x=i,\qquad v=(3i+4j)/5,\qquad
-A=(1+i+j+k)/2,\qquad B=(1+i+j-k)/2.
-$$
-
-Both inputs register as the future tip $C$. The actual address $g(q)=Aq\bar B$ gives
-
-$$
-x\longmapsto y=(1+i+j-k)/2\longmapsto z=(1+i+j+k)/2,
-\qquad x\cdot y=y\cdot z=1/2.
-$$
-
-Every native word has its left and right factors in $H=\{\pm1,\pm i,\pm j,\pm k\}\cup\{(\pm1\pm i\pm j\pm k)/2\}$, so every state reachable from $x$ belongs to $H$. Since $v\notin H$, a word sending $v$ into $H$ would put $v$ in $H$ on applying its inverse, a contradiction. Both $y,z$ are ordinary boundary rays, with unit fibers $\{\pm y\}$ and $\{\pm z\}$. The inverse letter $g^{-1}$ is in the actual alphabet, and the return edge $y\to x$ also has overlap $1/2$. For odd $n$, prepend $(n-1)/2$ copies of $x\to y\to x$ and finish at $y$; for even $n\ge2$, prepend $(n-2)/2$ copies and finish with $x\to y\to z$. Every edge probability is strictly positive. Taking $D_n$ to be $\{\rho(y)\}$ or $\{\rho(z)\}$, respectively, gives
-
-$$
-P^n(x,\rho^{-1}D_n)>0,\qquad P^n(v,\rho^{-1}D_n)=0.
-$$
-
-This is a complete support obstruction at every finite block length, independent of the weight values or missing square classes. The original selected spindle with $V=\operatorname{span}(i,j)$ has an earlier domain failure: $y$ already has a nonzero $k$ coordinate.
-
-The obstruction also applies to the specified stationary initial law. Put $T=P^n$, and let $Q$ be conditional expectation onto the $\rho$-measurable functions in $L^2(\mu)$. Reversibility gives the exact operator identity
-
-$$
-QT^2Q-(QTQ)^2=QT(I-Q)TQ=((I-Q)TQ)^*((I-Q)TQ).
-$$
-
-For $f=1_{\rho^{-1}D_n}=Qf$, its quadratic form is $\|(I-Q)Tf\|^2>0$: the values of $Tf$ differ at $x,v$ in the same fiber, and both points have positive mass. Equivalently, for the two-sided stationary hidden chain $X$, put $Y_j=\rho(X_{jn})$ and $r(q)=Tf(q)$. Conditional on $X_0$, the hidden past and future are independent; reversibility makes both conditional event probabilities equal to $r(X_0)$. Hence
-
-$$
-\begin{aligned}
-&\mathbb E[1_{D_n}(Y_{-1})1_{D_n}(Y_1)\mid Y_0=C]
--\mathbb E[1_{D_n}(Y_1)\mid Y_0=C]^2\\
-&\hspace{2em}=\operatorname{Var}_\mu(r(X_0)\mid Y_0=C)>0.
-\end{aligned}
-$$
-
-A Markov observation would make past and future conditionally independent given the current observation, forcing this difference to vanish; in operator form its two-step transition would be the square of its one-step transition. The existing full-support stationary rational boundary observation is therefore non-Markov at every finite sampling block. This conclusion concerns the specified preparation and does not exclude every other initial law.
-
-**Necessary finite-orbit and Haar exceptions.** On the existing twelve rays $H/\{\pm1\}$, only $[i],[j],[k]$ are merged. From each imaginary axial unit, the acute outputs are the eight half-units with that axis coordinate $+1/2$, all of overlap $1/2$. Each output has three addresses: in $A=yB\bar i$, the condition $\operatorname{Re}A=1/2$ reduces to three independent signs summing to one, with exactly three solutions; cyclic permutation gives $j,k$. Thus the three merged inputs all have the uniform projective output law on the eight ordinary octant rays, each of probability $1/8$, independently of the positive weight. Every other fiber is a singleton, so the summed kernel on this finite carrier is strongly lumpable, as are all its finite powers. This applies both to the [existing uniform twelve-reference preparation](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography) and to the distinct preparation induced by uniformly choosing 64 addresses. The former gives each ray mass $1/12$; the latter gives each of the four axial rays mass $1/8$ and each of the eight octant rays mass $1/16$, by the existing Hamming multiplicities. Both preparations are retained. This does not make every individual address descend, and $F([(1+i+j+k)/2])=[3+i+j+k]$ lies outside the twelve rays, so lumpability supplies no $F$-closure.
-
-The real Haar boundary has a different exception. First pass to antipodal rays: the kernel descends because $g(-q)=-g(q)$ and the overlap weights agree. Now take
-
-$$
-\mathcal D=\{[q]:\operatorname{Re}(gq)\ne0\text{ for every }g\in G\}.
-$$
-
-Since $G$ is finite, its complement is a finite union of projective hyperplanes and is Haar null. The domain $\mathcal D$ is $G$-invariant and $\rho$ is injective there, so transporting the native chain by this bijection gives an almost-everywhere Markov factor on $\rho(\mathcal D)$. Global tip failure is not an almost-everywhere Haar no-go; the full-support rational law cannot discard these positive-mass fibers. This construction also does not supply closure of the original selected two-dimensional blind plane.
+**The quotient transition of the boundary observation.** The [complete registration-fiber proof](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation) shows that for every strictly positive acute weight and finite $n\ge1$, this full rational kernel $P^n$ fails strong lumpability and the boundary observation of the specified full-support stationary law is non-Markov. The same proof retains the lumpable twelve-Hurwitz-ray exception and the almost-everywhere Markov factor for the real Haar preparation.
 
 **The spectral clock and a positive Euclidean companion.** Keep the full multiplicity-weighted signed Poisson zero law. Under the imported RH theorem `D5.S3.Zeros.GRH.riemannHypothesis` its support gives the actual nontrivial zeros on the critical line. Let $p_\lambda$ be the aggregate probability of absolute ordinate $\lambda>0$, so $\sum_\lambda p_\lambda=1$. Its calibrated real-time cosine reading is $C(t)=\sum_\lambda p_\lambda\cos(\lambda t)$. It cannot itself serve as a reflection-positive Euclidean Hankel kernel $C(s+t)$ on positive times. In fact, by absolute convergence and the elementary long-interval integrals of cosines,
 
@@ -275,7 +225,7 @@ The sum defines an analytic function on the open right half-plane, with continuo
 
 One joint native model uses a fixed gain $\kappa>0$ and the blocked transfer $T=P^2$. On the product Hilbert space, $T\otimes e^{-a\kappa H_\Gamma}$ is positive and has energy $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$ on the spectral support. A different joint model retains the same ordinate throughout each path and reweights each acute edge by its actual logarithmic overlap clock $\tau(X,Y)=-\log((X\cdot Y)/N)$. For an absolute ordinate $\lambda$, replace $w(u)$ by $w(u)e^{-\kappa\lambda\tau(X,Y)}$. The conditional native transition $P_\lambda$ is again symmetric and normalized on each orbit, since the weight depends only on the overlap. With the same full spectral probabilities and orbit measure, the enlarged persistent-mark carrier has self-adjoint contraction $\bigoplus_\lambda P_\lambda$. Two native instructions have the positive transfer $\bigoplus_\lambda P_\lambda^2$. Its reflection pairing is the sum over the marks of $p_\lambda\|P_\lambda g_\lambda\|^2$. This remains nonnegative for observations that hide the mark. Each conditional class contrast on the Pell orbit still has eigenvalue $-1/2$ before blocking and $1/4$ afterward. Both constructions specify the spectral and path couplings explicitly. A physical identification of the reconstructed block time with the sum of variable edge durations requires an additional time construction.
 
-`ARGUED` This existing positive persistent spectral coupling also retains the support obstruction. For every finite $\lambda$, the weight $w(u)e^{-\kappa\lambda\tau}$ is strictly positive. Thus for every finite $n$ the same $D_n$ satisfies $P_\lambda^n(x,\rho^{-1}D_n)>0$ and $P_\lambda^n(v,\rho^{-1}D_n)=0$. If the mark is visible, apply the conditional-variance proof at each fixed mark of positive spectral probability. If it is hidden, retain the original stationary product law $\mu(q)p_\lambda$ on $(q,\lambda)$, transfer $T=\bigoplus_\lambda P_\lambda^n$, and observation $\rho(q)$ alone. The two conditional event probabilities given $(q,\lambda)$ are $r(q,\lambda)=P_\lambda^n(q,\rho^{-1}D_n)$. The same conditional-variance identity holds and is strictly positive because $r$ is positive at $x$ and zero at $v$. Since $0\le r,r^2\le1$ and $\sum p_\lambda=1$, all mixed expectations converge absolutely and every tail error is at most that tail's spectral mass. No zero truncation or persistent-mark resampling is used. RH remains the proved input [@thm-ou-ch03-imported-rh], whose frozen record uses the three standard axioms `Classical.choice`, `Quot.sound`, and `propext`. The new support and conditional-variance arguments are written deductions; positive spectral smoothing does not remove the native-orbit information hidden by tip registration.
+`ARGUED` This existing positive persistent spectral coupling also retains the [support obstruction for $x,v,D_n$ above](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-observation). For every finite $\lambda$, the weight $w(u)e^{-\kappa\lambda\tau}$ is strictly positive. Thus for every finite $n$ the same $D_n$ satisfies $P_\lambda^n(x,\rho^{-1}D_n)>0$ and $P_\lambda^n(v,\rho^{-1}D_n)=0$. If the mark is visible, apply the conditional-variance proof at each fixed mark of positive spectral probability. If it is hidden, retain the original stationary product law $\mu(q)p_\lambda$ on $(q,\lambda)$, transfer $T=\bigoplus_\lambda P_\lambda^n$, and observation $\rho(q)$ alone. The two conditional event probabilities given $(q,\lambda)$ are $r(q,\lambda)=P_\lambda^n(q,\rho^{-1}D_n)$. The same conditional-variance identity holds and is strictly positive because $r$ is positive at $x$ and zero at $v$. Since $0\le r,r^2\le1$ and $\sum p_\lambda=1$, all mixed expectations converge absolutely and every tail error is at most that tail's spectral mass. No zero truncation or persistent-mark resampling is used. RH remains the proved input [@thm-ou-ch03-imported-rh], whose frozen record uses the three standard axioms `Classical.choice`, `Quot.sound`, and `propext`. The new support and conditional-variance arguments are written deductions; positive spectral smoothing does not remove the native-orbit information hidden by tip registration.
 
 **Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
 
@@ -300,38 +250,7 @@ The last expectation uses $\|f\|^2=2$ and $\langle f,P_\lambda^2 f\rangle=1/2$ a
 
 **Haar and selected-ray constraints on the geometric identification.** The full rational stationary law above cannot realize every scalar Omega Haar moment. In the real normalized Haar realization the variable $k(q)=(\operatorname{Re}q)^2$ has moments $C_j/4^j$ at all nonnegative integer orders, where $C_j$ are Catalan numbers. Its distribution has no atoms, since each level surface is a finite union of latitudes or poles of zero surface measure. A countably supported probability gives an atom $s$ of its scalar distribution. The polynomials $[1-(x-s)^2]^n$ on $[0,1]$ have values in $[0,1]$ tending to the indicator of $s$. Equality of all moments forces equality of these polynomial expectations and hence of the atom masses, a contradiction. On rational states the coefficients of these polynomials are rational as well. The obstruction remains under projection to rational rays using the homogeneous scalar reading. On the real unit sphere the actual normalized Haar measure is stationary for the native symmetric overlap weights by changing variables through each orthogonal gate and pairing it with its inverse. The even-block reflection proof extends to this real carrier.
 
-`ARGUED` Keeping these actual preparations also gives an exact one-time test of geometric $F$. Define the bounded reading on the entire real boundary by
-
-$$
-k(\rho([a+b]))=\frac{a^2}{a^2+b\cdot b},\qquad h=k-1/2.
-$$
-
-The reading $k$ is one at the past tip and zero at the future tip, so it respects the collapsed fiber. The existing norm identity for $F$, together with its separate tip swap, gives $k\circ F=1-k$ and $h\circ F=-h$ globally. Left multiplication by $1,i,j,k$ belongs to $G$ and permutes the four squared coordinates. Both the existing rational height law and real Haar law are $G$-invariant, so the four squared-coordinate means agree and sum to one. Consequently
-
-$$
-\mathbb E_\mu k=1/4,\qquad \mathbb E_\mu(k\circ F)=3/4.
-$$
-
-This follows from $G$-invariance, not from native stationarity alone. Thus $\rho_*\mu$ is not $F$-invariant; no alternative $F$-symmetric measure has been substituted. The rational law gives a direct tip check as well: $\{\pm1\}$ has mass $2/Z$, whereas the future tip contains the six imaginary axial units of total mass $6/Z$ and further positive-mass points such as $(3i+4j)/5$. Its mass is therefore strictly greater than $6/Z$. Both tips are null for real Haar measure.
-
-**Inserting geometric $F$ into the existing link reflection.** For the two-instruction path $Y_j=\rho(X_{2j})$, define the candidate transformation $(\Theta_FY)_j=F(Y_{1-j})$ on the ambient real boundary path space, and take the single future observable $\mathcal O(Y)=h(Y_1)$. This requires $h$ on the whole boundary, including points to which $F$ may send the rational-unit support. The definition does not assert that $\Theta_F$ preserves the native path law. Using $h\circ F=-h$ and the existing stationary self-adjoint $P$ gives
-
-$$
-\mathbb E[\overline{\mathcal O(\Theta_FY)}\mathcal O(Y)]
-=-\langle h,P^2h\rangle_\mu=-\|Ph\|_\mu^2
-\le-\mu(\{1\})/16<0.
-$$
-
-The strict bound comes from the actual scalar orbit. At $1$, addresses of Hamming distance zero, two and three have overlaps $1,0,-1/2$, respectively, and are excluded by the acute rule. Exactly 24 distance-one addresses are admitted, all of overlap $1/2$ and with output scalar square $1/4$. Hence $Ph(1)=-1/4$ for every positive $w$, and the existing full-support rational law has $\mu(\{1\})=1/Z>0$. The reading $h$ vanishes on the waist, but this preparation is not confined to it. Ordinary time-index reflection gives the opposite sign, $+\|Ph\|^2$, and the existing two-instruction link reflection positivity remains valid.
-
-The same strict negative bound extends to the specified persistent RH-mark coupling under its full hypotheses: fixed $\kappa>0$, finite absolute ordinates, the original probabilities $p_\lambda$, the same rational orbit measure, strictly positive reweighting, and the conditional instruction-by-instruction path composition by $P_\lambda$. The scalar outputs are unchanged, so $P_\lambda h(1)=-1/4$, and hiding the mark gives geometric pairing
-
-$$
--\sum_\lambda p_\lambda\|P_\lambda h\|_\mu^2
-\le-\mu(\{1\})/16<0.
-$$
-
-Since $|h|\le1/2$ and each $P_\lambda$ is a contraction, the sum is dominated by $\sum p_\lambda/4$. When the mark is visible, the same mark-independent observable is already negative. This geometric candidate therefore differs from the existing positive OS reflection. It neither invalidates ordinary time reflection nor adds a geometric boundary clock or physical-time law to the model.
+The specified rational height law and real Haar law both have $\mathbb E k=1/4$ and $\mathbb E(k\circ F)=3/4$. The [native path test of geometric reflection](appendix-a-hopf-fiber-clocks.md#ou-boundary-native-geometric-reflection) proves these means from $G$-invariance and gives the complete fixed two-instruction link pairing $-\|Ph\|^2<0$ for the full-support rational law, with $h=k-1/2$, including the persistent RH-mark extension. Ordinary time-index link reflection positivity remains as proved in this section.
 
 There is a separate exact vertex constraint for the selected minimal circular-arc body. The literal projective map from rational unit quaternions omits the two named half-beat rays $[1:1:0:0]$ and $[1:0:1:0]$, whose normalization would require a rational $c$ with $2c^2=1$. More generally the squared-norm square class of a rational ray is invariant under all 64 native orthogonal gates. Starting from $[1:0:0:0]$, of square class one, cannot reach either half-beat ray, of square class two, even on the entire rational projective carrier. The original selected meridians therefore require a vertex and connector map accounting for this square class and intertwining their stipulated past–future involution with the physical reflection. The block model, the Haar measure on the real carrier, and the elapsed-time obstruction provide concrete constraints on such a map.
 
