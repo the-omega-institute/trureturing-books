@@ -38,6 +38,45 @@ For each retained mark $\lambda$ replace its exact refresh probability by a rati
 
 Moreover the common all-mode spectral law characterizes this refresh mechanism among rotation-equivariant symmetric Markov semigroups. If the nonconstant Fourier energies are $2m^2+\kappa\lambda$ for all $m\ne0$, equality on all characters implies that its semigroup is the heat semigroup times $e^{-\kappa\lambda u}I+(1-e^{-\kappa\lambda u})\Pi$. For a finite symmetric angular jump measure $\nu$ of total mass $M$, this common shift requires $\int(1-\cos m\theta)d\nu=\kappa\lambda$ for all nonzero $m$, so Fourier uniqueness gives $\nu=\kappa\lambda\,\text{Haar}+(M-\kappa\lambda)\delta_0$. Nonnegativity requires $M\ge\kappa\lambda$, and the atom at zero causes no change. In contrast, a first-mode readout alone also arises by adding antipodal jumps at rate $\kappa\lambda/2$, which shift only odd modes, or by replacing the conditional Brownian coefficient by $2+\kappa\lambda$, which shifts mode $m$ by $m^2\kappa\lambda$. These reversible positive models satisfy the same first-mode RH cosine with distinct higher-mode predictions.
 
+## Which normal great circles remain geodesics on the body? {#ou-body-normal-geodesic-class}
+
+`ARGUED` Pull a regular unit-normal great-circle arc back by the body Gauss map. Its inverse Gauss image is an intrinsic geodesic precisely for meridians and the waist equator. To see this, write $N=(\sin\lambda,\cos\lambda\,v)$ and $r(\lambda)=(\sqrt2\cos\lambda-1)/2$. The imaginary directions of a great circle stay in a fixed plane, so a nonmeridional arc lies in a meridian–angular section. The normal and actual sectional metrics are $d\lambda^2+\cos^2\lambda\,d\varphi^2$ and $d\lambda^2/2+r(\lambda)^2d\varphi^2$, respectively. [Actual normal rotor and regular belt](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+Parametrize by unit normal speed and denote the normal Clairaut constant by $p=\cos^2\lambda\,\varphi'$. Put $z=\cos\lambda$. The squared body speed along the inverse arc is
+$$
+v_B^2=\frac12+\frac{p^2(1-2\sqrt2 z)}{4z^4}.
+$$
+The square of its body Clairaut reading is
+$$
+\left(r^2\frac{d\varphi}{d\ell_B}\right)^2
+=\frac{p^2(\sqrt2 z-1)^4}{16[z^4/2+p^2(1-2\sqrt2 z)/4]}.
+$$
+If $p\ne0$ and $z$ varies, this expression cannot be constant on an interval. Its numerator has nonzero cubic and quadratic terms in $z$, and the denominator has neither. A normal great circle with constant latitude is at the waist, since its first coordinate along normal arclength satisfies the unit-circle harmonic equation. When $p=0$ the direction is fixed and the pulled-back path is meridional. Both the meridian and the waist equator satisfy the actual geodesic equations.
+
+For a normal arc starting angularly at latitude $\lambda$, the initial body geodesic curvature, taken positive toward increasing latitude, is
+$$
+k_g=-\frac{\sin\lambda}{2r(\lambda)^2}.
+$$
+At that point the normal latitude acceleration is $-\tan\lambda$, and the conversion from normal to actual speed is $r(\lambda)/\cos\lambda$. The body geodesic equation would give latitude acceleration $2r'(\lambda)/r(\lambda)$ in actual arclength. Subtracting this from the converted acceleration and multiplying by the length $1/\sqrt2$ of the latitude coordinate vector yields the displayed curvature. The classification and curvature concern the regular metric. Prescribed inverse-Gauss arcs still realize the exact normal rotors and normal-clock comparisons.
+
+## Equal travel time along intrinsic geodesics {#ou-body-intrinsic-equal-time}
+
+`ARGUED` There are actual one- and two-join routes with equal intrinsic arclength, common endpoints and the full normal-clock product, using the body's own short geodesics. Work in actual Riemannian normal coordinates near the waist, with the meridian as first axis. Let $r_0=(\sqrt2-1)/2$. The squared normal differential at the waist is $G=\operatorname{diag}(2,r_0^{-2},r_0^{-2})$, using the meridian and angular Gauss scales. Write $N_i$ for the Gauss normal at the vertex whose actual coordinate is $\epsilon x_i$. [Gauss scales at an actual right join](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+For a join centered at $j$, divide both the inner product of the two actual geodesic logarithms at $j$ and the normal defect $N_i\cdot N_k-(N_i\cdot N_j)(N_j\cdot N_k)$ by $\epsilon^2$. Denote the quotients by $B_{ijk},G_{ijk}$. They extend smoothly through $\epsilon=0$, because each projected normal difference and each geodesic logarithm vanishes to first order. Their limiting forms are the inner products of $x_i-x_j$ and $x_k-x_j$ in the actual waist metric and in $G$, respectively.
+
+Put $x_B=0$, $x_A=u$, $x_C=v$, $x_D=v+r$. To impose two actual and two normal right joins, set $B_{ABC},G_{ABC},B_{BCD},G_{BCD}$ to zero. Set the endpoint normal defect to zero as well, using
+$$
+J=\frac{N_A\cdot N_D-(N_A\cdot N_B)(N_B\cdot N_C)(N_C\cdot N_D)}{\epsilon^2}.
+$$
+Subtracting $G_{ABC}+G_{BCD}$ from $J$ leaves limiting form $u^{\mathsf T}Gr$. Use $u=(u_0,X,0)$, $v=(M,v_1,v_2)$, $r=(r_m,r_1,Y)$ with $M,X,Y>0$. At the reference with all five variables zero, the first two linearized equations are $Mu_0+Xv_1$ and $2Mu_0+r_0^{-2}Xv_1$. The next two are $-Mr_m-Yv_2$ and $-2Mr_m-r_0^{-2}Yv_2$. The last is $r_0^{-2}Xr_1$. The two pairs are invertible because the Gauss scales differ, and the last coefficient is nonzero. The implicit function theorem supplies actual vertices with all five defects zero for sufficiently small $\epsilon>0$. Their three intrinsic leg lengths divided by $\epsilon$ tend to $X,M,Y$.
+
+Keep the actual endpoints of this family fixed at each scale. In the tangent limit let the final leg of a one-join route have angular vector $q$ with $|q|=x$. Orthogonality requires $|q|^2=d_{\rm ang}\cdot q$, where $d_{\rm ang}$ is the angular part of $x_D-x_A$. The length sum tends, after division by $\epsilon$, to $x+\sqrt{M^2+X^2+Y^2-x^2}$. For $X=1$ and $M=Y=1/10$, take the continuous angular family $1/10\le x\le1/2$. With $G_a=r_0^{-2}$, the difference $G_{AKD}-G_a B_{AKD}$ has a nonzero derivative in the meridian coordinate of the corner, since the first leg has meridian component of magnitude $M$. The derivative of $B_{AKD}$ within the angular plane is normal to the circle $|q|^2=d_{\rm ang}\cdot q$ and is nonzero throughout this interval. The implicit function theorem gives a continuous exact family with both right-join conditions at small positive scale. At the two interval endpoints its limiting length sums are $(1+\sqrt{101})/10$ and $(5+\sqrt{77})/10$, on opposite sides of $6/5$. Continuity gives the exact actual length match. All arcs are the unique short geodesics in a strongly convex regular neighborhood.
+
+Consequently both routes share the endpoint normal clock, their coordinate time at a common constant actual speed, and their proper time in the static product spacetime. The remaining transport difference can be measured by calibrating the analyzer with the actual sectional curvatures. At the waist these are $K_m=\sqrt2/r_0$ in meridian planes and $K_a=1/r_0^2$ in the angular plane. Via the Hodge star the curvature operator on oriented areas becomes a positive self-adjoint operator $L$ on axis vectors. Use the unit analyzer axis along $L^{-1}d$, where $d=(M,-X,Y)$ is the linearized endpoint direction. The antisymmetric part of the holonomy of a short geodesic polygon, returned along the direct geodesic, is to leading order $\epsilon^2L$ applied to the oriented area vector of the limiting polygon. This follows by integrating the linear connection in normal coordinates and using its curvature at the waist. The leading analyzer therefore contracts this area vector with $d$. A one-join triangle has zero such contraction. The twice-folded polygon has magnitude $XMY/2$ for the contraction, from the scalar triple product of its independent leg directions. Thus the one-join signal is $o(\epsilon^2)$ and the two-join signal has magnitude $\epsilon^2XMY/(2\|L^{-1}d\|)+o(\epsilon^2)$.
+
+The endpoint normal overlap along the constructed three-leg family decreases from one with a strictly negative quadratic term. The smooth expansion gives a strictly decreasing overlap for sufficiently small positive scale. Choosing the prescribed Cayley overlap $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ at a sufficiently high positive zero makes the scale of order $\gamma^{-1}$ and the transport separation of order $\gamma^{-2}$. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
@@ -214,6 +253,74 @@ Two different mechanisms can give the same positive deficit. Fix $c>0$. Persiste
 
 The compact delay range matters. As $s_1=s_2\downarrow0$, bounded convergence gives $\rho/r\to1$ for every fixed coupling, including independent marks with positive clipped mismatch. For the full absolute RH law, the smallest ordinate $\lambda_0$ has mass $p_0>0$, and bounded convergence gives $e^{\lambda_0u}L(u)\to p_0$ as $u\to\infty$. Persistent marks with $s_2=ks_1$ for fixed $k>0$, $k\ne1$, then satisfy $\rho/r\to1$ as $s_1\to\infty$ despite $|s_1-s_2|\to\infty$.
 
+`ARGUED` **One reference shift per route distinguishes the mechanisms.** Retain the preceding population model and additionally assume that $L$ is known and an additive delay $d>0$, independently calibrated in effective units, can be applied to each route, keeping its detector amplitude, mark marginal and geometry fixed. Each shifted trial multiplies the original response by $e^{-d\Lambda_i}$ using that trial's retained mark. Individual samples need not be shared across experimental settings, but the preparation must be reproducible. A commanded route-time shift under unknown gain requires a different calibration. The three baseline readings are the two squared norms and their cross moment, and two added scalar squared norms give
+
+$$
+Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d),\qquad
+\frac{Q_i(d)}{Q_i(0)}=R_d(s_i),\qquad
+R_d(s)=\frac{L(2s+2d)}{L(2s)}.
+$$
+
+By the continuous strictly positive second derivative of $h=\log L$ established above, for every $s>0$ we have
+
+$$
+\frac{d}{ds}\log R_d(s)
+=2\int_{2s}^{2s+2d}h''(u)du>0.
+$$
+
+Thus each ratio uniquely determines $s_i$ within its range, recovering $\kappa_i=s_i/t_i$ and $a_i=\sqrt{Q_i(0)/L(2s_i)}$. The sharp ceiling then gives the exact persistence test
+
+$$
+\frac{\rho}{r}=C(s_1,s_2)
+=\frac{L(s_1+s_2)}{\sqrt{L(2s_1)L(2s_2)}}
+\quad\Longleftrightarrow\quad
+\Lambda_1=\Lambda_2\ \text{almost surely},
+$$
+
+whether or not $s_1=s_2$. If $0<a\le s,\widehat s\le b<\infty$, put $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$. The derivative above is at least $4dm_d$, so $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ implies $|\widehat s-s|\le\eta/(4dm_d)$.
+
+Two added readings are minimal within this experiment family. Fix $c>0$. Nondegeneracy gives $J=L(c)^2/L(2c)\in(0,1)$. Model A uses persistent marks with $s_1=c$ and $s_2=c+e$. For sufficiently small $e>0$, continuity and strict log-convexity give $J<C(c,c+e)<1$. Model B has both delays equal to $c$ and mixes the diagonal coupling with independent marks, with diagonal weight $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$. Its normalized reading is also $C(c,c+e)$. The positive independent component and nondegenerate marginal make its marks nonpersistent. For any common positive baseline squared norms $q_i$, choose $a_i=\sqrt{q_i/L(2s_i)}$ in each model. Both squared norms and the baseline cross moment $rC(c,c+e)\sqrt{q_1q_2}$ then agree. Route 1 also gives the same $Q_1(x)=q_1L(2c+2x)/L(2c)$ in both models for every added effective delay $x>0$, so even arbitrarily many extra norm readings on that route cannot suffice. Swapping route labels gives the route 2 obstruction. Since the $q_i$ are arbitrary and $C$ is symmetric, the same obstruction holds when the route for the sole added measurement is chosen after the baseline readings. The minimum counts population marginal squared norms in this experiment family.
+
+`ARGUED` **A fixed commanded duration multiplier for the full RH marginal.** For the known full absolute Poisson ordinate law, one fixed integer multiplier replaces the independently calibrated additive effective delay. Retain the preceding positive-response population model and assume that a command multiplies route duration by $k$ while preserving the unknown gain, detector amplitude, registered geometry and full mark marginal. Each retimed trial retains its own single mark throughout and has response $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$. Each setting uses the same repeatable preparation and can draw its own samples. There is an integer $k>1$ depending only on this known marginal, independently of either unknown $s_i>0$, such that
+
+$$
+R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
+\quad\text{is continuous and strictly decreasing on }(0,\infty)\text{ onto }(0,1),
+\qquad
+\frac{\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2}
+{\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
+$$
+
+Here is an existence criterion for such a $k$. The frozen [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies real ordinates. Count every signed ordinate $\gamma$ with its analytic multiplicity, using the fixed width $b>0$ and normalization $A=b/Z_b(0)$ of this section, so each occurrence has weight $A/(b^2+\gamma^2)$ and $\Lambda=|\gamma|\ge\lambda_0>0$. Here $\lambda_0$ is the smallest absolute ordinate used above. Write $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$. Riemann–von Mangoldt gives $N(x)\lesssim x\log(2+x)$ and $N(2R)-N(R)\sim R\log R/\pi$. For the tilted law $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$ put $m(t)=\mathbb E_t\Lambda$ and $f(t)=tm(t)$. Exponential domination at positive $t$ justifies differentiation, giving $m'(t)=-\operatorname{Var}_t\Lambda$ and
+
+$$
+f'(t)=m(t)-t\operatorname{Var}_t\Lambda.
+$$
+
+A sufficiently large dyadic shell $R<|\gamma|\le2R$ has asymptotically $R\log R/\pi$ occurrences, each contributing $A|\gamma|/(b^2+\gamma^2)\gtrsim1/R$ to the untilted weighted first moment. Its total contribution is therefore $\gtrsim\log R$. For $2R\le1/t$ the exponential factor is at least $e^{-1}$. Summing these disjoint dyadic shells gives $\gtrsim\log^2(1/t)$, and division by $L(t)\le1$ preserves this lower bound. For the second moment, $\gamma^2/(b^2+\gamma^2)\le1$ and $L(t)\to1$. Stieltjes partial summation therefore gives, as $t\downarrow0$,
+
+$$
+\mathbb E_t\Lambda\gtrsim\log^2(1/t),
+\qquad
+t\mathbb E_t\Lambda^2
+\lesssim t\sum_\gamma e^{-t|\gamma|}
+=t^2\int_0^\infty e^{-tx}N(x)dx
+=O(\log(1/t)).
+$$
+
+Consequently $f'(t)>0$ on some $(0,B]$ with $0<B<1$. Also $0\le t\Lambda e^{-t\Lambda}\le1/e$ tends pointwise to zero, so bounded convergence and $L(t)\to1$ give $f(t)\to0$. Choose $0<\epsilon<B$ with $f(\epsilon)<\lambda_0B$, then an integer $k>\max(1,m(\epsilon)/\lambda_0)$. If $0<t\le\epsilon$ and $kt\le B$, local strict increase gives $f(kt)>f(t)$. If $0<t\le\epsilon$ and $kt>B$, then $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$. If $t\ge\epsilon$, then $m(t)\le m(\epsilon)<k\lambda_0$, so again $f(kt)\ge k\lambda_0t>tm(t)=f(t)$. Thus $f(kt)>f(t)$ for every $t>0$. Hence
+
+$$
+\frac{d}{ds}\log R_k^{\rm mult}(s)
+=\frac{f(2s)-f(2ks)}s<0,
+\qquad
+R_k^{\rm mult}(s)
+=\mathbb E_{2s}e^{-2(k-1)s\Lambda}
+\le e^{-2(k-1)s\lambda_0}.
+$$
+
+Dominated convergence gives $R_k^{\rm mult}(s)\to1$ as $s\downarrow0$, and the upper bound makes the ratio tend to zero as $s\to\infty$. This proves strict decrease and the stated range. The two route-local ratios each cancel the fixed amplitude, so inversion on $(0,1)$ recovers $s_i$ and then $\kappa_i$ and $a_i$ as above. With the baseline cross moment, the preceding sharp ceiling still gives $\rho/r=C(s_1,s_2)$ if and only if $\Lambda_1=\Lambda_2$ almost surely. The preceding one-route lower bound also remains valid by taking the controlled route delay to be $c$ in both alternatives, since every commanded factor $\ell>1$ gives the same mean $q_1L(2\ell c)/L(2c)$ on that route. The route swap and choice after baseline readings still apply, so two additional population mean squared norms are minimal in this experiment family. The instrument assumption is that the command sends $s_i$ exactly to $ks_i$ with the same registered model. The choice of $k$ is existential and all readings and inverses here are at exact population level.
+
 These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
 
 $$
@@ -328,9 +435,21 @@ The maximizing design for the worst-case rejection is unique. Strict convexity f
 
 `CERT` For the fair endpoint split, the conditional mean at $(g,h,k)$ is $(r(A)+r(B))/2$, with $A=g-ah-(1-a)k$ and $B=g-(1-a)h-ak$. If $E$ occurs and some height is at least $a_9$, the spread $b=\max(g,h,k)-\min(g,h,k)$ is at least $a_9-a_5$. Inverting the two contrasts gives $b\le 3(|A|+|B|)$ for $a\le1/3$. The clipped-square sinc bound then gives a mean at least $(19/480)\min(2(b/600)^2,1)>0.00004994$, above $T(0)$. For the remaining heights through $a_8$, all contrasts divided by $100$ have absolute value below $\pi/2$. Each triple's conditional mean is convex and symmetric in the split and decreases weakly over $[0,1/3]$. Divide this interval into six equal parts. For each of the 263 other triples with unordered legs and event $E$, its conditional mean at each right endpoint exceeds $T$ at the corresponding left endpoint. The smallest certified margin exceeds $0.00000265$. The triples $(a_4,a_4,a_5)$ and $(a_5,a_4,a_5)$ and their leg swaps give equality throughout. Thus the stated split attains the bound pointwise on the whole spectrum. [Ordered heights, interval endpoints and sharpness witness](https://github.com/the-omega-institute/trureturing-experiments/blob/115bcc72f0091f1f320a3634c74f2504a85700a2/experiments/ch39-omega-research/replay/ch39-sharp-two-split-design.py)
 
+### Can a comparison of three branches test a shared frequency across all four sectors? {#ou-four-sector-shared-frequency-test}
+
+`MODEL` Suppose a preparation supplies one positive zero height in each of $n\ge3$ registers on the same trial. The joint law may couple them arbitrarily. Choose three distinct registers to serve as direct branch, first leg and second leg. Both the assignment and the first leg fraction $s\in[a,1-a]$, $0<a\le1/2$, must be independent of the heights. Independently draw a common log-clock reading $U$ uniformly on $[0,1/100]$ and use the calibrated oriented comparator. Thus the mean rejection at heights $g,h,k$ and split $s$ is $r(g-sh-(1-s)k)$ with $r(d)=(1-\operatorname{sinc}(d/100))/2$. Let $E_n$ mean that some register is at one of the first five heights and at least two registers have different heights. [Shared-frequency measurement](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-shared-frequency-right-corner)
+
+`ARGUED` Draw the ordered triple of registers uniformly without replacement and use $s=a$. Among all admissible joint designs for register choice and split, the **sharp smallest coefficient** in $\Pr(E_n)\le C\,W$, with $W$ the mean rejection, is
+$$C=\frac{n}{r(D)+r(aD)+r((1-a)D)},\qquad D=a_5-a_4.$$
+Here $a_j$ is the $j$-th positive zero ordinate. Of the five gaps $a_{j+1}-a_j$ for $1\le j\le5$, the smallest is $D$. For a worst-case preparation, put a single $a_5$ in a uniformly chosen register and $a_4$ in every other register. Whatever the design, the exceptional register has probability $1/n$ of occupying each of the three selected roles, conditional on the settings. The expected rejection at a given split is $[r(D)+r(sD)+r((1-s)D)]/n$. It is convex and symmetric on $[0,1]$ and thus bounded above by its value at $a$. All registers have the same marginal, so scaling this witness and filling the remaining mass with common diagonal heights realizes the same ratio with the fixed positive RH inverse-square marginal.
+
+For the upper bound, fix any configuration in $E_n$ and let $b$ be its largest height minus its smallest. When $b/100\le\pi/2$, the averaged cosine makes $r$ convex throughout $[-b,b]$. Let $m$ registers realize the minimum $x$, and let $y$ be the average of the other heights. Then $y-x\ge D$. Conditional on which of the three selected positions have minimum height, each other position has mean $y$. Jensen's inequality bounds the conditional rejection below by that for $m$ copies of $x$ and $n-m$ copies of $y$. In this two-height population the probability that a specified role is the odd one of the three is $m(n-m)/(n(n-1))\ge1/n$. Rejection on the three possible odd roles has contrasts of magnitudes $y-x$, $a(y-x)$ and $(1-a)(y-x)$. The function $r$ increases on $[0,b]$, giving the required lower bound $1/C$. If $b/100>\pi/2$, one closed half of the height range contains at least half the registers. Choose one fixed opposite extreme as the direct branch and put a register from this half on the leg of weight $1-a$. This event has probability at least $1/(2n)$, and the absolute contrast is at least $b/4$. The sinc bound gives $nW$ conditional on the configuration at least $(19/480)(\pi/8)^2$. This exceeds the sum of the three witness terms since $D<3$ and $r(d)\le(d/100)^2/12$. [First gaps, four-register enumeration and constants](https://github.com/the-omega-institute/trureturing-experiments/blob/e55bf1b30c9e0c7f284e3540817fe46675df71a9/experiments/ch39-omega-research/replay/ch39-four-frequency-roles.py)
+
+For $n=4$, imposing a minimum quarter of the time on each leg gives $C=46879.97\ldots$. Equal legs with the direct register chosen uniformly give $C=50786.53\ldots$. In the shared-clock model of Chapter 12, this trial would require access to the four registers before sector-specific selection, with time, phase reference and settings jointly calibrated. Its resolvent readings, including flavor averages under $d\nu=\eta\,dp/\mathbb E_p\eta$, specify marginal expectations. The comparison above uses access to the joint preparation on a single trial. [Chapter 12 arithmetic clock and flavor reweighting](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
+
 ## An actual signed central transfer at equal-clock block epochs {#ou-actual-central-transfer}
 
-`ARGUED` Use the two rational waist routes of the [coherent loop experiment](appendix-a-hopf-fiber-clocks.md#ou-waist-central-refinement), with common prescribed elapsed normal-clock duration $\tau>0$. Their endpoint positions, scalar elapsed times and terminal projected tangent frame agree. Let the carried coherent central state be $\sigma\in\{-1,1\}$. A path of central sign $\chi$ updates it by $\sigma\mapsto\chi\sigma$. Conditional on a persistent absolute ordinate $\Lambda$ of the full critical-zero Poisson occurrence law, specify the probability of the negative loop by
+`ARGUED` Use the two rational waist routes of the [coherent loop experiment](appendix-a-actual-body-transport.md#ou-waist-central-refinement), with common normal-clock duration $\tau=2\log(625/63)$. Their endpoint positions, scalar elapsed times and terminal projected tangent frame agree. Let the carried coherent central state be $\sigma\in\{-1,1\}$. A path of central sign $\chi$ updates it by $\sigma\mapsto\chi\sigma$. Conditional on a persistent absolute ordinate $\Lambda$ of the full critical-zero Poisson occurrence law, specify the probability of the negative loop by
 
 $$
 p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
@@ -344,7 +463,7 @@ $$
 
 The nonnegative spectral logarithm of this transfer has energy $\kappa\Lambda$ on the sign mode. Its reconstructed unitary cosine gives the full signed RH cosine law at all real spectral times. At unbounded heights the direct-integral logarithm is generally unbounded. The calibrated selection law, persistent mark, common signed reference and block epochs specify this physical preparation. Positivity above concerns its block-cut observation algebra. Actual positions inside the prescribed routes require an additional reversible bridge law and cut positivity tests.
 
-For the Regge shared-cut sector experiment choose the calibrated relative sign $Q_n=S_1(z_n)\operatorname{sgn}T_n$ equal to the carried central state $\sigma_n$ by a common signed reference at the chosen seam winding. Use fresh conditionally independent native midpoints and Regge local slice emissions given $(\sigma_n,\Lambda)$, with the native signed sectors uniform. The local slice law retains the earlier Regge cut positivity and the repeated block forms are then positive by conditional integration. Its relative seam correlation is exactly $L_{\mathrm{RH}}(\kappa n\tau)$. In fixed curved sectors $T_n=t_*S_1(z_n)Q_n$, $t_*=(31+3/\sqrt{10})/32$, so the calibrated trace product $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ is $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$. The uncalibrated trace product has mean zero for $n\ge1$ with the specified fresh balanced native signs.
+For the Regge shared-cut sector experiment choose the calibrated relative sign $Q_n=S_1(z_n)\operatorname{sgn}T_n$ equal to the carried central state $\sigma_n$ by a common signed reference at the chosen seam winding. At each block draw a fresh fair sign $s$, sample the native midpoint in sector $S_1(z_n)=s$, and sample the local Regge slice from the prescribed shared-cut law in sector $\sigma_n s$. Thus $\operatorname{sgn}T_n=\sigma_n s$ and $Q_n=\sigma_n$ in every draw. Conditional on the full central path and $\Lambda$, these joint observations are independent across blocks. Use the same conditional kernel on the two reflected sides of a given cut sector. Integrating the blocks then gives a squared modulus for a site cut and a quadratic form of the positive transfer matrix above for a link cut. Positive averaging over the mark and cut sectors preserves block-cut positivity. Its relative seam correlation is exactly $L_{\mathrm{RH}}(\kappa n\tau)$. In fixed curved sectors $T_n=t_*S_1(z_n)Q_n$, $t_*=(31+3/\sqrt{10})/32$, so the calibrated trace product $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ is $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$. The uncalibrated trace product has mean zero for $n\ge1$ with the specified fresh balanced native signs.
 
 A matched Wilson matrix comparison of two sectors differing by the prescribed flat center twist and using the same underlying curved links gives $H_sH_{\mathrm{ref}}^{-1}=\chi I$ on the selected winding under this registration. Both matrices require the same based spin frame. The actual negative waist loop is contractible in the regular band, and a flat relative central character gives $+1$ on contractible loops. Global identification with that character is therefore obstructed. The finite selected signed experiment specifies a curvature-sensitive geometric bit that can be registered to the relative Regge seam. At every block the center-only transfer preserves all even representations of the Spin fiber and multiplies odd ones by $e^{-\kappa\Lambda\tau}$. A full Haar refresh at the same odd eigenvalue also changes nonconstant even modes, and an adjoint matrix coefficient detects this difference.
 
@@ -508,3 +627,27 @@ $$
 whenever its averaged gap is at most $\epsilon$ if and only if $\sum_{j\ge1}1/H(j)<\infty$. For the upper bound use the fixed weights $w_j\propto1/H(j+1)$. The squared coefficients through $R$ sum to $O(R\log(2R)H(\log(2R)))$. For $R$ of order $(Q/(\epsilon H(Q)))^{1/3}$, the doubling condition gives $\log R\sim Q/3$ and $H(\log R)\asymp H(Q)$. Both the square-root term and the tail are then $O(Q/R)$.
 
 For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and $\bar G_\nu\lesssim(\log R)R^{-3}I_j$, where $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$. The sum of $I_j$ is finite by the geometric estimate for $2^j c\le1$ and exponential decay above one, uniformly in $c>0$. If the reciprocal series diverges, some subsequence satisfies $I_jH(j)\to0$. Set $\epsilon_j=C(\log R)R^{-3}I_j$ from the swap bound. For $b=\log R$, $a=-\log I_j$, and $Q_j=\log(1/\epsilon_j)$, the cubed ratio of $D_R$ to the proposed bound is at least a constant times $b^2e^a/(Q_j^2H(Q_j))$. When $a\le b$, we have $Q_j\asymp j$ and the ratio diverges by $I_jH(j)\to0$. When $a>b$, we have $Q_j=O(a)$ and the doubling bound gives at most polynomial denominator growth. The ratio again diverges. For $H(u)=u(\log u)^\gamma$ at large $u$, the criterion gives the iterated logarithm factor $[\log\log(1/\epsilon)]^{\gamma/3}$ exactly for $\gamma>1$.
+
+### Clock calibration with a bounded height label {#ou-rh-mark-cayley-calibration-cutoff}
+
+`ARGUED` The following optimal cutoff order is a manual derivation. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] gives the position of the zeros on the critical line. The Riemann–von Mangoldt count, with an $O(\log T)$ remainder, guarantees a zero in every sufficiently high window of a suitable fixed width. The coupling model draws the calibration height independently of the latent pair.
+
+Use the normalized logarithmic clock of a unit rotor for the calibration and its inversion below. At critical-line height $\gamma>0$, the projective principal angle is $\alpha_\gamma=2\arctan(1/(2\gamma))$ and the rotor overlap is $\cos(\alpha_\gamma/2)$, so
+
+$$
+c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).
+$$
+
+For the actual waist using endpoint conjugation the overlap is $\cos^2(\alpha_\gamma/2)$, which multiplies the unit-rotor calibration by two.
+
+The continuous height giving $1/h$ is $\gamma_\ast(h)=[2\sqrt{e^{2/h}-1}]^{-1}\sim\sqrt{h/8}$. The zero count with multiplicity puts an ordinate in every sufficiently large interval $[T,T+A]$ for some fixed $A$. The main term changes by $(A/(2\pi))\log T+O_A(1)$, larger than the difference of the counting remainders for sufficiently large $A$. Since $c'_\gamma=-1/[\gamma(4\gamma^2+1)]$, choosing the first ordinate at or above $\gamma_\ast(h)$ gives $c_\gamma=1/h+O(h^{-3/2})$. Thus for large $h$ the allowed calibration lies in $[1/(2h),1/h]$. On the rate band $[h,2h)$ the exponential gap obeys the same clipped-distance lower bound as in the dyadic proof. Initial bands can use a fixed positive calibration with an enlarged constant.
+
+Write $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$. The accuracy-dependent weights therefore attain the sharp discrepancy order with largest calibration label $O(R_\ast^{1/2})$. The fixed-weight construction also carries over. Take a finite cutoff that retains at least one positive zero ordinate. Let $a$ be the exact smallest retained unit-rotor calibration and put $U=aR_\ast$. When $U$ stays bounded the optimal discrepancy has the original order $\log R_\ast/R_\ast$. When $U$ is large it has order
+
+$$
+\frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).
+$$
+
+For the lower bound at large $U$, exchange masses at rate scale $R=2(\log U)/a$. All allowed $c$ have $c\ge a$, and the gap estimate from the exchange is at most $C(\log R)R^{-3}(aR)^2e^{-2aR}$ because the kernel decreases for $aR\ge1$. This is $O(\epsilon/(U\log U))$ and the discrepancy is of order $\log R/R$.
+
+For the upper bound set $R=(\log U)/(2a)$ and put half the calibration mass at $a$. With the other half use the optimized dyadic weights through the last band with lower endpoint $h\le1/a$. The highest permitted ordinate is at least $\gamma_\ast(h)$, so choosing the first ordinate at or above $\gamma_\ast(h)$ stays within the cutoff. The low bands contribute $O(\sqrt{\epsilon\log(2/a)/a})$. When the smaller rate $u$ is in $[1/a,R]$, the exponential gap at $a$ is at least a constant times $a e^{-aR}\min(1,v-u)$ for $v\ge u$. The mass of this band is $O(a\log(2/a))$. Cauchy–Schwarz gives contribution $O(e^{aR}\sqrt{\epsilon\log(2/a)/a})=O(\log R_\ast/R_\ast)$. The tail is $O(\log R/R)$, which gives the upper order. The necessary height scale for a uniform sharp estimate is consequently $R_\ast^{1/2}$ up to fixed factors.
