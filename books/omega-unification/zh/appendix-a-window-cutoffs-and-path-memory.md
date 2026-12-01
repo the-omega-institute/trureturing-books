@@ -235,6 +235,31 @@ $$
 
 若预先选定的标签分布距均匀分布的总变差至多为 $\tau$，所选门址集的概率至多再偏离 $\tau$。在两候选状态共用该分布时，概率半间距至多额外损失 $\tau\sqrt{a^2+b^2}$，单提升情形仍有同一个 $\sin(h/2)$ 因子。若用算术标签，抽取过程仍须独立于候选相位和算术得分的抽样，$\tau$ 则由其标签分布给出。 [有限安排和总变差界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308229720)
 
+**用平滑素数幂分配门址。** 取 $X>3$，把模 $128$ 的 $64$ 个奇剩余类按 $2j+1\mapsto j$ 对应到门址。独立抽取奇数 $m\le X$，其权重为 $\Lambda(m)(1-m/X)$。权重只落在奇素数幂上。记 $W_\chi=\sum_{m\le X}\Lambda(m)(1-m/X)\chi(m)$，其中 $\chi$ 遍历模 $128$ 的狄利克雷特征。主特征给出总质量 $W_0>0$。记门址分布为 $\mu_X$。由特征正交性，对任意含 $k$ 个门址的集合 $A$ 有
+
+$$
+\begin{aligned}
+\mu_X(A)-\frac{k}{64}
+  &=\frac{\sum_{\chi\ne\chi_0}W_\chi\sum_{r\in A}\overline{\chi(r)}}{64W_0},\\
+\left|\mu_X(A)-\frac{k}{64}\right|
+  &\le \frac{\sqrt{k(64-k)}}{64}E_X,\qquad
+E_X=\frac{\big(\sum_{\chi\ne\chi_0}|W_\chi|^2\big)^{1/2}}{W_0}.
+\end{aligned}
+$$
+
+第一式中把 $A$ 视作相应的奇剩余类集合，主特征项除以同一总质量后恰好是 $k/64$。第二式用到非主特征系数的平方和 $64k-k^2$。例如选取模 $4$ 余 $1$ 的 $32$ 个门址，偏差精确为 $W_{\chi_4}/(2W_0)$，其中 $\chi_4$ 是模 $4$ 的非主特征在模 $128$ 上的提升。
+
+一次线性平滑把零点项的分母变为 $\rho(\rho+1)$。对本原特征，将 Ethan S. Lee 第 4 节式 (22) 前的积分显式公式除以 $X$，得到非平凡零点项 $-\sum_\rho X^\rho/[\rho(\rho+1)]$，余下的留数与平凡零点项至多为 $O(1+\log X)$，另有黎曼 $\zeta$ 函数极点贡献 $X/2$。非主特征的本原导子与 $128$ 有相同的素因子 $2$，提升后的权重和保持相同。主特征从 $\zeta$ 的和中删去 $2$ 的幂，所删权重至多为 $\log X$。冻结的经典 RH 和狄利克雷 GRH 分别把 $\zeta$ 和非主本原 $L$ 函数的非平凡零点放在临界线上。固定导子的零点计数使分母倒数绝对可和。因此 $W_0=X/2+O(\sqrt X)$，非主特征的 $W_\chi=O(\sqrt X)$，从而 $E_X=O(X^{-1/2})$。[积分显式公式与零点计数](https://arxiv.org/pdf/2301.13457#page=15) · [冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [冻结的狄利克雷 GRH](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)
+
+若把连续最优权重 $s_*$ 舍入到 $k/64$，再用集合 $A$ 的实际权重 $\mu_X(A)$，得分误差阈值相对连续最优值的损失至多为
+
+$$
+\frac{LC}{2}\sqrt{a^2+b^2}
+\left(\left|s_*-\frac{k}{64}\right|+\frac{\sqrt{k(64-k)}}{64}E_X\right).
+$$
+
+这里完整圆周取 $C=1$，已知取向的单提升取 $C=\sin(h/2)$。空集和全集精确实现纯设置。以上误差界要求门址抽取独立于候选状态及用于得分的算术样本。以 $X=4096$ 为例，逐项用有理区间包围对数，得到 $0.179029<E_X<0.179031$，模 $4$ 余 $1$ 的半集权重比 $1/2$ 多 $0.000383$ 至 $0.000384$。 [算术门址推导与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308792211)
+
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部均为 $1/2$。取其正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
