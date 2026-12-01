@@ -38,6 +38,18 @@ Compare two routes from the same site $i$ to the same site $k$. The first uses d
 
 For instance take $i=(13,13,23)$ and $k=(13,23,13)$. Going via $(1,5,29)$ uses $(244,724)$ and returns to the inner layer on the clocked edge. Going via $(1,29,5)$ uses $(724,244)$ and leaves the inner layer on the clocked edge. Their winding difference is $(2,0)$. Replacing $k$ by $(23,13,13)$ and the second intermediate site by $(29,5,1)$ gives $(0,2)$. Thus the two clock angles modulo $\pi$ can already be recovered from two-leg comparisons after removing the geometric phase. The classification also specifies exactly which swaps carry this information.
 
+What can an instrument that reports only the real part of a Wilson ratio recover? For the 36 clock-sensitive swaps above, the geometric factor at zero clock angle is exactly $1$. To reproduce the check, multiply the four oriented geometric edge factors from Chapter 7 around each quadrilateral. Represent a phase by a pair $(a,b)$ proportional by a positive factor to $a+i\sqrt3\,b$. Multiplication gives $(ac-3bd,ad+bc)$ and reversal negates the second entry. For each of the three unsigned winding directions all twelve products reduce to $(1,0)$.
+
+`ARGUED` Put $X=2\theta_1$ and $Y=2\theta_2$. The three real charge-one readings are $\cos X,\cos Y,\cos(X-Y)$. They are the off-diagonal entries in the real Gram matrix of $1,e^{iX},e^{iY}$ in the plane. Any two realizations differ by an orthogonal map fixing $1$, hence by the identity or complex conjugation. This also covers collinear vectors. The remaining ambiguity is the simultaneous sign of both angles modulo $2\pi$. Every integer charge produces a Chebyshev polynomial of the same real readings.
+
+One extra real measurement can select the orientation. Use the Chapter 7 loop with clock-independent phase $z=(299-20i\sqrt3)/301$ on one arm and its equal-time retraced reference on the other. If the loop and swap have different starting sites, bring both arms to the loop base along the same path and return along its reverse. Their durations match and their connector phases cancel. The composite measurement at either $U=X$ or $U=Y$ gives $\Re(ze^{iU})=\Re(z)\cos U-\Im(z)\sin U$. Select a coordinate with the larger $\sqrt{1-\cos^2 U}$. When either sine is nonzero the extra reading distinguishes the conjugate pair. If both sines vanish, the two realizations already coincide. For a fixed coordinate, the two readings are a linear map of $(\cos U,\sin U)$ whose smallest singular value is $\sqrt{1-|\Re z|}=\sqrt{2/301}$. This quantifies the noise sensitivity for the specified phase reference.
+
+If the apparatus must choose all references before it takes a reading, how many are needed? Write $\xi=(X,Y)$ modulo $2\pi$. The unshifted Gram readings leave the pair $\{\xi,-\xi\}$. A preset comparison formed by splicing the based shell paths has a known geometric phase $\phi_j$, an integer winding row $m_j$, and real output $\cos(m_j\cdot\xi+\phi_j)$. Such a comparison can implement any integer row using the two generators above and their reverses. The common geometric reference supplies a nonreal offset.
+
+`ARGUED` A comparison separates $\xi$ from $-\xi$ exactly when $\sin\phi_j\sin(m_j\cdot\xi)\ne0$. Form $M$ from the rows with $\sin\phi_j\ne0$. The preset measurements distinguish every distinct conjugate pair exactly when the rows of $M$ generate $\mathbb Z^2$. Indeed the undistinguished points satisfy $M\xi=0\bmod\pi$. For a row lattice of rank two and index $d$, the Smith normal form gives $d$ such classes modulo $\pi$ and $4d$ points modulo $2\pi$. Four points are fixed by conjugation. The remaining points form $2(d-1)$ ambiguous pairs. At rank at most one, an entire circle of points obeys the constraints. The index at rank two is the greatest common divisor of the absolute two-row determinants.
+
+Two fixed references with rows $(1,0),(0,1)$ therefore suffice. Rows $(1,0),(1,2)$ leave two pairs, represented by $(0,\pi/2)$ and $(\pi,\pi/2)$ together with their conjugates. One preset reference always leaves a continuous ambiguity across possible preparations. The adaptive measurement above avoids this by selecting its row after reading the three unshifted cosines.
+
 ## Double-clock flavor averages and charged shell filling {#ou-shell-clock-flavor-and-filling}
 
 The [five-charge shell analysis](ch07-chiral-three-generations.md#sec-ch07-spectral-gap) supplies the two clock phases, flavor observables and mass ordering for these calculations.
@@ -131,6 +143,20 @@ $$
 The minimum cell bounds exceed $0.2306,0.0661,0.0266,0.0671,0.0430$, respectively, which completes the time coverage. The sign consequently survives any finite nonzero positive weighting supported at positive times for each fixed charge.
 
 `MODEL` A physical proper-time window $Q^{-2}\le\tau\le2Q^{-2}$ would map to $m_*^2/Q^2\le t\le2m_*^2/Q^2$ **if** the squared mass operator were $m_*^2L_q$ with a specified mass scale $m_*$. The preceding sign test applies to that choice and to these two candidates. The induced-gravity calculation uses physical masses and signed species weights, making its curvature integrals sensitive to cancellations. Predicting the Newton constant would also require the mass assignment, field weights and cutoff calibration entering those integrals. [Proper-time calibration and the physical mass spectrum](ch11-parent-spectrum-calibration.md)
+
+Can averaging charge sectors hide the zero background at several observation times? Use unit edge weights as above, let $D_q(t)=K_{q,2}(t)-K_{q,1}(t)$, and form $D_w(t)=\sum_q w_qD_q(t)$ with $w_q\ge0$, $\sum_q w_q=1$. The weights are the same at both backgrounds and every time. At any one positive time both signs occur among the charges, so an appropriate mixture can cancel that reading.
+
+`CERT` Two specified times exclude simultaneous cancellation for every such mixture. Put $u_q=D_q(1/4)$ and $v_q=D_q(1/2)$. Evaluating the ten enclosed spectra shows that $(11u_q-7v_q)/18$ exceeds $0.0002356$ in every sector. The sharp bound on $\max(|D_w(1/4)|,|D_w(1/2)|)$ lies in $(0.00023690,0.00023691)$. To reproduce it, choose $\alpha=(v_6-v_{-3})/(v_6-v_{-3}+u_6-u_{-3})$. The linear functional $(u,v)\mapsto\alpha u-(1-\alpha)v$ has dual norm one since $\alpha\in(0.61109,0.61110)$. Its minimum over the five points occurs at both $q=-3$ and $q=6$, as direct substitution into the enclosed spectra verifies. The segment between those two points meets $v=-u$ with weight
+$$
+\beta=\frac{u_6+v_6}{u_6+v_6-u_{-3}-v_{-3}}\in(0.59705,0.59706)
+$$
+on charge $-3$. At this mixture the maximum norm equals the functional, attaining the lower bound.
+
+A different choice of times admits exact simultaneous cancellation with every weight strictly positive. Form a matrix whose rows are $D_q(1/2),D_q(1),D_q(2),1$, with columns indexed by $q$. Solve twice for right-hand side $(0,0,0,1)^\mathsf T$, omitting first the charge-$2$ column and then the charge-$1$ column. The two determinants lie in $(-1.200,-1.198)\times10^{-5}$ and $(-1.753,-1.751)\times10^{-4}$, respectively. Insert a zero at the omitted charge and average the two solutions. In order $(1,2,-3,-4,6)$, the resulting weights, each shown within $10^{-7}$, are
+$$
+(0.00435966,\ 0.00029841,\ 0.50690355,\ 0.04201444,\ 0.44642394).
+$$
+The exact averaged solution cancels all three readings. These weights describe an instrument that mixes charge channels. Using them in the gravitational heat integral would require a physical derivation of the species content and its signed coefficients.
 
 Continue with [the index of replay scripts and certificates](appendix-a.md#sec-ou-appa-script-index).
 
