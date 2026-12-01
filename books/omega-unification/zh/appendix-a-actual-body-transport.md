@@ -301,6 +301,36 @@ $$
 
 实际体已有另外两项正比较结果。[实际法线时间标架上的 RH 能量](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh)保持实际水平输运及其累积法线时钟，另外选择速率 $\kappa\lambda$ 的条件 Haar 刷新，并以一次／两次历时模式测试刻画该速率。[正路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-normal-path-rh-gram)将共同标记、实际输运矩阵与路径钟接入完整素数幂热平滑，给出精确时钟／输运零空间及定量分离。这些已得结果保留其指定动力学与标定条件。此处分类使用同一原 64 地址、原高度准备、原逐指令钟和持久倾斜核；刷新没有加入这个核。尚需建立的是这个原过程与上述实际体动力学或特征之间同时保持路径、联络、反射、概率、准备和时钟的交织，并导出物理权重与增益选择。预测状态分类本身不提供该交织，也不改变[四项零拟合物理导出](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-4)的未完成状态。
 
+### 单个观测等价对的三元比较闭包 {#ou-ternary-single-pair-closure}
+
+完整的注册旋子载体采用具有三个虚坐标的单位四元数。识别总体符号后，旋子群为 $\mathrm{SO}(3)$。Omega 三元比较为 $[x,y,z]=xy^{-1}z$。若等价关系在三个槽均保持，则固定中槽为单位元得到乘法，因而任意左右平移都保持等价。
+
+设已识别的 $x,y$ 的相对转动 $h=x^{-1}y$ 具有主角 $\alpha>0$。记其共轭类为 $\mathcal C_\alpha$。取该类中分别沿单位轴 $u,v$ 作角 $\alpha$ 转动的单位提升。二者乘积的标量部为 $\cos^2(\alpha/2)-\sin^2(\alpha/2)u\cdot v$，其绝对值从 $\max(0,\cos\alpha)$ 取到一。共轭乘积可任取转轴。因此两个因子的乘积恰给出主角不超过 $\min(2\alpha,\pi)$ 的转动。归纳得 $k\ge2$ 个因子恰覆盖转角 $\min(k\alpha,\pi)$ 的球。增加因子时，主角至少为 $\alpha$ 的转动可沿同轴拆分。更小的主角可先由两因子实现，再按归纳展开其中一个。转角的三角不等式也给出必要上界。
+
+相对角为 $\beta$ 时的最少因子数为
+
+$$
+N_\alpha(\beta)=
+\begin{cases}
+0,&\beta=0,\\
+1,&\beta=\alpha,\\
+\max(2,\lceil\beta/\alpha\rceil),&\text{otherwise}.
+\end{cases}
+$$
+
+每个因子都传播最初的识别，故单个非平凡等价对足以使全局三元相容的观测空间只剩一类。若报告度量 $\ell$ 对所有 $a,b,x,y$ 满足 $\ell(axb,ayb)\le\ell(x,y)+\varepsilon$，且种子对满足 $\ell(x,y)\le\delta$，则从 $p$ 到 $pghg^{-1}$ 的一步耗差至多 $\delta+\varepsilon$，因为可取 $a=pgx^{-1}$ 与 $b=g^{-1}$。所以相对角为 $\beta$ 的一对满足 $\ell(p,q)\le N_\alpha(\beta)(\delta+\varepsilon)$。当 $\alpha$ 趋零时，条件 $(\delta+\varepsilon)/\alpha\to0$ 使报告直径趋零。
+
+对每个指定角 $\beta$，可以用连续的报告度量取到该因子数。以 $\theta$ 表示普通转角距离，定义
+
+$$
+d_M(p,q)=\inf_{k\ge0}\bigl(k+M\,\operatorname{dist}_\theta(p^{-1}q,\mathcal C_\alpha^k)\bigr),\qquad
+\mathcal C_\alpha^0=\{1\}.
+$$
+
+取逆与共轭均保持这些集合。将 $k$ 因子与 $\ell$ 因子的逼近相乘，转角余差与因子数都至多相加，给出三角不等式。当 $\theta(p,q)<1/M$，零因子项严格小于所有正因子项，故局部有 $d_M=M\theta$，诱导通常拓扑。对固定的角 $\beta$，少于 $N_\alpha(\beta)$ 个因子的集合均为紧集且与该转动有正距离。取足够大的 $M$ 使这些项的代价都至少为 $N_\alpha(\beta)$，并取 $M\alpha\ge1$。于是种子距离为一，双不变性给出 $\varepsilon=0$，指定角度处的距离恰为 $N_\alpha(\beta)$。
+
+在十二个原生投影姿态上，全体原生双侧动作给出四面体群 $T\cong A_4$ 的双侧平移。平移相容等价的单位元类是正规子群。半转种子正规生成四元子群，保留三个等价类。任意异类姿态的相对角为 $2\pi/3$。三循环种子正规生成整个群。若将同一有限门群作用在全部姿态上，单对的传播只触及经过两个种子点的有限轨道。对大小为 $144$ 的自由轨道，取相对门元素阶为二，可留下 $72$ 个两点类。这是含非平凡等价对的单轨道能保留的最多类数。实际边界上的原生门实验采用其可用门作用，因而须保留这个条件。
+
 ### 从有限个零点频率读数恢复固有时 {#ou-actual-body-finite-frequency-clock}
 
 `ARGUED` 经典黎曼猜想的冻结定理给出每个非平凡零点的形式 $\rho=1/2+i\gamma$。固定一条正则弧体子午线，从这些实纵坐标中取有限集 $\Gamma$。规定有符号报告高度属于固定区间上的实空间 $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$，维数记为 $d$。这给出预先限定的有限频率高度模型。高度为 $z$ 时，圆盘半径为 $\sqrt{1-z^2}$，沿正则子午线的弧体速度平方为 $z'^2/[8(1-z^2)]$。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
