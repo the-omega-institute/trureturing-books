@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Replay the integer certificates for six registered rotation traces."""
 
+from fractions import Fraction
 from itertools import combinations, product
-from math import gcd
+from math import gcd, isqrt, prod
 
 
 NATIVE = tuple(
@@ -90,6 +91,7 @@ def replay():
     assert dependent + orthogonal == 792
     print("Five-native subsets with a dependent four-set:", dependent)
     print("Remaining five-native subsets with an orthogonal split:", orthogonal)
+    return references
 
 
 def primitive_word(word):
@@ -129,8 +131,40 @@ def replay_corruption():
         checked += 1
     assert checked == 28
     print("Six-reference subsets surviving one arbitrary corrupted report:", checked)
+    return references
+
+
+def normalized_margins(references):
+    def length(vector):
+        squared_norm = dot(vector, vector)
+        norm = isqrt(squared_norm)
+        assert norm ** 2 == squared_norm
+        return norm
+
+    determinant_margin = min(
+        Fraction(abs(dot(normal(rows[:3]), rows[3])), prod(map(length, rows)))
+        for rows in combinations(references, 4)
+    )
+    products = []
+    for six in combinations(references, 6):
+        _, normal_products = check_six(six)
+        normalizer = prod(map(length, six))
+        products.extend(Fraction(abs(value), normalizer) for value in normal_products)
+    return determinant_margin, min(products)
+
+
+def replay_margins(ordinary, robust):
+    cases = (
+        (ordinary, Fraction(727, 10_000_000)),
+        (robust[:7], Fraction(164, 100_000_000)),
+        (robust, Fraction(468, 1_000_000_000)),
+    )
+    for references, claimed_bound in cases:
+        determinant_margin, normal_margin = normalized_margins(references)
+        bound = 4 * min(determinant_margin ** 2 / 16, normal_margin ** 2 / 36)
+        assert bound > claimed_bound
+        print(len(references), "traces, margins and separation bound:", determinant_margin, normal_margin, bound)
 
 
 if __name__ == "__main__":
-    replay()
-    replay_corruption()
+    replay_margins(replay(), replay_corruption())
