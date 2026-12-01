@@ -171,6 +171,14 @@ $R$ 在 $0$ 处为零，在 $1,4,9$ 处有双零点，因而第二个核矩阵�
 - <a id="ou-pell-elapsed-renewal-law"></a>[原生 Pell 类反差的精确真实用时更新律](appendix-h-native-reflection-and-elapsed-time.md#ou-pell-elapsed-renewal-law-detail)
 - <a id="ou-actual-position-os-obstruction"></a>[真实物理位置全代数的反射正性](appendix-h-native-reflection-and-elapsed-time.md#ou-actual-position-os-obstruction-detail)
 
+## 相对时钟未知的相干参照 {#ou-arc-body-coherent-clock-reference}
+
+`MODEL / ARGUED / CERT` 取[零点包络](#sec-ou-appa-finite-spectral-readings)中以 $14.134725,21.022040,25.010858,30.424876$ 为中心、半径 $10^{-6}$ 的四个正纵标，由 [@thm-ou-ch03-imported-rh] 知零点在临界线上。置 $a_i=\gamma_i/64$，下标循环。两段在 $\{\pm a_i\}$ 上均取均匀边缘分布。对八条带符号谱线 $D_i=a_{i+1}-a_i$、$S_i=a_{i+1}+a_i$，分别从有序格 $(-a_i,a_{i+1})$、$(a_i,a_{i+1})$ 与各自的转置中二选一，每个所选格及其同时反号格各放质量 $1/16$。另定制备规则，分析器得分低于 $1/400000$ 时全选正向格，高于该阈值时反转 $D_1,S_2,S_3,S_4$。[实际边界输运比较](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)中 $J$ 的界使直达与折行的返回得分落在阈值两侧。
+
+对概率律 $P$ 记 $U_P(\sigma,h)=\sum_{x+y=\sigma}P(x,y)e^{ih(y-x)/2}$。两种制备在 $0$ 及 $0<h\le0.01$ 的带标签功率 $|U_P(\sigma,h)|^2$ 完全相同。在 $L^2(P)$ 中以常数为记忆线，每个归一化单段指标函数投影到该线的平方范数均为 $1/8$，但中心化指标函数的格拉姆秩分别为 $11,13$。满足这些精确功率、均匀边缘与同时反号对称的概率律共有十八种。在两个带标签阶段的二分支撑图上，每个连通分量给出两组指示量之间的一条独立关系。图有十六个顶点和 $c$ 个连通分量，移除常数后秩为 $15-c$。其中十种制备的秩为 11，八种为 13。
+
+将各系数与参照 $i e^{i\sigma\tau}U_Q(\sigma,h)$ 作等增益相干相加，对反号谱线取共轭正交相位。允许每种报告解释独立拟合相对钟差 $|\tau|\le2$。按 $(D_1,\ldots,D_4,S_1,\ldots,S_4)$ 顺序取 $Q$ 的带符号谱线质量 $(0.56503,0.68893,1.31107,0.68893,0.74604,0,0,0)/8$，反号谱线质量相同，各转置格均分。所列谱线的混合功率为 $|(U_P+i e^{i\sigma\tau}U_Q)/2|^2$。对于上述双路，$S_1$ 的制备相位相同，它的读数约束了两种拟合时钟之差。当 $0<h\le0.01$ 时，混合功率的最大绝对误差低于 $0.000448h$ 即可判别秩。在同一允许支撑、均匀边缘及同时反号对称的全部参照中优化，最优误差半径除以 $h$ 的极限介于 $0.000449099$ 与 $0.000449102$，由仅支撑于四条差频及 $S_1$（含反号谱线）的固定参照在极限中达到。这里的界以总体系数的相干相加、稳定的增益与正交相位及精确原始功率为前提。达到极限最优值的各线质量依赖于实际选取的四个纵坐标。[时钟极小化、秩枚举与有理区间界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7309232036)
+
 ## 有限次读数能确定多少零点质量？ {#sec-ou-appa-finite-spectral-readings}
 
 **用重加权配对读数恢复四点谱（`ARGUED`）。** 在第 3.2 节的完整配对读数中，令 $d_k=\Pr(Y-X=k)$，其中 $X,Y$ 从同一制备独立抽取。人工频率 $0,1,2,3$ 上的权重 $p=(1,2,2,4)/9$ 和 $q=(2,1,4,2)/9$ 给出相同的 $(d_0,d_1,d_2,d_3)=(25,14,10,4)/81$，负滞后由 $d_{-k}=d_k$ 给出。在这些固定频率上反射会颠倒权重次序，所得序列与 $q$ 不同。相干和 $K_w(t)=\sum_j w_j e^{ijt}$ 在 $t=\pi$ 处对两种制备分别读出 $-1/3$ 和 $1/3$。[第 3.2 节](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
