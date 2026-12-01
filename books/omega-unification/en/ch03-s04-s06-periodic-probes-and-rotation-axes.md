@@ -393,6 +393,16 @@ $$
 $$
 Below it at least one pair of error caps is disjoint. At equality, at the worst orientation, the two routes can report a common midpoint for each labelled direction. The interval bounds use the full-clock enclosures for $U,W$. They describe a tangent-frame experiment with this specified connection and readout.
 
+`ARGUED` How accurately can a finite zero spectrum locate this first agreement? Require each leg delay to be at least $1/8$ and let $\tau$ be the omitted Poisson probability. Renormalize the remaining spectrum and assume $0<\tau\le10^{-4}$. Its earliest agreeing direct delay $W_N$ over this range exists and obeys
+$$
+|W_N-W|\le\tau,\qquad (u-U)^2+(v-U)^2\le0.9\tau
+$$
+for any minimizing pair of leg delays. These guarantees require only the missing probability and the full-clock estimates above.
+
+Indeed the excess for one ordinate is $1-\cos(\gamma u)-\cos(\gamma v)+\cos(\gamma w)\in[-2,4]$. Splitting the full distribution into its retained and omitted parts bounds the difference between the finite and full excesses by $6\tau$ at every triple. For $w\le\log2$ the full excess exceeds $0.49/8$. Up to $1.90$ the later grid bound gives more than $0.01$. Both margins exceed $6\tau$. In the final interval, for $w<W-\tau$ the full excess is at least $D(W)-D(w)>6\tau$, using the minimum at $U$ and $D'>6$. Conversely, hold $u=v=U$ and vary the gain and arc lengths to pass through $w=W\pm\tau$. Both configurations are acute and feasible. The full excess has opposite signs with absolute value greater than $6\tau$ at the two endpoints, so continuity gives a finite-spectrum agreement between them.
+
+For any finite agreement in this last window, the full excess has absolute value at most $6\tau$ and $|D(w)-D(W)|\le12\tau$. Thus $[D(u)-D(U)]+[D(v)-D(U)]\le18\tau$. Outside the central cells the loss is above $0.710$, whereas $D(U)<0.7061$. The bound on $\tau$ forces both legs inside the central cells, where $D''>40$ gives the squared-distance estimate. In particular both legs lie within $0.01$ of $U$. For the resulting closed box, $\max(u,v)<w<\sqrt{u^2+v^2}$, so the positive gain recovered from the three delays realizes an acute corner throughout. The finite agreements form a closed subset of this compact box and attain their least direct delay. The lower cutoff $1/8$ specifies the range of this bandwidth guarantee.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the [isotropic multiplet cusp](#periodic-ou-periodic-so3-extension) gives
