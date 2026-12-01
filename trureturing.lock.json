@@ -30770,6 +30770,14 @@
       "line": 291,
       "signature": "theorem complete_chebyshev_tail_identity (h : IntegrableOn (fun u : ℝ => (Chebyshev.psi u - u) / u ^ 2) (Ioi 1)) {t : ℝ} (ht : 2 ≤ t) : (∫ u in Ioi t, (Chebyshev.psi u - u) / u ^ 2) = Chebyshev.psi t / t - (∑ n ∈ Finset.Ioc 0 ⌊t⌋₊, ArithmeticFunction.vonMangoldt n / (n : ℝ)) + Real.log t - 1 - Real.eulerMascheroniConstant"
     },
+    "D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le": {
+      "module": "D5/S3/Weil/Mertens/Cryptids/Schoenfeld",
+      "name": "ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6fa7e0d00b03b488ae271c5296a2ce209df393a41f36878fff776d05a1a5c3c1",
+      "line": 45,
+      "signature": "theorem abs_psi_sub_self_le_seven_eighths_of_five_thousand_le (hRH : RiemannHypothesis) {x : ℝ} (hx : 5000 ≤ x) : SchoenfeldPsiBound x"
+    },
     "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation.mem_criticalStrip_of_isNontrivialZetaZero": {
       "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation",
       "name": "ConjectureMachines.Semantics.Riemann.VonMangoldtCount.mem_criticalStrip_of_isNontrivialZetaZero",

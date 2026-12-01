@@ -44,7 +44,7 @@ $$
 
 逐素数比较 $L_n$ 的指数，得到 $\log L_n=\psi(n)$，因为 $p$ 的指数恰是满足 $p^k\le n$ 的正整数 $k$ 的个数。用 $\log 2=\sum_{j\ge1}1/(j2^j)$，余尾至多是 $\sum_{j>K}2^{-j}=2^{-K}$，所以 $0\le\psi(n)-u_n<\log 2+b2^{-K}<2$。这个与 $n$ 无关的绝对误差足以保留平方根尺度。
 
-**从 RH 到 Gram 界。** 对实数 $x\ge5000$，冻结的条件切比雪夫估计给出 $|\psi(x)-x|\le(7/8)\sqrt{x}\log^2 x$，其 RH 前提由第三章的冻结声明提供。加上不足 $2$ 的误差可得 $u_n-n=O(\sqrt n\log^2 n)$，故充分大的 $n$ 满足 $u_n\ge n/2$。Gram 分母至少为 $n^4/4$，于是 $n^3D_n=O(\log^4 n)$。由于 $h_n\asymp\log n$，可取同一对正整数 $C,N$。[条件切比雪夫估计](https://github.com/the-omega-institute/trureturing/blob/604ffb5035568927f89131341c57e54017fc93df/D5/S3/Weil/Mertens/Cryptids/Schoenfeld.lean#L38)
+**从 RH 到 Gram 界。** 对实数 $x\ge5000$，冻结的条件切比雪夫估计给出 $|\psi(x)-x|\le(7/8)\sqrt{x}\log^2 x$，其中的 RH 前提由冻结定理 [@thm-ou-ch03-imported-rh] 提供。下面由这一估计推出 Gram 界。加上不足 $2$ 的误差可得 $u_n-n=O(\sqrt n\log^2 n)$，故充分大的 $n$ 满足 $u_n\ge n/2$。Gram 分母至少为 $n^4/4$，于是 $n^3D_n=O(\log^4 n)$。由于 $h_n\asymp\log n$，可取同一对正整数 $C,N$。[条件切比雪夫估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)
 
 **从 Gram 界到 RH。** 有理不等式推出 $n\sqrt{D_n}\le\sqrt C\,h_n^2/\sqrt n\to0$。若 $u_n\ge2n$，分子 $u_n-n\ge u_n/2$，而 $\sqrt{1+n^2}\sqrt{1+u_n^2}\le2nu_n$，故 $\sqrt{D_n}\ge1/(4n)$，即使斜率任意大也是如此。若 $0\le u_n\le n/2$，分子至少为 $n/2$，而两范数之积至多为 $\sqrt{2}\,n\sqrt{1+n^2/4}\le n^2$，故 $\sqrt{D_n}\ge1/(2n)$。两种下界都与极限矛盾。因此充分大的 $n$ 有 $n/2<u_n<2n$，两范数之积至多为 $4n^2$。乘回这项便得到 $|u_n-n|=O(\sqrt n\log^2 n)$。再用不足 $2$ 的误差，以及对实数 $x$ 有 $\psi(x)=\psi(\lfloor x\rfloor)$ 和 $0\le x-\lfloor x\rfloor<1$，得到 $\psi(x)-x=O(\sqrt{x}\log^2 x)$。
 
