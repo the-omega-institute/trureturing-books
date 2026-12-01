@@ -257,7 +257,9 @@ $$
 \|xx^\mathsf{T}-yy^\mathsf{T}\|_F\le\frac3{\sqrt\ell}\|\mathcal A(D)\|_2
 \le6\sqrt{5/\ell}\,\varepsilon.
 $$
-再用上文的向量不等式，在整个球内得到允许整体变号的平方根误差界。若两向量长度均有正下界，则得到线性误差界。在单位旋转附近，即使增加重复次数，只要正确读数的误差条件仅为绝对值有界，平方根指数就有必要，因为所有理想读数均随 $\|x\|$ 的平方缩放。
+由矩阵界求半角向量误差时，选择 $y$ 的符号使 $x\cdot y\ge0$。记 $r=\|x\|$、$s=\|y\|$、$b=x+y$、$d=\|x-y\|$。展开 $2D=b(x-y)^\mathsf T+(x-y)b^\mathsf T$ 得 $2\|D\|_F^2=\|b\|^2d^2+[b\cdot(x-y)]^2$。由 $\|b\|\ge d$，得到 $d\le2^{1/4}\sqrt{\|D\|_F}$。若 $r,s\ge m>0$，则 $\|b\|^2\ge2m^2$，故 $d\le\|D\|_F/m$。当 $r,s$ 都非零时，设 $\gamma\in[0,\pi/2]$ 为两条无向转轴的夹角，则 $\|D\|_F^2=(r^2-s^2)^2+2r^2s^2\sin^2\gamma$，从而 $\sin\gamma\le\|D\|_F/(\sqrt2\,rs)$。单位旋转没有唯一的转轴。
+
+对于主旋角 $\theta=2\arcsin r$ 和 $\phi=2\arcsin s$，由最大特征值的扰动界得 $|r^2-s^2|\le\|D\|_{\rm op}$。又因 $\theta,\phi\in[0,\pi]$，有 $|r^2-s^2|=\sin((\theta+\phi)/2)\sin(|\theta-\phi|/2)\ge\sin^2(|\theta-\phi|/2)$。因此 $|\theta-\phi|\le2\arcsin\sqrt{\min(1,\|D\|_{\rm op})}$。固定单位转轴 $n$，取 $x=n$、$y=\sqrt{1-\xi}\,n$，其中 $0<\xi<1$。各方向的亏损相差至多 $\xi$，主旋角却恰好相差 $2\arcsin\sqrt\xi$。在单位旋转处，取 $x=0$、$y=\sqrt{\xi}\,n$ 同样达到平方根量级。确定性误差界允许每次重复都出现同样的误差。若 $m\le r,s\le M<1$ 且 $m>0$，对 $2\arcsin\sqrt z$ 求导即可得到内部区间的线性角差界 $|\theta-\phi|\le\|D\|_{\rm op}/[m\sqrt{1-M^2}]$。
 
 ### 谱时钟怎样记录直角拼接？ {#periodic-ou-spectral-clock-corners}
 

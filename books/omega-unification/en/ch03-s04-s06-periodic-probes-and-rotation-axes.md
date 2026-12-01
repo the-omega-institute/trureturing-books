@@ -257,7 +257,9 @@ $$
 \|xx^\mathsf{T}-yy^\mathsf{T}\|_F\le\frac3{\sqrt\ell}\|\mathcal A(D)\|_2
 \le6\sqrt{5/\ell}\,\varepsilon.
 $$
-The earlier vector inequalities give a square-root error bound up to sign on the entire ball and a linear one when both vector lengths are bounded below. The square-root exponent near the identity is necessary even with arbitrarily many repetitions if each honest error is only known to be bounded. All the ideal readings scale quadratically with $\|x\|$.
+To read the half-angle vector error from this matrix bound, choose the sign of $y$ so that $x\cdot y\ge0$. Put $r=\|x\|$, $s=\|y\|$, $b=x+y$ and $d=\|x-y\|$. Expanding $2D=b(x-y)^\mathsf T+(x-y)b^\mathsf T$ gives $2\|D\|_F^2=\|b\|^2d^2+[b\cdot(x-y)]^2$. Since $\|b\|\ge d$, this yields $d\le2^{1/4}\sqrt{\|D\|_F}$. If $r,s\ge m>0$, then $\|b\|^2\ge2m^2$ and $d\le\|D\|_F/m$. For nonzero $r,s$ the smaller angle $\gamma$ between the two unoriented axis lines satisfies $\|D\|_F^2=(r^2-s^2)^2+2r^2s^2\sin^2\gamma$. Thus $\sin\gamma\le\|D\|_F/(\sqrt2\,rs)$. The identity rotation has no distinguished axis.
+
+For the principal rotation angles $\theta=2\arcsin r$ and $\phi=2\arcsin s$, the largest-eigenvalue bound gives $|r^2-s^2|\le\|D\|_{\rm op}$. Also $|r^2-s^2|=\sin((\theta+\phi)/2)\sin(|\theta-\phi|/2)\ge\sin^2(|\theta-\phi|/2)$ for $\theta,\phi\in[0,\pi]$. Consequently $|\theta-\phi|\le2\arcsin\sqrt{\min(1,\|D\|_{\rm op})}$. At a common unit axis $n$, take $x=n$ and $y=\sqrt{1-\xi}\,n$ with $0<\xi<1$. Every reported loss changes by at most $\xi$, while the principal angles differ by exactly $2\arcsin\sqrt\xi$. The analogous square-root loss at the identity occurs for $x=0$, $y=\sqrt{\xi}\,n$. Repetition under a deterministic error bound permits the same error on every trial. On an interior band $m\le r,s\le M<1$ with $m>0$, differentiation of $2\arcsin\sqrt z$ instead gives the linear angle bound $|\theta-\phi|\le\|D\|_{\rm op}/[m\sqrt{1-M^2}]$.
 
 ### How does a spectral clock record a right-angle junction? {#periodic-ou-spectral-clock-corners}
 
