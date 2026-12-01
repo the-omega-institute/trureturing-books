@@ -577,6 +577,18 @@ Travel along this upper S arc from the chart origin to $z=-1$. Set each constant
 
 How closely can a single calibration table match the readings if it receives neither the path nor the direction? In reverse, the clock reads $1-q(1-x)$. On the outer semicircle $|z|=1$, so its normalized round clock reads $x$. `ARGUED` At each planar reading, the worst error of a common table is at least half the difference between the highest and lowest round readings. Their midpoint increases strictly with $x$, so it defines a calibration table attaining the bound. For the outer semicircle and the forward S arc, the optimal error is about $0.054885$ of the full journey. With the reverse arc included, the outer semicircle lies between the two directional readings. Strict concavity of $q$ makes the width $q(x)+q(1-x)-1$ largest at $x=1/2$, giving optimal error $2\arctan(\sqrt2)/\pi-1/2\approx0.108173$. The midpoint table respects time reversal. [Equality conditions for a shared calibration and interval quadrature](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7318928624)
 
+The preceding normalization covers one inner semicircle. Join the two inner semicircles into the full S arc. Central inversion $z\mapsto-z$ preserves both planar and round length elements, so each arm contributes half the total length in either metric. With normalized planar clock $x$ measured from the left endpoint, the corresponding round clock follows from $q$ above:
+
+$$
+G(x)=
+\begin{cases}
+[1-q(1-2x)]/2,&0\le x\le 1/2,\\
+[1+q(2x-1)]/2,&1/2\le x\le 1.
+\end{cases}
+$$
+
+Thus $G(1-x)=1-G(x)$, and the reverse traversal has the same normalized clock. Write $D=1-4\arctan(2^{-1/4})/\pi$ for the maximum single-arm clock discrepancy. For the full S arc and the outer semicircle the maximum normalized discrepancy is exactly $D/2$. The shared table $F(x)=(x+G(x))/2$ attains the optimal error $D/4\approx0.02744245$, with the same sharp value when reverse travel is included. If the chart scale is calibrated by $R=|(\rho-1)/\rho|$, the [classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives the unit scale used here. Each complete path has its own total-duration normalization. Their actual round lengths are $\pi r$ and $\sqrt2\pi r$, respectively. Recovering the clock discrepancy in physical units requires the speeds and total durations of the two paths. [Full-arc equality points and independent interval quadrature](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7319558866)
+
 Use the proper-time functional in the static product metric $-dt^2+g_B$, where $g_B$ is the round spatial metric and the speed of light is $1$. Let the small-circle traveller keep constant planar speed with round speed below $1$. Choose the shorter geodesic between the same endpoints and let its traveller arrive at the same coordinate time $T$ using constant round speed. Write $L_a,L_g$ for the two round lengths. The small-circle mean speed is $L_a/T$ and $L_g<L_a$. For $g(v)=\sqrt{1-v^2}$, concavity and strict decrease give
 
 $$
