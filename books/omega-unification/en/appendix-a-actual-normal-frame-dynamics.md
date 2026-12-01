@@ -414,3 +414,27 @@ D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
 For $h\le\min(\Lambda_1,\Lambda_2)<2h$, the clipped rate difference is at most $C h|e^{-\Lambda_1/h}-e^{-\Lambda_2/h}|$. Use Cauchy–Schwarz with the mass of this dyadic range and $G(1/h)$, then sum the resulting $O(\sqrt{\epsilon h\log(2h)})$ over $h\le R$. The remainder is $O(\log R/R)$. Balance at $R\asymp(\log(1/\epsilon)/\epsilon)^{1/3}$. For the matching lower, partition $[R,2R]$ into cells of fixed length and exchange equal masses between two fixed-width separated intervals within each. The total exchanged mass is of order $\log R/R$. The two rates differ by at most a fixed constant, so uniformly for all $c>0$ the exponential difference is at most $Cce^{-cR}\le C/R$. Hence the clock gaps are $O(\log R/R^3)$, and the clipped rate discrepancy attains the stated order.
 
 Unequal logged leg calibrations $c,d>0$ also enforce exact persistence for any coupling of the same marginals. Put $X_i=e^{-c\Lambda_i}$ and $\Phi(x)=x^{1+d/c}/(1+d/c)$. The directed gap $\mathbb E e^{-(c+d)\Lambda_1}-\mathbb E e^{-c\Lambda_1-d\Lambda_2}$ equals the expected strictly convex divergence $\Phi(X_1)-\Phi(X_2)-\Phi'(X_2)(X_1-X_2)$. The dyadic estimates carry over to any fixed positive ratio $d/c$ by integrating the exponential derivatives over the first unit of rate difference. The bounded-distance swaps above have directed gaps $O(\log R/R^3)$ uniformly over both positive calibrations, so measuring all such pairs at the same accuracy preserves the sharp order.
+
+### One averaged calibration and fixed calibration laws {#ou-rh-mark-weighted-calibrations}
+
+`ARGUED` Use the equal-marginal coupling model above. The frozen RH theorem [@thm-ou-ch03-imported-rh] places the zeros on the critical line. The mass lower bound for fixed-width height windows used in the exchange argument also uses the Riemann–von Mangoldt count. The sharp rate estimate can use one weighted average of the measured gaps. Take dyadic heights $h_j=2^j h_0$ with a fixed $h_0\ge2$ below the first height, and write $R=h_J$. The band where the smaller rate is in $[h_j,2h_j)$ contributes at most $C a_j\sqrt{G(1/h_j)}$ to $D$, with $a_j=\sqrt{h_j\log(2h_j)}$. Here and below both clocks use the same random calibration, drawn independently of the latent rate pair.
+
+Choose weights $w_j=a_j/\sum_{i=0}^J a_i$ for $0\le j\le J$, and measure $\bar G_R=\sum_{j=0}^Jw_jG(1/h_j)$. Weighted Cauchy–Schwarz and the tail estimate yield
+
+$$
+D\lesssim\sqrt{R\log(2R)\,\bar G_R}+\frac{\log(2R)}{R}.
+$$
+
+In the band estimate the squared coefficient $\sum_j a_j^2/w_j$ is minimized at these weights, with value $(\sum_j a_j)^2=O(R\log(2R))$. For $\bar G_R\le\epsilon$, choosing $R$ comparable to $(\log(1/\epsilon)/\epsilon)^{1/3}$ gives $D=O(\epsilon^{1/3}\log^{2/3}(1/\epsilon))$. The bounded-distance swaps above give the matching lower order uniformly over every probability mixture of positive calibrations.
+
+A continuous design uses density proportional to $c^{-3/2}$ on $[1/(2R),1/h_0]$. The calibration interval $[1/(2h_j),1/h_j]$ has mass comparable to $\sqrt{h_j/R}$. On its corresponding rate band the exponential gap is bounded below by a constant times $\min(1,|\Lambda_1-\Lambda_2|)/h_j$. Applying Cauchy–Schwarz on each band costs a squared coefficient of order $h_j\log(2h_j)/\sqrt{h_j/R}$. These squared coefficients sum to $O(R\log(2R))$ and the calibration intervals are disjoint except for endpoints, giving the same estimate.
+
+For a fixed law independent of $\epsilon$, let $H$ be positive and nondecreasing on $[1,\infty)$, with $H(2u)\le B H(u)$ for a constant $B$. Write $Q=\log(1/\epsilon)$. A fixed calibration law can guarantee
+
+$$
+D=O\!\left(\epsilon^{1/3}Q^{2/3}H(Q)^{1/3}\right)
+$$
+
+whenever its averaged gap is at most $\epsilon$ if and only if $\sum_{j\ge1}1/H(j)<\infty$. For the upper bound use the fixed weights $w_j\propto1/H(j+1)$. The squared coefficients through $R$ sum to $O(R\log(2R)H(\log(2R)))$. For $R$ of order $(Q/(\epsilon H(Q)))^{1/3}$, the doubling condition gives $\log R\sim Q/3$ and $H(\log R)\asymp H(Q)$. Both the square-root term and the tail are then $O(Q/R)$.
+
+For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and $\bar G_\nu\lesssim(\log R)R^{-3}I_j$, where $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$. The sum of $I_j$ is finite by the geometric estimate for $2^j c\le1$ and exponential decay above one, uniformly in $c>0$. If the reciprocal series diverges, some subsequence satisfies $I_jH(j)\to0$. Set $\epsilon_j=C(\log R)R^{-3}I_j$ from the swap bound. For $b=\log R$, $a=-\log I_j$, and $Q_j=\log(1/\epsilon_j)$, the cubed ratio of $D_R$ to the proposed bound is at least a constant times $b^2e^a/(Q_j^2H(Q_j))$. When $a\le b$, we have $Q_j\asymp j$ and the ratio diverges by $I_jH(j)\to0$. When $a>b$, we have $Q_j=O(a)$ and the doubling bound gives at most polynomial denominator growth. The ratio again diverges. For $H(u)=u(\log u)^\gamma$ at large $u$, the criterion gives the iterated logarithm factor $[\log\log(1/\epsilon)]^{\gamma/3}$ exactly for $\gamma>1$.

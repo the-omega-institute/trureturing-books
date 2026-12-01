@@ -105,6 +105,9 @@ $$
 
 保持上述全有理单位球、轨道高度律 $\mu$、完整绝对纵坐标概率 $p_\lambda$ 和固定正增益 $\kappa$。$p_\lambda$ 仍由原 Poisson 中心、宽度及全部带符号出现按 $|\gamma|=\lambda$ 汇总，计入重数；没有截断、重抽或刷新。观察在逐指令历元进行，记录每个完整射线 $x_j=[q_j]$ 及每条实际原始时长，地址标签可以保留或擦去。射线只识别反足点，不塌缩整个纯虚子空间。相邻合法射线给出唯一正重叠 $u=|q_j\cdot q_{j+1}|$ 和 $\tau=-\log u$，因为实际守卫要求带符号重叠为正。本段不涉及仅记录最终端点、隐藏中间指令或随机物理时刻切片的观测。
 
+[源保持切口的联合后验](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)与
+[年龄删失滤波](#ou-native-censored-epoch-filter-detail)另行给出该观测及准备合同。
+
 在单位载体写 $a=(\ell,r)$、$g_aq=L_\ell q\overline{R_r}$，其中 $L_\ell=(1+\ell_1i+\ell_2j+\ell_3k)/2$，$R_r$ 同式。只接受 $0<u_a(q)=q\cdot g_aq<1$，不将负重叠翻成合法边。沿用有限严格正的原权重 $w(u)$，对原生 $G$ 轨道 $O$ 定义
 
 $$
@@ -152,6 +155,82 @@ $$
 至少三个不同标记使严格凸性排除 $n\ne n'$；继而 $S=S'$。原完整零点律有无穷多个不同标记，故适用。只有两个支持标记时，一个后验赔率即可跨不同 $n$ 表示状态；只有一个时无隐藏标记不确定性。这些是预测等价分类，不是数值存储寄存器数的下界。
 
 上述结论假定 $w$ 的相对值与 $\kappa$ 精确已知，射线及钟也精确读出。若 $\kappa$ 未知，一条持久路径能识别的参数是 $z$；它不区分原带符号纵坐标的符号或同一绝对纵坐标内的出现标签。若相对权重也未知，变换 $z\mapsto z+c$、$w(u)\mapsto w(u)u^{-c}$ 在 $z+c>0$ 时保持每个条件核，产生进一步标定歧义。实单位球的推广沿用有限严格正 Borel 权重。这里的分类、似然与极限是指定 `MODEL` 上的书面推导，对任意有限或可数的不同有限正标记及其正概率成立；已证 RH [@thm-ou-ch03-imported-rh] 提供原模型的实际临界线零点身份，不充当这些概率推导的新证明。
+
+<a id="ou-native-censored-epoch-filter-detail"></a>
+
+**未完成指令的年龄删失。** `ARGUED` 将历元记录延至一个
+[源保持原始钟切口](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction)，
+并采用其中没有提前预览未完成边的合同。
+从原历元乘积准备出发，已完成 $n$ 条指令、总时长 $S_n$，当前已观测年龄为 $a$，
+且此后没有新跳跃时，$H_{O,z}(a)=\sum_{t>a}f_{O,z}(t)$ 给出精确后验
+
+$$
+\pi_{n,a}(\lambda)=
+\frac{\pi_n(\lambda)H_{O,\kappa\lambda}(a)}
+{\sum_\nu\pi_n(\nu)H_{O,\kappa\nu}(a)}.
+$$
+
+将前述 $\pi_n$ 代入，即得似然
+$p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}H_{O,\kappa\lambda}(a)$
+的归一化；已完成射线／地址记录的其他因子与标记无关。
+可行年龄满足 $0\le a<\max T_O$，每个有限标记的存活因子均正且至多一，
+所以分母有限且正。在 $a=0$ 时 $H=1$，恢复原历元后验；
+在支持时长处用严格 $t>a$。切口后的首条边按存活条件化，完成后仍用原持久核。
+
+平稳准备须采用自己的初始律。
+令 $\bar m_O=\sum_\lambda p_\lambda m_O(\kappa\lambda)$。
+给定完整当前射线，
+[两种平稳准备](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)
+的标记／年龄联合密度分别为
+
+$$
+\begin{aligned}
+P^{\mathrm{Palm}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{\bar m_O}\,da,\\
+P^{\mathrm{comp}}(\lambda,A\in da\mid x)
+&=\frac{p_\lambda H_{O,\kappa\lambda}(a)}{m_O(\kappa\lambda)}\,da.
+\end{aligned}
+$$
+
+因为 $\int_0^\infty H_{O,z}(a)da=m_O(z)$，两式均归一。
+观察年龄时，标记后验分别正比于 $p_\lambda H_{O,z}(a)$ 和
+$p_\lambda H_{O,z}(a)/m_O(z)$；隐藏年龄时，积分所得分别正比于
+$p_\lambda m_O(z)$ 和 $p_\lambda$。年龄条件式是几乎处处的正规条件密度，
+存活公式在每个可行年龄给出自然版本。实际历史改变后须继续条件化其联合律。
+
+**有限记录、总体律与无界流逝时间。** 在原历元准备或这两种平稳准备下，
+有限数据仍不证明实际标记：给定初始射线，合法有限词及可行存活因子对每个标记均正。
+平稳未知年龄的精确等待时间应使用 Lebesgue 密度，而非声称每个精确读数有正点概率；
+在任意有限时间窗，各标记的记录律互相绝对连续。
+固定轨道的正最小时长使该窗只含有限跳跃，合法词可数，密度的可行支撑与标记无关。
+任何几乎必然有限、非预见的停止规则也无零错误证书：
+若证书事件有正概率，它与某个有限时间停止事件的交集已有正概率，
+上述绝对连续性使同一事件在另一标记下仍有正概率。
+
+已知年龄时，精确首跳总体律在两个不同存活总时长 $t_1,t_2>a$ 上的概率比
+仍按[历元总体反演公式](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification)恢复 $z$，
+其中 $f_j$ 换为 $f_{O,z}(t_j)/H_{O,z}(a)$。
+若只存活一种时长，首跳总体律不识别 $z$，其后完整指令仍可识别。
+在明确的平稳相位合同下，给定 $x,z$、隐藏年龄时则有
+
+$$
+\Pr(R>r\mid x,z)=\frac{\sum_t(t-r)_+f_{O,z}(t)}{m_O(z)},\qquad
+\Pr(R\le r\mid x,z)=\frac r{m_O(z)}\quad(0<r<t_*(O)).
+$$
+
+这是对边内相位积分，故精确条件总体律先给出 $m_O(z)$，再在例外外恢复 $z$。
+它不把未观测年龄当作数据，也不适用于任意另选的年龄律或已混合标记的个体归属。
+
+从任一切口到第 $n$ 次完成的时间为 $U_n=R_0+\sum_{j=1}^{n-1}\tau_j$。
+首残余有界，故 $R_0/n\to0$；复用[完整时长极限](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification)得 $U_n/n\to m_O(z)$。
+若 $C(t)$ 为切口后已完成数，非爆炸及有限最大时长使 $C(t)\to\infty$，
+而 $U_{C(t)}\le t<U_{C(t)+1}$ 推出 $C(t)/t\to1/m_O(z)$ 几乎必然。
+这需要 $t\to\infty$；在例外外，它连隐藏初始年龄时也恢复 $z$。
+例外质量在原历元准备及 $P^{\mathrm{comp}}$ 下仍为 $24/Z$，
+在 $P^{\mathrm{Palm}}$ 下为 $(24/Z)\log2/M_\mu$，恢复结论分别作用于其补集。
+已知增益才给出 $\lambda=z/\kappa$；正负号、同绝对纵坐标的出现标签和相对权重未知时的
+$z\mapsto z+c$、$w(u)\mapsto w(u)u^{-c}$ 校准歧义仍如原历元论证。
+源保持切口没有改变原有几何、连续端点极限或最近端点反射检验的观测合同。
 
 **实际总弧钟的哪些筛选保持正性？** 在有限状态空间上取对称非负边核 $A$ 及对称正边时长 $\tau_{xy}$。对正总时长上的实函数 $f$，构造未归一化两指令核
 

@@ -413,3 +413,27 @@ D=O\big(\epsilon^{1/3}\log^{2/3}(1/\epsilon)\big).
 在 $h\le\min(\Lambda_1,\Lambda_2)<2h$ 上，截断后的速率差不超过 $C h|e^{-\Lambda_1/h}-e^{-\Lambda_2/h}|$。由该尺度区间的概率和 $G(1/h)$ 应用 Cauchy–Schwarz，再将 $O(\sqrt{\epsilon h\log(2h)})$ 对 $h\le R$ 的二倍尺度求和。余下尾部为 $O(\log R/R)$。在 $R\asymp(\log(1/\epsilon)/\epsilon)^{1/3}$ 取得平衡。为构造匹配下界，把 $[R,2R]$ 分成固定长度区间，每个区间内在两个彼此分开的固定宽度子区间之间交换相同质量。总交换质量为 $\log R/R$ 量级，速率差有固定上界，因而对所有 $c>0$，指数之差至多为 $Cce^{-cR}\le C/R$。时钟差值为 $O(\log R/R^3)$，截断后的速率差达到所述量级。
 
 对不等的正对数校准 $c,d>0$，相同边缘律的任意耦合也满足精确持续性。令 $X_i=e^{-c\Lambda_i}$、$\Phi(x)=x^{1+d/c}/(1+d/c)$。有向差值 $\mathbb E e^{-(c+d)\Lambda_1}-\mathbb E e^{-c\Lambda_1-d\Lambda_2}$ 等于严格凸散度 $\Phi(X_1)-\Phi(X_2)-\Phi'(X_2)(X_1-X_2)$ 的均值。沿速率差的第一个单位积分指数导数，可将二倍尺度估计推广到任意固定正比例 $d/c$。前述有界距离的交换构造对全部正校准量仍给出 $O(\log R/R^3)$ 的有向差值，故在同一精度下测量所有不等校准对也保持这一锐量级。
+
+### 加权合读与固定标定分布 {#ou-rh-mark-weighted-calibrations}
+
+`ARGUED` 沿用上节的同边缘耦合模型。冻结的 RH 定理 [@thm-ou-ch03-imported-rh] 给出零点在临界线上的位置。交换构造所用的固定宽度高度窗质量下界还使用 Riemann–von Mangoldt 计数。锐误差阶可以用测量差的一个加权均值取得。取二倍尺度 $h_j=2^j h_0$，其中固定的 $h_0\ge2$ 低于首个高度，记 $R=h_J$。当较小速率位于 $[h_j,2h_j)$ 时，该带对 $D$ 的贡献至多为 $C a_j\sqrt{G(1/h_j)}$，其中 $a_j=\sqrt{h_j\log(2h_j)}$。两种时钟在每次测量中共享一次抽取的标定，且抽取独立于潜在速率对。
+
+令 $w_j=a_j/\sum_{i=0}^J a_i$，只测 $\bar G_R=\sum_{j=0}^Jw_jG(1/h_j)$。加权 Cauchy–Schwarz 不等式与边缘尾界给出
+
+$$
+D\lesssim\sqrt{R\log(2R)\,\bar G_R}+\frac{\log(2R)}{R}.
+$$
+
+这组权重使分带估计的平方系数 $\sum_j a_j^2/w_j$ 最小，极值为 $(\sum_j a_j)^2=O(R\log(2R))$。若 $\bar G_R\le\epsilon$，取 $R$ 与 $(\log(1/\epsilon)/\epsilon)^{1/3}$ 同阶，即得 $D=O(\epsilon^{1/3}\log^{2/3}(1/\epsilon))$。上节在固定有界距离内交换子质量的构造对全部正标定同时成立，所以任意标定概率混合都有同阶下界。
+
+连续设计可在 $[1/(2R),1/h_0]$ 上取正比于 $c^{-3/2}$ 的密度。标定区间 $[1/(2h_j),1/h_j]$ 的质量与 $\sqrt{h_j/R}$ 同阶。在对应速率带和该标定区间内，指数报告差至少为常数乘以 $\min(1,|\Lambda_1-\Lambda_2|)/h_j$。各带的 Cauchy–Schwarz 平方系数为 $h_j\log(2h_j)/\sqrt{h_j/R}$ 阶。其和为 $O(R\log(2R))$，各标定区间除端点外互不交叠，从而得到同一估计。
+
+考察整个实验使用与 $\epsilon$ 无关的固定分布。设 $H$ 在 $[1,\infty)$ 上为正且非减，并在某个常数 $B$ 下满足 $H(2u)\le B H(u)$。记 $Q=\log(1/\epsilon)$。当加权差至多为 $\epsilon$ 时，存在固定分布使
+
+$$
+D=O\!\left(\epsilon^{1/3}Q^{2/3}H(Q)^{1/3}\right)
+$$
+
+的充要条件是 $\sum_{j\ge1}1/H(j)<\infty$。上界取固定权重 $w_j\propto1/H(j+1)$，截止于 $R$ 的平方系数之和为 $O(R\log(2R)H(\log(2R)))$。若 $R$ 为 $(Q/(\epsilon H(Q)))^{1/3}$ 阶，倍增条件给出 $\log R\sim Q/3$ 及 $H(\log R)\asymp H(Q)$。平方根项与尾部均为 $O(Q/R)$。
+
+对任一固定标定分布 $\nu$，在 $R=2^j$ 处做同一构造，得到 $D_R\gtrsim\log R/R$ 和 $\bar G_\nu\lesssim(\log R)R^{-3}I_j$，其中 $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$。对所有 $c>0$，$2^jc\le1$ 的部分由几何级数控制，超过一的部分指数衰减，所以 $I_j$ 可和。若倒数级数发散，则有子列满足 $I_jH(j)\to0$。以交换估计给出的常数取 $\epsilon_j=C(\log R)R^{-3}I_j$。写 $b=\log R$、$a=-\log I_j$、$Q_j=\log(1/\epsilon_j)$。$D_R$ 与所求上界的比的立方由常数倍 $b^2 e^a/(Q_j^2 H(Q_j))$ 从下方控制。若 $a\le b$，则 $Q_j\asymp j$，由 $I_jH(j)\to0$ 得比值发散。若 $a>b$，则 $Q_j=O(a)$，倍增条件使分母至多按多项式增长，比值仍发散。例如 $H(u)=u(\log u)^\gamma$ 在大 $u$ 时给出迭代对数因子 $[\log\log(1/\epsilon)]^{\gamma/3}$，恰当且仅当 $\gamma>1$ 才能达到相应误差界。

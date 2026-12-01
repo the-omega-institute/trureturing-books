@@ -260,7 +260,7 @@ $$
 
 从实际正零点的逆平方律抽样，固定任意有限个径向读数 $N$。在每个充分大的尺度 $A$，都可使前 $N$ 个读数精确匹配参考值，四个味均值严格入窗，并使试验接受率至少为 $c_N\log(A)/A$，其中 $c_N>0$。仅要求首个时刻时，最大接受率已渐近等于 $0.4783221172553225\log(A)/A$。在 $A=1000$ 仅匹配第一项时，最优接受率约为 $0.433\%$。
 
-在三零点味制备的三个相位附近取小弧，与有限个参考半径附近的区间逐一配对。在 RH 下，由固定频率 Landau 求和可知每个格子的先验质量都与 $\log(A)/A$ 同阶。径向读数矩阵可逆，允许微调各格概率，精确恢复全部 $N$ 个时刻。若可对第一径向亏量作条件独立二元采样并按标定的实概率接受，有限次观测也可实现这一构造。若 $A$ 与 $N$ 同时趋于无穷，即使去掉味约束，精确匹配的接受率也必为 $o(\log(A)/A)$。在正半径处，若能在这个量级保留正比例，极限分布就会受连续密度支配，而匹配所有整数时刻要求带原子的参考律。[阈值、有限矩构造与极限测度](https://github.com/the-omega-institute/trureturing-experiments/blob/163e3161a5c17e774d6f743e5dd82fef670fe641/experiments/ch39-omega-research/replay/ch39-clock-selection-throughput.md)
+在三零点味制备的三个相位附近取小弧，与有限个参考半径附近的区间逐一配对。由冻结的经典黎曼猜想定理，固定频率的兰道求和可直接用于临界线上的零点相位。由此可知每个格子的先验质量都与 $\log(A)/A$ 同阶。径向读数矩阵可逆，允许微调各格概率，精确恢复全部 $N$ 个时刻。若可对第一径向亏量作条件独立二元采样并按标定的实概率接受，有限次观测也可实现这一构造。若 $A$ 与 $N$ 同时趋于无穷，即使去掉味约束，精确匹配的接受率也必为 $o(\log(A)/A)$。在正半径处，若能在这个量级保留正比例，极限分布就会受连续密度支配，而匹配所有整数时刻要求带原子的参考律。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [阈值、有限矩构造与极限测度](https://github.com/the-omega-institute/trureturing-experiments/blob/163e3161a5c17e774d6f743e5dd82fef670fe641/experiments/ch39-omega-research/replay/ch39-clock-selection-throughput.md)
 
 ### 通过径向二元探测精确匹配两个时刻 {#ou-two-times-radial-binary-depth}
 

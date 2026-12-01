@@ -482,7 +482,7 @@ $$
 
 ## 同一原生过程的原始钟历史 {#ou-native-clock-history-identification}
 
-`ARGUED` 在[持久原生核及其后验](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)的观测合同下，有限记录、精确总体律和无限历史具有不同的识别能力。这里使用同一 $G$ 轨道 $O$、有限时长集 $T_O$、原地址重数 $c_O(t)$、正权重及固定有效标记 $z=\kappa\lambda$。完整射线与逐条原始钟都被记录；没有重复制备同一几何点，也没有重抽标记。例外集 $\mathcal E$ 的[完整分类及不变性](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)决定以下每个严格性条件。
+`ARGUED` 在[持久原生核及其后验](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail)的观测合同下，有限记录、精确总体律和无限历史具有不同的识别能力。这里使用同一 $G$ 轨道 $O$、有限时长集 $T_O$、原地址重数 $c_O(t)$、正权重及固定有效标记 $z=\kappa\lambda$。完整射线与逐条原始钟都被记录；没有重复制备同一几何点，也没有重抽标记。例外集 $\mathcal E$ 的[完整分类及不变性](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure)决定以下每个严格性条件。
 
 **有限合法记录永不确定标记。** 每个有限支持标记下，每条原合法边的概率严格正。因此任一有限合法记录在每个支持标记下都有正似然，后验 $\pi_n(\lambda)>0$。至少两个支持标记时，这否定“每条有限精确射线／原始钟记录唯一确定其持久纵坐标”这一断言。即使观察者按已经读到的历史选择停止，只要停在有限前缀，同一前缀在其他标记下也有正概率且触发相同停止决定。给定初始射线的可数个有限停止前缀遂不能给出零错误的标记证书。这个结论允许单步条件分布彼此不同；分布可辨识不等于有限随机实现已辨认。
 
@@ -535,6 +535,11 @@ $$
 $$
 
 若另假定每条时长报告误差至多为 $\delta$，样本均值误差只增至 $\varepsilon+\delta$。先将报告均值投影至区间 $m_O(I)$ 再反演，均值定理给出 $z$ 误差至多 $(\varepsilon+\delta)/c_I$，$\lambda$ 误差再除以已知 $\kappa$。这些界要求真实 $z\in I$、相对权重已标定及已声明的时长误差合同。它们不控制守卫边界附近的带噪射线重建；$z\to\infty$ 时方差趋零，上述反演常数没有全谱统一下界。
+
+<a id="ou-native-censored-epoch-filter"></a>
+
+**未完成指令的年龄删失。** [完整滤波与识别论证](appendix-h-native-reflection-and-elapsed-time.md#ou-native-censored-epoch-filter-detail)
+将上述历元后验延至源保持切口，分别处理已观测年龄、隐藏平稳年龄、有限记录与无限流逝时间。
 
 原始钟历史考察的是同一随机路径上的持久谱标记。接下来改用同一标定输入的独立副本和已知续接词，辨认未知门作用。
 
