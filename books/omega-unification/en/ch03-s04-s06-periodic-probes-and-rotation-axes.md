@@ -142,6 +142,191 @@ The sectorwise error constant may grow with $\ell$. Bounded convergence applies 
 
 If a new spin is drawn for every pair and the independent scalar pair returns are multiplied, the two visibilities are instead $B_{\rm T}(\theta)^m$ and $B(\theta)^m$. On the scale $m|\theta|\log(1/|\theta|)\to\lambda$ these tend to $\exp[-\lambda A_{\rm P}\kappa(1+2\sqrt2)/12]$ and $\exp[-\lambda A_{\rm P}\kappa/3]$. Keeping one spin for the full run gives limit one on this finer scale because $m\theta^2\to0$. The comparison specifies both the distribution of frame orientations and the point at which the arithmetic sector is refreshed.
 
+### What rotation information can five fixed directions recover? {#periodic-ou-five-fixed-angular-probes}
+
+`MODEL` An instrument prepares labelled unit directions $t$ in a common frame and retains only the spherical angle $\alpha_t$ between the two final directions for each route comparison. For a relative rotation with principal angle $\delta\in[0,\pi]$ and unit axis $n$, put $p=\sin(\delta/2)n$. The axial component stays fixed. The perpendicular component sweeps a chord equal to its length times $2\sin(\delta/2)$. Hence $h_t=\sin^2(\alpha_t/2)=\|p\|^2-(p\cdot t)^2$. A rotation and its inverse give the same readings, leaving the global sign of $p$ unobservable. With fixed directions this is real phase retrieval from lengths of orthogonal projections in three dimensions. [Edidin on phase retrieval by projections, §5](https://arxiv.org/pdf/1506.00674#page=9)
+
+`ARGUED` For unknown principal angle, five fixed directions are the minimum for recovering every $p$ up to sign. Begin with the four cube diagonals $(\pm1,\pm1,\pm1)/\sqrt3$ whose sign product is positive. For two candidate inputs $p,q$, let $D=pp^\mathsf T-qq^\mathsf T$. Equality of their four readings gives $\operatorname{tr}D-t^\mathsf TDt=0$. Summing gives $\operatorname{tr}D=0$. Multiplying by each pair of coordinate signs before summing shows that all three off-diagonal entries vanish. Write $w_i$ for the squared coordinates of a fifth direction $a$. Its reading adds $\sum_iw_iD_{ii}=0$. If the weights are distinct, the diagonal of $D$ is proportional to $(w_2-w_3,w_3-w_1,w_1-w_2)$. This vector has three nonzero entries, whereas the difference of two rank-one matrices has rank at most two. Thus $D=0$. Conversely, if $w_i=w_j$, rotations through the same angle about coordinate axes $i$ and $j$ give the same five readings. At a fixed nonzero principal angle the fifth reading separates coordinate axes $i,j$ by $\sin^2(\delta/2)|w_i-w_j|$. To maximize the smallest separation over these axis pairs, sort the weights in ascending order. If both successive gaps are at least $b$, their sum constraint gives $1=\sum_iw_i\ge3b$. The choice $(0,1/3,2/3)$ attains $b=1/3$.
+
+Any four fixed directions admit a pair of indistinguishable inputs. The real symmetric three-by-three matrices form a six-dimensional space, so the common kernel of four linear readings has dimension at least two. On the unit circle in a two-dimensional kernel plane, the determinant takes opposite values at antipodes and therefore vanishes at some nonzero $D$. If at least two directions are nonparallel, $\sum_t(I-tt^\mathsf T)$ is positive definite. A nonzero kernel element cannot be positive or negative semidefinite. The singular $D$ therefore has one positive and one negative eigenvalue, giving a factorization $pp^\mathsf T-qq^\mathsf T$. Scaling both vectors to have norms at most one yields two realizable rotations distinct even up to inversion. If all directions are parallel, every rotation about their common line has the same readings as the identity.
+
+`MODEL` What geometric information survives if the apparatus reads each of the five directions through the phases of paired zeta zeros? The terminal chord for label $t_i$ is $q_i=2\sin(\alpha_i/2)=2\|p\|\sqrt{1-(n\cdot t_i)^2}$. Introduce a common instrument gain $g>0$ and a delay control $\lambda>0$. Suppose the apparatus maps the chord to the delay $g\lambda q_i$ and records the loss $Y_i(\lambda)=1-\Re F(g\lambda q_i)$ from the full centered Poisson preparation of signed zero ordinates. The frozen critical-line theorem supplies classical RH. The spectral weights, the coupling from chord to delay, and the shared gain specify the instrument. [Frozen declaration](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Short-delay formula for signed ordinates](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+The short-delay formula gives $1-\Re F(x)=C|x|[\log(1/|x|)+B]+O(x^2\log^2(1/|x|))$, with $C=A_{\rm P}/2>0$ and $B=1-\gamma_{\rm E}-\log(2\pi)$. Let $Y_0$ be a reference reading for a known chord $q_0>0$ at the same gain. For $q_i>0$ put $L=\log(1/\lambda)$. As $\lambda\downarrow0$,
+$$
+\frac{Y_i}{Y_0}=\frac{q_i}{q_0}
+\left[1+\frac{\log(q_0/q_i)}{L+B-\log(gq_0)}+O(\lambda L)\right].
+$$
+Substitute the cusp expansions in numerator and denominator, whose leading term is $Cg\lambda q_0L$ for the reference. If $q_i=0$, its loss is identically zero. The limiting ratios from a scan with a reference recover all five chords. Without a reference, take any nonzero rotation and normalize the four tetrahedral $Y_i^2$ by their sum. Their limits are $3[1-(n\cdot t_i)^2]/8$, recovering the set of unoriented axes compatible with the four directions. Choose the fifth direction with pairwise distinct squared coordinates as above. Normalizing its squared loss by the same sum selects a single axis line. With unknown overall gain, scaling $p$ by $k>0$ and dividing $g$ by $k$ leaves every point on every scan unchanged provided $k\|p\|\le1$. Thus the ambiguity in the absolute angle persists at every delay. For the [native direct-arc and right-corner example](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-small-native-latitude-trace), the ratio of the $(+++)$ and $(-+-)$ spectral losses tends to $\sqrt{117/37}$.
+
+`ARGUED` The five readings also give an inverse error bound on the entire unit ball. Fix $a=(0,1,\sqrt2)/\sqrt3$ and write $\mathcal A(D)_t=\langle I-tt^\mathsf T,D\rangle_{\!F}$ for the entrywise matrix inner product. Measure the five errors in $h_t$ by their Euclidean norm. The unit matrix vector $K=\operatorname{diag}(-1,2,-1)/\sqrt6$ spans the kernel. The row Gram entries are $1+(t_i\cdot t_j)^2$. Its tetrahedral block has diagonal $2$ and off-diagonal $10/9$. Combine the first four rows into their normalized sum and three orthogonal sign contrasts. Only the $yz$ contrast couples to the fifth row. In the sum, $yz$, and fifth coordinates the remaining block is
+$$
+\begin{pmatrix}16/3&0&8/3\\0&8/9&4\sqrt2/9\\8/3&4\sqrt2/9&2\end{pmatrix}.
+$$
+The other two eigenvalues are $8/9$. Subtracting $I/9$ from the displayed block gives successive leading minors $47/9,329/81,19/243$, all positive. Thus $\mathcal A$ retains at least one third of the input norm on the orthogonal complement of its kernel.
+
+Two actual rotations give $D=pp^\mathsf T-qq^\mathsf T$ of rank at most two. Choose a unit $v$ with $Dv=0$ and put $P=I-vv^\mathsf T$. Then $|\langle D,K\rangle_{\!F}|=|\langle D,KP\rangle_{\!F}|\le\|D\|_F\sqrt{1-\|Kv\|^2}\le\sqrt{5/6}\|D\|_F$. This gives the observable bound
+$$
+\|pp^\mathsf T-qq^\mathsf T\|_F\le3\sqrt6\,\|h(p)-h(q)\|_2 .
+$$
+Put $e=\min(\|p-q\|,\|p+q\|)$. With $a_0=\|p\|$, $b_0=\|q\|$ and $c=|p\cdot q|$, expansion gives $2\|D\|_F^2-e^4=(a_0^2-b_0^2)^2+4c\,e^2\ge0$. If $a_0,b_0\ge\rho>0$, then $\|D\|_F^2=(a_0-b_0)^2(a_0+b_0)^2+2(a_0b_0-c)(a_0b_0+c)\ge\rho^2e^2$. The unoriented vector thus has a linear error bound away from the identity. Taking $q=0$ and sending $p$ to zero on a fixed ray makes every reading proportional to $\|p\|^2$, proving sharpness of the square-root exponent on the full ball. The noise units here are those of the reported squared half-angle sines.
+
+`ARGUED` Restrict the instrument to ordinates $|\gamma|\le T$ and renormalize their weights. The same paths now give a different short-delay ratio. Require positive retained mass with $\mu_2=\mathbb E_T\gamma^2>0$ and put $\mu_4=\mathbb E_T\gamma^4$, $x_i=g\lambda q_i$, and $U_i=\mu_2x_i^2/2$. For $Y_i^{(T)}=\mathbb E_T(1-\cos(x_i\gamma))$, the quadratic and quartic cosine bounds give
+$$
+U_i-\mu_4x_i^4/24\ \le\ Y_i^{(T)}\ \le\ U_i .
+$$
+For $q_i,q_0>0$ set $b_j=x_j^2\mu_4/(12\mu_2)\le (Tx_j)^2/12$. If $b_0<1$, then
+$$
+1-b_i\le \frac{Y_i^{(T)}/Y_0^{(T)}}{(q_i/q_0)^2}\le\frac1{1-b_0}.
+$$
+For example, if $Tg\lambda q_j\le1/2$ on both channels, the displayed ratio lies in $[47/48,48/47]$. This bound uses only the bandwidth and the common gain. Along a scan with $\lambda T\to0$, $Y_i^{(T)}/Y_0^{(T)}$ tends to the squared chord ratio. In this regime normalizing the four raw tetrahedral losses by their sum recovers the normalized directional readings above.
+
+Sending $T$ to infinity first, at fixed delay, gives convergence of the conditional expectations of the bounded cosine to the full-spectrum readings. Then shortening the delay gives the limit $q_i/q_0$. Shortening the delay first at fixed finite bandwidth and then increasing the bandwidth gives $(q_i/q_0)^2$. For the native right-corner example the two ordered limits are $\sqrt{117/37}$ and $117/37$, respectively. In both comparisons the paths and their transports stay fixed. The difference comes from how many zero ordinates the instrument retains as the delay shrinks.
+
+`ARGUED` For a bandwidth satisfying $\lambda T\to\tau\in(0,\infty)$, let $b=gq_0\tau$ and $r=q_i/q_0>0$. The centered Poisson preparation gives
+$$
+\lim\frac{Y_i^{(T)}}{Y_0^{(T)}}=r\,\frac{J(rb)}{J(b)},\qquad
+J(b)=\frac2\pi\int_0^b\frac{1-\cos u}{u^2}\,du.
+$$
+After pairing with multiplicity, the weight at each positive ordinate $\gamma$ is proportional to $1/(a^2+\gamma^2)$ for fixed $a>0$. Put $s=g\lambda q_j$. Replacing this factor by $1/\gamma^2$ in the unnormalized deficit incurs $O(s^2)$, using $1-\cos(s\gamma)\le s^2\gamma^2/2$ and $\sum_{\gamma>0}1/\gamma^2<\infty$. For the remaining sum use the smooth zero-count density $\log(t/(2\pi))/(2\pi)$. When $sT$ tends to a positive finite limit, integrating the counting remainder $O(\log(2+t))$ by parts gives an error $O(s^2\log(1/s))$. Indeed the kernel is $s^2 f(st)$ with $f(u)=(1-\cos u)/u^2$ and bounded derivative on the relevant compact interval. Substituting $u=st$ in the smooth integral gives the leading term $s\log(1/s)J(sT)/4$ with remainder $O(s)$. The common weight and normalization factors cancel in the ratio. The limits $J(b)\sim b/\pi$ at zero and $J(\infty)=1$ give the two endpoint ratios above. [Derivation of the bandwidth integral](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-tent-cusp-route-sampling)
+
+This ratio can change direction as bandwidth increases, even for fixed paths. For $r=\sqrt{117/37}>1$, $J'(2\pi)=0$ and $J'(2\pi r)>0$, giving a positive derivative of the ratio at $b=2\pi$. Yet its limits at zero and infinity are $r^2>r$. Hence one positive directional ratio can correspond to different effective bandwidths.
+
+`CERT` Using $J(b)=(2/\pi)[\operatorname{Si}(b)-(1-\cos b)/b]$, interval arithmetic at $2\pi-0.1,2\pi,2\pi+0.1,4\pi$ gives the respective enclosures $(1.86553,1.86555)$, $(1.86718,1.86720)$, $(1.86847,1.86849)$, $(1.81924,1.81927)$. In particular the ratio $1.866$ admits a bandwidth parameter in each of $(2\pi-0.1,2\pi)$ and $(2\pi+0.1,4\pi)$.
+
+`MODEL` A calibrated reference turn can resolve the sense once the axis line has been recovered. Write the two transports as $R_1,R_2$ and the relative rotation in the input frame as $Q=R_1^{-1}R_2$. Apply a known rotation $U$ to the labelled input directions on the second route before departure, with directed axis $u$ and angle $\theta$. The relative rotation becomes $QU$. Applying the same rotation at the common endpoint of both routes leaves the relative rotation equal to $Q$. The instrument thus requires an extra operation on one arm.
+
+`ARGUED` Compare the candidates $QU$ and $Q^{-1}U$. The four tetrahedral readings give $B=1-3\sum_i h_i/8$, the squared cosine of the corresponding principal half-angle. Representatives of the two candidate rotations are $(\cos(\delta/2),\pm\sin(\delta/2)n)$. Multiplying by the reference rotor and squaring the scalar part gives
+$$
+B_+-B_-=-\sin\theta\,\sin\delta\,(n\cdot u).
+$$
+For $0<\delta<\pi$ and $\sin\theta\ne0$, choose the coordinate axis with the largest absolute projection onto the recovered line. A single reference operation then gives $|B_+-B_-|\ge|\sin\theta\sin\delta|/\sqrt3$. The quarter turn $\theta=\pi/2$ maximizes the gap. If reference axes must be chosen in advance, three linearly independent axes with quarter turns cover every non-self-inverse rotation. If only the scalar score B is retained for each reference operation, any two fixed reference axes leave opposite rotation senses indistinguishable for rotations about their common perpendicular. For the right-corner example set $\delta=2\arctan(1/5)$, $n=(-1,8,-4)/9$, $u=(0,1,0)$ and $\theta=\pi/2$. The two scores are $1369/4212$ and $2809/4212$, giving an absolute gap of $40/117$.
+
+`ARGUED` Which five directions suffice if the instrument uses only the three coordinate axes and the four tetrahedral directions of §38.18? Reversing the prepared unit vector $t$ preserves the reading, so seven lines account for all sign choices. Use $h_t=\|p\|^2-(p\cdot t)^2$ as above to compare the two frame transports. Among the $\binom75=21$ choices, precisely $12$ recover every $p$ up to sign. They are the sets with two coordinate axes and three tetrahedral directions.
+
+Classify the sets by the number of coordinate axes. With one coordinate axis and all four diagonals, rotations through the same angle about the other two axes remain indistinguishable. With three coordinate axes and two diagonals, equality of the three coordinate readings forces the diagonal of the candidate outer-product difference $D$ to vanish. Write $(u,v,w)=(D_{12},D_{13},D_{23})$. Each diagonal adds one equation with coefficients $(s_xs_y,s_xs_z,s_ys_z)$. Two distinct sign rows agree in one position and oppose in the other two. Their common nullspace has zero in the first position of agreement and allows two nonzero entries of equal or opposite signs in the other positions. The resulting $D$ has $\det D=2uvw=0$ and is nonzero with trace zero. Its positive and negative eigenvalues supply a pair of distinct inputs, which can be scaled into the unit ball.
+
+For the remaining sets, coordinate permutations and coordinate sign changes reduce the choice to axes $x,y$ and omission of the $(+++)$ direction. The sign changes can have positive sign product and preserve the tetrahedral set. With $T=\operatorname{tr}D$, the first two readings force diagonal entries $(T,T,-T)$. The three retained diagonals then force all three off-diagonal entries to equal $-T$. This leaves only
+$$
+D=T\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&-1\end{pmatrix}.
+$$
+The constant matrix has determinant $-4$. An outer-product difference has rank at most two, forcing $T=0$ and recovering a unique input up to sign. The count refers to the seven lines available to the instrument when preparing and reading directions in a common frame.
+
+### How does a spectral clock record a right-angle junction? {#periodic-ou-spectral-clock-corners}
+
+`MODEL` The spectral reading gives a direct test of additivity for one direct traverse and two orthogonal legs. Let two short arcs of lengths $a,b$ meet at a right angle on the unit sphere, and let their direct shortcut have length $c$, with all three lengths in the acute range. Spherical Pythagoras gives $\cos c=\cos a\cos b$, so the geometric clock $-K\log\cos c$ equals the sum of the two leg times exactly. Now let an observation use the endpoint chord $2\sin(a/2)$ of each recorded leg times a fixed gain $g>0$ as the zero-spectrum delay. For two observations add the separate losses. Write $u=4\sin^2(a/2)$ and $v=4\sin^2(b/2)$. The squared chord of the direct leg is exactly $u+v-uv/2$.
+
+At a fixed finite band $T$, put $f(x)=\mathbb E_T[1-\cos(g\gamma\sqrt x)]$ and require positive second moment $\mu_2$. If $gT\sqrt{u+v}\le\pi/2$, then $f$ is concave on $[0,u+v]$ and $f'(x)\ge\mu_2g^2/\pi$. Indeed $f'(x)=(g^2/2)\mathbb E_T[\gamma^2\operatorname{sinc}(g\gamma\sqrt x)]$, and on the relevant nonnegative interval the sinc function decreases from one and is at least $2/\pi$. Concavity and $f(0)=0$ give $f(u)+f(v)\ge f(u+v)$. The derivative bound then yields
+$$
+f(u)+f(v)-f(u+v-uv/2)\ \ge\ \mu_2g^2uv/(2\pi).
+$$
+More precisely the left side equals $(\mu_2g^2/4+\mu_4g^4/12)uv+O_{T,g}(uv(u+v))$. Substitute $f(x)=\mu_2g^2x/2-\mu_4g^4x^2/24+O(x^3)$ for the leading terms. Finite bandwidth makes $f$ analytic at zero. The difference vanishes when either variable is zero, so its remainder of total degree at least three contains a factor $uv$. Thus the losses for the two recording protocols differ for positive short arcs.
+
+Now shrink equal legs $a=b$ to zero. With fixed finite bandwidth the direct loss divided by the sum of the equal-leg losses tends to one. In the full centered Poisson preparation of paired zeros the leading loss is proportional to chord length times the logarithm of its reciprocal, and the same ratio tends to $1/\sqrt2$. The two calculations use the same endpoints and logarithmic elapsed time and take frozen classical RH as the spectral input. The bandwidth and the choice to record losses separately on each leg specify the additivity being tested.
+
+`ARGUED` The finite-band spectral loss admits a calibrated clock that adds exactly. Suppose the retained spectral weights and gain $g$ are known, and take $0<X<2$ with $gT\sqrt X\le\pi/2$. Restrict the squared chord to $0\le x\le X$. The sinc derivative above gives $\mu_2g^2/\pi\le f'(x)\le\mu_2g^2/2$, so a single loss $z=f(x)$ determines $x$. Write $x\oplus y=x+y-xy/2$. If a continuous scale $H$ is required to satisfy $H(f(x\oplus y))=H(f(x))+H(f(y))$ on every admissible orthogonal concatenation, its form on the entire reading interval must be
+$$
+H(z)=-K\log\!\left(1-\frac{f^{-1}(z)}2\right).
+$$
+Indeed $1-(x\oplus y)/2=(1-x/2)(1-y/2)$. In the variable $t=-\log(1-x/2)$, the requirement is the continuous additive equation on a bounded interval. Divide the interval into equal parts and use density of the rationals to obtain $Kt$ throughout. Assigning a positive time to any nonzero reference arc fixes $K>0$.
+
+The derivative also bounds the effect of calibration on errors. At $z=f(x)$ one has $H'(z)=K/[(2-x)f'(x)]$, bounded below by $K/(\mu_2g^2)$ and above by $L_H=\pi K/[\mu_2g^2(2-X)]$. Suppose the three raw readings for the shortcut and two legs have absolute error at most $\epsilon$ each. Clip each reading to $[0,f(X)]$ before changing scale. The resulting discrepancy between the direct time and the sum of the two leg times is at most $3L_H\epsilon$ whenever $x,y,x\oplus y$ are in the calibrated interval. This gives separate calculations of the strict difference between raw losses, the exact calibrated time, and the discrepancy permitted by noise in the same model.
+
+`ARGUED` The calibrated time difference can also measure departure from a right corner. Suppose the two positive leg lengths $a,b$ are known independently and all edges lie in the acute calibration range. Let $\theta$ be the interior angle at the junction between the outgoing tangents to the start and end. The spherical cosine law gives $\cos c=\cos a\cos b+\sin a\sin b\cos\theta$. Therefore the three-clock discrepancy $\Delta=T(a)+T(b)-T(c)$ satisfies
+$$
+\Delta=K\log(1+\tan a\tan b\cos\theta),\qquad
+\cos\theta=\frac{e^{\Delta/K}-1}{\tan a\tan b}.
+$$
+In this noiseless model time is additive exactly at a right interior angle. If the three raw spectral losses each have absolute error at most $\epsilon$ and the measured calibrated discrepancy is zero, the preceding bound gives $|\Delta|\le E=3L_H\epsilon$. Hence $\cos\theta$ lies in $[(e^{-E/K}-1)/P,(e^{E/K}-1)/P]\cap[-1,1]$, where $P=\tan a\tan b$.
+
+Hold the gain, bandwidth and scale fixed and shrink equal legs $a=b=h$ to zero. Then $\epsilon=o(h^2)$ suffices to infer $\theta\to\pi/2$ from compatible clock readings. There is a matching obstruction. Compare two preparations with these same known leg lengths whose corner cosines are zero and a fixed small $d>0$. Their two separate leg readings agree. By the cosine law, the two direct squared chords differ by $2d\sin^2h$. Hence the raw direct losses differ by at most $\mu_2g^2d\sin^2h$. If $\epsilon\ge ch^2$ along a subsequence for some $c>0$, choose $0<d<\min(1,2c/(\mu_2g^2))$. The two direct loss intervals overlap, and their midpoint can serve as a common direct reading. All three noisy readings can therefore agree exactly. The identifiability bound uses an absolute error allowance that can vary independently for each reading.
+
+`ARGUED` With the full paired spectrum, a ratio of raw readings on equal short legs estimates the corner angle without absolute gain calibration. Let $a=b=h$ and $d=\cos\theta\in[-1,1]$. The cosine law gives direct chord $q_c=\sin h\sqrt{2(1-d)}$ and single-leg chord $q_a=2\sin(h/2)$. Use a common fixed positive gain $g$. Put $s=g\sin h$ and $L=\log(1/s)$. The centered Poisson short-delay expansion gives $[1-\Re F(sv)]/(CsL)=v+O(1/L)$ uniformly for $0\le v\le2$. This includes $v=0$, since $v\log v$ extends continuously there and stays bounded on the interval. The two channels have $v=\sqrt{2(1-d)}$ and $v=1/\cos(h/2)$, respectively. Their losses satisfy
+$$
+Y_c/Y_a=\sqrt{2(1-d)}+O(1/L+h^2)
+$$
+uniformly over all corner angles. Suppose each raw loss has absolute error at most $\epsilon=o(h\log(1/h))$. The measured denominator is eventually positive. Clip the measured ratio to $[0,2]$ to obtain $r$. Then $1-r^2/2$ estimates the corner cosine with error $O(1/L+h^2+\epsilon/(hL))$. This uses the same gain on both channels even when its value is unknown.
+
+The noise order is necessary for uniform distinction of right corners from fixed alternatives. With the spectrum and gain held fixed, compare a right angle and a small positive fixed cosine $d$. The leg readings agree. Dividing the difference of the direct losses by $h\log(1/h)$ gives the limit $Cg[\sqrt{2(1-d)}-\sqrt2]$. If $\epsilon\ge c h\log(1/h)$ along a subsequence for some $c>0$, choose $d>0$ small enough that this constant has magnitude below $2c$. The two angles then admit identical noisy readings on that subsequence. Under independently bounded channel errors, the right-angle resolution scale is therefore $h\log(1/h)$ for the full spectrum and $h^2$ at fixed finite bandwidth.
+
+`ARGUED` The full spectrum also admits an exactly additive clock near the cusp, before the first prime-power position. Fix centered Poisson width $\eta>0$ with normalization $Z$, and write $D(s)=1-F_\eta(s)$ and $C=\eta/(2Z)$. There are no prime-power atoms on $0<s<\log2$. Restricting the [positive-delay explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) to this open interval gives the classical differential equation
+$$
+D''(s)=-\eta^2F_\eta(s)+\frac{\eta}{Z}\left[2\cosh(s/2)-\frac{e^{-s/2}}{1-e^{-2s}}\right]=-\frac{C}{s}+O(1).
+$$
+Here $|F_\eta|\le1$ and the background term is $e^{s/2}/(2\sinh s)=1/(2s)+O(1)$. Hence $D'(s)-C\log(1/s)$ has a finite right-hand limit at zero and differs from it by $O(s)$. Integrating with $D(0)=0$ and comparing the coefficient with the zero-count cusp expansion gives $D'(s)=C[\log(1/s)+B-1]+O(s)$. Thus some $s_*$ in $(0,\log2)$ makes $D$ strictly increasing on $[0,s_*]$. The differential equation is used on positive delays, with a logarithmically divergent derivative at zero.
+
+For a known gain $g>0$, a full-spectrum loss $z=D(g\sqrt x)$ now determines the squared chord on the range $x<2$ and $g\sqrt x\le s_*$. A positive time unit $K$ fixes the continuous scale that adds exactly under orthogonal concatenation. Here it is
+$$
+H(z)=-K\log\!\left(1-\frac{(D^{-1}(z))^2}{2g^2}\right),\qquad
+H(z)\sim\frac{Kz^2}{2g^2 C^2\log^2(1/z)}\quad(z\downarrow0).
+$$
+Indeed $z\sim Cs\log(1/s)$ implies $\log(1/z)/\log(1/s)\to1$ and then $D^{-1}(z)\sim z/[C\log(1/z)]$. Differentiating at positive losses gives $H'(z)\sim Kz/[g^2C^2\log^2(1/z)]$. Thus the local slope of the calibrated clock in raw loss units tends to zero at a rate fixed by this spectral preparation.
+
+`CERT` For $\eta=1/2$ one can certify a calibration interval with explicit endpoints. Here $2Z=2+\gamma_{\rm E}-\log(4\pi)$. For $0<s\le1/8<\log2$, use $\sinh s\ge s$ and the exponential mean value theorem to obtain
+$$
+\frac{e^{s/2}}{2\sinh s}-\frac{1}{2s}
+\le \frac{e^{s/2}-1}{2s}\le \frac{e^{1/16}}4 .
+$$
+Substitution in the positive-delay differential equation and $|F|\le1$ give $D''(s)+C/s\ge M=(2-e^{1/16}/4)/(2Z)-1/4$. Integrating from the known derivative constant at zero yields
+$$
+D'(s)\ge C[\log(1/s)-\gamma_{\rm E}-\log(2\pi)]+Ms .
+$$
+Since $M<8C$, the right side decreases on the entire interval. Evaluating its lower endpoint in value at $s=1/8$ with $200$-bit interval arithmetic gives $1.02758<m<1.02759$ for this lower bound $m$. In units with $g=K=1$, the calibration reaches time $\log(128/127)$. The identity $H'(D(s))=s/[(1-s^2/2)D'(s)]$ gives $0\le H'<16/(127\times1.02758)<0.12261$, with a one-sided derivative at zero. Thus on the actual reading interval $[0,D(1/8)]$, an absolute raw-loss error of $0.001$ gives calibrated time error at most $0.00012261$, including readings first clipped to that interval.
+
+`CERT` At width $\eta=1/2$, how far from zero can a single full-spectrum loss determine the delay? Put $x=e^s$ and let $\gamma_{\rm E}$ denote Euler's constant. On $0<s<\log 2$ one has $ZF(s)=E(x)/(4\sqrt x)$, where
+$$
+E(x)=(x-1)\log(x-1)-(x+1)\log(x+1)-2(x-1)\log x+2x(1+\gamma_{\rm E})+2-2\log(2\pi).
+$$
+This expression can be checked directly. For $G=E(e^s)/(4e^{s/2})$ it gives $G''-G/4=-\cosh(s/2)+e^{s/2}/(4\sinh s)$, with $G(0+)=Z$ and $G'(s)=(\log s+\gamma_{\rm E}+\log(2\pi))/4+o(1)$. Two solutions with these data differ by a linear combination of $e^{s/2}$ and $e^{-s/2}$ with zero value and slope at the origin, so they coincide.
+
+To count every turn, write the equation for $y=D'$ as $y''-\eta^2y=(\eta/Z)B'(s)$ with $B=2\cosh(s/2)-e^{s/2}/(2\sinh s)$. Between successive logarithms of prime powers $B'>0$, since $\coth s>1/2$. Set $h=e^{-\eta s}y$. Then $(e^{2\eta s}h')'>0$, and Rolle's theorem gives at most two distinct zeros of $y$ in each such interval, including the interval before the first prime. Evaluating the expression above at rational decimal endpoints in $200$-bit interval arithmetic gives signs $+,-$ for $D'$ at the ends of $(0.15256548578,0.15256548581)$ and $-,+$ at the ends of $(0.46403133169,0.46403133172)$. These intervals therefore contain the only local maximum $s_1$ and local minimum $s_2$ in the open interval. Their losses satisfy $1.20888<D(s_1)<1.20889$ and $0.85845<D(s_2)<0.85846$.
+
+The maximal interval of strict increase starting at zero is $[0,s_1]$. Over the entire $[0,\log 2]$ the same reading $D=1$ occurs at exactly three delays, in $(0.06377,0.06378)$, $(0.31518,0.31519)$ and $(0.58885,0.58886)$. Substitution in $E$ gives opposite signs for $D-1$ at each pair of endpoints. At known gain $g$ these delays represent three distinct arc lengths whenever all three lie in the instrument's range. The timing information in a single loss reading depends on the observation interval.
+
+`ARGUED` Does the threefold ambiguity of a single spectral loss allow a direct route and two orthogonal legs to have equal raw clock readings? Keep the half-width full spectrum and let $u\ge v>0$ be the chord delays of the two acute spherical legs at one common gain $g$. Write $w$ for the direct chord delay and $L=\log2$. If $w\le L$, the separately recorded leg losses satisfy the uniform bound
+$$
+D(u)+D(v)-D(w)>0.49\,v.
+$$
+Indeed $w^2=u^2+v^2-u^2v^2/(2g^2)$, and acuteness gives $u\le w\le\sqrt{u^2+v^2}$. In particular $w-u\le(\sqrt2-1)v$.
+
+For $u\le1/8$, all three delays lie below $0.18$. On this interval $D''=-F/4+B/(2Z)<0$, using $|F|\le1$ and $B(s)\le B(0.18)<-Z/2$. Concavity from $D(0)=0$ gives $D(u)+D(v)\ge(u+v)D(w)/w$ and $D(w)/w\ge D(0.18)/0.18$. The gap exceeds $3.89v$ by substitution. For $v\le1/8\le u$, the slope $y=D'$ is less than $5$ on $[1/8,L)$. Both endpoint slopes, using the left slope at $L$, are below $5$, and a positive interior maximum would contradict $y''-y/4=B'/(2Z)>0$. Thus the gap is at least $[8D(1/8)-5(\sqrt2-1)]v>7.48v$. Finally, for $v\ge1/8$ the two turns and the endpoint bounds give $0.85845<D(t)<1.37523$ throughout $[1/8,L]$. The gap exceeds $2(0.85845)-1.37523>0.49L\ge0.49v$.
+
+In the same geometry the logarithmic time adds exactly. The bound applies when the detector records one raw loss on each leg and adds them. If all three losses have absolute errors at most $\epsilon$, even the sign of the measured excess is guaranteed when $3\epsilon\le0.49v$. A leg of zero delay gives exact equality.
+
+`ARGUED` A native gate family puts three observables on the same shrinking right triangle. Use the [bilateral half-turn words on the spinor sphere](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner), starting at $q_t=(1+ti+tj+t^2k)/(1+t^2)$ for $0<t<1$. Each leg has length $\ell=2\arctan t$ and the shortcut has length $d=\arccos(\cos^2\ell)$. The paths share endpoints and logarithmic time. For the orientation and reference Hopf connection specified there, the loop integral is $J=-\ell\cos\ell+d/\sqrt{1+\cos^2\ell}=(2/3)\ell^3+O(\ell^5)$. Define the excess of separately recorded spectral losses by $\Delta=2D(u)-D(w)$ with $u=2g\sin(\ell/2)$ and $w=\sqrt2g\sin\ell$ at fixed common gain $g>0$. The full-spectrum cusp gives $\Delta\sim Cg(2-\sqrt2)\ell\log(1/\ell)$. Eliminating the arc length yields
+$$
+\lim_{t\downarrow0}\frac{\Delta}{|J|^{1/3}\log(1/|J|)}
+=\frac{Cg(2-\sqrt2)}{3}\left(\frac32\right)^{1/3}.
+$$
+This compares the signed connection integral and the spectral loss at that specified preparation and orientation. The factor $1/3$ comes from $\log(1/|J|)\sim3\log(1/\ell)$.
+
+`CERT` At $t=g=1/2$ the two delays are $u=1/\sqrt5$ and $w=\sqrt8/5$, both below $\log2$. Substitution in the elementary half-width solution with $200$-bit interval arithmetic gives $0.77091<\Delta<0.77092$, $-0.26170<D'(u)<-0.26169$ and $1.89257<D'(w)<1.89258$. Here $0.47478<J<0.47479$ and the common logarithmic time is $K\log(25/9)$. As $t$ increases locally at fixed gain both delays increase, since $\ell$ increases in the acute range. Each separate leg reading therefore decreases while the direct reading increases. The same prescribed motion admits these opposite slopes in the stated detector model.
+
+`ARGUED` The prime contribution can also be read at finite delay from a finite arithmetic sum. Keep $\eta=1/2$, $x=e^s>1$. Continue the elementary expression $G_0(s)=E(e^s)/(4e^{s/2})$ above to all $s>0$. It solves the smooth part of the differential equation throughout the positive half-line. At $s=\log n$ the [positive-delay explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives $ZF$ a slope jump of $\Lambda(n)/(2\sqrt n)$. The response to each jump vanishes up to its position and solves the homogeneous equation afterwards. Consequently
+$$
+ZF(s)-G_0(s)=\sum_{2\le n\le x}\frac{\Lambda(n)}{\sqrt n}\sinh\!\left(\frac{s-\log n}{2}\right)
+=\frac{1}{2\sqrt x}\sum_{2\le n\le x}\Lambda(n)(x/n-1).
+$$
+At each prime power the incoming summand starts at zero. On compact delay intervals the sum is finite. Subtracting the sum cancels every slope jump. Put $c_0=1-\gamma_{\rm E}-\log(2\pi)$. Both $ZF(s)$ and $G_0(s)$ have expansion $Z+(s/4)\log s-c_0s/4+o(s)$ at zero. The remaining homogeneous solution is $o(s)$ there, so both its coefficients vanish. This also bounds inversion on each interval between logarithms of consecutive prime powers. Four delays at one level would force at least three distinct zeros of $D'$ by Rolle's theorem, exceeding the two-zero bound above.
+
+Let $\psi(x)=\sum_{n\le x}\Lambda(n)$, with the value just after each jump. The rescaled difference $R(x)=2[ZF(\log x)-G_0(\log x)]/\sqrt x$ equals $\int_1^x\psi(t)t^{-2}\,dt$, since the integral of each summand begins at $n$. Thus $R$ is continuous and nondecreasing and $x^2R'_+(x)=\psi(x)$ for every $x>1$, including prime powers. The averaging that smooths the prime staircase is explicit, as is the one-sided derivative that recovers its jumps.
+
+For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
+
+`CERT` The positive excess before the first prime can change sign when the gain is increased. Keep the same two native half-turn words and fix the rational input $t=5/6$. Now $\cos\ell=11/61$, the leg delay is $u=10g/\sqrt{61}$ and the direct delay is $ku$ with $k=\sqrt{72/61}$. The paths, their logarithmic times, and their reference Hopf transport all stay fixed as the detector gain $g$ varies. In particular the signed integral above satisfies $1.26329<J<1.26330$ throughout.
+
+Write $A(u)=2D(u)-D(ku)$. Substituting the finite prime sum at width $1/2$ with $200$-bit interval arithmetic gives
+$$
+0.07530<A(1.78)<0.07532,\quad
+-0.01437<A(1.79)<-0.01435,\quad
+0.05358<A(1.80)<0.05360.
+$$
+The leg sum involves $n=2,3,4,5$ throughout. The direct sum acquires $n=7$ as $u$ passes $(\log7)/k\in(1.79110,1.79111)$. Both sums are continuous there. The change in $A'$ from the left to the right at that point is $k\log7/(2Z\sqrt7)>0$. Evaluating at the endpoints of two narrower gain intervals gives opposite signs in each. Thus there is a gain in $(1.39676,1.39677)$ and another in $(1.40107,1.40109)$ at which the direct spectral loss equals the sum of the two separate leg losses. The two equalities occur on opposite sides of the direct prime crossing. They give exact scalar agreement with a nonzero route-dependent Hopf integral on the same native triangle.
+
+`ARGUED` On the same triangle at $t=5/6$, exact agreements recur at positive gains with a finite upper bound on the gaps. The full spectrum $F(u)$ is a cosine series with positive weights summing to one. For any tolerance retain finitely many weighted ordinates with arbitrarily small tail mass. For $F(u)$ and $F(ku)$ together keep the frequencies $\gamma,k\gamma$. Shifts $\tau$ that return all these finitely many phases close to their starting values are relatively dense. The closure of the phase orbit in a finite torus is a compact group. Translates of an identity neighborhood by orbit elements cover this group. Take a finite subcover and let $a,b$ be the least and greatest times used. For any time $x$ there is some $t_j\in[a,b]$ for which the phases at $x-t_j$ lie in the identity neighborhood. Every interval of length $b-a$ therefore contains such a return.
+
+Choose the tail mass and phase neighborhood small enough that these shifts satisfy $|A(u+\tau)-A(u)|<0.007$ for all $u$. Each discarded cosine changes by at most twice its weight, and a common phase tolerance controls the retained terms. The signs at the three sample points above are $+,-,+$ and survive every such shift. By continuity, each translated window contains two distinct exact zeros. Rescaling by $g=u\sqrt{61}/10$ gives the claim in gain units. This argument uses the orbit closure of the actual zero ordinates and allows rational relations among them. The gap bound depends on the finite cover and has no numerical value specified here.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives

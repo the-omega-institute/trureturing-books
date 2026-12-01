@@ -165,6 +165,18 @@ This 2-cochain face defect wedged between two-step and one-step comparison is th
 **The angle $\Omega(\epsilon)$ added by the magenta cap turns an arrow carried round the loop.** Sweep the loop slider $t$ around $A \to B \to C \to A$: a parallel-transported tangent vector comes back turned by Girard's excess $\Omega(\epsilon) = 2\arctan(\tan^2(\epsilon/2))$, while the closed-loop spinor rotor records half that angle, $-\Omega(\epsilon)/2$ (`ARGUED`).
 :::
 
+After transporting a tangent along the two routes, how can one set of preparations give the same squared reading at every bearing? Suppose the click-rate contrast at preparation angle $\beta$ is $d(\beta)=C\sin(s+2\beta)$, where $s$ is the unknown common bearing and $C>0$ is fixed. Draw one of $N>0$ labels uniformly, each specifying a rational unit direction $(\cos\beta,\sin\beta)$. Hold the label fixed and repeat the paired measurement independently. The conditional mean of the product of the two click differences is $d(\beta)^2$. The identity $\sin^2 t=(1-\cos 2t)/2$ makes the label average independent of $s$ exactly when $\mathbb E e^{4i\beta}=0$, in which case it equals $C^2/2$. [Paired tangent measurements and bearing averages](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292727276)
+
+::: {.theorem #thm-ch34-rational-tangent-panel-fourth-harmonic title="Sharp divisibility of rational direction counts under fourth-harmonic cancellation" lean="D5/S3/Arith/Congruence/RationalTangentPanel.sharp_panel_size"}
+Let $r$ be a positive integer. Give a finite list of integer points $(a_j,b_j)$ on $a_j^2+b_j^2=r^2$ nonnegative integer multiplicities $w_j$. If the real and imaginary parts of $\sum_j w_j(a_j+i b_j)^4$ both vanish, then $2304\mid\sum_j w_j$. At radius $5$, the points $(5,0),(3,4),(3,-4)$ with multiplicities $1054,625,625$ cancel both components and have total multiplicity $2304$.
+:::
+
+::: proof
+Write $H+iK=(a+ib)^4$. When $r$ is coprime to $6$, the circle equation gives $12\mid ab$ and makes $a^2-b^2$ odd. The identities $r^4-H=8(ab)^2$ and $K=4ab(a^2-b^2)$ then give $2304\mid r^4-H-24K$. Sum with multiplicities and use cancellation of both harmonic components. The factor $r^4$ is coprime to $2304$ and cancels. If $2$ or $3$ divides $r$, the circle equation forces it to divide both coordinates at every site. Dividing throughout reduces to the coprime case. At radius $5$ the three real parts are $625,-527,-527$ and the imaginary parts are $0,-336,336$. Both weighted sums vanish. The full proof is checked by the Lean kernel.
+:::
+
+Clearing denominators puts any finite set of rational unit directions on one integer circle. The least number of equally likely labels giving a bearing-independent squared mean is therefore $2304$. Three distinct directions suffice to attain it.
+
 The three inner products and the magenta cap also fit inside a single complex number. Feeding the three rays into the single-qubit three-point Bargmann trace of [§29.7](ch34-s06-berry-sectors-and-path-integrals.md#sec-ch34-berry-sector-volume-and-path-integral) (item 1 of [@thm-ch34-berry-sector-holonomy-and-bargmann-lift]) gives $\operatorname{Tr}\bigl(P(\mathbf{A})P(\mathbf{B})P(\mathbf{C})\bigr) = \frac{(1+\cos\epsilon)^2}{4} + i\,\frac{\sin^2\epsilon}{4}$: the real part holds only the three inner products, and the one-step $\cos^2\epsilon$ is exactly the product of the two-step inner products $\cos\epsilon$; the imaginary part is a quarter of the oriented volume $\mathbf{A}\cdot(\mathbf{B}\times\mathbf{C}) = \sin^2\epsilon$; and the argument satisfies $\tan(\arg) = \tan^2\frac{\epsilon}{2}$, so it is exactly half the excess, $\frac{1}{2}\Omega(\epsilon)$ (hand derivation).
 
 ::: {.film src="minimal-arc-trihedron"}
