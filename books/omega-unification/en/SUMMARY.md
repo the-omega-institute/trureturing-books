@@ -63,7 +63,7 @@
 
 - [Coda Why Honest Boundaries Outweigh Premature Unification](coda.md)
 - [Appendix A Replay Repository Architecture, Core Scripts, and Certificate Index](appendix-a.md)
-  - [A.2 Exact Shell Projection on Nine Integer Sites](appendix-a-shell-projection.md)
+  - [A.2 Nine-Site Projection and Charged Filling on the Nineteen-Site Shell](appendix-a-shell-projection.md)
   - [A.3 Chapter-by-Chapter Index of Core Replay Scripts and Certificates](appendix-a-core-replay-certificates.md)
   - [A wall-site source on the nineteen-site Gaussian shell](appendix-a-gaussian-wall-source.md)
   - [Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
@@ -77,6 +77,7 @@
   - [Minimum mutual information for finite Cayley labels](appendix-a-cayley-label-information.md)
   - [Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
   - [Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
+  - [Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell](appendix-a-gaussian-shell-bond-currents.md)
   - [Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
 - [Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics](appendix-b.md)
   - [Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)

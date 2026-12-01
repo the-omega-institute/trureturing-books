@@ -63,7 +63,7 @@
 
 - [终章 为什么零圆满比假大统一更有力量](coda.md)
 - [附录 A 复算仓库结构、核心脚本与证书索引](appendix-a.md)
-  - [A.2 九个整数壳站点上的精确投影](appendix-a-shell-projection.md)
+  - [A.2 九站点投影与十九站点壳的带电填充](appendix-a-shell-projection.md)
   - [A.3 分章核心复算脚本与证书总索引](appendix-a-core-replay-certificates.md)
   - [十九站高斯壳的壁点源](appendix-a-gaussian-wall-source.md)
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
@@ -77,6 +77,7 @@
   - [有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
   - [雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
   - [有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
+  - [十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md)
   - [实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
 - [附录 B 受控术语词典、六层证据总账与实时形式化统计](appendix-b.md)
   - [惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
