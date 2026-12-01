@@ -84,6 +84,14 @@ A linear transport equation can retain information that a sum of tangent increme
 
 Writing $m_j=\mathbb E[e^{ij\omega\gamma}\mid\mathrm{accepted}]$, the mean loop deficit is $(1-c^2)(3-4\operatorname{Re}m_1+\operatorname{Re}m_2)/4$. Parallel axes give zero. For orthogonal axes the mean lies between $0.74799$ and $0.74801$. The prime $2$ contributes between $-0.00201$ and $-0.00199$ to that mean through the second harmonic. This `CERT` bound uses the full zero spectrum filtered by the four-factor gate. The two transport axes and the loop observable are additional `MODEL` choices. The separate clock spectra leave their relative orientation undetermined.
 
+The same eight right trigrams can also recover an entire loop rotation at an individual zero. Fix an actual positive ordinate $\gamma$. By classical RH [@thm-ou-ch03-imported-rh], a delay $\log p$ supplies the normalized factor $p^{\rho-1/2}=e^{i\gamma\log p}$. Use its argument as a spatial angle about the third axis and apply $W_p=R_3(\gamma\log p)$ after the same loop $U$. Each exposure may reset its offset, which is the mean of its eight readings. The positive gain $g$ is common across exposures. The signed baseline averages give the six off-diagonal entries of $A=gU$. Write $c_p=\cos(\gamma\log p)$ and $t_p=\sin(\gamma\log p)$. The delayed readings give $(W_pA)_{21}=t_pA_{11}+c_pA_{21}$ and $(W_pA)_{12}=c_pA_{12}-t_pA_{22}$. Whenever $t_p\ne0$, these complete the first two columns. Their length and right-handed cross product recover the scale and rotation. Choosing the larger $|t_p|$ for $p=2,3$ always works because $\log 2/\log 3$ is irrational. [Native eight-trigram readout convention](appendix-a-native-gate-calibration-and-clocks.md#ou-transverse-route-transport)
+
+`ARGUED` If two routes agree on all eight baseline readings, their scaled matrix difference $D=gU-hV$ is diagonal with two equal largest singular values. After the delay, half the range of the eight raw differences is exactly $|t_p|\lVert D\rVert_2/3$. The error amplification for these routes is therefore $3/S_\gamma$, where $S_\gamma=\max(|t_2|,|t_3|)$. Counting actual positive zeros with multiplicity, Landau's fixed-frequency formula and Weyl's criterion give joint equidistribution of the two prime phases. The limiting fraction with amplification above $K\ge3$ is $[2\arcsin(3/K)/\pi]^2$. The fraction exceeding six is exactly $1/9$. If the gain can also reset on each exposure, the eight centered readings for a rotation through $\alpha$ about the third axis scale with $\sin(\alpha+\theta)$ at delay angle $\theta$. Two angles with matching signs at each of finitely many delays can then give identical readings after adjusting the gains. [Matrix derivation, individual zero checks and gain counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311630489)
+
+If the gain must reset on every exposure, turn the control axis from the third coordinate axis to $n=(1,2,3)/\sqrt{14}$. The signed averages of each set of eight readings give the six products $P_{ij}=gq_iq_j$, where $q$ is a unit quaternion lifting the loop rotation. With three nonzero coordinates, $P_{ij}P_{ik}/P_{jk}=gq_i^2$ gives a scaled square. Coordinate ratios and normalization then recover the rotation. If only one or two baseline coordinates are nonzero, multiply once on the left by a known control quaternion $w$. When every two-by-two minor of the left multiplication matrix is nonzero, $wq$ has at least three nonzero coordinates. Otherwise two zero output rows would have a nontrivial kernel on the two columns containing the input support. Choose $p=2,3$ with angle $\theta=\gamma\log p$ different from a whole number of turns and put $r=\sqrt{14}\cot(\theta/2)$. The control quaternion is proportional to $(r,1,2,3)$. A minor vanishes precisely for $r\in\{\pm6,\pm3/2,\pm2/3\}$. At any of these six values, the squared prime changes the half-angle parameter to $(r^2-14)/(2r)$, avoiding them all. The baseline and one selected control exposure therefore suffice at every actual positive zero. A coordinate quaternion leaves the gain of that exposure undetermined, while the other exposure still recovers the rotation. [Quaternion minors and recovery with independent gains](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311797409)
+
+`CERT` At the first positive zero, the delay $\log3$ gives the largest minimum absolute two-by-two minor among the four prime powers. It lies between $0.07018$ and $0.07019$. This gives a reproducible tolerance for the [actual equal-time routes with one and two turns](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details). Their loop rotation angles coincide, and their antisymmetric axis components along the endpoint direction differ by $\sqrt{810000/19379421721}$. If every gain is at least $g_0>0$, the routes remain distinguishable with absolute error $1.92\times10^{-6}g_0$ in each of the sixteen raw readings across the two exposures. This sufficient bound uses registered frames. [Error propagation from the smallest minor to the raw readings](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7311853039)
+
 Replacing the six-prime hexagram addresses by prime representatives requires a choice of which quadratic characters the readout preserves. For integers coprime to $Q=71\cdot191\cdot239\cdot479\cdot311$, write $S,T,U,H,G$ for the Legendre symbols in that order. The native addresses satisfy $H=ST$ and $G=SU$. The right hexagram sends $i$ into the $j,k$ plane with directed components $((T-H)/2,(U+G)/2)$. For example, $569\equiv1\pmod{71}$. Applying the two decoding formulas, the components change from $(0,1)$ at address $1$ to $(-1,0)$. For an unbiased spin measured along $i$ and then along $j$ after transport, the probability of equal signs drops from $1/2$ to $0$. Preserving the residue retains one arithmetic readout. The orientation and the signed clock it determines require further calibration. [Prime representatives and directed projections](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7279501870)
 
 The indicator that both identities hold is $(1+STH)(1+SUG)/4$. Fix a nonnegative smooth window $W$ of compact support in $(0,\infty)$, with $\int_0^\infty W(x)\,dx=1$. Sum over unramified prime powers with weights $\Lambda(n)W(n/X)$. The compatible part has main term $X/4$. Expanding the indicator gives one principal and three nonprincipal characters. The main term comes from the pole. Classical RH controls the zero contribution for the principal character, and Dirichlet GRH controls the other three, as in [@thm-ou-ch03-imported-rh]. Rapid decay of the Mellin transform gives error $O_{W,Q}(\sqrt X\log^2(2QX))$ for fixed $W,Q$. This is a population readout. To preserve the native orientation formula on each new address, one may read $S,T,U$ on the same prime and use $ST,SU$ in place of $H,G$. The physical preparation still has to supply this joint sampling rule. [Compatibility filter and explicit formula](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7278591573)
@@ -232,7 +240,127 @@ Here $C(t)$ is the equal-delay covariance block evaluated with the first Li weig
 
 On the same scale, the singular-value coefficients are $\pi/2+\log 2$ and $\pi/2-\log 2$. The source $(0,1,-1)/\sqrt2$ and analyzer $(1,0,-1)/\sqrt2$ attain the leading coefficient $\pi/2+\log 2$ of $\Delta(t,t)$. If each arm accepts only $G\le B(t)$ and the law is renormalized on acceptance, it recovers the full matrix in this normalization exactly when $tB(t)\to\infty$. If $tB(t)\to\beta\in(0,\infty)$, the limit integrates phases only up to $\beta$, and its first diagonal entry is strictly larger than its second. If $tB(t)\to0$, the limit is zero. [Scaled zero count and cutoff proof](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
 
-**How does the same reading detect the prime $2$?** Prepare $e_z$ and read the signed projection along $e_x$. Write $m(y)=F(y)+iS(y)$. The shared-minus-independent difference is $C_{12}(t)=S(2t)/2-S(t)F(t)$. The leading short-time term uses only the main term of the zero count. To see one prime, move the tick to $t_0=(\log 2)/2$, where the doubled time argument crosses $\log 2$. Put $M=2W=2+\gamma_E-\log(4\pi)$. Near $t_0$, the signed difference contains the term
+<a id="ou-li-paired-poisson-tail"></a>
+
+**How much of the mixed sine reading can a finite time interval recover?** `MODEL` Keep the fixed right-handed frame and the active rotations, first about $x$ and then about $y$, through angles $tG_1,tG_2$. Starting from $e_z$, the projection onto the directed analyzer $e_x$ is $\sin(tG_2)\cos(tG_1)$. Reversing the analyzer reverses the reading. A detector that records an unoriented line identifies antipodal endpoints. Prescribe a shared draw $G_1=G_2$ for one preparation and independent draws $G_1,G_2$ for the other, both with the same positive-height marginal law $G$. Single-arm readings give the marginals. Identifying the pairing used in actual trials requires joint records. [Two-stage pairing and single-arm readings](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
+
+`ARGUED` Write $m(u)=F(u)+iS(u)=\mathbb E e^{iuG}$. A shared draw gives $\mathbb E[\sin(tG)\cos(tG)]=S(2t)/2$. Independent redraws give $F(t)S(t)$. Hence
+
+$$
+C_{12}(t)=D(t)+(1-F(t))S(t),\qquad D(t)=S(2t)/2-S(t).
+$$
+
+Each sine term uses data beyond $T$ when the reported readings stop there. Subtracting the kernels first cancels their leading contributions at large times.
+
+For $\eta>0$, put $Q_\eta(x)=x/[\pi(x^2+\eta^2)]$, $K_\eta(t,u)=Q_\eta(t-u)+Q_\eta(t+u)$, and $L_\eta(t,u)=K_\eta(2t,u)/2-K_\eta(t,u)$. For $0\le A(\gamma)\le1$, the input $f(u)=\mathbb E[A(G)\cos(uG)]$ satisfies
+
+$$
+\int_0^\infty K_\eta(t,u)f(u)\,du
+=\mathbb E[A(G)e^{-\eta G}\sin(tG)].
+$$
+
+At a single frequency $\gamma>0$, unfold the two terms onto the whole real line and translate the variable. The oddness of $Q_\eta$ cancels the cosine term. The symmetric Fourier integral $\int_{\mathbb R} Q_\eta(v)\sin(\gamma v)\,dv=e^{-\eta\gamma}$ gives the positive sign. This integral follows by differentiating the Fourier transform of $1/(v^2+\eta^2)$ at $\gamma>0$. The folded kernel decays as $O(u^{-2})$, so Fubini applies to the probability law. Positive support fixes the sign of the recovered sine.
+
+Set $z=u+i\eta$. Taking real parts of reciprocals and combining denominators gives
+
+$$
+\begin{aligned}
+K_\eta(t,u)&=-\frac{2t}{\pi}\Re\frac{1}{z^2-t^2},\\
+L_\eta(t,u)&=-\frac{6t^3}{\pi}\Re\frac{1}{(z^2-4t^2)(z^2-t^2)}.
+\end{aligned}
+$$
+
+For $u\ge T>2t>0$, the four linear factors in the denominator satisfy $|z-r|>u-r$ for $r=\pm t,\pm2t$. Thus $|L_\eta(t,u)|<w(u)=6t^3/[\pi(u^2-4t^2)(u^2-t^2)]$, and $L_\eta\to-w$ as $\eta\downarrow0$. Split $w$ into two quadratic denominators and use $\int_T^\infty du/(u^2-a^2)=\operatorname{atanh}(a/T)/a$ to obtain
+
+$$
+\begin{aligned}
+\sup_{\eta>0}\int_T^\infty |L_\eta(t,u)|\,du
+&=\int_T^\infty w(u)\,du=B(t,T),\\
+B(t,T)&=\frac{\operatorname{atanh}(2t/T)-2\operatorname{atanh}(t/T)}{\pi}\\
+&=\frac{2}{\pi}(t/T)^3+O((t/T)^5).
+\end{aligned}
+$$
+
+Dominated convergence gives equality in the supremum. The same constant is sharp over readings from arbitrary positive-height laws. Set $A=1$, choose $G=1/n$ almost surely, and take $\eta=1/n$. The real reading tends to $1$ at each fixed $u$, and the tail integral tends to $-B(t,T)$. This limit moves the spectral mass toward frequency zero. For a fixed positive-height law, some interval $[g,\infty)$ with $g>0$ always has positive mass and contributes a strict deficit, even when the full support has no positive lower bound. At $t=0$ both kernels vanish. If $t>0$ and $T\le2t$, the tail norm diverges as $\eta\downarrow0$ because its limit to the right of $2t$ has a nonintegrable pole.
+
+For fixed $t,T$, a lower bound $\gamma\ge g>0$ on every height makes the bound strictly smaller for actual readings. In $[T,T+2\pi/g]$, complete periods of $|\cos(\gamma u)|$ cover at least half the interval, with average $2/\pi$ on each period. Since $w$ decreases, this reduces the bound on the absolute tail integral of each cosine by $w(T+2\pi/g)(\pi-2)/g$. Differentiating the four linear factors also gives $|\partial_u L_\eta|\le-w'$. Integration by parts bounds the endpoint and derivative contributions by $w(T)/\gamma$ each. For every window $A$ as above, this yields
+
+$$
+\left|\int_T^\infty L_\eta(t,u)f(u)\,du\right|
+\le\min\left\{B(t,T)-w(T+2\pi/g)\frac{\pi-2}{g},\ \frac{2w(T)}{g}\right\}.
+$$
+
+`CERT` Take $t=1,T=3$. The universal value is $\log(5/4)/(2\pi)\approx0.03551439921$. For a synthetic single frequency, choose $\gamma=\eta=10^{-3}$. For $u\ge3$ the four factors have total argument below $\pi/2$, so $L_\eta<0$. Evaluate its norm using the antiderivative below and subtract $(\gamma^2/2)\int_3^\infty u^2w(u)\,du$. The absolute reading tail exceeds $0.0355139506757$. For the actual positive $\zeta$ ordinates, take $g=14$. The displayed bound then gives the uniform upper bound $3/(140\pi)<0.006821$. FLINT's `acb_dirichlet_zeta_zeros` gives the first ordinate and its index. [Enclosure of the first positive ordinate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+
+<a id="ou-li-heat-window-readout"></a>
+
+**Computing the finite-time input from prime powers.** `ARGUED` Return to the first Li weights. Put $d_\gamma=\gamma^2+1/4$ and take $A(\gamma)=e^{-ad_\gamma}-e^{-bd_\gamma}$ with $0<a<b<\infty$. The window keeps the original normalization $W$. The real part of the nontrivial zeros follows from [@thm-ou-ch03-imported-rh]. The alternating eta series at $1/2$ is positive, which excludes ordinate zero. Pair the conjugate zeros with multiplicity to obtain $W=\xi'(1)/\xi(1)=(2+\gamma_E-\log(4\pi))/2$. The first equality follows by taking the difference of the logarithmic derivatives of the Hadamard product at $1$ and $0$ and using $\xi(s)=\xi(1-s)$.
+
+Use the even test function $h_u(r)=\cos(ur)\int_a^b e^{-v(r^2+1/4)}\,dv$ in the Guinand–Weil formula. It has Gaussian decay on every fixed horizontal strip. With the Fourier convention $g_u(x)=(2\pi)^{-1}\int_{\mathbb R}h_u(r)e^{-ixr}\,dr$, transforming the Gaussians gives
+
+$$
+g_u(x)=\int_a^b
+\frac{e^{-v/4}}{4\sqrt{\pi v}}
+\left(e^{-(x-u)^2/(4v)}+e^{-(x+u)^2/(4v)}\right)\,dv.
+$$
+
+The two pole terms each give $(b-a)\cosh(u/2)$. The full zero sum equals $2Wf(u)$, so
+
+$$
+\begin{aligned}
+f(u)&=\frac{(b-a)\cosh(u/2)}{W}
++\frac{1}{4\pi W}\int_{\mathbb R} h_u(r)\Omega(r)\,dr\\
+&\quad-\frac1W\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,g_u(\log n),\\
+\Omega(r)&=\Re\psi(1/4+ir/2)-\log\pi .
+\end{aligned}
+$$
+
+Here $\psi=\Gamma'/\Gamma$ and $\Lambda$ is the von Mangoldt function. The Gaussian test uses the Guinand–Weil formula. For the unwindowed case, D.9 derives the local prime jump using the integrated explicit formula. [Guinand–Weil formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9) · [Guinand–Weil normalization in D.9](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments) · [Unwindowed first Li reading in D.9](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-prime-two) · [Prime remainder in C.9.5](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-rh-prime-smoothing-window)
+
+`CERT` For example, take $a=1/100,b=1/50,u=1/4$. Enumerate the $18$ prime powers $n\le32$ and restrict the gamma integral to $|r|\le100$. Integrate on the positive half-axis in intervals of width $5$. Extend $\Re\psi$ analytically using the average of $\psi(1/4+ir/2)$ and $\psi(1/4-ir/2)$. In $112$-bit Arb ball arithmetic, the three contributions are about $0.43636793280694708,-0.44950402079329566,-0.00952871995775488$. The gamma tail is below $1.47\times10^{-43}$ by $|\Omega(r)|\le14+|r|$ and $|h_u(r)|\le(b-a)e^{-ar^2}$. Bound the prime tail by using $\Lambda(n)\le\log n$ and integrating the decreasing majorant. Set $Y=\log32$. After the log substitution $y=\log n$, the tangent to $y/2-(y-u)^2/(4b)$ at $Y$ bounds both Gaussians. The integral bound is $(b-a)e^{Y/2-(Y-u)^2/(4b)}(Y/q+1/q^2)/(2W\sqrt{\pi a})$, where $q=(Y-u)/(2b)-1/2>0$. This is below $2.2\times10^{-57}$. Together these give $-0.022664807944104<f(1/4)<-0.022664807944103$ from the prime side. [Digamma series, DLMF 5.7.6](https://dlmf.nist.gov/5.7.E6) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+
+`ARGUED` Partition $[0,T]$ into intervals $I_j$ of maximum width $\Delta$. At their midpoints $u_j$ report $y_j$ with error $|y_j-f(u_j)|\le\varepsilon$. Put $\ell_j=\int_{I_j}L_\eta(t,u)\,du$ and use $\widehat D=\sum_j\ell_j y_j$. An antiderivative of $K_\eta(v,\cdot)$ is
+
+$$
+\Phi_\eta(v,u)=\frac1{2\pi}\log\frac{(u+v)^2+\eta^2}{(u-v)^2+\eta^2}.
+$$
+
+Endpoint differences give all the weights. The bound $\gamma e^{-a(\gamma^2+1/4)}\le M_a=e^{-a/4}/\sqrt{2ea}$ gives a grid error of at most $(M_a\Delta/2)\int_0^T|L_\eta|$. The sharp worst-case contribution from the reported errors is $\varepsilon\sum_j|\ell_j|$, attained by matching each error's sign to its weight. For instance, choose $\eta=t>0$ with a grid boundary at $u=t$. Add $\varepsilon$ to each midpoint reading in $[0,t]$ and leave the other readings as given. Evaluating $\Phi_\eta$ gives a shift of $-\varepsilon\log5/(4\pi)$, even under arbitrary refinement of the grid.
+
+To recover $D(t)$ without the window or damping, also include the spectral bias bound
+
+$$
+\mathbb E\!\left[|\sin(tG)(\cos(tG)-1)|\,\bigl(1-A(G)e^{-\eta G}\bigr)\right].
+$$
+
+A height cutoff also bounds this bias. For $G\le R$ we have $1-A(G)e^{-\eta G}\le a d_G+\eta R+e^{-b/4}$. With the first Li weights, the bias is at most $2[aN_+(R)/W+\eta R+e^{-b/4}+\Pr(G>R)]$, where $N_+(R)$ counts with multiplicity. The reciprocal-quadratic tail bound used in the short-time analysis controls the last term. [Rescaled count and height tail](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+For $S(t)$ use the interval weights of $K_\eta$. The absolute kernel $|K_\eta|$ controls grid and reporting errors, and $|\sin(tG)|$ replaces the trigonometric factor in the bias bound. Its time tail is bounded by $2\operatorname{atanh}(t/T)/\pi$ by integrating $|K_\eta(t,u)|\le2t/[\pi(u^2-t^2)]$. The midpoint reading nearest $t$ estimates $F(t)$ with error at most $\varepsilon+M_a\Delta/2+\mathbb E(1-A(G))$. With errors defined as estimate minus exact value, the error in the full covariance is
+
+$$
+\delta C_{12}=\delta D+(1-F)\delta S-S\delta F-\delta F\delta S .
+$$
+
+<a id="ou-li-single-kernel-tail"></a>
+
+**How large is the remaining time tail of the full covariance?** `ARGUED` Supply $F(t)$ exactly and consider time truncation alone. Let $\tau_K=\int_T^\infty K_\eta(t,u)f(u)\,du$ and $\tau_L=\int_T^\infty L_\eta(t,u)f(u)\,du$ be the omitted signed integrals. The full tail is $\tau_L+(1-F(t))\tau_K$. If $\mathbb E G^2<\infty$, then $1-F(t)\le t^2\mathbb E G^2/2$, and both terms are $O(t^3)$ at fixed $T$.
+
+The first Li weights on all positive heights yield a different order. Fix $T=1$, let $t\downarrow0$, and let $\eta,a\to0$ and $b\to\infty$. For $u\ge1$, $K_\eta(t,u)/t\to-2/(\pi u^2)$ with an integrable $O(u^{-2})$ bound for sufficiently small $t$. Since $|f(u)|\le1$ and $f(u)\to F(u)$, it follows that $\tau_K/t\to-2J/\pi$, where $J=\int_1^\infty F(u)\,du/u^2$. As in the short-time calculation above, $N_+(x)\sim x\log x/(2\pi)$ gives
+
+$$
+1-F(t)\sim\frac{t\log(1/t)}{4W}.
+$$
+
+In the rescaled variable $x=t\gamma$, the main term of the count supplies the density. The bound $1-\cos x\le\min(x^2/2,2)$ controls both ends, and $\int_0^\infty (1-\cos x)\,dx/x^2=\pi/2$. Thus $\tau_L=O(t^3)$ and
+
+$$
+\lim_{t\downarrow0}\frac{\tau_L+(1-F(t))\tau_K}{t^2\log(1/t)}
+=-\frac{J}{2\pi W}.
+$$
+
+`CERT` This coefficient is strictly positive. To reproduce $J$, compute $I(\gamma)=\int_1^\infty\cos(\gamma u)\,du/u^2$ at each frequency. Integration by parts gives $I(\gamma)=-\sin\gamma/\gamma+2\cos\gamma/\gamma^2+\rho$, where $|\rho|\le12/\gamma^3$, and $|I(\gamma)|\le1/\gamma+4/\gamma^2$. Use FLINT's `acb_dirichlet_zeta_zeros` to enclose the first eight ordinates and `acb_dirichlet_zeta_nzeros` to check $N_+(43)=7,N_+(44)=8$. In the appendix's intervals of half-width $10^{-6}$, the first eight probabilities sum to about $0.5497865$. Their weighted main terms sum to about $-0.0182105$, with total remainder below $0.001148$. Bound the remaining terms by multiplying the remaining probability mass by $1/g+4/g^2$ with $g=43.327072$, giving less than $0.011351$. At $160$ bits Arb gives $-0.03072<J<-0.00570$. The actual full spectrum therefore has a nonzero $t^2\log(1/t)$ time tail, below the $t\log(1/t)$ leading scale of the covariance itself. [Enclosures of the eight positive ordinates](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings) · [FLINT 3.6.0](https://github.com/flintlib/flint/releases/tag/v3.6.0)
+
+**How does the same reading detect the prime $2$?** Keep the $C_{12}(t)$ reading from $e_z$ to the directed analyzer $e_x$. The leading short-time term uses only the main term of the zero count. To see one prime, move the tick to $t_0=(\log 2)/2$, where the doubled time argument crosses $\log 2$. Put $M=2W=2+\gamma_E-\log(4\pi)$. Near $t_0$, the signed difference contains the term
 
 $$
 \kappa h\log|h|,\qquad h=t-t_0,\qquad

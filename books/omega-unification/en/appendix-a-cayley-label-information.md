@@ -91,6 +91,96 @@ $$
 
 Both parenthesized coefficients are strictly positive because the left group lies below $m$, the right group lies above $m$, and both endpoint weights are positive. The right side strictly decreases from $+\infty$ to $-\infty$ on $x>0$, so it determines $x$ uniquely. Then $y=h/x$ and total mass gives $w_m$. For even spans, the count is minimal among fixed continuous scalar reading schemes that distinguish all strictly positive laws. These laws form an open $n$-simplex. If a continuous scheme used only $q<n$ readings, padding its output with zeros would give a continuous injection into $\mathbb R^n$ whose image lies in a proper linear subspace. Invariance of domain requires that image to be open.
 
+## Can the native rectangle distinguish the two transported frames? {#ou-cayley-invariant-frame-rectangle}
+
+The [rectangle formed by closing the two gate orders](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-rectangle-flux) specifies the vertices and the two paths compared here.
+
+`MODEL` Keep the native gates, right corners and short great-circle arcs above. Transport a tangent frame along each arc by the bi-invariant connection $\nabla^\lambda_XY=\lambda[X,Y]$ on left-invariant fields $X,Y$. Both gate orders reach $C_kq$ and both agree with the direct arc on the logarithmic clock. Comparing their final frames amounts to measuring transport around the four-edge loop.
+
+`ARGUED` On $q_+=e^{iu}e^{jv}$ write a tangent vector with left coordinates $V$ in the moving frame $W=\operatorname{Ad}_{e^{jv}}V$. The parallel equation $dV=-\lambda[q^{-1}dq,V]$ becomes
+
+$$
+dW=-\lambda[i,W]\,du+(1-\lambda)[j,W]\,dv .
+$$
+
+Start at $(a/2,b/2)$, decrease $v$ by $b$, decrease $u$ by $a$, and return along the remaining edges. Set $A=e^{\lambda ai}$ and $B=e^{(1-\lambda)bj}$. In the $W$ frame the loop acts by conjugation with $A^{-1}BA B^{-1}$, whose real part is $1-2s_+^2$. For $q_-=e^{jv}e^{iu}$ use $\operatorname{Ad}_{e^{iu}}V$ instead. The corresponding real part is $1-2s_-^2$, where
+
+$$
+s_+=\sin(\lambda a)\sin((1-\lambda)b),\qquad
+s_-=\sin((1-\lambda)a)\sin(\lambda b).
+$$
+
+The trace of the frame rotation $H_\pm$ is therefore $4(1-2s_\pm^2)^2-1$. An observer retaining a full frame finds equal transports exactly when $s_\pm^2\in\{0,1\}$. For $0<\lambda<1$ and $0<a,b<\pi/2$, both preparations give a detectable frame difference. In this range at most one of the two gate orders can agree with the direct route on endpoint, logarithmic time and tangent frame together.
+
+Can finitely many squares detect flatness over the entire real parameter family? Set $a=b=h$ with $0<h<\pi/2$. Identity transport around the square reduces to
+
+$$
+\lambda h\in\pi\mathbb Z\quad\text{or}\quad(1-\lambda)h\in\pi\mathbb Z .
+$$
+
+Indeed, if both sines had unit magnitude, their phases would sum to an integer multiple of $\pi$, contrary to the allowed range of $h$. A single scale always misses infinitely many curved connections. For example, $\lambda=m\pi/h$ passes for every integer $m$.
+
+Measure the same connection at $h_1=\pi/(3\sqrt2)$ and $h_2=\pi/(3\sqrt3)$. Both squares return the frame exactly when $\lambda=0$ or $\lambda=1$. If $\lambda h_i$ is an integer multiple of $\pi$ at both scales, their irrational ratio forces $\lambda=0$. Choosing $(1-\lambda)h_i$ twice forces $\lambda=1$. A mixed choice gives $1=3m\sqrt2+3n\sqrt3$ for integers $m,n$, contradicting rational linear independence of $1,\sqrt2,\sqrt3$. Both remaining connections have zero curvature and give equal transport along any two paths with common endpoints on the spinor sphere. Dividing the two lengths $h_i$ by any common positive integer preserves the argument. Thus the two-scale criterion works in arbitrarily small angular neighborhoods with exact frame readings.
+
+Can the two exact readings uniformly exclude large curvature at finite resolution? Fix the two lengths above, take convergents $n/m$ to $\sqrt{2/3}$ and choose $\lambda=3m\sqrt2$. The first square returns its frame exactly. On the second, $|m\sqrt{2/3}-n|<1/m$ gives $|\sin(\lambda h_2)|\leq\pi/m$. Measure departure by the trace defect $E=3-\operatorname{tr}H=16s^2(1-s^2)$. The second reading satisfies $E\leq16\pi^2/m^2$, while the curvature coefficient $|\lambda(\lambda-1)|$ grows without bound as $m$ increases.
+
+If a prior bound $|\lambda|\leq L$ is available, a single square with any $0<h\leq\pi/[4(L+1)]$ gives the following resolution estimate:
+
+$$
+\frac{192}{\pi^4}\lambda^2(1-\lambda)^2h^4
+\ \leq\ E\ \leq\
+16\lambda^2(1-\lambda)^2h^4 .
+$$
+
+Both phase magnitudes are then at most $\pi/4$, giving $|s|\leq1/2$. Apply $2|x|/\pi\leq|\sin x|\leq|x|$ to each factor. An experimental upper bound $\delta$ for $E$ gives $|\lambda(1-\lambda)|\leq\pi^2\sqrt{\delta/192}/h^2$. Maintaining the same curvature resolution as the arcs shrink requires the absolute trace error to decrease at least as fast as $h^4$.
+
+Within $0<\lambda<1$, the measurements can recover the connection parameter itself. Fix unequal lengths $0<b<a<\pi/2$, prepare the two labeled inputs $q_+,q_-$ above, and read both loop traces. Now $0<s_\pm\leq\sin(\lambda\pi/2)\sin((1-\lambda)\pi/2)\leq1/2$, so $E_\pm=16s_\pm^2(1-s_\pm^2)$ determines each positive $s_\pm$ uniquely. Their ratio obeys
+
+$$
+\log\frac{s_+}{s_-}=G(\lambda)-G(1-\lambda),\qquad
+G(z)=\log\frac{\sin(az)}{\sin(bz)} .
+$$
+
+Since $x\cot x$ decreases strictly on $(0,\pi/2)$, we have $G'(z)=a\cot(az)-b\cot(bz)<0$. The right side decreases strictly with $\lambda$ and vanishes at $\lambda=1/2$. One rectangle of known dimensions, two labeled preparations and two trace readings therefore determine the connection uniquely within this interval. Exchanging the preparation labels transforms the answer to $1-\lambda$. At $\lambda=0,1$ every closed-loop frame returns, and separating those two endpoints requires an open-path frame comparison or a torsion measurement.
+
+`ARGUED` When two arc lengths identify the connection parameter, what phase resolution does the instrument need? In the same unit-quaternion model, take a first arc of angular length $h$ along $i$, transport $j$ along it, then follow that direction through a fixed angle $0<b<\pi$. The endpoint is $e^{(1-\lambda)hi}e^{bj}e^{\lambda hi}$. Its signed $j,k$ components divided by $\sin b$ give the phase $(1-2\lambda)h$ modulo $2\pi$. Use first-leg lengths $h=a$ and $h=ra$, with $a,ra\in(0,\pi)$ and $r>0$. Allow an independent angular error of at most $\delta$ in each phase, measured by shortest circular distance.
+
+For two candidate parameters put $x=a|\lambda-\lambda'|/\pi$. Fix an integer $N\ge1$ and consider gaps $1/2\le x\le N+1/2$. The first error radius at which two candidates in this gap band can give the same reported readings is
+$$
+\delta_N=\frac{\pi}{1+r}\min_{1\le n\le N}\|rn\|_{\mathbb Z},
+$$
+where $\|y\|_{\mathbb Z}$ is the distance to the nearest integer. The largest coordinate distance between the true phase records is $2\pi\max(\|x\|_{\mathbb Z},\|rx\|_{\mathbb Z})$. Choose nearest integers $n,m$ to $x,rx$, resolving endpoint ties so $1\le n\le N$. Then $|rn-m|\le(1+r)\max(\|x\|_{\mathbb Z},\|rx\|_{\mathbb Z})$. For equality, choose a minimizing $n$, take $m$ nearest to $rn$, and put $x=(n+m)/(1+r)$. The errors $x-n$ and $rx-m$ are opposites and $|x-n|\le1/[2(1+r)]$, so $x$ lies in the stated band. Each instrument can report the midpoint of the shorter arc between its two possible readings at exactly half the separation.
+
+For $r=\sqrt2$ and $N=12$, checking $n=1,\ldots,12$ gives $n=12,m=17$. The radius is $\pi(17-12\sqrt2)/(1+\sqrt2)\approx0.0383064$ radians. Smaller errors distinguish every pair with a gap in this band. With no upper bound on the parameter gap, even an irrational ratio permits arbitrarily far apart parameters with arbitrarily close phase records. Among $0,r,\ldots,Nr$ modulo one, two of the $N+1$ points have circular spacing at most $1/(N+1)$. For irrational $r$, integer differences giving spacings tending to zero must be unbounded. This error model concerns phases read from signed frame components.
+
+`MODEL` What can three readings resolve when they share an unmarked phase origin? Choose $0<h_1<h_2<h_3<\pi$ and read $(1-2\lambda)h_j+\chi$ modulo $2\pi$. The offset $\chi$ is fixed within one preparation. When fitting two candidate connections, each may have its own value of this unknown offset. Each reading also admits independent angular error up to $\delta$. Put $c=h_3-h_1$, $r=(h_2-h_1)/c$ and $x=c|\lambda-\lambda'|/\pi$. With only two settings, the same report can fit candidates whose phase differences across the baseline differ by a whole number of turns.
+
+`ARGUED` With all three settings and $1/2\le x\le N+1/2$, the first error radius at which distinct candidates can produce identical reports is
+$$
+\delta_N=\frac{\pi}{2}\min_{1\le n\le N}\|rn\|_{\mathbb Z}.
+$$
+In turns, the three differences between the true records are $0,rx,x$ modulo one, up to a common translation. Let $W$ be the length in turns of the shortest circle arc covering those points. Centering this arc at zero gives maximum angular discrepancy $\pi W$, the smallest possible over common translations. Taking a midpoint between the two corresponding phases for each report gives single-reading error radius $\pi W/2$. If $W<1/2$, lift the covering arc to a real interval of length $W$ containing $0,x-n,rx-m$, with integers $n,m$ and $1\le n\le N$. The point $r(x-n)$ lies between $0$ and $x-n$, so $|rn-m|\le W$. For $W\ge1/2$ the same lower bound on $W$ by the minimum integer distance holds immediately. At a minimizing integer $x=n$, the differences at the outer settings coincide and the middle one lies exactly $\|rn\|_{\mathbb Z}$ turns away.
+
+The prescribed gap band therefore determines how to choose the middle arc length. Among $0,r,\ldots,Nr$ on the unit circle the least pairwise distance is at most $1/(N+1)$, with equality exactly for equally spaced points. Taking $r=k/(N+1)$ with $1\le k\le N$ coprime to $N+1$ achieves the optimal radius $\pi/[2(N+1)]$, and accounts for every optimal choice. For $N=12$ and $r=5/13$ the radius is $\pi/26$. The first exact coincidence at a positive gap occurs outside the band at $x=13$. This bound uses one shared phase origin for all three settings in a preparation.
+
+`MODEL` What can two opposite preparations at one arc length recover if the phase origin drifts with length? A forward preparation gives $(1-2\lambda)h+\chi(h)$. Even a drift $\chi(h)=\alpha+\beta h$ permits any change of $\lambda$ to be absorbed into the slope $\beta$. Keep the same $j,k$ analyzer axes and the same second-leg angle $0<b<\pi$, and take the first leg through angle $h$ along $+i$ or $-i$. The two preparations share $\chi(h)$, which can drift freely between arc lengths. The quaternion endpoint formula gives the signed phases $\chi(h)\pm(1-2\lambda)h$. Dividing the forward phase factor by the reversed one cancels the origin and gives $e^{2\mathrm i(1-2\lambda)h}$.
+
+`ARGUED` With circular angular error at most $\delta$ on each raw phase, the quotient phase can have error $2\delta$. If two ideal quotient phases have angular separation $L\le\pi$, the first radius at which the same pair of raw reports can fit both candidates is exactly $L/4$. The quotient separation gives the lower bound. To attain it, target the midpoint of the shorter arc between the quotient phases. Split each candidate’s required correction equally and oppositely between its two raw phases, then align the pairs with their respective common origins. For the flat transports $\lambda=0,1$, both quotients equal $-1$ at $h=\pi/2$. At $h=\pi/4$ they are antipodal and the raw phase ambiguity radius reaches $\pi/4$. Include the Levi-Civita choice $\lambda=1/2$ and the three ideal quotients are $e^{2\mathrm ih},1,e^{-2\mathrm ih}$. The least pairwise separation of three points on a circle is at most $2\pi/3$. Taking $h=\pi/3$ or $2\pi/3$ spaces them equally. Raw angular errors strictly below $\pi/6$ then distinguish all three transports. At equality two candidates can produce identical reports.
+
+`ARGUED` As both arcs shrink, how large a difference reaches an instrument that reads the signed $j,k$ components directly? Allow each reported two-component vector to lie within Euclidean distance $\varepsilon$ of its ideal value. At second-leg angle $b$ the ideal readings lie on a circle of radius $\sin b$. If two transports have quotient phases separated by $L\in[0,\pi]$, the larger of the two raw angular gaps is at least $L/2$ after fitting the common origins. Splitting the discrepancy symmetrically attains this value. The corresponding chord has length $2\sin b\sin(L/4)$. At first overlap each instrument can report the midpoint of its chord, so the least disk radius permitting identical reports is $\sin b\sin(L/4)$.
+
+Give both arcs the same angular length $u$. For $0<u\le\pi/3$ the least pairwise separation among the three quotient phases for $\lambda=0,1/2,1$ is exactly $2u$. The critical uncertainty for distinguishing all three is therefore
+$$
+\varepsilon_3(u)=\sin u\sin(u/2)\sim u^2/2 .
+$$
+For the two flat transports alone, $L=4u$ on $0<u\le\pi/4$, raising the critical uncertainty to $\varepsilon_2(u)=\sin^2 u\sim u^2$. Instrument resolution can thus account for identical reported frame components on very small arcs. Distinguishing all three transports with this experiment requires a two-component uncertainty radius strictly below $\sin u\sin(u/2)$.
+
+`MODEL` How can a transport difference be resolved if the instrument’s phase origin moves between the two reversed preparations? Write $\theta=(1-2\lambda)h$ for the phase at first-leg length $h$. Both signed planar readings have radius $\sin b$. Allow the phase origins in the two preparations to differ by at most $\kappa$, with unknown mean origin. `ARGUED` If $L$ is the shortest angular separation between the ideal quotient phases $2\theta$ of two candidates, their raw planar error disks first allow identical reports at
+$$
+\varepsilon_*=\sin b\,\sin\!\left(\frac{(L-2\kappa)_+}{4}\right),\qquad (y)_+=\max(y,0).
+$$
+The quotient of either candidate can move by up to $\kappa$. Moving the two toward each other attains separation $(L-2\kappa)_+$. Fitting the mean origins and reporting the corresponding chord midpoints then attains the bound. For equal arcs $h=b=u\le\pi/3$, the least $L$ for the two flat transports and the Levi-Civita transport is $2u$. If $\kappa=cu$ with $0\le c<1$, the critical disk radius is asymptotic to $(1-c)u^2/2$. If $\kappa\ge u$, two candidates already permit identical ideal vector readings.
+
 ## Can a scalar clock detect the order of two native right corners? {#ou-native-corner-holonomy}
 
 Use the [rational right corner](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) at $q=(1,t,t,t^2)/(1+t^2)$ with $0<t<1$. Traverse $q,C_iq,C_kq,q$ along short great-circle arcs and call that closed path $A$. Exchanging $i$ and $j$ gives a second path $B$. On each loop the middle corner is right, because the overlaps on the legs are both $a=(1-t^2)/(1+t^2)$ and the direct overlap is $a^2$. Thus both concatenations $AB$ and $BA$ return to $q$ with exactly the same six successive logarithmic times, two copies of $(\tau,\tau,2\tau)$ for $\tau=-K\log a$. Any fixed abelian connection gives the same terminal holonomy for these two concatenations. This includes a fixed Hopf fiber phase. The record of elapsed times also gives the same phases at all six endpoints for a spectral clock using one common zero ordinate.
@@ -125,11 +215,67 @@ $$
 $$
 Indeed $\theta=\sqrt3\,h^2/4+O(h^4)$ and $\sqrt{1-s^2}=2\sqrt2/3+O(h^2)$. Thus the relative frame distinguishes the two histories at fourth order even when the endpoint and every scalar clock reading coincide. The two types of triangle pair separate at the next order. With $c=\cos h$, their axial sines in the order given above are $2\sqrt{c(1+c)}/(1+2c)$ and $2\sqrt{2c}/(1+2c)$. Subtracting gives $\kappa_2-\kappa_1=h^6/(32\sqrt2)+O(h^8)$. The construction varies the prepared spinor while keeping the gate addresses fixed.
 
+### Can one native address read the orientation of the zero-amplified frame difference? {#ou-equilateral-two-zero-address}
+
+`MODEL` Let $A$ and $B$ be the triangles formed by repeating addresses $30030$ and $462$, respectively, three times. Starting from the same calibrated frame, execute $AB$ and $BA$ and express the final frame of each six-edge path in the common tangent basis $(-\rho+wi,j,k)$. Reversing which final frame is used as the reference replaces their relative rotation by its inverse. Choose the relative axis $n$ with positive projection on $n_0=(-1,1,0)/\sqrt2$ and denote the principal angle by $\kappa$. Assume a calibrated instrument can encode the rotation through $z\kappa$ about $n$ as a spinor, where $z\in\{\pm\gamma_1,\pm\gamma_2\}$ and $\gamma_1,\gamma_2$ are the first two positive zeta ordinates. Thus the sign records the orientation of the comparison and the absolute value specifies the chosen spectral gain. This frame measurement and amplification precede the elementary [labeled gate return](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography). [Native triangle transport](#ou-native-equilateral-order-four)
+
+`ARGUED` For these two triangles the normal vectors in the common basis are proportional to $(1,w,w)$ and $(1,w,-w)$. Their cross product is proportional to $(-w,1,0)$. The first nonzero term of the logarithm of the relative rotation is the commutator of the two infinitesimal rotations, with size of order $\theta^2$ and error $O(\theta^3)$. Since $\theta=O(h^2)$ and $w=1+O(h^2)$, the selected axis obeys $n=n_0+O(h^2)$. For address $2310$ the signs are $\ell=(1,1,1)$ and $r=(1,1,-1)$. The return is $\beta(z)=(5+\ell^\mathsf{T}R_n(z\kappa)r)/8$. Rodrigues' formula gives
+$$
+\beta(z)=\tfrac34-\tfrac{z}{16}h^4+O(h^6),
+\qquad
+G(h)=\min_{z\ne z'}|\beta(z)-\beta(z')|
+=\tfrac{\gamma_2-\gamma_1}{16}h^4+O(h^6).
+$$
+Indeed $(r\times\ell)\cdot n_0=-2\sqrt2$, and $\kappa=\sqrt2\,h^4/8+O(h^6)$. No sign triples have a larger absolute projection because $|r\times\ell|\le2\sqrt2$. Also $\gamma_2-\gamma_1<2\gamma_1$. Thus one address attains the largest leading four-label gap among the elementary returns. Its exact worst-case analog error must be less than $G(h)/2$. The even phase loss $1-\cos(z\kappa)=z^2h^8/64+O(h^{10})$ merges the opposite orientations exactly. An independent unrecorded fair sign on the gain makes the two orientation laws identical even for the labeled return.
+
+`CERT` For $t=1/128$ in the rational preparation above, transport along the six edges in each order by the exact rule $v\mapsto v-\langle v,y\rangle(x+y)/(1+\langle x,y\rangle)$ from $x$ to $y$. Evaluating the four returns afterwards with $200$-bit intervals gives $0.43049<G(h)/h^4<0.43051$. The limiting coefficient is approximately $0.43045716$.
+
+`MODEL` If each independent shot is a Bernoulli return of mean $\beta(z)$ at one fixed unknown label, choosing the nearest predicted mean recovers the label consistently as $h\downarrow0$ precisely when $Nh^8\to\infty$ for $N$ shots. `ARGUED` The sample mean fluctuates on the $N^{-1/2}$ scale, so the condition suffices. For the closest pair the means stay near $3/4$ and their separation is of order $h^4$. The one-shot Hellinger affinity is therefore $1-\Theta(h^8)$. If $Nh^8$ stays bounded on a subsequence, the product affinity stays positive there and the two labels cannot both have vanishing error.
+
 `ARGUED` What accumulates when the two words are repeated? Keep the same transported tangent frame across all traversals. Orient one of the one-sign-difference triangles by its inverse word if needed so that the two oriented axes have $s\to1/3$. Write $C=\cos(\theta/2)$, $S=\sin(\theta/2)$ and $\alpha=\arccos(C^2-sS^2)$. The two quaternion products for $AB$ and $BA$ have the same scalar part $\cos\alpha$. Their vector parts are $CS(n_A+n_B)\pm S^2(n_A\times n_B)$. The opposite terms are perpendicular to the shared term. Thus their unit axes have inner product $1-2D^2$, where $D=S^2\sqrt{1-s^2}/\sin\alpha$. [Earlier repetition protocols for right-corner words](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 After $m$ traversals of each completed word, the vector parts of the lifts are multiplied by $\sin(m\alpha)/\sin\alpha$. The relative scalar part of the lifts is $1-2D^2\sin^2(m\alpha)$. For small $h$ this is positive for every $m$. The angle between the final frames is therefore $4\arcsin(D|\sin(m\alpha)|)$. Since $\alpha\sim\theta\sqrt{(1+s)/2}$ and $D\sim\theta\sqrt{1-s}/(2\sqrt2)$, the supremum of the angle over all repetition counts is $h^2/2+O(h^4)$. Choosing the integer nearest $\pi/(2\alpha)$ attains this leading term, with $mh^2\to\sqrt2\pi$. The endpoints, complete lists of edge clock readings and individual principal rotation angles of $(AB)^m$ and $(BA)^m$ still coincide.
 
 A different path concatenation accumulates the relative rotation itself. Traverse $AB$, then retrace $BA$ in reverse using the inverse native gates. Compare each such block with $AB$ followed by its own reverse. Both blocks close at $q$ with twelve identical edge times. The comparison block fixes the frame. In the first block the rotation angle is $\kappa_1=(\sqrt2/8)h^4+O(h^6)$ about a fixed line at $q$. Taking $m$ nearest $\pi/\kappa_1$ brings the final relative angle within $\kappa_1/2$ of $\pi$ after $m\sim4\sqrt2\pi h^{-4}$ blocks. The two experiments give different predictions even though each comparison matches the full scalar timing record. Both calculations require preserving the transported frame between blocks.
+
+### How many blocks distinguish the two signs of the same rotation? {#ou-native-equilateral-visibility-budget}
+
+`MODEL` Use the twelve-edge relative rotation block above and its inverse. Their scalar clocks agree edge by edge and their oriented angles are $\pm\kappa$. Assume a detector that measures the sine component in a common calibrated frame. After traversing $m$ blocks with frame memory, take one binary reading and prepare a fresh copy. Specify its probabilities as $p_\pm(m)=[1\pm e^{-\lambda m}\sin(m\kappa)]/2$, with per-block visibility decay $\lambda>0$. Independent records have predetermined lengths $m_i$ and cost a total of $B=\sum_i m_i$ twelve-edge blocks.
+
+`ARGUED` One record has Hellinger affinity $\sqrt{1-e^{-2\lambda m}\sin^2(m\kappa)}$. Independent records multiply their affinities, giving the largest negative log affinity per block as
+$$
+c(\kappa,\lambda)=\max_{m\ge1}\frac{-\log[1-e^{-2\lambda m}\sin^2(m\kappa)]}{2m}.
+$$
+Under equal priors the optimal error tends to zero exactly when the joint affinity tends to zero, by the upper and lower bounds relating affinity to total variation. For fixed $\lambda$ as the edge $h\to0$, we obtain $c\sim(\kappa^2/2)\max_m m e^{-2\lambda m}$. For the upper bound use $|\sin(m\kappa)|\le m\kappa$ and the uniform bound on $m e^{-\lambda m}$. A fixed integer maximizing $m e^{-2\lambda m}$ gives the matching lower bound. The ratio of successive terms shows that one leading-order optimum is $\lceil1/(e^{2\lambda}-1)\rceil$. If the argument of the ceiling is an integer, the next integer is optimal as well.
+
+`ARGUED` For the native block with $\kappa=(\sqrt2/8)h^4+O(h^6)$ and fixed positive decay, a budget allocation that drives both errors to zero exists exactly when $Bh^8\to\infty$. Repeating independent records at the fixed leading-order optimal length attains this scale. If $\lambda\to0$ and $\kappa/\lambda\to0$, selecting $m$ nearest $1/(2\lambda)$ gives $c\sim\kappa^2/(4e\lambda)$. The corresponding budget condition is $B\kappa^2/\lambda\to\infty$. Here $m e^{-\lambda m}\kappa\le\kappa/(e\lambda)\to0$ justifies the uniform logarithm expansion, and the budget condition gives $B/m\to\infty$. With unit visibility, taking $m$ nearest $\pi/(2\kappa)$ gives error $O(\kappa^2)$ in a single binary record. Visibility, frame registration and independence of fresh records are assumptions of the detector.
+
+`ARGUED` If calibration specifies a decay rate $\beta>0$ per unit of scalar clock time, a block takes $\tau=-12K\log(\cos h)\sim6Kh^2$ and its decay parameter is $\lambda=\beta\tau$. We then have $\kappa/\lambda\to0$. An optimal leading-order record traverses about $1/(2\beta\tau)$ blocks, so its duration tends to $1/(2\beta)$. For total scalar time $L=B\tau$, the optimal negative log affinity per unit time satisfies
+$$
+\frac{c(\kappa,\beta\tau)}{\tau}\sim\frac{\kappa^2}{4e\beta\tau^2}\sim\frac{h^4}{4608e\beta K^2}.
+$$
+The necessary and sufficient budget for both directional error probabilities to vanish is therefore $Lh^4\to\infty$, equivalently $Bh^6\to\infty$ in block counts.
+
+`ARGUED` At the critical scale $Lh^4\to C\in(0,\infty)$ the error is also determined. Let $\Phi$ denote the standard normal distribution function. The best equal-prior error over predetermined record lengths tends to
+$$
+\Phi\!\left(-\frac{\sqrt C}{48K\sqrt{e\beta}}\right).
+$$
+To see this, put $z_m=e^{-\beta m\tau}\sin(m\kappa)$. Then $\max_m|z_m|\le\kappa/(e\beta\tau)\to0$. For any allocation, use $|\sin(m\kappa)|\le m\kappa$ and maximize $m e^{-2\beta m\tau}$ to obtain $V=\sum_i z_{m_i}^2\le L\kappa^2/(2e\beta\tau^2)$. Taking the integer nearest $1/(2\beta\tau)$ as the record length and leaving less than one record unused gives $V\to C/(2304e\beta K^2)$. Along any subsequence with $V\to v>0$, the log likelihood ratio under the positive preparation converges to a normal variable with mean $2v$ and variance $4v$. Each bit contributes $2\operatorname{arctanh}(z_m)$ times its observed sign. The largest absolute contribution tends to zero, giving the Lindeberg condition for the independent triangular array. The negative preparation gives its reflection. If $v=0$, the affinity tends to one and the error to $1/2$. Maximizing $v$ yields the displayed error.
+
+`ARGUED` Suppose the decay rate will be calibrated for decoding, but when planning the clock budget we know only $0<a\le\beta\le b$, with $r=b/a>1$. How much information can a single schedule guarantee across this range? Let $\mu$ give the fraction of total scalar time spent on records of duration $t$. Write $V=\sum_i z_{m_i}^2$ as above. To leading order the information per unit clock time, relative to the optimum at the actual rate, is
+$$
+R_\mu(\beta)=\int 2e\beta t\,e^{-2\beta t}\,d\mu(t).
+$$
+Indeed $z_m^2/t\le(\kappa/\tau)^2t e^{-2\beta t}$ for $t=m\tau$, with asymptotic equality for $t$ in a fixed bounded positive interval as $h\to0$. The known-rate optimum is $(\kappa/\tau)^2/(2e\beta)$ to leading order. A schedule assigning half its clock budget to each of two durations uses more records at the shorter duration.
+
+`ARGUED` Set $E(r)=\sup_\mu\inf_{a\le\beta\le b}R_\mu(\beta)$. Averaging $R_\mu$ over $d\beta/\beta$ gives $\int_a^b R_\mu(\beta)\,d\beta/\beta=e\int(e^{-2at}-e^{-2bt})\,d\mu(t)\le e$. Hence $E(r)\le\min(1,e/\log r)$. For any $q>1$, spread the available clock time uniformly in $\log t$ from $t=1/(2bq)$ to $q/(2a)$. Direct integration yields
+$$
+R_\mu(\beta)=\frac{e\big(e^{-\beta/(bq)}-e^{-q\beta/a}\big)}{\log r+2\log q}
+\ \ge\ \frac{e\big(e^{-1/q}-e^{-q}\big)}{\log r+2\log q}.
+$$
+A finite mesh in $\log t$ approximates this guarantee uniformly in $\beta$. Round each duration to an integer number of blocks and allot equal clock shares to the mesh cells. At fixed range and mesh the rounding errors vanish as $h\to0$ and $L\to\infty$. Taking the small-arc limit first, then letting $r\to\infty$ with $q=\log r$, gives $E(r)\sim e/\log r$. This is the loss in collected information from choosing the clock schedule before calibration. The error formula for a specific calibrated rate uses that rate in the likelihood.
+
+### How do rounded native blocks read prime lags? {#ou-rounded-native-block-prime-lags}
 
 `MODEL` Test the concatenation with a prime chosen in advance. Register both paths to the same initial tangent frame and take the relative principal angle of the final frames as the time input of a unit-gain spectral clock. Shrink the arcs along the rational circle family above, for which the spinor coordinates and the edge overlap $\cos h$ are rational. Let $m$ be the nearest integer to $\log2/\kappa_1$ and set $t_h=m\kappa_1$. For small $h$ we have $t_h<\pi$, so the principal angle has not folded and $|t_h-\log2|\le\kappa_1/2$. Comparing the scalar edge clocks of the two twelve-edge blocks gives zero time difference throughout. To obtain $t_h$, the instrument preserves the frame between blocks and reads the relative rotation of the experimental and reference frames.
 
@@ -140,6 +286,66 @@ $$
 For instance one may take $H=h^{-3}$. The frozen classical RH input gives $\rho=1/2+i\gamma$, so the term $2^\rho/\sqrt2$ in the fixed-target Landau formula equals $e^{i\gamma\log2}$. The experiment chooses the target lag $\log2$ and specifies the sampling window and law used in this limit. [Fixed-lag Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) · [Frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 `ARGUED` Reaching the target requires $m\sim4\sqrt2(\log2)h^{-4}$ blocks. The total scalar time of either path is $12m[-K\log(\cos h)]\sim24\sqrt2 K(\log2)h^{-2}$. Although the single-block rotation becomes arbitrarily small, the total time required for the prime lag increases as the arcs shrink.
+
+`MODEL` The same relative rotation also permits a comparison of products and prime powers. For $j=2,3,4,6$ take $m_j$ nearest $\log j/\kappa_1$. Count blocks either by adding previously selected counts or by rounding the target directly. The integers $2m_2$ and $m_4$ differ by at most one, as do $m_2+m_3$ and $m_6$. Every limiting angle involved lies below $\pi$. At each chosen block count, compare with an equal number of the backtracking reference blocks.
+
+`ARGUED` Write $X_j=\cos(\Gamma m_j\kappa_1)$ with a single ordinate $\Gamma$ sampled uniformly from the positive zeros through $H$. Under the height condition above, rounding any of these lags by $O(\kappa_1)$ changes its mean by $o(1/\log H)$. At twice the lag for $2$, the fixed-lag Landau coefficient is $-\log2/2$, because the limiting exponential is $4$. Adding the lags for $2,3$ gives coefficient zero at $6$. Their difference likewise gives zero at $3/2$. It follows from the cosine product identity that
+$$
+(\log H)\operatorname{Cov}(X_2,X_3)\longrightarrow0,\qquad
+(\log H)\bigl(\operatorname{Var}(X_2)-\tfrac12\bigr)\longrightarrow-\frac{\log2}{4}.
+$$
+Indeed each marginal mean is $O(1/\log H)$, and $X_2^2=[1+\cos(2\Gamma m_2\kappa_1)]/2$. The repeated and mixed records both add the same kind of geometric angle. Their distinct first corrections measure the prime-power support of the spectral readout.
+
+`ARGUED` What if one block is long enough for the highest ordinates in the window to resolve its angle? Keep the nearest-integer counts $m_j$ for $j=2,3$ and take $H\kappa_1\to C\in(0,\infty)$. Along any subsequence on which $m_j-\log(j)/\kappa_1\to d_j$, write $s_j=\operatorname{sinc}(C d_j)$ with $\operatorname{sinc}(u)=\sin(u)/u$ and $\operatorname{sinc}(0)=1$. With $A_j=\log(j)/\sqrt j$, the two means, the shared-draw covariance and the repeated-$2$ variance obey
+$$
+\begin{aligned}
+(\log H)\,\mathbb E X_j&\longrightarrow -A_js_j,\\
+(\log H)^2\operatorname{Cov}(X_2,X_3)&\longrightarrow-A_2A_3s_2s_3,\\
+(\log H)\big(\operatorname{Var}(X_2)-\tfrac12\big)&\longrightarrow-\tfrac{\log 2}{4}\operatorname{sinc}(2C d_2).
+\end{aligned}
+$$
+To obtain these limits, multiply the fixed-frequency Landau sum through height $u$ by $e^{i\eta u}$ using partial summation, where $\eta$ is the rounding error in the lag. The real part of the linear main term acquires the factor $\operatorname{sinc}(H\eta)$. Its remainder is $O((1+H|\eta|)\log(2+H))$ before dividing by the zero count. At $\log6$ and $\log(3/2)$ the main terms vanish, so the shared raw product has mean $O(1/H)$. Subtracting the two marginal means' product gives the second line. At twice the rounded lag for $2$, the frequency error is doubled and the prime-power weight at $4$ enters the third line. [Fixed-frequency detuning calculation](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-prime-detuning)
+
+`ARGUED` Every $(d_2,d_3)\in[-1/2,1/2]^2$ occurs along a sequence of native preparations. As $x$ ranges over an unbounded positive ray, $(x\log2,x\log3)$ modulo one visits every open set of the two-torus arbitrarily late. The frequencies have no nonzero integer relation, by unique prime factorization. The reciprocal angle $1/\kappa_1$ is continuous along the small-arc family away from its limiting endpoint and tends to infinity there. Its values therefore cover a ray. Rational circle parameters are dense, so they can approximate each visit inside its open rounding cells. Ties can be approached from either side. Set $H=C/\kappa_1$ along the chosen sequence. For $C<2\pi$, both prime means keep a nonzero leading coefficient uniformly over the rounding cells. Yet for $\pi\le C<2\pi$, take $d_2=\pi/(2C)$ and $d_3=0$. The leading correction for the square vanishes while the two prime means retain respectively $2/\pi$ and $1$ times their exact-lag coefficients. Once $C\ge2\pi$, the choice $d_2=\pi/C$ can also erase the leading coefficient for $2$.
+
+### Can a third native triangle reveal the order from one scalar frame reading? {#ou-native-equilateral-third-trace}
+
+`MODEL` Fix a family of readouts and allowable paths. Call two histories with the same initial and final spinors operationally equivalent if every common admissible prefix and suffix gives the same readouts. For an apparatus reporting the endpoints and total additive clock, equality of these data is sufficient because the common pieces add the same times. The empty prefix and suffix give necessity. For the two loops $AB,BA$ above even the traces of the two frame rotations agree, since the rotations are conjugate. Enlarge the experiment by first running one fixed loop $C$ and retaining one scalar, the trace of the total frame rotation. The frame is carried through all three blocks. Each history still has the same signed endpoints and nine identical edge times. [Continuous path replacement rules and their clock](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-continuous-right-retracing)
+
+`ARGUED` Let $A,B$ repeat addresses $30030,462$ respectively three times. For $C$ repeat address $33$ three times, traversing the triangle of address $910$ in reverse. In the oriented tangent basis $(-\rho+w i,j,k)$ the rotation axes are $(1,w,w),(1,w,-w),-(1,-w,w)$ divided by $\sqrt{1+2c}$, where $c=w^2=\cos h$. Put $x=\cos(\theta/2)$, $y=\sin(\theta/2)$ for the common excess $\theta$ above. The sum of pairwise axial dot products is $\Sigma=(2c-1)/(1+2c)$ and the absolute scalar triple product is $D=4c/(1+2c)^{3/2}$. For an axis $n$ use the quaternion lift $(x,yn)$. Multiplying three lifts gives the same even part in the two orders and opposite scalar triple products, so their scalar parts are
+$$
+X\pm Y,\qquad X=x^3-xy^2\Sigma,\qquad Y=y^3D .
+$$
+Throughout $0<h<\pi/2$, $x>y>0$, $\Sigma<1$ and $D>0$, hence $X,Y>0$. A frame rotation with lift scalar $z$ has trace $4z^2-1$. In chronological order $CAB$ has lift scalar $X+Y$ and $CBA$ has $X-Y$. Thus the trace of $CAB$ exceeds that of $CBA$ by $16XY$ at every such scale. For known $h$, an absolute trace error strictly below $8XY$ permits identification by a midpoint threshold.
+
+For small $h$, $\theta=\sqrt3\,h^2/4+O(h^4)$ and $D\to4/(3\sqrt3)$. The trace difference is $h^6/8+O(h^8)$. The two principal angles $\phi_1,\phi_2$ themselves are each $\theta\,|n_A+n_B+n_C|+O(\theta^2)$, where $|n_A+n_B+n_C|\to\sqrt{11/3}$. Using $\operatorname{tr}R=1+2\cos\phi$ gives
+$$
+|\phi_1-\phi_2|=\frac{h^4}{4\sqrt{11}}+O(h^6).
+$$
+For this pair of histories, one fixed probe loop followed by a total frame trace reading suffices. The unprobed trace cannot distinguish the pair. An instrument reading only endpoints and scalar time continues to agree even after the probe.
+
+### When do all native trace probes give the same reading? {#ou-native-equilateral-trace-kernel}
+
+`MODEL` Compare two closed histories with the same signed basepoint and the same additive clock. Write $U,V\in SO(3)$ for their round tangent-frame transports. A probe loop of transport $P$ measures the total trace $\operatorname{tr}(PU)$. Allow each native loop and its reverse as a probe. If $U=V$, all such readings agree. Conversely, reverse the first history. Its probe gives $3$ on the first and $\operatorname{tr}(U^{-1}V)$ on the second. A proper rotation has trace three exactly at the identity. Thus equality of the transports is necessary and sufficient for agreement in every trace context. A common prefix and suffix also reduce to a single probe product by cyclicity of trace.
+
+`ARGUED` How many probes can one fix before seeing the histories? Use the preparation $q=(12+5i)/13$ and the four equilateral triangle blocks above together with their reverses. All blocks have the same duration, so equal-clock words have the same block count. Let $E$ be the empty probe. Write $A,B,D$ for three repetitions of addresses $30030,462,910$, respectively. **Four fixed probes $E,A,B,D$ distinguish all equal-clock words with different transports**, for every block count. In the oriented tangent basis above, the positive-scalar lift of the forward block with signs $(u,v)$ is proportional to
+$$
+p_{uv}=(7813,325,300u,300v).
+$$
+Indeed $c=144/169$ and $\tan(\theta/2)=(1-c)\sqrt{1+2c}/(1+3c)$ by the equilateral angle formula. Multiplication by the unit axial vector $(1,w u,w v)/\sqrt{1+2c}$ gives the displayed vector-to-scalar ratios. Divide each integer lift by the same norm $N$. Every numerator, including that of each inverse, reduces modulo five to the nonzero scalar $3$. A word of $m$ blocks therefore has denominator $N^m$ and numerator congruent to the scalar $3^m$. Equal traces for two words of the same length give real numerators of equal absolute value. Their common nonzero residue modulo five also fixes their relative sign. This applies after adding each common probe. The four linear forms $\Re(p x)$ from $E,A,B,D$ are independent, since their coefficient rows are, up to fixed coordinate signs, $(1,0,0,0),p_{++},p_{+-},p_{-+}$. Thus their real values determine the lift. The four probes even distinguish transports at different block counts. Divide every integer generator by $7813$ to obtain a rational projective lift congruent to $1$ modulo five, with all denominators prime to five. Products retain this residue. For two candidate lifts $r,s$ and a probe lift $p$, put $u_p=\Re(pr)$ and $v_p=\Re(ps)$. Both are congruent to $1$. Equal traces force $(u_p/v_p)^2=|r|^2/|s|^2$, independently of $p$. The four ratios have the same residue $1$, so all four equal the same rational number $k$ since its two possible signs have different residues. Independence of the four rows gives $r=ks$, hence equality of the rotations.
+
+Any three fixed native probe words $H_1,H_2,H_3$ admit an exact equal-clock collision. Replace the unknown $U$ by $Z=H_1U$ and the probes by $I,X=H_2H_1^{-1},Y=H_3H_1^{-1}$. If $X,Y$ do not commute, take $Z_1=XY$ and $Z_2=YX$. Their traces agree under all three probes by cyclicity. If $X,Y$ commute, choose a nonidentity $R$ among them, or any nonidentity available rotation if both are identities. Choose an available $S$ that does not commute with $R$. Such an $S$ exists since the rotations commuting with both $A$ and $B$ fix their two nonparallel oriented axes and hence are the identity. Take $Z_1=RS,Z_2=SR$. The element $R$ commutes with all three normalized probes, again giving equality by cyclicity. In both cases $H_1^{-1}Z_1$ and $H_1^{-1}Z_2$ are distinct reachable rotations represented by words with identical block counts.
+
+For a prescribed *finite catalogue*, a single probe chosen for that catalogue distinguishes every distinct transport in it. At the specified preparation, $\cos\theta$ is rational and lies strictly between $1/2$ and $1$, as follows from $p_{++}$. A rotation of finite order would make $2\cos\theta$ a rational algebraic integer, hence an integer. Powers of $A$ and $B$ are therefore dense in their respective circles of rotations, and the two nonparallel infinitesimal generators and their cross product span the rotation Lie algebra. Native words are dense in $SO(3)$. For each pair $U\ne V$, equality of the two traces cuts out a proper real-analytic zero set in this connected group, since the probe $U^{-1}$ separates them. The complement of finitely many such zero sets is nonempty and open, so contains a native word. The choice of this one probe can depend on the catalogue.
+
+`CERT` If the unknown may instead be **any rotation in $SO(3)$**, six fixed trace probes are necessary and sufficient, and the same preparation realizes the six probes $E,A,B,D,AB,AD$. For a unit quaternion lift $x$, each trace determines $\langle p,x\rangle^2$ after conjugating the unknown and normalizing the probe. With five probe rows, choose a nonzero vector $v$ orthogonal to three and a nonzero $u$ orthogonal to the other two and to $v$. The equally normalized vectors $u+v$ and $u-v$ represent different rotations with identical readings.
+
+For the six displayed probes, use unnormalized rows $1,a,b,d,ba,da$ where $a=p_{++}, b=p_{+-},d=p_{-+}$ and words run left to right. Every four rows are independent. For each split into triples, the two normal lines are nonorthogonal. To check both statements modulo $23$, the rows reduce to
+$$
+(1,0,0,0),\ (16,3,1,1),\ (16,3,1,22),\
+(16,3,22,1),\ (17,6,3,0),\ (17,2,0,15).
+$$
+For rows $a,b,d$, form their normal with coordinates $n_j=(-1)^j\det[a,b,d]_{\widehat j}$, $j=0,1,2,3$, deleting column $j$. In increasing index order the product of the 15 numbers $n\cdot p$ over four-row subsets is $9\bmod 23$. The product of the ten normal dot products for complementary triples is $11\bmod 23$. If two distinct unit lifts $x,y$ represented different rotations with the same readings, each row would annihilate one of $x+y,x-y$. These two nonzero vectors are perpendicular. Four rows cannot annihilate either. A split into triples would force their two normal lines to be perpendicular. Both possibilities are excluded. All the probe counts here refer to exact calibrated traces.
 
 ### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
 

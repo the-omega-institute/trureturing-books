@@ -503,6 +503,94 @@ $$
 
 Thus $I$ is finite and is positive by continuity and $P(0)>\log5$. Write $J(u)=\int_0^u(P(t)-\log5)\,dt$. The objective above $\log5$ is $s\gamma+J(2s)/(2s)$. Testing $s=\sqrt{I/(2\gamma)}$ bounds its minimum by $\sqrt{2I\gamma}$. Every minimizer tends to infinity as $\gamma\downarrow0$ because the excess stays positive on finite $s$-intervals. There $J(2s)\to I$, and the arithmetic-geometric mean inequality gives the matching lower asymptotic $\sqrt{2I\gamma}$.
 
+**The peak count and the moving threshold.** Put $N=\log_\Lambda M$ and $I=\int_0^\infty(P(t)-\log5)\,dt$, with the displacement pressure $P$ above. At the exact peak coefficient, the count satisfies
+
+$$
+\log A_0(M)=N\log5+\sqrt{2IB_*N}+o(\sqrt N),
+$$
+
+where $B_*>0$ is given below. More generally, for every $0\le\gamma=\gamma(M)<1$ with $\gamma(M)\to0$,
+
+$$
+\log A_\gamma(M)
+=N\log5+\sqrt{2I N(B_*+\gamma N)}
+  +o\!\left(\sqrt{N(1+\gamma N)}\right).
+$$
+
+The critical window is $\gamma$ of order $1/N$. If $\gamma N\to u<\infty$, the excess over $N\log5$, divided by $\sqrt N$, tends to $\sqrt{2I(B_*+u)}$. If $\gamma N\to\infty$, the excess is asymptotic to $\sqrt{2I\gamma}\,N$.
+
+Let $\kappa=\lim_n\ell_n/\Lambda^n=\beta^3/f'(\beta)$. The trace formula gives $h_n(X)=\kappa\Lambda^n v(X)+O(\beta^{-2n})$, with $0<\kappa\le2$ by the block-length bounds. Choose an actual factor $X_0\cdots X_j$ of $W$ with $0\le j\le2$, and an overall sign $\eta\in\{-1,1\}$. Give the left and right endpoints the initial signs $-\eta$ and $\eta(-1)^j$ in their $Z_n$ expansions. Follow two legal infinite addresses starting in $X_0$ and $X_j$. At step $q$ from the coarse end write $\delta_q=(P_{j_q}-P_{i_q})v$ for their displacement digit and $e^{(q)}$ for their deficit. Set
+
+$$
+x=\kappa\left(\sum_{i<j}v(X_i)+\sum_{q\ge1}\Lambda^{-q}\delta_q\right),
+\qquad
+b=-2\eta\sum_{i<j}(-1)^i\mathbf1_{\{X_i=C\}} .
+$$
+
+The variational constant is
+
+$$
+B_*=\max_{\kappa/\Lambda\le x\le\kappa}
+\left(\frac{24}{5}+b-4\log_\Lambda x-2\sum_{q\ge1}e^{(q)}\right).
+$$
+
+An infinite deficit gives value $-\infty$. The legal address space is compact, $x$ is continuous, and the sum of deficits is lower semicontinuous, so the maximum is attained. In the actual factor $AA$, take $\eta=1$ and identical addresses using only $5,7,9$. Then $x=\kappa$, $b=0$, and every deficit vanishes, giving $B_*\ge24/5-4\log_\Lambda\kappa>0$.
+
+For a finite enclosure, truncate $x$ after $J$ moves to obtain $x_J$ and set $\delta=C\Lambda^{-J}$, with $C$ strictly larger than $\kappa\max_{i,k}|(P_k-P_i)v|/(\Lambda-1)$. Maximize the same expression with the first $J$ deficits and with $x$ in $[x_J-\delta,x_J+\delta]\cap[\kappa/\Lambda-\delta,\kappa+\delta]$, taking $J$ large enough that the enlarged shell is positive. These upper bounds converge to $B_*$ by taking a limit of maximizing prefixes and using lower semicontinuity. The actual factors of length at most three are obtained by taking subwords of the three letter images and of $\tau(X)\tau(Y)$ for the five actual pairs $AA,AB,AC,BA,CA$, since a triple crosses at most one boundary between images.
+
+The coarse maximum has a closed form. Write $y=x/\kappa$, $D=\sum_q e_q$ and $g=D-b/2$. Maximizing the surplus is equivalent to minimizing $y\beta^{2g}$ on $\Lambda^{-1}\le y\le1$. Here $g$ is an integer and $g\ge0$. A negative value would require $D=0$, $b=2$. Infinite zero loss forces both initial signs negative, which requires one crossing with $\eta=+1$, giving $b\le0$. If $g\ge2$, the objective is at least one. With two crossings there is a full middle block, so $y\ge\beta^{-1}>0.49>y_*$.
+
+Let $p_i=P_i v$. At zero loss the infinite address must keep a negative sign and use odd indices $5,7,9$. In any of the three initial types the smallest fractional offset is $t=p_5/(\Lambda-1)$. The largest is $T_A=T_B=p_9/(\Lambda-1)$, while $T_C=(p_5+T_B)/\Lambda$, since $C$ admits only $5$. For $g=0$ and at most one crossing, $D=1,b=2$ would require crossing a $C$ with $\eta=-1$. Both initial signs are then positive, costing at least two. Thus $g=0$ requires zero loss and a crossing of $A$ or $B$. The unique minimum is on $BA$, with the left index always $9$ and the right always $5$. Its value is $y_*=(\beta-1)+t-T_B=(\beta^2-2)/(\beta+1)$, between $\Lambda^{-1}$ and $0.49$.
+
+For $g=1$ the following finite comparison eliminates all competitors after one move. Start in each of $A,B,C,AA,AB,AC,BA,CA$ and each orientation. Set $D=1+b/2$. For each legal first pair $i,j$, let $d=D-e_1$ and discard it if $d$ is smaller than the number of positive child signs. Put $a=y_0+(p_j-p_i)/\Lambda$, where $y_0=0$ in one block and $y_0=v(X_0)$ across a boundary. With child types $X,Y$, bound $y$ by the interval
+
+$
+a+\Lambda^{-1}
+\begin{cases}
+[t-T_X,T_Y-t],&d=0,\\
+[-v(X),v(Y)],&d>0.
+\end{cases}
+$
+
+Substitution leaves 212 pairs. For 17 of them the upper endpoint is negative. For the other 195 the lower endpoint exceeds $19/100$. These strict comparisons follow by interval arithmetic with $1.839286755<\beta<1.839286756$, obtained by evaluating $f$ at the two rationals. Thus $y\beta^2>(19/100)\beta^2>0.49$ for every admissible competitor. The maximizing physical length ratio is $x_*=\kappa y_*$, giving $B_* = 24/5-4\log_\Lambda x_*$.
+
+For a depth-$n$ realization write $x_n=m/\Lambda^n$, $w=2\sum_{r=1}^n r e_r$, and $H=\sqrt{n(1+\gamma n)}$. The signed charge from the crossing formula is $2n^2+(2+b)n-w$ plus the sum of the bounded residuals of the moves and a bounded terminal term. For $x_n$ in a compact positive interval the threshold is
+
+$$
+(2-\gamma)(\log_\Lambda(m+2))^2
+=2n^2+(4\log_\Lambda x_n-\gamma n)n+O(1+\gamma n).
+$$
+
+A qualifying representative in $\ell_{n-1}<m\le\ell_n$ therefore has $w=O(H^2)$. Since a positive deficit at level $r$ costs at least $2r$, there are $O(H)$ such levels. Mark them, their immediately coarser neighbors, and level one. At every unmarked level both endpoint signs are negative and both indices belong to $\{5,7,9\}$. For a given difference $d_r=(j_r-i_r)/2$, the largest pair residual from the $K_i$ table is $2+(2-|d_r|)$, attained for each of the five digits. Its uniform mean is $14/5$.
+
+Fix $\varepsilon>0$. At most $5^n\exp(-c_\varepsilon n+o(n))$ lengths have a qualifying representative whose unmarked residual bounds sum to more than $(14/5+\varepsilon)n$. For any fixed marked set, the uniform independent five-digit choices have a bounded-variable exponential tail at that threshold. Choosing the $O(H)$ marked levels and their at most $169$ digits per level costs $\exp(o(n))$ since $H=o(n)$. For each crossed-block configuration a digit word determines a physical length. For the other lengths the residual sum is at most $(14/5+\varepsilon)n+O(H)$. The cost of the first $J$ coarse moves is $2n\sum_{q\le J}e^{(q)}+O(J^2)$. The trace formula gives $x_n=x_J+\kappa\sum_{q=J+1}^{n}\Lambda^{-q}\delta_q+O(\Lambda^{-n})$, so for fixed $J$ and large $n$, $x_n$ belongs to both intervals in the finite enclosure. The residual bound, threshold expansion and enclosure thus leave a cost budget of at most $\gamma n^2+(B_*+3\varepsilon)n$ after a sufficiently long fixed prefix, for all sufficiently large $n$ along $\gamma\to0$.
+
+To count with this budget, put $w_h(z)=h^2 X_h(z)$ for the minimum cost at depth $h$ and let $\mathcal Z_{h,H}(\lambda)=\sum_z e^{-\lambda w_h(z)/H}$. Use either the unrestricted initial states or the restriction to $A,A$ with both signs negative, defining the minimum within the chosen set. For each $\lambda>0$, as $H\to\infty$ and $h/H\to\infty$, the depth-dependent pressure yields
+
+$$
+\frac{\log\mathcal Z_{h,H}(\lambda)-h\log5}{H}
+\longrightarrow \frac{I}{2\lambda}.
+$$
+
+Indeed, split the finest $k=\lfloor KH\rfloor$ levels from the rest with fixed $K>0$. Their pressure excess divided by $H$ tends to
+$(2\lambda)^{-1}\int_0^{2\lambda K}(P(t)-\log5)\,dt$ by $F_k(\lambda k/H)\to F(\lambda K)$, using the uniform Lipschitz bound from $0\le X_k\le4(1+1/k)$. Cutting a minimizing representative bounds the full sum above by the product of the two parts' sums. To bound the coarser sum, mark positive-deficit levels, their coarser neighbors, and the finest level of that part. The sum of weights there is bounded by $y5^{h-k}\prod_{r>k}(1+y^2 e^{-2\lambda r/H})$, where $y=169/5$ and the product can extend to infinity. Its excess over $(h-k)\log5$, divided by $H$, is at most $y^2e^{-2\lambda K}/(2\lambda)+o(1)$. For the lower bound use all five zero-loss digits at each coarser level except two for a fixed link into the restricted fine initial state. Starting in the restricted state at depth $h$, one terminal state of the zero-loss part retains a constant fraction of its distinct displacements. The fixed link costs $O(KH)$ in $w_h$, and a joined displacement has bounded multiplicity by the separation of coarse displacements and the bound $|z|\le C\Lambda^k$ on the fine displacement. Letting $K\to\infty$ proves the pressure limit for both initial-state choices.
+
+Exponential tilting gives a log count of $h\log5+H\sqrt{2Ia}+o(H)$ under a budget $aH^2$, for $a>0$. For the upper bound use $\lambda a+I/(2\lambda)$ and minimize in $\lambda$. Under the restricted weights with parameter $\lambda$, the bounds from parameters $\lambda\pm t$ for small $t>0$ concentrate $w_h/H^2$ exponentially near $I/(2\lambda^2)$, the negative derivative of the limiting pressure. Counting a small interval about this value gives excess rate at least $I/(2\lambda)+\lambda(I/(2\lambda^2)-\varepsilon)$ when the interval of radius $\varepsilon$ lies strictly below $a$. Shrink the interval and let $\lambda$ decrease to $\sqrt{I/(2a)}$. The same asymptotic bounds hold for a varying $a$ in a compact positive interval by taking subsequences on which $a$ converges.
+
+Here the normalized physical budget is
+
+$$
+B(\rho)=(1-\rho)B_*+\rho,\qquad
+\rho=\frac{\gamma n}{1+\gamma n},\qquad
+H^2B(\rho)=n(B_*+\gamma n).
+$$
+
+For each fixed prefix, the remaining displacement determines the length. Apply the count to depth $n-J$ with budget $(B(\rho)+3\varepsilon)H^2$ and sum over the finitely many prefixes for the shell upper bound. For a lower bound, fix a maximizing address through a sufficiently long prefix, past its last positive deficit. For sufficiently large $n$, every completion satisfies $|4\log_\Lambda x_n-4\log_\Lambda x|\le\varepsilon$. With $H\ll k\ll n$, fill the $n-J-k-2$ intervening levels by the five zero-loss digits, choosing a pair that attains the residual bound at each level. Both parent types are $A$ or $B$ and both signs stay negative, so these choices remain legal. A fraction tending to one has residual sum at least $(14/5-\varepsilon)n$. Retain a common terminal pair state at constant cost and use a fixed two-step link into $A,A$ with both signs negative. The link costs $O(k)$ and the residuals of the last $k+2$ levels are $O(k)$. With $\varepsilon$ small enough that $B(\rho)-4\varepsilon>0$, any restricted fine displacement with cost at most $(B(\rho)-4\varepsilon)H^2$ can now be used. Its realizing path gives an actual interval in $\tau^n(X_0\cdots X_j)$, of positive length at most $3\ell_n$. The signed charge exceeds the threshold strictly, since the margin $4\varepsilon H^2$ absorbs the two errors of size $\varepsilon n$ and the $o(n)$ terms.
+
+The coarse zero-loss digits are $d_r\beta$, whose sums distinguish their words since $\Lambda>5$. For a fixed joined displacement, subtract the fixed prefix and link contributions and divide by $\Lambda^{k+2}$. The bound on the depth-$k$ displacement confines the coarse sum to a bounded interval with boundedly many values by algebraic separation, and each value fixes the fine displacement. Finally, the translation by crossed block lengths and the trace formula give bounded multiplicity from displacements to integer lengths for each configuration. Thus the lower count has logarithm at least $n\log5+H\sqrt{2I(B(\rho)-4\varepsilon)}+o(H)$, while the shell upper bound has $B(\rho)+3\varepsilon$ in the square root. Sending $\varepsilon\downarrow0$ gives the same leading correction in both bounds.
+
+For the lower count choose the largest $n$ with $3\ell_n\le M$. For the upper count sum shells through the least depth with $\ell_n\ge M$, using the same $\gamma(M)$ in each. Both cutoff depths are $N+O(1)$. The shell correction $\sqrt{2In(B_*+\gamma n)}$ increases with $n$, the errors divided by $H$ vanish in the joint limit $n\to\infty$, $\gamma\to0$, and the factors $5^n$ sum geometrically. Replacing either cutoff depth by $N$ gives the stated estimate. The next-order term within the stated error remains open.
+
 **An explicit sequence below the peak.** Let $m_n=h_n(A)+h_n(C)$ with $h_n(X)=|\tau^n(X)|$. For the actual fixed word,
 
 $$
@@ -545,6 +633,43 @@ Indeed the difference of two proper offsets has absolute value less than $h_k(A)
 Here are finite checks for the table. For the initial row subtract the counts of one of $A,B,C,AA,AB,AC,BA,CA$ and apply the corner test. This leaves $(1,0,0),(0,0,1),(1,-1,1),(-1,0,1),(0,-1,1),(0,0,0)$. For each signed representative and each $p$, form $d',p',w$ above for $0\le i,j\le12$, keeping $d'$ when it passes the two corner inequalities. All retained rows appear in the table. Taking the maximum of zero and all $3w-2+H(d',p')$ for each $(d,p)$ reproduces its displayed entry. For example from $(d,p)=((0,-1,1),-1)$ the pair $(8,4)$ gives $d'=(1,0,-1)$, $p'=+1$ and $w=0$, hence $3w-2+H(d',p')=2$. The 30 signed states have 284 distinct directed pairs of states in this check; when a pair repeats, its largest gain suffices. This includes every actual descent from $k$ to $k-1\ge1$. The last step contributes $O(1)$. Multiplying $3w-2\le H(d,p)-H(d',p')$ by $2k/3$ and summing leaves an $O(n)$ boundary and telescoping term because $0\le H\le4$. The bounded single-level errors also sum to $O(n)$. This gives $E(m_n)\le(2/3)n^2+O(n)$.
 
 For a matching factor start from the actual top triple $ABA$, with its endpoints in the two $A$ blocks. The row is $d=(0,-1,1)$ and take $p=-1$. Repeat the successive index pairs $(8,4),(6,12),(11,9)$. Before these three steps the endpoint types, row and left sign are respectively $(AA,(0,-1,1),-1)$, $(BA,(1,0,-1),+1)$ and $(AB,(-1,1,0),-1)$. All indices exist in their parents. The third step returns to the first state, and the gains repeat $0,1,1$. Stop after exactly $n$ steps. Every one of the three rows has coordinate sum zero, so the two zero offsets at level zero have exactly the required displacement. Lifting through the chosen children gives proper offsets with $v-t=d h_n$ at the two top endpoints. The interval crosses the first $A,B$ blocks and has length exactly $m_n$. The sum of $2k w$ differs by $O(n)$ from $(2/3)\sum_{k=1}^n2k$ by grouping complete triples. This proves the lower bound for every residue of $n$ modulo three. Finally $\log(m_n+2)=n\log\Lambda+O(1)$.
+
+**One quarter of an even-level $C$ block.** In the actual word the prefix of length $20$ has charge $-4$, and every factor of length $20$ has absolute charge at most $4$. The same agreement between a prefix and the maximum over all starts holds at every length
+
+$$
+L_r=\frac{h_{2r}(C)-1}{4},\qquad E(L_r)=2r(r+1)\qquad(r\ge1).
+$$
+
+To locate the prefix endpoint inside the initial $\tau^{2r}(A)$, repeat the two child indices $1,7$ from the top down and end at offset zero. These children take $A$ to $B$ and back to $A$. With $e_X$ the coordinate row for $X$, direct multiplication gives $P_1M+P_7=(11,6,3)=e_C(M^2-I)/4$. Summing the skipped lengths over the $r$ pairs telescopes to $L_r$, proving integrality as well. Both indices preserve the sign in the recursion for $Z$. Index $1$ adds zero, and at index $7$ with $k=2j-1$ levels remaining the increment is $-2k-2=-4j$. Since $Z_0=-1$ and the top level is even, the prefix charge is $-2r(r+1)$.
+
+For the upper bound let $n=2r$. Since $L_r<h_n(C)$, every interval crosses zero or one boundary. Use the preceding endpoint formula with $T_k=-Z_k$ and assign a boundary to the following block. For proper offsets $t,v$, keep a row $z$ and signs $p,q$ with $4(v-t)=zh_k-1$. At a common block the roots $(z,p,q)=(e_C,p,-p)$, $p=\pm1$, give the two orientations of the endpoint difference. Crossing a block $X$ gives roots $(e_C-4e_X,p,p)$ and adds the correction $-p d_n(X)$ to $pT_n(t)+qT_n(v)$.
+
+Here is a finite recursion for the upper bounds. Write $-K_i=2k\chi_i+c_i$ with $c=(0,0,1,1,1,1,2,2,2,1,1,1,1)$. From $u=(z,p,q)$ take every $0\le i,j\le12$, including choices unavailable in shorter parents to obtain an upper bound. Form
+
+$$
+v'=(z',p',q')=(zM+4(P_i-P_j),\,p(-1)^{i+1},\,q(-1)^{j+1}),
+\qquad w=p\chi_i+q\chi_j,\quad c'=pc_i+qc_j .
+$$
+
+The two prefix terms contribute $2kw+c'$ before descent. From each root generate successive states, retaining a child at a positive level only if
+
+$$
+\min_{1\le a\le3}(z'h_a-4h_a(A))<0,\qquad
+\max_{1\le a\le3}(z'h_a+4h_a(A))>0 .
+$$
+
+Indeed proper integer offsets give $-4h_k(A)<zh_k<4h_k(A)$. The characteristic polynomial of $M$ is $x^3-11x^2-5x-1$, so each $h_k$ with $k\ge1$ is a nonnegative combination of $h_1,h_2,h_3$. The two tests therefore retain every physical pair. A state at parity $\eta=k\bmod2$ has $z\bmod4=(0,2\eta,1)$, which flips to the opposite phase under the row update.
+
+For reproducibility, the following maxima specify the entire finite calculation. At level one use every index pair with $\sum_X z'_X=1$, without the positive-level test. Both leaf offsets are zero and $T_0=1$, so set $V_1(u)=\max(2w+c'+p'+q')$ over these pairs for odd-phase $u$. For $k=2,3,4,5$, take $V_k(u)=\max_{u\to v'}(2kw+c'+V_{k-1}(v'))$ at the appropriate parity, with an empty maximum equal to $-\infty$. Closing the eight roots under the positive-level tests gives 40 states, 514 retained index pairs counted by source, and 112 terminal pairs. The numbers of finite values at levels one through five are $18,20,20,20,20$.
+
+Put $B_k=\lfloor(k+1)^2/2\rfloor$. For each $u$ take $j=2+\eta$, $D_j(u)=V_j(u)-B_j$ and $a_u=(D_{j+2}(u)-D_j(u))/2$, where $D_{j+2}$ is defined in the same way. Bound the value at later levels of this parity by $U_k(u)=B_k+D_j(u)+(k-j)a_u$. Substitution in the 514 index pairs above gives
+
+$$
+\min_{u\to v'}(2w+a_{v'}-a_u-1)=-8,\qquad
+\max_{u\to v'}(2w+a_{v'}-a_u-1)=0 .
+$$
+
+At $k=4,5$ the inequality $2kw+c'+U_{k-1}(v')\le U_k(u)$ holds by the defining maxima and interpolation. Its left side minus its right side has slope $2w+a_{v'}-a_u-1$ on each parity, since $B_k-B_{k-1}=k+\eta$. This proves the bound by induction from levels two and three. At the eight roots, take the common-block case first, then crossings of $A,B,C$, using $p=-1,+1$ in each pair. The slopes $a_u$ are respectively $0,0,0,0,0,0,-2,2$, exactly canceled by the whole-block corrections. Subtracting $B_2$ from the corrected $V_2$ gives $0,0,-2,0,-2,0,0,0$. Thus every physical interval has absolute charge at most $B_{2r}=2r(r+1)$. With $\log(L_r+2)=2r\log\Lambda+O(1)$, the subsequence has normalized coefficient $1/[32(\log\beta)^2]$.
 
 **Manual derivation.** A lower bound between the peaks also holds at almost every length. For each fixed $0<c<4/(8\log\beta)^2$, there is some $\delta>0$ such that, as the integer $M\to\infty$,
 
@@ -629,5 +754,5 @@ Hermisson's discussion of multi-letter substitutions with marginal renormalizati
 :::
 
 ::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
-What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $m_n=h_n(A)+h_n(C)$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[24(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
+What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $L_r=(h_{2r}(C)-1)/4$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[32(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
 :::
