@@ -8,7 +8,7 @@
 
 ## 前两个共轭对 {#ou-cayley-four-label-information}
 
-`MODEL` 设正角 $a>b$ 来自最初两个正纵坐标 $\gamma_1,\gamma_2$，角为 $2\arctan(1/(2\gamma))$。依次排列 $a,-a,b,-b$，两个简单零点对给出条件化李权 $w=(p,p,q,q)$，其中 $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$，$2p+2q=1$。取表中 $\gamma_1\approx14.13472514$、$\gamma_2\approx21.02203964$，得到 $a\approx0.07071826$、$b\approx0.04756016$ 弧度，$p\approx0.34425780$、$q\approx0.15574220$。[LMFDB 零点表](https://www.lmfdb.org/zeros/zeta/)
+`MODEL` 设正角 $a>b$ 来自最初两个正纵坐标 $\gamma_1,\gamma_2$，角为 $2\arctan(1/(2\gamma))$。依次排列 $a,-a,b,-b$，两个简单零点对给出条件化李权 $w=(p,p,q,q)$，其中 $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$，$2p+2q=1$。取标定框中点 $14.134725142$ 与 $21.022039639$，得到 $a\approx0.07071826$、$b\approx0.04756016$ 弧度，$p\approx0.34425780$、$q\approx0.15574220$。[首两枚正纵标的素数幂标定](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 不同标签的中点只能为 $0,\pm(a-b)/2,\pm(a+b)/2$。因 $b<a<2b$，它们到直达角集合的最小距离为 $g=(a-b)/2\approx0.01157905$ 弧度。令仪器只返回一位，记录实测总角到直达集合的圆周距离是否大于 $g/2$。若绝对读数误差严格小于 $g/2\approx0.00578953$ 弧度，这一位恰好指示 $I\ne J$。记其概率为 $d$。直达角 $\theta_i$ 上保留的质量为联合概率 $\pi_{ii}\le w_i$，漏掉的总质量 $d$ 都转移到集合外，因此真实总角与直达角分布的总变差也等于 $d$。
 
