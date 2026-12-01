@@ -666,6 +666,88 @@ $$
 
 Each trial first constructs and retains the same $H$, then measures it with two ordinary calls. Trials redraw independently. Constructing $XY^{-1}Z$ separately requires the ability to implement the inverse of the sampled process, for example synthesis from known labels or separately supplied inverse access. The two readout calls count queries to the retained composite process. Preparation, retention, inverse access and the calibrated response are assumptions of the ideal access model.
 
+**Two adjacent orthogonal bias directions.** `ARGUED` The three slots can have equal bias strength while their cubic correction vanishes or yields a rotation block of rank one. Keep the independent sampling above and add a fixed phase $\phi_{\tau,p}$ at each prime in slot $\tau\in\{X,Y,Z\}$, setting
+
+$$
+s_{\tau,p}=\operatorname{sgn}_+\cos(\gamma_\tau\log p+2\pi v_{\tau,p}+\phi_{\tau,p}),\qquad
+c_{\tau,p}=\ell_p\cos\phi_{\tau,p}.
+$$
+
+Integrating the offset gives conditional mean $k\cos(\gamma_\tau\log p+\phi_{\tau,p})$. The main term in the fixed-frequency explicit formula above is real, so taking real parts replaces the single-coordinate coefficient $\ell_p$ by exactly $c_{\tau,p}$. Mixed frequencies still have no main term. Phase factors have modulus one, so the same finite-frequency estimate gives
+
+$$
+\Pr_T(s_\tau)=\frac1{64}\left(1+a_T\sum_p c_{\tau,p}s_{\tau,p}\right)
++O_{\ell^1}(e_T).
+$$
+
+The remainder bound is uniform over the fixed phases, and fixed translations preserve the Haar baseline. Every target $c_{\tau,p}\in[-|\ell_p|,|\ell_p|]$ is realized by $\phi_{\tau,p}=\arccos(c_{\tau,p}/\ell_p)$. Set every right-side phase to $\pi/2$, making its first-order coefficients zero. Write the left coefficient vectors in slot order as $x=c_{X,L}$, $y=c_{Y,L}$ and $z=c_{Z,L}$, and put $\delta_v(u_s)=v\cdot s/8$, extended by zero on $V$. Each $\delta_v$ has the same zero class sums and convolution cancellation as above, so the full process law is
+
+$$
+\mathcal L_T(H)=U^{*3}\otimes U^{*3}+a_T^3\Delta\otimes U^{*3}+O_{\ell^1}(e_T),\qquad
+\Delta=\delta_x*\delta_y^\vee*\delta_z.
+$$
+
+Its left rotation block is the exact ternary matrix product
+
+$$
+R(x,y,z)=\widehat\Delta(\rho)
+=\frac{[x]_\times[y]_\times^{\mathsf T}[z]_\times}{8}
+=\frac{(x\cdot y)[z]_\times-y(x\times z)^{\mathsf T}}8.
+$$
+
+Here $[x]_\times[y]_\times^{\mathsf T}=(x\cdot y)I-yx^{\mathsf T}$ and $x^{\mathsf T}[z]_\times=(x\times z)^{\mathsf T}$. The three one-dimensional Fourier blocks vanish, so the preceding Fourier inversion gives $\Delta=0$ exactly when $R=0$. A zero vector in any slot makes the product zero. For three nonzero vectors, if $x\cdot y\ne0$, the two sides of $(x\cdot y)[z]_\times=y(x\times z)^{\mathsf T}$ have ranks two and at most one, respectively, and cannot agree. Thus the full cubic coefficient vanishes precisely under
+
+$$
+\Delta=0\quad\Longleftrightarrow\quad x\cdot y=0\ \text{and}\ x\times z=0
+\qquad(x,y,z\ne0).
+$$
+
+In particular, for nonzero vectors satisfying $x\perp y$ and $y\perp z$, the vector $x\times z$ is parallel to $y$. Parallel outer directions give $R=0$, and linearly independent outer directions give rank one, with
+
+$$
+\|R\|_{\mathrm{op}}=\frac{\|x\|\|y\|\|z\|}{8}|\sin\theta|,\qquad
+\theta=\angle(x,z).
+$$
+
+Choose $0<\lambda\le\min_{p\in L}|\ell_p|$ and let $e_1,e_2,e_3$ be the standard basis in the registered frame. The coordinatewise phase formula realizes the two equal-strength settings
+
+$$
+(x,y,z)_0=(\lambda e_1,\lambda e_2,\lambda e_1),\qquad
+(x,y,z)_1=(\lambda e_1,\lambda e_2,\lambda e_3),\qquad
+R_0=0,\quad R_1=r e_2e_2^{\mathsf T},\quad r=\lambda^3/8.
+$$
+
+**The optimal leading term with one ordinary call.** In this section's ideal ququart access model, let $\Phi_{T,0},\Phi_{T,1}$ be the averaged composite channels constructed from these settings. Under the existing two-qubit identification, left conjugation acts as $1\oplus\rho$ on Pauli operator space. Writing $\sigma_2$ for the Pauli operator along $e_2$, the block $R_1$ corresponds to $\mathscr L(A)=r\sigma_2\operatorname{Tr}(\sigma_2A)/2$. Averaging the quaternion rotation formula directly gives $\sum_gU(g)\rho(g)=0$, so the right-side $U^{*3}$ averages to the channel $\mathcal D(A)=\operatorname{Tr}(A)I_2/2$. Consequently
+
+$$
+\Phi_{T,1}-\Phi_{T,0}=a_T^3(\mathscr L\otimes\mathcal D)+\mathcal E_T.
+$$
+
+The input and output law remainders express $\mathcal E_T$ as a signed sum of unitary channels with total absolute weight $O(e_T)$. Unitary conjugation preserves trace norm after adjoining any ancilla, so the output remainder is $O(e_T)$ uniformly over input states and ancillary dimensions.
+
+To prove the optimal constant, take any state $\omega_{LRA}$ with a finite-dimensional ancilla $A$, put $P_\pm=(I_2\pm\sigma_2)/2$, and define the positive subnormalized ancillary states
+
+$$
+A_\pm=\operatorname{Tr}_{LR}\bigl[(P_\pm\otimes I_{RA})\omega_{LRA}(P_\pm\otimes I_{RA})\bigr],\qquad
+\operatorname{Tr}A_++\operatorname{Tr}A_-=1.
+$$
+
+The leading output and its trace norm satisfy
+
+$$
+((\mathscr L\otimes\mathcal D)\otimes\operatorname{id}_A)(\omega)
+=r\frac{\sigma_2}{2}\otimes\frac{I_2}{2}\otimes(A_+-A_-),\qquad
+\|\cdot\|_1=|r|\|A_+-A_-\|_1\le|r|.
+$$
+
+A left $\sigma_2$ eigenstate of eigenvalue $+1$ tensored with any right state, followed by a left $\sigma_2$ measurement, attains this bound without an ancilla. For a traceless output difference $D$, its positive spectral projection maximizes $\operatorname{Tr}(ED)$ over $0\le E\le I$, giving $\|D\|_1/2$. The optimal equal-prior binary success is therefore $1/2+\|D\|_1/4$. The uniform remainder yields the optimum over all preparations, ancillas and measurements with one ordinary call,
+
+$$
+p_{\mathrm{succ}}^{(1)}(T)=\frac12+\frac{\lambda^3}{32}a_T^3+O(e_T).
+$$
+
+This determines the optimal asymptotic leading coefficient, with finite-$T$ deviation controlled by $O(e_T)$. The call queries an already constructed $H$, whose construction still uses three independently sampled slots and the label synthesis or inverse access specified above. The calibrated vectors describe probability bias in a registered frame. Relating them to actual arc tangents and physical clocks requires a path and elapsed-time model.
+
 **An observable obstruction from a shared ordinate.** Now all three slots use one $\Gamma$, with all $18$ offsets still independent. Choose the quotient generator so that $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$. Reversing both class names leaves the result unchanged. For one side $J$, put
 
 $$

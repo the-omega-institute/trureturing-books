@@ -666,6 +666,88 @@ $$
 
 这里每次实验先构造并保留同一个 $H$，再用两次普通调用测量它，实验之间重新独立抽样。构造 $XY^{-1}Z$ 另需能够实现所抽过程的逆，例如已知标签后的合成或额外给定逆过程访问。两次读出调用的计数针对保留的复合过程。制备、保留、逆访问与校准响应都是理想访问模型的假设。
 
+**两个相邻正交的偏差方向。** `ARGUED` 三个槽可以保持相同偏差强度，其三阶修正可完全消失，也可留下秩一旋转块。仍使用上述独立抽样，在槽 $\tau\in\{X,Y,Z\}$ 的每个素数处加入固定相位 $\phi_{\tau,p}$，取
+
+$$
+s_{\tau,p}=\operatorname{sgn}_+\cos(\gamma_\tau\log p+2\pi v_{\tau,p}+\phi_{\tau,p}),\qquad
+c_{\tau,p}=\ell_p\cos\phi_{\tau,p}.
+$$
+
+偏移积分给出条件均值 $k\cos(\gamma_\tau\log p+\phi_{\tau,p})$。上述固定频率显式公式的主项为实数，故取实部后，单坐标的 $\ell_p$ 恰换为 $c_{\tau,p}$。混合频率仍无主项。相位因子的模为一，因此同一有限频率估计给出
+
+$$
+\Pr_T(s_\tau)=\frac1{64}\left(1+a_T\sum_p c_{\tau,p}s_{\tau,p}\right)
++O_{\ell^1}(e_T).
+$$
+
+余项界对全部固定相位一致，固定平移保持 Haar 基线不变。每个目标 $c_{\tau,p}\in[-|\ell_p|,|\ell_p|]$ 都可由 $\phi_{\tau,p}=\arccos(c_{\tau,p}/\ell_p)$ 实现。把右侧全部相位置为 $\pi/2$，其一阶系数便为零。记左侧按槽顺序的向量为 $x=c_{X,L}$、$y=c_{Y,L}$、$z=c_{Z,L}$，并令 $\delta_v(u_s)=v\cdot s/8$，在 $V$ 上为零。由于每个 $\delta_v$ 都满足上述类内零和与卷积抵消，完整过程律为
+
+$$
+\mathcal L_T(H)=U^{*3}\otimes U^{*3}+a_T^3\Delta\otimes U^{*3}+O_{\ell^1}(e_T),\qquad
+\Delta=\delta_x*\delta_y^\vee*\delta_z.
+$$
+
+其左侧旋转块为一个准确的三元矩阵积
+
+$$
+R(x,y,z)=\widehat\Delta(\rho)
+=\frac{[x]_\times[y]_\times^{\mathsf T}[z]_\times}{8}
+=\frac{(x\cdot y)[z]_\times-y(x\times z)^{\mathsf T}}8.
+$$
+
+这里使用 $[x]_\times[y]_\times^{\mathsf T}=(x\cdot y)I-yx^{\mathsf T}$ 与 $x^{\mathsf T}[z]_\times=(x\times z)^{\mathsf T}$。三个一维 Fourier 块为零，所以前面的 Fourier 反演给出 $\Delta=0$ 当且仅当 $R=0$。任一向量为零时积为零。三个向量均非零时，若 $x\cdot y\ne0$，等式 $(x\cdot y)[z]_\times=y(x\times z)^{\mathsf T}$ 的两侧秩分别为二与至多一，不能成立。于是完整三阶系数的消失条件恰为
+
+$$
+\Delta=0\quad\Longleftrightarrow\quad x\cdot y=0\ \text{且}\ x\times z=0
+\qquad(x,y,z\ne0).
+$$
+
+特别地，若非零向量满足 $x\perp y$ 且 $y\perp z$，则 $x\times z$ 平行于 $y$。外侧方向平行时 $R=0$，外侧方向线性独立时 $R$ 为秩一矩阵，且
+
+$$
+\|R\|_{\mathrm{op}}=\frac{\|x\|\|y\|\|z\|}{8}|\sin\theta|,\qquad
+\theta=\angle(x,z).
+$$
+
+取 $0<\lambda\le\min_{p\in L}|\ell_p|$，并以 $e_1,e_2,e_3$ 表示注册坐标的标准基。上述逐坐标相位公式可实现两组等强度设置
+
+$$
+(x,y,z)_0=(\lambda e_1,\lambda e_2,\lambda e_1),\qquad
+(x,y,z)_1=(\lambda e_1,\lambda e_2,\lambda e_3),\qquad
+R_0=0,\quad R_1=r e_2e_2^{\mathsf T},\quad r=\lambda^3/8.
+$$
+
+**一次普通调用的最优首项。** 在本节的理想 ququart 访问模型中，令 $\Phi_{T,0},\Phi_{T,1}$ 为这两组设置所构造的复合过程平均信道。在已有的两比特识别中，左侧共轭在 Pauli 算子空间上按 $1\oplus\rho$ 作用。令 $\sigma_2$ 为 $e_2$ 方向的 Pauli 算子，上式的 $R_1$ 因而对应 $\mathscr L(A)=r\sigma_2\operatorname{Tr}(\sigma_2A)/2$。直接平均四元数旋转公式得 $\sum_gU(g)\rho(g)=0$，故右侧 $U^{*3}$ 的平均信道是 $\mathcal D(A)=\operatorname{Tr}(A)I_2/2$。于是
+
+$$
+\Phi_{T,1}-\Phi_{T,0}=a_T^3(\mathscr L\otimes\mathcal D)+\mathcal E_T.
+$$
+
+输入律与输出律的 $\ell^1$ 余项把 $\mathcal E_T$ 写成总绝对权重 $O(e_T)$ 的酉信道之和。酉共轭在附加任意辅助系统后仍保持迹范数，因此余项对所有输入态及辅助维数一致为 $O(e_T)$。
+
+为证明最优常数，取任意带有限维辅助系统 $A$ 的态 $\omega_{LRA}$，令 $P_\pm=(I_2\pm\sigma_2)/2$，并定义正的次归一化辅助态
+
+$$
+A_\pm=\operatorname{Tr}_{LR}\bigl[(P_\pm\otimes I_{RA})\omega_{LRA}(P_\pm\otimes I_{RA})\bigr],\qquad
+\operatorname{Tr}A_++\operatorname{Tr}A_-=1.
+$$
+
+首项输出及其迹范数满足
+
+$$
+((\mathscr L\otimes\mathcal D)\otimes\operatorname{id}_A)(\omega)
+=r\frac{\sigma_2}{2}\otimes\frac{I_2}{2}\otimes(A_+-A_-),\qquad
+\|\cdot\|_1=|r|\|A_+-A_-\|_1\le|r|.
+$$
+
+制备左侧 $\sigma_2$ 的正本征态与任意右侧态的乘积，并在输出左侧测量 $\sigma_2$，即达此界，无需辅助系统。对迹为零的输出差 $D$，其正谱投影使 $\operatorname{Tr}(ED)$ 在 $0\le E\le I$ 上达到 $\|D\|_1/2$。所以等先验二元判别的最优成功率是 $1/2+\|D\|_1/4$。结合一致余项，一次普通调用在任意制备、辅助系统和测量上的最优值为
+
+$$
+p_{\mathrm{succ}}^{(1)}(T)=\frac12+\frac{\lambda^3}{32}a_T^3+O(e_T).
+$$
+
+这确定了最优渐近首项，有限 $T$ 的偏差由 $O(e_T)$ 控制。一次调用针对已构造的 $H$，构造仍使用三个独立抽样槽及上述标签合成或逆访问。相位校准给出的是概率偏差在注册坐标中的方向。把它们与实际圆弧切向及物理钟时联系起来，还需指定路径和经过时间模型。
+
 **共用纵坐标的可检验阻碍。** 现在三个槽共用一枚 $\Gamma$，全部 $18$ 个偏移仍独立。选定商生成元使 $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$，同时反转两个类的名称不改变结果。对一侧 $J$ 记
 
 $$
