@@ -157,6 +157,26 @@ Choose the two left triples for the last queries to maximize $|e\cdot(\ell\times
 
 In particular, any two states fitting all five readings to accuracy $\varepsilon$ satisfy $\sin d\leq14\sqrt{14}\,\varepsilon$. Indeed the separation of the two rotated copies of an input vector of norm $\sqrt3$ is $2\sqrt3\sin d$ times the sine of its angle to the relative axis. The two tetrahedral input lines have acute separation $\arccos(1/3)$, so at least one input has that sine at least $1/\sqrt3$. Comparing both fits to the same reconstructed images gives the stated bound. This error constant is sufficient for uniform stability of the five-query protocol.
 
+<a id="ou-guarded-addressed-state"></a>
+
+**How fine must the state be when addresses and raw clocks are retained?** `ARGUED` For the [original full rational unit kernel](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection), let $\rho$ be the [minimal-arc registration](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection). Put $N(q)=q\cdot q$. Let an equivalence relation $E\subseteq\ker\rho$ retain the actual addressed transition law: equivalent inputs have the same legality and probability for each address, the same positive raw duration when legal, and $E$-equivalent outputs. The coarsest such relation is exactly antipodal equality $q'=\pm q$; on the projective carrier it is equality. The address labels, acute guard and raw signed overlap are the original ones.
+
+For necessity, let $\ell,r\in\{\pm1\}^3$ be the two imaginary sign triples of an address, and let $O_q$ be the normalized conjugation rotation $O_q(s)=qs\bar q/N(q)$. The quaternion multiplication used in [labeled return tomography](#square-ou-native-return-tomography) gives the actual overlap and legal duration
+
+$$
+u_{\ell r}(q)=\frac{q\cdot g_{\ell r}q}{N(q)}
+=\frac{1+\ell^{\mathsf T}O_qr}{4},\qquad
+0<u_{\ell r}<1,\qquad \tau_{\ell r}=-\log u_{\ell r}.
+$$
+
+A legal duration recovers $u$. Even without recording overlaps at illegal addresses, the rotation is recoverable. Fix $r$ and put $t=O_qr$, so $\|t\|=\sqrt3$. Complementary labels satisfy $u_{-\ell,r}=1/2-u_{\ell r}$. Unless $\ell\cdot t=\pm3$, at least one overlap of this pair lies strictly in $(0,1)$. Its legal duration and this identity recover both overlaps, including the case of overlap zero.
+
+Equality in Cauchy–Schwarz makes $\ell\cdot t=\pm3$ possible only when $t=\pm\ell$. If $t$ is not a sign triple, all eight projections are recovered. If it is, the six sign triples outside that extremal pair still span $\mathbb R^3$: for $t=(1,1,1)$ take $(1,1,-1),(1,-1,1),(-1,1,1)$, and obtain the other cases by coordinate sign changes. Thus any input with the same guards and legal durations gives the same $t$. Three linearly independent choices of $r$ recover $O_q$, and the existing tomography conclusion gives the same projective spinor, or $q'=\pm q$ on the unit carrier. This also treats the excluded overlaps one and $-1/2$ without admitting them as edges.
+
+Conversely, $g(-q)=-gq$ and $u_{\ell r}(-q)=u_{\ell r}(q)$, so antipodal equality preserves the guards, every weight and row normalization, positive raw clocks and every addressed successor class; it refines $\ker\rho$. Induction over instructions retains the probability, all durations and successor classes of every finite legal addressed word. This proves necessity and sufficiency using the existing observations. The table of exact means at the [twelve native references](#ou-twelve-native-rh-readout) also reads this projective state.
+
+The guard/duration identifiability argument also applies to all nonzero rational rays and to real rays using the homogeneous normalized overlap above. Rational unit spinors cover only rays of squared-norm class one. The stationary probability here remains the original rational unit height law; no preparation on the other square classes is introduced. At a fixed visible persistent spectral mark the same strictly positive weights retain the conclusion. With the mark hidden, recovering the current ray recovers the geometric state and does not establish recovery of the hidden mark's posterior predictive law.
+
 `ARGUED` **What can a fixed reference see?** Let $q,q'$ be the terminal spinors of two paths in the same calibrated frame. Prepare a separate unit reference $h$. On a fresh copy at each labeled bilateral gate $q\mapsto a q\bar b$ of §38.18, read the squared overlap $P_{ab}(q)=|\langle h,a q\bar b\rangle_{\mathbb R^4}|^2$. Give all $64$ addresses equal weight. Two paths with the same projective endpoint give identical intensities at every address. Conversely, the table distinguishes any two different projective endpoints, even with the reference held fixed.
 
 Write $Q=O_q,\ U=O_h,\ V=O_a^{\mathsf T}UO_b$. The rotation trace identity gives $4P_{ab}-1=\langle V,Q\rangle_{\rm F}$. A uniformly sampled trigram rotation sends coordinate axis $i$ uniformly to the four oriented ends of the other two axes. Multiplication on either side by a diagonal Klein four rotation permutes the addresses, so products of distinct entries of $V$ have mean zero. The mean of $V_{ij}^2$ is the mean square of the four entries left after removing row $i$ and column $j$ of $U$. By row and column normalization this equals $(1+U_{ij}^2)/4$. Multiplying $4P_{ab}-1$ by $V_{ij}$ and averaging thus recovers each entry of $Q$.
