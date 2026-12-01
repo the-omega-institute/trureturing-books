@@ -214,6 +214,21 @@ $$
 $$
 The term of order $1/\log H$ comes from the prime power $13$. Halving the spectral time scale preserves the geometry and changes the lag to $(\log13)/2$. Its exponential is $\sqrt{13}$, where the prime-power weight vanishes. The corresponding mean squared distance is $2+O(H^{-1})$.
 
+An endpoint can supply a phase reference when each route has its own clock offset. Both routes have true arrival time $T$, and their first-leg times differ by $v=t_i-t_j=\log13$. On a single zero draw, let $B_r$ be the same offset at the junction and the endpoint of route $r$. Write the two measured unit phases as $J_r=e^{i\Gamma(t_r+B_r)}$ and $E_r=e^{i\Gamma(T+B_r)}$. The four phases satisfy the record-by-record identity
+$$
+(J_i\overline{J_j})\,\overline{E_i}E_j=e^{i\Gamma v}.
+$$
+This recovers the prime readout above even if the offsets depend on the sampled ordinate, provided each route keeps its offset through both readings. The operation requires the relative phases at the junctions and at the endpoints.
+
+What does the junction alone measure? Fix $\delta>0$, give each offset the uniform law on $[-\delta,\delta]$, and take the offset pair independently of $\Gamma$. With probability $\theta$ both routes receive one common offset. Otherwise they draw independently. Conditional on $\Gamma=\gamma$, the mean relative offset phase is $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Since $N(U)=O(U\log(2+U))$, summation over dyadic intervals gives $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$ with multiplicity. Hence
+$$
+\begin{aligned}
+\mathbb E_H\Re(E_i\overline{E_j})&=\theta+O_\delta(1/N(H)),\\
+\mathbb E_H|J_i-J_j|^2&=2+\theta\,\frac{H\log13}{\pi N(H)\sqrt{13}}+O_\delta(H^{-1}).
+\end{aligned}
+$$
+The second line uses the fixed-lag Landau formula for the common-offset part. Fully independent offsets suppress the leading prime correction to the scale of the remainder. The real endpoint reading lies in $[-1,1]$. Its average over $m$ independent records estimates $\theta$ with mean squared error $O_\delta(m^{-1}+N(H)^{-2})$ under the specified sampling rule.
+
 `ARGUED` There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
 
 How closely can the same native gates approach the gain bound as the arcs shrink? Fix a prime power $Q\ge2$. For two positive leg angles $h<\ell<\pi/2$ in opposite orders, the first-leg clock difference is
