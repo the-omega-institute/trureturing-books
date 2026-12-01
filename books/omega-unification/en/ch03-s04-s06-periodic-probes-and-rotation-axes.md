@@ -313,6 +313,16 @@ Let $\psi(x)=\sum_{n\le x}\Lambda(n)$, with the value just after each jump. The 
 
 For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
 
+`CERT` The positive excess before the first prime can change sign when the gain is increased. Keep the same two native half-turn words and fix the rational input $t=5/6$. Now $\cos\ell=11/61$, the leg delay is $u=10g/\sqrt{61}$ and the direct delay is $ku$ with $k=\sqrt{72/61}$. The paths, their logarithmic times, and their reference Hopf transport all stay fixed as the detector gain $g$ varies. In particular the signed integral above satisfies $1.26329<J<1.26330$ throughout.
+
+Write $A(u)=2D(u)-D(ku)$. Substituting the finite prime sum at width $1/2$ with $200$-bit interval arithmetic gives
+$$
+0.07530<A(1.78)<0.07532,\quad
+-0.01437<A(1.79)<-0.01435,\quad
+0.05358<A(1.80)<0.05360.
+$$
+The leg sum involves $n=2,3,4,5$ throughout. The direct sum acquires $n=7$ as $u$ passes $(\log7)/k\in(1.79110,1.79111)$. Both sums are continuous there. The change in $A'$ from the left to the right at that point is $k\log7/(2Z\sqrt7)>0$. Evaluating at the endpoints of two narrower gain intervals gives opposite signs in each. Thus there is a gain in $(1.39676,1.39677)$ and another in $(1.40107,1.40109)$ at which the direct spectral loss equals the sum of the two separate leg losses. The two equalities occur on opposite sides of the direct prime crossing. They give exact scalar agreement with a nonzero route-dependent Hopf integral on the same native triangle.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
