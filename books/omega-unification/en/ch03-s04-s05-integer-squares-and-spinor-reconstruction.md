@@ -305,6 +305,16 @@ Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps
 
 The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
 
+Can the same rational preparations give lags $\log2$ or $\log3$ at unit gain? Both are excluded on $wz=xy$. The square test for $Q=2$ has $c=1/3$, and for $Q=3$ it has $c=1/2$. Write $c=1/d$, so $d$ is respectively $3$ or $2$. If a positive rational slope $X$ met the test, $u=dX$ would make $u^2+1$ and $u^2+d^2$ rational squares. It would yield the rational point
+$$
+(x,y)=(u^2,u\sqrt{u^2+1}\sqrt{u^2+d^2}),\qquad y^2=x(x+1)(x+d^2).
+$$
+Both curves have rank zero and torsion order eight in Cremona’s tables. For $d=3$ substitute $x=v-3$ to obtain $y^2=v^3+v^2-24v+36$, curve [48a3](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L115). For $d=2$, the substitution $x=v-2$ gives $y^2=v^3-v^2-4v+4$, curve [24a1](https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allcurves/allcurves.00000-09999#L35). In the original coordinates the point at infinity and
+$$
+(0,0),\quad(-1,0),\quad(-d^2,0),\quad(d,\pm d(d+1)),\quad(-d,\pm d(d-1))
+$$
+already account for all eight rational points. Their only positive $x$ is $d$, whereas $u^2$ would be a positive rational square. Neither $2$ nor $3$ is such a square. The obstruction concerns exact lags for rational initial spinors at fixed unit gain. Changing the gain, as in the shrinking-arc construction above, changes that arithmetic condition.
+
 `MODEL` What extra reading distinguishes two preparations with the same $Q$? Their junction phase difference is $e^{i\Gamma\log Q}$ on every common zero draw. Record also the absolute, calibrated endpoint time $T=-\log(ab)$.
 
 `ARGUED` In terms of the absolute circle slopes and $h=|\log(X/Y)|$, one obtains
