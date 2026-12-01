@@ -764,3 +764,42 @@ $$
 \|qq^\mathsf T-q'q'^\mathsf T\|_{\mathrm F}^2=2(1-\langle q,q'\rangle^2),
 $$
 which is comparable to squared projective chord distance. This gives uniform Lipschitz recovery with any successful nine-reference set and matches the exact reference budget for the full native table.
+
+## Fixed trace budgets with missing or corrupted reports {#ou-body-intrinsic-tip-trace-report-errors}
+
+Suppose up to $r$ trace reports are missing at known positions and up to $t$ of the remaining reports can have arbitrary errors at unknown positions. Every other report has deterministic absolute error at most $\eta$. The minimum number of fixed registered traces for uniformly $O(\eta)$ recovery on $\mathrm{SO}(3)$ is $6+r+2t$. At this minimum, the maximum native count is four and at least $2+r+2t$ must lie outside the native alphabet. The bounds apply to the entire rotation group and to the projective chord distance of the unit quaternion lift.
+
+Write $s=r+2t$. To attain the bound, select a list of $6+s$ references such that every six satisfy the four-row and complementary-triple criterion. A compatible rotation fits all but at most $t$ of the received reports within $\eta$. Its good positions intersect the true rotation's good positions in at least six reports, where the two predictions differ by at most $2\eta$. The six-reference lower bound on report separation then gives $O(\eta)$ error, uniformly over the finitely many subsets.
+
+For the converse, if a subset of $n-s$ reports cannot distinguish two rotations, the remaining positions can be used to make the two received lists identical. Erase up to $r$ positions, divide up to $2t$ other positions into two sets of at most $t$ each, and use one rotation's prediction on each set. Thus each rotation accounts for the list with no more than $t$ arbitrary changes. When $n\le s$, the same construction uses every position. With $n<6+s$, at most five common positions are necessary and even five freely chosen references have an ambiguity. At $n=6+s$, five native entries among the references also give an ambiguity. Keep these five and any sixth as the common subset. With five distinct native entries, the earlier five-native obstruction applies. With repeated entries the common subset has at most five distinct references.
+
+To obtain four native references and $2+s$ connectors, retain the four native rays of the six-reference design. For each six-subset, regard its other entries as independent projective variables. Its determinant and normal-product conditions define a nonempty open dense set in the product of projective spheres. Indeed the subset's fixed native entries can always be completed to the displayed six-reference design by assigning the omitted native rays and its two connector rays to the variable positions. The finitely many bad determinant and normal-product loci are zero sets of real analytic functions on the connected product of unit spheres, and each function is nonzero at this completion. The finite intersection of the open dense sets is open and nonempty. It contains a tuple of available connectors since the powers of each $g_e^2$ are dense in its coordinate circle. Its real part $-7/25$ cannot be the cosine of a rational multiple of $\pi$, since twice that cosine would be a rational algebraic integer. Two coordinate circles generate the unit quaternions by Euler angle decomposition.
+
+For one missing report, three connector references suffice in addition to the four native ones. Use the rays of
+$$
+(49,168,168,576),\ (49,168,-576,168),\ (14167,-2856,-5208,-2856).
+$$
+For one arbitrary corrupted report, add $(4375,-12648,8064,0)$ as the fourth connector. The integer certificate in the preceding section generates these four rays from signed words in $g_i^2,g_j^2,g_k^2$, and checks all 28 six-subsets of the eight-reference design. Each of the seven six-subsets of the one-erasure design is among these. The same stability comparison retains the $\gamma^{-3}$ transverse signal at the sharp axial zero when the bounded error on the good reports is sufficiently small relative to $\gamma^{-3}$.
+
+## Repeated native reports with the same error budgets {#ou-body-intrinsic-tip-native-trace-report-errors}
+
+Under the same missing and corrupted report model, restrict every reference to a native ray and allow repeated reports from the same ray. Set $s=r+2t$ and $m=s+1$. Then the least total number of reports is $3(2m+(m\bmod 2))$. With no omissions or corruptions the design requires nine reports. One erasure requires twelve and one arbitrary corrupted report requires twenty-one.
+
+For any two rays in one of the three native bases, their multiplicities must sum to at least $m$. Otherwise all copies of both rays can be excluded from the common positions. The remaining native rays give identical predictions on the two omitted rays as candidate lifts, and the same erasure and corruption construction makes the entire received list ambiguous. If the multiplicity condition holds, removal of at most $s$ positions leaves at least three represented rays in every basis. Their joint reports suffice with a uniform Lipschitz error bound from the native nine-reference calculation.
+
+In each basis let $a$ be the smallest multiplicity. For $a\le\lfloor m/2\rfloor$, each other multiplicity is at least $m-a$ and the total is at least $3m-2a$. For $a>\lfloor m/2\rfloor$, all four are at least $\lceil m/2\rceil$. These bounds give the claimed minimum in each basis, attained by multiplicities $(\lfloor m/2\rfloor,\lceil m/2\rceil,\lceil m/2\rceil,\lceil m/2\rceil)$. The three bases have disjoint rays so the three budgets add.
+
+## A computable lower bound on the separation of trace reports {#ou-body-intrinsic-tip-trace-margin}
+
+Normalize the six quaternion references $h_j$ to unit length. Let $D$ be the least absolute determinant of four distinct rows, and let $P$ be the least absolute inner product of the two cofactor normals from complementary triples. The cofactor normals here are formed from the normalized rows without rescaling the normals. Then for any two rotations with unit lifts $q,q'$ and projective chord distance $d$,
+$$
+\max_j |\operatorname{tr}(h_j^{-1}q)-\operatorname{tr}(h_j^{-1}q')|
+\ \ge\ 4\min(D^2/16,P^2/36)\,d,
+$$
+where the trace is taken in the three-dimensional rotation representation. For more than six references, take the minima over all six-subsets. The same bound then holds for any six that remain in the common good positions.
+
+To prove the bound, take distinct projective lifts and choose signs so that $q-q'$ has norm $d$. Let $u,v$ be the mutually orthogonal unit vectors in the directions of $q-q'$ and $q+q'$. Put $\delta=\max_j|\langle h_j,u\rangle\langle h_j,v\rangle|$. Each row has an overlap at most $\sqrt\delta$ in absolute value with at least one of $u,v$. Assign that row to one such direction. If a group has four rows, expand their determinant along the column given by that direction. The four cofactors have magnitude at most one by Hadamard's inequality, so $D\le4\sqrt\delta$.
+
+Otherwise the partition is into two triples. For the triple assigned to $u$, write each row as its projection to $u^\perp$ plus its component along $u$. In the exterior product of the three rows, terms involving two or three components parallel to $u$ vanish. The terms involving one such component have combined norm at most $3\sqrt\delta$. Taking the cofactor normal gives a vector whose component perpendicular to $u$ has norm at most $3\sqrt\delta$. The second normal satisfies the corresponding bound with $v$. Each normal has norm at most one. Since $u$ and $v$ are orthogonal, their normals have inner product bounded by $6\sqrt\delta$ in absolute value. This yields $P\le6\sqrt\delta$. The difference of the two traces factors as $4\langle h_j,q-q'\rangle\langle h_j,q+q'\rangle$ and $\|q+q'\|\ge\sqrt2$, proving the stated bound.
+
+For the six-reference design, exact replay gives $D=44268/390625$ and $P=9996/390625$. Its bound on trace separation exceeds $7.27\cdot10^{-5}d$. For the seven-reference and eight-reference designs the bounds exceed $1.64\cdot10^{-6}d$ and $4.68\cdot10^{-7}d$ on any six surviving references. These constants follow from rational arithmetic and suffice to convert a bound on good report error into an explicit reconstruction guarantee. If the relevant constant is $C$, any compatible lift lies within $2\eta/C$ of the true lift.
