@@ -585,6 +585,36 @@ Across the full trip, reflection $u\mapsto-u$ exchanges the lapse profiles and p
 
 Suppose proper time depended only on endpoints for all local piecewise smooth paths with velocities in an open cone of future timelike vectors. Choose a fixed event in the local timelike past so that straight segments in a chart connect it to $x$ and nearby endpoints with velocities inside the cone. Let $F$ be the elapsed proper time from this event. These segments vary smoothly with the endpoint, so their proper-time integral makes $F$ smooth. For each $w$ in the cone, appending a short segment with initial velocity $w$ gives $dF_x(w)=\sqrt{-g_x(w,w)}/c$. Squaring gives two quadratic forms that agree on an open cone and therefore on the whole tangent space. The metric $g_x=-c^2dF_x\otimes dF_x$ would have rank at most one, contradicting nondegeneracy in dimension at least two.
 
+### What do arrival readings at different constant speeds determine? {#ou-clairaut-proper-time-speed-sweep}
+
+`ARGUED` Fix a positive bounded smooth lapse $n$ in the static metric $g=-c^2n^2dt^2+g_B$. Repeat the trip on the two equal-length Clairaut routes above. On each run, choose a coordinate speed $v=ds/dt$ and hold it constant along both routes. Along either route $\Gamma$, write $\lambda(s)=n(\Gamma(s))$ with common bounds $0<m\le\lambda(s)\le M$. For any interval $E$ of stationary clock rates, $\mu(E)$ is the length of the route on which the rate lies in $E$. Thus $\mu=(n\circ\Gamma)_*ds$ has total mass $L$, the route length. For $0<v<cm$, substituting $dt=ds/v$ gives the following integral for the total proper time $\tau(v)$.
+
+$$
+v\tau(v)=G(z)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu(\lambda),
+\qquad z=(v/c)^2.
+$$
+
+Equal measures give equal arrival readings at every admissible speed by this integral. Conversely, suppose the readings agree exactly on a set of speeds in $(0,cm)$ with an accumulation point in $[0,cm)$. Expand the square root as
+
+$$
+\sqrt{\lambda^2-z}
+=\lambda\sum_{k=0}^{\infty}\binom{1/2}{k}(-z/\lambda^2)^k.
+$$
+
+On each compact subset of $|z|<m^2$, the series converges uniformly for $\lambda\in[m,M]$. Termwise integration thus gives an analytic $G$. The speed accumulation point maps inside the disk, even when it is zero. The identity theorem gives the two routes identical Taylor coefficients. Each binomial coefficient is nonzero, so the moments $\int\lambda^{1-2k}\,d\mu$ agree for all $k\ge0$. With $T(\lambda)=\lambda^{-2}$, these are precisely the moments of $\nu=T_*(\lambda\,d\mu)$. Polynomials are dense in the continuous functions on $[M^{-2},m^{-2}]$, so the moments determine $\nu$. Pushing $\nu$ back by $T^{-1}(x)=x^{-1/2}$ and dividing by the positive weight $\lambda$ recovers $\mu$.
+
+The totals lose the order in which the clocks encounter the rates. Reflection preserves arclength in the preceding example, so the two routes have the same $\mu$. At the waist only $\Gamma_2$ has crossed the region of increased lapse, and the carried clocks read $\tau_2>\tau_1$. The uniqueness argument uses exact readings below $cm$. Behavior at the boundary $v=cm$ and numerical inversion from noisy readings are separate questions. Appendix C varies a frequency cutoff and obtains a cosine transform of clock rates by differentiating a limiting coefficient. [Cutoff-frequency inversion](appendix-c.md#sec-ou-cutoff-rate-inversion)
+
+For any $N$ speeds $v_i\in(0,cm)$ fixed in advance, different measures can give exactly the same readings when $m<M$. Choose $N+2$ distinct levels $\lambda_j\in(m,M)$. Form a matrix with first row all ones and $N$ further rows with entries $\sqrt{\lambda_j^2-(v_i/c)^2}$. It has more columns than rows, so take a nonzero real vector $d=(d_j)$ in its kernel.
+
+Choose a common arclength interval inside the band where the two angular tracks are disjoint. On each route, start at $m$, visit plateaus at the levels $\lambda_j$ in the same order, and return to $m$. Use the same smooth monotone transition between each pair of successive levels, with fixed arclength and all derivatives zero at its ends. Choose positive plateau lengths $\ell_j$ that fit alongside the transitions. Give the two routes lengths $\ell_j+\varepsilon d_j$ and $\ell_j-\varepsilon d_j$ on plateau $j$, taking $\varepsilon>0$ small enough to keep both positive. The first row gives $\sum_j d_j=0$, so the profiles occupy equal lengths. Corresponding transitions differ only by arclength translations and contribute identical measures. With lapse $m$ on the rest of each route, the difference is
+
+$$
+\mu_1-\mu_2=2\varepsilon\sum_{j=1}^{N+2}d_j\,\delta_{\lambda_j}\ne0.
+$$
+
+The levels are distinct, so at least one plateau has a different mass. The remaining matrix rows make the integral difference zero at every prescribed speed. Both clocks therefore record exactly the same total proper time at their common arrival event $(L/v_i,B)$ for each $i$. Write $h_r(s)$ for the two smooth profiles. Inside the band, the routes share a smooth arclength coordinate $s=s(u)$. Using the angular cutoffs above with disjoint supports, set $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$ there and $n=m$ outside. Both profiles equal $m$ near the band edges, so this gives one smooth static field on the actual arc body realizing both measures.
+
 ## One and two right joins on the actual boundary {#ou-waist-one-two-right-joins}
 
 `ARGUED` From the same starting point, one route runs obliquely to the midpoint of a waist arc and turns back. The other follows a meridian to the waist, traverses the arc and returns along a second meridian. Use the totally geodesic great-circle section of the actual boundary metric $g_B=du^2+f(u)^2g_{S^2}$, with width $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$. At departure and arrival use the same frame convention $e_1=\partial_u,\ e_2=f^{-1}\partial_\varphi,\ e_3=k$, where $k$ is perpendicular to the great-circle plane and parallel along the section. Put $r=f(0),\ p=r/\sqrt2$. For $0<a\le1/100$ we have $f(-a)>1/5>p$. Define the azimuth on the first leg and the two endpoints by
