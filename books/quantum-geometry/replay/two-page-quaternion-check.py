@@ -1,81 +1,128 @@
-"""Check the two-page quaternion fit obstruction from Appendix E.8.1.15.7."""
+"""Certify the exact round radius of the two-page square in Appendix E.8.1.15.7."""
 
 from fractions import Fraction as F
+from math import isqrt
 
-a, h, sine_bound = F(546, 625), F(873, 1000), F(2129, 2500)
+class Interval:
+    """Closed rational bounds for the algebraic root and its square roots."""
+
+    def __init__(self, lo, hi=None):
+        self.lo, self.hi = F(lo), F(lo if hi is None else hi)
+        assert self.lo <= self.hi
+
+    @staticmethod
+    def of(x):
+        return x if isinstance(x, Interval) else Interval(x)
+
+    def __add__(self, other):
+        other = self.of(other)
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-self.of(other))
+
+    def __rsub__(self, other):
+        return self.of(other) + (-self)
+
+    def __mul__(self, other):
+        other = self.of(other)
+        products = [a*b for a in (self.lo, self.hi) for b in (other.lo, other.hi)]
+        return Interval(min(products), max(products))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = self.of(other)
+        assert other.lo > 0
+        return self * Interval(1/other.hi, 1/other.lo)
+
+    def __rtruediv__(self, other):
+        return self.of(other)/self
+
+    def square(self):
+        if self.lo >= 0:
+            return Interval(self.lo**2, self.hi**2)
+        if self.hi <= 0:
+            return (-self).square()
+        return Interval(0, max(self.lo**2, self.hi**2))
+
+    def sqrt(self):
+        assert self.lo >= 0
+        scale = 10**16
+        def floor_scaled(q):
+            return isqrt(q.numerator * scale**2 // q.denominator)
+        return Interval(F(floor_scaled(self.lo), scale),
+                        F(floor_scaled(self.hi) + 1, scale))
+
+def above(x, lower=0):
+    assert Interval.of(x).lo > lower
+
+a = F(546, 625)
 k = 4*a**3 - 3*a
-b2 = (1-k)/2
-u = 2*h*h-1
-assert F(3, 4) < h*h < a*a < 1
-assert 0 < k < 1 and F(1, 2) < u < 1
-assert sine_bound > 0 and sine_bound**2 >= 1-u*u
-assert k > F(11, 7)-F(153, 100)
-assert 1-h*h < F(61, 125)**2
-assert 2*(a-h)/(F(61, 125)*F(153, 100)) > F(1, 625)
+rho = (1-k)/2
+c, b = Interval(k).sqrt(), Interval(rho).sqrt()
+h = Interval(F(87297987, 10**8), F(87297989, 10**8))
+xlo, xhi = F(381, 500), F(21, 25)
+u = 2*h.square()-1
+j = (1-h.square()).sqrt()
+s = 2*h*j
+d = rho+k-u.square()
+vstar = 2*(b*h-c*j)
 
-def linear_interval(lo, hi, value, positive):
-    """Intersect a closed interval with an affine sign condition."""
-    start, end = value(lo), value(hi)
-    if not positive:
-        start, end = -start, -end
-    if start < 0 and end < 0:
-        return None
-    if start >= 0 and end >= 0:
-        return lo, hi
-    root = (lo*end-hi*start)/(end-start)
-    return (root, hi) if start < 0 else (lo, root)
+def defining_function(x):
+    x = Interval(x)
+    return 2*x.square()-1-c*x-b*(1-x.square()).sqrt()
 
-def quadratic_minimum(function, lo, hi):
-    """Recover the quadratic on the affine coordinate from zero to one."""
-    start, end = function(lo), function(hi)
-    center = function((lo+hi)/2)
-    curvature = 2*(start+end-2*center)
-    slope = end-start-curvature
-    minimum = min(start, end)
-    if curvature > 0 and -2*curvature < slope < 0:
-        minimum = min(minimum, start-slope*slope/(4*curvature))
-    return minimum
+above(-defining_function(h.lo))
+above(defining_function(h.hi))
+above(h.square()-xlo)
+above(xhi-h.square())
+above(u-c*h)
+above(u.square()+(k+rho)*h.square()-rho)
+above(vstar)
+above(d)
 
-for lo, hi, v in ((h*h, F(21, 25), F(4, 5)), (F(21, 25), F(1), F(1))):
-    A = (1/u+sine_bound/v)/(1+sine_bound/v)
-    B = 2*b2/(u*(1+sine_bound/v))
-    weight = b2/k+2
-    assert weight > 2*A*A
+def tangent(v):
+    A = (1/u+s/v)/(1+s/v)
+    B = 2*rho/(u*(1+s/v))
+    above(2+rho/k-2*A.square())
+    return A, B
 
-    def D(x):
-        return b2+k*x-u*u
+A, B = tangent(F(4, 5))
+def D(x):
+    return rho+k*x-u.square()
 
-    def p(x):
-        return u*u-sine_bound*v/(2*(1+sine_bound/v))-A*(b2+k*x)+B*x
+def p(x):
+    v = F(4, 5)
+    return u.square()-(s*v)/(2*(1+s/v))-A*(rho+k*x)+B*x
 
-    assert min(p(lo), p(hi)) > 0
-    feasible_interval = linear_interval(lo, hi, lambda x: D(x)-p(x), True)
-    assert feasible_interval is not None
-    lo, hi = feasible_interval
+above(D(xlo))
+above(p(xlo))
+above(B-A*k)
+above(4*rho**2*xhi*(1-xhi)-2*D(xhi).square(), F(6, 1000))
+for x, threshold in ((xlo, F(8, 10**5)), (xhi, F(4, 1000))):
+    T = (D(x)-p(x))/(1+A)
+    above(4*rho**2*x*(1-x)-(rho/k)*T.square()-(D(x)+T).square(), threshold)
 
-    def T(x):
-        return (D(x)-p(x))/(1+A)
+A, B = tangent(vstar)
+q = B-A*k
+above(q-k)
+lam = (q-k)/(1+A)
+delta_max = 1-xhi
+above(q+A*lam)
+above(d-(q+A*lam)*delta_max, F(19, 1000))
+common = 4*rho**2-4*d*(q-k)
+for delta in (0, delta_max):
+    above(common + (2*(q.square()-k**2)-4*rho**2)*delta, F(4, 100))
+    above(common + ((q+A*lam).square()-(k-lam).square()
+                    -(rho/k)*lam.square()-4*rho**2)*delta, F(16, 1000))
 
-    def Q0(x):
-        return 4*b2**2*x*(1-x)-2*D(x)**2+2*p(x)**2
-
-    def QT(x, positive):
-        t = T(x)
-        q = 4*b2**2*x*(1-x)-(b2/k)*t*t-(D(x)+t)**2
-        return q+(p(x)-A*t)**2 if positive else q
-
-    def branch_value(x):
-        return p(x)-A*T(x)
-
-    minimum0 = quadratic_minimum(Q0, lo, hi)
-    assert minimum0 > F(9, 100000)
-    print(f'v={v}, x=[{float(lo):.9f}, {float(hi):.9f}], t=0: floor(1e6 min)={int(1000000*minimum0)}')
-    for positive in (False, True):
-        piece = linear_interval(lo, hi, branch_value, positive)
-        if piece is None:
-            continue
-        minimumT = quadratic_minimum(lambda x: QT(x, positive), *piece)
-        assert minimumT > F(9, 100000)
-        print(f'v={v}, x=[{float(piece[0]):.9f}, {float(piece[1]):.9f}], t=T, positive={positive}: floor(1e6 min)={int(1000000*minimumT)}')
-
-print("All rational minima certify R/e > 2/3 + 1/625.")
+# With e = pi/2 - asin(k), these rational comparisons give R/e > 2/3 + 1/600.
+above(F(2439, 5000)-j)
+above(2*(a-h)/(F(2439, 5000)*(F(11, 7)-k)), F(1, 600))
+print("The endpoint quadratics pin the common edge. R/e exceeds 2/3 + 1/600.")
