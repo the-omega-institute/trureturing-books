@@ -607,7 +607,7 @@ $$
 
 ### 多个种子角的联合报告预算 {#ou-ternary-mixed-seed-cost}
 
-若多个主转角都有全搬运报告界，可把它们的共轭类相乘。对有限角列 $a_1,\ldots,a_n\in[0,\pi]$，记 $S=\sum_i a_i$、$M=\max_i a_i$，空列取 $S=M=0$。乘积 $\mathcal C_{a_1}\cdots\mathcal C_{a_n}$ 恰由主转角落入下列区间的所有旋转组成。
+`ARGUED` 若多个主转角都有全搬运报告界，可把它们的共轭类相乘。对有限角列 $a_1,\ldots,a_n\in[0,\pi]$，记 $S=\sum_i a_i$、$M=\max_i a_i$，空列取 $S=M=0$。乘积 $\mathcal C_{a_1}\cdots\mathcal C_{a_n}$ 恰由主转角落入下列区间的所有旋转组成。
 
 $$
 [\max(0,2M-S),\min(\pi,S)].

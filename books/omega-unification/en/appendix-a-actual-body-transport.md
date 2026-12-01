@@ -639,7 +639,7 @@ $$
 
 ### Joint budgets at several seed angles {#ou-ternary-mixed-seed-cost}
 
-When the transported bounds are available at several principal angles, their conjugacy classes can be multiplied together. For a finite list $a_1,\ldots,a_n\in[0,\pi]$, write $S=\sum_i a_i$ and $M=\max_i a_i$, taking $S=M=0$ for an empty list. The product $\mathcal C_{a_1}\cdots\mathcal C_{a_n}$ consists of every rotation whose angle lies in
+`ARGUED` When the transported bounds are available at several principal angles, their conjugacy classes can be multiplied together. For a finite list $a_1,\ldots,a_n\in[0,\pi]$, write $S=\sum_i a_i$ and $M=\max_i a_i$, taking $S=M=0$ for an empty list. The product $\mathcal C_{a_1}\cdots\mathcal C_{a_n}$ consists of every rotation whose angle lies in
 
 $$
 [\max(0,2M-S),\min(\pi,S)].
