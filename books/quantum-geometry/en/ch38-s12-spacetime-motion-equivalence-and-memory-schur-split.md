@@ -139,6 +139,22 @@ $$
 
 For any target singular value in the indicated interval before applying $f$, keep the observed singular vectors and clip all singular values to $[0,1/2]$. Place the target in slot $k+1$, raising earlier entries or lowering later entries as needed. The observed order ensures that each change stays within $\varepsilon$. The resulting matrix is a realizable cross block, so every interval value is attainable. The interval midpoint is minimax under absolute loss. Its worst error over all compatible observations is $\tfrac12\sqrt{w(1-w)}$ for $w=\min(2\varepsilon,1/2)$. A midpoint observation of the two common-direction extremizers at distance $w$ attains this bound.
 
+### The sharp energy change as the windows move {#sec-ch38-12-memory-window-motion}
+
+**Finite projection model (`MODEL`).** For two orthogonal projections $P,Q$ of ranks $p,q$ on $\mathbb R^n$, let $E_k(P,Q)$ denote the best uniform retained-energy discrepancy of a single window with $k$ auxiliary coordinates. Put $m=\min(p,n-p,q,n-q)$. If $k\ge m$, then $E_k=0$ because $B=PQ(I-P)|_{\ker P}$ has rank at most $m$. Here the bound by $n-q$ follows from $PQ(I-P)=-P(I-Q)(I-P)$.
+
+For $k<m$, vary both windows at fixed ranks within operator-norm allowances $\|P-P'\|\le\delta_P$ and $\|Q-Q'\|\le\delta_Q$ in $[0,1]$. The largest possible change of $E_k$ is
+
+$$
+\tfrac12\sin(2\alpha),\qquad \alpha=\min\{\arcsin\delta_P+\arcsin\delta_Q,\pi/4\}.
+$$
+
+To obtain the upper bound, let $U=\operatorname{ran}P$ and $W=\operatorname{ran}Q$. The angle of a unit vector $x$ to $W$ is $\arccos\|Qx\|$, with value $\pi/2$ when $W=0$. By Rayleigh min–max, the $j$-th principal angle in increasing order is the minimum over $j$-dimensional subspaces of $U$ of the largest vector angle on that subspace. When $W$ moves, each unit vector of $W$ is within angle $\arcsin\delta_Q$ of a unit vector of $W'$. Indeed its orthogonal residual to $W'$ is at most $\delta_Q$. Using nearest unit vectors and the angular triangle inequality in both directions gives the same bound for the vector angles. When $U$ moves, the polar isometry $T$ of $P'|_U$ identifies $U$ with $U'$ for $\delta_P<1$. Its displacement angle is at most $\arcsin\delta_P$ because $\langle x,Tx\rangle=\langle x,(PP'P|_U)^{1/2}x\rangle\ge\sqrt{1-\delta_P^2}$ for every unit $x\in U$. Transporting the test subspaces by $T$ yields the claimed sum bound for every principal angle. An allowance of $1$ gives the angular bound directly from the range of angles.
+
+Fold each principal angle $\theta$ to $\min(\theta,\pi/2-\theta)$. Folding is 1-Lipschitz and has range $[0,\pi/4]$. The corresponding endpoint distance is the squared sine of the folded angle. The derivative of the squared sine is increasing on this range, so the greatest change between folded angles at distance at most $\alpha$ is from $\pi/4-\alpha$ to $\pi/4$. Sorting these endpoint distances preserves the bound. For equality, take $k+1$ orthogonal planes and a pair of lines at angle $\pi/4$ in each. Rotate the lines toward each other by a total angle $\alpha$, splitting it within the two angular allowances. A planar rotation through angle $\beta$ changes its line projector by $\sin\beta$ in operator norm. Use fixed coordinate subspaces of the needed ranks in the remaining coordinates. Their projectors commute and contribute zero endpoint distances. The $k+1$ planes attain the bound.
+
+In the one-moving-window extremizer at fixed $P$, the cross-block perturbation is $\sin^2\alpha$, while the change of $E_k$ is $\sin\alpha\cos\alpha$. This gives the square-root inverse law for the projected report even though the energy discrepancy varies to first order in the window angle.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
