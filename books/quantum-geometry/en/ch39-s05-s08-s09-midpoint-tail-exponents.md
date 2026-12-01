@@ -72,7 +72,10 @@ For fixed $0<\varepsilon<\min(c,b_*-c)$ the two-sided deviation is the disjoint 
 **Manual derivation.** Fix $0<\rho<1$ and use the actual half-filled $2n$-site chain, its start $s$, midpoint entropy $E_s(n)$, and lower-tail counting exponent $D_-$. Write $\log_\Lambda x=\log x/\log\Lambda$. As $\tau\downarrow0$,
 
 $$
-D_-(\tau)=\log_\Lambda4+\Theta_\rho\!\bigl(\tau\log(1/\tau)\bigr).
+D_-(\tau)=\log_\Lambda4+
+ \left(\frac1{d_4}+o_\rho(1)\right)\tau\log(1/\tau),
+ \qquad d_4=2h\!\left(\frac{1-2/\sqrt{4+\rho^2}}{2}\right),
+ \qquad \tau\downarrow0 .
 $$
 
 There is also a constant $B_\rho$ depending only on $\rho$ such that for each fixed $B\ge B_\rho$,
@@ -134,27 +137,41 @@ $$
 
 Thus the coefficient vanishes exactly when almost every path chooses a detached bond at every step. Each step of such a two-sided path starts from the $A$ reached in the preceding step and preserves the first-site parity. Its support lies in the two parity copies of the full shift on $2,4,8,10$. The maximum entropy rate at coefficient zero is $\log4$, attained by independent uniform choices of these four indices.
 
-**Counting the addresses.** From a fixed root the number of $K$-step addresses choosing a surviving bond at exactly $j$ steps is at most
+**Counting sparse surviving steps.** Fix $0<\rho<1$. First let $M\to\infty$ at each fixed $0<\tau<c(\rho)$, using the counting exponent uniform over starts, and then take the small-threshold limit above. The number $d_4$ is the unrotated entropy increment at the middle $A$ bond of $BAB$. A surviving step preceded by a long run of detachments costs at least $d_4$ up to a vanishing error, even when it splits $BAAB$. Precedence here is in address order, from coarse to fine.
+
+Use the kernel embedding $B_j$, unrotated sign $X_j=D_j+B_j\Sigma_{j+1}B_j^*$ and rotated sign $\Sigma_j$ from O.2.8, with $D_j$ zero on the component kernels. Let $T$ be the added outer slice and $A$ the whole components on its side. For $BAAB$ choose the side omitting its middle seed $z$. If the parent image runs from $p$ to $p+r$, the surviving cuts near the left end split the $BAAB$ centered at $z=p$ and use the right side. Those near the right end have $z=p+r$ and use the left side. In both cases $T$ has one or two sites and $z$ is on the opposite side. Pure local modes of the whole components are uncorrelated with $T$, leaving the coarse kernel coordinates $W$ on the chosen side. In these coordinates the off-diagonal block of the occupancy compression to $(T,A)$ is
 
 $$
-\binom Kj 13^j 4^{K-j}.
+-\tfrac12\bigl((B_ke_z)|_T\bigr)\bigl(e_z^*\Sigma_{k+1}P_W\bigr),
 $$
 
-There are at most thirteen children per step and at most four detached choices for any parent type. Each physical length window meets a bounded number of level-$K$ tiles and contains a whole tile. If $E_s(n)/\log n<\tau$, then (2) and $\log n=K\log\Lambda+O(1)$ give $j/K\le p_++O_\rho(1/K)$ with $p_+=\tau\log\Lambda/g_\rho$ for small $\tau$. Sum over the allowed $j$ using $\binom Kj\le\exp(Kh(j/K))$ and monotonicity of $h$ on $[0,1/2]$ to obtain
+where $P_W$ selects the coordinates in $W$. The relevant sign row runs from a seed on the opposite side to the chosen side.
+
+When the cut at level $j$ is a detached attachment, $D_j$ has zero cross block. Each fine side is a union of whole components, so $B_j$ embeds the coarse sides isometrically into their corresponding fine sides. Each row of $B_j$ has at most one nonzero entry, of magnitude at most $\lambda_\rho=\max(q,\sqrt2\alpha)<1$, including the end kernels of the buffer. Restrict a row of $\Sigma_j$ from one side to the opposite side. Replacing it by the row of $X_j$ costs at most $2\epsilon_j$ in Euclidean norm. The resulting row is either zero or the coarse cross row of its unique ancestor on the same side, composed with the opposite-side isometry and multiplied by a factor of magnitude at most $\lambda_\rho$. Consequently, if the $R$ levels $k+1,\ldots,k+R$ preceding surviving step $k$ are detached, then
 
 $$
-D_-(\tau)\log\Lambda
-\le \log4+h(p_+)+p_+\log(13/4).
+\|e_z^*\Sigma_{k+1}P_W\|\le
+ \lambda_\rho^R+2\sum_{j=k+1}^{k+R}\epsilon_j .
 $$
 
-In a whole tile of the window take two steps to $A$. Among the remaining $k=K-2$ steps prescribe $j=\lfloor p_-k\rfloor$ positions to choose index $6$, with $p_-=\tau\log\Lambda/(2\log2)$. This is the $A$ between two $B$ bonds of $R(A)$ and survives detachment. At every other position independently choose $2,4,8,10$. All five choices return to $A$. The words give $\binom kj4^{k-j}$ distinct actual midpoints, with $V\le j+2$. By (2), at each fixed small $\tau>0$ and sufficiently large $K$ they all lie strictly below the threshold. Stirling's formula gives
+The remaining coarse row has norm at most one since $\Sigma_{k+R+1}$ is an involution. At fixed $R$ raise the bottom cutoff to $k_*(\rho,R)$ so that the sum including its factor two is at most $\lambda_\rho^R$. Use the estimate only for $k+R\le K-2$, absorbing the coarser $R+O_\rho(1)$ levels into a constant depending on $\rho,R$.
+
+Let $C$ be the joint occupancy compression and $C_0$ its block-diagonal part. Both are positive contractions. The difference has rank at most two and trace norm at most $2\lambda_\rho^R$. To control entropy with many whole components present, choose $0<\delta<1/2$ and replace $h$ on $[0,\delta]$ and $[1-\delta,1]$ by the constant $h(\delta)$, giving $h_\delta$. It is Lipschitz with constant at most $\log(1/\delta)$, so singular-value variation bounds $|\operatorname{Tr}(h_\delta(C)-h_\delta(C_0))|$ by $2\lambda_\rho^R\log(1/\delta)$. The remainder $h-h_\delta$ has total variation $2h(\delta)$. Rank-two interlacing bounds the difference of cumulative eigenvalue counts by two. Integration by parts for the remainder costs at most another $4h(\delta)$. Taking $\delta=\lambda_\rho^{R/2}$ for sufficiently large $R$ gives a dimension-independent error $\omega_\rho(R)\to0$. Hence $S(T\mid A)\ge S(T)-\omega_\rho(R)$.
+
+A singleton has $S(T)=\log2>d_4$. An outer pair in $BAAB$ has $S(T)=2h((1-a_5)/2)\ge d_4$, since $a_5=(1+q)/2\le a_4=2/\sqrt{4+\rho^2}$. Indeed, for $x=\rho^2\le1$ we have $1-q=2x/[\sqrt{1+2x}(1+\sqrt{1+2x})]\ge x/4$, while convexity gives $a_4\ge1-x/8$. The two-site bound of O.2.8 gives $d_4<\log2$. Kernel-free slices are independent of the exterior and add either $d_4$ or $\log2$. Thus each surviving step preceded by $R$ detachments contributes at least $d_4-\omega_\rho(R)$ before rotation. Other surviving steps still contribute at least $g_\rho>0$ by (3).
+
+Order the $j$ surviving positions from coarse to fine, grouping consecutive surviving positions together whenever their indices differ by at most $R$. Let $t$ count the groups. Except for the first group and a bounded number of starts in the omitted end levels, every group starts after at least $R$ detachments. Sum the starting increments, bound all remaining increments below by zero, and sum the absolute rotation errors. For $E_s(n)<\tau\log n$, at fixed sufficiently large $R$, this bound and (2) give
 
 $$
-D_-(\tau)\log\Lambda
-\ge \log4+h(p_-)-p_-\log4 .
+t/K\le p_R+O_{\rho,R}(1/K),\quad p_R=\frac{\tau\log\Lambda}{d_4-\omega_\rho(R)},
+\qquad j/K\le \tau\log\Lambda/g_\rho+O_\rho(1/K).
 $$
 
-Since $h(p)=p\log(1/p)+O(p)$, these bounds yield the stated $\Theta_\rho$ order. For fixed $B$, the condition $E_s(n)\le B$ forces $j\le(B+C_\rho)/g_\rho$. The upper count is therefore at most $4^K$ times a polynomial in $K$ depending on $\rho,B$. For the lower count set $j=0$ in the construction. It supplies $4^{K-2}$ midpoints with entropy at most $B_\rho=C_\rho+2\log2$. Using $\log M=K\log\Lambda+O(1)$ gives the fixed-threshold exponent uniformly over starts.
+For $1\le t\le j$, choose the $t$ starting positions, an ordered composition of $j$ into $t$ positive parts, and the internal spacings. This bounds the number of position sets by $\binom Kt\binom{j-1}{t-1}R^{j-t}$. At fixed positions there are at most $4^{K-j}13^j$ branch choices. The case $j=t=0$ gives at most $4^K$. Fix $\rho,R$ and take $\tau$ small. Summing over $j,t$ gives an upper exponential rate per step at most $\log4+h(p_R)+O_{\rho,R}(\tau)$, using $\binom{j-1}{t-1}\le2^j$ and the bounded number of tile roots per window. First let $M\to\infty$, then $\tau\downarrow0$ using $h(p)=p\log(1/p)+O(p)$, and finally $R\to\infty$. Dividing by $\log\Lambda$ to convert to the physical exponent gives the upper coefficient $1/d_4$.
+
+For the reverse bound, enter $A$ in two steps in a whole tile of the window and put $k=K-2$. Choose $j$ positions to use index $6$ in $R(A)$ and use any of $2,4,8,10$ elsewhere. All choices return to $A$. Index $6$ is the middle of the $BAB$ left between $C$ bonds $3,9$, so it adds exactly $d_4$. Each of the four detached choices adds zero. Including the bounded end and rotation errors, every one of these $\binom kj4^{k-j}$ distinct physical midpoints has $E_s(n)=j d_4+O_\rho(1)$. The $BAB$ component has no kernel. Its unrotated sign is a direct summand orthogonal to every coarse seed, so the slice has zero covariance with the whole components on its side. Thus the fine entropy minus the coarse entropy is $d_4$ up to that level’s rotation error for every coarse state. These differences telescope even for consecutive choices of index $6$, with a summable total rotation error. Fix $0<\xi<1$ and use $j=\lfloor(1-\xi)\tau k\log\Lambda/d_4\rfloor$. At every sufficiently small fixed $\tau$ these words lie strictly below threshold throughout all sufficiently large windows. Stirling's formula gives lower coefficient $(1-\xi)/d_4$ as $\tau\downarrow0$. Sending $\xi\downarrow0$ gives equality.
+
+For fixed $B$, the condition $E_s(n)\le B$ forces $j\le(B+C_\rho)/g_\rho$. For each root the choices of positions and indices give at most $\binom Kj13^j4^{K-j}$ words. Summing over these $j$ bounds the count by $4^K$ times a polynomial in $K$ depending on $\rho,B$. For the lower count set $j=0$ in the construction. It supplies $4^{K-2}$ midpoints with entropy at most $B_\rho=C_\rho+2\log2$. Using $\log M=K\log\Lambda+O(1)$ gives the fixed-threshold exponent uniformly over starts.
 
 Finally apply the two-site resolvent of O.2.7 at the physical midpoint bond. Its hopping $u$ lies in $[\rho^2,1]$ and the two self-energies $\Sigma_L,\Sigma_R$ lie between $0$ and $1/t$ for $t>0$. The real cross entry $u/((t+\Sigma_L)(t+\Sigma_R)+u^2)$ is positive at every frequency and at least $\rho^2/10$ on $1\le t\le2$. The corresponding occupied cross entry therefore has magnitude at least $\rho^2/(10\pi)$. The left occupied compression $C$ satisfies $C(1-C)=XX^*$ for the occupied cross block $X$. Using $h(x)\ge2x(1-x)$ gives $E_s(n)\ge\rho^4/(50\pi^2)>0$. Thus the count for sufficiently large fixed $B$ includes strictly positive bounded entropies, and the finite-chain count at $E_s(n)=0$ is zero. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]
 :::
@@ -209,5 +226,60 @@ For a stationary measure $\mu$ attaining $b_*$, average the wordwise deficit ine
 **High-entropy witnesses.** Choose a whole tile in any sufficiently large physical window and enter $C$ through two bridging edges. In the remaining $K-2$ steps use $L=\lfloor(K-2)/2\rfloor$ pairs. An ordinary pair chooses central index $3$ in $C$ twice. An excursion chooses index $4$ in $R(C)$ to reach $A$, then index $3$ in $R(A)$ to return to $C$. If one step remains, use the central $C$ once more. The first excursion step crosses a detached $A$ attachment and adds zero, and every other step of the pairs splits a $C$ dimer and adds $\log2$. Applying the recursion at the same physical cut and adding the summable errors gives $E_s(n)=(K-j)\log2+O_\rho(1)$ for every word with $j$ excursions. The initial bridge and omitted end levels affect the total by a bounded amount. All $\binom Lj$ choices of the excursion positions give distinct half-lengths in the window.
 
 For small fixed $\tau>0$ take $j=\lfloor\tau K\log\Lambda/(2\log2)\rfloor$. For all large $M$ these half-lengths satisfy the strict inequality $E_s(n)>(b_*-\tau)\log n$. Stirling's formula gives counting exponent at least $h_{\rm bin}(\tau\log\Lambda/\log2)/(2\log\Lambda)$, proving the required $\Omega_\rho(\tau\log(1/\tau))$ bound. For each fixed integer $j\ge0$ the same construction gives at least a constant times $(\log M)^j$ half-lengths in every sufficiently large window with $E_s(n)\ge b_*\log n-j\log2-C_\rho$, using one constant $C_\rho$ independent of $j$. The optimal polylogarithmic power at fixed additive tolerance remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-strong-modulation-coefficient title="The Typical Midpoint Entropy Coefficient at Strong Modulation"}
+**Manual derivation.** First take the length limit for the actual open chain at fixed $0<\rho<1$, defining the address functional $e_\rho(\mu)$ and typical coefficient $c(\rho)$ of this section. Then take $\rho\downarrow0$. Write $F(\mu)$ for the stationary probability that the **child bond** of an address step is $B$ or $C$, $b_*=\log2/\log\Lambda$, and $P_*=1-1/(v\cdot w)$, $v\cdot w=2-\beta^{-1}+\beta^{-3}$. Then
+
+$$
+-C\rho^2\le e_\rho(\mu)-b_*F(\mu)\le C\rho^2\log(1/\rho),\qquad
+\lim_{\rho\downarrow0}
+\frac{c(\rho)-b_*P_*}{\rho^2\log(1/\rho)}
+=\frac{\tfrac14+2(\Lambda-\beta)/(\Lambda-1)}
+       {\Lambda(v\cdot w)\log\Lambda}.
+$$
+
+The bounds hold uniformly over stationary measures for all sufficiently small positive $\rho$. The limit gives the first correction for the actual open chains after taking their length limit. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents] [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+Let $h$ denote binary entropy, use $q,\alpha,a_4$ from the low-entropy endpoint calculation, and set $a_5=(1+q)/2$. Detached $A$ bonds cost zero, whereas splitting a dimer or an outer $B$ bond of $BAB$ contributes $\log2$. The middle $A$ bond of $BAB$ contributes $H_4=2h((1-a_4)/2)$. For the five-site component $BAAB$, the conditional lower bounds from that calculation and the marginal entropy of each slice give [@rem-ch39-p2e-tribonacci-midpoint-low-endpoint]
+
+$$
+\begin{aligned}
+2h((1-\alpha)/2)-\log2
+ &\le \Delta S_{B,\;BAAB}\le\log2,\\
+2h((1-\sqrt{a_5^2+\alpha^2})/2)
+ &\le \Delta S_{A,\;BAAB}\le 2h((1-a_5)/2).
+\end{aligned}
+$$
+
+The physical finite-chain entropy differs from the bottom model entropy by $O_\rho(1)$. The rotation errors in entropy are absolutely summable. For a $K$-step address sum the increments and divide by $K\log\Lambda$, so these errors vanish at each fixed $\rho$. The two-edge realization and the uniform finite-window approximation of this section allow the resulting wordwise bounds to be averaged under any stationary measure. The deficit at an outer $B$ is at most $2[\log2-h((1-\alpha)/2)]=\alpha^2+O(\alpha^4)$. All $A$ increments are nonnegative and at most the larger of $H_4$ and $2h((1-a_5)/2)$. Both are $O(\rho^2\log(1/\rho))$ by $1-a_i=O(\rho^2)$ and $h(t)=t\log(1/t)+O(t)$. This proves the uniform bounds.
+
+**Conditional entropy of the five-site slice.** The two internal $A$ bonds of a $BAAB$ are the last and first bonds of the neighboring parent images. Let $g$ be the middle coarse seed and again choose the side omitting it. Write $W$ for the kernel coordinates of the whole components on this side, omitting their pure local modes from the conditional entropy. Compress the coarse sign $\Sigma$ to $W$, giving $S$, and put $r=P_W\Sigma e_g$. The sign entry between the two added sites has magnitude $a_5=(1+q)/2$. Only the outermost site has kernel amplitude $\alpha$. Thus their local coupling is $\pm a_5$, and their coupling rows to $W$ are $\alpha r^*$ and zero. The vector $r$ has a single parity and $S$ reverses parity.
+
+Let $J$ be the sign compression after the two sites are added. The Schur complement and chirality give, for $t>1$,
+
+$$
+\frac{\det(tI-J)}{t^2\det(tI-S)}
+=1-\frac{a_5^2+\alpha^2 L(t)}{t^2},
+\qquad L(t)=t^2\langle r,(t^2I-S^2)^{-1}r\rangle .
+$$
+
+Indeed $\langle r,(tI-S)^{-1}r\rangle=t\langle r,(t^2I-S^2)^{-1}r\rangle$. Since $\Sigma^2=I$, we have $rr^*\le I-S^2$, hence $r=(I-S^2)^{1/2}u$ with $\|u\|\le1$ by inversion on the support. Spectral decomposition yields $\|r\|^2\le L(t)\le\min\{1,t^2\|r\|^2/(t^2-1)\}$. Pair the nonzero eigenvalues of each of $S,J$ as $\pm x$ and use $\int_1^\infty\log(1-x^2/t^2)\,dt=2h((1-x)/2)-2\log2$. Differentiate in $x$ and use $x=0$ to obtain the identity, taking the limit at $x=1$. The exact unrotated increment is therefore
+
+$$
+\Delta=2\log2+\int_1^\infty
+  \log\left(1-\frac{a_5^2+\alpha^2 L(t)}{t^2}\right)\,dt .
+$$
+
+Put $H_5=2h((1-a_5)/2)=\rho^2\log(1/\rho)+O(\rho^2)$ and fix $C_0$. If $1-\|r\|^2\le C_0\rho^2$, use $L(t)\ge\|r\|^2$ and $1-a_5^2-\alpha^2=(1-q)^2/4=O(\rho^4)$ to obtain $0\le\Delta\le O_{C_0}(\rho^4\log(1/\rho))$. If $\|r\|^2\le C_0\rho^2$, then $\Delta=H_5+O_{C_0}(\rho^2)$. For the latter estimate subtract the actual integral from the integral at $L=0$. Put $x=t-1$. On $0<x<D\rho^2$ the integrand difference is at most $\log(1+\alpha^2/(t^2-1))$, whose integral is $O_D(\rho^2)$ since $\int_0^D\log(1+1/u)\,du$ is finite. On $D\rho^2\le x\le1$, the bound $L(t)\le t^2 C_0\rho^2/(t^2-1)$ makes the relative change $\alpha^2 L(t)/(t^2-a_5^2)$ at most $O_{C_0}(\rho^4/x^2)$. Choose $D$ large enough that this is at most $1/2$. Integration again costs $O_{C_0}(\rho^2)$. For $t\ge2$ the integrand difference is $O_{C_0}(\rho^4/t^2)$. Both estimates are independent of the size of $W$.
+
+**Locating the paired site.** At any single level the component model has a simple continuous limit in $\rho$. Each $B,C$ bond pairs its endpoints. These are exactly the odd-indexed bonds inside each complete $R(X)$, covering all interior sites. The middle seed of each $BAAB$ and the buffer endpoints pass to the next level, with the kernel embedding at the same physical coordinate. For finite-depth tracking the direct sum of component signs differs in norm by $O(\rho)$ from this signed pairing, zero on unpaired sites. In $C,B,BAB,BAAB$ and the end blocks, the $B,C$ hoppings are one, the other hoppings are $\rho$ or $\sqrt2\rho$, and the nonzero singular values stay bounded away from zero. The kernel columns given by $q=1+O(\rho^2)$ and $\alpha=O(\rho)$ have disjoint supports, so the embedding differs in operator norm by $O(\rho)$ from coordinate inclusion.
+
+Suppose the current step cuts the first $A$ bond of a parent image. The two added sites lie on its inward side, $g$ is its left endpoint, and the chosen coarse side $W$ lies to its right. The last $A$ bond gives the reflected case. For a parent of type $B,C$, the coarse bond pairs $g$ directly with the opposite parent endpoint in $W$. For parent type $A$, read its index in the grandparent image. Unless it is the first child, its immediately preceding bond is $B$ or $C$ and pairs $g$ to the left, outside $W$. For the first child, $g$ is the same left endpoint of the grandparent image. Continue from its type with the same orientation. At the right endpoint use the last child, with the same inward and outward alternatives. If the pairing is resolved within $R$ levels, $\Sigma e_g$ differs by $O_R(\rho)$ from the corresponding signed unit coordinate. Indeed, replace each component sign and kernel embedding on these levels by the indicated limits, keeping the remaining top sign as an arbitrary contraction. Telescoping isometric conjugations bounds the accumulated error by $O_R(\rho)+O(\sum_j\epsilon_j)$, and a resolved row is independent of the remaining top sign. At each fixed $\rho,R$ discard a fixed bottom segment so the rotation sum is below $\rho$, and at most $R+O(1)$ incomplete top levels. Both have zero cost in the length-limit average. Hence a pairing inside $W$ gives $1-\|r\|^2=O_R(\rho^2)$ and one outside gives $\|r\|^2=O_R(\rho^2)$.
+
+**Stationary frequencies.** The O.2.7 law $\Pi$ is independent of $\rho$. Summing over the two parities gives type masses $v_Xw_X/(v\cdot w)$ with $v=(1,\beta^{-1},\beta^{-2})$ and $w=(1,\beta-1,\beta^{-1})^{\mathsf T}$, so $v\cdot w=2-\beta^{-1}+\beta^{-3}$ and $F(\Pi)=P_*$. Given child type $X$, the reverse probability for parent $Y$ and a specified indexed edge is $v_Y/(\Lambda v_X)$, by dividing its stationary edge flow by the child mass. Conditional on the current parent type the ancestor path and the next child choice are independent. Let $H_A$ be the probability that the coarse endpoint pairs outside the chosen side given a first $A$ bond in a parent of type $A$. On one backward step there is one first-child edge per possible parent. Their total probability is $(1+\beta^{-1}+\beta^{-2})/\Lambda=\beta/\Lambda$. All other edges resolve the pairing outside. A first-child edge with new parent $A$ has probability $1/\Lambda$ and continues the check. The other two new parent types resolve inside. Hence $H_A=1-\beta/\Lambda+H_A/\Lambda$. Solving gives $H_A=(\Lambda-\beta)/(\Lambda-1)$, also the value for last-child edges by reflection. Failure to resolve within $R$ levels has probability $O(\Lambda^{-R})$.
+
+The two extreme $A$ indices in $R(A)$ each have stationary probability $p=1/[\Lambda(v\cdot w)]$. The middle $A$ at index $6$ has the same probability and contributes exactly $H_4=(\rho^2/4)\log(1/\rho)+O(\rho^2)$ since $(1-a_4)/2=\rho^2/16+O(\rho^4)$. All other $A$ bonds are detached attachments or the extreme bonds already considered for the other parent types. At each fixed $R$, take stationary typical paths or average long words under $\Pi$, using the two-step physical realization and the uniform finite-window formula of this section. In the length limit the resolved endpoints contribute their conditional entropies, the total $B,C$ deficit is $O(\rho^2)$, and the unresolved contribution lies between zero and its frequency times $H_5$. Divide by $u=\rho^2\log(1/\rho)$ and let $\rho\downarrow0$. The unresolved part then costs at most $O(\Lambda^{-R})$. Finally let $R\to\infty$, giving the stated exact coefficient. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient] [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
 :::

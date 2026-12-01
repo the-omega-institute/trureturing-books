@@ -83,6 +83,99 @@ $$
 
 两个括号均严格为正，因为左组指标小于 $m$，右组指标大于 $m$，且两端权重为正。右侧在 $x>0$ 上严格递减，由 $+\infty$ 降至 $-\infty$，故唯一确定 $x$。随后 $y=h/x$，最后由总质量求 $w_m$。偶数跨度时，这个读数数目在能区分所有严格正概率律的固定连续标量读出中最少。严格正概率律构成一个 $n$ 维开单纯形。若连续读出只有 $q<n$ 个标量，把输出补零嵌入 $\mathbb R^n$ 会得到一个连续单射，其像落在真线性子空间里，与区域不变性定理要求像为开集矛盾。
 
+## 标量时钟能否读出两个原生直角回路的先后？ {#ou-native-corner-holonomy}
+
+取[有理直角构造](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)的基点 $q=(1,t,t,t^2)/(1+t^2)$，其中 $0<t<1$。沿短大圆弧依次走过 $q,C_iq,C_kq,q$，得到闭路 $A$。交换 $i,j$ 得到另一条闭路 $B$。每条闭路的两条腿重叠量均为 $a=(1-t^2)/(1+t^2)$，直达弧的重叠量为 $a^2$，故中间转角恰为直角。按 $AB$ 或 $BA$ 的次序拼接都回到 $q$，六段的对数用时逐项相等，都是 $(\tau,\tau,2\tau)$ 接上自身，其中 $\tau=-K\log a$。对任意固定的阿贝尔联络，两种拼接的闭路输运相同，固定的霍普夫纤维相位就是一例。若谱钟在整条路径上共用一个零点纵坐标，只读累计用时，那么六个分段终点的谱相位也逐一相同。
+
+`ARGUED` 圆度量的切标架可以分辨顺序。在 $q$ 处，两张大二球的单位法向可分别取为
+$$
+n_A=\frac{(-t^2,t,-t,1)}{1+t^2},\qquad n_B=\frac{(-t^2,-t,t,1)}{1+t^2}.
+$$
+每个法向都与本三角形的三个顶点垂直，故沿闭路平行输运后保持不变。这样选取的两个法向内积为 $a^2$。若依各自回路的走向统一定向，所得法向为 $-n_A,n_B$（允许同时反向），内积为 $-a^2$。两直角边的半角正切均为 $t$，球面超额的大小为 $\alpha=2\arctan(t^2)$，这也是闭路在与法向垂直的切平面上的转角。记两个标架旋转为 $R_A,R_B$。$R_BR_A$ 与 $R_AR_B$ 的相对旋转是一个交换子，次序约定至多使之取逆或共轭。对绕单位轴 $n,m$、半角正弦为 $s$ 的两个旋转，将单位四元数相乘可得提升后交换子的标量部 $1-2s^4(1-(n\cdot m)^2)$。该公式见[旋转换序的标架比较](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)。反转任一轴的符号约定，标量部仍相同。因此在充分小的 $t$ 处，差异的主转角为
+$$
+\kappa(t)=4\arcsin\!\left[\frac{t^4}{1+t^4}\sqrt{1-a^4}\right]
+=8\sqrt2\,t^5+O(t^7).
+$$
+在任意小的正有理尺度上，此角均可严格为正。五次幂来自两个因子。交换子比较两个 $t^2$ 阶旋转，两旋转轴夹角的正弦还带有一个因子 $\sqrt{1-a^4}=2\sqrt2\,t+O(t^3)$。时钟、纤维相位与标架各自给出了对同一组路径的明确读数。
+
+[固定总用时下的回路重放与换序](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)说明，逐块重放与任意排列给出不同的标架角差界。
+
+### 零点纵坐标增益能否分辨两个直角回路的顺序？ {#ou-native-spectral-order-deficit}
+
+在[两个原生直角回路](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)中，公共弧参数为 $0<t<1$。每个回路使平行输运的标架转过大小为 $\alpha=2\arctan(t^2)$ 的角。两个有向转轴的内积为 $-a^2$，其中 $a=(1-t^2)/(1+t^2)$。在这个 `MODEL` 中，仪器用同一个有符号零点纵坐标 $\Gamma$ 乘上两个单回路各自的转角 $\alpha$。采用以书中冻结的经典 RH 为输入的完整中心泊松配备。两种顺序仍给出同样的累计钟时，新增的假设指定了仪器如何作用于切标架。记 $u=1-a^4$，令 $W$ 为相对旋转的单位四元数提升的标量部。顶点取自[有理半转构造](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)。将[共用纵坐标的交换子公式](ch03-s04-s04-prime-frequency-clock-filters.md)应用到这两个随尺度变化的转轴，得到
+$$
+W=1-2u\sin^4(\alpha\Gamma/2),\qquad
+\mathbb E(1-W)=\frac{u}{4}\,[4D(\alpha)-D(2\alpha)] ,
+$$
+其中 $D(x)=1-\mathbb E\cos(x\Gamma)$。将四次幂展开为余弦即可得第二式。
+
+`ARGUED` 对正 $x$，将[短时延展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)写作 $D(x)=Cx[\log(1/x)+B]+O(x^2\log^2(1/x))$，其中 $C=A/2$，$A$ 沿用该节记号。由 $\alpha=2\arctan(t^2)$ 和 $u=8t^2+O(t^4)$，代入得
+$$
+\mathbb E(1-W)=16Ct^4\log(1/t)+8CBt^4+O(t^6\log^2(1/t)).
+$$
+来自 $D(2\alpha)$ 的 $\log2$ 与 $\log(1/\alpha)$ 中的常数相消。若固定纵坐标高度截断 $|\Gamma|\le H$，其接收概率为正， 并记条件四阶矩为 $\mu_4$，对各条记录作泰勒展开则得到 $16\mu_4t^{10}+O_H(t^{12})$。相对三维旋转 $R$ 的迹为 $4W^2-1$，因此 $1-\operatorname{tr}R/3=(4/3)(1+W)(1-W)$。因 $0\le1-W\le2u$，乘在提升标量亏损上的因子一致为 $8/3+O(t^2)$。即使几何路径固定，接收的零点高度范围也会改变这两种读数。
+
+这个谱效应有多少是由单个回路的分布决定的？给 $A,B$ 分配增益 $\Gamma_1,\Gamma_2$，二者都服从同一个中心泊松边缘分布，交换顺序时沿用同一对增益。置 $h=\alpha$、$X_h(x)=1-\cos(hx)$，仍记 $u=1-a^4$。由交换子计算，提升标量的平均亏损为 $(u/2)\mathbb E[X_h(\Gamma_1)X_h(\Gamma_2)]$，故只需比较期望中的联合因子。
+
+`ARGUED` 若每次采集的两个零点纵坐标绝对值相同，联合因子为 $2D(h)-D(2h)/2\sim D(h)$。独立抽取则恰得 $D(h)^2$。第三种配对把纵坐标绝对值的分位数按相反次序匹配。记 $Q$ 为 $|\Gamma|$ 的分位数函数，在 $(0,1)$ 上均匀抽取 $V$，用 $Q(V),Q(1-V)$ 作两者的绝对值，独立于 $V$ 各自抽取等概率且相互独立的正负号。最小正纵坐标 $\gamma_1$ 的泊松质量为正，固定比该质量更小的 $0<p<1/2$。当 $0<V<p$ 时，第一个亏损恒为 $X_h(\gamma_1)$。在同一区间对第二个亏损积分得 $D(h)+O(h^2)$，因为被略去的分位数都不超过 $Q(1-p)$。区间 $1-p<V<1$ 对乘积的贡献相同。在中间区间两个绝对值都有界，乘积的积分为 $O(h^4)$。因此这个配对下的联合因子为
+$$
+2X_h(\gamma_1)D(h)+O(h^4)\sim\gamma_1^2 h^2D(h).
+$$
+由于 $D(h)\sim Ch\log(1/h)$，这三种配对在各自增益的分布完全相同时，依次给出越来越小的换序响应。若仪器以概率 $\rho$ 共用同一个零点，其余时候独立抽取，则当 $\rho/D(h)\to c<\infty$ 时，联合因子除以 $D(h)^2$ 趋于 $1+c$。记 $J(h)=2D(h)-D(2h)/2$，两项贡献相等时的共用比例恰为 $\rho_*(h)=D(h)^2/[J(h)+D(h)^2]\sim D(h)$。
+
+### 重复换序测量能以多高的精度分辨小弧？ {#ou-native-order-sampling-time}
+
+沿用[共用零点纵坐标的增益](#ou-native-spectral-order-deficit)，固定 $g>0$。每条记录中，用同一纵坐标先走 $AB$ 再走 $BA$，精确读取两者的相对提升。下一条记录重新独立抽取纵坐标。记 $h=g\alpha$，将测得的亏损写作 $2uY$，其中 $Y=\sin^4(h\Gamma/2)$。每个回路耗时 $4\tau$，故采集一次比较耗时 $16\tau$。串行采集与精确读数均为仪器的 `MODEL` 设定。
+
+在中心泊松配备中，记 $D(h)\sim Ch\log(1/h)$ 的系数为 $C$。展开四次幂得 $\mathbb EY=[4D(h)-D(2h)]/8$。在二阶矩 $\mathbb EY^2$ 中，$D(h),D(2h),D(3h),D(4h)$ 的系数依次为 $(56,-28,8,-1)/128$。因此
+$$
+\mathbb EY\sim \tfrac14 Ch\log(1/h),\qquad
+\operatorname{Var}Y\sim\tfrac{5}{32}Ch\log(1/h).
+$$
+
+固定总时间 $S>0$，若采集只消耗几何路径时间，则可以完成 $N=\lfloor S/(16\tau)\rfloor$ 次独立比较。对样本均值 $\bar Y_N$，代入 $\tau\sim2Kt^2$ 和 $h\sim2gt^2$，得到
+$$
+\frac{\operatorname{Var}\bar Y_N}{(\mathbb EY)^2}\sim\frac{20K}{CSg\log(1/t)}.
+$$
+实测亏损 $2uY$ 的相对方差相同。相对误差依概率趋于零。中心化总和除以 $\sqrt{N\operatorname{Var}Y}$ 依分布趋于标准正态，因为各个中心化读数的绝对值至多为一，而 $N\operatorname{Var}Y\to\infty$。
+
+若每次比较还需固定准备时间 $d>0$，则 $N=\lfloor S/(16\tau+d)\rfloor$ 始终有界。只要对充分小的 $t$ 仍能采集至少一条记录，样本均值除以其正期望就依概率趋于零。可对所有 $t$ 共用一个长度有界的纵坐标样本表。表中每个纵坐标都是有限值，相应的 $Y$ 为 $O_\Gamma(h^4)$，而总体均值的量级是 $h\log(1/h)$。这个归一化样本均值在每个这样的 $t$ 上期望仍为一。
+
+若准备时间随弧长缩短，介于这两种采集方式之间的情形见[临界记录数的计算](#ou-native-order-critical-levy)。
+
+### 临界记录数下，归一化总读数趋于什么分布？ {#ou-native-order-critical-levy}
+
+`MODEL` 一次记录的两个回路和两种次序共用同一个有符号零点，各次记录独立重抽。固定泊松半宽 $\eta>0$，置 $Z=\sum_\gamma \eta/(\eta^2+\gamma^2)$，对有符号纵坐标按重数求和，每次出现的概率是 $\eta/[Z(\eta^2+\gamma^2)]$。记 $f(x)=\sin^4(x/2)$，将已知几何因子 $2u$ 除去后，$N$ 次记录的总读数是 $S_h=\sum_{j=1}^{N} f(h\Gamma_j)$。令 $h\downarrow0$，使 $Nh\log(1/h)\to\lambda\in(0,\infty)$。固定采集时间 $S_0>0$，若取有效尺度 $h=g\alpha$ 并假定每次准备时间满足 $d(h)\sim(S_0/\lambda)h\log(1/h)$，则 $16\tau=O(h)$，从而 $N=\lfloor S_0/(16\tau+d(h))\rfloor$ 实现这个临界尺度。[记录的归一化与采集时钟](#ou-native-order-sampling-time)
+
+`ARGUED` 置 $a=\lambda\eta/(\pi Z)$。在 $(0,\infty)$ 上对任意连续紧支撑测试函数，测度 $N\Pr(h|\Gamma|\in dx)$ 收敛于 $a\,dx/x^2$。事实上，高度 $T$ 以下（含端点）的正零点计数为 $T[\log(T/(2\pi))-1]/(2\pi)+O(\log T)$。将纵坐标缩放为原来的 $h$ 倍，再将计数测度乘以 $h/\log(1/h)$，便得到极限密度 $dx/(2\pi)$。在 $(0,\infty)$ 的每个紧子区间内，配对权重除以 $h^2$ 一致趋于 $2\eta/(Zx^2)$。[配对零点计数与泊松权重](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+还需控制两个端点。由零点计数界及分部求和得 $\Pr(|\Gamma|>T)=O(\log(2+T)/T)$，因此对 $M\ge1$ 有 $\limsup_{h\downarrow0}N\Pr(h|\Gamma|>M)=O(1/M)$。对 $0<d<1$，利用 $f(x)\le x^4/16$ 和 $\sum_{0<\gamma\le T}\gamma^2=O(T^3\log(2+T))$ 得
+$$
+N\mathbb E[f(h\Gamma)\mathbf1_{h|\Gamma|\le d}]
+=O\!\left(Nh\,d^3\log(2+d/h)\right),\qquad
+\limsup_{h\downarrow0}N\mathbb E[f(h\Gamma)\mathbf1_{h|\Gamma|\le d}]=O(d^3).
+$$
+因此对于 $s\ge0$，可以用紧区间截断 $1-e^{-sf(x)}\le\min(1,sf(x))$。将单次记录的拉普拉斯变换取 $N$ 次方，可得 $S_h\Rightarrow S$ 且
+$$
+-\log\mathbb E e^{-sS}=a\int_0^\infty (1-e^{-s f(x)})\,\frac{dx}{x^2}.
+$$
+
+极限信号是泊松随机测度的跳幅之和，漂移为零。跳幅强度 $\nu$ 是 $a\,dx/x^2$ 在 $f$ 下的像测度。对 $0<y<1$，置 $b=2\arcsin(y^{1/4})$。事件 $f(x)>y$ 由各区间 $(2\pi k+b,2\pi(k+1)-b)$ 组成，$k\ge0$。逐段积分 $x^{-2}$ 并用余切函数的部分分式展开，得
+$$
+\nu((y,1])=\tfrac a2\cot(b/2)=\frac{a}{2y^{1/4}}\sqrt{1-\sqrt y}.
+$$
+例如，至少有一次归一化读数超过 $1/4$ 的概率趋于 $1-e^{-a/2}$。取极限前的超限次数服从二项分布，由于阈值的原像有零极限测度，其均值趋于 $\nu((1/4,1])=a/2$。取 $\lambda=1$、$\eta=1/2$，用本书的归一化式 $2Z=2+\gamma_{\rm E}-\log(4\pi)$ 作区间计算，这个概率落在 $(0.96811,0.96812)$。该强度尾在 $y\downarrow0$ 时发散，但在零附近对 $y$ 可积，所以跳跃有无穷多次，跳幅总和几乎必然有限。第 $k$ 阶累积量为 $k\int_0^1 y^{k-1}\nu((y,1])\,dy$。代入 $v=\sqrt y$ 得前三项 $a\pi/8,\,5a\pi/64,\,63a\pi/1024$。对 $f$ 和 $f^2$ 使用同一组端点估计，可知前两项也是 $S_h$ 的均值和方差的极限。第三阶累积量严格为正，故临界记录数下得到非高斯律。
+
+### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
+
+`MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
+
+`ARGUED` 当两路尺度能在所有正值上独立变化时，这些观测唯一确定 $(|\Gamma_1|,|\Gamma_2|)$ 的联合分布。实际上 $1-D_1(h)-D_2(k)+B(h,k)=\mathbb E[\cos(h\Gamma_1)\cos(k\Gamma_2)]$。作偶延拓并用连续性，就得到两路幅值各自乘以独立公平符号后在整个平面上的特征函数。由特征函数的唯一性，再取绝对值即可恢复幅值的联合律。反之，全部读数仅依赖于该联合律。即便单通道的有符号边际分布已知且对称，在同一对正幅值上，两路共用一个公平符号或始终取相反的公平符号，仍给出完全相同的扫描结果。
+
+若两路幅值都取自已知的 $0<g_1<\cdots<g_m$，并已知两张边际概率表，选 $0<\tau<\pi/g_m$。在 $(h,k)=(j\tau,l\tau)$、$1\le j,l<m$ 处测混合读数。用已知的边际补齐第零行和第零列，得到余弦表 $C=VPV^\mathsf T$。这里 $P$ 是联合质量表，$V_{ji}=\cos(j\tau g_i)$，$0\le j<m$。次数从 $0$ 到 $m-1$ 的切比雪夫多项式在各不相同的 $\cos(\tau g_i)$ 上的取值构成可逆矩阵，故 $P=V^{-1}CV^{-\mathsf T}$。所需混合读数恰为 $(m-1)^2$ 个。对 $P$ 而言，行和、列和均为零的扰动空间维数是 $(m-1)^2$，更少的此类固定标量读数在其上必有非零核。对严格正的表沿核的任一方向作充分小的扰动仍保持正性。
+
+`CERT` 只在对角线扫描，即使遍历全部增益，也可能漏掉通道间依赖的方向。把半宽为 $1/2$ 的中心泊松配备条件化在前三个正零点高度 $g_i$ 上，将 $p_i\propto(1/4+g_i^2)^{-1}$ 归一化。令 $T_{12}=T_{23}=T_{31}=1$，反向下标处取 $-1$，对角线取零。两张表 $pp^\mathsf T\pm\varepsilon T$ 取 $\varepsilon=\min_{i<j}(p_i p_j)/2$，均严格为正且有相同的边际。配上公平符号即保持单通道的中心对称律。写 $X_h=(X_h(g_i))_i$，在 $h=k$ 时，反对称性给出 $X_h^\mathsf T T X_h=0$。在 $h=\pi/g_1$、$k=\pi/g_2$ 时，用 $192$ 位区间包围三个纵坐标和相应的余弦，得到归一化读数之差（正扰动减负扰动）为 $2\varepsilon X_h^\mathsf T T X_k\in(0.025230,0.025232)$。因此这次扫描可以分辨两个幅值各自进入哪个通道，而符号仍不能从这些读数确定。
+
 ### 全部零点能否共用一个辨识增益？ {#ou-cayley-full-spectrum-gain}
 
 `ARGUED` 令 $S$ 为所有有符号主值半角 $\pm\arctan(1/(2\gamma))$ 连同其唯一聚点 $0$，其中 $\gamma$ 遍历不同的正零点纵坐标。把 $0$ 添入是为了也能比较任意高零点给出的极限读数。在 $0<t<1$ 范围内，精确的实数读数 $X+tY$ 能区分 $S^2$ 中每个有序半角对，除去以下增益集合：
