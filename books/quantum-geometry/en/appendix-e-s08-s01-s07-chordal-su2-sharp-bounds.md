@@ -92,7 +92,7 @@ The optimal uniform coefficient remains open. Estimates beyond the results in th
 
 ## Tetrahedra sharing a triangular face {#sec-appe-round-tetrahedra-common-face}
 
-**Tetrahedra sharing a triangle.** For $m\ge1$, let $F_m$ have a triangle $012$ and $m$ further vertices, each joined to $0,1,2$, with no edges between these further vertices. The $m$ tetrahedra have the same three shared edge gains. Write $C(F_m)=\sup_{e>0}R/e$, using the maximum defect of all triangles, and let $C_{\rm flat}(F_m)$ restrict the supremum to assignments with identity holonomy on $012$. Then
+**Manual derivation.** For $m\ge1$, let $F_m$ have a triangle $012$ and $m$ further vertices, each joined to $0,1,2$, with no edges between these further vertices. The $m$ tetrahedra have the same three shared edge gains. Write $C(F_m)=\sup_{e>0}R/e$, using the maximum defect of all triangles, and let $C_{\rm flat}(F_m)$ restrict the supremum to assignments with identity holonomy on $012$. Then
 
 $$
  C(F_m)<1,\qquad C_{\rm flat}(F_m)<\tfrac34\quad(m<\infty),\qquad
