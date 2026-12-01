@@ -210,13 +210,17 @@ $$
 $$
 The term of order $1/\log H$ comes from the prime power $13$. Halving the spectral time scale preserves the geometry and changes the lag to $(\log13)/2$. Its exponential is $\sqrt{13}$, where the prime-power weight vanishes. The corresponding mean squared distance is $2+O(H^{-1})$.
 
-An endpoint can supply a phase reference when each route has its own clock offset. Both routes have true arrival time $T$, and their first-leg times differ by $v=t_i-t_j=\log13$. On a single zero draw, let $B_r$ be the same offset at the junction and the endpoint of route $r$. Write the two measured unit phases as $J_r=e^{i\Gamma(t_r+B_r)}$ and $E_r=e^{i\Gamma(T+B_r)}$. The four phases satisfy the record-by-record identity
+`MODEL` An endpoint can supply a phase reference when each route has its own clock offset. Both routes have true arrival time $T$, and their first-leg times differ by $v=t_i-t_j=\log13$. On a single zero draw, let $B_r$ be the same offset at the junction and the endpoint of route $r$. Write the two measured unit phases as $J_r=e^{i\Gamma(t_r+B_r)}$ and $E_r=e^{i\Gamma(T+B_r)}$.
+
+`ARGUED` The four phases satisfy the record-by-record identity
 $$
 (J_i\overline{J_j})\,\overline{E_i}E_j=e^{i\Gamma v}.
 $$
 This recovers the prime readout above even if the offsets depend on the sampled ordinate, provided each route keeps its offset through both readings. The operation requires the relative phases at the junctions and at the endpoints.
 
-What does the junction alone measure? Fix $\delta>0$, give each offset the uniform law on $[-\delta,\delta]$, and take the offset pair independently of $\Gamma$. With probability $\theta$ both routes receive one common offset. Otherwise they draw independently. Conditional on $\Gamma=\gamma$, the mean relative offset phase is $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Since $N(U)=O(U\log(2+U))$, summation over dyadic intervals gives $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$ with multiplicity. Hence
+`MODEL` What does the junction alone measure? Fix $\delta>0$, give each offset the uniform law on $[-\delta,\delta]$, and take the offset pair independently of $\Gamma$. With probability $\theta$ both routes receive one common offset. Otherwise they draw independently.
+
+`ARGUED` Conditional on $\Gamma=\gamma$, the mean relative offset phase is $\theta+(1-\theta)\operatorname{sinc}^2(\delta\gamma)$, where $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Since $N(U)=O(U\log(2+U))$, summation over dyadic intervals gives $\sum_{\gamma>0}\operatorname{sinc}^2(\delta\gamma)<\infty$ with multiplicity. Hence
 $$
 \begin{aligned}
 \mathbb E_H\Re(E_i\overline{E_j})&=\theta+O_\delta(1/N(H)),\\
@@ -225,15 +229,15 @@ $$
 $$
 The second line uses the fixed-lag Landau formula for the common-offset part. Fully independent offsets suppress the leading prime correction to the scale of the remainder. The real endpoint reading lies in $[-1,1]$. Its average over $m$ independent records estimates $\theta$ with mean squared error $O_\delta(m^{-1}+N(H)^{-2})$ under the specified sampling rule.
 
-There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
+`ARGUED` There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
 
-How closely can the same native gates approach the gain bound as the arcs shrink? Fix a prime power $Q\ge2$. For two positive leg angles $h<\ell<\pi/2$ in opposite orders, the first-leg clock difference is
+`ARGUED` How closely can the same native gates approach the gain bound as the arcs shrink? Fix a prime power $Q\ge2$. For two positive leg angles $h<\ell<\pi/2$ in opposite orders, the first-leg clock difference is
 $$
 \Delta=K\log(\cos h/\cos\ell)=K\int_h^\ell \tan x\,dx .
 $$
-Calibrate the spectral gain to $g=\log Q/\Delta$. The lag seen by the two junctions is then exactly $\log Q$. Since $1\le\tan(x)/x\le\tan(\ell)/\ell$ on this interval, $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$, even when the two leg lengths approach one another. For $h/\ell\to r<1$, this gives $g\ell^2\to 2\log Q/[K(1-r^2)]$. When $h/\ell\to1$, the product diverges. Equal legs have zero clock difference at every gain.
+`ARGUED` Calibrate the spectral gain to $g=\log Q/\Delta$. The lag seen by the two junctions is then exactly $\log Q$. Since $1\le\tan(x)/x\le\tan(\ell)/\ell$ on this interval, $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$, even when the two leg lengths approach one another. For $h/\ell\to r<1$, this gives $g\ell^2\to 2\log Q/[K(1-r^2)]$. When $h/\ell\to1$, the product diverges. Equal legs have zero clock difference at every gain.
 
-The least asymptotic coefficient is accessible with the two native half-turn words above. Write $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$. Take $u=1/n$, $v=1/n^2$, $n\ge3$, and prepare
+`ARGUED` The least asymptotic coefficient is accessible with the two native half-turn words above. Write $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$. Take $u=1/n$, $v=1/n^2$, $n\ge3$, and prepare
 $$
 p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
 $$
@@ -251,24 +255,28 @@ $$
 $$
 In the Riemann–von Mangoldt count, subtract $x(\log(x/(2\pi))-1)/(2\pi)$, extended by zero at $x=0$. The remainder is $O(\log(2+x))$. Integration by parts against $\cos(sx/H)$ costs $O((1+|s|)\log(2+H))$ in the unnormalized sum. With $u=x/H$, the smooth integral uses $\int_0^1\cos(su)\log u\,du=-\operatorname{Si}(s)/s$. Dividing by $N(H)=HL_H/(2\pi)+O(\log H)$ gives the expansion. [Zero-count discrepancy](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
-As $H\to\infty$ and $\ell\to0$, the junction distance squared tends to $0$ if $Hd\to0$, to $2-2\operatorname{sinc}(c)$ if $Hd\to c\in(0,\infty)$, and to $2$ if $Hd\to\infty$. In the last regime $s/H=d\to0$, so the error still vanishes. For $s\to0$, integrating $u^2$ against the same count and expanding the cosine yields $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$. In the rational native family above, $d\sim8gK/n^2$. Hence a cutoff with $H/n^2\to\tau>0$ gives $D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$.
+`ARGUED` As $H\to\infty$ and $\ell\to0$, the junction distance squared tends to $0$ if $Hd\to0$, to $2-2\operatorname{sinc}(c)$ if $Hd\to c\in(0,\infty)$, and to $2$ if $Hd\to\infty$. In the last regime $s/H=d\to0$, so the error still vanishes. For $s\to0$, integrating $u^2$ against the same count and expanding the cosine yields $D_H(d)=s^2[1/3+2/(9L_H)+O(H^{-1}+s^2)]$. In the rational native family above, $d\sim8gK/n^2$. Hence a cutoff with $H/n^2\to\tau>0$ gives $D_H(d)\to2-2\operatorname{sinc}(8gK\tau)$.
 
 Here the main sinc profile comes from the zero count at a lag approaching zero. The nearby [prime-power detuning calculation](#square-ou-native-prime-detuning) instead centers the frequency window at a nonzero prime-power lag.
 
-The order of the two limits matters for unequal legs. Shrinking them at fixed $H$ first gives zero. At each fixed unequal pair, taking $H\to\infty$ first gives $2$ by the fixed-frequency Landau estimate on the book's classical critical line, and the subsequent shrinking limit is still $2$. For a finite-height check, at $H=300$ and $s=\pi$, the $138$ positive ordinates give $2.39940<D_H(\pi/H)<2.39941$ by $128$-bit interval evaluation. [Fixed-frequency Landau estimate](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+`ARGUED` The order of the two limits matters for unequal legs. Shrinking them at fixed $H$ first gives zero. At each fixed unequal pair, taking $H\to\infty$ first gives $2$ by the fixed-frequency Landau estimate on the book's classical critical line, and the subsequent shrinking limit is still $2$.
+
+`CERT` For a finite-height check, at $H=300$ and $s=\pi$, the $138$ positive ordinates give $2.39940<D_H(\pi/H)<2.39941$ by $128$-bit interval evaluation. [Fixed-frequency Landau estimate](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) · [Frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
 ### How much gain detuning resolves the prime in the junction signal? {#square-ou-native-prime-detuning}
 
-Keep the [two native junctions separated by $v=\log13$](#square-ou-native-prime-thirteen). Suppose the actual gain is equally likely to be $1+s/(Hv)$ or $1-s/(Hv)$, independently of the selected ordinate. Both gains are positive for $H>|s|/v$. Their average converts the cosine of the spectral phase difference into $\cos(v\gamma)\cos(s\gamma/H)$. Here $s$ is adjustable, and a frequency shift of $s/H$ corresponds to a relative gain shift of $s/(Hv)$.
+`MODEL` Keep the [two native junctions separated by $v=\log13$](#square-ou-native-prime-thirteen). Suppose the actual gain is equally likely to be $1+s/(Hv)$ or $1-s/(Hv)$, independently of the selected ordinate. Both gains are positive for $H>|s|/v$. Their average converts the cosine of the spectral phase difference into $\cos(v\gamma)\cos(s\gamma/H)$. Here $s$ is adjustable, and a frequency shift of $s/H$ corresponds to a relative gain shift of $s/(Hv)$.
 
-For uniform sampling through $H$, let $M_H(s)$ denote the mean squared junction phase distance after averaging both gains. Put $a=\log13/(2\pi\sqrt{13})$. Then
+`ARGUED` For uniform sampling through $H$, let $M_H(s)$ denote the mean squared junction phase distance after averaging both gains. Put $a=\log13/(2\pi\sqrt{13})$. Then
 $$
 M_H(s)=2+\frac{2aH}{N(H)}\frac{\sin s}{s}
 +O\!\left(\frac{1+|s|}{H}\right)
 $$
 with the ratio set to one at $s=0$. Indeed the fixed-lag Landau sum through $U$ is $-aU+O(\log(2+U))$. Multiply its counting measure, with cosine weights, by $\cos(sU/H)$ and integrate by parts. The linear term integrates to $-aH\sin(s)/s$. The endpoint error is $O(\log(2+H))$ and the derivative of the multiplier has total absolute integral at most $|s|$. Division by $N(H)$ gives the estimate. The first zero of the leading prime term is at $s=\pi$, and its sign reverses on $(\pi,2\pi)$.
 
-A window taper changes the response. Give each positive occurrence through $H$ weight proportional to $w(\gamma/H)=2(1-\gamma/H)$ and write $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$. Since $N_w(H)=(2/H)\int_0^H N(u)\,du$, the positive-zero count gives $N_w(H)\sim N(H)$. The corresponding mean $M_{w,H}$ satisfies
+`MODEL` A window taper changes the response. Give each positive occurrence through $H$ weight proportional to $w(\gamma/H)=2(1-\gamma/H)$ and write $N_w(H)=\sum_{0<\gamma\le H}w(\gamma/H)$.
+
+`ARGUED` Since $N_w(H)=(2/H)\int_0^H N(u)\,du$, the positive-zero count gives $N_w(H)\sim N(H)$. The corresponding mean $M_{w,H}$ satisfies
 $$
 \frac{N_w(H)}{2aH}(M_{w,H}(s)-2)
 =\frac{2(1-\cos s)}{s^2}+O\!\left(\frac{(1+|s|)\log(2+H)}H\right).
@@ -277,7 +285,7 @@ The leading function equals $\int_0^1 2(1-u)\cos(su)\,du$, with value one at zer
 
 ### Which clock lags can rational spinors realize at fixed gain? {#square-ou-rational-clock-ratios}
 
-Keep the [two half-turn conjugation routes](#square-ou-native-prime-thirteen) on the locus $wz=xy$. Fix unit gain and $K=1$, and take a rational $Q>1$. A rational unit spinor realizes the lag $\log Q$ with first-leg overlaps $0<a<b<1$ exactly when the following test has a solution. Put $c=(Q-1)/(Q+1)$. There must be a positive rational $X$ such that $1+X^2$ and $X^2+c^2$ are rational squares and $X^2\ne c$.
+`ARGUED` Keep the [two half-turn conjugation routes](#square-ou-native-prime-thirteen) on the locus $wz=xy$. Fix unit gain and $K=1$, and take a rational $Q>1$. A rational unit spinor realizes the lag $\log Q$ with first-leg overlaps $0<a<b<1$ exactly when the following test has a solution. Put $c=(Q-1)/(Q+1)$. There must be a positive rational $X$ such that $1+X^2$ and $X^2+c^2$ are rational squares and $X^2\ne c$.
 
 To see this, set $(U,u)=(w+z,y-x)$ and $(V,v)=(w-z,x+y)$. The unit norm and $wz=xy$ put both coordinate pairs on the rational unit circle. The first-leg overlaps are $a=UV-uv$ and $b=UV+uv$, so $UV>0$ and $uv>0$. Their absolute slopes $X=|u/U|$ and $Y=|v/V|$ satisfy $XY=c$. The two circle equations give $1+X^2=1/U^2$ and $X^2+c^2=X^2/V^2$. Equal slopes would give the two circle vectors dot product $b=1$, whereas both legs have positive length.
 
@@ -286,6 +294,8 @@ $$
 (w,x,y,z)=\tfrac12(U+V,\ v-u,\ v+u,\ U-V).
 $$
 Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps satisfy $0<a<b<1$, and their ratio is $(1+c)/(1-c)=Q$. Both native gate orders still reach the same endpoint, and their total clock times agree with the direct arc.
+
+`CERT` The three preparations give the following exact rational overlaps.
 
 | $Q$ | $X$ | $Y$ | $a$ | $b$ |
 |---:|---:|---:|---:|---:|
