@@ -707,7 +707,7 @@ $$
    $$
 
    （同式以 $\lvert\gamma\rvert > 10$ 亦直接保证全级数 $\sum_\rho x^\rho / (\rho(1-\rho))$ 对每个 $x > 1$ 绝对收敛）。由此对任意 $x > 1$ 与任意容许 $(n, h)$ 同时导出两条严格可计算余项证书：
-   - **RH 轨（调用 [@conj-riemann-hypothesis] 所登记的外部终端声明 `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine`，从而全部尾项满足 $\operatorname{Re}(\rho) = \frac{1}{2}$、$\lvert x^\rho\rvert = \sqrt{x}$ 且 $\frac{1}{\lvert\rho(1-\rho)\rvert} = \operatorname{Re}\!\left(\frac{1}{\rho(1-\rho)}\right) = \frac{1}{\frac{1}{4}+\gamma^2}$）**：
+   - **RH 轨（应用冻结的经典 RH 定理 [@conj-riemann-hypothesis]，从而全部尾项满足 $\operatorname{Re}(\rho) = \frac{1}{2}$、$\lvert x^\rho\rvert = \sqrt{x}$ 且 $\frac{1}{\lvert\rho(1-\rho)\rvert} = \operatorname{Re}\!\left(\frac{1}{\rho(1-\rho)}\right) = \frac{1}{\frac{1}{4}+\gamma^2}$）**：
 
      $$
      \lvert U(x) - U_K(x)\rvert \;\le\; \sqrt{x}\,R_K,
@@ -789,7 +789,7 @@ $$
    $$
 
    记 $C(T) := \sqrt{1 + T^{-2}}$（在 $T = T_K$ 处即 $C_K$）与二项加权节点幂和 $S_p(n,\eta;q) := \sum_{j=-q}^{q}\binom{2q}{q+j}(n + j\eta)^p$（对整数幂 $m = 2q - 1$，$S_m = \left.\frac{d^m}{dz^m}\bigl[e^{nz}(2\cosh(\eta z/2))^{2q}\bigr]\right|_{z=0}$ 是关于 $(n, \eta^2)$ 的整系数多项式，因而在本文全部有理步长 $\eta \in \mathbb{Q}$ 下为精确有理数，且恒满足 $4^q n^m \le S_m < 4^q (n + 1)^m$）。对每一颗被截去的零点 $\rho = \beta + i\gamma$（$0 < \beta < 1$，$\lvert\gamma\rvert > T$）应用三角不等式，立得两条适用于任意高度 $T > 0$ 的严格可计算余项证书：
-   - **RH 轨（调用 [@conj-riemann-hypothesis] 所登记的外部终端声明 `riemannZeta_eq_zero_re : RiemannZetaZerosOnLine`，从而 $\beta = \frac{1}{2}$、$\lvert x_j^{\rho+m-1}\rvert = x_j^{m-1/2}$ 且 $\lvert\rho + \ell\rvert = \sqrt{(\ell + \frac{1}{2})^2 + \gamma^2} > \sqrt{T^2 + (\ell + \frac{1}{2})^2}$）**：
+   - **RH 轨（应用冻结的经典 RH 定理 [@conj-riemann-hypothesis]，从而 $\beta = \frac{1}{2}$、$\lvert x_j^{\rho+m-1}\rvert = x_j^{m-1/2}$ 且 $\lvert\rho + \ell\rvert = \sqrt{(\ell + \frac{1}{2})^2 + \gamma^2} > \sqrt{T^2 + (\ell + \frac{1}{2})^2}$）**：
 
      $$
      \lvert\Lambda(n) - \Lambda^{(q)}(n,\eta;T)\rvert \;\le\; B_{\mathrm{RH}}^{(q)}(n,\eta;T) \;:=\; \frac{n\,R(T)}{c_q\,\eta^{2q-1}}\,S_{2q-3/2}(n,\eta;q)\,\prod_{\ell=1}^{2q-2}\!\bigl(T^2 + (\ell + \tfrac{1}{2})^2\bigr)^{-1/2}.

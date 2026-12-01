@@ -21,7 +21,7 @@ $$
 
 实轴上的截断修正可用零点计数公式分部积分。上端点留下 $e^{it\lambda}S(t)$，其余为有界项和 $S_1(t)=\int_0^t S(u)\,du$ 与一个有限测度的卷积。该测度在原点有一个原子，其余部分的密度呈立方衰减。Selberg 对 $S_1$ 的均方界控制后一项，对 $S$ 的二阶矩给出上式的渐近常数。因此，对任意固定 $\varepsilon>0$，误差超过 $\varepsilon\log t$ 的高度在 $[U,2U]$ 中所占比例至多为 $O_X(\varepsilon^{-2}\log\log U/(\log U)^2)$。逐高度界仍需控制这些例外处的误差。[Selberg（1946），定理 6、7，见 Chirre 与 Quesada-Herrera 的 *The Second Moment of $S_n(t)$ on the Riemann Hypothesis*（2021），式 (1.4)–(1.5)](https://arxiv.org/pdf/2006.08503v2#page=2)
 
-保留复读数的虚分量，还可以进一步分离高阶端点涨落（手工推导，`ARGUED`）。以 [@thm-ou-ch03-imported-rh] 的经典 RH 为输入，固定 $h=\log 6$，令 $U_j(T)=e^{-ijhT}R_{6^j}(T)$（$j=1,2$），两道使用同一右闭截止 $T$。记 $S_n$ 为 $S$ 的标准第 $n$ 次原函数，积分常数采用 Carneiro 与 Chirre 的式 (1.1)。第三原函数也可由横向积分读出，即 $S_3(t)=-\frac{1}{2\pi}\int_{1/2}^\infty(\sigma-1/2)^2\log|\zeta(\sigma+it)|\,d\sigma$。对所有充分大的实高度 $T$，
+保留复读数的虚分量，还可以进一步分离高阶端点涨落（手工推导，`ARGUED`）。由临界线定理 [@thm-ou-ch03-imported-rh]，每个非平凡零点的实部权重均为一。固定 $h=\log 6$，令 $U_j(T)=e^{-ijhT}R_{6^j}(T)$（$j=1,2$），两道使用同一右闭截止 $T$。记 $S_n$ 为 $S$ 的标准第 $n$ 次原函数，积分常数采用 Carneiro 与 Chirre 的式 (1.1)。第三原函数也可由横向积分读出，即 $S_3(t)=-\frac{1}{2\pi}\int_{1/2}^\infty(\sigma-1/2)^2\log|\zeta(\sigma+it)|\,d\sigma$。对所有充分大的实高度 $T$，
 
 $$
 \operatorname{Im}\bigl(U_2(T)-2U_1(T)\bigr)
