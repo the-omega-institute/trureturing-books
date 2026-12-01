@@ -286,6 +286,14 @@ For the signed difference, counting two-step neighbors gives $(A^2-2A-8I)(I-J)=0
 
 If exact rays are retained at several gate boundaries, choose representatives $y_0=x,y_1,\ldots,y_k$ and let $m_j$ be the positive number of steps across gap $j$. For a record of positive probability the final sign, relative to $y_k$, has conditional mean $\prod_{j=1}^k 2^{2-m_j}(y_{j-1}\cdot y_j)$. The chance of the next ray is the same from either starting lift, so successive conditional sign means multiply by the Markov property. Changing any intermediate representative changes two signs in this expression. In particular one observed pair of orthogonal rays erases the terminal sign bias, while observing every boundary recovers the lift exactly.
 
+**Where should the available ray snapshots be placed?** Fix a total of $M$ steps and exactly $k$ positive gaps in this random walk. Require an exact ray reading at the last step. The objective is the probability of correctly predicting its lift sign, averaged over all runs. For a single gap of $j\ge1$ steps, let $b_j$ be the mean absolute conditional sign bias after reading the endpoint ray. The tripartite counts give
+$$
+b_j=2^{2-j}\frac{5-2(-1/2)^j}{12}.
+$$
+The absolute inner product with the initial state is $1$ on its own ray, zero on the three others in its part and $1/2$ on each of the eight outside. Weighting these values by $S_j/8^j$ gives the formula, independent of the starting ray. For prescribed gaps $m_1,\ldots,m_k$, successive conditioning gives mean absolute terminal bias $\prod_j b_{m_j}$. The optimal mean success probability is therefore $(1+\prod_j b_{m_j})/2$, achieved by predicting the more probable sign.
+
+The best schedule has $k-1$ single-step gaps and one gap of length $M-k+1$. Put $F(j)=5-2(-1/2)^j$. If $m,n\ge2$, replacing those two gaps by $1,m+n-1$ preserves the powers of two in the product. Its remaining factors increase strictly since $F(m)F(n)\le(21/4)^2<6(39/8)\le F(1)F(m+n-1)$. Iterating gives the claim. Allowing the next waiting time to depend on past ray readings gives the same optimum under the fixed time and snapshot budgets. Given the record so far, the expected absolute bias factor from the next gap of length $j$ is always $b_j$. Backward induction makes the best remaining factor a function only of the remaining steps and gaps. For six steps and three gaps, the evenly spaced schedule $(2,2,2)$ gives mean absolute bias $27/512$, while $(1,1,4)$ gives $52/512$. This is a mean-success criterion for the specified transition probabilities and observation times.
+
 `ARGUED` The same depth of four readings also recovers an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
 
 $$
