@@ -444,7 +444,17 @@ $$
 
 For given $P,Q$, each distinct real root in the open interval gives one positive solution through $u=P(1-t)/A_2,\ v=Pt/B_2$, and these exhaust the solutions. In the independent coordinates $(P,t)$, a differentiable action $F(P,Q)$ has partial derivatives $F_P+2PRF_Q$ and $2P^2(a+b)(t-t_0)F_Q$. At $t=t_0$ only the first must vanish. This is precisely the multiplier $k\simeq2.10215$ found above. At any multiplier in the required window, joint stationarity is therefore equivalent to $F_P=F_Q=0$ at the observed moments. Even when the action selects a unique pair of readings, the scales can admit two solutions. As an independent example, take one odd mode and two even modes, each of unit shape and weight. In dimensionless units, $(P-5)^2+(Q-9)^2$ has exactly two isolated global minima at $(u,v)=(1,2),(7/3,4/3)$, giving $k^2=2,4/7$. [Derivation of the inverse and rational example](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7245473111)
 
-A sixth moment $W=A_6u^3+B_6v^3$ separates the two minima in this example, giving $17$ and $157/9$, respectively. For the flagship field table, the normalized fourth and sixth moments can also be combined into a single reading that is monotone over the entire interval. Set $c=A_6/A_2^3$, $e=B_6/B_2^3$, $M=e-c$, and $J_6=W/P^3=c(1-t)^3+et^3$. Choose $\lambda_* = 3(c+e)/(2(a+b))$ to equalize the endpoint slopes of $G=\lambda_*R-J_6$. Then
+With a known gain, the sixth moment $W=A_6u^3+B_6v^3$ separates the two minima in this example. Their readings are $17$ and $157/9$. Can the three moments still identify the scales when the instrument multiplies all of them by the same unknown positive gain $g$?
+
+**Three-moment inversion with an unknown common gain (direct calculation).** Use the same unit-shape example with one odd mode and two even modes. Write $x=v/u=k^2$ and $Y_j=g u^j(1+2x^j)$ for $j=1,2,3$. The ratio
+$$
+\frac{Y_1Y_3}{Y_2^2}=1+\frac{2x(x-1)^2}{(1+2x^2)^2}
+$$
+cancels both $g$ and $u$. Given positive reports, each positive root of the ratio equation gives one solution. Recover $u=(Y_2/Y_1)(1+2x)/(1+2x^2)$, then $g=Y_1/[u(1+2x)]$ and $v=xu$. For $(Y_1,Y_2,Y_3)=(5,9,17)$, clearing denominators gives $(x-2)(8x^3-65x^2+40x-1)=0$. The cubic changes sign across each of $(1/40,1/30)$, $(1/2,3/4)$, and $(7,8)$. There are exactly four positive scale pairs, with $x$ approximately $0.02610,0.64219,2,7.45671$. All four give the same three reports.
+
+In log coordinates this is a linear contrast with coefficients $(1,-2,1)$. Its kernel consists precisely of a common offset and a shift proportional to the moment index. If each log error is at most $\epsilon$ in magnitude, the contrast error is at most $4\epsilon$, attained by alternating signs. To invert for $x$ with an error bound, first restrict to a branch where the slope stays away from zero, then use its minimum absolute slope. Thus the three moments separate the two calibrated candidates, while with a free gain the same exact report can agree with distinct absolute denominators $d$.
+
+For the flagship field table with a known gain, the normalized fourth and sixth moments can also be combined into a single reading that is monotone over the entire interval. Set $c=A_6/A_2^3$, $e=B_6/B_2^3$, $M=e-c$, and $J_6=W/P^3=c(1-t)^3+et^3$. Choose $\lambda_* = 3(c+e)/(2(a+b))$ to equalize the endpoint slopes of $G=\lambda_*R-J_6$. Then
 
 $$
 G'(t)=\kappa+3Mt(1-t),\qquad
