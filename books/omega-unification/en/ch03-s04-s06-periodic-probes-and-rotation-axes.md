@@ -228,6 +228,15 @@ Indeed $1-(x\oplus y)/2=(1-x/2)(1-y/2)$. In the variable $t=-\log(1-x/2)$, the r
 
 The derivative also bounds the effect of calibration on errors. At $z=f(x)$ one has $H'(z)=K/[(2-x)f'(x)]$, bounded below by $K/(\mu_2g^2)$ and above by $L_H=\pi K/[\mu_2g^2(2-X)]$. Suppose the three raw readings for the shortcut and two legs have absolute error at most $\epsilon$ each. Clip each reading to $[0,f(X)]$ before changing scale. The resulting discrepancy between the direct time and the sum of the two leg times is at most $3L_H\epsilon$ whenever $x,y,x\oplus y$ are in the calibrated interval. This gives separate calculations of the strict difference between raw losses, the exact calibrated time, and the discrepancy permitted by noise in the same model.
 
+`ARGUED` The calibrated time difference can also measure departure from a right corner. Suppose the two positive leg lengths $a,b$ are known independently and all edges lie in the acute calibration range. Let $\theta$ be the interior angle at the junction between the outgoing tangents to the start and end. The spherical cosine law gives $\cos c=\cos a\cos b+\sin a\sin b\cos\theta$. Therefore the three-clock discrepancy $\Delta=T(a)+T(b)-T(c)$ satisfies
+$$
+\Delta=K\log(1+\tan a\tan b\cos\theta),\qquad
+\cos\theta=\frac{e^{\Delta/K}-1}{\tan a\tan b}.
+$$
+In this noiseless model time is additive exactly at a right interior angle. If the three raw spectral losses each have absolute error at most $\epsilon$ and the measured calibrated discrepancy is zero, the preceding bound gives $|\Delta|\le E=3L_H\epsilon$. Hence $\cos\theta$ lies in $[(e^{-E/K}-1)/P,(e^{E/K}-1)/P]\cap[-1,1]$, where $P=\tan a\tan b$.
+
+Hold the gain, bandwidth and scale fixed and shrink equal legs $a=b=h$ to zero. Then $\epsilon=o(h^2)$ suffices to infer $\theta\to\pi/2$ from compatible clock readings. There is a matching obstruction. Compare two preparations with these same known leg lengths whose corner cosines are zero and a fixed small $d>0$. Their two separate leg readings agree. By the cosine law, the two direct squared chords differ by $2d\sin^2h$. Hence the raw direct losses differ by at most $\mu_2g^2d\sin^2h$. If $\epsilon\ge ch^2$ along a subsequence for some $c>0$, choose $0<d<\min(1,2c/(\mu_2g^2))$. The two direct loss intervals overlap, and their midpoint can serve as a common direct reading. All three noisy readings can therefore agree exactly. The identifiability bound uses an absolute error allowance that can vary independently for each reading.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
