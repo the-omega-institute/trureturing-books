@@ -158,4 +158,40 @@ $$
 These expressions give $c(0^+)\approx0.10850868$ and $V_{0^+}\approx0.04486459$ in natural-log units.
 
 At $\rho\uparrow1$, the limits are given by the same first-return law with $q=1/\sqrt3$, $A_0=1/3$ and $a_4=2/\sqrt5$ in its slice rewards. The return words $4$ and $3344$ still collect $0$ and $2b_0$, respectively. This is an iterated limit of coefficients measured on the physical chains at fixed $0<\rho<1$. At exactly $\rho=1$ all microscopic hoppings equal one, and the physical comparison used for the CLT assumes fixed $0<\rho<1$. At exactly $\rho=0$ only the disjoint $C$ bonds hop. For example, on $2n$ sites containing $k$ such bonds one half-filled ground state occupies each negative-energy dimer mode and any $n-k$ isolated site orbitals. In this state the physical midpoint entropy equals $b_0$ if a $C$ dimer crosses the cut and zero otherwise, uniformly in chain length.
+
+### Numerical intervals for the midpoint coefficients
+
+With natural logarithms, the physical coefficients satisfy
+
+$$
+\begin{aligned}
+0.0248686&<V_{1/2}<0.0248794,\\
+0.0181475&<V_{1^-}<0.0181584,\qquad
+0.1362718<c(1^-)<0.1362722 .
+\end{aligned}
+$$
+
+Here the midpoint window tends to infinity first at each fixed $0<\rho<1$, uniformly over starting sites. The marked return time $T$ in (6) has a law independent of $\rho$ and an exponential tail. For each finite return word, the scalar maps and reward integrals in O.2.7.1 are continuous up to $\rho=1$ (the integrands after $y=1/t$ stay bounded near this endpoint). Its total reward has absolute value at most $T\log 2$. Dominated convergence in (6) therefore evaluates the two iterated limits by setting $\rho=1$ in the address process.
+
+Write $b_0=\log 2$, $k=a_4^2$, $\tau=(1-k)/(1-ky^2)$ and $H_4=2h((1-a_4)/2)$. The scalar rules forget parity. Summing the two parities gives type mass $\pi_X=v_X w_X/(v\cdot w)$, and every specific index from $X$ to $Y$ still has probability $w_Y/(\Lambda w_X)$. For the first three indices in each image the outgoing pairs are $(F_0(L),F_4(L)),(F_1(L),F_3(L)),(F_2(L),0)$ with types $A,B,A$ and rewards $\Delta_A(L),\Delta_B(L),0$. The last three give the reflected choices using $R$. All other indices reset both functions. Below a tuple gives the child type, pair and reward, with its multiplicity in front.
+
+| Parent | Reset outcomes |
+|---|---|
+| $A$ | $2(C,(1,1),b_0),\ 2(A,(0,0),0),\ (B,(1,k),b_0),\ (A,(\tau,\tau),H_4),\ (B,(k,1),b_0)$ |
+| $B$ | $2(C,(1,1),b_0),\ 2(A,(0,0),0),\ (B,(1,1),b_0)$ |
+| $C$ | $(C,(1,1),b_0)$ |
+
+Keep the last reset and up to $D-1$ subsequent choices. If the last $D$ choices all read a response, evaluate just these choices from $(1/2,1/2)$. The resulting finite chain has $6\sum_{j=0}^{D-1}6^j+6^D$ states. Let $m_i$ be the stationary probability of taking reset $i$, whose child type is $X_i$. A particular word of $j<D$ choices following this reset and ending in $Y$ has mass $m_i\Lambda^{-j}w_Y/w_{X_i}$. A length-$D$ word without a remembered reset has mass $\Lambda^{-D}w_Y\sum_X\pi_X/w_X$. Both formulas telescope the indexed probabilities. They give the stationary law of the finite chain.
+
+For a word $w$ of $D$ maps from $F_0,\ldots,F_4$, let $W_X(w)=|\Delta_X(F_w(1))-\Delta_X(F_w(0))|$ for $X=A,B$. Each $F_i$ has fixed monotonicity in its input for every $0<y<1$ (the determinant for $F_0$ is $(q-y^2a^2)^2$). The loss integrands increase in the response. Consequently these two seeds bound the entire reward even for a $y$-dependent older response. For a fixed queried side, each of the five update names occurs once per parent and fixes its child type. Reading the dependencies backwards fixes the side at each step, and reading forward from a given initial type then fixes the actual indexed edges. There are two possible queried sides for the final reward. Its $D+1$ indexed probabilities telescope to $w_X/(\Lambda^{D+1}w_{\rm initial})$. Since $1/w_{\rm initial}\le\beta$, the following bounds the conditional expected absolute difference between the true and truncated rewards given any state before these $D$ choices:
+
+$$
+\delta_D=\frac{2\beta}{\Lambda^{D+1}}\sum_{|w|=D}\bigl(W_A(w)+w_B W_B(w)\bigr).
+$$
+
+Every type admits the common reset $(C,(1,1),b_0)$ with probability at least $\epsilon=1/\Lambda$. Splitting off this same probability couples two chains from arbitrary states, leaving mismatched states after $m$ choices with probability at most $\theta^m$, $\theta=1-\epsilon$. The true stationary reward $r_j$ and the finite-history reward $r^D_j$ both lie in $[0,b_0]$. For $d_j=r_j-r^D_j$, expand the change in lag-$j$ covariance as $\operatorname{Cov}(d_0,r_j)+\operatorname{Cov}(r^D_0,d_j)$. For $j\ge1$, the first term is bounded by $b_0\delta_D\theta^{j-1}$ using the oscillation of the future conditional mean. The second is bounded by $b_0\delta_D$ for $1\le j\le D$. For $j>D$, condition before the $D$ preceding choices. The conditional expectation from there has absolute value at most $\delta_D$, so its oscillation at time zero is at most $2\delta_D\theta^{j-D-1}$. Since $\mathbb E|r^D_0-\mathbb E r^D_0|\le b_0/2$, the second term is then bounded by $b_0\delta_D\theta^{j-D-1}$. At lag zero the variance changes by at most $2b_0\delta_D$. Summing gives error $b_0[2(1+D)+4\Lambda]\delta_D/\log\Lambda$ in $V$.
+
+The [replay](../replay/tribonacci-midpoint-variance.js) uses $D=6$, $J=200$ covariance lags and the positive-weight eight-node rule of O.2.7.1 on 26 dyadic panels. Every finite loss has nonnegative power-series coefficients by the chiral compression formula. The artificial constant response $1/2$ is realized by assigning equal spectral weights to $C^2=0,1$ at each boundary. Use one dimer across the cut and one whole dimer on each side, and mix the two same-parity sites locally with equal amplitudes. The seeds $0,1$ use only whole or crossing dimers. Finite refinements preserve chirality. The loss is bounded by $B=5$ at $\rho=1/2$ and $B=4$ at $\rho=1$ since its maximum is at most $-\log(1-a^2-A_0)$. The argument in O.2.7.1 gives single-integral error $\eta=B(2/3^{16}+10^{-14}+2^{-26})$. For each extreme-seed width the program sums absolute differences at the nodes and adds $2\eta$. Clipping the quadrature reward to $[0,b_0]$ leaves its error at most $\eta$.
+
+For the finite chain let $P$ be its transition operator, $g(S_0)=\mathbb E[r_1\mid S_0]$, $\mu=\mathbb E g$, and let $r_0$ be the quadrature reward ending at $S_0$. Starting with $h_0=0$, iterate $h_{j+1}=g-\mu+Ph_j$. The finite sum is $[\mathbb E r_0^2-\mu^2+2\mathbb E((r_0-\mu)h_J(S_0))]/\log\Lambda$. The coupling bound ensures absolute covariance summability, so the infinite sum gives (6). The omitted tail is bounded by $b_0^2\Lambda\theta^J/\log\Lambda$. For a uniform reward error $\eta$ on the same chain, the covariance expansion above bounds the change by $b_0\eta$ at lag zero and $2b_0\eta\theta^{j-1}$ at lag $j\ge1$. Thus quadrature adds at most $b_0(1+4\Lambda)\eta/\log\Lambda$ to the variance error, and the total mean coefficient error is at most $(\eta+\delta_D)/\log\Lambda$. The outward-rounded binary64 replay verifies the rational quadrature moments and algebraic root brackets by integer arithmetic and encloses logarithms with the odd atanh series. It obtains $\delta_D<7.19\cdot10^{-8}$ for $\rho=1/2$ and $\delta_D<1.23\cdot10^{-7}$ at the endpoint.
 :::
