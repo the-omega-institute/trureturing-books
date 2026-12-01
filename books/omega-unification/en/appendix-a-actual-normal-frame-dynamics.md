@@ -342,6 +342,16 @@ At each join, divide the actual and normal geodesic inner products by their angu
 
 If $L>0$ along a sequence of shrinking routes, the first equality and $K_B-1>0$ give $\Delta=O(\beta^2L)$. Divide the two equalities by $K_B-1$ and $K_C-1$ respectively, and subtract to remove $\Delta$. Both coefficients $(K_jd_1-1)/(K_j-1)$ tend to $(h/R+1)^{-1}>0$. The result forces $\lambda_B=o(L)$ and hence $\lambda_C=o(L)$, a contradiction. This proves exact waist registration of the middle leg. There the two normal outer residuals in the complement of the middle plane recover the tilted construction above.
 
+### The sharp leading value at each regular latitude {#ou-body-intrinsic-regular-latitude-optimum}
+
+`ARGUED` At a fixed nonzero regular latitude $\lambda_0$, the pure-leg upper bound above is sharp. Take a meridional middle leg and positive transverse angular lengths $X,Y$. In actual normal coordinates the Gauss differential squared at the base point has diagonal $(h^{-2},R_{\mathrm{eff}}^{-2},R_{\mathrm{eff}}^{-2})$. These scales are distinct throughout the regular band. The five-constraint construction for two actual and two normal right joins therefore has the same invertible Jacobian blocks as at the waist, with this local angular scale. It supplies the exact three-leg route with prescribed leading pure legs and full normal overlap product. The one-join corner construction also uses only the two different scales and the nonzero leading meridian displacement. Thus every strict tangent bracket for $M<(\sqrt X-\sqrt Y)^2$ lifts at this latitude.
+
+For $e=R_{\mathrm{eff}}/h$, let $s_e$ be the unique root in $(0,1)$ of
+$$
+1-2s+(s-2)s^4+e^2(1+s)(1-s)^4=0.
+$$
+Differentiating the pure-leg coefficient on the limiting length cap gives this polynomial as its derivative sign. As in the waist meridian case, its derivative is strictly negative, and its values at zero and one have opposite signs. The sharp leading value is the coefficient at $s=s_e$ and $m=(1-s_e)^2$, approached by strict designs. It decreases strictly as $|\lambda_0|$ increases because the coefficient increases strictly with $e$ and $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ decreases. The limit as nonzero latitudes tend to zero is the meridian-middle waist value in $(0.00209484,0.00209486)$. At zero latitude the tilted branch is feasible and gives the larger value in $(0.02032509493820270,0.02032509493820285)$. These are limits of families approaching regular points.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
