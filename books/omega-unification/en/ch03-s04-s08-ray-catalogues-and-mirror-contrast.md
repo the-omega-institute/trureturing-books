@@ -410,6 +410,21 @@ The inner legs are reflections of one another under $x\mapsto-x$, so all terms o
 
 For example, take $L=1+\epsilon xy/R^2$ with $0<|\epsilon|<2$. Every split gives the same completed round-trip readings as the uniform field. Record the clocks also at the first meeting on the far side. The outward difference, outer minus inner, is $2\epsilon R p(1-p)/v$, and the return difference is its negative. A measured difference at the intermediate event therefore cancels exactly at reunion for this one field.
 
+<a id="mirror-s-arc-rindler-reunion"></a>
+
+**When do the two clocks disagree in an accelerated laboratory?** `MODEL` In Rindler coordinates on flat spacetime take $ds^2=-c^2(1+ay/c^2)^2dt^2+dx^2+dy^2$. Here $a$ is the laboratory's signed proper acceleration along $y$ at $y=0$, where a stationary clock measures $t$. Keep the coordinate speed $d\ell/dt=v$ along the prescribed guides. A stationary observer at height $y$ can implement this by setting the local speed to $v/(1+ay/c^2)$. Write $\epsilon=aR/c^2,\ \beta=v/c,\ \gamma=(1-\beta^2)^{-1/2}$ and take $0<\beta<1$, $|\epsilon|<1-\beta$, so every guided segment is timelike. The inner route uses the equally split S-arc. Its upper left and lower right arms both have radius $R/2$, and its return follows the reflection across the vertical midline. The outer clock goes out along the upper semicircle of radius $R$ and back along the lower one. The clocks meet at the far endpoint at $t=\pi R/v$ and again at the starting point at $t=2\pi R/v$. [Round-trip geometry and speed](#mirror-s-arc-reunion-gyroscope) · [Rindler coordinates and stationary observers](https://pup-assets.imgix.net/onix/images/9780691207391/9780691207391.pdf#page=42)
+
+`ARGUED` Put $F(z)=\sqrt{(1+z)^2-\beta^2}$ and $G(z)=[F(z)+F(-z)]/2$. A moving clock on the guide accumulates proper time $d\tau=F(ay/c^2)d\ell/v$. At the far meeting the outer clock minus the inner clock reads $(R/v)\int_0^\pi[F(\epsilon\sin\theta)-G(\epsilon\sin\theta/2)]\,d\theta$, or $(R/v)[2\gamma\epsilon+O(\epsilon^2)]$ at fixed $\beta$. Upon returning to the starting point, their difference is
+$$
+\Delta\tau=\frac{2R}{v}\int_0^\pi[G(\epsilon\sin\theta)-G(\epsilon\sin\theta/2)]\,d\theta
+=-\frac{R}{v}\left[\frac{3\pi}{8}\beta^2\gamma^3\epsilon^2+O(\epsilon^4)\right].
+$$
+The return cancels the first-order term in the acceleration. At final reunion the outer clock has accrued strictly less proper time for every admissible nonzero $\epsilon$. Indeed $F''(z)=-\beta^2/F(z)^3$, so $G'(0)=0$ and $G$ decreases strictly for positive admissible arguments. For $u=|\epsilon|$, bound $-F''$ on $[-u,u]$ by its endpoint values, integrate twice and use $\int_0^\pi\sin^2\theta\,d\theta=\pi/2$. This gives finite bounds on the measured difference,
+$$
+\frac{3\pi R\beta^2 u^2}{8vF(u)^3}\ \le\ -\Delta\tau\ \le\ \frac{3\pi R\beta^2 u^2}{8vF(-u)^3}.
+$$
+The guides supply the force and regulate the speed. The moving clocks themselves record this difference. Spacetime curvature vanishes throughout the accelerated-laboratory model.
+
 <a id="mirror-s-arc-reunion-gyroscope"></a>
 
 **Can two clocks on different Taiji arcs reunite with the same velocity and elapsed time, carrying gyroscopes a quarter-turn apart?** `MODEL` In one inertial laboratory in flat Minkowski spacetime, travel at constant speed $0<v<c$ along the [outer semicircle and inner S-arc](#mirror-s-arc-octant-clock-grid). Going left to right, the outer arc bends upward, and the inner arc has an upper left and a lower right arm. Return along the lower semicircle for the outer route. For the inner route, follow the reflection of its outgoing path across the vertical midline, now going right to left. Both round trips have length $2\pi R$. Both clocks have the same upward velocity at departure and reunion, giving a common instantaneous rest frame for comparing two initially aligned torque-free gyroscopes at the same event. Put $\gamma=(1-v^2/c^2)^{-1/2}$. Both clocks accumulate proper time $2\pi R/(\gamma v)$.
