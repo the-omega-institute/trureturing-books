@@ -407,6 +407,24 @@ Put $\lambda=4a$. With probability $\lambda$ the reading splits the original mea
 
 At fixed $M$, $a$ is proportional to $(1+2r^m)(1+2r^n)$ for $r=-1/2$, so it suffices to maximize $r^m+r^n$. For even $M$, two even gaps give a positive sum maximized at the outer pair $(2,M-2)$ by strict convexity of $2^{-m}+2^{m-M}$. For odd $M$, writing $j$ for the even gap gives $2^{-j}-2^{j-M}$, strictly decreasing in $j$. The most informative reading is therefore exactly two steps from either end. One step from either end gives $a=0$. For example, at $M=6$ the gaps $(1,5),(3,3),(2,4)$ give $\lambda=0,2/11,6/11$, respectively. All three have mean prediction accuracy $17/32$. These probabilities count equally likely paths. A coherent path integral requires assigning a complex amplitude with a specified phase to each path and summing those amplitudes.
 
+<a id="ou-native-spectral-midpoint-lift"></a>
+
+**When can a midpoint ray help a spectral detector read the lift sign?** `MODEL` In the fixed-overlap native walk above, retain records that return to their initial ray $[x]$ after four steps, at clock time $T=4K\log 2$. Let $\sigma$ be the final sign relative to the signed start. Read the midpoint ray $[y]$ from the same realized classical gate word, for example by replaying the recorded gates on a separately prepared copy of the initial state. At fixed word the midpoint readout acts on a separate system from the final coherent probe. [Equal-time loops and the two-sector readout](ch03-s04-s02-four-leg-orthogonal-routes.md)
+
+`ARGUED` The ray graph is complete tripartite with four vertices per part. There are $8$ two-step routes to each vertex in the starting part and $4$ to each vertex outside it. Multiplying counts for the outward and return legs gives $4\cdot8^2+8\cdot4^2=384$ returns. The midpoint is the starting ray, another ray in its part, or a ray outside it with probabilities $1/6,1/2,1/3$. Multiplying the two-step lift kernels gives a conditional mean sign $b=\langle x,y\rangle^2$, hence $1,0,1/4$ in these three cases. Knowing only the terminal ray gives $b=1/4$.
+
+`MODEL` Give a balanced two-sector probe relative phase $\sigma e^{igT\Gamma}$. Draw a signed zero ordinate $\Gamma$ independently of the gate word in each trial, and put $F=\mathbb E e^{igT\Gamma}$ and $c=|F|$. Conditional on $\sigma$, the probe has diagonal entries $1/2$ and lower off-diagonal entry $\sigma F/2$. The difference of the two sign states weighted by their prior probabilities has eigenvalues $(b\pm c)/2$. Projecting onto its positive eigenspace gives optimal sign success $(1+\max(b,c))/2$. Averaging over the three midpoint classes and subtracting the success with the terminal probe alone gives the gain
+
+$$
+G(c)=
+\begin{cases}
+c/4,&0\le c\le 1/4,\\
+(1-c)/12,&1/4\le c\le1.
+\end{cases}
+$$
+
+With the midpoint alone one may always guess the positive sign, giving mean success $5/8$. At every intermediate coherence $0<c<1$ the midpoint helps decide when to trust the spectral probe. An equally weighted pair of actual zero ordinates $\pm\gamma$ with $\gamma>0$ and gain $g=\arccos(1/4)/(T\gamma)$ gives joint success $11/16$, compared with $5/8$ for the probe alone. The frozen theorem locates the zeros on the critical line. The choice of ordinate, its preparation weights and the phase coupling belong to the experiment. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 `ARGUED` The [four readings of a shared endpoint](#spinor-ou-native-random-clock-moments) also recover an arbitrary random endpoint law on the native orbit. Use each of the $24$ signed Hurwitz units as a reference $e$. For every possible endpoint $q$, the score coordinate $x=\langle q,e\rangle$ takes only the values $-1,-1/2,0,1/2,1$, with $x=1$ exactly at $q=e$. On these five values the point indicator is the polynomial
 
 $$
