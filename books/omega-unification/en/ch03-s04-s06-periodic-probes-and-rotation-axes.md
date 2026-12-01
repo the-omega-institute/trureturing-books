@@ -361,6 +361,25 @@ Substitution of the delay enclosures into the finite prime sum gives $0.33786<2b
 
 Suppose the direct delay is set exactly to $w_*$ and both leg delays lie in the central interval above where $D''>40$. Each leg loss exceeds the minimum by at least $20(q-u_*)^2$. If the three loss readings each have absolute error at most $\epsilon$ and their measured discrepancy vanishes, then $(u-u_*)^2+(v-u_*)^2\le3\epsilon/20$. The direct delay setting is known independently of the three noisy loss readings.
 
+`ARGUED` Fixing the gain cuts the preceding family of agreements down to a single curve near the first contact. Write $U=u_*$, $W=w_*$, $G$ for the gain there, $a=D''(U)$ and $b=D'(W)$. Parametrize the two leg delays by $u=U+m+h$ and $v=U+m-h$. Their direct delay is the positive square root $w_g$ of $u^2+v^2-u^2v^2/(2g^2)$. Put
+$$
+p=\frac{2U(1-U^2/(2G^2))}{W},\qquad q=\frac{2+U^2/G^2}{2W},\qquad r=\frac{U^4}{2WG^3}.
+$$
+These are the coefficients of $m,h^2,g-G$ in $w_g-W$ at contact. The residual $D(u)+D(v)-D(w_g)$ has partial derivative $-bp<0$ in $m$. Its zero set therefore determines $m$ analytically from $g,h$ near the contact. Exchanging the legs makes this solution even in $h$.
+
+At $g=G$, the leg sum expands to $2D(U)+ah^2+O(h^4)$ along this solution. Equating it with the direct loss gives
+$$
+m=\frac{a/b-q}{p}h^2+O(h^4),\qquad w_G=W+(a/b)h^2+O(h^4).
+$$
+Consequently, for each $w$ just above $W$, the two ordered solutions at this gain differ only by interchanging the leg delays. Their absolute difference is asymptotic to $2\sqrt{b/a}\sqrt{w-W}$, with $0.82202<2\sqrt{b/a}<0.82203$.
+
+At nearby gains the first agreement still lies on the equal-leg branch. Indeed its direct delay on the solution curve is even in $h$ and its second derivative in $h$ stays positive near contact. The global first-agreement bound rules out earlier branches far from contact. Any competing sequence as $g\to G$ would have $w\to W$. The short-leg bound excludes $v<1/8$ after ordering the legs, and compactness plus uniqueness at $W$ forces both delays to tend to $U$. On the equal-leg branch $m=-(r/p)(g-G)+O((g-G)^2)$ and $D(w_g)=2D(U+m)$. The first agreeing direct delay therefore satisfies
+$$
+w_{\min}(g)=W+\frac{a}{b}\left(\frac rp\right)^2(g-G)^2+O(|g-G|^3),\qquad
+43.5601<\frac{a}{b}\left(\frac rp\right)^2<43.5603.
+$$
+The bounds follow from the same $200$-bit delay enclosures. Both expansions concern an adjustable preparation with the same specified gain on each of its three readings.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the [isotropic multiplet cusp](#periodic-ou-periodic-so3-extension) gives
