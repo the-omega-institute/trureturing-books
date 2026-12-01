@@ -505,11 +505,11 @@ $$
 
 ## 用三个标定标架恢复平方读数中的旋转 {#spinor-ou-three-common-calibrations}
 
-三组标架在同一输入、输出基下各读九个平方矩阵元，足以确定任意正旋转。两组标架仍容许方向相反的旋转给出同一张表。[三标架的构造与反演证明](appendix-a-native-frame-return-tests.md#frame-ou-three-common-calibrations)。
+用四元数分子 $(1,0,0,0),(1,2,3,4),(1,2,4,6)$ 分别归一化后给出的三个旋转取标架。在每个标架中，对输入和输出采用同一组基，测九个矩阵元的平方。这三组数据足以确定任意正旋转。两组标架仍容许方向相反的旋转给出同一张表。[三标架的构造与反演证明](appendix-a-native-frame-return-tests.md#frame-ou-three-common-calibrations)。
 
 ### 恒等旋转附近的误差放大 {#spinor-ou-three-common-frames-near-identity}
 
-归一化前的旋转越接近恒等，平方读数越难分辨转轴方向。固定转动尺度后，可以用误差相对于该尺度的大小收紧逆界。[局部误差界与锐性算例](appendix-a-native-frame-return-tests.md#frame-ou-three-common-frames-near-identity)。
+旋转越接近恒等，平方读数越难分辨转轴方向。固定转动尺度后，可以用误差相对于该尺度的大小收紧逆界。[局部误差界与锐性算例](appendix-a-native-frame-return-tests.md#frame-ou-three-common-frames-near-identity)。
 
 ## 用四项标量读数辨认门作用 {#spinor-ou-four-projective-continuation-readings}
 

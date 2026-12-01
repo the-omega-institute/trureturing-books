@@ -505,7 +505,7 @@ The bound follows by combining the sum of the six squared entry differences with
 
 ## Three Calibrated Frames for Squared Readings {#spinor-ou-three-common-calibrations}
 
-In each of three frames, measure all nine squared rotation entries using the same basis at input and output. These tables determine every proper rotation. With two frames, opposite turns can still give identical tables. [Three-frame construction and inverse bound](appendix-a-native-frame-return-tests.md#frame-ou-three-common-calibrations).
+Choose the three frames given by the rotations of the normalized quaternions with numerators $(1,0,0,0),(1,2,3,4),(1,2,4,6)$. In each frame, use the same basis at input and output to measure the squares of all nine rotation entries. These three tables determine every proper rotation. With two frames, opposite turns can still give identical tables. [Three-frame construction and inverse bound](appendix-a-native-frame-return-tests.md#frame-ou-three-common-calibrations).
 
 ### Error amplification near the identity {#spinor-ou-three-common-frames-near-identity}
 
