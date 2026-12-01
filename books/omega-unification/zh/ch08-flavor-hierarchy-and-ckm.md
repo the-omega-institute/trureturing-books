@@ -852,11 +852,7 @@ $$
 因此三个 $H_f=M_fM_f^*$ 的九个非首项特征多项式系数、四个混合迹 $\operatorname{tr}(H_u^iH_d^j)$（$i,j\in\{1,2\}$）和 $\operatorname{Im}\det[H_u,H_d]$ 都是 $X_{ab}=\eta_0^{a_1-b_1}\eta_1^{a_2-b_2}$ 的实线性读数。部门内质量互异且混合角在内点时，两次 Vandermonde 反演恢复 CKM 模平方，行列式给出 CP 分支。循环块经酉重定相后，完整顶角 $\widetilde Y$ 对 $\eta_k$ 所对应的矩及其共轭实仿射，共同上限 $\tau$ 遂在每处给出三条三十八阶约束 $\left(\begin{smallmatrix}\tau I_{19}&\widetilde Y\\\widetilde Y^*&\tau I_{19}\end{smallmatrix}\right)\succeq0$。
 在松弛中，令 $X\succeq0$、对角为一、同差指标的矩阵元相等。若 $X_{(1,0),0}$ 和 $X_{(0,1),0}$ 均为单位模，$E$ 中每条坐标单位步都使 Cauchy–Schwarz 取等。单位步连通全部指标，故这两个矩阵元恢复整张相位矩阵。取 $\phi_0=0$，解 $\phi_1+\phi_2=\arg\eta_0$、$-2\phi_1+\phi_2=\arg\eta_1$ 即得 Higgs 相角。因此加入两项单位模等式后，固定方向与权重的判据是精确的非凸判据。能否用共用系数在 $4\pi$ 内命中全部 39 项原始读数，仍是开放问题。
 
-在第 $11661$、$11934$、$22027$ 个正零点，沿用每腿至多两次邻边输运的二十七项字典。三处共用一组复系数，轻希格斯方向分别归一化。记 $T$ 为三处、三部门共九个完整 $19\times19$ 汤川顶角的最大谱范数。为在改变 $|V_{ub}|$ 时仍能固定 PDG 相位，记 $x=|V_{us}|^2$、$y=|V_{cb}|^2$、$c=|V_{ub}|^2$、$Q=V_{us}V_{cb}\overline{V_{ub}V_{cs}}$。把 $V_{cs}=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}$ 代入 $Q$，实常数项在下式中抵消
-
-$$
-(1-c)Q+xyc=s_{12}c_{12}s_{23}c_{23}s_{13}c_{13}^4e^{i\delta},
-$$
+在第 $11661$、$11934$、$22027$ 个正零点，沿用每腿至多两次邻边输运的二十七项字典。三处共用一组复系数，轻希格斯方向分别归一化。记 $T$ 为三处、三部门共九个完整 $19\times19$ 汤川顶角的最大谱范数。为在改变 $|V_{ub}|$ 时仍能固定 PDG 相位，记 $x=|V_{us}|^2$、$y=|V_{cb}|^2$、$c=|V_{ub}|^2$、$Q=V_{us}V_{cb}\overline{V_{ub}V_{cs}}$。把 $V_{cs}=c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}$ 代入 $Q$，实常数项在下式中抵消 $(1-c)Q+xyc=s_{12}c_{12}s_{23}c_{23}s_{13}c_{13}^4e^{i\delta}$，
 
 其中 $s_{ij},c_{ij}$ 是混合角的正弦、余弦。各角在 $(0,\pi/2)$ 内时，右侧振幅为正，辐角即为所求相位。
 
@@ -897,6 +893,10 @@ $$
 
 ::: {.proof}
 第一条直接展开 `Cayley s` 的去分母有理分子矩阵与公分母 $1 + s_1^2 + s_2^2 + s_3^2$，逐元核对乘积 $\operatorname{Cayley}(s)^\top \operatorname{Cayley}(s)$ 的九个有理矩阵元：对角三元交叉相乘后恒等于公分母平方，非对角六元恒归零，由多项式环恒等式直接闭合。第二条利用四元数乘法的结合律与共轭反同态性 $\overline{pq} = \bar{q}\bar{p}$，配合四平方模方的乘法性 $\|pq\|^2 = \|p\|^2 \|q\|^2$，在有理等价意义下约去非零范数因子，把 $\operatorname{Ad}(pq)(v)$ 化归为嵌套伴随作用 $\operatorname{Ad}(p)(\operatorname{Ad}(q)(v))$。完整证明由 Lean 内核检查。
+:::
+
+::: {.viz src="phase-readouts" preset="cayley-fold" height="500"}
+固定旋转轴，调节半角参数 $t$。看两根基向量一起转过 $2\arctan t$，并检查旋转后的夹角。
 :::
 
 ::: {.theorem #thm-ou-ch08-gram-unitary title="复格拉姆矩阵相等下的左幺正扩张定理" lean="D5/S3/Quantum/Algebra/GramUnitaryExtension.exists_unitary_mul_eq_of_conjTranspose_mul_eq"}
@@ -996,4 +996,4 @@ $$
 
 把此检验用于三零点拟合，仍须在同一标定下取得精确矩阵，并从壳动力学导出拍数。物理模型还须在同一动力学下满足重块微扰界。
 
-关于轻子–中微子见证、协变泛函演算障碍、多特征标希格斯谱门控以及动力学 $\mathbb{Z}_3$ 破缺球壳四次势的补充边界核验（第 8.4.3–8.4.6 节），收录于[味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)。
+关于轻子–中微子见证、协变泛函演算障碍、多特征标希格斯谱门控以及动力学 $\mathbb{Z}_3$ 破缺球壳四次势的补充边界核验（第 8.5.1–8.5.4 节），收录于[第 8.5 节 味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)。
