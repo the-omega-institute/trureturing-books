@@ -299,21 +299,21 @@ $$
 
 ### 在有界高度范围内，三路折叠读数需要多高精度？ {#ou-folded-height-stability}
 
-沿用[在同一份制备上联合读取三路纵坐标](#ou-corner-folded-height-gains)的模型。固定高度单位，取周期 $T_1=1$、$T_2=\sqrt2$、$T_3=\sqrt3$，记 $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$。假定对每一路折叠高度的报告，绝对误差均至多为 $\varepsilon$。若同一组三个报告值与两个高度 $0\le x\le y\le H$ 都相容，则有
+`MODEL` 沿用[在同一份制备上联合读取三路纵坐标](#ou-corner-folded-height-gains)的模型。固定高度单位，取周期 $T_1=1$、$T_2=\sqrt2$、$T_3=\sqrt3$，记 $f_T(x)=\operatorname{dist}(x,T\mathbb Z)$。假定对每一路折叠高度的报告，绝对误差均至多为 $\varepsilon$。若同一组三个报告值与两个高度 $0\le x\le y\le H$ 都相容，则有
 $$
 16H\varepsilon\le1\quad\Longrightarrow\quad y-x\le2\varepsilon.
 $$
 在这个精度范围内，两个候选的精确读数在三路中的最大差值恰好等于 $y-x$。
 
-令 $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$。每个折叠映射均为 1-Lipschitz，故 $r\le y-x$。对单个周期，读数之差的绝对值等于 $\min\{f_T(y-x),f_T(y+x)\}$。这是因为取 $x,y$ 模周期并允许反射后的两个代表于 $[0,T/2]$，其距离既不超过两者之和，也不超过 $T$ 减去此和。若 $y-x>r$，三路中至少有两路以相同的符号取得此最小值。于是存在同一个 $z\in\{y-x,y+x\}$，它与整倍数 $b=mT_i$ 和 $c=nT_j$ 都相距至多 $r$。由 $z>r$ 知这两个整倍数都为正。它们的平方是两个不同的整数，且 $|b-c|\le2r$。由于 $r<y-x$，这两个整倍数均至多为 $z+r<2y\le2H$。故 $r>0$ 且 $1\le|b^2-c^2|<8Hr$，这与所给条件下的 $r\le2\varepsilon$ 矛盾。因此临界值 $16H\varepsilon=1$ 也适用。
+`ARGUED` 令 $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$。每个折叠映射均为 1-Lipschitz，故 $r\le y-x$。对单个周期，读数之差的绝对值等于 $\min\{f_T(y-x),f_T(y+x)\}$。这是因为取 $x,y$ 模周期并允许反射后的两个代表于 $[0,T/2]$，其距离既不超过两者之和，也不超过 $T$ 减去此和。若 $y-x>r$，三路中至少有两路以相同的符号取得此最小值。于是存在同一个 $z\in\{y-x,y+x\}$，它与整倍数 $b=mT_i$ 和 $c=nT_j$ 都相距至多 $r$。由 $z>r$ 知这两个整倍数都为正。它们的平方是两个不同的整数，且 $|b-c|\le2r$。由于 $r<y-x$，这两个整倍数均至多为 $z+r<2y\le2H$。故 $r>0$ 且 $1\le|b^2-c^2|<8Hr$，这与所给条件下的 $r\le2\varepsilon$ 矛盾。因此临界值 $16H\varepsilon=1$ 也适用。
 
 当 $H$ 增大时，对任意高度成立的误差容限，其首项系数 $1/16$ 已经最优。取 $M+N\sqrt2=(3+2\sqrt2)^k$，其中 $k\ge1$，置 $s=(M+N\sqrt2)/2$，并令 $x=(s-\sqrt3)/2$、$y=(s+\sqrt3)/2$、$H=y$。两高度之差恒为 $\sqrt3$，在第三路上恰好相差一个周期，读数相同。由 $M^2-2N^2=1$ 知，两高度之和 $s$ 在第一、二路都与某个整周期相距 $1/[2(M+N\sqrt2)]$，故 $\limsup Hr\le1/8$。当 $k$ 充分大时，这对高度满足 $r<y-x$，故下界 $1<8Hr$ 又给出 $Hr\to1/8$。取每路两读数的中点，误差 $r/2$ 就与这两个高度都相容，且 $H r/2\to1/16$。一致误差界适用于 $[0,H]$ 中的每个零点高度。上述最优性是针对仪器可接收任意实高度的情形。
 
 ### 两个素数增益能测出两路是否共用同一个零点吗？ {#ou-folded-prime-channel-covariance}
 
-在[折叠高度读出](#ou-corner-folded-height-gains)中，对不同素数取周期 $T_p=2\pi/\log p$。第 $p$ 路给出 $f_{T_p}(X)$，从而可读出每个正整数阶谐波 $C_{p,k}=\cos(k X\log p)$。反射与加整周期都保持该余弦值。由唯一分解，素数 $2,3,5$ 对应的周期两两不可公度。本实验在高度不超过 $H$ 的正零点纵坐标中按重数等权抽取 $X$。两路共用一个样本与分别独立抽样，得到的各路边缘分布相同。
+`MODEL` 在[折叠高度读出](#ou-corner-folded-height-gains)中，对不同素数取周期 $T_p=2\pi/\log p$。第 $p$ 路给出 $f_{T_p}(X)$，从而可读出每个正整数阶谐波 $C_{p,k}=\cos(k X\log p)$。反射与加整周期都保持该余弦值。由唯一分解，素数 $2,3,5$ 对应的周期两两不可公度。本实验在高度不超过 $H$ 的正零点纵坐标中按重数等权抽取 $X$。两路共用一个样本与分别独立抽样，得到的各路边缘分布相同。
 
-令 $N(H)$ 为计入重数的零点数，记 $b_H=H/(2\pi N(H))\sim1/\log H$。由书中的[经典临界线定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)和[固定频率的兰道公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，固定 $p,k$ 时有
+`ARGUED` 令 $N(H)$ 为计入重数的零点数，记 $b_H=H/(2\pi N(H))\sim1/\log H$。由书中的[经典临界线定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)和[固定频率的兰道公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，固定 $p,k$ 时有
 $$
 \mathbb E C_{p,k}=-b_H(\log p)p^{-k/2}+O_{p,k}(H^{-1}).
 $$
@@ -331,7 +331,7 @@ $$
 
 ### 三个素数通道能否恢复零点抽取的共享方式？ {#ou-folded-prime-three-partitions}
 
-`MODEL` 取三个不同素数 $p_i$ 和固定的正整数谐波阶数 $k_i$。每条记录先为三个通道随机抽取一个分区。各块独立地从高度 $H$ 以下的正零点纵标中均匀抽取一个 $X$，按重数计。同块通道共用该次抽取。记 $V_i=\cos(k_i X\log p_i)$，给定校准的边缘均值 $\mu_i$，置 $Z_i=V_i-\mu_i$、$A_i=p_i^{-k_i/2}\log p_i$。这个实验在同一条记录中分别读取三个通道。第三章的四段时钟通过改变终端相位求出其分区分布。[双通道素数校准](#ou-folded-prime-channel-covariance) · [四段时钟的分区实验](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+`MODEL` 取三个不同素数 $p_i$ 和固定的正整数谐波阶数 $k_i$。每条记录先为三个通道随机抽取一个分区。各块独立地从高度 $H$ 以下的正零点纵标中均匀抽取一个 $X$，按重数计。同块通道共用该次抽取。记 $V_i=\cos(k_i X\log p_i)$，给定校准的边缘均值 $\mu_i$，置 $Z_i=V_i-\mu_i$、$A_i=p_i^{-k_i/2}\log p_i$。这个实验在同一条记录中分别读取三个通道。附录 G.5.2 的四段时钟通过改变终端相位求出其分区分布。[双通道素数校准](#ou-folded-prime-channel-covariance) · [四段时钟的分区实验](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 `ARGUED` 令 $C_{ij},D$ 表示三路共用一次抽取时精确的二阶、三阶中心积矩，置 $b_H=H/(2\pi N(H))$。单通道均值满足 $\mu_i=-b_H A_i+O(H^{-1})$。共用零点时，对两个或三个不同通道取原始乘积，其期望均为 $O(H^{-1})$。积化和差所得的每个有符号频率在取指数后至少有两个非零素数赋值，故 Landau 公式的素数幂项消失。中心化后得
 $$

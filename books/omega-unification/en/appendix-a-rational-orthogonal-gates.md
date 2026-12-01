@@ -102,6 +102,28 @@ $$
 
 A half-integral midpoint makes the numerator odd. Thus an exact right angle with integral endpoints forces $y$ to be integral at that same scale. When $mn\le2N$, the first numerator term is a multiple of $4N$ and its distance to $mn$ is at least $mn$. A half-integral midpoint therefore gives $|\cos\phi|\ge\tan(a/2)\tan(b/2)$ for leg angles $a,b$. `CERT` The bound is sharp. Apply $105$ then $5$ to $x=(0,-j-1,-j,-2)$ with positive integer $j$. Here $2y=(1,-2j-3,1-2j,-3)$, $z=(2,-j,-j-1,0)$, $N=2j^2+2j+5$, and $(m,n,d)=(1,9,10)$. The two legs shrink with $b/a\to3$ while the angle attains the bound in every case.
 
+`ARGUED` Take two shortest arcs on the unit two-sphere, with start $A$, right-angle turn $B$, and endpoint $C$. Let the leg angles be $\alpha,\beta\in(0,\pi/2)$ and suppose their half-angle tangents $s=\tan(\alpha/2)$ and $t=\tan(\beta/2)$ are rational. In the frame formed by $B$ and the two orthogonal unit tangents at the turn, all three vertices have rational coordinates because both leg angles have rational sines and cosines. Compare the direct shortest rotation, the two leg rotations composed in order, and the relative rotation obtained by following the two legs and then undoing the direct rotation.
+
+Write $D,F,R$ for the squared scalar parts of the respective unit quaternion lifts, and set $P=(1+s^2)(1+t^2)$ and $Q=1+s^2t^2$. Since $A\cdot C=\cos\alpha\cos\beta$, we have $D=(1+\cos\alpha\cos\beta)/2=Q/P$. The leg rotation axes are orthogonal, so the scalar part of their quaternion product is the product of their half-angle cosines, giving $F=1/P$. The relative rotation fixes $A$, so the vector part of its lift lies along $A$. The vector part of the direct lift is perpendicular to $A$. The lift for the two legs is the direct lift times the relative lift, and the dot product of the two vector parts vanishes. Thus $F=DR$ and $R=1/Q$.
+
+All three rotations have rational matrices. For each shortest rotation between unit endpoints $x,y$, let $Kz=(x\times y)\times z$. The rotation matrix is $I+K+K^2/(1+x\cdot y)$. For a rotation matrix $M$ whose unit quaternion lift has scalar part $w\ne0$, the three vector components are the corresponding entries of $M-M^{\mathsf T}$ divided by $4w$. For a rational rotation matrix with $w\ne0$, a rational unit lift exists exactly when $w^2$ is a rational square. The three squared scalar parts here are strictly positive, so this criterion applies to each rotation. The identity $F=DR$ implies that if any two entries are squares, the third is also a square.
+
+In the order direct, two-leg, relative, a $1$ marks the existence of a rational unit lift. The table realizes all five possible patterns. The three patterns with exactly two rational unit lifts are excluded by $F=DR$. A reduced positive fraction is a rational square exactly when its numerator and denominator are both integer squares.
+
+| Lift pattern | $s$ | $t$ | $D$ | $F$ | $R$ |
+| --- | --- | --- | --- | --- | --- |
+| `000` | $1/3$ | $1/2$ | $37/50$ | $18/25$ | $36/37$ |
+| `001` | $4/5$ | $2/3$ | $289/533$ | $225/533$ | $225/289$ |
+| `010` | $1/2$ | $1/2$ | $17/25$ | $16/25$ | $16/17$ |
+| `100` | $9/32$ | $11/24$ | $225/289$ | $589824/770185$ | $65536/66625$ |
+| `111` | $12/91$ | $9/16$ | $85264/113569$ | $2119936/2839225$ | $132496/133225$ |
+
+[Source for the five rational unit lift patterns](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309208147)
+
+`ARGUED` If the product of the half-angle tangents is a rational square, write $st=(a/b)^2$ with coprime positive integers $a,b$. A rational unit lift of the relative rotation would make $Q=1/R$ a rational square, so $b^4Q=a^4+b^4$ would have a rational square root. A rational square root of an integer is an integer, which contradicts Fermat's theorem on sums of two fourth powers. For equal legs, $s=t$, so the folded rotation has $F=(1+s^2)^{-2}$, a rational square, while $R$ is nonsquare. Since $F=DR$, $D$ is also nonsquare. Thus every strictly acute equal-leg sample with rational half-angle tangent has a rational unit lift only for the folded rotation, giving pattern `010`.
+
+The endpoint inner product $K=2R-1$ for the same unit tangent probe transported along the two routes cannot distinguish all lift patterns. Take $(s,t)=(1/4,1/4)$ and $(1/2,1/8)$. Both have $st=1/16$, giving $R=256/257$ and $K=255/257$. Substitution gives $(D,F)=(257/289,256/289)$ and $(257/325,256/325)$, respectively. The latter two fractions are reduced and their denominator $325$ is nonsquare, so the second sample has pattern `000`. [Proof of the equal-leg classification and equal-reading counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
+
 ## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
 
 Use the [two native right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order) based at the same point. Each of $A,B$ takes time $4\tau$.

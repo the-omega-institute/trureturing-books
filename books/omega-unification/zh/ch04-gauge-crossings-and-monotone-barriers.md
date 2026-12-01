@@ -12,11 +12,7 @@
 
 能从规范场返回单位元的读数确定绝对刚度吗？在 $G=(U(1)\times SU(2)\times SU(3))/\mathbb Z_6$ 上，任给有限阶 $J\ge2$，都存在两个由有限个特征标组成的正面权 $F$，使单面作用在单位元处到 $J$ 阶的展开相同。它们的卷积本征值及重数相同，因此拼合任意 $n$ 面的无扭转返回值 $F^{*n}(1)$ 都相同。两模型单面和两面的超荷、弱、色刚度比均为 $5/3:1:1$，但对每个 $n\ge2$，$-\log F^{*n}$ 在单位元处沿同一弱方向、同一色方向的曲率在两模型间均有差异。本征值由哪个表示承载，决定了它对方向曲率的贡献。这两个面权只含弱自旋零与一，取三阶弱元素 $h=\operatorname{diag}(\omega,\omega^{-1})$，其中 $\omega$ 是三次本原单位根。自旋一的特征标在 $h$ 处为零。取弱生成元 $T_3=\operatorname{diag}(1/2,-1/2)$，一次归一化扭转读数就给出沿此方向的刚度 $W_n=\tfrac23[1-F^{*n}(h)/F^{*n}(1)]$。从刚度到交汇能标仍需独立标定。在十九站壳的同一 $33$ 维分配上，把弱刚度换算为共同逆耦合的严格递增多项式，即使通过同一源点并重现同一组七个高能正例，仍可让重谱 $2\,346\,228$ 的交汇能标连续变化，两端能标之比超过 $7.04$。 [等谱面权的方向曲率](https://github.com/the-omega-institute/trureturing-experiments/blob/833ae6e19d315bf3b3d38c0247d91d10eef83a18/experiments/ch39-omega-research/replay/%E4%B8%A4%E9%9D%A2%E8%A7%84%E8%8C%83%E8%BF%B9%E6%AF%94%E4%BF%9D%E6%8C%81%E6%97%B6%E5%85%B1%E5%90%8C%E5%88%9A%E5%BA%A6%E7%9A%84%E4%B8%8D%E5%8F%AF%E8%BE%A8%E8%AF%86%E6%80%A7.md#%E8%BF%9E%E6%89%80%E6%9C%89%E6%97%A0%E6%89%AD%E8%BD%AC%E8%BF%94%E5%9B%9E%E8%AF%BB%E6%95%B0%E4%B9%9F%E7%9B%B8%E5%90%8C%E7%9A%84%E4%B8%A4%E7%A7%8D%E9%9D%A2%E6%9D%83) · [三阶弱扭转的恢复公式](https://github.com/the-omega-institute/trureturing-experiments/blob/5d012f7970db4daf099e34a8d6e6e5da402d1f8c/experiments/ch39-omega-research/replay/%E4%B8%A4%E9%9D%A2%E8%A7%84%E8%8C%83%E8%BF%B9%E6%AF%94%E4%BF%9D%E6%8C%81%E6%97%B6%E5%85%B1%E5%90%8C%E5%88%9A%E5%BA%A6%E7%9A%84%E4%B8%8D%E5%8F%AF%E8%BE%A8%E8%AF%86%E6%80%A7.md#%E4%B8%80%E6%AC%A1%E4%B8%89%E9%98%B6%E5%BC%B1%E6%89%AD%E8%BD%AC%E6%81%A2%E5%A4%8D%E7%AD%89%E8%B0%B1%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%BB%9D%E5%AF%B9%E5%88%9A%E5%BA%A6) · [同一高能分类容许的能标差](https://github.com/the-omega-institute/trureturing-experiments/blob/51b0e1ab6a286c3d875654ad46f16d1a3b784000/experiments/ch39-omega-research/replay/%E7%94%B1%E5%8D%81%E4%B9%9D%E7%AB%99%E5%A3%B3%E7%9A%84%E4%B8%89%E5%BE%AA%E7%8E%AF%E6%89%AD%E8%BD%AC%E8%AF%BB%E5%8F%96%E5%BC%B1%E5%88%9A%E5%BA%A6.md#%E5%90%8C%E4%B8%80%E6%BA%90%E7%AB%AF%E5%92%8C%E4%B8%83%E4%B8%AA%E9%AB%98%E8%83%BD%E6%AD%A3%E4%BE%8B%E4%BB%8D%E5%AE%B9%E8%AE%B8%E4%B8%83%E5%80%8D%E8%83%BD%E6%A0%87%E5%B7%AE)
 
-然而，一旦把这一边界沿最小标准模型单圈斜率 $b = (\frac{41}{10}, -\frac{19}{6}, -7)$ 从 $Z$ 玻色子质量 $M_Z = 91.1876\;\mathrm{GeV}$ 的实验基准（$\widehat{\alpha}^{-1} = 127.930$，$\sin^2\widehat{\theta}_W = 0.23129$，$\alpha_s(M_Z) = 0.1180$）向上拉直，三条直线便无可挽回地错身而过。记 $A_i(\mu) = \alpha_i^{-1}(\mu)$（其中 $\alpha_1^{-1} = \frac{3}{5}\alpha_Y^{-1}$），考察在共同阈值下消去完整 $\mathrm{SU}(5)$ 家族单圈贡献、也消去共同统一耦合的线性组合
-
-$$
-C(\mu) \;:=\; \alpha_1^{-1}(\mu) - 3\alpha_2^{-1}(\mu) + 2\alpha_3^{-1}(\mu).
-$$
+然而，一旦把这一边界沿最小标准模型单圈斜率 $b = (\frac{41}{10}, -\frac{19}{6}, -7)$ 从 $Z$ 玻色子质量 $M_Z = 91.1876\;\mathrm{GeV}$ 的实验基准（$\widehat{\alpha}^{-1} = 127.930$，$\sin^2\widehat{\theta}_W = 0.23129$，$\alpha_s(M_Z) = 0.1180$）向上拉直，三条直线便无可挽回地错身而过。记 $A_i(\mu) = \alpha_i^{-1}(\mu)$（其中 $\alpha_1^{-1} = \frac{3}{5}\alpha_Y^{-1}$），考察在共同阈值下消去完整 $\mathrm{SU}(5)$ 家族单圈贡献、也消去共同统一耦合的线性组合 $C(\mu) \;:=\; \alpha_1^{-1}(\mu) - 3\alpha_2^{-1}(\mu) + 2\alpha_3^{-1}(\mu)$。
 
 在最小标准模型单圈跑动下，$C(\mu)$ 对 $\log(\mu/M_Z)$ 的斜率仅有 $\frac{1}{5\pi}$，因此在整个高能统一能窗 $10^{13} \le \mu/\mathrm{GeV} \le 10^{17}$ 内，它始终深陷负区 $-11.195 < C(\mu) < -10.6083$。由于 $C = 3\bigl[\frac{1}{3}(\alpha_1^{-1} + 2\alpha_3^{-1}) - \alpha_2^{-1}\bigr]$，三支逆耦合的最大值减最小值在无阈值单圈层面必然大于 $3.5361$。
 
@@ -42,6 +38,10 @@ $$
    $$
 
    于是 $\frac{\mathrm{d}C}{\mathrm{d}\log\mu} = -\frac{c_{\mathrm{proj}} \cdot b}{2\pi} = +\frac{1}{5\pi} \approx +0.06366$。从 $M_Z$ 一路爬升至 $10^{17}\;\mathrm{GeV}$（$\log(\mu/M_Z) \approx 34.63$），$C(\mu)$ 统共只向上抬升了约 $2.20$，远远追不上它在 $M_Z$ 处 $-12.81$ 的初始亏空！
+:::
+
+::: {.viz src="gauge-balance" preset="blind-threshold" height="500"}
+把同一个阈值权重分给完整多重态的各个分量，观察三项在 $C$ 中如何抵消。再换成标准模型轻场，比较它在同一投影下的读数。
 :::
 
 质量分裂能留下有限的阈值修正。以完整标量 $\mathbf{5}$ 为例，若弱双重态的质量 $m_H$ 低于色三重态的质量 $m_C$，且两者都高于跑动的起始能标，那么在一圈阶跃阈值近似中，只有双重态开启的区间内，额外的一圈贝塔系数投影为 $(1,-3,2)\cdot(3/10,1/2,0)/3=-2/5$。三重态开启后，两者的斜率投影相消，先前积累的正移位 $\log(m_C/m_H)/(5\pi)$ 则保留下来。能否填平缺口取决于实际质量比和重谱的其余贡献。[第五章的标量指标](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s01) · [一圈跑动权](ch05-kinetic-trace-and-uv-ceilings.md#sec-ou-ch05-s03)
