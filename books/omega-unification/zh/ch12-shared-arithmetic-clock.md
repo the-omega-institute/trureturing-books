@@ -31,7 +31,7 @@ $$
 
 :::
 
-**参考读数、互为倒数的探测刻度与双时刻重叠（手工推导，ARGUED）。** 在尺度 $A=1$，给全部正零点高度按重数赋权 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$。由经典 RH 与配对的 $\xi$ 函数乘积得到 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[@thm-ou-ch03-imported-rh] · [Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+**参考读数、互为倒数的探测刻度与双时刻重叠（手工推导，ARGUED）。** 在尺度 $A=1$，给全部正零点高度按重数赋权 $\gamma^{-2}/\sum_{\gamma'>0}(\gamma')^{-2}$。由经典 RH 与配对的 $\xi$ 函数乘积得到 $F(j)=T_j$。三窗筛选或中性壳重加权之后，需要用相应测度另算读数。[@thm-ou-ch03-imported-rh] · [Hadamard–Stieltjes 表示与刚性](#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening) 第十一章公开十七点共同引力截止若经单位效率非减保端桥送入这只钟，第一、二拍不可能同时精确等于参考值。固定此布局时，两拍共同绝对误差的门槛约为 $4.827733659\times10^{-6}$，见[有序矩像与端点](appendix-a-transfer-spectrum.md#sec-ou-appa-ordered-gravity-clock)。
 
 **两臂的一致率（模型内算例，ARGUED）。** 取三组合成倒数谱对，每组总权为 $1/3$，两臂以概率 $1/3$ 共用谱点，其余时候独立抽样。给定各臂的谱点与独立等概率通道标签，点击相互独立。在下述标定与 $G(2)=0$ 的制备约束下，以交错平方刻度 $(2,4)$ 和 $(3,5)$ 分别测量双点击条件下的通道一致率，即可确定各谱点权重，只剩所有谱点同时与其倒数互换的歧义。若两次测量共用一个刻度，这个结论可能失效。[测量标定与倒数谱权的恢复](appendix-a-transfer-spectrum.md#sec-ou-appa-two-arm-reciprocal-pairs)
 
