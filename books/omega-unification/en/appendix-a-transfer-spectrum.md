@@ -161,6 +161,93 @@ At each background node write the coefficient as $-(\lambda-1)\eta_T$. Set the f
 
 The zero of $R$ at $0$ and its double zeros at $1,4,9$ make the second kernel block exactly $\lambda$ times the first, so dividing each by its own $K(0,0)$ gives identical matrices. All five slopes scale by $\lambda$, and the single determinant-one matrix $\operatorname{diag}(\lambda^{-1/2},\lambda^{1/2})$ aligns the five phase lines $[1:M(y)]$. If the observation law prescribes $x=(\mathbf e_2\cdot\mathbf v)^2$, tilt from $\mathbf e_3$ toward $\mathbf e_1$ to transverse length $1/20$, then turn a quarter circle toward $\mathbf e_2$. The endpoints before and after the quarter turn have the two branch parameters above and the same polar reading. [Exact rational calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265206808)
 
+## Link reflection positivity of two-step native circular-arc paths {#ou-native-pell-link-reflection}
+
+`MODEL` Consider the 96-state rational unit Pell orbit from [the native shell calculation](appendix-a-rational-orthogonal-gates.md#ou-native-integral-clock-gap). Write $H$ for the 24 Hurwitz units. The odd-norm integral-prefix operator group $K$ consists of the maps $q\mapsto Aq\bar B$ with $A,B\in H$ and $A\bar B\in Q_8$, identifying $(A,B)$ with $(-A,-B)$. Equivalently it is the 96 even signed coordinate permutations, with both permutation and sign parity even. The orbit is free under $K$. The 32 integral native addresses are the pairs with sign triples of even Hamming distance, and they act by a three-cycle of coordinate slots. Both this alphabet and its inverses are preserved by conjugation in $K$.
+
+Fix a positive function $w$ of a raw acute overlap $u\in(0,N)$ and give a legal instruction edge $X\to gX$ weight $w(X\cdot gX)$, excluding edges whose overlaps are outside $(0,N)$. For instance, the logarithmic arc clock $-\log(u/N)$ gives the Boltzmann weight $(u/N)^\beta$ for real $\beta\ge0$. Include every admissible address with its multiplicity, including its inverse. Let $A(X,Y)$ be the sum of these weights over addresses taking $X$ to $Y$. At least one acute edge leaves the canonical point $(1,0,t,t)$, as address 1 gives overlap $1+t^2$, and by transitivity every point has positive total weight. Inverse closure and orthogonality give $A(X,Y)=A(Y,X)$. Conjugation invariance and transitivity give the same positive row sum $d$ at every point. Thus $P=A/d$ is a symmetric stochastic transfer matrix with uniform stationary measure $\mu$.
+
+There is a canonical three-class obstruction to positivity for this choice of single-instruction time. Identify each state with the unique $k\in K$ taking the canonical state to it, and use the character of $K$ into $A_4/V_4\simeq\mathbb Z/3\mathbb Z$ given by its underlying coordinate permutation modulo the Klein four subgroup. There are 32 states in each class. Every acute instruction changes class by $+1$ or $-1$. Conjugation invariance makes the total one-step probability of either class increment independent of the initial state. Inverse symmetry makes those two probabilities equal, since reversal exchanges increments and the uniform measure is stationary. Each is therefore $1/2$. This argument works for every specified positive overlap weight $w$.
+
+The real observable $f$ taking values $2,-1,-1$ on the three classes satisfies $Pf=-f/2$. In $L^2(\mu)$ its squared norm is 2, so
+
+$$
+\langle f,Pf\rangle=-1,\qquad \langle f,P^2 f\rangle=1/2.
+$$
+
+For independent exact checks, using doubled sign trigrams $(1,\pm1,\pm1,\pm1)$, multiply their left and conjugate right factors against each of the four basis vectors and divide the resulting matrix by four. Precisely 32 matrices are integral, all with nonzero class increment. On $t=2,12,70$ the unweighted acute row degree is respectively $22,24,24$. For weights $u$ the corresponding row sums are $100,3460,117604$, and for weights $u^2$ they are $548,503428,576436004$. In each case the exact integer row identity for $f$ is $2Af=-df$.
+
+`ARGUED` For a finite reversible stationary Markov chain with transition $P$, consider the reflection about the link between times 0 and 1. For any observable $F$ of its future path with times at least 1, let $g(x)$ be the conditional expectation of $F$ given $X_1=x$. Stationarity, reversal symmetry and the Markov property give the reflection pairing
+
+$$
+\mathbb E[\overline{F\circ\vartheta}\,F]=\langle g,Pg\rangle_{L^2(\mu)},\qquad \vartheta(n)=1-n.
+$$
+
+Thus link reflection positivity for all such path observables is equivalent to positivity of the transfer. The displayed $f$ is an actual negative pairing on the native single-instruction carrier. Now sample the same stationary path only at the ends of two-instruction blocks. Its transfer is $T=P^2$, with the intermediate native state summed using the prescribed arc weights. The link pairing is $\langle g,Tg\rangle=\|Pg\|^2\ge0$, for every future path observable. This establishes link reflection positivity for the complete blocked finite path measure, including the clock-dependent weights. Reflection about a time site has the distinct pairing $\|g\|^2$ without a crossing transfer.
+
+The blocking length has an exact parity criterion. Every odd power $P^{2m+1}$ retains the negative class eigenvalue $(-1/2)^{2m+1}$ and every even power $P^{2m}$ is positive semidefinite. The least positive blocking length giving link positivity is two. On its three-class sector, the nonconstant modes have transfer eigenvalue $1/4$ and dimensionless energy $-\log(1/4)=\log4$. This number also occurs in the canonical Pell directed-word prefix comparison in the same orbit. The normalized clock mismatch there is $\Delta_{\mathrm{prefix}}=2\log(N/(t^2+2t))$, satisfying the exact relation
+
+$$
+\log4-\Delta_{\mathrm{prefix}}=2\log\!\left(1+\frac{4t-1}{N}\right),\qquad
+\sqrt N(\log4-\Delta_{\mathrm{prefix}})\longrightarrow4\sqrt2.
+$$
+
+The energy belongs to the chosen two-instruction transfer, while the clock mismatch belongs to its stated individual paths. Their quantitative agreement in the large-shell limit is independent of the positive overlap weight in the transfer. A physical equality of these two calibrations still needs an intertwining map between the energy and path-clock observables.
+
+In the two-instruction model the OS Hilbert space is the completion of the future observables modulo the null space of their pairing, equivalently the range of $T^{1/2}$ in $L^2(\mu)$ under the map $F\mapsto T^{1/2}g$. The equivalence follows because every function $g$ is the conditional expectation of a one-site observable. Symmetry and stochasticity put the spectrum of $P$ in $[-1,1]$. The positive reconstructed transfer on the range therefore has spectrum in $(0,1]$. With a fixed physical duration $a>0$ per block one can define the finite self-adjoint nonnegative Hamiltonian $\mathsf H=-a^{-1}\log(T|_{\operatorname{ran}T})$ and unitary evolution $e^{-it\mathsf H}$. This is the finite path construction for a specified time blocking and arc weight. Extending it to the entire minimal circular-arc body, deriving its microscopic time and weight selection, and proving Lorentzian field reconstruction remain the broader analytic questions in [the second red line](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines).
+
+**Extension to the rational unit sphere.** Allow every rational unit quaternion and every one of the 64 native bilateral addresses, including intermediate states with changed coordinate denominator. The finite group $G=(H\times H)/\{(1,1),(-1,-1)\}$ acts on this countable sphere, so it partitions into finite orbits of size at most 288. For each orbit $O$ let $h(O)$ be the minimum positive common coordinate denominator occurring there. The number of orbits of minimum height $h$ is at most $(2h+1)^4$, by choosing one numerator of that denominator. Give each point in $O$ mass $h(O)^{-6}/Z$, where $Z$ is the sum of these weights over all rational points, finite since $|O|\le288$ and $\sum_{h\ge1}h^4/h^6<\infty$. This defines a full-support probability invariant under $G$.
+
+The acute-edge graph has positive degree at every point of this larger carrier. Indeed for a unit quaternion $q$, let $\alpha\in\{\pm1\}^3$ and let $\alpha'=\operatorname{Ad}_{\bar q}\alpha$. Choose $\beta\in\{\pm1\}^3$ whose signs make $\alpha'\cdot\beta=\|\alpha'\|_1$, so the overlap for the pair of corresponding half-trigrams is $(1+\|\alpha'\|_1)/4$. This lies in $(0,1]$ because $\|\alpha'\|_2=\sqrt3$. If it equals one, then $\alpha'$ is a sign triple, and flipping one sign of $\beta$ changes the overlap to $1/2$. Therefore each point has a positive nontrivial overlap. Conjugation in $G$ preserves the 64-address alphabet and all overlaps, so the weighted row sum is constant and positive within each orbit. As above the transition is symmetric within that orbit. The resulting Markov operator is a self-adjoint contraction on the direct sum of the finite $L^2$ spaces with the orbit masses just defined. Its square has link reflection positivity on the whole stationary rational path model by the same conditional-expectation identity.
+
+The one-instruction obstruction persists on this carrier. The full $G$ orbit of the odd Pell point has 288 states, because an operator fixing an odd integer quaternion must belong to the integral subgroup $K$ and the $K$ stabilizer there is trivial. On this orbit its unique group labels have the class character $G\to H/Q_8$ of the left factor. All 64 letters change this class by either nonzero residue, the two probabilities being equal by conjugation and inverse symmetry. The contrast again gives eigenvalue $-1/2$. Extend it by zero on the other orbits. Its norm is positive under the full-support measure, giving a strict negative one-instruction pairing. Hence even blocking is again exactly the criterion for positivity of the complete rational path model.
+
+For the two-instruction model the reconstructed space is the closure of the range of $P$ in the weighted direct sum. Diagonalize on each finite orbit and retain the eigenvectors of $P^2$ with eigenvalues $\lambda>0$. For any fixed block duration $a$, define energy $-a^{-1}\log\lambda$ on these modes. The domain consists of vectors whose energy-weighted coefficients are square summable. This densely defined diagonal Hamiltonian is self-adjoint and nonnegative, and multiplication by the unit phases $e^{it\log\lambda/a}$ gives its real-time unitary group, even if the nonzero eigenvalues accumulate at zero. The construction also restricts to any nonempty union of full native orbits, with the same height prescription after normalization. To identify the original chosen meridians of $\mathcal B_\Omega$ with these paths requires a map preserving their domain and connections, and a derivation of the physical duration and weight. The height exponent six is a specified measure choice in this existence result.
+
+**The spectral clock and a positive Euclidean companion.** Keep the full multiplicity-weighted signed Poisson zero law. Under the imported RH theorem `D5.S3.Zeros.GRH.riemannHypothesis` its support gives the actual nontrivial zeros on the critical line. Let $p_\lambda$ be the aggregate probability of absolute ordinate $\lambda>0$, so $\sum_\lambda p_\lambda=1$. Its calibrated real-time cosine reading is $C(t)=\sum_\lambda p_\lambda\cos(\lambda t)$. It cannot itself serve as a reflection-positive Euclidean Hankel kernel $C(s+t)$ on positive times. In fact, by absolute convergence and the elementary long-interval integrals of cosines,
+
+$$
+\lim_{R\to\infty}\frac1R\int_0^R C(t)dt=0,\qquad
+\lim_{R\to\infty}\frac1R\int_0^R C(t)^2dt=\frac12\sum_\lambda p_\lambda^2>0.
+$$
+
+If $C$ were nonnegative at every sufficiently large time, then $C^2\le C$ there, contradicting these limits. Hence there are arbitrarily large positive $t$ with $C(2(t/2))<0$, which violate the diagonal reflection inequality. This obstruction uses the full discrete spectral law and persists at any fixed positive clock gain by rescaling time.
+
+The Euclidean positive-energy companion is $L(t)=\sum_\lambda p_\lambda e^{-\lambda t}$ on $t\ge0$. For finitely many nonnegative times $t_j$ and complex coefficients $v_j$ its exact reflection pairing is
+
+$$
+\sum_{i,j}\bar v_i v_j L(t_i+t_j)=\sum_\lambda p_\lambda\left|\sum_j v_j e^{-\lambda t_j}\right|^2\ge0.
+$$
+
+The sum defines an analytic function on the open right half-plane, with continuous boundary values by the summable probability weights. Its real part at time $it$ is $C(t)$. Equivalently the squared-summable spectral space has positive multiplication Hamiltonian $H_\Gamma(\lambda)=\lambda$ and vector with coordinates $\sqrt{p_\lambda}$. Its real-time unitary correlation has real part $C(t)$. The positive-energy prescription gives a precise time continuation for this specified spectral observable.
+
+One joint native model uses a fixed gain $\kappa>0$ and the blocked transfer $T=P^2$. On the product Hilbert space, $T\otimes e^{-a\kappa H_\Gamma}$ is positive and has energy $\mathsf H\otimes I+I\otimes\kappa H_\Gamma$ on the spectral support. A different joint model retains the same ordinate throughout each path and reweights each acute edge by its actual logarithmic overlap clock $\tau(X,Y)=-\log((X\cdot Y)/N)$. For an absolute ordinate $\lambda$, replace $w(u)$ by $w(u)e^{-\kappa\lambda\tau(X,Y)}$. The conditional native transition $P_\lambda$ is again symmetric and normalized on each orbit, since the weight depends only on the overlap. With the same full spectral probabilities and orbit measure, the enlarged persistent-mark carrier has self-adjoint contraction $\bigoplus_\lambda P_\lambda$. Two native instructions have the positive transfer $\bigoplus_\lambda P_\lambda^2$. Its reflection pairing is the sum over the marks of $p_\lambda\|P_\lambda g_\lambda\|^2$. This remains nonnegative for observations that hide the mark. Each conditional class contrast on the Pell orbit still has eigenvalue $-1/2$ before blocking and $1/4$ afterward. Both constructions specify the spectral and path couplings explicitly. A physical identification of the reconstructed block time with the sum of variable edge durations requires an additional time construction.
+
+**Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
+
+$$
+K_f(x,y)=\sum_z A(x,z)A(z,y)f(\tau_{xz}+\tau_{zy}).
+$$
+
+The filter preserves positive semidefiniteness for every such choice of symmetric edge kernel and clock exactly when $[f(s_i+s_j)]_{i,j}$ is positive semidefinite for every finite list of positive durations. For sufficiency, each fixed intermediate point $z$ contributes the matrix $[f(\tau_{xz}+\tau_{zy})]_{x,y}$ multiplied by the nonnegative edge weight on both indices, which preserves positivity, and their sum is positive. For necessity take a star with one center and as many leaves as the given list of durations, with unit weights and edge durations $s_i$. The two-instruction block of $K_f$ on the leaves is exactly $[f(s_i+s_j)]$. In particular, every positive mixture of exponential filters $e^{-\lambda t}$, $\lambda\ge0$, satisfies the criterion. The Euclidean companion $L$ above is such a mixture, and its actual clock weighting requires no choice of a time-independent edge duration.
+
+There is also an exact failure for the actual native Pell arcs when conditioning on a specified total elapsed duration. The directed two-address path $(1,26)$ from $X$ to $Y$ has consecutive positive integer overlaps $u=t^2+2t$ and $v=t^2+t$, and hence total duration $\tau_*=-\log(uv/N^2)$. Take the exact elapsed-time filter $f=1_{\{\tau_*\}}$. Since $uv=t^2(t+1)(t+2)$ and $(t+1)(t+2)$ lies strictly between the consecutive squares $(t+1)^2$ and $(t+2)^2$, the integer $uv$ is not a square. Every returning two-step native path $x\to z\to x$ has identical overlap on both edges by symmetry, so its overlap product is a square. No such path has total duration $\tau_*$. Thus the filtered matrix has zero diagonal at every state, while $K_f(X,Y)>0$ from the given two-address path. It has a strictly negative quadratic pairing on the contrast supported with values $1$ at $X$ and $-1$ at $Y$. This obstruction holds for any positive acute edge weighting. Even blocking and positive Laplace filtering therefore have exact reflection positivity, whereas exact selection by the actual summed instruction clock has a concrete native obstruction.
+
+**A stationary physical clock can still fail reflection positivity.** Fix one Pell orbit and one persistent absolute ordinate $\lambda$, and use the stationary two-instruction addressed chain for $P_\lambda^2$. Give each block its actual summed duration $\ell$ and let $a_\lambda=\mathbb E_\lambda\ell$. All block durations have a positive minimum $m$ on this finite carrier. The stationary elapsed-time path law is obtained by integrating the block-epoch law against uniform phase $r\in[0,\ell)$ and dividing by $a_\lambda$. Time shifts preserve this probability by splitting a shift shorter than $m$ into intervals staying in the block and intervals entering the next block, and applying shift invariance of the epoch law to the latter. Repeating and inverting these shifts proves stationarity. It is also invariant under path reversal with phase $r\mapsto\ell-r$, because every addressed block and its reversed inverse have the same stationary probability and duration.
+
+At time within a block with endpoints $Y_0,Y_1$ observe $F=f(Y_0)$ in its first half and $F=f(Y_1)$ in its second half, with the class contrast $f=(2,-1,-1)$. This nearest-endpoint observation is unchanged under the reversal at the same physical time. For $0<q<m/2$, a forward elapsed-time shift of length $q$ changes $F$ only during the phase interval of length $q$ just before a block midpoint. Crossing a block boundary alone gives the same endpoint observation on both sides. Consequently its stationary autocorrelation satisfies
+
+$$
+R_\lambda(q)=R_\lambda(0)-\frac{q}{2a_\lambda}\mathbb E_\lambda[(f(Y_1)-f(Y_0))^2]
+=R_\lambda(0)-\frac{3q}{2a_\lambda}.
+$$
+
+The last expectation uses $\|f\|^2=2$ and $\langle f,P_\lambda^2 f\rangle=1/2$ at block epochs. For distinct positive test times $s,t$ with $2\max(s,t)<m/2$, the Hankel determinant is $R_\lambda(2s)R_\lambda(2t)-R_\lambda(s+t)^2=-(3/(2a_\lambda))^2(s-t)^2<0$. Since the observation is reversal-even, this is an actual negative Euclidean reflection test. The same calculation holds after mixing the stationary per-mark time laws, with a strictly negative finite mean slope because $a_\lambda\ge m$. In the persistent-mark model $a_\lambda=2\sum_e\tau_e w_e e^{-\kappa\lambda\tau_e}/\sum_e w_e e^{-\kappa\lambda\tau_e}$ over the acute outgoing instructions at a state. Its derivative is $-2\kappa\operatorname{Var}_\lambda(\tau_e)<0$, since different acute clock overlaps occur on the orbit. Thus even the mean duration needed to calibrate the block energy varies with the mark.
+
+**Haar and selected-ray constraints on the geometric identification.** The full rational stationary law above cannot realize every scalar Omega Haar moment. In the real normalized Haar realization the variable $k(q)=(\operatorname{Re}q)^2$ has moments $C_j/4^j$ at all nonnegative integer orders, where $C_j$ are Catalan numbers. Its distribution has no atoms, since each level surface is a finite union of latitudes or poles of zero surface measure. A countably supported probability gives an atom $s$ of its scalar distribution. The polynomials $[1-(x-s)^2]^n$ on $[0,1]$ have values in $[0,1]$ tending to the indicator of $s$. Equality of all moments forces equality of these polynomial expectations and hence of the atom masses, a contradiction. On rational states the coefficients of these polynomials are rational as well. The obstruction remains under projection to rational rays using the homogeneous scalar reading. On the real unit sphere the actual normalized Haar measure is stationary for the native symmetric overlap weights by changing variables through each orthogonal gate and pairing it with its inverse. The even-block reflection proof extends to this real carrier.
+
+There is a separate exact vertex constraint for the selected minimal circular-arc body. The literal projective map from rational unit quaternions omits the two named half-beat rays $[1:1:0:0]$ and $[1:0:1:0]$, whose normalization would require a rational $c$ with $2c^2=1$. More generally the squared-norm square class of a rational ray is invariant under all 64 native orthogonal gates. Starting from $[1:0:0:0]$, of square class one, cannot reach either half-beat ray, of square class two, even on the entire rational projective carrier. The original selected meridians therefore require a vertex and connector map accounting for this square class and intertwining their stipulated past–future involution with the physical reflection. The block model, the Haar measure on the real carrier, and the elapsed-time obstruction provide concrete constraints on such a map.
+
 ## How much zero mass do finitely many readings determine? {#sec-ou-appa-finite-spectral-readings}
 
 Suppose the same calibrated time step is used for all readings, with $y_n=(1-\eta)b_n+\eta a_n$ and $0\le\eta\le1$. Within each sequence, the background uses a fixed positive self-adjoint contraction $0\le T\le I$ and a fixed unit preparation $v$. Thus $b_n=\langle v,T^n v\rangle=\int_0^1 t^n\,d\nu(t)$ for a probability measure $\nu$. Write the coherent reading as $a_n=k_n\mathbb E_\mu[\Re(z^n)]$, where $\mu$ is a conjugation-symmetric phase probability law. The bilateral gate $q\mapsto uqu$, with $u=(1+i+j+k)/2$ and $q_0=1$, gives $q_n=u^{2n}$. Since $u^2=u-1$ and $u^3=-1$, steps $2,3,4$ give $-u,1,u^2$. The squared norms of their projections onto the real span of $1,i$ give the squared spinor overlaps with the initial state, so $(k_2,k_3,k_4)=(1/2,1,1/2)$.
@@ -196,6 +283,16 @@ At $\beta=13.7$, the ratios at $s=0.254$ and $s=0.300$ straddle the reference ra
 Let $g_*=\gamma_{11431}$ denote the height of the middle zero in the reference window. A height-dependent Cayley coordinate gives a quantitative example of estimating the mass in the whole window. Use [@thm-ou-ch03-imported-rh] for the critical-line input and index the positive zeros by analytic multiplicity. Take $W=\{\#11422,\ldots,\#11440\}$ and fix the calibration heights $(a,b,c,d)=(11081.085141983567,11081.812452040923,11097.331188462889,11098.140979749441)$. Set $\alpha=(b-a)/(c-a)$, $q=\alpha(d-c)/(d-b)$, $h=g-b$ and $k=\alpha(g-c)$. Use the real coordinate $X(g)=\sqrt q\,\frac{qh^2+k^2-2hk}{qh^2+k^2-2qhk}$.
 
 Read the averages of $X$, $2X^2-1$ and $4X^3-3X$ under the same arbitrary probability law on all positive zeros, with absolute tolerances $0.0058$, $\eta\ge0$ and $0.0058$, respectively. At $\eta=0$, two laws giving the same report can differ in window mass by up to about $0.8005282063$. The sharp gap grows linearly with $\eta$, reaching $0.8005634653$ at $\eta=0.0058$. From $\eta_c\approx0.02251415$ onward it stays at about $0.8006650730$, the gap from the first and third readings alone. Half the gap is the worst-case absolute error of the optimal estimate. [Attaining weights and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264093929)
+
+**A band-limited test that saturates throughout the window (written argument and interval check, ARGUED / CERT).** Keep the nineteen-point window $W$. Suppose the smoothed response $H$ has angular-frequency half-bandwidth $B$, lies in $[0,1]$ on the entire real axis and reaches $1$ at each height in $W$. Here $H$ is the Fourier transform of a finite measure supported in $[-B,B]$. Its derivative vanishes at each in-window zero ordinate. For an exterior height $g$, subtract a multiple of $\prod_{h\in W}(t-h)^2$ from $1-H(t)$ so that the difference also vanishes at $g$. Repeated application of Rolle's theorem and the Bernstein bound $\|(H-1/2)^{(38)}\|_\infty\le B^{38}/2$ give
+
+$$
+0\le 1-H(g)\le \frac{B^{38}}{2\cdot38!}\prod_{h\in W}|g-h|^2.
+$$
+
+At $B=\log 2+1/20000$, the right-hand side is below $1.157\times10^{-20}$ at the height of the $11421$st positive zero. A saturating response can identify window support exactly. Set $b=B/76$, write $\operatorname{sinc}(x)=\sin(x)/x$ with $\operatorname{sinc}(0)=1$, and use $H_0(t)=1-\prod_{h\in W,\,\sigma=\pm1}(1-\operatorname{sinc}^2(b(t-\sigma h)))$. On the positive axis it reaches $1$ precisely on $W$. Its deficit at $g=\gamma_{11421}$ is about $3.44931\times10^{-56}$. Its even Fourier kernel in the Guinand–Weil explicit formula can pick up only $2$ in the prime-power term. The formula also includes pole and Gamma terms. Its zero side counts analytic multiplicities. For an arbitrary preparation, the reading uses the same probability weights as the other observations. [Explicit formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+Even with the first nine complex moments of $\theta(t)=(t-g_*)\log 2$ known exactly, some exterior mass can escape a finite-precision band-limited test of this kind. Start with equal weights on $W$. Set $\beta_h$ to $\prod_{r\in W,\,r\ne h}\sin((\theta(g)-\theta(r))/2)/\sin((\theta(h)-\theta(r))/2)$. These coefficients express each reading $e^{ik\theta(g)}$ for $-9\le k\le9$ as the same linear combination of the in-window readings. The product of eighteen half-angle sines is a trigonometric polynomial of degree nine. Add weight $\lambda$ at $g=\gamma_{11421}$ and subtract $\lambda\beta_h$ at each $h\in W$. This preserves total mass and all nine complex moments. The interval calculation gives a maximal nonnegative replacement $\lambda=(19\max_h\beta_h)^{-1}\approx0.00386394712$. Each smoothed reading changes by only $\lambda(1-H(g))<4.468\times10^{-23}$. If both reports allow absolute error $2.234\times10^{-23}$ per reading, their coordinatewise midpoint is compatible with both preparations. The same pair works for the entire class of responses that saturate on this window, so it also works for any number of these readings. [Derivation and reproducible calculation](https://github.com/the-omega-institute/trureturing-books/issues/3981)
 
 Readings that also probe height can certify positive mass at a named zero at finite precision (`ARGUED / CERT`). Use either equal weights on the positive zeros numbered $11422$ through $11440$ or weights proportional to $g/(1/4+g^2)$ within the same window as the reference. Let the candidate $\nu$ be any probability measure on the actual positive zero ordinates. Use this same $\nu$ for the single-clock moments $\mathbb{E}_\nu e^{i\ell\log(2)(g-g_*)}$ ($1\le\ell\le18$) and the two resolvent readings $F(5740),F(21424)$ at scale $A=1$, where $F(j)=\mathbb{E}_\nu[g^2/(g^2+j^2)]$. Relative to the chosen reference, a modulus error of at most $0.020$ in each complex moment and an absolute error of at most $4.18\times10^{-9}$ in each resolvent reading imply $\nu(\{g_*\})>1/38$. Classical RH turns the normalized zero powers into the unit phases of the single clock. The bound uses an interval check on consecutive zeros and an analytic estimate outside that window. [The shared resolvent in §12.1](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
 
@@ -263,7 +360,7 @@ The Taylor coefficient matrix of $\sqrt{K(14s,14t)/K(0,0)}$ through degree five 
 
 **Complementary powers and a coherent reading (model example, ARGUED).** Fix three orthogonal unit preparations $e_0,e_1,e_2$. The two windows have compressions $A_+$ and $A_-$ on the preparation space. Both have diagonal entries $1/2$, and $(A_\pm)_{01}=21i/250$, $(A_\pm)_{02}=\pm28i/250$, and $(A_\pm)_{12}=0$, with the remaining entries given by Hermitian symmetry. Both compressions have eigenvalues $1/2,1/2\pm7/50$, so each can be implemented as an orthogonal projection with an auxiliary space. For each pair of states, record the squared moduli of the matrix entries of $A_\pm$ and $I-A_\pm$. The windows give identical labeled readings, and each state has throughput $1/2$ in each arm.
 
-Compare $e_0$ with the coherent sum of $e_1$ and $e_2$, each with amplitude $1/2$. The two powers in the measured arm are $2401/250000$ and $49/250000$, a gap of $147/15625$. For the full, unit-scale inverse-square zero clock of §12.1, use classical RH to construct three real overlap functions supported in disjoint subintervals of $(0,1)$. Each pair of times sees at most one imaginary amplitude. The windows differ in the sign of just one term, so both arms give the same powers and throughputs throughout the aperture. An instrument that can coherently add the preparations from the last two intervals with a common phase and equal gain brings both amplitudes into the same reading. The resulting power gap depends on the calibration. [Full-spectrum construction with fixed preparation and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289708316)
+Compare $e_0$ with the coherent sum of $e_1$ and $e_2$, each with amplitude $1/2$. The two powers in the measured arm are $2401/250000$ and $49/250000$, a gap of $147/15625$. For the full, unit-scale inverse-square zero clock of §12.1, use the real ordinates given by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) to construct three real overlap functions supported in disjoint subintervals of $(0,1)$. Each pair of times sees at most one imaginary amplitude. The windows differ in the sign of just one term, so both arms give the same powers and throughputs throughout the aperture. An instrument that can coherently add the preparations from the last two intervals with a common phase and equal gain brings both amplitudes into the same reading. The resulting power gap depends on the calibration. [Full-spectrum construction with fixed preparation and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289708316)
 
 ### Projected powers and lag readings with seven phase probes {#ou-app-seven-probe-memory}
 
@@ -284,6 +381,107 @@ $$
 Give the three upper nodes masses $2243/13440,9237/55552,139051/833280$, respectively, and assign the remainder of each pair's mass to its reciprocal node. Preset the squared-setting pairs $(2,4)$ and $(3,5)$. Their coordinates interlace strictly in the order $5/2<10/3<17/4<26/5$. The corrected readings are $147/8388608$ and $403/15728640$, respectively.
 
 Take $c=805/214$ and $R=28215/45796$. Both pairs satisfy $(w-c)(v-c)=-R$. Write $Q(w)=U+(w-c)V$. Subtract the two readings to solve for $UV$, then substitute to find $U^2-RV^2$. These terms specify the complex square $(U+i\sqrt R\,V)^2$, whose square roots give $Q(w)=\pm(1+w)/1024$. The residues at the three distinct poles recover the mass difference within each pair. The only ambiguity is simultaneous exchange of every node with its reciprocal. With queries $(2,3)$ and $(3,5)$, a nonzero affine polynomial vanishing at the shared coordinate $w=10/3$ can give the same two readings as a balanced preparation. [Agreement derivation and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
+
+### Squared projections of two orthogonal rotations {#sec-ou-appa-squared-orthogonal-projections}
+
+`ARGUED` Use the fixed-axis sampling model of the four-phase example. Write $\delta\mathbb E$ for shared minus independent. For a unit vector $w$, set $Q_w=ww^{\mathsf T}-I/3$. [The four-phase example](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-four-phase-squared-probe)
+
+$$
+(n^{\mathsf T}Rv)^2=\frac13+\operatorname{tr}(Q_n RQ_vR^{\mathsf T}).
+$$
+
+A real symmetric $3\times3$ matrix has six coordinates, and the zero-trace constraint leaves five dimensions. The $Q_{e_i}$ span the diagonal part of this space. Subtracting $(Q_{e_i}+Q_{e_j})/2$ from $Q_{(e_i+e_j)/\sqrt2}$ gives each off-diagonal direction. Thus every squared gap vanishes exactly when the operator $B(U)=\delta\mathbb E[RUR^{\mathsf T}]$ vanishes on this space.
+
+Use the Hilbert–Schmidt inner product $\langle A,B\rangle=\operatorname{tr}(A^*B)$ on the complexified space. Set $u_x=(e_y-i e_z)/\sqrt2$ and $u_y=(e_z-i e_x)/\sqrt2$. A rotation about axis $j$ through $\theta$ multiplies $u_j$ by $e^{i\theta}$, so the unit tensors
+
+$$
+E^j_2=u_j\otimes u_j,\qquad
+E^j_1=\frac{e_j\otimes u_j+u_j\otimes e_j}{\sqrt2}
+$$
+
+acquire factors $e^{2i\theta}$ and $e^{i\theta}$, respectively. Their conjugates give modes $-2,-1$, and normalizing $Q_{e_j}$ gives mode zero. The first arm acts on $E^x_\ell$ and the second acts on the component along $E^y_k$. This gives
+
+$$
+\langle E^y_k,B(E^x_\ell)\rangle
+=\langle E^y_k,E^x_\ell\rangle
+\bigl[m(kb+\ell a)-m(kb)m(\ell a)\bigr].
+$$
+
+Matching marginals make the bracket zero whenever either index is zero. For $|k|,|\ell|\in\{1,2\}$, expanding with $\langle u\otimes v,p\otimes q\rangle=\langle u,p\rangle\langle v,q\rangle$ gives
+
+$$
+\bigl|\langle E^y_k,E^x_\ell\rangle\bigr|=
+\begin{cases}
+1/4,& |k|=|\ell|=2,\\
+1/2,& \min(|k|,|\ell|)=1.
+\end{cases}
+$$
+
+All sixteen overlaps are nonzero. Thus $B$ vanishes exactly when the sixteen mixed harmonic differences vanish individually. The matrix-element formula also covers zero gain or an almost surely constant angle modulo $2\pi$ in either arm, in which case all differences vanish. Agreement can also occur with two varying phases. Give equal weight to $X=2\pi j/15$ for $j=0,\ldots,14$ and take $(a,b)=(1,3)$. At integer frequencies $m(t)$ is nonzero only when $15\mid t$. Across the sixteen index pairs, $3k+\ell$ is nonzero with absolute value below $15$, as are the marginal frequencies $3k$ and $\ell$. All differences therefore vanish, and $m(a)=m(b)=0$ shows that both phases vary.
+
+The overlap coefficients also bound propagation of errors in the complex harmonics. Suppose each required $m(t)$ is approximated by a number in the unit disk with absolute error at most $\epsilon$. Each $d_{k,\ell}$ then has error at most $3\epsilon$. The sum of the squared overlap magnitudes is $4/16+12/4=13/4$, so the operator estimate has Frobenius norm error at most $3\epsilon\sqrt{13/4}$. Since $\|Q_w\|_{\mathrm F}^2=2/3$, the estimated difference in mean squared projections for any unit probe pair has absolute error at most $\sqrt{13}\epsilon$.
+
+On the short-arc interval in the main text, take an independent copy $X'$ of $X$. Twice the signed $xy$ gap is the expectation of $(\sin(bX)-\sin(bX'))(\sin(aX)-\sin(aX'))$. The product is nonnegative and is strictly positive whenever $X\ne X'$, which has positive probability for a nonconstant $X$.
+
+Write $c_1,s_1$ for the cosine and sine of the first angle and $c_2,s_2$ for those of the second. For each pair the replay uses
+
+$$
+R=\begin{pmatrix}
+c_2 & s_2s_1 & s_2c_1\\
+0 & c_1 & -s_1\\
+-s_2 & c_2s_1 & c_2c_1
+\end{pmatrix}.
+$$
+
+The first-arm pairs $(c_1,s_1)$ in the four-phase example are $(1,0),(0,1),(-1,0),(0,-1)$ in order. The second arm has $s_2=0$ and the sequence $1,-1,1,-1$ for $c_2$. In the shared mean, rows separated by $\pi$ cancel terms involving $c_1,s_1$, and the remaining terms also average to zero. The product of the two arm means gives the independent mean and is the zero matrix. The probe in the table gives $50n^{\mathsf T}Rv=(18+32c_2)c_1+24(c_2-1)s_1$. For the radial probe, $n^{\mathsf T}Rv=c_1c_2$. Using $\cos^2\theta=(1+\cos2\theta)/2$ cancels the single-arm terms. The difference in mean squared radial projections is $\tfrac14\operatorname{Cov}(\cos(2aX),\cos(2bX))$, one quarter of the signed $zz$ gap at doubled real gains under the same law of $X$.
+
+The radial directions can also be rotated by fixed offsets. Take $v_\phi=R_x(-\phi)e_z$ and $n_\psi=R_y(\psi)e_z$, with $\phi,\psi\in\{0,\pi/4\}$. The signed projection is $\cos(aX_1-\phi)\cos(bX_2-\psi)$. Write $S_{ij}$ for the difference in mean squared projections at $\phi=i\pi/4$ and $\psi=j\pi/4$, where $i,j\in\{0,1\}$. At doubled angles the offset $0$ selects a cosine and the offset $\pi/4$ selects a sine. This gives
+
+$$
+d_{2,2}=4\bigl[(S_{00}-S_{11})+i(S_{01}+S_{10})\bigr].
+$$
+
+Use the four-factor acceptance law with the center label erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For this same normalized law the bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|>0.00867$ give $|d_{2,2}|>0.00866$. By the identity, the largest absolute difference among the four preset probes is at least $|d_{2,2}|/(8\sqrt2)$.
+
+For the unshifted radial probe, write $r_j=\operatorname{Re}m(j\omega)$. Both doubled-angle responses are $\cos(\omega X)$, so the shared-minus-independent gap is
+
+$$
+S_{00}=\frac14\operatorname{Var}(\cos(\omega X))
+=\frac{1+r_2-2r_1^2}{8}.
+$$
+
+The bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|\le0.00869$ give $0.12391374<S_{00}<0.1260863$. For the same normalized law, the chapter gives $0.74799<L<0.74801$ for the orthogonal-loop mean $L=(3-4r_1+r_2)/4$. Substituting into $S_{00}=L/2-1/4+r_1/2-r_1^2/4$ gives $0.1239949994<S_{00}<0.1240050006$.
+
+The Fourier support at frequency zero, which supplies the acceptance normalization, excludes $\log 2$, as does the support at $\omega$. Omitting just the $\log 2$ term from the explicit formula with the denominator held fixed changes only $r_2$. The full $S_{00}$ minus the value with that term omitted is half the prime-2 contribution to $L$, between $-0.001005$ and $-0.000995$. The radial interval uses only real parts. Other offsets can involve imaginary parts. Independent enclosures from the finite zero sum and the prime-power formula, each of width at most $10^{-5}$ for both components of $d_{2,2}$, still require rigorous bounds on the pole, gamma, and truncation errors with the same normalization. [Four-factor acceptance and orthogonal-loop bounds](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+Reverse the rotations while keeping each record's two angles fixed. With $J=\operatorname{diag}(-1,-1,1)$, we have $J R_x^{\mathsf T}J=R_x$ and $J R_y^{\mathsf T}J=R_y$ at every angle. The reversed rotation is therefore $JR^{\mathsf T}J$. Its difference in mean squared projections for $n,v$ equals the forward difference for analyzer $Jv$ and source $Jn$. Agreement across the full family of probes is invariant under reversal. The difference for a fixed probe can change.
+
+For example, give $X=\pm1$ equal weights, use gain $\delta=\arctan(3/4)$ on both arms, and fix source $e_y$. Write $\sigma_1,\sigma_2$ for the two signs. The forward output is $(9\sigma_1\sigma_2/25,4/5,12\sigma_1/25)$, and the reversed output is $(0,4/5,3\sigma_1/5)$. Along $n=(e_x+e_y)/\sqrt2$, the forward mean squared projections are $841/1250$ under sharing and $481/1250$ under independent redraws, with difference $36/125$. The reversed output depends only on the first-arm marginal and both means along this direction are $8/25$.
+
+If implementation is restricted to Hurwitz conjugations in a fixed Hopf frame, a trace obstruction rules out these pairs of phases on each arm. The three-dimensional conjugations from the twenty-four Hurwitz units are the identity, coordinate half-turns and one-third turns about body diagonals, with traces $3,-1,0$. The two branches on each arm differ by $2\delta$, so their relative matrix has trace $1+2\cos(2\delta)=39/25$. Common pre- and post-rotations of an arm only conjugate the relative matrix and preserve its trace. [Bilateral Hurwitz gate words](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+**A finite-window bound attained on two points.** Let $p_i>0$ be the probability of $x_i$ in a finite window and put $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$. The shared-minus-independent gap is
+
+$$
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]
+=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+$$
+
+Since $f_{ij}\in[0,1]$, the absolute gap is at most $1-\sum_i p_i^2$. Every positive-weight window on two points $x_1<x_2$ can attain this bound. Choose $a=\pi/[2(x_2-x_1)]$, $b=2a$, $u=(0,1,1)/\sqrt2$, $v=R_x(-ax_1)u$ and $n=R_y(bx_1)u$. After canceling the first phase offsets, the signed readings have rows $(1,0)$ and $(0,-1)$. The mean squared projection is $1$ under sharing and $p_1^2+p_2^2$ under independent redraws. The signed means for this probe both equal $p_1-p_2$.
+
+**Projective readout of half-turns.** Give the two phases equal weight and conjugate first by the rational unit quaternion $1$ or $i$, then by $1$ or $j$. With source $v=e_z$, the pairs $(1,1),(1,j),(i,1),(i,j)$ give $e_z,-e_z,-e_z,e_z$, respectively. Sharing selects the first and last pairs, while independent redraws weight all four equally. The signed $z$ component therefore has mean $1$ under sharing and $0$ under independent redraws. The pure imaginary quaternions $k,-k$ represent the two directed Hopf outputs. The nonzero integer factors $1,-1$ give $1k=(-1)(-k)$, so the outputs define the same line under $\operatorname{RayEquiv}$. For this source, any fixed analyzer $n$ gives the same squared projection $(n^{\mathsf T}e_z)^2$ for all four pairs. [Signed integer ray equivalence in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/omega-math/en/ch03-canonical-ternion-manifold.md#thm-ch03-quaternion-norm-and-heap-laws)
+
+In a second setting, change both the source and the analyzer to $v=n=(e_x+e_y)/\sqrt2$. In the same pair order, the outputs are $v,w,-w,-v$, where $w=(-e_x+e_y)/\sqrt2$ is orthogonal to $v$. The signed projections are $1,0,0,-1$, so the mean squared projections are $1$ under sharing and $1/2$ under independent redraws.
+
+### Energy-gap powers and means for a filled band {#ou-appa-filled-band-gap-power}
+
+`MODEL` Consider a stationary, translation-invariant, gauge-invariant quasifree gas of spinless fermions on the line. At zero temperature the unit momentum band $[0,1]$ is full and the exterior is empty. Fix the momentum, energy, and time units, use the spatial Fourier convention $e^{2\pi i p x}$, and set $\hbar=1$. With standard connected density coupling, the normalized responses at transfers $+q$ and $-q$ ($0<q\le1$) are the laws of the energy gaps $G_{\pm q}(P)=E(P\pm q)-E(P)$. The initial momentum $P$ is uniform on $[1-q,1]$ and $[0,q]$, respectively. These are the intervals on which the transfer takes an occupied momentum to an empty one, up to endpoints of measure zero.
+
+`ARGUED` The powers $|\mathbb E e^{isG_{\pm q}}|^2$ can agree at every real delay even under the constraints $E\in C^2(\mathbb R)$, $1\le E''\le3$, and $E(0)=E(1)$. Set $f(p)=[p(1-p)]^3$ on $[0,1]$, extend it by $f(p+1)=-f(p)$, and take $E_\pm(p)=(p-1/2)^2\pm f(p)$. At every integer, $f$ and its first two derivatives vanish. On the unit band, $u=p(1-p)\in[0,1/4]$ gives $f''=6u(1-5u)\in[-3/8,3/10]$. The extension thus satisfies $|f''|\le3/8$, and both dispersions meet the stated constraints.
+
+The function $f$ is odd about each integer. For positive transfer, reflecting the initial interval by $p\mapsto 2-q-p$ preserves $f(p+q)-f(p)$, and the two quadratic gaps at reflected points sum to $2q$. For negative transfer, reflection by $p\mapsto q-p$ preserves $f(p-q)-f(p)$ and again makes the quadratic gaps sum to $2q$. Both reflections preserve the uniform law. For either transfer sign, the gap for $E_-$ therefore has the law of $2q$ minus the gap for $E_+$. Reflection conjugates the characteristic function and multiplies it by $e^{2isq}$, so the powers agree pointwise.
+
+One calibrated mean reading distinguishes this pair. At positive transfer $q=1/2$, the quadratic mean gap is $1/2$, and $\int_0^1 p^3(1-p)^3\,dp=1/140$. By the antiperiodic extension and symmetry about the band's midpoint, $\mathbb E[f(P+1/2)-f(P)]=-4\int_{1/2}^1 f(p)\,dp=-1/70$. The respective mean gaps are $17/35$ and $18/35$. With absolute error strictly below $1/70$, the two reports lie on opposite sides of the threshold $1/2$. [Original filled-band calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
 ## Bond Currents and Flux Recovery in the Nineteen-Site Gaussian Shell {#sec-ou-appa-shell-flux-current}
 

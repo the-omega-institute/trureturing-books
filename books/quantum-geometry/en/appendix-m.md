@@ -24,7 +24,7 @@ $$
 =O_{\epsilon,\eta}\bigl(N^{-\epsilon/3}(1+|t|)^\eta\bigr).
 $$
 
-By Eq. (2.7) of that paper, the critical-line Mellin transform of $x^{-\epsilon}f_{2\epsilon,N}$ is the finite sum times $-\zeta(s_-)/s_-$. The reflection estimate and the Lindelöf bound under RH give $\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$. Since $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$, the transform differs from its pointwise limit by $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$. Choose $2\eta<1/2-\epsilon$ so the square is integrable in $t$, including at $\epsilon=1/4$. Each weighted finite sum is $O(x^{-\epsilon})$ near zero and $O(x^{-1-\epsilon})$ at infinity. These bounds give both absolute convergence and square integrability for the Mellin–Plancherel identity above. The identity transfers the $L^2$ Cauchy property back to physical space, where the pointwise limit identifies the $L^2$ limit. Consequently
+By Eq. (2.7) of that paper, the critical-line Mellin transform of $x^{-\epsilon}f_{2\epsilon,N}$ is the finite sum times $-\zeta(s_-)/s_-$. The Lindelöf bound that follows from the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), combined with the reflection estimate, gives $\lvert\zeta(s_-)\rvert\ll_{\epsilon,\eta}(1+|t|)^{\epsilon+\eta}$. Since $\lvert s_-\rvert^{-1}\ll(1+|t|)^{-1}$, the transform differs from its pointwise limit by $O_{\epsilon,\eta}(N^{-\epsilon/3}(1+|t|)^{-1+\epsilon+2\eta})$. Choose $2\eta<1/2-\epsilon$ so the square is integrable in $t$, including at $\epsilon=1/4$. Each weighted finite sum is $O(x^{-\epsilon})$ near zero and $O(x^{-1-\epsilon})$ at infinity. These bounds give both absolute convergence and square integrability for the Mellin–Plancherel identity above. The identity transfers the $L^2$ Cauchy property back to physical space, where the pointwise limit identifies the $L^2$ limit. Consequently
 
 $$
 \|x^{-\epsilon}(f_{2\epsilon,N}-f_{2\epsilon})\|_2
@@ -34,7 +34,17 @@ $$
 
 Multiplication by $x^\epsilon$ can only decrease the norm on $(0,1]$. On $(1,\infty)$ the unweighted tail is bounded by $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$. At $\epsilon=1/4$ the norm error is $O(N^{-1/12})$. The constants here may depend on the fixed damping parameter. [Báez–Duarte, §2, Lemma 2.1 and Eq. (2.7)](https://arxiv.org/abs/math/0202141v2)
 
-**Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. Under RH the paired Hadamard product for $\Xi$ is $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
+**First-order Riesz weights.** In the same finite dilation space, give term $a$ the weight $1-a/X$. Let $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$. Fix $0<\epsilon<1/2$, $0<b<\epsilon$, and $\delta>0$. The contour estimate gives a single $C>0$ such that for every real $X\ge1$ and $t$,
+
+$$
+|S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
+$$
+
+The shifted contour stops at real part $-b$, so the reciprocal zeta factor is evaluated at real part at least $1/2+\epsilon-b$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives nonvanishing at each point in this half-plane where zeta is analytic. The reciprocal extends analytically through the zeta pole. The shift crosses only the pole of the Perron kernel at the contour variable $z=0$. [Main repository formalization](https://github.com/the-omega-institute/trureturing/issues/36666)
+
+For fixed $0<\epsilon\le1/4$, take $\delta=1/16$ and use the right-line zeta growth bound with exponent $1/16$ at large heights. Continuity covers the remaining compact segment. Reflection and $|s_-|\ge(1+|t|)/5$ bound the squared error after multiplication by $\zeta(s_-)/s_-$ by $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$. Integration gives $O_{\epsilon,b}(X^{-2b})$. This is a written derivation. Connecting the full estimate, the Mellin identity for the finite weighted synthesis, and half-line convergence in Lean remains open. The constants may depend on $\epsilon$ and $b$. The subsequent limit as $\epsilon$ tends to zero uses separate control of the limiting zeta quotient. [Right-line zeta growth](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+
+**Poisson energy as the damping vanishes.** Put $s_0=1/2+it$ and write $\xi(s)=A(s)\zeta(s)$, where $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Set $\Xi(z)=\xi(1/2+iz)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) places all zeros of $\Xi$ on the real axis. Pairing opposite zeros gives the Hadamard product $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$, with distinct positive zero ordinates $\gamma$ and analytic multiplicities $m_\gamma$. The product converges locally uniformly because $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$. The quotient
 
 $$
 B_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
@@ -58,7 +68,7 @@ $$
 
 The last equality expands $\zeta(s)$ and $A(s)$ at $s=1$ and uses $\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\mathrm E}-2\log2$, with Euler's constant $\gamma_{\mathrm E}$.
 
-**The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ under RH. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
+**The unweighted error records multiplicity.** The finite unweighted Mellin transform uses $\sum_{a\le N}\mu(a)a^{-s_0-2\epsilon}$, which converges pointwise to $1/\zeta(s_0+2\epsilon)$ by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) and the convergence criterion for the Möbius Dirichlet series in $\Re s>1/2$. Fixed-damping $L^2$ convergence identifies the unweighted error transform as $(1-\zeta(s_0)/\zeta(s_0+2\epsilon))/s_0$. Completion writes the zeta ratio as $\overline{B_\epsilon(t+i\epsilon)}A(s_0+2\epsilon)/A(s_0)$. For small $\epsilon$, the same logarithmic derivative estimate bounds the norm error of removing the $A$ ratio by $O(\epsilon)$.
 
 Let $\mathcal Z$ be the set of distinct signed zero ordinates and put $c_m=\binom{2m}{m}/4^m$. Apply the Poisson formula to $B_\epsilon(\,\cdot+i\epsilon)$ and use the paired product for its squared modulus. This gives
 
@@ -84,6 +94,143 @@ $$
 $$
 
 The ratio of the unweighted to weighted leading coefficients is the average of $1-c_{m_\gamma}$ with weights proportional to $m_\gamma/(\gamma^2+1/4)$. Since $c_1=1/2$ and $c_m$ strictly decreases, the ratio is at least $1/2$, with equality exactly when all nontrivial zeros are simple. The truncation rate and the two small-damping coefficients are manual derivations. [Derivation and review record](https://github.com/the-omega-institute/trureturing-books/issues/4665)
+
+**Continuous weights and recovery by multiplicity.** Vary the weight continuously between the two endpoints. For $k\in[0,1]$ put $\beta=1-k$ and consider the squared error of $x^{-\beta\epsilon}f_{2\epsilon}+\chi$. The critical-line Mellin transform of the finite synthesis uses $s_0-\beta\epsilon$, and its Möbius sum converges to $1/\zeta(s_0+(2-\beta)\epsilon)$. On $(0,1]$, multiplication by $x^{k\epsilon}$ preserves the fixed-damping tail bound. On $(1,\infty)$ absolute summation gives a bound of order $x^{-1-\beta\epsilon}N^{-2\epsilon}$. The transform of the $L^2$ limit is therefore
+
+$$
+\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
+{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
+$$
+
+The completed zeta ratio is $\overline{B_\epsilon(t+ik\epsilon)}$. Both horizontal shifts have length at most $2\epsilon$. The fixed-strip logarithmic derivative estimate is uniform in $k$ and gives an $O(\epsilon)$ norm correction. The Mellin norm uses $a=1/2$. For any fixed $a>0$, let $S_1=\sum_\gamma m_\gamma P_a(\gamma)$. The first term of the Poisson identity is $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$ uniformly in $k$.
+
+The factor at $\gamma$ in the squared-modulus product is
+$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$.
+Set $t=\gamma+(1+k)\epsilon u$ and put
+
+$$
+r=\frac{4k}{(1+k)^2},\qquad
+F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
+G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du .
+$$
+
+The individual limits are uniform in $k$ because the loss in the scaled coordinate is bounded by $m_\gamma/(1+u^2)$. The overlaps for a finite set of distinct zeros remain $O(\epsilon^3)$. Poisson convolution bounds the remaining loss integral divided by $\epsilon$ by $4\pi k/(1+k)$ times $\sum_{\rm tail}m_\gamma P_{a+(1+k)\epsilon}(\gamma)$, a uniformly summable tail. Thus at $a=1/2$ we have, uniformly over $k\in[0,1]$,
+
+$$
+\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
+=\epsilon C(k)+o(\epsilon),\qquad
+C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
+$$
+
+The value $C(0)$ gives $S_1$. The map $k\mapsto r$ is a strictly increasing bijection on $[0,1]$, so the full curve gives $G$. Substituting $y=r/(1+u^2)$ on the positive half-axis gives the Abel integral
+
+$$
+\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
+\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
+=\pi\int_0^z F(y)y^{-3/2}\,dy .
+$$
+
+For the second identity, interchange the two integrations and use $\mathrm B(1/2,1/2)=\pi$. Integrability follows from $0\le F(y)\le S_1y$. Differentiation recovers $F(z)$ for $0<z<1$, and continuity gives $F(1)$. If $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$, the coefficients of $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ give the Poisson weight for each multiplicity.
+
+**Error amplification in the inverse.** Apply the observation law to nonnegative multiplicity weights. For an integer $n\ge2$, set $\lambda=2/n$ and give both distributions a common mass $1-\lambda$ at $m=1$. Place the remaining mass $\lambda$ at $m=1+J$, where $J$ is binomial with parameters $(n,1/2)$. The first distribution conditions on odd $J$ and the second on even $J$. The binomial identities give $\mathbb E J=n/2$ under each condition, so both distributions have total mass one and first moment two. Their parity parts have disjoint support, giving first-moment weighted distance $2+4/n$. In the generating functions with $z=1-y$, the difference comes from $z(1-z)^n$, so
+
+$$
+F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n.
+$$
+
+Write $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$. Substituting $y=r/(1+u^2)$ gives the $G$ difference $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$. The beta integral gives $I_{n+1}/I_n=1-1/(2n)$. For $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$, the unweighted endpoint is exactly
+
+$$
+\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
+\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
+$$
+
+Set $x=n(1-r)$. Using $1+k=2/(1+\sqrt{1-r})$, for $x\in[0,n]$ we get
+
+$$
+\frac{\Delta_n(k)}{\Delta_n(1)}
+=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
+\le (1+2x)e^{-x}\le 2/\sqrt e.
+$$
+
+At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed. [Manual derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+
+**Recovering ordinates by varying the Poisson scale.** The Mellin norm above uses $a=1/2$. If the boundary coefficient $C_a(0)$ is available at varying scales, then $C_a(0)/(8a)=T(a^2)$, where
+
+$$
+u_\gamma=\gamma^{-2},\qquad
+\nu=\sum_{\gamma>0}m_\gamma u_\gamma\delta_{u_\gamma},
+\qquad T(x)=\int\frac{d\nu(u)}{1+xu}.
+$$
+
+Pairing signed ordinates leaves the sum over positive ordinates. They are bounded away from zero, and $\sum_{\gamma>0}m_\gamma u_\gamma<\infty$, so $\nu$ is a finite measure supported on $[0,R]$ for $R=\sup_\gamma u_\gamma$. The integral is analytic on $\mathbb C\setminus(-\infty,-1/R]$. Exact readings on any open interval of positive scales determine $T$ by the identity theorem. The Taylor coefficients at zero, $(-1)^j\int u^j\,d\nu$, determine the measure by polynomial approximation of continuous functions on $[0,R]$. Each nonzero atom gives the ordinate $u^{-1/2}$ and multiplicity $\nu(\{u\})/u$.
+
+Finite readings can agree exactly. For $d$ distinct positive rational squared scales $x_i$, take $d+3$ distinct positive rational nodes $u_j$ and form
+
+$$
+D(x)=\frac{x\prod_{i=1}^{d}(x-x_i)}{\prod_{j=1}^{d+3}(1+xu_j)}
+=\sum_{j=1}^{d+3}\frac{c_j}{1+xu_j}.
+$$
+
+Evaluating the partial fraction coefficients at $-1/u_j$ gives nonzero rational $c_j$ whose signs alternate with the ordered nodes. Since $D(0)=0$ and $xD(x)\to0$, we have $\sum_jc_j=0$ and $\sum_jc_j/u_j=0$. Multiply $|c_j|/u_j$ by a common denominator to get integer multiplicities on the distinct ordinates in the two sign groups. The spectra agree in total count, in the mass of $\nu$, and at all specified readings. The node count is sharp. With nonzero differences at $q$ nodes, equality of counts gives a common numerator of degree at most $q-2$. Equal mass and the $d$ positive scales give $d+1$ distinct roots, so $q\ge d+3$.
+
+**Stability across all Poisson scales.** For $A>0$ use equally spaced nodes $u_j=A(1+j/n)$. Assign integer multiplicities $\binom nj$, separate the even and odd $j$, and divide both spectra's readings by their common positive count $2^{n-1}$. Each normalized $\nu$ has mass $3A/2$. Their supports are disjoint, so the difference has total variation norm $3A$. Put $h=A/n$. The $n$th finite difference of $1/(1+xu)$ and the identity $u/(1+xu)=(1-1/(1+xu))/x$ give
+
+$$
+|\Delta T(x)|=\frac{2^{1-n}n!h^n x^{n-1}}{\prod_{j=0}^n(1+xu_j)}
+\qquad (x>0).
+$$
+
+The difference at $x=0$ is zero for $n\ge2$. Put $t=Ax$, $v=t/n$, and $c_j=1+j/n$. Extract $t^{n+1}\prod_jc_j$ from the denominator. The reciprocal of the remaining factor is $\prod_j(1+(nv c_j)^{-1})^{-1}$, which tends to $e^{-(\log2)/v}$ locally uniformly for $v>0$ by the logarithmic expansion and $n^{-1}\sum_j c_j^{-1}\to\log2$. The extracted coefficient in the transfer difference is $2^{1-n}A/\binom{2n}{n}$ times $t^{-2}$. Multiplication by $8\sqrt{x}$ gives the Poisson energy difference per positive ordinate counted with multiplicity. The two maxima arise from $v^{-p}e^{-(\log2)/v}$ with $p=2$ and $p=3/2$. The large-$v$ tail is bounded by $v^{-p}$. For small $v$, use $c_j\le2$ and the degree-three binomial term in the denominator to bound the profile by $O(v^{3-p})$. The maxima therefore converge to the corresponding values at $v=\log2/p$, giving
+
+$$
+\begin{aligned}
+\sup_{x\ge0}|\Delta T(x)|
+&\sim\frac{8A\sqrt\pi}{e^2(\log2)^2}\,8^{-n}n^{-3/2},\\
+\sup_{a>0}|\Delta C_a(0)|
+&\sim16\sqrt{\pi A}\left(\frac{3}{2e\log2}\right)^{3/2}8^{-n}n^{-1}.
+\end{aligned}
+$$
+
+The two finite spectra measure inverse error in total variation for the boundary observation law. The reconstruction and asymptotics are manual derivations. [Derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293075249)
+
+**Minimal finite sampling and transport distance.** With total count and reciprocal-square mass known, $2m-2$ distinct positive real scales suffice to identify spectra with at most $m$ distinct positive ordinates each. A difference has at most $2m$ active nodes, while a nonzero numerator with the required roots needs $2m+1$. For $m\ge2$, at any $2m-3$ distinct positive rational squared scales the alternating construction gives two spectra of exactly $m$ nodes each. For $m=1$, a nonempty spectrum has a single $u$ equal to mass divided by count.
+
+For the even and odd grid spectra, the absolute cumulative difference of the count probabilities between $u_k$ and $u_{k+1}$ is $2^{1-n}\binom{n-1}{k}$. For the two $\nu$ measures divided by their mass $3A/2$, the corresponding difference is $\tfrac23\,2^{1-n}[\binom{n-1}{k}+\binom{n-2}{k-1}]$, with negative lower indices giving zero. Both follow from alternating binomial sums, and each sums to one over $k$. In one dimension $W_1$ is the integral of the absolute cumulative difference, so both pairs of probability measures have $W_1=A/n$. The error over all scales decreases as $8^{-n}$ times a power of $n$. Thus on these normalized spectra with growing size, no positive-exponent Hölder bound can hold with a constant independent of size. [Sampling threshold and transport verification](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293207509)
+
+**The logarithmic modulus on a fixed interval of scales.** Let two normalized spectra be supported on $[0,R]$, with uniform error $\delta$ between their $T$ readings on a fixed positive interval. Choose a closed subinterval $x=x_0+ht$, $-1\le t\le1$, and shrink $h$ so $r=hR/(1+x_0R)<1/3$. Multiply the difference of the measures by $(1+x_0u)^{-1}$ and push it forward by $v=hu/(1+x_0u)$ to obtain $\eta$ on $[0,r]$. The readout is $\sum_{j\ge0}(-t)^jm_j$, where $m_j=\int v^j\,d\eta$. The geometric tail after degree $M$ is $O(r^M)$. Each Chebyshev coefficient on $[-1,1]$ is bounded by twice the supremum of the polynomial, and the Chebyshev recurrence bounds the monomial coefficient sum of its $j$th basis polynomial by $3^j$. Hence
+
+$$
+\max_{0\le j\le M}|m_j|\le C3^M(\delta+r^M).
+$$
+
+Take any 1-Lipschitz test function $f$ and use equal mass to set $f(0)=0$. The transformed function $g(v)=(1+x_0u(v))f(u(v))$ has uniform bounds on its size and Lipschitz constant, since $u(v)=v/(h-x_0v)$ has a denominator bounded away from zero on $[0,r]$. [Jackson approximation](https://doi.org/10.1090/S0002-9947-1912-1500930-2) gives a polynomial of degree at most $N$ with error $O(1/N)$. One construction convolves $g(r(1+\cos\theta)/2)$ with the normalized kernel $\bigl(\sin(m\theta/2)/\sin(\theta/2)\bigr)^4$. Before normalization its mass is $\Theta(m^3)$ and its first absolute moment is $O(m^2)$. The resulting even trigonometric polynomial has degree $2m-2$. After rescaling by $t=2v/r-1$, the preceding Chebyshev bound gives monomial coefficient sum at most $CL^N$ with $L=3(1+2/r)$.
+
+Integrating the polynomial against $\eta$ and adding the approximation error gives $C/N+CL^N3^M(\delta+r^M)$. Choose $M=kN$ with $L(3r)^k<1$, followed by $N=\lfloor\log(1/\delta)/(2\log(L3^k))\rfloor$. The two additional errors are bounded by $\sqrt\delta$ and an exponentially decaying quantity in $N$. [Kantorovich–Rubinstein duality](https://doi.org/10.1090/gsm/058) gives $W_1\le C/\log(1/\delta)$. At $\delta=0$, analytic uniqueness gives equality of the spectra. The odd and even integer spectra have exponentially small differences on the full scale axis, giving the matching logarithmic lower bound on every fixed positive interval. The bounds concern normalized spectra with unbounded size. [Derivation and review of the logarithmic modulus](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293339333)
+
+**Finite samples of the scale.** On the same subinterval take $d$ Chebyshev–Gauss nodes $t_i=\cos((2i+1)\pi/(2d))$ for $0\le i<d$. For $M<d$, the products of the truncated polynomial with the required Chebyshev basis functions have degrees at most $2d-2$, so the coefficients follow from discrete orthogonality. Each coefficient is bounded by twice the maximum node value in modulus, giving the same moment estimate. Impose $kN<d$ in the choice of $N$. The result is
+
+$$
+W_1\le C\left(\frac1d+\frac1{1+\log_+(1/\delta)}\right).
+$$
+
+At $\delta=0$ the second term is zero. For a small degree budget use $W_1\le R$. The squared scales can be replaced by distinct positive rationals within $e^{-cd}$ of the ideal scales. Each normalized transform is $R$-Lipschitz on the positive axis, so the additional pairwise error is at most $2Re^{-cd}$ and the bound keeps the same order.
+
+For any $d$ preassigned distinct positive rational squared scales, put $d+3$ equally spaced $u_j$ in $[A,2A]\subset[0,R]$. The partial-fraction construction gives two integer-multiplicity spectra that agree at all observations. After dividing by their common reciprocal-square mass, every transport between the two supports moves through at least one grid spacing $A/(d+2)$. Together with the logarithmic noise lower bound over all widths, this gives the sharp order for fixed sampling designs. [Finite-sampling derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293443137)
+
+**Sharp exponents with a fixed support bound.** Suppose two probability spectra are supported on a fixed $[A,R]\subset(0,\infty)$, each with at most $m\ge2$ positive ordinates and the same count invariant $\int u^{-1}\,d\nu$. Let $\delta$ be the maximum reading difference at $d=2m-2$ distinct positive squared scales. For sufficiently small differences and within-spectrum separation $\sigma$, the worst possible $W_1$ error has order
+
+$$
+\min\{\delta^{1/(2m-1)},\,\delta\sigma^{-(2m-2)}\}.
+$$
+
+The $q\le2m$ active nodes give a common denominator $Q(x)=\prod_j(1+xu_j)$. The equal count bounds the numerator degree by $q-2$, and equal mass supplies its value at zero. Interpolating with that value and the $d$ fixed readings bounds all numerator coefficients by $O(\delta)$. Since $Q(0)=1$ and all $u_j\le R$, the first $2m$ Taylor coefficients of the reading difference are also $O(\delta)$. These give the moment errors from degrees zero through $2m-1$.
+
+Smooth each 1-Lipschitz test function at scale $\eta$ by convolution. The error is $O(\eta)$ and its $j$th derivative is $O_j(\eta^{1-j})$. Newton interpolation at the active nodes and the divided-difference mean value theorem bound the resulting polynomial's monomial coefficient sum by $O(\eta^{-(q-2)})$. Hence $W_1\le C[\eta+\delta\eta^{-(2m-2)}]$. Take $\eta=\delta^{1/(2m-1)}$. With separation, at least two of any three active nodes have the same sign of the mass difference, so the span is at least $\sigma$. First divided differences are bounded by one, and each higher order in the recurrence costs at most $2/\sigma$. Interpolating the original test function gives $W_1\le C\delta\sigma^{-(2m-2)}$ even with arbitrarily small positive weights.
+
+For $n=2m-1$, put the binomial parity spectra at $u_j=U+(j-n/2)h$. Both have raw count $2^{n-1}$ and reciprocal-square mass $2^{n-1}U$. The finite difference formula gives $\Theta(h^n)$ at each fixed positive scale, and the cumulative mass formula gives $W_1=h$. This family attains the collision exponent.
+
+For joint control, put interleaved pairs $U+jS$ and $U+jS+\tau$ inside $[A,R]$ for $0\le j<m$. Choose $S$ of order $\max(\sigma,\delta^{1/n})$ with $S\ge\sigma$, and let $\tau$ be a sufficiently small constant times $\delta S^{-(n-1)}$. Use the partial fractions with numerator $x\prod_{i=1}^{d-1}(x-x_i)$. Each coefficient denominator contains one difference of order $\tau$ and all other differences are of order $S$. After normalization the last reading differs by $O(\tau S^{n-1})$ and the first $d-1$ readings agree. Every transport across the two supports moves at least $\tau$, giving the matching lower bound. Rational nodes and rational squared scales allow the weights to be cleared to integer multiplicities, with common count and mass within each pair. These error bounds are manual derivations. [Finite-spectrum stability and review](https://github.com/the-omega-institute/trureturing-books/issues/4698#issuecomment-7293706305)
 
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="Zero-Tail Balancing and Preservation of the First-Li Rate (Manual derivation)"}
 The upper tail can be removed exactly, but convergence to zero and a sharp rate require separate checks. Use the notation of [@prop-ch34-nyman-beurling-frozen-facts]. For $N\ge1$ and real coefficients $c=(c_1,\ldots,c_N)$, put

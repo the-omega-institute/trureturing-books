@@ -52,6 +52,88 @@ $$
 
 若乘过 $\pi$ 的每路读数还有至多 $\eta$ 的绝对误差，权重最大范数误差至多为 $G_m[\eta+D_m(H)]$。当 $G_4D_4>G_6D_6$ 时，两种保证在 $\eta_*=(G_4D_4-G_6D_6)/(G_6-G_4)$ 相交。低于 $\eta_*$ 时六次核的保证较紧，高于 $\eta_*$ 时四次核的保证较紧。取 $H=4096$ 时，$D_4\approx0.001780319$、$D_6\approx0.000001009$，且 $0.01115<\eta_*<0.01116$。交点比较的是这两项上界。
 
+<a id="ou-prime-two-short-arc-calibration"></a>
+
+**用素数二的窗心标定短弧（论证及区间证书）。**把[双侧素数幂热迹](ch03-s04-s04-prime-frequency-clock-filters.md)的高斯方差固定为 $v=192^{-2}$，窗心停在 $\log2$。已知两段正时长之和 $S=1/32$，设 $d=|a-b|$，无偏符号制备中两次异号的概率为 $\beta=(1-c)/2$。分别让直达与折路的增量平移同一热迹，记两个期望之差为 $D(t)$。增量律之差是 $\beta(U_S-U_d)$，这里 $U_r$ 在 $\pm r$ 等权。除以素数二的峰高 $H=(\log2)/\sqrt{4\pi v}$，读出 $M_0=D(\log2)/H$ 和 $M_2=[vD''(\log2)+D(\log2)]/H$。例如只取正侧的素数二峰，置 $y=d^2/v$、$Y=S^2/v=36$。高斯在偏移 $d$ 处给出因子 $e^{-y/2}$，经过算子 $v\partial_t^2+1$ 则给出 $ye^{-y/2}$。当 $\beta>0$ 时，第二项与第一项之比消去共同的制备概率，成为
+
+$$
+Q_0(y)=Y-\frac{Y-y}{1-e^{-(Y-y)/2}}.
+$$
+
+这个比值的斜率在 $1/2$ 与 $1$ 之间，因而可由它确定 $y$。加入其他所有素数幂与负镜像后，在整段 $0\le y<36$ 上，斜率的改变小于 $10^{-760}$。得到 $d$ 后，代回峰值便可恢复 $\beta$ 及无序的两腿时长；同号制备 $\beta=0$ 给出两个零读数。该斜率控制从比值恢复 $y$ 的误差。对仪器直接报告的误差，分母 $|M_0|$ 也很重要：当异号概率趋零，或一条腿的时长趋零时，$|M_0|$ 都会趋零。[全体素数幂的曲率界、退化制备与数值反演](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7284548887)
+
+仪器若只报告普通的平滑读数，可在 $\log2$ 和向右一个窗宽的 $\log2+\sqrt v$ 各测一次有符号差，归一化值记为 $m_0,m_1$。单个固定窗心的读数只是未知概率 $\beta$ 乘以一个连续函数，调整 $\beta$ 可以配平不同的时长分割。两处读数则足够：在 $\beta>0$ 时，$2(e^{1/2}m_1-m_0)/m_0$ 在整段 $0\le y<36$ 上严格递增，由这个比值恢复 $y$ 的增益小于 $3.00001$。例如 $y=1,\beta=1/2$ 与 $y=2,\beta\approx0.82436$ 可以在峰心精确同读，右移一个窗宽后的归一读数却相差约 $0.11682$。
+
+如果只知道总时长至多 $1/32$，还要多辨认一个未知量。在前两处窗心右侧再移一个窗宽，三个普通读数就足够。令 $y=(a-b)^2/v$、$Y=(a+b)^2/v$，制备在平方位移轴上由 $\beta(\delta_Y-\delta_y)$ 表示。两种制备若在三窗同读，它们的差至多支撑于四个点，总质量与三个读数均为零。对素数二的孤立峰，把四列取值化为 $1,x,x^2,\exp[(\operatorname{arcosh}x)^2/2]$，其中 $z$ 是待取值的平方位移，$x=\cosh\sqrt z$。末列的三阶导数严格为正。计入其余素数幂后，各阶初始 Wronskian 在整段上仍为正，四个不同位置的取值矩阵因而可逆。差测度只能为零，所以在 $\beta>0$ 时三个窗心决定无序双腿与异号概率。取 $(y,Y,\beta)=(1,9,1/2)$，可以找到另一组 $Y=16$ 的制备使前两窗精确同读，但第三窗的归一读数相差超过 $0.0848$。[四点可逆性的推导、最少窗心数与同报反例](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7284729743)
+
+对于三个未知参数 $(y,Y,\beta)$，两个固定标量窗读数在参数开集上是连续的。若它们联合单射，补一个恒零坐标就会给出三维开集到 $\mathbb R^3$ 的连续单射，但像落在平面内，与域不变性矛盾。三个精确普通读数正好达到下限。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，同一平滑读数可经 Guinand–Weil 显式公式写为实纵标的相位和以及极点、伽马项。这里的反演使用指定制备律。
+
+<a id="ou-prime-sarc-weak-ruler"></a>
+
+**素数窗中的弱标尺读数（手工推导）。** 取半径 $1/4$ 的太极 S 弧，令 $s\in[-\pi/4,\pi/4]$ 为从接点 $J$ 量起的带符号弧长。用同一切向坐标系，取非空闭区间 $I\subset(0,\pi/2)$ 内的有向标尺 $v_\theta=(\cos\theta,-\sin\theta)$。令 $p_\theta(s)=v_\theta\cdot(\gamma(s)-J)$，并将 $bp_\theta(s)$ 输入正文的素数平滑读数 $R_Q$，其中 $0<b\le4$，故输入在 $[-2,2]$ 内。取 $Q\ge4096$，包括 $Q=\infty$。观测报告为 $(T(s)/4,\lambda R_Q(bp_\theta(s)))$，其中 $\lambda>0$，两路的差分别按欧氏距离和绝对值测量，再取较大者。记 $G_Q(\lambda)$ 为报告差除以 $|s-t|$ 的下确界，两个候选可各自在 $I$ 内取角度。[太极 S 弧的标尺角度界](https://github.com/the-omega-institute/trureturing-books/blob/fb133afb1b4be34db2375829d30cd41afaf5649b/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+对于 $u\ge0$，置 $m(u)=\min_{\theta\in I}p_\theta(u)$。该最小值存在且为 $1$-Lipschitz，$m(u)\le u$，也有由几何标定给出的正比例下界。反射使切向不变、位置反号。选取使 $m(u)$ 最小的同一角度量一对镜像点，令
+$$
+M_Q=\inf_{0<u\le\pi/4}\frac{R_Q(bm(u))-R_Q(-bm(u))}{2u}.
+$$
+正文的割线界为 $[c,3c]$。记 $K=3cb$、$k=2/\pi$，则
+$$
+\frac{\lambda M_Q}{1+\lambda K/k}\le G_Q(\lambda)\le\lambda M_Q.
+$$
+上界来自镜像点。对异臂的两个候选，记弧长绝对值为 $u,v$、$w=(u+v)/2$ 和 $d=|u-v|/(u+v)$。由单调性，标尺差最小时两候选分别使用 $m(u)$ 和 $-m(v)$。两侧的得分增量各为 $K$-Lipschitz，把它们的自变量同时移到 $w$，总共至多改变 $K|u-v|$。所以按弧长差归一化后，标尺项至少为 $\lambda(M_Q-Kd)$，切向弦长项至少为 $kd$。取两者较大即得下界。同臂点由切向项单独保证至少 $k$。因 $M_Q\le K$，这也达到所求下界。因此 $G_Q(\lambda)/\lambda$ 随 $\lambda$ 减小趋于 $M_Q$。
+
+令 $\beta_Q=\sup_{[-2,2]}|R_Q'-R_\infty'|$。应用正文的谱尾估计，有 $\beta_Q=O(Q^{-2}\log Q)$。镜像割线的变化至多为 $b\beta_Q$。当 $\lambda K\le k$ 时，异臂点已给出不超过 $k$ 的下确界，同臂点只需满足上述切向界。任一异臂点对的输入差至多为 $b|s-t|$，所以 $|G_Q(\lambda)-G_\infty(\lambda)|\le\lambda b\beta_Q$。例如单调控制函数 $R(x)=x+x^3/6$ 的全窗平均斜率为 $5/3$。用 $b=1$ 和精确平衡的标尺时，决定 $M$ 的是接点附近斜率为 $1$ 的割线，因而 $M=2/\sqrt{\pi^2+4}$。经典 RH 为 $R_Q$ 的算术表达提供实际临界线零点。位置到时延的转换由仪器模型指定。[完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7297273860)
+
+<a id="ou-unequal-fold-clock-minimax"></a>
+
+**不等腿的相位与反演误差（手工推导）。** [同钟右角折线](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) 的短腿角为 $a,b$。取 $w=\cos a\cos b\in(0,1)$，以 $\tau=-\log w$ 为无量纲总钟时。两腿钟时之差的绝对值为 $\delta=|\log\cos a-\log\cos b|\in[0,\tau]$，端点 $\tau$ 对应退化的一腿。分别令 $p,r=\cos(a/2),\sin(a/2)$ 和 $q,s=\cos(b/2),\sin(b/2)$。取弯点 $i$，两端提升为 $z=p-rj$、$e=q+sk$，基底端点为 $A=H_i(z)$、$C=H_i(e)$。直接路线的末态为 $(1-CA)z/\sqrt{2(1+w)}$，折线末态为 $e$。由 $Az=zi$、$\bar e C=i\bar e$ 可得 $\bar e(1-CA)z=2(pq-rs i)$，所以相对相位幅度的正切为 $rs/(pq)$，镜像折线使相位反号。两条路线都以同一初始提升出发。
+
+写 $C_0=\operatorname{sech}(\tau/2)$。两种弯曲取向在同一登记标架中的对比为
+$$
+X(\delta)=\frac{\cos a+\cos b}{1+w}=C_0\cosh(\delta/2),
+\qquad Y_\pm(\delta)=\pm\sqrt{1-X(\delta)^2}.
+$$
+由 $X$ 可反演 $\delta$，确定无序腿时 $(\tau\pm\delta)/2$。正弦的符号辨认非退化折线的取向。折线与直达参考 $(1,0)$ 只在 $\delta=\tau$ 时同读。
+
+用正文的素数平滑得分 $F_Q(\delta)=R_Q(X(\delta))$，取 $Q\ge4096$ 或 $Q=\infty$，保留全谱归一化和共同割线界 $[c,3c]$。若报告的绝对误差不超过 $\epsilon$，则 $\delta$ 的最坏估计误差 $E_Q(\epsilon)$ 是可共用报告的两种 $\delta$ 的最大间距的一半。确切地说，取所有满足 $F_Q(t+h)-F_Q(t)\le2\epsilon$ 且 $0\le t\le t+h\le\tau$ 的点对，以其最大 $h/2$ 为误差。报告所容许区间的中点给出上界，两状态的得分中点给出下界。
+
+对固定 $\tau>0$ 且充分小的 $\epsilon$，最远的同报对可以从等分 $\delta=0$ 起取。两平方 sinc 窗给 $R_Q''$ 一个独立于 $Q$ 的绝对界，因为二阶导数的级数尾由 $|\gamma|^{-2}$ 控制。于是 $F_Q''(0)=C_0 R_Q'(C_0)/4>0$，在一个共同的零点邻域内 $F_Q$ 严格凸。相隔足够小的一对腿时，若起点在该邻域的前半段，凸性把最小得分差移到等分处。起点在其后时，$F_Q'\ge c X'$ 有共同正下界，故小间距的得分差至少是一次量，等分起点只给二次量。展开 $F_Q(h)-F_Q(0)=C_0 R_Q'(C_0)h^2/8+O_\tau(h^4)$，解出
+$$
+E_Q(\epsilon)=2\sqrt{\frac{\epsilon}{C_0 R_Q'(C_0)}}+O_\tau(\epsilon^{3/2}).
+$$
+这对 $Q\ge4096$ 一致。平方根放大出现在反演，前向读数的一阶差在等分点消失。
+
+当 $Q\ge2^{20}$ 时，整个 $F_Q$ 都严格凸。记内层三角窗宽为 $d_{\rm win}=6g$，$\rho_Q=1-Y/Q$。在 $0\le x\le1$，素数项为仿射函数，背景项的二阶导数由三角窗的二阶导数测度 $4/d_{\rm win}^2$ 的总变差与正文的 $|B|\le2$ 控制。对谱侧余项，二次求导后按正负零点计数分部求和。据此有
+$$
+\frac{\sup_{[0,1]}|R_Q''|}{c}
+\le \frac{16g}{A_2}+\frac{128(\log Q+1)}{g A_2\,\rho_Q^2 Q}<1.
+$$
+用 $0.0253<g<0.02535$、$A_2>0.49$、$Y<73$ 和 $\log(2^{20})+1<14.87$，在 $Q=2^{20}$ 处右侧小于 $0.975$。后项随 $Q$ 增大而递减。由于 $(X')^2/X''=(X^2-C_0^2)/X<1$，上式和 $R_Q'\ge c$ 给出严格凸性。对任意 $\epsilon\ge0$，最远可同报对从等分起取，故
+$$
+E_Q(\epsilon)=\operatorname{arcosh}\left(
+\frac{R_Q^{-1}(\min\{R_Q(1),R_Q(C_0)+2\epsilon\})}{C_0}
+\right).
+$$
+反函数取在 $[C_0,1]$ 对应的得分区间上。经典 RH 的冻结定理为素数窗提供临界线上的实际零点。球面、水平提升和位置量到时延的标定由实验模型给定。 [凸性界与完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297799161)
+
+<a id="ou-unequal-fold-clock-uncertainty"></a>
+
+**总钟时与素数得分同时有误差（手工推导）。** 沿用不等腿模型，现只知总钟时 $t\in[a,b]$，其中 $0\le a\le b<\infty$。总钟报告和素数得分 $R_Q(x)$ 的绝对误差分别至多为 $\eta,\epsilon$。对一份可行报告，把总钟区间截到 $[a,b]$ 得 $[l,u]$，把得分区间截到 $[R_Q(\operatorname{sech}(b/2)),R_Q(1)]$ 后反演得 $[x_-,x_+]$。由 $\cosh(\delta/2)=x\cosh(t/2)$，可行的 $\delta$ 区间为
+$$
+\left[2\operatorname{arcosh}\max\{1,x_-\cosh(l/2)\},\
+2\operatorname{arcosh}\bigl(x_+\cosh(u/2)\bigr)\right].
+$$
+乘积在该矩形上连续，遍历两角点之间的全部值。把乘积限制在 $[1,\infty)$ 给出实数 $\delta$，而 $x\le1$ 保证 $\delta\le t$。区间中点使这份报告的最坏误差最小。
+
+当 $Q\ge2^{20}$ 时，令 $A_\epsilon(x)=R_Q^{-1}(\min\{R_Q(1),R_Q(x)+2\epsilon\})$，并取 $t_*=\max\{a,b-2\eta\}$。全局最坏反演误差为
+$$
+E_Q(\eta,\epsilon)
+=\operatorname{arcosh}\!\left(\cosh(b/2)A_\epsilon(\operatorname{sech}(t_*/2))\right).
+$$
+最远同报对从总钟时 $t_*$ 的等分出发，另一候选取总钟时 $b$。两候选能共用报告，恰要求总钟间距至多为 $2\eta$，得分间距至多为 $2\epsilon$。固定较小不均衡量的候选后，提高另一候选的总钟时会增大其不均衡量，故取 $t_2=\min(b,t_1+2\eta)\ge t_1$ 和 $x_2=A_\epsilon(x_1)$。在尚未达到截顶处，上一段的导数界给出 $(\log R_Q')'$ 的绝对值小于 $1$，从而 $xA_\epsilon'(x)\le A_\epsilon(x)$。把 $x_1=\cosh(\delta_1/2)/\cosh(t_1/2)$ 代入 $\delta_2$ 的公式并求导，即得 $d\delta_2/d\delta_1\le1$。因此最大间距从 $\delta_1=0$ 起取。
+
+此时 $x_1=\operatorname{sech}(t_1/2)$。在 $t_2=t_1+2\eta$ 的区间，$A_\epsilon(x_1)\cosh(t_2/2)$ 随 $t_1$ 非减，因为 $x_1A_\epsilon'(x_1)/A_\epsilon(x_1)\le1$ 且 $\tanh(t_2/2)\ge\tanh(t_1/2)$。当 $t_2=b$ 时，乘积随 $t_1$ 非增，故最大值在 $t_1=t_*$ 取得。两组报告的逐项中点给出匹配的下界。若 $a<b$ 且误差趋零，风险平方的首项为 $2\eta\tanh(b/2)+4\epsilon/[C_b R_Q'(C_b)]$，其中 $C_b=\operatorname{sech}(b/2)$。总钟误差与得分误差都进入同一平方根反演。 [两项误差的完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298051663)
+
 **同一高度带上的矩形窗与三角窗（手工推导）。** 在固定的霍普夫标架中，把从极轴 $e_3$ 转到赤道点 $e_1$ 的四分之一大圆弧，与继续沿正交方向转到 $e_2$ 的折线相比。两个终点的极轴及其正交补投影权重都是 $(0,1)$。若仪器独立标定赤道方位 $\phi$ 的标称失谐为 $z_0=2\pi+4\phi$，两条路径便分别对应 $2\pi$ 与 $4\pi$。[第 3.1 节的冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 取 $H=2^{60}$、$c=3H/2$，在 $(H,2H]$ 上用矩形权 $w_B(t)=1$ 或三角权 $w_T(t)=2-4|t-c|/H$，带外权重为零。两者的高度积分均为 $H$。令 $z$ 为实际失谐，$x=\exp(\log 2+z/H)$。对正零点按重数相干加权，读出 $R_w(z)=-2\pi\,\Re(e^{-izc/H}\sum_{\gamma>0}m_\gamma w(\gamma)x^{1/2+i\gamma})/(H\log 2)$。这一有符号读数的中心相位参考跟随实际失谐。
@@ -157,6 +239,252 @@ $$
 $$
 
 计入两个次序及三个谐波的振幅，得到 $-4t^3x^5\cos(\tau t)$。要用有限个辅助零点估算修正项，还需控制零点和的尾部。若 $g(s)=e^{s/2}\sum_j\mu(j)f(js)$，则在其余弦变换中换元 $t=js$ 后，第 $j$ 项的频率为 $\gamma/j$。例如在上述平滑窗的低频方差项中，取第 $642$ 个正零点 $\gamma\approx991.374294$ 和 $j=2$，置 $u=(1-1/(2j)+i\gamma/j)/198$。单个均匀密度的因子 $\lvert(1-e^{-u})/u\rvert$ 约为 $0.75714$，大于 $1/3$。因此，要为这一截断给出一致精度，必须估计所有这些膨缩频率下的尾项。 [变频计算与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7268343021)
+
+### 完整素数尾项与预定成功的有理 Robin 证书 {#sec-ou-appc-robin-explicit-precision}
+
+**手工推导（`ARGUED`）。** 固定窗口估计控制选定的谱读数；本节改用完整素数尾项，回答另一项精度问题：对每个 $n>5040$，能否预先给出使现有有理判官成功的有限索引？答案是可以，且不限制素数秩或指数。记 $\sigma(n)=\sum_{d\mid n}d$，$\omega(n)$ 为不同素因子数，$\gamma$ 为欧拉常数，并定义
+
+$$
+\mu(n)=\gamma+\log\log\log n-\log(\sigma(n)/n),\qquad
+\Delta(n)=e^\gamma n\log\log n-\sigma(n).
+$$
+
+下文证明 $\mu(n)>1/(4000n)$、$\Delta(n)>1/4000$，并构造索引上界 $400000(n+1)^2$ 的成功证书。另给只依赖 $\omega(n)$ 上界的索引。这里的索引数有限，但不作实用运行时间估计。
+
+**来源与依赖。** 经典 RH 由 [Levent Alpöge 的冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供；经 [`RHSharpActualEnvelope.on_line`][ou-rh-line] 得实际零点实部均为 $1/2$。它在下文三处使用：已有 `effective_robin_margin` 的全域正性用于极小值的取得；大素数带的 Abel／根估计用于统一算术储备；`actual_weighted_tail_lower` 用于完整带权尾项的下界。[第 22 章的全秩接口](https://github.com/the-omega-institute/trureturing-books/blob/cc677c03d6ede9b1c446fd12213a074834accbc6/books/quantum-geometry/zh/ch22-s04-critical-line-and-rh.md#thm-robin-of-rh) 已给原 Robin 不等式；本节增加预定成功精度，不重复证明 RH。冻结 RH 与有效 Robin 声明的公理记录为 `{Classical.choice, Quot.sound, propext}`；以下扰动和成功索引是额外书面数学，不是新的冻结定理或 `axioms=[]` 证明。
+
+**1. 从原证明提取两项统一储备。** 对 $z\ge100$ 置
+
+$$
+\begin{aligned}
+D(z)&=\sqrt z\log z,&P_z&=\{p\text{ prime}:p\le z,\ p^2>2z\},\\
+w_p&=\frac{p-2}{2(p-1)p^2},&B(z)&=D(z)\sum_{p\in P_z}w_p,\\
+A(z)&=\frac1{20}\left(1+\frac1{\log z}\right)+\frac2{\sqrt z},&
+C(z)&=\frac{1+1/\log z}{8z\sqrt z}.
+\end{aligned}
+$$
+
+[`EffectivePrimeBandCertificates.interval_certificate`][ou-band] 的五个闭区间使用下列 $(L,U,r,\ell;P)$。每行 $P\subseteq P_z$、$r\le\sqrt z$、$\ell\le\log z$，未列素数的权重非负：
+
+- $(100,144,10,115129/25000;\ \{17,19,23,29,31,37,41,43\})$；
+- $(144,264,12,24849/5000;\ \{23,29,31,37,41,43,47,53,59,61,67,71,73\})$；
+- $(264,800,16,557593/100000;\ \{41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137\})$；
+- $(800,2000,28,33423/5000;\ \{67,71,73,79,83,89,97,101,103,107\})$；
+- $(2000,10000,44,760089/100000;\ \{149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277\})$。
+
+每行均有 $r^2\le L$，且对所列素数 $p$ 有 $p\le L$、$2U<p^2$。相应对数下界由源文件的八项 atanh 证书给出。精确有理减法得到
+
+$$
+r\ell\sum_{p\in P}w_p-\left[\frac1{20}(1+1/\ell)+\frac2r+
+\frac{1+1/\ell}{8Lr}\right]>\frac1{1000}.
+$$
+
+故保留 `interval_certificate` 证明中的差值即可覆盖 $100\le z\le10000$。对 $z\ge10000$，[`RobinEffectiveLargeBand`][ou-large] 的 `normalized_square_band` 与 $w_p\ge(49/100)p^{-2}$ 给出 $B(z)\ge17692481023/192060000000$。其 `cutoff_geometry` 给 $\log z\ge9$、$\sqrt z\ge100$，于是
+
+$$
+B(z)-A(z)-C(z)\ge\frac{17692481023}{192060000000}
+-\left[\frac1{20}\frac{10}{9}+\frac2{100}+\frac{10/9}{8\cdot10000\cdot100}\right]
+=\frac{265104529}{16005000000}>\frac1{1000}.
+$$
+
+这沿用实际的 $10000$ 截断以及 `RobinEffectiveAbel` 的 $j=2,4,6,10$ 带权修正；没有把仅保证正性的定理改读成定量声明。
+
+第二项储备是
+
+$$
+n>5040,\quad \log n\le101\quad\Longrightarrow\quad\mu(n)>1/4000.
+$$
+
+先在已有至多八素因子的证明中保留 $\sigma(n)/n<(89/50)\log\log n$。[`FewDistinctPrimes`][ou-few] 的正规形表在十二段上给 $\sigma(m)/m\le K/100$，各段下端的 $\log\log$ 下界为 $\ell$，并且 $K/100\le(89/50)\ell$。这十二对 $(K,\ell)$ 是
+
+$$
+\begin{gathered}
+(381,1071/500),(395,111/50),(411,1157/500),(425,2389/1000),\\
+(436,2451/1000),(452,2541/1000),(471,53/20),(490,1379/500),\\
+(513,577/200),(530,149/50),(549,386/125),(568,639/200).
+\end{gathered}
+$$
+
+它们依次覆盖下端 $5040,10080,25200,55440,110880,332640,1441440,7207200,61261200,367567200,3491888400,41902660800$ 至 $10^{12}$ 的原有正规形区间。$m\ge10^{12}$ 的饱和分支使用 $(K,\ell)=(585,3317/1000)$。正规形满足 $m\le n$ 且除数比不减，故此界传回原整数。若 $m\le5040$、$n\ge6000$，使用 $403/105<(89/50)(54/25)$。若 $5040<n<6000$ 且存在 $p\ge13$，原证明分离 $p^a$ 与小于 $462$ 的互素余因子，得到 $\sigma(n)/n\le169/48<(89/50)(1071/500)$。
+
+剩余的 $11$-光滑分支由 [`ElevenSmooth.finish`][ou-eleven] 的七行给出：$(K,\ell)=(375,1071/500),(387,111/50),(406,229/100),(419,1179/500),(426,121/50),(440,62/25),(455,259/100)$，下端依次为 $5040,10000,20000,40000,80000,160000,640000$；从 $4194304$ 起用 $77/16<(89/50)(271/100)$。指数 $v_{11}=0$ 时，[`SevenSmooth`][ou-seven] 在 $[5040,10000)$、$[10000,20000)$、$[20000,131072)$ 的除数比上界分别为 $381/100,197/50,407/100$，配对的严格对数下界分别为 $1071/500,111/50,229/100$；最后的饱和分支从 $131072$ 起用 $35/8<(89/50)(123/50)$。这里第二坐标表示原有严格对数下界；每一行均在替换 $e^\gamma$ 之前已经成立。
+
+由源文件的 $\gamma>5772155/10000000$ 和指数级数前六项，$e^\gamma>1781/1000$。所以整个至多八素因子域满足
+
+$$
+\mu(n)>\log(1781/1780)\ge1/1781>1/4000,
+$$
+
+其中 $\log(1+t)\ge t/(1+t)$。系数 $89/50$ 在这里仅用于有限底座；全秩目标仍是 $e^\gamma$。[第 22 章的 Gronwall 下包络](https://github.com/the-omega-institute/trureturing-books/blob/cc677c03d6ede9b1c446fd12213a074834accbc6/books/quantum-geometry/zh/ch22-s04-critical-line-and-rh.md#rem-robin-criterion-literature) 说明任一固定较小系数都有任意大的违例：取 $\varepsilon>0$ 使 $(1-\varepsilon)e^\gamma>89/50$ 即可。
+
+全秩有限高度的其余部分来自 [`RobinRow01`][ou-row01] 和 [`EffectiveRobinTangentRows`][ou-rows]。记 $J_q(m)=W(m)-q\log m$、$W(m)=\log(\sigma(m)/m)$，阈值为 $\theta(H)=\gamma+\log\log H$。Row 01 的优化整数 $R=321253732800$、价格 $q_0=2565510579241/250000000000000$，满足 $\theta(H)-q_0H-J_{q_0}(R)>1/80$ 于 $22\le H\le36$。对 $q\ge q_0$，任一严格或最大优化端点 $E>5040$ 都整除 $R$。若其素因子数至少九，它恰好含 $R$ 的九个素因子，故 $223092870\mid E$；否则已由上段覆盖。九素因子时，$q\ge q_b$ 将迫使 $E\mid55440$ 而矛盾，这里 $q_b$ 是原边界价格。故 $q<q_b$，从而 $5040\mid E$，进而 $5354228880=\operatorname{lcm}(5040,223092870)\mid E$。因此 $22<\log E<36$，Row 01 的支撑线给 $\mu(E)>1/80$。
+
+[`ActualRobinInterval.optimizer_interval_transfer`][ou-interval] 的凹性不等式保留两个端点储备的最小值，包括端点重合与同时发生的素数层平局。其 `coverage_above_5040` 先覆盖 $n\le55440$；此段有至多八素因子。对 $55440<n\le R$，同价端点 $B\le n\le U$ 的价格若 $q\ge q_0$，使用刚得的端点界；若 $q<q_0$，交叉价格整除性给 $R\mid B$，结合 $B\le n\le R$ 得 $n=R$。这就把共同储备 $1/4000$ 传至全部 $5040<n\le R$，没有把正性转移偷换成定量转移。
+
+其余高度由三条支撑线覆盖：Row 01 覆盖 $[22,36]$，Row 02 覆盖 $[36,70]$，Row 03 覆盖 $[70,101]$。后两行价格分别为 $9793/2000000$、$54619/25000000$；原证明中的目标上界分别为 $2093793/1250000$、$233587/125000$。保留原有有理对数下界后，四个端点差值依次为
+
+$$
+22517/10000000,\quad11981/2000000,\quad21507/10000000,\quad214953/12500000,
+$$
+
+均大于 $1/4000$。$\theta$ 的凹性与优化目标的全整数支撑把端点最小值传至整个闭区间。又 $\log R>22$，所以 $n>R$ 时没有遗漏的低高度段。至此第二项储备的所有边界均已覆盖。
+
+**2. 扰动极小值确实取得。** 置 $c=1/4000$、$F(n)=\mu(n)-c/n$，定义域始终为整数 $n>5040$。假设某处 $F\le0$。若没有负值，一个等号见证已是全局极小值。若 $F(n_0)=a<0$，已有有效 Robin 定理给所有 $m>5040$ 的 $\mu(m)>0$，故当 $m>2c/(-a)$ 时 $F(m)>-c/m>a/2$。取含 $n_0$ 且越过此界的有限整数段，段内极小值也是全局极小值 $N$，并满足 $F(N)\le0$。上节的有限高度储备强迫 $H=\log N>101$。这个反证用的极小值不进入证书公式。
+
+**3. 新价格下的全正整数支撑。** 置
+
+$$
+\phi(h)=\gamma+\log\log h-ce^{-h},\qquad
+q=\phi'(H)=\frac1{H\log H}+ce^{-H}>0.
+$$
+
+在 $h>1$ 上 $\phi''(h)=-(\log h+1)/(h^2(\log h)^2)-ce^{-h}<0$。由 $F(N)\le F(m)$ 与严格切线不等式，所有 $m>5040$、$m\ne N$ 均有 $J_q(m)<J_q(N)$。这一步包含不同整数具有相同 $F$ 值的情形。
+
+令原边界优化整数 $B_0=55440$、价格 $q_b$；其全正整数支撑在 [`ActualBalancedExtremizer`][ou-minimum] 中实际使用。$e^{101}>101^3/6>55440$，故 $B_0<N$；而 $J_q(B_0)<J_q(N)$ 及 $J_{q_b}(N)\le J_{q_b}(B_0)$ 合起来给
+
+$$
+0<J_q(N)-J_q(B_0)\le(q_b-q)(\log N-\log B_0),
+$$
+
+故 $q<q_b$。对每个 $1\le m\le5040$，
+
+$$
+J_q(m)-J_q(B_0)=J_{q_b}(m)-J_{q_b}(B_0)
+ +(q_b-q)(\log m-\log B_0)<0.
+$$
+
+于是 $N$ 是**所有正整数**上的唯一优化者；$m=1$ 也已包含。已有严格／最大层库存的最优性将两者都识别为 $N$。若任何素数层边际等于 $q$，严格库存排除而最大库存包含该层，与相同整数矛盾。因此全部层平局均被排除；没有套用以原始 $\mu\le0$ 为前提的失败选择器。
+
+更显式地，对素数 $p$ 与 $k\ge1$ 定义层边际
+
+$$
+m_{p,k}=\frac{\log[(1-p^{-(k+1)})/(1-p^{-k})]}{\log p}.
+$$
+
+$J_q(m)$ 分解为各个已占层的 $(m_{p,k}-q)\log p$ 之和。对固定 $p$，$m_{p,k}$ 严格递减，且 $0<m_{p,k}\le1/(p^k\log p)$；因为新增项 $p^{-k}$ 与此前几何和之比不超过 $p^{-k}$，此界由 $\log(1+x)\le x$ 得到。因此 $q>0$ 时可取的非负层有限：先由 $p\log p\le1/q$ 限制素数，再逐个限制 $k$。严格库存取所有 $m_{p,k}>q$ 的层，最大库存取所有 $m_{p,k}\ge q$ 的层；两者各自在每根素数轴上取前缀。逐项最大化上述有限正贡献，并排除任何负贡献，证明这两个整数都在全正整数域优化 $J_q$。故这里对现有库存的使用不另加最优者存在或可达性的假设。
+
+**4. 截断、支撑与加宽的曲率。** 设 $f(t)=\log(1+1/t)/\log t$。它在 $t>1$ 连续且严格递减（[`ActualBalancedCutoff.firstLayerPrice_strictAnti`][ou-cutoff]）。显然 $f(H)<1/(H\log H)<q$。用 $\log(1+x)>2x/(2+x)$ 得
+
+$$
+f(H-1)>\frac1{(H-1/2)\log H}>
+\frac1{H\log H}+\frac1{2H^2\log H}>q.
+$$
+
+最后一步由 $e^H>H^3/6$ 与 $12c\log H<H$ 得到；后者来自 $12c<1$、$\log H<H$。介值与严格单调性给唯一 $z\in(H-1,H)$ 使 $f(z)=q$。第一层边际就是 $f(p)$，故最大库存的包含条件 $q\le f(p)$ 等价于 $p\le z$。所以 $N$ 的素因子集恰为 $P(N)=\{p\text{ prime}:p\le\lfloor z\rfloor\}$；若 $z$ 本身是素数便产生已排除的平局。
+
+令 $a=H-z\in(0,1)$，则 $z>100$。设
+
+$$
+\mathcal K=\log\log z+\frac a{z\log z}-\log\log(z+a).
+$$
+
+这里必须把原半单位位移改成单位位移。令 $u=a/z$、$v=\log(1+u)/\log z$；有 $0\le v\le u/\log z$。连续两次使用 $\log(1+x)\ge x-x^2/2$，得到
+
+$$
+\begin{aligned}
+0<\mathcal K&\le\frac u{\log z}-\frac{u-u^2/2}{\log z}+\frac{u^2}{2(\log z)^2}\\
+&=\frac{a^2(\log z+1)}{2z^2(\log z)^2},\\
+D(z)\mathcal K&<4C(z).
+\end{aligned}
+$$
+
+正性由严格切线给出；二次上界正是 [`CurvatureCorrectedArithmeticSurplus`][ou-curvature] 的中间式 `hquad`，其推导不使用 $a<1/2$，只有随后的旧常数使用它。这里用 $a^2<1$ 支付四倍曲率。
+
+**5. 回到同一个整数的原裕度。** [`CompleteSignedLedger.robin_margin_eq_complete_signed_ledger`][ou-ledger] 在 $z\ge4$、$N>0$ 与上述精确素数支撑下给
+
+$$
+\mu(N)=T(z)+S(z,N)-\mathcal K.
+$$
+
+其中 $T(z)=\int_z^\infty(\psi(t)-t)(\log t+1)/(t^2(\log t)^2)\,dt$ 是完整带权尾项，$S(z,N)$ 是 [`EffectivePrimeSquareSurplus.arithmeticSurplus`][ou-surplus] 的完整算术余量，即 Euler 层尾项加 $(\log N-\psi(z))/(z\log z)$ 再减完整素数幂余项。这里 $\psi(t)=\sum_{p^k\le t}\log p$。更显式地，记 $v_p(N)$ 为素数指数，则
+
+$$
+\begin{aligned}
+\tau(N)&=-\sum_{p\mid N}\log(1-p^{-v_p(N)-1}),\\
+R(z)&=\sum_{p\le z}\ \sum_{\substack{k\ge2\\p^k>z}}\frac1{kp^k},\\
+S(z,N)&=\tau(N)+\frac{\log N-\psi(z)}{z\log z}-R(z).
+\end{aligned}
+$$
+
+外层和仅取素数，内层绝对收敛，因为 $p\ge2$。恒等式不删去任何素数幂层。其 `prime_band_le_full_surplus` 给 $D(z)S(z,N)\ge B(z)$；实际带权零点估计 [`actual_weighted_tail_lower`][ou-weighted] 给 $D(z)T(z)\ge-A(z)$。因此
+
+$$
+D(z)\mu(N)>B(z)-A(z)-4C(z)>\frac1{1000}-3C(z)>
+\frac{17}{32000}.
+$$
+
+最后一步用 $z>100$、$\log z>4$、$\sqrt z>10$，故 $C(z)<1/6400$。另一方面 $F(N)\le0$ 给 $\mu(N)\le c/N$，而 $D(z)<z^2<H^2<e^H=N$，故 $D(z)\mu(N)<c=8/32000$，矛盾。于是所有 $n>5040$ 都有 $\mu(n)>1/(4000n)$，等号失败也已排除。原加法归一化为
+
+$$
+\Delta(n)=\sigma(n)(e^{\mu(n)}-1)\ge\sigma(n)\mu(n)>1/4000,
+$$
+
+因为 $\sigma(n)\ge n$。不能把 $\mu$ 与 $\Delta$ 当成同一量。
+
+**6. 给现有判官的显式有理输入。** 取 $s=100000(n+1)^2$、$K=4s$。对任意有理数 $1\le x\le s$，在 $0\le i\le s$ 中取满足 $2^i\le x$ 的最大 $k$，置 $y=x/2^k$。$2^s>s$ 保证 $k<s$ 且 $1\le y<2$。定义
+
+$$
+\begin{aligned}
+T_K(y)&=2\sum_{j=0}^{K-1}\frac{((y-1)/(y+1))^{2j+1}}{2j+1},\\
+L_s(x)&=k[T_K(3/2)+T_K(4/3)]+T_K(y),\\
+U_s(x)&=L_s(x)+(2k+1)9^{-K}.
+\end{aligned}
+$$
+
+[`RobinRationalBasis.log_expansion_remainder_bound`][ou-rational] 给 $0\le\log y-T_K(y)\le9^{-K}$：将参数 $0\le t<1/3$ 代入其 $2t^{2K+1}/((2K+1)(1-t^2))$ 余项即可。$\log2=\log(3/2)+\log(4/3)$ 避免固定小数宽度的误差底。故 $L_s(x)\le\log x\le U_s(x)$，且由 $9^K\ge K^2$、$k\le s$ 得宽度不超过 $3/(16s)$。这个整数幂界可由 $K=1$ 起归纳，不需计算大幂。
+
+令 $H_s=\sum_{j=1}^s1/j$，构造
+
+$$
+\begin{aligned}
+\Gamma&=[H_s-U_s(s)-1/(2s),\ H_s-L_s(s)-1/(2(s+1))],\\
+a_n&=L_s(n),\quad b_n=U_s(n),\\
+\Lambda&=[L_s(a_n),\ U_s(b_n)].
+\end{aligned}
+$$
+
+同一源文件的 `eulerMascheroni_remainder_bounds` 给 $1/(2(s+1))<H_s-\log s-\gamma<1/(2s)$，故 $\Gamma$ 包含 $\gamma$，且 $0\le\gamma-\Gamma.lower<1/s$。$n>5040$ 给 $1<a_n\le b_n<n\le s$，因为 $\log n>\log5040>2$、宽度小于 $1$ 且 $\log n<n-1$；所有嵌套调用都在已声明定义域。$\log$ 在 $[a_n,b_n]$ 上导数不超过 $1$，所以 $\Lambda$ 包含 $\log\log n$，且向下误差不超过两个对数宽度之和 $3/(8s)<1/s$。又 $\gamma>5772155/10000000$、$\log\log n>1071/500$，两区间下端均非负，并有 $g=\Gamma.lower\in[0,1]$。
+
+令 $E=\sum_{j<K}g^j/j!$、$\ell=\Lambda.lower$、$L=\log\log n$。指数尾项的相邻比不超过 $1/(K+1)$，故 $0\le e^g-E\le2/K!\le1/(2s)$；末步用 $K!\ge K=4s$。再用 $e^\gamma<3$ 与均值定理，$0\le e^\gamma-E<4/s$。因此
+
+$$
+0\le e^\gamma nL-En\ell<\frac{n(4n+3)}s\le\frac7{100000},\qquad
+En\ell-\sigma(n)>\frac1{4000}-\frac7{100000}=\frac9{50000}>0.
+$$
+
+这里 $0\le E<3$、$0<L<n$。现有 `RobinPositiveJudge n K Γ Λ` 恰检查两个区间的端点顺序、两个下端非负，以及 $\sigma(n)<\operatorname{expPartial}(g,K)n\ell$；其 `expPartial` 就是上述 $E$。因此所有合取项成立，且索引为 $K=400000(n+1)^2$。区间构造使用的调和项数与各级数项数均不超过此界；它是总的有限公式，不是“搜索直到成功”。
+
+**7. 仅由秩决定的有限头部与饱和尾部。** 对任意 $r\in\mathbb N$ 置
+
+$$
+B_r=2^{\,2^{\,4(2^r+1)}},\qquad K_r=400000(B_r+1)^2.
+$$
+
+对输入 $n>5040$、$\omega(n)\le r$，若 $n<B_r$，使用第 6 步但统一取 $s=100000(B_r+1)^2$、$K=K_r$；同一误差界仍小于 $7/100000$。若 $n\ge B_r$，取 $\Gamma=[0,1]$、$\Lambda=[2^r+1,n]$、`terms` $=1$。有限 Euler 乘积给
+
+$$
+\frac{\sigma(n)}n=\prod_{p\mid n}\sum_{j=0}^{v_p(n)}p^{-j}
+\le\prod_{p\mid n}\frac p{p-1}\le2^{\omega(n)}\le2^r.
+$$
+
+这正是现有 `factor_repr`／`geomProd_le` 饱和方法对任意有限素因子集的应用，无指数上限。又 $\log2>2/3$、$\log\log2>-1$，故 $\log\log B_r=4(2^r+1)\log2+\log\log2>2^r+1$。区间有效，$\operatorname{expPartial}(0,1)=1$，且 $\sigma(n)\le2^rn<n(2^r+1)$，判官成功。$r=0$ 时没有满足 $n>5040$ 的输入；$n=B_r$ 属尾部分支。此构造直接处理给定 $n$，不枚举 $B_r$ 以下整数。所有秩都已覆盖，但严格零公理形式化及物理四项零拟合义务仍分别保持 `OPEN` 与 `0/4`。
+
+[ou-rh-line]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/RHSharpActualEnvelope.lean
+[ou-band]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/EffectivePrimeBandCertificates.lean
+[ou-large]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/RobinEffectiveLargeBand.lean
+[ou-few]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/FewDistinctPrimes.lean
+[ou-eleven]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/ElevenSmooth.lean
+[ou-seven]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/SevenSmooth.lean
+[ou-row01]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/Finite/RobinRow01.lean
+[ou-rows]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/Finite/EffectiveRobinTangentRows.lean
+[ou-interval]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/ActualRobinInterval.lean
+[ou-minimum]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/ActualBalancedExtremizer.lean
+[ou-cutoff]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/ActualBalancedCutoff.lean
+[ou-curvature]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/CurvatureCorrectedArithmeticSurplus.lean
+[ou-ledger]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/CompleteSignedLedger.lean
+[ou-surplus]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/Robin/PriceRecord/Effective/EffectivePrimeSquareSurplus.lean
+[ou-weighted]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean
+[ou-rational]: https://github.com/the-omega-institute/trureturing/blob/a93ac745c3afb58d6ec61d9a0a8ba002948f43b7/D5/S3/Arith/GoldenResource/RobinRationalBasis.lean
 
 ## C.2 带限夹逼和求和常数 {#带限夹逼和求和常数}
 
@@ -328,6 +656,18 @@ $$
 
 要取等，沿用达到 $M$ 的整数配置。设其对数为 $A$，阈值分子为 $G$，则 $G/A=M$。在偏移 $\delta_1$ 的两个高度各添 $(4G-A)/2$ 对，必要时先将所有重数加倍。新增格满足 $q(x_1)=f_1=0$，原有占用格也都达到逐格下界。添对保持奇次抵消与阈值分子，令 $N=4G$，故 $F=1/4$，下界可达。七个取等格上的半质量、零矩及阈值等式组成满秩系统，故任意取等的整数配置都是同一个最简配置的正整数倍，允许交换两高度。该最小值介于 $0.0004995446$ 与 $0.0004995447$ 之间，超过每点 $1/2048$ 的预算。[整数重数、对偶系数与逐格余量](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7273618573)
 
+若四个奇次修正只需落在共同误差内，二次预算何时还能挡住四分之一读数？记 $g_m=C_m/(2N)$，$I=\{1,3,5,7\}$。在 $g_2\le1/2048$ 下，$|F|\ge1/4$ 所需的最小 $\max_{m\in I}|g_m|$ 为
+
+$$
+\varepsilon_*=
+\frac{46580240175149133005104050651}{9233546547509178490576878545832347974725591040}
+\approx 5.04467\times10^{-18}.
+$$
+
+把上面的 $q$ 写成 $\sum_{m\in I}a_m(T_m(x)-T_m(x_1))$，并记 $L=\sum_{m\in I}|a_m|$。对十八格的同一个不等式求加权和，并以交换高度选定 $F\ge0$，便有 $g_2\ge r_1+wF+\sum_{m\in I}a_mg_m\ge r_1+wF-L\max_{m\in I}|g_m|$。所以临界容限至少为 $(r_1+w/4-1/2048)/L$，即上式。
+
+取等时，四项读数沿 $g_m=-\varepsilon_*\operatorname{sgn}(a_m)$ 同时变化。在 $(-,1),(+,1),(+,2),(-,4),(+,5),(-,7),(+,9)$ 七格解两条半质量等式、这四条读数等式和 $F=1/4$。按此顺序，矩阵每列是 $(\mathbf 1_{\sigma=-1},\mathbf 1_{\sigma=+1},(\sigma(T_m(x_j)-1))_{m\in I},\sigma f_j)^\mathsf{T}$。有理消元给出七个严格为正的份额，最小者在 $(0.00653,0.00654)$ 内。清分母给出整数镜像对。七格都取逐格等号，因而 $g_2=1/2048$。这条界限只控制上述有限合成谱在给定网格上的同相预算与反相阈值读数。
+
 ## C.3 半径趋零的两钟相位窗 {#sec-ou-appc-shrinking-windows}
 
 **手工推导（ARGUED）。** 设 $D$ 是归一化两钟环面上一个圆盘、正方形或菱形，由固定形状缩放 $r$ 倍再平移得到。令 $L=\log T$、$n=\lfloor\kappa L\rfloor$，其中 $\kappa>0$ 固定且充分小。对充分小的 $r$ 且 $r\ge 1/n$，有
@@ -363,6 +703,40 @@ $$
 $$
 
 同高对称零点的虚移一阶项相消。内条带的二阶代价至多是实轴上 $\sum B$ 的四分之一。外条带以 $u^2e^{Cnu}$ 对上面的尾计数分部积分，再乘 $n^2$，给出 $O(TLw_0)$。先对 $B$ 自身换和并吸收内条带误差，再用 $P^\pm$ 夹逼。均值误差 $O(N(T)r/n)$ 与换和误差都并入 $O(Tr+TL^{-2})$。[带权二阶矩与 Green 归约](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234629760) · [二倍区间的截止](https://github.com/the-omega-institute/trureturing-books/issues/1637#issuecomment-7234728563)
+
+**联动双钟的横向校准（手工推导）。** 固定三缺站布局和一个闭角盒。对每个共同亏额 $0\le\delta\le10^{-8}$，设该盒内唯一的普通站盲点 $\theta_0(\delta)$ 位于内点、秩为十四，且读出行列式的实雅可比可逆。第 7 章固定布局的两盒证书满足这些条件。取相对于当次盲点的物理钟角 $h$，以 $B(h,\delta)$ 和 $p(h,\delta)$ 分别表示普通站读出和极点行。写 $t=\eta^2$，令 $\lambda(h,t,\delta)$ 为 $B^*B+t p^*p$ 的最低本征值。盒内的自由极小允许两钟独立调节。联动扫描在同一盒内沿共同高度方向取固定长度的短线段，中心随横向偏移量 $z$ 移动，零偏移时盲点是线段的内点。每次扫描的 $\delta$ 固定。 [双盒证书](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7238582634) · [共同高度方向](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-1)
+
+共同谱隙给出随钟角和亏额解析变化的轻带投影。把局部固定标架投影到轻带，再右乘其正定格拉姆矩阵的逆平方根，可得解析的正交标架。简单盲点由隐函数定理随亏额解析移动，其分支可局部延拓到亏额区间的端点之外。盲点的最低本征值简单，因而在 $(h,t,\delta)$ 中也有局部解析分支。设 $u,v$ 为盲点的单位左、右零向量，$c_\delta=|pv|>0$。令 $h^{\mathsf T}M_\delta h=|u^*DB[h]v|^2$，其中 $DB$ 在盲点评价。行列式的雅可比可逆使 $M_\delta$ 正定，因为 $\operatorname{adj} B$ 是 $vu^*$ 的非零倍数。沿零增益的最低单位本征向量 $v(h)$ 求导，可取 $Dv[h]=-B^+DB[h]v$，其中 $B^+$ 为 Moore–Penrose 逆。由此 $B(h)v(h)=u u^*DB[h]v+O(\|h\|^2)$，所以 $\lambda(h,0,\delta)=h^{\mathsf T}M_\delta h+O(\|h\|^3)$。
+
+把钟角写成 $h=zn+yw$，$w$ 是向量 $(\theta_{724}-\theta_{244},\theta_{804}-\theta_{244})$ 归一化后的方向，$n$ 是其单位法向。自由驻点和固定 $z$ 的切向驻点分别解 $\nabla_h\lambda=0$ 与 $\partial_y\lambda=0$。在 $t=z=0$，两方程的导数分别为 $2M_\delta$ 与 $2w^{\mathsf T}M_\delta w$，故有解析的自由角 $h_f(t,\delta)=O(t)$ 和扫描坐标 $y_s(z,t,\delta)=O(|z|+|t|)$。离开盲点邻域后，盒内的零增益平方读数有正下界。结合盲点及邻近扫描点的试读数，可知充分小的 $z,t$ 下两极小点都在各自范围的内点，由这些驻点给出。紧亏额区间上，盲点距边界、最低根的分离宽度和 $M_\delta$ 的最小本征值都有正下界，故邻域及余项可以一致选取。
+
+令 $F(z,t,\delta)=\lambda(zn+y_s w,t,\delta)$，$z_f=n^{\mathsf T}h_f$。在 $z_f$ 处 $F_z=0$。隐式微分切向驻点方程后，$F_{zz}=\lambda_{zz}-\lambda_{zy}^2/\lambda_{yy}$，这是角度 Hessian 消去切向变量的舒尔补。记 $D_\delta=n^{\mathsf T}M_\delta^{-1}n$，则 $F_{zz}(0,0,\delta)=2/D_\delta$。对 $z$ 积分两次，得精确的平方读数差
+
+$$
+F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta),
+\qquad
+J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
+$$
+
+$J$ 解析且为正，$J(0,0,\delta)=1/D_\delta$。因此扫描极小与自由极小相等，当且仅当扫描段经过自由极小角。[《OMEGA 数学》的正定块极小值](https://github.com/the-omega-institute/trureturing-books/blob/b13e90384cc1836301cae0544c606526c03b194d/books/omega-math/zh/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
+
+为计算校准，写 $\lambda=f_0+t f_1+t^2 f_2+O(t^3)$，其中 $f_0=\lambda(h,0,\delta)$、$f_1=|p v(h)|^2$。以 $v(h)$ 为外变量、其正交补为正定内块，对移位矩阵 $B^*B+t p^*p-\lambda I$ 作舒尔消元，得 $f_2=-f_1 p_Q K^{-1}p_Q^*$，其中 $Q=v(h)^\perp$、$p_Q=p|_Q$、$K=(B^*B-f_0 I)|_Q$。若 $h_f=ta+t^2b+O(t^3)$，逐次展开自由驻点方程给 $2M_\delta a=-\nabla f_1$ 与 $2M_\delta b=-D^3 f_0[a,a,\cdot]/2-D^2 f_1 a-\nabla f_2$，各导数在盲点评价。记 $\alpha(\delta)=n^{\mathsf T}a$、$\beta(\delta)=n^{\mathsf T}b$。当 $z=O(t)$，两个极小平方读数除以 $t$ 后都趋于 $c_\delta^2$。把平方读数差除以振幅读数之和，复用零亏额校准 $z=t\alpha(0)$ 时就得到
+
+$$
+m_s-m_f=\frac{\eta^3}{2c_\delta D_\delta}\bigl(1+O(\eta^2)\bigr)
+\bigl[\alpha(0)-\alpha(\delta)-\eta^2\beta(\delta)+O(\eta^4)\bigr]^2 .
+$$
+
+固定亏额若改变 $\alpha$，差值的首项为三次。若 $\delta/\eta^2\to\kappa$，除以 $\eta^7$ 的极限为 $(\kappa\alpha'(0)+\beta(0))^2/(2c_0D_0)$。当 $\alpha'(0)\ne0$，方程 $\alpha(0)=z_f(t,\delta)/t$ 在零点附近有唯一解析支 $\delta_*(t)=-t\beta(0)/\alpha'(0)+O(t^2)$。当 $-\beta(0)/\alpha'(0)>0$，此支在充分小正增益下落入允许亏额区间。记 $G(t,\delta)=\alpha(0)-z_f(t,\delta)/t$。沿亏额对 $\partial_\delta G$ 积分，得到 $G(t,\delta)=(\delta-\delta_*(t))\int_0^1 \partial_\delta G(t,\delta_*(t)+s(\delta-\delta_*(t)))\,ds$。积分因子在原点取值 $-\alpha'(0)$。沿 $z=t\alpha(0)$，两个最小平方读数都是 $t$ 乘以趋于 $c_\delta^2$ 的正解析函数，故 $(m_s+m_f)/\eta$ 也正且解析。于是振幅差恰为 $\eta^3(\delta-\delta_*(\eta^2))^2$ 乘以一个正解析系数，该系数在 $(t,\delta)=(0,0)$ 时为 $\alpha'(0)^2/(2c_0D_0)$。在该分支的局部邻域中，正的小增益下只在此支取等。零增益时，复用校准给 $z=0$，任一允许亏额均使两读数为零。实际两盒的系数符号仍待区间认证。连续扫描还要求把线段锚定在当次盲点并能横移，离散零点高度能否实现这两项条件仍待判定。
+
+若扫描仍以当次盲点为锚，但所有允许亏额须共用偏移 $z=tX$，记 $k_\delta=(2c_\delta D_\delta)^{-1/2}$。在任意有界的 $X$ 区间上，把振幅差除以 $\eta^3$，一致得到 $k_\delta^2(X-\alpha(\delta))^2+O(t)$。真正需要比较的 $X$ 可以限制在 $z_f(t,\delta)/t$ 的最小和最大值之间，因为每个扫描差在自己的极小点两侧分别递减和递增。要把首项的平方根控制到 $R$，各闭区间 $[\alpha(\delta)-R/k_\delta,\alpha(\delta)+R/k_\delta]$ 必须有公共点。比较每个左端点与每个右端点即得最小半径
+
+$$
+R_*=\max_{\delta,\delta'}
+\frac{|\alpha(\delta)-\alpha(\delta')|}{1/k_\delta+1/k_{\delta'}} .
+$$
+
+若 $R_*>0$，达到该最大值的一对区间恰好相接，接点给出唯一的首项最优 $X$。若 $R_*=0$，所有中心重合，同样确定 $X$。所以共用偏移的最优最坏振幅超额为 $\eta^3 R_*^2+O(\eta^5)$。零亏额校准 $X=\alpha(0)$ 的相应首项系数为 $\max_\delta k_\delta^2|\alpha(\delta)-\alpha(0)|^2$。对收缩至零的亏额区间 $[0,d]$，若 $\alpha'(0)\ne0$，两个首项系数之比趋于 $1/4$。这是先取小增益首项，再缩小亏额区间所得的比值。实际两盒的数值最优偏移还需要区间夹定。
 
 **极点补读的近极小窗（手工推导）。** 回到[第 7 章的三缺站方案](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)，令 $\lambda_\eta(\theta,\delta,M)$ 为保留极点、布局 $M$ 从三个不同普通轨道各删一站时的最小平方读数。输入是五荷轻空间直和中的单位态，两钟以物理弧度计，共用站点及相位参考。$\eta\in(0,\infty)$ 乘在极点振幅上，$\eta=\infty$ 表示将变分限制在极点静默的输入上。设 $\Lambda_\eta=\min_{\theta,M}\lambda_\eta(\theta,0,M)$，并选一个取到极小值的布局 $M_*$ 和钟角 $\theta_*$。以下角半径和误差界对增益一致。
 
@@ -416,6 +790,18 @@ $$
 亏额变化也用保持极点振幅的校正。三条软边各提供范数至多为 $2$ 的拉普拉斯项，故 $\|\partial_\delta P\|\le6/0.915<7$。从任一端的单位极小输入校正到另一端，距离小于 $41|\Delta\delta|$。起点极小值在 $[0,5]$，所以同一差商展开给单向误差至多 $5(2+41|\Delta\delta|)41|\Delta\delta|/(1-41|\Delta\delta|)^2$。交换端点，得绝对误差至多 $500|\Delta\delta|$。对布局取最小仍保留该界。
 
 令 $\ell_\eta(\gamma)=\min_M\lambda_\eta(2\pi b\gamma,\delta(\gamma),M)$，其中角度按环面取模，实际共同亏额满足 $\delta(\gamma)=O(\gamma^{-2})$。若 $\varepsilon(T)\downarrow0$ 且 $\sqrt{\varepsilon(T)}\log T\to\infty$，则对每个 $T$ 比较时可取同一个任意增益 $\eta(T)\in(0,\infty]$。对固定 $0<\tau<1$，以 $\theta_*$ 为中心取弧度半径 $r=\sqrt{(1-\tau)\varepsilon(T)/700}$ 的菱形。舍去 $\gamma<\sqrt T$ 后，亏额误差为 $O(T^{-1})=o(\varepsilon(T))$，窗内零点均满足 $|\ell_\eta(\gamma)-\Lambda_\eta|<\varepsilon(T)$。该窗的归一面积为 $r^2/(2\pi^2)$。用上面的对中心一致的计数，$O(Tr+T(\log T)^{-2})$ 和舍去的 $O(\sqrt T\log T)$ 都是 $o(N(T)\varepsilon(T))$。令 $\tau\downarrow0$，按重数计的近极小零点数除以 $N(T)\varepsilon(T)$，其下极限至少为 $1/(1400\pi^2)$。全域极小角的分类及匹配的计数上界仍待确定。
+
+**弱极点增益下的局部计数（`ARGUED`）。** 固定[第 7 章两盲盒的三缺站布局](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)，一次只取其中一个闭盒 $D$。以 $B$ 记十五个普通站的读出矩阵，$p$ 记极点行，两者都作用在五荷的十五维轻态空间上。设 $m_\eta(\theta,\delta)$ 是堆叠 $B$ 与 $\eta p$ 后的最小奇异值，$m_D(\eta)=\min_{\theta\in D}m_\eta(\theta,0)$。零亏额盲角记为 $\theta_0$，在此处取 $B$ 的单位左右零向量 $u,v$，并令 $c=|pv|>0$、$Jh=u^*D_\theta B[h]v$。角位移 $h$ 以物理弧度计，$\mathbb C$ 以实部和虚部作坐标。简单盲点的行列式雅可比可逆，故 $J$ 是可逆实线性映射。固定 $\kappa>0$，使同一次计数中的增益满足 $\eta=\eta(T)\to0$ 与 $\eta^4\log T\to\infty$。在 $0<\gamma\le T$ 中，只计实际相位落入 $D$ 且 $|m_\eta(\theta(\gamma),\delta(\gamma))-m_D(\eta)|\le\kappa\eta^7$ 的零点，按重数得
+
+$$
+N(T)\eta^8\left(\frac{\kappa c}{2\pi|\det_{\mathbb R}J|}+o(1)\right).
+$$
+
+令 $t=\eta^2$，$\lambda=m_\eta^2$。共同谱隙给出局部解析的轻带标架，秩十四使 $\lambda$ 在 $(\theta_0,0,0)$ 处为简单本征值。以 $v$ 和 $v^\perp$ 分块，在 $t=\delta=0$ 时对 $B^*B-\lambda I$ 消去 $v^\perp$。低阶项中消掉的正是 $D_\theta B[h]v$ 在 $\operatorname{ran}B$ 上的分量，留下 $\lambda(\theta_0+h,0,0)=|Jh|^2+O(\|h\|^3)$。$\lambda$ 在盲角处对 $t$ 的导数为 $c^2$。[《OMEGA 数学》第 12 章的舒尔补极小值定理](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)
+
+角度 Hessian 为 $2J^\mathsf TJ$，故驻点方程给出解析的自由极小角 $\theta_f(t)=\theta_0+O(t)$。取盲点周围一个闭包位于盒内的固定小开球，使角度 Hessian 在球内对小增益保持正定。闭盒去掉该球后，余下部分紧且无盲点，零增益读数由连续性在其上有统一正下界。加入极点行不会降低这一下界，而盲角处用 $v$ 试读至多为 $\eta c$。因此充分小的增益下，全盒极小值就在球内唯一的驻点，且 $m_D(\eta)=\eta(c+O(t))$。在它附近，平方读数的增量等于 $|J(\theta-\theta_f)|^2$ 加上 $O((t+\|\theta-\theta_f\|)\|\theta-\theta_f\|^2)$。舍去 $\gamma<\sqrt T$ 后，亏额是 $O(T^{-1})=o(\eta^8)$。这一量级也控制平方读数的变化，因为平方读数矩阵在亏额方向上有统一导数界，最低本征值的变化至多为矩阵范数的变化。振幅容差对应的平方读数上限与 $m_D(\eta)^2$ 相差 $(2\kappa c+o(1))\eta^8$。振幅容差的下限自动满足，因为零亏额平方读数至少为盒内极小值，实际亏额造成的下降只有 $o(\eta^8)$。
+
+正定性先把所有合格的相位限制在 $\theta_f+O(\eta^4)$。将偏移除以 $\eta^4$，合格窗就夹在 $|Jh|^2\le 2\kappa c-\epsilon$ 与 $|Jh|^2\le 2\kappa c+\epsilon$ 之间，任取固定 $0<\epsilon<2\kappa c$。对每个固定的内外方格逼近，用上文对平移一致的正方形计数逐格求和。方格边长是固定倍数的 $\eta^4$，故总误差为 $o(N(T)\eta^8)$。内方格可略微收缩，使计数不重叠。细化方格并令 $\epsilon\downarrow0$ 后，椭圆的弧度面积为 $2\pi\kappa c/|\det_{\mathbb R}J|$，再除以环面面积 $(2\pi)^2$。舍去的零点至多有 $O(\sqrt T\log T)=o(N(T)\eta^8)$。这给出各闭盒自己的渐近率。仍待分类的包括盒外盲点，以及在所有布局中取最小值时可能出现的角。
 
 **旋转椭圆窗（手工推导）。** 简单盲点的线性化选出两个主轴，方向随布局而变。以弧度计，设闭椭圆 $E$ 的半轴满足 $r/2\le s\le r\le r_0$，其中 $r_0$ 固定且充分小。取 $h=2\pi/n$，并令 $s\ge C/L$，其中固定的 $C$ 足够大，使 $h\le s/2$。沿周长至多 $2\pi r$ 的椭圆边界每隔至多 $h/2$ 标一点。边界的 $h$ 邻域可由 $O(r/h)$ 个半径 $2h$ 的球覆盖。每个球又可由固定个半径 $h/2$ 的球覆盖。在每个小球的球心处放置一个边界经过该点、半径为 $2h$ 的辅助圆盘，则该小球落在辅助圆盘的 $h$ 宽边界管中。环面投影保留这一覆盖。把指标不等式与同一非负慢核卷积，椭圆边界权就逐点受这些圆盘边界权之和控制。每个圆盘权的均值为 $O(h^2)$，故上面的加权尾界相加只损失 $O((r/h)h^2)=O(rh)$ 的总质量。
 

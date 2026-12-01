@@ -37,7 +37,7 @@ $$
 
 平坦时读出位于 $t=\omega$，其傅里叶窗口没有素数幂。圆球时读出位于 $t=2\omega$，窗口只含 $\log2$。两种制备共用同一个接受规则，故既有全谱归一化和光滑背景的界可同时使用。反过来，要使上端点越过 $\log2$ 而使素数二获得非零权重，必须满足 $g_n\Phi>\log2-h-\omega>0$。因此把这个固定的素数项引入窗口，本身就需要至少与 $n^2$ 同阶的增益。
 
-取接受记录的实统计量 $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$，其绝对值至多为一。既有证书给出平坦时 $|\mathbb E T|<1.09\cdot10^{-8}$，圆球时 $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$。两者相差大于 $0.02139$。把阈值放在两个保守界限的中点，按 Hoeffding 不等式，$\lceil8\log(1/\alpha)/0.02139^2\rceil$ 次独立接受读出足以使任一候选的误判概率至多为 $\alpha$。获得这些已接受样本所需的原始制备次数是随机量，期望等于接受读出数除以约 $3.853\cdot10^{-11}$ 的接受率。所得采样界与弧长无关，代价体现在增益和接受率上。
+取接受记录的实统计量 $T=(\cos(t\Gamma)-\sqrt3\sin(t\Gamma))/2$，其绝对值至多为一。既有证书给出平坦时 $|\mathbb E T|<1.09\cdot10^{-8}$，圆球时 $\mathbb E T\geq(0.01069+\sqrt3\cdot0.01853)/2$。两者相差大于 $0.02139$。把阈值放在两个保守界限的中点，按 Hoeffding 不等式，$\lceil8\log(1/\alpha)/0.02139^2\rceil$ 次独立接受读出足以使任一候选的误判概率至多为 $\alpha$。获得这些已接受样本所需的原始制备次数是随机量，期望等于接受读出数除以约 $3.853\cdot10^{-11}$ 的接受率。所得采样界与弧长无关，代价体现在增益和接受率上。 在总弧长固定的另一组制备中，前两档零点均方同读，第三档之差大于 $0.01134$。移到 $\log2$ 的归一素数窗则已有大于 $0.0120$ 的差。见[固定总弧长的推导](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-fixed-arc-prime-background).
 
 若两路到达同一点、钟时也已校准为相等，固定增益的素数探针还能分辨输运吗？取《量子几何》§29.5 的球面直角弧面体，令步长为 $\epsilon=2\arctan(1/(2h))$，$h\ge1/2$。两路 $AC$ 与 $ABC$ 采用同一起始旋子的水平霍普夫提升。 `MODEL` 假定可重复制备终态，用同一有向标架登记霍普夫方向，并把带符号的内积 $x$ 编为时延 $s(x)$。谱试次独立于弧面体的尺度 $h$，且保留正负零点纵标。[球面直角弧面体](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch34-s04-infinitesimal-trihedron.md?plain=1#L23)
 
@@ -72,7 +72,7 @@ $$
 
 把 $R_Q$ 分别用于两项对比，任意几何高度 $h\le H$ 的两路期望向量相距至少 $2c/\sqrt{16H^4+1}$。若 $h$ 取实际零点高度，经典 RH 给出上述步长所用的凯莱角。整个高度带可共用同一算术截止和同一时延增益。实际仪器还需给出从带符号内积到时延的校准，以及足以分辨该间隔的读数精度。
 
-沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105)
+沿用同一对标定方向。零 $\pi$ S 弧与外半圆按给定恒速走完的时间相等。取 $R=1$，水平搬运后的两旋子相差右乘 $-i$，所以对比值为 $(-1,0)$，两组期望读数至少相差 $2c$。单独读取正弦坐标时，两路都给零。在用实际非平凡零点的凯莱模 $R=|(\rho-1)/\rho|$ 标定位置图时，经典 RH 给出 $R=1$。若改用 S 弧的切向和带符号位置来估计弧长，把位置编码成 $R_Q$ 的时延输入，则弱标尺读数的首项灵敏度由实际镜像位置之间的割线决定。[等钟 S 弧与水平相位](https://github.com/the-omega-institute/trureturing-books/blob/946a4eb9a37cd97acc89b14d0ee911121d817e27/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L105) · [弱标尺读数与素数窗尾项](appendix-c.md#ou-prime-sarc-weak-ruler)
 
 **右角折线的两种取向。** `MODEL` 在等对数时钟的球面模型上，固定有序单位端点方向 $A,C$，使 $w=A\cdot C\in(0,1)$。最短直达弧和两种等腿右角折线的终点、对数时钟都相同。短等腿右角折线的弯点 $B$ 满足 $A\cdot B=B\cdot C=\sqrt w$，因为在 $B$ 点两切向的内积为零。仅有两个可能的弯点
 
@@ -80,7 +80,7 @@ $$
 B_\pm=\frac{\sqrt w(A+C)\pm A\times C}{1+w}.
 $$
 
-在 $\operatorname{span}(A,C)$ 中的投影固定两个内积，单位模长条件确定方向相反的两个法向分量。直达角 $c$ 和腿角 $a$ 满足球面直角三角形恒等式 $\cos c=\cos^2 a=w$，故时钟 $T(a)=-K\log\cos a$（$K>0$）的读数相等。
+在 $\operatorname{span}(A,C)$ 中的投影固定两个内积，单位模长条件确定方向相反的两个法向分量。直达角 $c$ 和腿角 $a$ 满足球面直角三角形恒等式 $\cos c=\cos^2 a=w$，故时钟 $T(a)=-K\log\cos a$（$K>0$）的读数相等。容许不等腿时，余弦对比仍能恢复固定总钟时的无序分配，其反演误差在等分附近按读数误差的平方根增长。[不等腿的相位与反演误差](appendix-c.md#ou-unequal-fold-clock-minimax)
 
 `ARGUED` 按登记标架中的相位符号标记两个弯点。从共同起点水平提升，相对于直达路线的两个折线旋子端点相位为 $\pm\theta$，有向球面超角公式给出
 
@@ -255,7 +255,7 @@ $$
 
 对至少有一对合格点的任意有限字典，完整报告的最佳尺度唯一。令 $p=(\lambda/2)^2$，最小弦长的平方倒数等于所有合格点对的 $(p+x^2+y^2+x^2y^2/p)/(4(y-x)^2)$ 的最大值。这个最大值函数严格凸，且在 $p>0$ 的两端发散。取其最小点时，若存在一条最短弦 $d_*$ 满足每一条合格弦 $d$ 都有 $d_*\cdot d\ge\|d_*\|^2$，沿 $d_*$ 读出就能保留完整间距。这也是等值的必要条件。两条不同的弦并列最短就会产生损失，因为弦长与方向一起确定其端点对。
 
-在高度带 $[H,KH]$ 内，$K>1$，优化制备尺度后的单轴间距至少是完整报告最佳间距的 $2\sqrt K/(K+1)$。在完整报告最佳尺度上，沿弦方向角区间的中线读出即可保证这一比例。这个界在有限高度字典中是锐的。取 $K=2$、高度 $1,1+e,2-2e,2$ 和阈值 $\Delta=e$，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。对一般 $K$，把短高度对密集分布在带内，确保两端投影异号时带内某处的报告差很小。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [四高度算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760) · [任意高度比的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286767544)
+在高度带 $[H,KH]$ 内，$K>1$，优化制备尺度后的单轴间距至少是完整报告最佳间距的 $2\sqrt K/(K+1)$。在完整报告最佳尺度上，沿弦方向角区间的中线读出即可保证这一比例。这个界在有限高度字典中是锐的。取 $K=2$、高度 $1,1+e,2-2e,2$ 和阈值 $\Delta=e$，完整报告的最佳间距为 $(2\sqrt2/3)e+O(e^2)$，单轴最佳间距为 $(8/9)e+O(e^2)$。对一般 $K$，把短高度对密集分布在带内，确保两端投影异号时带内某处的报告差很小。 [等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286488954) · [四高度算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286554760) · [任意高度比的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7286767544) 固定尺度时，两张实际高零点表共用一根轴也能保住合并目录的最小弦长。若要使两张表各自保留率中的较小值最大，共用轴应沿两条最短弦的内角平分线。 [两张高零点表的复算](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-high-zero-tables-one-axis)
 
 `ARGUED` **未知共同右相位下的四次高度读数。** 校准已知符号后，地址 $1,30,1001,30030$ 的读数形成矩阵 $uW(h)^{\mathsf T}$，其中 $u$ 是共享的单位相位向量。比较实际零点时，冻结定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+ih$。代入已标定的霍普夫读数即得 $W(h)$。对两个正高度，设 $D=W(y)-W(x)$、$S=W(y)+W(x)$。取遍候选相位，最小盒距离为 $\min\{\|D\|_\infty,\|S\|_\infty,\|D\|_2\|S\|_2/2\}/\sqrt2$。两倍误差上界达到此距离时，两份闭误差盒可共享中点。互反高度 $xy=(\lambda/2)^2$ 的向量是 $(-k,j)$ 和 $(k,j)$，其中 $k,j>0$，故确定区分的条件为 $\epsilon<kj/\sqrt2$。 [四曝光阈值的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7288512255)
 
@@ -296,7 +296,7 @@ t^{k(k-1)}
 \prod_{\ell=0}^{k-1}H_\ell .
 $$
 
-有界带宽保证展开在均方下成立。最后一个乘积是幂函数的 Gram 行列式，可由逐次减去低次多项式的正交投影得到。所有 $k$ 阶主子式之和与最大的 $k$ 个特征值的乘积同阶，因此按递减次序排列的第 $k$ 个特征值具有 $t^{2(k-1)}$ 阶。各阶互异，故最小特征值渐近等于完整行列式除以所有 $d$ 阶主子式之和。从连续指标 $0,\dots,d$ 删去指标 $r$，上式的 Vandermonde 比变成 $\binom{d}{r}$，再用平方和 $\sum_r\binom dr^2=\binom{2d}d$ 即得常数。如果只有 $s<m$ 个带符号纵标，所有滞后的秩都至多为 $s$。七个相位探针可以线性无关，投影后的功率却仍会抹去第四滞后的符号。附录的[五个记忆探针算例](appendix-a-transfer-spectrum.md#ou-app-seven-probe-memory)给出两种具有相同投影功率的制备，直接读取记忆分块可以区分它们。
+有界带宽保证展开在均方下成立。最后一个乘积是幂函数的 Gram 行列式，可由逐次减去低次多项式的正交投影得到。所有 $k$ 阶主子式之和与最大的 $k$ 个特征值的乘积同阶，因此按递减次序排列的第 $k$ 个特征值具有 $t^{2(k-1)}$ 阶。各阶互异，故最小特征值渐近等于完整行列式除以所有 $d$ 阶主子式之和。从连续指标 $0,\dots,d$ 删去指标 $r$，上式的 Vandermonde 比变成 $\binom{d}{r}$，再用平方和 $\sum_r\binom dr^2=\binom{2d}d$ 即得常数。如果只有 $s<m$ 个带符号纵标，所有滞后的秩都至多为 $s$。七个相位探针可以线性无关，投影后的功率却仍会抹去第四滞后的符号。附录的[五个记忆探针算例](appendix-a-transfer-spectrum.md#ou-app-seven-probe-memory)给出两种具有相同投影功率的制备，直接读取记忆分块可以区分它们。有限清单还有另一种分辨极限。在同一原生门和同一总时长下，两种短弧分割可在高度 128 以下的 42 枚正零点上逐项同读，折路增量律之间仍有正的搬运距离。[附录 B 给出这对制备及分辨率界](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-parity-split-finite-ordinates)。
 
 若随弧缩短而扩大带宽，需要扩多快？令 $B\to\infty$，把中心泊松谱限制到 $|\Gamma|\leq B$ 后重新归一化，沿用[截断谱的归一化](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-spectrum-cutoff-refinement) $A_{\rm P}$。记三通道矩阵的最小特征值为 $\sigma(B,t)$。
 
@@ -443,7 +443,7 @@ $$
 \frac{\Delta_h^2 H(m)}h=\frac{\Lambda(m)}m.
 $$
 
-若三次 $U$ 读数的绝对误差各至多为 $\delta$，且解析背景精确，则恢复值的误差至多为 $4\delta/h$。两端误差 $+\delta$、中点误差 $-\delta$ 可达到上界。若平滑频窗同时含有两个素数幂，可以平移窗口再读一次。用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)将显式公式的零点项写成实纵坐标的和，以 $B=\log(9/8)$ 为半宽，在 $\log 8+B/4$ 与 $\log 9-B/4$ 处读取四次 sinc 窗，两读数的差分分量恰缩为原权重差的 $11/16$。恢复这项差值时，反向误差放大 $16/11$ 倍。[双窗读数与有限高度误差预算](appendix-c.md#ou-overlapping-prime-power-windows)
+若三次 $U$ 读数的绝对误差各至多为 $\delta$，且解析背景精确，则恢复值的误差至多为 $4\delta/h$。两端误差 $+\delta$、中点误差 $-\delta$ 可达到上界。若平滑频窗同时含有两个素数幂，可以平移窗口再读一次。用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)将显式公式的零点项写成实纵坐标的和，以 $B=\log(9/8)$ 为半宽，在 $\log 8+B/4$ 与 $\log 9-B/4$ 处读取四次 sinc 窗，两读数的差分分量恰缩为原权重差的 $11/16$。恢复这项差值时，反向误差放大 $16/11$ 倍。[双窗读数与有限高度误差预算](appendix-c.md#ou-overlapping-prime-power-windows) 同一个素数幂测度还能标定短弧分割。用方差 $192^{-2}$ 的高斯窗测量直达与折路的有符号均值差。设两腿时长与异号概率都为正。总时长为 $1/32$ 时，素数二的峰值与曲率一起确定无序的双腿时长及异号概率。若只知道总时长至多 $1/32$，从 $\log2$ 开始依次右移一个窗宽的三个精确普通读数就足够。始终同号时，任意分割的有符号均值差都为零。[标定条件、退化边界与两窗反例](appendix-c.md#ou-prime-two-short-arc-calibration)
 
 **斜率跃量相同，钟读数有别（四个实际零点，`MODEL / ARGUED / CERT`）。** 将共轭零点折叠到正纵坐标，赋予 $\gamma$ 质量 $w_\gamma=2m_\gamma/[M(1/4+\gamma^2)]$，得到概率律 $p_0$。这里 $m_\gamma$ 为重数，$M=2+\gamma_{\rm E}-\log(4\pi)$ 为两种符号的总倒平方质量。使用以 $14.134725,21.022040,25.010858,30.424876$ 为中心、半径均为 $10^{-6}$ 的四个正纵坐标包围区间。对这四个纵坐标 $\gamma_j$，令 $c_j=(4\gamma_j^2-1)/(4\gamma_j^2+1)$、$d_j=1/\prod_{k\ne j}(c_j-c_k)$，再令 $b_j=d_j/\sum_k|d_k|$。令 $w_j=w_{\gamma_j}$。只在这四个质量上分别加 $\tau b_j$，其余权重照旧，得到模型制备 $p_\tau$。下文比较时取不同的 $\tau,\sigma$，两者均落在 $(-\min_{b_j>0}w_j/b_j,\ \min_{b_j<0}w_j/(-b_j))$ 内，故各项质量保持正值。[经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [纵坐标包围区间](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 

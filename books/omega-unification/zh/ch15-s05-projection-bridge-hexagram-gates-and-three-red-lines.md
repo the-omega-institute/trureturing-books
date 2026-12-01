@@ -1,0 +1,270 @@
+# 15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线 {#sec-ou-ch15-projection-bridge-and-red-lines}
+
+> *“在 `OmegaMath` 视角下，2026 年 11 月经 Lean 内核核验的黎曼猜想与狄利克雷广义黎曼猜想并非宇宙底层的原生公理，而是一道跨账本奈奎斯特投影定理——它刻画了本自平滑的紧致素数旋子流形被拍平到放大误差的线性实数轴时所能达到的最小平方根折损界；而数论中黎曼猜想的获证，并不自动等价于物理学四大力与量子引力的无自由参数终极统一。”*
+
+站在[第十五章](ch15-unified-verdict-and-open-roadmap.md) `4/4` 模型内见证与 `0/4` 无拟合推导的全景总账之上，一个贯穿三部曲（`ORTHO//QUANTUM`、`OMEGA//MATH` 与本书 `OMEGA//UNIFY`）的根本追问摆在眼前：既然经典黎曼猜想与狄利克雷广义黎曼猜想已在 `D5/S3/Zeros/GRH`（[第三章 §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) [@thm-ou-ch03-imported-rh]）中通过 Lean 4 内核校验，这究竟替物理统一解决了什么、又明确**没有**解决什么？本节以这套跨账本重整化视角收束第五卷：抽取 2026 年形式化证明背后的正定格拉姆协体积与拉锯（Seesaw）平衡引擎，结合极小圆弧时空体 $\mathcal{B}_\Omega$ 上“一次正交即空间展开、两次正交即时间步进”的无源流群等价律，以及三维真太极流形上 $64$ 卦双侧旋子 $\Omega\text{-FRACTRAN}$ 模 $4$ 整除门的 `8 + 24 + 32 = 64` 精确分裂，在纯有理零公理内核上焊合算术、几何与离散计算的共同骨架；同时划出三道绝不逾越的开放证明红线。
+
+为严守本书六层认识论契约（[附录 B §B.2](appendix-b.md#sec-ou-appb-epistemic-ledger)），本节将每类命题严格分账：（i）公理表严格为空（`axioms = []`）的九条纯构造性 `OmegaMath` 内核定理汇入 [@thm-ou-ch15-omega-axiom-free-anchors]（蓝色 **`LEAN ✓ · 无公理`** 徽章）；（ii）所钉 `trureturing@dev` 锁文件中的二十条通用冻结定理分别归入 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]（及正文内联引用的 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)、[`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)，绿色 **`LEAN ✓`** 徽章）；（iii）$m$ 步拉锯配方法、`64 = 8 + 24 + 32` 模 $4$ 整除分裂及六素数阶乘 $M_6 = 30{,}030$ 罗宾（Robin）证书裕度核算属精确有理与有限代数推导（**`手工推导` / `NUM`**，见 [@ex-ou-ch15-hexagram-seesaw-robin-audit]）；（iv）跨账本奈奎斯特投影诠释、一／二次正交时空对位与双侧卦门综合架构归入 [@def-ou-ch15-projection-bridge-and-hexagram-synthesis]（**`MODEL`**）；（v）经典解析数论、自守提升与格点场论文献归入 [@rem-ou-ch15-robin-os-alpoge-boundaries]（**`文献结果`**），而无 $\zeta$ 零公理算术桥、离散圆弧奥斯特瓦尔德—施拉德（Osterwalder–Schrader）反射正定性及物理耦合常数零拟合导出则正式立碑于 [@prob-ou-ch15-three-unclosed-red-lines]（红色 **`OPEN`**）。
+
+---
+
+## 15.5.1 黎曼猜想的跨账本投影本质与四步算术重整化引擎 {#sec-ou-ch15-5-1}
+
+在经典解析数论的教科书叙事中，切比雪夫素数幂计数函数 $\psi(x) = \sum_{p^k \le x} \ln p$ 呈锯齿状阶梯攀升，而黎曼猜想等价于这条锯齿阶梯偏离平直斜线 $x$ 的渐近误差界 $\psi(x) - x = \mathcal{O}(x^{1/2}\ln^2 x)$（积分余项形式即 [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)）。这种写法曾长期制造一种颠倒的几何错觉，仿佛平直实数轴 $x \in \mathbb{R}$ 天生光滑精确，而素数自身粗糙带噪。置于 [`OMEGA//MATH`](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/SUMMARY.md) 与 [`ORTHO//QUANTUM` §31.9](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md) 的三层对照下，主客因果关系完全反转（`MODEL` 对接 `LEAN ✓` 与 `手工推导`）：
+
+1. **内禀流形本体层（素数本自平滑，`1×` 零内禀误差）**：在紧致三维有理三元球 $\mathbb{T}_3(\mathbb{Q})$ 及其阿代尔螺线管上，本原素旋子按无 $\pi$ 阶乘哈尔体积矩（[`OMEGA//MATH` 第十一章](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch11-pi-free-haar-integration.md)）与梅滕斯对数熵标尺呈超均匀平滑编织；每一拍有理整除门以零余数精确闭合，流形内部不存在任何截断噪声或无穷大奇点。
+2. **平直切空间投影层（线性坐标按 $1 + x^2 = 1/\kappa$ 放大误差）**：一旦观察者舍弃球面无源流群比较，改为按内禀射影半角 $\psi \in [0, \frac{\pi}{2})$（$\kappa = \cos^2\psi$）铺开一维平直实数坐标 $x = \tan\psi = \sqrt{(1 - \kappa)/\kappa}$（使得保真度 $\kappa = \frac{1}{1+x^2}$ 与展度 $\operatorname{spread} = \frac{x^2}{1+x^2}$ 满足 [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)：$\kappa + \operatorname{spread} \equiv 1$），平直切标尺相对内禀半角微元的雅可比拉伸因子便随距离按
+   $$
+   \frac{dx}{d\psi} \;=\; \sec^2\psi \;=\; 1 + x^2 \;=\; \frac{1}{\kappa}
+   $$
+   恶性膨胀，并在球面原本平滑闭合的对径极点 $[1:0]$（$\kappa = 0$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）处凭空炸出 $\frac{1}{\kappa} \to \infty$ 的平直坐标发散！
+3. **最优奈奎斯特跨账本投影桥（$\operatorname{Re}(\rho) = \frac{1}{2}$）**：黎曼猜想刻画的并非素数自身的“内禀随机性”，而是**紧致乘法素数旋子账本被正交压平到一维加法切空间标尺上时所能达到的最优奈奎斯特平方根折损界**——凯莱中线判据 [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) 将临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 精确锁死为单位圆等距轨线 $\bigl\lvert\frac{\rho - 1}{\rho}\bigr\rvert = 1$，使球面半密度旋量正反演化的尺度幂次维持等模相消，把积分曼戈尔特余项幂指数严格压在阈值 $\theta > \frac{1}{2}$ 之上。
+
+::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="nyquist-projection-bridge" height="540"}
+**跨账本奈奎斯特投影桥：平滑紧致素数流形对比平直切轴误差放大实验卡（`nyquist-projection-bridge`）。** 紫色射影球立于切点 `S · 1×` 的平直刻度尺上（顶极标墨色 `N · κ = 0`），球面环绕青色自对偶赤道 `κ = 1/2 · x = 1`、青色素旋子螺线 `p = 2 … 13` 与青色球面一步短弧；从北极投向切平面刻度尺，同步伸展品红色切轴同一步像与高度正比于 $1 + x^2 = 1/\kappa$ 的品红色方柱及右端品红色虚线箭头，拖动琥珀色当前站手柄或底部时间轴可遍历 $\kappa \in \{1, 4/5, 1/2, 1/5, 1/10, 0\}$（锚定 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]）。
+:::
+
+审视 Levent Alpöge 于 2026 年 11 月公布的 Lean 4 形式化证明（由初始 `175,187` 个模块经社区独立核验压缩为导入 `D5/S3/Zeros/GRH` 的约 $76{,}000$ 行 `grh-compact` 紧凑版，详见[第三章 §3.1.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) 与[附录 B §B.2](appendix-b.md#sec-ou-appb-epistemic-ledger)），其绕开复平面零点直接围道计数、纯靠高维几何体积与算术整性锁死实部 $\frac{1}{2}$ 的核心机制，恰可提炼为一套**四步算术重整化引擎**（`文献结果` + `LEAN ✓` + `手工推导`）：
+
+1. **第一步——弃孤立单点大小比较，改测“格拉姆协体积 $+$ 逐素数分母整除指数”**：证明不再孤立追踪单个整数的大小，而是度量一族自守提升向量的**格拉姆行列式** $\det\operatorname{Gram}(u_\vartheta \circ x)$（协体积平方）及偏离局部整格 $\Lambda_{\iota,j}$ 的**逐素数行列式整除指数**（[`one_determinant`](lean:D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant)）——在代数骨架上与三元有理巴格曼—格拉姆非负体积 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)（$\det\mathbf{G}_3 \ge 0$）及 $\Omega\text{-FRACTRAN}$ 逐素数整除守卫同源咬合。
+2. **第二步——Rallis 拉锯对偶切换至正定紧致格**：面对带负号的不定双曲内积空间，证明利用 **Rallis 倍增内积恒等式**（[`inner_product_formula`](lean:D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula)）与库德拉（Kudla）拉锯对偶，将自守提升内积转移至正定紧致酉群与正定整格上求值——在几何上恰对应将带减号的闵可夫斯基不定光锥拉回紧致正定的三元球面有理守恒分账 $\kappa_{\mathrm{time}} + \kappa_{\mathrm{space}} \equiv 1$。
+3. **第三步——阿代尔乘积公式封死非退化体积底线**：借助有理数有限支撑乘积公式 $\lvert r\rvert_\infty \prod_{p \mid ab}\lvert r\rvert_p = 1$（[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)）及其数域高度非负性推论 $\operatorname{HeightLe}(c, 1) \implies c \ge 0$（[`HeightLe.nonneg`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg)），任何非零整格行列式的全位乘积下界被刚性托在 $1$ 之上，彻底禁止高维圆弧协体积单胞坍缩为零。
+4. **第四步——$m$ 步 $\theta$-提升圆弧链的边界—分母误差平方根拉锯**：在跨越尺度 $x > 0$ 的 $m$ 步 $\theta$-提升中继链上，内部主高度经首尾比值相消后仅余**两端入口平滑残差 $\mathcal{O}(x/m)$**，而每步有理同余中继累加的素分母与判别式复杂度形成**链内线性税 $\mathcal{O}(m)$**。精确平方配方法（`手工推导`）在唯一平方根鞍点 $m_* = \sqrt{x}$ 处锁死全局极小：
+   $$
+   \mathcal{E}_x(m) \;:=\; \frac{x}{m} + m \;=\; \left(\sqrt{\frac{x}{m}} - \sqrt{m}\right)^2 + 2\sqrt{x} \;\ge\; 2\sqrt{x} \qquad \bigl(m_* = \sqrt{x} = x^{1/2}\bigr),
+   $$
+   例如在基准尺度 $X = 64$ 处，$\mathcal{E}_{64}(8) = 8 + 8 = 16$ 严格低于两侧相邻整数步 $\mathcal{E}_{64}(7) = \frac{64}{7} + 7 = \frac{113}{7} = 16 + \frac{1}{7}$ 与 $\mathcal{E}_{64}(9) = \frac{64}{9} + 9 = \frac{145}{9} = 16 + \frac{1}{9}$；配合二次扭曲非抵消选择与朗道单侧引理，最终将全体非平凡零点钉死在临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$。
+
+我们将支撑上述跨账本投影桥、四步协体积高度引擎、八素数前沿罗宾纯算术证书及四维欧氏威尔逊格点反射正定性的十一条冻结定理集中立碑如下：
+
+::: {.theorem #thm-ou-ch15-rh-bridge-robin-wilson-anchors title="黎曼猜想与狄利克雷 GRH、单行列式高度界与乘积公式、Rallis 内积与凯莱—显式公式临界判据、八素数罗宾不等式及四维威尔逊反射正定性定理组" lean="D5/S3/Zeros/GRH.riemannHypothesis D5/S3/Zeros/GRH.LFunction_eq_zero_re D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula D5/S3/Arith/Robin/FewDistinctPrimes.robin_of_card_primeFactors_le_eight D5/S3/Arith/Robin/FewDistinctPrimes.robin_lt_223092870 D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity"}
+在所钉 `trureturing@dev` 锁文件的自守零点、算术高度、凯莱中线、显式公式、有理阿代尔、罗宾除数和及四维格点规范模块中，以下五组十一条冻结命题成立：
+
+1. **经典黎曼猜想与狄利克雷广义黎曼猜想**（[`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)、[`LFunction_eq_zero_re`](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)）：每个满足 $\zeta(s) = 0$ 且 $s \notin \{1, -2, -4, \ldots\}$ 的复数 $s$ 均满足 $\operatorname{Re}(s) = \frac{1}{2}$；对每个正模数 $N \ge 1$ 与模 $N$ 的狄利克雷特征 $\chi$，开临界带 $0 < \operatorname{Re}(s) < 1$ 内每个满足 $L(s, \chi) = 0$ 的零点均满足 $\operatorname{Re}(s) = \frac{1}{2}$。
+2. **格拉姆单行列式高度界、高度乘积非负性与有理阿代尔乘积公式**（[`one_determinant`](lean:D5/S3/Zeros/GRH/New/Heights/OneDeterminant.one_determinant)、[`HeightLe.nonneg`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.nonneg)、[`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)）：在 [@thm-ou-appb-volume-height] 的复内积空间基 $x : S \to W$、单射未扭曲映射 $u_o$、局部整格配对 $\lvert j\langle a, b\rangle\rvert_\ell \le 1$ 及重组矩阵行列式下界 $\lvert j\det M_{\iota,j}\rvert_\ell \ge e^{-e_\ell}\lvert j\gamma_\iota\rvert_\ell^k$ 假设下，归一化行列式体积比满足 $\operatorname{HeightLe}(\alpha + 2\delta + kg,\, (\nu_{\theta(\iota)}^2/\nu_o^2)_\iota)$，且对任意 $c \in \mathbb{R}$ 有 $\operatorname{HeightLe}(c, 1) \implies 0 \le c$；对任意非零有理数 $r \in \mathbb{Q}\setminus\{0\}$，其实绝对值与全体素数有限支撑 $p$-进范数之积满足 $\lvert r\rvert \cdot \prod^{\mathrm{fin}}_{p : \mathrm{Nat.Primes}} \operatorname{padicNorm}(p, r) = 1$。
+3. **Rallis 倍增内积公式、凯莱单位圆临界线判据与平方根幂次门槛**（[`inner_product_formula`](lean:D5/S3/Zeros/GRH/Lib/SiegelWeil/RallisInner/SharpData.inner_product_formula)、[`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)、[`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)）：在 [@thm-ou-ch03-rallis-bridge] 的 CM/Weil 数据、秩条件 $2\lvert n\rvert < \lvert m\rvert$、洁净条件 `IsClean f` 及快速衰减自守形式 $y, y' \in S.\operatorname{rapidFunctions}$ 下，$k(g) = \langle f', \omega_{1,b}(g,1)f\rangle\langle y', R(g)y\rangle_S$ 在 $U(S)(\mathbb{A})$ 上可积且 $\langle\theta_{f'}y', \theta_f y\rangle_T = \operatorname{vol}([U(T)])\int_{U(S)(\mathbb{A})} k(g)\,dg$；对任意 $s \in \mathbb{C}$，$\lVert\operatorname{cayleyRatio}(s)\rVert = 1 \iff \operatorname{Re}(s) = \frac{1}{2}$；且在前提 `hRH : RiemannHypothesis` 下，对一切 $\theta \in \mathbb{R}$ 有 $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$。
+4. **至多八个互异素因子及 $223{,}092{,}870$ 以下整数的罗宾不等式**（[`robin_of_card_primeFactors_le_eight`](lean:D5/S3/Arith/Robin/FewDistinctPrimes.robin_of_card_primeFactors_le_eight)、[`robin_lt_223092870`](lean:D5/S3/Arith/Robin/FewDistinctPrimes.robin_lt_223092870)）：对任意满足 $5040 < n$ 的自然数 $n \in \mathbb{N}$，若 $n$ 的互异素因子个数满足 $n.\operatorname{primeFactors}.\operatorname{card} \le 8$，或满足 $n < 223{,}092{,}870 = 2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13\cdot 17\cdot 19\cdot 23$，则除数和比值严格满足
+   $$
+   \frac{(\sigma_1(n) : \mathbb{R})}{n} \;<\; \exp(\gamma_{\mathrm{EM}})\,\ln(\ln n).
+   $$
+5. **四维可测群威尔逊格点奥斯特瓦尔德—施拉德反射正定性**（[`wilson_reflection_positivity`](lean:D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity)）：对配备左不变归一化概率测度 $\mu$ 的可测群 $G$、四维半盒格点尺寸 $n : \mathrm{Fin}\,4 \to \mathbb{N}$、$d$ 维可测酉表示数据 $D : \mathrm{GaugeData}\,G\,d$、逆耦合 $\beta \ge 0$ 及配置测度可积可观测量 $F : (\mathrm{Link}\,n \to G) \to \mathbb{C}$，存在非负实数 $r \ge 0$ 使四维欧氏威尔逊反射内积满足 $\operatorname{wilsonOS}(\mu, D, \beta, F) = (r : \mathbb{C})$。
+:::
+
+::: proof
+第 1 款在 `D5/S3/Zeros/GRH` 中结合短形式维数上界、整形式高度下界、$m \asymp \sqrt{x}$ 拉锯相消与二次扭曲朗道单侧判据排除 $\operatorname{Re}(s) > \frac{1}{2}$ 处的零点，再由函数方程对称至整条开临界带。第 2 款以未扭曲格拉姆行列式作公共辅助数，拼合局部整配对与重组行列式下界后调用数域乘积公式，并在有理数上对分子分母素因子逐位对消实绝对值与 `padicNorm`。第 3 款对倍增 $\theta$ 核施用 Siegel–Weil 公式展开有理等距轨道，由 $\lvert s - 1\rvert^2 - \lvert s\rvert^2 = 1 - 2\operatorname{Re}(s)$ 给出凯莱判据，并在显式公式下确立 $\frac{1}{2} < \theta$ 幂次充要界。第 4 款将 $n > 5040$ 归约为指数单调不增的素数幂正规形 $m \le n$，在 $10^{12}$ 以下做内核十二区间分表枚举、在 $10^{12}$ 以上调用前八素数饱和上界 $\prod_{p \le 19}\frac{p}{p-1} = \frac{323{,}323}{55{,}296}$，并由前九素数乘积 $223{,}092{,}870$ 推出无条件区间推论。第 5 款按时间反射超平面分解跨片链元字符正权展开，化威尔逊配分期望为半空间积分模平方的非负实和。完整证明由 Lean 内核检查。
+:::
+
+下方第二张实验卡将这套四步算术重整化引擎浓缩为可实时交互的格拉姆平行体与平方根拉锯天平：
+
+::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="four-step-gram-adelic-seesaw" height="540"}
+**四步算术重整化引擎：格拉姆协体积、阿代尔乘积账本与 $m_* = \sqrt{X}$ 拉锯平衡实验卡（`four-step-gram-adelic-seesaw`）。** 舞台左后方立紫色三元格拉姆砖（`det G₃ = 1/4`），中央紫色横梁左端（`0`）立品红色分母税方柱 $m$、右端（`1`）立青色端点余数方柱 $X/m$ 并由青色 $m$ 段圆弧接力链相连，右前方同步陈列 $r = X/m$ 各素位对数抵消归零的阿代尔乘积账本（$\prod_v \lvert r\rvert_v = 1$）；拖动琥珀色当前 $m$ 手柄或时间轴偏离 $X = 64$ 的唯一平方根平衡点 $m = 8$（`X/m + m = 16 = 2√X`），直观核验横梁向重侧倾斜及 `X/m + m > 16` 读数抬升（锚定 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 与 [@thm-ou-ch15-omega-axiom-free-anchors]）。
+:::
+
+---
+
+**全素数秩的预定成功精度（手工推导，`ARGUED`）。** 经典 RH 经现有有效 Robin 证明给出所有 $n>5040$ 的正裕度。在 [附录 C 的完整尾项论证](appendix-c.md#sec-ou-appc-robin-explicit-precision) 中，对该裕度作消失扰动，再证明极小值取得、全正整数支撑与单位位移曲率界，得到
+
+$$
+\gamma+\log\log\log n-\log(\sigma(n)/n)>\frac1{4000n},\qquad
+e^\gamma n\log\log n-\sigma(n)>\frac1{4000}.
+$$
+
+同处给出使现有 `RobinPositiveJudge` 成功的显式有理区间，所有级数索引不超过 $400000(n+1)^2$，并给出只依赖素数秩上界的有限头部／饱和尾部公式。整数域与原阈值保持不变。这项书面推导依赖经典三公理分析栈；红线一仍要求其严格零公理形式化，物理零拟合义务仍为 `0/4`。
+
+## 15.5.2 极小圆弧体无源等价关系与“一次正交 vs. 两次正交”时空等价定理 {#sec-ou-ch15-5-2}
+
+一旦看清平直切空间坐标如何按 $1 + x^2 = 1/\kappa$ 放大误差，要在零公理内核中建立不随尺度漂移的统一几何底座，就必须回到母流形 `ProjTernion` $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 及其原初极小圆弧时空体 $\mathcal{B}_\Omega$（[`ORTHO//QUANTUM` §30.4](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）。我们先将九条公理闭包严格为空集（`axioms = []`，蓝色 **`LEAN ✓ · 无公理`**）的 `OmegaMath` 核心定理定格如下：
+
+::: {.theorem #thm-ou-ch15-omega-axiom-free-anchors title="零公理正交三射线四分之一余量、中点二阶有理射流与三阶幂零、赫维茨晶核模方、FRACTRAN 步进确定性停机稳定及单纯闭环正合定理组" lean="D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"}
+在 `OmegaMath` 零公理巴格曼—格拉姆几何、二阶有理射流微积分、赫维茨矩阵与 FRACTRAN 自动机及单纯上边缘复形模块中，以下四组九条无公理命题（`axioms = []`）成立：
+
+1. **正交半步三射线四分之一格拉姆余量**（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）：基准整四元数三元组 $(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}}) = ((1,0,0,0),\, (1,1,0,0),\, (1,0,1,0))$ 在 `Omega.IntRatio.Equivalent` 下满足 $\operatorname{detGram3}(\mathrm{Quad4.one}, p_{\mathrm{Half}}, q_{\mathrm{Half}}) \approx \frac{1}{4}$。
+2. **自对偶赤道二阶有理保真射流与形式步元三阶幂零**（[`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`var_cube`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube)）：在二阶有理射流环 `Omega.Jet2` 的等价关系 `Jet2.Equivalent` 下，自对偶点 $x_0 = 1$ 处的保真射流满足 $\operatorname{kappaJetAt}(1) \approx \langle \frac{1}{2}, -\frac{1}{2}, \frac{1}{4}\rangle$，且一阶步生成元 $\mathrm{var} = \langle 0, 1, 0\rangle$ 满足 $(\mathrm{var} \cdot \mathrm{var}) \cdot \mathrm{var} \approx 0$。
+3. **赫维茨十二射影晶核模方恒四与 FRACTRAN 步进充要等价、单拍确定性及停机延步稳定**（[`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)、[`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic)、[`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)）：`Hurwitz.Core` 的全部 $12$ 枚射影核心代表元 `u` 均满足 `u.doubled.normSq = 2 * 2 = 4`；对任意程序 `prog : Fractran.Program` 与 $n, m \in \mathbb{N}$，恒有 $(\operatorname{Fractran.step}\,\mathrm{prog}\,n = \operatorname{some}\,m) \iff \operatorname{Fractran.Step}\,\mathrm{prog}\,n\,m$，同输入步进满足 `Step prog n m₁ → Step prog n m₂ → m₁ = m₂`，且一旦 `Halts prog (run prog k n)` 则对一切 $\mathrm{extra} \in \mathbb{N}$ 恒有 `run prog (k + extra) n = run prog k n`。
+4. **闭合有限顶点链零上链归零与无选择公理单纯二上链正合充要判据**（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：在满足群律 `G.Laws` 的任意交换加群 `G : AddCommGroup A` 上，任意零上链 $f : C^0(V, A)$ 沿任何闭合顶点链 `chain : VertexChain V base base` 求和恒满足 $\mathrm{chain}.\operatorname{sum}(G, d_0(G, f)) = 0$；且给定基顶点 $\mathrm{base} : V$，任意二上链 $F : C^2(V, A)$ 恒满足 $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = 0) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$。
+:::
+
+::: proof
+第 1 款与第 2 款在纯整数交叉相乘等价下直接归约 $3 \times 3$ 格拉姆行列式与 $(1 + (1+\eta)^2)^{-1} \pmod{\eta^3}$ 射流系数，核验 $\eta^3 \equiv 0$。第 3 款遍历 `Hurwitz.Core` 十二枚构造子的四平方和 $4$，并对有序分数表施行结构归纳证明求值步与关系谓词等价、首匹配唯一确定性及停机后对 `extra` 的归纳不变性。第 4 款沿有限链逐站伸缩抵消内部点，并以显式锥同伦 $e(x, y) = F(\mathrm{base}, x, y)$ 配 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 在不调用选择公理的前提下完成正合互推。完整证明由 Lean 内核检查。
+:::
+
+紧接着，我们将刻画无源三元流群保真度平移不变性、定基群分解、倍弧整系数保真律、旋量流群保范、射影圆对径闭合以及霍普夫核与双侧旋子自同构的九条 `AURICOmega` 冻结定理（绿色 **`LEAN ✓`**）汇编成组：
+
+::: {.theorem #thm-ou-ch15-heap-orthogonality-taiji-anchors title="三元流群保真平移不变与定基分解、测地倍增保真律与旋量流群保范、射影圆保真互补与对径闭合及霍普夫射线核、六拍轨道与双侧旋量换号充要定理组" lean="D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_kappa D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff"}
+在整四元数射影流群、抽象三元比较群、巴格曼—格拉姆倍弧、有号毕达哥拉斯旋量、齐次射影圆与实单位四元数霍普夫及双侧作用模块中，以下四组九条冻结命题成立：
+
+1. **三元流群有理保真度平移不变性与定基群乘逆分解**（[`kappa_heap_invariant`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant)、[`tri_eq_mul_inv_mul`](lean:D5/S3/Quantum/AURICOmega/TernaryComparisonGroup.TernaryComparison.tri_eq_mul_inv_mul)）：对任意整四元数 $a, b$ 与非零整四元数 $u, v$，三元代表元 $\operatorname{triad}(x, u, v) = (x\bar{u})v$ 在 `Omega.IntRatio.Equivalent` 下满足 $\kappa(\operatorname{triad}(a, u, v),\, \operatorname{triad}(b, u, v)) \equiv \kappa(a, b)$；在任意三元比较结构 $\mathcal{M}$ 选定基点 $o \in \mathcal{M}$ 诱导的群 `groupAt o`（$x \star_o z := [x, o, z]$，$x^{-1_o} := [o, x, o]$）中，恒有 $[x, y, z] = x \star_o y^{-1_o} \star_o z$。
+2. **测地倍弧整系数保真度律与有号旋量流群迭代模方守恒**（[`geodesic_doubling_kappa`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_kappa)、[`heap_norm_preserved`](lean:D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved)）：对任意非零整四元数 $a, b \in \mathrm{Quad4}$，测地倍增点 $\operatorname{triad}(b, a, b) = b\bar{a}b$ 在 `IntRatio.Equivalent` 下满足 $\kappa(a, \operatorname{triad}(b, a, b)) \equiv (2\kappa(a, b) - 1)^2$；对任意有号毕达哥拉斯旋量 `a, b : PythSpinor` 与一切自然数 $n \in \mathbb{N}$，流群反射序列 `heapAt a b n` 恒满足 $\operatorname{spinorNormSq}(\operatorname{heapAt}(a, b, n)) \equiv 1$。
+3. **齐次射影圆保真—展度恒一分账与对径极点无奇点闭合**（[`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one)、[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）：对一切满足 $\operatorname{Nonzero}(p, q)$ 的整数对 $(p, q)$，在 `IntRatio.Equivalent` 下恒有 $\kappa(p, q) + \operatorname{spread}(p, q) \approx 1$；且对一切非零整数 $p \neq 0$，对径极点 $(p, 0)$ 满足 $\kappa(p, 0) \approx 0$、$\operatorname{spread}(p, 0) \approx 1$、$\operatorname{cayleyX}(p, 0) \approx -1$ 与 $\operatorname{cayleyY}(p, 0) \approx 0$。
+4. **霍普夫球面内积射线核、体对角六拍旋量轨道与双侧单位四元数同号翻转充要判据**（[`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)、[`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)）：对一切 $x, y \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$，恒有 $\operatorname{rayKernel}(x, y) = \frac{1}{2}\bigl(1 + \langle\operatorname{hopf}(x), \operatorname{hopf}(y)\rangle_{\mathbb{R}}\bigr)$；体对角旋量满足六拍闭合轨道谓词 `PythSpinor.SixBeatOrbit`；且对任意 $p, q, p', q' \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}]$，双侧作用全同 $(\forall x \in \mathrm{unitary}\,\mathbb{H}[\mathbb{R}],\; p x q = p' x q')$ 当且仅当 $(p' = p \land q' = q) \lor (p' = -p \land q' = -q)$。
+:::
+
+::: proof
+第 1 款在右乘非零元 $p = \bar{u}v$ 时将内积平方与模方分母同约正因子 $\lVert p\rVert^4 > 0$，并由马尔采夫消去律与外结合律导出 `groupAt o` 的乘逆展开。第 2 款利用反射恒等式 $b\bar{a}b = 2\langle a, b\rangle b - \lVert b\rVert^2 a$ 算出内积 $2\langle a, b\rangle^2 - \lVert a\rVert^2\lVert b\rVert^2$ 与模方积 $(\lVert a\rVert^2\lVert b\rVert^2)^2$，并由四平方乘性维持每拍 `PythSpinor` 半径平方相等。第 3 款直接化简 $p^2 + q^2$ 分式并在 $q = 0, p \neq 0$ 处求值。第 4 款展开复旋量嵌入下 $\operatorname{hopf}(x) = x\mathbf{i}x^*$ 的实内积，核验体对角旋量六次幂归元，并在 $p x q = p' x q'$ 中代入 $x = 1$ 与纯虚基矢迫使中心因子属于 $\{\pm 1\}$。完整证明由 Lean 内核检查。
+:::
+
+依托 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]，极小圆弧时空体上的无源等价律与正交时空阶梯由三步纯有理代数直接锁定（代数恒等标 `LEAN ✓` / `手工推导`，物理时空与狄拉克算子对位标 `MODEL`）：
+
+- **无源流群圆弧等价关系（$\sim_\Omega$）与 `1×` 零膨胀传输**：在 `ProjTernion` $\mathbb{T}_3(\mathbb{Q})$ 上，定义两段有向圆弧 $(a, b)$ 与 $(c, d)$ 全息等价：
+  $$
+  (a, b) \;\sim_\Omega\; (c, d) \quad \Longleftrightarrow \quad [a, b, d] \;=\; c \quad \bigl(\text{射线等价 }\operatorname{triad}(a, b, d) \sim_{\mathrm{ray}} c\bigr).
+  $$
+  由于全程不借道局部平直切空间 $T_p M$，[@thm-ou-ch15-heap-orthogonality-taiji-anchors] 第 1 款 [`kappa_heap_invariant`](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.kappa_heap_invariant) 与第 2 款 [`heap_norm_preserved`](lean:D5/S3/Quantum/AURICOmega/OmegaCayleyRotation.heap_norm_preserved) 严格保证：无论沿流群链条搬运多少亿拍，有理保真度恒守 $\kappa([x, u, v], [y, u, v]) \equiv \kappa(x, y)$，误差放大率恒为精确的 **`1×`**。
+- **一次正交（$\perp^1 \iff$ 空间切面展开／一阶狄拉克联络 $\mathcal{D}$）**：设观察者当前历史记忆锚定在 `0` 阶过去极 $\mathbf{q}_0 = [1:0:0:0]$（$\kappa = 1$），任取单位纯虚正交轴 $\mathbf{u} = (0, u_x, u_y, u_z) \in \{\mathbf{i}, \mathbf{j}, \mathbf{k}\}$（$\lVert\mathbf{u}\rVert^2 = 1$），迈出最小正交半旋步 $\mathbf{q}_1 = 1 + \mathbf{u} \sim [1 : u_x : u_y : u_z]$（$\lVert\mathbf{q}_1\rVert^2 = 2$）。单步保真度精确等于
+  $$
+  \kappa(\mathbf{q}_0, \mathbf{q}_1) \;=\; \frac{\langle\mathbf{q}_0, \mathbf{q}_1\rangle^2}{\lVert\mathbf{q}_0\rVert^2\,\lVert\mathbf{q}_1\rVert^2} \;=\; \frac{1^2}{1 \times 2} \;=\; \mathbf{\frac{1}{2}},
+  $$
+  状态不偏不倚落入 **`1/2` 现在赤道视界**（二阶射流 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)，两正交半步撑开格拉姆体积余量 $\frac{1}{4}$，[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)），在记忆窗口正交分解下对应横向**纯空间切面展开**（一阶旋量联络算子 $\mathcal{D}$）。
+- **两次正交（$\perp^2 \iff$ 完整结构时间步进 $\Delta\tau$ ／ $\mathcal{D}^2 = \Delta$）**：沿同一极小圆弧执行无源流群自平行倍增，迈出**第二次正交跃迁**
+  $$
+  \mathbf{q}_2 \;:=\; [\mathbf{q}_1, \mathbf{q}_0, \mathbf{q}_1] \;=\; (1 + \mathbf{u})\cdot \overline{1}\cdot (1 + \mathbf{u}) \;=\; (1 - \lVert\mathbf{u}\rVert^2) + 2\mathbf{u} \;=\; 2\mathbf{u} \;\sim\; [0 : u_x : u_y : u_z].
+  $$
+  一方面，$[\mathbf{q}_0, \mathbf{q}_1, \mathbf{q}_2] = 1 \cdot (1 - \mathbf{u}) \cdot 2\mathbf{u} = 2(\mathbf{u} + 1) \sim \mathbf{q}_1$ 直接证得两段半弧满足极小圆弧等价 $(\mathbf{q}_0, \mathbf{q}_1) \sim_\Omega (\mathbf{q}_1, \mathbf{q}_2)$；另一方面，代入整系数倍弧律 [`geodesic_doubling_kappa`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_kappa) 立得
+  $$
+  \kappa(\mathbf{q}_0, \mathbf{q}_2) \;=\; \bigl(2\kappa(\mathbf{q}_0, \mathbf{q}_1) - 1\bigr)^2 \;=\; \left(2\times\frac{1}{2} - 1\right)^2 \;=\; \mathbf{0}!
+  $$
+  终态 $\mathbf{q}_2 = [0 : u_x : u_y : u_z]$ 在四维齐次内积下与过去锚严格正交（$\langle\mathbf{q}_0, \mathbf{q}_2\rangle = 0$，对应一维射影闭环的对径极点 $[1:0]$，[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)），在三维空间伴随旋转下完成 $180^\circ$ 相位翻转并闭合成 **`1` 阶未来极点**，触发 `1 ↦ 0'` 写入新记忆帧——在 `MODEL` 物理诠释中，**连续两次空间正交半旋（$\perp^2$）恒等于向前走完一拍结构时间闭合（$\Delta\tau$）**，揭示了相对论量子力学中“一阶空间旋量狄拉克算符平方等于二阶因果演化拉普拉斯算符（$\mathcal{D}^2 = \Delta$）”的零公理几何根源。
+
+::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="heap-equivalence-double-orthogonality" height="540"}
+**极小圆弧体无源流群等价（$\sim_\Omega$）与“一次正交即空间、两次正交即时间”实验卡（`heap-equivalence-double-orthogonality`）。** 在外边界对径点粘合（紫色外球壳 `κ = 0 · 对径点粘合`）的射影四元数转动向量球内，中心 $\mathbf{q}_0 = [1:0:0:0]$ 出发沿青色首段弧抵达青色同心内壳 $\kappa = 1/2$ 上的琥珀色当前站 $\mathbf{q}_1 = [1:r\mathbf{u}]$（$r = 1$ 时对应 $\perp^1$ 空间切面），再沿品红色第二步倍弧 $\mathbf{q}_1 \to \mathbf{q}_2 = [\mathbf{q}_1, \mathbf{q}_0, \mathbf{q}_1]$ 闭合至 $\kappa = 0$ 外边界 $\mathbf{q}_2 = [0:\mathbf{u}]$（$\perp^2$ 完整时间拍）；紫色虚线圆弧与圆珠同步画出平移对搬运后的等保真三点 `[q₀, g, h]`（锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]）。
+:::
+
+---
+
+## 15.5.3 三维真太极克利福德—霍普夫流形与 64 卦双侧旋子模 4 整除门分裂 {#sec-ou-ch15-5-3}
+
+将上述一／二次正交等价律嵌入四元齐次三元流形 $[w : x : y : z] \in \mathbb{T}_3(\mathbb{Q})$（详见姊妹卷 [`ORTHO//QUANTUM` §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)），旋量平面 $(w, x)$ 与 $(y, z)$ 的有理保真度分账
+$$
+\kappa_+(q) \;=\; \frac{w^2 + x^2}{w^2 + x^2 + y^2 + z^2}, \qquad \kappa_-(q) \;=\; \frac{y^2 + z^2}{w^2 + x^2 + y^2 + z^2}, \qquad \kappa_+(q) + \kappa_-(q) \;\equiv\; \mathbf{1}
+$$
+立即亮出三维真太极的完整拓扑骨架（`手工推导` + `LEAN ✓`，与三维互无偏基碰撞纯度守恒律 $\sum_{b} p_b^2 = 1 + \operatorname{tr}\rho^2$ 的结构对照见 [@rem-ou-ch15-robin-os-alpoge-boundaries] 第 3 条 `文献结果`）：一次正交切出的自对偶分界面 $\kappa_+ = \kappa_- = \frac{1}{2}$（$w^2 + x^2 = y^2 + z^2$）是光滑无折角的**克利福德环面** $\mathcal{T}_{\mathrm{Clifford}} \cong S^1 \times S^1 \subset S^3$，将 $S^3$ 等分为全同的阴阳双实心环体；两环体核心骨线 $C_+ = \{\kappa_+ = 1\}$ 与 $C_- = \{\kappa_- = 1\}$（经 [`rayKernel_eq_hopf`](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf) 映至霍普夫底球对径两极）呈链环数 $\mathrm{Lk} = +1$ 的**霍普夫互锁**，横截面切出互嵌双鱼眼；而连接 `0` 与 `1`、圆心钉在有理三元地标 $\frac{1}{4}$ 与 $\frac{3}{4}$ 的双半圆**太极 S 弧**，无需引入 $\pi$ 即凭欧氏同位相似比 $\frac{1}{2} + \frac{1}{2} \equiv 1$ 严格保持总弧长与外半圆视界相等，并在当下接点 $u = \frac{1}{2}$ 处共享竖直切向量 $(0, -1)$ 实现零折角曲率反号（闭环差分归零由 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop) 锁定）。
+
+::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="taiji-clifford-hopf-s-arc" height="540"}
+**三维真太极克利福德—霍普夫流形、三拍归元与零 $\pi$ 太极 S 弧实验卡（`taiji-clifford-hopf-s-arc`）。** 球极投影三维舞台切开紫色 $\kappa_+ = \kappa_- = 1/2$ 自对偶克利福德环面，露出青色阳体截面 $V_+$ 与环绕的青色阳脊 $C_+$、品红色阴体外晕 $V_-$ 与竖直穿心的品红色阴脊 $C_-$（$\mathrm{Lk} = +1$），以及紫色八卦节点与三拍大圆轨道 $1 \to \mathbf{h} \to \mathbf{h}^2 \to \mathbf{h}^3 = (-8, 0, 0, 0) \sim 1$；底盘平面太极并列青／品红双鱼与过墨色交点 `u = 1/2` 的零折痕 S 弧，拖动琥珀色当前拍手柄或时间轴可追踪三拍轨道与青／紫双跑者同速合拢（锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-heap-orthogonality-taiji-anchors]）。
+:::
+
+在整四元数环 $\mathbb{Z}^4$ 中，从 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 锁定的十二枚射影核心代表元中除去四枚坐标轴单位，由三爻符号三元组 $\mathbf{v}_a = (\epsilon_{a,1}, \epsilon_{a,2}, \epsilon_{a,3}) \in \{-1, +1\}^3$（$\lVert\mathbf{v}_a\rVert^2 = 3$，$a \in \{0, 1, \dots, 7\}$）恰好生成 **$8$ 枚八卦本原卦限整旋子** $\mathbf{h}_a = 1 + \mathbf{v}_a = (1, \epsilon_{a,1}, \epsilon_{a,2}, \epsilon_{a,3}) \in \mathbb{Z}^4$：每枚旋子的整数模方恒等于种子素数平方 $\lVert\mathbf{h}_a\rVert^2 = 1 + 3 = \mathbf{4 = 2^2}$，落于克利福德自对偶环面 $\kappa_+(\mathbf{h}_a) = \kappa_-(\mathbf{h}_a) = \frac{2}{4} = \mathbf{\frac{1}{2}}$ 与鱼眼保真层 $\kappa(\mathbf{1}, \mathbf{h}_a) = \mathbf{\frac{1}{4}}$，且连续自乘三拍精确射影归元 $\mathbf{h}_a^3 = (1 + \mathbf{v}_a)^3 = (1 - 9) + (3 - 3)\mathbf{v}_a = (-8, 0, 0, 0) \sim [1:0:0:0]$（对应六拍有号旋量轨道 [`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)）。
+
+将作用于内部记忆核的**左旋内卦** $\mathbf{L}_a = 1 + \mathbf{v}_a$ 与作用于外部接收视界的**右旋共轭外卦** $\bar{\mathbf{R}}_b = 1 - \mathbf{v}_b$ 双侧耦合（由 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff) 及实部 $+1 > 0$ 知全部 $64$ 枚算子两两严格互异，非交换词序整除敏感性见 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)），定义 **$8 \times 8 = 64$ 枚双侧有理旋子 $\Omega\text{-FRACTRAN}$ 模 $4$ 整除门**（`手工推导` / `NUM`）：
+$$
+\mathcal{G}_{a, b}(\mathbf{\Psi}) \;:=\; \frac{\mathbf{L}_a \cdot \mathbf{\Psi} \cdot \bar{\mathbf{R}}_b}{4}, \qquad (a, b) \in \{0,\dots,7\} \times \{0,\dots,7\}.
+$$
+记内外卦三爻汉明距离为 $d_H(a, b) := \frac{1}{2}\sum_{k=1}^3 \lvert\epsilon_{a,k} - \epsilon_{b,k}\rvert \in \{0, 1, 2, 3\}$，则欧氏内积恒为 $\mathbf{v}_a \cdot \mathbf{v}_b = 3 - 2 d_H(a, b)$。利用纯虚四元数乘法恒等式 $\mathbf{v}_a \mathbf{v}_b = -(\mathbf{v}_a \cdot \mathbf{v}_b) + \mathbf{v}_a \times \mathbf{v}_b$，仅用六行初等向量叉积代数即可将单位种子态 $\mathbf{\Psi} = \mathbf{1} = (1, 0, 0, 0)$ 上的分子 $\mathbf{L}_a \bar{\mathbf{R}}_b \in \mathbb{Z}^4$ 完全算清：
+$$
+\begin{aligned}
+\mathbf{L}_a \bar{\mathbf{R}}_b
+&= (1 + \mathbf{v}_a)(1 - \mathbf{v}_b) \;=\; 1 + \mathbf{v}_a - \mathbf{v}_b - \mathbf{v}_a \mathbf{v}_b \\
+&= \bigl(1 + \mathbf{v}_a \cdot \mathbf{v}_b\bigr) \;+\; (\mathbf{v}_a - \mathbf{v}_b) \;-\; (\mathbf{v}_a \times \mathbf{v}_b) \\
+&= \bigl(4 - 2 d_H(a, b)\bigr) \;+\; (\mathbf{v}_a - \mathbf{v}_b) \;-\; (\mathbf{v}_a \times \mathbf{v}_b) \;\in\; \mathbb{Z}^4.
+\end{aligned}
+$$
+对四分量施加 $\Omega\text{-FRACTRAN}$ 零余数模 $4$ 整除判据 $\mathbf{L}_a \bar{\mathbf{R}}_b \equiv \mathbf{0} \pmod 4$（步进语义锚定 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)），$64$ 卦当场呈现出零自由参数的 **`32` 玻色整格门 $+$ `32` 费米半整旋量门** 精确对称分裂（`8 + 24 + 32 = 64`）：
+
+- **当 $d_H(a, b) = 0$（$\mathbf{v}_b = \mathbf{v}_a$，共 $8 \times \binom{3}{0} = 8$ 门八纯卦）**：标量部为 $4 - 0 = 4$，虚部 $\mathbf{v}_a - \mathbf{v}_a - \mathbf{v}_a \times \mathbf{v}_a = \mathbf{0}$，故 $\mathbf{L}_a \bar{\mathbf{R}}_a = (4, 0, 0, 0) \equiv \mathbf{0} \pmod 4$，单拍整除通过并输出 $\mathcal{G}_{a,a}(\mathbf{1}) = (1, 0, 0, 0) \in \mathbb{Z}^4$（$\kappa = 1$）。
+- **当 $d_H(a, b) = 2$（恰有两爻反号、一爻同号，共 $8 \times \binom{3}{2} = 24$ 门双爻变偶卦）**：标量部为 $4 - 4 = 0$；不妨设第 $1$ 爻同号（$\epsilon_{b,1} = \epsilon_{a,1}$）而第 $2, 3$ 爻反号（$\epsilon_{b,2} = -\epsilon_{a,2},\; \epsilon_{b,3} = -\epsilon_{a,3}$），则 $\mathbf{v}_a - \mathbf{v}_b = (0,\, 2\epsilon_{a,2},\, 2\epsilon_{a,3})$，而叉积 $\mathbf{v}_a \times \mathbf{v}_b = (0,\, 2\epsilon_{a,1}\epsilon_{a,3},\, -2\epsilon_{a,1}\epsilon_{a,2})$！由于 $\epsilon_{a,k} \in \{\pm 1\}$，两项相减使其中一翻转轴精准相消为 $2 - 2 = 0$、另一翻转轴同号叠加为 $\pm 4$，故 $\mathbf{L}_a \bar{\mathbf{R}}_b \in \{(0, \pm 4, 0, 0),\, (0, 0, \pm 4, 0),\, (0, 0, 0, \pm 4)\} \equiv \mathbf{0} \pmod 4$，单拍整除通过并以 $4 : 1$ 满射落入六枚坐标轴纯虚极点 $\mathcal{G}_{a,b}(\mathbf{1}) \in \{\pm\mathbf{i}, \pm\mathbf{j}, \pm\mathbf{k}\} \subset \mathbb{Z}^4$（$\kappa = 0$，即 §15.5.2 的**两次正交**时间闭合极点！）。
+- **当 $d_H(a, b) \in \{1, 3\}$（单爻变 $24$ 门 $+$ 全错卦 $8$ 门，共 $32$ 门奇变卦）**：标量部 $4 - 2 d_H \in \{+2, -2\} \equiv 2 \pmod 4$，且三纯虚分量各自取 $\pm 2 \equiv 2 \pmod 4$（对 $d_H = 1$，未变两爻的差为 $0$、叉积为 $\pm 2$，变爻的差为 $\pm 2$、叉积为 $0$；对 $d_H = 3$，$\mathbf{v}_b = -\mathbf{v}_a \implies \mathbf{v}_a \times \mathbf{v}_b = \mathbf{0}$ 且 $\mathbf{v}_a - \mathbf{v}_b = 2\mathbf{v}_a$），四分量模 $4$ 余数全为 $2$，故单拍被模 $4$ 整格门严格阻断于半整赫维茨旋量壳 $\mathcal{G}_{a,b}(\mathbf{1}) = (\pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}) \notin \mathbb{Z}^4$（$\kappa = \frac{1}{4}$）。按手工推导，从单位种子 $1$ 出发并允许有理中间态。两个归一化因子均属赫维茨单位群 $2T$，故各步仍在群内。其整坐标单位是 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$。令 $c:2T\to 2T/Q_8\cong\mathbb Z/3\mathbb Z$ 为商映射，$u_a=\mathbf L_a/2$、$u_b=\mathbf R_b/2$。每一步给出 $c(\mathcal G_{a,b}(X))=c(X)+c(u_a)-c(u_b)$。由于 $2T\cap\mathbb Z^4=Q_8$，恰好两枚奇门后回整当且仅当两步增量相消。互换内外卦把增量取反，所以 $32$ 枚奇门的两个非零增量各占 $16$ 枚。$32^2=1{,}024$ 对有序奇门中有 $512$ 对满足此条件，包括全部 $32$ 对镜像门 $\mathcal G_{b,a}\circ\mathcal G_{a,b}$。首次回整也可以发生在第三拍。例如取 $u=(1+i+j+k)/2$，取 $u_a=u,\ u_b=\bar u$（$\mathbf v_b=-\mathbf v_a$），则 $G(X)=uXu$ 从 $1$ 依次到达 $(-1+i+j+k)/2$、$(-1-i-j-k)/2$ 和 $1$。若要求每一步都通过整除检验，这条路径在第一步即被拒绝。
+
+| 卦象拓扑分类 | 三爻汉明距离 $d_H(a,b)$ | 门数量 | 分子 $\mathbf{L}_a\bar{\mathbf{R}}_b \bmod 4$ | $\Omega\text{-FRACTRAN}$ 单拍输出 $\mathcal{G}_{a,b}(\mathbf{1})$ | 保真度 $\kappa$ 与时空正交角色（`MODEL`） |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **八纯卦（内外同卦）** | $d_H = 0$ | **$8$ 门** | $(0, 0, 0, 0)$ | **整除通过** $\mapsto (1, 0, 0, 0) \in \mathbb{Z}^4$ | $\kappa = 1$ · `0` 阶过去恒等稳定子（三维卦限轴轮换） |
+| **双爻变偶卦** | $d_H = 2$ | **$24$ 门** | $(0, 0, 0, 0)$ | **整除通过** $\mapsto (0, \pm 1, 0, 0)$ 等六极点 $\in \mathbb{Z}^4$ | $\kappa = 0$ · `1` 阶**两次正交**因果时间闭合跃迁（$\perp^2$） |
+| **单爻变／全错奇卦** | $d_H \in \{1, 3\}$ | **$32$ 门** | $(2, 2, 2, 2)$ | **模 $4$ 余 $2$ 阻断** $\mapsto (\pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}, \pm\frac{1}{2}) \notin \mathbb{Z}^4$ | $\kappa = \frac{1}{4}$ · `1/2` 阶费米半整旋量壳（有理路径可在后续步骤回整） |
+
+`ARGUED` 只用一个标量，怎样判断每拍的状态是否回到整格？从 $q_0=1$ 出发，每拍按归一化门 $q_n=u_{\alpha_n}q_{n-1}\overline{u_{\beta_n}}$ 更新。中间态可为半整，整个轨迹留在单位 Hurwitz 四元数群内。取固定探针 $v=(a,b,c)/D$，其中 $D>0$，四个整数的最大公约数为 $1$，且 $a^2+b^2+c^2=D^2$。将 $v$ 视为纯虚四元数。以 $q=q_n$ 表示第 $n$ 拍更新后的状态，在该拍同步读出 $x=v\cdot(qv\bar q)$，即初始方向与旋转后方向的点积。平方模四只能是零或一，故 $D$ 为奇数且 $a,b,c$ 中恰有一个奇数。整格单位对坐标轴只作符号翻转，$D^2x$ 是三个带符号平方之和，为奇数。半整单位带符号地循环置换三根轴，$D^2x$ 是 $ab,bc,ca$ 的带符号和，为偶数。从第一拍起，首次出现奇数的拍号就是首次回整时间。首拍为奇数就记为一拍回整。若有限记录全部为偶数，只能确定到末拍仍在整格之外。取绝对值仍保留奇偶性。已知 $D$ 时，只要每拍标量读数的绝对误差严格小于 $1/(2D^2)$，将读数放大 $D^2$ 倍后取最近整数即可判别。
+
+对无穷多个分母，等号处已有两个可能的落点。取 $v=(t,t,t+1)/D$。从 $(s,D)=(1,1)$ 反复迭代 $(s,D)\mapsto(7s+12D,4s+7D)$，每次取 $t=(s-1)/3$。递推保持 $s^2-3D^2=-2$ 与 $s\equiv1\pmod3$，故 $2t^2+(t+1)^2=D^2$。令 $u=(1+i+j+k)/2$。首拍取卦旋子标签 $(u_{\alpha_1},u_{\beta_1})=(u,u)$ 得 $u\bar u=1$。取 $(u,\bar u)$ 得 $uu=u^2$。后者使 $(i,j,k)$ 循环至 $(k,i,j)$。两者分别读出 $1$ 与 $1-1/D^2$。中点与两种状态都相容。例如 $v=(6,6,7)/11$ 给出 $1$ 与 $120/121$。 [逐门复算与误差边界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295939024)
+
+::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
+**64 卦双侧旋子 $\Omega\text{-FRACTRAN}$ 模 4 整除门 `8 + 24 + 32 = 64` 精确分裂实验卡（`hexagram-mod4-gates-and-red-lines`）。** 转动向量球标示中心青色恒等落点 `1 · κ = 1`（`8` 门八纯卦 $d_H = 0$ 通过）、外圈六枚紫色坐标轴极点 `i、j、k · κ = 0`（`24` 门双爻变 $d_H = 2$ 紫色实线箭头 `PASS`，默认静帧展示 `乾 · 震` 落于 `(0, 0, 0, 1) ∈ ℤ⁴`）与内层品红色半整数立方壳 `(±½, ±½, ±½, ±½) · κ = 1/4`（拖动琥珀色当前门手柄或时间轴遍历 `32` 门奇变卦时呈品红色虚线箭头与圆环 `BLOCKED`，锚定 [@thm-ou-ch15-omega-axiom-free-anchors] 与 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]）。
+:::
+
+---
+
+## 15.5.4 真值分账、六素数罗宾晶格接口与三大未闭合红线 {#sec-ou-ch15-5-4}
+
+遵循全书“定义命题不等于证明命题、三维交互示意不替代内核真值”的记账铁律，我们将本节确立的结构统一模型、精确有理算例、五维证据分层总表、经典文献边界以及三道未闭合证明红线逐一锁定。
+
+::: {.definition #def-ou-ch15-projection-bridge-and-hexagram-synthesis title="跨账本奈奎斯特投影桥、一／二次正交时空律与 64 卦模 4 整除门综合架构（MODEL）"}
+在三元流形 $\mathbb{T}_3(\mathbb{Q})$ 与极小圆弧时空体 $\mathcal{B}_\Omega$ 上，定义 **`OMEGA//UNIFY-BRIDGE` 结构综合模型**（`MODEL`）：
+
+1. **跨账本奈奎斯特投影桥**：将临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$ 诠释为无内禀截断误差的紧致素数旋子流形投射至局部拉伸率为 $1 + x^2 = 1/\kappa$ 的一维平直切空间标尺时的最优平方根相消边界，并以格拉姆协体积、Rallis 拉锯、阿代尔乘积下界与 $m_* = \sqrt{x}$ 步链平衡作为跨尺度重整化模板；
+2. **一／二次正交时空等价律**：以无源流群等价 $(a, b) \sim_\Omega (c, d) \iff [a, b, d] = c$ 取代切空间平行移动，将单步半旋 $\kappa(\mathbf{q}_0, \mathbf{q}_1) = \frac{1}{2}$（$\perp^1$）对读为一阶空间切面展开（$\mathcal{D}$），将自平行倍增 $\kappa(\mathbf{q}_0, \mathbf{q}_2) = (2\cdot\frac{1}{2}-1)^2 = 0$（$\perp^2$）对读为完整一拍结构时间闭合（$\Delta\tau,\; \mathcal{D}^2 = \Delta$）；
+3. **$64$ 卦双侧模 $4$ 整除门编码**：从单位种子 $1$ 出发，$8+24=32$ 枚门单拍通过整除检验，另 $32$ 枚单拍余 $2$。模型分别赋予它们玻色整格跃迁与费米半旋量通道的读法。允许有理中间态时，一个前缀的终态是整坐标，当且仅当该前缀的累计陪集增量为零。
+:::
+
+::: {.example #ex-ou-ch15-hexagram-seesaw-robin-audit title="定量核验：三纯虚轴一／二次正交等价、64 卦模 4 计数与奇门复合、X = 64 拉锯极小及六至八素数阶乘罗宾裕度"}
+我们在纯有理数域 $\mathbb{Q}$ 与双精度对数下逐项核验本节四组核心定量断言（`手工推导` / `NUM`）：
+
+1. **全部三根纯虚轴 $\mathbf{u} \in \{\mathbf{i}, \mathbf{j}, \mathbf{k}\}$ 上的一／二次正交圆弧等价核验**：取 $\mathbf{q}_0 = (1,0,0,0)$，对 $\mathbf{q}_{1,\mathbf{i}} = (1,1,0,0)$、$\mathbf{q}_{1,\mathbf{j}} = (1,0,1,0)$、$\mathbf{q}_{1,\mathbf{k}} = (1,0,0,1)$，均有 $\kappa(\mathbf{q}_0, \mathbf{q}_{1,\mathbf{u}}) = \frac{1}{1\cdot 2} = \frac{1}{2}$；流群倍增 $\mathbf{q}_{2,\mathbf{u}} = \operatorname{triad}(\mathbf{q}_{1,\mathbf{u}}, \mathbf{q}_0, \mathbf{q}_{1,\mathbf{u}})$ 依次给出 $(0,2,0,0) \sim [0:1:0:0]$、$(0,0,2,0) \sim [0:0:1:0]$、$(0,0,0,2) \sim [0:0:0:1]$，全部满足 $\langle\mathbf{q}_0, \mathbf{q}_{2,\mathbf{u}}\rangle = 0$、$\kappa(\mathbf{q}_0, \mathbf{q}_{2,\mathbf{u}}) = 0$ 及 $\operatorname{triad}(\mathbf{q}_0, \mathbf{q}_{1,\mathbf{u}}, \mathbf{q}_{2,\mathbf{u}}) = 2\mathbf{q}_{1,\mathbf{u}} \sim \mathbf{q}_{1,\mathbf{u}}$，故 $(\mathbf{q}_0, \mathbf{q}_{1,\mathbf{u}}) \sim_\Omega (\mathbf{q}_{1,\mathbf{u}}, \mathbf{q}_{2,\mathbf{u}})$。
+2. **$64$ 卦模 $4$ 分裂计数与两枚奇门成对复合归整见证**：遍历 $8$ 枚内卦 $\mathbf{v}_a \in \{\pm 1\}^3$，每个 $\mathbf{v}_a$ 恰有 $\binom{3}{0} = 1$ 枚 $d_H = 0$ 外卦、$\binom{3}{2} = 3$ 枚 $d_H = 2$ 外卦与 $\binom{3}{1} + \binom{3}{3} = 3 + 1 = 4$ 枚奇距离外卦，乘以 $8$ 得精确分拆 $8 + 24 + 32 = 64$。任取单爻变奇门代表 $\mathbf{L}_0 = (1,1,1,1)$、$\bar{\mathbf{R}}_1 = (1,-1,-1,1)$（$d_H(0,1) = 1$，其中 $\mathbf{v}_0 = (1,1,1)$，$\mathbf{v}_1 = (1,1,-1)$），单拍输出 $\mathcal{G}_{0,1}(\mathbf{1}) = \frac{1}{4}(2, 2, -2, 2) = (\frac{1}{2}, \frac{1}{2}, -\frac{1}{2}, \frac{1}{2}) \notin \mathbb{Z}^4$ 被模 $4$ 门阻断。以下两个复合都允许经过该有理中间态。将其与对径共轭奇门 $\mathcal{G}_{7,6}$（$\mathbf{v}_7 = -\mathbf{v}_0$，$\mathbf{v}_6 = -\mathbf{v}_1$，$d_H(7,6) = 1$）成对复合得 $\mathcal{G}_{7,6}(\mathcal{G}_{0,1}(\mathbf{1})) = \frac{1}{16}(4\cdot\mathbf{1}\cdot 4) = (1, 0, 0, 0) \in \mathbb{Z}^4$，与转置奇门 $\mathcal{G}_{1,0}$（$d_H(1,0) = 1$）成对复合亦由 $\mathbf{L}_1\mathbf{L}_0 = 4\mathbf{i}$、$\bar{\mathbf{R}}_1\bar{\mathbf{R}}_0 = -4\mathbf{j}$ 精确归整为 $\mathcal{G}_{1,0}(\mathcal{G}_{0,1}(\mathbf{1})) = \frac{1}{16}(4\mathbf{i})(-4\mathbf{j}) = (0, 0, 0, -1) \in \mathbb{Z}^4$！
+3. **尺度 $X = 64$ 处拉锯误差严格极小验算**：$\mathcal{E}_{64}(8) = \frac{64}{8} + 8 = \mathbf{16}$，对比左邻 $\mathcal{E}_{64}(7) = \frac{64}{7} + 7 = \mathbf{\frac{113}{7}} = 16 + \frac{1}{7} > 16$ 与右邻 $\mathcal{E}_{64}(9) = \frac{64}{9} + 9 = \mathbf{\frac{145}{9}} = 16 + \frac{1}{9} > 16$。
+4. **六至八素数阶乘（$M_6, M_7, M_8 > 5040$）的精确有理罗宾除数比与裕度对账**：记经典临界例外点 $5040 = 2^4\cdot 3^2\cdot 5\cdot 7$（$\frac{\sigma_1(5040)}{5040} = \frac{403}{105} \approx 3.838095 > e^\gamma\ln\ln 5040 \approx 3.816877$）。跨过 $5040$ 进入 [`ORTHO//QUANTUM` §31.8](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch31-s08-primorial-cascade-vernier-resolution-and-finite-register-cap.md) 与 [§38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md) 的六素数寄存器 $M_6 = 2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13 = \mathbf{30{,}030} > 5040$（并延伸至 $M_7 = 510{,}510$、$M_8 = 9{,}699{,}690$，全部落入 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 第 4 款 [`robin_of_card_primeFactors_le_eight`](lean:D5/S3/Arith/Robin/FewDistinctPrimes.robin_of_card_primeFactors_le_eight) 与 [`robin_lt_223092870`](lean:D5/S3/Arith/Robin/FewDistinctPrimes.robin_lt_223092870) 的内核认证域）：
+   - **$M_6 = 30{,}030$**：$\sigma_1(30{,}030) = 3\cdot 4\cdot 6\cdot 8\cdot 12\cdot 14 = 96{,}768$，约去最大公因数 $42$ 得最简分数 $\frac{\sigma_1(30{,}030)}{30{,}030} = \mathbf{\frac{2{,}304}{715}} \approx 3.222378 < e^\gamma\ln\ln(30{,}030) \approx 4.155437$（即使倍增高指数至 $2^2\cdot 3^2\cdot 5\cdot 7\cdot 11\cdot 13 = 180{,}180$，比值 $\frac{224}{55} \approx 4.072727$ 亦严格低于 $e^\gamma\ln\ln(180{,}180) \approx 4.440831$）；
+   - **$M_7 = 510{,}510 = 17 M_6$**：$\frac{\sigma_1(510{,}510)}{510{,}510} = \frac{2{,}304}{715}\cdot\frac{18}{17} = \mathbf{\frac{41{,}472}{12{,}155}} \approx 3.411929 < e^\gamma\ln\ln(510{,}510) \approx 4.587868$；
+   - **$M_8 = 9{,}699{,}690 = 19 M_7$**：$\frac{\sigma_1(9{,}699{,}690)}{9{,}699{,}690} = \frac{41{,}472}{12{,}155}\cdot\frac{20}{19} = \mathbf{\frac{165{,}888}{46{,}189}} \approx 3.591504 < e^\gamma\ln\ln(9{,}699{,}690) \approx 4.947907$。
+:::
+
+下表将本节五大核心命题模块按仓库标准认识论层级做一次性硬核裁定，彻底隔离机器已证数学定理与开放物理统一假说：
+
+| 命题模块 | 仓库证据等级 | 当前真实状态与严格边界裁定 |
+| :--- | :---: | :--- |
+| **1. 经典 RH 与狄利克雷 GRH** | **`LEAN ✓`**（经典三公理栈） | `D5/S3/Zeros/GRH` 已在 `Mathlib` 标准定义下通过 Lean 内核校验（[@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 第 1 款），但依赖 `{propext, Classical.choice, Quot.sound}` 及实复分析连续统脚手架 |
+| **2. 零公理圆弧原胞、一／二次正交与 $64$ 卦模 $4$ 分裂** | **`LEAN ✓ · 无公理`** $+$ **`手工推导 · NUM`** | 九条 `OmegaMath` 基础锚点满足 `axioms = []`（[@thm-ou-ch15-omega-axiom-free-anchors]），配合倍弧律（[@thm-ou-ch15-heap-orthogonality-taiji-anchors]）与有限整四元数算术，`64 = 8 + 24 + 32` 模 $4$ 整除分裂 $100\%$ 可判定闭合 |
+| **3. RH 向零公理 `OmegaMath` 的无 $\zeta$ 算术降维** | **`LEAN ✓`**（$\omega(n)\le 8$）$\to$ **`OPEN`**（全阶无公理） | **红线一（公理隔离）**：直接 `import` 经典 RH 证明会将 `Classical.choice` 与实无穷传染进 `OmegaMath`；`trureturing` 已认证 $5040 < n$ 且 $\omega(n) \le 8$（含 $M_6 = 30{,}030$ 至 $n < 223{,}092{,}870$）的罗宾不等式，向任意素数秩推广的纯有理无 $\zeta$ 零公理桥仍属 `OPEN` |
+| **4. 紧致正定圆弧 $\to$ 真实洛伦兹量子场论** | **`LEAN ✓`**（欧氏威尔逊格）$\to$ **`OPEN`**（圆弧引力延拓） | **红线二（度规解析延拓）**：Rallis 拉锯与三维太极球均运行于紧致正定空间；虽已证四维超立方威尔逊反射正定性（`wilson_reflection_positivity`），但离散有理圆弧体与含共形模雷吉引力的奥斯特瓦尔德—施拉德反射正定性及实时间洛伦兹重构仍属 `OPEN` |
+| **5. 物理四大力耦合常数与三代质量谱统一** | **`MODEL`** ／ **`OPEN`**（`4/4` 见证 vs. `0/4` 零拟合） | **红线三（杜绝过度外推）**：数论中证明 RH **绝不自动解决**物理学万物理论（TOE）；极小圆弧与 $64$ 卦旋子门给出离散对称骨架，但仍无法无自由参数地导出 $\alpha^{-1} \approx 137.035999$、$G_N$ 或三代费米子质量谱（[@prob-ou-q1-action-and-ew]–[@prob-ou-q4-lorentzian-gravity-and-dark-energy]） |
+
+::: {.remark #rem-ou-ch15-robin-os-alpoge-boundaries title="罗宾等价判据、奥斯特瓦尔德—施拉德反射正定性、互无偏基纯度与自守拉锯文献边界（文献结果 / OPEN）"}
+**文献结果，超出上方定理盒的部分未在本书形式化。** 为保持引证谱系清晰，我们将本节涉及的四组经典文献与未决边界记录如下：
+
+1. **罗宾除数和等价判据**：G. Robin（*J. Math. Pures Appl.* (9) **63**, 187–213, 1984）证明经典黎曼猜想成立当且仅当对一切整数 $n > 5040$ 恒有 $\sigma_1(n) < e^{\gamma_{\mathrm{EM}}} n \ln\ln n$；[@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 第 4 款在不调用 RH 的前提下直接以初等指数正规形与区间表形式化了 $\omega(n) \le 8$ 及 $5040 < n < 223{,}092{,}870$ 的无条件分支，而一般罗宾等价定理及纯有理无超越数改写未在本仓零公理栈中形式化。
+2. **奥斯特瓦尔德—施拉德反射正定性与威尔逊格点规范**：从欧氏格林函数或格点关联函数重构满足微观因果性与正定希尔伯特内积的实时间怀特曼（Wightman）量子场论，由 K. Osterwalder 与 R. Schrader（*Commun. Math. Phys.* **31**, 83–112, 1973；**42**, 281–305, 1975）确立反射正定性公理，紧致格点规范作用量及其反射正定性源于 K. G. Wilson（*Phys. Rev. D* **10**, 2445–2459, 1974）与 K. Osterwalder & E. Seiler（*Ann. Phys.* **110**, 440–471, 1978）。
+3. **三维互无偏基碰撞纯度守恒对照**：在素数幂维希尔伯特空间中，完备互无偏基（MUB，W. K. Wootters & B. D. Fields, *Ann. Phys.* **191**, 363–381, 1989；A. Klappenecker & M. Rötteler, *LNCS* **2948**, 137–144, 2004）测量概率平方和满足 $\sum_{b=0}^{d}\sum_{m=1}^{d} p_{b,m}^2 = 1 + \operatorname{tr}(\rho^2)$（单量子比特 $d = 2$ 布洛赫球上三正交轴极化分账满足 $x^2 + y^2 + z^2 = 2\operatorname{tr}\rho^2 - 1 \le 1$），为太极旋量保真分账 $\kappa_+ + \kappa_- \equiv 1$ 提供量子信息论侧的文献对照。
+4. **Rallis 内积公式、库德拉拉锯对偶与 2026 年形式化证明来源**：$\theta$-提升倍增内积公式源于 S. Rallis（*Compos. Math.* **51**, 333–399, 1984），对偶约化对拉锯恒等式源于 S. S. Kudla（*Progr. Math.* **46**, 244–268, 1984）；Levent Alpöge 于 2026 年 11 月 20 日发布的 `175,187` 模块 Lean 4 证明及导入 `D5/S3/Zeros/GRH` 的 [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/GUIDE.md) 约 $76{,}000$ 行精简版见 [第三章 §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) 与 [附录 B §B.2](appendix-b.md#sec-ou-appb-epistemic-ledger)。
+:::
+
+::: {.problem #prob-ou-ch15-three-unclosed-red-lines title="跨栈统一路线的三大未闭合证明红线：零公理无 ζ 算术桥、离散圆弧 OS 反射正定性与物理耦合常数零拟合导出"}
+在推进 `OMEGA//UNIFY` 与零公理基座 `OmegaMath` 合拢的后续研究中，任何声称完成“数论—几何—物理终极闭合”的工作，必须正面提交以下三项尚未解决的严格数学—物理证明（`OPEN`）：
+
+1. **红线一（公理隔离——向零公理 `OmegaMath` 的无 $\zeta$ 纯算术桥接）**：在不导入 `Classical.choice`、不引入实复连续统 $\mathbb{R}/\mathbb{C}$ 与不定义超越解析 $\zeta(s)$ 或 $e^\gamma\ln\ln n$ 的前提下，于严格零公理内核 `OmegaMath`（`axioms = []`）中构造纯有理可计算的除数和不等式或有限格拉姆协体积有理下界，将 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 第 4 款在 $M_6 = 30{,}030$ 至 $\omega(n) \le 8$ 上的有限素数罗宾认证无污染地推广至任意有限素数秩，化作一条可直接 `#eval` 归约执行的构造性算术收敛定理。 其经典书面层面的全秩成功索引见 [附录 C](appendix-c.md#sec-ou-appc-robin-explicit-precision)；严格 `axioms=[]` 的证明义务仍保留。
+2. **红线二（度规解析延拓——离散有理圆弧体的奥斯特瓦尔德—施拉德反射正定性）**：超越四维超立方紧规范群欧氏威尔逊格点反射正定性（[`wilson_reflection_positivity`](lean:D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity)），在紧致有理三元球 $\mathbb{T}_3(\mathbb{Q})$ 的离散极小圆弧时空体 $\mathcal{B}_\Omega$ 配分函数上形式化建立离散圆弧奥斯特瓦尔德—施拉德（Osterwalder–Schrader）反射正定性与实时间洛伦兹希尔伯特重构定理，证明从正定紧致群 $\mathrm{SU}(2)\times\mathrm{SU}(2)$ 解析延拓回非紧致洛伦兹光锥时严格保持微观因果幺正性，并攻克 [@prob-ou-q4-lorentzian-gravity-and-dark-energy] 第 1 款指明的裸雷吉螺旋度 $\pm 1$ 向量扇区及含无界共形模正偏振扇区的反射正定性障碍。
+3. **红线三（杜绝过度外推——物理四大力耦合常数与三代质量谱的无自由参数导出）**：明确严守“数论中黎曼猜想获证 $\neq$ 物理学万物理论已获解决”的科学红线，在极小圆弧体与 $64$ 卦双侧旋子门的离散对称骨架之上构建可证伪的定量动力学重整化流与选权作用量，正面回应 [@prob-ou-q1-action-and-ew]–[@prob-ou-q4-lorentzian-gravity-and-dark-energy] 的全部 `0/4` 零拟合门禁，在零事后参数拟合下定量导出精细结构常数 $\alpha^{-1} \approx 137.035999$、牛顿引力常数 $G_N$（层级比 $v/M_P \sim 10^{-17}$ 与暗能量 $\Lambda\ell_P^2 \sim 10^{-122}$）以及三代带电费米子与中微子质量混合谱。
+:::
+
+## 任意素数秩的无 zeta 有限证书 {#ou-arbitrary-prime-rank-rational-bound}
+
+`ARGUED` 令正整数 $x$ 的二进深度 $c(x)$ 由 $2^{c(x)}\le x<2^{c(x)+1}$ 定义。对每个整数 $n\ge16$，置 $B=c(n),L=c(B)$。如下纯有理除数和界对不同素因子数及其指数均无限制。
+
+$$
+(L-1)\sigma_1(n)<6nL^2.
+$$
+
+它关于 $L$ 的阶在绝对乘法常数意义下为最优，并给出第一条红线的初等有限秩界，以下 Euler 因子还有单独的精确收敛证书。Robin 常数与精确 Robin 阈值属于更强的算术目标。
+
+对任意有限不同素数集合 $S$，定义
+
+$$
+P=\prod_{p\in S}(1-p^{-1})^{-1},\quad \mu=\sum_{p\in S}\frac{c(p)}{p-1},\quad T_K=\sum_{\sum_p c(p)a_p\le K}\prod_{p\in S}p^{-a_p},\qquad R=\prod_{p\in S}(1-(3/2)^{c(p)}/p)^{-1}.
+$$
+
+其中 $a_p$ 为非负整数，各求和及乘积均有限。令 $q=3/2$，精确有理证书为
+
+$$
+0\le P-T_K\le\min\left(\frac{P\mu}{K+1},Rq^{-K-1}\right).
+$$
+
+事实上对每个素数置 $r=1/p$。取有限变量 $J_p$，在 $0\le j\le K$ 的权重为 $(1-r)r^j$，于 $j=K+1$ 的权重为 $r^{K+1}$。由望远镜求和知权重和为一，且 $1\le j\le K+1$ 时 $\Pr(J_p\ge j)=r^j$。取乘积权重及 $W=\sum c(p)J_p$。由于 $c(p)\ge1$，$W\le K$ 的权重精确为 $T_K/P$。利用 $J_p$ 的指示函数和给出 $\mathbb E J_p\le1/(p-1)$，故 $W>K$ 的权重至多为 $\mu/(K+1)$。对几何界取 $v=q^{c(p)}$，用有限恒等式 $v^{J_p}=1+(v-1)\sum_{j=1}^{J_p}v^{j-1}$。有限几何求和给出 $\mathbb E v^{J_p}\le(1-r)/(1-vr)$，其中 $vr\le(3/4)^{c(p)}\le3/4$。将各不等式相乘，并在舍去集合使用 $q^W\ge q^{K+1}$。对 $c\ge1$ 归纳得 $2(3/2)^c\le2^c+1$，初项为等号，递推余量为 $(2^c-1)/2$。由 $p\ge2^{c(p)}$，$R/P$ 各因子 $(p-1)/(p-q^{c(p)})$ 至多为二，且 $(2/3)^2<1/2$。特别地，对任意正整数 $m$，$K+1\ge2(|S|+m)$ 足以使相对误差至多为 $2^{-m}$。
+
+可在无需枚举指数箱的情况下计算截断和。初始 $A_0=1$，且 $1\le j\le K$ 时 $A_j=0$。对 $S$ 中每个素数，按递增顺序访问 $j=c(p),\ldots,K$，将 $A_j$ 更新为 $A_j+A_{j-c(p)}/p$。由步长为 $c(p)$ 的截断几何多项式乘法系数递推，$T_K=\sum_{j=0}^K A_j$，故对任一给定素数表有有限有理证书及显式一致截断界。
+
+证明除数和不等式，先令 $S$ 为不超过整数 $B\ge2$ 的任意素数集，置 $L=c(B)$。对每个正整数 $u\le B$，$S$ 中整除 $u$ 的不同素数之积整除 $u$，故 $\sum_{p\in S,p\mid u}c(p)\le c(u)$。求和得 $\sum_{p\in S}c(p)\lfloor B/p\rfloor\le(B-1)L$。对 $v=\lfloor B/p\rfloor\ge1$，写 $B=vp+s,0\le s<p$，有 $2v(p-1)-(B-1)=(v-1)(p-2)+(p-1-s)\ge0$。两个初等比较给出 $\mu\le2L$。对任意 $M\ge1$ 使用同样的截断变量，截断上限为 $M$。由 $\sum_{k=0}^{M-1}1_{W>k}=\min(W,M)$，缺差求和给出 $\sum_{k=0}^{M-1}(P-T_k)\le P\mu$。当 $k\ge1$，$T_k$ 内各指数向量给出不同的 $d=\prod p^{a_p}<2^{2k}$，因为 $p<2^{c(p)+1}\le2^{2c(p)}$。令 $H_i=\sum_{d=2^i}^{2^{i+1}-1}1/d$。配对分母 $2d,2d+1$ 得 $H_{i+1}\le H_i$。首对之和为 $H_0+H_1=11/6$，且 $H_2+H_3=535097/360360<3/2$。故 $T_0=1$，$k\ge1$ 时 $T_k\le(3/2)k+1/3$。置 $M=4L$，由缺差界及 $\mu\le2L$ 得 $2LP\le\sum_{k=0}^{M-1}T_k\le3M(M-1)/4+(M+2)/3$，所以 $P\le6L-5/6+1/(3L)<6L$。
+
+对一般 $n\ge16$，使用 $B=c(n),L=c(B)\ge2$。其大于 $B$ 的素因子具有 $c(p)\ge L$，由素数乘积整除 $n$ 的比较，其个数 $s$ 满足 $sL\le B$。这些素数倒数和至多为 $B/((B+1)L)<1/L$。对 $0\le x_i\le1$ 由归纳得初等不等式 $\prod_i(1-x_i)\ge1-\sum_i x_i$，故大素数 Euler 乘积至多为 $(1-B/[L(B+1)])^{-1}<L/(L-1)$。与小素数界 $6L$ 相乘。最后由除数恒等式 $\sigma_1(n)/n=\sum_{d\mid n}1/d$ 及素数指数的有限几何因子，其值不超过合并的 Euler 乘积，同时得到更强的 $(L(B+1)-B)\sigma_1(n)<6nL^2(B+1)$。
+
+为得下界阶，取 $n=(2^j)!,j\ge3$。每个 $d\le2^j$ 整除 $n$，故由二进分块 $\sigma_1(n)/n\ge\sum_{d\le2^j}1/d\ge j/2$。又 $n\le2^{j2^j}$，故 $c(c(n))\le j+c(j)\le2j$。因此在不同素数秩无界的整数上，下界至少为 $c(c(n))/4$。推导全部使用有限因数分解、整数幂、有理求和与初等二进比较。精确算术复查了 $n=16,\ldots,10000$ 及前十六素数秩的 96 个截断例，包括各秩在规定截断处 $2^{-10}$ 的相对误差证书。上述检验与书面证明尚需严格 Omega 核形式化。
+
+现在，在正式迈入全书哲学收官的[终章](coda.md)之前，请打开下方的五卡合一交互三维推理沙盘 **`OMEGA//UNIFY-BRIDGE`**，在同一座工作台内自由切换跨账本奈奎斯特投影桥、四步格拉姆—阿代尔平方根拉锯、无源流群一／二次正交时空等价、三维真太极克利福德—霍普夫 S 弧以及 $64$ 卦双侧模 $4$ 整除门与三红线审计，亲手检验那些零误差闭合的有理齿轮与那三道坦诚矗立的红色边界：
+
+::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" height="620"}
+**`OMEGA//UNIFY-BRIDGE` 太极克利福德流形 · 64 卦模 4 门 · RH 跨账本投影桥综合交互实验室（`omega-unification-taiji-hexagram-rh-bridge-lab`）。** 五张联动三维与有理算术实验卡完整贯通本节核心结果：（1）**跨账本奈奎斯特投影桥**，同屏对比紫色射影球上的青色赤道腰环／素旋子螺线／单步弧与平直切轴上品红色 $1 + x^2 = 1/\kappa$ 误差方柱及条带小图中的切比雪夫阶梯残差；（2）**四步格拉姆—阿代尔平方根拉锯**，检验紫色三元格拉姆砖（`det G₃ = 1/4`）、阿代尔乘积账本（$\prod_v\lvert r\rvert_v = 1$）与紫色横梁上品红色分母税柱 $m$ 对青色端点余数柱 $X/m$ 在 $X = 64,\; m_* = 8$（$16 < 113/7, 145/9$）的平衡锁定；（3）**无源流群等价与一／二次正交时空律**，在转动向量球内追踪 $\mathbf{q}_0$ 经青色首步（$\kappa = 1/2$ 壳）至品红色倍弧终态（$\kappa = 0$ 外边界）及紫色虚线平移三点 $[\mathbf{q}, g, h]$；（4）**三维真太极克利福德—霍普夫流形与三拍归元**，检视剖开紫色 $\kappa_+ = \kappa_- = 1/2$ 环面内的青／品红阴阳体与脊线（$\mathrm{Lk} = +1$）、八卦三拍归元 $\mathbf{h}^3 = (-8,0,0,0) \sim 1$ 及底盘零折痕 S 弧双跑者；（5）**$64$ 卦双侧模 $4$ 整除门与三大未闭合红线**，在三维球与下方 $8 \times 8$ 卦门矩阵及素数阶乘 $M_6 = 30{,}030$ 罗宾余量条中验证 `8 + 24 + 32 = 64` 整格／半整数分裂、镜像配对归整，并对照依据栏红框三大 `OPEN` 证明红线。
+:::
