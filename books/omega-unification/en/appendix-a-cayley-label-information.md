@@ -305,6 +305,26 @@ To prove this, put $r=\max_i|f_{T_i}(y)-f_{T_i}(x)|\le2\varepsilon$. Each fold i
 
 The leading constant $1/16$ in the large-$H$ error tolerance is sharp for unrestricted heights. Take $M+N\sqrt2=(3+2\sqrt2)^k$ for $k\ge1$, put $s=(M+N\sqrt2)/2$, and choose $x=(s-\sqrt3)/2$, $y=(s+\sqrt3)/2$, $H=y$. Their separation stays $\sqrt3$. The third periods agree after shifting from $x$ to $y$ by one period. In each of the other two channels the sum $s$ is within $1/[2(M+N\sqrt2)]$ of a period multiple, since $M^2-2N^2=1$. It follows that $\limsup Hr\le1/8$. The lower bound $1\le8Hr+4r^2$ for this separated pair gives $Hr\to1/8$. The coordinatewise midpoint of the two triples fits both at error $r/2$, with $H r/2\to1/16$. The uniform bound applies to every zeta height in $[0,H]$. Sharpness here concerns arbitrary real inputs to the detector.
 
+### Can two prime gains detect whether the channels shared one zero? {#ou-folded-prime-channel-covariance}
+
+Set the periods of the [folded-height readout](#ou-corner-folded-height-gains) to $T_p=2\pi/\log p$ for distinct primes. A channel returns $f_{T_p}(X)$, and hence gives $C_{p,k}=\cos(k X\log p)$ at every positive integer harmonic $k$. Reflection and adding whole periods preserve this cosine. The periods for $2,3,5$ are pairwise incommensurable by unique factorization. For this experiment choose $X$ uniformly among positive zero ordinates through $H$, counting multiplicities. Reusing the same draw across channels and redrawing independently give identical marginal distributions.
+
+Let $N(H)$ be the number of occurrences and $b_H=H/(2\pi N(H))\sim1/\log H$. The book’s [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-frequency Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) give, for fixed $p,k$,
+$$
+\mathbb E C_{p,k}=-b_H(\log p)p^{-k/2}+O_{p,k}(H^{-1}).
+$$
+Indeed the sum of cosines at fixed nonzero lag $v$ has linear term $-H\Lambda(e^{|v|})/(2\pi e^{|v|/2})$ and error $O_v(\log(2+H))$. Here $v=k\log p$. Dividing by $N(H)$ gives the displayed estimate.
+
+For distinct $p,q$ and fixed positive $k,\ell$, the product of the two cosines from a shared draw is half the sum of cosines at $k\log p+\ell\log q$ and $k\log p-\ell\log q$. Neither frequency vanishes. Exponentiating the absolute value gives a number with nonzero valuations at both $p$ and $q$, so its prime-power weight vanishes. The shared raw product therefore has mean $O_{p,q,k,\ell}(H^{-1})$. Subtracting the product of the two marginals yields
+$$
+\operatorname{Cov}(C_{p,k},C_{q,\ell})
+=-b_H^2(\log p)(\log q)p^{-k/2}q^{-\ell/2}
++O_{p,q,k,\ell}(H^{-1}).
+$$
+For independent draws the covariance is exactly zero. At $p=2,q=3,k=\ell=1$ the shared covariance divided by $b_H^2$ tends to $-(\log2)(\log3)/\sqrt6$.
+
+Across $n$ independent records, estimate the covariance by the sample mean of the product minus the product of the two sample means. Each of the three sample means has fluctuations $O_{\Pr}(n^{-1/2})$, since the observations are bounded by one in absolute value. The same bound holds for the covariance estimate by the triangle inequality. Thus $n/(\log H)^4\to\infty$ suffices for the estimate divided by $b_H^2$ to converge in probability to its stated shared or independent limit. The acquisition rule and the choice of height window enter this statistical test.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
