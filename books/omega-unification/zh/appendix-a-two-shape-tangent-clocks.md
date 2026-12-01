@@ -151,6 +151,24 @@ $$
 
 展开分母可见 $1/F_n$ 在 $z^{j-1}$ 的系数为 $\binom nj/n^j$，其中 $j$ 为正奇数且 $j\le n$。当 $j\ge3$，系数在出现后随 $n$ 严格增加。于是 $F_1=F_2=1$，只有一个内部时刻时两段必在同一直线上折返。两个内部时刻已给 $F_3=1/(1+z^2/27)$，四段则给 $F_4=1/(1+z^2/16)$。对固定 $z>0$，从两段起每增加一段，所制备多边形的平均相位严格降低，极限为 $F(z)=z/\sinh z$。展开 $n\log(1\pm z/n)$ 进一步得 $F_n/F=1+z^2/(2n)+O(n^{-2})$。因此有限切片的偏差有方向，也有可计算的收敛速率。
 
+<a id="ou-native-bridge-weil-prime-trace"></a>
+
+**同一条闭路的面积相位在黎曼零点侧与素数侧怎样比较？** 在[平面闭桥](#ou-native-brownian-bridge-area)中，每个有符号零点纵坐标 $\gamma$ 的平均相位为 $h_b(\gamma)$，其中 $h_b(t)=bt/\sinh(bt)$、$h_b(0)=1$，且 $b=|g|T\sqrt{\det\Sigma}/2$。采用本书的[经典 RH 冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，将所有非平凡零点按重数写成 $1/2+i\gamma$。令 $Z_b=\sum_\gamma h_b(\gamma)$，正负纵坐标都计入。每个正 $b$ 下此和绝对收敛，因为 $h_b$ 指数衰减而零点计数为 $O(Y\log Y)$。它是把每个模式的期望直接相加得到的谱迹。
+
+`ARGUED` 取 $0<b<2\pi$。用傅里叶变换 $\widehat h(x)=\int_{\mathbb R}h(t)e^{-ixt}dt$，有 $\widehat h_b(x)=(\pi^2/2b)\operatorname{sech}^2(\pi x/(2b))$。这是闭桥有向面积的密度变换，也可由双曲正割平方的傅里叶积分核对。最近的极点距实轴 $\pi/b>1/2$。把此函数代入吉南–韦伊显式公式，并用 $h_b(i/2)+h_b(-i/2)=b/\sin(b/2)$，得到
+
+$$
+Z_b=\frac{b}{\sin(b/2)}
++\frac1{2\pi}\int_{\mathbb R} h_b(t)
+  \bigl[\Re\psi(1/4+it/2)-\log\pi\bigr]dt
+-\frac{\pi}{2b}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+ \operatorname{sech}^2\!\left(\frac{\pi\log n}{2b}\right).
+$$
+
+这里 $\psi=\Gamma'/\Gamma$，$\Lambda(p^k)=\log p$，其余整数处为零。最后一项绝对收敛，因为 $\pi/b>1/2$。于是同一面积读数在素数侧给每个素数幂分配一个明确的正平滑权重。[显式公式及傅里叶约定](https://arxiv.org/pdf/1309.1526)
+
+取 $b=\pi/4$，被减去的素数项化为 $8\sum_{n\ge2}\Lambda(n)n^{7/2}/(1+n^4)^2$。对于整数截点 $X\ge2$，用 $\Lambda(n)\le\log n$ 并作积分比较，可得遗漏量介于零与 $8X^{-7/2}(2\log X/7+4/49)$ 之间。取 $X=10000$，共有 $1280$ 个素数幂被计入，素数截尾小于 $2.18\times10^{-13}$。作为数值核对，显式公式右侧截到此处约为 $0.0006748367059953$，左侧取前 $25$ 对零点约为 $0.0006748367059726$。给出的解析误差界只针对素数尾；两边所列小数为数值计算。
+
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
 
 标定范围有界时，锐常数随之改变。若只在 $x+y\le L$ 上已知同一误差界，其中 $L>0$，则在 $[0,L]$ 上有 $|f(x)-xf(L)/L|\le2\varepsilon$。对 $0\le r<L$，把 $nL+r$ 处的函数值延拓为 $nf(L)+f(r)$。相加后越过 $L$ 的整数倍时，按距 $L$ 的余量切分其中一个加数，即可两次应用原误差界。延拓所得非负函数的拼接误差至多为 $2\varepsilon$，极限斜率为 $f(L)/L$。取 $L=\varepsilon=1$，对 $x>0$ 令 $f(x)=2\lceil Mx\rceil-1$，其中 $M$ 为正整数，另令 $f(0)=0$。其拼接误差至多为一。在略大于 $1-1/M$ 处，与端点标定之差可随 $M$ 增大逼近二。若可用全范围选择斜率，最小一致误差的锐界为 $\varepsilon$。这些结论都要求误差界在相应连续范围内的所有双弧组合上一致成立。 [有限范围内的拟合](#ou-clock-free-finite-calibration)
