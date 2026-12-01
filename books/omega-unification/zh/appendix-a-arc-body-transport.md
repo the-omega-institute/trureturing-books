@@ -505,6 +505,32 @@ $H$ 是正偶函数，随 $|u|$ 严格递增。区间 $[a,3a]$ 与 $[-a,a]$ 等�
 
 两路从同一 $u$ 出发，且 $ds/du=(1-p^2/f^2)^{-1/2}$ 相同，因此总长及整个弧长区间上的 $u(s)$、$U(s)$、$\dot U(s)>0$ 均相同，包括接头两侧的钟速。只用这对端点计算的 AXIOM-Ω 读数也相同。在静态乘积时空 $-c^2dt^2+g_B$ 内，约定瞬时转向、全程以相同实际速率 $0<v<c$ 行进，则每走过弧长 $s$，两路的外加经过时间都是 $t(s)=s/v$，随行钟的固有时都是 $\tau(s)=(s/v)\sqrt{1-v^2/c^2}$。另一个短测地线构造同时配平总长与法向钟乘积。[内在测地线上的等时构造](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 
+`ARGUED` 两路从 $A=(-b,0)$ 到 $B=(b,I)$ 的全程都用起点法线 $N_A$ 作参考。固定起点的钟读 $\Phi_A=-\log q$，其中 $\beta=\sqrt2 b$，法线内积为
+
+$$
+q(u,\varphi)=N_A\cdot N=-\sin\beta\sin(\sqrt2u)+\cos\beta\cos(\sqrt2u)\cos\varphi.
+$$
+
+两路上均有 $|u|\le b<3a$、$0\le\varphi\le2I=O(a)$，故 $a\to0$ 时 $q$ 一致趋于 $1$。充分小的 $a$ 使全程 $q>0$，又因 $q(A)=1$，两路的积分都是 $\int_{\Gamma_j}d\Phi_A=-\log q(B)$。这里积分的是势函数的有符号增量。逐段重置的钟会在接头处更换参考法线。[固定起点的法线钟](#ou-body-normal-right-join-transport)
+
+记 $\Phi_j(s)=\Phi_A(\Gamma_j(s))$。两路在弧长 $s_C$ 处分岔于 $C=(-a,I)$。出射时均有 $\dot u=1/\sqrt2$，而 $\dot\varphi$ 分别为 $+p/f(a)^2$ 和 $-p/f(a)^2$。对 $-\dot q/q$ 作差，子午项抵消，出射弧长钟速之差为
+
+$$
+\dot\Phi_1(s_C^+)-\dot\Phi_2(s_C^+)
+=\frac{2p\cos\beta\cos(\sqrt2a)\sin I}{f(a)^2q(C)}>0.
+$$
+
+由 $H=1/f(0)+O(a^2)$ 和三段积分相等，得 $I=2a/f(0)+O(a^3)$、$b=3a+O(a^3)$。代入 $d\Phi_A/du=-(q_u+\sigma Hq_\varphi)/q$，两路在 $C$ 的出射导数依次为 $(4\pm2/f(0)^2)a+O(a^3)$。乘以 $\dot u=1/\sqrt2$ 即得弧长钟速。因 $f(0)=(\sqrt2-1)/2$，$\Gamma_1$ 的读数上升，$\Gamma_2$ 的读数下降。
+
+$ds/du$ 与 $H$ 均为偶函数，故腰部 $u=0$ 是共同的弧长中点，坐标钟均读 $U=1/2$，两路的方位角分别为 $3I/2$ 和 $I/2$。此处 $q=\cos\beta\cos\varphi$，法线钟的读数差为
+
+$$
+\Delta=\log\frac{\cos(I/2)}{\cos(3I/2)}
+=-\log(2\cos I-1)>0\qquad(0<I<\pi/3).
+$$
+
+小角度下 $\Delta=I^2+O(I^4)$。对这两条已知路线，在腰部精确取样一次，绝对误差至多为 $\varepsilon$ 时，恰在 $\varepsilon<\Delta/2$ 可保证辨别路线。取等号时两路都能报告两个读数的中点。沿递增的 $U$ 确定 $u$ 后，$q$ 就确定了 $\cos\varphi$。在已知的定向范围 $[0,2I]\subset[0,\pi)$ 上，余弦严格递减，故完整读数曲线还原各段的方位角及其变化的符号。若未指定方位正向，反射 $\varphi\mapsto-\varphi$ 保持两种钟的读数。
+
 在共同参考点 $(-a,I)$，沿 $e_2$ 读取出射单位切向量，依次得到 $+1/\sqrt2$ 和 $-1/\sqrt2$，间距为 $\sqrt2$。闭绝对误差界为 $\varepsilon$ 时，恰在 $\varepsilon<1/\sqrt2$ 可保证区分，临界时两路都能报告零。在共同终点沿 $e_2$ 读取入射切向量，则分别得到 $-p/f(b)$ 和 $+p/f(b)$。
 
 若改为沿路平行输运同一向量，写 $Q(u)=\arccos(p/f(u))$，则 $Q'=f'H$。每段输运角 $-\int f'\,d\varphi$ 等于 $-\sigma\Delta Q$。$Q$ 为偶函数且 $Q(a)=\pi/4$，故两路的输运角分别为 $-J$ 与零。从起点沿 $\Gamma_2$ 去、逆 $\Gamma_1$ 回，比较 $P_1^{-1}P_2$ 在截面内转过正角

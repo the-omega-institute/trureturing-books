@@ -505,6 +505,32 @@ Start at $(-b,0)$ and take $d\varphi/du=\sigma H$ on the three intervals cut out
 
 Both routes start at the same $u$ and have the same $ds/du=(1-p^2/f^2)^{-1/2}$. They therefore share their total length and the functions $u(s)$, $U(s)$ and $\dot U(s)>0$ over the entire arclength interval, including the clock rates on both sides of each turn. Every AXIOM-Ω reading computed solely from the common endpoint pair agrees. In the static product spacetime $-c^2dt^2+g_B$, prescribe instantaneous turns and the same constant actual speed $0<v<c$. At every arclength $s$, both external elapsed times are $t(s)=s/v$ and both carried clocks read $\tau(s)=(s/v)\sqrt{1-v^2/c^2}$. A separate short-geodesic construction matches total length and the normal-clock product together. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 
+`ARGUED` Keep the initial normal $N_A$ as the reference all the way from $A=(-b,0)$ to $B=(b,I)$ on both routes. The fixed-start clock reads $\Phi_A=-\log q$, where $\beta=\sqrt2 b$ and the normal overlap is
+
+$$
+q(u,\varphi)=N_A\cdot N=-\sin\beta\sin(\sqrt2u)+\cos\beta\cos(\sqrt2u)\cos\varphi.
+$$
+
+Both routes lie in $|u|\le b<3a$, $0\le\varphi\le2I=O(a)$, so $q\to1$ uniformly as $a\to0$. For sufficiently small $a$, the overlap stays positive throughout. Since $q(A)=1$, both integrals give $\int_{\Gamma_j}d\Phi_A=-\log q(B)$. The integrand measures signed increments of the potential. A clock reset at each join would change the reference normal. [Fixed-start normal clock](#ou-body-normal-right-join-transport)
+
+Write $\Phi_j(s)=\Phi_A(\Gamma_j(s))$. The routes split at $C=(-a,I)$ at arclength $s_C$. Their outgoing velocities share $\dot u=1/\sqrt2$ and have $\dot\varphi=+p/f(a)^2$ and $-p/f(a)^2$, respectively. The meridional terms in $-\dot q/q$ cancel in the difference of the outgoing arclength rates, giving
+
+$$
+\dot\Phi_1(s_C^+)-\dot\Phi_2(s_C^+)
+=\frac{2p\cos\beta\cos(\sqrt2a)\sin I}{f(a)^2q(C)}>0.
+$$
+
+The estimate $H=1/f(0)+O(a^2)$ and the three equal integrals give $I=2a/f(0)+O(a^3)$ and $b=3a+O(a^3)$. Substitution in $d\Phi_A/du=-(q_u+\sigma Hq_\varphi)/q$ gives the outgoing derivatives $(4\pm2/f(0)^2)a+O(a^3)$ at $C$, in route order. Multiplying by $\dot u=1/\sqrt2$ gives the arclength rates. Since $f(0)=(\sqrt2-1)/2$, the reading rises on $\Gamma_1$ and falls on $\Gamma_2$.
+
+Evenness of $ds/du$ puts the waist $u=0$, where $U=1/2$, at the common arclength midpoint. Evenness of $H$ gives the respective azimuths $3I/2$ and $I/2$ there. At the waist $q=\cos\beta\cos\varphi$, so the first normal-clock reading exceeds the second by
+
+$$
+\Delta=\log\frac{\cos(I/2)}{\cos(3I/2)}
+=-\log(2\cos I-1)>0\qquad(0<I<\pi/3).
+$$
+
+For small $I$ the gap is $\Delta=I^2+O(I^4)$. For this known pair, one reading taken exactly at the waist with absolute error at most $\varepsilon$ guarantees identification precisely when $\varepsilon<\Delta/2$. At equality both routes can report the midpoint of the two readings. Along the full profile, the increasing $U$ fixes $u$, and $q$ then fixes $\cos\varphi$. Cosine decreases strictly on the known oriented range $[0,2I]\subset[0,\pi)$, so the profile recovers the azimuth and the sign of its change on each leg. With no azimuthal orientation specified, reflection $\varphi\mapsto-\varphi$ preserves both clock readings.
+
 At the common point $(-a,I)$, probe the outgoing unit tangent along $e_2$. The two readings are $+1/\sqrt2$ and $-1/\sqrt2$, a gap of $\sqrt2$. A closed absolute-error bound $\varepsilon$ guarantees discrimination exactly when $\varepsilon<1/\sqrt2$. At equality both routes can report zero. At the common endpoint the incoming probe along $e_2$ reads $-p/f(b)$ and $+p/f(b)$, respectively.
 
 For a probe carried by parallel transport, put $Q(u)=\arccos(p/f(u))$, so $Q'=f'H$. Each leg turns a parallel vector by $-\int f'\,d\varphi=-\sigma\Delta Q$. Since $Q$ is even and $Q(a)=\pi/4$, the transport angles are $-J$ on $\Gamma_1$ and zero on $\Gamma_2$. Going out along $\Gamma_2$ and back along reversed $\Gamma_1$, the comparison $P_1^{-1}P_2$ rotates the section through the positive angle
