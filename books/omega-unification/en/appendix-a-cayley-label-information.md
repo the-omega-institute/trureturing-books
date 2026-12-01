@@ -184,7 +184,7 @@ The fraction increases strictly from zero to one because the integrand is positi
 
 `CERT` Sine-integral evaluation and interval bisection at $192$ bits enclose $R^{-1}(1/2)$ in $(2.64819298,2.64819300)$ and $R^{-1}(0.9)$ in $(9.57514842,9.57514845)$.
 
-At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
+`ARGUED` At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
 $$
 M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
 $$
