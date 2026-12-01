@@ -98,6 +98,7 @@
     - [有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md)
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
+    - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
     - [腰部等时设计](appendix-a-waist-equal-time-designs.md)
 - [附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性](appendix-h.md)
   - [H.1 雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
