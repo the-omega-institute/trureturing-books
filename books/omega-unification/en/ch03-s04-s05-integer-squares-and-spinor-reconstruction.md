@@ -275,6 +275,26 @@ $$
 $$
 The leading function equals $\int_0^1 2(1-u)\cos(su)\,du$, with value one at zero. The multiplier $w(u)\cos(su)$ has total variation at most $2+2|s|$, so the same fixed-center remainder applies. The leading term stays nonnegative and first vanishes at $2\pi$. At either window’s zero, the error bounds still permit a finite-height residual.
 
+### Which clock lags can rational spinors realize at fixed gain? {#square-ou-rational-clock-ratios}
+
+Keep the [two half-turn conjugation routes](#square-ou-native-prime-thirteen) on the locus $wz=xy$. Fix unit gain and $K=1$, and take a rational $Q>1$. A rational unit spinor realizes the lag $\log Q$ with first-leg overlaps $0<a<b<1$ exactly when the following test has a solution. Put $c=(Q-1)/(Q+1)$. There must be a positive rational $X$ such that $1+X^2$ and $X^2+c^2$ are rational squares and $X^2\ne c$.
+
+To see this, set $(U,u)=(w+z,y-x)$ and $(V,v)=(w-z,x+y)$. The unit norm and $wz=xy$ put both coordinate pairs on the rational unit circle. The first-leg overlaps are $a=UV-uv$ and $b=UV+uv$, so $UV>0$ and $uv>0$. Their absolute slopes $X=|u/U|$ and $Y=|v/V|$ satisfy $XY=c$. The two circle equations give $1+X^2=1/U^2$ and $X^2+c^2=X^2/V^2$. Equal slopes would give the two circle vectors dot product $b=1$, whereas both legs have positive length.
+
+Conversely, put $Y=c/X$. The square conditions make both unit vectors $(U,u)=(1,X)/\sqrt{1+X^2}$ and $(V,v)=(1,Y)/\sqrt{1+Y^2}$ rational. Set
+$$
+(w,x,y,z)=\tfrac12(U+V,\ v-u,\ v+u,\ U-V).
+$$
+Expansion gives unit norm and $wz=xy$. Since $XY=c<1$ and $X\ne Y$, the overlaps satisfy $0<a<b<1$, and their ratio is $(1+c)/(1-c)=Q$. Both native gate orders still reach the same endpoint, and their total clock times agree with the direct arc.
+
+| $Q$ | $X$ | $Y$ | $a$ | $b$ |
+|---:|---:|---:|---:|---:|
+| $13$ | $8/15$ | $45/28$ | $60/901$ | $780/901$ |
+| $16$ | $56/33$ | $495/952$ | $3696/69745$ | $59136/69745$ |
+| $23$ | $105/208$ | $572/315$ | $5460/152149$ | $125580/152149$ |
+
+The three preparations use the same spectral clock and give three distinct lags. The Landau arithmetic weight in the zero cosine sum is $\Lambda(Q)/\sqrt Q$. The lag $\log16$ gives the prime-power weight $(\log2)/4$, whereas $\log23$ gives $(\log23)/\sqrt{23}$.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
