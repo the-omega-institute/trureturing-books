@@ -327,6 +327,21 @@ If all three are positive, then $13^g,16^g,23^g$ are integers. Unique factorizat
 
 At positive integer gain $m$, the ratio $W_{13}/W_{23}=(\log13/\log23)(23/13)^{m/2}$ increases strictly with $m$ and identifies the integer. Given this integer-gain promise, substituting the two exact finite-height mean corrections in the ratio gives an estimate of $m$ that rounds to the correct integer for all sufficiently large $H$. At the control gain $g=1/2$ only the $16$ channel has a positive coefficient, equal to $(\log2)/2$. These criteria compare limiting coefficients at a fixed gain. A finite-height mean also contains its truncation error.
 
+Once an integer gain $m\ge1$ is calibrated, can the junctions tell which way the gain drifts? Measure the *complex* relative phase in each of the $Q=13,23$ preparations. Assume a deterministic gain $g_H=m+s/H$ and bounded unknown $s$. Set $z_Q=s\log Q$, $W_Q=(\log Q)Q^{-m/2}$, and form
+$$
+Z_Q=-\frac{2\pi}{H W_Q}\sum_{0<\gamma\le H}e^{i\gamma g_H\log Q}.
+$$
+The [fixed-frequency Landau sum](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-projective-periodic-harmonics) at $Q^m$ through height $U$ is $-W_QU/(2\pi)+O_{Q,m}(\log(2+U))$. Partial summation against $e^{iz_Q U/H}$ therefore gives
+$$
+Z_Q=F(z_Q)+O_{Q,m}\bigl((1+|z_Q|)\log(2+H)/H\bigr),\qquad
+F(z)=\int_0^1e^{izu}\,du .
+$$
+The real part of $F$ is even. Its imaginary part retains the sign of $z$ wherever $F(z)\ne0$ and $z\ne0$. In fact $1+izF(z)=e^{iz}$ gives $z=2\Im F(z)/|F(z)|^2$ when $F(z)\ne0$, including at $z=0$.
+
+A single channel loses its leading signal at each nonzero multiple of $2\pi$ in $z_Q$. The two channels have no common null because $\log13/\log23$ is irrational. On any fixed interval $|s|\le S$, compactness therefore bounds $\max_Q|F(s\log Q)|$ below by a positive constant. Choose the channel with larger $|Z_Q|$ and report $2\Im Z_Q/(|Z_Q|^2\log Q)$. For large $H$ the selected denominator stays bounded away from zero. The inversion gives $s$ with error $O_{S,m}(\log H/H)$ for exact zero sums.
+
+For sampling in place of the full catalogue, take $n$ independent records per channel and multiply the sample phase mean by $-2\pi N(H)/(HW_Q)$. A unit phase has variance at most one, so the root mean square error of each complex input is $O_m(\log H/\sqrt n)$. If $n/(\log H)^2\to\infty$, both inputs converge in probability to the required values, and selection by their larger modulus consistently recovers the signed drift on each fixed bounded range.
+
 ### Can the same exact lag occur for infinitely many rational preparations? {#square-ou-rational-clock-doubling}
 
 `ARGUED` Keep $c=(Q-1)/(Q+1)$ and a positive slope $X$ satisfying the [two-square test](#square-ou-rational-clock-ratios). Write $x=X^2$, $D=2X\sqrt{x+1}\sqrt{x+c^2}$ and form
