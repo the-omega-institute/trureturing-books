@@ -164,7 +164,55 @@ To prove this, the two positive exponential variables have finite nonzero second
 
 For the rational direct/folded witness, insert $r=1565/1577$ and the common $t=\log(1025/552)>0$. Saturation at this one population reading certifies both $\kappa_D=\kappa_F$ and persistence of the absolute mark across routes. In general it certifies $\kappa_1t_1=\kappa_2t_2$, or relative gain $\kappa_1/\kappa_2=t_2/t_1$; the saturation value alone determines neither the common absolute gain nor the detector amplitudes. The witness transports remain different at saturation because $r<1$. This supplements [the equal scalar clock example in G.2](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) with a normalized cross second moment of positive exponential outputs.
 
-The common nondegenerate marginal is essential to the equivalence. If both marks are the same constant $\lambda_0>0$, then $\rho=r$ for any positive $s_1,s_2$. Allowing different marginals also permits saturation with $s_1\ne s_2$ by setting $\Lambda_2=(s_1/s_2)\Lambda_1$. At $r=0$ the reading is always zero, hence its exclusion. This result concerns exact population readings and supplies no finite-sample or near-saturation error bound. The critical-line input is [the imported RH](lean:D5/S3/Zeros/GRH.riemannHypothesis): it makes the frequencies of the book's full zero occurrence law real; zero counting supplies normalization and nondegeneracy. The equivalence itself applies to any $\mu$ as above. Positive exponential response, fixed detector amplitudes, common marginals and registered transport are separate instrument assumptions, which RH does not imply; the test does not identify zero signs.
+The common nondegenerate marginal is essential to the equivalence. If both marks are the same constant $\lambda_0>0$, then $\rho=r$ for any positive $s_1,s_2$. Allowing different marginals also permits saturation with $s_1\ne s_2$ by setting $\Lambda_2=(s_1/s_2)\Lambda_1$. At $r=0$ the reading is always zero, hence its exclusion. The saturation criterion uses exact population readings. The critical-line input is [the imported RH](lean:D5/S3/Zeros/GRH.riemannHypothesis): it makes the frequencies of the book's full zero occurrence law real; zero counting supplies normalization and nondegeneracy. The equivalence itself applies to any $\mu$ as above. Positive exponential response, fixed detector amplitudes, common marginals and registered transport are separate instrument assumptions, which RH does not imply; the test does not identify zero signs.
+
+`ARGUED` **Sharp ceiling and near-saturation stability.** Retain exactly the preceding population model, with fixed positive gains and amplitudes, registered isometries and arbitrary coupling of the common nondegenerate absolute-mark marginal. For fixed $s_1,s_2>0$ put $K=\sqrt{L(2s_1)L(2s_2)}>0$ and $C=L(s_1+s_2)/K$. Then
+
+$$
+1-\frac{\rho}{r}
+=(1-C)+\frac{L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}{K},
+\qquad
+\max_{\text{couplings of }\mu}\frac{\rho}{r}=C\le1.
+$$
+
+Both summands are nonnegative. Log-convexity of $L$ gives the first. The second is the [unequal-delay directed gap](#ou-rh-mark-persistence-stability), with the following quantitative proof. Write $F(u)=\mathbb P(\Lambda_i\le u)$ and $H(u,v)=\mathbb P(\Lambda_1\le u,\Lambda_2\le v)$. The identity $e^{-sx}=\int_x^\infty s e^{-su}du$ and Tonelli give
+
+$$
+L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}
+=\int_0^\infty\!\int_0^\infty
+s_1s_2e^{-s_1u-s_2v}\big[\min(F(u),F(v))-H(u,v)\big]du\,dv.
+$$
+
+The bracket is nonnegative since $H(u,v)\le\min(F(u),F(v))$. For every finite $M>0$, integrating the bracket without its weight over $[0,M]^2$ gives half the expected square of the clipped mark difference. Indeed, put $A_i=(M-\Lambda_i)_+=\int_0^M\mathbf1_{\{\Lambda_i\le u\}}du$. The integral is $\mathbb E A_1^2-\mathbb E A_1A_2=\tfrac12\mathbb E(A_1-A_2)^2$ by equal marginals. Since $A_i=M-\min(\Lambda_i,M)$, it follows that
+
+$$
+C-\frac{\rho}{r}
+\ge\frac{s_1s_2e^{-(s_1+s_2)M}}{2K}
+\mathbb E\big[(\min(\Lambda_1,M)-\min(\Lambda_2,M))^2\big].
+$$
+
+A common mark attains $C$. Conversely, equality $\rho/r=C$ makes the clipped marks equal almost surely for every positive integer $M$. Intersecting these countably many full-probability events and using finiteness of both marks gives $\Lambda_1=\Lambda_2$ almost surely. Thus this ceiling has exactly the persistent couplings as its equality case.
+
+For uniform control assume $0<a\le s_i\le b<\infty$. Let $h=\log L$ and $d\mu_u(\lambda)=e^{-u\lambda}d\mu(\lambda)/L(u)$. Exponential domination on every compact positive $u$-interval justifies differentiation without raw mark moments and gives $h''(u)=\operatorname{Var}_{\mu_u}(\Lambda)$. This variance is continuous and strictly positive because $\mu_u$ and the nondegenerate $\mu$ have the same null sets. Hence $m=\min_{u\in[2a,2b]}h''(u)>0$. Applying the midpoint convexity inequality to $h(u)-mu^2/2$ yields
+
+$$
+C\le\exp\!\left[-\frac m2(s_1-s_2)^2\right].
+$$
+
+With $\delta=1-\rho/r\in[0,1)$, the two nonnegative deficit terms therefore imply
+
+$$
+|s_1-s_2|\le\sqrt{\frac{-2\log(1-\delta)}m},
+\qquad
+\mathbb E\big[(\min(\Lambda_1,M)-\min(\Lambda_2,M))^2\big]
+\le\frac{2e^{2bM}}{a^2}\,\delta.
+$$
+
+The second bound uses $C-\rho/r\le\delta$, $K\le1$ and $s_1s_2\ge a^2$. For equal registered route clocks $t>0$, dividing the first bound by $t$ bounds $|\kappa_1-\kappa_2|$. At $s_1=s_2=c$, the coupling term is $G(c)/L(2c)$ from [the calibrated equal-clock stability result](#ou-rh-mark-persistence-stability). The present estimate also allows unknown unequal gains and separates their ceiling loss from the coupling loss. These are population inequalities under the preceding instrument hypotheses and require no tail moments. A finite-sample conclusion would require a distinct sampling model.
+
+Two different mechanisms can give the same positive deficit. Fix $c>0$. Persistent marks at $s_1=c+d$, $s_2=c-d$ have reading $C(d)<1$ for $0<d<c$, with $C(d)\to1$ as $d\downarrow0$ by continuity and strict log-convexity. At matched delays $c$, a mixture with weight $\theta\in[0,1]$ on the diagonal coupling and weight $1-\theta$ on independent marks has reading $\rho/r=\theta+(1-\theta)L(c)^2/L(2c)$. Nondegeneracy gives $L(c)^2/L(2c)<1$, so every sufficiently small $d>0$ admits a mixture with exactly the same reading $C(d)$. The detector amplitudes cancel in both realizations.
+
+The compact delay range matters. As $s_1=s_2\downarrow0$, bounded convergence gives $\rho/r\to1$ for every fixed coupling, including independent marks with positive clipped mismatch. For the full absolute RH law, the smallest ordinate $\lambda_0$ has mass $p_0>0$, and bounded convergence gives $e^{\lambda_0u}L(u)\to p_0$ as $u\to\infty$. Persistent marks with $s_2=ks_1$ for fixed $k>0$, $k\ne1$, then satisfy $\rho/r\to1$ as $s_1\to\infty$ despite $|s_1-s_2|\to\infty$.
 
 These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
 
@@ -257,6 +305,28 @@ $$
 Put $v(g)=(1,\operatorname{vec}g)/2$, a real unit vector with $v(g)\cdot v(h)=s(g,h)$. Uniform geometric expansion expresses $D_\eta$ as $(1-\eta)\sum_{r\ge1}\eta^{r-1}\|\int v(g)^{\otimes r}\,d(\nu-\nu*\nu)(g)\|^2$. Therefore it is nonnegative, and zero forces equality of all coordinate polynomial moments. These polynomials separate points on the compact group, so Stone–Weierstrass gives equality of the two measures. The converse follows directly. With generating support the idempotent reset is full Haar by the preceding contractive projection proof. On the coherent signed unit-quaternion group the same argument uses $s=(1+g\cdot h)/2$ and $v(g)=(1,g)/\sqrt2$, retaining the central sign. The pair score is a full-population criterion. A finite number of polynomial moments alone cannot identify Haar idempotence, since a positive Haar density perturbation $1+\epsilon\chi_l$ at an unmeasured irreducible degree leaves the lower polynomial moments unchanged while its convolution multiplier is nonidempotent. The rational score tests all degrees through its convergent expansion.
 
 Together with the conditional two-time normal-elapsed mode test, these give exact observable conditions selecting the carried mark, isolated Haar refresh and marked rate within the stated actual body frame dynamics. The path's actual noncommuting tangent transport remains an observable of the same registered experiment.
+
+### How much low-frequency mismatch can one equal split conceal? {#ou-equal-split-low-frequency-certificate}
+
+Use the oriented comparison of a direct arc with its right-angle replacement. On each trial jointly draw the direct frequency $G$ and leg frequencies $H,K$ with the same marginal on the positive zero ordinates $a_i$, ordered with multiplicity. The first five heights are distinct and strictly below the sixth. Use two equal leg times and an independent common log-clock reading uniform on $[0,1/100]$. With a common calibrated phase reference, the mean binary rejection is $W=\mathbb E r(G,H,K)$, where $m=(H+K)/2$ and $r=(1-\operatorname{sinc}((G-m)/100))/2$. Let $E$ mean that at least one height belongs to the first five and the three heights do not all agree. [Two-split comparison and clock calibration](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-shared-frequency-right-corner)
+
+`CERT` **The probability of $E$ is at most $123440W$.** To compute the bound, assign a value $v$ to each of the first sixteen heights and zero to the rest. The three identical marginals give $\mathbb E[v(G)-(v(H)+v(K))/2]=0$. It is therefore enough to verify the pointwise inequality
+$$1_E+v(G)-(v(H)+v(K))/2\le 123440\,r(G,H,K).$$
+The certificate lists the sixteen rational values. They are nonnegative and at least two on each of the first five heights. If $G\ge a_{17}$ and $E$ occurs, one leg is among the first five and contributes at least one after averaging. This bounds the left side by zero for every triple with $G\ge a_{17}$. If $G\le a_{16}$ and a leg is at or above $a_{65}$, then $m-G\ge(a_{65}+a_1)/2-a_{16}$. The global lower bound on $1-\operatorname{sinc}$ gives a ratio below $3187$ for this tail. For the remaining triples, direct interval arithmetic bounds every positive numerator divided by $r$ below $123440$.
+
+`ARGUED / CERT` Even for the specified inverse-square RH marginal, any coefficient valid for every coupling is greater than $104977$. A finite witness uses 97 triples with positive integer masses and interchanges the two leg roles with equal probability. At each height, twice the outgoing direct mass equals the sum of the two leg masses. This gives the same marginal $\nu$ in all three roles and a ratio $\Pr(E)/W$ between $104977.40$ and $104977.42$. For the reference marginal with weights $w_i$, each of the finitely many witness heights has positive probability. Choose $0<\eta\le\min_{i:\nu_i>0} w_i/\nu_i$, assign the witness mass $\eta$, and fill the remaining marginal at each index with the diagonal triple $(a_i,a_i,a_i)$. This keeps the ratio exactly. The sharp coefficient lies between the two certified bounds. [Rational potential, circulation and interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/f342c6e8f6087edc6c8d8e12f63b07d9147b7feb/experiments/ch39-omega-research/replay/ch39-half-time-five-frequency-bound.py)
+
+For example, with 37 million independent trials in this model, observing zero rejections gives the one-sided 95% upper confidence limit $1-0.05^{1/37000000}$ for $W$. Multiplying this limit by $123440$ bounds the mismatch probability below one percent. This calculation assumes the calibrated rejection instrument and counts differences of heights. Distinct ordinal labels at the same height give the same phase.
+
+### Which allowed split best detects a mismatch involving the first five heights? {#ou-optimal-split-low-frequency-certificate}
+
+Keep the same time window, frequencies, event $E$ and oriented readout. Fix a minimum leg fraction $0<a\le1/3$. Choose the first leg fraction $s$ by any law on $[a,1-a]$, independently of the three frequencies and the uniform log-clock reading. Write $r(d)=(1-\operatorname{sinc}(d/100))/2$ for the rejection probability at frequency contrast $d$, and $D=a_5-a_4$ for the gap between the fifth and fourth positive heights. **Choosing $a$ and $1-a$ with equal probabilities minimizes the worst-case multiplier of $W$ in the bound on $\Pr(E)$. Its sharp value is $2/(r(aD)+r((1-a)D))$.** At $a=1/4$ this gives $60943.39\ldots$, and at $a=1/3$ it gives $68561.02\ldots$. The formula allows arbitrary dependence among the three frequencies. Sharpness also holds with their common inverse-square RH marginal.
+
+`ARGUED` A single joint preparation bounds what every split law can achieve. Choose the direct height equally between $a_4,a_5$. Independently give the legs one of each in random order. Every role has the same marginal, $E$ always occurs, and at a fixed split the mean rejection is $T(s)=(r(sD)+r((1-s)D))/2$. This is symmetric and strictly convex on $[0,1]$. Indeed $r(d)$ averages $(1-\cos(Ud))/2$ for $0\le U\le 1/100$, and $D/100<\pi/2$ makes its second derivative positive over these contrasts. Therefore the design average on the allowed interval is at most $T(a)$. Scaling the preparation and filling its remaining marginal with diagonal triples preserves the ratio for the RH weights.
+
+The maximizing design for the worst-case rejection is unique. Strict convexity forces any optimal design to use only the two endpoints. To test their weights, choose $G=K$ uniformly from the two heights and $H$ as the other height. This common-marginal law yields $r(sD)$ at each setting. Exchanging the leg roles yields $r((1-s)D)$. Unequal endpoint probabilities make the smaller of the two design averages strictly below $T(a)$ since $r$ increases strictly on $[0,D]$. Diagonal filling applies to both preparations.
+
+`CERT` For the fair endpoint split, the conditional mean at $(g,h,k)$ is $(r(A)+r(B))/2$, with $A=g-ah-(1-a)k$ and $B=g-(1-a)h-ak$. If $E$ occurs and some height is at least $a_9$, the spread $b=\max(g,h,k)-\min(g,h,k)$ is at least $a_9-a_5$. Inverting the two contrasts gives $b\le 3(|A|+|B|)$ for $a\le1/3$. The clipped-square sinc bound then gives a mean at least $(19/480)\min(2(b/600)^2,1)>0.00004994$, above $T(0)$. For the remaining heights through $a_8$, all contrasts divided by $100$ have absolute value below $\pi/2$. Each triple's conditional mean is convex and symmetric in the split and decreases weakly over $[0,1/3]$. Divide this interval into six equal parts. For each of the 263 other triples with unordered legs and event $E$, its conditional mean at each right endpoint exceeds $T$ at the corresponding left endpoint. The smallest certified margin exceeds $0.00000265$. The triples $(a_4,a_4,a_5)$ and $(a_5,a_4,a_5)$ and their leg swaps give equality throughout. Thus the stated split attains the bound pointwise on the whole spectrum. [Ordered heights, interval endpoints and sharpness witness](https://github.com/the-omega-institute/trureturing-experiments/blob/115bcc72f0091f1f320a3634c74f2504a85700a2/experiments/ch39-omega-research/replay/ch39-sharp-two-split-design.py)
 
 ## An actual signed central transfer at equal-clock block epochs {#ou-actual-central-transfer}
 

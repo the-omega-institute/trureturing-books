@@ -283,6 +283,70 @@ Here the zero height converts $u$ to physical gain. The drift threshold itself d
 
 `CERT` For $M=64$, the first contact is $(k,\ell)=(51,13)$, with $0.00042826169<\eta_{64}<0.00042826170$ and $23.13526<g_2<23.13527$. With zero drift the closest lattice point is again $(51,13)$, with the closest point on the segment at $u=64/(1+\alpha)$. The sharp error radius $\pi(13-51\alpha)/(1+\alpha)$ lies between $0.01393299$ and $0.01393300$ radians. To reproduce both minima, one need only test $1\le k\le64$, $0\le\ell\le17$. An integer determinant also certifies the minimizer. Put $b=13-51\alpha$, so $0<b<1/128$. Any pair tying or improving the drift obeys $|13k-51\ell|\le2kb<1$. At zero drift any pair with $|\ell-\alpha k|\le b$ obeys $|13k-51\ell|\le(64+51)b<1$. The integer determinant vanishes in either case, leaving only $(51,13)$ in range. The given $u$ attains the lower bound $|\ell-\alpha k|/(1+\alpha)$.
 
+### What changes when the zero ordinate is drawn without its label? {#ou-native-right-paired-ordinate-sign-tag}
+
+`MODEL` Use the equal-time [direct and broken routes](#readout-native-right-orientation-drift). Draw a new signed ordinate $\Gamma$ on every trial, giving each conjugate pair of height $\gamma>0$ total weight $1/[W(\eta^2+\gamma^2)]$, where $W=\sum_{\gamma>0}(\eta^2+\gamma^2)^{-1}$ counts multiplicity and $\eta>0$ is fixed. The two signs have equal conditional probability. The signal phase at preparation $n$ is $e^{i\sigma g\Phi_n\Gamma}$, with comparison orientation $\sigma=\pm1$, positive gain $g$ and round transport angle $\Phi_n=2\arctan(n^{-2})$. If the instrument retains only signal phases, replacing $\Gamma$ by $-\Gamma$ preserves their entire joint law. At one scale its complex mean is the real cosine mean $F_\eta(t)=\mathbb E\cos(t\Gamma)$ for either orientation, where $t=g\Phi_n$. The equality of laws also holds for exact readings at several scales sharing the draw. An independently drawn reference gives the same law in both orientations.
+
+`ARGUED` One additional bit $B=\operatorname{sgn}\Gamma$ on the same draw suffices for exact readings. The two phases at $n=2,4$, sharing the same positive gain and ordinate, determine the real product $y=\sigma g\Gamma$ because $\Phi_4/\Phi_2$ is irrational. Hence $\sigma=B\operatorname{sgn}y$ for every drawn ordinate. This requires neither a zero index nor a bound on the winding number. The bit must be supplied by the preparation or a correlated measurement.
+
+For a single scale, suppose the detector gives $Y\in\{-1,1\}$ with conditional mean $\sin(\sigma t\Gamma)$ at $t=g\Phi_n$. The untagged mean vanishes. The product of the two recorded bits has mean $\sigma A(t)$, with
+$$
+A(t)=\mathbb E\sin(t|\Gamma|)
+=\frac{t}{4\pi W}\log^2(1/t)+O\!\big(t\log(1/t)\big)\qquad(t\downarrow0).
+$$
+Indeed the Riemann–von Mangoldt count gives $\sum_{0<\gamma\le X}\gamma/(\eta^2+\gamma^2)=(\log X)^2/(4\pi)+O(\log X)$ by partial summation. Up to $X=1/t$, replacing $\sin(t\gamma)$ by $t\gamma$ costs $O(t^3X^2\log X)$. The total mass above $X$ is $O(\log X/X)$. For any binary tag of the same draw, conditionally independent of the detector given $\Gamma$, the largest possible absolute product mean is $\mathbb E|\sin(t\Gamma)|$, attained by tagging the sign of the reference sine. Its advantage over $B$ is at most $2\Pr(|\Gamma|>\pi/t)=O(t\log(1/t))$, so the simple sign tag attains the leading coefficient. [Zero count and Poisson weights](#ou-native-order-critical-levy)
+
+With independent trials, $B$ is fair and independent of $BY$. The two laws of $BY$ have means $\pm A(t)$ and one-trial Hellinger affinity $\sqrt{1-A(t)^2}$. The sign of the sample mean is consistent when $NA(t)^2\to\infty$. On any subsequence where $NA(t)^2$ is bounded the product affinity stays positive, so both orientation errors cannot vanish. For fixed $g$ and $\eta$ on the shrinking native triangles this gives the sharp condition $N(\log n)^4/n^4\to\infty$.
+
+If the source supplies no sign bit, use a binary reference $R$ with conditional mean $\sin(t\Gamma)$ and a signal $Y$ conditionally independent of $R$ on the same signed draw. Their marginals are both fair, and their product has mean $\sigma H(t)$, where $H(t)=[1-F_\eta(2t)]/2\sim t\log(1/t)/(4W)$ by the [cosine cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Thus even the zero sign can remain hidden. The same affinity argument gives the trial condition $NH(t)^2\to\infty$. The ratio of the sign-tag contrast to this shared-reference contrast grows as $A(t)/H(t)\sim\log(1/t)/\pi$.
+
+`CERT` With $\eta=1/2$, $g=1$ and $n=8$, the simple sign tag gives $0.44735<A(t)<0.44927$, while the largest absolute product mean is between $0.65676$ and $0.65773$. For this width $W=1+\gamma_{\rm E}/2-\log(4\pi)/2$. Enclose the first $100000$ positive ordinates with radius $3\times10^{-9}$ and sum their weighted sines or absolute sines. Their missing mass is below $0.000956$, which bounds the absolute contribution from the remaining spectrum. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+### Can a one-bit spectral window attain the sample rate of a full ordinate reading? {#ou-native-right-rare-sign-window}
+
+`MODEL` Keep the single binary signal $Y$ above. A source with access to the signed ordinate and the calibrated lag $t$ reports one bit $J=\mathbf1_{\{\pi/4\le t\Gamma\le3\pi/4\}}$. Retain $(J,Y)$ on every attempt. In this experiment the sign of $\sigma$ can be inferred from the flagged signals. For either orientation $\sigma\mathbb E[Y\mid J=1]\ge1/\sqrt2$. The positive-ordinate counting law gives
+$$
+\Pr(J=1)\sim\frac{t\log(1/t)}{4\pi W}
+\int_{\pi/4}^{3\pi/4}\frac{dx}{x^2}
+=\frac{2}{3\pi^2W}\,t\log(1/t).
+$$
+Only the positive side contributes to this probability. On the compact integration interval the scaled counting density after multiplication by $t/\log(1/t)$ converges weakly to $dx/(2\pi)$, and the positive-side weight at $\gamma=x/t$ is asymptotic to $t^2/(2Wx^2)$. Thus $Nt\log(1/t)\to\infty$ gives a diverging number of flagged signals in probability. Their majority identifies the orientation consistently.
+
+`ARGUED` This rate also bounds what can be learned from one such binary signal together with the exact signed ordinate on every attempt. The one-trial affinity between the two orientation laws for $(\Gamma,Y)$ is $\varrho=\mathbb E|\cos(t\Gamma)|$. Its deficit is at most $1-F_\eta(t)=O(t\log(1/t))$ and at least $(1-1/\sqrt2)\Pr(J=1)$. If $Nt\log(1/t)$ remains bounded along a subsequence, $\varrho^N$ stays positive there. Observing a tag of $\Gamma$ cannot improve on the full-ordinate experiment. Hence the one-bit window attains the optimal order in total attempts for this binary detector. At fixed gain the criterion is $N\log n/n^2\to\infty$. The tag requires an oriented spectral window on the draw and retains the flagged subset for separate analysis.
+
+`CERT` At $n=8$, $g=1$, $\eta=1/2$, the window covers precisely the fourth through eighteenth positive ordinates. Their positive-side mass lies between $0.14631$ and $0.14632$. The absolute conditional signal mean lies between $0.91210$ and $0.91211$.
+
+### Can finite tags fixed before the arc is chosen attain the full-ordinate rate? {#ou-native-right-fixed-ordinate-tags}
+
+`MODEL` Keep one binary signal $Y$ from the [equal-time right-triangle experiment](#ou-native-right-rare-sign-window), with mean $\sigma X$ given the signed ordinate $\Gamma$, where $X=\sin(t\Gamma)$. An encoder reports a label $C$ based on the same draw. Its rule is independent of the unknown orientation, and its randomization is independent of $Y$ given $\Gamma$. For a label $c$ write $p_c=\Pr(C=c)$ and $b_c=\mathbb E[X\mathbf1_{C=c}]$. Omit labels of zero probability. Let $L=\log(1/t)$ and $q=tL$ as $t\downarrow0$.
+
+`ARGUED` The joint probabilities are $(p_c+y\sigma b_c)/2$ for $y=\pm1$. The single-trial Hellinger affinity deficit between the two orientations is therefore
+$$
+\Delta=\sum_{p_c>0}p_c\left(1-\sqrt{1-(b_c/p_c)^2}\right),\qquad
+\tfrac12\sum_{p_c>0} b_c^2/p_c\le\Delta\le\sum_{p_c>0} b_c^2/p_c.
+$$
+With a fixed finite encoder, the smallest active probability $p_*$ is positive and independent of $t$. Since $\sum_c|b_c|\le\mathbb E|X|=O(tL^2)$, we obtain $\Delta\le(\mathbb E|X|)^2/p_*=O(t^2L^4)$. The sign tag attains this order. As the affinity of $N$ independent trials is $(1-\Delta)^N$, consistent recovery with any fixed finite encoder requires $Nt^2L^4\to\infty$, and the sign tag suffices under that condition. A label depending only on $|\Gamma|$ has $b_c=0$ in every cell, giving identical laws at every $t$.
+
+The constant depends on the encoder. For a fixed positive threshold $K$, flag exactly $\Gamma>K$, an event of probability $p$. Its signed mass is $b_1=A(t)/2+O_K(t)$ since the omitted positive ordinates have bounded height, and $b_0=-b_1$. The deficit is asymptotic to $A(t)^2/[8p(1-p)]$, compared with $A(t)^2/2$ for the sign tag. A fixed large $K$ can increase the coefficient while preserving the order in $t$.
+
+For at most $m$ labels, with $m$ fixed but the encoder allowed to vary with $t$, the full-ordinate order $\Delta\asymp q$ holds precisely when, at every sufficiently small $t$, at least one cell has $p_c\asymp q$ and $|b_c|/p_c$ bounded below by a positive constant. The constants are uniform and the selected cell may vary. Indeed the Poisson tail gives $\Pr(|X|>z)\le\min(1,Dq/z)$ for $0<z\le1$ and some constant $D$. Integrating level sets yields $|b_c|\le p_c$ and, for $p_c>Dq$,
+$$
+ |b_c|\le Dq\,[1+\log(p_c/(Dq))].
+$$
+Thus $b_c^2/(p_c q)$ tends to zero both when $p_c/q\to0$ and when $p_c/q\to\infty$. If $\Delta\ge c_0q$, some cell contributes at least $c_0q/m$. Its probability must lie between positive constant multiples of $q$ and its conditional bias must stay bounded away from zero. Conversely such a cell gives the lower bound, and the full-ordinate affinity bounds every encoder from above.
+
+### What can a fixed encoder with finite average message length measure? {#ou-native-right-dyadic-ordinate-tags}
+
+`MODEL` Allow a countable fixed alphabet. Report one symbol for negative ordinates and the bin index $k=\lfloor\log_2\Gamma\rfloor$ for positive ones. These messages admit a binary prefix code. Send $0$ for a negative ordinate and $k+1$ ones followed by a zero for positive bin $k$. Positive zeta ordinates exceed one. For $X=2^k\to\infty$, partial summation of the positive zero count gives
+$$
+ \Pr(X\le\Gamma<2X)\sim\frac{\log X}{8\pi W X}.
+$$
+The expected number of encoded bits is finite since $\sum_{k\ge0}(k+2)(k+1)2^{-k}<\infty$. The longest possible message has no finite bound.
+
+`ARGUED` At the receiver choose $k=\lceil\log_2(\pi/(6t))\rceil$ for the known small lag. In this entire positive bin $t\Gamma$ lies in $[\pi/6,2\pi/3]$, so the oriented conditional sine is at least $1/2$. Its mass is of order $t\log(1/t)$ by the dyadic estimate. A majority of the flagged signals attains the [full-ordinate sample rate](#ou-native-right-rare-sign-window) with an encoder that never changes with the arc.
+
+`CERT` At $\eta=1/2$, $K=64$, the fixed positive tail has mass between $0.18047$ and $0.18048$. Its limiting affinity-deficit coefficient is between $1.69031$ and $1.69033$ times that of the sign tag. For $n=8$ and $g=1$ the dyadic decoder selects $[32,64)$, containing positive ordinates five through fourteen. Their combined positive-side mass is between $0.10437$ and $0.10438$, and their conditional sine mean is between $0.94632$ and $0.94634$. These bounds use the preceding zero-table enclosures and the exact positive-side mass $1/2$.
+
 `ARGUED` What accumulates when the two words are repeated? Keep the same transported tangent frame across all traversals. Orient one of the one-sign-difference triangles by its inverse word if needed so that the two oriented axes have $s\to1/3$. Write $C=\cos(\theta/2)$, $S=\sin(\theta/2)$ and $\alpha=\arccos(C^2-sS^2)$. The two quaternion products for $AB$ and $BA$ have the same scalar part $\cos\alpha$. Their vector parts are $CS(n_A+n_B)\pm S^2(n_A\times n_B)$. The opposite terms are perpendicular to the shared term. Thus their unit axes have inner product $1-2D^2$, where $D=S^2\sqrt{1-s^2}/\sin\alpha$. [Earlier repetition protocols for right-corner words](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 After $m$ traversals of each completed word, the vector parts of the lifts are multiplied by $\sin(m\alpha)/\sin\alpha$. The relative scalar part of the lifts is $1-2D^2\sin^2(m\alpha)$. For small $h$ this is positive for every $m$. The angle between the final frames is therefore $4\arcsin(D|\sin(m\alpha)|)$. Since $\alpha\sim\theta\sqrt{(1+s)/2}$ and $D\sim\theta\sqrt{1-s}/(2\sqrt2)$, the supremum of the angle over all repetition counts is $h^2/2+O(h^4)$. Choosing the integer nearest $\pi/(2\alpha)$ attains this leading term, with $mh^2\to\sqrt2\pi$. The endpoints, complete lists of edge clock readings and individual principal rotation angles of $(AB)^m$ and $(BA)^m$ still coincide.
@@ -407,6 +471,12 @@ Here a ratio error of order $\epsilon$ permits a lag error of order $\epsilon^{1
 Write $U(D)=(F(D),G(D))$. Uniformly for bounded $D$, the bit-mean vector is $-HAg/(6\pi Z(H))[U(D)+O((\log H)/H)]$, with $HA/(6\pi Z(H))\sim A/\log H$. The additive error in the bit means is $O(1/H)=o(|x|^3/\log H)$. After removing this known factor, each candidate gives a line segment indexed by $g$. The determinant of the two limiting vectors is $F(D_*)F(D_*+x)[P(D_*+x)-P(D_*)]$, of order $|x|^3$ in magnitude. Projection perpendicular to the first segment and the gain lower bound give a uniform lower bound of this order on their separation. For an upper bound choose the first gain in the interior and choose the second to match the cosine coordinate. The gain ratio tends to one, so both gains are admissible. The finite-height remainders are $o(|x|^3)$.
 
 The smallest distance between the actual mean vectors is therefore of order $|x|^3/\log H$. Choosing the nearer candidate segment to the two empirical means gives uniformly vanishing errors when $N|x|^6/(\log H)^2\to\infty$. This condition is necessary as well. For the matched gains the per-bit relative entropy is $O(|x|^6/(\log H)^2)$ since the bit means tend to zero. If the ratio stays bounded on a subsequence, the total relative entropy precludes vanishing errors there. With known gain, $F'(D_*)\ne0$ gives a separation of order $|x|/\log H$, and the same argument gives the budget $N|x|^2/(\log H)^2\to\infty$.
+
+`MODEL / ARGUED` A second cutoff removes the stationary points without requiring the instruments to share a gain across cutoffs. Measure both quadratures with the same quadratic acceptance rule at $T=H$ and $T=H/2$, replacing $H$ by $T$ in the acceptance probability. Require a common positive gain only within each quadrature pair. The limiting ratios are $P(D)$ and $P(D/2)$. Their sum $S(D)$ has strictly positive derivative. Indeed a common nonzero stationary point would require $\tan y=y$ and $\tan(2y)=2y$ with $y=D/4$. The double-angle identity would then give $y=0$. At zero, $S'(0)=3/8$.
+
+There is even a positive lower bound for the derivative of this limiting sum on the full real axis. At large $|D|$, $P'(D)=\cos^2(D/2)+O(1/|D|)$. Put $z=\cos^2(D/4)$. Then $S'(D)=(2z-1)^2+z/2+O(1/|D|)$, and the quadratic has minimum $15/64$ at $z=7/16$. Hence $\liminf_{|D|\to\infty}S'(D)=15/64$ and continuity gives $\inf_{\mathbb R} S'>0$. This bounds inverse error measured in the two ratios. Converting errors of raw bit means into ratio errors also depends on the cosine signal in the denominator.
+
+On any fixed compact lag range that signal, after the known height normalization, is bounded away from zero if both local gains lie in $[a,b]$ with $0<a<b\le1$. For two lags $D,D+x$ in the range with $x\to0$, at least one limiting ratio separates them by a constant times $|x|$. If $(\log H)/H=o(|x|)$, the finite-height error and rational preparation error can be kept below that order. Splitting $N$ independent accepted bits equally across the four settings, the nearest-mean-set test therefore has uniformly vanishing errors when $N|x|^2/(\log H)^2\to\infty$. To see necessity, use the same respective gains under the two candidates. Each raw mean then changes by at most $O(|x|/\log H)$. The sum of the per-bit relative entropies is bounded on every subsequence where the displayed ratio stays bounded.
 
 ### Can a third native triangle reveal the order from one scalar frame reading? {#ou-native-equilateral-third-trace}
 
