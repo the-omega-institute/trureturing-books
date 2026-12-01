@@ -1,4 +1,4 @@
-# Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
+# G.6 Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
 
 In the [clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), two successive native gates can produce a right turn on the unit spinor sphere. Which turns survive when the initial spinor must have a rational homogeneous representative?
 
@@ -152,13 +152,21 @@ $$
 |\Delta|\ge\delta_N=\log\frac{Q}{Q-1}.
 $$
 
-Indeed $1\le UV\le Q$ and $NW$ is a positive multiple of $N$. If $NW<UV$, their inverse ratio is at least $UV/(UV-1)\ge Q/(Q-1)$. If $NW>UV$ and $UV\le Q-1$, the ratio is at least $1+1/(Q-1)$. If $NW>UV=Q$, then $Q\equiv1\pmod N$, so $NW-UV\ge N-1\ge2$, giving the same bound. All three integer states have the same positive norm and no arithmetic approximation is used in this criterion.
+::: {.theorem #thm-ou-integer-clock-products title="Separation of integer clock products" lean="D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap"}
+Let $N\ge3$ and $U,V,W$ be natural numbers with $U,V\le N-1$. Put $p=UV$, $r=NW$, $Q=(N-1)^2$ and $q=N(N-2)$. If $p\ne r$, then either $p<r$ and $pQ\le rq$, or $r<p$ and $rQ\le pq$.
+:::
+
+::: proof
+We have $p\le Q=q+1$. If the smaller product is at most $q$, the larger exceeds it by at least one, which gives the inequality after multiplication. The remaining case is $p=Q<r$. Since $Q$ has remainder one modulo $N$ and $r$ is a multiple of $N$, we have $r\ge Q+N-1\ge Q+2$. The required comparison follows from $(q+1)^2\le q(q+3)$. The full proof is checked by the Lean kernel.
+:::
+
+Both products in the geometric model are positive. Dividing by the smaller product and taking logarithms gives the stated clock gap. The integer comparison also covers zero overlaps, while the logarithmic clock requires positive products.
 
 The bound is attained by actual integer-prefix native words for an infinite sequence of norms. Take $Y=(0,0,1,k)$, $X=(1,0,0,k)$ and $Z=(-1,0,0,k)$ for integer $k\ge2$, so $N=k^2+1$. Address $1430$ has left trigram $(+,-,+)$ and right $(-,+,+)$, and acts by $(w,x,y,z)\mapsto(y,w,x,z)$. Address $6$ has left $(+,+,-)$ and right $(-,-,-)$, and acts by $(w,x,y,z)\mapsto(-y,w,-x,z)$. The first sends $Y$ to $X$, its inverse address $21$ sends $X$ to $Y$, and the second sends $Y$ to $Z$. Every intermediate state is integral. The overlaps are $U=V=N-1,W=N-2$, yielding $NW-UV=-1$ and $\Delta=-\delta_N$.
 
 The sharp gap occurs also on rational unit spinors for infinitely many square norms. Choose $h,t>0$ with $h^2-2t^2=1$, starting at $(h,t)=(3,2)$ and iterating $(h',t')=(3h+4t,2h+3t)$. Take $Y=(1,0,t,t)$, $X=(0,1,t,t)$ and $Z=(0,-1,t,t)$, so $N=h^2$. The two native words $(1,26)$ and $(1,35)$ send $Y$ to $X$ and $Z$, respectively. The coordinate maps are $(w,x,y,z)\mapsto(x,w,z,y)$ and $(w,x,y,z)\mapsto(-x,-w,z,y)$. The individual gates are signed coordinate permutations, and the inverse first word is $(1155,30030)$. Once again $NW-UV=-1$, and normalization by $h$ is exactly rational. Here each complete word supplies the endpoint of one shortest round arc, as in the stated clock comparison. The integer prefixes certify executability of the word. A route that visits every instruction prefix has its own intermediate arc lengths and clock.
 
-Equality in the arithmetic bound is equivalent to $UV=Q$ and $NW=Q-1$, hence $U=V=N-1$ and $W=N-2$. The first case in the proof requires $NW=UV-1$ and $UV=Q$. The second would require $UV=Q-1$ and $NW=Q$, contrary to divisibility by $N$. In the third case the inequality is strict since $Q\ge4$.
+Equality in the cross-product comparison carries the strict ordering of its branch. Under either strict ordering, equality holds precisely for $(p,r)=(Q,q)$, equivalently $U=V=N-1$ and $W=N-2$. The strict guards matter over the natural numbers because $p=r=0$ makes both sides of a cross-product equation vanish. [Equality for the two products](lean:D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff) · [Equality for the three overlaps](lean:D5/S3/Quantum/AURICOmega/IntegralClockGap.mixed_gram_ratio_gap_eq_iff_overlaps)
 
 For square norms $N=h^2$, $h\ge2$, with endpoints in one native-word orbit, the Pell family gives every attaining triple up to signed coordinate relabeling. To see this, write $a=X-Y,b=Z-Y$. The equality data give
 

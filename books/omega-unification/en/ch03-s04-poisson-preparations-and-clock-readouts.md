@@ -1,4 +1,4 @@
-# 3.4.1.1 Poisson Preparations and Clock Readouts
+# C.7 Poisson Preparations and Clock Readouts
 
 Write $\gamma_n$ for the height of the $n$th positive zeta zero, counted with multiplicity. The starting point is the finite window around $\gamma_{11431}$ in [§3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4). Here the preparation draws from the full spectrum of signed zero ordinates. At a chosen center it uses the normalized Poisson weights below. For several centers, first draw the center, then draw the signed ordinate conditional on it. Flavor probabilities and clock intensities are averaged over that same draw.
 

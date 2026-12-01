@@ -1,4 +1,4 @@
-# Actual Arc-Body Registration and Tangent Transport
+# G.9 Actual Arc-Body Registration and Tangent Transport
 
 ## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
 
@@ -186,6 +186,39 @@ See the corresponding appendix section on [Bilateral rational rotors for the act
 ## Exact right-join normal clocks on actual arc paths {#ou-body-normal-right-join}
 
 See the corresponding appendix section on [Exact right-join normal clocks on actual arc paths](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport).
+
+## Uniqueness of the scalar normal clock on registered orthogonal routes {#ou-normal-clock-selection}
+
+`ARGUED` On the transverse-length chart put $q=(a,b)$ with purely imaginary $b$, $a>0$ and $s>0$ satisfying $b\cdot b=s^2$. The actual Gauss normal numerator is itself an Omega heap expression,
+
+$$
+n(q)=(s(s-a),(a+s)b)=[-s+b,q,1].
+$$
+
+Indeed $(−s+b)\bar q=(s^2-sa)+(a+s)b$. At fixed oriented unit meridian $v=b/s$, the normalized normal is $N=(-1+v)\bar q_{\rm unit}/\sqrt2=\exp((3\pi/4-\theta)v)$, for $q_{\rm unit}=\exp(\theta v)$. This is an affine reversal of the meridian angular coordinate. It preserves both the dot products and the heap arc equivalence on that meridian, including the limits along a specified meridian at its tips. The original half-arc equivalence $1\to[1+v]\to v$ therefore has two equal actual meridian lengths $\pi/(4\sqrt2)$ and two equal normal log clocks $\frac12\log 2$. The full accumulated time for these two legs is $\log 2$. Its single tip-to-tip normal dot is zero, at the boundary of the acute domain. The zero-$\pi$ S-arc rate law compares the summed actual arclengths.
+
+Consider a finite nonnegative function $F(c)$ of acute unit-normal overlap, with exact one-leg versus two-leg scalar additivity on every sufficiently short meridian–waist right join. At a waist point choose one meridian direction and one pure angular direction. Both true geodesic legs are inverse-Gauss arcs. Every pair of normal angles $\alpha,\beta$ in $(0,\rho)$ for sufficiently short $\rho$ is realizable, with adjacent normal overlaps $c_1=\cos\alpha$, $c_2=\cos\beta$ and direct overlap $c_1c_2$. Thus $F(c_1c_2)=F(c_1)+F(c_2)$. Set $G(t)=F(e^{-t})$. On the tested local interval $G(x+y)=G(x)+G(y)$ whenever $x,y$ are admissible. Nonnegativity gives monotonicity by $G(y)-G(x)=G(y-x)$. Subdivision and addition establish the same linear ratio on rational multiples of a reference time. The monotone real squeeze gives $G(t)=k t$, $k\ge0$. The sums of two tested times extend it to the full tested overlap interval $(\cos^2\rho,1)$. Consequently $F(c)=-k\log c$ there. This scalar law extends to acute normal-orthogonal inverse-Gauss joins when the three arcs remain in the regular normal belt.
+
+A clock of this form obeys the specified orthogonal composition. It cannot also satisfy every short collinear meridian subdivision with a positive unit $k$. Equal angular steps would require $F(\cos 2\alpha)=2F(\cos\alpha)=F(\cos^2\alpha)$, but $\cos 2\alpha=2\cos^2\alpha-1<\cos^2\alpha$ for $\alpha>0$. Thus the only such common overlap-only clock is zero. The original same-meridian arclength law is proportional to angular increment, while the normal log clock on a short meridian of length $\ell$ is $-k\log\cos(\sqrt2\ell)\sim k\ell^2$. Both compositions can be registered by the actual body and path record.
+
+Any monotone function of the original raw spinor overlap satisfying the waist right-join equality vanishes locally. At $B=(1+i)/\sqrt2$, take $A=x+yi$ with signed polar difference $\epsilon$ from the waist, and $C=(1+\cos\delta\,i+\sin\delta\,j)/\sqrt2$. The two actual geodesic legs have spinor overlaps $a_s=(x+y)/\sqrt2=\cos\epsilon$ and $b_s=(1+\cos\delta)/2$. The direct and physically reflected direct overlaps are $(x+y\cos\delta)/\sqrt2$ and $(y+x\cos\delta)/\sqrt2$. They are distinct for nonzero small $\epsilon,\delta$ and have arithmetic mean $a_s b_s$. Reflection leaves both legs' scalar overlaps unchanged. Thus a common additive monotone clock is equal at the two direct overlaps and constant between them. Choose $\epsilon=\delta$ and vary this positive parameter continuously toward zero. The midpoints are strictly below one, approach one and by the intermediate-value theorem cover a full interval just below one. Each such point is interior to an interval of constancy. Hence the clock is locally constant everywhere on that connected interval and the additivity forces its constant to zero.
+
+The same holds for any monotone function of the symmetrized spinor overlap $\sqrt{o o_R}$. In that waist join the direct symmetrized overlap $g(a_s,b_s)$ satisfies
+
+$$
+g(a,b)^2=a^2b^2-(1-a^2)(1-b)^2.
+$$
+
+This follows from the direct raw ratios $1\pm(h/M)\tan^2(\delta/2)$ and $(h/M)^2=(1-a^2)/a^2$, $\tan^2(\delta/2)=(1-b)/b$. Every $a,b$ sufficiently close to one below it can be chosen independently as the leg overlaps, and likewise the swapped pair. But $g(a,b)^2-g(b,a)^2=2(1-a)(1-b)(b-a)$. Their additive clock values must coincide because the sum of the two leg readings is the same. Taking $a=1-\epsilon$ and $b=1-2\epsilon$ gives distinct direct overlaps whose continuous midpoints cover an interval just below one. Monotonicity again forces local constancy and then zero.
+
+Even the nonzero normal-log endpoint clock has a precise actual-geodesic scope. Off the waist take $B=(u_0,v)$ and a short meridional leg to $A$ at signed length $r$. Take the other true unit-speed geodesic $C(t)$ initially angular, with $u_C'(0)=0$ and angular great-circle variable $\varphi$ with $\varphi(0)=0$. Clairaut's equation gives $f(u_C)^2\varphi'=f(u_0)$ and $u_C''=f f'\varphi'^2$. Write $w_0=\sqrt2u_0$, $f_0=f(u_0)$, and unit normal meridian tangent $e=(\cos w_0,-\sin w_0 v)$. Then
+
+$$
+e\cdot N_C=\sin(\sqrt2u_C-w_0)+\sin w_0\cos(\sqrt2u_C)(1-\cos\varphi)
+=\frac{\sin w_0}{2\sqrt2 f_0^2}t^2+O(|\sin w_0|t^4).
+$$
+
+The coefficient follows from $u_C''(0)=f'(u_0)/f_0$, $\varphi'(0)=1/f_0$, $f'=-\sin w$ and $\cos w_0-\sqrt2 f_0=1/\sqrt2$. The remainder is uniform on compact regular symmetric bands because the expression is smooth, even in $t$ and odd in $u_0$. Thus at nonzero $u_0$ the projected normal component is nonzero at sufficiently short $t>0$. At $B$ the actual departing body tangents are orthogonal, but the normal endpoint defect is $(N_A-aN_B)\cdot(N_C-bN_B)=\sin(\sqrt2 r)(e\cdot N_C)\ne0$, where $a=N_A\cdot N_B$, $b=N_B\cdot N_C$. This gives a nonzero normal log-clock defect on true off-waist geodesic orthogonal joins. The actual inverse-Gauss angular leg has the projected normal component exactly zero by its route prescription. The uniqueness of the normal clock on the stated route family therefore identifies the geometric registration required by its scalar equality.
 
 ## The Gram determinant measures direct and folded tangent transport {#ou-s3-transport-gram-deficit}
 

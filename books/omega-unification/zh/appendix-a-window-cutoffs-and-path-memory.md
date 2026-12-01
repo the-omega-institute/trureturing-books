@@ -1,4 +1,4 @@
-# 谱截断与三时刻路径记忆 {#ou-app-window-derivations}
+# D.9 谱截断与三时刻路径记忆 {#ou-app-window-derivations}
 
 [平滑窗口的实验设置](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)使用同一组原生门比较正序与逆序。本附录推导有限带宽的误差，并计算在折路顶点采样时区分两台标签钟所需的记录数。
 
@@ -180,6 +180,43 @@ J=\min\{1,(c_*+m_*)/(L+m_*)\}.
 $$
 给定间隔 $h=q-p$，若 $a\le b$，共报条件的右端为 $a+pm_*$，在 $p=1-h,q=1$ 达到最大。若 $b\le a$，右端为 $b+(1-q)m_*$，在 $p=0,q=h$ 达到最大。两种情形都给出 $(L+m_*)h\le c_*+m_*$。当 $J>0$ 时，可在 $h=J$ 用前面的中点方法构造共报。$J=0$ 时，每个非空区间都是单点。因此可行概率区间的最大长度恰为 $J$。用区间中点估计，最坏绝对误差为 $J/2$。当同一报告允许相差 $J$ 的两种概率时，任何估计在其中至少一种情形下的误差都达到或超过 $J/2$。三项误差上限均为 $\delta$ 时，最坏误差恰为 $\min(1/2,2\delta/L)$。具体路线的相位区间还会限制可取概率。 [最大误差及达到上界的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306627380)
 
+### 选定有向提升后的相位分辨率 {#ou-signed-arc-phase-threshold}
+
+**模型内推导。** 沿用横向霍普夫圆和共用标架。射影线报告给出角度 $\theta$，已标定的取向选定一个提升，真实相位落在 $I=[\theta-\epsilon,\theta+\epsilon]$，其中 $0<2\epsilon<\pi$。射影线给两个相反提升同一个报告。太极 S 弧上，反射点切向相同也会掩去弧长符号。 [《量子几何》§38.18.2 的切向读数](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+取 $v(\phi)=(\cos\phi,\sin\phi)$ 和 $t(\phi)=(-\sin\phi,\cos\phi)$。按绝对斜率权重混合两项原生比较及其补位，取 $|d_x|/a+|d_y|/b\le1$、$a=1/2$、$b=1/4$，余下权重用公平比特补齐。每个已选比较器给出概率 $p_d(\phi)=p_0+d\cdot v(\phi)$，其中 $p_0$ 是该混合的基线。两相位的概率差消去基线。两项参考与一项路线读数的残余误差上限同为 $\delta$ 时，沿用上面的精确共报条件 $L|p_d(\phi)-p_d(\psi)|\le4\delta$。
+
+给定目标间隔 $0<h\le2\epsilon$，令 $\nu=\epsilon-h/2$、$P=t(\theta-\nu)$、$Q=t(\theta+\nu)$。定义
+$$
+M=\min_{x\in[P,Q]}\max(a|x_x|,b|x_y|).
+$$
+一个最优斜率能区分 $I$ 中任意相距至少 $h$ 的两相位，当且仅当 $\delta<(L/2)\sin(h/2)M$。在等号处，每个斜率都容许一对间距恰为 $h$ 的相位共报。
+
+间距为 $\Delta$、中点角为 $m$ 的有序相位对，其概率差为 $2\sin(\Delta/2)d\cdot t(m)$。间距为 $h$ 时，若内积在中点区间内有零点，就有一对概率相同的相位。否则翻转斜率可使内积为正。这时内积是凹函数，最小值在 $P,Q$ 处取得。间距再增大时，中点区间收缩而 $\sin(\Delta/2)$ 增大，所以最小概率差在间距 $h$ 处取得。取沿 $t(\theta)$ 的斜率可得到正间隔。再对斜率菱形与线段 $[P,Q]$ 使用双线性极小极大交换，最优概率间隔即 $2\sin(h/2)M$。计算 $M$ 只需检查线段两端及它与 $ax_x=\pm bx_y$ 的交点。
+
+$\theta=0$ 时，纯正弦给出 $M=b\cos\nu$，而纯余弦给反射相位相同的读数。对固定 $\epsilon$，正弦的误差阈值随 $h$ 缩小为 $(Lb\cos\epsilon)h/4+O(h^2)$。当 $\theta=\arctan(b/a)$ 时，两加权坐标在弦中点同幅，沿 $t(\theta)$ 的混合斜率达到 $M=ab\cos\nu/\sqrt{a^2+b^2}$。此处的增益下界 $L$ 仍由上文的固定算术窗给出。 [相位阈值及达到等号的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307298791)
+
+### 用一次比较同时分辨提升与局部相位 {#ou-joint-lift-and-phase-threshold}
+
+**模型内推导。** 若取向尚待测量，真实相位可在 $I$ 或 $I+\pi$。一个合格的比较器须区分两种提升上的任意相位对，并区分同一提升内相距至少 $h$ 的相位。仍用上节的比较器菱形、两项参考和相同的残余误差上限。令 $k=\sin(h/2)$，对 $\sigma=\pm1$ 定义
+$$
+C_\sigma=\operatorname{conv}\{v(\theta-\epsilon),v(\theta+\epsilon),
+  \sigma k\,t(\theta-\nu),\sigma k\,t(\theta+\nu)\},\qquad
+M_\sigma=\min_{x\in C_\sigma}\max(a|x_x|,b|x_y|).
+$$
+精确判别条件为 $\delta<(L/2)\max(M_+,M_-)$。
+
+若 $d\cdot v$ 在 $I$ 内有零点，则该点的两个相反提升已共报。否则可翻转整个斜率，使 $d\cdot v$ 在 $I$ 内为正。两种提升之间的最小概率差等于 $d\cdot v$ 的最小值的两倍，并由同一端点的两个提升达到。同一提升内，若 $d\cdot t$ 在间距 $h$ 所对应的中点区间有零点，便有一对相距 $h$ 的相位共报。否则取其恒定符号 $\sigma$，沿用上节对切向两端的最小值计算。联合最小概率差因此为这四个内积的最小值的两倍。对两个符号分别用凸包与斜率菱形作极小极大交换，即得上述判别界。等号处，取得最小值的跨提升相位对或同提升间距 $h$ 的相位对可共报。
+
+设 $\alpha$ 为斜率方向相对 $\theta$ 的角度。选定 $d\cdot v$ 的正号后，跨提升严格分离要求 $|\alpha|<\pi/2-\epsilon$，而同提升的切向内积保持严格同号要求 $|\alpha|>\nu$。两条件有解恰在 $\epsilon+\nu<\pi/2$ 时。在等号及其以上，每个斜率即使在零误差下也有上述一种共报。若 $h\le\pi-2\epsilon$，所有跨提升相位对的圆周短弧距离都至少为 $h$，此时联合要求恰与整圆上的角距判别一致。
+
+在 $\theta=0$ 且 $\epsilon+\nu<\pi/2$ 时，令正象限斜率的长度为 $r=(\cos\alpha/a+\sin\alpha/b)^{-1}$。两种半间距分别为 $r\cos(\alpha+\epsilon)$ 与 $rk\sin(\alpha-\nu)$。以 $\tan\alpha$ 为变量，前者严格递减而后者严格递增。令二者相等，得到
+$$
+M_+=M_-=\frac{k\cos(\epsilon+\nu)}
+ {(\sin\epsilon+k\cos\nu)/a+(\cos\epsilon+k\sin\nu)/b}.
+$$
+这里须沿用同一固定算术窗的增益下界。 [联合判别界与等号见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307504190)
+
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` 固定窗会使相邻时长档的方向差相消。若让相位快门随零点高度收窄，陆道公式则能分辨两种角度分辨率随零点高度提高的快门。由 [@thm-ou-ch03-imported-rh]，非平凡零点的实部均为 $1/2$。取其正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
@@ -262,6 +299,26 @@ $$
 在第一 Li 制备下，由前 $128$ 个零点的单重性，$p_j=1/[W(g_j^2+1/4)]$（$1\le j\le128$），其中 $W=1+\gamma_E/2-\log(4\pi)/2$。取 $T=10^7$、$\eta\le10^{-6}$。对首权公式中的 $B_{12},B_{13},B_{23}$，分别用 $d=3.98881,2.89849,1.03688$ 计算各自的误差界 $\eta+8/(T^2d^2)$。把分子的两条振幅各减去其误差界、分母的振幅加上其误差界，即得 $\widehat p_1$ 的正下界。反向取端点给出上界。以 $128$ 位精度用上述零点区间计算端点，得 $|\widehat p_1-p_1|<1.42\times10^{-5}$。对 $2\le j\le128$，以 $\widehat p_j=\widehat B_{1j}/(2\widehat p_1)$ 求其余概率。计算各 $B_{1j}$ 的误差界时统一取 $d=0.00036042417546$，将所得 $\epsilon=\eta+8/(T^2d^2)$ 代入 $|\widehat p_j-p_j|\le(\epsilon/2+p_j|\widehat p_1-p_1|)/\widehat p_1$。用未取整的首权区间及 $p_j\le p_2$，所得各误差均小于 $1.02\times10^{-5}$。
 
 若前三个权重没有共同的正下界，就能找到两列制备，使读数越来越近而概率律仍相距很远。取只占前两个高度、质量分别为 $q,1-q$ 的概率律，其中 $0<q<1/2$。交换两权，所有有向协方差仍相同，因为两点律的协方差块等于 $q(1-q)$ 乘两读数之差向量的外积。将两律各乘 $1-\delta$，分别补上同一份质量为 $\delta$ 且在其余每个高度都为正的尾部。因正弦和余弦有界，两组协方差曲线之差随 $\delta\downarrow0$ 一致趋于零，而两概率律的总变差距离趋于 $1-2q$。
+
+### 登记高度箱的四次功率 {#ou-registered-height-four-shutters}
+
+所用素数 $2$ 的高度截断估计见[附录 C 的尖截断陆道和](appendix-c.md#尖截断的陆道和)。
+
+**从登记高度箱读取四次功率（算例）。** 直达弧 $e_3\to e_2$ 与折线 $e_3\to e_1\to e_2$ 在极轴及其正交补上的端点投影权重均为 $(0,1)$。独立标定两条路线，分别配上升权重 $w_+(u)=2u$ 与下降权重 $w_-(u)=2(1-u)$。取 $H=2^{64}$。在素数 $2$ 处，$2H$ 与 $5H/2$ 的带符号和之差的主项大于两项余差之和。因此，高于 $2H$ 的第一枚零点纵坐标落在该段内。取它的向上取整值为 $b$，登记高度箱 $(a,b]=(b-5,b]$ 的绝对高度。令 $U=b+1/2$、$L=U-H$、$m=(a+b)/2$、$\alpha=\log 2$、$a_2=\alpha/(2\pi\sqrt2)$。
+
+让 $q$ 分别在 $[a-1/2,a]$、$[m-1/4,m+1/4]$、$[b,U]$ 上均匀变化，对含端点的截断 $\mathbf1_{\gamma\le q}$ 取平均，得到三道快门 $G_0,G_1,G_2$。令 $u_\gamma=(\gamma-H)/L$，对正零点纵坐标按解析重数 $m_\gamma$ 计，读取功率
+$$
+P_{w,k}(z)=\left|-\frac{1}{a_2L}\sum_{H<\gamma\le U}m_\gamma w(u_\gamma)G_k(\gamma)e^{i\alpha\gamma+iz(u_\gamma-1/2)}\right|^2 .
+$$
+
+两段快门增量的支撑中心为 $c_1=m-11/8$、$c_2=m+11/8$，半宽均为 $13/8$。对 $j=1,2$，在 $[-2\pi,2\pi]$ 上选 $z_j^*$，使 $C(z_j^*)e^{i\alpha c_j}$ 为实数，其中 $C(z)=\int_0^1 2(1-t)e^{izt}\,dt$。这样一来，每段增量内各零点的实部投影同号，并留有角度余量。若两个失谐绝对值相差小于 $1/4$，将较大的绝对值增大 $1/4$，相等时任选一档。记所得设置为 $z_1,z_2$，令 $D_0=\big||C(z_1)|^2-|C(z_2)|^2\big|$。在第 $j$ 档仅读快门 $j-1,j$，记报告为 $Y_{j,-},Y_{j,+}$。
+
+每种候选解释的四份报告共用正增益 $g$ 和加性背景。每一对报告共用实际失谐，与标称值相差至多 $1/64$。每份报告还可有至多 $d$ 的额外失谐漂移和至多 $g\eta$ 的加性误差。两对报告同时给出快门差和增益标尺。
+$$
+S=D_0L\,\frac{\max_j|Y_{j,+}-Y_{j,-}|}{|Y_{1,-}-Y_{2,-}|}.
+$$
+
+在误差预算 $\eta+(101/100)d\le1/(5L)$ 下，由经典临界线结果 [@thm-ou-ch03-imported-rh] 与上面的带符号截断估计，实测分母非零。此时上升权重给出 $S>8/13$，下降权重给出 $S<41/74$。即使两种解释各自拟合标定参数，阈值 $3/5$ 也能区分两条路线。快门差只涉及六单位高的支撑区间，上升权重在那里接近 $2$，下降权重则至多为 $12/L$。[有限高度估计与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208)
 
 ## 正高度 Li 权的双轴读数 {#ou-app-li-two-axis}
 

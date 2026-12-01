@@ -1,4 +1,4 @@
-# Spectral Grading and Auxiliary-Current Probes
+# 9.4 Spectral Grading and Auxiliary-Current Probes
 
 ## 9.4.1 The 1801-Dimensional Clash Between Spectral Grading and Site Locality
 

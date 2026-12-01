@@ -1,4 +1,4 @@
-# Native gate frame return tests
+# G.7.1 Native Gate Frame Return Tests
 
 ## Finite-precision return tests {#ou-app-native-finite-precision}
 

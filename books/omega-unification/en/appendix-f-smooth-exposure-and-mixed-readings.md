@@ -1,4 +1,4 @@
-# Smooth Exposure and Mixed Vacuum and Newton Readings
+# F.7 Smooth Exposure and Mixed Vacuum and Newton Readings
 
 ## Integer spectra with a smooth budget {#sec-ou-appf-integer-smooth-budget}
 
