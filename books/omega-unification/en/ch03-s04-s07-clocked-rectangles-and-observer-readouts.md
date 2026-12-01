@@ -636,6 +636,14 @@ $$
 $$
 Each entry also admits a direct check. On a unit sphere the parallel transport of a tangent vector $V$ from $p$ to $q$ along their short arc is $V-(V\cdot q)(p+q)/(1+p\cdot q)$. This fixes the orthogonal complement of the arc plane and sends its initial unit tangent to the final tangent. Applying it to the same direction along $P,Q$ and $P,B,Q$ gives the listed angles. For this known preparation the $(+++)$ reading alone distinguishes the routes at angular error below $\arcsin(1/\sqrt{27})$ per reading. The two routes have the same endpoint and logarithmic elapsed time throughout this comparison.
 
+`ARGUED` How much of the frame can be recovered from the four labelled angles alone? Write $h_s=\sin^2(\alpha_s/2)$, indexed by sign triples $s$ with positive product. Put $S=3\sum_s h_s/8$, which gives $\sin^2(\delta/2)$. If all readings vanish, the relative rotation is the identity. For $0<S\le1$ put $C_s=1-3h_s/(2S)$. For an axis $(x,y,z)$, expanding the angular response gives
+$$
+C_s=s_xs_y\,xy+s_xs_z\,xz+s_ys_z\,yz.
+$$
+A signed average over the four labels recovers $A=xy=\tfrac14\sum_s s_xs_y C_s$, and likewise $B=xz$ and $C=yz$. When all three products are nonzero, $x^2=AB/C,\ y^2=AC/B,\ z^2=BC/A$, and the products determine the relative signs. This recovers an unoriented axis. The products in the example above are $-8/81,4/81,-32/81$ in the indicated order.
+
+The equations also test proposed data. Require $h_s\in[0,1]$ and $S\le1$. When all three products are nonzero, realizability is equivalent to $ABC>0$ and $AB/C+AC/B+BC/A=1$. For a single nonzero product such as $A$, require $|A|\le1/2$. Then $z=0$ and the two remaining coordinate squares are the roots of $u^2-u+A^2=0$. Interchanging the roots gives two candidate axis lines, coinciding at a double root. Exactly two nonzero products are inconsistent. When all three vanish and $S>0$, any of the three coordinate axes gives the readings. Sufficiency follows from orthogonality of the four sign patterns, which recovers each $C_s$ from the reconstructed products. A rotation and its inverse give the same four angles. For a half-turn these rotations coincide.
+
 ## 3.4.1.1.7.5 When does linearization amplify an error? {#clock-ou-native-word-error-transport}
 
 `ARGUED` On two inputs to the same native word, multiplication by the left and right unit rotors preserves the real inner product exactly. Both spherical distance and projective distance after sign identification are therefore preserved. If a new error enters each diagonal instruction in the preceding experiment, the outcome depends on correlations. Let $G_j$ be the intended spatial rotation and execute $\exp(\epsilon[Z_j]_\times)G_j$, where $[z]_\times v=z\times v$. Write $P=G_m\cdots G_1$ for the intended product and $\widehat P$ for the realized product. For fixed word length and bounded perturbations, transport each error direction to the terminal frame by the rest of the program to obtain
