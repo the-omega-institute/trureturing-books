@@ -195,6 +195,23 @@ Equality follows from $f(z)=L z\cdot Y/|Y|$. Its reading is $m_n L|Y|(1+\lambda)
 
 If any normal can be selected, take it along $X\times Y$. The largest reading gap for this sensitivity budget is then $L|Y|^3|1-2\lambda|\sqrt{\lambda(1-\lambda)}/4$. Here $|X\times Y|=|Y|^2\sqrt{\lambda(1-\lambda)}$ follows from the right-corner condition. With the endpoints and area known exactly, absolute error $\sigma$ on this additional reading distinguishes the two branches precisely when its gap exceeds $2\sigma$. If the maximum gap is at most $2\sigma$, even taking multiple such readings with separate bounded errors permits a common report at every setting. The cubic dependence on $|Y|$ holds for fixed shape and fixed sensitivity gradient.
 
+### Can a native junction give an exact prime-power clock lag? {#square-ou-native-prime-thirteen}
+
+Consider the [two native half-turn conjugations](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) $C_i,C_j$ on the rational unit spinor
+$$
+p=(1271,341,1189,319)/1802 .
+$$
+Its numerator is $(41\cdot31,11\cdot31,41\cdot29,11\cdot29)$, with $41^2+11^2=31^2+29^2=1802$. Write its coordinates as $(w,x,y,z)$. Both orders reach $C_k p$, and $wz=xy$ makes the shorter arcs meet at right angles at both candidate junctions. The successive overlaps in the route through $C_i p$ are $a=60/901$ and $b=780/901$. In the route through $C_j p$ they are $b,a$, and the direct overlap is $ab$. With spectral time calibrated to minus the logarithm of the overlap, all three routes reach the same endpoint at time $-\log(ab)$. Their two intermediate readings occur at times $t_i=-\log a$ and $t_j=-\log b$, separated by exactly $\log13$.
+
+Sample one positive zero ordinate $\Gamma$ uniformly through height $H$, counting multiplicities, and use it for both route records. The relative endpoint phase is one in every record. At the junctions the squared phase distance equals $2-2\cos(\Gamma\log13)$. With $N(H)$ the count used in the preparation, the [classical critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) and the [fixed-lag Landau formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) yield
+$$
+\mathbb E_H|e^{i\Gamma t_i}-e^{i\Gamma t_j}|^2
+=2+\frac{H\log13}{\pi N(H)\sqrt{13}}+O(H^{-1}).
+$$
+The term of order $1/\log H$ comes from the prime power $13$. Halving the spectral time scale preserves the geometry and changes the lag to $(\log13)/2$. Its exponential is $\sqrt{13}$, where the prime-power weight vanishes. The corresponding mean squared distance is $2+O(H^{-1})$.
+
+There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
