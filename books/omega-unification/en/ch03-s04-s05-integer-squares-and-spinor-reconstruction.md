@@ -316,6 +316,20 @@ Indeed $a=(1-c)/\sqrt{(1+X^2)(1+Y^2)}$ and $b=Qa$, while $XY=c$ gives $X^2+Y^2=2
 
 The lower boundary $T_0=\log Q$ corresponds to equal slopes and a zero-length leg. Above it, $h$ is the inverse hyperbolic cosine of $((1-c^2)e^T-1-c^2)/(2c)$. If the measured endpoint time has a bounded error, intersect its interval with $T>T_0$ and apply this increasing inverse. If the upper endpoint is at most $T_0$, there is no compatible positive-length route. Otherwise this gives the compatible interval of slope imbalances for real preparations. For rational preparations one must additionally apply the square conditions above. Near the boundary, $T-T_0=\log(1+2c(\cosh h-1)/(1+c)^2)$, so $h\sim(1+c)\sqrt{(T-T_0)/c}$. A clock uncertainty of order $\varepsilon$ just above $T_0$ can therefore leave a slope imbalance of order $\sqrt\varepsilon$ unresolved.
 
+How many projective spinors can share these two clock readings? Fix the ordered overlaps $0<a<b<1$ recovered from $Q$ and $T$. On the locus $wz=xy$, the direct overlap is $ab$. Inverting the four signed sums $1,a,b,ab$ of squared coordinates gives
+$$
+(w^2,x^2,y^2,z^2)=\tfrac14\big((1+a)(1+b),(1+a)(1-b),(1-a)(1+b),(1-a)(1-b)\big).
+$$
+All four entries are positive. Choose the overall sign so that $w>0$. Then the signs of $x,y$ are free and their product fixes the sign of $z$. The resulting four projective spinors are exactly the positive-coordinate preparation and its conjugates by $i,j,k$. This describes real preparations for the given clocks and, when the rational square test succeeds, all four are rational.
+
+A calibrated Hopf measurement of the initial body axis $i$ separates these four choices. For the positive-coordinate representative, $H(p)=pi\bar p=(a,B,-C)$ in the $(i,j,k)$ frame, where $B=2(xy+wz)=\sqrt{1-a^2}\sqrt{1-b^2}$ and $C=2(wy-xz)=b\sqrt{1-a^2}$. The other choices complete the rectangle $(a,\pm B,\pm C)$. Thus one measured direction vector, together with the clocks, determines the initial spinor up to its overall sign. The frame and the body axis must be recorded with the preparation.
+
+Even a scalar projection of the Hopf vector can resolve the four choices. For a unit probe direction $n$, put $U=|n_j|B$ and $V=|n_k|C$. The four readings, after subtracting $n_i a$, are $\pm U\pm V$. Their smallest separation is $2\min(U,V,|U-V|)$. If $U\ge V$, a half-separation $d$ requires $V\ge d$ and $U\ge2d$, hence $1\ge (U/B)^2+(V/C)^2\ge d^2(4/B^2+1/C^2)$. Setting $U=2V=2d$ attains the bound. Swapping the roles covers $V\ge U$. The best scalar probe has separation
+$$
+2\max\left\{\frac{1}{\sqrt{4/B^2+1/C^2}},\,\frac{1}{\sqrt{1/B^2+4/C^2}}\right\}.
+$$
+With the clocks given exactly and scalar error at most $\varepsilon$, the four candidates are distinguishable in the worst case precisely when this separation exceeds $2\varepsilon$.
+
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
 `MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
