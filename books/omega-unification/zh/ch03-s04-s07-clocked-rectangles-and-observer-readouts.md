@@ -693,6 +693,8 @@ $$
 
 [朝向损失界](#clock-ou-finite-loop-orientation-loss)控制各回路法向不同所造成的其余角度亏损。
 
+### 由三角回路读取素数扫描、朝向和有符号提升 {#clock-ou-calibrated-triangular-returns}
+
 `MODEL / ARGUED` 设仪器把[显式公式读出](#clock-ou-native-rectangle-prime-slopes)的延迟设为 $s=gA$，其中 $g>0$ 为已标定的增益，$A\in[0,\pi]$ 是 $N$ 个三角回程后的标架主转角。由已冻结的经典黎曼猜想定理，此读出所用的非平凡零点都在临界线上。显式公式给出每个素数幂 $m$ 在 $s=\log m$ 处造成的导数跳跃，大小为 $\eta\Lambda(m)/(Z\sqrt m)$。保持耗时而改变两腿之比，可以得到从任意接近零到上述最大值的每个正转角。因此，一个设置抵达该跳点所需的最少钟时为
 $$
  T_m=4KN\operatorname{arsinh}\!\left(\tan\frac{\log m}{gN}\right),
