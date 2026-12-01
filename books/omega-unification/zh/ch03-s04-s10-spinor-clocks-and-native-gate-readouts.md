@@ -17,6 +17,27 @@ $$
 
 `ARGUED` 在同一个零点纵标 $\gamma$ 上，对上述六个素数 $\ell$ 读取 $\cos(k\gamma\log\ell)$ 的符号，依次令 $k=1,2$ 得到两枚门，零归正号。由经典临界线定理 [@thm-ou-ch03-imported-rh]，可将非平凡零点写为 $1/2+i\gamma$。按解析重数等权抽取 $0<\gamma\le T$。[逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)给每个有序门对以相同主项 $1/4096$ 及一致相对误差 $O(1/\log T)$。取最初的 $p_0=(31,8,0,8)/33$，对两个各含 64 词的类别分别求和，等时概率趋于 $1/32$，给定等时后同向与对跖各趋于 $1/2$。按 Odlyzko 原表给出的纵坐标分类，即使将各表值扰动 $\pm10^{-6}$，两类的计数也稳定。[表 4](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros4)、[表 5](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros5) 中，编号 $10^{21}+1$ 至 $10^{21}+10^4$ 的一万行有 323 行等时，编号 $10^{22}+1$ 至 $10^{22}+10^4$ 的一万行有 316 行等时。[取样条件、表值精度与独立区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7291479149)
 
+`ARGUED` 两枚固定的原生双侧门可以从同一个未知姿态分读素数幂权。两轮均从同一个可重复的完整姿态 $Q\in SO(3)$ 启动，从第零拍开始计数，门和有向读数共用同一套标定的右手正交单位坐标 $i,j,k$。每轮重复自己的门 $q\mapsto a q\bar b_\pm$，左旋子 $a$ 固定为任一原生旋子 $(1,\pm1,\pm1,\pm1)/2$，右旋子取 $b_+=(1-i-j-k)/2$、$b_-=(1+i+j-k)/2$。记它们的共轭旋转为 $A,R_\pm$。第 $n$ 拍的有向 $i$ 读数是 $A^n Q R_\pm^{-n}i$。直接相乘给出 $R_\pm^{-1}i=j$、$R_\pm^{-2}i=\pm k$。原生旋子的立方为 $-1$，所以这些旋转的三次幂为恒等，故两轮在余数 $1,2\bmod 3$ 上分别读出 $d=AQj$ 和 $\pm e=\pm A^2Qk$，两者均为单位向量。
+
+固定 $x\ge1$，将第 $n$ 拍的方向乘冯·曼戈尔特权 $\Lambda(n)$ 后对 $n\le x$ 求和，其中 $\Lambda(p^m)=\log p$，其余为零。记余数 $1,2\bmod 3$ 的总权为 $U,V$。余数为零的素数幂恰是 $3$ 的幂，总权为 $B=\lfloor\log_3 x\rfloor\log 3$。求和时略去这些幂，或实测初始方向 $Qi$，从两份完整记录各减去 $BQi$。记无噪声的校正记录为 $Z_\pm$。由 $U,V\ge0$，相加和相减后取范数便得
+
+$$
+Z_\pm=Ud\pm Ve,\qquad
+U=\tfrac12\|Z_++Z_-\|,\qquad V=\tfrac12\|Z_+-Z_-\|.
+$$
+
+由此恢复总权 $\psi=B+U+V$ 和模三非主实特征差额 $T=U-V$，即使 $d,e$ 共线也成立。若校正记录分别含加性误差 $\epsilon_\pm$，以同一公式估计，则反三角不等式与平行四边形恒等式给出
+
+$$
+|\widehat\psi-\psi|^2+|\widehat T-T|^2
+=2\bigl(|\widehat U-U|^2+|\widehat V-V|^2\bigr)
+\le\|\epsilon_+\|^2+\|\epsilon_-\|^2.
+$$
+
+范数都是欧氏范数。用有误差 $\eta$ 的同一份初始方向读数扣除 $3$ 的幂时，原始记录误差 $\delta_\pm$ 对应 $\epsilon_\pm=\delta_\pm-B\eta$。固定共同姿态，比较两组非负权重的无噪记录即可取等，故常数 $1$ 为锐界。
+
+共同初始方向仍可掩盖绕该方向的旋转。取 $x=2$、$a=b_+$，两轮的初始单位四元数分别为 $1$ 和 $(3+4i)/5$。两个姿态分别记作 $Q_+,Q_-$，初始方向均为 $Q_\pm i=i$。记录分别为 $i\log 2$ 和 $(7i+24k)\log 2/25$，套用公式会把真实的 $(0,\log 2)$ 读成 $(4\log 2/5,3\log 2/5)$。共同制备要求同一个完整的 $Q$，即初始单位四元数可相差整体符号。[推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298958292)
+
 <a id="spinor-ou-native-ternary-descent"></a>
 
 `ARGUED` 在给读数类套用拼接估计前，先要确认类本身能相乘。[原生 Hopf 纤维的算术比较](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L201)用带符号有理单位旋子群 $G$、三个坐标圆 $T_i,T_j,T_k$ 及其生成群 $K$，给出被全部原生双侧门保持的等价关系 $x\sim y\iff x^{-1}y\in K$。这是一种门作用下的商。若还要求 AXIOM-Ω 迁移 $[x,y,z]=xy^{-1}z$ 在类上与代表元无关，则必须且只须 $K\triangleleft G$。充分性来自商群运算；必要性来自取中槽为 $1$ 恢复乘法，再把 $n\sim1$ 左乘 $g$、右乘 $g^{-1}$，得到 $gng^{-1}\sim1$。这正是[《OMEGA MATH》§1.3“把整行相同的点合成一类”的正规性判据](https://github.com/the-omega-institute/trureturing-books/blob/5014938e7227297907de2855c8fd98e628851299/books/omega-math/zh/ch01-axiom-omega-and-cic.md?plain=1#L310)。
@@ -120,6 +141,24 @@ $$
 $$
 
 再用上式反演便恢复输出的完整律。
+
+**两次普通调用精确读出循环类。** `MODEL` 复用 [D.6 的 Bell 实现](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，令 $P_a=-\mathrm i U(e_a)$ 为其虚轴 $(e_0,e_1,e_2)=(i,j,k)$ 对应的已知 Pauli 控制，其中 $\mathrm i$ 为复数单位。每次理想试验中保留同一个抽样端点酉 $U=U(q)$（允许整体相位），作两次普通量子比特信道调用。
+`ARGUED` 制备 $(P_0\otimes I)\lvert\psi^-\rangle$，其中 $\lvert\psi^-\rangle=(\lvert01\rangle-\lvert10\rangle)/\sqrt2$，再分别对两比特调用 $U$。单重态恒等式 $(U\otimes U)\lvert\psi^-\rangle=\det(U)\lvert\psi^-\rangle$ 给出
+
+$$
+(U\otimes U)(P_0\otimes I)\lvert\psi^-\rangle=\det(U)(UP_0U^\dagger\otimes I)\lvert\psi^-\rangle.
+$$
+
+在原生类 $r$ 上，$UP_0U^\dagger=s_0P_r$。三态 $(P_r\otimes I)\lvert\psi^-\rangle$ 是正交 Bell 态，因为其内积为 $\operatorname{tr}(P_r^\dagger P_t)/2=\delta_{rt}$；符号与整体相位不影响 Bell 标签，故标签以概率一给出 $r$。
+跨试验独立抽取新射线，类别频率估计 $c_r$。这里两次调用计量的是理想单次试验的查询资源；总体概率另由重复抽样估计。对未知 $U$ 的相干受控调用属于普通信道访问定义之外的资源。
+
+`ARGUED` 一次调用的下界来自射影 Pauli／Klein 四元子群 $K$。令 $V_r$ 代表循环类 $r$，在陪集 $[V_r]K$ 的四条射线上均匀抽样，类别恒为 $r$。写 $X=x_0I+\sum_a x_a\sigma_a$；Pauli 共轭保留标量项，各 Pauli 项在四项平均中抵消，故
+
+$$
+\begin{aligned}\mathcal T(X):=\frac14\sum_{P\in\{I,\sigma_x,\sigma_y,\sigma_z\}}PXP&=\operatorname{tr}(X)I/2,\\ V_r\mathcal T(X)V_r^\dagger&=\operatorname{tr}(X)I/2.\end{aligned}
+$$
+
+三个平均信道完全相同，张量任意辅助系统的恒等信道后仍相同，因而任何已知制备与读出的一次调用协议都不能普遍恢复类别。这些陪集均匀律的混合可有任意类别律 $c$，平均信道仍相同；即使任意多次独立抽样、每个样本只调用一次，也不能确定 $c$。因此，在同一端点保留于试验内的理想访问模型中，精确类别读出的最少调用数恰为二。
 
 这里的实随机射线载体不能换成任意 CPTP 过程。量子比特重置信道 $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ 的归一化 Choi 态为 $\lvert0\rangle\langle0\rvert\otimes I_2/2$，纯度为 $1/2$；完全退极化信道的 Choi 态为 $I_4/4$，纯度为 $1/4$。每个酉 Choi 向量的两边边缘态都是 $I_2/2$，故这两个过程对全部酉 Choi 投影的接受率都为 $1/4$。十二参考反演对两者都返回 $I_4/4$，不能据此宣称测得任意过程的纯度。对本段经典酉混合，$J(e_a)$ 基中的 Choi 矩阵恰为实矩阵 $\rho$，上述纯度公式才适用。
 
@@ -823,3 +862,13 @@ $$
 $D$ 与 $N_K$ 都读取总质量。$K=7$ 的秩差给出有理零质量方向 $v$，使 $v\in\ker N_7$ 而 $v\notin\ker D$。可取 $v$ 为中央偶方向，因为在 $w$ 处中央奇方向的导数为零。对充分小的有理 $\epsilon>0$，$p_\pm=w\pm\epsilon v$ 都是严格正权分布。两个自相关的二次差等于沿 $v$ 的导数乘 $2\epsilon$，所以七次计数律一致，带符号自相关相异。
 
 若需要同一个正基本读数，可对两个分布同时加中央奇权重 $4\eta w_x\langle x,q\rangle$，取 $0<\eta<1/4$，再选足够小的 $\epsilon$ 保持正权。所加权重之和为零。对每个单位根，$1,i,j,k$ 左乘所得的四个像构成标准正交基，而 $w$ 在这些左乘下不变，所以它的二阶矩是四分之一恒等矩阵。加入奇权重后，两组根的均值都为 $\eta q$。中央偶测度与中央奇测度在任一顺序下卷积都为零，因为中央对合的平均幂等元与差分幂等元之积为零。共同加入的中央奇部分保留了两个自相关的差。两个自相关的四元数均值同为 $\eta^2$，因此原生模型可取任意小于 $1/16$ 的正标量校准。有理 $\eta$ 给出有理权重。对校准中保留的零点 $\rho=1/2+i\gamma$，冻结的临界线定理给出其实部 $1/2$。纵坐标 $\gamma$ 由制备选定。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### 一般位置的带符号原生轨道也需要八次 {#ou-native-eight-counts-generic}
+
+同一阈值在单位种子的一个非空 Zariski 开集上成立。沿用前节的加权中点。在左 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 不变的方向上，完整反演类导数的秩为 30，而七次计数导数的秩对所有种子均至多为 24。用前节的二次差恒等式即可得到碰撞。1597 个反演类上的八次计数满秩子式也延拓到一般位置的固定标号分划。共同加入中央奇权重仍可赋予任意位于 $(0,1/16)$ 的基本标量。
+
+为证一致秩上界，以 $(r,c)$ 标记 36 个左 $Q_8$ 原生根轨道，其中 $r=0,1,2$，$u=(1+i+j+k)/2$，$c$ 取 Hurwitz 群模中央符号的一组代表元。记 $z_c=qcq^{-1}$。在这个不变块上，额外权重所在的 $Hq$ 先将试验多项式在所有右 $H$ 因子上平均。均匀部分给每个固定 $r$ 的各列加十二个 $c$ 列之和，是可逆的列变换。左右 $Q_8$ 平均与反演只保留所有坐标指数都为偶数的模式。对应坐标置换为四个 Klein 群元素，包括恒等置换。$\{0,2,4,6\}^4$ 上的 76 个轨道和 $f_e$ 构成张成族。定义 $F_e(y)=\sum_{h\in H} f_e(yh)$，求值矩阵即 $F_e(u^r z_c)$。
+
+$u$ 的共轭循环置换三个虚坐标，保持次数盒。记指数轨道标号上这一作用为 $\sigma$。对 $r$ 循环的非平凡部分，所求值的多项式是 $2F_e-F_{\sigma e}-F_{\sigma^2 e}$。这些多项式在单位球面上的系数矩阵精确秩为 16。可按如下方式重放系数。把 $F_e$ 中的 $h$ 换成全部二倍整数 Hurwitz 分子，在 $y_0$ 上以首一的单位球关系 $y_0^2+y_1^2+y_2^2+y_3^2-1$ 取余。$2^{\sum e_i}$ 在各 $\sigma$ 轨道上为公共因子。取两倍首个余式减去另两个循环余式，再收集所得 444 种单项式的系数。该秩在有理数域上计算，因而限制每个单位种子上的求值秩。$r$ 不变部分至多贡献八列，其中恒等给出一列，纯虚轴给出三列，其余八类在全左平均后由反演两两配对。因此总秩至多为 $16+8=24$。
+
+原生根与反演类达到最大数 288 和 1597 时，取对应的固定标号分划。两者都在该有理见证处达到最大值，排除额外重合的多项式方程后仍得到非空 Zariski 开集。左 $Q_8$ 不变方向上的完整导数只依赖这份整数分划，故其秩 30 随之延拓。再排除八次计数子式的零点，即得所述锐阈值。一般位置的有理种子配上有理平方形式的基本校准，同样给出有理严格正权的碰撞。
