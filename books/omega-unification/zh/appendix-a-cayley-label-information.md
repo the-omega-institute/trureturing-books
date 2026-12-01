@@ -117,6 +117,23 @@ $$
 $$
 这是因为 $\theta=\sqrt3\,h^2/4+O(h^4)$，而 $\sqrt{1-s^2}=2\sqrt2/3+O(h^2)$。两条路径的终点与各次标量钟读数都相同，相对标架仍在四阶辨出它们的次序。再看下一阶，就能区分上述两类三角形对。置 $c=\cos h$，两类法线夹角的正弦依次为 $2\sqrt{c(1+c)}/(1+2c)$ 和 $2\sqrt{2c}/(1+2c)$，相减给出 $\kappa_2-\kappa_1=h^6/(32\sqrt2)+O(h^8)$。取得小弧极限时，变化的是制备的旋量，门地址保持固定。
 
+### 放大两个零点对应的标架差后，一个原生地址能否读出取向？ {#ou-equilateral-two-zero-address}
+
+`MODEL` 取地址 $30030$ 和 $462$ 各自重复三次形成的两个三角回路。将两种执行顺序的终标架写在共同的切空间基 $(-\rho+wi,j,k)$ 中。交换作为参照的终标架，相对旋转就变为其逆。选取在 $n_0=(-1,1,0)/\sqrt2$ 上投影为正的轴向 $n$，记主转角为 $\kappa$。假定已校准的仪器可把绕 $n$ 转过 $z\kappa$ 的旋转编码为旋量，其中 $z\in\{\pm\gamma_1,\pm\gamma_2\}$，$\gamma_1,\gamma_2$ 为前两个正黎曼零点纵标。符号记录比较取向，绝对值给出所选谱增益。仪器先测量并放大标架差，随后读取[带地址的基本门回返](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-return-tomography)。[原生三角回路的标架输运](#ou-native-equilateral-order-four)
+
+`ARGUED` 在共同基中，这两个三角形的法向量分别正比于 $(1,w,w)$ 和 $(1,w,-w)$，两者的叉积正比于 $(-w,1,0)$。相对旋转的对数以两个无穷小旋转的交换子为首个非零项，量级为 $\theta^2$，余项为 $O(\theta^3)$。因 $\theta=O(h^2)$ 且 $w=1+O(h^2)$，所选轴满足 $n=n_0+O(h^2)$。地址 $2310$ 的两组符号为 $\ell=(1,1,1)$、$r=(1,1,-1)$。其回返读数为 $\beta(z)=(5+\ell^\mathsf{T}R_n(z\kappa)r)/8$。由 Rodrigues 公式得到
+$$
+\beta(z)=\tfrac34-\tfrac{z}{16}h^4+O(h^6),
+\qquad
+G(h)=\min_{z\ne z'}|\beta(z)-\beta(z')|
+=\tfrac{\gamma_2-\gamma_1}{16}h^4+O(h^6).
+$$
+事实上 $(r\times\ell)\cdot n_0=-2\sqrt2$，且 $\kappa=\sqrt2\,h^4/8+O(h^6)$。所有符号三元组均满足 $|r\times\ell|\le2\sqrt2$，故不可能给出更大的投影绝对值。又有 $\gamma_2-\gamma_1<2\gamma_1$，因此单个地址即达到基本回返中最大的四标签间距首项。要在最坏情形下辨出标签，模拟读数的绝对误差须严格小于 $G(h)/2$。偶相位损失 $1-\cos(z\kappa)=z^2h^8/64+O(h^{10})$ 对两个相反取向完全相同。若给增益额外乘上独立等概率且未记录的符号，则即使记录门地址，两个取向的读数分布也相同。
+
+`CERT` 对上文的有理制备取 $t=1/128$，在每种顺序的六条边上分别用精确公式 $v\mapsto v-\langle v,y\rangle(x+y)/(1+\langle x,y\rangle)$ 从 $x$ 输运到 $y$。随后用 $200$ 位区间计算四个回返读数，得 $0.43049<G(h)/h^4<0.43051$。其极限系数约为 $0.43045716$。
+
+`MODEL` 若固定一个未知标签，每次独立测量均为均值 $\beta(z)$ 的伯努利回返，则取样本均值最近的预测值可辨识该标签。当 $h\downarrow0$ 时，一致辨识的充要条件为测量次数 $N$ 满足 $Nh^8\to\infty$。`ARGUED` 样本均值的波动尺度为 $N^{-1/2}$，由此得充分性。对最接近的一对，两个均值都接近 $3/4$，距离为 $h^4$ 量级，所以单次观测的 Hellinger 亲和度为 $1-\Theta(h^8)$。若有子序列上的 $Nh^8$ 有界，则乘积分布的亲和度在该子序列上有正下界，两种标签的错误率不能同时趋于零。
+
 `ARGUED` 重复两个门字时，什么量会累积？各次遍历之间保留同一输运标架。取仅一个符号相异的两个三角形，必要时将其中一个换成逆门字，使两根定向转轴的内积 $s\to1/3$。记 $C=\cos(\theta/2)$、$S=\sin(\theta/2)$、$\alpha=\arccos(C^2-sS^2)$。两种次序 $AB,BA$ 的四元数积具有相同的标量部 $\cos\alpha$，向量部分别为 $CS(n_A+n_B)\pm S^2(n_A\times n_B)$。异号项垂直于公共项，故两根单位转轴的内积为 $1-2D^2$，其中 $D=S^2\sqrt{1-s^2}/\sin\alpha$。 [既有的直角门序重复方案](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 将每个走完的门字各重复 $m$ 次，相应提升的向量部都乘以 $\sin(m\alpha)/\sin\alpha$，相对提升的标量部为 $1-2D^2\sin^2(m\alpha)$。当 $h$ 足够小时，对每个 $m$ 它均为正。因此两个终态标架的夹角为 $4\arcsin(D|\sin(m\alpha)|)$。由 $\alpha\sim\theta\sqrt{(1+s)/2}$ 与 $D\sim\theta\sqrt{1-s}/(2\sqrt2)$ 可知，任取重复次数，一切重复次数上的角差上确界为 $h^2/2+O(h^4)$。取距 $\pi/(2\alpha)$ 最近的整数即能达到此首项，且 $mh^2\to\sqrt2\pi$。两条路径 $(AB)^m,(BA)^m$ 的终点、逐边计时记录及各自的主转角仍完全相同。
