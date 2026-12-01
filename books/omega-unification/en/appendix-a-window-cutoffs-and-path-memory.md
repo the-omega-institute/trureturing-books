@@ -45,6 +45,17 @@ Write $S(u)=\sum_\gamma H(\gamma)\cos(u\gamma)$ for the cosine reading of the fu
 
 Use the same height-dependent probability $r=3/4+f_1/4$ for both preparations. After drawing a height, use a single fair draw for both signs $\sigma,\tau$ with probability $r$, and draw them independently otherwise. Given the height and the signs, generate two independent $\pm1$ readings $U,V$ with means $\sigma\sin(\gamma/2)$ and $\tau\sin((\ell_0-1/2)\gamma)$. The mean of $UV$ is $(3/4)\mathbb E f_0+(1/4)\mathbb E(f_0f_1)$. For a binary reading the total variation is half the absolute difference of means. Since the first moments agree, the total variation between the product laws is one eighth of the mixed-moment gap. For every preparation on the segment it exceeds $0.01346$. [Explicit formula and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291405279)
 
+## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
+
+`MODEL` The Landau sum distinguishes two shutters whose angular resolution increases with zero height. Under [@thm-ou-ch03-imported-rh], take positive ordinates $\gamma\le T$ with analytic multiplicity, giving each occurrence equal initial weight. Fix a prime $p$, set $\theta_\gamma=\gamma\log p$, and read the clock $b_\gamma=\gamma/(\gamma^2+1/4)$. In the height octave $[2^k,2^{k+1})$ take $M=\max(1,\lfloor c\log(2^k)\rfloor)$. At each height draw an independent angular offset $U$ on the circle from the degree-$M$ Fejér kernel normalized to integral one. Keep the record if $\cos(\theta_\gamma+U)>0$. Write $B_0(T)$ for the population mean clock reading before selection and $B_+(T)$ for its mean conditioned on acceptance. If $0<c<2/\log p$, then
+
+$$
+T(B_+(T)-B_0(T))=-\pi A+2\pi D\,\frac{\log\log T}{\log T}+O_{p,c}(1/\log T),\qquad
+A=\frac{2\log p}{\pi^2}\arctan r,\quad D=\frac{2\log p}{\pi^2 c}\frac{r}{1+r^2},\quad r=p^{-1/2}.
+$$
+
+`ARGUED` At the prime $3$ the limit is $-\pi A\approx-0.3662041$. With the squared Fejér kernel normalized to integral one, $0<c<1/\log p$ gives the same limit with remainder $O_{p,c}(1/\log T)$. The difference comes from the odd harmonics of the sign. The ordinary kernel multiplies term $m$ by $(1-m/(M+1))_+$, where $x_+=\max(x,0)$. Apply the uniform Landau formula at $p^m$ over each height octave and sum. The prime term carries a factor $r^m$. The identity $\sum_{m\ {\rm odd}}(-1)^{(m-1)/2}r^m/m=\arctan r$ gives the leading coefficient, and the linear loss in the multiplier gives $D$. The squared-kernel multiplier satisfies $0\le1-J_m\le3m^2/(2(M+1)^2+1)$, so its loss begins at second order. Partial summation against $b_\gamma$ then yields the two clock remainders. [Uniform Landau formula, Lemma 1](https://arxiv.org/abs/math/0405459) · [Clock shifts for the two angular noise laws](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297275307)
+
 ## Recovering positive-height probabilities from signed covariances {#ou-app-two-axis-weight-recovery}
 
 `ARGUED` Let $\mu=\sum_jp_j\delta_{g_j}$ be a probability law on the distinct positive zero heights, with $g_1<g_2<\cdots$ and $p_1p_2p_3>0$. At equal delays, subtracting independent redraws from a shared draw gives the covariance block of $\sin(tG),\cos(tG)$. Write $m(t)=\mathbb E e^{itG}$. Center $e^{itG}=\cos(tG)+i\sin(tG)$, square and average to obtain

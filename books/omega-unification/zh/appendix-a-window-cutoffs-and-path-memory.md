@@ -45,6 +45,17 @@ $$
 
 对两个制备使用相同的高度相关概率 $r=3/4+f_1/4$。每次抽一个高度，以概率 $r$ 让两个公平符号 $\sigma,\tau$ 共用一次抽样，否则独立抽样。给定高度和符号，独立生成均值为 $\sigma\sin(\gamma/2)$ 与 $\tau\sin((\ell_0-1/2)\gamma)$ 的两个 $\pm1$ 读数 $U,V$。乘积 $UV$ 的均值为 $(3/4)\mathbb E f_0+(1/4)\mathbb E(f_0f_1)$。二值读数的总变差等于均值差绝对值的一半，两边的一阶矩又相等。因此全谱与线段上任一制备的乘积分布总变差等于混合矩差的八分之一，均超过 $0.01346$。 [显式公式与数值复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291405279)
 
+## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
+
+`MODEL` 陆道公式也能分辨两种角度分辨率随零点高度提高的快门。按 [@thm-ou-ch03-imported-rh] 取正纵坐标 $\gamma\le T$，按解析重数计数，原总体中的各次出现等权。固定素数 $p$，令 $\theta_\gamma=\gamma\log p$，钟读数为 $b_\gamma=\gamma/(\gamma^2+1/4)$。在高度区间 $[2^k,2^{k+1})$ 内令 $M=\max(1,\lfloor c\log(2^k)\rfloor)$。给定高度后，在圆上按归一化到积分为一的 $M$ 阶费耶尔核抽取独立角噪声 $U$，只保留 $\cos(\theta_\gamma+U)>0$ 的记录。记 $B_0(T)$ 为全部记录的钟均值，$B_+(T)$ 为按此机制条件化后的总体均值。若 $0<c<2/\log p$，则
+
+$$
+T(B_+(T)-B_0(T))=-\pi A+2\pi D\,\frac{\log\log T}{\log T}+O_{p,c}(1/\log T),\qquad
+A=\frac{2\log p}{\pi^2}\arctan r,\quad D=\frac{2\log p}{\pi^2 c}\frac{r}{1+r^2},\quad r=p^{-1/2}.
+$$
+
+`ARGUED` 素数 $3$ 给出极限 $-\pi A\approx-0.3662041$。若用积分归一的平方费耶尔核并取 $0<c<1/\log p$，极限相同，余项为 $O_{p,c}(1/\log T)$。差别来自符号函数的奇次谐波。普通核将第 $m$ 项乘以 $(1-m/(M+1))_+$，其中 $x_+=\max(x,0)$。在每个高度区间对 $p^m$ 用一致陆道公式，再求和，产生的素数项带有 $r^m$ 因子。由 $\sum_{m\ {\rm odd}}(-1)^{(m-1)/2}r^m/m=\arctan r$ 得主项，乘子的线性损失给出 $D$。平方核的乘子 $J_m$ 满足 $0\le1-J_m\le3m^2/(2(M+1)^2+1)$，因此这一次损失从二阶起算。再按 $b_\gamma$ 分部求和就得到上述两个误差阶。[一致陆道公式，引理 1](https://arxiv.org/abs/math/0405459) · [两个符号噪声模型的钟差推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297275307)
+
 ## 从有向协方差恢复正高度的概率 {#ou-app-two-axis-weight-recovery}
 
 `ARGUED` 设 $\mu=\sum_jp_j\delta_{g_j}$ 是不同正零点高度上的概率律，$g_1<g_2<\cdots$，且 $p_1p_2p_3>0$。同一时延下，共用高度减去独立重抽给出 $\sin(tG),\cos(tG)$ 的协方差块。写 $m(t)=\mathbb E e^{itG}$，将 $e^{itG}=\cos(tG)+i\sin(tG)$ 的中心化值平方再取均值，得
