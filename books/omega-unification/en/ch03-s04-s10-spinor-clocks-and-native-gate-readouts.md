@@ -198,6 +198,43 @@ $$
 
 with ten coefficient vectors fixed by the protocol. Perfectly distinguishable observed outputs have mutually orthogonal supports, so any purifications of them are mutually orthogonal too. Twelve labels would therefore require twelve nonzero orthogonal pure vectors, contradicting the dimension bound of ten. This proves the two-call impossibility with arbitrary ancillas and adaptive known operations.
 
+**The minimum ancillary dimension for three parallel calls is two.** `ARGUED` The six-dimensional ancilla above can be reduced to one ancillary qubit, giving four qubits in total. The lower bound also covers mixed probes and any fixed postprocessing. Without an ancilla, the three queried qubits span an eight-dimensional space, which cannot contain twelve pairwise orthogonal nonzero density-operator supports. Exact identification requires these supports to be orthogonal, and any fixed postprocessing followed by readout pulls back to a measurement on the original outputs. Thus the ancillary dimension is at least two.
+
+On the 24-element Hurwitz unit group $H$, put $t(q)=\operatorname{tr}U(q)$ and define $\chi(q)=e^{2\pi\mathrm i r(q)/3}$ from the cyclic class quotient $r\colon H\to\mathbb Z/3\mathbb Z$. The fundamental representation $U$ is irreducible because two coordinate Pauli generators have no common eigenline. The representations $U,\chi U,\bar\chi U$ are pairwise inequivalent because a half-unit in cyclic class one has $t(q)\ne0$ and the three distinct character values $t(q),\chi(q)t(q),\bar\chi(q)t(q)$. On class zero, $t\in\{\pm2,0\}$, and on the other two classes, $t\in\{\pm1\}$. These values give the character identity
+
+$$
+t^3=(2+\chi+\bar\chi)t,\qquad
+U^{\otimes3}\cong U^{\oplus2}\oplus\chi U\oplus\bar\chi U.
+$$
+
+The decomposition follows from uniqueness of complex finite-group representations with a given character. In the three queried qubits, choose one invariant copy equivalent to $\alpha U$ for each $\alpha\in\{1,\chi,\bar\chi\}$, with a known orthonormal basis $e_{\alpha,0},e_{\alpha,1}$. These copies are mutually orthogonal. Prepare
+
+$$
+\lvert\Phi\rangle=\frac1{\sqrt6}
+\sum_{\alpha\in\{1,\chi,\bar\chi\}}\sum_{j=0}^1
+\lvert e_{\alpha,j}\rangle\otimes\lvert j\rangle_A.
+$$
+
+The six summands are orthogonal, so $\|\Phi\|^2=6/6=1$. Put $\lvert\Phi_q\rangle=(U(q)^{\otimes3}\otimes I_A)\lvert\Phi\rangle$. For the relative unit $g=q^{-1}q'$, orthogonality of the invariant copies and the trace on each block give
+
+$$
+\langle\Phi_q\mid\Phi_{q'}\rangle
+=\frac{t(g)(1+\chi(g)+\bar\chi(g))}{6}
+=\frac{t(g)^3-t(g)}6.
+$$
+
+This is zero off the center and equals $1,-1$ at $g=1,-1$, respectively. Hence the twelve projective labels still give twelve orthogonal pure states, and projection onto these known states identifies the endpoint exactly. One ancillary qubit is therefore necessary and sufficient for three parallel calls in the ideal ordinary-channel model with the same retained endpoint, known input preparation and known output measurement.
+
+For a normalized pure probe $\lvert\psi\rangle$ on the three queried qubits and any finite ancilla $A$, let $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ be the reduced density matrix of the queried qubits. Write the decomposition above as $U^{\otimes3}=\bigoplus_\alpha(I_{M_\alpha}\otimes D_\alpha)$, where $D_\alpha=\alpha U$, $M_\alpha$ is the multiplicity space, and $\Pi_\alpha$ is the orthogonal projection onto the corresponding isotypic block. Compress $R$ to that block, then take the partial trace over the multiplicity space to define $R_\alpha=\operatorname{tr}_{M_\alpha}(\Pi_\alpha R\Pi_\alpha)$. Then $f(g)=\operatorname{tr}(R U^{\otimes3}(g))=\sum_\alpha\operatorname{tr}(R_\alpha D_\alpha(g))$.
+
+The output inner product is $f(q^{-1}q')$, so the Gram matrix for the twelve projective labels is the identity exactly when $f(\pm1)=\pm1$ and $f$ vanishes off the center. Finite-group matrix coefficient orthogonality gives
+
+$$
+R_\alpha=\frac2{24}\sum_{g\in H}f(g)D_\alpha(g)^\dagger=\frac2{24}\bigl(I_2+(-1)(-I_2)\bigr)=\frac{I_2}{6}.
+$$
+
+Conversely, if all three $R_\alpha$ equal $I_2/6$, then $f(g)=t(g)(1+\chi(g)+\bar\chi(g))/6=(t(g)^3-t(g))/6$, which satisfies precisely these Gram conditions.
+
 For a random native-ray law, retain the same draw across all three calls within each ideal trial. The measurement returns that trial's full ray label with certainty. Fresh independent draws across trials then give label frequencies estimating the complete twelve-ray law. This extends the preceding cyclic-class readout to the full endpoint. The resource count belongs to the stated ideal channel model, with hardware realization requiring experimental validation of preparation, control and detection.
 
 This real random-ray carrier cannot be replaced by arbitrary CPTP processes. The qubit reset channel $\mathcal E(\sigma)=\lvert0\rangle\langle0\rvert\operatorname{tr}\sigma$ has normalized Choi state $\lvert0\rangle\langle0\rvert\otimes I_2/2$ and purity $1/2$. The completely depolarizing channel has Choi state $I_4/4$ and purity $1/4$. Every unitary Choi vector has both marginals $I_2/2$, so both channels have acceptance $1/4$ against every unitary Choi projector. The twelve-reference inverse returns $I_4/4$ for both and cannot measure arbitrary process purity. For the classical unitary mixtures here, the Choi matrix in the $J(e_a)$ basis is exactly the real matrix $\rho$, which is why the purity formula applies.
@@ -669,6 +706,46 @@ Take a closed interval of length $L<3/4$ inside $(1/4,1)$. Set $n=m+1$ and place
 
 With transport cost $|v-v'|$, the first Wasserstein distance equals the integral of the absolute difference of the two cumulative distribution functions. Since $\sum_{i=0}^{j}(-1)^i\binom ni=(-1)^j\binom{n-1}{j}$, the absolute difference on each successive node interval is $2^{1-n}\binom{n-1}{j}$. Integrating over all the intervals gives exactly $h$. Letting $L$ approach $3/4$ shows that the supremum of distances between sources with identical word laws is at least $3/[4(m+1)]$. This lower bound applies in the hit-probability coordinate when frequencies may be chosen freely. Classical RH remains an input to the earlier preparation from actual zeros. [Moments and the distance lower bound for finite binary records](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7318921816)
 
+### Can a finite sum over prime powers resolve the small-arc difference? {#ou-prime-power-small-arc}
+
+`ARGUED / CERT` The quadratic coefficient of the [two orthogonal routes](#ou-single-arc-orthogonal-order) can also be enclosed using the primes. Using $\Re\rho=1/2$ for the nontrivial zeros as in [@thm-ou-ch03-imported-rh], set $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$, counting multiplicity. Then $A^2=1/H(0)$ and the coefficient is $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$. The paired product for $\xi$ gives $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$ for $z>0$. This identity lets us evaluate the same quantity in the half-plane of absolute convergence of the Euler product.
+
+Expand $H(16-y)=\sum_{j\ge0}B_j y^j$, where $B_j=\sum_{\gamma>0}(\gamma^2+16)^{-j-1}$. For an integer cutoff $X\ge2$, at $s=1/2+\sqrt{16-y}$ use the gamma and elementary factors of $\xi$, and the prime-power sum $-\sum_{p^m\le X}(\log p)p^{-ms}$ for the logarithmic derivative of $\zeta$. On $|y|\le8$ one has $\Re s\ge\sigma=1/2+\sqrt8$. The omitted series in $H$ has modulus at most $E=(2\sqrt8)^{-1}\int_X^\infty(\log v)v^{-\sigma}\,dv$. Cauchy's estimate gives error at most $E/8^j$ in $B_j$.
+
+The prime calculation also bounds $q=16\sqrt{B_1}<0.092$. Each $(\gamma^2+16)^{-1}$ is at most $\sqrt{B_1}$, so the remainder beyond degree $J$ is between zero and $B_0q^{J+1}/(1-q)$ throughout $0\le y\le16$. Evaluating at $y=16$ bounds $H(0)$ and certifies $A^2/4<16$. For each term of the polynomial, summing $(16-A^2/(4n^2))^j/n^2$ over all $n$ uses only the even zeta values up to $\zeta(2j+2)$, evaluated by Bernoulli numbers. The weights $1/(2\pi^2 n^2)$ sum to $1/12$, so the uniform remainder bound contributes at most one twelfth of its value to the numerator before division by $H(0)$. With $X=2^{20}$ and $J=10$, the resulting interval establishes $0.08241472216<C<0.08241472235$. The input to this enclosure consists of 82,267 prime powers and the archimedean factors. [Interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/27c94ba2c4250c72413de3a1e63bd78b3324b6bc/experiments/ch39-omega-research/replay/native-axis-order/prime-power-small-arc.py)
+
+### Which readings agree on a direct arc and two orthogonal legs? {#ou-single-arc-orthogonal-order}
+
+`MODEL / ARGUED` Start at the identity of the unit quaternions. At a retained positive zero ordinate $\gamma$, form the angles $\Theta=\gamma H$ and $\Theta'=\gamma(H_2-H_1)$ modulo $2\pi$, using independent exponential delays of rate $A>0$. The difference of two such delays has density $Ae^{-A|h|}/2$. Thus $\Theta'$ has the law of $\Theta$ with an independent fair sign. Fold each angle to its distance $s\in[0,\pi]$ from zero on the circle. The resulting distances have the same distribution. In the paired preparation the sign of the principal angle is fair conditional on $s$. [Angular clock and frequency normalization](#ou-angular-sector-frequency-source)
+
+Choose a total leg length $0<L\le\pi/2$, write $t=s/\pi$, and set $a=Lt$, $b=L(1-t)$. In the single preparation take the shortest geodesic to $Q_+=e^{ia}e^{jb}$. In the paired preparation traverse the two axial legs, using the principal sign before folding to select between $Q_+$ and the reversed product $Q_-=e^{jb}e^{ia}$. Length is angular distance on the unit three-sphere. With coordinates $(w,x,y,z)$ in the basis $1,i,j,k$, multiplication gives
+
+$$
+Q_\pm=(\cos a\cos b,\ \sin a\cos b,\ \cos a\sin b,\ \pm\sin a\sin b).
+$$
+
+Both orders have the same logarithmic reading $-\log w$ whenever $w>0$. At $L=\pi/2$ and $t\in\{0,1\}$ the reading tends to $+\infty$. These two splits have probability zero. The direct length is $\arccos w$ and the paired length is $L$. Every point on all three paths is within angular distance $L$ of the identity. At $L=\pi/2$, $0<s<\pi$, the log reading is $-\log((\sin s)/2)$. [Coordinate check and clock preparation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7319312390)
+
+For each fixed $L$, a bounded measurable endpoint reading $F$ has the same mean in both preparations **at every positive ordinate** precisely when $F(Q_+(s))=F(Q_-(s))$ for almost every $s$. This condition also gives identical output distributions. To see necessity, let $g$ be the difference of the two values. The folded density gives $\int_0^\pi g(s)\cosh(\lambda(\pi-s))\,ds=0$ at each $\lambda=A/\gamma$. The integral is entire in $\lambda$. The set of ordinates is unbounded, so these parameters accumulate at zero. Every even derivative at zero vanishes. Polynomials in $(\pi-s)^2$ are dense in the continuous functions on $[0,\pi]$, proving $g=0$ almost everywhere. Equality after averaging over a single frequency law is a weaker measurement.
+
+**How large is the difference on a small arc?** Use the native Hurwitz reference $U=(1+i+j+k)/2$ and take a Bernoulli reading of mean $\langle U,Q\rangle^2$. On integer representatives the strict declaration `Omega.Ternion.kappa` divides the squared dot product by the product of squared norms. At $L=\pi/2$ and $\tan(s/2)=1/2$, the two products have integer representatives $(2,1,4,\pm2)$. They give the readings $81/100$ and $25/100$, respectively. The strict Omega backend at `trureturing@3c2b40898227` replayed four roots in the `Omega.AxisRayReadout` namespace (`forwardDot`, `backwardDot`, `forwardReference` and `backwardReference`). Their transitive closure comprises 204 declarations and used zero axioms in the empty kernel. [Strict fidelity definition](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Ternion/Heap/Fidelity.lean#L27) · [Strict replay](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/ch39-native-axis-order-frame.md#复算)
+
+At any $L$ the success probability on the direct route exceeds the fair-order average by
+
+$$
+\Delta_L(t)=\tfrac12(\cos a\cos b+\sin L)\sin a\sin b.
+$$
+
+Indeed $x+y=\sin L$. Subtract the squared overlaps for the two orders and divide by two for the fair mixture. When both legs have positive length, this single projection setting gives different Bernoulli laws for the two preparations. Its sharp maximum over the split occurs at $a=b=L/2$ and equals $(1-\cos L)(1+\cos L+2\sin L)/8$. To see this, write $d=\cos(a-b)$. Eight times the gap is $(d-\cos L)(d+\cos L+2\sin L)$, strictly increasing on $[\cos L,1]$.
+
+`ARGUED / CERT` As $L\downarrow0$, $\Delta_L(t)/L^2\to t(1-t)/2$ uniformly for $0\le t\le1$. With the critical-line input [@thm-ou-ch03-imported-rh], set $S_2=\sum_{\gamma>0}\gamma^{-2}$ counting multiplicities, draw each zero with weight $\gamma^{-2}/S_2$, and take $A=S_2^{-1/2}$. The mean gap divided by $L^2$ tends to $0.0824147222546582034792\ldots$. Indeed the conditional density of $t$ is $k\cosh(k(1-t))/\sinh k$, $k=\pi A/\gamma$. Integrating $t(1-t)/2$ gives $\coth(k/2)/(2k)-1/k^2$. Expanding the hyperbolic cotangent in partial fractions expresses the mean coefficient as $\sum_{n\ge1}T(A/(2n))/(2\pi^2 n^2)$, where $T(u)=\mathbb E[\gamma^2/(\gamma^2+u^2)]$. The series for each resolvent alternates with ratio in magnitude at most $A^2/(4\gamma_1^2)<0.055$. The replay extracts the inverse moments from $\log\xi$ and bounds the remainder by the first omitted term. The comparison fixes the clock law and the reference phase. Identifying the instrument's physical elapsed time with angular path length requires its own speed calibration. [Interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/d776b7915096c6f738874be8458721933c4aeca5/experiments/ch39-omega-research/replay/native-axis-order/small-orthogonal-order.py)
+
+**Can a fixed change of observer exchange the two orders?** Let $R(w,x,y,z)=(w,x,y,-z)$. For fixed $L$ the unique proper orthogonal map carrying $Q_+(s)$ to $Q_-(s)$ at every $s$ is $G_L=R(I-2nn^\mathsf{T})$, with $n=(\sin L,-\cos L,-\cos L,-\sin L)/\sqrt2$. The forward arc lies in $n^\perp$ since $w-z=\cos L$ and $x+y=\sin L$. Its endpoints are independent, and its midpoint has nonzero $k$ coordinate, so it spans this hyperplane. The restriction to the hyperplane and the determinant fix the map on all four coordinates. In particular $G_L$ moves the common starting point through $\arccos(\cos^2L)$. At $L=\pi/2$ it reads $G(w,x,y,z)=(z,x,y,-w)$. It permutes the native 64 gate addresses by conjugation. A fair random choice of $I$ or $G$ takes the forward endpoint law to the paired law. A single deterministic frame preserves the topology of support, while the direct and paired supports here are respectively one closed arc and two arcs joined at both ends. [Integer realization and native gate permutation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7320657691)
+
+<a id="ou-variable-scale-native-observer"></a>
+
+[Total leg length and the native gate dictionary](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
+
 ### Which rotor symmetries select a preparation? {#spinor-ou-gate-invariant-radial-preparations}
 
 `MODEL / ARGUED` Let $R(q)$ be the three-dimensional rotation induced by the unit quaternion $q$. Each of the 64 bilateral gates acts on $R$ by signed permutations of rows and columns. Hence they all preserve the smooth preparation with density $1+\epsilon(\sum_{a,b}R_{ab}^4-9/5)$ relative to Haar, for $|\epsilon|<5/6$. A Haar matrix entry has fourth moment $1/5$, giving total mass one. Averaging over the left and right circles fixing the first axis gives the density $1+(7\epsilon/10)P_4(2u-1)$ for the Hopf reading $U=u$, with $P_4$ the fourth Legendre polynomial. Using the same delay, the same controlled rotation of an internal real plane and the same coherent projection onto its constant modes, the return probability at $K\gamma/2=1$ is approximately $0.492358597285$ for $\epsilon=1/2$ and $0.508195701357$ for $\epsilon=-1/2$. Haar gives $1/2$.
@@ -901,30 +978,8 @@ $$
 
 The second bound uses the seven Fourier differences against the same reference. If only $|\eta_X-\widehat\eta|\le\epsilon$ is known, the first bound can be written as $3D+\min(\epsilon,2D)$. [Error bound for an estimated reference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317962620)
 
-## A positive native law that needs eight shots {#ou-native-eight-counts}
+<a id="ou-native-eight-counts"></a>
 
-`MODEL / CERT` Fix the signed Hurwitz unit group $H$, the seed $q=(2,5,10,20)/23$ and the 288 signed native roots $F=HqH$. Draw $X,Y$ independently from one law on $F$ and retain the signed endpoint $z=XY^{-1}$. At each of $1,i,j,k$, take $K$ conditionally independent signed shots on that same endpoint with positive probability $(1+z_j)/2$. Eight shots per reference recover the signed autocorrelation for every strictly positive root law on this seed. Seven can give identical counts for distinct autocorrelations even at a common small positive fundamental readout.
+<a id="ou-native-eight-counts-generic"></a>
 
-The count probabilities span the tensor Bernstein polynomials of degree at most $K$ in each coordinate. Interchanging $X,Y$ inverts $z$, so the output law is symmetric under quaternion conjugation. Its observations are the moments of the monomials in that box whose total imaginary exponent is even. The 3192 relative endpoints merge into 1597 inversion classes. At $K=8$ the corresponding moment matrix has rank 1597 modulo 65521, using integer endpoint numerators. This minor proves recovery of all real inversion-symmetric output laws on the stated support.
-
-For the lower bound take the midpoint $w_x=(1+1_{x\in Hq})/312$. Let $D_{z,x}$ count $1+1_{y\in Hq}$ for all $y\in F$ whose relative endpoint $xy^{-1}$ belongs to the inversion class $z$. Then $D$ is a positive scalar multiple of the derivative of the inversion-class masses at $w$. Let $N_K$ be that matrix preceded by the inversion-even moment evaluation. Since $w_{-x}=w_x$, the central-odd moment rows vanish. In integer arithmetic the full ranks are
-
-| Matrix | $D$ | $N_5$ | $N_6$ | $N_7$ | $N_8$ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Rank | 129 | 59 | 96 | 123 | 129 |
-
-For a reproducible calculation, enumerate the 24 vectors of norm two in quaternion coordinates given by $(\pm1,\pm1,\pm1,\pm1)$ and the four signed coordinate axes scaled by two. Form the 288 root numerators $a(2,5,10,20)b$ over 92, with $a$ one representative per central pair and $b$ any of the 24 vectors. For each pair $x,y$ compute $x\bar y$ using these numerators and merge it with its conjugate. Build $D$ by starting each root weight at one and adding one to roots with $b=2$. For $N_K$ use the inversion-even monomials that also have even total degree. Removing any common scale from a moment row preserves its rank. The ranks up to $N_7$ are exact integer-matrix ranks and agree with reduction modulo 65521. At $K=8$ the rank-129 derivative minor modulo that prime matches the upper bound from $D$. The full rank 1597 at $K=8$ uses every inversion-even monomial, including central-odd monomials for the arbitrary output law.
-
-Both $D$ and $N_K$ observe total mass. Their rank gap at $K=7$ therefore gives a rational zero-mass vector $v$ in $\ker N_7$ outside $\ker D$. One may take $v$ even under the central sign, since the odd direction has zero derivative at $w$. For small rational $\epsilon>0$, both $p_\pm=w\pm\epsilon v$ are strictly positive. The quadratic difference of their autocorrelations equals $2\epsilon$ times the derivative in direction $v$. Thus the seven-count laws agree while the signed autocorrelations differ.
-
-To give this pair a common positive fundamental readout, add odd root weights $4\eta w_x\langle x,q\rangle$ to both laws, with $0<\eta<1/4$, and choose $\epsilon$ small enough to retain positivity. The added weights sum to zero. The second moment of $w$ is the identity divided by four, because it is invariant under left multiplication by $1,i,j,k$ and the four left images of each unit root form an orthonormal basis. Thus the added weights give each root law mean $\eta q$. Convolution of a centrally even measure and a centrally odd measure vanishes in either order, because the averaging and differencing idempotents of the central involution have zero product. The common odd part therefore preserves the difference of the two autocorrelations. Each autocorrelation has quaternion mean $\eta^2$, which permits every positive scalar calibration below $1/16$ in the stated native model. Both laws can have rational weights when $\eta$ is rational. For a retained zero $\rho=1/2+i\gamma$, the frozen critical-line theorem gives its real part $1/2$. The preparation selects its ordinate $\gamma$. [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
-
-### Eight is also sharp on a generic signed native orbit {#ou-native-eight-counts-generic}
-
-The same threshold holds on a nonempty Zariski-open subset of the unit seeds. At the enriched midpoint from the preceding section, the full class derivative on the directions invariant under left $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ has rank 30. The seven-count derivative on those directions has rank at most 24, uniformly in the seed. This supplies the collision through the same quadratic difference argument. The full eight-count evaluation minor on the 1597 inversion classes transports unchanged in scope to the generic labelled partition. The calibration by a common central-odd perturbation continues to give every fundamental scalar in $(0,1/16)$.
-
-To prove the uniform upper rank, label the 36 left $Q_8$ root orbits by $(r,c)$, where $r=0,1,2$, $u=(1+i+j+k)/2$, and $c$ runs through a projective Hurwitz transversal. Put $z_c=qcq^{-1}$. On this fixed block the distinguished left orbit $Hq$ first averages the test polynomial over all right $H$ factors. The uniform background adds the sum of the twelve $c$ columns to each column at fixed $r$, an invertible column operation. The left and right $Q_8$ averages and inversion retain only the all-even exponent patterns. Their permutations are the four double transpositions, including the identity. The 76 orbit sums $f_e$ on $\{0,2,4,6\}^4$ give a basis family. Define $F_e(y)=\sum_{h\in H}f_e(yh)$. The resulting evaluation matrix is $F_e(u^r z_c)$.
-
-Conjugation by $u$ cycles the three imaginary coordinates and preserves the moment box. Write $\sigma$ for this action on the exponent-orbit labels. The nontrivial part of the $r$ cycle is therefore evaluated from $2F_e-F_{\sigma e}-F_{\sigma^2e}$. The coefficient matrix of these polynomials on the unit sphere has exact rank 16. For a reproducible coefficient calculation, replace $h$ by each of the doubled integer Hurwitz numerators in the sum defining $F_e$. Divide the resulting polynomial by the monic relation $y_0^2+y_1^2+y_2^2+y_3^2-1$ in $y_0$. The factor $2^{\sum e_i}$ is common across the three members of each $\sigma$ orbit. Subtract the two cyclic remainders from twice the first, and collect coefficients of the resulting 444 distinct monomials. The rank is over the rationals and bounds every evaluation in the unit seed. The $r$-invariant part contributes at most eight columns because the identity contributes one, the pure axes contribute three, and the eight remaining classes pair by inversion after the full left average. The total rank is thus at most $16+8=24$.
-
-The root labels and the inversion classes are constant wherever their maximal sizes 288 and 1597 are attained with the fixed distinct labels. They attain both sizes at the rational witness, so excluding the other coincidence equations leaves a nonempty Zariski-open subset. This transports the full left-$Q_8$ derivative rank 30, which depends only on that integer class partition. Excluding the zero of the eight-count minor then gives the claimed sharp threshold. Rational generic seeds and rational square fundamental calibrations also give rational positive colliding laws.
+[Sharp eight-shot threshold for signed native laws](appendix-a-rational-orthogonal-gates.md#ou-native-eight-counts-details) · [Generic seeds](appendix-a-rational-orthogonal-gates.md#ou-native-eight-counts-generic-details)
