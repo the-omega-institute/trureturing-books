@@ -618,6 +618,20 @@ $$
 
 将 $e_1$ 和 $e_2$ 各乘 $1/2$ 后相干相加，再与 $e_0$ 比较。单个测量臂的功率变为 $2401/250000$ 与 $49/250000$，相差 $147/15625$。在第 12.1 节的单位尺度全谱逆平方零点钟上，用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出的实纵坐标构造三个实重叠函数，分别支撑在 $(0,1)$ 内三个互不相交的子区间。每个时刻对至多出现一项虚振幅。两扇窗只在其中一项上异号，所以两个互补臂的功率与通过率在整个区间都相同。若仪器可用共同相位及等增益相干叠加后两个区间的制备，就能让两项在同一次读数中相加。所见功率差随实际标定而定。[固定制备的全谱构造与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289708316)
 
+### 十二个时钟读数精确相同时，味均值仍可不同 {#sec-ou-appa-exact-tail-flavor}
+
+`MODEL` 沿用第十二章的六个接触零点、各自的权重和尺度 $A=2{,}903{,}600{,}000$，以及第八章以第 11661 个正零点为参考的固定六面 Yukawa 标定。把余下的质量 $w=493226662935552330397901188655/2^{100}$ 自由分给高度超过 $R\ge5\times10^{21}$ 的有限个合格零点，得到算术律 $p$。尾部各点都在高带内。由凸性，十二个核 $K_j(g)=g^2/(g^2+j^2A^2)$ 的均值都在原读数格内。味律为 $d\nu=\eta\,dp/M$，其中 $M=\int\eta\,dp$。采用中性壳十八个正本征值均大于八的下界，则 $0\le\eta(g)-1\le18A^2/(A^2+8g^2)$。任意预先选定有限个正时延 $t$，在高度 $g$ 记录转角为 $\min(tg,\pi)$ 的方向，半圆在时刻 $\pi/g$ 到达端点后保持该方向。取 $R$ 大于所有 $\pi/t$，每个尾点便给出同一组端点方向。接触点给出的方向保持固定，其到达时刻可以早于或晚于所选时延。匹配尾部算术质量和按 $\eta$ 加权的尾部质量，就能在两种抽样律下分别匹配整组方向的联合分布。对这些方向施加相同的固定原生门也保持同分布。 这里匹配停向和原始差角 $\phi$ 的指定谐波。第八章分别匹配九项单次跃迁均值，以及任一预先指定有限深度的经典跃迁历程分布，两种比较的带符号 $J$ 均值均可不同。相关工作用余弦谐波近似估计跃迁均值，用内禀味角 $\beta=\arccos c$ 的正弦谐波近似估计带符号的 $J$。本节原始壳相位的符号与所引谐波估计相反。切换约定使正弦读数和带符号的相位中心变号，保留余弦及正弦读数间的相等关系。带符号 $J$ 的估计使用 $\beta=\arccos(c)$ 的正弦谐波。[第八章](https://github.com/the-omega-institute/trureturing-books/blob/03ecdf9e18b65ee213ac51329b9a1b8819c00a9d/books/omega-unification/zh/ch08-flavor-boundaries-and-gates.md#ou-classical-flavor-four-shots) · [谐波近似估计](appendix-a-native-gate-calibration-and-clocks.md#sec-ou-appa-ckm-harmonic-means) · [固定时延停向检验](https://github.com/the-omega-institute/trureturing-books/pull/4729) · [有界时延下的径向协方差](https://github.com/the-omega-institute/trureturing-books/pull/4710)[七点权重、支撑与十二格](ch12-shared-arithmetic-clock.md) · [中性壳响应界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292862488)
+
+写 $\phi=(\theta_{724}-\theta_{804})g$、$c=C\cos\phi$，其中 $C=816/\sqrt{667443}$。左右两端的味坐标 $c_L<c_R$ 分别来自编号 $25215595$ 和 $2529893$ 的零点。`CERT` Arb 将两枚零点的纵坐标分别包围在以 $11784395.848047959254237999882$ 和 $1404549.1990322859019594632129$ 为中值、半宽 $10^{-21}$ 的区间内。这两个编号只用于确定相位所用的纵坐标。中间相位中心 $(-0.00443707,-0.13269534)$ 给出的 $c_I$ 严格介于 $c_L$ 与 $c_R$ 之间。第 12.3 节的 cut-9 区间界覆盖以它为中心、半边长为 $10^{-5}$ 的方块，含下文两个移位点。两个外侧盒以编号纵坐标处的 $(\theta_d-\theta_{244})g\bmod 2\pi$（$d=724,804$，$\theta_d=\arccos(1-d/1734)$）为中心，每个相位最多变动 $2^{-46}$ 弧度。对 $g>10^4$，辐边软化量在 $[0,(23/25)2^{-20}/10^8]$ 内。调用钉版高高度谱程序，将高度参数设为 $10001$ 并直接传入各相位中心。用该程序的统一软化包围求谱，将荷 $q$ 的有序质量区间向两端各拓宽 $34\sqrt8\,q\,2^{-46}$，再代入钉版三窗读出。复算给出两个外侧盒均对 $q=1,2,3,4,6$ 满足 $h_{q,3}<9<h_{q,4}$。依左、右顺序，$\alpha_s(M_Z)$ 分别在 $(0.118356,0.118364)$、$(0.118440,0.118460)$ 内，四层曲率比 $R_{\rm curv}$ 分别在 $(0.99931814065,0.99931814067)$、$(1.00129087227,1.00129087230)$ 内。第 12.3 节的全谱回访按解析重数计零点，故每个固定非空开子盒都含有任意高且纵坐标互异的合格临界线零点的相位。[第 12.3 节的中间盒界与全谱回访](ch12-shared-arithmetic-clock.md#123-三高度带谱权浓缩刚度灵敏度与留出-cp-亏损) · [外侧盒复算及区间包围](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7263653420) · [钉版谱程序](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-fixed-planck-magnetic-window.py#L14-L53) · [钉版三窗读出](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-first-three-mode-observables.py#L33-L50)
+
+第一种制备单取中点，第二种在左右两端混合，放在右端的质量为 $\lambda=(c_I-c_L)/(c_R-c_L)$。两种中心制备的第一余弦均值相同。极限差值由外向舍入的矩阵区间界（`NUM`）给出。在实际零点上达到下述差值界还要用到上述回访结论。对参考分支上的 $f=|V_{ub}|^2,|V_{cb}|^2,J$，把 $f(c_I)-(1-\lambda)f(c_L)-\lambda f(c_R)$ 乘以 $w/1.00361818883$，所得三项约为 $+2.46107638\times10^{-12}$、$-2.71866212\times10^{-12}$、$+1.21263862\times10^{-6}$。所需的区间界是三项依次为正、负、正，且绝对值严格超过下段给出的界。这里的分母是 $M$ 的上界，由中性壳响应界和六个接触点的认证高度区间得出。若只指定停向和十二个径向均值，两外侧中心按 $f(c_L)-f(c_R)$ 相减，即编号 $25215595$ 对应的值减去编号 $2529893$ 对应的值，所得区间界依次为正、负、正，绝对值超过 $5.1327\times10^{-6}$、$4.4010\times10^{-6}$、$9.7855\times10^{-6}$，仍采用同一缩放。对这个比较也用下段的精确修正，保留 $\eta$ 坐标并去掉谐波坐标。[相位中心与带外向舍入的矩阵计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294766836)
+
+`ARGUED` 为在实际零点上实现这个比较，把允许的尾点映到观察向量 $v=(1,K_1,\ldots,K_{12},\eta,\eta\cos\phi)$。选有限个尾点，使其向量成为所有 $v(g)$ 的张成空间的一组基。在越来越高的实际零点中分别逼近三个相位中心，得到中点与两端制备的概率律 $\mu_n,\sigma_n$。因为 $K_j,\eta\to1$，矩差 $r_n=\int v\,d(\mu_n-\sigma_n)$ 趋于零。在固定基上写 $r_n=\int v\,d\tau_n$，即用有符号质量修正所选零点的权重。由有限维逆映射的连续性，这些质量的绝对值之和趋于零。常数坐标保证 $\tau_n$ 的正负部有相同质量 $a_n$。两个尾律 $(\mu_n+\tau_n^-)/(1+a_n)$ 与 $(\sigma_n+\tau_n^+)/(1+a_n)$ 皆为概率律，观察向量的均值逐项精确相等。修正对每项有界味均值的影响趋于零。按原权重拼回六个接触点，两只钟有相同的十二个未舍入算术均值、相同的 $M$ 和相同的归一化第一余弦均值。采用上述矩阵区间界时，对充分大的有限 $n$，三个味均值差同时保留各自符号，绝对值分别超过 $2.45\times10^{-12}$、$2.70\times10^{-12}$、$1.20\times10^{-6}$。两只钟共用的径向均值在表中格内，由构造决定。[精确修正与有限支撑构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294766836)
+
+若把第一正弦均值也纳入，在零附近取 $\phi\bmod 2\pi$ 的实数代表元，四个差角按递增顺序约为 $-0.008872222534951,\ 0.12824827,\ 0.12826827,\ 0.170862169112131$ 弧度。首尾分别来自零点 $2529893$、$25215595$。两个内点在中间盒内由差角移动 $-10^{-5}$ 和 $+10^{-5}$ 得到，两项壳相位各反向移动 $5\times10^{-6}$。对四列 $(1,\cos\phi_i,\sin\phi_i)$，划去第 $i$ 列后，余下的行列式为 $4\prod_{j<k}\sin((\phi_k-\phi_j)/2)>0$，乘积只取留下的三列。将四个正子式依次乘以符号 $(+,-,+,-)$，所得向量在矩阵的核内。把正部归一为第一种相位律，负部归一为第二种，两律的第一正弦和余弦均值分别相等。在 $v$ 中加入 $\eta\sin\phi$，按上段修正。采用所引四中心矩阵区间界，即经同一比例缩放的极限差依次为正、负、正且绝对值严格超过 $5.7\times10^{-16}$、$6.3\times10^{-16}$、$9.15\times10^{-11}$，修正后的两只钟仍可达到这些符号和严格差值界。实际零点上的有限支撑由存在性证明给出。[四中心子式与原味矩阵的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294766836)
+
+`ARGUED` 对带符号的 $J$，同一模型中任意预定的有限谐波阶数 $m$ 都会留下差异。在观察向量中加入 $1\le j\le m$ 的 $\eta\cos(j\phi)$ 与 $\eta\sin(j\phi)$。取参考分支 $s=\exp(i\arccos(c)/3)$，用固定下型 Yukawa 矩阵 $Y=Y(s)$ 定义 $H=YY^\dagger/(0.01401)^2$，其特征多项式的判别式记为 $D(c)$。将合格尾点限在上述已认证的相位盒内，并在其中一盒的差相位中取一段开弧。`CERT` 第 11661 个参考零点的纵坐标位于 $[11282.45619319082459115659611507693504937,\,11282.45619319082459115659611507693504938]$。区间两端按重数计的累计零点数分别为 $11660$ 和 $11661$，由此认证该零点为单根。`NUM` 复算钉版矩阵时，将认证的整个高度区间依次送入 `geom["phases"]` 与 `singlet_at`，替换 `reference_matrix` 中按编号取点的求值。将特征多项式写为 $t^3-e_1t^2+e_2t-e_3$。由下述分次，$e_1,e_2,e_3$ 关于 $c$ 的次数分别至多为 $1,2,4$。对每个次数上界 $d$，用 $(-2/3,-1/3,0,1/3,2/3)$ 的前 $d+1$ 个节点，在 320 位 Arb 算术下作区间插值求系数。构造三次式的判别式多项式 $D=e_1^2e_2^2-4e_2^3-4e_1^3e_3-27e_3^2+18e_1e_2e_3$。在 $-512\le k<512$ 的 1024 个区间 $[k/512,(k+1)/512]$ 上用 Horner 法求值 $D$ 和 $e_3=\det H$，得 $D(c)>1.21238\times10^{-7}$、$\det H>3.10298\times10^{-10}$，对认证高度区间内的每个标定高度均成立。由于 $H$ 半正定，弧上和所有支撑点处的谱均为正且互异，满足读出的要求。因此带符号的 $J$ 在该弧上连续。若 $\eta J(c)$ 在这些零点上是观察坐标的线性组合，由全谱回访，用任意高的零点逐点逼近弧上的相位，并取极限 $K_j,\eta\to1$，就得到 $J(C\cos\phi)$ 在该弧上等于三角多项式。写 $s=e^{i\theta}$。各条目 $Y_{ij}$ 的 Laurent 系数为实数，指数与 $i-j$ 模三同余，绝对值至多为二。这一分次传给 $H$，故将 $s$ 乘以三次单位根相当于对 $H$ 作对角酉共轭。反射 $s\mapsto s^{-1}$ 将 $H$ 的各条目取复共轭，而实特征系数保持不变。因此特征系数是 $\cos(3k\theta)$ 的线性组合，都是 $c=\cos(3\theta)$ 的多项式，故 $D(c)$ 也是多项式。$H_{01}H_{12}H_{20}$ 的指数均为三的倍数，绝对值至多为十二。其 Laurent 系数为实数，故虚部是 $\sin(3k\theta)$（$1\le k\le4$）的线性组合。在参考分支的 $-1<c<1$ 上除以 $\sin(3\theta)=\sqrt{1-c^2}$，由正弦倍角恒等式得到次数至多为三的多项式 $Q(c)$，端点值也由此多项式给出。该标定给出 $D(c)J(c)^2=(1-c^2)Q(c)^2$。将三角多项式写成 $z=e^{i\phi}$ 的 Laurent 多项式 $T(z)$，代入 $c(z)=C(z+z^{-1})/2$。弧上的恒等式 $D(c(z))T(z)^2=(1-c(z)^2)Q(c(z))^2$ 因而是 Laurent 多项式恒等式。由于 $0<C<1$，$c(z)=1$ 的两根非零且均为单根。此处采用的 `NUM` 端点区间界为 $Q(1)>7.2781\times10^{-8}$、$D(1)>1.3320\times10^{-7}$。在任何一根处，右边有一阶零点，而 $D(1)>0$ 保证左边的零点若存在则阶数为偶数。将目标函数加到一组观察函数基上，秩就增一。在有限个实际零点上取值即可达到这个秩，从而找到一组有符号质量，其全部观察均值为零而目标均值非零。把质量相等的正负部分别归一，便得到两份尾部概率律。两只钟在 $\nu$ 下的指定谐波均值和十二个算术读数都相等，$J$ 的均值仍有差异。一般 $m$ 的差值依赖所选测度。[固定标定矩阵](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py) · [标定高度包围与判别式正性](https://github.com/the-omega-institute/trureturing-books/pull/4730) · [$Q(1)$ 与 $D(1)$ 的端点复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294766836)
+
 ### 七个相位探针的投影功率与滞后读数 {#ou-app-seven-probe-memory}
 
 `ARGUED` 即使七个相位探针满秩，投影也可能丢掉一个读数的符号。取 $z_j=e^{2\pi i j/8}$（$0\le j<8$），赋予概率 $(1+a(-1)^j)/8$，其中 $a=\pm1/4$。单位根求和给出 $c_\ell=\mathbb E[z^\ell]$，有 $c_0=1$、$c_4=a$，其余一至六阶矩为零。探针为 $1,z,\ldots,z^6$。将两端 $1,z^6$ 投到记忆子空间 $\operatorname{span}(z,\ldots,z^5)$ 的正交补，得到 $1-az^4$ 和 $z^6-az^2$。这两个残向量正交，平方范数均为 $1-a^2=15/16$。两种制备的窗内和窗外平方范数因而对任意相干端点组合都相同。直接读取记忆块中的 $\langle z,z^5\rangle=c_4$ 则相差 $1/2$，绝对误差小于 $1/4$ 时仍可判出符号。
@@ -775,14 +789,44 @@ $f$ 关于每个整数都是奇函数。正转移时，以 $p\mapsto 2-q-p$ 反�
 
 一次有标定的均值读数即可分开这对色散。取正转移 $q=1/2$，二次项的平均能差为 $1/2$，而 $\int_0^1 p^3(1-p)^3\,dp=1/140$。由反周期延拓和单位带的中点对称性，$\mathbb E[f(P+1/2)-f(P)]=-4\int_{1/2}^1 f(p)\,dp=-1/70$。两条色散的均值分别为 $17/35$ 和 $18/35$。绝对误差严格小于 $1/70$ 时，两种报告落在阈值 $1/2$ 的两侧。[占据带能差的原始推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296622062)
 
+### 径向支撑缺口导致的读数误差 {#ou-noisy-radial-clock-gaps}
+
+**`ARGUED`** 若参考原子附近存在缺口，还可给出**非零读数误差**的显式下界。设参考律 $\nu$ 与候选律 $\mu$ 均为 $[0,\infty)$ 上的概率测度，令钟亏量为 $D_\lambda(n)=\int_{[0,\infty)} n^2/(n^2+u^2)\,d\lambda(u)$。设 $\nu$ 在 $r>0$ 处有质量 $w>0$，且对某个 $\delta>0$，$\mu$ 在开区间 $(r-\delta,r+\delta)$ 内质量为零。取 $\epsilon=\min(1,\delta\sqrt w/2)$、$z_0=\epsilon+ir$，并令
+
+$$
+ B_N(z)=\prod_{n=1}^N\frac{z-n}{z+n},\qquad
+ b_n=\frac{2(n!)^2(N-n)!}{(N+n)!},\qquad C_N=\sum_{n=1}^N\frac{2}{nb_n}.
+$$
+
+只要 $|B_N(z_0)|<w/16$，前 $N$ 个时刻的最大误差就满足
+
+$$
+ \max_{n\le N}|D_\mu(n)-D_\nu(n)|
+ \ \ge\ \frac{w/16-|B_N(z_0)|}{\epsilon C_N(1+|B_N(z_0)|)} .
+$$
+
+在右半平面取 $F_\lambda(z)=\tfrac12\int((z-iu)^{-1}+(z+iu)^{-1})\,d\lambda(u)$。其实部为正，且 $nF_\lambda(n)=D_\lambda(n)$。在 $z_0$ 处，参考实部至少为 $w/(2\epsilon)$，候选实部至多为 $\epsilon/\delta^2$；两者都满足 $|\epsilon F_\lambda(z_0)|\le1$。令 $S_\lambda=(\epsilon F_\lambda-1)/(\epsilon F_\lambda+1)$，则 $g=(S_\nu-S_\mu)/2$ 的范数至多为一，且 $|g(z_0)|\ge w/16$。在整数处有 $|g(n)|\le\epsilon E/n$，其中 $E$ 为最大钟亏量误差。从 $B_N$ 略去第 $n$ 个因子得到 $B^{(n)}$。使用函数 $2n B^{(n)}(z)/((z+n)B^{(n)}(n))$ 插值 $g(n)$，由 $|B^{(n)}(n)|=b_n$，所需上确界范数至多为 $\epsilon E C_N$。插值余项在全部 $N$ 个整数处为零，反复应用 Schwarz 引理，得其在 $z_0$ 处的模至多为 $(1+\epsilon E C_N)|B_N(z_0)|$，即得该界。对每个固定的正 $\delta$，由于 $|B_N(z_0)|=O_{z_0}(N^{-2\epsilon})$，检验终将在有限步内达到条件。[带误差的有限时刻分离](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
+**`CERT`** 对第十二章的单位尺度 $\xi$ 逆平方参考律，在每个不同的正零点纵坐标 $\gamma$ 处取质量 $m_\gamma/(S_2\gamma^2)$，其中 $m_\gamma$ 为解析重数，$S_2=\sum_{\gamma>0}m_\gamma/\gamma^2$。对 $[0,\infty)$ 上的任意候选概率律，若其在某行所列开区间内质量为零，则该行指定时刻中至少有一个的钟亏量绝对误差严格超过所列数值。对尺度为 $A>0$ 的零点律，区间指缩放半径 $u=\gamma/A$。第十二章读数为 $1-D_\lambda(n)$，故绝对误差相同。[第十二章参考律及归一化](ch12-shared-arithmetic-clock.md#sec-ou-ch12-hadamard-endpoint-and-haar-sharpening)
+
+| 排除的开区间 | 整数时刻 | 误差严格超过 |
+|---|---|---:|
+| $(12,18)$ | $3,6,\ldots,45$ | $3.5\times10^{-8}$ |
+| $(13,16)$ | $3,5,\ldots,31$ | $1.5\times10^{-10}$ |
+| $(14,15)$ | $3,4,\ldots,19$ | $1.5\times10^{-16}$ |
+
+正零点纵坐标证书给出前两个单零点的纵坐标范围 $\gamma_1\in[14.134724,14.134726]$、$\gamma_2\in[21.022039,21.022041]$，且按解析重数计 $N(23)=2$。因此 $14.13<\gamma_1<14.14$，下一个不同的纵坐标 $\gamma_2>21$。在第十二章的临界线约定下，$S_2=\xi''(1/2)/(2\xi(1/2))<0.024$（用 FLINT 以 $128$ 位精度求 $\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 在 $s=1/2$ 处的二次 Taylor 展开），故首个权重 $w_1=1/(S_2\gamma_1^2)>1/5$。[正零点纵坐标证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [双纵坐标窗的区间](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-short-time)
+
+将区间两端平方得 $a,b$，记该行的时刻集合为 $S$，取 $Q(x)=\prod_{n\in S}(x+n^2)$。在所列区间外的非负半径 $u$ 上，有理分离函数 $R(x)=(x-a)(b-x)/Q(x)$ 在 $x=u^2$ 处非正。其部分分式中 $n^2/(n^2+x)$ 的系数为 $c_n=(-n^2-a)(b+n^2)/(n^2\prod_{j\ne n}(j^2-n^2))$，此处 $j\in S$。取 $x_-=14.13^2$、$x_+=14.14^2$、$X=441$。在第一个原子处，$R\ge P=(x_--a)(b-x_+)/Q(x_+)$。在其他原子处有 $R\ge-T$，其中 $T=X^2/Q(X)$，因为 $\sum_{n\in S}X/(X+n^2)\ge2$ 使 $x^2/Q(x)$ 在 $X$ 以上递减。于是 $\mathbb E_\nu R(u^2)-\mathbb E_\mu R(u^2)\ge w_1P-(1-w_1)T>(P-4T)/5$，由部分分式展开，该期望差至多为 $E\sum_{n\in S}|c_n|$，其中 $E=\max_{n\in S}|D_\nu(n)-D_\mu(n)|$。用精确有理数代入可知 $(P-4T)/(5\sum|c_n|)$ 大于表中各行向下取整的界。例如在单位尺度下，若候选正零点律略去第一个纵坐标，则三个区间都满足相应的缺口条件。[有理数证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307744274)
+
 ## 十九站高斯壳的键流与通量反演
 
 - <a id="sec-ou-appa-shell-flux-current"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
 - <a id="sec-ou-appa-shell-site-cumulants"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)
 
-## 三个电荷的一步与两步轻模空间共用一个酉变换 {#sec-ou-appa-three-charge-transport}
+## 一步与两步轻模空间之间的共同酉输运 {#sec-ou-appa-three-charge-transport}
 
-在正零点高度 $g=\gamma_{8359}$，三个磁拉普拉斯矩阵使用同一站点基底和固定的带符号极点规范相位（`MODEL`）。平方弦长为 $d=724,804$ 的边，从离极点较远的一端指向较近的一端时，乘入钟相位因子 $\exp(ig(\theta_d-\theta_{244}))$，其中 $\theta_d=\arccos(1-d/1734)$。反向边使用共轭因子。标定的辐边亏额为 $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$。连接 $(17,17,17)$ 与 $(1,5,29),(5,29,1),(29,1,5)$ 的三条边权重为 $1-\delta$，其余 132 条边权重均为一。因此 $\operatorname{tr}(L_0)=270-6\delta$。对 $q=1,2,-4$，令 $P_q$ 投影到 $L_q$ 最低的三个本征矢量，$Q_q$ 投影到按 $|\lambda(\lambda-c)|$ 排出的最轻三个模，其中 $c=\operatorname{tr}(L_0)/18$。把 $U$ 作用在 $P_q$ 像空间的归一化输入上，落到目标空间外的最大概率为 $\|(I-Q_q)UP_q\|_{\rm op}^2$。在三个电荷中取最大值，再对所有 $U\in U(19)$ 求最小。[电荷空间、软化辐条与质量截断](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [极点规范定向相位](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [原生辐边亏额](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [固定版本的壳几何与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
+在正零点高度 $g=\gamma_{8359}$，各荷的磁拉普拉斯矩阵使用同一站点基底和固定的带符号极点规范相位（`MODEL`）。平方弦长为 $d=724,804$ 的边，从离极点较远的一端指向较近的一端时，乘入钟相位因子 $\exp(ig(\theta_d-\theta_{244}))$，其中 $\theta_d=\arccos(1-d/1734)$。反向边使用共轭因子。标定的辐边亏额为 $\delta=\frac{(23/25)2^{-20}}{g^2+30+1/4+2/15}$。连接 $(17,17,17)$ 与 $(1,5,29),(5,29,1),(29,1,5)$ 的三条边权重为 $1-\delta$，其余 132 条边权重均为一。因此 $\operatorname{tr}(L_0)=270-6\delta$。对五个荷 $q\in\{1,2,-4,-3,6\}$，令 $P_q$ 投影到 $L_q$ 最低的三个本征矢量，$Q_q$ 投影到该荷按 $|\lambda(\lambda-c)|$ 排出的最轻三个模，其中 $c=\operatorname{tr}(L_0)/18=15-\delta/3$。把 $U$ 作用在 $P_q$ 像空间的单位输入上，落到 $Q_q$ 像空间外的最大概率为 $\|(I-Q_q)UP_q\|_{\rm op}^2$。给定一组荷，先在其中取最大值，再对所有 $U\in U(19)$ 求最小。记荷 $1,2,-4$ 的最小值为 $L_3$，五荷的最小值为 $L_5$。[电荷空间、软化辐条与质量截断](ch07-chiral-three-generations.md#def-ou-ch07-site-variance-cut) · [极点规范定向相位](appendix-a-core-replay-certificates.md#sec-ou-appa-pole-gain-calibration) · [原生辐边亏额](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [固定版本的壳几何与钟相位](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py)
 
 以 $d$ 表示两个等维子空间的最大主角。其正弦等于前一空间的单位向量投影到后一空间正交补时所能达到的最大模长。这个角满足三角不等式。对第一空间的任一单位向量，在中间空间选与之最近的直线，再在最终空间选与这条线最近的直线，应用直线夹角的三角不等式即可。对输入取最大角后不等式依然成立。记 $\theta=d(P_1,P_2)$、$\psi=d(Q_1,Q_2)$，这里用投影表示其像空间。由酉不变性和两次三角不等式，$|\psi-\theta|\le d(Q_1,UP_1)+d(Q_2,UP_2)$。因此每个共同酉变换的最坏漏失振幅至少为 $e=\sin(|\psi-\theta|/2)$。这个解析下界（ARGUED）适用于整个十九站空间上的任意酉变换。
 
@@ -790,7 +834,7 @@ $f$ 关于每个整数都是奇函数。正转移时，以 $p\mapsto 2-q-p$ 反�
 
 令 $g_0=8462.06988642754236983937499373539$，取输入区间 $I=[g_0-10^{-29},g_0+10^{-29}]$。零点高度由单独的计数验算给出（`CERT`）。Arb 在 $I$ 的下、上端点处给出的正零点计数分别为 $8358$ 和 $8359$，均按重数计，故 $I$ 包含第 $8359$ 个正零点，重数为一。
 
-对上述矩阵族，以整个 $I$ 为 $g$ 的输入，另一项 Arb 区间计算（`CERT`）确认所选拉普拉斯能级均为单本征值，各荷的 $P_q$ 与 $Q_q$ 在每个特征标空间中各含一条直线。按拉普拉斯本征值从小到大自一编号，电荷 $1,2,-4$ 按两步质量递增排列的三个能级编号依次为 $(9,10,8)$、$(1,8,9)$ 和 $(8,1,9)$。两个最大主角 $\theta\approx 0.08167616$、$\psi\approx 1.57025731$ 弧度都出现在平凡特征标上。
+对荷 $1,2,-4$，以整个 $I$ 为 $g$ 的输入，另一项 Arb 区间计算（`CERT`）确认所选拉普拉斯能级均为单本征值，各荷的 $P_q$ 与 $Q_q$ 在每个特征标空间中各含一条直线。按拉普拉斯本征值从小到大自一编号，电荷 $1,2,-4$ 按两步质量递增排列的三个能级编号依次为 $(9,10,8)$、$(1,8,9)$ 和 $(8,1,9)$。两个最大主角 $\theta\approx 0.08167616$、$\psi\approx 1.57025731$ 弧度都出现在平凡特征标上。
 
 在每个特征标空间中，取电荷一和二的源直线的单位向量 $v_1,v_2$，调相使内积为正实数。设两线夹角为 $a$，则两条归一化角平分线 $(v_1+v_2)/\sqrt{2+2\cos a}$、$(v_1-v_2)/\sqrt{2-2\cos a}$ 彼此正交。两个源向量在这组基上的坐标为 $(\cos(a/2),\pm\sin(a/2))$。在目标平面内，以目标夹角 $b$ 构造同样的基，将对应的平分线相互映射，两条像线与各自目标之间的角误差都恰为 $|b-a|/2$。
 
@@ -825,6 +869,29 @@ print("theta, psi (radians)", theta[0].str(20), phi[0].str(20))
 ```
 
 将最后的概率断言替换为 `assert abs(e**2 - arb("0.4589387041351790002957666")) < arb("4e-26")`，分别以 256 位和 320 位精度运行。[逐特征标推导与零点复算程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294892896)
+
+### 扩展到五个荷各自的目标 {#ou-five-target-common-unitary}
+
+沿用同一壳模型，先加入荷 $-3$，再加入荷 $6$。在 $g=\gamma_{8359}$ 处，五荷的 Arb 复算认证每个荷在两种排序中的第三模与第四模均严格分离，各投影在每个循环特征标空间内各选一条直线（`CERT`，属第四层 `NUM`）。
+
+**为何第四个荷已迫使漏失增加？** `ARGUED` 令 $\rho=(\psi-\theta)/2$，则 $L_3=\sin^2\rho$。谱证书表明，荷 $1,2$ 的源空间对与目标空间对的最大主角 $\theta,\psi$ 均为单重，且均在平凡循环特征标上取得。以下的 $F,B$ 就取该特征标空间内构造的源与目标角平分线标架。[三荷构造与零点高度区间](appendix-a-transfer-spectrum.md#sec-ou-appa-three-charge-transport)
+
+若达三荷锐值，从 $Q_1$ 的极端主向量开始，依次投影到 $UP_1,UP_2,Q_2$ 并归一化。各段线角之和至多为 $\rho+\theta+\rho=\psi$，也至少为 $\psi$。取相位使相邻内积为正，这三段只能沿两个匹配目标向量之间的最短圆弧前进。中间投影达到简单最大主角，因而 $UF$ 与 $B$ 只差一个共同相位。此结论对任意共同酉变换成立。
+
+设 $u,v$ 为荷 $-3$ 在平凡循环特征空间内的源、目标单位向量。记 $a=F^*u,\ b=B^*v,\ r=\sqrt{1-\|a\|^2},\ s=\sqrt{1-\|b\|^2},\ h=|b^*a|$。在 $Q_{-3}$ 的任意单位向量中，设 $v$ 分量的模为 $x$。其余两个特征分量与 $B$ 正交。标架对齐时，从 $u$ 搬运到整个三维目标的成功振幅由下式控制：
+
+$$
+\max_{0\le x\le1}\bigl[hx+r\sqrt{1-(1-s^2)x^2}\bigr]
+=h+rs<0.724951 .
+$$
+
+括号中的函数凹且在右端点导数为正。所需振幅为 $\cos\rho>0.73556$，故不能对荷 $-3$ 同时达标。由 $U(19)$ 的紧致性，四荷的最优漏失严格大于 $L_3$。
+
+**将严格分离变为数值下界。** `ARGUED` 假设每个荷的最大主角至多为 $\rho+d$，其中 $d=3\times10^{-12}$。用同一投影折线比较理论圆弧，设 $g_c$ 是源对的最小与次小主余弦平方之差的绝对值。端点到理想端点的距离至多为 $2\sqrt{d/\cos\psi}$。对中间两点，正弦插值与余弦的 Lipschitz 界给出误差 $e_y=\sqrt{4d/\sin\psi}+2\sqrt{d/\cos\psi}/\sin\psi$。由主余弦间隙，首个中间向量拉回源空间后，到极端主向量线的相位对齐误差至多 $e_p=\sqrt{4d/g_c}$。再投影到第二个源空间的误差至多 $2e_p/\cos\theta$，两列沿用同一相位。源对的最小奇异值为 $\sqrt{1-\cos\theta}$，故对齐共同相位后的标架算子误差至多为 $E=\sqrt{2/(1-\cos\theta)}\,(2e_p/\cos\theta+e_y)<0.008931$。
+
+相应投影的算子范数误差至多 $2E$，所以上述成功振幅至多为 $h+rs+(1+2r)E<0.734493<\cos(\rho+d)$，推出 $L_5>\sin^2(\rho+d)>0.4589387041381688$。
+
+对于上界（`CERT`），将给定十九阶矩阵在三次循环作用下取平均得 $W$，再取其酉极因子。若 $b_0=\|W^*W-I\|_F<10^{-11}$，则 $W$ 到此酉矩阵的算子距离至多为 $b_0/(1+\sqrt{1-b_0})$。该候选变换与循环作用交换，直接检查五个荷的十五条源线到对应目标线的振幅，得到 $L_5<0.4597433293944582$。这个上界与通用下界相距约 $8.05\times10^{-4}$。复算程序与候选矩阵收录在证书说明中，程序代码块的 SHA-256 为 `4cf90c33e25aca346a0c7938d5eb696950dc61ded3d8d32034449c735549411e`。[近等号估计与证书说明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296072658)
 
 ## 局部质量下的静态及全频交换 {#sec-ou-appa-local-mass-exchange}
 

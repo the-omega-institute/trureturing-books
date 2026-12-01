@@ -202,6 +202,35 @@ $$
 
 长波极限下，尘埃与压力的交叉交换同尘埃自交换之比，裸核为 $-1$，固定迹翻转后为 $-1/5$。要把这个欧氏比值与物理引力测量相联系，还需建立相应的洛伦兹动力学与物质耦合。
 
+## 给出修正交叉核的四维铰链作用 {#ou-regge-ten-sheet-action}
+
+`ARGUED` 手工推导。`NUM` 第一轨的铰链星导数恒等式逐项核对了全部 1,800 个有理系数，有限盒矩阵也用精确算术核对。
+
+在平坦度规 $I-\mathbf1\mathbf1^\mathsf T/5$ 的四维链式剖分上，取各边的平方长度为变量。五个生成元为四个坐标步长 $e_1,\ldots,e_4$ 及 $-\sum_{i=1}^4 e_i$。对格点 $p$ 和任意一对不同的生成元 $a,b$，只保留横向三角铰链 $(p,p+r,p+s)$，即满足 $\det[a,b,r,s]\ne0$ 的铰链。角亏 $\varepsilon_h$ 是 $2\pi$ 减去与铰链 $h$ 相邻的四单纯形在该处的内二面角之和。第一轨的加权和 $Z_{ab}(p)$ 给其中 36 个四价铰链各赋权 $1/6$，给 18 个六价铰链各赋权 $\sqrt3/9$。[Loning 的第一轨铰链星与导数精确复算 `verify_hinge_rows`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L248-L265)
+
+$$
+S_{\rm hinge}=\frac1{20}\sum_{p,a<b}Z_{ab}(p)^2.
+$$
+
+所有量都由非退化欧氏单纯形的边长和固定的邻接关系定义。五个单纯形方向的排列与整体变号保持横向性及邻接数，因此作用具有 $S_5\times C_2$ 的全部 240 个对称。局部平坦的四维实现上，各铰链角亏都为零。
+
+以边的起点 $p$ 为基点，记 $h_e(p)=\delta\ell^2_{p,p+e}$，故 $h_{-e}(p)=h_e(p-e)$。令 $T_e f(p)=f(p+e)$、$D_e=T_e-I$。在平坦背景上，$\delta Z_{ab}(p)=(L_{ab}h)(p-a-b)$，其中 $L_{ab}h=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$。由于 $Z_{ab}$ 在背景上为零，且平移不改变平方和，$S_{\rm hinge}$ 的 Hessian 为 $(1/10)\sum_{a<b}L_{ab}^*L_{ab}$。每行都消去顶点位移。代入 $h_e=2D_e\langle e,\xi\rangle$ 后，只余 $2D_aD_bD_{a+b}$ 作用于 $(a+b)-a-b$ 与 $\xi$ 的内积。
+
+另一个非线性实现使用三角片的内禀角。生成元片内的六点邻环为 $a,a+b,b,-a,-a-b,-b$，记 $\kappa_{ab}$ 为 $2\pi$ 减去环中央顶点的六个三角形内角之和。三角形在平坦背景的面积为 $A=\sqrt{15}/10$。相差一个平移后有 $4A\,\delta\kappa_{ab}=L_{ab}h$，因此 $(3/25)\sum_{p,a<b}\kappa_{ab}(p)^2$ 给出与 $S_{\rm hinge}$ 相同的平坦背景 Hessian。三角片在平坦环境中弯折时，其内角可以改变，而铰链构造在这一变形过程中始终为零。[内禀角导数 `verify_intrinsic_row`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L164-L182) · [十行的对称性及投影符号 `verify_symmetries_and_symbol`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L51-L105)
+
+在动量 $(t+s,t+s,t-s,t-s)$ 的交叉偏振上，置 $x=e^{i(t+s)}$、$y=e^{i(t-s)}$、$T=2\cos t$、$V=2\cos s$。只有分别从两对坐标中各取一个生成元所对应的四行可能非零。以 $p$ 为中心的 $\delta Z$ 各行振幅为 $\pm(x-1)(y-1)/(xy)$，当 $x=1$ 或 $y=1$ 时四行同时为零。交叉偏振的平方范数为四，因此 Hessian 增量为 $|x-1|^2|y-1|^2/10=(T-V)^2/10$。按第 10 章的平方边长归一化，完整作用为 $-S_R/\sqrt5+S_{\rm hinge}$，其中 $S_R=\sum_h A_h\varepsilon_h$。内禀构造在同一作用中替换 $S_{\rm hinge}$。裸交叉核的符号为 $K=(12-2T^2-TV)/20$，修正后为 $K'=(6+V^2)/10-VT/4$。在 $(t,s)=(0,\pi/2)$，裸项为 $1/5$，增量为 $2/5$。当 $0<|V|<2$ 时，时间特征方程在 $T$ 中恰有一根 $T=2(6+V^2)/(5V)$。当 $V=0$ 时，所有时间动量上都为 $K'=3/5$，协方差仅有时间接触项，没有有限的时间特征根。当 $|V|=2$ 时，根到达无质量端点 $T=V$。
+
+有限盒证书取对角时间 $n=\sum_i x_i$ 和横向坐标 $m=x_1+x_2-x_3-x_4$。投影后的 $8\times4$ 棋盘子格包含满足 $n\equiv m\pmod 2$ 的 16 个格点，每点有 15 个平方边长变量。时间方向周期，横向反周期。每个约化格点取一份平直 Hessian 的局域模板，再按上述边界条件约化。对互换 $(12)$、$(34)$ 的 $(+,-)$ 和 $(-,+)$ 扇区，在顶点位移的规范商空间上取修正动能二次型的逆。记 $q_{n,m,S}$ 为基点在 $(n,m)$、边掩码为 $S$ 的平方边长变分（位 $1,2,4,8$ 表示沿四个坐标方向的步长）。下标 $n$ 按周期约化，$m$ 每跨一个周期 $4$ 变号。将下列第一个未经归一化的环源正交投影到 $(+,-)$ 扇区，得到 $F_A$，将第二个投影到 $(-,+)$ 扇区，得到 $F_B$。
+
+$$
+\begin{aligned}
+&q_{0,0,4}+q_{1,-1,7}-q_{2,0,5}-q_{0,0,5},\\
+&q_{0,0,1}+q_{1,1,13}-q_{2,0,5}-q_{0,0,5}.
+\end{aligned}
+$$
+
+两个投影源都规范不变。源所用的边的端点均在 $0\le n\le4$，包括接到固定切片 $n=0$ 和 $n=4$ 的边，每条边的中点都满足 $0<n<4$。若要求每条边的两个端点都严格位于固定切片之间，则该盒上两个混合扇区的规范不变线性源空间维数都为零。站点反射 $\Theta_\pi\colon x\mapsto-\pi x$ 交换两个扇区，其中 $\pi$ 分别取 $(13)(24)$ 和 $(14)(23)$。每个单扇区的反射自配对都为零。第一个反射的两个非对角元均为 $-18669775/72300592$，第二个反射的两个非对角元均为 $+18669775/72300592$。因此相应的 $F_A+F_B$ 和 $F_A-F_B$ 的反射配对均为 $-18669775/36150296$。凡在该盒上保留这一混合扇区协方差的全高斯处方，在这两种反射下都不满足反射正性。双偶扇区的正、负、零惯性为 $(94,2,32)$。这两个负模使未作围道旋转的完整投影高斯权在位移商空间上也无法归一化。固定版本的 `box_check` 在裸矩阵上加入铰链项，并精确核对修正后的扇区惯性及组合见证 $-2|r|$，其中 $r$ 为一个非对角配对。[修正混合扇区复算 `box_check`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L108-L156) · [裸模板与位移商空间 `Box`、`Sector`](https://github.com/the-omega-institute/trureturing-experiments/blob/f4f7604fcbd6830b8671ff7b1af7f00773aeceaa/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py#L277-L414)
+
 ## 带符号的周期输运与临界雷吉–希格斯体积 {#ou-regge-central-period-signs}
 
 `ARGUED` 固定[第十一章](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors)的八层格和仿射希格斯作用，取链矩阵落在 $SU(2)$ 中心 $\{\pm I_2\}$ 的平坦联络。在 $\Gamma=\Gamma_c$、$\beta=\xi v_*^2$ 时，配分函数及所有非负阶体积矩有限，当且仅当四条基本闭路至少有一条符号为负。四次同端点路径的带符号输运比较足以判定这一点。即使允许自适应选择路径，最坏情况下也需要四次。
@@ -281,6 +310,110 @@ $$
 
 硬选择 $Q=\pm1$ 给出两个相反配准。所述射影校准下，一个可测相对符号数据即足以确定所有缝符号通道。缝输运反差及联合权重明确给出此相互作用。各边缘律与射影圆弧几何仍留下其系数待定。
 
+## 牛顿定标与标量单极 {#ou-regge-lens-monopole}
+
+**光线测量什么？** `ARGUED` 假设在洛伦兹弱场区存在一个无屏蔽且普适耦合的度量，号差为 $(-,+,+,+)$。三比一边权裸高斯的守恒应力交换极点分子正比于 $T:S-c\,\operatorname{tr}T\operatorname{tr}S$，其中 $c=1/6$。爱因斯坦交换取 $c=1/2$。单位静止尘埃源只有 $T^{00}=1$ 非零。在相差规范项的意义下，度量扰动正比于 $T_{\mu\nu}-c\,\eta_{\mu\nu}\operatorname{tr}T$。时间对角系数为 $1-c$，各空间对角系数为 $c$，因而各向同性坐标下的后牛顿参数为 $\gamma=c/(1-c)=1/5$。保持总耦合强度时，尘埃之间的交换系数从 $1/2$ 变为 $5/6$。单位能量光线的应力 $\ell^\mu\ell^\nu$ 无迹，与同一尘埃源的交换系数仍为一。按相同牛顿加速度定标后的偏折比因此为 $(1/2)/(5/6)=3/5$。等价地，记冲击参数（未偏折光线到点源的最短距离）为 $b$，取光速为一，则一阶光偏折为 $2(1+\gamma)G_NM/b$。[守恒应力的曲率极点](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296371675) · [B. Bertotti, L. Iess, P. Tortora, *A test of general relativity using radio links with the Cassini spacecraft* (2003), 摘要](https://doi.org/10.1038/nature01997)
+
+**应力的局域改进项能消去附加极点吗？** `ARGUED` 考虑质量为 $m$ 的孤立自旋零粒子的弹性对称应力顶点，假设没有优选的背景张量。在等质量壳上置 $q=p'-p$、$P=(p'+p)/2$，则 $P\cdot q=0$、$P^2=-m^2-q^2/4$。假设洛伦兹协变、应力守恒、形状因子在 $q^2=0$ 处解析，并按相对论归一化的单粒子态固定平移荷。由 $P,q,\eta$ 可构造的对称张量为 $P^\mu P^\nu$、$q^\mu q^\nu$、$\eta^{\mu\nu}$ 和 $P^{(\mu}q^{\nu)}$。在非零类空动量转移处，守恒条件消去混合项，并由双动量转移项的系数决定度量项系数。由解析性可写成
+
+$$
+T^{\mu\nu}=A(q^2)P^\mu P^\nu+
+ B(q^2)(q^\mu q^\nu-\eta^{\mu\nu}q^2),\qquad A(0)=2 .
+$$
+
+取迹得到 $A(q^2)P^2-3q^2B(q^2)$，其前向极限为 $-2m^2$。故在两个有质量探针间，正比于 $\operatorname{tr}T\operatorname{tr}S/q^2$ 的附加标量项保有长程留数。解析形状因子的高阶改动只影响交换的正则部分。若要借改进项消去非零前向迹，需要奇异形状因子或改变给定的单极耦合。
+
+**自由仿射径向模的边长变分。** `ARGUED` 取分片仿射 Higgs 场，规范联络为恒等，铰链耦合为零。在破缺势的常值极小点处选一个实径向扰动。以晶格间距为单位，令 $\mu^2>0$ 为其二次质量系数除以动能归一化，略去公共的场因子和平直原胞体积。在固定平直几何上，沿用该局部链单纯形作用的平移不变延拓。仅随 $x_1$ 变化的模式在相邻坐标层的顶点取值正比于 $z^n$。除去公共层因子，单位原胞内的仿射插值为 $1-x_1+zx_1$，因为它在每个链单纯形的各顶点均给出指定值。对所有单纯形求和后，只须对 $0\le x_1\le1$ 积分。单位圆上共轭将 $z$ 送到 $z^{-1}$。平直度量 $g=I-\mathbf1\mathbf1^{\mathsf T}/5$ 给出 $g^{11}=2$，故刚度和一致质量符号分别为 $K=2(2-y)$ 与 $M=(4+y)/6$，其中 $y=z+z^{-1}$。质量项由插值模平方的积分给出。均匀共形变分 $g\mapsto e^{2\sigma}g$ 以不同的幂次缩放动能和质量项，逆传播符号为
+
+$$
+D_\sigma(y)=e^{2\sigma}2(2-y)+e^{4\sigma}\mu^2(4+y)/6 .
+$$
+
+当 $0<\mu^2<12$ 时，解析延拓的自由极点 $D_0(y_*)=0$ 位于 $y_*=(24+4\mu^2)/(12-\mu^2)>2$。在该极点，前向共形顶点为 $\partial_\sigma D_\sigma(y_*)|_0=2\mu^2M(y_*)=24\mu^2/(12-\mu^2)>0$。这一检验针对平直恒等联络背景上的一个有质量模式。相互作用晶格延拓后是否存在物理单粒子态、它与光子的相对耦合，以及同一极点能否延续到太阳系尺度，都需要进一步的动力学输入。[第 11 章的模型背景](ch11-induced-gravity-and-dark-energy.md#ou-critical-regge-volume-sectors) · [钉版 Higgs 模型资料](https://github.com/the-omega-institute/trureturing-experiments/blob/b9f21753ddf70dd0648a367f304ef380bd898d38/experiments/ch39-omega-research/replay/破缺希格斯势使有限Regge配分函数出现严格体积阈值.md) · [极点与边长变分的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296683172)
+
+### 正自旋谱下的光偏折 {#ou-regge-spectrum-lensing}
+
+`ARGUED` 考虑四维线性化度量引力中的静态点源。所有探针均通过同一个无屏蔽的守恒应力顶点普适耦合，光沿度量的零锥传播。假设欧氏曲率协方差旋转协变并具有普通正性，在两个插入处均满足分布意义下的微分 Bianchi 恒等式，且具有第 10 章采用的带局域减项的正洛伦兹自旋谱。由横向迹不等式，无质量张量和标量的极点权重 $a,b$ 满足 $b\ge a/6$。记正质量 $m>0$ 上张量与标量的正谱测度为 $d\rho_2,d\rho_0$，并假设源外势及沿光线的积分收敛。
+
+对两个守恒应力，无质量张量交换的分子为 $T:S-\tfrac12\operatorname{tr}T\operatorname{tr}S$。有质量张量的迹系数由 $1/2$ 变为 $1/3$，标量的分子为 $\operatorname{tr}T\operatorname{tr}S$。两个单位静止尘埃源在这三种通道的系数分别是 $1/2,2/3,1$。单位能量光线的应力无迹，与同一尘埃源配对的三个系数是 $1,1,0$。在半径 $r>0$ 处局域接触项消失。对静态弱度量，记向内的加速度大小为 $g(r)=\Phi'(r)$，决定光偏折的径向导数为 $h(r)=\Phi'(r)+\Psi'(r)$。置 $W(x)=(1+x)e^{-x}$，对汤川势 $-e^{-mr}/r$ 求导，可用同一归一因子 $C>0$ 写成
+
+$$
+\frac{r^2g(r)}{C}=\frac a2+b+
+ \int_{(0,\infty)}W(mr)\left(\tfrac23\,d\rho_2(m)+d\rho_0(m)\right),
+\qquad
+\frac{r^2h(r)}{C}=a+\int_{(0,\infty)}W(mr)\,d\rho_2(m).
+$$
+
+两式相减，有质量张量的全部贡献抵消，得到
+
+$$
+\frac{r^2}{C}\left(\tfrac32g(r)-h(r)\right)=
+ \tfrac32 b-\tfrac14a+\tfrac32\int_{(0,\infty)}W(mr)\,d\rho_0(m)\ge0 .
+$$
+
+令 $d>0$ 为冲击参数，未偏折的光线上有 $r=\sqrt{d^2+z^2}$。一阶偏折为 $\alpha=\int_{\mathbb R}(d/r)h(r)\,dz$。由同一加速度剖面推断的爱因斯坦偏折为 $\alpha_{\rm E}=2\int_{\mathbb R}(d/r)g(r)\,dz$。逐点不等式给出 $\alpha/\alpha_{\rm E}\le3/4$，其中分母非零。取全部谱支撑在零质量且 $a>0,\ b=a/6$，即可达到等号。其欧氏应力分子正比于 $T:T-|\operatorname{tr}T|^2/3$，即三维横向空间中无迹部分的范数平方。在两端作用线性曲率算子即满足 Bianchi 恒等式，洛伦兹张量和标量权重均为正。三比一边权方案的纯无质量极点取 $b/a=1/3$，给出 $\alpha/\alpha_{\rm E}=3/5$。
+
+若只在半径 $r_0$ 标定，令 $G_NM=r_0^2g(r_0)$。由 $W'(x)=-xe^{-x}$，函数 $r^2g(r)$ 单调不增。若 $r_0\le d$，则整条光线上都有 $g(r)\le G_NM/r^2$。沿光线积分前述 $h$ 的上界即得 $\alpha\le3G_NM/d$，至多为爱因斯坦点质量偏折 $4G_NM/d$ 的四分之三。
+
+取单个质量为 $m$、权重为一的张量。换元 $z=d\sinh t$ 给出 $\int_{\mathbb R}e^{-mr}\,dz/r=2K_0(md)$，其中 $K_\nu$ 是修正贝塞尔函数。对 $d$ 求导得 $\alpha=2CmK_1(md)$，而 $G_NM=2C W(mr_0)/3$。与标定后的爱因斯坦值相比，偏折比为
+
+$$
+\frac{\alpha}{4G_NM/d}=\frac{3md\,K_1(md)}{4W(mr_0)} .
+$$
+
+由于 $K_1(x)\sim\sqrt{\pi/(2x)}e^{-x}$，固定 $r_0>d$ 后，随 $m\to\infty$ 该比值趋于无穷。若要求无质量极点权重严格为正，固定每个质量后，利用比值的连续性，可加入 $b=a/6$ 且 $a$ 充分小的无质量权重。每个例子都可减小源的强度，使其保持在线性区间内。
+
+`NUM` 对上面权重为一的单个有质量张量，取 $md=5$。用区间 $0.00404458<K_1(5)<0.00404465$、$0.00673794<e^{-5}<0.00673795$ 及 $e^{-10}=(e^{-5})^2$ 代入，得 $r_0=d$ 时的偏折比介于 $0.3751$ 与 $0.3752$，$r_0=2d$ 时介于 $30.37$ 与 $30.38$。[谱收缩公式与标定算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297076849)
+
+### 从加速度与光偏折反演两种自旋谱 {#ou-regge-exterior-spectral-inversion}
+
+`ARGUED` 在同一静态点源模型中，设在所有正半径和冲击参数处都给定向内加速度 $g(r)$ 与一阶光偏折角 $A(d)$。固定共同的源归一化 $C>0$。假设外部剖面光滑且下列积分收敛，例如加速度按半径平方反比、偏折按冲击参数反比衰减，导数在无穷远也具有相应衰减。由观测构造两个函数
+
+$$
+V(r)=\frac r{\pi C}\int_r^\infty\frac{A(d)}{\sqrt{d^2-r^2}}\,dd,\qquad
+X(r)=\frac rC\int_r^\infty g(s)\,ds-\frac23 V(r).
+$$
+
+两条曲线在源外具有满足无质量权重界 $b\ge a/6$ 的正汤川谱表示，当且仅当 $V$ 和 $X$ 都完全单调，即对每个整数 $k\ge0$ 都有 $(-1)^k f^{(k)}(r)\ge0$。固定 $C$ 后，数据分别确定张量谱与标量谱及其零质量权重。若要求交换为缓增分布且只需有限次局域减项，判据还要求两个函数在 $r\downarrow0$ 时均至多按幂次增长。
+
+对 $h=\Phi'+\Psi'$，直线光路偏折满足 $A(d)=2d\int_d^\infty h(s)/\sqrt{s^2-d^2}\,ds$。先对 $d$ 积分，内层核的积分等于 $\pi$，从而 $V(r)=(r/C)\int_r^\infty h(s)\,ds$。再利用 $W(mr)/r^2=-\partial_r(e^{-mr}/r)$ 积分得到
+
+$$
+V(r)=a+\int_{(0,\infty)} e^{-mr}\,d\rho_2(m),\qquad
+X(r)=b-a/6+\int_{(0,\infty)} e^{-mr}\,d\rho_0(m).
+$$
+
+Bernstein–Widder 表示定理刻画这两个拉普拉斯变换并给出唯一的测度。它们在质量零处的原子给出 $a=V(\infty)$ 与 $b=X(\infty)+a/6$。求导恢复加速度。对偏折积分作代换 $x=1/r^2$、$y=1/d^2$。除以 $\sqrt x$ 后，变换为在零到 $x$ 上对 $A(1/\sqrt y)/y$ 乘核 $1/(2\sqrt{x-y})$ 积分。再次作半阶积分得到普通原函数，由此可知变换单射。源点的接触项仍由外部观测之外的条件决定。[René L. Schilling, Renming Song, Zoran Vondraček, *Bernstein Functions: Theory and Applications* (第 2 版，2012), 定理 1.4](https://doi.org/10.1515/9783110269338)
+
+对变换后的任一曲线 $f=V$ 或 $X$，取三个等距正半径 $r,r+s,r+2s$，其中 $s>0$。对其表示测度应用 Cauchy–Schwarz 不等式，得到 $f(r)f(r+2s)\ge f(r+s)^2$。按上面的定义，$V$ 由源外偏折剖面 $A$ 积分得到，$X$ 还用到源外加速度剖面 $g$ 的积分。对于非零曲线，取等当且仅当其表示测度集中在一个质量上。
+
+在无量纲单位下取 $V(r)=1/1000+(1+r/4)e^{-r}$、$X(r)=0$，令 $h=C(V-rV')/r^2$、$g=2h/3$，并用 $h$ 的直线光路计算偏折。这组曲线具有非零长程尾项，在每一冲击参数处都达到同一加速度标定下的偏折比 $3/4$，且 $(r^2h/C)'=-(r/2+r^2/4)e^{-r}<0$。
+
+`CERT` 将 $0.36787944117144232159<e^{-1}<0.36787944117144232160$ 代入半径 $1,2,3$ 处的张量行列式，得到区间 $(-0.00102,-0.00099)$，据此排除正张量谱。[三半径区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297791906)
+
+### 有限径向数据所容许的最大无质量极点 {#ou-regge-massless-christoffel}
+
+`ARGUED` 沿用无屏蔽、普适线性耦合的点源和固定的归一化。对 $f=V$ 或 $f=X$，取半径 $r_j=r_0+jh$ 处的 $2n+1$ 个变换值，其中 $r_0,h>0$。每个值都需要上文定义的曲线积分，积分范围从该半径延伸到无穷远。记所选剖面的正谱测度为 $d\rho$，其中包含可能存在的零质量原子，并假设 $f(r_0)<\infty$。通过 $x=e^{-hm}$ 将 $e^{-r_0m}d\rho(m)$ 推到 $(0,1]$ 上，得到有限测度 $\mu$。它到 $2n$ 次为止的矩正是给定样本，其端点质量 $\mu(\{1\})$ 对 $V$ 为无质量张量权重 $a$，对 $X$ 为标量超额权重 $b-a/6$。
+
+取 $H_{ij}=f(r_{i+j})$，其中 $0\le i,j\le n$，以 $\mathbf1$ 表示全一列向量。若支集含至少 $n+1$ 个不同的有限质量，$H$ 正定。每个次数至多为 $n$ 且 $P(1)=1$ 的实多项式 $P$ 都满足 $\mu(\{1\})\le\int P^2\,d\mu$。在一个线性约束下对其系数最小化这个二次型，得到端点 Christoffel 函数
+
+$$
+ \Lambda_n=(\mathbf1^TH^{-1}\mathbf1)^{-1}.
+$$
+取端点 $1$ 以及 $n$ 个 Gauss–Radau 内节点，可构造达到上界的物理正谱。若 $(1-x)d\mu$ 恰有 $n$ 个支点，就取这些点。否则取其 $n$ 次首一正交多项式 $\pi_n$ 的根，它们均严格位于零与一之间。以 $(x-1)\pi_n(x)$ 作多项式除法，结合正交性，便得到对所有不超过 $2n$ 次的多项式精确的插值求积式。每个求积权重等于对应 Lagrange 基多项式的平方积分，因此为正。端点基多项式在该处取一且在其余节点取零，故它的平方积分达到最小值。每个节点给出有限质量 $m=-\log x/h$，还原指数加权即可得到正的物理谱权重。若 $H$ 奇异，则核中一个非零多项式在每个表示测度的支集上都为零。其至多 $n$ 个不同零点给出候选节点，Vandermonde 方程确定各自权重，其中允许零权重。固定 $r_0,h$ 时，精确上界随取样数增加而单调下降到真实无质量权重，因为取 $P(x)=x^n$ 即有 $\int x^{2n}d\mu\to\mu(\{1\})$。
+
+在无量纲单位下令 $X=0$，考虑由连续谱 $e^{-m}dm$ 给出的张量剖面 $V(r)=1/(1+r)$，其零质量原子权重为零。取 $r_0=h=1$ 后矩测度为 $x\,dx$。平移 Jacobi 多项式 $P_j^{(0,1)}(2x-1)$ 的端点值为一，平方范数为 $1/(2j+2)$。端点评价核的倒数给出 $\Lambda_n=1/((n+1)(n+2))$。在三个半径 $1,2,3$ 处，这个连续谱与离散谱 $\tfrac16\delta_0+\tfrac23\delta_{\log 2}$ 均给出 $(1/2,1/3,1/4)$。两种模型分别取 $b=a/6$，即可保持标量超额为零。对两个正谱作凸组合，能够在相同三个变换读数下实现零到 $1/6$ 之间的每个无质量张量权重。[矩上界、Gauss–Radau 构造及三半径的精确对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299299056)
+
+若三个积分读数分别允许任意绝对值不超过 $\varepsilon$ 的误差，则在 $0\le\varepsilon<1/24$ 上，最大权重为 $(1+102\varepsilon)/(6+288\varepsilon)$。以下含噪矩公式及其两个阈值均取 $n\ge1$，数据以 $f(r)=1/(1+r)$ 在整数半径 $1,\ldots,2n+1$ 的读数为中心。取 $H_{ij}=1/(i+j+2)$，其中 $0\le i,j\le n$，并取 $D_{ij}=1/(i+j+3)-1/(i+j+4)$，其中 $0\le i,j<n$。令 $v_j=(-1)^j$，以 $v'$ 表示从 $v$ 去掉末项的向量，并置 $A=\mathbf1^TH^{-1}\mathbf1$、$B=v^TH^{-1}v$、$C_1=\mathbf1^TH^{-1}v$。锐界为
+
+$$
+ \Lambda_n(\varepsilon)=\frac{1+B\varepsilon}{A+(AB-C_1^2)\varepsilon},
+ \qquad 0\le\varepsilon<[2(v')^TD^{-1}v']^{-1}.
+$$
+在误差盒的顶点 $m'_j=1/(j+2)+(-1)^j\varepsilon$ 处，矩矩阵为 $H+\varepsilon vv^T$，以 $x(1-x)$ 加权的矩矩阵为 $D-2\varepsilon v'(v')^T$。在上述区间内两者都正定。由 Markov–Lukács 表示，次数至多为 $2n$、在 $[0,1]$ 上非负的多项式可写成平方和加上 $x(1-x)$ 乘另一平方和，故该矩向量位于截断矩锥的内部。减去充分小的均匀测度分量后仍有表示测度，再加回该分量便得到满支集的表示测度。其 Radau 求积式的内节点严格为正，对应有限的物理质量。端点基多项式 $P_*$ 的根全部为正，因而 $P_*^2$ 中 $x^j$ 的系数符号为 $(-1)^j$。对于误差盒中其他任意矩向量，同一多项式平方的积分均不超过该顶点的值。顶点的求积测度达到上界，由秩一修正的求逆公式即得所示表达式。零误差处的导数为 $(C_1/A)^2$，三、五、七个积分读数分别给出 $9,121,2025$。对五个读数，公式在 $0\le\varepsilon<1/1560$ 上成立。要将原始加速度与偏折曲线的误差传播到这些积分，还须给出对应的曲线误差模型。[锐扰动界与精确矩矩阵](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299334833)
+
+在同一组整数半径上，末次读数本身给出 $a\le U=1/(2n+2)+\varepsilon$。当误差增至 $\varepsilon_{\rm sup}=(1/3-1/(2n+2))/2$ 时，上确界首次等于 $U$。真实物理谱能达到 $U$ 的充要条件是 $\varepsilon\ge\varepsilon_{\rm att}=(1/2-1/(2n+2))/2$。事实上，首个读数给出总质量界，故任何逼近 $U$ 的加权测度序列在 $[0,1]$ 上都有弱收敛子列。极限测度在端点一的原子权重至少为 $U$，而末次矩至多为 $U$，故其余支集全在零点。每个正次矩均等于 $U$，因此该值至少为 $1/3-\varepsilon$。实际有限质量所对应的节点均满足 $x>0$，所以只有纯无质量极点才可能达到等号，其常值信号还必须达到 $1/2-\varepsilon$。要在两个阈值之间逼近该界，令 $T=\max(U,1/2-\varepsilon)$，在端点一处取加权原子 $a_x=(U-Tx^{2n})/(1-x^{2n})$，在 $x>0$ 处取权重 $T-a_x$。首末读数为 $T,U$。当 $x$ 降至零时，中间各矩从上方趋近 $U$，故 $x$ 充分小时所有读数都落在对应误差区间内。每一个这样的测度都只需一个有限的有质量节点 $m=-\log x$。因此对三个读数，当 $\varepsilon\ge1/24$ 时上确界为 $1/4+\varepsilon$，在分界处与小误差公式同取 $7/24$。在 $1/24\le\varepsilon<1/8$ 上，让有质量节点趋于无穷即可逼近上确界。当 $\varepsilon\ge1/8$ 时，纯无质量谱即可达到上确界。[物理正谱的上确界和可达阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299366060)
+
 ## 接近平凡平坦联络时的临界尺度 {#ou-regge-flat-holonomy-critical-scale}
 
 `MODEL` 保留同一基本双重态和仿射作用，允许八层格上的任意固定平坦 $SU(2)$ 联络。四个周期矩阵彼此交换。记它们在 $[0,\pi]$ 中的最大主本征角为 $r$，取 $\epsilon=\Gamma-\Gamma_c\ge0$，并保持 $\beta=\xi v_*^2$。当 $\epsilon+r^4\downarrow0$ 时，对每个固定的 $k\ge0$，第 $k$ 阶未归一化体积积分 $Z_k$ 有一致的双侧量级
@@ -343,6 +476,20 @@ $$
 为论证可交换积分，选择小 $T$ 坐标图使 $1/2\le R_v\le3/2$、$|y_v|^2/a\le1/4$。多项式求值及生成树估计给出 $|z|^2+|y|^4\le C a^2(T+r^4)$。对铰链项在 $a\sqrt T$ 中配方，去掉 $-\epsilon a^2V(s)$ 后指数有上界 $C-ca^2T$。固定 $t$ 时 $a^2r^4\le t^2$，得到与 $e^{-c'(|z|^2+|y|^4)}$ 成正比的可积控制。由四次强制增长，补集 $T>T_0$ 对重标度场积分的贡献至多 $Ca^b e^{-c a^2T_0/2}$，故趋于零。上文场次水平估计给出的 $Ca^{-b}e^{-c a^2h}$ 界经重标度提供径向控制 $Ct^{M-b-1+2k}e^{-ct^2}$，在两端均可积。当 $a<1$ 时，四次强制增长和场重标度给出一致有限贡献，乘 $h$ 的正幂后消失。由控制收敛定理得到公式，同一论证中插入 $t^2V(s)$ 的有界连续函数，即得归一化分布极限。
 
 当 $\nu=0$ 时 $\alpha=1$，且 $L_s(0)$ 与 $t$ 无关。对 $k=0$ 的积分换元 $x=t^2V(s)$，得到与 $x^{d-1}e^{-x}$ 成正比的密度，故恒等扇区的重标度极限恰为 Gamma$(d,1)$。非平凡方向上的积分 $L_s(\sqrt t\,\nu)$ 保留切向场的代价。这是在实际周期角已指定时，固定平坦基本表示模型的条件体积预测。
+
+### 对同一 ζ 零点驱动的平坦周期取平均 {#ou-regge-prime-phase-volume}
+
+`ARGUED` 沿用上面的形状测度、希格斯双重态和匹配条件 $\beta=\xi v_*^2$。从 $2,3,5,7$ 中选 $m$ 个不同素数，并在抽样前固定四个可交换周期的分配。每个周期指定为恒等或分给一个选定素数，每个选定素数至少用一次。设 $N(T)$ 为纵坐标满足 $0<\gamma\le T$ 的非平凡 ζ 零点数，按解析重数计。当 $N(T)>0$ 时等权抽取一个纵坐标 $\gamma$，每个按重数计入的零点各占 $1/N(T)$。分给素数 $p$ 的周期矩阵取 $\exp(J\gamma\log p)$。算术相位与规范周期的对应是本制备的模型输入。先对各扇区未归一化的权重取平均，再归一化。若 $\epsilon=\Gamma-\Gamma_c\downarrow0$ 且 $\epsilon^{1/4}\log T\to\infty$，则
+
+$$
+ \epsilon V\ \Longrightarrow\ \operatorname{Gamma}\big((12803-m)/4,1\big).
+$$
+
+这里使用形状与速率参数，每个固定非负阶矩也趋于该 Gamma 律的相应矩。四个周期共用一个素数时，形状为 $6401/2$。同一零点驱动四个不同素数时，形状为 $12799/4$。若先固定满足 $N(T)>0$ 的有限 $T$ 且至少使用两个不同素数，由于不同素数的对数比无理，有限样本的联合周期角与恒等元的距离有正下界。这一次序下 $\epsilon V$ 依概率趋于零。
+
+在相位的傅里叶估计中，由经典 RH 的冻结定理 `riemannHypothesis`，非平凡零点 $\rho$ 满足 $\operatorname{Re}\rho=1/2$，故 $X^\rho/\sqrt X=X^{i\gamma}$，其中 $\gamma=\operatorname{Im}\rho$ [@thm-ou-ch03-imported-rh]。置 $w=\epsilon^{1/4}$、$d=12803/4$，以 $\mu_T$ 记 $m$ 个带符号素数相位角的分布，单位为弧度。取相应坐标的相位边缘分布后，由盒子上界和端带估计可知，当 $w\log T\to\infty$ 时，对每个固定的角坐标长方体 $Q$ 有 $w^{-m}\mu_T(wQ)\to |Q|/(2\pi)^m$。[尖截断的相位盒子与端带估计](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+记 $E:\mathbb R^m\to\mathbb R^4$ 为固定的周期分配，按需重复素数相位坐标，并在恒等周期处填零。于是 $\|Eu\|_\infty=\|u\|_\infty$。由上述方向极限，$\epsilon^d Z_0(\epsilon,wEu)$ 局部一致收敛到一个正函数。在恒等元附近，由固定扇区的上界有 $\epsilon^d Z_0(\epsilon,wEu)\le C(1+\|u\|_\infty^4)^{-d}$。由盒子上界，在恒等元附近的环带 $R<\|u\|_\infty\le2R$ 上，当 $R\ge1$ 时，$\epsilon^d Z_0(\epsilon,wEu)$ 对重标度测度 $w^{-m}\mu_T(w\,\cdot)$ 的积分至多为 $C'R^{m-4d}$。远离恒等元的角度上配分函数一致有界。因此平均配分函数渐近于 $C_E\epsilon^{-(d-m/4)}$，正常数取决于周期分配。固定 $T$ 时将 $\epsilon$ 换为 $(1+t)\epsilon$，权重便乘以 $e^{-t\epsilon V}$。取两配分函数之比得到 Gamma 律的 Laplace 变换。取 $t=-1/2$ 时的比值控制全部矩。[算术方盒估计与平均体积律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300778515)
 
 ## 在壳迹权重对读数误差的锐界 {#sec-ou-regge-trace-readout-tolerance}
 

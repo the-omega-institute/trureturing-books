@@ -368,6 +368,44 @@ Classify the endpoint as the target when the difference is strictly below $\gamm
 
 The quadratic depth cost is necessary near random flipping. Fix $\eta=\eta_0$ and compare a pure target with a nearest nontarget. The unknown readings have success probabilities $c=1-\eta_0$ and $c-\gamma$, respectively. The known-endpoint records have the same law in both experiments. Let $D=\sqrt{c(c-\gamma)}+\sqrt{(1-c)(1-c+\gamma)}$. For $n$ independent unknown readings the square-root overlap between the two record laws is $D^n$. Cauchy–Schwarz applied to the sum and difference of their square roots bounds total variation by $\sqrt{1-D^{2n}}$. The worst absolute bias of any $[0,1]$-valued estimate at these two endpoints is therefore at least $D^{2n}/4$. As $\eta_0\uparrow1/2$, Taylor expansion of the square roots gives $-2\log D\sim\gamma^2$. For $0<\epsilon<1/4$, the necessary depth is at least $\log(1/(4\epsilon))/(-2\log D)$, giving the same order $\gamma^{-2}$ as the upper bound.
 
+### A radial response from the logarithmic Hopf clock {#spinor-ou-haar-logarithmic-radial-clock}
+
+Which time scale does the direct spinor clock assign to a uniformly prepared sphere? Fix the reference Hopf fibre $C=\{\exp(i\theta)\}$ and write $q=z_1+z_2j$ on the real unit sphere $S^3$. Its polar Hopf reading is $U=\operatorname{rayKernel}(1,q)=|z_1|^2$. The closest point on $C$ has positive real overlap amplitude $\sqrt U$ wherever $U>0$. The [direct clock for positive amplitudes](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-native-clock-prime-rank) then assigns the time $h=-K\log\sqrt U$, with $K>0$.
+
+`ARGUED` Under normalized round Haar measure, $U$ is uniform. In the coordinates $(z_1,z_2)=(\sqrt u\,e^{i\phi},\sqrt{1-u}\,e^{i\chi})$, the round metric has diagonal entries $1/[4u(1-u)],u,1-u$, giving normalized volume $du\,d\phi\,d\chi/(2\pi)^2$. The survival law and the median on the Clifford torus are therefore
+
+$$
+\Pr(h>t)=e^{-At}\quad(t\ge0),\qquad A=\frac2K,\qquad h_{\rm med}=\frac K2\log 2.
+$$
+
+The normalized amplitude clock has $K=1$ and $A=2$. Taking the logarithm of the squared reading would give $A=1/K$. The geodesic length $a=\arccos\sqrt U$ has density $\sin(2a)$ on $[0,\pi/2]$. Its constant-speed traversal and the finite constant-speed Taiji S-arc both give bounded times. For bounded $D$, $c(z)=\mathbb E e^{izD}$ is entire. If $c(z)c(-z)$ agreed with $A^2/(A^2+z^2)$ on a real interval of positive length, analytic continuation of $(A^2+z^2)c(z)c(-z)=A^2$ to $z=iA$ would give $0=A^2$. [Taiji split, S-arc and bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-1)
+
+`MODEL / ARGUED` Let the reading $h$ control a phase rotation on the same Hopf fibre, $F_s(q)=q\exp(ish(q))$. Set $h=0$ on the Haar-null fibre $U=0$. In the two angular coordinates this translates by $(s h,-s h)$ at fixed $u$, so $F_s$ gives a measure-preserving group and its pullback $V_s$ acts orthogonally on real $L^2(S^3,dq;\mathbb H)$. Use the unit state $\Psi(q)=q$ and project onto the fixed orthonormal pair $\Psi,\Psi i$ with projection $P$. Integrating the two quadratures before squaring gives
+
+$$
+\langle\Psi,V_\gamma\Psi\rangle+i\langle\Psi i,V_\gamma\Psi\rangle
+=\frac A{A-i\gamma},\qquad
+\|P V_\gamma\Psi\|^2=d_A(\gamma)=\frac{A^2}{A^2+\gamma^2}.
+$$
+
+Indeed, the left-hand amplitude integrates $e^{i\gamma h}$ against the clock law. The raw probability uses the same preparation and projection for all real $\gamma$. Measuring the two quadratures as a ray probability at each $q$ before averaging gives one on every fibre. The experiment therefore requires coherence across the spinors and a global projection. The finite Hurwitz gates preserve Haar, while the words acting on any fixed input have a finite orbit. The continuum preparation and the unbounded phase speed near the opposite fibre are additional controls.
+
+The preparation determines which rate the action displays. With any $\alpha>0$, the normalized state $\Psi_\alpha=\sqrt\alpha\,U^{(\alpha-1)/2}\Psi$ has squared-norm density $\alpha u^{\alpha-1}\,du$. Its two-quadrature return under the same flow is $d_{2\alpha/K}$. Alternatively, use $n$ independent Haar registers with constant pointwise norm and the first arrival $h_n=\min_j h(q_j)$. Its survival probability is $e^{-2nt/K}$. Rotating the first spinor by $\exp(is h_n)$ preserves product Haar and gives $d_{2n/K}$ with all preparations counted.
+
+If a system supplies a self-adjoint frequency generator $H$, apply $e^{ih(q)H}$ coherently and project a constant Haar ancilla back onto the constants. The spectral theorem gives the success operator $A(A-iH)^{-1}$ and the probability operator $A^2(A^2+H^2)^{-1}$. Obtaining the Riemann-zero frequencies from a physical $H$ remains a separate requirement. [Proof and source conventions](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308552002) · [Finite approximations and the delay required on zero ordinates](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308728133)
+
+Earlier, the book obtained $(1-d_A(\gamma))/2$ as a bit mean under a classical exponential gain at $A=(\lambda|\Delta|)^{-1}$ for a nonzero clock defect $\Delta$ and $d_A$ as a centered Laplace phase average. The Hopf experiment obtains $d_A$ as the probability of one coherent projection. [Exponential gain](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/en/appendix-a-rational-orthogonal-gates.md#L183) · [Laplace phase mean](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/en/ch12-shared-arithmetic-clock.md#L60)
+
+**Finite delay registers.** For any $k$ prescribed positive frequencies, at most $2k+1$ planar registers suffice to match the complex amplitudes exactly. Take the exponential expectation of the curve $t\mapsto(\cos\gamma_jt,\sin\gamma_jt)_{j=1}^k$. A proper supporting affine functional cannot vanish at this expectation, since its nonnegative values on the curve would then have zero integral against a strictly positive density and thus vanish on the entire curve. The expectation belongs to the relative interior of the convex hull, so Carathéodory gives positive weights on actual finite delays. These delays may depend on the prescribed finite spectrum at design time. A spectrum-independent mesh yields absolute probability error at most $\eta$ throughout $|\gamma|\le T$, for $T>0$ and $0<\eta<1$, using at most $1+\lceil2T\log(8/\eta)/(A\eta)\rceil$ planes. Capping the exponential time at $L$ and rounding to a nearest mesh point of spacing at most $\delta$ bounds the error by $4e^{-AL}+T\delta$.
+
+For a circuit with fixed orthogonal controls and queries $\exp(\gamma K_j)$ with bounded skew-adjoint generators, put $\tau=\sum_j\|K_j\|$. Its probability extends to an entire $p(z)$ with $|p(z)|\le e^{2\tau|\operatorname{Im}z|}$ by complex bilinear extension. If it matches $k$ distinct positive ordinates up to $T$, Jensen's formula centered at $iA$ for $(A^2+z^2)p(z)-A^2$, at radius $2R$ with $R=\sqrt{T^2+A^2}$, gives
+
+$$
+\tau\ge\frac{k\log2-\log(2+(1+2R/A)^2)}{2(A+2R)}.
+$$
+
+The positive proportion of simple critical-line zeros and the Riemann–von Mangoldt count force $\tau$ to grow at least proportionally to $\log T$ for fixed $A$ when all ordinates through $T$ are matched. For the simpler coherent mixture of $m$ distinct fixed delay planes with weights $p_j$, the sharp-cutoff Landau estimate, using the book's critical-line input, bounds every nonzero fixed-frequency phase sum by $O_\lambda(T)$, including prime-power resonances. Dividing by the zero count of order $T\log T$ gives limiting mean signed excess $\sum_j p_j^2\ge1/m$ over positive ordinates with multiplicity. The phase vectors equidistribute on the closure of the one-parameter subgroup of the delay torus, since each nontrivial character averages to zero. Neighbourhoods of its identity have positive measure, so the limsup of the absolute error is one. [Earlier clock-subdivision argument](https://github.com/the-omega-institute/trureturing-books/blob/da9d638cb6f963fd637f6849bd6c1a265c67940c/books/omega-unification/en/ch03-s04-s02-four-leg-orthogonal-routes.md#L187) · [Simple-zero density, Theorem 1.1](https://arxiv.org/pdf/1002.4127) · [Fixed-frequency estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
 ### Optimal registration averages that preserve change-of-line parity {#ou-native-parity-registration-averaging-details}
 
 Use the [change-of-line registration and character decomposition modulo $16$](appendix-a-native-gate-calibration-and-clocks.md#ou-native-gate-shell-residues).

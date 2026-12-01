@@ -1,6 +1,6 @@
 # G.2 Geometry and Timing of Four-Leg Orthogonal Routes
 
-On the unit three-sphere, follow two arcs that meet at a right angle. The inner product of the first and last spinors equals the product of the cosines of the two arc lengths. After two more legs, one can compare the time accumulated along the route with the time inferred from its endpoints. The arithmetic clock uses the [short-delay readings of the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp).
+On the unit three-sphere, follow two arcs that meet at a right angle. The inner product of the first and last spinors equals the product of the cosines of the two arc lengths. After two more legs, one can compare the time accumulated along the route with the time inferred from its endpoints. The arithmetic clock uses the [short-delay readings of the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). In the [spherical-cap comparison](appendix-a-arc-body-transport.md#ou-three-edge-small-cap), two preparations share all two-spinor marginals and yield different joint distributions of the three edge readings.
 
 ## The cosine product and the dimension bound {#ou-four-leg-gram}
 
@@ -200,9 +200,7 @@ $$
 P(z)=(z-1)^2\prod_{j=1}^m\bigl(z^2-2\cos(g_j\delta)z+1\bigr)=\sum_k c_k z^k.
 $$
 
-Use $b_k+\lambda c_k$ as the whole-clock probabilities, with $\lambda>0$ small enough to keep them positive. The double root at $1$ preserves mass and mean. The other roots give exact agreement of both quadratures at every chosen ordinate. Yet the variance of the whole clock exceeds that of the summed halves by $\lambda\delta^2P''(1)=2\lambda\delta^2\prod_j(2-2\cos(g_j\delta))>0$.
-
-For a single ordinate $g$ set $g\delta=\pi/2$ and allow a band containing all five grid points. In increasing time order the independent sum has weights $(1,2,3,2,1)/9$. The whole clock with $\lambda=1/18$ has weights $(3,2,8,2,3)/18$. Their variance difference is $2\delta^2/9$. Their complex phase means coincide at $g$ and differ in modulus of the difference by $4/9$ at $2g$. The extra frequency in this check is a selectable clock probe. Membership of $2g$ in the zeta spectrum is unnecessary.
+Use $b_k+\lambda c_k$ as the whole-clock probabilities, with $\lambda>0$ small enough to keep them positive. The double root at $1$ preserves mass and mean. The other roots give exact agreement of both quadratures at every chosen ordinate. Yet the variance of the whole clock exceeds that of the summed halves by $\lambda\delta^2P''(1)=2\lambda\delta^2\prod_j(2-2\cos(g_j\delta))>0$. For a single ordinate $g$ set $g\delta=\pi/2$ and allow a band containing all five grid points. In increasing time order the independent sum has weights $(1,2,3,2,1)/9$. The whole clock with $\lambda=1/18$ has weights $(3,2,8,2,3)/18$. Their variance difference is $2\delta^2/9$. Their complex phase means coincide at $g$ and differ in modulus of the difference by $4/9$ at $2g$. The extra frequency in this check is a selectable clock probe. Membership of $2g$ in the zeta spectrum is unnecessary.
 
 `ARGUED` The degree of correlation needed for indefinite refinement can also be quantified. Let a bounded positive clock be additive on each dyadic split of a fixed interval, and assume the distribution of the average rate on a subinterval depends only on its duration $v$. Write $V(v)$ for its variance and $\rho(v)$ for the correlation between the two half-interval rates whenever their variance is positive. With mean rate one and deviation bounded by $\eta$, the identity for the variance of an average gives
 
@@ -325,9 +323,7 @@ $$
 K_\lambda(J)=\mathbb E\,J_0\bigl(2\lambda\Gamma\sin(J/2)\bigr)=\mathbb E_\Theta\Re F\bigl(2\lambda\sin(J/2)\cos\Theta\bigr),
 $$
 
-where $J_0$ is the Bessel function. The integer Fourier weights of this correlation are $\mathbb E|J_n(\lambda\Gamma)|^2$ for $n\in\mathbb Z$. They are nonnegative and sum to one by Parseval applied to the unit-modulus phase function. This gives a positive operator for any finite set of measured angles and an orientation-insensitive circle clock.
-
-Put $u=2\lambda|\sin(J/2)|$ and use the short-delay constants $A,B$ of the full RH mixture. Averaging the paired-zero cusp gives
+where $J_0$ is the Bessel function. The integer Fourier weights of this correlation are $\mathbb E|J_n(\lambda\Gamma)|^2$ for $n\in\mathbb Z$. They are nonnegative and sum to one by Parseval applied to the unit-modulus phase function. This gives a positive operator for any finite set of measured angles and an orientation-insensitive circle clock. Put $u=2\lambda|\sin(J/2)|$ and use the short-delay constants $A,B$ of the full RH mixture. Averaging the paired-zero cusp gives
 
 $$
 1-K_\lambda(J)=\frac A\pi u\,[\log(1/u)+B+1-\log2]+O\bigl(u^2\log^2(1/u)\bigr).
@@ -450,9 +446,7 @@ $$
 \frac1{12}\sum_R d_R^2=\sin^2(2\theta)\|D\|_{\mathrm F}^2+\frac23\cos^2(2\theta)\|O\|_{\mathrm F}^2.
 $$
 
-Indeed the unrotated leg tensor $uv^\mathsf{T}+vu^\mathsf{T}$ has diagonal entries $(-\sin2\theta,\sin2\theta,0)$ and off-diagonal entry $\cos2\theta$ on the first coordinate pair. Sign averaging eliminates mixed terms. Cycling the three coordinates averages the squared diagonal differences over the trace-zero plane and samples each off-diagonal pair equally.
-
-At $\sin^2(2\theta)=2/5$ the mean squared defect is exactly $(2/5)\|H_0\|_{\mathrm F}^2$. All five anisotropic quadratic components now have the same sensitivity and zero defect on all twelve comparisons forces $H$ to be scalar. This choice maximizes the least squared sensitivity for this orbit because its two coefficients have the fixed weighted mean $2/5$ with multiplicities two and three. At $\theta=0$ the same frame changes miss every diagonal anisotropy. The angular choice of the initial analyzer therefore changes what the finite native orbit can certify.
+Indeed the unrotated leg tensor $uv^\mathsf{T}+vu^\mathsf{T}$ has diagonal entries $(-\sin2\theta,\sin2\theta,0)$ and off-diagonal entry $\cos2\theta$ on the first coordinate pair. Sign averaging eliminates mixed terms. Cycling the three coordinates averages the squared diagonal differences over the trace-zero plane and samples each off-diagonal pair equally. At $\sin^2(2\theta)=2/5$ the mean squared defect is exactly $(2/5)\|H_0\|_{\mathrm F}^2$. All five anisotropic quadratic components now have the same sensitivity and zero defect on all twelve comparisons forces $H$ to be scalar. This choice maximizes the least squared sensitivity for this orbit because its two coefficients have the fixed weighted mean $2/5$ with multiplicities two and three. At $\theta=0$ the same frame changes miss every diagonal anisotropy. The angular choice of the initial analyzer therefore changes what the finite native orbit can certify.
 
 A finite list of calibrated tangent frames can detect every quadratic anisotropy and still miss a smooth endpoint-clock perturbation on the sphere. Allow every basepoint by left translation and all positive acute leg angles, but choose the ordered orthogonal unit body directions $(u,v)$ from any fixed **finite** list. For an acute relative quaternion $g=\bar p q=w+z$, set
 
@@ -749,9 +743,7 @@ $$
 \delta_m=2\sin d\sqrt{1-(k\cdot m)^2}.
 $$
 
-For two body axes separated by the unoriented angle $\beta=\arccos|m_1\cdot m_2|>0$, at least one axis makes an unoriented angle of at least $\beta/2$ with $k$. Therefore $\max_j\delta_{m_j}\geq2\sin d\sin(\beta/2)$. The bisector of the closer pair of signed axes attains equality. In particular the conditioning degrades continuously as the two axes approach the same line.
-
-For the three coordinate axes or the four normalized body diagonals the mean over all measured axes obeys
+For two body axes separated by the unoriented angle $\beta=\arccos|m_1\cdot m_2|>0$, at least one axis makes an unoriented angle of at least $\beta/2$ with $k$. Therefore $\max_j\delta_{m_j}\geq2\sin d\sin(\beta/2)$. The bisector of the closer pair of signed axes attains equality. In particular the conditioning degrades continuously as the two axes approach the same line. For the three coordinate axes or the four normalized body diagonals the mean over all measured axes obeys
 
 $$
 \operatorname{mean}_m\delta_m^2=\tfrac83\sin^2 d.
@@ -851,9 +843,7 @@ $$
 \ \sim\ \frac{A_{\rm P}S^2}{2\pi}\,\frac{H\log H}{k}.
 $$
 
-To see this, the positive zero count with multiplicities is asymptotic to $H\log H/(2\pi)$. The signed truncated second moment is therefore asymptotic to $A_{\rm P}H\log H/\pi$, because $\gamma^2/(a^2+\gamma^2)$ tends to one and the retained probability tends to one. Symmetry makes $F_H$ real. The Taylor estimate for $1-\cos(\gamma S/k)$ has relative error uniformly $O((HS/k)^2)$ in its quadratic term. Consequently $1-F_H(S/k)$ is asymptotic to its second-moment approximation and tends to zero, so taking the logarithm gives the formula.
-
-In particular if $H\log H/k$ tends to zero, the visibility tends to one. If it tends to $\lambda\in(0,\infty)$, the limiting visibility is $\exp[-A_{\rm P}S^2\lambda/(2\pi)]$. If the ratio tends to infinity while $H=o(k)$, the visibility tends to zero. Thus heights of order $k/\log k$ already give a nontrivial crossover for the same geometrically equivalent subdivisions. The spectral preparation and the decision to redraw it independently enter separately into this quantitative prediction.
+To see this, the positive zero count with multiplicities is asymptotic to $H\log H/(2\pi)$. The signed truncated second moment is therefore asymptotic to $A_{\rm P}H\log H/\pi$, because $\gamma^2/(a^2+\gamma^2)$ tends to one and the retained probability tends to one. Symmetry makes $F_H$ real. The Taylor estimate for $1-\cos(\gamma S/k)$ has relative error uniformly $O((HS/k)^2)$ in its quadratic term. Consequently $1-F_H(S/k)$ is asymptotic to its second-moment approximation and tends to zero, so taking the logarithm gives the formula. In particular if $H\log H/k$ tends to zero, the visibility tends to one. If it tends to $\lambda\in(0,\infty)$, the limiting visibility is $\exp[-A_{\rm P}S^2\lambda/(2\pi)]$. If the ratio tends to infinity while $H=o(k)$, the visibility tends to zero. Thus heights of order $k/\log k$ already give a nontrivial crossover for the same geometrically equivalent subdivisions. The spectral preparation and the decision to redraw it independently enter separately into this quantitative prediction.
 
 If the retained ordinate heights grow on the same scale as the number of blocks, the exponent itself resolves the cutoff. For the same centered preparation suppose $H/k\to h$, with $0<h\leq\infty$. Then
 
@@ -948,9 +938,7 @@ $$
 1-\Re F(\delta)\sim \tfrac A2 K\tan a\tan b\,|e|\log(1/|e|).
 $$
 
-The factor $\tan a\tan b$ ties the arithmetic sensitivity to the actual geometry of the two legs.
-
-If the apparatus independently redraws the ordinate for the direct route, at the same right junction its loss is $1-|F(t)|^2$, strictly positive for $t>0$. Indeed $|F(t)|=1$ would put all positive-mass ordinates on one shifted lattice of spacing $2\pi/t$, contradicting the superlinear count of distinct positive ordinates. For shrinking positive right legs $1-|F(t)|^2\sim A t\log(1/t)$, since $\Im F(t)=O(t)$ in this preparation. The two protocols have identical marginal ordinate distributions. Their different right-junction baselines determine whether the measurement can be interpreted as the loss of a geometric equivalence. A finite ordinate approximation with finite variance instead has shuffled loss $\operatorname{Var}(\Gamma)t^2+o(t^2)$.
+The factor $\tan a\tan b$ ties the arithmetic sensitivity to the actual geometry of the two legs. If the apparatus independently redraws the ordinate for the direct route, at the same right junction its loss is $1-|F(t)|^2$, strictly positive for $t>0$. Indeed $|F(t)|=1$ would put all positive-mass ordinates on one shifted lattice of spacing $2\pi/t$, contradicting the superlinear count of distinct positive ordinates. For shrinking positive right legs $1-|F(t)|^2\sim A t\log(1/t)$, since $\Im F(t)=O(t)$ in this preparation. The two protocols have identical marginal ordinate distributions. Their different right-junction baselines determine whether the measurement can be interpreted as the loss of a geometric equivalence. A finite ordinate approximation with finite variance instead has shuffled loss $\operatorname{Var}(\Gamma)t^2+o(t^2)$.
 
 The same ensemble also permits a comparison of signed clocks using two cosine expectations. Let $a,b$ be the durations of two positive arcs at the common speed, with $S=a+b$ and $d=|a-b|$. Given the hidden preparation, the first spin measurement is unbiased and the two signs disagree with probability $\beta$. The direct reading takes $\pm S$ with equal probabilities, and on opposite signs the broken route takes $\pm d$ with equal probabilities. A spectral reading $H$ strictly decreasing on $[0,B]$ gives a criterion for every preparation with $S\le B$. The expected broken-minus-direct difference is $\mathbb E[\beta(H(d)-H(S))]$, which vanishes exactly when the signs agree almost surely. Using only the first positive ordinate $g=\gamma_1$ and $H(x)=\cos(gx)$ gives a maximum budget $\pi/g\approx0.222261$.
 
