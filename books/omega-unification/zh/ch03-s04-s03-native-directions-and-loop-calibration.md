@@ -471,6 +471,52 @@ $$
 
 每段弧长 $\ell=2\arctan t$，首尾弧长 $d=\arccos(a^2)$。令有理数 $t$ 从正侧趋零，四元数坐标保持有理，直角始终精确。两段用时与直达用时在对数钟 $-K\log(\text{重叠量})$ 下完全相等，在共同恒速钟下的比 $2\ell/d$ 趋于 $\sqrt2$。取 $t=1/2$ 得 $q=(4+2i+2j+k)/5$、$a=b=3/5$、$c=9/25$，三个可区分的端点给出手算检验。这里同时检验了门轴和态路径的正交性，并指定了观察弧段的时钟。
 
+<a id="ou-native-corner-interior-return"></a>
+
+**到达之前，哪两个原生门读数能区分这两条路径？**
+
+`MODEL` 对上述 $q_t$ 族，两路使用同一对数钟。在两次独立试验中制备同一钟时的中间旋子。分别用卦址 $(L,R)$、$(R,L)$ 读实内积 $C_{LR}(q)=\langle q,u_Lq\bar u_R\rangle_{\mathbb R^4}$，其中 $L=(+,+,+)$、$R=(+,+,-)$。探测施加在中间态的副本上，比较的钟时取自原路径。实内积在 $q\mapsto-q$ 下不变，门提升的符号需预先标定。[§38.18.3 的双侧旋子门约定](https://github.com/the-omega-institute/trureturing-books/blob/b1cca0159ae799efc499b2e98d7ad55be6c1bb6e/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
+
+`ARGUED` 设 $q=w+xi+yj+zk$。四元数乘法给出
+$$
+ C_{LR}-C_{RL}=2w(x-y),\qquad C_{LR}+C_{RL}=w^2+(x+y)^2-z^2 .
+$$
+直达弧整程都在 $x=y$ 上。折线路径的每条开弧上均有 $w>0$、$x-y>0$，因为最短大圆弧上的点是该段两个端点旋子的正系数线性组合。转角处 $x-y=2t/(1+t^2)$。因此有符号读数之差在共同端点和整条直达弧上为零，在折线路径的每个内点均为正，反向走过这些点时也成立。每段钟时在内部作任意严格递增插值，结论仍成立。在共同总用时的一半，折线刚到转角，差值为 $4t/(1+t^2)^2$。若仪器只读实内积的平方，转角处的平方差仍为 $4t(1-t^2)/(1+t^2)^3$。随着精确直角两腿一同缩小，两种差值都趋于零。
+
+`CERT` 取 $t=1/2$，转角处两个实回返值为 $47/50,-17/50$，差为 $32/25$，平方差为 $96/125$。若仅保留有符号的差，每个原始读数可有任意不超过 $\delta$ 的绝对误差，则半时刻两种路径的差值区间互不相交当且仅当 $\delta<8/25$。
+
+在这些有符号门读数的仿射组合中，若要求它对该族的**每条**直达弧整程为零且在转角有信号，就至少需要两个卦址。若一个地址对该族取常数，它在 $x=y$ 的整个单位球面上也必须恒定，因为直达弧扫过其开集 $0<z/w=t^2<1$、$-t<x/w=y/w<t$，而读数是二次型。对任意符号三元组 $\ell,r$，将 $r$ 视为纯虚向量，单位旋子满足 $4C_{\ell r}(q)=1+\ell\cdot(qr\bar q)$。比较 $q=1$ 与 $q=k$ 就要求 $\ell_1r_1+\ell_2r_2=0$。再与 $q=(i+j)/\sqrt2$ 比较，又须 $\ell_1r_2+\ell_2r_1=2\ell_3r_3$。前一式使后一式左边的两项异号。故对整族采用共同基线的固定线性读出，两址已经最少。
+
+<a id="ou-native-corner-shutter"></a>
+
+**有限曝光能保留多少转角信号？** `MODEL` 使用上文两种卦址，两次制备的副本共用同一开、关时刻，仪器在实际曝光区间内均匀平均有符号差值 $R=2w(x-y)$。记半角参数为 $t$，每腿弧长为 $\ell=2\arctan t$，总用时为 $T=-2K\log\cos\ell$。将曝光区间写成 $T[1/2-a,1/2+b]$。取名义窗口 $[T/4,3T/4]$，开、关时刻各有不超过 $T/8$ 的独立可变误差，则 $a,b\in[1/8,3/8]$。直达路线在每个这样的窗口中均值都是零。若两卦址使用各自的快门，还须另行控制同步误差。
+
+`ARGUED` 只规定每腿用时，即使固定 $t>0$ 并把转角包含在窗口内，折线均值的**下确界仍为零**。以 $v\in[0,1]$ 表示每腿内已过时间的比例。让第一腿走过的角度比例取 $v^n$，第二腿取 $1-(1-v)^n$。两者均严格递增，正信号却会集中到转角附近。其余时刻的旋子分别趋于首末端点，$R$ 趋于零。由有界收敛即可取曝光均值的极限，每次具体运行的均值仍为正。
+
+若段内钟律已标定，记走过的角度为 $h=f(v)\ell$。大圆插值中首末旋子的系数为 $p=\sin(\ell-h)/\sin\ell$、$q=\sin h/\sin\ell$。各顶点有同一标量坐标 $1/(1+t^2)$，转角处的坐标差 $x-y$ 为 $2t/(1+t^2)$。第一腿满足 $R/(4t)=q(p+q)/(1+t^2)^2=f(v)+O(t^2)$，对 $v$ 一致。第二腿把分子中的 $q$ 换成 $p$，得到 $1-f(v)+O(t^2)$。
+
+在已分配的每腿用时内匀角速行走时，$f(v)=v$，曝光均值除以 $4t$ 后的首项为 $1-(a^2+b^2)/(a+b)$，在 $a=b=3/8$ 处取最小值 $5/8$。若在**每腿的起点**重置计时律 $-K\log\cos h$，则 $\cos h=(\cos\ell)^v$。代入 $-\log\cos h=(h^2/2)(1+O(\ell^2))$，得到 $f(v)=\sqrt v(1+O(t^2))$，直到 $v=0$ 也一致。积分给出的首项系数为
+$$
+ \frac{1-(1-2a)^{3/2}+3b-2\sqrt2\,b^{3/2}}{3(a+b)} .
+$$
+分子对每个变量分别为凹函数。固定另一变量，用凹性可知，该分子与正仿射分母的比值至少等于两个端点比值中较小者。逐一代入矩形四角，最小值为 $17/12-\sqrt3/2$，在 $(a,b)=(1/8,3/8)$ 处取得。两种标定下，最坏的曝光均值都是 $4t$ 乘各自的最小值再加 $O(t^3)$。这两种角度行程都保持上述分段对数钟预算。S 弧实验所用的平面匀弧长速度另行规定了物理钟。[§38.18.2 的 S 弧时钟](https://github.com/the-omega-institute/trureturing-books/blob/b1cca0159ae799efc499b2e98d7ad55be6c1bb6e/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+**物理宽度固定**的快门给出另一个阶。取以 $T/2$ 为名义中心、物理宽度为 $W>0$ 的窗口，开、关时刻各自最多偏移 $e<W/2$。出发前和到达后，旋子停在对应端点。所有允许窗口都覆盖整段行程的充要条件是 $T\le W-2e$，充分小的 $t$ 满足该式。此时，即便开窗时刻不同，只要实际宽度相同，直达弧差值仍抵消，因为两卦址在直达弧上逐点读值相同，两个停驻端点的共同读值也相等。对两种已标定的钟律，全行程的均值都是 $2t+O(t^3)$，因为两段的首项轮廓 $f(v)$ 与 $1-f(v)$ 的积分之和为一。总用时为 $T=4Kt^2+O(t^6)$，窗口最长时得到最小均值 $8Kt^3/(W+2e)+O(t^5)$。
+
+<a id="ou-native-right-trace-distance"></a>
+
+**允许重新对时以后，两条路径之间还隔着多远？** `MODEL` 在共同标架中记录整条旋子轨迹和先后顺序，允许两次行程从头到尾作任意连续、单调的时刻配对。先取配对各点的最大角距离，再在所有配对中取下确界，就得到 Fréchet 距离。Hausdorff 距离只看各自经过的点集。这两种观测都用到了行程中的空间读数。[原生旋子的直角转弯](#ou-native-halfturn-spinor-corner)
+
+`ARGUED` 将起点、转角与终点旋子依次记为 $A,B,C$。容许两个锐角弧长不同，令 $a=A\cdot B$、$b=B\cdot C$ 都在 $(0,1)$，直角关系给出 $A\cdot C=ab$。折线与直达弧的两种距离都等于转角 $B$ 至直达弧的球面高度 $h$，其中
+$$
+\sin^2 h=\frac{(1-a^2)(1-b^2)}{1-a^2b^2},\qquad 0<h<\frac{\pi}{2}.
+$$
+将 $B$ 正交投影到 $A,C$ 张成的平面，得到 $\big[a(1-b^2)A+b(1-a^2)C\big]/(1-a^2b^2)$。两系数均为正，归一化就得到直达弧内部距 $B$ 最近的点。用一减去投影范数的平方即得上式。任何配对经过转角时，角距离都至少为 $h$。
+
+对折线上的每一点作同样的平面投影并归一化。在第一腿上距 $A$ 的角度为 $u$ 时，垂直于平面的分量范数为 $\sin h\,\sin u/\sin(\arccos a)$，一直增至转角。在第二腿上从 $C$ 逆行，把 $a$ 换为 $b$ 即得同式。投影方向依序扫过直达弧。第一腿的球面插值中，$B$ 与 $A$ 的系数之比是 $\sin u/\sin(\arccos a-u)$，从零增至无穷。投影把 $B$ 送到垂足方向的正倍数，保留该顺序，第二腿接着扫完余弧。这一配对达到上界 $h$，也覆盖两个完整点集。由顶点间的正内积和弧上插值，两条轨迹上任取一对点的内积均为正，因而将旋子的两种符号视为同一点时，两个距离仍是 $h$。
+
+对原生等腿族 $\ell=2\arctan t$，有 $\tan h=\tan\ell/\sqrt2$。于是 $h=\sqrt2\,t+O(t^3)$，在 $t=1/2$ 时 $\sin^2 h=8/17$。若仪器报告的连续轨迹与真实轨迹之间的 Fréchet 距离至多为 $e$，产生歧义的最小半径恰为 $h/2$。半径更小时，三角不等式保证可辨。达到临界值时，将最优配对的每对点取短弧中点，就得到一条距两路均不超过 $h/2$ 的连续报告，其首末点还可保持精确。这个半径允许自由单调对时，保留原时间戳的仪器另有配对条件。
+
 **计时漂移能掩盖多短的弧？（模型内手工推导，ARGUED。）** 以上述等腿直角为例，把每腿的弧长记作 $u$。从 $0$ 连续扫到 $A<\pi/2$，直达弧长为 $2\arcsin(\sin u/\sqrt2)$。令 $x(u)=2u-2\arcsin(\sin u/\sqrt2)$。角度钟每弧度耗时 $\alpha>0$，无漂移时两路相差 $\alpha x(u)$。对数钟的两路用时相等。现在只读时差的绝对值，每类钟容许一个任意固定偏置及一个随 $u$ 变化的时差误差，每弧度的漂移至多为 $\kappa$。假定可用时段容得下这些误差曲线。
 
 两类钟在整个扫描上的最小一致距离为 $D=\tfrac14\int_0^A(\alpha x'(u)-2\kappa)_+\,du$，其中一致距离取两条绝对时差曲线的最大差。因 $x'$ 单调增加，可把正的积分贡献平分成前后两段。取该贡献开始处、平分处和终点三次读数，其中两个角度钟的有符号时差必同号（容许零），两点间的增量给出下界 $D$。把可用漂移均分到斜率未达阈值的部分，在超阈值部分用尽两边漂移，再以平分处为折点调整固定偏置，恰能达到此界。临界值 $\kappa=\alpha(2-\sqrt2)/2$ 恰好消去线性项，余下 $D=\alpha\sqrt2 A^3/48+O(\alpha A^5)$。若每个绝对时差读数的误差独立受界，保证分辨需要严格小于 $D/2$。
@@ -939,6 +985,6 @@ $$
 
 接续阅读[球面时钟定律](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-positive-right-clock)。
 
-- <a id="ou-labeled-gate-spinor-readout"></a>[带标签卦门的旋子读出](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
-- <a id="ou-three-common-calibrations"></a>[用三个标定标架恢复平方读数中的旋转](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-three-common-calibrations)
-- <a id="ou-three-common-frames-near-identity"></a>[恒等旋转附近的误差放大](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-three-common-frames-near-identity)
+- <a id="ou-labeled-gate-spinor-readout"></a>[带标签卦门的旋子读出](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
+- <a id="ou-three-common-calibrations"></a>[用三个标定标架恢复平方读数中的旋转](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-three-common-calibrations)
+- <a id="ou-three-common-frames-near-identity"></a>[恒等旋转附近的误差放大](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-common-frames-near-identity)
