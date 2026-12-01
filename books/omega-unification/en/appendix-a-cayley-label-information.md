@@ -1,0 +1,85 @@
+# Minimum mutual information for finite Cayley labels
+
+A direct run draws a signed angle $\theta_i$ with its Li weight. Condition on the chosen conjugate pairs of zeros and let $w_i$ be the resulting normalized probabilities. Both legs use these same probabilities. The first takes angle $\theta_I/2$ and the second $\theta_J/2$. The instrument observes their sum. Given a total variation error budget $\varepsilon\in[0,1]$, how much mutual information must the two label choices retain? Logarithms are natural and information is measured in nats. [The Cayley phase experiments in Chapter 3](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-calibration-ou-right-spectral-orientations)
+
+## One conjugate pair {#ou-cayley-two-label-information}
+
+`ARGUED` The two signs are equally likely. Opposite signs produce a sum of zero, and matching signs reproduce the direct angle. Write $d$ for the probability of a mismatch. The uniform marginals force both diagonal cells in the joint law to have mass $(1-d)/2$ and both off-diagonal cells to have mass $d/2$. The total variation distance between the sum and direct laws is exactly $d$. The minimum mutual information at budget $\varepsilon$ is therefore $M(\varepsilon)=\log2-h(\min\{\varepsilon,1/2\})$, where $h(t)=-t\log t-(1-t)\log(1-t)$ and $0\log0=0$. Draw the first sign and flip it with probability $\min\{\varepsilon,1/2\}$ to attain the minimum.
+
+## The first two conjugate pairs {#ou-cayley-four-label-information}
+
+`MODEL` Let $a>b$ be the positive Cayley angles for the first two positive ordinates $\gamma_1,\gamma_2$, with angle $2\arctan(1/(2\gamma))$. In the order $a,-a,b,-b$, the two simple conjugate pairs have conditional Li weights $w=(p,p,q,q)$, where $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$ and $2p+2q=1$. The tabulated ordinates $\gamma_1\approx14.13472514$ and $\gamma_2\approx21.02203964$ give $a\approx0.07071826$, $b\approx0.04756016$ radians, $p\approx0.34425780$ and $q\approx0.15574220$. [LMFDB table of zeros](https://www.lmfdb.org/zeros/zeta/)
+
+The midpoints of distinct labels belong to $0,\pm(a-b)/2,\pm(a+b)/2$. Since $b<a<2b$, their smallest distance to the set of direct angles is $g=(a-b)/2\approx0.01157905$ radians. Let the instrument return one bit indicating whether the measured sum has circular distance greater than $g/2$ from the direct set. An absolute readout error strictly below $g/2\approx0.00578953$ radians makes this bit exactly the indicator of $I\ne J$. Write $d$ for its probability. The mass retained at each direct angle $\theta_i$ is the diagonal joint probability $\pi_{ii}\le w_i$. The missing mass $d$ all moves outside the direct set, so the total variation distance between the true sum and direct laws is also $d$.
+
+`ARGUED` The following curve gives the minimum mutual information at each allowed mismatch rate. For $0<z\le1$ let $r=p/q$, take the positive root $x$ below, and choose $s,t>0$ by
+
+$$
+(1+z)x^2+2z(1-r)x-r(1+z)=0,\qquad
+t^2=\frac{q}{1+z+2zx},\qquad s=xt.
+$$
+
+Set $u=(s,s,t,t)$. Form a table $\pi_z$ with diagonal masses $u_i^2$ and off-diagonal masses $zu_i u_j$. Its two types of row sum to $(1+z)s^2+2zst=p$ and $(1+z)t^2+2zst=q$, and the column sums agree. Its mismatch probability $d_z$ and the minimum mutual information $M_z$ at that budget are
+
+$$
+d_z=1-2(s^2+t^2),\qquad
+M_z=2\sum_i w_i\log(u_i/w_i)+d_z\log z .
+$$
+
+Take any table $\pi$ with the prescribed marginals, mismatch probability $d$ and mutual information $I(\pi)$. Substitution into the relative entropy gives $I(\pi)-M_z=D(\pi\Vert\pi_z)+(d-d_z)\log z$. For $d\le d_z$ the right-hand side is nonnegative and $\pi_z$ attains equality. As $z$ ranges from zero to one, $d_z$ extends continuously from zero to the independent mismatch probability $1-2(p^2+q^2)\approx0.71446187$, covering every budget in between. At zero error both labels must agree, giving mutual information $-\sum_i w_i\log w_i\approx1.31343040$. At or above the independent mismatch probability, independent draws attain zero mutual information. For example, $z=0.1$ gives a mismatch budget of about $0.21858700$ and a minimum of about $0.56116317$ nats. These values use the four specified labels and their conditional weights.
+
+## How much mismatch can marginal calibration error conceal? {#ou-cayley-four-label-calibration}
+
+`MODEL` Keep the first two conjugate pairs. Both actual half-angles $X,Y$ take values in $\{A,-A,B,-B\}$, where $A=a/2$ and $B=b/2$. Allow the two preparations to deviate separately from the nominal Li weights $w$. The nominal direct cosine is $S_0=2p\cos(2A)+2q\cos(2B)$. Write $\Delta_0=\mathbb E\cos(X+Y)-S_0$ for the difference between the measured mean cosine of the sum and this reference. A reading of $\Delta_0=0$ can conceal a mismatch.
+
+`ARGUED` Set $D=A-B$, $G=\cos(2B)-\cos(2A)$ and $K=\cos(A+B)(1-\cos D)$. If each marginal has total variation distance at most $\varepsilon$ from $w$, use $e=\min(2q,\varepsilon)$. For a first Wasserstein distance at most $\tau$ measured in circular arc length, use $e=\min(2q,\tau/D)$. Each calibration gives the bound
+
+$$
+\Pr(X\ne Y)\le\min\left\{1,\frac{\Delta_0+Ge}{K}\right\}.
+$$
+
+Each unit of mass transferred from the inner pair $\{\pm B\}$ to the outer pair $\{\pm A\}$ lowers the direct cosine by $G$ and must travel angular distance at least $D$. The mean direct cosine under either actual marginal is therefore at least $S_0-Ge$. For each pair of half-angles, $\cos(X+Y)-[\cos(2X)+\cos(2Y)]/2=\cos(X+Y)[1-\cos(X-Y)]$. This is zero on a match. For distinct labels the four possible costs are $1-\cos(2A)$, $1-\cos(2B)$, $K$ for inner and outer angles of the same sign, and $\cos D[1-\cos(A+B)]$ for inner and outer angles of opposite signs. The first two pairs have $0<D<2B$ and $2A<\pi/2$, making $K$ the smallest cost. Averaging over the joint law gives the bound.
+
+The bound is attainable in the following range. In both marginals move mass $e/2$ from $+B$ to $+A$ and from $-B$ to $-A$. The new weights are $(p+e/2,p+e/2,q-e/2,q-e/2)$. Start with perfectly matched labels. From each of the four diagonal cells move $d/4$ to the same row's cell pairing inner and outer angles of matching sign. For $0\le d\le4\min(p+e/2,q-e/2)$ this preserves both marginals and gives $\Delta_0=Kd-Ge$. For example, at total variation tolerance $0.1\%$, take $e=0.001$ and $d=Ge/K$. The nominal cosine gap vanishes exactly with about $2.0453\%$ of labels mismatched. This is also the largest mismatch possible at zero gap and this tolerance. The transport distance of each marginal in the construction is $eD\approx0.0000115791$ radians. The calculation assumes the four half-angle positions are known and calibration error affects their probabilities.
+
+### Which label came first? {#ou-cayley-ordered-gain}
+
+`ARGUED` At equal gain, exchanging $X,Y$ preserves the sum. Even both marginals and the full distribution of the sum can conceal dependence. Start with the independent joint table and choose three distinct labels. Add a small positive mass to each of the three cells on a directed cycle and subtract the same mass from each reverse cell. Every row sum, column sum and unordered pair total stays fixed, yet the joint table now differs from the independent one. This construction applies to the four labels above, all of positive probability.
+
+`MODEL` If the second stage admits a separately adjustable phase gain, read $X+tY$ with $0\le t\le1$. This requires an additional calibration. For the four principal half-angles $X,Y\in\{-A,-B,B,A\}$ of the first two pairs of zeros, put $D=A-B$. Gain $t=1/2$ gives all $16$ distinct ordered readings. Their smallest gap is exactly $D/2$, the greatest attainable over the allowed gains. An absolute angular error strictly below $D/4\approx0.00289476$ radians per record therefore permits decoding both successive labels. Repeated trials can then estimate the entire joint probability table.
+
+`ARGUED` Fixing $X$ and taking $Y=A,B$ bounds the smallest gap by $tD$. Exchanging $(A,B)$ with $(B,A)$ also bounds it by $(1-t)D$. The smaller upper bound reaches $D/2$ only at $t=1/2$. To see attainment, order the readings of $2X+Y$ by their coefficients. They form four groups with base terms $-3B,-B,B,3B$. The respective multiples of $D$ added in each group are $\{-3,-2,-1,0\}$, $\{-2,-1,0,1\}$, $\{-1,0,1,2\}$ and $\{0,1,2,3\}$. Within a group the spacing is $D$. Between successive groups it is $2B-2D$. The first two half-angles satisfy $2B>3D$, so division by $2$ gives the claimed gap. At the midpoint of two nearest readings, either label pair incurs exactly $D/4$ error.
+
+`ARGUED` Which labels fit a record when the gain itself has calibration error? Suppose the nominal gain is $t$ and the actual value can lie anywhere in $[t-\kappa,t+\kappa]\subset[0,1]$, with that value absent from the record. Each ordered label $(X,Y)$ gives an interval centered at $X+tY$ with half-width $\kappa|Y|+\epsilon$, where $\epsilon$ bounds the absolute angular readout error. For the first two conjugate pairs, a nominal gain guaranteeing recovery of every ordered label exists precisely when
+
+$$
+2\epsilon+(A+B)\kappa<D/2 .
+$$
+
+Choosing $t=1/2$ attains this bound. For an absolute gain error at most $0.01$, the angular error must stay strictly below about $0.00259907$ radians. Even at zero angular error, a gain uncertainty reaching approximately $0.09789658$ permits a common record.
+
+Hold the first label fixed and compare second labels $A,B$. Their centers are $tD$ apart and the interval half-widths sum to $(A+B)\kappa+2\epsilon$. Exchanging $(A,B)$ and $(B,A)$ gives the same sum of half-widths with center separation $(1-t)D$. This proves necessity. For sufficiency take $t=1/2$. In the groups above, every pair of centers separated by $D/2$ has second labels of respective magnitudes $A$ and $B$. All other pairs are at least $D$ apart, since the first two pairs of zeros satisfy $B>2D$. Their combined half-width is at most $2A\kappa+2\epsilon$, which is strictly below $D$ using $\kappa\le1/2$ and $A-B=D$. At equality in the threshold, two nearest closed intervals touch, and their two ordered label pairs fit the same reading.
+
+### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
+
+`ARGUED` Let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:
+
+$$
+\left\{\frac{x'-x}{y-y'}: x,x',y,y'\in S,\ y\ne y'\right\}\cap(0,1).
+$$
+
+The set is countable because equality of two distinct readings forces the indicated ratio. It is also dense. For positive half-angles $u,v$ set $t=u/v$. Both $(u,-v)$ and $(-u,v)$ then give $0$. For any target gain $t_0\in(0,1)$, choose zeros near heights $T$ and $T/t_0$ tending to infinity, with the ratio of each chosen ordinate to its target height tending to $1$. The Riemann–von Mangoldt counting asymptotic permits these choices. For every fixed $\delta>0$ there is a zero between $T$ and $(1+\delta)T$ for all sufficiently large $T$. Since $\arctan(1/(2\gamma))\sim1/(2\gamma)$, the ratio of the smaller to the larger half-angle approaches $t_0$. Every gain interval of positive width thus contains a gain with an actual collision.
+
+Fix an exact gain outside this exceptional set. The reading of any specified ordered pair of nonzero half-angles has positive distance from all competing readings. The pair is isolated in the compact set $S^2$. Removing it leaves a compact set, whose image under the continuous injective reading map is compact and excludes the target reading. For finitely many specified pairs of nonzero labels one can take the minimum of their individual gaps. Across the full spectrum that margin falls to zero. Fix $X$ and take two distinct values of $Y$ simultaneously tending to zero. The labels here identify distinct signed ordinates. Multiplicity at the same ordinate is included in its weight.
+
+`ARGUED` Which explicit gain keeps the ordered readings of the first two conjugate pairs distinguishable in the full spectrum? In the half-angle calibration above put $a_n=\arctan(1/(2\gamma_n))$, numbering positive ordinates in increasing order and assigning signed labels $\pm a_n$. Write $a=a_1,\ b=a_2,\ d=b-a_3$. For $0.060\le g\le0.061$ the least angular distance from any of the $16$ targets $X+gY$, with $X,Y\in\{\pm a,\pm b\}$, to a different ordered label pair anywhere in the spectrum is
+
+$$
+D(g)=\min\{gd,\ d-g(a+b)\}.
+$$
+
+All phase differences have magnitude below $\pi$. With the first label fixed, the smallest second-slot gap occurs between $b,a_3$. If the first label changes, simultaneous sign reversal lets us take its target value positive. Apart from $b\to a_3$, the first slot changes by at least $\min(a-b,b-a_4)$. The second slot can compensate by at most $2ga$, leaving more than $0.003$. For $b\to a_3$, moving the second slot from $-a$ to $a$ leaves an absolute difference $2ga-d>0.00045$. All other changes can compensate by at most $g(a+b)$, attained by $(b,-a)$ and $(a_3,b)$. Keeping the first slot at $a$ and moving the second slot from $b$ to $a_3$ attains $gd$.
+
+`CERT` Enclose the first four tabulated ordinates $14.134725142,21.022039639,25.010857580,30.424876126$ with half-width $0.000000003$ and apply the alternating arctangent series at each endpoint. For $g=0.0602476$ this gives $D(g)>0.0002284241$ radians. Angular error below $0.00011421205$ therefore permits nearest-signature identification of all $16$ targets against the full spectrum. Labels distinguish signed ordinate values. [Tabulated zero heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+Within the stated gain interval the greatest margin occurs at $g=d/(a+b+d)$. The finite-label setting $g=1/2$ has a different limit. Target $(X,-X)$ reads $X/2$, and the readings of $(a_n,X)$ tend to the same value as $n$ increases. These four targets have zero isolation margin in the full spectrum.
