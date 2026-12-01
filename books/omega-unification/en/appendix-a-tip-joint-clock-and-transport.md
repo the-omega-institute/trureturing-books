@@ -563,3 +563,37 @@ $$
 $$
 
 Both distances to the identity are $O(\gamma^{-3})$ for this compilation. The error in the trace deficit is therefore at most a small constant times $\gamma^{-6}$, as required. The operator uses the same pure-factor spectral-gap construction as the oriented coordinate comparison.
+
+## A native reference rotation recovers third-order trace sensitivity {#ou-body-intrinsic-tip-calibrated-trace}
+
+Let $R$ be the relative actual transport at the axial zero. Use the oriented tangent coordinates of the cubic area computation to choose the Hurwitz reference $U$, a rotation of angle $2\pi/3$ about the axis $u=(1,1,-1)/\sqrt3$. At waist normal $i$, identify a tangent vector with the pure imaginary quaternion $Y$ by writing the ambient vector as $iY$. The native pair $(ih\bar i,h)$ for $h=(1+i+j-k)/2$ fixes the normal and acts on $Y$ by $Y\mapsto hY\bar h$. Both factors are native half-units. An unknown change of laboratory frame conjugates $R$ and $U$ by the same orthogonal matrix. The trace contrast
+
+$$
+M_U(R)=\operatorname{tr}(U^\mathsf T R)-\operatorname{tr}(UR)
+$$
+
+is invariant under this common change and has the expansion $M_U(R)=-\epsilon^3+o(\epsilon^3)$.
+
+For an axis $n$ and angle $\vartheta$ of $R$, write its skew vector as $v=\sin(\vartheta)n$. The skew part of the reference has vector $\sin(2\pi/3)u$. In the trace, the symmetric part of $R$ cancels on subtraction, and the product of cross-product matrices has trace $-2u\cdot v$. Consequently $M_U(R)=4\sin(2\pi/3)u\cdot v$. At the axial zero the vector is $v=\epsilon^3(-1/4,0,1/4)+o(\epsilon^3)$, giving the stated coefficient.
+
+The two trace reports can each have additive error at most $\eta$. The sign is guaranteed when $2\eta<|M_U(R)|$, and the reports can coincide at equality. The reference and its inverse are exact native waist rotations, with signed permutation matrices in the registered tangent coordinates. If a compiled word $W$ has $n$ native and $m$ connector letters, its contrast $M_U(W)$ lies in $(4^n25^m)^{-1}\mathbb Z$. Retaining relative accuracy at most one half on this nonzero contrast forces a denominator of order at least $\gamma^3$. The upper bound follows by approximating $R$ to a sufficiently small constant times $\gamma^{-3}$ in operator norm, which uses $O(\log\gamma)$ letters. The two traces then approximate their difference to order $\gamma^{-3}$. With a common integral probe amplitude $H$, the contrast lies in $H^{-1}\mathbb Z$, giving an integer squared norm lower bound of $\Omega(\gamma^6)$. The required reference is specified relative to the two routes and is carried with them under the unknown laboratory rotation.
+
+## Four native trace references give direction-independent sensitivity {#ou-body-intrinsic-tip-native-trace-frame}
+
+Let $u_1,\ldots,u_4$ be the four unit cube diagonals whose three coordinate signs have product $-1$. Use the native rotations $U_j$ of angle $2\pi/3$ about these axes. For any relative tangent rotation $R$ with skew vector $v$, the contrasts $M_j=\operatorname{tr}(U_j^\mathsf T R)-\operatorname{tr}(U_jR)$ satisfy
+
+$$
+M_j=2\sqrt3\,u_j\cdot v,\qquad
+\sum_{j=1}^4 M_j^2=16\|v\|^2,\qquad
+v=\frac{\sqrt3}{8}\sum_{j=1}^4M_j u_j .
+$$
+
+The four axes have zero sum and satisfy $\sum_j u_ju_j^\mathsf T=4I/3$. The squared sum of their contrasts therefore recovers the skew norm even when the signs of individual contrasts are omitted. The vector reconstruction uses those signs and transforms with the references under any common unknown frame change.
+
+When the four contrast errors have magnitude at most $\eta$, the exact zero skew vector and an unknown vector of specified norm $r$ can be distinguished uniformly if and only if $\eta<r$. Indeed the frame identity gives $\max_j|M_j|\ge2r$, attained when $v$ lies along any coordinate axis. The report boxes for the zero and nonzero hypotheses intersect exactly when all corresponding coordinate differences are at most $2\eta$. Thus $r=\Theta(\epsilon^3)$ at the axial zero gives the oriented third-order precision without having to align one reference to the nonzero component.
+
+Three of the four diagonals are enough to reconstruct the vector, with singular values $4,4,2$ for their contrast map. Their matrix of pairwise inner products has diagonal one and off-diagonal $-1/3$. No three native half-factor directions can give an isotropic positive weighted sum of the three squared contrasts. An isotropic sum of three rank-one terms in dimension three would make the three weighted columns orthogonal after a common rescaling, while distinct cube-diagonal axes are never orthogonal. The four-reference formula realizes this isotropy with exact native rotations.
+
+There is also a sharp cost to dropping the fourth reference when each contrast has its own error bound. Let $A$ be the contrast matrix with any three of the four rows. Then $AA^\mathsf T=16I-4\mathbf 1\mathbf 1^\mathsf T$, and $\|A^{-1}m\|^2=(\|m\|^2+(\sum_i m_i)^2)/16$. On the report cube $\|m\|_\infty\le1$, this expression has maximum $3/4$, attained when all three coordinates are one. Hence $\min_{\|v\|=r}\|Av\|_\infty=2r/\sqrt3$. The sharp three-reference distinction condition is accordingly $\eta<r/\sqrt3$, compared with $\eta<r$ for four. Replacing a diagonal representative by its negative only changes the corresponding report sign.
+
+The reconstruction formulas also give the exact minimax Euclidean error for an unrestricted vector with deterministic contrast errors. With four references, apply the transpose contrast matrix divided by $16$ to the reports. Its operator norm is $1/4$, and the four-dimensional error has Euclidean norm at most $2\eta$. This achieves error at most $\eta/2$. Two opposite coordinate-axis vectors of norm $\eta/2$ have the same admissible report zero, giving the matching lower bound. With three references, inverse reconstruction and the corresponding report cube instead give the sharp error $\sqrt3\eta/2$. The lower bound uses the opposites of the inverse image of the corner with all report errors equal to $\eta$. These two errors also hold on any fixed ball of skew vectors once $\eta$ is small enough for the lower-bound pairs to lie in that ball.
