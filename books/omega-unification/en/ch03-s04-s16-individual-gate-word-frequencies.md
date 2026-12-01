@@ -503,6 +503,27 @@ $$
 
 For a binary channel $Q$ with private randomness, independently sample a label at each input word according to its row probabilities. This realizes $Q$ as a mixture of deterministic tables. Let $w$ be its mass outside $\{\pm P\}$. Bayes accuracy is convex in the channel, and exchanging the two parity labels preserves accuracy. Hence $A_Z(P)-A_Z(Q)\ge w(\Delta_H-2\epsilon)$. If a row is randomized, fix positive-probability labels on the other rows. The resulting two positive-weight tables differ only at that row, so at most one is a parity table. Thus $w>0$ and the loss is strict under the stated calibration.
 
+`ARGUED` For the six primes at a common height offset $0<s\le s_N$ and depth $d\ge2$, flipping parity at the single corner word $v=(0,\ldots,0)$ gives a matching upper bound. Call this table $f_v$. Then $g=f_vP=\mathbf1-2e_v$, where $e_v$ is the corner indicator. Since $(B-D)\mathbf1=0$, only the corner diagonal entry contributes to the quadratic form above. The corner bin has one neighbor on each axis, so $B_p(0,0)=1-\beta_p/2$ and $D_p(0,0)=1-\beta_p$. With $F(t)=\prod_p(1-t\beta_p)$, the accuracy gap is
+
+$$
+G:=A_H(P)-A_H(f_v)=\frac{F(1/2)-F(1)}{N^6}
+\le\frac{\sum_p\beta_p}{2N^6}\le\frac{3\beta_{13}}{N^6}.
+$$
+
+Replacing the factors one at a time decreases the product by at most $\beta_p/2$ per factor. Together with the lower bound in the finite-window criterion above, this gives $\beta_{13}/(20000N^6)<\Delta_H\le G$. Thus the least deterministic gap has order $\beta_{13}/N^6$ throughout the interval, including $s=s_N$.
+
+At the same offset, let $A$ consist of the Haar-positive triples with $U=v$, exactly one shifted word equal to $v$, and an odd number of coordinates differing between the shifted words. On axis $p$ the source bin $0$ has mass $1/N$. Only the forward reading moves to the neighbor at one end of the source arc, and only the backward reading moves at the other. Each interval has length $\lambda_p s=\beta_p/(4N)$. The remaining mass $(1-\beta_p/2)/N$ keeps both readings in bin $0$. Fix which endpoint equals $v$. Add the oriented move mass to the hold mass on each axis and multiply. Subtracting the product formed with minus signs counts each odd subset twice. Including both endpoint orientations therefore gives
+
+$$
+\Pr_H(A)=\frac{F(1/4)-F(3/4)}{N^6}>G .
+$$
+
+Each $\beta_p$ is positive and each factor of $F$ stays positive on $[0,1]$, so differentiating the product gives $F''>0$. The decrease on $[1/4,3/4]$ is strictly greater than on the equally long interval $[1/2,1]$.
+
+Take $w=(1,1,0,0,0,0)$. The triple $(v,v,w)$ and its swap $(v,w,v)$ both have positive Haar mass, the product of two prescribed move masses and four hold masses. Remove $0<\delta<\Pr_H(A)$ proportionally from $A$ and add $\delta/2$ to each of these two triples. This preserves swap symmetry, the source-word marginal and the entire Haar support. The removed and added masses are disjoint, so the total variation distance is exactly $\delta$. By the equal-prior forward-word decision rule, the accuracy advantage is half the expected difference of the two cut indicators. Only $P$ separates the endpoints on $A$, giving a payoff difference of $+1/2$. Only $f_v$ separates them on the destination pair, giving $-1/2$. The advantage of parity becomes $G-\delta$, giving a tie at $\delta=G$ and a win for $f_v$ whenever $G<\delta<\Pr_H(A)$. [Forward-word decision rule](#ou-poisson-word-forward-two-label-spectrum)
+
+This synthetic triple law fixes the order of the error that joint total variation alone can tolerate while guaranteeing unique parity up to relabeling. For actual zero windows the preceding RH-based calibration still gives uniqueness whenever $\epsilon<\beta_{13}/(40000N^6)$. A guarantee at errors of larger order would require additional arithmetic information about the sample, such as bounds on each table’s change in accuracy relative to parity that account for count imbalances between swapped triples.
+
 Under the classical RH and the height-window conditions above, let $\kappa=1-h\beta_{13}$ be the spectral margin of the exceptional coordinate. For an absolute constant $C$, the bandwidth condition
 
 $$
@@ -516,6 +537,10 @@ Compare a table with parity along the boundary of $S=\{fP=-1\}$. The squared nor
 At $b=1/h$, we have $\gamma_q=\mu_q/(N-2)>3/(16N)$. The affine dependence on $b$ interpolates between $1$ at $b=0$ and this endpoint value with weights $\kappa$ and $1-\kappa$, respectively. Hence $\gamma_q\ge (3/16)(\kappa+1/N)$. Average the tensor lower bounds obtained by replacing each of the five ordinary factors first to count all ordinary edges at once. The exceptional-coordinate edges are controlled directly by the uniform positive lower bounds on the ordinary diagonal factors. For $N\ge8$, the Haar loss is therefore at least $c\beta_{13}(\kappa+1/N)|\partial S|/N^6$. The preceding total-variation bound covers $N=4$ after adjusting $C$.
 
 For each observed source and shifted word $(u,v)$, the two experiments can overlap only at the label $f(v)$. The optimal error in that row is half the minimum of the positive and overlapping negative masses. In comparing $f$ with parity, this contribution changes only when a possible triple has its two shifted words on opposite sides of $S$. The adjacent-bin condition places every such triple within a bounded coordinate distance of a boundary edge, so only $O(|\partial S|)$ rows enter the difference. Each triple is represented by a bounded number of phase boxes with sides at most $O(1/N)$. The Poisson boundary-strip estimate and sharp cutoff give an absolute error $O(1/(HN^5))$ per triple. Taking the row minima preserves this order, so the error in the relative loss is $O(|\partial S|/(HN^5))$. The bandwidth condition makes that error smaller than the Haar loss for every nonparity table. [Boundary comparison and finite-window calibration](https://github.com/the-omega-institute/trureturing-books/issues/4780#issuecomment-7300570544)
+
+The order of the per-atom tolerance can also be attained under a reflected law that preserves the source-word marginal. For this comparison, reverse the labels along the whole $q$ fiber of one ordinary interior point. Let $C$ be the event that exactly one shifted word lies in the fiber. The two classes in $C$ that parity cuts and leaves uncut have Haar masses $m_d$ and $m_r$, respectively. The Haar accuracy gap is $\Delta=(m_d-m_r)/2>0$. Crossing the fiber depends only on the ordinary coordinates. The mean parity product on the $q$ axis is $E_q=1-2(1-1/N)b=O(\kappa+1/N)$. Independence gives $2\Delta\le E_q(m_d+m_r)$, so $\Delta/m_d\le E_q$.
+
+Remove a total mass $3\Delta/2$ proportionally from the first class. At each source word, split its removed mass equally between a reflected pair of atoms at the same source. Keep the ordinary endpoints of any donor in that row. Choose a hold or an adjacent move on the $q$ axis so that the full endpoints have equal parity. Both choices have positive Haar mass at every $q$ source bin. Each donor moves in at least one ordinary coordinate, so its mass is at most $b/(2N^6)$. A row has a bounded number of atoms, making each change $O(b(\kappa+1/N)/N^6)$. The removed fraction is at most $3/4$. The new law preserves reflection, the source-word marginal and Haar support, and the competing table beats parity by $\Delta/2$. Whether actual zero windows require the stated bandwidth remains open.
 
 ### The Exact Parity Frontier for Two Haar Coordinates {#ou-poisson-word-two-axis-parity-frontier}
 
