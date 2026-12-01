@@ -687,7 +687,7 @@ $$
 
 The symmetric and skew parts are Frobenius-orthogonal. The least $\|ww^{\mathsf T}-hh^{\mathsf T}\|_F^2$ is $z^4$, attained by making $h$ parallel to $w$. Therefore the minimum Euclidean gap between the four $\kappa$ reports is $|z|\sqrt{z^2+2s^2}$. Half of this gap is the first radius allowing a common noisy report. If the single axis can point in any direction, choosing the axis of $q$ gives identical attitudes at the same polar angle.
 
-Under classical RH, let $\gamma$ be the positive ordinate of a zeta zero on the critical line and set $a=2\arctan(1/(2\gamma))$. As $\gamma$ increases the minimum gap for the planar single axis is asymptotic to $\sqrt2/\gamma^2$. With exact planar data, the supplemental reports have a reflection threshold asymptotic to $\sqrt2/\gamma$. These comparisons use terminal rotor data. A proper-time comparison also requires a spacetime metric and a speed profile.
+By the frozen statement of classical RH [@thm-ou-ch03-imported-rh], write a nontrivial zeta zero as $\rho=1/2+i\gamma$, with $\gamma>0$. Define the observation angle by $a=2\arctan(1/(2\gamma))$. As $\gamma$ increases the minimum gap for the planar single axis is asymptotic to $\sqrt2/\gamma^2$. With exact planar data, the supplemental reports have a reflection threshold asymptotic to $\sqrt2/\gamma$. These comparisons use terminal rotor data. A proper-time comparison also requires a spacetime metric and a speed profile.
 
 ### Sharp inverse bound for noisy planar reports {#ou-fiber-planar-comparison-inverse}
 
