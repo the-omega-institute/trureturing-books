@@ -94,7 +94,13 @@ $$
 \varepsilon(0,1,4,10,12,17),\qquad
 \varepsilon(0,1,8,11,13,17).
 $$
-两者的正时间差都是 $\varepsilon\{1,2,\ldots,13,16,17\}$，各出现一次。两表端点相同，绕时间中点反射也不能使两表重合。它们的强度在每个频率上一致。因为差测度恰有六个系数的模为一，对每个固定 $\varepsilon>0$，在正零点上不加权平均的振幅差模平方都趋于 $6$。取 $\varepsilon=1/7$，用 $192$ 位区间在第一个正零点处计算，两振幅的距离落在 $(2.25904,2.25906)$。对中心泊松分布，设 $t\to0$ 时 $1-\Re F(t)\sim c|t|\log(1/|t|)$。以 $d_i$ 记原表时刻 $x_i$ 上的有符号差系数，则 $\sum_i d_i=0$ 且 $-\sum_{i,j}d_i d_j|x_i-x_j|=12$。按有限个时间差展开，$\varepsilon\downarrow0$ 时的泊松加权均方差为 $12c\varepsilon\log(1/\varepsilon)(1+o(1))$。这里两张时间表展示了读数的歧义，计算只需指定六个标记时刻。[Bloom 的六点例](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [泊松时钟的短时延展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+两者的正时间差都是 $\varepsilon\{1,2,\ldots,13,16,17\}$，各出现一次。两表端点相同，绕时间中点反射也不能使两表重合。它们的强度在每个频率上一致。
+
+`ARGUED` 因为差测度恰有六个系数的模为一，对每个固定 $\varepsilon>0$，在正零点上不加权平均的振幅差模平方都趋于 $6$。
+
+`CERT` 取 $\varepsilon=1/7$，用 $192$ 位区间在第一个正零点处计算，两振幅的距离落在 $(2.25904,2.25906)$。
+
+`ARGUED` 对中心泊松分布，设 $t\to0$ 时 $1-\Re F(t)\sim c|t|\log(1/|t|)$。以 $d_i$ 记原表时刻 $x_i$ 上的有符号差系数，则 $\sum_i d_i=0$ 且 $-\sum_{i,j}d_i d_j|x_i-x_j|=12$。按有限个时间差展开，$\varepsilon\downarrow0$ 时的泊松加权均方差为 $12c\varepsilon\log(1/\varepsilon)(1+o(1))$。这里两张时间表展示了读数的歧义，计算只需指定六个标记时刻。[Bloom 的六点例](https://www.sciencedirect.com/science/article/pii/0097316577900139) · [泊松时钟的短时延展开](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
 
 ## G.4.2 从单一相位轴到任意标架旋转 {#periodic-ou-periodic-so3-extension}
 
