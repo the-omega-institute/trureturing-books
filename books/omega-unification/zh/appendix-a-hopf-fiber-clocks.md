@@ -282,6 +282,14 @@ $$
 
 先在直达路读取 $x=r(0),y=r(\pi/2)$，再在折行路读取 $z=r(E)$。若 $|z-y|\ge|z-x|$，第四次取 $w=r(E+\pi/2)$，用 $(x_0,y_0)=(x,y)$。另一种情况取 $w=r(E-\pi/2)$，交换前两项得到 $(x_0,y_0)=(y,x)$。令 $V=y_0+w-x_0-z$、$U=z+w-x_0-y_0$。只要 $V^2+U^2>0$，$(V^2-U^2,2VU)/(V^2+U^2)$ 就给出 $(\cos\delta,\sin\delta)$，其中两种选择分别对应 $\delta=E$ 和 $\delta=\pi/2-E$。所选分支恰有 $V=U=0$ 时，四个读数相同且 $E=0\bmod 2\pi$。因此四个自适应选取的精确总体均值即可恢复整圆上的有向角。三个自适应设置不足，预先固定全部设置时最少要五个。[可辨识性的下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294460374) · [四个四分之一周设置与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294551316)
 
+::: {.theorem #thm-ou-native-adaptive-quarter-readout title="四次自适应正交读数确定有向旋转" lean="D5/S3/Observer/Tomography/AdaptiveQuarterObserver.trace_identifies"}
+在任一线性有序交换环中，给定四个读数 $x,y,z,w$。若一对坐标 $(c,s)$ 可由某组 $o,a,b$ 拟合，须有 $a^2+b^2>0$、$c^2+s^2=1$、$x=o+a$、$y=o+b$、$z=o+ac+bs$。若 $|z-x|\le|z-y|$，还要求 $w=o+bc-as$；否则要求 $w=o+as-bc$。任意两组拟合这四个读数的参数给出相同的 $(c,s)$。
+:::
+
+::: proof
+在第一分支取上述 $V,U$，单位圆等式给出 $(V^2+U^2)c=V^2-U^2$ 和 $(V^2+U^2)s=2VU$。若 $V^2+U^2>0$，消去共同因子即可比较任意两组拟合。第二分支交换参考读数以及相应的旋转坐标。若两辅助量均为零，分支选择规则迫使四个读数相同，正响应能量随即固定 $(c,s)=(1,0)$。完整证明由 Lean 内核检查。
+:::
+
 ## 一条霍普夫方向给有符号比较留下多大误差？ {#ou-fiber-clock-signed-score-interval}
 
 `ARGUED` 固定参考虚轴 $i$，对两次单位旋子制备 $p,q$ 只保留 $H_i(p),H_i(q)$，设两条基球方向的夹角为 $\beta\in[0,\pi]$。AXIOM-Ω 的有符号得分为 $K=(1+\langle p,q\rangle)/2$。令相对旋子 $\bar p q=w+xi+yj+zk$。基球内积为 $\cos\beta=2(w^2+x^2)-1$。沿同一纤维将 $q$ 右乘 $e^{ti}$，两个已测方向保持不变，而有符号内积成为 $w\cos t-x\sin t$。因此对于给定的这对方向，所有可达到的得分恰好组成区间
