@@ -8,7 +8,7 @@ A direct run draws a signed angle $\theta_i$ with its Li weight. Condition on th
 
 ## The first two conjugate pairs {#ou-cayley-four-label-information}
 
-`MODEL` Let $a>b$ be the positive Cayley angles for the first two positive ordinates $\gamma_1,\gamma_2$, with angle $2\arctan(1/(2\gamma))$. In the order $a,-a,b,-b$, the two simple conjugate pairs have conditional Li weights $w=(p,p,q,q)$, where $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$ and $2p+2q=1$. The tabulated ordinates $\gamma_1\approx14.13472514$ and $\gamma_2\approx21.02203964$ give $a\approx0.07071826$, $b\approx0.04756016$ radians, $p\approx0.34425780$ and $q\approx0.15574220$. [LMFDB table of zeros](https://www.lmfdb.org/zeros/zeta/)
+`MODEL` Let $a>b$ be the positive Cayley angles for the first two positive ordinates $\gamma_1,\gamma_2$, with angle $2\arctan(1/(2\gamma))$. In the order $a,-a,b,-b$, the two simple conjugate pairs have conditional Li weights $w=(p,p,q,q)$, where $p:q=(1/4+\gamma_1^2)^{-1}:(1/4+\gamma_2^2)^{-1}$ and $2p+2q=1$. The calibration box centers $14.134725142$ and $21.022039639$ give $a\approx0.07071826$, $b\approx0.04756016$ radians, $p\approx0.34425780$ and $q\approx0.15574220$. [Prime-power calibration of the first two positive ordinates](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate)
 
 The midpoints of distinct labels belong to $0,\pm(a-b)/2,\pm(a+b)/2$. Since $b<a<2b$, their smallest distance to the set of direct angles is $g=(a-b)/2\approx0.01157905$ radians. Let the instrument return one bit indicating whether the measured sum has circular distance greater than $g/2$ from the direct set. An absolute readout error strictly below $g/2\approx0.00578953$ radians makes this bit exactly the indicator of $I\ne J$. Write $d$ for its probability. The mass retained at each direct angle $\theta_i$ is the diagonal joint probability $\pi_{ii}\le w_i$. The missing mass $d$ all moves outside the direct set, so the total variation distance between the true sum and direct laws is also $d$.
 
@@ -232,7 +232,147 @@ Indeed $(r\times\ell)\cdot n_0=-2\sqrt2$, and $\kappa=\sqrt2\,h^4/8+O(h^6)$. No 
 
 `MODEL` If each independent shot is a Bernoulli return of mean $\beta(z)$ at one fixed unknown label, choosing the nearest predicted mean recovers the label consistently as $h\downarrow0$ precisely when $Nh^8\to\infty$ for $N$ shots. `ARGUED` The sample mean fluctuates on the $N^{-1/2}$ scale, so the condition suffices. For the closest pair the means stay near $3/4$ and their separation is of order $h^4$. The one-shot Hellinger affinity is therefore $1-\Theta(h^8)$. If $Nh^8$ stays bounded on a subsequence, the product affinity stays positive there and the two labels cannot both have vanishing error.
 
-`ARGUED` What accumulates when the two words are repeated? Keep the same transported tangent frame across all traversals. Orient one of the one-sign-difference triangles by its inverse word if needed so that the two oriented axes have $s\to1/3$. Write $C=\cos(\theta/2)$, $S=\sin(\theta/2)$ and $\alpha=\arccos(C^2-sS^2)$. The two quaternion products for $AB$ and $BA$ have the same scalar part $\cos\alpha$. Their vector parts are $CS(n_A+n_B)\pm S^2(n_A\times n_B)$. The opposite terms are perpendicular to the shared term. Thus their unit axes have inner product $1-2D^2$, where $D=S^2\sqrt{1-s^2}/\sin\alpha$. [Earlier repetition protocols for right-corner words](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
+### Which zero label survives uncertain gain and an unknown phase origin? {#ou-equilateral-phase-gain-reference}
+
+`MODEL` In the [two-zero experiment](#ou-equilateral-two-zero-address), allow the encoded angle to be $\phi_x=\phi_0+g\kappa x$ modulo $2\pi$, with $x\in\{\pm\gamma_1,\pm\gamma_2\}$. The transducer has an unknown phase origin $\phi_0$ about the calibrated axis $n$ and a positive gain $g$. A reference record with $x=0$ uses the same axis, gain and phase origin. For each elementary address Rodrigues' formula gives
+$$
+8\beta_{\ell r}(\phi)-5-C=(\ell\cdot r-C)\cos\phi+
+((r\times\ell)\cdot n)\sin\phi,\qquad C=(\ell\cdot n)(r\cdot n).
+$$
+One such sinusoid is invariant under reflection about its phase of maximum. Reflecting both $\phi_0$ and $\phi_x$ therefore preserves its two readings and reverses their signed phase increment.
+
+`ARGUED` Use addresses $30030$ and $2310$ on both the reference and the signal. At $n_0=(-1,1,0)/\sqrt2$, their two rows on the right are $(3,0)$ and $(1,-2\sqrt2)$. The matrix has smallest singular value $\sqrt6$. This is the largest attainable with two fixed addresses in the limiting frame and Euclidean output error. Indeed the absolute coefficient pairs of all $64$ rows are $(3,0),(1,0),(1,\sqrt2),(1,2\sqrt2)$. Without a $(3,0)$ row the squared norm of the first column is at most $2$. With such a row and a second row whose sine coefficient has magnitude at most $\sqrt2$, the same bound holds for the second column. In the remaining case the squared singular values are $12$ and $6$. At finite small $h$ invert the rows computed with the actual $n$. Their smallest singular value is $\sqrt6+O(h^2)$, so an error of Euclidean norm $\epsilon$ in the pair of normalized returns gives reconstruction error at most $8\epsilon/(\sqrt6+O(h^2))$ in $(\cos\phi,\sin\phi)$. The two address settings determine the phase increment modulo $2\pi$ for every $\phi_0$.
+
+Suppose $g\in[g_-,g_+]$ with $0<g_-\le g_+$ and $g_+\kappa\gamma_2<\pi$. The signed principal increment equals $g\kappa x$, so it gives the orientation directly. Its magnitude identifies the zero uniformly over this gain range exactly when $g_+\gamma_1<g_-\gamma_2$. At equality the two intervals touch. With unrestricted positive gain, $(g,\gamma_1)$ and $(g\gamma_1/\gamma_2,\gamma_2)$ give the same angles for every $\kappa$. If a known positive $\gamma_1$ reference is also available under the same calibration and both increments can be unwrapped, their ratio is $x/\gamma_1$. Thus the zero label can then be recovered without knowing $g$.
+
+`CERT` The limiting gain-range ratio $\gamma_2/\gamma_1$ is between $1.48726$ and $1.48727$. For the native preparation $t=1/128$, let $R_A,R_B$ be the matrices obtained by transport along the edges of the respective triangles. Use the axis of the relative frame $(R_A R_B)^\top R_B R_A$, oriented by $n\cdot n_0>0$. Then $200$-bit interval evaluation puts the smallest singular value of the two unnormalized rows between $2.44948$ and $2.44950$.
+
+### Can two native preparations recover the phase winding? {#ou-equilateral-two-scale-lift}
+
+`MODEL` Use the [two calibrated addresses](#ou-equilateral-phase-gain-reference) on the equilateral triangles at $t=1/8$ and $t=1/16$. Write $\kappa_j$ for the relative angle at $t=1/j$. The gain $g>0$ is the same in both preparations. Each uses its own calibrated axis and zero-input reference, so its phase origin may differ from the other's. For a signed zero height $x$, the resulting pair of exact phases is
+$$
+F(y)=(e^{i\kappa_8 y},e^{i\kappa_{16}y}),\qquad y=gx.
+$$
+
+`ARGUED` These two angles have irrational ratio. To check this directly from the [triangle transports](#ou-native-equilateral-order-four), put $w=(1-t^2)/(1+t^2)$, $u=w^2/(1+w^2)$ and $s=1/(1+2w^2)$. The triangle angle satisfies $\cos\theta=3u-4u^3$. Set $v=(1-3u+4u^3)^2(1-s^2)/4$. Then $c_j=\cos\kappa_j=1-8v(1-v)$ at $t=1/j$. In both cases $1<2c_j<2$, so the rational number $2c_j$ cannot be the trace of a root of unity. The two numbers $c_j^2-1$ reduce modulo $23$ to $3$ and $22$, a nonzero square and a nonsquare, respectively. The imaginary quadratic fields of $e^{i\kappa_8}$ and $e^{i\kappa_{16}}$ are therefore distinct. A rational ratio of angles would put a common nonzero power of the two phases in the intersection $\mathbb Q$. A rational complex number of modulus one is $\pm1$, contradicting their infinite order. The [direct and broken arc calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) uses the same field argument for a different pair of angles.
+
+Consequently $F$ is injective on $\mathbb R$. Two exact readings determine the signed product $gx$ over arbitrarily many windings. A known positive reference $\gamma_1$ read at both scales with the same gain gives $g\gamma_1$. The ratio of the reconstructed products identifies $x/\gamma_1$.
+
+`ARGUED` No fixed positive phase-error tolerance suffices for all gains, even with that reference. For a continued-fraction convergent $p/q$ of $\alpha=\kappa_{16}/\kappa_8$, choose $g=\pi q/(\kappa_8\gamma_1)$. The alternatives $x=\pm\gamma_1$ now have exactly the same phase at the first scale. Their circular separation at the second is at most $2\pi|q\alpha-p|<2\pi/q$. The reference has identical readings under the two alternatives, and the convergent denominators are unbounded. On a compact gain interval bounded away from zero, the four joint signatures of reference and signal instead form disjoint compact sets and have positive minimum separation.
+
+`CERT` Direct transport gives absolute determinants above $8$ for the two unnormalized address matrices, so both preparations recover both phase coordinates. Taking $(p,q)=(147,2323)$ gives $190007.65<g<190007.67$ and a second-scale separation between $5.98\times10^{-5}$ and $6.00\times10^{-5}$ radians.
+
+### How much gain drift hides the orientation of an equal-time right triangle? {#readout-native-right-orientation-drift}
+
+`MODEL` Take the native half-turns $C_i,C_j$ and the direct $C_k$ at $t=1/n$ for $n=2,4$. At each preparation the routes have the same endpoints and logarithmic duration. Comparing the two transported frames in a known order fixes an orientation of the round spherical excess $\Phi_n=2\arctan(n^{-2})$. Reversing the order reverses the angle. Let the instrument multiply this angle by the first positive Riemann zero ordinate $\gamma_1$ and local gain $g_n>0$. After subtracting a blank at each scale, read a positive reference and a comparison of unknown orientation $\sigma\in\{1,-1\}$. Their complex phases are $(z_n,z_n^\sigma)$ with $z_n=\exp(i g_n\gamma_1\Phi_n)$. The reference and signal share the local gain, offset and oriented axis. This experiment requires both phase coordinates at each scale. [Right-triangle transport and zero readout](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) · [Calibrated phase readout](#ou-equilateral-phase-gain-reference)
+
+`ARGUED` The exact readings determine the orientation if and only if at least one $z_n$ is nonreal. For a common positive gain this holds at every gain. Indeed $\alpha=\Phi_4/\Phi_2$ is irrational. The Gaussian rational $e^{i\Phi_n}=(n^2+i)/(n^2-i)$ has a nonzero valuation at the Gaussian prime $n^2+i$. Each Gaussian prime $n^2+i$ is nonassociate to its conjugate, and the two numerators have distinct prime norms $17,257$. No positive powers of the two phases agree. If both $z_n$ were real under a common gain, their positive angles would both be integer multiples of $\pi$, contradicting this irrational ratio.
+
+Now bound the actual relative gain by $|g_4/g_2-1|\le\eta<1$ and let $u=g_2\gamma_1\Phi_2/\pi$ range over $[1,M]$ for an integer $M\ge1$. The normalized positive phase vector belongs to the closed convex set
+$$
+D=\{(u,v):1\le u\le M,\ (1-\eta)\alpha u\le v\le(1+\eta)\alpha u\}.
+$$
+Measure errors by the largest of the four circular distances in radians on the blank-corrected reference and signal phases. The exact distance between the two possible orientation classes is $2\pi\operatorname{dist}_\infty(D,\mathbb Z^2)$. Indeed, for a positive candidate $p\in D$ and a negative candidate $q\in D$, the signal difference in radians is $\pi(p+q)$ modulo $2\pi$. Their midpoint $(p+q)/2$ belongs to $D$, giving the lower bound. Take $p=q$ at a closest point to the lattice to attain it with equal references. Thus the sharp per-phase error radius is half this separation, with strict inequality required for guaranteed recovery.
+
+Both orientations can agree exactly once the allowed drift reaches
+$$
+\eta_M=\min_{1\le k\le M,\ k,\ell\in\mathbb Z,\ \ell\ge1}
+\left|\frac{\ell}{k\alpha}-1\right|.
+$$
+Here the zero height converts $u$ to physical gain. The drift threshold itself depends only on the geometric angle ratio and the allowed number of half-turns. This is the first contact of $D$ with the integer lattice. When $\eta_M\ge1$, the entire stipulated range $\eta<1$ is free of exact collisions. Rational approximations to $\alpha$ force $\eta_M\to0$. A known reference can therefore identify orientation with unequal gains over a bounded range, while any fixed positive drift allowance admits exact blindness at some larger range. [Two-scale circular distance](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-invariant-frame-rectangle)
+
+`CERT` For $M=64$, the first contact is $(k,\ell)=(51,13)$, with $0.00042826169<\eta_{64}<0.00042826170$ and $23.13526<g_2<23.13527$. With zero drift the closest lattice point is again $(51,13)$, with the closest point on the segment at $u=64/(1+\alpha)$. The sharp error radius $\pi(13-51\alpha)/(1+\alpha)$ lies between $0.01393299$ and $0.01393300$ radians. To reproduce both minima, one need only test $1\le k\le64$, $0\le\ell\le17$. An integer determinant also certifies the minimizer. Put $b=13-51\alpha$, so $0<b<1/128$. Any pair tying or improving the drift obeys $|13k-51\ell|\le2kb<1$. At zero drift any pair with $|\ell-\alpha k|\le b$ obeys $|13k-51\ell|\le(64+51)b<1$. The integer determinant vanishes in either case, leaving only $(51,13)$ in range. The given $u$ attains the lower bound $|\ell-\alpha k|/(1+\alpha)$.
+
+### What changes when the zero ordinate is drawn without its label? {#ou-native-right-paired-ordinate-sign-tag}
+
+`MODEL` Use the equal-time [direct and broken routes](#readout-native-right-orientation-drift). Draw a new signed ordinate $\Gamma$ on every trial, giving each conjugate pair of height $\gamma>0$ total weight $1/[W(\eta^2+\gamma^2)]$, where $W=\sum_{\gamma>0}(\eta^2+\gamma^2)^{-1}$ counts multiplicity and $\eta>0$ is fixed. The two signs have equal conditional probability. The signal phase at preparation $n$ is $e^{i\sigma g\Phi_n\Gamma}$, with comparison orientation $\sigma=\pm1$, positive gain $g$ and round transport angle $\Phi_n=2\arctan(n^{-2})$. If the instrument retains only signal phases, replacing $\Gamma$ by $-\Gamma$ preserves their entire joint law. At one scale its complex mean is the real cosine mean $F_\eta(t)=\mathbb E\cos(t\Gamma)$ for either orientation, where $t=g\Phi_n$. The equality of laws also holds for exact readings at several scales sharing the draw. An independently drawn reference gives the same law in both orientations.
+
+`ARGUED` One additional bit $B=\operatorname{sgn}\Gamma$ on the same draw suffices for exact readings. The two phases at $n=2,4$, sharing the same positive gain and ordinate, determine the real product $y=\sigma g\Gamma$ because $\Phi_4/\Phi_2$ is irrational. Hence $\sigma=B\operatorname{sgn}y$ for every drawn ordinate. This requires neither a zero index nor a bound on the winding number. The bit must be supplied by the preparation or a correlated measurement.
+
+For a single scale, suppose the detector gives $Y\in\{-1,1\}$ with conditional mean $\sin(\sigma t\Gamma)$ at $t=g\Phi_n$. The untagged mean vanishes. The product of the two recorded bits has mean $\sigma A(t)$, with
+$$
+A(t)=\mathbb E\sin(t|\Gamma|)
+=\frac{t}{4\pi W}\log^2(1/t)+O\!\big(t\log(1/t)\big)\qquad(t\downarrow0).
+$$
+Indeed the Riemann–von Mangoldt count gives $\sum_{0<\gamma\le X}\gamma/(\eta^2+\gamma^2)=(\log X)^2/(4\pi)+O(\log X)$ by partial summation. Up to $X=1/t$, replacing $\sin(t\gamma)$ by $t\gamma$ costs $O(t^3X^2\log X)$. The total mass above $X$ is $O(\log X/X)$. For any binary tag of the same draw, conditionally independent of the detector given $\Gamma$, the largest possible absolute product mean is $\mathbb E|\sin(t\Gamma)|$, attained by tagging the sign of the reference sine. Its advantage over $B$ is at most $2\Pr(|\Gamma|>\pi/t)=O(t\log(1/t))$, so the simple sign tag attains the leading coefficient. [Zero count and Poisson weights](#ou-native-order-critical-levy)
+
+With independent trials, $B$ is fair and independent of $BY$. The two laws of $BY$ have means $\pm A(t)$ and one-trial Hellinger affinity $\sqrt{1-A(t)^2}$. The sign of the sample mean is consistent when $NA(t)^2\to\infty$. On any subsequence where $NA(t)^2$ is bounded the product affinity stays positive, so both orientation errors cannot vanish. For fixed $g$ and $\eta$ on the shrinking native triangles this gives the sharp condition $N(\log n)^4/n^4\to\infty$.
+
+If the source supplies no sign bit, use a binary reference $R$ with conditional mean $\sin(t\Gamma)$ and a signal $Y$ conditionally independent of $R$ on the same signed draw. Their marginals are both fair, and their product has mean $\sigma H(t)$, where $H(t)=[1-F_\eta(2t)]/2\sim t\log(1/t)/(4W)$ by the [cosine cusp](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Thus even the zero sign can remain hidden. The same affinity argument gives the trial condition $NH(t)^2\to\infty$. The ratio of the sign-tag contrast to this shared-reference contrast grows as $A(t)/H(t)\sim\log(1/t)/\pi$.
+
+`CERT` With $\eta=1/2$, $g=1$ and $n=8$, the simple sign tag gives $0.44735<A(t)<0.44927$, while the largest absolute product mean is between $0.65676$ and $0.65773$. At this width, the [frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) places each conjugate pair at $1/2\pm i\gamma$. Its contribution to the logarithmic derivative of the paired $\xi$ product at $s=1$ is $1/(1/4+\gamma^2)$, so $W=\xi'(1)/\xi(1)=1+\gamma_{\rm E}/2-\log(4\pi)/2$. Enclose the first $100000$ positive ordinates with radius $3\times10^{-9}$ and sum their weighted sines or absolute sines. Their missing mass is below $0.000956$, which bounds the absolute contribution from the remaining spectrum. [Odlyzko's zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+### Can a one-bit spectral window attain the sample rate of a full ordinate reading? {#ou-native-right-rare-sign-window}
+
+`MODEL` Keep the single binary signal $Y$ above. A source with access to the signed ordinate and the calibrated lag $t$ reports one bit $J=\mathbf1_{\{\pi/4\le t\Gamma\le3\pi/4\}}$. Retain $(J,Y)$ on every attempt. In this experiment the sign of $\sigma$ can be inferred from the flagged signals. For either orientation $\sigma\mathbb E[Y\mid J=1]\ge1/\sqrt2$. The positive-ordinate counting law gives
+$$
+\Pr(J=1)\sim\frac{t\log(1/t)}{4\pi W}
+\int_{\pi/4}^{3\pi/4}\frac{dx}{x^2}
+=\frac{2}{3\pi^2W}\,t\log(1/t).
+$$
+Only the positive side contributes to this probability. On the compact integration interval the scaled counting density after multiplication by $t/\log(1/t)$ converges weakly to $dx/(2\pi)$, and the positive-side weight at $\gamma=x/t$ is asymptotic to $t^2/(2Wx^2)$. Thus $Nt\log(1/t)\to\infty$ gives a diverging number of flagged signals in probability. Their majority identifies the orientation consistently.
+
+`ARGUED` This rate also bounds what can be learned from one such binary signal together with the exact signed ordinate on every attempt. The one-trial affinity between the two orientation laws for $(\Gamma,Y)$ is $\varrho=\mathbb E|\cos(t\Gamma)|$. Its deficit is at most $1-F_\eta(t)=O(t\log(1/t))$ and at least $(1-1/\sqrt2)\Pr(J=1)$. If $Nt\log(1/t)$ remains bounded along a subsequence, $\varrho^N$ stays positive there. Observing a tag of $\Gamma$ cannot improve on the full-ordinate experiment. Hence the one-bit window attains the optimal order in total attempts for this binary detector. At fixed gain the criterion is $N\log n/n^2\to\infty$. The tag requires an oriented spectral window on the draw and retains the flagged subset for separate analysis.
+
+`CERT` At $n=8$, $g=1$, $\eta=1/2$, the window covers precisely the fourth through eighteenth positive ordinates. Their positive-side mass lies between $0.14631$ and $0.14632$. The absolute conditional signal mean lies between $0.91210$ and $0.91211$.
+
+### Can finite tags fixed before the arc is chosen attain the full-ordinate rate? {#ou-native-right-fixed-ordinate-tags}
+
+`MODEL` Keep one binary signal $Y$ from the [equal-time right-triangle experiment](#ou-native-right-rare-sign-window), with mean $\sigma X$ given the signed ordinate $\Gamma$, where $X=\sin(t\Gamma)$. An encoder reports a label $C$ based on the same draw. Its rule is independent of the unknown orientation, and its randomization is independent of $Y$ given $\Gamma$. For a label $c$ write $p_c=\Pr(C=c)$ and $b_c=\mathbb E[X\mathbf1_{C=c}]$. Omit labels of zero probability. Let $L=\log(1/t)$ and $q=tL$ as $t\downarrow0$.
+
+`ARGUED` The joint probabilities are $(p_c+y\sigma b_c)/2$ for $y=\pm1$. The single-trial Hellinger affinity deficit between the two orientations is therefore
+$$
+\Delta=\sum_{p_c>0}p_c\left(1-\sqrt{1-(b_c/p_c)^2}\right),\qquad
+\tfrac12\sum_{p_c>0} b_c^2/p_c\le\Delta\le\sum_{p_c>0} b_c^2/p_c.
+$$
+With a fixed finite encoder, the smallest active probability $p_*$ is positive and independent of $t$. Since $\sum_c|b_c|\le\mathbb E|X|=O(tL^2)$, we obtain $\Delta\le(\mathbb E|X|)^2/p_*=O(t^2L^4)$. The sign tag attains this order. As the affinity of $N$ independent trials is $(1-\Delta)^N$, consistent recovery with any fixed finite encoder requires $Nt^2L^4\to\infty$, and the sign tag suffices under that condition. A label depending only on $|\Gamma|$ has $b_c=0$ in every cell, giving identical laws at every $t$.
+
+The constant depends on the encoder. For a fixed positive threshold $K$, flag exactly $\Gamma>K$, an event of probability $p$. Its signed mass is $b_1=A(t)/2+O_K(t)$ since the omitted positive ordinates have bounded height, and $b_0=-b_1$. The deficit is asymptotic to $A(t)^2/[8p(1-p)]$, compared with $A(t)^2/2$ for the sign tag. A fixed large $K$ can increase the coefficient while preserving the order in $t$.
+
+For at most $m$ labels, with $m$ fixed but the encoder allowed to vary with $t$, the full-ordinate order $\Delta\asymp q$ holds precisely when, at every sufficiently small $t$, at least one cell has $p_c\asymp q$ and $|b_c|/p_c$ bounded below by a positive constant. The constants are uniform and the selected cell may vary. Indeed the Poisson tail gives $\Pr(|X|>z)\le\min(1,Dq/z)$ for $0<z\le1$ and some constant $D$. Integrating level sets yields $|b_c|\le p_c$ and, for $p_c>Dq$,
+$$
+ |b_c|\le Dq\,[1+\log(p_c/(Dq))].
+$$
+Thus $b_c^2/(p_c q)$ tends to zero both when $p_c/q\to0$ and when $p_c/q\to\infty$. If $\Delta\ge c_0q$, some cell contributes at least $c_0q/m$. Its probability must lie between positive constant multiples of $q$ and its conditional bias must stay bounded away from zero. Conversely such a cell gives the lower bound, and the full-ordinate affinity bounds every encoder from above.
+
+### What can a fixed encoder with finite average message length measure? {#ou-native-right-dyadic-ordinate-tags}
+
+`MODEL` Allow a countable fixed alphabet. Report one symbol for negative ordinates and the bin index $k=\lfloor\log_2\Gamma\rfloor$ for positive ones. These messages admit a binary prefix code. Send $0$ for a negative ordinate and $k+1$ ones followed by a zero for positive bin $k$. Positive zeta ordinates exceed one. For $X=2^k\to\infty$, partial summation of the positive zero count gives
+$$
+ \Pr(X\le\Gamma<2X)\sim\frac{\log X}{8\pi W X}.
+$$
+The expected number of encoded bits is finite since $\sum_{k\ge0}(k+2)(k+1)2^{-k}<\infty$. The longest possible message has no finite bound.
+
+`ARGUED` At the receiver choose $k=\lceil\log_2(\pi/(6t))\rceil$ for the known small lag. In this entire positive bin $t\Gamma$ lies in $[\pi/6,2\pi/3]$, so the oriented conditional sine is at least $1/2$. Its mass is of order $t\log(1/t)$ by the dyadic estimate. A majority of the flagged signals attains the [full-ordinate sample rate](#ou-native-right-rare-sign-window) with an encoder that never changes with the arc.
+
+`CERT` At $\eta=1/2$, $K=64$, the fixed positive tail has mass between $0.18047$ and $0.18048$. Its limiting affinity-deficit coefficient is between $1.69031$ and $1.69033$ times that of the sign tag. For $n=8$ and $g=1$ the dyadic decoder selects $[32,64)$, containing positive ordinates five through fourteen. Their combined positive-side mass is between $0.10437$ and $0.10438$, and their conditional sine mean is between $0.94632$ and $0.94634$. These bounds use the preceding zero-table enclosures and the exact positive-side mass $1/2$.
+
+### Which prime powers calibrate the positive window on equal-time routes? {#ou-native-right-window-prime-calibration}
+
+`MODEL` At centered Poisson width $\eta=1/2$, the [positive window](#ou-native-right-rare-sign-window) marks $J=\mathbf1_I(\Gamma)$ with $I=[a/t,b/t]$, $a=\pi/4$, $b=3\pi/4$ and $t=g\Phi_n>0$. Its measurable population quantities are the mark probability $p=\mathbb EJ$ and the signed moment $m=\mathbb E[J\sin(t\Gamma)]$. The positive reference measures the latter as the mean of $JY$. By the frozen classical RH theorem [@thm-ou-ch03-imported-rh], each nontrivial zero in the explicit formula has the form $\rho=1/2+i\gamma$. [Finite prime-power formula for the centered cosine mean](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-spectral-clock-corners)
+
+`ARGUED` Fix an angular bandwidth $B>0$. Smooth the indicator by $S=K_B*\mathbf1_I$ with the unit-mass kernel $K_B(u)=3B\operatorname{sinc}^4(Bu/4)/(8\pi)$, where $\operatorname{sinc}v=\sin(v)/v$ with its continuous value at zero. The two smooth averages $p_B=\mathbb E S(\Gamma)$ and $m_B=\mathbb E[S(\Gamma)\sin(t\Gamma)]$ satisfy
+$$
+ |p_B-p|+|m_B-m|=O_B\!\left(t^2\log(1/t)\right).
+$$
+For translations $|u|\le a/(2t)$, the symmetric difference of $I$ and $I+u$ is covered by two intervals of width $|u|$ at heights comparable to $1/t$. Their zero count, including endpoints, is $O((1+|u|)\log(1/t))$ by Riemann–von Mangoldt. Each signed occurrence has Poisson weight $O(t^2)$. The kernel has first absolute moment $O(1/B)$, and its mass at $|u|>a/(2t)$ is $O(B^{-3}t^3)$. Averaging bounds $\mathbb E|S(\Gamma)-J|$ and hence both errors. Since $p\asymp t\log(1/t)$, the error in the conditional sine $m_B/p_B$ relative to $m/p$ is $O_B(t)$ in absolute value. [Kernel and translated-window estimate](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+The two smooth tests have Fourier support in $[-B-t,B+t]$. With $\widehat h(s)=\int h(x)e^{-isx}\,dx$, each mean equals $(2\pi)^{-1}\int\widehat h(s)F(s)\,ds$ for $F(s)=\mathbb E\cos(s\Gamma)$. For $s>0$ and $x=e^s$ the half-width formula adds $\sum_{2\le k\le x}\Lambda(k)(x/k-1)/(2W\sqrt x)$ to its archimedean background. The integrals therefore require only the prime powers $k\le e^{B+t}$. This cutoff is exact for the two smooth averages. If $B+t<\log2$, only the background contributes at this accuracy. On a single draw the whole vector $(\cos(\Gamma\log k))_k$ is the same for $\Gamma$ and $-\Gamma$. At $n=8$, $g=1$, one has $0.95069<t\gamma_4<0.95071$. The hard window marks $+\gamma_4$ and skips $-\gamma_4$, so these real prime readings cannot assign the mark on that draw.
+
+### Can one signed prime phase implement a calibrated randomized tag? {#ou-native-right-prime-phase-tag}
+
+`MODEL` Given a coherent reference phase $x=t\Gamma$ modulo $2\pi$, draw a binary tag independently of the signal conditional on $\Gamma$, with success probability $Q(x)=(1-\cos x)(1+\sin x)/4$. Both factors are in $[0,2]$. By symmetry of the paired spectrum, three harmonics determine the two ensemble quantities
+$$
+ p_Q=\mathbb E Q=\frac{1-F(t)}4,\qquad
+ m_Q=\mathbb E[Q\sin x]=\frac{1-F(2t)}8-\frac{F(t)-F(3t)}{16}.
+$$
+The four joint probabilities follow from $\Pr_\sigma(J=1,Y=y)=(p_Q+y\sigma m_Q)/2$ and $\Pr_\sigma(Y=y)=1/2$. The identities used are $\sin^2x=(1-\cos2x)/2$ and $\cos x\sin^2x=(\cos x-\cos3x)/4$. If $1-F(t)\sim Ct\log(1/t)$, then $p_Q\sim Ct\log(1/t)/4$ and $m_Q/p_Q\to1/2$. A majority of the marked signals attains the full-ordinate sample rate. Among fixed-shape trigonometric polynomials giving probabilities and a vanishing mark rate, degree two is the lowest that can retain orientation. Dominated convergence forces $Q(0)=0$, and nonnegativity gives $Q'(0)=0$. A polynomial of degree at most one with these properties has zero sine coefficient and gives $m_Q=0$.
+
+`CERT` At width $1/2$ the exact formulas require prime powers only through $e^{3t}$. At the matched lag $t=\log2$ the signed prime phase $e^{i\Gamma\log2}$ of the same draw supplies the two quadratures for $Q$. On a native triangle this setting requires gain $g=(\log2)/\Phi_n$. The prime-power cutoff is $8$, whose endpoint term vanishes. The finite formula gives $0.34380<p_Q<0.34381$ and $0.44032<m_Q/p_Q<0.44033$. At fixed $g=1$ and $n=8$, $3t<\log2$ and the background alone gives $0.17801<p_Q<0.17802$, $0.54913<m_Q/p_Q<0.54914$. In this latter preparation the per-draw reference must supply the phase at the geometric lag $t$.
+
+### What accumulates when the two triangle orders are repeated? {#ou-equilateral-repeated-order-transport}
+
+`ARGUED` Use the [equilateral triangle orders $AB$ and $BA$](#ou-native-equilateral-order-four) and their single-triangle angle $\theta$. Keep the same transported tangent frame across all traversals. Orient one of the one-sign-difference triangles by its inverse word if needed so that the two oriented axes have $s\to1/3$. Write $C=\cos(\theta/2)$, $S=\sin(\theta/2)$ and $\alpha=\arccos(C^2-sS^2)$. The two quaternion products for $AB$ and $BA$ have the same scalar part $\cos\alpha$. Their vector parts are $CS(n_A+n_B)\pm S^2(n_A\times n_B)$. The opposite terms are perpendicular to the shared term. Thus their unit axes have inner product $1-2D^2$, where $D=S^2\sqrt{1-s^2}/\sin\alpha$. [Earlier repetition protocols for right-corner words](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)
 
 After $m$ traversals of each completed word, the vector parts of the lifts are multiplied by $\sin(m\alpha)/\sin\alpha$. The relative scalar part of the lifts is $1-2D^2\sin^2(m\alpha)$. For small $h$ this is positive for every $m$. The angle between the final frames is therefore $4\arcsin(D|\sin(m\alpha)|)$. Since $\alpha\sim\theta\sqrt{(1+s)/2}$ and $D\sim\theta\sqrt{1-s}/(2\sqrt2)$, the supremum of the angle over all repetition counts is $h^2/2+O(h^4)$. Choosing the integer nearest $\pi/(2\alpha)$ attains this leading term, with $mh^2\to\sqrt2\pi$. The endpoints, complete lists of edge clock readings and individual principal rotation angles of $(AB)^m$ and $(BA)^m$ still coincide.
 
@@ -308,6 +448,61 @@ To obtain these limits, multiply the fixed-frequency Landau sum through height $
 
 `ARGUED` Every $(d_2,d_3)\in[-1/2,1/2]^2$ occurs along a sequence of native preparations. As $x$ ranges over an unbounded positive ray, $(x\log2,x\log3)$ modulo one visits every open set of the two-torus arbitrarily late. The frequencies have no nonzero integer relation, by unique prime factorization. The reciprocal angle $1/\kappa_1$ is continuous along the small-arc family away from its limiting endpoint and tends to infinity there. Its values therefore cover a ray. Rational circle parameters are dense, so they can approximate each visit inside its open rounding cells. Ties can be approached from either side. Set $H=C/\kappa_1$ along the chosen sequence. For $C<2\pi$, both prime means keep a nonzero leading coefficient uniformly over the rounding cells. Yet for $\pi\le C<2\pi$, take $d_2=\pi/(2C)$ and $d_3=0$. The leading correction for the square vanishes while the two prime means retain respectively $2/\pi$ and $1$ times their exact-lag coefficients. Once $C\ge2\pi$, the choice $d_2=\pi/C$ can also erase the leading coefficient for $2$.
 
+`MODEL / ARGUED` Fix a prime $p$ with $0<\log p<\pi$ and use the nearest block count $m_p$ to $\log p/\kappa_1$ at each preparation. The principal angle is then $m_p\kappa_1$ for all sufficiently small arcs. Let $D=\lim H(m_p\kappa_1-\log p)$. At $D=\pi$ the leading cosine coefficient is zero. For a window containing only positive ordinates, a sine reading at the same lag still retains $2/\pi$ of the signed exact-lag coefficient. Indeed, before taking the real part, the limiting factor is $\int_0^1 e^{iDu}\,du=e^{iD/2}\operatorname{sinc}(D/2)$ and its first positive zero is $2\pi$. Pairing opposite ordinates with equal weights cancels this sine channel.
+
+`ARGUED` A second height cutoff also works with cosine readings alone. Take $\alpha=(\sqrt5-1)/2$ and repeat the measurement on the zeros up to $\alpha H$, normalizing each mean by the logarithm of its own cutoff. Relative to the exact prime coefficient, the resulting pair tends to $(\operatorname{sinc}D,\operatorname{sinc}(\alpha D))$. The two coordinates have no common zero because $\alpha$ is irrational. If $F(R)$ denotes the minimum of their larger absolute value on $|D|\le R$, continuity gives $F(R)>0$ for every finite $R$. In fact $F(R)$ is bounded above and below by positive constants times $R^{-2}$ for large $R$. To see the lower bound put $x=|D|/\pi$ and take $n,m$ nearest to $x,\alpha x$. For $n\ge1$, the nonzero integer $m^2+mn-n^2$ factors as $(m-\alpha n)(m+(1+\alpha)n)$, giving $|m-\alpha n|\ge c/n$ for an absolute $c>0$. Thus at least one distance from $x,\alpha x$ to the nearest integer is at least $c'/n$. Using $|\sin(\pi y)|\ge2\operatorname{dist}(y,\mathbb Z)$ and dividing by the sinc arguments proves the bound away from the origin. For the matching upper bound, choose $D=\pi n$ with $n$ the largest Fibonacci denominator of a convergent to $\alpha$ for which $\pi n\le R$. Then $n$ is comparable to $R$, one reading vanishes, and the other has size $O(n^{-2})$. These bounds describe the limiting profiles, taking the native small-arc limit at each fixed error range before increasing $R$.
+
+`ARGUED` The two-cutoff guarantee also applies to the actual finite zero sums while the error range grows. Fix the prime $2$, put $v=\log 2$, $A=v/\sqrt2$, and write $\eta=m_2\kappa_1-v$. For cutoff $T$ define
+$$
+Q_T=-\frac{2\pi}{TA}\sum_{0<\gamma\le T}\cos((v+\eta)\gamma).
+$$
+The preceding partial summation gives $Q_T=\operatorname{sinc}(T\eta)+O((1+T|\eta|)\log(2+T)/T)$. Let $R=R(H)\to\infty$ with $R^3\log H/H\to0$. Uniformly for $|H\eta|\le R$ and $T=H,\alpha H$, the error is $o(R^{-2})$. Thus the smallest attainable value of $\max(|Q_H|,|Q_{\alpha H}|)$ over admissible native preparations is of order $R^{-2}$, interpreting the smallest value as an infimum. For the upper bound choose a Fibonacci denominator $n$ with $\pi n\le R/2$ and $n$ comparable to $R$, and set $D=\pi n$. Take $m=\lfloor vH/(4R)\rfloor$ and first choose a real preparation with $\kappa_1=(v+D/H)/m$. This is possible along the continuous shrinking family. Then $|m-v/\kappa_1|=mD/(Hv+D)<1/2$, so $m$ is indeed the rounded count. Its accumulated angle is below $\pi$. Rational circle parameters approximate the chosen lag arbitrarily closely with the count fixed and $|H\eta|<R$. This realizes the upper order for the measured sums.
+
+`MODEL / ARGUED` Suppose each record redraws an independent ordinate uniformly with multiplicity up to its assigned cutoff $T$. Let its only output be a bit $Y\in\{-1,1\}$ of conditional mean $\cos((v+\eta)\gamma)$. Compare this source with a source of independent fair bits at both cutoffs. With an even split of $N$ records, both the false-positive rate and the worst false-negative rate over $|H\eta|\le R$ tend to zero exactly when
+$$
+\frac{N}{R^4(\log H)^2}\longrightarrow\infty.
+$$
+Indeed the mean of a bit is $-TAQ_T/(2\pi N(T))$, where $N(T)$ counts the positive ordinates through $T$. The zero count gives $T/(2\pi N(T))\sim1/\log T$. At least one of the two mean magnitudes is therefore at least $c/(R^2\log H)$ for some fixed $c>0$. Threshold the larger absolute empirical mean at half this bound and apply the variance bound for each sample mean. Conversely, the preparations constructed above make both biases $O(1/(R^2\log H))$. The relative entropy of a single such bit against a fair bit is bounded by a constant times its squared bias. If the displayed ratio stays bounded along a subsequence, total relative entropy against the fair source stays bounded for every predetermined allocation, precluding vanishing errors on that subsequence.
+
+`MODEL / ARGUED` One cutoff suffices if the instrument can change how it samples the zero ordinates. Draw a positive ordinate $\gamma\le H$ uniformly with multiplicity, and accept with probability $w(\gamma/H)=(1-\gamma/H)^2$. The zero count gives $Z(H)=\sum w(\gamma/H)\sim N(H)/3$ by partial summation. Thus about one in three draws contributes a record. For $D=H\eta$, multiply the weighted cosine sum by $-6\pi/(HA)$. Partial summation of the fixed prime-$2$ Landau sum gives this normalized reading as $F(D)+O((1+|D|)\log(2+H)/H)$, where
+$$
+ F(D)=3\int_0^1(1-u)^2\cos(Du)\,du
+ =\frac{6(D-\sin D)}{D^3},\qquad F(0)=1 .
+$$
+Here the derivative of $w(u)e^{iDu}$ has integral of absolute value at most $1+|D|/3$. This bounds the contribution of the Landau remainder.
+
+`ARGUED` The limiting reading determines $|D|$ uniquely. It is even and strictly positive, with $F(D)=1-D^2/20+O(D^4)$ near the origin. For $D>0$ its derivative is $-6g(D)/D^4$, where $g(D)=D(2+\cos D)-3\sin D$. On $(0,\pi)$, $g'(D)=2\sin(D/2)[2\sin(D/2)-D\cos(D/2)]>0$ since $\tan(D/2)>D/2$. For $D\ge\pi$, $g(D)\ge D-3>0$. Thus the smallest limiting reading on $|D|\le R$ occurs at $|D|=R$. In the growing range $R\to\infty$, $R^3\log H/H\to0$, the infimum of the actual normalized readings is asymptotic to $6/R^2$. For the upper bound, in the preceding construction take a target $D=R-1$, round the same way and approximate by a rational preparation inside $|H\eta|<R$. The uniform remainder is $o(R^{-2})$. Dividing the weighted sum by $Z(H)$ shows that the smallest magnitude of the accepted bit mean is asymptotic to $6A/(R^2\log H)$. Comparison with fair bits therefore has the same necessary and sufficient budget $N/[R^4(\log H)^2]\to\infty$, now with $N$ independent accepted records from a single height law.
+
+`MODEL / ARGUED` With a calibrated gain the cosine reading identifies the magnitude of the lag error. To recover its sign, keep the same positive-ordinate weights and also read the sine at the same lag. Assume the two instruments share a positive gain, with known relative scale and phase. After the same Landau normalization, their limiting readings are proportional to $F(D)$ and
+$$
+G(D)=3\int_0^1 (1-u)^2\sin(Du)\,du
+=\frac{3(D^2-2+2\cos D)}{D^3},\qquad G(0)=0 .
+$$
+The gain cancels in the sine-to-cosine ratio $P(D)=G(D)/F(D)$. This ratio gives a unique signed $D$ even across many full periods. It is odd, $P(D)=D/4+O(D^3)$ at zero, and $P(D)\sim D/2$ as $|D|\to\infty$. Differentiating $P(D)=(D^2-2+2\cos D)/(2(D-\sin D))$ gives, for $D\ne0$,
+$$
+ P'(D)=\frac{[D\cos(D/2)-2\sin(D/2)]^2}{(D-\sin D)^2}.
+$$
+The derivative is positive except at isolated points, which gives strict increase. If opposite ordinates enter with equal weights, their sine readings cancel. The remaining value is the product of the gain and $F(D)$. An unknown positive gain allows any finite magnitude to match any positive value. If they enter in known fixed proportions $(1+b)/2$ and $(1-b)/2$, the ratio is $bP(D)$, and a known $b\ne0$ still permits inversion.
+
+`ARGUED` At a nonzero solution $D_*$ of $\tan(D_*/2)=D_*/2$, the inverse has a sharp loss of precision. Differentiating the numerator inside the square gives $-(D/2)\sin(D/2)$, which is nonzero at $D_*$. Thus
+$$
+P(D_*+x)-P(D_*)=
+\frac{D_*^2\sin^2(D_*/2)}{12(D_*-\sin D_*)^2}\,x^3+O(x^4).
+$$
+Here a ratio error of order $\epsilon$ permits a lag error of order $\epsilon^{1/3}$, and this power is attained. At an ordinary point with $P'(D)>0$, the local error is linear to first order. Both statements describe the inverse of the limiting response in the specified instrument.
+
+`MODEL / ARGUED` The cubic stationary point has a measurable cost when the detector gain is unknown. Compare two scaled lags $D_*$ and $D_*+x$ at a fixed nonzero stationary point, with $x=x_H\to0$ and $(\log H)/H=o(|x|^3)$. Split independent accepted records equally between the cosine and sine settings. In each setting observe a signed bit whose conditional mean is the corresponding trigonometric reading multiplied by a common gain $g\in[a,b]$, where $0<a<b\le1$. The gain is constant within an experiment and may take any allowed value under either candidate. Both targets can be implemented to $o(|x|^3)$ in scaled lag by rational native preparations. Use the nearest-count construction above on a fixed range larger than $2(|D_*|+1)$ and approximate inside its open rounding cell.
+
+Write $U(D)=(F(D),G(D))$. Uniformly for bounded $D$, the bit-mean vector is $-HAg/(6\pi Z(H))[U(D)+O((\log H)/H)]$, with $HA/(6\pi Z(H))\sim A/\log H$. The additive error in the bit means is $O(1/H)=o(|x|^3/\log H)$. After removing this known factor, each candidate gives a line segment indexed by $g$. The determinant of the two limiting vectors is $F(D_*)F(D_*+x)[P(D_*+x)-P(D_*)]$, of order $|x|^3$ in magnitude. Projection perpendicular to the first segment and the gain lower bound give a uniform lower bound of this order on their separation. For an upper bound choose the first gain in the interior and choose the second to match the cosine coordinate. The gain ratio tends to one, so both gains are admissible. The finite-height remainders are $o(|x|^3)$.
+
+The smallest distance between the actual mean vectors is therefore of order $|x|^3/\log H$. Choosing the nearer candidate segment to the two empirical means gives uniformly vanishing errors when $N|x|^6/(\log H)^2\to\infty$. This condition is necessary as well. For the matched gains the per-bit relative entropy is $O(|x|^6/(\log H)^2)$ since the bit means tend to zero. If the ratio stays bounded on a subsequence, the total relative entropy precludes vanishing errors there. With known gain, $F'(D_*)\ne0$ gives a separation of order $|x|/\log H$, and the same argument gives the budget $N|x|^2/(\log H)^2\to\infty$.
+
+`MODEL / ARGUED` A second cutoff removes the stationary points without requiring the instruments to share a gain across cutoffs. Measure both quadratures with the same quadratic acceptance rule at $T=H$ and $T=H/2$, replacing $H$ by $T$ in the acceptance probability. Require a common positive gain only within each quadrature pair. The limiting ratios are $P(D)$ and $P(D/2)$. Their sum $S(D)$ has strictly positive derivative. Indeed a common nonzero stationary point would require $\tan y=y$ and $\tan(2y)=2y$ with $y=D/4$. The double-angle identity would then give $y=0$. At zero, $S'(0)=3/8$.
+
+There is even a positive lower bound for the derivative of this limiting sum on the full real axis. At large $|D|$, $P'(D)=\cos^2(D/2)+O(1/|D|)$. Put $z=\cos^2(D/4)$. Then $S'(D)=(2z-1)^2+z/2+O(1/|D|)$, and the quadratic has minimum $15/64$ at $z=7/16$. Hence $\liminf_{|D|\to\infty}S'(D)=15/64$ and continuity gives $\inf_{\mathbb R} S'>0$. This bounds inverse error measured in the two ratios. Converting errors of raw bit means into ratio errors also depends on the cosine signal in the denominator.
+
+On any fixed compact lag range that signal, after the known height normalization, is bounded away from zero if both local gains lie in $[a,b]$ with $0<a<b\le1$. For two lags $D,D+x$ in the range with $x\to0$, at least one limiting ratio separates them by a constant times $|x|$. If $(\log H)/H=o(|x|)$, the finite-height error and rational preparation error can be kept below that order. Splitting $N$ independent accepted bits equally across the four settings, the nearest-mean-set test therefore has uniformly vanishing errors when $N|x|^2/(\log H)^2\to\infty$. To see necessity, use the same respective gains under the two candidates. Each raw mean then changes by at most $O(|x|/\log H)$. The sum of the per-bit relative entropies is bounded on every subsequence where the displayed ratio stays bounded.
+
 ### Can a third native triangle reveal the order from one scalar frame reading? {#ou-native-equilateral-third-trace}
 
 `MODEL` Fix a family of readouts and allowable paths. Call two histories with the same initial and final spinors operationally equivalent if every common admissible prefix and suffix gives the same readouts. For an apparatus reporting the endpoints and total additive clock, equality of these data is sufficient because the common pieces add the same times. The empty prefix and suffix give necessity. For the two loops $AB,BA$ above even the traces of the two frame rotations agree, since the rotations are conjugate. Enlarge the experiment by first running one fixed loop $C$ and retaining one scalar, the trace of the total frame rotation. The frame is carried through all three blocks. Each history still has the same signed endpoints and nine identical edge times. [Continuous path replacement rules and their clock](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-continuous-right-retracing)
@@ -346,6 +541,28 @@ $$
 (16,3,22,1),\ (17,6,3,0),\ (17,2,0,15).
 $$
 For rows $a,b,d$, form their normal with coordinates $n_j=(-1)^j\det[a,b,d]_{\widehat j}$, $j=0,1,2,3$, deleting column $j$. In increasing index order the product of the 15 numbers $n\cdot p$ over four-row subsets is $9\bmod 23$. The product of the ten normal dot products for complementary triples is $11\bmod 23$. If two distinct unit lifts $x,y$ represented different rotations with the same readings, each row would annihilate one of $x+y,x-y$. These two nonzero vectors are perpendicular. Four rows cannot annihilate either. A split into triples would force their two normal lines to be perpendicular. Both possibilities are excluded. All the probe counts here refer to exact calibrated traces.
+
+### How well do four trace probes resolve long equal-clock words? {#ou-native-equilateral-four-trace-stability}
+
+`ARGUED` Keep the four contexts $E,A,B,D$ and the preparation $q=(12+5i)/13$. Suppose the clock gives a known block count $m$. Put $L=313^3$, so each integer block lift above has squared norm $2L$. Its rotation matrix has entries with denominators dividing $L$. Indeed the off-diagonal numerators in the quaternion rotation formula are even, and the diagonal numerators are the even squared norm minus twice an integer. Every component of the vector part of an integer block lift is divisible by $25$, including for an inverse block. Induction in the Hamilton product shows that a $k$-block numerator has vector part divisible by $25$ and scalar part congruent to $7813^k$ modulo $625$.
+
+For two words of equal length, a common probe brings the length to $k=m$ or $m+1$. If the resulting scalar numerators are $s,t$, the difference of their rotation traces is $4(s^2-t^2)/(2L)^k$. Its product with $L^k$ is an integer by the rotation matrix formula. This integer is divisible by $625$, since $625$ divides $s-t$ and is coprime to $2$. Exact injectivity of the four readings now gives a lower bound of $625/L^{m+1}$ on the largest coordinate gap of any distinct pair of transports. If each measured trace has absolute error strictly below $625/(2L^{m+1})$, the four readings distinguish every length-$m$ transport. This sufficient precision bound need not equal the actual catalogue margin.
+
+`ARGUED` With unbounded clock times there are equal-clock pairs whose angular separation tends to $\pi$ while all four trace gaps tend to zero. In the tangent basis of the preceding section, the half-turns about $j$ and $k$ have lifts $(0,0,1,0)$ and $(0,0,0,1)$. Their distance in $SO(3)$ is $\pi$. The empty probe gives $-1$ on each, and the other three probes all give $4\cdot300^2/(2L)-1$ on both.
+
+To approach the two limiting rotations with actual words, write $\theta$ for the single-block angle and choose increasing $n$ with positive residue $\alpha=n\theta\bmod 2\pi$ tending to zero. Such $n$ exist by the irrationality established above. Set $\lambda=24/\sqrt{457}$ and let $r$ be the nearest integer to $\pi/(\lambda\alpha)$. Compare the two words
+$$
+U=(A^nD^{-n})^r,\qquad V=(A^nB^{-n})^r .
+$$
+Both comprise $2nr$ blocks. The unit axes satisfy $n_A-n_D=\lambda j$ and $n_A-n_B=\lambda k$. Before repetition, the two products have rotation vectors $\lambda\alpha j+O(\alpha^2)$ and $\lambda\alpha k+O(\alpha^2)$ by the first-order product expansion at the identity. After $r$ repetitions the rotation vectors in these exponential representations tend to $\pi j$ and $\pi k$. Continuity gives the claimed limits. Any fixed positive trace-error allowance therefore admits common readings for native transports almost $\pi$ apart when the word length can grow.
+
+`NUM` For example, at exponent $46$ and $r=15794$ the two words each use $1453048$ blocks. Their angular distance is approximately $3.141592651$ radians and the largest gap among the four raw traces is approximately $2.3420\times10^{-5}$.
+
+The six probes $E,A,B,D,AB,AD$ give a uniform angular bound. Let $p_i$ be their unit quaternion rows and set
+$$
+C=\min_{\substack{\|u\|=\|v\|=1\\u\cdot v=0}}\ \max_i |(p_i\cdot u)(p_i\cdot v)| .
+$$
+Compactness and the preceding six-row certificate give $C>0$. A zero would split the rows between the two orthogonal vectors' annihilating hyperplanes, which that certificate excludes. Choose unit lifts $x,y$ for two unknown rotations in the conjugated coordinates used above. The vectors $x+y,x-y$ are perpendicular, and the product of their lengths is $2\sin(d/2)$ for angular distance $d$. Factoring the difference of squared linear forms gives a raw trace gap of at least $8C\sin(d/2)$ in some coordinate. Thus if the same six measured traces fit two candidates within absolute error $\varepsilon$ each, their angular separation is at most $2\arcsin(\min(1,\varepsilon/(4C)))$, independent of the clock time.
 
 ### Can a zero-ordinate gain reveal the order of two corner loops? {#ou-native-spectral-order-deficit}
 
@@ -588,6 +805,10 @@ For independent draws the covariance is exactly zero. At $p=2,q=3,k=\ell=1$ the 
 
 Across $n$ independent records, estimate the covariance by the sample mean of the product minus the product of the two sample means. Each of the three sample means has fluctuations $O_{\Pr}(n^{-1/2})$, since the observations are bounded by one in absolute value. The same bound holds for the covariance estimate by the triangle inequality. Thus $n/(\log H)^4\to\infty$ suffices for the estimate divided by $b_H^2$ to converge in probability to its stated shared or independent limit. The acquisition rule and the choice of height window enter this statistical test.
 
+**Calibrating an axial readout with partial sharing (synthetic example, `MODEL / ARGUED / CERT`).** For a calibration example, take two endpoints related by a quarter turn about the same axis. Calibrate their signed axial coordinate to $2u_i-1$, where $u_i=Y/(Y+a+id)$ at setting $i=0,1,2$ and $Y=g^2+1/4$. For actual zeta zeros the frozen declaration `D5/S3/Zeros/GRH.riemannHypothesis` in [@thm-ou-ch03-imported-rh] gives the critical-line form $1/2+ig$. Use $g>0$ here. For a hand calculation, give the synthetic values $Y=1,2$ equal weight and take the known increment $d=1$. Generate the readings with base aperture $a=2$ and sharing probability $\kappa=1/2$. In a shared block, all three labeled bits use one draw of $Y$. Otherwise they use three independent draws from the same law. The block chooses its regime independently of the draws. Given the draws, the bits are independent with success probabilities $u_i$.
+
+Let $R_i$ be the marginal success probability and $C_i$ the covariance of bit $0$ with bit $i$. Conditional on $Y$ in a shared block, the ordered event $01$ has probability $(1-u_0)u_i=a(u_0-u_i)/(id)$. Mixing the two regimes gives $C_i=\kappa[(1-R_0)R_i-(a/d)(R_0-R_i)/i]$. Here $(R_0,R_1,R_2)=(5/12,13/40,4/15)$ and $(C_1,C_2)=(1/320,1/360)$. The coefficient matrix for $\kappa,\kappa a/d$ has determinant $7/172800$, so the two equations uniquely recover $\kappa=1/2$ and $a=2$. If $Y$ takes only one value, the record law is the same for every sharing probability. Hold the three observed marginals fixed and impose $\kappa=1$ in the covariance equations. The first infers $a=179/88$ and the second $a=55/27$, so no single aperture fits both. Both endpoints give the same axial record law when they use the same preparation and sharing mechanism. [Derivation and exact check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306695560)
+
 ### Can three prime channels recover which zero draws were shared? {#ou-folded-prime-three-partitions}
 
 `MODEL` Take three distinct primes $p_i$ and fixed positive integer harmonics $k_i$. Before each record, draw a partition of the three channels. Each block independently draws one positive zero ordinate uniformly through height $H$, counting multiplicity. All channels in that block use its draw $X$. Write $V_i=\cos(k_i X\log p_i)$, $Z_i=V_i-\mu_i$ with the calibrated marginal mean $\mu_i$, and $A_i=p_i^{-k_i/2}\log p_i$. This experiment reads all three channels in one record. The four-leg clock in Appendix G.5.2 recovers its partition law by varying a terminal phase. [Two-channel prime calibration](#ou-folded-prime-channel-covariance) · [Four-leg partition experiment](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
@@ -615,6 +836,97 @@ Every other partition has a singleton block. Condition on the two other readings
 `CERT` For a finite catalogue let $g_H$ be the smallest positive separation between distinct values within any one coordinate. If each reading has absolute error at most $\delta$, accept when some catalogue triple lies within $\delta$ in every coordinate. For $2\delta<g_H$ this gives exactly the noiseless decisions, since any matched coordinate differs from its true value by at most $2\delta$. At $H=44$ there are eight positive zeros. With $p_i=2,3,5$ and $k_i=1$, evaluating their cosine coordinates with $192$-bit intervals gives minimum gaps in $(0.04931,0.04932)$, $(0.01066,0.01067)$ and $(0.02292,0.02293)$ respectively. All eight values are distinct in every channel. At $\delta=0.005$ the three-sharing, single-pair and all-independent acceptance probabilities are exactly $1,1/8,1/64$, since the independent block labels must coincide.
 
 `ARGUED` At any fixed finite grid resolution, the actual catalogue eventually meets every box with positive side lengths in $[-1,1]^3$. Indeed the shared-draw catalogue law converges to the product of three arcsine laws. Products of Chebyshev polynomials reduce to the fixed-frequency cosine sums above. Each nonconstant product has expectation tending to zero, by the prime valuations of its active frequencies and Landau's estimate. Polynomial approximation gives weak convergence. Every grid box has positive limiting mass and boundary of measure zero. Thus checking only whether a recorded box contains a catalogue triple eventually accepts every record. Taking cells of diameter smaller than a fixed tolerance also shows that, eventually, every noiseless reading in the cube lies within that tolerance of an actual catalogue triple. The cell frequencies may still differ at finite $H$. The finite-catalogue error margin and the growing-height limit concern different resolutions.
+
+### Squared projections of two orthogonal rotations {#ou-cayley-squared-orthogonal-projections}
+
+`ARGUED` Use the fixed-axis sampling model of the four-phase example. Write $\delta\mathbb E$ for shared minus independent. For a unit vector $w$, set $Q_w=ww^{\mathsf T}-I/3$. [The four-phase example](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-four-phase-squared-probe)
+
+$$
+(n^{\mathsf T}Rv)^2=\frac13+\operatorname{tr}(Q_n RQ_vR^{\mathsf T}).
+$$
+
+A real symmetric $3\times3$ matrix has six coordinates, and the zero-trace constraint leaves five dimensions. The $Q_{e_i}$ span the diagonal part of this space. Subtracting $(Q_{e_i}+Q_{e_j})/2$ from $Q_{(e_i+e_j)/\sqrt2}$ gives each off-diagonal direction. Thus every squared gap vanishes exactly when the operator $B(U)=\delta\mathbb E[RUR^{\mathsf T}]$ vanishes on this space.
+
+Use the Hilbert–Schmidt inner product $\langle A,B\rangle=\operatorname{tr}(A^*B)$ on the complexified space. Set $u_x=(e_y-i e_z)/\sqrt2$ and $u_y=(e_z-i e_x)/\sqrt2$. A rotation about axis $j$ through $\theta$ multiplies $u_j$ by $e^{i\theta}$, so the unit tensors
+
+$$
+E^j_2=u_j\otimes u_j,\qquad
+E^j_1=\frac{e_j\otimes u_j+u_j\otimes e_j}{\sqrt2}
+$$
+
+acquire factors $e^{2i\theta}$ and $e^{i\theta}$, respectively. Their conjugates give modes $-2,-1$, and normalizing $Q_{e_j}$ gives mode zero. The first arm acts on $E^x_\ell$ and the second acts on the component along $E^y_k$. This gives
+
+$$
+\langle E^y_k,B(E^x_\ell)\rangle
+=\langle E^y_k,E^x_\ell\rangle
+\bigl[m(kb+\ell a)-m(kb)m(\ell a)\bigr].
+$$
+
+Matching marginals make the bracket zero whenever either index is zero. For $|k|,|\ell|\in\{1,2\}$, expanding with $\langle u\otimes v,p\otimes q\rangle=\langle u,p\rangle\langle v,q\rangle$ gives
+
+$$
+\bigl|\langle E^y_k,E^x_\ell\rangle\bigr|=
+\begin{cases}
+1/4,& |k|=|\ell|=2,\\
+1/2,& \min(|k|,|\ell|)=1.
+\end{cases}
+$$
+
+All sixteen overlaps are nonzero. Thus $B$ vanishes exactly when the sixteen mixed harmonic differences vanish individually. The matrix-element formula also covers zero gain or an almost surely constant angle modulo $2\pi$ in either arm, in which case all differences vanish. Agreement can also occur with two varying phases. Give equal weight to $X=2\pi j/15$ for $j=0,\ldots,14$ and take $(a,b)=(1,3)$. At integer frequencies $m(t)$ is nonzero only when $15\mid t$. Across the sixteen index pairs, $3k+\ell$ is nonzero with absolute value below $15$, as are the marginal frequencies $3k$ and $\ell$. All differences therefore vanish, and $m(a)=m(b)=0$ shows that both phases vary.
+
+The overlap coefficients also bound propagation of errors in the complex harmonics. Suppose each required $m(t)$ is approximated by a number in the unit disk with absolute error at most $\epsilon$. Each $d_{k,\ell}$ then has error at most $3\epsilon$. The sum of the squared overlap magnitudes is $4/16+12/4=13/4$, so the operator estimate has Frobenius norm error at most $3\epsilon\sqrt{13/4}$. Since $\|Q_w\|_{\mathrm F}^2=2/3$, the estimated difference in mean squared projections for any unit probe pair has absolute error at most $\sqrt{13}\epsilon$.
+
+On the short-arc interval in the main text, take an independent copy $X'$ of $X$. Twice the signed $xy$ gap is the expectation of $(\sin(bX)-\sin(bX'))(\sin(aX)-\sin(aX'))$. The product is nonnegative and is strictly positive whenever $X\ne X'$, which has positive probability for a nonconstant $X$.
+
+Write $c_1,s_1$ for the cosine and sine of the first angle and $c_2,s_2$ for those of the second. For each pair the replay uses
+
+$$
+R=\begin{pmatrix}
+c_2 & s_2s_1 & s_2c_1\\
+0 & c_1 & -s_1\\
+-s_2 & c_2s_1 & c_2c_1
+\end{pmatrix}.
+$$
+
+The first-arm pairs $(c_1,s_1)$ in the four-phase example are $(1,0),(0,1),(-1,0),(0,-1)$ in order. The second arm has $s_2=0$ and the sequence $1,-1,1,-1$ for $c_2$. In the shared mean, rows separated by $\pi$ cancel terms involving $c_1,s_1$, and the remaining terms also average to zero. The product of the two arm means gives the independent mean and is the zero matrix. The probe in the table gives $50n^{\mathsf T}Rv=(18+32c_2)c_1+24(c_2-1)s_1$. For the radial probe, $n^{\mathsf T}Rv=c_1c_2$. Using $\cos^2\theta=(1+\cos2\theta)/2$ cancels the single-arm terms. The difference in mean squared radial projections is $\tfrac14\operatorname{Cov}(\cos(2aX),\cos(2bX))$, one quarter of the signed $zz$ gap at doubled real gains under the same law of $X$.
+
+The radial directions can also be rotated by fixed offsets. Take $v_\phi=R_x(-\phi)e_z$ and $n_\psi=R_y(\psi)e_z$, with $\phi,\psi\in\{0,\pi/4\}$. The signed projection is $\cos(aX_1-\phi)\cos(bX_2-\psi)$. Write $S_{ij}$ for the difference in mean squared projections at $\phi=i\pi/4$ and $\psi=j\pi/4$, where $i,j\in\{0,1\}$. At doubled angles the offset $0$ selects a cosine and the offset $\pi/4$ selects a sine. This gives
+
+$$
+d_{2,2}=4\bigl[(S_{00}-S_{11})+i(S_{01}+S_{10})\bigr].
+$$
+
+Use the four-factor acceptance law with the center label erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For this same normalized law the bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|>0.00867$ give $|d_{2,2}|>0.00866$. By the identity, the largest absolute difference among the four preset probes is at least $|d_{2,2}|/(8\sqrt2)$.
+
+For the unshifted radial probe, write $r_j=\operatorname{Re}m(j\omega)$. Both doubled-angle responses are $\cos(\omega X)$, so the shared-minus-independent gap is
+
+$$
+S_{00}=\frac14\operatorname{Var}(\cos(\omega X))
+=\frac{1+r_2-2r_1^2}{8}.
+$$
+
+The bounds $|m(\omega)|<1.14\times10^{-9}$ and $|m(2\omega)|\le0.00869$ give $0.12391374<S_{00}<0.1260863$. For the same normalized law, the chapter gives $0.74799<L<0.74801$ for the orthogonal-loop mean $L=(3-4r_1+r_2)/4$. Substituting into $S_{00}=L/2-1/4+r_1/2-r_1^2/4$ gives $0.1239949994<S_{00}<0.1240050006$.
+
+The Fourier support at frequency zero, which supplies the acceptance normalization, excludes $\log 2$, as does the support at $\omega$. Omitting just the $\log 2$ term from the explicit formula with the denominator held fixed changes only $r_2$. The full $S_{00}$ minus the value with that term omitted is half the prime-2 contribution to $L$, between $-0.001005$ and $-0.000995$. The radial interval uses only real parts. Other offsets can involve imaginary parts. Independent enclosures from the finite zero sum and the prime-power formula, each of width at most $10^{-5}$ for both components of $d_{2,2}$, still require rigorous bounds on the pole, gamma, and truncation errors with the same normalization. [Four-factor acceptance and orthogonal-loop bounds](ch03-s04-s04-prime-frequency-clock-filters.md)
+
+Reverse the rotations while keeping each record's two angles fixed. With $J=\operatorname{diag}(-1,-1,1)$, we have $J R_x^{\mathsf T}J=R_x$ and $J R_y^{\mathsf T}J=R_y$ at every angle. The reversed rotation is therefore $JR^{\mathsf T}J$. Its difference in mean squared projections for $n,v$ equals the forward difference for analyzer $Jv$ and source $Jn$. Agreement across the full family of probes is invariant under reversal. The difference for a fixed probe can change.
+
+For example, give $X=\pm1$ equal weights, use gain $\delta=\arctan(3/4)$ on both arms, and fix source $e_y$. Write $\sigma_1,\sigma_2$ for the two signs. The forward output is $(9\sigma_1\sigma_2/25,4/5,12\sigma_1/25)$, and the reversed output is $(0,4/5,3\sigma_1/5)$. Along $n=(e_x+e_y)/\sqrt2$, the forward mean squared projections are $841/1250$ under sharing and $481/1250$ under independent redraws, with difference $36/125$. The reversed output depends only on the first-arm marginal and both means along this direction are $8/25$.
+
+If implementation is restricted to Hurwitz conjugations in a fixed Hopf frame, a trace obstruction rules out these pairs of phases on each arm. The three-dimensional conjugations from the twenty-four Hurwitz units are the identity, coordinate half-turns and one-third turns about body diagonals, with traces $3,-1,0$. The two branches on each arm differ by $2\delta$, so their relative matrix has trace $1+2\cos(2\delta)=39/25$. Common pre- and post-rotations of an arm only conjugate the relative matrix and preserve its trace. [Bilateral Hurwitz gate words](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+**A finite-window bound attained on two points.** Let $p_i>0$ be the probability of $x_i$ in a finite window and put $f_{ij}=(n^{\mathsf T}R_y(bx_j)R_x(ax_i)v)^2$. The shared-minus-independent gap is
+
+$$
+\delta\mathbb E[(n^{\mathsf T}Rv)^2]
+=\sum_{i<j}p_i p_j(f_{ii}+f_{jj}-f_{ij}-f_{ji}).
+$$
+
+Since $f_{ij}\in[0,1]$, the absolute gap is at most $1-\sum_i p_i^2$. Every positive-weight window on two points $x_1<x_2$ can attain this bound. Choose $a=\pi/[2(x_2-x_1)]$, $b=2a$, $u=(0,1,1)/\sqrt2$, $v=R_x(-ax_1)u$ and $n=R_y(bx_1)u$. After canceling the first phase offsets, the signed readings have rows $(1,0)$ and $(0,-1)$. The mean squared projection is $1$ under sharing and $p_1^2+p_2^2$ under independent redraws. The signed means for this probe both equal $p_1-p_2$.
+
+**Projective readout of half-turns.** Give the two phases equal weight and conjugate first by the rational unit quaternion $1$ or $i$, then by $1$ or $j$. With source $v=e_z$, the pairs $(1,1),(1,j),(i,1),(i,j)$ give $e_z,-e_z,-e_z,e_z$, respectively. Sharing selects the first and last pairs, while independent redraws weight all four equally. The signed $z$ component therefore has mean $1$ under sharing and $0$ under independent redraws. The pure imaginary quaternions $k,-k$ represent the two directed Hopf outputs. The nonzero integer factors $1,-1$ give $1k=(-1)(-k)$, so the outputs define the same line under $\operatorname{RayEquiv}$. For this source, any fixed analyzer $n$ gives the same squared projection $(n^{\mathsf T}e_z)^2$ for all four pairs. [Signed integer ray equivalence in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b854253540b163efc0aa7c016d10143e58cc9bcb/books/omega-math/en/ch03-canonical-ternion-manifold.md#thm-ch03-quaternion-norm-and-heap-laws)
+
+In a second setting, change both the source and the analyzer to $v=n=(e_x+e_y)/\sqrt2$. In the same pair order, the outputs are $v,w,-w,-v$, where $w=(-e_x+e_y)/\sqrt2$ is orthogonal to $v$. The signed projections are $1,0,0,-1$, so the mean squared projections are $1$ under sharing and $1/2$ under independent redraws.
 
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 

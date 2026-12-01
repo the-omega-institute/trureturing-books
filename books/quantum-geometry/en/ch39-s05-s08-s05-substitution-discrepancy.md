@@ -753,6 +753,202 @@ Hermisson's discussion of multi-letter substitutions with marginal renormalizati
 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] rules out using the uniform logarithmic interval bound as a premise for an inverse-matrix estimate. [@thm-ch39-p2e-tribonacci-uniform-log-squared] supplies control of alternating charge on the actual word, uniformly over starts. Together with the finite-product identity above, it provides a combinatorial input for analyzing hopping ratios. Estimating the full-inverse mass on actual odd repeated windows gives the parameter-uniform bound $73728/N_j$ for the specified prefixes. See [@ex-ch39-p2e-tribonacci-prefix-rate]. At an arbitrary start, the bidiagonal inverse relates the spectral distance to the maximum signed charge among odd-length intervals starting at locally even bonds. For fixed $0<\rho<1$, the sharp asymptotic shows that the zero-energy spectral distance decays faster than any inverse power. The length of the internal interval is free to vary, while $E(m)$ above prescribes an exact length $m$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. At half filling, the alternating-charge bound controls the local inverse on an even interval. This in turn controls the spatial compression of the full negative-energy projection and gives a squared-logarithmic interval entropy bound. [@rem-ch39-p2e-tribonacci-half-filled-interval] The relation between the spatial cut of the chain and its internal window remains to be established. At half filling, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one, uniformly over starts. At every start a subsequence has bounded midpoint entropy. [@rem-ch39-p2e-tribonacci-bounded-midpoints] At typical half-lengths the midpoint entropy has logarithmic order. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] Stationary moments determine the typical coefficient. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
 :::
 
-::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
-What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $L_r=(h_{2r}(C)-1)/4$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[32(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
+::: {.remark #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
+**Manual derivation.** What is the sharp lower coefficient of $E(m)$ when the length is fixed before taking the supremum over starts? For the actual Tribonacci word,
+
+$$
+\begin{aligned}
+\liminf_{m\to\infty}\frac{E(m)}{(\log_\Lambda(m+2))^2}
+&=\frac12,\\
+\liminf_{m\to\infty}\frac{E(m)}{(\log(m+2))^2}
+&=\frac{1}{32(\log\beta)^2}.
+\end{aligned}
+$$
+
+For every integer $m\ge1$, take $n=\min\{k\ge0:m<h_k(A)\}$. There is a length-$m$ interval starting at $s$ and contained in the actual prefix $\tau^{n+1}(A)$ such that
+
+$$
+\bigl|F(W_{[s,s+m)})\bigr|\ge\frac{n(n+1)}2-7n-4.
+$$
+
+The empty interval gives $E(0)=0$.
+
+Let $I(X)=\{0,\ldots,|\tau(X)|-1\}$, and write $X[i]$ for letter $i$ of $\tau(X)$, numbered from zero. Let $P_i$ count the first $i$ letters of $\tau(A)$ as a row, and let $h_k$ be the length column, both in the order $A,B,C$. The finite calculation uses
+
+$$
+\begin{aligned}
+(\tau(A),\tau(B),\tau(C))
+&=(\mathtt{ABACABAABACAB},\mathtt{ABACABAABAC},\mathtt{ABACABA}),\\
+h_0&=(1,1,1)^{\mathsf T},\qquad h_k=Mh_{k-1},\\
+M&=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix}.
+\end{aligned}
+$$
+
+Locate $m$ as an offset in $\tau^n(A)$ by following the child containing it at each level. The resulting address is $g_n,\ldots,g_1$, and the residual offsets $R_k$ satisfy
+
+$$
+R_n=m,\qquad R_k=P_{g_k}h_{k-1}+R_{k-1},\qquad R_0=0.
+$$
+
+Minimality of $n$ gives $m\ge h_{n-1}(A)$, so $g_n\in\{1,\ldots,12\}$.
+
+At level $k$, write the state as $u=(c,a,b,d,p,q)$. The letters $c,a,b$ label the target block and the left and right endpoint blocks, $d\in\mathbb Z^3$ is the displacement row, and $p,q\in\{-1,1\}$ are the endpoint signs. The proper endpoint offsets $t,v$ must satisfy $v-t=R_k+d h_k$. For a root take a factor $Y=X_0\cdots X_J\in\{\mathtt A,\mathtt{CA},\mathtt{AA},\mathtt{ACA}\}$ of $\tau(A)$. Set $(c,a,b)=(A,X_0,X_J)$ and let $d$ be the negative count row of $X_0\cdots X_{J-1}$. For each $Y$ take both signs $p$ and set $q=-p(-1)^J$. Then adding the lengths of the $J$ crossed blocks back to $v-t$ gives $m$.
+
+Given $g=g_k\in I(c)$, for each $i\in I(a)$ and $j\in I(b)$ subtract the skipped prefix lengths from their respective offsets. The successor state $u'=(c',a',b',d',p',q')$ is given by
+
+$$
+\begin{aligned}
+d'&=dM+P_g+P_i-P_j,\\
+(c',a',b')&=(c[g],a[i],b[j]),\\
+(p',q')&=\bigl(p(-1)^{i+1},q(-1)^{j+1}\bigr).
+\end{aligned}
+$$
+
+At level one the terminal condition is $\sum_X d'_X=0$, since all three proper offsets at level zero are zero.
+
+In the notation $T_k=-Z_k$, the concatenation formula for the resulting interval reads
+
+$$
+p\epsilon_n(-1)^t Q(s,m)
+=pT_n(t)+qT_n(v)-p\sum_{\ell=0}^{J-1}(-1)^\ell d_n(X_\ell).
+$$
+
+The complete-block correction has absolute value at most $2n+2$. Its sum has zero, one or two terms, with all $d_n(X)$ in $[0,2n+2]$ and opposite signs in the two-term case. Put $\chi_i=\mathbf1_{\{4\le i\le10\}}$. Descent through child $i$ gives
+
+$$
+\begin{aligned}
+T_k &=2k\chi_i+c_i+(-1)^{i+1}T_{k-1},\qquad T_0=1,\\
+(c_i)_{i=0}^{12}&=(0,0,1,1,1,1,2,2,2,1,1,1,1).
+\end{aligned}
+$$
+
+The two endpoints contribute $2kw+pc_i+qc_j$ at level $k$, where $w=p\chi_i+q\chi_j$. Assign this move the cost $1-2w$ in the finite calculation.
+
+Starting from the eight roots, enumerate all the pairs $(i,j)$ above for every state $u$ reached and each $g\in I(c)$. Let $D(u,g)$ be the minimum cost among moves satisfying the terminal condition. Record terminal moves before closing the state set under successors satisfying both tests
+
+$$
+\begin{aligned}
+\max_{1\le r\le3}\bigl(d'h_r+h_r(a')+h_r(c')\bigr)&>0,\\
+\min_{1\le r\le3}\bigl(d'h_r-h_r(b')\bigr)&<0.
+\end{aligned}
+$$
+
+Here $h_1,h_2,h_3$ are $(13,11,7)^{\mathsf T}$, $(149,125,81)^{\mathsf T}$ and $(1705,1431,927)^{\mathsf T}$, respectively. Write $(u,g)\to u'$ for a retained transition and keep the least cost $C(u,g,u')$ when transitions coincide. The tests restrict the enumeration. The interval construction uses the legal child indices and the terminal equality.
+
+Every empty minimum is $6$. Initialize $B_0(u,g)=\max\{0,D(u,g)\}$ on entries with $D(u,g)\le5$, leaving the other entries undefined. For $r=0,\ldots,6$, update synchronously. For every $(u,g)$ in the domain of $B_r$, compute
+
+$$
+\begin{aligned}
+N_r(u,g;g')
+&=\min_{\substack{u':\ (u,g)\to u'\\ (u',g')\in\operatorname{dom} B_r}}
+\bigl(C(u,g,u')+B_r(u',g')\bigr),\\
+\widetilde B_{r+1}(u,g)
+&=\max\left\{B_r(u,g),\ \max_{g'\in I(c[g])}N_r(u,g;g')\right\}.
+\end{aligned}
+$$
+
+Store $\widetilde B_{r+1}(u,g)$ in $B_{r+1}$ if it is at most $5$. Leave all other entries of $B_{r+1}$ undefined. The closure has $948$ states and $80\,256$ transitions. With $H=B_7$, the counts for budgets $0,1,2,3,4,5$ are $2094,952,1068,494,619,3$, totaling $5230$. Direct checks on every retained entry give $D(u,g)\le H(u,g)$ and $N_7(u,g;g')\le H(u,g)$ for each $g'\in I(c[g])$. Among the eight roots there is no retained entry for $g=0$. The minimum root budget is $1$ for $g=1$ and $0$ for each $g=2,\ldots,12$.
+
+For a given target address, choose a root with budget at most $1$ after reading $g_n$. At each $k>1$, use the next digit $g_{k-1}$ to choose a pair of endpoint children satisfying the successor inequality. At level one take a terminal move. Starting from the two zero offsets at level zero, add back the skipped prefix lengths at each level. The recovered offsets lie in their chosen parent blocks, and the displacement relation lifts at each step. If $\tau(A)=UYV$, take $s=|\tau^n(U)|+t$, where $t$ is the recovered left offset at level $n$. Both endpoints lie within $\tau^n(Y)$, and their displacement plus the crossed-block lengths is exactly $m$.
+
+Write $H_k$ for the budget along the chosen path at level $k$ and put $H_0=0$. Each step satisfies $2w_k-1\ge H_{k-1}-H_k$. Multiplying by $k$ and summing gives
+
+$$
+\begin{aligned}
+\sum_{k=1}^n2k w_k
+&\ge\frac{n(n+1)}2-nH_n+\sum_{k=0}^{n-1}H_k\\
+&\ge\frac{n(n+1)}2-n .
+\end{aligned}
+$$
+
+The endpoint constants cost at most $4n$ in total, level zero at most $2$, and the complete blocks at most $2n+2$. This gives the stated charge bound. Since $h_{n-1}(A)\le m<h_n(A)$, we have $\log_\Lambda(m+2)=n+O(1)$, so the base-$\Lambda$ lower limit is at least $1/2$. The even-level quarter-$C$ lengths $L_r=(h_{2r}(C)-1)/4$ above satisfy $E(L_r)=2r(r+1)$ and $\log_\Lambda(L_r+2)=2r+O(1)$, giving equality.
+
+**A typical exact length.** For the actual Tribonacci word there is a computable constant $1.1742<g<1.63842$ such that, for every $\varepsilon>0$,
+
+$$
+\#\left\{1\le m\le M:
+\left|\frac{E(m)}{(\log_\Lambda(m+2))^2}-g\right|>\varepsilon\right\}=o(M).
+$$
+
+In particular, the ratio converges to $g$ along a set of natural density one. An exact evaluation of $g$ remains open.
+
+Fix $n\ge1$ and locate $0\le m<h_n(A)$ by its address $l_n,\ldots,l_1$ in $\tau^n(A)$. At level $k$ let $x$ be its residual offset in input type $c$. A state $(c,a,b,d,p,q)$ records the endpoint types $a,b$, their signs $p,q\in\{-1,1\}$, and the integer carry row $d$ in $v-t-x=d h_k$ for the proper endpoint offsets $t,v$. Use the $M,h_k,P_i,I(X),X[i]$ of the preceding proof. The root contexts are all factors $X_0\cdots X_J$ of $W$ of lengths one through three. Their list is
+
+$$
+A,\ B,\ C,\ AA,\ AB,\ AC,\ BA,\ CA,\ AAB,\ ABA,\ ACA,\ BAA,\ BAB,\ BAC,\ CAB.
+$$
+
+To reproduce it, start with $\{A\}$ and repeatedly take all factors of lengths one through three of the $\tau$-images of the current factors until the set is unchanged. Each output factor meets at most three nonempty letter images, so the iteration gives exactly the short factors of the nested prefixes $\tau^k(A)$. For each context take $(c,a,b)=(A,X_0,X_J)$, let $d$ be minus the count row of $X_0\cdots X_{J-1}$, and use both signs $p$ with $q=-p(-1)^J$.
+
+For a label $l\in I(c)$ and endpoint children $i\in I(a)$, $j\in I(b)$, form the successor and its gain
+
+$$
+\begin{aligned}
+d'&=dM+P_l+P_i-P_j,& (c',a',b')&=(c[l],a[i],b[j]),\\
+(p',q')&=(p(-1)^{i+1},q(-1)^{j+1}),&
+w&=p\,\mathbf1_{\{4\le i\le10\}}+q\,\mathbf1_{\{4\le j\le10\}} .
+\end{aligned}
+$$
+
+Keep a root or successor with coordinates $(c,a,b,d,p,q)$ precisely when
+
+$$
+\min_{0\le r\le3}(d h_r-h_r(b))<0,\qquad
+\max_{0\le r\le3}(d h_r+h_r(a)+h_r(c))>0.
+$$
+
+Here the test columns are $(1,1,1)^{\mathsf T}$, $(13,11,7)^{\mathsf T}$, $(149,125,81)^{\mathsf T}$ and $(1705,1431,927)^{\mathsf T}$. The polynomial $X^3-11X^2-5X-1$ annihilates $M$, so every length column is a nonnegative combination of the test columns. Thus the proper-offset inequalities $-h_k(a)-h_k(c)<d h_k<h_k(b)$ imply both tests. Adjoin all retained destinations until the state set closes. Keep the largest gain for each (source, label, destination). This gives 20 roots, 948 states on 32 distinct carry rows and 80,256 labelled edges. Exactly 356 states satisfy the acceptance condition $\sum_X d_X=0$ at level zero.
+
+Let $V_n$ be the maximum of $\sum_{k=1}^n 2kw_k$ along a path from a root to an accepting state on the given address. The decomposition $W=\tau^n(W)$ and $2h_n(C)>h_n(A)$ place every interval of length $m$ in one of the root contexts, with boundary offsets assigned to the following block. Its offsets descend along retained edges. Conversely, all three offsets at level zero are zero, so the acceptance equation gives the required displacement there. Adding back the skipped prefix lengths lifts it at each level, with the recovered offsets inside the chosen children. The root row then gives length $m$ in an actual occurrence of its context. Maximizing over both root signs takes the absolute charge. Each edge retained at its largest gain has a realizing pair of children, so this maximization also justifies the edge deduplication. The recursion for $T_k=-Z_k$ above gives the leading term $2kw_k$ at level $k$ and an error of at most $4$ from the two endpoint constants. The leaf terms cost at most $2$ and the top complete blocks at most $2n+2$. Thus $|E(m)-V_n|\le6n+4$, uniformly over the length range.
+
+Set $\iota=pq(-1)^{\sum_X d_X}$. It equals $-1$ at every root and changes to $\iota(-1)^l$ under label $l$, since the rows of $M$ have odd sums and $\sum_X(P_i)_X=i$. The word $3333$ has the following Boolean reset property. For each state $s$, start with $R_0(s)=\{s\}$ and form $R_{k+1}(s)$ by taking the union of all label-$3$ destinations from $R_k(s)$. In each source phase, the numbers of distinct nonempty sets for $k=1,2,3,4$ are $100,56,13,1$. At $k=4$ the one nonempty set has size 48 and occurs for 342 sources in each phase. Therefore two paths reading the same four labels with the same incoming phase can be joined across those labels, using the source of the first and the destination of the second.
+
+Choose each input child $l$ from $(c,\iota)$ with probability $r_{c[l]}/(\Lambda r_c)$ and move to $(c[l],\iota(-1)^l)$, where $r=(1,\beta-1,\beta^{-1})^{\mathsf T}$ is the right Perron vector of $M$. The chain is irreducible since labels $0,1,3$ reach $A,B,C$ from every type, and $1,0$ changes the phase at $A$. The loop at $A$ on label $0$ gives aperiodicity, so the stationary input is ergodic. The stationary mass of $(c,\iota)$ is $u_cr_c/(2u^{\mathsf T}r)$, with left Perron vector $u^{\mathsf T}=(1,\beta^{-1},\beta^{-2})$. Indeed each child label acts bijectively on the two phases, and $u^{\mathsf T}M=\Lambda u^{\mathsf T}$. Every legal finite input from a given type and phase admits a path with these input coordinates and unrestricted endpoints, which we call a free path. To see this, prepend an address reaching the given type and phase from $(A,-1)$. The resulting address has a rooted accepted path supplied by the interval from zero to its offset in the initial $A$ block. Restrict that path to the original input.
+
+On a stationary input let $G_{i,j}$ be the maximum unweighted gain of a free path on steps $i$ through $j-1$, with $G_{i,i}=0$. It has $|G_{i,j}|\le2(j-i)$ and is subadditive, since any path splits at the join. Kingman's subadditive ergodic theorem gives $G_{0,n}/n\to g$ in $L^1$, with $g=\inf_{j\ge1}a_j/j$ and $a_j=\mathbb E G_{0,j}$. Let $U_n$ be the corresponding weighted free maximum, with weights $2n,2(n-1),\ldots,2$. On any path the weighted sum equals twice the sum of its prefix gains. On a path attaining $G_{0,n}$ the prefix of length $j$ gains at least $G_{0,n}-G_{j,n}$. Consequently
+
+$$
+2nG_{0,n}-2\sum_{j=1}^n G_{j,n}\le U_n\le2\sum_{j=1}^n G_{0,j}.
+$$
+
+After division by $n^2$, both bounds tend to $g$ in $L^1$ by stationarity and the limit for $G_{0,j}/j$.
+
+Each disjoint four-step block has conditional probability at least $\delta=\min_c r_C/(\Lambda^4 r_c)>0$ of reading $3333$, since label $3$ always leads to $C$. For an input starting at $(A,-1)$, take a rooted accepted path and splice the weighted free optimizer into it at the first and last distinct reset blocks on the four-step grid. The probability that any specified run of $s$ grid blocks contains no reset is at most $(1-\delta)^s$, by conditioning in chronological order. Hence with probability tending to one the two splices exist, and the replaced prefix and suffix, including the splice blocks, have total length $b=o(n)$ in probability. Each replaced step changes the weighted gain by at most $8n$. The rooted accepted maximum is bounded above by $U_n$ and below by $U_n-8nb$ on this event. Conditioning the stationary limit on $(A,-1)$ preserves convergence in probability because this state has positive mass. The splice and the uniform charge error therefore give $E(m)/n^2\to g$ in probability for the address law from $(A,-1)$.
+
+For an effective lower bound on $g$, take free optimizers on two adjacent blocks and an arbitrary free path on their union. On each side of the join, use the nearest reset on the respective grid of disjoint four-step blocks counted from the join. Keep the two optimizers outside these resets and use the full path in between. If a side has no reset, use the full path on that side. The discarded length per side, including the reset itself, has expectation at most $4/\delta$ by summing the geometric tail, with any leftover steps counted if all full grid blocks fail. Each discarded step loses at most four unweighted gain units. It follows that
+
+$$
+a_j+a_k-32/\delta\le a_{j+k}\le a_j+a_k,\qquad
+\frac{a_j}{j}-\frac{32}{\delta j}\le g\le\frac{a_j}{j}.
+$$
+
+The second pair follows by iterating on equal blocks and taking the limit. For fixed $j$, propagate maximum gains from all states of the initial type and phase along every legal $j$-step address and average over its stationary probability. This computes $a_j$ by a finite algebraic sum. The bracket and rational interval arithmetic for $\beta$ give any prescribed accuracy.
+
+Five input steps give a numerical upper bound. For a legal five-digit word from type $c$ to type $y$, compute the free maximum $G$ by propagating the best gain along edges with the prescribed labels, once for each incoming phase. Sum these two values over words from $c$ to $y$ to form the entry $N_{cy}$. With types in the order $A,B,C$ this gives
+
+$$
+N=\begin{pmatrix}1997625&1079787&585669\\1676351&906129&491468\\1067640&577181&312803\end{pmatrix},\qquad
+g\le\frac{a_5}{5}=\frac{u^{\mathsf T} N r}{10\Lambda^5u^{\mathsf T}r}.
+$$
+
+Indeed each address from $c$ to $y$ has conditional probability $r_y/(\Lambda^5r_c)$, and each incoming phase has half of the stationary mass of $c$.
+
+For a lower bound start at the offset with address $7^n$ in the initial $A$ block. At a given length $m<h_n(A)$ its right endpoint lies in one of the first three blocks. The left sign in the $T$ recursion is $+1$, and the initial right sign is $q=-(-1)^J$ at $J$ crossings. For a legal triple of child indices $w=(i,j,l)$ write
+
+$$
+R(w)=P_i M^2+P_j M+P_l,\quad s(w)=s_i s_j s_l,\quad H(w)=\chi_i+s_i\chi_j+s_i s_j\chi_l,\qquad s_i=(-1)^{i+1}.
+$$
+
+On each disjoint group of three steps let the original paths be $777$ on the left and $w$ on the right. Among replacements $(b,w')$ with the same respective final types and signs, retain those satisfying $R(b)-R(777)=R(w')-R(w)$. Both endpoints have then moved by precisely the same integer length, and the next group of steps still starts with the same types and signs. Maximize the gain $D(c,q,w)=H(b)-3+q(H(w')-H(w))$, including the original pair so the maximum is nonnegative. Summing $D$ over both initial right signs and every triple from right type $c$ to $y$ gives
+
+$$
+K=\begin{pmatrix}1062&578&230\\714&390&134\\552&300&116\end{pmatrix},\qquad
+g\ge 1+\frac{u^{\mathsf T}Kr}{6\Lambda^3u^{\mathsf T}r}.
+$$
+
+For this right endpoint the sign updates by $s_i$ and both signs again have equal stationary mass. Index $0$ reaches $A$ and flips the sign, $7$ loops at $A$ with its sign unchanged, and $1,3$ from $A$ reach $B,C$. Thus the chain and its three-step sampling are ergodic. The original right gain $qH(w)$ has mean zero. The left gain is three per triple, and the stationary mean of $D$ is $u^{\mathsf T}Kr/(2\Lambda^3u^{\mathsf T}r)$. Weighting each triple by twice its starting level changes the total by $O(n)$ and the sum of the triple weights is $n^2/3+O(n)$. Summation by parts applies the ergodic mean with these weights. In each of the at most three right blocks the map from $m$ to its proper offset is injective, and its starting sign is fixed. The uniform-address comparison below transfers the lower bound to a set of lengths of proportion tending to one. Comparing with convergence to $g$ proves the inequality. Substitution of the rational bracket $1.83928675521416<\beta<1.83928675521417$ into the two matrix bounds gives $1.1742<g<1.63842$.
+
+A depth-$n$ address ending at $y$ has probability $r_y/(\Lambda^n r_A)$. Its ratio to the uniform mass $1/h_n(A)$ on integer offsets stays between positive constants independent of $n$, since $h_n(A)/\Lambda^n$ does. Under this uniform law, $\log_\Lambda(m+2)/n\to1$ in probability. The upper deviation is ruled out by $\log_\Lambda(h_n(A)+2)=n+O(1)$, and for any fixed $0<\eta<1$ the proportion with $m+2<\Lambda^{(1-\eta)n}$ is $O(\Lambda^{-\eta n})$. Thus the normalized discrepancy converges in probability to $g$ for uniform offsets as well. For arbitrary integer $M\ge1$ take the least $n$ with $h_n(A)>M$. Then $h_n(A)\le13 h_{n-1}(A)\le13M$, which gives the claimed $o(M)$ count at every fixed tolerance.
+
+Finally choose increasing $M_j$ so that, for every $M\ge M_j$, the exceptional fraction at tolerance $1/j$ is at most $1/j$. In each band $[M_j,M_{j+1})$ exclude the lengths exceptional at that band's tolerance. For $M$ in band $j$, all excluded lengths up to $M$ are exceptional at tolerance $1/j$, so the excluded fraction tends to zero. Along the remaining lengths the ratio tends to $g$. By the hopping product at the start of this section, for any fixed $0<\rho<1$ the maximum absolute log of the alternating hopping product over all starts at length $m$ equals $|\log\rho|E(m)$. Its density-one coefficient on the same set of lengths is therefore $|\log\rho|g$.
 :::

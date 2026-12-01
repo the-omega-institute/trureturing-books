@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "165ded8ce0530f18467e1b917d2051472d741509",
-  "pinned_at": "2026-12-01T14:42:12Z",
+  "commit": "9a55199d10c44245480ca1bb7c7110aa9a7e70bb",
+  "pinned_at": "2026-12-01T15:39:16Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -30387,6 +30387,110 @@
       "line": 270,
       "signature": "theorem signed_cycle_factorization (c : L → A) (B : Face c) (hB : TopFacet c B.val) (hR : restrictionFace c B.val = B.val) : (∃! z, SignedNormalized c B z) ∧ (∀ z, SignedNormalized c B z → B.val = ∅ → ∀ F : Face c, z F = simplex ∅ F.val) ∧ ∀ e, LeastNonloop (signedMatroid c) e → let C"
     },
+    "D5/S3/TotalVariation/HeightReuseCountReadout.count_inverse_gain": {
+      "module": "D5/S3/TotalVariation/HeightReuseCountReadout",
+      "name": "D5.S3.TotalVariation.HeightReuseCountReadout.count_inverse_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:d8a43cfc7cd671d942aa5c66a70f153bb9a7f6299ead7acb9b481928e6588aa0",
+      "line": 175,
+      "signature": "theorem count_inverse_gain (n : ℕ) (B : ℝ) : (∀ e : Fin (n+2) → ℝ, (∑ k,e k)=0 → totalVariation (decode (countDecoder (n+1)) e) 0 ≤ B*errorSize e) ↔ 4*5^n ≤ B",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeightReuseCountReadout.count_law_reconstruction": {
+      "module": "D5/S3/TotalVariation/HeightReuseCountReadout",
+      "name": "D5.S3.TotalVariation.HeightReuseCountReadout.count_law_reconstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:d8a43cfc7cd671d942aa5c66a70f153bb9a7f6299ead7acb9b481928e6588aa0",
+      "line": 65,
+      "signature": "theorem count_law_reconstruction {d : ℕ} (w : (Fin d → Bool) → ℝ) : (∑ k : Fin (d+1), C (observedCounts w k) * countColumn d k) = ∑ r : Fin d → Bool, C (w r) * X^(countBits r).val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeightReuseIdentifiability.mask_moment_determinant": {
+      "module": "D5/S3/TotalVariation/HeightReuseIdentifiability",
+      "name": "D5.S3.TotalVariation.HeightReuseIdentifiability.mask_moment_determinant",
+      "kind": "theorem",
+      "statement_id": "sha256:3d150a305a1b18e9f406ece2152b6f094d8665d623a54e3ee9717d2c4513f741",
+      "line": 79,
+      "signature": "theorem mask_moment_determinant (w : Z → ℝ) (x y : I → Z → ℝ) : (momentMatrix w x y).det = ∏ S : Finset I, ∑ z, w z * ∏ i ∈ S, (y i z - x i z)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeightReuseIdentifiability.mask_moment_identifiability": {
+      "module": "D5/S3/TotalVariation/HeightReuseIdentifiability",
+      "name": "D5.S3.TotalVariation.HeightReuseIdentifiability.mask_moment_identifiability",
+      "kind": "theorem",
+      "statement_id": "sha256:3d150a305a1b18e9f406ece2152b6f094d8665d623a54e3ee9717d2c4513f741",
+      "line": 131,
+      "signature": "theorem mask_moment_identifiability (w : Z → ℝ) (x y : I → Z → ℝ) (hw : ∑ z, w z = 1) : Set.InjOn (momentMatrix w x y).mulVec ({p : Finset I → ℝ | (∀ T, 0 ≤ p T) ∧ ∑ T, p T = 1}) ↔ ∀ S : Finset I, (∑ z, w z * ∏ i ∈ S, (y i z - x i z)) ≠ 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeightReuseInverseGain.height_reuse_tensor_gain": {
+      "module": "D5/S3/TotalVariation/HeightReuseInverseGain",
+      "name": "D5.S3.TotalVariation.HeightReuseInverseGain.height_reuse_tensor_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:316ec3ac435da21df18698f855f172bc09f933cc12369b0db97336c840f16737",
+      "line": 178,
+      "signature": "theorem height_reuse_tensor_gain (n : ℕ) (C : ℝ) (hC : 0 ≤ C) : (∀ e : (Fin (n+1) → Bool) → ℝ, (∑ i, e i) = 0 → totalVariation (decode tensorInverse e) 0 ≤ C * errorSize e) ↔ 4*5^n ≤ C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeightReuseInverseGain.signed_gain_iff_columns": {
+      "module": "D5/S3/TotalVariation/HeightReuseInverseGain",
+      "name": "D5.S3.TotalVariation.HeightReuseInverseGain.signed_gain_iff_columns",
+      "kind": "theorem",
+      "statement_id": "sha256:316ec3ac435da21df18698f855f172bc09f933cc12369b0db97336c840f16737",
+      "line": 67,
+      "signature": "theorem signed_gain_iff_columns (L : J → I → ℝ) {C : ℝ} (hC : 0 ≤ C) : (∀ e : I → ℝ, (∑ i, e i) = 0 → totalVariation (decode L e) 0 ≤ C * errorSize e) ↔ ∀ a b : I, totalVariation (fun j => L j a) (fun j => L j b) ≤ C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain": {
+      "module": "D5/S3/TotalVariation/HeterogeneousHeightReuseNoise",
+      "name": "D5.S3.TotalVariation.HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain",
+      "kind": "theorem",
+      "statement_id": "sha256:b0f0396d9eef282a24326270a9fd0ab9a89d0bedd8fe22d0b41ab3a87f09756e",
+      "line": 352,
+      "signature": "theorem heterogeneous_reporting_gain (η : I → ℝ) (j : I) (maximal : ∀ i, magnitude (η i) ≤ magnitude (η j)) (C : ℝ) : ((∀ e : (I → Bool) → ℝ, (∑ o, e o)=0 → totalVariation (decode (jointInverse η) e) 0 ≤ C*errorSize e) ↔ extremeGain η j ≤ C) ∧ totalVariation (fun r => jointInverse η r (fun i => baseBit (η i))) (fun r => jointInverse η r (extremeWord η j)) = extremeGain η j",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips": {
+      "module": "D5/S3/TotalVariation/HeterogeneousHeightReuseNoise",
+      "name": "D5.S3.TotalVariation.HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips",
+      "kind": "theorem",
+      "statement_id": "sha256:b0f0396d9eef282a24326270a9fd0ab9a89d0bedd8fe22d0b41ab3a87f09756e",
+      "line": 60,
+      "signature": "theorem inverse_gate_cancels_flips (η : I → ℝ) : (∀ r s : I → Bool, (∑ o, jointInverse η r o * jointForward η o s) = if r=s then 1 else 0) ↔ ∀ i, η i ≠ 1/2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/TotalVariation/Metric.total_variation_eq_zero_iff": {
       "module": "D5/S3/TotalVariation/Metric",
       "name": "D5.S3.TotalVariation.Metric.total_variation_eq_zero_iff",
@@ -30522,6 +30626,32 @@
       "statement_id": "sha256:6bf07124e9b609fb715e2bc717ac79c4525a423b07fee29631bf6814c46d89b6",
       "line": 258,
       "signature": "theorem pinsker_inequality {ι : Type*} [Fintype ι] (p q : ι → ℝ) (hp : (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1) (hq : (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1) (hac : ∀ i, q i = 0 → p i = 0) : 2 * (totalVariation p q) ^ 2 ≤ klDivergence p q"
+    },
+    "D5/S3/TotalVariation/SharedHeightAgreement.agreement_cell_reconstruction": {
+      "module": "D5/S3/TotalVariation/SharedHeightAgreement",
+      "name": "D5.S3.TotalVariation.SharedHeightAgreement.agreement_cell_reconstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:66668f8a1928a63245a17b26e72a49968633cea0a3fd0d67f36b62058d508423",
+      "line": 141,
+      "signature": "theorem agreement_cell_reconstruction (w : H → ℝ) (v : K → ℝ) (a : I → H → ℝ) (b : I → K → ℝ) (M : Finset I) (o : I → Bool) : (2:ℝ)^Fintype.card I * agreementLaw w v a b M o = ∑ S : Finset I, character S o * ((∑ h, w h*(gateProduct a S h*gateProduct a (S∩M) h)) * (∑ k, v k*gateProduct b (S\\M) k))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments": {
+      "module": "D5/S3/TotalVariation/SharedHeightAgreement",
+      "name": "D5.S3.TotalVariation.SharedHeightAgreement.agreement_walsh_moments",
+      "kind": "theorem",
+      "statement_id": "sha256:66668f8a1928a63245a17b26e72a49968633cea0a3fd0d67f36b62058d508423",
+      "line": 82,
+      "signature": "theorem agreement_walsh_moments (w : H → ℝ) (v : K → ℝ) (a : I → H → ℝ) (b : I → K → ℝ) (M S : Finset I) : walsh S (agreementLaw w v a b M) = (∑ h, w h * (gateProduct a S h * gateProduct a (S∩M) h)) * (∑ k, v k * gateProduct b (S\\M) k)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Analytic/NymanCompletionFactorError.uniform_completion_factor_mellin_error": {
       "module": "D5/S3/Weil/Analytic/NymanCompletionFactorError",
@@ -30769,6 +30899,14 @@
       "statement_id": "sha256:d975d2e214bb2f46e998a7ce2ffb07ec31eac8f225a640770778c014b4bb4be6",
       "line": 291,
       "signature": "theorem complete_chebyshev_tail_identity (h : IntegrableOn (fun u : ℝ => (Chebyshev.psi u - u) / u ^ 2) (Ioi 1)) {t : ℝ} (ht : 2 ≤ t) : (∫ u in Ioi t, (Chebyshev.psi u - u) / u ^ 2) = Chebyshev.psi t / t - (∑ n ∈ Finset.Ioc 0 ⌊t⌋₊, ArithmeticFunction.vonMangoldt n / (n : ℝ)) + Real.log t - 1 - Real.eulerMascheroniConstant"
+    },
+    "D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le": {
+      "module": "D5/S3/Weil/Mertens/Cryptids/Schoenfeld",
+      "name": "ConjectureMachines.Semantics.Riemann.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le",
+      "kind": "theorem",
+      "statement_id": "sha256:6fa7e0d00b03b488ae271c5296a2ce209df393a41f36878fff776d05a1a5c3c1",
+      "line": 45,
+      "signature": "theorem abs_psi_sub_self_le_seven_eighths_of_five_thousand_le (hRH : RiemannHypothesis) {x : ℝ} (hx : 5000 ≤ x) : SchoenfeldPsiBound x"
     },
     "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation.mem_criticalStrip_of_isNontrivialZetaZero": {
       "module": "D5/S3/Weil/Mertens/Cryptids/VonMangoldtCount/Foundation",
