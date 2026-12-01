@@ -610,6 +610,22 @@ $$
 $$
 A positive fraction of ordinates still exceeds each fixed large threshold. The third path changes the high-amplification tail from reciprocal to inverse-square decay. For the limiting uniform distribution, $A_2$ has infinite mean and $A_3$ has finite mean but infinite second moment. Passing to unbounded empirical moments would also require control of ordinates exceptionally close to the origin of the phase torus.
 
+<a id="ou-native-echo-triangular-prime-smoothing"></a>
+
+**Does the prime-power trough survive a smoother height cutoff?** Keep the same three optical paths, ordinates and scale $u_T=u_*+v/T$ as in the [detuning experiment](#ou-native-echo-prime-detuning). Give each ordinate $0<\gamma\le T$ the triangular weight $1-\gamma/T$ and normalize by the sum $W_T$ to obtain the mean energy $\overline H_{\triangle}$. The identity $W_T=T^{-1}\int_0^T N(t)\,dt$ gives $W_T\sim T\log T/(4\pi)$.
+
+`ARGUED` Integration by parts against the central zero sum now inserts $(1-t/T)e^{icvt/T}$. The real part of the Landau main term uses
+$$
+\int_0^T(1-t/T)\cos(cvt/T)\,dt
+=\frac{T}{2}\operatorname{sinc}^2(cv/2).
+$$
+For fixed $v$ the integrated logarithmic remainder is still $O_{u_*,v}(\log T)$. After normalization,
+$$
+\lim_{T\to\infty}\log T\,(\overline H_{\triangle}-6)
+=2\sum_{c\in\{2,3,\sqrt2\}}\frac{\Lambda(e^{cu_*})}{e^{cu_*/2}}\operatorname{sinc}^2(cv/2).
+$$
+At $u_*=\log2$ and $v=\pi/2$ the right side is $(4+8/(9\sqrt2))\log2/\pi^2>0$. Equal weights gave a negative leading correction at the same setting. With triangular weights the contributions of $4,8$ first vanish together at $|v|=2\pi$. For the same 10142 ordinates at $T=10000$, the weighted energies at $v=0,\pi/2,2\pi$ are $6.200107,6.053992,5.998648$ to six decimal places. The last value illustrates the finite-height error even at a zero of the nonnegative asymptotic coefficient. Smoothing here changes the weights of the recorded ordinates on the same paths with the same endpoints.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
