@@ -77,6 +77,59 @@ Consequently both routes share the endpoint normal clock, their coordinate time 
 
 The endpoint normal overlap along the constructed three-leg family decreases from one with a strictly negative quadratic term. The smooth expansion gives a strictly decreasing overlap for sufficiently small positive scale. Choosing the prescribed Cayley overlap $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ at a sufficiently high positive zero makes the scale of order $\gamma^{-1}$ and the transport separation of order $\gamma^{-2}$. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### Transverse separation with a meridian middle leg {#ou-body-equal-time-transverse-maximum}
+
+`ARGUED` In the intrinsic equal-length family use first-order leg lengths $X,Y$ in the two angular directions and $M$ in the meridian direction. By symmetry exchange the angular directions so $0<Y<X$. Every strict choice $M<(\sqrt X-\sqrt Y)^2$ gives an actual match at sufficiently small scale, using the same one-join implicit-function construction. In the tangent limit its maximum length is $\sqrt{2(M^2+X^2+Y^2)}$, which exceeds $M+X+Y$ precisely in the stated strict range. Its minimum, approached with a vanishing angular leg, is smaller than $M+X+Y$.
+
+Put $R=r_0$, $s=\sqrt{Y/X}$, $m=M/X$ and $k=2R^2$. The endpoint clock and leading transverse separation use the same scale. The clock is asymptotic to $\epsilon^2[M^2+(X^2+Y^2)/(2R^2)]$. The inverse-curvature analyzer has denominator $2\|L^{-1}d\|$, with $\|L^{-1}d\|^2=R^4M^2+R^2(X^2+Y^2)/2$. Using the fixed Cayley calibration $\tau\sim1/(8\gamma^2)$, the coefficient of $\gamma^{-2}$ in the separation is therefore
+$$
+C(s,m)=\frac{\sqrt2\,R\,m s^2}{8(1+s^4+km^2)^{3/2}} .
+$$
+It increases strictly with $m$ for $0<m<(1-s)^2$, since $1+s^4>2km^2$ there. The supremum over the meridian component is approached at $m=(1-s)^2$.
+
+On this limiting boundary the derivative in $s$ has the sign of
+$$
+P(s)=1-2s+(s-2)s^4+k(1+s)(1-s)^4 .
+$$
+The polynomial is strictly decreasing on $[0,1]$. The derivative of $(s-2)s^4$ is $s^3(5s-8)$, and the derivative of $(1+s)(1-s)^4$ is $-(1-s)^3(3+5s)$. Thus the unique root gives the sharp supremum. Exact rational substitution with outward square-root bounds gives $0.46822469<s_*<0.46822470$ and $0.00209484<C(s_*,(1-s_*)^2)<0.00209486$. The optimizing angular ratio is $Y/X=s_*^2$ and the limiting meridian ratio is $M/X=(1-s_*)^2$. Each coefficient uses a fixed strict design whose length-matching family is taken to small scale.
+
+### A waist-equator construction with tilted outer legs {#ou-body-tilted-intrinsic-equal-time}
+
+`ARGUED` The middle leg can lie on the waist equator. Take its endpoints $N_B,N_C$ on an equatorial great circle of the normal sphere and choose a unit imaginary vector $e$ perpendicular to their two-plane. Let $e_0$ be the unit real direction and choose orthogonal residuals
+$$
+P=\cos\theta\,e_0+\sin\theta\,e,\qquad
+Q=-\sin\theta\,e_0+\cos\theta\,e.
+$$
+Use consecutive normal angles $A\epsilon,B\epsilon,C\epsilon$ and take $N_A=\cos(A\epsilon)N_B+\sin(A\epsilon)P$ and $N_D=\cos(C\epsilon)N_C+\sin(C\epsilon)Q$. For positive fixed $A,B,C$, all four vertices are regular at sufficiently small scale. The two outer intrinsic short geodesics lie in the meridian–angular sections with underlying imaginary planes $\operatorname{span}\{N_B,e\}$ and $\operatorname{span}\{N_C,e\}$. Each section is the fixed locus of reflection in that plane and is totally geodesic. Its tangent at the join is perpendicular to the middle equatorial geodesic. Thus both actual joins are right. The two local normal joins are right too, and $P\perp Q$ gives the full endpoint cosine product.
+
+In the actual tangent-plane limit put $R=r_0$ and let $M,U$ be the magnitudes of the net meridian and angular displacements divided by $\epsilon$. Then
+$$
+\begin{aligned}
+M&=|A\cos\theta+C\sin\theta|/\sqrt2,\
+U&=R\sqrt{B^2+(C\cos\theta-A\sin\theta)^2},\
+T&=\sqrt{A^2\cos^2\theta/2+R^2A^2\sin^2\theta}
+   +RB+\sqrt{C^2\sin^2\theta/2+R^2C^2\cos^2\theta}.
+\end{aligned}
+$$
+Here $T$ is the limiting three-leg intrinsic length sum divided by $\epsilon$. Choose $A=1$, $B=97/100$, $C=8/5$, $\cos\theta=12/13$, and $\sin\theta=5/13$. Direct bounds give $M>U>0$ and $\sqrt{M^2+U^2}<T<M+U$. The one-join family with angular leg length between zero and $U$ gives two interior settings whose limiting lengths bracket $T$. Its two right conditions lift by the same implicit function argument since the meridian displacement is nonzero, so it supplies an intrinsic right join with exactly the three-leg length at each sufficiently small scale. The common endpoint clock and common travel speed then give equal coordinate and proper durations.
+
+The absolute determinant of the three first-order legs in the physical waist frame is $ABCR^2/\sqrt2$. The endpoint clock obeys $\tau\sim\epsilon^2(A^2+B^2+C^2)/2$, and the inverse-curvature analyzer has $\|L^{-1}d\|^2=R^4M^2+R^2U^2/2$. Thus at the same Cayley calibration the two-join separation has leading coefficient
+$$
+\frac{ABCR^2}{8\sqrt2(A^2+B^2+C^2)\sqrt{R^4M^2+R^2U^2/2}}
+$$
+on the $\gamma^{-2}$ scale. For the stated rational-angle choice it lies in $(0.02031667,0.02031669)$. This exceeds the meridian-middle-leg optimum within that family.
+
+This coefficient simplifies to $ABC/[8(A^2+B^2+C^2)^{3/2}]$, since $2M^2+U^2/R^2=A^2+B^2+C^2$. The same formula holds for any fixed near-waist three-leg design with a full normal cosine product and the curvature-calibrated analyzer. In a positively curved hypersurface, write $S$ for the shape operator in a principal orthonormal frame. The Gauss curvature operator on axes is $L=(\det S)S^{-1}$. Applying $S$ to the three physical leg vectors gives their leading normal vectors, which are mutually orthogonal by the full product law. Their determinant gains $\det S$, while $\|L^{-1}d\|=\|Sd\|/\det S$. The two factors cancel. Hence $1/(24\sqrt3)$ is a universal coefficient bound at fixed clock, by arithmetic–geometric mean. The equality condition requires three equal normal leg angles, together with feasibility of the actual equal-length comparison.
+
+Equal normal leg angles fail the leading actual length test. In a fully multiplicative three-leg route the three leading normal legs are mutually orthogonal. Orthogonality also in the actual metric at both joins forces either a pure meridian middle leg or a pure angular middle leg. Indeed a nonzero meridian component in the middle forces both outer legs into the angular plane, whose two orthogonal directions then force the middle to be meridional. With equal normal angles and meridian middle leg, the angular actual lengths are equal, and the strict failure follows from the preceding threshold.
+
+For an angular middle leg and equal unit normal lengths, let $h=1/\sqrt2$ and $t=\sin(2\theta)$. The three-leg actual length and the two displacement magnitudes in the tangent limit become
+$$
+T(t)=R+\sqrt{h^2+R^2+\sqrt{4h^2R^2+(h^2-R^2)^2t^2}},\qquad
+M(t)=h\sqrt{1+t},\qquad U(t)=R\sqrt{2-t}.
+$$
+For $0\le t\le1$ we have $M>U$. The largest one-join length is $M+U$. Split $[0,1]$ into 128 equal cells and bound $T$ from below at each left endpoint. Bound $M$ from above at the right endpoint and $U$ at the left endpoint. Outward rational square-root bounds give $T-(M+U)>0.03$ on every cell. For a negative $t$ with $M>U$, the upper length $M(t)+U(t)$ is at most $M(-t)+U(-t)$, by the difference-of-square-roots formula and $h>R$. When $M\le U$ the upper length is at most $2\sqrt3 R<h+2R\le T$. This exhausts all orientations. The feasible limiting designs, with the sum of squared normal lengths fixed, form a closed subset of the compact set of lengths and orthogonal orientations. It excludes equal normal lengths, so its optimal leading coefficient is strictly below $1/(24\sqrt3)$.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
