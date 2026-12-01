@@ -1,4 +1,4 @@
-# Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
+# G.6 Rational Inputs and Exact Right Turns of Native Gates {#sec-ou-rational-orthogonal-gates}
 
 In the [clock experiment](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes), two successive native gates can produce a right turn on the unit spinor sphere. Which turns survive when the initial spinor must have a rational homogeneous representative?
 

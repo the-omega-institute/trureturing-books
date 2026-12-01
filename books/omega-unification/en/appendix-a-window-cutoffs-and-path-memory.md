@@ -1,4 +1,4 @@
-# Spectral Cutoffs and Three-Time Path Memory {#ou-app-window-derivations}
+# D.9 Spectral Cutoffs and Three-Time Path Memory {#ou-app-window-derivations}
 
 The [smoothing-window experiments](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows) compare a gate word and its reversal. This appendix derives the error from a finite spectral cutoff and the number of independent records needed to distinguish two label clocks at a path junction.
 
@@ -180,6 +180,22 @@ J=\min\{1,(c_*+m_*)/(L+m_*)\}.
 $$
 For a fixed gap $h=q-p$, the right side of the shared-report condition is $a+pm_*$ when $a\le b$, maximized at $p=1-h,q=1$. When $b\le a$, it is $b+(1-q)m_*$, maximized at $p=0,q=h$. Both give $(L+m_*)h\le c_*+m_*$. For $J>0$, the earlier midpoint construction gives a shared report at $h=J$. For $J=0$, every nonempty interval is a singleton. Thus the largest compatible interval has length $J$. Estimating by its midpoint gives worst-case absolute error $J/2$. A report shared by probabilities a distance $J$ apart forces at least that much error for every estimator. For equal error budgets $\delta$, the exact worst-case error is $\min(1/2,2\delta/L)$. The route-specific phase intervals further constrain the admissible probabilities. [Sharp error and attainment](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306627380)
 
+### Phase resolution after choosing an oriented lift {#ou-signed-arc-phase-threshold}
+
+**Derivation within the model.** Keep the transverse Hopf circle and registered frame. The projective line report gives angle $\theta$ and the calibrated orientation selects a lift. The true phase lies in $I=[\theta-\epsilon,\theta+\epsilon]$, with $0<2\epsilon<\pi$. The line gives the same report for two opposite lifts. On the Taiji S arc, equal tangents at reflected points also hide the sign of arclength. [Tangent readings in *Quantum Geometry*, §38.18.2](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+Set $v(\phi)=(\cos\phi,\sin\phi)$ and $t(\phi)=(-\sin\phi,\cos\phi)$. Mix the two native comparisons and their complements by absolute slope weights, with $|d_x|/a+|d_y|/b\le1$, $a=1/2$ and $b=1/4$. Fill any remaining weight with a fair bit. Each chosen comparator gives $p_d(\phi)=p_0+d\cdot v(\phi)$, with baseline $p_0$ fixed by the mixture. The difference of two probabilities cancels that baseline. For equal residual bounds $\delta$ on the two references and one route score, use the exact ambiguity condition $L|p_d(\phi)-p_d(\psi)|\le4\delta$ from above.
+
+For target gap $0<h\le2\epsilon$, put $\nu=\epsilon-h/2$, $P=t(\theta-\nu)$ and $Q=t(\theta+\nu)$. Define
+$$
+M=\min_{x\in[P,Q]}\max(a|x_x|,b|x_y|).
+$$
+One optimal slope distinguishes every pair in $I$ at separation at least $h$ exactly when $\delta<(L/2)\sin(h/2)M$. At equality every slope allows a shared report from a pair separated by exactly $h$.
+
+The probability difference for an ordered pair with gap $\Delta$ and midpoint angle $m$ is $2\sin(\Delta/2)d\cdot t(m)$. If the inner product has a zero in the midpoint interval at gap $h$, a pair has equal probabilities. Otherwise reverse the slope if needed to make the inner product positive. It is then concave in $m$, with its minimum at $P$ or $Q$. Larger gaps shrink the midpoint interval and increase $\sin(\Delta/2)$, so the smallest probability difference occurs at gap $h$. A slope along $t(\theta)$ gives a positive gap. Bilinear minimax on the slope diamond and the segment $[P,Q]$ gives optimum gap $2\sin(h/2)M$. To compute $M$, check the segment ends and its intersections with $ax_x=\pm bx_y$.
+
+At $\theta=0$, pure sine gives $M=b\cos\nu$, whereas pure cosine gives equal readings for reflected phases. For fixed $\epsilon$, the sine threshold is $(Lb\cos\epsilon)h/4+O(h^2)$ as $h$ shrinks. At $\theta=\arctan(b/a)$ the two weighted coordinates agree in magnitude at the chord midpoint. A mixed slope along $t(\theta)$ attains $M=ab\cos\nu/\sqrt{a^2+b^2}$. The gain lower bound $L$ comes from the same fixed arithmetic window above. [Phase threshold and the equality construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307298791)
+
 ## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
 
 `MODEL` A fixed window can suppress direction differences between nearby duration bins. When the phase shutter instead narrows with zero height, the Landau sum distinguishes two shutters whose angular resolution increases with zero height. By [@thm-ou-ch03-imported-rh], every nontrivial zero has real part $1/2$. Take the positive ordinates $\gamma\le T$ with analytic multiplicity, giving each occurrence equal initial weight. Fix a prime $p$, set $\theta_\gamma=\gamma\log p$, and read the clock $b_\gamma=\gamma/(\gamma^2+1/4)$. In the height octave $[2^k,2^{k+1})$ take $M=\max(1,\lfloor c\log(2^k)\rfloor)$. At each height draw an independent angular offset $U$ on the circle from the degree-$M$ Fejér kernel normalized to integral one. Keep the record if $\cos(\theta_\gamma+U)>0$. Write $B_0(T)$ for the population mean clock reading before selection and $B_+(T)$ for its mean conditioned on acceptance. If $0<c<2/\log p$, then
@@ -262,6 +278,26 @@ Using these certified intervals as inputs, compare each target with the sums of 
 For the first Li preparation, simplicity of the first $128$ zeros gives $p_j=1/[W(g_j^2+1/4)]$ for $1\le j\le128$, where $W=1+\gamma_E/2-\log(4\pi)/2$. Take $T=10^7$ and $\eta\le10^{-6}$. In the first-weight formula, for $B_{12},B_{13},B_{23}$ use $d=3.98881,2.89849,1.03688$, respectively, to compute their individual error bounds $\eta+8/(T^2d^2)$. Decrease both numerator amplitudes by their error bounds and increase the denominator amplitude by its bound to give a positive lower bound for $\widehat p_1$. Reverse the endpoints for an upper bound. Evaluating these endpoints with the ordinate intervals above at $128$-bit precision gives $|\widehat p_1-p_1|<1.42\times10^{-5}$. For $2\le j\le128$, estimate each weight by $\widehat p_j=\widehat B_{1j}/(2\widehat p_1)$. For the $B_{1j}$ errors, use the common lower gap $d=0.00036042417546$ and insert the resulting $\epsilon=\eta+8/(T^2d^2)$ into $|\widehat p_j-p_j|\le(\epsilon/2+p_j|\widehat p_1-p_1|)/\widehat p_1$. With the unrounded interval for the first weight and $p_j\le p_2$, each error is below $1.02\times10^{-5}$.
 
 If the first three weights have no common positive lower bound, two sequences of preparations can give arbitrarily close readings while their probability laws stay far apart. Start with masses $q,1-q$ on just the first two heights, where $0<q<1/2$. Swapping the weights preserves every signed covariance because the two-point covariance block is $q(1-q)$ times the outer product of the difference between the two reading vectors with itself. Multiply each law by $1-\delta$ and add the same tail of mass $\delta$, positive at every remaining height. Boundedness of sine and cosine makes the difference of the covariance curves tend uniformly to zero as $\delta\downarrow0$, while the total variation distance between the laws tends to $1-2q$.
+
+### Four power readings at a registered height bin {#ou-registered-height-four-shutters}
+
+The prime-$2$ height estimate comes from the [sharp-cutoff Landau sum in Appendix C](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff).
+
+**Four powers from a registered height bin (worked example).** The direct arc $e_3\to e_2$ and the broken arc $e_3\to e_1\to e_2$ both give endpoint shares $(0,1)$ on the polar axis and its complement. Independently calibrate the two routes to the rising and falling weights $w_+(u)=2u$ and $w_-(u)=2(1-u)$. Take $H=2^{64}$. At prime $2$, the signed sums at $2H$ and $5H/2$ have a main-term difference larger than their combined error. Thus there is a first ordinate above $2H$ in that band. Let $b$ be its ceiling and register the absolute height of the bin $(a,b]=(b-5,b]$. Put $U=b+1/2$, $L=U-H$, $m=(a+b)/2$, $\alpha=\log 2$ and $a_2=\alpha/(2\pi\sqrt2)$.
+
+Average the inclusive cutoff $\mathbf1_{\gamma\le q}$ over $q$ uniform on each of $[a-1/2,a]$, $[m-1/4,m+1/4]$ and $[b,U]$ to get shutters $G_0,G_1,G_2$. Put $u_\gamma=(\gamma-H)/L$. Count positive ordinates with analytic multiplicity $m_\gamma$ and read the power
+$$
+P_{w,k}(z)=\left|-\frac{1}{a_2L}\sum_{H<\gamma\le U}m_\gamma w(u_\gamma)G_k(\gamma)e^{i\alpha\gamma+iz(u_\gamma-1/2)}\right|^2 .
+$$
+
+The two shutter increments have support centers $c_1=m-11/8$ and $c_2=m+11/8$ with half-width $13/8$. For $j=1,2$ choose $z_j^*\in[-2\pi,2\pi]$ so that $C(z_j^*)e^{i\alpha c_j}$ is real, where $C(z)=\int_0^1 2(1-t)e^{izt}\,dt$. This puts the switched ordinates of each increment in a single half-plane for its real projection, with an angular margin. If the two detuning magnitudes $|z_1^*|$ and $|z_2^*|$ differ by less than $1/4$, increase the larger magnitude by $1/4$, breaking ties arbitrarily. Call the resulting settings $z_1,z_2$ and let $D_0=\big||C(z_1)|^2-|C(z_2)|^2\big|$. At setting $j$ read only shutters $j-1,j$, giving reports $Y_{j,-},Y_{j,+}$.
+
+Within each candidate explanation, the four reports share a positive gain $g$ and an additive background. Each pair shares an actual detuning within $1/64$ of its scheduled value. Each report may have extra detuning drift at most $d$ and additive error at most $g\eta$. The two pairs supply both the shutter contrast and the gain calibration.
+$$
+S=D_0L\,\frac{\max_j|Y_{j,+}-Y_{j,-}|}{|Y_{1,-}-Y_{2,-}|}.
+$$
+
+Under the error budget $\eta+(101/100)d\le1/(5L)$, the classical critical-line result [@thm-ou-ch03-imported-rh] and the signed cutoff estimate in Appendix C give a nonzero observed denominator. The rising weight then gives $S>8/13$ and the falling weight gives $S<41/74$. The threshold $3/5$ distinguishes the paths with independently fitted calibrations. The rising weight is near $2$ on the six-unit support where the shutters differ, while the falling weight there is at most $12/L$. [Finite-height estimates and independent calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299824208)
 
 ## Two-axis readings with positive-ordinate Li weights {#ou-app-li-two-axis}
 

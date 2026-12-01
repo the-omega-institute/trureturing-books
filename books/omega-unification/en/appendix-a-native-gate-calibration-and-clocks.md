@@ -1,4 +1,4 @@
-# Calibration and Clocks for Native Gate Paths
+# G.7 Calibration and Clocks for Native Gate Paths
 
 A native gate acts on a unit quaternion spinor. Of the $4096$ ordered pairs of native gates, $640$ agree on every input with a single gate. The [right-turn construction and pair classification](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates) give the gate convention and the integer example used below. A return test applies a word expected to close and measures the discrepancy at its endpoint. <a id="ou-native-right-corner-order"></a>[Comparing two right-corner loops](appendix-a-cayley-label-information.md#ou-native-corner-holonomy) gives identical clock readings and a nonzero frame rotation.
 

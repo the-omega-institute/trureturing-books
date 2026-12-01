@@ -1,4 +1,4 @@
-# CM Weil Localization and Short-Window Obstructions
+# I.4 CM Weil Localization and Short-Window Obstructions
 
 Short-support coercivity controls local tests. Starting from the [complete CM Weil form and its Gamma energy](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-weil-tests), we derive the exact sliding-window interaction and test whether the local margin can absorb it. The analysis remains a manual derivation (`ARGUED`).
 

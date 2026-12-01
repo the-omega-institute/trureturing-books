@@ -1,4 +1,4 @@
-# 原生门路径的标定与时钟
+# G.7 原生门路径的标定与时钟
 
 原生门作用在单位四元数旋子上。全部 $4096$ 个原生有序门对中，有 $640$ 个在每个输入上都与一枚单门作用相同。[直角构造与门对分类](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates)给出下文沿用的门约定和整数例子。回返检验施加一条预期闭合的门词，测量其末态的偏差。<a id="ou-native-right-corner-order"></a>[两个直角回路的比较](appendix-a-cayley-label-information.md#ou-native-corner-holonomy)给出相同的时钟读数与非零的标架转角。
 

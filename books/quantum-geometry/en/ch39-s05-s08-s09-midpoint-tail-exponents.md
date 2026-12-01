@@ -67,3 +67,147 @@ On the lower side mix a boundary measure with an arbitrarily small positive frac
 For fixed $0<\varepsilon<\min(c,b_*-c)$ the two-sided deviation is the disjoint union of its two tails, so its counting exponent is $\max\{D_-(c-\varepsilon),D_+(c+\varepsilon)\}$. One lower bound also follows directly from the explicit bounded addresses. In an $A$ tile choose index $4$ or $8$ independently with equal probabilities. Parity is preserved, and this stationary law has entropy rate $\log 2$. Every such word satisfies the bounded-midpoint estimate, so the law has $e_\rho=0$. Thus $D_-(a)\ge\log 2/\log\Lambda$, in agreement with the explicit low-entropy witnesses in every length window. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
 :::
+
+::: {.remark #rem-ch39-p2e-tribonacci-midpoint-low-endpoint title="Four Address Choices at the Low-Entropy Endpoint and the Count of Bounded Entropies"}
+**Manual derivation.** Fix $0<\rho<1$ and use the actual half-filled $2n$-site chain, its start $s$, midpoint entropy $E_s(n)$, and lower-tail counting exponent $D_-$. Write $\log_\Lambda x=\log x/\log\Lambda$. As $\tau\downarrow0$,
+
+$$
+D_-(\tau)=\log_\Lambda4+\Theta_\rho\!\bigl(\tau\log(1/\tau)\bigr).
+$$
+
+There is also a constant $B_\rho$ depending only on $\rho$ such that for each fixed $B\ge B_\rho$,
+
+$$
+\#\{M\le n<2M:E_s(n)\le B\}=M^{\log_\Lambda4+o_{\rho,B}(1)}
+$$
+
+uniformly in $s\ge0$ as $M\to\infty$. Every finite chain has strictly positive entropy at its physical midpoint. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+
+**Entropy cost of splitting a component.** For $M\le n<2M$ put $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The midpoint belongs to a complete level-$K$ tile whose two neighbors also lie in the actual chain. Let $V$ count steps of the $K$-step address at which the selected bond survives detachment of the $A$ attachments of the $C$ dimers. At such a step the fine-grid cut splits a component. There are constants $g_\rho>0$ and $C_\rho<\infty$ such that
+
+$$
+g_\rho V-C_\rho\ \le\ E_s(n)\ \le\ V\log2+C_\rho .
+\tag{2}
+$$
+
+Use the pure coarse-grid sign $\Sigma_{k+1}$ and the fine-grid model $X_k=D_k^{\rm model}+B_k\Sigma_{k+1}B_k^*$ before rotation in O.2.8. A cut between whole components has zero entropy increment before rotation. When the cut splits a component $D$, choose the side used in O.2.8. It contains an outer slice $T$ of $D$. For $BAAB$ take the side omitting the middle seed, and for an even-site component take a shorter slice. Let $A$ consist of all sites from whole components on this side, and let $E$ consist of all sites outside $D$. The mode decomposition of the whole components makes $S(A)$ exactly the coarse-cut entropy. Write $S(U)$ for the entropy of the occupied projection of $X_k$ on $U$, and put $S(T\mid A)=S(TA)-S(A)$. Since $A\subseteq E$, strong subadditivity and global purity give
+
+$$
+S(T\mid A)\ \ge\ S(T\mid E)=S(D\setminus T)-S(D).
+\tag{3}
+$$
+
+Order the fermionic modes as $T,A,E\setminus A,D\setminus T$. All four marginals in strong subadditivity are contiguous blocks in this order, with entropy given by the trace of the binary entropy of the occupied compression. Thus (3) allows all correlations of the actual coarse projection. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+Write $h$ for binary entropy. The components $C,B,BAB$ have no kernel, and their local modes form a pure state independent of the exterior. A one-site slice of $C$, $B$, or the end of $BAB$ contributes $\log2$ because chirality makes its occupation $1/2$. For the middle split of $BAB$, the sign on the outer $B$ pair has eigenvalues $\pm a_4$ with $a_4=2/\sqrt{4+\rho^2}$ from the four-site polar factor in O.2.8. The increment is $2h((1+a_4)/2)>0$.
+
+For the five-site component $D=BAAB$ put $q=(1+2\rho^2)^{-1/2}$ and $\alpha=\rho q$. Its one kernel mode corresponds to a coarse seed $z$. Chirality gives $\langle z,\Sigma_{k+1}z\rangle=0$, and each of the four other local modes has occupation zero or one. Hence $S(D)=\log2$. An explicit purifying mode is the unit vector $\Sigma_{k+1}z$, orthogonal to $z$ and supported entirely in $E$ after lifting by $B_k$. On $D$ the even-row, odd-column block of the compressed sign is $U=F_5(F_5^*F_5)^{-1/2}$. Up to the overall sign, the polar factor in O.2.8 gives
+
+$$
+U^*U=I_2,\qquad UU^*=I_3-uu^*,\qquad
+u=(\alpha,q,\alpha)^{\mathsf T},\qquad
+U_{1,\bullet}=\bigl((1+q)/2,(1-q)/2\bigr).
+$$
+
+Removing the leftmost site deletes the first row $r$ of $U$. The remaining two columns have Gram matrix $I_2-r^*r$. Since $UU^*=I_3-uu^*$ gives $\|r\|^2=1-\alpha^2$, the two singular values are $1,\alpha$. Removing the outer pair also deletes the first column. The surviving column has squared norm $1-|U_{1,2}|^2$, so the three-site complement has sign eigenvalues $0,\pm t$ with
+
+$$
+t^2=1-\frac{(1-q)^2}{4}
+    =\left(\frac{1+q}{2}\right)^2+\alpha^2<1 .
+$$
+
+Reflection gives the same spectra at the right end. Converting a sign eigenvalue $\lambda$ to occupation $(1-\lambda)/2$ in (3) gives the respective lower bounds $2h((1+\alpha)/2)-\log2$ and $2h((1+t)/2)$. The first is at least $\log(9/8)$ since $h(p)\ge-\log(p^2+(1-p)^2)$ and $\alpha^2<1/3$. The second is strictly positive for each fixed $\rho>0$. We may take
+
+$$
+g_\rho=\min\{\log2,\ 2h((1+a_4)/2),\ \log(9/8),\ 2h((1+t)/2)\}>0 .
+$$
+
+O.2.8 bounds the increment for any split component above by $\log2$. Rotation changes the entropy in absolute value by at most $48\epsilon_k$, with summable errors. The terminal grid has at most forty sites. After the clipped isometric embedding, the sign cross block at the lowest retained level differs from the physical one by $O_\rho(1)$ in trace norm. Lipschitz continuity of the entropy function bounds the absolute entropy difference by $O_\rho(1)$. Sum over $k_0\le k\le K-2$ and absorb the fixed number of remaining address steps into the constant to obtain (2). The window's choice of $K$ works because $n\asymp\Lambda^K$ and the actual bonds on both sides contain the three-tile buffer. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+**Addresses of coefficient zero.** The detached attachment indices in $R(A),R(B),R(C)$ are respectively $\{2,4,8,10\}$, $\{2,4,6,8\}$ and $\{2,4\}$. Each is an even index of type $A$. Let $I$ indicate a step choosing a surviving bond. For any stationary address measure $\mu$, join its long words to a physical whole tile with a two-edge bridge and average (2). The finite-window approximation above holds uniformly on the realizations, and the bridge adds only two steps. This gives
+
+$$
+\frac{g_\rho}{\log\Lambda}\int I\,d\mu
+\ \le\ e_\rho(\mu)\ \le\
+\frac{\log2}{\log\Lambda}\int I\,d\mu .
+$$
+
+Thus the coefficient vanishes exactly when almost every path chooses a detached bond at every step. Each step of such a two-sided path starts from the $A$ reached in the preceding step and preserves the first-site parity. Its support lies in the two parity copies of the full shift on $2,4,8,10$. The maximum entropy rate at coefficient zero is $\log4$, attained by independent uniform choices of these four indices.
+
+**Counting the addresses.** From a fixed root the number of $K$-step addresses choosing a surviving bond at exactly $j$ steps is at most
+
+$$
+\binom Kj 13^j 4^{K-j}.
+$$
+
+There are at most thirteen children per step and at most four detached choices for any parent type. Each physical length window meets a bounded number of level-$K$ tiles and contains a whole tile. If $E_s(n)/\log n<\tau$, then (2) and $\log n=K\log\Lambda+O(1)$ give $j/K\le p_++O_\rho(1/K)$ with $p_+=\tau\log\Lambda/g_\rho$ for small $\tau$. Sum over the allowed $j$ using $\binom Kj\le\exp(Kh(j/K))$ and monotonicity of $h$ on $[0,1/2]$ to obtain
+
+$$
+D_-(\tau)\log\Lambda
+\le \log4+h(p_+)+p_+\log(13/4).
+$$
+
+In a whole tile of the window take two steps to $A$. Among the remaining $k=K-2$ steps prescribe $j=\lfloor p_-k\rfloor$ positions to choose index $6$, with $p_-=\tau\log\Lambda/(2\log2)$. This is the $A$ between two $B$ bonds of $R(A)$ and survives detachment. At every other position independently choose $2,4,8,10$. All five choices return to $A$. The words give $\binom kj4^{k-j}$ distinct actual midpoints, with $V\le j+2$. By (2), at each fixed small $\tau>0$ and sufficiently large $K$ they all lie strictly below the threshold. Stirling's formula gives
+
+$$
+D_-(\tau)\log\Lambda
+\ge \log4+h(p_-)-p_-\log4 .
+$$
+
+Since $h(p)=p\log(1/p)+O(p)$, these bounds yield the stated $\Theta_\rho$ order. For fixed $B$, the condition $E_s(n)\le B$ forces $j\le(B+C_\rho)/g_\rho$. The upper count is therefore at most $4^K$ times a polynomial in $K$ depending on $\rho,B$. For the lower count set $j=0$ in the construction. It supplies $4^{K-2}$ midpoints with entropy at most $B_\rho=C_\rho+2\log2$. Using $\log M=K\log\Lambda+O(1)$ gives the fixed-threshold exponent uniformly over starts.
+
+Finally apply the two-site resolvent of O.2.7 at the physical midpoint bond. Its hopping $u$ lies in $[\rho^2,1]$ and the two self-energies $\Sigma_L,\Sigma_R$ lie between $0$ and $1/t$ for $t>0$. The real cross entry $u/((t+\Sigma_L)(t+\Sigma_R)+u^2)$ is positive at every frequency and at least $\rho^2/10$ on $1\le t\le2$. The corresponding occupied cross entry therefore has magnitude at least $\rho^2/(10\pi)$. The left occupied compression $C$ satisfies $C(1-C)=XX^*$ for the occupied cross block $X$. Using $h(x)\ge2x(1-x)$ gives $E_s(n)\ge\rho^4/(50\pi^2)>0$. Thus the count for sufficiently large fixed $B$ includes strictly positive bounded entropies, and the finite-chain count at $E_s(n)=0$ is zero. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-upper-edge-tail title="Counting Addresses near Maximal Midpoint Entropy"}
+**Manual derivation.** Use the coefficient $b_*=\log2/\log\Lambda$, physical midpoint entropy $E_s(n)$ and upper counting exponent $D_+$ of this section. For each fixed $0<\rho<1$, as $\tau\downarrow0$,
+
+$$
+D_+(b_*-\tau)=\Theta_\rho\bigl(\tau\log(1/\tau)\bigr).
+$$
+
+The stationary measures attaining $e_\rho=b_*$ are exactly the mixtures of the two periodic orbit measures identified below. Each has entropy rate zero. For any fixed $H\ge0$ there is a finite $p_{\rho,H}$ such that for all sufficiently large $M$, uniformly over $s$,
+
+$$
+\#\{M\le n<2M:E_s(n)\ge b_*\log n-H\}
+ =O_{\rho,H}\bigl((1+\log M)^{p_{\rho,H}}\bigr).
+$$
+
+**Entropy loss per marked step.** Use the buffer, component sign $D_k^{\rm model}$, normalized kernel embedding $B_k$, and coarse pure sign $\Sigma_{k+1}$ of O.2.8. The unrotated fine sign is $X_k=D_k^{\rm model}+B_k\Sigma_{k+1}B_k^*$. The physical entropy differs from the bottom model entropy by $O_\rho(1)$ in absolute value, by the trace-norm comparison of their sign cross blocks and the $1$-Lipschitz entropy function. The rotated and unrotated fine entropies differ by at most $48\epsilon_k$, with $\sum_k\epsilon_k<\infty$. Omitting fixed end levels costs a constant. Indices start at zero. In each $R(X)$ mark every child bond of type $A$. For $X=B,C$ also mark the two outer $B$ children at indices $1,|R(X)|-2$. Write $V(w)$ for the number of marks in a $K$-step address $w$. For some $\Delta_\rho>0$,
+
+$$
+E_s(n)\le K\log2-\Delta_\rho V(w)+O_\rho(1),
+\qquad K=\lfloor\log_\Lambda((M-1)/16)\rfloor .
+$$
+
+First consider the $A$ bonds. After both attachments of every $C$ dimer are removed, the paths left between consecutive dimers are $B,BAB,BAAB$. A detached $A$ cuts between whole components and gives zero entropy increment. Every remaining $A$ is the middle bond of $BAB$ or one of the two middle bonds of $BAAB$. The side choice in O.2.8 adds an outer two-site slice of entropy at most $2h_{\rm bin}(3/28)<\log2$, where $h_{\rm bin}(x)=-x\log x-(1-x)\log(1-x)$. If an isolated $B$ or $C$ dimer is cut through its bond, each side receives a site of entropy $\log2$. The dimer has no kernel and has zero covariance with every other component, so the unrotated entropy increment is exactly $\log2$. The two end components of the buffer remain whole. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+The outer $B$ bonds of each image are end bonds of a $BAAB$ component whose middle seed is an endpoint of the image. Write $r$ for the image length and $p,p+r$ for its endpoint sites. For cut index $1$, take the right side. The added singleton is $x=p+2$ and the middle seed of the split $BAAB$ is $g=p$. For cut index $r-2$, take the left side, with $x=p+r-2$ and $g=p+r$. In both orientations the whole components on the chosen side contain the opposite seed $g'$ of the parent image, respectively $p+r,p$. The five-site kernel column is $q=(1+2\rho^2)^{-1/2}$ at $g$ and $\alpha=\rho q$ at offsets $\pm2$. The covariance entry between $x$ and the whole kernel vector $B_ke_{g'}$ in $(I-X_k)/2$ is therefore $-\alpha(\Sigma_{k+1})_{g,g'}/2$. Here $g,g'$ index adjacent coarse seeds and the coarse matrix entry crosses the bond corresponding to the entire parent image.
+
+If the parent is $C$, its coarse component sign entry has magnitude one. If it is $B$, the parent bond belongs to a single dimer or is an outer bond of $BAB$ or $BAAB$. The respective magnitudes from the O.2.8 polar blocks are $1,\,2/\sqrt{4+\rho^2},\,(1+q)/2$, all greater than $11/14$. The two endpoints belong to the same coarse component. The compression of the next kernel term to that component vanishes since it has at most one kernel seed and the next coarse sign has zero seed diagonal. Rotating $X_{k+1}$ to $\Sigma_{k+1}$ changes each entry by at most $2\epsilon_{k+1}$. Thus $|(\Sigma_{k+1})_{g,g'}|\ge1/2$ above a sufficiently large fixed starting level. The coarse parent neighborhood stays inside the three-tile buffer, and only boundedly many top levels lack this comparison.
+
+Let $C_0$ be the occupancy compression to the added singleton and the whole components on its side, and $C_{\rm diag}$ its block diagonal part for that split. The function $h_{\rm bin}(u)+2u^2$ is concave on $[0,1]$ because $h_{\rm bin}''(u)=-1/[u(1-u)]\le-4$. Apply scalar Jensen in eigenbases of the two diagonal blocks and sum to obtain
+
+$$
+\operatorname{Tr}h_{\rm bin}(C_{\rm diag})-\operatorname{Tr}h_{\rm bin}(C_0)
+ \ge 2\bigl(\operatorname{Tr}C_0^2-\operatorname{Tr}C_{\rm diag}^2\bigr)
+ =4\|(C_0)_{x,\mathrm{whole}}\|_2^2\ge\alpha^2/4 .
+$$
+
+The two diagonal blocks have entropies $\log2$ and the coarse cut entropy. Thus the marked outer $B$ steps add at most $\log2-\alpha^2/4$. Every other cut satisfies the $\log2$ increment bound in O.2.8, proving the claimed bound with $\Delta_\rho=\min\{\log2-2h_{\rm bin}(3/28),\alpha^2/4\}>0$.
+
+**Counting words with few marks.** Give each marked edge weight $z$ and each remaining edge weight one. Counting indexed letters, with parent rows and child columns in order $A,B,C$, gives
+
+$$
+T(z)=\begin{pmatrix}7z&4&2\\6z&1+2z&2\\4z&2z&1\end{pmatrix}.
+$$
+
+Given root parity, indexed choices uniquely determine all later parities, so the weighted count is the corresponding entry of $T(z)^K\boldsymbol1$. Set $z=u^2$, $0<u\le1/4$, and $v=(8,1,u)^{\mathsf T}$. The three entries of $T(u^2)v$ are $56u^2+4+2u,\ 1+2u+50u^2,\ u+34u^2$, giving $T(u^2)v\le(1+60u)v$. Since $\boldsymbol1\le v/u$, the number from each root with $V(w)\le j$ is at most $8u^{-1-2j}\exp(60Ku)$. A physical window meets boundedly many root tiles. For $E_s(n)\ge(b_*-\tau)\log n$ the number of marks is at most $(\tau K\log\Lambda+O_\rho(1))/\Delta_\rho$, using $\log n=K\log\Lambda+O(1)$. For small fixed $\tau$ take $u=\tau$ and then $M\to\infty$. The counting limit of this section yields $D_+(b_*-\tau)=O_\rho(\tau\log(1/\tau))$. At threshold $b_*\log n-H$ the number of marks is bounded by a fixed nonnegative integer $J_{\rho,H}$. Taking $u=1/K$ gives the stated polylogarithmic bound with $p_{\rho,H}=2J_{\rho,H}+1$.
+
+For a stationary measure $\mu$ attaining $b_*$, average the wordwise deficit inequality under $\mu$ and divide by $K\log\Lambda$. This gives $\mu\{\text{marked edge}\}=0$. Every word can first be realized through the two-edge bridge from a whole physical tile, using the uniform finite-window approximation of this section, with only boundedly many extra marks. No unmarked edge enters $A$, so stationarity gives $A$ zero mass. Among $B,C$ the unmarked transitions are $B\to B,B\to C,C\to C$. Balance of stationary flow gives $B\to C$ zero mass. Each remaining loop has one index, the central $5$ in $R(B)$ or the central $3$ in $R(C)$. Each flips parity and hence gives one period-two orbit. The $C$ orbit splits an isolated dimer at every step. On the $B$ orbit, index $5$ lies between $C$ indices $3,7$, whose attachment deletions leave exactly one $B$ bond. This orbit also gains $\log2$ per level with bounded total rotation error. Both attain $b_*$, proving the classification.
+
+**High-entropy witnesses.** Choose a whole tile in any sufficiently large physical window and enter $C$ through two bridging edges. In the remaining $K-2$ steps use $L=\lfloor(K-2)/2\rfloor$ pairs. An ordinary pair chooses central index $3$ in $C$ twice. An excursion chooses index $4$ in $R(C)$ to reach $A$, then index $3$ in $R(A)$ to return to $C$. If one step remains, use the central $C$ once more. The first excursion step crosses a detached $A$ attachment and adds zero, and every other step of the pairs splits a $C$ dimer and adds $\log2$. Applying the recursion at the same physical cut and adding the summable errors gives $E_s(n)=(K-j)\log2+O_\rho(1)$ for every word with $j$ excursions. The initial bridge and omitted end levels affect the total by a bounded amount. All $\binom Lj$ choices of the excursion positions give distinct half-lengths in the window.
+
+For small fixed $\tau>0$ take $j=\lfloor\tau K\log\Lambda/(2\log2)\rfloor$. For all large $M$ these half-lengths satisfy the strict inequality $E_s(n)>(b_*-\tau)\log n$. Stirling's formula gives counting exponent at least $h_{\rm bin}(\tau\log\Lambda/\log2)/(2\log\Lambda)$, proving the required $\Omega_\rho(\tau\log(1/\tau))$ bound. For each fixed integer $j\ge0$ the same construction gives at least a constant times $(\log M)^j$ half-lengths in every sufficiently large window with $E_s(n)\ge b_*\log n-j\log2-C_\rho$, using one constant $C_\rho$ independent of $j$. The optimal polylogarithmic power at fixed additive tolerance remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+
+:::

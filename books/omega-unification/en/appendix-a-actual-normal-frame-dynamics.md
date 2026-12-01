@@ -1,4 +1,4 @@
-# Actual Normal Time and Coherent Frame Dynamics
+# G.12 Actual Normal Time and Coherent Frame Dynamics
 
 ## A positive diffusive limit of the rational waist clock {#ou-waist-log-diffusion}
 
