@@ -768,11 +768,11 @@ In the body frame at $q=q(\theta,\theta)$ from the square construction, the row 
 
 At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time tends to $t$ and coherent orientation gives a signed angle tending to $t/(4K)$. If orientations are instead sampled independently and uniformly at each return, let $D_m$ be the root-mean-square labeled reading difference from the initial frame. For this sampling law $\mathbb E D_m^2=[1-(\cos\Phi_M)^m]/16\to0$. Indeed the characteristic function of the sum of the signed angles is $(\cos\Phi_M)^m$ at unit argument, and $m\Phi_M^2\to0$. The two orientation procedures have exactly the same word clock at every finite height and cycle count.
 
-<a id="clock-ou-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-three-exposure-affine-phase).
+<a id="clock-ou-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-affine-phase-calibration).
 
 ### How many zero-spectrum readings resolve a shrinking arc? {#clock-ou-tent-cusp-route-sampling}
 
-`ARGUED` Use the [signed triangular-window preparation](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-signed-tent) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
+`ARGUED` Use the [signed triangular-window preparation](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-signed-window) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
 $$
 1-F(s)=\frac{s}{\eta Z}
  \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
@@ -847,7 +847,7 @@ V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
 $$
 The variance retains the all-shared leading coefficient precisely when $q=o(v(s))$. It stays of order $v(s)$ precisely when $q=O(v(s))$, since each unit of failure probability contributes between $2V_t+o(1)$ and $8V_t+o(1)$. Preserving the outer pair alone produces four times the limiting variance of preserving either adjacent pair alone.
 
-`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the [calibrated delay $s_*$ with $F(s_*)=0$](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-calibrated-zero), measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
+`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the [calibrated delay $s_*$ with $F(s_*)=0$](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-zero-calibration), measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
 $$
 \max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
  \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
@@ -858,7 +858,7 @@ A joint phase measurement supplies the missing value. Write $f=|F(2s_*)|^2$ and 
 $$
 H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
 $$
-The [doubled-delay enclosure](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-doubled-delay) gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
+The [doubled-delay enclosure](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-double-delay) gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
 
 ### How do background clicks affect discrimination of two connections? {#clock-ou-rotation-background-clicks}
 

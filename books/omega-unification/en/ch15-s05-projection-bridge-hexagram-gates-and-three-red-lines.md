@@ -320,6 +320,10 @@ Set $N=1710$. If the two sides occur $a,b$ times, give their samples weights $(a
 
 Changing the preparation constraint shows how much information a trace measurement loses. Keep the target gate distribution induced by the $4096$ equally likely two-beat addresses and require the weights on positive zeros to be nonincreasing with height. The first $3870$ zeros are the shortest prefix that can match all six signed trace levels exactly. Even among matching preparations, the smallest total variation distance from the full target distribution is $4777109/28409856$. The gate distributions attaining that distance still have $13$ independent directions of variation. Identifying an overall sign leaves $12$. Only $21$ uniform prefixes can enter an optimal mixture. Seven independent equations leave $14$ degrees of freedom in their weights. One disappears on passing to the full gate distribution and another on identifying opposite signs. [Prefix duality, a rational interior point, and integer matrix ranks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7314869915)
 
+A finite catalogue also lets us count how often a particular kind of gate is selected. Assign the first twelve primes in order to the left and right trigrams of two successive beats and take the phase cosine signs at the same positive zero. In the endpoint-frame experiment on equal-time arc routes, four gates give the largest guaranteed trace separation. Each pairs a real unit on one side with a pure unit along the endpoint axis on the other. They occupy $128$ of the $4096$ addresses. By [@thm-ou-ch03-imported-rh] and the fixed-frequency Landau formula, the twelve prime phases are jointly equidistributed. The probability of selecting one of the four gates under a sharp height cutoff therefore tends to $1/32$. The first $512$ positive zeros select them $11$ times.
+
+There is a quantitative limit when the twelve binary readings are conditionally independent at a common zero height and each has conditional mean $\cos(\gamma\log p)$. Exactly half of the $128$ addresses are positive in each coordinate. Thus all single-coordinate coefficients vanish when the event indicator is expanded in products of signs. Every remaining nonconstant term involves at least two different primes. Taking the conditional expectation and expanding the cosines produces frequencies whose associated positive rationals, and their reciprocals, involve at least two distinct primes. The prime-power term in Landau's formula vanishes. Each fixed frequency contributes $O(\log T)$, and there are finitely many. Dividing by the positive-zero count gives a hit probability of $1/32+O(1/T)$. Weighting all positive zeros by $e^{-t\gamma^2}$ instead gives $1/32+O(\sqrt t)$ by partial summation as $t\downarrow0$. On the same first $512$ zeros this probabilistic readout averages about $0.03013999$. [Gate addresses, first hits, and phase averages](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317417199)
+
 `ARGUED` The origin-free arc equivalence of §15.5.2 also tests successive applications of the same word. Sample one word under the Haar law with endpoint $F(x)=gx\bar h$ and apply this entire word twice at a fixed native input ray $x$. The squared normalized dot product gives equal fidelities for the arcs $(x,F(x))$ and $(F(x),F^2(x))$ because $F$ is an isometry. The heap condition $(a,b)\sim_\Omega(c,d)$ means $ab^{-1}d=c$ in the ray group, equivalently $ba^{-1}=dc^{-1}$. Set $E_x=F(x)x^{-1}=g(xhx^{-1})^{-1}$. Then $E_{F(x)}=gE_xg^{-1}$. Thus all successive increments agree exactly when $g$ commutes with $xhx^{-1}$ in $A_4$, or equivalently when $h$ commutes with $x^{-1}gx$. At a fixed input, exactly 16 of the 64 single gates satisfy this condition (`NUM`, direct enumeration). Each left letter allows either of the two right letters about the conjugated body diagonal. At depth $d\ge1$ put $z=(-1/2)^d$. The one-sided mass on the Klein four subgroup is $u=(1+2z)/3$ from its quotient of order three, and the identity has mass $e=u/4$ by the table. The remaining order-three mass is shared equally among four diagonal lines. Conjugation by $x$ preserves this law. Counting commuting pairs with an identity, two nonidentity involutions, or order-three elements on the same diagonal gives the Haar probability of equal directed increments,
 
 $$
@@ -464,10 +468,10 @@ $$
 
 $T$ is symmetric and each row sums to $d/n+3(m-1)^2/(nd)+4(m-1)/(nd)=1$. Vectors summing to zero within each class have eigenvalue $\lambda_w=2(m+1)/d$, obtained by subtracting a same-class off-diagonal entry from the diagonal. Vectors constant within classes and summing to zero overall have eigenvalue $\lambda_c=3m/d$, obtained by adding three same-class off-diagonal entries to the diagonal and subtracting four cross-class entries. Together with the constant vectors of eigenvalue one, these subspaces have dimensions $3m,m-1,1$ and exhaust all $n$ dimensions. Thus the spectral values are $1,6/7$ for $m=2$ and $1,9/10,4/5$ for $m=3$, with least eigenvalues $6/7,4/5$, respectively.
 
-The inverse can be implemented explicitly by class averages. Let $J_k$ be the $k\times k$ all-ones matrix and let $B=\operatorname{diag}(J_4/4,\ldots,J_4/4)$ have $m$ blocks. Define the three orthogonal projections by
+The inverse can be implemented explicitly by class averages. Let $J_k$ be the $k\times k$ all-ones matrix and let $H=\operatorname{diag}(J_4/4,\ldots,J_4/4)$ have $m$ blocks. Define the three orthogonal projections by
 
 $$
-\Pi_0=J_n/n,\qquad \Pi_w=I-B,\qquad \Pi_c=B-\Pi_0,
+\Pi_0=J_n/n,\qquad \Pi_w=I-H,\qquad \Pi_c=H-\Pi_0,
 \qquad
 T^{-1}=\Pi_0+\frac{d}{2(m+1)}\Pi_w+\frac{d}{3m}\Pi_c.
 $$
@@ -489,6 +493,71 @@ $$
 
 These are the exact inverse Lipschitz constants in the $\ell^2$ norm of vectorized probabilities. Take $v=(e_1-e_2)/\sqrt2$, using two coordinate unit vectors in the same class. In both cases it belongs to the least-eigenvalue subspace. For $0<\varepsilon<2/n^2$, both $P_\pm=J_n/n^2\pm\varepsilon vv^{\mathsf T}$ are strictly positive probability laws, since the perturbation has total mass zero and changes each entry by at most $\varepsilon/2$. Their difference is multiplied by exactly $\lambda_w^2$ under $T(\cdot)T^{\mathsf T}$, attaining the bound within probability laws. When the conditional process model is accurate, the same linear inverse propagates report-probability error by $\|T^{-1}\widehat QT^{-\mathsf T}-P\|_F\le C_m\|\widehat Q-Q\|_F$. This is an error bound within that model and gives no universal hardware or finite-sample guarantee.
 
+`ARGUED` The same fixed response also has an exact sharp amplification constant in total variation. Write $B=T^{-1}$ and $C=B\otimes B$, and define $\operatorname{TV}(P,P')=\tfrac12\|\operatorname{vec}(P-P')\|_1$. Any bilateral population laws and their report laws satisfy
+
+$$
+\operatorname{TV}(P,P')\le K_m\operatorname{TV}(Q,Q'),\qquad
+K_2=\frac{77}{48},\qquad K_3=\frac{10145}{5184}.
+$$
+
+The key is the induced $\ell^1$ norm of $C$ on signed vectors of total mass zero,
+
+$$
+K_m=\sup_{\substack{z\ne0\\\mathbf1^{\mathsf T}z=0}}
+\frac{\|Cz\|_1}{\|z\|_1}
+=\frac12\max_{u,v}\|Ce_u-Ce_v\|_1.
+$$
+
+Indeed, split a nonzero $z$ into its positive and negative parts and put $t=\|z\|_1/2$, $\mu=z^+/t$ and $\nu=z^-/t$. The zero-mass condition makes $\mu,\nu$ probability vectors, so $Cz=t\sum_{u,v}\mu_u\nu_v(Ce_u-Ce_v)$. The triangle inequality and $\sum_{u,v}\mu_u\nu_v=1$ give the upper bound. Taking $z=e_u-e_v$ for a pair maximizing the column-difference norm attains equality on this subspace.
+
+The projector inverse above gives the diagonal, same-class off-diagonal and cross-class entries of $B$ as $a/D,b/D,c/D$, respectively, where
+
+$$
+(a,b,c,D)=
+\begin{cases}
+(55,-1,-1,48),&m=2,\\
+(521,-19,-4,432),&m=3.
+\end{cases}
+$$
+
+Let $S,W,A$ denote identical local column labels, distinct labels within one class, and labels across classes. Pairing two columns row by row gives the following multisets $\mathcal M_X$ of numerator pairs, with bracketed superscripts denoting multiplicities.
+
+| Type $X$ | Multiset $\mathcal M_X$ |
+|---|---|
+| $S$ | $(a,a)^{[1]},(b,b)^{[3]},(c,c)^{[4(m-1)]}$ |
+| $W$ | $(a,b)^{[1]},(b,a)^{[1]},(b,b)^{[2]},(c,c)^{[4(m-1)]}$ |
+| $A$ | $(a,c)^{[1]},(c,a)^{[1]},(b,c)^{[3]},(c,b)^{[3]},(c,c)^{[4(m-2)]}$ |
+
+For a bilateral column pair with local types $X,Y$, half its column-difference norm is
+
+$$
+F_m(X,Y)=\frac1{2D^2}
+\sum_{(x,x')\in\mathcal M_X}\sum_{(y,y')\in\mathcal M_Y}
+|xy-x'y'|.
+$$
+
+The sums include multiplicities. The symmetry $F_m(X,Y)=F_m(Y,X)$ reduces all nine types to the following six.
+
+| $(X,Y)$ | $4608F_2(X,Y)$ | $373248F_3(X,Y)$ |
+|---|---|---|
+| $(S,S)$ | $0$ | $0$ |
+| $(S,W)$ | $6944$ | $658800$ |
+| $(S,A)$ | $6944$ | $695400$ |
+| $(W,W)$ | $7392$ | $693360$ |
+| $(W,A)$ | $7392$ | $729960$ |
+| $(A,A)$ | $7392$ | $730440$ |
+
+The respective denominators are $2\cdot48^2=4608$ and $2\cdot432^2=373248$. Taking maxima and reducing the fractions gives the stated $K_2,K_3$.
+
+Equality is attained by strictly positive feasible probability laws. Choose a maximizing column pair $(u,v)$ and let $q_0=\mathbf1/n^2$ be the uniform report vector. The unit row and column sums of $T$ imply that $C$ preserves the uniform vector and total mass, so
+
+$$
+q_\pm=q_0\pm\varepsilon(e_u-e_v),\qquad
+p_\pm=Cq_\pm=q_0\pm\varepsilon C(e_u-e_v).
+$$
+
+For $0<\varepsilon<[n^2\max\{1,\|C(e_u-e_v)\|_\infty\}]^{-1}$, all four vectors are strictly positive with total mass one. The populations $p_\pm$ produce the reports $q_\pm$, and the ratio of their total-variation distances is $\|C(e_u-e_v)\|_1/2=K_m$. These are the exact inverse constants for the specified probe and fixed product measurement. For arithmetic and Haar laws on the same label set and with this conditional response, a report error $\operatorname{TV}(Q_{\mathrm{arith}},Q_{\mathrm{Haar}})\le\delta$ therefore gives population error $\operatorname{TV}(P_{\mathrm{arith}},P_{\mathrm{Haar}})\le K_m\delta$.
+
 The one-call obstruction already occurs for two uniform coset laws. Take the two nonzero four-element classes $C_1,C_2$ of the cyclic quotient, fix the same right octant label $b_0$, and distribute the left label uniformly on either $C_1$ or $C_2$. These are distinct bilateral population laws available in both candidate sets. Each $C_j$ is a left coset of the Klein four subgroup, so its four unitary conjugations are the Pauli conjugations followed by a fixed unitary conjugation. Hence every single-qubit operator $A$ satisfies
 
 $$
@@ -498,6 +567,132 @@ $$
 $$
 
 Both averaged ququart channels are the tensor product of the completely depolarizing left channel $\mathcal D$ with the same fixed right channel. They remain equal after tensoring with the identity channel on any ancilla. Fresh independent draws ensure the same averaged channel at each trial conditional on the existing record, so arbitrarily many independent one-call trials have identical statistics even with ancillas and deterministic adaptive processing. One call cannot identify an arbitrary population law, and the two-call inverse attains the minimum. Three calls accomplish the further exact task of reporting the full process label of every retained draw with certainty.
+
+### An observable cubic prime bias under ternary transport {#ou-zero-ternary-cubic-bias}
+
+`ARGUED` At what order does the zero-driven gate clock retain its prime bias after TFT's ternary operation $XY^{-1}Z$? With independent sampling in the three slots, the full law on the $144$ bilateral processes agrees with its independent Haar-phase baseline through second order and has a nonzero cubic correction. The preceding two-call readout recovers that correction. Fix [Chapter 3's first-harmonic offset model](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-repeated-arc-parity) to compute the coefficient and prove the cancellation. The formal source input is classical RH [@thm-ou-ch03-imported-rh], used through its critical-line statement $\rho=1/2+i\gamma$.
+
+Each gate draws one nontrivial zero ordinate $0<\gamma\le T$ uniformly with analytic multiplicity. All six primes in that gate use this ordinate. Each prime also receives an independent circle offset $v_p$ of density $1+\cos(2\pi v_p)$, independent of the zero. Set $s_p=\operatorname{sgn}_+\cos(\gamma\log p+2\pi v_p)$, assigning ties to the positive sign. In the orders $L=(2,3,5)$ and $R=(7,11,13)$, assign the signs to the respective $i,j,k$ coordinates. Put
+
+$$
+k=\frac2\pi,\qquad a_T=\frac{T}{2\pi N(T)},\qquad
+e_T=\frac{\log^2(3T)}{N(T)},\qquad
+\ell_p=-\frac{2\log p}{\pi\sqrt p}.
+$$
+
+Here $N(T)$ counts the eligible zeros with multiplicity. Zero counting gives $a_T\sim1/\log T$ and $e_T=o(a_T^3)$. Integrating the offset density at a fixed phase gives
+
+$$
+\mathbb E[s_p\mid\gamma]=k\cos(\gamma\log p),\qquad
+\Pr_T(s_p=\sigma)=\frac12+\frac{a_T\sigma\ell_p}{2}+O(e_T)
+\quad(\sigma\in\{-1,1\}).
+$$
+
+The factor $k$ comes from $\int_0^1\operatorname{sgn}_+\cos(2\pi x)\cos(2\pi x)\,dx=2/\pi$. Conditional on the ordinate, the six signs are independent, so a prescribed sign record has conditional probability $2^{-6}\prod_p(1+ks_p\cos(\gamma\log p))$. The [sharp-cutoff formula in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), at fixed $r>1$, gives
+
+$$
+\mathbb E_T e^{i\gamma\log r}
+=-a_T\frac{\Lambda(r)}{\sqrt r}+O_r(e_T),
+$$
+
+where $\Lambda(r)=0$ unless $r$ is an integer prime power. Negative frequencies give conjugates. Expanding the conditional probability retains exponents $0,\pm1$. Unique factorization makes the rational frequency ratio a prime power precisely when just one prime coordinate is nonzero. Thus mixed coordinates have no $a_T$ term, and the signed expansion of all $64$ input probabilities is
+
+$$
+\Pr_T(s)=\frac1{64}\left(1+a_T\sum_{p\in L\cup R}\ell_p s_p\right)+R_T(s),
+\qquad \sum_s|R_T(s)|\le C e_T.
+$$
+
+The constant $C$ depends only on the six fixed primes. Summing the sharp-cutoff remainders over the finite $3^6-1$ nonzero modes gives this bound without a frequency truncation growing with $T$. [Formula (1.6) of Ford, Soundararajan and Zaharescu](https://arxiv.org/html/0805.2745v3#S1.E6) supplies the literature estimate used here. Explicitly, the coefficient vectors are
+
+$$
+\ell_L=-\frac2\pi\left(\frac{\log2}{\sqrt2},\frac{\log3}{\sqrt3},\frac{\log5}{\sqrt5}\right),\qquad
+\ell_R=-\frac2\pi\left(\frac{\log7}{\sqrt7},\frac{\log11}{\sqrt{11}},\frac{\log13}{\sqrt{13}}\right).
+$$
+
+**The cubic term in the full process law.** Take $A=2T/\{\pm1\}\cong A_4$, $V=V_4\subset A$ and $W=A\setminus V$. The ray $u_s$ of $(1+s_1i+s_2j+s_3k)/2$ runs over $W$. Let $U$ assign mass $1/8$ to each element of $W$ and zero to $V$. For $J=L,R$, define the signed measure $\delta_J(u_s)=\ell_J\cdot s/8$, extended by zero on $V$. Write $*$ for convolution under group multiplication and $\nu^\vee(g)=\nu(g^{-1})$ for inversion. The single-gate law on $G=A\times A$ is then
+
+$$
+\mu_T=B+a_TD+O_{\ell^1}(e_T),\qquad
+B=U\otimes U,\qquad D=\delta_L\otimes U+U\otimes\delta_R.
+$$
+
+The three slots $X,Y,Z$ draw their ordinates and six offsets independently. A label $(g,h)$ acts by $F_{g,h}(q)=gqh^{-1}$, and process composition is componentwise multiplication in $G$. Put $H=XY^{-1}Z$. Relative to the baseline with independent product Haar phases in each slot, its full law satisfies
+
+$$
+\begin{aligned}
+\mathcal L_T(H)&=\mu_T*\mu_T^\vee*\mu_T
+=U^{*3}\otimes U^{*3}+a_T^3 C+O_{\ell^1}(e_T),\\
+C&=\frac{\|\ell_L\|^2}{4}\,\delta_L\otimes U^{*3}
++\frac{\|\ell_R\|^2}{4}\,U^{*3}\otimes\delta_R.
+\end{aligned}
+$$
+
+A finite group calculation explains the lower-order cancellation. Inversion sends $u_s$ to $u_{-s}$, so $U^\vee=U$ and $\delta_J^\vee=-\delta_J$. The two nonzero classes of $A/V$ are distinguished by $s_1s_2s_3$. In each four-element class every sign coordinate sums to zero. Thus $\delta_J$ has zero total mass in all three quotient classes. Since $U$ is constant within each class, direct summation gives $U*\delta_J=\delta_J*U=0$.
+
+In the three-dimensional rotation representation $\rho$, quaternion conjugation gives $\rho(u_s)v=-v/2+s(s\cdot v)/2+(s\times v)/2$. Weight by $\ell_J\cdot s/8$ and sum over all eight sign vectors. The first two terms vanish, giving
+
+$$
+\sum_{g\in A}\delta_J(g)\rho(g)=\frac{[\ell_J]_\times}{2},\qquad
+[\ell_J]_\times v=\ell_J\times v,\qquad
+\delta_J^{*3}=-\frac{\|\ell_J\|^2}{4}\delta_J.
+$$
+
+For the last identity use $[\ell]_\times^3=-\|\ell\|^2[\ell]_\times$. All three one-dimensional irreducible representations factor through $A/V$ and have zero transform on $\delta_J$. The rotation representation is irreducible too, since commuting with the three coordinate half-turns forces a matrix to be diagonal, and commuting also with the coordinate cycle forces it to be scalar. Their squared dimensions sum to $3+9=12$, so finite group Fourier inversion determines the whole signed measure and proves the convolution identity. On $G$ this yields $BD=DB=0$, $D^\vee=-D$ and
+
+$$
+(B+aD)*(B-aD)*(B+aD)=B^{*3}-a^3D^{*3},\qquad
+D^{*3}=\delta_L^{*3}\otimes U^{*3}+U^{*3}\otimes\delta_R^{*3}.
+$$
+
+This proves the displayed coefficient $C$. The inequality $\|\alpha*\beta\|_1\le\|\alpha\|_1\|\beta\|_1$ and invariance of the norm under inversion keep the input remainder at order $O_{\ell^1}(e_T)$ in the output. The linear and quadratic coefficients vanish exactly. Counting three independent $\pm1$ increments in the quotient, with uniform mass within each class, gives $U^{*3}=1/16$ per element of $V$ and $3/32$ per element of $W$. The left marginal of $C$ has mass $\|\ell_L\|^2(\ell_2+\ell_3+\ell_5)/32<0$ at $u_{+++}$. The right marginal is also nonzero, proving that the cubic order is the first nonzero order.
+
+**Matrices, arcs and reports.** On the standard basis of $\mathbb R^G$, use the real left regular permutation matrices $M_Xe_K=e_{XK}$ of size $144\times144$. TFT's operation obeys the exact identities
+
+$$
+M_H=M_XM_Y^{\mathsf T}M_Z,\qquad HZ^{-1}=XY^{-1},\qquad
+(Y,X)\sim_\Omega(Z,H).
+$$
+
+The last relation applies [§15.5.2's directed arc condition](#sec-ou-ch15-5-2) componentwise to the two native rotor factors, since $YX^{-1}H=Z$. Here $HZ^{-1}$ is the right displacement from $Z$ to $H$. The identity column of the averaged regular matrix is exactly the full probability vector of $H$.
+
+The mean $12\times12$ action matrix on native rays, $P_{g,h}(y,x)=\mathbf1_{y=gxh^{-1}}$, loses $C$. For example, at any seed and output the left contribution contains $\sum_g\delta_L(g)U^{*3}(y^{-1}gx)=0$, since the second factor depends only on the quotient class of $g$. The right contribution vanishes by the same class sum. Thus the mean native-ray matrix differs from its baseline by $O(e_T)$.
+
+The [preceding calibrated two-call response](#ou-bilateral-process-population-inversion) is invertible on all $144$ labels. For the full process probability matrix $P$ and report probability matrix $Q$, it gives $Q=\mathcal T P\mathcal T^{\mathsf T}$ with that section's $m=3$ response $\mathcal T$, hence $\|\Delta P\|_F\le(25/16)\|\Delta Q\|_F$. A nonzero contrast is also directly available. Define $f_i(u_s)=s_i$ and extend it by zero on $V$. Its sum within each class is zero, so its response eigenvalue is $4/5$. Relative to the independent Haar baseline, the single-side report marginal satisfies
+
+$$
+\Delta\mathbb E[f_i(\text{report}_J)]
+=\frac{a_T^3}{5}\|\ell_J\|^2\ell_{J,i}+O(e_T)\ne o(a_T^3).
+$$
+
+Each trial first constructs and retains the same $H$, then measures it with two ordinary calls. Trials redraw independently. Constructing $XY^{-1}Z$ separately requires the ability to implement the inverse of the sampled process, for example synthesis from known labels or separately supplied inverse access. The two readout calls count queries to the retained composite process. Preparation, retention, inverse access and the calibrated response are assumptions of the ideal access model.
+
+**An observable obstruction from a shared ordinate.** Now all three slots use one $\Gamma$, with all $18$ offsets still independent. Choose the quotient generator so that $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$. Reversing both class names leaves the result unchanged. For one side $J$, put
+
+$$
+b_J(\gamma)=k^3\prod_{p\in J}\cos(\gamma\log p),\qquad
+\Pr(c=\pm1\mid\gamma)=\frac{1\pm b_J(\gamma)}2.
+$$
+
+The slots are independent conditional on $\Gamma$. The event $c(X_J)-c(Y_J)+c(Z_J)=0$ has exactly the class patterns $(+,-,+)$ and $(-,+,-)$. The single-side probabilities of returning to $V$ are consequently
+
+$$
+P_{J,\mathrm{shared}}=\frac{1-\mathbb E_T b_J^2}{4},\qquad
+P_{J,\mathrm{ind}}=\frac{1-(\mathbb E_T b_J)^2}{4},\qquad
+P_{J,\mathrm{shared}}-P_{J,\mathrm{ind}}=-\frac{\operatorname{Var}_T(b_J)}4.
+$$
+
+Here $\mathbb E_T b_J=O(e_T)$ because every mixed frequency of the three distinct primes is not a prime power. Expanding $\prod_{p\in J}\cos^2(\gamma\log p)=2^{-3}\prod_{p\in J}(1+\cos(2\gamma\log p))$ retains finite exponents $0,\pm2$. Pure single-coordinate modes give prime squares $p^2$ with Landau coefficient $-a_T\log p/p$, and mixed modes again have no main term. Therefore
+
+$$
+\begin{aligned}
+P_{J,\mathrm{shared}}
+&=\frac14-\frac2{\pi^6}
++a_T\frac2{\pi^6}\sum_{p\in J}\frac{\log p}{p}+O(e_T),\\
+P_{J,\mathrm{ind}}&=\frac14+O(e_T^2).
+\end{aligned}
+$$
+
+Shared Haar phases give $\mathbb E b_J^2=k^6/8$, so that model's own baseline is $1/4-2/\pi^6$. The independent Haar-phase baseline is $1/4$. The shared model has a positive first-order prime-square term relative to its own baseline, and the independent model has the cubic prime term in its full process law proved above. The [existing phase-persistence setting](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7312580483) and [full rotation readout](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7312865736) study conditionally independent signs with persistent phases. This comparison fixes the first-harmonic offset density and the inverse middle slot of the ternary operation. Its single-side quotient return is also recoverable from the full population law by the two-call inverse above.
 
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **Exact `8 + 24 + 32 = 64` Mod-4 Divisibility Split of the 64 Bilateral Hexagram Rotor Gates (`hexagram-mod4-gates-and-red-lines`).** Inside the rotation-vector ball, the central cyan bead marks the identity landing `1 · κ = 1` (`8` pure $d_H = 0$ gates), the six violet axial poles mark `i, j, k · κ = 0` (`24` double-flip $d_H = 2$ solid violet `PASS` arrows, with the default still showing `Qian · Zhen` at `(0, 0, 0, 1) ∈ ℤ⁴`), and the inner magenta cube and shell mark `(±½, ±½, ±½, ±½) · κ = 1/4` (where dragging the amber current-gate handle or bottom rail across the `32` odd-flip gates switches to dashed magenta `BLOCKED` arrows and rings; anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]).

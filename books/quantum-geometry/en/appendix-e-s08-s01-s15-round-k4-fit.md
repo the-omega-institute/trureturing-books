@@ -385,3 +385,123 @@ Finally $e=\pi/2+\arcsin\delta$ and $c_*e<\pi/2$ since $c_*<2/3$. The tangent bo
 **The global maximum.** The cyclic quarter turn $Q$ has $e=\pi/2$ and $R=r_*$. Its ratio is $c_*$. On the compact set of normalized rim triples with $\pi/2\le e\le5\pi/8$, the ratio $R/e$ is continuous. Its maximum is at least $c_*$ because this set contains $Q$. The acute bound in Section E.8.1.15.3 and the strict high-defect bound in Section E.8.1.15.4 show that this maximum is the unrestricted supremum.
 
 If the maximum exceeded $c_*$, or if it equaled $c_*$ at a positive-defect assignment outside the gauge class of $Q$, the preceding bounds and their equality cases would give a global maximizer outside that class with $\pi/2<e<5\pi/8$. As a local maximizer it would have four equal face defects by Section E.8.1.15.5. The proper frame constructed above gives $R<c_*e$ at every such assignment, a contradiction. Thus $C_{\mathrm{SU}(2)}(K_4)=c_*$. Section E.8.1.15.2 gives the larger coefficient $\alpha$ even when the exact edge may be selected after the gains are known. Both coefficients are attained at positive defect exactly on the cyclic quarter-turn gauge class.
+
+## E.8.1.15.7 Tetrahedra sharing one edge {#sec-appe-round-k4-edge-books}
+
+Form $B_m$ from $m$ copies of $K_4$ by identifying the edge $01$ in all of them and keeping their other vertices distinct. Each triangle lies in a single copy, called a page. Let $C_m$ be the supremum of $R/e$ over its positive-defect gain assignments, for the same round metric, maximum triangle defect $e$, and unrestricted vertex potentials. With $q=(\sqrt{17}-1)/8$, $r_p=\arccos q$, and $\alpha=2r_p/\pi$, one has
+
+$$
+ C_1=c_*,\qquad C_m<\alpha\quad(m<\infty),\qquad
+ C_m\ge 2/3>c_*\quad(m\ge2),\qquad \alpha-C_m=\Theta(m^{-1}).
+$$
+
+For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix the common endpoint potentials $x_0=x_1=1$. The single-page pinned bound gives a fit of radius at most $\alpha e$ on each page. Their private potentials combine to give the same bound on $B_m$. Duplicating a page preserves the defect and radius of an assignment, so $C_m$ is nondecreasing.
+
+**Two pages and the sharp small-defect radius.** For every $m\ge2$ and each fixed $0<e\le\pi/4$, the largest fitting radius on the book is exactly $2e/3$. For the upper bound, pin $01$ on every page. In this interval the collapsed quadrilateral gives the larger term $2e/3$ in the sharp pinned formula of Section E.8.1.15.2. A page of smaller defect satisfies the same bound with its own defect.
+
+For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count. In particular $C_2\ge2/3>c_*$. The sharp two-page coefficient over all defects remains open.
+
+**Page counts at a fixed acute defect.** Let $M_m(e)$ be the maximum free fit radius over assignments of defect exactly $e$ on $B_m$. Write $e_0$ for the crossover between the collapsed quadrilateral and the square in Section E.8.1.15.2. For $0<e<e_0$ pinning the common edge gives $M_m(e)\le 2e/3$ for every $m$. For $\pi/4<e<e_0$ one has
+
+$$
+ M_2(e)<2e/3,\qquad M_3(e)<2e/3 .
+$$
+
+First consider a page that attains the pinned bound $r=2e/3$. Its defect is $e$, since a smaller defect gives a smaller upper bound. In the quadrilateral $(p,q_1,t,s)$ of Section E.8.1.15.2 the two diagonals have lengths in $[0,2e]$. If one diagonal has length in $(0,2e)$, take its endpoints as the first opposite pair in the model comparison of that section. Swapping $p,q_1$ and $t,s$ simultaneously interchanges the diagonals while preserving which points constrain $y$ and $z$. Set $k=\cos e$ and let $c$ be the cosine of half the chosen diagonal length. The model parameters $c,a=k/c$ both lie strictly between $k$ and $1$.
+
+In the notation of that section the model fits whenever $f(c)+f(a)\le J^2$. At the square this test has strict slack since $e<e_0$ and $r_\square<r$. At the collapsed endpoint it gives equality. By symmetry take $c\ge a$. Where $f(c)>0$ the displayed sum of two fractions in $a+c$ is strictly convex, since $k<1$ and $(u+H)^2>0$. Where $f(c)=0$, the sum is $f(a)$. It vanishes while $f(a)=0$ and increases strictly with $c$ once $f(a)>0$, since $a=k/c$ decreases. This last interval has positive length, with $f(k)>0$ at $c=1$. Convexity on the first interval and monotonicity on the second therefore give strict slack at every interior model. By continuity the same model passes the test at a slightly smaller radius. The comparison in Section E.8.1.15.2 transfers that fit to the page.
+
+Thus a page attaining $r$ must have each diagonal length in $\{0,2e\}$. If both vanish, $p=t$ and $q_1=s$, and their common pair midpoint fits at radius at most $e/2$. If a diagonal has length $2e<\pi$, the other two points, each within $e$ of both ends, must coincide at its unique geodesic midpoint. With the spokes normalized, the resulting page has the following form after possibly exchanging its private vertices $2,3$.
+
+$$
+ A=E,\qquad B=C=E^{-1},\qquad E=\exp(Ie),\qquad |I|=1,\quad \operatorname{Re} I=0 .
+$$
+
+Indeed, when $p,t$ are farthest apart, $q_1=s=1$ is their midpoint, so $AB=1$, $C^{-1}=B^{-1}$ and $d(1,B)=e$. When $q_1,s$ are farthest apart, $p=t=B$ is their midpoint, hence $AB=B^2$, $C=B^{-1}$, and exchanging $2,3$ gives the same form.
+
+Fix $x_0=1$ and denote the other shared endpoint by $w=x_1$. On a collapsed page, transport the three edge comparisons of the path $0,2,3,1$ to the consecutive distances between $1,x_2,x_3E,wE^2$. Their maximum is at least $d(1,wE^2)/3$, and choosing the two interior points to trisect the shortest arc attains that path bound. At $w=1$ it gives $x_2=\exp(2Ie/3)$ and $x_3=\exp(Ie/3)$. The other two page edges $12,03$ cost $e/3$, so they have strict slack at $r$. The trisection varies continuously near $w=1$ since $2e<\pi$.
+
+In a book of two or three pages, consider the axes $I$ of the pages attaining the pinned bound. If they span dimension at most two, choose a unit imaginary $T$ perpendicular to all of them. For $w=\exp(Tv)$ with $v>0$ small, the new path endpoints satisfy $\operatorname{Re}(wE^2)=\cos v\cos(2e)>\cos(2e)$ because $\pi/4<e<e_0<\pi/2$. If instead three axes are independent, solve $T'\cdot I=-1$ for all three and normalize $T'$. In that direction $\operatorname{Re}(wE^2)=\cos v\cos(2e)-(T\cdot I)\sin v\sin(2e)$ increases initially on every such page. Thus all the critical paths become shorter than $2e$. Trisect them again. The two remaining private edges on each of those pages, the shared edge, and every page that started with strict slack all stay below $r$ for sufficiently small $v$. Every assignment of this fixed defect admits a strict fit. Compactness of the fixed-defect gain set and continuity of $R$ give the two strict bounds on $M_m(e)$.
+
+Four pages attain the pinned value throughout $0<e\le\pi/3$. Take four collapsed pages whose oriented axes $I_j$ are the vertices of a regular tetrahedron centered at the origin. Each face of this tetrahedron is at distance $1/3$ from the origin, so the tetrahedron contains the ball of radius $1/3$ and every unit $T$ satisfies $\max_j T\cdot I_j\ge1/3$. For $w=\cos v+T\sin v$, the shared edge already costs $v$. If $v<2e/3$, choose a maximizing $I_j$. Its path has endpoint cosine
+
+$$
+ \operatorname{Re}(wE_j^2)
+ \le \cos v\cos(2e)-\tfrac13\sin v\sin(2e)
+ \le \cos(2e).
+$$
+
+For $e\le\pi/4$ the second inequality follows from $\cos(2e)\ge0$. For $\pi/4\le e\le\pi/3$, it follows from $|\cot(2e)|\tan(v/2)\le1/3$. Indeed $|\cot(2e)|\le1/\sqrt3$ and $\tan(v/2)\le\tan(\pi/9)<1/\sqrt3$. The path therefore forces $R\ge2e/3$, including $v=0$. Pinning attains this radius, so $M_m(e)=2e/3$ for $m\ge4$ by duplicating a page. In particular, four is the least number of pages that can attain $2e/3$ at any fixed $\pi/4<e\le\pi/3$. More generally the same tetrahedron works for $\pi/4<e<e_0$ whenever $|\cot(2e)|\tan(e/3)\le1/3$.
+
+Quarter-turn pages give a different dependence on the common endpoint. Give a page the cyclic rim gains $A=B=C=I$ for a unit imaginary axis $I$. By the quarter-turn optimizer classification, after fixing $x_0=1$ the possible values of $x_1$ at the single-page optimum $r_*=\arccos(1/\sqrt3)$ form exactly the circle
+
+$$
+ \left\{\,1/\sqrt3+\sqrt{2/3}\,J:\ J\in\operatorname{Im}\mathbb H,\ \|J\|=1,\ J\perp I\,\right\}.
+$$
+
+Thus a collection of quarter-turn pages attains radius $r_*$ exactly when their axes lie in a common plane through the origin. Any two axes do. Three independent axes give $R>r_*$ by attainment of the minimum on the compact potential space. All these assignments have $e=\pi/2$.
+
+**How much a finite book gains by moving its shared endpoint.** There is an absolute $c>0$ such that $\alpha-C_m\ge c/m$ for all $m\ge1$. Write $E$ for the book defect and $e$ for a single page defect. With $x_0=1$, choose the shared potential $W=\exp(v)$ from the ball $|v|\le r$ in imaginary three-space. A page has centers $p=B$, $Q=AB$, $s=1$, $T=C^{-1}$. Its private vertex potentials $yB^{-1},z$ give five cosines
+
+$$
+ y\cdot p,\qquad y\cdot WQ,\qquad z\cdot s,\qquad z\cdot WT,\qquad y\cdot z .
+$$
+
+Let $M(v)$ be the largest achievable minimum of these five cosines over unit $y,z$. Near a quarter-turn page we will bound the volume of offsets for which $M(v)<\cos(\alpha e-r^2)$. All constants below are independent of the page, its axis and the page count.
+
+Put $k=\cos e$, $D_1=p+T$, $D_2=s+Q$, $L=D_1+D_2$, and $\Delta^2=|D_1|^2+|D_2|^2$. The four adjacent inner products of $(p,Q,T,s)$ are the face cosines. Their sum $H=D_1\cdot D_2$ is at least $4k$, so
+
+$$
+ \Delta^2\le |L|^2-8k,\qquad 16k\le |L|^2 .
+$$
+
+In a fixed small neighborhood of the quarter-turn family take $I=\operatorname{Im}p/|\operatorname{Im}p|$ and let $P$ project onto $\operatorname{span}_{\mathbb R}(1,I)^\perp$. Each face cosine lies in $[k,H-3k]$, with $|H|\le\Delta^2/2$. In particular $|p-I|=O(|k|+\Delta^2)$ by the bound on $p\cdot s$. Also $p\cdot D_2$ and $s\cdot D_1$ are sums of two face cosines, while $p\cdot D_1=|D_1|^2/2$ and $s\cdot D_2=|D_2|^2/2$. Thus $(1-P)D_i=O(|k|+\Delta^2)$. The centers $(p,Q,s,T)$ differ from $(I,-1,1,-I)$ by $O(|k|+\Delta)$.
+
+Write $\beta=\sqrt{1-2q^2}$ and take any unit vector $J$ in the range of $P$. At the reference centers the pinned pair $y_0=q(I-1)+\beta J$, $z_0=-q(I-1)+\beta J$ has all five cosines equal to $q$. Moving the centers to $(p,WQ,s,WT)$ changes the first four cosines at this fixed pair by $d_1,\ldots,d_4$. Put $h=(\sum_i d_i)/(4+1/(2q))$. Tangent increments $Y,Z$ at $y_0,z_0$ can give the first four reference cosines any prescribed linear increments $t_i$. Simply set $Y_I=t_1$, $Y_0=-t_2$, $Z_0=t_3$, $Z_I=-t_4$ in the coordinates along $I,1$, and use their $J$ components to impose tangency. Their norms are $O(\max|t_i|)$. The fifth increment is then $Y\cdot(z_0-y_0)+(y_0-z_0)\cdot Z=-2q\sum_i t_i$. Taking $t_i=h-d_i$ makes the total first-order increment $h$ in all five cosines. Normalizing $y_0+Y,z_0+Z$ and comparing with the moved centers costs $O((|k|+\Delta+r)^2)$ in each cosine.
+
+Let $L(v)=p+s+W(Q+T)$, so $L(0)=L$. The $J$ component in $\sum_i d_i$ is $\beta J\cdot L(v)$. The other component is $q(I-1)$ dotted with the change in the first pair sum minus the change in the second. At $v=0$ that difference is $2(p-I)+D_2-D_1$, whose in-plane part is $O(|k|+\Delta^2)$. The additional term is $(W-1)(Q-T)$. Since $Q-T=I-1+O(|k|+\Delta)$ and $(I-1)\cdot((W-1)(I-1))=2(\operatorname{Re}W-1)=O(r^2)$, choosing $J$ in the direction of $PL(v)$ (arbitrarily if it vanishes) yields
+
+$$
+ M(v)\ge q+\gamma |PL(v)|-C(|k|+\Delta^2+r^2),\qquad
+ \gamma=\frac{\beta}{4+1/(2q)}>0 .
+$$
+
+A second bound controls negative $k$. For two center pairs with half-sum lengths $a,b>0$, unit midpoints $n_1,n_2$, and half-differences $U_1,U_2$, choose a unit $j$ perpendicular to $U_1,U_2,n_1-n_2$, with $\sigma=j\cdot n_i\ge0$. For target $u\le\min(a,b)$ set $\lambda=u/a$ and $y=\lambda n_1+(\sqrt{1-\lambda^2(1-\sigma^2)}-\lambda\sigma)j$, and similarly take $z$ with $\lambda=u/b$ and $n_2$. For $u\ge0$ the four center cosines are at least $u$, and $d(y,j)\le\arcsin(u/a)$, $d(z,j)\le\arcsin(u/b)$. Here
+
+$$
+ a^2=(1+\operatorname{Re}(WA))/2,\qquad b^2=(1+\operatorname{Re}(WT))/2 .
+$$
+
+Set $K^2=(1+k)/2$ and take the positive root $u=u(k)$ of $4u^2+(1+k)u-(1+k)=0$, so $2\arcsin(u/K)=\arccos u$. The two squared half-sum lengths are bounded below by $K^2+\ell_1,K^2+\ell_2$, with $\ell_1=\operatorname{Re}((W-1)A)/2$, $\ell_2=\operatorname{Re}((W-1)T)/2$. Both are $O(r)$ in absolute value, and their sum is $O(r(|k|+\Delta))$ since $A=Qp^{-1}=I+O(|k|+\Delta)$ and $T=-I+O(|k|+\Delta)$. The decreasing function $x\mapsto\arcsin(u/\sqrt{x})$ has uniformly bounded first two derivatives near $K^2$, as $K^2\to1/2$ and $u\to q$. Expanding at $K^2$ and applying the triangle inequality through $j$ gives
+
+$$
+ M(v)\ge u(k)-C\big(r^2+r(|k|+\Delta)\big).
+$$
+
+At $k=0$ both $u(k)$ and $\cos(\alpha\arccos k)$ equal $q$. Their derivatives there are $(1-q)/(8q+1)<1/3$ and $\alpha\sqrt{1-q^2}>1/2$, respectively. Thus for $k<0$ near zero we have $u(k)-\cos(\alpha e)\ge c_0|k|$ for some $c_0>0$.
+
+Now suppose $M(v)<\cos(\alpha e-r^2)$ at some $|v|\le r$. The first bound gives $|PL(v)|=O(|k|+\Delta^2+r^2)$, since the target differs from $q$ by $O(|k|+r^2)$. Using $L(v)-L=O(r)$ and the in-plane estimate gives $|L|\le C(|k|+\Delta^2+r)$. For $k\ge0$ the face inequalities imply $\Delta^2\le|L|^2$ and $k\le|L|^2/16$. Shrink the fixed neighborhood so that the quadratic term in the bound for $|L|$ can be absorbed. Then $|L|=O(r)$, $k=O(r^2)$ and $\Delta=O(r)$. For $k<0$ use instead $\Delta^2\le |L|^2+8|k|$ to obtain $|L|=O(|k|+r)$ and $\Delta^2=O(|k|+r^2)$. The second bound gives $c_0|k|\le C(r^2+r(|k|+\Delta))$. Absorbing $Cr|k|$ and using $r\sqrt{|k|}\le\varepsilon|k|+r^2/(4\varepsilon)$ with fixed small $\varepsilon$ again gives $|k|=O(r^2)$ and $\Delta=O(r)$.
+
+If the page misses the target anywhere, it therefore has $|k|=O(r^2)$ and $\Delta=O(r)$, and at every offset missing the target $PL(v)=O(r^2)$. Since $W=1+v+O(r^2)$ and $Q+T=-(1+I)+O(r)$, we have $PL(v)=PL-(Pv)(1+I)+O(r^2)$. Right multiplication by $1+I$ preserves the transverse plane and multiplies lengths by $\sqrt2$. All failing offsets therefore have transverse projection within $Cr^2$ of the single point $(PL)(1+I)^{-1}$. Their volume in the three-dimensional ball is at most $2r\,\pi(Cr^2)^2$, a fraction at most $C' r^2$ of the whole.
+
+Outside this neighborhood the pinned bound improves uniformly to $R_f\le(\alpha-\eta)e$ for some $0<\eta<\alpha$. Indeed the quarter turns are the only positive-defect equality cases, and normalized gains with defect bounded away from zero form a compact set. Near zero the pinned midpoint bound gives $\limsup R_f/e\le2/3<\alpha$. If all pages lie outside the neighborhood, pinning already gains $\eta$ in the coefficient. Otherwise $E$ has a fixed positive lower bound. Take $r=\rho/\sqrt m$ with fixed $\rho>0$ small enough that $m C'r^2<1$. The union of the failing sets leaves an offset meeting the target on every page in the neighborhood. Other pages cost at most $R_f+r$ when their shared endpoint moves, and their initial margin $\alpha E-R_f\ge\eta E$ covers $r+r^2$ for sufficiently small $\rho$. The shared edge itself costs at most $r\le\alpha E-r^2$. Combining the private fits gives $R\le\alpha E-r^2$. As $E\le\pi$, we may take $c=\min\{\eta,\rho^2/\pi\}$ in the asserted bound for every finite book.
+
+For the lower bound as the page count grows, take quarter-turn pages whose axis lines form a $\theta$-net in the real projective plane. For a fixed endpoint $w=x_1$ let $v=d(1,w)$, the error on the shared edge. Suppose $v<r_p$. First consider $w'=\cos v\pm I\sin v$ aligned with a page axis. The sums of the two center pairs are $I-w'$ and $1-w'I$, and they point in opposite directions since $\cos v>0$. The norms $a,b$ of the half-sums have squares $(1\mp\sin v)/2,(1\pm\sin v)/2$, so $a^2+b^2=1$ and $2ab=c=\cos v$. If all five private edge cosines are at least $u>0$, then the projections of $y,z$ onto those opposite directions are respectively at least $u/a,u/b$. By decomposing along their common line and bounding the transverse inner product,
+
+$$
+ u+\frac{u^2}{ab}\le
+ \sqrt{1-u^2/a^2}\sqrt{1-u^2/b^2},\qquad
+ F(u,c):=4u^2+4cu^3-c^2(1-u^2)\le0 .
+$$
+
+The second inequality follows by squaring. Now $F(q,1)=0$, and $F(q,c)=(1-c)[(1-q^2)(1+c)-4q^3]\ge(1-c)/2$ since $q<2/5$. As $F$ increases in positive $u$, we have $u\le q$. On $0\le u\le q$ its derivative is at most $10q+12q^2<6$. Hence $q-u\ge(1-c)/12\ge\sin^2v/24$. The derivative of $\arccos$ has magnitude at least $1$, so the radius required at $w'$ is at least $r_p+\sin^2v/24$. A nonpositive cosine also gives this bound since $\pi/2-r_p=\arcsin q>1/24$.
+
+Choose a page and sign making its oriented axis differ from that of $w$ by an angle $\phi\le\theta$ (at $v=0$ choose any page). The corresponding $w'$ has $d(w,w')=2\arcsin(\sin v\sin(\phi/2))\le\sin v\,\theta$, by convexity of $\arcsin$. In the two center pairs only $-w,-wI$ change. The triangle inequality therefore bounds the conditional radius at $w$ below by $r_p+\sin^2v/24-\theta\sin v\ge r_p-6\theta^2$. This also holds when $v\ge r_p$ by the shared edge.
+
+A maximal $\theta$-separated set of lines is a $\theta$-net. Its projective disks of radius $\theta/2$ have disjoint interiors, each of area $2\pi(1-\cos(\theta/2))$ in a projective plane of area $2\pi$. Thus for $m\ge4$ we may use $\theta=2\arccos(1-1/m)<\pi/2$ and at most $m$ pages, duplicating a page to reach $m$. Since $e=\pi/2$,
+
+$$
+ 0<\alpha-C_m\le\frac{48}{\pi}\arccos^2(1-1/m)=O(m^{-1}).
+$$
+
+Thus arbitrarily many finite pages force the pinned coefficient as a uniform bound. If countably many pages are allowed, one assignment with dense axis lines has radius exactly $r_p$, by the same comparison with arbitrarily close axes and the pinned upper bound.
