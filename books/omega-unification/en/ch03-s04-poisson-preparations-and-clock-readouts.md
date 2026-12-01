@@ -571,6 +571,19 @@ With phase-preserving instantaneous relays of unit net turnaround factor, the re
 
 When the two optical durations have yet to be calibrated, arrival order alone can estimate their ratio. At the same source label $s$ compare the iterated maps and find the integer $n$ for which $E_{D_1}^{\,n}(s)\le E_{D_2}^{\,m}(s)<E_{D_1}^{\,n+1}(s)$. Strict monotonicity gives $n=\lfloor mD_2/D_1\rfloor$. Thus $n/m$ estimates the ratio from below with error less than $1/m$. This comparison assumes immediate reemission on each return and repeatable starting conditions.
 
+<a id="ou-native-finite-rh-echo-frame"></a>
+
+**Can a finite observation window recover the clock oscillations at zeta-zero frequencies stably?** Restrict the [three-route clock](#ou-native-rh-echo-conditioning) to the first 100 positive zero ordinates and form the 200 signed frequencies $\omega_i$ by including their negatives. Write $f(t)=\log L(t)=b_0+\sum_i x_i e^{i\omega_i t}$, with $x_{-\gamma}=\overline{x_\gamma}$ for a real clock. Each trace is $z_D(t)=f(t)-f(t+D)$. On a window of duration $T$, give the three continuous trace errors the joint norm $\big(\sum_D T^{-1}\int|\delta z_D(t)|^2dt\big)^{1/2}$.
+
+`ARGUED` For a centered window the Gram matrix of the exponentials has diagonal entries one and off-diagonal entries $\sin[(\omega_i-\omega_j)T/2]/[(\omega_i-\omega_j)T/2]$. Write $B=\max_i\sum_{j\ne i}1/|\omega_i-\omega_j|$. Each absolute off-diagonal row sum is at most $2B/T$. Applying the Gershgorin bound to each trace and summing the resulting lower bounds gives
+$$
+\sum_D\frac1T\int |z_D(t)|^2dt
+\ \ge\ (1-2B/T)\sum_i d_i^2|x_i|^2,\qquad
+d_i^2=\sum_{D\in\{2,3,\sqrt2\}}|1-e^{i\omega_iD}|^2 .
+$$
+
+Enclose each tabulated height within $3\cdot10^{-9}$. Subtracting $6\cdot10^{-9}$ from each central frequency gap before taking its reciprocal and summing by row gives $B<5.907$. Summing the squared sine terms for these frequencies gives $\min_i d_i^2>0.00514075$. Thus at $T=80$ the smallest singular value of the joint operator exceeds $0.0661$. Least-squares recovery bounds the Euclidean error in the signed coefficient vector by $15.2$ times the stated trace error. The positive-frequency amplitudes in the real-part convention are $c_j=2x_{\gamma_j}$. The bound assumes continuous records on the stated common time window and a preparation restricted to the calibrated frequencies. [Zero data and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
