@@ -401,6 +401,38 @@ For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix
 
 For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count. In particular $C_2\ge2/3>c_*$. The sharp two-page coefficient over all defects remains open.
 
+**Page counts at a fixed acute defect.** Let $M_m(e)$ be the maximum free fit radius over assignments of defect exactly $e$ on $B_m$. Write $e_0$ for the crossover between the collapsed quadrilateral and the square in Section E.8.1.15.2. For $0<e<e_0$ pinning the common edge gives $M_m(e)\le 2e/3$ for every $m$. For $\pi/4<e<e_0$ one has
+
+$$
+ M_2(e)<2e/3,\qquad M_3(e)<2e/3 .
+$$
+
+First consider a page that attains the pinned bound $r=2e/3$. Its defect is $e$, since a smaller defect gives a smaller upper bound. In the quadrilateral $(p,q_1,t,s)$ of Section E.8.1.15.2 the two diagonals have lengths in $[0,2e]$. If one diagonal has length in $(0,2e)$, take its endpoints as the first opposite pair in the model comparison of that section. Swapping $p,q_1$ and $t,s$ simultaneously interchanges the diagonals while preserving which points constrain $y$ and $z$. Set $k=\cos e$ and let $c$ be the cosine of half the chosen diagonal length. The model parameters $c,a=k/c$ both lie strictly between $k$ and $1$.
+
+In the notation of that section the model fits whenever $f(c)+f(a)\le J^2$. At the square this test has strict slack since $e<e_0$ and $r_\square<r$. At the collapsed endpoint it gives equality. By symmetry take $c\ge a$. Where $f(c)>0$ the displayed sum of two fractions in $a+c$ is strictly convex, since $k<1$ and $(u+H)^2>0$. Where $f(c)=0$, the sum is $f(a)$. It vanishes while $f(a)=0$ and increases strictly with $c$ once $f(a)>0$, since $a=k/c$ decreases. This last interval has positive length, with $f(k)>0$ at $c=1$. Convexity on the first interval and monotonicity on the second therefore give strict slack at every interior model. By continuity the same model passes the test at a slightly smaller radius. The comparison in Section E.8.1.15.2 transfers that fit to the page.
+
+Thus a page attaining $r$ must have each diagonal length in $\{0,2e\}$. If both vanish, $p=t$ and $q_1=s$, and their common pair midpoint fits at radius at most $e/2$. If a diagonal has length $2e<\pi$, the other two points, each within $e$ of both ends, must coincide at its unique geodesic midpoint. With the spokes normalized, the resulting page has the following form after possibly exchanging its private vertices $2,3$.
+
+$$
+ A=E,\qquad B=C=E^{-1},\qquad E=\exp(Ie),\qquad |I|=1,\quad \operatorname{Re} I=0 .
+$$
+
+Indeed, when $p,t$ are farthest apart, $q_1=s=1$ is their midpoint, so $AB=1$, $C^{-1}=B^{-1}$ and $d(1,B)=e$. When $q_1,s$ are farthest apart, $p=t=B$ is their midpoint, hence $AB=B^2$, $C=B^{-1}$, and exchanging $2,3$ gives the same form.
+
+Fix $x_0=1$ and denote the other shared endpoint by $w=x_1$. On a collapsed page, transport the three edge comparisons of the path $0,2,3,1$ to the consecutive distances between $1,x_2,x_3E,wE^2$. Their maximum is at least $d(1,wE^2)/3$, and choosing the two interior points to trisect the shortest arc attains that path bound. At $w=1$ it gives $x_2=\exp(2Ie/3)$ and $x_3=\exp(Ie/3)$. The other two page edges $12,03$ cost $e/3$, so they have strict slack at $r$. The trisection varies continuously near $w=1$ since $2e<\pi$.
+
+In a book of two or three pages, consider the axes $I$ of the pages attaining the pinned bound. If they span dimension at most two, choose a unit imaginary $T$ perpendicular to all of them. For $w=\exp(Tv)$ with $v>0$ small, the new path endpoints satisfy $\operatorname{Re}(wE^2)=\cos v\cos(2e)>\cos(2e)$ because $\pi/4<e<e_0<\pi/2$. If instead three axes are independent, solve $T'\cdot I=-1$ for all three and normalize $T'$. In that direction $\operatorname{Re}(wE^2)=\cos v\cos(2e)-(T\cdot I)\sin v\sin(2e)$ increases initially on every such page. Thus all the critical paths become shorter than $2e$. Trisect them again. The two remaining private edges on each of those pages, the shared edge, and every page that started with strict slack all stay below $r$ for sufficiently small $v$. Every assignment of this fixed defect admits a strict fit. Compactness of the fixed-defect gain set and continuity of $R$ give the two strict bounds on $M_m(e)$.
+
+Four pages attain the pinned value throughout $0<e\le\pi/3$. Take four collapsed pages whose oriented axes $I_j$ are the vertices of a regular tetrahedron centered at the origin. Each face of this tetrahedron is at distance $1/3$ from the origin, so the tetrahedron contains the ball of radius $1/3$ and every unit $T$ satisfies $\max_j T\cdot I_j\ge1/3$. For $w=\cos v+T\sin v$, the shared edge already costs $v$. If $v<2e/3$, choose a maximizing $I_j$. Its path has endpoint cosine
+
+$$
+ \operatorname{Re}(wE_j^2)
+ \le \cos v\cos(2e)-\tfrac13\sin v\sin(2e)
+ \le \cos(2e).
+$$
+
+For $e\le\pi/4$ the second inequality follows from $\cos(2e)\ge0$. For $\pi/4\le e\le\pi/3$, it follows from $|\cot(2e)|\tan(v/2)\le1/3$. Indeed $|\cot(2e)|\le1/\sqrt3$ and $\tan(v/2)\le\tan(\pi/9)<1/\sqrt3$. The path therefore forces $R\ge2e/3$, including $v=0$. Pinning attains this radius, so $M_m(e)=2e/3$ for $m\ge4$ by duplicating a page. In particular, four is the least number of pages that can attain $2e/3$ at any fixed $\pi/4<e\le\pi/3$. More generally the same tetrahedron works for $\pi/4<e<e_0$ whenever $|\cot(2e)|\tan(e/3)\le1/3$.
+
 Quarter-turn pages give a different dependence on the common endpoint. Give a page the cyclic rim gains $A=B=C=I$ for a unit imaginary axis $I$. By the quarter-turn optimizer classification, after fixing $x_0=1$ the possible values of $x_1$ at the single-page optimum $r_*=\arccos(1/\sqrt3)$ form exactly the circle
 
 $$
