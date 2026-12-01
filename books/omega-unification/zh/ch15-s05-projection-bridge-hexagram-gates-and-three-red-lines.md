@@ -62,6 +62,15 @@
 
 ---
 
+**全素数秩的预定成功精度（手工推导，`ARGUED`）。** 经典 RH 经现有有效 Robin 证明给出所有 $n>5040$ 的正裕度。在 [附录 C 的完整尾项论证](appendix-c.md#sec-ou-appc-robin-explicit-precision) 中，对该裕度作消失扰动，再证明极小值取得、全正整数支撑与单位位移曲率界，得到
+
+$$
+\gamma+\log\log\log n-\log(\sigma(n)/n)>\frac1{4000n},\qquad
+e^\gamma n\log\log n-\sigma(n)>\frac1{4000}.
+$$
+
+同处给出使现有 `RobinPositiveJudge` 成功的显式有理区间，所有级数索引不超过 $400000(n+1)^2$，并给出只依赖素数秩上界的有限头部／饱和尾部公式。整数域与原阈值保持不变。这项书面推导依赖经典三公理分析栈；红线一仍要求其严格零公理形式化，物理零拟合义务仍为 `0/4`。
+
 ## 15.5.2 极小圆弧体无源等价关系与“一次正交 vs. 两次正交”时空等价定理 {#sec-ou-ch15-5-2}
 
 一旦看清平直切空间坐标如何按 $1 + x^2 = 1/\kappa$ 放大误差，要在零公理内核中建立不随尺度漂移的统一几何底座，就必须回到母流形 `ProjTernion` $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 及其原初极小圆弧时空体 $\mathcal{B}_\Omega$（[`ORTHO//QUANTUM` §30.4](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)）。我们先将九条公理闭包严格为空集（`axioms = []`，蓝色 **`LEAN ✓ · 无公理`**）的 `OmegaMath` 核心定理定格如下：
@@ -217,7 +226,7 @@ $$
 ::: {.problem #prob-ou-ch15-three-unclosed-red-lines title="跨栈统一路线的三大未闭合证明红线：零公理无 ζ 算术桥、离散圆弧 OS 反射正定性与物理耦合常数零拟合导出"}
 在推进 `OMEGA//UNIFY` 与零公理基座 `OmegaMath` 合拢的后续研究中，任何声称完成“数论—几何—物理终极闭合”的工作，必须正面提交以下三项尚未解决的严格数学—物理证明（`OPEN`）：
 
-1. **红线一（公理隔离——向零公理 `OmegaMath` 的无 $\zeta$ 纯算术桥接）**：在不导入 `Classical.choice`、不引入实复连续统 $\mathbb{R}/\mathbb{C}$ 与不定义超越解析 $\zeta(s)$ 或 $e^\gamma\ln\ln n$ 的前提下，于严格零公理内核 `OmegaMath`（`axioms = []`）中构造纯有理可计算的除数和不等式或有限格拉姆协体积有理下界，将 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 第 4 款在 $M_6 = 30{,}030$ 至 $\omega(n) \le 8$ 上的有限素数罗宾认证无污染地推广至任意有限素数秩，化作一条可直接 `#eval` 归约执行的构造性算术收敛定理。
+1. **红线一（公理隔离——向零公理 `OmegaMath` 的无 $\zeta$ 纯算术桥接）**：在不导入 `Classical.choice`、不引入实复连续统 $\mathbb{R}/\mathbb{C}$ 与不定义超越解析 $\zeta(s)$ 或 $e^\gamma\ln\ln n$ 的前提下，于严格零公理内核 `OmegaMath`（`axioms = []`）中构造纯有理可计算的除数和不等式或有限格拉姆协体积有理下界，将 [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] 第 4 款在 $M_6 = 30{,}030$ 至 $\omega(n) \le 8$ 上的有限素数罗宾认证无污染地推广至任意有限素数秩，化作一条可直接 `#eval` 归约执行的构造性算术收敛定理。 其经典书面层面的全秩成功索引见 [附录 C](appendix-c.md#sec-ou-appc-robin-explicit-precision)；严格 `axioms=[]` 的证明义务仍保留。
 2. **红线二（度规解析延拓——离散有理圆弧体的奥斯特瓦尔德—施拉德反射正定性）**：超越四维超立方紧规范群欧氏威尔逊格点反射正定性（[`wilson_reflection_positivity`](lean:D5/S3/Quantum/Gauge/LatticeReflectionPositivity4D.wilson_reflection_positivity)），在紧致有理三元球 $\mathbb{T}_3(\mathbb{Q})$ 的离散极小圆弧时空体 $\mathcal{B}_\Omega$ 配分函数上形式化建立离散圆弧奥斯特瓦尔德—施拉德（Osterwalder–Schrader）反射正定性与实时间洛伦兹希尔伯特重构定理，证明从正定紧致群 $\mathrm{SU}(2)\times\mathrm{SU}(2)$ 解析延拓回非紧致洛伦兹光锥时严格保持微观因果幺正性，并攻克 [@prob-ou-q4-lorentzian-gravity-and-dark-energy] 第 1 款指明的裸雷吉螺旋度 $\pm 1$ 向量扇区及含无界共形模正偏振扇区的反射正定性障碍。
 3. **红线三（杜绝过度外推——物理四大力耦合常数与三代质量谱的无自由参数导出）**：明确严守“数论中黎曼猜想获证 $\neq$ 物理学万物理论已获解决”的科学红线，在极小圆弧体与 $64$ 卦双侧旋子门的离散对称骨架之上构建可证伪的定量动力学重整化流与选权作用量，正面回应 [@prob-ou-q1-action-and-ew]–[@prob-ou-q4-lorentzian-gravity-and-dark-energy] 的全部 `0/4` 零拟合门禁，在零事后参数拟合下定量导出精细结构常数 $\alpha^{-1} \approx 137.035999$、牛顿引力常数 $G_N$（层级比 $v/M_P \sim 10^{-17}$ 与暗能量 $\Lambda\ell_P^2 \sim 10^{-122}$）以及三代带电费米子与中微子质量混合谱。
 :::
