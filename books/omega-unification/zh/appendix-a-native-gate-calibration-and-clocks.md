@@ -1,6 +1,6 @@
 # 原生门路径的标定与时钟
 
-原生门作用在单位四元数旋子上。全部 $4096$ 个原生有序门对中，有 $640$ 个在每个输入上都与一枚单门作用相同。[直角构造与门对分类](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates)给出下文沿用的门约定和整数例子。回返检验施加一条预期闭合的门词，测量其末态的偏差。
+原生门作用在单位四元数旋子上。全部 $4096$ 个原生有序门对中，有 $640$ 个在每个输入上都与一枚单门作用相同。[直角构造与门对分类](appendix-a-rational-orthogonal-gates.md#sec-ou-rational-orthogonal-gates)给出下文沿用的门约定和整数例子。回返检验施加一条预期闭合的门词，测量其末态的偏差。<a id="ou-native-right-corner-order"></a>[两个直角回路的比较](appendix-a-cayley-label-information.md#ou-native-corner-holonomy)给出相同的时钟读数与非零的标架转角。
 
 ## 两个门分量的标定
 
@@ -732,23 +732,6 @@ $$
 因 $D,E$ 随 $L$ 三次增长，取偶数深度 $n=(3/\beta)\log L+O(1)$ 并选足够大的加性常数，可使谱隙项至多为 $1/2$。随后控制 $\varepsilon<1/(4D)$ 即可。由上述零点词估计，$\log T$ 取 $L^{3(1+\log 2/\beta)}$ 的充分大常数倍即可达到该界。
 
 计算深度界时，只需控制自旋 $1,\ldots,4L$ 上的两步算子。以 $\rho_\ell$ 表示自旋 $\ell$ 的矩阵表示，令 $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$。用单位四元数的二维复矩阵作用在 $2\ell$ 次对称幂上，单项式基的 Gram 矩阵为 $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$。矩阵元属于 $\mathbb Q(i)$，所以可用精确主子式检验 $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ 的正定性。一旦所有检验通过，条件中的 $s_n$ 就可取 $q_*^{\lfloor n/2\rfloor}$。对 $L=1$，有理闭路在四个自旋上均通过 $q_*=97/100$ 的检验。此时 $D=34$、$E=164$，深度 $n=354$ 给出 $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$。故在这个深度，全部词可供精确求积，在 RH 抽样情形中 $\varepsilon<1/136$ 已足够。
-
-## 标量时钟能否读出两个原生直角回路的先后？ {#ou-native-right-corner-order}
-
-取[有理直角构造](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)的基点 $q=(1,t,t,t^2)/(1+t^2)$，其中 $0<t<1$。沿短大圆弧依次走过 $q,C_iq,C_kq,q$，得到闭路 $A$。交换 $i,j$ 得到另一条闭路 $B$。每条闭路的两条腿重叠量均为 $a=(1-t^2)/(1+t^2)$，直达弧的重叠量为 $a^2$，故中间转角恰为直角。按 $AB$ 或 $BA$ 的次序拼接都回到 $q$，六段的对数用时逐项相等，都是 $(\tau,\tau,2\tau)$ 接上自身，其中 $\tau=-K\log a$。对任意固定的阿贝尔联络，两种拼接的闭路输运相同，固定的霍普夫纤维相位就是一例。若谱钟在整条路径上共用一个零点纵坐标，只读累计用时，那么六个分段终点的谱相位也逐一相同。
-
-`ARGUED` 圆度量的切标架可以分辨顺序。在 $q$ 处，两张大二球的单位法向可分别取为
-$$
-n_A=\frac{(-t^2,t,-t,1)}{1+t^2},\qquad n_B=\frac{(-t^2,-t,t,1)}{1+t^2}.
-$$
-每个法向都与本三角形的三个顶点垂直，故沿闭路平行输运后保持不变。这样选取的两个法向内积为 $a^2$。若依各自回路的走向统一定向，所得法向为 $-n_A,n_B$（允许同时反向），内积为 $-a^2$。两直角边的半角正切均为 $t$，球面超额的大小为 $\alpha=2\arctan(t^2)$，这也是闭路在与法向垂直的切平面上的转角。记两个标架旋转为 $R_A,R_B$。$R_BR_A$ 与 $R_AR_B$ 的相对旋转是一个交换子，次序约定至多使之取逆或共轭。对绕单位轴 $n,m$、半角正弦为 $s$ 的两个旋转，将单位四元数相乘可得提升后交换子的标量部 $1-2s^4(1-(n\cdot m)^2)$。该公式见[旋转换序的标架比较](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)。反转任一轴的符号约定，标量部仍相同。因此在充分小的 $t$ 处，差异的主转角为
-$$
-\kappa(t)=4\arcsin\!\left[\frac{t^4}{1+t^4}\sqrt{1-a^4}\right]
-=8\sqrt2\,t^5+O(t^7).
-$$
-在任意小的正有理尺度上，此角均可严格为正。五次幂来自两个因子。交换子比较两个 $t^2$ 阶旋转，两旋转轴夹角的正弦还带有一个因子 $\sqrt{1-a^4}=2\sqrt2\,t+O(t^3)$。时钟、纤维相位与标架各自给出了对同一组路径的明确读数。
-
-[固定总用时下的回路重放与换序](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders)说明，逐块重放与任意排列给出不同的标架角差界。
 
 ## 由标架比较测量空间曲率
 
