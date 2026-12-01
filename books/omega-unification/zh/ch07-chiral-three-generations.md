@@ -584,7 +584,7 @@ $$
 
 若每圈都采用同一个非中心弱输运 $\operatorname{diag}(i,-i)$，并取平凡色输运，其平方恰为弱中心 $-I_2$。所有双重态的整数超荷为奇数，所有弱单态的整数超荷为偶数，故两圈的合成在列出的全部多重态上均为恒等。超荷 $6$ 的参照读出仍可区分一圈，因此在这一选择下，回归周期恰为 $2$。这些检验指定了局部物质表示和几何转角到规范输运的映射。全局规范群还涉及允许哪些线算符。[全局规范群与线算符](https://arxiv.org/abs/1705.01853)
 
-[附录计算](appendix-a-core-replay-certificates.md#ou-shell-clock-flavor-and-filling)给出双钟味平均所需的集中度与定向检验、五个观测量与信道的检验，以及同一壳上的带电填充与通量检验。
+[附录计算](appendix-a-shell-projection.md#ou-shell-clock-flavor-and-filling)给出双钟味平均所需的集中度与定向检验、五个观测量与信道的检验，以及同一壳上的带电填充与通量检验。
 
 这三个轻态能直接充当[第八章](ch08-flavor-hierarchy-and-ckm.md)的三代味空间吗？在两只钟的全部允许相位上，任一单位轻态至少有八分之一的概率落在极点与三条射线首站之外。因此轻带与支撑在这四站上的味空间只有零向量相交。在第 $2\,306\,888\,100\,085$ 枚正零点，五种荷分别与四种三源空间配对，二十个正交投影全都满秩，但最小主夹角仍超过 $65.73^\circ$。即使把投影换成距离它最近的保长映射，上下夸克轻线得到的九个混合矩阵元的模也全部大于 $0.025$，超过参考上界 $|V_{ub}|\le0.003787$。把轻模数定为三之后，还须解释它们怎样耦合到夸克味空间。[轻带与三源的主夹角](https://github.com/the-omega-institute/trureturing-experiments/blob/5f3cbc15b521eb464c16e0b08dcca0c2fdf98cdf/experiments/ch39-omega-research/replay/ch39-native-band-gram-angles.py) · [保长映射与夸克混合](https://github.com/the-omega-institute/trureturing-experiments/blob/5f3cbc15b521eb464c16e0b08dcca0c2fdf98cdf/experiments/ch39-omega-research/replay/ch39-polar-light-band-ckm.py)
 
