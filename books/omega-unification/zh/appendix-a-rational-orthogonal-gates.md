@@ -445,7 +445,7 @@ $$
 
 每个原生门是旋子球面的等距映射，故制备误差在末态仍给出半径 $\alpha$ 的球冠。把末态绕垂直于针的轴转动，旋子角位移 $\alpha$ 可在任一指定大圆方向产生针的 $2\alpha$ 角位移。连续改变转角给出整个球冠，再用针的标定误差和读数误差沿同一大圆延伸。因此每门可报告的记录集合恰为以标称方向为中心、半径 $\min(\pi,2\alpha+\beta+\eta)$ 的球冠。在所给阈值处，最近两门的大圆中点同时可达。这一解码实验假设输入作用来自已知的单门字典。由一个末方向辨识该地址之后，中间路径与计时仍需要自己的观测。
 
-<a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](appendix-a-hopf-fiber-clocks.md#ou-four-projective-continuation-readings)。
+<a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)。
 
 ## 在所有输入上逼近纤维相位 {#sec-ou-native-fiber-approximation}
 
