@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "604ffb5035568927f89131341c57e54017fc93df",
-  "pinned_at": "2026-12-01T09:32:24Z",
+  "commit": "ddd7919dc8c5c9963f5a4fe2004d9785031e1d3c",
+  "pinned_at": "2026-12-01T12:06:03Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1384,6 +1384,45 @@
       "statement_id": "sha256:c3668a3804ac22227a00876a1cb051301e773d8599763071d21c8f70d633125d",
       "line": 124,
       "signature": "theorem elliptic_hyperbolic_reflection_trichotomy (delta gamma : ℝ) : (Matrix.trace (hyperbolicGenerator delta) = 0 ∧ Matrix.det (hyperbolicGenerator delta) = -(delta ^ 2) ∧ hyperbolicGenerator delta * hyperbolicGenerator delta = !![delta ^ 2, 0; 0, delta ^ 2]) ∧ (Matrix.trace neutralGenerator = 0 ∧ Matrix.det neutralGenerator = 0 ∧ neutralGenerator * neutralGenerator = 0) ∧ (Matrix.trace (ellipticGenerator gamma) = 0 ∧ Matrix.det (ellipticGenerator gamma) = gamma ^ 2 ∧ ellipticGenerator gamma * ellipticGenerator gamma = !![-(gamma ^ 2), 0; 0, -(gamma ^ 2)])"
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_boundary_energy": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_boundary_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:40e7cae74fd05d682ae6fcd7561dc5cd1ee64f2efaacf701d89794028ea78a5a",
+      "line": 332,
+      "signature": "theorem shifted_xi_boundary_energy (ε : ℝ) (he : 0 < ε) (a : NNReal) (ha : 0 < a) : (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) (t : ℂ)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (shiftedXiScattering (ε : ℂ) (I * (a : ℝ))).re)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_interior_energy": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_interior_energy",
+      "kind": "theorem",
+      "statement_id": "sha256:40e7cae74fd05d682ae6fcd7561dc5cd1ee64f2efaacf701d89794028ea78a5a",
+      "line": 339,
+      "signature": "theorem shifted_xi_interior_energy (ε : ℝ) (he : 0 < ε) (a : NNReal) (ha : 0 < a) : (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) ((t : ℂ) + ε * I)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (shiftedXiScattering (ε : ℂ) (I * (a : ℝ) + ε * I)).re) - (∫ t : ℝ, (1 - ∏' k : repeatedIndex zetaZeroData, (t - (zetaZeroData.gamma k.1).re) ^ 2 / ((t - (zetaZeroData.gamma k.1).re) ^ 2 + 4 * ε ^ 2)) ∂cauchyMeasure 0 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy.shifted_xi_scattering_norm_lt_one": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualShiftedXiEnergy",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualShiftedXiEnergy.shifted_xi_scattering_norm_lt_one",
+      "kind": "theorem",
+      "statement_id": "sha256:40e7cae74fd05d682ae6fcd7561dc5cd1ee64f2efaacf701d89794028ea78a5a",
+      "line": 250,
+      "signature": "theorem shifted_xi_scattering_norm_lt_one (ε : ℝ) (z : ℂ) (he : 0 < ε) (hz : 0 < z.im) : ‖shiftedXiScattering (ε : ℂ) z‖ < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
@@ -14246,7 +14285,7 @@
       "name": "D5.S3.Observer.AgencyHolonomy.ActionLoopRequiresMemory.policy_change_implies_memory_change",
       "kind": "theorem",
       "statement_id": "sha256:22c0c023e3be721b225c67597244468f3759b7730272a9209e036ccc853f0261",
-      "line": 27,
+      "line": 28,
       "signature": "theorem policy_change_implies_memory_change {Question : Type u} {Memory : Type v} {Action : Type w} (policy : Question -> Memory -> Action) (question : Question) (holonomy : Memory -> Memory) (memory : Memory) (policyChanges : policy question (holonomy memory) ≠ policy question memory) : holonomy memory ≠ memory"
     },
     "D5/S3/Observer/AgencyHolonomy/AnchoredPhaseClassification.anchored_phase_classification": {
@@ -30462,6 +30501,19 @@
       "statement_id": "sha256:6bf07124e9b609fb715e2bc717ac79c4525a423b07fee29631bf6814c46d89b6",
       "line": 258,
       "signature": "theorem pinsker_inequality {ι : Type*} [Fintype ι] (p q : ι → ℝ) (hp : (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1) (hq : (∀ i, 0 ≤ q i) ∧ ∑ i, q i = 1) (hac : ∀ i, q i = 0 → p i = 0) : 2 * (totalVariation p q) ^ 2 ≤ klDivergence p q"
+    },
+    "D5/S3/Weil/Analytic/NymanCompletionFactorError.uniform_completion_factor_mellin_error": {
+      "module": "D5/S3/Weil/Analytic/NymanCompletionFactorError",
+      "name": "D5.S3.Weil.Analytic.NymanCompletionFactorError.uniform_completion_factor_mellin_error",
+      "kind": "theorem",
+      "statement_id": "sha256:c515fe1a9de51ec51e8b15b3029a96a3f519bac7532087cce0ac77a016429138",
+      "line": 346,
+      "signature": "theorem uniform_completion_factor_mellin_error : ∃ K : ℝ, 0 < K ∧ ∀ ε k : ℝ, 0 ≤ ε → ε ≤ 1 / 8 → 0 ≤ k → k ≤ 1 → MemLp (correction ε k) 2 mellinMeasure ∧ Real.sqrt (∫ t, ‖correction ε k t‖ ^ 2 ∂mellinMeasure) ≤ K * ε",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Analytic/NymanMellinL2.mellin_critical_norm_sq": {
       "module": "D5/S3/Weil/Analytic/NymanMellinL2",

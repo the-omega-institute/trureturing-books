@@ -78,6 +78,16 @@ D_-(\tau)=\log_\Lambda4+
  \qquad \tau\downarrow0 .
 $$
 
+The threshold may also depend on the window length. Fix $0<\rho<1$ and take positive $\tau=\tau(M)$ with $\tau\to0$ and $T=\tau\log M\to\infty$. Let $N^-_s(M,\tau)$ count the integer half-lengths $M\le n<2M$ with $E_s(n)<\tau\log n$. For every such threshold sequence, as integers $M\to\infty$,
+
+$$
+\log N^-_s(M,\tau)
+ =(\log_\Lambda4)\log M+\frac{T}{d_4}\log(1/\tau)
+   +o_\rho\!\bigl(T\log(1/\tau)\bigr)
+$$
+
+with the remainder divided by $T\log(1/\tau)$ tending to zero uniformly over integer starts $s\ge0$.
+
 There is also a constant $B_\rho$ depending only on $\rho$ such that for each fixed $B\ge B_\rho$,
 
 $$
@@ -160,16 +170,28 @@ Let $C$ be the joint occupancy compression and $C_0$ its block-diagonal part. Bo
 
 A singleton has $S(T)=\log2>d_4$. An outer pair in $BAAB$ has $S(T)=2h((1-a_5)/2)\ge d_4$, since $a_5=(1+q)/2\le a_4=2/\sqrt{4+\rho^2}$. Indeed, for $x=\rho^2\le1$ we have $1-q=2x/[\sqrt{1+2x}(1+\sqrt{1+2x})]\ge x/4$, while convexity gives $a_4\ge1-x/8$. The two-site bound of O.2.8 gives $d_4<\log2$. Kernel-free slices are independent of the exterior and add either $d_4$ or $\log2$. Thus each surviving step preceded by $R$ detachments contributes at least $d_4-\omega_\rho(R)$ before rotation. Other surviving steps still contribute at least $g_\rho>0$ by (3).
 
-Order the $j$ surviving positions from coarse to fine, grouping consecutive surviving positions together whenever their indices differ by at most $R$. Let $t$ count the groups. Except for the first group and a bounded number of starts in the omitted end levels, every group starts after at least $R$ detachments. Sum the starting increments, bound all remaining increments below by zero, and sum the absolute rotation errors. For $E_s(n)<\tau\log n$, at fixed sufficiently large $R$, this bound and (2) give
+Order the $j$ surviving positions from coarse to fine, grouping successive positions when their indices differ by at most $R$. Let $t$ count the groups and fix $R$ large enough that $d_R=d_4-\omega_\rho(R)>0$. Except for the first group and a bounded number of starts in the omitted end levels, each group starts after at least $R$ detachments. Each such start costs at least $d_R$, all other unrotated increments are nonnegative, and the absolute rotation errors sum to a constant. Bound (2) also charges at least $g_\rho$ per surviving step up to a constant total error. Put $T=\tau\log M$. Since $\tau\log n\le T+\tau\log2$, every midpoint below threshold satisfies, for $0<\tau\le1$,
 
 $$
-t/K\le p_R+O_{\rho,R}(1/K),\quad p_R=\frac{\tau\log\Lambda}{d_4-\omega_\rho(R)},
-\qquad j/K\le \tau\log\Lambda/g_\rho+O_\rho(1/K).
+t\le T/d_R+O_{\rho,R}(1),\qquad j\le T/g_\rho+O_\rho(1).
 $$
 
-For $1\le t\le j$, choose the $t$ starting positions, an ordered composition of $j$ into $t$ positive parts, and the internal spacings. This bounds the number of position sets by $\binom Kt\binom{j-1}{t-1}R^{j-t}$. At fixed positions there are at most $4^{K-j}13^j$ branch choices. The case $j=t=0$ gives at most $4^K$. Fix $\rho,R$ and take $\tau$ small. Summing over $j,t$ gives an upper exponential rate per step at most $\log4+h(p_R)+O_{\rho,R}(\tau)$, using $\binom{j-1}{t-1}\le2^j$ and the bounded number of tile roots per window. First let $M\to\infty$, then $\tau\downarrow0$ using $h(p)=p\log(1/p)+O(p)$, and finally $R\to\infty$. Dividing by $\log\Lambda$ to convert to the physical exponent gives the upper coefficient $1/d_4$.
+For $1\le t\le j$, choose the group starts, an ordered composition of $j$ into $t$ parts, each internal spacing of at most $R$, and the child indices. This gives at most $\binom Kt\binom{j-1}{t-1}R^{j-t}13^j4^{K-j}$ words per root. No groups give at most $4^K$ words. Take integer upper bounds $U=T/d_R+O_{\rho,R}(1)$ and $J=T/g_\rho+O_\rho(1)$, including rounding up. A window meets boundedly many root tiles. The double sum has at most $(J+1)^2$ terms and the composition count is at most $2^j$. For $1\le U<K/2$ we have $\binom Kt\le(eK/U)^U$ for all $t\le U$. Hence the finite-window bound is
 
-For the reverse bound, enter $A$ in two steps in a whole tile of the window and put $k=K-2$. Choose $j$ positions to use index $6$ in $R(A)$ and use any of $2,4,8,10$ elsewhere. All choices return to $A$. Index $6$ is the middle of the $BAB$ left between $C$ bonds $3,9$, so it adds exactly $d_4$. Each of the four detached choices adds zero. Including the bounded end and rotation errors, every one of these $\binom kj4^{k-j}$ distinct physical midpoints has $E_s(n)=j d_4+O_\rho(1)$. The $BAB$ component has no kernel. Its unrotated sign is a direct summand orthogonal to every coarse seed, so the slice has zero covariance with the whole components on its side. Thus the fine entropy minus the coarse entropy is $d_4$ up to that level’s rotation error for every coarse state. These differences telescope even for consecutive choices of index $6$, with a summable total rotation error. Fix $0<\xi<1$ and use $j=\lfloor(1-\xi)\tau k\log\Lambda/d_4\rfloor$. At every sufficiently small fixed $\tau$ these words lie strictly below threshold throughout all sufficiently large windows. Stirling's formula gives lower coefficient $(1-\xi)/d_4$ as $\tau\downarrow0$. Sending $\xi\downarrow0$ gives equality.
+$$
+\log N^-_s(M,\tau)\le K\log4+U\log(eK/U)
+     +O_{\rho,R}(T+1)+O(\log(J+1)).
+$$
+
+For the moving threshold $T\to\infty$ and $T=o(K)$ since $K=\log_\Lambda M+O(1)$. At fixed $R$, $U/T\to1/d_R$ and $\log(eK/U)=\log(1/\tau)+O_{\rho,R}(1)$. Subtracting $K\log4$ and dividing by $T\log(1/\tau)$ gives limsup at most $1/d_R$. Even when $T$ grows slowly, rounding the group bound by a bounded amount costs only $O_{\rho,R}(\log(1/\tau))$ in the log count. Letting $R\to\infty$ bounds the limsup by $1/d_4$.
+
+For the lower bound enter $A$ through two steps in one whole tile of the window and put $k=K-2$. Choose $j$ positions for index $6$ and use any of $2,4,8,10$ elsewhere. All choices return to $A$. The middle $A$ splits a kernel-free $BAB$ whose local modes are independent of the whole components on the chosen side. It adds exactly $d_4$ before rotation for every coarse state. Each of the four detachments adds zero, so the increments telescope even for consecutive choices of index $6$. Including the bridge, end levels and rotations, all $\binom kj4^{k-j}$ distinct midpoint entropies differ from $j d_4$ by at most $C_\rho$. Take $j=\lfloor(T-C_\rho-1)/d_4\rfloor$. It is eventually positive when $T\to\infty$, and every witness satisfies $E_s(n)<T\le\tau\log n$. By $\binom kj\ge(k/j)^j$,
+
+$$
+\log N^-_s(M,\tau)\ge k\log4+j\log(k/j)-j\log4 .
+$$
+
+Here $j/T\to1/d_4$, $\log(k/j)=\log(1/\tau)+O_\rho(1)$, and $k\log4=(\log_\Lambda4)\log M+O(1)$. Both bounds are uniform in $s$, proving the moving-threshold expansion. It also gives the small-threshold coefficient of $D_-$ above. Indeed, for any sequence $\tau_i\downarrow0$ choose $M_i$ successively large enough that $\tau_i\log M_i\ge i$ and the fixed-threshold quantity $\log N^-_s(M_i,\tau_i)/\log M_i$ differs from $D_-(\tau_i)$ by less than $\tau_i\log(1/\tau_i)/i$. Apply the finite-window expansion along these windows and divide by $\log M_i$.
 
 For fixed $B$, the condition $E_s(n)\le B$ forces $j\le(B+C_\rho)/g_\rho$. For each root the choices of positions and indices give at most $\binom Kj13^j4^{K-j}$ words. Summing over these $j$ bounds the count by $4^K$ times a polynomial in $K$ depending on $\rho,B$. For the lower count set $j=0$ in the construction. It supplies $4^{K-2}$ midpoints with entropy at most $B_\rho=C_\rho+2\log2$. Using $\log M=K\log\Lambda+O(1)$ gives the fixed-threshold exponent uniformly over starts.
 
