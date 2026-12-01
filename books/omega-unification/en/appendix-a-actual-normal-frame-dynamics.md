@@ -242,6 +242,46 @@ whether or not $s_1=s_2$. If $0<a\le s,\widehat s\le b<\infty$, put $m_d=\min_{u
 
 Two added readings are minimal within this experiment family. Fix $c>0$. Nondegeneracy gives $J=L(c)^2/L(2c)\in(0,1)$. Model A uses persistent marks with $s_1=c$ and $s_2=c+e$. For sufficiently small $e>0$, continuity and strict log-convexity give $J<C(c,c+e)<1$. Model B has both delays equal to $c$ and mixes the diagonal coupling with independent marks, with diagonal weight $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$. Its normalized reading is also $C(c,c+e)$. The positive independent component and nondegenerate marginal make its marks nonpersistent. For any common positive baseline squared norms $q_i$, choose $a_i=\sqrt{q_i/L(2s_i)}$ in each model. Both squared norms and the baseline cross moment $rC(c,c+e)\sqrt{q_1q_2}$ then agree. Route 1 also gives the same $Q_1(x)=q_1L(2c+2x)/L(2c)$ in both models for every added effective delay $x>0$, so even arbitrarily many extra norm readings on that route cannot suffice. Swapping route labels gives the route 2 obstruction. Since the $q_i$ are arbitrary and $C$ is symmetric, the same obstruction holds when the route for the sole added measurement is chosen after the baseline readings. The minimum counts population marginal squared norms in this experiment family.
 
+`ARGUED` **A fixed commanded duration multiplier for the full RH marginal.** For the known full absolute Poisson ordinate law, one fixed integer multiplier replaces the independently calibrated additive effective delay. Retain the preceding positive-response population model and assume that a command multiplies route duration by $k$ while preserving the unknown gain, detector amplitude, registered geometry and full mark marginal. Each retimed trial retains its own single mark throughout and has response $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$. Each setting uses the same repeatable preparation and can draw its own samples. There is an integer $k>1$ depending only on this known marginal, independently of either unknown $s_i>0$, such that
+
+$$
+R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
+\quad\text{is continuous and strictly decreasing on }(0,\infty)\text{ onto }(0,1),
+\qquad
+\frac{\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2}
+{\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
+$$
+
+Here is an existence criterion for such a $k$. The frozen [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies real ordinates. Count every signed ordinate $\gamma$ with its analytic multiplicity, using the fixed width $b>0$ and normalization $A=b/Z_b(0)$ of this section, so each occurrence has weight $A/(b^2+\gamma^2)$ and $\Lambda=|\gamma|\ge\lambda_0>0$. Here $\lambda_0$ is the smallest absolute ordinate used above. Write $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$. Riemann–von Mangoldt gives $N(x)\lesssim x\log(2+x)$ and $N(2R)-N(R)\sim R\log R/\pi$. For the tilted law $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$ put $m(t)=\mathbb E_t\Lambda$ and $f(t)=tm(t)$. Exponential domination at positive $t$ justifies differentiation, giving $m'(t)=-\operatorname{Var}_t\Lambda$ and
+
+$$
+f'(t)=m(t)-t\operatorname{Var}_t\Lambda.
+$$
+
+A sufficiently large dyadic shell $R<|\gamma|\le2R$ has asymptotically $R\log R/\pi$ occurrences, each contributing $A|\gamma|/(b^2+\gamma^2)\gtrsim1/R$ to the untilted weighted first moment. Its total contribution is therefore $\gtrsim\log R$. For $2R\le1/t$ the exponential factor is at least $e^{-1}$. Summing these disjoint dyadic shells gives $\gtrsim\log^2(1/t)$, and division by $L(t)\le1$ preserves this lower bound. For the second moment, $\gamma^2/(b^2+\gamma^2)\le1$ and $L(t)\to1$. Stieltjes partial summation therefore gives, as $t\downarrow0$,
+
+$$
+\mathbb E_t\Lambda\gtrsim\log^2(1/t),
+\qquad
+t\mathbb E_t\Lambda^2
+\lesssim t\sum_\gamma e^{-t|\gamma|}
+=t^2\int_0^\infty e^{-tx}N(x)dx
+=O(\log(1/t)).
+$$
+
+Consequently $f'(t)>0$ on some $(0,B]$ with $0<B<1$. Also $0\le t\Lambda e^{-t\Lambda}\le1/e$ tends pointwise to zero, so bounded convergence and $L(t)\to1$ give $f(t)\to0$. Choose $0<\epsilon<B$ with $f(\epsilon)<\lambda_0B$, then an integer $k>\max(1,m(\epsilon)/\lambda_0)$. If $0<t\le\epsilon$ and $kt\le B$, local strict increase gives $f(kt)>f(t)$. If $0<t\le\epsilon$ and $kt>B$, then $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$. If $t\ge\epsilon$, then $m(t)\le m(\epsilon)<k\lambda_0$, so again $f(kt)\ge k\lambda_0t>tm(t)=f(t)$. Thus $f(kt)>f(t)$ for every $t>0$. Hence
+
+$$
+\frac{d}{ds}\log R_k^{\rm mult}(s)
+=\frac{f(2s)-f(2ks)}s<0,
+\qquad
+R_k^{\rm mult}(s)
+=\mathbb E_{2s}e^{-2(k-1)s\Lambda}
+\le e^{-2(k-1)s\lambda_0}.
+$$
+
+Dominated convergence gives $R_k^{\rm mult}(s)\to1$ as $s\downarrow0$, and the upper bound makes the ratio tend to zero as $s\to\infty$. This proves strict decrease and the stated range. The two route-local ratios each cancel the fixed amplitude, so inversion on $(0,1)$ recovers $s_i$ and then $\kappa_i$ and $a_i$ as above. With the baseline cross moment, the preceding sharp ceiling still gives $\rho/r=C(s_1,s_2)$ if and only if $\Lambda_1=\Lambda_2$ almost surely. The preceding one-route lower bound also remains valid by taking the controlled route delay to be $c$ in both alternatives, since every commanded factor $\ell>1$ gives the same mean $q_1L(2\ell c)/L(2c)$ on that route. The route swap and choice after baseline readings still apply, so two additional population mean squared norms are minimal in this experiment family. The instrument assumption is that the command sends $s_i$ exactly to $ks_i$ with the same registered model. The choice of $k$ is existential and all readings and inverses here are at exact population level.
+
 These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
 
 $$
@@ -548,3 +588,27 @@ $$
 whenever its averaged gap is at most $\epsilon$ if and only if $\sum_{j\ge1}1/H(j)<\infty$. For the upper bound use the fixed weights $w_j\propto1/H(j+1)$. The squared coefficients through $R$ sum to $O(R\log(2R)H(\log(2R)))$. For $R$ of order $(Q/(\epsilon H(Q)))^{1/3}$, the doubling condition gives $\log R\sim Q/3$ and $H(\log R)\asymp H(Q)$. Both the square-root term and the tail are then $O(Q/R)$.
 
 For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and $\bar G_\nu\lesssim(\log R)R^{-3}I_j$, where $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$. The sum of $I_j$ is finite by the geometric estimate for $2^j c\le1$ and exponential decay above one, uniformly in $c>0$. If the reciprocal series diverges, some subsequence satisfies $I_jH(j)\to0$. Set $\epsilon_j=C(\log R)R^{-3}I_j$ from the swap bound. For $b=\log R$, $a=-\log I_j$, and $Q_j=\log(1/\epsilon_j)$, the cubed ratio of $D_R$ to the proposed bound is at least a constant times $b^2e^a/(Q_j^2H(Q_j))$. When $a\le b$, we have $Q_j\asymp j$ and the ratio diverges by $I_jH(j)\to0$. When $a>b$, we have $Q_j=O(a)$ and the doubling bound gives at most polynomial denominator growth. The ratio again diverges. For $H(u)=u(\log u)^\gamma$ at large $u$, the criterion gives the iterated logarithm factor $[\log\log(1/\epsilon)]^{\gamma/3}$ exactly for $\gamma>1$.
+
+### Clock calibration with a bounded height label {#ou-rh-mark-cayley-calibration-cutoff}
+
+`ARGUED` The following optimal cutoff order is a manual derivation. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] gives the position of the zeros on the critical line. The Riemann–von Mangoldt count, with an $O(\log T)$ remainder, guarantees a zero in every sufficiently high window of a suitable fixed width. The coupling model draws the calibration height independently of the latent pair.
+
+Use the normalized logarithmic clock of a unit rotor for the calibration and its inversion below. At critical-line height $\gamma>0$, the projective principal angle is $\alpha_\gamma=2\arctan(1/(2\gamma))$ and the rotor overlap is $\cos(\alpha_\gamma/2)$, so
+
+$$
+c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).
+$$
+
+For the actual waist using endpoint conjugation the overlap is $\cos^2(\alpha_\gamma/2)$, which multiplies the unit-rotor calibration by two.
+
+The continuous height giving $1/h$ is $\gamma_\ast(h)=[2\sqrt{e^{2/h}-1}]^{-1}\sim\sqrt{h/8}$. The zero count with multiplicity puts an ordinate in every sufficiently large interval $[T,T+A]$ for some fixed $A$. The main term changes by $(A/(2\pi))\log T+O_A(1)$, larger than the difference of the counting remainders for sufficiently large $A$. Since $c'_\gamma=-1/[\gamma(4\gamma^2+1)]$, choosing the first ordinate at or above $\gamma_\ast(h)$ gives $c_\gamma=1/h+O(h^{-3/2})$. Thus for large $h$ the allowed calibration lies in $[1/(2h),1/h]$. On the rate band $[h,2h)$ the exponential gap obeys the same clipped-distance lower bound as in the dyadic proof. Initial bands can use a fixed positive calibration with an enlarged constant.
+
+Write $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$. The accuracy-dependent weights therefore attain the sharp discrepancy order with largest calibration label $O(R_\ast^{1/2})$. The fixed-weight construction also carries over. Take a finite cutoff that retains at least one positive zero ordinate. Let $a$ be the exact smallest retained unit-rotor calibration and put $U=aR_\ast$. When $U$ stays bounded the optimal discrepancy has the original order $\log R_\ast/R_\ast$. When $U$ is large it has order
+
+$$
+\frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).
+$$
+
+For the lower bound at large $U$, exchange masses at rate scale $R=2(\log U)/a$. All allowed $c$ have $c\ge a$, and the gap estimate from the exchange is at most $C(\log R)R^{-3}(aR)^2e^{-2aR}$ because the kernel decreases for $aR\ge1$. This is $O(\epsilon/(U\log U))$ and the discrepancy is of order $\log R/R$.
+
+For the upper bound set $R=(\log U)/(2a)$ and put half the calibration mass at $a$. With the other half use the optimized dyadic weights through the last band with lower endpoint $h\le1/a$. The highest permitted ordinate is at least $\gamma_\ast(h)$, so choosing the first ordinate at or above $\gamma_\ast(h)$ stays within the cutoff. The low bands contribute $O(\sqrt{\epsilon\log(2/a)/a})$. When the smaller rate $u$ is in $[1/a,R]$, the exponential gap at $a$ is at least a constant times $a e^{-aR}\min(1,v-u)$ for $v\ge u$. The mass of this band is $O(a\log(2/a))$. Cauchy–Schwarz gives contribution $O(e^{aR}\sqrt{\epsilon\log(2/a)/a})=O(\log R_\ast/R_\ast)$. The tail is $O(\log R/R)$, which gives the upper order. The necessary height scale for a uniform sharp estimate is consequently $R_\ast^{1/2}$ up to fixed factors.

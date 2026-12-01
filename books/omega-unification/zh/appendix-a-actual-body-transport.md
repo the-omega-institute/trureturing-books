@@ -435,6 +435,12 @@ Palm 标记律则为 $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$。
 $N_0(t)$ 只依赖时长，所以求和得到每个确定 $t$ 的乘积边际。
 这不使历元起始实验成为平稳悬挂：起始年龄恒为零，而平稳相位的零年龄概率为零。
 
+这些平稳源保持准备的[普通用时反演与全射线 OS 检验](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-holding-reflection-detail)
+给出精确区别：反演不变恰要求分量概率集中于 $\mathcal E$，而每个指定分量混合的完整射线柱代数都有负配对。
+因此，若目标理论在所用代数上 OS 为正，就不存在同时保持此准备概率、实际时钟及普通时间反射，
+且能由目标代数拉回全部完整射线柱观测的交织映射；否则拉回会保持那个严格负配对。
+这个约束针对所列的完整合同，较粗观测及几何反射 $F$ 仍须按各自合同检验。
+
 ### 源保持切口的完整未来预测 {#ou-native-raw-cut-prediction}
 
 `ARGUED` 在上述原始钟约定下，究竟要保留哪些信息才能预测完整未来？
