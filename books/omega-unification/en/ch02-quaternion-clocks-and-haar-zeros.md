@@ -213,6 +213,26 @@ An exact spatial rotation in this group has a unique primitive integer quaternio
 
 Returning to concrete geometric axes on the 19-point shell (`CERT / ARGUED`; see the [dual-clock study](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-%E5%9B%9B%E5%85%83%E6%95%B0%E5%8F%8C%E6%97%B6%E9%92%9F%E4%B8%8E%E6%9E%81%E5%B0%8F%E5%9C%86%E5%BC%A7.md)): instead of rotating the axis by $v = \theta_{12}\gamma$, one can fix the two rotation axes by the oriented edge-normal cross products at $P = (1, 5, 29)$, taking $n_1 \parallel P \times (13, 23, 13)$ and $n_2 \parallel P \times (23, 13, 13)$ with inner product $c = \sqrt{8741547 / 12563572}$. At the $35$-th positive zero ($\gamma_{35} \approx 111.87466$), this gives $E = (1 - c^2)\sin^2 p_1 \sin^2 p_2 \approx 0.17056379$, commutator half-trace $1 - 2E \approx 0.65887242$, and a five-anchor comparison set $\{1, U, U^{-1}, V, UV\}$ of exact feature rank $5$ (five-by-five Gram determinant $(1 - x)^2 E^2 / 8 \approx 0.00844423$). A subtle conceptual distinction also governs open-arc operations: if the shortest-arc spin lift $T$ ($\sin(\theta/2) = 1/17$ along $d^2 = 12$) acts independently on the same register alongside two coaxial clocks, it generates dense $\mathrm{Sp}(1)$ at every positive height; if instead arcs act solely as parallel transport between distinct vertex fibers ($T_{ij} n_j T_{ij}^{-1} = n_i$), every based loop still stabilizes the base radial axis inside a single abelian circle. Extracting observable non-commutativity from minimal arcs therefore requires an explicit fiber identification (`ARGUED`).
 
+### How do exact frame returns and angular-window returns compare? {#ou-norm-seventeen-random-frame-returns}
+
+`MODEL` Start at the identity frame. At each step choose independently and uniformly one of the two native right-corner loops and its traversal direction, giving spatial rotations $A,A^{-1},B,B^{-1}$. Every loop returns to its base point and costs the same logarithmic clock time $\tau=-4K\log(3/5)$. Let $\alpha_m\in[0,\pi]$ be the principal angle of the net frame after $m$ loops, at time $m\tau$. We measure the return of the frame. [Two native frame loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-corner-haar-gap)
+
+`ARGUED` By the norm-$17$ free-word criterion above, an exact return $\alpha_m=0$ occurs precisely when the word reduces to the empty word. Its probability $p_m$ is therefore the probability that a walk on the four-regular tree is at its root at step $m$. Let $D(z)$ generate the time for a child to hit its parent for the first time, with zero contribution from paths that never hit. The first step goes to the parent with probability $1/4$. A step to a child requires two successive upward passages. Thus $D=z(1+3D^2)/4$. The first return from the root has generating function $zD$. Renewal at the root gives
+$$
+\sum_{m\ge0}p_m z^m=\frac1{1-zD(z)}
+=\frac3{1+2\sqrt{1-3z^2/4}},\qquad
+p_{2n}\sim\frac3{\sqrt\pi}(3/4)^n n^{-3/2},\qquad p_{2n+1}=0 .
+$$
+In $u=z^2$, the first nonanalytic term at $u=4/3$ is $-6\sqrt{1-3u/4}$. Its binomial coefficients give the stated asymptotic constant. The first two possible return times have $p_2=1/4$ and $p_4=7/64$. The probability of ever returning exactly after departure is $D(1)=1/3$. [Kesten, *Symmetric random walks on groups*, Theorem 3](https://doi.org/10.1090/S0002-9947-1959-0109367-6)
+
+For a fixed detector window $0<\varepsilon<\pi$ and the same identity start,
+$$
+\lim_{m\to\infty}\Pr(\alpha_m\le\varepsilon)=\frac{\varepsilon-\sin\varepsilon}{\pi}.
+$$
+To handle the point initial condition, take any nontrivial irreducible unitary representation $\rho$ of $SO(3)$. The average $T_\rho$ of the four matrices $\rho(A^{\pm1}),\rho(B^{\pm1})$ is self-adjoint. If a unit vector had eigenvalue $+1$ or $-1$, equality in the triangle inequality would force all four matrices to send it to the same signed copy of itself. Both $\rho(A^2)$ and $\rho(B^2)$ would then fix it. Each squared rotation still generates a dense subgroup of its axial circle, and the two perpendicular circles generate $SO(3)$, contradicting nontrivial irreducibility. Thus $T_\rho^m\to0$. From the identity, expected matrix coefficients are entries of this power. Peter–Weyl approximation gives weak convergence to Haar measure. The spherical volume element for a uniform unit quaternion gives the Haar angle density $(1-\cos\alpha)/\pi$, so the window boundary has zero mass.
+
+Conversely, at a known step $m\ge1$, a nonempty reduced word has length $r\le m$. The vector part of its integer quaternion numerator has norm at least one. Thus $\sin(\alpha_m/2)\ge17^{-r/2}\ge17^{-m/2}$. A closed window of radius $\varepsilon<2\arcsin(17^{-m/2})$ consequently has hit probability exactly $p_m$ at that step. This finite-step resolution guarantee and the fixed-window limit above describe two different choices of detector resolution as the clock advances.
+
 ## 2.2 Hearing Non-Commutativity: Inverse Spectral Uniqueness and Three-Probe Global Injectivity {#sec-ou-2-2}
 
 We now answer our first physical question: **from the two-component spectrum of the 19-point shell alone, can one tell whether $(U, V)$ commute—and recover $(x, y, z)$ uniquely?**
