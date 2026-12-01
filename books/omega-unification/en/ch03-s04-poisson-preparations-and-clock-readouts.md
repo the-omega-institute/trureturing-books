@@ -577,6 +577,18 @@ For an ideal continuous scan with $ab\ne0$, $C=0$ holds precisely for equal time
 
 An intensity scan still gives the gap magnitude. With $I=|A|^2$ and $q=a\bar b/|a+b|^2$, the oscillating part is $2\Re(q e^{i\omega(\tau_1-\tau_2)})$. Wherever $I'\ne0$ the squared gap equals $-I'''/I'$, while at an extremum with $I''\ne0$ it equals $-I''''/I''$. Sampling only at multiples of $\Delta$ aliases gaps differing by $2\pi/\Delta$. To infer absolute times from the complex scan, calibrate the frequency-dependent reference delay, since an instrumental factor $e^{i\omega\delta}$ would add $\delta$ to both inferred times.
 
+<a id="ou-native-two-route-four-frequencies"></a>
+
+**Can four frequency settings replace a continuous phase scan?** Use the common reference of the [coherent two-route clock](#ou-native-coherent-two-route-clock) at equally spaced angular frequencies $j\Delta$. Write $A_j=\alpha z_1^j+\beta z_2^j$ with $\alpha+\beta=1$, $\alpha\beta\ne0$ and $z_\ell=e^{i\Delta\tau_\ell}$. Assume both times lie in the known half-open interval $[0,2\pi/\Delta)$. Each recovered phase root then corresponds to one time.
+
+`ARGUED` Put $H=A_0A_2-A_1^2=\alpha\beta(z_1-z_2)^2$. If $H\ne0$, solving $A_{j+2}=S A_{j+1}-P A_j$ at $j=0,1$ gives
+$$
+S=\frac{A_0A_3-A_1A_2}{H},\qquad P=\frac{A_1A_3-A_2^2}{H}.
+$$
+The roots of $z^2-Sz+P$ recover the unordered times, and $A_0,A_1$ then give the amplitude assigned to each root. When the phases approach each other or an arm fades, the denominator has small magnitude $4|\alpha\beta|\sin^2[\Delta(\tau_1-\tau_2)/2]$. Even exact knowledge of $A_0,A_1,A_2$ can leave a continuum of solutions. Set $z_1=e^{i\theta}$ and $z_2=-e^{-i\theta}$ with $\cos\theta\ne0$, and take $\alpha=-z_2/(z_1-z_2)$ and $\beta=z_1/(z_1-z_2)$. The first three samples are always $(1,0,1)$ and the fourth is $2i\sin\theta$. For example $\theta=\pi/6$ and $\pi/3$ give different pairs of positive times with identical first three complex readings. This construction allows unknown complex amplitudes and measures both quadratures against the same calibrated reference at every setting.
+
+Many three-reading experiments already distinguish the pair. For $m=A_1,n=A_2$ and $H\ne0$, a candidate unit root $z$ requires its partner to be $w=(n-mz)/(m-z)$. Put $c=m-\bar m n$. Expanding $|w|=1$ gives $2\Re(\bar c z)=1-|n|^2$. For $c\ne0$ this line meets the unit circle in at most two points, and each physical distinct pair uses both intersections. For $c=0$ compatible data have $|n|=1$ and the circle constraint leaves a continuum, as in the example. The absolute unnormalized arm amplitudes require the original normalization reading.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each genuine triangular face compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
