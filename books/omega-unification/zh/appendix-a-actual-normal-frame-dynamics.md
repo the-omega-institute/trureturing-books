@@ -252,3 +252,50 @@ $$
 对于 Regge 共切口扇区实验，在所选缝绕行上通过共同符号参考令经校准的相对符号 $Q_n=S_1(z_n)\operatorname{sgn}T_n$ 等于携带的中心状态 $\sigma_n$。在 $(\sigma_n,\Lambda)$ 条件下独立重新抽取原生中点与 Regge 局部切片，原生带符号扇区均匀。局部切片律保持此前的 Regge 切口正性，重复块形式则由条件积分保持正性。相对缝相关精确为 $L_{\mathrm{RH}}(\kappa n\tau)$。固定曲联络扇区有 $T_n=t_*S_1(z_n)Q_n$，$t_*=(31+3/\sqrt{10})/32$，故校准迹乘积 $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ 为 $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$。在指定的独立公平原生符号下，未经校准的迹乘积在 $n\ge1$ 时均值为零。
 
 在选定绕行上，若两扇区的 Wilson 矩阵比较采用同一底层曲联络，且相差指定的平坦中心扭曲，则此注册给出 $H_sH_{\mathrm{ref}}^{-1}=\chi I$。两个矩阵需使用同一基点旋量标架。真实负号腰部环路在规则带中可缩，而平坦相对中心特征在可缩环路上恒为 $+1$，所以此特征所给的整体对应受到阻碍。有限的共同符号实验精确指定了可向相对 Regge 缝注册的曲率敏感几何比特。每个块上的纯中心转移保持 Spin 纤维的偶表示，对奇表示乘以 $e^{-\kappa\Lambda\tau}$。具有相同奇表示特征值的全 Haar 刷新也改变非常数偶模态，可用伴随表示矩阵系数区分。
+
+## 反射偶的相干 Spin 模态与精确 RH 能量平移 {#ou-coherent-spin-rh-mode}
+
+`ARGUED` 在反射对称的三维圆弧体紧规则带上，记 $\rho=\sqrt2u$、$N=\sin\rho+v\cos\rho$、$f(u)=(\sqrt2\cos\rho-1)/2$，法线时钟速率 $a=2+2\cos^2\rho/f^2$。令 $S_v=\exp[(\pi/2-\rho)v/2]$，于是 $S_v^2=N$。每个注册的有符号标架对有唯一全局形式 $(A,B)=(S_vq,\bar qS_v)$，$q\in\operatorname{Spin}(3)$。修正定向的空间反射作用为 $(A,B)\mapsto(\bar B i,i\bar A)$，是严格对合，在此规范中为
+
+$$
+(u,v,q)\mapsto(-u,v,-vqi).
+$$
+
+法线平面旋子的微分方程 $dA=(dN\bar N/2)A$ 给出 $dq=b(v\times dv)q$，$b=(1-\sin\rho)/2$。对三个坐标单位方向令 $X_i=e_i\times v$、$Y_i=e_i-v_i v$，水平场为 $H_i=(X_i,bY_iq)$。恒等式 $\sum_i X_i(Y_i)=0$、$\sum_iY_i^2=-2$、$vY_i=-X_i$、$\sum_i X_i^2(v)=-2v$ 及 $\sum_iX_iY_i=2v$（最后一项为四元数乘积）给出
+
+$$
+\sum_iH_i^2 q=-2b^2 q,\qquad
+\sum_iH_i^2(vq)=-2(1-b)^2vq.
+$$
+
+对径向边界反射的可逆法线时间水平扩散，两正交径向扇区在 $L^2(af^2\,du)$ 中的 Hamiltonian 为
+
+$$
+H_-=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2b^2}{af^2},\qquad
+H_+=-\frac{1}{af^2}\partial_u(f^2\partial_u)+\frac{2(1-b)^2}{af^2}.
+$$
+
+由于 $u\mapsto-u$ 交换两算子，Neumann 条件下两正基态 $g_-,g_+$ 具有共同的严格正能量 $E$。规则紧区间的形式嵌入紧性给出基态存在性，标量常微分方程保证其正性。取 $g_+(u)=g_-(-u)$。四元数值观测量
+
+$$
+F_{\mathrm{spin}}=g_-q-g_+vqi
+$$
+
+为反射偶，关于 $q\mapsto-q$ 为奇，Haar 纤维均值为零。它是精确能量 $E$ 的非零模态，两个扇区正交来自 $\bar qvq$ 的 Haar 均值为零。其逐点符号分辨范围也可精确给出。当 $u>0$ 时，Wronskian $W=f^2(g_-'g_+-g_-g_+')$ 满足 $W'=-2\sin\rho\,g_-g_+<0$，且正径向边界 $W(L)=0$。故 $(g_-/g_+)'=W/(f^2g_+^2)>0$，而在零点比值为一。腰部之外两项模长不同。腰部上此观测量恰在 $q^{-1}vq=-i$ 时为零，此时反射本身将两个有符号状态等同，任何反射偶的状态观测均将其混叠。
+
+给定持续的绝对纵坐标律 $\Lambda$ 及条件速率 $\kappa\Lambda$ 的全有符号 Haar 刷新，因 Haar 投影消除此模态且与水平扩散交换，其模态能量精确增加 $\kappa\Lambda$。条件欧氏标量为 $e^{-(E+\kappa\Lambda)t}$。在重建的实时间酉标量中消去几何相位即可得到完整 RH 余弦律。此结论使用指定的实际可逆法线时间扩散及独立规定的标记速率校准。
+
+同一相干模态还给出精确的速率量化检验。归一化 $F_{\mathrm{spin}}$，取有界非负偶径向刷新速率 $r\in H^1$。在它的两个约化径向扇区中置 $K=H-E\ge0$，以 $d\eta$ 表示归一径向权重 $af^2(g_-^2+g_+^2)du$。由于 $KF_{\mathrm{spin}}=rF_{\mathrm{spin}}$，对基态常微分方程使用检验函数 $r^2g_\pm$，可得平移谱矩 $S_1=\int r\,d\eta$、$S_2=\int r^2d\eta$ 及
+
+$$
+S_3=\int [r^3+|r'|^2/a]d\eta.
+$$
+
+设 $M(t)$ 为未平移的归一模态振幅，$\Delta=M(2t)-M(t)^2$。用平移模态谱律的两个独立样本 $X,Y$ 表示，有 $e^{2Et}\Delta=\frac12\mathbb E(e^{-tX}-e^{-tY})^2$。比较积分斜率 $\int_Y^X e^{-ts}ds$ 与 $X-Y$ 得
+
+$$
+0\le \operatorname{Var}_{\eta}(r)-e^{2Et}\Delta/t^2
+\le t(S_3-S_1S_2)\le tS_3.
+$$
+
+中间误差除以 $t$ 在 $t\downarrow0$ 时由控制收敛趋于 $S_3-S_1S_2$。对 $R>0$ 按 $\max(X,Y)\le R$ 分割，又得 $\operatorname{Var}_\eta(r)\le e^{2t(E+R)}\Delta/t^2+S_3/R$。任何正时长的精确等式 $\Delta=0$ 强制点谱律及常数速率。以上矩估计在固定已记录标记或明确有限矩预算下成立。对完整未截断 Poisson 纵坐标混合，即使空间速率为正比于纵坐标的常数，高阶矩也发散。
