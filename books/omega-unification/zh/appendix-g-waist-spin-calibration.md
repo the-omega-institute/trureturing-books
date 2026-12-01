@@ -72,6 +72,16 @@ $$
 代入 $qj\bar q$ 和 $qk\bar q$ 的平面坐标即得两条平方公式。每个平方只留下一个独立的符号选择。又有 $\Delta^2=2(|z^2-z'^2|^2+|w^2-w'^2|^2)$。要估计第一项，把 $|z^2-z'^2|$ 写成 $|z-z'|\,|z+z'|$，第二项同理。在内区，两个因子中较大的至少为 $\sqrt2\,m$。取共同的 $z=\sqrt{1-m^2}$，令另一分量依次为 $m,im$，即可达到内区界。令 $m$ 趋向零，这组例子也给出全局逆估计的指数限制。[平面块的反演与误差计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326781850)
 :::
 
+在旋转空间中，平面块给出的候选集是 $\{X,JXJ\}$，其中 $J$ 是绕第一坐标轴的半转。现在把同一输入经一个原生门词制备后，再读一次平面块。记门词两侧按时间次序形成的旋转为 $A,B$，则第二次的候选集在 $AXB^{-1}$ 处读取。[两次四数观测的物理标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327103405)
+
+::: {.theorem #thm-ou-native-two-frame-order title="第二个标架何时消除平面块歧义" lean="D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_ambiguity D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_word_counts"}
+令 $U=A^{-1}JAJ$、$V=B^{-1}JBJ$。两个旋转 $X,Y$ 在前后两个标架均有相同的候选集，当且仅当 $Y=X$，或同时满足 $Y=JXJ$ 与 $UX=XV$。若两侧门词都把无向第一坐标轴送回自身，第二组保留原来的全部歧义。若恰有一侧送回，前后读数合在一起唯一确定旋转。对长度为 $n$ 的单侧门词，送回该轴的个数 $m_n$ 满足 $3m_n=8^n+2(-4)^n$。两侧地址独立，故长度二的双侧门词中，双返回、恰一返回和双不返回的个数依次为 $1024,2048,1024$。
+:::
+
+::: proof
+把 $JXJ$ 与 $X$ 分别送到第二个标架，消去两侧可逆因子即得 $UX=XV$。返回的一侧给出恒等算子，未返回的一侧给出非平凡半转，所以恰一侧返回时互联等式无法成立。每次单侧施门向三个无向坐标轴中的另外两个分别转移四种地址，在三个状态上迭代即得返回数公式。
+:::
+
 ## 从原生门读数恢复相对旋转
 
 在次序实验中，对两个次序使用相同输入，将两次的有符号输出相减。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)

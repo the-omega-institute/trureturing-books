@@ -72,6 +72,16 @@ A pair $Z,W$ of right-hand sides is attainable exactly when $|Z|+|W|=1$. The pre
 Substituting the plane coordinates of $qj\bar q$ and $qk\bar q$ gives the two square identities. Each square leaves an independent sign choice. Moreover $\Delta^2=2(|z^2-z'^2|^2+|w^2-w'^2|^2)$. Factor $|z^2-z'^2|$ as $|z-z'|\,|z+z'|$, and likewise for $w$. In the interior the larger factor is at least $\sqrt2\,m$. Choose the same $z=\sqrt{1-m^2}$ for both spins and use $m,im$ for their other components. This attains the interior bound. Letting $m$ tend to zero in the same example gives the global restriction on the inverse exponent. [Plane-block inversion and error calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326781850)
 :::
 
+In rotation space the plane block leaves the candidate set $\{X,JXJ\}$, where $J$ is the half-turn about the first coordinate axis. Apply a native gate word to the same input and read the block again. If $A,B$ are the rotations composed in time order on the two sides, the second reading gives the candidate set at $AXB^{-1}$. [Physical calibration of the two four-reading experiments](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327103405)
+
+::: {.theorem #thm-ou-native-two-frame-order title="When the second frame removes the plane-block ambiguity" lean="D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_ambiguity D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_word_counts"}
+Put $U=A^{-1}JAJ$ and $V=B^{-1}JBJ$. Rotations $X,Y$ give identical candidate sets in both frames exactly when $Y=X$, or when $Y=JXJ$ and $UX=XV$. If both single-side words return the unoriented first axis to itself, all the initial ambiguities survive. If exactly one side returns, the joint readings determine the rotation uniquely. For one register let $m_n$ count the length-$n$ words that return the axis. Then $3m_n=8^n+2(-4)^n$. The two registers vary independently, so at length two there are $1024,2048,1024$ bilateral words with two, one and zero returns, respectively.
+:::
+
+::: proof
+Transport $JXJ$ and $X$ to the second frame and cancel the invertible factors to obtain $UX=XV$. A returning side gives the identity operator, while a moving side gives a nontrivial half-turn. The intertwining equality cannot hold with exactly one return. At each step four addresses send an unoriented coordinate axis to each of the other two axes. Iterating these three state counts gives the return formula.
+:::
+
 ## Recovering the relative rotation from native readings
 
 In the order experiment, send the same input through the two orders and subtract the signed outputs. For a relative rotor $s=s_0+u$, gate direction $\alpha=\operatorname{Im}(\bar k h)$ and rotated pointer $p$, write $R=\operatorname{Ad}_{\bar s}$. The difference is $D=-2p^\mathsf{T}(R-I)\alpha$. Its reachable half-width is $b_g=4|u\times\alpha|$. The common inputs $1,h_0,\bar h_0$, with $h_0=(1+i+j+k)/2$, turn the address pointer through an orthonormal basis. Their three squared differences therefore sum to $b_g^2$. [Three calibrated inputs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)

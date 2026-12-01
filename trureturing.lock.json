@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f2ebbefe0c7e304b04e4efc5ae71eb56e5677a85",
-  "pinned_at": "2026-12-01T23:07:36Z",
+  "commit": "c19bf33056c0ea287c2487532dfac055050c88cd",
+  "pinned_at": "2026-12-01T23:29:22Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14191,6 +14191,32 @@
       "statement_id": "sha256:50b29167a9c57aeb833f61f181621fc40f98f660674696ead131223f6587abc4",
       "line": 350,
       "signature": "theorem quartic_frame_law (q r : Spin) : FrameLaw q r (profile r)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_ambiguity": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner",
+      "name": "D5.S3.Geometry.UnitQuaternions.TwoFrameIntertwiner.native_ambiguity",
+      "kind": "theorem",
+      "statement_id": "sha256:87bd36f7f204baca2305827b2d3d5ca31b78bf5a90cf4209e896322c2bf45585",
+      "line": 314,
+      "signature": "theorem native_ambiguity {n : ℕ} (left right : Fin n → Address) : (∀ x y : Equiv.Perm Axis, agree rotationFiber (wordPerm n left) (wordPerm n right) x y ↔ y=x ∨ y=mirror halfTurn x ∧ transported halfTurn (wordPerm n left)*x=x*transported halfTurn (wordPerm n right)) ∧ (returned left ∧ returned right → ∀ x : Equiv.Perm Axis, agree rotationFiber (wordPerm n left) (wordPerm n right) x (mirror halfTurn x)) ∧ ((returned left ∧ ¬returned right ∨ ¬returned left ∧ returned right) → ∀ x y : Equiv.Perm Axis, agree rotationFiber (wordPerm n left) (wordPerm n right) x y → y=x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_word_counts": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner",
+      "name": "D5.S3.Geometry.UnitQuaternions.TwoFrameIntertwiner.native_word_counts",
+      "kind": "theorem",
+      "statement_id": "sha256:87bd36f7f204baca2305827b2d3d5ca31b78bf5a90cf4209e896322c2bf45585",
+      "line": 277,
+      "signature": "theorem native_word_counts (n : ℕ) : (∀ (w : Fin n → Address) (v : Axis) (i : Fin 3), (runAxis n w v i)^2=(v (i-offset w))^2) ∧ (∀ w : Fin n → Address, returned w ↔ offset w=0) ∧ 3*side n 0=(8:ℤ)^n+2*(-4)^n ∧ (∀ p q : Bool, bilateralCount n p q= (if p then side n 0 else (8:ℤ)^n-side n 0)* (if q then side n 0 else (8:ℤ)^n-side n 0))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
