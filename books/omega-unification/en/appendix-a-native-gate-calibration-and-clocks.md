@@ -201,6 +201,23 @@ Equal weights on any $k$ distinct registrations attain this coefficient. With fo
 
 Square the fidelity after one random registration and then take its expectation. With four equally weighted registrations this second moment still differs from $5/32$ by $(3/32)\mathbb E[\chi_4(r)]$. To give both uniform-registration moments for every address law, all seven nonprincipal character expectations of the registration law must vanish, since the two moments together contain all seven modes. Character inversion then requires equal weights on all eight units modulo $16$. Multiplication here changes the gate address selected by an arithmetic sample. Both moments refer to the address statistics on the identity seed. [Sharp bounds for registration averaging and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309900369)
 
+### Joint registration for signed scalar and squared fidelity {#ou-native-joint-registration-averaging}
+
+On the identity seed the signed scalar part $\sigma=1-d_H/2$ is $1/2$ on the one-line-change shell and $-1/2$ on the three-line-change shell. Squared fidelity $\kappa=\sigma^2$ agrees on these two shells. Use the same independent registration $r\mapsto5^jr$ and put $e_j=\nu_j-1/4$. After averaging over the registration and subtracting the uniform baseline $(1/4,1/4)$, the two readouts $(\sigma,\kappa)$ give $(e_j,e_j)$ at $5^{-j}$ and $(-e_j,0)$ at $3\cdot5^{-j}$.
+
+Both columns are orthogonal to the principal character and $\chi_4$. Write $D^2=(\sum_j\nu_j^2-1/4)/8$. The Gram matrix in the uniform inner product and its largest eigenvalue are
+
+$$
+D^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+\lambda_{\max}=D^2\frac{3+\sqrt5}{2}.
+$$
+
+The Euclidean norm of the joint mean error is at most $\tfrac{1+\sqrt5}{2}D\mathcal E$, with $\mathcal E$ the same norm of the six character expectations. The address law with probabilities $(1+\varepsilon f(r))/8$ attains equality. Here $f$ is the real linear readout in the top eigenvalue direction and $\varepsilon$ is nonzero and small enough to keep the probabilities nonnegative. With at most $k$ registrations for $1\le k\le4$, equal weights on any $k$ distinct registrations give the minimum $D=\sqrt{(4-k)/(32k)}$.
+
+For $X>3$, weight odd prime powers $m\le X$ by $\Lambda(m)(1-m/X)$ and normalize. The six modes lie in the nonprincipal spectrum modulo $128$, so $\mathcal E\le E_X=O(X^{-1/2})$. The earlier estimate uses Ethan S. Lee’s integrated explicit formula in §4 before equation (22). Frozen classical RH controls the principal zeta term and frozen Dirichlet GRH controls the nonprincipal terms. [Smoothed weights and their remainder bounds](https://github.com/the-omega-institute/trureturing-books/blob/c52de86154cad97450819d0bf852782fa3c80bbf/books/omega-unification/en/appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
+
+When the address law is known, write $M=\mu(K)$, $x_j=\mu(5^{-j})-M/4$ and $y_j=\mu(3\cdot5^{-j})-(1-M)/4$. The four pure-registration deviations $(x_j-y_j,x_j)$ average to zero with equal weights. By planar convexity, at most three registrations balance both readouts. For $M=1/2$, take $64x=(3,-1,-1,-1)$ and $64y=(1,2,-2,-1)$. All eight probabilities are positive and no two deviation vectors are collinear. This law needs at least three registrations, and weights $(4,5,7,0)/16$ give exact balance. [Sharp joint mean bound and three-registration witness](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7310247896)
+
 ## Accumulated error and path time
 
 ### Worst closed gate errors at a fixed step count {#ou-closed-error-finite-polygon-optimum}
