@@ -418,6 +418,22 @@ G=\frac B4\min\bigl(v-1,\max(u-v,1-u^{-1})\bigr).
 $$
 The choices $(u,v,1)$ and $(u^{-1},v,1)$ give normalized gaps $\min(u-v,v-1)$ and $\min(1-u^{-1},v-1)$. The other two choices have gap at most $1-v^{-1}$, smaller than the second of these gaps. For $\ell=(+++)$ the first two choices are realized at $r=(++-)$ and $(+-+)$, addresses $2310$ and $2730$. Selecting the better of those two thus tolerates exactly $\varepsilon<G/2$ in the worst case. There is no positive tolerance uniform over the entire clock range since $v\to1$ as $a\downarrow0$. In the rational $Q=13$ example, $B=405449/811801$, $C=701220/811801$. Both addresses attain $G=13981/1623602$.
 
+### Which clock-compatible preparations share a Hopf direction? {#square-ou-both-clock-branches-axis-readouts}
+
+`ARGUED` Fix the two ordered signed overlaps $0<a<b<1$ along the native route through $C_i q$ from $q$ to $C_k q$. Write $d=w^2-x^2-y^2+z^2$ for the signed direct overlap. For a unit quaternion, expansion gives $d-ab=4(wz-xy)(wz+xy)$. For these acute arcs, the junction tangents are orthogonal exactly when $d=ab$, which also gives equality of the direct and two-leg logarithmic clocks. There are two branches, $wz=xy$ and $wz=-xy$. Both branches have the four squared coordinates calculated above. Choose $w>0$ and set $s=\operatorname{sgn}x$ and $t=\operatorname{sgn}y$. On the branch $wz=\delta xy$, the sign of $z$ is $\delta st$. The eight sign choices give eight real projective spinors. If all four coordinate magnitudes are rational, all eight preparations are rational as well.
+
+Use the Hamilton convention $ij=k$ and express the rotated body axes $H_i(q)=qi\bar q$ and $H_j(q)=qj\bar q$ in the same spatial frame. Put $A=\sqrt{1-a^2}$ and $D=\sqrt{1-b^2}$. Multiplication gives $(H_i)_j=2(xy+wz)$, $(H_i)_k=2(xz-wy)$ and $(H_j)_k=2(yz+wx)$. Substituting the coordinate magnitudes yields
+$$
+\begin{array}{c|c|c}
+\delta & H_i(q) & H_j(q)\\ \hline
++1 & (a,stAD,-tbA) & (0,b,sD)\\
+-1 & (a,0,-tA) & (stAD,b,saD)
+\end{array}
+$$
+The four directions on the positive branch form the rectangle above. The four preparations on the negative branch give two new directions, each compatible with both signs of $s$. Observing the body axis $i$ therefore reveals six spatial directions in all.
+
+`MODEL` Measure the signed components of both rotated body axes along the oriented laboratory axis $k$. The magnitude of $(H_i)_k$ is either $bA$ or $A$, which identifies the branch, and its sign gives $-t$. The sign of $(H_j)_k$ gives $s$. For the rational $Q=13$ preparation above, $(a,b,A,D)=(60,780,899,451)/901$. Reversing the sign of $z$ alone switches rows. Using the calibrated signed return on a fresh copy for each labeled native address, the reconstruction below gives these components as $8\,\operatorname{mean}_{\ell,r} b_{\ell r}\ell_k r_i$ and $8\,\operatorname{mean}_{\ell,r} b_{\ell r}\ell_k r_j$, respectively. The clocks supply the overlaps, the spatial projections use the specified axes and frame, and a physical measurement requires a calibrated detector response to direction and sign.
+
 ### Can three junction readings calibrate a shared spectral gain? {#square-ou-three-prime-gain}
 
 `MODEL` Use the [three rational preparations](#square-ou-rational-clock-ratios) with $Q=13,16,23$, holding their geometry fixed and applying the same positive spectral gain $g$ to each. Let $M_Q(H,g)$ be the mean squared phase distance between the two junctions on a single ordinate drawn uniformly, with multiplicity, from positive zeros through height $H$.
