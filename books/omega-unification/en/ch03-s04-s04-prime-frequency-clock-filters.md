@@ -86,7 +86,37 @@ For example, take two distinct actual positive ordinates $\gamma_1<\gamma_2$ wit
 
 Keep the same two ordinates and set $s=t$. Now $m(2t)=e^{2i\phi}$ and the maximum difference is exactly $1$. Choose the unit source $(0,\sin\phi,\cos\phi)$. The first step carries it to $(0,0,1)$ or $(0,0,-1)$. With a shared ordinate the second step sends both paths to $(\sin\phi,0,\cos\phi)$. Independent draws produce that vector and its negative with equal probability, giving mean zero. Analyzing along the shared endpoint attains the maximum difference of $1$ for this two-height window.
 
-Each pure rotation is an isometry. The two preparations differ in their mean signed projections precisely to the extent measured by $\Delta(s,t)$. The continuous phase clock has its own rotation calibration, while the native dictionary of 64 hexagram gates derives its directions from discrete rotors. Realizing these two-step rotations through native instructions and using them for physical clock readings requires a separate determination of reachability, preparation and readout calibration. [Which directions can the native gates test?](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
+**Which harmonics enter squared projections?** A detector that records $(n^{\mathsf T}Rv)^2$ gives the same value to opposite projections of equal magnitude. Two preparations can agree on every signed mean and still give different averages after the individual readings are squared. Keep the fixed right-handed orthonormal frame and now take any real random variable $X$ and fixed real gains $a,b$, with $R=R_y(bX_2)R_x(aX_1)$. Compare a shared draw $X_1=X_2=X$ with two independent draws from the law of $X$. Use the same preset unit source vector $v$ and analyzer direction $n$ in both preparations.
+
+`ARGUED` Write $m(t)=\mathbb E e^{itX}$. The two preparations have equal mean squared projections for **every** unit $v,n$ if and only if
+
+$$
+d_{k,\ell}=m(kb+\ell a)-m(kb)m(\ell a)=0,
+\qquad k,\ell\in\{-2,-1,1,2\}.
+$$
+
+The signed means above test only $|k|=|\ell|=1$. In the squared reading the isotropic part of $vv^{\mathsf T}$ cancels between the preparations, leaving a five-dimensional symmetric trace-free part. The nonzero rotation modes about the two orthogonal axes have pairwise nonzero overlaps in this space, so equality across the full family of probes forces each mixed harmonic difference to vanish. For the radial probe $v=n=e_z$ alone, the difference in mean squared projections is exactly one quarter of the signed $zz$ gap with both gains doubled. [Tensor derivation and finite-window bound](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections) · [Fixed-axis Hopf readings for isotropic arc pairs](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-fixed-hopf)
+
+::: {.example #ex-ou-four-phase-squared-probe title="Mean signed and mean squared projections for four phases"}
+Give $X$ equal weights $1/4$ on $0,\pi/2,\pi,3\pi/2$ and take $(a,b)=(1,2)$ and $v=n=(0,3/5,4/5)$. The table gives the signed reading $50n^{\mathsf T}Rv$. The shared preparation picks the row using $X_1$ and the column using the second-arm angle for that same draw. The independent preparation picks either column with equal probability in each row.
+
+| $X_1$ | $bX_2=0\bmod 2\pi$ | $bX_2=\pi\bmod 2\pi$ |
+| --- | ---: | ---: |
+| $0$ | $50$ | $-14$ |
+| $\pi/2$ | $0$ | $-48$ |
+| $\pi$ | $-50$ | $14$ |
+| $3\pi/2$ | $0$ | $48$ |
+
+The mean rotation matrix is zero for both the four shared pairs and the sixteen ordered independent pairs. The shared preparation selects the alternating entries $50,-48,-50,48$. The independent preparation uses all eight cells with equal weight. Dividing the entries by $50$, squaring and averaging gives $1201/1250$ and $1/2$, respectively, a difference of $288/625$.
+
+For integer $j$, $m(j)=1$ when $4\mid j$ and $m(j)=0$ otherwise. Thus $d_{2,2}=m(6)-m(4)m(2)=0$, while $d_{1,2}=m(4)-m(2)^2=1$ and $d_{1,-2}=m(0)-m(2)m(-2)=1$. For the radial probe $v=n=e_z$, both mean squared projections are $1/2$. The probe in the table mixes $y$ and $z$ components and responds to these mixed harmonics.
+:::
+
+The four-phase example is a synthetic preparation that uses angles around the full circle. If $a,b>0$, both leg angles stay in $[-\pi/2,\pi/2]$ and $X$ is nonconstant, the two sine responses are strictly increasing. The signed projection from $e_y$ to $e_x$ then already distinguishes sharing from redrawing. For $X=\gamma/T$ with $T>0$, classical RH supplies the real part of the zeros. Every $s$ with $\zeta(s)=0$, $s\ne1$ and $s$ outside the negative even integers has $\operatorname{Re}s=1/2$. The normalized window, joint sampling and analyzer directions remain model inputs.
+
+Use the same four-factor acceptance law with center labels erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For the unshifted radial probe $v=n=e_z$, the shared-minus-independent difference $S_{00}$ in mean squared projections is one quarter of the variance of $\cos(\omega X)$. It depends only on the real parts of the first two clock harmonics. The orthogonal-loop bound above gives $0.1239949994<S_{00}<0.1240050006$. At fixed acceptance normalization, the full value minus the value obtained by omitting just the $\log 2$ term lies between $-0.001005$ and $-0.000995$. The appendix also gives a lower bound on the largest absolute gap among the four preset probes using only the harmonic magnitudes. [Radial interval and four probe settings](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+
+AXIOM-Ω supplies the model structure for ternary transport and rational fidelity. An implementation with native instructions requires reachable gate words, a common elapsed clock, calibrated sampling and calibrated readout. [Classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Zero readings and prime smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md) · [Native gate directions](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes)
 
 **How high must the zeros go to contribute to a short-time reading?** Use equal ticks $s=t$ and the first Li weights on all positive ordinates. By [@thm-ou-ch03-imported-rh], the nontrivial zeros lie on the critical line. Put $W=\sum_{\gamma>0}n_\gamma/(\gamma^2+1/4)$ and assign each distinct ordinate probability $n_\gamma/[W(\gamma^2+1/4)]$, where $n_\gamma$ is its analytic multiplicity. This marginal law and the shared and independent sampling rules above specify the continuous clock (`MODEL`). Let $C(t)$ be the block of $D_{t,t}$ with output coordinates $(x,z)$ and input coordinates $(y,z)$, in sine, cosine order on both sides.
 
