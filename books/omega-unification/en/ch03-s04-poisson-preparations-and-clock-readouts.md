@@ -570,6 +570,19 @@ Each forward or backward comparison using a measured duration costs at most that
 
 Put $a=\min(M,\min_j\delta_j/D_j)$. The function $w(t)=at$ gives $d(x)\ge a|x|$. If a path attains $a=\delta_m/D_m$, take whole steps of duration $D_m$ towards $|x|$ and cover the remainder with the slope bound to obtain $d(x)\le a|x|+(M-a)D_m$. If $a=M$, then $d(x)=M|x|$. For example take $D_0=M=1$ and all $\delta_j=0.01$. At lag one the combination $3-2$ costs $0.02$. Any cheaper combination uses at most one path, and neither zero steps nor one step achieves this bound, so $d(1)=0.02$. At $x=3n$ for nonnegative integers $n$, the exact value is $0.01n$. Thus the observation lag determines how much variation the comparison can resolve.
 
+<a id="ou-native-echo-landau-prime-clock"></a>
+
+**Can changing the clock scale produce a calculable prime-power contribution to the three-route reading?** In the [three-route spectral clock](#ou-native-rh-echo-conditioning), fix a scale $u=D_0>0$ and take $D\in\{2u,3u,\sqrt2 u\}$. For a unit complex amplitude at frequency $\gamma$, the summed response energy is $H(\gamma)=\sum_D|1-e^{i\gamma D}|^2$. Let $\overline H(T)$ be its mean over positive ordinates $0<\gamma\le T$, counted with multiplicity.
+
+`ARGUED` Under the book's [classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), $X^\rho=\sqrt X e^{i\gamma\log X}$. For each fixed $X=e^D>1$, Landau's formula for the zero sum has leading term $-T\Lambda(X)/(2\pi)$. Here $\Lambda(p^a)=\log p$ for a prime $p$ and positive integer $a$, and $\Lambda$ vanishes at every other real argument. Substitution of $|1-e^{i\gamma D}|^2=2-2\cos(\gamma D)$ gives
+$$
+\overline H(T)=6+\frac{T}{\pi N(T)}\sum_D e^{-D/2}\Lambda(e^D)
+ +O_u\!\left(\frac{\log T}{N(T)}\right).
+$$
+The limiting mean is six at every fixed scale. The leading correction depends on which optical durations exponentiate to prime powers. [Landau's formula and fixed-frequency zero sums](https://arxiv.org/abs/math/0405459)
+
+At $u=\log2$, the first two paths select $4,8$, while $2^{\sqrt2}$ on the third path is transcendental. Since $N(T)\sim T\log T/(2\pi)$, this gives $\log T\,(\overline H(T)-6)\to(1+1/\sqrt2)\log2$. At $u=(\log4)/\sqrt2$ only the third path selects $4$ and the same limit equals $\log2$. At $u=1$ the three durations are nonzero algebraic numbers with transcendental exponentials, giving limit zero. For the 10142 tabulated heights below $10000$, interval summation with radius $3\cdot10^{-9}$ per ordinate places the means at these three scales in $(6.1847188,6.1847189)$, $(6.1040177,6.1040178)$ and $(5.9998690,5.9998692)$, respectively. These measurements concern mean response energy. Recovering an individual mode depends on its own value of $H(\gamma)$. [Zero table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
