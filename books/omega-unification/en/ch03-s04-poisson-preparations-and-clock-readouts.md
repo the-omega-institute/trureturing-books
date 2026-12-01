@@ -561,6 +561,22 @@ To check the maximum, write $f'=3x(x-1)^7(x+1)^8Q(x)/2048$ with $Q=4x^7-4x^6+10x
 
 The difference in click probabilities is half this real part. The optimal one-trial success with equal priors is one half plus half the absolute difference in click probabilities. Reading the integer $W$ directly and comparing the two count polynomials coefficient by coefficient instead gives optimal success $8590515233/17179869184$, about $0.500034$. Discarding the defect locations leaves only a small statistical difference from a globally distinguishable sign.
 
+<a id="ou-native-spin-face-erasure-budget"></a>
+
+**How many face detectors must be chosen in advance to tolerate a missing report?** `MODEL` The task is to identify the global frame class from one static sign table, allowing any valid configuration in the class. Every functioning detector reports its sign correctly. With no fault the minimum is $16$ faces. Allowing one flagged missing report requires $32$. Two flagged missing reports or one unflagged sign reversal require all $48$.
+
+`ARGUED` The sixteen nontrivial three-edge loops of the dual graph partition the faces into disjoint triples. Each triple can support the difference of two allowed tables in opposite classes. To tolerate one erasure each triple must be covered at least twice. Two erasures require all three. With one unflagged error the two projected classes must be separated by distance at least three, again requiring all three faces in every triple. Conversely the full interclass distance is three, enough for either of the latter two faults.
+
+For one erasure there is an explicit layout with $32$ faces. The dual vertices are the rays of the coordinate normals $e_i\pm e_j$. Partition them into the following three blocks, choosing the displayed representatives.
+$$
+\begin{aligned}
+&\{e_0-e_1,e_0-e_2,e_0-e_3,-e_1-e_2,-e_1-e_3,-e_2-e_3\},\\
+&\{e_0+e_1,e_0+e_2,e_1-e_3,e_2-e_3\},\qquad
+\{e_0+e_3,e_1-e_2\}.
+\end{aligned}
+$$
+Monitor only the edges between blocks. The blocks contain $12,4,0$ internal edges. The chosen representatives have positive dot product across each internal edge, so every loop within a block closes on its signed lift. On a dual cycle $C$ its lift sign is $(-1)^{|M\cap C|}$. To check this directly, first orient each normal by its first nonzero coordinate. The set of negative-dot-product edges then differs from $M$ by the cut of the six vertices $[e_i+e_j]$, which meets each cycle evenly. After one crossing edge goes unreported, at most one unobserved edge joins distinct blocks. No simple cycle can use that edge. The difference of two opposite-class sign tables must therefore appear in the surviving reports.
+
 Can a clock accumulate using only the composed gate action? Take all $288$ bilateral Hurwitz rotations as states and require $T(AB)=T(A)+T(B)$. Since the group is finite, a real-valued clock of this kind vanishes everywhere. Periodic phases allow other readings. The commutator subgroup of the one-sided Hurwitz group is the quaternion group $Q_8$, with quotient $C_3$. The bilateral group takes the direct product of two Hurwitz groups and identifies simultaneous negatives. The identified central element lies in $Q_8\times Q_8$, so the bilateral commutator subgroup has $32$ elements and the largest Abelian quotient is $C_3\times C_3$. It has exactly $9$ multiplicative characters into the unit circle, one of them trivial. Every such clock takes values among the cube roots of unity.
 
 Dazhuang has order $3$ in this quotient, and the corresponding single gate maps to its square. Periodic clocks can therefore distinguish one execution of Dazhuang from two, while every such clock agrees on the corresponding single gate and two Dazhuang executions. Assigning positive, unbounded elapsed time to repeated instructions requires retaining path history or adding an external parameter. For a specified nonzero spectral ordinate $\gamma$, realizing the physical phase $e^{i\gamma t}$ as a character of this finite group also requires compatibility with every gate relation. An order-three gate, for example, must satisfy $e^{3i\gamma t}=1$.
