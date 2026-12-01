@@ -210,6 +210,29 @@ $$
 
 At fixed $\lambda,T$, taking $n=\max(2,\lfloor\sqrt m\rfloor)$ and using the $O(1/n)$ planar polygon bias makes the mean spherical harmonic reading converge to $z/\sinh z$ with error $O(m^{-1/2})$. The lifted curve here follows the prescribed spherical guide connecting the observed frames.
 
+<a id="ou-native-hopf-polygon-martingale"></a>
+
+**As the frame rate increases, do the edge phase errors accumulate with a common sign?** In the [finite-frame Hopf lift](#ou-native-hopf-finite-polygon-phase), put $h=T/n$. Given $B_j$, align the real axis with that frame and write $r=|B_j|$. In these axes the next bridge position is $br+s(U+iV)$, where $b=(n-j-1)/(n-j)$, $s^2=hb$, and $U,V$ are independent standard real Gaussians. Define the local error $d_j=\mathbf1_{\{|u_j|\le1/2\}}(\arg(1+u_j)-\Im u_j)$. Reflecting the tangential component $V$ changes its sign while fixing the past and the truncation event. Each error has conditional mean zero, so the second moment of their sum is the sum of their second moments.
+
+`ARGUED` For $|u|\le1/2$, summing the logarithm series using $|\Im(u^k)|\le k|u|^{k-1}|\Im u|$ gives $|\arg(1+u)-\Im u|\le2|u|\,|\Im u|$. With $v_j=\overline B_jB_{j+1}$, the conditional Gaussian law gives
+
+$$
+\mathbb E\!\left[|v_j|^2(\Im v_j)^2\mid B_j\right]
+=r^4s^2(b^2r^2+4s^2).
+$$
+
+Each frame has $\mathbb E r^6\le3T^3/4$ and $\mathbb E r^4\le T^2/2$, and $s^2\le h$. Summing the expectation of the right side over $n\ge2$ steps gives at most $3T^4/4+2nh^2T^2\le7T^4/4$. Since $u_j=\rho^2v_j$ this gives $\|\sum_j d_j\|_2\le\sqrt7\,\rho^4T^2$ for every frame count.
+
+An edge outside the truncation requires some point on the continuous bridge to satisfy $|B_t|>1/(\sqrt2\rho)$. A one-dimensional real bridge crosses a positive level $x$ with probability $\exp(-2x^2/T)$, by reflecting after the crossing and taking the ratio of the Gaussian endpoint densities at $2x$ and zero. Apply this to both signs of each coordinate at $x=1/(2\rho)$. For $\rho^2=\lambda/(2m)$ we conclude that
+
+$$
+\left|\mathbb E P_{\rho,n}^{\,m}-F_n(\lambda T/2)\right|
+\le\frac{\sqrt7\,\lambda^2T^2}{4m}
+     +8e^{-m/(\lambda T)} .
+$$
+
+On the exceptional event the distance between two unit phases is at most two. At fixed $\lambda,T$, taking $n=m\ge2$ and including the planar polygon bias gives total error $O(1/m)$. Edge errors can align on an individual record. The bound uses the conditional reflection symmetry of the specified bridge.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
