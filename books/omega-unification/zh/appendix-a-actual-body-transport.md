@@ -216,6 +216,24 @@ $$
 
 若实验可从增长的截断 $\Lambda$ 以下选一个实际纵坐标，固有时误差会换阶。以腰部静止报告为基准，对单频高度给定一致的 $C^{3,1}$ 预算。在 $\min(\Lambda,\delta^{-1/8})$ 增长时，圆盘差为 $\delta$ 的最大固有时亏损阶为 $\min(\Lambda^2\delta,\delta^{3/4})$。高度振幅为 $O(\sqrt\delta)$。对充分高的频率，用一个完整周期可把导数界为 $O(\Lambda\sqrt\delta)$，四点插值同时给出 $O(\delta^{3/8})$。取高度 $a[\cos(\gamma(t-L/2))-\cos(\gamma L/2)]$ 达到这一阶。这里 $a$ 的阶为 $\sqrt\delta$，$\gamma$ 与 $\min(\Lambda,c_0a^{-1/4})$ 同阶，固定正数 $c_0$ 充分小。黎曼–冯·曼戈尔特公式保证每个充分大的二倍区间 $[Y/2,Y]$ 内都有实际零点纵坐标。两有符号端点都在腰部，固有时亏损渐近于 $La^2\gamma^2/32$。[实际零点截断估计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305897123)
 
+### 原生轨道等价的 Weyl 室坐标 {#ou-boundary-native-d4-quotient}
+
+`ARGUED` 在完整四坐标旋子载体上，取全部原生词端点与注册生成的等价关系。原生词生成上述有限双侧 Hurwitz 群。注册把射影纯虚平面合成一个尖点，因此恰把与该平面相交的所有轨道连成一个类。在单位旋子球上，此类的原像为 $F=\bigcup_h\{q:h\cdot q=0\}$，其中 $h$ 取十二条 Hurwitz 单位射线。因为 $Lq\bar R$ 的标量坐标为 $\langle\bar L R,q\rangle$，并集外的每条轨道各成一类。
+
+这十二面壁构成 $D_4$ 反射排列。以 $(e_1\pm e_2)/\sqrt2,(e_3\pm e_4)/\sqrt2$ 为列的正交换架，把标准 $D_4$ 单位根送到八个坐标单位和十六个半单位。法向为 $h$ 的反射是 $q\mapsto-h\bar qh$，任意两个此类反射的乘积属于双侧 Hurwitz 群 $G$。所以 96 阶偶 Weyl 子群 $W^+$ 包含在 288 阶 $G$ 中。完整 Weyl 群在 192 个开室上自由传递。偶子群有两类室轨道，且 $G$ 归一化 $W^+$，其三阶商群保持两种类型。每室在 $G$ 中的稳定子阶为三，固定 $D_4$ 图的中央壁法向并循环置换三个外壁法向。四个坐标同时反号属于 $W^+$，故同样的类型适用于射影射线。
+
+每种类型取一个参考室，用唯一的 $W^+$ 元素移入该室。中央壁坐标记为 $c$，三个循环排列的外壁坐标记为 $a_1,a_2,a_3$。令 $m=(a_1+a_2+a_3)/3$、$z=a_1+\omega a_2+\omega^2a_3$ 及 $\omega=e^{2\pi i/3}$。室的类型与 $(c,m,z^3)$ 完整确定原生轨道。若 $z\ne0$，射影轨道有 144 元，若 $z=0$ 则有 48 元。立方差的绝对值是三个循环配对距离之积，故 $\min_j|z-\omega^jz'|\le|z^3-z'^3|^{1/3}$。在室内三重固定点沿横向取等幅、相位差 $\pi/3$ 的两个单位球微扰，$c,m$ 相同，立方读数差为商距离的三次阶，所以逆指数为锐。若直接读 $z^3/|z|^2$ 并在零处连续延拓，则读数距离与循环弦距之间相差一至三倍。最近相位差 $\Delta\in[0,\pi/3]$ 下，径向幅值保留，弦距比较化为 $\sin(3\Delta/2)$ 与 $\sin(\Delta/2)$。[室坐标证明与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309115000)
+
+以单位旋子球的圆路径长度为行程度量，令识别为零成本。记 $\delta(q)=\arcsin\min_h|h\cdot q|$，则商距离为
+
+$$
+d([q],[p])=\min\left\{\min_{g\in G}\arccos(q\cdot gp),\ \delta(q)+\delta(p)\right\}.
+$$
+
+两项分别是通常的有限群轨道距离与经 $F$ 的最短路。在参考室内，$\delta$ 的最小值只需比较四张边界壁。两点同型时，普通轨道距离只需在目标室内作三次循环比较。把轨道点关于任一未满足的内向壁反射，会使其与目标点的内积严格增大。因 Weyl 轨道有限，反射过程终止在目标室内，偶数步保证仍属原生轨道。两点异型时，任何连接两代表的圆球弧都经过 $F$，故商距离恰为 $\delta(q)+\delta(p)$。[精确圆旋子商距离](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309176220)
+
+去掉合并点后，商空间有两个同胚于 $\mathbb R^3$ 的分量。取 $\log(a_i/c)$ 给三个实坐标，室稳定子固定其均值，并旋转二维差平面。差平面除以三次循环后，经极角乘三仍为平面。恢复合并点给两个三球面的楔和。以合并点为心的 $r$ 球需 $\Theta(r^{-2})$ 个半径 $r/2$ 的球覆盖。上界可在十二张壁上的 $r$ 网格上取固定有限数目的法向层。下界取一小片稳定子平凡的正则二维壁面，推入距壁 $3r/4$ 的室内。其 $\Omega(r^{-2})$ 个分离网格点在通常轨道距离下两两相距大于 $r$，而经壁的捷径长度为 $3r/2$。故在该圆商度量中，有限维欧氏读数在合并点附近无法双 Lipschitz 反演。[拓扑与覆盖率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7309272400)
+
 ## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
 
 见专题附录中的[短正交双路的实际边界输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)。
