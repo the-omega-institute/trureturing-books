@@ -130,6 +130,32 @@ M(t)=h\sqrt{1+t},\qquad U(t)=R\sqrt{2-t}.
 $$
 For $0\le t\le1$ we have $M>U$. The largest one-join length is $M+U$. Split $[0,1]$ into 128 equal cells and bound $T$ from below at each left endpoint. Bound $M$ from above at the right endpoint and $U$ at the left endpoint. Outward rational square-root bounds give $T-(M+U)>0.03$ on every cell. For a negative $t$ with $M>U$, the upper length $M(t)+U(t)$ is at most $M(-t)+U(-t)$, by the difference-of-square-roots formula and $h>R$. When $M\le U$ the upper length is at most $2\sqrt3 R<h+2R\le T$. This exhausts all orientations. The feasible limiting designs, with the sum of squared normal lengths fixed, form a closed subset of the compact set of lengths and orthogonal orientations. It excludes equal normal lengths, so its optimal leading coefficient is strictly below $1/(24\sqrt3)$.
 
+### An enclosure for the best waist design {#ou-body-intrinsic-waist-global-enclosure}
+
+`ARGUED` For the curvature-calibrated analyzer, the supremum of the leading Cayley coefficient over the fully multiplicative near-waist equal-time designs lies in $(0.02032502,0.02032510)$. The strict feasible lower bound uses the angular middle leg. Normalize the shorter outer normal length to one, and call the longer one $c\ge1$ and the middle one $b>0$. Put $x=\cos\theta$, $s=\sin\theta$ with $x,s\ge0$, and write $h=1/\sqrt2$, $R=h-1/2$, and $e=R/h$. Up to reflections and exchanging outer legs, the two meridian sign choices give the same three-leg length
+$$
+T=h\sqrt{x^2+e^2s^2}+Rb+ch\sqrt{s^2+e^2x^2},
+$$
+with displacement magnitudes
+$$
+(M,U)=
+\begin{cases}
+\bigl(h(x+cs),R\sqrt{b^2+(cx-s)^2}\bigr),\quad &\text{aligned},\\
+\bigl(h|x-cs|,R\sqrt{b^2+(cx+s)^2}\bigr),\quad &\text{opposite}.
+\end{cases}
+$$
+The maximal competing one-join length in the tangent limit is $M+U$ for $M\ge U$ and $\sqrt{2(M^2+U^2)}$ for $M\le U$. The lower end of its range is $\sqrt{M^2+U^2}$. These length conditions follow from the common-angle calculation above, and a strict bracket lifts to the intrinsic geodesic configurations.
+
+The coefficient to enclose is $bc/[8(1+b^2+c^2)^{3/2}]$. Outside $1\le c\le2$ and $1/2\le b\le2$, maximizing analytically over the other length gives the upper bound $(2/5)/(12\sqrt3)$. Within this box the aligned case has $M>U$ because $x+cs\ge1$ and $U\le\sqrt8R<h$. Write $D=\sqrt{x^2+e^2s^2}+c\sqrt{s^2+e^2x^2}-x-cs$. The feasibility inequality has the equivalent upper cap
+$$
+b\le\frac{e(cx-s)^2}{2D}-\frac{D}{2e}.
+$$
+Indeed $D>0$ and squaring $D+eb\le e\sqrt{b^2+(cx-s)^2}$ gives the cap. Rationalizing the two differences in $D$ gives $D\ge e^2/2$. For fixed $c$, the coefficient increases in $b$ until $\sqrt{(1+c^2)/2}$, so the minimum of that value, the cap and the upper box edge is enough to bound this case.
+
+Bisect the longest interval in the $c,s$ box for the aligned case and in the $c,s,b$ box for the opposite case. Discard cells above the length limit or below the target coefficient. Use exact dyadic interval arithmetic with outward square roots. In cells where the aligned cap controls, a centered estimate uses the first partial derivatives in $c,s$. The replay verifies the upper bound with 8,637 aligned cells and 5,131 opposite cells. The meridian middle leg already has a smaller bound.
+
+For the lower witness take $c=8063/5000$, $b=98583/100000$, and $\tan(\theta/2)=201/1000$ with aligned signs. The replay verifies $M>U$ and $\sqrt{M^2+U^2}<T<M+U$ with outward bounds. Its coefficient exceeds $0.02032502$. Run `python3 books/omega-unification/replay/intrinsic-waist-design.py` from the repository root to reproduce the bounds.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
