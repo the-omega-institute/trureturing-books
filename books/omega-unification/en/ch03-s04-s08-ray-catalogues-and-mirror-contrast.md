@@ -600,6 +600,20 @@ For $\nu=1/3$ we have $r=3/5,\ q=4/5$. Now travel a full circle of diameter $d$ 
 
 For two equal-amplitude arms coupled to normalized marker states $m_1,m_2$, put $d=\langle m_1|m_2\rangle$ and include a tunable reference in the relative phase $\Delta$. A balanced recombiner gives port probabilities $(1\pm\operatorname{Re}(d e^{i\Delta}))/2$. Ignoring orthogonal markers gives half the counts at either port. Identical markers permit a full fringe scan. Removing the final recombiner makes the detectors read the separate arm populations, also one half each at balanced input. Choosing a readout basis, recording an arm and selecting the first executable gate in a classical rule list are independently specifiable operations. [Experimental realization of Wheeler's delayed choice](https://arxiv.org/abs/quant-ph/0610241)
 
+<a id="mirror-s-arc-unread-cut"></a>
+
+**When does an extra orthogonal path record preserve an endpoint reading?** `MODEL` In the two-dimensional slice of the [memory-window experiment](#mirror-s-arc-observer-window-lune), let the endpoint detector project onto the unit vector $(3/5,4/5)$. Inputs $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$ give click probabilities $49/50$ and $1/50$, respectively. Now couple the two coordinate directions to orthogonal marker states halfway through and sum over the marker outcomes at the endpoint. Both inputs give $(9/25+16/25)/2=1/2$. Repeating this same sharp record within each coordinate branch preserves the weights of the two branches.
+
+`ARGUED` In a finite-dimensional complex inner-product space, let $P$ and $F=I-P$ project onto the two intermediate alternatives. Include the common evolution from the midpoint to the detector in the endpoint effect $0\le E\le I$, so a midpoint preparation $\rho$ gives a direct click probability $\operatorname{tr}(\rho E)$. Couple the alternatives to unit marker states $a,b$ by $V\psi=P\psi\otimes a+F\psi\otimes b$, and put $d=\langle a|b\rangle$. From this point the detector acts on the system alone. Summing over the marker outcomes gives the effective detector
+$$
+E_d=V^*(E\otimes I)V=PEP+FEF+dPEF+\bar d FEP.
+$$
+The largest change in click probability over all preparations is
+$$
+\max_{\rho}\big|\operatorname{tr}\rho(E-E_d)\big|=|1-d|\,\|PEF\|_{\rm op}.
+$$
+The left side is the operator norm of a self-adjoint difference. In the two-branch decomposition its diagonal blocks vanish. Its upper-right block is $C=(1-d)PEF$ and its lower-left block is $C^*$. Squaring gives diagonal blocks $CC^*$ and $C^*C$, yielding the stated norm. For $d=0$, ignoring the record updates the system state by $\rho\mapsto P\rho P+F\rho F$. Thus for $d\ne1$ the readings agree on every input exactly when $PE=EP$. In the example $\|PEF\|_{\rm op}=12/25$. With $b=-a$ the marker states occupy the same ray. The coupling introduces a relative minus sign. Scanning the input phase retains the original fringe visibility $24/25$, and the maximum change in click probability at a fixed setting is also $24/25$. The criterion tests a specified marker coupling and endpoint detector. Applying it to the first eligible Ω-FRACTRAN gate requires a physical coupling between the gate and its marker. [Lüders on the state change in a measurement](https://arxiv.org/abs/quant-ph/0403007)
+
 <a id="mirror-s-arc-reunion-spin-fringe"></a>
 
 **How much interference can two routes with the same proper time produce?** `MODEL` Equip the [Taiji reunion experiment](#mirror-s-arc-reunion-gyroscope) with ideal coherent control of the two arms. Prepare equal path amplitudes and calibrate phases introduced by splitting, driving and recombining them. For equal masses the free-particle term $-mc^2\tau$ in the action is equal on both routes. Choose the normal to the plane as the $z$-axis. Assume that the only path-dependent internal evolution is the continuous spin-$1/2$ lift of the Fermi–Walker rotation starting at the identity. The relative operator is $U=\exp(-i\Delta\sigma_z/2)$ for the unwrapped angle $\Delta=2\pi(\gamma-1)$.
