@@ -665,6 +665,113 @@ Hermisson 对多字母替代的边缘重整化特征值与无穷动力学指数�
 [@thm-ch39-p2e-tribonacci-prefix-log-refutation] 排除了把该统一对数区段界当作逆矩阵估计前提的路线。[@thm-ch39-p2e-tribonacci-uniform-log-squared] 提供的是实际词上、对起点一致的交替电荷控制；结合前面的有限乘积恒等式，它可作为分析跃迁比值的组合输入。用实际奇数重复窗口估计完整逆矩阵的质量，可得指定前缀的参数一致界 $73728/N_j$。见 [@ex-ch39-p2e-tribonacci-prefix-rate]。对任意起点，双对角逆把谱距离联系到链内从局部偶数键起始的奇长区段的最大带符号交替电荷。对固定 $0<\rho<1$，其锐渐近式表明零能谱距离衰减快于任意反幂。这里允许选择链内区段的长度，而上文的 $E(m)$ 先固定精确长度 $m$。见 [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]。半填充时，[@rem-ch39-p2e-tribonacci-half-filled-interval] 用交替电荷界控制偶数区间的局部逆矩阵，再估计全链负能投影的空间压缩，得到区间熵的对数平方上界。该链的空间切口与内部窗的关系仍须建立。对每个固定阈值，在 $2n$ 个格点的半填充链中，中点熵超过该阈值的半链长 $n$ 占自然密度一，且对起点一致。每个起点都存在中点熵有界的子序列。[@rem-ch39-p2e-tribonacci-bounded-midpoints] 典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] 典型首项系数见 [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]，其他问题见 [@prob-ch39-p2e-fractal-horizon]。
 :::
 
-::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="实际 Tribonacci 词逐长度下界的最优系数"}
-$\liminf_{m\to\infty}E(m)/(\log(m+2))^2$ 的确切值是多少？后缀构造与子列 $L_r=(h_{2r}(C)-1)/4$ 将下极限夹在 $1/[48(\log\beta)^2]$ 与 $1/[32(\log\beta)^2]$ 之间。已知上极限为 $1/[8(\log\beta)^2]$。
+::: {.remark #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="实际 Tribonacci 词逐长度下界的最优系数"}
+**手工推导。** 固定长度再对起点取上确界，$E(m)$ 的最优下界系数是多少？对实际 Tribonacci 词，有
+
+$$
+\begin{aligned}
+\liminf_{m\to\infty}\frac{E(m)}{(\log_\Lambda(m+2))^2}
+&=\frac12,\\
+\liminf_{m\to\infty}\frac{E(m)}{(\log(m+2))^2}
+&=\frac{1}{32(\log\beta)^2}.
+\end{aligned}
+$$
+
+对每个整数 $m\ge1$，取 $n=\min\{k\ge0:m<h_k(A)\}$。实际前缀 $\tau^{n+1}(A)$ 内有一段起于 $s$、长度为 $m$ 的区间，满足
+
+$$
+\bigl|F(W_{[s,s+m)})\bigr|\ge\frac{n(n+1)}2-7n-4.
+$$
+
+空区间给出 $E(0)=0$。
+
+令 $I(X)=\{0,\ldots,|\tau(X)|-1\}$，以 $X[i]$ 表示 $\tau(X)$ 中从零编号的第 $i$ 个字母。令 $P_i$ 为 $\tau(A)$ 前 $i$ 个字母的计数行，$h_k$ 为长度列，均按 $A,B,C$ 排列。有限计算的输入为
+
+$$
+\begin{aligned}
+(\tau(A),\tau(B),\tau(C))
+&=(\mathtt{ABACABAABACAB},\mathtt{ABACABAABAC},\mathtt{ABACABA}),\\
+h_0&=(1,1,1)^{\mathsf T},\qquad h_k=Mh_{k-1},\\
+M&=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix}.
+\end{aligned}
+$$
+
+把 $m$ 当作 $\tau^n(A)$ 中的块内偏移，逐层定位它所在的子块。所得地址为 $g_n,\ldots,g_1$，第 $k$ 层的剩余偏移 $R_k$ 满足
+
+$$
+R_n=m,\qquad R_k=P_{g_k}h_{k-1}+R_{k-1},\qquad R_0=0.
+$$
+
+由 $n$ 的最小性，$m\ge h_{n-1}(A)$，故 $g_n\in\{1,\ldots,12\}$。
+
+在第 $k$ 层记状态为 $u=(c,a,b,d,p,q)$。$c$ 是目标块的字母，$a,b$ 是左右端点块的字母，$d\in\mathbb Z^3$ 是位移行，$p,q\in\{-1,1\}$ 是两端的符号。端点的块内偏移 $t,v$ 应满足 $v-t=R_k+d h_k$。根状态取 $\tau(A)$ 中的因子 $Y=X_0\cdots X_J\in\{\mathtt A,\mathtt{CA},\mathtt{AA},\mathtt{ACA}\}$，令 $(c,a,b)=(A,X_0,X_J)$，$d$ 为 $X_0\cdots X_{J-1}$ 的负计数行。对每个 $Y$，取两种 $p$，并令 $q=-p(-1)^J$。因此把跨过的 $J$ 个块的长度加回 $v-t$，便得到 $m$。
+
+给定 $g=g_k\in I(c)$，对每个 $i\in I(a)$、$j\in I(b)$，从各自偏移中减去跳过的前缀长度，得到后继状态 $u'=(c',a',b',d',p',q')$，其中
+
+$$
+\begin{aligned}
+d'&=dM+P_g+P_i-P_j,\\
+(c',a',b')&=(c[g],a[i],b[j]),\\
+(p',q')&=\bigl(p(-1)^{i+1},q(-1)^{j+1}\bigr).
+\end{aligned}
+$$
+
+第 $1$ 层的终止条件是 $\sum_X d'_X=0$，因为第 $0$ 层的三个块内偏移均为零。
+
+对这段区间，上文的拼接公式在 $T_k=-Z_k$ 的记号下成为
+
+$$
+p\epsilon_n(-1)^t Q(s,m)
+=pT_n(t)+qT_n(v)-p\sum_{\ell=0}^{J-1}(-1)^\ell d_n(X_\ell).
+$$
+
+完整块修正项的绝对值至多为 $2n+2$。求和有零项、一项或两项，且各 $d_n(X)$ 均在 $[0,2n+2]$ 内，两项时取差。令 $\chi_i=\mathbf1_{\{4\le i\le10\}}$，则沿下标 $i$ 下降时
+
+$$
+\begin{aligned}
+T_k &=2k\chi_i+c_i+(-1)^{i+1}T_{k-1},\qquad T_0=1,\\
+(c_i)_{i=0}^{12}&=(0,0,1,1,1,1,2,2,2,1,1,1,1).
+\end{aligned}
+$$
+
+故两端在第 $k$ 层的贡献为 $2kw+pc_i+qc_j$，其中 $w=p\chi_i+q\chi_j$。有限计算给该步赋代价 $1-2w$。
+
+从八个根状态出发，对每个到达的状态 $u$ 和每个 $g\in I(c)$ 枚举上述所有 $(i,j)$。令 $D(u,g)$ 为满足终止条件的步的最小代价。记录终止步之后，只沿满足下列两项检验的后继继续枚举，直至闭合。
+
+$$
+\begin{aligned}
+\max_{1\le r\le3}\bigl(d'h_r+h_r(a')+h_r(c')\bigr)&>0,\\
+\min_{1\le r\le3}\bigl(d'h_r-h_r(b')\bigr)&<0.
+\end{aligned}
+$$
+
+这里的 $h_1,h_2,h_3$ 依次为 $(13,11,7)^{\mathsf T}$、$(149,125,81)^{\mathsf T}$、$(1705,1431,927)^{\mathsf T}$。记保留下来的转移为 $(u,g)\to u'$，重合的转移只记最小代价 $C(u,g,u')$。这两个检验只用于限制枚举范围。区间的构造依赖合法的子块下标和终止等式。
+
+所有空最小值取 $6$。在 $D(u,g)\le5$ 的项上置 $B_0(u,g)=\max\{0,D(u,g)\}$，其余项不赋值。对 $r=0,\ldots,6$ 同步更新。在 $B_r$ 已赋值的每个 $(u,g)$ 上计算
+
+$$
+\begin{aligned}
+N_r(u,g;g')
+&=\min_{\substack{u':\ (u,g)\to u'\\ (u',g')\in\operatorname{dom} B_r}}
+\bigl(C(u,g,u')+B_r(u',g')\bigr),\\
+\widetilde B_{r+1}(u,g)
+&=\max\left\{B_r(u,g),\ \max_{g'\in I(c[g])}N_r(u,g;g')\right\}.
+\end{aligned}
+$$
+
+若 $\widetilde B_{r+1}(u,g)\le5$，将其存入 $B_{r+1}$。其余项在 $B_{r+1}$ 中无值。闭合枚举得到 $948$ 个状态和 $80\,256$ 条转移。令 $H=B_7$，预算 $0,1,2,3,4,5$ 分别有 $2094,952,1068,494,619,3$ 项，共 $5230$ 项。逐项核对可得 $D(u,g)\le H(u,g)$，且每个 $g'\in I(c[g])$ 都满足 $N_7(u,g;g')\le H(u,g)$。在八个根中取最小预算，$g=0$ 无可用项，$g=1$ 的最小值为 $1$，$g=2,\ldots,12$ 的最小值均为 $0$。
+
+给定目标地址，按 $g_n$ 选取预算至多为 $1$ 的根。每当 $k>1$，按下一下标 $g_{k-1}$ 选取达到上述后继不等式的一对端点子块。到第 $1$ 层取终止步。从第 $0$ 层的两个零偏移向上逐层加回跳过的前缀长度。每对偏移都落在所选父块内，位移等式也随之逐层恢复。若 $\tau(A)=UYV$，便取 $s=|\tau^n(U)|+t$，这里 $t$ 是恢复出的第 $n$ 层左偏移。两个端点都在 $\tau^n(Y)$ 内，位移加上跨过的块长恰为 $m$。
+
+记所选路径在第 $k$ 层的预算为 $H_k$，并置 $H_0=0$。每一步满足 $2w_k-1\ge H_{k-1}-H_k$，乘以 $k$ 后求和得到
+
+$$
+\begin{aligned}
+\sum_{k=1}^n2k w_k
+&\ge\frac{n(n+1)}2-nH_n+\sum_{k=0}^{n-1}H_k\\
+&\ge\frac{n(n+1)}2-n .
+\end{aligned}
+$$
+
+两端的常数项合计最多损失 $4n$，第 $0$ 层最多损失 $2$，完整块修正最多损失 $2n+2$。这给出所述区间的电荷下界。由 $h_{n-1}(A)\le m<h_n(A)$ 得 $\log_\Lambda(m+2)=n+O(1)$，故以 $\Lambda$ 为底时下极限至少为 $1/2$。上文的偶层四分之一 $C$ 块长度 $L_r=(h_{2r}(C)-1)/4$ 满足 $E(L_r)=2r(r+1)$ 且 $\log_\Lambda(L_r+2)=2r+O(1)$，所以该下极限恰为 $1/2$。
 :::
