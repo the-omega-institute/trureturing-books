@@ -113,6 +113,29 @@ omitting the last term for $D=0$, the rates lie in $[15/8,5]$ and $\|\xi\|_\inft
 
 Scale each of the six independent coefficients as $h^{11-n}$ times a free variable, where $n$ is the starting power. At any fixed six nodes, divide the six reading differences by $h^{11}$. At $h=0$ they extend analytically to an affine map. The linear part has columns given by the six divided differences of $s^n$, for $n=3,4,5,6,7,9$, times nonzero factors. Factoring a cube at each node leaves the powers $0,1,2,3,4,6$. The remainder of $x^6$ modulo the six-node polynomial has fifth-degree coefficient $\sum_{i=1}^6 s_i$. The divided-difference matrix is therefore invertible, including at repeated nodes. The implicit function theorem gives exact agreement in six readings, and the conditional masses tend to the strictly positive starting values as $h\to0$. Seven readings give the uniform bound for sufficiently small couplings. Six readings admit exact agreement within the same class. The calculation assumes the fixed shape marginal, equal coupling magnitudes with opposite signs, and rate gaps bounded on the $h^2$ scale. The full coupling window up to $10^{-3}$, comparisons with unequal magnitudes or rate marginals, and the connection to the radial power $1920$ and continuous shape law of the physical $4^4$ lattice remain open.
 
+**Exact agreement at six shifts and finite coupling (hand derivation, `ARGUED`).** Set $h=10^{-3}$ and use the Chapter 10.2.2 shifts $b_j=(j-1/(2j))^2-2$ ($1\le j\le6$). Let $U=(0,u_1,u_2)$ and $p=3/2500$. In branch $\sigma=\pm1$, assign conditional masses $A_\sigma=(p+(\sigma-1)a_1,p+(\sigma+1)a_2)$ to the two higher slots for $T=-1$, and $B_\sigma=(w_1-2\sigma a_1,w_2-2\sigma a_2)$ for $T=2$. The zero slot completes each distribution to total mass one. The two higher rate slots have marginal masses $(2(p-a_1)+w_1,2(p+a_2)+w_2)/3$ in both branches.
+
+For $g=b_j+7/2+(1+U_i)h^2$ and $q=\sigma hT$, write $I_\ell=\int_0^\infty v^\ell e^{-gv+q\sqrt v}\,dv$. Since $g>1$ and $|q|\le0.002$, termwise integration gives $I_\ell=\sum_{n\ge0}q^n\Gamma(1+\ell+n/2)/(n!g^{1+\ell+n/2})$. Differentiation on the parameter box gives $\partial_{U_i}I_\ell=-h^2I_{\ell+1}$. Weight $I_0$ and $I_1$ by the joint probabilities to get $Z_\sigma$ and $N_\sigma$. Then $F_j=N_+Z_--N_-Z_+$ equals $Z_+Z_-(m_+-m_-)_j$.
+
+In coordinates $(u_1,u_2,w_1,w_2,a_1,a_2)$, use the following exact rational center $c$ and sup-norm radius $r=10^{-55}$.
+
+- $u_1$ = `0.549807527839276491377781256835385124849769689681779757410916667423637`
+- $u_2$ = `1.99632190795475453123838901377641289688088413009726887445057600889356`
+- $w_1$ = `0.728517568799190049029877508447299882468184647186400969061575148200175`
+- $w_2$ = `0.0513498907293029893863276347121725303576622421343926346252942951119170`
+- $a_1$ = `-1.61589970755054478280856705398094040407452591346892855896411473067809e-16`
+- $a_2$ = `4.45035300711659270242686528473792484895453249450023933451023285374396e-17`
+
+For $\ell=0,1,2$, retain $n=0,\ldots,61$. The absolute ratio between successive terms of the same parity is less than $10^{-5}$, so twice the sum of the absolute bounds for terms $62,63$ encloses the tail. The 80- and 81-term alternating arctangent sums bound $\pi$ via Machin's formula. Round square roots, interval products, and reciprocals outward on a $10^{-110}$ grid. Invert the matrix of midpoint derivatives at the center over the rationals and round each entry downward on a $10^{-80}$ grid to obtain $Y$. Exact rational comparison in the maximum row-sum norm gives
+
+$$
+\|YF(c)\|_\infty<10^{-67},\qquad
+\sup_{\|x-c\|_\infty\le r}\|I-YF'(x)\|_\infty<10^{-26},\qquad
+\|Y\|_\infty<5\cdot10^{37}.
+$$
+
+Throughout the box, $1/40<Z_\pm<3/5$, $0<u_1<u_2<1.9964$, $a_1<0<a_2$, and all twelve conditional probabilities are at least $3/2500$. The displacement at the center plus the contraction factor times the radius is less than $r$, so $x\mapsto x-YF(x)$ has a unique fixed point in the closed box. Since $YF'(c)$ is within one of the identity, $Y$ is invertible and the fixed point satisfies $F=0$. The compensated rate span is less than $1.9964h^2$, and $\beta_+^3-\beta_-^3=2h^3$. The distance from the paired coordinates to the fixed point is at most $\|YF(x)\|_\infty/(1-10^{-26})$. The partition-function bound makes this at most $2\cdot10^{37}\|m_+-m_-\|_\infty$. This bound controls the paired coordinates even though the six readings leave the signed cubic coupling undetermined.
+
 ## Six-Reading Sign Discrimination with Both Endpoint Rates Fixed {#sec-ou-appa-regge-exact-span}
 
 **Hand derivation (ARGUED).** Use the six shifts $b_j$ of Section 10.2.2, radial power $k=1$, and $\beta_\pm=\pm h$. The branches share a joint law with shape probabilities $2/3,1/3$ for $T=-1,2$. Let $U_A,U_B$ be the corresponding conditional rate variables. The compensated rate is $7/2+h^2U$, and the bare rate is larger by $h^2$. The union of the conditional supports has at most three points. Compare the restriction $U\in[0,D_*]$ with the additional requirement that both endpoints carry mass. The law can be selected anew at each $h$.

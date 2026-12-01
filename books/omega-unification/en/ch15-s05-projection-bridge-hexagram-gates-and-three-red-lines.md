@@ -196,7 +196,40 @@ Testing the $\Omega\text{-FRACTRAN}$ zero-remainder mod-$4$ gate $\mathbf{L}_a \
 | $2$ (double flip) | $24$ | $(0,0,0,0)$ | Pass, six axial poles | $0$ | $1/4$ | $10/3$ | Zero overlap with the seed |
 | $3$ (triple flip) | $8$ | $(2,2,2,2)$ | Remainder $2$, half-integral | $1/4$ | $1$ | $0$ | Continuation of the first oriented step, $Q=Q_*$ |
 
-`ARGUED` When a zero selects a gate from the table, which continuations does the seed fidelity miss? Fix a known unit quaternion seed $X$ before sampling a nontrivial zero with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Chapter 3 uses the frozen classical Riemann Hypothesis theorem [@thm-ou-ch03-imported-rh] to place these zeros at $1/2+i\gamma$ in the word law. At depth $d=1$, set $s_p=+1$ when $\cos(\gamma\log p)\ge0$ and $s_p=-1$ otherwise. The left and right trigrams have sign vectors $\mathbf v_a=(s_2,s_3,s_5)$ and $\mathbf v_b=(s_7,s_{11},s_{13})$. In the range $\log T\ge C2^d$ of the word estimate, each address has probability $(1+O(1/\log T))/64$, uniformly in the address. The zero selects the address. Given the seed and address, geometry determines the arcs and their fidelities. [Chapter 3, individual six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+**Relative readings on the two address parities (`ARGUED`).** The table divides the same gate space into two sets of $32$ addresses. What can readings on just one set of labeled addresses reveal about a fixed positive integer $n$? In the order $p=2,3,5,7,11,13$, assign the first three primes to the left trigram and the last three to the right. Encode a positive sign as $1$ and a negative sign as $0$ on both sides, writing the six bits as $x_p$. The address is then $d=\prod_p p^{x_p}\mid P$, with $P=30030$. Since $\sum_p x_p\equiv d_H(a,b)\pmod 2$, at the identity seed $q_0=1$ the even addresses pass the one-step mod-four divisibility test and the odd addresses have four strictly half-integral output coordinates. Attach the arithmetic reading $v_d(n)=F(nd)$ to each label, where $F(k)=\sigma_1(k)/k$ and $\sigma_1$ is the sum of positive divisors. Strict divisibility retains the even addresses. One can also deliberately take the arithmetic readings on the odd labels.
+
+Write $e_p=\operatorname{ord}_p(n)$ for the exponent of $p$ in $n$. By multiplicativity of the divisor sum, six ratios $r_p(e_p)$ determine all readings relative to address $1$.
+
+$$
+r_p(e)=1+\frac{p-1}{p(p^{e+1}-1)},\qquad
+\frac{v_d(n)}{v_1(n)}=\prod_{p\mid d}r_p(e_p).
+$$
+
+Since $r_p(e)$ is strictly decreasing, the full set of exact readings determines the six exponents even with an unknown common positive gain. Information about the other prime factors is absorbed into the scale. For example, the readings at backgrounds $n=17,19$ have ratio $171/170$ at every address and coincide after normalization. [Written derivation of the ratios and finite-precision criterion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306281241)
+
+Suppose a report satisfies $\log y_d=\log v_d(n)+c+\eta_d$, where $c$ is the unknown common log gain for that measurement and $|\eta_d|\le\varepsilon$. How can we compare two candidates $n,n'$? For their exponent vectors $e,e'$, put $s_p=\log(r_p(e_p)/r_p(e'_p))$, $L=\sum_p|s_p|$, $a_*=\min_p|s_p|$, and $j=\#\{p:s_p>0\}$. The range of the log differences across all addresses is $L$. On the addresses whose bit sum is $b\bmod 2$ ($b=0,1$), it is
+
+$$
+W_b=
+\begin{cases}
+L,&b\equiv j\pmod 2,\\
+L-2a_*,&b\not\equiv j\pmod 2.
+\end{cases}
+$$
+
+Indeed, the log differences are a common constant plus the subset sums of the $s_p$. The address taking all positive terms and its complement attain the maximum and minimum, respectively. Both have the same parity because there are six bits. In the other parity, flipping a bit with the smallest absolute difference gives each extremum. If a difference vanishes, that bit can be flipped at no cost. Each candidate can have its own gain. Centering minimizes the maximum absolute difference, leaving half the range. Each candidate's errors can close up to $\varepsilon$ of the difference at each address, so a common report exists exactly when $W_b\le4\varepsilon$ (use $L$ for the full set). When this holds, take the coordinatewise midpoint after centering. Thus separation for every allowed error requires $4\varepsilon<W_b$. Both $W_b$ and $\varepsilon$ are dimensionless natural-log quantities. The latter is the error budget per address and corresponds to multiplicative error factors in $[\exp(-\varepsilon),\exp(\varepsilon)]$.
+
+Suppose all exponents satisfy $0\le e_p\le E$ for a known integer $E\ge1$, and set
+
+$$
+g=\min_{p\mid P,\,0\le k<E}\log\frac{r_p(k)}{r_p(k+1)}.
+$$
+
+With just the even set, just the odd set, or all addresses, the necessary and sufficient condition for unique recovery of the six exponents for every background is the same, $4\varepsilon<g$. If two distinct exponent vectors agree in one coordinate, both ranges are $L\ge g$. If all six differ, $L-2a_*\ge4a_*\ge4g$. Changing only an adjacent exponent at the minimum gap $g$ yields a common report at equality. For $E=2$, the threshold is $\exp(4\varepsilon)<33489/33320$. The backgrounds $13$ and $169$ already admit ambiguity at equality. Thus with exact readings either parity identifies exactly the six exponents. With no common upper bound on the exponents, $r_p(e)\to1$, so any positive error budget allows ambiguity.
+
+For a comparison of individual pairs, take $\exp(4\varepsilon)=5/2$. For backgrounds $25025$ and $12$, $(\exp W_0,\exp W_1)$ is approximately $(2.675,2.332)$, and only the even set guarantees separation. For $7007$ and $90$, the corresponding values are approximately $(2.237,2.566)$, and only the odd set guarantees separation. The full set guarantees separation for both pairs, and all six exponents are at most $2$. This budget exceeds the uniform threshold for $E=2$, yet each pair still has a parity that guarantees separation. [Parity range formula and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306708557)
+
+`ARGUED` Now let a zero select a gate from the table. Which continuations does the seed fidelity miss? Fix a known unit quaternion seed $X$ before sampling a nontrivial zero with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Chapter 3 uses the frozen classical Riemann Hypothesis theorem [@thm-ou-ch03-imported-rh] to place these zeros at $1/2+i\gamma$ in the word law. At depth $d=1$, set $s_p=+1$ when $\cos(\gamma\log p)\ge0$ and $s_p=-1$ otherwise. The left and right trigrams have sign vectors $\mathbf v_a=(s_2,s_3,s_5)$ and $\mathbf v_b=(s_7,s_{11},s_{13})$. In the range $\log T\ge C2^d$ of the word estimate, each address has probability $(1+O(1/\log T))/64$, uniformly in the address. The zero selects the address. Given the seed and address, geometry determines the arcs and their fidelities. [Chapter 3, individual six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 At $X=1$, write $h=d_H(a,b)$ and $r_a=(1+\mathbf v_a)/2$. The apparatus uses the first left label $a$ to set the continuation reference $Q_*=r_a^2$. The decoder receives only the specified squared fidelities, optionally together with $a$. For each $a$, exactly $\binom{3}{h}$ right labels lie at distance $h$, giving $8,24,24,8$ addresses in the four rows. With just the seed fidelity $\kappa(1,Q)$, readings $1$ and $0$ identify $h=0$ and $h=2$ respectively. A reading of $1/4$ can mean $h=1$ or $h=3$, and only $h=3$ continues the first arc. For each $a$ the two explanations have three addresses and one address respectively. The uniform estimate makes the combined mass of the three strictly larger for all sufficiently large $T$. Thus with exact readings and equal cost per error, the optimal decoder chooses $h=1$ on this overlap. With or without the left label, the Bayes error for either four-way classification or binary continuation is exactly $\Pr_T(h=3)=1/8+O(1/\log T)$.
 
