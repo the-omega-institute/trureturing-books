@@ -69,6 +69,7 @@
   - [原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
   - [霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
+  - [极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
   - [两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
   - [谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
   - [有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
