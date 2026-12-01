@@ -300,4 +300,4 @@ $$
 
 Indeed the sum of the two fiber angles is $2\pi R^2/(1+R^2)$, and $|\delta|<1/2$ with $|\gamma|\ge1$ gives $|\alpha|<\pi$. At known height let $B=\gamma^2+1/4$ and $s=\alpha/(2\pi)$. Rationalizing the quadratic root gives $\delta=2Bs/(1+\sqrt{1-4Bs^2})$, including $s=0$. For the centered test point $\rho=1/4+2i$, the detector reads $\alpha=-8\pi/69$ and this inverse gives $\delta=-1/4$. Near the critical line, an angular error converts into a real-part error with factor $B/(2\pi)$. By the frozen critical-line theorem [@thm-ou-ch03-imported-rh], every nontrivial zero in this range has $\delta=0$, so its mirrored readings multiply to one. Comparing different heights therefore requires accounting for the height-dependent precision of this geometric calibration.
 
-[Continue with the full Cayley preparation and its Hopf readout.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-full-cayley-hopf-preparation)
+[Continue with the full Cayley preparation and its Hopf readout.](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-signed-hopf-cayley-preparation)

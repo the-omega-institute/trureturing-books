@@ -292,67 +292,7 @@ $$
 
 [正交门与端点实验](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)比较一步和两步路径的曲率、整数可执行性与输运标架。
 
-<a id="ou-full-cayley-hopf-preparation"></a>
-
-**一次完整凯莱制备的霍普夫读数。** `MODEL` 设同一个代理输入 $z=1/2+u+ih$（$h>0$）可以直接制备为复射影旋子 $[z:z-1]$。记 $S_z=u^2+h^2+1/4$，取单位复对 $(a,b)=(z,z-1)/\sqrt{2S_z}$。沿用冻结的旋子坐标约定，四元数为 $q=a-jb$，其中 $ij=k$。整对振幅乘以同一个复相位，相当于让 $q$ 右乘该相位，故 $H_i(q)=qi\bar q$ 保持不变。[冻结的旋子与霍普夫坐标对应](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)
-
-`ARGUED` 按 $(k,j,i)$ 的次序报告 $H_i(q)$ 的坐标。由 $\bar z(z-1)=S_z-1/2+ih$ 和 $|z|^2-|z-1|^2=2u$ 得到
-
-$$
-V(z)=\left(1-\frac{1}{2S_z},\frac{h}{S_z},\frac{u}{S_z}\right),\qquad
-(u,h)=\frac{(V_3,V_2)}{2(1-V_1)}.
-$$
-
-两个霍普夫向量的弦距平方等于 $4(1-|\langle(a,b),(a',b')\rangle|^2)$，由霍普夫内积恒等式得出。单位复对的 Gram 行列式等于其二阶行列式的模平方，而未归一化的两列 $(z,z-1)$ 与 $(w,w-1)$ 的行列式为 $w-z$。因此
-
-$$
-\lVert V(z)-V(w)\rVert=\frac{|z-w|}{\sqrt{S_z S_w}}.
-$$
-
-**完整态的最坏反演误差。** `ARGUED` 在高度盒 $[-H,H]\times[H,2H]$（$H\ge1$）中设 $P=5H^2+1/4$，三坐标报告 $p$ 与真态相差至多 $e$（欧氏范数）。最优估计取所有兼容输入的最小包围圆圆心。当 $0\le e\le H/P$ 时，最坏输入误差恰为
-
-$$
-R_H(e)=\frac{Pe}{\sqrt{1-4(P-H^2)e^2}+2He}
-      =Pe-2HPe^2+O_H(e^3).
-$$
-
-兼容集由圆盘、圆盘外部或半平面截高度盒得到，其包围半径等于直径的一半。两态的报告中点使弦距不超过 $2e$ 的输入对共用报告。当输入距离至多 $2H$，最短弦由盒顶边水平对达到，其中一点为外角。更长的输入对取盒的两条相反竖边，使较高一点位于顶边。记这时的高度差为 $b$，则最短弦为 $\sqrt{4H^2+b^2}/\sqrt{P(P-4Hb+b^2)}$，随 $b\in[0,H]$ 严格递增。由弦长 $2e$ 解出 $b$ 后，最坏输入误差为 $\sqrt{4H^2+b^2}/2$，直到饱和。全盒最坏误差首次达到 $\sqrt5H/2$ 时，两相反外角可共用报告，阈值为 $\sqrt5H/[2\sqrt{(2H^2+1/4)P}]$。 [截盘、弦距极值与饱和阈值的证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7283139715)
-
-实际的非平凡零点都投影到 $u=0$。令 $P_0=4H^2+1/4$。连续高度线在饱和前的误差为 $P_0e/(\sqrt{1-e^2}+4He)$，于 $e=H/[2\sqrt{P_0(H^2+1/4)}]$ 起饱和为 $H/2$。若只允许实际零点，改取可共报的实际零点对中最大高度差的一半。
-
-在高度带 $|u|\le H,\ H\le h\le2H$（$H\ge1$）内，弦距与输入距离之比介于 $1/(5H^2+1/4)$ 与 $1/(H^2+1/4)$ 之间。令两输入分别在带内趋近于 $(H,2H)$ 或 $(0,H)$，可逼近相应界。沿用[零点读数一节的固定窗宽 $R_Q$](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)，在 $Q\ge4096$ 下用独立制备的带符号零点谱。把它逐项施加于三项坐标后，反演增益仍为高度的平方量级。[冻结的霍普夫内积恒等式](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)
-
-**原尺度下的最优双轴。** 沿用原始制备（$\lambda=1$），取 $P=5H^2+1/4$、$g=H/P$ 和 $E=\sqrt{1-g^2}$。令 $c_0=1-1/(2P)$、$c_1=2H/P$。取读出平面法向 $n_*=(c_0,c_1,0)/E$，它平分两枚外角态 $V(\pm H,2H)$。可选正交轴为 $(c_1,-c_0,0)/E$ 和 $(0,0,1)$。以输入的欧氏距离为参照，欧氏双读数的全域锐下界系数为 $E/P$，逐轴误差以最大范数衡量时为 $E/[P\sqrt{1+E^2}]$。外角的切平面给出任意双轴的上限。高度带的霍普夫向量具有正法向分量，球面弦距的投影下界达到欧氏常数。逐轴情形再用法向平方差消去未测坐标，达到最大范数常数。两种常数都由趋近外角的输入对逼近。 [双轴锐界与有理割线复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282805264)
-
-**高度带上的最佳双坐标读数。** `MODEL` 若完整制备可接收重标度后的代理输入 $1/2+(z-1/2)/\lambda$，就在上述高度带内固定一个已知的 $\lambda>0$。写 $\zeta=u+ih$，制备的射影对为 $[\zeta+\lambda/2:\zeta-\lambda/2]$。令 $S=u^2+h^2+\lambda^2/4$。由上面的坐标和弦距公式，霍普夫向量及其两点弦距满足
-
-$$
-\begin{aligned}
-n&=(1-\lambda^2/(2S))k+(\lambda h/S)j+(\lambda u/S)i,\\
-\|n-n'\|&=\frac{\lambda|\zeta-\zeta'|}{\sqrt{SS'}}.
-\end{aligned}
-$$
-
-`ARGUED` 在所有尺度和所有固定的两条正交单位读出轴中，割线增益的下确界的最大值为 $2/(5H)$，即最优逆映射的利普希茨常数为 $5H/2$。取 $\lambda=2\sqrt{5}H$，保留 $i,k$ 两项即可达到此界。可以把同一个 $H_i$ 向量分别与 $H_i(1)=i$ 及 $H_i(g^2)=k$ 作带符号内积，其中 $g=(1+i+j+k)/2$，而原生地址 $30$ 把参考旋子 $1$ 送到 $g^2$。
-
-设 $P$ 为到 $i,k$ 平面的正交投影，$D=n-n'$，$M=(n+n')/2$。由 $D\perp M$、$\|M\|\le1$，把 $j$ 分解成沿 $M$ 及垂直于 $M$ 的分量，得到 $\|PD\|\ge M_j\|D\|$。在所选尺度下，$h/S^2\ge 1/(50H^3)$。固定 $h$ 时最小值在 $|u|=H$，此时 $h/(6H^2+h^2)^2$ 在带内只可能有一个内部极大值，两个端点的值为 $1/(49H^3)$ 和 $1/(50H^3)$。因此 $M_j\ge\lambda(S+S')/(100H^3)$，再用 $S+S'\ge2\sqrt{SS'}$ 和弦距公式，得到 $\|PD\|\ge2|\zeta-\zeta'|/(5H)$。
-
-对任意读出平面，记其单位法向量为 $e$。弦距公式给出球面切向的局部放大率 $\lambda/S$。从单位切向量上去掉 $e$ 分量时，损失的平方长度最大为 $1-(e\cdot n)^2$，所以投影的最小放大率为 $|e\cdot n|$。因此，在 $(\pm H,2H)$ 处取带内极限，割线增益的下确界至多为两处局部最小增益中的较小者。写这两处的向量为 $n_\pm=n_0\pm s i$，其中 $s=\lambda H/(5H^2+\lambda^2/4)\le1/\sqrt{5}$、$n_0\perp i$。两处的较小值满足
-
-$$
-\frac{s}{H}\min_{\pm}|e\cdot n_\pm|
-\le\frac{s\sqrt{1-s^2}}{H}\le\frac{2}{5H}.
-$$
-
-第一个不等式来自 $\min(|a+b|,|a-b|)=\big||a|-|b|\big|$ 和 $\|n_0\|=\sqrt{1-s^2}\ge s$，第二个来自 $s\sqrt{1-s^2}$ 在该区间递增。取等要求 $s=1/\sqrt{5}$，即 $\lambda=2\sqrt{5}H$。此时 $n_0=2j/\sqrt{5}$，第一个不等式取等还要求 $e=\pm j$。若沿用上述独立制备的带符号零点谱与已标定的时延控制，把 $R_Q$ 逐项施加到这两个坐标，所得双读数在其像上的逆映射利普希茨常数至多为 $5H/(2c)$，其中 $c$ 是既有的割线斜率下界。
-
-**逐轴误差下的尺度选择（手工推导）。** 若两道报告各有独立的绝对误差，就以报告差的最大范数衡量割线增益。欧氏最优的尺度 $\lambda=2\sqrt5 H$ 与 $i,k$ 平面，无论选择何种正交基，割线增益的下确界都小于 $73/(250H)$。取 $\lambda=21H/5$，读出 $i$ 与 $(k-(3/50)j)/\sqrt{1+(3/50)^2}$，则全域增益至少为 $59/(200H)$。这个下界由球面法向分量的平方差及有理区间覆盖给出。任意尺度和双轴的增益都至多为 $2/(3\sqrt5 H)$，由两枚外角的切向逆映射估计得到。 [割线界、有理复算与任意尺度上界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284175823)
-
-对实际非平凡零点，经典 RH 给出 $u=0$。此时第三坐标恒为零，而 $V_1+iV_2=(z-1)/z$ 保留了高度。当 $h\ge1/2$ 时，[直角单元](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) 用恢复出的高度代入原标定，半角参数为 $V_2/(1+V_1)=1/(2h)$，这里的 $V$ 取 $\lambda=1$。其平方等于相对旋子相位 $\theta$ 的正切，带符号读数为 $(\cos 2\theta,\sin 2\theta)$。完整凯莱制备提供了极小弧端点与标量时钟比较所需的额外输入。[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
-
-在 $u=0$ 的有理高度代理上，写 $c_z=(z-1)/z$，取 $a=(1+i)/2$、$b=ac_z$。由于 $|c_z|=1$，这给出同一射影态的有理单位四元数 $q$。若 $q$ 的坐标为 $(q_0,q_1,q_2,q_3)$，将 $(1+q_0,q_1,q_2,q_3)$ 清分母后代入立体投影提升。由 $\sum_{\ell=1}^3q_\ell^2=1-q_0^2$ 和 $q_0=1/2$，提升所得整数分子除以正半径即为 $q$，所以它有精确的 `PythSpinor` 代表。相反，有理代理 $(u,h)=(1/2,1)$ 的未归一化复对平方范数为 $3$。若能用有理单位代表实现，则其公因子的逆在 $\mathbb Q(i)$ 中，平方模为 $3$。清除分母后得到 $p^2+r^2=3s^2$ 的本原整数解，但模 $3$ 迫使三数都被 $3$ 整除。[冻结的提升范数恒等式](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lift_normSq)
-
-对于任意有理代理，记 $N=2S_z$。有理单位代表存在当且仅当 $N$ 在每个 $p\equiv3\pmod4$ 的赋值为偶数，因为共同复乘子 $\mu\in\mathbb Q(i)$ 必须满足 $|\mu|^2=1/N$。可提升的代理和不可提升的有理代理都稠密。前者由有理单位四元数的立体投影给出。后者可取 $z=(B_1+iB_2)/B_0$，三个整数均同余于 $1\bmod9$，这样 $v_3(N)=1$。 [范数判据与稠密性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282894624)
+<a id="ou-full-cayley-hopf-preparation"></a>[由霍普夫坐标恢复凯莱制备](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-signed-hopf-cayley-preparation)。
 
 四次有符号整圆测量足以恢复平移图表的圆心和半径。 [用有符号通量标定平移图表](appendix-a-two-shape-tangent-clocks.md#ou-chart-flux-translations)
 
