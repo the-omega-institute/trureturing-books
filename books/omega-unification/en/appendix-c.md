@@ -32,16 +32,22 @@ Expanding $\Re(\zeta'/\zeta)$ gives, for each integer $n\ge2$, the two terms $J_
 
 Retain the nearest prime power $q$ in $[x/2,2x]$. The $j$th closest remaining prime power lies at least $j/2$ from $x$. Here $|\log(x/n)|\ge|x-n|/(2x)$ and $(x/n)^\sigma\le4$, for a total of at most $32x\log(2x)(1+\log(2x+1))$. Since $|(x/q)^\sigma-1|\le8|\log(x/q)|$, replacing the retained coefficient by $-\Lambda(q)/(2\pi)$ adds at most $16\log(2x)$ to the error. Combining the estimates with $x^\sigma\le ex$ gives the sharp-cutoff bound. The uniform formula with a big-O remainder appears in (1.6) of the cited paper. The numerical constant above comes from the estimates in this section. [Ford, Soundararajan and Zaharescu, p. 4, (1.6)](https://arxiv.org/pdf/0805.2745#page=4)
 
-**A prime-power reading from two clicks at a shared phase.** Fix a window width $h>0$ and draw a signed zero ordinate with probability proportional to its multiplicity times $G_h(\gamma)=2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. An active record shares $V_t=(1-\cos(t\gamma))/2$ between its trials. Other records use $V=0$. The active fraction $\eta_h(t)>0$ may be unknown. Conditional on the state, redraw the co-mounted gate and click independently at each trial. The direct and broken routes have conditional probabilities $a\pm bV$, with $a=5/9,b=2/9$. For the count $K$ in two trials, put $q_1=\mathbb E[K]/2$ and $q_2=\Pr(K=2)$. When $q_1\ne a$, either route gives
-$
+**A prime-power reading from two clicks at a shared phase.** Fix a window width $h>0$. Choose whether a record is active, with probability $\eta_h(t)>0$ that may vary with the width and clock reading. Conditional on activity, draw a nontrivial zero ordinate from both signs with probability proportional to its analytic multiplicity times $G_h(\gamma)=2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. An active record shares $V_t=(1-\cos(t\gamma))/2$ between its trials. Other records use $V=0$. The active fraction may be unknown. Expectations of $V_t$ below use this conditional distribution. Use the same route throughout each experiment. Conditional on the shared state, draw the co-mounted gate independently for each trial and draw a fresh Bernoulli outcome using its click probability. The direct and broken routes have conditional probabilities $a\pm bV$, with $a=5/9,b=2/9$. For the count $K$ in two trials, put $q_1=\mathbb E[K]/2$ and $q_2=\Pr(K=2)$. When $q_1\ne a$, either route gives
+
+$$
 S_h(t)=\frac{q_2-2a q_1+a^2}{b|q_1-a|}=\frac{\mathbb E V_t^2}{\mathbb E V_t}.
-$
+$$
+
 The numerator is $b^2\eta_h(t)\mathbb E V_t^2$ and the denominator is $b^2\eta_h(t)\mathbb E V_t$. For example, equal active weights on $1/4,3/4$ give $(5/16)/(1/2)=5/8$ at every positive active fraction. [Conditional click probabilities on the two routes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
 
-`ARGUED` Write $\Delta_h(t)=\sum_\gamma G_h(\gamma)(1-\cos(t\gamma))$. The double-angle identity gives $S_h=1-\Delta_h(2t)/(4\Delta_h(t))$. Under classical RH, partial summation applied to the Landau sum above and the zero count gives, for fixed $h$ and $C_0=1-\gamma_{\rm E}-\log(2\pi)$,
-$
+`ARGUED` Write $\Delta_h(t)=\sum_\gamma G_h(\gamma)(1-\cos(t\gamma))$. The double-angle identity gives $S_h=1-\Delta_h(2t)/(4\Delta_h(t))$. Under [classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), partial summation applied to the Landau sum above and the zero count gives, for fixed $h$ and $C_0=1-\gamma_{\rm E}-\log(2\pi)$,
+
+$$
 \Delta_h(t)=t\cosh h\,(\log(1/t)+C_0)+t e^{-h/2}\Lambda(e^h)+O_h(t^2\log^3(2/t)).
-$
+$$
+
+To bound the remainder, put $g_t(y)=(1-\cos(ty))/(1+y^2)$. After subtracting the continuous main terms, the positive zero count and the cosine-weighted count at fixed $e^h$ have cumulative errors $O(\log(2+y))$ and $O_h(\log^2(2+y))$, respectively. On $1\le y\le1/t$ one has $|g_t^\prime(y)|\ll t^2/y$, and above $1/t$ one has $|g_t^\prime(y)|\ll t/y^2+1/y^3$. Integrating these bounds against the cumulative errors gives $O_h(t^2\log^3(2/t))$ in total. Replacing the denominator by $y^2$ in the smooth integrals and extending them to zero costs $O_h(t^2)$. With $u=ty$, the integral of $(1-\cos u)/u^2$ is $\pi/2$ and its integral weighted by $\log u$ is $(1-\gamma_{\rm E})\pi/2$. [Fixed-frequency Landau formula](https://doi.org/10.1007/BF02418819)
+
 Set $W_h(t)=\log2/(2S_h(t)-1)$. Substitution gives $W_h(t)=\log(1/t)+C_0+e^{-h/2}\Lambda(e^h)/\cosh h+o(1)$. Read two fixed widths $h,k$ at the same clock scale tending to zero. The limit of $W_h-W_k$ is the difference between their prime-power coefficients, even when their active fractions vary independently. A reference at $e^k=6$ has $\Lambda(6)=0$. With separate clocks satisfying $t_h/t_k\to c>0$, the limit acquires an additive $-\log c$. Here $q_1,q_2$ are population probabilities. An experiment must resolve the nonzero offset $|q_1-a|$. The local gain from an error in $S_h$ to an error in $W_h$ is $2\log2/(2S_h-1)^2$, asymptotic to $2\log^2(1/t)/\log2$ as $t\downarrow0$. [Landau asymptotics, a prime-side numerical check, and the error gain](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292490325)
 
 <a id="ou-overlapping-prime-power-windows"></a>
