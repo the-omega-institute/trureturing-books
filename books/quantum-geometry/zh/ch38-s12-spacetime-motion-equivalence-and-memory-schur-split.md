@@ -285,6 +285,35 @@ $$
 
 设每项锐角读数可独立承受至多 $\eta$ 的绝对误差。仅凭观测差分类的充要条件为 $4\eta<g$。保持等价时观测差至多为 $2\eta$，其余作用则至少给出 $g-2\eta$，在取等点两个可达区间接触。若观察者保留两项观测且已知规定的读数对，锐条件为 $2\eta<d$。以规定读数对和一个最近的不保持输出为中心的两个闭测量盒，恰在各自半径达到上确界范数间距的一半时相交。这些界对应所给制备对与有限原生作用集。
 
+### 有限有理重叠测验的线性稳定性 {#sec-ch38-12-memory-native-overlap-stability}
+
+**有限投影模型（`MODEL`）。** 对任意实正交作用 $H$，记 $N=H^*MH$，并以 $P$ 投影到单门不动平面。记 $\delta=\|H^*PH-P\|$。把有理基 $e_1=1$、$e_2=i+j+k$、$e_3=i-j$、$e_4=i+j-2k$ 如前输运到该单门。共同相似尺度在所有比较中消去，平方长度 $w_i$ 可取 $1,3,2,6$。采用以下 29 对原始锐角读数相等的输入。
+
+- 对每个 $i<j$，在 $t=1,2$ 时比较 $e_i+t e_j$ 与 $e_i-t e_j$。
+- 对每个 $i<j$ 与 $\ell\notin\{i,j\}$，比较 $e_i+e_j+e_\ell$ 与 $e_i-e_j+e_\ell$。
+- 在每个平面内分别以 $e_i$ 比较 $e_j$ 和 $e_i+e_j$。
+- 比较输运后的有向读数为 $2/5$ 与 $-2/5$ 的一对 $v_+,v_-$。
+
+设 $\varepsilon$ 为应用 $H$ 后在这些输入对上最大的锐角读数差，则
+
+$$
+\varepsilon\le3\delta,\qquad \delta\le1000\varepsilon.
+$$
+
+当 $\varepsilon\le10^{-3}$ 时，反演界可收紧为 $\delta\le(400/3)\varepsilon$。第一条不等式来自每项读数至多变化 $\|N-M\|=(3/2)\delta$。
+
+为证反演界，记 $A_i=\langle e_i,Ne_i\rangle$ 与 $B_{ij}=\langle e_i,Ne_j\rangle$。变号比较及 $||u+v|-|u-v||=2\min(|u|,|v|)$ 给出
+
+$$
+\min(|A_i+t^2A_j|,\ 2t|B_{ij}|)\le\tfrac12\varepsilon(w_i+t^2w_j),\qquad t=1,2.
+$$
+
+若 $|B_{ij}|>(15/4)\varepsilon$，由两个 $t$ 得 $|A_i|,|A_j|\le13\varepsilon$。因 $\sum_i A_i/w_i=1$，在所述小误差下有另一指标 $\ell$ 满足 $A_\ell\ge1/4$。同样的对比较迫使通向此指标的两项非对角元绝对值均至多为 $(15/4)\varepsilon$。在三项比较中，共同项至少为 $1/4-(67/2)\varepsilon>9\varepsilon$，故 $2|B_{ij}+B_{j\ell}|\le9\varepsilon$。于是每项 $|B_{ij}|$ 至多为 $(33/4)\varepsilon$。
+
+同平面两项比较使归一化对角值 $C_i=A_i/w_i$、$C_j=A_j/w_j$ 相差至多 $75\varepsilon$。若同号，第一项比较已给 $\varepsilon$ 的上界。若异号，写 $C_j=-C_i+\Delta$、$|\Delta|\le\varepsilon$。由不等长度权和非对角界，$e_i+e_j$ 的有向值绝对值至多为 $(5/7)|C_i|+(37/4)\varepsilon$。第二项比较给出 $|C_i|$ 至多 $36\varepsilon$、$|C_j|$ 至多 $37\varepsilon$。因而由正交归一基中的行和界，$N$ 距一个分块标量矩阵至多 $100\varepsilon$。特征值扰动再使此块矩阵距 $M$ 或 $\tfrac12 I-M$ 至多 $100\varepsilon$。若为交换情形，有向碰撞对留下至少 $4/5-400\varepsilon$ 的锐角读数差，大于 $\varepsilon$。故 $\|N-M\|\le200\varepsilon$。更大 $\varepsilon$ 时用 $\delta\le1$。
+
+这些常数给出线性反演指数。将一条线转入正交补便可产生任意小的正 $\delta$，仍满足 $\varepsilon\le3\delta$，所以该指数为锐。
+
 ## 38.12.3 破解闵可夫斯基负号之谜：正定勾股移项求余与记忆分类切面旋转 {#sec-ch38-12-3}
 
 这套记忆舒尔补分类机制，一举解开了现代物理学最令人费解的形式谜团之一：**为什么欧氏几何与希尔伯特内积空间的毕达哥拉斯定理全是加号 `+`，而爱因斯坦—闵可夫斯基时空度规 $d\tau^2 = dt^2 - dx^2$（自然单位制 $c = 1$）里却冒出一个减号 `-`？**

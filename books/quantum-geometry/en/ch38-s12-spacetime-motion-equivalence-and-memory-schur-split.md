@@ -285,6 +285,35 @@ Direct exact multiplication of all $64\times288$ letter and signed action combin
 
 If each acute readout admits an independent absolute error of at most $\eta$, classification from the measured difference alone is possible exactly when $4\eta<g$. A preserved pair gives a measured difference of at most $2\eta$, while a nonpreserving action gives at least $g-2\eta$. Their attainable intervals touch at equality. If the observer retains both measurements and knows the prescribed pair, the sharp condition is $2\eta<d$. The two closed measurement boxes, centered on the prescribed pair and a closest nonpreserving output, meet exactly at half their sup-norm separation. These bounds use the stated prepared pair and the finite native action set.
 
+### Linear stability of a finite rational overlap test {#sec-ch38-12-memory-native-overlap-stability}
+
+**Finite projection model (`MODEL`).** For an arbitrary real orthogonal action $H$, write $N=H^*MH$ and let $P$ project onto the fixed plane of the letter. Put $\delta=\|H^*PH-P\|$. Transport the rational bases $e_1=1$, $e_2=i+j+k$, $e_3=i-j$, $e_4=i+j-2k$ to the letter as above. A common similarity scale cancels from all comparisons, so their squared lengths $w_i$ may be taken as $1,3,2,6$. Use the following 29 pairs of inputs with equal original acute readings.
+
+- For each $i<j$, compare $e_i+t e_j$ with $e_i-t e_j$ at $t=1,2$.
+- For each $i<j$ and $\ell\notin\{i,j\}$, compare $e_i+e_j+e_\ell$ with $e_i-e_j+e_\ell$.
+- Within each plane compare $e_i$ with $e_j$ and with $e_i+e_j$.
+- Compare the transported signed-collision pair $v_+,v_-$ at overlaps $2/5$ and $-2/5$.
+
+Let $\varepsilon$ be the largest difference of acute readings after $H$ on these pairs. Then
+
+$$
+\varepsilon\le3\delta,\qquad \delta\le1000\varepsilon.
+$$
+
+The inverse estimate improves to $\delta\le(400/3)\varepsilon$ when $\varepsilon\le10^{-3}$. For the first inequality each readout changes by at most $\|N-M\|=(3/2)\delta$.
+
+For the inverse estimate put $A_i=\langle e_i,Ne_i\rangle$ and $B_{ij}=\langle e_i,Ne_j\rangle$. The sign comparisons and $||u+v|-|u-v||=2\min(|u|,|v|)$ imply
+
+$$
+\min(|A_i+t^2A_j|,\ 2t|B_{ij}|)\le\tfrac12\varepsilon(w_i+t^2w_j),\qquad t=1,2.
+$$
+
+If $|B_{ij}|>(15/4)\varepsilon$, the two values of $t$ imply $|A_i|,|A_j|\le13\varepsilon$. Since $\sum_i A_i/w_i=1$, some complementary index $\ell$ has $A_\ell\ge1/4$ at the stated small error. The same pair tests force the two cross entries to this index to have magnitudes at most $(15/4)\varepsilon$. In the triple comparison the shared term is at least $1/4-(67/2)\varepsilon>9\varepsilon$, so $2|B_{ij}+B_{j\ell}|\le9\varepsilon$. This bounds every $|B_{ij}|$ by $(33/4)\varepsilon$.
+
+The two within-plane comparisons force each pair of normalized diagonals $C_i=A_i/w_i$, $C_j=A_j/w_j$ to differ by at most $75\varepsilon$. If their signs agree, the first comparison already gives a bound of $\varepsilon$. If their signs oppose, write $C_j=-C_i+\Delta$ with $|\Delta|\le\varepsilon$. The signed value at $e_i+e_j$ has magnitude at most $(5/7)|C_i|+(37/4)\varepsilon$, using the unequal length weights and the off-diagonal bound. The second comparison bounds $|C_i|$ by $36\varepsilon$ and $|C_j|$ by $37\varepsilon$. Thus $N$ is within $100\varepsilon$ of a block-scalar matrix, by the row sum bound in the orthonormalized basis. Eigenvalue perturbation places this block matrix within $100\varepsilon$ of $M$ or of $\tfrac12 I-M$. The signed-collision pair would retain a discrepancy of at least $4/5-400\varepsilon$ in the swapped case, which exceeds $\varepsilon$. Consequently $\|N-M\|\le200\varepsilon$. For larger $\varepsilon$ use $\delta\le1$.
+
+The constants give a linear inverse exponent. That exponent is sharp since rotating a line into the complementary plane gives arbitrarily small positive $\delta$ and still satisfies $\varepsilon\le3\delta$.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
