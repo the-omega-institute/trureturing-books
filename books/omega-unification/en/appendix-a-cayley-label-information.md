@@ -166,9 +166,84 @@ $$
 $$
 For example, the limiting probability of at least one normalized record exceeding $1/4$ is $1-e^{-a/2}$. The prelimit exceedance count is binomial, and its mean tends to $\nu((1/4,1])=a/2$ since the threshold preimages have zero limiting measure. For $\lambda=1$, $\eta=1/2$, the chapter’s normalization $2Z=2+\gamma_{\rm E}-\log(4\pi)$ puts this probability in $(0.96811,0.96812)$ by interval evaluation. The tail diverges as $y\downarrow0$ and is integrable in $y$ at zero, giving infinitely many jumps with an almost surely finite sum. The $k$th cumulant is $k\int_0^1 y^{k-1}\nu((y,1])\,dy$. With the substitution $v=\sqrt y$, the first three are $a\pi/8,\,5a\pi/64,\,63a\pi/1024$. The first two are the limiting mean and variance of $S_h$ by the same endpoint bounds applied to $f$ and $f^2$. The positive third cumulant distinguishes this law from a Gaussian at critical sampling.
 
+### How high must the detector reach to retain the order signal? {#ou-native-order-moving-band}
+
+`MODEL` Keep the centered Poisson preparation of width $\eta$ and normalizer $Z$ from the [critical record experiment](#ou-native-order-critical-levy). At scale $h$ the ideal normalized loss is $Y=\sin^4(h\Gamma/2)$. A detector with height limit $H$ can report zero on rejected draws, giving a mean per attempt $M_H=\mathbb E[Y\mathbf1_{|\Gamma|\le H}]$. Its mean per accepted draw is $M_H/P_H$, with $P_H=\Pr(|\Gamma|\le H)$. Write $M_\infty=\mathbb EY\sim\eta h\log(1/h)/(8Z)$.
+
+`ARGUED` Let $H\to\infty$ with $hH\to b\in[0,\infty]$. Since $P_H\to1$, both reporting rules retain the same limiting fraction of the mean,
+$$
+\frac{M_H}{M_\infty}\longrightarrow R(b)=\frac8\pi\int_0^b\frac{\sin^4(x/2)}{x^2}\,dx .
+$$
+This follows by truncating the rescaled paired-zero measure at $b$. For finite positive $b$ the limiting measure has no atom there, and the endpoint estimates above apply also for $b=0,\infty$. The critical sum at $Nh\log(1/h)\to\lambda$ likewise has the preceding Laplace exponent with integration restricted to $0<x<b$ under either rule, counting $N$ independent attempts or $N$ independent accepted draws, respectively. The single-harmonic clock of Chapter 3 gives $K(b)=(2/\pi)\int_0^b(1-\cos x)x^{-2}dx$. The commutator reads the fourth power of a sine, so $R(b)=2K(b)-K(2b)$. [Single-harmonic cutoff calculation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+The fraction increases strictly from zero to one because the integrand is positive except at isolated points. Near zero $R(b)\sim b^3/(6\pi)$. At large $b$ the constant harmonic of $\sin^4(x/2)$ is $3/8$, and integration by parts of the two oscillating harmonics gives $1-R(b)=3/(\pi b)+O(b^{-2})$. For any specified fraction $0<p<1$, the smallest height retaining at least $pM_\infty$ per attempt therefore satisfies $hH_p\to R^{-1}(p)$. Indeed any two fixed scaled heights straddling that inverse bracket the first crossing for all sufficiently small $h$. The first crossing per accepted draw has the same limit even though its finite-$h$ mean need not increase with $H$. Bounded accepted heights give $O(h^4)$. From any purported earlier crossing with $hH\le R^{-1}(p)-d$, $d>0$, and $H\to\infty$, one could extract a converging scaled height whose limiting fraction is strictly below $p$.
+
+`CERT` Sine-integral evaluation and interval bisection at $192$ bits enclose $R^{-1}(1/2)$ in $(2.64819298,2.64819300)$ and $R^{-1}(0.9)$ in $(9.57514842,9.57514845)$.
+
+At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
+$$
+M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
+$$
+The logarithm here depends on the detector height. When $hH\to\infty$ the loss per attempted draw satisfies $M_\infty-M_H\sim 3\eta\log H/(8\pi ZH)$. For this estimate the constant harmonic multiplies the Poisson tail mass $\sim\eta\log H/(\pi ZH)$. Each oscillatory tail at frequency $h$ or $2h$ contributes $O(\log H/(hH^2))$ in the smooth density. The zero-count discrepancy adds $O(\log H/H^2+h\log H/H)$ by partial summation. These errors are $o(\log H/H)$. The conditional mean has the same leading loss since $M_H(P_H^{-1}-1)=o(\log H/H)$.
+
+### What does it cost to apply a zero-ordinate gain in a fixed loop time? {#ou-corner-quadratic-control}
+
+In the [common-ordinate comparison](#ou-native-spectral-order-deficit), prepare the signed ordinate $\Gamma$ before the serial run $AB,BA$. The native loops set the two signed axes and give each of the four steps a slot of duration $4\tau$. The actuator `MODEL` prescribes the endpoint rotation about each axis by $h\Gamma$ modulo $2\pi$, where $h=g\alpha$. The four slots occupy $16\tau$. The model charges the time integral of squared angular speed in these slots. Preparation and frame readout have separate costs. We use the rotation metric in which distance to the identity equals the principal angle.
+
+`ARGUED` Write $\delta(x)=\operatorname{dist}(x,2\pi\mathbb Z)$. Cauchy–Schwarz bounds the cost of a loop below by $\delta(h\Gamma)^2/(4\tau)$. A constant-speed shortest rotation attains the bound, so the minimum total cost per comparison is $Q=\delta(h\Gamma)^2/\tau$. Define $W$ as the scalar part of the relative commutator formed from two quaternion lifts of the prescribed endpoint rotations, using the same lift of each rotation in both orders. Central signs then cancel. To realize this readout with continuous actuator paths, use the same shortest signed rotation in both occurrences of each loop, including a common choice at a half-turn. Adding a full turn to just one occurrence reverses the sign of the measured relative lift. An actuator required to execute the unwrapped angle has infinite mean quadratic cost under the full Poisson law, since $\mathbb E\Gamma^2$ diverges.
+
+The frozen RH result places the zeros on the critical line. The Poisson law specifies their sampling weights. For fixed width $\eta$, use the normalizer $Z$ of the signed zero law and put $C=\eta/(2Z)$. The [scaled zero counts](#ou-native-order-critical-levy) give the limiting density $\eta/(\pi Z x^2)$ for $h|\Gamma|$ after division of its law by $h\log(1/h)$. This limit applies to the function $\delta(x)^2$, which is bounded by $\pi^2$ and at most $x^2$ near zero. Indeed the zero count gives $\mathbb E[\Gamma^2\mathbf1_{|\Gamma|\le H}]=O(H\log(2+H))$. Thus the contribution from $h|\Gamma|\le d$ after normalization has limiting upper bound $O(d)$, and that from $h|\Gamma|\ge M$ is $O(1/M)$. Folding the integral into intervals of length $2\pi$ gives
+$$
+\int_0^\infty\frac{\delta(x)^2}{x^2}\,dx
+=\int_0^\pi\frac{\theta^2}{4\sin^2(\theta/2)}\,d\theta=2\pi\log2.
+$$
+The first equality sums the reciprocal squares at $\theta+2\pi j$ over integer $j$. Integration by parts in the second uses $\int_0^\pi\log\sin(\theta/2)\,d\theta=-\pi\log2$.
+
+It follows that $\mathbb EQ\sim4C(\log2)(h/\tau)\log(1/h)$. The [mean order loss](#ou-native-order-sampling-time) obeys $\mathbb E(1-W)\sim(C/2)u h\log(1/h)$ with $u=1-a^4$. Their ratio gives
+$$
+\frac{\mathbb E(1-W)}{u\tau\,\mathbb EQ}\longrightarrow\frac1{8\log2}.
+$$
+For fixed positive gain the mean cost diverges logarithmically as the arcs shrink. If the apparatus may instead choose $g(t)>0$ with $h\to0$ and $\limsup\mathbb EQ\le P$, its limiting upper bound for $\mathbb E(1-W)/(u\tau)$ is $P/(8\log2)$. For $P>0$ this value is attained asymptotically by taking $g(t)\sim PK/[4C(\log2)\log(1/\alpha)]$, since $\tau/\alpha\to K$. Here $P$ bounds the expected integrated cost of one comparison. Dividing that cost by its duration would give a rate budget.
+
+### How does recording the lift at each step change the cost? {#ou-corner-signed-actuator}
+
+`MODEL` Keep the prescribed $SO(3)$ rotation on every loop, the duration $4\tau$ of each loop and the integral of squared angular speed from the [actuator experiment](#ou-corner-quadratic-control). Use the angular metric on $SU(2)$ in which the lift of a rotation through $x$ along a fixed axis has period $4\pi$. Denote the programmed lifts of the two rotations by $A$ and $B$, with angles $x,y$. The same two lifts are used in both orders. Changing a loop's winding can multiply its programmed lift by a central sign. Write $r=\operatorname{dist}(x,4\pi\mathbb Z)$, $s=\operatorname{dist}(y,4\pi\mathbb Z)$, and $d(z)=\min(z,2\pi-z)$ for $0\le z\le2\pi$.
+
+`ARGUED` There are three ways to specify the signed readings. When only the relative commutator is fixed, the two signs may be chosen separately. When the signed products $AB$ and $BA$ are both fixed, any sign change must be made on both factors since either product acquires the product of the two signs. Recording the signed intermediate endpoint in each order fixes each factor individually. By constant-speed shortest lifts the respective minimum costs for all four loops are
+$$
+Q_{\rm rel}=\frac{d(r)^2+d(s)^2}{2\tau},\qquad
+Q_{\rm end}=\frac{\min\{r^2+s^2,(2\pi-r)^2+(2\pi-s)^2\}}{2\tau},
+\qquad Q_{\rm step}=\frac{r^2+s^2}{2\tau}.
+$$
+The joint flip saves cost exactly when $r+s>2\pi$. At $(r,s)=(\pi/2,3\pi/2)$, fixing the two signed products costs $5\pi^2/(4\tau)$, while the commutator costs $\pi^2/(4\tau)$. If $r=s$, the two optima agree for every record.
+
+For equal gains $x=y=h\Gamma$, write $C=\eta/(2Z)$ as above. The distance to $4\pi\mathbb Z$ is twice the distance of $x/2$ to $2\pi\mathbb Z$. Scaling the preceding folded integral gives $\int_0^\infty \operatorname{dist}(x,4\pi\mathbb Z)^2\,dx/x^2=4\pi\log2$. With $h\downarrow0$ the mean cost is consequently asymptotic to $8C(\log2)(h/\tau)\log(1/h)$ for stepwise signed readings, twice the cost for the two signed products.
+
+If the gains are $h\Gamma_1,h\Gamma_2$ with independent draws from the same centered law, the two signed products instead require the full stepwise leading cost. To see this, the scaled saving $2\tau(Q_{\rm step}-Q_{\rm end})$ equals $4\pi(r+s-2\pi)_+$. The positive part is at most $\min(r,s)$ and vanishes unless $r\ge\pi$ or $s\ge\pi$. Here $\Pr(r\ge\pi)=O(h\log(1/h))$ by the Poisson tail, while $\mathbb Er\to0$ by bounded convergence. Independence bounds the expected positive part by $2\Pr(r\ge\pi)\mathbb Er=o(h\log(1/h))$. Thus the phase information retained by the apparatus and the coupling of its gains both affect its leading control cost.
+
+### Can a sweep of the actuator speed recover the zero heights? {#ou-corner-speed-cap-scan}
+
+`MODEL` In the [four-slot comparison](#ou-corner-quadratic-control), fix the gain $g>0$ and write $h=g\alpha$. Consider an actuator that follows a shortest rotation toward the requested orientation. It stops on reaching that orientation or on using the maximum angle allowed in the slot, whichever comes first. Set that maximum angle to $hH<\pi$, with $H>0$ adjustable. The speed limit is $hH/(4\tau)$ and tends to $gH/(4K)$ at fixed $H$ as the arc shrinks. The four slots take $16\tau$. Compare both orders in one calibrated reference frame. Vary $H$ between settings, holding $h$, the geometry and the sampling weights fixed. All prepared ordinates contribute, including the ones whose requested rotation exceeds the limit. Use the same signed representative of each rotation in both orders, choosing ties consistently.
+
+`ARGUED` Use [the classical critical-line result](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) to locate the zeros. Let $X=|\Gamma|$ in the full centered Poisson preparation and $F_h=\operatorname{dist}(h\Gamma,2\pi\mathbb Z)/h$. Each of the four steps now uses the principal angle $h\min(F_h,H)$. For the signed scalar $W_c$ read from the two consistently lifted products and the geometric factor $u=1-a^4$, the exact mean curve is
+$$
+L_h(H)=\frac{8\,\mathbb E(1-W_c)}{u h^4}
+=\mathbb E k_h(\min(F_h,H)),\qquad k_h(x)=\frac{16}{h^4}\sin^4(hx/2).
+$$
+Writing this mean as $\int_0^H k'_h(x)\Pr(F_h>x)\,dx$ gives its two slopes. The right derivative divided by $k'_h(H)$ is $\Pr(F_h>H)$, and the left gives $\Pr(F_h\ge H)$. Here $k'_h(H)=32\sin^3(hH/2)\cos(hH/2)/h^3$ is positive. Thus a finite-scale scan resolves the magnitudes folded modulo a full turn.
+
+For every fixed ordinate, $F_h=X$ once $hX<\pi$. The integrand in the expectation is bounded by $H^4$. Taking $h\downarrow0$ therefore gives
+$$
+L(H)=\mathbb E\min(X,H)^4=4\int_0^H x^3\Pr(X>x)\,dx,\qquad
+\Pr(X=H)=\frac{L'_-(H)-L'_+(H)}{4H^3}.
+$$
+The jump between the one-sided slopes of the ideal mean curve recovers the paired probability at each height. For known Poisson width $\eta$ and normalizer $Z$, a positive zero of multiplicity $m$ has paired mass $2m\eta/[Z(\eta^2+H^2)]$. Below the first positive zero the curve already grows as $H^4$ and its two slopes agree. The scan retains the magnitude of the ordinate. Pairing erases its sign.
+
+The [positive zero count](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) also controls the finite-scale ambiguity. Fix $H_0>0$ and take $hH_0<\pi$. For $0<H\le H_0$, a height $X>H$ counted as $F_h\le H$ lies within $H_0$ of some $2\pi j/h$ with integer $j\ge1$. Each interval has $O_{H_0}(\log(2+j/h))$ zeros counted with multiplicity, by subtracting the counting formula at its ends. Each paired Poisson weight per occurrence is $O(h^2/j^2)$. Summing over $j$ bounds the probability of this ambiguity by $O_{H_0}(h^2\log(1/h))$, uniformly in the scan range. The same estimate holds with strict and weak inequalities interchanged. It bounds the error in each slope after division by $k'_h(H)$, relative to the corresponding tail of $X$. These formulas concern the ensemble mean. Estimating one-sided slopes from finitely many noisy readings asks for an additional statistical model.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
-`MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
+`MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. The mean lift deficit has geometric coefficient $u/2$, where $u=1-a^4>0$. Divide by $u/2$ to obtain the normalized reading. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
 
 `ARGUED` With both scales independently variable over all positive values, these observations determine the joint law of $(|\Gamma_1|,|\Gamma_2|)$. Indeed $1-D_1(h)-D_2(k)+B(h,k)=\mathbb E[\cos(h\Gamma_1)\cos(k\Gamma_2)]$. By even reflection and continuity this gives the characteristic function on the whole plane of the pair obtained by multiplying the two magnitudes by independent fair signs. Uniqueness of characteristic functions then recovers the law of the magnitudes by taking absolute values. Conversely, every such scan is a function of this magnitude law. Even with centered signed marginals, one fair sign shared across the two coordinates and two opposite fair signs give identical scans on the same positive magnitude pair.
 

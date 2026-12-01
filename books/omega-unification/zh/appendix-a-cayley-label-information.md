@@ -166,9 +166,84 @@ $$
 $$
 例如，至少有一次归一化读数超过 $1/4$ 的概率趋于 $1-e^{-a/2}$。取极限前的超限次数服从二项分布，由于阈值的原像有零极限测度，其均值趋于 $\nu((1/4,1])=a/2$。取 $\lambda=1$、$\eta=1/2$，用本书的归一化式 $2Z=2+\gamma_{\rm E}-\log(4\pi)$ 作区间计算，这个概率落在 $(0.96811,0.96812)$。该强度尾在 $y\downarrow0$ 时发散，但在零附近对 $y$ 可积，所以跳跃有无穷多次，跳幅总和几乎必然有限。第 $k$ 阶累积量为 $k\int_0^1 y^{k-1}\nu((y,1])\,dy$。代入 $v=\sqrt y$ 得前三项 $a\pi/8,\,5a\pi/64,\,63a\pi/1024$。对 $f$ 和 $f^2$ 使用同一组端点估计，可知前两项也是 $S_h$ 的均值和方差的极限。第三阶累积量严格为正，故临界记录数下得到非高斯律。
 
+### 零点高度截止到哪里才能保留换序信号？ {#ou-native-order-moving-band}
+
+`MODEL` 沿用[临界记录实验](#ou-native-order-critical-levy)中半宽为 $\eta$、归一化常数为 $Z$ 的中心泊松配备。尺度 $h$ 上的理想归一化亏损为 $Y=\sin^4(h\Gamma/2)$。高度上限为 $H$ 的仪器若将拒收的记录记为零，每次尝试的均值是 $M_H=\mathbb E[Y\mathbf1_{|\Gamma|\le H}]$。若只统计接收的记录，每次接收的均值是 $M_H/P_H$，其中 $P_H=\Pr(|\Gamma|\le H)$。记 $M_\infty=\mathbb EY\sim\eta h\log(1/h)/(8Z)$。
+
+`ARGUED` 令 $H\to\infty$ 且 $hH\to b\in[0,\infty]$。由于 $P_H\to1$，两种统计方式保留的均值比例有相同极限，
+$$
+\frac{M_H}{M_\infty}\longrightarrow R(b)=\frac8\pi\int_0^b\frac{\sin^4(x/2)}{x^2}\,dx .
+$$
+在 $b$ 处截断缩放后的配对零点测度即可得到此式。对于有限正 $b$，极限测度在该处没有原子，上节的端点估计也涵盖 $b=0,\infty$。同理，当 $Nh\log(1/h)\to\lambda$ 时，将上节拉普拉斯指数中的积分限为 $0<x<b$，即得到临界总和的极限。两种统计方式下，$N$ 分别计独立尝试或独立接收的记录。第三章的单谐波时钟给出 $K(b)=(2/\pi)\int_0^b(1-\cos x)x^{-2}dx$。换序回路读出正弦的四次方，故 $R(b)=2K(b)-K(2b)$。[单谐波截止公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+被积函数除孤立点外处处为正，故保留比例从零严格增加到一。在零附近 $R(b)\sim b^3/(6\pi)$。当 $b$ 增大时，$\sin^4(x/2)$ 的常数谐波为 $3/8$，余下两个振荡谐波经分部积分给出 $1-R(b)=3/(\pi b)+O(b^{-2})$。任给 $0<p<1$，要使每次尝试的均值至少达到 $pM_\infty$，最低高度 $H_p$ 满足 $hH_p\to R^{-1}(p)$。事实上，在该反函数值两侧各取一个固定缩放高度，当 $h$ 充分小时便将首次达标位置夹在其中。按接收计的首次达标高度也有这个极限，尽管在有限 $h$ 时条件均值未必随 $H$ 单调增加。有界接收高度只给出 $O(h^4)$。若存在更早的达标序列且 $hH\le R^{-1}(p)-d$、$d>0$、$H\to\infty$，则可取其缩放高度收敛的子列，而按上式该子列的极限比例严格小于 $p$。
+
+`CERT` 用正弦积分和 $192$ 位区间二分法，$R^{-1}(1/2)$ 落在 $(2.64819298,2.64819300)$ 内，$R^{-1}(0.9)$ 落在 $(9.57514842,9.57514845)$ 内。
+
+在两个极端尺度还可沿变化的窗口估计实际信号。当 $hH\to0$ 时，$Y$ 的四次首项在高度 $H$ 以内一致有效。对正零点计数分部求和得 $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$，从而
+$$
+M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
+$$
+这里的对数由仪器的高度上限决定。当 $hH\to\infty$ 时，按尝试计的信号损失满足 $M_\infty-M_H\sim3\eta\log H/(8\pi ZH)$。此处常数谐波乘以渐近为 $\eta\log H/(\pi ZH)$ 的泊松尾部质量。光滑密度下在频率 $h$ 或 $2h$ 处的每个振荡尾部均为 $O(\log H/(hH^2))$。对零点计数余项作分部求和，另得误差 $O(\log H/H^2+h\log H/H)$。这些误差均为 $o(\log H/H)$。又因 $M_H(P_H^{-1}-1)=o(\log H/H)$，条件均值的损失也具有同一首项。
+
+### 在给定回路用时内施加零点增益，需要多少转动代价？ {#ou-corner-quadratic-control}
+
+在[共用零点纵坐标的换序比较](#ou-native-spectral-order-deficit)中，先制备有符号纵坐标 $\Gamma$，再串行走完 $AB,BA$。原生回路确定两条有向轴，并为四步各提供 $4\tau$ 的时段。执行器 `MODEL` 指定每步末态为绕相应轴转过 $h\Gamma$（模 $2\pi$），其中 $h=g\alpha$。四步共用时 $16\tau$，代价取这四段内角速度模长的平方对时间的积分。制备和标架读出的代价另计。旋转度量取为到单位元的距离等于主转角。
+
+`ARGUED` 记 $\delta(x)=\operatorname{dist}(x,2\pi\mathbb Z)$。由柯西–施瓦茨不等式，单回路的代价至少为 $\delta(h\Gamma)^2/(4\tau)$。以恒定角速度走最短转动就能达到下界，故每次比较的最小总代价为 $Q=\delta(h\Gamma)^2/\tau$。为两个给定的末态转动各选四元数提升，两种顺序中沿用同一选择，令 $W$ 为相对交换子的标量部。此时中心符号相消。若从执行器的连续路径读取提升，每个回路两次出现时均取同一最短有符号转角，恰好半周时也取同一方向。只给其中一次增加一整圈，就会使测得的相对提升变号。若执行器必须走完包含全部整圈的转角，则完整泊松分布下的平均二次代价无穷，因为 $\mathbb E\Gamma^2$ 发散。
+
+冻结的 RH 结论把零点定位在临界线上，泊松分布给出抽取它们的权重。固定宽度 $\eta$，以 $Z$ 表示有符号零点分布的归一化常数，置 $C=\eta/(2Z)$。由[缩放后的零点计数](#ou-native-order-critical-levy)，$h|\Gamma|$ 的分布除以 $h\log(1/h)$ 后，在正半轴内的极限密度为 $\eta/(\pi Z x^2)$。此极限可用于 $\delta(x)^2$。该函数处处至多为 $\pi^2$，在零点附近至多为 $x^2$。零点计数给出 $\mathbb E[\Gamma^2\mathbf1_{|\Gamma|\le H}]=O(H\log(2+H))$，故归一化后 $h|\Gamma|\le d$ 一段的贡献上极限为 $O(d)$，$h|\Gamma|\ge M$ 一段的贡献上极限为 $O(1/M)$。把积分按长度 $2\pi$ 的区间折叠，得到
+$$
+\int_0^\infty\frac{\delta(x)^2}{x^2}\,dx
+=\int_0^\pi\frac{\theta^2}{4\sin^2(\theta/2)}\,d\theta=2\pi\log2.
+$$
+第一步对所有整数 $j$ 求 $\theta+2\pi j$ 的平方倒数之和。第二步作分部积分并用 $\int_0^\pi\log\sin(\theta/2)\,d\theta=-\pi\log2$。
+
+于是 $\mathbb EQ\sim4C(\log2)(h/\tau)\log(1/h)$。[平均换序亏损](#ou-native-order-sampling-time)满足 $\mathbb E(1-W)\sim(C/2)u h\log(1/h)$，其中 $u=1-a^4$。取比值得
+$$
+\frac{\mathbb E(1-W)}{u\tau\,\mathbb EQ}\longrightarrow\frac1{8\log2}.
+$$
+固定正增益时，弧缩小会使平均代价按对数发散。若允许仪器选择 $g(t)>0$，使 $h\to0$ 且 $\limsup\mathbb EQ\le P$，则 $\mathbb E(1-W)/(u\tau)$ 的上极限至多为 $P/(8\log2)$。当 $P>0$，取 $g(t)\sim PK/[4C(\log2)\log(1/\alpha)]$ 即可渐近达到此值，因为 $\tau/\alpha\to K$。这里的 $P$ 约束每次比较的期望积分代价。再除以比较用时，才得到单位时间的预算。
+
+### 逐步记录提升会怎样改变执行代价？ {#ou-corner-signed-actuator}
+
+`MODEL` 沿用[执行器实验](#ou-corner-quadratic-control)对每个回路指定的 $SO(3)$ 旋转、每回路 $4\tau$ 的用时及角速率平方积分。在 $SU(2)$ 上取角度度量，沿固定轴转过 $x$ 角的提升以 $4\pi$ 为周期。把两次旋转按程序设定的提升记为 $A,B$，对应转角 $x,y$。在两种次序中复用同一对提升。改变绕圈数可以给某个回路的指定提升乘以中心符号。记 $r=\operatorname{dist}(x,4\pi\mathbb Z)$、$s=\operatorname{dist}(y,4\pi\mathbb Z)$，并令 $d(z)=\min(z,2\pi-z)$，$0\le z\le2\pi$。
+
+`ARGUED` 可对有符号读数作三种规定。只固定相对交换子时，两路的符号可以各自选择。同时固定有符号乘积 $AB,BA$ 时，若要变号，两个因子必须一起变号，因为每个乘积都要乘上这两个符号之积。在两个次序中均记录有符号的中间端点，则每个因子的提升都被固定。按恒定速率走最短提升，四个回路合计的最小代价依次为
+$$
+Q_{\rm rel}=\frac{d(r)^2+d(s)^2}{2\tau},\qquad
+Q_{\rm end}=\frac{\min\{r^2+s^2,(2\pi-r)^2+(2\pi-s)^2\}}{2\tau},
+\qquad Q_{\rm step}=\frac{r^2+s^2}{2\tau}.
+$$
+两个因子一起变号可以节省代价当且仅当 $r+s>2\pi$。在 $(r,s)=(\pi/2,3\pi/2)$ 时，固定两个有符号乘积的代价为 $5\pi^2/(4\tau)$，只固定交换子的代价为 $\pi^2/(4\tau)$。若 $r=s$，这两项最优代价在每条记录上都相等。
+
+等增益 $x=y=h\Gamma$ 时，沿用上文的 $C=\eta/(2Z)$。到 $4\pi\mathbb Z$ 的距离等于 $x/2$ 到 $2\pi\mathbb Z$ 的距离的两倍。缩放前一节的折叠积分得 $\int_0^\infty\operatorname{dist}(x,4\pi\mathbb Z)^2\,dx/x^2=4\pi\log2$。当 $h\downarrow0$ 时，逐步指定符号的平均代价因此渐近于 $8C(\log2)(h/\tau)\log(1/h)$，是指定两个有符号乘积时代价的两倍。
+
+若两路增益为 $h\Gamma_1,h\Gamma_2$，其中两纵坐标从相同中心分布独立抽取，则指定两个有符号乘积的代价已具有逐步指定符号的整个首项。事实上，缩放后的节省量 $2\tau(Q_{\rm step}-Q_{\rm end})$ 等于 $4\pi(r+s-2\pi)_+$。这里正部至多为 $\min(r,s)$，且只在 $r\ge\pi$ 或 $s\ge\pi$ 时才可能非零。由泊松尾估计，$\Pr(r\ge\pi)=O(h\log(1/h))$，而有界收敛给出 $\mathbb Er\to0$。由独立性，该正部的期望至多为 $2\Pr(r\ge\pi)\mathbb Er=o(h\log(1/h))$。因此，仪器保留的相位信息和两路增益的耦合都会影响控制代价的首项。
+
+### 扫描执行器的限速，能还原哪些零点高度？ {#ou-corner-speed-cap-scan}
+
+`MODEL` 在[四个时段的换序比较](#ou-corner-quadratic-control)中固定增益 $g>0$，记 $h=g\alpha$。设执行器沿最短转动趋向指定姿态。抵达该姿态，或已用完限速与时段长度所允许的转角，就停下。取最大转角为可调的 $hH<\pi$，其中 $H>0$。限速为 $hH/(4\tau)$，固定 $H$ 而缩小圆弧时趋于 $gH/(4K)$。四段共用时 $16\tau$，两种顺序都对照同一校准标架读取。扫描时在不同设置之间改变 $H$，固定 $h$、几何参数及抽样权重。所有制备的纵坐标都参与平均，包括所需转角超过上限的记录。在两种顺序中，对同一个转动沿用同一有符号代表，恰好半周时也沿用同一选择。
+
+`ARGUED` 由[经典临界线结论](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)定位零点。在完整的中心泊松制备下令 $X=|\Gamma|$，并置 $F_h=\operatorname{dist}(h\Gamma,2\pi\mathbb Z)/h$。四步各自的实际主转角均为 $h\min(F_h,H)$。由采用一致提升的两个乘积读出交换子的有符号标量 $W_c$，几何因子为 $u=1-a^4$，则平均读数满足
+$$
+L_h(H)=\frac{8\,\mathbb E(1-W_c)}{u h^4}
+=\mathbb E k_h(\min(F_h,H)),\qquad k_h(x)=\frac{16}{h^4}\sin^4(hx/2).
+$$
+将此期望写成 $\int_0^H k'_h(x)\Pr(F_h>x)\,dx$ 即可读出两侧斜率。右导数除以 $k'_h(H)$ 得 $\Pr(F_h>H)$，左导数同除得 $\Pr(F_h\ge H)$。这里 $k'_h(H)=32\sin^3(hH/2)\cos(hH/2)/h^3$ 为正。因此在有限尺度上，扫描得到的是按整圈折叠后的纵坐标大小。
+
+对每个固定纵坐标，一旦 $hX<\pi$ 就有 $F_h=X$。期望中的被积函数处处至多为 $H^4$，故可令 $h\downarrow0$ 得到
+$$
+L(H)=\mathbb E\min(X,H)^4=4\int_0^H x^3\Pr(X>x)\,dx,\qquad
+\Pr(X=H)=\frac{L'_-(H)-L'_+(H)}{4H^3}.
+$$
+理想平均曲线的左右斜率之差给出每个高度的配对概率。若泊松宽度 $\eta$ 和归一化常数 $Z$ 已知，正纵坐标 $H$ 处重数为 $m$ 的零点具有配对质量 $2m\eta/[Z(\eta^2+H^2)]$。在第一个正纵坐标以下，曲线已按 $H^4$ 增长，两侧斜率相等。扫描保留纵坐标的大小，配对使其符号无法区分。
+
+[正纵坐标的计数公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)还给出有限尺度的混叠误差。固定 $H_0>0$，取 $hH_0<\pi$。在 $0<H\le H_0$ 上，若 $X>H$ 却有 $F_h\le H$，则 $X$ 与某个 $2\pi j/h$ 相距至多 $H_0$，其中整数 $j\ge1$。在区间两端对计数公式取差，得每个区间内的零点数连同重数为 $O_{H_0}(\log(2+j/h))$。每一重的泊松配对权重为 $O(h^2/j^2)$。对 $j$ 求和，得整个扫描范围内混叠概率一致为 $O_{H_0}(h^2\log(1/h))$。互换严格与非严格不等号，同一估计仍成立。因此，将两侧斜率各自除以 $k'_h(H)$ 后，与 $X$ 相应尾概率的偏差都满足这个界。以上公式描述总体均值。若从有限次有噪声的观测估计左右导数，还需指定统计模型。
+
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 
-`MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
+`MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。平均提升亏量的几何系数为 $u/2$，其中 $u=1-a^4>0$。将实测亏量除以 $u/2$ 后，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
 
 `ARGUED` 当两路尺度能在所有正值上独立变化时，这些观测唯一确定 $(|\Gamma_1|,|\Gamma_2|)$ 的联合分布。实际上 $1-D_1(h)-D_2(k)+B(h,k)=\mathbb E[\cos(h\Gamma_1)\cos(k\Gamma_2)]$。作偶延拓并用连续性，就得到两路幅值各自乘以独立公平符号后在整个平面上的特征函数。由特征函数的唯一性，再取绝对值即可恢复幅值的联合律。反之，全部读数仅依赖于该联合律。即便单通道的有符号边际分布已知且对称，在同一对正幅值上，两路共用一个公平符号或始终取相反的公平符号，仍给出完全相同的扫描结果。
 
