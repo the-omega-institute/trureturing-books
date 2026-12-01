@@ -97,6 +97,7 @@
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
     - [G.12.1 Equal-Time Tip Corners and Joint Readouts](appendix-a-tip-joint-clock-and-transport.md)
     - [G.12.2 Endpoint-Axis Classes and Trace Noise](appendix-a-endpoint-axis-and-trace-noise.md)
+    - [G.12.3 Waist Design Bounds and Transport Corrections](appendix-a-waist-design-corrections.md)
 - [Appendix H Discrete Regge Gravity Stability, Four-Graviton Vertices, and Transfer-Spectrum Reflection Positivity](appendix-h.md)
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
     - [The squared-edge inner product and the transverse traceless residue](appendix-h-regge-edge-norm.md)
