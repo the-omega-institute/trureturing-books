@@ -332,6 +332,41 @@ Since every fixed $z_i<m^2$, a fixed $B>0$ bounds the largest discrepancy by $Bh
 
 In the smooth route model $\mu=\beta+AP$, both bounds concern the plateau law $P$. Subtract the known background contribution $\int K_i\,d\beta$ from each raw reading $v_i\tau(v_i)$ and divide by the total plateau arclength $A$. For each lower-bound pair, both profiles visit every $\lambda_j$ with the same transitions, remaining background and total plateau length. Their individual plateau lengths follow $P_+$ and $P_-$. For unrestricted rate laws observed over a whole subcritical window of positive width, the optimal error has reciprocal-logarithmic order. [Error bound for a continuous speed window](#ou-clairaut-speed-log-stability)
 
+### How much of the order along a route can a fixed number of arrival readings resolve? {#ou-clairaut-finite-budget-order}
+
+`ARGUED` A constant-speed sweep gives the arclength spent in any given range of clock rates. To locate those rates in the prescribed static metric $g=-c^2n^2dt^2+g_B$, repeat the journey along a route labeled by arclength $s\in[0,L]$, setting the carried clock to zero at each departure.
+Fix a closed interval $J\subset(0,L)$ of length $B>0$ in the smooth band where the two tracks are disjoint. The route profile $N(s)=n(\Gamma(s))$ satisfies $0<m\le N\le M$, $m<M$ and $\operatorname{Lip}(N)\le K$ for $K>0$, with known background value $m$ outside $J$.
+Choose $q\ge1$ slownesses $p_j=dt/ds>1/(cm)$ in advance, independently of $N$, with the same coordinate duration $\int_0^L p_j\,ds=T$. Each run gives the exact arrival reading $\tau_N(p)=\int_0^L F(N(s),p(s))\,ds$, where $F(n,p)=\sqrt{n^2p^2-c^{-2}}$. [Speed control along a route in G.10](appendix-a-arc-body-transport.md#ou-clairaut-ordered-lapse)
+
+**Identical readings with peaks at different positions.** Divide $J$ into $q+1$ cells of width $\ell=B/(q+1)$ with centers $s_i$. Fix a smooth bump $\beta$ supported in $[-1/8,1/8]$ with $0\le\beta\le1$ and $\beta(0)=1$. Write $D=\|\beta'\|_\infty$. For $x\in\partial[-1,1]^{q+1}$ set
+
+$$
+A=\min\{M-m,K\ell/D\},\qquad
+N_x(s)=m+A\sum_{i=1}^{q+1}\beta\!\left((s-s_i)/\ell-x_i/4\right).
+$$
+
+Each peak translates within its cell, staying at least $\ell/8$ from either edge. Thus $N_x$ is smooth with absolute arclength slope at most $AD/\ell\le K$. Translation preserves the arclength distribution of rates in each cell, so every admissible constant speed gives the same reading for all $x$.
+Write $Y(x)=(\tau_{N_x}(p_j))_{j=1}^q$. Each integrand is continuous in $x$ and bounded by the integrable function $Mp_j$, so $Y$ is continuous. Radial projection identifies the cube boundary with $S^q$ and preserves antipodes. By the Borsuk–Ulam theorem, every continuous map $S^q\to\mathbb R^q$ agrees at some pair of antipodes. Hence $Y(x)=Y(-x)$ for some $x$. [K. Borsuk, *Drei Sätze über die n-dimensionale euklidische Sphäre* (1933), pp. 177–190](https://doi.org/10.4064/fm-20-1-177-190)
+
+For this $x$, some $|x_i|=1$. At $s_i-\ell/4$ and $s_i+\ell/4$ one profile takes the values $m,m+A$ and the other takes them in reverse order. Thus $\|N_x-N_{-x}\|_{\infty,J}=A$. Even with all constant-speed readings supplied, the triangle inequality gives uniform error at least $A/2$ on one of the two profiles for any estimate from the common data.
+To realize the pair in one smooth static field, use the shared arclength coordinate $s(u)$ in the band of G.10. Multiply $N_x-m$ and $N_{-x}-m$ by the respective smooth angular cutoffs and add both to the background $m$. The cutoffs have disjoint supports and each equals one on its own track.
+
+**Locating the rates with the same clock.** For $q\ge3$, divide $J$ into $k=\lfloor(q-1)/2\rfloor$ cells of width $\ell'=B/k$ with midpoints $z_i$. Make one baseline run at $p_0=T/L$ and two runs per cell at $p_0\pm d_i$. Take $r=\ell'/2$ and set $d_i(s)=\kappa r\psi((s-z_i)/r)$, where $\psi$ is smooth and compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$.
+The zero mean gives the same coordinate arrival $T$ for all $1+2k\le q$ runs. Fix $p_*\in(1/(cm),p_0)$ and a longitudinal coordinate acceleration cap $a_{\max}>0$. Choose $\kappa>0$ with $\kappa B\|\psi\|_\infty/2\le p_0-p_*$ and $\kappa\|\psi'\|_\infty\le a_{\max}p_*^3$. Then all slownesses lie in $[p_*,2p_0-p_*]$ and $|dv/dt|=|p'|/p^3\le a_{\max}$. The same $p_*,\kappa,\psi$ work at every budget.
+
+Let $\Delta_i=2\tau_N(p_0)-\tau_N(p_0+d_i)-\tau_N(p_0-d_i)$ and $I_i=[z_i-r,z_i+r]$. Replacing the actual lapse on $I_i$ by a constant $n$ gives a calibration $H_i(n)$ computable in advance. Two applications of the fundamental theorem of calculus in the slowness variable give the exact identities
+
+$$
+\begin{aligned}
+W_i(n,s)&=d_i(s)^2\int_{-1}^{1}(1-|t|)\,[-F_{pp}(n,p_0+t d_i(s))]\,dt,\\
+H_i(n)&=\int_{I_i}W_i(n,s)\,ds,\qquad \Delta_i=\int_{I_i}W_i(N(s),s)\,ds .
+\end{aligned}
+$$
+
+Here $-F_{pp}(n,p)=c^{-2}/[n(p^2-c^{-2}/n^2)^{3/2}]$ is positive and its denominator increases strictly with $n$. Indeed $\partial_n(-F_{pp})=-c^{-2}n(n^2p^2+2c^{-2})/(n^2p^2-c^{-2})^{5/2}$ has a strictly negative maximum on the compact timelike range. The triangular weight is nonnegative and $d_i$ is nonzero on an open interval, so $H_i$ is continuous and strictly decreasing. Thus $H_i(\max_{I_i}N)\le\Delta_i\le H_i(\min_{I_i}N)$, and $H_i^{-1}(\Delta_i)$ lies within the cell's actual lapse range.
+
+At each $s\in J$ take $\widehat N(s)$ to be the estimate at the nearest midpoint. Every point in that cell is within $\ell'$ of $s$, giving $\|\widehat N-N\|_{\infty,J}\le\min\{M-m,KB/k\}$. Together with the $A/2$ lower bound, this gives optimal worst-case uniform error $\Theta(\min\{M-m,KB/q\})$ for $q\ge3$ predetermined exact readings, with comparison constants independent of $q$.
+
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 
 [Actual right joins and their endpoint normal clock](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)

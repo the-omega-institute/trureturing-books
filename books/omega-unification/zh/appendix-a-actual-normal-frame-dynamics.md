@@ -334,6 +334,41 @@ $$
 
 在光滑路线模型 $\mu=\beta+AP$ 中，上述两界针对平台分布 $P$。应从每个原始读数 $v_i\tau(v_i)$ 扣除已知背景 $\int K_i\,d\beta$，再除以平台总弧长 $A$。对下界中的每一对，令两条剖面依次经过全部 $\lambda_j$，共用相同的过渡段、其余背景和平台总弧长，平台长度分别按 $P_+$ 与 $P_-$ 分配。若允许任意钟速分布，并测量有正宽度的整个亚临界速度窗，前文得到的最优误差阶为对数的倒数。[连续速度窗的误差界](#ou-clairaut-speed-log-stability)
 
+### 固定次数的终点读钟能分辨多细的沿途次序？ {#ou-clairaut-finite-budget-order}
+
+`ARGUED` 常速扫描给出钟速落在任一指定范围内的总弧长。在给定的静态度规 $g=-c^2n^2dt^2+g_B$ 中，若还要确定这些钟速出现在哪里，就沿标有弧长 $s\in[0,L]$ 的路线反复走，每次出发时把随行钟调零。
+在两条路线轨迹分离的光滑带内固定闭区间 $J\subset(0,L)$，长度为 $B>0$。沿线剖面 $N(s)=n(\Gamma(s))$ 满足 $0<m\le N\le M$、$m<M$、$\operatorname{Lip}(N)\le K$，其中 $K>0$，在 $J$ 外取已知背景值 $m$。
+预先选定与 $N$ 无关的 $q\ge1$ 个慢度 $p_j=dt/ds>1/(cm)$，使各次坐标历时同为 $\int_0^L p_j\,ds=T$。每次在终点精确读取固有时 $\tau_N(p)=\int_0^L F(N(s),p(s))\,ds$，其中 $F(n,p)=\sqrt{n^2p^2-c^{-2}}$。[G.10 的沿途调速实验](appendix-a-arc-body-transport.md#ou-clairaut-ordered-lapse)
+
+**读数相同而峰位不同。** 把 $J$ 等分成 $q+1$ 格，格宽 $\ell=B/(q+1)$，中点为 $s_i$。固定光滑函数 $\beta$，支撑在 $[-1/8,1/8]$ 内，满足 $0\le\beta\le1$、$\beta(0)=1$，记 $D=\|\beta'\|_\infty$。对于 $x\in\partial[-1,1]^{q+1}$，令
+
+$$
+A=\min\{M-m,K\ell/D\},\qquad
+N_x(s)=m+A\sum_{i=1}^{q+1}\beta\!\left((s-s_i)/\ell-x_i/4\right).
+$$
+
+每个峰只在本格内平移，离格边至少还有 $\ell/8$。因此 $N_x$ 光滑，沿弧长的斜率绝对值至多为 $AD/\ell\le K$。平移保持每格的钟速弧长分布，故所有 $x$ 在每个容许常速下给出相同的读数。
+令 $Y(x)=(\tau_{N_x}(p_j))_{j=1}^q$。被积函数随 $x$ 连续，且以可积的 $Mp_j$ 为上界，所以 $Y$ 连续。径向投影给出立方体边界到 $S^q$ 的同胚，把对径点映成对径点。由 Borsuk–Ulam 定理，连续映射 $S^q\to\mathbb R^q$ 在某对对径点取值相等，故存在 $x$ 使 $Y(x)=Y(-x)$。[K. Borsuk，*Drei Sätze über die n-dimensionale euklidische Sphäre*（1933），第 177–190 页](https://doi.org/10.4064/fm-20-1-177-190)
+
+该 $x$ 至少有一个坐标满足 $|x_i|=1$。在 $s_i-\ell/4$ 和 $s_i+\ell/4$ 两处，一条剖面依次取 $m,m+A$，另一条次序相反，故 $\|N_x-N_{-x}\|_{\infty,J}=A$。由三角不等式，即使附上全部常速扫描读数，同一个估计在其中一条剖面上的一致误差也至少为 $A/2$。
+在带内用 G.10 的共同坐标 $s(u)$，分别将 $N_x-m$、$N_{-x}-m$ 乘以两条轨迹各自的光滑角向截断函数，再加回背景 $m$。两截断函数支撑不交，在各自轨迹上等于一，所得同一光滑静态场便在两路上实现这对剖面。
+
+**用同一只钟定位。** 给定 $q\ge3$，把 $J$ 等分成 $k=\lfloor(q-1)/2\rfloor$ 格，格宽 $\ell'=B/k$，中点为 $z_i$。用 $p_0=T/L$ 作一次基准测量，再以 $p_0\pm d_i$ 在每格各测两次。取 $r=\ell'/2$，令 $d_i(s)=\kappa r\psi((s-z_i)/r)$，其中 $\psi$ 光滑，支撑紧含于 $(-1,1)$，满足 $\int\psi=0$、$\int\psi^2=1$。
+零均值使这 $1+2k\le q$ 次测量都在坐标时刻 $T$ 抵达。固定 $p_*\in(1/(cm),p_0)$ 和纵向坐标加速度上限 $a_{\max}>0$。取 $\kappa>0$ 使 $\kappa B\|\psi\|_\infty/2\le p_0-p_*$ 且 $\kappa\|\psi'\|_\infty\le a_{\max}p_*^3$，则所有慢度均落在 $[p_*,2p_0-p_*]$，且 $|dv/dt|=|p'|/p^3\le a_{\max}$。同一组 $p_*,\kappa,\psi$ 对所有预算通用。
+
+记 $\Delta_i=2\tau_N(p_0)-\tau_N(p_0+d_i)-\tau_N(p_0-d_i)$，$I_i=[z_i-r,z_i+r]$。在 $I_i$ 内用常数 $n$ 代替真实钟速，得到可预先计算的标定读数 $H_i(n)$。对慢度变量连用两次微积分基本定理，得到精确公式
+
+$$
+\begin{aligned}
+W_i(n,s)&=d_i(s)^2\int_{-1}^{1}(1-|t|)\,[-F_{pp}(n,p_0+t d_i(s))]\,dt,\\
+H_i(n)&=\int_{I_i}W_i(n,s)\,ds,\qquad \Delta_i=\int_{I_i}W_i(N(s),s)\,ds .
+\end{aligned}
+$$
+
+这里 $-F_{pp}(n,p)=c^{-2}/[n(p^2-c^{-2}/n^2)^{3/2}]$ 为正，分母随 $n$ 严格递增。事实上，导数 $\partial_n(-F_{pp})=-c^{-2}n(n^2p^2+2c^{-2})/(n^2p^2-c^{-2})^{5/2}$ 在上述紧致类时范围内的最大值严格小于零。三角权重非负，且 $d_i$ 在一个开区间上非零，故 $H_i$ 连续且严格递减。于是 $H_i(\max_{I_i}N)\le\Delta_i\le H_i(\min_{I_i}N)$，反演值 $H_i^{-1}(\Delta_i)$ 落在该格的钟速范围内。
+
+在每个 $s\in J$ 取最近中点的反演值作为 $\widehat N(s)$。从 $s$ 到该格内任一点的距离至多为 $\ell'$，故 $\|\widehat N-N\|_{\infty,J}\le\min\{M-m,KB/k\}$。结合 $A/2$ 的下界，$q\ge3$ 次预定的精确读数所能达到的最优最坏情形一致误差为 $\Theta(\min\{M-m,KB/q\})$，比较常数与 $q$ 无关。
+
 ## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
 
 [实际直角接合与端点法线钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
