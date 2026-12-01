@@ -790,6 +790,19 @@ Uniqueness of the Fourier transform on $L^1$ recovers $h\phi$ almost everywhere.
 
 Concatenating paths offers another way to extend the observed frequency range. Traverse route $2$ serially $n$ times, holding the same $J$ throughout each trial. For this single concatenated path subtract two from the mean energy and multiply by $2\pi N(T)/T$. The accumulated phase selects the prime power $2^{2n}$, with coefficient $b_{2n}=2\log2/2^n$. Its frequency weight is $b_{2n}/(4n)$ on $|\omega|<2n$. All positive integers $n$ together recover the full characteristic function. The cost is explicit. Dividing the reconstructed Fourier density by the weight multiplies its error inside the band by $4n/b_{2n}$. This factor uses frequency-domain error. Measurement errors in the detuning curve require their own propagation.
 
+<a id="ou-native-route-correlation-prime-clock"></a>
+
+**Can two matching marginal peak measurements tell whether the routes share a timing fluctuation?** `MODEL` Use center $u=\log2$ in the [scale-jitter experiment](#ou-native-jitter-prime-clock). Give routes $2,3$ separate log-scale shifts $J_2/T,J_3/T$, where the two $J_i$ are jointly Gaussian, centered, independent of the ordinate, and have the same known standard deviation $s>0$. Denote their correlation by $\rho$. The mean energy on each separate route depends only on its marginal distribution. Pair the same positive ordinate in both paths of the same trial. Count ordinates with analytic multiplicity and multiply the raw mean cosine of the phase difference by $-4\pi N(T)/T$ to obtain
+$$
+K_T=-\frac{4\pi}{T}\sum_{0<\gamma\le T}\mathbb E\cos\!\left(\gamma\left[u+(3J_3-2J_2)/T\right]\right).
+$$
+
+`ARGUED` The central phase selects the prime $2$, and the random combination has variance $(13-12\rho)s^2$. Partial summation of the [central zero sum](#ou-native-echo-landau-prime-clock) in the height variable, with $b=2\log2/\sqrt2$, gives
+$$
+K(\rho)=\lim_{T\to\infty}K_T=b\int_0^1 e^{-(13-12\rho)s^2t^2/2}\,dt .
+$$
+For $\rho\in[-1,1]$ the derivative satisfies $K'(\rho)\ge 6b s^2\int_0^1 t^2 e^{-25s^2t^2/2}\,dt=m_s>0$. One cross reading therefore recovers the correlation in this joint Gaussian model. With total error at most $\epsilon$, clipping to the range and inverting gives correlation error at most $\epsilon/m_s$. For example, at $s=1$ the perfectly anticorrelated, independent and perfectly correlated preparations give limiting readings $0.245714,0.340638,0.838733$, respectively. Each individual route has the same jitter distribution in all three preparations. When calibrating with the limiting curve, include trial-averaging error, ordinate error and finite-height bias in $\epsilon$. If $s$ is unknown, the cross term only gives $(13-12\rho)s^2$. A single-route peak at the known resonance can calibrate $s$, with its uncertainty propagated into the inference. For a general joint law the cross term depends on the characteristic function of $3J_3-2J_2$.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
