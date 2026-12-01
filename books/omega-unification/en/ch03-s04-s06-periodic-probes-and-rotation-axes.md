@@ -349,6 +349,18 @@ At $u=1.78,1.79,1.80$ the full spectrum gives signs $+,-,+$. Checking successive
 
 For $1\le N\le7680$ the consecutive zeros and three weighted sums were enclosed at $120$ bits. For example, at $N=512$ the three excesses lie in $(0.02779,0.02780)$, $(-0.06706,-0.06705)$ and $(0.00414,0.00415)$. A tail estimate covers all larger prefixes. Put $\tau_N=1-B_N/Z$, where $Z=1+(\gamma_{\rm E}-\log(4\pi))/2$. If $T_N$ denotes the excess for the normalized omitted spectrum, then $A=(1-\tau_N)A_N+\tau_N T_N$, where $-2\le T_N\le4$. At $N=7680$ the tail is less than $0.00713$ and decreases thereafter. The lower bounds $0.07530,0.05358$ at the two positive full-spectrum samples exceed $4\tau_N$, and the middle upper bound $-0.01435$ lies below $-2\tau_N$. These inequalities force the three finite-spectrum signs. Each finite cosine sum is analytic. The three samples detect the two agreements even in a preparation that is smooth through the direct $\log7$ crossing.
 
+`ARGUED` Near the first agreement at $w_*$, how tightly does observing additivity constrain the two leg lengths? Allow the common gain to vary with the preparation. Put $a=D''(u_*)$ and $b=D'(w_*)$. Both delays lie strictly between prime-power locations, where $D$ is analytic, and $a,b>0$. For a leg delay $q$ near $u_*$ set
+$$
+X(q)=\operatorname{sgn}(q-u_*)\sqrt{2\{D(q)-D(u_*)\}/a},\qquad X(u_*)=0.
+$$
+Taylor expansion gives $X'(u_*)=1$ and hence a local inverse. Fix a direct delay $w$ just above $w_*$. In these coordinates exact spectral agreement is the circle $X(u)^2+X(v)^2=2[D(w)-D(w_*)]/a$. Nearby triples satisfy $\max(u,v)<w<\sqrt{u^2+v^2}$. Choosing $g^2=u^2v^2/[2(u^2+v^2-w^2)]$ realizes the corresponding acute right corner. Along these agreeing preparations as $w\downarrow w_*$,
+$$
+\frac{(u-u_*)^2+(v-u_*)^2}{w-w_*}\longrightarrow \frac{2b}{a}.
+$$
+Substitution of the delay enclosures into the finite prime sum gives $0.33786<2b/a<0.33787$. The allowable departure of the leg delays from the common minimizing delay therefore scales as $\sqrt{w-w_*}$.
+
+Suppose the direct delay is set exactly to $w_*$ and both leg delays lie in the central interval above where $D''>40$. Each leg loss exceeds the minimum by at least $20(q-u_*)^2$. If the three loss readings each have absolute error at most $\epsilon$ and their measured discrepancy vanishes, then $(u-u_*)^2+(v-u_*)^2\le3\epsilon/20$. The direct delay setting is known independently of the three noisy loss readings.
+
 ## 3.4.1.1.6.3 Which choice of axes gives the largest loss on an inverse pair? {#periodic-ou-axis-cusp-maximum}
 
 `MODEL` Place the two oriented unit axes at a common origin. The closer their tips, the closer the composition of a forward and a reverse turn through the same angle comes to the identity. Draw $X,Y$ independently from a probability law $\mu$ on the sphere. Keep one arithmetic spin for the pair and let $B_\mu$ be the mean terminal trace. At small angles the relative rotation angle is exactly $\Theta=4\arcsin(|X-Y||\sin(\theta/2)|/2)$. Substitution into the preceding cusp gives
