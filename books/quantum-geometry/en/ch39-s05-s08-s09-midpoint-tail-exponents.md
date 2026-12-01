@@ -233,12 +233,14 @@ For small fixed $\tau>0$ take $j=\lfloor\tau K\log\Lambda/(2\log2)\rfloor$. For 
 **Manual derivation.** First take the length limit for the actual open chain at fixed $0<\rho<1$, defining the address functional $e_\rho(\mu)$ and typical coefficient $c(\rho)$ of this section. Then take $\rho\downarrow0$. Write $F(\mu)$ for the stationary probability that the **child bond** of an address step is $B$ or $C$, $b_*=\log2/\log\Lambda$, and $P_*=1-1/(v\cdot w)$, $v\cdot w=2-\beta^{-1}+\beta^{-3}$. Then
 
 $$
--C\rho^2\ \le\ e_\rho(\mu)-b_*F(\mu)
- \ \le\ C\rho^2\log(1/\rho),\qquad
-c(\rho)-b_*P_*=\Theta\!\bigl(\rho^2\log(1/\rho)\bigr)>0
+-C\rho^2\le e_\rho(\mu)-b_*F(\mu)\le C\rho^2\log(1/\rho),\qquad
+\lim_{\rho\downarrow0}
+\frac{c(\rho)-b_*P_*}{\rho^2\log(1/\rho)}
+=\frac{\tfrac14+2(\Lambda-\beta)/(\Lambda-1)}
+       {\Lambda(v\cdot w)\log\Lambda}.
 $$
 
-for all sufficiently small positive $\rho$, uniformly over all stationary measures in the first estimate. The second estimate gives the sign and order of the typical correction. The ground-state choice in the chain at $\rho=0$ is a separate question. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents] [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+The bounds hold uniformly over stationary measures for all sufficiently small positive $\rho$. The limit gives the first correction for the actual open chains after taking their length limit. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents] [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
 
 Let $h$ denote binary entropy, use $q,\alpha,a_4$ from the low-entropy endpoint calculation, and set $a_5=(1+q)/2$. Detached $A$ bonds cost zero, whereas splitting a dimer or an outer $B$ bond of $BAB$ contributes $\log2$. The middle $A$ bond of $BAB$ contributes $H_4=2h((1-a_4)/2)$. For the five-site component $BAAB$, the conditional lower bounds from that calculation and the marginal entropy of each slice give [@rem-ch39-p2e-tribonacci-midpoint-low-endpoint]
 
@@ -253,13 +255,31 @@ $$
 
 The physical finite-chain entropy differs from the bottom model entropy by $O_\rho(1)$. The rotation errors in entropy are absolutely summable. For a $K$-step address sum the increments and divide by $K\log\Lambda$, so these errors vanish at each fixed $\rho$. The two-edge realization and the uniform finite-window approximation of this section allow the resulting wordwise bounds to be averaged under any stationary measure. The deficit at an outer $B$ is at most $2[\log2-h((1-\alpha)/2)]=\alpha^2+O(\alpha^4)$. All $A$ increments are nonnegative and at most the larger of $H_4$ and $2h((1-a_5)/2)$. Both are $O(\rho^2\log(1/\rho))$ by $1-a_i=O(\rho^2)$ and $h(t)=t\log(1/t)+O(t)$. This proves the uniform bounds.
 
-The typical address law $\Pi$ is independent of $\rho$. Its stationary type masses are $v_Xw_X/(v\cdot w)$ with $v=(1,\beta^{-1},\beta^{-2})$ and $w=(1,\beta-1,\beta^{-1})^{\mathsf T}$. The three unnormalized masses sum to $v\cdot w=1+\beta^{-1}(\beta-1)+\beta^{-3}=2-\beta^{-1}+\beta^{-3}$. Since $v_Aw_A=1$, this gives $F(\Pi)=1-1/(v\cdot w)=P_*$. Choosing index $6$ in $R(A)$ cuts the middle $A$ of the $BAB$ left between $C$ indices $3,9$. This event has fixed stationary probability $p_6=\Pi(X=A,i=6)=1/[\Lambda(v\cdot w)]>0$. Expanding $(1-a_4)/2=\rho^2/16+O(\rho^4)$ gives $H_4=(\rho^2/4)\log(1/\rho)+O(\rho^2)$. Hence
+**Conditional entropy of the five-site slice.** The two internal $A$ bonds of a $BAAB$ are the last and first bonds of the neighboring parent images. Let $g$ be the middle coarse seed and again choose the side omitting it. Write $W$ for the kernel coordinates of the whole components on this side, omitting their pure local modes from the conditional entropy. Compress the coarse sign $\Sigma$ to $W$, giving $S$, and put $r=P_W\Sigma e_g$. The sign entry between the two added sites has magnitude $a_5=(1+q)/2$. Only the outermost site has kernel amplitude $\alpha$. Thus their local coupling is $\pm a_5$, and their coupling rows to $W$ are $\alpha r^*$ and zero. The vector $r$ has a single parity and $S$ reverses parity.
+
+Let $J$ be the sign compression after the two sites are added. The Schur complement and chirality give, for $t>1$,
 
 $$
-\bigl(c(\rho)-b_*P_*\bigr)\log\Lambda
-\ \ge\ p_6 H_4-\alpha^2-O(\alpha^4).
+\frac{\det(tI-J)}{t^2\det(tI-S)}
+=1-\frac{a_5^2+\alpha^2 L(t)}{t^2},
+\qquad L(t)=t^2\langle r,(t^2I-S^2)^{-1}r\rangle .
 $$
 
-Together with the uniform upper bound this gives the positive sign and order of the typical correction. Its exact leading constant remains open.
+Indeed $\langle r,(tI-S)^{-1}r\rangle=t\langle r,(t^2I-S^2)^{-1}r\rangle$. Since $\Sigma^2=I$, we have $rr^*\le I-S^2$, hence $r=(I-S^2)^{1/2}u$ with $\|u\|\le1$ by inversion on the support. Spectral decomposition yields $\|r\|^2\le L(t)\le\min\{1,t^2\|r\|^2/(t^2-1)\}$. Pair the nonzero eigenvalues of each of $S,J$ as $\pm x$ and use $\int_1^\infty\log(1-x^2/t^2)\,dt=2h((1-x)/2)-2\log2$. Differentiate in $x$ and use $x=0$ to obtain the identity, taking the limit at $x=1$. The exact unrotated increment is therefore
+
+$$
+\Delta=2\log2+\int_1^\infty
+  \log\left(1-\frac{a_5^2+\alpha^2 L(t)}{t^2}\right)\,dt .
+$$
+
+Put $H_5=2h((1-a_5)/2)=\rho^2\log(1/\rho)+O(\rho^2)$ and fix $C_0$. If $1-\|r\|^2\le C_0\rho^2$, use $L(t)\ge\|r\|^2$ and $1-a_5^2-\alpha^2=(1-q)^2/4=O(\rho^4)$ to obtain $0\le\Delta\le O_{C_0}(\rho^4\log(1/\rho))$. If $\|r\|^2\le C_0\rho^2$, then $\Delta=H_5+O_{C_0}(\rho^2)$. For the latter estimate subtract the actual integral from the integral at $L=0$. Put $x=t-1$. On $0<x<D\rho^2$ the integrand difference is at most $\log(1+\alpha^2/(t^2-1))$, whose integral is $O_D(\rho^2)$ since $\int_0^D\log(1+1/u)\,du$ is finite. On $D\rho^2\le x\le1$, the bound $L(t)\le t^2 C_0\rho^2/(t^2-1)$ makes the relative change $\alpha^2 L(t)/(t^2-a_5^2)$ at most $O_{C_0}(\rho^4/x^2)$. Choose $D$ large enough that this is at most $1/2$. Integration again costs $O_{C_0}(\rho^2)$. For $t\ge2$ the integrand difference is $O_{C_0}(\rho^4/t^2)$. Both estimates are independent of the size of $W$.
+
+**Locating the paired site.** At any single level the component model has a simple continuous limit in $\rho$. Each $B,C$ bond pairs its endpoints. These are exactly the odd-indexed bonds inside each complete $R(X)$, covering all interior sites. The middle seed of each $BAAB$ and the buffer endpoints pass to the next level, with the kernel embedding at the same physical coordinate. For finite-depth tracking the direct sum of component signs differs in norm by $O(\rho)$ from this signed pairing, zero on unpaired sites. In $C,B,BAB,BAAB$ and the end blocks, the $B,C$ hoppings are one, the other hoppings are $\rho$ or $\sqrt2\rho$, and the nonzero singular values stay bounded away from zero. The kernel columns given by $q=1+O(\rho^2)$ and $\alpha=O(\rho)$ have disjoint supports, so the embedding differs in operator norm by $O(\rho)$ from coordinate inclusion.
+
+Suppose the current step cuts the first $A$ bond of a parent image. The two added sites lie on its inward side, $g$ is its left endpoint, and the chosen coarse side $W$ lies to its right. The last $A$ bond gives the reflected case. For a parent of type $B,C$, the coarse bond pairs $g$ directly with the opposite parent endpoint in $W$. For parent type $A$, read its index in the grandparent image. Unless it is the first child, its immediately preceding bond is $B$ or $C$ and pairs $g$ to the left, outside $W$. For the first child, $g$ is the same left endpoint of the grandparent image. Continue from its type with the same orientation. At the right endpoint use the last child, with the same inward and outward alternatives. If the pairing is resolved within $R$ levels, $\Sigma e_g$ differs by $O_R(\rho)$ from the corresponding signed unit coordinate. Indeed, replace each component sign and kernel embedding on these levels by the indicated limits, keeping the remaining top sign as an arbitrary contraction. Telescoping isometric conjugations bounds the accumulated error by $O_R(\rho)+O(\sum_j\epsilon_j)$, and a resolved row is independent of the remaining top sign. At each fixed $\rho,R$ discard a fixed bottom segment so the rotation sum is below $\rho$, and at most $R+O(1)$ incomplete top levels. Both have zero cost in the length-limit average. Hence a pairing inside $W$ gives $1-\|r\|^2=O_R(\rho^2)$ and one outside gives $\|r\|^2=O_R(\rho^2)$.
+
+**Stationary frequencies.** The O.2.7 law $\Pi$ is independent of $\rho$. Summing over the two parities gives type masses $v_Xw_X/(v\cdot w)$ with $v=(1,\beta^{-1},\beta^{-2})$ and $w=(1,\beta-1,\beta^{-1})^{\mathsf T}$, so $v\cdot w=2-\beta^{-1}+\beta^{-3}$ and $F(\Pi)=P_*$. Given child type $X$, the reverse probability for parent $Y$ and a specified indexed edge is $v_Y/(\Lambda v_X)$, by dividing its stationary edge flow by the child mass. Conditional on the current parent type the ancestor path and the next child choice are independent. Let $H_A$ be the probability that the coarse endpoint pairs outside the chosen side given a first $A$ bond in a parent of type $A$. On one backward step there is one first-child edge per possible parent. Their total probability is $(1+\beta^{-1}+\beta^{-2})/\Lambda=\beta/\Lambda$. All other edges resolve the pairing outside. A first-child edge with new parent $A$ has probability $1/\Lambda$ and continues the check. The other two new parent types resolve inside. Hence $H_A=1-\beta/\Lambda+H_A/\Lambda$. Solving gives $H_A=(\Lambda-\beta)/(\Lambda-1)$, also the value for last-child edges by reflection. Failure to resolve within $R$ levels has probability $O(\Lambda^{-R})$.
+
+The two extreme $A$ indices in $R(A)$ each have stationary probability $p=1/[\Lambda(v\cdot w)]$. The middle $A$ at index $6$ has the same probability and contributes exactly $H_4=(\rho^2/4)\log(1/\rho)+O(\rho^2)$ since $(1-a_4)/2=\rho^2/16+O(\rho^4)$. All other $A$ bonds are detached attachments or the extreme bonds already considered for the other parent types. At each fixed $R$, take stationary typical paths or average long words under $\Pi$, using the two-step physical realization and the uniform finite-window formula of this section. In the length limit the resolved endpoints contribute their conditional entropies, the total $B,C$ deficit is $O(\rho^2)$, and the unresolved contribution lies between zero and its frequency times $H_5$. Divide by $u=\rho^2\log(1/\rho)$ and let $\rho\downarrow0$. The unresolved part then costs at most $O(\Lambda^{-R})$. Finally let $R\to\infty$, giving the stated exact coefficient. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient] [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
 :::
