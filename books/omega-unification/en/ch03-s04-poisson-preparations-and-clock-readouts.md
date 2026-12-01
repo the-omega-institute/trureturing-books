@@ -583,6 +583,17 @@ The limiting mean is six at every fixed scale. The leading correction depends on
 
 At $u=\log2$, the first two paths select $4,8$, while $2^{\sqrt2}$ on the third path is transcendental. Since $N(T)\sim T\log T/(2\pi)$, this gives $\log T\,(\overline H(T)-6)\to(1+1/\sqrt2)\log2$. At $u=(\log4)/\sqrt2$ only the third path selects $4$ and the same limit equals $\log2$. At $u=1$ the three durations are nonzero algebraic numbers with transcendental exponentials, giving limit zero. For the 10142 tabulated heights below $10000$, interval summation with radius $3\cdot10^{-9}$ per ordinate places the means at these three scales in $(6.1847188,6.1847189)$, $(6.1040177,6.1040178)$ and $(5.9998690,5.9998692)$, respectively. These measurements concern mean response energy. Recovering an individual mode depends on its own value of $H(\gamma)$. [Zero table and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
+<a id="ou-native-echo-prime-detuning"></a>
+
+**How does the clock reading move from a peak to a trough as its scale leaves a prime-power resonance?** In the [three-route prime-power experiment](#ou-native-echo-landau-prime-clock), fix a central scale $u_*>0$ and a height cutoff $T$. Set the actual scale to $u_T=u_*+v/T>0$ and let $c=2,3,\sqrt2$ be the three route multipliers. At each fixed $X_c=e^{cu_*}$, write $S_c(t)$ for the central complex phase sum. Landau's formula gives $S_c(t)=a_ct+O_{u_*}(\log(2+t))$, where $a_c=-\Lambda(X_c)/(2\pi\sqrt{X_c})$.
+
+`ARGUED` Detuning inserts the factor $e^{icvt/T}$ in $\int_0^T dS_c(t)$. The real part of the constant-density contribution is $a_c T\operatorname{sinc}(cv)$, where $\operatorname{sinc}(z)=\sin(z)/z$ and $\operatorname{sinc}(0)=1$. Integration by parts bounds the boundary term and integral from the remainder by $O_{u_*}((1+|v|)\log T)$. Consequently, at fixed $v$,
+$$
+\lim_{T\to\infty}\log T\,\big(\overline H(T;u_T)-6\big)
+=2\sum_{c\in\{2,3,\sqrt2\}}\frac{\Lambda(X_c)}{\sqrt{X_c}}\operatorname{sinc}(cv).
+$$
+Take $u_*=\log2$. At $v=0$ the coefficient is $(1+1/\sqrt2)\log2$. Moving to $v=\pi/2$ cancels the contribution from $4$, and the contribution from $8$ gives the negative coefficient $-2\log2/(3\pi\sqrt2)$. At $v=\pi$ both contributions to the leading correction vanish. For the 10142 tabulated heights at $T=10000$, interval summation with radius $3\cdot10^{-9}$ per height gives respective mean energies $6.184719$, $5.983019$ and $5.999444$ rounded to six decimal places. The same finite set of zeros thus resolves the sign change of the response at detunings of order $1/T$.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
