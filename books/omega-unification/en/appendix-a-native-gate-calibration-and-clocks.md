@@ -188,6 +188,8 @@ The two fixed-lag tails also give intervals for the two reference means themselv
 
 Use the worst adjacent probability gap $2H_*$ in this criterion. For $\delta\ge\beta$, strict classification requires $\delta+\beta<D_QH_*$. For $\delta\le\beta$, it requires $\delta<H_*(D_Q-2\beta)/(2(1-H_*))$. The two conditions agree at $\delta=\beta$. Equality allows a shared report. The classification guarantee applies to the full-spectrum calibration, with equality witnesses constructed within the stated reference intervals. [Exact separation under two reference intervals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304416888)
 
+The worst-case thresholds in both calibration models also hold when the observer reads the references before choosing a slope. In each equality construction the midpoint reference reports are independent of the slope and of $p,q$. Presenting this common pair fixes the chosen slope. If its adjacent probability intervals admit a shared report, the midpoint of the two route means gives the third common reading. Any finite number of repeated reference readings can repeat the same midpoints, so the threshold also holds when the errors on successive readings are independently admissible. [Shared-report witness for adaptive comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304992485)
+
 ## Finite-precision return tests
 
 `ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,
