@@ -577,6 +577,15 @@ $$
 $$
 Thus at $t=\log8$ the limiting slope is $2\log 2/(\eta Z\sqrt 8)$, while at $t=\log6$ it vanishes. A centered difference of the signed mean at three delays eliminates the smooth background to first order. The positive prime-power residue at $8$ and the logarithmic term at the edge have different small-delay scales.
 
+`MODEL` Whether the detector reuses the same ordinate within a trial changes the precision of this difference. Draw $\Gamma$ once for the readings at $t-s,t,t+s$, and draw afresh across trials. The individual three-reading difference is $X=-2\cos(t\Gamma)(1-\cos(s\Gamma))$ with mean $D_t(s)$. Put $B_u=-D_u(s)+D_u(2s)/4$. The identity $(1-\cos z)^2=2(1-\cos z)-(1-\cos 2z)/2$ gives
+$$
+\mathbb E X^2=2(B_0+B_{2t}),\qquad
+B_0=2[1-F(s)]-[1-F(2s)]/2 .
+$$
+At either $t=\eta$ or $t=\log8$, one has $2t>\eta$ and $B_{2t}=O(s)$. The squared mean $D_t(s)^2$ is of smaller order than $s\log(1/s)$. Thus the single-trial variance on both windows is asymptotic to $2s\log(1/s)/(\eta Z)$.
+
+`ARGUED` For the mean of $n$ independent trials, require root-mean-square error at most $\epsilon |D_t(s)|$ with fixed $\epsilon>0$. The least such $n$ is the ceiling of $\operatorname{Var}(X)/(\epsilon^2 D_t(s)^2)$. At $\log8$, put $L_8=2\log2/(\eta Z\sqrt8)$. The required count is asymptotic to $2\log(1/s)/(\epsilon^2\eta Z L_8^2s)$. At the edge it is asymptotic to $2\eta Z/(\epsilon^2s\log(1/s))$. If the three readings within a trial use independent ordinates, the limiting trial variance instead equals $6\operatorname{Var}(\cos(t\Gamma))$ by bounded convergence. It is positive at either delay, as the first two positive ordinates have positive weights and distinct cosines at both settings. The same precision at $\log8$ then requires order $s^{-2}$ trials. These counts use ideal cosine readings and the stated within-trial coupling.
+
 ## 3.4.1.1.7.7 What survives when the addresses are erased? {#clock-ou-unlabeled-native-return-histogram}
 
 `ARGUED` Suppose the observer retains only the multiset of all $64$ exact return readings taken once per address. For the four tetrahedral triples $v_i$ form $M_{ij}=v_i^\mathsf{T}O_qv_j$. From the centered values $8b-5$ one obtains the unordered magnitudes of these $16$ entries with a known fourfold repetition. Away from a finite union of exceptional linear sections of the rotation group, the multiset determines the rotation up to independent proper cube rotations on its left and right, and transposition.
