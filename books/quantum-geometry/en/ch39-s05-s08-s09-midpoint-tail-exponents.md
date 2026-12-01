@@ -66,6 +66,40 @@ On the lower side mix a boundary measure with an arbitrarily small positive frac
 
 For fixed $0<\varepsilon<\min(c,b_*-c)$ the two-sided deviation is the disjoint union of its two tails, so its counting exponent is $\max\{D_-(c-\varepsilon),D_+(c+\varepsilon)\}$. One lower bound also follows directly from the explicit bounded addresses. In an $A$ tile choose index $4$ or $8$ independently with equal probabilities. Parity is preserved, and this stationary law has entropy rate $\log 2$. Every such word satisfies the bounded-midpoint estimate, so the law has $e_\rho=0$. Thus $D_-(a)\ge\log 2/\log\Lambda$, in agreement with the explicit low-entropy witnesses in every length window. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
+**Moderate deviations of the physical midpoint entropy**. Equations (1), (4), (8) and (10) below refer to the [midpoint fluctuation formulas of Appendix O.2.7.2](ch39-s05-s08-s07-s02-midpoint-clt.md).
+
+Fix $0<\rho<1$ and sample $n$ uniformly from $[M,2M)\cap\mathbb Z$. Use the depth $K$ and the pressure $\psi$ of (8), with $\mu=\psi'(0)$ and $\sigma^2=\psi''(0)>0$. Let $x_K\to\mu$ with $\sqrt K\,|x_K-\mu|\to\infty$. For large $K$ there is a unique $t=t_K$ near zero satisfying $\psi'(t)=x_K$. Write $q=\operatorname{sgn}t$ and $I(x_K)=tx_K-\psi(t)$. Uniformly in the starting site $s$,
+
+$$
+\mathbb P\{q(E_s(n)-Kx_K)\ge0\}
+\sim \frac{\exp[-K I(x_K)]}{|t|\sqrt{2\pi K\psi''(t)}} .
+$$
+
+The same formula holds for a strict inequality and for thresholds $Kx_K+b_{M,s,n}$ with $|t|\sup_{s,M\le n<2M}|b_{M,s,n}|\to0$. In particular $a_M\log n$ qualifies when $a_M=x_K/\log\Lambda$, since $\log n=K\log\Lambda+O(1)$ throughout the window.
+
+On a complete tile of depth $L$, tilt its uniform law by $e^{tS_L}/\mathbb E e^{tS_L}$. Write $v_t=\psi''(t)$ and let $F$ be the tilted distribution function of $Z=q(S_L-L\psi'(t))/\sqrt{Lv_t}$. Uniformly over admissible initial states and real $t$ in a fixed neighborhood of zero, $\|F-\Phi\|_\infty\le C_\rho/\sqrt L$. Indeed the tilted moment is the ratio of (8) at $t+z$ and at $t$. On a smaller disk $v_t$ is bounded away from zero for real $t$, and the holomorphic amplitudes satisfy $a_{\xi,L}(t+z)/a_{\xi,L}(t)=1+O_\rho(|z|)$ by Cauchy's estimate. The same characteristic-function expansion and smoothing as for (1), centered now at $L\psi'(t)$, gives the stated bound.
+
+For a deterministic score threshold $Y=Kx_K+b$, put $i=K-L$, $z_*=q(Y-Lx_K)/\sqrt{Lv_t}$ and $H=|t|\sqrt{Lv_t}$. Undoing the tilt gives
+
+$$
+\mathbb P\{q(S_L-Y)\ge0\}
+=a_{\xi,L}(t)e^{-KI(x_K)-i\psi(t)-tb}
+\int_{[z_*,\infty)} e^{-H(z-z_*)}\,dF(z).
+$$
+
+Replacing $F$ by $\Phi$ costs at most $2C_\rho/\sqrt L$, since the integrand extended by zero has total variation two. The same bound holds for the open half-line, including when there is an atom at $z_*$. With $\phi$ the standard normal density, the resulting integral is $H^{-1}\int_0^\infty e^{-u}\phi(z_*+u/H)\,du$. It is at most $1/(H\sqrt{2\pi})$ and is asymptotic to this bound when $z_*\to0$ and $H\to\infty$. The error relative to $1/H$ is $O_\rho(|t|)$.
+
+Write $B_M=\sup|b_{M,s,n}|$. By (4) each physical tile probability lies between the two score probabilities with $b=\pm[B_M+C_\rho(1+i)]$, with their order determined by $q$. For bounded $i$, $|tb|\to0$, $L/K\to1$, $z_*\to0$ and $H\to\infty$ because $t\sim(x_K-\mu)/\sigma^2$. Both bounds therefore give the claimed equivalent uniformly on these tiles. For $L\ge K/2$ the normal-integral upper bound and its error bound give a ratio to the claimed equivalent of at most $C_\rho\exp[C_\rho|t|(1+i)+|t|B_M]$, using $\psi(t)=O(t)$. Multiplying by $p_i\le C\Lambda^{-i}$ leaves a summable bound $C_\rho\Lambda^{-i/2}$ for large $M$. For $L<K/2$ the entire mass is $O(\Lambda^{-K/2})$, negligible relative to the displayed tail because $I(x_K)\to0$. Truncating the tile sum at any fixed deficit and then letting that deficit tend to infinity proves the uniform equivalent.
+
+The fixed-threshold counting exponents of O.2.9 have a common analytic extension near $c=c(\rho)$. For $a$ on its respective side of $c$ and sufficiently close to $c$, one has
+
+$$
+D_\pm(a)=1-\frac{I(a\log\Lambda)}{\log\Lambda}
+=1-\frac{(a-c)^2}{2V_\rho}+O_\rho(|a-c|^3).
+$$
+
+To identify this fixed-threshold rate, take $x=a\log\Lambda$ and hold its small nonzero tilt $t$ fixed. Equations (4), (8) and (10) give $\mathbb E e^{tE_s(n)}\le C_t e^{K\psi(t)}$ by summing $p_i\exp[O_\rho(|t|)(1+i)]$. The threshold $a\log n$ differs from $Kx$ by $O(1)$, so exponential Markov gives the upper rate $-I(x)$ per depth. Tiles with $i$ below a sufficiently large fixed cutoff carry at least half the mass. In each such tile, under the tilt, the interval $1\le q(S_L-Lx)/\sqrt{Lv_t}\le2$ has uniformly positive probability by the tilted normal estimate. For large $K$ this interval lies beyond the required physical threshold by (4), and undoing the tilt costs at most $e^{KI(x)+O_t(\sqrt K)}$. This gives the matching lower rate. Since the count is $M$ times the probability and $\log M=K\log\Lambda+O(1)$, the first identity follows. The analytic inverse of $\psi'$ has derivative $1/\sigma^2$ at $\mu$, hence $I'(\mu)=0$, $I''(\mu)=1/\sigma^2$ and the common curvature at $c$ is $-1/V_\rho$.
+
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-midpoint-low-endpoint title="Four Address Choices at the Low-Entropy Endpoint and the Count of Bounded Entropies"}

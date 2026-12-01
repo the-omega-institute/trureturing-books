@@ -66,6 +66,40 @@ $$
 
 对任意固定 $0<\varepsilon<\min(c,b_*-c)$，双侧偏差由两个不交的单侧尾组成。其计数指数为 $\max\{D_-(c-\varepsilon),D_+(c+\varepsilon)\}$。还有一个可直接核对的低侧下界。在 $A$ 中每次等概率独立选择下标 $4$ 或 $8$，奇偶性保持不变，平稳地址熵率为 $\log 2$。所有这些词都满足有界中点估计，故该测度的 $e_\rho$ 为零。这给出 $D_-(a)\ge\log 2/\log\Lambda$，与每个长度窗内的显式低熵见证一致。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
+**实际开链中点熵的中偏差**。 下列式号 (1)、(4)、(8) 和 (10) 均指[附录 O.2.7.2 的中点熵涨落公式](ch39-s05-s08-s07-s02-midpoint-clt.md)。
+
+固定 $0<\rho<1$，在 $[M,2M)\cap\mathbb Z$ 中均匀抽取 $n$。沿用深度 $K$ 和式 (8) 的压力函数 $\psi$，其中 $\mu=\psi'(0)$、$\sigma^2=\psi''(0)>0$。设 $x_K\to\mu$ 且 $\sqrt K\,|x_K-\mu|\to\infty$。当 $K$ 足够大时，零点附近存在唯一的 $t=t_K$ 满足 $\psi'(t)=x_K$。记 $q=\operatorname{sgn}t$、$I(x_K)=tx_K-\psi(t)$。关于起点 $s$ 一致地有
+
+$$
+\mathbb P\{q(E_s(n)-Kx_K)\ge0\}
+\sim \frac{\exp[-K I(x_K)]}{|t|\sqrt{2\pi K\psi''(t)}} .
+$$
+
+改取严格不等号，或将阈值改为 $Kx_K+b_{M,s,n}$，只要 $|t|\sup_{s,M\le n<2M}|b_{M,s,n}|\to0$，同一渐近式仍成立。特别地，当 $a_M=x_K/\log\Lambda$ 时可取阈值 $a_M\log n$，因为整窗内有 $\log n=K\log\Lambda+O(1)$。
+
+在一个深度为 $L$ 的完整块上，用 $e^{tS_L}/\mathbb E e^{tS_L}$ 对均匀分布作指数倾斜。记 $v_t=\psi''(t)$，用 $F$ 表示倾斜后 $Z=q(S_L-L\psi'(t))/\sqrt{Lv_t}$ 的分布函数。对所有允许的初态和零点一个固定邻域内的实数 $t$，一致有 $\|F-\Phi\|_\infty\le C_\rho/\sqrt L$。事实上，倾斜后的指数矩等于式 (8) 在 $t+z$ 和 $t$ 两处之比。缩小圆盘后，实数 $t$ 上的 $v_t$ 有正下界，且柯西估计给出全纯因子之比 $a_{\xi,L}(t+z)/a_{\xi,L}(t)=1+O_\rho(|z|)$。以 $L\psi'(t)$ 为中心，照式 (1) 的特征函数展开和平滑估计即可得到所述界。
+
+对确定的块得分阈值 $Y=Kx_K+b$，令 $i=K-L$、$z_*=q(Y-Lx_K)/\sqrt{Lv_t}$、$H=|t|\sqrt{Lv_t}$。解除倾斜给出
+
+$$
+\mathbb P\{q(S_L-Y)\ge0\}
+=a_{\xi,L}(t)e^{-KI(x_K)-i\psi(t)-tb}
+\int_{[z_*,\infty)} e^{-H(z-z_*)}\,dF(z).
+$$
+
+将 $F$ 换成 $\Phi$ 带来的误差至多为 $2C_\rho/\sqrt L$，因为把被积函数在半线外延拓为零后，总变差为二。对开半线也有此界，包括 $z_*$ 处有原子的情形。以 $\phi$ 表示标准正态密度，所得积分为 $H^{-1}\int_0^\infty e^{-u}\phi(z_*+u/H)\,du$，至多为 $1/(H\sqrt{2\pi})$。当 $z_*\to0$ 且 $H\to\infty$ 时，它与此上界渐近等价。替换分布的误差相对 $1/H$ 为 $O_\rho(|t|)$。
+
+记 $B_M=\sup|b_{M,s,n}|$。由式 (4)，每个块的实际尾概率介于取 $b=\pm[B_M+C_\rho(1+i)]$ 的两个块得分尾概率之间，顺序由 $q$ 决定。固定有界的 $i$ 时，因 $t\sim(x_K-\mu)/\sigma^2$，有 $|tb|\to0$、$L/K\to1$、$z_*\to0$ 和 $H\to\infty$。两个界都一致给出所述渐近式。对 $L\ge K/2$，由正态积分及其误差界和 $\psi(t)=O(t)$，块尾概率相对所述渐近式的比值至多为 $C_\rho\exp[C_\rho|t|(1+i)+|t|B_M]$。乘以 $p_i\le C\Lambda^{-i}$ 之后，当 $M$ 足够大时由可求和序列 $C_\rho\Lambda^{-i/2}$ 控制。对 $L<K/2$，总质量为 $O(\Lambda^{-K/2})$，由于 $I(x_K)\to0$，与所述尾概率相比可忽略。先将块求和截在固定的深度差，再让截断值趋于无穷，就得到一致渐近式。
+
+O.2.9 的固定阈值计数指数在 $c=c(\rho)$ 附近具有同一个解析延拓。对 $c$ 对应一侧且充分接近 $c$ 的 $a$，有
+
+$$
+D_\pm(a)=1-\frac{I(a\log\Lambda)}{\log\Lambda}
+=1-\frac{(a-c)^2}{2V_\rho}+O_\rho(|a-c|^3).
+$$
+
+为确定这个固定阈值的指数，取 $x=a\log\Lambda$，并固定其对应的小非零倾斜参数 $t$。由式 (4)、(8)、(10) 对 $p_i\exp[O_\rho(|t|)(1+i)]$ 求和，得到 $\mathbb E e^{tE_s(n)}\le C_t e^{K\psi(t)}$。阈值 $a\log n$ 与 $Kx$ 仅相差 $O(1)$，指数马尔可夫不等式给出每层对数概率上界 $-I(x)$。将 $i$ 限于充分大的固定截断值以下，保留的块至少占一半质量。在每个这样的块内，倾斜正态估计保证区间 $1\le q(S_L-Lx)/\sqrt{Lv_t}\le2$ 的概率有一致正下界。由式 (4)，当 $K$ 足够大时，这个区间内的实际熵均越过所需阈值，解除倾斜的代价至多为 $e^{KI(x)+O_t(\sqrt K)}$。由此得到相同的指数下界。计数等于概率乘以 $M$，又有 $\log M=K\log\Lambda+O(1)$，得到第一个等式。$\psi'$ 的解析反函数在 $\mu$ 处的导数为 $1/\sigma^2$，故 $I'(\mu)=0$、$I''(\mu)=1/\sigma^2$，从而两侧在 $c$ 处的曲率相同，均为 $-1/V_\rho$。
+
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-midpoint-low-endpoint title="低熵端点的四种地址选择与有界熵计数"}
