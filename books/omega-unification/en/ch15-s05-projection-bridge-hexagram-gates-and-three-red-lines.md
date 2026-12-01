@@ -222,6 +222,38 @@ Advancing `OMEGA//UNIFY` toward genuine cross-stack closure with `OmegaMath` req
 3. **Red Line 3 (No Over-Extrapolation to Physical Couplings and TOE)**: Uphold without compromise that proving RH in number theory does **not** solve a physical Theory of Everything; construct a falsifiable dynamical renormalization-group and weight-selection action atop $\mathcal{B}_\Omega$ and the $64$ bilateral rotor gates capable of clearing all `0/4` zero-fit gates of [@prob-ou-q1-action-and-ew]–[@prob-ou-q4-lorentzian-gravity-and-dark-energy] to derive the fine-structure constant $\alpha^{-1} \approx 137.035999$, Newton's constant $G_N$ ($v/M_P \sim 10^{-17}$ and $\Lambda\ell_P^2 \sim 10^{-122}$), and the three-generation fermion mass and mixing spectrum with zero post-hoc parameter fitting.
 :::
 
+## A zeta-free finite certificate at arbitrary prime rank {#ou-arbitrary-prime-rank-rational-bound}
+
+`ARGUED` Let $c(x)$ be the binary depth of a positive integer $x$, defined by $2^{c(x)}\le x<2^{c(x)+1}$. For every integer $n\ge16$, put $B=c(n)$ and $L=c(B)$. The following purely rational divisor-sum bound has no restriction on the number of distinct prime factors or their exponents.
+
+$$
+(L-1)\sigma_1(n)<6nL^2.
+$$
+
+Its order in $L$ is optimal up to an absolute multiplicative constant. It gives an elementary finite-rank bound toward the first red line, with a separate exact convergence certificate for the Euler factors below. The Robin constant and sharp Robin threshold are a stronger arithmetic target.
+
+For a finite set $S$ of distinct primes define
+
+$$
+P=\prod_{p\in S}(1-p^{-1})^{-1},\quad \mu=\sum_{p\in S}\frac{c(p)}{p-1},\quad T_K=\sum_{\sum_p c(p)a_p\le K}\prod_{p\in S}p^{-a_p},\qquad R=\prod_{p\in S}(1-(3/2)^{c(p)}/p)^{-1}.
+$$
+
+Here $a_p$ are nonnegative integers and every sum and product is finite. With $q=3/2$, the exact rational certificate is
+
+$$
+0\le P-T_K\le\min\left(\frac{P\mu}{K+1},Rq^{-K-1}\right).
+$$
+
+To see this, for each prime put $r=1/p$. Use a finite variable $J_p$ of weights $(1-r)r^j$ for $0\le j\le K$ and $r^{K+1}$ at $j=K+1$. The weights sum to one by telescoping and $\Pr(J_p\ge j)=r^j$ for $1\le j\le K+1$. Take product weights and $W=\sum c(p)J_p$. The weight of $W\le K$ is exactly $T_K/P$, since $c(p)\ge1$. The indicator sum for $J_p$ gives $\mathbb E J_p\le1/(p-1)$, hence the weight of $W>K$ is at most $\mu/(K+1)$. For the geometric bound let $v=q^{c(p)}$ and use the finite telescoping identity $v^{J_p}=1+(v-1)\sum_{j=1}^{J_p} v^{j-1}$. This gives $\mathbb E v^{J_p}\le(1-r)/(1-vr)$ by the finite geometric sum, where $vr\le(3/4)^{c(p)}\le3/4$. Multiply these inequalities and use $q^W\ge q^{K+1}$ on the discarded set. Induction on $c\ge1$ gives $2(3/2)^c\le 2^c+1$: the first case is equality, and the next-step slack is $(2^c-1)/2$. Since $p\ge2^{c(p)}$, each factor $(p-1)/(p-q^{c(p)})$ of $R/P$ is at most two. Also $(2/3)^2<1/2$. In particular $K+1\ge2(|S|+m)$ suffices for relative error at most $2^{-m}$ for every positive integer $m$.
+
+The truncated sum is computable without enumerating the exponent box. Initialize $A_0=1$ and $A_j=0$ for $1\le j\le K$. For each prime in $S$, visit $j=c(p),\ldots,K$ in increasing order and replace $A_j$ by $A_j+A_{j-c(p)}/p$. Then $T_K=\sum_{j=0}^K A_j$, by the coefficient recurrence for multiplication by the truncated geometric polynomial with step $c(p)$. This supplies a finite rational certificate and an explicit uniform truncation bound for any given prime list.
+
+To prove the divisor-sum inequality, first let $S$ be any set of primes at most an integer $B\ge2$ and put $L=c(B)$. For each positive integer $u\le B$ the product of the distinct primes in $S$ dividing $u$ divides $u$, hence $\sum_{p\in S,p\mid u}c(p)\le c(u)$. Summation gives $\sum_{p\in S} c(p)\lfloor B/p\rfloor\le(B-1)L$. For $v=\lfloor B/p\rfloor\ge1$ write $B=vp+s$ with $0\le s<p$. Then $2v(p-1)-(B-1)=(v-1)(p-2)+(p-1-s)\ge0$. These two elementary comparisons give $\mu\le2L$. For any $M\ge1$ use the same capped variables with cap $M$. Since $\sum_{k=0}^{M-1}1_{W>k}=\min(W,M)$, summing deficits gives $\sum_{k=0}^{M-1}(P-T_k)\le P\mu$. For $k\ge1$, every vector in $T_k$ has a distinct $d=\prod p^{a_p}<2^{2k}$, since $p<2^{c(p)+1}\le2^{2c(p)}$. Put $H_i=\sum_{d=2^i}^{2^{i+1}-1}1/d$. Pairing denominators $2d,2d+1$ yields $H_{i+1}\le H_i$. The first pair has sum $H_0+H_1=11/6$, and $H_2+H_3=535097/360360<3/2$. Consequently $T_0=1$ and $T_k\le(3/2)k+1/3$ for $k\ge1$. With $M=4L$, the deficit bound and $\mu\le2L$ give $2LP\le\sum_{k=0}^{M-1}T_k\le3M(M-1)/4+(M+2)/3$. Hence $P\le6L-5/6+1/(3L)<6L$.
+
+For general $n\ge16$, use $B=c(n)$ and $L=c(B)\ge2$. Its primes larger than $B$ have $c(p)\ge L$, so their number $s$ satisfies $sL\le B$ by the product-divides-$n$ comparison. The sum of their reciprocals is at most $B/((B+1)L)<1/L$. The elementary inequality $\prod_i(1-x_i)\ge1-\sum_i x_i$ for $0\le x_i\le1$, obtained by induction, bounds their Euler product by $(1-B/[L(B+1)])^{-1}<L/(L-1)$. Multiply by the small-prime bound $6L$. Finally the divisor identity $\sigma_1(n)/n=\sum_{d\mid n}1/d$ and finite geometric factors from the prime exponents bound this ratio by the combined Euler product. This also gives the stronger $(L(B+1)-B)\sigma_1(n)<6nL^2(B+1)$.
+
+For the lower order take $n=(2^j)!$, $j\ge3$. Every $d\le2^j$ divides $n$, so $\sigma_1(n)/n\ge\sum_{d\le2^j}1/d\ge j/2$ by dyadic blocks. Also $n\le2^{j2^j}$, hence $c(c(n))\le j+c(j)\le2j$. The lower bound is therefore at least $c(c(n))/4$ along integers of unbounded prime rank. The derivation uses finite factorization, integer powers, rational sums, and the elementary dyadic comparisons throughout. The exact replay checked $n=16,\ldots,10000$ and 96 truncation cases on the first sixteen prime ranks, including a $2^{-10}$ relative-error certificate at the prescribed cutoff for each rank. These checks and the written proof precede strict Omega kernel formalization.
+
 Before turning to the philosophical synthesis of the [Coda](coda.md), step into the complete five-card interactive 3D reasoning workbench **`OMEGA//UNIFY-BRIDGE`** below to test every decidable rational gear alongside the three unclosed red lines:
 
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" height="620"}
