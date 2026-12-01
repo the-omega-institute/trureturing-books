@@ -562,6 +562,54 @@ $$
 
 The second coefficient is strictly increasing, with derivative $1/[12\rho_0(1-t)^2]$. An arclength report with absolute error $\eta$ changes the inferred second coefficient by at most $\gamma^2\eta$. On each compact subinterval of the admitted $t$ range, the inverse thus has error $O(\gamma^2\eta+\gamma^{-1})$ when the prescribed calibration and common speed are exact. The two competing corner signs share this arclength exactly. The signed actual transport recovers the remaining sign by the preceding formula.
 
+### The cubic travel-length correction {#ou-body-intrinsic-tip-cubic-length}
+
+The exact equal-angle family also gives the first finite-ordinate bias of the arclength inversion. With the preceding notation, the third-order expansion is
+
+$$
+\ell=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+D(t)\epsilon^3+O_t(\epsilon^4),
+\qquad D(t)=-\frac h4-\frac{3(a^2+b^2)}{4\rho_0}.
+$$
+
+Write the angular coordinate of the middle leg's terminal vertex as $\epsilon V+O_t(\epsilon^2)$ in the scaled chart based at its initial vertex, with the two reference outer directions $e_1,e_2$. In the unit meridional direction at a join, the tangential projection of the normal at the outer endpoint is
+
+$$
+\sin(\lambda_{\rm out}-\lambda_{\rm join})
++\sin\lambda_{\rm join}\cos\lambda_{\rm out}(1-\cos\theta)
+=-\epsilon^2/2+O_t(\epsilon^3).
+$$
+
+Here $\lambda$ is ordinary spherical latitude, $\theta$ is the angular sweep on the unit two-sphere, and actual orthogonality gives $\lambda_{\rm out}-\lambda_{\rm join}=O_t(\epsilon^3)$. The product $\sin\lambda_{\rm join}\cos\lambda_{\rm out}$ tends to $-1/2$, and $\theta=\epsilon/\rho_0+O_t(\epsilon^2)$. The normal right-angle conditions at the initial and terminal middle vertices give $V_1=1/2$ and $V_2=1/2$ by comparing the order-three meridional and angular products, with the middle direction reversed at its terminal vertex. Its normal angle prescribed as $\epsilon$ thus forces the scaled meridional displacement to be $1-\epsilon^2/4+O_t(\epsilon^3)$. The middle leg's actual angular speed has size $O_t(\epsilon^3)$, so its actual length through order three is $h\epsilon(1-\epsilon^2/4)$.
+
+For either outer leg of limiting scaled latitude $T\in\{a,b\}$, the normal angle fixes the angular sweep to $\epsilon/\rho(\epsilon T)+O_t(\epsilon^3)$. Actual geodesic shooting keeps its latitude within $O_t(\epsilon^3)$ of $\epsilon T$. Its actual radial velocity has order $\epsilon^3$ and affects arclength first at order four, since the angular velocity in the actual metric has order $\epsilon^2$. Consequently the outer length through order three is $\epsilon r(\epsilon T)/\rho(\epsilon T)$. Expanding the ratio gives $T\epsilon^2/(2\rho_0)-3T^2\epsilon^3/(4\rho_0)$.
+
+The Cayley angle expands as $\epsilon=(\gamma^{-1}-5\gamma^{-3}/72)/\sqrt{12}+O(\gamma^{-5})$. Hence the measured normalized length $R_\gamma=\gamma^2(\ell-h/(\sqrt{12}\gamma))$ has the expansion
+
+$$
+R_\gamma=\frac{1+t}{24\rho_0(1-t)}+
+\frac{D(t)-5h/6}{12^{3/2}\gamma}+O_t(\gamma^{-2}).
+$$
+
+Inverting the displayed two terms on a compact subinterval of the admitted $t$ range bounds the radial ratio error by $O(\gamma^2\eta+\gamma^{-2})$ for arclength error at most $\eta$. The leading coefficient has derivative bounded below there, and the finite-ordinate correction has bounded derivative of order $\gamma^{-1}$. Alternatively two ordinates $\gamma_1,\gamma_2$ with ratio bounded away from one and infinity cancel the bias in $(\gamma_2 R_{\gamma_2}-\gamma_1 R_{\gamma_1})/(\gamma_2-\gamma_1)$, with the same orders of model error and noise amplification.
+
+The noise term is sharp using length alone. The normalized exact length is smooth in the two parameters after factoring out its leading power, by the geodesic shooting equations and the positive limiting angular speeds. Its derivative in $t$ is bounded above and below on any fixed compact subinterval. Two distinct ratios separated by a sufficiently small constant times $\min\{1,\gamma^2\eta\}$ can then give the same noisy arclength report. Any estimator has worst-case error at least half their separation.
+
+### The finite-angle fold of the competing corners {#ou-body-intrinsic-tip-finite-fold}
+
+The two angular-last comparison corners coalesce at a shifted ratio for nonzero angle. Write $t_0=\sqrt2-1$. Near the tangent corner, there are two equal-length choices for $t<t_{\rm c}(\epsilon)$, one for equality and none for $t>t_{\rm c}(\epsilon)$, with
+
+$$
+t_{\rm c}(\epsilon)=t_0+\left(\frac32-2\sqrt2\right)\epsilon+O(\epsilon^2).
+$$
+
+To compute the shift, let $S$ be the scaled angular chord from $A$ to $D$, and parameterize the short route by the angle $\phi$ of its last scaled angular chord $Q$ relative to $S$. At zero scale the normal condition is $|Q|=|S|\cos\phi=\sqrt2\cos\phi$. The actual join equation solves for the corner latitude near $D$, and the divided normal equation solves for the positive angular length near $\phi=0$. Their derivatives in the solved variables are nonzero, so the competing length is a smooth function after removal of the common radial term and division by $\epsilon^2$. Its leading value is $b\sqrt2\cos\phi/(2\rho_0)$. The maximum stays at $\phi=O(\epsilon)$ by its strictly negative second derivative at zero. Evaluating at $\phi=0$ therefore gives the maximum coefficient through order $\epsilon$.
+
+The endpoint overlap $\cos^3\epsilon$ and endpoint latitude difference $\epsilon+O(\epsilon^3)$ give $|S|=\sqrt2[1-(a+b)\epsilon/2]+O(\epsilon^2)$ by the spherical cosine law. At $\phi=0$, the first leg approaches a meridian, so the radial component of the last leg's normal tangent projection is $-\epsilon^2|Q|^2/2+O(\epsilon^3)$. The first leg departs the corner with radial component $-\epsilon+O(\epsilon^3)$. The divided normal join condition is consequently $|Q|^2-S\cdot Q+\epsilon |Q|^2/2=O(\epsilon^2)$, yielding $|Q|=\sqrt2(1-b\epsilon)+O(\epsilon^2)$.
+
+The scaled radial coordinate of $A$ exceeds that of $B$ by $a\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$, and that of $D$ exceeds that of $C$ by $b\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$. In both cases the actual radial velocity at the join is $O(\epsilon^3)$ in scaled coordinates, since the middle scaled angular velocity is $O(\epsilon)$. Integrating the radial acceleration of an outer leg, $\epsilon^2 T|Q|^2/(4h^2\rho_0^2)+O(\epsilon^3)$ at limiting latitude $T$, gives these endpoint displacements. Applying it at the competing corner gives $b\epsilon^2/(4h^2\rho_0^2)+O(\epsilon^3)$ for the scaled radial displacement on the last leg, where $|Q|^2\to2$ and the first leg's scaled angular velocity is $O(\epsilon)$. As $h^2=\rho_0^2=1/2$, the first short leg has scaled radial displacement $1+(1/4-b)\epsilon^2+O(\epsilon^3)$ by the middle-leg expansion. The third-order term in the maximal competing length is thus $h(1/4-b)-3\sqrt2 b^2/(4\rho_0)$.
+
+Subtract the three-leg length and divide by $\epsilon^2$. At $\epsilon=0$ the result is $b(t_0-t)/(2\rho_0)$, with $t$ derivative $-b/(2\rho_0)$ at $t=t_0$. Its $\epsilon$ derivative there is $h(1/2-b)-3[(\sqrt2-1)b^2-a^2]/(4\rho_0)$. At $t=t_0$ the bracket is $1/\sqrt2$ and $b=1+1/\sqrt2$. The implicit function theorem gives the asserted shift. Strict concavity in $\phi$ yields the local two, one and zero counts by crossing the maximizing level. The formula applies with the angular leg last.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.

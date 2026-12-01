@@ -564,6 +564,54 @@ $$
 
 二阶系数严格递增，其导数为 $1/[12\rho_0(1-t)^2]$。弧长报告的绝对误差若为 $\eta$，推得的二阶系数改变量至多为 $\gamma^2\eta$。在所允许的 $t$ 区间的任一紧子区间，若规定标定与公共速度精确，反演误差为 $O(\gamma^2\eta+\gamma^{-1})$。两种竞争折点符号的弧长精确相同。余下符号可由前式的带符号实际输运读数恢复。
 
+### 行程弧长的三阶修正 {#ou-body-intrinsic-tip-cubic-length}
+
+精确等角族也给出弧长反演的首个有限纵坐标偏差。沿用前节记号，展开至三阶得
+
+$$
+\ell=h\epsilon+\frac{a+b}{2\rho_0}\epsilon^2+D(t)\epsilon^3+O_t(\epsilon^4),
+\qquad D(t)=-\frac h4-\frac{3(a^2+b^2)}{4\rho_0}.
+$$
+
+以中腿首端为缩放角坐标原点，以两条外腿的参考方向 $e_1,e_2$ 为基。中腿末端的角坐标写作 $\epsilon V+O_t(\epsilon^2)$。外端点的法向在接合点单位经向上的切投影为
+
+$$
+\sin(\lambda_{\rm out}-\lambda_{\rm join})
++\sin\lambda_{\rm join}\cos\lambda_{\rm out}(1-\cos\theta)
+=-\epsilon^2/2+O_t(\epsilon^3).
+$$
+
+这里 $\lambda$ 是通常的球面纬度，$\theta$ 是单位二球上的角位移。实际正交给出 $\lambda_{\rm out}-\lambda_{\rm join}=O_t(\epsilon^3)$。乘积 $\sin\lambda_{\rm join}\cos\lambda_{\rm out}$ 的极限为 $-1/2$，且 $\theta=\epsilon/\rho_0+O_t(\epsilon^2)$。在中腿首、末端的法向正交条件中比较经向和角向乘积的三阶项，末端的中腿方向取反，得 $V_1=1/2$ 及 $V_2=1/2$。因此规定中腿法向角为 $\epsilon$ 时，缩放经向位移为 $1-\epsilon^2/4+O_t(\epsilon^3)$。中腿的实际角向速度为 $O_t(\epsilon^3)$，故实际长度到三阶为 $h\epsilon(1-\epsilon^2/4)$。
+
+对任一极限缩放纬度 $T\in\{a,b\}$ 的外腿，规定的法向角给出角位移 $\epsilon/\rho(\epsilon T)+O_t(\epsilon^3)$。实际测地线射击使其纬度与 $\epsilon T$ 的差为 $O_t(\epsilon^3)$。实际径向速度为 $\epsilon^3$ 阶，而实际度量中的角向速度为 $\epsilon^2$ 阶，故径向速度首度在四阶影响弧长。因此外腿长度到三阶为 $\epsilon r(\epsilon T)/\rho(\epsilon T)$。展开该比值得 $T\epsilon^2/(2\rho_0)-3T^2\epsilon^3/(4\rho_0)$。
+
+Cayley 角的展开为 $\epsilon=(\gamma^{-1}-5\gamma^{-3}/72)/\sqrt{12}+O(\gamma^{-5})$。所以规一化行程读数 $R_\gamma=\gamma^2(\ell-h/(\sqrt{12}\gamma))$ 满足
+
+$$
+R_\gamma=\frac{1+t}{24\rho_0(1-t)}+
+\frac{D(t)-5h/6}{12^{3/2}\gamma}+O_t(\gamma^{-2}).
+$$
+
+在允许的 $t$ 范围的任一紧子区间，用前两项反演径向比。当弧长误差至多为 $\eta$ 时，径向比误差为 $O(\gamma^2\eta+\gamma^{-2})$。首项导数有正下界，有限纵坐标修正项的导数为 $\gamma^{-1}$ 阶。也可取比值远离一与无穷的两个纵坐标 $\gamma_1,\gamma_2$，以 $(\gamma_2 R_{\gamma_2}-\gamma_1 R_{\gamma_1})/(\gamma_2-\gamma_1)$ 消除该偏差，保留同阶的模型误差与噪声放大。
+
+只读弧长时，噪声项的阶不能改善。由测地线射击方程和外腿的正极限角速度，扣去首阶项并提取主幂后的精确长度对两个参数光滑。它对 $t$ 的导数在任一固定紧子区间有正的上下界。取两个径向比，使它们的间隔为充分小的常数乘 $\min\{1,\gamma^2\eta\}$，它们可给出相同的带噪弧长报告。任一估计器的最坏误差至少为该间隔的一半。
+
+### 一次接合两支在有限法向角下合并 {#ou-body-intrinsic-tip-finite-fold}
+
+法向角非零时，角向腿后置的一次接合折点在移位的径向比处合并。记 $t_0=\sqrt2-1$。在原切触折点的邻域内，$t<t_{\rm c}(\epsilon)$ 时有两个等长方案，等号时有一个，$t>t_{\rm c}(\epsilon)$ 时没有，其中
+
+$$
+t_{\rm c}(\epsilon)=t_0+\left(\frac32-2\sqrt2\right)\epsilon+O(\epsilon^2).
+$$
+
+记 $S$ 为 $A$ 到 $D$ 的缩放角向弦，以短路线的末腿角向弦 $Q$ 相对于 $S$ 的方向角 $\phi$ 为参数。尺度为零时，法向条件为 $|Q|=|S|\cos\phi=\sqrt2\cos\phi$。实际接合方程解出靠近 $D$ 的折点纬度，规一化的法向方程在 $\phi=0$ 附近解出正角向长度。两式关于各自求解量的导数非零，所以扣除公共径向长度并除以 $\epsilon^2$ 后，竞争路线的长度光滑，首项为 $b\sqrt2\cos\phi/(2\rho_0)$。它在零点的二阶导数严格为负，故最大点位于 $\phi=O(\epsilon)$。在 $\phi=0$ 求值即可取得最大值系数到 $\epsilon$ 阶。
+
+由端点重叠 $\cos^3\epsilon$ 和纬度差 $\epsilon+O(\epsilon^3)$，球面余弦律给出 $|S|=\sqrt2[1-(a+b)\epsilon/2]+O(\epsilon^2)$。当 $\phi=0$ 时首腿趋于经向，末腿法向切投影的经向分量为 $-\epsilon^2|Q|^2/2+O(\epsilon^3)$。首腿从折点出发的经向分量为 $-\epsilon+O(\epsilon^3)$。所以除以尺度平方的法向接合条件为 $|Q|^2-S\cdot Q+\epsilon |Q|^2/2=O(\epsilon^2)$，得到 $|Q|=\sqrt2(1-b\epsilon)+O(\epsilon^2)$。
+
+$A$ 的缩放径向坐标比 $B$ 大 $a\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$，$D$ 的对应坐标比 $C$ 大 $b\epsilon^2/(8h^2\rho_0^2)+O(\epsilon^3)$。两处接合端的实际缩放径向速度均为 $O(\epsilon^3)$，因为中腿的缩放角向速度为 $O(\epsilon)$。在极限纬度 $T$ 积分外腿径向加速度 $\epsilon^2 T|Q|^2/(4h^2\rho_0^2)+O(\epsilon^3)$，即得上述端点位移。同理，竞争折点末腿的缩放径向位移为 $b\epsilon^2/(4h^2\rho_0^2)+O(\epsilon^3)$，这里 $|Q|^2\to2$，首腿的缩放角向速度为 $O(\epsilon)$。用 $h^2=\rho_0^2=1/2$ 和中腿展开式，短路线首腿的缩放径向位移为 $1+(1/4-b)\epsilon^2+O(\epsilon^3)$。因此竞争路线最大弧长的三阶系数为 $h(1/4-b)-3\sqrt2 b^2/(4\rho_0)$。
+
+减去三腿路线长度并除以 $\epsilon^2$，在 $\epsilon=0$ 得 $b(t_0-t)/(2\rho_0)$，在 $t=t_0$ 的 $t$ 导数为 $-b/(2\rho_0)$。该点的 $\epsilon$ 导数为 $h(1/2-b)-3[(\sqrt2-1)b^2-a^2]/(4\rho_0)$。在 $t=t_0$，方括号等于 $1/\sqrt2$，且 $b=1+1/\sqrt2$。由隐函数定理得到所述移位。长度关于 $\phi$ 严格凹，过最大值时局部解数依次为二、一、零。该式适用于角向腿后置。
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。
