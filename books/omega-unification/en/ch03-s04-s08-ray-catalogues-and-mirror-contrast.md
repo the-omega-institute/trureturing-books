@@ -480,6 +480,19 @@ Indeed $A_1=\mathbb E Y$, $A_2=\mathbb E f(Y)$ and $\kappa\le-f''\le M$. Apply T
 
 For interval readings $A_i\in[a_i,b_i]$, first intersect each interval with the physical range at its speed. If both intersections are nonempty, the true $G$ lies in the intersection of $[f(a_1)-b_2,f(b_1)-a_2]$ and $[0,\infty)$. A positive lower endpoint excludes a uniform lapse even with measurement error. [A finite list of relative clock differences can miss a nonuniform lapse](#mirror-s-arc-finite-radii-hidden-lapse)
 
+<a id="mirror-s-arc-rational-equatorial-budget"></a>
+
+**When does a travelling clock realize the rational time–space allocation of the minimal arc body?** `MODEL` For $\nu\in\mathbb Q\cap[0,1]$ put $q=(1-\nu^2)/(1+\nu^2)$ and $r=2\nu/(1+\nu^2)$. The rational identity $q^2+r^2=1$ parametrizes a quarter of the unit circle. When $r$ is a disk radius in units of the largest radius, $r^2$ is the area fraction. Give these numbers clock meaning by specifying an inertial laboratory in flat spacetime. Two events take place at the same position a laboratory time $T$ apart. Require the travelling clock to reach transverse distance $d=rcT/2$ at $T/2$ and return to its starting point at $T$. Here $r$ is the midpoint displacement in units of the light travel distance over half the experiment.
+
+`ARGUED` Every admissible causal trajectory satisfies the proper-time bound
+$$
+\frac{\tau}{T}=\frac1T\int_0^T\sqrt{1-|\boldsymbol v(t)|^2/c^2}\,dt
+\ \le\ \sqrt{1-r^2}=q.
+$$
+The displacement fixes the mean velocity vector on each half, with magnitude $rc$ on both. Apply Jensen's inequality separately on each half to the concave function $\sqrt{1-|\boldsymbol v|^2/c^2}$. For $r<1$ equality requires a constant velocity vector on each leg up to a set of zero duration, allowing an ideal reversal at the midpoint. At $r=1$ each half must follow a light ray and the proper time vanishes. Rotating the outgoing azimuth changes the path while preserving equality and the common laboratory tick.
+
+For $\nu=1/3$ we have $r=3/5,\ q=4/5$. Now travel a full circle of diameter $d$ at constant speed, passing the start, its antipode and the start again at exactly the same three times. The required speed is $\pi r c/2$, giving $\tau/T=\sqrt{1-9\pi^2/100}\simeq0.33427$. At $\nu=1/2$ the rational upper bound is $3/5$, while completing this circle on time would require $2\pi c/5>c$. Interpreting equality as the reading of a particular clock therefore requires its path and speed protocol. The specified equatorial displacement and reunion event give the sharp bound above. [Reunion clocks on equal-length Taiji paths](#mirror-s-arc-reunion-gyroscope)
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
