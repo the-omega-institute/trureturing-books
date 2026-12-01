@@ -441,17 +441,19 @@ For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and
 
 ### Clock calibration with a bounded height label {#ou-rh-mark-cayley-calibration-cutoff}
 
-The normalized log clock of a unit rotor turns a Cayley label at critical-line height $\gamma$ into an available calibration. The projective principal angle is $\alpha_\gamma=2\arctan(1/(2\gamma))$ and the rotor overlap is $\cos(\alpha_\gamma/2)$, so
+`ARGUED` The following optimal cutoff order is a manual derivation. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] gives the position of the zeros on the critical line. The Riemann–von Mangoldt count, with an $O(\log T)$ remainder, guarantees a zero in every sufficiently high window of a suitable fixed width. The coupling model draws the calibration height independently of the latent pair.
+
+Use the normalized logarithmic clock of a unit rotor for the calibration and its inversion below. At critical-line height $\gamma>0$, the projective principal angle is $\alpha_\gamma=2\arctan(1/(2\gamma))$ and the rotor overlap is $\cos(\alpha_\gamma/2)$, so
 
 $$
 c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).
 $$
 
-For the actual waist using endpoint conjugation the overlap is $\cos^2(\alpha_\gamma/2)$, which multiplies this calibration by two. Fix the normalization throughout. Draw the height label for the calibration independently of the latent pair.
+For the actual waist using endpoint conjugation the overlap is $\cos^2(\alpha_\gamma/2)$, which multiplies the unit-rotor calibration by two.
 
 The continuous height giving $1/h$ is $\gamma_\ast(h)=[2\sqrt{e^{2/h}-1}]^{-1}\sim\sqrt{h/8}$. The zero count with multiplicity puts an ordinate in every sufficiently large interval $[T,T+A]$ for some fixed $A$. The main term changes by $(A/(2\pi))\log T+O_A(1)$, larger than the difference of the counting remainders for sufficiently large $A$. Since $c'_\gamma=-1/[\gamma(4\gamma^2+1)]$, choosing the first ordinate at or above $\gamma_\ast(h)$ gives $c_\gamma=1/h+O(h^{-3/2})$. Thus for large $h$ the allowed calibration lies in $[1/(2h),1/h]$. On the rate band $[h,2h)$ the exponential gap obeys the same clipped-distance lower bound as in the dyadic proof. Initial bands can use a fixed positive calibration with an enlarged constant.
 
-Write $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$. The accuracy-dependent weights therefore attain the sharp discrepancy order with largest calibration label $O(R_\ast^{1/2})$. The fixed-weight construction also carries over. For a cutoff in the allowed heights let $a$ be the exact smallest allowed calibration, and put $U=aR_\ast$. When $U$ stays bounded the optimal discrepancy has the original order $\log R_\ast/R_\ast$. When $U$ is large it has order
+Write $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$. The accuracy-dependent weights therefore attain the sharp discrepancy order with largest calibration label $O(R_\ast^{1/2})$. The fixed-weight construction also carries over. Take a finite cutoff that retains at least one positive zero ordinate. Let $a$ be the exact smallest retained unit-rotor calibration and put $U=aR_\ast$. When $U$ stays bounded the optimal discrepancy has the original order $\log R_\ast/R_\ast$. When $U$ is large it has order
 
 $$
 \frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).
