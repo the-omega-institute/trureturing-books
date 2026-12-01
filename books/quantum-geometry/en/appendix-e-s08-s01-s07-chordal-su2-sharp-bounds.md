@@ -89,3 +89,60 @@ At each insertion there are at most $4$ candidates. Their affine span has dimens
 ## E.8.1.7.5 Current Bounds and Estimates Awaiting Formalization
 
 The optimal uniform coefficient remains open. Estimates beyond the results in this section include the universal upper coefficient $3.44569$ and the finite-curvature lower coefficient on the fourth power of a path $P_{2000}^4$, namely $1.241>\sqrt{3/2}$. For clique sizes at most $5$ and $6$, respectively, the upper coefficients are $\pi/\arccos(1/3)$ and $2\arccos(-1/4)/\arccos(1/6)$. These bounds and the tangent lower bound for the width-$4$ path-power family are proved in [Appendix E.8.1.9](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md#sec-appe-hilbert-reversal-circle-su2).
+
+## Tetrahedra sharing a triangular face {#sec-appe-round-tetrahedra-common-face}
+
+**Tetrahedra sharing a triangle.** For $m\ge1$, let $F_m$ have a triangle $012$ and $m$ further vertices, each joined to $0,1,2$, with no edges between these further vertices. The $m$ tetrahedra have the same three shared edge gains. Write $C(F_m)=\sup_{e>0}R/e$, using the maximum defect of all triangles, and let $C_{\rm flat}(F_m)$ restrict the supremum to assignments with identity holonomy on $012$. Then
+
+$$
+ C(F_m)<1,\qquad C_{\rm flat}(F_m)<\tfrac34\quad(m<\infty),\qquad
+ \lim_{m\to\infty} C(F_m)=1,\qquad
+ \lim_{m\to\infty} C_{\rm flat}(F_m)=\tfrac34 .
+$$
+
+Fix $x_0=1$ by common left multiplication. For shared potentials $x_i$ put $h_i=x_i g_{i,i+1}x_{i+1}^{-1}$, with indices modulo three. At a private apex $a$ the three preferred centers are $c_i=x_i g_{ia}$, and the corresponding triangle cosines are $\operatorname{Re}(h_i c_{i+1}c_i^{-1})$. The best minimum apex cosine equals $\operatorname{dist}(0,\operatorname{conv}\{c_0,c_1,c_2\})$. Indeed, for every unit $z$ the closest hull point $p$ gives $\min_i z\cdot c_i\le z\cdot p\le |p|$. When $p\ne0$, the choice $p/|p|$ attains this value because $(c_i-p)\cdot p\ge0$. When $p=0$, choose a unit vector perpendicular to the three centers in $\mathbb R^4$. Each apex can be fitted independently once the shared potentials are chosen.
+
+**Strict bounds for finite $m$.** Let $\phi$ be the shared holonomy angle and choose its cube root $q$ of angle $\phi/3$. The recursion $x_{i+1}=q^{-1}x_i g_{i,i+1}$ gives three residuals $h_i=q$ and returns to $x_0=1$. The shared errors are at most $\pi/3$. Within this strict $\pi/2$ margin first perturb $x_1$ so that the first two centers are linearly independent on every page. Each page excludes at most two points of $S^3$. Then perturb $x_2$ so that each third center avoids the span of its first two, which excludes at most one great circle per page. All hull distances are now positive, proving $R<\pi/2$.
+
+For $0<e<\pi/2$, normalize the spokes at $0$ and put $g_{12}=A=\exp(I\phi)$, with $\phi\le e$. At $x_1=x_2=1$ an apex has centers $1,y_1,y_2$ with $\operatorname{Re}y_j\ge\cos e$ and $d(y_1,Ay_2)\le e$. Its radius is at most $e$. Equality would require a convex combination with real part $\cos e$ and imaginary part zero. Only $y_1,y_2$ can occur, both with real part $\cos e$ and opposite imaginary parts of equal length. Then $d(y_1,y_2)=2e<\pi$. Equality in $d(y_1,y_2)\le d(y_1,Ay_2)+\phi\le2e$ forces $\phi=e$ and $Ay_2$ to be the unique midpoint $1$. Thus $y_1=A$, $y_2=A^{-1}$. If $\phi=e$, take $x_1=\exp(-I\varepsilon)$, $x_2=\exp(I\varepsilon)$. The shared errors become $\varepsilon,e-2\varepsilon,\varepsilon$, and at every formerly tight apex the potential $1$ now costs at most $e-\varepsilon$. All other pages retain slack for small $\varepsilon>0$. If $\phi<e$ there was already slack everywhere. This proves $R<e$ for every $e>0$ together with the hemisphere bound above.
+
+To control small defects, three unit centers at pairwise distances at most $t<2\pi/3$ have hull distance at least $\sqrt{(1+2\cos t)/3}$. Expand the squared norm of any convex combination with weights $\lambda_i$ and use $\sum_i\lambda_i^2\ge1/3$. Their radius is consequently at most
+
+$$
+ U(t)=\arcsin\!\left(\frac{2}{\sqrt3}\sin(t/2)\right).
+$$
+
+In the equal-thirds fit, $d(c_i,h_i c_{i+1})\le e$ gives $d(c_i,c_{i+1})\le e+\phi/3\le4e/3$. Thus $\limsup_{e\downarrow0} R/e\le 4/(3\sqrt3)<1$. When the shared face is flat one may take all $h_i=1$, giving $R\le U(e)$ for $e<2\pi/3$. The ratio $U(e)/e$ strictly increases from $1/\sqrt3$ to $3/4$. Indeed $U(0)=0$, and with $b=2/\sqrt3$ one has $U''(e)=b(b^2-1)\sin(e/2)/(4(1-b^2\sin^2(e/2))^{3/2})>0$. For $e\ge2\pi/3$ use $R<\pi/2$. For either class the positive-defect ratio is continuous on the compact set of gains with defect bounded away from zero. Combined with the small-defect estimates, the pointwise strict bounds yield the asserted strict bounds on each fixed finite graph.
+
+**Pages forcing the coefficient $1$.** Fix the shared gains $g_{01}=g_{02}=1$, $g_{12}=I$ once for the entire graph. Given any trial $x_1,x_2$ whose shared errors are all below $\pi/2$, write $h_i=a_i(1+u_i)$ with $a_i>0$ real and $u_i$ imaginary. The product $h_0h_1h_2$ has real part zero. Quaternion multiplication gives
+
+$$
+ 1=S+D,\qquad S=\sum_{i<j}u_i\cdot u_j,\qquad D=\det[u_0,u_1,u_2].
+$$
+
+Let $V=[u_0,u_1,u_2]$, let $H$ have zero diagonal and off-diagonal entries $1/2$, and set $B=VHV^T$. Then $\operatorname{tr} B=S$, $\det B=D^2/4$, and $H$ has eigenvalues $1,-1/2,-1/2$. If $V$ is singular, $\operatorname{tr} B=1$ and $B$ has at most one positive eigenvalue by its quadratic form, so its largest eigenvalue is at least $1$. If $V$ is invertible, congruence gives eigenvalues $\lambda,-\mu,-\nu$ with $\lambda,\mu,\nu>0$. If $\lambda<1$, then
+
+$$
+ 1=S+D\le\lambda-\mu-\nu+2\sqrt{\lambda\mu\nu}
+ \le\lambda+2(\sqrt\lambda-1)\sqrt{\mu\nu}<1 .
+$$
+
+Thus there is a unit imaginary $J$ with $J^TBJ\ge1$. Put $p_i=-u_i\cdot J$ and choose the sign of $J$ so $\sum_i\arctan p_i\ge0$. The real part of the ordinary complex product $\prod_i(1+\mathrm i p_i)$ equals $1-\sum_{i<j}p_i p_j=1-J^TBJ\le0$. Since the sum of the three principal arguments is in $[0,3\pi/2)$, it is at least $\pi/2$. Hence $b_i=\pi/2+\arctan p_i$ lie in $(0,\pi)$ and sum to at least $2\pi$. Take $\beta_i=2\pi b_i/\sum_j b_j$ and put
+
+$$
+ c_0=1,\qquad c_1=\exp(J\beta_0),\qquad
+ c_2=\exp(J(\beta_0+\beta_1)),\qquad g_{ia}=x_i^{-1}c_i .
+$$
+
+The consecutive circular gaps $\beta_i\le b_i<\pi$ sum to $2\pi$, so the hull of the three centers contains zero. Their best apex radius at this trial is $\pi/2$. Each new triangle has cosine $a_i(\cos\beta_i+p_i\sin\beta_i)\ge0$, since $0\le\beta_i\le\pi/2+\arctan p_i$. The shared face itself has defect exactly $\pi/2$.
+
+For $0<\eta<1/2$, take an $\eta/2$-net with centers in the compact set of trials whose shared errors are at most $r=\pi/2-\eta$. Use the maximum of the two round distances on $S^3\times S^3$. A maximal separated set suffices and has $O(\eta^{-6})$ points by packing disjoint product balls of radius $\eta/4$. Add one page just constructed for each net center. Changing trial by at most $\eta/2$ changes its page's optimal apex radius by at most $\eta/2$ by the triangle inequality. Consequently every trial in the set encounters a page costing at least $\pi/2-\eta/2$, and every trial outside already costs more than $r$ on a shared edge. The resulting finite graph has $e=\pi/2$ and $R\ge r$. Duplicating pages preserves both $e$ and $R$, so $C(F_m)$ tends to $1$, with $1-C(F_m)=O(m^{-1/6})$.
+
+**A flat shared face.** Set its three gains to $1$. Given any shared trial, choose a unit imaginary $J$ with $\operatorname{Im}(h_i)\cdot J\le0$ for all three $i$. If the three imaginary parts are independent, solve the three equations with right side $-1$ before normalizing. If they are dependent, take a unit normal to their span. Set $c_i=\exp(2\pi i J/3)$ for the integer index $i=0,1,2$, and again use $g_{ia}=x_i^{-1}c_i$. The centers sum to zero. All consecutive ratios $c_{i+1}c_i^{-1}$ equal $\exp(2\pi J/3)$, so every apex triangle has cosine
+
+$$
+ \operatorname{Re}(h_i c_{i+1}c_i^{-1})
+ =-\tfrac12\operatorname{Re}h_i-\tfrac{\sqrt3}{2}\operatorname{Im}(h_i)\cdot J\ge-\tfrac12 .
+$$
+
+Apply the same finite-net construction, and include the page for $x_1=x_2=1$. That page has all three apex angles exactly $2\pi/3$, so the graph defect is exactly $2\pi/3$. Its radius is at least $\pi/2-\eta$, proving the flat-face limit $3/4$.
