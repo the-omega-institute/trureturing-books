@@ -510,3 +510,56 @@ n\log4+m\log25\ \ge\ 3\log\gamma+O(1).
 $$
 
 With an integer coordinate probe of common amplitude $H$, exact integral output puts the antisymmetric report in $(2H)^{-1}\mathbb Z$. The squared norm of such an encoding is therefore $\Omega(\gamma^6)$. These precision bounds concern a registered direction perpendicular to the endpoint axis in the limit. The endpoint-axis report itself remains zero in this experiment.
+
+## Logarithmic correction to the axial zero {#ou-body-intrinsic-tip-crossing-refinement}
+
+Put $L=\log(1/\epsilon)$. The zero in the weak branch bracket satisfies
+
+$$
+a_*(\epsilon)=\frac{\epsilon}{4[L+\log L+\log4-1+o(1)]}.
+$$
+
+To control the error beyond the leading logarithm, use the exact transport on each spanning geodesic. In the oriented great-circle frame of its angular projection, the meridional and angular components rotate by the difference of the endpoint velocity angles, while the perpendicular angular axis is parallel. The rotation from the lower to the upper latitude in this frame is $\arcsin(J/R_b)-\arcsin(J/R_a)$. This follows from parallelism of the unit velocity and the identity that its angular component is $J/R$. Reversing the leg gives the inverse rotation with the reversed choice of angular axis. The vector form is smooth at zero angular sweep, since $j$ is odd in the sweep and $j/\theta$ is smooth in its square.
+
+Write $r(\tau)=\tau f(\tau)$. In the variable $x=R_a/R$, the scaled latitude satisfies $T f(\epsilon T)=u f(\epsilon u)/x$. In the shooting variables the lower latitude has the form $u=aU$ with $U$ bounded above and below, and the upper latitude is bounded away from zero. For any fixed finite number of derivatives in scale and shooting variables, $T$ and these derivatives are bounded by $Ca/x$. Implicit differentiation uses the positive lower bound on $f(\epsilon T)+\epsilon T f'(\epsilon T)$. The lower integration endpoint is of order $a$ with derivatives of the same order. Differentiating the integral introduces endpoint terms, in which each $x$ derivative at that endpoint costs at most one inverse power of $a$ and is accompanied by a derivative of the endpoint of order $a$. The integrand's limit as $a\to0$ retains the factor $(1-j^2x^2)^{-1/2}$. The remaining dependence on latitude and its derivatives contributes at most $O(a\log(1/a))$ after integration. These estimates apply to the angular sweep and the radial excess divided by their indicated powers of scale.
+
+The short angular legs depend smoothly on scale and shape variables in the rescaled coordinate $T/a$ at the lower endpoint, and in the original scaled coordinate at the upper endpoint. The divided shooting equations use the previously established vanishing orders of the join and length defects. Their uniform invertible Jacobians then bound each fixed finite number of scale derivatives of the shape variables, and their derivatives differ from their limiting $a=0$ values by $O(a\log(1/a))$. Smooth angular frame changes and the exact velocity-angle transport formula give the same control of the scale derivatives of the transport matrix. The common axis is normalized only after dividing its defining normal displacement by $\epsilon$, so its denominator has positive limit. In particular the transport contrast has a fourth-order Taylor remainder uniformly in $a$, and its third-order coefficient extends to $a=0$ with error $O(a\log(1/a))$.
+
+The first two terms of the normalized weak contrast are therefore
+
+$$
+12\sqrt3\,\gamma^2\chi_{\rm weak}
+=a\log(1/a)-a-\epsilon/4+
+O\bigl(a^2\log(1/a)+\epsilon a\log(1/a)+\epsilon^2\bigr).
+$$
+
+At a zero in the bracket already established, put $B=\epsilon/(4a_*)$. The remainder divided by $\epsilon$ is $O(\epsilon)$ there. The last display gives $B-\log B=L+\log4-1+o(1)$ because $B\asymp L$, and hence $B=L+\log L+\log4-1+o(1)$. The correction applies to every zero within that bracket.
+
+## Detecting actual transport without a registered axis {#ou-body-intrinsic-tip-weak-hidden-trace}
+
+Write $R$ for the relative actual transport at the axial zero, viewed as a rotation of the three-dimensional tangent space. The skew vector found above gives the rotation angle and trace deficit
+
+$$
+\vartheta(R)\sim\frac{\sqrt2}{4}\epsilon^3,
+\qquad
+3-\operatorname{tr}R\sim\frac{\epsilon^6}{8}.
+$$
+
+Indeed the skew norm is $|\sin\vartheta(R)|$ and the trace deficit is $2(1-\cos\vartheta(R))$. Both observables are invariant under a common change of tangent frame. Bounded additive error at most $\eta$ in each of the identity and relative-transport trace reports allows deterministic distinction precisely when $2\eta<3-\operatorname{tr}R$.
+
+In the exact waist register, a rational word $W$ with $n$ native and $m$ connector letters has $3-\operatorname{tr}W$ in $(4^n25^m)^{-1}\mathbb Z$. Achieving relative error at most one half on the nonzero deficit requires
+
+$$
+n\log4+m\log25\ \ge\ 6\log\gamma+O(1).
+$$
+
+If one uses integral outputs of three coordinate probes with common amplitude $H$, the trace deficit belongs to $H^{-1}\mathbb Z$, so the squared norm of each probe must be $\Omega(\gamma^{12})$.
+
+The trace deficit can still be compiled with $O(\log\gamma)$ letters by approximating $R$ to operator error at most a sufficiently small constant times $\gamma^{-3}$. For any two orthogonal matrices $R,W$, the identity $3-\operatorname{tr}R=\|I-R\|_{\mathrm F}^2/2$ gives
+
+$$
+\big|\operatorname{tr}R-\operatorname{tr}W\big|
+\le \tfrac12(\|I-R\|_{\mathrm F}+\|I-W\|_{\mathrm F})\|R-W\|_{\mathrm F}.
+$$
+
+Both distances to the identity are $O(\gamma^{-3})$ for this compilation. The error in the trace deficit is therefore at most a small constant times $\gamma^{-6}$, as required. The operator uses the same pure-factor spectral-gap construction as the oriented coordinate comparison.
