@@ -315,6 +315,20 @@ $$
 $$
 already account for all eight rational points. Their only positive $x$ is $d$, whereas $u^2$ would be a positive rational square. Neither $2$ nor $3$ is such a square. The obstruction concerns exact lags for rational initial spinors at fixed unit gain. Changing the gain, as in the shrinking-arc construction above, changes that arithmetic condition.
 
+### Which rational lag ratios admit a nondegenerate preparation? {#square-ou-rational-lag-rank}
+
+Fix a rational $Q>1$ and unit gain on the two native conjugation routes with $wz=xy$. Put $c=(Q-1)/(Q+1)$ and $E_c:y^2=x(x+1)(x+c^2)$. A rational preparation with positive leg lengths realizes $\log Q$ exactly if and only if $E_c$ has positive rank over $\mathbb Q$. In that case infinitely many unordered slope pairs give the lag.
+
+The [square test for the two junctions](#square-ou-rational-clock-ratios) sends a qualifying slope $X$ to the point $(X^2,X\sqrt{X^2+1}\sqrt{X^2+c^2})$. A rational point $P$ on $E_c$ with finite abscissa $x$ is twice a rational point exactly when $x,x+1,x+c^2$ are all rational squares. In particular the point from the slope is a rational double. This is the [halving criterion of Bekker and Zarhin, Theorem 2.1](https://arxiv.org/abs/1702.02255).
+
+For positive $x$, the tangent formula gives
+$$
+x(2P)=\frac{(x^2-c^2)^2}{4x(x+1)(x+c^2)}.
+$$
+The point $(c,c(1+c))$ thus doubles to $(0,0)$ and has order four. The three rational roots also give full rational $2$-torsion. By [Mazur’s rational torsion classification](https://doi.org/10.1007/BF02684339) the torsion subgroup is consequently $C_2\times C_4$ or $C_2\times C_8$, where $C_j$ denotes a cyclic group of order $j$. If a rational double $P$ is torsion, its rational half is torsion as well, so $P$ has order at most four. At positive $x$ it has no order two. It must then have order four, and the finite nonnegative $x(2P)$ must be the only nonnegative root, zero. The tangent formula forces $x=c$. The square test excludes this value because it gives an equal-slope pair with a collapsed leg. A nondegenerate preparation therefore gives a point of infinite order.
+
+Conversely, take a rational point $R$ of infinite order. For $n=1,2,\ldots$, each $2nR$ satisfies the three square conditions and has infinite order. Its abscissa is positive, since zero gives a point of order two, and it differs from $c$, where both points have order four. Its positive square root is an admissible slope $X$. At most two curve points share an abscissa, and swapping $X$ and $c/X$ identifies at most two slopes. Thus infinitely many distinct preparations remain even after forgetting that ordering.
+
 The exact exclusions for $Q_0=2,3$ leave a question for a finite-height experiment. Can rational preparations approach the corresponding prime reading while the gain stays at one? Take the rational circle slope $X=3/4$ and set $Y_*=(Q_0-1)/[X(Q_0+1)]$, which gives $4/9$ and $2/3$ respectively. The half-angle parameter $t_*=Y_*/(1+\sqrt{1+Y_*^2})$ is $(\sqrt{97}-9)/4$ or $(\sqrt{13}-3)/2$. For its positive continued-fraction convergents $p_j/q_j=t_j$, put
 $$
 Y_j=\frac{2t_j}{1-t_j^2},\qquad r_j=\frac{1+XY_j}{1-XY_j},\qquad e_j=\log r_j-\log Q_0.
