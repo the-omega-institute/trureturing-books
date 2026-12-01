@@ -243,30 +243,7 @@ Let $M$ be the optimum probability half-gap in any of the angular separation tes
 
 If a chosen label distribution is within total variation $\tau$ of uniform, the probability of the selected address set changes by at most another $\tau$. With that distribution common to both candidate states, the extra loss in probability half-gap is at most $\tau\sqrt{a^2+b^2}$, with the same $\sin(h/2)$ factor for a single lift. When using arithmetic labels, draw them independently of the candidate phase and the arithmetic score sample, and use the total variation of their label distribution for $\tau$. [Finite scheduling and total variation bounds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308229720)
 
-**Scheduling with smoothed prime powers.** Take $X>3$ and assign the 64 odd classes modulo $128$ to addresses by $2j+1\mapsto j$. Independently draw an odd integer $m\le X$ with weight $\Lambda(m)(1-m/X)$. The weight is supported on odd prime powers. Write $W_\chi=\sum_{m\le X}\Lambda(m)(1-m/X)\chi(m)$ for the Dirichlet characters modulo $128$. The principal character gives the total mass $W_0>0$. Write $\mu_X$ for the resulting address distribution. Character orthogonality gives, for each set $A$ of $k$ addresses,
-
-$$
-\begin{aligned}
-\mu_X(A)-\frac{k}{64}
-  &=\frac{\sum_{\chi\ne\chi_0}W_\chi\sum_{r\in A}\overline{\chi(r)}}{64W_0},\\
-\left|\mu_X(A)-\frac{k}{64}\right|
-  &\le \frac{\sqrt{k(64-k)}}{64}E_X,\qquad
-E_X=\frac{\big(\sum_{\chi\ne\chi_0}|W_\chi|^2\big)^{1/2}}{W_0}.
-\end{aligned}
-$$
-
-In the first line, identify $A$ with its odd residue classes. Dividing the principal term by the same total mass gives exactly $k/64$. The second line uses the squared norm $64k-k^2$ of the nonprincipal character coefficients. For example, select the 32 addresses with residues $1$ modulo $4$. Their bias is exactly $W_{\chi_4}/(2W_0)$, where $\chi_4$ is the lift to modulus $128$ of the nonprincipal character modulo $4$.
-
-A single linear smoothing gives the zero term a denominator $\rho(\rho+1)$. For a primitive character, divide Ethan S. Lee's integrated explicit formula in §4 before equation (22) by $X$. The nontrivial-zero term is $-\sum_\rho X^\rho/[\rho(\rho+1)]$. The remaining residues and trivial zeros contribute $O(1+\log X)$ at fixed conductor, alongside $X/2$ from the pole in the zeta case. Each nonprincipal primitive conductor has the same prime divisor $2$ as $128$, so lifting preserves its weighted sum exactly. For the principal character, removing powers of $2$ from the zeta sum costs at most $\log X$. Frozen classical RH and Dirichlet GRH put the nontrivial zeros of zeta and the nonprincipal primitive $L$-functions, respectively, on the critical line. Zero counting at fixed conductor makes the reciprocal denominators absolutely summable. Thus $W_0=X/2+O(\sqrt X)$, nonprincipal $W_\chi=O(\sqrt X)$, and $E_X=O(X^{-1/2})$. [Integrated explicit formula and zero counting](https://arxiv.org/pdf/2301.13457#page=15) · [Frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Frozen Dirichlet GRH](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)
-
-Round a continuous optimal weight $s_*$ to $k/64$ and use the actual weight $\mu_X(A)$ of the selected set. The score-error threshold loses at most
-
-$$
-\frac{LC}{2}\sqrt{a^2+b^2}
-\left(\left|s_*-\frac{k}{64}\right|+\frac{\sqrt{k(64-k)}}{64}E_X\right)
-$$
-
-against the continuous optimum. Here $C=1$ for full circular distance and $C=\sin(h/2)$ for a single lift of known orientation. The empty and full sets realize the pure settings exactly. The bound uses a label draw independent of both the candidate state and the arithmetic score sample. At $X=4096$, rational enclosures of the logarithms give $0.179029<E_X<0.179031$. The weight of the residues $1$ modulo $4$ exceeds $1/2$ by between $0.000383$ and $0.000384$. [Arithmetic scheduling derivation and interval check](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7308792211)
+Odd prime powers modulo $128$ supply an arithmetic distribution on the 64 addresses. With a linear smoothing, the principal character cancels in the exact normalization. Frozen classical RH and Dirichlet GRH give an additional threshold loss of order $X^{-1/2}$ at prime-power cutoff $X$. [Scheduling with smoothed prime powers](appendix-a-native-gate-calibration-and-clocks.md#ou-smoothed-prime-power-native-scheduling)
 
 ## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
 
