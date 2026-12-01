@@ -166,6 +166,8 @@ H\ge b\min(Y_s,Y_o).
 $$
 当 $Y_s\le Y_o$ 且 $(B+w)/2\le\beta$，或 $Y_o\le Y_s$ 且 $(L-K)/2\le\beta$，下界取等。前一条件检验同侧点对，后一条件检验异侧点对。两种纵坐标打平时，共用同一报告的混合仍无法把横坐标的绝对值降到异侧点对以下。特别地，$\ell\le\beta$ 时，$\delta<D_Q b\min(Y_s,Y_o)$ 是精确判别阈值。这里的 $D_Q$ 沿用同一素数平滑窗。 [端点最小值、取等及混合情形](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301672995)
 
+**裁剪决定的剩余情形（手工推导）。** 若整圆阈值与纵向下界都未取等，恰有 $\ell<\beta+\epsilon$、$2\epsilon<\ell+w$、$B+w>2\beta$。最不利的报告可取在距 $\pi/2$ 为 $r_*=\ell-\epsilon$ 的位置，此时外端点刚进入报告角域。令 $\phi_*=(\ell+w)/2-\epsilon$，则 $H=\cos\epsilon\cos((\ell-w)/2)/(\sin\phi_*/a+\cos\phi_*/b)$。在此之前，最优混合得分随报告偏离而不增。越过此点，两段可行弧都收缩，最小赋权范数不降。合并三个情形，可直接用 $\delta<D_QH$ 判别这两条线带。 [闭式阈值、匹配见证与边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301919189)
+
 **保留完整记录时的分辨率。** `ARGUED` 在这对固定时滞中，令 $C$ 表示比较器比特。已知 $C=i$ 后，完整记录 $X$ 的条件律记为 $K_i$，可以保留原始分数和独立抽到的零点标签。只要各路线共用比较器标定、谱样本律与接受方式，路线就只通过点击概率 $p$ 进入记录，给出 $P_p=(1-p)K_0+pK_1$。
 
 以点击概率 $q\in(0,1)$ 为参考，记 $w(X)=\Pr_q(C=1\mid X)$。贝叶斯公式给出似然比 $dP_p/dP_q=1+(p-q)(w-q)/(q(1-q))$。卡方散度 $\chi^2(P_p\Vert P_q)=\mathbb E_q[(dP_p/dP_q-1)^2]$ 等于 $(p-q)^2\operatorname{Var}_q(w)/[q^2(1-q)^2]$。 根据全方差公式，卡方散度至多为 $(p-q)^2/[q(1-q)]$。对于 $p\ne q$，当且仅当完整记录几乎处处确定原来的比较器比特时取等。若记录保留原得分 $S\in[-1,1]$，其两个条件均值之差为 $D_Q$。将得分中心化后与似然比差作柯西–施瓦茨估计，再用 $\operatorname{Var}_q(S)\le1$，所以 $D_Q^2(p-q)^2\le\chi^2(P_p\Vert P_q)$。
