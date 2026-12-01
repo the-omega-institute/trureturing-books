@@ -212,6 +212,18 @@ The term of order $1/\log H$ comes from the prime power $13$. Halving the spectr
 
 There is a size constraint on this experiment. If both positive leg angles are at most $\ell<\pi/2$ and the clock reads $-K\log(\text{overlap})$ for fixed $K>0$, the difference between first-leg times is strictly below $-K\log\cos\ell$. For a fixed geometry a prime-power term requires a spectral lag at least $\log2$. A further gain $g>0$ must therefore satisfy $g>\log2/(-K\log\cos\ell)$, whose right side is asymptotic to $2\log2/(K\ell^2)$ as $\ell$ shrinks. This necessary bound concerns the prime term in the fixed-lag formula. The two intermediate phases can differ at smaller lags as well.
 
+How closely can the same native gates approach the gain bound as the arcs shrink? Fix a prime power $Q\ge2$. For two positive leg angles $h<\ell<\pi/2$ in opposite orders, the first-leg clock difference is
+$$
+\Delta=K\log(\cos h/\cos\ell)=K\int_h^\ell \tan x\,dx .
+$$
+Calibrate the spectral gain to $g=\log Q/\Delta$. The lag seen by the two junctions is then exactly $\log Q$. Since $1\le\tan(x)/x\le\tan(\ell)/\ell$ on this interval, $\Delta=\tfrac K2(\ell^2-h^2)(1+O(\ell^2))$, even when the two leg lengths approach one another. For $h/\ell\to r<1$, this gives $g\ell^2\to 2\log Q/[K(1-r^2)]$. When $h/\ell\to1$, the product diverges. Equal legs have zero clock difference at every gain.
+
+The least asymptotic coefficient is accessible with the two native half-turn words above. Write $(A_t,B_t)=((1-t^2)/(1+t^2),2t/(1+t^2))$. Take $u=1/n$, $v=1/n^2$, $n\ge3$, and prepare
+$$
+p_n=(A_vA_u,B_vA_u,A_vB_u,B_vB_u).
+$$
+This is a rational unit spinor satisfying $wz=xy$. Conjugation by $i$ reverses the last two coordinates, giving overlap $A_u^2-B_u^2=\cos(4\arctan u)$. Conjugation by $j$ gives $\cos(4\arctan v)$. The two orders have the same endpoint, with right corners and leg angles $\ell_n=4\arctan u$ and $h_n=4\arctan v$ in opposite orders. As $n$ grows, $h_n/\ell_n\to0$ and $g_n\ell_n^2\to 2\log Q/K$. Taking $Q=2$ reaches the limiting coefficient in the preceding bound. This construction fixes the gate words and recalibrates the gain for each preparation.
+
 ## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
