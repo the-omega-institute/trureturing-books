@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "9a55199d10c44245480ca1bb7c7110aa9a7e70bb",
-  "pinned_at": "2026-12-01T15:39:16Z",
+  "commit": "178fab78ea904a08fb6ea07119e5b3da4136661c",
+  "pinned_at": "2026-12-01T19:09:32Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -490,8 +490,8 @@
       "module": "D5/S1/Deficit/Displacement/ZeckendorfNormSign",
       "name": "D5.S1.Deficit.Displacement.ZeckendorfNormSign.betaGolden_norm_sign_of_least_zeckendorf_index",
       "kind": "theorem",
-      "statement_id": "sha256:2aacb9544de445c7a33212f95d8597209daded1af99b7949cda907ca08d06aa8",
-      "line": 338,
+      "statement_id": "sha256:d39f79e39123e717c139ef8d4fc0796a8720cb8c7f2982e7525574e2a9798738",
+      "line": 281,
       "signature": "theorem betaGolden_norm_sign_of_least_zeckendorf_index {v k : ℕ} (hv : 0 < v) (hk : k ∈ wdigits v) (hmin : ∀ j ∈ wdigits v, k ≤ j) : (0 < norm (betaGolden v) ↔ Even k) ∧ (norm (betaGolden v) < 0 ↔ Odd k)"
     },
     "D5/S1/Deficit/ModelSet/GoldenCutAndProject.golden_model_set_subset_cut_and_project": {
@@ -6266,6 +6266,19 @@
       "statement_id": "sha256:b2e924babce804f3f9719fddb2c12d62480ce61f40ffe4665704dff036f55050",
       "line": 333,
       "signature": "theorem octave_selector_variable_moments {m : ℝ} (hm : m ∈ Ioo 0 1) (q z : ℝ) : (∃ t : Selector, Admissible t ∧ moment 0 t=m/2 ∧ moment 2 t=7/24*q ∧ moment 4 t=31/160*z) ↔ MomentRegion m q z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Estimation/ThreeApertureDeterminant.determinant_calibration": {
+      "module": "D5/S3/Estimation/ThreeApertureDeterminant",
+      "name": "D5.S3.Estimation.ThreeApertureDeterminant.determinant_calibration",
+      "kind": "theorem",
+      "statement_id": "sha256:d2959d3f0516024da62db581f47b97c442ac8622f478c7aa4ea4c6ecd3a27f55",
+      "line": 49,
+      "signature": "theorem determinant_calibration (w y : Fin n → ℝ) (a d : ℝ) (hw : ∀ i,0≤w i) (hy : ∀ i,0≤y i) (mass : ∑ i,w i=1) (ha : 0<a) (hd : 0<d) : determinant w y a d = (1-marginal w y a)*d^2/2* (∑ i,∑ j,(w i*factor (y i) a d)*(w j*factor (y j) a d)*(y i-y j)^2) ∧ (0<determinant w y a d ↔ ∃ i j,0<w i ∧ 0<w j ∧ 0<y i ∧ 0<y j ∧ y i≠y j)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -23412,7 +23425,7 @@
       "module": "D5/S3/Quantum/Entanglement/BipartiteSectorDecomposition",
       "name": "D5.S3.Quantum.Entanglement.BipartiteSectorDecomposition.hermitian_space_finrank",
       "kind": "theorem",
-      "statement_id": "sha256:d91fddbb5c9b9831b63bbf0112e5066e47b05a0c3016f153d5a44bbeeec3109e",
+      "statement_id": "sha256:2db14f059f9808775bed4a7bcd26bc9f0f94603d2d52db7ee256b053f5f21e90",
       "line": 133,
       "signature": "theorem hermitian_space_finrank (d : Nat) : Module.finrank ℝ (HermitianSpace d) = d ^ 2"
     },

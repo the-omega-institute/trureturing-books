@@ -782,11 +782,21 @@ Across $n$ independent records, estimate the covariance by the sample mean of th
 
 Let $R_i$ be the marginal success probability and $C_i$ the covariance of bit $0$ with bit $i$. Conditional on $Y$ in a shared block, the ordered event $01$ has probability $(1-u_0)u_i=a(u_0-u_i)/(id)$. Mixing the two regimes gives $C_i=\kappa[(1-R_0)R_i-(a/d)(R_0-R_i)/i]$. Here $(R_0,R_1,R_2)=(5/12,13/40,4/15)$ and $(C_1,C_2)=(1/320,1/360)$. The coefficient matrix for $\kappa,\kappa a/d$ has determinant $7/172800$, so the two equations uniquely recover $\kappa=1/2$ and $a=2$. If $Y$ takes only one value, the record law is the same for every sharing probability. Hold the three observed marginals fixed and impose $\kappa=1$ in the covariance equations. The first infers $a=179/88$ and the second $a=55/27$, so no single aperture fits both. Both endpoints give the same axial record law when they use the same preparation and sharing mechanism. [Derivation and exact check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306695560)
 
-Why can the two covariances calibrate an arbitrary nonconstant positive height? Take an independent copy $Z$ of $Y$ and put $H(y)=(y+a)(y+a+d)(y+a+2d)$. The determinant of the covariance coefficient rows, in the order $i=1,2$, is
+Why can two covariances calibrate the aperture and the sharing rate together? First take a finite height catalogue. Let $Z$ be an independent copy of $Y$ and put $H(y)=(y+a)(y+a+d)(y+a+2d)$.
+
+::: {.theorem #thm-ou-three-aperture-determinant title="The three-aperture calibration determinant" lean="D5/S3/Estimation/ThreeApertureDeterminant.determinant_calibration"}
+Let $a,d>0$ and let $Y$ have finitely many nonnegative height entries with nonnegative weights summing to one. Put $R_i=\mathbb E[Y/(Y+a+id)]$ for $i=0,1,2$ and $\Delta=(1-R_0)[R_2(R_0-R_1)-R_1(R_0-R_2)/2]$. Then
 $$
 \Delta=\frac{(1-R_0)d^2}{2}\,\mathbb E\!\left[\frac{YZ(Y-Z)^2}{H(Y)H(Z)}\right].
 $$
-Indeed, writing $f(y)=1/(y+a)$ gives $(u_0-u_i)/i=d f u_i$. Substitute in the determinant, then average the expression with the one obtained by exchanging $Y,Z$. The ratio $u_1(y)/u_2(y)=1+d/(y+a+d)$ yields the squared difference. Two independent draws from a nonconstant strictly positive law differ with positive probability, so $\Delta>0$. For $\kappa>0$ the equations determine $\kappa$ and $\kappa a/d$, and their ratio fixes the aperture. At $\kappa=0$ these two equations identify only the zero sharing probability. [Determinant calculation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318021642)
+The determinant is positive exactly when two distinct positive heights each have positive weight.
+:::
+
+::: proof
+Exchanging $Y$ and $Z$ and averaging turns a difference of products into a square. Every summand is nonnegative. A positive contribution requires two different positive heights with positive weights. The full proof is checked by the Lean kernel.
+:::
+
+The same symmetrization applies to an arbitrary nonconstant strictly positive law. Put $f(y)=1/(y+a)$. Then $(u_0-u_i)/i=d f u_i$, and $u_1(y)/u_2(y)=1+d/(y+a+d)$ gives the squared difference above. Two independent draws differ with positive probability, so $\Delta>0$. For $\kappa>0$ the equations determine $\kappa$ and $\kappa a/d$, and their ratio fixes the aperture. At $\kappa=0$ these two equations identify only the zero sharing probability. [Determinant calculation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318021642)
 
 Do all three pair tables always suffice? Actual zero heights give $Y=g^2+1/4>0$. In a synthetic calibration allowing $Y=0$, the integrand vanishes whenever the law has only one positive height. Suppose $\Pr(Y=y)=q=1-\Pr(Y=0)$ with $0<q<1$ and $y>0$. Then $R_i=h/(s+id)$, where $s=y+a=dR_1/(R_0-R_1)$ and $h=qy=sR_0$. With $B_i$ denoting bit $i$, put $A=\mathbb E[B_0B_1]/(R_0R_1)-1$ and $T=\mathbb E[B_0B_1B_2]/(R_0R_1R_2)-1$. Under sharing, the probability that $j$ specified bits are all one is $q^{1-j}$ times the product of their marginals. Hence $A=\kappa(q^{-1}-1)$ and $T=\kappa(q^{-2}-1)$. For $\kappa>0$ the three-bit record gives $q=A/(T-A)$, $y=h/q$, $a=s-y$ and $\kappa=Aq/(1-q)$. At $d=1$, for instance, the two models $(q,y,a,\kappa)=(1/2,2,2,1/3),(2/3,3/2,5/2,2/3)$ agree on every entry of all three pair tables. Their triple success probabilities are $1/60$ and $11/720$, respectively. [Reconstruction and full record tables](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318319271)
 
