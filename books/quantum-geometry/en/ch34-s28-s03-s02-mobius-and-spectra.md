@@ -658,7 +658,7 @@ At any common time $v$, the product of unit phases specified by an integer relat
 :::
 
 ::: {.corollary #cor-ch31-relation-left-limsup title="A positive phase deficit lowers the left-endpoint coefficient" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHWeightedRelationLimsup.signed_window_limsup_le_of_eventually_disjoint_relations"}
-Use the actual zero weights of [@thm-ch31-weighted-phase-limsup], and suppose $\mu(r)\ne0$. If there exists $\varepsilon>0$ such that, for every sufficiently large $T$, there is a family of nonzero integer relations with disjoint supports for which the second bound in [@thm-ch31-relation-phase-deficit] is at least $\varepsilon$, then
+The frozen theorem [@conj-riemann-hypothesis] supplies the formal statement's `RiemannHypothesis` argument, placing every actual nontrivial zero on the critical line. Use the actual zero weights of [@thm-ch31-weighted-phase-limsup], and suppose $\mu(r)\ne0$. If there exists $\varepsilon>0$ such that, for every sufficiently large $T$, there is a family of nonzero integer relations with disjoint supports for which the second bound in [@thm-ch31-relation-phase-deficit] is at least $\varepsilon$, then
 
 $$
 \limsup_{L\downarrow0}

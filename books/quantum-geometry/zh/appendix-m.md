@@ -34,6 +34,24 @@ $$
 
 去权时，在 $(0,1]$ 乘 $x^\epsilon$ 只会缩小范数，在 $(1,\infty)$ 则直接用尾和 $x^{-1}\sum_{a>N}a^{-1-2\epsilon}\ll_\epsilon x^{-1}N^{-2\epsilon}$。端点 $\epsilon=1/4$ 得到 $N^{-1/12}$ 的范数误差。这里的常数允许依赖固定的阻尼参数。 [Báez–Duarte，§2，引理 2.1 与式 (2.7)](https://arxiv.org/abs/math/0202141v2)
 
+**一阶 Riesz 加权截断。** 在同一有限伸缩空间中，可给第 $a$ 项乘上权重 $1-a/X$。令 $S_X(t)=\sum_{1\le a\le\lfloor X\rfloor}\mu(a)a^{-s_+}(1-a/X)$。移线估计给出：固定 $0<\epsilon<1/2$、$0<b<\epsilon$ 和 $\delta>0$，存在单个 $C>0$，对所有实数 $X\ge1$ 与 $t$ 都有
+
+$$
+|S_X(t)-1/\zeta(s_+)|\le C X^{-b}(1+|t|)^\delta.
+$$
+
+移线停在实部 $-b$，所以倒数 ζ 所取的实部至少为 $1/2+\epsilon-b$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，该半平面内 ζ 的非极点都不为零。倒数在 ζ 的极点处解析延拓，因此移线只跨越 Perron 核在移线变量 $z=0$ 的极点。[主仓形式化](https://github.com/the-omega-institute/trureturing/issues/36666)
+
+对固定 $0<\epsilon\le1/4$，取 $\delta=1/16$。右侧 ζ 增长界在大高度给出指数 $1/16$ 的控制，低高度由连续性覆盖。再用反射界，可将乘以 $\zeta(s_-)/s_-$ 后的平方误差控制在 $O_{\epsilon,b}(X^{-2b}(1+|t|)^{-7/4+2\epsilon})$。此处用了 $|s_-|\ge(1+|t|)/5$。积分得 $O_{\epsilon,b}(X^{-2b})$。常数可以依赖 $\epsilon$ 和 $b$。[右侧 ζ 增长界](https://github.com/the-omega-institute/trureturing/blob/36e92a1039e6eb40dbe924fd04397a7fc0b97ba7/D5/S3/Weil/ZetaPntBounds/MobiusBoundaryClusterExclusion.lean#L474)
+
+**正半轴上的截断速率（书面推导）。** 固定 $0<b<\epsilon\le1/4$，令 $G_X(x)=x^{-\epsilon}\sum_{a\le\lfloor X\rfloor}\mu(a)a^{-2\epsilon}(1-a/X)\rho_a(x)$，并令 $G(x)=x^{-\epsilon}f_{2\epsilon}(x)$。当 $0<\Re s<1$ 时，全正半轴恒等式为 $\int_0^\infty x^{s-1}\rho_1(x)\,dx=-\zeta(s)/s$。换元 $u=ax$，在角频率约定 $\mathcal M g(t)=\int_0^\infty x^{-1/2+it}g(x)\,dx$ 下得到 $\mathcal M G_X(t)=-(\zeta(s_-)/s_-)S_X(t)$。每个有限和在零附近为 $O(x^{-\epsilon})$，在无穷远为 $O(x^{-1-\epsilon})$，所以有限和及其差都满足 Mellin–Plancherel 所需的平方可积与绝对收敛条件。[Báez–Duarte，第 2.2 节，式 (2.6)–(2.7)](https://arxiv.org/pdf/math/0202141v2#page=4)
+
+作有限差时，倒数 ζ 项抵消。由上面的估计、$|u-v|^2\le2(|u|^2+|v|^2)$ 及使用测度 $dt/(2\pi)$ 的 Mellin–Plancherel 恒等式，得到 $\|G_Y-G_X\|_2^2\ll_{\epsilon,b}Y^{-2b}+X^{-2b}$。对每个 $x>0$，$\rho_a(x)\le1/(ax)$ 给出与截断无关的可和上界 $x^{-1-\epsilon}a^{-1-2\epsilon}$，所以沿整数 $Y\to\infty$ 有 $G_Y(x)\to G(x)$。对有限差的平方应用 Fatou 引理，得到
+$$
+\|G-G_X\|_{L^2(0,\infty)}\ll_{\epsilon,b} X^{-b}\qquad (X\ge1).
+$$
+因此上述分数部分级数就是 $L^2$ 极限。这里固定阻尼，令 $\epsilon$ 趋零需要另行控制下文的 ζ 比值。[Lean 形式化](https://github.com/the-omega-institute/trureturing/issues/37012)
+
 **阻尼趋零时的 Poisson 能量。** 令 $s_0=1/2+it$，$\xi(s)=A(s)\zeta(s)$，其中 $A(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$。置 $\Xi(z)=\xi(1/2+iz)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\Xi$ 的零点均为实数。将相反的零点配对，Hadamard 乘积写为 $\Xi(0)\prod_{\gamma>0}(1-z^2/\gamma^2)^{m_\gamma}$，其中 $\gamma$ 遍历不同的正零点纵坐标，$m_\gamma$ 为解析重数。由 $\sum_{\gamma>0}m_\gamma/\gamma^2<\infty$，乘积在紧集上一致收敛。商
 
 $$
@@ -83,6 +101,143 @@ $$
 $$
 
 去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率与这两个小阻尼首项均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
+
+**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。在 $(0,1]$，乘 $x^{k\epsilon}$ 保留原有的固定阻尼尾界。在 $(1,\infty)$，用绝对和控制 $x^{-1-\beta\epsilon}N^{-2\epsilon}$。因此 $L^2$ 极限的变换为
+
+$$
+\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
+{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
+$$
+
+完备化以后，ζ 比值中的完备函数之商为 $\overline{B_\epsilon(t+ik\epsilon)}$。两条横向位移的长度均至多 $2\epsilon$，原有的固定带对数导数估计对 $k$ 一致，给出 $O(\epsilon)$ 的范数修正。取 $a=1/2$ 对应 Mellin 范数。对每个固定 $a>0$，记 $S_1=\sum_\gamma m_\gamma P_a(\gamma)$。Poisson 恒等式的第一项是 $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$，其中余项对 $k$ 一致。
+
+模平方亏损中，第 $\gamma$ 个因子为
+$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$。
+令 $t=\gamma+(1+k)\epsilon u$，并置
+
+$$
+r=\frac{4k}{(1+k)^2},\qquad
+F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
+G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du.
+$$
+
+逐零点极限对 $k$ 一致，因为缩放后的亏损不超过 $m_\gamma/(1+u^2)$。有限不同零点间的交叠仍为 $O(\epsilon^3)$。Poisson 卷积将余下的亏损积分除以 $\epsilon$ 后控制在 $4\pi k/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_{a+(1+k)\epsilon}(\gamma)$ 以内，一致可和。因此在 $a=1/2$ 时，对全部 $k\in[0,1]$ 一致有
+
+$$
+\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
+=\epsilon C(k)+o(\epsilon),\qquad
+C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
+$$
+
+$C(0)$ 给出 $S_1$，而 $k\mapsto r$ 是 $[0,1]$ 上的严格递增双射，故整条曲线给出 $G$。在积分的半轴上换元 $y=r/(1+u^2)$，得到 Abel 积分
+
+$$
+\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
+\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
+=\pi\int_0^z F(y)y^{-3/2}\,dy .
+$$
+
+第二个等式交换两层积分后使用 $\mathrm B(1/2,1/2)=\pi$，由 $0\le F(y)\le S_1y$ 保证可积。微分恢复 $0<z<1$ 的 $F(z)$，连续性给出 $F(1)$。若 $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$，则 $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ 的幂级数系数依次给出每个重数组的权重。
+
+**反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是
+
+$$
+F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n.
+$$
+
+写 $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$。把 $y=r/(1+u^2)$ 代入，$G$ 差等于 $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$。Beta 积分给出 $I_{n+1}/I_n=1-1/(2n)$。若 $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$，去权端点的差精确为
+
+$$
+\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
+\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
+$$
+
+令 $x=n(1-r)$。用 $1+k=2/(1+\sqrt{1-r})$，对 $x\in[0,n]$ 有
+
+$$
+\frac{\Delta_n(k)}{\Delta_n(1)}
+=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
+\le (1+2x)e^{-x}\le 2/\sqrt e.
+$$
+
+在 $x=1/2$，左边趋近 $2/\sqrt e$。故全曲线的一致差渐近于 $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$。这两组抽象权重表明，即使总质量和一阶矩已知，一般重数权重的反演在一阶矩加权距离下也缺乏统一连续性。 [书面推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+
+**可变 Poisson 窗恢复纵标。** 前面的 Mellin 范数固定 $a=1/2$。若能读取不同窗宽的边界系数 $C_a(0)$，则 $C_a(0)/(8a)=T(a^2)$，其中
+
+$$
+u_\gamma=\gamma^{-2},\qquad
+\nu=\sum_{\gamma>0}m_\gamma u_\gamma\delta_{u_\gamma},
+\qquad T(x)=\int\frac{d\nu(u)}{1+xu}.
+$$
+
+因正负纵标配对，上式只对正纵标求和。正纵标与零相隔且 $\sum_{\gamma>0}m_\gamma u_\gamma<\infty$，故 $\nu$ 是支撑在 $[0,R]$ 的有限测度，$R=\sup_\gamma u_\gamma$。积分在 $\mathbb C\setminus(-\infty,-1/R]$ 上解析。任意正窗宽开区间的精确读数由恒等定理决定 $T$，再由零处的 Taylor 系数 $(-1)^j\int u^j\,d\nu$ 决定测度。最后一步用多项式在 $[0,R]$ 上逼近连续函数。每个非零原子给出纵标 $u^{-1/2}$ 与重数 $\nu(\{u\})/u$。
+
+有限窗宽也有精确的重合。给定 $d$ 个不同的正有理平方窗宽 $x_i$，取 $d+3$ 个不同的正有理 $u_j$，作有理函数
+
+$$
+D(x)=\frac{x\prod_{i=1}^{d}(x-x_i)}{\prod_{j=1}^{d+3}(1+xu_j)}
+=\sum_{j=1}^{d+3}\frac{c_j}{1+xu_j}.
+$$
+
+在 $-1/u_j$ 处计算部分分式系数，得到非零有理数 $c_j$，按节点顺序交替取号。由 $D(0)=0$ 及 $xD(x)\to0$ 得 $\sum_jc_j=0$ 和 $\sum_jc_j/u_j=0$。将 $|c_j|/u_j$ 同乘一个公分母，可在两种符号组的不同纵标上赋予整数重数。所得两谱的总计数与 $\nu$ 质量相等，全部指定读数均相等。这个节点数是锐的。若两有限谱在 $q$ 个节点有非零差值，通分后由等总计数得分子次数至多 $q-2$，又由等质量和 $d$ 个正窗宽得到 $d+1$ 个不同根，所以 $q\ge d+3$。
+
+**全窗宽读数的稳定性。** 对 $A>0$ 取等距节点 $u_j=A(1+j/n)$。用 $\binom nj$ 作整数重数，按 $j$ 的奇偶分出两谱，再将读数除以共有的正纵标计数 $2^{n-1}$。两谱的归一化 $\nu$ 质量都是 $3A/2$，因支撑互斥，测度差的总变差范数为 $3A$。置 $h=A/n$。由 $1/(1+xu)$ 的 $n$ 阶有限差分恒等式及 $u/(1+xu)=(1-1/(1+xu))/x$，得到
+
+$$
+|\Delta T(x)|=\frac{2^{1-n}n!h^n x^{n-1}}{\prod_{j=0}^n(1+xu_j)}
+\qquad (x>0).
+$$
+
+当 $n\ge2$，$x=0$ 的差为零。令 $t=Ax$、$v=t/n$、$c_j=1+j/n$。从分母提出 $t^{n+1}\prod_j c_j$，余下因子的倒数为 $\prod_j(1+(nv c_j)^{-1})^{-1}$，其在 $v>0$ 的紧集上一致趋于 $e^{-(\log2)/v}$。这里用对数展开和 $n^{-1}\sum_j c_j^{-1}\to\log2$。原式提出的系数为 $2^{1-n}A/\binom{2n}{n}$，还带有 $t^{-2}$。乘 $8\sqrt{x}$ 后得到每个正纵标的 Poisson 能量差。两种极值分别来自 $v^{-p}e^{-(\log2)/v}$，其中 $p=2$ 或 $p=3/2$。大 $v$ 的尾部由 $v^{-p}$ 控制。小 $v$ 处用 $c_j\le2$ 及分母展开的三次项把读数限制在 $O(v^{3-p})$。于是可以在全区间取极限极值，它在 $v=\log2/p$ 达到，给出
+
+$$
+\begin{aligned}
+\sup_{x\ge0}|\Delta T(x)|
+&\sim\frac{8A\sqrt\pi}{e^2(\log2)^2}\,8^{-n}n^{-3/2},\\
+\sup_{a>0}|\Delta C_a(0)|
+&\sim16\sqrt{\pi A}\left(\frac{3}{2e\log2}\right)^{3/2}8^{-n}n^{-1}.
+\end{aligned}
+$$
+
+这里的两谱给出边界读数在总变差距离下的反演误差。纵标与重数的恢复和两条渐近式为书面推导。 [推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293075249)
+
+**最少有限取样与输运距离。** 已知总计数和倒平方质量，若每谱至多有 $m$ 个不同正纵标，$2m-2$ 个不同的正实尺度已足以识别。每个谱差至多有 $2m$ 个活跃节点，此时非零分子的根数要求至少 $2m+1$ 个节点。对 $m\ge2$，取 $2m-3$ 个不同的正有理平方尺度，交替构造恰好给出两侧各 $m$ 个节点。若 $m=1$，非空谱的唯一 $u$ 直接等于质量除以计数。
+
+对于等距奇偶谱，计数概率在 $u_k,u_{k+1}$ 之间的累计差绝对值为 $2^{1-n}\binom{n-1}{k}$。两边 $\nu$ 各自除以质量 $3A/2$ 后，相应累计差绝对值为 $\tfrac23\,2^{1-n}[\binom{n-1}{k}+\binom{n-2}{k-1}]$，以零补负指标。两式由交替二项和得到，各自关于 $k$ 的和为一。一维 $W_1$ 是累计差绝对值的积分，两种概率谱因此都有 $W_1=A/n$。全窗宽误差按 $8^{-n}$ 乘以 $n$ 的幂衰减，所以在允许谱规模增长的这些归一化谱上，不存在常数与谱规模无关的正指数 Hölder 界。 [取样下界与输运复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293207509)
+
+**固定窗宽区间的对数模连续。** 设两归一化谱测度支撑于 $[0,R]$，在一个固定正 $x$ 区间上的 $T$ 读数一致差为 $\delta$。取其中的闭子区间 $x=x_0+ht$，$-1\le t\le1$，缩小 $h$ 使 $r=hR/(1+x_0R)<1/3$。令 $v=hu/(1+x_0u)$，将两测度之差先乘 $(1+x_0u)^{-1}$，再推前到 $[0,r]$，记为 $\eta$。读数差为 $\sum_{j\ge0}(-t)^jm_j$，其中 $m_j=\int v^j\,d\eta$。截到 $M$ 次的几何尾为 $O(r^M)$。在 $[-1,1]$ 上取 Chebyshev 展开，各系数至多为多项式一致范数的两倍。由 Chebyshev 递推，第 $j$ 个基多项式的幂系数绝对和至多 $3^j$，因此
+
+$$
+\max_{0\le j\le M}|m_j|\le C3^M(\delta+r^M).
+$$
+
+取任意一阶 Lipschitz 测试函数 $f$，由等质量可设 $f(0)=0$。变换后的 $g(v)=(1+x_0u(v))f(u(v))$ 有一致的幅度和 Lipschitz 界，因为 $u(v)=v/(h-x_0v)$ 在 $[0,r]$ 上的分母有正下界。[Jackson 逼近](https://doi.org/10.1090/S0002-9947-1912-1500930-2)给出次数至多 $N$、误差 $O(1/N)$ 的多项式。它可由 $g(r(1+\cos\theta)/2)$ 与归一化的 $\bigl(\sin(m\theta/2)/\sin(\theta/2)\bigr)^4$ 卷积得到。核的归一化前质量为 $\Theta(m^3)$，一阶绝对矩为 $O(m^2)$，所得偶三角多项式的次数为 $2m-2$。重标度 $t=2v/r-1$ 后，Chebyshev 估计使该逼近的幂系数绝对和至多为 $CL^N$，其中 $L=3(1+2/r)$。
+
+把多项式对 $\eta$ 的积分用上述矩界控制，再加上逼近误差，得到 $C/N+CL^N3^M(\delta+r^M)$。取 $M=kN$ 且 $L(3r)^k<1$，再取 $N=\lfloor\log(1/\delta)/(2\log(L3^k))\rfloor$。两项附加误差分别被 $\sqrt\delta$ 和一个关于 $N$ 的指数衰减量控制。[Kantorovich–Rubinstein 对偶](https://doi.org/10.1090/gsm/058)给出 $W_1\le C/\log(1/\delta)$。当 $\delta=0$，由解析唯一性两谱相等。奇偶整数谱在全部窗宽上已实现指数小的读数差，因而同样给出任意固定正窗口上的对数阶下界。上下界适用于归一化后、规模可增长的谱类。 [对数模连续的推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293339333)
+
+**有限窗宽样本。** 在同一子区间取 $d$ 个 Chebyshev–Gauss 节点 $t_i=\cos((2i+1)\pi/(2d))$，$0\le i<d$。若 $M<d$，截断多项式与任一 Chebyshev 基函数的乘积次数至多 $2d-2$，故在节点上用离散正交即可求出系数。每个系数至多是节点最大模值的两倍，原矩界仍成立。令 $N$ 还满足 $kN<d$，得到
+
+$$
+W_1\le C\left(\frac1d+\frac1{1+\log_+(1/\delta)}\right).
+$$
+
+当 $\delta=0$，第二项取零。当次数不足时直接用 $W_1\le R$。将平方窗宽替换为误差至多 $e^{-cd}$ 的互异正有理数。每个归一化转移在正轴上是 $R$-Lipschitz 的，所以新旧样本差只引入 $2Re^{-cd}$，上界仍为同阶。
+
+对任意预先固定的 $d$ 个不同正有理平方窗宽，在 $[A,2A]\subset[0,R]$ 等距选取 $d+3$ 个 $u_j$。部分分式构造的两组整数谱在全部样本上读数相等。把两谱除以共同的倒平方质量后，任何输运至少跨一个网格距 $A/(d+2)$。再结合全窗宽的对数噪声下界，上式量级对固定设计是锐的。 [有限采样推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4685#issuecomment-7293443137)
+
+**固定节点上限时的锐指数。** 设两个归一化谱均支撑于固定区间 $[A,R]\subset(0,\infty)$，各至多有 $m\ge2$ 个正纵标，并有相同的计数不变量 $\int u^{-1}\,d\nu$。在 $d=2m-2$ 个不同正平方尺度上记读数最大差为 $\delta$。对足够小的读数差和谱内分离度 $\sigma$，允许的最坏 $W_1$ 误差量级为
+
+$$
+\min\{\delta^{1/(2m-1)},\,\delta\sigma^{-(2m-2)}\}.
+$$
+
+通分后，$q\le2m$ 个活跃节点给出分母 $Q(x)=\prod_j(1+xu_j)$。等计数使分子次数至多 $q-2$，等质量给出零处的分子值。用这些已知值和 $d$ 个固定样本做多项式插值，分子的各系数皆为 $O(\delta)$。由 $Q(0)=1$ 且所有 $u_j\le R$，读数差在零处的前 $2m$ 个 Taylor 系数也为 $O(\delta)$，包括次数 $0$ 至 $2m-1$ 的幂矩差。
+
+以尺度 $\eta$ 卷积平滑 1-Lipschitz 测试函数，误差为 $O(\eta)$，第 $j$ 阶导数为 $O_j(\eta^{1-j})$。在活跃节点对平滑后的函数作 Newton 插值。除差中值定理给出插值多项式的幂系数绝对和 $O(\eta^{-(q-2)})$。因此 $W_1\le C[\eta+\delta\eta^{-(2m-2)}]$，取 $\eta=\delta^{1/(2m-1)}$。有谱内分离时，任意三个活跃节点至少有两个差值同号，故其跨度至少为 $\sigma$。一阶除差至多为一。递推时每升一阶至多乘 $2/\sigma$，故可对原测试函数插值，得 $W_1\le C\delta\sigma^{-(2m-2)}$。这里允许任意小的正权重。
+
+令 $n=2m-1$，将二项奇偶整数谱放在 $u_j=U+(j-n/2)h$ 上。两谱原始计数都为 $2^{n-1}$，倒平方质量都为 $2^{n-1}U$。在固定正尺度上，读数差由有限差分式给出 $\Theta(h^n)$。累计质量差求和给出 $W_1=h$。该族达到碰撞指数。
+
+为同时控制两个参数，在 $[A,R]$ 内放置交错的成对节点 $U+jS$、$U+jS+\tau$，$0\le j<m$，其中 $S$ 取与 $\max(\sigma,\delta^{1/n})$ 同阶且 $S\ge\sigma$，$\tau$ 取足够小的常数倍 $\delta S^{-(n-1)}$。使用分子 $x\prod_{i=1}^{d-1}(x-x_i)$ 的部分分式。每个留数分母含一个量级为 $\tau$ 的节点差，其余差量级为 $S$。归一化后末样本的差为 $O(\tau S^{n-1})$，前 $d-1$ 个样本相等。任意跨支撑输运至少走 $\tau$，得到匹配下界。选有理节点和有理平方窗宽可清分母得到整数重数，计数与质量在每对谱内相同。两种误差界均为书面推导。 [有限谱稳定性推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4698#issuecomment-7293706305)
 
 ::: {.remark #rem-appm-nyman-zero-tail-rate title="零尾部配平与首个 Li 速率的保留（手工推导）"}
 上尾部可以精确消去，但须分别核对趋零与尖锐速率。沿用 [@prop-ch34-nyman-beurling-frozen-facts] 的记号，对 $N\ge1$ 与实系数 $c=(c_1,\ldots,c_N)$，令

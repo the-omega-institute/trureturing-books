@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "18f58ea02f162829c2692ec8a80dc129f8faba35",
-  "pinned_at": "2026-11-30T23:41:41Z",
+  "commit": "c1cea6d090d6580b7add42c20b52c4a8f9e47261",
+  "pinned_at": "2026-12-01T04:21:17Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14568,6 +14568,19 @@
       "statement_id": "sha256:ac2a549469152986fd28611f54c52d8b72c6c4cdae7c922673fa411a72fb20f9",
       "line": 54,
       "signature": "theorem quadratic_closure_iff (P L : E →ₗ[ℝ] E) (B : E →ₗ[ℝ] E →ₗ[ℝ] E) (hP : ∀ x, P (P x) = P x) : (∃ f : E → E, ∀ x, P (vectorField L B x) = f (P x)) ↔ (∀ b, P b = 0 → P (L b) = 0) ∧ (∀ b, P b = 0 → P (B b b) = 0) ∧ (∀ a b, P a = a → P b = 0 → P (B a b + B b a) = 0)"
+    },
+    "D5/S3/Observer/Tomography/AdaptiveQuarterObserver.trace_identifies": {
+      "module": "D5/S3/Observer/Tomography/AdaptiveQuarterObserver",
+      "name": "D5.S3.Observer.Tomography.AdaptiveQuarterObserver.trace_identifies",
+      "kind": "theorem",
+      "statement_id": "sha256:b2ebc1082dae17056b63a9b436ff845fb4d750a4ffacb26cdf4406283af37daf",
+      "line": 113,
+      "signature": "theorem trace_identifies (x y z w c s c' s' : K) (h : Trace x y z w c s) (h' : Trace x y z w c' s') : c=c' ∧ s=s'",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound.finite_rank_concentration_mode_bound": {
       "module": "D5/S3/Observer/Tomography/FiniteRankConcentrationModeBound",

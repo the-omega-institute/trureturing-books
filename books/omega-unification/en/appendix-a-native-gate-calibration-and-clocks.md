@@ -28,6 +28,92 @@ $$
 
 If two words close, each unit axis maps to itself up to sign. Their inner product is $-1/3$, so its invariance forces the two signs to agree. Two positive signs give the identity rotation. Two negative signs give a half-turn about the common normal. For the first two axes take the normal $(0,1,-1)/\sqrt2$. The formula above gives return distance $\sqrt2$ on the third circuit at every unit input for this half-turn. If all three words close, the three independent axes must carry the same sign. Taking all signs negative would give determinant $-1$, so $R$ is the identity and $u=\pm1$. All gates then act as originally calibrated. Any two distinct body diagonals admit the half-turn just described, making three tests minimal within this family of four-gate commutators. The conclusion assumes the same left multiplication throughout the negative component and a full signed return reading.
 
+<a id="ou-native-cycle-rh-loss"></a>
+
+## RH mean comparison for the finite native cycle
+
+One resettable native input already compares identity with the native conjugation cycle. Does the actual-zero response preserve a positive mean gap, and how much variance does finite-ensemble loss control? The following is a `written deduction / ARGUED`. Use [the response $R_Q$ in the main text](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock), with its full normalization, $Q\ge4096$ including $Q=\infty$, and all secant slopes in $[c,3c]$, where $c=gA_2/(2d^2MS)>0$. Signed zero occurrences, with multiplicity, follow the full Poisson law. Scores outside the cutoff are zero and the denominator remains the full-spectrum $MS$, without conditioning on the cutoff.
+
+Classical RH is a proved input: Levent Alpöge's [frozen theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) puts the actual nontrivial zeros on real part $1/2$, with official axiom record `{Classical.choice, Quot.sound, propext}`. The main text's explicit formula, background, and cutoff estimates provide the secant interface used here. The finite-group and variance deductions below add no Lean verification or strict Omega `axioms=[]` record. Rational preparation nodes do not make the spectral probabilities or $R_Q$ means rational.
+
+### Endpoint loss for both preparations and all equality cases
+
+The [six-direction joint law](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#ch38-native-cycle-finite-loss) uses $H_i(q)=qi\bar q$ and $C(q)=u q\bar u$, $u=(1+i+j+k)/2$. Uniform twelve-projective-state and uniform sixty-four-address preparation are different laws. Put $p=1/3$ or $1/2$, respectively. The scalar $x=H_i(q)\cdot i$ has masses $p/2,1-p,p/2$ at $-1,0,1$. The pair $(x,x(Cq))$ has mass $p/4$ at each of the four endpoint pairs $(\pm1,\pm1)$ and remaining mass $1-p$ at $(0,0)$.
+
+First take any real function $R$ with finite values at these three points. Set
+
+$$
+s=R(0)-R(-1),\quad t=R(1)-R(0),\quad
+\Delta=s+t,\quad h=t-s.
+$$
+
+After subtracting $R(0)$, the readings are $-s,0,t$, with mean $ph/2$ and second moment $p(s^2+t^2)/2$. Only the two opposite-sign endpoint pairs contribute to the loss, so
+
+$$
+D_p^2=\frac{p\Delta^2}{2},\qquad
+V_p=\frac{p\Delta^2}{4}+\frac{p(1-p)h^2}{4}
+=\frac{D_p^2}{2}+\frac{p(1-p)h^2}{4}.
+$$
+
+Thus twelve points give $D_{12}^2=\Delta^2/6$ and $V_{12}=\Delta^2/12+h^2/18$; sixty-four addresses give $D_{64}^2=\Delta^2/4$ and $V_{64}=\Delta^2/8+h^2/16$. Without secant restrictions, $D_p=0$ exactly when $R(1)=R(-1)$, and $V_p=0$ exactly when all three values agree. These statements do not control values between the nodes. If $\Delta=0$ but $h\ne0$, variance is still positive.
+
+Suppose every secant slope of $R$ on $[-1,1]$ lies in $[a,b]$, with $0<a\le b$. Then $s,t\in[a,b]$ and
+
+$$
+\frac{|t-s|}{t+s}\le\frac{b-a}{b+a},\qquad
+\frac12D_p^2\le V_p\le
+\left[\frac12+\frac{1-p}{2}\left(\frac{b-a}{b+a}\right)^2\right]D_p^2.
+$$
+
+The lower bound is equality exactly when $s=t$. For $a<b$, the upper bound is equality exactly when $(s,t)=(a,b)$ or $(b,a)$. For necessity, on $t\ge s$ the ratio $(t-s)/(t+s)$ increases with $t$ and decreases with $s$; the other half is symmetric. When an endpoint secant attains $a$, the function $R(x)-ax$ is nondecreasing with equal endpoints on that half-interval and hence constant throughout it. Apply the same argument to $bx-R(x)$ for an attained upper slope. Thus upper equality means precisely that $R$ is affine on the two half-intervals with slopes $a,b$ in either order. The loss range is $a\sqrt{2p}\le D_p\le b\sqrt{2p}$, with endpoint equality precisely when $R$ is affine on all of $[-1,1]$ with slope $a$ or $b$, respectively. If $a=b$, the whole class consists of affine functions of that slope, and both variance constants equal $1/2$.
+
+For the actual $R=R_Q$, take $a=c,b=3c$ to obtain
+
+$$
+\begin{aligned}
+&2c\le\Delta_Q\le6c,\\
+&\frac12D_{12}^2\le V_{12}\le\frac7{12}D_{12}^2,
+\qquad c\sqrt{2/3}\le D_{12}\le3c\sqrt{2/3},\\
+&\frac12D_{64}^2\le V_{64}\le\frac9{16}D_{64}^2,
+\qquad c\le D_{64}\le3c.
+\end{aligned}
+$$
+
+Every constant is sharp for the stated secant class: a continuous piecewise affine function with slopes $c,3c$ on the two halves attains each upper variance bound, and constant slope $c$ or $3c$ attains the loss endpoints. For the actual analytic response $R_Q$ we use the bounds without asserting attainment of these class extrema or treating it as a band-limited affine function. At the boundary $a=0<b$, the variance upper bound still holds for $D_p>0$; monotonicity makes $D_p=0$ force constancy on the interval. If $a=b=0$, both quantities vanish and their ratio is undefined.
+
+### A conservative rational gain without a zero table
+
+The main text normalizes with $L=\log2$, $g=\log(3/2)/16$, $d=6g$, $Y=16\pi/L$, $A_2=L/\sqrt2$, and $M=1/4+2Y^2+8/d^2$. The full-spectrum mass identity is $S=2+\gamma_{\rm E}-\log(4\pi)$; see [the Poisson mass in the same chapter](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery), where the letter $M$ denotes the present $S$. Only elementary strict bounds are needed below.
+
+In $\log((1+z)/(1-z))=2\sum_{n\ge0}z^{2n+1}/(2n+1)$, substitute $z=1/5,1/3$ to get $\log(3/2)>2/5$ and $L>2/3$. The integral $\int_1^{3/2}dt/t<1/2$ supplies the upper bound. Together with $\sqrt2<3/2$ and $\pi<22/7$, these give
+
+$$
+\frac1{40}<g<\frac1{32},\qquad
+A_2>\frac49,\qquad Y<\frac{528}{7}<76,
+\qquad M<\frac14+2\cdot76^2+\frac{3200}{9}
+=\frac{428681}{36}<12000.
+$$
+
+Positive full-spectrum mass gives $S>0$. Comparing harmonic sums with their integrals gives $\gamma_{\rm E}<1$; $e<3$ and $\pi>3$ give $e^2<9<4\pi$, hence $\log(4\pi)>2$ and $S<1$. Therefore
+
+$$
+c=\frac{A_2}{72gMS}
+>\frac{4/9}{72(1/32)12000}
+=\frac1{60750}>c_*:=\frac1{100000}.
+$$
+
+This conservative rational bound uses the full normalization and is uniform for $Q\ge4096$. It follows from the main text's secant constant, which already includes the cutoff error. It is not an instrument precision obtained by executing spectral sampling.
+
+### The strict error boundary at one fixed input
+
+`MODEL` Retain preparation labels, or reset to known input $q=i$ before each report, using one oriented reference axis and the same score law. Identity and $C$ have ideal scalar inputs $+1,-1$, candidate means $R_Q(1),R_Q(-1)$, and distance $\Delta_Q\ge2c$. Closed absolute-error balls of radius $\varepsilon$ around the two candidate means are disjoint exactly when $2\varepsilon<\Delta_Q$; at equality they share their midpoint. Thus $\varepsilon<c$ is a uniform sharp sufficient radius over the secant class, while $\varepsilon<c_*$ is a conservative choice requiring no zero table. This error is the radius of each candidate mean report. If a difference of two reports is used, its error must instead be added by the triangle inequality.
+
+For mean vectors retaining all preparation labels, use $\|z\|_{2,\mu}^2=\sum_q\mu(q)z_q^2$. The candidate distance is $D_{12}$ or $D_{64}$ above, so the exact conditions for equal-radius candidate balls are $\varepsilon<\Delta_Q/(2\sqrt6)$ and $\varepsilon<\Delta_Q/4$, respectively. Uniform sufficient conditions are $\varepsilon<c/\sqrt6$ and $\varepsilon<c/2$, with boundaries attained by an affine response of slope $c$ and midpoint reports. These are candidate-ball conditions, distinct from a protocol comparing zero residual with nonzero residual.
+
+Input calibration has a separate budget. If each candidate's actual scalar input differs from its ideal input by at most $\eta\in[0,1]$, the actual input stays in $[-2,2]$. If additional score-mean error is at most $\epsilon\ge0$, the $3c$-Lipschitz bound gives total radius at most $\epsilon+3c\eta$. A sufficient budget at the fixed input is $\epsilon+3c\eta<c$; the more conservative $\epsilon+3c\eta<c_*$ also suffices. For vectors, bound the additional error in the same weighted RMS norm and control input error at every label; replace the right side by $c/\sqrt6$ or $c/2$, respectively. This is a sufficient budget, not the exact input-error limit of the particular $R_Q$.
+
+Both uniform twelve-point and uniform sixty-four-address preparation are preserved by $C$. For any common output readout kernel, erasing preparation labels gives exactly the same full output law under identity and $C$. Positive ensemble loss therefore does not imply discrimination from unlabelled pooled samples. The two candidate mean reports at fixed $q=i$ already consume the existing mean-report contract, with no new twelve- or sixty-four-setting sampling schedule. Actual preparation, reset, frame, signed lag control, score law, and achieved errors still require model or experimental premises. The mathematical gap does not establish continuum gravitational dynamics or physical unification.
+
 ## Finite-precision return tests
 
 `ARGUED` How tightly do three finite-precision return readings constrain a frame already calibrated near its reference? Suppose an independent calibration places the principal angle of $R$ in $\beta\in[0,\pi/2]$. Write $E$ for the largest signed spinor chord residual on the three circuits above. Over all rotations with this fixed angle,
@@ -73,6 +159,46 @@ $$
 p(t)=\sqrt{\frac{t-b}{1-b}}-\sqrt{\frac{-t-b}{1-b}}.
 $$
 For independent uniform input directions the worst-case probability of missing all $N$ times is $(1-p(t))^N$, even when the measurement errors are dependent. The least $N$ making that probability less than $1\%$ is $16,17,19,25$ for $\delta=0,1/100,1/40,1/20$, respectively. For instance, at $\delta=1/20$ the miss probabilities at $24$ and $25$ trials are about $0.010098$ and $0.008338$. With exact readings, using the fixed cutoff $1/4$ in place of $a$ gives $p(1/4)\approx0.209228$ and requires $20$ trials. These counts use a fresh uniform input for every trial.
+
+`ARGUED` Can three fixed orthogonal directions distinguish the same rotations? Suppose the axis is unknown and the three readings are exact. For an orthonormal basis $e_i$, write $d_i=e_i\cdot Qe_i$ and $y_i=|d_i|$. At cosine $c$, the possible signed triples are exactly those with $d_i\ge c$ and $\sum_i d_i=1+2c$. Indeed, the squared coordinates of a unit rotation axis are $(d_i-c)/(1-c)$. This also constructs an axis for every such triple.
+
+The two angles can produce the same ordered unsigned readings precisely at the permutations of
+$$
+\left(\tfrac12,r,\tfrac{\sqrt5}{2}-r\right),\qquad a\le r\le -b.
+$$
+At cosine $a$, every reading is positive. At $b$, matching the unsigned sum $1+2a$ and the signed sum $1+2b$ requires the negative entries to have total magnitude $a-b=\sqrt5/2$ and the positive entries to sum to $1+a+b=1/2$. One negative entry has magnitude at most $-b<\sqrt5/2$, so there are exactly two. Their magnitudes each lie in $[a,-b]$, and any pair in this interval with the required sum realizes both angles by the axis formula. For example, $(1/2,\sqrt5/4,\sqrt5/4)$ occurs for both. If a sign-sensitive measurement is available, choose any entry of a shared triple whose magnitude differs from $1/2$. Such an entry exists since $1+2a\ne3/2$. Its sign is positive at $a$ and negative at $b$. Thus one adaptively chosen sign resolves every ambiguity of this exact three-direction measurement.
+
+`ARGUED` The collision above allows each candidate to fit its own unknown axis. What if two transports act about the same physical axis $n$ and we can read both? Put $x_i=(e_i\cdot n)^2$, so $\sum_i x_i=1$. The absolute difference of the two unsigned reports on a direction with squared projection $x$ is
+$$
+f(x)=
+\begin{cases}
+|5x-1|/2,&0\le x\le 1/\sqrt5,\\
+\sqrt5(1-x)/2,&1/\sqrt5\le x\le1.
+\end{cases}
+$$
+The smallest possible value of $\max_i f(x_i)$ over common axes is $\sqrt5-2$. To see the lower bound, suppose every difference is at most $m<\sqrt5-2$. The first branch requires $(1-2m)/5\le x_i\le(1+2m)/5<1/3$. The second requires $x_i\ge1-2m/\sqrt5>1/2$. Exactly one coordinate must use the second branch because the three coordinates sum to one. Adding their three lower bounds gives $1\ge1-2m/\sqrt5+2(1-2m)/5$, which forces $m\ge\sqrt5-2$. For equality take $m=\sqrt5-2$, set two coordinates to $(1-2m)/5$ and the third to $1-2m/\sqrt5$. All three differences then equal $m$. Thus a fixed orthogonal triad always distinguishes these paired, common-axis transports in at least one direction. The shared-axis condition must be established for the comparison.
+
+Let $M=\sqrt5-2$. If the two reports on each labelled direction can each move by at most $\delta$, the smallest possible maximum difference between reported triples is $\max(M-2\delta,0)$. Each pair of entries can be moved toward its midpoint, attaining this bound on an axis that realizes $M$. Hence a difference must remain visible when $\delta<M/2$. To rule out a single arbitrary noiseless triple compatible with both reports at that same tolerance requires their maximum difference to exceed $2\delta$. For smaller or equal differences their midpoint fits both. The sharp uniform guarantee for that test is $\delta<M/4$. Both thresholds assume errors on the two reports can take any values within the stated bounds.
+
+`ARGUED` A fixed set of probes on two great circles can identify a single transport promised to have one of the two order-five angles. Choose orthogonal coordinates. In both the $xy$ and $xz$ planes take directions at angles $j\pi/12$ from the $x$-axis for integers $0\le j<12$. The planes share the $x$-axis, giving $23$ distinct unoriented rays. For an unknown unit rotation axis $n$, the two squared projection lengths are $1-n_z^2$ and $1-n_y^2$. At least one of these, say $A^2$, is at least $1/2$. Along that plane's great circle the squared projection onto a probe is $(n\cdot v(\theta))^2=A^2\cos^2(\theta-\phi)$, where $\phi$ is the direction of the projected axis. At cosine $b$, the squared projection needed for $C=v\cdot Qv$ to vanish is $-b/(1-b)=1/\sqrt5<1/2$, so a zero occurs on this circle.
+
+The nearest grid ray lies within $\pi/24$ of that zero. Using $|\cos^2 s-\cos^2 t|=|\sin(s+t)\sin(s-t)|$, the smallest unsigned reading at $b$ is at most $B=(1-b)\sin(\pi/24)<1/4$. The strict inequality also follows from $\sin x<x$, $\pi<22/7$ and $\sqrt5<9/4$. At cosine $a$ every reading is at least $a>1/4$. Testing whether any reading falls below $1/4$ therefore identifies the angle for every rotation axis. If each report has absolute error at most $\delta$, the threshold $(a+B)/2$ still separates the angles whenever $\delta<(a-B)/2$. This construction gives an upper bound on the number of fixed probes required.
+
+The earlier seven quadrature rays can miss an event at this threshold. For angle cosine $b$ take $n=(2,1,1)/\sqrt6$. The three coordinate axes and four body diagonals give squared projections in $\{0,1/6,2/9,2/3,8/9\}$. Substitution into $|b+(1-b)(n\cdot v)^2|$ gives the smallest value at $2/3$, namely $(7-\sqrt5)/12>1/4$.
+
+`ARGUED` Suppose the instrument reports the exact unsigned value $|v\cdot Qv|$ and the fourth direction can depend on the first three readings. The three coordinate axes and at most one additional ray suffice to identify which order-five angle occurred. If the three magnitudes $y_i$ fit only one angle, stop. When both fit, all signed diagonal readings at cosine $a$ are positive. At cosine $b$ exactly one is positive and equals $1/2$. If only one magnitude equals $1/2$, choose its coordinate $i$ and any other coordinate $j$. If two equal $1/2$, choose those two. Every candidate at $b$ then has opposite signs on the selected coordinates.
+
+Probe the coordinate plane with $v(t)=(e_i+t e_j)/\sqrt{1+t^2}$. For each cosine $c$ and feasible pair of signed diagonal readings $d_i,d_j$, the unsigned response has the form $|P(t)|/(1+t^2)$ with
+$$
+P(t)=d_i+2ht+d_jt^2,\qquad h=\pm\sqrt{(d_i-c)(d_j-c)}.
+$$
+This quadratic form comes from restricting $cI+(1-c)nn^\mathsf T$ to the chosen plane. There are at most two polynomials at $a$ and four at $b$, where at most two choices exist for the positive coordinate. For any pair $P_a,P_b$ from opposite angles, the constant and quadratic coefficients have the same sign at $a$ and opposite signs at $b$. Thus $P_a\ne\pm P_b$, and $P_a^2-P_b^2$ is a nonzero polynomial of degree at most four. Across at most eight pairs there are at most $32$ distinct real slopes to avoid. Test the integers $1,\ldots,33$ in order and take the first for which the two sets of predicted magnitudes are disjoint. One reading in this direction identifies the angle. The shared triples above show that an additional observation is necessary in the worst case when the three coordinate measurements come first. Choosing the slope uses their exact values.
+
+`ARGUED` For a rotation whose angle cosine is promised to be $a=(\sqrt5-1)/4$ or $b=-(1+\sqrt5)/4$, nine predetermined ray magnitudes identify the branch for any unknown axis. In each of the $xy$ and $xz$ planes measure the rays at angles $k\pi/5$, $k=0,\ldots,4$, using the shared $x$-axis reading once. Write $q(v)=v\cdot Qv=c+(1-c)(n\cdot v)^2$ for unit rotation axis $n$. In each plane $q$ is a trigonometric polynomial of degree at most one in $u=2\theta$, so $q^2$ has degree at most two. The five equally spaced squared magnitudes determine $q^2$ on the entire circle. Take the minimum of the two reconstructed functions over their circles. At $c=a$ every $q\ge a$, giving a minimum of at least $a^2$. At $c=b$ the squared lengths of the two projections of the axis sum to $1+n_x^2$. In at least one plane the squared length $r^2$ is at least $1/2$. There $q$ ranges from $b<0$ to $b+(1-b)r^2\ge(1+b)/2>0$, giving a minimum squared value of zero.
+
+Suppose each reported unsigned magnitude differs from its true value by at most $\delta$. Clipping each report to $[0,1]$ and squaring gives sample errors of at most $2\delta$. For nodes $u_k=2\pi k/5$ the interpolation weights are $L_k(u)=(1+2\cos(u-u_k)+2\cos(2(u-u_k)))/5$. Orthogonality of the fifth roots of unity gives $\sum_k L_k(u)^2=1$, hence $\sum_k|L_k(u)|\le\sqrt5$. Both the uniform reconstruction error and the error in the minimum over the two circles are at most $2\sqrt5\,\delta$. When $\delta<a^2/(4\sqrt5)$, a reconstructed minimum above $a^2/2$ identifies $a$, and one below it identifies $b$. If the prepared unit vector $w$ deviates from the prescribed ray by $\min_{s=\pm1}\|w-sv\|\le\eta$, norm preservation by $Q$ gives $|q(w)-q(v)|\le2\eta$. The same test then uses $\delta+2\eta$ in the error condition, with $\delta$ measured relative to the prepared ray.
+
+`ARGUED` A pair of explicit axes gives equal magnitudes throughout an entire measurement plane. Take that plane as $xy$. At $c=a$ choose an axis whose projection points along $x$ and has squared length $s_a=1/[2(1-a)]$. At $c=b$ point the projection along $y$ with squared length $s_b=1/[2(1-b)]$. Both lie in $(0,1)$ since $a<1/2$ and $b<0$. Normal components $\sqrt{1-s_a}$ and $\sqrt{1-s_b}$ complete the unit axes. For any planar unit vector $(x,y,0)$ the signed readings are $q_a=a+x^2/2$ and $q_b=b+y^2/2=-a-x^2/2$, using $a+b=-1/2$. Thus any number of unsigned measurements confined to one plane admits this ambiguity, even when each new ray in the plane is chosen from previous readings.
 
 `ARGUED` In the model that recalibrates the negative component by one left multiplication, adding the fourth body diagonal gives an error bound at arbitrary rotation angles. Add the word $(78,462,385,65)$ to the three four-gate circuits above. For each word measure the return chord $d_j$ on any known signed unit spinor, and put $E^2=\sum_{j=1}^4 d_j^2/4$. Write $0\le\beta\le\pi$ for the spatial rotation angle of the frame and $t=1-\cos\beta$. Then
 
@@ -263,9 +389,15 @@ $$
 
 Both chords vanish in the stationary implementation above. If the viewing axis can be chosen afresh each time, axes along $v,w$ hide the respective displacements individually.
 
-The chords are $2|v\times n|,2|w\times n|$. Here $v\cdot w=k-hg=k(1-h^2)>0$ and the squared cross product is $(1-h^2)(1-k^2)$. Projecting the axis into the plane of $v,w$ and normalizing increases the absolute axial projections, so it suffices to consider unoriented lines in that plane. The two vectors enclose an acute angle. For an axis to approach both lines within a given chord error, the two allowed angular widths must together cover the shorter intervening angle. At the minimum error the two widths just meet, at $n=(v+w)/|v+w|$, where the two cross products have equal length. For the integer example the squared minimum is $33782/147747$. For equal real leg angles $a$ and $s=\cos a$ the minimum is $2\sqrt{(1-s^2)/(2+2s+s^2)}\sim2a/\sqrt5$. This gives the angular resolution scale for distinguishing the moving and stationary paths with a common viewing axis.
+The chords are $2|v\times n|,2|w\times n|$. Here $v\cdot w=k-hg=k(1-h^2)>0$ and the squared cross product is $(1-h^2)(1-k^2)$. Projecting the axis into the plane of $v,w$ and normalizing increases the absolute axial projections, so it suffices to consider unoriented lines in that plane. The two vectors enclose an acute angle. For an axis to approach both lines within a given chord error, the two allowed angular widths must together cover the shorter intervening angle. At the minimum error the two widths just meet, at $n=(v+w)/|v+w|$, where the two cross products have equal length. For the integer example the squared minimum is $33782/147747$. For equal real leg angles $a$ and $s=\cos a$ the minimum is $2\sqrt{(1-s^2)/(2+2s+s^2)}\sim2a/\sqrt5$. Alongside angular resolution, the position of a measurement error relative to transport and normalization also matters.
 
-`MODEL` For the integer right-turn preparation, can a zero-spectrum detector register motion without knowing the direction of the Hopf axis? Fix one common axis before each record, choose the junction or endpoint with equal probability, and obtain its projected chord $d$. The choice is independent of the axis and spectral draw. Assume an ideal detector with conditional click probability $[1-\cos(b\Gamma d)]/2$ for a signed ordinate $\Gamma$, with calibrated gain $b=0.22226$. Either vertex of the stationary implementation gives $d=0$. On the reference route the preceding bound puts at least one vertex in the range
+`MODEL / ARGUED` Return to the round-sphere octant with routes $e_1\to e_3$ and $e_1\to e_2\to e_3$, and prepare the same unit tangent $e_2$ on both. Their transported vectors are $e_2,-e_1$. Measure the direct reading minus the broken one along the registered unit axis $p=(e_1+e_2)/\sqrt2$. For preparations with a radial component, use [the ambient rotations of the octant](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes). Each sends the initial normal $e_1$ to the final normal $e_3$ and acts by parallel transport on tangent vectors. The direct rotation thus sends the ordered basis $(e_1,e_2,e_3)$ to $(e_3,e_2,-e_1)$, and the broken rotation sends it to $(e_3,-e_1,-e_2)$. Allow a common vector offset of Euclidean norm at most $\sqrt2/8$ and normalize after adding it. If the offset is applied before transport, the exact contrast interval is $[\sqrt{31}/4,\sqrt2]$. If applied in laboratory coordinates after transport, each transported vector is normalized separately and the exact interval becomes $[8/\sqrt{41},8/5]$. The endpoints of the latter interval are attained at offsets $\pm(e_2-e_1)/8$. Its maximum exceeds the nominal contrast by more than the permitted raw offset norm.
+
+Along the common endpoint axis $e_3$, every shared pre-transport offset gives zero contrast. With the post-transport offset $(e_1+e_2+e_3)/16$, the contrast becomes $1/\sqrt{291}-1/\sqrt{227}$. The location of the offset therefore changes which scalar readings preserve endpoint equivalence. [Sharp finite error bounds and independent computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292853528)
+
+`MODEL / ARGUED` Use [@thm-ou-ch03-imported-rh] to prepare $x_\gamma=e_1\cos(t\gamma)+e_2\sin(t\gamma)$. For $h=\log(65/64)$, assign each signed ordinate with multiplicity the positive normalized weight $G(\gamma)/Z$, where $G(u)=2(\cosh h-\cos(hu))/(1+u^2)$ and $Z=\sum_\gamma G(\gamma)$. At the same analyzer $p$, the mean contrast vanishes under every fixed shared pre-transport offset orthogonal to $e_2$ of norm less than one. Its slope at zero offset in the $e_2$ direction is $(1+H(2t)/Z)/\sqrt2$, where $H(s)=\sum_\gamma G(\gamma)\cos(s\gamma)$. The explicit formula for the compact window $\sinh(h-|v|)$ on $|v|\le h$ yields $H(\log3)<-9/1280$ and $H(\log6)>0$. Thus preparation scales $(\log3)/2$ and $(\log6)/2$ have slopes on opposite sides of $1/\sqrt2$, while the nominal population mean contrast vanishes at both scales. The offset is shared across the signed spectral draws, and interpreting the preparation scale as elapsed physical time requires a separate calibration. [Prime smoothing and slope calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292853528)
+
+`MODEL` For the integer right-turn preparation, can a zero-spectrum detector register motion without knowing the direction of the Hopf axis? Fix one common axis before each record, choose the junction or endpoint with equal probability, and obtain its projected chord $d$. The choice is independent of the axis and spectral draw. Assume an ideal detector with conditional click probability $[1-\cos(b\Gamma d)]/2$ for a signed ordinate $\Gamma$, with calibrated gain $b=0.22226$. Either vertex of the stationary implementation gives $d=0$. On the reference route, the lower bound for the larger of the two Hopf chords projected along a common viewing axis puts at least one vertex in the range
 
 $$
 \sqrt{33782/147747}\ \le d\le 2\sqrt{1-(900/1387)^2}.
@@ -423,9 +555,65 @@ Among the $12$ real rays determined by the $24$ Hurwitz units, this choice maxim
 
 [Continue with gate actions that agree at one initial state.](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
+## The six exact arithmetic states of the native and half-beat words {#ou-native-six-state-continuation}
+
+`ARGUED` Extend the 64 bilateral native letters by the rational left and right half-beat multipliers $1+i$ and $1+j$, and their rational inverses. The two sheets are indexed by $s=v_2(N(q))\bmod2$ for a nonzero rational quaternion $q$, where $N(q)=q\cdot q$. Scale the representative by a power of two to make its norm valuation exactly $s$. The remaining odd clearing denominator $D$ is irrelevant to the residue and can be any positive odd integer for which the following coordinates are integral. On sheet zero write $2Dq=B(X)$, and on sheet one write $2Dq=(1+i)B(X)$, with
+
+$$
+B(a,b,c,d)=(2a+d,2b+d,2c+d,d),\qquad X=(a,b,c,d)\in\mathbb Z^4.
+$$
+
+To justify this chart, express the normalized quaternion with a primitive integral numerator over a denominator $2^j D$. According as one, two, three or four numerator coordinates are odd, its norm valuation is $0,1,0,2$ respectively by squares modulo eight. Thus on sheet zero it has either an odd-norm integral numerator over an odd denominator, or four odd half-integral coordinates over an odd denominator. On sheet one it has two odd integral coordinates over an odd denominator. In the second case multiplication by the conjugate of $1+i$ gives four coordinates of common parity in the doubled chart. The displayed $B$ is the exact common-parity coordinate chart in both cases. Its inverse uses $d=B_z$ and the three even differences $(B_l-d)/2$.
+
+The norm of $B(X)/2$ is $a^2+b^2+c^2+d(a+b+c)+d^2$. Modulo two this is $r+rd+d$ with $r=a+b+c\pmod2$. It is odd exactly when $(r,d\bmod2)\ne(0,0)$. Label the three possibilities $(1,0),(0,1),(1,1)$ by $k=0,1,2$ respectively. Odd rescaling acts trivially on these residues, so $(s,k)$ is intrinsic to the rational ray. Equivalently it records the integral or two strict half-integral Hurwitz residue classes after removing the sheet-one factor $1+i$.
+
+For a native letter $q\mapsto a q\bar b$, let $A,B\in\{1,-1\}\subset\mathbb Z/3$ be the products of the three signs of the respective doubled trigrams $(1,\pm1,\pm1,\pm1)$. The exact continuation rule is
+
+| Letter | Output from $(s,k)$ |
+|:--|:--|
+| native $(a,b)$ | $(s,k+(-1)^s A-B)$ |
+| left multiplication by $1+i$ | $(1-s,k)$ |
+| left multiplication by $1+j$ | $(1-s,k+(-1)^s)$ |
+| right multiplication by $1+i$ | $(1-s,-k)$ |
+| right multiplication by $1+j$ | $(1-s,1-k)$ |
+
+All second coordinates are modulo three; inverse letters use inverse permutations. The normalized connector factor divides by two exactly when the source sheet is one. An inverse literal connector also has its original denominator two, which must be tracked separately in literal execution.
+
+`CERT` The arbitrary-input rule has a finite integer certificate. Define $Q_0(X)=B(X),Q_1(X)=(1+i)B(X)$. The numerator matrix $M$ of a native letter is $Y\mapsto(2a)Y\overline{2b}$ with cleared denominator $E=4$, and for a connector it is the specified left or right integer multiplication with $E=2^s$. For each letter and source sheet, on each coordinate basis vector $e_l$ divide the integer output into the target chart and verify $M Q_s(e_l)=E Q_{s'}(v_l)$. The four decoded column vectors define the integer-linear map $C$ and hence the equality for every integer $X$. The kernel of the residue $(a+b+c,d)\bmod2$ is generated by $e_0+e_1,e_0+e_2$ and twice all integer vectors. Testing the two generators and the three residue representatives $(1,0,0,0),(0,0,0,1),(-1,0,0,1)$ proves the stated output rule for arbitrary $X$. Exact replay with all 64 native addresses and the eight forward/inverse connectors on both sheets gives 576 column identities, 288 kernel checks and 432 representative checks. These are finite cleared integer equalities and residue comparisons. The arbitrary word theorem then follows by induction on letters.
+
+More explicitly, write $P$ for the unreduced integer output numerator on a prefix containing $n$ native letters and $m$ connectors of either direction, starting from $Q_s(X)$. Let $s'=(s+m)\bmod2$, $e=\lfloor(s+m)/2\rfloor$. The repeated chart identity gives $P=4^n2^e Q_{s'}(X')$. Set $T=P$ on sheet zero and $T=\overline{(1+i)}P$ on sheet one, and $L=4^n2^{e+s'}$. Then $T=L B(X')$. All its coordinates are zero modulo $2L$ for $k'=0$ and all are $L$ modulo $2L$ for $k'=1,2$. In the latter two cases their sum is respectively zero or $2L$ modulo $4L$. This recovers the exact residue of every prefix without a real normalization.
+
+The six states are minimal for predicting the normalized residue test $k=0$ under all native continuations. Integer inputs $Q_s(R_k)$ for the six representatives in order $(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)$ give the actual vectors $(2,0,0,0),(1,1,1,1),(-1,1,1,1),(2,2,0,0),(0,2,0,2),(-2,0,0,2)$. Test after each single address in order $(2,1,14,7)$. Their four-bit signatures are $0110,1000,0001,1001,0100,0010$, all distinct. Hence no smaller deterministic quotient can predict all of those tests. In particular addresses 1 and 30030 have identical shift on sheet zero but different shifts on sheet one. The same two native operations after a left $1+i$ connector on input $1$ produce respectively $1+k$ and $1+j$, which a subsequent native residue test distinguishes.
+
+The four native shift pairs on the two sheets are $(0,\pm1),(\pm1,0)$, each from sixteen addresses. Thus the native words generate independent $C_3$ translations on the two sheets. The left $1+i$ connector swaps sheets, so the left-extended permutation group has order 18, isomorphic to $S_3\times C_3$. The right $1+i$ connector swaps sheets and negates the residue. The two commuting involutions act on the independent translation coordinates $(A,B)$ by separate signs, giving the group $S_3\times S_3$ of order 36. This is the exact arithmetic quotient of the corresponding $S_4\times S_4$ projective connector action (kernel the two Klein-four subgroups). Adding the half-beat diamond Householder yields the group of order 72 preserving or exchanging the two triples. These actions refer to specified normalized projective residues.
+
+**Literal integer prefixes also read scale.** On a nonzero fixed rational lift keep $h=v_2(N(q))$ itself. Each forward connector increments $h$ and each inverse decrements it, while native letters preserve it. Membership of all coordinates in the dyadic rationals is invariant under these invertible dyadic matrices. If some coordinate has an odd denominator in lowest terms, every literal integer guard fails. For a dyadic input the endpoint is integral exactly when $h>0$, or $h=0$ and $k=0$, by the primitive norm chart above. Apply this to every prefix, including the initial state, to decide literal all-prefix execution. With forward and inverse connectors this height together with $k$ is necessary for arbitrary endpoint continuation: adjust two equal-height states to height zero by copies of the $1+i$ connector or its inverse (preserving $k$), then use a native shift to send just one residue to zero. For unequal heights adjust the larger to zero and the smaller becomes negative. Thus the finite projective quotient and raw integrality are linked by an exact computable scale counter. The word of four left $1+i$ connectors is $-4I$ and has identity ray action. Appending the inverse connector to input $1$ then gives $-2+2i$, whereas appending it to the empty word gives $(1-i)/2$. Only the former passes the integer guard. The 64-gate word algebra therefore retains additional arithmetic data when actual integer prefixes are part of the physical execution.
+
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence-details}
 
 With an unknown preparation phase, whether a known gate preserves the clock equivalence depends on where it acts. The two placements use the setup for [clock readouts on Poisson preparations](ch03-s04-poisson-preparations-and-clock-readouts.md).
+
+<a id="ou-unread-spin-input-registration"></a>
+
+**Unread states with a gate-dependent input rotation.** `MODEL`
+
+When can two orthogonal measurements be reduced to one if the instrument retains the final state? Take the right trigram $q=b$ of a native address $(a,b)$ to rotate a separate probe spin. The left label $a$ has no action on this spin. Write $R_q x=q x\bar q$. Before the first measurement along $i$, rotate the common input by $R_q^{-1}$ using the gate label. Apply $R_q$ after that measurement, then measure along $n$ in the common frame. The first measurement thus selects the axis $u=R_q i$ on the common input. A clock-only experiment can discard the spin. Here the spin is retained and both measured signs are discarded. A single ideal unread measurement acts on the Bloch ball by $P_w=ww^{\mathsf T}$. [Idempotence of record pinching](lean:D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent) gives the reduction to one measurement when the same unoriented axis is repeated.
+
+`ARGUED` In this qubit model the two-step matrix is $P_nP_u=(n\cdot u)nu^{\mathsf T}$. Put $c=|n\cdot u|$. The diamond-norm distance to the closest single measurement with a common input and output basis is $(1-c+\sqrt{1-c^2})/2$, using the convention without a factor of one half. For oblique axes, choose signs to make their inner product positive and measure along their bisector. For perpendicular axes, two measurements give the completely mixed state and the distance to every single-axis measurement is 1. The distance follows from the largest singular value of the difference matrix. Its rank is at most two, and after diagonalization the absolute coefficients of its Pauli conjugation decomposition sum to that singular value.
+
+Can a change of viewing angle account for the two final states? Even if the input and output frames of the same spin can be rotated separately, the closest one-step channel is still at distance $1-c$ from the two-step channel. Rotations preserve polarization length. A one-step eigenstate input can give unit output polarization, whereas the two-step output has length at most $c$. Aligning the principal axes at the two ends attains the bound.
+
+If the observer can select either of two output spins $A,B$ of a single preparation, the routes are exactly its two marginals. Put $p=(1+n\cdot u)/2$ and $r=1-p$. Use $u$ as the eigenaxis of $A$ and $n$ as the eigenaxis of $B$. Send the first eigenstate $|+\rangle$ to $|+\rangle_A(\sqrt p|+,0\rangle+\sqrt r|-,1\rangle)_{BE}$ and $|-\rangle$ to $|-\rangle_A(\sqrt r|+,1\rangle+\sqrt p|-,0\rangle)_{BE}$. The two parenthesized vectors are orthogonal. Reading only $A$ gives the one-step unread projection, and reading only $B$ gives the two-step unread projection, including on coherent inputs. For $c<1$ the extra environment qubit $E$ is necessary as well. A pure eigenstate input leaves $A$ pure while $B$ has two positive eigenvalues, so a pure realization needs two orthogonal states in $E$. [Common pure preparation, minimal environment and matrix-unit calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7287811095)
+
+Now draw the 64 gates uniformly. Use the label for the input rotation before the first measurement and erase it at readout. Each gate acts on the common input by $P_n R_qP_iR_q^{-1}=P_nP_u$. If the laboratory input is kept fixed and the input rotation is omitted, the matrices are $P_nR_qP_i$. Their mean is zero because $\mathbb E[R_q i]=0$. With the input rotation, the transported axis $u$ takes $\pm j,\pm k$ with equal probability. For every transverse final axis $n$, the mean two-step channel is $P_n/2$. The closest single measurement uses $n$ and has diamond-norm distance $1/2$. If the gate is labeled and a sequence of axes is fixed, successive pinchings multiply the outer product of the endpoint axes by all the adjacent inner products. Exact equality with a single common-basis measurement requires every adjacent inner product to have absolute value 1, since a single projection has operator norm 1. This specifies the equivalence when the full unread state is retained. [Bisector argument, 64-gate average and fidelity calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7285874199)
+
+**Final spin signs and reference spins.** `MODEL` In the following experiment the two routes pass through the same native gate, after which the observer records the final spin sign and gate tag.
+
+When only the final spin sign is retained, the gate tag and a reference spin can still change how well the routes can be distinguished. Prepare the common input independently of the gate label. Draw the same uniform address $(a,b)$ on both routes and rotate the probe spin only by conjugation with its right trigram $b$. Use the same final axis $n=n_jj+n_kk$ on both routes. The broken route inserts an unread measurement along $i$ before the gate. Generate the tag $\tau$ with known conditional probability $K(\tau\mid a,b)$ given the gate. Write $v_b=R_b^{-1}n-(i\cdot R_b^{-1}n)i$ and $V_\tau=64^{-1}\sum_{a,b}K(\tau\mid a,b)v_b$. With access to a reference spin, the largest output trace distance for the channels recording the final sign and tag is $\sum_\tau|V_\tau|/2$, attained with a Bell input. With a single spin, every $V_\tau$ must be projected onto the same input vector $r$.
+
+`ARGUED` The vectors $v_b$ belong to four groups, $\pm n_k j,\pm n_j k$, with 16 gates per group. Put $s=|n_j|+|n_k|$. With at most one, two, three or four tag values, the best trace distances with a reference are $0,1/4,(1+s)/8,s/4$, respectively. A binary tag can group two perpendicular rays together and the remaining two together. With three tags, only one pair of perpendicular rays needs to be grouped. Even with the full gate label, a single spin attains at most $1/4$. If the final sign $Y=\pm1$ is encoded at a common duration $S$ as the zero phase $e^{i\gamma S Y}$, its cosine always reads $\cos(\gamma S)$. When $\sin(\gamma S)\ne0$, the signed sine preserves the sign and tag correlations needed for this comparison. [Exact discrimination with gate tags, a reference spin and the final sign](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7286039126)
+
+For a pure two-qubit input with concurrence $C\in[0,1]$, the diagonal axis $n=(j+k)/\sqrt2$ gives optimal trace distances $\sqrt{1+C^2}/4$ with four tags and $(1+\sqrt{1+C^2})/8$ with three. A tag vector $V$ contributes through the reference trace norm $\sqrt{C^2|V|^2+(1-C^2)(r\cdot V)^2}$, where $r$ is the Bloch direction of the reduced spin when defined. Mixing the pure input with the completely mixed state at visibility $p$ multiplies the reading difference by $p$. For instance, at $C=1$ the four-tag experiment exceeds the ideal single-spin value $1/4$ precisely when $p>1/\sqrt2$. [Optimal readings with partial entanglement and white noise](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7286129222)
 
 **Which further gates preserve the clock equivalence?** In the projective Hurwitz group put $h=(1,R_i(\pi))$. The unknown common phase pairs the gate actions $g$ and $gh$. A known output gate $k$ sends them to $kg$ and $kgh$, preserving the equivalence. Placing $k$ between the clock preparation and the unknown action instead gives $gk$ and $gk(k^{-1}hk)$. This preserves the equivalence exactly when $k^{-1}hk=h$. The right factor must therefore preserve the unoriented $i$ axis. The left factor is arbitrary. The four even sign changes on the right and the twelve rotations on the left give $48$ such actions.
 

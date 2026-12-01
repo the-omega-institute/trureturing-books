@@ -361,6 +361,89 @@ with constants independent of $n$. The subtile diameter is comparable to $R_n$ a
 
 The same $G_n$ also admits a zero-entropy ground state. Put $Q_v=(I-Z_v)/2$, with one term $Q_v$ at each site and one term $Q_uQ_v$ on each edge $uv$. A computational basis string has energy equal to the number of sites set to $1$ plus the number of edges with both ends set to $1$. The unique ground state is the all-zero product state, and a single site set to $1$ has energy $1$, so the gap is again exactly $1$. This cut-independent local rule gives zero entropy on every cut.
 
+**Square-lattice crossings and translation-invariant realizations (`manual derivation`).** Digitize $U_1$ on the full square grid of mesh $h$, assigning boundary sites to either side. The compact Rauzy tile $\mathcal R$ is regular closed with nonempty interior and has an exact three-branch cover. The Jacobian sum $r^2+r^4+r^6=1$ forces the subtile interiors to be disjoint. Since $U_1=\overline{\operatorname{int}U_1}$, an open set disjoint from $\operatorname{int}U_1$ misses $U_1$, so $\operatorname{int}U_j$ lies outside closed $U_1$ for $j=2,3$. [Section 35.6.4](ch39-s05-s04-rauzy-windows.md#sec-ch39-p2e-rauzy)
+
+At each $x\in J$, follow nested similarity cylinders containing $x$ in $U_1$ and a touching $U_j$. The step ratios lie in $[r^3,r]$, so for small $s$ the first cylinders of diameter at most $s$ have diameter greater than $r^3s$. The cylinders place copies of a fixed interior disk of $\mathcal R$ on opposite sides inside $B(x,s)$, each of radius at least $cs$. Choose $s=Ch$ with $cs>h/\sqrt2$. Each disk contains a grid site, and a coordinate-monotone nearest-neighbor path between them stays in $B(x,2s)$ and crosses the cut. The Perron probability on $J$ gives radius-$4s$ balls mass $O(s^{D_F})$. A maximal $4s$-separated set covers $J$ with these balls and thus has $\Omega(s^{-D_F})$ contacts. The balls $B(x,2s)$ are disjoint, yielding distinct crossings. Every crossing meets $\partial U_1$, whose earlier cover at mesh $h$ has $O(h^{-D_F})$ disks of radius $O(h)$. Each disk enlarged by $h$ contains only boundedly many edges. Thus $m=\Theta(h^{-D_F})$ uniformly over grid offsets, rotations, and boundary assignments.
+
+Equivalently, the tile scaled by $1/h$ has this crossing count on the unit grid. On a periodic square grid enclosing the tile with a guard band wider than one lattice step, the crossing edges stay off the seam. The physical sites form the ambient grid, and the digitized cut carries the fractal geometry. With one qubit per site, the commuting five-site graph-state projectors are translates, giving strict translation invariance. The same conjugation gives a unique ground state and gap exactly $1$. The degree-four rank bound gives $m/16\le k\le m$, hence $S=k\log 2=\Theta(h^{-D_F})$. With four directional qubits per site (onsite dimension $16$), pair facing qubits on each nearest-neighbor bond. The uniform Bell-pair complement projectors act on disjoint factors, giving gap $1$ and entropy exactly $m\log 2$. These entropies also hold for finite regions of the infinite grid. The controlled-$Z$ gates fit into four layers by edge direction and parity, so local expectations stabilize on sufficiently large even tori. For the Bell state only the bonds crossing the finite region contribute.
+
+**Commuting two-site terms on square tori (`manual derivation`).** Place one qubit per site on a finite square torus $(\mathbb Z/L\mathbb Z)^2$ with side length $L>2R$. Suppose $H$ has interaction range at most $R$, is invariant under each coordinate unit translation, and is a sum of mutually commuting Hermitian terms supported on at most two sites each. If the ground state is unique, it is a product over sites, with zero reduced entropy across every spatial cut.
+
+Group the original terms by support, summing those on each unordered pair $uv$ into $B_{uv}$ and aggregating the single-site terms at each site. The groups still commute pairwise. Fix the tensor-Pauli basis $P_0=I,P_1=X,P_2=Y,P_3=Z$ throughout the torus. In the unique expansion of $H$, draw an edge $uv$ if any coefficient of $P_a^{(u)}P_b^{(v)}$ with $a,b>0$ is nonzero. Only $B_{uv}$ can contribute these coefficients. The graph is translation invariant because $H$ is. If an edge of displacement $d\ne0$ exists, every $v$ has neighbors $v+d$ and $v-d$. Since $d$ has an integer representative with coordinate magnitudes at most $R$ and $L>2R$, the two neighbors are distinct. If the graph has no edges, $H$ is already a sum of onsite operators and a constant, even if individual two-site terms have canceled. It then has a product eigenbasis.
+
+When the graph has edges, take any two different original bond groups sharing $v$, with $B_{vu}=\sum_{a=0}^3 A_a^{(v)}\otimes P_a^{(u)}$ and $B_{vw}=\sum_{b=0}^3 C_b^{(v)}\otimes P_b^{(w)}$, where $u\ne w$ and the coefficients are Hermitian matrices. Commutativity and linear independence of the tensor-Pauli basis on the two outer sites give
+
+$$
+0=[B_{vu},B_{vw}]=\sum_{a,b}[A_a,C_b]^{(v)}\otimes P_a^{(u)}\otimes P_b^{(w)}
+\quad\Longrightarrow\quad [A_a,C_b]=0\quad\text{for all }a,b.
+$$
+
+Each graph edge has at least one nonscalar coefficient at $v$. Choose such coefficients from two distinct genuine two-body edges. They commute, and a nonscalar two-by-two Hermitian matrix has two distinct eigenvalues, so they share a local eigenbasis. Every original bond group incident on $v$, including groups with no genuine two-body contribution, shares only $v$ with at least one of these two edges. All its coefficients at $v$ are therefore diagonal in this basis. Expanding the commutator of the onsite group with a chosen edge group likewise shows that the onsite group commutes with its nonscalar coefficient and is diagonal in this basis. Choosing these bases at every site makes each bond group commute with the rank-one basis projections at both endpoints, so all groups are diagonal in a common tensor-product basis. The argument uses commutativity of the original decomposition throughout and uses translation invariance only for the coefficient graph of $H$. In either case there is a product eigenbasis, and uniqueness forces the ground state to be one of its vectors up to overall phase. Thus $S(\rho_A)=0$ for every cut $A\mid B$.
+
+Dropping unit translation invariance permits disjoint Bell dimers on an even-sided torus with nonzero entropy across a cylinder cut through dimers. Allowing ground-state degeneracy also permits nonzero entropy in a coherent superposition of the two aligned ground states of a diagonal ferromagnetic Ising model. For the general interaction-algebra structure, see [Bravyi and Vyalyi, Section 5](https://doi.org/10.26421/QIC5.3-2).
+
+**Noncommuting two-site realization on square tori (`manual derivation`, using `Literature`).** On any square torus of even side length $L\ge4$, place one qubit per site and take the nearest-neighbor Hamiltonian
+
+$$
+H(g)=-\sum_v Z_v-g\sum_{\langle uv\rangle}X_uX_v.
+$$
+
+There exists $g_*>0$ independent of $L$ such that, for each fixed $0<g<g_*$, $H(g)$ has a unique ground state and a uniform positive spectral gap. For every cut $A\mid B$ with $m$ crossing edges, let $\rho_A$ denote the reduced ground state on $A$. Using natural logarithms,
+
+$$
+c_gm\le S(\rho_A)\le C_gm,\qquad 0<c_g\le C_g<\infty,
+$$
+
+where the constants are independent of both $L$ and the cut. The following manual derivation applies results from four published papers to this model.
+
+Let $N=L^2$ and consider the path $H(sg)$ for $s\in[0,1]$. With $Q_v=(I-Z_v)/2$, write on each translated three-site block $\{v,v+\hat x,v+\hat y\}$
+
+$$
+\begin{aligned}
+h_v^0&=Q_v+Q_{v+\hat x}+Q_{v+\hat y},\\
+\phi_v(s)&=-\tfrac32 sg X_v(X_{v+\hat x}+X_{v+\hat y}),\\
+\sum_v(h_v^0+\phi_v(s))&=\tfrac32(H(sg)+NI).
+\end{aligned}
+$$
+
+Each $h_v^0$ is diagonal in the computational basis, has a unique zero eigenstate, and has local gap $1$. Each site is counted three times and each undirected edge once. The perturbation satisfies $\|\phi_v(s)\|\le3g$. Yarotsky's Theorem 1(1) applies to periodic boxes under the local hypotheses of Eqs. (1)–(2). Take its fixed small-perturbation bounds $\alpha_*,\beta_*>0$, for instance restricting to $0<g<g_*=\min(1/4,\beta_*/6)$. The same local bounds can be used to choose the time step and cluster-expansion decay constant in the proof (Section 2, Eq. (8)), yielding a gap bound for the rescaled Hamiltonians uniform in $s,L$. Multiplying by $2/3$ recovers a uniform positive gap and uniqueness of the ground state along the original path. [Yarotsky, Ground states in relatively bounded quantum perturbations of classical lattice systems](https://arxiv.org/abs/math-ph/0412040v1)
+
+For the lower bound, distribute the energy over the edges as $H(g)=\sum_e h_e$, where $e=uv$ and $h_e=-(Z_u+Z_v)/4-gX_uX_v$. For the Bloch components $x_i,z_i$ of a two-site product state, $1-z_i\ge x_i^2/2$, so
+
+$$
+\langle h_e\rangle+\tfrac12
+\ge \tfrac18(x_u^2+x_v^2)-gx_ux_v\ge0
+\qquad (0<g\le1/4).
+$$
+
+By convexity, all separable two-qubit states have energy at least $-1/2$, a threshold attained by the all-zero state. Choose a horizontal perfect matching on the even torus and put each dimer in the ground state of $-Z_u-Z_v-gX_uX_v$. The even-parity block has eigenvalues $\pm\sqrt{4+g^2}$ and the odd-parity block has eigenvalues $\pm g$. The dimer ground state has even parity, so each single-site $X$ expectation vanishes and bonds outside the matching contribute zero interaction energy to this trial product state. The variational principle gives $E_0\le-(N/2)\sqrt{4+g^2}$. The unique ground-state density matrix respects all translations and quarter-turn rotations, so the $h_e$ expectations are equal on all $2N$ edges. Thus every ground-state bond marginal $\rho_e$ satisfies
+
+$$
+\operatorname{tr}(h_e\rho_e)\le-\tfrac12-\delta_g,\qquad
+\delta_g=\frac{\sqrt{4+g^2}-2}{4}>0.
+$$
+
+Let $d_\to(\rho_e,\mathrm{Sep})=\inf_{\sigma\in\mathrm{Sep}}\|\rho_e-\sigma\|_{\mathrm{LOCC}\to}$ be the distance to the two-qubit separable set in the norm of local operations and one-way classical communication (LOCC). Measuring $Z_u$ alone, $Z_v$ alone, or both local $X$ observables and reporting their product gives binary measurements implementable by one-way LOCC. For every separable $\sigma$, the absolute energy difference is therefore at most $(1/2+g)\|\rho_e-\sigma\|_{\mathrm{LOCC}\to}$. The witness gap gives $d_\to\ge\delta_g/(1/2+g)$. Equation (12) (Corollary 1) of the corrected Brandão–Christandl–Yard paper bounds squashed entanglement by $E_{\rm sq}\ge d_\to^2/(16\ln2)$ in bits, yielding $E_{\rm sq}(\rho_e)\ge\delta_g^2/[16(1/2+g)^2]$ in nats. [Faithful Squashed Entanglement, Corollary 1, Eq. (29), and footnote 3](https://arxiv.org/abs/1010.1750v5)
+
+Greedily select a matching $M$ among the $m$ crossing edges. Each selection eliminates at most $7$ edges including itself, since both endpoint degrees are at most $4$. Thus $|M|\ge m/7$. Pure-state normalization of squashed entanglement gives $E_{\rm sq}(A:B)=S(\rho_A)$. Iterating strong superadditivity over the disjoint endpoints of the matching and using nonnegativity on the remaining subsystems yields
+
+$$
+S(\rho_A)\ge\sum_{e\in M}E_{\rm sq}(\rho_e)
+\ge\frac{\delta_g^2}{112(1/2+g)^2}\,m.
+$$
+
+This gives the uniform positive lower-bound constant $c_g$. [Christandl and Winter, Squashed Entanglement, Example 2 and Proposition 4](https://arxiv.org/abs/quant-ph/0308088v3)
+
+For the upper bound, transport the unique ground state from $\lvert0\rangle^{\otimes N}$ along the uniformly gapped path by quasi-adiabatic continuation. Van Acoleyen, Mariën, and Verstraete's Eqs. (16)–(19) decompose its generator into terms $k_v(s,r)$ supported on Manhattan-metric balls of integer radius $r$ centered at sites $v$. The path has uniform bounds on local terms, derivatives, interaction range, and gap, so the filter can be chosen with $\|k_v(s,r)\|\le F_g(r)$, where $F_g$ decays faster than any power and is independent of $s,L,v$. Each ball has at most $b_r=1+2r(r+1)$ sites, since taking coordinates modulo $L$ can only reduce its cardinality. The ball is connected, so if it meets both $A,B$, it contains a crossing edge. For each such edge, the center is within $r$ of its $A$ endpoint. Hence at most $mb_r$ centers contribute to the entropy rate at radius $r$. Terms supported entirely on either side contribute zero. The small incremental entangling bound (Eq. (2)) bounds the absolute rate contributed by each term by $18b_r\log2\,F_g(r)$. Integrating from the product state's zero entropy along $s$ gives
+
+$$
+S(\rho_A)\le C_gm,\qquad C_g=18\log2\sum_{r\ge0}b_r^2F_g(r)<\infty.
+$$
+
+The sum converges since $b_r^2=O((1+r)^4)$. This ball count applies directly to cuts of arbitrary shape. [Van Acoleyen, Mariën, and Verstraete, Entanglement rates and area laws, Eqs. (2), (16)–(19)](https://arxiv.org/abs/1304.5931v3)
+
+For the digitized Rauzy tile cut above, choose even tori with a sufficient guard band. At fixed sufficiently small $g>0$, $S(\rho_A)=\Theta(h^{-D_F})$. The Hamiltonian is strictly translation invariant, has interaction range $1$, and uses at most two-site terms with one qubit per site. Its genuine two-body coefficient graph is the degree-four nearest-neighbor graph, and every cut with a crossing edge has positive entropy. The preceding commuting obstruction therefore rules out a decomposition into mutually commuting Hermitian terms supported on at most two sites. This establishes the leading power-law order under the noncommuting condition.
+
 ::: {.problem #prob-ch39-p2e-fractal-horizon title="Open Problem: Rauzy Fractal-Horizon Entanglement Scaling in Pisot Cut-and-Project Quantum Many-Body Systems"}
-**Remaining questions (`OPEN`).** The graph state gives a cut-independent realization with bounded-body terms on finite planar patches. Does its entropy have a definite leading coefficient? Under which stricter conditions, such as two-site terms with one qubit per site or translation invariance on a translation-symmetric site set, can an $R_n^{D_F}$ leading term or a fractal subleading term occur? Beyond the strong-$C$ filling established for $0<\rho<(\sqrt5-1)/2$, how does spatial entanglement scale at other fillings, in particular in the half-filled ($\mu=0$) Tribonacci open chain? The strong-$C$ interval bound is in [Appendix O.2.6](ch39-s05-s08-s06-open-chain-spectrum.md#sec-ch39-s05-s08-s06-open-chain-spectrum). Can such scaling occur for general anisotropic Pisot acceptance windows with $K\ge4$? For a given spatial cut, what further conditions characterize failure of the codimension-one area law in Euclidean scale?
+**Remaining questions (`OPEN`).** Do these realizations have definite leading entropy coefficients? For the strictly translation-invariant, one-qubit-per-site noncommuting two-site model with unique ground state above, the leading power-law order is established for sufficiently small fixed positive coupling. Does it have a fractal subleading term, and how can that term be determined? Appendix O.2.6 gives an area-law bound at strong-$C$ filling and a uniform logarithmic interval entropy bound [@rem-ch39-p2e-tribonacci-log-interval-entropy] at half filling ($\mu=0$) in the actual even Tribonacci open chain. At half filling, the half-lengths $n$ for which the midpoint entropy of the $2n$-site chain exceeds any fixed threshold have natural density one, uniformly over starts. [@rem-ch39-p2e-tribonacci-half-filled-interval] What is the growth rate of midpoint entropy at typical half-lengths? At every start there are infinitely many half-lengths with bounded midpoint entropy. [@rem-ch39-p2e-tribonacci-bounded-midpoints] How does spatial entanglement scale at other fillings? Can such scaling occur for general anisotropic Pisot acceptance windows with $K\ge4$? For a given spatial cut, what further conditions characterize failure of the codimension-one area law in Euclidean scale?
 :::
