@@ -361,6 +361,49 @@ Choose the rational starting coordinate $A=qe^{-\tau}=q(4q-1)/(4q+1)$. Then $q-1
 
 `ARGUED` Transport can be compared on the same preparations by replaying the oriented loop from the common base, along the broken route and back along the direct route. Within each fixed preparation every replay acts about the same tangent-frame axis. The round Levi-Civita angle per replay is the spherical excess $\alpha=2\arctan x$ of the equal-leg right triangle. Hence the accumulated angle $M\alpha$ tends to $S/2$, using $\alpha/\tau\to1$. The restriction on $S$ keeps that limit inside the principal-angle interval. For the reference Hopf connection and orientation of the linked calculation, the loop integral is $J=(2/3)\ell^3+O(\ell^5)$. Since $\tau\sim\ell^2/2$, the accumulated integral $MJ$ tends to zero. The acquisition time $S$ is measured separately along each route in the comparison. The additional return arc belongs to the separate loop-transport measurement. This family gives the endpoint, elapsed time, two counting protocols and two transports for the same sequence of shrinking native corners.
 
+`ARGUED` What changes if the instrument counts only primes? Set $Q_A(t)=\sum_{A<p\le B}(\log p)/p$ where $B=Ae^t$. The contribution of higher powers has an expansion uniform in $B\ge A$ as $A\to\infty$,
+$$
+P_A(t)-Q_A(t)=A^{-1/2}-B^{-1/2}
++\tfrac12(A^{-2/3}-B^{-2/3})+O(A^{-3/4}\log^2 A).
+$$
+In particular, for fixed $t>0$, $\sqrt A(P_A(t)-Q_A(t))\to1-e^{-t/2}$. Both carried counters have the same smooth time limit. Their leading difference measures the prime squares.
+
+Indeed $\theta(y)=\sum_{p\le y}\log p=y+O(\sqrt y\log^2y)$. This follows from the frozen estimate for $\psi$ above, since primes $p\le\sqrt y$ each contribute at most $\log y$ to $\psi(y)-\theta(y)$. For $k=2,3$, summation by parts gives
+$$
+\sum_{p>y}\frac{\log p}{p^k}
+=-\frac{\theta(y)}{y^k}+k\int_y^\infty\frac{\theta(v)}{v^{k+1}}\,dv
+=\frac{y^{1-k}}{k-1}+O(y^{1/2-k}\log^2 y).
+$$
+Take $y=A^{1/k}$. For $k\ge4$, sum over all exponents first. Each prime $p\le A^{1/4}$ contributes at most $2\log p/A$ from powers above $A$. Above $A^{1/4}$ each prime contributes at most $2\log p/p^4$. Summing these bounds over integers gives $O(A^{-3/4}\log A)$. Subtract the tail at $B$ from the tail at $A$ to obtain the window expansion, with the error uniform for $B\ge A$.
+
+At the native junction $q=4^m$ above, the prime-only counter gives zero on every individually reset arc because the only integer it could record is composite. A junction centered at a genuine prime can instead greatly amplify the reset reading. Let $p$ increase through primes, take $A=p-1/2$ and give each exposure time $t=\log(p/A)$. Its window contains just $p$. With $N=\lfloor S/t\rfloor$ and $S>0$ fixed, the reset total is $N\log p/p\sim2S\log p$, whereas the continuously carried total tends to $S$. This latter construction uses freely chosen exposure times. It quantifies the difference between a smooth count over a carried window and repeatedly reading a single prime.
+
+`ARGUED` The same divergence at genuine primes is attainable with rational native spinors over a range of starting coordinates. For any prime $p\ge5003$ put $n=\lceil\sqrt p\rceil$, $r=1/(2n)$ and use the native right corner above. Its per-leg counter multiplier is $v=e^\tau=(4n^2+1)/(4n^2-1)$. The exact set of $A$ for which $p$ is the only integer in the full window and falls on the first leg is
+$$
+\max(p-1,p/v)\le A<\min(p,(p+1)/v^2).
+$$
+The first lower bound excludes $p-1$ under the half-open convention, and the second includes $p$ by the first endpoint. The two upper bounds exclude a start at $p$ and exclude the next integer from the full window.
+
+In particular the whole interval $p-3/8\le A\le p-1/8$ works. On it, $(p-3/8)(v-1)>3/8$ follows from $n<\sqrt p+1$ and $p>6\sqrt p+15/4$. Also $p(v^2-1)=16pn^2/(4n^2-1)^2\le(1-1/(4n^2))^{-2}<9/8$. Thus even the smaller first endpoint exceeds $p$ and the larger final endpoint is below $p+1$. As $p$ increases, $p(v-1)\to1/2$ and $p(v^2-1)\to1$, so the width of the exact interval tends to $1/2$.
+
+Repeat the two-route comparison $M=\lfloor S/(2\tau)\rfloor$ times as for the powers of four. Since $p\tau\to1/2$, a reset on every recorded arc gives direct and broken totals asymptotic to $S\log p$ and $2S\log p$. The counter carrying its coordinate through the acquisition tends to $S$ on both routes, uniformly for these starting coordinates. The spinors are rational at every $p$. In particular the divergence persists with an absolute starting-coordinate tolerance of $1/8$ about $p-1/4$.
+
+`MODEL` Another observer may choose a different unit fiber direction $n=(n_i,n_j,n_k)$ at the same rational native corner. Calibrate the phase of its signed Hopf integral as $e^{iMJ_n}$ and read the round-frame rotation as $e^{iM\alpha}$ using the positive loop orientation. These are scalar readings of two specified transports. Take $0<S<\pi$. In the [three-component loop calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner), $J_n=n\cdot V$ where, putting $f=d/\sqrt{1+\cos^2\ell}$,
+$$
+V=(f-\ell\cos\ell,\ f\cos\ell-\ell,\ \ell\sin\ell).
+$$
+In the repeated experiment the limit is uniform over observer directions,
+$$
+MJ_n\longrightarrow S n_k,\qquad M\alpha\longrightarrow S/2 .
+$$
+Indeed $M=S/\ell^2+O_S(1)$ and $V=\ell^2 k+O(\ell^3)$. The limiting signed phases agree precisely on the latitude $n_k=1/2$, since the range of possible angle differences excludes nonzero multiples of $2\pi$. If the observer reports only the magnitude of the principal angle, agreement occurs at $|n_k|=1/2$.
+
+`ARGUED` At any sufficiently small fixed $\ell>0$, the directions giving exact equality of the lifted single-loop readings obey $n\cdot V=\alpha$. They form a circle since $\alpha/|V|=1/2+O(\ell^2)$. Can one direction stay on these circles as the arcs shrink? For a fixed $n$ with $n_k=1/2$, the expansion of the three components gives
+$$
+M(J_n-\alpha)=\frac S3(2n_i-n_j)\ell+O_S(\ell^2).
+$$
+The first-order discrepancy vanishes only for $(n_i,n_j)=\pm\sqrt{3/20}(1,2)$. At those directions $n_i V_i+n_j V_j=O(\ell^5)$. Meanwhile $V_k/2=\ell^2/2-\ell^4/12+O(\ell^6)$ and $\alpha=2\arctan(\tan^2(\ell/2))=\ell^2/2+\ell^4/12+O(\ell^6)$. The repeated discrepancy is consequently $-S\ell^2/6+O_S(\ell^3)$. Every fixed direction therefore distinguishes the two signed readings at sufficiently small positive scales, including directions where their limits agree. The gate endpoints and the carried prime count are independent of this fiber calibration.
+
 For the unmodified loss $D$, the first prime gives a sharp local maximum at $s=\log2$. The smooth solution gives $4.87136<D'(\log2-)<4.87137$. Subtracting $\log2/(2Z\sqrt2)$ gives $-5.73947<D'(\log2+)<-5.73945$. Both one-sided slopes were enclosed with $200$-bit interval arithmetic. The smooth local maximum already found before $\log2$ and this prime-power maximum have different signatures in a delay scan.
 
 `CERT` The positive excess before the first prime can change sign when the gain is increased. Keep the same two native half-turn words and fix the rational input $t=5/6$. Now $\cos\ell=11/61$, the leg delay is $u=10g/\sqrt{61}$ and the direct delay is $ku$ with $k=\sqrt{72/61}$. The paths, their logarithmic times, and their reference Hopf transport all stay fixed as the detector gain $g$ varies. In particular the signed integral above satisfies $1.26329<J<1.26330$ throughout.
