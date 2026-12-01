@@ -803,3 +803,48 @@ To prove the bound, take distinct projective lifts and choose signs so that $q-q
 Otherwise the partition is into two triples. For the triple assigned to $u$, write each row as its projection to $u^\perp$ plus its component along $u$. In the exterior product of the three rows, terms involving two or three components parallel to $u$ vanish. The terms involving one such component have combined norm at most $3\sqrt\delta$. Taking the cofactor normal gives a vector whose component perpendicular to $u$ has norm at most $3\sqrt\delta$. The second normal satisfies the corresponding bound with $v$. Each normal has norm at most one. Since $u$ and $v$ are orthogonal, their normals have inner product bounded by $6\sqrt\delta$ in absolute value. This yields $P\le6\sqrt\delta$. The difference of the two traces factors as $4\langle h_j,q-q'\rangle\langle h_j,q+q'\rangle$ and $\|q+q'\|\ge\sqrt2$, proving the stated bound.
 
 For the six-reference design, exact replay gives $D=44268/390625$ and $P=9996/390625$. Its bound on trace separation exceeds $7.27\cdot10^{-5}d$. For the seven-reference and eight-reference designs the bounds exceed $1.64\cdot10^{-6}d$ and $4.68\cdot10^{-7}d$ on any six surviving references. These constants follow from rational arithmetic and suffice to convert a bound on good report error into an explicit reconstruction guarantee. If the relevant constant is $C$, any compatible lift lies within $2\eta/C$ of the true lift.
+
+## The weak branch's three leading transport coordinates {#ou-body-intrinsic-tip-weak-transport-vector}
+
+At a fixed scaled latitude $a>0$ in the weak branch bracket, write $b=1+a$, $t=a/b$, $v=1+t$ and $d_0=v^2-1$. Define $s=1-\sqrt{1-d_0^2}$, $k_y=(s+d_0)/2$ and $k_z=(s-d_0)/2$. Finally put $M=ab\log(b/a)-a$. The leading full relative transport in the preceding orientation is
+$$
+\lim_{\epsilon\downarrow0}\epsilon^{-2}V
+=\bigl(-s/2,\ k_z(M-1),\ k_y+(1-k_y)M\bigr).
+$$
+The first and third entries already separate the routes at fixed positive $a$ in the strict bracket. The endpoint-axis projection is $[s/2+(1-s)M]/\sqrt3$, which reproduces the weak scalar coefficient.
+
+Use the scaled vertices $A=(a,1,0)$, $B=(a,0,0)$, $C=(b,0,0)$ and $D=(b,0,1)$. The short-route angular chord length is $v$, and its high corner is $K=(b,k_y,k_z)$. The normal right condition gives $k_y^2+k_z^2=k_y+k_z$. The terminal angular chord length equation gives $k_y-k_z=d_0$. The root $s\to0$ gives the weak corner as $a\downarrow0$.
+
+Before accounting for the curved spanning leg, the polygon $ABCDKA$ has area vector $(-s/2,-k_z/2,(1+k_y)/2)$, by summing the cross products of successive vertices and dividing by two. The spanning leg is reversed in this polygon. In the leading angular sweep of its forward leg the chord is $(k_y-1,k_z)$ and the latitude has mean $ab\log(b/a)$ under the normalized density proportional to $T^{-2}$ on $[a,b]$. Replacing the reversed straight chord by that sweep adds the mixed-area vector
+$$
+(0,\ k_z,\ 1-k_y)\,[ab\log(b/a)-(a+b)/2].
+$$
+This gives all three coordinates. In the small-$a$ expansion they are
+$$
+\bigl(-a^2+O(a^3),\ a+O(a^2\log(1/a)),\ a\log(1/a)+O(a^2\log(1/a))\bigr).
+$$
+In particular the mixed term along the third direction has no order-$a$ correction after accounting for the corner displacement.
+
+The same vector formula applies to the other corner with $s=1+\sqrt{1-d_0^2}$. Near the fold, both corner locations tend to the common configuration with $s=1$. In the smooth squared-length coordinates used for the finite-angle fold, the scale-normalized transport remains continuous through this limit. The first coordinate therefore stays bounded away from zero near the fold. It also stays bounded away from zero on compact positive intervals of $a$ by the displayed formula, and on the strong branch down to $a=0$ by the limiting strong area. Only the weak corner in the singular tip regime can have a full transport gap smaller than order $\epsilon^2$.
+
+## The full transport has a sharp cubic floor near the tip {#ou-body-intrinsic-tip-weak-transport-floor}
+
+Keep the equal-normal-angle weak branch with the angular leg last. Let $a,\epsilon\downarrow0$ jointly and set $\lambda=a\log(1/a)/\epsilon$. In the oriented frame of the axial-zero calculation, the antisymmetric vector of the full relative transport satisfies
+$$
+\frac{V}{\epsilon^3}
+=(-1/4,0,\lambda)
++O\bigl(\lambda/\log(1/a)+a\log(1/a)+\epsilon\bigr).
+$$
+The bound holds with one constant as $a,\epsilon$ vary independently near zero, including when $\lambda$ tends to infinity.
+
+Indeed the leading weak-branch area is the mixed-area contribution $(0,0,\mu-a)$ from the reversed spanning leg, up to $O(a)$. This uses the smooth dependence of the broken polygon and of the angular chord on $a$. The exact mean has $\mu-a=a\log(1/a)+O(a)$. By the componentwise uniform transport expansion used for the logarithmic correction, the cubic area coefficient differs from $(-1/4,0,0)$ by $O(a\log(1/a))$, and the transport remainder after the cubic term is $O(\epsilon^4)$. Dividing these estimates by $\epsilon^3$ gives the displayed error bound.
+
+In particular,
+$$
+\|V\|=\epsilon^3\sqrt{1/16+\lambda^2}\,(1+o(1)),
+\qquad
+3-\operatorname{tr}R=\epsilon^6(1/16+\lambda^2)\,(1+o(1)).
+$$
+The error is relative to the displayed sizes. This follows by dividing the vector remainder by $\sqrt{1/16+\lambda^2}$ and using that the relative rotation tends to the identity. Since its skew norm is $|\sin\vartheta(R)|$, the trace deficit is asymptotic to its squared skew norm. Thus every such shrinking weak-branch family has a full transport gap with $\liminf\|V\|/\epsilon^3\ge1/4$. This coefficient is attained by any $a=o(\epsilon/\log(1/\epsilon))$, for instance $a=\epsilon^3$. A family reaches the coefficient only if $\lambda\to0$. At the exact axial zero $\lambda\to1/4$, so its full transport is larger by a factor $\sqrt2$ than this sharp lower scale. In the same limit the scalar trace deficit is twice the sharp lower coefficient $1/16$ on the $\epsilon^6$ scale.
+
+Together with the separation on the positive-latitude and strong-corner portions of this family, this gives the infimum of the full transport gap, to leading order, over the two angular-last branches for each sufficiently small $\epsilon$. It is $(1/4+o(1))\epsilon^3$. Indeed a sequence whose gap is at most of cubic order must lie in the shrinking weak-corner regime. The sharp cubic coefficient follows there from the joint estimate above. The routes retain exact right joins, exact common actual travel time at a single common speed, and the common exact endpoint clock throughout the family.
