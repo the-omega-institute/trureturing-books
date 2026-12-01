@@ -305,6 +305,26 @@ $$
 
 当 $H$ 增大时，对任意高度成立的误差容限，其首项系数 $1/16$ 已经最优。取 $M+N\sqrt2=(3+2\sqrt2)^k$，其中 $k\ge1$，置 $s=(M+N\sqrt2)/2$，并令 $x=(s-\sqrt3)/2$、$y=(s+\sqrt3)/2$、$H=y$。两高度之差恒为 $\sqrt3$，在第三路上恰好相差一个周期，读数相同。由 $M^2-2N^2=1$ 知，两高度之和 $s$ 在第一、二路都与某个整周期相距 $1/[2(M+N\sqrt2)]$，故 $\limsup Hr\le1/8$。对这对分开的高度，下界 $1\le8Hr+4r^2$ 又给出 $Hr\to1/8$。取每路两读数的中点，误差 $r/2$ 就与这两个高度都相容，且 $H r/2\to1/16$。一致误差界适用于 $[0,H]$ 中的每个零点高度。上述最优性是针对仪器可接收任意实高度的情形。
 
+### 两个素数增益能测出两路是否共用同一个零点吗？ {#ou-folded-prime-channel-covariance}
+
+在[折叠高度读出](#ou-corner-folded-height-gains)中，对不同素数取周期 $T_p=2\pi/\log p$。第 $p$ 路给出 $f_{T_p}(X)$，从而可读出每个正整数阶谐波 $C_{p,k}=\cos(k X\log p)$。反射与加整周期都保持该余弦值。由唯一分解，素数 $2,3,5$ 对应的周期两两不可公度。本实验在高度不超过 $H$ 的正零点纵坐标中按重数等权抽取 $X$。两路共用一个样本与分别独立抽样，得到的各路边缘分布相同。
+
+令 $N(H)$ 为计入重数的零点数，记 $b_H=H/(2\pi N(H))\sim1/\log H$。由书中的[经典临界线定理](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)和[固定频率的兰道公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，固定 $p,k$ 时有
+$$
+\mathbb E C_{p,k}=-b_H(\log p)p^{-k/2}+O_{p,k}(H^{-1}).
+$$
+固定非零延迟 $v$ 的余弦和有线性项 $-H\Lambda(e^{|v|})/(2\pi e^{|v|/2})$，误差为 $O_v(\log(2+H))$。此处取 $v=k\log p$，再除以 $N(H)$ 即得上式。
+
+固定不同素数 $p,q$ 以及正整数 $k,\ell$。两路共用同一纵坐标时，将两个余弦的乘积化为和，所得频率为 $k\log p+\ell\log q$ 和 $k\log p-\ell\log q$，各带因子 $1/2$。两频率都非零，其绝对值的指数在 $p,q$ 处都有非零赋值，故相应的素数幂权重为零。共用样本时，两读数直接相乘的期望因而为 $O_{p,q,k,\ell}(H^{-1})$。再减去两个边缘均值的乘积，得到
+$$
+\operatorname{Cov}(C_{p,k},C_{q,\ell})
+=-b_H^2(\log p)(\log q)p^{-k/2}q^{-\ell/2}
++O_{p,q,k,\ell}(H^{-1}).
+$$
+若两路各自独立抽样，协方差恰为零。取 $p=2,q=3,k=\ell=1$，共用样本的协方差除以 $b_H^2$ 后趋于 $-(\log2)(\log3)/\sqrt6$。
+
+在 $n$ 组彼此独立的记录中，用两读数乘积的样本均值减去两个样本均值之积，可估计协方差。因读数的绝对值至多为一，这三个样本均值的随机波动均为 $O_{\Pr}(n^{-1/2})$。由三角不等式，协方差估计也满足同一波动界。因此 $n/(\log H)^4\to\infty$ 足以使估计值除以 $b_H^2$ 后，依概率趋于共用或独立抽样时各自的极限。采集规则和高度窗都是这项统计检验的条件。
+
 ### 独立扫描两路增益可以还原哪些零点标签？ {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` 在原生直角回路的换序实验中，设仪器可以在保持各自转轴时，对两个回路的标定角各乘以一个已知增益，并在两种次序下复用同一对有符号零点纵坐标 $(\Gamma_1,\Gamma_2)$。将平均提升亏量除以上一节算出的正几何因子，当两路的有效角尺度为 $h,k$ 时，读数为 $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$，其中 $X_h(x)=1-\cos(hx)$。单通道标定给出 $D_j(h)=\mathbb E X_h(\Gamma_j)$。[谱增益换序亏量](#ou-native-spectral-order-deficit) · [两个原生直角回路的次序](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
