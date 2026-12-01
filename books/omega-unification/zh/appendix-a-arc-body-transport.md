@@ -323,6 +323,20 @@ $$
 
 `MODEL` 这里构造的是随路径携带的切标架旋转。若要读取概率为 $(1+\operatorname{tr}(QU))/4$ 的回返位，探测器需在同一探针上把校准控制 $Q$ 接到未知的回返旋转 $U$ 后。沿对应旋量联络输运并投影回共用 Bell 参考的自旋半探针，在实现该耦合时给出这条概率律。精确径向标签可以选择已标定的几何控制。在共用旋量标架中，Bell 点击概率以所选控制及回返旋转为条件，并且不受旋量整体相位影响。若要对同一回返旋转比较多种控制，须在每个保留的设置下重复制备同一路线。
 
+### 等钟有理控制与整数前缀见证 {#ou-rational-equal-clock-collar}
+
+`ARGUED` 固定单位法向为有理四元数 $i$ 的腰线登记点，记该点的单位子午向量为 $e$，取子午弧长带 $|s|\le h$。给定有限个切向旋转 $Q_j$，若 $\angle(e,Q_j e)=O(h)$，则可在此带内用有理双侧输运以任意精度逼近它们。所有所得路线的实际长度相同，各急角法线弧的 $-\log(N\cdot P)$ 之和也相同。以同一速率走完时，经历时间相同。控制数量和子午偏转界固定时，共同实际长度关于 $h$ 和逼近精度一致有界。
+
+对每个目标，取实部非负的主单位旋子 $q$。平方根的旋子为 $(1+q)/|1+q|$。因为 $|1+q|\ge\sqrt2$，且旋子造成的子午单位向量位移是其横向分量范数的两倍，平方根的横向分量也至多为 $h$ 阶。任何使子午向量偏转 $\theta$ 的旋转都可分成腰线旋转、角为 $\theta$ 的纯混合平面旋转和另一腰线旋转。左侧腰线因子对齐 $e$ 的像，剩下的右因子固定 $e$。腰线旋转可以用有界长路线实现。对混合角，在子午面取固定短腰线底边，第三个法向顶点的子午弧长取 $h$ 的一小段固定比例。经中心投影可见三条短边都留在内侧半带。逆高斯映射的面积畸变有界且高斯曲率为正，故输运角与 $h$ 同阶。改变第三顶点高度和绕行方向，可得到两种符号的任意更小角度。重复次数有统一上界，各平方根路线的有限个顶点仍可微调。
+
+任取奇数守卫模数 $G>0$。在球极参数式 $N(y)=((1-|y|^2)i+2y)/(1+|y|^2)$ 中，令 $y\in i^\perp$ 的各坐标取 $G$ 的倍数除以与 $G$ 互素的整数。这些参数稠密，且 $1+|y|^2$ 在模 $G$ 下可逆。所得有理单位法向在球面上稠密，分母与 $G$ 互素，模 $G$ 余 $i$。保持基点 $i$ 不动，逼近其余顶点。有限段短弧及其输运随顶点连续变化，因此逼近所得的路线 $P_j$ 仍在带内，其输运平方逼近 $Q_j$。
+
+所有设置按同一顺序走完各区段，每段先正走 $P_k$。在第 $j$ 个设置中，选中的区段再正走一遍 $P_j$，其余区段的第二遍均沿刚才的路线反走。反走抵消该区段的输运。因为反走保留每条弧的实际长度和正端点重叠，各区段的长度和对数钟读数分别为 $2L(P_k)$ 和 $2C(P_k)$。两种钟在每个区段边界处都相同，弧段总数也相同。
+
+还可逐段配平有序的钟读数。按行进次序排列每个 $Q_j$ 的三个纯旋转因子。各区段的理想回路先实现对应因子的一半转角，再在所属的腰线或子午法向二球面内有理化顶点。在腰线反射一个横向坐标，在子午面反射轴向坐标。两种反射都固定共同基点 $i$，反转所属曲面定向，且保留弧体度量。反射路线 $P^*$ 的输运由原输运经反射共轭得到，故平面旋转取逆。两种输运都固定基点处弧体切空间内、垂直于该曲面切平面的直线。启用某区段时走 $P,P$，其余区段走 $P,P^*$。反射保留弧段次序、实际长度和端点重叠。当装置能以同一速率走原路线或反射路线时，经过时间和累计负对数重叠在每条弧的全过程中相同，部分读数以该弧起点的法向为基准。固有时相等还需要共同的换算规则。反射仅改变固定坐标的正负号并固定 $i$，所以保留同余条件。
+
+对相邻有理法向 $N,P$，以与 $G$ 互素的同一整数 $m_0$ 清去 $1+P\bar N$ 与 $1+\bar N P$ 的分母。记 $A=m_0(1+P\bar N)$、$B=m_0\overline{(1+\bar N P)}$、$d=|A|^2=|B|^2$，精确一步是 $X\mapsto AX\bar B/d$。由 $N,P\equiv i\pmod G$ 得两个分子因子模 $G$ 余 $2m_0$，且 $d\equiv4m_0^2\pmod G$。故归一化更新保留模 $G$ 的剩余类。取所有边实例的分母之积 $D$，以 $D$ 放大共同单位切向种子 $1$，每个前缀状态都是整四元数，且模 $G$ 余 $D$。固定整数见证 $1$ 的点积已足以保证所有前缀与 $G$ 互素。也可令整数见证从 $W=1$ 出发，按 $W\mapsto AW\bar B$ 更新，省去除法。双侧分子同时作用在两个输入上会把点积乘以 $d^2$，而状态更新还要除以 $d$，所以每一步的见证点积乘以 $d$。初始点积为 $D$，所有前缀都保留对 $G$ 的互素性。此整数执行使用实际法线弧的状态依赖双侧因子。固定 64 字母的执行还需要对可用指令做相应分解。
+
 ### 截面曲率与径向钟的四阶误差 {#ou-body-radial-clock-curvature}
 
 `ARGUED` 在四维旋转圆弧体的三维正则边界上，保留全部角向方向。上面的嵌入给出诱导度规 $du^2+f(u)^2g_{S^2}$，其中 $u$ 为有符号子午弧长，$f(u)=(\sqrt2\cos(\sqrt2u)-1)/2>0$。子午方向的主曲率绝对值为 $\sqrt2$，两个角向方向均为 $(2f+1)/(\sqrt2 f)$。这些值可由上面的单位法向求导。两类截面曲率由 Gauss 方程给出
@@ -352,6 +366,19 @@ $$
 在单位旋子球 $S^3\subset\mathbb R^4$ 上，设各腿角长为 $0<a_i<\pi/2$、$s_i=\cos a_i$，每个连续子路径的首末内积等于各腿余弦之积。先用可配平路长的路线求首末切向面积，再把同一条三腿路线与其首两腿合并后的路线比较，计算完整标架的回转。
 
 在同一余弦乘积律下，一次和两次正交可以有相同的端点、路长和时钟读数。取 $0<b<\pi/4$，设 $x=2\arctan(\sin 2b)$、$a=x/2+b$。让两段取角长 $(a,a)$，三段取 $(x,b,b)$。两条路线总角长都是 $x+2b$。由 $1-\cos x=\sin x\sin 2b$ 得 $\cos^2a=\cos x\cos^2 b$，所以也有相同的首末内积。可将两路旋到同一对端点。按[静态乘积时空](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)取同一恒速，允许在接缝改变方向，两路便同时到达且累积同一固有时。
+
+`ARGUED` 在极小圆弧体的正则边界上固定起点 $A$，记 $N$ 为 Gauss 法线。在 $N(A)\cdot N(q)>0$ 的区域取钟势 $\Theta(q)=-\log(N(A)\cdot N(q))$。沿任意留在该区域的分段光滑路线 $\gamma$，法线钟读数是线积分 $\int_\gamma d\Theta=\Theta(\gamma_{\rm end})-\Theta(\gamma_{\rm start})$。因此同端点的各路线共享累计读数，而局部钟速 $\dot\Theta=-N(A)\cdot dN(\dot\gamma)/(N(A)\cdot N(\gamma))$ 随所在点和运动方向变化。逆向段可给出负增量。这个等价关系使用带符号的端点钟势。
+
+在上面法线球的一次与两次正交算例中，沿每条法线球短弧以共同的恒定法线角速度 $\nu>0$ 行进。取足够小的 $b$ 时可将两条路线放入同一正则带，并经逆 Gauss 映射送到实际弧体。写本段法线为 $N(\gamma)=P\cos s+U\sin s$，其中 $s$ 从零走到腿角 $a_i$，$P$ 是起始法线，$U$ 是单位起始切向。登记顶点间的余弦乘积律给出末端重叠 $(N(A)\cdot P)\cos a_i$，因此 $N(A)\cdot U=0$。代入便得重叠 $(N(A)\cdot P)\cos s$ 和局部钟速 $\nu\tan s$。它在每次接合之后从零开始，两个总读数仍同为 $-\log H$，参考时间同为 $S/\nu$。
+
+以同一参考钟积分钟速平方，单段贡献为 $\nu(\tan a_i-a_i)$。因此两次接合与一次接合的钟速平方积分之差为
+$$
+\nu(\tan x+2\tan b-2\tan a)
+=\frac{4\nu v^3(1+v^2)}{(1-v^2)^2}>0,\qquad v=\tan b.
+$$
+这里用到了 $\tan(x/2)=2v/(1+v^2)$、$a=x/2+b$ 和两条路线相同的总法线角 $S$。累计等值保留了钟势差，平方积分仍能分辨局部走时剖面。
+
+`MODEL` 区域间的物理比钟另由时空度规定义。若静态模型的度规为 $-c^2\mathcal N(q)^2dt^2+g_{\rm body}$，其中 $\mathcal N(q)>0$，同一静态坐标下两地静止钟的速率分别为各地的 $\mathcal N(q)$。运动钟沿各自的类时世界线积分 $d\tau/dt=\sqrt{\mathcal N(q)^2-\|\dot q\|_{g_{\rm body}}^2/c^2}$。法线钟势给出一个端点等价类。把它解释为物理比钟读数，需要另外给出度规和钟的耦合。[两条路线的抵达时刻与固有时](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
 
 若把两条路线都沿同一最短弧闭合，再撤去实验室方向标记，仍可读三根正交切向的初末内积平均，即闭路输运迹的三分之一。更一般地，两腿 $p,q$ 和三腿 $x,y,z$ 可各取正锐角，保持相同总长 $s$ 和余弦积 $H$。给定三腿，存在匹配的两腿恰当 $s<\pi$ 且 $\max(0,\cos s)<H\le\cos^2(s/2)$，因为 $2H=\cos s+\cos(p-q)$。以 $A_1,A_2$ 表示一转、二转的主回转角。球面直角三角形的半超额满足 $\tan(H_{uv}/2)=\tan(u/2)\tan(v/2)$。三腿扇形分解所得两条回转轴互相垂直，旋子乘积的实部就是两个半超额余弦之积。因而两路分别满足 $\cos^2(A_j/2)=2\prod_{v\in I_j}\cos^2(v/2)/(1+H)$，其中 $I_1=(0,p,q)$、$I_2=(x,y,z)$。
 
@@ -605,7 +632,7 @@ $$
 \mu_1-\mu_2=2\varepsilon\sum_{j=1}^{N+2}d_j\,\delta_{\lambda_j}\ne0.
 $$
 
-各 $\lambda_j$ 互异，故至少一个平台的质量差保留下来。矩阵其余各行使每个指定速度的积分差为零，两钟在共同到达事件 $(L/v_i,B)$ 的总固有时精确相等。记两条光滑剖面为 $h_r(s)$。带内的 $s=s(u)$ 光滑且两路共用，故用上节支撑互不相交的角向截断函数，取 $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$，带外取 $n=m$。两条剖面在带边缘附近均为 $m$，这样便在实际弧体上得到一个光滑静态场，同时实现这两种分布。
+各 $\lambda_j$ 互异，故至少一个平台的质量差保留下来。矩阵其余各行使每个指定速度的积分差为零，两钟在共同到达事件 $(L/v_i,B)$ 的总固有时精确相等。记两条光滑剖面为 $h_r(s)$。带内的 $s=s(u)$ 光滑且两路共用，故用上节支撑互不相交的角向截断函数，取 $n=m+\sum_{r=1}^2\chi_r(\omega)[h_r(s(u))-m]$，带外取 $n=m$。两条剖面在带边缘附近均为 $m$，这样便在实际弧体上得到一个光滑静态场，同时实现这两种分布。[速度扫描的误差与钟速分布的稳定性](appendix-a-actual-normal-frame-dynamics.md#ou-clairaut-speed-noise)
 
 ## 实际边界上的一次与两次直角折行 {#ou-waist-one-two-right-joins}
 
@@ -864,59 +891,10 @@ $\xi$ 足够小时，下端控制损失，给出 $\sqrt{8\xi}+O(\xi^{3/2})$。�
 
 在预先指定端点的实验中，制备时让首两点对称，并给第三点一个固定角色。参考角独立均匀分布于 $[-r,r]$，其中 $0<r\le\pi/8$。令 $m=\sin(4r)/(4r)$、$U(t)=\sin(2t)/\sin(2r)$、$V(t)=(m-\cos(4t))/(1-\cos(4r))$。由于 $U,V$ 均值均为零，密度 $1\pm c\,U(\theta_1)U(\theta_2)V(\theta_3)$ 保持每一组两点边缘。令 $d_{ij}=2\kappa_{ij}-1$，用同组三点的三个平方重叠可读得 $H=2d_{13}d_{23}-d_{12}=\cos(2\theta_1+2\theta_2-4\theta_3)$。两种制备的 $H$ 均值相差 $(256c/405)r^4+O(cr^6)$。共同转动整段圆弧保持 $H$。 [指定端点的制备与有限半径计算](https://github.com/the-omega-institute/trureturing-experiments/blob/5b049cc3516ea81048b80bd61104cfddfff0c96e/experiments/ch39-omega-research/replay/ch39-labelled-circle-arcs.md)
 
-## 太极子弧的霍普夫相位与超长 {#ou-taiji-subarc-holonomy-excess}
+<a id="ou-taiji-subarc-holonomy-excess"></a>[太极子弧的霍普夫相位与超长](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-subarc-holonomy-excess-details)
 
-`ARGUED` 采用单位 $S^3$ 的定轴霍普夫联络与[太极 S 分界弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)。在图册 $z=2u-1+2iw$ 中，上半弧满足 $|z|^2+\operatorname{Re}z=0$。逆立体投影把它送到余纬 $b=\pi/4$ 的小圆。若用 Cayley 标定，经典 RH [@thm-ou-ch03-imported-rh] 通过 $|(\rho-1)/\rho|=1$ 给出单位图册尺度。
+<a id="ou-taiji-planar-round-clock"></a>[平面钟与圆球钟的同到达比较](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-planar-round-clock-details)
 
-一般取余纬 $0<b<\pi/2$、半经度跨度 $0<d<\pi/2$ 的小圆子弧。记 $c=\cos b$、$s=\sin b$。沿较短大圆弧返回并闭合，返回弧所在过球心的平面给出经度 $\varphi$ 处的余纬 $\tan b_g(\varphi)=\tan b\cos d/\cos\varphi$。按图册定向，霍普夫曲率为单位立体角形式的一半。顺时针绕行时，水平提升给出正相位 $\Phi$。以半径 $r$ 的圆球底空间度量路径长度，单位 $S^3$ 的黎曼浸没有 $r=1/2$。于是
+<a id="ou-taiji-gate-planar-clock"></a>[原生门词与平面钟](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-planar-clock-details)
 
-$$
-\Phi=\arctan(c\tan d)-cd,\qquad
-\Delta=2r\bigl(sd-\arcsin(s\sin d)\bigr),
-$$
-
-其中 $\Delta$ 为小圆弧比返回弧多出的长度。两弧之间积分曲率得 $\Phi=\tfrac12\int_{-d}^d(\cos b_g-c)\,d\varphi$。以 $\sin\varphi$ 换元，第一项为 $\arcsin(\sin d/\sqrt{1+\tan^2 b\cos^2d})=\arctan(c\tan d)$。端点单位方向的点积为 $1-2s^2\sin^2 d$，故较短返回弧长为 $2r\arcsin(s\sin d)$。
-
-记 $A=\sqrt{1-s^2\sin^2 d}$，导数比为 $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$。其中 $\cos d/A$ 的导数为 $-c^2\sin d/A^3<0$。两读数在 $d=0$ 都为零，且 $\Delta'>0$，故 $\Phi/\Delta$ 是递减导数比关于 $\Delta'$ 的加权平均。从 $\tan b/r$ 到 $(\pi/2)(1-c)/(2r((\pi/2)s-b))$，该比值严格递减。$d$ 趋零时，两项均按三次消失，$\Phi=cs^2d^3/3+O(d^5)$、$\Delta=rsc^2d^3/3+O(d^5)$。
-
-取 S 分界弧端点 $(u,w)=(1/8,\sqrt3/8)$ 与 $(3/8,\sqrt3/8)$。其底空间单位方向点积为 $27/35$，故 $\tan d=2\sqrt6/9$。相位为 $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$，区间积分将其夹在 $0.0149430072310882017639$ 与 $0.0149430072310882017641$ 弧度之间。反向绕行使相位变号。在以圆球底空间为空间的静态积度量下，若两路共同速度为 $0<v<1$，则坐标时与固有时之差的大小分别为 $\Delta/v$ 与 $\sqrt{1-v^2}\Delta/v$。这些弧长采用底空间的圆度量。此处若使用平面零 $\pi$ 弧长钟，需要换算度量。
-
-### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock}
-
-`ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
-
-$$
-\frac{d\ell_B}{d\ell_P}=\frac{8r}{3-\cos\theta},
-\qquad \varphi(\theta)=2\arctan\!\left(\sqrt2\tan\frac{\theta}{2}\right),
-$$
-
-且由连续性取 $\varphi(\pi)=\pi$。倍率从 $4r$ 降至 $2r$。单位 $S^3$ 黎曼浸没取 $r=1/2$。圆球恒速使 $\varphi$ 随钟时线性变化。若平面速度恒为 $v_P>0$，则圆球速度为 $V(\theta)=8rv_P/(3-\cos\theta)$。
-
-取静态积度量 $-dt^2+g_B$ 下的固有时泛函，其中 $g_B$ 为圆球空间度量，光速为 $1$。小圆路线保持平面恒速，且圆球速度始终小于 $1$。另一旅者走同端点的较短大圆弧，以恒定圆球速度在同一坐标时刻 $T$ 到达。记两路圆球弧长为 $L_a,L_g$。小圆路的平均速度为 $L_a/T$，且 $L_g<L_a$。由 $g(v)=\sqrt{1-v^2}$ 的凹性与严格递减性，
-
-$$
-\tau_a/T=\mathbb E g(V)\le g(L_a/T)<g(L_g/T)=\tau_g/T.
-$$
-
-对上半弧内部的平面对称区间 $[\theta_0-\eta,\theta_0+\eta]$，记 $\omega=4v_P$、$V_0=V(\theta_0)<1$、$C=r\varphi'(\theta_0)^3/(6\sqrt2)$。于是 $T=2\eta/\omega$，子弧公式给出 $L_a-L_g=C\eta^3+O(\eta^5)$。按 $\theta$ 均匀平均，有 $\operatorname{Var}V=V'(\theta_0)^2\eta^2/3+O(\eta^4)$。在平均速度处展开 $g$，用到 $g'=-v/\sqrt{1-v^2}$、$g''=-(1-v^2)^{-3/2}$。对称区间的平均展开只有偶次项，故固定 $V_0<1$ 时，
-
-$$
-\tau_g-\tau_a
-=\left(\frac{V_0C}{\sqrt{1-V_0^2}}
-+\frac{V'(\theta_0)^2}{3\omega(1-V_0^2)^{3/2}}\right)\eta^3+O(\eta^5).
-$$
-
-首项来自大圆路缩短的弧长。第二项来自平面恒速制备所引起的圆球速度变化。
-
-有限子弧也可分开计算两项。令 $\mu=L_a/T$、$v_g=L_g/T$、$\Delta=L_a-L_g$、$\sigma^2=\operatorname{Var}V$、$m=\min V$、$M=\max V$。于是
-
-$$
-\tau_g-\tau_a=\Delta\,\frac{\mu+v_g}{g(\mu)+g(v_g)}+D,\qquad
-\frac{T\sigma^2}{2(1-m^2)^{3/2}}\le D\le\frac{T\sigma^2}{2(1-M^2)^{3/2}} .
-$$
-
-这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
-
-<a id="ou-taiji-gate-planar-clock"></a>[原生门词与平面钟](appendix-a-actual-body-transport.md#ou-planar-clock-native-gate-word)。
-
-<a id="ou-taiji-gate-action-direction-inverse"></a>[一次方向读数的反演](appendix-a-actual-body-transport.md#ou-planar-clock-direction-inverse)。
+<a id="ou-taiji-gate-action-direction-inverse"></a>[用一次太极方向读数恢复下降后的门作用](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-gate-action-direction-inverse-details)
