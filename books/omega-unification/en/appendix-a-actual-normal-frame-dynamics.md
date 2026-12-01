@@ -438,3 +438,25 @@ $$
 whenever its averaged gap is at most $\epsilon$ if and only if $\sum_{j\ge1}1/H(j)<\infty$. For the upper bound use the fixed weights $w_j\propto1/H(j+1)$. The squared coefficients through $R$ sum to $O(R\log(2R)H(\log(2R)))$. For $R$ of order $(Q/(\epsilon H(Q)))^{1/3}$, the doubling condition gives $\log R\sim Q/3$ and $H(\log R)\asymp H(Q)$. Both the square-root term and the tail are then $O(Q/R)$.
 
 For any fixed law $\nu$, the same swaps at $R=2^j$ give $D_R\gtrsim\log R/R$ and $\bar G_\nu\lesssim(\log R)R^{-3}I_j$, where $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$. The sum of $I_j$ is finite by the geometric estimate for $2^j c\le1$ and exponential decay above one, uniformly in $c>0$. If the reciprocal series diverges, some subsequence satisfies $I_jH(j)\to0$. Set $\epsilon_j=C(\log R)R^{-3}I_j$ from the swap bound. For $b=\log R$, $a=-\log I_j$, and $Q_j=\log(1/\epsilon_j)$, the cubed ratio of $D_R$ to the proposed bound is at least a constant times $b^2e^a/(Q_j^2H(Q_j))$. When $a\le b$, we have $Q_j\asymp j$ and the ratio diverges by $I_jH(j)\to0$. When $a>b$, we have $Q_j=O(a)$ and the doubling bound gives at most polynomial denominator growth. The ratio again diverges. For $H(u)=u(\log u)^\gamma$ at large $u$, the criterion gives the iterated logarithm factor $[\log\log(1/\epsilon)]^{\gamma/3}$ exactly for $\gamma>1$.
+
+### Clock calibration with a bounded height label {#ou-rh-mark-cayley-calibration-cutoff}
+
+The normalized log clock of a unit rotor turns a Cayley label at critical-line height $\gamma$ into an available calibration. The projective principal angle is $\alpha_\gamma=2\arctan(1/(2\gamma))$ and the rotor overlap is $\cos(\alpha_\gamma/2)$, so
+
+$$
+c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).
+$$
+
+For the actual waist using endpoint conjugation the overlap is $\cos^2(\alpha_\gamma/2)$, which multiplies this calibration by two. Fix the normalization throughout. Draw the height label for the calibration independently of the latent pair.
+
+The continuous height giving $1/h$ is $\gamma_\ast(h)=[2\sqrt{e^{2/h}-1}]^{-1}\sim\sqrt{h/8}$. The zero count with multiplicity puts an ordinate in every sufficiently large interval $[T,T+A]$ for some fixed $A$. The main term changes by $(A/(2\pi))\log T+O_A(1)$, larger than the difference of the counting remainders for sufficiently large $A$. Since $c'_\gamma=-1/[\gamma(4\gamma^2+1)]$, choosing the first ordinate at or above $\gamma_\ast(h)$ gives $c_\gamma=1/h+O(h^{-3/2})$. Thus for large $h$ the allowed calibration lies in $[1/(2h),1/h]$. On the rate band $[h,2h)$ the exponential gap obeys the same clipped-distance lower bound as in the dyadic proof. Initial bands can use a fixed positive calibration with an enlarged constant.
+
+Write $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$. The accuracy-dependent weights therefore attain the sharp discrepancy order with largest calibration label $O(R_\ast^{1/2})$. The fixed-weight construction also carries over. For a cutoff in the allowed heights let $a$ be the exact smallest allowed calibration, and put $U=aR_\ast$. When $U$ stays bounded the optimal discrepancy has the original order $\log R_\ast/R_\ast$. When $U$ is large it has order
+
+$$
+\frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).
+$$
+
+For the lower bound at large $U$, exchange masses at rate scale $R=2(\log U)/a$. All allowed $c$ have $c\ge a$, and the gap estimate from the exchange is at most $C(\log R)R^{-3}(aR)^2e^{-2aR}$ because the kernel decreases for $aR\ge1$. This is $O(\epsilon/(U\log U))$ and the discrepancy is of order $\log R/R$.
+
+For the upper bound set $R=(\log U)/(2a)$ and put half the calibration mass at $a$. With the other half use the optimized dyadic weights through the last band with lower endpoint $h\le1/a$. The highest permitted ordinate is at least $\gamma_\ast(h)$, so choosing the first ordinate at or above $\gamma_\ast(h)$ stays within the cutoff. The low bands contribute $O(\sqrt{\epsilon\log(2/a)/a})$. When the smaller rate $u$ is in $[1/a,R]$, the exponential gap at $a$ is at least a constant times $a e^{-aR}\min(1,v-u)$ for $v\ge u$. The mass of this band is $O(a\log(2/a))$. Cauchy–Schwarz gives contribution $O(e^{aR}\sqrt{\epsilon\log(2/a)/a})=O(\log R_\ast/R_\ast)$. The tail is $O(\log R/R)$, which gives the upper order. The necessary height scale for a uniform sharp estimate is consequently $R_\ast^{1/2}$ up to fixed factors.
