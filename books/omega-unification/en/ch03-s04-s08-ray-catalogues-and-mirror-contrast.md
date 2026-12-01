@@ -404,6 +404,16 @@ k=\frac{\lambda_2 d_1-\lambda_1 d_2}{\lambda_2-\lambda_1}.
 $$
 The central laboratory has proper acceleration of magnitude $c^2|g|$. Using the derivative convention $\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}$ for $R^\rho{}_{\sigma\mu\nu}$ gives the orthonormal curvature component $R_{\hat0\hat y\hat0\hat y}=N''(0)/N(0)=k$ at the center. A linear lapse, for example, can give a nonzero time difference with $k=0$. At finite radius propagate the measurement errors and the fourth-derivative bound through the two linear formulas. The inference uses the stated static metric and speed protocol.
 
+<a id="mirror-s-arc-two-speed-all-radii"></a>
+
+**If both paths keep reporting equal times as the apparatus shrinks, when does this force a uniform rate throughout the section?** `MODEL` Use the [two coordinate speed settings](#mirror-s-arc-two-speed-curvature). It now suffices that $N(y)$ be continuous with $N(0)=1$ and $N>\beta_2>\beta_1>0$ on $[-R,R]$. At each radius $r=R,R/2,R/4,\ldots$ complete the outer circle and the equal-split inner Taiji loop at each speed $v_i=c\beta_i$.
+
+`ARGUED` If every reunion difference vanishes at both speeds, then $N(y)=1$ throughout $[-R,R]$. Take $\Theta$ uniform on $[0,2\pi]$ and set $A_i(r)=\mathbb E\sqrt{N(r\sin\Theta)^2-\beta_i^2}$. The heights sampled by the inner loop have the same distribution as on a circle of radius $r/2$. The clock difference is exactly $(2\pi r/v_i)[A_i(r)-A_i(r/2)]$. Repeated halving and continuity give $A_i(R)=A_i(0)=\sqrt{1-\beta_i^2}$.
+
+On the outer circle put $Y=\sqrt{N(R\sin\Theta)^2-\beta_1^2}$ and $f(z)=\sqrt{z^2-(\beta_2^2-\beta_1^2)}$. The two known means satisfy $\mathbb E f(Y)=f(\mathbb E Y)$. Strict concavity of $f$ on the sampled interval forces $Y$ to be constant almost surely. Since $R\sin\Theta$ has support on the whole height interval, continuity gives $N=1$ at every point.
+
+Equal times at all radii for one speed are compatible with genuine tidal curvature. Fix $\beta_1$, choose a sufficiently small nonzero $h$, set $a=\sqrt{1-\beta_1^2}$ and take $N(y)=\sqrt{\beta_1^2+(a+hy)^2}$ with $a+hy>0$ throughout the section. The accumulation rate is $a+hy$, with mean $a$ on every circle, while $N''(0)=\beta_1^2h^2>0$. The second speed tests spatial variation left undetermined by these identical readings at the first speed.
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
