@@ -637,6 +637,29 @@ L\alpha\begin{cases}
 \end{cases}
 $$
 
+### Joint budgets at several seed angles {#ou-ternary-mixed-seed-cost}
+
+When the transported bounds are available at several principal angles, their conjugacy classes can be multiplied together. For a finite list $a_1,\ldots,a_n\in[0,\pi]$, write $S=\sum_i a_i$ and $M=\max_i a_i$, taking $S=M=0$ for an empty list. The product $\mathcal C_{a_1}\cdots\mathcal C_{a_n}$ consists of every rotation whose angle lies in
+
+$$
+[\max(0,2M-S),\min(\pi,S)].
+$$
+
+Two angles $a,b$ give the interval $[|a-b|,\min(\pi,a+b)]$ by varying the dot product of the two quaternion axes in the scalar part of the product. When a class of angle $a$ is appended to a product with interval $[l,u]$, the new minimum is $\max(0,l-a,a-u)$, while the new maximum is $\min(\pi,u+a)$. Every angle between them is attained because each conjugacy class is connected and the angle of the product is continuous. Conjugation realizes all axes. Substitution gives the stated interval by induction.
+
+Suppose $c(a_i)\le\delta_i$ for each seed and $\ell\le L\theta$. For any finite list of seed indices, let $\Delta$ be its sum of costs, and let $I$ be its attainable angle interval above. The exact upper envelope at angle $\beta$ is $\inf(\Delta+L\operatorname{dist}(\beta,I))$ over all such lists, including the empty list. The angular correction can be performed about the same axis. Inverting and concatenating lists proves symmetry and the triangle inequality. The empty list supplies the global bound and each single-element list supplies the corresponding seed bound. Thus the envelope is an admissible bi-invariant pseudodistance and realizes all pointwise bounds simultaneously.
+
+The mixed bound can be strictly stronger than either budget alone. With seed angles $2\pi/5$ and $3\pi/5$, costs $1$ and $3/2$, and $L=15/\pi$, the mixed pair reaches $\pi$ at cost $5/2$. Each angle alone gives cost $3$. The zero-factor, one-factor and two-cheaper-factor choices cost at least $3$ once the angular correction is included, and any list of three or more factors costs at least $3$.
+
+For an infinite collection suppose $\inf_{a_i\ge\eta}\delta_i>0$ at every $\eta>0$, interpreting an empty infimum as $+\infty$. Then the angular Lipschitz gain of the envelope $D$ is
+
+$$
+\operatorname{Lip}_{\theta}(D)
+=\lim_{\eta\downarrow0}\min\left(L,\inf_{0<a_i<\eta}\frac{\delta_i}{a_i}\right).
+$$
+
+For a sufficiently small target angle $\beta$, the price of any factor at angle at least $\eta$ exceeds the empty-list cost $L\beta$. For the remaining lists, the triangle inequality for angles bounds the cost below by $\beta$ times the minimum on the right. The upper bound follows from $D\le L\theta$ and from sampling $D$ along seed angles tending to zero with cost ratios tending to the limiting infimum. If some seed costs instead tend to zero at angles bounded below by $\eta>0$, a bounded number of factors from any of those classes reaches any target, and the entire envelope vanishes.
+
 ### Clock recovery from a finite set of zeta zero frequencies {#ou-actual-body-finite-frequency-clock}
 
 `ARGUED` The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$ for every nontrivial zeta zero. Fix a regular spindle meridian and take a finite set $\Gamma$ of these real ordinates. Take the signed report height from the fixed real space $V=\operatorname{span}\{1,\cos(\gamma t),\sin(\gamma t):\gamma\in\Gamma\}$, of dimension $d$, on a fixed interval. This is the model with a prescribed finite spectral height. The disk radius is $\sqrt{1-z^2}$ for height $z$, and the regular meridian speed squared is $z'^2/[8(1-z^2)]$. [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
