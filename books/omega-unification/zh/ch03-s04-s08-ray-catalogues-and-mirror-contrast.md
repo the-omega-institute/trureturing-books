@@ -404,6 +404,16 @@ k=\frac{\lambda_2 d_1-\lambda_1 d_2}{\lambda_2-\lambda_1}.
 $$
 实验室中心的固有加速度大小为 $c^2|g|$。取 $R^\rho{}_{\sigma\mu\nu}$ 的导数项为 $\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}$，直接计算中心处的正交标架分量 $R_{\hat0\hat y\hat0\hat y}=N''(0)/N(0)=k$。例如线性 $N$ 可以给出非零钟差而 $k=0$。在有限半径，将测量误差和上式的四阶余项一并带入两条线性公式。这一判据依赖指定的静态度量与速率协议。
 
+<a id="mirror-s-arc-two-speed-all-radii"></a>
+
+**如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？** `MODEL` 沿用[两种坐标弧速的实验](#mirror-s-arc-two-speed-curvature)。现在只须 $N(y)$ 连续、$N(0)=1$，并在 $[-R,R]$ 上满足 $N>\beta_2>\beta_1>0$。对每个 $r=R,R/2,R/4,\ldots$，分别以 $v_i=c\beta_i$ 走完外圆和等分的内侧太极回路。
+
+`ARGUED` 若每个半径在两个速率下的重逢钟差均为零，则整个 $[-R,R]$ 上都有 $N(y)=1$。取 $\Theta$ 在 $[0,2\pi]$ 均匀，令 $A_i(r)=\mathbb E\sqrt{N(r\sin\Theta)^2-\beta_i^2}$。因内圈的高度分布与半径 $r/2$ 的圆相同，钟差恰为 $(2\pi r/v_i)[A_i(r)-A_i(r/2)]$。逐次减半并用连续性得 $A_i(R)=A_i(0)=\sqrt{1-\beta_i^2}$。
+
+在外圆上记 $Y=\sqrt{N(R\sin\Theta)^2-\beta_1^2}$ 和 $f(z)=\sqrt{z^2-(\beta_2^2-\beta_1^2)}$。两个已知平均值满足 $\mathbb E f(Y)=f(\mathbb E Y)$。函数 $f$ 在所用区间严格凹，等号要求 $Y$ 几乎处处为常数。$R\sin\Theta$ 的支撑为整个高度区间，连续性遂把 $N=1$ 推广到其每一点。
+
+单一速率在全部半径上都等时，仍容许真正的潮汐曲率。固定 $\beta_1$，取非零且充分小的 $h$，令 $a=\sqrt{1-\beta_1^2}$ 以及 $N(y)=\sqrt{\beta_1^2+(a+hy)^2}$，在整个截面保持 $a+hy>0$。积累率便是 $a+hy$，对每一圆周的平均都为 $a$；然而 $N''(0)=\beta_1^2h^2>0$。第二种速率检验的正是第一种速率的这些相同读数所未决定的空间变化。
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？** `MODEL` 取[固定端点的钟场实验](#mirror-s-arc-fixed-clock-field)，设半径 $R>0$，分点 $p=1/2$，外半圆向上，S 弧左臂向上、右臂向下。将整个装置平移到平面上各个中心 $a$，保持参考弧速 $v$。设钟速为常数背景 $L_0$ 加局部扰动 $q\in L^2(\mathbb R^2)$。记 $\mu$ 为外弧的弧长测度减去 S 弧的弧长测度，$M q(a)$ 为两路钟差乘以 $v$。于是
