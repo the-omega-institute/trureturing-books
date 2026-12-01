@@ -232,7 +232,7 @@ $$
 
 ## 由相位采样恢复门作用 {#ou-finite-hopf-phase-sample-identification}
 
-以下相位采样共用[四组带标签的轴对读数](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
+以下相位采样共用[四组带标签的轴对读数](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)，依次取 $(i,i),(j,j),(j,k),(i,j)$。
 
 **三个定速相位能确认哪一类门作用？** 取已知自旋子 $q_*$，沿固定轴 $i$ 用 $q(t)=q_*\exp(it/2)$ 制备，再在每个相位对同一未知双侧 Hurwitz 作用重复这四组已标号读数。这里 $t$ 是旋转角。任一不平衡读数都是 $A+B\cos t+C\sin t$，因为右因子使 $R_{q_*}$ 的后两列绕第一列旋转。三个等间距相位 $t_k=\phi+2\pi k/3$ 由权重 $(1+2\cos(t-t_k))/3$ 恢复这一函数。三权之和为一，至多一个为负，且每个至少为 $-1/3$，故误差放大率最大为 $5/3$。在已知公共相位 $\phi$ 时，若 $q_*$ 上四读数的不平衡间距为 $\Delta_*$，三相位合计十二读数的间距至少为 $3\Delta_*/5$。
 
