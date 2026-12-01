@@ -460,6 +460,49 @@ Distinct high-level sums are separated by at least $u_{k+1}$, since $u_r-4\sum_{
 
 For a lower estimate uniform down to $\gamma=0$, keep $c=\log_\Lambda6<1$. All constructed lengths satisfy $\log_\Lambda(m+2)\le n+c$ by the same length bound. The excess of $2(n+1)^2$ over $(2-\gamma)(n+c)^2$ is at least $4(1-c)n+\gamma n^2$. Thus $k=\lfloor\delta\sqrt{n+\gamma n^2}\rfloor$ for a sufficiently small absolute $\delta>0$ satisfies $2k(k+1)<4(1-c)n+\gamma n^2$ and $k<n$ for all sufficiently large $n$. Taking the largest $n$ with $2\ell_n\le M$ gives $\log M=n\log\Lambda+O(1)$. The $5^{n-k}h_k(C)$ distinct witnesses give a log count of at least $n\log5+k\log(\Lambda/5)-O(1)$. This proves the lower estimate, including its positive correction at $\gamma=0$. For fixed $\gamma>0$ one may take $k/n\to\alpha$ for any $0<\alpha<\sqrt{\gamma/2}$, giving lower counting exponent at least $d+(1-d)\sqrt{\gamma/2}$.
 
+**The exponent at fixed positive loss.** For each fixed $0<\gamma<1$ the limit $d(\gamma)=\lim_{M\to\infty}\log A_\gamma(M)/\log M$ exists. It can be obtained from finite sums over distinct endpoint displacements. With the pressure $P$ defined below and $I=\int_0^\infty(P(t)-\log5)\,dt$,
+
+$$
+d(\gamma)=\frac1{\log\Lambda}\inf_{s\ge0}
+\left[s\gamma+\int_0^1P(2sx)\,dx\right],
+\qquad
+\lim_{\gamma\downarrow0}\frac{d(\gamma)-\log_\Lambda5}{\sqrt\gamma}
+=\frac{\sqrt{2I}}{\log\Lambda},\qquad 0<I<\infty .
+$$
+
+**Counting distinct displacements.** Give tiles the lengths $v=(1,\beta-1,\beta^{-1})^{\mathsf T}$, so the incidence matrix of $\tau$ satisfies $Mv=\Lambda v$. Let $P_i$ count the first $i$ letters of $\tau(A)$, and let $\chi_i=\mathbf1_{\{4\le i\le10\}}$. In a pair of endpoint addresses a move to indices $i,j$ has displacement digit $(P_j-P_i)v$. A word of $n$ moves gives $z=\sum_{r=1}^n\Lambda^{r-1}(P_{j_r}-P_{i_r})v$, reading levels from $n$ down to one. Each endpoint carries its tile type and the sign $a=\pm1$ in the expansion of $Z_k$. Its move contributes $2r c+O(1)$ with $c=-a\chi_i$, updating the sign to $a(-1)^{i+1}$. For a pair put $e=2-c_{\rm left}-c_{\rm right}\in\{0,1,2,3,4\}$. At depths $n$ allow all initial signs and types and all legal indexed moves. Let $g_n(z)$ be the minimum $\sum e_r$ among the paths giving $z$. Define
+
+$$
+S_n(t)=\sum_z e^{-t g_n(z)},\qquad
+P(t)=\inf_{n\ge1}\frac{\log S_n(t)}n,\qquad t\ge0 .
+$$
+
+All $z$ are algebraic integers in $\mathbb Z[\beta]$ since $\beta^{-1}=\beta^2-\beta-1$. Under either nonreal embedding the conjugate of $\Lambda$ has modulus $\beta^{-2}<1$. The finite digit alphabet and the geometric sum bound $|z'|$ by a constant $B$ independent of depth. A nonzero difference has nonzero integer norm, hence distinct real $z$ are separated by at least $(2B)^{-2}$. Each integer offset difference is the image of $z$ under the linear map $L(a+b\beta+c\beta^2)=b+c$ on $\mathbb Z[\beta]$. Indeed $L$ sends each of the three tile lengths to one and replacing any tile by its image multiplies its algebraic length by $\Lambda$. Write $f(x)=x^3-x^2-x-1$. Lagrange interpolation at its three roots gives $L(z)=\operatorname{Tr}_{\mathbb Q(\beta)/\mathbb Q}(\beta z/f'(\beta))$, as is also seen by evaluating both sides on $1,\beta,\beta^2$. Hence $L(z)=\beta z/f'(\beta)+O(1)$ uniformly because the other conjugates of $z$ are bounded. A given integer difference corresponds to boundedly many algebraic displacements. Within a fixed configuration of crossed blocks the change from difference to length is a fixed translation.
+
+Splitting a minimizing representative of each $z$ gives $S_{b+c}(t)\le S_b(t)S_c(t)$ because the two displacements determine the full one. Thus $n^{-1}\log S_n(t)\to P(t)$ by subadditivity. These functions are convex, nonincreasing and $4$-Lipschitz. All depth-$n$ displacements have $|z|\le C\Lambda^n$ and uniform separation. Conversely, taking every offset in a complete $\tau^n(A)$ against offset zero gives $\ell_n$ different integer differences of bounded multiplicity per $z$. Hence $P(0)=\log\Lambda$.
+
+**The depth-dependent weights.** Write $X_n(z)=\min 2\sum r e_r/n^2$ over paths giving $z$, and define $F_n(s)=n^{-1}\log\sum_z\exp(-ns X_n(z))$. We claim $F_n(s)\to F(s)=\int_0^1P(2sx)\,dx$. Divide the levels into $k$ consecutive blocks of sizes $n/k+O_k(1)$ with $k$ fixed. Replacing $2sr/n$ within each block by $t_j=2s(j-1/2)/k$, numbering blocks from finest to coarsest, changes the exponent in each weight by $O(sn/k)+O_{s,k}(1)$. Cutting a minimizing path gives the product of its blocks' sums $S_b(t_j)$ as an upper bound with this error in the logarithm.
+
+For the reverse inequality choose, in each block, one minimizing representative for every displacement. Among the at most $36^2$ initial and terminal pair-state combinations, retain one carrying at least $1/36^2$ of the total weight. Any given endpoint state reaches any other in exactly two steps. Index $0$ reaches $A$, whose image contains each target letter at both parities. Apply this separately at both endpoints. Reserve two levels between consecutive blocks to connect their fixed states. This changes individual block sizes by $O_k(1)$ and the exponent contributed by all connecting edges by $O_{s,k}(1)$. In a block of length $b$, $|z|\le C\Lambda^b$. When two adjacent blocks are joined, the total is $\Lambda^{b+2}z_1+\Lambda^b z_{\rm link}+z_2$, with a fixed link digit sum $z_{\rm link}$. For a given total, $z_1$ ranges in an interval of bounded length, hence has at most $D$ possible values by uniform separation. Each choice determines $z_2$. Repeating the argument with the entire finer suffix, whose displacement obeys the same size bound, costs at most $D^{k-1}$ in multiplicity. The full minimum costs no more than that of the joined path. The lower product bound therefore loses at most $k\log(36^2D)+O(sn/k)+O_{s,k}(1)$ in its logarithm. One can also use an initial two-step link from the prescribed types $A,A$ with both signs negative. The lower bound then holds for that restricted initial state. Let $n\to\infty$ and then $k\to\infty$ to obtain the integral for both the unrestricted and the restricted partition sums.
+
+The same joins provide finite enclosures for $P(t)$. Concatenate arbitrarily many blocks of a fixed size $b$, with a two-step link between successive blocks. Each link costs at most eight, the chosen classes retain a fraction $1/36^2$ of the weight per block, and the multiplicity costs at most $D$ per join. Subadditivity then gives
+
+$$
+\frac{\log S_b(t)-\log(36^2D)-8t}{b+2}\le P(t)\le\frac{\log S_b(t)}b.
+$$
+
+**From the pressure to a physical length.** For $s>0$, $F(s)=(2s)^{-1}\int_0^{2s}P(t)\,dt$ is differentiable and convex. Put $a(s)=-F'(s)$. Under the probabilities proportional to $\exp(-nsX_n)$, the mass outside $|X_n-a(s)|<\epsilon$ tends to zero exponentially. Apply the exponential bound to the two tails using $F_n(s-h)$ and $F_n(s+h)$ with $0<h<s$, then use differentiability to choose $h$ small. This also holds for the initial $A,A$ state with its restricted minimum. Thus the number of restricted displacements with $X_n<\gamma$ has lower exponential rate at least $F(s)+sa(s)$ for each $a(s)<\gamma$, by first counting the typical interval and then sending $\epsilon$ to zero. The elementary upper bound at any $s\ge0$ gives rate at most $F(s)+s\gamma$ even for the unrestricted count. The continuous nonincreasing function $a(s)$ tends to zero since $F$ is bounded below. Use the normalization $F_n$ associated with each respective path set. Let $s$ decrease to $\inf\{s>0:a(s)<\gamma\}$. At a positive endpoint $a(s)=\gamma$ gives a minimizer, while at zero the value tends to $F(0)$. This gives the common rate $\inf_{s\ge0}(F(s)+s\gamma)$ for every $\gamma>0$.
+
+In a shell $\ell_{n-1}<m\le\ell_n$ each counted length has two signed endpoints with $X_n\le\gamma+O(1/n)$ by the endpoint formula for zero, one or two crossed boundaries. There are boundedly many block translations. Conversely a path starting at $A,A$ with both signs negative is realized by the actual two $\tau^n(A)$ blocks in $AA$. Its charge up to sign is $2n(n+1)-n^2X_n+O(n)$ for a minimizing representative. With any fixed strict margin below $\gamma$, it gives a qualifying length $m\le2\ell_n$. Bounded multiplicity preserves the exponential rates in both directions. The shell sum for the upper bound and the largest $n$ with $2\ell_n\le M$ for the lower bound convert rates per level to rates per $\log M$. The infimum formula is finite and concave in $\gamma>0$, hence continuous there, so the strict margin can tend to zero.
+
+Finally the zero-loss choices $5,7,9$ give $5^n$ distinct displacements. For a minimizing representative let $T$ be its set of positive-loss levels. Outside $T$, their immediately coarser neighbors and level one, each difference digit has five possibilities as above. For fixed $T$ there are at most $2|T|+1$ exceptional levels, and the cost is at least $|T|$. Summing over $T$, with $y=169/5$, gives
+
+$$
+0\le P(t)-\log5\le\log(1+y^2e^{-t}).
+$$
+
+Thus $I$ is finite and is positive by continuity and $P(0)>\log5$. Write $J(u)=\int_0^u(P(t)-\log5)\,dt$. The objective above $\log5$ is $s\gamma+J(2s)/(2s)$. Testing $s=\sqrt{I/(2\gamma)}$ bounds its minimum by $\sqrt{2I\gamma}$. Every minimizer tends to infinity as $\gamma\downarrow0$ because the excess stays positive on finite $s$-intervals. There $J(2s)\to I$, and the arithmetic-geometric mean inequality gives the matching lower asymptotic $\sqrt{2I\gamma}$.
+
 **An explicit sequence below the peak.** Let $m_n=h_n(A)+h_n(C)$ with $h_n(X)=|\tau^n(X)|$. For the actual fixed word,
 
 $$
