@@ -6,7 +6,7 @@
 
 有限弧段也能筛出零点高度。《量子计算的几何直觉》§38.18 的 S 弧在接点两侧各取一点，距接点的弧长都为 $r\beta$，其中 $r=1/4$，$0<\beta<\pi$。两点的初始切向相同。设它们以角速度 $|\Gamma|$ 沿弧长正向行进，到达端点后保持切向。经过角程 $x=t|\Gamma|$，朝外与朝内出发的切向角分别为 $u=\min(\beta+x,\pi)$ 与 $v=\min(|\beta-x|,\pi)$。各自与初始切向比较，保真度之差为 $G_\beta(x)=[\cos(v-\beta)-\cos(u-\beta)]/2$。若零点高度有固定上限，时延充分短时，两次读数逐次相等。
 
-`ARGUED` 对完整的四中心泊松时钟，令 $J_0=\int_0^\infty G_\beta(x)\,dx/x^2$，$J_1=\int_0^\infty G_\beta(x)\log(x/(2\pi))\,dx/x^2$。上文的配对零点密度给出 $\mathbb E G_\beta(t|\Gamma|)=(At/\pi)[J_0\log(1/t)+J_1]+O_\beta(t^2\log(1/t))$。积分只涉及 $\min(\beta,\pi-\beta)\le x\le\pi+\beta$。恰有一个起点能消去对数项。当 $\beta\le\pi/2$ 时，朝内出发的切向偏角始终较小或相等，故 $J_0>0$。此后，随着起点外移，朝内路线越过接点带来的正贡献严格减小，朝外路线提前停在端点带来的负贡献绝对值严格增大。两者在 $\beta/\pi\approx0.58922149$ 处抵消。此时 $G_\beta$ 先负后正，把对数写成 $\log(x/(3\beta-\pi))$ 不改变 $J_1$，而被积函数处处非负且在一段区间上为正。因此平均读数仍在线性阶区分两处起点。[积分推导、唯一性与区间核验](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271483542)
+`ARGUED` 对完整的四中心泊松时钟，令 $J_0=\int_0^\infty G_\beta(x)\,dx/x^2$，$J_1=\int_0^\infty G_\beta(x)\log(x/(2\pi))\,dx/x^2$。[泊松制备的配对零点密度](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)给出 $\mathbb E G_\beta(t|\Gamma|)=(At/\pi)[J_0\log(1/t)+J_1]+O_\beta(t^2\log(1/t))$。积分只涉及 $\min(\beta,\pi-\beta)\le x\le\pi+\beta$。恰有一个起点能消去对数项。当 $\beta\le\pi/2$ 时，朝内出发的切向偏角始终较小或相等，故 $J_0>0$。此后，随着起点外移，朝内路线越过接点带来的正贡献严格减小，朝外路线提前停在端点带来的负贡献绝对值严格增大。两者在 $\beta/\pi\approx0.58922149$ 处抵消。此时 $G_\beta$ 先负后正，把对数写成 $\log(x/(3\beta-\pi))$ 不改变 $J_1$，而被积函数处处非负且在一段区间上为正。因此平均读数仍在线性阶区分两处起点。[积分推导、唯一性与区间核验](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271483542)
 
 在用 §38.18 的门构造的原生直角折线上，直达弧与两段正交弧的累计钟时相同。在接缝处多读一次，能测出什么？在下面的仪器模型中，三次观测共用同一个有符号零点纵坐标 $\Gamma$，其分布取自上文以书中冻结的经典 RH 为输入的泊松配备。记 $Z_t=e^{it\Gamma}$，取实内积 $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$。比较读数 $(1+\Re F(t-s))/2$ 非负，共同平移时间后保持不变，而且半正定，因为它就是 $(1,Z_t)/\sqrt2$ 的格拉姆核。这给出了 AXIOM-Ω 第二律中格拉姆正性条款的一个读数实例。
 
@@ -107,7 +107,7 @@ $$
 
 要检验四时隙的相位差是否来自分块共享，可同时读取两时隙相关。在一个有限制备例中，设固定滞后 $t$ 处的相位因子 $Z_j=e^{it\Gamma_j}$ 各自服从分布 $\nu$，在 $(1,i,-1,-i)$ 上的概率依次为 $(33,3,2,1)/39$。记 $Y_j=Z_j-\mathbb E_\nu Z$、$R=\Re\mathbb E[Y_1\overline{Y_2}]$，以及 $D=\Re\mathbb E[Y_1Y_3\overline{Y_2Y_4}-Y_1Y_2\overline{Y_3Y_4}]$。若制备先随机选取一个分割，再在各块间从 $\nu$ 独立抽取、块内共享，则枚举四时隙的分割给出 $D\le\kappa R$，其中 $\kappa=492/1807$。另取联合分布 $\nu^{\otimes4}+(396/39^4)(\delta_i-\delta_1)^{\otimes2}\otimes(\delta_{-1}-\delta_1)^{\otimes2}$，其中 $\delta_z$ 是位于 $z$ 的点质量。对任一时隙求和都会消去修正项，因此任意三个时隙相互独立，$R=0$，但 $D=d=3168/39^4$。若边缘均值已精确校准，且展开式所用的各个未中心化复相位均值的绝对误差至多为 $d/100$，则以 $d/2$ 为阈值可区分这两种制备：测得的 $D-\kappa R$ 高于阈值时排除分块共享，至多等于阈值时排除上述指定耦合。
 
-## 三次曝光能否消去随时间漂移的相位零点？ {#ou-two-shape-three-exposure-affine-phase}
+## 三次曝光能否消去随时间漂移的相位零点？ {#ou-exposure-affine-phase-calibration}
 
 `MODEL` 对同一种联络重复制备三次正交折路，首段方向依次取 $+i,-i,+i$，角长均为 $h$，第二段角长相同。设 $\theta=(1-2\lambda)h$。对于曝光时刻 $0,rT,T$，其中 $0<r<1$，仪器的理想单位相位 $z_0,z_1,z_2$ 分别有几何相位 $\theta,-\theta,\theta$，另叠加零点漂移 $\chi(t)$。先让 $\chi(t)=\alpha+vt$，截距和斜率都未知，拟合每个候选联络时均可选取。
 
@@ -134,7 +134,7 @@ $$
 
 例如取 $r=(\sqrt5-1)/2$、$h=\pi/6$。三种候选输运的成对差异可取 $D/\pi=j/6$，$j=1,2$。取最近的 $m$，令 $b=6kr-6m-j$，则 $|b|\le3$。它与二次共轭 $b'$ 的积为非零整数，且 $|b'|\le3+6\sqrt5N$，所以每对都有 $\delta_N\ge\pi/[12(3+6\sqrt5N)]$。反向上界可由 $r$ 的斐波那契连分数收敛分数 $p/q$ 求出。取 $q\le N+1$ 最大的斐波那契分母，$kp/q$（$0\le k<q$）在圆周上遍历间距 $1/q$ 的格点，且 $|r-p/q|<1/q^2$，于是 $\delta_N\le3\pi/(4q)$。`CERT` 对 $N=20$ 枚举整周，$j=1,2$ 的半径分别为 $0.021478$ 与 $0.011145$ 弧度（取六位小数）。可见在这组观测切片中，有限斜率使不同输运的理想记录保持正距离，允许的相对绕数增大时该距离逐渐缩小。
 
-<a id="ou-three-exposure-signed-tent"></a>
+<a id="ou-exposure-signed-window"></a>
 
 `MODEL` 三次曝光也能检验两次抽取是否保留同一条零点记录。在上面的有理时刻模型中，固定 $p/q$ 和几何角 $\theta$，令两个非零时刻另积累相位 $rT\Gamma_1$ 与 $T\Gamma_2$。两次抽取使用相同的边缘分布，其权重来自[三角窗](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)。由 [@thm-ou-ch03-imported-rh]，将每个非平凡零点写成 $1/2+\mathrm i\gamma$，在有符号纵坐标 $\gamma$ 上赋概率 $\pi_\gamma=m_\gamma H(\gamma)/Z$，其中 $m_\gamma$ 为重数，$H(y)=\frac1{20}\operatorname{sinc}^2(y/40)$，$Z=\sum_\gamma m_\gamma H(\gamma)$ 对不同纵坐标求和。采用仿射仪器漂移，除去三次曝光不变量中已标定的 $e^{2q\mathrm i\theta}$。剩下的因子恰为 $e^{\mathrm is(\Gamma_2-\Gamma_1)}$，其中 $s=pT$。
 
@@ -162,7 +162,7 @@ $$
 $$
 `CERT` 计算右端时，把每行纵坐标扩为误差半径 $3\times10^{-9}$ 的区间，在相邻两间隔的下界中取较小者。由此得到表中最小间隔大于 $0.01470146$，但求和保留每行各自的 $g_j$。例如扫描至 $R=100$，偶合率就在 $[J_R-0.002335,J_R]$ 内。该界量化有限扫描长度造成的系统偏差，有限样本估计 $G$ 时的抽样误差还需按实际制备评估。[Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-<a id="ou-three-exposure-calibrated-zero"></a>
+<a id="ou-exposure-zero-calibration"></a>
 
 `ARGUED` 在“以概率 $\rho$ 复用，否则独立重抽”的制备下，只用一个延迟也可读出 $\rho$。在各次试验中固定几何角 $\theta$，允许每次试验有各自的仿射时钟漂移。记三次曝光给出的单位复数为 $I$。由上式，$|\mathbb E I|=\rho+(1-\rho)|F(s)|^2$。有符号零点的权重对称，故 $F(s)=S(s)/Z$。取 $s_*=pT=\log 8+d_*$，其中 $0.02089<d_*<0.02090$ 是中心在 $\log 8$ 的窗向右移动时的首个变号偏移。此时 $S(s_*)=0$，所以 $|\mathbb E I|=\rho$。计算时要先平均复读数再取模。固定的未知几何相位在取模后消去。独立重抽有时也会碰到同一纵坐标，它的整个复均值在这个延迟恰好为零。[素数幂窗的变号点](ch03-s04-s04-prime-frequency-clock-filters.md)
 
@@ -182,7 +182,7 @@ $$
 \operatorname{Var}_{\rho=0}(U_n)=\frac{1+|F(2s_*)|^4}{n(n-1)} .
 $$
 
-<a id="ou-three-exposure-doubled-delay"></a>
+<a id="ou-exposure-double-delay"></a>
 
 `CERT` 这个方差可由素数侧核算。令 $t=2s_*=\log 64+v$，其中 $0.04178<v<0.04180$。窗内仅有两个素数幂 $64$ 与 $67$。取[三角窗 $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window)，则 $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$。取 $\eta=1/20$、$H(i/2)=8(\cosh(\eta/2)-1)/\eta$，用 $\eta A(t+\eta)$ 与 $\eta A(t-\eta)$ 夹住背景的积分项，再用上面的截断质量及尾界夹住 $Z$，得到 $-0.0471<F(t)<-0.0466$。故方差分子小于 $1.000005$。例如做 $100$ 次独立试验，若以 $U_{100}\ge0.04382$ 判定有复用，单侧切比雪夫不等式给出纯重抽下误报概率至多 $5\%$。这个判据使用准确的窗零点以及三次曝光的理想复读数。
 

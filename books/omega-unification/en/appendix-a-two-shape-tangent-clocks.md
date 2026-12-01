@@ -335,19 +335,19 @@ Decompose $j=t i+h$ with $h$ orthogonal to $i$ in $G$. Apply convexity of $x\map
 
 If the two legs are also orthogonal in the timing metric, their length ratio lies between $1/\sqrt K$ and $\sqrt K$. The Pythagorean identity improves the sharp lower bound to $(1+\sqrt K)/\sqrt{1+K}$, attained with the two legs along the principal axes. For this microarc a bounded condition number in a positive definite local metric thus leaves a relative time gap as the paths shrink. Changing the clock law changes the conclusion. For example, the maximum norm on the tangent plane assigns one unit to each leg and two to the direct displacement $-2i$, giving exact equality of tangent times. Determining the law for realized paths requires an observation.
 
-<a id="ou-fiber-clock-affine-references-calculation"></a>[Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fiber-clock-affine-references-calculation).
+<a id="ou-fiber-clock-affine-references-calculation"></a>[Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
 
-<a id="ou-fiber-reference-errors-calculation"></a>[Errors in the reference rays](appendix-a-native-frame-return-tests.md#ou-fiber-reference-errors-calculation).
+<a id="ou-fiber-reference-errors-calculation"></a>[Errors in the reference rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-reference-errors).
 
-<a id="ou-fiber-common-reference-rotation-calculation"></a>[Reference rays rotating together](appendix-a-native-frame-return-tests.md#ou-fiber-common-reference-rotation-calculation).
+<a id="ou-fiber-common-reference-rotation-calculation"></a>[Reference rays rotating together](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
 
-<a id="ou-two-shape-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-two-shape-three-exposure-affine-phase).
+<a id="ou-two-shape-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-affine-phase-calibration).
 
-<a id="ou-three-exposure-signed-tent"></a>[Signed triangular windows](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-signed-tent).
+<a id="ou-three-exposure-signed-tent"></a>[Signed triangular windows](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-signed-window).
 
-<a id="ou-three-exposure-calibrated-zero"></a>[Calibrating the zero](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-calibrated-zero).
+<a id="ou-three-exposure-calibrated-zero"></a>[Calibrating the zero](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-zero-calibration).
 
-<a id="ou-three-exposure-doubled-delay"></a>[Doubling the delay](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-three-exposure-doubled-delay).
+<a id="ou-three-exposure-doubled-delay"></a>[Doubling the delay](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-double-delay).
 
 ## Clock calibration with finite frames {#shape-ou-finite-frame-clock}
 
