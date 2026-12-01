@@ -543,6 +543,35 @@ L_{\rm fold}-L_{\rm direct}=
 $$
 The coefficient is positive. Traversal at the same constant actual arclength speed gives different durations even when the normal clocks agree.
 
+### How much trace does a closed native gate average lose? {#ou-native-closed-average-trace-loss}
+
+The literal 64 bilateral Hurwitz letters act after normalization by $X\mapsto aXb^{-1}$ with signed Hurwitz units $a,b$. Consider words that individually fix a registered base normal $N$. The closure condition is $a=NbN^{-1}$. Thus on the imaginary tangent coordinates $X=Ny$ each closed word acts as $y\mapsto byb^{-1}$ in the rotational tetrahedral subgroup. An exact integer program can further restrict the available words. [The 64 gate operators](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
+
+Let $M$ be the positive normalized average of these closed tangent actions in the frame $(Ni,Nj,Nk)$. Define $v(M)$ by $(M-M^\top)y/2=v(M)\times y$. The identity has trace three and zero skew. A coordinate half-turn has trace minus one and zero skew. The eight order-three actions have trace zero and skew vectors $(\pm1,\pm1,\pm1)/2$. This follows from the conjugation formula for a unit quaternion $w+x$, whose trace is $4w^2-1$ and whose axial skew is $2wx$. If the total order-three and half-turn weights are $p$ and $q$, respectively, then
+
+$$
+3-\operatorname{tr} M=3p+4q\geq 6\|v(M)\|_\infty.
+$$
+
+For the full tetrahedral stabilizer this is the exact least trace deficit at each admissible prescribed skew in $[-1/2,1/2]^3$. The eight order-three skews are the cube vertices. Mix their convex combination with the identity using total order-three weight $2\|v(M)\|_\infty$. For a true rotation by angle $\theta$ about unit $n$, the skew is $\sin\theta\,n$ and the trace deficit is $2(1-\cos\theta)$. Matching that skew by averaging closed native gates therefore produces a trace deficit linear in $\theta$ at small angles. Applied to the actual short-arc rotation of order $t^2$, this changes the trace deficit from order $t^4$ to order $t^2$.
+
+**Directional operator error.** Let $G$ be the full tetrahedral stabilizer, let $C=\operatorname{cone}\{g-I:g\in G\}$, and let $K_n y=n\times y$. The directional first-order error is $\delta(n)=\operatorname{dist}_{\rm op}(K_n,C)$. Indeed all nonidentity generators have negative trace at most $-3$, so a bounded cone element has bounded total coefficient. For $0<\theta\leq 1/2$, the center $(R_n(\theta)-I)/\theta$ has norm at most one and a closest cone element has norm at most two. Its nonnegative coefficients sum to at most two, so multiplying them by $\theta$ gives a convex combination with the remaining weight on the identity. Hence the scaled distance to the convex hull equals the cone distance at that center. The center tends to $K_n$.
+
+Compress to the oriented plane $n^\perp$ and average the compression over planar rotations. This contracts operator norm and gives one complex scalar. A positive order-three rotation about a native unit axis $a$ has planar loss $3(1+(a\cdot n)^2)/4$ and planar skew $\sqrt3(a\cdot n)/2$. The half-turns have nonnegative loss and zero skew. Thus the cone projects to a wedge of slope at most $\kappa=2x/[\sqrt3(1+x^2)]$, where $x=\|n\|_1/\sqrt3$. Distance from the projected $K_n$ gives $\delta(n)\geq 1/\sqrt{1+\kappa^2}\geq\sqrt3/2$. On a body diagonal the positive rotation about that same axis achieves equality by mixing its generator with zero. All other axes have a strictly larger lower bound.
+
+For an upper bound let $m$ be the sum of the two largest absolute coordinates of $n$ and put $\mu=n/m$. There is a law on the eight sign vectors $s$ with $\mathbb E s=\mu$ and $\mathbb E(ss^\top)=I$. Take weights $(1+\mu\cdot s+\lambda s_1s_2s_3)/8$. On the four signs of product one, the range of $\mu\cdot s$ has length at most two, since any two differ at exactly two coordinates. Choose $\lambda$ to center the range in $[-1,1]$. The opposite signs then also give nonnegative weights. The sign characters give the moments. The corresponding mean order-three generator is $-I+K_n/(2m)$, as the generator indexed by $s$ is $(ss^\top-3I+K_s)/2$. Optimizing along this ray of $C$ gives $\delta(n)\leq 2m/\sqrt{1+4m^2}\leq 2\sqrt2/3$.
+
+The latter upper bound is attained on a face diagonal. Take $n=(1,1,0)/\sqrt2$ and use the two perpendicular axes along $(1,-1,0)$ and $(0,0,1)$. The half-turn about $n$ normalizes the group. Average its conjugation to remove the cross terms with $n$. Conjugating the transpose by the reflection interchanging the first two coordinates also preserves the group and fixes the target. Averaging it removes the symmetric planar off-diagonal entry. Write $P,Q$ for the two planar loss entries and $v$ for the planar skew. For order-three generators their triples are $(3/2,1,\pm1/\sqrt2)$ and $(1/2,1,0)$, while the half-turn triples are $(1,2,0)$ and $(2,0,0)$. Hence $2P-Q\geq 2\sqrt2 v$. The compression of the error has norm
+
+$$
+\sqrt{((P+Q)/2)^2+(1-v)^2}+|P-Q|/2
+\geq (2P-Q)/3+(2\sqrt2/3)(1-v)\geq 2\sqrt2/3.
+$$
+
+The first inequality uses the supporting unit vector $(1/3,2\sqrt2/3)$ for the Euclidean norm. Thus the smallest and largest directional error constants are exactly $\sqrt3/2$ on the body diagonals and $2\sqrt2/3$ on the face diagonals, respectively. The equalities concern the full normalized stabilizer. A restricted physical or integer stabilizer inherits the lower bounds. The operation studied here is a convex average of individually closed words.
+
+The affine tetrahedron permutation representation preserves this operator-norm problem. If $B$ consists of the four tetrahedron vertex rows $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ divided by two, then $B^\top B=I$. The map $M\mapsto J_4/4+BMB^\top$ identifies the tetrahedral matrix polytope with the even-permutation polytope and preserves the operator norm of differences. Collins and Perkinson describe its free-sum structure as three tetrahedra. [Frobenius Polytopes, Theorem 4.4](https://arxiv.org/pdf/1102.0988v1)
+
 ### Error in recovering the normal clock from transport {#ou-body-normal-clock-transport-inverse}
 
 `ARGUED` For the balanced split $u=v=\sqrt w$, put $\tau=-\log w$ and use the orientation with $J\ge0$. The two readouts of the relative transport are
@@ -588,3 +617,39 @@ where $\Delta$ is the small-circle length minus the return length. Integrating t
 Set $A=\sqrt{1-s^2\sin^2 d}$. The derivative ratio is $\Phi'/\Delta'=\frac{s}{2rc}(1+\cos d/A)$. The derivative of $\cos d/A$ is $-c^2\sin d/A^3<0$. Since both measurements vanish at $d=0$ and $\Delta'>0$, the ratio $\Phi/\Delta$ is the $\Delta'$-weighted mean of this decreasing derivative ratio. It decreases strictly from $\tan b/r$ to $(\pi/2)(1-c)/(2r((\pi/2)s-b))$. Both measurements vanish cubically as $d$ tends to zero, with $\Phi=cs^2d^3/3+O(d^5)$ and $\Delta=rsc^2d^3/3+O(d^5)$.
 
 For the S-divider endpoints $(u,w)=(1/8,\sqrt3/8)$ and $(3/8,\sqrt3/8)$, the unit base directions have dot product $27/35$, so $\tan d=2\sqrt6/9$. The phase is $\arctan(2\sqrt3/9)-\arctan(2\sqrt6/9)/\sqrt2$, between $0.0149430072310882017639$ and $0.0149430072310882017641$ radians by interval quadrature. Reversing traversal negates the phase. In the static product metric with the round base as space, at common positive speed $v<1$, the coordinate and proper time differences have magnitudes $\Delta/v$ and $\sqrt{1-v^2}\Delta/v$. These lengths use the round base metric. The planar zero-$\pi$ arclength clock needs a metric conversion for this comparison.
+
+### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock}
+
+`ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
+
+$$
+\frac{d\ell_B}{d\ell_P}=\frac{8r}{3-\cos\theta},
+\qquad \varphi(\theta)=2\arctan\!\left(\sqrt2\tan\frac{\theta}{2}\right),
+$$
+
+with $\varphi(\pi)=\pi$ by continuity. The multiplier decreases from $4r$ to $2r$. The unit $S^3$ submersion uses $r=1/2$. A constant round speed makes $\varphi$ linear in clock time. At a positive constant planar speed $v_P$ the round speed is $V(\theta)=8rv_P/(3-\cos\theta)$.
+
+Use the proper-time functional in the static product metric $-dt^2+g_B$, where $g_B$ is the round spatial metric and the speed of light is $1$. Let the small-circle traveller keep constant planar speed with round speed below $1$. Choose the shorter geodesic between the same endpoints and let its traveller arrive at the same coordinate time $T$ using constant round speed. Write $L_a,L_g$ for the two round lengths. The small-circle mean speed is $L_a/T$ and $L_g<L_a$. For $g(v)=\sqrt{1-v^2}$, concavity and strict decrease give
+
+$$
+\tau_a/T=\mathbb E g(V)\le g(L_a/T)<g(L_g/T)=\tau_g/T.
+$$
+
+For a symmetric planar interval $[\theta_0-\eta,\theta_0+\eta]$ inside the open arm put $\omega=4v_P$, $V_0=V(\theta_0)<1$ and $C=r\varphi'(\theta_0)^3/(6\sqrt2)$. Then $T=2\eta/\omega$ and $L_a-L_g=C\eta^3+O(\eta^5)$ by the subarc formula. Averaging uniformly in $\theta$ gives $\operatorname{Var}V=V'(\theta_0)^2\eta^2/3+O(\eta^4)$. Expand $g$ about the mean speed, using $g'=-v/\sqrt{1-v^2}$ and $g''=-(1-v^2)^{-3/2}$. The symmetric interval gives even averaged expansions, so for fixed $V_0<1$,
+
+$$
+\tau_g-\tau_a
+=\left(\frac{V_0C}{\sqrt{1-V_0^2}}
++\frac{V'(\theta_0)^2}{3\omega(1-V_0^2)^{3/2}}\right)\eta^3+O(\eta^5).
+$$
+
+The first summand comes from the geodesic length saving. The second comes from the variation in round speed induced by the planar preparation.
+
+The two contributions also split at finite arc size. Set $\mu=L_a/T$, $v_g=L_g/T$, $\Delta=L_a-L_g$, $\sigma^2=\operatorname{Var}V$, and $m=\min V$, $M=\max V$. Then
+
+$$
+\tau_g-\tau_a=\Delta\,\frac{\mu+v_g}{g(\mu)+g(v_g)}+D,\qquad
+\frac{T\sigma^2}{2(1-m^2)^{3/2}}\le D\le\frac{T\sigma^2}{2(1-M^2)^{3/2}} .
+$$
+
+Here $D=T[g(\mu)-\mathbb E g(V)]$. Taylor's formula with integral remainder about $\mu$ bounds the concavity loss using the minimum and maximum of $-g''$ on $[m,M]$. On a finite interval $[\theta_a,\theta_b]$ the second moment follows from $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$. Both contributions are positive on the open arm.

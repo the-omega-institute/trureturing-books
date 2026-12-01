@@ -213,6 +213,74 @@ $$
 
 延时的紧区间限制不可忽略。当 $s_1=s_2\downarrow0$ 时，由有界收敛，任意固定耦合均有 $\rho/r\to1$，其中包括截断标记均方差为正的独立耦合。对完整绝对 RH 律，最小纵坐标 $\lambda_0$ 的质量为 $p_0>0$，由有界收敛，$u\to\infty$ 时 $e^{\lambda_0u}L(u)\to p_0$。持久标记配以 $s_2=ks_1$，其中固定 $k>0$、$k\ne1$，则 $s_1\to\infty$ 时 $\rho/r\to1$，尽管 $|s_1-s_2|\to\infty$。
 
+`ARGUED` **每路一次参考平移可区分两种机制。** 沿用上述总体模型，另设 $L$ 已知，并能对每路施加独立校准、以有效单位计量的加性延时 $d>0$，保持该路的探测幅度、标记边际与几何不变。每个平移试次在原响应上乘以 $e^{-d\Lambda_i}$，保留该试次的同一标记。不同实验设置无需共享逐个样本，但须可复现同一制备。未知增益下的指令路径时间平移需要另行校准。三个基线读数为两路范数平方及交叉矩，新增两个标量范数平方给出
+
+$$
+Q_i(d)=\mathbb E\|e^{-d\Lambda_i}Z_i\|_{\rm HS}^2=a_i^2L(2s_i+2d),\qquad
+\frac{Q_i(d)}{Q_i(0)}=R_d(s_i),\qquad
+R_d(s)=\frac{L(2s+2d)}{L(2s)}.
+$$
+
+由上文 $h=\log L$ 的连续严格正二阶导数，对每个 $s>0$ 有
+
+$$
+\frac{d}{ds}\log R_d(s)
+=2\int_{2s}^{2s+2d}h''(u)du>0.
+$$
+
+故每个比值在其值域内唯一确定 $s_i$，继而恢复 $\kappa_i=s_i/t_i$ 与 $a_i=\sqrt{Q_i(0)/L(2s_i)}$。锐上限于是给出精确持久性判据
+
+$$
+\frac{\rho}{r}=C(s_1,s_2)
+=\frac{L(s_1+s_2)}{\sqrt{L(2s_1)L(2s_2)}}
+\quad\Longleftrightarrow\quad
+\Lambda_1=\Lambda_2\ \text{几乎处处},
+$$
+
+无需 $s_1=s_2$。若 $0<a\le s,\widehat s\le b<\infty$，令 $m_d=\min_{u\in[2a,2b+2d]}h''(u)>0$。上式导数至少为 $4dm_d$，故 $|\log R_d(\widehat s)-\log R_d(s)|\le\eta$ 蕴含 $|\widehat s-s|\le\eta/(4dm_d)$。
+
+在此实验族内，两个新增读数为最少。固定 $c>0$，由非退化性有 $J=L(c)^2/L(2c)\in(0,1)$。模型 A 采用持久标记，令 $s_1=c$、$s_2=c+e$。对充分小的 $e>0$，连续性与严格对数凸性给出 $J<C(c,c+e)<1$。模型 B 令两延时均为 $c$，以权重 $\theta=(C(c,c+e)-J)/(1-J)\in(0,1)$ 混合对角耦合与独立耦合。其归一化读数同为 $C(c,c+e)$。独立部分权重为正且边际非退化，故标记不持久。对任意共同基线范数平方 $q_i>0$，各模型取 $a_i=\sqrt{q_i/L(2s_i)}$，便同时匹配两范数及交叉矩 $rC(c,c+e)\sqrt{q_1q_2}$。第一路在两模型中还对每个新增有效延时 $x>0$ 给出相同的 $Q_1(x)=q_1L(2c+2x)/L(2c)$，故只在该路增加任意多个范数读数仍不足。交换路标即得第二路的反例。由于 $q_i$ 可任取且 $C$ 对称，即使读取基线后才选择唯一新增测量所在路线，同一反例仍适用。这个最小读数计数适用于上述总体边际范数平方实验族。
+
+`ARGUED` **完整 RH 边际下的固定指令时长倍乘。** 对已知的完整绝对纵坐标 Poisson 律，一个固定整数倍乘即可替代独立校准的加性有效延时。沿用上述正响应总体模型，假设指令将路径时长乘以 $k$，同时保持未知增益、探测幅度、配准几何与完整标记边际不变。每个重定时试次全程保留自己的同一标记，响应为 $Z_i^{(k)}=a_i e^{-ks_i\Lambda_i}T_i$。不同设置可使用不同样本，但制备须可复现。存在仅依赖该已知边际、与任一未知 $s_i>0$ 无关的整数 $k>1$，使
+
+$$
+R_k^{\rm mult}(s)=\frac{L(2ks)}{L(2s)}
+\quad\text{在 }(0,\infty)\text{ 上连续严格递减，值域为 }(0,1),
+\qquad
+\frac{\mathbb E\|Z_i^{(k)}\|_{\rm HS}^2}
+{\mathbb E\|Z_i\|_{\rm HS}^2}=R_k^{\rm mult}(s_i).
+$$
+
+以下给出这样的 $k$ 的存在判据。冻结的 [RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) 提供实纵坐标。按解析重数计入全部带符号纵坐标 $\gamma$，仍取本节的固定宽度 $b>0$ 与归一量 $A=b/Z_b(0)$，使每次出现的权重为 $A/(b^2+\gamma^2)$，并令 $\Lambda=|\gamma|\ge\lambda_0>0$。这里 $\lambda_0$ 是前述最小绝对纵坐标。记 $N(x)=\#\{\gamma\mid0<|\gamma|\le x\}$。Riemann–von Mangoldt 计数给出 $N(x)\lesssim x\log(2+x)$ 及 $N(2R)-N(R)\sim R\log R/\pi$。对倾斜律 $d\mu_t(\lambda)=e^{-t\lambda}d\mu(\lambda)/L(t)$，记 $m(t)=\mathbb E_t\Lambda$、$f(t)=tm(t)$。正 $t$ 处的指数支配允许求导，得到 $m'(t)=-\operatorname{Var}_t\Lambda$ 和
+
+$$
+f'(t)=m(t)-t\operatorname{Var}_t\Lambda.
+$$
+
+充分大的二进壳层 $R<|\gamma|\le2R$ 含有渐近为 $R\log R/\pi$ 的出现数，每项未倾斜加权一阶矩为 $A|\gamma|/(b^2+\gamma^2)\gtrsim1/R$，故整层贡献至少为常数乘以 $\log R$。取 $2R\le1/t$，指数因子至少为 $e^{-1}$。对这些互不相交的二进壳层求和得到 $\gtrsim\log^2(1/t)$，再除以 $L(t)\le1$ 保留下界。另一方面，$\gamma^2/(b^2+\gamma^2)\le1$，且 $L(t)\to1$。Stieltjes 分部求和遂给出，当 $t\downarrow0$ 时
+
+$$
+\mathbb E_t\Lambda\gtrsim\log^2(1/t),
+\qquad
+t\mathbb E_t\Lambda^2
+\lesssim t\sum_\gamma e^{-t|\gamma|}
+=t^2\int_0^\infty e^{-tx}N(x)dx
+=O(\log(1/t)).
+$$
+
+因此 $f'(t)>0$ 在某个 $(0,B]$ 上成立，其中 $0<B<1$。又因 $0\le t\Lambda e^{-t\Lambda}\le1/e$ 且逐点趋零，有界收敛与 $L(t)\to1$ 给出 $f(t)\to0$。选取 $0<\epsilon<B$ 使 $f(\epsilon)<\lambda_0B$，再选整数 $k>\max(1,m(\epsilon)/\lambda_0)$。若 $0<t\le\epsilon$ 且 $kt\le B$，局部严格递增给出 $f(kt)>f(t)$。若 $0<t\le\epsilon$ 且 $kt>B$，则 $f(kt)\ge\lambda_0kt>\lambda_0B>f(\epsilon)\ge f(t)$。若 $t\ge\epsilon$，则 $m(t)\le m(\epsilon)<k\lambda_0$，所以仍有 $f(kt)\ge k\lambda_0t>tm(t)=f(t)$。这证明了全局比较 $f(kt)>f(t)$，无需 $f$ 全局递增。于是
+
+$$
+\frac{d}{ds}\log R_k^{\rm mult}(s)
+=\frac{f(2s)-f(2ks)}s<0,
+\qquad
+R_k^{\rm mult}(s)
+=\mathbb E_{2s}e^{-2(k-1)s\Lambda}
+\le e^{-2(k-1)s\lambda_0}.
+$$
+
+$s\downarrow0$ 时由控制收敛，$R_k^{\rm mult}(s)\to1$，上界则使 $s\to\infty$ 时该比值趋零。这完成严格递减及值域的证明。两路局部比值各自消去固定幅度，在 $(0,1)$ 上反演即可恢复 $s_i$，继而如上恢复 $\kappa_i$ 与 $a_i$。使用基线交叉矩，前述锐上限仍给出 $\rho/r=C(s_1,s_2)$ 当且仅当 $\Lambda_1=\Lambda_2$ 几乎处处。前述单路下界也保留，在两种备选模型中令受控路延时同为 $c$，则任意指令倍乘 $\ell>1$ 都给出相同的该路均值 $q_1L(2\ell c)/L(2c)$。交换路标及基线后的选路论证仍适用，故此实验族内最少需要两个新增总体范数平方均值。仪器模型要求指令将 $s_i$ 精确变为 $ks_i$，并沿用同一配准模型。这里对 $k$ 的选择是存在性的，所有读数及反演均在精确总体层面。
+
 这些核还直接连接原书素数平滑。令 $P_v(s)$ 为在 $\pm\log n$ 的双侧素数幂权重的方差 $v$ Gaussian 平滑，按可复合平滑窗口一节的约定去除极点与 gamma 项，得余项 $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$。导入 RH 使频率为实数。由 $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$，Poisson 律的绝对可和性允许对该整体余项积分，得到
 
 $$
@@ -326,6 +394,18 @@ $$1_E+v(G)-(v(H)+v(K))/2\le 123440\,r(G,H,K).$$
 使最坏拒绝率最大的分时设计是唯一的。严格凸性迫使最优设计只选两个端点。为检验端点的选取概率，让 $G=K$ 等概率取两个高度之一，并令 $H$ 取另一个高度。这个共同边缘律在每个设置下给出 $r(sD)$，交换两腿则给出 $r((1-s)D)$。由于 $r$ 在 $[0,D]$ 上严格递增，若两端选取概率不相同，两种设计平均值中较小者严格低于 $T(a)$。两种制备均可用对角三元组填足参考边缘。
 
 `CERT` 对等概率的两端分时，给定 $(g,h,k)$ 时的平均拒绝率为 $(r(A)+r(B))/2$，其中 $A=g-ah-(1-a)k$，$B=g-(1-a)h-ak$。若发生 $E$ 且其中一段达到或超过 $a_9$，则极差 $b=\max(g,h,k)-\min(g,h,k)$ 至少为 $a_9-a_5$。由两项线性差反解，在 $a\le1/3$ 时有 $b\le3(|A|+|B|)$。对 sinc 用截断平方下界，得平均拒绝率至少为 $(19/480)\min(2(b/600)^2,1)>0.00004994$，超过 $T(0)$。其余三元组仅涉及前八个高度，所有频差除以 $100$ 的绝对值均小于 $\pi/2$。每个三元组的条件平均都是分时比例的对称凸函数，在 $[0,1/3]$ 上单调不增。将该区间六等分。对发生 $E$ 的其余 263 个无序腿三元组，每个右端点上的条件平均都超过对应左端点的 $T$，区间核验给出的最小余量大于 $0.00000265$。三元组 $(a_4,a_4,a_5)$、$(a_5,a_4,a_5)$ 以及交换两腿所得的三元组在全区间上取等。由此得到对整个正谱逐点成立的锐界。[有序高度、区间端点及等号算例](https://github.com/the-omega-institute/trureturing-experiments/blob/115bcc72f0091f1f320a3634c74f2504a85700a2/experiments/ch39-omega-research/replay/ch39-sharp-two-split-design.py)
+
+### 抽取三路比较，能否检验四个部门是否共用频率？ {#ou-four-sector-shared-frequency-test}
+
+`MODEL` 假设每次制备在 $n\ge3$ 个寄存器中各提供一个正零点高度，联合律允许任意相依。选三个不同寄存器分别作为直达段、折线第一段和第二段。角色分配与第一段时间占比 $s\in[a,1-a]$ 的联合选取须独立于这些高度，其中 $0<a\le1/2$。另在 $[0,1/100]$ 上独立均匀抽取共用的对数钟读数 $U$，采用已标定的定向比较器。给定三段高度 $g,h,k$ 和分时 $s$，平均拒绝率为 $r(g-sh-(1-s)k)$，其中 $r(d)=(1-\operatorname{sinc}(d/100))/2$。令 $E_n$ 表示某个寄存器取前五个高度之一，且至少两个寄存器的高度不同。[共享频率测量](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-shared-frequency-right-corner)
+
+`ARGUED` 均匀无放回抽取有序的三个寄存器，并取 $s=a$。对全部允许的角色和分时联合设计，若以 $W$ 表示平均拒绝率，则 $\Pr(E_n)\le C\,W$ 的**最小锐系数**为
+$$C=\frac{n}{r(D)+r(aD)+r((1-a)D)},\qquad D=a_5-a_4.$$
+这里 $a_j$ 为第 $j$ 个正零点纵标。五个间距 $a_{j+1}-a_j$（$1\le j\le5$）中最小的是 $D$。取等号的制备只在均匀选中的一个寄存器内放入 $a_5$，其余全部放入 $a_4$。给定全部设置，这个特殊寄存器占据三个所选角色中任何一个的概率均为 $1/n$。固定分时下平均拒绝率为 $[r(D)+r(sD)+r((1-s)D)]/n$，它在 $[0,1]$ 上对称且凸，故至多等于 $s=a$ 时的值。各寄存器在此制备下的边缘相同，按正比例缩小制备后用全体寄存器同高度的对角项填充，可在固定的 RH 正纵标逆平方边缘下实现相同比值。
+
+为证明上界，固定满足 $E_n$ 的配置，记最高与最低高度之差为 $b$。若 $b/100\le\pi/2$，由平均余弦可知 $r$ 在 $[-b,b]$ 上凸。设 $m$ 个寄存器取最小高度 $x$，其余高度的平均为 $y$，则 $y-x\ge D$。给定抽出的三个位置中哪些取到最低高度，其余每个位置的条件均值都是 $y$。由 Jensen 不等式，条件平均拒绝率至少为把各高度换成 $m$ 个 $x$、$n-m$ 个 $y$ 后的值。在这个二值总体中，三个角色里任意指定的一个与另外两个不同的概率为 $m(n-m)/(n(n-1))\ge1/n$。三个角色各自与其余两路不同时，频差绝对值依次为 $y-x$、$a(y-x)$、$(1-a)(y-x)$。函数 $r$ 在 $[0,b]$ 上递增，因而拒绝率至少为 $1/C$。若 $b/100>\pi/2$，高度范围的一个闭半区至少容纳半数寄存器。选定相对一端的一个极值寄存器作直达段，并让权重 $1-a$ 的折线段取该半区的寄存器。这一事件出现的概率至少为 $1/(2n)$，此时频差绝对值至少为 $b/4$。由 sinc 下界，给定该配置的拒绝率乘以 $n$ 至少为 $(19/480)(\pi/8)^2$。因 $D<3$ 且 $r(d)\le(d/100)^2/12$，此值超过等号制备的三个拒绝率之和。[前五个间距、四寄存器枚举与系数](https://github.com/the-omega-institute/trureturing-experiments/blob/e55bf1b30c9e0c7f284e3540817fe46675df71a9/experiments/ch39-omega-research/replay/ch39-four-frequency-roles.py)
+
+当 $n=4$ 时，每段至少用四分之一的时间给出 $C=46879.97\ldots$。两段严格等分、均匀选取直达寄存器时，$C=50786.53\ldots$。在第十二章的共用算术钟模型中，此试验需要能在各部门的筛选之前读取同一回合制备的四个频率寄存器，并共同标定时钟、相位参照和设置。原章的预解式读数，包括按 $d\nu=\eta\,dp/\mathbb E_p\eta$ 求得的味平均，给出的是各自的边缘期望。上述比较还用到同一回合的联合制备。[第十二章算术钟与味重赋权](ch12-shared-arithmetic-clock.md#def-ou-ch12-shared-clock)
 
 ## 等时钟块时刻的实际有符号中心转移 {#ou-actual-central-transfer}
 
@@ -507,3 +587,27 @@ $$
 的充要条件是 $\sum_{j\ge1}1/H(j)<\infty$。上界取固定权重 $w_j\propto1/H(j+1)$，截止于 $R$ 的平方系数之和为 $O(R\log(2R)H(\log(2R)))$。若 $R$ 为 $(Q/(\epsilon H(Q)))^{1/3}$ 阶，倍增条件给出 $\log R\sim Q/3$ 及 $H(\log R)\asymp H(Q)$。平方根项与尾部均为 $O(Q/R)$。
 
 对任一固定标定分布 $\nu$，在 $R=2^j$ 处做同一构造，得到 $D_R\gtrsim\log R/R$ 和 $\bar G_\nu\lesssim(\log R)R^{-3}I_j$，其中 $I_j=\int (2^jc)^2e^{-2\,2^jc}\,d\nu(c)$。对所有 $c>0$，$2^jc\le1$ 的部分由几何级数控制，超过一的部分指数衰减，所以 $I_j$ 可和。若倒数级数发散，则有子列满足 $I_jH(j)\to0$。以交换估计给出的常数取 $\epsilon_j=C(\log R)R^{-3}I_j$。写 $b=\log R$、$a=-\log I_j$、$Q_j=\log(1/\epsilon_j)$。$D_R$ 与所求上界的比的立方由常数倍 $b^2 e^a/(Q_j^2 H(Q_j))$ 从下方控制。若 $a\le b$，则 $Q_j\asymp j$，由 $I_jH(j)\to0$ 得比值发散。若 $a>b$，则 $Q_j=O(a)$，倍增条件使分母至多按多项式增长，比值仍发散。例如 $H(u)=u(\log u)^\gamma$ 在大 $u$ 时给出迭代对数因子 $[\log\log(1/\epsilon)]^{\gamma/3}$，恰当且仅当 $\gamma>1$ 才能达到相应误差界。
+
+### 用有界高度标签标定时钟 {#ou-rh-mark-cayley-calibration-cutoff}
+
+`ARGUED` 下述截高最优阶由手工推导。冻结的经典 RH 定理 [@thm-ou-ch03-imported-rh] 给出零点在临界线上的位置。Riemann–von Mangoldt 计数及其 $O(\log T)$ 余项保证宽度取为合适常数后，每个充分高的窗口都包含零点。耦合模型设定标定高度独立于潜在速率对抽取。
+
+下述标定和反演采用单位旋子的归一化对数时钟。对临界线上高度 $\gamma>0$，射影主转角为 $\alpha_\gamma=2\arctan(1/(2\gamma))$，旋子重叠为 $\cos(\alpha_\gamma/2)$，因而
+
+$$
+c_\gamma=-\log\cos(\alpha_\gamma/2)=\tfrac12\log(1+1/(4\gamma^2)).
+$$
+
+实际腰线采用端点共轭时，重叠为 $\cos^2(\alpha_\gamma/2)$，标定为单位旋子标定的两倍。
+
+给出 $1/h$ 的连续高度为 $\gamma_\ast(h)=[2\sqrt{e^{2/h}-1}]^{-1}\sim\sqrt{h/8}$。按重数的零点计数保证在某个固定 $A$ 下，每个充分高的区间 $[T,T+A]$ 都含有一个零点。计数主项增量为 $(A/(2\pi))\log T+O_A(1)$，取足够大的 $A$ 即可超过余项之差。由 $c'_\gamma=-1/[\gamma(4\gamma^2+1)]$，选取 $\gamma_\ast(h)$ 处或其上方的第一个零点，得到 $c_\gamma=1/h+O(h^{-3/2})$。因此在大 $h$ 时，可用标定位于 $[1/(2h),1/h]$。在速率带 $[h,2h)$，指数报告差仍给出与二倍尺度证明同阶的截断距离下界。少数初始带可用固定的正标定，相应放大常数。
+
+记 $R_\ast=(\log(1/\epsilon)/\epsilon)^{1/3}$。按精度选权重时，最高标定标签取 $O(R_\ast^{1/2})$ 就能达到原来的锐误差阶。固定权重的构造也可沿这些标签实现。取保留至少一个正零点纵坐标的有限截高，令 $a$ 为保留下来的最小单位旋子标定，取 $U=aR_\ast$。若 $U$ 有界，最优误差仍与 $\log R_\ast/R_\ast$ 同阶。若 $U$ 很大，误差阶为
+
+$$
+\frac{a}{\log U}\log\!\left(\frac{\log U}{a}\right).
+$$
+
+大 $U$ 的下界在速率尺度 $R=2(\log U)/a$ 上交换质量。所有允许的 $c$ 都满足 $c\ge a$，核在 $aR\ge1$ 时递减，故交换给出的测量差最多为 $C(\log R)R^{-3}(aR)^2e^{-2aR}=O(\epsilon/(U\log U))$。此时截断速率差具有 $\log R/R$ 阶。
+
+上界取 $R=(\log U)/(2a)$，一半标定质量放在 $a$，另一半使用二倍尺度的最优权重，截止于最后一个起点 $h\le1/a$ 的速率带。此时最高许可零点至少为 $\gamma_\ast(h)$，取其处或其上方的第一个零点即可遵守截高。低段误差为 $O(\sqrt{\epsilon\log(2/a)/a})$。较小速率 $u$ 位于 $[1/a,R]$ 时，若 $v\ge u$，标定 $a$ 的指数差至少为常数乘以 $a e^{-aR}\min(1,v-u)$。此段质量为 $O(a\log(2/a))$。Cauchy–Schwarz 给出 $O(e^{aR}\sqrt{\epsilon\log(2/a)/a})=O(\log R_\ast/R_\ast)$ 的误差，尾部为 $O(\log R/R)$，故得到所求上界。要使锐误差阶一致成立，最高标签的尺度须至少为常数倍的 $R_\ast^{1/2}$。
