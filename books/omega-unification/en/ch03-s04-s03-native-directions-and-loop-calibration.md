@@ -575,6 +575,30 @@ $$
 $$
 Their required clock scales cross when the bit-flip probability is of order $t^2$. This comparison uses the stipulated one-bit law and excludes preparation and detector time.
 
+### How much reference time buys the largest trace gap using only the three shrinking arcs? {#ou-direct-broken-small-reference-clock}
+
+`MODEL` Keep the direct and broken routes at $p$ above, including their common reverse direct arc. Each candidate is traversed once. For the common reference, use only the three sides of the same triangle in either direction, with elapsed time $-K\log(\text{overlap})$ charged for each whole side. The frame passes continuously across the repetitions. One turn of the triangle has transport $H$ through angle $\theta=2\arctan(t^2)$ in magnitude and costs
+$$
+\tau=-4K\log a=8K\operatorname{artanh}(t^2),\qquad a=(1-t^2)/(1+t^2).
+$$
+Any based walk on these three sides reduces to $n$ turns after deleting adjacent backtracks. Each deletion preserves transport and removes positive time. The least reference time for winding $n$ is therefore $|n|\tau$, attained by repeating a turn in the indicated direction.
+
+`ARGUED` With reference $H^n$, the two final transports are $H^n$ and $H^{n+1}$. For a reference budget $S$ the largest absolute trace gap is exactly
+$$
+G_t(S)=4\sin(\theta/2)\max_{0\le n\le\lfloor S/\tau\rfloor}
+                 |\sin((n+\tfrac12)\theta)|.
+$$
+This follows by subtracting the two traces $1+2\cos(n\theta)$ and $1+2\cos((n+1)\theta)$. A negative winding has the same gap as the nonnegative winding $-n-1$, which costs less. The prefactor $4\sin(\theta/2)$ is also the ceiling for any common $SO(3)$ reference. In unit quaternion coordinates a trace is four times a squared inner product minus one. The difference of the two rank-one projectors for lifts of $I,H$ has nonzero eigenvalues $\pm\sin(\theta/2)$, as follows by restricting to their span. For $t=1/2$, three replay turns give the exact gap $80188/83521$, compared with $4/17$ at zero turns.
+
+For fixed $S\ge0$, the mesh $\theta$ tends to zero and $\theta/\tau\to1/(4K)$. The sampled phases fill the limiting interval $[0,S/(4K)]$, giving
+$$
+\lim_{t\to0}\frac{G_t(S)}{4\sin(\theta/2)}
+=\sin\!\left(\min\{S/(4K),\pi/2\}\right).
+$$
+The least limiting reference time for a fraction $0<f<1$ of the ceiling is $4K\arcsin f$. For all sufficiently small $t$, the first winding achieving that fraction is $\max(0,\lceil\arcsin(f)/\theta-1/2\rceil)$. The first quarter turn asymptotically costs $2\pi K$ and takes about $\pi/(4t^2)$ replays. Finite-scale attainment of the exact ceiling requires an integer $n$ with $(n+1/2)\theta=\pi/2\bmod\pi$. An arbitrary replay schedule retains a positive fraction along all sufficiently small scales precisely when its phases stay a positive distance from $\pi\mathbb Z$.
+
+At fixed replay count $n\ge0$ the gap is asymptotic to $4(2n+1)t^4$. If $S(t)\to0$ and $S(t)/(Kt^2)\to\infty$, the optimal gap is asymptotic to $S(t)t^2/K$. A positive fixed budget yields a gap of order $t^2$ and the absolute trace error must still be less than half the actual gap for guaranteed discrimination. Counting whole sides matters to the clock bound. If arbitrary intermediate preparations are allowed and the clock restarts at each subdivision, splitting an arc of length $\ell$ into $M$ equal parts charges $-KM\log\cos(\ell/M)\to0$ while its total parallel transport stays the same.
+
 ### Closing the two orders into a right rectangle {#ou-native-halfturn-rectangle-flux}
 
 The same four corners support three different measurements. Compare the [ordered ternary completion](#ou-native-ternary-rectangle), the [clock over repeated laps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-fixed-time), and the [arithmetic scan](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes).
