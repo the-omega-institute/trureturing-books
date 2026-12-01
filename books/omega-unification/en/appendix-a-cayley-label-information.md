@@ -166,6 +166,26 @@ $$
 $$
 For example, the limiting probability of at least one normalized record exceeding $1/4$ is $1-e^{-a/2}$. The prelimit exceedance count is binomial, and its mean tends to $\nu((1/4,1])=a/2$ since the threshold preimages have zero limiting measure. For $\lambda=1$, $\eta=1/2$, the chapter’s normalization $2Z=2+\gamma_{\rm E}-\log(4\pi)$ puts this probability in $(0.96811,0.96812)$ by interval evaluation. The tail diverges as $y\downarrow0$ and is integrable in $y$ at zero, giving infinitely many jumps with an almost surely finite sum. The $k$th cumulant is $k\int_0^1 y^{k-1}\nu((y,1])\,dy$. With the substitution $v=\sqrt y$, the first three are $a\pi/8,\,5a\pi/64,\,63a\pi/1024$. The first two are the limiting mean and variance of $S_h$ by the same endpoint bounds applied to $f$ and $f^2$. The positive third cumulant distinguishes this law from a Gaussian at critical sampling.
 
+### How high must the detector reach to retain the order signal? {#ou-native-order-moving-band}
+
+`MODEL` Keep the centered Poisson preparation of width $\eta$ and normalizer $Z$ from the [critical record experiment](#ou-native-order-critical-levy). At scale $h$ the ideal normalized loss is $Y=\sin^4(h\Gamma/2)$. A detector with height limit $H$ can report zero on rejected draws, giving a mean per attempt $M_H=\mathbb E[Y\mathbf1_{|\Gamma|\le H}]$. Its mean per accepted draw is $M_H/P_H$, with $P_H=\Pr(|\Gamma|\le H)$. Write $M_\infty=\mathbb EY\sim\eta h\log(1/h)/(8Z)$.
+
+`ARGUED` Let $H\to\infty$ with $hH\to b\in[0,\infty]$. Since $P_H\to1$, both reporting rules retain the same limiting fraction of the mean,
+$$
+\frac{M_H}{M_\infty}\longrightarrow R(b)=\frac8\pi\int_0^b\frac{\sin^4(x/2)}{x^2}\,dx .
+$$
+This follows by truncating the rescaled paired-zero measure at $b$. For finite positive $b$ the limiting measure has no atom there, and the endpoint estimates above apply also for $b=0,\infty$. The critical sum at $Nh\log(1/h)\to\lambda$ likewise has the preceding Laplace exponent with integration restricted to $0<x<b$ under either rule, counting $N$ independent attempts or $N$ independent accepted draws, respectively. The single-harmonic clock of Chapter 3 gives $K(b)=(2/\pi)\int_0^b(1-\cos x)x^{-2}dx$. The commutator reads the fourth power of a sine, so $R(b)=2K(b)-K(2b)$. [Single-harmonic cutoff calculation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+The fraction increases strictly from zero to one because the integrand is positive except at isolated points. Near zero $R(b)\sim b^3/(6\pi)$. At large $b$ the constant harmonic of $\sin^4(x/2)$ is $3/8$, and integration by parts of the two oscillating harmonics gives $1-R(b)=3/(\pi b)+O(b^{-2})$. For any specified fraction $0<p<1$, the smallest height retaining at least $pM_\infty$ per attempt therefore satisfies $hH_p\to R^{-1}(p)$. Indeed any two fixed scaled heights straddling that inverse bracket the first crossing for all sufficiently small $h$. The first crossing per accepted draw has the same limit even though its finite-$h$ mean need not increase with $H$. Bounded accepted heights give $O(h^4)$. From any purported earlier crossing with $hH\le R^{-1}(p)-d$, $d>0$, and $H\to\infty$, one could extract a converging scaled height whose limiting fraction is strictly below $p$.
+
+`CERT` Sine-integral evaluation and interval bisection at $192$ bits enclose $R^{-1}(1/2)$ in $(2.64819298,2.64819300)$ and $R^{-1}(0.9)$ in $(9.57514842,9.57514845)$.
+
+At the two extremes one can estimate the actual signal along the moving window. When $hH\to0$, the fourth-order expansion of $Y$ is uniform up to $H$. Partial summation of the positive zero count gives $\sum_{0<\gamma\le H}\gamma^2\sim H^3\log H/(6\pi)$ and hence
+$$
+M_H\sim\frac{\eta}{48\pi Z}h^4H^3\log H .
+$$
+The logarithm here depends on the detector height. When $hH\to\infty$ the loss per attempted draw satisfies $M_\infty-M_H\sim 3\eta\log H/(8\pi ZH)$. For this estimate the constant harmonic multiplies the Poisson tail mass $\sim\eta\log H/(\pi ZH)$. Each oscillatory tail at frequency $h$ or $2h$ contributes $O(\log H/(hH^2))$ in the smooth density. The zero-count discrepancy adds $O(\log H/H^2+h\log H/H)$ by partial summation. These errors are $o(\log H/H)$. The conditional mean has the same leading loss since $M_H(P_H^{-1}-1)=o(\log H/H)$.
+
 ### What can independent gain scans recover about two zero labels? {#ou-cayley-joint-magnitude-scan}
 
 `MODEL` In the native right-corner order test, suppose the apparatus can multiply each loop's calibrated angle by its own known gain while preserving its axis, and can reuse the same pair of signed ordinates $(\Gamma_1,\Gamma_2)$ for both orders. Divide the mean lift deficit by the positive geometric factor from the preceding calculation. With effective angle scales $h,k$ this gives $B(h,k)=\mathbb E[X_h(\Gamma_1)X_k(\Gamma_2)]$, where $X_h(x)=1-\cos(hx)$. The single-channel calibrations give $D_j(h)=\mathbb E X_h(\Gamma_j)$. [Spectral order deficit](#ou-native-spectral-order-deficit) · [Order of two native right corners](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order)
