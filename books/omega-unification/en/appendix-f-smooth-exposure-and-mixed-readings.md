@@ -697,6 +697,27 @@ The lower bound follows from $(y-m)^2\ge0$ and the upper bound from $(y-\ell)(h-
 
 For example, take $a=1/4$, $b=1/2$, and $Z=3/4$. In $(z,x,\text{weight})$ coordinates, both $(1/3,1/3,18),(2/3,1/3,27)$ and $(1/2,1/2,4),(1/4,1/4,16),(3/4,3/8,16),(1/2,1/4,12)$ give $P_2=2\delta_1+3\delta_2$ and $P_1=3P_2$. The full curves agree, while the two integer-weight spectra attain the respective totals $45$ and $48$. Counting the fields in this sector therefore requires independent constraints on the assignment of cutoffs to masses. A physical preparation must establish whether such layer-dependent cutoffs exist and how to control the common scan scale.
 
+**Using Newton windows to predict a vacuum window at a new mass setting (hand derivation).** In the same layer-dependent model, add a known $s\ge0$ to every squared mass while holding cutoffs and layer weights fixed. Fix $0<u<U<\infty$ and take the reading at $u$ minus that at $U$ in each channel. Call the vacuum and Newton differences $F(s)$ and $G(s)$. Each background needs to agree at the two ends of its window and may vary with $s$. Differentiation inside the finite integral gives
+$$
+F(s)=\int x^2\!\int_u^U v^{-3}e^{-v(z+s)/x}\,dv\,d\tau(z,x),
+\qquad F'(s)=-G(s).
+$$
+Thus the two window readings at each mass setting give the value and first derivative of $F$. Let $H$ match both quantities at $n$ distinct settings $s_i$ and have degree less than $2n$. Write $T=\tau([0,Z]\times[a,b])$. At any nonnegative target setting $s$,
+$$
+0\le F(s)-H(s)\le
+\frac{T a^{2-2n}}{(2n)!}
+\left(\int_u^U v^{2n-3}\,dv\right)
+\prod_{i=1}^n (s-s_i)^2.
+$$
+The exact remainder is the node product times $F^{(2n)}/(2n)!$ at an intermediate setting. Subtract the multiple of the node product from $F-H$ that makes the difference vanish at the target as well, then apply Rolle's theorem repeatedly. The even derivative is nonnegative under the integral. The finite proper-time window also covers massless layers.
+
+For example, read both channels at $0,h$. The prediction at $2h$ is $H(2h)=5F(0)-4F(h)-2hG(0)-4hG(h)$. If the raw vacuum and Newton levels have absolute errors bounded by $\varepsilon_2,\varepsilon_1$, respectively, the exact maximum input error of this linear estimate is $18\varepsilon_2+12h\varepsilon_1$. Each reading error may take either sign. Even with known total spectral weight, the fourth-order remainder is sharp in general. Set $y=1/x,r=z/x$. For $0\le i,k\le2$, use $(r,y)=(1-kh/4,\,2+(i+k)/4)$ with original weight $16y^2\binom2i\binom2k$. Split the atoms by the parity of $i+k$ to obtain two positive spectra of total weight $808$ each. At $s=0,h$, multiply the weights by $x^2,x$ for the respective channels and group them by $r+sy$. Both spectra give the same results in both channels, since the second difference annihilates constant and linear functions. Take $[u,U]=[1,2]$ and $0<h\le1/4$. At $s=2h$, the difference between the two vacuum windows is
+$$
+16\int_1^2 v^{-3} e^{-v(1+4h)}
+    (1-e^{-vh/2})^2(1-e^{-vh/4})^2\,dv .
+$$
+Dividing by $h^4$ gives a limit of $\frac14\int_1^2 v e^{-v}\,dv>0$. Any prediction based on these two settings therefore incurs at least half the displayed difference on one of the spectra. Using these windows requires control of the common squared-mass shift while preserving each layer's baseline cutoff and weight.
+
 **Common squared-mass shifts and inverse-cutoff moments (hand derivation, `ARGUED`).** Keep the external mass unit $M_P$ fixed and use the same minimally coupled real scalar sector with $0<a<b$ and $Z>0$. Each setting shifts every squared mass from $z$ to $z+\delta$ while holding the baseline cutoff $x$, the weights, and the coupling fixed. The additive background of the normalized Newton reading $N_\delta=12\pi K_\delta$ is constant in $u$ at each setting. Write $y=1/x$ and $r=z/x$, and let $\eta$ be the pushforward of $x\,d\tau$ to $(r,y)$. The unshifted vacuum and Newton readings retain $P_2=r_*(\eta/y)$ and $P_1=r_*\eta$, respectively. At a shifted setting,
 $$
 F_\delta(u)=-u^2N_\delta'(u)=\int e^{-u(r+\delta y)}\,d\eta .
