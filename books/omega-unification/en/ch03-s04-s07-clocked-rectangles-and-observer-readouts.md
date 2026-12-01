@@ -498,11 +498,11 @@ What information survives if repeated loops yield only a histogram of total angl
 
 In one uniformly sampled closed-loop trial, keeping one route bit alongside the angle attains the discrimination available from the full route label. Set $T=1$ on the $120$ routes with the example polynomial $P$ and $T=0$ on all others. The gate word specifies this tag before measurement. Let $A,B$ be the distinct angles of that class under the two connections. Allow the same instrument to turn angle $x$ into any probability law $K_x$, with errors independent of the route and connection given the angle. The difference of the two joint record laws on $T=1$ is $(K_A-K_B)/12$. On $T=0$ it is exactly the negative of this difference, since the untagged distributions agree. The two tags have disjoint support, so the total variation distance of the joint laws is $\operatorname{TV}(K_A,K_B)/6$. Full route labels give the same distance, since the other five sixths of the routes have identical responses. If the tag independently flips with probability $e$, each signed difference is multiplied by $1-2e$ and the total variation is multiplied by $|1-2e|$. With equal priors the optimal one-trial success probability is $(1+\operatorname{TV})/2$.
 
-`MODEL` Take $K_x$ to be the binary response of the [triangular-window zero-spectrum detector described below](#clock-ou-tent-cusp-route-sampling), with click probability $p_x=(1-F(gx))/2$. With a faithful tag, the optimal one-trial success probability exceeds $1/2$ by exactly $|p_A-p_B|/12$. At fixed connection and route, the cusp of the critical-line spectrum gives leading advantage $g|A-B|\log(1/g)/(24\eta Z)$ as the positive gain $g$ tends to zero. The angles use the same physical unit and both parameter values use the same detector preparation.
+`MODEL` Take $K_x$ to be the binary response of the [triangular-window zero-spectrum detector described below](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts), with click probability $p_x=(1-F(gx))/2$. With a faithful tag, the optimal one-trial success probability exceeds $1/2$ by exactly $|p_A-p_B|/12$. At fixed connection and route, the cusp of the critical-line spectrum gives leading advantage $g|A-B|\log(1/g)/(24\eta Z)$ as the positive gain $g$ tends to zero. The angles use the same physical unit and both parameter values use the same detector preparation.
 
 Draw $N$ closed routes independently with replacement under the same unknown connection. With exact total angles, the preceding bit per route attains the full-route optimal average error $\tfrac12(5/6)^N$. To check for angle coincidences write $D=Q/32$ for the mirror polynomial and $U,V,W$ for the other three in the order listed above. All five are positive for $0<t<1$. For example, $U=(1-3t^2)^2+16t^3+12t^4$ and $P=(1-t^2)^2+20t^3+12t^5$. Subtracting coefficients gives $U<\min(P,D)\le\max(P,D)<V<W$. Indeed $P-U=4t^2(1-t)^2(1+3t)$, $D-U=8t^2(1-t)^2$, $V-P=4t^2(1-t)^3$, $V-D=8t^3(1-t)^2$, and $W-V=4t^2(1-t)^2(1+t)$. The rotor normalization is common to all five. Thus at $t\ne1/3$, observing $A$ or $B$ identifies a sensitive route, and the tag resolves the hypothesis. Every remaining angle has identical probability under both hypotheses. A guess is needed only if all $N$ draws fall in that set.
 
-When a fresh zero ordinate is drawn on each trial under the [independent-preparation model](#clock-ou-tent-cusp-route-sampling), a detector that reports only a click or its absence changes the route labels needed. Fix the two connections and take a sufficiently small positive gain, so $0<p_A,p_B<1$ and $p_A\ne p_B$, by the spectral cusp. The angle for class $U$ exceeds both $A$ and $B$ and also has click probability strictly between zero and one. Three tag values suffice for every trial count. Record $P$, $D$, or a single tag for all other routes. The tag and click determine the likelihood ratio for each sensitive trial, and the ratio on the remaining tag is one. Multiplying these ratios gives the full likelihood ratio.
+When a fresh zero ordinate is drawn on each trial under the [independent-preparation model](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts), a detector that reports only a click or its absence changes the route labels needed. Fix the two connections and take a sufficiently small positive gain, so $0<p_A,p_B<1$ and $p_A\ne p_B$, by the spectral cusp. The angle for class $U$ exceeds both $A$ and $B$ and also has click probability strictly between zero and one. Three tag values suffice for every trial count. Record $P$, $D$, or a single tag for all other routes. The tag and click determine the likelihood ratio for each sensitive trial, and the ratio on the remaining tag is one. Multiplying these ratios gives the full likelihood ratio.
 
 Every fixed binary function of the route strictly loses discrimination in two trials. Choose one route from each of $P,D,U$. Two must have the same tag. For a click followed by a nonclick, reversing the order of those two routes preserves the compressed record. If one is sensitive and the other insensitive, the two orderings have likelihood ratios on opposite sides of one, since a click and a nonclick favor opposite hypotheses on the sensitive route. If the two routes belong to $P,D$, exchanging them inverts a likelihood ratio different from one. Both orderings have positive probability, so merging them strictly contracts total variation. Three is therefore the smallest fixed tag alphabet retaining full-route optimal two-trial discrimination for this small-gain binary detector.
 
@@ -770,95 +770,7 @@ At target log time $t>0$ run $m=\lfloor t/\tau_M\rfloor$ cycles. The actual time
 
 <a id="clock-ou-three-exposure-affine-phase"></a>[Can three exposures cancel a phase origin that drifts with time?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-affine-phase-calibration).
 
-### How many zero-spectrum readings resolve a shrinking arc? {#clock-ou-tent-cusp-route-sampling}
-
-`ARGUED` Use the [signed triangular-window preparation](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-signed-window) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
-$$
-1-F(s)=\frac{s}{\eta Z}
- \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
- +O_\eta\!\left(s^2\log(1/s)\right),
-$$
-where $\gamma_{\rm E}$ is Euler’s constant. Conjugate pairing extends the expansion to negative delays by replacing $s$ with $|s|$. [Frozen critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)
-
-To derive the coefficient, put $f(x)=(1-\cos x)/x^2$ with $f(0)=1/2$, and $k_s(y)=s^2 f(sy)$. Summing over positive ordinates with multiplicity gives $1-F(s)=4(\eta Z)^{-1}\sum_{\gamma>0}(1-\cos(\eta\gamma))k_s(\gamma)$. The zero count is $N(y)=(y/(2\pi))[\log(y/(2\pi))-1]+O(\log(2+y))$. As $1<e^\eta<2$, the von Mangoldt term in Landau’s fixed-argument formula vanishes, and using the critical line gives $\sum_{0<\gamma\le y}\cos(\eta\gamma)=O_\eta(\log(2+y))$. In Stieltjes integration against $k_s$, both logarithmic error terms contribute $O_\eta(s^2\log(1/s))$. Indeed $f'(x)=O(x)$ near zero and $O(x^{-2})$ at infinity. The remaining integral is $s(2\pi)^{-1}\int_0^\infty f(x)[\log(1/s)+\log x-\log(2\pi)]\,dx$. Integration by parts gives $\int_0^\infty x^z f(x)\,dx=\Gamma(z)\sin(\pi z/2)/(1-z)$ for $0<z<1$. The integral and its derivative extend to $z=0$ by dominated convergence. Its value there is $\pi/2$ and its derivative is $\pi(1-\gamma_{\rm E})/2$. Substitution gives the expansion. [Landau’s fixed-argument formula and the zero count, equations (1.1) and (1.6)](https://www.ford126.web.illinois.edu/wwwpapers/fz.pdf)
-
-`MODEL` In each independent trial draw one signed ordinate for both arms, and let a positive signal difference $\Delta$ produce a click with conditional probability $(1-\cos(g\Gamma\Delta))/2$, at fixed gain $g>0$. At a vanishing difference the ideal detector never clicks. For $\Delta\sim a c^m$ the number $n_\alpha$ of trials required for at least one click with probability $1-\alpha$, $0<\alpha<1$, satisfies
-$$
-n_\alpha\sim\frac{2\eta Z\log(1/\alpha)}
- {mga\,c^m\log(1/c)} .
-$$
-Indeed the mean click probability is $p=(1-F(g\Delta))/2$, and the no-click probability is $(1-p)^n$. For the reflected routes the initial bearing uses $(m,a)=(1,1)$, the relative parallel transport $(2,1/2)$, and the quarter-route chord $(2,1/4)$. Comparing the projected length of either broken route with the direct one gives $(3,1/12)$. Each comparison requires a gain calibrated in its own units. Under a fixed finite spectral preparation with positive second moment $\mu_2$, the same click probability instead behaves as $\mu_2g^2a^2c^{2m}/4$. The bandwidth and independent trial preparation belong to the detector model.
-
-`ARGUED` The maximum ordinate $T$ recorded by the detector may increase as the arc shrinks. Let $F_T$ retain only $|\gamma|\le T$ and renormalize by the retained mass $Z_T$. As $s\downarrow0$ and $T\to\infty$ with $sT\to b\in(0,\infty)$,
-$$
-\frac{1-F_T(s)}{1-F(s)}
-\longrightarrow \frac2\pi\int_0^b\frac{1-\cos x}{x^2}\,dx .
-$$
-Stopping the preceding integrations by parts at height $T$ adds a boundary error of $O_\eta(s^2\log(2+T))$, since $k_s(T)=O(s^2)$. The main integral now ends at $sT$, and $Z_T\to Z$, giving the displayed coefficient of the leading logarithmic term relative to the full spectrum. If $sT\to\infty$, the omitted unnormalized deficit is $O_\eta(\log T/T)$ by $H(y)=O_\eta(y^{-2})$ and the zero count. Dividing this error by $s\log(1/s)$ gives zero in the limit, so the ratio tends to one.
-
-If $sT\to0$, then $1-\cos(s\gamma)=(s\gamma)^2(1+O((sT)^2))/2$ uniformly throughout the band. Since $\sum_{0<\gamma\le T}(1-\cos(\eta\gamma))\sim T\log T/(2\pi)$, one obtains
-$$
-1-F_T(s)\sim \frac{s^2T\log T}{\pi\eta Z}.
-$$
-Its ratio to the full deficit tends to zero. In the detector model above, take $T=c^{-2}$ and $s=g\Delta$. The initial bearing reaches the full-spectrum limit. Relative transport and the quarter-route chord retain the transition fractions at $b=g/2$ and $b=g/4$, respectively. The projected-length difference lies in the $sT\to0$ regime. The same instrumental bandwidth thus retains different fractions of the signal for each geometric measurement.
-
-`ARGUED` A specified retention fraction $0<\lambda<1$ of the full-spectrum click probability determines an asymptotic cutoff for the instrument. Integration by parts gives
-$$
-J(b)=\frac2\pi\left[\operatorname{Si}(b)-\frac{1-\cos b}{b}\right],
-\qquad \operatorname{Si}(b)=\int_0^b\frac{\sin x}{x}\,dx.
-$$
-Since $J'(b)=2(1-\cos b)/(\pi b^2)$ vanishes only at isolated points, $J$ increases strictly from zero to one. There is a unique $b_\lambda$ with $J(b_\lambda)=\lambda$. Along a route with $\Delta\sim a c^m$, choosing $T\sim b_\lambda/(ga c^m)$ retains the specified fraction in the small-arc limit. The cutoff $T$ is the largest absolute ordinate recorded.
-
-`CERT` Evaluate $\operatorname{Si}$ with $128$-bit ball arithmetic and bisect $[0,128]$, verifying on which side of the target each interval for $J(b)$ lies. This gives $1.69957004<b_{1/2}<1.69957005$, $5.33147663<b_{0.9}<5.33147664$ and $13.02469127<b_{0.95}<13.02469128$. For example, taking $T=c^{-2}$ and $g=1$ in the respective measurement units retains about $15.81\%$ of the full signal for the relative transport angle of the mirrored routes, and about $7.94\%$ for their quarter-route chord. These fractions are $J(1/2)$ and $J(1/4)$, respectively.
-
-`ARGUED` The same three-delay measurement distinguishes the edge of the triangular window from a prime-power frequency. Put $D_t(s)=F(t+s)+F(t-s)-2F(t)$ and define
-$$
-K_v(s)=\sum_{\gamma>0}\cos(v\gamma)\frac{1-\cos(s\gamma)}{\gamma^2},
-\qquad A(v)=e^{-|v|/2}\Lambda(e^{|v|})\quad(v\ne0),
-$$
-with $\Lambda(x)=0$ for nonintegral $x$. For fixed $v\ne0$, Landau’s formula on the frozen critical line gives the cumulative cosine sum $-A(v)T/(2\pi)+O_v(\log(2+T))$. Integrating against $k_s$ as above gives $K_v(s)=-A(v)s/4+O_v(s^2\log(1/s))$ for $s\downarrow0$. The factor $1/4$ comes from $\int_0^\infty k_s(y)\,dy=\pi s/2$.
-
-At the window edge $t=\eta$, the product-to-sum identity gives
-$$
-D_\eta(s)-[1-F(s)]=\frac{4}{\eta Z}\,[K_{2\eta}(s)-K_\eta(s)] .
-$$
-Both $e^\eta$ and $e^{2\eta}$ lie strictly between $1$ and $2$. Hence the edge difference agrees with the central deficit through its $s\log(1/s)$ and $s$ terms. At each fixed $t>\eta$, expanding the same cosine product instead gives
-$$
-\lim_{s\downarrow0}\frac{D_t(s)}s
-=\frac{2}{\eta Z}\left[A(t)-\frac{A(t+\eta)+A(t-\eta)}2\right].
-$$
-Thus at $t=\log8$ the limiting slope is $2\log 2/(\eta Z\sqrt 8)$, while at $t=\log6$ it vanishes. A centered difference of the signed mean at three delays eliminates the smooth background to first order. The positive prime-power residue at $8$ and the logarithmic term at the edge have different small-delay scales.
-
-`MODEL` Whether the detector reuses the same ordinate within a trial changes the precision of this difference. Draw $\Gamma$ once for the readings at $t-s,t,t+s$, and draw afresh across trials. The individual three-reading difference is $X=-2\cos(t\Gamma)(1-\cos(s\Gamma))$ with mean $D_t(s)$. Put $B_u=-D_u(s)+D_u(2s)/4$. The identity $(1-\cos z)^2=2(1-\cos z)-(1-\cos 2z)/2$ gives
-$$
-\mathbb E X^2=2(B_0+B_{2t}),\qquad
-B_0=2[1-F(s)]-[1-F(2s)]/2 .
-$$
-At either $t=\eta$ or $t=\log8$, one has $2t>\eta$ and $B_{2t}=O(s)$. The squared mean $D_t(s)^2$ is of smaller order than $s\log(1/s)$. Thus the single-trial variance on both windows is asymptotic to $2s\log(1/s)/(\eta Z)$.
-
-`ARGUED` For the mean of $n$ independent trials, require root-mean-square error at most $\epsilon |D_t(s)|$ with fixed $\epsilon>0$. The least such $n$ is the ceiling of $\operatorname{Var}(X)/(\epsilon^2 D_t(s)^2)$. At $\log8$, put $L_8=2\log2/(\eta Z\sqrt8)$. The required count is asymptotic to $2\log(1/s)/(\epsilon^2\eta Z L_8^2s)$. At the edge it is asymptotic to $2\eta Z/(\epsilon^2s\log(1/s))$. If the three readings within a trial use independent ordinates, the limiting trial variance instead equals $6\operatorname{Var}(\cos(t\Gamma))$ by bounded convergence. It is positive at either delay, as the first two positive ordinates have positive weights and distinct cosines at both settings. The same precision at $\log8$ then requires order $s^{-2}$ trials. These counts use ideal cosine readings and the stated within-trial coupling.
-
-`MODEL` A binary flag for “reuse failed” can hide which exposures kept the same ordinate. Partition the three exposures with coefficients $(1,-2,1)$ into blocks. Use one ordinate per block, independently across blocks, and choose the partition independently of the ordinates. Let $p_d$ denote the probability of three separate draws, $p_e$ the probability that only the outer exposures share, and $p_l,p_r$ the probabilities that only the left or right adjacent pair shares. Their sum $q=q(s)$ is the probability that the three exposures fail to share one draw. Every partition has the same mean $D_t(s)$.
-
-`ARGUED` Fix either $t=\eta$ or $t=\log8$ and write $V_t=\operatorname{Var}(\cos(t\Gamma))>0$ and $v(s)=2s\log(1/s)/(\eta Z)$. At $s=0$, sum the coefficients within each block and then add their squares. Independence across blocks gives variances $6V_t,8V_t,2V_t,2V_t$ for the four possible failures, respectively. Bounded convergence gives the same limits as $s\downarrow0$. There are only four failure patterns, so the error in their weighted sum is $o(q)$ even for delay-dependent probabilities. The total variance is
-$$
-(1-q)v(s)(1+o(1))+
-V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
-$$
-The variance retains the all-shared leading coefficient precisely when $q=o(v(s))$. It stays of order $v(s)$ precisely when $q=O(v(s))$, since each unit of failure probability contributes between $2V_t+o(1)$ and $8V_t+o(1)$. Preserving the outer pair alone produces four times the limiting variance of preserving either adjacent pair alone.
-
-`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the [calibrated delay $s_*$ with $F(s_*)=0$](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-zero-calibration), measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
-$$
-\max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
- \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
-$$
-Indeed each pair-only probability equals its link probability minus $a$, and the all-separate probability equals $1-\ell_{12}-\ell_{13}-\ell_{23}+2a$. With all three links equal to $1/3$, for example, both $a=0$ and $a=1/3$ are possible. Even the full variance of the three-cosine difference at any fixed delays uses only the single-slot and pair distributions, by expansion of its square.
-
-A joint phase measurement supplies the missing value. Write $f=|F(2s_*)|^2$ and measure the calibrated mean $H=\mathbb E e^{is_*(\Gamma_1-2\Gamma_2+\Gamma_3)}$. It equals one on the all-shared partition. If only the two outer slots share, the conditional mean is $f$. Every other partition contains an independent singleton with coefficient $1$, supplying a factor $F(s_*)=0$. Hence
-$$
-H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
-$$
-The [doubled-delay enclosure](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-double-delay) gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
+<a id="clock-ou-tent-cusp-route-sampling"></a>[How many zero-spectrum readings resolve a shrinking arc?](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-exposure-shrinking-arc-counts).
 
 ### How do background clicks affect discrimination of two connections? {#clock-ou-rotation-background-clicks}
 
