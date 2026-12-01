@@ -163,7 +163,55 @@ $$
 
 对有理直达／折行见证，代入 $r=1565/1577$ 和共同 $t=\log(1025/552)>0$，单次总体饱和值便同时认证 $\kappa_D=\kappa_F$ 与两路绝对标记的持久性。一般情形认证的是 $\kappa_1t_1=\kappa_2t_2$，即相对增益 $\kappa_1/\kappa_2=t_2/t_1$；该饱和值本身不能确定共同绝对增益或探测幅度。即使饱和，见证的两输运仍不同，因为 $r<1$。这补充了 [G.2 的等标量钟例](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)：新增可读量是正指数输出的归一化交叉二阶矩。
 
-共同非退化边际是等价式的必要限制。若两标记恒为同一 $\lambda_0>0$，则任意正 $s_1,s_2$ 都有 $\rho=r$；若允许不同边际，取 $\Lambda_2=(s_1/s_2)\Lambda_1$ 也可在 $s_1\ne s_2$ 时饱和。$r=0$ 时读数恒零，故已排除。结论针对精确总体读数，尚未给出有限样本或近饱和误差界。所用临界线输入是 [导入 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)：它使本书完整零点出现律的频率为实数；零点计数提供其归一化和非退化性。等价式本身适用于任意上述 $\mu$。正指数响应、固定探测幅度、共同边际与配准输运是独立仪器假设，RH 不推出这些假设，也不辨认零点符号。
+共同非退化边际是等价式的必要限制。若两标记恒为同一 $\lambda_0>0$，则任意正 $s_1,s_2$ 都有 $\rho=r$；若允许不同边际，取 $\Lambda_2=(s_1/s_2)\Lambda_1$ 也可在 $s_1\ne s_2$ 时饱和。$r=0$ 时读数恒零，故已排除。饱和判据使用精确总体读数。所用临界线输入是 [导入 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)：它使本书完整零点出现律的频率为实数；零点计数提供其归一化和非退化性。等价式本身适用于任意上述 $\mu$。正指数响应、固定探测幅度、共同边际与配准输运是独立仪器假设，RH 不推出这些假设，也不辨认零点符号。
+
+`ARGUED` **锐上限与近饱和稳定性。** 完整沿用上述总体模型，增益与探测幅度固定且为正，等距变换已配准，共同非退化绝对标记边际允许任意耦合。对固定 $s_1,s_2>0$，令 $K=\sqrt{L(2s_1)L(2s_2)}>0$、$C=L(s_1+s_2)/K$。则
+
+$$
+1-\frac{\rho}{r}
+=(1-C)+\frac{L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}{K},
+\qquad
+\max_{\text{couplings of }\mu}\frac{\rho}{r}=C\le1.
+$$
+
+两项均非负。第一项由 $L$ 的对数凸性得出。第二项为[不等延时的有向差值](#ou-rh-mark-persistence-stability)，其定量证明如下。记 $F(u)=\mathbb P(\Lambda_i\le u)$、$H(u,v)=\mathbb P(\Lambda_1\le u,\Lambda_2\le v)$。由恒等式 $e^{-sx}=\int_x^\infty s e^{-su}du$ 和 Tonelli 定理，有
+
+$$
+L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}
+=\int_0^\infty\!\int_0^\infty
+s_1s_2e^{-s_1u-s_2v}\big[\min(F(u),F(v))-H(u,v)\big]du\,dv.
+$$
+
+因 $H(u,v)\le\min(F(u),F(v))$，方括号内非负。对每个有限 $M>0$，将方括号内的量在 $[0,M]^2$ 上不加权积分，得到截断标记之差的均方的一半。事实上，令 $A_i=(M-\Lambda_i)_+=\int_0^M\mathbf1_{\{\Lambda_i\le u\}}du$。由共同边际，该积分等于 $\mathbb E A_1^2-\mathbb E A_1A_2=\tfrac12\mathbb E(A_1-A_2)^2$。再由 $A_i=M-\min(\Lambda_i,M)$，可得
+
+$$
+C-\frac{\rho}{r}
+\ge\frac{s_1s_2e^{-(s_1+s_2)M}}{2K}
+\mathbb E\big[(\min(\Lambda_1,M)-\min(\Lambda_2,M))^2\big].
+$$
+
+共享同一标记可达到 $C$。反之，若 $\rho/r=C$，则对每个正整数 $M$，截断标记几乎处处相等。取这可数多个满概率事件的交集，再用两标记均有限，即得 $\Lambda_1=\Lambda_2$ 几乎处处。因此该上限取等恰好对应标记持久的耦合。
+
+为得到一致控制，假设 $0<a\le s_i\le b<\infty$。令 $h=\log L$、$d\mu_u(\lambda)=e^{-u\lambda}d\mu(\lambda)/L(u)$。在每个正的紧 $u$ 区间上，指数支配允许逐项求导，无需原标记矩，并给出 $h''(u)=\operatorname{Var}_{\mu_u}(\Lambda)$。该方差连续且严格为正，因为 $\mu_u$ 与非退化的 $\mu$ 具有相同的零测集。故 $m=\min_{u\in[2a,2b]}h''(u)>0$。对 $h(u)-mu^2/2$ 应用中点凸性不等式，得到
+
+$$
+C\le\exp\!\left[-\frac m2(s_1-s_2)^2\right].
+$$
+
+记 $\delta=1-\rho/r\in[0,1)$，由两个非负亏损项可得
+
+$$
+|s_1-s_2|\le\sqrt{\frac{-2\log(1-\delta)}m},
+\qquad
+\mathbb E\big[(\min(\Lambda_1,M)-\min(\Lambda_2,M))^2\big]
+\le\frac{2e^{2bM}}{a^2}\,\delta.
+$$
+
+第二个界使用 $C-\rho/r\le\delta$、$K\le1$ 与 $s_1s_2\ge a^2$。若两路配准时钟同为 $t>0$，将第一个界除以 $t$ 即控制 $|\kappa_1-\kappa_2|$。当 $s_1=s_2=c$ 时，耦合项正是[已校准等时钟稳定性结果](#ou-rh-mark-persistence-stability)中的 $G(c)/L(2c)$。此处估计还允许未知且不等的增益，并将其上限损失与耦合损失分开。这些界是上述仪器假设下的总体不等式，不要求尾部矩。有限样本结论需要另行指定抽样模型。
+
+两种机制可以产生同一正亏损。固定 $c>0$。持久标记配以 $s_1=c+d$、$s_2=c-d$，在 $0<d<c$ 时读数为 $C(d)<1$，由连续性与严格对数凸性，$d\downarrow0$ 时 $C(d)\to1$。若两延时均为 $c$，以权重 $\theta\in[0,1]$ 采用对角耦合，以权重 $1-\theta$ 采用独立标记，则读数为 $\rho/r=\theta+(1-\theta)L(c)^2/L(2c)$。非退化性给出 $L(c)^2/L(2c)<1$，故对每个充分小的 $d>0$，都能选取混合权重使读数恰好等于 $C(d)$。两种实现中探测幅度均被消去。
+
+延时的紧区间限制不可忽略。当 $s_1=s_2\downarrow0$ 时，由有界收敛，任意固定耦合均有 $\rho/r\to1$，其中包括截断标记均方差为正的独立耦合。对完整绝对 RH 律，最小纵坐标 $\lambda_0$ 的质量为 $p_0>0$，由有界收敛，$u\to\infty$ 时 $e^{\lambda_0u}L(u)\to p_0$。持久标记配以 $s_2=ks_1$，其中固定 $k>0$、$k\ne1$，则 $s_1\to\infty$ 时 $\rho/r\to1$，尽管 $|s_1-s_2|\to\infty$。
 
 这些核还直接连接原书素数平滑。令 $P_v(s)$ 为在 $\pm\log n$ 的双侧素数幂权重的方差 $v$ Gaussian 平滑，按可复合平滑窗口一节的约定去除极点与 gamma 项，得余项 $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$。导入 RH 使频率为实数。由 $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$，Poisson 律的绝对可和性允许对该整体余项积分，得到
 

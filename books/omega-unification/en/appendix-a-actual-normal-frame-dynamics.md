@@ -164,7 +164,55 @@ To prove this, the two positive exponential variables have finite nonzero second
 
 For the rational direct/folded witness, insert $r=1565/1577$ and the common $t=\log(1025/552)>0$. Saturation at this one population reading certifies both $\kappa_D=\kappa_F$ and persistence of the absolute mark across routes. In general it certifies $\kappa_1t_1=\kappa_2t_2$, or relative gain $\kappa_1/\kappa_2=t_2/t_1$; the saturation value alone determines neither the common absolute gain nor the detector amplitudes. The witness transports remain different at saturation because $r<1$. This supplements [the equal scalar clock example in G.2](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) with a normalized cross second moment of positive exponential outputs.
 
-The common nondegenerate marginal is essential to the equivalence. If both marks are the same constant $\lambda_0>0$, then $\rho=r$ for any positive $s_1,s_2$. Allowing different marginals also permits saturation with $s_1\ne s_2$ by setting $\Lambda_2=(s_1/s_2)\Lambda_1$. At $r=0$ the reading is always zero, hence its exclusion. This result concerns exact population readings and supplies no finite-sample or near-saturation error bound. The critical-line input is [the imported RH](lean:D5/S3/Zeros/GRH.riemannHypothesis): it makes the frequencies of the book's full zero occurrence law real; zero counting supplies normalization and nondegeneracy. The equivalence itself applies to any $\mu$ as above. Positive exponential response, fixed detector amplitudes, common marginals and registered transport are separate instrument assumptions, which RH does not imply; the test does not identify zero signs.
+The common nondegenerate marginal is essential to the equivalence. If both marks are the same constant $\lambda_0>0$, then $\rho=r$ for any positive $s_1,s_2$. Allowing different marginals also permits saturation with $s_1\ne s_2$ by setting $\Lambda_2=(s_1/s_2)\Lambda_1$. At $r=0$ the reading is always zero, hence its exclusion. The saturation criterion uses exact population readings. The critical-line input is [the imported RH](lean:D5/S3/Zeros/GRH.riemannHypothesis): it makes the frequencies of the book's full zero occurrence law real; zero counting supplies normalization and nondegeneracy. The equivalence itself applies to any $\mu$ as above. Positive exponential response, fixed detector amplitudes, common marginals and registered transport are separate instrument assumptions, which RH does not imply; the test does not identify zero signs.
+
+`ARGUED` **Sharp ceiling and near-saturation stability.** Retain exactly the preceding population model, with fixed positive gains and amplitudes, registered isometries and arbitrary coupling of the common nondegenerate absolute-mark marginal. For fixed $s_1,s_2>0$ put $K=\sqrt{L(2s_1)L(2s_2)}>0$ and $C=L(s_1+s_2)/K$. Then
+
+$$
+1-\frac{\rho}{r}
+=(1-C)+\frac{L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}{K},
+\qquad
+\max_{\text{couplings of }\mu}\frac{\rho}{r}=C\le1.
+$$
+
+Both summands are nonnegative. Log-convexity of $L$ gives the first. The second is the [unequal-delay directed gap](#ou-rh-mark-persistence-stability), with the following quantitative proof. Write $F(u)=\mathbb P(\Lambda_i\le u)$ and $H(u,v)=\mathbb P(\Lambda_1\le u,\Lambda_2\le v)$. The identity $e^{-sx}=\int_x^\infty s e^{-su}du$ and Tonelli give
+
+$$
+L(s_1+s_2)-\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}
+=\int_0^\infty\!\int_0^\infty
+s_1s_2e^{-s_1u-s_2v}\big[\min(F(u),F(v))-H(u,v)\big]du\,dv.
+$$
+
+The bracket is nonnegative since $H(u,v)\le\min(F(u),F(v))$. For every finite $M>0$, integrating the bracket without its weight over $[0,M]^2$ gives half the expected square of the clipped mark difference. Indeed, put $A_i=(M-\Lambda_i)_+=\int_0^M\mathbf1_{\{\Lambda_i\le u\}}du$. The integral is $\mathbb E A_1^2-\mathbb E A_1A_2=\tfrac12\mathbb E(A_1-A_2)^2$ by equal marginals. Since $A_i=M-\min(\Lambda_i,M)$, it follows that
+
+$$
+C-\frac{\rho}{r}
+\ge\frac{s_1s_2e^{-(s_1+s_2)M}}{2K}
+\mathbb E\big[(\min(\Lambda_1,M)-\min(\Lambda_2,M))^2\big].
+$$
+
+A common mark attains $C$. Conversely, equality $\rho/r=C$ makes the clipped marks equal almost surely for every positive integer $M$. Intersecting these countably many full-probability events and using finiteness of both marks gives $\Lambda_1=\Lambda_2$ almost surely. Thus this ceiling has exactly the persistent couplings as its equality case.
+
+For uniform control assume $0<a\le s_i\le b<\infty$. Let $h=\log L$ and $d\mu_u(\lambda)=e^{-u\lambda}d\mu(\lambda)/L(u)$. Exponential domination on every compact positive $u$-interval justifies differentiation without raw mark moments and gives $h''(u)=\operatorname{Var}_{\mu_u}(\Lambda)$. This variance is continuous and strictly positive because $\mu_u$ and the nondegenerate $\mu$ have the same null sets. Hence $m=\min_{u\in[2a,2b]}h''(u)>0$. Applying the midpoint convexity inequality to $h(u)-mu^2/2$ yields
+
+$$
+C\le\exp\!\left[-\frac m2(s_1-s_2)^2\right].
+$$
+
+With $\delta=1-\rho/r\in[0,1)$, the two nonnegative deficit terms therefore imply
+
+$$
+|s_1-s_2|\le\sqrt{\frac{-2\log(1-\delta)}m},
+\qquad
+\mathbb E\big[(\min(\Lambda_1,M)-\min(\Lambda_2,M))^2\big]
+\le\frac{2e^{2bM}}{a^2}\,\delta.
+$$
+
+The second bound uses $C-\rho/r\le\delta$, $K\le1$ and $s_1s_2\ge a^2$. For equal registered route clocks $t>0$, dividing the first bound by $t$ bounds $|\kappa_1-\kappa_2|$. At $s_1=s_2=c$, the coupling term is $G(c)/L(2c)$ from [the calibrated equal-clock stability result](#ou-rh-mark-persistence-stability). The present estimate also allows unknown unequal gains and separates their ceiling loss from the coupling loss. These are population inequalities under the preceding instrument hypotheses and require no tail moments. A finite-sample conclusion would require a distinct sampling model.
+
+Two different mechanisms can give the same positive deficit. Fix $c>0$. Persistent marks at $s_1=c+d$, $s_2=c-d$ have reading $C(d)<1$ for $0<d<c$, with $C(d)\to1$ as $d\downarrow0$ by continuity and strict log-convexity. At matched delays $c$, a mixture with weight $\theta\in[0,1]$ on the diagonal coupling and weight $1-\theta$ on independent marks has reading $\rho/r=\theta+(1-\theta)L(c)^2/L(2c)$. Nondegeneracy gives $L(c)^2/L(2c)<1$, so every sufficiently small $d>0$ admits a mixture with exactly the same reading $C(d)$. The detector amplitudes cancel in both realizations.
+
+The compact delay range matters. As $s_1=s_2\downarrow0$, bounded convergence gives $\rho/r\to1$ for every fixed coupling, including independent marks with positive clipped mismatch. For the full absolute RH law, the smallest ordinate $\lambda_0$ has mass $p_0>0$, and bounded convergence gives $e^{\lambda_0u}L(u)\to p_0$ as $u\to\infty$. Persistent marks with $s_2=ks_1$ for fixed $k>0$, $k\ne1$, then satisfy $\rho/r\to1$ as $s_1\to\infty$ despite $|s_1-s_2|\to\infty$.
 
 These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
 
