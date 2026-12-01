@@ -437,6 +437,29 @@ An angular leg with scaled angular length tending to $w$ and latitude tending to
 
 The normal angles of the three-leg route are all $\epsilon+O(\epsilon^2)$. The full product clock is $3\epsilon^2/2+O(\epsilon^3)$ and is smoothly increasing for small positive $\epsilon$. Impose the Cayley overlap at any sufficiently large positive RH ordinate. The determinant formula for the normal transverse readout gives the leading coefficient $1/(24\sqrt3)$ on the $\gamma^{-2}$ scale. The normalized product bound by arithmetic and geometric means applies to the leading normal readout of every vanishing-angle family. The construction therefore reaches the sharp leading value for this readout over families converging to the singular tips.
 
+### The same tip designs have distinct actual transport readings {#ou-body-intrinsic-tip-actual-readout}
+
+`ARGUED` The exact equal-time construction above has two choices of once-joined route, corresponding to the two angular corner locations for a given final angular length. Use the endpoint normal displacement as the common oriented transverse axis, registered in the actual tangent space at $A$. The leading coefficients of the signed actual separation on the two choices are
+$$
+C_{\pm}=\frac{1/2\ \pm\ (6\sqrt{14}/25)((5/16)\log 5-3/4)}{12\sqrt3}.
+$$
+They are approximately $0.01338245$ and $0.03473007$. Both choices have normal-sphere short-arc separation with leading coefficient $1/(24\sqrt3)$. The two exact lengths, normal endpoint clock and constant-speed travel times agree on each pair.
+
+The actual tangent space at a regular body point is the orthogonal complement of its Gauss normal in the ambient four-space. The tangent space of the normal sphere at that normal is the same subspace. Both Levi–Civita connections project the ambient derivative to this space. Consequently actual transport is round normal transport along the Gauss image of the actual geodesic. Its normal image has the angular velocity weighted by $T^{-2}$ in the scaled limit. The short normal geodesic between the same vertices instead has affine scaled latitude and affine angular position. [Actual connection as ambient tangential projection](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+In the Euclidean limiting normal coordinates $(T,y)$, an edge with limiting latitude change from $a$ to $b$ and angular displacement $p$ has mixed area determined by $\int T\,dy$. The actual limit gives $\mu(a,b)p$ with
+$$
+\mu(a,b)=\frac{\int_0^1[a+(b-a)t]^{-1}dt}{\int_0^1[a+(b-a)t]^{-2}dt}
+        =\frac{ab}{b-a}\log(b/a).
+$$
+The straight normal chord gives $(a+b)p/2$. For a closed scaled polygon its oriented area vector is one half the integral of the cross product of position and differential. Hence replacing a straight chord by this weighted curve adds the mixed area vector $(0,-p_2,p_1)(\mu(a,b)-(a+b)/2)$. The angular path is along its angular chord, so the angular area is unchanged. Curvature of the unit normal sphere identifies this area with the leading antisymmetric holonomy vector multiplied by $\epsilon^2$.
+
+For the twice-joined route above the two angular legs stay at constant limiting latitude, and the meridian leg has $p=0$. Its leading area is therefore the straight polygon area. Orient so the displacement $d=(1,-1,1)$ dotted with that area is $1/2$. The once-joined triangle made of straight chords has zero dot product with $d$. Its actual first leg changes latitude from $1/4$ to $5/4$ and has $p=(-1,1)-q$, where $q$ is the final angular leg. Its second leg has constant limiting latitude. The actual return chord is common to the two loops and its contribution cancels. Thus the dot product of the actual difference with $d$ is
+$$
+\frac12+\bigl((5/16)\log 5-3/4\bigr)(q_1+q_2).
+$$
+The length match gives $|q|\to6/5$, and the right-join relation gives $(-1,1)\cdot q=|q|^2$. Therefore $q_1+q_2\to\pm6\sqrt{14}/25$. The analyzer divides by $\|d\|=\sqrt3$ and the Cayley clock gives $\epsilon^2\sim\gamma^{-2}/12$, yielding the two coefficients. For each sign the exact length match can be chosen smoothly, since the first nonvanishing divided length difference has nonzero derivative in the final angular leg length. The remainder is $O(\gamma^{-3})$ in each calibrated actual separation.
+
 ## Rational normal transport and the accrued geometric diffusion clock {#ou-actual-normal-frame-diffusion}
 
 `MODEL` Use the regular body band $[-L,L]\times S^{d-1}$ with $0<L<\pi/(4\sqrt2)$ and actual boundary dimension $d=2,3$. Its metric is $du^2+f(u)^2g_S$, where $f=(\sqrt2\cos(\sqrt2u)-1)/2$. Write $m=d-1$, $p(u)=f(u)^m$. In dimension three an oriented frame is an ambient $F\in SO(4)$ with $F e_0=N(u,v)$, so the other columns form an oriented tangent frame. The normal is $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$ and the covariance law of the exact normal rotor is $C(SP,SN)=SC(P,N)S^T$ under $S=\operatorname{diag}(-1,1,1,1)$.
