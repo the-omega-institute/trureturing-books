@@ -371,6 +371,21 @@ r=\frac{u^2+y^2}{2u},\qquad s=\frac{t^2+y^2}{2t}.
 $$
 These coordinates map the upper half-disk onto $0<r,s<R,\ r+s>R$, with inverse $u=2R(R-s)/(2R-r-s),\ y=\sqrt{2ru-u^2}$. Put $J=|\partial(r,s)/\partial(x,y)|$. Arclength along a curve of fixed $r$ is $|\nabla r|\,ds/J$, and along fixed $s$ the letters interchange. Since $|\nabla r|=r/u,\ |\nabla s|=s/t$ and $u(R-r)=t(R-s)$, the two elements are $r(R-r)w\,ds$ and $s(R-s)w\,dr$, with $w=1/[Ju(R-r)]>0$. Choose a smooth function $\psi$ compactly supported inside the coordinate triangle and set $h=(\partial_r\partial_s\psi)/w$, extended by zero outside the upper half-disk. The integral of $h$ along either family vanishes by integration of a compactly supported derivative. Disjoint support rectangles give arbitrarily many independent perturbations. For sufficiently small $|\epsilon|$, the positive clock $1+\epsilon h$ gives exactly the same times as the constant clock $1$ on both outer arcs and on every individual arm.
 
+<a id="mirror-s-arc-translated-orthogonal-response"></a>
+
+**Which clock-field readings improve when the translated apparatus is also turned through a right angle?** `ARGUED` For the equal split of the [translation experiment](#mirror-s-arc-translated-clock-field), let $\mu$ be the signed timing measure for the horizontal orientation. At wave vector $(k,0)$ its Fourier multiplier is
+$$
+\widehat\mu(k,0)=\pi R[J_0(Rk)-\cos(Rk/2)J_0(Rk/2)]
+=-\pi R^3 k^2/16+O(R^5 k^4).
+$$
+Here $J_0(s)=\pi^{-1}\int_0^\pi\cos(s\cos t)\,dt$. The outer arc gives the first term, and the inner centers at $\pm R/2$ produce the cosine factor. A long-wave rate variation along the diameter has only a quadratic response. Rotating the apparatus by $\pi/2$ gives a linear response to the same wave direction because the original first height moment is $2R^2$.
+
+Write $\mu_\perp$ for the rotated timing measure. At any wave vector $\xi$ the two first-order terms form a vector of norm $2R^2|\xi|$. Each component has remainder at most $\pi R^3|\xi|^2$, since $|e^{-it}-1+it|\le t^2/2$, the measure has total variation at most $2\pi R$ and its support lies inside radius $R$. If the rate perturbation has spectral support in $k_{\min}\le|\xi|\le1/(\sqrt2\pi R)$ for some $k_{\min}>0$, Plancherel's identity gives
+$$
+R^2 k_{\min}\|q\|_2\le \left(\|M q\|_2^2+\|M_\perp q\|_2^2\right)^{1/2}.
+$$
+In this specified band the two planar scans control reconstruction error in every direction. Both difference measurements still annihilate an uncalibrated constant background.
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
