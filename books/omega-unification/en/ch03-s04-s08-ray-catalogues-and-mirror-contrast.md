@@ -534,6 +534,18 @@ $$
 $$
 The left side is the operator norm of a self-adjoint difference. In the two-branch decomposition its diagonal blocks vanish. Its upper-right block is $C=(1-d)PEF$ and its lower-left block is $C^*$. Squaring gives diagonal blocks $CC^*$ and $C^*C$, yielding the stated norm. For $d=0$, ignoring the record updates the system state by $\rho\mapsto P\rho P+F\rho F$. Thus for $d\ne1$ the readings agree on every input exactly when $PE=EP$. In the example $\|PEF\|_{\rm op}=12/25$. With $b=-a$ the marker states occupy the same ray. The coupling introduces a relative minus sign. Scanning the input phase retains the original fringe visibility $24/25$, and the maximum change in click probability at a fixed setting is also $24/25$. The criterion tests a specified marker coupling and endpoint detector. Applying it to the first eligible Ω-FRACTRAN gate requires a physical coupling between the gate and its marker. [Lüders on the state change in a measurement](https://arxiv.org/abs/quant-ph/0403007)
 
+<a id="mirror-s-arc-fractran-click-memory"></a>
+
+**A divisibility rule can reproduce a click rate. What correlations would two clicks reveal?** `MODEL` Take the rational unit vector $(3/5,4/5)$ and prescribe its first squared coordinate $9/25$ as the click rate. A scalar controller adds $9$ to its residue each tick. On reaching $25$ it subtracts $25$ and records a click. Any block of $25$ ticks contains nine clicks, whatever the initial residue. A click leaves a residue of at most $8$, which reaches at most $17$ on the next tick, so adjacent ticks never both click.
+
+`ARGUED` Take a reduced fraction $p=m/q$ with $0<m<q$. Assign distinct primes $s_j$ to the residues $j=0,\ldots,q-1$ and another prime $o$ to the click count. Start with $N=s_j$. Include one scalar FRACTRAN fraction per residue,
+$$
+f_j=\frac{o^{b_j}s_{(j+m)\bmod q}}{s_j},\qquad b_j=\left\lfloor\frac{j+m}{q}\right\rfloor .
+$$
+Exactly one fraction, $f_j$, is eligible on the integer $o^c s_j$, since the state prime in its numerator differs from the denominator. Each crossing of a multiple of $q$ writes one factor of $o$. After $n$ ticks its exponent is $C_n=\lfloor(j+nm)/q\rfloor$, giving $|C_n-np|<1$. If the initial residue is uniform, the click probability at every tick is $p$. Bits $q$ ticks apart agree identically, so their joint click probability is $p$. Independent preparations give $p^2$. At $9/25$ the difference is $144/625$. [Conway's definition of a fraction program](https://doi.org/10.1007/978-1-4612-4808-8_2)
+
+A deterministic finite controller emitting one bit per tick, with a write-only count that never feeds back, eventually follows a cycle of length $L$ on each infinite run. If that run has limiting frequency $m/q$, its integer number of clicks per cycle is $Lm/q$, so $q$ divides $L$. The residue construction attains this lower bound with $q$ control states. It supplies a reproducible classical record for comparisons between paths. An implementation with the 64 fixed bilateral rotors of §38.18 would require a decomposition of these fractions into those gates.
+
 <a id="mirror-s-arc-translated-clock-field"></a>
 
 **Can translations of one arc pair identify a spatial clock field with the split, radius and orientation fixed?** `MODEL` In the [fixed-endpoint clock experiment](#mirror-s-arc-fixed-clock-field), take radius $R>0$, split $p=1/2$, an upper outer semicircle, an upper left S-arm and a lower right S-arm. Translate the apparatus to all centers $a$ in the plane at the same reference arc speed $v$. Write the rate as a constant background $L_0$ plus a perturbation $q\in L^2(\mathbb R^2)$. Let $\mu$ be outer arclength measure minus S-arclength measure. Multiplying the clock difference by $v$ gives
