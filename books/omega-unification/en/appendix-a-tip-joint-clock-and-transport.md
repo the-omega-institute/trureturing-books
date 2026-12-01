@@ -848,3 +848,51 @@ $$
 The error is relative to the displayed sizes. This follows by dividing the vector remainder by $\sqrt{1/16+\lambda^2}$ and using that the relative rotation tends to the identity. Since its skew norm is $|\sin\vartheta(R)|$, the trace deficit is asymptotic to its squared skew norm. Thus every such shrinking weak-branch family has a full transport gap with $\liminf\|V\|/\epsilon^3\ge1/4$. This coefficient is attained by any $a=o(\epsilon/\log(1/\epsilon))$, for instance $a=\epsilon^3$. A family reaches the coefficient only if $\lambda\to0$. At the exact axial zero $\lambda\to1/4$, so its full transport is larger by a factor $\sqrt2$ than this sharp lower scale. In the same limit the scalar trace deficit is twice the sharp lower coefficient $1/16$ on the $\epsilon^6$ scale.
 
 Together with the separation on the positive-latitude and strong-corner portions of this family, this gives the infimum of the full transport gap, to leading order, over the two angular-last branches for each sufficiently small $\epsilon$. It is $(1/4+o(1))\epsilon^3$. Indeed a sequence whose gap is at most of cubic order must lie in the shrinking weak-corner regime. The sharp cubic coefficient follows there from the joint estimate above. The routes retain exact right joins, exact common actual travel time at a single common speed, and the common exact endpoint clock throughout the family.
+
+## The cubic obstruction survives unequal normal leg angles {#ou-body-intrinsic-tip-unequal-angles}
+
+Prescribe the three normal angles as $\epsilon X,\epsilon M,\epsilon Y$, with $X,M,Y>0$ in a fixed compact set of positive triples. The middle leg is meridional to leading order. The once-joined route has its angular leg last. Calibrate the endpoint normal overlap by $\cos(\epsilon X)\cos(\epsilon M)\cos(\epsilon Y)=\gamma/\sqrt{\gamma^2+1/4}$ at a sufficiently large positive RH ordinate. For the weak corner and $a,\epsilon\downarrow0$, set $\lambda=a\log(1/a)/\epsilon$. The relative transport vector satisfies
+$$
+\epsilon^{-3}V=(-MXY/4,0,X\lambda)
++O\bigl(\lambda/\log(1/a)+a\log(1/a)+\epsilon\bigr).
+$$
+The error bound is uniform for the chosen triples. In particular the normalized full transport never vanishes in this shrinking regime.
+
+The shooting systems extend from equal prescribed angles to these triples. At zero scale the variables for the two actual joins are the scaled radial shifts of the outer endpoints. Their nonzero derivatives follow from the short-leg radial equation and the positive angular lengths. For the three angle conditions the limiting derivatives in the chord lengths are $2X,2M,2Y$. The two normal joins determine the two middle-leg angular components, with nonzero derivatives of magnitudes $X,Y$. Subtracting these two constraints from the product clock defect leaves the remaining outer-leg angular inner product, with derivative of magnitude $X$. This gives an invertible limiting Jacobian. For the short route, first solve its actual right join by radial adjustment. The normal right join and equal length give the two angular coordinates of the high corner. As $a\downarrow0$, its last chord has length $Y$, whereas the available endpoint angular chord has length $\sqrt{X^2+Y^2}$. The two roots remain transverse. This gives the exact routes with their intrinsic length match, exact orthogonal joins in both metrics, and the common endpoint clock. The same changed variables in the spanning-leg integrals give uniform scale derivatives on the stated compact sets.
+
+Use the lower endpoint of the middle leg as origin of the scaled angular coordinates, and write $b=a+M$. At $a=0$, the zeroth-order vertices are $A=(0,X,0)$, $B=(0,0,0)$, $C=(M,0,0)$ and $D=(M,0,Y)$. In the normal logarithm chart the added quadratic term is $Q(T,y,z)=(-(y^2+z^2)/2,Ty,Tz)$. The lower prescribed angle sets the first-order change of $A$ to zero. The middle prescribed angle kills the first radial correction of $C$. The normal joins then set the first angular corrections of $C$ to $(MX/2,MY/2)$, by matching the radial cross terms of $Q$ against the components along the two outer chords. The upper prescribed angle and endpoint overlap give the first angular corrections of $D$ as $(MX/2,-MY/2)$.
+
+The weak high corner tends to $C$. Its upper short leg and the long route's upper short leg have the same leading angular length, $Y$, and zero initial radial velocity at $a=0$ to leading order. Their radial endpoint corrections from the radial geodesic equation agree through the order needed for the cubic length comparison. The spanning-leg excess lengths and the lower short-leg length vanish in the limiting divided comparison. Thus equality of the two upper angular lengths through first order fixes the first $z$ correction of the weak corner to $MY/2$. Its normal right join fixes the first $y$ correction to $MX/2$. The high corners therefore agree through first order in this comparison. In the broken-path limit of the spanning legs, the signed area difference at order $\epsilon$ in the scaled chart is the lower-plane triangle with angular vertices $(X,0)$, $(0,0)$ and $\epsilon(MX/2,MY/2)$. Its area vector divided by $\epsilon$ is $(-MXY/4,0,0)$. The quadratic logarithm correction agrees on the limiting coincident paths, so it contributes no further first-order difference.
+
+At fixed small $a$, the forward spanning chord in the weak route is $(-X,0)+O(a)$. Its latitude mean is $(ab/M)\log(b/a)$. Reversing it in the comparison adds $(0,0,X)a\log(1/a)+O(a)$ to the zero-scale area. The other changes of the broken polygon are $O(a)$, since the weak corner is transverse at $a=0$. The componentwise uniform transport estimates give an $O(a\log(1/a))$ error in its cubic coefficient and an $O(\epsilon^4)$ transport remainder. Combining the two terms proves the vector expansion.
+
+The limiting endpoint axis is $(M,-X,Y)/\sqrt{X^2+M^2+Y^2}$. Its weak signed readout changes sign at $\lambda=M^2/4$ in the limit. Bracketing and continuity give exact axial zeros with $\lambda\to M^2/4$ and a nonzero full transport at each such zero for sufficiently small scale. The sharp shrinking-regime full-vector coefficient on the $\gamma^{-3}$ scale is
+$$
+\frac{MXY}{32(X^2+M^2+Y^2)^{3/2}}.
+$$
+Indeed the least limiting norm on the $\epsilon^3$ scale is $MXY/4$, reached as $\lambda\to0$, and the product calibration gives $\epsilon\gamma\to1/(2\sqrt{X^2+M^2+Y^2})$. By the arithmetic and geometric mean inequality, equal angles uniquely maximize this coefficient up to common scaling of the triple.
+
+## Equal scalar reports can conceal different leg proportions {#ou-body-intrinsic-tip-shape-ambiguity}
+
+Normalize the prescribed normal-angle proportions by $X^2+M^2+Y^2=1$ and write $m=M$, $u=X^2$. Fix
+$$
+0<m<1/\sqrt2,\qquad m^2<u<1-m^2,\qquad u\ne1/2.
+$$
+For every sufficiently large positive RH ordinate, two sets of leg proportions can be chosen near the limiting pairs $(m,u)$ and $(m,1-u)$. They give exactly the same endpoint normal overlap and actual arclength, zero endpoint-axis report in both experiments, and exactly the same ordinary trace of the relative rotation. Their short and long routes within each experiment have the same actual elapsed and proper times at any common constant subluminal speed. Use the same oriented register for both experiments. Their full transport vectors differ at order $\gamma^{-3}$.
+
+To see this, vary $m,u,\lambda$ near either of the two limiting profiles. Here $Y=\sqrt{1-m^2-u}$ and $a$ is the unique small positive solution of $a\log(1/a)=\lambda\epsilon$. The product overlap equation chooses $\epsilon$ continuously at each profile and gives $2\epsilon\gamma\to1$ uniformly. The joins and length match near the weak corner are continuous in these parameters. Let $\ell$ be the common route length, $\chi$ the signed endpoint-axis report, and $R$ the relative rotation. Normalize these three reports as follows.
+$$
+F_\gamma(m,u,\lambda)
+=\left(2\gamma\ell/h,\ \epsilon^{-3}\chi,\ 1024\gamma^6(3-\operatorname{tr}R)\right).
+$$
+On a compact neighborhood of either profile this map converges uniformly to
+$$
+F_0(m,u,\lambda)=
+\left(m,\ \sqrt{u(1-m^2-u)}(\lambda-m^2/4),\
+m^2u(1-m^2-u)+16u\lambda^2\right).
+$$
+The length has leading term $hM\epsilon$. The transport vector expansion supplies the axial projection and the squared norm needed for the trace. The projection uses the endpoint axis $(M,-X,Y)$ with unit norm in this normalization. With the common return each loop rotation differs from identity by $O(\epsilon^2)$. Their paired antisymmetric reading and the axis projection of the relative rotation therefore differ by $O(\epsilon^4)$.
+
+On the plane where the limiting axial observation is zero, one has $\lambda=m^2/4$, and the third observation becomes $m^2u(1-u)$. Thus both profiles yield the same target $y_0=(m,0,m^2u(1-u))$. Each is a regular preimage. The first observation fixes $m$, the second has a nonzero $\lambda$ derivative, and along their common constraint the third has derivative $m^2(1-2u)$ with respect to $u$. For either preimage, invert $F_0$ on a neighborhood of a small closed ball around $y_0$. There the map $g_\gamma=F_\gamma\circ F_0^{-1}$ is uniformly close to the identity. For large $\gamma$, the continuous map $y\mapsto y_0+y-g_\gamma(y)$ sends the ball into itself. Brouwer's fixed-point theorem gives a point with $g_\gamma(y)=y_0$. Taking disjoint neighborhoods of the two preimages gives the exact pair of profiles, with limits identified by uniform convergence and the local inverse. At either profile the third registered coordinate of $V$, multiplied by $\gamma^3$, tends to $m^2\sqrt{u}/32$ with its own limiting $u$. These two values differ.
+
+The limiting projection also gives its local precision loss. With $m$ known and the correct side of $u=1/2$ specified, the normalized limiting trace determines $u$ through $u(1-u)$. This inverse has linear sensitivity to observation error on closed subintervals away from $1/2$. The optimal uniform error order on an admissible interval adjoining $1/2$ is the square root of the observation error, because $1/4-u(1-u)=(u-1/2)^2$. The signed full-vector coordinate avoids this quadratic loss locally.
