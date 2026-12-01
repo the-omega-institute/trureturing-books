@@ -545,7 +545,7 @@ $$
 
 <a id="ou-fiber-timed-native-corner-probe"></a>[途中一次霍普夫读数可分辨的快门误差](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe)。
 
-<a id="ou-four-projective-continuation-readings"></a>[用四项标量读数辨认门作用](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)。
+<a id="ou-four-projective-continuation-readings"></a>[用四项标量读数辨认门作用](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
 
 ## 三个原生直角回路的相位怎样确定同一根 Hopf 轴？ {#ou-fiber-three-scale-corner-axis}
 
