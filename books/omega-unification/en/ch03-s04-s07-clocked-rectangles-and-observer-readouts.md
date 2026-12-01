@@ -56,6 +56,27 @@ On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh
 
 Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
 
+**Moving the window centers to cancel the leading zero-cutoff bias (written argument, `ARGUED`).** If both neighboring prime-power addresses $\log8=a$ and $\log9=b$ are accessible, the frequency windows can move with the height cutoff. Put $B=b-a$ and take $m=2,4$. The profiles are $F_2(z)=1-|z|$ for $|z|\le1$, $F_4(z)=1-6z^2+6|z|^3$ for $|z|\le1/2$, and $F_4(z)=2(1-|z|)^3$ for $1/2\le|z|\le1$, vanishing outside their support. They are the densities of averages of $m$ independent uniform variables on $[-1,1]$, divided by their peak values $p_m(0)$, with $p_2(0)=1,\ p_4(0)=4/3$. Their real even zero tests are $h_{m,c}(t)=B\operatorname{sinc}^m(Bt/m)\cos(ct)/(\pi p_m(0))$, with $\operatorname{sinc}(x)=\sin(x)/x$ extended continuously at zero. In the angular-frequency convention the Fourier transform is $F_m((u-c)/B)+F_m((u+c)/B)$.
+
+Retain classical RH and a right-closed height cutoff, counting multiplicities. Write $\mathcal B(u)=2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$. The same explicit formula gives the background-calibrated reading
+
+$$
+Y_{m,H}(c)=\int F_m((u-c)/B)\mathcal B(u)\,du
+-\frac{2B}{p_m(0)}\sum_{0<\gamma\le H}\operatorname{sinc}^m(B\gamma/m)\cos(c\gamma).
+$$
+
+Take centers $c_L=a+k/H,\ c_R=b-k/H$ with $z=k/(BH)\in[0,1/4]$. The positive frequency support contains just the prime powers $8,9$, since its exponential range lies in $[64/9,81/8]$. The full-spectrum reading vector is $M_mw$, where $w=(\log2/\sqrt8,\log3/3)^{\mathsf T}$, both diagonal entries of the matrix are $F_m(z)$ and both off-diagonal entries are $F_m(1-z)$. The symmetric and antisymmetric components are scaled by the sum and difference of the two coefficients. The inverse maximum norm is $G_m=[F_m(z)-F_m(1-z)]^{-1}$, bounded by $2$ and $16/11$ for the two kernels, respectively, and tending to one as $H\to\infty$. Retaining the address labels recovers both masses. Erasing the labels recovers their class under interchange.
+
+Use Landau's fixed-frequency formula $S_u(t)=\sum_{0<\gamma\le t}e^{iu\gamma}=-t\Lambda(e^u)e^{-u/2}/(2\pi)+R_u(t)$, with $R_u(t)=O_u(\log(2t))$ for $u>0$, and apply partial summation with $f(t)=t^{-m}e^{i\kappa t/H}$. Since $|f'|\le mt^{-m-1}+|\kappa|t^{-m}/H$, the remainder $-f(H)R_u(H)-\int_H^\infty f'R_u\,dt=O(H^{-m}\log H)$ is uniform for bounded $\kappa$. The leading term is $-\Lambda(e^u)e^{-u/2}H^{1-m}\int_1^\infty v^{-m}e^{i\kappa v}\,dv/(2\pi)$. [Fixed-frequency formula, Gonek equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+Expand $\sin^m v$ as $\sum_j q_j e^{2ijv}$, where $q_j=(-1)^j2^{-m}\binom{m}{m/2+j}$ and $-m/2\le j\le m/2$. The left window uses fixed frequencies $a+2jB/m$ and the right window uses $b+2jB/m$, with modulation $\kappa=k,-k$, respectively. Only the central frequency and the endpoint toward the other address contribute linear terms. Let $Q_m$ have diagonal entries $q_0$ and off-diagonal entries $q_{m/2}$, and put $\Phi_m(k)=\int_1^\infty v^{-m}\cos(kv)\,dv$. Taking the largest remainder constant of the finitely many fixed frequencies gives the vector difference
+
+$$
+Y_{m,H}-M_mw=-\frac{m^m H^{1-m}}{\pi p_m(0)B^{m-1}}\,\Phi_m(k)Q_mw+O(H^{-m}\log H).
+$$
+
+At fixed centers $k=0$, $\Phi_m(0)=1/(m-1)$ and the eigenvalues of $Q_m$ are $(1/4,3/4)$ and $(7/16,5/16)$, respectively. The maximum coordinate truncation bias for the actual two masses is thus $\Theta(H^{1-m})$. Integration by parts gives $\Phi_2(k)=\cos k-k(\pi/2-\operatorname{Si}(k))$ and $\Phi_4(k)=\cos k/3-k\sin k/6-k^2\Phi_2(k)/6$, with $\operatorname{Si}(k)=\int_0^k\sin v\,dv/v$. Alternating Taylor remainder bounds verify a sign change of $\Phi_2$ in $(0.87547510432583495,0.87547510432583500)$ and of $\Phi_4$ in $(1.14562955559984078,1.14562955559984082)$. Choose an exact root $k_m$ in the corresponding interval for each kernel. The leading truncation bias cancels in both windows, giving reconstruction biases of $O(H^{-2}\log H)$ and $O(H^{-4}\log H)$, respectively. Using approximate roots $k'_H$ for the displacements $k'_H/H$ preserves these bounds when $|k'_H-k_m|=O(\log H/H)$, since $\Phi'_m$ is bounded near the root. When the actual centers are used in the inverse, additional reading errors bounded by $\eta$ contribute at most $G_m\eta$ to the maximum-norm error. The asymptotic constants depend on the fixed bandwidth and frequencies. Accurate window calibration and the realization of the two arithmetic readings through geometric lags belong to the instrument model.
+
 `ARGUED` Could a continuous scan of the entire window tolerate more noise? Translate the suspected position $\log m$ to $0$ and scan $[-a,b]$ with $a,b>0$. Assume the analytic background on the window is known and treat the two homogeneous coefficients left by data outside the window as free. Compare an empty window with a single known slope jump $J=(\eta/Z)\Lambda(m)/\sqrt m>0$ at $0$. The smallest uniform distance between the two classes of local curves is
 
 $$
