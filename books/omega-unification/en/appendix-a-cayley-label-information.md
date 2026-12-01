@@ -41,3 +41,45 @@ $$
 Each unit of mass transferred from the inner pair $\{\pm B\}$ to the outer pair $\{\pm A\}$ lowers the direct cosine by $G$ and must travel angular distance at least $D$. The mean direct cosine under either actual marginal is therefore at least $S_0-Ge$. For each pair of half-angles, $\cos(X+Y)-[\cos(2X)+\cos(2Y)]/2=\cos(X+Y)[1-\cos(X-Y)]$. This is zero on a match. For distinct labels the four possible costs are $1-\cos(2A)$, $1-\cos(2B)$, $K$ for inner and outer angles of the same sign, and $\cos D[1-\cos(A+B)]$ for inner and outer angles of opposite signs. The first two pairs have $0<D<2B$ and $2A<\pi/2$, making $K$ the smallest cost. Averaging over the joint law gives the bound.
 
 The bound is attainable in the following range. In both marginals move mass $e/2$ from $+B$ to $+A$ and from $-B$ to $-A$. The new weights are $(p+e/2,p+e/2,q-e/2,q-e/2)$. Start with perfectly matched labels. From each of the four diagonal cells move $d/4$ to the same row's cell pairing inner and outer angles of matching sign. For $0\le d\le4\min(p+e/2,q-e/2)$ this preserves both marginals and gives $\Delta_0=Kd-Ge$. For example, at total variation tolerance $0.1\%$, take $e=0.001$ and $d=Ge/K$. The nominal cosine gap vanishes exactly with about $2.0453\%$ of labels mismatched. This is also the largest mismatch possible at zero gap and this tolerance. The transport distance of each marginal in the construction is $eD\approx0.0000115791$ radians. The calculation assumes the four half-angle positions are known and calibration error affects their probabilities.
+
+### Which label came first? {#ou-cayley-ordered-gain}
+
+`ARGUED` At equal gain, exchanging $X,Y$ preserves the sum. Even both marginals and the full distribution of the sum can conceal dependence. Start with the independent joint table and choose three distinct labels. Add a small positive mass to each of the three cells on a directed cycle and subtract the same mass from each reverse cell. Every row sum, column sum and unordered pair total stays fixed, yet the joint table now differs from the independent one. This construction applies to the four labels above, all of positive probability.
+
+`MODEL` If the second stage admits a separately adjustable phase gain, read $X+tY$ with $0\le t\le1$. This requires an additional calibration. For the four principal half-angles $X,Y\in\{-A,-B,B,A\}$ of the first two pairs of zeros, put $D=A-B$. Gain $t=1/2$ gives all $16$ distinct ordered readings. Their smallest gap is exactly $D/2$, the greatest attainable over the allowed gains. An absolute angular error strictly below $D/4\approx0.00289476$ radians per record therefore permits decoding both successive labels. Repeated trials can then estimate the entire joint probability table.
+
+`ARGUED` Fixing $X$ and taking $Y=A,B$ bounds the smallest gap by $tD$. Exchanging $(A,B)$ with $(B,A)$ also bounds it by $(1-t)D$. The smaller upper bound reaches $D/2$ only at $t=1/2$. To see attainment, order the readings of $2X+Y$ by their coefficients. They form four groups with base terms $-3B,-B,B,3B$. The respective multiples of $D$ added in each group are $\{-3,-2,-1,0\}$, $\{-2,-1,0,1\}$, $\{-1,0,1,2\}$ and $\{0,1,2,3\}$. Within a group the spacing is $D$. Between successive groups it is $2B-2D$. The first two half-angles satisfy $2B>3D$, so division by $2$ gives the claimed gap. At the midpoint of two nearest readings, either label pair incurs exactly $D/4$ error.
+
+`ARGUED` Which labels fit a record when the gain itself has calibration error? Suppose the nominal gain is $t$ and the actual value can lie anywhere in $[t-\kappa,t+\kappa]\subset[0,1]$, with that value absent from the record. Each ordered label $(X,Y)$ gives an interval centered at $X+tY$ with half-width $\kappa|Y|+\epsilon$, where $\epsilon$ bounds the absolute angular readout error. For the first two conjugate pairs, a nominal gain guaranteeing recovery of every ordered label exists precisely when
+
+$$
+2\epsilon+(A+B)\kappa<D/2 .
+$$
+
+Choosing $t=1/2$ attains this bound. For an absolute gain error at most $0.01$, the angular error must stay strictly below about $0.00259907$ radians. Even at zero angular error, a gain uncertainty reaching approximately $0.09789658$ permits a common record.
+
+Hold the first label fixed and compare second labels $A,B$. Their centers are $tD$ apart and the interval half-widths sum to $(A+B)\kappa+2\epsilon$. Exchanging $(A,B)$ and $(B,A)$ gives the same sum of half-widths with center separation $(1-t)D$. This proves necessity. For sufficiency take $t=1/2$. In the groups above, every pair of centers separated by $D/2$ has second labels of respective magnitudes $A$ and $B$. All other pairs are at least $D$ apart, since the first two pairs of zeros satisfy $B>2D$. Their combined half-width is at most $2A\kappa+2\epsilon$, which is strictly below $D$ using $\kappa\le1/2$ and $A-B=D$. At equality in the threshold, two nearest closed intervals touch, and their two ordered label pairs fit the same reading.
+
+### Can a single gain distinguish all zero ordinates? {#ou-cayley-full-spectrum-gain}
+
+`ARGUED` Let $S$ contain the signed principal half-angles $\pm\arctan(1/(2\gamma))$ for all distinct positive zero ordinates $\gamma$, together with their unique accumulation point $0$. Including $0$ allows comparison with the limiting readings of arbitrarily high zeros. For $0<t<1$, the exact real reading $X+tY$ distinguishes every ordered pair in $S^2$ except at the following gains:
+
+$$
+\left\{\frac{x'-x}{y-y'}: x,x',y,y'\in S,\ y\ne y'\right\}\cap(0,1).
+$$
+
+The set is countable because equality of two distinct readings forces the indicated ratio. It is also dense. For positive half-angles $u,v$ set $t=u/v$. Both $(u,-v)$ and $(-u,v)$ then give $0$. For any target gain $t_0\in(0,1)$, choose zeros near heights $T$ and $T/t_0$ tending to infinity, with the ratio of each chosen ordinate to its target height tending to $1$. The Riemann–von Mangoldt counting asymptotic permits these choices. For every fixed $\delta>0$ there is a zero between $T$ and $(1+\delta)T$ for all sufficiently large $T$. Since $\arctan(1/(2\gamma))\sim1/(2\gamma)$, the ratio of the smaller to the larger half-angle approaches $t_0$. Every gain interval of positive width thus contains a gain with an actual collision.
+
+Fix an exact gain outside this exceptional set. The reading of any specified ordered pair of nonzero half-angles has positive distance from all competing readings. The pair is isolated in the compact set $S^2$. Removing it leaves a compact set, whose image under the continuous injective reading map is compact and excludes the target reading. For finitely many specified pairs of nonzero labels one can take the minimum of their individual gaps. Across the full spectrum that margin falls to zero. Fix $X$ and take two distinct values of $Y$ simultaneously tending to zero. The labels here identify distinct signed ordinates. Multiplicity at the same ordinate is included in its weight.
+
+`ARGUED` Which explicit gain keeps the ordered readings of the first two conjugate pairs distinguishable in the full spectrum? In the half-angle calibration above put $a_n=\arctan(1/(2\gamma_n))$, numbering positive ordinates in increasing order and assigning signed labels $\pm a_n$. Write $a=a_1,\ b=a_2,\ d=b-a_3$. For $0.060\le g\le0.061$ the least angular distance from any of the $16$ targets $X+gY$, with $X,Y\in\{\pm a,\pm b\}$, to a different ordered label pair anywhere in the spectrum is
+
+$$
+D(g)=\min\{gd,\ d-g(a+b)\}.
+$$
+
+All phase differences have magnitude below $\pi$. With the first label fixed, the smallest second-slot gap occurs between $b,a_3$. If the first label changes, simultaneous sign reversal lets us take its target value positive. Apart from $b\to a_3$, the first slot changes by at least $\min(a-b,b-a_4)$. The second slot can compensate by at most $2ga$, leaving more than $0.003$. For $b\to a_3$, moving the second slot from $-a$ to $a$ leaves an absolute difference $2ga-d>0.00045$. All other changes can compensate by at most $g(a+b)$, attained by $(b,-a)$ and $(a_3,b)$. Keeping the first slot at $a$ and moving the second slot from $b$ to $a_3$ attains $gd$.
+
+`CERT` Enclose the first four tabulated ordinates $14.134725142,21.022039639,25.010857580,30.424876126$ with half-width $0.000000003$ and apply the alternating arctangent series at each endpoint. For $g=0.0602476$ this gives $D(g)>0.0002284241$ radians. Angular error below $0.00011421205$ therefore permits nearest-signature identification of all $16$ targets against the full spectrum. Labels distinguish signed ordinate values. [Tabulated zero heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1)
+
+Within the stated gain interval the greatest margin occurs at $g=d/(a+b+d)$. The finite-label setting $g=1/2$ has a different limit. Target $(X,-X)$ reads $X/2$, and the readings of $(a_n,X)$ tend to the same value as $n$ increases. These four targets have zero isolation margin in the full spectrum.

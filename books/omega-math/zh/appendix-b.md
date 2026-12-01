@@ -30,7 +30,7 @@
 
 本书对每一条断言严格执行六层认识论划界：内核零公理定理、单向桥接定理、经典阴影刻度尺、构造性手工推导、精确算术证书以及概念模型／开放前沿，六者各归其位、绝不越级混用：
 
-经典 RH 与全体狄利克雷 GRH 另按[第十五章的证据边界](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-rh-epistemology) 作为外部已核验形式化事实引用，不列入第 6 层开放问题，也不借用第 1 层的零公理身份。该节的 Cayley 半径算例属于第 4 层手工代数推导；它不提供从有理有限矩阵到全局零点理论的反向桥。
+仓库的经典分析层给出两条冻结声明，分别证明[经典黎曼猜想](lean:D5/S3/Zeros/GRH.riemannHypothesis)和全体狄利克雷 $L$ 函数的[开临界带零点定位](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re)。[第十五章](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-rh-epistemology)列出它们的证明来源与公理核验记录。该节的 Cayley 半径算例属于第 4 层手工代数推导；它不提供从有理有限矩阵到全局零点理论的反向桥。
 
 | 证据层级与标识 | 仓库范围与核验机制 | 公理闭包与逻辑边界 | 代表内容与索引入口 |
 | :--- | :--- | :--- | :--- |
