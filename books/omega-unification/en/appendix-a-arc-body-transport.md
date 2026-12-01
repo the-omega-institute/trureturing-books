@@ -143,7 +143,7 @@ $$
 F_H(u)=S_H(u)+\frac1{2\pi W}\int_H^\infty\frac{\sin(tu)}{t^2}\log\frac{t}{2\pi}\,dt .
 $$
 
-`ARGUED` Partial summation against the $O(\log t)$ error in the Riemann–von Mangoldt count gives a calibration error $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$. The finite sum has slope at least $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$, of order $\log^2H$. Split the derivative of the tail at dimensionless phase $1$. The lower phases give a nonnegative contribution, and integration by parts at higher phases gives an increment slope bound $m_H\ge c\log^2H$ throughout the window for some $c>0$ and sufficiently large $H$. Project each reading onto the calibrated range and invert to obtain the clock values. The chordal error of four-anchor reconstruction is at most $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$, where $e$ is the vector of four measurement errors. In the absence of measurement noise, the systematic error with the tail correction is $O(1/(H^2\log H))$.
+`ARGUED` Partial summation against the $O(\log t)$ error in the Riemann–von Mangoldt count gives a calibration error $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$. The finite sum has slope at least $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$, of order $\log^2H$. Split the derivative of the tail at dimensionless phase $1$. The lower phases give a nonnegative contribution, and integration by parts at higher phases gives an increment slope bound $m_H\ge c\log^2H$ throughout the window for some $c>0$ and sufficiently large $H$. Project each reading onto the calibrated range and invert to obtain the clock values. The chordal error of four-anchor reconstruction is at most $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$, where $e$ is the vector of four measurement errors. In the absence of measurement noise, the systematic error with the tail correction is $O(1/(H^2\log H))$. At $H=65536$, the explicit counting bound gives $Wm_H>0.18$ and $WR_H<9.5\cdot10^{-9}$, so the model has a noise-free chordal error below $8\cdot10^{-8}$. [Rational certificate at height 65536](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322859624)
 
 Inverting the truncated $S_H$ at a true clock offset $x/H$ gives the leading bias $2J(x)/(H\log H)$, with $J(x)=\int_1^\infty\sin(xv)v^{-2}\,dv$ and $|x|<1$. Choose anchor coordinates proportional to $(e^{s/H},e^{-s/H},1,1)$ for a sufficiently small fixed $s>0$. The opposite clock biases yield a chordal reconstruction error of order $1/(H\log H)$. The frozen classical Riemann hypothesis identifies the first Li denominator as $\rho(1-\rho)=\gamma^2+1/4$. The tail estimate uses the explicit positive zero count. [Counting remainder, uniform inverse bound and an example attaining the truncation error order](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322504963)
 
@@ -517,6 +517,32 @@ Start at $(-b,0)$ and take $d\varphi/du=\sigma H$ on the three intervals cut out
 
 Both routes start at the same $u$ and have the same $ds/du=(1-p^2/f^2)^{-1/2}$. They therefore share their total length and the functions $u(s)$, $U(s)$ and $\dot U(s)>0$ over the entire arclength interval, including the clock rates on both sides of each turn. Every AXIOM-Ω reading computed solely from the common endpoint pair agrees. In the static product spacetime $-c^2dt^2+g_B$, prescribe instantaneous turns and the same constant actual speed $0<v<c$. At every arclength $s$, both external elapsed times are $t(s)=s/v$ and both carried clocks read $\tau(s)=(s/v)\sqrt{1-v^2/c^2}$. A separate short-geodesic construction matches total length and the normal-clock product together. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 
+`ARGUED` Keep the initial normal $N_A$ as the reference all the way from $A=(-b,0)$ to $B=(b,I)$ on both routes. The fixed-start clock reads $\Phi_A=-\log q$, where $\beta=\sqrt2 b$ and the normal overlap is
+
+$$
+q(u,\varphi)=N_A\cdot N=-\sin\beta\sin(\sqrt2u)+\cos\beta\cos(\sqrt2u)\cos\varphi.
+$$
+
+Both routes lie in $|u|\le b<3a$, $0\le\varphi\le2I=O(a)$, so $q\to1$ uniformly as $a\to0$. For sufficiently small $a$, the overlap stays positive throughout. Since $q(A)=1$, both integrals give $\int_{\Gamma_j}d\Phi_A=-\log q(B)$. The integrand measures signed increments of the potential. A clock reset at each join would change the reference normal. [Fixed-start normal clock](#ou-body-normal-right-join-transport)
+
+Write $\Phi_j(s)=\Phi_A(\Gamma_j(s))$. The routes split at $C=(-a,I)$ at arclength $s_C$. Their outgoing velocities share $\dot u=1/\sqrt2$ and have $\dot\varphi=+p/f(a)^2$ and $-p/f(a)^2$, respectively. The meridional terms in $-\dot q/q$ cancel in the difference of the outgoing arclength rates, giving
+
+$$
+\dot\Phi_1(s_C^+)-\dot\Phi_2(s_C^+)
+=\frac{2p\cos\beta\cos(\sqrt2a)\sin I}{f(a)^2q(C)}>0.
+$$
+
+The estimate $H=1/f(0)+O(a^2)$ and the three equal integrals give $I=2a/f(0)+O(a^3)$ and $b=3a+O(a^3)$. Substitution in $d\Phi_A/du=-(q_u+\sigma Hq_\varphi)/q$ gives the outgoing derivatives $(4\pm2/f(0)^2)a+O(a^3)$ at $C$, in route order. Multiplying by $\dot u=1/\sqrt2$ gives the arclength rates. Since $f(0)=(\sqrt2-1)/2$, the reading rises on $\Gamma_1$ and falls on $\Gamma_2$.
+
+Evenness of $ds/du$ puts the waist $u=0$, where $U=1/2$, at the common arclength midpoint. Evenness of $H$ gives the respective azimuths $3I/2$ and $I/2$ there. At the waist $q=\cos\beta\cos\varphi$, so the first normal-clock reading exceeds the second by
+
+$$
+\Delta=\log\frac{\cos(I/2)}{\cos(3I/2)}
+=-\log(2\cos I-1)>0\qquad(0<I<\pi/3).
+$$
+
+For small $I$ the gap is $\Delta=I^2+O(I^4)$. For this known pair, one reading taken exactly at the waist with absolute error at most $\varepsilon$ guarantees identification precisely when $\varepsilon<\Delta/2$. At equality both routes can report the midpoint of the two readings. Along the full profile, the increasing $U$ fixes $u$, and $q$ then fixes $\cos\varphi$. Cosine decreases strictly on the known oriented range $[0,2I]\subset[0,\pi)$, so the profile recovers the azimuth and the sign of its change on each leg. With no azimuthal orientation specified, reflection $\varphi\mapsto-\varphi$ preserves both clock readings.
+
 At the common point $(-a,I)$, probe the outgoing unit tangent along $e_2$. The two readings are $+1/\sqrt2$ and $-1/\sqrt2$, a gap of $\sqrt2$. A closed absolute-error bound $\varepsilon$ guarantees discrimination exactly when $\varepsilon<1/\sqrt2$. At equality both routes can report zero. At the common endpoint the incoming probe along $e_2$ reads $-p/f(b)$ and $+p/f(b)$, respectively.
 
 For a probe carried by parallel transport, put $Q(u)=\arccos(p/f(u))$, so $Q'=f'H$. Each leg turns a parallel vector by $-\int f'\,d\varphi=-\sigma\Delta Q$. Since $Q$ is even and $Q(a)=\pi/4$, the transport angles are $-J$ on $\Gamma_1$ and zero on $\Gamma_2$. Going out along $\Gamma_2$ and back along reversed $\Gamma_1$, the comparison $P_1^{-1}P_2$ rotates the section through the positive angle
@@ -856,3 +882,25 @@ $$
 One calibrated rate at $\theta_A$ separates the six poles by at least $1/25$. The six ratios at the two points have the same minimum gap and cancel a common positive gain. If the gain is unknown and bounded below by $g_0>0$, the raw speed pairs with signatures $u,v$ form half-rays. Their sup-norm distance is $g_0|u_1v_2-u_2v_1|/\min(u_1+u_2,v_1+v_2)$. To minimize over both gains, scale them down until one equals $g_0$. Fix that gain for the signature with the larger coordinate sum, then choose the other gain so the two coordinate errors are equal and opposite. With the smaller-sum gain fixed instead, the minimum is at both gains equal to $g_0$. The closest of the six pairs comes from $+j,-k$. Its distance is $117g_0/2750$, so the sharp radius for additive error in each raw speed is $117g_0/5500$. At equality their midpoint is ambiguous.
 
 For a fixed gate, tracking the target axis $i'=bi\bar b$ gives $\pi_{i'}(H(q))=\operatorname{Ad}_a\pi_i(q)$ and preserves the corresponding horizontal spaces. With time-dependent factors the comparison of connection readings includes $\langle\pi_i(q),a^{-1}\dot a\rangle-\langle i,b^{-1}\dot b\rangle$ from differentiating $aqb^{-1}$. A time-dependent transport comparison therefore needs the interpolating paths as well as the gate word.
+
+### One Taiji direction report and the descended gate action {#ou-taiji-gate-action-direction-inverse}
+
+`ARGUED` The two-step words descending through the fixed Hopf axis induce the 24 maps $G=\epsilon A$, with $\epsilon=\pm1$ and $A$ in the tetrahedral rotation group $A_4$. They are the three cyclic coordinate permutations followed by all choices of coordinate signs. The eight diagonal maps have 128 ordered realizations each, and the other sixteen maps have 64 each.
+
+Fix one probe point $N$ on the Taiji upper arm for all candidate poles before reading either the phase sign or the transport pole. The sign of the phase on a calibrated closed subarc gives $\epsilon$. The planar rate profile gives $Q=G^{-1}P$, where $P=-i$ is the chart pole. For each $(\epsilon,Q)$ two maps remain. Their quotient on the output is the half-turn about $P$, since the proper tetrahedral stabilizer of a signed coordinate direction has two elements. A directed report at a chosen point $N$ has candidate separation $2\sqrt{1-(Q\cdot N)^2}$. In axes $(i,-j,k)$ the unit Taiji upper arm has $N=(x,y,z)$ with $x+z=1$ and $y=\sqrt{2xz}$. Minimizing the largest coordinate magnitude gives $2/3$, for instance at $N=(2,2,1)/3$, the second rate probe above. The resulting sharp raw Euclidean error radius for the direction report is $\sqrt5/3$.
+
+With $Q$ alone given, the four candidates independently change the signs of the two transverse output coordinates. The worst-pole separation at $N$ is $2\min(x,y,z)$. The optimal radius is $1/2$, attained at $(1/2,1/\sqrt2,1/2)$. With just a directed report and no given clock data, the minimum separation among all 24 actions is
+
+$$
+\min\!\left(2\min(x,y,z),\sqrt{(x-y)^2+(y-z)^2+(z-x)^2}\right).
+$$
+
+The first entry comes from sign changes at the same permutation. Between distinct cyclic permutations, aligning the signs maximizes their dot product and gives the second entry. Set $a=\min(x,z)$. The first gap increases as $2a$, and the second decreases as $\sqrt{3-(1+\sqrt{2a(1-a)})^2}$. Their unique balance gives the optimal radius $a_*\approx0.282942$, where $a_*\in(0,1/2)$ solves
+
+$$
+a_*^4+2a_*^3+a_*^2-4a_*+1=0.
+$$
+
+All raw radii guarantee recovery for strict error bounds. A midpoint of closest candidates is ambiguous at equality. The reports recover the induced base map, whose ordered word realizations may have identical reports.
+
+Ignoring the overall sign of an image identifies $G$ and $-G$. The twelve quotient actions have the same sharp single-probe radius in the raw Euclidean sign quotient. For the same permutation, flipping one coordinate up to overall sign has distance twice the smaller of that coordinate magnitude and the norm of the other two. For different permutations the best absolute dot product is again the aligned sum. A signed nonzero phase resolves the last antipodal choice. An unknown positive image gain bounded below by $g_0$ multiplies the raw error radii by $g_0$, since two unit centers $u,v$ satisfy $\|gu-hv\|^2=(g-h)^2+2gh(1-u\cdot v)\ge g_0^2\|u-v\|^2$, with equality at $g=h=g_0$.
