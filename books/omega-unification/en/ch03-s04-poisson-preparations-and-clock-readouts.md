@@ -815,6 +815,16 @@ Necessity follows by applying Cauchy–Schwarz to the centered phases. Conversel
 
 For $\alpha=\beta=0$, a uniform $Z_2$ and $Z_3=e^{i\theta}Z_2$ attain every boundary point. Independent phases attain the center. Requiring the routes to share an [actual zero ordinate and a specified jitter law](#ou-native-route-correlation-prime-clock) can further restrict the attainable set. Sufficiency of the disk condition here uses the written argument about extreme points of complex matrices.
 
+<a id="ou-native-four-path-psd-obstruction"></a>
+
+**Does positivity still guarantee a common-circle realization when a fourth reference phase is added?** `ARGUED` Complex Gram positivity suffices for the [three-variable comparison disk](#ou-native-omega-phase-correlation). Take the four unit vectors $v_1=e_1,\ v_2=e_2,\ v_3=(e_1+e_2)/\sqrt2,\ v_4=(e_1+i e_2)/\sqrt2$ and set $C_{ij}=v_i^*v_j$. This positive semidefinite matrix has unit diagonal and two exact column relations. For four scalar unit phases $z_j$ on each trial consider
+$$
+X=|\sqrt2 z_3-z_1-z_2|^2+|\sqrt2 z_4-z_1-i z_2|^2.
+$$
+Expanding the squares and averaging uses only the real and imaginary parts of $\mathbb E(\bar z_i z_j)$, accessible to signed pair comparisons. On the vector Gram matrix the same linear reading is zero by its two column relations.
+
+Every scalar phase assignment satisfies $X\ge6-4\sqrt2$. Put $a=z_2/z_1$ and $r_3=|1+a|,\ r_4=|1+ia|$. The reverse triangle inequality gives $X\ge(\sqrt2-r_3)^2+(\sqrt2-r_4)^2$. Rationalizing the two squares gives numerators $4(\operatorname{Re}a)^2$ and $4(\operatorname{Im}a)^2$, both with denominators at most $(2+\sqrt2)^2$. Since $|a|=1$, the sum is at least $4/(2+\sqrt2)^2=6-4\sqrt2$. The assignment $(1,1,1,(1+i)/\sqrt2)$ attains the bound, which also holds for every mixture of assignments. A measured phase correlation matrix thus admits a direct test of whether four routes can all be represented by scalar phases on one common circle.
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.
