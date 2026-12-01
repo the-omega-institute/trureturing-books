@@ -748,6 +748,20 @@ $$
 $$
 It is positive at arbitrarily small rational scales. The fifth power comes from the product of two factors. The commutator compares two rotations of order $t^2$, and the sine between their axes is $\sqrt{1-a^4}=2\sqrt2\,t+O(t^3)$. The clock, the fiber phase and the frame are specified readouts of the same paths.
 
+What happens if the two orders are replayed many times? Let $U,V$ be the near-identity unit-quaternion lifts of the round-frame rotations for $AB,BA$. They have the same scalar part $\cos\eta$, with $s=\sin(\alpha/2)$ and
+$$
+\cos\eta=1-s^2(1-a^2),\qquad |U-V|=2s^2\sqrt{1-a^4}.
+$$
+Indeed the reflection interchanging the $i,j$ coordinates fixes $q$, takes $A$ to $B$ and $n_A$ to $n_B$, and reverses the orientation of the tangent space. Their oriented rotation axes consequently have dot product $-a^2$. The two quaternion products differ in the sign of their cross term.
+
+`ARGUED` Raising each product to the $N$th power multiplies the difference of their vector parts by $\sin(N\eta)/\sin\eta$. Their scalar parts still agree. For all sufficiently small $t$, uniformly in $N\ge1$, the principal frame discrepancy between the two $N$-fold replays is therefore
+$$
+4\arcsin\!\left(s^2\sqrt{1-a^4}\,\frac{|\sin(N\eta)|}{\sin\eta}\right).
+$$
+Since $\eta\sim2\sqrt2\,t^3$, the largest achievable discrepancy, interpreted as a supremum over $N$, is $4t^2+O(t^4)$. For the lower bound take the nearest integer to $\pi/(2\eta)$, giving $|\sin(N\eta)|\ge\cos(\eta/2)$. With a fixed time budget $S>0$, the number of complete blocks is $\lfloor S/(8\tau)\rfloor$. Now $N\eta=O(t)$, and the discrepancy is asymptotic to $S t^3/(\sqrt2 K)$.
+
+A different stitching gives a finite limiting frame angle. Follow $AB$ and the reverse of $BA$ in each block. As a reference follow $AB$ and its own reverse. The two blocks again have identical ordered arc times and abelian holonomies. Their round transports are respectively a rotation through $\kappa(t)$ and the identity. Given $0<\delta<\pi$, take $N=\lfloor\delta/\kappa(t)\rfloor$. The resulting discrepancy tends to $\delta$, at an elapsed time $16\tau N$ asymptotic to $2\sqrt2 K\delta\,t^{-3}$. The placement of the reverse paths determines whether the small rotations accumulate about the same axis.
+
 ## Spatial curvature from frame comparisons
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
