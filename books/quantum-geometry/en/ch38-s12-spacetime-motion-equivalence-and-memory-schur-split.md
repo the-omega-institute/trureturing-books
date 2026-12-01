@@ -175,6 +175,40 @@ The two memory readouts are identical for these comparison inputs on the first-q
 
 The native bilateral letter with $a=b=(1+i+j+k)/2$ fixes $1$ and sends $i$ to $j$ by quaternion conjugation. With a separately prepared real unit input $v_\gamma=\sqrt c+\sqrt{1-c}\,i$ for $c=\cos(\tfrac12\arg((\rho-1)/\rho))$, the inner product of the input and its image is exactly $c$. The two lines therefore realize the required half-angle. This construction uses a height-dependent preparation, one orthogonal copy per input occurrence, and the ability to project onto the two lines. With rational projective preparation, the overlap of a line with its native image must be rational. Exact realization in that setting requires $\gamma^2\in\mathbb Q$. A procedure that supplies the height-dependent preparations and all memory readouts from the native gates alone remains `OPEN`.
 
+### Exact height recovery on a band and on its zero catalogue {#sec-ch38-12-memory-rh-zero-catalogue}
+
+**Conditional finite projection model (`MODEL`).** Under classical RH, use either of the scalar readings $f=d$ or $f=s$ above. If the true height belongs to a nonempty compact set $X\subseteq[T,2T]$ and the reading has absolute error at most $\varepsilon$, the deterministic minimax height error is
+
+$$
+R_X(f,\varepsilon)=\tfrac12\max\bigl\{|x-x'|:x,x'\in X,\ |f(x)-f(x')|\le2\varepsilon\bigr\}.
+$$
+
+For each compatible observation take the midpoint of the extreme compatible heights. This attains the bound since both readings lie within $\varepsilon$ of the observation. Conversely the midpoint of the readings of a maximizing pair is compatible with both true heights and forces at least half their height difference in worst loss.
+
+On $I=[T,2T]$ for $T\ge1$, both derivative magnitudes decrease. A given height separation therefore costs the least readout difference at the high end, giving the exact radius
+
+$$
+R_I(f,\varepsilon)=\tfrac12\bigl[2T-f^{-1}(\min\{f(T),f(2T)+2\varepsilon\})\bigr].
+$$
+
+For $d$ at $\varepsilon=\kappa/T^2$ and $s$ at $\varepsilon=\kappa/T$, the respective limits of $R_I/T$ are
+
+$$
+\min\{1/2,1-(1+32\kappa)^{-1/2}\},\qquad \min\{1/2,8\kappa/(1+8\kappa)\}.
+$$
+
+The limits follow by uniformly rescaling the readings on $1\le x\le2$ to $1/(4x^2)$ and $1/(2x)$ and solving the inverse equation. When the scaled noise tends to zero through positive values, the respective first-order radii are $16\varepsilon T^3$ and $8\varepsilon T^2$, from the derivative at $2T$.
+
+For the set $Z_T$ of distinct actual zero heights, use the RH bound $S(t)=O(\log t/\log\log t)$ in the Riemann–von Mangoldt formula. The main count over an interval of width $b_T=C/\log\log T$ is $b_T\log T/(2\pi)+O(b_T)$. The two endpoint errors are $O(\log T/\log\log T)$, so a sufficiently large absolute $C$ makes the count positive for every such interval in $I$ at large $T$. [Carneiro, Chandee and Milinovich, Theorem 1](https://arxiv.org/abs/1503.00955)
+
+Move the two endpoints of a maximizing band pair inward to catalogue heights by at most $b_T$ each whenever their separation is larger than $2b_T$. Monotonicity can only decrease the corresponding readout gap. Thus
+
+$$
+\max\{0,R_I(f,\varepsilon)-b_T\}\le R_{Z_T}(f,\varepsilon)\le R_I(f,\varepsilon).
+$$
+
+The normalized limits transfer to the actual catalogue, and the first-order estimates transfer when their height-error scales dominate $b_T$. At finer scales the exact catalogue formula uses the actual readout gaps. The same height readout is shared by all occurrences at a repeated zero height.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
