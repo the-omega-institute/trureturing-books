@@ -316,6 +316,20 @@ $$
 
 `CERT` Take equiprobable rates $U=3/4,5/4$. Relative to the constant rate $U=1$, the normalized coefficient increases by between $0.01984$ and $0.01985$ at $\lambda=\pi/2$ and decreases by between $0.01785$ and $0.01786$ at $\lambda=3\pi/2$. The direction of each change also follows from curvature. The second derivative of $vK(\lambda v)$ equals $2\sin(\lambda v)/(\pi v)$, positive throughout the rate interval in the first experiment and negative throughout it in the second.
 
+How wide must the detector band be to resolve the obtuse angle found by reading two equal legs? Use the shared-ordinate model at $0,h,2h$, put $C=A/2$ and write $L=\log(1/h)$. The adjacent-increment cosine is $\rho_H=D_H(2h)/(2D_H(h))-1$. The cutoff formula above at unit rate gives $\rho_H\to K(2\lambda)/K(\lambda)-1>0$ when $Hh\to\lambda\in(0,\infty)$. The inequality follows because the integrand defining $K$ is nonnegative and positive except at isolated points.
+
+`ARGUED` A larger cutoff resolves the sign change. For $Hh/L\to\kappa\in(0,\infty)$,
+$$
+L\rho_H\longrightarrow-\log 2+\frac1{\pi\kappa}.
+$$
+Hence the two increments eventually make an acute angle for $\kappa<1/(\pi\log2)$ and an obtuse angle for $\kappa>1/(\pi\log2)$. To see the coefficient, use the unnormalized accepted measure in the ratio, since its total mass cancels. The full numerator $D(2h)-2D(h)$ is $-2Ch\log2+O(h^2L^2)$. Removing the rejected ordinates adds their mass $P_H$ plus a linear combination of their first two cosine integrals. Summing the paired tail against the positive zero count gives
+$$
+P_H=\frac{2C}{\pi H}[\log H+O(1)] .
+$$
+For $j=1,2$, the smooth tail integral with factor $\cos(jh x)$ is $O(\log H/(hH^2))$ by integration by parts. Using the $O(\log x)$ zero-count discrepancy against the differentiated kernel adds $O(\log H/H^2+h\log H/H)$. Both estimates apply with either convention at the cutoff. On the stated scale the combined oscillatory error is $O(h/L)$ and the unnormalized denominator is $2ChL+O(h)$. This proves the limit.
+
+At the exact choice $Hh=L/(\pi\log2)$ the leading coefficients cancel. Keeping $\log H=L+\log L-\log(\pi\log2)$ in the rejected mass then gives $L^2\rho_H/\log L\to\log2$. Thus the critical setting is eventually acute. The acquisition time and the terminal phase law before filtering are common to these comparisons. The angle measures the effect of admitting different zero heights.
+
 How many cutoff settings determine the clock-rate distribution? An exact scan of $C(\lambda)=\mathbb E[UK(\lambda U)]$ on any open interval gives the cosine transform of the rate through its derivative and hence identifies the bounded positive rate law. At any finite set of prescribed cutoffs, distinct mean-one rate laws can still agree. [Inverse calculation and four-rate example](appendix-c.md#sec-ou-cutoff-rate-inversion)
 
 `MODEL` At a fixed total delay $t\ne0$, sharing one sampled signed zero along the entire path always gives mean phase $F(t)$. If each segment independently resamples the native four-center Poisson law, and the positive segment fractions $\alpha_j$ sum to $1$, the mean is $\prod_j F(t\alpha_j)$. The cusp above gives a partition-dependent reading. Write $H=\sum_j\alpha_j\log(1/\alpha_j)$ for the partition entropy, using natural logarithms. `ARGUED` As the largest fraction tends to zero,
