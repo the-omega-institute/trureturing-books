@@ -100,6 +100,79 @@ $$
 
 沿用[转移谱附录的全有理单位球扩展](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)中的完整 64 地址核 $P$、群 $G$、全支撑高度律 $\mu$ 及归一化常数 $Z$，以及该处的实 Haar 准备。以下检验这些既定过程经上面注册后的观测，不改变其权重或准备。保留地址与原始钟所需的最粗状态是射影相等，完整必要性与充分性见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。擦去地址后，每个更粗状态的联合端点／总时长障碍及平稳过去–未来钟相关，见[转移核的原始总时长证明](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening)。
 
+<a id="ou-boundary-native-endpoint-limit"></a>
+
+**有限端点值域的连续极限。** `ARGUED` 在同一固定度量空间 $(E,d)$ 中，取区间 $I=[0,T]$，$T>0$。
+设随机路径 $Y_n:I\to E$ 几乎必然满足 $|Y_n(I)|\le M$，其中正整数 $M$ 与 $n$、样本均无关；
+各条路径的有限值域可以不同。若所有联合有限维分布弱收敛到一个几乎必然路径连续的过程 $Y$，
+则存在 $E$ 值随机变量 $C$，使 $Y(t)=C$ 对所有 $t\in I$ 同时几乎必然成立。
+这个条件结论不保证收敛或紧性存在，也不要求不同值之间有统一的正距离。
+
+证明如下。对任意固定的 $M+1$ 个时刻，使用有界连续函数
+
+$$
+\Phi(x_0,\ldots,x_M)=\min\!\left(1,\min_{i<j}d(x_i,x_j)\right).
+$$
+
+每条 $Y_n$ 路径的该时刻组都有两个值相等，故 $\mathbb E\Phi=0$；联合弱收敛给出极限的期望也为零。
+由 $\Phi\ge0$，极限时刻组也几乎必然有两个值相等。取可数稠密集
+$D=(\mathbb Q\cap I)\cup\{0,T\}$，对其所有 $M+1$ 元时刻组同时排除零概率例外，便有 $|Y(D)|\le M$。
+在同一概率一事件上，连续性给出 $Y(I)\subseteq\overline{Y(D)}=Y(D)$，因为有限集是闭的。
+若路径离开 $Y(0)$，连续函数 $t\mapsto d(Y(t),Y(0))$ 会取遍一个非退化区间，与有限值域矛盾。
+故整条路径为常量；该常量的分布仍可随机。
+
+在原生 `MODEL` 的有理或实单位载体中，每个带符号态路径都留在 $Gq_0$ 内，至多有 288 个态。
+$G$ 含 $q\mapsto-q$，且非零态无反极不动点，故反极不变的静态读数至多有 144 个值。
+具体地，对每个 $n$，任取可随 $n$ 变化的随机初态与持久标记 $z_n$，按[原条件核](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior)逐指令复合，
+并用沿整条路径固定的观测 $f_n(q,z_n)\in E$ 定义
+
+$$
+Y_n(t)=f_n(q_{n,N_n(t)},z_n),\qquad N_n(t)\in\mathbb N_0.
+$$
+
+这里每个采样指标均有限，可由路径决定；端点时间变换、分块与停止都只选取原路径的端点。
+保持实际带符号锐角守卫 $0<q\cdot g_aq<1$，不将负内积改成合法边，也不重新采样持久标记。
+一般静态读数取 $M=288$；若 $f_n(-q,z)=f_n(q,z)$，取 $M=144$；进一步体注册折叠只会减小此界。
+因此这些端点读数的任何连续联合有限维极限均为随机常量，准备和标记的混合不改变结论。
+证明无需平稳性、观测的 Markov 性、不可约性或谱矩条件。
+
+**端点观测与连续体路径。** 上述证明适用于 $\rho$ 的静态端点读数，
+在固定实际边界的诱导 Euclidean 度量中取 $M=144$。
+全原生字母表使用整个虚部空间的边界推广；对原选定 $V=\operatorname{span}(i,j)$ 的纺锤体，
+每个被注册的端点都须位于 $\mathbb P(\mathbb R1\oplus V)$，不能假定全部门保持这个定义域。
+体注册在尖端的进一步折叠不会增加每条路径的值数。相反，所指定的连续圆弧可以在固定端点之间
+经过无穷多个点；新增弧相位、累计钟或历史读数不属于该静态端点观测。
+
+若要把结论转给同一度量目标中的插值 $\widetilde Y_n$，一个精确的充分条件是：对每个有限时刻组，
+
+$$
+\max_{0\le j\le k}d\bigl(\widetilde Y_n(t_j),Y_n(t_j)\bigr)
+\xrightarrow{\Pr}0.
+$$
+
+有界区间上的一致概率收敛误差是更强的充分条件，但并非这里所需。
+对 $k=M$，上面证明的测试函数满足
+$|\Phi(\widetilde Y_n(t_0),\ldots)-\Phi(Y_n(t_0),\ldots)|\le\min(1,2\max_j d(\widetilde Y_n(t_j),Y_n(t_j)))$。
+故其期望趋于零：在最大误差不超过 $\delta$ 时至多为 $2\delta$，其余部分至多为该事件的补概率。
+先对 $n$ 取上极限，再令 $\delta\downarrow0$ 即得结论。
+若插值自身的联合有限维分布收敛到连续过程，同一个稠密时刻证明便使该极限为随机常量，
+无需先假设端点过程收敛。指定了圆弧本身并不保证上述误差消失。
+
+只有单时刻边缘分布还不够。例如公平位 $B$ 的常量路径与在 $T/2$ 从 $B$ 跳到 $1-B$ 的路径，
+每个时刻均有相同的公平位分布，却有不同的联合律。两值跳路径本身也说明连续性假设不可省；
+恒定路径的值随 $n$ 交替取零和一则说明有限值域不保证收敛。随机常量是允许的结论。
+这里按连续性分类可能的极限，并不把连续端点扩散设为物理统一的必要条件。
+
+现有[可调有理腰部连接器](appendix-a-actual-normal-frame-dynamics.md#ou-waist-log-diffusion)与
+[法向标架扩散](appendix-a-actual-normal-frame-dynamics.md#ou-actual-normal-frame-diffusion)通过改变连接器或网格提供独立的正构造，
+并无上述统一原生轨道界。[增加一门后的稠密作用](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+给出扩展字母表的逼近接口；规定有限字不能代替实际程序的选门规则。
+[更广有理指令集的定义](https://github.com/the-omega-institute/trureturing-books/blob/481e2ab7b24d43fee6d719fdbc2fc1406a67c0c5/books/quantum-geometry/zh/ch38-s14-omega-fractran-observer-rational-isa.md?plain=1#L152)
+每拍选择首个使格点闭合的规则，无规则闭合时停机；使用该接口须保留这两项规则。
+扩展过程、编码轨迹与附加弧相位不能据此认同为原持久过程的律。经典 RH 仍为已证输入 [@thm-ou-ch03-imported-rh]；
+这个指定 `MODEL` 上的书面推导不解决原过程与体路径的交织映射、物理权重及增益选择，
+也不补齐[四项零拟合物理推导](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#prob-ou-ch15-three-unclosed-red-lines)。
+
 **擦去地址后的边界转移。** `ARGUED` 沿用上面的极小圆弧体注册 $\rho$，先在整个虚部空间的推广上检验全部 64 地址核。求和后的商转移必须满足强可集总性：同一注册纤维内任意 $x,v$ 对每个边界事件 $D$ 都有 $P^n(x,\rho^{-1}D)=P^n(v,\rho^{-1}D)$。对每个严格正锐角权重及每个有限 $n\ge1$，现有全有理核都不满足这个条件。
 
 取同为模平方类一的有理单位旋量

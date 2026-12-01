@@ -241,7 +241,7 @@ Along the denominator zero locus $s - \frac{1}{2} = -(\bar{w} - \frac{1}{2})$ (i
 
 We now prove the **exact equivalence among reproducing-kernel positive semi-definiteness $K_\epsilon \succeq 0$, weak diagonal nonnegativity $K_\epsilon(s, s) \ge 0$, strict radial monotonicity $\Delta_\epsilon^{\mathrm{HB}}(u, t) > 0$, and the Riemann Hypothesis** (`manual derivation`, connecting Lagarias 1999 and Sondow–Dumitrescu 2010):
 
-* **Forward direction ($\operatorname{RH} \implies K_\epsilon \succeq 0$ on $\mathbb{C}\times\mathbb{C}$)**: Assume [@conj-riemann-hypothesis], so every distinct zero $\rho$ of $\xi(s)$ (of multiplicity $m_\rho \ge 1$) lies on $\operatorname{Re}(\rho) = \frac{1}{2}$, giving $\rho = \frac{1}{2} + \hat{\mathbf{i}}\gamma_\rho$ ($\gamma_\rho \in \mathbb{R}$) and $\bar{\rho} = 1 - \rho$. For each such critical-line zero, observe the algebraic partial-fraction identity
+* **Forward direction ($\operatorname{RH} \implies K_\epsilon \succeq 0$ on $\mathbb{C}\times\mathbb{C}$)**: By [@conj-riemann-hypothesis], every distinct zero $\rho$ of $\xi(s)$ (of multiplicity $m_\rho \ge 1$) lies on $\operatorname{Re}(\rho) = \frac{1}{2}$, giving $\rho = \frac{1}{2} + \hat{\mathbf{i}}\gamma_\rho$ ($\gamma_\rho \in \mathbb{R}$) and $\bar{\rho} = 1 - \rho$. For each such critical-line zero, observe the algebraic partial-fraction identity
 
   $$
   \frac{1}{s - \rho} + \frac{1}{\bar{w} - \bar{\rho}} = \frac{(\bar{w} - \frac{1}{2} + \hat{\mathbf{i}}\gamma_\rho) + (s - \frac{1}{2} - \hat{\mathbf{i}}\gamma_\rho)}{(s - \rho)\,\overline{(w - \rho)}} = \frac{(s - \frac{1}{2}) + (\bar{w} - \frac{1}{2})}{(s - \rho)\,\overline{(w - \rho)}}!
