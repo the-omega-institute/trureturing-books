@@ -274,6 +274,18 @@ $$
 $$
 On this interval take a direct transfer of constant positive slope $m$ and let the two-stage transfer exceed it by $\epsilon+B(t-u)(v-t)/2$. Taking $m>B(v-u)/2$ keeps both increasing and attains the bound at the midpoint. If each of the three maps has $|f'|\le M, |f''|\le K$ on the required domains, including the intermediate image, the chain rule gives $B=K(M^2+M+1)$. The bound applies to timestamp discrepancies on the specified face.
 
+<a id="ou-native-iterated-real-clock-error"></a>
+
+**If two transfers around a loop nearly return a timestamp, how far can one transfer move it?** `MODEL` Fix a strictly increasing real timestamp transfer $F$ around one loop, using the same calibration on every traversal. In the units of the starting clock write $d_n(t)=F^n(t)-t$. This is the discrepancy after converting the timestamp of the same event around the loop $n$ times. If $F(t)>t$, each further increment has the same sign, and the same reasoning applies for $F(t)<t$. Thus $|d_1(t)|\le |d_2(t)|$. The double traversal bounds the one-traversal error.
+
+`ARGUED` If the measured slopes obey $0<m\le F'\le M$ between $t$ and $F(t)$, the mean value theorem bounds the second increment between $m$ and $M$ times the first in magnitude. Hence
+$$
+\frac{|d_2(t)|}{1+M}\le |d_1(t)|\le\frac{|d_2(t)|}{1+m}.
+$$
+If the slope bounds cover all the relevant intervals up to the $n$th traversal, then $|d_n(t)|/|d_1(t)|$ lies between $\sum_{j=0}^{n-1}m^j$ and $\sum_{j=0}^{n-1}M^j$ whenever $d_1(t)\ne0$. Affine transfers of slope $m$ or $M$ attain the endpoints.
+
+Without a slope calibration, even measurements over the entire time axis admit no universal improvement on the factor one. Take a smooth nonnegative function $\phi$ of integral one supported in an interval shorter than one. Choose $\delta>0$, define an increasing real time coordinate by $g'=\delta+\phi$, and set $F(g(x))=g(x+1)$. The maximum shifts in one and two traversals are the maximal integrals of $g'$ over intervals of lengths one and two, giving $1+\delta$ and $1+2\delta$. Their ratio can approach one. A dial reporting phase within a period can return exactly after two half-turns while a single transfer shifts by half a period. The real-time error bounds use unwrapped timestamps.
+
 <a id="ou-native-rate-triangle-composition"></a>
 
 **Can local clock rates vary while every direct comparison agrees with two comparisons in succession?** `MODEL` On the [twelve rays of the fixed-overlap walk](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-sampled-lift-kernel), assume that the two lifts of each ray give the same stationary clock reading. For each adjacent pair $p,q$, repeat the preparation, adding the same coordinate wait $D>0$ to both arms while preserving the elapsed times on their moving legs. Compare the carried clocks at a common reunion event in each run. If the additional stationary readings are $\Delta_p,\Delta_q>0$, the change in contrast is $d(D)-d(0)=\Delta_q-\Delta_p$, yielding $R_{pq}=1+[d(D)-d(0)]/\Delta_p$. Only the pair of runs needs a common dwell standard. Use one calibration per edge and set $R_{qp}=1/R_{pq}$. There are $48$ undirected edges. If one positive rate $N(p)$ per site explains the data, then $R_{pq}=N(q)/N(p)$. Transferring the rate from $p$ to $r$ via $q$ multiplies the two measured ratios.
