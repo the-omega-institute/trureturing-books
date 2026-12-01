@@ -55,6 +55,59 @@ $$
 
 把这六个独立系数按各自首项次数 $n$ 改写为 $h^{11-n}$ 乘自由参数。固定任何六节点，六项差商除以 $h^{11}$ 后在 $h=0$ 解析延拓为仿射映射。其线性部分的列为 $s^n$ 的六项差商乘非零常数，$n=3,4,5,6,7,9$。提出每个节点的立方后，幂次为 $0,1,2,3,4,6$。对六节点多项式取余，$x^6$ 的五次系数为 $\sum_{i=1}^6 s_i$，故该差商矩阵可逆，含合流情形。隐函数定理令六项完全相合，且条件质量随 $h\to0$ 回到严格正的见证。于是七项判据适用于所有充分小的耦合，六项设计在同一类中可发生精确重合。固定形状边缘、等模反号和 $h^2$ 槽距界是此计算的输入。整个千分之一耦合窗的保号、不同模长和边缘的比较，以及实际 $4^4$ 周期格的径向幂 $1920$ 与连续形状律的桥接仍待确定。
 
+## 三角平面能读出多少四维曲率？ {#ou-regge-sectional-curvature-rank}
+
+取平直度量 $g=I-\mathbf1\mathbf1^{\mathsf T}/5$、四个坐标步 $v_1,\ldots,v_4$ 以及 $v_5=-\sum_{i=1}^4v_i$。沿一个链单纯形的三角形走一圈，其三条有向边恰是将五个步分成三个非空块后各块的向量和。忽略起点和绕行方向，块大小 $(1,1,3)$ 给出十个由 $a=v_i,b=v_j$ 张成的平面，$(1,2,2)$ 给出十五个由 $a=v_i,b=v_j+v_k$ 张成的平面。各类内的平面由生成方向的置换互相联系。设 $T_a f(x)=f(x+a)$，$D_a=T_a-I$ 为平移差。以边的起点为基点，记平方边长变化为 $h_a(x)=\delta\ell^2_{x,x+a}$，因此 $h_{-a}=T_{-a}h_a$。每个平面对应一行
+
+$$
+L_{ab}h=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b).
+$$
+
+`ARGUED` 对光滑度量变化 $H$，代入 $h_a=H(a,a)$ 后，长波展开首项为 $2\partial_a\partial_b H(a,b)-\partial_b^2H(a,a)-\partial_a^2H(b,b)$。取使此式等于 $2R^{\rm lin}(a,b,a,b)$ 的曲率符号约定。以下截面读数使用 $r_{ab}=R(a,b,a,b)$，即按两生成边的平行四边形面积的平方给通常的截面曲率加权。
+
+**从截面读数恢复张量。** 设 $M$ 把四维代数曲率张量送到二十五个截面读数组成的向量。在 $\Lambda^2$ 上用度量 $g$，曲率算子的范数取 Hilbert–Schmidt 范数。置 $w_e=a_e\wedge b_e$，则读数的 Gram 矩阵为 $G=MM^*$，其元素为 $G_{ef}=\langle w_e,w_f\rangle^2$。因为 $w_e$ 可分解，表示读数的秩一算子满足第一 Bianchi 恒等式。`CERT` 两轨分别给出秩 $10,15$。把第一轨限制在十维 Weyl 张量空间上，秩为 $5$。合并后，$G$ 的正特征值及其重数为
+
+$$
+\tfrac{11}{5}\ (1),\quad\tfrac45\ (4),\quad\tfrac25\ (5),\quad
+\tfrac{29-\sqrt{241}}{50}\ (5),\quad\tfrac{29+\sqrt{241}}{50}\ (5).
+$$
+
+因此 $M$ 在二十维曲率空间上单射，单独任何一轨都不够。以 $G^+$ 记 Moore–Penrose 逆，由读数 $r$ 得到最小二乘重建 $M^*G^+r$。读数扰动 $\delta r$ 引起的误差至多为 $\sqrt{50/(29-\sqrt{241})}\,\|\delta r\|_2$。[截面读数与 Gram 谱 `verify_sectional_frame()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_sectional_curvature_frame.py#L38) · [两轨构造的研究记录](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295665770)
+
+**怎样用四维角亏实现这些行？** `CERT` 对顶点 $p$ 处的铰链 $h$，令 $\varepsilon_h$ 为 $2\pi$ 减去入射四维单纯形在此处的内二面角之和。对于生成方向 $a,b$ 两两张成的十个平面，非线性交叉核构造对满足 $\det[a,b,r,s]\ne0$ 的铰链 $h=(p,p+r,p+s)$ 的原始角亏 $\varepsilon_h$ 求加权和，其中 36 个四价铰链各取权重 $1/6$，18 个六价铰链各取权重 $\sqrt3/9$。每个加权和在平直度量处的导数为 $(L_{ab}h)(p-a-b)$。[第一轨导数 `verify_hinge_rows()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L248) · [构造记录](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058)
+
+对于第二轨的代表平面 $a=v_1,b=v_2+v_3$，取满足 $\det[a,b,r,s]\ne0$ 的横截铰链 $h=(p,p+r,p+s)$。保持该平面的 $16$ 个点群元素将这些铰链分成五组。下表给出每组代表铰链相对中心的位移 $r,s$。每组的各铰链贡献 $c\sin(\theta_h^0)\varepsilon_h$，四价与六价的背景二面角 $\theta_h^0$ 分别为 $\pi/2,\pi/3$。`CERT` 在全部 $180$ 个边坐标上与以 $p-a-b$ 为基点的 $L_{ab}h$ 逐项相等，唯一确定了表中五个系数。对称作用给出同轨其余平面的正权构造。[第二轨系数 `verify_mixed_hinge_planes()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_sectional_curvature_frame.py#L112) · [共用铰链星例程 `star()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L215)
+
+| $r$ | $s$ | 组内铰链数 | 价数 | $c$ |
+|---|---|---:|---:|---:|
+| $(-1,-1,-1,-1)$ | $(-1,-1,0,0)$ | 16 | 4 | $1/4$ |
+| $(-1,-1,-1,-1)$ | $(-1,-1,0,-1)$ | 16 | 6 | $1/6$ |
+| $(-1,-1,-1,-1)$ | $(0,-1,0,-1)$ | 16 | 4 | $1/8$ |
+| $(-1,-1,0,-1)$ | $(-1,-1,0,0)$ | 16 | 4 | $1/8$ |
+| $(-1,-1,-1,-1)$ | $(0,-1,0,0)$ | 8 | 6 | $1/3$ |
+
+**固定晶格动量时还缺哪些读数？** 令 $z_i=e^{ik\cdot v_i}$，则 $\prod_i z_i=1$。固定特征标后，输入为十五个无向平方边长振幅。角亏可以逐一保留，也可以先合成为二十五个截面读数。`CERT` 两个线性映射的秩如下，相位允许置换。
+
+| 五个生成相位 | 截面读数的秩 | 顶点周围 150 个角亏的秩 |
+|---|---:|---:|
+| 其余所有非平凡特征标 | 11 | 11 |
+| $(1,1,1,q,q^{-1})$, $q\ne1$ | 7 | 11 |
+| $(1,-1,-1,-1,-1)$ | 7 | 11 |
+| $(1,1,1,1,1)$ | 0 | 5 |
+
+两种例外的非平凡特征标分别构成十条相位线和五个点。为穷尽连续动量，令非空真子集 $A$ 表示一个有向边步，记 $z_A=\prod_{i\in A}z_i$。由边的反向约定得 $h_{A^c}=z_A^{-1}h_A$。在 $z_A\ne1$ 时写 $u_A=h_A/(z_A-1)$，则 $u_{A^c}=-u_A$。分割 $A,B,C$ 的三个相位都不等于一时，对应行约化为 $u_A+u_B+u_C$ 的非零倍数。若只有 $z_A=1$，该行只检验 $h_A$。若全为一，该行消失。因此秩只依赖于哪些单元块或二元块的相位乘积为一。将五个相位按 $+1,-1$ 及互逆对分类，对满足总乘积为一的每种可实现情形作有理消元，即得表中截面秩。
+
+在平直嵌入中移动顶点使所有角亏保持为零。对非平凡特征标，选一个相位不等于一的生成步，位移可由各非中性步的投影和它们与中性步的二步和的投影还原，故顶点位移占四维。于是环境角亏的秩至多为十一。二十五个截面行都是环境行的线性组合，表中第一类非平凡特征标已经达到此上界。对例外相位线，将角亏导数乘以相应的 $\sin(\theta_h^0)$，矩阵有一个 $11\times11$ 子式恰等于 $2187(q-1)^{12}/(8192q^{10})$。它在整条去掉 $q=1$ 的相位线上非零。五个孤立符号点由置换和有理消元得到秩十一，有理消元也给出平凡特征标上的秩五。十个常度量变化保持平直性，且单步与二步的边长足以区分这些对称双线性型，故这十个变化线性独立。因此它们构成平凡特征标上整个十维角亏核。[特征标分类 `classify()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_hinge_character_ranks.py#L84) · [角亏子式与特殊特征标的秩 `verify_ambient_minor()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_hinge_character_ranks.py#L131) · [共用铰链星例程 `star()`](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/regge_ambient_hinge_action.py#L215) · [秩论证的研究记录](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295753456)
+
+`ARGUED` 对单一光滑度量平面波，沿背景边积分得到 $h_a=s(k_a)H(a,a)$，其中 $k_a=k\cdot a$，$s(w)=(e^{iw}-1)/(iw)$，$s(0)=1$。代入差分行，得到连续曲率与晶格测量的关系。
+
+$$
+L_{ab}h=s(k_a)s(k_b)s(k_a+k_b)
+\,[k_b^2H(a,a)+k_a^2H(b,b)-2k_ak_bH(a,b)].
+$$
+
+在零动量邻域，所有这些因子都非零。除去三因子得到 $2R^{\rm lin}(a,b,a,b)$，故在线性化模型中，连续截面读数为 $r_{ab}=\frac{L_{ab}h}{2s(k_a)s(k_b)s(k_a+k_b)}$。因此，小动量例外相位线上多出的四个盲方向属于一般边长数据。只要二十五个平面的上述各因子均非零（特别是在零动量邻域），这种度量波的任何非零线性化曲率都至少有一个非零截面读数。
+
 ## 五变量参数矩形稳定证书、精确四引力子爱因斯坦—希尔伯特顶点、坐标时间约化反射正性与 $\alpha = 2$ 排除邻域 {#regge-stability-rectangles}
 
 将第 10.3.6 节从孤立见证与三点顶点推进至闭参数矩形、四引力子相互作用、Wick 转动反射正性及 $\alpha = 2$ 的定量微扰排除，确立了四项模型内精确结果（追踪议题 `#2864`）：

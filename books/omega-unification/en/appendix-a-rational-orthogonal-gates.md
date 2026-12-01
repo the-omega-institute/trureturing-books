@@ -172,7 +172,7 @@ Let $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ and $v=(1+i+j+k)/2$. The Hurwitz unit group
 
 In this orientation the directed words $(1,26),(55,10),(26,10)$ realize $X\to Y,Y\to Z,X\to Z$. Their coordinate actions are $(x,w,z,y)$, $(-x,-w,z,y)$, and $(-w,-x,y,z)$, respectively. The concatenation of the first two agrees with the third as a signed map on arbitrary input. The successive integer overlaps for the first two words are each $t^2+2t,t^2+t$, and for the third they are $t^2+t,t^2+t$. All are positive and below $N$ for $t\ge2$. An integral single gate has underlying coordinate permutation a three-cycle, since the right factor is half-integral and the even permutation from the left factor belongs to the double-transposition subgroup. None of the required endpoint permutations can be a three-cycle, since the set of tail coordinates must be preserved. Thus all three word lengths are minimal. Any signed coordinate relabeling normalizes the alphabet: decompose it into left multiplication by a basis unit and a map fixing the scalar coordinate, which is a quaternion automorphism or anti-automorphism. Conjugating by these maps preserves the spinor scalar parts and the magnitudes of the three signs, possibly interchanging and conjugating the two factors. The relabeled words retain integral prefixes and all their overlaps.
 
-The raw integer Gram determinant at equality is $4(N-1)$, and the determinant on unit representatives is $4(N-1)/N^3$. By the [round transport formula](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit), the folded versus direct Levi-Civita transport loss is exactly
+The raw integer Gram determinant at equality is $4(N-1)$, and the determinant on unit representatives is $4(N-1)/N^3$. By the [round transport formula](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport), the folded versus direct Levi-Civita transport loss is exactly
 
 $$
 1-\kappa(F,D)=\frac{1}{(2N-1)^2}.
@@ -248,7 +248,7 @@ Since $s>w>0$, the minimum occurs at $t=1$. One attaining pair is $j$ and $(Di-k
 
 ## The minimum nonzero transport loss on a native Pell shell {#ou-native-pell-gram-minimum}
 
-`ARGUED` Take a positive Pell solution $h^2-2t^2=1$, $h\ge3$, so $N=h^2=2t^2+1$. Consider the whole native integer-prefix orbit of $Y=(1,0,t,t)$, normalized by $h$. Compare direct and folded shortest round arcs of any ordered triple in this orbit with all raw overlaps $U,V,W$ strictly between $0$ and $N$. The [Gram transport formula](appendix-a-hopf-fiber-clocks.md#ou-s3-transport-gram-deficit) gives the loss
+`ARGUED` Take a positive Pell solution $h^2-2t^2=1$, $h\ge3$, so $N=h^2=2t^2+1$. Consider the whole native integer-prefix orbit of $Y=(1,0,t,t)$, normalized by $h$. Compare direct and folded shortest round arcs of any ordered triple in this orbit with all raw overlaps $U,V,W$ strictly between $0$ and $N$. The [Gram transport formula](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport) gives the loss
 
 $$
 \delta(X,Y,Z)=\frac{D}{M},\quad D=N^3+2UVW-N(U^2+V^2+W^2),\quad M=2(N+U)(N+V)(N+W).
