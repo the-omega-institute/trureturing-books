@@ -503,6 +503,43 @@ Here are finite checks for the table. For the initial row subtract the counts of
 
 For a matching factor start from the actual top triple $ABA$, with its endpoints in the two $A$ blocks. The row is $d=(0,-1,1)$ and take $p=-1$. Repeat the successive index pairs $(8,4),(6,12),(11,9)$. Before these three steps the endpoint types, row and left sign are respectively $(AA,(0,-1,1),-1)$, $(BA,(1,0,-1),+1)$ and $(AB,(-1,1,0),-1)$. All indices exist in their parents. The third step returns to the first state, and the gains repeat $0,1,1$. Stop after exactly $n$ steps. Every one of the three rows has coordinate sum zero, so the two zero offsets at level zero have exactly the required displacement. Lifting through the chosen children gives proper offsets with $v-t=d h_n$ at the two top endpoints. The interval crosses the first $A,B$ blocks and has length exactly $m_n$. The sum of $2k w$ differs by $O(n)$ from $(2/3)\sum_{k=1}^n2k$ by grouping complete triples. This proves the lower bound for every residue of $n$ modulo three. Finally $\log(m_n+2)=n\log\Lambda+O(1)$.
 
+**One quarter of an even-level $C$ block.** In the actual word the prefix of length $20$ has charge $-4$, and every factor of length $20$ has absolute charge at most $4$. The same agreement between a prefix and the maximum over all starts holds at every length
+
+$$
+L_r=\frac{h_{2r}(C)-1}{4},\qquad E(L_r)=2r(r+1)\qquad(r\ge1).
+$$
+
+To locate the prefix endpoint inside the initial $\tau^{2r}(A)$, repeat the two child indices $1,7$ from the top down and end at offset zero. These children take $A$ to $B$ and back to $A$. With $e_X$ the coordinate row for $X$, direct multiplication gives $P_1M+P_7=(11,6,3)=e_C(M^2-I)/4$. Summing the skipped lengths over the $r$ pairs telescopes to $L_r$, proving integrality as well. Both indices preserve the sign in the recursion for $Z$. Index $1$ adds zero, and at index $7$ with $k=2j-1$ levels remaining the increment is $-2k-2=-4j$. Since $Z_0=-1$ and the top level is even, the prefix charge is $-2r(r+1)$.
+
+For the upper bound let $n=2r$. Since $L_r<h_n(C)$, every interval crosses zero or one boundary. Use the preceding endpoint formula with $T_k=-Z_k$ and assign a boundary to the following block. For proper offsets $t,v$, keep a row $z$ and signs $p,q$ with $4(v-t)=zh_k-1$. At a common block the roots $(z,p,q)=(e_C,p,-p)$, $p=\pm1$, give the two orientations of the endpoint difference. Crossing a block $X$ gives roots $(e_C-4e_X,p,p)$ and adds the correction $-p d_n(X)$ to $pT_n(t)+qT_n(v)$.
+
+Here is a finite recursion for the upper bounds. Write $-K_i=2k\chi_i+c_i$ with $c=(0,0,1,1,1,1,2,2,2,1,1,1,1)$. From $u=(z,p,q)$ take every $0\le i,j\le12$, including choices unavailable in shorter parents to obtain an upper bound. Form
+
+$$
+v'=(z',p',q')=(zM+4(P_i-P_j),\,p(-1)^{i+1},\,q(-1)^{j+1}),
+\qquad w=p\chi_i+q\chi_j,\quad c'=pc_i+qc_j .
+$$
+
+The two prefix terms contribute $2kw+c'$ before descent. From each root generate successive states, retaining a child at a positive level only if
+
+$$
+\min_{1\le a\le3}(z'h_a-4h_a(A))<0,\qquad
+\max_{1\le a\le3}(z'h_a+4h_a(A))>0 .
+$$
+
+Indeed proper integer offsets give $-4h_k(A)<zh_k<4h_k(A)$. The characteristic polynomial of $M$ is $x^3-11x^2-5x-1$, so each $h_k$ with $k\ge1$ is a nonnegative combination of $h_1,h_2,h_3$. The two tests therefore retain every physical pair. A state at parity $\eta=k\bmod2$ has $z\bmod4=(0,2\eta,1)$, which flips to the opposite phase under the row update.
+
+For reproducibility, the following maxima specify the entire finite calculation. At level one use every index pair with $\sum_X z'_X=1$, without the positive-level test. Both leaf offsets are zero and $T_0=1$, so set $V_1(u)=\max(2w+c'+p'+q')$ over these pairs for odd-phase $u$. For $k=2,3,4,5$, take $V_k(u)=\max_{u\to v'}(2kw+c'+V_{k-1}(v'))$ at the appropriate parity, with an empty maximum equal to $-\infty$. Closing the eight roots under the positive-level tests gives 40 states, 514 retained index pairs counted by source, and 112 terminal pairs. The numbers of finite values at levels one through five are $18,20,20,20,20$.
+
+Put $B_k=\lfloor(k+1)^2/2\rfloor$. For each $u$ take $j=2+\eta$, $D_j(u)=V_j(u)-B_j$ and $a_u=(D_{j+2}(u)-D_j(u))/2$, where $D_{j+2}$ is defined in the same way. Bound the value at later levels of this parity by $U_k(u)=B_k+D_j(u)+(k-j)a_u$. Substitution in the 514 index pairs above gives
+
+$$
+\min_{u\to v'}(2w+a_{v'}-a_u-1)=-8,\qquad
+\max_{u\to v'}(2w+a_{v'}-a_u-1)=0 .
+$$
+
+At $k=4,5$ the inequality $2kw+c'+U_{k-1}(v')\le U_k(u)$ holds by the defining maxima and interpolation. Its left side minus its right side has slope $2w+a_{v'}-a_u-1$ on each parity, since $B_k-B_{k-1}=k+\eta$. This proves the bound by induction from levels two and three. At the eight roots, take the common-block case first, then crossings of $A,B,C$, using $p=-1,+1$ in each pair. The slopes $a_u$ are respectively $0,0,0,0,0,0,-2,2$, exactly canceled by the whole-block corrections. Subtracting $B_2$ from the corrected $V_2$ gives $0,0,-2,0,-2,0,0,0$. Thus every physical interval has absolute charge at most $B_{2r}=2r(r+1)$. With $\log(L_r+2)=2r\log\Lambda+O(1)$, the subsequence has normalized coefficient $1/[32(\log\beta)^2]$.
+
 **Manual derivation.** A lower bound between the peaks also holds at almost every length. For each fixed $0<c<4/(8\log\beta)^2$, there is some $\delta>0$ such that, as the integer $M\to\infty$,
 
 $$
@@ -586,5 +623,5 @@ Hermisson's discussion of multi-letter substitutions with marginal renormalizati
 :::
 
 ::: {.problem #prob-ch39-p2e-tribonacci-exact-length-lower-bound title="The Sharp Lower Coefficient at Exact Tribonacci Lengths"}
-What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $m_n=h_n(A)+h_n(C)$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[24(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
+What is the exact value of $\liminf_{m\to\infty}E(m)/(\log(m+2))^2$? The suffix construction and the subsequence $L_r=(h_{2r}(C)-1)/4$ place the liminf between $1/[48(\log\beta)^2]$ and $1/[32(\log\beta)^2]$. The known limsup is $1/[8(\log\beta)^2]$.
 :::
