@@ -450,6 +450,16 @@ On the two branches the absolute second component is respectively $D$ and $aD$. 
 
 `ARGUED` For a device that reconstructs components from the 64 labeled returns, a uniform bound $\delta$ on each return gives the sufficient component bound $8\delta$ by the signed averages above.
 
+`MODEL` Suppose each of the 64 measured returns has its own unknown additive error $|e_{\ell r}|\le\delta$. Allow every error vector in this box, and retain just the two reconstructed components. Their errors are $u=8\,\mathrm{mean}(\chi_1 e)$ and $v=8\,\mathrm{mean}(\chi_2 e)$, with $\chi_1=\ell_k r_i$, $\chi_2=\ell_k r_j$ and equal weights on addresses.
+
+`ARGUED` Each joint sign of $(\chi_1,\chi_2)$ occurs at 16 addresses. Consequently $|u+v|$ and $|u-v|$ are both at most $8\delta$, giving $|u|+|v|\le8\delta$. Conversely, every point of that diamond is attained by $e_{\ell r}=(\chi_1 u+\chi_2 v)/8$, since the two sign functions are orthogonal. For exact clocks the resulting sharp threshold on the error per return is
+$$
+\delta_*=\frac1{16}\min\{2aD,\,(1-b)A+(1-a)D\}.
+$$
+On a single branch the smallest $\ell^1$ distance between centres is $2aD$, attained by reversing the sign of the smaller second component. Across branches the smallest distance is the sum of the two magnitude differences, attained with matching coordinate signs. For $\delta<\delta_*$ the translated error sets are disjoint. At equality the midpoint of a closest pair belongs to both sets, and the construction above supplies compatible address errors for each preparation.
+
+`CERT` For $Q=13$, the two-component threshold is $6765/1623602$ per return. Keeping the original labeled returns gives a threshold $29$ times as large for these same eight candidates. To reproduce it, use $(w,sx,ty,\epsilon stz)$ with $s,t,\epsilon\in\{\pm1\}$ and $(w,x,y,z)=(1271,341,1189,319)/1802$. For each of the $28$ pairs take the largest absolute difference of $(1+\langle q,g_{\ell r}q\rangle)/2$ over the $64$ addresses. Half the smallest of these maxima is $196185/1623602$.
+
 `ARGUED` For the rational $Q=13$ clock, how many labeled measurements of the full spinor return are needed? Prepare a fresh copy at each of a fixed set $S$ of native addresses. Retain the signed-return reading $b_n$ in the normalization used above, with absolute error at most $\delta$ in each entry. For the eight candidates, the sharp threshold is
 $$
 \rho(S)=\tfrac12\min_{q\ne q'}\max_{n\in S}|b_n(q)-b_n(q')|.
