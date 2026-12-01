@@ -128,65 +128,15 @@ $$
 
 ### 围绕射影接缝的三类得分阈值 {#ou-wrapped-fold-algebraic-score}
 
-**手工推导。** 沿用[正文的相位带与原生比较器](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin)，令 $F=(\pi-D-\eta)/2$。在 $F\le\epsilon<u$ 时，只需检验 $\theta\in T=[\pi-D-\epsilon,\eta+\epsilon]$ 的三类共报及其镜像。三类实际相位分别落在
-$$
-I_0=[\max(-\eta,\theta-\epsilon),\eta],\qquad
-I_+=[u,\min(D,\theta+\epsilon)],\qquad
-I_-=[-D,\min(-u,\theta+\epsilon-\pi)].
-$$
-两类折线独自共报时，正弦比较的归一化半间距至少为 $b\sin u$。普通的直达与折线共报由最近相位对 $\eta,u$ 决定，半间距为 $H_{\rm df}$。跨接缝的三类共报也都容许这对相位，所以它们的最优半间距至多为 $H_{\rm df}<b\sin u$。
-
-固定 $\theta$ 后，每类相位经同一斜率 $d$ 映到一个得分区间。对每种得分顺序取两个相邻间隔的较小者，再在斜率菱形上最大化。所得全间距的一半记作 $H(\theta)$。正弦比较给出正间距，因此可把斜率取到菱形边界。写四条边为 $d=(\sigma_x a(1-s),\sigma_y bs)$，其中 $0\le s\le1$、$\sigma_x,\sigma_y=\pm1$。令 $\rho(s)=\sqrt{a^2(1-s)^2+b^2s^2}$。
-
-对由单位端点 $P,Q$ 界定的短弧，检验非零方向 $z$ 是否在弧内，只需 $\det(P,z)\ge0$、$\det(z,Q)\ge0$ 及 $(P+Q)\cdot z\ge0$。最后一项也处理 $P=Q$。因此每类得分的上端只需比较两个端点及合格的 $\rho(s)$，下端只需比较两个端点及合格的 $-\rho(s)$。候选资格分别由 $d$ 和 $-d$ 的方向检验给出。
-
-一次固定报告上，方向条件与端点得分比较按 $s$ 线性分段。每段的相邻间隔形如 $A+Bs+C\rho(s)$。在分段端点、两间隔交点及各自的驻点上核算较小间隔，便得到 $H(\theta)$。交点和驻点方程经平方至多二次，须用原式筛除额外根。$\epsilon=F$ 时 $T$ 只有一个点，这便给出完整精确阈值。
-
-对于整个 $T$，先在角域裁剪切换处分段，再令 $w=\tan(\theta/2)$。清去正分母后，方向条件、区间间隔与 $\rho$ 的关系都成为实多项式条件。对每个报告 $w$，要求存在一条菱形边上的斜率及一种得分顺序，使每对相邻区间的合格端点或极值之间至少相隔 $2h$。当端点与相移的正弦、余弦为实代数数时，可用实量词消去求最大的 $h$。这就是 $H_*=\min_T H(\theta)$。区间端点连续变动，最小值可达，所以精确条件为 $\delta<D_QH_*$。在等号处，最坏报告的两个误差区间可相接。
-
-例如取 $\eta=\pi/12$、$m=M=5\pi/12$ 与 $\epsilon=F=5\pi/24$。把得分除以同一个 $D_Q$，最优半间距约为 $0.08342298$，正弦比较给出约 $0.07590079$。最优斜率的两个分量均非零。 [分段公式、量词消去与闭式算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303318792)
+见谱截断附录中的[围绕射影接缝的三类得分阈值](appendix-a-window-cutoffs-and-path-memory.md#ou-wrapped-fold-algebraic-score)。
 
 ### 用有限报告网格与零点截断夹住得分阈值 {#ou-wrapped-fold-margin-certificate}
 
-**手工推导。** 在上述短弧条件下，$T$ 与各相位区间非空。在 $T$ 上取有限网格，覆盖半径为 $r$。逐点将 $H(\theta)$ 算到误差至多 $e$，记所得近似值的最小值为 $\widehat H$。则
-$$
-H_{\rm lo}=\max(0,\widehat H-e-2a\sin(r/2))\ \le H_*\le\
-H_{\rm hi}=\widehat H+e.
-$$
-报告角移动 $t$ 时，上面的每个相位区间端点至多移动 $t$。将原相位夹到新闭区间中，两个单位相位向量的弦距至多为 $2\sin(t/2)$。斜率的欧氏范数至多为 $a$，所以每个得分区间的上下端点至多改变 $2a\sin(t/2)$。相邻间隔的半值保有同一个界。依次比较各顺序与斜率时，这个界仍成立。对包含两端的均匀网格，$r$ 是网格间距的一半。$T$ 为单点时 $r=0$。
-
-在[同一三角窗实验](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-fold-overlap-vertical-margin)中，令 $D_Q=R_Q(2)-R_Q(-2)$，并用 $D_\infty$ 表示保留全部零点时的同一差值。窗口常数 $M,S,d,g$ 为正。把 $|\gamma|>Q$ 的读数置零，沿用原采样分布和同一个归一化 $MS$。[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出非平凡零点的实部 $1/2$。当 $Q\ge4096$ 且 $Q>Y$ 时，由正纵坐标计数上界 $N_+(t)\le t\log t$ 分部求和，得 $\sum_{\gamma>Q}\gamma^{-4}\le4Q^{-3}((\log Q)/3+1/9)$。两项平方 sinc 窗的乘积至多为 $16/(d^2g^2|\gamma-Y|^4)$。把正负纵坐标均计入，两端余弦读数之差的绝对值至多为 $2$，所以
-$$
-|D_\infty-D_Q|\le E_Q=
-\frac{256}{MS\,d^2g^2(1-Y/Q)^4Q^3}
-\left(\frac{\log Q}{3}+\frac19\right).
-$$
-这个界用于两个固定滞后读数，随 $Q$ 的阶为 $O(\log Q/Q^3)$。
-
-设 $c>0$ 是该实验已有的割线斜率下界。全谱的同一判别阈值 $D_\infty H_*$ 落在
-$$
-[\max(4c,D_Q-E_Q)H_{\rm lo},\ (D_Q+E_Q)H_{\rm hi}]
-$$
-中。截断实验的区间为 $[D_QH_{\rm lo},D_QH_{\rm hi}]$。得分误差严格小于相应下端时，任何允许报告都可分辨路径。达到或超过上端时，存在共用报告和得分。 [网格界与固定滞后谱尾推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303685903)
+见谱截断附录中的[用有限报告网格与零点截断夹住得分阈值](appendix-a-window-cutoffs-and-path-memory.md#ou-wrapped-fold-margin-certificate)。
 
 ### 两个参考读数也有误差时的判别阈值 {#ou-wrapped-fold-noisy-references}
 
-**模型内推导。** 沿用三类相位带。收到射影线报告后、读取算术分数前，选定一个斜率并得到点击概率 $p=1/2+d_x\cos\phi+d_y\sin\phi$。同一三角窗给出不点击和点击的参考均值 $A$ 与 $A+D$，路线均值为 $A+Dp$。仪器报告这三个均值，每个报告可独立偏离至多 $\delta$。设 $A$ 落在半径为 $\beta$ 的区间，$D$ 独立落在 $[D_-,D_-+w]$，其中 $D_->0$。$\beta=\infty$ 表示偏置没有先验上界。
-
-对于 $0\le p<q\le1$，两条候选路线能给出同一个三项报告，当且仅当
-$$
-D_-(q-p)\le 2\delta+x_0+p\min(w,2\delta-x_0),
-\qquad x_0=\min(2\beta,2\delta).
-$$
-比较两组参数并写 $x=A-A'$、$s=D-D'$。参考读数要求 $|x|\le x_0$、$|x+s|\le2\delta$。当 $s\le0$ 时，$x+ps\le x_0$。当 $s\ge0$ 时，$s\le\min(w,2\delta-x)$，代入后的上界随 $x$ 不减。路线均值之差 $x+ps-D'(q-p)$ 至少为 $-2\delta$ 才能共报，因此 $D'\ge D_-$ 给出必要界。反之，取 $x=x_0$、$s=\min(w,2\delta-x_0)$ 与 $D'=D_-$ 达到上界。若上式成立，这组三项均值之差都在 $[-2\delta,2\delta]$ 中，逐项取中点就是共同报告。
-
-给定射影线报告和斜率，只需检验排序后相邻概率区间的最近端点。若 $\beta\ge\delta$，条件简化为 $D_-(q-p)\le4\delta$。在跨接缝区间对斜率和报告优化，严格判别条件为 $\delta<D_-H_*/2$，等号已经允许共报。若增益 $D$ 已知，任意偏置半径下的严格判别条件为 $\delta+\min(\beta,\delta)<DH_*$。偏置也已知时，恢复 $\delta<DH_*$。
-
-全谱标定可用 $A_Q=R_Q(-2)$ 作区间中心。一项固定滞后的余项只含一个余弦，故 $|A_\infty-A_Q|\le E_Q/2$。由[冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)定位谱和中的零点，再沿用上节零点计数与相同归一化，得到 $\beta=E_Q/2$、$D_-=\max(4c,D_Q-E_Q)$ 和 $D_-+w=D_Q+E_Q$ 的外包区间。共同报告的构造适用于偏置与增益可独立变化的矩形模型。若已有两参数的联合可行域，就在该域中各取一组参数，检验三个均值的逐项差的绝对值是否都能不超过 $2\delta$。对固定概率和多面体可行域，这是线性可行性检验。 [推导、等号见证与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304336604)
-
-两个滞后的余项也可直接用于两个参考均值。令 $B=A+D$，$B_Q=R_Q(2)$，并设 $A$ 和 $B$ 分别落在以 $A_Q$ 与 $B_Q$ 为中心、半径为 $\beta$ 的区间。这个模型在偏置和增益之间保留了约束 $D=B-A$。取 $\beta=E_Q/2$ 可覆盖全谱的两个参考均值。若 $D_Q=B_Q-A_Q>2\beta$，写 $h=q-p$、$X=2\min(\beta,\delta)$。在两项参考读数均可共报的条件下，路线均值之差的最大值是 $-h(D_Q-2\beta)+(1-h)X$。取 $A=A_Q+\beta$、$A'=A-X$、$B'=B_Q-\beta$、$B=B'+X$ 达到它。此最大值不超过 $2\delta$，因此共报恰在它至少为 $-2\delta$ 时发生。
-
-用最坏相邻概率间隔 $2H_*$ 代入，当 $\delta\ge\beta$ 时，严格判别条件化为 $\delta+\beta<D_QH_*$。当 $\delta\le\beta$ 时，条件是 $\delta<H_*(D_Q-2\beta)/(2(1-H_*))$。两式在 $\delta=\beta$ 一致，等号都允许共报。判别保证适用于全谱标定，等号见证在给定的参考区间内构造。 [两项参考区间的精确分离界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304416888)
+见谱截断附录中的[两个参考读数也有误差时的判别阈值](appendix-a-window-cutoffs-and-path-memory.md#ou-wrapped-fold-noisy-references)。
 
 ## 有限精度的回返检验
 
@@ -638,34 +588,17 @@ $$
 
 对这组约束，最坏局部误差放大倍数 $4$ 已是最小。复算时枚举上面 $21$ 个闭路指数向量的全部 $5985$ 种四元子集。用选定第一行作基准相减，只保留差矩阵行列式绝对值为 $1$ 的子集，它们恰好能对任意三个独立单位相位和任意公共偏置进行全局唯一反演。对整数逆的每个行向量 $r$，四个原始读数上的指数为 $(-\sum r_j,r)$。逐行取绝对值之和，再对三行取最大；共有四个子集达到最小值 $4$。对足够小的独立角误差，按最坏行的符号选择各个误差就能达到这个局部放大倍数。
 
+### 隐藏门之后的两帧进度钟 {#ou-postgate-two-frame-progress}
+
+`MODEL` 把一台姿态仪放在 64 卦门之后。仪器在已标定的三轴坐标中读出两根有向正交轴。沿标准 Hopf 联络水平提升的外半圆与 S 弧都从 $q_0=(1-j)/\sqrt2$ 出发，末点分别是 $i q_0$ 与 $q_0j$。只交一帧时，有两道门能把出发与到达读成同一姿态。取 $b=(1+i-j+k)/2$，则对任一左卦 $a$，出发时的 $a q_0\bar b$ 等于 S 弧末点的 $a(q_0j)\overline{bj}$。若初始右相位已标定为零，给每道门附上一个无误差标签可以解除歧义。`CERT` 枚举全部门后，至少需要四种标签。四至七种标签时，逐份主转角误差须小于 $60^\circ$ 才能保证分清端点。八种标签可将这个锐阈值提高到 $90^\circ$。同标签内比较出发和到达的最近姿态，沿最短转动各走一半就得到首次共报。[门标签的最小数与端点误差证书](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298753839)
+
+`ARGUED` 若仪器保存起点帧，门地址和共同右初相都可以未知，只须两者在试次内保持恒定。以当前姿态左乘起点姿态的逆，得到 $a q(t)\bar q_0\bar a$ 所代表的转动。外弧相对转角为 $\pi t$，其转轴是原生坐标轴。S 弧的相对转角也从零严格增至 $\pi$，但在每个内点转轴至少有两个非零坐标。读轴即可选择相应的角度反函数，两端赋相同的进度值，便得到两路共用的连续标量。只读角度时，S 弧的半程与外弧约 $0.56317$ 处会交出同一角度。
+
+`CERT` 两种真实进度若相差至少 $1/180$，在所有门和路线选择下，左相对姿态的主转角距离都大于 $0.99^\circ$。`ARGUED` 两份解释若能交出同一对带误差的帧，逐帧误差 $\eta$ 至多给两份相对姿态留下 $4\eta$ 的距离。因而在 $\eta=0.2475^\circ$ 时，取可行进度范围的中点，单次进度误差小于 $1/360$。用它驱动有限带 $Q=4096$、全跨度为 $B$ 的均匀标定素数二窗，允许每份原始窗读数再有 $B/360\approx1.18436\times10^{-5}$ 的误差，仍能把共报的真实进度差控制在 $1/90$ 内。几何解码可直接复算。把素数窗改写为实际零点采样时，需要本书冻结的经典 RH 和含极点项、伽马项的显式公式。[连续解码与角误差的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298839800) · [素数窗的标定](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298482544)
+
 ### 同钟路线的首末切向与标架输运 {#ou-transverse-route-transport}
 
-在单位旋子球 $S^3\subset\mathbb R^4$ 上，设各腿角长为 $0<a_i<\pi/2$、$s_i=\cos a_i$，每个连续子路径的首末内积等于各腿余弦之积。先用可配平路长的路线求首末切向面积，再把同一条三腿路线与其首两腿合并后的路线比较，计算完整标架的回转。
-
-在同一余弦乘积律下，一次和两次正交可以有相同的端点、路长和时钟读数。取 $0<b<\pi/4$，设 $x=2\arctan(\sin 2b)$、$a=x/2+b$。让两段取角长 $(a,a)$，三段取 $(x,b,b)$。两条路线总角长都是 $x+2b$。由 $1-\cos x=\sin x\sin 2b$ 得 $\cos^2a=\cos x\cos^2 b$，所以也有相同的首末内积。可将两路旋到同一对端点。按[静态乘积时空](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)取同一恒速，允许在接缝改变方向，两路便同时到达且累积同一固有时。
-
-在起点取出发单位切向 $v$，在终点取沿行进方向的到达单位切向 $w$。将两者都投到端点张成平面的正交补，用由起点 $q_0$ 和指向终点的单位切向 $n$ 确定的定向，读有向面积 $D=\det(q_0,n,v,w)$。设首末角距为 $d$。将 $n=(q_m-\cos d\,q_0)/\sin d$ 代入，沿首末两腿分别展开 $v,w$，得到
-
-$$
-D=-\frac{\det(q_0,q_m,q_1,q_{m-1})}{\sin d\,\sin a_1\,\sin a_m}.
-$$
-
-两段时行列式的两个内点参数是同一个折点，$D=0$。三段时，逐段正交余量给出分子绝对值 $\sin a_1\sin a_2\sin a_3$，所以 $|D|=\sin a_2/\sin d$，可恢复中间腿。共同保定向转动保持 $D$，共同反射只改其符号。这个实验在两端各测一根切向，只报告一个标量。取 $\cos b=24/25$、$\sin b=7/25$，三段的 $|D|$ 约为 $0.32514$。两路报告的绝对误差各小于 $|D|/2$ 时必能分开，达到这个误差时可在两值的中点同读。
-
-在标架比较中，三腿路线的顶点为 $q_0,q_1,q_2,q_3$，合并后的路线为 $q_0,q_2,q_3$。记 $t=\arccos(s_1s_2)$、$d=\arccos(s_1s_2s_3)$。
-
-`ARGUED` 要读出被端点和总钟省去的方向信息，让两条路线从 $q_0$ 的同一切标架出发。对每条路线的依次顶点 $v_0=q_0,\ldots,v_m=q_3$，沿每一条前向短弧平行移动标架，再沿直接短弧从 $q_3$ 返回 $q_0$。若 $P_{uv}$ 为单位球上沿短弧从 $u$ 到 $v$ 的 Levi–Civita 平行输运，则回转为 $F=P_{v_m v_0}\circ P_{v_{m-1}v_m}\circ\cdots\circ P_{v_0v_1}$。令 $n$ 为 $q_0q_3$ 的起始单位切向。取横向正交单位向量 $e,f$，使 $e\times f=n$。互换入射与分析方向各测一次，取两项之差的一半，得到
-
-$$
-\chi=\tfrac12(\langle f,Fe\rangle-\langle e,Ff\rangle)
-=\frac{\det(q_0,q_1,q_2,q_3)}{2\sin d}.
-$$
-
-一次转弯的回转留在含 $n$ 的三角切平面，故其 $\chi=0$。对三段路线，沿 $q_0q_2$ 分解成两个三角回转。单位球上两腿为 $A,B$ 的直角三角形给出球面超额 $H$，其中 $\tan(H/2)=\sin A\sin B/[(1+\cos A)(1+\cos B)]$。在 $q_0$ 取正向基 $(E_1,E_2,E_3)$，令 $E_1$ 指向 $q_2$，$q_1$ 的 $E_2$ 分量为负。记 $\sigma=\operatorname{sgn}\det(q_0,q_1,q_2,q_3)$。两个回转依序绕 $E_3$ 与 $-\sigma E_2$，超额分别对应腿长 $(a_1,a_2)$ 与 $(t,a_3)$。把乘积旋子的虚部乘以其实部的两倍，再投影到 $n=(s_3\sin t\,E_1+\sigma\sin a_3\,E_3)/\sin d$，即得 $\chi=\sigma\sin a_1\sin a_2\sin a_3/(2\sin d)$。三个正交余量的模长积正是行列式的绝对值。
-
-固定有序腿长，共同保向等距变换留下两个镜向类，由 $\chi$ 的符号区分。允许共同反射时两类合并，$|\chi|$ 仍可区分两种转弯数。固定首末参考方向时，$F\mapsto\chi$ 在算子范数下的增益恰为一，恢复行列式的增益为 $2\sin d$。两路的标量误差若各至多 $\eta$，恰在 $2\eta<|\chi|$ 时保证分离。等腿缩小为 $a$ 时，间距为 $a^2/(2\sqrt3)+o(a^2)$。例如令每腿余弦为 $3/5$，三个相继的正交余量取正取向，则 $\sin d\,\chi=32/125$，一次转弯时为零。
-
-[首末切向的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299256624) · [标架回转的计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299254770)
+等长路线可具有相同端点与时钟读数；其端点切向、闭路回转角以及标架的定向面积可分别测量。[同钟路线的切向与完整输运推导](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)给出一次与两次转向的比较。
 
 ### 等弧长太极两路的连续姿态标定 {#ou-continuous-gate-tag-registration}
 

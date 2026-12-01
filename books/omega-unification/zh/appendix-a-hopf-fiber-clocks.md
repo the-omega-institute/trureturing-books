@@ -272,6 +272,12 @@ $$
 
 ## 用原生门串实现连续纤维相位 {#ou-fiber-phase-native-word-readouts}
 
+一个固定纤维相位能把两条完整提升路线拉近多少？`MODEL / ARGUED` 在单位基球上，让直达短弧 $PQ$ 与经直角拐点 $O$ 的折行路 $POQ$ 从同一旋子出发作水平提升。设 $a=|PO|$、$b=|OQ|$ 均在 $(0,\pi/2)$ 内，$d=\arccos(\cos a\cos b)$，拐点到底弧的球面高为 $h=\arctan((\cot^2a+\cot^2b)^{-1/2})$。在单位四元数球面的标准距离下，允许两条提升路线按序重新校时，所得弗雷歇距离与像集的豪斯多夫距离均为 $h_3=\arcsin(\sin(a/2)\sin b/\sin d)$。把拐点投到直达大圆面的垂足，按序配对两段提升，其余位置与直达大圆的距离都不超过拐点的距离。固定共同起点时，先走哪一条腿会影响这个值。
+
+若直达路的整条提升可以额外右乘同一相位 $e^{i\psi}$，最小距离降为 $h/2$。霍普夫投影至单位基球至多将距离放大两倍，而把直达路在基底垂足上的提升调至最靠近拐点，就达到下界。[两条水平提升与相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299845774)
+
+要求一条原生门词在所有输入上逐点保持霍普夫读数时，左因子必须是中心元，右因子必须与 $i$ 交换。在二元四面体群里，可能的右因子恰为 $1,-1,i,-i$。因此可用的相对相位仅是 $\pi/2$ 的整数倍。对上述锐角范围，任何非平凡相位在共同起点造成的距离至少为 $\pi/2>h_3$，最优的原生调整就是恒等。若换用可调相位仪，$a=p\epsilon,b=q\epsilon$ 时，自由连续校准比共同起点少付的距离为 $p^5q\,\epsilon^3/[16(p^2+q^2)^{3/2}]+O(\epsilon^5)$。[原生门的全基球约束与可调相位的精度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7299950315)
+
 `MODEL` 对于 $0\le a\le\pi/2$，$64$ 个原生门能以多大精度实现连续纤维相位 $T_a(q)=q(\cos a+i\sin a)$？允许任意长的门串，用带符号旋子上的实算子范数衡量误差。最佳单一门串的误差为 $2\sin(\min(a,\pi/2-a)/2)$。输入 $1$ 时，每串门输出一个赫尔维茨单位元。这 $24$ 个单位元分为 $8$ 个带符号的坐标单位元 $\{\pm1,\pm i,\pm j,\pm k\}$ 和 $16$ 个半整单位元 $(\pm1\pm i\pm j\pm k)/2$，后式的四个符号独立选取。全部 $24$ 个可能输出与 $\cos a+i\sin a$ 的内积至多为 $\max(\cos a,\sin a)$。当 $0\le a\le\pi/4$ 时，恒等变换使误差最小。当 $\pi/4\le a\le\pi/2$ 时，右乘 $i$ 使误差最小。在 $a=\pi/4$ 处，两者在每个单位旋子上的误差都是 $2\sin(\pi/8)$。依次施加门 $1$ 和 $330$ 即实现右乘 $i$。
 
 如果探测器对随机抽取门串所得的带符号输出向量求平均，最小的算子误差为 $(\cos a+\sin a-1)/\sqrt2$。输入 $1$ 的每个赫尔维茨输出 $(w,x,y,z)$ 都满足 $w+x\le1$。将目标垂直投影到 $w+x=1$ 上，投影落在连接 $1$ 与 $i$ 的边内。混合相应的两种右乘，在每个单位输入上均可实现这一投影对应的误差。探测器若再用平均向量的模作归一化，便可对每个输入精确复现目标方向。让两串门的概率分别正比于 $\cos a$ 和 $\sin a$ 即可。此时保留的模为 $1/(\cos a+\sin a)$，这是输入 $1$ 时要求平均向量沿目标方向所能保留的最大值。同时记录这个模，即可分辨方向一致与逐个旋子上作用相同。
@@ -487,9 +493,9 @@ $$
 
 若完整的报告谱与真谱按大小匹配后，每个余弦相差至多 $\eta$，则 $|\widehat D-D|\le8\eta$。以 $2\arcsin(3D/(16\sqrt2))$ 反演（先将输入截入已知角域对应的区间），角误差至多为 $(3/\sqrt2)\sec(\delta_0/2)\eta$。
 
-一次直角折行就能让固定阈值的所有通过位与恒等旋转相同。取模长 $25$ 的三个四元数 $25,\ 20+15i,\ 16+12i+15j$，除以 $25$ 得圆单位 $S^3$ 上的 $x,y,z$。两段短弧和直达短弧的内积依次为 $u=v=4/5,\ w=16/25=uv$，故接角为直角，两路的书内对数钟同读 $-K_0\log(16/25)$。由 Gram 公式，直达与折行的输运保真度损失为 $1/82$。在共用的左平移标架中，先走折行输运再作直达的逆输运，其旋子正比于 $9+k$。把此标架的 $i,j,k$ 对准门所用立方体的三条坐标轴，取相对旋子 $X=(9+k)/\sqrt{82}$ 作门种子，与 $X=1$ 比较。前者的最近节点角为 $\tau=2\arctan(1/9)$，后者为零。前者八个自身匹配余弦均为 $121/123$，其余转角至少为 $\gamma-\tau$。固定 $\delta=\arccos(49/50)$，因 $121/123>49/50$ 且 $\tau,\delta<\delta_0<\gamma/2$，两种种子都恰好在 $u_a=-u_b$ 的八个地址通过。[直达与折行输运的 Gram 公式](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)
+一次直角折行就能让固定阈值的所有通过位与恒等旋转相同。取模长 $25$ 的三个四元数 $25,\ 20+15i,\ 16+12i+15j$，除以 $25$ 得圆单位 $S^3$ 上的 $x,y,z$。两段短弧和直达短弧的内积依次为 $u=v=4/5,\ w=16/25=uv$，故接角为直角，两路的书内对数钟同读 $-K_0\log(16/25)$。由 Gram 公式，直达与折行的输运保真度损失为 $1/82$。在共用的左平移标架中，先走折行输运再作直达的逆输运，其旋子正比于 $9+k$。把此标架的 $i,j,k$ 对准门所用立方体的三条坐标轴，取相对旋子 $X=(9+k)/\sqrt{82}$ 作门种子，与 $X=1$ 比较。前者的最近节点角为 $\tau=2\arctan(1/9)$，后者为零。前者八个自身匹配余弦均为 $121/123$，其余转角至少为 $\gamma-\tau$。固定 $\delta=\arccos(49/50)$，因 $121/123>49/50$ 且 $\tau,\delta<\delta_0<\gamma/2$，两种种子都恰好在 $u_a=-u_b$ 的八个地址通过。[直达与折行输运的 Gram 公式](appendix-a-arc-body-transport.md#ou-s3-transport-gram-deficit-transport)
 
-两种种子连带标签的通过位都相同，故在任一共用的地址权重下，通过概率完全相等。由冻结的临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点全在临界线上。先固定种子与容差，再按解析重数抽取零点，已有的深度一地址律仅为每个标签给出 $(1+O(1/\log T))/64$ 的权重，这里的 $T$ 为零点高度上限。几何上测得的 $\tau$ 是 $\mathrm{SO}(3)$ 转角，单位 $S^3$ 上到最近节点的两个提升之中较近者的测地距离为 $\tau/2$。平面 S 分界弧的半径由其自身的长度标定给出。要把这个比较用于极小圆弧体上的一次、两次正交路线，还须在体的实际度量和联络中指定对应路径与端点标架。把书内钟读数换成物理耗时，还须给出沿路的速率与时钟标定。[固定门词的六素数地址律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [一次与两次直角转弯](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [实际体边界的联络](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)
+两种种子连带标签的通过位都相同，故在任一共用的地址权重下，通过概率完全相等。由冻结的临界线定理 [@thm-ou-ch03-imported-rh]，非平凡零点全在临界线上。先固定种子与容差，再按解析重数抽取零点，已有的深度一地址律仅为每个标签给出 $(1+O(1/\log T))/64$ 的权重，这里的 $T$ 为零点高度上限。几何上测得的 $\tau$ 是 $\mathrm{SO}(3)$ 转角，单位 $S^3$ 上到最近节点的两个提升之中较近者的测地距离为 $\tau/2$。平面 S 分界弧的半径由其自身的长度标定给出。要把这个比较用于极小圆弧体上的一次、两次正交路线，还须在体的实际度量和联络中指定对应路径与端点标架。把书内钟读数换成物理耗时，还须给出沿路的速率与时钟标定。[固定门词的六素数地址律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) · [一次与两次直角转弯](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) · [实际体边界的联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
 
 ### 多个轴的点积能恢复符号吗？ {#ou-fiber-scalar-triad}
 
@@ -650,3 +656,31 @@ $$
 当 $0<\epsilon\le2/9$ 时，令 $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$、$d_\epsilon=4t_\epsilon/(1+t_\epsilon)$。相差 $Hd_\epsilon$ 的顶端对在任何尺度都可共享报告，因为其最佳盒距离等于 $2\epsilon$。选取 $d_\epsilon$ 对应的最佳尺度后，与同一报告兼容的紧高度集合不能含距离更远的点对。取极端兼容高度的中点，即达到最坏误差 $Hd_\epsilon/2$。零噪声时可以精确恢复高度。当 $\epsilon\ge2/9$ 时，带端点在任一尺度均可共享报告，返回带中心达到误差 $H/2$。 [连续高度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
 
 [实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) 延续几何构造与精确法线时钟。
+
+## 极小圆弧体的全局有理射影反射 {#ou-revolved-projective-reflection}
+
+见[极小圆弧体的全局有理射影反射](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection)。
+
+### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
+
+见[边界注册与原生平稳观测](appendix-a-actual-body-transport.md#ou-boundary-native-observation)。
+
+### 几何反射与原生路径配对 {#ou-boundary-native-geometric-reflection}
+
+见[几何反射与原生路径配对](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection)。
+
+## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
+
+见[短正交双路的实际边界输运](appendix-a-actual-body-transport.md#ou-actual-body-holonomy)。
+
+## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor}
+
+见[实际法线联络的双侧有理旋子](appendix-a-actual-body-transport.md#ou-body-normal-bilateral-rotor)。
+
+## 实际圆弧路径上的精确法线正交接合时钟 {#ou-body-normal-right-join}
+
+见[实际圆弧路径上的精确法线正交接合时钟](appendix-a-actual-body-transport.md#ou-body-normal-right-join)。
+
+## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
+
+见[Gram 行列式度量直达与折行切标架输运之差](appendix-a-actual-body-transport.md#ou-s3-transport-gram-deficit)。
