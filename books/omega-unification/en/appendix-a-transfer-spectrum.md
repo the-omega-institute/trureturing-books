@@ -1,4 +1,4 @@
-# Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
+# H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra {#sec-ou-appa-transfer-spectrum}
 
 What spectral readings can identify depends on how their errors are measured. The single occupied interval in §3.2, compatible with Montgomery’s restricted-band pair correlation, gives a comparison between root-mean-square and maximum quantile errors. The six-pole synthetic center of the common heavy-mass certificate then illustrates which readings recover spectral lines, transition endpoints, and relative energy levels for a fixed transfer matrix and two local sources. [§3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2) · [Six-pole synthetic center](appendix-a-core-replay-certificates.md#sec-ou-appa-common-heavy-masses)
 
@@ -251,6 +251,60 @@ One joint native model uses a fixed gain $\kappa>0$ and the blocked transfer $T=
 
 Likewise, put $r_{n,\lambda}(q)=\Pr_\lambda(S_n=n\log(50/49)\mid X_0=q)$. At every finite mark, $r_{n,\lambda}(x)=0<r_{n,\lambda}(v)$ because reweighting removes no legal edge. With the mark visible, the raw-clock conditional variance is strictly positive at each mark of positive probability. With it hidden, the variance is that of $r_{n,\lambda}(q)$ under $\mu(q)p_\lambda$ conditional on $\sigma(q)$ and is again strictly positive. Thus the full persistent RH reweighting retains the joint endpoint/duration obstruction for every state coarser than $\rho$. The bound $0\le r_{n,\lambda}\le1$ ensures convergence of the infinite mark mixture. Projective equality retains the geometric successor and duration of each given address; the current ray alone does not determine the hidden persistent mark's predictive law. Geometric $F$ also has no involutive lift through $\rho$ on this uncollapsed full projective carrier, by the [tip-fiber test](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection); its ordinary rational formula and square-class restrictions retain their stated scope.
 
+<a id="ou-native-persistent-posterior"></a>
+
+**Predictive state of the same persistent native process.** `ARGUED` How much predictive information belongs to the current complete ray and to the hidden mark? The [exact classification in spinor reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) answers this: away from the 24 real binary-octahedral rays, the least deterministic predictive state retaining the ray must also retain the effective mark $z=\kappa\lambda$. The original rational-unit preparation contains only the 12 Hurwitz exception rays. An observer who does not read the mark instead retains the current ray and its history-conditioned posterior. We derive that posterior from the original normalizer.
+
+Keep the full rational unit sphere, orbit-height law $\mu$, complete absolute-ordinate probabilities $p_\lambda$ and fixed positive gain $\kappa$ above. The probabilities still aggregate all signed occurrences with $|\gamma|=\lambda$, counting multiplicities, at the original Poisson center and width. There is no truncation, resampling or refresh. Observe at every instruction epoch, recording each complete ray $x_j=[q_j]$ and each actual raw duration; address labels may be retained or erased. Rays identify antipodal points without collapsing the whole imaginary subspace. Adjacent legal rays determine the unique positive overlap $u=|q_j\cdot q_{j+1}|$ and $\tau=-\log u$, since the actual guard requires positive signed overlap. This contract does not cover endpoint-only records, hidden intermediate instructions or cuts at random physical times.
+
+On the unit carrier write $a=(\ell,r)$ and $g_aq=L_\ell q\overline{R_r}$, where $L_\ell=(1+\ell_1i+\ell_2j+\ell_3k)/2$ and $R_r$ has the same form. Admit exactly $0<u_a(q)=q\cdot g_aq<1$, without turning negative overlaps into legal edges. With the original finite strictly positive weight $w(u)$, define on a native $G$-orbit $O$
+
+$$
+\begin{aligned}
+D_O(z)&=\sum_{a\text{ legal at }q}w(u_a(q))e^{-z\tau_a(q)},\\
+K_z(q,a)&=\frac{w(u_a(q))e^{-z\tau_a(q)}}{D_O(z)},\qquad q\in O.
+\end{aligned}
+$$
+
+Every address and its multiplicity remains in the sum. Acute-edge existence above gives $0<D_O(z)<\infty$. For $h\in G$, the map $a\mapsto hah^{-1}$ bijects the actual alphabet and satisfies $u_{hah^{-1}}(hq)=u_a(q)$. Thus the entire histogram of legal durations is constant on $O$, beyond constancy of the row sum. Write $T_O$ for its finite duration set and $c_O(t)$ for the number of addresses of duration $t$. Given the same persistent mark and the full past, the next duration always has law
+
+$$
+f_{O,z}(t)=\frac{c_O(t)w(e^{-t})e^{-zt}}{D_O(z)},\qquad t\in T_O.
+$$
+
+Multiplication of conditional probabilities proves that successive durations are IID conditional on the mark and starting orbit. The rays need not be independent, and no irreducibility of the acute graph is required. This conditional composition law comes from the original kernel; matching single-step marginals cannot replace it.
+
+For a legal record of length $n$, put $S_n=\sum_{j=1}^n\tau_j$. Conditional on the initial ray and mark, its likelihood is
+
+$$
+\left(\prod_{j=1}^n w(e^{-\tau_j})\right)
+\frac{e^{-zS_n}}{D_O(z)^n}.
+$$
+
+After address erasure, all legal addresses reaching the same successor ray have the same positive overlap. Multiply the leading product by their known multiplicities at each step; this factor is still independent of the mark. The initial ray and mark are independent under the specified product preparation, so Bayes' formula gives
+
+$$
+\pi_n(\lambda)=
+\frac{p_\lambda e^{-\kappa\lambda S_n}D_O(\kappa\lambda)^{-n}}
+{\displaystyle\sum_\nu p_\nu e^{-\kappa\nu S_n}D_O(\kappa\nu)^{-n}}.
+$$
+
+The denominator is finite and strictly positive: after restoring the common positive factor, each summand is prior mass times an actual record probability bounded by one. At $n=0$, $\pi_0=p$. On the binary-octahedral exception, each row has 24 equally weighted addresses and every duration is $\log2$. All marks therefore have the same record likelihood and $\pi_n=p$ throughout.
+
+At the current ray, the predictive probability of the next address is $\sum_\lambda\pi_n(\lambda)K_{\kappa\lambda}(q_n,a)$. Update the posterior with the conditional probability of the next observed record. Hence $(x_n,\pi_n)$ closes all future prediction, and $(x_n,n,S_n)$ realizes it from the specified prior, since the current ray determines its native orbit. A posterior truncation has predictive error controlled by its current posterior tail mass; the initial prior tail mass generally cannot replace it.
+
+Minimality here concerns all future laws. The [infinite raw-clock history proof](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification) shows that the future duration mean recovers $z$ almost surely on each nonexceptional orbit. Different posteriors therefore give different infinite future mixture laws. If all finite cylinder probabilities agreed, their countable-product path laws would agree, contradicting the different distributions of the recovered mark. With the ray retained, posterior equality is thus exactly predictive equivalence; on the exception the posterior can be discarded altogether.
+
+Finite-history statistics have an exact equivalence classification as well. Put $\ell_O(z)=\log D_O(z)$. Differentiating the finite sum gives $\ell_O''(z)=\operatorname{Var}_{O,z}(\tau)>0$, with strictness exactly on nonexceptional orbits. At fixed $n$, equality of posteriors, by taking the ratio of any two positive prior masses, forces equality of $S_n$. If $(n,S)$ and $(n',S')$ give the same posterior, then on every supported mark
+
+$$
+-(S-S')z-(n-n')\ell_O(z)=\text{constant}.
+$$
+
+With at least three distinct marks, strict convexity excludes $n\ne n'$, and then $S=S'$. The original complete zero law has infinitely many distinct marks. With only two supported marks, one posterior odds realizes the state across different $n$; with one mark there is no hidden-mark uncertainty. These statements classify predictive equivalence and do not bound the number of numerical storage registers.
+
+These conclusions assume exact relative weights $w$, known $\kappa$, and exact ray and clock readings. If $\kappa$ is unknown, a single persistent path identifies $z$. It distinguishes neither the sign of the original ordinate nor an occurrence label within an aggregated absolute ordinate. If relative weights are also unknown, $z\mapsto z+c$ and $w(u)\mapsto w(u)u^{-c}$ preserve every conditional kernel wherever $z+c>0$, giving further calibration ambiguity. The real-unit extension keeps finite strictly positive Borel weights. The classification, likelihood and limits are written deductions on the specified `MODEL`, valid for any finite or countable law of distinct finite positive marks with positive masses. Proved RH [@thm-ou-ch03-imported-rh] supplies the actual critical-line zero identity in the original model; these probability deductions are not new RH proofs.
+
 **Which filters of the actual elapsed arc clock preserve positivity?** Keep a symmetric nonnegative edge kernel $A$ on a finite state space and symmetric positive edge durations $\tau_{xy}$. For a real function $f$ on positive elapsed times, form the unnormalized two-instruction kernel
 
 $$
@@ -440,7 +494,13 @@ Take $\tau=1/320$. For sufficiently large $T$, the sets of admissible reports at
 
 Writing $P(x)=\prod_j(x-x_j)$, the endpoint resolvent cofactor gives the complex cross-port amplitude of a spectral function $F$ as a positive constant times $e^{-i\phi}\sum_j(1+88^2x_j^2)F(x_j)/P'(x_j)$. Its maximum magnitude for $|F(x_j)|\le1$ is denoted by $G_*$. The alternating signs of $P'(x_j)$ attain this maximum. Four shifted Cayley factors $C_{a,b}(x)=(x-a+ib)/(x-a-ib)$, applied coherently before compression, suffice. Use the center-width settings $(0.479723,0.050292)$, $(0.634369,0.126901)$, $(0.742948,0.031437)$ and $(0.931137,0.011379)$. With each setting allowed an independent absolute error of $10^{-5}$ in either coordinate, the gain still exceeds $0.99998G_*$. A product of three factors, even allowing inverse factors and a common phase, cannot exceed $0.9997663G_*$. Its phase-corrected real numerator has degree at most six, whereas eight alternating contributions would require seven sign changes.
 
-On an interior latitude of the normalized port Gram model, the labelled axial populations stay fixed as the azimuth varies. With a common phase reference and identical realized settings at both endpoints, the complex cross-port reading changes from $g$ to $-ig$ after a quarter turn. Its separation is $\sqrt2|g|$. The gain bound concerns this calibrated finite generator and requires access to both quadratures of the coherent readout. [Factor-count argument, interval bounds and independent reproduction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270441655)
+On an interior latitude of the normalized port Gram model, varying the azimuth leaves the labelled axial populations fixed. With a common phase reference and identical realized settings, a quarter turn sends the complex readout $g$ to $-ig$, a separation of $\sqrt2|g|$. The gain bound requires a calibrated finite generator and access to both quadratures of the coherent amplitude. [Factor-count argument, interval bounds and independent reproduction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7270441655)
+
+**The error radius for two power readings through three windows (`MODEL / ARGUED / CERT`).** Use the eight zeros above with the same realized ordinates in both route fits. By [@thm-ou-ch03-imported-rh], removing the real part $1/2$ leaves the phase $e^{i\gamma_j t}$. Measure time in units of the direct journey. At equal angular speeds with no pause at the corner, the broken journey takes two units. Read at arrival and again $3.77558$ units later. Each route can fit its own spectral clock $t\mapsto vt+b$, with $0.29585\le v\le0.29685$ and $|b|\le10^{-5}$. [The octant routes](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
+
+Give the zeros raw masses $a_j=2\operatorname{sinc}^4(0.062\gamma_j)\operatorname{sinc}^4(0.005\gamma_j)$. Each endpoint of the nominal height windows $[11,44]$, $[12,45]$ and $[13,46]$ can move by at most $r$. The lower edge is sharp and inclusive. The upper edge $u$ transmits $(u-\gamma_j+h)/(2h)$ clipped to $[0,1]$, with $0<h\le0.001$. The three windows may individually omit raw mass at most $0.3$, $0.8$ and $1.17$, respectively. Multiply their transmissions and normalize the retained masses to weights $p_j$. Set $\theta=(\sum_{j=2}^8a_j-0.8)/a_2$ and choose $0\le\alpha\le\theta$. Setting $r=46-\gamma_2+h-2h\alpha/\theta$ gives $46-\gamma_2-h\le r\le46-\gamma_2+h$. The third window can then transmit as little as $\alpha/\theta$ at the second zero, and the second window can transmit as little as $\theta$. Their minima can be attained together, giving combined transmission $\alpha$. Each fit uses one coherent preparation, subtracts a calibrated additive background, and uses the same gain magnitude at the reference and both exposures. With $F(t)=|\sum_j p_j e^{i\gamma_j t}|^2$, the ordered reports are $F(qv+b)/F(b)$ and $F((q+3.77558)v+b)/F(b)$, with $q=1$ for the direct route and $q=2$ for the broken route.
+
+Take $\alpha=0.55$. In a closest pair of clean reports, the direct fit keeps only the first two zeros, transmitting the second at $55\%$, and uses $v=0.29685$, $b=10^{-5}$. The broken fit keeps the first seven and uses $v=0.29585$, $b=-10^{-5}$. Half the largest coordinate gap is the sharp error radius per reading, between $0.15805$ and $0.15807$. If the absolute error in each reading is strictly below that radius, the route is uniquely determined. At the radius itself the midpoint of the two reports is compatible with both routes. Fixing the broken clock at the direct fit's corner would overstate the radius by $0.00106$ to $0.00107$. At $\alpha=0.50$ a closest broken fit still keeps the first seven zeros, with $b=10^{-5}$ and $v$ between $0.29632$ and $0.29636$. As $\alpha$ rises further, the broken clock first lowers $v$ to its allowed minimum, then varies only $b$. The interval where only $b$ varies has width between $0.000031$ and $0.000034$ in $\alpha$. [Closest-fit argument and interval computation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301395653)
 
 **Reading the turn with a tilted memory window.** **Labeled readout (synthetic example, `MODEL`).** Consider a different synthetic catalogue restricted to $g\ge\sqrt{23}/2$, with consecutive heights $3$ and $4$. Give height $3$ weight $5476/11053$ and height $4$ the remaining weight. The mean squared height is $H=19788/1579$. In a common calibrated orthonormal frame, put $r=4g/(1+4g^2)$. The first and second turns have endpoints $v_1=(r,0,y)$ and $v_2=(0,r,y)$. With the same preparation they have identical axial and paired Li-type readings. Allow each stage to choose its own normalized nonnegative weights on the catalogue while preserving $H$.
 

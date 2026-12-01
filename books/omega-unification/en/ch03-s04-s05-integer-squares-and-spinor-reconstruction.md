@@ -1,8 +1,8 @@
-# 3.4.1.1.5 Integer Squares and Spinor Reconstruction
+# D.6 Integer Squares and Spinor Reconstruction
 
 [Native gate directions](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-four-leg-native-axes) specify which components a detector can read. An integer square supplies two preparations with the same timing. Keeping the gate addresses lets the observer distinguish the reflected preparations and reconstruct a unit spinor up to overall sign.
 
-## 3.4.1.1.5.1 Right-angle bounds and readings on a rational square {#square-ou-right-corner-coordinate-height}
+## D.6.1 Right-angle bounds and readings on a rational square {#square-ou-right-corner-coordinate-height}
 
 `ARGUED` How small can an exact right corner be when a rational projective preparation is specified by primitive integer coordinates? Let $A,B,C\in\mathbb Z^4$ represent its successive vertices, choose acute lifts and bound their coordinate magnitudes by $H$. Both legs must have positive length. With leg angles $a,b$, the right relation gives
 
@@ -38,7 +38,7 @@ $$
 
 For equality at fixed norm, take $n\geq1$, $x=n+1$, $y=n$ and $B=(x^2,xy,xy,y^2)$. Its coordinates are primitive, its height is $H_n=x^2$ and its norm is $M=x^2+y^2$. Read each leg as one word. The native involutions $q\mapsto kq(-j)$ and $q\mapsto iq(-k)$ swap the two columns and the two rows, respectively, of the coordinates arranged in a square. Take their images of $B$ as the first and last vertices. All three vertices have height $H_n$. Each adjacent normalized overlap is $s=2xy/M=1-1/M$, and the endpoint overlap is $s^2$, so the corner is exactly right and $T/K=-2\log(1-1/M)$. This attains the norm bound for every $n$. As $H_n/M\to1/2$ and $H_{n+1}/H_n\to1$, the minimum over native word corners of height at most $H$ satisfies $\lim_{H\to\infty}H T_{\min}(H)/K=1$.
 
-### 3.4.1.1.5.1.1 Timing and transport on an integer square {#square-ou-native-integer-square-observers}
+### D.6.1.1 Timing and transport on an integer square {#square-ou-native-integer-square-observers}
 
 `ARGUED` The same integer preparation separates two operational tests. Parameterize the unit spinors by $q(u,v)=e^{iv}e^{ju}$, with $u=v=\theta=\arctan(y/x)$ initially, and put $a=\pi/2-2\theta$. A row or column swap changes the corresponding angle from $\theta$ to $\theta+a$. The four vertices form a square whose sides are short great-circle arcs. At each corner the two unit coordinate tangents are orthogonal. The two routes to the opposite vertex each take time $2a/v_0$ at constant speed $v_0>0$. Its direct arc has length $c=\arccos(\cos^2 a)$, and on the same integer family the excess arrival time of either route satisfies $\sqrt{H_n}(2a-c)/v_0\to(2-\sqrt2)/v_0$. Their two-leg logarithmic clocks also agree with the direct clock.
 
@@ -73,7 +73,7 @@ Conjugating by an orbit action moves any starting point to the chosen base and p
 
 `ARGUED` Each dimension is minimal for rational additive readings that determine clock equality over arbitrarily long recorded walks. For each independent overlap choose an out-and-back walk from the base realizing it. The inverse of each elementary instruction is elementary, and the inverse of a complete native word is realizable in the finite generated group. Thus each walk belongs to the same arc convention, returns to the base with identity tangent transport, and has twice the overlap's valuation vector. If the number of rational coordinates were smaller than the rank, the readings of these walks would satisfy a nonzero integer relation. Splitting its positive and negative multiplicities gives two concatenations with identical readings. Their prime totals differ by independence, so their log times differ. This applies even when the endpoint and tangent transport are already fixed.
 
-### 3.4.1.1.5.1.2 Two preparations with the same square readouts {#square-ou-native-square-reflection}
+### D.6.1.2 Two preparations with the same square readouts {#square-ou-native-square-reflection}
 
 `ARGUED` Do rightness and all swap-word overlaps identify the preparation? Write $R,C$ for the row and column swaps. In their common orthonormal basis $e_{\epsilon\eta}=(1,\eta,\epsilon,\epsilon\eta)/2$, with signs $\epsilon,\eta=\pm1$, write $h_{\epsilon\eta}=q\cdot e_{\epsilon\eta}$. The squared coordinates form a probability table. The overlaps with $Rq,Cq,RCq$ are the means of $\epsilon,\eta,\epsilon\eta$ in that table. For positive acute legs the right relation therefore says the covariance is zero. Its exact factorization is
 
@@ -107,7 +107,7 @@ This follows by inverting the table of its four moments $1,X,Y,XY$. All entries 
 
 To pass from one class to the other, at least one coordinate must change sign. Flipping a smallest coordinate attains the minimum chord distance between the two classes, including minimization over the spinor lifts. That distance is $2\min|h_{\epsilon\eta}|=\sqrt{(1-X)(1-Y)}=2\sin(a/2)\sin(b/2)$ for $X=\cos a$ and $Y=\cos b$. At short angles this is asymptotic to $ab/2$. Thus the precision needed for direct state observation to separate the classes depends on the product of the two leg angles. Expectation values formed only from the internal swap overlaps agree exactly on the two classes, at every precision.
 
-### 3.4.1.1.5.1.3 A single gate to distinguish the reflected preparations {#square-ou-native-square-single-gate}
+### D.6.1.3 A single gate to distinguish the reflected preparations {#square-ou-native-square-single-gate}
 
 `CERT` A single extra native instruction can resolve the two matched integer preparations without an independently prepared reference spinor. Compare the signed return readings $\kappa(q,gq)$ and $\kappa(q',gq')$, with $q=B/M$ and $q'$ its reflection. Among the $64$ elementary gates the absolute differences, multiplied by $2M^2$, take the following values.
 
@@ -134,7 +134,7 @@ $$
 
 Indeed each squared difference is bounded by $|p-p^0|$ and also by $(p-p^0)^2/p^0$. The reciprocals of the four right probabilities sum to $16/[(1-X^2)(1-Y^2)]$. At fixed acute $a,b$ the exact linear sensitivity is $D/|\delta|\to1/(2\sin a\sin b)$ as $\delta\to0$. This factor grows when the legs shrink. The uniform square-root exponent is sharp if the side lengths can vary. Set $X=Y=1-2t$ with $0<t<1/2$ and choose $\delta=-4t^2$. The measured table stays nonnegative for all sufficiently small $t$, while its $--$ entry falls from $t^2$ to zero. Consequently $D\geq t=\sqrt{|\delta|}/2$. The two error laws describe the same inverse problem under different control of the leg lengths.
 
-## 3.4.1.1.5.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
+## D.6.2 Reconstructing a spinor with labeled gates {#square-ou-native-return-tomography}
 
 `ARGUED` What if the coordinate signs of two preparations have never been aligned? For each six-line address read $b_{\ell r}(q)=\kappa(q,g_{\ell r}q)$ on a fresh copy, retaining its label. Here $\ell,r\in\{\pm1\}^3$ are the two imaginary sign triples, and $O_q$ is the proper rotation of imaginary quaternions by conjugation with $q$. The overlap equals the dot product of the two unit quaternions $(1+\ell)/2$ and $q(1+r)\bar q/2$. Thus
 
@@ -176,6 +176,73 @@ Equality in Cauchy–Schwarz makes $\ell\cdot t=\pm3$ possible only when $t=\pm\
 Conversely, $g(-q)=-gq$ and $u_{\ell r}(-q)=u_{\ell r}(q)$, so antipodal equality preserves the guards, every weight and row normalization, positive raw clocks and every addressed successor class; it refines $\ker\rho$. Induction over instructions retains the probability, all durations and successor classes of every finite legal addressed word. This proves necessity and sufficiency using the existing observations. The table of exact means at the [twelve native references](#ou-twelve-native-rh-readout) also reads this projective state.
 
 The guard/duration identifiability argument also applies to all nonzero rational rays and to real rays using the homogeneous normalized overlap above. Rational unit spinors cover only rays of squared-norm class one. The stationary probability here remains the original rational unit height law; no preparation on the other square classes is introduced. At a fixed visible persistent spectral mark the same strictly positive weights retain the conclusion. With the mark hidden, recovering the current ray recovers the geometric state and does not establish recovery of the hidden mark's posterior predictive law.
+
+<a id="ou-native-mark-erasure"></a>
+
+**When can the persistent mark be erased?** `ARGUED` For the [original persistent spectral process](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior), geometric reconstruction leaves a probability-row classification to settle. Take known strictly positive weights, at least two distinct finite positive supported marks and fixed $\kappa>0$, and put $z=\kappa\lambda$. With the complete ray retained, the mark can be erased exactly on
+
+$$
+\mathcal E=\{[q]:O_q\text{ is a signed coordinate-permutation matrix of determinant one}\}.
+$$
+
+This set has 24 real projective rays and exactly 12 on the original rational-unit carrier. Each row there has 24 legal addresses, all of probability $1/24$ and raw duration $\log2$. At every other ray, distinct effective marks already give distinct one-step conditional rows. The exception describes all future laws; we prove its exactness and invariance together.
+
+For any two legal addresses, the original normalizer cancels to give
+
+$$
+\frac{K_z(q,a)}{K_z(q,b)}
+=\frac{w(u_a)}{w(u_b)}e^{-z(\tau_a-\tau_b)}.
+$$
+
+Two distinct finite $z$ therefore have the same row exactly when all legal durations in that row agree. To classify this geometric condition, fix a right sign triple $r$ and put $t=O_qr$ and $M=\sum_i|t_i|$, with $\|t\|=\sqrt3$. If $t$ has at least two nonzero coordinates and is not a sign triple, equality in Cauchy–Schwarz gives $M<3$. Choose the left signs aligned with $t$, then flip a smallest nonzero absolute coordinate $m$. The resulting distinct dot products are $M$ and $M-2m$. The latter is nonnegative and both are below three, so both overlaps $(1+\ell\cdot t)/4$ lie strictly in $(0,1)$ and give distinct durations.
+
+Thus a constant-duration row requires each $O_qr$ to be a sign triple or a vector with one nonzero coordinate. The eight sign vertices give four lines, with absolute dot product one between representatives of distinct lines. At most one image line can be a coordinate axis, since dot products of coordinate-axis images have absolute value zero or three. There is consequently at least one sign-triple image. Such an image gives legal overlap $1/2$, whereas an axis image gives $(1+\sqrt3)/4$; constant duration excludes their coexistence. All eight vertices must map to cube vertices. Their convex hull is preserved, so its faces and face normals are permuted, making $O_q$ a signed coordinate permutation.
+
+Conversely, such a matrix gives $\ell^{\mathsf T}O_qr\in\{-3,-1,1,3\}$. Only the value one passes the guard, giving overlap $1/2$. The other overlaps are $-1/2,0,1$, all excluded. For each right triple exactly three left triples give one, so there are $8\cdot3=24$ legal addresses. This also treats the zero-duration, zero-overlap and negative-overlap boundaries. At $\kappa=0$ all marks have identical conditional kernels. Allowing zero weights can remove distinct-duration edges, so the exact classification requires the stated positivity and finiteness conditions.
+
+Conjugation by each Hurwitz factor is a signed coordinate permutation, and
+
+$$
+O_{Aq\bar B}=O_A O_q O_B^{-1}.
+$$
+
+Hence $\mathcal E$ and its complement are invariant under every native gate and its inverse. Mark blindness on the exception persists at every successor. Multiplication gives probability $24^{-n}$ for every legal addressed history there, independent of the mark. Off the exception, the probability ratio already proves necessity. Erasing addresses while retaining all rays gives the same conclusion: legal addresses to one successor ray share its unique positive overlap, so aggregation multiplies by known multiplicities. Distinct durations reach distinct successor rays, and their probability ratio still distinguishes $z$ strictly.
+
+To check the real and rational-unit domains, write $e_0=1,e_1=i,e_2=j,e_3=k$. The unit lifts of $\mathcal E$ are exactly
+
+$$
+\{\pm e_i\}_{i=0}^3\ \cup
+\{(\pm1\pm i\pm j\pm k)/2\}\ \cup
+\{(\pm e_i\pm e_j)/\sqrt2:0\le i<j\le3\}.
+$$
+
+The first two sets are the 24 Hurwitz units, whose conjugations are even sign changes and three-cycles. The last set has 24 elements: quarter turns about coordinate axes and half turns about coordinate face diagonals also permute the axes. All listed units are distinct. There are $3!\,2^2=24$ proper signed coordinate permutations, each with two unit-quaternion lifts, so the 48 listed units exhaust them. Antipodal identification gives 24 real rays. The last set has no rational unit representative, but has rational representatives $e_i\pm e_j$ of squared-norm class two. The part of the exception lying in the original square-class-one carrier is exactly the 12 rays $H/\{\pm1\}$. The set $H$ is one native orbit of minimum height one, so the original height law gives exceptional mass $24/Z>0$. It is a finite null set under the real Haar preparation.
+
+<a id="ou-native-least-predictive-factor"></a>
+
+**Minimality of the deterministic predictive factor.** On the original latent state $(x,\lambda)$ define
+
+$$
+J(x,\lambda)=
+\begin{cases}(x,*),&x\in\mathcal E,\\(x,z),&x\notin\mathcal E.\end{cases}
+$$
+
+The set $\mathcal E$ is Borel and invariant. Its rows are mark-independent, while off it $J$ retains the full effective state. Thus $J$ is a measurable Markov factor preserving original addresses, guards, durations and all finite history laws. More precisely, $\sigma(J)$ is the least Markov-operator-invariant sigma algebra containing the complete current ray. Invariance means that $Pf$ remains measurable in this algebra for every bounded function $f$ measurable in it; this is not minimization of a one-step average under one preparation.
+
+For leastness, any such algebra makes the next-ray conditional law measurable. Approximate the bounded Borel function $u(x,y)=|q\cdot q'|$ by simple rectangle functions of the current and next rays. It follows that $M(q,z)=\mathbb E_z u(q,q_{\rm next})$ is measurable as well. Differentiation of the finite row gives
+
+$$
+\partial_z M=-\operatorname{Cov}_z(u,\tau),\qquad
+\operatorname{Cov}_z(u,\tau)=\frac12\sum_{a,b}K_z(q,a)K_z(q,b)(u_a-u_b)(\tau_a-\tau_b).
+$$
+
+Since $\tau=-\log u$ strictly decreases, every summand is nonpositive. Off the exception distinct durations occur with positive probabilities, making the covariance strictly negative. Thus $M(q,z)$ is continuous and strictly increasing there. Extend the same finite sum to real parameters $r\ge0$; its inverse is
+
+$$
+z=\inf\{r\in\mathbb Q_{\ge0}:M(q,r)\ge M(q,z)\}.
+$$
+
+The right side is measurable, so every admissible algebra contains $J$. For a standard-Borel observation factor $h$, this means that a measurable $F$ satisfies $J=F\circ h$. The same bounded overlap mean remains visible after address erasure, so the proof still applies. Known $\kappa$ makes $z$ equivalent to $\lambda$; a single supported mark requires no additional storage. This classification does not measure latent $z$ from one current-ray reading. An observer hiding it needs the [history posterior](appendix-a-transfer-spectrum.md#ou-native-persistent-posterior). If an observation must be a function of the current visible ray alone, no such preparation-independent predictive closure exists off the exception.
 
 `ARGUED` **What can a fixed reference see?** Let $q,q'$ be the terminal spinors of two paths in the same calibrated frame. Prepare a separate unit reference $h$. On a fresh copy at each labeled bilateral gate $q\mapsto a q\bar b$ of §38.18, read the squared overlap $P_{ab}(q)=|\langle h,a q\bar b\rangle_{\mathbb R^4}|^2$. Give all $64$ addresses equal weight. Two paths with the same projective endpoint give identical intensities at every address. Conversely, the table distinguishes any two different projective endpoints, even with the reference held fixed.
 
@@ -292,7 +359,7 @@ A known native continuation $g(q)=Lq\bar R$ permutes the table labels: $F(gq)_r=
 
 If a reference is redrawn independently and uniformly on every trial and its label erased, $\sum_r rr^{\mathsf T}=3I_4$ gives mean click probability $1/4$. In the common two-channel model, let $K_b$ be the conditional law of the entire spectral record when the comparator bit is $b$. The unlabeled record law is then $(3/4)K_0+(1/4)K_1$, identical for every endpoint. Reusing one hidden reference across records defines a different experiment. The finite fourth-moment identity justifies this projector reconstruction; it supplies no general Haar average or coercivity estimate for nonpolynomial spectral observables.
 
-### 3.4.1.1.5.2.1 How small an endpoint difference can four calibrated gate settings detect? {#ou-four-native-hopf-gain}
+### D.6.2.1 How small an endpoint difference can four calibrated gate settings detect? {#ou-four-native-hopf-gain}
 
 `ARGUED` Use the same unit Hopf axis $v=(x,y,z)$ on every prepared copy and read the output direction in three dimensions. Apply the empty instruction and addresses $30030,462,2730$, undoing the known left rotation on each reading. For a gate $q\mapsto Lq\bar R$, the effective body axis is then $\bar RvR$. The four body axes $M_jv$ are, in order,
 

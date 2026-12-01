@@ -997,4 +997,4 @@ The diagonal of the commutator vanishes, and each of the two cyclic products con
 
 Applying this test to the three-zero fit requires exact matrices in a common calibration and a derivation of the tick counts from shell dynamics. A physical model must also satisfy the heavy-block perturbativity bounds under the same dynamics.
 
-Supplementary boundary audits covering lepton–neutrino witnesses, covariant functional-calculus obstructions, multi-character Higgs gates, and dynamical $\mathbb{Z}_3$-breaking shell quartics (Sections 8.4.3–8.4.6) are collected in [Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md).
+Supplementary boundary audits covering lepton–neutrino witnesses, covariant functional-calculus obstructions, multi-character Higgs gates, and dynamical $\mathbb{Z}_3$-breaking shell quartics (Sections 8.5.1–8.5.4) are collected in [Section 8.5: Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md).
