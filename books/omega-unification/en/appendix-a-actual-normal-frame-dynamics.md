@@ -295,30 +295,7 @@ C_*\gamma^{-2}-(B_{\mathrm{body}}+\kappa P_\perp)\gamma^{-4}+O(\gamma^{-6}).
 $$
 Relative to the ideal normal readout, the actual readout retains its fourth-order advantage exactly when $\kappa<(B_*-B_{\mathrm{body}})/P_\perp$ at this order. The crossover is in $(0.02710385,0.02710387)$. This quantifies the resolution lost when the common linear readout axis is perturbed.
 
-### The obstruction to tilted joins away from the waist {#ou-body-intrinsic-nonwaist-obstruction}
-
-`ARGUED` Consider shrinking intrinsic three-leg routes converging to a regular latitude $\lambda_0$ of the body. Require both joins to be right in the actual and round normal metrics, and require the endpoint normal overlap to be the full product of the three consecutive overlaps. If the leading middle leg is angular and both leading outer legs have nonzero meridional components, then $\lambda_0=0$. A strictly feasible tangent length bracket alone can occur away from the waist, so it is necessary to retain both right-join equations beyond their tangent limits.
-
-The actual and normal metrics have the forms $a_i^2d\lambda^2+r_i(\lambda)^2g_{S^2}$, with $(a_1,r_1)=(h,h\cos\lambda-1/2)$ and $(a_2,r_2)=(1,\cos\lambda)$. At the first join vertex $B$, use angular geodesic coordinates on the unit sphere and write $(\delta_A,y_A)$ and $(\delta_C,y_C)$ for the latitude and angular increments toward $A,C$. Use a scale $\epsilon$ with $\delta_A/\epsilon$ tending to a nonzero limit, $\delta_C=o(\epsilon)$ and $|y_C|/\epsilon$ tending to a positive limit. Both right conditions imply $y_A\cdot y_C=o(\epsilon^2)$.
-
-Let $k_i=a_i^2/r_i^2$ and $\Gamma_i=-r_i r_i'/a_i^2$. For the logarithm of a geodesic with coordinate increment $(\delta,y)$, the latitude component is $\delta+\Gamma_i|y|^2/2+O(\epsilon^3)$ and the angular component is $y+(r_i'/r_i)\delta y+O(\epsilon^3)$. Divide each right-join inner product by $r_i^2$ and subtract the normal equation from the actual one. The common leading angular dot product cancels. Its correction is $o(\epsilon^3)$ by the leading right angle. Since $\delta_C=o(\epsilon)$, the remaining relation is
-$$
-0=(k_1-k_2)\delta_A\delta_C
-  +\tfrac12(k_1\Gamma_1-k_2\Gamma_2)\delta_A|y_C|^2+o(\epsilon^3).
-$$
-Dividing by $\delta_A$, and using $k_1>k_2$, yields
-$$
-\delta_C=-\frac{\sin\lambda_0}{2(h/r_1(\lambda_0)+\sec\lambda_0)}|y_C|^2+o(\epsilon^2).
-$$
-At the other join $C$ the same computation applies with the nonzero meridional outer leg toward $D$ and the middle step toward $B$. The angular length $|y_C|$ is the same in either direction. The latitude increment changes sign, while the coefficient on the right has the same limit. Adding the two equations forces $\sin\lambda_0=0$, so the limiting regular latitude is the waist.
-
-For an explicit tangent comparison, take $\cos\lambda_0=4/5$, $\sin\lambda_0=3/5$, and three equal leading normal lengths with $x=24/25$, $s=7/25$. Replace the waist angular metric scale by $R_{\mathrm{eff}}=r_1(\lambda_0)/\cos\lambda_0$. The same tangent formulas give $M>U>0$ and $\sqrt{M^2+U^2}<T<M+U$, with upper margin in $(0.00168,0.00169)$. The replay verifies this bracket. The nonzero cubic obstruction shows why these tangent lengths do not lift to simultaneous right joins at that latitude.
-
-At every fixed nonzero regular latitude the leading design must therefore have one pure meridional leg and two pure angular legs if its transverse coefficient is nonzero. If the middle leg has a meridional component, the difference of the two tangent inner products makes both outer legs angular. Their mutual normal orthogonality then makes the middle leg purely meridional. If the middle leg is angular, the obstruction gives a purely angular outer leg, so normal orthogonality makes the remaining leg purely meridional. For the positive angular lengths $X>Y$ and meridional length $M$, the tangent length inequality still gives $M\le(\sqrt X-\sqrt Y)^2$, irrespective of order. Put $s=\sqrt{Y/X}$, $m=M/X$ and $e_{\mathrm{eff}}=R_{\mathrm{eff}}/h$. The curvature-calibrated leading coefficient is
-$$
-\frac{e_{\mathrm{eff}}m s^2}{8(1+s^4+e_{\mathrm{eff}}^2m^2)^{3/2}}.
-$$
-It increases in $e_{\mathrm{eff}}$ throughout the allowed range since $1+s^4>2e_{\mathrm{eff}}^2m^2$. The waist maximizes $e_{\mathrm{eff}}$. Thus the pure-leg coefficient at nonzero regular latitude is at most the meridian-middle waist bound $0.00209486$. The larger tilted optimum over families approaching a regular point can occur only at the waist.
+The [obstruction to tilted joins away from the waist](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction) also applies to families approaching the tip.
 
 ### The middle leg lies exactly on the waist {#ou-body-intrinsic-waist-middle-rigid}
 
@@ -355,6 +332,37 @@ Differentiating the pure-leg coefficient on the limiting length cap gives this p
 The [finite-scale tilt shift](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-waist-optimal-tilt-shift) and [fourth-order gate comparison](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-waist-quartic-gates) are developed in G.12.1.
 
 The tip construction, its transport bounds and the inverse problems for equal-time corners are developed in [G.12.1 Equal-Time Tip Corners and Joint Readouts](appendix-a-tip-joint-clock-and-transport.md).
+
+### How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-clairaut-speed-noise}
+
+`ARGUED` Fix the two equal-length Clairaut routes $\Gamma_1,\Gamma_2$ of G.10. Let $s$ denote arclength in the actual spatial metric $g_B$ and $L$ their common length. In the static metric $g=-c^2n^2dt^2+g_B$, $c$ is the speed of light and $n$ is a smooth lapse shared by the routes. Fix clock-rate bounds $0<m<M$ and require $m\le n\le M$. Along route $i$, the measure $\mu_i=(n\circ\Gamma_i)_*ds$ assigns to each set $E$ of clock rates the length of the route on which the rate lies in $E$. On each run, hold the coordinate speed $v=ds/dt$ constant and let $\tau_i(v)$ be the total proper time on the carried clock at arrival. Substituting $dt=ds/v$ gives the scan reading
+
+$$
+v\tau_i(v)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu_i(\lambda),
+\qquad z=(v/c)^2,\quad 0<v<cm.
+$$
+
+Fix a common arclength interval of length $B>0$ inside the regular band where the angular tracks are disjoint. Fix a speed cap $0<v_*<cm$ and put $q=(v_*/(cm))^2<1$. [Constant-speed sweeps and clock-rate distributions in G.10](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+For an integer $K\ge0$, take $\lambda_j=m+j\Delta$ for $0\le j\le K+2$, with $\Delta=(M-m)/(K+2)$. The row of ones and the rows $(\lambda_j^{1-2k})_j$ for $0\le k\le K$ give $K+2$ rows and $K+3$ columns, hence a nonzero real null vector $d$. The first row balances its positive and negative parts. Scale $d=d^+-d^-$ so that $\sum_j d_j^+=\sum_j d_j^-=1$.
+
+Put $A=B/4$. Give plateau $j$ lengths $b_j+A d_j^+$ and $b_j+A d_j^-$ on the respective routes. The common lengths $b_j>0$ and two common end collars at rate $m$ together occupy $B/4$. Ascend from $m$ to $M$ in steps of arclength $B/[4(K+2)]$ each, then return from $M$ to $m$ over $B/4$. Each profile thus occupies exactly $B$.
+
+Rescale the same smooth monotone shape $\theta:[0,1]\to[0,1]$, rising from $0$ to $1$ with flat ends, for every transition. Each rise has height $\Delta$ and the single return has height $M-m$, so both have absolute arclength derivative at most $4(M-m)\|\theta'\|_\infty/B$. Use the smooth extension of G.10. Write $h_i(s)$ for the two clock-rate profiles and set both equal to $m$ outside the chosen interval. In the regular band, arclength on both routes is the same smooth function $s(u)$ of the meridian coordinate $u$. Let $\omega$ denote angular position and take the fixed angular cutoffs $0\le\chi_i\le1$ with disjoint supports, each equal to $1$ on its own track. Set $n_K=m+\sum_{i=1}^2\chi_i(\omega)[h_i(s(u))-m]$ there and $n_K=m$ outside the band. This gives one smooth field $m\le n_K\le M$ shared by both routes for each $K$. Since $s(u)$ and the cutoffs have bounded derivatives on the fixed regular band, $\|\nabla_{g_B}n_K\|_\infty$ is bounded independently of $K$.
+
+The transitions, common plateau lengths and collars cancel from the difference, giving $\mu_1-\mu_2=A\sum_j d_j\delta_{\lambda_j}$. Compare the probability measures $\mu_i/L$ in the Wasserstein distance $W_1$ with cost $|\lambda-\lambda'|$. Distance to the set $\{\lambda_j:d_j>0\}$ is $1$-Lipschitz. It vanishes on the positive part of the difference and is at least $\Delta$ on the negative part. The absolute difference of its integrals therefore gives $W_1(\mu_1/L,\mu_2/L)\ge A\Delta/L$.
+
+The moment rows cancel the integrated Taylor terms for $0\le k\le K$. Write $R_K(\lambda,z)$ for the remaining tail of $\lambda\sqrt{1-z/\lambda^2}$. All nonconstant coefficients of $\sqrt{1-x}$ are negative, and letting $x\uparrow1$ shows that their magnitudes sum to $1$. Thus for every $0<v\le v_*$,
+
+$$
+0\le -R_K(\lambda,z)\le\lambda(z/\lambda^2)^{K+1}\le m q^{K+1}.
+$$
+
+The positive and negative parts each have mass $A$, so both tail integrals lie in $[-Amq^{K+1},0]$. Hence the scan discrepancy satisfies $D_K=\sup_{0<v\le v_*}|v\tau_1(v)-v\tau_2(v)|\le Amq^{K+1}$.
+
+At absolute error radius $Amq^{K+1}/2$, the pointwise midpoint of the scans is compatible with both distributions. By the triangle inequality, any reconstruction from this midpoint has $W_1$ error at least $A\Delta/(2L)$ for one of them.
+
+The distribution gap has a lower bound proportional to $1/(K+2)$, while the upper bound on $D_K^\alpha$ decays exponentially for every $\alpha>0$. Even with the common spatial gradient bound, no finite $C$ gives a uniform Hölder estimate $W_1(\mu_1/L,\mu_2/L)\le C D_K^\alpha$ on this class, including the Lipschitz case $\alpha=1$.
 
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 

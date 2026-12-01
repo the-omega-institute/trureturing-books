@@ -295,30 +295,7 @@ C_*\gamma^{-2}-(B_{\mathrm{body}}+\kappa P_\perp)\gamma^{-4}+O(\gamma^{-6}).
 $$
 相对于理想法向读数，在四阶保有实际读数优势的充要条件为 $\kappa<(B_*-B_{\mathrm{body}})/P_\perp$。临界值落在 $(0.02710385,0.02710387)$。这给出了共同线性读数轴偏移时损失的分辨率。
 
-### 腰部以外的倾斜接合障碍 {#ou-body-intrinsic-nonwaist-obstruction}
-
-`ARGUED` 考虑收缩到弧体某个正则纬度 $\lambda_0$ 的内在三腿路线。要求两个接合在实际度量和圆法向度量下都正交，且端点法向重叠恰为三次相邻重叠的乘积。若首阶中腿为角向，且两条首阶外腿的经向分量都非零，则 $\lambda_0=0$。腰部以外仍可在切空间得到严格长度夹逼，因此须将两组正交方程保留到切空间首阶之外。
-
-实际与法向度量都具有形式 $a_i^2d\lambda^2+r_i(\lambda)^2g_{S^2}$，其中 $(a_1,r_1)=(h,h\cos\lambda-1/2)$ 与 $(a_2,r_2)=(1,\cos\lambda)$。在首个接合顶点 $B$，取单位球上的角向测地坐标，把朝向 $A,C$ 的经纬增量写作 $(\delta_A,y_A)$ 和 $(\delta_C,y_C)$。取尺度 $\epsilon$，使 $\delta_A/\epsilon$ 趋于非零值，$\delta_C=o(\epsilon)$，且 $|y_C|/\epsilon$ 趋于正值。两组正交条件给出 $y_A\cdot y_C=o(\epsilon^2)$。
-
-记 $k_i=a_i^2/r_i^2$ 和 $\Gamma_i=-r_i r_i'/a_i^2$。对坐标增量 $(\delta,y)$ 的测地对数，纬度分量是 $\delta+\Gamma_i|y|^2/2+O(\epsilon^3)$，角向分量是 $y+(r_i'/r_i)\delta y+O(\epsilon^3)$。分别将正交内积除以 $r_i^2$，再以实际方程减法向方程。公共的首阶角向内积抵消。由首阶正交，其修正为 $o(\epsilon^3)$。因为 $\delta_C=o(\epsilon)$，余下关系为
-$$
-0=(k_1-k_2)\delta_A\delta_C
-  +\tfrac12(k_1\Gamma_1-k_2\Gamma_2)\delta_A|y_C|^2+o(\epsilon^3).
-$$
-除以 $\delta_A$，并用 $k_1>k_2$，得到
-$$
-\delta_C=-\frac{\sin\lambda_0}{2(h/r_1(\lambda_0)+\sec\lambda_0)}|y_C|^2+o(\epsilon^2).
-$$
-在另一接合 $C$，对朝向 $D$ 的非零经向外腿和朝向 $B$ 的中腿反向步做同一计算。两方向的角向长度 $|y_C|$ 相同。纬度增量反号，右侧系数极限相同。相加迫使 $\sin\lambda_0=0$，故正则极限纬度只能在腰部。
-
-一个切空间比较取 $\cos\lambda_0=4/5$、$\sin\lambda_0=3/5$、三条相等的首阶法向腿长，以及 $x=24/25$、$s=7/25$。把腰部角向尺度替换为 $R_{\mathrm{eff}}=r_1(\lambda_0)/\cos\lambda_0$。同一组切空间公式给出 $M>U>0$ 与 $\sqrt{M^2+U^2}<T<M+U$，上界余量落在 $(0.00168,0.00169)$。重放验证了夹逼。非零的三次障碍说明这些切空间长度在该纬度无法提升为两组同时正交的接合。
-
-因此，在任一固定非零正则纬度，若横向系数非零，其首阶设计必有一条纯经向腿和两条纯角向腿。若中腿有经向分量，两种切空间内积之差使外腿都是角向。外腿的法向正交进一步使中腿成为纯经向。若中腿是角向，上述障碍使一条外腿成为纯角向，法向正交再使剩余外腿成为纯经向。设角向长度 $X>Y$，经向长度 $M$ 为正。不论腿序，切空间等长条件仍给出 $M\le(\sqrt X-\sqrt Y)^2$。置 $s=\sqrt{Y/X}$、$m=M/X$ 和 $e_{\mathrm{eff}}=R_{\mathrm{eff}}/h$。曲率标定后的首阶系数是
-$$
-\frac{e_{\mathrm{eff}}m s^2}{8(1+s^4+e_{\mathrm{eff}}^2m^2)^{3/2}}.
-$$
-因为 $1+s^4>2e_{\mathrm{eff}}^2m^2$，它在允许范围内沿 $e_{\mathrm{eff}}$ 增大。腰部使 $e_{\mathrm{eff}}$ 最大。因此非零正则纬度的纯腿首阶系数至多为腰部经向中腿界 $0.00209486$。在趋近正则点的构造中，较大的倾斜最优值只能出现在腰部。
+[腰部以外的倾斜接合障碍](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-nonwaist-obstruction)也适用于趋近尖点的路线族。
 
 ### 中腿精确落在腰部 {#ou-body-intrinsic-waist-middle-rigid}
 
@@ -355,6 +332,37 @@ $$
 [有限尺度倾角位移](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-waist-optimal-tilt-shift)和[四阶门读数比较](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-waist-quartic-gates)见 G.12.1。
 
 尖点构造、输运界与等时折点的反演见 [G.12.1 尖点的等时折点与联合读数](appendix-a-tip-joint-clock-and-transport.md)。
+
+### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
+
+`ARGUED` 固定 G.10 中两条等长的 Clairaut 路线 $\Gamma_1,\Gamma_2$，以 $s$ 表示实际空间度规 $g_B$ 下的弧长，$L$ 表示共同路长。在静态度规 $g=-c^2n^2dt^2+g_B$ 中，$c$ 为光速，$n$ 是两路共用的光滑静止钟速场。固定钟速界 $0<m<M$，要求 $m\le n\le M$。沿第 $i$ 条路线，$\mu_i=(n\circ\Gamma_i)_*ds$ 给出钟速分布，即 $\mu_i(E)$ 是钟速落在 $E$ 中的路段总长。每次以恒定坐标速度 $v=ds/dt$ 行进，记 $\tau_i(v)$ 为随行钟到达终点时累计的固有时。由 $dt=ds/v$ 得到扫描读数
+
+$$
+v\tau_i(v)=\int_{[m,M]}\sqrt{\lambda^2-z}\,d\mu_i(\lambda),
+\qquad z=(v/c)^2,\quad 0<v<cm.
+$$
+
+在两路角向轨迹分离的正则带内，固定长为 $B>0$ 的共同弧长区间。固定速度上限 $0<v_*<cm$，记 $q=(v_*/(cm))^2<1$。 [G.10 的常速扫描与钟速分布](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
+
+给定整数 $K\ge0$，取 $\lambda_j=m+j\Delta$，其中 $0\le j\le K+2$，$\Delta=(M-m)/(K+2)$。全 $1$ 行与 $(\lambda_j^{1-2k})_j$（$0\le k\le K$）共 $K+2$ 行、$K+3$ 列，故有非零实核向量 $d$。由首行知其正负部分质量相等，可缩放 $d=d^+-d^-$ 使 $\sum_j d_j^+=\sum_j d_j^-=1$。
+
+取 $A=B/4$。两路在第 $j$ 个平台分别分配弧长 $b_j+A d_j^+$ 和 $b_j+A d_j^-$，其中公共长度 $b_j>0$ 与两端钟速为 $m$ 的公共短段合计 $B/4$。从 $m$ 逐级升至 $M$，每次过渡占 $B/[4(K+2)]$，最后从 $M$ 返回 $m$ 占 $B/4$。这样每条剖面恰占 $B$。
+
+所有过渡均缩放自同一条两端平坦的光滑单调曲线 $\theta:[0,1]\to[0,1]$，从 $0$ 升至 $1$。每次上升的高度为 $\Delta$，整段回落的高度为 $M-m$，故两种过渡的弧长导数绝对值均至多为 $4(M-m)\|\theta'\|_\infty/B$。沿用 G.10 的光滑延拓，记两条钟速剖面为 $h_i(s)$，并在所选区间外取值 $m$。在正则带内，两路弧长是经向坐标 $u$ 的同一光滑函数 $s(u)$。记角位置为 $\omega$，用支撑互不相交、在各自轨迹上取 $1$ 的固定角向截断函数 $0\le\chi_i\le1$，令 $n_K=m+\sum_{i=1}^2\chi_i(\omega)[h_i(s(u))-m]$，带外令 $n_K=m$。这样每个 $K$ 都得到两路共用的光滑场 $m\le n_K\le M$。因 $s(u)$ 和截断函数在固定正则带上导数有界，$\|\nabla_{g_B}n_K\|_\infty$ 有与 $K$ 无关的上界。
+
+两路的过渡段、公共平台长度和端段对分布的贡献相消，故 $\mu_1-\mu_2=A\sum_j d_j\delta_{\lambda_j}$。以 $|\lambda-\lambda'|$ 为搬运代价，比较概率分布 $\mu_i/L$ 的一阶 Wasserstein 距离 $W_1$。到集合 $\{\lambda_j:d_j>0\}$ 的距离是 $1$-Lipschitz 函数，在正质量差处为零，在负质量差处至少为 $\Delta$。两分布对此函数的积分差的绝对值给出 $W_1(\mu_1/L,\mu_2/L)\ge A\Delta/L$。
+
+矩阵各行使两路积分的泰勒项在 $0\le k\le K$ 时逐项相消。记核 $\lambda\sqrt{1-z/\lambda^2}$ 略去这些项后的余项为 $R_K(\lambda,z)$。$\sqrt{1-x}$ 的非常数系数全为负，由 $x\uparrow1$ 知其绝对值之和为 $1$。于是对每个 $0<v\le v_*$ 都有
+
+$$
+0\le -R_K(\lambda,z)\le\lambda(z/\lambda^2)^{K+1}\le m q^{K+1}.
+$$
+
+正负两部分的质量各为 $A$，各自的余项积分都落在 $[-Amq^{K+1},0]$ 内。因此读数差 $D_K=\sup_{0<v\le v_*}|v\tau_1(v)-v\tau_2(v)|\le Amq^{K+1}$。
+
+在绝对误差限 $Amq^{K+1}/2$ 下，两条扫描曲线的逐点中值与两种分布都相容。由三角不等式，从这条中值曲线重建的分布至少与其中一种相距 $A\Delta/(2L)$（按 $W_1$ 计）。
+
+分布间距的下界按 $1/(K+2)$ 衰减，而对每个 $\alpha>0$，$D_K^\alpha$ 的上界都指数衰减。即使固定上述空间梯度界，任何有限常数 $C$ 都不能在这类场上给出一致的 Hölder 估计 $W_1(\mu_1/L,\mu_2/L)\le C D_K^\alpha$，其中 $\alpha=1$ 即 Lipschitz 情形。
 
 ## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
 
