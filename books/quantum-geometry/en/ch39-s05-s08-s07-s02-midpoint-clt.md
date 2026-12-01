@@ -129,7 +129,69 @@ All bounds are uniform in the start. In each retained tile the conditional sampl
 
 For $L\ge K/2$, the tile estimate compares $(S_L-\mu L)/(\sigma\sqrt L)$ to $\Phi$. The scale change to $\sqrt K$ changes the normal distribution function by $O(i/K)$ uniformly in its argument, using boundedness of $|x|\Phi'(x)$. The center change and the deterministic comparison (4) shift the normalized variable by at most $C_\rho(1+i)/\sqrt K$. Bounding the distribution of a pointwise perturbed variable between the two shifted distributions and using the bounded normal density gives a conditional error $C_\rho(1+i)/\sqrt K$ for $(E_s(n)-\mu K)/(\sigma\sqrt K)$. The total weight of $L<K/2$ is exponentially small. Summing by (10) gives $C_\rho/\sqrt K$.
 
-For the second moment, (8) and (10) give mean $O_\rho(1)$ and second moment $K\sigma^2+O_\rho(1)$ for the mixture of $S_L-\mu K$. The mean within depth $L$ is $-\mu i+O_\rho(1)$, and its conditional variance is $L\sigma^2+O_\rho(1)$. The difference in (4) has bounded $L^2$ norm under the mixture, so by Cauchy–Schwarz the physical second moment differs by $O_\rho(\sqrt K)$ and its mean is still $O_\rho(1)$. These bounds also imply $E_s(n)/\log n\to\mu/\log\Lambda$ in probability uniformly over starts. The density limit in O.2.7 identifies this with $c(\rho)$. Finally, $\log n=K\log\Lambda+O(1)$ and $E_s(n)=O_\rho(K)$ give a uniform pointwise difference $O_\rho(K^{-1/2})$ upon changing the normalization and center to those in (1). The same change preserves the second-moment limit. This proves (1) and the variance claim. The bounded physical error leaves the order-one fluctuation law and any phase-dependent bounded term in the mean open. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+For the second moment, (8) and (10) give mean $O_\rho(1)$ and second moment $K\sigma^2+O_\rho(1)$ for the mixture of $S_L-\mu K$. The mean within depth $L$ is $-\mu i+O_\rho(1)$, and its conditional variance is $L\sigma^2+O_\rho(1)$. The difference in (4) has bounded $L^2$ norm under the mixture, so by Cauchy–Schwarz the physical second moment differs by $O_\rho(\sqrt K)$ and its mean is still $O_\rho(1)$. These bounds also imply $E_s(n)/\log n\to\mu/\log\Lambda$ in probability uniformly over starts. The density limit in O.2.7 identifies this with $c(\rho)$. Finally, $\log n=K\log\Lambda+O(1)$ and $E_s(n)=O_\rho(K)$ give a uniform pointwise difference $O_\rho(K^{-1/2})$ upon changing the normalization and center to those in (1). The same change preserves the second-moment limit. This proves (1) and the variance claim. The bounded mean correction is analyzed below. The order-one fluctuation law remains open. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]
+
+### A logarithmic cusp in the mean as the length window moves
+
+Write $M_j(u)=\lceil u\Lambda^j\rceil$, $20\le u\le30$, and average the residual entropy over the actual chains in that window,
+
+$$
+H_{s,j}(u)=\frac{1}{M_j(u)}\sum_{M_j(u)\le n<2M_j(u)}
+                    [E_s(n)-c(\rho)\log n].
+$$
+
+At every fixed start $s$, these functions have uniformly convergent subsequences as $j\to\infty$. Every limit $H_s$ has the same leading change at the phase
+
+$$
+\kappa=\frac{v\cdot{\bf1}}{v\cdot w},\qquad
+u_*=\kappa(2+7\beta/2+4\beta^2)=24.9891\ldots .
+$$
+
+Put $a_5=(1+(1+2\rho^2)^{-1/2})/2$, $P_\rho=2h((1-a_5)/2)$ with $h$ the binary entropy, and $\mu=c(\rho)\log\Lambda$. For either sign of $\delta$,
+
+$$
+H_s(u_*+\delta)-H_s(u_*)=
+\frac{2(b_0+P_\rho)/3-\mu}{u_*\log\Lambda}\,
+              \delta\log(1/|\delta|)+O_\rho(|\delta|).
+$$
+
+The coefficient is positive. Thus even after subtracting the logarithmic mean, arbitrarily close phases give different limiting offsets. The existence of a single limiting profile along all depths remains open.
+
+**Control on short intervals.** Throughout $20\Lambda^j\le n\le 61\Lambda^j$ we can use the common buffer depth $K=j$ in (4). Write $F_s(n)=E_s(n)-c(\rho)\log n$. Any interval of $m$ successive half-lengths in this range, with $1\le m\le\Lambda^j$, has
+
+$$
+\left|\operatorname{avg} F_s\right|\le C_\rho[1+\log(\Lambda^j/m)] .
+$$
+
+Indeed, begin with tiles of depth $L=\min(j-1,\lfloor\log_\Lambda m\rfloor)$. Boundedly many meet the interval since $\ell_L(X)\asymp\Lambda^L$. Retain complete tiles and subdivide the two endpoint fragments as in (10). At depth $L-i$ their total retained fraction is $O(\Lambda^{-i})$. The mean internal score on each complete tile is $\mu(L-i)+O_\rho(1)$ by (8), uniformly in its incoming state. Formula (4) costs $O_\rho(1+j-L+i)$, and $c(\rho)\log n=\mu j+O_\rho(1)$. Summation gives the bound.
+
+For integers $M<N<2M$, shifting $[M,2M)$ to $[N,2N)$ removes $[M,N)$ and adds $[2M,2N)$. If their respective averages of $F_s$ are $A_I,A_J$, and $H(M)$ denotes the original full-window average, the change is
+
+$$
+H(N)-H(M)=\frac{N-M}{N}\,[2A_J-A_I-H(M)] .
+$$
+
+Here $H(M)=O_\rho(1)$ by (8)–(10). The short-interval estimate bounds the modulus at grid phase separation $\eta\le1/2$ by $C_\rho\eta(1+\log(1/\eta))$. Linear interpolation on the mesh $\Lambda^{-j}$ has the same bound up to a constant, by concavity, and changes the step functions by $O_\rho((j+1)\Lambda^{-j})$. Arzelà–Ascoli gives the claimed subsequences. One can take the same subsequence for all integer starts by diagonal extraction.
+
+**Two periodic addresses.** Measure length in units of $\kappa\Lambda^j$. Perron convergence gives $\ell_j(X)/(\kappa\Lambda^j)\to w_X$ and $|D_j|/(\kappa\Lambda^j)\to d=w_C\Lambda/(\Lambda-1)=(\beta^2-1)/4$. In these coordinates child $i$ of $X$ sends the coordinate $x$ relative to its parent to $\Lambda x-\sum_{h<i}w_{R(X)_h}$. Put $y=u_*/\kappa$, $a=(1+2\beta-\beta^2)/4$, $b=(-3+4\beta-\beta^2)/4$. Counting from zero, $W_{24}=A$, $W_{49}=B$, and
+
+$$
+y=d+\sum_{i<24}w_{W_i}+a,\qquad 2y=d+\sum_{i<49}w_{W_i}+b .
+$$
+
+These equalities follow by summing the first $24$ and $49$ letters of $W$ and using $\beta^3=\beta^2+\beta+1$. From $(A,a)$, index $4$ returns to $(A,a)$. From $(B,b)$, indices $2,12,5$ pass through $(A,(1-4\beta+3\beta^2)/4)$ and $(A,(5-\beta^2)/4)$ and return to $(B,b)$. In particular $a$ and $b$ are more than $2/100$ from the ends of their respective tiles, as follows from $1.83928<\beta<1.83929$.
+
+For small $|\delta|>0$ let $r$ be the largest multiple of three with $|\delta|\Lambda^r\le\kappa/100$. At phases $u_*$ and $2u_*$ both displaced endpoints by $\delta$ and $2\delta$ lie strictly inside the same respective depth-$r$ address cylinders. Fix $\delta$ first. Physical endpoints and their fixed-depth descendant boundaries converge in the scaled coordinates, including the shift $(s-1)/(\kappa\Lambda^j)$ and the integer rounding. Thus for all large $j$ each of the two short intervals lies in a single depth-$(j-r)$ tile. Its relative length there is bounded below independently of $r$, since $|\delta|\Lambda^r>\kappa/(100\Lambda^3)$. Decomposing either interval into complete descendants as above, the mean of the remaining $j-r$ score steps is $\mu(j-r)+O_\rho(1)$. A retained tile reached after $i$ extra steps contributes at most $ib_0$ before its internal score, and the weights $O(\Lambda^{-i})$ make this error summable.
+
+Use (4) at $L=j-1$ to keep the $r-1$ known prefix rewards with a bounded physical error. At the lower endpoint child $4$ is a detached $A$ at every step, with reward zero. Each upper cycle begins with the detached child $2$ of $B$. Its right endpoint response is zero, since the reflected index $8$ in $R(B)$ is a whole-component query. Child $12$ of $A$ then cuts the final $A$ bond and queries that right endpoint. Its pair increment is exactly $\Delta_A(0)=P_\rho$. Child $5$ cuts an outer $BAB$ bond and contributes $b_0$. The first step omitted at grid $j$ affects only a bounded number of rewards, since the next detached child $2$ fixes the needed right response again. The lower and upper interval averages are consequently $-\mu r+O_\rho(1)$ and $[(b_0+P_\rho)/3-\mu]r+O_\rho(1)$, respectively. [Boundary queries and slice increments in O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md)
+
+For $\delta<0$ the same interval identity uses the two strips to the left of the endpoints with the opposite sign. Pass to any uniformly convergent subsequence at fixed $\delta$, use $r=\log(1/|\delta|)/\log\Lambda+O(1)$ and $1/(u_*+\delta)=1/u_*+O(\delta)$. This gives the stated expansion. Finally, the detached indices of $A,B,C$ number $4,4,2$, respectively. Each has stationary weight $v_X/(\Lambda\,v\cdot w)$ in parent $X$, and every reward is at most $b_0$. Therefore
+
+$$
+\frac23-\frac{\mu}{b_0}\ \ge\
+\frac{4v_A+4v_B+2v_C}{\Lambda\,v\cdot w}-\frac13
+=\frac{3\beta^2-4\beta-1}{3\Lambda\,v\cdot w}>0 .
+$$
 
 ### How does the variance depend on the hopping ratio?
 
