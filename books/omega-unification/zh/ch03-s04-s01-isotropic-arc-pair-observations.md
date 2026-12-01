@@ -392,21 +392,14 @@ $$
 
 这里 $P_\ell$ 是按 $P_\ell(1)=1$ 归一化的勒让德多项式。给定 $Xu=y$，$Xeu$ 在与 $y$ 点积为 $t$ 的纬圈上均匀分布。该纬圈平均在 $\ell$ 次球谐空间上与旋转对易，故为标量。把轴为 $y$ 的带谐函数 $z\mapsto P_\ell(y\cdot z)$ 在 $y$ 处取值，得到标量 $P_\ell(t)$。再展开 $\|F-R_eF\|_2^2$ 即得公式。
 
-上文两条相对旋转的轴夹角余弦为 $662/1187$。$e$ 的旋转角余弦为 $2(562/625)^2-1$，沿轴与垂直轴分解 $u$ 得到 $t=13654421/18546875$。设 $z_\theta=t+i\sqrt{1-t^2}\cos\theta$。由勒让德多项式的积分表示，$P_\ell(t)=\pi^{-1}\int_0^\pi z_\theta^\ell\,d\theta$。因 $|z_\theta|\le1$，所有 $\ell\ge4$ 满足
+令 $M(t)=\max_{\ell\in\{1,2,3,4,5,7,8\}}P_\ell(t)$。这七项已给出所有正次数勒让德多项式在 $[-1,1]$ 上的最大值。证明用积分偶矩控制高次数，再以有理 Bernstein 系数比较其余多项式。每个列出的次数都在某个有理点积处独自达到最大值。于是对 $-1<t<1$ 和 $0<r<1$，锐界为
 
 $$
-|P_\ell(t)|\le\frac1\pi\int_0^\pi|z_\theta|^4\,d\theta
-=\frac{3+2t^2+3t^4}{8}<t.
+\left\|F-\int F\right\|_2\le
+\frac{E_{2,r}}{\sqrt{4r(1-r)(1-M(t))}} .
 $$
 
-末项可由 $73/100<t<74/100$ 直接核验。$P_2(t)=(3t^2-1)/2$ 与 $P_3(t)=(5t^3-3t)/2$ 也严格小于 $P_1(t)=t$。因此对 $0<r<1$ 有
-
-$$
-\left\|F-\int F\right\|_2
-\le\frac{E_{2,r}}{\sqrt{4r(1-r)(1-t)}} .
-$$
-
-每个非零线性读数 $f(y)=v\cdot y$ 都达到等号。这里的最佳常数适用于已经落在一步等价读数空间中的 $F$。[勒让德多项式的积分表示](https://dlmf.nist.gov/18.10.E5)
+任何达到最大值的次数上的非零球谐都取到等号。$t=1$ 保留全部读数，$t=-1$ 保留偶次读数。原生闭路的两轴夹角余弦为 $662/1187$，$e$ 的转角余弦为 $2(562/625)^2-1$。因此 $t=13654421/18546875>1/3$，而在 $[1/3,1]$ 有 $M(t)=t$。这给出该闭路对的线性读数锐界。[全轴角的证明与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7319589845)
 
 采用上面的零点抽样时， $E_{2,r}=E_{2,T}$，所写乘积最左因子的边缘概率满足 $|r-1/2|\le\Delta$。因此当 $\Delta<1/2$ 时，分母可取 $\sqrt{(1-4\Delta^2)(1-t)}$。在这个读数空间内，采样偏差只通过两个乘积最左因子不同的概率进入均方差，故其相对损失为二阶。$t$ 则由同钟闭路的切标架输运确定。
 
@@ -966,7 +959,7 @@ $$
 
 ### 选择坐标以确定单个旋子的转动 {#ou-adaptive-hopf-coordinate-recovery}
 
-若每次读出都在同一旋子的新副本上进行，两条已标定的门指令就能把有符号的霍普夫读数化为转动矩阵的一个坐标。依次选取探针轴时，五项自适应坐标足以确定单个输入的转动矩阵，旋子由此确定到整体符号 $q\sim -q$。 [带标签卦门的旋子读出：坐标选择、误差估计与四项反例](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-labeled-gate-spinor-readout)
+若每次读出都在同一旋子的新副本上进行，两条已标定的门指令就能把有符号的霍普夫读数化为转动矩阵的一个坐标。依次选取探针轴时，五项自适应坐标足以确定单个输入的转动矩阵，旋子由此确定到整体符号 $q\sim -q$。 [带标签卦门的旋子读出：坐标选择、误差估计与四项反例](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-labeled-gate-spinor-readout)
 
 ### 无向霍普夫读数的口径阈值 {#ou-unoriented-hopf-layer}
 
@@ -980,7 +973,7 @@ $$
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence}
 
-从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](appendix-a-hopf-fiber-clocks.md#ou-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
+从相位未知的制备出发，可考察已知门在输出侧与制备侧保持等价的条件。取已知种子使 $R_{q_*}i$ 的三个坐标绝对值非零且两两不同。在 $t_k=\phi+2\pi k/3$、$k=0,1,2$ 的三处相位，对同一未知双侧门重复[四个带标号的读数设置](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)，其中 $\phi$ 为共有的未知偏移量。所得十二个读数确定相对于该偏移量的常数项与两个一次谐波系数。两侧插入方式对应 [泊松制备中的时钟读出](ch03-s04-poisson-preparations-and-clock-readouts.md)。
 
 [双门时钟等价与霍普夫输运的推导](appendix-a-native-gate-calibration-and-clocks.md#ou-hopf-clock-equivalence-details)
 

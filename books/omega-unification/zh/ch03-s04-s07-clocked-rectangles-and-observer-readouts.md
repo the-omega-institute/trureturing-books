@@ -745,7 +745,7 @@ $$
 
 ### 分辨逐渐缩小的弧需要多少次零点谱读数？ {#clock-ou-tent-cusp-route-sampling}
 
-`ARGUED` 沿用前述有符号纵坐标的三角窗制备，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。本书引用的临界线定理给出每个非平凡零点的表示 $1/2+i\gamma$，其中 $\gamma$ 是该零点的纵坐标。当 $s\downarrow0$ 时，全谱满足
+`ARGUED` 取[有符号纵坐标的三角窗制备](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-signed-tent)，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。本书引用的临界线定理给出每个非平凡零点的表示 $1/2+i\gamma$，其中 $\gamma$ 是该零点的纵坐标。当 $s\downarrow0$ 时，全谱满足
 $$
 1-F(s)=\frac{s}{\eta Z}
  \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
@@ -820,7 +820,7 @@ V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
 $$
 保留完全共用时的方差首项系数，当且仅当 $q=o(v(s))$。方差保持 $v(s)$ 的阶，当且仅当 $q=O(v(s))$，因为每单位失败概率贡献的方差介于 $2V_t+o(1)$ 与 $8V_t+o(1)$ 之间。仅首尾共用时的极限方差是仅相邻两次共用时的四倍。
 
-`ARGUED` 能否用读数确定全部五种分组的概率？在下面几种已标定的探针间保持分组规律不变。在前述 $F(s_*)=0$ 的延迟上，分别测量三对曝光的均值 $\ell_{ij}=\mathbb E e^{is_*(\Gamma_j-\Gamma_i)}$。共用时贡献一，分别独立抽取时贡献 $|F(s_*)|^2=0$，故 $\ell_{ij}$ 恰为两处同组的概率。设 $a$ 为三次全部共用的概率。仅凭成对测量，下面区间内的每个 $a$ 都可行。
+`ARGUED` 能否用读数确定全部五种分组的概率？在下面几种已标定的探针间保持分组规律不变。在[已标定的零点延迟 $s_*$，即 $F(s_*)=0$](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-calibrated-zero) 上，分别测量三对曝光的均值 $\ell_{ij}=\mathbb E e^{is_*(\Gamma_j-\Gamma_i)}$。共用时贡献一，分别独立抽取时贡献 $|F(s_*)|^2=0$，故 $\ell_{ij}$ 恰为两处同组的概率。设 $a$ 为三次全部共用的概率。仅凭成对测量，下面区间内的每个 $a$ 都可行。
 $$
 \max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
  \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
@@ -831,7 +831,7 @@ $$
 $$
 H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
 $$
-前面的双倍延迟区间界给出 $f<0.00223$。在这个制备模型中，三份成对均值与一份联合均值可恢复全部五个概率，独立抽取偶然得到相同纵坐标的情形也已计入。
+[双倍延迟的区间界](appendix-a-two-shape-tangent-clocks.md#ou-three-exposure-doubled-delay)给出 $f<0.00223$。在这个制备模型中，三份成对均值与一份联合均值可恢复全部五个概率，独立抽取偶然得到相同纵坐标的情形也已计入。
 
 ### 背景点击会怎样改变两种联络的可辨性？ {#clock-ou-rotation-background-clicks}
 
