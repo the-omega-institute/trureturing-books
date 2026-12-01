@@ -200,6 +200,12 @@ $$
 
 `CERT` 对 Clifford 分界制备 $x=(1,1,1,-1)/2$，门字 $(1,1)$ 与单门 $30030$ 的末态均为 $(1,-1,1,1)/2$。在 $T/3$ 用共同的已知坐标变换 $U(\theta/3)$ 抵消单门已走的相位，两个状态成为 $x$ 和 $Fx=(1,1,-1,1)/2$。有 $\bar x Fx=k$，因此取 $n=i,u=-k$ 可读出 $1,-1$。坐标变换可吸收到两根预标定的探针轴里。若末端只标定共同射线，另外可在 $T/4$ 直接用 $n=j,u=i$ 判定两门记录的最短相容字长。两门态为 $(3,5,-1,-1)/6$，读数为 $-1/9$。任意原生单门在该时刻的旋子角位移至多 $\pi/6$，将初始方向 $i$ 转动至多 $\pi/3$，所以读数至少 $1/2$。逐路绝对读数误差小于 $11/36$ 仍能排除全部原生单门。共同末态排除空词。这个结论采用每拍的短生成元。若允许单拍用 $U(2\theta t)$，同一条连续记录本身就可由一拍重放。
 
+**共用未知标架的两次曝光。** 沿用上述制备、短脉冲和共同外钟。从同一固定物体轴 $i$ 在 $T/2,T$ 取得两个有向霍普夫方向。两次曝光共用同一个未知空间旋转，故记录只保留两方向的夹角 $\beta$。另外用独立标定的仪器报告末态实射线。两种假设各自容许末态射影角误差 $\delta$ 和每幅曝光的方向角误差 $\varepsilon$，两种报告的误差可独立取值。门字 $(1,1)$ 在半程、末程分别读到 $k,-k$，夹角为 $\pi$。
+
+§38.18 的 64 个地址可逐项算出单门报告。令 $A=(1+s)/2$、$B=(1+t)/2$，其中 $s,t$ 是三坐标各取 $\pm1$ 的纯虚四元数。单门的半程和末程分别为 $m=(3+s)x(3-t)/12$ 与 $f=A x\bar B$。写 $z=(1,-1,1,1)/2$。按 $|z\cdot f|=1,1/2,0$ 分组，门数分别为 $8,32,24$，组内最小 $\cos\beta=H_i(m)\cdot H_i(f)$ 分别为 $7/9,0,-1/9$，由地址 $30030,2,1$ 取到。两份末态报告可以相同时须有 $\arccos|z\cdot f|\le 2\delta$，取最短射影测地线的中点即可共报。因此按 $0\le\delta<\pi/6$、$\pi/6\le\delta<\pi/4$、$\pi/4\le\delta$ 三档，首次容许单门与双门共报的每幅角误差依次为 $(\pi-\arccos(7/9))/4$、$\pi/8$ 和 $\arccos(1/9)/4$。[双侧三爻与六位地址](https://github.com/the-omega-institute/trureturing-books/blob/8cd3286b122f94d0787449c80face4425d5ca1fe/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+夹角差至多是两幅方向误差之和。对每个候选，把方向对放在同一大圆的平分方向两侧，再取两候选夹角的中值，可让两种假设的每幅曝光恰好各承担夹角差的四分之一。末态与曝光的共报构造可以同时使用。低于相应阈值时，双门记录的最短相容字长为二。空词的两幅方向相同，至少要有 $\pi/4$ 的逐幅误差才能与对跖方向共报。这个记录只确定最短相容字长。同一总时内等分八次执行地址 $1$，第四拍与第八拍也恰好到达那两个曝光状态。
+
 若仪器只能对全程作一次匀权曝光，仍可用末态与平均值一起辨认最短字长。固定初态 $x$，在共同总时长 $T$ 的终点读取有向轴 $(H_i,H_k)$，其中 $H_n(q)=qn\bar q$。两轴同读等价于末态只差整体符号。逐枚将 $d\mid30030$ 对应的门作用在 $x$ 上，与 $(1,1)$ 同射影末态的单门恰为 $6,22,35,39,143,910,1155,30030$。沿上文的短生成元执行各门，固定探针读取 $k\cdot H_i(q)$ 的全程平均。八枚单门都给出 $-1/3-\sqrt3/\pi$，重复门给出 $-1/3+\sqrt3/(2\pi)$。因此精确末态报告允许一枚门，合用全程平均后最短相容字长是二。每路平均值的闭绝对误差半径小于 $3\sqrt3/(4\pi)$ 时仍可区分，等号处两路可报告两个真均值的中点。
 
 手工推导与有理复算。把各路共轭转角以曝光中点为零，记作 $s$。四元数指数用半角 $s/2$，所以单拍与双拍的转角半宽分别为 $\pi/3$ 与 $2\pi/3$。伴随转动 $R_{U(s)q}=R_{e^{se/2}}R_qR_{e^{-sf/2}}$ 的两侧因子各含常数与一阶谐波，对称曝光只留下标量的偶部 $A+B\cos s+C\cos 2s$。取两窗内共同的三个余弦值 $1,13/14,1/2$，相应的 $\sin|s|/\sqrt3$ 为 $0,3/14,1/2$。将正反转角的四元数读数配对取平均，八枚单门各得 $(-7/9,-41/49,-1)$，双拍得 $(1,359/441,-1/9)$。用 $\cos 2s=2\cos^2s-1$ 插值得系数 $(-1/3,-8/9,4/9)$ 与 $(-1/3,8/9,4/9)$。对半宽为 $h$ 的窗口，将各系数分别乘以 $1,\sin(h)/h,\sin(2h)/(2h)$ 后相加，即得两种平均值。这里的角度标定适用于小圆脉冲，门端点所定的大圆腿给出直角。
@@ -487,7 +493,67 @@ $$
 
 两条路线到达同一射影端点时，一次途中测量仍可能辨出转角。[快门误差与各探针轴的弦距](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe)。
 
-<a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-four-projective-continuation-readings)。
+<a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
+
+## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-variable-scale-native-observer-details}
+
+`MODEL / ARGUED` 沿用[两种正交次序的比较](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-single-arc-orthogonal-order)中的两个端点和唯一观察标架 $G_L$，其中 $0<L\le\pi/2$、$a+b=L$。两端点的弦距为 $2\sin a\sin b=\cos(a-b)-\cos L$，在 $a=b$ 时达到最大值 $1-\cos L$。观察标架本身移动了多远？定义 $G_L$ 的两个反射超平面的单位法向量为 $k$ 和 $n$，满足 $\langle k,n\rangle=-\sin L/\sqrt2$。两次反射在法向量张成的平面内旋转，转角是法向量夹角的两倍，在正交补上固定每一点。因此 $G_L$ 到恒等变换的欧氏算子距离为 $\|G_L-I\|=2\sqrt{1-\sin^2 L/2}$。当弧长趋零，端点的最大弦距按二阶趋零，观察标架的算子距离趋于二。[一般尺度下的观察标架](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
+
+用 $G_L$ 共轭恰在 $L=\pi/4$ 和 $L=\pi/2$ 时置换全部 64 个双侧原生门址。要看门字典怎样约束角度，记 $s=\sin L$、$c=\cos L$。在四元数基底 $(1,i,j,k)$ 上，取 $P=(s,c,-c,-s)/\sqrt2$、$R=(s,c,-c,s)/\sqrt2$，则 $G_L(q)=Pq\bar R$。原生门因子形如 $(1,\alpha)/2$，其中 $\alpha\in\{\pm1\}^3$。左右两侧的共轭都须保持这八个符号顶点。$P$ 对纯虚四元数所诱导的旋转第一行为 $(0,-\cos 2L,-\sin 2L)$。在其余允许尺度上，总能选择符号使像的第一坐标绝对值为 $|\cos 2L|+\sin 2L>1$。在 $\pi/4$ 处，两个因子都是原生半单位，$G_L$ 本身就是单门 $182=2\cdot7\cdot13$。在 $\pi/2$ 处，两侧的伴随旋转都置换立方体顶点，门址置换由十六个四周期组成。此时因子 $(1\mp k)/\sqrt2$ 在原生因子所在的二元四面体群之外，因而仅在 $\pi/4$ 处可用门字实现 $G_L$。严格整数计算核对了未归一化的行恒等式和四元数分子的范数平方。[门址置换与严格整数恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321851610)
+
+也可以逐点选择不同的原生门字。在参数区间的两个端点，一条腿长为零，两种次序相同。在内点，存在将 $Q_+$ 送到 $Q_-$ 的原生门字，当且仅当 $a+b,a,b,|a-b|$ 至少有一项等于 $\pi/4$。因此在 $0<L<\pi/4$ 时，任何内点都没有这样的门字。为得到这一判据，对 $q=(w,x,y,z)$ 取 $D(q)=wxyz\prod_{e,f,g=\pm1}(w+ex+fy+gz)$。这是二十四胞体十二个短根线性形式的乘积，原生群保持其值，反射 $z\mapsto-z$ 使其变号。它的零集是相应反射超平面的并。位于其中任一超平面上的点被该面的反射固定，再与 $z$ 反射复合，所得变换属于原生群，故 $D=0$ 也充分。在内点用 $\cos a\cos b$ 除 $Q_+$，得到 $(1,\tan a,\tan b,\tan a\tan b)$，其余八个因子恰给出上述角度条件。原生群包含 $-I$，因此同一判据也适用于这些单位旋子的投影射线。[逐点分类与单门见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7321951865)
+
+### 原生换标架何时保留整数指令的可执行性？ {#ou-native-integer-right-instruction}
+
+`MODEL / ARGUED` 两次旋转的有序乘积可以在两个标架中代表同一原生轨道。整数右乘指令还要对所选状态格检验整除性。 [整数指令的严格语义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean) · [克利福德—霍普夫旋子与 64 个双侧门](https://github.com/the-omega-institute/trureturing-books/blob/fe477b6dbca9c1a21b181f6f07f4924aeff6aa29/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+整数四元数指令取分子 $C$ 和正分母 $M$。从状态 $p$ 出发，恰在 $pC/M$ 的四个坐标均为整数时有后继。取 $A=2+i$、$B=3+j$。两段的总半角为 $\pi/4$，按两种顺序得到 $P=AB=(6,3,2,1)$ 与 $Q=BA=(6,3,2,-1)$。原生门 $182$ 把 $P$ 送到 $Q$，门 $165$ 把 $Q$ 送回。施加指令 $(3-j)/10$ 时，$P$ 的后继是 $2+i$。从 $Q$ 算出的候选后继为 $(2,4/5,0,-3/5)$，$5Q$ 是允许该步的最小正整数倍。若通过门 $182$ 同时运输指令和状态格，分子变成 $3+i$，后继 $(3,3,1,-1)/2$ 属于运输后的格。包含整数状态且被全部原生标架保持的最小加法格是 Hurwitz 整环，其元素的坐标或全为整数，或全属于 $\mathbb Z+1/2$。[四元数指令与整除推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323298497) · [整数与原生门计算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/native-lattice-unwind.py)
+
+一般地，设 $A=m+ni$、$B=r+sj$，各参数为正整数且 $\gcd(r,s)=1$。令 $M=r^2+s^2$、$d=M/\gcd(M,2)$。由乘法得 $(BA)\bar B=(Mm,n(r^2-s^2),0,-2nrs)$。整除 $M$ 的奇素数不整除 $r$ 或 $s$。若 $r,s$ 都为奇数，$M$ 为奇数的两倍。因此逆指令在 $\ell BA$ 上可执行，恰当 $d$ 整除 $\ell n$。
+
+在上述任一整环取两个非零状态 $P,Q$。对每条带标签的有理右乘指令，二者的成败都相同，当且仅当 $Q=uP$，其中 $u$ 是该整环的单位。实际上只需测试两个右乘子 $P^{-1},Q^{-1}$。若答案一致，$QP^{-1}$ 及其逆元均在整环内。反过来，左乘单位保持整环且与每条右乘指令交换，故结论也适用于有限指令序列。整数格有八个这样的单位，Hurwitz 格有二十四个。这给出了几何观察角度变化后仍能执行相同运算的算术条件。[单位轨道证明与载体条件](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323298497)
+
+### 时钟能读出素数编码指令的哪些部分？ {#ou-prime-instruction-clock}
+
+`MODEL / CERT` 地址含有素数 $p$ 时令 $s_p=+1$，否则令 $s_p=-1$。从单位种子出发，跟踪原生门作用于整数格所得的加法格类，中间状态允许具有半整数坐标。在[三类状态格](ch03-s04-s16-individual-gate-word-frequencies.md#ou-first-return-to-integral-coordinates)中，增量为 $\delta=s_2s_3s_5-s_7s_{11}s_{13}\bmod 3$。对无平方因子地址 $N=\prod_{s_p=+1}p$，门作用将当前格类加上 $\delta$。
+
+六个素数位给状态格选出增量 $\delta\in\mathbb Z/3$。逆平方钟赋予解析重数为 $m$ 的正零点纵坐标 $\gamma$ 概率 $m A^2/\gamma^2$，其中 $A^{-2}=\sum_{\gamma>0}\gamma^{-2}$ 按重数求和。若 $\cos(\gamma\log p)\ge0$，就将 $p$ 纳入门址。三类增量的概率满足 $0.3361<p_0<0.3597$、$0.4464<p_1<0.4700$、$0.1939<p_2<0.2175$。这些区间使用书中的临界线输入、前 1,500 个正零点与剩余总概率的上界。逐拍独立抽取时，第二拍首次返回初始格的概率为 $2p_1p_2\in(0.1731,0.1942)$。固定同一抽中门址时，增量为零则第一拍首返，非零则第三拍首返。两种制度的平均首返时间分别为三拍与 $3-2p_0\in(2.2806,2.3278)$ 拍。[解码器、尾部估计与首返律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [三格类首返复算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/prime-lattice-machine.py)
+
+同一门址也可以成为实际指令的正分母 $m$。给定每个 $m$，在 $(\mathbb Z/m)^4$ 上独立于初态均匀抽取分子，所记录的分子标签是其完整的模 $m$ 剩余类。取 $P=(6,3,2,1)$、$Q=(6,3,2,-1)$。模五的 625 个四元数分子中，两态各自允许 25 个，交集只有零。若同时记录均匀分子的标签和执行成败，两种读数分布的总变差为 $48/625$。对这个均匀分子取平均后隐去其标签，四元数乘法矩阵的 Smith 标准形给出两态在每个分母下相同的成功概率。采用固定分子时，即使隐去其标签也可分辨两态。取 $m=5$，分子 $3-j$ 在 $P$ 上可执行，在 $Q$ 上失败。若保留六素数分母与分子标签，按逆平方钟取平均，两固定态的总变差落在 $(0.0047820,0.0065853)$。将固定正序与独立公平选序相比，该差异减半。[模指令精确计数与零点钟区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323350902) · [模核与全谱复算](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/raw-rule-spectrum.py)
+
+### 何时所有有限指令序列都有相同的观测律？ {#ou-six-prime-instruction-depth}
+
+`MODEL / ARGUED` 固定有限的分母序列，每个分母都是 $30030$ 的平方自由因子。逐拍在剩余分母之积的模数下独立均匀抽取整数四元数分子，隐藏其标签，把实际后继交给下一条指令。可见记录包括分母以及直至首次失败的成败序列。对非零状态 $X$，记四个坐标的最大公因数的 $p$ 进赋值为 $s_p$，平方范数为 $N(X)$，再令 $t_p=v_p(N(X))-2s_p$。两态在每个有限指令序列上的观测律相同，当且仅当六个门址素数处的 $(s_p,t_p)$ 都相同。例如 $1$ 与 $17$ 在这里具有同一观测律。前九个正零点已给出全部六个单素数分母，因此在门址可见时，逐拍独立抽取零点和在一轮中固定同一零点都给出上述分类。[完整分类、后继耦合及门址核算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323920918) · [六个单素数门址](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/six-prime-depth.py)
+
+重复一个素数就可达到最早辨别时刻。当 $s_p\ne s'_p$，需要 $1+\min(s_p,s'_p)$ 拍。当 $s_p=s'_p=s$、$t_p\ne t'_p$ 时，奇素数需要 $1+s+\min(t_p,t'_p)$ 拍，素数二需要 $1+s$ 拍。对发生差异的素数取最小值，即使允许混合门址也无法更早辨别。额外的随机数位如何传播，由整数恒等式给出。若 $XC=dQ$，把 $C$ 换成 $C+dkU$ 就得到后继 $Q+kXU$，把 $X$ 换成 $X+dkU$ 就得到后继 $Q+kUC$。两个变换都保持指令的可执行性。[四个严格 Omega 根与首辨深度证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7323920918) · [严格四元数恒等式](https://github.com/the-omega-institute/trureturing-experiments/blob/599ed19ccbcf451d3db2ea1a40eb75ffea7b97e1/experiments/ch39-omega-research/replay/native-axis-order/OmegaHiddenLift.lean)
+
+## 严格正权原生分布确实需要八次读数 {#ou-native-eight-counts-details}
+
+`MODEL / CERT` 固定带符号 Hurwitz 单位群 $H$、种子 $q=(2,5,10,20)/23$ 与全部 288 个带符号原生根 $F=HqH$。从 $F$ 上同一分布独立抽取 $X,Y$，保留带符号端点 $z=XY^{-1}$。在参考 $1,i,j,k$ 的每一处，对同一保留端点作 $K$ 次条件独立带符号试验，正读数的条件概率为 $(1+z_j)/2$。对于这个种子上的任意严格正权原生根分布，每个参考八次即可恢复带符号自相关。七次时，即便基本读数为同一个小正数，计数律也可能在两个不同的自相关上相同。
+
+计数概率张成各坐标次数不超过 $K$ 的张量 Bernstein 多项式。交换 $X,Y$ 把 $z$ 变成其逆，因此输出律对四元数共轭对称。它的观测等价于读取次数盒内虚部三个指数之和为偶数的单项式矩。3192 个相对端点在反演下并成 1597 类。$K=8$ 时，以整数端点分子求值的矩矩阵模 65521 秩为 1597。这个非零子式给出对指定支撑上所有实反演对称输出律的恢复。
+
+下界取中点 $w_x=(1+1_{x\in Hq})/312$。令 $D_{z,x}$ 对所有使 $xy^{-1}$ 属于反演类 $z$ 的 $y\in F$ 累加整数 $1+1_{y\in Hq}$。$D$ 因而等于在 $w$ 处反演类质量的导数乘同一正常数。以反演偶单项式矩的求值矩阵左乘 $D$，记所得为 $N_K$。由于 $w_{-x}=w_x$，中央奇单项式对应的导数行全为零。整数矩阵给出的全空间秩为
+
+| 矩阵 | $D$ | $N_5$ | $N_6$ | $N_7$ | $N_8$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 秩 | 129 | 59 | 96 | 123 | 129 |
+
+可按以下方法重放。枚举四元数坐标中范数为二的 24 个整数向量，分别为 $(\pm1,\pm1,\pm1,\pm1)$ 及四条带符号坐标轴的二倍。按 $a(2,5,10,20)b$ 生成以 92 为公共分母的 288 个原生根分子，其中每对中央反号只取一个 $a$，而 $b$ 取全部 24 项。对每对分子 $x,y$ 计算 $x\bar y$，并与其共轭合并。构造 $D$ 时每个根的权重先取一，再对 $b=2$ 的根加一。构造 $N_K$ 时，取反演偶且总次数为偶数的单项式。各矩行的公共尺度可直接略去。$D$ 到 $N_7$ 的秩均由整数矩阵精确求得，并与模 65521 的秩一致。$K=8$ 时，模该素数的 129 阶子式达到 $D$ 给出的秩上界。任意输出律所用的 1597 阶满秩则采用全部反演偶单项式，包括中央奇单项式。
+
+$D$ 与 $N_K$ 都读取总质量。$K=7$ 的秩差给出有理零质量方向 $v$，使 $v\in\ker N_7$ 而 $v\notin\ker D$。可取 $v$ 为中央偶方向，因为在 $w$ 处中央奇方向的导数为零。对充分小的有理 $\epsilon>0$，$p_\pm=w\pm\epsilon v$ 都是严格正权分布。两个自相关的二次差等于沿 $v$ 的导数乘 $2\epsilon$，所以七次计数律一致，带符号自相关相异。
+
+若需要同一个正基本读数，可对两个分布同时加中央奇权重 $4\eta w_x\langle x,q\rangle$，取 $0<\eta<1/4$，再选足够小的 $\epsilon$ 保持正权。所加权重之和为零。对每个单位根，$1,i,j,k$ 左乘所得的四个像构成标准正交基，而 $w$ 在这些左乘下不变，所以它的二阶矩是四分之一恒等矩阵。加入奇权重后，两组根的均值都为 $\eta q$。中央偶测度与中央奇测度在任一顺序下卷积都为零，因为中央对合的平均幂等元与差分幂等元之积为零。共同加入的中央奇部分保留了两个自相关的差。两个自相关的四元数均值同为 $\eta^2$，因此原生模型可取任意小于 $1/16$ 的正标量校准。有理 $\eta$ 给出有理权重。对校准中保留的零点 $\rho=1/2+i\gamma$，冻结的临界线定理给出其实部 $1/2$。纵坐标 $\gamma$ 由制备选定。[临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### 一般位置的带符号原生轨道也需要八次 {#ou-native-eight-counts-generic-details}
+
+同一阈值在单位种子的一个非空 Zariski 开集上成立。沿用前节的加权中点。在左 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 不变的方向上，完整反演类导数的秩为 30，而七次计数导数的秩对所有种子均至多为 24。用前节的二次差恒等式即可得到碰撞。1597 个反演类上的八次计数满秩子式也延拓到一般位置的固定标号分划。共同加入中央奇权重仍可赋予任意位于 $(0,1/16)$ 的基本标量。
+
+为证一致秩上界，以 $(r,c)$ 标记 36 个左 $Q_8$ 原生根轨道，其中 $r=0,1,2$，$u=(1+i+j+k)/2$，$c$ 取 Hurwitz 群模中央符号的一组代表元。记 $z_c=qcq^{-1}$。在这个不变块上，额外权重所在的 $Hq$ 先将试验多项式在所有右 $H$ 因子上平均。均匀部分给每个固定 $r$ 的各列加十二个 $c$ 列之和，是可逆的列变换。左右 $Q_8$ 平均与反演只保留所有坐标指数都为偶数的模式。对应坐标置换为四个 Klein 群元素，包括恒等置换。$\{0,2,4,6\}^4$ 上的 76 个轨道和 $f_e$ 构成张成族。定义 $F_e(y)=\sum_{h\in H} f_e(yh)$，求值矩阵即 $F_e(u^r z_c)$。
+
+$u$ 的共轭循环置换三个虚坐标，保持次数盒。记指数轨道标号上这一作用为 $\sigma$。对 $r$ 循环的非平凡部分，所求值的多项式是 $2F_e-F_{\sigma e}-F_{\sigma^2 e}$。这些多项式在单位球面上的系数矩阵精确秩为 16。可按如下方式重放系数。把 $F_e$ 中的 $h$ 换成全部二倍整数 Hurwitz 分子，在 $y_0$ 上以首一的单位球关系 $y_0^2+y_1^2+y_2^2+y_3^2-1$ 取余。$2^{\sum e_i}$ 在各 $\sigma$ 轨道上为公共因子。取两倍首个余式减去另两个循环余式，再收集所得 444 种单项式的系数。该秩在有理数域上计算，因而限制每个单位种子上的求值秩。$r$ 不变部分至多贡献八列，其中恒等给出一列，纯虚轴给出三列，其余八类在全左平均后由反演两两配对。因此总秩至多为 $16+8=24$。
+
+原生根与反演类达到最大数 288 和 1597 时，取对应的固定标号分划。两者都在该有理见证处达到最大值，排除额外重合的多项式方程后仍得到非空 Zariski 开集。左 $Q_8$ 不变方向上的完整导数只依赖这份整数分划，故其秩 30 随之延拓。再排除八次计数子式的零点，即得所述锐阈值。一般位置的有理种子配上有理平方形式的基本校准，同样给出有理严格正权的碰撞。
 
 ## 在所有输入上逼近纤维相位 {#sec-ou-native-fiber-approximation}
 
