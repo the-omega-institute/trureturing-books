@@ -128,3 +128,35 @@ $$
 $$
 
 换钟与逆换钟的最小对称双 Lipschitz 界，首项为上述首项的三分之一。最大平均斜率趋于三，最小平均斜率为 $3a\epsilon/(2h\rho_0)+O_t(\epsilon^2)$。因此两条路线的端点实际时长和法向时长可以分别精确共报，而对应行程内的钟需要越来越大的速率差。[平面 S 弧等长律](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+## 靠近折叠阈值时的有理门分辨尺度 {#ou-body-intrinsic-tip-fold-gates}
+
+将两个闭环实际输运算子搬入同一组腰部切向登记坐标。使用共同取向，便可读取上一比较中的规一化坐标差。对充分小的正 $\Delta=t_{\rm c}(\epsilon)-t$，它的量级为 $\gamma^{-2}\sqrt\Delta$。
+
+使用原生门和一个有理连接门的腰部稳定子构造，把两种旋转编译到该精度的字长为 $O(\log\gamma+\log(1/\Delta))$。沿用四阶输运比较的谱隙逼近，把算子目标误差设为充分小的常数乘 $\gamma^{-2}\sqrt\Delta$。每个反对称读数的改变量至多为该算子误差，故编译后的读数差保留符号。
+
+反过来，记 $n,m$ 分别为两个字的原生字母数最大值与连接字母数最大值。在精确腰部登记中，每个矩阵元的分母整除 $4^n25^m$。反对称读数差若不为零，绝对值便至少为 $1/(2\cdot4^n25^m)$。要使非零信号的相对误差至多为一半，必须有
+
+$$
+n\log4+m\log25\ \ge\ 2\log\gamma+\tfrac12\log(1/\Delta)+O(1).
+$$
+
+若两个坐标探针以共同整数幅度 $H$ 表示，整值输出使同一读数差落在 $(2H)^{-1}\mathbb Z$。所以整数模方至少为 $\Omega(\gamma^4/\Delta)$。固定原生门字母表的规一化读数差只有有限多种，离折叠点任意近时，仅用这些坐标读数无法维持相对精度。[双侧有理旋子门](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+## 公共速度未知时由两种时长恢复径向比 {#ou-body-intrinsic-tip-unknown-speed}
+
+在实际静态乘积时空中，记 $\mathcal T$ 和 $\tau$ 分别为以同一恒定实际速度 $v$ 行进的坐标时长和固有时长，光速记为 $c$。同时测量两种钟可恢复实际路径长度
+
+$$
+\ell=c\sqrt{\mathcal T^2-\tau^2}.
+$$
+
+把径向比限制在允许区间中具有非空内部的紧子区间。速度 $v\in[v_*,2v_*]$ 未知，其中 $0<v_*\le c/4$。两只钟的读数均可有至多 $\eta$ 的加性误差。给定充分大的 Cayley 纵坐标 $\gamma$，从两钟估计径向比的确定性极小极大误差量级为
+
+$$
+\min\{1,\gamma^2 c^2\eta/v_*\}.
+$$
+
+常数对上述速度范围一致。为得上界，取估计长度平方的非负部分再开方，用区间上精确单调的弧长图反演。两时长的平方差乘 $c^2$ 后，误差至多为 $c^2[2(\mathcal T+\tau)\eta+2\eta^2]$。除以真长度，当 $\gamma^2 c^2\eta/v_*$ 较小时得到 $O(c^2\eta/v_*)$ 的误差。精确弧长对径向比的导数有正的上下界倍数乘 $\gamma^{-2}$，故得所述误差阶。超过此误差范围时，用径向比区间直径作界。
+
+为得下界，取两个径向比，使间隔为充分小的常数乘 $\min\{1,\gamma^2 c^2\eta/v_*\}$。先为第一条选择内部速度，再按两长度的比值定第二条的速度，保持同一 $\mathcal T$。因两长度仅在二阶相异，$\gamma$ 充分大时两个速度均留在给定范围。两固有时长之差等于两长度平方之差除以 $c^2$ 和固有时长之和的乘积。相同的坐标时长和 $2v_*\le c/2$ 使此差至多为弧长差的 $O(v_*/c^2)$ 倍，所以两者的带噪固有时报告可以相同。任一估计器在其中一例中至少产生所选径向比间隔一半的误差。速度精确已知时，坐标钟单独给出 $\ell=v\mathcal T$。上述损失来自低速时联合推断速度与长度。

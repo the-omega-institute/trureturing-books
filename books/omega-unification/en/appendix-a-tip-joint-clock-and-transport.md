@@ -128,3 +128,35 @@ $$
 $$
 
 The least symmetric bi-Lipschitz bound on a normalized retiming and its inverse is one third of this leading value. The largest average slope tends to three, while the smallest is $3a\epsilon/(2h\rho_0)+O_t(\epsilon^2)$. A joint endpoint report of physical duration and normal duration can therefore agree exactly while the matched interior clocks require increasing distortion. [The flat S-arc equality](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+## Rational gate resolution near the folded threshold {#ou-body-intrinsic-tip-fold-gates}
+
+Carry the two closed-loop actual transport operators into the same registered tangent coordinates at the waist. Their common orientation identifies the normalized coordinate difference from the preceding comparison. At small positive $\Delta=t_{\rm c}(\epsilon)-t$ its size is of order $\gamma^{-2}\sqrt\Delta$.
+
+The waist stabilizer construction with the native alphabet and one rational connector compiles both rotations this accurately in word length $O(\log\gamma+\log(1/\Delta))$. Apply the same spectral-gap approximation used for the fourth-order transport comparison with target operator error a sufficiently small constant times $\gamma^{-2}\sqrt\Delta$. Each antisymmetric readout changes by at most the operator error, so the compiled difference keeps its sign.
+
+For the reverse inequality let $n,m$ be the respective maxima of native and connector letter counts of the two words. In the exact waist register all entries have denominators dividing $4^n25^m$. Their antisymmetric difference is therefore either zero or has magnitude at least $1/(2\cdot4^n25^m)$. Relative accuracy at most one half on the nonzero signal requires
+
+$$
+n\log4+m\log25\ \ge\ 2\log\gamma+\tfrac12\log(1/\Delta)+O(1).
+$$
+
+With the two coordinate probes represented by a common integer amplitude $H$, exact integral outputs put the same difference in $(2H)^{-1}\mathbb Z$. Thus the squared integer norm must be $\Omega(\gamma^4/\Delta)$. The fixed native alphabet has only finitely many normalized readout differences, so its coordinate precision alone cannot retain relative accuracy arbitrarily close to the fold. [Literal bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+## Recovering the radial ratio when the common speed is unknown {#ou-body-intrinsic-tip-unknown-speed}
+
+On the actual static product spacetime, let $\mathcal T$ and $\tau$ be the coordinate and proper travel times at a common constant physical speed $v$, with speed of light $c$. Measuring both clocks recovers the physical length by
+
+$$
+\ell=c\sqrt{\mathcal T^2-\tau^2}.
+$$
+
+Fix a compact interval of allowed radial ratios with nonempty interior, and suppose $v\in[v_*,2v_*]$ is unknown, where $0<v_*\le c/4$. Both clock readings can have additive error of magnitude at most $\eta$. At a specified large Cayley ordinate $\gamma$, the deterministic minimax error for estimating the radial ratio from these clocks has order
+
+$$
+\min\{1,\gamma^2 c^2\eta/v_*\}.
+$$
+
+The constants are uniform in the speed range. For the upper bound, use the square root of the nonnegative part of the estimated length squared and the exact monotone arclength map on the interval. After multiplying by $c^2$, the difference of the squared clock readings has error at most $c^2[2(\mathcal T+\tau)\eta+2\eta^2]$. Dividing by the true length gives an error $O(c^2\eta/v_*)$ when $\gamma^2 c^2\eta/v_*$ is small. The derivative of the exact arclength in the radial ratio is bounded above and below by positive constants times $\gamma^{-2}$, giving the claimed error. For errors beyond this regime, the interval diameter bounds the error.
+
+For the lower bound, choose two radial ratios separated by a small constant times $\min\{1,\gamma^2 c^2\eta/v_*\}$. Choose their speeds so that $\mathcal T$ is the same, first taking an interior speed and then scaling the second speed by the ratio of the two lengths. This stays in the prescribed range for large $\gamma$, since the lengths differ only at second order. Their proper times differ by the difference of their squared lengths divided by the product of $c^2$ and the sum of their proper times. The common coordinate duration and the bound $2v_*\le c/2$ make this difference $O(v_*/c^2)$ times the length difference, so the two proper-time reports may coincide. Any estimator incurs at least half the chosen separation on one of the two pairs. With exact speed available one can use the coordinate clock alone via $\ell=v\mathcal T$. The loss above comes from inferring the speed jointly with length at low speed.
