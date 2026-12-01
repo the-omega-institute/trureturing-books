@@ -488,7 +488,7 @@ A=\frac{\pi}{2}\sqrt{-\lim_{h\downarrow0}
 \frac{D(2h)-2D(h)}{h^2\log^2h}} .
 $$
 
-To obtain both coefficients, work near each center in an interval containing no other prime-power logarithm. The integrated explicit formula gives $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$ for real analytic $f$. Positive frequency support fixes the sign in the Hilbert transform for the sine reading, giving $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$ with real analytic $s$. Subtract the value of the analytic factor at $h$ in the numerator of the local integral. The remaining divided difference is analytic, and integrating the kernel $1/[\pi(h-v)]$ on a positive half-interval supplies the logarithm. In the far part, subtracting the constant term of the kernel gives an increment with integrable bound $O(|v|^{-2})$. [Explicit formula for the cosine slope jump](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery)
+To obtain both coefficients, work near each center in an interval containing no other prime-power logarithm. In the integrated explicit formula, multiplying the arithmetic hinge in $U(e^{a+h})$ by $e^{-(a+h)/2}/M$ gives $F(a+h)=f(h)+2A\sinh(h/2)\mathbf1_{h>0}$ for real analytic $f$. Positive frequency support fixes the sign in the Hilbert transform for the sine reading, giving $S(a+h)=s(h)+(2A/\pi)\sinh(h/2)\log|h|$ with real analytic $s$. Subtract the value of the analytic factor at $h$ in the numerator of the local integral. The remaining divided difference is analytic, and integrating the kernel $1/[\pi(h-v)]$ on a positive half-interval supplies the logarithm. In the far part, subtracting the kernel at $h=0$ gives a power series near $h=0$ with an integrable $O(|v|^{-2})$ bound on the increment. [Integrated explicit formula](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula) · [Cosine slope jump](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)
 
 In the symmetric difference the doubled-delay knot contributes $-B\sinh h$. The odd term involving $S(a)h\log|h|$ in the squared sine mean cancels. Adding the squares from the two sides gives
 
@@ -499,6 +499,98 @@ $$
 Doubling $h$ and subtracting twice the original expression changes the leading logarithmic coefficient to $-4(A/\pi)^2$. Since $A\ge0$, the nonnegative square root recovers the weight. If $a=\log(p^k)/2$, then $B=\log p/(M p^{k/2})$. Odd $k$ gives $A=0$ and even $k$ gives $A=\log p/(M p^{k/4})$. At $a=\log2$ the limit of $[D(2h)-2D(h)]/(h^2\log^2h)$ is approximately $-45.6308527023$.
 
 In the order $a-2h,a-h,a,a+h,a+2h$, the coefficients of the readings in $D(2h)-2D(h)$ are $(1,-2,2,-2,1)$. If each reading has absolute error at most $\eta$, the worst-case absolute error in this combination is exactly $8\eta$, attained by errors of magnitude $\eta$ with the coefficient signs. Thus $\eta=o(h^2\log^2h)$ suffices to preserve both limits. For the cutoff $G\le H$ with renormalization, put $\tau=\Pr(G>H)$. For $X=\sin(tG)$ and an independent copy $X'$, $\operatorname{Var}(X)=\mathbb E[(X-X')^2/2]$. The integrand lies in $[0,2]$. The truncated pair law is the full pair law conditioned on both draws satisfying the cutoff, an event of probability $(1-\tau)^2$. Thus each $C_{11}$ reading changes by at most $2[1-(1-\tau)^2]\le4\tau$. The Li tail mass is $O(\log H/H)$, so $H=h^{-2}$ gives a cutoff error per reading of $O(h^2\log(1/h))=o(h^2\log^2h)$. A fixed height cutoff gives a smooth trigonometric sum whose local differences lose the nonzero limits above. [Five-delay expansion and numerical example](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7296011339)
+
+## Variance from finitely many equally spaced cosine readings {#ou-app-finite-cosine-variance}
+
+With a shared height, the chapter's signed probe reads $\mathbb E\sin^2(tG)$. With independent draws, it reads $(\mathbb E\sin(tG))^2$. `ARGUED` Put $X_t=\sin(tG)/t$. Then $|X_t|\le G$ and $|X_t-G|\le t^2G^3/6$. The first inequality gives convergence of the variance by dominated convergence. The second gives $|\mathbb E X_t^2-\mathbb E G^2|\le t^2M_4/3$. The squared means also differ by at most $t^2M_4/3$, since $\mathbb E G\,\mathbb E G^3\le M_4$. Their sum gives the finite-gain error in the chapter. [The signed probe and the cosine readings](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-cosine-variance-alias)
+
+At prescribed centers, write $A(\mu)$ for the cosine-reading vector of a law $\mu$ and $V(\mu)$ for its variance. Allow a report error of at most $\eta\ge0$ in each coordinate. The laws compatible with a report $y$ satisfy $\|A(\mu)-y\|_\infty\le\eta$. Use the midpoint of the infimum and supremum of their variances. Two laws can give a common report exactly when their reading vectors are at distance at most $2\eta$, in which case the midpoint of the two vectors is one such report. The optimal worst-case error at these centers is therefore
+
+$$
+\frac12\sup_{\|A(\mu)-A(\nu)\|_\infty\le2\eta}|V(\mu)-V(\nu)|,
+$$
+
+where both laws obey the support and moment constraints. If the centers have $d$ distinct nonzero absolute values, each law can be replaced by one with at most $d+4$ atoms. Preserve the expectations of the $d$ cosines and of $G,G^2,G^4$. The resulting expectation in $d+3$ dimensions lies in the convex hull of the value vectors. If it lies on the relative boundary of the closed hull, a supporting hyperplane gives a nonnegative linear gap with zero expectation, so the values lie almost surely in that face. Reduce the dimension until the expectation lies in the relative interior and apply Carathéodory's theorem.
+
+### Upper and lower bounds for general positive heights {#ou-app-cosine-positive-rate}
+
+`ARGUED` Write $M_2=247$ and $M_4=73653$. Estimate the second moment by $2(1-A_1)/h^2$. The fourth-order Taylor bound for cosine gives an error of at most $M_4h^2/12$. For the mean, use the periodic folded function $F_h(x)=\operatorname{dist}(x,(2\pi/h)\mathbb Z)$. It equals $x$ on $[0,\pi/h]$ and lies between $0$ and $x$ on the positive axis. Its absolutely convergent cosine expansion is
+
+$$
+F_h(x)=\frac{4}{\pi h}\sum_{j\ge1,\ j\ \mathrm{odd}}\frac{1-\cos(jhx)}{j^2}.
+$$
+
+Truncating at harmonic $N$ and substituting $A_j$ bounds the mean error by $M_4(h/\pi)^3+8/(\pi Nh)$. The first term bounds $\mathbb E[G\,\mathbf 1_{G>\pi/h}]$. The second uses $\sum_{j>N}j^{-2}\le1/N$. Clip the estimated mean to $[0,\sqrt{M_2}]$. Squaring then increases its error by a factor of at most $2\sqrt{M_2}$. With $h=N^{-1/3}/8$, the second-moment and squared-mean bounds give a variance error of at most $900N^{-2/3}$. The coefficient obtained by substitution is below $882.071$.
+
+The lower bound must cover every $h$ the estimator could choose. Set $s=(2\pi/h)\max(1,\lceil h/(2\pi)\rceil)$ and $p=(1+s)^{-4}$. The laws $\delta_1$ and $(1-p)\delta_1+p\delta_{1+s}$ agree at every grid point and each has fourth moment at most $2$. Since $1\le s\le(1+2\pi)/\min(1,h)$, half the variance gap, $p(1-p)s^2/2$, is at least
+
+$$
+\frac{15}{512(1+2\pi)^2}\min(1,h^2).
+$$
+
+For small $h$, use a positive kernel concentrated near $\theta=0$. Set $m=\max(2,N,\lceil1/h\rceil)$, $K=4m$, and $Q(\theta)=|\sum_{r=0}^{m-1}e^{ir\theta}|^6$. Integrate over $[-\pi,\pi]$ with measure $d\theta/(2\pi)$, and put $D=\int Q$ and $J=Q/D$. The Fourier coefficients of $J$ are nonnegative and symmetric, with degree $3(m-1)$. Both $J(1+\cos K\theta)$ and $J(1-\cos K\theta)$ are probability densities. Their cosine moments of orders $0$ through $N$ agree because the lowest modulated frequency is $m+3>N$. Push the laws forward by $G=|\theta|/h$ and mix each equally with the same point mass $\delta_b$, where $b=1$ or $2$. The continuous part assigns zero mass to height zero.
+
+For the moment bounds, the geometric sum has modulus at most $\min(m,\pi/|\theta|)$ and at least $2m/\pi$ on $|\theta|\le1/m$. This gives $(2/\pi)^6m^5/\pi\le D\le m^5$. Integrating in two pieces split at $|\theta|=\pi/m$ gives $\int\theta^4 J\le(6\pi^{11}/320)m^{-4}<5600m^{-4}$. The fourth moments of the mixtures are at most $8+5600/(mh)^4\le5608$, and the second moments are at most $\sqrt{5608}<247$.
+
+Write $I_r=\int|\theta|^rJ\cos K\theta$ and $J_1=\int|\theta|J$. Let $\Delta_b$ be the variance under positive modulation minus that under negative modulation. Expanding the squared means gives $\Delta_b=I_2/h^2-(b+J_1/h)I_1/h$, so $|\Delta_2-\Delta_1|=|I_1|/h$. The nonconstant Fourier coefficients of $|\theta|$ equal $-2/(\pi j^2)$ at odd frequencies $j$ and vanish at even frequencies. In the convolution at even frequency $K$, the nonzero contributions have the same sign and come from odd coefficients of $J$, with $|j|\le7m$ for the frequencies of $|\theta|$. The sum of the odd coefficients of $J$ is $(J(0)-J(\pi))/2$, with $J(0)\ge m$ and $J(\pi)\le J(0)/m^6$. Hence $|I_1|\ge(1-1/64)/(49\pi m)$. For at least one of the two values of $b$, the absolute variance gap is at least $|I_1|/(2h)$. The common report forces a worst-case error of at least $(1-1/64)/(196\pi mh)$. For $h\ge N^{-1/3}$ use the period construction. Otherwise $mh\le2N^{2/3}$ and the positive kernel supplies the bound. Each branch gives a coefficient greater than $0.00055$.
+
+Take $N=m=4$, $h=1/4$ and $b=2$ to compute the two laws explicitly. The autocorrelation of the coefficients of $(1+z+z^2+z^3)^3$ at lags $0$ through $9$ is $(580,546,456,336,216,120,56,21,6,1)$. Divide by $580$ for $\widehat J_j$ and reflect for negative indices. Both laws give readings $(\widehat J_j+\cos(j/2))/2$ for $j=1,\ldots,4$. Use the coefficients of $|\theta|$ above and the nonconstant coefficients $2(-1)^j/j^2$ of $\theta^2$ to compute the two variances, approximately $0.605581787980$ and $0.484976175261$. For the replay, use $\int|\theta|J=\pi/2+\sum_{j\ne0}\widehat J_j\widehat{|\theta|}_j$, and use the constant term $\pi^2/3$ in the corresponding sum for $\int\theta^2J$. For $I_r$, take the coefficients at frequencies $16-j$.
+
+### Support separated from zero {#ou-app-cosine-support-gap}
+
+`ARGUED` Suppose $G\ge a>0$. Let $Y$ be the sum of $k\ge1$ independent uniform variables on $[-a/k,a/k]$. Put $T=\pi/h-a$. For $a\le g\le T$, we have $F_h(g+Y)=g+Y$, with mean $g$ over $Y$. For any $g\ge a$, $0\le F_h(g+Y)\le g+Y$. Take $Y$ independent of $G$. When $T>0$, the bias after averaging is at most $\mathbb E[G\mathbf 1_{G>T}]\le M_4/T^3$. The average changes the estimator coefficients. With $\operatorname{sinc}x=\sin(x)/x$ and $\operatorname{sinc}0=1$, it multiplies the $j$th cosine term by $\operatorname{sinc}(ajh/k)^k$, so the original $A_j$ suffice. The first $N$ harmonics of the expansion with constant term $\pi/(2h)$ give
+
+$$
+b_N=\frac{\pi}{2h}-\frac{4}{\pi h}
+\sum_{1\le j\le N,\ j\ \mathrm{odd}}
+\frac{\operatorname{sinc}(ajh/k)^k A_j}{j^2}.
+$$
+
+Choose $k=\lceil2\log_2N\rceil$ and $h=2k/(aN)$ for $N\ge16$. The inequality $ah=2k/N\le(4\log_2 N+2)/N\le9/8<\pi/2$ gives $T\ge\pi/(2h)$. At $j>N$ the multipliers have magnitude at most $2^{-k}$. The mean error is therefore at most $M_4/T^3+4\cdot2^{-k}/(\pi Nh)$. Estimate the second moment from the first reading and clip the mean as before to obtain the uniform variance bound
+
+$$
+\frac{M_4h^2}{12}+2\sqrt{M_2}\left(\frac{M_4}{T^3}+\frac{4\cdot2^{-k}}{\pi Nh}\right).
+$$
+
+The leading term is $O(h^2)$, giving $O((\log N)^2/N^2)$. With $a=14$, $N=2^{32}$, and $k=64$, the rational bounds $\pi>3$ and $\sqrt{247}<16$ give an error below $3\times10^{-14}$. For the same $N$, the lower bound for general positive support exceeds $10^{-10}$. Classical RH places the zeros on the critical line. Analyticity of $\zeta$ near $1/2$ and isolation of its zeros give some $a>0$. The certified enclosure of the first positive ordinate permits $a=14$. [@thm-ou-ch03-imported-rh] · [Positive-ordinate certificate](#ou-app-two-axis-weight-recovery)
+
+### Quarter-turn phases and arbitrarily large spacings {#ou-app-cosine-quarter-phase}
+
+`ARGUED` The actual positive ordinates form an unbounded discrete set. On that set, the function $\gamma$ is outside the linear span of $1,\gamma^2,\gamma^4$ and finitely many cosines from a fixed grid. Along an unbounded sequence of ordinates, divide successively by $\gamma^4$, $\gamma^2$, and $\gamma$ to rule out a linear identity. Thus some signed vector $q$ on finitely many ordinates annihilates those functions and has $\sum_\gamma\gamma q_\gamma\ne0$. Indeed, if every finite set admitted a linear representation of $\gamma$, take a finite evaluation matrix of maximal rank and add one row at a time. Every added row would satisfy the same linear identity on the full support. The fixed Gaussian law has strictly positive mass at each ordinate, so adding and subtracting a sufficiently small $\varepsilon q$ preserves positivity, total mass, the cosine readings, and both even moments. With original mean $\mu_1>0$, the absolute variance difference is $4\varepsilon\mu_1|\sum_\gamma\gamma q_\gamma|>0$.
+
+Now suppose that in every finite integer relation $\sum_i k_i\gamma_i=0$, the coefficient sum lies in $4\mathbb Z$. Choose $K\ge1$ and prescribe target phases $\pi/2-\gamma/K$ on the finite set $\gamma\le R=K^2$. The continuous Kronecker theorem describes the orbit closure by the phase vectors that satisfy all integer relations. The condition modulo $4$ puts these target phases in the closure. The positive-time orbit has the same closure, and recurrence on the compact torus permits arbitrarily large positive times. We can therefore choose $h$ before observing any readings so that $\cos(h\gamma)$ is within $K^{-4}$ of $\sin(\gamma/K)$ on this finite set.
+
+Use $KA_1$ and $K^2(1+A_2)/2$ to estimate the first and second moments, using $\cos^2 u=(1+\cos2u)/2$ for the second. The Taylor and phase errors on the finite set contribute at most $(1+\sqrt{M_2M_4}/6)K^{-2}$ and $(2+M_4/3)K^{-2}$. The tail probability is at most $M_4/R^4$, with first- and second-moment tails at most $M_4/R^3$ and $M_4/R^2$. Thus the tail adds at most $M_4/R^3+KM_4/R^4$ and $M_4/R^2+K^2M_4/R^4$ to the two errors. After clipping the mean and squaring it, the variance error is uniformly $O(K^{-2})$ across all allowed weights. For $K=2^{20}$, the bound is below $4.4\times10^{-8}$ provided the selected $h$ meets the finite-set tolerance. An error of at most $\eta$ in each of the two reports adds at most $(K^2/2+2\sqrt{M_2}K)\eta$ to the bound.
+
+For any fixed full-support Gaussian weights $p_\gamma>0$, let $S_v(h)=\sum_\gamma p_\gamma\sin(h\gamma)$. The same condition modulo $4$ lets the Kronecker theorem approximate the constant phase $\pi/2$ on any finite set. Taking the omitted mass to zero yields $\sup_{h>0}S_v(h)=1$. Conversely, for a relation violating the condition, let $d=\operatorname{dist}(\sum_i k_i,4\mathbb Z)>0$ and let $u_i\in[-\pi,\pi]$ be the principal residue of $h\gamma_i-\pi/2$. Then $|\sum_i k_i u_i|\ge\pi d/2$. The inequality $1-\cos u_i\ge2u_i^2/\pi^2$ and weighted Cauchy–Schwarz give, for every $h$,
+
+$$
+1-S_v(h)\ge\frac{d^2}{2\sum_i k_i^2/p_{\gamma_i}}>0.
+$$
+
+The condition modulo $4$ is thus equivalent to the sine component of the full-support Gaussian reading approaching $1$ arbitrarily closely. The [phase-support argument](#ou-app-li-two-axis-rank) gives at least three distinct phases for each $h>0$, implying $S_v(h)<1$. Continuity and $S_v(0)=0$ give a positive minimum of $1-S_v$ on every $[0,H]$. This bound is for the sine deficit. A relation violating the condition also falls short of establishing a positive variance error. For example, on the synthetic support $\{1,3\}$, the coefficient sum of $3\cdot1-3=0$ is $2$, but $h=\pi/3$ gives $A_1=3p/2-1$, recovering the mass $p$ at height $1$ and the variance exactly.
+
+`CERT` Take the book's eight ordinate intervals of radius $10^{-6}$. Write their centers as the integer vector $c$ in units of $10^{-6}$. Then $10^6|\sum_i k_i\gamma_i|\ge|k\cdot c|-\|k\|_1$. For vectors with $\|k\|_1\le17$ and coefficient sum indivisible by $4$, this integer lower bound has minimum $14$, excluding all $50{,}170{,}384$ such vectors. To replay, split $k$ into two groups of four and bin the right group by norm and coefficient sum modulo $4$. Sort each bin by its dot product with the corresponding part of $c$. For every left group, count every entry in each admissible bin and use binary search to find the dot product closest to the negative left dot product. Extending the norm bound to $18$ gives the vector $(-3,-2,-1,4,1,2,-4,1)$, whose interval $[-12,24]\times10^{-6}$ contains zero. The full-spectrum condition requires evidence beyond this finite table. [The eight input enclosures](https://github.com/the-omega-institute/trureturing-books/blob/6c7e8b2d7555bc553d444a4fb603d6e35acbc50a/books/omega-unification/en/appendix-a-transfer-spectrum.md#L321)
+
+::: {.problem #prob-ou-cosine-variance-budget title="Variance recovery on actual positive ordinates with finite time and precision"}
+Given $0<h\le H$ and error at most $\eta$ in each cosine report, how does the optimal worst-case variance error depend on $N,H,\eta$ for variable weights on the actual positive ordinates under the two raw moment bounds? The full-spectrum condition modulo $4$ would give a zero infimum of the worst-case error over unrestricted spacings with two exact readings. [Research question on orthogonal axes and preparations with common marginals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
+:::
+
+### Moment bounds for the fixed Gaussian window {#ou-app-cosine-gaussian-moments}
+
+`ARGUED` At $v=1/64$ write $Z_r=\sum_{\gamma>0}n_\gamma\gamma^r e^{-\gamma^2/128}$ for $r=0,2,4$. Classical RH supplies the location $1/2+i\gamma$. Grouping adjacent terms of the alternating eta series in positive pairs gives $\zeta(1/2)\ne0$. For the even test function $f_r(x)=x^re^{-x^2/128}$, use the transform $\widehat f_r(u)=\int_{\mathbb R} f_r(x)e^{-iux}\,dx$. The Guinand–Weil explicit formula for this Gaussian test gives
+
+$$
+\begin{aligned}
+Z_r &= f_r(i/2)+\frac{1}{2\pi}\int_0^\infty
+       f_r(x)\bigl(\operatorname{Re}\psi(1/4+ix/2)-\log\pi\bigr)\,dx\\
+    &\quad-\frac{1}{2\pi}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\widehat f_r(\log n),
+\end{aligned}
+$$
+
+where $\psi=\Gamma'/\Gamma$. Setting $r=0$ and multiplying the test by $\cos(tx)$ gives the half-spectrum sum $Z_0(t)=\sum_{\gamma>0}n_\gamma e^{-\gamma^2/128}\cos(t\gamma)$, with $Z_0(0)=Z_0$. The chapter subtracts the full-spectrum pole and gamma terms from the prime reading, giving the residual $R_v(t)=-2Z_0(t)$. At $t=0$ it is approximately $-0.50022771753570884$. The factor $-2$ cancels in the normalized readings $A_j=R_v(jh)/R_v(0)=Z_0(jh)/Z_0(0)$. The Gaussian window's second and fourth moments are $Z_2/Z_0$ and $Z_4/Z_0$. [@thm-ou-ch03-imported-rh] · [Guinand–Weil explicit formula, Proposition 5](https://doi.org/10.1007/s00209-021-02820-9)
+
+`CERT` For the replay, enumerate $p^\ell\le4096$ and use the trapezoidal sum on $[0,96]$ with spacing $1/64$, evaluating $\psi$ in 180-bit Arb arithmetic. The transforms are $\sqrt{128\pi}\,e^{-32u^2}$ times $1$, $64-(64u)^2$, and $(64u)^4-384(64u)^2+3\cdot64^2$, respectively. Continue the real part of the gamma term to the average of $\psi(1/4\pm ix/2)$ in the strip $|\operatorname{Im}x|\le1/4$. The series for $\psi$ bounds the modulus of this average minus $\log\pi$ by $14+|\operatorname{Re}x|$. The sum of the absolute integrals along the two strip boundaries is below $10^{10}$ for each integrand, giving an infinite trapezoidal error at most $10^{10}/(e^{32\pi}-1)$. For the omitted real-axis nodes and the half weight at the last node, the decreasing envelope $(14+x)x^4e^{-x^2/128}$ gives a half-line error below $10^{-21}$ by its tail integral and first term. Shifting the transform integral down by $16i$ gives $|\widehat f_r(u)|\le10^9e^{-16u}$ for $u\ge0$. Bound the prime-power tail by $10^9\int_{4096}^\infty(\log x)x^{-33/2}\,dx<10^{-45}$. Enlarging each $Z_r$ enclosure by $10^{-18}$ covers these errors and gives $0.2501138587678544<Z_0<0.2501138587678545$, $246.2171069434733<Z_2/Z_0<246.2171069434734$, and $73652.251473549440<Z_4/Z_0<73652.251473549442$. [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Infinite trapezoidal rule on the real line, Theorem 5.1](https://doi.org/10.1137/130932132)
 
 ## Zero Heights for Individual Native Words {#ou-s3-native-single-word-zero-height-proof}
 
