@@ -368,6 +368,24 @@ Bilinearity of the wedge gives the same record for either grouping of three segm
 
 In the following area-channel model the direct chord sets zero phase and a reference arm removes the common clock phase. Use a positive zero ordinate and a fixed gain to set $\lambda>0$, with $\lambda de=\pi$. The phases of the two orders are $+i,-i$ and their cosines both vanish. If the instrument can append the same closed loop of signed area $\pi/(2\lambda)$ to either path, the two cosines become $-1,+1$. More generally, an empty continuation and this calibrated loop give the cosine and negative sine of the original phase, enough to recover it and test the equivalence above. The protocol requires a repeatable common continuation with a calibrated net phase shift. A physical implementation requires independent measurements of its area coupling and reference phase.
 
+<a id="ou-native-reflected-arc-inverse"></a>
+
+**How can the readings establish that the legs meet at a right angle?** In the [spherical leg preparation](#ou-native-hopf-right-leg-inversion), allow an unknown oriented angle $\theta$ between the two arms leaving $B$. Repeat the experiment with the same first arm and the same second-arm length, reversing the outgoing tangent of the second arm. Record the full spherical distances $c_+,c_-$ between the outer endpoints and the spinor phase $U_+$ around the original triangular loop. Reversing the tangent can produce a distance beyond $\pi/2$, so the endpoint dot products must retain their signs. Their difference is $2\sin a\sin b\cos\theta$. Since both legs have positive length, equality of the dot products detects a right angle exactly.
+
+`ARGUED` These three readings also determine the oriented angle and the unordered lengths. Put $X=uv e^{i\theta}$, $p=|X|$, with $u=\tan(a/2),v=\tan(b/2)$. Spherical dot products and the overlap in the north section give
+$$
+Q=\frac{\cos c_++\cos c_-}{2}=\cos a\cos b,\qquad
+r=\frac{\cos c_+-\cos c_-}{2(1+Q)}=\frac{2\Re X}{1+p^2},\qquad
+U_+=\frac{\overline{1+X}}{|1+X|}.
+$$
+
+Writing $\zeta=\sqrt{1+r}\,\overline{U_+}$ gives $\zeta=(1+X)/L$, where $L=\sqrt{1+p^2}$. Substituting $X=L\zeta-1$ in $|X|^2=L^2-1$ yields a quadratic in $1/L$. Its roots are $1/L$ and $\Re X/L$. Since $p<1$, the larger root gives
+$$
+L=\frac{2}{\Re\zeta+\sqrt{(\Re\zeta)^2-2r}},\qquad X=L\zeta-1.
+$$
+
+Read the oriented angle modulo $2\pi$ from $\arg X$, then insert $Q,p$ in the half-angle quadratic from the orthogonal preparation. Exchanging the lengths assigned to the two marked rays preserves all three readings. A length reading on one named arm resolves this ambiguity for unequal legs. For $u=1/2,v=1/3$ and $e^{i\theta}=(3+4i)/5$, the dot products are $96/125$ and $24/125$, the phase is $(33-4i)/\sqrt{1105}$, and inversion returns $X=(3+4i)/30$. Mirroring the experiment by $\theta\mapsto-\theta$ preserves both dot products and conjugates the spinor phase.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
