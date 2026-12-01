@@ -922,6 +922,8 @@ On the plane where the limiting axial observation is zero, one has $\lambda=m^2/
 
 The limiting projection also gives its local precision loss. With $m$ known and the correct side of $u=1/2$ specified, the normalized limiting trace determines $u$ through $u(1-u)$. This inverse has linear sensitivity to observation error on closed subintervals away from $1/2$. The optimal uniform error order on an admissible interval adjoining $1/2$ is the square root of the observation error, because $1/4-u(1-u)=(u-1/2)^2$. The signed full-vector coordinate avoids this quadratic loss locally.
 
+[Endpoint-axis classes and trace noise](appendix-a-endpoint-axis-and-trace-noise.md)
+
 ## Finite-scale waist refinements
 
 See the [regular equal-time construction](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time) for the limiting waist geometry.

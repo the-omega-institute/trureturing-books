@@ -924,6 +924,8 @@ $$
 
 极限投影也给出局部精度损失。知道 $m$ 并指定 $u=1/2$ 的正确一侧时，规一化极限迹通过 $u(1-u)$ 确定 $u$。在远离 $1/2$ 的闭子区间上，反演误差与观测误差同阶。在相邻于 $1/2$ 的允许区间上，最优一致误差为观测误差的平方根阶，因为 $1/4-u(1-u)=(u-1/2)^2$。有符号完整向量坐标在局部消除了这一平方损失。
 
+[端点轴等价类与迹噪声](appendix-a-endpoint-axis-and-trace-noise.md)
+
 ## 腰部设计的有限尺度修正
 
 腰部的极限几何见[正则等时构造](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)。
