@@ -161,7 +161,7 @@ The numerical separation still shrinks. Writing $D=1-a^2+a^4$ gives $a-b=a(1-a^2
 
 ### Can parallel transport distinguish the two junctions with equal projected area? {#square-ou-area-branches-round-transport}
 
-`ARGUED` In the [projected-area reconstruction](#square-ou-gnomonic-junction-area), keep the endpoints and a nonzero area strictly below the maximum. Both candidates lie in the same great two-sphere through the endpoints, since their chart coordinates lie in the plane spanned by $b,Y$. Follow each broken route and return along the direct arc. Compare the magnitudes $E_i$ of the two Levi-Civita return angles using a tangent probe in that two-sphere. Put $c=p\cdot r$, $R=|Y|$, and $u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$, where $0<\lambda_1<1/2$ and $\lambda_2=1-\lambda_1$. For the second leg $q_i\cdot r=c/u_i$. The round transport formula $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ for leg angles $a_i,b_i$ gives $\cos E_i=(u_i+c/u_i)/(1+c)$. [Parallel transport on a spherical right triangle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+`ARGUED` In the [projected-area reconstruction](#square-ou-gnomonic-junction-area), keep the endpoints and a nonzero area strictly below the maximum. Both candidates lie in the same great two-sphere through the endpoints, since their chart coordinates lie in the plane spanned by $b,Y$. Follow each broken route and return along the direct arc. Compare the magnitudes $E_i$ of the two Levi-Civita return angles using a tangent probe in that two-sphere. Put $c=p\cdot r$, $R=|Y|$, and $u_i=p\cdot q_i=(1+R^2\lambda_i)^{-1/2}$, where $0<\lambda_1<1/2$ and $\lambda_2=1-\lambda_1$. For the second leg $q_i\cdot r=c/u_i$. The round transport formula $\tan(E_i/2)=\tan(a_i/2)\tan(b_i/2)$ for leg angles $a_i,b_i$ gives $\cos E_i=(u_i+c/u_i)/(1+c)$. [Parallel transport on a spherical right triangle](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
 The smaller chart parameter always gives the larger return angle. Indeed $c=(1+R^2)^{-1/2}$ and $(u_1u_2)^{-2}=1+R^2+R^4\lambda_1\lambda_2$, so $u_1u_2<c$ while $u_1>u_2$. Consequently
 $$
@@ -354,7 +354,7 @@ It is positive throughout this interval. In the limiting distribution the fracti
 
 `MODEL` On the unit round sphere, close each right route by the reversed direct short arc. Suppose the instrument measures the magnitude $E$ of the Levi-Civita rotation in the plane tangent to its great two-sphere.
 
-`ARGUED` For the same rational sequence, with leg cosines $a,b$, the [spherical excess formula](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport) gives $\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$. Writing $v=\log Q$, $a=e^{-(T+v)/2}$ and $b=e^{-(T-v)/2}$ therefore gives
+`ARGUED` For the same rational sequence, with leg cosines $a,b$, the [spherical excess formula](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport) gives $\tan(E/2)=\sqrt{(1-a)(1-b)/[(1+a)(1+b)]}$. Writing $v=\log Q$, $a=e^{-(T+v)/2}$ and $b=e^{-(T-v)/2}$ therefore gives
 $$
 \cos E=\frac{a+b}{1+ab}=\frac{\cosh(v/2)}{\cosh(T/2)}.
 $$

@@ -30,6 +30,28 @@ $$
 
 需要明确区分：`ShellProjection.lean` 这份文件属于上游研究仓库的独立计算证书（归入 [附录 B §B.2](appendix-b.md#sec-ou-appb-epistemic-ledger) 的第 4 层 `NUM`），文件本身不计入 §B.4 的 `trureturing@dev` 实时冻结定理统计。它的前两条恒等式是 [@thm-ou-ch01-shell-compression-triangle] 在 $s = 17$、$N(p) = N(b) = 17$ 处的实例；该定理对一切满足 $s^2 = N(p)\,N(b)$ 的整数 $s$ 与纯虚整四元数成立，已冻结在 `the-omega-institute/trureturing` 的 D5 声明库并计入 §B.4。第三条 `oriented_axis_from_shell` 是 [@thm-ou-ch01-oriented-axis] 在 $N(b) = 17$、$p \cdot (q r) = 7$ 处的实例；该定理对一切纯虚整四元数成立，不需要范数条件，同样已冻结并计入 §B.4。
 
+## 十五站预定读出的格拉姆压缩 {#ou-shell-blind-plane-gram}
+
+沿用[第七章 §7.1.1 的三轨缺站与盲点证书](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)。固定已知双钟、共同亏额 $0\le\delta\le10^{-8}$ 和三个不同普通轨道各缺一站的布局。令 $B$ 为撤去极点后的十五行矩阵，$p$ 为给同一布局补回的极点行。十六行矩阵的全域下界在 $\ker p$ 上也适用于 $B$。由极小极大原理，$B$ 的第十四条降序奇异值 $\beta$ 大于 $3\times10^{-7}$。取最弱单位右奇异向量 $v$，用范数为 $1/\beta$ 的截断逆恢复 $v^\perp$ 上的分量。每次读数允许有自己的未知整体相位。
+
+在荷 $q$ 内取以 $v_q/\|v_q\|$ 为首轴的二维正交标架 $J_q$，零分量处可任选。$Jh=\bigoplus_q\|v_q\|J_qh$ 等距且 $Je_1=v$。每次在各荷的 $J_q$ 平面上施同一个二维酉变换，其余方向固定。截断反演后逆转该控制，可读得 $P_jx$ 的相位类，其中 $P_j=Q_j\oplus I$，在 $J\mathbb C^2$ 上 $Q_j=(I+n_j\cdot\sigma)/2$，$\sigma$ 为泡利矩阵，$n_j$ 是任取的有向单位布洛赫轴。在完整相干读数的相位类上取外积，得到 $P_jxx^*P_j$。[正算子的格拉姆因子分解](lean:D5/S3/QuantumBounds/GramRealizability.gram_realizability)
+
+在秩十四盲点，同平面内每次只读一个模。已知正范数时，任意两轴的共同法向给出读数相同的反向纯态。未知范数时，三个迹配对在四实维厄米空间内有非零核元。不定核元的正负谱部分各秩一，给出碰撞。半定核元的支撑中同一射线取两个范数也给出碰撞。四个正四面体方向的 $Q_j$ 张成该厄米空间，且和为 $2I$。各次读数保留互补块，交叉块经相加除以二恢复，故四次足够。
+
+**等范数的锐界（手工推导）。** 取有限组非负实权 $w_j\ge0$。写 $m=\sum_j w_j$、$S=\sum_j w_jn_j$、$\Gamma=\sum_j w_jn_jn_j^{\mathsf T}$ 和 $\lambda=\lambda_{\min}(\Gamma)$。任一非零等范数外积差可缩放为 $X=uu^*-zz^*$，其中 $u,z$ 正交归一且 $\|X\|_{\mathrm F}^2=2$。对 $J\mathbb C^2$ 及其补空间分块，记 $X$ 的三块为 $A=aI+b\cdot\sigma,C,D$。记 $V=[u_{\mathrm{plane}},z_{\mathrm{plane}}]$、$H=V^*V$、$s=\operatorname{tr} H$、$d=2-s$、$e=\det(I-H)$，且 $VV^*=(s/2)I+\ell\cdot\sigma$。由 $0\preceq H\preceq I$，$e+a^2=d^2/4-|H_{12}|^2\le1$。取行列式及 $\operatorname{tr}(A VV^*)$ 得 $|b|^2=a^2+1-d+e$、$b\cdot\ell=as/2$、$|\ell|^2=d^2/4-e$，故 $|\ell-ab|^2=d^2/4-e-a^2(1-e-a^2)\le d^2/4$。
+
+由 $X^2=uu^*+zz^*$ 可得 $CC^*=VV^*-A^2$ 和 $\|C\|_{\mathrm F}^2+\|D\|_{\mathrm F}^2=d$。每次压缩的平方范数是 $(a+n_j\cdot b)^2+2\operatorname{tr}(Q_jCC^*)+\|D\|_{\mathrm F}^2$。加权求和得
+
+$$
+\sum_jw_j\|P_jXP_j\|_{\mathrm F}^2
+=ma^2+b^{\mathsf T}\Gamma b+md+2S\cdot(\ell-ab)
+\ge\lambda+(m+\lambda)a^2+(m-\lambda-|S|)d+\lambda e .
+$$
+
+当 $S\ne0$，取 $h=S/|S|$。$h^\perp$ 上的平均 Rayleigh 商给出 $\lambda\le(m-h^{\mathsf T}\Gamma h)/2\le m-|S|$，末一步来自 $(1-c^2)/2\le1-c$ 对 $c=h\cdot n_j$ 成立。$S=0$ 时用 $\lambda\le m/3$。这就给出平方比下界 $\lambda/2$。在平面内取对应最弱本征轴的两相反布洛赫纯态即取等。权重均为一的三轴有 $\operatorname{tr}\Gamma=3$，故最大下界为 $1/2$，恰在正交时取得。例如 $(1,0,0),(0,1,0),(3/5,0,4/5)$ 给出最弱轴 $(1,0,-2)/\sqrt5$ 和锐下界 $1/5$。
+
+记 $d_\phi(x,y)=\min_{|\alpha|=1}\|x-\alpha y\|_2$。同范数 $r>0$ 的外积差满足 $\|xx^*-yy^*\|_{\mathrm F}^2=(r^2+|x^*y|)d_\phi(x,y)^2$。对齐投影向量的相位再拆外积，有 $\|P_j(xx^*-yy^*)P_j\|_{\mathrm F}\le 2r\,d_\phi(P_jx,P_jy)$。截断逆把振幅欧氏误差放大至多 $1/\beta$，逆控制为等距，故加权联合原读数距离至少为 $\beta\sqrt{\lambda/2}\,d_\phi(x,y)/2$。正交三轴下，若两组拟合各距同一记录至多 $\varepsilon$，其相位类距离至多 $4\sqrt2\varepsilon/\beta$。正交三轴的正下界也证明已知范数时三次足够。任意非负配权下，正向读数的 Lipschitz 常数至多为 $\sqrt m\|B\|$。这一误差保证要求标定各荷的二维酉控制与同次读数的跨荷相位。
+
 ## 交换哪两步壳边可以测出时钟角？ {#ou-shell-two-edge-clock-swaps}
 
 比较从同一个 $i$ 到同一个 $k$ 的两条路径。第一条依次走平方弦长为 $a<b$ 的两条边，第二条交换这两个长度的次序。只要每步用时仅依赖边长并且可加，它们就同时到达 $k$。单位电荷的 Wilson 比含有时钟因子 $e^{i(r\theta_1+s\theta_2)}$，其中 $(r,s)$ 是两路沿 $724$、$804$ 边的有向计数之差。[壳图相位与路径比较](ch07-chiral-three-generations.md)
@@ -255,6 +277,9 @@ $$
 在同一轮保持零点不变，加上条件独立的六面三角形角向观测。对任意固定的 $N$，存在只依赖 $N$ 的有限径向次数，在所有充分大的 $A$ 上都足够；角向用 1689 次观测中恰有 1679 个构成性输出的规则。四个味均值严格入窗，前 $N$ 个径向时刻精确匹配，接受率至少为 $c_N\log(A)/A$。径向与角向的局部极限分布由含素数幂项的固定频率 Landau 公式给出。径向 Bernstein 门拒绝全部成功类，因而可控制余下的尾部。辅助接受概率的具体数值仍按目标时间标定。[联合测量的证明与探测器假设](https://github.com/the-omega-institute/trureturing-experiments/blob/02d86e819b3b1ee74d0ee9ba737ee6b555d8774f/experiments/ch39-omega-research/replay/ch39-joint-two-channel-detector.md)
 
 接续阅读[复算脚本与证书索引](appendix-a.md#sec-ou-appa-script-index)。
+
+- <a id="sec-ou-appa-shell-flux-current-shell"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
+- <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)。四次响应的一致下界适用于该图上正定的无权磁拉普拉斯与有限正逆温。
 
 ### 零点平方倒数权重下的四个味窗口 {#ou-ch12-residue-native-count}
 

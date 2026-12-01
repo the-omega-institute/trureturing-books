@@ -658,7 +658,7 @@ $$
 
 ## G.5.6 固定对数钟时与固定速率下的标架输运 {#clock-ou-native-right-loop-frame-budget}
 
-`MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
+`MODEL` 在单位圆度量的旋子三维球面上，以 Levi-Civita 联络输运一个定向切标架。取腿角为 $a,b$ 的正锐角直角路线，与连接其首末顶点的直达短弧比较。在同一校准仪器中，把终端标架作为投影旋子读出。由[球面超量公式](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)，两标架绕三角形法向的相对转角大小为 $\Phi$，其中 $k=\tan(a/2)\tan(b/2)=\tan(\Phi/2)$。原生门带标签回返读数差的均方根恰为 $k/\sqrt{8(1+k^2)}$，在两腿收缩时渐近等于 $ab/(4\sqrt8)$。由此，即使一腿和两腿的对数钟时相同，仍可测出标架差异。
 
 `ARGUED` 沿直达弧逆向返回，将每个三角形闭合。取 $T(u)=-K\log\cos u$、$K>0$，则一整圈耗费的对数钟时为 $L=2[T(a)+T(b)]$。每圈转角都满足 $\Phi<L/(4K)$，其极限系数最优。事实上，记 $x=\tan(a/2),y=\tan(b/2)$，则 $2\arctan(xy)<2xy\leq x^2+y^2$，且 $T(a)/K=\log[(1+x^2)/(1-x^2)]\geq2x^2$，对 $b$ 同理。由旋转距离的三角不等式，多圈旋转之积的主转角至多为各圈转角之和。
 
@@ -670,7 +670,30 @@ $$
 
 由此，对给定的主转角 $0<A\le\pi$，若 $A<N\pi/2$，最少钟时为 $4KN\operatorname{arsinh}(\tan(A/N))$。若 $A\ge N\pi/2$，任何有限钟时都达不到。令 $x=T/(4K)$。当 $T$ 固定时，共同法向上的最大累计转角在折回主值前为 $Nf(T/N)=x-x^3/(6N^2)+O(N^{-4})$。这给出了这种最优几何下线性小弧预报的误差，它随回路次数按平方反比衰减。
 
-前面的单三角形界使用直达弧钟时 $U=L/2$，给出 $\arccos(1/\cosh(U/(2K)))=f(L)$，这里将它作为 $N$ 个回路最优化的单圈输入。若半角参数限于有理数，可精确达到的钟时预算只有可数多个，因为 $e^{-T/(2K)}$ 是各条腿的有理余弦之积。取有理参数 $t=1/2$ 时，便能在 $L=4K\log(5/3)$ 处达到单圈最大值。[单三角形的标架转角](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-isotropic-speed-transport)
+前面的单三角形界使用直达弧钟时 $U=L/2$，给出 $\arccos(1/\cosh(U/(2K)))=f(L)$，这里将它作为 $N$ 个回路最优化的单圈输入。若半角参数限于有理数，可精确达到的钟时预算只有可数多个，因为 $e^{-T/(2K)}$ 是各条腿的有理余弦之积。取有理参数 $t=1/2$ 时，便能在 $L=4K\log(5/3)$ 处达到单圈最大值。[单三角形的标架转角](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+
+### 接近上界的净转角能把每圈钟时和两腿之差约束到什么范围？ {#clock-ou-finite-clock-near-equality}
+
+`MODEL` 在[有限次三角回路扫描](#clock-ou-native-right-loop-frame-budget)中，记两腿的无量纲钟时为 $r_i=-\log\cos a_i$、$s_i=-\log\cos b_i$。一圈耗时 $L_i=2K(r_i+s_i)$。对 $N\ge2$，令 $X=T/(4K)$、$x_i=L_i/(4K)$、$v_i=(r_i-s_i)/2$、$\mu=X/N$，于是 $\sum_i x_i=X$、$|v_i|\le x_i$。置 $\psi(x)=f(4Kx)=\arctan(\sinh x)$，设 $S=N\psi(\mu)\le\pi$。若测得的主转角保证 $A\ge S-\epsilon$，则任意一圈的耗时与两腿失衡量 $(x,v)$ 满足
+$$
+ \arccos\frac{\cosh v}{\cosh x}+(N-1)\psi\!\left(\frac{X-x}{N-1}\right)\ge S-\epsilon .
+$$
+第一项是这一圈的球面盈角。由凹性，第二项是其余回路的转角之和所能达到的上界。给定该圈两腿后，令其余各圈均分总剩余钟时，每圈内两腿等长，再让各圈法向对齐。这一构造同时达到两项，其和不超过 $S\le\pi$。因此，对实测角的下界，上式给出的区域是精确的，含零长度腿的边界取作极限。[两腿钟时与球面盈角](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-rational-lag-rank)
+
+`ARGUED` 同一读数还能给出全部偏差的联合界
+$$
+ \sum_i\left[\frac{(x_i-\mu)^2(x_i+2\mu)}{6\cosh^2 X}
+      +\frac{v_i^2}{2\sinh x_i}\right]\le\epsilon .
+$$
+当 $x_i=0$ 时第二项取零。因为在 $[0,X]$ 上有 $-\psi''(x)=\sinh(x)/\cosh^2(x)\ge x/\cosh^2 X$，函数 $\psi(x)+x^3/(6\cosh^2 X)$ 为凹函数。对它在 $\mu$ 处的切线界求和即得第一项。记第 $i$ 圈转角为 $\Phi_i$，则 $(\cosh v_i-1)/\cosh x_i=\cos\Phi_i-\cos \psi(x_i)\le(\psi(x_i)-\Phi_i)\tanh x_i$。用 $\cosh v_i-1\ge v_i^2/2$ 并把两种损失相加，再用 $A\le\sum_i\Phi_i$ 即得所示界。
+
+在总时间缩小、偶数 $N$ 固定时，取两腿平衡、法向对齐的各圈，将耗时交替设为 $x_i=(1\pm c)\mu$，其中 $0<c<1$ 固定。由展开 $\psi(x)=x-x^3/6+O(x^5)$ 得 $S-A=Nc^2\mu^3/2+O(N\mu^5)$。此时 $A/S\to1$，各圈耗时仍偏离均值固定的比例。还可直接读出 $N^{-1}\sum_i[(x_i-\mu)/\mu]^2\le3\cosh^2(X)\epsilon/(N\mu^3)$。若 $X$ 有界且 $\epsilon=o(N\mu^3)$，前述界保证各圈耗时的相对均方偏差趋于零。若 $S>\pi$，则精确达到主角 $A=\pi$ 也允许各圈耗时不等。将等时分配稍微调成不等，仍有 $\sum_i \psi(x_i)>\pi$。在保持法向对齐时连续调节两腿之比，即可把转角之和降到 $\pi$。
+
+`CERT` 取 $K=1$、$N=3$、$T=12$、$\epsilon=0.001$ 弧度，各圈耗时的精确可行区间两端近似为 $3.79225810$ 和 $4.20811941$。在第一个不等式中取 $v=0$，分别在 $x=1$ 的两侧二分求根即可复算。若所选一圈恰好耗时 $4$，则两腿耗时差的绝对值至多为 $2\operatorname{arcosh}[\cosh(1)\cos(\psi(1)-0.001)]$，约为 $0.09693177$。
+
+[朝向损失界](#clock-ou-finite-loop-orientation-loss)控制各回路法向不同所造成的其余角度亏损。
+
+### 由三角回路读取素数扫描、朝向和有符号提升 {#clock-ou-calibrated-triangular-returns}
 
 `MODEL / ARGUED` 设仪器把[显式公式读出](#clock-ou-native-rectangle-prime-slopes)的延迟设为 $s=gA$，其中 $g>0$ 为已标定的增益，$A\in[0,\pi]$ 是 $N$ 个三角回程后的标架主转角。由已冻结的经典黎曼猜想定理，此读出所用的非平凡零点都在临界线上。显式公式给出每个素数幂 $m$ 在 $s=\log m$ 处造成的导数跳跃，大小为 $\eta\Lambda(m)/(Z\sqrt m)$。保持耗时而改变两腿之比，可以得到从任意接近零到上述最大值的每个正转角。因此，一个设置抵达该跳点所需的最少钟时为
 $$
@@ -681,7 +704,9 @@ $$
 
 固定处于量程内部的 $g,m$，令 $x=\log m/g$。逆钟时展开为 $T_m=4Kx+2Kx^3/(3N^2)+O(N^{-4})$。增益为一时，三个适当计时的回程即可在 $\log 23$ 两侧取样，而 $\log29>\pi$，任何回程次数都达不到这个延迟。这个边界来自仪器采用的主转角读出。 [经典 RH 的冻结声明](https://github.com/the-omega-institute/trureturing/blob/8a5f3e72049ce3567c5f61062104bf531ddaeecd/D5/S3/Zeros/GRH.lean#L18)
 
-`MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=Nf(T/N)\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
+<a id="clock-ou-finite-loop-orientation-loss"></a>
+
+`MODEL / ARGUED` 净转角还能读出回路朝向造成的损失。设 $U=N\arctan(\sinh(T/(4KN)))\le\pi$，使累计角度保持在主转角量程内。在同一标架中，记第 $j$ 圈的实测转角为 $\beta_j$，前 $j$ 圈拼接后的净转角为 $\alpha_j$，取 $\alpha_0=0$。令 $\delta_j=\alpha_{j-1}+\beta_j-\alpha_j$。由三角不等式，各 $\delta_j$ 均非负，它们之和为 $\sum_j\beta_j-\alpha_N\le U-\alpha_N$。因此各圈的钟时分配和三角形形状也可占用同一份总亏量。
 
 若 $\alpha_{j-1}>0$，记此前各圈之积的有向转轴为 $u$，下一圈的有向转轴为 $v$。在同一标架中，它们的加权偏离由三个转角精确给出，
 $$
@@ -694,7 +719,7 @@ $$
 
 `MODEL / ARGUED` 输运后的标架回到原位而自旋提升变号，需要多少钟时？以初始自旋标架为参考，从零尺寸三角形连续选取每个三角回路的提升。以相对相位受控的相干支路为参考，可以测得这个符号。在固定的标架平凡化下连续记录旋转路径，也能确定它。对指定单位四元数 $q$，令 $D(q)=2\arccos(\operatorname{Re}q)$，即 $SU(2)$ 中它到 $1$ 的球面距离的两倍。主角为 $\alpha$ 的空间旋转有两个提升，按这一尺度的距离分别为 $\alpha$ 与 $2\pi-\alpha$。负中心提升表明，底空间中的可缩回路在切标架输运中形成了非平凡的标架闭路。[制备态在射影空间中的闭路](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-projective-clock-sign)另有自己的提升符号。
 
-若按完整的三角形边计时，总对数钟时预算为 $T$，至多允许 $N\ge1$ 个可自由选轴的三角回程，则 $q$ 可达当且仅当 $D(q)\le Nf(T/N)$。乘积到单位元的距离至多为各圈转角之和。若 $D(q)>0$ 且在可达范围内，沿 $q$ 的轴作 $N$ 个全等的等腰直角回路，每圈转过 $D(q)/N$。$q=-1$ 时可任选轴。其提升之积为 $q$，空路径则到达 $1$。故在 $0<D(q)<N\pi/2$ 时最小钟时为 $4KN\,\operatorname{arsinh}(\tan(D(q)/N))$。每个两条直角边弧长均在 $(0,\pi/2)$ 内的三角回路所产生的转角均严格小于 $\pi/2$。
+若按完整的三角形边计时，总对数钟时预算为 $T$，至多允许 $N\ge1$ 个可自由选轴的三角回程，则 $q$ 可达当且仅当 $D(q)\le N\arctan(\sinh(T/(4KN)))$。乘积到单位元的距离至多为各圈转角之和。若 $D(q)>0$ 且在可达范围内，沿 $q$ 的轴作 $N$ 个全等的等腰直角回路，每圈转过 $D(q)/N$。$q=-1$ 时可任选轴。其提升之积为 $q$，空路径则到达 $1$。故在 $0<D(q)<N\pi/2$ 时最小钟时为 $4KN\,\operatorname{arsinh}(\tan(D(q)/N))$。每个两条直角边弧长均在 $(0,\pi/2)$ 内的三角回路所产生的转角均严格小于 $\pi/2$。
 
 因此，空间标架精确回到恒等旋转而自旋提升为 $-1$，最少需要五圈，五圈的最小钟时为 $20K\,\operatorname{arsinh}(\tan(2\pi/5))$。[四个八分球面三角形的例子](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)也能得到负号，其边长为 $\pi/2$，对数代价为无穷。允许增加圈数时，由逆钟时公式，代价递减至下确界 $8\pi K$。这个可达性结论采用连续可调的回路角度和轴。若只使用[两种固定角点输运](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-corner-decoding)，任意有限长度的拼接都不能精确到达 $-1$。空间旋转为恒等的词都可约到空词，其提升为 $+1$。
 

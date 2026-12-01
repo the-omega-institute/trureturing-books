@@ -1,6 +1,6 @@
 # 15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines {#sec-ou-ch15-projection-bridge-and-red-lines}
 
-> *"From the standpoint of `OmegaMath`, the November 2026 Lean-verified proof of the Riemann Hypothesis and Dirichlet GRH is not a primordial cosmic axiom, but a cross-ledger Nyquist projection theorem—characterizing the minimal square-root loss incurred when an intrinsically smooth compact prime-rotor manifold is flattened onto an error-magnifying linear real axis; and proving the Riemann Hypothesis in number theory does not automatically deliver a parameter-free Theory of Everything for the four physical forces."*
+On a single projective line, how does the angular gap between the prime-power staircase and a linear scale vary with scale?
 
 Standing atop [Chapter 15](ch15-unified-verdict-and-open-roadmap.md)'s panoramic verdict of `4/4` model-internal witnesses and `0/4` zero-fit derivations, one overarching question spans all three volumes of the trilogy (`ORTHO//QUANTUM`, `OMEGA//MATH`, and the present volume `OMEGA//UNIFY`): now that classical `RiemannHypothesis` and `DirichletLZerosOnLine` stand verified by the Lean 4 kernel inside `D5/S3/Zeros/GRH` ([Chapter 3, §3.1](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) [@thm-ou-ch03-imported-rh]), what exactly does that milestone settle for unification—and what does it **not** settle? This capstone section closes Volume V by extracting the four-step Gram-covolume and seesaw renormalization engine of the 2026 formal proof, welding it to the origin-free minimal circular-arc law ("first orthogonality unfolds space, second orthogonality advances structural time") on $\mathcal{B}_\Omega$ and the exact `8 + 24 + 32 = 64` mod-$4$ divisibility split of the $64$ bilateral hexagram $\Omega\text{-FRACTRAN}$ rotor gates on the 3D *Taiji* manifold, while engraving three unclosed red lines that forbid premature physical extrapolation.
 
@@ -10,15 +10,52 @@ Enforcing the monograph's six-tier epistemic contract ([Appendix B, §B.2](appen
 
 ## 15.5.1 The Cross-Ledger Projection Essence of the Riemann Hypothesis and the Four-Step Arithmetic Renormalization Engine {#sec-ou-ch15-5-1}
 
-In classical analytic number theory, Chebyshev's prime-power staircase $\psi(x) = \sum_{p^k \le x} \ln p$ rises in jagged steps, and the Riemann Hypothesis is equivalent to bounding its deviation from the flat diagonal $x$ by $\psi(x) - x = \mathcal{O}(x^{1/2}\ln^2 x)$ (in integrated remainder form, [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)). For over a century, that presentation fostered an inverted optical illusion—as though the flat real line $x \in \mathbb{R}$ were intrinsically smooth and exact while the primes were inherently noisy. Viewed across [`OMEGA//MATH`](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/SUMMARY.md) and [`ORTHO//QUANTUM` §31.9](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md), the causal arrow reverses completely (`MODEL` paired with `LEAN ✓` and `manual derivation`):
+Chebyshev's function $\psi(x)=\sum_{p^k\le x}\log p$ counts every prime power in the same staircase. Classical RH is equivalent to $\psi(x)-x=O(\sqrt{x}\log^2 x)$. To measure this deviation geometrically, put the staircase reading and the linear scale in one plane. The projection model suggests the coordinates, and a Gram determinant compares the two rays. [Projection model](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)
 
-1. **Intrinsic Manifold Layer (Smooth Primes, `1×` Zero Intrinsic Error)**: On the compact three-dimensional rational ternion sphere $\mathbb{T}_3(\mathbb{Q})$ and its Adelic solenoid, primitive prime rotors weave super-uniformly under $\pi$-free factorial Haar volume moments ([`OMEGA//MATH` Chapter 11](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/ch11-pi-free-haar-integration.md)) and Mertens logarithmic entropy scales; every rational denominator divisibility gate closes with zero remainder, harboring neither truncation noise nor singularities.
-2. **Flat Tangent Projection Layer (Linear Axis Magnifying Error by $1 + x^2 = 1/\kappa$)**: The moment an observer abandons spherical heap comparison and unfurls a flat real coordinate $x = \tan\psi = \sqrt{(1 - \kappa)/\kappa}$ parameterized by the intrinsic projective half-angle $\psi \in [0, \frac{\pi}{2})$ with $\kappa = \cos^2\psi$ (so fidelity $\kappa = \frac{1}{1+x^2}$ and $\operatorname{spread} = \frac{x^2}{1+x^2}$ obey [`kappa_add_spread_eq_one`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one): $\kappa + \operatorname{spread} \equiv 1$), the Jacobian stretch factor relative to intrinsic half-angle blows up quadratically with distance as
+1. **Geometry of the prime-rotor model.** The compact real sphere supplies the ambient geometry. In a specified rational frame, each integer divisibility gate in the prime-rotor model can be evaluated exactly. [Rational Haar volume moments](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/ch11-pi-free-haar-integration.md)
+2. **Magnification in the tangent coordinate.** The projective half-angle $\alpha\in[0,\pi/2)$ gives the tangent coordinate $x=\tan\alpha$ and fidelity $\kappa=\cos^2\alpha$. The same small change in half-angle produces a larger change in slope at larger $x$.
+
    $$
-   \frac{dx}{d\psi} \;=\; \sec^2\psi \;=\; 1 + x^2 \;=\; \frac{1}{\kappa},
+   \frac{dx}{d\alpha}=\sec^2\alpha=1+x^2=\frac1\kappa.
    $$
-   erupting into a spurious $\frac{1}{\kappa} \to \infty$ divergence at the antipodal closure pole $[1:0]$ ($\kappa = 0$, [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)), where the sphere itself closes without singularity!
-3. **Optimal Nyquist Cross-Ledger Projection Bridge ($\operatorname{Re}(\rho) = \frac{1}{2}$)**: What the Riemann Hypothesis characterizes is not "intrinsic randomness of the primes," but the **optimal Nyquist square-root cancellation bridge linking the error-free compact multiplicative prime manifold to the error-magnifying flat additive tangent ruler**—pinned onto the unit circle $\bigl\lvert\frac{\rho - 1}{\rho}\bigr\rvert = 1$ by [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) so that forward and conjugate half-density spinor powers maintain equal modulus and hold the integrated Mangoldt remainder exponent strictly to $\theta > \frac{1}{2}$.
+
+   As $\kappa\to0$, the tangent coordinate diverges and the projective circle still closes at the antipodal point $[1:0]$. [Complementarity of fidelity and spread](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one) · [Antipodal closure](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)
+3. **Calibration on the zero side.** The frozen classical RH gives $\operatorname{Re}\rho=1/2$. The Cayley criterion then puts $(\rho-1)/\rho$ on the unit circle for every nontrivial zero. Returning to prime powers, we use the same tangent coordinate for two rays. [Frozen classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Cayley critical-line criterion](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line)
+
+`ARGUED` **A rational Gram criterion for two rays.** For an integer $n\ge2$, take $L_n=\operatorname{lcm}(1,\ldots,n)$. Let $b$ be the binary length of $L_n$ minus one, and let $K$ be the binary length of $b$. Thus $2^b\le L_n<2^{b+1}$ and $2^{K-1}\le b<2^K$. The vectors $(1,n)$ and $(1,u_n)$ give two projective rays of slopes $n$ and $u_n$ in the same rational Euclidean plane. In the frozen projective-circle chart $[p:q]$ the slope is $p/q$, so the Euclidean representatives $(1,n)$ and $(1,u_n)$ have coordinates $[n:1]$ and $[u_n:1]$, respectively.
+
+$$
+\begin{aligned}
+u_n&=b\sum_{j=1}^{K}\frac{1}{j2^j},\\
+D_n&=1-\frac{(1+nu_n)^2}{(1+n^2)(1+u_n^2)}
+    =\frac{(u_n-n)^2}{(1+n^2)(1+u_n^2)}.
+\end{aligned}
+$$
+
+$D_n$ is the Gram determinant divided by the product of the squared norms. It is also the squared sine of the angle $\arctan u_n-\arctan n$. Applying a common orthogonal transformation or changing either nonzero representative leaves the reading invariant. When both slopes are comparable to $n$, the half-angle derivative above shows that the angular gap is smaller than the slope gap by a factor of order $n^2$. The Gram formula divides the squared slope gap by a denominator of order $n^4$.
+
+Take $n=8$. Then $L_8=2^3\cdot3\cdot5\cdot7=840$, $b=9$, and $K=4$. By hand, $u_8=9(1/2+1/8+1/24+1/64)=393/64$, so $D_8=(512-393)^2/[65(64^2+393^2)]=14161/10305425$.
+
+**Written equivalence.** Let $h_n$ be the binary length of $n$. Classical RH is equivalent to the existence of positive integers $C,N$ such that the same pair works for every integer $n\ge\max(2,N)$ in
+
+$$
+n^3 D_n\le C h_n^4.
+$$
+
+Factoring $L_n$ prime by prime gives $\log L_n=\psi(n)$, since the exponent of $p$ counts the positive integers $k$ with $p^k\le n$. Use $\log 2=\sum_{j\ge1}1/(j2^j)$ and bound the tail by $\sum_{j>K}2^{-j}=2^{-K}$. It follows that $0\le\psi(n)-u_n<\log 2+b2^{-K}<2$. This absolute error is independent of $n$ and preserves the square-root scale.
+
+**From RH to the Gram bound.** For real $x\ge5000$, the frozen conditional Chebyshev estimate gives $|\psi(x)-x|\le(7/8)\sqrt{x}\log^2 x$, with its RH premise supplied by the frozen theorem [@thm-ou-ch03-imported-rh]. The following calculation transfers this estimate to the Gram bound. The error of less than $2$ gives $u_n-n=O(\sqrt n\log^2 n)$, so $u_n\ge n/2$ for all sufficiently large $n$. The Gram denominator is then at least $n^4/4$, giving $n^3D_n=O(\log^4 n)$. Since $h_n\asymp\log n$, one pair of positive integers $C,N$ suffices. [Conditional Chebyshev estimate](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)
+
+**From the Gram bound to RH.** The rational inequality gives $n\sqrt{D_n}\le\sqrt C\,h_n^2/\sqrt n\to0$. If $u_n\ge2n$, then the numerator $u_n-n$ is at least $u_n/2$, while $\sqrt{1+n^2}\sqrt{1+u_n^2}\le2nu_n$. Hence $\sqrt{D_n}\ge1/(4n)$ even for arbitrarily large slopes. If $0\le u_n\le n/2$, the numerator is at least $n/2$ and the product of the norms is at most $\sqrt{2}\,n\sqrt{1+n^2/4}\le n^2$. This gives $\sqrt{D_n}\ge1/(2n)$. Both lower bounds contradict the limit. Thus $n/2<u_n<2n$ for all sufficiently large $n$, and the product of the norms is at most $4n^2$. Multiplying back gives $|u_n-n|=O(\sqrt n\log^2 n)$. Now use the error of less than $2$ and the facts that $\psi(x)=\psi(\lfloor x\rfloor)$ and $0\le x-\lfloor x\rfloor<1$ to obtain $\psi(x)-x=O(\sqrt{x}\log^2 x)$ for real $x$.
+
+In $\operatorname{Re}s>1$, partial summation of the logarithmic derivative of the Euler product gives
+
+$$
+-\frac{\zeta'(s)}{\zeta(s)}
+=\frac{s}{s-1}+s\int_1^\infty(\psi(x)-x)x^{-s-1}\,dx.
+$$
+
+On compact subsets with $\operatorname{Re}s\ge\sigma_0>1/2$, the tail of the integrand is bounded by an integrable $O(x^{-1/2-\sigma_0}\log^2 x)$. The integral is therefore holomorphic in $\operatorname{Re}s>1/2$. By uniqueness of meromorphic continuation, the only pole of the right-hand side there is at $s=1$. A zero would give a pole of the logarithmic derivative, so this half-plane contains no nontrivial zero. The functional equation reflects $s$ to $1-s$, giving classical RH. Each finite Gram reading can be calculated exactly. The written analytic argument connects the uniform rational bound to classical RH. [Original derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307257784) The smooth prime flow in the figure is a model assumption. The coordinate magnification directly calculated by the figure is $1/\kappa$.
 
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="nyquist-projection-bridge" height="540"}
 **Cross-Ledger Nyquist Projection Bridge: Smooth Compact Prime Manifold Versus Flat Tangent Error Magnification (`nyquist-projection-bridge`).** The violet projective sphere stands on its flat tangent scale at `S · 1×` (topped by the ink pole tag `N · κ = 0`), carrying the cyan self-dual equator `κ = 1/2 · x = 1`, the cyan prime-rotor coil `p = 2 … 13`, and a cyan unit spherical step; projecting from `N` onto the scale stretches the same step in magenta alongside magenta pillars proportional to $1 + x^2 = 1/\kappa$ and a right-end dashed magenta arrow as the amber current-station handle or bottom rail sweeps $\kappa \in \{1, 4/5, 1/2, 1/5, 1/10, 0\}$ (anchored by [@thm-ou-ch15-rh-bridge-robin-wilson-anchors] and [@thm-ou-ch15-heap-orthogonality-taiji-anchors]).
@@ -196,7 +233,40 @@ Testing the $\Omega\text{-FRACTRAN}$ zero-remainder mod-$4$ gate $\mathbf{L}_a \
 | $2$ (double flip) | $24$ | $(0,0,0,0)$ | Pass, six axial poles | $0$ | $1/4$ | $10/3$ | Zero overlap with the seed |
 | $3$ (triple flip) | $8$ | $(2,2,2,2)$ | Remainder $2$, half-integral | $1/4$ | $1$ | $0$ | Continuation of the first oriented step, $Q=Q_*$ |
 
-`ARGUED` When a zero selects a gate from the table, which continuations does the seed fidelity miss? Fix a known unit quaternion seed $X$ before sampling a nontrivial zero with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Chapter 3 uses the frozen classical Riemann Hypothesis theorem [@thm-ou-ch03-imported-rh] to place these zeros at $1/2+i\gamma$ in the word law. At depth $d=1$, set $s_p=+1$ when $\cos(\gamma\log p)\ge0$ and $s_p=-1$ otherwise. The left and right trigrams have sign vectors $\mathbf v_a=(s_2,s_3,s_5)$ and $\mathbf v_b=(s_7,s_{11},s_{13})$. In the range $\log T\ge C2^d$ of the word estimate, each address has probability $(1+O(1/\log T))/64$, uniformly in the address. The zero selects the address. Given the seed and address, geometry determines the arcs and their fidelities. [Chapter 3, individual six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+**Relative readings on the two address parities (`ARGUED`).** The table divides the same gate space into two sets of $32$ addresses. What can readings on just one set of labeled addresses reveal about a fixed positive integer $n$? In the order $p=2,3,5,7,11,13$, assign the first three primes to the left trigram and the last three to the right. Encode a positive sign as $1$ and a negative sign as $0$ on both sides, writing the six bits as $x_p$. The address is then $d=\prod_p p^{x_p}\mid P$, with $P=30030$. Since $\sum_p x_p\equiv d_H(a,b)\pmod 2$, at the identity seed $q_0=1$ the even addresses pass the one-step mod-four divisibility test and the odd addresses have four strictly half-integral output coordinates. Attach the arithmetic reading $v_d(n)=F(nd)$ to each label, where $F(k)=\sigma_1(k)/k$ and $\sigma_1$ is the sum of positive divisors. Strict divisibility retains the even addresses. One can also deliberately take the arithmetic readings on the odd labels.
+
+Write $e_p=\operatorname{ord}_p(n)$ for the exponent of $p$ in $n$. By multiplicativity of the divisor sum, six ratios $r_p(e_p)$ determine all readings relative to address $1$.
+
+$$
+r_p(e)=1+\frac{p-1}{p(p^{e+1}-1)},\qquad
+\frac{v_d(n)}{v_1(n)}=\prod_{p\mid d}r_p(e_p).
+$$
+
+Since $r_p(e)$ is strictly decreasing, the full set of exact readings determines the six exponents even with an unknown common positive gain. Information about the other prime factors is absorbed into the scale. For example, the readings at backgrounds $n=17,19$ have ratio $171/170$ at every address and coincide after normalization. [Written derivation of the ratios and finite-precision criterion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306281241)
+
+Suppose a report satisfies $\log y_d=\log v_d(n)+c+\eta_d$, where $c$ is the unknown common log gain for that measurement and $|\eta_d|\le\varepsilon$. How can we compare two candidates $n,n'$? For their exponent vectors $e,e'$, put $s_p=\log(r_p(e_p)/r_p(e'_p))$, $L=\sum_p|s_p|$, $a_*=\min_p|s_p|$, and $j=\#\{p:s_p>0\}$. The range of the log differences across all addresses is $L$. On the addresses whose bit sum is $b\bmod 2$ ($b=0,1$), it is
+
+$$
+W_b=
+\begin{cases}
+L,&b\equiv j\pmod 2,\\
+L-2a_*,&b\not\equiv j\pmod 2.
+\end{cases}
+$$
+
+Indeed, the log differences are a common constant plus the subset sums of the $s_p$. The address taking all positive terms and its complement attain the maximum and minimum, respectively. Both have the same parity because there are six bits. In the other parity, flipping a bit with the smallest absolute difference gives each extremum. If a difference vanishes, that bit can be flipped at no cost. Each candidate can have its own gain. Centering minimizes the maximum absolute difference, leaving half the range. Each candidate's errors can close up to $\varepsilon$ of the difference at each address, so a common report exists exactly when $W_b\le4\varepsilon$ (use $L$ for the full set). When this holds, take the coordinatewise midpoint after centering. Thus separation for every allowed error requires $4\varepsilon<W_b$. Both $W_b$ and $\varepsilon$ are dimensionless natural-log quantities. The latter is the error budget per address and corresponds to multiplicative error factors in $[\exp(-\varepsilon),\exp(\varepsilon)]$.
+
+Suppose all exponents satisfy $0\le e_p\le E$ for a known integer $E\ge1$, and set
+
+$$
+g=\min_{p\mid P,\,0\le k<E}\log\frac{r_p(k)}{r_p(k+1)}.
+$$
+
+With just the even set, just the odd set, or all addresses, the necessary and sufficient condition for unique recovery of the six exponents for every background is the same, $4\varepsilon<g$. If two distinct exponent vectors agree in one coordinate, both ranges are $L\ge g$. If all six differ, $L-2a_*\ge4a_*\ge4g$. Changing only an adjacent exponent at the minimum gap $g$ yields a common report at equality. For $E=2$, the threshold is $\exp(4\varepsilon)<33489/33320$. The backgrounds $13$ and $169$ already admit ambiguity at equality. Thus with exact readings either parity identifies exactly the six exponents. With no common upper bound on the exponents, $r_p(e)\to1$, so any positive error budget allows ambiguity.
+
+For a comparison of individual pairs, take $\exp(4\varepsilon)=5/2$. For backgrounds $25025$ and $12$, $(\exp W_0,\exp W_1)$ is approximately $(2.675,2.332)$, and only the even set guarantees separation. For $7007$ and $90$, the corresponding values are approximately $(2.237,2.566)$, and only the odd set guarantees separation. The full set guarantees separation for both pairs, and all six exponents are at most $2$. This budget exceeds the uniform threshold for $E=2$, yet each pair still has a parity that guarantees separation. [Parity range formula and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306708557)
+
+`ARGUED` Now let a zero select a gate from the table. Which continuations does the seed fidelity miss? Fix a known unit quaternion seed $X$ before sampling a nontrivial zero with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Chapter 3 uses the frozen classical Riemann Hypothesis theorem [@thm-ou-ch03-imported-rh] to place these zeros at $1/2+i\gamma$ in the word law. At depth $d=1$, set $s_p=+1$ when $\cos(\gamma\log p)\ge0$ and $s_p=-1$ otherwise. The left and right trigrams have sign vectors $\mathbf v_a=(s_2,s_3,s_5)$ and $\mathbf v_b=(s_7,s_{11},s_{13})$. In the range $\log T\ge C2^d$ of the word estimate, each address has probability $(1+O(1/\log T))/64$, uniformly in the address. The zero selects the address. Given the seed and address, geometry determines the arcs and their fidelities. [Chapter 3, individual six-prime word frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 At $X=1$, write $h=d_H(a,b)$ and $r_a=(1+\mathbf v_a)/2$. The apparatus uses the first left label $a$ to set the continuation reference $Q_*=r_a^2$. The decoder receives only the specified squared fidelities, optionally together with $a$. For each $a$, exactly $\binom{3}{h}$ right labels lie at distance $h$, giving $8,24,24,8$ addresses in the four rows. With just the seed fidelity $\kappa(1,Q)$, readings $1$ and $0$ identify $h=0$ and $h=2$ respectively. A reading of $1/4$ can mean $h=1$ or $h=3$, and only $h=3$ continues the first arc. For each $a$ the two explanations have three addresses and one address respectively. The uniform estimate makes the combined mass of the three strictly larger for all sufficiently large $T$. Thus with exact readings and equal cost per error, the optimal decoder chooses $h=1$ on this overlap. With or without the left label, the Bayes error for either four-way classification or binary continuation is exactly $\Pr_T(h=3)=1/8+O(1/\log T)$.
 
@@ -232,6 +302,12 @@ $$
 
 `ARGUED` Under Chapter 3's sharp-cutoff sampling law, draw one ordinate $\gamma$ of a nontrivial zeta zero with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Use this same $\gamma$ to form the six prime phases and successively double those phases to obtain the word. For a sufficiently large fixed $C$ and $\log T\ge C2^d$, Chapter 3 gives relative error $O(2^d/\log T)$ from the Haar probability, uniformly in the word and depth, using the frozen RH theorem as its critical-line input. Summing over all words with endpoint in any nonempty attainable set gives the same relative error for its probability. The resulting endpoint law is within $O(2^d/\log T)$ in total variation of the Haar endpoint law. Taking $d=\lfloor\tfrac12\log_2\log T\rfloor$ gives distance $O((\log T)^{-1/2})$ from uniform under each of the three endpoint conventions. [@thm-ou-ch03-imported-rh] · [Individual word frequencies under the sharp cutoff](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
+`ARGUED / CERT` In a finite zero window one can balance the signs of the trace-zero gates while preserving the distribution on projective endpoints. For this experiment take the first twelve primes and at one ordinate $\gamma$ split $\operatorname{sgn}\cos(\gamma\log p)$ into trigrams for $L_1,R_1,L_2,R_2$. The frozen classical RH gives the normalized phase $p^{\rho-1/2}=e^{i\gamma\log p}$. The two-beat endpoint is $T(x)=(L_2L_1)x\overline{R_2R_1}$. Trace zero means that at least one factor is purely imaginary. Reversing and conjugating the two rotors on that side sends $T$ to $-T$ within the native address set. Integer enumeration gives 63 such pairs. Both signs occur for 47 pairs among the first 512 actual zeros and for 62 through zero 1709. Zero 1710 first completes the support, and the cutoff can be $2208$. Strictly positive weights cannot balance a pair represented on only one side.
+
+Set $N=1710$. If the two sides occur $a,b$ times, give their samples weights $(a+b)/(2Na)$ and $(a+b)/(2Nb)$ respectively. Leave every other sample at $1/N$. The pair retains total mass $(a+b)/N$, divided equally between the two signs. By the triangle inequality, the sum of the absolute changes in the two side masses is at least $|a-b|/N$. These weights attain equality on every pair and give minimum total variation $151/1710$. The last pair has counts $1$ and $11$, forcing the ratio of the largest to the smallest weight to be at least $11$. The same weights attain that bound. Mass moves only within central sign pairs, so Hopf readings at a fixed input and other sign-even observations keep their original distribution. The weights are fitted to the actual catalogue. Applying this comparison to one or two orthogonal turns on the same arc body would require checking that the route lifts differ by a central sign in a common connection and frame, together with a separate check of the elapsed clocks along the routes. [Zero intervals, balancing, and optimality replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7315388308)
+
+Changing the preparation constraint shows how much information a trace measurement loses. Keep the target gate distribution induced by the $4096$ equally likely two-beat addresses and require the weights on positive zeros to be nonincreasing with height. The first $3870$ zeros are the shortest prefix that can match all six signed trace levels exactly. Even among matching preparations, the smallest total variation distance from the full target distribution is $4777109/28409856$. The gate distributions attaining that distance still have $13$ independent directions of variation. Identifying an overall sign leaves $12$. Only $21$ uniform prefixes can enter an optimal mixture. Seven independent equations leave $14$ degrees of freedom in their weights. One disappears on passing to the full gate distribution and another on identifying opposite signs. [Prefix duality, a rational interior point, and integer matrix ranks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7314869915)
+
 `ARGUED` The origin-free arc equivalence of §15.5.2 also tests successive applications of the same word. Sample one word under the Haar law with endpoint $F(x)=gx\bar h$ and apply this entire word twice at a fixed native input ray $x$. The squared normalized dot product gives equal fidelities for the arcs $(x,F(x))$ and $(F(x),F^2(x))$ because $F$ is an isometry. The heap condition $(a,b)\sim_\Omega(c,d)$ means $ab^{-1}d=c$ in the ray group, equivalently $ba^{-1}=dc^{-1}$. Set $E_x=F(x)x^{-1}=g(xhx^{-1})^{-1}$. Then $E_{F(x)}=gE_xg^{-1}$. Thus all successive increments agree exactly when $g$ commutes with $xhx^{-1}$ in $A_4$, or equivalently when $h$ commutes with $x^{-1}gx$. At a fixed input, exactly 16 of the 64 single gates satisfy this condition (`NUM`, direct enumeration). Each left letter allows either of the two right letters about the conjugated body diagonal. At depth $d\ge1$ put $z=(-1/2)^d$. The one-sided mass on the Klein four subgroup is $u=(1+2z)/3$ from its quotient of order three, and the identity has mass $e=u/4$ by the table. The remaining order-three mass is shared equally among four diagonal lines. Conjugation by $x$ preserves this law. Counting commuting pairs with an identity, two nonidentity involutions, or order-three elements on the same diagonal gives the Haar probability of equal directed increments,
 
 $$
@@ -260,6 +336,66 @@ How many preparations identify the action of one fixed unknown word? For the tab
 
 `ARGUED` Under a uniform prior on the 144 ray maps the visible maps are uniform, since all their fibres for a given detector have the same size. For the sharp-cutoff zero law their probabilities are sums over the corresponding endpoint fibres.
 
+### Three ordinary calls identify the full bilateral process {#ou-bilateral-process-three-calls}
+
+`ARGUED` Exact identification requires exactly three ordinary ququart-channel calls for both the 64 elementary gates and all 144 native projective bilateral processes. With exactly three parallel calls, the minimum ancillary dimension is four for either set. Using [D.6's Choi encoding](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout), define, for unit Hurwitz quaternions $a,b$,
+
+$$
+W(a,b)=U(a)\otimes\overline{U(b)},\qquad
+\mathcal W_{a,b}(\rho)=W(a,b)\rho W(a,b)^\dagger,\qquad
+W(a,b)J(q)=J(aq\bar b).
+$$
+
+Each call acts on the entire complex space $\mathbb C^2\otimes\mathbb C^2$, allowing inputs entangled with ancillas. Each trial retains the same unknown process, with arbitrary known preparation, controls and measurement. Call slots have a fixed order, and the access resource is an ordinary $\mathcal W_{a,b}$ call. Left and right labels range independently over their candidate sets. Two unitaries define the same channel exactly when they differ by an overall phase. The factors of a nonzero simple tensor are unique up to scalars, and scalar ambiguities in $U(a),U(b)\in\mathrm{SU}(2)$ are each $\pm1$. Thus distinct projective pairs $([a],[b])$ give distinct channels, totaling $12^2=144$. The seed endpoint $[a\bar b]$ does not determine the process, as all eight elementary gates with $a=b$ return the seed to $1$.
+
+First exclude at most two calls. Apply [D.7's purification and padding argument](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition), retaining records and environments and routing unused calls in early-stopping branches to dummy ququarts by known controlled swaps. This fills two ordinary call slots without controlled access to an unknown gate. Since $U(a)$ and $\overline{U(b)}$ are linear in their respective four real coordinates, the final state is
+
+$$
+\lvert\Psi_{a,b}\rangle=
+\sum_{0\le i\le j\le3}\sum_{0\le k\le\ell\le3}
+a_i a_j b_k b_\ell\lvert v_{ij,k\ell}\rangle,\qquad
+\dim\operatorname{span}\{\Psi_{a,b}\}\le10\cdot10=100<144.
+$$
+
+The coefficient vectors depend only on the protocol. For elementary gates, $a=(1,s_1,s_2,s_3)/2$ and $b=(1,t_1,t_2,t_3)/2$ have independent signs $s_i,t_i\in\{\pm1\}$. Reducing by $s_i^2=t_i^2=1$ leaves seven squarefree monomials of degree at most two per side, namely $1,s_1,s_2,s_3,s_1s_2,s_1s_3,s_2s_3$. The output span then has dimension at most $7^2=49<64$. Perfectly distinguishable outputs have orthogonal supports, and their purifications are orthogonal too. Neither span can contain all the required nonzero label states. These lower bounds allow arbitrary ancillas and ordered adaptive known operations.
+
+For three parallel calls, a known permutation of wires gives
+
+$$
+W(a,b)^{\otimes3}\cong U(a)^{\otimes3}\otimes\overline{U(b)}^{\otimes3}.
+$$
+
+Use [D.7's one-ancilla-qubit probe](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition) on the left triple and its complex conjugate, including the readout, on the right triple. Put $K(g)=((\operatorname{tr}U(g))^3-\operatorname{tr}U(g))/6$. The joint output overlap is $K(a^{-1}a')\overline{K(b^{-1}b')}$. D.7 gives $K=0$ off the center and $K(\pm1)=\pm1$, so the joint measurement recovers both projective labels exactly. The two ancillary qubits have joint dimension $2\cdot2=4$.
+
+For the parallel ancillary lower bound, let $H$ be the 24-element signed unit group, with $H/\{\pm1\}\cong A_4$. The projective elementary octant set $S$ is the union of the two nonzero cosets of the cyclic quotient $r\colon A_4\to\mathbb Z/3\mathbb Z$. Given any $g\in A_4$, choose $c\in\{1,2\}$ with $c+r(g)\in\{1,2\}$. Every $x$ with $r(x)=c$ then has $x,xg\in S$, proving $S^{-1}S=A_4$. Independent choices in the two factors give all 144 relative classes.
+
+For a pure joint probe $\lvert\psi\rangle$, let $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ be the reduced state of the six queried qubits and put
+
+$$
+V(g,h)=U(g)^{\otimes3}\otimes\overline{U(h)}^{\otimes3},\qquad
+f(g,h)=\operatorname{tr}(RV(g,h)).
+$$
+
+Exact identification on the elementary set already forces $f$ to vanish off the four central pairs, since every nontrivial relative projective class occurs and changing signed lifts changes only the overlap's sign. At the center $f(\epsilon,\nu)=\epsilon\nu$ for $\epsilon,\nu\in\{\pm1\}$, since each side has three calls. D.7 gives $U^{\otimes3}\cong U^{\oplus2}\oplus\chi U\oplus\bar\chi U$, where $\chi$ is a nontrivial character of the cyclic quotient. Thus the irreducible blocks of $V$ have dimension four and are
+
+$$
+D_{\alpha\beta}(g,h)=\alpha(g)U(g)\otimes\overline{\beta(h)U(h)},
+\qquad \alpha,\beta\in\{1,\chi,\bar\chi\}.
+$$
+
+Let $M_{\alpha\beta}$ be the multiplicity space and $\Pi_{\alpha\beta}$ the isotypic projection. As in D.7, compress and trace over multiplicity to define $R_{\alpha\beta}=\operatorname{tr}_{M_{\alpha\beta}}(\Pi_{\alpha\beta}R\Pi_{\alpha\beta})$. At the center $D_{\alpha\beta}(\epsilon,\nu)=\epsilon\nu I_4$, so matrix coefficient inversion on $H\times H$ gives
+
+$$
+R_{\alpha\beta}=\frac4{576}\sum_{g,h\in H}
+f(g,h)D_{\alpha\beta}(g,h)^\dagger
+=\frac4{576}\sum_{\epsilon,\nu\in\{\pm1\}}I_4
+=\frac{I_4}{36}.
+$$
+
+For $\alpha,\beta\in\{\chi,\bar\chi\}$ the multiplicity is one, so this partial trace does not increase rank. A pure joint probe with ancillary dimension $d_A$ has $\operatorname{rank}R\le d_A$, and compression cannot increase rank. Hence $4=\operatorname{rank}R_{\alpha\beta}\le d_A$. If a fixed POVM exactly distinguishes the outputs of a mixed probe, every pure component with positive weight in a positive decomposition has the same deterministic outcomes for every label, because error probabilities are nonnegative. The lower bound therefore covers mixed probes too, and fixed postprocessing pulls back to an output POVM. The minimum ancillary dimension is consequently four for both candidate sets.
+
+This ancillary lower bound concerns exactly three parallel calls. To estimate a random process law by label frequencies, retain one draw within each trial and redraw independently across trials. These resource counts belong to the ideal access model and give no hardware runtime or performance bounds.
+
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **Exact `8 + 24 + 32 = 64` Mod-4 Divisibility Split of the 64 Bilateral Hexagram Rotor Gates (`hexagram-mod4-gates-and-red-lines`).** Inside the rotation-vector ball, the central cyan bead marks the identity landing `1 · κ = 1` (`8` pure $d_H = 0$ gates), the six violet axial poles mark `i, j, k · κ = 0` (`24` double-flip $d_H = 2$ solid violet `PASS` arrows, with the default still showing `Qian · Zhen` at `(0, 0, 0, 1) ∈ ℤ⁴`), and the inner magenta cube and shell mark `(±½, ±½, ±½, ±½) · κ = 1/4` (where dragging the amber current-gate handle or bottom rail across the `32` odd-flip gates switches to dashed magenta `BLOCKED` arrows and rings; anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]).
 :::
@@ -273,7 +409,7 @@ Upholding our repository-wide rule that defining a structure never substitutes f
 ::: {.definition #def-ou-ch15-projection-bridge-and-hexagram-synthesis title="Cross-Ledger Nyquist Projection Bridge, First/Second Orthogonality Spacetime Law, and 64-Hexagram Mod-4 Gate Architecture (MODEL)"}
 On the ternion manifold $\mathbb{T}_3(\mathbb{Q})$ and minimal circular-arc spacetime body $\mathcal{B}_\Omega$, define the **`OMEGA//UNIFY-BRIDGE` Structural Synthesis** (`MODEL`):
 
-1. **Cross-Ledger Nyquist Projection Bridge**: Interprets the critical line $\operatorname{Re}(\rho) = \frac{1}{2}$ as the optimal square-root cancellation bound when an error-free compact prime-rotor manifold is projected onto a 1D flat tangent ruler with Jacobian stretch $1 + x^2 = 1/\kappa$, adopting Gram covolumes, Rallis seesaw duality, the Adelic product floor, and the $m_* = \sqrt{x}$ relay saddle as the cross-scale renormalization template;
+1. **Cross-ledger projection.** The model compares angular and slope differences in a tangent chart on the real sphere. Classical RH supplies the arithmetic input for the uniform bound on the normalized Gram reading of the prime-power staircase. The interpretation of the critical line as a projection of a smooth prime-rotor flow is a model assumption. The model compares scales using Gram covolumes, seesaw duality, the product formula and the balance of two terms at $m_* = \sqrt{x}$.
 2. **First/Second Orthogonality Spacetime Equivalence**: Replaces tangent-chart parallel transport by origin-free heap equivalence $(a, b) \sim_\Omega (c, d) \iff [a, b, d] = c$, pairing the first orthogonal half-turn $\kappa(\mathbf{q}_0, \mathbf{q}_1) = \frac{1}{2}$ ($\perp^1$) with spatial slice unfolding ($\mathcal{D}$) and the autoparallel second orthogonal step $\kappa(\mathbf{q}_0, \mathbf{q}_2) = (2\cdot\frac{1}{2}-1)^2 = 0$ ($\perp^2$) with one complete structural time beat ($\Delta\tau,\; \mathcal{D}^2 = \Delta$);
 3. **64-Hexagram Bilateral Mod-$4$ Gate Encoding**: On the unit seed $1$, $8+24=32$ gates pass the one-step divisibility test and the other $32$ give remainder $2$. The model interprets these outcomes as bosonic lattice transitions and fermionic half-spinor channels, respectively. When rational intermediate states are allowed, the output is integral exactly at prefixes whose cumulative coset increment is zero.
 :::

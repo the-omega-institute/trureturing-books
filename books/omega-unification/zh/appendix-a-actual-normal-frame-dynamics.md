@@ -38,6 +38,45 @@ $$
 
 而且共同全模式谱律在旋转等变对称 Markov 半群中刻画此刷新机制。若每个 $m\ne0$ 的非恒定 Fourier 能量为 $2m^2+\kappa\lambda$，则在全部特征函数上相等推出半群为热半群乘以 $e^{-\kappa\lambda u}I+(1-e^{-\kappa\lambda u})\Pi$。对于总质量 $M$ 的有限对称角跳测度 $\nu$，共同位移要求对全部非零 $m$ 有 $\int(1-\cos m\theta)d\nu=\kappa\lambda$，由 Fourier 唯一性得 $\nu=\kappa\lambda\,\text{Haar}+(M-\kappa\lambda)\delta_0$。非负性要求 $M\ge\kappa\lambda$，零点原子对位置无影响。仅第一模式读数也可由速率 $\kappa\lambda/2$ 的反点跳跃得到，其仅使奇模式能量移动，或由条件 Brownian 系数 $2+\kappa\lambda$ 得到，其使模式 $m$ 移动 $m^2\kappa\lambda$。这些可逆正模型有相同第一模式 RH 余弦而有不同高模式预测。
 
+## 哪些法向大圆弧仍是实际弧体的测地线？ {#ou-body-normal-geodesic-class}
+
+`ARGUED` 用弧体 Gauss 映射拉回一条正则单位法向大圆弧。其逆 Gauss 像恰在经线和腰部赤道时为内在测地线。写 $N=(\sin\lambda,\cos\lambda\,v)$、$r(\lambda)=(\sqrt2\cos\lambda-1)/2$。大圆的虚部方向留在固定平面，因此非经向弧位于一个经纬截面。法向和实际截面度量分别是 $d\lambda^2+\cos^2\lambda\,d\varphi^2$ 与 $d\lambda^2/2+r(\lambda)^2d\varphi^2$。[实际法向旋子与正则带](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+按单位法向速率参数化，记法向 Clairaut 常数为 $p=\cos^2\lambda\,\varphi'$，并令 $z=\cos\lambda$。逆像路径的实际速度平方为
+$$
+v_B^2=\frac12+\frac{p^2(1-2\sqrt2 z)}{4z^4}.
+$$
+实际 Clairaut 读数的平方为
+$$
+\left(r^2\frac{d\varphi}{d\ell_B}\right)^2
+=\frac{p^2(\sqrt2 z-1)^4}{16[z^4/2+p^2(1-2\sqrt2 z)/4]}.
+$$
+当 $p\ne0$ 且 $z$ 变化时，该表达式无法在区间上保持常数。分子对 $z$ 的三次项和二次项均非零，分母中两项均为零。恒定纬度的法向大圆位于腰部，因为其第一坐标关于法向弧长满足单位圆简谐方程。$p=0$ 时，方向固定且逆像路径是经线。经线和腰部赤道都满足实际测地线方程。
+
+若法向弧在纬度 $\lambda$ 以纬向切向出发，规定纬度增加为正，则初始实际测地曲率为
+$$
+k_g=-\frac{\sin\lambda}{2r(\lambda)^2}.
+$$
+该点的法向纬度加速度为 $-\tan\lambda$，法向速率到实际速率的换算为 $r(\lambda)/\cos\lambda$。按实际弧长计，实际测地线方程要求纬度加速度为 $2r'(\lambda)/r(\lambda)$。从换算后的加速度减去此量，再乘纬度坐标向量的长度 $1/\sqrt2$，得到所列曲率。分类和曲率针对正则度量。指定的逆 Gauss 弧仍实现精确法向旋子和法向钟比较。
+
+## 内在测地线上的等时路线 {#ou-body-intrinsic-equal-time}
+
+`ARGUED` 在弧体自身的短测地线上，可以构造实际一次与两次正交接合，保持实际弧长相等、端点相同，并满足全程法向钟乘积。在腰部附近取实际 Riemann 正规坐标，以经向为第一轴。令 $r_0=(\sqrt2-1)/2$。由经纬 Gauss 尺度，腰部的法向微分平方为 $G=\operatorname{diag}(2,r_0^{-2},r_0^{-2})$。以 $N_i$ 表示实际坐标为 $\epsilon x_i$ 的顶点的 Gauss 法向。[实际直角接合处的 Gauss 尺度](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+对以 $j$ 为中心的接合，把$j$ 点两条实际测地线对数的内积和法向误差 $N_i\cdot N_k-(N_i\cdot N_j)(N_j\cdot N_k)$ 都除以 $\epsilon^2$。记两项为 $B_{ijk},G_{ijk}$。每个投影法向差及测地线对数都至少一阶消失，故两式都光滑穿过 $\epsilon=0$。其极限形式分别是 $x_i-x_j$ 与 $x_k-x_j$ 在实际腰部度量和 $G$ 下的内积。
+
+令 $x_B=0$、$x_A=u$、$x_C=v$、$x_D=v+r$。令 $B_{ABC},G_{ABC},B_{BCD},G_{BCD}$ 为零，施加两个实际和两个法向直角。再令全程端点误差为零，写作
+$$
+J=\frac{N_A\cdot N_D-(N_A\cdot N_B)(N_B\cdot N_C)(N_C\cdot N_D)}{\epsilon^2}.
+$$
+在 $J$ 中减去 $G_{ABC}+G_{BCD}$ 后，极限形式为 $u^{\mathsf T}Gr$。取 $u=(u_0,X,0)$、$v=(M,v_1,v_2)$、$r=(r_m,r_1,Y)$，其中 $M,X,Y>0$。在五个变量全为零的参考点，前两条线性化方程为 $Mu_0+Xv_1$ 和 $2Mu_0+r_0^{-2}Xv_1$。随后两条是 $-Mr_m-Yv_2$ 和 $-2Mr_m-r_0^{-2}Yv_2$。末条是 $r_0^{-2}Xr_1$。因两种 Gauss 尺度不同，两个成对方程都可逆，末条系数非零。隐函数定理给出实际顶点，足够小的 $\epsilon>0$ 时五项误差都为零。三条内在腿长除以 $\epsilon$ 后趋向 $X,M,Y$。
+
+在每个尺度固定此族的实际端点。在切平面极限中，令一次接合路线的末腿为角向向量 $q$，且 $|q|=x$。正交要求 $|q|^2=d_{\rm ang}\cdot q$，其中 $d_{\rm ang}$ 是 $x_D-x_A$ 的角向部分。长度和除以 $\epsilon$ 后趋向 $x+\sqrt{M^2+X^2+Y^2-x^2}$。取 $X=1$、$M=Y=1/10$，沿 $1/10\le x\le1/2$ 的连续纬向族。令 $G_a=r_0^{-2}$，差 $G_{AKD}-G_a B_{AKD}$ 对接合点经向坐标的导数非零，因为首腿的经向分量幅度为 $M$。$B_{AKD}$ 在纬向平面内的导数垂直于圆 $|q|^2=d_{\rm ang}\cdot q$，在所取区间处处非零。由隐函数定理，小正尺度时得到满足两种直角条件的连续精确族。其两个区间端点的极限长度和为 $(1+\sqrt{101})/10$ 和 $(5+\sqrt{77})/10$，分列 $6/5$ 两侧。由连续性得到实际精确等长解。所有弧均为强凸正则邻域内唯一的短测地线。
+
+因此两条路线的端点法向钟、以同一恒定实际速率遍历的坐标时间，以及静态乘积时空中的固有时间都相同。剩下的输运差可用实际截面曲率校准分析器。腰部的经向平面曲率为 $K_m=\sqrt2/r_0$，纬向平面曲率为 $K_a=1/r_0^2$。经 Hodge 星，作用于有向面积的曲率算子化为作用于转轴向量的正自伴算子 $L$。令分析轴沿 $L^{-1}d$ 并归一化，其中 $d=(M,-X,Y)$ 是线性化端点方向。短测地多边形沿直达测地线返回后，其输运反对称部分的首项是 $\epsilon^2L$ 作用于极限多边形的有向面积向量。它由正规坐标中线性联络的积分及腰部曲率得出。故分析器首项把面积向量与 $d$ 收缩。一次接合三角形的收缩为零。两次折线的收缩幅度为 $XMY/2$，来自独立腿方向的混合积。一次接合的信号为 $o(\epsilon^2)$，两次接合的信号幅度为 $\epsilon^2XMY/(2\|L^{-1}d\|)+o(\epsilon^2)$。
+
+该三腿族的端点法向重叠从一开始下降，其二次项严格为负。光滑展开给出小正尺度下重叠严格递减。对足够高的正零点选定 Cayley 重叠 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ 时，尺度为 $\gamma^{-1}$ 阶，输运分离量为 $\gamma^{-2}$ 阶。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
 `MODEL` 取正则体边界带 $[-L,L]\times S^{d-1}$，其中 $0<L<\pi/(4\sqrt2)$、边界维数 $d=2,3$。实际度规为 $du^2+f(u)^2g_S$，$f=(\sqrt2\cos(\sqrt2u)-1)/2$。记 $m=d-1$、$p(u)=f(u)^m$。三维时有向标架可表示为环境 $F\in SO(4)$，首列 $F e_0=N(u,v)$，其余列为有向切标架。法线为 $N=(\sin(\sqrt2u),\cos(\sqrt2u)v)$，精确法线旋转在 $S=\operatorname{diag}(-1,1,1,1)$ 下满足 $C(SP,SN)=SC(P,N)S^T$。
@@ -409,7 +448,7 @@ $$C=\frac{n}{r(D)+r(aD)+r((1-a)D)},\qquad D=a_5-a_4.$$
 
 ## 等时钟块时刻的实际有符号中心转移 {#ou-actual-central-transfer}
 
-`ARGUED` 采用[相干环路实验](appendix-a-hopf-fiber-clocks.md#ou-waist-central-refinement)的两条有理腰部路径，公共给定法线钟时长为 $\tau>0$。两者的终点位置、标量时长和终端投影切标架相同。令随路径携带的相干中心状态为 $\sigma\in\{-1,1\}$，中心符号为 $\chi$ 的路径使其更新为 $\sigma\mapsto\chi\sigma$。从完整临界零点 Poisson 出现律选取持续的绝对纵坐标 $\Lambda$，条件负号路径概率指定为
+`ARGUED` 采用[相干环路实验](appendix-a-actual-body-transport.md#ou-waist-central-refinement)的两条有理腰部路径，共同法线钟时长为 $\tau=2\log(625/63)$。两者的终点位置、标量时长和终端投影切标架相同。令随路径携带的相干中心状态为 $\sigma\in\{-1,1\}$，中心符号为 $\chi$ 的路径使其更新为 $\sigma\mapsto\chi\sigma$。从完整临界零点 Poisson 出现律选取持续的绝对纵坐标 $\Lambda$，条件负号路径概率指定为
 
 $$
 p_\Lambda=\tfrac12(1-e^{-\kappa\Lambda\tau}),\qquad \kappa>0.
@@ -423,7 +462,7 @@ $$
 
 此转移的非负谱对数在符号模态上能量为 $\kappa\Lambda$，其重建酉演化的余弦给出所有实谱时间的完整带符号 RH 余弦律。纵坐标无界时，直积分上的谱对数一般无界。校准的路径选择律、持续标记、共同符号参考及块时刻确定了这一物理制备。上述正性适用于块切口观测代数。若包含指定路径的内部位置，还需可逆桥律与各切口正性检验。
 
-对于 Regge 共切口扇区实验，在所选缝绕行上通过共同符号参考令经校准的相对符号 $Q_n=S_1(z_n)\operatorname{sgn}T_n$ 等于携带的中心状态 $\sigma_n$。在 $(\sigma_n,\Lambda)$ 条件下独立重新抽取原生中点与 Regge 局部切片，原生带符号扇区均匀。局部切片律保持此前的 Regge 切口正性，重复块形式则由条件积分保持正性。相对缝相关精确为 $L_{\mathrm{RH}}(\kappa n\tau)$。固定曲联络扇区有 $T_n=t_*S_1(z_n)Q_n$，$t_*=(31+3/\sqrt{10})/32$，故校准迹乘积 $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ 为 $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$。在指定的独立公平原生符号下，未经校准的迹乘积在 $n\ge1$ 时均值为零。
+对于 Regge 共切口扇区实验，在所选缝绕行上通过共同符号参考令经校准的相对符号 $Q_n=S_1(z_n)\operatorname{sgn}T_n$ 等于携带的中心状态 $\sigma_n$。每块先独立抽取公平符号 $s$，从 $S_1(z_n)=s$ 的扇区抽原生中点，再在符号为 $\sigma_n s$ 的 Regge 共切口扇区按既定律抽局部切片。于是 $\operatorname{sgn}T_n=\sigma_n s$，且 $Q_n=\sigma_n$ 逐次成立。给定整条中心状态路径与 $\Lambda$，不同块的联合观测独立。对同一切口扇区的两侧使用相同的条件核，逐块条件积分在站点反射形式中给出模方，在跨键形式中给出上文正转移矩阵的二次型。再对标记和切口扇区取正权平均，得到块切口正性。相对缝相关精确为 $L_{\mathrm{RH}}(\kappa n\tau)$。固定曲联络扇区有 $T_n=t_*S_1(z_n)Q_n$，$t_*=(31+3/\sqrt{10})/32$，故校准迹乘积 $\mathbb E[(S_1(z_0)T_0)(S_1(z_n)T_n)]$ 为 $t_*^2 L_{\mathrm{RH}}(\kappa n\tau)$。在指定的独立公平原生符号下，未经校准的迹乘积在 $n\ge1$ 时均值为零。
 
 在选定绕行上，若两扇区的 Wilson 矩阵比较采用同一底层曲联络，且相差指定的平坦中心扭曲，则此注册给出 $H_sH_{\mathrm{ref}}^{-1}=\chi I$。两个矩阵需使用同一基点旋量标架。真实负号腰部环路在规则带中可缩，而平坦相对中心特征在可缩环路上恒为 $+1$，所以此特征所给的整体对应受到阻碍。有限的共同符号实验精确指定了可向相对 Regge 缝注册的曲率敏感几何比特。每个块上的纯中心转移保持 Spin 纤维的偶表示，对奇表示乘以 $e^{-\kappa\Lambda\tau}$。具有相同奇表示特征值的全 Haar 刷新也改变非常数偶模态，可用伴随表示矩阵系数区分。
 
