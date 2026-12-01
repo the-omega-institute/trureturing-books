@@ -1,6 +1,65 @@
 # H.1 雷吉稳定域与四引力子检验
 
-本附录先补足[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)中有限速率模型的合流读数证明，随后承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的局部参数矩形、完整动量区、零移位稳定带与在壳散射检验。
+本附录首先证明裸四维雷吉晶格的动能海森矩阵秩和谱旋转高斯协方差的存在，并构造违反对角站点反射正性的有限支撑向量源。接着补足[第 10.2.2 节](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear)中有限速率模型的合流读数证明，随后承接[第 10.3.6 节](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization)的局部参数矩形、完整动量区、零移位稳定带与在壳散射检验。
+
+## 裸四维晶格的谱旋转高斯与站点反射 {#ou-regge-infinite-gaussian-reflection}
+
+在平直链剖分 $g=I-\mathbf1\mathbf1^{\mathsf T}/5$ 上，令 $H=D_q^2(S_R/\sqrt5)$ 为按十五个平方边长 $q$ 求得的海森矩阵，其中 $S_R=\sum_h A_h\delta_h$，并置 $K=-H$。谱旋转的模型约定（`MODEL`）是在原始边坐标的标准欧氏内积下取 $C=|K|^+$。也就是在零空间上取零，在本征值 $\lambda\ne0$ 的方向上取 $1/|\lambda|$。
+
+**动量环面上的秩与惯性。** 采用以边起点为相位基点的傅里叶约定。置 $z_i=e^{ik_i}$、$Z=\prod_i z_i$，从 $H$ 删去四条单坐标边的行和列，将余下十一阶矩阵的各元素乘 $240Z$。`NUM` 将归一化的单纯形海森矩阵按 $24$ 种顶点步序组装，无分数消元给出行列式
+
+$$
+4458050224128\,Z^7\prod_i(z_i-1)^2P(z).
+$$
+
+`NUM` 整系数多项式 $P$ 有 $781$ 项，对每个变量均为六次。令 $p=Z^{-3}P$，作半角代换 $z_i=(1+iu_i)/(1-iu_i)$，再乘 $\prod_i(1+u_i^2)^3$。所得实多项式的最低次齐次项为 $2160000[\sum_i u_i^2+(\sum_i u_i)^2]^2$。将 $|u_i|$ 排序并写成非负间距的累加和，同时反转所有符号后只需检查八类符号。在 $+++-$ 类再按首末间距的大小分成两块。各块中所有非零系数均为正，每个间距的四次纯幂均出现。若有 $z_i=-1$，分别取相应 $u_i$ 的六次系数，边界各块的常数项均为正。由此 $p$ 在非平凡特征标处严格为正，在原点附近 $p\asymp|k|^4$。精确复算见讨论快照中的 `determinant()` 与 `charts()`，该快照的 SHA-256 为 `b947a11b98dc4223cc8e3dca13ab3bc44c518fec3c2bf37e4b414c7347f82756`。[行列式与半角图复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159) · [固定版本的单纯形海森矩阵 `canonical()`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py#L11-L41)
+
+`ARGUED` 以 $G$ 表示四列顶点位移符号，其像在 $H$ 的核中。在单坐标边的相位皆非一处，已知十一阶子式非零。取十一阶外幂，得删去任意四条边 $I$ 的主子式均等于同一正常数乘 $p|\det G_I|^2$。连续性将该恒等式延至整个环面。对非平凡特征标，取相位非一的单步及其与各中性步组成的二步，可与其余非中性单步一起测出位移的全部四个分量。因此至少一个子式非零，核恰为四维位移空间。`NUM` 在 $z=(-1,-1,-1,-1)$，$240K$ 的非零本征值是 $240,96,144$（重数 $4,2,3$）及 $48\pm48\sqrt{10}$。在原点直接求得 $(5,0,10)$。`ARGUED` 删去原点的四维环面连通，故所有非零动量上按正、负、零顺序排列的惯性均为 $(10,1,4)$。
+
+`ARGUED` 将主子式相加，十一枚非零本征值的绝对值之积等于正常数乘 $p\det(G^*G)$。当 $k\to0$ 时，$G/|k|$ 的极限行正比于 $(e\cdot\widehat k)e^{\mathsf T}$，其中 $e$ 遍历边步。对任意方向，前述单步和二步论证仍给出四维张成空间。由方向球面紧致性，$\det(G^*G)\asymp|k|^8$ 对方向一致成立。在边中点傅里叶约定下，中心反演使 $K(k)=K(0)+O(|k|^2)$。五个本征值保持离零有界，其余六个非零本征值分别有 $O(|k|^2)$ 上界。它们的绝对值之积与 $|k|^{12}$ 同阶，故每个也有同阶于 $|k|^2$ 的下界。$C$ 在原点外连续且半正定，原点附近的 $O(|k|^{-2})$ 上界在四维可积。傅里叶反变换因此给出真实、平移不变的无限晶格高斯协方差，所有局部边方差均有限。
+
+**严格正时侧的源。** 令 $T_a$ 为平移，$D_a=T_a-I$。取格点站点反射 $\Theta x=-(13)(24)x$。反射将无向边的两个端点分别映到其像，并按正步长约定重新选取边的起点。对坐标步 $a=e_i,b=e_j$，以 $\mathcal L_{ij}=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$ 表示平方边长的局部铰链读数。代入顶点位移 $h_e=2D_e\langle e,\xi\rangle_g$ 即得零。取
+
+$$
+A=T_{e_1}(\mathcal L_{13}-\mathcal L_{14}+\mathcal L_{23}-\mathcal L_{24}),
+\qquad B=T_{4(e_1+e_3)}\Theta A,\qquad F=A-B .
+$$
+
+`ARGUED` 按 $n=\sum_i x_i$ 计，$A,B$ 的全部边端点分别位于 $1\le n\le5$ 和 $3\le n\le7$。在 $z_1=z_2=iX,\ z_3=z_4=-iX$、$X=e^{it}$ 的时间圆上，$A$ 与 $\Theta A$ 在两次坐标对换 $(12),(34)$ 下的符号分别为 $(+,-)$ 与 $(-,+)$。两个对角反射项均为零，交叉项是平移八层后的通常自相关。向量块在模掉位移后为正，故谱协方差在守恒投影上等于该块的逆。`NUM` 投影谱密度在 $X\mapsto-X$ 下的偶部为
+
+$$
+S_{\rm even}(X)=\frac{40(2X^8+33X^6+170X^4+33X^2+2)}
+{(X^2+4)(4X^2+1)(X^4+7X^2+1)} .
+$$
+
+`NUM` 按 $dt/(2\pi)$ 取平均，第八个系数由 $X^7S_{\rm even}(X)$ 在 $\pm i/2$ 与 $\pm i(3-\sqrt5)/2$ 处的留数之和给出，恰为 $1263375/64-8828\sqrt5>0$。在这一归一化下，$F$ 在这条圆上的反射平均为 $-2(1263375/64-8828\sqrt5)\approx-0.45253926$。同一讨论快照中的 `calc()` 与 `verify()` 给出留数复算。[局部铰链行](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058) · [留数复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159) · [固定版本的向量扇区模板与基底](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py#L44-L97)
+
+`ARGUED` 此圆避开零动量，其横向特征标为实且由 $\Theta x=-(13)(24)x$ 固定。由连续性，时间平均的实部在一个横向邻域内仍为负。在该邻域内取非零、实、偶且反射不变的光滑滤波函数。它的模平方为反射平均加权，积分仍严格为负。仅用 $n=0$ 的空间平移实施滤波，在一个反射不变的有限集合上截断绝对可和的滤波系数。局部方差有限，Cauchy–Schwarz 不等式给出截断源反射配对的收敛性。因此某个有限空间半径已经足够，所有边端点仍在七个严格正时层内，顶点位移的消去也得以保留。
+
+### 两个站点反射的区间复算 {#ou-regge-double-reflection-interval-replay}
+
+`ARGUED` 由附录 A，全协方差在零动量外连续，而 $s=\pi/4$ 的时间圆避开零动量。圆上双偶子空间在全海森矩阵作用下不变，故全谱协方差限制到该块后与上述降维协方差相同。这里的 $f=T_{e_1}f_1$ 是将固定版本中的探针 $f_1$ 平移 $e_1$ 所得。令 $P=(12)(34)$、$\Theta_1=-(13)(24)$、$\Theta_2=-(14)(23)$，则 $\Theta_2=P\Theta_1=\Theta_1P$。$P$ 固定圆上的动量和 $f$ 的投影符号，因此两个反射后的符号在圆上相同。`NUM` 下列重放对平移后的探针按 $dt/(2\pi)$ 归一化，在 $3200$ 个节点上用 Arb 计算，谱修正项的梯形求积误差小于 $0.000972$。对两个反射，$f$ 的时间平均配对均小于 $-0.100$，故 $J$ 的时间平均配对均小于 $-0.400$。`ARGUED` 严格负号在一个开横向邻域内保持，其中包括 $s=\pi/4$ 附近的一段区间。取在两个反射下均不变的空间滤波函数，再用足够大的半径作有限截断，得到一个有限支撑实守恒源，全部边端点都在 $1\le n\le3$，在两个反射下的配对均严格为负。[探针 $f_1$ 的定义](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py#L392) · [区间算法](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py) · [全晶格协方差](appendix-a-regge-stability.md#ou-regge-infinite-gaussian-reflection)
+
+在固定版本的区间脚本及其同目录依赖所在的目录运行以下代码。两个反射各自重算有理基项，谱修正项的条带半宽取 $1/250$。
+
+```python
+from runpy import run_path
+
+r = run_path("ch39-regge-plus-sector-infinite-volume-reflection.py")
+K, Gd, W, _, _ = r["PS"]["symbols"]()
+ex = r["Exact"](K, Gd, W)
+f = [((n + 1, m + 1), mask, r["Fr"](int(c.p), int(c.q)))
+     for (n, m), mask, c in r["PS"]["F1"]]
+s = r["fmpq"](1, 4)
+Y = r["acb"].exp_pi_i(r["acb"](s))
+wits = [ex.witness(f, r["theta"](f, pi)) for pi in r["SITE_REFL"]]
+base = [r["Trace"](ex, w, Y).integral("base") for w in wits]
+results, _, _ = r["spectral_block"](
+    ex, wits, s, r["arb"](r["fmpq"](1, 250)), 3200, [], None, None, base)
+for result in results:
+    assert result["err"] < r["arb"]("0.000972")
+    assert result["Einf"] < r["arb"]("-0.100")
+```
 
 ## 共用速率边缘的七项体积辨号 {#sec-ou-appa-regge-seven-reading-bound}
 

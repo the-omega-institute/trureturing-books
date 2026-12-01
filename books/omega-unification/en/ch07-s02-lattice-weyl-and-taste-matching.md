@@ -96,6 +96,40 @@ Indeed $2(1/2)^p+3(2/3)^p<1$ in that range. Multiplying the degree-$2k$ coeffici
 
 More generally a finite integer charge multiset has identically vanishing subtracted site density on every gapped field if the multiplicities of $d$ and $-d$ match for every $d>0$, by spin conjugation. For an unpaired multiset, let $d_*$ be its largest unmatched absolute charge. The odd moment divided by $d_*^p$ tends to $M_{d_*}-M_{-d_*}\ne0$. The same sine direction therefore produces nonzero density near the free field on every sufficiently fine periodic lattice. [Fine-volume proof and charge classification](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300994914)
 
+`ARGUED` **Reducing the local measure problem to an ordinary determinant section.** Suppose on the whole weak vacuum component there is an ordinary smooth unit section of the full-generation positive Wilson determinant with Kato current $a$. For unit link tangents $\delta U_e=X_e U_e$ in defining norm assume $|a_e|\le C_0$ and $|D_fa_e|\le C_1e^{-\mu d(e,f)}$ uniformly in the volume. There then exists a section equivariant under all independent site transformations with bounds
+$$
+ |j_e|\le 5C_0/2+3,\qquad |D_fj_e|\le C_1e^{-\mu d(e,f)} .
+$$
+The problem left in Q2 is to produce a globally defined ordinary determinant phase with these locality properties. The higher Chern classes of the positive vector bundle enter the obstruction to framing that bundle.
+
+Average $a$ over the whole compact site group $K=G^\Gamma$ to obtain $\bar a$. For fixed $g$, the ratio $g^{-1}s(gU)/s(U)$ is homotopic to one by a path from the identity to $g$. Thus $g^*a-a$ is exact. The average $\bar a-a$ is closed with zero periods on every loop, hence equals $dH$ for a real smooth $H$. The section $s'=e^{iH}s$ has current $\bar a$. Haar averaging preserves every separated derivative bound, since gauge pullback conjugates each link generator by a fixed endpoint matrix. The field derivative of $s'(gU)/(g s'(U))$ vanishes. This ratio is a character $\prod_x\det C(g_x)^{k_x}$ because the kernel of $\det C:G\to U(1)$ is semisimple.
+
+For $Z=\operatorname{diag}(2iI_3,-3iI_2)$ let $\mathcal V_x$ be its gauge variation at site $x$. Differentiation gives
+$$
+ \bar a(\mathcal V_x)=-i\operatorname{Tr}(P\,dW(Z)_x)+6k_x .
+$$
+At the free field the on-site spin trace is twice the matter identity, and $\operatorname{Tr}dW(Z)=0$. Thus $b_e=\bar a_e(1;Z)/6$ is a real edge flow with divergence $k_x$ and $|b_e|\le C_0/2$. It has an integer replacement $q$ of the same divergence with $\lfloor b_e\rfloor\le q_e\le\lceil b_e\rceil$. Indeed the edges with nonintegral flows must contain an undirected cycle whenever any remain, since a leaf would have nonintegral divergence. Push a circulation around that cycle until an edge reaches an integer and iterate. The section $s'\prod_e\det C(U_e)^{-q_e}$ is fully site-equivariant. The added current coefficient is $iq_e\operatorname{tr}_C X_e$, bounded by $3(C_0/2+1)$ and independent of the field. If the original current is translation covariant on the vacuum component, $b$ is translation invariant with zero divergence and the averaged current already suffices.
+
+On any translation-invariant component with trivial constant-central action on the determinant, average $\bar a_e(T_yU_*;Z)/6$ over all translates of a reference field $U_*$. The translated site moments average to zero by the trivial central action, giving the same bounded real flow and proof. This applies to components through sufficiently fine samples of any fixed smooth background. Translating its connection along a continuous path gives a uniformly weak sampled path up to an endpoint site transformation. [Independent-site averaging, integer flow and Q2 locality](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302778374)
+
+The ordinary phase need only be constructed below one fixed positive plaquette threshold. Fix $0<\epsilon<s<1/5$ and suppose all the required refined periodic volumes admit a uniformly local measure on $S<\epsilon$. Choose a fixed number $m$ of complete four-axis doubling sweeps such that $(1773/2500)^m s<\epsilon$. The refinement map $F$ sends $S<s$ into that domain and sends the free field to itself, so the assertion also applies with both sides restricted to their vacuum components. Each refinement adds a constant $\gamma_5$ heavy volume (two spin copies of a site space), deforms its strictly accretive inner factor and rotates the copies into the doubled field. The principal-log interpolation then installs the transverse links. All path operators have gap at least $\min(1,\sqrt{1-5s})$, are equivariant for the duplicated site group, and have bounded range and derivatives when their descendants are grouped at the original sites.
+
+Pull back the weak-domain section by $F$, reverse the determinant Kato transports and remove the fixed heavy volumes. The current correction on each segment is, up to the direction sign,
+$$
+ -i\int_0^1\operatorname{Tr}P(t)[\partial_tP(t),D_eP(t)]\,dt .
+$$
+Contour resolvents have a common exponentially decaying kernel by the finite-range gap bound. Split $\partial_tH$ into local terms and differentiate the contour projectors. A trace contributing to the current visits the support near $e$; taking a derivative at $f$ also forces it to visit the support near $f$. The sum over intermediate sites costs only a volume-independent constant after reserving part of the decay, since $\sup_x\sum_y e^{-\eta d(x,y)}$ is uniformly bounded on periodic four-grids for $\eta>0$. Mixed local insertions can mark both sites only at bounded separation. The resulting value and separated derivative bounds transfer over the fixed finite number of steps. Each refined link uses only a bounded neighbourhood of an original edge and conversely each original edge influences a bounded number of descendants, so the chain rule preserves the corresponding bounds on the pulled-back target current. Thus a uniformly local measure on $S<\epsilon$ supplies one on $S<s$ with constants depending on both thresholds. [Local transfer between positive thresholds](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302886961)
+
+One sufficient input for the ordinary phase involves only curvature and loop holonomy. Write $i:X\hookrightarrow M=G^{\mathcal E}$ for the weak vacuum domain inside the full link product. Suppose its real Kato curvature extends to a smooth closed form $\widetilde F$ on $M$ with zero two-cycle periods, and with uniform bounds $|\widetilde F_{ef}|\le Ce^{-\lambda d(e,f)}$ and $|D_h\widetilde F_{ef}|\le Ce^{-\lambda\tau(e,f,h)}$, where $\tau$ is the shortest connected tree length joining the supports. Also require $\mathrm{Hol}_\nabla(c)=\exp(-i\int_\Sigma\widetilde F)$ whenever $c$ in $X$ bounds a two-chain $\Sigma$ in $M$.
+
+To construct the current, Haar-average independent **link** left translations on $M$. Choose bounded measurable logarithms $Z_e$ of $g_e$, let $g_t=(e^{tZ_e})_e$, and let $V_Z(U)_e=Z_eU_e$. Cartan's formula gives
+$$
+ B=\int_M\int_0^1 L_{g_t}^*\iota_{V_Z}\widetilde F\,dt\,dg,\qquad dB=\overline F-\widetilde F,\qquad \overline F=\int_M L_g^*\widetilde F\,dg .
+$$
+The value bound on $B_e$ sums the two-point exponential over the contracted link. Its separated derivative sums the tree bound, leaving a two-point exponential of exponent $\lambda/2$. The period hypothesis makes $\widetilde F$ exact, so $\overline F$ has a left-invariant primitive by averaging any primitive. The Lie algebra differential on invariant one-forms evaluates on brackets. Distinct edge factors commute, so only single-edge terms remain. Invert this differential on the complement of its kernel on each copy of the fixed Lie algebra to obtain a bounded one-link primitive $\beta$ of $\overline F$. Now $a_0=\beta-B$ is a uniformly local primitive of $\widetilde F$.
+
+The flat discrepancy $\mathrm{Hol}_\nabla(c)\exp(i\int_c a_0)$ on $X$ factors through $i_*H_1(X;\mathbb Z)\subset H_1(M;\mathbb Z)=\mathbb Z^{\mathcal E}$ by the filling hypothesis. It extends to the free lattice by taking circle roots in Smith coordinates. Its inverse is represented by integrals of $\sum_e b_e\,d\arg\det C(U_e)$ with each $|b_e|\le1/2$, using phases in the original edge basis. Adding this bounded one-link form to $a_0$ supplies exactly the required periods, and parallel transport of the resulting flat connection gives the ordinary section. The independent **site** averaging above then gives the gauge-equivariant one. A closed extension with the stated uniform estimates and filling holonomies for the full weak component remains to be constructed. [Curvature-extension and holonomy criterion](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303243238)
+
 **A local phase for one generation on the physical electroweak subgroup.** On a sufficiently large periodic four-cube of side $L$, write $H=\{(\zeta I_3,V):\zeta^3\det V=1\}\simeq U(2)$, with the isomorphism $(\zeta I_3,V)\mapsto\zeta V$. Its product cover is
 $$
  (t,S)\longmapsto(t^2 I_3,t^{-3}S),\qquad \ker=\{(1,I),(-1,-I)\}.
@@ -155,6 +189,97 @@ $$
  \sum_z (|z_1|_L^2+|z_2|_L^2)|K_{11}(z)|.
 $$
 A uniformly exponentially local derivative has bounded second absolute moment. Some real wave of wavelength $L$ therefore retains at least $1-C/L^2$ of its curvature at linear order. This applies to maps on the same lattice and is compatible with the strict reduction from changing the lattice by subdivision. [Infrared bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304033127)
+
+`ARGUED` **An equivariant finite-volume determinant section for the full physical group.** Let $\Gamma=\mathbb Z^4/\Lambda$ for a full-rank period lattice and $K=G^\Gamma$ for $G=S(U(3)\times U(2))$. Let $E$ be the five-dimensional defining representation of $G$ and let $W=E\oplus(\Lambda^2E)^*$ be the full generation. For the plaquette $P_{ij}(x)$ set $e_{ij}=\max_x\|I-W(P_{ij}(x))\|_{\rm op}$, $S=S_W=\sum_{i<j}e_{ij}$ and $X=\{S_W<1/5\}$. The dimensionless mass-$-1$ Wilson operator obeys $H_{-1}^2\ge(1-5S)I$. On every component of $X$, the determinant line of the positive spectral subspace of the mass-$-1$ Wilson operator has a smooth unit section equivariant under all of $K$. This holds also for a skew periodic lattice and any fixed common scalar boundary character. Its covariant derivative under the determinant Kato connection gives a finite-volume measure current. Establishing uniform exponential locality is a separate analytic problem. A separate calculation reports nonzero bare Kato curvature on this domain. [Full equivariant comparison and descent](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947) · [Bare curvature calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301068033)
+
+For this generation the general representation criterion at tensor length two gives the sufficient bound $S_E<1/10$, where $S_E$ is the same plaquette-defect sum in $E$. The inequality $S_W\le2S_E$ puts this region inside $X$. [General representation criterion](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301986828)
+
+Embed the site group block-diagonally in $P=SU(5|\Gamma|)$ and let it act freely on $P$ by left multiplication. The diagonal quotient $B=(X\times P)/K$ is a smooth manifold of finite CW homotopy type. Indeed the plaquette-norm conditions are semialgebraic and the compact matrix group quotient is described by its orbit-separating invariant polynomials. The determinant descends to an ordinary complex line on $B$. Its integral first Chern class is detected on the two-skeleton $Z$ of a finite CW model, because the relative cellular cochain complex has no terms through degree two. The family restricted to $Z$ may have nontrivial site bundles. The site determinant volumes supply the vectors used below to construct $d$. They also fix the determinant volumes of the endpoint spin copies carrying $W$.
+
+First deform the common boundary character to the trivial one through flat characters, preserving every plaquette and the Wilson gap. Using the principal-log transverse interpolation estimate, bisection in a fixed order of the four axes reduces the six-defect sum by a factor at most $1773/2500$ per complete sweep. After 96 sweeps every defect is below $\epsilon=10^{-15}$. During a copy insertion each heavy block contracts to $\gamma_5$ and its positive determinant is trivial since $\det W(g)=1$ on $SU(5)$. The five principal angles used in $E$ have absolute sum below $2\pi$, so the relative logarithms are traceless. Their pairwise sums stay on the principal branch on the dual exterior square. These refinements preserve the topological determinant of the whole compact parameter family. For the skew period case the $m$ copies along axis $i$ are identified with $\mathbb Z^4/D_i\Lambda$ by $(x,c)\mapsto D_i x+c\hat i$, where $D_i$ multiplies that coordinate by $m$. [Copy rotations, four-axis contraction and continuum comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063) · [Transverse interpolation estimate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300243160)
+
+Reconstruct the defining rank-five bundle $\mathcal E$ on $Y=Z\times(\mathbb R^4/\Lambda)$ from the weak mesh by the sixteen-vertex cubical projection. On each cube take vertex weights $f_u$ with $\sum_u f_u^2=1$ and ordered path transports $U_{uv}$ from $v$ to $u$. On the direct sum of vertex fibres put $p_{uv}=f_u f_v U_{uv}$ and $R=\mathbf 1_{(1/2,\infty)}(p)$. The range of $R$ gives $\mathcal E$. Write $Z^w_u=f_u U_{uw}$ for the anchor column. The polar isometry $J_w$ induces the map $\det(J_w)$ on fifth exterior powers. Using the site volume $d_w^{\rm site}$, set
+
+$$
+\begin{aligned}
+ J_w &= R Z^w\big((Z^w)^*R Z^w\big)^{-1/2},\\
+ d &= \frac{\sum_w f_w^2\,\det(J_w)\,d_w^{\rm site}}
+            {\left|\sum_w f_w^2\,\det(J_w)\,d_w^{\rm site}\right|}.
+\end{aligned}
+$$
+
+The bounds $\|R-Z^w(Z^w)^*\|\le5760\epsilon$ and $\|Z^w-Z^vU_{vw}\|\le144\epsilon$ give $\|J_w-J_vU_{vw}\|<35000\epsilon$. The induced unit determinant vectors differ by at most $5\cdot35000\epsilon$. Hence the average defining $d$ is nonzero, and the shared face weights make it global. On each edge the endpoint frames reproduce the link transport, whose determinant is one, so $d$ is parallel there. If $\nabla^0$ is the projection connection and $\nabla^0_{\det}d=\omega d$, then $\nabla=\nabla^0-\omega I/5$ preserves $d$ and every edge transport. Removing the trace at most doubles the curvature bound. On each cell of the reconstructed weak mesh, with spacings $a_i,a_j$ in directions $i,j$, the induced matter curvature satisfies $a_i a_j\sup\|F^W_{ij}\|_{\rm op}\le12\cdot10^9\epsilon$. The connection and intermediate fine links can take values in $SU(5)$. Here $W$ extends to $SU(5)$, and the Wilson-square estimate uses its unitary shifts and represented plaquette defects. Sliding inserted sites to equally spaced true samples therefore keeps $5\sum e_{ij}\le0.00036$.
+
+Fix $\Lambda$, the compact base $Z$ and a physical mass bound $M>0$. For $h=[\mathbb Z^4:\Lambda]$ one has $h\mathbb Z^4\subset\Lambda$. The rectangular torus $\widehat T=\mathbb R^4/h\mathbb Z^4$ covers the skew torus with group $\Delta=\Lambda/h\mathbb Z^4$ of order $D_\Delta$. In lifted frames the deck identifications obey $J_{\ell+\ell'}(x)=J_{\ell'}(x+\ell)J_\ell(x)$ and include the spin character when acting on spin–matter fields. Translate the chosen ordered vertex paths on the universal cover. Their transports intertwine the two endpoint identifications. With $\mathcal J_\ell$ the induced relabeling of the weighted vertex sum, this gives
+
+$$
+\begin{aligned}
+ Z^{w+\ell}(x+\ell) &= \mathcal J_\ell Z^w(x)J_\ell(w)^{-1},\\
+ p(x+\ell) &= \mathcal J_\ell p(x)\mathcal J_\ell^{-1}.
+\end{aligned}
+$$
+
+Functional calculus carries the second identity to $R$. Polar normalization carries the first to $J_w$, and the site determinant volumes carry it to $d$ as a section. The vertex relabeling is constant in vertical cube coordinates. Thus the projection connection and its trace correction descend, and transport along a translated path satisfies $U(x+\ell,v+\ell)=J_\ell(x)U(x,v)J_\ell(v)^{-1}$.
+
+Write $H_a(w)=\prod_j(1-|w_j|/a)_+$ on the universal cover. Summation of the local hats and the adjoint in the norm $\|u\|_a^2=a^4\sum_{y\bmod\Lambda}|u(y)|^2$ give
+
+$$
+\begin{aligned}
+ (f_a u)(x) &= \sum_{y\in a\mathbb Z^4}H_a(x-y)U(x,y)u(y),\\
+ (f_a^*\psi)(y) &= a^{-4}\int_{\mathbb R^4}H_a(x-y)U(x,y)^*\psi(x)\,dx .
+\end{aligned}
+$$
+
+The straight transports use the lifted endpoints. Translating $y$ or $x$ under the sum or integral gives $(f_a u)(x+\ell)=J_\ell(x)(f_a u)(x)$ and $(f_a^*\psi)(y+\ell)=J_\ell(y)(f_a^*\psi)(y)$. Changing variables from a fundamental domain proves the adjoint formula across every seam.
+
+At $z\in Z$ let $D_{W,a}$ be the Wilson–Dirac operator in physical units on the fine mesh and $D$ the continuum Dirac operator. Set $H_{a,m}=\gamma_5(D_{W,a}+m)$ and $H_m=\gamma_5(D+m)$. The physical mass is $-M\le m\le M$ and the dimensionless lattice mass is $am$. For $0\le v\le1$ the self-adjoint comparison operator is
+
+$$
+ K_{a,z}(m,v)=
+ \begin{pmatrix}
+ -H_{a,m} & +v f_a^*\\
+ +v f_a & H_m
+ \end{pmatrix}.
+$$
+
+Normalized pullback $D_\Delta^{-1/2}\pi^*$ gives isometries $I_a,I_c$ onto the deck-invariant lattice and continuum spaces. Thus
+
+$$
+\begin{aligned}
+ \widehat f_a I_a &= I_c f_a,\\
+ \widehat f_a^* I_c &= I_a f_a^*,\\
+ \widehat H_{a,m} I_a &= I_a H_{a,m},\\
+ \widehat H_m I_c &= I_c H_m .
+\end{aligned}
+$$
+
+The skew-torus doubled operator is the restriction of the rectangular one to this reducing subspace, preserving the family homotopy integrally.
+
+The fixed-field comparison uses the written correction to the construction of Aoki et al. in *The index of lattice Dirac operators and $K$-theory* (Theorems 3.6–3.7 and Lemma 4.11). The upper-right coupling is $+v f_a^*$ and its adjoint is the lower-left coupling $+v f_a$. The correction reports a negative upper-right sign in §4.6 of v2 and a calculation retaining the central and axial overlaps in Lemma 4.2 and Appendix D.2. The full overlap weight for $e\in\{-1,0,1\}^4$ is $\prod_i c_{e_i}$ with $c_0=2/3$ and $c_{\pm1}=1/6$. The 81 weights sum to one. The central and axial terms sum to $16/27$. Comparing each short transport with its ordered coordinate path and telescoping the shifts gives $\|f_a^*f_a u-u\|_a\le a\sum_i\|\nabla_i^a u\|_a+O(a^2)\|u\|_a$, where $\nabla_i^a=(T_i-I)/a$ and $T_i$ is the unitary covariant shift. Thus $\|f_a u\|_2^2=\|u\|_a^2+o(1)$ on sequences with bounded discrete $H^1$ norm. [Corrected fixed-field comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063) · [Aoki et al., v2](https://arxiv.org/pdf/2407.17708v2)
+
+The reconstructed matter curvature on $Y$ gives a uniform constant $c=5\sum_{i<j}\sup_{z,x}\|F^W_{ij}\|$ for which $5S\le ca^2$ on true samples of spacing $a$. Put $g=\min(1,M)$. For every sufficiently fine compatible grid on the fixed rectangular cover, the doubled operator has spectral distance at least $g/2$ from zero throughout $Z$ on the three edges $v=1$ or $m=\pm M$. Otherwise compact resolvent gives unit eigenvectors at $a_j\to0$, $z_j\to z_*$ and edge points $(m_j,v_j)\to(m_*,v_*)$, with eigenvalues tending along a subsequence to $|\lambda|\le g/2$. The reconstructed projections and connections depend continuously on $z$ in the vertical $C^k$ norms. Polar identification gives $o(1)$ connection differences, $a_j o(1)$ edge differences and $o(1)$ residuals at the fixed parameter. Discrete and continuum elliptic estimates give bounded first derivatives. The overlap estimate and Rellich compactness retain total norm one, and testing against smooth sections and their hat averages gives a continuum eigenvector with eigenvalue $\lambda$. In the continuum comparison the diagonal is $(-H_{m_*},H_{m_*})$ and both off-diagonal entries are $+v_*I$. Its square is $((\gamma_5D)^2+m_*^2+v_*^2)I_2\ge g^2I_2$ on the three edges, a contradiction. Restricting to the invariant subspace retains the same gap. The fine-spacing threshold is uniform in $z,m,v$ for the chosen period lattice and family. [Skew-period descent and uniform spectrum](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+The gapped comparison is continuous in the Riesz topology and identifies the relative mass classes in complex $K$-theory over $Z$. The lattice class desuspends to $[P_{+M}]-[P_{-M}]$, where $P_m$ is the positive spectral bundle of $H_{a,m}$ at the indicated endpoint. The continuum mass class desuspends to the complex families index $\operatorname{Ind}_{\mathbb C} D_{\mathcal W}^+$ of the positive-to-negative chiral Dirac family with coefficients $\mathcal W=\mathcal E\oplus(\Lambda^2\mathcal E)^*$. The positive mass contracts to a constant chiral block of trivial determinant. The negative endpoint has dimensionless mass $-aM$ and connects to $-1$ since $1-aM<\sqrt{1-ca^2}$ for sufficiently small $a$. Thus triviality of the index determinant implies triviality of the original Wilson determinant on $Z$. [Relative mass class and complex index](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+The product $Y$ has dimension at most six. Extending a unit vector in $\mathcal E$ over its cells uses the sphere fibre $S^9$. Extending a second vector in the orthogonal complement uses $S^7$. Both extensions exist, and the remaining rank-three bundle inherits the determinant volume. It follows that
+
+$$
+\begin{aligned}
+ \mathcal E &\simeq \mathbf1^2\oplus F,\\
+ \Lambda^2 F^* &\simeq F,\\
+ \mathcal W &\simeq \mathbf1^3\oplus 2(F\oplus F^*).
+\end{aligned}
+$$
+
+A Hermitian metric realizes $F\oplus F^*$ as the complexification of the underlying real bundle of $F$. The complex families index depends only on the coefficient $K$-class, independently of the chosen connection. With real coefficients the four-dimensional chiral Dirac index is a virtual quaternionic bundle, so its complex determinant is trivial. This proves that the integral first Chern class on $Z$, hence on $B$, vanishes, including its torsion part.
+
+Choose a smooth unit section of the descended line on $B$ and pull it back to $s(U,p)$, so $s(kU,kp)=k\,s(U,p)$. For fixed $p_0\in P$ write $s(U,p)=s(U,p_0)e^{i\varphi(U,p)}$ using the real lift that vanishes at $p_0$. It exists smoothly since $P$ is simply connected. With normalized Haar measure define
+
+$$
+ \sigma(U)=s(U,p_0)\exp\left(i\int_P\varphi(U,p)\,dp\right).
+$$
+
+Changing $p_0$ subtracts a constant from the lift and multiplies the reference vector by the compensating phase. The resulting section is independent of $p_0$, so left invariance of Haar measure gives $\sigma(kU)=k\sigma(U)$. [Equivariant section and scope of the construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
 
 A three-link detour gives a reference measure that depends only on the gauge field. Take a rectangular periodic lattice with an even first side length and the mass-$-1$ Wilson block for one generation, with common real spin boundary signs. Keep every link in direction $1$ and every transverse link starting on an even layer. For a transverse link $(x,j)$ starting on an odd layer, put $a=x-\hat 1$ and reconstruct it by
 $$
@@ -586,6 +711,29 @@ With a center-shift-invariant kinetic vector, the sharp minimum step counts at o
 **Further exact step counts (PROVED / CERT).** With center-shift-invariant kinetics in the common frame, the exact minimum ranges at $K=19,\ldots,37$ are $11,11,12,12,13,13,14,14,15,16,16,17,17,18,18,19,19,20,20$. A Wronskian of cyclic translates gives $10K\le24r+13$ and a lower asymptotic slope of $5/12$. The nonneutral cosine-orbit and invariant jet counts have leading terms $r^4/240$ and $K^4/2880$. A two-step kernel matches through degree three. Full fourth-order matching with nondegenerate light species is excluded for permutation-invariant scalars and permutation-equivariant kinetics even with constant output frames. Unrestricted matching remains open. [#3815](https://github.com/the-omega-institute/trureturing-books/issues/3815#issuecomment-7260103488)
 
 **Higher orders.** For center-shift-invariant kinetics the exact minimum step counts at $K=9,\dots,18$ are $5,6,6,7,7,8,8,9,10,10$. An exact cosine-moment calculation also gives a nine-step Wilson scalar that vanishes to order sixteen at each light center and is one at both heavy centers. Its powers and a center-invariant gap correction give $r\le9\lceil K/16\rceil$ at every order. The gap correction preserves exactly three light Weyl zeros of common orientation. The unrestricted range-two fourth-order problem and the sharp asymptotic coefficient remain open. [#3747](https://github.com/the-omega-institute/trureturing-books/issues/3747#issuecomment-7258450369)
+
+### Can the twelve native frames act on the three light modes? {#ou-ch07-tetrahedral-light-symmetry}
+
+`ARGUED` The taste-matching calculation uses four-dimensional modes. To test which frame symmetries the shell itself supports, return to the isolated band and its cyclic characters in §7.1. Take the [three lowest eigenmodes](ch07-chiral-three-generations.md#sec-ch07-three-mode-gap) of the [single-step magnetic Laplacian defined in §7.1](ch07-chiral-three-generations.md#sec-ch07-spectral-gap). Fix the two clock angles and the common spoke deficit $0\le\delta\le10^{-8}$. Suppose the twelve projective Hurwitz frames $A_4$ act as symmetries of the magnetic Laplacian $L_q$ at this background. There are two tests of this proposal. On the nineteen station amplitudes, all complex-linear symmetries made from a station permutation and local unit phases form exactly $U(1)\times C_3$ at every nonzero integral charge. On the three-dimensional light space for $|q|=1,2,3,4,6$, even an arbitrary projective unitary action of $A_4$ commuting with the restricted $L_q$ acts projectively trivially on the Klein four subgroup $V_4$. The action factors through the abstract quotient $A_4/V_4\simeq C_3$ and its three-dimensional representation can have repeated characters. The conditions fix the operator in one charge sector. A transformation of the connection itself requires a separate covariance law.
+
+Without the link phases, the support graph with the two clock classes and the three softened spokes marked has 24 permutations. At each position of coordinate 7, one can interchange the two sites with coordinates permuting $(7,17,23)$. Flipping any two of the three pairs gives a Klein four group, and cyclically rotating the coordinates gives an $A_4$ action. A loop phase detects a flip: with the pole and $(1,5,29)$ fixed, changing $(7,17,23)$ to $(7,23,17)$ changes the unit direction of $12835+18i\sqrt{867}$ to that of $719+2i\sqrt{867}$. These triangles use fixed links. In all, five directed triangle tests reduce the 9,216 permutations of the unmarked support to 288, 48, 12, 6 and finally the three coordinate shifts. For each candidate, compare only triangles that avoid clocked links before and after permutation. Local station phases cancel on the loop. The square of a ratio of the two unit loop gains belongs to $\mathbb Q(\sqrt{-3})$. If any nonzero integral charge makes the ratio trivial, its square is a root of unity of order dividing six, so its twelfth power equals one. The five tests compare these twelfth powers exactly. The surviving shifts preserve every oriented link. The graph is connected, so a diagonal unitary commuting with all its nonzero hoppings is scalar. [Pinned station order and phase gains](https://github.com/the-omega-institute/trureturing-experiments/blob/5a4aa724078399a2fc1cf5e9d345fea9443b021f/experiments/ch39-omega-research/replay/ch39-arc-relative-determinant.py) · [Five triangles and complete integer replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303531587)
+
+`CERT` On a $16\times16$ grid of effective clock phases, interval enclosures of the spectrum at zero deficit give the following bounds on the full torus:
+
+$$
+\lambda_3(L_q)-\lambda_1(L_q)>
+\begin{cases}
+3.358 & |q|=1,\\
+4.535 & |q|=2,\\
+3.345 & |q|=3,\\
+4.471 & |q|=4,\\
+4.295 & |q|=6.
+\end{cases}
+$$
+
+Moving from the grid center changes each angle by at most $\pi/16$. Only a six-by-three hopping block and its adjoint change, with at most two entries per row and four per column. Its norm changes by at most $\sqrt8\,\pi/16$. Softening the three spokes adds at most $6\delta$ in norm. Subtract twice the combined radius from the grid lower bounds for the third eigenvalue minus the first. [Uniform interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303531587)
+
+A nonscalar Hermitian operator on the three-dimensional band has a simple eigenline. Normalize every projective symmetry commuting with it to fix one unit vector of this line. These unique representatives multiply as an ordinary representation on its two-dimensional orthogonal complement. The three nontrivial characters of the Klein four subgroup have equal multiplicity there because a three-cycle permutes them. Two dimensions force their multiplicity to vanish. The representation therefore factors through $C_3$. A faithful projective unitary $A_4$ action on the band must instead be irreducible, so its commuting Hermitian operators are scalar. The distance in operator norm from the actual restriction to the nearest scalar equals half its spectral spread, exceeding $1.6725$ in every sector.
 
 ### Can the same transformation transport all three spoke strengths? {#ou-spoke-global-winding}
 

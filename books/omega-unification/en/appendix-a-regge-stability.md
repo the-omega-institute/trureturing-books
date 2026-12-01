@@ -1,6 +1,65 @@
 # H.1 Regge Stability Regions and Four-Graviton Tests
 
-This appendix develops the confluent readings for the finite rate model of [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), then continues the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization) for local parameter rectangles, the full momentum zone, and the zero-shift band.
+The opening section establishes the rank of the bare four-dimensional Regge kinetic Hessian, constructs its spectrally rotated Gaussian covariance, and gives a finite-support vector witness against diagonal site-reflection positivity. The appendix then develops the confluent readings for the finite rate model of [Section 10.2.2](ch10-regge-gravity-and-spin2.md#sec-ch10-conformal-shear), then continues the stability and on-shell scattering tests of [Section 10.3.6](ch10-s03-finite-hinge-loads.md#sec-ou-ch10-full-zone-gstar-and-alpha2-stabilization) for local parameter rectangles, the full momentum zone, and the zero-shift band.
+
+## The spectrally rotated Gaussian and site reflection on the bare four-dimensional lattice {#ou-regge-infinite-gaussian-reflection}
+
+On the flat chain triangulation with $g=I-\mathbf1\mathbf1^{\mathsf T}/5$, set $H=D_q^2(S_R/\sqrt5)$ for the fifteen squared-edge coordinates $q$, where $S_R=\sum_h A_h\delta_h$, and put $K=-H$. The spectral-rotation prescription (`MODEL`) takes $C=|K|^+$ in the standard Euclidean inner product on the original edge coordinates. This assigns zero covariance on the kernel and $1/|\lambda|$ on each eigendirection with $\lambda\ne0$.
+
+**Rank and inertia on the momentum torus.** Use the basepoint Fourier convention, with the phase assigned at the starting vertex of each edge. Put $z_i=e^{ik_i}$ and $Z=\prod_i z_i$. Delete the four single-coordinate edges from the rows and columns of $H$ and multiply every entry of the remaining eleven-dimensional block by $240Z$. `NUM` Assembling the normalized simplex Hessian over the $24$ step orderings and performing fraction-free elimination gives the determinant
+
+$$
+4458050224128\,Z^7\prod_i(z_i-1)^2P(z).
+$$
+
+`NUM` The integer polynomial $P$ has $781$ terms and degree six in each variable. Set $p=Z^{-3}P$, substitute the half-angles $z_i=(1+iu_i)/(1-iu_i)$ and multiply by $\prod_i(1+u_i^2)^3$. The real polynomial obtained has lowest homogeneous term $2160000[\sum_i u_i^2+(\sum_i u_i)^2]^2$. Order the $|u_i|$ and express them as cumulative sums of nonnegative gaps. Up to simultaneous sign reversal there are eight sign patterns. Subdivide the $+++-$ case according to the order of the first and last gaps. In each resulting chart all nonzero coefficients are positive and each pure fourth power of a gap occurs. When a coordinate has $z_i=-1$, take the coefficient of degree six in the corresponding $u_i$ for each such coordinate. Every boundary chart has positive constant term. Hence $p$ is strictly positive at each nontrivial character and $p\asymp|k|^4$ near the origin. The discussion snapshot with SHA-256 `b947a11b98dc4223cc8e3dca13ab3bc44c518fec3c2bf37e4b414c7347f82756` contains the exact replay in `determinant()` and `charts()`. [Determinant and half-angle replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159) · [Pinned simplex Hessian, `canonical()`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/replay/ch39-regge-flat-cell.py#L11-L41)
+
+`ARGUED` Write $G$ for the four-column vertex-displacement symbol, whose image lies in the kernel of $H$. Where all singleton phases differ from one, the eleven-dimensional minor above is nonzero. Taking the eleventh exterior power shows that the principal minor complementary to any four edge rows $I$ is the same positive constant times $p|\det G_I|^2$. Continuity extends this identity to the whole torus. At a nontrivial character a nonneutral singleton and its pairs with each neutral singleton, together with the other nonneutral singletons, measure all four displacement components. At least one minor is then nonzero, and the kernel is precisely the four-dimensional displacement space. `NUM` At $z=(-1,-1,-1,-1)$ the nonzero eigenvalues of $240K$ are $240,96,144$ with multiplicities $4,2,3$, and $48\pm48\sqrt{10}$. Direct evaluation at the origin gives $(5,0,10)$. `ARGUED` The punctured four-dimensional torus is connected, so the inertia in positive, negative and zero order is $(10,1,4)$ at all nonzero momenta.
+
+`ARGUED` Summing the principal minors gives the absolute product of the eleven nonzero eigenvalues as a positive constant times $p\det(G^*G)$. As $k\to0$, the limiting rows of $G/|k|$ along each direction are proportional to $(e\cdot\widehat k)e^{\mathsf T}$ for edge steps $e$. The same singleton and pair argument gives full column rank in every direction. Compactness of the unit sphere gives $\det(G^*G)\asymp|k|^8$ uniformly. In the edge-midpoint Fourier convention inversion gives $K(k)=K(0)+O(|k|^2)$. Five eigenvalues stay bounded away from zero, and each of the other six nonzero eigenvalues has absolute value $O(|k|^2)$. Since the product of their absolute values is comparable to $|k|^{12}$, each also has a lower bound proportional to $|k|^2$. The positive semidefinite symbol $C$ is continuous off the origin, and its $O(|k|^{-2})$ upper bound near the origin is integrable in four dimensions. Fourier inversion therefore gives a real translation-invariant Gaussian covariance on the infinite lattice with finite variance for each local edge.
+
+**A source supported strictly at positive time.** Write $T_a$ for translation and $D_a=T_a-I$. Use the lattice site reflection $\Theta x=-(13)(24)x$. It maps both endpoints of an unoriented edge and reindexes the resulting edge by its positive step. For coordinate steps $a=e_i,b=e_j$, write $\mathcal L_{ij}=D_aD_bh_{a+b}-D_{a+b}(D_bh_a+D_ah_b)$ for the local hinge reading of the squared-edge perturbations. Substitution of a vertex displacement $h_e=2D_e\langle e,\xi\rangle_g$ gives zero. Take
+
+$$
+A=T_{e_1}(\mathcal L_{13}-\mathcal L_{14}+\mathcal L_{23}-\mathcal L_{24}),
+\qquad B=T_{4(e_1+e_3)}\Theta A,\qquad F=A-B .
+$$
+
+`ARGUED` In diagonal time $n=\sum_i x_i$, all edge endpoints of $A,B$ lie in $1\le n\le5$ and $3\le n\le7$, respectively. On the time circle $z_1=z_2=iX,\ z_3=z_4=-iX$ with $X=e^{it}$, the signs of $A$ and $\Theta A$ under the two permutations $(12),(34)$ are $(+,-)$ and $(-,+)$, respectively. The diagonal terms in the reflection pairing vanish, and the cross term is the ordinary autocorrelation at a separation of eight time layers. The vector block is positive modulo displacements, so the spectrally rotated covariance on this conserved projection is the inverse there. `NUM` The projected spectral density has even part under $X\mapsto-X$ given by
+
+$$
+S_{\rm even}(X)=\frac{40(2X^8+33X^6+170X^4+33X^2+2)}
+{(X^2+4)(4X^2+1)(X^4+7X^2+1)} .
+$$
+
+`NUM` With time average $dt/(2\pi)$, the eighth coefficient is the sum of the residues of $X^7S_{\rm even}(X)$ at $\pm i/2$ and $\pm i(3-\sqrt5)/2$, exactly $1263375/64-8828\sqrt5>0$. For this normalization the reflection average for $F$ on the circle is $-2(1263375/64-8828\sqrt5)\approx-0.45253926$. The same discussion snapshot gives the residue replay in `calc()` and `verify()`. [Local hinge rows](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295502058) · [Residue replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295967159) · [Pinned vector-sector stencil and basis](https://github.com/the-omega-institute/trureturing-experiments/blob/6c0c783f5f6b1a0691611ae65607a3f018d4cebb/experiments/ch39-omega-research/replay/ch39-regge-vector-sector-reflection.py#L44-L97)
+
+`ARGUED` This circle avoids zero momentum. Its spatial character is real and fixed by $\Theta x=-(13)(24)x$. Continuity keeps the real part of the time average negative in a spatial neighborhood. Choose a nonzero real, even and reflection-invariant smooth filter supported there. Its squared modulus weights the reflection average, leaving a strictly negative integral. Implement the filter with translations at $n=0$ and truncate its absolutely summable coefficients on a finite reflection-invariant set. Finite local variance and Cauchy–Schwarz give convergence of the reflection pairing under truncation. Some finite spatial radius therefore suffices, with all endpoints in the seven strictly positive layers and with the displacement identity preserved.
+
+### Interval calculation for the two site reflections {#ou-regge-double-reflection-interval-replay}
+
+`ARGUED` By Appendix A the full covariance is continuous off zero, and the $s=\pi/4$ time circle avoids zero. The double-even block is invariant under the full Hessian on this circle, so the restriction of the full spectral covariance agrees with the reduced covariance above. Here $f=T_{e_1}f_1$ is the pinned probe $f_1$ translated by $e_1$. Write $P=(12)(34)$, $\Theta_1=-(13)(24)$, and $\Theta_2=-(14)(23)$. Then $\Theta_2=P\Theta_1=\Theta_1P$. Since $P$ fixes the momenta and the projected symbol of $f$ on the circle, the two reflected symbols agree there. `NUM` The replay below uses the translated probe with normalization $dt/(2\pi)$. Arb arithmetic at $3200$ nodes gives a trapezoid error below $0.000972$ for the spectral correction. The reflected time average of $f$ is below $-0.100$ for both reflections, so the average for $J$ is below $-0.400$. `ARGUED` The strict negative sign persists in an open transverse neighborhood, including an interval around $s=\pi/4$. Using a spatial filter invariant under both reflections and taking a sufficiently large finite truncation gives a real, finite-support conserved source with all edge endpoints in $1\le n\le3$ and a strictly negative pairing under both reflections. [Definition of $f_1$](https://github.com/the-omega-institute/trureturing-experiments/blob/69984f1cb28f4d691551bc34867ee203e243fd2e/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-conformal-rotation.py#L392) · [Interval method](https://github.com/the-omega-institute/trureturing-experiments/blob/63208158b4e5e50b6008a59bf8a7555805617352/experiments/ch39-omega-research/replay/ch39-regge-plus-sector-infinite-volume-reflection.py) · [Full-lattice covariance](appendix-a-regge-stability.md#ou-regge-infinite-gaussian-reflection)
+
+Run the following in the directory containing the pinned interval script and its sibling replay modules. It recomputes the rational base separately for each reflection and uses a strip half-width of $1/250$.
+
+```python
+from runpy import run_path
+
+r = run_path("ch39-regge-plus-sector-infinite-volume-reflection.py")
+K, Gd, W, _, _ = r["PS"]["symbols"]()
+ex = r["Exact"](K, Gd, W)
+f = [((n + 1, m + 1), mask, r["Fr"](int(c.p), int(c.q)))
+     for (n, m), mask, c in r["PS"]["F1"]]
+s = r["fmpq"](1, 4)
+Y = r["acb"].exp_pi_i(r["acb"](s))
+wits = [ex.witness(f, r["theta"](f, pi)) for pi in r["SITE_REFL"]]
+base = [r["Trace"](ex, w, Y).integral("base") for w in wits]
+results, _, _ = r["spectral_block"](
+    ex, wits, s, r["arb"](r["fmpq"](1, 250)), 3200, [], None, None, base)
+for result in results:
+    assert result["err"] < r["arb"]("0.000972")
+    assert result["Einf"] < r["arb"]("-0.100")
+```
 
 ## Seven volume readings with a common rate marginal {#sec-ou-appa-regge-seven-reading-bound}
 
