@@ -208,7 +208,7 @@ $$
 
 若 $d\cdot v$ 在 $I$ 内有零点，则该点的两个相反提升已共报。否则可翻转整个斜率，使 $d\cdot v$ 在 $I$ 内为正。两种提升之间的最小概率差等于 $d\cdot v$ 的最小值的两倍，并由同一端点的两个提升达到。同一提升内，若 $d\cdot t$ 在间距 $h$ 所对应的中点区间有零点，便有一对相距 $h$ 的相位共报。否则取其恒定符号 $\sigma$，沿用上节对切向两端的最小值计算。联合最小概率差因此为这四个内积的最小值的两倍。对两个符号分别用凸包与斜率菱形作极小极大交换，即得上述判别界。等号处，取得最小值的跨提升相位对或同提升间距 $h$ 的相位对可共报。
 
-设 $\alpha$ 为斜率方向相对 $\theta$ 的角度。选定 $d\cdot v$ 的正号后，跨提升严格分离要求 $|\alpha|<\pi/2-\epsilon$，而同提升的切向内积保持严格同号要求 $|\alpha|>\nu$。两条件有解恰在 $\epsilon+\nu<\pi/2$ 时。在等号及其以上，每个斜率即使在零误差下也有上述一种共报。若 $h\le\pi-2\epsilon$，所有跨提升相位对的圆周短弧距离都至少为 $h$，此时联合要求恰与整圆上的角距判别一致。
+设 $\alpha$ 为斜率方向相对 $\theta$ 的角度。选定 $d\cdot v$ 的正号后，跨提升严格分离要求 $|\alpha|<\pi/2-\epsilon$，而同提升的切向内积保持严格同号要求 $|\alpha|>\nu$。两条件有解恰在 $\epsilon+\nu<\pi/2$ 时。在等号及其以上，每个斜率即使在零误差下也有上述一种共报。
 
 在 $\theta=0$ 且 $\epsilon+\nu<\pi/2$ 时，令正象限斜率的长度为 $r=(\cos\alpha/a+\sin\alpha/b)^{-1}$。两种半间距分别为 $r\cos(\alpha+\epsilon)$ 与 $rk\sin(\alpha-\nu)$。以 $\tan\alpha$ 为变量，前者严格递减而后者严格递增。令二者相等，得到
 $$
@@ -216,6 +216,16 @@ M_+=M_-=\frac{k\cos(\epsilon+\nu)}
  {(\sin\epsilon+k\cos\nu)/a+(\cos\epsilon+k\sin\nu)/b}.
 $$
 这里须沿用同一固定算术窗的增益下界。 [联合判别界与等号见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307504190)
+
+### 用圆周短弧距离衡量分辨率 {#ou-native-circular-resolution}
+
+现在只要求区分两条允许弧中圆周短弧距离至少为 $h$ 的相位对，其中 $0<h\le\pi$。跨提升的最小得分差由同一端点的两个相反提升达到。它们的圆周距离是 $\pi$，所以删去距离小于 $h$ 的跨提升相位对，最小差仍相同。如果 $d\cdot v$ 在某处为零，那个相位及其相反提升也仍在检验范围内。
+
+因此 $h\le2\epsilon$ 时，圆周距离的精确阈值就是上面的四点凸包界。当 $2\epsilon<h\le\pi$ 时，只有跨提升相位对达到目标距离。令 $V_\pm=v(\theta\pm\epsilon)$，两端凸组合的加权范数给出恒定阈值
+$$
+\delta<\frac{L}{2}\min_{x\in[V_-,V_+]}\max(a|x_x|,b|x_y|).
+$$
+在等号处可用一对相反提升构造共报。以 $\theta=0$ 为例，超过 $2\epsilon$ 后，纯余弦给出的阈值为 $(L/2)a\cos\epsilon$。在 $h=2\epsilon$，同一提升的端点对仍须区分，前一小节的四点最小值为 $\sin\epsilon\cos\epsilon/(2\sin\epsilon/a+\cos\epsilon/b)$，严格小于 $a\cos\epsilon$。这给出 $h=2\epsilon$ 处向右的阈值跳跃。 [完整圆周阈值与端点构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307864978)
 
 ## 随高度收窄的费耶尔相位快门 {#ou-app-height-dependent-fejer-shutters}
 

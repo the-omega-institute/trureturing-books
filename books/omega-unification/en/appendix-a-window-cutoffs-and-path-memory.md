@@ -208,7 +208,7 @@ The exact decision condition is $\delta<(L/2)\max(M_+,M_-)$.
 
 A zero of $d\cdot v$ in $I$ gives a shared report from the opposite lifts of that phase. Otherwise complement the comparator if needed to make $d\cdot v$ positive on $I$. The least probability gap across the lifts is twice its minimum, attained by the two lifts of the same endpoint. Within one lift, a zero of $d\cdot t$ in the gap-$h$ midpoint interval gives an exact collision at gap $h$. Otherwise take its constant sign $\sigma$ and use the two tangent endpoints as above. The joint minimum probability gap is twice the least of these four dot products. Bilinear minimax for each sign on the hull and the slope diamond gives the stated bound. At equality, a minimizing cross-lift pair or a pair at gap $h$ in one lift admits a shared report.
 
-Write $\alpha$ for the slope angle relative to $\theta$. After choosing the positive sign of $d\cdot v$, strict separation across the lifts requires $|\alpha|<\pi/2-\epsilon$. Keeping the tangent inner product strictly of one sign requires $|\alpha|>\nu$ in this range. The two conditions are compatible exactly when $\epsilon+\nu<\pi/2$. At and above the boundary, every slope has one of the two exact collisions. If $h\le\pi-2\epsilon$, all cross-lift pairs have shorter circular distance at least $h$, so the joint requirement is exactly the angular separation test on the full circle.
+Write $\alpha$ for the slope angle relative to $\theta$. After choosing the positive sign of $d\cdot v$, strict separation across the lifts requires $|\alpha|<\pi/2-\epsilon$. Keeping the tangent inner product strictly of one sign requires $|\alpha|>\nu$ in this range. The two conditions are compatible exactly when $\epsilon+\nu<\pi/2$. At and above the boundary, every slope has one of the two exact collisions.
 
 For $\theta=0$ and $\epsilon+\nu<\pi/2$, take the first-quadrant slope of length $r=(\cos\alpha/a+\sin\alpha/b)^{-1}$. The two half-gaps are $r\cos(\alpha+\epsilon)$ and $rk\sin(\alpha-\nu)$. As functions of $\tan\alpha$, the first strictly decreases and the second strictly increases. Equalizing them gives
 $$
@@ -216,6 +216,16 @@ M_+=M_-=\frac{k\cos(\epsilon+\nu)}
  {(\sin\epsilon+k\cos\nu)/a+(\cos\epsilon+k\sin\nu)/b}.
 $$
 Use the gain lower bound of the same fixed arithmetic window. [Joint decision threshold and equality witnesses](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307504190)
+
+### Resolution measured by shorter circular distance {#ou-native-circular-resolution}
+
+Now require distinction of pairs in the two allowed arcs whose shorter circular distance is at least $h$, with $0<h\le\pi$. The least cross-lift score gap is attained at the two opposite lifts of one endpoint. Their circular distance is $\pi$, so removing cross-lift pairs at distances below $h$ leaves the least gap unchanged. A zero of $d\cdot v$ also gives an eligible antipodal pair.
+
+Thus for $h\le2\epsilon$, the circular-distance threshold is exactly the four-point hull bound above. For $2\epsilon<h\le\pi$, only cross-lift pairs reach the target distance. Write $V_\pm=v(\theta\pm\epsilon)$. The weighted norm on their segment gives the constant threshold
+$$
+\delta<\frac{L}{2}\min_{x\in[V_-,V_+]}\max(a|x_x|,b|x_y|).
+$$
+At equality an antipodal pair gives a shared report. For $\theta=0$, pure cosine gives the threshold $(L/2)a\cos\epsilon$ once $h$ exceeds $2\epsilon$. At $h=2\epsilon$, the endpoints of one lift must still be distinguished. The four-point minimum is $\sin\epsilon\cos\epsilon/(2\sin\epsilon/a+\cos\epsilon/b)$, strictly below $a\cos\epsilon$. The threshold therefore jumps immediately to the right of $2\epsilon$. [Full circular threshold and endpoint construction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307864978)
 
 ## Fejér phase shutters that narrow with height {#ou-app-height-dependent-fejer-shutters}
 
