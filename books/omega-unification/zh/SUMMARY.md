@@ -18,7 +18,7 @@
     - [3.4.1.1.7 带时钟的矩形与观察者读数](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md)
     - [3.4.1.1.8 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [3.4.1.1.9 零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
-      - [3.4.1.1.9.7 素数幂跳跃的时钟标定](ch03-s04-s09-s01-prime-jump-calibration.md)
+    - [3.4.1.1.9.7 素数幂跳跃的时钟标定](ch03-s04-s09-s01-prime-jump-calibration.md)
     - [3.4.1.1.10 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [3.4.1.1.11 可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)
     - [完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
