@@ -401,13 +401,13 @@ For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix
 
 For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count.
 
-**Exact radius of a noncommuting two-page example.** Glue two tetrahedra along edge $01$. Put $a=546/625$, $k=4a^3-3a$, $c=\sqrt{k}$ and $b=\sqrt{(1-k)/2}$. The assignment below has defect $e=3\arccos a=\arccos k$ and optimum radius $R=2\arccos h$, where $h\in(0.87297987,0.87297989)$ satisfies
+**Two square pages attain the pinned maximum near the crossover.** Let $e_0$ be the crossover in Section E.8.1.15.2 and put $a=546/625$. For $e_0\le e\le 3\arccos a$ and every $m\ge2$, the maximum free radius on $m$ pages is $r_\square(e)$. Two pages suffice throughout, and a single page has coefficient $c_*<2/3$. Write $k=\cos e$, $k_0=4a^3-3a$, $c=\sqrt{k}$ and $b=\sqrt{(1-k)/2}$. The two-square assignment below has optimum radius $R=2\arccos h$ throughout $k_0\le k\le49/1000$, where $0.86<h<0.90$ and
 
 $$
  2h^2-1=ch+b\sqrt{1-h^2}.
 $$
 
-The left side minus the right side changes sign across the bracket and has derivative greater than $4h-c>0$ there. Write $j=\sqrt{1-h^2}$, $r=2\arccos h$, $u=\cos r=2h^2-1$ and $s=\sin r=2hj$. Thus $0<e<\pi/2$ and $0<r<\pi/3$. Every optimal fit realizes the common edge exactly. The ratio $R/e$ is about $0.668336235$.
+The left side minus the right side has derivative greater than $4h-c>0$ there. Write $j=\sqrt{1-h^2}$, $r=2\arccos h$, $u=\cos r=2h^2-1$ and $s=\sin r=2hj$. Thus $0<e<\pi/2$ and $0<r<\pi/3$. Every optimal fit realizes the common edge exactly. At $k=k_0$ one has $0.87297987<h<0.87297989$ and $R/e\approx0.668336235$.
 
 For standard imaginary units $I,J,K$ with $IJ=K$, take the cyclic square
 $$
@@ -450,24 +450,26 @@ Q_x(T)&=4b^4x(1-x)-(b^2/k)T^2-(D_0+T)^2+[p_v-AT]_+^2 .
 \end{aligned}
 $$
 
-On the first interval $D_0$ is positive and increasing, and $x(1-x)$ decreases. At $x=21/25$, $4b^4x(1-x)-2D_0^2>6/1000$. Dropping the last square in $Q_x(T)$ leaves a concave quadratic exceeding $8/10^5$ at both $381/500<h^2$ and $21/25$. This excludes the first interval.
+On the first interval $D_0$ is positive and increasing, and $x(1-x)$ decreases. At $x=21/25$, $4b^4x(1-x)-2D_0^2>0$. Dropping the last square in $Q_x(T)$ leaves a concave quadratic positive at both $381/500<h^2$ and $21/25$. This excludes the first interval.
 
-On the second interval the tangent is exact at $x=1$. The two mean directions there make angles $\pm\theta$ in the $1,I$ plane, where $\theta=\arctan(b/c)>r/2$. Both cap radii are $\theta-r/2$ and both $V_\pm=bh-cj$. Hence $p_v(1)=D_0(1)=d$. Put $\delta=1-x$, $q_0=B-Ak$ and $\lambda=(q_0-k)/(1+A)$. Then $p_v=d-q_0\delta$, $D_0=d-k\delta$ and $T=\lambda\delta$. On this interval $p_v-AT>19/1000$. Each endpoint quadratic has a factor $\delta$. Both affine quotients have constant term $4b^4-4d(q_0-k)$, and their respective slopes are
+On the second interval the tangent is exact at $x=1$. The two mean directions there make angles $\pm\theta$ in the $1,I$ plane, where $\theta=\arctan(b/c)>r/2$. Both cap radii are $\theta-r/2$ and both $V_\pm=bh-cj$. Hence $p_v(1)=D_0(1)=d$. Put $\delta=1-x$, $q_0=B-Ak$ and $\lambda=(q_0-k)/(1+A)$. Then $p_v=d-q_0\delta$, $D_0=d-k\delta$ and $T=\lambda\delta$. On this interval $p_v-AT>0$. Each endpoint quadratic has a factor $\delta$. Both affine quotients have constant term $4b^4-4d(q_0-k)$, and their respective slopes are
 
 $$
  2(q_0^2-k^2)-4b^4,\qquad
  (q_0+A\lambda)^2-(k-\lambda)^2-(b^2/k)\lambda^2-4b^4 .
 $$
 
-Both quotients exceed $16/1000$ at $\delta=0,4/25$. Thus any radius-$r$ fit has $x=1$, hence $W=1$. There the mean directions are separated by exactly $r$ plus the two cap radii. Decreasing the fitting radius strictly decreases all three summands, so $R=r$. The interval comparisons use the [rational certificate](../replay/two-page-quaternion-check.py).
+Both quotients are positive at $\delta=0,4/25$. Thus any radius-$r$ fit has $x=1$, hence $W=1$. There the mean directions are separated by exactly $r$ plus the two cap radii. Decreasing the fitting radius strictly decreases all three summands, so $R=r$. The interval comparisons use the [rational certificate](../replay/two-page-quaternion-check.py).
 
-Finally $j<2439/5000$ and $e=\pi/2-\arcsin k<11/7-k$ give
+At $k=k_0$ the bounds $j<2439/5000$ and $e=\pi/2-\arcsin k<11/7-k$ give
 
 $$
  \frac{R-2e/3}{e}
  =\frac{2}{e}\int_h^a\frac{dw}{\sqrt{1-w^2}}
  >\frac{2(a-0.87297989)}{(2439/5000)(11/7-k)}>\frac1{600}.
 $$
+
+The certificate divides $[k_0,49/1000]$ into 256 equal closed intervals. On each it encloses $h$ by opposite signs in its defining equation and checks the endpoint inequalities above. Substitution in the crossover polynomial brackets $\cos(e_0/3)$ between $0.87401$ and $0.87402$, putting $\cos e_0$ in the certified range. On $[e_0,3\arccos a]$ the square gives the pinned maximum, an upper bound for every book. The two squares attain it with free endpoints, and repeating either page preserves the optimum.
 
 The example needs noncommuting gains. For gains in one common circle and $e<\pi/2$, pin $01$ and lift each page's cyclic centers $(p,q,t,1)$ to real angles. The four successive principal differences sum to a multiple of $2\pi$ of magnitude at most $4e<2\pi$, so the lifts close. Adjacent angles are within $e$ and diagonally opposite angles within $2e$. The intervals of points within $2e/3$ of both angles in each adjacent pair are nonempty. Their separation is at most $2e-4e/3=2e/3$, since all cross-pair differences are at most $2e$. Taking a closest point in each interval gives a circle fit on the page. All pages use the same pinned edge. The exact unrestricted two-page coefficient remains open.
 
