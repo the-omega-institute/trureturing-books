@@ -983,7 +983,7 @@ $$
 
   若同一谱可在两个已知相位原点读数，设一个正频模态的复矩为 $X+iY$。原点平移 $t$ 后的实读数为 $X\cos(\lambda t)+Y\sin(\lambda t)$，其中 $\lambda$ 为该模态频率。只要正弦非零，就能用两次读数解出 $Y$。例如，对四阶的所有模态用同一个位移 $t=3\pi/(5\tau_1)$，若两次实读数逐项误差均至多 $\eta$，重建后的每个复矩误差模至多为 $16.818\eta$。[双原点读数与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262420979)
 
-- **有限精度。** 对任意有限阶数和正误差容限，都可在任意给定高度以上选十九枚互异的实际零点作替换，保留各自对应的原权重，使所有相位对读数同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746)
+- **有限精度。** 对任意有限阶数和正误差容限，都可在任意给定高度以上选十九枚互异的实际零点作替换，保留各自对应的原权重，使所有相位对读数同时落入容限。作为对照，单用 $\log 2$ 时钟，前十八个精确复矩也容许将质量全部移到任意高处。读到第十九个矩可固定各相位及其总权，而相差整数个周期 $2\pi/\log 2$ 的高度给出同一相位。[单钟论证与区间证书](https://github.com/the-omega-institute/trureturing-books/issues/3981#issuecomment-7262214746) 若同时在同一制备上读取一道固定窗心的平滑高度均值，四阶双钟可对支撑在十九点窗的参考谱给出线性误差界。 [固定窗的稳定界](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 
   加入随高度变化的读数后，可以分别问窗口内共有多少质量、其中一枚零点至少占多少。若制备允许重新分配全谱正权，完整的固定带宽扫描加上任意预定的有限组复矩也可精确同读，而十九点窗的总质量不同。有限支撑参考则可由精确全扫描辨识。在允许高斯因子的配对整函数类中，另可移动零点并保持两处振幅和导数及核矩阵不变。[附录 H.2 的零点质量与核读数](appendix-a-transfer-spectrum.md#sec-ou-appa-finite-spectral-readings)
 

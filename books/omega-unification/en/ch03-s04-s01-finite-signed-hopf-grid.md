@@ -79,3 +79,65 @@ At exactly one alignment, choose axes so the base rotates about the first axis b
 With one endpoint fixed at a signed permutation, move it to $I$. Nearby, $\|I-S\|_F^2=2\sum_i(1-S_{ii})\le6h$, and a coordinate-plane rotation attains square-root order. At a permutation the fixed-endpoint exponent is therefore $1/2$, while two moving endpoints have exponent $1/3$.
 
 Reading the oriented Hopf vectors of two orthogonal axes in a common calibrated frame gives the global linear bound $d_{\mathcal D}\le\sqrt2 E$ in their joint Euclidean error $E$. The finite gate argument is independent of the zero spectrum. Transfer to actual zeros uses the six-prime word encoding and its error bound for the conditional distribution, with [@thm-ou-ch03-imported-rh] supplying the critical-line input. Identifying the preparation orbit with spacetime equivalence of one- and two-orthogonal routes on minimal circular arcs requires a route-to-preparation map and a calibrated clock and readout.
+
+## Recovering a Cayley preparation from its Hopf coordinates {#ou-finite-signed-hopf-cayley-preparation}
+
+`MODEL` Suppose the proxy input $z=1/2+u+ih$ with $h>0$ can directly prepare the complex projective spinor $[z:z-1]$. Put $S_z=u^2+h^2+1/4$ and take the unit complex pair $(a,b)=(z,z-1)/\sqrt{2S_z}$. In the frozen spinor convention, the corresponding quaternion is $q=a-jb$, with $ij=k$. A common complex phase on the pair multiplies $q$ by that phase on the right and leaves $H_i(q)=qi\bar q$ invariant. [Frozen spinor and Hopf coordinates](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_bornProbability_spinor)
+
+`ARGUED` Report the coordinates of $H_i(q)$ in the order $(k,j,i)$. Since $\bar z(z-1)=S_z-1/2+ih$ and $|z|^2-|z-1|^2=2u$, the readout and its inverse are
+
+$$
+V(z)=\left(1-\frac{1}{2S_z},\frac{h}{S_z},\frac{u}{S_z}\right),\qquad
+(u,h)=\frac{(V_3,V_2)}{2(1-V_1)}.
+$$
+
+The Hopf inner-product identity makes the squared chord between two readings equal to $4(1-|\langle(a,b),(a',b')\rangle|^2)$. The Gram determinant of the unit pairs is the squared modulus of their determinant, and the determinant of the unnormalized columns $(z,z-1)$ and $(w,w-1)$ is $w-z$. Thus
+
+$$
+\lVert V(z)-V(w)\rVert=\frac{|z-w|}{\sqrt{S_z S_w}}.
+$$
+
+**Worst-case inversion error for the full state.** `ARGUED` On the height box $[-H,H]\times[H,2H]$ with $H\ge1$, put $P=5H^2+1/4$ and suppose the three-coordinate report $p$ is within Euclidean distance $e$ of the true state. The optimal estimate is the center of the smallest circle enclosing all compatible inputs. For $0\le e\le H/P$, the exact worst-case input error is
+
+$$
+R_H(e)=\frac{Pe}{\sqrt{1-4(P-H^2)e^2}+2He}
+      =Pe-2HPe^2+O_H(e^3).
+$$
+
+The compatible set is the height box intersected with a disk, a disk exterior, or a half-plane. Its enclosing radius is half its diameter. A pair whose report chord has length at most $2e$ can share the midpoint report. At input distances up to $2H$, the shortest chord comes from a horizontal pair on the top edge, with one point at an outer corner. At longer distances, the pair lies on opposite vertical sides, with the higher point at the top edge. With height difference $b$, its chord is $\sqrt{4H^2+b^2}/\sqrt{P(P-4Hb+b^2)}$, strictly increasing for $b\in[0,H]$. Solve for $b$ at chord length $2e$ to obtain risk $\sqrt{4H^2+b^2}/2$ until saturation. The full-box risk first reaches $\sqrt5H/2$ when opposite corners can share a report, at $e=\sqrt5H/[2\sqrt{(2H^2+1/4)P}]$. [Proof of the disk geometry, chord optimum, and saturation threshold](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7283139715)
+
+By [@thm-ou-ch03-imported-rh], actual nontrivial zeros project to $u=0$. Put $P_0=4H^2+1/4$. Before saturation, the same midpoint test gives continuous-height error $P_0e/(\sqrt{1-e^2}+4He)$, reaching the saturation value $H/2$ at $e=H/[2\sqrt{P_0(H^2+1/4)}]$. For actual zeros, take half the largest height difference among zero pairs that can share a report.
+
+On the height band $|u|\le H,\ H\le h\le2H$ with $H\ge1$, the ratio of chord to input distance is between $1/(5H^2+1/4)$ and $1/(H^2+1/4)$. The bounds are approached by coalescing inputs in the band at $(H,2H)$ and $(0,H)$, respectively. Use the [fixed-window score $R_Q$](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock) at $Q\ge4096$ with an independently prepared signed zero spectrum. Applying it to each coordinate preserves the quadratic order of the inverse gain. [Frozen Hopf inner-product identity](lean:D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf)
+
+**Optimal axes at the original scale.** With the original preparation ($\lambda=1$), put $P=5H^2+1/4$, $g=H/P$, and $E=\sqrt{1-g^2}$. Set $c_0=1-1/(2P)$ and $c_1=2H/P$. The plane normal $n_*=(c_0,c_1,0)/E$ bisects the two outer-corner states $V(\pm H,2H)$. Take the orthogonal measurement axes $(c_1,-c_0,0)/E$ and $(0,0,1)$. Relative to Euclidean input distance, the sharp global lower coefficient is $E/P$ for Euclidean report distance and $E/[P\sqrt{1+E^2}]$ for the maximum norm on separate readings. Tangent planes at the outer corners give upper bounds for every pair of axes. The normal component is positive throughout the box. Projecting the spherical chord attains the Euclidean bound, and using the difference of the squared normal components gives the maximum-norm bound. Input pairs approaching an outer corner attain both coefficients in the limit. [Sharp two-axis bounds and rational secant replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282805264)
+
+**Optimal two-coordinate readout on the height band.** `MODEL` Suppose the full preparation can accept the rescaled proxy $1/2+(z-1/2)/\lambda$ for one known $\lambda>0$ fixed across the band. With $\zeta=u+ih$ the prepared ray is $[\zeta+\lambda/2:\zeta-\lambda/2]$. Set $S=u^2+h^2+\lambda^2/4$. The coordinate and chord formulas above give
+
+$$
+\begin{aligned}
+n&=(1-\lambda^2/(2S))k+(\lambda h/S)j+(\lambda u/S)i,\\
+\|n-n'\|&=\frac{\lambda|\zeta-\zeta'|}{\sqrt{SS'}}.
+\end{aligned}
+$$
+
+`ARGUED` Over all scales and all fixed pairs of orthogonal unit readout axes, the largest infimum of the secant gains is $2/(5H)$, so the best inverse Lipschitz constant is $5H/2$. The choice $\lambda=2\sqrt{5}H$ attains it with the signed $i,k$ coordinates. To read these, compare the same $H_i$ vector by signed inner products with $H_i(1)=i$ and $H_i(g^2)=k$, where $g=(1+i+j+k)/2$ and native address $30$ sends the reference spinor $1$ to $g^2$.
+
+Let $P$ be the orthogonal projection onto the $i,k$ plane, $D=n-n'$ and $M=(n+n')/2$. Since $D\perp M$ and $\|M\|\le1$, resolving $j$ along and perpendicular to $M$ gives $\|PD\|\ge M_j\|D\|$. At the chosen scale, $h/S^2\ge1/(50H^3)$. At fixed $h$ the minimum is at $|u|=H$, where $h/(6H^2+h^2)^2$ can have only an interior maximum, with endpoint values $1/(49H^3)$ and $1/(50H^3)$. Thus $M_j\ge\lambda(S+S')/(100H^3)$. Using $S+S'\ge2\sqrt{SS'}$ and the chord formula gives $\|PD\|\ge2|\zeta-\zeta'|/(5H)$.
+
+For any readout plane let $e$ be its unit normal. The chord formula gives the local gain $\lambda/S$ in every tangent direction. Removing the $e$ component of a unit tangent vector loses at most $1-(e\cdot n)^2$ of its squared length, so the projection's minimum gain is $|e\cdot n|$. By taking interior limits at $(\pm H,2H)$ the infimum of the secant gains is therefore at most the smaller of the two local minimum gains. The Hopf vectors at these corners are $n_\pm=n_0\pm s i$, with $s=\lambda H/(5H^2+\lambda^2/4)\le1/\sqrt{5}$ and $n_0\perp i$. Hence the smaller gain satisfies
+
+$$
+\frac{s}{H}\min_{\pm}|e\cdot n_\pm|
+\le\frac{s\sqrt{1-s^2}}{H}\le\frac{2}{5H}.
+$$
+
+The first inequality uses $\min(|a+b|,|a-b|)=\big||a|-|b|\big|$ and $\|n_0\|=\sqrt{1-s^2}\ge s$. The second uses the increase of $s\sqrt{1-s^2}$ on this interval. Equality requires $s=1/\sqrt{5}$, hence $\lambda=2\sqrt{5}H$. Then $n_0=2j/\sqrt{5}$, so equality in the first inequality also requires $e=\pm j$. With the independently prepared signed zero spectrum and calibrated lag control above, applying $R_Q$ to each coordinate gives an inverse Lipschitz constant at most $5H/(2c)$ on the score image, where $c$ is the existing lower bound on the score's secant slopes.
+
+**Choosing the scale for separate coordinate errors (hand derivation).** With separate absolute error bounds on the two readings, measure their displacement in the maximum norm. At the Euclidean-optimal scale $\lambda=2\sqrt5 H$ and in the $i,k$ plane, every orthonormal basis has infimum secant gain below $73/(250H)$. At $\lambda=21H/5$, the axes $i$ and $(k-(3/50)j)/\sqrt{1+(3/50)^2}$ give a global gain of at least $59/(200H)$. The lower bound follows from the difference of squared normal components on the sphere and a rational interval cover. Across all scales and pairs of axes, the gain is at most $2/(3\sqrt5 H)$ by the local inverse estimates at the two outer corners. [Secant bounds, exact replay, and the all-scale upper bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7284175823)
+
+For actual nontrivial zeros, [@thm-ou-ch03-imported-rh] gives $u=0$. The third coordinate then vanishes, while $V_1+iV_2=(z-1)/z$ retains height. For $h\ge1/2$, insert the recovered height into the original [right-corner calibration](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock). Its half-angle parameter is $V_2/(1+V_1)=1/(2h)$ with $V$ at $\lambda=1$. Its square equals $\tan\theta$ for the relative spinor phase $\theta$, which is read as $(\cos 2\theta,\sin 2\theta)$. The full Cayley preparation adds an input to the minimal-arc comparison of endpoints and scalar clocks. [Frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For a rational proxy height on $u=0$, put $c_z=(z-1)/z$ and take $a=(1+i)/2$ and $b=ac_z$. Since $|c_z|=1$, this gives a rational unit quaternion $q$ in the same projective state. Clear denominators in $(1+q_0,q_1,q_2,q_3)$ and apply the stereographic lift. The identity $\sum_{\ell=1}^3q_\ell^2=1-q_0^2$ with $q_0=1/2$ makes the lifted integer numerator divided by its positive radius equal to $q$, giving an exact `PythSpinor` representative. The rational proxy $(u,h)=(1/2,1)$ has unnormalized squared norm $3$. A rational unit representative would require a common multiplier whose inverse lies in $\mathbb Q(i)$ and has squared modulus $3$. Clearing denominators would give a primitive integer solution to $p^2+r^2=3s^2$, but reduction modulo $3$ forces all three integers to be divisible by $3$. [Frozen lift norm identity](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.lift_normSq)
+
+For any rational proxy, set $N=2S_z$. A rational unit representative exists exactly when $N$ has even valuation at every prime $p\equiv3\pmod4$, since the common multiplier $\mu\in\mathbb Q(i)$ must satisfy $|\mu|^2=1/N$. Liftable and nonliftable rational proxies are both dense. Stereographic projection gives dense rational unit quaternions, hence dense liftable proxies. For the nonliftable family, choose $z=(B_1+iB_2)/B_0$ with all three integers congruent to $1\bmod9$, which gives $v_3(N)=1$. [Norm criterion and density](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7282894624)

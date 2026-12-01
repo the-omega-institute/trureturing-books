@@ -803,3 +803,47 @@ To prove the bound, take distinct projective lifts and choose signs so that $q-q
 Otherwise the partition is into two triples. For the triple assigned to $u$, write each row as its projection to $u^\perp$ plus its component along $u$. In the exterior product of the three rows, terms involving two or three components parallel to $u$ vanish. The terms involving one such component have combined norm at most $3\sqrt\delta$. Taking the cofactor normal gives a vector whose component perpendicular to $u$ has norm at most $3\sqrt\delta$. The second normal satisfies the corresponding bound with $v$. Each normal has norm at most one. Since $u$ and $v$ are orthogonal, their normals have inner product bounded by $6\sqrt\delta$ in absolute value. This yields $P\le6\sqrt\delta$. The difference of the two traces factors as $4\langle h_j,q-q'\rangle\langle h_j,q+q'\rangle$ and $\|q+q'\|\ge\sqrt2$, proving the stated bound.
 
 For the six-reference design, exact replay gives $D=44268/390625$ and $P=9996/390625$. Its bound on trace separation exceeds $7.27\cdot10^{-5}d$. For the seven-reference and eight-reference designs the bounds exceed $1.64\cdot10^{-6}d$ and $4.68\cdot10^{-7}d$ on any six surviving references. These constants follow from rational arithmetic and suffice to convert a bound on good report error into an explicit reconstruction guarantee. If the relevant constant is $C$, any compatible lift lies within $2\eta/C$ of the true lift.
+
+## Finite-scale waist refinements
+
+See the [regular equal-time construction](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time) for the limiting waist geometry.
+
+### The optimal tilt shifts at finite Cayley scale {#ou-body-intrinsic-waist-optimal-tilt-shift}
+
+`ARGUED` Write $z=\gamma^{-2}$ and maximize the exact normal transverse readout at fixed $z$ in the angular-middle intrinsic equal-time family. The maximizing tilt has
+$$
+\begin{aligned}
+c(z)&=c_*+u_c z+O(z^2),& 0.0107754515&<u_c<0.0107754520,\\
+s(z)&=s_*+u_s z+O(z^2),& -0.0179171483&<u_s<-0.0179171479 .
+\end{aligned}
+$$
+Thus the longer outer normal leg grows relative to the shorter one, and the angular tilt decreases.
+
+Near the limiting maximizer let $F(c,s)$ denote the leading coefficient on the tangent length cap, and $B(c,s)$ the normal readout's quartic loss on the corresponding finite-scale cap. The longer one-join branch has the same order throughout this neighborhood, so the formulas for the cubic length gap, the retreat and the quartic loss all extend smoothly in $c,s$. The scaled exact readout is $F(c,s)-z B(c,s)+O(z^2)$ there. The first derivative of its stationarity equation in $z$ gives
+$$
+\begin{pmatrix}u_c\\u_s\end{pmatrix}
+=\bigl[\nabla^2 F(c_*,s_*)\bigr]^{-1}\nabla B(c_*,s_*).
+$$
+The replay evaluates the right side by interval differentiation and the two-dimensional inverse formula. The Hessian is negative definite, so the adjustment increases the optimized readout relative to keeping the limiting tilt fixed. The contribution from this adjustment first appears at order $z^3$, with coefficient $-\nabla B^{\mathsf T}(\nabla^2 F)^{-1}\nabla B/2>0$. The replay bounds the positive coefficient in $(0.0000235,0.0000237)$. This contribution is defined relative to the fixed-tilt readout at the same finite-scale cap.
+
+### Gate resolution for the fourth-order transport comparison {#ou-body-intrinsic-waist-quartic-gates}
+
+`ARGUED` Register the four loops for the actual and normal-sphere comparison in the tangent space at the waist normal $i$. For each instrument first carry the frame into the indicated measurement basis, and then use the same two coordinate directions in that register. Choose signs so the calibrated separation is positive. The difference of actual and normal separation is $\Delta B\gamma^{-4}+O(\gamma^{-6})$, with $\Delta B=B_*-B_{\mathrm{body}}>0$. This comparison uses only tangent rotations at a common normal. [One rational connector and exact waist stabilizers](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+If a compiled loop differs from its target by at most $\delta$ in operator norm, its antisymmetric coordinate readout differs by at most $\delta$. The total error for the four-loop subtraction is at most $4\delta$. Thus taking $\delta\le10^{-4}\gamma^{-4}$ preserves the sign of the fourth-order comparison for large $\gamma$. The waist stabilizer construction compiles each target rotation using the normalized factor pair $(ib\bar i,b)$ for a target unit quaternion $b$. Replacing $b$ by an approximant within $\varepsilon$ changes the action by at most $2\varepsilon$, since both factors are unit quaternions and the left factor is obtained by isometric conjugation. The one-sided generating set consists of the Hurwitz units and the coordinate-axis copies of $g^2$ and their inverses. Each generator has constant implementation cost by the pure-factor identities.
+
+The one-sided generating set is finite, inverse-closed, algebraic and dense in $SU(2)$. Bourgain–Gamburd therefore gives an $L^2$ spectral gap for its lazy averaging operator $T$ on Haar probability. Write $\rho<1$ for the norm on functions of mean zero. For a target $b$, let $E$ and $F$ be the bi-invariant balls of radius $\varepsilon/2$ about the identity and $b$. Their common measure satisfies $\mu\asymp\varepsilon^3$. Then
+$$
+\langle \mathbf 1_F,T^N\mathbf 1_E\rangle
+\ge\mu^2-\rho^N\mu(1-\mu)>0
+$$
+for $N=O(\log(1/\varepsilon))$. Some word of length at most $N$ takes a point of $E$ into $F$. Its distance from $b$ is less than $\varepsilon$ by the bi-invariant triangle inequality. Choosing $\varepsilon$ to be a sufficiently small constant times $\gamma^{-4}$ gives logarithmic bilateral word length with exact waist registration, and a polynomial bound on the product of step denominators. Multiplying a rational probe's integer lift by that product makes every prescribed prefix integral. [Bourgain–Gamburd spectral gap theorem](https://arxiv.org/abs/1108.6264)
+
+For a lower bound on this prescribed compilation, let $n$ and $m$ be the respective maxima of native and connector letter counts among the four words. Every matrix entry in the waist register has denominator dividing $D=4^n25^m$. Their nonzero antisymmetric scalar difference must then have magnitude at least $1/(2D)$. Any compilation guaranteeing a relative error of at most one half on the true fourth-order difference therefore satisfies
+$$
+4^n25^m=\Omega(\gamma^4),\qquad
+\sum_{j=1}^4 \text{length}(W_j)\ge\frac{4\log\gamma}{\log25}+O(1).
+$$
+If the frame is also implemented by a common rational word with denominator bound $D_f$, the same proof uses $D_f^2D$, since the frame acts on both sides of each measured matrix. The native alphabet alone has a finite normalized action. A sequence of its loop rotations converging to the identity must eventually equal the identity, so it cannot approximate these shrinking nonzero holonomies through quartic accuracy.
+
+The required register size has an analogous bound. Use the two fixed coordinate probes with one common integer amplitude $H$. Each exact integer output coordinate is divided by $H$ in its normalized report. The antisymmetric difference of four such reports therefore lies in $(2H)^{-1}\mathbb Z$. Relative accuracy on the nonzero fourth-order signal requires $H=\Omega(\gamma^4)$, so the squared integer norm is $\Omega(\gamma^8)$. A common multiple of the four word denominator products makes both coordinate probes integral at every prescribed prefix and gives a polynomial upper bound in $\gamma$.

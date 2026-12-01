@@ -352,47 +352,62 @@ $$
 $$
 对极限长度上限上的纯腿系数微分，导数符号由该多项式给出。如腰部经向中腿情形，其导数严格为负，在零和一两端的函数值异号。锐首项值是在 $s=s_e$ 和 $m=(1-s_e)^2$ 处的系数，可由严格设计逼近。系数沿 $e$ 严格增大，而 $R_{\mathrm{eff}}=h-1/(2\cos\lambda_0)$ 随 $|\lambda_0|$ 增大而减小，故锐值随绝对纬度严格降低。非零纬度趋近零时，极限为腰部经向中腿值 $(0.00209484,0.00209486)$ 内的数。零纬度使倾斜支可行，较大值落在 $(0.02032509493820270,0.02032509493820285)$。这些都是趋于正则点的路线族极限。
 
-### 有限 Cayley 尺度使最优倾角位移 {#ou-body-intrinsic-waist-optimal-tilt-shift}
-
-`ARGUED` 记 $z=\gamma^{-2}$，在固定 $z$ 的角向中腿内在等时构造族中最大化精确法向横向读数。最优倾角满足
-$$
-\begin{aligned}
-c(z)&=c_*+u_c z+O(z^2),& 0.0107754515&<u_c<0.0107754520,\\
-s(z)&=s_*+u_s z+O(z^2),& -0.0179171483&<u_s<-0.0179171479 .
-\end{aligned}
-$$
-因此较长外腿的法向长度相对于较短外腿增大，角向倾角减小。
-
-在极限最大点附近，记 $F(c,s)$ 为切空间长度上限上的首项系数，$B(c,s)$ 为对应有限尺度上限上的法向读数四次损失。较长的一次接合分支在此邻域保持同一次序，故三次长度差、回退量和四次损失的公式都光滑延拓到 $c,s$。除去尺度的精确读数是 $F(c,s)-z B(c,s)+O(z^2)$。对其驻点方程沿 $z$ 求一阶导数，得到
-$$
-\begin{pmatrix}u_c\\u_s\end{pmatrix}
-=\bigl[\nabla^2 F(c_*,s_*)\bigr]^{-1}\nabla B(c_*,s_*).
-$$
-重放以区间微分和二维求逆公式求右侧。Hessian 为负定，故调整使最优读数高于固定极限倾角时的读数。调整的贡献首次出现在 $z^3$ 阶，系数是 $-\nabla B^{\mathsf T}(\nabla^2 F)^{-1}\nabla B/2>0$。重放将此正系数界定在 $(0.0000235,0.0000237)$。这一贡献相对于同一有限尺度上限上的固定倾角读数定义。
-
-### 四阶输运比较的门分辨率 {#ou-body-intrinsic-waist-quartic-gates}
-
-`ARGUED` 将实际与法向球面比较的四条闭路配准到腰部法向 $i$ 的切空间。对每个仪器先把标架带到指定测量基底，然后在登记中用同两条坐标方向。选定标记使标定分离为正。实际分离与法向分离之差为 $\Delta B\gamma^{-4}+O(\gamma^{-6})$，其中 $\Delta B=B_*-B_{\mathrm{body}}>0$。这项比较只用同一法向上的切空间转动。[一个有理连接门与精确腰部稳定子](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
-
-若编译后的闭路与目标的算子范数差至多为 $\delta$，其反对称坐标读数之差至多为 $\delta$。四条闭路相减的总误差至多为 $4\delta$。因此取 $\delta\le10^{-4}\gamma^{-4}$，对大的 $\gamma$ 可以保留四阶比较的符号。腰部稳定子构造用归一化双侧因子 $(ib\bar i,b)$ 编译每个目标单位四元数 $b$。把 $b$ 换成误差至多为 $\varepsilon$ 的近似后，作用的改变量至多为 $2\varepsilon$，因为两个因子均为单位四元数，而左因子由等距共轭给出。单侧生成集由 Hurwitz 单位、沿坐标轴的 $g^2$ 及其逆组成。按纯因子恒等式，每个生成元的实现开销为常数。
-
-单侧生成集有限、逆封闭、元素代数，且在 $SU(2)$ 中稠密。Bourgain–Gamburd 定理给出惰性平均算子 $T$ 在 Haar 概率上的 $L^2$ 谱隙。记零均值函数空间上的范数为 $\rho<1$。给定目标 $b$，取以恒等元和 $b$ 为心、半径 $\varepsilon/2$ 的双不变球 $E$ 和 $F$。共同测度为 $\mu\asymp\varepsilon^3$。于是
-$$
-\langle \mathbf 1_F,T^N\mathbf 1_E\rangle
-\ge\mu^2-\rho^N\mu(1-\mu)>0
-$$
-可取 $N=O(\log(1/\varepsilon))$。存在长度至多 $N$ 的门串，将 $E$ 中一点送入 $F$。由双不变三角不等式，此串到 $b$ 的距离小于 $\varepsilon$。取 $\varepsilon$ 为充分小的常数乘 $\gamma^{-4}$，便得到精确登记腰部法向的对数字长，以及逐步分母乘积的多项式界。将有理探针的整数提升乘以该乘积，便使每个指定前缀保持整数。[Bourgain–Gamburd 谱隙定理](https://arxiv.org/abs/1108.6264)
-
-再看指定门串编译的下界。设 $n$ 和 $m$ 分别是四条串中原生门数与连接门数的最大值。腰部登记的各矩阵元的分母均整除 $D=4^n25^m$。非零反对称标量差的绝对值至少为 $1/(2D)$。因而，若保证真实四阶差的相对误差不超过一半，则
-$$
-4^n25^m=\Omega(\gamma^4),\qquad
-\sum_{j=1}^4 \text{length}(W_j)\ge\frac{4\log\gamma}{\log25}+O(1).
-$$
-若标架也由同一个分母界为 $D_f$ 的有理串实现，同一证明采用 $D_f^2D$，因为标架作用于测量矩阵的两侧。原生字母表的归一化作用有限。其闭路转动若组成趋向恒等的序列，最终只能取恒等，故无法达到这些收缩非零输运的四阶近似精度。
-
-寄存器大小也有对应下界。两个固定坐标探针使用同一个整数幅度 $H$。归一化读数将每个精确整数输出坐标除以 $H$，故四组读数的反对称差落在 $(2H)^{-1}\mathbb Z$。相对精确地解析非零四阶信号需要 $H=\Omega(\gamma^4)$，故整数范数平方为 $\Omega(\gamma^8)$。取四个门串分母乘积的公倍数，可使两坐标探针在每个指定前缀保持整数，并得到关于 $\gamma$ 的多项式上界。
+[有限尺度倾角位移](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-waist-optimal-tilt-shift)和[四阶门读数比较](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-waist-quartic-gates)见 G.12.1。
 
 尖点构造、输运界与等时折点的反演见 [G.12.1 尖点的等时折点与联合读数](appendix-a-tip-joint-clock-and-transport.md)。
+
+## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
+
+[实际直角接合与端点法线钟](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+`ARGUED` 一个固定起点的法线钟给出末态在一个方向上的投影。要恢复完整法线，在反射腰取参考法线 $e_0=i$，用 $e_1=1,e_2=j,e_3=k$ 排列切向标架。取四个满足 $\epsilon_1\epsilon_2\epsilon_3=1$ 的符号三元组，定向原生赫维茨锚点 $a_\epsilon=(e_0+\sum_{j=1}^3\epsilon_j e_j)/2$。每个锚在正则带内。任两组三爻恰差两位，所以四锚成正交单位基。在共同正域 $q_i=a_i\cdot N>0$ 上，四个端点法线钟 $\tau_i=-\log q_i$ 恢复 $N=\sum_i e^{-\tau_i}a_i$。给两末态分别做这一读出，便得到法线内积 $\sum_i e^{-\tau_i-\tau_i'}$。对锚点和末态施加同一个原生双侧旋转，内积读数保持。省掉一锚后，翻转其坐标符号保留其余三个读数，且能选取正则带内的一对不同末态 $e_0$ 与 $e_0-a_k$，其中 $a_k$ 是省掉的锚。若预先知道缺项的符号，三个读数与单位范数已可确定该缺项。
+
+将带误差的钟值 $s_i$ 解码为 $\widehat N(s)=\sum_i a_i e^{-s_i}/\sqrt{\sum_i e^{-2s_i}}$，即可消去共同的加性钟差。记 $p_i=e^{-2s_i}/\sum_j e^{-2s_j}$，则扰动 $w$ 所致的弦距变化率平方等于 $w_i$ 在权重 $p_i$ 下的方差。方差至多是极差平方的四分之一，而极差至多是 $\sqrt2\|w\|_2$，故
+$$
+\|\widehat N(s)-\widehat N(s')\|_2\le \|s-s'\|_2/\sqrt2 .
+$$
+当两锚的权重趋于 $1/2,1/2$、其余趋于零，并取扰动方向 $(1,-1,0,0)/\sqrt2$，导数达到该常数的极限。参考腰点四钟平衡时，零和扰动的弦距变化率恰为 $\|w\|_2/2$。对于锚内积均至少为 $\eta>0$ 的两末态，反向误差界为 $\|\tau-\tau'\|_2\le\|N-N'\|_2/\eta$。单钟的斜率绝对值为 $1/q_i$，所以读出方向在正域边界处发散。
+
+`MODEL` 用[已冻结的经典黎曼猜想](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)把非平凡零点写作 $1/2+i\gamma$，取已标定的 $\gamma>0$ 并读 $z_i=e^{i\gamma\tau_i}$。若每对候选钟值均有已知的共同区间，长度至多 $\pi/\gamma$，则 $\|N-N'\|_2\le\pi\|z-z'\|_2/(2\sqrt2\,\gamma)$。若只读 $y_i=\cos(\gamma\tau_i)$，在各区间满足 $|\sin(\gamma\tau)|\ge\sigma>0$ 时，误差界为 $\|N-N'\|_2\le\|y-y'\|_2/(\sqrt2\,\gamma\sigma)$。若 $\gamma\log2\in\pi\mathbb Z$，交换 $q_1=e^t/2$ 与 $q_2=e^{-t}/2$，其余两坐标共同补足单位范数，可得到参考点附近任意接近而四项余弦完全相同的一对末态。[四锚重建、精确误差界与相位推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322001732)
+
+`MODEL` 若单锚读出用到整个正零点谱，可先减去参考钟 $\log2$，取 $u=\tau-\log2$。沿用第一 Li 权重 $w_\gamma=m_\gamma/[W(\gamma^2+1/4)]$，其中 $m_\gamma$ 为重数，$W=1+\gamma_{\rm E}/2-\log(4\pi)/2$ 为归一化常数。仪器读有符号正弦 $S(u)=\sum_{\gamma>0}w_\gamma\sin(\gamma u)$。当四项 $|u_i|\le1/H$ 时，有限标定保留 $\gamma\le H$ 的原权重。设 $S_H$ 为保留项的和，在标定曲线上补入光滑零点计数密度给出的尾积分
+$$
+F_H(u)=S_H(u)+\frac1{2\pi W}\int_H^\infty\frac{\sin(tu)}{t^2}\log\frac{t}{2\pi}\,dt .
+$$
+
+`ARGUED` 对黎曼–冯·曼戈尔特计数的 $O(\log t)$ 余项分部积分，得全窗的标定误差 $R_H=\sup_{|u|\le1/H}|S(u)-F_H(u)|=O(\log H/H^2)$。有限和的斜率至少为 $\cos(1)\sum_{\gamma\le H}w_\gamma\gamma$，量级为 $\log^2H$。将尾积分的导数在无量纲相位 $1$ 处分段。低相位段给非负贡献，高相位段由分部积分控制，得到整个窗的增量斜率下界 $m_H\ge c\log^2H$，其中常数 $c>0$，且 $H$ 充分大。把读数投影到标定曲线的值域，再逐项反求钟值。四锚法线弦距误差至多为 $(\|e\|_2+2R_H)/(\sqrt2\,m_H)$，其中 $e$ 为四项测量误差。无测量噪声时，补尾后的系统误差上界为 $O(1/(H^2\log H))$。 例如取 $H=65536$，可仅凭显式计数界证得 $Wm_H>0.18$ 和 $WR_H<9.5\cdot10^{-9}$，所以此模型的无噪声弦距误差小于 $8\cdot10^{-8}$。 [高度 65536 的有理证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322859624)
+
+`ARGUED` 若四项非线性读数共享未知的加性零偏，可在反求每个钟之前一并求出这个偏移。设连续标定 $F$ 在钟窗内的增量斜率至少为 $m>0$，并在两端以斜率 $m$ 线性延拓。对读数 $y$，求 $\sum_i\exp[-2F^{-1}(y_i-\beta)]=4$ 的唯一实根 $\beta$，再取 $q_i=\exp[-F^{-1}(y_i-\beta)]/2$。方程左侧随 $\beta$ 从零严格递增到无穷。四项同加一个偏移时，根平移同一数值，重建的法线保持。
+
+比较两组读数，令 $d_i=y'_i-y_i$、$r=(\max_i d_i-\min_i d_i)/m$。单位范数保证各钟差的最大值非负、最小值非正。把标定斜率下界用于这两个分量，得到钟差的极差至多为 $r$。若两组锚坐标之比介于 $A$ 与 $B$，则 $B/A\le e^r$，单位范数与 $(q'_i/q_i-A)(q'_i/q_i-B)\le0$ 给出
+$$
+N\cdot N'\ge\operatorname{sech}(r/2),\qquad
+\|N-N'\|_2\le\sqrt{2(1-\operatorname{sech}(r/2))}\le r/2 .
+$$
+在线性标定下，反射腰上的两组四锚坐标分别与 $(v,v,1,1)$ 和 $(1,1,v,v)$ 成比例，其中 $v=e^{r/2}$，每组相等坐标所对应的两个锚取相反的子午首坐标。此时第一个弦距上界取等。对补尾标定，$r$ 至多为四项测量误差的极差加 $2R_H$，再除以 $m_H$。在 $H=65536$ 时，若四项测量误差为同一个常数，则弦距误差小于 $5.3\cdot10^{-8}$。[共同偏移反演与锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7323787381)
+
+`MODEL / ARGUED` 若已知末态在反射腰，可以在有效线性标定 $y_i=a u_i+b$ 下同时检查共同正增益 $a$ 与零偏 $b$。前文四枚锚的首个子午法线坐标均为 $\pm1/2$，两正两负。将四项依此分为两组，腰部条件 $N\cdot1=0$ 就是两组的锚坐标和相等。令 $\lambda=1/a$，单位范数使 $q_i=e^{-\lambda y_i}/Z$，其中 $Z=(\sum_j e^{-2\lambda y_j})^{1/2}$。把原读数写为 $p\pm r$ 和 $s\pm t$，其中 $r,t\ge0$。腰部条件化成一维方程
+$$
+p-s=\frac{\log\cosh(\lambda r)-\log\cosh(\lambda t)}{\lambda}
+=\int_t^r\tanh(\lambda v)\,dv .
+$$
+若 $r\ne t$，右侧严格在零与 $r-t$ 之间单调变化，故恰在 $p-s$ 严格介于这两个极限时有唯一正增益。若 $r=t$ 且 $p=s$，每个正增益都相容，四项全相同则法线仍固定在平衡点。其余情形无相容解。给定增益后 $b=a\log(2/Z)$。例如两组读数为 $(0,-\log4)$ 与 $(-\log2,-\log3)$，唯一增益为一，对应齐次锚坐标 $(1,4,2,3)$。
+
+给定 $r\ne t$ 的参照数据，比较另一组相容读数。若两个反增益都至多为 $\Lambda$，则其差的绝对值至多为四项读数误差的极差除以 $\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))$。分母来自对上式积分求导。两组的对数指数和各自的变化都夹在组内误差的最小值与最大值之间，因此共同偏移不进入此界。[增益可辨识性、退化情形与法线误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324357184)
+
+`ARGUED` 若真法线稍离反射腰，令 $P_\pm$ 为两组锚坐标和、$P=P_++P_-$、$h=(P_+-P_-)/2=N\cdot1$。对真反增益 $\lambda$，记前式的积分为 $\Psi_y(\lambda)$、左侧为 $D=p-s$。指数和的比值给出精确失配
+$$
+D-\Psi_y(\lambda)=-\frac{2}{\lambda}\operatorname{artanh}(2h/P).
+$$
+无测量噪声、$r\ne t$ 且腰部估计存在时，反增益偏差的符号是 $-\operatorname{sgn}(h)\operatorname{sgn}(r-t)$。单位范数给 $P\ge\sqrt{2-4h^2}$，故当 $|h|<1/2$ 时可用这一下界代替 $P$ 来估计失配的绝对值。只用 $h$ 的界在正锚域的闭包上可取等。
+
+若测量还含四项误差 $e$，令 $E=\operatorname{osc}e+(2/\lambda)\operatorname{artanh}(2|h|/P)$，其中 $\operatorname{osc}e=\max_i e_i-\min_i e_i$。在 $0<\ell<\lambda<\Lambda$ 的标定区间，以上一段的斜率下界 $\kappa=\tfrac12|r^2-t^2|\operatorname{sech}^2(\Lambda\max(r,t))>0$ 计，若 $E<\kappa\min(\lambda-\ell,\Lambda-\lambda)$，则按腰部估计有唯一根，且 $|\widehat\lambda-\lambda|\le E/\kappa$。退化附近可以有 $h\to0$ 而估计误差固定。令 $r\downarrow t$，用两个不同的固定反增益分别生成真归一化法线和腰部方程。两组和之比趋于一，两个反增益仍相差固定值。[离腰失配、噪声界与退化算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7324748842)
+
+`ARGUED` 全谱第一 Li 正弦读数在真末态位于反射腰时也可能不满足线性腰部方程。令 $0<d\ll1$，取 $a_d=\sqrt{1-2d^2}/2$，两组锚坐标分别为 $(a_d+d,a_d-d)$ 和 $(a_d,a_d)$。这四项的平方和为一，两组和相等。相应钟值为 $u_\pm=\pm2d+3d^2+O(d^3)$ 及 $u_0=d^2+O(d^4)$。
+
+固定前述截止高度 $H$，记 $C=1/(4\pi W)$。从光滑尾积分得 $F_H'(u)=C\log^2(1/u)+O_H(\log(1/u))$。全谱 $S$ 与 $F_H$ 的差在 $u=0$ 附近为 $O_H(u)$。在 $u$ 约为 $2d$、步长 $\delta=O(d^2)$ 的短增量上，对计数余项分部积分又给出两者增量之差 $O_H(d^2+d^3\log^2(1/d))$。结合奇性，两种标定的首组均值都以 $3C d^2\log^2(1/d)$ 为首项，第二组均值都以 $4C d^2\log^2(1/d)$ 为首项。因此充分小的 $d>0$ 给 $p-s<0$，而两组半宽满足 $r>t=0$。线性腰部方程此时没有正增益解。[全谱与光滑补尾的短增量推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325156568)
+
+用直接截断的 $S_H$ 反求时，钟值 $x/H$ 的主偏差是 $2J(x)/(H\log H)$，其中 $J(x)=\int_1^\infty\sin(xv)v^{-2}\,dv$，$|x|<1$。取四锚坐标与 $(e^{s/H},e^{-s/H},1,1)$ 成比例，$s>0$ 固定且充分小。两项相反的钟差使法线弦距误差达到 $1/(H\log H)$ 阶。这里使用冻结的经典黎曼猜想识别第一 Li 分母 $\rho(1-\rho)=\gamma^2+1/4$，尾积分使用正零点计数的显式界。[计数余量、统一逆界与达到截断误差阶的算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7322504963)
 
 ## 有理法线输运与实际累积几何扩散时钟 {#ou-actual-normal-frame-diffusion}
 
