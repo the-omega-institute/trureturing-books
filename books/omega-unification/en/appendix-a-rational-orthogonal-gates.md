@@ -170,13 +170,39 @@ $$
 p(\lambda|\Delta|)=\frac12\mathbb E\frac{\Gamma^2\lambda^2\Delta^2}{1+\Gamma^2\lambda^2\Delta^2}.
 $$
 
-It vanishes at the orthogonal join and strictly increases with $|\Delta|$. Thus the exact worst nonzero-defect probability on the integer carrier is bounded below by $p(\lambda\delta_N)$, attained by the given native families at their norms. Let $A_P=\sum_j p_j a/Z_a(u_j)$ be the coefficient of the signed Poisson weight. The full signed zero law gives $p(s)\sim(A_P/4)s\log(1/s)$ as $s\downarrow0$. Indeed, the cosine deficit is asymptotic to $(A_P/2)r\log(1/r)$ at $r\downarrow0$. Integrate it against the exponential density at $r=sE$, using $\int_0^\infty ye^{-y}dy=1$ and splitting at $y=s^{-1/2}$ to discard the exponentially small tail. Since $\delta_N\sim N^{-2}$, the sharp probability scale under classical RH is
+It vanishes at the orthogonal join and strictly increases with $|\Delta|$. Thus the exact worst nonzero-defect probability on the integer carrier is bounded below by $p(\lambda\delta_N)$, attained by the given native families at their norms. Let $A_P=\sum_j p_j a/Z_a(u_j)$ be the coefficient of the signed Poisson weight. The full signed zero law gives $p(s)\sim(A_P/4)s\log(1/s)$ as $s\downarrow0$. Indeed, the cosine deficit is asymptotic to $(A_P/2)r\log(1/r)$ at $r\downarrow0$. Integrate it against the exponential density at $r=sE$, using $\int_0^\infty ye^{-y}dy=1$ and splitting at $y=s^{-1/2}$ to discard the exponentially small tail. Since $\delta_N\sim N^{-2}$, applying the classical critical-line theorem [@thm-ou-ch03-imported-rh] to the zero law above gives the sharp probability scale
 
 $$
 p(\lambda\delta_N)\sim\frac{A_P\lambda\log N}{2N^2}.
 $$
 
 With independent repetitions, $m\ge\log(1/\varepsilon)/p(\lambda\delta_N)$ yields missed-detection probability at most $\varepsilon$ for any nonorthogonal join in this model. The ideal orthogonal join always produces zero. The integer geometric gap itself is independent of the distribution of zero labels.
+
+**Approximating a half-step on an integral orbit.** `ARGUED` For a native word that passes the mod-$4$ test at every step, its integer initial and final states $X,Y$ have the same squared norm $N$. Each gate has two unit factors after normalization, and [quaternion squared norms multiply](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul). Writing $D=X\cdot Y$ gives
+
+$$
+\left|\kappa(X,Y)-\frac12\right|=\frac{|2D^2-N^2|}{2N^2}\ \ge\ \frac1{2N^2}.
+$$
+
+The numerator is a nonzero integer since $N>0$ and $\sqrt2$ is irrational. This bound holds for every word length from a fixed integer seed.
+
+The lower bound is attained for infinitely many squared norms. Reuse the word $(1,26)$ above, which acts by $(w,x,y,z)\mapsto(x,w,z,y)$ and preserves the integer lattice at each step. For positive integers $p,q$ satisfying $p^2-2q^2=1$, let $X=(p,q,q,0)$. Then $Y=(q,p,0,q)$, $N=p^2+2q^2$ and $D=2pq$. The identity
+
+$$
+N^2-2D^2=(p^2-2q^2)^2=1
+$$
+
+gives error exactly $1/(2N^2)$. Starting at $(p,q)=(3,2)$, the update $(p,q)\mapsto(3p+4q,2p+3q)$ preserves the Pell equation and primitivity while $N$ grows without bound. Each seed uses the same two instructions.
+
+A two-coordinate seed $X=a+bj$ gives a word with integral prefixes that approaches a half-step. Use the two gates with matching left and right trigrams $(+,-,-)$ and $(+,-,+)$, in that order, with addresses $14,910$. Direct quaternion multiplication gives $a+bj\mapsto a+bk\mapsto a-bj$. Both mod-$4$ tests pass. Here $N=a^2+b^2$ and $D=a^2-b^2$. The gap numerator factors as $|(D-2ab)(D+2ab)|$. Both factors are nonzero integers, and the larger absolute value is $|D|+2|ab|\ge N$, so the error in this seed family is at least $1/(2N)$.
+
+Starting at $(a,b)=(2,1)$, iterate $(a,b)\mapsto(2a+b,a)$. Coprimality is preserved, and $D-2ab$ changes sign while its absolute value stays one. Since $D^2+4a^2b^2=N^2$,
+
+$$
+N\left|\kappa(X,Y)-\frac12\right|\ \longrightarrow\ \frac1{\sqrt2}.
+$$
+
+On any sequence in this seed family with $\kappa\to1/2$, both $|D|/N$ and $2|ab|/N$ tend to $1/\sqrt2$. The smaller factor has absolute value at least one, so the limiting constant is optimal. The optimal $N^{-1}$ order is for this fixed word and two-coordinate family. At the intermediate state the two segment fidelities are both $a^4/N^2$, while the cosine of the angle between the two tangents at the join is $-b^2/(2a^2+b^2)$. The two-segment path thus has its own geometric readings as the endpoint comparison approaches a half-step.
 
 ## Coincidence at one initial state {#sec-ou-gate-coincidences}
 

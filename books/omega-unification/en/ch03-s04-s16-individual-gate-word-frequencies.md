@@ -301,6 +301,37 @@ $$
 $$
 the bit cut is optimal. This condition holds in an open neighborhood of an odd-quarter displacement, where $\rho_*=1$ at the center and the other five probabilities remain generic by unique factorization. There the gap between the two-label accuracy and the coupling bound is $2|\delta|(1-L)$.
 
+### Optimal Two-Label Encoding of the Forward Word {#ou-poisson-word-forward-two-label-spectrum}
+
+`ARGUED` Keep equal sign priors and a reflection-invariant phase law. The decoder observes the source word $U$ and shifted word $v$. The encoder sees only $V_+$. Take a deterministic label $f(V_+)\in\{-1,1\}$. Given $U=u$, reflection gives $V_+$ and $V_-$ the same marginal law. A report with word $v$ and label $f(v)$ has the full marginal mass of $v$ under the positive sign and at most that mass under the negative sign. A mismatch rules out the positive sign. Deciding positive on a match and negative otherwise is therefore Bayes optimal, with success $(1+\Pr[f(V_+)\ne f(V_-)])/2$. Let $C_u(f)$ be the weight in $G_u$ cut by $f$, counting both orientations. One encoding serves every source word. Averaging edge weights over $U$ before maximizing gives $P_{\rm word}=(1+\max_f\mathbb E[C_U(f)])/2$. [Conditional cuts for a source-phase reference](#ou-poisson-word-height-reference-two-label-cut)
+
+At depth one under the six independent Haar phases, put $Z=V_+\oplus V_-$. A half-turn in any coordinate almost surely flips both endpoint bits and preserves $Z$, so conditional on $Z$ the forward word $V_+$ is uniform on all $64$ words. The symmetric difference of two semicircles displaced by $2\lambda_p s$ gives the mismatch probability. The bits $Z_p$ are independent, with
+
+$$
+\rho_p=\Pr[Z_p=1]=4\operatorname{dist}(\lambda_p s,\tfrac12\mathbb Z),
+\qquad \lambda_p=\frac{\log p}{2\pi}.
+$$
+
+Set $a_p=1-2\rho_p$, $\alpha_S=\prod_{p\in S}a_p$, $\alpha_\varnothing=1$ and $m=\min_S\alpha_S$. The Walsh character $\chi_S(v)=(-1)^{\sum_{p\in S}v_p}$ has $\mathbb E[\chi_S(Z)]=\alpha_S$. Take coefficients $\widehat f(S)=\mathbb E[f(V_+)\chi_S(V_+)]$ under the uniform word law. Since $V_-=V_+\oplus Z$, orthogonality gives
+
+$$
+\mathbb E[f(V_+)f(V_-)]=\sum_S\alpha_S\widehat f(S)^2,
+\qquad P_{\rm word}=\frac{3-m}{4}.
+$$
+
+By Parseval the squared coefficients sum to one, and each character attaining $m$ is optimal. The deterministic optimizers are exactly the $\pm1$-valued functions with Walsh support in $\{S:\alpha_S=m\}$. If all factors are positive, a minimizing set $S$ contains every coordinate with $a_p<1$ and any choice of those with $a_p=1$. If all factors are nonnegative and some vanish, the minimizers are the sets containing a zero factor. If any factor is negative, $m=\min_p a_p$ since every negative product contains a negative factor and all other factors have absolute value at most one. In particular, when $\rho_p=1$ that bit alone gives perfect discrimination.
+
+The encoder keeps its independent random seed private. Sampling a label independently at each word expresses the channel as a mixture of deterministic tables. Maximizing over decoders makes Bayes accuracy convex in the channel, so every positive-weight table of an optimal mixture is optimal. If any $\rho_p>0$, then $m<1$ and each optimal table has zero constant coefficient, so its two labels occur equally often. A row allowing both labels produces two positive-weight tables differing only there. They cannot both be balanced. Thus every optimal channel is deterministic on the whole alphabet. At $s>0$, having all $\lambda_p s\in\tfrac12\mathbb Z$ would give a rational ratio of logarithms of distinct primes, contrary to unique factorization. If all $\rho_p=0$, the words coincide and every channel has accuracy $1/2$.
+
+As $s\downarrow0$, each $\rho_p=4\lambda_p s$ and each $a_p\in(0,1)$. Full parity is the unique optimum up to label exchange. Let $K=\sum_p Z_p$. Full calibration distinguishes the endpoints when $K>0$, and parity distinguishes them when $K$ is odd. The loss of accuracy relative to full calibration is therefore
+
+$$
+\frac12\Pr[K\in\{2,4,6\}]
+=8s^2\sum_{p<q}\lambda_p\lambda_q+O(s^3),
+$$
+
+where the quadratic term comes from exactly two mismatches. The optimal source-phase center cut loses $4s^2\sum_{p<q}\lambda_p\lambda_q+O(s^3)$ relative to full calibration, so the forward-word restriction costs that much again relative to the center cut. These coefficients describe the folded Haar calibration. The earlier finite-window estimate uses classical RH to control zero sampling. [Full calibration and the finite-window estimate](#ou-poisson-word-height-sign-calibration)
+
 ### Testing Stability with Symmetric Readings {#ou-poisson-word-symmetric-stability}
 
 `ARGUED` Compare the three words at $\gamma-h$, $\gamma$, and $\gamma+h$. For a single phase displacement $s$, set $r=\operatorname{dist}(s,\mathbb Z)$. Their Haar agreement probability is
