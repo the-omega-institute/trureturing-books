@@ -93,6 +93,23 @@ $$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qqua
 
 此处取由 $\operatorname{Re}s>1$ 延拓所得的亚纯函数商，零点出现在 $\rho$ 本身。其延拓在 $0<\operatorname{Re}s<1$ 内的零点恰为全部非平凡 ζ 零点，且重数相同。这个枚举恒等式独立于对零点位置的判定。若最小原始高度为 $d_0$，截至 $H$ 的两份精确重数直方图所能恢复的共同放大系数范围恰到 $\lfloor H/d_0\rfloor$。[两个计数之商、个体反例与有限反演边界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324933632)
 
+## 哪些整数指令看得见顺序？ {#ou-native-labelled-order-guards}
+
+`MODEL / ARGUED` 总半角为 $\pi/4$ 时，记原始反序执行阈值为 $d$。保留整四元数分子的标签，分母取 $30030$ 的正因子，只读指令能否执行。对每个有限的带标签指令串，两种顺序的答案都相同，当且仅当五和十三都不整除 $d$。在每个固定开角窗中，这类分割在原始首段斜率中的渐近占比为七分之四。若 $p=5$ 或 $13$ 整除 $d$，方程 $t^2=-1\bmod p$ 的两个根选出不同特征直线。在同一端点的新副本上测试四个分子与分母的组合 $(j+2,5),(j-2,5),(j+5,13),(j-5,13)$。每个可区分的正序至少通过一项，反序四项全都失败。要覆盖全部可区分的原始分割，至少需要四项。六个严格 Omega 证明根给出执行判据、相对四元数恒等式及 32 个具体指令的判定。选取 trureturing 版本 `3c2b4089` 的严格 OmegaInit 与 OmegaMath 库，在新的 Lean 4.35.0 内核重放这 284 个传递声明，公理依赖为空。[锁定的整数步](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean)[精确判据、四个见证与严格核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325096110)
+
+正反次序采用同一个隐藏分割先验，在固定角窗中，对给定高度上限内的原始首段斜率等权抽样。当上限增大，在同一端点的新副本上做零至四项测试，最优总变差分别趋于 $0,1/6,1/3,8/21,3/7$。对这一先验，自适应选择具有相同的极限值。若只保留一个端点，沿实际后继执行，遇首次失败就停止，在所有有限带标签程序上取最优，总变差的极限为 $1/6$。一个分母为五的测试就达到这个极限。沿成功路径走到第 $h$ 步，记依序相乘的分子为 $T_h=C_1\cdots C_h$，分母之积为 $M_h=D_1\cdots D_h$。首个有效的奇素数测试是第一个满足以下条件的前缀：存在奇素数 $p\mid M_h$，使 $v_p(\operatorname{content}T_h)<v_p(M_h)$，其中 content 是四个坐标的最大公因数，且 $v_p(0)=\infty$。例如依次执行 $(2,1)$ 和 $(j+2,10)$ 后约去因子二，首次有效测试在五处。在这一前缀固定任一有效奇素数。合看正反两种次序，所有能通过该前缀的分割在该素数处至多属于一种带符号类型。若多个素数同时有效，能通过的分割须同时满足它们的条件。[重置预算与自适应策略](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325454824) · [单副本锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325479124) · [随机标签时钟界](https://github.com/the-omega-institute/trureturing-experiments/blob/129edb7402388a3bd360904d4b3eed9c5fc89b18/experiments/ch39-omega-research/replay/native-axis-order/labelled-arc-primes.py) · [严格 Omega 证明](https://github.com/the-omega-institute/trureturing-experiments/blob/129edb7402388a3bd360904d4b3eed9c5fc89b18/experiments/ch39-omega-research/replay/native-axis-order/OmegaLabelledGuard.lean) · [重放入口](https://github.com/the-omega-institute/trureturing-experiments/blob/129edb7402388a3bd360904d4b3eed9c5fc89b18/experiments/ch39-omega-research/replay/native-axis-order/ReplayLabelledGuard.lean)
+
+## 同一条指令能连续走几步？ {#ou-native-surviving-undo-steps}
+
+`MODEL / ARGUED` 固定总半角为 $\pi/4$ 的一个原始有理分割。首段斜率为 $n/m$，令 $g=\gcd(m+n,m-n)$、$d=(m^2+n^2)/g$，再写 $A=m+ni$、$B=(m+n)/g+((m-n)/g)j$。右乘子为 $B^{-1}=\bar B/N(B)$，其整数分母为 $N(B)=((m+n)/g)^2+((m-n)/g)^2=2d/g$。该分母随分割而定，可以超出上一节所取的 $30030$ 的因子菜单。每一步都在右侧乘以这一乘子，各坐标均为整数时沿实际后继继续。从正序 $\ell AB$ 出发，前 $k\ge1$ 步全部成功的充要条件为 $c_kd^{k-1}\mid\ell$。反序 $\ell BA$ 的充要条件为 $c_kd^k\mid\ell$。其中 $g=1$ 时 $c_k=2^{\lfloor k/2\rfloor}$，$g=2$ 时 $c_k=1$。对 $d$ 的任一奇素因子，$\bar B$ 的二次方程给出 $\bar B^h\equiv(2\operatorname{Re}B)^{h-1}\bar B$。反序一次乘法后仍有一个坐标在该素数下可逆，正序则先约去末尾的 $B$。当 $g=1$ 时，$\bar B^2/2$ 的范数为奇数，由此得到每两步增加一次的因子二。取 $A=2+i$、$B=3+j$，放大五倍后两个次序都恰好成功一次，放大十倍后正序成功两次、反序一次。[连续撤销与高度计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325710137)
+
+对每个次序分别按起始径向高度 $\ell d$ 计数通过前 $k$ 步的整数代表。正序取 $r=k$，反序取 $r=k+1$，并记 $j=\lfloor k/2\rfloor$。互补分割在同一 $d$ 下交换两种奇偶类型，对各自允许的倍数求和，得到狄利克雷级数 $(1+2^{-js})\zeta(s)(F(rs)-1)/2$，其中 $F(u)=\zeta(u)L(u,\chi_{-4})/[(1+2^{-u})\zeta(2u)]$。级数在 $\operatorname{Re}s>1$ 绝对收敛。使用书中锁定的 `riemannHypothesis` 与 `LFunction_eq_zero_re`，其亚纯延拓在正实部半平面内的非实极点恰为 $\rho/(2r)$，重数与非平凡黎曼零点 $\rho$ 相同。对 $r\ge2$，未经平滑的整数代表计数有线性主项和负的 $H^{1/r}$ 次项。一次反序撤销时，起始高度不超过 $10^8$ 的代表恰有 $11{,}363{,}414$ 个通过。[推导、误差界与可复算的计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325710137) · [执行阈值](https://github.com/the-omega-institute/trureturing-experiments/blob/129edb7402388a3bd360904d4b3eed9c5fc89b18/experiments/ch39-omega-research/replay/native-axis-order/repeated-unwind.py) · [计数与系数](https://github.com/the-omega-institute/trureturing-experiments/blob/129edb7402388a3bd360904d4b3eed9c5fc89b18/experiments/ch39-omega-research/replay/native-axis-order/unwind-height-series.py)
+
+## 从整数程序停下的时刻能读出什么？ {#ou-native-stopped-height-recovery}
+
+`MODEL / ARGUED` 在总半角 $\pi/4$ 的原生弧上抽取原始分割，记阈值为 $d$、$m,n$ 一奇一偶的指示量为 $\delta$，再以概率 $\ell^{-u}/\zeta(u)$ 独立抽取整数倍数，$u>1$。制备端提供该分割对应的右撤销指令，观察者只读反序端点直到首次失败前的连续成功步数 $L$。当 $u$ 已知时，完整总体分布能恢复 $(d,\delta)$ 的联合分布。偶数拍的生存概率恰是 $[0,1]$ 上 $X=(2^\delta d^2)^{-u}$ 的各阶矩，因而唯一确定其分布。由于 $d$ 为奇数，可从整数 $2^\delta d^2$ 读出两个参数。若 $u$ 未知，奇数拍又给出 $\mathbb E[d^{-u}X^j]$。在每个正质量原子 $x$ 处，奇数拍矩测度的质量除以偶数拍矩测度的质量给出 $v=d^{-u}$。一旦混合奇偶类型有正概率，$v^2/x=2^{\delta u}$ 就能确定 $u$。若每个首段整数对都为奇奇型，高度五配指数四、高度二十五配指数二，给出的整条反序停止律就相同。同一高度与奇偶类型仍会合并不同角度，例如高度 65 的斜率 $1/8$ 和 $4/7$ 给出相同的停止律。[已知指数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325836042) · [未知指数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325922493)
+
+用公平硬币选择首段或其互补段，可以保留 $d$ 并让各高度的两种奇偶类型等概率。在独立制备的正反序实验中，记第一次反序成功概率为 $R_1$、连续两次正序成功概率为 $F_2$，则 $2F_2/R_1-1=2^{-u}$。设总体至多含 $s$ 种高度，$u$ 未知时，要从正反序各自的精确总体读数恢复指数和高度分布，最坏情形恰须观察到第 $\max(2,2s-1)$ 步。校准后，反序概率给出 $d^{-u}$ 的前 $2s-1$ 阶矩。范德蒙德矩阵反演给出恢复，在 $2s$ 个可取高度上的交错权重给出下界。若只有一种高度且 $u$ 已知，要在等先验下把区分 $d=5^i$ 与 $5d$ 的出错率控制在 $1/4$，独立反序运行次数仍须达到 $d^u$ 的量级。[最少观察步数与抽样代价](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325963334)
 
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
@@ -133,3 +150,49 @@ $$
 **要多精确才能区分两个分割律？** 取 $v=j/N$，分别以公平二项分布 $\operatorname{Bin}(N,1/2)$ 在偶数和奇数条件下抽取 $j$。若以 $|v-v'|$ 衡量距离，两个分布的运输距离 $W_1$ 为 $1/N$。这是因为在 $0\le j<N$ 时，截至第 $j$ 格的累积概率差为 $(-1)^j\binom{N-1}{j}/2^{N-1}$，其绝对值在各格上的积分恰为 $1/N$。两个特征函数之差为 $2^{1-N}(1-e^{iu/N})^N$。将其实部代入上式，在 $0\le L\le\ell\le\pi/2$ 上，命中率之差不超过 $(1/4+2^{-N})(\ell/N)^N$。例如 $N=16$ 时，两种分割相距 $1/16$，而整个可测角长范围内的命中率差小于 $2\times10^{-17}$。对任意分割律，上界比 $N$ 的每个负幂都衰减得快，因此不存在以该区间内 $F$ 的最大误差控制 $W_1$ 的统一正 Hölder 指数。
 
 若允许给实际正零点重新配权，固定钟速 $A$，以 $|x-x'|$ 为运输成本，频率比律之间的运输距离也无法由同一区间内 $F$ 的最大误差按任何统一的正 Hölder 指数控制。为看出这一点，选 $N+2$ 个真实高度，对每个写出条件矩 $1,\mathbb E[v^2\mid x],\ldots,\mathbb E[v^{2N}\mid x]$。矩阵有非零核向量，其正负部归一化成支撑不交的两组概率。余弦的泰勒余项使它们的命中率差在整个区间至多为 $[(2\ell)^{2N+2}+4\ell^{2N+2}]/[4(2N+2)!]$。由黎曼–冯·曼戈尔特计数的 $O(\log T)$ 余项，固定充分大的 $D$，每个充分高的 $(T,T+D]$ 都有零点。可在 $(3Dj,3Dj+D]$ 中各取一个，$j=N,\ldots,2N+1$。所选高度为 $O(N)$，间距至少 $2D$，所以两组频率比之间的 $W_1$ 至少为 $c_A/N^2$。阶乘上界的任意固定正幂都比它衰减更快。这里比较的是可重配的频率概率。书中的完整逆平方钟对所有正零点指定权重。 [弧长扫描反演与精度界的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7324551132)
+
+## 复位到同一隐高度，能给整数指令增加多少辨别力？ {#ou-hurwitz-stopped-height-parity}
+
+`MODEL / ARGUED` 取互不相同的素数 $b,p_1,\ldots,p_k\equiv1\pmod4$，其中 $k\ge1$。固定总半角 $\pi/4$，要求同一输入能执行该高度的所有原始分割与两种顺序的两步整数撤销指令。每个子集 $S$ 给出一个可达高度 $d_S=b\prod_{i\in S}p_i$。取最短共同壳向量 $2d_S^2u$，其中 $u$ 是固定的 Hurwitz 单位，也可在两种制备中按同一分布独立于 $S$ 抽取。一种总体在偶数大小的子集上均匀抽样，另一种在奇数大小的子集上均匀抽样。每台归一化 Hopf 相机在两种制备下的初始读数同分布。实验允许任意带标签的非零有理四元数右乘指令，可根据归一化相机读数和此前的通过记录选取下一条指令。每次运行有限，在第一次失败时停止，也可提前结束。可见量为归一化读数及停止记录。[每个高度的共同壳](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326230389) · [整数右乘的执行条件](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean)
+
+单次制备的最优总变差为 $\delta_k=2^{1-k}$。例如取六个可变素数时，最优停止记录的总变差为 $1/32$。从同一总体独立制备 $N$ 次，每次重抽高度，若单位随机也独立重抽，最优总变差为 $1-(1-\delta_k)^N$。若每次可恢复到隐高度上的*同一个初始向量*，$k$ 次运行即可准确判断奇偶，最坏情形确实需要 $k$ 次。达到这些界时允许以选定素数及其乘积为分母的标量指令。[停止记录的有限穷举](https://github.com/the-omega-institute/trureturing-experiments/blob/67bc68f8854ff2023f047ba29065abebad62a2b7/experiments/ch39-omega-research/replay/native-axis-order/stopped-height-parity.py)
+
+固定单位和观测者的随机种子。沿连续成功的路径，前 $j$ 条指令的形式输出为 $d_S^2v_j$，其中 $v_j=2u C_1\cdots C_j$，$C_i$ 为所选右乘子。这条路径上的相机读数均与正尺度无关。前缀成功当且仅当 $v_1,\ldots,v_j$ 各坐标约分后分母的最小公倍数整除 $d_S^2$。这项条件要么不可满足，要么要求一组素因子 $T_j$ 全部出现。这些集合随前缀增长。在所有包含真子集 $T_j$ 的子集中，翻转任一不在 $T_j$ 中的指标，就把偶数大小与奇数大小的超集一一配对。只有要求全部素因子时，通过率才有差，其符号固定、绝对值为 $\delta_k$。非零的差在前缀序列中只占一个连续区段。相邻两次通过率相减给出首次失败的概率，末端另有全程通过的结果，所以总变差至多为 $\delta_k$。除以 $\prod_i p_i$ 即可达到该界，因为每个 $2u$ 的坐标最大公因数都是一或二。
+
+独立重抽时，在此前记录一致的条件下，最大耦合使下一次记录一致的概率至少为 $1-\delta_k$。重复使用乘积指令可达到相应的总变差界，因为只有一种总体有机会通过。同高度复位后可逐个测试 $p_i$。要看次数下界，取 $S=\varnothing$ 的记录。这条路径上的成功前缀都没有要求任何可变素数。第一次失败时，至多一个单元素子集能在空集失败的位置通过。因此每次运行至多将一个单元素子集与空集分开。少于 $k$ 次时，仍有一个奇数大小的子集与偶数大小的空集给出完全相同的记录。
+
+## 一次遇错即停的观测能分辨任意高度分布到什么程度？ {#ou-hurwitz-stopped-height-chain}
+
+`MODEL / ARGUED` 沿用前一奇偶算例的 $k$ 个可选素因子、固定的 Hurwitz 单位，或独立于高度、在两个总体中同分布的单位，以及可自由选择的带标号有理右乘指令。设 $P,Q$ 是隐藏子集的任意两个分布，对每个共同采用的单次策略，比较两总体在首次失败或主动停止前产生的记录分布。记这些策略所能取得的最大总变差距离为 $D$。则
+
+$$
+D\ \ge\ \frac{2\,\mathrm{TV}(P,Q)}{M_k},\qquad M_k=\max_{1\le r\le k}2^r\binom{k}{r}.
+$$
+
+六个可选素数时，在支撑不交的分布中最小值为 $1/120$。取达到 $M_k$ 中最大值的秩 $r$，均匀抽一个 $r$ 元集 $R$，再按所属总体均匀抽取 $R$ 的偶数元或奇数元子集，即可取等。对 $R$ 平均后，条件 $T\subseteq S$ 的通过概率仅在 $|T|=r$ 时有差，差的绝对值为 $2^{1-r}/\binom{k}{r}$。固定 $R$ 时，含有 $R$ 以外元素的要求在两个总体中都失败；对 $R$ 的每个真子集，都可用一个自由位将两种奇偶性配对。[Loning，trureturing-experiments 有限复算程序 `stopped-height-chain.py` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/66e13887ce0092b4b5dc2789313dcd532a8577dd/experiments/ch39-omega-research/replay/native-axis-order/stopped-height-chain.py)
+
+令 $m=P-Q$、$z(T)=\sum_{S\supseteq T}m(S)$。给定单位和观测者的随机种子，每个可行前缀的成功要求一组素数在场，要求集逐步扩大。遇到对全部剩余输入都不可能的指令时，记录终止。记 $T_0=\varnothing$。在可行的第 $j$ 步首次失败，其概率在两个总体间的有符号差为 $z(T_{j-1})-z(T_j)$。若最后一个可行前缀为 $h$，随后主动停止或下一步必定失败，则末尾记录的概率差为 $z(T_h)$。加密这条链只会增加或保持变差。单位和观测者的独立随机种子在两个总体中的联合先验相同。由总变差的凸性，对这个先验取平均后仍有同一上界。依次用链上新加入的素数做标量除法，对每个单位都能实现这条链。因此 $2D$ 恰为极大链 $C_0=\varnothing\subset C_1\subset\cdots\subset C_k=[k]$ 上序列 $0,z(C_1),\ldots,z(C_k),0$ 的最大总变差。在上面的取等构造中，每条极大链恰经过一次非零层。
+
+为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。记 $B_s(y)=\sum_{t=s}^k(-1)^{t-s}\binom{k-s}{t-s}y_t$、$L(y)=\sum_{s=0}^k\binom{k}{s}|B_s(y)|$。布尔格 Möbius 反演给出 $m(S)=\mathbb E[B_s(y)\mid C_s=S]$。先取绝对值再按秩求和，得 $\|m\|_1\le\mathbb E L(y)$。在每条固定链上，分别对 $y$ 的正部和负部取超过给定阈值的集合。每个集合是若干连续区间之并，每个区间各有一次进入和离开。按相邻阈值的增量加权后，区间系数绝对值之和恰为链上变差的一半，至多为 $D$。[Richard P. Stanley，《Enumerative Combinatorics》第一卷第二版，例 3.8.3，第 306 页](https://math.mit.edu/~rstan/ec/ec1.pdf)
+
+对层区间 $[a,b]$，将指标写成两道层阈值之差。$b<k$ 时，两道阈值在第 $k$ 层的末项相消。$b=k$ 时，剩下的一个末项的绝对值为 $c_k=1$。由二项式交错部分和，$L(1_{[a,b]})$ 的上界为 $c_{a-1}+c_b$。其中 $c_k=1$，$c_0,\ldots,c_{k-1}$ 是 $F_k(x)=((1+2x)^k-x^k)/(1+x)$ 的系数，展开可得 $c_i=\sum_{s\le i}\binom{k}{s}\binom{k-s-1}{i-s}$。这些系数单峰。$k=1,2,3$ 时依次为 $(1),(1,3),(1,5,7)$。在系数列外补零并取一阶差分 $d_i$，乘 $1+2x$ 后差分为 $d_i+2d_{i-1}$。在原来的符号转折以前两项均非负，以后均非正，至多一对异号，因而仍单峰。在 $F_k=(1+2x)F_{k-1}+x^{k-1}$ 中，$k\ge4$ 时修正后的末项 $2^k-1$ 仍小于倒数第二项 $(k-2)2^{k-1}+1$。末尾添上 $c_k=1$ 也保持单峰。因此不同位置的两项之和至多是最大的相邻和，而 $c_{r-1}+c_r=2^r\binom{k}{r}$。由此 $\|m\|_1\le M_kD$，得到所述下界。[完整推导与奇偶算例对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328060975)
+
+## 反复复位同一向量，能多准确地区分所选素数个数的奇偶？ {#ou-hurwitz-reset-budget}
+
+`MODEL / ARGUED` 回到含 $k\ge1$ 个可选素数的奇偶制备。隐藏子集 $S$ 在指定类中均匀抽取，分类依据是所选素数个数 $|S|$ 的奇偶性。最短公共壳向量为 $x_S=2d_S^2u$，其中 $d_S=b\prod_{i\in S}p_i$，互异素数 $b,p_1,\ldots,p_k$ 全都模 $4$ 余 $1$。Hurwitz 单位 $u$ 固定，或按两类共有的分布独立于 $S$ 抽取。观察者最多可作 $m\ge0$ 次有限运行，每次都从同一个 $x_S$ 开始，连单位也一并恢复。观察者保留此前的记录，读取归一化 Hopf 图像，自适应选取带标号、受整数守卫约束的非零有理四元数右乘指令。一次失败结束当前运行，也可主动停止。观察者的随机种子独立于制备。两类完整记录的最大总变差距离为
+
+$$
+D_{k,m}=2^{1-k}\sum_{j=0}^{\min(m,k)-1}\binom{k-1}{j}.
+$$
+
+取空和得到 $D_{k,0}=0$。六个可选素数时，一至六次运行的距离依次为 $1/32,3/16,1/2,13/16,31/32,1$。两种奇偶等先验时，最优判断的正确概率为 $(1+D_{k,m})/2$。[奇偶制备与整数守卫](#ou-hurwitz-stopped-height-parity)
+
+二项和来自失败次数。固定单位与观察者的随机种子。沿着指令均成功的路径，归一化读数与高度无关。每个前缀或者在所有高度上都失败，或者要求某个集合 $T$ 的素数全部出现。模拟器可以逐个揭示成员位，重建观察者的记录。若 $T$ 含有已知缺失的素数，就立即报告失败。否则跳过已知出现的素数，按固定顺序检查 $T$ 中尚未查看的位，遇到第一个零或查完整个集合就停止。恒不可能的前缀无需查看任何位。因此一次指令即使成组测试，每个新查出的零也会结束一次运行。
+
+等权混合两种奇偶，$k$ 个成员位便是独立的公平硬币。模拟器停止时，若还有未查的位，翻转其中一位就在两种奇偶之间给出等后验质量的配对。若查完全部位，奇偶就已确定。因此模拟器记录的总变差等于查完全部 $k$ 位的概率，由它重建的观察者记录至多达到这个距离。停止后将未查下标按递增顺序附到末尾，补全查看次序。给定此前记录，每个新位仍是公平硬币，所以即使次序自适应，排在前面的 $k-1$ 位也独立而公平。要查到此顺序中的末位，前 $k-1$ 位的零必须少于 $m$ 个。该事件的二项概率给出上界，对共同的单位与种子分布取平均仍保留此界。[复位曲线的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328570517)
+
+取定顺序逐个除以 $p_i$ 即可达到上界。因为 $2u$ 的坐标最大公因数为一或二，且各素数互异而为奇数，每次除法都读出一个成员位。每遇到一次除法失败，就恢复 $x_S$ 并从下一个下标继续。扫描恰在前 $k-1$ 位的零少于 $m$ 个时读到末位。这些记录给出奇偶，其余每条记录都有未查位，可以把两种奇偶一一配对。有限复算程序在 $1\le k\le4$、$0\le m\le k$ 时遍历自适应测试链求最优值，并在 $1\le k\le12$、$0\le m\le k+1$ 时枚举标量扫描的记录。[Loning，trureturing-experiments 中 `hurwitz-reset-budget.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/471e717342ec698d67a737e9a6d8c1e630a62ec9/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-reset-budget.py)
+
+从同一奇偶分布依次作 $N\ge1$ 次独立的完整制备。每个向量最多运行 $m$ 次，结束该向量的观测后才换下一个，后续策略可以使用此前的全部记录。最优距离是 $1-(1-D_{k,m})^N$。先固定共用的观察者种子。给定此前记录已匹配，最大耦合能以至少 $1-D_{k,m}$ 的概率匹配下一对记录。对每个制备重复标量扫描取到等号。只要有一次扫描查完所有位，就确定了共同的奇偶。若始终没有查完，这些记录在两类中质量相同。
+
+完整制备之间的独立性也包括单位。取 $k=2$、$b=5$、$p_1=13$、$p_2=17$，从指定奇偶类独立抽取两个子集。写 $h=(1+\mathbf i+\mathbf j+\mathbf k)/2$。第一个单位从 $\{1,h\}$ 均匀抽取，独立于两个子集。若第一个子集含下标 1，第二个单位便取 $h$，否则取 $1$。在任一奇偶类下，第二个单位都均匀分布，又独立于它自己的子集。对第一个向量除以 $17$，就读出第一个子集的第二位。因为 $h\mathbf j\bar h=\mathbf k$，第二个向量的归一化 $\mathbf j$ 轴图像在单位为 $h$ 时给出 $\mathbf k$，在单位为 $1$ 时给出 $\mathbf j$，从而读出第一个子集的另一位并确定奇偶。这里每个向量各运行一次即可使距离达到 $1$，两次完整制备相互独立时同一预算的距离为 $3/4$。[制备间单位相关的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328563931)

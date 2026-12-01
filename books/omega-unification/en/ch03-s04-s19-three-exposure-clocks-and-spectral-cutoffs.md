@@ -186,4 +186,144 @@ $$
 
 `CERT` The prime side determines the variance factor. Put $t=2s_*=\log 64+v$, where $0.04178<v<0.04180$. The only prime powers in the window are $64$ and $67$. With the [tent $g(x)=(1-|x|/\eta)_+$](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-frequency-triangular-window), $S(t)=B(t)-(\log 2)g(v)/8-(\log67)g(\log67-t)/\sqrt{67}$. Use $\eta=1/20$ and $H(i/2)=8(\cosh(\eta/2)-1)/\eta$. Enclose the integral in the background between $\eta A(t+\eta)$ and $\eta A(t-\eta)$, and bound $Z$ by its retained mass and tail bound above. This gives $-0.0471<F(t)<-0.0466$, so the variance numerator is below $1.000005$. For example, with $100$ independent trials, declaring reuse when $U_{100}\ge0.04382$ has a false-positive probability of at most $5\%$ under pure redraw by the one-sided Chebyshev inequality. This test uses the exact window zero and ideal complex readings from the three exposures.
 
+## Sampling gate words with zero ordinates {#ou-poisson-ordinate-gate-sampling}
+
+Use the [imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) to write the zeros in the two preparations below as $1/2+i\gamma$.
+
+**How many uniform gate choices can one zero ordinate supply?** `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the calibration of *Quantum Geometry* §38.18. Sample one nontrivial zero $\rho=1/2+i\gamma$ with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Write $N(T)$ for the count. Retain $x_p=\gamma\log p/(2\pi)\bmod 1$ for $p=2,3,5,7,11,13$ throughout the word. At step $0\le j<d$, take the sign of $\cos(2\pi 2^j x_p)$, assigning a positive bit at zero. In prime order the first and last three signs give the left and right native trigrams. Write $W_d(x)$ for the word. Under Haar probability on the six-torus, a half-turn in one coordinate flips just its first bit almost surely, and doubling preserves uniform measure. Induction on the remaining bits and independence across coordinates give the law $U_d$ of $d$ independent uniform hexagrams. For the zero-phase law $\mu$, a hand derivation gives
+
+$$
+\Delta_{T,d}=\sup_E\left|\Pr_\mu(W_d\in E)-U_d(E)\right|
+\ll \frac{2^d+1}{\log T}.
+$$
+
+The supremum covers every depth-$d$ word event, with a constant independent of $d\ge1$ and $T$. Thus the whole-word total variation tends to zero when $2^d=o(\log T)$.
+
+For sufficiently large $T$, set $H=\lfloor\log T/(2\log 30030)\rfloor$. For $0<\|k\|_\infty\le H$, use conjugation as needed and write $X=\exp|\sum_p k_p\log p|=A/B>1$ in lowest terms. Unique factorization gives $AB=\prod_p p^{|k_p|}\le30030^H\le\sqrt T$. Comparison with a power of two gives $q\le2X$ for the nearest prime power $q$. Thus $\log X\ge1/A$, and for $q\ne X$ the integer gap $|A-Bq|\ge1$ gives $|\log(X/q)|\ge1/(2A)$. In the sharp-cutoff formula of Appendix C.1 the oscillatory integral is bounded by $2/|\log(X/q)|$ off resonance and equals $T$ at resonance. The critical-line theorem turns $X^\rho/\sqrt X$ into the pure phase $X^{i\gamma}$. After normalization, the remainder, including the off-resonant term, is bounded by $O(\sqrt{AB}\log^2(3T))$ uniformly, since $A/\sqrt X=\sqrt{AB}$. Dividing by $N(T)\sim T\log T/(2\pi)$ gives
+
+$$
+\widehat\mu(k)=M_k+O(T^{-3/4}\log T),\qquad
+M_{\pm n e_p}=-\frac{T\log p}{2\pi N(T)p^{n/2}}\quad(1\le n\le H).
+$$
+
+All other nonzero modes have $M_k=0$, since only a single-prime mode can give an exact prime power. Six geometric series give $\sum_{k\ne0}|M_k|\ll1/\log T$ in this band. The $O(H^6)$ remainders sum to $o(1/\log T)$. [Sharp-cutoff estimate in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+To control rounding, take $m=\lfloor H/2\rfloor+1$ and the circle Fejér kernel $F_m(u)=m^{-1}(\sin(\pi m u)/\sin(\pi u))^2$, extended by continuity. Its normalized square $K_m=F_m^2/\int F_m^2$ has degree $2m-2\le H$. The identity $\int F_m^2=(2m^2+1)/(3m)$ and the sine bounds give $K_m(u)\ll\min(m,m^{-3}\|u\|^{-4})$, where $\|u\|$ is distance to the nearest integer. On $\|u\|\le1/(4m)$ we have $F_m\ge4m/\pi^2$, so this interval carries a fixed positive mass. For independent jitter $Z$ of product density $K=K_m^{\otimes6}$, it follows that $\Pr(\|Z\|_\infty\le1/H)\ge c>0$. Integrating the pointwise bound gives $\mathbb E\|Z\|_\infty\ll1/H$. Since $|\widehat K|\le1$, the absolute Fourier sum above gives $\mu*K$ a density $1+O(1/\log T)$ uniformly relative to Haar probability.
+
+In each coordinate the cuts are $(2\ell+1)/2^{j+2}\bmod1$, a total of $\sum_{j=0}^{d-1}2^{j+1}=2^{d+1}-2$ points. Let $B_r$ be the union of the **closed** strips where some coordinate lies within $r$ of a cut. Its Haar volume is at most $12(2^{d+1}-2)r$. From any point of $B_r$, a displacement of at most $1/H$ in the maximum norm lands in $B_{r+1/H}$. Hence
+
+$$
+c\,\mu(B_r)\le(\mu*K)(B_{r+1/H})\ll 2^d(r+1/H).
+$$
+
+Given $Z=z$, a change in any bit requires the starting point to lie in $B_{\|z\|_\infty}$, including when either endpoint is a tie. By independence, the probability that the word changes is at most $\mathbb E\,\mu(B_{\|Z\|_\infty})\ll2^d/H$. Integrating the smoothed density over the preimage of any word event costs a further $O(1/\log T)$, giving the stated bound.
+
+Keep the unknown common phase and labelled readings from the [phase-sampling setup](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification), insert the word on the preparation side, and execute the full native alphabet on $D_4$. Preserving clock equivalence requires exactly that the right factor preserve the unoriented $i$ axis. In the ideal walk the axis moves to either of the other two with equal probability. Its return probability obeys $p_0=1$ and $p_{d+1}=(1-p_d)/2$, giving $p_d=[1+2(-1/2)^d]/3$. The encoded preservation probability is within $\Delta_{T,d}$ of $p_d$. It is exactly zero at one step and $1/2+O(1/\log T)$ at two. The same additive bound holds for the mean of every $[0,1]$-valued word statistic. For instance, for a fixed input and rank-two observer plane, the mean memory share conditional on a preserving double gate is $1/2+O(1/\log T)$, since the ideal conditioning event has probability $1/2$. Reading $\gamma$ as well allows a record-by-record test of $W_d=W_d(x(\gamma))$. An independently sampled uniform word passes that test with probability only $64^{-d}$. A physical timing comparison additionally requires a calibrated path and clock coupling.
+
+Each prescribed depth-$d$ word has relative frequency error $O(2^d/\log T)$ through height $T$ when $\log T\ge C2^d$. [Individual word frequencies and phase stability](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+**How narrow can the Poisson preparation be for growing gate words?** Sample one actual signed ordinate with analytic multiplicity and weights proportional to $P_a(\gamma-U)$, where $P_a(t)=a/[\pi(a^2+t^2)]$. Use that ordinate throughout the six-prime gate word. Let $T\le U\le2T$, $a\le\sqrt T$, and put $H=\lfloor\log(a/(48\log\log T))/\log 30030\rfloor$. For $H\ge2$ and sufficiently large $T$, the whole-word error in total variation is
+
+$$
+O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
+$$
+
+Thus the Poisson width may grow with $a/\log\log T\to\infty$, and the word law still converges whenever $2^d=o(\log(a/\log\log T))$.
+
+For a nonzero integral mode with $\|k\|_\infty\le H$, choose the sign so $\lambda=\sum_p k_p\log p>0$. Write $X=e^\lambda=A/B$ in lowest terms. Then $AB\le30030^H\le a/(48\log\log T)$ and $\lambda\ge1/A$. Apply the Guinand–Weil formula to $h(t)=P_a(t-U)e^{i\lambda t}$. This test is analytic in $|\Im t|\le3/4<a$ for large $T$ and decays quadratically on each horizontal line there. With angular Fourier variable $s$, its transform is $e^{-a|s-\lambda|}e^{iU(\lambda-s)}$. An exact prime-power resonance at $n=X$ therefore contributes $-\Lambda(X)/(2\pi\sqrt X)$. All other positive-frequency terms near $X$, for $X/2\le n\le2X$, satisfy $|\log(n/X)|\ge|n-X|/(2X)$. The nearest nonresonant integer is at least $1/B$ away and successive integers on each side are one apart. Summing the geometric tails costs $O(e^{-a/(2A)})$ since $\log(2X)/\sqrt X$ is bounded and $a/(2X)\ge24\log\log T$. The farther prime terms cost $O(2^{-a/2}\sqrt X\log(2X))$ by extracting $2^{-a/2}$ and summing the remaining power tails. The negative-frequency prime terms are $O(2^{-a/2})$.
+
+For the archimedean term let $D(t)=\Re\psi(1/4+it/2)-\log\pi$. Its constant part $D(U)\widehat h(0)$ is $O(\log T\,e^{-a/A})$. The weighted difference $D(t)-D(U)$ has absolute integral $O((a/T)[1+\log(1+T/a)])$. On $|t-U|\le U/2$ use $D'(t)=O(1/T)$. Outside, set $t=Uv$ and integrate a multiple of $(1+|\log|v||)/(v-1)^2$. The pole evaluations are $O(a\sqrt X/T^2)$. At $\lambda=0$ the same estimates give total weight $Z=\log T/(2\pi)+O(1)$.
+
+The nonzero modes after normalization thus equal $-\Lambda(X)/(2\pi Z\sqrt X)$ plus remainders whose absolute sum on the cube is $o(1/\log T)$. Indeed $e^{-a/(2A)}\le(\log T)^{-24}$, and the archimedean error is $O(T^{-1/2}\log T)$ before normalization. The single-prime main terms have summable geometric coefficients. The preceding squared Fejér smoothing and closed-strip coupling therefore apply with this $H$. For a fixed unit input in the calibrated gate model, this controls word-only averages, including the fraction of preparation-side words preserving clock equivalence. Observations using the retained ordinate in addition to the word require a joint estimate. Stable representatives of every prescribed word can be selected within one Poisson width. [Stable gate words within one Poisson width](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)
+
+## How many zero-spectrum readings resolve a shrinking arc? {#ou-exposure-shrinking-arc-counts}
+
+`ARGUED` Use the [signed triangular-window preparation](#ou-exposure-signed-window) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
+$$
+1-F(s)=\frac{s}{\eta Z}
+ \left[\log(1/s)+1-\gamma_{\rm E}-\log(2\pi)\right]
+ +O_\eta\!\left(s^2\log(1/s)\right),
+$$
+where $\gamma_{\rm E}$ is Euler’s constant. Conjugate pairing extends the expansion to negative delays by replacing $s$ with $|s|$. [Frozen critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)
+
+To derive the coefficient, put $f(x)=(1-\cos x)/x^2$ with $f(0)=1/2$, and $k_s(y)=s^2 f(sy)$. Summing over positive ordinates with multiplicity gives $1-F(s)=4(\eta Z)^{-1}\sum_{\gamma>0}(1-\cos(\eta\gamma))k_s(\gamma)$. The zero count is $N(y)=(y/(2\pi))[\log(y/(2\pi))-1]+O(\log(2+y))$. As $1<e^\eta<2$, the von Mangoldt term in Landau’s fixed-argument formula vanishes, and using the critical line gives $\sum_{0<\gamma\le y}\cos(\eta\gamma)=O_\eta(\log(2+y))$. In Stieltjes integration against $k_s$, both logarithmic error terms contribute $O_\eta(s^2\log(1/s))$. Indeed $f'(x)=O(x)$ near zero and $O(x^{-2})$ at infinity. The remaining integral is $s(2\pi)^{-1}\int_0^\infty f(x)[\log(1/s)+\log x-\log(2\pi)]\,dx$. Integration by parts gives $\int_0^\infty x^z f(x)\,dx=\Gamma(z)\sin(\pi z/2)/(1-z)$ for $0<z<1$. The integral and its derivative extend to $z=0$ by dominated convergence. Its value there is $\pi/2$ and its derivative is $\pi(1-\gamma_{\rm E})/2$. Substitution gives the expansion. [Landau’s fixed-argument formula and the zero count, equations (1.1) and (1.6)](https://www.ford126.web.illinois.edu/wwwpapers/fz.pdf)
+
+`MODEL` In each independent trial draw one signed ordinate for both arms, and let a positive signal difference $\Delta$ produce a click with conditional probability $(1-\cos(g\Gamma\Delta))/2$, at fixed gain $g>0$. At a vanishing difference the ideal detector never clicks. For $\Delta\sim a c^m$ the number $n_\alpha$ of trials required for at least one click with probability $1-\alpha$, $0<\alpha<1$, satisfies
+$$
+n_\alpha\sim\frac{2\eta Z\log(1/\alpha)}
+ {mga\,c^m\log(1/c)} .
+$$
+Indeed the mean click probability is $p=(1-F(g\Delta))/2$, and the no-click probability is $(1-p)^n$. For the [reflected routes](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs) the initial bearing uses $(m,a)=(1,1)$, the relative parallel transport $(2,1/2)$, and the quarter-route chord $(2,1/4)$. Comparing the projected length of either broken route with the direct one gives $(3,1/12)$. Each comparison requires a gain calibrated in its own units. Under a fixed finite spectral preparation with positive second moment $\mu_2$, the same click probability instead behaves as $\mu_2g^2a^2c^{2m}/4$. The bandwidth and independent trial preparation belong to the detector model.
+
+`ARGUED` The maximum ordinate $T$ recorded by the detector may increase as the arc shrinks. Let $F_T$ retain only $|\gamma|\le T$ and renormalize by the retained mass $Z_T$. As $s\downarrow0$ and $T\to\infty$ with $sT\to b\in(0,\infty)$,
+$$
+\frac{1-F_T(s)}{1-F(s)}
+\longrightarrow \frac2\pi\int_0^b\frac{1-\cos x}{x^2}\,dx .
+$$
+Stopping the preceding integrations by parts at height $T$ adds a boundary error of $O_\eta(s^2\log(2+T))$, since $k_s(T)=O(s^2)$. The main integral now ends at $sT$, and $Z_T\to Z$, giving the displayed coefficient of the leading logarithmic term relative to the full spectrum. If $sT\to\infty$, the omitted unnormalized deficit is $O_\eta(\log T/T)$ by $H(y)=O_\eta(y^{-2})$ and the zero count. Dividing this error by $s\log(1/s)$ gives zero in the limit, so the ratio tends to one.
+
+If $sT\to0$, then $1-\cos(s\gamma)=(s\gamma)^2(1+O((sT)^2))/2$ uniformly throughout the band. Since $\sum_{0<\gamma\le T}(1-\cos(\eta\gamma))\sim T\log T/(2\pi)$, one obtains
+$$
+1-F_T(s)\sim \frac{s^2T\log T}{\pi\eta Z}.
+$$
+Its ratio to the full deficit tends to zero. In the detector model above, take $T=c^{-2}$ and $s=g\Delta$. The initial bearing reaches the full-spectrum limit. Relative transport and the quarter-route chord retain the transition fractions at $b=g/2$ and $b=g/4$, respectively. The projected-length difference lies in the $sT\to0$ regime. The same instrumental bandwidth thus retains different fractions of the signal for each geometric measurement.
+
+`ARGUED` A specified retention fraction $0<\lambda<1$ of the full-spectrum click probability determines an asymptotic cutoff for the instrument. Integration by parts gives
+$$
+J(b)=\frac2\pi\left[\operatorname{Si}(b)-\frac{1-\cos b}{b}\right],
+\qquad \operatorname{Si}(b)=\int_0^b\frac{\sin x}{x}\,dx.
+$$
+Since $J'(b)=2(1-\cos b)/(\pi b^2)$ vanishes only at isolated points, $J$ increases strictly from zero to one. There is a unique $b_\lambda$ with $J(b_\lambda)=\lambda$. Along a route with $\Delta\sim a c^m$, choosing $T\sim b_\lambda/(ga c^m)$ retains the specified fraction in the small-arc limit. The cutoff $T$ is the largest absolute ordinate recorded.
+
+`CERT` Evaluate $\operatorname{Si}$ with $128$-bit ball arithmetic and bisect $[0,128]$, verifying on which side of the target each interval for $J(b)$ lies. This gives $1.69957004<b_{1/2}<1.69957005$, $5.33147663<b_{0.9}<5.33147664$ and $13.02469127<b_{0.95}<13.02469128$. For example, taking $T=c^{-2}$ and $g=1$ in the respective measurement units retains about $15.81\%$ of the full signal for the relative transport angle of the mirrored routes, and about $7.94\%$ for their quarter-route chord. These fractions are $J(1/2)$ and $J(1/4)$, respectively.
+
+`ARGUED` The same three-delay measurement distinguishes the edge of the triangular window from a prime-power frequency. Put $D_t(s)=F(t+s)+F(t-s)-2F(t)$ and define
+$$
+K_v(s)=\sum_{\gamma>0}\cos(v\gamma)\frac{1-\cos(s\gamma)}{\gamma^2},
+\qquad A(v)=e^{-|v|/2}\Lambda(e^{|v|})\quad(v\ne0),
+$$
+with $\Lambda(x)=0$ for nonintegral $x$. For fixed $v\ne0$, Landau’s formula on the frozen critical line gives the cumulative cosine sum $-A(v)T/(2\pi)+O_v(\log(2+T))$. Integrating against $k_s$ as above gives $K_v(s)=-A(v)s/4+O_v(s^2\log(1/s))$ for $s\downarrow0$. The factor $1/4$ comes from $\int_0^\infty k_s(y)\,dy=\pi s/2$.
+
+At the window edge $t=\eta$, the product-to-sum identity gives
+$$
+D_\eta(s)-[1-F(s)]=\frac{4}{\eta Z}\,[K_{2\eta}(s)-K_\eta(s)] .
+$$
+Both $e^\eta$ and $e^{2\eta}$ lie strictly between $1$ and $2$. Hence the edge difference agrees with the central deficit through its $s\log(1/s)$ and $s$ terms. At each fixed $t>\eta$, expanding the same cosine product instead gives
+$$
+\lim_{s\downarrow0}\frac{D_t(s)}s
+=\frac{2}{\eta Z}\left[A(t)-\frac{A(t+\eta)+A(t-\eta)}2\right].
+$$
+Thus at $t=\log8$ the limiting slope is $2\log 2/(\eta Z\sqrt 8)$, while at $t=\log6$ it vanishes. A centered difference of the signed mean at three delays eliminates the smooth background to first order. The positive prime-power residue at $8$ and the logarithmic term at the edge have different small-delay scales.
+
+`MODEL` Whether the detector reuses the same ordinate within a trial changes the precision of this difference. Draw $\Gamma$ once for the readings at $t-s,t,t+s$, and draw afresh across trials. The individual three-reading difference is $X=-2\cos(t\Gamma)(1-\cos(s\Gamma))$ with mean $D_t(s)$. Put $B_u=-D_u(s)+D_u(2s)/4$. The identity $(1-\cos z)^2=2(1-\cos z)-(1-\cos 2z)/2$ gives
+$$
+\mathbb E X^2=2(B_0+B_{2t}),\qquad
+B_0=2[1-F(s)]-[1-F(2s)]/2 .
+$$
+At either $t=\eta$ or $t=\log8$, one has $2t>\eta$ and $B_{2t}=O(s)$. The squared mean $D_t(s)^2$ is of smaller order than $s\log(1/s)$. Thus the single-trial variance on both windows is asymptotic to $2s\log(1/s)/(\eta Z)$.
+
+`ARGUED` For the mean of $n$ independent trials, require root-mean-square error at most $\epsilon |D_t(s)|$ with fixed $\epsilon>0$. The least such $n$ is the ceiling of $\operatorname{Var}(X)/(\epsilon^2 D_t(s)^2)$. At $\log8$, put $L_8=2\log2/(\eta Z\sqrt8)$. The required count is asymptotic to $2\log(1/s)/(\epsilon^2\eta Z L_8^2s)$. At the edge it is asymptotic to $2\eta Z/(\epsilon^2s\log(1/s))$. If the three readings within a trial use independent ordinates, the limiting trial variance instead equals $6\operatorname{Var}(\cos(t\Gamma))$ by bounded convergence. It is positive at either delay, as the first two positive ordinates have positive weights and distinct cosines at both settings. The same precision at $\log8$ then requires order $s^{-2}$ trials. These counts use ideal cosine readings and the stated within-trial coupling.
+
+`MODEL` A binary flag for “reuse failed” can hide which exposures kept the same ordinate. Partition the three exposures with coefficients $(1,-2,1)$ into blocks. Use one ordinate per block, independently across blocks, and choose the partition independently of the ordinates. Let $p_d$ denote the probability of three separate draws, $p_e$ the probability that only the outer exposures share, and $p_l,p_r$ the probabilities that only the left or right adjacent pair shares. Their sum $q=q(s)$ is the probability that the three exposures fail to share one draw. Every partition has the same mean $D_t(s)$.
+
+`ARGUED` Fix either $t=\eta$ or $t=\log8$ and write $V_t=\operatorname{Var}(\cos(t\Gamma))>0$ and $v(s)=2s\log(1/s)/(\eta Z)$. At $s=0$, sum the coefficients within each block and then add their squares. Independence across blocks gives variances $6V_t,8V_t,2V_t,2V_t$ for the four possible failures, respectively. Bounded convergence gives the same limits as $s\downarrow0$. There are only four failure patterns, so the error in their weighted sum is $o(q)$ even for delay-dependent probabilities. The total variance is
+$$
+(1-q)v(s)(1+o(1))+
+V_t(6p_d+8p_e+2p_l+2p_r)+o(q).
+$$
+The variance retains the all-shared leading coefficient precisely when $q=o(v(s))$. It stays of order $v(s)$ precisely when $q=O(v(s))$, since each unit of failure probability contributes between $2V_t+o(1)$ and $8V_t+o(1)$. Preserving the outer pair alone produces four times the limiting variance of preserving either adjacent pair alone.
+
+`ARGUED` Can the five partition probabilities be recovered from measurements? Keep their law fixed across the following calibrated probes. At the [calibrated delay $s_*$ with $F(s_*)=0$](#ou-exposure-zero-calibration), measure the mean of $e^{is_*(\Gamma_j-\Gamma_i)}$ for each pair. Call it $\ell_{ij}$. The linked case contributes one and the independent case contributes $|F(s_*)|^2=0$, so $\ell_{ij}$ is the probability that slots $i,j$ share a draw. Let $a$ be the probability that all three share. Pair measurements alone allow every value in
+$$
+\max\!\left(0,\frac{\ell_{12}+\ell_{13}+\ell_{23}-1}{2}\right)
+ \le a\le \min(\ell_{12},\ell_{13},\ell_{23}).
+$$
+Indeed each pair-only probability equals its link probability minus $a$, and the all-separate probability equals $1-\ell_{12}-\ell_{13}-\ell_{23}+2a$. With all three links equal to $1/3$, for example, both $a=0$ and $a=1/3$ are possible. Even the full variance of the three-cosine difference at any fixed delays uses only the single-slot and pair distributions, by expansion of its square.
+
+A joint phase measurement supplies the missing value. Write $f=|F(2s_*)|^2$ and measure the calibrated mean $H=\mathbb E e^{is_*(\Gamma_1-2\Gamma_2+\Gamma_3)}$. It equals one on the all-shared partition. If only the two outer slots share, the conditional mean is $f$. Every other partition contains an independent singleton with coefficient $1$, supplying a factor $F(s_*)=0$. Hence
+$$
+H=a+(\ell_{13}-a)f,\qquad a=\frac{H-\ell_{13}f}{1-f}.
+$$
+The [doubled-delay enclosure](#ou-exposure-double-delay) gives $f<0.00223$. In this model the three pair means and one joint mean thus determine all five probabilities, including intentional three-way sharing despite accidental coincidences between independently drawn ordinates.
+
 [Return to the Poisson clock preparation.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)

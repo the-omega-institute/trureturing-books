@@ -290,6 +290,12 @@ If $n$ is known to be either $7$ or $23$, the closest intensities from the two c
 
 Equality permits two different endpoints for infinitely many denominators. Choose $v=(t,t,t+1)/D$. Starting at $(s,D)=(1,1)$, iterate $(s,D)\mapsto(7s+12D,4s+7D)$ and put $t=(s-1)/3$. The recurrence preserves $s^2-3D^2=-2$ and $s\equiv1\pmod3$, giving $2t^2+(t+1)^2=D^2$. Set $u=(1+i+j+k)/2$. On the first beat the rotor labels $(u_{\alpha_1},u_{\beta_1})=(u,u)$ give $u\bar u=1$. The labels $(u,\bar u)$ give $uu=u^2$, which sends $(i,j,k)$ to $(k,i,j)$. Their readings are $1$ and $1-1/D^2$. The midpoint is compatible with either state. For example, $v=(6,6,7)/11$ gives $1$ and $120/121$. [Gate replay and error boundary](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7295939024)
 
+`ARGUED / CERT` Identifying an entire gate word depends on which records the apparatus retains. Start from $P_0=(i-k)/\sqrt2$ and $Q_0=(1+j)/\sqrt2$ and apply the same three-beat word to both. Each address is a positive divisor of $30030$, with six divisibility bits specifying the signs of the left and right trigrams in order. Retain the true addresses of the first two beats, the projection of each preparation's Hopf axis $qi\bar q$ onto the oriented $ij$ screen after every beat, and the last address's bits for $2,7,13$. Also record the $i$ component of the final relative spinor $D=P_3^{-1}Q_3$ and whether it lies on the $k$ axis. The shared left factor cancels from the relative spinor, so each beat updates $D$ by conjugation with the right factor. The initial relative spinor is $-i$, and its direction stays on a signed coordinate axis.
+
+Write the extra final reading as $R_{e,b}=e\cdot(P_3 b\bar P_3)$ with $e,b$ drawn from $i,j,k$. To enumerate the $64^3$ gate words, update the integer rotation columns along each fixed prefix and group their successors by the records above. This gives $131072$ singleton groups and $65536$ pairs. Each pair differs in exactly two extra coordinates, each by $2$ in absolute value. The coordinates are $(R_{i,k},R_{k,i})$, $(R_{i,k},R_{j,j})$, or $(R_{i,j},R_{k,k})$.
+
+If the extra coordinates must be fixed before the trial and one exposure may be lost at a known position, every pair must differ in at least two slots. The first and third pairs of coordinates are disjoint, so at least four exposures are needed. Two readings each of $R_{i,k}$ and $R_{k,k}$ attain the bound. With the original records exact, every pair still has maximum coordinate difference $2$ after any one extra slot is lost, so the closed error half-width per reading must be strictly less than $1$. For example, $(1,1,1)$ and $(1,1,15)$ are separated in this design only by $R_{i,k}$. When one copy is lost, the midpoint of the remaining opposite readings is a common report at error half-width $1$. If the apparatus can choose the coordinate after receiving the original records, two copies of a coordinate that differs on the remaining pair suffice. This gives a resolution bound for the gate table and the specified observations. Chapter 3's sampling law governs how actual zeros select the words. Physical observations on equal-time routes still require a realization of the same repeatable preparations and labeled readings. [Integer calculation and table of differing coordinates](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7318491916)
+
 ### Return of a word and identification of its endpoint {#ou-native-gate-endpoint-observation}
 
 `ARGUED` Choose a word of length $d$ under the Haar law of the six prime phases. Each complete word has probability $64^{-d}$. Starting from $g=h=1$, its successive gates multiply the left and right factors on the left by their respective trigrams from $\{(1\pm i\pm j\pm k)/2\}$. The accumulated factors $g,h$ are independent walks on the 24 Hurwitz units. Their signed pair sends an input quaternion to $F(x)=gx\bar h$. `NUM` Exact rational convolution gives positive mass to all 576 signed pairs at depth three. For $d\ge1$ the probability of a particular pair is $p_d(2\Re g)p_d(2\Re h)$, where
@@ -332,6 +338,10 @@ Changing the preparation constraint shows how much information a trace measureme
 A finite catalogue also lets us count how often a particular kind of gate is selected. Assign the first twelve primes in order to the left and right trigrams of two successive beats and take the phase cosine signs at the same positive zero. In the endpoint-frame experiment on equal-time arc routes, four gates give the largest guaranteed trace separation. Each pairs a real unit on one side with a pure unit along the endpoint axis on the other. They occupy $128$ of the $4096$ addresses. By [@thm-ou-ch03-imported-rh] and the fixed-frequency Landau formula, the twelve prime phases are jointly equidistributed. The probability of selecting one of the four gates under a sharp height cutoff therefore tends to $1/32$. The first $512$ positive zeros select them $11$ times.
 
 There is a quantitative limit when the twelve binary readings are conditionally independent at a common zero height and each has conditional mean $\cos(\gamma\log p)$. Exactly half of the $128$ addresses are positive in each coordinate. Thus all single-coordinate coefficients vanish when the event indicator is expanded in products of signs. Every remaining nonconstant term involves at least two different primes. Taking the conditional expectation and expanding the cosines produces frequencies whose associated positive rationals, and their reciprocals, involve at least two distinct primes. The prime-power term in Landau's formula vanishes. Each fixed frequency contributes $O(\log T)$, and there are finitely many. Dividing by the positive-zero count gives a hit probability of $1/32+O(1/T)$. Weighting all positive zeros by $e^{-t\gamma^2}$ instead gives $1/32+O(\sqrt t)$ by partial summation as $t\downarrow0$. On the same first $512$ zeros this probabilistic readout averages about $0.03013999$. [Gate addresses, first hits, and phase averages](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7317417199)
+
+If the instrument can check the joint readings of any eleven bits, what further observable does it need? Fix a zero ordinate and suppose that deleting any bit leaves the same marginal law as in the conditionally independent model above. All $128$ addresses for the four optimal gates have $\chi(z)=\prod_{j=1}^{12}z_j=1$. On the real-unit side all three signs change between the two trigram seeds. On the pure endpoint-axis side exactly one changes. This gives four sign changes in total.
+
+Write $m_j=\cos(\gamma\log p_j)$. Under full conditional independence an address has probability $2^{-12}\prod_j(1+z_jm_j)$, and the hit probability is $H_0$. For any law with the same eleven-bit marginals, its difference from the product law changes sign across each edge that flips a single bit. It therefore equals $2^{-12}\lambda_\gamma\chi(z)$ at every address. The probability of hitting one of the four gates is exactly $H_0+\lambda_\gamma/32$, where $\lambda_\gamma=\mathbb E[\chi\mid\gamma]-\prod_jm_j$. Measuring the mean product of all twelve bits supplies the missing reading. Both choices $\lambda_\gamma=\pm\prod_j(1-|m_j|)$ preserve nonnegativity and every eleven-bit marginal. Average with equal weight over the positive zeros $0<\gamma\le T$, counting multiplicities, and let $T\to\infty$. Joint equidistribution of their phases gives limiting hit probabilities $[1\pm(1-2/\pi)^{12}]/32$ for these two preparations. [Parity and two attainable preparations](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327846893)
 
 `ARGUED` The origin-free arc equivalence of §15.5.2 also tests successive applications of the same word. Sample one word under the Haar law with endpoint $F(x)=gx\bar h$ and apply this entire word twice at a fixed native input ray $x$. The squared normalized dot product gives equal fidelities for the arcs $(x,F(x))$ and $(F(x),F^2(x))$ because $F$ is an isometry. The heap condition $(a,b)\sim_\Omega(c,d)$ means $ab^{-1}d=c$ in the ray group, equivalently $ba^{-1}=dc^{-1}$. Set $E_x=F(x)x^{-1}=g(xhx^{-1})^{-1}$. Then $E_{F(x)}=gE_xg^{-1}$. Thus all successive increments agree exactly when $g$ commutes with $xhx^{-1}$ in $A_4$, or equivalently when $h$ commutes with $x^{-1}gx$. At a fixed input, exactly 16 of the 64 single gates satisfy this condition (`NUM`, direct enumeration). Each left letter allows either of the two right letters about the conjugated body diagonal. At depth $d\ge1$ put $z=(-1/2)^d$. The one-sided mass on the Klein four subgroup is $u=(1+2z)/3$ from its quotient of order three, and the identity has mass $e=u/4$ by the table. The remaining order-three mass is shared equally among four diagonal lines. Conjugation by $x$ preserves this law. Counting commuting pairs with an identity, two nonidentity involutions, or order-three elements on the same diagonal gives the Haar probability of equal directed increments,
 
@@ -756,6 +766,81 @@ p_{\mathrm{succ}}^{(1)}(T)=\frac12+\frac{\lambda^3}{32}a_T^3+O(e_T).
 $$
 
 This determines the optimal asymptotic leading coefficient, with finite-$T$ deviation controlled by $O(e_T)$. The call queries an already constructed $H$, whose construction still uses three independently sampled slots and the label synthesis or inverse access specified above. The calibrated vectors describe probability bias in a registered frame. Relating them to actual arc tangents and physical clocks requires a path and elapsed-time model.
+
+**Sharp budget for repeated ordinary calls.** `ARGUED` Fix a positive admissible $\lambda$ as above. The unknown setting $h\in\{0,1\}$ stays the same across calls. Each ordinary call draws a fresh independent $H$, with independent sampling in its three slots. The budget $n$ counts ordinary calls to already constructed composites under the ideal access and construction assumptions above. Allow arbitrary ancillas, entanglement across calls, adaptive operations and stopping rules using at most $n$ calls. Let $p_n(T)$ be the optimal equal-prior success probability and put
+
+$$
+\epsilon_T=\frac{\lambda^3}{8}a_T^3,\qquad
+\Psi_{T,h}=\Lambda_{h\epsilon_T}\otimes\mathcal D,\qquad
+\Lambda_\epsilon(A)=\frac{\operatorname{Tr}(A)}2I_2+
+\epsilon\frac{\sigma_2\operatorname{Tr}(\sigma_2A)}2.
+$$
+
+For sufficiently large $T$, $0<\epsilon_T<1$. This pair of surrogate channels is exactly equivalent to the classical experiment of $n$ independent signs $B_i\in\{\pm1\}$ with $\Pr_h(B_i=1)=(1+h\epsilon_T)/2$. Every adaptive policy's final state is obtained by applying a channel independent of $h$ to this same sign sequence. Preparing a product of left $P_+$ and a fixed right state, then measuring left $\sigma_2$ on each call, directly recovers the sign. Consequently
+
+$$
+\begin{aligned}
+p_n^{\mathrm{sur}}(T)&=\frac12\left[1+\operatorname{TV}\left(\operatorname{Bin}(n,1/2),
+\operatorname{Bin}(n,(1+\epsilon_T)/2)\right)\right],\\
+|p_n(T)-p_n^{\mathrm{sur}}(T)|&\le Cne_T.
+\end{aligned}
+$$
+
+The constant $C$ is independent of $n$, the policy and the ancillary dimension. Under each hypothesis, the trace-norm distance between the final states of an actual policy and the same surrogate policy is also at most $Cne_T$. Writing $\Phi$ for the standard normal distribution function, as $T\to\infty$ we have
+
+$$
+p_n(T)\longrightarrow
+\begin{cases}
+1/2,&n\epsilon_T^2\to0,\\
+\Phi(\sqrt\tau/2),&n\epsilon_T^2\to\tau\in(0,\infty),\\
+1,&n\epsilon_T^2\to\infty.
+\end{cases}
+$$
+
+For fixed $0<\delta<1/2$, the minimum number of ordinary calls giving equal-prior average error at most $\delta$ satisfies
+
+$$
+n_{\min}(T,\delta)\sim\frac{4[\Phi^{-1}(1-\delta)]^2}{\epsilon_T^2}
+=\frac{256[\Phi^{-1}(1-\delta)]^2}{\lambda^6a_T^6}
+\sim\frac{256[\Phi^{-1}(1-\delta)]^2}{\lambda^6}(\log T)^6.
+$$
+
+**Proof.** The preceding full process law controls the two channels individually. Both sides of the baseline average to $\mathcal D$, the zero rotation block gives $\Psi_{T,0}$, and the rank-one block gives $\Psi_{T,1}$. The trace-norm estimate on each signed unitary term therefore gives
+
+$$
+\sup_{A,\omega}\|((\Phi_{T,h}-\Psi_{T,h})\otimes\operatorname{id}_A)(\omega)\|_1
+\le Ce_T\qquad(h=0,1),
+$$
+
+where the supremum runs over all ancillas and extended input states. For a common simulator, let $M_b$ measure $\sigma_2$, prepare $P_{bs}$ when the result is $s$, and apply $\mathcal D$ on the right. Mixing these two fixed maps with a sign $b$ of mean $h\epsilon_T$ gives exactly $\Psi_{T,h}$. Substitute this simulation into any policy in order. Conditional on all $n$ independent signs, its initial state, measurements, records and later operations are independent of $h$. Pad a stopped policy with unused signs. This proves the upper bound by the same classical experiment for every policy. On input $P_+$ the output sign is $b$, so fixed preparation and readout attain the bound. The sequence likelihood ratio depends only on the positive-sign count, and conditional on the count the sequence is uniform under both hypotheses. Thus the count retains all discrimination information, giving the binomial formula. This is a direct instance of environment-parametrized and environment-seizable channels in [Wilde, Berta, Hirche and Kaur, §VII.2, Definition 36 and Theorem 37](https://arxiv.org/html/1808.01498#S7.SS2).
+
+Replace actual calls by surrogate calls one at a time. The quantum state and classical record before each replacement can be included in the ancilla, the displayed bound controls that replacement, and later operations contract trace norm. The triangle inequality gives $Cne_T$ under each hypothesis, and the binary discrimination formula gives the success bound. Zero counting also gives
+
+$$
+\frac{e_T}{\epsilon_T^2}=O_\lambda\!\left(\frac{(\log T)^7}{T}\right)\longrightarrow0.
+$$
+
+Thus the hybrid error vanishes when $n\epsilon_T^2$ is bounded. For a finite positive limit, write $S_n=\sum_iB_i$. The likelihood ratio is $\prod_i(1+\epsilon_TB_i)$. The optimal equal-prior test chooses $h=1$ above the following threshold, with arbitrary randomization at equality,
+
+$$
+\frac{S_n}{\sqrt n}\ge
+-\frac{\sqrt n\log(1-\epsilon_T^2)}{\log((1+\epsilon_T)/(1-\epsilon_T))}
+\longrightarrow\frac{\sqrt\tau}{2}.
+$$
+
+Under either hypothesis, $(S_n-nh\epsilon_T)/\sqrt{n(1-h^2\epsilon_T^2)}$ tends to the standard normal law. The signs within each row are independent, centered third absolute moments are uniformly bounded, and variances tend to one. Hence [Berry's normal approximation bound](https://doi.org/10.1090/S0002-9947-1941-0003498-3) gives a uniform distribution-function error $O(n^{-1/2})$, and the tie probability at the threshold vanishes. Both conditional errors tend to $1-\Phi(\sqrt\tau/2)$.
+
+At the zero limit, the sign product law has $\chi^2$ divergence $(1+\epsilon_T^2)^n-1$ relative to the fair product law. Since $\operatorname{TV}\le\sqrt{\chi^2}/2$, success tends to $1/2$, including bounded $n$.
+
+The midpoint test $S_n\ge n\epsilon_T/2$ also bounds either surrogate error by $\exp(-n\epsilon_T^2/8)$ using [Hoeffding's bounded-sum inequality](https://doi.org/10.1080/01621459.1963.10500830). If $n\epsilon_T^2\to\infty$, fix $M>0$ and apply Pauli readout with the likelihood test to just the first $\lfloor M/\epsilon_T^2\rfloor$ calls. Its actual success has lower limit at least $\Phi(\sqrt M/2)$. Letting $M\to\infty$ gives the third regime without requiring $ne_T\to0$ for the full budget.
+
+For fixed $\delta$, put $c_\delta=4[\Phi^{-1}(1-\delta)]^2$, take $0<\eta<c_\delta$, and set the integer budgets $n_\pm=\lfloor(c_\delta\pm\eta)/\epsilon_T^2\rfloor$. Apply the finite limit at these two budgets. The smaller budget cannot reach the target, and fixed Pauli readout with the likelihood test attains it at the larger budget. Optimal success is monotone in the call cap, so $n_-<n_{\min}(T,\delta)\le n_+$ for sufficiently large $T$. Letting $\eta\downarrow0$ proves the minimum-call asymptotic.
+
+For $\delta\ge1/2$, zero calls suffice. For $\delta=0$, no finite budget suffices at any finite $T$ with eligible zeros. Each conditional sign probability is at least $(1-2/\pi)/2>0$, so the two settings have the same support of finite slot records and hence a common composite-label support after the same finite multiplication. Their finite independent product laws have total variation strictly below one, and every call policy is common post-processing of these labels.
+
+If all calls instead retain one sampled composite label, the same post-processing argument bounds success at every budget by $1/2+\operatorname{TV}(\mathcal L_{T,0}(H),\mathcal L_{T,1}(H))/2=1/2+O(a_T^3)$. The sharp budget here uses a fresh draw on each call.
+
+[Appendix A's calibrated cubic-moment estimation](appendix-a-cayley-label-information.md#ou-folded-prime-three-partitions) also has a sixth-power logarithmic scale. The common simulator here supplies the converse for arbitrary adaptive quantum probes and the exact Gaussian constant.
 
 **An observable obstruction from a shared ordinate.** Now all three slots use one $\Gamma$, with all $18$ offsets still independent. Choose the quotient generator so that $c(u_s)=s_1s_2s_3\in\{\pm1\}\subset\mathbb Z/3$. Reversing both class names leaves the result unchanged. For one side $J$, put
 

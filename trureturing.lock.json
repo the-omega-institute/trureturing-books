@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "c19bf33056c0ea287c2487532dfac055050c88cd",
-  "pinned_at": "2026-12-01T23:29:22Z",
+  "pinned_at": "2026-12-01T23:36:58Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14269,6 +14269,32 @@
       "statement_id": "sha256:b018e35012d6c1a35501421f3161b5b441612348bcb8c4d908098c33342636c0",
       "line": 98,
       "signature": "theorem mirror_sequence (N a b : ℚ) (hN : 0 < N) (hab : a^2+b^2=N) : horizontal N a b ≠ 0 ∧ ∃ A B : ℕ → ℚ, (∀ k, (A k)^2 + (B k)^2=N) ∧ Tendsto (fun k => (measured N (A k) (B k):ℝ)) atTop (𝓝 (measured N a b:ℝ)) ∧ Tendsto (fun k => (horizontal N (A k) (B k):ℝ)) atTop (𝓝 (-(horizontal N a b:ℝ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.odd_quarter_turn_antipodes",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 83,
+      "signature": "theorem odd_quarter_turn_antipodes (g η : ℝ) (hturn : ∃ k : ℤ, 2 * η = (2 * (k : ℝ) + 1) * π) : (∀ δ, readout δ g η - readout δ (g + 2) η = (π : Real.Angle)) ∧ IsLeast (Set.range fun δ : ℝ => separation δ g 2 η) (π / 2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation",
+      "name": "D5.S3.Geometry.WrappedGyroscope.TwoSpeedSeparation.two_speed_minimax",
+      "kind": "theorem",
+      "statement_id": "sha256:92392f2678e003892e3c9442716c5036a1766731e7dbcd567c4fe8c96de216dd",
+      "line": 42,
+      "signature": "theorem two_speed_minimax (g h η : ℝ) : IsLeast (Set.range fun δ : ℝ => separation δ g h η) (dist ((h * η : ℝ) : Real.Angle) 0 / 2)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

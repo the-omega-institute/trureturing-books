@@ -28,11 +28,7 @@ $$
 
 The signed analyzer above gives zero for direct followed by its own reverse and $\sin J$ for folded followed by reverse direct, with the same scores after past–future reflection. A deterministic closed score error below $\sin J/2$ is necessary and sufficient for disjoint report intervals. The shortest route has strictly less length, because a right corner at a regular point cannot minimize length. On the same registered curves the round loop integrand is $\cos(\pi/4+\sqrt2u)-1/\sqrt2$, strictly between zero and $f'(u)/\sqrt2$ for $-a\le u<0$. Its angle and spin half-angle differ from the body transports. These exact right-join routes and the reflection-invariant analyzer thus distinguish the geometric transport law on the actual arc boundary. The endpoint heap has chain-independent endpoint transports, so its closed comparison would be the identity. A joint registration of the actual metric parallel transport and the endpoint equivalence must account for this nontrivial holonomy.
 
-**A coherent reference with an uncertain relative clock (`MODEL / ARGUED / CERT`).** Use the four positive ordinates within $10^{-6}$ of $14.134725,21.022040,25.010858,30.424876$ from the [zero enclosures](appendix-a-transfer-spectrum.md), on the critical line by [@thm-ou-ch03-imported-rh]. Put $a_i=\gamma_i/64$ with cyclic indices. Each stage has a uniform marginal distribution on $\{\pm a_i\}$. For the eight signed lines $D_i=a_{i+1}-a_i$, $S_i=a_{i+1}+a_i$, choose one ordered cell from $(-a_i,a_{i+1})$, $(a_i,a_{i+1})$, respectively, or its transpose. Put mass $1/16$ on each chosen cell and its simultaneous sign reversal. As an additional preparation rule, an analyzer score below $1/400000$ selects all forward cells, while a score above it reverses $D_1,S_2,S_3,S_4$. The preceding bounds on $J$ put the direct and folded returns on opposite sides of this threshold.
-
-For a probability law $P$ let $U_P(\sigma,h)=\sum_{x+y=\sigma}P(x,y)e^{ih(y-x)/2}$. Both preparations have the same labelled powers $|U_P(\sigma,h)|^2$ at $0$ and $0<h\le0.01$. In $L^2(P)$ take the constants as the memory line. Each normalized stage indicator projects squared norm $1/8$ onto this line, yet the Gram ranks of the centered indicators are $11$ and $13$. Among all simultaneously sign-symmetric laws with these exact powers and uniform marginals there are eighteen feasible preparations. In the bipartite graph of the two labelled stages, each connected component contributes one relation between the indicator families. With sixteen vertices and $c$ components, removing the constant leaves rank $15-c$. Ten preparations have rank 11 and eight have rank 13.
-
-Mix each coefficient coherently at equal gain with the reference $i e^{i\sigma\tau}U_Q(\sigma,h)$, using conjugate quadrature on the opposite line. Allow each explanation of the report to fit its own relative clock $|\tau|\le2$. Give $Q$ the signed-line masses $(0.56503,0.68893,1.31107,0.68893,0.74604,0,0,0)/8$ in the order $(D_1,\ldots,D_4,S_1,\ldots,S_4)$, equal masses on the opposite lines and equal splits between transposes. The mixed powers on the listed lines are $|(U_P+i e^{i\sigma\tau}U_Q)/2|^2$. For the specified pair $S_1$ has the same preparation phase, so its reading constrains the difference between the fitted clocks. For this rational reference and every $0<h\le0.01$, errors below $0.000448h$ in maximum absolute mixed power suffice to identify the rank. Optimizing over all simultaneously sign-symmetric references with the specified support and uniform marginals, the limiting optimal error radius divided by $h$ lies in $(0.000449099,0.000449102)$ and is attained in the limit by a reference supported on the four difference lines and $S_1$ alone, with both signs. Its optimal masses depend on the four realized ordinates. These bounds concern coherent addition of population coefficients with stable gain and quadrature and exact original powers. [Clock minimization, rank enumeration and rational interval bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7309232036)
+The same two scores can select two probability laws with identical spectral powers. Their [centered indicator ranks can be distinguished by a coherent reference](appendix-a-actual-normal-frame-dynamics.md#ou-coherent-rank-unknown-relative-clock).
 
 ## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor-transport}
 
@@ -412,6 +408,20 @@ Fix $e/h$. The coefficient $p+2$ can be approached with common endpoints and ref
 
 Apply the preceding correction with the two extra legs in $[R+h,R+2h]$. The original difference of log cosines is negative and has magnitude at most $W^3\sup_{[L,R]}|\phi^{(3)}|$. For fixed $p$ and sufficiently small $h$, this is below the available correction $h^2/4$. Continuity gives equal cosine products and retains the mesh discrepancies and total angle. For each finite $j$, further reduce $h$ so that all normal arcs stay in a regular inverse Gauss chart. The prefix-product construction then aligns the endpoints. Varying the number of legs and the mesh scale this way gives the supremum $p+2$ for the uniform coefficient.
 
+`MODEL / ARGUED` Actual Riemann zeros can set the mesh. The frozen classical RH [@thm-ou-ch03-imported-rh] gives $\rho=1/2+i\gamma$. For $\gamma>0$, the Cayley value $(\rho-1)/\rho=(\gamma+i/2)/(\gamma-i/2)$ has principal half-angle $h(\gamma)=\arctan(1/(2\gamma))$. Use this half-angle as the normal angle spacing.
+
+For a target height $T$, choose an actual ordinate above it and within a bounded distance. The counting formula in Chapter 3 gives $N(t)=L(t)+O(\log t)$ with $L'(t)=(2\pi)^{-1}\log(t/(2\pi))$. If the absolute remainder is bounded by $K\log t$ for sufficiently large $t$, fix $C>4\pi K$. Then $N(T+C)-N(T)>0$ for sufficiently large $T$, so choose $\gamma\in(T,T+C]$. [The zero count in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
+Let the target tolerance be $e_T=\alpha h(T)/2$, with fixed $\alpha\ge0$ and $p=\lfloor\alpha\rfloor$. Since $h'(t)=-2/(4t^2+1)$,
+$$
+0\le h(T)-h(\gamma)\le \frac{C}{2T^2},
+\qquad
+\frac{2e_T}{h(\gamma)}=\alpha+O_\alpha(T^{-1}).
+$$
+The ratio stays at least $\alpha$ and tends to $\alpha$, so it eventually belongs to $[p,p+1)$. One-sided zero selection thus preserves the intended step even when the calibration falls on an integer threshold.
+
+If a regular inverse Gauss ball of radius $R_*$ surrounds the anchor, put $h=h(\gamma)$ and $j=\lfloor R_*/(4(p+5)h)\rfloor$. For sufficiently large $T$, the total normal angle of either route above is at most $(2j+1)(p+5)h<R_*$. The routes share their endpoints and reference duration, with sampled discrepancy $ph/2\le e_T$. The gap at rank $j$ is $(p+2)h(\gamma)(1-1/j)$, within $O(T^{-2})$ of the target envelope $(p+2)h(T)$. The frozen theorem supplies the real part of the zero, the counting remainder controls the height selection, and the Cayley half-angle calibrates this normal clock.
+
 `MODEL` Physical comparison of clocks in different regions uses a spacetime metric. In a static model with metric $-c^2\mathcal N(q)^2dt^2+g_{\rm body}$ and $\mathcal N(q)>0$, stationary clocks at two sites tick at their respective values of $\mathcal N(q)$ relative to the same static coordinate time. A moving clock integrates $d\tau/dt=\sqrt{\mathcal N(q)^2-\|\dot q\|_{g_{\rm body}}^2/c^2}$ along its timelike worldline. The normal clock potential gives an endpoint equivalence class. Interpreting that class as a physical clock comparison requires a metric and a coupling to the clocks. [Arrival time and proper time along two routes](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)
 
 Close both routes along the same shortest arc and remove the laboratory direction labels. The average initial-to-final inner product of three orthonormal tangents still gives one third of the transport trace. More generally, take positive acute leg angles $p,q$ and $x,y,z$ with the same total length $s$ and cosine product $H$. A given triple has a matching pair precisely when $s<\pi$ and $\max(0,\cos s)<H\le\cos^2(s/2)$, since $2H=\cos s+\cos(p-q)$. Let $A_1,A_2$ be the principal rotation angles for the one-turn and two-turn paths. The excess of a spherical right triangle satisfies $\tan(H_{uv}/2)=\tan(u/2)\tan(v/2)$. The two triangles in the fan of the three-leg path rotate about perpendicular axes, so the real part of their rotor product is the product of their half-excess cosines. Both routes therefore satisfy $\cos^2(A_j/2)=2\prod_{v\in I_j}\cos^2(v/2)/(1+H)$, with $I_1=(0,p,q)$ and $I_2=(x,y,z)$.
@@ -704,6 +714,17 @@ $$
 
 Thus $h'=q_a'-q_b'>0$. Throughout the first half $N_{\mathrm{e}}\ge N_{\mathrm{l}}$, with strict inequality on an open interval inside the bump. This idealized midpoint switch distinguishes the two orders. On a small symmetric interval at the midpoint where the lapse profiles agree, both clocks can instead use the same smooth transition in slowness $p=1/v$. If slownesses at reflected positions sum to $1/a+1/b$, the transition preserves both the coordinate duration and the proper-time gap.
 
+Two unit-length cells give a wholly rational instance. Set $c=1$, use slowness $5/3$ in the first cell and $125/117$ in the second, and let the two lapses occur in orders $(39/25,1)$ and $(1,39/25)$. The four values of $F(N,p)=\sqrt{N^2p^2-1}$ form the matrix below, with rows in slowness order and columns in lapse order $1,39/25$.
+
+$$
+\begin{pmatrix}
+4/3 & 12/5\\
+44/117 & 4/3
+\end{pmatrix}.
+$$
+
+Each positive entry squares to the corresponding $N^2p^2-1$. Both routes have coordinate duration $320/117$. Their proper times are $1624/585$ and $8/3$, a gap of $64/585$. At one common constant speed the piecewise-constant model adds one unit-length contribution for each lapse, so exchanging their order preserves the sum.
+
 To measure $N(x)$, repeat the trip along a single route, varying the speed only in a small interval around arclength $x$. Allow instantaneous turns at joins as in the piecewise route model. Choose $x$ in the interior of a smooth leg and a common constant baseline $1/b<p_0<1/a$ for the slowness $p=dt/ds=1/v$. Take a smooth $\psi$ compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$. Make one run at $p_0$ and one at each of the two slownesses
 
 $$
@@ -729,6 +750,22 @@ $$
 $$
 
 The limit uses continuity of $N$ at $x$ and $\int\psi^2=1$. On this range the denominator of $Z(N)=c^{-2}/[N(p_0^2-c^{-2}/N^2)^{3/2}]$ increases strictly with $N$, so $Z$ is strictly decreasing. Exact arrival data determine $N(x)$ uniquely. Varying $x$ along each leg recovers the profile in arclength order, with values at joins and endpoints supplied by continuity. If each raw reading has absolute error at most $\delta$, the error bound in the displayed quotient is $4\delta/(\kappa^2 r^3)$. At fixed positive $\delta$ this bound grows as the probe interval shrinks.
+
+### Carried-clock and hexagram readings on four closed routes {#ou-four-route-clock-hexagram}
+
+`ARGUED` At the base point $A$ with cleared normal $n_0=(1,7,0,0)/5$, use the loops $L=(0,1,2,0)$ and $R=(0,1,3,0)$ and unit tangents $E=j,G=k$. Set $d_X=(3E+4G)/5$ and $d_Y=(4E+3G)/5$. For $H=X,Y$, follow the minor normal arc from $n_0$ to $p_H=(199n_0+40d_H)/201$ and retrace it. The inverse Gauss map gives the excursion $H$ on the body. [Loops and transport matrices](#ou-body-normal-bilateral-rotor-transport)
+
+Since $n_0\cdot d_H=0$, we have $\|p_H\|^2=(2\cdot199^2+40^2)/201^2=2$. At normal angle $\theta$ from the base, the first coordinate of the unit normal $N$ is $\cos\theta/(5\sqrt2)$, so the arc stays in the regular belt and $N_A\cdot N=\cos\theta\ge199/201$. At vertices $0,1,2,3$ of $L,R$ the base overlaps are $1,24/25,1/50,1/50$. Interior normals on each minor arc are positive combinations of its endpoints, so $\Phi_A=-\log(N_A\cdot N)$ is defined throughout.
+
+Read each route from left to right in $XLRY,\ XRLY,\ YLRX,\ YRLX$. The reflection exchanging $j,k$ fixes $A$ and the first coordinate and maps $X,L$ isometrically to $Y,R$, respectively. Thus corresponding blocks have equal lengths and identical $U,\Phi_A$ profiles in arclength. Writing $D$ for the total length, every route returns to $A$ at its arclength midpoint after two blocks.
+
+In cleared normal coordinates $z=\sqrt2N$, take the ball of radius $1/25$ about $p_X$. On $Y$ we have $3z_j-4z_k=0$, and on every edge of $L,R$ either $z_j$ or $z_k$ vanishes. The respective distances from $p_X$ to these three hyperplanes are $56/1005,24/201,32/201$, all greater than the radius. Set $\rho(t)=e^{-1/t}$ for $t>0$ and $\rho(t)=0$ otherwise. In the static metric $g=-c^2n^2dt^2+g_B$, the lapse $n=1+\rho(1-625\|z-p_X\|^2)$ inside the ball and $1$ outside is smooth. Only $X$ encounters $n>1$, over a positive length. Each route traverses every block once, giving the same lapse occupation measure $(n\circ\Gamma)_*ds$ and the same total proper time at every constant speed $0<v<c$. [Constant-speed sweep](#ou-clairaut-proper-time-speed-sweep)
+
+Start all four clocks together at zero at $A$, prescribe speed $a=c/4$ until the midpoint and switch instantaneously to $b=c/2$. All return to $A$ at $T=D(1/a+1/b)/2=3D/c$. With $q_v(n)=\sqrt{n^2/v^2-c^{-2}}$, put $h=q_a-q_b$. Since $n^2\ge1>5/16=(a^2+b^2)/c^2$, we have $h'>0$. Only $X$ contributes above the baseline lapse $1$, so the clock reads $\tau_{\mathrm e}$ for $X$ first and $\tau_{\mathrm l}$ for $X$ last, with gap $\tau_{\mathrm e}-\tau_{\mathrm l}=\int_X[h(n)-h(1)]\,ds>0$. [Midpoint speed switch](#ou-clairaut-ordered-lapse)
+
+Transport the same initial $E$ on every route. Each excursion $X,Y$ composes an outward transport with its inverse. For $L$ followed by $R$, the terminal tangent $V=RLE$ has $G$ component $(10/51)(-20/51)=-200/2601$. For $R$ followed by $L$, we have $RE=E$, so $V=LRE=LE$ has zero $G$ component.
+
+In the same ambient quaternion frame, apply one of the 64 hexagram gates to $V$ at arrival, with $u_L=(1+i+j+k)/2,\ u_R=(1-i+j-k)/2$. The gate returns $u_LV\bar u_R$. Its real part is the probe overlap $\langle V,\bar u_Lu_R\rangle=-G\cdot V$, since $\bar u_Lu_R=-k$. The scalar intensity is $I(V)=(G\cdot V)^2$. Writing $I_*=(200/2601)^2=40000/6765201$, the (proper time, scalar intensity) pairs for the four routes in the order listed are $(\tau_{\mathrm e},I_*),(\tau_{\mathrm e},0),(\tau_{\mathrm l},I_*),(\tau_{\mathrm l},0)$. The spatial motion follows the prescribed loops. The hexagram gate serves only as a terminal probe. [Scalar intensity of the 64 hexagrams](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
 
 ## One and two right joins on the actual boundary {#ou-waist-one-two-right-joins}
 
