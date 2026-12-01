@@ -142,6 +142,30 @@ Both are positive semidefinite. Their exact features in the complexified Hilbert
 
 For the rational actual direct/folded right join with overlaps $24/25$, $23/41$, and $552/1025$, the clocks agree at $t=\log(1025/552)$. The relative tangent rotation has cosine $1559/1577$ and in dimension three the invariant trace reading is $1565/1577$. Hence the two real-time feature distance squares are determined by the Gram entry $K_{DF}=1565/1577$, giving $\|\Phi_D-\Phi_F\|^2=24/1577$. The Euclidean feature distance square is $L(2\kappa t)\,24/1577>0$. In the rotated plane the fixed unit probe separation is $6/\sqrt{1577}$. The scalar elapsed equivalence and path-dependent frame distinction therefore coexist in an explicitly positive spectral algebra.
 
+`ARGUED` **Self-calibration with separately unknown gains.** The same geometric witness also compares effective route delays without prior knowledge of either fixed detector amplitude. More generally, fix registered tangent isometries $T_1,T_2$ with calibrated geometric factor $r=\operatorname{tr}(T_1^*T_2)/d$ satisfying $0<r\le1$. The route clocks $t_i>0$ are known; positive clock gains $\kappa_i$ and detector amplitudes $a_i$ are separately unknown, with no equality assumed. Put $s_i=\kappa_i t_i$. The absolute marks $\Lambda_1,\Lambda_2$ have the same nondegenerate probability marginal $\mu$ on finite positive real numbers, with arbitrary coupling; here $L(u)=\int e^{-u\lambda}d\mu(\lambda)$. Specify instrument outputs $Z_i=a_i e^{-s_i\Lambda_i}T_i$, with $\kappa_i,a_i,T_i$ fixed across records and no added noise or offset. Use the uncentered population second-moment reading
+
+$$
+\rho=\frac{\mathbb E\operatorname{tr}(Z_1^*Z_2)/d}
+{\sqrt{\mathbb E\|Z_1\|_{\rm HS}^2\,\mathbb E\|Z_2\|_{\rm HS}^2}}
+=r\,\frac{\mathbb E e^{-s_1\Lambda_1-s_2\Lambda_2}}
+{\sqrt{L(2s_1)L(2s_2)}},
+\qquad \|M\|_{\rm HS}^2=\operatorname{tr}(M^*M)/d .
+$$
+
+Then exactly
+
+$$
+0<\rho\le r,\qquad
+\rho=r\quad\Longleftrightarrow\quad
+s_1=s_2\ \text{and}\ \Lambda_1=\Lambda_2\ \text{almost surely}.
+$$
+
+To prove this, the two positive exponential variables have finite nonzero second moments, so normalization cancels $a_1,a_2$ and Cauchy–Schwarz gives the bound. Equality holds exactly when $e^{-s_1\Lambda_1}=c e^{-s_2\Lambda_2}$ almost surely for some $c>0$. Taking logarithms gives $s_1\Lambda_1=s_2\Lambda_2-\log c$. Let $Q(p)$ be the common marginal quantile for $0<p<1$. Positive affine transformations preserve quantiles, so $s_1Q(p)=s_2Q(p)-\log c$ for every $p$. A nondegenerate finite mark has two different finite quantiles; subtracting yields $s_1=s_2$, then $c=1$ and $\Lambda_1=\Lambda_2$ almost surely. Substitution proves the converse. No first or second moment of the marks is required.
+
+For the rational direct/folded witness, insert $r=1565/1577$ and the common $t=\log(1025/552)>0$. Saturation at this one population reading certifies both $\kappa_D=\kappa_F$ and persistence of the absolute mark across routes. In general it certifies $\kappa_1t_1=\kappa_2t_2$, or relative gain $\kappa_1/\kappa_2=t_2/t_1$; the saturation value alone determines neither the common absolute gain nor the detector amplitudes. The witness transports remain different at saturation because $r<1$. This supplements [the equal scalar clock example in G.2](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram) with a normalized cross second moment of positive exponential outputs.
+
+The common nondegenerate marginal is essential to the equivalence. If both marks are the same constant $\lambda_0>0$, then $\rho=r$ for any positive $s_1,s_2$. Allowing different marginals also permits saturation with $s_1\ne s_2$ by setting $\Lambda_2=(s_1/s_2)\Lambda_1$. At $r=0$ the reading is always zero, hence its exclusion. This result concerns exact population readings and supplies no finite-sample or near-saturation error bound. The critical-line input is [the imported RH](lean:D5/S3/Zeros/GRH.riemannHypothesis): it makes the frequencies of the book's full zero occurrence law real; zero counting supplies normalization and nondegeneracy. The equivalence itself applies to any $\mu$ as above. Positive exponential response, fixed detector amplitudes, common marginals and registered transport are separate instrument assumptions, which RH does not imply; the test does not identify zero signs.
+
 These kernels also connect directly to the prime smoothing in the book. Let $P_v(s)$ be the Gaussian-variance-$v$ smoothing of the two-sided prime-power weights at $\pm\log n$, and subtract its pole and gamma contributions under the convention in the composable smoothing windows, obtaining the residual $R_v(s)=-\sum_\gamma e^{-v\gamma^2/2}\cos(s\gamma)$. By the imported RH the frequencies are real. Since $(b^2+\gamma^2)^{-1}=\frac12\int_0^\infty e^{-v(b^2+\gamma^2)/2}dv$, absolute summability of the Poisson law permits integration of this combined residual and gives
 
 $$
