@@ -379,6 +379,21 @@ $$
 $$
 在任何正的充分小尺度，此角均大于零。
 
+`MODEL` 对于这两条路线，转角在多大程度上取决于选择的联络？固定所有顶点、弧和时钟，在左不变向量场上使用[双不变联络族](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-invariant-frame-rectangle) $\nabla^\lambda_XY=\lambda[X,Y]$，其中 $0\le\lambda\le1$。两条折路的标架相对转角取主值时为
+$$
+\Phi_\lambda=4\arcsin b,\qquad
+b=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)} .
+$$
+在参数区间的两个平坦端点，两条路线的输运相同。对每个内部参数，两路均有输运差。角差在 Levi-Civita 值 $\lambda=1/2$ 处最大，因为两正弦之积的两倍等于 $\cos((2\lambda-1)h)-\cos h$。固定 $\lambda$ 缩小弧时，转角为 $2\lambda(1-\lambda)c^2+O(c^4)$。
+
+`ARGUED` 写 $U_+=e^{hp}$、$U_+^{-1}Q=e^{hv}$，其中 $p,v$ 为体坐标中的单位纯虚方向，令 $B=p\times v$。由折角为直角得 $p\cdot v=0$。对 $Q$ 取向量部分，得到 $\sin c\,j=\sin h\cos h(p+v)+\sin^2 h B$。用 $\perp$ 表示到 $j$ 的正交补的投影，便有 $(p+v)_\perp=-\tan h\,B_\perp$、$B\cdot j=\sin^2 h/\sin c$ 及 $|B_\perp|=\cos h/\cos(c/2)$。在体方向为 $p$ 的一段上，左坐标中的平行输运由 $e^{-\lambda hp}$ 共轭给出。正号路线的乘积为 $T_+=e^{-\lambda hv}e^{-\lambda hp}$。因 $j$ 的共轭将 $U_+$ 送到 $U_-$ 且固定 $Q$，负号路线的乘积是 $T_+$ 经 $j$ 共轭的结果。直接相乘给出 $\operatorname{Re}T_+=\cos^2(\lambda h)$ 和 $(\operatorname{Im}T_+)_\perp=b e$，其中 $e=B_\perp/|B_\perp|$。因此相对旋子 $R=T_-^{-1}T_+$ 的实部为 $1-2b^2$。又因 $b\le(1-\cos h)/(2\cos(c/2))<1/\sqrt2$，所取旋子实部为正，得到上式所示的主转角。
+
+仅测 $\Phi_\lambda$ 时，$\lambda$ 和 $1-\lambda$ 的读数相同。若另在已标定的初始标架中读取相对旋转，并由正号路线确定 $e$ 的方向，则四元数乘法给出 $(\operatorname{Im}R)\cdot e=2b\cos^2(\lambda h)$。因此当 $0<\lambda<1$ 时，固定任一 $0<c<\pi/2$ 的同一对路线便能定出参数，
+$$
+\lambda=\frac1h\arccos\sqrt{\frac{(\operatorname{Im}R)\cdot e}{2\sin(\Phi_\lambda/4)}} .
+$$
+角差及其带符号的标架分量从同一次输运实验中保留了不同的信息。
+
 还能在第一段弧的中点加测一次。该点的单位四元数为 $(1+U_\pm)/\sqrt{2(1+\cos h)}$。代入 $H$ 得到两个 $j$ 分量互为相反数，间距为
 $$
 \frac{2\sin(c/2)\sin\beta}{1+\cos h}=\tfrac14c^2+O(c^4),

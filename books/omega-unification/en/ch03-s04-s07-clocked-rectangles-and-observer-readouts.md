@@ -379,6 +379,21 @@ $$
 $$
 The angle is positive at every sufficiently small positive scale.
 
+`MODEL` For the same two routes, how much of this angle comes from the chosen connection? Keep all vertices, arcs and clocks fixed and use the [bi-invariant family](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-invariant-frame-rectangle) $\nabla^\lambda_XY=\lambda[X,Y]$ on left-invariant fields, with $0\le\lambda\le1$. In the principal branch the relative frame rotation angle of the two broken routes is
+$$
+\Phi_\lambda=4\arcsin b,\qquad
+b=\frac{\sin(\lambda h)\sin((1-\lambda)h)}{\cos(c/2)} .
+$$
+The two flat endpoints of the parameter interval give identical transport on the two routes. Every interior parameter separates them. The angle is largest at the Levi-Civita value $\lambda=1/2$, since twice the sine product equals $\cos((2\lambda-1)h)-\cos h$. At fixed $\lambda$ the angle is $2\lambda(1-\lambda)c^2+O(c^4)$.
+
+`ARGUED` To compute it, write $U_+=e^{hp}$ and $U_+^{-1}Q=e^{hv}$ for the unit imaginary body directions, and put $B=p\times v$. The right corner gives $p\cdot v=0$. The vector part of $Q$ gives $\sin c\,j=\sin h\cos h(p+v)+\sin^2 h B$. With $\perp$ denoting projection perpendicular to $j$, this yields $(p+v)_\perp=-\tan h\,B_\perp$, $B\cdot j=\sin^2 h/\sin c$, and $|B_\perp|=\cos h/\cos(c/2)$. Along a leg with body direction $p$, the parallel equation in left coordinates transports by conjugation with $e^{-\lambda hp}$. On the plus route the product is $T_+=e^{-\lambda hv}e^{-\lambda hp}$. The minus route is its conjugate by $j$, since the reflection takes $U_+$ to $U_-$ and fixes $Q$. Multiplication gives $\operatorname{Re}T_+=\cos^2(\lambda h)$ and $(\operatorname{Im}T_+)_\perp=b e$ with $e=B_\perp/|B_\perp|$. Hence the relative rotor $R=T_-^{-1}T_+$ has real part $1-2b^2$. Here $b\le(1-\cos h)/(2\cos(c/2))<1/\sqrt2$, so $R$ has positive real part and its rotation angle is the one displayed above.
+
+A detector measuring only $\Phi_\lambda$ gives the same answer for $\lambda$ and $1-\lambda$. Suppose it also measures the relative rotation in the labeled initial frame and the first route fixes the sign of $e$. Then quaternion multiplication gives $(\operatorname{Im}R)\cdot e=2b\cos^2(\lambda h)$. For $0<\lambda<1$, one pair of routes at any fixed $0<c<\pi/2$ therefore determines the parameter,
+$$
+\lambda=\frac1h\arccos\sqrt{\frac{(\operatorname{Im}R)\cdot e}{2\sin(\Phi_\lambda/4)}} .
+$$
+The angle and the signed component use different information from the same transport experiment.
+
 One extra reading at the midpoint of the first leg resolves the ambiguity. Its unit quaternion is $(1+U_\pm)/\sqrt{2(1+\cos h)}$. Substitution into $H$ gives opposite $j$ components, separated by
 $$
 \frac{2\sin(c/2)\sin\beta}{1+\cos h}=\tfrac14c^2+O(c^4),
