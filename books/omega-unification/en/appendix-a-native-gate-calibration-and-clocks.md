@@ -748,29 +748,7 @@ $$
 $$
 It is positive at arbitrarily small rational scales. The fifth power comes from the product of two factors. The commutator compares two rotations of order $t^2$, and the sine between their axes is $\sqrt{1-a^4}=2\sqrt2\,t+O(t^3)$. The clock, the fiber phase and the frame are specified readouts of the same paths.
 
-What happens if the two orders are replayed many times? Let $U,V$ be the near-identity unit-quaternion lifts of the round-frame rotations for $AB,BA$. They have the same scalar part $\cos\eta$, with $s=\sin(\alpha/2)$ and
-$$
-\cos\eta=1-s^2(1-a^2),\qquad |U-V|=2s^2\sqrt{1-a^4}.
-$$
-Indeed the reflection interchanging the $i,j$ coordinates fixes $q$, takes $A$ to $B$ and $n_A$ to $n_B$, and reverses the orientation of the tangent space. Their oriented rotation axes consequently have dot product $-a^2$. The two quaternion products differ in the sign of their cross term.
-
-`ARGUED` Raising each product to the $N$th power multiplies the difference of their vector parts by $\sin(N\eta)/\sin\eta$. Their scalar parts still agree. For all sufficiently small $t$, uniformly in $N\ge1$, the principal frame discrepancy between the two $N$-fold replays is therefore
-$$
-4\arcsin\!\left(s^2\sqrt{1-a^4}\,\frac{|\sin(N\eta)|}{\sin\eta}\right).
-$$
-Since $\eta\sim2\sqrt2\,t^3$, the largest achievable discrepancy, interpreted as a supremum over $N$, is $4t^2+O(t^4)$. For the lower bound take the nearest integer to $\pi/(2\eta)$, giving $|\sin(N\eta)|\ge\cos(\eta/2)$. With a fixed time budget $S>0$, the number of complete blocks is $\lfloor S/(8\tau)\rfloor$. Now $N\eta=O(t)$, and the discrepancy is asymptotic to $S t^3/(\sqrt2 K)$.
-
-A different stitching gives a finite limiting frame angle. Follow $AB$ and the reverse of $BA$ in each block. As a reference follow $AB$ and its own reverse. The two blocks again have identical ordered arc times and abelian holonomies. Their round transports are respectively a rotation through $\kappa(t)$ and the identity. Given $0<\delta<\pi$, take $N=\lfloor\delta/\kappa(t)\rfloor$. The resulting discrepancy tends to $\delta$, at an elapsed time $16\tau N$ asymptotic to $2\sqrt2 K\delta\,t^{-3}$. The placement of the reverse paths determines whether the small rotations accumulate about the same axis.
-
-Does a fixed time budget force every ordering to approach the same round-frame reading? For $N=\lfloor S/(8\tau)\rfloor$, form a word using $N$ copies each of $A$ and $B$, in any order. Every word has identical ordered arc times and abelian holonomy. The largest principal angle between the round frames of two such words is of order $t$ as $t\downarrow0$, for every fixed $S,K>0$.
-
-`ARGUED` Choose the near-identity lifts of the single-loop rotations. The quaternion distance from the lift of $B$ to the inverse lift of $A$ is $\varepsilon=s\sqrt{2(1-a^2)}$. This follows from their equal half-angle and the oriented axial dot product $-a^2$. In any word replace every $B$ by that inverse. The new product is the identity, and the chord from the original product is at most $N\varepsilon$ since left and right multiplication preserve quaternion distance. Thus the chord between two original products is at most $2N\varepsilon$, giving an angular upper bound $4\arcsin(N\varepsilon)=O_{S,K}(t)$ at sufficiently small $t$, when $N\varepsilon<1/\sqrt2$ puts the lift on the principal branch.
-
-To attain this order, compare $A^p B^p$ with $B^p A^p$ and pad both by the same word containing the remaining $N-p$ copies of each loop. For $p=\lfloor\lambda N\rfloor$, $0<\lambda\le1$, the same commutator calculation gives a principal angle
-$$
-4\arcsin\!\left(\sin^2(p\alpha/2)\sqrt{1-a^4}\right).
-$$
-Dividing by $t$ gives the limit $8\sqrt2\sin^2(\lambda S/(16K))$. Taking $\lambda=\min(1,8\pi K/S)$ makes this positive at every budget. With the same two native corners, the interleaved words $(AB)^N$ and $(BA)^N$ give an order-$t^3$ discrepancy and grouping them can give an order-$t$ discrepancy. Both tend to zero at fixed budget.
+[Repeating and reordering loops at fixed elapsed time](appendix-a-rational-orthogonal-gates.md#ou-native-repeated-corner-orders) gives the frame-angle bounds for repeated blocks and arbitrary orderings.
 
 ## Spatial curvature from frame comparisons
 
