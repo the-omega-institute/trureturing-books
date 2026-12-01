@@ -346,6 +346,67 @@ The existence and value of a limit for the remainder divided by $\log N$, unifor
 For each fixed $\rho$, the spectral distance decays faster than any inverse power. The preceding example gives the bound $73728/N_j$ for the specified prefixes uniformly over $0<\rho<1$. As $\rho$ tends to $1$, the leading coefficient tends to zero. At $\rho=1$, the sine eigenvectors of the equal-hopping chain give the smallest absolute energy $2\sin(\pi/[2(N+1)])$. By continuity of the finite-matrix eigenvalues, the faster-than-power decay at fixed coupling cannot give a parameter-uniform $o(1/N)$ bound as $\rho$ approaches $1$.
 :::
 
+::: {.remark #rem-ch39-p2e-tribonacci-near-zero-mode-fraction title="Fraction of Near-Zero Modes in Finite Tribonacci Open Chains"}
+**Manual derivation.** Fix $0<\rho<1$. For integers $N\ge1$ and $s\ge0$, take the actual Tribonacci open chain $H$ with hopping $t_i=\rho^{w(W_{s+i})}$ on bond $i$ for $0\le i<N-1$. Use the weights $w$, substitution $\tau=\sigma^4$, and length multiplier $\Lambda=\beta^4$ from [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic]. Let $p_{N,s}(\varepsilon)$ be the number of energies in the closed window $[-\varepsilon,\varepsilon]$, counted with multiplicity and divided by $N$. Put $\alpha=\log(1/\rho)$ and $a_\rho=2\alpha/(\log\Lambda)^2$. For $0<\varepsilon<1$, define using natural logarithms
+
+$$
+u=\log\Lambda\sqrt{\frac{\log(1/\varepsilon)}{2\alpha}}.
+$$
+
+There are $\varepsilon_0(\rho)\in(0,1)$ and positive constants $c_\rho,C_\rho,K_\rho$ such that for every $0<\varepsilon<\varepsilon_0(\rho)$, every $N\ge1$, and every $s\ge0$,
+
+$$
+c_\rho e^{-u}-\frac{3}{N}
+\ \le\ p_{N,s}(\varepsilon)\
+\le\ C_\rho e^{-u}+\frac{1}{N}.
+$$
+
+If $N\ge K_\rho e^u$, then $p_{N,s}(\varepsilon)>0$ and $\log(1/p_{N,s}(\varepsilon))=u+O_\rho(1)$, with the remainder uniform in $N,s,\varepsilon$.
+
+For the lower bound, start with an odd integer $k\ge3$. In the decomposition $W=\tau^{k+2}(W)$, each complete block $\tau^{k+2}(X)$ begins with $\tau^{k+1}(A)$. Write $j$ for its first bond in chain coordinates and use the sites $b=j+m_{k-1}$, $d=j+m_k$, and $c=j+m_{k+1}$. Here $m_i=|U_i|$, where $U_i$ is a prefix of $\tau^i(A)$ with alternating charge $q_i=1-(-1)^i(i^2+3i+1)$. Since the words $\tau^i(A)$ are nested, all three $U_i$ are prefixes of the initial $\tau^{k+1}(A)$ block. The prefix recursion above gives $m_{i+1}-m_i=|\tau^{i+1}(C)|>0$, and a nonempty suffix follows $U_{k+1}$. Hence $b<d<c$ lie in the block's bond index range and are all physical sites. Since $m_i\equiv i\pmod 2$, $d-b$ is odd and $c-b$ is even, for either parity of $j$. The proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation] supplies the prefixes and their charges.
+
+Write $F([v,z))$ for the alternating charge of chain bonds $v,\ldots,z-1$, starting with a plus sign. Since $m_{k-1}$ is even, resetting the sign at $b$ gives
+
+$$
+\begin{aligned}
+F([b,d))&=q_k-q_{k-1}=2k(k+2),\\
+F([b,c))&=q_{k+1}-q_{k-1}=-4k-6.
+\end{aligned}
+$$
+
+Take a trial vector $x$ supported on $b+1,b+3,\ldots,c-1$. Set $x_{b+1}=1/t_b$ and, for $i=b+1,b+3,\ldots,c-3$, set
+
+$$
+x_{i+2}=-\frac{t_i}{t_{i+1}}x_i.
+$$
+
+All rows of the same parity as the support vanish. The two hopping terms cancel at each intermediate site $i+1$ in the recurrence. The initial value and recurrence give $|x_i|=\rho^{-F([b,i))}$ at every site in the support. Only $b,c$ can contribute to $Hx$. Their components are $t_bx_{b+1}=1$ and $t_{c-1}x_{c-1}$, whose absolute value is $\rho^{-F([b,c))}=\rho^{4k+6}$. Thus
+
+$$
+\|x\|_2\ge |x_d|=\rho^{-2k(k+2)},\qquad
+\frac{\|Hx\|_2}{\|x\|_2}\le\sqrt{2}\,\rho^{2k(k+2)}.
+$$
+
+Choose the least odd integer $k$ at least $\max\{3,u/\log\Lambda\}$. For sufficiently small $\varepsilon$, $k<u/\log\Lambda+2$ and $\sqrt{2}\,\rho^{2k(k+2)}\le\varepsilon\sqrt{2}\,e^{-4\alpha k}\le\varepsilon$. Normalize the vector from each complete block. Their supports are disjoint, and the images under $H$ also have disjoint supports because each image lies within its own block's bond index range. Every $y$ in the span therefore satisfies $\langle y,H^2 y\rangle=\|Hy\|_2^2\le\varepsilon^2\|y\|_2^2$. The min–max principle gives at least one eigenvalue of $H^2$ in $[0,\varepsilon^2]$ per complete block. This counts eigenvalues of $H$ in the closed window with their multiplicities.
+
+Each block has at most $\beta\Lambda^{k+2}\le\beta\Lambda^4 e^u$ bonds, and at most two partial blocks meet the ends of the $N-1$ bond word. There are at least $(N-1)/(\beta\Lambda^4 e^u)-2$ complete blocks, which gives the lower bound with $c_\rho=1/(\beta\Lambda^4)$. The block length estimate comes from [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic].
+
+For the upper bound, the spectral distance estimate gives a constant $B_\rho>0$ such that $\log(1/\delta_\rho(s,m))\le a_\rho(\log m)^2+B_\rho\log m$ for all sufficiently large even lengths $m$, with a threshold independent of $s$. For the remaining even lengths $m\ge2$, there are finitely many possible bond words and positive hopping makes each even chain invertible. These short chains have a common positive lower bound on the spectral distance. Choose $D_\rho>B_\rho/(2a_\rho)$ and let $L$ be $e^{u-D_\rho}$ rounded down to an even integer. For sufficiently small $\varepsilon$, $L\ge e^{u-D_\rho}/2$, and for even $m\le L$ in the range of the spectral distance estimate,
+
+$$
+\begin{aligned}
+\log(1/\delta_\rho(s,m))&\le a_\rho(u-D_\rho)^2+B_\rho(u-D_\rho)\\
+&<a_\rho u^2=\log(1/\varepsilon).
+\end{aligned}
+$$
+
+The strict inequality follows because expansion gives $B_\rho-2a_\rho D_\rho<0$ as the coefficient of $u$ after subtracting $a_\rho u^2$. Taking $\varepsilon$ below the common lower bound for short chains gives $\delta_\rho(s,m)>\varepsilon$ for every even $2\le m\le L$. See [@rem-ch39-p2e-tribonacci-zero-energy-asymptotic].
+
+For even $N$, partition the sites into blocks of length $L$ and a possibly empty even remainder. The direct sum after cutting the bonds between blocks has no energies in the closed window. Each cut changes the matrix by rank at most two, and there are at most $N/L$ cuts. For two Hermitian matrices of the same size with difference of rank $r$, intersecting the spectral subspace for a cumulative count with the kernel of the difference loses at most $r$ dimensions. Applying min–max in both directions bounds the absolute difference of cumulative counts by $r$, for both strict and inclusive thresholds. The closed-window count is $\#\{\lambda\le\varepsilon\}-\#\{\lambda<-\varepsilon\}$, so restoring the bonds adds at most $4N/L$ energies to the window. If $N$ is odd, deleting the last site gives an even principal submatrix. By interlacing, each of the two cumulative counts for the full chain exceeds the corresponding count for the submatrix by zero or one, so the closed-window count increases by at most one. The one-site chain has just one zero energy. It follows that $C_\rho=8e^{D_\rho}$ suffices.
+
+Take $K_\rho\ge6/c_\rho$. For $N\ge K_\rho e^u$, the bounds give $(c_\rho/2)e^{-u}\le p_{N,s}(\varepsilon)\le(C_\rho+1/K_\rho)e^{-u}$, and taking logarithms yields the stated estimate. In an even chain the energies pair with opposite signs and zero is absent, so $p_{N,s}(\varepsilon)$ is also the fraction of occupied negative energies in $[-\varepsilon,0)$ at half filling.
+:::
+
 On the planar patches, the proximity graph state has gap $1$ and entropy $\Theta(R_n^{D_F})$ across the subtile cut under one local rule independent of the cut. See [Appendix O.2.2](ch39-s05-s08-s02-maximal-entropy.md#sec-ch39-s05-s08-s02-maximal-entropy). The half-filled chain has the interval entropy bound derived below. [@rem-ch39-p2e-tribonacci-half-filled-interval] Stricter interaction rules and the sharp growth of half-filled entropy remain open. [@prob-ch39-p2e-fractal-horizon]
 
 The following full-sequence convergence theorem needs only the actual prefixes constructed in the proof of [@thm-ch39-p2e-tribonacci-prefix-log-refutation]: their charge is positive and unbounded at odd levels, making one entry of the full inverse sufficiently large.
