@@ -1,104 +1,81 @@
-"""Exclude a common endpoint fit for the two-page example in Appendix E.8.1.15.7."""
+"""Check the two-page quaternion fit obstruction from Appendix E.8.1.15.7."""
 
-from math import isqrt
+from fractions import Fraction as F
 
-SCALE = 10**12
-MAX_DEPTH = 32
+a, h, sine_bound = F(546, 625), F(873, 1000), F(2129, 2500)
+k = 4*a**3 - 3*a
+b2 = (1-k)/2
+u = 2*h*h-1
+assert F(3, 4) < h*h < a*a < 1
+assert 0 < k < 1 and F(1, 2) < u < 1
+assert sine_bound > 0 and sine_bound**2 >= 1-u*u
+assert k > F(11, 7)-F(153, 100)
+assert 1-h*h < F(61, 125)**2
+assert 2*(a-h)/(F(61, 125)*F(153, 100)) > F(1, 625)
 
-def ceildiv(n, d):
-    return -((-n) // d)
+def linear_interval(lo, hi, value, positive):
+    """Intersect a closed interval with an affine sign condition."""
+    start, end = value(lo), value(hi)
+    if not positive:
+        start, end = -start, -end
+    if start < 0 and end < 0:
+        return None
+    if start >= 0 and end >= 0:
+        return lo, hi
+    root = (lo*end-hi*start)/(end-start)
+    return (root, hi) if start < 0 else (lo, root)
 
-class Interval:
-    # Integer endpoints are in units of 1/SCALE.
-    def __init__(self, lo, hi):
-        assert lo <= hi
-        self.lo, self.hi = lo, hi
+def quadratic_minimum(function, lo, hi):
+    """Recover the quadratic on the affine coordinate from zero to one."""
+    start, end = function(lo), function(hi)
+    center = function((lo+hi)/2)
+    curvature = 2*(start+end-2*center)
+    slope = end-start-curvature
+    minimum = min(start, end)
+    if curvature > 0 and -2*curvature < slope < 0:
+        minimum = min(minimum, start-slope*slope/(4*curvature))
+    return minimum
 
-    def __add__(self, other):
-        return Interval(self.lo + other.lo, self.hi + other.hi)
+for lo, hi, v in ((h*h, F(21, 25), F(4, 5)), (F(21, 25), F(1), F(1))):
+    A = (1/u+sine_bound/v)/(1+sine_bound/v)
+    B = 2*b2/(u*(1+sine_bound/v))
+    weight = b2/k+2
+    assert weight > 2*A*A
 
-    def __sub__(self, other):
-        return Interval(self.lo - other.hi, self.hi - other.lo)
+    def D(x):
+        return b2+k*x-u*u
 
-    def __mul__(self, other):
-        corners = [a * b for a in (self.lo, self.hi) for b in (other.lo, other.hi)]
-        return Interval(min(corners) // SCALE, ceildiv(max(corners), SCALE))
+    def p(x):
+        return u*u-sine_bound*v/(2*(1+sine_bound/v))-A*(b2+k*x)+B*x
 
-    def __truediv__(self, other):
-        assert other.lo > 0
-        corners = [(a * SCALE, b) for a in (self.lo, self.hi) for b in (other.lo, other.hi)]
-        return Interval(min(n // d for n, d in corners), max(ceildiv(n, d) for n, d in corners))
+    assert min(p(lo), p(hi)) > 0
+    feasible_interval = linear_interval(lo, hi, lambda x: D(x)-p(x), True)
+    assert feasible_interval is not None
+    lo, hi = feasible_interval
 
-    def square(self):
-        lo = 0 if self.lo <= 0 <= self.hi else min(self.lo**2, self.hi**2)
-        hi = max(self.lo**2, self.hi**2)
-        return Interval(lo // SCALE, ceildiv(hi, SCALE))
+    def T(x):
+        return (D(x)-p(x))/(1+A)
 
-    def positive(self):
-        return Interval(max(0, self.lo), max(0, self.hi))
+    def Q0(x):
+        return 4*b2**2*x*(1-x)-2*D(x)**2+2*p(x)**2
 
-    def sqrt(self):
-        assert self.lo >= 0
-        lo, hi = isqrt(self.lo * SCALE), isqrt(self.hi * SCALE)
-        return Interval(lo, hi + (hi**2 < self.hi * SCALE))
+    def QT(x, positive):
+        t = T(x)
+        q = 4*b2**2*x*(1-x)-(b2/k)*t*t-(D(x)+t)**2
+        return q+(p(x)-A*t)**2 if positive else q
 
-def rational(n, d=1):
-    return Interval(n * SCALE // d, ceildiv(n * SCALE, d))
+    def branch_value(x):
+        return p(x)-A*T(x)
 
-one, two = rational(1), rational(2)
-defect_third_cos = rational(546, 625)
-fit_half_cos = rational(1747, 2000)
-k = rational(4) * defect_third_cos.square() * defect_third_cos - rational(3) * defect_third_cos
-b_squared = (one - k) / two
-twice_cb = two * (k * b_squared).sqrt()
-u = two * fit_half_cos.square() - one
-u_squared = u.square()
-s = (one - u_squared).sqrt()
-assert SCALE > defect_third_cos.lo > fit_half_cos.hi > 0 and k.lo > 0 and u.lo > SCALE // 2
-assert fit_half_cos.square().lo > 3 * SCALE // 4
-# k>0 makes 0<e<pi/2. u>1/2 makes 0<r<pi/3.
+    minimum0 = quadratic_minimum(Q0, lo, hi)
+    assert minimum0 > F(9, 100000)
+    print(f'v={v}, x=[{float(lo):.9f}, {float(hi):.9f}], t=0: floor(1e6 min)={int(1000000*minimum0)}')
+    for positive in (False, True):
+        piece = linear_interval(lo, hi, branch_value, positive)
+        if piece is None:
+            continue
+        minimumT = quadratic_minimum(lambda x: QT(x, positive), *piece)
+        assert minimumT > F(9, 100000)
+        print(f'v={v}, x=[{float(piece[0]):.9f}, {float(piece[1]):.9f}], t=T, positive={positive}: floor(1e6 min)={int(1000000*minimumT)}')
 
-def pages_exclude(cosine, f):
-    cosine_squared = cosine.square()
-    free_squared = one - cosine_squared - f.square()
-    if free_squared.hi < 0:
-        return True
-    center_base = b_squared + k * cosine_squared
-    signed_shift = twice_cb * cosine * f
-    pair_separation = two * b_squared * cosine_squared
-    imbalance_squared = (two * b_squared * cosine).square()
-    allowances = []
-    for mean in (center_base - signed_shift, center_base + signed_shift):
-        d = mean - u_squared
-        if d.hi < 0:
-            return True
-        dot = mean - pair_separation
-        z_floor = ((s.square() + two * (mean - dot / u)).positive().sqrt() - s).positive()
-        product_floor = (z_floor.square() / two - d).positive()
-        allowance = d.positive().square() - product_floor.square()
-        if allowance.hi < 0:
-            return True
-        allowances.append(allowance / imbalance_squared)
-    return (allowances[0] + allowances[1] - free_squared).hi < 0
-
-# |F| cannot exceed the sine of the half angle of the fitting radius.
-work = [(fit_half_cos.lo, SCALE, 0, (one - fit_half_cos.square()).sqrt().hi, 0)]
-checked = leaves = depth_max = 0
-while work:
-    c_lo, c_hi, f_lo, f_hi, depth = work.pop()
-    checked += 1
-    depth_max = max(depth_max, depth)
-    if pages_exclude(Interval(c_lo, c_hi), Interval(f_lo, f_hi)):
-        leaves += 1
-        continue
-    if depth == MAX_DEPTH:
-        raise RuntimeError(("Unresolved box", c_lo, c_hi, f_lo, f_hi))
-    if c_hi - c_lo >= f_hi - f_lo:
-        mid = (c_lo + c_hi) // 2
-        work.extend([(c_lo, mid, f_lo, f_hi, depth + 1),
-                     (mid, c_hi, f_lo, f_hi, depth + 1)])
-    else:
-        mid = (f_lo + f_hi) // 2
-        work.extend([(c_lo, c_hi, f_lo, mid, depth + 1),
-                     (c_lo, c_hi, mid, f_hi, depth + 1)])
-print(f"Certified: {checked} boxes checked, {leaves} excluded leaves, maximum depth {depth_max}.")
+print("All rational minima certify R/e > 2/3 + 1/625.")
