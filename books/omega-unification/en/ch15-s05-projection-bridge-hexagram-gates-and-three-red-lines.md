@@ -336,6 +336,105 @@ How many preparations identify the action of one fixed unknown word? For the tab
 
 `ARGUED` Under a uniform prior on the 144 ray maps the visible maps are uniform, since all their fibres for a given detector have the same size. For the sharp-cutoff zero law their probabilities are sums over the corresponding endpoint fibres.
 
+### Three ordinary calls identify the full bilateral process {#ou-bilateral-process-three-calls}
+
+`ARGUED` Exact identification requires exactly three ordinary ququart-channel calls for both the 64 elementary gates and all 144 native projective bilateral processes. With exactly three parallel calls, the minimum ancillary dimension is four for either set. Using [D.6's Choi encoding](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout), define, for unit Hurwitz quaternions $a,b$,
+
+$$
+W(a,b)=U(a)\otimes\overline{U(b)},\qquad
+\mathcal W_{a,b}(\rho)=W(a,b)\rho W(a,b)^\dagger,\qquad
+W(a,b)J(q)=J(aq\bar b).
+$$
+
+Each call acts on the entire complex space $\mathbb C^2\otimes\mathbb C^2$, allowing inputs entangled with ancillas. Each trial retains the same unknown process, with arbitrary known preparation, controls and measurement. Call slots have a fixed order, and the access resource is an ordinary $\mathcal W_{a,b}$ call. Left and right labels range independently over their candidate sets. Two unitaries define the same channel exactly when they differ by an overall phase. The factors of a nonzero simple tensor are unique up to scalars, and scalar ambiguities in $U(a),U(b)\in\mathrm{SU}(2)$ are each $\pm1$. Thus distinct projective pairs $([a],[b])$ give distinct channels, totaling $12^2=144$. The seed endpoint $[a\bar b]$ does not determine the process, as all eight elementary gates with $a=b$ return the seed to $1$.
+
+First exclude at most two calls. Apply [D.7's purification and padding argument](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition), retaining records and environments and routing unused calls in early-stopping branches to dummy ququarts by known controlled swaps. This fills two ordinary call slots without controlled access to an unknown gate. Since $U(a)$ and $\overline{U(b)}$ are linear in their respective four real coordinates, the final state is
+
+$$
+\lvert\Psi_{a,b}\rangle=
+\sum_{0\le i\le j\le3}\sum_{0\le k\le\ell\le3}
+a_i a_j b_k b_\ell\lvert v_{ij,k\ell}\rangle,\qquad
+\dim\operatorname{span}\{\Psi_{a,b}\}\le10\cdot10=100<144.
+$$
+
+The coefficient vectors depend only on the protocol. For elementary gates, $a=(1,s_1,s_2,s_3)/2$ and $b=(1,t_1,t_2,t_3)/2$ have independent signs $s_i,t_i\in\{\pm1\}$. Reducing by $s_i^2=t_i^2=1$ leaves seven squarefree monomials of degree at most two per side, namely $1,s_1,s_2,s_3,s_1s_2,s_1s_3,s_2s_3$. The output span then has dimension at most $7^2=49<64$. Perfectly distinguishable outputs have orthogonal supports, and their purifications are orthogonal too. Neither span can contain all the required nonzero label states. These lower bounds allow arbitrary ancillas and ordered adaptive known operations.
+
+For three parallel calls, a known permutation of wires gives
+
+$$
+W(a,b)^{\otimes3}\cong U(a)^{\otimes3}\otimes\overline{U(b)}^{\otimes3}.
+$$
+
+Use [D.7's one-ancilla-qubit probe](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-twelve-reference-composition) on the left triple and its complex conjugate, including the readout, on the right triple. Put $K(g)=((\operatorname{tr}U(g))^3-\operatorname{tr}U(g))/6$. The joint output overlap is $K(a^{-1}a')\overline{K(b^{-1}b')}$. D.7 gives $K=0$ off the center and $K(\pm1)=\pm1$, so the joint measurement recovers both projective labels exactly. The two ancillary qubits have joint dimension $2\cdot2=4$.
+
+For the parallel ancillary lower bound, let $H$ be the 24-element signed unit group, with $H/\{\pm1\}\cong A_4$. The projective elementary octant set $S$ is the union of the two nonzero cosets of the cyclic quotient $r\colon A_4\to\mathbb Z/3\mathbb Z$. Given any $g\in A_4$, choose $c\in\{1,2\}$ with $c+r(g)\in\{1,2\}$. Every $x$ with $r(x)=c$ then has $x,xg\in S$, proving $S^{-1}S=A_4$. Independent choices in the two factors give all 144 relative classes.
+
+For a pure joint probe $\lvert\psi\rangle$, let $R=\operatorname{tr}_A\lvert\psi\rangle\langle\psi\rvert$ be the reduced state of the six queried qubits and put
+
+$$
+V(g,h)=U(g)^{\otimes3}\otimes\overline{U(h)}^{\otimes3},\qquad
+f(g,h)=\operatorname{tr}(RV(g,h)).
+$$
+
+Exact identification on the elementary set already forces $f$ to vanish off the four central pairs, since every nontrivial relative projective class occurs and changing signed lifts changes only the overlap's sign. At the center $f(\epsilon,\nu)=\epsilon\nu$ for $\epsilon,\nu\in\{\pm1\}$, since each side has three calls. D.7 gives $U^{\otimes3}\cong U^{\oplus2}\oplus\chi U\oplus\bar\chi U$, where $\chi$ is a nontrivial character of the cyclic quotient. Thus the irreducible blocks of $V$ have dimension four and are
+
+$$
+D_{\alpha\beta}(g,h)=\alpha(g)U(g)\otimes\overline{\beta(h)U(h)},
+\qquad \alpha,\beta\in\{1,\chi,\bar\chi\}.
+$$
+
+Let $M_{\alpha\beta}$ be the multiplicity space and $\Pi_{\alpha\beta}$ the isotypic projection. As in D.7, compress and trace over multiplicity to define $R_{\alpha\beta}=\operatorname{tr}_{M_{\alpha\beta}}(\Pi_{\alpha\beta}R\Pi_{\alpha\beta})$. At the center $D_{\alpha\beta}(\epsilon,\nu)=\epsilon\nu I_4$, so matrix coefficient inversion on $H\times H$ gives
+
+$$
+R_{\alpha\beta}=\frac4{576}\sum_{g,h\in H}
+f(g,h)D_{\alpha\beta}(g,h)^\dagger
+=\frac4{576}\sum_{\epsilon,\nu\in\{\pm1\}}I_4
+=\frac{I_4}{36}.
+$$
+
+For $\alpha,\beta\in\{\chi,\bar\chi\}$ the multiplicity is one, so this partial trace does not increase rank. A pure joint probe with ancillary dimension $d_A$ has $\operatorname{rank}R\le d_A$, and compression cannot increase rank. Hence $4=\operatorname{rank}R_{\alpha\beta}\le d_A$. If a fixed POVM exactly distinguishes the outputs of a mixed probe, every pure component with positive weight in a positive decomposition has the same deterministic outcomes for every label, because error probabilities are nonnegative. The lower bound therefore covers mixed probes too, and fixed postprocessing pulls back to an output POVM. The minimum ancillary dimension is consequently four for both candidate sets.
+
+This ancillary lower bound concerns exactly three parallel calls. To estimate a random process law by label frequencies, retain one draw within each trial and redraw independently across trials. These resource counts belong to the ideal access model and give no hardware runtime or performance bounds.
+
+### Optimal worst-case success from zero to three calls {#ou-bilateral-process-minimax-success}
+
+`ARGUED` In the same ideal access model, let $p_k$ be the optimal worst-case probability of identifying the exact process label with at most $k$ ordinary calls. Each trial retains the same unknown process, allowing ordered adaptive known operations and arbitrary finite ancillas. The probability concerns the protocol's measurement randomness, minimized over promised labels, separately from a sampling law for process labels or hardware noise. Its exact values are
+
+| Candidate count $N$ / ordinary calls $k$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- |
+| $64$ | $1/64$ | $1/4$ | $49/64$ | $1$ |
+| $144$ | $1/144$ | $1/9$ | $25/36$ | $1$ |
+
+Purify and pad any protocol as above, and pull its final readout back to a POVM $\{E_x\}_{x=1}^N$ on the purified outputs. Let $P$ project onto the shared span of all unit outputs $\lvert\Psi_x\rangle$, with $d=\operatorname{tr}P$. Since $\lvert\Psi_x\rangle\langle\Psi_x\rvert\le P$ and $\sum_xE_x=I$,
+
+$$
+\min_x\langle\Psi_x\rvert E_x\lvert\Psi_x\rangle
+\le\frac1N\sum_x\operatorname{tr}\bigl(E_x\lvert\Psi_x\rangle\langle\Psi_x\rvert\bigr)
+\le\frac{\operatorname{tr}P}{N}.
+$$
+
+The uniform prior serves only this upper bound. With no calls $d=1$. One call has four linear coordinates per side, giving $d\le4^2=16$. For two calls the preceding result gives $d\le49$ or $100$, proving every nontrivial upper bound in the table.
+
+Fixed parallel probes and measurements attain these bounds. Partition the twelve native rays into the three four-element classes of the cyclic quotient above, taking its two nonzero classes for the elementary set. Put $m=2$ or $3$, so each side has $N_0=4m$ labels and $N=N_0^2$. For one call use the Bell probe $\Phi$ on each side, conjugated on the right. D.6's normalized Choi vectors form a four-dimensional orthonormal basis within each class. Their $m$ bases therefore have projector sum $mI_4$, a local tight frame of rank four.
+
+For two parallel calls use any purification of the following reduced state of each side's two queried qubits, conjugating both probe and readout on the right,
+
+$$
+R=\alpha P_{\mathrm{singlet}}+\frac{1-\alpha}{3}P_{\mathrm{sym}},\qquad
+\alpha=\frac1{3m+1}.
+$$
+
+The singlet and symmetric irreducible blocks have dimensions one and three, with weights $1/7,6/7$ for the elementary set and $1/10,9/10$ for the full set. For a relative unitary of trace $t$, their characters are $1,t^2-1$, so the local output overlap is $\alpha+(1-\alpha)(t^2-1)/3$. The native coordinates give $t=0$ for distinct labels in the same class and $t=\pm1$ across classes. Thus the Gram matrix has diagonal one, same-class off-diagonal $u=(4\alpha-1)/3$ and cross-class entry $\alpha$. On the within-class zero-sum subspaces its eigenvalue is $1-u=4(1-\alpha)/3$ with multiplicity $3m$. On normalized class-constant vectors every matrix entry is $4\alpha$, giving eigenvalue $4m\alpha$ and $m-1$ zeros. Both nonzero eigenvalues equal $4m/(3m+1)$, so the local outputs form a tight frame of rank $d_0=3m+1$.
+
+For either local unit tight frame $\{\lvert v_x\rangle\}_{x=1}^{N_0}$ with support projection $P_0$, take the fixed measurement
+
+$$
+\sum_x\lvert v_x\rangle\langle v_x\rvert=\frac{N_0}{d_0}P_0,\qquad
+E_x=\frac{d_0}{N_0}\lvert v_x\rangle\langle v_x\rvert+\frac{I-P_0}{N_0}.
+$$
+
+These positive effects sum to $I$ and succeed with probability $d_0/N_0$ for every label. Taking products of the left and right probes and measurements gives $16/N$ for one call and $(7/8)^2=49/64$ or $(10/12)^2=25/36$ for two. Uniform guessing attains $1/N$ with no calls, and the preceding exact identification protocol attains one with three calls.
+
 ::: {.viz src="omega-unification-taiji-hexagram-rh-bridge-lab" preset="hexagram-mod4-gates-and-red-lines" height="540"}
 **Exact `8 + 24 + 32 = 64` Mod-4 Divisibility Split of the 64 Bilateral Hexagram Rotor Gates (`hexagram-mod4-gates-and-red-lines`).** Inside the rotation-vector ball, the central cyan bead marks the identity landing `1 · κ = 1` (`8` pure $d_H = 0$ gates), the six violet axial poles mark `i, j, k · κ = 0` (`24` double-flip $d_H = 2$ solid violet `PASS` arrows, with the default still showing `Qian · Zhen` at `(0, 0, 0, 1) ∈ ℤ⁴`), and the inner magenta cube and shell mark `(±½, ±½, ±½, ±½) · κ = 1/4` (where dragging the amber current-gate handle or bottom rail across the `32` odd-flip gates switches to dashed magenta `BLOCKED` arrows and rings; anchored by [@thm-ou-ch15-omega-axiom-free-anchors] and [@thm-ou-ch15-rh-bridge-robin-wilson-anchors]).
 :::

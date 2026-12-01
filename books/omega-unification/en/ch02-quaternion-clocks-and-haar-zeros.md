@@ -283,6 +283,37 @@ To handle the point initial condition, take any nontrivial irreducible unitary r
 
 Conversely, at a known step $m\ge1$, a nonempty reduced word has length $r\le m$. The vector part of its integer quaternion numerator has norm at least one. Thus $\sin(\alpha_m/2)\ge17^{-r/2}\ge17^{-m/2}$. A closed window of radius $\varepsilon<2\arcsin(17^{-m/2})$ consequently has hit probability exactly $p_m$ at that step. This finite-step resolution guarantee and the fixed-window limit above describe two different choices of detector resolution as the clock advances.
 
+### Which axial readings distinguish the headings of the two orthogonal loops? {#ou-norm17-two-lap-azimuth}
+
+`MODEL` Start at $j$ and read the signed projection $Y_m$ of the transported unit vector onto $j$ after each lap. Choosing either native loop and its traversal direction independently and uniformly at each lap amounts to rotating about one of the four oriented axes $i,k,-i,-k$ through a fixed angle with cosine $c=15/17$ and sine $s=8/17$. For comparison, choose an oriented axis independently and uniformly from the entire $i,k$ circle at each step, with the same rotation angle and an assigned elapsed time $\tau$ per step. Both clocks read $2\tau$ after two steps. The continuous choice of headings belongs to the comparison model. [Native loops and their rotation angle](#ou-norm17-corner-decoding)
+
+`ARGUED` Let $\phi_1,\phi_2$ be the first two headings. The first projection is $Y_1=c$. Projecting after the second rotation gives $Y_2=c^2-s^2\cos(\phi_2-\phi_1)$. Repeating the same heading gives $2c^2-1$, reversing gives $1$, and perpendicular headings give $c^2$. Put $U=(c^2-Y_2)/s^2$. For native loops $U=-1,0,1$ with probabilities $1/4,1/2,1/4$. In the comparison experiment $U$ is the cosine of a uniform angle. Consequently $T_4(U)=8U^4-8U^2+1$ is always $1$ for native loops and averages to zero in the comparison. The fourth moments of the raw projection differ by $s^8/8$, with the larger value for the native loops.
+
+Even with readings at several whole-lap times, every joint polynomial of total degree at most three has the same mean in the two models. Given the previous unit vector $(x,y,z)$, the next projection has the form $cy+s(x\sin\phi-z\cos\phi)$. Averaging over the four headings integrates every angular frequency that occurs through degree three exactly. The transverse term and its cube average to zero, and its square averages to $(x^2+z^2)/2=(1-y^2)/2$ before multiplication by $s^2$. The one-step average is therefore a polynomial in $y$ of at most the original degree. Starting at the latest observation time, take the conditional mean and multiply by each earlier observation factor in turn. The total degree bound gives the joint result.
+
+Which heading preparations can two laps identify? For independent draws from any common law $\mu$, the Chebyshev identity $T_h(\cos v)=\cos(hv)$ gives
+$$
+\mathbb E T_h(U)=\left|\int e^{ih\phi}\,d\mu(\phi)\right|^2 .
+$$
+If $\mathbb E T_4(U)=1$, $e^{4i\phi}$ is almost surely constant, placing all mass on four equally spaced headings. If $\mathbb E T_1(U)=\mathbb E T_2(U)=0$, the first condition gives equal weights within each opposite pair, and the second gives the two pairs equal total weight. Conversely, uniform mass on any rotated square gives precisely these three means. They therefore identify the native four-heading law up to an overall rotation.
+
+General preparations can have larger ambiguities. Divide the circle into $24$ ticks and draw uniformly from either $\{0,1,4,6\}+\{0,12\}$ or $\{0,1,3,7\}+\{0,12\}$. In each four-element set modulo $12$, every unordered circular distance from one through six occurs once. Lifting to $24$ ticks gives equal counts to the two lifts of each directed difference modulo $12$. Hence the entire law of $Y_2$ agrees. The largest gap between successive headings is six ticks in the first set and five in the second, which distinguishes them under rotations and reflections. [Amiot and Sethares, Example 9, sets with the same counts of circular differences](https://sethares.engr.wisc.edu/paperspdf/AlgofScales.pdf)
+
+### How far can the heading law lie from a uniform square when the three readings have errors? {#ou-norm17-two-lap-square-stability}
+
+`MODEL` In the [two-lap heading experiment](#ou-norm17-two-lap-azimuth), draw both headings independently from the same law $\mu$. Write $m_k=\int e^{ik\phi}\,d\mu$ and $t_k=\mathbb E T_k(U)=|m_k|^2$. Suppose the three population means satisfy $t_4\ge1-\delta$, $t_1\le\varepsilon_1$, $t_2\le\varepsilon_2$, with all error parameters in $[0,1]$. Give the circle its shortest-arc distance in radians, and let $W_1$ be the corresponding Wasserstein distance. Write $\sigma_\theta$ for the uniform law on $\theta+j\pi/2$, $j=0,1,2,3$. Some orientation $\theta$ then satisfies
+$$
+W_1(\mu,\sigma_\theta)\le a+\frac{\pi}{2}
+\sqrt{2(\sqrt{\varepsilon_1}+a)^2+(\sqrt{\varepsilon_2}+2a)^2},
+\qquad a=\frac{\pi}{4\sqrt2}\sqrt{1-\sqrt{1-\delta}} .
+$$
+
+`ARGUED` Choose $\theta=\arg(m_4)/4$, or any orientation if $m_4=0$. Move each heading to the nearest square vertex by an arc of length $r\le\pi/4$. Since $1-\cos(4r)\ge32r^2/\pi^2$ and its mean is $1-|m_4|$, the mean transport cost is at most $a$. Write $p_j$ for the vertex weights and $b_k$ for their Fourier coefficients. The function $e^{ik\phi}$ is $k$-Lipschitz, so $|b_k|\le\sqrt{\varepsilon_k}+ka$ for $k=1,2$. Parseval on four points gives $4\sum_j(p_j-1/4)^2=2|b_1|^2+|b_2|^2$. Moving the excess weight to deficient vertices costs at most $\pi$ per unit of mass. Cauchy–Schwarz now gives the bound. The two-lap means provide only $|m_4|$, so this certifies distance to a square up to rotation.
+
+Each square-root order is attained separately. First mix $\sigma_t$ and $\sigma_{-t}$ with equal weights, $0<t\le\pi/8$. Then $m_1=m_2=0$ and $\delta=\sin^2(4t)$. The distance to the nearest uniform square is exactly $t$. Indeed, modulo $\pi/2$ the two headings lie $2t$ apart, giving mean distance at least $t$ to any point, and transport to the original square costs $t$. Next keep the vertices fixed and take $0<t<1/4$. The weights $(1/4+t,1/4,1/4-t,1/4)$ have $|m_1|=2t$ as their only low-order discrepancy among the three readings. The alternating weights $1/4+(-1)^jt$ have only $|m_2|=4t$ at low order. Every uniform rotated square has vanishing first and second coefficients, so Lipschitz continuity bounds the respective distances below by $|m_1|$ and $|m_2|/2$.
+
+For an experiment with $N$ independent two-lap records, suppose $c=15/17$ and $s=8/17$ are calibrated and each $Y_2$ has absolute readout error at most $e$. Clip $(c^2-Y_2)/s^2$ to $[-1,1]$. Since $\max_{[-1,1]}|T_k'|=k^2$, the detector contributes at most $k^2 e/s^2$ to the error in the $k$th mean. For $0<\alpha<1$, Hoeffding's inequality and a union bound give simultaneous coverage of at least $1-\alpha$, with error at most $k^2 e/s^2+\sqrt{2\log(6/\alpha)/N}$ between each measured sample mean and its population value. Intersect each confidence interval with $[0,1]$, then use the upper limits for the first two means and the lower limit for the fourth in the distance certificate.
+
 ## 2.2 Hearing Non-Commutativity: Inverse Spectral Uniqueness and Three-Probe Global Injectivity {#sec-ou-2-2}
 
 We now answer our first physical question: **from the two-component spectrum of the 19-point shell alone, can one tell whether $(U, V)$ commute—and recover $(x, y, z)$ uniquely?**
