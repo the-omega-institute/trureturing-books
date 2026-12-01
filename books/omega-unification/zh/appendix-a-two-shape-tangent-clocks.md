@@ -104,6 +104,26 @@ $z/\sinh z$ 在 $z>0$ 上严减，因为 $z\cosh z-\sinh z$ 的导数为 $z\sinh
 
 `CERT` 令 $T=1$，取 $\Sigma_1=\operatorname{diag}(2r^2,0)$ 与 $\Sigma_2=r^2I_2$，$r>0$。两钟均读 $Kr^2$。以首个正纵坐标 $\gamma_1$ 设 $g=2/(\gamma_1 r^2)$，则两桥的平均相位分别为 $1$ 与 $1/\sinh(1)\in(0.85091,0.85093)$。若在 $r\downarrow0$ 时固定增益，间隔为 $(\gamma_1g)^2 r^4/24+O(r^8)$。只读取四等分的顶点 $p_j=X(jT/4)$ 时也有独立检验。闭合四边形面积为 $A_4=\det(p_2,p_3-p_1)/2$。两条对角向量由桥的协方差可知独立且均服从 $N(0,T\Sigma/4)$。先固定第一条标准高斯向量对第二条求期望，再用第一条长度平方的 $\chi^2_2$ 分布，得到 $\mathbb E e^{i\gamma g A_4}=1/(1+z^2/16)$。在上述标定下，四顶点的平均相位分别为 $1$ 与 $16/17$。
 
+<a id="ou-native-hopf-stereographic-bridge"></a>
+
+**平面桥的面积相位能在球面上用霍普夫纤维直接读出吗？** `MODEL` 取[时长 $T$ 的标准二维布朗桥](#ou-native-brownian-bridge-area) $B=(X,Y)$，令 $r^2=X^2+Y^2$，把 $z=\rho(X+iY)$ 作为单位布洛赫球 $S^2$ 的球极投影复坐标，$\rho>0$。球面闭路取平面桥在此映射下的像，以此规定采样律。霍普夫丛 $S^3\to\mathbb CP^1$ 的截面 $u=(1,z)/\sqrt{1+|z|^2}$ 给出联络 $\operatorname{Im}(u^\dagger du)$。水平提升 $e^{i\theta}u$ 满足 $d\theta=-\operatorname{Im}(u^\dagger\circ du)$，故观察到的返回纤维值为 $e^{-iH_\rho}$，其中
+$$
+ H_\rho=\rho^2\int_0^T\frac{X\circ dY-Y\circ dX}{1+\rho^2r^2}.
+$$
+
+`ARGUED` 置 $A_\rho=H_\rho/(2\rho^2)$，令 $A$ 为同一平面桥的有向面积。桥的漂移沿径向，与切向量 $(-Y,X)$ 正交。径向权重乘以该切向量所得向量场散度为零，所以转为 Itô 积分也没有修正项。写 $v_t=t(T-t)/T$，利用 $\mathbb E r^6=48v_t^3$ 和 Itô 等距式，得到
+$$
+ \mathbb E|A_\rho-A|^2
+ =\frac{\rho^4}{4}\int_0^T\mathbb E\frac{r^6}{(1+\rho^2r^2)^2}\,dt
+ \le\frac{3}{35}\rho^4T^4 .
+$$
+沿用已标定的零点频率 $\lambda=|g\gamma|>0$。选正整数 $m$，取 $\rho^2=\lambda/(2m)$，直接把所测纤维值升至 $m$ 次幂。由单位圆相位的 Lipschitz 界与上式，与平面总体均值 $F(z)=z/\sinh z$ 的误差满足
+$$
+ \left|\mathbb E e^{-imH_\rho}-F(\lambda T/2)\right|
+ \le \sqrt{3/35}\,\frac{\lambda^2T^2}{2m}.
+$$
+整周数无需估计。球面原生钟采用球面基底上的角距离。由单位球度量 $4|dz|^2/(1+|z|^2)^2$ 的二次变差，二进细分的极限为 $C_\rho=4K\rho^2\int_0^T(1+\rho^2r^2)^{-2}\,dt$。用 $0\le1-(1+x)^{-2}\le2x$ 及 $\mathbb E r^2=2v_t$，得到 $0\le T-\mathbb E[C_\rho/(4K\rho^2)]\le2\rho^2T^2/3$。`CERT` 在 $\lambda T=2$、$m=64$ 时，平均纤维谐波与 $1/\sinh(1)$ 相差小于 $0.00915$，归一钟时期望的相对缺额至多为 $1/96$。
+
 在随机方向 `MODEL` 中，还可精确检验终点。每步在球面当前位置取条件均值为零的单位切向方向，所有步进使用同一张角 $a$。下一位置的条件均值为当前位置乘以 $\cos a$。经过 $N$ 步，终点在起点方向上的平均投影是 $(\cos a)^N$。于是对 $K>0$ 取 $\cos a=\exp[-t/(KN)]$，对每个 $N$ 都得到精确的累积时钟读数 $t$ 与平均终点投影 $\exp(-t/K)$。切向方向的条件均值为零是可以单独检验的物理假设。
 
 <a id="ou-native-bridge-free-pinned-cut"></a>

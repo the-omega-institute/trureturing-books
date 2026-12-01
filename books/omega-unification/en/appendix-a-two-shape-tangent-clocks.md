@@ -104,6 +104,26 @@ The function $z/\sinh z$ decreases strictly for $z>0$ since $z\cosh z-\sinh z$ h
 
 `CERT` Set $T=1$ and take $\Sigma_1=\operatorname{diag}(2r^2,0)$ and $\Sigma_2=r^2I_2$, with $r>0$. Both clocks read $Kr^2$. Setting $g=2/(\gamma_1 r^2)$ with the first positive ordinate $\gamma_1$ gives respective mean phases $1$ and $1/\sinh(1)\in(0.85091,0.85093)$. Holding the gain fixed as $r\downarrow0$ instead gives a gap of $(\gamma_1g)^2r^4/24+O(r^8)$. A separate check uses the four equally spaced vertices $p_j=X(jT/4)$. The closed quadrilateral has signed area $A_4=\det(p_2,p_3-p_1)/2$. From the bridge covariance the diagonal vectors are independent and each has law $N(0,T\Sigma/4)$. Conditioning on the first standard Gaussian vector and using the $\chi^2_2$ law for its squared length gives $\mathbb E e^{i\gamma g A_4}=1/(1+z^2/16)$. At the stated calibration the four-vertex mean phases are $1$ and $16/17$.
 
+<a id="ou-native-hopf-stereographic-bridge"></a>
+
+**Can the Hopf fiber read the planar bridge area phase on a sphere?** `MODEL` Take the [standard planar Brownian bridge of duration $T$](#ou-native-brownian-bridge-area) with $B=(X,Y)$ and $r^2=X^2+Y^2$. Use $z=\rho(X+iY)$ as the stereographic coordinate on the unit Bloch sphere $S^2$, for $\rho>0$. The spherical loop has the image law of this planar bridge. The section $u=(1,z)/\sqrt{1+|z|^2}$ of the Hopf bundle $S^3\to\mathbb CP^1$ gives the connection $\operatorname{Im}(u^\dagger du)$. A horizontal lift $e^{i\theta}u$ satisfies $d\theta=-\operatorname{Im}(u^\dagger\circ du)$, so the observed return in the fiber is $e^{-iH_\rho}$ with
+$$
+ H_\rho=\rho^2\int_0^T\frac{X\circ dY-Y\circ dX}{1+\rho^2r^2}.
+$$
+
+`ARGUED` Set $A_\rho=H_\rho/(2\rho^2)$ and let $A$ be the signed area of the same planar bridge. The bridge drift is radial and hence orthogonal to the tangent vector $(-Y,X)$. Multiplying that vector by a radial weight gives a divergence-free vector field, so the Stratonovich-to-Itô correction vanishes as well. With $v_t=t(T-t)/T$, the sixth radial moment $\mathbb E r^6=48v_t^3$ and the Itô isometry give
+$$
+ \mathbb E|A_\rho-A|^2
+ =\frac{\rho^4}{4}\int_0^T\mathbb E\frac{r^6}{(1+\rho^2r^2)^2}\,dt
+ \le\frac{3}{35}\rho^4T^4 .
+$$
+Keep the calibrated zero frequency $\lambda=|g\gamma|>0$. For a positive integer $m$ choose $\rho^2=\lambda/(2m)$ and take the $m$th power of the observed fiber value. The unit-circle phase is Lipschitz in its angle, so the preceding bound controls the difference from the planar population mean $F(z)=z/\sinh z$,
+$$
+ \left|\mathbb E e^{-imH_\rho}-F(\lambda T/2)\right|
+ \le \sqrt{3/35}\,\frac{\lambda^2T^2}{2m}.
+$$
+This measurement requires no winding count. The spherical native clock uses base-sphere angular distances. Quadratic variation in the unit-sphere metric $4|dz|^2/(1+|z|^2)^2$ gives its dyadic limit $C_\rho=4K\rho^2\int_0^T(1+\rho^2r^2)^{-2}\,dt$. Using $0\le1-(1+x)^{-2}\le2x$ and $\mathbb E r^2=2v_t$ yields $0\le T-\mathbb E[C_\rho/(4K\rho^2)]\le2\rho^2T^2/3$. `CERT` At $\lambda T=2$ and $m=64$ the mean fiber harmonic is within $0.00915$ of $1/\sinh(1)$, and the relative deficit in the expected normalized clock is at most $1/96$.
+
 There is an exact endpoint test for a `MODEL` with random directions. At each point on the sphere, choose the next tangent direction with zero conditional mean and take a fixed angle $a$ for every step. The conditional mean of the next position is $\cos a$ times the present position. After $N$ steps the mean projection onto the initial position is $(\cos a)^N$. Hence setting $\cos a=\exp[-t/(KN)]$ for $K>0$ gives an accumulated clock reading exactly $t$ and a mean endpoint projection exactly $\exp(-t/K)$ for every $N$. The zero conditional mean of the tangent direction is a physical hypothesis that can be tested separately.
 
 <a id="ou-native-bridge-free-pinned-cut"></a>
