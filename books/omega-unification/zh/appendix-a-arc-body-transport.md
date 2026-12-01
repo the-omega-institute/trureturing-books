@@ -751,6 +751,22 @@ $$
 
 极限用到 $N$ 在 $x$ 处连续及 $\int\psi^2=1$。在此范围内 $Z(N)=c^{-2}/[N(p_0^2-c^{-2}/N^2)^{3/2}]$ 的分母随 $N$ 严格增大，故 $Z$ 严格递减，精确的终点数据唯一给出 $N(x)$。沿各段移动 $x$ 即按弧长恢复剖面，连续性给出接头与端点值。若三次原始读数各有至多 $\delta$ 的绝对误差，上式差商的误差至多为 $4\delta/(\kappa^2 r^3)$。 固定正的读数误差时，这个上界随探测区间缩小而增大。
 
+### 四条闭路上的随行钟与六十四卦读数 {#ou-four-route-clock-hexagram}
+
+`ARGUED` 在放大法线 $n_0=(1,7,0,0)/5$ 对应的基点 $A$，沿用两条闭路 $L=(0,1,2,0)$、$R=(0,1,3,0)$ 和单位切向量 $E=j,G=k$。再取 $d_X=(3E+4G)/5$、$d_Y=(4E+3G)/5$。对 $H=X,Y$，从 $n_0$ 沿法线短大圆弧到 $p_H=(199n_0+40d_H)/201$ 再原路返回，以逆 Gauss 映射给出体上的往返路 $H$。[闭路与输运矩阵](#ou-body-normal-bilateral-rotor-transport)
+
+因 $n_0\cdot d_H=0$，有 $\|p_H\|^2=(2\cdot199^2+40^2)/201^2=2$。从基点量起的法线角为 $\theta$ 时，单位法线 $N$ 的首坐标为 $\cos\theta/(5\sqrt2)$，故弧留在正则带内，且 $N_A\cdot N=\cos\theta\ge199/201$。在 $L,R$ 的顶点 $0,1,2,3$，与 $N_A$ 的点积依次为 $1,24/25,1/50,1/50$。短弧内部的法线是端点的正系数组合，故全程都可读 $\Phi_A=-\log(N_A\cdot N)$。
+
+按行进次序走 $XLRY,\ XRLY,\ YLRX,\ YRLX$。交换 $j,k$ 的反射固定 $A$ 与首坐标，把 $X,L$ 分别等距映到 $Y,R$。四路逐段的弧长以及按弧长读取的 $U,\Phi_A$ 剖面因此相同。记全长为 $D$，每条路走完前两段恰在弧长中点回到 $A$。
+
+在放大法线坐标 $z=\sqrt2N$ 中，以 $p_X$ 为心取半径 $1/25$ 的球。$Y$ 上 $3z_j-4z_k=0$，$L,R$ 各边上 $z_j,z_k$ 至少一个为零。$p_X$ 到这三个超平面的距离依次为 $56/1005,24/201,32/201$，均大于球半径。取 $t>0$ 时 $\rho(t)=e^{-1/t}$，其余处 $\rho(t)=0$。在静态度规 $g=-c^2n^2dt^2+g_B$ 中，球内取钟速 $n=1+\rho(1-625\|z-p_X\|^2)$，球外取 $1$，便得到一个光滑场，仅在 $X$ 的一段上遇到 $n>1$。四路各走遍四段一次，故钟速占用测度 $(n\circ\Gamma)_*ds$ 相同，在每个常速 $0<v<c$ 下的总固有时也相同。[常速扫描](#ou-clairaut-proper-time-speed-sweep)
+
+四只钟在 $A$ 同时调零，以 $a=c/4$ 出发，在中点瞬时换到 $b=c/2$，同在 $T=D(1/a+1/b)/2=3D/c$ 返回 $A$。用 $q_v(n)=\sqrt{n^2/v^2-c^{-2}}$，令 $h=q_a-q_b$。因 $n^2\ge1>5/16=(a^2+b^2)/c^2$，有 $h'>0$。仅 $X$ 上的钟速偏离基准值 $1$，故先走与末走 $X$ 的钟读数分别为 $\tau_{\mathrm e},\tau_{\mathrm l}$，相差 $\tau_{\mathrm e}-\tau_{\mathrm l}=\int_X[h(n)-h(1)]\,ds>0$。[中点换速](#ou-clairaut-ordered-lapse)
+
+各路都输运同一初始切向量 $E$。在 $X,Y$ 上，回程的输运抵消去程的输运。先 $L$ 后 $R$ 时，终端切向量 $V=RLE$ 的 $G$ 分量为 $(10/51)(-20/51)=-200/2601$。先 $R$ 后 $L$ 时，$RE=E$，故 $V=LRE=LE$ 的 $G$ 分量为零。
+
+在同一环境四元数标架中，只在终点对 $V$ 应用六十四卦中的一个门，取 $u_L=(1+i+j+k)/2,\ u_R=(1-i+j-k)/2$。门输出 $u_LV\bar u_R$，取其实部即得与探针的点积 $\langle V,\bar u_Lu_R\rangle$。因 $\bar u_Lu_R=-k$，该点积为 $-G\cdot V$，标量强度为 $I(V)=(G\cdot V)^2$。记 $I_*=(200/2601)^2=40000/6765201$，四路按上述次序的（固有时，标量强度）为 $(\tau_{\mathrm e},I_*),(\tau_{\mathrm e},0),(\tau_{\mathrm l},I_*),(\tau_{\mathrm l},0)$。空间运动沿给定闭路进行，卦门仅用于终端测量。[六十四卦的标量强度](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)
+
 ## 实际边界上的一次与两次直角折行 {#ou-waist-one-two-right-joins}
 
 以不同的速率行进，可以让两条有不同转弯数的路线同时到达、累积相同的固有时。[钟速标定与切向输运](appendix-a-actual-normal-frame-dynamics.md#ou-actual-boundary-joined-clock-calibration)给出这样的路径。在[全程位于腰球面的算例](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)中，两路连长度也相同，平行输运的指针仍能辨别转弯数。
