@@ -450,6 +450,19 @@ $$
 
 若要从整个有限重标记族中识别标签，记其地址置换集合为 $\mathcal G$。两种分布 $p,q$ 的根积和 $\sum_\omega\sqrt{p_\omega q_\omega}$ 等于 $1-\lambda_H^2 I_F/8+o(\lambda_H^2)$。在真实分布下对竞争似然比的平方根应用 Markov 不等式，再对竞争者求和，可将最大似然规则的错误率界为 $(|\mathcal G|-1)\exp(-n\lambda_H^2\Delta^2/8)$，对充分大的 $H$ 成立。这样在固定置信度下，全族识别也只需与 $\lambda_H^{-2}$ 同阶的试验。冻结的经典 RH 与尖截断 Landau 估计给出所用的统一余项。[六素数频率的一阶校正](#ou-native-prime-frequency-calibration)
 
+### Walsh 计数与逐次地址合并 {#ou-native-prime-walsh-compression}
+
+在 $n\lambda_H^2$ 有界的独立抽样中，固定的 **12 个 Walsh 字符计数**可以保留所有原生重标记的局部似然比较。每侧取六个坐标对字符 $s_i s_j$。任意两个重标记的首项 $C_1,C_2$ 有相同均方，差 $d=C_1-C_2$ 落在这 12 个字符张成的空间。以均匀地址取内积，$\langle d,C_1\rangle=\|d\|_2^2/2$，$\langle d,C_2\rangle=-\|d\|_2^2/2$。用 $-\lambda_H d$ 代替单次对数似然比，在两种候选下都保留它的 $\lambda_H^2$ 阶均值。两者逐项差为 $o(\lambda_H)$，所以独立求和后的替代误差在均方意义下趋于零。计数和即可给出替代后的所有似然比较。
+
+这 12 维恰好是容纳全部首项差的最小线性空间。把某个素数对应的边置换到指定的坐标对，再从同一置换后的首项中只翻转该素数符号。所得两个首项之差是该边字符的非零倍数，且另一侧不变。每条边都可这样单独产生。两侧的 12 个字符在均匀地址下正交，因此少于 12 个固定特征的线性组合无法表示全部首项差。
+
+若改为对每次抽样的地址应用固定确定性映射 $f$，不同地址可返回同一个标签。此时首项差变成均匀地址下的条件平均 $\mathbb E[d\mid f]$，似然展开中的平方分离量变成
+$$
+I_f=\|\mathbb E[d\mid f]\|_2^2,\qquad
+I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f](\omega)\bigr)^2 .
+$$
+这是把候选概率在每个纤维内求和后再作相同的二次展开。若两条不同地址被合并，选出一位在两地址上符号相反的素数位。比较只翻转该位的两个候选，首项差为 $d=2c_p\omega_p$，所以 $I=4c_p^2$。同一标签上的两个 $d$ 值相差 $4c_p$，无论共同均值为何，这两项合计至少损失 $(4c_p)^2/(2\cdot64)=I/32$。因此保留全部二元首项信息的逐次映射必须区分全部 64 个地址。该结论的观测模型固定了原生重标记、抽样和标签映射。冻结的经典 RH 用于统一地址余项。[六素数频率的一阶校正](#ou-native-prime-frequency-calibration)
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
