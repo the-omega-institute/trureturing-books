@@ -462,6 +462,20 @@ For sufficiently small $\varepsilon$, $z_\varepsilon$ stays in a disk about $c_*
 
 The two fields give identical coefficient magnitudes for both comparisons at every measured scale on the chosen circle. If $|z_\varepsilon|=c_*$ on any belt about the waist, the identity $|Tz_\varepsilon(r)|=Tc_*(r)$ at every scale contained in that belt is equality in the integral triangle inequality. Its nonnegative weight is positive for every $0<u<r$ on the even profile, so continuity forces a constant complex phase on $[0,r]$. These intervals are nested. This would give one constant phase for the prescribed outputs near $0$, whereas $\varepsilon\exp(-1/r^2)$ varies on every such interval for sufficiently small nonzero $\varepsilon$. The squared amplitudes therefore differ arbitrarily near the waist.
 
+The same loss occurs for real-analytic fields. Replace the flat phase by $\varepsilon r^2$ and keep the even profiles. The waist geometry is analytic and even in the meridian variable. The analytic implicit equation for $a=\alpha(r)$ gives an odd function with $\alpha'(0)=1/3$. In the folded integral on $[0,r]$, each piece of the kernel changes sign under $(r,u)\mapsto(-r,-u)$. The sign from $du$ then makes $T$ preserve evenness. To invert analytically, use a small complex disk about $0$. The split and outer integrals follow straight segments with endpoints $0,\alpha(r),r$ inside that disk. In the twice-differentiated equation, $B$ stays away from zero and $D/B$ approaches $-1/9$ at $0$. The differentiated integral kernels stay bounded and the segments have length $O(|r|)$. This gives the same contraction in the supremum norm on even holomorphic profiles, and thus an even analytic $z_\varepsilon$ for $Y_\varepsilon=e^{i\varepsilon r^2}Y_0$.
+
+The first change in squared amplitude can be located explicitly. Put $B_0=2m\rho_0(0)H_0(0)$. For even $j$, the leading term of the folded integral on $u^j$ is $B_0t_jr^{j+2}$, where
+$$
+t_j=\int_0^{1/3}\frac{2}{3}x^j\,dx+\int_{1/3}^1(1-x)x^j\,dx
+=\frac{1-3^{-j-2}}{(j+1)(j+2)}.
+$$
+The two weights come from the inner and outer parts when $u=rx$. In $z_\varepsilon/c_*$ the coefficient of $u^2$ is $i\varepsilon t_0/t_2$, and the real part of the coefficient of $u^4$ is $-\varepsilon^2t_0/(2t_4)$. The higher terms of the kernel acting on the preceding $u^2$ term have purely imaginary coefficients and do not enter this real part. Consequently
+$$
+\frac{|z_\varepsilon(u)|^2}{c_*^2}
+=1+\varepsilon^2\left[\left(\frac{t_0}{t_2}\right)^2-\frac{t_0}{t_4}\right]u^4+O(u^6).
+$$
+The bracket is strictly positive by Cauchy–Schwarz for $1$ and $x^2$ in the positive measure defining the $t_j$. In this analytic family the local squared amplitude differs already at fourth order, while both arrival magnitudes still coincide at every scale.
+
 ## Endpoint-axis and conjugacy measurements in one equal-time comparison
 
 Fix the regular waist point and use the physical chart with meridian coordinate $h\lambda$ and angular coordinate $R\exp_{\omega_0}^{-1}\omega$, where $h=1/\sqrt2$ and $R=h-1/2$. The induced metric is $h^2\,d\lambda^2+(h\cos\lambda-1/2)^2\,d\omega^2$. Write $e_m,e_a,e_z$ for the oriented orthonormal frame. Set $\sigma=(1+x^2)^{-1/2}$, $\kappa=-x\sigma$, $m=\kappa e_m+\sigma e_a$ and $p=\sigma e_m-\kappa e_a$. The scope is two actual right joins and equality of the product of their three consecutive normal overlaps with the endpoint normal overlap. The one-join competitor follows the waist and then a meridian. Both the actual and normal joins of that competitor are orthogonal. Work in a geodesically convex waist neighborhood. Close each path by the common direct geodesic to its start and use the axis in the direction $\mathcal L^{-1}D$, where $D$ is the scaled endpoint and $\mathcal L$ is the waist curvature operator on oriented areas. The eigenvalues of $\mathcal L$ on the meridian and angular axes are $1/R^2$ and $1/(hR)$ respectively.
