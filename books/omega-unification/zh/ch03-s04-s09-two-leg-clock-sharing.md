@@ -101,11 +101,11 @@ $$
 
 <a id="jump-clock-three-leg-shared-delay-budget"></a>
 
-**时刻原点未知时需要多少读数？** `MODEL` 若时刻命令 $t$ 实际在 $t+\Delta$ 执行，三个边缘仍已知，但要与联合表一起辨认共同偏移 $\Delta$。在 $|\Delta|\le 10^{-10}$ 且联合表严格为正时，最少需要 55 次精确总体均值读数。对于任意半径为正的对称闭区间，至多 54 次读数都无法在区间内局部辨认这两个未知量，即使每次命令都可依照前面的读数选择。
+**时刻原点未知时需要多少读数？** `MODEL` 若时刻命令 $t$ 实际在 $t+\Delta$ 执行，三个边缘仍已知，但要与联合表一起辨认共同偏移 $\Delta$。在 $|\Delta|\le 10^{-10}$ 且联合表严格为正时，最少需要 55 次精确总体均值读数。对于任意半径为正的对称闭区间、其中任意一个起始偏移（包括端点）和任意严格正的起始表，任一使用至多 54 次精确读数的确定性自适应策略，都有任意近的不同对手。对手的偏移留在区间内，联合表具有相同的边缘，策略接收到相同的读数序列。
 
 下界固定原联合表和原偏移产生的命令序列。至多 54 条读数约束连同十条边缘约束，可补成一组 64 行的线性系统。系统奇异时保持偏移不变，沿核小幅移动表格。系统可逆时，在允许区间内稍微移动偏移，再解新系统。逆矩阵的连续性保证所得表仍严格为正。两种构造都逐步复现原读数，因而自适应策略发出同一串命令。
 
-上界沿用前述 54 个明确时刻，把首个命令 $t_2$ 提前 $2\cdot10^{-10}$，再加上 $(t_1+t_2)/2$。这两个早期命令在整个偏移区间内都只读到最高率格。将双曲正弦拆成两个指数，就能解出 $p_* e^{s_*\Delta}$ 与 $p_* e^{-s_*\Delta}$。最高率格的质量 $p_*$ 为正，因此两式之比确定 $\Delta$。偏移相等后，54 行观测矩阵随时刻扰动的无穷范数变化至多为 $384\cdot10^{-10}$。乘以前节的固定边缘稳定性常数，得到 $0.02304<1$，所以相同读数的两个表必须相等。这里的辨认使用同一制备下扣除校准背景的精确总体均值，三段共用与整个钟率三元组独立的零点纵标。联合有噪误差界与有限试验次数仍待分析。[至多 54 次读数的下界](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.adaptive_readings_with_delay_not_injective) · [55 个指定时刻的辨认定理](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.fixed_schedule_identifies) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/104ced6408e43bb25088d8a7e7a77d17202adc35/Blueprint/D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.md)
+上界适用于边缘相同、最高率格均为正的两张实数表，其余格可以为零，两个偏移都须满足 $|\Delta|\le 10^{-10}$。沿用前述 54 个明确时刻，把首个命令 $t_2$ 提前 $2\cdot10^{-10}$，再加上 $(t_1+t_2)/2$。这两个早期命令在整个偏移区间内都只读到最高率格。将双曲正弦拆成两个指数，就能解出 $p_* e^{s_*\Delta}$ 与 $p_* e^{-s_*\Delta}$。最高率格的质量 $p_*$ 为正，因此两式之比确定 $\Delta$。偏移相等后，54 行观测矩阵随时刻扰动的无穷范数变化至多为 $384\cdot10^{-10}$。乘以前节的固定边缘稳定性常数，得到 $0.02304<1$，所以相同读数的两个表必须相等。这里的辨认使用同一制备下扣除校准背景的精确总体均值，三段共用与整个钟率三元组独立的零点纵标。联合有噪误差界与有限试验次数仍待分析。[至多 54 次读数的下界](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.adaptive_readings_with_delay_not_injective) · [55 个指定时刻的辨认定理](lean:D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.fixed_schedule_identifies) · [证明蓝图](https://github.com/the-omega-institute/trureturing/blob/104ced6408e43bb25088d8a7e7a77d17202adc35/Blueprint/D5/S3/Geometry/ProbabilityTransport/ThreeClockDelay.md)
 
 <a id="jump-native-clock-crossing-bound"></a>
 
