@@ -79,6 +79,29 @@ For $0\le t\le1$ we have $M>U$. The largest one-join length is $M+U$.
 
 `ARGUED` For a negative $t$ with $M>U$, the upper length $M(t)+U(t)$ is at most $M(-t)+U(-t)$, by the difference-of-square-roots formula and $h>R$. When $M\le U$ the upper length is at most $2\sqrt3 R<h+2R\le T$. This exhausts all orientations. The feasible limiting designs, with the sum of squared normal lengths fixed, form a closed subset of the compact set of lengths and orthogonal orientations. It excludes equal normal lengths, so its optimal leading coefficient is strictly below $1/(24\sqrt3)$.
 
+### What can rotated one- and two-turn routes reveal about the waist clock rate? {#ou-clairaut-rotated-lapse-jets}
+
+`ARGUED`. Take the equal-length Clairaut routes on the actual boundary, with azimuthal velocity signs $(+,+,-)$ and $(+,-,+)$ on the intervals separated by $u=-a,a$. Turn their common departure direction and azimuthal tangent to any unit tangent pair $(\omega_0,e)$ on $S^2$. Let the static lapse $n$ be smooth and use a fixed constant coordinate speed $v$ that is timelike throughout a neighborhood of the waist. Put $G(u,\omega)=\sqrt{n(u,\omega)^2/v^2-c^{-2}}$, the proper time per unit arclength. [The equal-length geodesic pair](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)
+
+The two azimuths agree before the first split. Their difference is $2\int_{-a}^{u}H(w)\,dw$ on $[-a,a]$ and $2\int_{u}^{b}H(w)\,dw$ on $[a,b]$. Since $f_0=f(0)$, $H=1/f_0+O(a^2)$, $b=3a+O(a^3)$, and $ds/du=\sqrt2+O(a^2)$, the rescaled azimuth gap $f_0(\varphi_1-\varphi_2)/a$ extended by zero differs uniformly by $O(a^2)$ from the triangular function
+$$
+W(x)=2(2-|x-1|)_+,\qquad x=u/a .
+$$
+In the integral for $\tau_1-\tau_2$, write the difference of the two $G$ values as the integral of its azimuthal derivative between the routes. To leading order this gives
+$$
+\tau_1-\tau_2=\frac{8\sqrt2}{f_0}\,\partial_eG(0,\omega_0)\,a^2+O(a^3).
+$$
+Here $\partial_e$ takes the derivative along the unit sphere. Its coefficient equals the angular derivative of $n$ multiplied by $\partial_n G>0$. Thus an arrival difference $o(a^2)$ in every rotated comparison forces a constant lapse on the waist.
+
+More generally, assume that $\partial_u^jG(0,\omega)$ is independent of $\omega$ for each $j<k$. Inside the gap, the angular derivative of $G$ is $u^k\partial_e\partial_u^kG(0,\omega_0)/k!+O(a^{k+1})$. Multiplying by the gap and integrating against the common arclength element gives
+$$
+\tau_1-\tau_2
+=\frac{\sqrt2\,a^{k+2}}{f_0 k!}\,M_k\,\partial_e\partial_u^kG(0,\omega_0)
++O(a^{k+3}),\qquad
+M_k=\frac{2[3^{k+2}-2+(-1)^{k+2}]}{(k+1)(k+2)}>0.
+$$
+The moment $M_k=\int_{-1}^3x^k W(x)\,dx$ follows by writing $W$ as twice the convolution of the interval indicators of $[-1,1]$ and $[0,2]$. Exact equal arrival readings on any sequence $a\to0$ for each $(\omega_0,e)$ therefore force every meridian derivative of $G$ at the waist to be angularly constant. The same holds for $n=v\sqrt{G^2+c^{-2}}$. If $n(\cdot,\omega)$ is real analytic on a connected regular belt for each $\omega$, the equality of all meridian derivatives makes $n$ independent of $\omega$ on that belt. Conversely, an angularly independent lapse gives equal readings because the routes have the same $u(s)$.
+
 ## Endpoint-axis and conjugacy measurements in one equal-time comparison
 
 Fix the regular waist point and use the physical chart with meridian coordinate $h\lambda$ and angular coordinate $R\exp_{\omega_0}^{-1}\omega$, where $h=1/\sqrt2$ and $R=h-1/2$. The induced metric is $h^2\,d\lambda^2+(h\cos\lambda-1/2)^2\,d\omega^2$. Write $e_m,e_a,e_z$ for the oriented orthonormal frame. Set $\sigma=(1+x^2)^{-1/2}$, $\kappa=-x\sigma$, $m=\kappa e_m+\sigma e_a$ and $p=\sigma e_m-\kappa e_a$. The scope is two actual right joins and equality of the product of their three consecutive normal overlaps with the endpoint normal overlap. The one-join competitor follows the waist and then a meridian. Both the actual and normal joins of that competitor are orthogonal. Work in a geodesically convex waist neighborhood. Close each path by the common direct geodesic to its start and use the axis in the direction $\mathcal L^{-1}D$, where $D$ is the scaled endpoint and $\mathcal L$ is the waist curvature operator on oriented areas. The eigenvalues of $\mathcal L$ on the meridian and angular axes are $1/R^2$ and $1/(hR)$ respectively.
