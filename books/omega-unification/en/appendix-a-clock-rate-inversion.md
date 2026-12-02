@@ -2,6 +2,33 @@
 
 These inversions use the static lapse model on the minimal arc body.
 
+## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
+
+`ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
+
+In the prescribed static metric, write $N_1(s),N_2(s)\in[m,M]$ for the continuous lapse profiles on the two routes, with $m>0$. Set $p=dt/ds$ and choose a constant baseline $p_0>1/(cm)$. For a shared schedule $p(s)$, the coordinate arrival time and the two proper times are
+$$
+T(p)=\int_0^L p(s)\,ds,\qquad
+\tau_i(p)=\int_0^L F(N_i(s),p(s))\,ds,\qquad
+F(N,p)=\sqrt{N^2p^2-c^{-2}}.
+$$
+Identical profiles give equal proper times for every shared schedule. If the profiles differ, exchange the labels if necessary and take an open arclength interval $I$ where $N_1>N_2$. The interval can avoid the corners of the two piecewise smooth routes. Take a nonzero smooth function $\eta$ supported inside $I$ with integral zero, for example the difference of two bumps of equal area. Scaling $\eta$ down keeps the three schedules $p_0,p_0+\eta,p_0-\eta$ timelike and within any given positive longitudinal acceleration cap (the absolute coordinate speed derivative is $|p'|/p^3$) and within an open slowness band containing $p_0$. All three give $T=Lp_0$.
+
+At fixed $p$, the second slowness derivative of the proper-time density increases strictly with $N$. Direct differentiation gives
+$$
+F_{pp}(N,p)=-\frac{c^{-2}N^2}{(N^2p^2-c^{-2})^{3/2}},
+\qquad
+\frac{\partial F_{pp}}{\partial N}
+=\frac{c^{-2}N(N^2p^2+2c^{-2})}{(N^2p^2-c^{-2})^{5/2}}>0.
+$$
+Thus $p\mapsto F(N_1(s),p)-F(N_2(s),p)$ is strictly convex on $I$. Write $D(p)=\tau_1(p)-\tau_2(p)$. Add the two perturbed readings, subtract twice the baseline, and integrate along arclength to get
+$$
+D(p_0+\eta)+D(p_0-\eta)-2D(p_0)>0.
+$$
+The contributions outside $I$ cancel, and those inside are strictly positive wherever $\eta\ne0$. If the constant baseline already gives $D(p_0)=0$, at least one of the two speed changes therefore reveals a difference. The two profiles being compared determine the choice of $I$. The fixed-budget problem below addresses how to locate differences in an unknown profile.
+
+Equality of proper time under every such small shared speed change at the same arrival time holds exactly when the lapses agree pointwise in arclength. The endpoint readings $\int dU$ and $\int d\Phi_A$ continue to agree for every schedule because each integrates to its potential difference. [Fixed-start normal potential and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
 ## How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-lapse-speed-noise}
 
 `ARGUED` Fix the two equal-length Clairaut routes $\Gamma_1,\Gamma_2$ of G.10. Let $s$ denote arclength in the actual spatial metric $g_B$ and $L$ their common length. In the static metric $g=-c^2n^2dt^2+g_B$, $c$ is the speed of light and $n$ is a smooth lapse shared by the routes. Fix clock-rate bounds $0<m<M$ and require $m\le n\le M$. Along route $i$, the measure $\mu_i=(n\circ\Gamma_i)_*ds$ assigns to each set $E$ of clock rates the length of the route on which the rate lies in $E$. On each run, hold the coordinate speed $v=ds/dt$ constant and let $\tau_i(v)$ be the total proper time on the carried clock at arrival. Substituting $dt=ds/v$ gives the scan reading
