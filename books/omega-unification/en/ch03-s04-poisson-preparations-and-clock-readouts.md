@@ -218,6 +218,22 @@ $$
 
 The cut angle admits an exact preparation. For any integer $n\ge5$ take $a=2\arctan\sqrt{\tan(\pi/n)}$. Then $nE/2=\pi$ and $a\sim2\sqrt{\pi/n}$ as $n$ increases. Since $0<E/2<\pi/4$, five is the minimum number of laps attaining this cut angle. Keeping the three specified base segments per lap gives native clock cost $4nT(a)\to8\pi K$. This budget counts the base laps. The optical mean time of the actual guide in class $m$ is $\sqrt{(n\ell)^2+L^2\phi_m^2}/c$. At fixed $u$, the finite moment $\mathbb E\phi_m^2$ is independent of $n$. Applying $\sqrt{x^2+y^2}\le x+y^2/(2x)$ shows that the ensemble mean time is asymptotic to $n\ell/c\sim2R(2+\sqrt2)\sqrt{\pi n}/c$. This preparation selects a guide with a positive probability and then averages its phase. Feynman's real-time path integral assigns action-dependent amplitudes to histories. Using it to model such an experiment requires a choice of those amplitudes and a coherent recombination protocol. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
 
+<a id="ou-native-compact-rational-path-integral"></a>
+
+**When do equal-budget arcs define a path integral?** `MODEL` In the [rational-clock budget experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget), first select two allowed paths at $\nu=0,1/2$, give them one common arrival tick and take rational clock readings $q_0=1,\ q_1=3/5$. Send equal path amplitudes, prescribe action phase $\theta q_j$ on path $j$ and recombine coherently. The bright-port probability is
+$$
+P_+(\theta)=\tfrac12[1+\cos(2\theta/5)].
+$$
+At $\theta=0$ this port fires with certainty, while at $\theta=5\pi/2$ it is dark. Both runs use identical routes, ticks and rational allocations. The specified action phase and recombination readout determine the difference. A continuum path model also requires path weights or a limiting construction. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
+
+`ARGUED` The short-time behavior is explicit on a compact circle of circumference $2\pi$. With heat generator $\partial_x^2$, its diagonal heat kernel satisfies
+$$
+K_t(0,0)=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{-tn^2}
+=\frac1{\sqrt{4\pi t}}\sum_{k\in\mathbb Z}e^{-\pi^2 k^2/t}
+\sim (4\pi t)^{-1/2}\quad(t\downarrow0).
+$$
+The first expression expands in circular Fourier modes and the second follows by Poisson summation. At each $t>0$ the midpoint integral $\int K_t(x,z)K_t(z,y)\,dz=K_{2t}(x,y)$ ranges over the entire circle. Recording a particular intermediate point defines a different experiment. Compactness bounds the position range, while the integer frequencies $n$ are unbounded. In this free model the real-time kernel at $s$ is the distributional limit of $K_{\varepsilon+is}$ as $\varepsilon\downarrow0$. At $s=2\pi$, for example, every Fourier multiplier equals one and the kernel is the periodic Dirac delta. [Circle winding and heat-kernel preparations](#ou-native-hopf-winding-heat-sum)
+
 <a id="ou-native-radar-moving-clock-inverse"></a>
 
 **Can a clock that travels out and returns recover the clock rates along a light guide?** `MODEL` Place instant reflectors at a family of endpoints along one prescribed, non-self-intersecting stationary guide from $p$. Each experiment uses the segment from $p$ to its endpoint $q$. For a reflection event let $\tau_e$ and $\tau_r$ be emission and reception times on the source clock. Define radar distance $r=c(\tau_r-\tau_e)/2$ and radar time $s=(\tau_r+\tau_e)/2$. Integrate the future light-segment formula in both directions, choosing a common zero for the source clock, to obtain
@@ -315,30 +331,7 @@ Passing all six tests at one point determines the second derivatives there. For 
 
 **At what arc size can a noisy clock resolve second-order changes in its rate?** Repeat the [three reunion routes](#ou-native-mirror-clock-einstein-hessian) after reversing both guide directions. This gives six normalized clock readings on opposite sides of the same source. Write $O_R,E_R$ for the half-difference and mean folded reading minus the direct reading in the original orientation, and $O_{-R},E_{-R}$ after reversal. Form $v=(O_R-O_{-R})/2$ and $u=(E_R+E_{-R})/2$. On a ball containing the six routes assume $|\nabla f|\le G$ and operator-norm bounds $D_3,D_4$ on its third and fourth derivatives.
 
-`ARGUED` Take the half-difference and half-sum of $f(p+\mathbf x)$ and $f(p-\mathbf x)$. The remainder after the linear term of the half-difference is at most $D_3|\mathbf x|^3/6$. The remainder after the quadratic expansion of the half-sum is at most $D_4|\mathbf x|^4/24$. Since $|\mathbf x|\le\sqrt2 R$ and $w=e-j$,
-
-$$
-\left|v-\tfrac R4 df_p(w)\right|\le \tfrac{\sqrt2}{3}D_3R^3,\qquad
-\left|u-\tfrac{R^2}{24}\nabla^2 f_p(w,w)\right|\le \tfrac13 D_4 R^4 .
-$$
-
-Both $|v|$ and $|Rdf_p(w)/4|$ are at most $\sqrt2 GR/4$. If each normalized reading has absolute error at most $\sigma$, the errors in $u,v$ are at most $2\sigma,\sigma$, respectively. Compute $\widehat Q=24(u_{\rm obs}-4v_{\rm obs}^2/3)/R^2$ from the measurements. Factoring the difference of squares gives the bound for $Q(w)$ above
-
-$$
-|\widehat Q-Q(w)|\le BR^2+\frac{48\sigma+32\sigma^2}{R^2}+
-\frac{16\sqrt2 G\sigma}{R},\qquad B=8D_4+\tfrac{32}{3}G D_3 .
-$$
-
-For $B>0$ one may take $R=((48\sigma+32\sigma^2)/B)^{1/4}$ if the guide region allows it. With fixed derivative bounds the resulting error is $O(\sqrt\sigma)$. Here $\sigma$ bounds each elapsed time after normalization by its speed factor and time scale.
-
-Two indistinguishable preparations give a matching order. Let $a=w/\sqrt2$, $D_4>0$, $0<\sigma<1$, $\ell=(\sigma/(2D_4))^{1/4}$, and take
-
-$$
-f_\pm(p+\mathbf x)=1\pm\tfrac{\sigma}{2}
-\bigl(1-\cos(\mathbf x\cdot a/\ell)\bigr).
-$$
-
-Both positive rates equal one at $p$ and have vanishing gradient there. Their fourth-derivative norms are at most $D_4$. They satisfy any fixed positive bounds $G,D_3$ for sufficiently small $\sigma$. The normalized average on every guide lies within $\sigma$ of one, so the entire constant record is consistent with either model. Yet the two $Q(w)$ values are $\pm\sqrt{2D_4\sigma}$. When the reading errors may be correlated, adding more routes with the same kind of readout cannot improve the worst-case error order.
+[Error bounds and matching preparations](ch03-s04-mirror-clock-resolution.md).
 
 <a id="ou-native-signed-zero-mirror-clock"></a>
 
@@ -535,7 +528,7 @@ The square-root order is attainable. Along these convergent denominators use $w_
 
 `ARGUED` If $W\ge 2+P$, then $w$ is constant on $I$. The duration-two readings show that $w$ agrees on $I$ with the continuous period-two extension of its values on $[0,2]$. For each $0\le t\le2$ the window also contains $t+P$, so the extension has period $P$ throughout the real line. The ratio of its periods is irrational, and continuity gives the conclusion.
 
-On the shorter window $W=3.02$ there are different smooth clocks with identical readings on all three routes. Put $r=2-P$ and mark $t_j=28/25+jr\bmod P$, $0\le j\le5$, on a circle of circumference $P$. Center five identical smooth bumps of support radius below $0.004$ at $t_1,\ldots,t_5$ and extend their sum as a $P$-periodic function $w$. The six centers in order are approximately $1.120,0.292,0.877,0.049,0.635,1.221$. The duration-two comparison starts only in $[0,1.02]$. Translation by two carries center $j$ to center $j+1$ on the circle. The only possible mismatches start in neighborhoods of $t_0,t_5$, both outside that interval. Duration three compares $[0,0.02]$ with its translate, which reduces modulo $P$ to $[3-2P,3-2P+0.02]$. Both intervals avoid the bumps. Thus $L=1$ and $L=e^w$ yield unit frequency ratio in every admissible trial on this window. All three durations are observed here. The result depends on which comparisons can be joined within the window.
+On the shorter window $W=3.02$ there are different smooth clocks with identical readings on all three routes. Put $r=2-P$ and mark $t_j=28/25+jr\bmod P$, $0\le j\le5$, on a circle of circumference $P$. Center five identical smooth bumps of support radius below $0.004$ at $t_1,\ldots,t_5$ and extend their sum as a $P$-periodic function $w$. The six centers in order are approximately $1.120,0.292,0.877,0.049,0.635,1.221$. The duration-two comparison starts only in $[0,1.02]$. Translation by two carries center $j$ to center $j+1$ on the circle. The only possible mismatches start in neighborhoods of $t_0,t_5$, both outside that interval. Duration three compares $[0,0.02]$ with its translate, which reduces modulo $P$ to $[3-2P,3-2P+0.02]$. Both intervals avoid the bumps. Thus $L=1$ and $L=e^w$ yield unit frequency ratio in every admissible trial on this window. In this window each of the three durations admits at least one comparison. The result depends on which comparisons can be joined within the window.
 
 <a id="ou-native-finite-echo-sharp-window"></a>
 
@@ -557,6 +550,20 @@ Every reduction has the required overlap for $W>6-2P$. At $W=W_*$ the final leng
 
 For $6-2P<W<W_*$ the last interval has length $\ell=W-3$ with $b<\ell<a+b$. On the period-$a$ circle the $b$ comparison tests origins in $[0,\ell-b]$. Its complement is an open arc $G$. Let $R$ be rotation by $b$. Choose $t_0\in G$ and let $R^m t_0$ be its first positive return to $G$. Irrational rotation ensures a return. Choose one narrow smooth bump around $t_0$, with its first $m$ translates and its original support mutually disjoint, and with the original and last supports inside $G$. Sum the translates numbered $1,\ldots,m$. The sum changes under $R$ only at origins in the original and last supports, both outside the observed arc. It therefore gives a nonconstant smooth log-rate satisfying both remaining periods. Lift back through the five reductions. For any shorter positive window, translate and restrict one such example around a point with nonzero derivative. Exponentiating gives two positive rates, $1$ and $e^w$, with identical echo readings. [Fine and Wilf, *Uniqueness theorems for periodic functions*](https://doi.org/10.1090/S0002-9939-1965-0174934-9)
 
+<a id="ou-native-critical-echo-noise"></a>
+
+**How much clock variation can noise conceal at the shortest identifying window?** `MODEL` Use units $D_0=1$, the [critical window](#ou-native-finite-echo-sharp-window) $I=[0,3\sqrt2-1]$, and the difference $w$ of two log rates. Assume $\operatorname{Lip}(w)\le M$, $M>0$. For each $D=2,3,\sqrt2$, the predicted log frequency ratios differ by at most $\delta$ whenever $t,t+D\in I$. If both candidates fit each recorded value to within $\epsilon$, take $\delta=2\epsilon$. Write $\operatorname{osc}_I w=\max_I w-\min_I w$.
+
+`ARGUED` The worst compatible oscillation has order $\sqrt{M\delta}$ as $\delta/M\to0$. An explicit upper bound uses $a=5\sqrt2-7$, $b=3-2\sqrt2$ and any positive Pell denominator $q$ given by $p+q\sqrt2=(1+\sqrt2)^k$, $k\ge1$.
+$$
+\operatorname{osc}_I w\le154\delta+59(q-1)\delta+\frac{Ma}{q}.
+$$
+In the five window reductions above, a derived step $h-s$ costs at most the sum of the errors for $h$ and $s$. In units of $\delta$ the successive shortest steps cost $1,2,2,5,11$, and the final $a,b$ comparisons cost $16,11$. At each reduction a point outside the shorter interval enters it by taking the shortest step backwards once. This costs at most $21\delta$ in total. The remaining length is $a+b<4a$, so at most three $a$ steps take the point to $[0,a)$, at overall cost at most $69\delta$. On that interval one rotation by $b$ modulo $a$ costs at most $59\delta$ by moving forward $b$ and back at most three times by $a$. Every comparison stays inside the measured window.
+
+Since $b/a=1+\sqrt2$, the first $q$ iterates of this rotation, starting anywhere on the circle, approach every target within circular distance $a/q$. Indeed, $p,q$ are coprime and $|\sqrt2-p/q|<1/(2q^2)$, so they perturb the equally spaced rational orbit by at most $a/(2q)$. The nearest grid point already lies within $a/(2q)$. A final Lipschitz comparison costs at most $Ma/q+16\delta$, including a possible crossing between $a$ and $0$. Combining both endpoint costs gives the displayed bound. Consecutive Pell denominators grow by a factor below three, so one can choose $q$ of order $\sqrt{Ma/\delta}$ at small noise.
+
+For the lower bound choose the first such $q\ge\sqrt{M/\delta}$ for $0<\delta\le M$. Then $q\le3\sqrt{M/\delta}$. The smooth difference $w(t)=M\sin(2\pi qt)/(2\pi q)$ has slope bounded by $M$, exact periods $2,3$, and $\sqrt2$-step error at most $(M/q)|q\sqrt2-p|\le\delta$. Its oscillation on $I$ is $M/(\pi q)\ge\sqrt{M\delta}/(3\pi)$. Without a common bound on the slope, $\sin(2\pi qt)$ along the same denominators has oscillation two while all echo discrepancies tend to zero. The corresponding positive rates are $1$ and $e^w$.
+
 <a id="ou-native-all-noisy-echo-metric"></a>
 
 **How much clock-rate variation over a specified interval can three noisy light paths conceal?** In the [echo frequency experiment](#ou-native-redshift-return-periods), let $w(t)$ be the log difference between two candidate rates with $\operatorname{Lip}(w)\le M$. The three round-trip durations are $D=(2,3,\sqrt2)D_0$, where $D_0>0$. Suppose data are available at every departure time and the two predicted log frequency ratios differ by at most $\delta_j>0$ on path $j$. The quantity $|w(t+x)-w(t)|$ is independent of the overall clock-rate calibration.
@@ -574,12 +581,12 @@ Put $a=\min(M,\min_j\delta_j/D_j)$. The function $w(t)=at$ gives $d(x)\ge a|x|$.
 
 **Can changing the clock scale produce a calculable prime-power contribution to the three-route reading?** In the [three-route spectral clock](#ou-native-rh-echo-conditioning), fix a scale $u=D_0>0$ and take $D\in\{2u,3u,\sqrt2 u\}$. For a unit complex amplitude at frequency $\gamma$, the summed response energy is $H(\gamma)=\sum_D|1-e^{i\gamma D}|^2$. Let $\overline H(T)$ be its mean over positive ordinates $0<\gamma\le T$, counted with multiplicity.
 
-`ARGUED` Under the book's [classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), $X^\rho=\sqrt X e^{i\gamma\log X}$. For each fixed $X=e^D>1$, Landau's formula for the zero sum has leading term $-T\Lambda(X)/(2\pi)$. Here $\Lambda(p^a)=\log p$ for a prime $p$ and positive integer $a$, and $\Lambda$ vanishes at every other real argument. Substitution of $|1-e^{i\gamma D}|^2=2-2\cos(\gamma D)$ gives
+`ARGUED` By the book's [frozen classical RH theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), $X^\rho=\sqrt X e^{i\gamma\log X}$. For each fixed $X=e^D>1$, Landau's formula for the zero sum has leading term $-T\Lambda(X)/(2\pi)$. Here $\Lambda(p^a)=\log p$ for a prime $p$ and positive integer $a$, and $\Lambda$ vanishes at every other real argument. Substitution of $|1-e^{i\gamma D}|^2=2-2\cos(\gamma D)$ gives
 $$
 \overline H(T)=6+\frac{T}{\pi N(T)}\sum_D e^{-D/2}\Lambda(e^D)
  +O_u\!\left(\frac{\log T}{N(T)}\right).
 $$
-The limiting mean is six at every fixed scale. The leading correction depends on which optical durations exponentiate to prime powers. [Landau's formula and fixed-frequency zero sums](https://arxiv.org/abs/math/0405459)
+At each fixed scale the limiting mean equals six. The leading correction depends on which optical durations exponentiate to prime powers. [Landau's formula and fixed-frequency zero sums](https://arxiv.org/abs/math/0405459)
 
 At $u=\log2$, the first two paths select $4,8$, while $2^{\sqrt2}$ on the third path is transcendental. Since $N(T)\sim T\log T/(2\pi)$, this gives $\log T\,(\overline H(T)-6)\to(1+1/\sqrt2)\log2$. At $u=(\log4)/\sqrt2$ only the third path selects $4$ and the same limit equals $\log2$. At $u=1$ the three durations are nonzero algebraic numbers with transcendental exponentials, giving limit zero.
 
@@ -605,7 +612,7 @@ $$
 H_2=4\sin^2\theta+4\sin^2(3\theta/2),\qquad H_3=H_2+4\sin^2(\phi/2).
 $$
 
-`ARGUED` Count the ordinates $0<\gamma\le T$ with equal weight and analytic multiplicity. Every nonzero integer pair $(m,n)$ gives $\lambda=m+n\sqrt2\ne0$. Using the book's [classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), Landau's formula at fixed $X=e^{|\lambda|}$ gives $\sum_{0<\gamma\le T}e^{i\lambda\gamma}=O_\lambda(T)$. Dividing by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion therefore makes $(\theta,\phi)$ equidistributed for normalized area on the two-torus. The limiting fraction at a fixed threshold can be computed from that area. [Simultaneous distribution of zero ordinates](https://arxiv.org/abs/1511.06814)
+`ARGUED` Count the ordinates $0<\gamma\le T$ with equal weight and analytic multiplicity. Every nonzero integer pair $(m,n)$ gives $\lambda=m+n\sqrt2\ne0$. Applying the book's [frozen classical RH theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) followed by Landau's formula at fixed $X=e^{|\lambda|}$ gives $\sum_{0<\gamma\le T}e^{i\lambda\gamma}=O_\lambda(T)$. Dividing by $N(T)\sim T\log T/(2\pi)$ gives zero in the limit. Weyl's criterion therefore makes $(\theta,\phi)$ equidistributed for normalized area on the two-torus. The limiting fraction at a fixed threshold can be computed from that area. [Simultaneous distribution of zero ordinates](https://arxiv.org/abs/1511.06814)
 
 The only zero of $H_2$ on the circle is $\theta=0$, where $H_2=13\theta^2+O(\theta^4)$. The only zero of $H_3$ on the torus is $(0,0)$, with leading term $13\theta^2+\phi^2$. The threshold $A_j>K$ selects a short interval on the circle and an approximately elliptical region on the torus, with boundaries of measure zero. Taking the height limit first and then letting $K$ grow gives
 $$
@@ -636,7 +643,7 @@ At $u_*=\log2$ and $v=\pi/2$ the right side is $(4+8/(9\sqrt2))\log2/\pi^2>0$. E
 
 **Does exact multiplication along a right turn determine regional clock rates?** On a small convex patch of the unit sphere assign the factor $C(A,B)=\cos d(A,B)>0$ to a short arc. A right angle at $B$ gives $C(A,C)=C(A,B)C(B,C)$. Yet $C(A,B)C(B,A)=\cos^2d(A,B)<1$ for distinct endpoints. For an endpoint rate ratio $L(A)/L(B)$ every out-and-back product would be one. The spherical factor gives an additive clock reading $-K\log C$ on orthogonal legs. Identifying it with a [frequency transfer between regional clocks](#ou-native-redshift-relay-sphere) requires further observations.
 
-`MODEL` Calibrate a reversible **oriented** reading. Let $\alpha$ be a continuously differentiable one-form on the spatial region, and assign $\exp(\int_c\alpha)$ to each path $c$. Reversing the path takes the reciprocal, so one orientation of each triangle suffices. In a plane, $\alpha=kx\,dy$ has exact reverse reciprocity but gives loop factor $e^{kh^2/2}$ on a positively oriented coordinate right triangle of leg $h$. At $B$ take orthogonal unit tangents $e,f$. Follow their short geodesics through distance $h$ to $A,C$ and join the outer endpoints by a short geodesic. Orient the boundary consistently with $(e,f)$. Stokes' formula gives
+`MODEL` Calibrate a reversible **oriented** reading. Let $\alpha$ be a continuously differentiable one-form on the spatial region, and assign $\exp(\int_c\alpha)$ to each path $c$. Reversing the path takes the reciprocal, so one orientation of each triangle suffices. In a plane, $\alpha=kx\,dy$ has exact reverse reciprocity but gives loop factor $e^{kh^2/2}$ on a positively oriented coordinate right triangle with both legs of length $h$. At $B$ take orthogonal unit tangents $e,f$. Follow their short geodesics through distance $h$ to $A,C$ and join the outer endpoints by a short geodesic. Orient the boundary consistently with $(e,f)$. Stokes' formula gives
 $$
 \log R_{\partial\triangle}=\oint_{\partial\triangle}\alpha
 =\tfrac12h^2(d\alpha)_B(e,f)+o(h^2).
@@ -653,6 +660,19 @@ $$
 $$
 On any piecewise smooth path $c$ in the ball the error between the log transfer and the endpoint potential difference is at most $\tfrac12 B\int|c\wedge dc|$, and it vanishes along radial paths. The worst error per unit tangent is at most $Br/2$. On a two-dimensional disk the form $\alpha=B(x\,dy-y\,dx)/2$ shows this uniform bound is sharp even after optimizing over all potentials. On a circle of radius $\rho<r$, every gradient integrates to zero while $\oint\alpha=B\pi\rho^2$. Divide by the circumference and let $\rho\uparrow r$ to obtain the same lower bound $Br/2$. These estimates concern area-normalized infinitesimal readings within the prescribed model. Inferring such a bound from measurements at finite scale also requires control of the scale error.
 
+<a id="ou-native-right-bend-finite-resolution"></a>
+
+**What can one finite right-triangle loop say about the local transfer defect at its corner?** In the Euclidean coordinate plane of the [radial potential estimate](#ou-native-right-bend-rate-stability), take a triangle with right corner at the origin and two legs of length $h$. Write $K(x)=(d\alpha)_x(e_1,e_2)$ and suppose $K$ has Lipschitz constant at most $H$. The measured log loop factor is $z=\int_{\triangle}K\,dA+\eta$, where $|\eta|\le\epsilon$. Use $2z/h^2$ to estimate $K(0)$.
+
+`ARGUED` The supremum of the absolute error from that one loop is
+$$
+\frac{2\epsilon}{h^2}+C Hh,\qquad
+C=\frac{1+\log(1+\sqrt2)/\sqrt2}{3}.
+$$
+The first term comes from area normalization. The second is $H$ times the mean distance from the corner over the triangle. Polar integration gives that distance as $(2h/3)\int_0^{\pi/2}(\cos\theta+\sin\theta)^{-3}d\theta=Ch$. For the same datum $z$, take $K_\pm(x)=2z/h^2\pm[2\epsilon/h^2+H(Ch-|x|)]$ and errors $\mp\epsilon$. Both produce $z$, and their corner values lie on opposite sides of the estimate at the stated distance. For smooth $K$, approximate the radius smoothly and recenter by its area mean to approach both extremes. This also proves optimality among estimators based on the single scalar reading.
+
+If $H,\epsilon>0$ and the triangle fits inside the chart, the minimizing leg size is $h_*=[4\epsilon/(CH)]^{1/3}$. Smaller right turns eventually increase the noise term. Inferring a regional potential error from this local curvature component also requires observations at the other positions and orthogonal planes throughout the region.
+
 <a id="ou-native-regional-congruence-clock"></a>
 
 **For a chosen family of clock-carrying observers, when can endpoint rates determine the optical frequency transfer?** `MODEL` In four-dimensional Lorentzian spacetime use $c=1$ and signature $(-,+,+,+)$. Let $u$ be the observers' smooth future unit velocity field. Write $u^\flat=g(u,\cdot)$ and let $h=g+u^\flat\otimes u^\flat$ be the spatial projector metric. Denote the acceleration by $a_b=u^c\nabla_c u_b$, the expansion by $\Theta=\nabla_c u^c$, and the spatial symmetric trace-free part of the velocity gradient by $\sigma$ (shear). Seek a positive rate $L$ such that the [frequency product](#ou-native-redshift-relay-sphere) $L\nu$ is conserved along every affinely parametrized light ray.
@@ -664,6 +684,162 @@ $$
 When these conditions hold, integrate $d\log L=b$ and fix the constant with one rate calibration. Substitution into the three projections gives the converse. [Redshift potentials and observer fields](https://doi.org/10.1103/PhysRevD.95.104037)
 
 In flat spacetime choose rigidly rotating observers with constant angular speed $\Omega$, inside $|\Omega|r<1$. These observers rotate with zero shear and expansion. Their acceleration is $a=d\log\sqrt{1-\Omega^2r^2}$, giving $L(r)=\sqrt{1-\Omega^2r^2}$. Instead take comoving observers in the metric $-dt^2+e^{2Ht}dx^2+e^{-2Ht}dy^2+dz^2$ for $H\ne0$. Their acceleration and expansion both vanish, while their shear has opposite signs on the two axes. Light travelling along the $x$ and $y$ axes between times $t_e,t_r$ has frequency ratios $e^{-H(t_r-t_e)}$ and $e^{H(t_r-t_e)}$, respectively. Volume expansion alone misses this directional difference. Each example uses its specified metric and family of observers.
+
+<a id="ou-native-two-axial-echo-shear"></a>
+
+**Can one source clock test whether space expands differently along different axes?** `MODEL` Use the proper time $t$ of comoving observers and the metric $-dt^2+\sum_i a_i(t)^2(dx^i)^2$ with smooth positive $a_i$. On axis $i$ define optical time $T_i(t)=\int_0^t ds/a_i(s)$ and assume each $T_i$ maps the real line onto itself. Send light along that axis to an instantaneous reflector at known comoving coordinate distance $r$. The null-path equation is $|dx^i|=dt/a_i(t)$, so the reunion time on the source clock and the frequency ratio for a phase-preserving return are
+$$
+E_{i,r}(t)=T_i^{-1}(T_i(t)+2r),\qquad
+\frac{\nu_{\rm ret}}{\nu_{\rm emit}}=\frac1{E_{i,r}'(t)}
+=\frac{a_i(t)}{a_i(E_{i,r}(t))}.
+$$
+
+`ARGUED` On one axis install reflectors at two comoving distances $r_1,r_2$ of irrational ratio and measure both full echo maps exactly at all departure times in the chosen source-clock units. If a second scale factor gives the same maps, $h=\widetilde T_i\circ T_i^{-1}$ satisfies $h(s+2r_j)=h(s)+2r_j$. The [dense-translation argument for echo maps](#ou-native-echo-proper-label) makes $h(s)-s$ constant, and a common origin gives $T_i=\widetilde T_i$. On each axis this recovers $a_i=1/T_i'$. Comparing the three $a_i'/a_i$ then gives the [shear of the comoving clocks](#ou-native-regional-congruence-clock) by subtracting their mean. Zero shear permits constant positive ratios between the three scale factors. Absolute recovery uses the calibrated mirror coordinates on each axis.
+
+Commensurate reflector distances can conceal nonzero shear. Suppose every $2r_j$ on every axis is an integer multiple of $P>0$. Put $T_x(t)=t+\epsilon\sin(2\pi t/P)$ with $0<|\epsilon|<P/(2\pi)$, and set $a_x=1/T_x'$, $a_y=a_z=1$. All the measured axial echo maps are $t\mapsto t+2r_j$, and all their frequency ratios are one. Yet $a_x'/a_x$ is nonzero at generic times and differs from the other two rates. The mirror coordinates and the source clock units are fixed in this example.
+
+<a id="ou-native-prime-clock-scan-inverse"></a>
+
+**Which optical path produced a prime-power correction seen only in the total energy?** Use the [detuning readings](#ou-native-echo-prime-detuning) with fixed central scale $u$ and equal zero-height weights. Let $P(v)$ be the leading coefficient after the height limit and write $b_c=2\Lambda(e^{cu})e^{-cu/2}$. Thus $P(v)=\sum_{c\in\{2,3,\sqrt2\}} b_c\operatorname{sinc}(cv)$.
+
+`ARGUED` Three settings recover the coefficients. At $v=\pi$ the two integer-route kernels both vanish. At $v=\pi/2$ only the $c=3$ kernel is nonzero among the two integer routes. After accounting for the irrational route, compute
+$$
+b_{\sqrt2}=\frac{P(\pi)}{\operatorname{sinc}(\sqrt2\pi)},\qquad
+b_3=-\frac{3\pi}{2}\left[P(\pi/2)-b_{\sqrt2}\operatorname{sinc}(\pi/\sqrt2)\right],
+\qquad b_2=P(0)-b_3-b_{\sqrt2}.
+$$
+The denominator is nonzero since $\sqrt2$ is irrational. If each $P$ reading has absolute error at most $\epsilon$, write $e=\epsilon/|\operatorname{sinc}(\sqrt2\pi)|$. The errors in $b_{\sqrt2},b_3,b_2$ are at most $e$, $f=(3\pi/2)(\epsilon+|\operatorname{sinc}(\pi/\sqrt2)|e)$ and $\epsilon+e+f$, respectively. A bound used with finite-height data must include their systematic truncation error.
+
+Only certain combinations of nonzero coefficients are possible. Write $X=e^u>1$. If $X^2=p^a$, then $X^3=p^{3a/2}$ is a prime power exactly when $a$ is even. If $X^3=p^a$, the corresponding condition for $X^2$ is $3\mid a$. Whenever either integer route resonates, $X$ is algebraic and the Gelfond–Schneider theorem makes $X^{\sqrt2}$ transcendental. Thus precisely five resonance patterns are possible. The scales $u=1,(\log2)/2,(\log2)/3,\log2,(\log2)/\sqrt2$ realize, respectively, no resonant route, only $2$, only $3$, both $2$ and $3$, and only $\sqrt2$.
+
+<a id="ou-native-prime-clock-label"></a>
+
+**Can a single echo coefficient identify a prime power?** `ARGUED` Select a path of known duration $c$ in the [three detuning readings](#ou-native-prime-clock-scan-inverse). Its positive limiting coefficient is $B(n)=2\log p/\sqrt n$, where $n=p^a=e^{cu}$ and $a$ is a positive integer. This number identifies $n$ even when the central scale $u$ is unknown. If $B(p^a)=B(q^d)$, then $\log p/\log q=\sqrt{p^a/q^d}$ is algebraic. An irrational value would make $q^{\log p/\log q}$ transcendental by the Gelfond–Schneider theorem, although that power equals $p$. The ratio is therefore rational. Unique factorization gives $p=q$, and the original equality gives $a=d$. The central scale follows as $u=(\log n)/c$.
+
+An interval reading yields a set of candidates. If its lower endpoint is $\ell>0$, enumerate prime powers up to any $N>e^2$ with $2\log N/\sqrt N<\ell$. This envelope decreases from then on. A single surviving candidate identifies the label. There is no common positive tolerance for all labels, since $B(2^a)\to0$.
+
+`CERT` The closest competitor to $n=8$ in this one-coefficient experiment is the prime $719$. The gap is about $0.00049659700189046$. With an absolute error of either sign, the sharp radius for distinguishing $8$ from all other labels is half the gap, about $0.00024829850094523$. Below it the nearest coefficient identifies $8$ correctly. At equality the midpoint is attainable from either label. Beyond $1024$ the envelope is already below $0.434$, while $B(8)>0.490$. Enumerating the $198$ prime powers from $2$ to $1024$ and including the zero coefficient gives a gap greater than $0.0013895$ for every competitor except $719$. To reproduce the comparison with rational intervals, write $p=2^kx$ with $1\le x<2$ and set $z=(x-1)/(x+1)$. Use the first $18$ terms of $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$. The tail is at most $2z^{37}/(37(1-z^2))$. Apply the same expansion at $x=2$ for $\log2$, and bound $10^{20}\sqrt n$ between consecutive integers. At finite height the error allowance must cover truncation bias. Observing coefficients on other routes can further restrict the candidates.
+
+<a id="ou-native-joint-prime-clock"></a>
+
+**How much error can a second optical path tolerate in the same observation?** `ARGUED` In the [single-route identification example](#ou-native-prime-clock-label), take $X=e^u=2$. The ideal coefficients in route order $2,3,\sqrt2$ are $V(2)=(\log2,\log2/\sqrt2,0)$. Give each coefficient a separate absolute error allowance $\eta$, with all combinations in the error box admissible. If both integer routes have positive coefficients, $X^2$ and $X^3$ are prime powers. The identity $(X^2)^3=(X^3)^2$ and unique factorization give $X=m=p^k$, an integer prime power. Then
+$$
+b_2=\frac{2\log p}{m},\qquad b_3=\frac{2\log p}{m^{3/2}},\qquad u=2\log(b_2/b_3).
+$$
+The Gelfond–Schneider theorem makes $m^{\sqrt2}$ transcendental, so the third coefficient vanishes. Taking the ratio cancels $\log p$.
+
+Among all other central scales, $X=3$ gives the closest vector to $V(2)$ in maximum coordinate distance. If either integer-route signal vanishes, the discrepancy is at least $\log2/\sqrt2$. With both signals present and $m\ge4$, we have $b_3\le2\log m/m^{3/2}\le\log4/4$, since the envelope decreases on this range. The remaining candidate $m=3$ gives absolute discrepancies of about $0.0392610$ and $0.0672730$ in the two coordinates. Thus the sharp error radius for identifying $X=2$ is
+$$
+\eta_*=\frac12\left(\frac{\log2}{\sqrt2}-\frac{2\log3}{3\sqrt3}\right)\simeq0.0336365 .
+$$
+For $\eta<\eta_*$ the target box is disjoint from every competitor's box. At equality the midpoint of $V(2)$ and $V(3)$ is compatible with both. The radius is about $135.47$ times the allowance using $b_3$ alone in this example. For an actual detuning scan, propagate measurement and finite-height errors into the coefficients first. Sharpness here refers to the resulting model with independently variable coefficient errors.
+
+<a id="ou-native-finite-height-prime-alias"></a>
+
+**Can a finite table of zeros distinguish a central scale of exactly $\log2$ from a nearby one?** `ARGUED` Read two settings of the [detuning scan](#ou-native-echo-prime-detuning), $v=0,\pi/2$. Label a center by $X=e^u$, write $P_X$ for the vector of the two height-limit readings and set $s=2/(3\pi)$. At $X=2$ the vector is $(A+B,-sB)$ with $A=\log2,\ B=\log2/\sqrt2$. Among the **limiting** vectors, the closest competitor to $P_2$ is $P_3$. If only multiplier $2$ or $\sqrt2$ contributes, or all routes are silent, the second reading is nonnegative. If only multiplier $3$ contributes, the readings are $(t,-st)$. Getting within $0.03$ in the first coordinate requires $t>1.15$, putting the second coordinate more than $0.13$ away. When [both integer routes contribute](#ou-native-joint-prime-clock), $X=m$ is an integer prime power. For $m\ge4$ the first reading is at most $2(\log m)(1+m^{-1/2})/m\le3\log4/4$. The remaining candidate, $m=3$, differs from the target by about $0.0280120,0.0142758$ in the two coordinates. With separate equal absolute error allowances on these raw readings, the sharp decision radius is half the first difference, about $0.0140060$. At that radius the midpoint is compatible with either vector.
+
+`CERT` For the finite table use $R_T(X,v)=(2\pi N(T)/T)(\overline H(T;\log X+v/T)-6)$. At $T=10000$, interval summation of the $10142$ positive ordinates at the [stated table precision](#ou-native-echo-landau-prime-clock) gives $1.17710,-0.10821$ for $X=2$ at $v=0,\pi/2$, and $1.17710,-0.10823$ for $X=2+10^{-8}$, rounded to five decimal places. Both pairs are within $0.00618$ of $P_2$ in maximum coordinate distance.
+
+Why does the second center fall inside the same radius? For every integer $T\ge2$, the rational noninteger $X_T=2+T^{-2}$ has nonintegral square and cube, and $X_T^{\sqrt2}$ is transcendental. Holding this center fixed while taking the height limit gives two zero readings. At height $T$ itself, however, $|\cos x-\cos y|\le|x-y|$ and $\gamma\le T$ give
+$$
+|R_T(X_T,v)-R_T(2,v)|
+\le 4\pi N(T)(5+\sqrt2)\log(X_T/2)
+\le 2\pi(5+\sqrt2)N(T)/T^2 \longrightarrow 0 .
+$$
+The estimate is uniform in the common detuning $v$. As the table grows, a new center with no prime-power resonance can reproduce the resonant center's finite readings to increasing accuracy. Applying the separation radius of the limiting vectors at finite height requires an error bound covering the candidate centers.
+
+<a id="ou-native-two-flank-clock"></a>
+
+**Once the zero table localizes a center near one resonance, how can it tell which side of the peak it is on?** `MODEL` In the [finite-height scan](#ou-native-finite-height-prime-alias), assume the log scale lies at $\log2+w/T$, with $|w|\le\pi/12$ and known peak amplitudes. Put $A=\log2,\ B=\log2/\sqrt2$. The explicit formula at the fixed center $\log2$ gives the local limiting response $F(x)=A\operatorname{sinc}(2x)+B\operatorname{sinc}(3x)$. With the normalization $2\pi N(T)/T$, the reading differs from $F$ by $O(\log T/T)$ on each fixed bounded detuning interval, by partial summation of the zero sums at that center.
+
+`ARGUED` The peak reading $F(w)$ is even in the offset. Set $K=(4A+9B)/3$ and $\kappa=2\sqrt2/(3\pi)$. For $0\le x\le\pi/4$,
+$$
+\kappa K x\le -F'(x)\le Kx .
+$$
+Indeed $\operatorname{sinc}(cx)=\int_0^1\cos(cxt)\,dt$, and $\kappa\le\operatorname{sinc}(cxt)\le1$ for $0\le cxt\le3\pi/4$. Differentiate and integrate $t^2$ to obtain the two bounds. The reading at either offset of magnitude $|w|$ consequently drops from the peak by between $\kappa K w^2/2$ and $K w^2/2$.
+
+Now sample the two flanks at nominal offsets $\pm h$, with $h=\pi/6$. Their signed difference is $D(w)=F(h+w)-F(h-w)$. It satisfies $D(0)=0$ and $2\kappa Kh\le-D'(w)\le2Kh$, since $h\pm w$ stay in $[\pi/12,\pi/4]$ where the two slopes have the same sign. If each reading has total error at most $\epsilon$, clip the measured difference to the range of $D$ and invert. The resulting offset obeys $|\widehat w-w|\le\epsilon/(\kappa Kh)$. Divide by $T$ to obtain the error in log scale. The signed measurement has a first-order response where the single peak reading changes quadratically. For a finite zero table the error budget must include the finite-height bias at this peak.
+
+<a id="ou-native-certified-finite-flanks"></a>
+
+**Can the two flank readings of an actual finite zero table be inverted directly?** `ARGUED` In the [two-flank experiment](#ou-native-two-flank-clock), fix $T=10000$ and use the $10142$ ordinates with $0<\gamma\le T$. Keep $h=\pi/6$ and assume $|w|\le W=\pi/12$. Let $F_T(x)$ be the mean energy at log scale $\log2+x/T$, minus six, multiplied by $2\pi N(T)/T$. The flank difference is
+$$
+D_T(w)=F_T(w+h)-F_T(w-h)=\frac{8\pi}{T}\sum_{\gamma,c}\sin(A+bw)\sin(bh),
+\qquad A=c\gamma\log2,\quad b=c\gamma/T,
+$$
+with $c=2,3,\sqrt2$.
+
+`CERT` Interval arithmetic at the [tabulated precision](#ou-native-echo-landau-prime-clock) of $3\cdot10^{-9}$ per ordinate gives $0.0003282<D_T(0)<0.0003285$ and, throughout the window, $-2.334<D_T'(w)<-1.758$. At this finite height the reference for determining the sign of the offset is the calibrated $D_T(0)$.
+
+For a reproducible derivative bound, expand $D_T'$ through degree eight. With $C=8\pi/T$, the coefficient of degree $j$ is
+$$
+k_j=\frac C{j!}\sum_{\gamma,c} b^{j+1}\sin(bh)\cos(A+j\pi/2).
+$$
+On $|w|\le W$ the remainder is at most $C\sum_{\gamma,c}b|\sin(bh)|(bW)^9/9!<0.000002486$. Expanding the interval for $k_0$ in both directions by $\sum_{j=1}^8|k_j|W^j$ plus this remainder gives the derivative bound on the whole window. The finite table thus supplies a strictly monotone calibration. Give each flank a total error allowance $\epsilon$, including the numerical error of using representative tabulated values. Clipping the difference to the calibration range and inverting gives an offset error at most $2\epsilon/1.758$. Divide by $10000$ for the error in log scale. This inversion uses the specified window and table. Identifying an exact prime-power center is still subject to the [nearby-scale ambiguity at finite height](#ou-native-finite-height-prime-alias).
+
+<a id="ou-native-jitter-prime-clock"></a>
+
+**How much of a prime-power peak survives scale jitter when the same zeros are measured?** `MODEL` For the [height-normalized flank readings](#ou-native-certified-finite-flanks), take nominal log scale $\log2+w/T$. Each trial adds the common log-scale shift $J/T$, where $J$ is a centered Gaussian independent of the ordinate and has standard deviation $s$. Use the same cosine phase function for every real log scale to define the Gaussian average. For route multiplier $c$ and ordinate $\gamma$, averaging multiplies the cosine by $\exp[-(cs\gamma/T)^2/2]$. The normalization subtracts six from the mean energy and multiplies by $2\pi N(T)/T$.
+
+`ARGUED` Use the book's [classical RH and Landau zero sum](#ou-native-echo-landau-prime-clock) and apply partial summation at the fixed center $u=\log2$. The linear terms in the zero sums occur on the routes selecting $4,8$, with coefficients $b_2=\log2,\ b_3=\log2/\sqrt2$. In the height limit the Gaussian-averaged reading is
+$$
+F_s(w)=\sum_{c=2,3} b_c\int_0^1 e^{-(cs t)^2/2}\cos(cwt)\,dt .
+$$
+At the peak center $w=0$ the weight has total variation at most one on $[0,1]$, uniformly over $s\ge0$. The remainder in the fixed-center zero sum therefore gives a uniform $O(\log T/T)$ error in $s$. The peak height decreases strictly with $s$, and
+$$
+\lim_{s\to\infty}sF_s(0)=\sqrt{\pi/2}\left(\frac{b_2}{2}+\frac{b_3}{3}\right).
+$$
+If the input log-scale standard deviation is $\sigma_T$, then $s=T\sigma_T$. Even a vanishing $\sigma_T$ erases the normalized peak in the limit when $T\sigma_T\to\infty$. Fixed $s$ retains the positive height given by the integral above.
+
+`CERT` On the same $T=10000$ table, summing the $10142$ positive ordinates with half-width $3\cdot10^{-9}$ at $s=0,1,3,10$ gives central normalized readings of $1.17710,0.61482,0.20907,0.05994$, respectively, rounded to five decimal places. These differences arise by attenuating the same cosine components.
+
+<a id="ou-native-jitter-spectrum-aperture"></a>
+
+**Can scanning an entire resonance identify an unknown jitter law?** `MODEL` In the [common timing-jitter experiment](#ou-native-jitter-prime-clock), allow any law of $J$ with $\mathbb E|J|<\infty$, and denote its characteristic function by $\phi(\omega)=\mathbb E e^{i\omega J}$. Take the same known center $\log2$ and count normalization. Assume exact height-limit data $P(w)$ at every real detuning $w$.
+
+`ARGUED` For the nominal offset $w+J$, partial summation at the fixed center gives a remainder $O((1+|w+J|)\log T/T)$. Its expectation vanishes in the height limit. Writing each sinc as a Fourier integral on a uniform interval and changing variables gives
+$$
+P(w)=\int_{\mathbb R} e^{i\omega w} h(\omega)\phi(\omega)\,d\omega,\qquad
+h(\omega)=\frac{b_2}{4}\mathbf1_{|\omega|<2}+\frac{b_3}{6}\mathbf1_{|\omega|<3}.
+$$
+Uniqueness of the Fourier transform on $L^1$ recovers $h\phi$ almost everywhere. Continuity of characteristic functions then determines $\phi$ throughout $[-3,3]$. Distinct jitter laws can give exactly the same full profile. Choose a nonzero real even smooth frequency function compactly supported in $3<|\omega|<4$. Its inverse transform $q$ is real, rapidly decreasing and has $\int q=0$. With the positive density $p_0(x)=2/[\pi(1+x^2)^2]$, the two laws $p_0\pm\varepsilon q$ stay nonnegative for sufficiently small $\varepsilon>0$ and have finite first absolute moment. They agree on every reading. If the jitter law is known to have compact support, its characteristic function is entire, so the exact interval data determine the entire law by analytic continuation.
+
+Concatenating paths offers another way to extend the observed frequency range. Traverse route $2$ serially $n$ times, holding the same $J$ throughout each trial. For this single concatenated path subtract two from the mean energy and multiply by $2\pi N(T)/T$. The accumulated phase selects the prime power $2^{2n}$, with coefficient $b_{2n}=2\log2/2^n$. Its frequency weight is $b_{2n}/(4n)$ on $|\omega|<2n$. All positive integers $n$ together recover the full characteristic function. The cost is explicit. Dividing the reconstructed Fourier density by the weight multiplies its error inside the band by $4n/b_{2n}$. This factor uses frequency-domain error. Measurement errors in the detuning curve require their own propagation.
+
+<a id="ou-native-route-correlation-prime-clock"></a>
+
+**Can two matching marginal peak measurements tell whether the routes share a timing fluctuation?** `MODEL` Use center $u=\log2$ in the [scale-jitter experiment](#ou-native-jitter-prime-clock). Give routes $2,3$ separate log-scale shifts $J_2/T,J_3/T$, where the two $J_i$ are jointly Gaussian, centered, independent of the ordinate, and have the same known standard deviation $s>0$. Denote their correlation by $\rho$. The mean energy on each separate route depends only on its marginal distribution. Pair the same positive ordinate in both paths of the same trial. Count ordinates with analytic multiplicity and multiply the raw mean cosine of the phase difference by $-4\pi N(T)/T$ to obtain
+$$
+K_T=-\frac{4\pi}{T}\sum_{0<\gamma\le T}\mathbb E\cos\!\left(\gamma\left[u+(3J_3-2J_2)/T\right]\right).
+$$
+
+`ARGUED` The central phase selects the prime $2$, and the random combination has variance $(13-12\rho)s^2$. Partial summation of the [central zero sum](#ou-native-echo-landau-prime-clock) in the height variable, with $b=2\log2/\sqrt2$, gives
+$$
+K(\rho)=\lim_{T\to\infty}K_T=b\int_0^1 e^{-(13-12\rho)s^2t^2/2}\,dt .
+$$
+For $\rho\in[-1,1]$ the derivative satisfies $K'(\rho)\ge 6b s^2\int_0^1 t^2 e^{-25s^2t^2/2}\,dt=m_s>0$. One cross reading therefore recovers the correlation in this joint Gaussian model. With total error at most $\epsilon$, clipping to the range and inverting gives correlation error at most $\epsilon/m_s$. For example, at $s=1$ the perfectly anticorrelated, independent and perfectly correlated preparations give limiting readings $0.245714,0.340638,0.838733$, respectively. Each individual route has the same jitter distribution in all three preparations. When calibrating with the limiting curve, include trial-averaging error, ordinate error and finite-height bias in $\epsilon$. If $s$ is unknown, the cross term only gives $(13-12\rho)s^2$. A single-route peak at the known resonance can calibrate $s$, with its uncertainty propagated into the inference. For a general joint law the cross term depends on the characteristic function of $3J_3-2J_2$.
+
+<a id="ou-native-omega-phase-correlation"></a>
+
+**With only the two mean spinor phases fixed, how much path correlation do the AXIOM-Ω comparison readings permit?** `MODEL` Take two random unit phases $Z_2,Z_3$ on the same oriented quaternion circle. The frozen quaternion model supplies the real kernel $\kappa(P,Q)=(1+\operatorname{Re}(\bar P Q))/2$. Recover the real inner product as $2\mathbb E\kappa-1$. The calibrated references $1,i$ give the real and imaginary parts of $\alpha=\mathbb E Z_2$ and $\beta=\mathbb E Z_3$. Within the same trial, comparing $Z_3$ with $Z_2$ and then with a calibrated $iZ_2$ reads the real and imaginary parts of $C=\mathbb E(\overline Z_2 Z_3)$. [Frozen quaternion comparison source](https://github.com/the-omega-institute/trureturing/blob/1f9725d5811fe79f4a73cd7cc4c1cd0059c93895/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean)
+
+`ARGUED` With just the first moments fixed and the joint phase law free, the exact attainable set for $C$ is the closed disk
+$$
+|C-\bar\alpha\beta|\le\sqrt{(1-|\alpha|^2)(1-|\beta|^2)} .
+$$
+Necessity follows by applying Cauchy–Schwarz to the centered phases. Conversely, the disk condition makes the candidate Hermitian Gram matrix for $1,Z_2,Z_3$ positive semidefinite with unit diagonal. To realize it by phases, consider the compact convex set of all such three-by-three matrices. Write a rank-$r$ member for $r\ge2$ as $V^*V$ with three columns $v_j$ spanning $\mathbb C^r$. The real dimension $r^2$ of the Hermitian matrices exceeds three, so a nonzero Hermitian $H$ solves the three equations $v_j^*Hv_j=0$. The two small perturbations $V^*(I\pm tH)V$ are distinct and feasible. Every extreme point therefore has rank one and is a phase matrix. Take a convex combination and normalize the first phase to one in each term to obtain the required joint law.
+
+For $\alpha=\beta=0$, a uniform $Z_2$ and $Z_3=e^{i\theta}Z_2$ attain every boundary point. Independent phases attain the center. Requiring the routes to share an [actual zero ordinate and a specified jitter law](#ou-native-route-correlation-prime-clock) can further restrict the attainable set. Sufficiency of the disk condition here uses the written argument about extreme points of complex matrices.
+
+<a id="ou-native-four-path-psd-obstruction"></a>
+
+**Does positivity still guarantee a common-circle realization when a fourth reference phase is added?** `ARGUED` Complex Gram positivity suffices for the [three-variable comparison disk](#ou-native-omega-phase-correlation). Take the four unit vectors $v_1=e_1,\ v_2=e_2,\ v_3=(e_1+e_2)/\sqrt2,\ v_4=(e_1+i e_2)/\sqrt2$ and set $C_{ij}=v_i^*v_j$. This positive semidefinite matrix has unit diagonal and two exact column relations. For four scalar unit phases $z_j$ on each trial consider
+$$
+X=|\sqrt2 z_3-z_1-z_2|^2+|\sqrt2 z_4-z_1-i z_2|^2.
+$$
+Expanding the squares and averaging uses only the real and imaginary parts of $\mathbb E(\bar z_i z_j)$, accessible to signed pair comparisons. On the vector Gram matrix the same linear reading is zero by its two column relations.
+
+Every scalar phase assignment satisfies $X\ge6-4\sqrt2$. Put $a=z_2/z_1$ and $r_3=|1+a|,\ r_4=|1+ia|$. The reverse triangle inequality gives $X\ge(\sqrt2-r_3)^2+(\sqrt2-r_4)^2$. Rationalizing the two squares gives numerators $4(\operatorname{Re}a)^2$ and $4(\operatorname{Im}a)^2$, both with denominators at most $(2+\sqrt2)^2$. Since $|a|=1$, the sum is at least $4/(2+\sqrt2)^2=6-4\sqrt2$. The assignment $(1,1,1,(1+i)/\sqrt2)$ attains the bound, which also holds for every mixture of assignments. A measured witness value below $6-4\sqrt2$ rules out scalar phases on a common circle for these four routes. A larger value does not settle whether such a representation exists.
 
 <a id="ou-native-affine-timestamp-transfer"></a>
 

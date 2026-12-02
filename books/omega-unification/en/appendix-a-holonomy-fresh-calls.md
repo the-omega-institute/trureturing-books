@@ -2,16 +2,91 @@
 
 `MODEL / ARGUED` [G.12's population readout](appendix-a-actual-normal-frame-dynamics.md#ou-body-holonomy-ternary-readout) transfers the curvature separation of actual equal-time routes into the TFT cubic channel. Here we determine the number of fresh ordinary calls needed to distinguish the same pair. The budget has order $\Theta(a_T^{-6}\eta^{-4})$, with an exact asymptotic constant when the two alternatives are calibrated. The proof uses an exact common simulator for the actual channels under the existing population separation condition $e_T=o(a_T^3\eta^2)$.
 
-## The fixed pair and the call-budget theorem {#ou-body-holonomy-call-theorem}
+## Continuous spin transport and both endpoint registrations {#ou-body-holonomy-spin-timing}
 
-Use G.12's actual one- and two-join routes and their common direct return, with $X=1$ and $M=Y=1/10$. At each scale $\eta$ fix the two registered alternatives $G_1,G_2$. Choose known orthogonal unit vectors $v,w$ with $n=v\times w=L^{-1}d/\|L^{-1}d\|$. Fix an admissible $\lambda>0$ and use left slot coefficients $x=\lambda v$, $y=\lambda w$, $z=\lambda v$, keeping all right phases at $\pi/2$. These phases are common to both alternatives. Put
+`MODEL` First specify an ideal realization of one complete forward composite. Retain G.12's ultrastatic spacetime, actual routes and Pauli orientation: $\sigma_a=iU(e_a)$ for $e_a=i,j,k$, with the prefactor $i$ the complex unit. Thus $\sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v)$. Choose a smooth oriented orthonormal frame $E_a$ on the strongly convex neighborhood containing both routes and the common return. The initial registration remains the radial parallel transport of the waist frame. For a piecewise smooth path $\gamma(t)$ define
 
 $$
-c_T=\frac{\lambda^3a_T^3}{8},\qquad b_j=-v\times G_jv,\qquad
+\Omega_{ab}(t)=\langle E_a,\nabla_{\dot\gamma}E_b\rangle,
+\qquad \Omega(t)r=\omega(t)\times r.
+$$
+
+`ARGUED` Vector parallel transport obeys $\dot r+\Omega r=0$. Its continuous spin lift, with $V_\gamma(0)=I_2$, obeys the local covariant equation
+
+$$
+\left(\frac d{dt}-\frac i2\sigma(\omega(t))\right)\psi=0,
+\qquad \dot V_\gamma=\frac i2\sigma(\omega(t))V_\gamma.
+$$
+
+Indeed, $[i\sigma(\omega)/2,\sigma(r)]=-\sigma(\omega\times r)$, so $V_\gamma\sigma(r)V_\gamma^\dagger$ lifts exactly this vector equation. Continue the same $V_\gamma$ continuously across every join. The velocity may jump, but the smooth frame connection has piecewise bounded coefficients along the path and supplies no impulsive spin rotation. During a stationary wait its coefficient is zero. The spin interface is stipulated to follow spatial Levi–Civita transport; this is not a dynamical law derived for an actual accelerated spin device.
+
+Let $R_A,R_D\in SO(3)$ give the registered endpoint frames at $A,D$ in $E$ components, and choose lifts $Q_A,Q_D$ satisfying $Q_x\sigma(r)Q_x^\dagger=\sigma(R_xr)$. If $P_j^E$ is vector transport along path $j:A\to D$ in $E$, the registered vector and spin transports are
+
+$$
+\widehat P_j=R_D^{\mathsf T}P_j^E R_A,
+\qquad \widehat S_j=Q_D^\dagger V_jQ_A,
+\qquad \widehat S_j\sigma(r)\widehat S_j^\dagger=\sigma(\widehat P_jr).
+$$
+
+Register the common direct path $0:A\to D$ in the same way. Following route $j$ out and path $0$ back gives $G_j=\widehat P_0^{-1}\widehat P_j$ and $S_j=\widehat S_0^\dagger\widehat S_j=Q_A^\dagger V_0^\dagger V_jQ_A$, exactly G.12's convention on the common starting tangent space. Both endpoint registrations identify fixed bases and add no spin pulse at $D$. One forward $S_j$ includes the outward path and this single common return. The factor $V_0^\dagger$ comes from actual reverse travel and requires no call to the unknown $S_j^{-1}$. The registered right subsystem stays at $A$ and is stipulated to undergo identity evolution while the left carrier travels.
+
+## An exact inverse middle slot and a common native gate slot {#ou-body-holonomy-native-timing}
+
+`ARGUED` [Chapter 15's native phase law](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) already constructs the inverse middle slot at finite cutoff. Write $\phi$ for the six phases and $\mu_{T,\phi}$ for their bilateral label law, with $s_p(\phi_p)=\operatorname{sgn}_+\cos(\gamma\log p+2\pi u_p+\phi_p)$. Keep the same sampled zero and offsets and add $\pi$ to all six phases. All six signs reverse outside the probability-zero cosine ties, and $u_s=(1+s_1i+s_2j+s_3k)/2$ satisfies $u_{-s}=\bar u_s$. Hence, for every admissible finite $T$, the native projective process group has the exact law
+
+$$
+\mu_{T,\phi+\pi\mathbf1}(g)=\mu_{T,\phi}(g^{-1})=\mu_{T,\phi}^{\vee}(g).
+$$
+
+This is an exact probability law independent of the Landau asymptotic. One may sample the middle slot $Y$ and privately synthesize its inverse, or directly generate inverse labels by the common phase shift. Either construction keeps the middle slot independent of $X,Z$. The original right phases $\pi/2$ also shift to $3\pi/2$ in the inverse slot.
+
+`MODEL / ARGUED` A common duration additionally requires a control prescription. For each native bilateral label $(s,t)\in\{\pm1\}^3\times\{\pm1\}^3$, use [D.6's bilateral Choi encoding](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout) and stipulate the constant Hamiltonian
+
+$$
+H_{s,t}=\frac{\hbar\pi}{3\delta_{\rm nat}}
+\left(\sigma(n_s)\otimes I_2-I_2\otimes\overline{\sigma(n_t)}\right),
+\qquad n_s=s/\sqrt3,
+$$
+
+for one common stationary slot $\delta_{\rm nat}>0$. The two terms commute and $U(u_s)=\exp[-i\pi\sigma(n_s)/3]$, so
+
+$$
+e^{-i\delta_{\rm nat}H_{s,t}/\hbar}
+=U(u_s)\otimes\overline{U(u_t)}.
+$$
+
+On encoded states this implements exactly $q\mapsto u_s q\bar u_t$. The same slot also serves every native Hurwitz pair $(a,b)$: write unit representatives $a=\cos\theta_a+n_a\sin\theta_a$ and $b=\cos\theta_b+n_b\sin\theta_b$ with unit imaginary axes, choosing an arbitrary axis for a central representative. Then use $H_{a,b}=\hbar[\theta_a\sigma(n_a)\otimes I_2-\theta_b I_2\otimes\overline{\sigma(n_b)}]/\delta_{\rm nat}$, whose exponential is $U(a)\otimes\overline{U(b)}$. Representative signs cancel in the process channel. The inverse label uses $H_{-s,-t}=-H_{s,t}$ for the same $\delta_{\rm nat}$. Thus each of $Z,Y^{-1},X$ takes the same duration, independent of label and route. These Hamiltonian controls, switching and stationary storage are ideal interface prescriptions. The exponential calculation verifies their action within the model and does not establish a hardware interface.
+
+## Coordinate and carrier time for one full forward composite {#ou-body-holonomy-full-forward-time}
+
+`MODEL` Generate each call's three zeros, all offsets and native labels before the timed block, privately to the controller. Slots are independent, and the geometric route choice is independent of these draws. After fixing registrations, phases and calibration data, timing begins with probe preparation and ends with completion of the final readout. Prescribe preparation and readout at rest at $A$ with common deterministic durations $t_{\rm p},t_{\rm r}\ge0$, independent of route, labels and readout outcome; zero duration is an allowed ideal limit. After preparation, apply $Z$ at $A$, carry the left subsystem along route $j$ to $D$ and back to $A$ along the common direct path, then apply $Y^{-1},X$ at $A$ and read out. The right subsystem is idle during travel, and both subsystems are stationary during the three native operations.
+
+`ARGUED` Let $\ell(\eta)$ be the common outward length and $\ell_0(\eta)$ the common return length. Use common outward speed $0<V<c$ and common return speed $0<V_0<c$. Ideal instantaneous turns, starts and stops take zero time and supply no spin pulse under the continuous transport prescription above. For either route $j=1,2$, the total coordinate time and the moving carrier's accumulated proper time are exactly
+
+$$
+\begin{aligned}
+t_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}
++\frac{\ell(\eta)}V+\frac{\ell_0(\eta)}{V_0}+t_{\rm r},\\
+\tau_{\rm full}^{(j)}&=t_{\rm p}+3\delta_{\rm nat}
++\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}
++\frac{\ell_0(\eta)}{V_0}\sqrt{1-V_0^2/c^2}+t_{\rm r}.
+\end{aligned}
+$$
+
+Integrate $d\tau=dt\sqrt{1-|\dot\gamma|_{g_B}^2/c^2}$ on each segment; at rest $d\tau=dt$. The common return is counted once, and $S_j$ adds no separate call duration. The right clock at $A$ accumulates $t_{\rm full}^{(j)}$. If $V_0=V$, the travel terms combine using total length $\ell+\ell_0$. Common lengths, outward and return speeds, three fixed native slots, and common preparation and readout durations therefore realize equal full forward times.
+
+The observer receives only the composite channel and its prescribed readout, without labels, sampling records, control fields or route trajectories. Private sampling and calibration before timing are excluded from these totals; including them requires a further common schedule. The equalities apply to one call at a fixed setting and to repeated blocks with the same predetermined call count. The budget below permits adaptive stopping. Different stopping counts and a policy's own processing time receive no equality guarantee from this schedule.
+
+## The fixed pair and the call-budget theorem {#ou-body-holonomy-call-theorem}
+
+Use G.12's actual one- and two-join routes and their common direct return, with $X=1$ and $M=Y=1/10$. At each scale $\eta$ fix the two registered alternatives $G_1,G_2$. Choose known orthogonal unit vectors $v,w$ with $n=v\times w=L^{-1}d/\|L^{-1}d\|$. Fix an admissible $\lambda>0$ and set $y_0=v,z_0=w$ in the forward composite $XY^{-1}(S_jZ)$: use left slot coefficients $x=\lambda w$, $y=\lambda v$, $z=\lambda w$, keeping all right phases at $\pi/2$ before inversion of the middle label. These phases are common to both alternatives. Put
+
+$$
+c_T=\frac{\lambda^3a_T^3}{8},\qquad b_j=w\times G_j^{\mathsf T}w,\qquad
 \Delta_T=c_T\|b_2-b_1\|,\qquad u=\frac{b_2-b_1}{\|b_2-b_1\|}.
 $$
 
-Each call independently redraws the zeros and offsets in the three slots and applies one already constructed composite. The hidden route $j\in\{1,2\}$ stays the same across calls. Spin lifts and their inverses are used in constructing the composite, and the observer's interface is the composite channel. A budget $n$ allows arbitrary ancillas, entanglement across calls, adaptive operations and stopping rules using at most $n$ calls. Calibrating the alternative parameters and identifying the hidden route are separate experiments. The sharp constant below treats calibration as supplied data, with its cost outside the call budget.
+Each call independently redraws the zeros and offsets in the three slots and applies one already constructed composite. The hidden route $j\in\{1,2\}$ stays the same across calls. Each composite is constructed in the order $Z,S_j,Y^{-1},X$, using one forward spin call. The phase-shift construction above supplies $Y^{-1}$ exactly, and the observer's interface remains the composite channel. In a registered basis $e_i$, $(G_j^{\mathsf T}w)_i=\langle w,G_je_i\rangle$, so forward coefficient readouts calibrate $b_j$ without inverse transport calls. A budget $n$ allows arbitrary ancillas, entanglement across calls, adaptive operations and stopping rules using at most $n$ calls. Calibrating the alternative parameters and identifying the hidden route are separate experiments. The sharp constant below treats calibration as supplied data, with its cost outside the call budget.
 
 **Theorem (manual derivation within the model).** As $T\to\infty$ and $\eta\downarrow0$ with $e_T=o(a_T^3\eta^2)$, one has $\Delta_T=\Theta(a_T^3\eta^2)$. The actual channel pair has an exact common simulator whose independent hidden signs have means $\mp\Delta_T/(2s_T)$, where $s_T\to1$. It gives a finite-sample upper bound on the success probability of every allowed policy.
 
@@ -33,7 +108,7 @@ n_{\min}(T,\eta,\delta)\sim
 \frac{4[\Phi_{\rm N}^{-1}(1-\delta)]^2}{\Delta_T^2}.
 $$
 
-The fixed geometric input axis $n$ and output analyzer $w$ already attain the same budget order without calibrating $u$. The optimal constant is attained with input axis $u$ and the pair's mean midpoint known to $o(\Delta_T)$. All conclusions retain G.12's ideal registered transport and full readout timing premises. The budget counts composite calls, whose operational scope is separate from a resource comparison with direct route or raw spin observations.
+The fixed geometric input axis $n$ and output analyzer $v$ already attain the same budget order without calibrating $u$. The optimal constant is attained with input axis $u$ and the pair's mean midpoint known to $o(\Delta_T)$. Here $\Delta_T$ is the forward construction's gap, with no numerical identification with the conjugated-third-slot norm gap. All conclusions use the ideal registered transport and full forward schedule specified above. The budget counts ordinary calls to independently redrawn composites, each constructed with one forward spin access. It does not count full physical elapsed time or compare resources with direct route or raw spin observations.
 
 ## The rank-one difference from actual geometry {#ou-body-holonomy-call-scale}
 
@@ -43,7 +118,7 @@ $$
 G_j+G_j^{\mathsf T}-2I=-(G_j-I)^{\mathsf T}(G_j-I)=O(\eta^4).
 $$
 
-Thus $\langle w,G_jv\rangle=A_{v,w}(G_j)+O(\eta^4)$. G.12's curvature expansion gives the known constant $k=XMY/(2\|L^{-1}d\|)>0$ and
+Thus $\langle w,G_jv\rangle=A_{v,w}(G_j)+O(\eta^4)$. Since $(v\times w)\cdot(w\times G_j^{\mathsf T}w)=-v\cdot G_j^{\mathsf T}w$, G.12's curvature expansion gives the known constant $k=XMY/(2\|L^{-1}d\|)>0$ and
 
 $$
 \begin{aligned}
@@ -53,10 +128,10 @@ n\cdot(b_2-b_1)&=-\langle w,(G_2-G_1)v\rangle,\\
 \end{aligned}
 $$
 
-This supplies the norm lower bound and the order of $\Delta_T$. Write $\Phi_j=\overline\Phi_{T,G_j}$ for the actual two-qubit mean channels and $\mathcal D_4=\mathcal D\otimes\mathcal D$. G.12's uniform formula becomes
+This supplies the norm lower bound and the order of $\Delta_T$. The identities $[w]_\times[v]_\times^{\mathsf T}=-vw^{\mathsf T}$ and $-w^{\mathsf T}G_j[w]_\times=b_j^{\mathsf T}$ give $R_{G_j}=\lambda^3vb_j^{\mathsf T}/8$. Write $\Phi_j=\overline\Phi_{T,G_j}$ for the actual two-qubit mean channels and $\mathcal D_4=\mathcal D\otimes\mathcal D$. G.12's uniform formula becomes
 
 $$
-\Phi_j=\mathcal D_4+c_T(\mathscr L_{w b_j^{\mathsf T}}\otimes\mathcal D)+\mathcal E_j,
+\Phi_j=\mathcal D_4+c_T(\mathscr L_{v b_j^{\mathsf T}}\otimes\mathcal D)+\mathcal E_j,
 \qquad
 \sup_{A,\omega}\|(\mathcal E_j\otimes\operatorname{id}_A)(\omega)\|_1\le Ce_T.
 $$
@@ -68,8 +143,8 @@ Here $\mathscr L_R(I_2)=0$ and $\mathscr L_R(\sigma(r))=\sigma(Rr)$, and the sup
 Set $\mathcal M=(\Phi_1+\Phi_2)/2$ and $\mathcal B=(\Phi_2-\Phi_1)/\Delta_T$. For the four-dimensional input define the normalized Choi matrix $J(\mathcal F)=(\mathcal F\otimes\operatorname{id})(|\Omega_4\rangle\langle\Omega_4|)$, where $|\Omega_4\rangle=\frac12\sum_{r=1}^4|r\rangle|r\rangle$, with output first. Then $J(\mathcal D_4)=I_{16}/16$. The leading difference acts on an arbitrary input operator $Z$ as
 
 $$
-(\mathscr L_{w u^{\mathsf T}}\otimes\mathcal D)(Z)
-=\frac{\sigma(w)\otimes I_R}{4}
+(\mathscr L_{v u^{\mathsf T}}\otimes\mathcal D)(Z)
+=\frac{\sigma(v)\otimes I_R}{4}
 \operatorname{Tr}[(\sigma(u)\otimes I_R)Z].
 $$
 
@@ -77,7 +152,7 @@ Apply the uniform remainder bound to the maximally entangled state and use opera
 
 $$
 \begin{aligned}
-J(\mathcal B)&=\frac{(\sigma(w)\otimes I_R)\otimes(\sigma(u)\otimes I_R)^{\mathsf T}}{16}
+J(\mathcal B)&=\frac{(\sigma(v)\otimes I_R)\otimes(\sigma(u)\otimes I_R)^{\mathsf T}}{16}
 +O(e_T/\Delta_T),\\
 \|J(\mathcal B)\|_{\rm op}&=1/16+o(1),\qquad
 J(\mathcal M)=I_{16}/16+o(1).
@@ -105,11 +180,11 @@ p_n\le\frac12\left[1+\operatorname{TV}\left(\operatorname{Bin}\left(n,\frac{1-q_
 \operatorname{Bin}\left(n,\frac{1+q_T}{2}\right)\right)\right].
 $$
 
-Conditional on the positive-sign count, the sequence is uniform under both alternatives, giving the binomial expression. This bound is exact for every finite $(T,\eta,n)$ satisfying the displayed positivity conditions, with no requirement that $ne_T\to0$ at any budget. The finite-sample conclusion is an upper bound. Recovering the simulator sign from one actual call would require an additional seizing property. Common simulation and adaptive data processing use the environment-parametrized channel method of [Wilde, Berta, Hirche and Kaur, §VII.2, equations (239)–(249) and Figure 4](https://arxiv.org/html/1808.01498#S7.SS2).
+Conditional on the positive-sign count, the sequence is uniform under both alternatives, giving the binomial expression. This bound is exact for every finite $(T,\eta,n)$ satisfying the displayed positivity conditions, with no requirement that $ne_T\to0$ at any budget $n$. The finite-sample conclusion is an upper bound. Recovering the simulator sign from one actual call would require an additional seizing property. Common simulation and adaptive data processing use the environment-parametrized channel method of [Wilde, Berta, Hirche and Kaur, §VII.2, equations (239)–(249) and Figure 4](https://arxiv.org/html/1808.01498#S7.SS2).
 
 ## Calibrated readout and the normal limit {#ou-body-holonomy-call-power}
 
-On every call prepare $(I_2+\sigma(u))/2$ on the left and any fixed state on the right, then measure $\sigma(w)\otimes I_R$. The actual independent output signs have means
+On every call prepare $(I_2+\sigma(u))/2$ on the left and any fixed state on the right, then measure $\sigma(v)\otimes I_R$. The actual independent output signs have means
 
 $$
 m_j=c_T b_j\cdot u+O(e_T)\to0,\qquad
@@ -135,7 +210,7 @@ For $\delta\ge1/2$, zero calls suffice. For $\delta=0$, at every finite scale wh
 
 ## The fixed geometric analyzer attains the same order {#ou-body-holonomy-call-fixed-axis}
 
-Use the known input axis $n$ and keep the output measurement along $w$. Put $g_T=c_Tk\eta^2=\Theta(\Delta_T)$. The transverse projection proved above and the one-join estimate $A_{v,w}(G_1)=o(\eta^2)$ give actual means
+Use the known input axis $n=v\times w$ and keep the output measurement along $v$. Put $g_T=c_Tk\eta^2=\Theta(\Delta_T)$. The transverse projection proved above and the one-join estimate $A_{v,w}(G_1)=o(\eta^2)$ give actual means
 
 $$
 \mu_1=-c_T\langle w,G_1v\rangle+O(e_T)=o(g_T),\qquad
@@ -144,4 +219,4 @@ $$
 
 Choose the two-join route when the absolute sample mean exceeds $g_T/2$, and the one-join route otherwise. At sufficiently small scales $|\mu_1|\le g_T/4$ and $|\mu_2|\ge3g_T/4$. Hoeffding's sign bound makes either conditional error at most $2\exp(-ng_T^2/32)$, so $O(\Delta_T^{-2})$ calls suffice for fixed $\delta>0$. The common simulator gives the universal $\Omega(\Delta_T^{-2})$ lower bound. This test uses the known geometric magnitude without calibrating the pair's midpoint or $u$.
 
-The step specific to this readout is the Choi-positive exact common simulator for G.12's actual equal-time channels, which yields the adaptive converse under the population separation condition. Environment-parametrized simulation, the Bernoulli normal limit and Chapter 15's budget bracketing supply the established methods. With zero counting giving $a_T\asymp1/\log T$, the call order is $(\log T)^6\eta^{-4}$. The physical cost of constructing the composite and the full operation schedule remain governed by G.12's interface premises.
+The step specific to this readout is the Choi-positive exact common simulator for G.12's actual equal-time channels, which yields the adaptive converse under the population separation condition. Environment-parametrized simulation, the Bernoulli normal limit and Chapter 15's budget bracketing supply the established methods. With zero counting giving $a_T\asymp1/\log T$, the call order is $(\log T)^6\eta^{-4}$. The ideal schedule above supplies a time per composite; the call theorem does not assign physical costs to calibration, private label generation or adaptive processing.
