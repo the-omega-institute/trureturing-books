@@ -60,9 +60,13 @@ $$
 
 考察已处理坐标的一个固定前缀。处理下一坐标前，该前缀中的留存集序凸，且在其余每个坐标上交换有标记与无标记的出现状态都保持不变。记当前坐标的缺席切片为 $A$，两个相同的出现切片为 $B$。删去配对后，三个切片依次是 $A\setminus B$、$B\setminus A$ 和 $B$。它们仍然序凸。若 $x\le y\le z$，$x,z\in A\setminus B$ 而 $y\in B$，则 $x$ 的无标记出现副本位于 $x$ 的缺席副本与 $y$ 的无标记出现副本之间，会迫使 $x\in B$。若 $x,z\in B\setminus A$ 而 $y\in A$，则 $z$ 的缺席副本位于 $y$ 的缺席副本与 $z$ 的无标记出现副本之间，会迫使 $z\in A$。其余情况由 $A$ 和 $B$ 的序凸性涵盖。此外，若缺席副本 $x$ 与出现副本 $y$ 都留存，就不能有 $x\le y$，否则原来 $y$ 的无标记出现副本会迫使 $x$ 的无标记出现副本存在，从而 $x$ 已被配对删去。以后坐标的标记对称性仍然成立。对前缀归纳可知，最终留存的两个不同副本不可能可比，因为在第一个不同坐标上只能从缺席升到出现。不同符号的留存者也不可比。
 
-严格 Lean 实验在任意有限维数上证明了上述组合步骤。若一个集合在擦去标记后保持不变且对偏序区间凸，`Omega.MarkedCancellation.remainingAntichain` 断言两个可比的留存者一定相等。将这条定理与剩余切片序凸、跨切片不可比、标记对称和纤维反链拼合四个根放入全新内核重放，共涉及 62 个传递声明，公理数为零。反演范数、概率归一化和高度极限由这里的书面论证给出。[Loning，trureturing-experiments 中 `OmegaMarkedCancellation.lean` 的 `remainingAntichain` 定理](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/OmegaMarkedCancellation.lean#L150) · [五个重放根与内核入口](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/ReplayMarkedCancellation.lean)
+严格 Lean 实验在任意有限维数上证明了上述组合步骤。若一个集合在擦去标记后保持不变且对偏序区间凸，`Omega.MarkedCancellation.remainingAntichain` 断言两个可比的留存者一定相等。将这条定理与剩余切片序凸、跨切片不可比、标记对称和纤维反链拼合四个根放入严格 OmegaInit 后端的全新内核重放，共涉及 62 个传递声明，公理数为零。反演范数、概率归一化和高度极限由这里的书面论证给出。[Loning，trureturing-experiments 中 `OmegaMarkedCancellation.lean` 的 `remainingAntichain` 定理](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/OmegaMarkedCancellation.lean#L150) · [五个重放根与内核入口](https://github.com/the-omega-institute/trureturing-experiments/blob/99fce273b1f8b253b7e883811ccff7662913ce13/experiments/ch39-omega-research/replay/native-axis-order/ReplayMarkedCancellation.lean)
 
-每个素数独立抽一个公平标记，各支撑共用这些标记。每个留存副本 $(S,R)$ 与全局标记相符的概率是 $2^{-|S|}$。相符者投影到普通支撑构成反链，因为两个可比支撑若使用相容标记，相应副本就可比。因此这条反链的期望权重恰等于留存副本数。该数至多为 $W(D)$，结合前面的抵消就有 $\|JF\|_1\le W(D)$。要取等号，在最大权反链上置 $F(S)=(-1)^{|S|}$，其余取零。每条链至多读到一个非零项，而反演到任意 $R$ 的各项符号都是 $(-1)^{|R|}$，故 $\|JF\|_1=W(D)$。只要 $D$ 含非空支撑，就有权重为二的单点，其权重大于空支撑的一，所以最大权反链不含空支撑。此时 $F(\varnothing)=0$，正负反演质量各有 $W(D)/2$。归一化就得到距离为 $2/W(D)$ 的两种不交分布。$F(\varnothing)=0$ 说明总有符号质量为零。若从制备中删去基准高度，则还须满足 $(JF)(\varnothing)=0$。例如，只有一个素数 $p$ 时，取 $F(\varnothing)=0$、$F(\{p\})=-1$，反演所得的质量为 $(JF)(\varnothing)=1$、$(JF)(\{p\})=-1$。只有一个支撑的族没有不交分布对。[任意有限下集的定理与配对证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350)
+为每个素数选一个二元标记，所有支撑共用这一组标记。在上文的序凸性与标记不变性条件下，`selectedSupports` 证明，对任一符号的留存者，同一次赋值选中的两个规范支撑若可比就相等。符号相反的支撑本来就互不可比。对一个装饰副本，若 $n$ 个坐标中有 $k$ 个出现，`completionCount` 和 `indicatorSelects` 计算选中它的赋值数。每个缺席坐标使计数加倍，每个出现坐标固定其标记，故共有 $2^{n-k}$ 个赋值。在严格 OmegaInit 后端的全新内核中重放这三个根，涉及 110 个传递声明，公理数为零。[Loning，trureturing-experiments 中 `OmegaConsistentMarks.lean` 的投影与赋值计数](https://github.com/the-omega-institute/trureturing-experiments/blob/6bf588531693e04671f7e19f867e72ac9123558b/experiments/ch39-omega-research/replay/native-axis-order/OmegaConsistentMarks.lean) · [三个重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/6bf588531693e04671f7e19f867e72ac9123558b/experiments/ch39-omega-research/replay/native-axis-order/ReplayConsistentMarks.lean) · [投影重放结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331368960)
+
+对任一装饰副本的有限列表，在全部 $2^n$ 个赋值上合计选中的权重。列表中每一项贡献 $2^k2^{n-k}=2^n$，重复项按出现次数计入。因此总和等于 $2^n$ 乘以列表长度。严格定理 `sumSelectedWeight` 给出这个等式，`lengthLeOfSelectedWeight` 给出其推论，即所有赋值下选中权重的一致上界也界定列表长度。在严格 OmegaInit 后端的全新内核中重放这两个根，涉及 161 个传递声明，公理数为零。在这里将每个留存者恰好列一次。同一赋值对每个支撑至多选中一种装饰，而选中的支撑在 $D$ 中构成反链。因此其总权重至多为 $W(D)$，留存者的数目也至多为 $W(D)$。再由前面的有符号配对抵消得到 $\|JF\|_1\le W(D)$。[Loning，trureturing-experiments 中 `OmegaMarkAveraging.lean` 的有限恒等式与长度上界](https://github.com/the-omega-institute/trureturing-experiments/blob/c2f5137b3b9647d78f3ec9a397e4429c2320ec80/experiments/ch39-omega-research/replay/native-axis-order/OmegaMarkAveraging.lean) · [两个重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/c2f5137b3b9647d78f3ec9a397e4429c2320ec80/experiments/ch39-omega-research/replay/native-axis-order/ReplayMarkAveraging.lean) · [有限求和重放结果](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331614787)
+
+要取等号，在最大权反链上置 $F(S)=(-1)^{|S|}$，其余取零。每条链至多读到一个非零项，而反演到任意 $R$ 的各项符号都是 $(-1)^{|R|}$，故 $\|JF\|_1=W(D)$。只要 $D$ 含非空支撑，就有权重为二的单点，其权重大于空支撑的一，所以最大权反链不含空支撑。此时 $F(\varnothing)=0$，正负反演质量各有 $W(D)/2$。归一化就得到距离为 $2/W(D)$ 的两种不交分布。$F(\varnothing)=0$ 说明总有符号质量为零。若从制备中删去基准高度，则还须满足 $(JF)(\varnothing)=0$。例如，只有一个素数 $p$ 时，取 $F(\varnothing)=0$、$F(\{p\})=-1$，反演所得的质量为 $(JF)(\varnothing)=1$、$(JF)(\{p\})=-1$。只有一个支撑的族没有不交分布对。[任意有限下集的定理与配对证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350)
 
 若至少有一个顶点，且没有可行的三素数乘积，上式化为 $1/(2e+v_0)$，其中 $e$ 是边数，$v_0$ 是孤立点数。对 $b=5$，图公式适用于 $13\le X<6409$，取 $X=6408$ 得到 $1/615$。[Loning，trureturing-experiments 中 `hurwitz-height-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-height-cap.py)
 
@@ -98,6 +102,38 @@ $$
 在带标号的五个坐标上，另一次有限枚举比较了局部反演范数与不加区间限制的最大反链权重。在含空下集的全部 7,581 个下集上二者相等，坐标置换下的 210 个代表覆盖了这 7,581 个下集。区间限制会改变这个有限问题的值。取 $t=11713$ 时，不限区间的反链权重和局部范数均为 40，而带区间限制的权重为 36。[五素数证明与精确系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329705241) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-five-prime-cap.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/94609f50a9e496341fed76c5ae51edc64d875634/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-five-prime-cap.cpp)
 
 对 $b=5$，取 $q=97$，其下九个允许素数为 $13,17,29,37,41,53,61,73,89$。合并两组截点所得的 $B\cup97B$ 共有 1,024 个不同的值。计算局部加权宽度时，将每个支撑 $S$ 替换为 $2^{|S|}$ 个互不可比的副本，把每个真子面的所有副本置于较大面的所有副本之下。由 Dilworth 定理与二部图匹配，宽度是总权重减去最大匹配数。将相同副本压缩后，顶点容量为 $2^{|S|}$，严格包含关系对应容量充分大的边。所得 $\kappa_5$ 的精确区间端点为 $88731700/95812041$ 和 $9833118193676/10617727404375$。若改取 $q=90$，下端点为 $14359588/15505425$。[R. P. Dilworth，*A Decomposition Theorem for Partially Ordered Sets*（1950）](https://doi.org/10.2307/1969503) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-antichain-width.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/f638cb55a4f51e622d6b7700a2f103c2112dd44f/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-antichain-width.cpp)
+
+### 高度规律以多快的速度趋近极限？ {#ou-hurwitz-height-rate-proof}
+
+记 $W_b(X)=W(D_X)$、$K_b=C_b\kappa_b>0$。上文的两个极限都可用一个对素数分块截点一致的误差来估计。取整数 $q\ge2$，令 $E$ 为小于 $q$ 的允许素数集，写 $n=ms$，其中 $s$ 的素因子属于 $E$，$m$ 不含 $E$ 中的素因子。取 $t=X/m$，记 $h(t)$ 为 $s\le t$ 的完整局部宽度，$g(t)$ 为 $t/q<s\le t$ 的带内宽度。取 $H=g,h$ 得到的两个和 $S_H(X)=\sum_m w(m)H(X/m)$ 夹住 $W_b(X)$。将删去的元素放回一块，其宽度的增加量至多是这些元素的总权重。因此 $0\le S_h(X)-S_g(X)\le A_b(X/q)$。对每个固定的 $q$，极限系数 $k_H(q)=\lim_{Y\to\infty}S_H(Y)/Y$ 夹住 $K_b$，且相差至多 $C_b/q$。这对每个整数 $q$ 都成立。
+
+令 $R_E(t)=\sum_{m\le t}w(m)$，其中 $m$ 遍历上述不含 $E$ 素因子的部分。其 Dirichlet 级数为 $\zeta(z)L(z,\chi_{-4})G_E(z)$。记 $v=p^{-z}$，则 $G_E$ 在 $2$ 处的因子为 $1-v$，在 $3\bmod4$ 素数处为 $1-v^2$，在 $b$ 与 $E$ 中素数处为 $(1-v)^2$，在其余分裂素数处为 $1-3v^2+2v^3$。写 $G_E(z)=\sum_n a_E(n)n^{-z}$。对 $3/4\le\sigma<1$，系数绝对值之和满足
+
+$$
+M_E(\sigma)=\sum_n |a_E(n)|n^{-\sigma}
+\ll_b \prod_{p\in E}(1+p^{-\sigma})^2 .
+$$
+
+在 $2,b$ 之外，未排除的局部因子的绝对系数范数为 $1+O(p^{-3/2})$，故其乘积有一致上界。与前文的计数 $\sum_{j\le y}(1*\chi_{-4})(j)=(\pi/4)y+O(\sqrt y)$ 卷积。对 $t\ge1$，平方根误差与线性主项省略的尾部之和至多为常数倍的 $t^\sigma M_E(\sigma)$。这是因为 $d\le t$ 时有 $\sqrt{t/d}\le(t/d)^\sigma$，而 $d>t$ 时有 $t/d\le(t/d)^\sigma$。因此 $R_E(t)=C_Et+O_b(M_E(\sigma)t^\sigma)$，其中 $C_E=C_b\prod_{p\in E}(1+2/p)^{-1}$。对 $0<t<1$，有 $R_E(t)=0$ 且 $C_E\le C_b$，同一估计也成立。
+
+加入或删去一个小素数乘积 $s$，局部宽度至多改变 $w(s)$。候选截点为 $s$ 与 $qs$。用三角不等式合计同一点的变化，得到 $\sum_u|\Delta H(u)|u^{-\sigma}\le 2\prod_{p\in E}(1+2p^{-\sigma})$。按有限个跳跃展开，有 $S_H(X)=\sum_u\Delta H(u)R_E(X/u)$，其线性系数为 $k_H(q)=C_E\sum_u\Delta H(u)/u$。代入 $R_E$ 的一致误差，再用两端极限系数的差界。令 $\ell=\log X$、$\delta=1-\sigma$，得到
+
+$$
+\left|W_b(X)/X-K_b\right|
+\ll_b q^{-1}+\exp\!\left(-\delta\ell+4\sum_{p\in E}p^{-1+\delta}\right).
+$$
+
+令 $Q=\sqrt{\ell\log\ell/2}$、$q=\lfloor e^Q\rfloor$、$V=\log q$、$\delta=Q/\ell+1/Q$。当 $X$ 充分大时，$\sigma=1-\delta\ge3/4$，且 $T=\delta V=\tfrac12\log\ell+1+o(1)$。对 Chebyshev 素数计数估计 $\pi(y)\ll y/\log y$ 应用分部求和，得到
+
+$$
+\sum_{p<q}p^{-1+\delta}\ll e^T/V+
+\int_{\log 2}^V e^{\delta v}\,\frac{dv}{v}
+\ll \log V+e^T/T .
+$$
+
+在 $1/\delta$ 以下，被积函数至多为 $e/v$。在其上方令 $y=\delta v$ 并在 $T/2$ 处拆分，两段分别是 $O(e^{T/2}\log T)$ 和 $O(e^T/T)$。因此素数和为 $O(\log\ell+\sqrt{\ell}/\log\ell)=o(\ell/Q)$。由 $\delta\ell=Q+\ell/Q$ 及 $1/q=O(e^{-Q})$ 得 $W_b(X)/X=K_b+O_b(e^{-Q})$。再由 $K_b>0$ 和 $d_b(X)=2/W_b(X)$，$Xd_b(X)$ 以同一速率趋向 $2/K_b$。此宽度的最优误差以及能否节省一个固定幂次仍未确定。[高度收敛速率的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331646880)
+
+取 $b=5$、$q=20$ 可以直接检验带的严格下边界。小素数乘积为 $1,13,17,221$。在 $X=4419.5$，下界之和、上界之和与真实宽度均为 $852$。到 $X=4420$ 时，条件 $X/q<s$ 从 $m=1$ 的块中删去 $s=221$。下界之和降至 $848$，上界之和与真实宽度仍为 $852$。
 
 ## 立方根项的留数与四次根误差的障碍 {#ou-hurwitz-height-heat-proof}
 
