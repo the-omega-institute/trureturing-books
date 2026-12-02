@@ -1,4 +1,4 @@
-# Local Coefficient Bounds at Inert Primes
+# I.1 Local Coefficient Bounds at Inert Primes
 
 The [small-prime splitting criterion in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-small-prime-splitting) explains how 11 can remain inert at auxiliary modulus 1680. The local coefficient step in the compact formal-parameter construction isolates the role of the prime in the weaker power-series assumptions.
 

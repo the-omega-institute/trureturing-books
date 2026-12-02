@@ -1,4 +1,4 @@
-# CM 多层消元与带符号 Gamma 比较
+# I.6 CM 多层消元与带符号 Gamma 比较
 
 [格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，并在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较；连续余项仍须另行控制。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
 

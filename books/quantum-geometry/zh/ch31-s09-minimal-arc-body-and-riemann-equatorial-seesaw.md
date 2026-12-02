@@ -101,7 +101,7 @@ $$
 $$
 其中 $m$ 是 $P$ 在单位圆上的最大根重数。若无单位圆根，则 $m=0$。误差项对允许的 $b$ 和背景一致。
 
-外侧凯莱因子的相角从高度 $t$ 到 $t+b$ 的变化记为 $\Delta$。临界尺度上，增长项的复振幅含有 $P(e^{in\Delta})$。若 $m>0$，调节 $b$ 使目标滞后的相位落在一个 $m$ 重根上，便可在此前足够早的整个前缀内把残差压进预算。若 $m=0$，直接用 $P$ 在单位圆上的有界性。若零阶质量须精确保留，可用等质量的均匀圆周测度代替四元组簇。反方向，若相位步长太小，振幅便留在 $P(1)>0$ 附近。其余间隔可在两个相隔 $O(t^2)$ 的短窗中选一个远离全部根的载波峰值，保留至少 $(\log t)^{-m}$ 阶的振幅。于是 $1+z+z^2$ 有与双四元组相同的一倍 $\log\log t$ 项，而 $(1+z+z^2)^2$ 有两倍。这些离轴簇用于检验有限滞后的分辨代价。真实谱的正圆周测度和一致尾界仍以经典 RH 为条件。 [根重数、前缀修复及统一上界的证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7277184702)
+外侧凯莱因子的相角从高度 $t$ 到 $t+b$ 的变化记为 $\Delta$。临界尺度上，增长项的复振幅含有 $P(e^{in\Delta})$。若 $m>0$，调节 $b$ 使目标滞后的相位落在一个 $m$ 重根上，便可在此前足够早的整个前缀内把残差压进预算。若 $m=0$，直接用 $P$ 在单位圆上的有界性。若零阶质量须精确保留，可用等质量的均匀圆周测度代替四元组簇。反方向，若相位步长太小，振幅便留在 $P(1)>0$ 附近。其余间隔可在两个相隔 $O(t^2)$ 的短窗中选一个远离全部根的载波峰值，保留至少 $(\log t)^{-m}$ 阶的振幅。于是 $1+z+z^2$ 有与双四元组相同的一倍 $\log\log t$ 项，而 $(1+z+z^2)^2$ 有两倍。这些离轴簇用于检验有限滞后的分辨代价。由 [@conj-riemann-hypothesis] 确定真实零点的位置，上文的正圆周测度与对各滞后量一致的尾界随之成立。 [根重数、前缀修复及统一上界的证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7277184702)
 
 同一截面上的欧氏弦长可以直接衡量这次读出的精度。令 $D(t)=t^2+1/4$。将两个 $q$ 的倒数项通分，得到
 
@@ -126,9 +126,27 @@ $
 
 若进一步把 $\arg q(t)=2\arctan(1/(2t))$ 指定为弧面体的步长，当 $t\to\infty$，[§29.5](ch34-s04-infinitesimal-trihedron.md#sec-ch34-4-2) 的时间线奇异值渐近于 $1/(2\sqrt2\,t^2)$。这里，谱高误差来自复数读数，时间线误差来自同一标定框架中的两枚旋转矩阵。两项有限估计独立于 AXIOM-Ω。RH 将实际零点的凯莱像放到所用单位圆上，步长指定和共同框架仍是模型条件。 [凯莱步长标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267022581)
 
-### 腿长未知时，两项差值能否识别谱高？ {#sec-ch31-9-unknown-leg-scale}
+两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
 
-`ARGUED` 沿用步长标定 $\ell=2\arctan(1/(2t))$，但让正则边界上的比较点也未知。以带符号子午弧长 $s$ 标记比较点，固定一条角向射线。腰部为 $s=0$，在此前的轴向投影中对应 $u=1/2$。经典 RH 将实际零点钉在 $\operatorname{Re}\rho=1/2$；这里的 $s$ 是几何探针的位置，与零点实部是两个输入。度规为 $ds^2+f(s)^2g_{S^2}$，其中 $f=(\sqrt2\cos(\sqrt2s)-1)/2>0$。从比较顶点发出等长为 $\ell$ 的正交双腿，记 $A_+,A_-$ 为正、负子午腿分别配合同一角向腿所得的内禀对角线平方，$B$ 为两个互相正交的角向腿所得的对角线平方。设 $J=(A_++A_-)/2-B$、$D=A_+-A_-$。过去—未来反射保持 $J$、翻转 $D$。
+1. **两极对称闭合（`0` 与 `1`）**：在 $\mathcal{B}_\Omega$ 中，$u = 0$ 是正反共轭圆弧 $(\Gamma_+, \Gamma_-)$ 以正交余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）分岔出发的“过去极点”，$u = 1$ 是双弧凭链回路守恒（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）重新聚拢收口的“未来极点”；在完备黎曼谱中，$s = 0$ 与 $s = 1$ 恰是临界带 $0 \le \operatorname{Re}(s) \le 1$ 的左右边界极点，去极点完备读数 [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) 在两端对称锁定精确有理值 $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$（下文 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 第 1 款 [`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）。
+
+2. **赤道自对偶腰环（`1/2`）**：在 $\mathcal{B}_\Omega$ 中，凯莱过去—未来反射 $u \leftrightarrow 1 - u$ 的唯一自对偶不动面正是“现在赤道” $u = \frac{1}{2}$——双圆弧在此撑开最大相空间横向腰宽 $w_{\max} = \frac{\sqrt{2} - 1}{2} \approx 0.20710678$，一阶切斜率严格归零 $\frac{dw_+}{du}\big|_{u=1/2} = 0$，局部二阶保真度射流由 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 锁定在 $\kappa^* = \frac{1}{2}$；在完备黎曼谱中，反射对合 $s \leftrightarrow 1 - s$（[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)）配复共轭的不动脊线正是临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$，凯莱中线判据 [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) 将其精确刻画为单位模轨迹 $\lVert(\rho - 1)/\rho\rVert = 1$（双射映至去点单位圆 $S^1 \setminus \{1\}$）——黎曼猜想在 `MODEL` 几何图景中的物理含义由此一目了然：**驱动素数演化节拍的全局总线暗态驻波（[§31.7](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md)），其 $100\%$ 的本征谐振节点都被钉死在极小圆弧体最宽、最对称、零折角的“现在赤道腰环” $u = \frac{1}{2}$ 上！**
+
+3. **反事实离轴破缺（$\delta > 0$）的腔体撕裂**：倘若反事实假定存在离轴偏移 $\delta > 0$ 的对称零点四元组 $\rho_\pm = \frac{1}{2} \pm \delta + \hat{\mathbf{i}}\gamma$（及其共轭），前向演化尺度幂次 $X^{\frac{1}{2}+\delta}$ 与反向共轭回波幂次 $X^{\frac{1}{2}-\delta}$ 当场失去等模平衡，对应的凯莱旋子像 $u_+ := \operatorname{cayleyRatio}(\rho_-) = \frac{-1/2 - \delta + \hat{\mathbf{i}}\gamma}{1/2 - \delta + \hat{\mathbf{i}}\gamma}$ 与 $u_- := \operatorname{cayleyRatio}(\rho_+) = \frac{-1/2 + \delta + \hat{\mathbf{i}}\gamma}{1/2 + \delta + \hat{\mathbf{i}}\gamma} = \frac{1}{\overline{u_+}}$ 立即裂离单位圆：
+
+   $$
+   X^{\frac{1}{2}+\delta} \;>\; X^{\frac{1}{2}} \;>\; X^{\frac{1}{2}-\delta} \quad (X > 1), \qquad \lVert u_+\rVert \;>\; 1 \;>\; \lVert u_-\rVert,
+   $$
+
+   直接击穿有限幂和托普利茨矩阵的半正定圆周锁（[`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)）——反映在三维极小圆弧体上，纺锤腔体一端恶性膨胀、共轭端剧烈萎缩，导致因果双圆弧在未来极点 `1` 处无法闭合而当场撕裂（`MODEL`）！
+
+::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="equatorial-waist-standing-wave-modes" height="520"}
+**`0 · 1/2 · 1` 极小圆弧体赤道腰环与临界线驻波本征模实验卡（`equatorial-waist-standing-wave-modes`）。** 沿墨色轴向基线连接过去极点 `0` 与未来极点 `1`（标示 $\xi(0) = \xi(1) = 1/2$），紫色母球内的三维极小圆弧时空体 $\mathcal{B}_\Omega$ 及其共轭圆弧 $\Gamma_+, \Gamma_-$ 在自对偶赤道 `u = 1/2`（$\operatorname{Re}(\rho) = 1/2$）处光滑撑开零斜率腰环（$w_+'(1/2) = 0$）与前六阶临界线零点青色驻波模；拖动琥珀色手柄切换 $\gamma_1 \dots \gamma_6$，实时核验单位凯莱模长与闭环归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
+:::
+
+### 31.9.1.1 腿长未知时，两项差值能否识别谱高？ {#sec-ch31-9-unknown-leg-scale}
+
+`ARGUED` 沿用步长标定 $\ell=2\arctan(1/(2t))$，但让正则边界上的比较点也未知。以带符号子午弧长 $s$ 标记比较点，固定一条角向射线。腰部为 $s=0$，在此前的轴向投影中对应 $u=1/2$。已冻结的经典 RH 定理给出每个非平凡泽塔零点的实部 $\operatorname{Re}\rho=1/2$。[§22.4 的冻结声明](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) 这里的 $s$ 是几何探针的位置，与零点实部是两个输入。度规为 $ds^2+f(s)^2g_{S^2}$，其中 $f=(\sqrt2\cos(\sqrt2s)-1)/2>0$。从比较顶点发出等长为 $\ell$ 的正交双腿，记 $A_+,A_-$ 为正、负子午腿分别配合同一角向腿所得的内禀对角线平方，$B$ 为两个互相正交的角向腿所得的对角线平方。设 $J=(A_++A_-)/2-B$、$D=A_+-A_-$。过去—未来反射保持 $J$、翻转 $D$。
 
 **手工推导。** 子午截面曲率 $K_m=2+1/f$，纯角向截面曲率 $K_t=(2+1/f)^2/2$，令 $G=K_t-K_m$。法坐标中，沿两外端点间的坐标弦积分 Jacobi 度规展开，给出对角线平方的四阶项 $-K\ell^4/3$。五阶项来自沿和向量的曲率导数，子午截面的两项之差为 $-\ell^5K_m'(s)/6$。角向反射消去 $J$ 的奇次与 $D$ 的偶次。于是紧致正则带内有 $J=\ell^4[G/3+O_{C^2}(\ell^2)]$、$D=\ell^5[-K_m'/6+O_{C^2}(\ell^2)]$，余项范数对 $s$ 取。
 
@@ -142,11 +160,11 @@ $$
 
 两个高度也可预先指定。取 $s_*$ 两侧的两个固定位置，并在该正半带内让 $\Psi(s,\xi)=J(s,\sqrt{\xi})/\xi^2$ 光滑延拓至 $\xi=0$。$\Psi$ 与 $\partial_s\Psi$ 在这段紧带上有正下界。给定充分小的 $\ell_1>\ell_2$，令 $r=\ell_1/\ell_2$、$\xi=\ell_2^2$。只要 $r-1$ 小于一个固定常数，对折叠点附近移动的每个 $s_1$ 都可唯一选 $s_2>s_1$ 使 $\Psi(s_2,\xi)=r^4\Psi(s_1,r^2\xi)$。右侧对 $r$ 的导数一致有界且为正，故 $s_2-s_1=O(r-1)$，在 $r$ 任意接近 $1$ 时仍成立。沿共同的 $J$ 切片，两点在折叠点左侧时第二项归一化读数增加，在右侧时减少。让 $s_1$ 从左端移动到右端，介值定理得到同一 $D$。这个比较只用切片导数的符号，任意小的正腿长比差都适用。
 
-黎曼–冯·曼戈尔特公式保证固定的两个不相交相对短窗 $[T,(1+\delta)T]$、$[(1+2\delta)T,(1+3\delta)T]$ 对充分大的 $T$ 各含真实正零点高度。先在两个窗中分别固定 $\gamma_1,\gamma_2$。反正切的凹性给出 $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$，可选固定 $\delta$ 使该比满足上述局部条件。以经典 RH 作临界线标定的输入，便得到两个不同真实零点高度的精确读数碰撞。两个零点固定，变化的是边界上的比较点。
+固定 $\delta>0$。黎曼–冯·曼戈尔特公式保证两个不相交相对短窗 $[T,(1+\delta)T]$、$[(1+2\delta)T,(1+3\delta)T]$ 对充分大的 $T$ 各含一个非平凡泽塔零点的正虚部。先在两个窗中分别固定 $\gamma_1,\gamma_2$。反正切的凹性给出 $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$，可选固定 $\delta$ 使该比满足上述局部条件。以经典 RH 作临界线标定的输入，便得到两个不同真实零点高度的精确读数碰撞。两个零点固定，变化的是边界上的比较点。
 
 保留纯角向对角线平方 $B$ 就能消去这项歧义。先由 $B=2\ell^2-K_t\ell^4/3+O_{C^2}(\ell^6)$ 确定每个 $s$ 对应的短腿分支。保持 $B$ 固定时，$J/B^2=G/12+O_{C^2}(B)$。因 $G=1/f+1/(2f^2)$ 的二阶子午导数为正，该偶函数在正半带严格递增。于是 $B,J$ 已确定 $|s|,\ell$，再通过步长标定得到高度。若同时保留带方向的 $D$，它还确定比较点的子午符号。
 
-固定紧致正则带 $|s|\le U$ 并限制腿长 $\tau\le\ell\le2\tau$。若 $B,J,|D|$ 三项报告各允许绝对误差 $\eta$，则恢复 $|s|$ 的最小最坏误差与 $\min\{U,\sqrt{\eta/\tau^4},\eta/\tau^5\}$ 同阶，恢复 $t$ 的最小最坏误差与 $\min\{\tau^{-1},\eta/\tau^3\}$ 同阶。各常数独立于足够小的 $\tau$ 和任意 $\eta\ge0$。
+以下最小最坏误差估计允许腿长及其标定高度连续变化。固定紧致正则带 $|s|\le U$ 并限制腿长 $\tau\le\ell\le2\tau$。若 $B,J,|D|$ 三项报告各允许绝对误差 $\eta$，则恢复 $|s|$ 的最小最坏误差与 $\min\{U,\sqrt{\eta/\tau^4},\eta/\tau^5\}$ 同阶，恢复 $t$ 的最小最坏误差与 $\min\{\tau^{-1},\eta/\tau^3\}$ 同阶。各常数独立于足够小的 $\tau$ 和任意 $\eta\ge0$。
 
 在 $B$ 坐标中，短腿分支可延拓到 $B\in[\tau^2,10\tau^2]$，仍有 $\ell\asymp\tau$。用同一报告兼容的任意两组参数时，三项真读数各相差至多 $2\eta$。先比较同一 $B$ 上的两点，补偿 $B$ 变化只引入 $O(\tau^2\eta)$ 的 $J$ 差与 $O(\tau^3\eta)$ 的 $|D|$ 差。固定 $B$ 的两个子午割线分别给出 $\big||s_1|^2-|s_2|^2\big|\lesssim\eta/\tau^4$ 与 $\big||s_1|-|s_2|\big|\lesssim\eta/\tau^5$。隐式反演满足 $|\partial_B\ell|\lesssim\tau^{-1}$、$|\partial_s\ell|\lesssim\tau^3|s|$，因此腿长相差至多 $O(\eta/\tau)$。因 $|dt/d\ell|\asymp\tau^{-2}$，得到高度上界。各目标可用其相容极值的中点估计。下界分别取同一 $B=B(0,3\tau/2)$ 的腰部与邻近点，以及同一比较点的两条略有不同的腿长。按上述误差量乘充分小的常数分离时，两组真读数可共用中点报告。
 
@@ -167,24 +185,6 @@ t_2-t_*=\frac{K_t(U)-K_t(0)}{12t_2}+O(t_2^{-3}).
 $$
 
 把 $B$ 的展开代入根方程得到 $\ell(t_*)-\ell(t_2)=[K_t(U)-K_t(0)]\ell(t_2)^3/12+O(\ell(t_2)^5)$，再用 $t'(\ell)=-(t^2+1/4)$ 得到高度阈值。若两次报告各允许绝对误差 $\eta$，则共报的精确条件为 $B(U,\ell(t_1))-B(0,\ell(t_2))\le2\eta$。
-
-两座看似相隔千里的几何与算术结构，沿着 **`0 · 1/2 · 1` 三锚对称骨架**呈现出分毫不差的三重对应：
-
-1. **两极对称闭合（`0` 与 `1`）**：在 $\mathcal{B}_\Omega$ 中，$u = 0$ 是正反共轭圆弧 $(\Gamma_+, \Gamma_-)$ 以正交余量 $\frac{1}{4}$（[`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)）分岔出发的“过去极点”，$u = 1$ 是双弧凭链回路守恒（[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）重新聚拢收口的“未来极点”；在完备黎曼谱中，$s = 0$ 与 $s = 1$ 恰是临界带 $0 \le \operatorname{Re}(s) \le 1$ 的左右边界极点，去极点完备读数 [`xi_reading_eq_completed_zeta`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_eq_completed_zeta) 在两端对称锁定精确有理值 $\operatorname{xiReading}(0) = \operatorname{xiReading}(1) = \frac{1}{2}$（下文 [@thm-ch31-arc-rh-critical-adelic-explicit-anchors] 第 1 款 [`xi_reading_endpoint_values`](lean:D5/S3/Zeros/Endpoints/XiEndpointValues.xi_reading_endpoint_values)）。
-
-2. **赤道自对偶腰环（`1/2`）**：在 $\mathcal{B}_\Omega$ 中，凯莱过去—未来反射 $u \leftrightarrow 1 - u$ 的唯一自对偶不动面正是“现在赤道” $u = \frac{1}{2}$——双圆弧在此撑开最大相空间横向腰宽 $w_{\max} = \frac{\sqrt{2} - 1}{2} \approx 0.20710678$，一阶切斜率严格归零 $\frac{dw_+}{du}\big|_{u=1/2} = 0$，局部二阶保真度射流由 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 锁定在 $\kappa^* = \frac{1}{2}$；在完备黎曼谱中，反射对合 $s \leftrightarrow 1 - s$（[`xi_reading_reflection`](lean:D5/S3/Zeros/CompletedZeta.xi_reading_reflection)）配复共轭的不动脊线正是临界线 $\operatorname{Re}(\rho) = \frac{1}{2}$，凯莱中线判据 [`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line) 将其精确刻画为单位模轨迹 $\lVert(\rho - 1)/\rho\rVert = 1$（双射映至去点单位圆 $S^1 \setminus \{1\}$）——黎曼猜想在 `MODEL` 几何图景中的物理含义由此一目了然：**驱动素数演化节拍的全局总线暗态驻波（[§31.7](ch31-s07-prime-register-riemann-zero-duality-and-dual-uniformity.md)），其 $100\%$ 的本征谐振节点都被钉死在极小圆弧体最宽、最对称、零折角的“现在赤道腰环” $u = \frac{1}{2}$ 上！**
-
-3. **反事实离轴破缺（$\delta > 0$）的腔体撕裂**：倘若反事实假定存在离轴偏移 $\delta > 0$ 的对称零点四元组 $\rho_\pm = \frac{1}{2} \pm \delta + \hat{\mathbf{i}}\gamma$（及其共轭），前向演化尺度幂次 $X^{\frac{1}{2}+\delta}$ 与反向共轭回波幂次 $X^{\frac{1}{2}-\delta}$ 当场失去等模平衡，对应的凯莱旋子像 $u_+ := \operatorname{cayleyRatio}(\rho_-) = \frac{-1/2 - \delta + \hat{\mathbf{i}}\gamma}{1/2 - \delta + \hat{\mathbf{i}}\gamma}$ 与 $u_- := \operatorname{cayleyRatio}(\rho_+) = \frac{-1/2 + \delta + \hat{\mathbf{i}}\gamma}{1/2 + \delta + \hat{\mathbf{i}}\gamma} = \frac{1}{\overline{u_+}}$ 立即裂离单位圆：
-
-   $$
-   X^{\frac{1}{2}+\delta} \;>\; X^{\frac{1}{2}} \;>\; X^{\frac{1}{2}-\delta} \quad (X > 1), \qquad \lVert u_+\rVert \;>\; 1 \;>\; \lVert u_-\rVert,
-   $$
-
-   直接击穿有限幂和托普利茨矩阵的半正定圆周锁（[`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)）——反映在三维极小圆弧体上，纺锤腔体一端恶性膨胀、共轭端剧烈萎缩，导致因果双圆弧在未来极点 `1` 处无法闭合而当场撕裂（`MODEL`）！
-
-::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="equatorial-waist-standing-wave-modes" height="520"}
-**`0 · 1/2 · 1` 极小圆弧体赤道腰环与临界线驻波本征模实验卡（`equatorial-waist-standing-wave-modes`）。** 沿墨色轴向基线连接过去极点 `0` 与未来极点 `1`（标示 $\xi(0) = \xi(1) = 1/2$），紫色母球内的三维极小圆弧时空体 $\mathcal{B}_\Omega$ 及其共轭圆弧 $\Gamma_+, \Gamma_-$ 在自对偶赤道 `u = 1/2`（$\operatorname{Re}(\rho) = 1/2$）处光滑撑开零斜率腰环（$w_+'(1/2) = 0$）与前六阶临界线零点青色驻波模；拖动琥珀色手柄切换 $\gamma_1 \dots \gamma_6$，实时核验单位凯莱模长与闭环归零（见 [@thm-ch31-arc-rh-omega-axiom-free-anchors]、[@thm-ch31-arc-rh-critical-adelic-explicit-anchors]）。
-:::
 
 ---
 

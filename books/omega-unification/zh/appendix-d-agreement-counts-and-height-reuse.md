@@ -1,0 +1,111 @@
+# D.8.1 从相符记录辨认共用高度
+
+令 $p$ 依次取 $2,3,5,7,11,13$，逐位比较两组符号并保留每个相符标记的素数标签。第一组符号都用 $\Gamma$，第二组在隐藏子集 $M$ 上复用 $\Gamma$，其余位置使用同一次独立抽取的 $\Gamma'$。两次抽样均从不超过 $T$ 的正零点纵坐标中按重数均匀抽取，$M$ 与两次抽样独立。给定 $M,\Gamma,\Gamma'$，十二个符号独立生成，使用高度 $\gamma$ 的素数 $p$ 位置取均值 $\cos(\gamma\log p)$。
+
+## 有限截高下的带标签读数
+
+有限截高时，各位置仍通过所抽的高度关联。把相符记为 $o_i=+1$，不符记为 $o_i=-1$。对任意位置集 $S$，设 $\chi_S(o)=\prod_{i\in S}o_i$，而 $c_S(h)=\prod_{i\in S}c_i(h)$、$d_S(k)=\prod_{i\in S}d_i(k)$ 分别是两种制备的均值乘积，空积为一。本例两种均值都是 $c_p(h)=d_p(h)=\cos(h\log p)$。
+
+::: {.theorem #ou-agreement-finite-walsh-moment title="固定共享位置时的相符矩" lean="D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments"}
+给定共享集合 $M$，令高度 $h,k$ 独立地取有限多个值。给定高度后，各处的符号币独立。第一组在各处的均值为 $c_i(h)$。第二组在 $i\in M$ 处的均值为 $c_i(h)$，其余处为 $d_i(k)$。相符记录的矩满足
+$$
+\mathbb E[\chi_S(o)\mid M]=\mathbb E_h[c_S(h)c_{S\cap M}(h)]\,\mathbb E_k[d_{S\setminus M}(k)].
+$$
+:::
+
+::: {.proof #proof-ou-agreement-finite-walsh-moment}
+给定两个高度和复用集合后，每一位的相符符号是两次独立抛币的乘积。把 $S$ 中各位的条件均值相乘，依高度 $h$、$k$ 分组；两个高度独立，故平均可拆为所示两因子。 完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #ou-agreement-finite-cell-recovery title="由相符矩恢复逐格概率" lean="D5/S3/TotalVariation/SharedHeightAgreement.agreement_cell_reconstruction"}
+在同一设置中，若共有 $n$ 个位置，则每个指定记录 $r\in\{-1,+1\}^n$ 的条件概率为
+$$
+\Pr(o=r\mid M)=2^{-n}\sum_{S\subseteq\{1,\ldots,n\}}\chi_S(r)\,\mathbb E_h[c_S(h)c_{S\cap M}(h)]\,\mathbb E_k[d_{S\setminus M}(k)].
+$$
+:::
+
+::: {.proof #proof-ou-agreement-finite-cell-recovery}
+记录恰为 $r$ 的指示函数等于 $\prod_i(1+r_i o_i)/2^n$。展开乘积，每选取一个子集 $S$ 就得到一项 $\chi_S(r)\chi_S(o)$，再取条件平均并代入前一式即可。 完整证明由 Lean 内核检查。
+:::
+
+以 $M$ 为列、$r$ 为行，此式给出实际有限截高信道的每一项。
+
+在哪些截高上，记录能确定每种复用掩码的概率？记抽到的两个高度为 $z=(h,k)$。由于高度抽样独立于掩码，每个掩码共用同一归一化概率律 $w_z$。在素数位置 $i$，重抽时相符符号的条件均值为 $x_i(z)=c_i(h)d_i(k)$，复用时为 $y_i(z)=c_i(h)^2$。以 $S$ 为行、$M$ 为列的矩阵 $B$ 给出每个掩码下 $\chi_S$ 的条件矩。行列采用相同的子集顺序时，行列式分解为
+$$
+ \det B=\prod_{S}\delta_S,\qquad
+ \delta_S=\sum_z w_z\prod_{i\in S}(y_i(z)-x_i(z)).
+$$
+空集因子为一。在全部掩码的概率单纯形上，矩映射为单射当且仅当每个非空子集的因子都非零。Walsh 反演说明同一判据也适用于观测词的分布。[已冻结的行列式分解](lean:D5/S3/TotalVariation/HeightReuseIdentifiability.mask_moment_determinant) · [已冻结的概率单纯形判据](lean:D5/S3/TotalVariation/HeightReuseIdentifiability.mask_moment_identifiability)
+
+只取第一枚正零点时，重抽与复用给出同一条件均值，所有非空因子均为零。加入第二枚正零点后，直接计算得其中 $28$ 个为负，其余为正。因此包含端点的截高最早在第二枚正零点处就能识别全部掩码概率。对这里的六个素数，$T=200$（79 个纵坐标）与 $T=600$（341 个纵坐标）时所有因子均严格为正。两次都是取全六个素数时因子最小，分别约为 $0.003100$ 与 $0.004218$。因此这两个有限实验都能区分任意两种不同的掩码概率律。[有限截高校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311628417)
+
+`ARGUED` 在 [@thm-ou-ch03-imported-rh] 下，$x^\rho/\sqrt{x}$ 给出相位 $x^{i\gamma}$。[附录 C.1 的尖截断估计](appendix-c.md#尖截断的陆道和)使六个不同素数的相位在极限中具有乘积均匀分布。因此给定 $M$ 后六位相符标记在极限中独立。按“不符、相符”排列行，按“重抽、复用”排列列，单位置的信道及其逆为
+$$
+K=\begin{pmatrix}1/2&1/4\\1/2&3/4\end{pmatrix},\qquad
+K^{-1}=\begin{pmatrix}3&-1\\-2&2\end{pmatrix}.
+$$
+六位极限信道为 $K^{\otimes6}$。在充分大的有限截高，实际信道收敛至这个可逆矩阵。校准实际矩阵后，带标签记录的联合分布就确定全部 $64$ 项混合权重。
+
+读数需要多精确？对有限实矩阵 $L$，令 $\|e\|_{\mathrm{TV}}=\tfrac12\sum_i|e_i|$。总质量为零且范数为一的误差 $e$ 是两个概率向量之差，$Le$ 因而是列差的凸组合。反过来，任意两列的差都可由两个点质量之差产生。故对 $C\ge0$，所有零和误差都满足 $\|Le\|_{\mathrm{TV}}\le C\|e\|_{\mathrm{TV}}$，恰当且仅当任意两列间的总变差都至多为 $C$。[冻结的列距判据](lean:D5/S3/TotalVariation/HeightReuseInverseGain.signed_gain_iff_columns)
+
+::: {.theorem #ou-agreement-tensor-inverse-gain title="相符记录的张量逆增益" lean="D5/S3/TotalVariation/HeightReuseInverseGain.height_reuse_tensor_gain"}
+对 $n+1$ 个位置取 $V=(K^{-1})^{\otimes(n+1)}$，其中 $n\ge0$ 为整数。给定 $C\ge0$，对所有零和实误差 $e$ 有 $\|Ve\|_{\mathrm{TV}}\le C\|e\|_{\mathrm{TV}}$ 的充要条件为 $4\cdot5^n\le C$。
+:::
+
+::: {.proof #proof-ou-agreement-tensor-inverse-gain}
+含 $k$ 个相符的逆列的绝对值和为 $5^{n+1-k}3^k$。全不符列与仅一处相符的列逐行异号，且两者的列质量最高，故任意两列的总变差距离至多为 $(5^{n+1}+3\cdot5^n)/2=4\cdot5^n$，这对列恰好取等。 完整证明由 Lean 内核检查。
+:::
+
+六个位置时，含 $k$ 个相符标记的逆矩阵列其 $\ell^1$ 范数为 $5^{6-k}3^k$。取没有相符标记的列 $v_0$ 和仅在素数 $13$ 处相符的列 $v_1$，它们的对应项异号，给出 $(5^6+3\cdot5^5)/2=12500$。从均匀混合 $u$ 出发，$u+(v_0-v_1)/10^5$ 的最小权重为 $1181/200000$，两种混合的总变差为 $1/8$，记录分布仅差 $10^{-5}$。这个增益是极限值，实际标定信道的增益随截高增大而趋于它。对上面两个有限截高，逐对比较实际逆矩阵的列，最坏放大倍数约为 $87890.55$ 与 $49121.21$。两次均由全不符与仅在素数 $13$ 相符的记录唯一达到。 [六位信道推导与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306051951)
+
+回到给定复用掩码后各门独立的极限实验，保留六个门的标签。有限截高时应把逐门翻转施加在前面标定的联合信道上。设第 $i$ 门的相符位独立地以标定概率 $\eta_i\in[0,1]$ 翻转，翻转也与掩码和相位独立。新抽样门报告相符的概率仍为 $1/2$，复用门则为 $3/4-\eta_i/2$。当 $\eta_i=1/2$ 时两列相同，无法恢复此门的复用状态。当 $\eta_i>1/2$ 时将报告位取反，所得误报率为 $1-\eta_i$。在处理后的各率均小于 $1/2$ 时，令 $t_i=2/(1-2\eta_i)$、$w_i=1+2t_i$。按不符、相符排列两列，单门逆矩阵的新抽样行为 $(1+t_i,1-t_i)$，复用行为 $(-t_i,t_i)$。取达到最高误报率的一门 $j$，乘积逆矩阵对零和误差的锐总变差放大倍数为 $\prod_i w_i-\prod_{i\ne j}w_i$。全不符与仅在门 $j$ 相符的两份记录达到此界。若每门均有一成误报，放大倍数由 $12500$ 增至 $6^6-6^5=38880$。[冻结的单门反演](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips) · [冻结的锐增益](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain)
+
+## 只保留相符总数时
+
+若只记录六门中共有多少门相符，记 $p_k$ 为恰有 $k$ 门相符的概率。在同质、给定掩码后各门独立且逐门误报率 $\eta_i=0$ 的极限实验中，求出多项式 $\sum_{k=0}^6 p_k(3-2X)^{6-k}(2X-1)^k$ 即得复用数的分布，其 $X^j$ 系数为恰好复用 $j$ 门的概率。每个新抽样门平均给因子 $1$，每个复用门平均给因子 $X$，所以这条反演允许任意带标签掩码的初始分布。两个只在不同素数处复用一门的掩码有相同的计数读数。对计数分布的零和误差，逆变换的锐总变差放大仍为 $4\cdot5^5=12500$，在零个与一个相符两列的差上达到。有限截高共用纵坐标的实验须沿用其标定信道。[计数分布的冻结反演](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_law_reconstruction) · [计数误差的冻结锐增益](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_inverse_gain)
+
+`MODEL` 有限截高时，舍去素数标签会怎样？按前述有放回的抽样方式取最初 $N$ 个正零纵标，所有门均使用原始相符位。`NUM` 在 $1\le N\le341$ 的每个截断，都有两种掩码分布给出完全相同的相符总数分布，一种总复用偶数个门，另一种总复用奇数个门。即使精确给出相符总数的总体分布，这两种复用数分布的总变差距离仍为 $1$。两侧的非负权重若有相同的正质量，且偶侧减奇侧的加权观测列之和为零，则分别归一化就得到同读的两种概率律。此时偶复用事件的概率分别为 $1$ 和 $0$。对这两种律，估计该事件概率的最小最坏绝对误差恰为 $1/2$，恒报 $1/2$ 即达到界限。估计整个复用数分布的总变差误差也至少有一次达到 $1/2$。[平衡权重与事件概率误差](lean:D5/S3/TotalVariation/AffineClassIdentifiability.signed_collision) $T=200$ 和 $T=600$ 都在这组截断之内，先前保留标签的读数在这两处能恢复全部掩码权重。
+
+还能认出复用数的哪些期望？若观察到 $k$ 门相符，六个相符符号的各阶基本对称函数是 $(1+t)^k(1-t)^{6-k}$ 的系数。七个这样的多项式线性无关，故一至六阶系数的总体均值可作计数分布的六个坐标。任取掩码分布时，要从计数识别 $\mathbb E f(|M|)$，这六个坐标上必须有一个仿射函数，在每个掩码 $M$ 的条件读数处取值 $f(|M|)$。归一化观察矩阵的非零核向量，其正、负两部分经归一化给出相同的观察律。若某一类的条件读数仿射张成全部条件读数，则期望可识别的充要条件，是所有实际出现的类取同一得分。[仿射张成的识别判据](lean:D5/S3/TotalVariation/AffineClassIdentifiability.spanning_class) `NUM` 对上述 $N\ge2$ 的每个截断，有七种同样只复用三门的掩码，其条件读数仿射张满六维空间。仿射函数在这七点同取 $f(3)$，于是 $f(0),\ldots,f(6)$ 只能相等。$N=1$ 时两次抽样总给出同一纵标，各掩码本来就无法区分。192 位区间算术在 $N=2,\ldots,341$ 的 340 个截断逐一验证了秩和奇偶碰撞所需的正权重。[有限截高的区间计算与推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329883825)
+
+若采样员能改变截高，并分别保留每个设置的总数分布，还能恢复哪些信息？这里各次实验须共用同一个未知掩码分布。对第 $N$ 个截断，第一阶对称读数是
+$$
+\sum_i(\mathbb E_N c_i)^2+\sum_{i\in M}\big(\mathbb E_N c_i^2-(\mathbb E_N c_i)^2\big),\qquad c_i(\gamma)=\cos(\gamma\log p_i).
+$$
+设六门中有 $K$ 门相符，令相符记 $+1$、相异记 $-1$，则符号之和为 $K-(6-K)=2K-6$。在掩码上取平均，令 $r_i=\Pr(i\in M)$、$b_N=\sum_i(\mathbb E_N c_i)^2$，便有 $2\mathbb E_N K-6-b_N=\sum_i V_{Ni}r_i$。六种设置的方差矩阵 $V_{Ni}=\operatorname{Var}_N(c_i)$ 可逆时，这六个概率由均值线性决定。少于六种设置时，两组不同的内部边缘可沿零空间方向给出相同均值。最初六个非平凡截断 $N=2,\ldots,7$ 即可反演。在 $N=2,\ldots,13$ 中选六种，共有 924 种选择。若每个均值误差的绝对值至多 $\eta$，锐的最坏单门误差是 $2\lVert V^{-1}\rVert_\infty\eta$，其中矩阵范数取最大绝对行和。取达到最大绝对行和的第 $j$ 行，令各设置的计数均值误差为 $e_N=\eta\,\operatorname{sign}((V^{-1})_{jN})$，第 $j$ 个边缘的误差便达到此界。在内部边缘向量附近，可将误差取得足够小，使扰动后的各概率仍在单位区间内。在这组选择中，$N=2,5,6,7,8,10$ 唯一地使放大因子最小，约为 $39.004$。[六门边缘标定的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330312362)
+
+`ARGUED` 若计数器的零点和刻度也未知，可以让同一台仪器在几个截高上自行标定。设它报出 $y_N=a+g\,\mathbb E_N K$，其中偏置 $a$ 与正增益 $g$ 在各设置共用。令 $B_N=3+b_N/2$，则每个设置的行 $(1,B_N,V_{N1}/2,\ldots,V_{N6}/2)$ 作用在八个未知量 $(a,g,gr_1,\ldots,gr_6)$ 上。可逆时，后六项除以恢复的增益就是六个边缘。七行总有非零核向量，它无法只移动偏置。若它改变增益，可取一个内部边缘向量，使某个 $gr_i$ 的改变量与 $r_i$ 倍的增益改变量不同；若增益固定，至少一个 $gr_i$ 会变。沿此方向略动即得两组合法边缘，显示值却完全相同。
+
+`NUM` 在最初十三个截断中任取八个，1,287 个设计矩阵都可逆。若各显示值的误差至多 $\eta$，对直接反演，最坏的局部边缘误差以 $\eta/g$ 为单位，在 $N=1,2,4,5,6,7,10,12$ 唯一最小，系数约为 $67.594$。取 $\eta/g=0.001$，共用八个读数误差使增益和六个分子同时移动；在八维误差立方体的顶点检查它们的比值，所得最大边缘误差约为 $0.06912$。[八个设置的增益标定与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7334234307)
+
+`ARGUED` 计数器若有已知的增益下限 $g_0>0$，还可以利用边缘概率的可行范围。对每个边缘，取与所见读数相容的最小值和最大值的中点；只要两套仪器与总体的理想显示值逐个相差不超过 $2\eta$，它们就能报出同一组读数。因此任一估计法的最优最坏误差，恰为最大单门相容范围的一半。
+
+`NUM` 在上述八个设置，$\eta/g_0=0.001$ 时该值介于 $0.06473929$ 和 $0.06473930$ 之间。取 $\eta/g_0=0.01$，则有两套标定使素数 7 的复用概率分别为 0 与 1，八个理想显示的最大差仅为 $0.01999197\,g_0$（取近似值）。同一观测的最坏误差此时达到 $1/2$。[相容总体、十二个线性规划与显式碰撞](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7334372063)
+
+`NUM` 最优截高也随噪声而变。在最初十三个截断的全部八设置设计中，$\eta/g_0=1/200$ 和 $1/100$ 时，用 $N=3$ 替换 $N=1$ 分别使最坏误差降至约 $0.27914$ 和 $0.47859$，且这两个水平上均只有这组截高最优。各水平上，在素数 7 处达到最坏误差的一对相容总体仍满足其余五个读数的误差约束，故用足十三个截高也得到同一误差。$\eta/g_0=1/1000$ 时，原八个设置在八设置设计中最优，用足十三个则可使误差降至约 $0.06454$。[截高设计的比较](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7334623572)
+
+若目标是掩码的全部联合权重，实验还可使用计数分布的高阶系数。连同归一化行，任意多个设置的第一阶行所占维数至多为七。每个设置其余五阶各增加至多一个维数，故十一种设置合起来秩至多为 $62$，不能恢复 $64$ 个标号掩码权重。十二种设置即可达到目的。在 $N=2,3,\ldots,13$ 分别收集总体计数律，合并的对称读数具有一个严格非零的 $64$ 阶子式。这种方案区分哪些门倾向于共同复用高度，但会放大观测误差。若每个设置的总变差误差均至多 $\varepsilon$，对堆叠的计数概率矩阵作最小二乘线性反演，可证权重误差至多 $38\,349\,471\varepsilon$。改选 $N=2,3,4,6,8,10,12,16,20,25,35,79$，同一解码方法的上界降为 $2\,301\,533\varepsilon$。[十二个截高的构造与误差界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329967586)
+
+回到给定掩码后各门独立的极限。若各门的误报率不同，只读总数会丢掉哪些信息？记 $M$ 为复用门集合，$K$ 为报告的相符总数，$\delta_i=(1-2\eta_i)/4$。两个门的误报率分别为 $0,1/10$ 时，总是只复用第二门给出计数概率 $(3/20,1/2,7/20)$。以 $4/5$ 概率只复用第一门、其余情形两门均重新抽样，也给出同一计数分布。若各门的 $\delta$ 相同且非零，计数仍可恢复整个复用数分布。在解码多项式中，将不符、相符报告对应的因子 $3-2X,2X-1$ 分别改为 $1+t(1-X),1-t(1-X)$，其中 $t=1/(2\delta)$。新抽样门的因子期望为 $1$，复用门的因子期望为 $X$。
+
+用一个多项式记下计数分布。对复用集合 $R\subseteq I$，令 $F_R(z)=\prod_{i\in I}[B(z)+\mathbf 1_{i\in R}\delta_i(z-1)]$，其中 $B(z)=(1+z)/2$。给各集合分配实权重 $w_R$，再取 $G_w=\sum_R w_R F_R$。权重是概率时，$G_w$ 就是乘积极限下报告总数 $K$ 的生成函数。
+
+::: {.lemma #ou-raw-count-parity title="计数奇偶性给出的全复用权重" lean="D5/S3/TotalVariation/HeterogeneousCountIdentifiability.observed_parity"}
+对有限门集 $I$、任意实对比 $\delta_i$ 与实权重 $w_R$，有 $G_w(-1)=w_I\prod_{i\in I}(-2\delta_i)$。
+:::
+
+::: {.proof #proof-ou-raw-count-parity}
+代入 $z=-1$，任一新抽样门的因子 $B(-1)$ 都为零。只有全复用一项可能留下。完整证明由 Lean 内核检查。
+:::
+
+::: {.theorem #ou-raw-count-identifiability title="相符总数可识别的复用数统计量" lean="D5/S3/TotalVariation/HeterogeneousCountIdentifiability.count_identifiability"}
+令 $d=|I|$、$f:\mathbb N\to\mathbb R$。对任意两种掩码概率律，只要 $G_w$ 相同就有相同的 $\mathbb E f(|M|)$，当且仅当 $f$ 满足以下分类。若某个 $\delta_i=0$，则 $f(0)=\cdots=f(d)$。若所有对比非零且彼此相等，则任意 $f$ 均可。若所有对比非零但有两门对比不同，则 $f(0)=\cdots=f(d-1)$，而 $f(d)$ 可自由选取。
+:::
+
+::: {.proof #proof-ou-raw-count-identifiability}
+零对比门的复用与重抽给出相同因子，逐一比较掩码便有 $f(r+1)=f(r)$。共同非零对比的情形用前面的解码多项式恢复复用数分布。对不同对比的两门 $i,j$，取不含它们的 $R$，展开生成函数可得 $\delta_j F_{R\cup\{i\}}-\delta_i F_{R\cup\{j\}}+(\delta_i-\delta_j)F_R=0$。三个系数之和为零，正负两组各自归一化给出同一计数分布，故对 $0\le r\le d-2$ 须有 $f(r+1)=f(r)$。反过来，奇偶等式从 $\mathbb E[(-1)^K]$ 恢复全复用概率，足以计算上述期望。完整证明由 Lean 内核检查。[精确算例与推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315911855)
+:::
+
+在上述条件乘积模型中，考虑 $d\ge1$ 个门。若每个门仍能利用标签分别标定，最后只报告各门输出位的和，能否保住完整的复用数分布？要求每个二元随机化把公平位仍送到公平位，各门的随机选择独立。这就只能以某个概率 $b_i$ 翻转第 $i$ 位，所得相符对比为 $(1-2b_i)\delta_i$。由原始计数的判据，各有效对比同为非零 $\delta$ 恰是完全反演的条件。取 $\delta=\min_i|\delta_i|>0$、$b_i=(1-\delta/\delta_i)/2$ 可实现最强的共同对比。令 $t=1/(2\delta)$。报告 $k$ 个相符的逆列由 $(1+t-tX)^{d-k}(1-t+tX)^k$ 的系数组成，故列质量是 $(1+2t)^{d-k}(2t-1)^k$。前两列逐项异号且质量最大，给出锐增益 $2t(1+2t)^{d-1}$，其余可行对比的增益不小于此值。以四门率 $0,1/10,1/5,3/4$ 为例，在记录前分别以 $1/4,3/16,1/12,1$ 翻转，锐放大为 $5832$。若某门原始对比为零，任何此类平衡随机化都保留其零对比。[预处理、锐增益与精确例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316985524)
+
+若各门独立使用任意本地二元随机化，最小锐增益仍取上述值。记各门输入为零和为一时输出一的概率分别为 $a_i,b_i$。新抽样门的输出均值为 $p_i=(a_i+b_i)/2$，复用门的增量为 $c_i=(b_i-a_i)\delta_i$。若计数分布决定完整的复用数分布，计数信道的核必包含于按复用数分组的映射之核。后一映射的秩已是 $d+1$，前一信道也只有 $d+1$ 行，故两核相同。只复用一门的各个掩码必须给出相同计数分布。比较仅复用 $i$ 与仅复用 $j$ 的生成多项式，约去其余门因子后得到 $c_i[1+p_j(z-1)]=c_j[1+p_i(z-1)]$，其中 $z$ 是生成多项式的变量。比较常数项及 $z-1$ 的系数可知，所有 $c_i$ 同为非零值、所有 $p_i$ 同为 $p$。零增量的门可自由翻转而不留读数。反之，若各门同时具有相同的新抽样输出概率 $p$ 和相同的非零增量 $c$，则得到同质可逆的计数信道。必要时把全部输出取反，使共同增量 $c>0$。这时解码的锐增益为 $\max(1+2p/c,\,2(1-p)/c-1)^{d-1}/c$。二元转移概率要求 $c\le 2\min(p,1-p)\min_i|\delta_i|$，代入即得前述最优值，且取等须令 $p=1/2$。[任意逐门编码的证明与有理核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317689270)

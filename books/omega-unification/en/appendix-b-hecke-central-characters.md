@@ -1,4 +1,4 @@
-# Chosen-Level Central Characters and Hecke Projections
+# I.2.1 Chosen-Level Central Characters and Hecke Projections
 
 The [definite type occurrence and split Hecke separation](appendix-b-hecke-frontier.md#ou-aux-theta-mixed-gram) extend to projections for the entire chosen-level center. The arguments below are manual derivations.
 
