@@ -27,6 +27,26 @@ factors = [(1, *signs) for signs in product((-1, 1), repeat=3)]
 gates = list(product(factors, map(conjugate, factors)))
 
 
+def check_tip_registrations():
+    sample = (5, -2, -4, 0)
+    a = (1, -1, -1, -1)
+    b = (1, -1, 1, 1)
+    outputs = {multiply(multiply(left, sample), conjugate(right)) for left, right in ((a, b), (b, a))}
+    assert outputs == {(0, -8, -20, 16), (0, -8, 20, 16)}
+
+    doubled_units = [
+        tuple(2 * sign if coordinate == axis else 0 for coordinate in range(4))
+        for axis, sign in product(range(4), (-1, 1))
+    ]
+    doubled_units.extend(product((-1, 1), repeat=4))
+    images = {
+        multiply(multiply(left, sample), conjugate(right))
+        for left, right in product(doubled_units, repeat=2)
+    }
+    assert len(images) == 288
+    assert all(image[0] != 0 or image[3] != 0 for image in images)
+
+
 def confined_acute_edges(spinor):
     norm = inner(spinor, spinor)
     for left, conjugate_right in gates:
@@ -67,6 +87,7 @@ def check_special_midpoint():
     ) == Fraction(4, 9)
     optimal = best_reachable_products(start)
     assert len(optimal) == 24
+    assert all(tuple(-component for component in endpoint) in optimal for endpoint in optimal)
     assert max(optimal[target] for target in targets) == Fraction(25, 54)
 
 
@@ -92,9 +113,11 @@ def check_generic_parameter(parameter):
 
 
 if __name__ == "__main__":
+    check_tip_registrations()
     check_special_midpoint()
     parameters = {Fraction(i, j) for i in range(1, 19) for j in range(1, 17)}
     parameters.remove(Fraction(1))
     for parameter in sorted(parameters):
         check_generic_parameter(parameter)
     print(f"Exact checks passed on {len(parameters)} generic parameters and the special midpoint.")
+    print("The full-versus-selected tip distinction passed on all 288 signed Hurwitz images.")

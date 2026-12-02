@@ -89,6 +89,8 @@
 3. 零点编号选择准则的唯一动力学起源，消弭裸谱权（`#10875`）、输入体积权（`#11737`）、端口增益（`#11431`）与多体真空能（`#11618`）之间的判据分裂（第 15.2.3 节给出扇区判据的限制；以四项读数为判据组，“最坏名次最小”唯一选出 `#11618`，但去掉任一判据优胜者即改变）。
 :::
 
+规范阈值的交汇还要与真空选择相容。取原相邻步五塔模型中由实际黎曼零点给出的稳定相位，固定味联络和质量标尺，让短线 Wilson 角独立变动。以三支一圈逆耦合的极差不超过 $0.001$ 为近交汇标准，十四种自旋排除近交汇。在周期自旋 `0000` 下，近交汇角的费米子势高于另一角。在 `0011` 下，近交汇角的势高于零角。普通周期扩展保留费米子自旋 `0011`，外加九份完整的周期复标量家族和八个周期复标量弱双重态，双重态的共同体质量调到约 $13.67\,\mathrm{TeV}$。在每条固定的允许味联络上，零角是完整固有时高斯一圈物质势在四维 Wilson 环面上的唯一全局最低点，这里标量真空期望值为零。取规范零模和固定固有时窗作一圈匹配，三支逆耦合也在零角精确相等，公共值为正，匹配能标约为 $5.00\times10^{13}\,\mathrm{GeV}$。这个模型内结果留下第一问的动力学任务，即从同一主联络作用量推出场表、质量和匹配处方。实际零点能否精确给出这个零角，仍是开放的算术问题。 [原五塔的周期自旋](https://github.com/the-omega-institute/trureturing-experiments/blob/7f7a8715664c07de092f2b05b6b1ceacd38692a7/experiments/ch39-omega-research/replay/ch39-periodic-spin-wilson-two-fifths-competitor.md) · [原五塔的 `0011` 自旋](https://github.com/the-omega-institute/trureturing-experiments/blob/47aba6cdf0c0d234420fc3311d7ab93781c88fbe/experiments/ch39-omega-research/replay/ch39-actual-five-tower-matches-are-not-vacua.md) · [周期标量扩展](https://github.com/the-omega-institute/trureturing-experiments/blob/15f70e86ae103e96d56d6bdad12117ef0ee4d50b/experiments/ch39-omega-research/replay/ch39-periodic-scalars-zero-wilson-crossing.md)
+
 ::: {.problem #prob-ou-q2-interacting-chiral-lattice title="第二问精炼开放问题：三代截断的动力学选择与四维相互作用手征外尔测度"}
 在无需外部指定“分界 $9$”或“站点方差最小割”为截断规则的前提下，从同一主联络作用量中完成两项核心构造：
 
@@ -105,7 +107,7 @@
 ::: {.problem #prob-ou-q4-lorentzian-gravity-and-dark-energy title="第四问精炼开放问题：四维洛伦兹自旋二引力、牛顿常数与辐射稳定的微正暗能量"}
 从离散单纯形雷吉–球壳耦合体系推导引力与真空能，摆脱对裸牛顿项和真空能的外部标定。
 
-1. 保持完整微分同胚协变性、爱因斯坦–希尔伯特三引力子顶点以及双螺旋度 $\pm 2$ 无鬼传播的四维**洛伦兹**连续引力极限（处理平直有限模型中非负有理且不全为零的铰链负载所遇到的 $\sqrt{3}$ 驻定障碍，并把反射正性从交叉偏振扇区推到含无界共形模的全理论；该扇区的负比率支只是正支在片依赖符号下的像，不构成反例；裸雷吉作用的螺旋度 $\pm 1$ 向量扇区在对角切片的两个站点型反射下已证不反射正；含共形模的正偏振扇区里，围道旋转在每个非零动量处良定，而迹旋转与谱旋转这两种格点旋转在所检的有限盒上同样不反射正，各自在已检横向动量上取对角时间方向的无限体积后仍然如此，其他旋转与横向方向的无限体积未判定）；
+1. 保持完整微分同胚协变性、爱因斯坦–希尔伯特三引力子顶点以及双螺旋度 $\pm 2$ 无鬼传播的四维**洛伦兹**连续引力极限（处理平直有限模型中非负有理且不全为零的铰链负载所遇到的 $\sqrt{3}$ 驻定障碍，并为含无界共形模的完整相互作用理论建立反射正性；交叉偏振扇区的负比率支只是正支在片依赖符号下的像，不构成反例；裸雷吉作用的螺旋度 $\pm 1$ 向量扇区在对角切片的两个站点型反射下已证不反射正；含共形模的正偏振扇区里，围道旋转在每个非零动量处良定，而迹旋转与谱旋转这两种格点旋转在所检的有限盒上同样不反射正，各自在已检横向动量上取对角时间方向的无限体积后仍然如此）。对尚未指定全晶格协方差的迹旋转或其他围道处方，横向无限体积的反射正性仍是开放问题。对按 $C=|K|^+$ 作谱旋转的裸雷吉高斯场，正偏振扇区探针在 $s=\pi/4$ 的一个横向邻域内对两个站点反射都给出严格为负的时间平均配对。空间局域化给出一个有限支撑守恒源，全部边端点都在第 $1$ 至 $3$ 层，在无限四维晶格上对两个反射的配对均严格为负。另一个由两个向量扇区构成的有限支撑守恒源在对角站点反射 $\Theta x=-(13)(24)x$ 下也给出严格为负的反射配对。该处方的相互作用理论与连续统重建仍是开放问题。[附录 A](appendix-a-regge-stability.md#ou-regge-infinite-gaussian-reflection) · [第十章](ch10-regge-gravity-and-spin2.md#sec-ch10-propagator-slices)
 2. 牛顿引力常数 $G_N$ 与普朗克标度 $M_P$ 相对规范统一标度的绝对大小；
 3. 推导在完整计入重壳阈值和电弱破缺树势后仍辐射稳定的微正暗能量 $\Lambda\ell_P^2\sim10^{-122}$。动力学还须控制第 15.2.5 节所示的独立截止扰动。
 :::
@@ -113,6 +115,8 @@
 第一问选定的背景给出第二问的壳算子。第三问的 CKM 读数取决于共同左手双重态轻模空间中 $M_uM_u^\dagger$ 与 $M_dM_d^\dagger$ 的相对本征基。两种右手荷各有自己的轻模空间，相互作用理论还须给出四维格点手征测度。即使质量和混合已固定，旗舰真空也容许不同的辅助电流取向。在第 9.4.2 节的接触模型中，固定壳因子 $W$，若传播核的逆在电流张成空间上为固定公共标量，则单位电流的接触耦合模长随 $\lvert g_L^\dagger g_D\rvert$ 从零变至平行电流值。该单接触探针的相位可由夸克重相吸收。一般正定核 $K$ 下，消去辅助场的交叉系数正比于 $Wg_L^\dagger K^{-1}g_D$。相异的重子三重特征标和等变核强制该矩阵元为零，完整的选择定则还要求作用量、真空与路径积分测度保持对称，从而禁绝直接交叉项。[第九章 §9.4.2](ch09-spectral-grading-and-current-probes.md#sec-ou-ch09-joint-witness-fork) · [§9.4.3 的核与特征标判据](ch09-proton-stability-and-baryon-triality.md#sec-ou-ch09-nonliftable-b3-and-character-fork)
 
 第八章的三重覆盖也给出一个欧氏引力检验。在同一 $U(1)$ 场的混合庞加莱通量上加一单位横向通量，选剪切的 Kähler 度量，可得到两手征核维数 $(3,0)$、宇宙常数 $\Lambda<0$ 的紧致 Einstein–Maxwell 鞍点。固定复结构、混合庞加莱类、$\Lambda$、牛顿常数与规范耦合，在这族鞍点中遍历纵向整通量与非零横向整通量，最低作用落在净指数为零的扇区。在底流形 $\Sigma_3\times T^2$ 上，任一光滑正定度量若满足无迹应力的 Einstein 方程且 $\Lambda$ 为常数，取迹给出标量曲率 $s=4\Lambda$，该流形的拓扑迫使 $\Lambda<0$。 [三模欧氏鞍点](https://github.com/the-omega-institute/trureturing-experiments/blob/5e8b66d514b29cfa089c86e81c24281c604070f9/experiments/ch39-omega-research/replay/ch39-three-mode-kaehler-gravity-obstruction.md) · [整通量扇区的作用排序](https://github.com/the-omega-institute/trureturing-experiments/blob/f4e331a6b99d662bc5f6f91b582a83a81157381f/experiments/ch39-omega-research/replay/ch39-three-mode-flux-saddle-action.md) · [任意正定度量下的符号约束](https://github.com/the-omega-institute/trureturing-experiments/blob/c3e1851743840c4625b927f30263fe0ce51770e6/experiments/ch39-omega-research/replay/ch39-three-mode-scalar-sign.md)
+
+在另一组有向欧氏四环面背景上，选取等权五步度量和分裂 $SU(3)_F$ 味联络，在四环面的每一点取以 $13^4$ 格的一步为边的十类 Wilson 方格，由同一联络的和乐选定正定、规范不变的味动能，通量族 $003$ 的经典规范应力为零。用球壳双钟给出平坦扭转后，对全部 $16$ 种自旋结构和七个带有限阶平坦字符的标准模型权，连续 Dirac 算子在每个正实高度都有三个正手征零模、零个负手征零模，因而还需独立的机制选定零点。 `CERT` · [原生方格的味动能](https://github.com/the-omega-institute/trureturing-experiments/blob/5ad68e0650db61d1ac07ffbf34e5c70f51bc92a1/experiments/ch39-omega-research/replay/ch39-native-plaquette-finite-wilson-flavor-kinetic.md) · [双钟扭转与连续手征核](https://github.com/the-omega-institute/trureturing-experiments/blob/bbdcc460ce6c39e80ae1b7fef50cb427d4af52c0/experiments/ch39-omega-research/replay/ch39-real-zero-clock-flat-twists-three-chiral-modes.md)
 
 第四问对同一个配分函数多取了一项读数。在给定的有限四体积欧氏背景 $g$ 上，假设物质配分函数存在且 $Z_0[0;g]\ne0$，给势能密度加一个与物质场和外源 $J$ 无关的常数 $b$，则 $Z_b[J;g]=e^{-bV(g)}Z_0[J;g]$。归一化生成泛函 $Z_b[J;g]/Z_b[0;g]$ 对每个 $g$ 都与 $b$ 无关。但若让两个不同四体积 $V_1,V_2$ 的几何参与求和，并固定引力裸作用量，它们的相对权重会多出因子 $e^{-b(V_1-V_2)}$。第十一章采用真空裸反项为零的处方，这项比较解释了从物质数据过渡到引力预测时为何需要规定跨几何的相对归一化。重谱可同时进入规范阈值与热核系数；要检验四问的共同实现，须用同一作用量给出上述电流取向、测度和体积权重。[第十一章](ch11-induced-gravity-and-dark-energy.md)
 

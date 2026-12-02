@@ -286,6 +286,10 @@ $$
 这里用迹估计中的本征值不等式控制归一化的反正切滤波。按符号函数的积分公式合并各频段，得到 $\|Q\operatorname{sgn}H(1-Q)\|_1=O_\rho(1)$。偶数链可逆，且 $P_-=(1-\operatorname{sgn}H)/2$，所以用熵不等式 $S\le2\|QP_-(1-Q)\|_1$ 即得所求上界。对有限个较小的 $K$，用一致的长度上界和 $S\le n\log2$ 即可。
 
 对每个 $s$，所选半链长的并集具有自然密度零。到 $x$ 为止，其个数至多为对 $K\le \log x/\log\Lambda+O(1)$ 求和所得的 $\sum_K 2^K$，即 $O(x^{\log 2/\log\Lambda})$，且 $\Lambda>2$。这些长度否定了每个起点处沿全体偶数长度的中点熵发散。附录 O.2.6 的密度一发散仍成立，上文的中点熵对数下界子序列也给出同一起点处的无界性。典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order]
+
+跃迁趋于相等时，即使在熵有界的子列上，中点熵的下沿也会升高。[弱调制开链的中点熵](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
+
+将 Rényi 阶降到半长的倒数，会使极小的非零占据权重也改变熵密度。[趋零 Rényi 阶的中点熵密度](ch39-s05-s08-s07-s04-vanishing-renyi-entropy.md)
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="指定 Tribonacci 偶前缀的中点熵随替代次数交替"}
@@ -895,5 +899,5 @@ $$
 
 **每个长度窗中的偏低见证。** 同取上述 $K$。中点键区间 $[s+M-1,s+2M-2]$ 已越过长小于 $3\Lambda^K$ 的初始前缀。略过左端可能截断的块，接下来的两个完整块中必有一个 $R^K(A)$，因为 $W$ 中每个非 $A$ 字母后紧接 $A$。三个块的总长小于 $6\Lambda^K<M$。在此 $A$ 块中每层任选子块 $4$ 或 $8$，得到 $2^K$ 条不同的中点键。每个中点两侧各有 $n-1\ge M-1$ 条物理键，容纳整个长小于 $2\Lambda^K$ 的块；又有 $2n=O(\Lambda^K)$。故有界中点证明的逐层切断与全链低频迹估计对这些地址给出同一上界 $E_s(n)\le C_\rho$。当 $0<\varepsilon<c(\rho)$ 且 $M$ 充分大时，每一条都满足 $E_s(n)/\log n<c(\rho)-\varepsilon$。由于 $2^K\asymp M^{\log 2/\log\Lambda}$，得到所述下界。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
-在典型系数与两个极值之间，逐窗例外计数的对数指数有受约束的熵率变分表达。系数的闭式求值仍是开放问题。 [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
+在典型系数与两个极值之间，逐窗例外计数的对数指数有受约束的熵率变分表达。从整数窗 $[M,2M)$ 均匀抽取半链长时，围绕 $c(\rho)\log n$ 的波动以 $\sqrt{\log n}$ 为尺度，具有正方差的高斯极限，且对链起点一致。 [@rem-ch39-p2e-tribonacci-midpoint-clt] [附录 O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md) 给出典型系数的标量积分和几何截断误差界。有限初等表达式仍有待确定。 [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::
