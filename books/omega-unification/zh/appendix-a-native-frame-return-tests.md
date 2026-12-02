@@ -509,7 +509,7 @@ $$
 
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
-`MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
+`MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset) [六素数正交事件的标定](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-orthogonal-triples)
 
 固定十二个 Hurwitz 射线标架之一，记其带符号矩阵为 $O$。每次试验独立于 $\theta$ 抽取一组偏移 $(v,w)$，并在两次施行同一个深度一的门字时沿用这组偏移。各标架共用同一相关密度，以归一化 Haar 测度为基准，
 

@@ -323,3 +323,82 @@ More generally, for an intrinsic right-join path with algebraic marked normals, 
 python3 books/omega-unification/replay/waist-right-loop-correction.py
 python3 books/omega-unification/replay/waist-reflected-clock-band.py
 ~~~
+
+## Independent three-leg rational waist returns {#ou-waist-independent-rational-return}
+
+At the pinned value $z=11/24$, each of the two routes in every reflected pair has its own rational waist return to $D$ with three acute edges and right joins. The witnesses are independent. Their reset products differ, so these particular returns separate rational reachability from synchronization at $D$.
+
+Pull back through $R$. The reflected endpoint becomes $A$, the target remains $D$, and the incoming tangent line is that of an original departure. Let $u$ be the corresponding original unit tangent at $A$. Put $w=A\times u$, $H=A\cdot D$, $\chi=w\cdot D$, and $\nu=u\cdot D$. These are rational for the pinned pair. The return has first vertex $Y=\cos a\,A+\sigma\sin a\,w$, where $0<a<\pi/2$ and $\sigma=\pm1$. Set $x=D\cdot Y$ and $r=\sqrt{x^2+\nu^2}$. If $x>0$, $\nu\ne0$, and $r<1$, the second vertex
+$
+Z=\frac{xY+\nu u}{r}
+$
+makes the three acute edges $A\to Y\to Z\to D$. The first seam is right because $Y\cdot u=0$. The two internal joins follow from $A\cdot Z=\cos a\,(Y\cdot Z)$ and $Y\cdot D=(Y\cdot Z)(Z\cdot D)$. The successive cosines are $\cos a,x/r,r$. The reset overlap is $\cos a\,x$, and the corresponding sines are $\sin a,|\nu|/r,|\sigma\chi\cos a-H\sin a|$. Thus the total angle phase $e^{i(a+b+c)}$ of any rational return of this form is a product of three explicit rational complex units. Equality of total angles requires equality of these units' products and is equivalent to it for three acute edges.
+
+For rational marks, each such completion is found by testing
+$
+y^2=\big[H(1-t^2)+2\sigma\chi t\big]^2+\nu^2(1+t^2)^2,\qquad t=\tan(a/2)\in(0,1),
+$
+with $y=r(1+t^2)>0$. Conversely any three acute right edges from the prescribed incoming line have this form. Their first direction must be $\pm w$, the plane of the second leg is $\operatorname{span}(Y,u)$, and the final right join forces its penultimate vertex to be the normalized projection onto that plane.
+
+For the three-leg original departure use $t=35/86,\sigma=+1$ in all four pairs. The last cosine is $2784/3145$. For the one-turn original departure, use the following values.
+
+| Original leg order and mounting | $t$ | $\sigma$ | Last cosine |
+| --- | ---: | ---: | ---: |
+| Short first, negative | $615/748$ | $-1$ | $4/5$ |
+| Short first, positive | $8/25$ | $-1$ | $84/205$ |
+| Long first, negative | $40/187$ | $-1$ | $2805/2813$ |
+| Long first, positive | $40/187$ | $+1$ | $2805/2813$ |
+
+Reflection back by $R$ returns each path to $D$ with right joins. The exact replay checks all marked overlaps with the fixed initial $A$ after reflecting. Positive interpolation keeps each edge inside the clock domain.
+
+The arm paired with the three-leg original departure requires at least three rational waist edges. Here $\nu=-201696/296225\ne0$ excludes one direct right edge. A two-edge return would have leg angles $a,b$ with $H=\cos a\cos b$ and $\sigma\chi=\sin a\cos b$. Hence its second edge cosine squared would be $H^2+\chi^2=47067974209/87749250625$. This rational number reduces to $21$ modulo $29$, a quadratic nonresidue. Its square root cannot be rational. For the other arm, $\nu\ne0$ as well. In the short-first and long-first cases, the squared cosine reduces to $3$ and $15$ modulo $19$, respectively. Both are quadratic nonresidues. Three edges are therefore individually minimal on both arms. The simultaneous equal-length, reset, and signed-transport conditions give additional equations on the rational returns.
+
+### Three edges per arm cannot synchronize reset and length
+
+Reduction modulo $211$ excludes both short-first mountings. Reduction modulo $283$ excludes both long-first mountings. The certificate compares the attainable triples $(\rho,\cos L,\sin L)$, where $\rho=\cos a\,x$ and $L=a+b+c$. Put $C=\cos a$, $S=\sin a$, and $k=\sigma\chi C-HS$. The triple is calculated by
+$
+\rho=Cx,\qquad e^{iL}=(C+iS)(x+i|\nu|)(r+i|k|)/r .
+$
+For the three-leg original departure, $(\chi,|\nu|)=(735/11849,201696/296225)$. The two-leg original departure gives $(\pm3/5,336/1025)$ in the short-first cases and $(\pm84/205,561/1025)$ in the long-first cases.
+
+For either prime $p$, all these fixed fractions are $p$-integral and $\nu\ne0\bmod p$. Reduce the first-leg half-angle parameter using primitive projective coordinates $t=m/n$. Because $p\equiv3\pmod4$, $m^2+n^2$ never vanishes at a projective residue. Thus $C,S,x$ are $p$-integral. The identity $r^2=x^2+\nu^2$ makes $r$ a $p$-adic unit, since $-1$ is a nonsquare. The replay visits every $t\in\mathbb P^1(\mathbb F_p)$, both first directions, both nonzero roots for $r$, and both signs for $k$ in the role of $|k|$. It collects $380$ triples against $421$ modulo $211$, and $593$ against $613$ modulo $283$. Both intersections are empty. The four mountings therefore admit no pair of three-edge rational waist suffixes matching total length and reset, even with arbitrary signed transports. As each arm already needs at least three edges, a synchronized rational waist return would need at least four edges on one arm.
+
+### Fixed three-edge witnesses cannot be matched by four edges
+
+Each displayed three-edge witness also excludes every four-edge rational waist return on its opposite arm that shares both reset and signed transport. The first angles of both arms may vary in the unrestricted three-versus-four problem.
+
+To derive the four-edge condition, pull both paths through $R$ and write the four-edge path as $A\to Y\to Z\to W\to D$. For its incoming tangent line use the frame $(A,w,-u)$, where $w=A\times u$. Along an edge, transport this frame by the shortest-arc rotation and use a signed angle to choose the direction of motion. At each right join replace the tangent frame $(v,n)$ by $(n,-v)$ before the next edge. Thus the components of the transported $u$ change by $(a,b)\mapsto(b,-a)$. Starting with $(0,-1)$, three joins give $(1,0)$. Let $P$ be the tangent transport of the fixed three-edge witness, and put $p=P u$. For any matching four-edge path, $p$ is therefore its final reference tangent. The first and last signed angles $a,d\in(-\pi/2,\pi/2)$ give
+$
+Y=\cos a\,A+\sin a\,w,\quad W=\cos d\,D-\sin d\,p,
+\quad T_1=-\sin a\,A+\cos a\,w,\quad T_4=\sin d\,D+\cos d\,p.
+$
+The second and third edge planes have unit normals $T_1,T_4$. The join at $Z$ forces $T_1\cdot T_4=0$. Then $(T_1,T_4,Z)$ is an orthonormal frame up to orientation. Since $Y\perp T_1$ and $W\perp T_4$, the two middle-edge cosines multiply to $Y\cdot W$. Hence the four-edge reset overlap is $\cos a\cos d\,(Y\cdot W)$.
+
+Let $s=\tan a$. Define $M=(w-sA)\cdot D$, $N=(w-sA)\cdot p$, $E=(A+sw)\cdot D$, and $F=(A+sw)\cdot p$. In the pinned witnesses $M,N$ have no common zero, as certified by their nonzero determinant modulo the primes below. Thus $T_1\cdot T_4=0$ requires $M\ne0$ and $\tan d=-N/M$. Matching the reset $\rho$ of the fixed witness gives the quartic
+$
+M(ME+NF)-\rho(1+s^2)(M^2+N^2)=0 .
+$
+All coefficients are rational. The replay computes $P$ by rational shortest-arc rotation matrices and checks the homogenized quartic on every projective residue. The primes for the four mountings are as follows.
+
+| Mounting | Fixed $35/86$ witness | Fixed opposite witness |
+| --- | ---: | ---: |
+| Short first, negative | $79$ | $31$ |
+| Short first, positive | $43$ | $23$ |
+| Long first, negative | $31$ | $127$ |
+| Long first, positive | $43$ | $19$ |
+
+There are no projective roots in any of the eight tests. Equality of signed transport implies equality of $P$, so this excludes the displayed three-edge witnesses from forming a synchronized pair with any four-edge rational return, independently of its physical length.
+
+The four-edge exclusion holds on an infinite family around each displayed witness. For $\mu=1-\nu^2$, use the projective return curve
+$
+x^2+k^2=\mu v^2,\qquad r^2+k^2=v^2 .
+$
+In the affine chart $v=1$, the values $\cos a=(Hx+\chi k)/\mu$ and $\sin a=(\chi x-Hk)/\mu$ recover the signed first angle. The two square roots over the $k$-line have distinct branch pairs $\{\pm\sqrt\mu\}$ and $\{\pm1\}$. They give a connected degree-four cover with eight simple ramification contributions, so the smooth projective curve has genus one. It has a rational base point from each displayed witness.
+
+The map to $E_\nu\colon Y_E^2=X_E(X_E-1)(X_E-\mu)$ is $X_E=k^2/v^2,\ Y_E=kxr/v^3$. It becomes an isogeny after translating the image of the base point to the origin. For the three values $|\nu|=201696/296225,\ 336/1025,\ 561/1025$, good-prime counts are respectively $(8,16)$ at $(7,13)$, $(16,24)$ at $(11,23)$, and $(8,24)$ at $(7,19)$. Prime-to-characteristic torsion reduction at the two primes bounds the torsion order by eight in each case. The full rational two-torsion and the halves of $(1,0)$ already supply eight points. The halves have $X_E=1\pm|\nu|$, as one finds by intersecting the cubic with the lines $Y_E=(1\pm|\nu|)(X_E-1)$. The displayed witness images have $0<X_E<\mu$ and $X_E\ne1-|\nu|$, so they have infinite order and the return curves have positive rank.
+
+Choose the displayed witness as the origin on its return curve. Multiples of a rational point of infinite order accumulate at the origin in the product of the real group and the local group at its exclusion prime, since both groups are compact. This gives infinitely many rational returns arbitrarily close to the witness in both topologies. The acute edges and clock domain hold on an open real neighborhood. The reduced four-edge quartic and its nonzero determinant are constant on a sufficiently small local neighborhood. Thus each exclusion extends to infinitely many admissible three-edge returns.
+
+~~~sh
+python3 books/omega-unification/replay/waist-independent-return.py
+~~~

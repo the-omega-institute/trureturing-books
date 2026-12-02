@@ -487,6 +487,12 @@ $$
 
    已知一次霍普夫读数，还须读几位寄存器才能辨认是哪一道门？取有理射影代表元 $q=2+i$，令 $x=H_{\alpha,\beta}(q)$。双侧门保持范数，故 $\lVert x\rVert^2=5$，归一化霍普夫读数为 $xix^*/5$。把 $q$ 归一化为 $\exp(i\phi/2)$，得到 $(\cos\phi,\sin\phi)=(3/5,4/5)$。记 $A,B$ 为两个体对角旋子的共轭旋转，$n=Ai$、$w=AB^{-1}i$。读数的五倍为 $3w+4(n\times w)$。从绝对值为 $3$ 和 $4$ 的带符号坐标可分别读出 $w$ 和 $n\times w$，进而恢复 $n$。$64$ 个地址分成 $16$ 组，每组四个，至少还须问两个是非问题。以 $N=30$ 为例，同组地址恰为 $30,455,715,2310$。读取“$2\mid N$”与“$7\mid N$”便能将四者逐一分开。对全部地址逐一代入上式，在原有六个素数中，能与这次光学读数一起辨认全部 $64$ 门的固定素数对恰为 $(2,7),(7,11),(7,13),(11,13)$。[霍普夫解码的推导与穷举核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264727901)
 
+   **手工推导。** 沿同一条固定轴，只量有符号的标量 $F(q)=\langle i,q i\bar q\rangle$。已知分界面上的输入 $q$，把同一道未知门 $H_{ab}$ 连续施加两次，每次保留 $F$。由于 $u_s^3=-1$，有 $H_{ab}^3=I$。两次读数取共轭旋转矩阵在 $j,k$ 上的两个互补条目，并各带一个符号。固定条目与符号后，四种左侧符号对各确定一种右侧符号对。对四个条目非零且绝对值各异的输入，一共得到 $16$ 种读数模式，每种对应 $4$ 个门名。第三次读出回到初值，后续读数按三拍周期重复。
+
+   哪个输入最能抵抗逐项误差？在分界面上，$j,k$ 子块为单位列向量与单位行向量的外积。把每侧的绝对分量按大小排列，两侧大分量与小分量的比可记为 $p\ge r\ge1$。令 $D=[(1+p^2)(1+r^2)]^{-1/2}$。比较同一绝对值对的翻号、互补条目的交换与不同乘积分配，得到 $16$ 种模式的最小最大坐标差 $D\min(2,p-r,p(r-1))$。最优输入使三项相等，得到 $r=(\sqrt{17}-1)/2$、$p=r+2$。两项绝对误差都严格小于 $\sqrt{2/(57+9\sqrt{17})}\approx0.14578131$ 时，模式仍可唯一识别。达到这个误差时，两个最近模式的中点给出相同报告。 [双次读出、最优输入与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7278145732)
+
+   只保留首次读出时，八个有符号数值各对应八个门名。相邻数值的最小间隔为 $D\min(2,r-1,p-r)$，在 $p=3,r=2$ 达到最大，给出锐噪声半径 $1/(10\sqrt2)$。在各自的最优输入下，两次读出的半径约是一次的 $2.062$ 倍。若共用单次的最优输入，两次读出将每组门名减半，噪声半径与单次相同。 [单次最优精度及完整比较](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7278315334)
+
    两位素数读数无误且光学读数带三维欧氏加性误差时，可以优化输入旋子的角度。让 $(c,s)=(\cos\phi,\sin\phi)$ 变化，光学向量为 $cw+s(n\times w)$。对上述任一素数对，只比较两位读数都相同的门。逐一展开光学距离的平方，最小值恰为 $2\min(c^2,s^2,(|c|-|s|)^2)$。三个分支分别由只改变 $w$、只改变 $n\times w$，以及交换带符号坐标的门对达到。其余十一对素数测试各有一对门始终重合。
 
    最近读数解码可保证抵抗严格小于最小光学距离一半的误差。最近门对的中点恰在该噪声阈值产生歧义。在 $c\ge s\ge 0$ 的扇区，令 $s=c-s$ 得最优 $(c,s)=(2,1)/\sqrt{5}$，阈值为 $1/\sqrt{10}$。原有理输入 $2+i$ 的阈值为 $1/(5\sqrt{2})$。改用 $17+4i$，阈值为 $136/(305\sqrt{2})$，超过最优值的 $99\%$。 [距离推导与 64 门复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7267718270)
@@ -641,6 +647,10 @@ $$
 ::: {.viz src="taiji-clifford-hopf-hexagram-fractran-sandbox" preset="six-prime-primorial-and-four-gate-omega-fractran" height="520"}
 **六素数阶乘寄存器（$M_6 = 30{,}030$）对比四门手征赫维茨 $\Omega\text{-FRACTRAN}$ 双层极小门编码实验卡（`six-prime-primorial-and-four-gate-omega-fractran`）。** 同台对照第一层青色六素数阶乘无平方因子柱 $\{2, 3, 5\} \times \{7, 11, 13\}$（`泰 = 30 ↔ 否 = 1001`、`既济 = 110 ↔ 未济 = 273`，乘积恒为 $30{,}030$，配令牌素数 `17` 守卫一拍停机）与第二层紫色四门手征旋子 $\{L_{g_1}, L_{g_2}, R_{\overline{g_1}}, R_{\overline{g_2}}\}$（`g₁g₂ = +j`、`g₂g₁ = +i` 字长 $\le 3$ 生成全部射影八卦）；拨动琥珀色步进手柄逐拍校验一拍停机与手征旋子步径（并在依据面板核验词序分离；蓝色 `LEAN ✓ · 无公理` 锚定 [`fractran_step_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_step_iff)、[`fractran_deterministic`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_deterministic) 与 [`fractran_stable`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable)，绿色 `LEAN ✓` 锚定 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与 [`quaternion_fractran_order_separation`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation)）。
 :::
+
+**泰卦三拍读数的共同钟（手工推导）。** 令 $u=(1+\mathbf{i}+\mathbf{j}+\mathbf{k})/2$，从 $1$ 开始反复施行泰卦 $q\mapsto uqu$。因为 $u^3=-1$，第 $n$ 拍的 $\kappa_+$ 呈 $1,1/2,1/2$ 的三拍周期。取三坐标循环置换 $C$ 和 $v=(1,1,0)$，同一读数等于 $\langle v,C^n v\rangle/2$。因此可绕 $(1,1,1)$ 轴匀速旋转，在整数时刻重放三拍读数。与 Cayley 相位旋转取张量积，就得到《Ω 统一》附录 A 的相干因子。若用实际 ζ 零点给定相位，取经典 RH 为输入。
+
+若背景沿这只钟由强连续的正自伴收缩半群演化，其一步算子在循环制备空间上的谱测度 $\nu$ 必须满足 $\nu(\{0\})=0$。全体整数矩确定 $\nu$，而一单位时间的谱乘子 $e^{-A}$ 在生成元 $A\ge0$ 的有限谱值上严格为正。反过来，在 $L^2(\nu)$ 上取 $A$ 为乘以 $-\log t$ 的算子，再和相干旋转取正交直和，即可得到附录 A 所设的同钟混合。两块共同的刻度属于这个模型。从零 $\pi$ S 弧及雷吉壳层动力学导出该刻度与制备权重仍然是开放问题。 [共同钟构造与锐噪声端点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7281924890)
 
 ---
 

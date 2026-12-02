@@ -226,6 +226,42 @@ Suppose the phase normal is calibrated only to a closed angular radius $\eta$. T
 
 If every setting must be fixed before the phase axis is calibrated, adding analyzers can compensate for the unknown orientation. As the cut and the plane vary, the readout direction ranges over the whole unit sphere. After the best common offset is removed, the worst-case maximum coordinate gap between the clocks is $uW/(4\pi)$, where $u=3-2\sqrt2$ and $W$ is the minimum width of the spatial analyzer hull. Any three points, or two antipodal pairs, lie in a plane and give zero width. The four directions $\{+i,-i,+j,+k\}$ form a tetrahedron of minimum width $1/\sqrt2$. With bypass, the five directions $\{\pm i,+j,\pm k\}$ have width $1$, and all six directions from independent beats give $2/\sqrt3$. Both protocols can therefore distinguish the clocks with four fixed settings. The four analyzers accessible in exactly one beat or an exact repeat are coplanar. The sharp condition on the closed per-window error half-width is $\epsilon<uW/(8\pi)$. [Worst directions for each setting count and their actual zero addresses](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330004117)
 
+### Recovering both leg angles and testing their order {#ou-hopf-right-join-angle-and-order}
+
+`ARGUED` Take two acute horizontal round arcs on the unit $S^3$ with a right join. Let $T$ be their summed clock using $-\kappa\log$ of the adjacent overlaps, with $\kappa>0$. Let $\beta$ be the final projected point's distance from the start in the round Hopf base of radius $1/2$. Write $m=e^{-T/\kappa}$ and $P=\cos^2\beta$. If the leg angles are $\alpha_1,\alpha_2$, the scalar of the product is $m=\cos\alpha_1\cos\alpha_2$ and its vertical component has magnitude $\sin\alpha_1\sin\alpha_2$. Rotating within the terminal fiber to the acute horizontal endpoint therefore gives $P=m^2+\sin^2\alpha_1\sin^2\alpha_2$.
+
+The two $\cos^2\alpha_i$ are the unordered roots of
+
+$$
+X^2-(1+2m^2-P)X+m^2=0.
+$$
+
+The admissible interval is $m^2<P\le m^2+(1-m)^2$. Indeed two positive roots below one with product $m^2$ have sum in $[2m,1+m^2)$. Conversely a sum in that range gives positive roots and their larger root is below one because the polynomial is positive at one and their product is below one. The upper endpoint corresponds to equal angles. For $Q=m^2+(1-m)^2-P$ one has $Q=(\cos\alpha_1-\cos\alpha_2)^2$. With $r=|\log(\cos\alpha_1/\cos\alpha_2)|$, this gives
+
+$$
+r=2\operatorname{arsinh}\!\left(\frac{\sqrt Q}{2\sqrt m}\right).
+$$
+
+At fixed $m$, error $\varepsilon$ in $P$ permits an error at most $\sqrt{\varepsilon/m}$ in $r$, by the Lipschitz bound for $\operatorname{arsinh}$. Starting at the equal-angle pair and perturbing $Q$ from zero to $\varepsilon$ asymptotically attains that bound. With a prescribed critical-line Cayley encoding $\alpha_i=2\arctan(1/(2\gamma_i))$, the formulas return the unordered parameters $\gamma_i$. Classical RH is the explicit input placing the actual nontrivial zeros on that line. A prescribed zero catalogue supplies membership and multiplicity.
+
+Now let the signed orthogonal axes $I,J$ be calibrated, with $IJ=K$ for the chosen vertical axis. The two recovered angles may be assigned to either axis, and either leg may come first. Put $a=\tan\alpha_1$, $b=\tan\alpha_2$, $\theta=\arctan(b/a)$, $\phi=\arctan(ab)$, and $d=|\theta-\pi/4|$. A route has endpoint $m+U\pm VK$, with $U=m(aI+bJ)$ for the first assignment and $V=\sin\alpha_1\sin\alpha_2>0$. Reversing order changes the vertical sign. Swapping the angle assignment changes the direction of $U$ from $\theta$ to $\pi/2-\theta$. Moving to the acute horizontal representative in either fiber then rotates that direction by $+\phi$ or $-\phi$. The four full base endpoints thus have azimuths $\theta\pm\phi$, $\pi/2-\theta\pm\phi$, up to a common offset.
+
+For unequal angles a coincidence occurs exactly when $\phi=d$, or $ab(a+b)=|a-b|$. This follows by comparing the four azimuths, all of which lie in an interval of width less than $2\pi$. The real choice $(a,b)=(1/\sqrt6,2/\sqrt6)$ attains it. If $a,b$ are rational and $b>a$, the same equation gives
+
+$$
+r_0=b/a>1,\qquad y=a r_0(r_0+1),\qquad y^2=r_0^3-r_0.
+$$
+
+It would give a rational right triangle with legs $(r_0^2-1)/y$ and $2r_0/y$ of area one. Fermat's descent excludes this. To see the descent, clear denominators and choose an integer right triangle of square area with minimal hypotenuse. It is primitive, with legs $2pq,p^2-q^2$. The pairwise coprime area factors $p,q,p-q,p+q$ must be squares. If $p=A^2$, $q=B^2$, $p+q=C^2$, and $p-q=D^2$, then $(C+D)/2$ and $(C-D)/2$ are legs of a smaller right triangle with hypotenuse $A$ and area $(B/2)^2$. Here $C,D$ are odd and $B$ is even because the new legs have product $B^2/2$. This is a contradiction. In particular unequal rational unit-circle preparations give four distinct oriented endpoints.
+
+Let $H=\|U\|$ and $M=\sqrt{m^2+V^2}$. All four projected observations have the same polar angle $2\arccos M$. Their minimum pairwise distance in the radius-$1/2$ base is
+
+$$
+\arcsin\!\left(2HM\min\{\sin\phi,\sin d,|\sin(\phi-d)|\}\right).
+$$
+
+The half-gap $\phi+d$ cannot lower the minimum because $\sin^2(\phi+d)-\sin^2(\phi-d)=\sin(2\phi)\sin(2d)>0$. Half the minimum distance is the sharp deterministic error threshold. At equality a geodesic midpoint belongs to both error balls. For a known angle assignment only the two orders remain, and their distance is $\arcsin(2HV)$. Equal angles collapse the two assignment labels, while the two orders still have this distance.
+
 ### Where does a Taiji subarc phase measure curvature? {#ou-taiji-chord-curvature}
 
 `ARGUED` Suppose the Hopf bundle and round base metric are given. A coherent reference measures the signed phase on a route out along the upper arm and back along the shorter great circle. Fix the departure point at one end of the arm. Use angular distance $u$ from that point and bearing $a$ measured inward from the initial tangent. The upper arm at colatitude $b=\pi/4$ meets the ray at $u=R(a)=2\arctan(\sin a)$. Write the curvature as $F=f\sin u\,du\wedge da$. As the endpoint bearing increases, the enclosed sector gains a thin strip. For the positive boundary and horizontal phase $e^{-i\int F}$, the derivative of the unwrapped angle with respect to $a$ is $-\int_0^{R(a)}f(u,a)\sin u\,du$.
@@ -261,3 +297,45 @@ $$
 All raw radii guarantee recovery for strict error bounds. A midpoint of closest candidates is ambiguous at equality. The reports recover the induced base map, whose ordered word realizations may have identical reports.
 
 Ignoring the overall sign of an image identifies $G$ and $-G$. The twelve quotient actions have the same sharp single-probe radius in the raw Euclidean sign quotient. For the same permutation, flipping one coordinate up to overall sign has distance twice the smaller of that coordinate magnitude and the norm of the other two. For different permutations the best absolute dot product is again the aligned sum. A signed nonzero phase resolves the last antipodal choice. An unknown positive image gain bounded below by $g_0$ multiplies the raw error radii by $g_0$, since two unit centers $u,v$ satisfy $\|gu-hv\|^2=(g-h)^2+2gh(1-u\cdot v)\ge g_0^2\|u-v\|^2$, with equality at $g=h=g_0$.
+
+## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
+
+Consider seven equal acute legs on the round unit quaternion sphere, written $g_i=\cos\alpha+\sin\alpha\,u_i$ with unit imaginary directions $u_i$. The cyclic joins are right, so $u_i\cdot u_{i+1}=0$. The Hopf axis $\mathbf k$ is fixed in left coordinates. Let $H=\max_i|u_i\cdot\mathbf k|$, $s=\sin(\pi/14)$, $a=\sqrt{s/(1+s)}$ and $\phi=\arcsin\sqrt{s}$. Projective closure allows $g_0\cdots g_6=\pm1$. The sharp bound is $H\ge a$. Equality at a projective return occurs at exactly these angles.
+
+| Common angle $\alpha$ | Lift of the return |
+| --- | --- |
+| $\arccos(\sqrt{2}\,s)-\phi$ | $-1$ |
+| $2\phi$ | $+1$ |
+| $\arccos(-\sqrt{2}\,s)-\phi$ | $+1$ |
+
+Project the direction lines to $\mathbf k^\perp$ and let $\varepsilon_i\in[-\pi/2,\pi/2]$ be their deviations from consecutive right angles, taken modulo $\pi$. Their sum lies in $\pi/2+\pi\mathbb Z$. When $H<1$, the right-join equation gives $|\sin\varepsilon_i|\le H^2/(1-H^2)$, so $H\ge a$. At equality the deviations are all $\pi/14$ or all $-\pi/14$, and every axial magnitude is $a$. Orient the lines towards positive axial component. Their oriented planar angles advance by $4\pi/7$ throughout, or by $-4\pi/7$ throughout.
+
+Set $h=\cos(2\pi/7)+\mathbf k\sin(2\pi/7)$ and $u=(\mathbf i+\sqrt{s}\,\mathbf k)/\sqrt{1+s}$. A common axial rotation puts the first positively oriented line at $u$. The successive signed directions are $u_i=e_i h^i u h^{-i}$, where $e_i\in\{-1,1\}$. Conjugation by $\mathbf j$ sends $h$ to $h^{-1}$ and $u$ to $-u$, covering the opposite planar advance. The unit product is scalar precisely when the product of $(1+e_i\tan\alpha\,u)h$ is scalar, since $h^7=1$.
+
+To test mixed signs, write $A=\cos(2\pi/7)$, $B=\sin(2\pi/7)$, $L=A^2/B^2=(1-s)/(1+s)$ and $y=(aB/A)\tan\alpha$. Put $I=(A/(B\sqrt{s}))\mathbf i$, $K=(B/A)\mathbf k$ and $J=IK$. The squares of these three imaginary basis elements are $-L/s,-1/s,-1/L$, respectively. Each factor divided by $A$ has coordinates
+
+$$
+(1-e_i y)+e_i y I+e_i y J+(1+e_i Ly)K .
+$$
+
+The cubic $8s^3-4s^2-4s+1$ has a simple root $3$ modulo $13$, inducing an embedding of $\mathbb Q(s)$ into $\mathbb Q_{13}$. For each of the 18 mixed words up to cyclic shift, the three imaginary polynomials divided by $y$ retain degree six under reduction and have gcd one in $\mathbb F_{13}[y]$. The replay multiplies the factors with $L=6$ and imaginary squares $11,4,2$. Making one of the three polynomials monic with a unit leading coefficient makes any monic common divisor integral over $\mathbb Z_{13}$. Reduction would preserve its degree, proving that no positive $y$ gives a scalar mixed product.
+
+For a constant sign $e$ the product is the seventh power of a unit quaternion of angle $\beta$, where $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$. Scalarity requires $\beta$ to be an integer multiple of $\pi/7$. For $e=+1$ the possible interior cosines on the acute interval are $s,-s$. For $e=-1$ the only eligible cosine is $\cos(2\pi/7)$, reached at the positive angle $2\phi$. This gives the three angles and return signs in the table.
+
+### A margin at small conditional RH angles
+
+Put $E=43\pi/588$. If $\tan\alpha\le1/256$, an exact projective return requires $H^2>\sin E/(1+\sin E)$. Otherwise all deviations would satisfy $|\varepsilon_i|\le E$. Orient their sum to $+\pi/2$. Each deviation is then at least $\pi/2-6E=(36/42)(\pi/14)$. The right-join products, together with the decrease of $\sin x/x$, give $|u_i\cdot\mathbf k|\ge(36/43)H$. Since seven signs have a majority of at least four, $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$. But the imaginary part of $\prod_i(1+\tan\alpha\,u_i)$ vanishes at a projective return. Its higher terms bound $\|\sum_i u_i\|$ by $21/256+99/256^2<5/43$, a contradiction.
+
+Using the classical RH input [@thm-ou-ch03-imported-rh], a nontrivial zero $\rho=1/2+i\gamma$ with $\gamma>0$ has Cayley phase $\alpha=\arg(1-1/\rho)$ with $\tan(\alpha/2)=1/(2\gamma)$. Every $\gamma\ge257$ satisfies the small-angle bound. This supplies an axial requirement beyond the overlap clock $-\log\cos\alpha$ for exact odd transport at that height. [Taiji Clifford–Hopf geometry and registered bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+### Recovering the angle near the minimum vertical component
+
+Let $\mathcal A$ be the three angles in the table. For a sequence of equal acute legs with exact cyclic right joins, put $d=H^2-a^2$. If $d\le1/128$, then for some absolute constant $C$,
+
+$$
+\operatorname{dist}(\alpha,\mathcal A)\le C\left(d+\frac{\|\operatorname{Im}(g_0\cdots g_6)\|}{\alpha}\right).
+$$
+
+Write $e_0=\pi/14$. On $0\le x\le1/4$ the derivative of $\arcsin(x/(1-x))$ is below two. The projected deviations therefore have magnitude at most $e_0+2d$. Orient their sum to $\pi/2$. Each deviation is then in $[e_0-12d,e_0+2d]$. The right-join products give $|u_i\cdot\mathbf k|/H\ge(e_0-12d)/(e_0+2d)$. Hence the axial magnitudes differ from $a$ by at most $35d$. After choosing the positive axial orientations, the azimuth error from the regular progression is at most $72d$ over six increments. The planar radius $\sqrt{1-z^2}$ is 1-Lipschitz on $0\le z\le1/2$. This places each direction within $150d$ of a direction in the equality normal form with the same sign.
+
+For each word in that normal form, the imaginary norm of its product is at least $k\alpha\operatorname{dist}(\alpha,\mathcal A)$ for a common $k>0$. The mixed words have no interior zeros and have a nonzero leading imaginary coefficient at the right endpoint. The constant words have the simple interior zeros given by the seventh-power formula, and nonzero imaginary norms at $\pi/2$. At zero angle the first variation has axial magnitude at least $a$, since the sign sum of seven terms is odd. Compactness gives a positive common $k$. The differences of the unit products telescope to at most $1050d\sin\alpha\le1050d\alpha$, which gives the stated estimate.

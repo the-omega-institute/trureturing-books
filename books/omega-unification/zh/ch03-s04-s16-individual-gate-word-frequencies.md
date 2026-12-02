@@ -211,7 +211,26 @@ $$
 
 对所固定坐标的任意相位 $x$，条件概率均为 $P_d+k_dw_d(x)$，其中 $w_d$ 是上文定义的余弦符号积。此符号积为偶函数，由正弦恒等式得 $w_d(x+1/2)=-w_d(x)$ 几乎处处成立。在前半圈的 $2^d$ 个等长区间内部，符号逐段交替。对正奇数 $n$ 积分得到 $\widehat w_d(n)=2\tan(\pi n/2^{d+1})/(\pi n)$，所有偶数频率的系数均为零。令 $m=2^d$。在每个长度为 $2m$ 的区块内，将奇数偏移 $0<n<m$ 与 $2m-n$ 配对，两项正切的绝对值相等、符号相反，正项得到严格较大的权重。因此每个素数的内层和为正。
 
-$K_H$ 的 Fourier 乘子是 $(1-|n|/H)_+$。书中六素数 Landau 频率窗内，每个保留模式的误差是 $O(T^{-3/4}\log T)$，模式数少于 $(2H)^6$。只有单轴频率 $\pm n e_p$ 给出素数幂。奇数深度的事件在每个此类频率上的系数都为零。对于偶数深度，由 $|\widehat w_d(n)|\le1$ 和 $\sum n p^{-n/2}<\infty$，有限加权和与式中无穷级数的差在乘以 $k_d T/N(T)$ 之前为 $O(1/H)$。偏移概率界来自 $K_H(x)\ll1/(H\|x\|^2)$。要在偏移恰为零的锐符号事件上确定首次修正，还需更细的边界估计。[六素数 Landau 频率窗](ch03-s04-poisson-preparations-and-clock-readouts.md) · [收窄偏移下的奇偶律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300103430)
+$K_H$ 的 Fourier 乘子是 $(1-|n|/H)_+$。书中六素数 Landau 频率窗内，每个保留模式的误差是 $O(T^{-3/4}\log T)$，模式数少于 $(2H)^6$。只有单轴频率 $\pm n e_p$ 给出素数幂。奇数深度的事件在每个此类频率上的系数都为零。对于偶数深度，由 $|\widehat w_d(n)|\le1$ 和 $\sum n p^{-n/2}<\infty$，有限加权和与式中无穷级数的差在乘以 $k_d T/N(T)$ 之前为 $O(1/H)$。偏移概率界来自 $K_H(x)\ll1/(H\|x\|^2)$。要在偏移恰为零的锐符号事件上确定首次修正，还需更细的边界估计。[六素数 Landau 频率窗](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-poisson-ordinate-gate-sampling) · [收窄偏移下的奇偶律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300103430)
+
+### 从三个正交端点读出原生标架 {#ou-native-frame-orthogonal-triples}
+
+`MODEL` 从未知原生射线 $x$ 出发，连续两次作用同一个深度 $d$ 双侧门字。观测事件为起始射线与随后两次到达的射线两两正交。令 $O$ 为 $a\mapsto x^{-1}ax$ 在三个虚坐标轴上的带符号置换矩阵，$P=(1-(-1/2)^d)^2/6$。`ARGUED` 在乘积 Haar 律下，同时固定左轴相位 $v_i$ 和右轴相位 $w_j$，此事件的条件概率恰为
+
+$$
+ P-\boldsymbol1_{d\ {\rm odd}}\,2^{-2d-1}O_{ji} W_d(v_i)W_d(w_j),\qquad
+ W_d(v)=\prod_{a=0}^{d-1}\operatorname{sgn}_+\!\bigl(\cos(2\pi 2^av)\bigr).
+$$
+
+这里 $t\ge0$ 时 $\operatorname{sgn}_+(t)=1$，$t<0$ 时取 $-1$。`ARGUED` 门字左右两侧累乘所得的旋子都须对应三阶转动。把它们的正实部四元数代表写为 $(1+\ell)/2,(1+m)/2$，其中 $\ell,m\in\{\pm1\}^3$ 为虚部的坐标符号。正交要求 $m$ 与 $O\ell$ 恰有两个符号相反。三个可行 $m$ 的和为 $-O\ell$。将单侧旋转表示的条件傅里叶反演代入即得上式。对任一受控相位积分都消去全部修正。对原来的六个素数时钟，取 $H=\lfloor\log T/(2\log 30030)\rfloor$，从带宽为 $H$ 的 Fejér 核独立抽取六个偏移，并在门字及其重复中固定。对 $0<\gamma\le T$ 内的零点按解析重数等权取样。冻结的黎曼猜想定理给出 $\rho=1/2+i\gamma$，故下文的各项 Landau 估计对 $x>1$ 可代入 $x^\rho/\sqrt x=e^{i\gamma\log x}$。本事件的所有非常数纯轴系数均为零，每个保留的混合模式的归一化 Landau 余项为 $O(T^{-3/4}\log(3T))$。对少于 $(2H)^6$ 个模式求和，在充分大的 $T$ 下得到对所有 $d\ge1$ 一致的概率估计 $P+O(T^{-3/4}\log^7(3T))$。[六素数 Landau 频窗](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-poisson-ordinate-gate-sampling) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [双轴条件律和证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300661206)
+
+`MODEL` 为了辨认标架，令三个左相位同取 $\gamma\log 2/(2\pi)$，三个右相位同取 $\gamma\log14/(2\pi)$。相位偏移的联合密度取 $1+\sum_{ji}L_{ji}\cos(2\pi(v_i-w_j))$，其中 $21L$ 的三行依次为 $(2,1,0)$、$(6,1,0)$、$(10,1,0)$。各坐标的边缘均匀，联合密度非负。抽出的偏移在整个门字及其重复中固定。`ARGUED` 奇数深度下，对偏移与零点样本取均值得到事件概率 $P-B_d C_7\sum L_{ji}O_{ji}$，其中 $B_d=2^{-2d-1}[(2/\pi)\tan(\pi/2^{d+1})]^2$、$C_7=\langle\cos(\gamma\log7)\rangle$。它取自条件律的双轴混合一阶傅里叶系数。偶数深度给出共同值 $P$。对于充分大的锐高度截断 $T$，由临界线输入与 Landau 估计，按解析重数有 $C_7=-T\log7/(2\pi\sqrt7 N(T))+O(\log^2(3T)/N(T))$。
+
+`ARGUED` $O$ 的三种循环支撑分别给出 $(\pm2\pm1)/21$、$(\pm6\pm1)/21$ 和 $(\pm10\pm1)/21$。在奇数深度且 $C_7\ne0$ 时，这套指定制备下的一个概率值就能区分十二个原生标架。在相同载频和密度形式的所有非负配对权重中，乘以 $B_d|C_7|$ 前的间距 $2/21$ 已达最优。非负权重的总和至多为一。把三个支撑上的权重和排为 $R_1\le R_2\le R_3$，则 $[-R_j,R_j]$ 至少含 $4j$ 个读数。间距 $\delta$ 必须满足 $2R_j\ge(4j-1)\delta$，故 $\delta\le2/21$。`CERT` 对前 128 个正零点取深度一，两个相邻概率之差严格介于 $0.00124359478767$ 和 $0.00124359478769$ 之间。经验概率误差小于该间距的一半即可辨认标架。样本和联合偏移都属于此处的测量模型。[精确间距和区间计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300715783)
+
+`MODEL` 使用原来的六个不同素数时钟，有限样本也能区分这些标架。左素数取 $p=(2,3,5)$，右素数取 $q=(7,11,13)$，偏移用弧度计。由联合密度 $1+\tfrac19\sum_{ij}\cos(v_i-w_j-a_i+b_j)$ 抽取一次偏移，其中 $a=(0,18,57)\pi/32$、$b=(14,43,13)\pi/32$。在整个门字及其重复中固定这些偏移。该密度非负，每个坐标的边缘均匀。`ARGUED` 由同一双轴积分，奇数深度下三条到达射线两两正交的概率为 $P-(B_d/9)\sum_{ji}O_{ji}\langle\cos(\gamma\log(p_i/q_j)+a_i-b_j)\rangle$。`CERT` 对前 128 个正零点纵标和深度一，66 对标架中最小的概率间距介于 $0.00002607263879844439$ 与 $0.00002607263879844440$ 之间。`ARGUED` 取固定的非整数比 $x=q_j/p_i>1$，经典定频 Landau 公式给出 $\sum_{0<\gamma\le T}x^\rho=O_x(\log T)$。在临界线前提下，除以 $\sqrt{x}N(T)$ 后取共轭，再取相位平移后的实部。由 $N(T)\sim T\log T/(2\pi)$，对计入重数的完整累计样本，各混合系数均为 $O_{p_i,q_j}(1/T)$。有限分辨能力使用指定的相关偏移与实际零点样本。 [定频 Landau 公式 (1.1)](https://arxiv.org/abs/math/0405459) · [相对相位与标架辨识](appendix-a-native-frame-return-tests.md#frame-ou-native-character-visibility) · [二元试验次数](#ou-native-frame-binary-trial-count) · [有限事件概率与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
+
+`MODEL` 在同一个共载频事件中允许配对权带符号。按输入轴为行取 $A=4M/69$，$M$ 的三行为 $(-10,-3,1),(0,0,0),(-4,4,-1)$。令 $u_i=e^{2\pi i v_i}$、$z_j=e^{2\pi i w_j}$。密度 $1+\operatorname{Re}(u^*Az)$ 的各坐标边缘均匀。奇数深度的事件概率为 $P-B_d C_7\sum_{ij}A_{ij}O_{ji}$，偶数深度为 $P$。`ARGUED` 该密度处处非负，等价于 $\max_{z\in\mathbb T^3}\|Az\|_1\le1$。对 $M$，最大值化为 $\sqrt{116+80x}+\sqrt{25-24x}+\sqrt{2-2x}$ 在 $[-1,1]$ 上的最大值，其中 $x$ 为两个非零行所对应相位之差的余弦。以 $q=150/13,9/2,5/4$ 取三个切线上界 $\sqrt t\le(t/q+q)/2$，$x$ 的一次项消去，常数和为 $403619/23400<69/4$。十二个 Hurwitz 标架的整数读数恰为从 $-11$ 到 $11$ 的全体奇数，严格 OmegaMath 代表元也给出同一张表。最小归一化间距为 $8/69$，是非负权重最优值的 $28/23$ 倍。`CERT` 对前 128 个正零点取深度一，实际事件概率间距介于 $0.0015139414806$ 与 $0.0015139414807$ 之间。`ARGUED` 对任意允许的带符号矩阵，十二个中心化读数的平方和为 $4\|A\|_F^2\le4$，间距 $\delta$ 则要求平方和至少为 $143\delta^2$。最优归一化间距落在 $[8/69,2/\sqrt{143}]$ 内。`OPEN` 其精确值仍待确定。 [带符号密度证书与严格有限表](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301825082)
 
 ### 用一个素数区分两个起始标架 {#ou-six-prime-rational-seed-parity}
 
@@ -794,7 +813,7 @@ $$
 
 ### 识别原生标架需要多少次二值报告？ {#ou-native-frame-binary-trial-count}
 
-`MODEL` 在十二个 Hurwitz 射线标架中固定一个未知标架。每次独立试验都从按重数排列的前 128 个正虚部黎曼零点中均匀抽一个，按六素数 $(2,3,5;7,11,13)$ 制备的相关偏移律重新抽取偏移量。在这次试验中连续两次使用同一个深度为一的门字。初始射线与随后两条射线两两正交时记一，否则记零。解码者只看到这些比特。[偏移分布与十二个事件概率](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970)
+`MODEL` 在十二个 Hurwitz 射线标架中固定一个未知标架。每次独立试验都从按重数排列的前 128 个正虚部黎曼零点中均匀抽一个，按六素数 $(2,3,5;7,11,13)$ 制备的相关偏移律重新抽取偏移量。在这次试验中连续两次使用同一个深度为一的门字。初始射线与随后两条射线两两正交时记一，否则记零。解码者只看到这些比特。[偏移分布与十二个事件概率](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301666970) [六素数正交事件的标定](#ou-native-frame-orthogonal-triples)
 
 `CERT` 要让随机化解码规则对**每个**标架的识别成功率均达到 $19/20$，最小的固定试验次数是 **4,582,255,515**。将事件概率从小到大记为 $p_1<\cdots<p_{12}$。标架为 $i$ 时，报告一的次数 $S$ 服从参数为 $(n,p_i)$ 的二项分布。给定 $S$ 后，比特的出现顺序在各标架下服从相同的分布。
 
@@ -911,7 +930,7 @@ $$
 
 ### 只读半圆怎样区分十二个标架 {#ou-one-sensor-half-circle}
 
-一次测得的相位差落在圆的哪一半？在六素数实验的极限分布下，一个可切换设置的相位传感器只需作这项判断，就能让十二个标架的报告概率达到最大的最小间距。发送端还读取原生比特 $Y$，接收端只得到两种判断是否一致的比特。
+一次测得的相位差落在圆的哪一半？在六素数实验的极限分布下，一个可切换设置的相位传感器只需作这项判断，就能让十二个标架的报告概率达到最大的最小间距。发送端还读取原生比特 $Y$，接收端只得到两种判断是否一致的比特。 [六素数正交事件的标定](#ou-native-frame-orthogonal-triples)
 
 `MODEL` 一次试验把同一个深度为一的原生双侧门连续作用两次。起始 Hurwitz 射线和随后得到的两条射线两两正交时，$Y=1$，否则 $Y=0$。六个输入时钟以 $(p_0,p_1,p_2)=(2,3,5)$ 和 $(q_0,q_1,q_2)=(7,11,13)$ 为载波。在高度 $\gamma$ 处，传感器读取的字符以门偏移加入前的原始相位 $\theta_i=\gamma\log p_i$、$\theta_{3+j}=\gamma\log q_j$ 为输入，角度均按模 $2\pi$ 计。每次试验重新抽取偏移 $(v,w)$，两次门作用共用这一组偏移。相对于归一化 Haar 测度，其联合密度为 $1+\frac19\sum_{i,j}\cos(v_i-w_j-a_i+b_j)$，其中 $a=(0,18,57)\pi/32$、$b=(14,43,13)\pi/32$。
 
