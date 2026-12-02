@@ -14,6 +14,31 @@ The dot product of the joining physical velocities, each divided by $t$, is anal
 
 In a common waist chart both Christoffel symbol arrays vanish at the base and are $O(t)$ on the short legs. The normal and physical geodesics with fixed endpoints have coordinate speeds $O(t)$ on a unit parameter interval. Thus their coordinate difference and its first derivative are $O(t^3)$, from integrating the $O(t^3)$ second derivatives. The physical right condition for the old pair has error $O(t^2)$ after scaling velocities by $1/t$. Transversality shifts the joining normal by $O(t^3)$. The mounting angle shifts by $O(t^2)$, since the normalized length difference changes by this order. The resulting short closed routes, each closed along its own common endpoint chord, admit a comparison homotopy of swept area $O(t^4)$. Parallel identification along the basepoint track and the curvature variation formula then give an $O(t^4)$ difference of their signed lifts. Therefore the relative signed lift still has distance of order $t^2$ from the central signs. Each closed lift $q=1+O(t^2)$ has normalized rotation trace $1-(4/3)|\Im q|^2$, so the trace gap retains its leading term $(ABC(A+B+C)/6)t^4$ with an $O(t^6)$ error.
 
+### First arrival for one inverse gate and two forward gates {#ou-native-inverse-two-step-arrival}
+
+`MODEL` Use a native bilateral letter of Quantum Geometry §38.18, $G(q)=u_aq\bar u_b$, and realize each edge by the minor round arc of the unit quaternion sphere. Use light speed one in the static-product clock. Both factors have real part $1/2$, so $u_a^3=u_b^3=-1$ and $G^3=I$. One inverse and two forward gates therefore have a common signed endpoint. Independent conjugation reduces the factors to $e^{i\pi/3}$. The action then fixes the real $1,i$ plane and rotates the $j,k$ plane by $2\pi/3$.
+
+`ARGUED` If the squared mass in the fixed plane is $z$, each of the three pairwise overlaps in $(q,Gq,G^2q)$ is $c=(3z-1)/2$. For a nonfixed input the two routes have positive lengths $\ell$ and $2\ell$, with $\ell=\arccos c$. At $z=1/3$ all three states are orthogonal. At a common constant moving speed both coordinate and proper times double along the longer route. At an acute overlap $0<c<1$, the endpoint log clock agrees and the sum of the individual edge log clocks doubles.
+
+Allow separate schedules with speed in $[0,V]$, $0<V<1$, including waiting at the start, and fix the common first arrival time $T$. A route of length $L$ is feasible for $T\ge L/V$. Its exact range of terminal proper times is
+$$
+\left[T-d_V L,\sqrt{T^2-L^2}\right],\qquad
+d_V=\frac{1-\sqrt{1-V^2}}{V}.
+$$
+Jensen's inequality for $\sqrt{1-v^2}$ gives the upper endpoint at constant speed. Its chord on $[0,V]$ gives the lower endpoint by waiting at the start, then traveling at $V$. Interpolating the speed functions preserves total length and the cap, and they stay positive on a final interval. The proper time therefore covers the whole displayed range with first arrival at $T$.
+
+The two ranges meet precisely when $T-d_V\ell\le\sqrt{T^2-4\ell^2}$, giving the sharp common coordinate and proper arrival threshold
+$$
+T\ge\frac{4+d_V^2}{2d_V}\ell .
+$$
+The right-hand side exceeds $2\ell/V$ and tends to $5\ell/2$ as $V$ increases to one. To attain equality of the clocks, move along the longer route at $2\ell/T$. On the short route put $b=(T-\sqrt{T^2-4\ell^2})/\ell$ and $v=2b/(1+b^2)$. Wait at the start for $T-\ell/v$, then travel at $v$. The threshold ensures $0<b\le d_V$ and $v\le V$. Since $b\ge2\ell/T$ and $v\ge b$, this wait is nonnegative. Both first arrivals occur at $T$ and both proper times equal $\sqrt{T^2-4\ell^2}$. In an induced-body experiment the same timing calculation uses the two lengths in the induced spatial metric.
+
+`CERT` For the seed $q=1$ the overlap is $1-h/2$, where $h$ is the number of differing address signs. The replay checks all native letters, several rational preparations and the algebraic threshold.
+
+~~~sh
+python3 books/omega-unification/replay/native-inverse-two-step-clock-certificate.py
+~~~
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

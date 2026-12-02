@@ -1,10 +1,10 @@
-"""Certify the fixed-start midpoint phase variance at strong modulation.
+"""Certify fixed-start midpoint phase variance and exact slope return counts.
 
 Run with Python 3. The two reported intervals are in units of (log 2)^2.
 The root cells, child intersections and return graph use exact cubic arithmetic.
 """
 
-from collections import Counter, deque
+from collections import Counter, defaultdict, deque
 from functools import lru_cache
 from itertools import accumulate
 from typing import NamedTuple
@@ -201,6 +201,34 @@ def variance(rows, rewards):
     return Interval(history.lo - tail, history.hi + tail)
 
 
+def slope_return_counts(outgoing):
+    """Count interior joint returns with prescribed total digit reward."""
+    scores = {
+        "A": {2: 0, 4: 0, 8: 0, 10: 0, 3: 1, 5: 1, 7: 1, 9: 1},
+        "B": {2: 0, 4: 0, 6: 0, 8: 0, 3: 1, 5: 1, 7: 1},
+        "C": {2: 0, 4: 0, 3: 1},
+    }
+    weighted = {}
+    for state, edges in outgoing.items():
+        left, right, _ = state
+        weighted[state] = [
+            (child, 2 * scores[right][j] - scores[left][i])
+            for child, i, j in edges if i in scores[left] and j in scores[right]
+        ]
+
+    start = ("A", "B", (-5, 0, 1))
+    counts = {start: Counter({0: 1})}
+    for _ in range(128):
+        following = defaultdict(Counter)
+        for state, totals in counts.items():
+            for child, reward in weighted[state]:
+                target = following[child]
+                for score, number in totals.items():
+                    target[score + reward] += number
+        counts = following
+    return counts[start][-16], counts[start][104]
+
+
 def certify():
     def polynomial(n):
         return n**3 - n**2 * DEN - n * DEN**2 - DEN**3
@@ -231,6 +259,13 @@ def certify():
         bounds = (result.lo * 10**6 // UNIT, -(-result.hi * 10**6 // UNIT))
         assert bounds == expected
         print(f"{label} normalized variance in [{bounds[0]}, {bounds[1]}] / 1000000")
+
+
+    low, high = slope_return_counts(outgoing)
+    assert low > 7 * 10**58 and high > 3 * 10**61
+    assert BETA_HI**4 * 100 < 1145 * DEN**4
+    assert (7 * 10**58)**500 * 100**(128 * 217) > 1145**(128 * 217)
+    print(f"128-step returns with scores -16 and 104: {low}, {high}")
 
 
 if __name__ == "__main__":

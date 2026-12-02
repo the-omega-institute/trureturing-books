@@ -356,6 +356,7 @@
       - [O.2.7.1 Scalar evaluation of the typical midpoint entropy coefficient](ch39-s05-s08-s07-s01-midpoint-coefficient.md)
       - [O.2.7.2 Gaussian fluctuations of half-filled midpoint entropy](ch39-s05-s08-s07-s02-midpoint-clt.md)
       - [O.2.7.3 Midpoint entropy near the homogeneous chain](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
+      - [O.2.7.4 Midpoint entropy density at vanishing Rényi order](ch39-s05-s08-s07-s04-vanishing-renyi-entropy.md)
     - [O.2.8 Maximal cut entropy of half-filled open chains](ch39-s05-s08-s08-maximal-cut-entropy.md)
     - [O.2.9 Counting exponents for one-sided deviations of midpoint entropy](ch39-s05-s08-s09-midpoint-tail-exponents.md)
 - [Appendix P Static Ontological QRAM Routing, Physical Record Profiles, and Signed Fourier Proofs](appendix-p.md)
