@@ -802,6 +802,18 @@ $$
 
 General positive spectra exhibit a concrete instability. Take $q=1/3$. In one preparation use the frequencies $3^j$ with even indices among $j=0,\ldots,2m-1$, and in the other use the odd indices. Give the $m$ frequencies equal weights in each preparation and sample either sign equally. The difference of means is $\Delta M(t)=m^{-1}\sum_j(-1)^j\cos(3^jt)$. At $t=\pi/4$ the cosines alternate between $\sqrt2/2$ and $-\sqrt2/2$, giving $\Delta M(\pi/4)=\sqrt2$. In the mixed reading the interior frequencies cancel, leaving $\Delta D(t)=[\cos(t/3)-\cos(3^{2m-1}t)]/(2m)$, bounded by $1/m$ on the entire axis. Thus over unrestricted finite even spectra, positivity alone supplies no frequency-independent stability modulus for this inverse. For the book's specified RH spectrum its origin expansion supplies additional information about $\omega$.
 
+<a id="mirror-midpoint-rotated-grid-mode-error"></a>
+
+**How closely does a finite grid with a fresh random orientation reproduce the continuous midpoint circle?** `MODEL` For the [midpoint zero clock](#mirror-midpoint-rh-parity-clock), use $N\ge3$ angles $\delta+2\pi j/N$, $0\le j<N$, in each trial. Draw the offset $\delta$ uniformly on $[0,2\pi/N)$ and independently of the trial frequency $\gamma$. Prepare and measure coherently on the selected grid with the discrete Fourier readout. Use the polarization reading to remove the shifts from winding and the direction marker. Let $b_k(\gamma)$ be the Fourier coefficients of the continuous phase $e^{\mathrm i a\gamma\cos\theta}$.
+
+`ARGUED` At fixed $\gamma,\delta$ the probability of residue $r$ is $\big|\sum_j b_{r+jN}(\gamma)e^{\mathrm i(r+jN)\delta}\big|^2$, summed over integer $j$. This follows from orthogonality of exponentials on the finite grid. At fixed $\gamma$ the series converges absolutely. Averaging over $\delta$ removes every cross term between distinct $j$. Averaging the resulting nonnegative terms over frequency gives
+
+$$
+Q_r=\sum_{j\in\mathbb Z}p_{r+jN},\qquad p_k=\mathbb E|b_k(\gamma)|^2.
+$$
+
+For $N=2B+1$ report each residue as its representative in $[-B,B]$. Inside the window the reported mass at each point is at least $p_r$, and outside the window it is zero. Its total variation distance from the full mode law is therefore exactly $\sum_{|k|>B}p_k$. By the [full paired-spectrum window tail](#mirror-rh-midpoint-mode-tail), at fixed $0<2a<\log2$ this is asymptotic to $2a\log B/(\pi^2 ZB)$. This distance compares the distributions of the two measurements. Keeping the same grid orientation across trials retains coherent cross terms.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
