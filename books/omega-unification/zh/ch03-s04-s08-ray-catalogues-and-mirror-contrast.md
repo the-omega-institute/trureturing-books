@@ -858,70 +858,17 @@ $$
 
 - <a id="mirror-arc-shared-zero-clock-clustered-cuts"></a> [若整拍共用同一个零点，观察者的记录会分散到同样多的行程上吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-shared-zero-clock-clustered-cuts)
 
-<a id="mirror-arc-orthogonal-octant-clock-matching"></a>
+- <a id="mirror-arc-orthogonal-octant-clock-matching"></a> [在 $S^3$ 上，直接走一个正交弧段与经另一个方向走两个正交弧段，何时能在同一终点对时？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-octant-clock-matching)
 
-**在 $S^3$ 上，直接走一个正交弧段与经另一个方向走两个正交弧段，何时能在同一终点对时？** `MODEL` 取超静态时空 $ds^2=-dt^2+R^2d\Omega_3^2$，光速为一。在单位旋子坐标中令 $p=1,\ q=i,\ m=j$。比较直达 $p\to q$ 与绕行 $p\to m\to q$，各腿均沿短大圆弧。每一腿连接内积为零的两点，长 $L=\pi R/2$；绕行在 $m$ 处的两切向也正交。这里的端点互相正交。两钟从同一事件出发，在坐标时间 $T$ 时抵达 $q$。允许原地等待和理想瞬时变速，沿导轨单向行进，速限为 $0<w\le1$。
+- <a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a> [对同钟面的正交弧，能否给出一种两路完全相同的输运，又给出另一个可分辨方位的相位读数？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-projected-maurer-cartan-phase)
 
-`ARGUED` 令 $f(v)=v/(1+\sqrt{1-v^2})$，取 $f(0)=0$。在弧长 $\ell$ 上只要 $T\ge\ell/w$，最大固有时为 $T\sqrt{1-(\ell/T)^2}$，由凹性在匀速时取到。钟损为 $\int f(v)\,ds$，所以最小固有时为 $T-\ell f(w)$，由以速限走完全程、其余时间等待取到。在平均速率与速限之间连续改变巡航速率，用等待补足 $T$，可以取到中间各值。因此在绕行可行的条件 $T\ge2L/w$ 下，两路能对时当且仅当
-$$
-2 f(2L/T)\le f(w).
-$$
-这是直达钟的最大损失至少等于绕行钟的最小损失。允许光速段、取 $w=1$ 时，阈值是 $T\ge5L/2$，等号需要直达路线包含一段零固有时的光速运动。
+- <a id="mirror-arc-orthogonal-four-native-detour-azimuths"></a> [两步正交绕行若都能与直达路对时，终点的指针能看出中途到底有多少种方向吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-four-native-detour-azimuths)
 
-纯类时例子可取 $T=10L/3,\ w=12/13$。绕行全程用 $3/5$，直达先等 $9L/4$，再用 $12/13$ 走完，两钟读数都为 $8L/3$。若另按空间圆度规平行输运一个初始指向 $i$ 的单位矢量，则直达后指向 $-1$，经 $j$ 后指向 $-j$。两终端指针的欧氏距离为 $\sqrt2$，初始指向 $k$ 的指针则在两路均保持 $k$。这样就能在相同起讫事件和相同固有时下，逐一指定能区分路线的观测方向。
+- <a id="mirror-arc-orthogonal-two-entangled-detour-probes"></a> [把固定极化的指针换成两枚能联合制备的自旋，同一个中点方向能留下多强的终点差异？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-two-entangled-detour-probes)
 
-<a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
+- <a id="mirror-arc-octant-spin-connection-strength"></a> [对同一组正交弧段，若能改变指针服从的联络，闭路回指会怎样变化？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-octant-spin-connection-strength)
 
-**对[同钟面的正交弧](#mirror-arc-orthogonal-octant-clock-matching)，能否给出一种两路完全相同的输运，又给出另一个可分辨方位的相位读数？** `MODEL` 在 $S^3=SU(2)$ 上固定左不变标架，写 $\omega=x^{-1}dx$。矩阵指针按 $dU=-\omega U$ 输运；另一个可标定的标量相位探针只积分选定方向 $a$ 的实一形式 $\alpha_a=\langle a,\omega\rangle$。对所有从 $p=1$ 到 $q=i$ 的路线，第一种输运都是 $q^{-1}p=-i$，由直接微分 $x^{-1}p$ 可得。
-
-`ARGUED` 一条大圆弧 $x=x_0\exp(un)$ 有 $\omega=n\,du$。直达路的生成方向是 $i$，经 $m=j\cos\phi+k\sin\phi$ 绕行的两段生成方向是 $m$ 和 $-mi$，各段参数长均为 $\pi/2$。先走绕行再反走直达，分量积分组成的矢量为
-$$
-V=\oint\omega=\frac{\pi}{2}\bigl[-i+(\cos\phi-\sin\phi)j+(\sin\phi+\cos\phi)k\bigr].
-$$
-沿 $i$ 的积分恒为 $-\pi/2$。分别沿 $j,k$ 读取标量探针的相位 $e^{i\lambda V_j}$、$e^{i\lambda V_k}$，在 $0<\lambda<\sqrt2$ 时两个主辐角都能唯一解包。由 $\cos\phi=(V_j+V_k)/\pi$ 和 $\sin\phi=(V_k-V_j)/\pi$ 即可恢复中点方位。
-
-这里完整联络服从 $d\omega+\omega\wedge\omega=0$。对两个左不变向量场 $X,Y$，标量分量却有 $d\alpha_a(X,Y)=-\langle a,[X,Y]\rangle$，取括号在固定标架中的分量。选定标架并读取一种标量联络，是明确另加的测量操作。它与先完成矩阵输运再看终点指针，给出两种可分别检验的预言。
-
-<a id="mirror-arc-orthogonal-four-native-detour-azimuths"></a>
-
-**两步[正交绕行](#mirror-arc-orthogonal-octant-clock-matching)若都能与直达路对时，终点的指针能看出中途到底有多少种方向吗？** `MODEL` 固定 $p=1,q=i$，在与两者正交的圆中取 $m(\phi)=j\cos\phi+k\sin\phi$。二十四个带符号的赫维茨标签里，此圆上恰有 $\pm j,\pm k$。比较两种制备：均匀选这四个中点，或在整圆均匀选方位。每趟选定一次中点，沿同一绕行输运多枚自旋指针，输入的布洛赫矢量都为 $i$。在终点用直达输运的逆作标定，输出指向 $-m(\phi)$。在以 $i$ 为极轴的基底中，这是方位 $\phi+\pi$ 的赤道纯态。
-
-`ARGUED` $h$ 枚指针的联合密度矩阵中，比特串 $a,b$ 的矩阵元含相位 $e^{i(|a|-|b|)(\phi+\pi)}$，其中 $|a|$ 为一的个数。四个等分方位与连续圆平均在一至三阶傅里叶谐波上全都为零，所以 $h\le3$ 时，任何终点联合测量都给出相同分布。$h=4$ 时，两种平均态相减为
-$$
-\rho_{\rm native}-\rho_{\rm circle}
-=\frac{|0000\rangle\langle1111|+|1111\rangle\langle0000|}{16}.
-$$
-迹距离为 $1/16$，等先验的一次最优判别正确率为 $17/32$。在这两个比特串的对称和反对称叠加上作投影即可达到。若每枚指针各自重新抽方向，终点态是同一个单枚平均态的张量积，任意份数都给出相同统计。四枚的门槛对应同一方向驱动、同一初始极化的制备。
-
-<a id="mirror-arc-orthogonal-two-entangled-detour-probes"></a>
-
-**把[固定极化的指针](#mirror-arc-orthogonal-four-native-detour-azimuths)换成两枚能联合制备的自旋，同一个中点方向能留下多强的终点差异？** `MODEL` 保留直达路逆输运标定。绕行相对直达路的布洛赫输运为绕赤道轴的一次四分之一转，转轴方位 $\theta$ 比中点方位相差固定的四分之一周。取相应基底使四个原生轴的 $e^{4i\theta}=1$。自旋提升可选为
-$$
-U_\theta=\frac{I-i(e^{-i\theta}|0\rangle\langle1|+e^{i\theta}|1\rangle\langle0|)}{\sqrt2}.
-$$
-两枚指针并行经过同一未知中点的输运，可另携外部参照。每种转轴只施加它自己的酉共轭，整体符号不影响概率。
-
-`ARGUED` 对一枚指针的任意输入，共轭至多含第二谐波，四点与整圆平均始终相同。对两枚，只有正负第四谐波保留下两种平均的差。令 $A=|00\rangle\langle11|$，原生减整圆的输出通道差为 $\Delta(X)=(AXA+A^\dagger X A^\dagger)/4$，有参照时各因子在参照上作用为恒等。把输入密度矩阵按两枚指针分块，输出差的迹范数为 $\|X_{11,00}\|_1/2$。正性给出 $\|X_{11,00}\|_1\le\sqrt{p_{11}p_{00}}\le1/2$，其中 $p_{aa}=\operatorname{tr}X_{aa,aa}$。故可达最大迹距离为 $1/8$，等先验最优正确率为 $9/16$。用 $(|00\rangle+|11\rangle)/\sqrt2$ 制备两枚指针即可达到。这个门槛衡量允许选择输入及终点联合测量的两次并行输运。
-
-<a id="mirror-arc-octant-spin-connection-strength"></a>
-
-**对同一组[正交弧段](#mirror-arc-orthogonal-projected-maurer-cartan-phase)，若能改变指针服从的联络，闭路回指会怎样变化？** `MODEL` 写 $\omega=x^{-1}dx$，固定左不变标架，取自旋联络 $A_t=t\omega$，$t\in\mathbb R$ 为标定参数。其曲率为 $t(t-1)\omega\wedge\omega$。在切向量的伴随表示中，左不变场满足 $\nabla_XY=t[X,Y]$，故 $t=1/2$ 给出双不变圆度规的 Levi–Civita 联络。
-
-`ARGUED` 比较 $1\to i$ 和 $1\to j\to i$，用直达输运的逆标定绕行。三腿的正向生成元分别为 $i,j,k$，弧参数长都是 $\pi/2$。记 $c=\cos(\pi t/2),\ s=\sin(\pi t/2)$，则自旋闭路及半迹为
-$$
-W_t=(c+si)(c-sk)(c-sj),\qquad \tfrac12\operatorname{tr}W_t=c^3+s^3.
-$$
-将 $j$ 绕 $i$ 轴转动只会共轭这一闭路，故半迹与中点方位无关。在 $0\le t\le1$ 上，$t$ 和 $1-t$ 的半迹相同，唯一最小值 $1/\sqrt2$ 出现在 $t=1/2$，对应矢量指针转过 $\pi/2$。
-
-若只要求矢量回指，须有 $|c^3+s^3|=1$。由 $|c|^3+|s|^3\le1$ 且等号要求 $cs=0$，可知恰为整数 $t$。其中 $t\equiv0,1\pmod4$ 给出 $W_t=+1$，而 $t\equiv2,3\pmod4$ 给出 $W_t=-1$。例如 $t=4$ 时这整个旋转方位族的自旋闭路都回到 $+1$，但该联络的曲率非零。由一类回路推断整个几何，还取决于能检验哪些形状的回路。
-
-<a id="mirror-arc-orthogonal-repeated-turn-query-limit"></a>
-
-**若可以重复输运同一枚指针，并在两次输运间调整它，多久能分辨离散绕行方位？** `MODEL` 沿用[正交绕行的自旋算符](#mirror-arc-orthogonal-two-entangled-detour-probes)，令同一趟实验的全部输运共用 $\theta$。比较已对准参照的 $2r$ 个等分方位和整圆均匀分布，$r\ge1$；原生四方位对应 $r=2$。每次调用都是普通正向输运。可以带辅助系统、作中途测量，并根据已有记录选取与未知角无关的控制。
-
-`ARGUED` 将中途测量保留在辅助寄存器中，末端再读。经过 $k$ 次后振幅的方位傅里叶次数至多为 $k$，输出密度矩阵至多为 $2k$。当 $k<r$ 时，两种方位平均对这些谐波全都相同。在 $k=r$ 时，分辨信息只来自正负 $2r$ 阶，分别由振幅中全取升算符或全取降算符的极端历史配对产生。把这两条历史各自的公共系数 $(-i)^r2^{-r/2}$ 提出，剩余向量记为 $u_+,u_-$。它们的模方分别至多为第一次输入处两种相反极化的概率，因为后续算符与控制均不增加范数。于是输出差为 $2^{-r}(|u_+\rangle\langle u_-|+|u_-\rangle\langle u_+|)$，迹距离至多为 $2^{-r-1}$。
-
-以 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 开始，相邻两次输运之间翻转比特。这样两条极端历史的模都为 $1/\sqrt2$，末端正交，达到上界。等先验最佳正确率是 $1/2+2^{-r-2}$。对四个赫维茨中点，两次输运加一次中途翻转就有 $9/16$ 的正确率，可与两枚并行指针的结果直接比较。
+- <a id="mirror-arc-orthogonal-repeated-turn-query-limit"></a> [若可以重复输运同一枚指针，并在两次输运间调整它，多久能分辨离散绕行方位？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-repeated-turn-query-limit)
 
 <a id="mirror-arc-all-hurwitz-holonomy-alias-classes"></a>
 
