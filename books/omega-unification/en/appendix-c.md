@@ -173,7 +173,7 @@ Put $G=m-2\eta>0$ and $D=M+\eta$. A unit projection direction $\phi$ gives the p
 $$
 K_Q=\max_{-1\le x\le1}\sqrt{1-x^2}\,R_Q'(x).
 $$
-The absolute angular derivative for any direction is at most $K_Q$. The admissible pair $\eta,m-\eta$ for the direct and positive folded routes therefore gives $\Delta_Q\le K_QG$. At an $x$ attaining the maximum, choose $\phi=\arccos x$. Then $F_{\phi,Q}'(0)=K_Q$ and $F_{\phi,Q}''(0)=0$. With sufficiently small $D$, this direction gives a strictly increasing score throughout the registered angle interval. The uniform Landau estimate gives $0le K_Q-Delta_Q/Gle C'(m^2-mta+ta^2)$, including the infinite cutoff. [Uniform Landau remainder for the folded-route phase margin](appendix-c-band-stability-and-flux.md#ou-appc-uniform-landau-fold-margin)
+The absolute angular derivative for any direction is at most $K_Q$. The admissible pair $\eta,m-\eta$ for the direct and positive folded routes therefore gives $\Delta_Q\le K_QG$. At an $x$ attaining the maximum, choose $\phi=\arccos x$. Then $F_{\phi,Q}'(0)=K_Q$ and $F_{\phi,Q}''(0)=0$. With sufficiently small $D$, this direction gives a strictly increasing score throughout the registered angle interval. The uniform Landau estimate gives $0\le K_Q-\Delta_Q/G\le C'(m^2-m\eta+\eta^2)$, including the infinite cutoff. [Uniform Landau remainder for the folded-route phase margin](appendix-c-band-stability-and-flux.md#ou-appc-uniform-landau-fold-margin)
 
 <a id="ou-prime-window-sine-axis-tilt"></a>
 

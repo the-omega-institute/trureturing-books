@@ -173,7 +173,7 @@ $$
 $$
 K_Q=\max_{-1\le x\le1}\sqrt{1-x^2}\,R_Q'(x).
 $$
-任一方向的角度导数绝对值都不超过 $K_Q$。取直达的登记角 $\eta$ 和正向折线的登记角 $m-\eta$，得 $\Delta_Q\le K_QG$。选取使上式取极大的 $x$ 并取 $\phi=\arccos x$，则 $F_{\phi,Q}'(0)=K_Q$，且 $F_{\phi,Q}''(0)=0$。当 $D$ 足够小时，此方向在整个登记角区间内严格递增。 一致 Landau 估计给出 $0le K_Q-Delta_Q/Gle C'(m^2-mta+ta^2)$，包括无限截止。 [折路相位裕量的一致 Landau 余项](appendix-c-band-stability-and-flux.md#ou-appc-uniform-landau-fold-margin)
+任一方向的角度导数绝对值都不超过 $K_Q$。取直达的登记角 $\eta$ 和正向折线的登记角 $m-\eta$，得 $\Delta_Q\le K_QG$。选取使上式取极大的 $x$ 并取 $\phi=\arccos x$，则 $F_{\phi,Q}'(0)=K_Q$，且 $F_{\phi,Q}''(0)=0$。当 $D$ 足够小时，此方向在整个登记角区间内严格递增。 一致 Landau 估计给出 $0\le K_Q-\Delta_Q/G\le C'(m^2-m\eta+\eta^2)$，包括无限截止。 [折路相位裕量的一致 Landau 余项](appendix-c-band-stability-and-flux.md#ou-appc-uniform-landau-fold-margin)
 
 <a id="ou-prime-window-sine-axis-tilt"></a>
 
