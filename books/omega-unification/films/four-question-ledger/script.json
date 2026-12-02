@@ -16,6 +16,7 @@
  "scenes": [
   {
    "id": "verdict",
+   "chapter": {"zh": "四问的条件见证", "en": "Conditional witnesses for four questions"},
    "name": "THE VERDICT",
    "lead": 1.6,
    "tail": 0.6,
@@ -100,6 +101,7 @@
   },
   {
    "id": "tensions",
+   "chapter": {"zh": "五重结构张力", "en": "Five structural tensions"},
    "name": "FIVE TENSIONS",
    "lead": 0.5,
    "tail": 0.6,
@@ -145,7 +147,51 @@
    ]
   },
   {
+   "id": "residues",
+   "chapter": {"zh": "模十六区分变爻壳", "en": "Reading the change-of-line shells modulo sixteen"},
+   "name": "SHELL RESIDUES",
+   "lead": 0.5,
+   "tail": 0.6,
+   "music": [
+    0.8,
+    0.5,
+    0.6,
+    0.1,
+    0.2
+   ],
+   "lines": [
+    [
+     "One finite check from the gate appendix. Take all sixty-four gates, each a pair of three-bit trigrams, and mark the lines that change.",
+     "门附录中的一项有限检验：取全部六十四枚门，每枚是一对三位卦址，标出变动的爻。"
+    ],
+    [
+     "Register each pair as a signed power of five, modulo 128. The sixty-four labels are all different.",
+     "把每一对登记为模 128 下带符号的 5 的幂；六十四个标签两两不同。"
+    ],
+    [
+     "Read them modulo 16. With no lines changed, the residue is 1; one changed line gives 7, 11 or 15; two give 5, 9 or 13; three give 3.",
+     "按模 16 读：不变的落在 1；一爻变落在 7、11、15；两爻变落在 5、9、13；三爻全变落在 3。"
+    ],
+    [
+     "So the shells hold 8, 24, 24 and 8 gates. Under this registration, 16 is the smallest power of two that keeps them apart.",
+     "于是四个壳各有 8、24、24、8 枚门。在这种登记下，16 是能把四壳分开的最小二的幂。"
+    ],
+    [
+     "A finite count inside a model. The physical derivations still stand at zero out of four.",
+     "这是模型内的有限计数；物理推导仍停在四问中的零问。"
+    ]
+   ],
+   "cues": [
+    {
+     "line": 3,
+     "at": 1.0,
+     "kind": "chime"
+    }
+   ]
+  },
+  {
    "id": "problems",
+   "chapter": {"zh": "尚需推导的物理输入", "en": "Physical inputs still to be derived"},
    "name": "FOUR OPEN PROBLEMS",
    "lead": 0.5,
    "tail": 0.6,

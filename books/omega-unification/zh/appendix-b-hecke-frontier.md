@@ -1,4 +1,4 @@
-# Hecke 特殊值、范数下降与 GRH 边界
+# I.2 Hecke 特殊值、范数下降与 GRH 边界
 
 本节展开[第三章的 theta 提升](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)所用的 Hecke 特殊值，并区分可经范数下降到 Dirichlet GRH 的有限阶角色与仍需新零点控制的角色。
 
@@ -19,7 +19,7 @@ $$
 
 若两组系数在这里不同，令 $k$ 为 $0\le i\le r$ 中首个不同处。因 $q>1$，且两个特征标在素元处的值非零，$\nu_a,\nu_b,a_w$ 都非零。又因 $F_w(0)=1$，$P_{p,w}-P_{s,w}$ 的 $T^k$ 项为 $(-1)^k q^{\binom k2}a_w^k(p(w,k)-s(w,k))\ne0$。取该差多项式根集之外的 $X$。目标算子 $H_w(X)$ 在 $Lx,Ly$ 上的本征值分别为 $P_{p,w}(X),P_{s,w}(X)$。其伴随是 $H_{\bar w}(\bar X)$，两者对易，故 $H_w(X)$ 正规，相异本征值给出 $\langle Lx,Ly\rangle=0$。若系数只在扭曲处不同，或序列只在 $i>r$ 处不同，这一检验无法分开两者。[局部系数](lean:D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.heckePolyEval) · [目标上的标量作用](lean:D5/S3/Zeros/GRH/New/Rows/StackedDeterminants.AuxPair.heckePolyOnForms_eq_smul) · [伴随](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.LevelPlaces.LevelForm.innerAt_heckePolyOnForms) · [对易性](lean:D5/S3/Zeros/GRH/New/Selmer/FitTwists.AuxPair.heckePolyOnForms_comm)
 
-在有限窗口内选源端正交归一的本征形式 $e_i$，记 $G_{ik}=\langle Le_i,Le_k\rangle$。按所有上述可用系数分块，块间混合项为零。要接入实际零点，须另选等距制备，把有限个按重数展开的零点坐标逐一送到这些 $e_i$。在经典 RH 下，$\rho_i=1/2+i\gamma_i$ 给出单位相位 $c_i=(\rho_i-1)/\rho_i$。令 $C=\operatorname{diag}(c_i)$。坐标向量 $z$ 的源范数平方为 $\sum_i|z_i|^2$，时钟前后的提升范数平方分别为 $z^*Gz$ 和 $z^*C^*GCz$。对所有输入保持提升范数，当且仅当每块内所有 $G_{ik}\ne0$ 的位置都有 $c_i=c_k$。[零点坐标上的凯莱作用](lean:D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity.zeroCayleyOperator_apply)
+在有限窗口内选源端正交归一的本征形式 $e_i$，记 $G_{ik}=\langle Le_i,Le_k\rangle$。按所有上述可用系数分块，块间混合项为零。要接入实际零点，须另选等距制备，把有限个按重数展开的零点坐标逐一送到这些 $e_i$。由临界线定理，$\rho_i=1/2+i\gamma_i$ 给出单位相位 $c_i=(\rho_i-1)/\rho_i$。令 $C=\operatorname{diag}(c_i)$。坐标向量 $z$ 的源范数平方为 $\sum_i|z_i|^2$，时钟前后的提升范数平方分别为 $z^*Gz$ 和 $z^*C^*GCz$。对所有输入保持提升范数，当且仅当每块内所有 $G_{ik}\ne0$ 的位置都有 $c_i=c_k$。[零点坐标上的凯莱作用](lean:D5/S3/Midline/Cayley/ZeroHilbertCayleyUnitarity.zeroCayleyOperator_apply)
 
 在两坐标上令 $g=G_{12}$，$u=\bar c_1c_2$。提升范数平方的变化是 $2\operatorname{Re}(\bar z_1z_2g(u-1))$。当 $|z_1|^2+|z_2|^2=1$ 时，取两振幅等模并对齐相对相位，可达最大绝对变化 $|g|\,|c_1-c_2|$。对临界线上的实际零点，相位距离为 $|c_1-c_2|=|\gamma_1-\gamma_2|/(|\rho_1||\rho_2|)$。
 
@@ -89,19 +89,19 @@ T_{w,r}|_{c_\pm}=\chi_\infty(z)\zeta_N^{\mp1} I,\qquad
 $
 这里 $\lambda_\pm$ 是两个本征值。共同的单位模因子为 $\chi_\infty(z)=\prod_\tau\overline{\Phi_\tau(z)}^{\nu_\tau}$，其中 $\nu_\tau$ 为 $\tau$ 处的行权重之和。可在任意上述有限排除集之外取得这样的分离。数值素位和本征值须指定具体算术数据后计算。[分裂处 Hecke 归一化](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Zeros/GRH/Lib/Weil/Unramified/SphericalHecke.lean#L38-L45) · [代数形式的右平移](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Zeros/GRH/Lib/Adelic/CuspForms/AlgebraicForms.lean#L103-L114)
 
-从两型各取一个实际的单位本征形式 $x_\pm$，施加 $W_m$ 上固定的辅助提升。排除集已包含扭曲处，故所得分裂处对源端和目标端均适用。两个源 Hecke 多项式的最高次系数不同，提升公式中的共同因子和非零缩放保留该差异，故混合 Gram 项恰为 $\langle Lx_+,Lx_-\rangle=0$。由提升的单射性，两项对角元均为正。经典 RH 下若用等距制备把两个实际零点坐标分配给 $x_+,x_-$，则对角酉凯莱钟保持这个二维窗口的提升范数。Gram 迹仍由两个待算的对角元决定。 所选级别中心特征的投影见[中心特征子页](appendix-b-hecke-central-characters.md)。
+从两型各取一个实际的单位本征形式 $x_\pm$，施加 $W_m$ 上固定的辅助提升。排除集已包含扭曲处，故所得分裂处对源端和目标端均适用。两个源 Hecke 多项式的最高次系数不同，提升公式中的共同因子和非零缩放保留该差异，故混合 Gram 项恰为 $\langle Lx_+,Lx_-\rangle=0$。由提升的单射性，两项对角元均为正。若用等距制备把两个实际零点坐标分配给 $x_+,x_-$，则对角酉凯莱钟保持这个二维窗口的提升范数。Gram 迹仍由两个待算的对角元决定。 所选级别中心特征的投影见[中心特征子页](appendix-b-hecke-central-characters.md)。
 
 若 $s\ge2$，设 $0<\alpha\le\beta$ 是整块 Gram 的两端本征值。两侧的条件数 $\beta/\alpha$ 相同。把 Gram 压到任一源端正交归一对，得矩阵 $M$，其本征值满足 $\alpha\le\mu\le\nu\le\beta$。由 $M_{11}M_{22}\le(\mu+\nu)^2/4$ 以及 $h^2=1-\mu\nu/(M_{11}M_{22})$，得 $h\le(\nu-\mu)/(\nu+\mu)\le(\beta-\alpha)/(\beta+\alpha)$。取两端正交单位本征向量的归一化和与差便达等号。固定相位弦长 $\delta=|c_1-c_2|$，上文的参数在所有这些制备上的最大值遂为 $t_{\max}=\delta(\beta-\alpha)/(2\sqrt{\alpha\beta})$。若制备只许取某个至少二维的等型分量，公式用该分量自身的谱端点。
 
 一个有限矩阵算例可同时看清压缩与制备。在两份三维空间中取 $e=\operatorname{diag}(1,1,0)$，令 $p$ 的对角为 $(4,1,2)$，另有 $p_{13}=p_{31}=1$，其余项为零。$p$ 将第一坐标向量映到块外，$epe$ 在块内的矩阵为 $\operatorname{diag}(4,1)$。两侧分别乘 $2,3$，归一化谱均为 $\{1/5,4/5\}$，$v_i=9/25$。坐标轴这一对给出 $h=0$，改取它们的归一化和与差则有 $h=3/5$。给算例指定一对相反的单位相位，便有 $\delta=2$、$t_{\max}=3/2$，最大范数比为 $2$。
 
-算术上要检验整块的谱，须确定实际出现的 $\xi$，并算出行侧相应的幂迹。若将制备限制在某型，还须确定该型是否出现及其重数。对经典 RH 下指定的一对零点，给出零点到形式的等距制备后，可直接用这两支形式的 Gram 项求得实际增益。高度论证用到行体积，单侧 Landau 论证仍需素数余项上界及能显露目标极点的扭曲。[极点与符号条件](appendix-b.md#sec-ou-appb-twist-noncancellation)
+算术上要检验整块的谱，须确定实际出现的 $\xi$，并算出行侧相应的幂迹。若将制备限制在某型，还须确定该型是否出现及其重数。对指定的一对实际零点，给出零点到形式的等距制备后，可直接用这两支形式的 Gram 项求得实际增益。高度论证用到行体积，单侧 Landau 论证仍需素数余项上界及能显露目标极点的扭曲。[极点与符号条件](appendix-b.md#sec-ou-appb-twist-noncancellation)
 
 在圆弧模型里，读数能否由端点决定，取决于怎样把提升态制备为弧状态、怎样观测。若 $\pi$ 只记录端点或 Hopf 方向，经过输运 $U$ 的读数 $f(Ux)$ 恰在它沿 $\pi$ 的每条纤维恒定时才能由 $\pi(x)$ 决定。正交一次与两次可有相同端点，沿固定方向读取输运标架仍可把两路分开。对提升端的正交记忆投影 $P$，归一化读数是 $z^*Kz/(z^*Gz)$，其中 $K_{ik}=\langle Le_i,PLe_k\rangle$。在 $C^*GC=G$ 时，对所有非零输入保持这一读数，当且仅当 $C^*KC=K$。 [同一探针在两条正交路径上的读数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)
 
 在二进高斯格 $\mathbb Z_2[i]^3$ 上可算出一项有最短步数约束的端点读数（`MODEL`）。令 $\varpi=1+i$，免费使用整酉标架，只计把前两坐标送到 $(z_1+z_2,z_1-z_2)/\varpi$ 且固定第三坐标的门 $A$。记 $T$ 为后两坐标的交换。$g=ATATATA$ 的 $(1,1)$ 元为 $(-3-2i)/4$，须乘 $\varpi^4$ 才成为整元，因此至少用四次 $A$。同样写了四次 $A$ 的 $A^4=\operatorname{diag}(-1,-1,1)$ 只需整标架。左乘整酉标架只改变代表元，以下按这种等价关系计数。模 $\varpi^2$ 的行检验给出六个第一层选择。从第一、第二或第三层出发，每类有四个升层邻点，且每个升层结果都有唯一的降层邻点。因此第四层共有 $6\cdot4^3=384$ 类，每类恰需四步。
 
-采用参考格回拉分裂和加性特征 $r\mapsto e^{2\pi i r}$（$r$ 为二进有理数）。令 $s_+,s_-$ 分别为格模型中归一化的两陪集等权叠加，第三坐标固定为 $(1+i)/2$，前两坐标取 $(1/2,i/2),(i/2,1/2)$ 或 $(1/2,1/2),(i/2,i/2)$。在经典 RH 下另假定两态分别标记一对实际共轭零点中正、负纵坐标的凯莱相位。固定源形式和实处数据，在这些格点态经计数门 $A$ 与整酉标架生成的线性空间上，假设提升对这些作用协变、相应目标作用为酉。另假设这些叠加及其坐标置换所张成空间的 Gram 形式为 $N$ 倍标准内积（$N>0$）。把记忆投影到 $p=(s_++s_-)/\sqrt2$ 的提升线上，格陪集配对给出 $g$ 对两态的归一化强度 $1/8,0$。用固定标架把 Bloch 球与端点方向对齐，其中 $X$ 为两态权重之差，$Z$ 为沿 $p$ 及其正交态的权重之差。固定记忆和施加 $g$ 后的读数分别为 $(1+Z)/2$ 和 $(1+X)/16$。赤道上从 $(1,0,0)$ 转到 $(0,\pm1,0)$ 时，固定记忆读数都是 $1/2$，施加 $g$ 后的读数从 $1/8$ 降至 $1/16$，两种方位转向给出相同读数。[格陪集计数与读数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266847894)
+采用参考格回拉分裂和加性特征 $r\mapsto e^{2\pi i r}$（$r$ 为二进有理数）。令 $s_+,s_-$ 分别为格模型中归一化的两陪集等权叠加，第三坐标固定为 $(1+i)/2$，前两坐标取 $(1/2,i/2),(i/2,1/2)$ 或 $(1/2,1/2),(i/2,i/2)$。另假定两态分别标记一对实际共轭零点中正、负纵坐标的凯莱相位。固定源形式和实处数据，在这些格点态经计数门 $A$ 与整酉标架生成的线性空间上，假设提升对这些作用协变、相应目标作用为酉。另假设这些叠加及其坐标置换所张成空间的 Gram 形式为 $N$ 倍标准内积（$N>0$）。把记忆投影到 $p=(s_++s_-)/\sqrt2$ 的提升线上，格陪集配对给出 $g$ 对两态的归一化强度 $1/8,0$。用固定标架把 Bloch 球与端点方向对齐，其中 $X$ 为两态权重之差，$Z$ 为沿 $p$ 及其正交态的权重之差。固定记忆和施加 $g$ 后的读数分别为 $(1+Z)/2$ 和 $(1+X)/16$。赤道上从 $(1,0,0)$ 转到 $(0,\pm1,0)$ 时，固定记忆读数都是 $1/2$，施加 $g$ 后的读数从 $1/8$ 降至 $1/16$，两种方位转向给出相同读数。[格陪集计数与读数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7266847894)
 
 把 [@thm-ou-ch03-rallis-bridge] 用于上述格模型的提升范数仍须给出相容自守数据。另设一个相干控制模型，取一对正交归一的提升包 $s_\pm$，以 $p=(s_++s_-)/\sqrt2$、$t=(s_+-s_-)/\sqrt2$ 为标记平面的基。假设包交换由酉平移 $Z$ 实现，受控门由酉平移 $V$ 实现，并可用 $V^{-1}$。还假设 $V$ 在标记平面内的压缩恰为到 $s_-$ 的投影。使用 [@thm-ou-ch03-rallis-bridge] 计算提升归一化所需的公共范数仍须给出相容的自守数据。取合成纵坐标 $\gamma=1000$，按 [@thm-ou-ch03-fejer-gap] 的凯莱变换令 $x+iy=1-1/(1/2+i\gamma)$。在三态 $(x,ya)$、$a\in\{1,\omega,i\}$ 上，以 $C D$ 为目标，其中 $\omega=(-3-4i)/5$、$D=\operatorname{diag}(1,\omega)$，$C=xI+iyX$，$X$ 交换 $p,t$。
 

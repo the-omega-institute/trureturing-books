@@ -1,7 +1,7 @@
 /* Film · The Four-Question Ledger · 四问总账 (book omega-unification, chapter 15).
    Scenes for the shared engine theme/film/engine.js.
 
-   What each scene shows, and where it rests (all from chapter 15, §15.1–15.3):
+   What each scene shows, and where it rests (chapter 15, §15.1–15.3; the residues scene from Appendix G.7):
      verdict   the book's verdict: 4/4 model-internal witnesses, 0/4 zero-fit first-principles derivations (argued:
                the book's own reading of its ledger; the counts are recomputed from the sheet rows below).
      sheet     the four-question balance sheet of §15.1, one key number per cell copied from the chapter table:
@@ -14,10 +14,17 @@
                selection rules, five winners (distinctness recomputed); heavy Yukawa norm > 16.63 and quartic trace
                > 3.45 × 10³⁴ GeV²; ΛG > 0.01180 against Λℓ_P² ~ 10⁻¹²² (≈ 120 orders, recomputed). The floating-log
                picture is schematic (argued).
+     residues  one finite check on the 64 bilateral gates of §15.5.3, from Appendix G.7 "Residue labels that preserve
+               the change-of-line shells" (#ou-native-gate-shell-residues): for trigram addresses a, b put t = a xor b,
+               d = popcount t, p = d mod 2, u = t1 + 2 t2 and r = (−1)^p · 5^(4a+u) mod 128. All 64 labels, their
+               distinctness, the residues {1}, {7, 11, 15}, {5, 9, 13}, {3} mod 16 of the shells d = 0…3, the counts
+               8, 24, 24, 8 and "16 is the smallest separating power of two" are computed on screen and hold under
+               this registration only (computed, MODEL); the physical derivations stay at 0/4 (open).
      problems  the four refined open problems of §15.3 (open: problem environments, no lean attribute).
      exam      the interlocking of §15.3's closing paragraph: Q1 → Q3, Q2 → Q1, Q2 → Q4, Q4 → Q1, Q4 → Q3 (argued),
                and the one exam any future master connection must pass (open).
-   The chapter cites no Lean theorem of its own; film.json "lean" is empty and no green badge appears.
+   The film's ledger uses no Lean theorem (the Lean-cited boxes of §15.5 are not on screen); film.json "lean" is
+   empty and no green badge appears.
 
    On load, FILM.init re-derives every number recomputed on screen by an independent route; any disagreement is
    pushed to window.FILM_ERRORS, which stops the render. */
@@ -54,7 +61,7 @@ const FQ_LINKS = [[1, 3, 'zero & background'], [2, 1, 'thresholds'], [2, 4, 'vac
 FILM.init.push(() => {
   const E = window.FILM_ERRORS;
   const check = (ok, m) => { if (!ok) E.push('four-question-ledger film: ' + m); };
-  check((DATA.lean || []).length === 0, 'chapter 15 cites no Lean theorem: film.json "lean" must stay empty');
+  check((DATA.lean || []).length === 0, 'the film ledger uses no Lean theorem: film.json "lean" must stay empty');
   check(FQ_ROWS.length === 4 && FQ_COUNT(FQ_WITNESSED) === 4 && FQ_COUNT(FQ_DERIVED) === 0, 'the verdict is 4/4 witnesses and 0/4 derivations');
   /* 4,130 steps: by digit-wise subtraction of the two decimal strings */
   {
@@ -253,7 +260,197 @@ function tnCard(k, P, a) {
 }
 
 /* ======================================================================= */
-/*                          scene 4 · FOUR OPEN PROBLEMS                    */
+/*                 scene 4 · SHELL RESIDUES (Appendix G.7)                  */
+/* ======================================================================= */
+/* The registration of Appendix G.7 for the 64 trigram pairs (a, b): t = a xor b = t0 + 2 t1 + 4 t2, d = t0 + t1 + t2,
+   p = d mod 2, u = t1 + 2 t2, r = (−1)^p · 5^(4a+u) mod 128. Powers are taken by square-and-multiply modulo 128, so
+   every intermediate stays below 128²; no power of 5 is ever formed in full. */
+const RS_M = 128;
+function rsPow(base, e, m) {
+  let x = 1, b = base % m;
+  while (e > 0) { if (e & 1) x = (x * b) % m; b = (b * b) % m; e >>= 1; }
+  return x;
+}
+const RS_GATES = [];
+for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) {
+  const t = a ^ b, t0 = t & 1, t1 = (t >> 1) & 1, t2 = (t >> 2) & 1;
+  const d = t0 + t1 + t2, p = d % 2, u = t1 + 2 * t2, e = 4 * a + u, s = rsPow(5, e, RS_M);
+  const r = p ? RS_M - s : s;
+  RS_GATES.push({ a, b, t, d, p, u, e, r, r16: r % 16 });
+}
+/* the four change-of-line shells d = 0…3: their gate counts and their residues modulo 16 (ascending) */
+const RS_SHELLS = [0, 1, 2, 3].map(d => {
+  const gs = RS_GATES.filter(g => g.d === d);
+  return { d, n: gs.length, res: [...new Set(gs.map(g => g.r16))].sort((x, y) => x - y) };
+});
+/* the classes of r modulo m, and the modulus ladder 2, 4, 8, 16: class count, smallest class, one shell per class? */
+function rsClasses(m) {
+  const cl = new Map();
+  RS_GATES.forEach(g => { const k = g.r % m; if (!cl.has(k)) cl.set(k, []); cl.get(k).push(g); });
+  return [...cl.values()];
+}
+const RS_LADDER = [2, 4, 8, 16].map(m => {
+  const cl = rsClasses(m);
+  return { m, n: cl.length, min: Math.min(...cl.map(gs => gs.length)), sep: cl.every(gs => gs.every(g => g.d === gs[0].d)) };
+});
+const RS_DISTINCT = new Set(RS_GATES.map(g => g.r)).size;
+const RS_ORDER = (() => { let k = 1, x = 5 % RS_M; while (x !== 1) { x = (x * 5) % RS_M; k++; } return k; })();
+
+FILM.init.push(() => {
+  const E = window.FILM_ERRORS;
+  const check = (ok, m) => { if (!ok) E.push('four-question-ledger film, shell residues: ' + m); };
+  /* an independent route: the powers of 5 by repeated multiplication, then every label decoded back to its pair */
+  const P5 = [1];
+  for (let k = 1; k <= 32; k++) P5.push((P5[k - 1] * 5) % RS_M);
+  check(RS_ORDER === 32 && P5[32] === 1 && P5.slice(1, 32).every(x => x !== 1), '5 has order 32 modulo 128');
+  check(RS_GATES.length === 64 && RS_GATES.every(g => g.e >= 0 && g.e < 32 && rsPow(5, g.e, RS_M) === P5[g.e]),
+    'square-and-multiply agrees with the table of powers');
+  check(RS_DISTINCT === 64 && RS_GATES.every(g => g.r % 2 === 1), 'the 64 labels are distinct odd residues modulo 128');
+  RS_GATES.forEach(g => {
+    const p = g.r % 4 === 1 ? 0 : 1, k = P5.indexOf(p ? RS_M - g.r : g.r);
+    const a = k >> 2, t1 = k & 1, t2 = (k >> 1) & 1, t0 = (p + t1 + t2) % 2, b = a ^ (t0 + 2 * t1 + 4 * t2);
+    let dH = 0;
+    for (let i = 0; i < 3; i++) if (((g.a >> i) & 1) !== ((g.b >> i) & 1)) dH++;
+    check(k >= 0 && k < 32 && a === g.a && b === g.b && p === g.p && dH === g.d, `label ${g.r} decodes to (${g.a}, ${g.b})`);
+  });
+  /* the appendix: shells d = 0, 1, 2, 3 read {1}, {7, 11, 15}, {5, 9, 13}, {3} modulo 16 and hold 8, 24, 24, 8 gates */
+  const want = [[1], [7, 11, 15], [5, 9, 13], [3]], count = [8, 24, 24, 8];
+  check(RS_SHELLS.every((s, d) => s.res.join() === want[d].join() && s.n === count[d]), 'shell residues modulo 16 and counts');
+  check(rsClasses(16).length === 8 && rsClasses(16).every(gs => gs.length === 8), 'each odd class modulo 16 holds eight gates');
+  check(rsClasses(8).every(gs => gs.length === 16), 'every class modulo 8 holds sixteen gates');
+  check(RS_LADDER.map(l => l.sep).join() === 'false,false,false,true', '16 is the smallest power of two that separates the shells');
+  check(RS_SHELLS[0].n + RS_SHELLS[2].n === 32 && RS_SHELLS[1].n + RS_SHELLS[3].n === 32, '8 + 24 even, 32 odd as in §15.5.3');
+});
+
+const RS = { gx: 210, gy: 262, cs: 54, gp: 5, px: 760, pw: 1040 };
+const RS_ZH = ['不变', '一爻变', '两爻变', '三爻全变'];
+/* colour roles: cyan for even d (the integral landings of §15.5.3), magenta for odd d (the half-integral shell);
+   filled for the pure shells d = 0 and d = 3; amber only for the gate or shell being read now */
+const rsCol = g => (g.d % 2 ? C.mag : C.cyan);
+const rsSolid = d => d === 0 || d === 3;
+function rsRect(x, y, w, h, col, a, lw) {
+  if (a <= 0.003) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.strokeRect(x, y, w, h); ctx.restore();
+}
+function rsSwatch(x, y, s, d, a) {
+  const col = d % 2 ? C.mag : C.cyan;
+  fillBox(x, y, s, s, col, a * (rsSolid(d) ? 0.42 : 0.1));
+  rsRect(x, y, s, s, col, a, 1.5);
+}
+SCENES.residues = S => {
+  const a = fqFade(S);
+  if (a <= 0) return;
+  badgeQ(S, [[0, null, 'computed'], [4, 'zero out of four', 'open']]);
+  const sw = Q(S, 0, 'all sixty-four gates', 2.4);
+  const wM = Q(S, 0, 'mark the lines that change', 0.6);
+  const wR = Q(S, 1, 'a signed power of five', 0.6);
+  const wD = Q(S, 1, 'all different', 0.6);
+  const w16 = at(S, 2, 0.6);
+  const sh = [Q(S, 2, 'With no lines changed, the residue is 1', 0.6), Q(S, 2, 'one changed line gives 7, 11 or 15', 0.6),
+    Q(S, 2, 'two give 5, 9 or 13', 0.6), Q(S, 2, 'three give 3', 0.6)];
+  const cnt = Q(S, 3, '8, 24, 24 and 8', 0.6);
+  const reg = Q(S, 3, 'Under this registration', 0.6);
+  const w4 = at(S, 4, 0.5);
+  let cur = -1;
+  sh.forEach((v, k) => { if (v > 0) cur = k; });
+  if (at(S, 3, 0.4) > 0) cur = -1;
+  const swCur = sw > 0 && sw < 1 ? Math.floor(sw * 64) : -1;
+
+  /* the 8 × 8 grid of gate addresses: rows a, columns b */
+  const ta = a * clamp(sw * 3), step = RS.cs + RS.gp;
+  txt('64 GATES  (a, b) · 六十四枚门', RS.gx, 222, { size: 20, fam: F.zh, w: 700, c: C.white, a: ta * (1 - wM) });
+  txt('MASK  t = a ⊕ b · 变爻掩码', RS.gx, 222, { size: 20, fam: F.zh, w: 700, c: C.white, a: ta * wM * (1 - wR) });
+  txt('LABEL  r mod 128 · 登记标签', RS.gx, 222, { size: 20, fam: F.zh, w: 700, c: C.white, a: a * wR * (1 - w16) });
+  txt('READING  r mod 16 · 模 16 读数', RS.gx, 222, { size: 20, fam: F.zh, w: 700, c: C.white, a: a * w16 });
+  txt('a↓ b→', RS.gx - 10, RS.gy - 10, { size: 15, fam: F.math, w: 700, align: 'right', c: C.dim, a: ta });
+  for (let k = 0; k < 8; k++) {
+    const bits = k.toString(2).padStart(3, '0');
+    txt(bits, RS.gx + k * step + RS.cs / 2, RS.gy - 10, { size: 14, fam: F.mono, w: 700, align: 'center', c: C.dim, a: ta });
+    txt(bits, RS.gx - 10, RS.gy + k * step + RS.cs / 2 + 5, { size: 14, fam: F.mono, w: 700, align: 'right', c: C.dim, a: ta });
+  }
+  RS_GATES.forEach((g, i) => {
+    const ca = a * clamp(sw * 64 - i);
+    if (ca <= 0.003) return;
+    const x = RS.gx + g.b * step, y = RS.gy + g.a * step, s = RS.cs, col = rsCol(g), solid = rsSolid(g.d);
+    rsRect(x, y, s, s, C.dim, ca * (1 - wM), 1.5);
+    fillBox(x, y, s, s, col, ca * wM * (solid ? 0.42 : 0.1));
+    rsRect(x, y, s, s, col, ca * wM, 1.5);
+    const tc = solid ? C.white : col, cx = x + s / 2, cy = y + s / 2;
+    txt(g.t.toString(2).padStart(3, '0'), cx, cy + 6, { size: 18, fam: F.mono, w: 700, align: 'center', c: tc, a: ca * wM * (1 - wR) });
+    txt(String(g.r), cx, cy + 7, { size: 20, fam: F.mono, w: 700, align: 'center', c: tc, a: ca * wR * (1 - w16) });
+    txt(String(g.r16), cx, cy + 8, { size: 22, fam: F.mono, w: 700, align: 'center', c: tc, a: ca * w16 });
+    if (i === swCur || (cur >= 0 && g.d === cur)) rsRect(x - 2, y - 2, s + 4, s + 4, C.now, a, 3);
+  });
+  /* legend: the four shells */
+  for (let d = 0; d < 4; d++) {
+    const sx = RS.gx + d * 118, la = a * wM;
+    if (la <= 0.003) continue;
+    rsSwatch(sx, 746, 18, d, la);
+    txt(`d = ${d}`, sx + 28, 762, { size: 17, fam: F.math, w: 700, c: d % 2 ? C.mag : C.cyan, a: la });
+  }
+
+  /* the registration panel; from "Under this registration" it carries the modulus ladder */
+  const P = { x: RS.px, y: 196, w: RS.pw, h: 250 }, pa = a * wM, x0 = P.x + 30;
+  panel(P.x, P.y, P.w, P.h, pa, C.cyan, ' ');
+  txt('REGISTRATION · 门址登记 · APPENDIX G.7 · REFINES §15.5.3', P.x + 16, P.y + 22, { size: 15, fam: F.mono, w: 700, c: C.cyan, a: pa * (1 - reg), ls: 2 });
+  txt('UNDER THIS REGISTRATION · 在这种登记下', P.x + 16, P.y + 22, { size: 15, fam: F.mono, w: 700, c: C.cyan, a: pa * reg, ls: 2 });
+  txt('t = a ⊕ b   ·   d = popcount(t) ∈ {0, 1, 2, 3}', x0, P.y + 72, { size: 26, fam: F.math, w: 700, c: C.white, a: pa });
+  txt('d：变爻数', P.x + P.w - 30, P.y + 72, { size: 20, fam: F.zh, w: 700, align: 'right', c: C.dim, a: pa });
+  txt('p = d mod 2   ·   u = t₁ + 2t₂', x0, P.y + 112, { size: 26, fam: F.math, w: 700, c: C.white, a: a * wR });
+  txt(`r = (−1)^p · 5^(4a+u) mod ${RS_M}`, x0, P.y + 164, { size: 38, fam: F.math, w: 700, c: C.cyan, a: a * wR });
+  txt(`5 has order ${RS_ORDER} mod ${RS_M}  →  ${RS_DISTINCT} of ${RS_GATES.length} labels distinct  ·  r mod 4 reads p`,
+    x0, P.y + 218, { size: 22, fam: F.mono, w: 700, c: C.cyan, a: a * wD * (1 - reg) });
+  let lx = x0;
+  RS_LADDER.forEach((l, i) => {
+    const s = l.sep ? `mod ${l.m} · ${RS_SHELLS.length} shells apart` : l.m === 8 ? `mod ${l.m} · ${l.min} per class`
+      : `mod ${l.m} · ${l.n} ${l.n === 1 ? 'class' : 'classes'}`;
+    const w = tw(s, 17, F.mono, 700) + 28;
+    chip(lx + w / 2, P.y + 212, w, 40, s, l.sep ? C.cyan : C.dim, a * reg * clamp(reg * 4 - i * 0.6), 17);
+    lx += w + 14;
+  });
+
+  /* the odd residues modulo 16, grouped by shell; each bin holds the eight gates of its class */
+  const B = { x: RS.px, y: 462, w: RS.pw, h: 300 }, ba = a * w16;
+  panel(B.x, B.y, B.w, B.h, ba, C.cyan, 'ODD RESIDUES MOD 16 · 模 16 奇剩余类');
+  const bw = 78, gIn = 12, gOut = 46;
+  const total = RS_SHELLS.reduce((acc, s) => acc + s.res.length * bw + (s.res.length - 1) * gIn, 0) + 3 * gOut;
+  let bx = B.x + (B.w - total) / 2;
+  RS_SHELLS.forEach((s, k) => {
+    const gw = s.res.length * bw + (s.res.length - 1) * gIn, gc = bx + gw / 2, on = k === cur;
+    const col = on ? C.now : (k % 2 ? C.mag : C.cyan);
+    txt(`d = ${s.d}`, gc, B.y + 64, { size: 22, fam: F.math, w: 700, align: 'center', c: col, a: ba * (1 - cnt) });
+    txt(`d = ${s.d} · ${s.n}`, gc, B.y + 64, { size: 22, fam: F.math, w: 700, align: 'center', c: col, a: ba * cnt });
+    txt(RS_ZH[k], gc, B.y + 92, { size: 18, fam: F.zh, w: 700, align: 'center', c: C.dim, a: ba });
+    s.res.forEach((c, j) => {
+      const x = bx + j * (bw + gIn);
+      txt(String(c), x + bw / 2, B.y + 128, { size: 28, fam: F.mono, w: 700, align: 'center', c: C.white, a: ba });
+      rsRect(x, B.y + 142, bw, 146, on ? C.now : C.dim, ba, on ? 3 : 1.5);
+      RS_GATES.filter(g => g.r16 === c).forEach((g, q) => {
+        const qa = ba * clamp(sh[k] * 8 - q);
+        if (qa <= 0.003) return;
+        rsSwatch(x + 8 + (q % 2) * 34, B.y + 150 + (q >> 1) * 34, 28, g.d, qa);
+      });
+    });
+    bx += gw + gOut;
+  });
+  txt(`${RS_SHELLS.map(s => s.n).join(' + ')} = ${RS_GATES.length}`, B.x + B.w / 2, 812,
+    { size: 34, fam: F.math, w: 700, align: 'center', c: C.cyan, a: a * cnt * (1 - w4) });
+
+  /* a finite count inside the model, against the open physical derivations */
+  const va = a * w4, vb = a * Q(S, 4, 'zero out of four', 0.6);
+  box(RS.gx, 782, 790, 52, C.argued, va, 1.5, 'rgba(4,10,24,0.7)');
+  const wModel = tw('MODEL', 22, F.orb, 900), wNum = tw('NUM', 22, F.orb, 900);
+  txt('MODEL', RS.gx + 20, 816, { size: 22, fam: F.orb, w: 900, c: C.argued, a: va });
+  txt('NUM', RS.gx + 20 + wModel + 16, 816, { size: 22, fam: F.orb, w: 900, c: C.cyan, a: va });
+  txt('finite count inside the model · 模型内的有限计数', RS.gx + 20 + wModel + wNum + 40, 815, { size: 20, fam: F.zh, w: 700, c: C.white, a: va });
+  box(1020, 782, 780, 52, C.open, vb, 1.5, 'rgba(4,10,24,0.7)');
+  const wOpen = tw('OPEN', 22, F.orb, 900), d0 = `${FQ_COUNT(FQ_DERIVED)}/4`;
+  txt('OPEN', 1040, 816, { size: 22, fam: F.orb, w: 900, c: C.open, a: vb });
+  txt(`physical derivations ${d0} · 物理推导 ${d0}`, 1040 + wOpen + 24, 815, { size: 20, fam: F.zh, w: 700, c: C.open, a: vb });
+};
+
+/* ======================================================================= */
+/*                          scene 5 · FOUR OPEN PROBLEMS                    */
 /* ======================================================================= */
 const PB = [
   { t: 'Gauge, Higgs, electroweak scale', zh: '规范阈值、希格斯质量与电弱标度', bars: ['α_s(M_Z) with no fitted thresholds', 'm_H = 125.25 GeV  ·  v/M_P ~ 10⁻¹⁷', 'one rule for choosing the zero'] },
@@ -290,7 +487,7 @@ SCENES.problems = S => {
 };
 
 /* ======================================================================= */
-/*                              scene 5 · ONE EXAM                          */
+/*                              scene 6 · ONE EXAM                          */
 /* ======================================================================= */
 const EX_POS = { 1: [330, 300], 3: [800, 300], 2: [330, 700], 4: [800, 700] };
 const EX_NAME = { 1: 'gauge · Higgs', 2: 'three generations', 3: 'flavor · proton', 4: 'gravity · Λ' };
@@ -338,7 +535,7 @@ SCENES.exam = S => {
 };
 
 /* ======================================================================= */
-/*                                scene 6 · LEDGER                          */
+/*                                scene 7 · LEDGER                          */
 /* ======================================================================= */
 SCENES.close = S => {
   closingCard(S, { from: 0.1, y: 320 });

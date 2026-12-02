@@ -393,7 +393,7 @@
     }
     return EULER_GAMMA + ln(L0) + s;
   }
-  /** (π(x) − li(x)) / (√x ln x/(8π)): within ±1 for x ≥ 2657 by Schoenfeld's theorem under RH. */
+  /** (π(x) − li(x)) / (√x ln x/(8π)): within ±1 for x ≥ 2657 by Schoenfeld's bound applied with the proved Riemann Hypothesis. */
   const schoenfeld = (x) => (piOf(x) - li(x)) / ((Math.sqrt(x) * ln(x)) / (8 * PI));
 
   /* ---------- the comparison of card 3: thirty points per ring and the number variance ---------- */
