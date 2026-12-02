@@ -186,7 +186,7 @@ for (const [level, [spectres, mystics]] of counts.slice(0, 4).entries()) {
   check(`Mystic level ${level} has ${spectres} Spectres, ${mystics} Mystics and hand ${hand}`,
     mystic.level === level && same(mystic.counts, [spectres, mystics].map(String)) && mystic.tiles === tiles
     && same(bench.levels[level], { S: spectres, M: mystics, polys: tiles, hands: [hand] })
-    && hud.sub.includes(hand === -1 ? 'the level has flipped hand' : 'the level is back in its hand')
+    && hud.sub.includes(hand === -1 ? 'the magenta outline has opposite orientation to the root frame' : 'the cyan outline matches the root orientation')
     && reading === `L = ${level} · (${spectres}, ${mystics}) · ${spectres + mystics} · ${pell[level]}`,
     JSON.stringify({ reading, hud: hud.sub, level: bench.levels[level] }));
 }
@@ -262,11 +262,10 @@ for (const laps of [1, 2]) {
     && reading === `θ = ${degrees}° · ${sign === -1 ? '−1' : '+1'} · ${visible.join(' + ')}`, reading);
 }
 const untwisted = await click('[data-fold="untwisted"]');
-check('the untwisted torus places the same marks in a periodic grid at one height',
+check('the comparison grid draws the same marks at one height',
   untwisted.solenoid.fold === 'untwisted' && untwisted.solenoid.phase === 720
   && same(untwisted.solenoid.shown, shells)
-  && untwisted.hud.sub.includes(`${marks} marks fall back onto a periodic grid`)
-  && untwisted.hud.sub.includes('Δτ = 0'), untwisted.hud.sub);
+  && untwisted.hud.sub.includes(`${marks} marks are drawn on a square grid at one height.`), untwisted.hud.sub);
 
 for (const [station, { d, chair: cells, unitBox: box, doubled: target, panels: faces, outside }] of dimensions.entries()) {
   const { audit } = await click(`[data-dim="${station}"]`);
