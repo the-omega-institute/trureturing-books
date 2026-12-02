@@ -1,6 +1,6 @@
 # C.7.3 Three Exposures, Finite Spectral Windows and Clock Sharing
 
-The [short-delay cusp for the signed Poisson mixture](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives the mean phase $F(t)$ and the loss $D(t)=1-\Re F(t)$. The critical-line input comes from [@thm-ou-ch03-imported-rh]. The following experiments vary the detector bandwidth, the number of exposures and the sampling of ordinates.
+The [short-delay cusp for the signed Poisson mixture](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives the mean phase $F(t)$ and the loss $D(t)=1-\Re F(t)$. Write $p_j$ for the four center probabilities, $a$ for their common width and $Z_j$ for the respective full-spectrum normalizers. The coefficient is $A=\sum_j p_j a/Z_j$. The smooth term of the positive-zero counting density is $\log(x/(2\pi))/(2\pi)$. The critical-line input comes from [@thm-ou-ch03-imported-rh]. The following experiments vary the detector bandwidth, the number of exposures and the sampling of ordinates.
 
 ## Spectral heights selected by an arc {#cutoff-arc-selected-heights}
 
@@ -8,7 +8,7 @@ A finite arc also selects a range of zero heights. On the S curve in §38.18 of 
 
 `ARGUED` For the full four-center Poisson clock, put $J_0=\int_0^\infty G_\beta(x)\,dx/x^2$ and $J_1=\int_0^\infty G_\beta(x)\log(x/(2\pi))\,dx/x^2$. The [paired zero density of the Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp) gives $\mathbb E G_\beta(t|\Gamma|)=(At/\pi)[J_0\log(1/t)+J_1]+O_\beta(t^2\log(1/t))$. Only the interval $\min(\beta,\pi-\beta)\le x\le\pi+\beta$ contributes. Exactly one starting distance cancels the logarithmic term. For $\beta\le\pi/2$ the inward start always gives an angular deviation at most as large as the outward start's, so $J_0>0$. Beyond the halfway point, moving the start farther out strictly decreases the positive contribution from crossing the junction and increases the magnitude of the negative contribution from the outward route stopping early. They cancel at $\beta/\pi\approx0.58922149$. Here $G_\beta$ changes sign from negative to positive at $3\beta-\pi$. Using $\log(x/(3\beta-\pi))$ in $J_1$ leaves its value unchanged and gives a nonnegative integrand that is positive on an interval. The mean readings therefore still distinguish the two starts at linear order. [Integral derivation, uniqueness and interval check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7271483542)
 
-At the native right corner built from the gates in §38.18, the direct arc and the two orthogonal legs have equal accumulated clock time. What can a third observation at their junction measure? In the following instrument model, all three exposures share one signed zero ordinate $\Gamma$ from the Poisson preparation above, using the book's frozen classical RH input. Put $Z_t=e^{it\Gamma}$ with real inner product $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$. The comparison $(1+\Re F(t-s))/2$ is nonnegative, invariant under a common time shift and positive semidefinite. Indeed it is the Gram kernel of $(1,Z_t)/\sqrt2$. This realizes the Gram positivity clause of Law II of AXIOM-Ω for these readings.
+At the native right corner built from the gates in §38.18, the direct arc and the two orthogonal legs have equal accumulated clock time. What can a third observation at their junction measure? In the following instrument model, all three exposures share one signed zero ordinate $\Gamma$ from the [four-center signed Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp), using the frozen critical-line theorem [@thm-ou-ch03-imported-rh]. Put $Z_t=e^{it\Gamma}$ with real inner product $\langle X,Y\rangle=\Re\mathbb E(\bar X Y)$. The comparison $(1+\Re F(t-s))/2$ is nonnegative, invariant under a common time shift and positive semidefinite. Indeed it is the Gram kernel of $(1,Z_t)/\sqrt2$. This realizes the Gram positivity clause of Law II of AXIOM-Ω for these readings.
 
 `MODEL` Take readings at $0,hu,h(u+v)$ with $u,v>0$ fixed and $h\downarrow0$. Equal native legs correspond to $u=v=1$ and $h$ equal to the calibrated phase gain times one leg's clock duration. Let $\rho$ be the cosine between $Z_{hu}-Z_0$ and $Z_{h(u+v)}-Z_{hu}$. Polarization gives
 $$
@@ -62,7 +62,7 @@ $$
 K(x)=\frac2\pi\int_0^x\frac{1-\cos y}{y^2}\,dy .
 $$
 
-`ARGUED` Condition on $U=v$. The paired kernel has leading tail $2A/\gamma^2$. Replace the positive zero count by the smooth density above and put $y=|t|v\gamma$. The integral multiplying $\log(1/|t|)$ now ends at a point tending to $\lambda v$. Integration by parts of the counting error adds a cutoff term of order $O(H^{-2}\log H)$ to the interior remainder. These estimates are uniform for $m\le v\le M$, and the acceptance probability tends to $1$. When $H|t|\to\infty$, the omitted mass is $O(\log H/H)$, so the full cusp coefficient $A/2$ is recovered. For the full spectrum the loss differs from that of a constant unit rate by $-(A/2)|t|\mathbb E[U\log U]+o(|t|)$, by averaging the short-delay expansion above over $v$.
+`ARGUED` Condition on $U=v$. The paired kernel has leading tail $2A/\gamma^2$. Replace the positive zero count by its smooth term $\log(\gamma/(2\pi))/(2\pi)$ and put $y=|t|v\gamma$. The integral multiplying $\log(1/|t|)$ now ends at a point tending to $\lambda v$. Integration by parts of the counting error adds a cutoff term of order $O(H^{-2}\log H)$ to the interior remainder. These estimates are uniform for $m\le v\le M$, and the acceptance probability tends to $1$. When $H|t|\to\infty$, the omitted mass is $O(\log H/H)$, so the full cusp coefficient $A/2$ is recovered. For the full spectrum the loss differs from that of a constant unit rate by $-(A/2)|t|\mathbb E[U\log U]+o(|t|)$, by averaging the short-delay expansion above over $v$.
 
 `CERT` Take equiprobable rates $U=3/4,5/4$. Relative to the constant rate $U=1$, the normalized coefficient increases by between $0.01984$ and $0.01985$ at $\lambda=\pi/2$ and decreases by between $0.01785$ and $0.01786$ at $\lambda=3\pi/2$. The direction of each change also follows from curvature. The second derivative of $vK(\lambda v)$ equals $2\sin(\lambda v)/(\pi v)$, positive throughout the rate interval in the first experiment and negative throughout it in the second.
 
@@ -192,19 +192,19 @@ Use the [imported critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#
 
 **How many uniform gate choices can one zero ordinate supply?** `ARGUED` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Use the calibration of *Quantum Geometry* §38.18. Sample one nontrivial zero $\rho=1/2+i\gamma$ with $0<\gamma\le T$, giving equal weight to each occurrence counted with analytic multiplicity. Write $N(T)$ for the count. Retain $x_p=\gamma\log p/(2\pi)\bmod 1$ for $p=2,3,5,7,11,13$ throughout the word. At step $0\le j<d$, take the sign of $\cos(2\pi 2^j x_p)$, assigning a positive bit at zero. In prime order the first and last three signs give the left and right native trigrams. Write $W_d(x)$ for the word. Under Haar probability on the six-torus, a half-turn in one coordinate flips just its first bit almost surely, and doubling preserves uniform measure. Induction on the remaining bits and independence across coordinates give the law $U_d$ of $d$ independent uniform hexagrams. For the zero-phase law $\mu$, a hand derivation gives
 
-$
+$$
 \Delta_{T,d}=\sup_E\left|\Pr_\mu(W_d\in E)-U_d(E)\right|
 \ll \frac{2^d+1}{\log T}.
-$
+$$
 
 The supremum covers every depth-$d$ word event, with a constant independent of $d\ge1$ and $T$. Thus the whole-word total variation tends to zero when $2^d=o(\log T)$.
 
 For sufficiently large $T$, set $H=\lfloor\log T/(2\log 30030)\rfloor$. For $0<\|k\|_\infty\le H$, use conjugation as needed and write $X=\exp|\sum_p k_p\log p|=A/B>1$ in lowest terms. Unique factorization gives $AB=\prod_p p^{|k_p|}\le30030^H\le\sqrt T$. Comparison with a power of two gives $q\le2X$ for the nearest prime power $q$. Thus $\log X\ge1/A$, and for $q\ne X$ the integer gap $|A-Bq|\ge1$ gives $|\log(X/q)|\ge1/(2A)$. In the sharp-cutoff formula of Appendix C.1 the oscillatory integral is bounded by $2/|\log(X/q)|$ off resonance and equals $T$ at resonance. The critical-line theorem turns $X^\rho/\sqrt X$ into the pure phase $X^{i\gamma}$. After normalization, the remainder, including the off-resonant term, is bounded by $O(\sqrt{AB}\log^2(3T))$ uniformly, since $A/\sqrt X=\sqrt{AB}$. Dividing by $N(T)\sim T\log T/(2\pi)$ gives
 
-$
+$$
 \widehat\mu(k)=M_k+O(T^{-3/4}\log T),\qquad
 M_{\pm n e_p}=-\frac{T\log p}{2\pi N(T)p^{n/2}}\quad(1\le n\le H).
-$
+$$
 
 All other nonzero modes have $M_k=0$, since only a single-prime mode can give an exact prime power. Six geometric series give $\sum_{k\ne0}|M_k|\ll1/\log T$ in this band. The $O(H^6)$ remainders sum to $o(1/\log T)$. [Sharp-cutoff estimate in Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
 
@@ -212,20 +212,22 @@ To control rounding, take $m=\lfloor H/2\rfloor+1$ and the circle Fejér kernel 
 
 In each coordinate the cuts are $(2\ell+1)/2^{j+2}\bmod1$, a total of $\sum_{j=0}^{d-1}2^{j+1}=2^{d+1}-2$ points. Let $B_r$ be the union of the **closed** strips where some coordinate lies within $r$ of a cut. Its Haar volume is at most $12(2^{d+1}-2)r$. From any point of $B_r$, a displacement of at most $1/H$ in the maximum norm lands in $B_{r+1/H}$. Hence
 
-$
+$$
 c\,\mu(B_r)\le(\mu*K)(B_{r+1/H})\ll 2^d(r+1/H).
-$
+$$
 
 Given $Z=z$, a change in any bit requires the starting point to lie in $B_{\|z\|_\infty}$, including when either endpoint is a tie. By independence, the probability that the word changes is at most $\mathbb E\,\mu(B_{\|Z\|_\infty})\ll2^d/H$. Integrating the smoothed density over the preimage of any word event costs a further $O(1/\log T)$, giving the stated bound.
 
-Keep the unknown common phase and labelled readings above, insert the word on the preparation side, and execute the full native alphabet on $D_4$. Preserving clock equivalence requires exactly that the right factor preserve the unoriented $i$ axis. In the ideal walk the axis moves to either of the other two with equal probability. Its return probability obeys $p_0=1$ and $p_{d+1}=(1-p_d)/2$, giving $p_d=[1+2(-1/2)^d]/3$. The encoded preservation probability is within $\Delta_{T,d}$ of $p_d$. It is exactly zero at one step and $1/2+O(1/\log T)$ at two. The same additive bound holds for the mean of every $[0,1]$-valued word statistic. For instance, for a fixed input and rank-two observer plane, the mean memory share conditional on a preserving double gate is $1/2+O(1/\log T)$, since the ideal conditioning event has probability $1/2$. Reading $\gamma$ as well allows a record-by-record test of $W_d=W_d(x(\gamma))$. An independently sampled uniform word passes that test with probability only $64^{-d}$. A physical timing comparison additionally requires a calibrated path and clock coupling.
+Keep the unknown common phase and labelled readings from the [phase-sampling setup](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification), insert the word on the preparation side, and execute the full native alphabet on $D_4$. Preserving clock equivalence requires exactly that the right factor preserve the unoriented $i$ axis. In the ideal walk the axis moves to either of the other two with equal probability. Its return probability obeys $p_0=1$ and $p_{d+1}=(1-p_d)/2$, giving $p_d=[1+2(-1/2)^d]/3$. The encoded preservation probability is within $\Delta_{T,d}$ of $p_d$. It is exactly zero at one step and $1/2+O(1/\log T)$ at two. The same additive bound holds for the mean of every $[0,1]$-valued word statistic. For instance, for a fixed input and rank-two observer plane, the mean memory share conditional on a preserving double gate is $1/2+O(1/\log T)$, since the ideal conditioning event has probability $1/2$. Reading $\gamma$ as well allows a record-by-record test of $W_d=W_d(x(\gamma))$. An independently sampled uniform word passes that test with probability only $64^{-d}$. A physical timing comparison additionally requires a calibrated path and clock coupling.
 
 Each prescribed depth-$d$ word has relative frequency error $O(2^d/\log T)$ through height $T$ when $\log T\ge C2^d$. [Individual word frequencies and phase stability](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
 
 **How narrow can the Poisson preparation be for growing gate words?** Sample one actual signed ordinate with analytic multiplicity and weights proportional to $P_a(\gamma-U)$, where $P_a(t)=a/[\pi(a^2+t^2)]$. Use that ordinate throughout the six-prime gate word. Let $T\le U\le2T$, $a\le\sqrt T$, and put $H=\lfloor\log(a/(48\log\log T))/\log 30030\rfloor$. For $H\ge2$ and sufficiently large $T$, the whole-word error in total variation is
-$
+
+$$
 O\!\left(\frac{2^d}{H}+\frac1{\log T}\right).
-$
+$$
+
 Thus the Poisson width may grow with $a/\log\log T\to\infty$, and the word law still converges whenever $2^d=o(\log(a/\log\log T))$.
 
 For a nonzero integral mode with $\|k\|_\infty\le H$, choose the sign so $\lambda=\sum_p k_p\log p>0$. Write $X=e^\lambda=A/B$ in lowest terms. Then $AB\le30030^H\le a/(48\log\log T)$ and $\lambda\ge1/A$. Apply the Guinand–Weil formula to $h(t)=P_a(t-U)e^{i\lambda t}$. This test is analytic in $|\Im t|\le3/4<a$ for large $T$ and decays quadratically on each horizontal line there. With angular Fourier variable $s$, its transform is $e^{-a|s-\lambda|}e^{iU(\lambda-s)}$. An exact prime-power resonance at $n=X$ therefore contributes $-\Lambda(X)/(2\pi\sqrt X)$. All other positive-frequency terms near $X$, for $X/2\le n\le2X$, satisfy $|\log(n/X)|\ge|n-X|/(2X)$. The nearest nonresonant integer is at least $1/B$ away and successive integers on each side are one apart. Summing the geometric tails costs $O(e^{-a/(2A)})$ since $\log(2X)/\sqrt X$ is bounded and $a/(2X)\ge24\log\log T$. The farther prime terms cost $O(2^{-a/2}\sqrt X\log(2X))$ by extracting $2^{-a/2}$ and summing the remaining power tails. The negative-frequency prime terms are $O(2^{-a/2})$.
@@ -251,7 +253,7 @@ $$
 n_\alpha\sim\frac{2\eta Z\log(1/\alpha)}
  {mga\,c^m\log(1/c)} .
 $$
-Indeed the mean click probability is $p=(1-F(g\Delta))/2$, and the no-click probability is $(1-p)^n$. For the reflected routes the initial bearing uses $(m,a)=(1,1)$, the relative parallel transport $(2,1/2)$, and the quarter-route chord $(2,1/4)$. Comparing the projected length of either broken route with the direct one gives $(3,1/12)$. Each comparison requires a gain calibrated in its own units. Under a fixed finite spectral preparation with positive second moment $\mu_2$, the same click probability instead behaves as $\mu_2g^2a^2c^{2m}/4$. The bandwidth and independent trial preparation belong to the detector model.
+Indeed the mean click probability is $p=(1-F(g\Delta))/2$, and the no-click probability is $(1-p)^n$. For the [reflected routes](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-mirrored-right-arcs) the initial bearing uses $(m,a)=(1,1)$, the relative parallel transport $(2,1/2)$, and the quarter-route chord $(2,1/4)$. Comparing the projected length of either broken route with the direct one gives $(3,1/12)$. Each comparison requires a gain calibrated in its own units. Under a fixed finite spectral preparation with positive second moment $\mu_2$, the same click probability instead behaves as $\mu_2g^2a^2c^{2m}/4$. The bandwidth and independent trial preparation belong to the detector model.
 
 `ARGUED` The maximum ordinate $T$ recorded by the detector may increase as the arc shrinks. Let $F_T$ retain only $|\gamma|\le T$ and renormalize by the retained mass $Z_T$. As $s\downarrow0$ and $T\to\infty$ with $sT\to b\in(0,\infty)$,
 $$

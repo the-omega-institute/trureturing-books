@@ -72,88 +72,12 @@ $$
 
 ## 两条校准横向探针的锐二阶亏量 {#ou-fiber-transverse-quadratic-loss}
 
-`ARGUED` 以恒等和绕 $i$ 半转为球心，取半径为 $\alpha-t$ 和 $\pi-\alpha-t$ 的两个转角球。允许任取两条横向单位探针和共同正交实验室标架，记最佳清洁盒距为 $D_{\rm free}(\alpha,t)$。若有需要，交换两球并转动实验室标架，使 $0<\alpha<\pi/2$。当 $\alpha\ne\pi/4$，令 $a=\sin(2\alpha)$、$r=\cos(2\alpha)$。则
+在一般配置角下，自由选取两条横向探针会产生二阶分辨率亏量。原生探针在同一比较中可有一阶亏量。两者的接触点计算与随间隙改变标架的估计见[横向探针的完整计算](appendix-a-two-shape-tangent-clocks.md#ou-fiber-transverse-quadratic-loss-derivation)。
 
-$$
-\lim_{t\downarrow0}\frac{2\sin t-D_{\rm free}(\alpha,t)}{t^2}
-=\frac{2\cos\alpha}{a}\,V(a,r).
-$$
-
-最优设计有两类，将两处接触切向分别对准同一条实验室坐标轴或两条不同的坐标轴。第一类的探针夹角模 $\pi$ 为 $2\alpha$，共同坐标轴的正交实验室平面可从轴向标架转过 $\theta$。允许坐标改号和换序后可取 $0\le\theta\le\pi/4$。第二类的探针夹角模 $\pi$ 为 $2\alpha+\pi/2$，第三条实验室坐标轴沿旋转轴。
-
-当 $r>0$，归一化系数 $V$ 及对应设计如下。令 $F_{\rm diag}(a,r)=\max_{0\le y\le\sqrt2}y(\sqrt2-a-r y)$。
-
-| 范围 | $V(a,r)$ | 实验室对准坐标轴 |
-|---|---:|---|
-| $a\le(\sqrt2-1)/2$ | $a(1+a)/r$ | 两条轴 |
-| $(\sqrt2-1)/2\le a\le\sqrt2-1$ | $1/(4r)$ | 同一条轴，$\theta=0$ |
-| $a\ge\sqrt2-1$ | $F_{\rm diag}(a,r)$ | 同一条轴，$\theta=\pi/4$ |
-
-当 $r<0$，令 $b=-r$，并记 $b_0\in(1/5,1/4)$ 为 $4b_0^4+4b_0-1=0$ 的正根。下表第二行取 $\sin\theta=(1+b-\sqrt{2b(1+b)})/a$。
-
-| 范围 | $V(a,r)$ | 实验室对准坐标轴 |
-|---|---:|---|
-| $0<b\le1/17$ | $2(1+b)-\sqrt2a$ | 同一条轴，$\theta=\pi/4$ |
-| $1/17\le b\le b_0$ | $(1+b+\sqrt{2b(1+b)})/2$ | 同一条轴，$\theta$ 随 $b$ 变化 |
-| $b\ge b_0$ 且 $a\ge1/2$ | $1/(4b)$ | 两条轴 |
-| $a\le1/2$ | $a(1-a)/b$ | 两条轴 |
-
-### 接触点的二阶问题 {#ou-fiber-transverse-quadratic-contact}
-
-两对轴向测地线见证的转角为 $\pm(\alpha-t)$ 与 $\pm(\alpha+t)$，每对取同号。其报告差是相应有向接触切向的 $2\sin t$ 倍，切向与 $t$ 无关。首阶系数为一的设计必须在每处接触有一个实验室坐标饱和。如果同一探针在两处都饱和，或有两条探针在同一处都饱和且另一处也有饱和坐标，则 $2\alpha$ 必为 $\pi/2$ 的整数倍。在所给角域，两处由不同探针饱和。比较其切向，得到上述两类设计。
-
-以饱和探针为基准，去掉共同的轴向四元数相位。设 $X,Y$ 为两个提升的横向部分，$\lambda=\cot(\alpha/2)$。在正接触处，饱和读数超出轴向见证的横向二次项为
-
-$$
-\lambda |X|^2+\lambda^{-1}|Y|^2+\operatorname{Im}(Y^2-X^2).
-$$
-
-第一球边界固定实部为 $\cos((\alpha-t)/2)$，第二球边界固定轴向分量为 $\sin((\alpha+t)/2)$。正接触附近，余下的实部或轴向分量是正平方根，其展开给出极限系数 $\lambda,\lambda^{-1}$。平面读数块 $z\mapsto w^2z+v^2\bar z$ 给出最后的虚部差。固定分量向两球内部的偏移 $\rho_1,\rho_2\ge0$ 的系数都严格为正。接触附近的平方根对 $|X|^2,|Y|^2,\rho_1,\rho_2$ 光滑，故当 $t,X,Y,\rho_1,\rho_2$ 趋零时，线性与二次项后的余项是 $o(|X|^2+|Y|^2+\rho_1+\rho_2)$。固定 $Y-X$ 再对 $X$ 最小化，得到 $\cos\alpha\operatorname{Im}((Y-X)^2)$。两个二次型矩阵 $\lambda I-J$、$\lambda^{-1}I+J$ 的和为 $(\lambda+\lambda^{-1})I$，积为 $(\lambda-\lambda^{-1})J$，其中 $J$ 的对角元为零、其余元素为一。
-
-测地线见证将最小报告差限制在 $2\sin t$ 以下。两条不平行探针的报告与其叉积可恢复转动，并给出局部 Lipschitz 界。因此最小报告差对应的旋转相距 $O(t)$，在任意收敛子序列上趋于同一接触。其横向分量差也是 $O(t)$。配方可得下界，其中有 $|X|^2$ 量级的正项和各向内偏移的正项，余项为 $O(t|X|+t^2)$ 及可被上述正项吸收的部分。与测地线上界比较，得到横向分量为 $O(t)$，向内偏移为 $O(t^2)$。
-
-写 $Y-X=t(x+\mathrm{i}y)$，记某类设计的探针夹角为 $d\in(0,\pi)$。轴向读数差除以 $2t$ 后，饱和探针给出 $-y$，另一探针给出 $u=x\sin d-y\cos d$。另一探针的测地线差在互补横向方向上按此尺度为 $\sin d$。同轴一类令 $c=\cos\theta$、$s=\sin\theta$，其未饱和坐标的约束为
-
-$$
-|y|\le1/c,\qquad |c\sin d+s u|\le1,\qquad |-s\sin d+c u|\le1.
-$$
-
-$u$ 的端点中最大绝对值为
-
-$$
-U=\max\left\{\frac{1-s\sin d}{c},
-\min\left(\frac{1-c\sin d}{s},\frac{1+s\sin d}{c}\right)\right\},
-$$
-
-其中 $\theta=0$ 时 $U=1$。二次项在 $x,y$ 同时改号时不变，因此在此接触处最坏的二阶亏量为
-
-$$
-\frac{2\cos\alpha}{\sin d}\max_{0\le y\le1/c}y(U-y\cos d).
-$$
-
-异轴一类的第三条轴沿旋转轴，因此 $|y|\le1$、$|u|\le1$。这里 $\sin d=|r|$、$\cos d=-\operatorname{sgn}(r)a$。系数除以 $2\cos\alpha/a$ 后为 $(a/|r|)\max_{0\le y\le1}y(1+\operatorname{sgn}(r)a y)$。
-
-取约束的内点，可在两球边界上实现小 $t$ 的可行见证。测地线见证对每个未饱和坐标都有严格余量，所以边界点可以取内点极限。与最小报告对的局域化合用即得固定设计的系数。
-
-### 随间隙改变的实验室标架 {#ou-fiber-transverse-quadratic-moving-frame}
-
-对趋于最优的设计序列取收敛子序列。固定标架的 $O(t^2)$ 亏量迫使极限设计的首阶系数为一。每处接触的饱和坐标唯一，其余坐标都有首阶余量。测地线见证给出饱和实验室坐标轴的 $O(\sqrt t)$ 对准误差。该坐标轴沿旋转轴的分量更小，为 $O(t)$。若更大，则取幅度为 $t$ 且符号合适的横向变化，仍保留其他坐标的首阶余量，但使饱和坐标的亏量超过 $t^2$ 量级。
-
-除以 $t^2$ 后，轴向倾斜贡献关于 $y$ 的线性项。测地线失准的非负亏量是 $2\sin t$ 乘以一减对准点积，也可以保留到这一阶。两处切向对准不同轴时，每处接触的约束域中心对称，取一点与其相反点中较大的亏量，至少是零倾斜时的亏量。对准同一轴时，用探针平面内的半转共轭并交换两条探针即可处理负接触。其有向饱和切向与归一化轴向都反转，故线性倾斜项系数相同。互补横向方向维持原向，允许的轴向区间因此反射。在正接触取 $(x,y)$、负接触取 $(-x,-y)$，两个线性贡献中较大者非负。取最坏点后即得到与零倾斜相同的亏量下界，固定标架也取得该系数。
-
-### 实验室正交补的最小化 {#ou-fiber-transverse-quadratic-tilt}
-
-同轴一类取 $d=2\alpha$，归一化目标为 $\max_{0\le y\le1/c}y(U-r y)$。当 $c-s\ge a$，$U=(1+as)/c$。当 $c-s\le a$ 且 $(c+s)a\le1$，$U=(1-ac)/s$。当 $(c+s)a\ge1$，$U=(1-as)/c$。第一段上 $U\ge1$，最优点在 $\theta=0$。
-
-当 $r>0$，第二、三段上的无约束二次最大值 $U^2/(4r)$ 随 $U$ 下降。第二段有 $c\ge a$，因为当 $a>1/\sqrt2$ 时，取到 $c=a$ 已有 $a(c+s)\ge1$。第三段有 $a\ge1/\sqrt2\ge s$。由这两段的导数可见 $U$ 下降。对端点值 $U/c-r/c^2$ 令 $z=\tan\theta$。第二段的导数符号由 $z^2-1+a/\sqrt{1+z^2}-2r z^3$ 决定，由 $a/\sqrt{1+z^2}\le1/(1+z)$、$r\ge\sqrt{2z}/(1+z)$ 知它非正。第三段对 $s$ 的导数分子为 $-a(1+s^2)+2s(1-r)\le-a(1-s)^2$。因此只需比较 $\theta=0,\pi/4$，两者在 $a=\sqrt2-1$ 取同值，此时 $U(\pi/4)=1$。再与异轴一类比较，由 $1=4a(1+a)$ 得同值点 $a=(\sqrt2-1)/2$。
-
-当 $r=-b<0$，最优 $y=1/c$。由 $U\ge(1-as)/c\ge b$，同轴值至少为 $2b$。当 $b\ge1/(2\sqrt2)$，异轴值已较小。对剩下的 $b$，第二段在 $z=1/5$ 之前结束，由 $z(z+z^2-1)/(1+z)+2b z^3<0$ 知其导数为负。第三段在 $s<1/5$ 开始，此处 $(1+b-as)/(1-s^2)$ 小于 $1+b$ 且仍在递减。直到 $b=1/17$，它都在 $s=1/\sqrt2$ 取最小值。其后最小值在 $a s^2-2(1+b)s+a=0$ 的较小根。所得值在 $b_0$ 与异轴值 $1/(4b)$ 相交，得到表中各区间。
-
-### 原生门字母表保留的分辨率 {#ou-fiber-transverse-native-mixtures}
-
-《量子几何》§38.18 的原生双侧词作用为 $q\mapsto Lq\bar R$，左右因子为 Hurwitz 单位。共同左因子可吸收到实验室标架。右因子把霍普夫轴送到带符号的坐标轴，故原生横向探针为 $\pm j,\pm k$。取与旋子无关的标签混合，保持共同左因子及横向均值，所得有效方向为 $v=u j+w k$，其中 $|u|+|w|\le1$。对任意一对候选旋转和固定实验室坐标，$v$ 的绝对报告差不超过 $j,k$ 的两个绝对报告差中较大者。两条未混合的轴也可用，因此在每个间隙，固定原生标签混合的最优分辨率与直接读两条原生轴相同。[原生门地址](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
-
-两条原生轴相对于 $2\sin t$ 的最佳首阶系数为 $\cos(\operatorname{dist}(2\alpha,(\pi/2)\mathbb Z)/2)$。在一般角度由此产生一阶亏量，自由校准横向探针则为上述二阶亏量。§38.18 中经校准的同钟比较使用经典 RH 得到单位 Cayley 半径。确定观测几何后，上述亏量计算适用于其两个候选转角球。[原生标架计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297632925)
+- <a id="ou-fiber-transverse-quadratic-contact"></a>[接触点的二阶问题](appendix-a-two-shape-tangent-clocks.md#ou-fiber-transverse-quadratic-contact-derivation)
+- <a id="ou-fiber-transverse-quadratic-moving-frame"></a>[随间隙改变的实验室标架](appendix-a-two-shape-tangent-clocks.md#ou-fiber-transverse-quadratic-moving-frame-derivation)
+- <a id="ou-fiber-transverse-quadratic-tilt"></a>[实验室正交补的最小化](appendix-a-two-shape-tangent-clocks.md#ou-fiber-transverse-quadratic-tilt-derivation)
+- <a id="ou-fiber-transverse-native-mixtures"></a>[原生门字母表保留的分辨率](appendix-a-two-shape-tangent-clocks.md#ou-fiber-transverse-native-mixtures-derivation)
 
 ## 三套逐边计时能恢复什么？ {#ou-fiber-clock-local-metric}
 
@@ -752,6 +676,28 @@ $$
 [m_-,m_+]=[0.874977035601,0.895297569688],
 $$
 所以有限变速率且两端静止时明确不可配平。保留同一个上限 $U=3/4$ 并允许可测补相时，基线区间两端约为 $0.808160043301$ 与 $0.905538513814$，上述 $m$ 的包围严格落在区间内部。两枚极值速度剖面的半和均值恰为 $3/10$；在 $s_k=(k+1/2)L/65536$、$0\le k<65536$ 处取钟被积函数的中点平均，得到约 $0.887926308955$。RH 只通过第三章冻结声明 D5/S3/Zeros/GRH.riemannHypothesis 输入 $\rho=1/2+i\gamma$，从而 $| (\rho-1)/\rho |=1$；它保留 Cayley 半径，舍去纵坐标、重数和谱权。本算例没有素数计数、平滑或零点侧误差项。
+
+### 两路同时补相且始末纤维静止 {#ou-fiber-clock-rest-cap}
+
+`MODEL` 外弧和 S 弧都可施加连续纤维速度。要求两路从同一带符号旋子出发，终点带符号旋子相同，随行钟始终同读，并选取最短有号相对补相分支。若两路始末的纤维速度都为零，共同峰值速率的下确界是多少？仍取共同平面弧长 $s\in[0,\pi]$，时刻 $t=s/v$，外弧 $z_O=-e^{-is}$，S 弧依次为 $z_S=-(1+e^{-2is})/2$ 和 $(1+e^{2is})/2$，接点为 $s=\pi/2$。所选单位图来自半径标定 $R=|(\rho-1)/\rho|$，因为 $R^2-1=(1-2\operatorname{Re}\rho)/|\rho|^2$，[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 给 $R=1$。
+
+`ARGUED` 从同一带符号初旋子水平提升，两路水平速率平方除以 $(av)^2$ 分别为 $1/4$ 和 $(1+\cos^2s)^{-2}$。S 弧的水平末态是外弧末态右乘 $-i$。把两条右相位连续展开，并令 $\chi_O(0)=\chi_S(0)=0$。有号末态相同要求 $\chi_O(\pi)-\chi_S(\pi)=-\pi/2+2\pi m$，其中 $m\in\mathbb Z$。以下取最短分支 $m=0$。置 $\beta=av\in(0,1)$、$k=b/a$、$x_R=-k\chi_R'$（$R=O,S$），要求两个 $x_R$ 连续。累积固有时逐时相等正好要求
+
+$$
+x_O^2-x_S^2=D(s),\qquad D(s)=(1+\cos^2s)^{-2}-1/4 .
+$$
+
+共同三维速率上限 $w<1$ 必须满足 $w\ge\beta$，因为接点水平速率就达到 $\beta$。写 $K=\sqrt{(w/\beta)^2-1/4}$、$Y=\sqrt{K^2-D}$，用尖括号表示弧长平均。开区间内 $D>0$，连续性和最短分支的净相位条件 $\langle x_O-x_S\rangle=k/2>0$ 选出 $x_O>0$。由 $|x_S|\le Y$，差值 $\sqrt{D+x_S^2}-x_S$ 介于 $K-Y$ 与 $K+Y$ 之间。端点速度自由时，可取 $x_S=\lambda Y$、$x_O=\sqrt{D+x_S^2}$，令 $\lambda$ 遍历 $[-1,1]$，故此分支可行的尺度比恰为闭区间
+
+$$
+L(K)=2(K-\langle Y\rangle)\le k\le U(K)=2(K+\langle Y\rangle).
+$$
+
+加入 $x_O(0)=x_S(0)=x_O(\pi)=x_S(\pi)=0$ 后，两个边界都不可达到。取等会强制在整个内部 $x_O=K$，违反端点连续性。反过来，把上述 $x_S$ 乘以 $\min(1,s/\epsilon,(\pi-s)/\epsilon)$，其中 $0<\epsilon<\pi/2$，再由平方差取正根得到 $x_O$。两速度均连续且在端点为零。当 $\epsilon\downarrow0$，两极端剖面的净相位分别趋向原边界，连续改变 $\lambda$ 可取遍内部的每个 $k$。故在最短分支且纤维端点静止时，固定 $w$ 的可行区间恰为 $(L(K),U(K))$。
+
+令 $K_0=\sqrt3/2$、$K_c=\sqrt{\beta^{-2}-1/4}$。$L,U$ 都连续，$L$ 严格递减，$U$ 严格递增，所以在最短分支，纤维端点自由与静止时的严格类时可行域均为 $L(K_c)<k<U(K_c)$。两类的速率上限下确界均为 $\beta$（若 $k\in[L(K_0),U(K_0)]$），其余可行点由 $L(K)=k$ 或 $U(K)=k$ 反演得到 $\beta\sqrt{K^2+1/4}$。端点自由时下确界可达到。要求纤维端点静止时，只有 $L(K_0)<k<U(K_0)$ 能达到下确界，其余可行点可用任意严格高于下确界且小于一的上限配平。取 $\beta=3/5$，自由端点的闭区间在 $w=\beta$ 时两端约为 $0.45385$ 与 $3.01025$。纤维端点静止时 $k=1$ 仍可同钟，而恰取闭区间任一端点就不能以 $w=\beta$ 配平。此处端点静止只指纤维分量，纤维加速度未加约束。等钟和有号末态保留两钟与终端旋子，基球途中位置仍有差别。
+
+若允许其他绕转分支，固定 $w$ 且端点静止时，充要条件改为存在 $m\in\mathbb Z$ 使 $L(K)<|1-4m|k<U(K)$。此时 $2\langle x_O-x_S\rangle=(1-4m)k$，同时反转两速度可改变这个差的符号，并保持平方差和速率上限。例取 $\beta=3/5$、$k=1/13$，最短分支严格类时不可达，而 $m=-3$ 时 $13k=1$ 落入 $w=\beta$ 的开区间。 [最短相对补相的推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7328003667)
 
 ## 用基球位置分辨同钟的 S 弧和外半圆 {#ou-s-arc-ordered-hopf-tracks}
 

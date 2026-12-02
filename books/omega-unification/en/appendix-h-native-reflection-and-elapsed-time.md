@@ -242,6 +242,192 @@ With at least three distinct marks, strict convexity excludes $n\ne n'$, and the
 
 These conclusions assume exact relative weights $w$, known $\kappa$, and exact ray and clock readings. If $\kappa$ is unknown, a single persistent path identifies $z$. It distinguishes neither the sign of the original ordinate nor an occurrence label within an aggregated absolute ordinate. If relative weights are also unknown, $z\mapsto z+c$ and $w(u)\mapsto w(u)u^{-c}$ preserve every conditional kernel wherever $z+c>0$, giving further calibration ambiguity. The real-unit extension keeps finite strictly positive Borel weights. The classification, likelihood and limits are written deductions on the specified `MODEL`, valid for any finite or countable law of distinct finite positive marks with positive masses. Proved RH [@thm-ou-ch03-imported-rh] supplies the actual critical-line zero identity in the original model; these probability deductions are not new RH proofs.
 
+### Orbit return relaxation under the full Poisson mark law {#ou-native-poisson-return-relaxation}
+
+`ARGUED` Can the native source state approach uniformity at instruction epochs while its path retains memory of a hidden zero mark that is never redrawn? It can. Fix one complete finite signed orbit or complete ray orbit $O$, of size $d$, retaining all 64 addresses, the strict guard and address multiplicities. We derive the exact slow leading term of epoch returns, the Abel return term for the same source-holding clock, and a nonzero long-time averaged covariance of a bounded jump reading. Every result is conditioned on this fixed orbit; no limit is exchanged across different orbits.
+
+**The actual mark tail comes first.** Use the [full signed Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md), with fixed $a>0$ and $u\in\mathbb R$. If the positive ordinate $\lambda$ has multiplicity $m_\lambda$, its absolute-mark mass is
+
+$$
+p_\lambda=\frac{a m_\lambda}{Z_a(u)}
+\left[\frac1{a^2+(u-\lambda)^2}+\frac1{a^2+(u+\lambda)^2}\right].
+$$
+
+The frozen classical RH theorem [@thm-ou-ch03-imported-rh] supplies the critical-line positions of these actual zeros; it supplies neither native sampling nor physical calibration. Separately, use the Riemann-von Mangoldt zero count with multiplicities,
+
+$$
+N_+(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T).
+$$
+
+This is the version with remainder of the counting law used in the [spectral cutoff argument](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-spectrum-cutoff-refinement). For fixed center and width, the paired kernels sum to $2a/t^2+O(t^{-4})$. Stieltjes partial summation gives
+
+$$
+\begin{aligned}
+\int_{(T,\infty)}t^{-2}dN_+(t)
+&=-\frac{N_+(T)}{T^2}+2\int_T^\infty\frac{N_+(t)}{t^3}dt\\
+&=\frac{\log(T/(2\pi))+1}{2\pi T}
++O\!\left(\frac{\log T}{T^2}\right),\\
+q(T):=\sum_{\lambda>T}p_\lambda
+&=\frac{a}{\pi Z_a(u)}\frac{\log(T/(2\pi))+1}{T}
++O\!\left(\frac{\log T}{T^2}\right).
+\end{aligned}
+$$
+
+The boundary term at infinity vanishes, and integrating the kernel remainder gives $O(\log T/T^3)$; the counting remainder gives the larger displayed error. Thus $q(T)\sim A\log T/T$, where $A=a/(\pi Z_a(u))$. The law $p$ already combines both signs and multiplicities. No simplicity assumption or finite-window renormalization enters.
+
+**The spectral layers determine the leading term.** Write $P_z$ for the state transition matrix of the actual address kernel above on $O$. Its weights remain $w(v)e^{-z(-\log v)}=w(v)v^z$, with fixed $0<w(v)<\infty$ and $z=\kappa\lambda$, $\kappa>0$. Use the [overlap-layer definitions](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-levels): $U=v_1>\cdots>v_k$, $n_0=d$, $n_j$ is the number of components of the graph with overlap at least $v_j$, $n_k=1$, and $b_j=\log(U/v_j)$. The normalizing row sum is $m_Uw(U)U^z(1+o(1))$. The same min-max proof gives the nonconstant spectral gaps
+
+$$
+\begin{aligned}
+\nu_{j,\ell}(z)&=c_{j,\ell}e^{-b_jz}(1+o(1)),\\
+c_{j,\ell}&=\frac{w(v_j)\mu_{j,\ell}}{m_Uw(U)}>0,
+\qquad 1\le\ell\le n_{j-1}-n_j.
+\end{aligned}
+$$
+
+Here $\mu_{j,\ell}$ still comes from the layer Laplacian counting each address. Fixed positive weights change the prefactors $c$, but leave the exponents, component dimensions and following mixture coefficient unchanged. Conjugation transitivity makes the return at each state equal to the normalized trace. Under the original epoch product preparation, the hidden-mark return excess is
+
+$$
+\begin{aligned}
+E_n&:=\sum_\lambda p_\lambda(P_{\kappa\lambda}^n)(x,x)-\frac1d,\\
+E_n&=C_O\frac{\log\log n}{\log n}
++o\!\left(\frac{\log\log n}{\log n}\right),\\
+C_O&=\frac{a\kappa}{\pi Z_a(u)d}
+\sum_{j=1}^k(n_{j-1}-n_j)b_j.
+\end{aligned}
+$$
+
+To justify the infinite-mixture limit, take a mode with $b>0$ and put $L=\log n/(\kappa b)$. Fix $0<\epsilon<1$. At all sufficiently large marks its gap lies between $c_-e^{-\kappa b\lambda}$ and $c_+e^{-\kappa b\lambda}$. In this range below $(1-\epsilon)L$, the $n$th power of a positive transition eigenvalue is at most $\exp(-c_-n^\epsilon)$; the finitely many remaining marks each have a strictly positive gap. Above $(1+\epsilon)L$, the power tends uniformly to one, with error at most $c_+n^{-\epsilon}$. The middle band contributes at most its probability mass. Since $q((1\pm\epsilon)L)/q(L)\to(1\pm\epsilon)^{-1}$, squeezing and then taking $\epsilon\downarrow0$ makes this mode's contribution asymptotic to
+
+$$
+q(L)\sim A\kappa b\,\frac{\log\log n}{\log n}.
+$$
+
+Inverse address pairs give the spectral lower bound $-1/2$ for every $P_z$, so negative transition modes contribute at most $2^{-n}$ in absolute value. Modes with $b=0$ stay away from one at large marks and have a uniform gap on bounded mark intervals, hence decay exponentially. There are finitely many modes, giving $C_O$ by summation. This coefficient is positive exactly when the top-overlap graph is disconnected, namely $n_1>1$. If $n_1=1$, then $P_z$ tends to the connected top-layer kernel as $z\to\infty$. Continuity, connectivity on finite intervals and the lower bound $-1/2$ give a fixed $r<1$ such that $|E_n|\le(d-1)r^n/d$ for every $n\ge1$. When $k=1$, $b_1=0$, hence $C_O=0$, and this bound applies as well.
+
+**A complete native instance with positive coefficient.** Take the complete signed orbit of the Pell input $q=(1+2j+2k)/3$ above, with no restriction to the 96-state integral prefix. Its $G$ action is free, so $d=288$. Pair the eight factors $s_\alpha=(1+\alpha_1i+\alpha_2j+\alpha_3k)/2$ and evaluate $q\cdot s_\alpha q\bar s_\beta$. The eligible overlaps and address multiplicities are
+
+$$
+\begin{array}{c|rrrrrrrr}
+v&17/18&8/9&5/6&2/3&5/9&1/2&5/18&2/9\\
+c(v)&4&2&4&8&4&2&8&8
+\end{array}.
+$$
+
+The four top-layer pairs $(\alpha,\beta)$ are $(---,+--)$, $(-++,+++)$, $(+--,---)$ and $(+++,-++)$, with three entries in each sign string. The next layer has $(--+,-+-)$ and $(++-,+-+)$. These counts can be checked directly in the quaternion multiplication formula. We determine the components directly, avoiding counts from a restricted alphabet. Let $R$ be the Hurwitz automorphism $i\mapsto-i,j\mapsto k,k\mapsto j$, and put $p=s_{---}$, $r=s_{-++}$. The top layer consists exactly of $(p,Rp),(r,Rr)$ and their inverses. Since $\bar p r=k$ and conjugation by $p$ cycles the three coordinate axes, $p,r$ generate $H$. The top subgroup is therefore the graph $\{(A,RA):A\in H\}/\{\pm(1,1)\}$, of order 12. For the next-layer pair $A=s_{--+},B=s_{-+-}$, cancel the graph element with the same left factor to obtain $(1,(RA)^{-1}B)=(1,p)$. Conjugating these right factors by the graph generates the normal closure of $p$ in $H$, which is all of $H$: its noncentral commutator with a coordinate unit and its conjugates generate $Q_8$, and $p$ supplies the order-three quotient. Thus this layer generates all of $G$. Freeness converts the coset counts to $n_1=24,n_2=1$, with all later $n_j=1$, so
+
+$$
+C_O=\frac{23a\kappa}{288\pi Z_a(u)}\log\frac{17}{16}>0.
+$$
+
+The top layer was computed on the complete alphabet. Neither integral-prefix degrees nor its three-class counts were transferred to this orbit.
+
+### Abel returns for the same source-holding clock {#ou-native-source-held-abel-return}
+
+`ARGUED` Retain the actual paths, durations and cut phases of the [stationary source-holding preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations). Still fix $O$, and put $\tau_{\min}=-\log U>0$, $\tau_{\max}=\max T_O$, $m_z=m_O(z)$ and $\bar m_O=\sum p_\lambda m_{\kappa\lambda}$. Conditioned on this orbit, the component preparation has time-mark law $\alpha_\lambda=p_\lambda$, whereas the original Palm preparation has $\alpha_\lambda=p_\lambda m_{\kappa\lambda}/\bar m_O$. For each, define
+
+$$
+\begin{aligned}
+R_\alpha(t)&=\Pr_\alpha(X(t)=X(0)\mid O),\\
+\mathcal A_\alpha(s)&=s\int_0^\infty e^{-st}\left(R_\alpha(t)-\frac1d\right)dt.
+\end{aligned}
+$$
+
+Here $X$ reads the current signed state or complete ray, consistently with the choice of $d$. As $s\downarrow0$,
+
+$$
+\begin{aligned}
+\mathcal A_{p}(s)&=C_O\frac{\log\log(1/s)}{\log(1/s)}
++o\!\left(\frac{\log\log(1/s)}{\log(1/s)}\right),\\
+\mathcal A_{\mathrm{Palm}}(s)&=\frac{\tau_{\min}}{\bar m_O}C_O
+\frac{\log\log(1/s)}{\log(1/s)}
++o\!\left(\frac{\log\log(1/s)}{\log(1/s)}\right).
+\end{aligned}
+$$
+
+These are leading terms for Abel time averages. The proof makes no Tauberian inference of a sharp pointwise decay rate.
+
+**The exact holding-time transform.** Let $Q_z(t)_{xy}$ be the one-step probability of reaching $y$ from $x$ with duration $t$, summing addresses separately. Each $Q_z(t)$ is symmetric with row sum $f_{O,z}(t)$. Set
+
+$$
+\begin{aligned}
+B_z(s)&=\sum_{t\in T_O}e^{-st}Q_z(t),\qquad P_z=\sum_tQ_z(t),\\
+\phi_z(s)&=\sum_t e^{-st}f_{O,z}(t),\qquad
+g_z(s)=\frac{1-\phi_z(s)}{s m_z},\qquad L_z=I-P_z.
+\end{aligned}
+$$
+
+At an epoch origin, survival before the first completion has transform $(1-\phi_z(s))I/s$. Decomposing at that completion gives the renewal equation and the source transition transform $(1-\phi_z(s))(I-B_z(s))^{-1}/s$. At a stationary cut, the pending edge and residual time $r$ have joint density $Q_z(t)\,dr/m_z$ for $0<r<t$. Thus the first-completion transform is $(P_z-B_z(s))/(m_zs)$, and residual survival has transform $1/s-(1-\phi_z(s))/(m_zs^2)$. Joining this first segment to the epoch renewal equation gives the exact identity
+
+$$
+\begin{aligned}
+s\widehat F_z(s)&=I-g_z(s)L_z(I-B_z(s))^{-1},\\
+F_z(t)_{xy}&=\Pr_z(X(t)=y\mid X(0)=x).
+\end{aligned}
+$$
+
+The inverse exists because $\phi_z(s)<1$. This calculation retains source holding and does not replace it by exponential holding times.
+
+**A finite matrix argument uniform in the mark.** The constant row sums of the $Q_z(t)$ give
+
+$$
+I-B_z(s)=(1-\phi_z(s))I+L_{B,z},\qquad
+L_{B,z}:=\phi_z(s)I-B_z(s)\ge0.
+$$
+
+Comparing graph energies edge by edge, and using $1-e^{-st}=s\int_0^t e^{-sr}dr$, gives the quadratic-form bounds
+
+$$
+\begin{aligned}
+e^{-s\tau_{\max}}(s m_z I+L_z)
+&\le I-B_z(s)\le s m_z I+L_z,\\
+e^{-s\tau_{\max}}&\le g_z(s)\le1.
+\end{aligned}
+$$
+
+Invert on the orthogonal complement of the constants, multiply by $L_z\ge0$, and take traces. Commutation is unnecessary: $\operatorname{tr}(L_zD^{-1})=\operatorname{tr}(L_z^{1/2}D^{-1}L_z^{1/2})$ preserves order, and $\operatorname{tr}[L_z(s m_zI+L_z)^{-1}]\le d-1$. The exact transform therefore yields
+
+$$
+\frac1d\operatorname{tr}s\widehat F_z(s)-\frac1d
+=\frac1d\sum_{\ell=2}^d\frac{s m_z}{s m_z+\nu_\ell(z)}+O(s),
+$$
+
+uniformly for all $z\ge0$, with an error constant depending only on this orbit's $d,\tau_{\max}$. Mixing against any probability law of marks leaves an $O(s)$ error. The fractions are comparison quantities in the proof; $F_z$ still describes the actual process.
+
+Since $\tau_{\min}\le m_z\le\tau_{\max}$, for each mode with $b>0$ these fractions tend uniformly to zero and one on the two sides of $\lambda=(1\pm\epsilon)\log(1/s)/(\kappa b)$. The error below the lower threshold is $O(s^\epsilon)$, as is the finite-mark contribution. The preceding tail squeeze gives the same leading coefficient. Modes with $b=0$ contribute $O(s)$. Finally, the finite duration law concentrates on $\tau_{\min}$ as $z\to\infty$, so $m_z\to\tau_{\min}$ and
+
+$$
+\sum_{\lambda>T}\frac{p_\lambda m_{\kappa\lambda}}{\bar m_O}
+\sim\frac{\tau_{\min}}{\bar m_O}q(T).
+$$
+
+The bound $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ controls the difference directly, with no spectral moment assumption. Bounded transition probabilities and $\sum\alpha_\lambda=1$ justify all exchanges of Laplace integrals and mark sums. If the top graph is connected, its uniform positive gap also gives $\mathcal A_\alpha(s)=O(s)$, again without a pointwise time-decay assertion.
+
+### Observable jump memory after source-state relaxation {#ou-native-window-memory}
+
+`ARGUED` In either stationary preparation on the same fixed orbit, choose $0<h<\tau_{\min}$ and use the bounded finite-window reading
+
+$$
+J_h(t)=\mathbf1\{X(t+h)\ne X(t)\}
+$$
+
+to record a jump. At most one instruction completes in the window, and every strictly eligible edge changes the complete ray, so this remains observable after address erasure. The stationary residual formula gives $\mathbb E_zJ_h(0)=h/m_z$. Each completion contributes a time interval of length $h$ to this reading; these intervals are disjoint, with boundary error at most $2h$. Conditional on the mark, complete durations are IID and bounded, so the strong law gives $S_n/n\to m_z$. The initial residual is bounded, and the inverse-count inequalities give the completion count $C(T)/T\to1/m_z$. Consequently
+
+$$
+\frac1T\int_0^T J_h(t)dt\longrightarrow\frac h{m_z}
+\quad\text{almost surely}.
+$$
+
+$$
+\lim_{T\to\infty}\frac1T\int_0^T
+\operatorname{Cov}_\alpha(J_h(0),J_h(t))dt
+=h^2\operatorname{Var}_\alpha(1/m_{\kappa\lambda}).
+$$
+
+For the second identity multiply the first limit by $J_h(0)$, apply bounded convergence, use the conditional mean $h/m_z$, and subtract the square of the unconditional mean. Neither pointwise mixing nor nonarithmetic holding times are required; the Cesaro covariance is not a pointwise limit. The original full multiple-mark law gives strict positivity on every nonconstant-duration orbit: differentiating the finite sum gives $m'_z=-\operatorname{Var}_z(\tau)<0$, and both choices of $\alpha$ retain every mark. Constant-duration exceptions, single-mark preparations and the boundary $\kappa=0$ have zero variance. In general the exact criterion is whether $m_{\kappa\lambda}$ is constant almost surely under the chosen $\alpha$.
+
+This is an explicit observation consequence of the [persistent posterior](#ou-native-persistent-posterior-detail) and [stationary path memory](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory): vanishing epoch return excess and Abel return averages do not erase the common mark from distant jump windows. The result concerns complete rays on a fixed orbit. Body registration can hide jumps, and different orbits have no shared positive duration floor. Source holding, positive $w$, gain $\kappa$, time preparation and physical clock calibration remain specified `MODEL` contracts. RH supplies the arithmetic spectral positions; it selects none of these dynamical contracts and does not establish physical unification.
+
 <a id="ou-native-censored-epoch-filter-detail"></a>
 
 **Age censoring of an unfinished instruction.** `ARGUED` Extend the epoch record to a
@@ -657,6 +843,64 @@ The last expectation uses $\|f\|^2=2$ and $\langle f,P_\lambda^2 f\rangle=1/2$ a
 The specified rational height law and real Haar law both have $\mathbb E k=1/4$ and $\mathbb E(k\circ F)=3/4$. The [native path test of geometric reflection](appendix-a-actual-body-transport.md#ou-boundary-native-geometric-reflection) proves these means from $G$-invariance and gives the complete fixed two-instruction link pairing $-\|Ph\|^2<0$ for the full-support rational law, with $h=k-1/2$, including the persistent RH-mark extension. Ordinary time-index link reflection positivity remains as proved in this section.
 
 There is a separate exact vertex constraint for the selected minimal circular-arc body. The literal projective map from rational unit quaternions omits the two named half-beat rays $[1:1:0:0]$ and $[1:0:1:0]$, whose normalization would require a rational $c$ with $2c^2=1$. More generally the squared-norm square class of a rational ray is invariant under all 64 native orthogonal gates. Starting from $[1:0:0:0]$, of square class one, cannot reach either half-beat ray, of square class two, even on the entire rational projective carrier. The original selected meridians therefore require a vertex and connector map accounting for this square class and intertwining their stipulated past–future involution with the physical reflection. The block model, the Haar measure on the real carrier, and the elapsed-time obstruction provide concrete constraints on such a map.
+
+## Antipodal joining and the three possible spectral bands {#ou-boundary-native-acute-three-bands}
+
+`ARGUED` On a fixed complete signed orbit, the first threshold joining a spinor to its antipode is the whole-orbit connectivity threshold $B$. Before connection the signed components occur in antipodal pairs. On a free orbit, the component counts can decrease from $288$ through $96$ and $24$ to $1$. A fixed nonfree orbit can omit further decreases. Thus at most three overlap layers lower the component count and produce spectral bands. [Overlap levels and return probabilities](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-levels)
+
+Use the four tetrahedral vectors $\alpha_i$ of sign product $+1$, with squared norm three. If $R$ is the rotation by quaternion conjugation, set $D_{ij}=\alpha_i^\mathsf{T}R\alpha_j$ and $O_{ij}=(1+D_{ij})/4$. The matrix with rows $(1,\alpha_i^\mathsf{T})/2$ is orthogonal. It conjugates $\operatorname{diag}(1,R)$ to $O$, so $O$ is orthogonal of determinant one with row and column sums one. At cutoff $v>1/2$ a position contributes one inverse pair if $O_{ij}\ge v$ or $O_{ij}\le 1/2-v$. The first case has equal left and right sign products. The second uses the opposite right sign and overlap $1/2-O_{ij}$. The overlap-one addresses can be included here as self-loops. With a right increment in group coordinates, its action on the actual orbit is unchanged because it fixes the seed.
+
+Two occupied positions in a row or column force both types there. With two entries of one type, the sum of one forces an entry of the opposite type among the other two. Two occupied positions in one row also force an occupied position in a different row. Indeed, let $c=(4v-1)/3$. All rows and columns of $D/3$ have sum zero and squared norm $4/3$. If the other rows were empty, their entries would have modulus below $c$, giving $c^2>1/3$. In the occupied row, the smaller remaining entry $p$ after removing two qualifying entries has $p^2\le2/3-c^2<c^2$. The other three entries of its column lie in $(-c,c)$ and sum to $-p$. Their sum of squares is strictly below $2c^2+p^2$. On the closed cube the maximum at this sum occurs at a vertex with two entries $c,-c$. The column norm and the bound on $p$ instead give a sum of squares $4/3-p^2\ge2c^2+p^2$, a contradiction. The column version follows by transposition.
+
+If both types occur and there are two distinct axes on each side, the group generated by the qualifying addresses is the whole group. Take the ratio of two addresses of opposite types, after choosing the positive sign product on the left in each inverse pair. Its left factor lies in $Q_8$ and its right factor lies outside $Q_8$. The fourth power therefore gives identity on the left and an element outside $Q_8$ on the right. Each side generates $H$, since two different axes give distinct order-three subgroups of $A_4$. The conjugates of an element outside $Q_8$ normally generate $H$. Its commutator with a coordinate unit gives a noncentral element of $Q_8$, and conjugation supplies the other axes. Thus the right factor is in the generated subgroup, and the surjective left projection gives the full product. This handles repeated rows or columns and mixed types in a matching.
+
+A matching of one type extends to an orientation-preserving map of the four tetrahedral axes with their prescribed signs. Equal signs require an even permutation. Opposite signs require an odd permutation followed by negating all four vectors. With at most two matches, either parity can be chosen on the unused positions. For three or four matches of the wrong parity, reorder the columns by the forced permutation and, in the opposite-sign case, interchange $O$ with $J/2-O$ for the all-one matrix $J$. The result $F$ is orthogonal with determinant minus one and fixes the all-one vector. Its matched diagonal entries are at least $v$. Its trace is at most two, so four matches are impossible. With three, the fourth row is unoccupied. The centered entries of that row have absolute value below $v-1/4$ and squared sum $3/4$. This gives $v>(1+\sqrt3)/4>2/3$.
+
+Write $u$ for a unit $-1$ eigenvector of $F$ perpendicular to the all-one vector, and $t$ for the rotation cosine on the remaining two-plane. Its diagonal is
+$$
+F_{ii}=(1+3t)/4-(1+t)u_i^2.
+$$
+The three matched entries imply $u_i^2\le(1-v)/2<1/6$ there. Set $m=\max_{i\le3}|u_i|$. The first three coordinates have the same weak sign. With mixed signs, their magnitudes lie in $[0,m]$ and the zero sum would give $\|u\|^2\le6m^2<1$, by taking the maximum of the squared norm over the eight corners. With a shared sign, $u_4^2+m^2\ge5/6$. In fact, after choosing the first three magnitudes as $m,a,b$, this is equivalent to $2m^2-4(a^2+b^2)+2m(a+b)+2ab\ge0$. The expression is concave separately in $a,b$ and nonnegative at all four corners of $[0,m]^2$. It follows that the smallest matched diagonal plus $F_{44}$ is at most $(1+3t)/2-(5/6)(1+t)\le1/3$. Thus $F_{44}\le1/2-v$ and gives the opposite type. This excludes the wrong parity.
+
+The resulting axis map lifts to a normalizer of $H$, since it permutes the eight literal half-units. It turns the matched addresses into diagonal ones. A single inverse pair has order three and cannot exchange antipodes. Two matched axes generate the diagonal copy of $A_4$ and determine the axis map. Their conjugation action preserves the real coordinate of the transformed seed. This coordinate is nonzero. For a purely imaginary unit seed $p$, two matching overlaps above $1/2$ would require two squared projections $|\langle p,\alpha_i\rangle|^2>2$, since $4u_a-1=-3+2|\langle p,\alpha_i\rangle|^2$. Their sum is at most four by the largest eigenvalue of the two rank-one forms. Hence no disconnected threshold component contains an antipodal pair, including in nonfree orbits.
+
+The connectivity bound $B\ge1/2$ covers the last joining level. Before it the generated group can pass only from the trivial group to order three and then to the diagonal group of order twelve. A change of component count on the actual orbit requires one of these inclusions to be strict. At every disconnected level the signed and projective return plateaus agree because the projective component and vertex counts are both halved. For the free seed $(6,3,1,0)/\sqrt{46}$, exact quaternion multiplication gives all three drops at $44/46$, $40/46$ and $39/46$.
+
+### Return curves on a free orbit with all three bands {#ou-boundary-native-acute-three-band-return}
+
+`ARGUED` Suppose that adding the overlap layers $U,V,B$, in decreasing order, gives the three decreases in component count and the subgroup chain $1<C_3<D<G$, with $D$ a twisted diagonal $A_4$. The top layer consists of one inverse pair. Its components are triangles, so at fixed time $\tau$ the return tends to $1/3+(2/3)e^{-3\tau/2}$ in both the signed and projective representations.
+
+At $V$ the four $C_3$ components within each $D$ component form the natural four-point carrier of $A_4$. Its stabilizer of one point cycles the other three. Each of the $r$ critical addresses outside $C_3$ always leaves its current component, so the compressed adjacency has off-diagonal weight $r/3$. The counting Laplacian has eigenvalue $4r/3$ with multiplicity three in each $D$ component. The top row multiplicity is two, giving return limit $1/12+(1/4)e^{-2r\tau/3}$ at time $\tau(U/V)^s$ in both representations.
+
+At $B$, turn $D$ into the ordinary diagonal by the normalizer. The component of $(l,r)$ is given by $x=l\bar r\in H$. A critical increment $(a,b)$ after mixing within this component sends $x$ to $l k a\bar b\bar k\bar r$, with $k$ uniform in $H$. This is left multiplication by a uniform conjugate of $a\bar b$. Let $r_d$ count critical literal addresses with Hamming distance $d$ between the two sign triples in the new coordinates. For $d=1,2,3$, the real part of $a\bar b$ is $1/2,0,-1/2$, respectively. Distance zero contributes holding.
+
+| Antipodal parity | Representation | Counting Laplacian eigenvalue | Multiplicity |
+| --- | --- | --- | --- |
+| Even | Constant | $0$ | 1 |
+| Even | Nontrivial quotient characters | $3(r_1+r_3)/2$ | 2 |
+| Even | Adjoint | $r_1+4r_2/3+r_3$ | 9 |
+| Odd | Natural spinor | $r_1/2+r_2+3r_3/2$ | 4 |
+| Odd | Two quotient twists | $5r_1/4+r_2+3r_3/4$ | 8 |
+
+Uniform conjugacy-class averaging acts by character divided by dimension. The two nontrivial $H/Q_8$ characters give ratio $-1/2$ at odd distance after pairing inverses and ratio one at even distance. The adjoint and natural spinor ratios are $(4x^2-1)/3$ and $x$ for real part $x$. The two quotient twists multiply the spinor ratio by the quotient character. Subtracting the weighted ratios from the row sum gives the displayed eigenvalues. The listed representations exhaust the regular representation since their squared dimensions sum to $24$.
+
+For $q=(6,3,1,0)/\sqrt{46}$, the first two levels use respectively one and two opposite-sign pairs. They are the positions $(3,2)$ and $(1,3),(2,4)$ in the tetrahedral order $(-1,-1,1),(-1,1,-1),(1,-1,-1),(1,1,1)$. Their common normalizer extends the match by the permutation $(3,4,2,1)$ with signs reversed. At $39/46$ the same-sign positions $(1,1),(4,4)$ add four distance-one addresses in these diagonal coordinates. The intermediate return is $1/12+(1/4)e^{-8\tau/3}$. At time $\tau(U/B)^s$, the even and odd heat traces tend to $T_+=1+2e^{-3\tau}+9e^{-2\tau}$ and $T_-=4e^{-\tau}+8e^{-5\tau/2}$. The signed return tends to $(T_++T_-)/288$ and the projective return to $T_+/144$. The probability of returning with opposite sign conditional on return to the ray tends to $(1-T_-/T_+)/2$.
+
+### The first sign-return term after a diagonal stage {#ou-boundary-native-acute-critical-sign-onset}
+
+`ARGUED` Whenever the stronger subgroup is diagonal after the normalizer change, only Hamming-distance-one addresses move between its components at $B$. At least two entries on the same-sign diagonal of $O$ then exceed $B$, and all stronger addresses belong to that diagonal. A distance-two address would give $O_{ij}=B$ off the diagonal. If $i$ or $j$ has a stronger diagonal entry, the corresponding row or column has two entries of sum greater than $2B$. One other entry is then below $1/2-B$, giving a stronger off-diagonal address. Otherwise $i,j$ are the two other axes. Their rows are unoccupied above $B$, so the centered squared norm gives $B\ge(1+\sqrt3)/4>2/3$. Swap columns $i,j$. This gives the improper orthogonal matrix used above with three diagonal entries at least $B$. Its fourth diagonal is at most $1/3-B<1/2-B$, again yielding a stronger off-diagonal address.
+
+A distance-three address at $B$ would give $O_{ii}=1/2-B$. That row is unoccupied above $B$ and also gives $B\ge(1+\sqrt3)/4$. Write the transformed unit spinor as $w+\mathbf v$ and $r=\|\mathbf v\|$. The sum of the two stronger diagonal overlaps is at most $2-r^2$, since the sum of the corresponding two rank-one forms has top eigenvalue four. As both overlaps exceed $B$, every diagonal entry is at least $1-3r^2/2>3B-2>1/2-B$. Thus distance three is also excluded.
+
+This compression applies to a nonfree orbit with the diagonal stage as well. Its stabilizer normalizes the stronger subgroup because it preserves all address overlaps by conjugation. A pair normalizing the diagonal must have factors differing by a central sign. The pairs that differ by a minus sign negate the nonzero real coordinate of the transformed seed, so the signed stabilizer lies in the diagonal. The contracted signed carrier still has $24$ equally weighted components. At the $B$ time scale, use $\theta=\tau r_1/m_U$. The contracted walk jumps uniformly among the eight positive-real half-units at unit rate in $\theta$.
+
+The limiting opposite-sign probability conditional on return to the ray is
+$$
+\frac12\left(1-\frac{4e^{-\theta/2}+8e^{-5\theta/4}}{1+2e^{-3\theta/2}+9e^{-\theta}}\right)
+=\frac{\theta^3}{384}+O(\theta^4)
+\qquad(\theta\downarrow0).
+$$
+The formula uses the odd heat trace divided by the even one. Geometrically, after mixing within the diagonal components, a sign flip requires three positive half-unit jumps. Each of the eight triples made of three copies of the same half-unit has product $-1$. Any pair that can be completed to product $-1$ by a third positive-real half-unit must have real part $-1/2$, which requires that the first two sign triples agree. The cubic coefficient is therefore $(8/8^3)/3!$.
 
 ## The exact elapsed-time renewal law of the native Pell class contrast {#ou-pell-elapsed-renewal-law-detail}
 
