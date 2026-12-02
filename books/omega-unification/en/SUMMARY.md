@@ -125,6 +125,7 @@
     - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
+    - [Oriented Right-Angle Diagonals on the Arc Body](appendix-g-oriented-right-angle-diagonals.md)
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)
     - [Rational Arc-Body States and Matched Clocks](appendix-a-rational-arc-clock-classification.md)
     - [Matched Clocks for Physical Geodesic Right Joins](appendix-a-induced-geodesic-orthogonal-clocks.md)
