@@ -764,6 +764,10 @@ $$
 
 取约束的内点，可在两球边界上实现小 $t$ 的可行见证。测地线见证对每个未饱和坐标都有严格余量，所以边界点可以取内点极限。与最小报告对的局域化合用即得固定设计的系数。
 
+在分配角 $\alpha$ 不是 $\pi/4$ 的倍数时，每个允许的正角隙上，最优完整盒距均严格小于 $2\sin t$。若两轴平行，沿标量球冠的不同子午线取到偏离所有坐标轴的位移。若两轴不平行，测地线候选要求各接触处至少一个坐标饱和。若一处有两个坐标饱和，则两探针正交，另一处要有坐标饱和便要求 $2\alpha$ 是 $\pi/2$ 的倍数。因此在某一接触处仅有一个坐标饱和。交换两球可令 $0<\alpha<\pi/2$。保持第二个旋子的轴向分量不变，将其实分量 $a$ 改为 $\sqrt{a^2-u^2}$，并在饱和探针和它绕 $i$ 转四分之一圈的方向上加入 $u(\cos\chi,\sin\chi)$ 的横向分量。这保持角球边界。饱和值的二次系数为 $\sin\alpha-\cos\alpha\tan((\alpha+t)/2)+\sin(2\chi-\alpha)$。最后一项可取 $-1$，使系数为负。其余坐标仍有余量。设计空间紧致，故最优值严格低于测地线上界。[有限角隙的扰动计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+在对称分配 $\alpha=\pi/2$ 时，取探针 $j,k$ 和原生坐标轴。由实分量约束，第一球内的 $j$ 向对角读数至少为 $\sin t$。由轴向分量约束，第二球内的同一读数至多为 $-\sin t$。两条轴向测地线给出取等，故所有允许角隙的最优盒距为 $2\sin t$。
+
 ### 随间隙改变的实验室标架 {#ou-fiber-transverse-quadratic-moving-frame-derivation}
 
 对趋于最优的设计序列取收敛子序列。固定标架的 $O(t^2)$ 亏量迫使极限设计的首阶系数为一。每处接触的饱和坐标唯一，其余坐标都有首阶余量。测地线见证给出饱和实验室坐标轴的 $O(\sqrt t)$ 对准误差。该坐标轴沿旋转轴的分量更小，为 $O(t)$。若更大，则取幅度为 $t$ 且符号合适的横向变化，仍保留其他坐标的首阶余量，但使饱和坐标的亏量超过 $t^2$ 量级。
@@ -881,7 +885,7 @@ $$
 
 ## 抹去高度标签后，哪一阶矩还能辨路？ {#ou-clock-untagged-octave-even-moments}
 
-`MODEL` 取一个正零点高度 $\gamma\in[T,2T)$，按解析重数抽样。在临界线输入下，以 $x=T/\gamma$ 表示归一化尺度。零点计数给出极限倍频程密度 $x^{-2}$，支撑为 $[1/2,1]$。固定 $\kappa>0$，令短腿为 $b=\kappa\gamma/(\gamma^2+1/4)$，长腿为 $3b$。直达弧长为 $\arccos(\cos(3b)\cos b)$。乘 $T/\kappa$ 后，两腿的和与差在整段倍频程上一致趋于 $4x,2x$，直达弧一致趋于 $y=\sqrt{10}\,x$。以下矩方程使用这些极限半径。两次正交的边际符号各自公平，符号间的相关性可以依赖高度，故折行半径以概率 $t(x)$ 取 $4x$，以其余概率取 $2x$。读数只保留 $y$。[临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [倍频程模型与低阶矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
+`MODEL` 取一个正零点高度 $\gamma\in[T,2T)$，按解析重数抽样。以 $x=T/\gamma$ 表示归一化尺度。零点计数给出极限倍频程密度 $x^{-2}$，支撑为 $[1/2,1]$。固定 $\kappa>0$，令短腿为 $b=\kappa\gamma/(\gamma^2+1/4)$，长腿为 $3b$。直达弧长为 $\arccos(\cos(3b)\cos b)$。乘 $T/\kappa$ 后，两腿的和与差在整段倍频程上一致趋于 $4x,2x$，直达弧一致趋于 $y=\sqrt{10}\,x$。以下矩方程使用这些极限半径。两次正交的边际符号各自公平，符号间的相关性可以依赖高度，故折行半径以概率 $t(x)$ 取 $4x$，以其余概率取 $2x$。读数只保留 $y$。[临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [倍频程模型与低阶矩](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7301964333)
 
 `ARGUED` 要让第 $2j$ 阶矩相同，折行所选的外半径必须满足
 
@@ -968,7 +972,7 @@ $$
 
 若 $g\le0$，可选两校准使方差完全相同。样本第四累积量取 $\overline{Y^4}-3(\overline{Y^2})^2$。在标准高斯极限处其中心化影响函数为 $H_4(Y)=Y^4-6Y^2+3$，方差为 $24$。均值差在紧校准带上一致以 $\Delta_4\epsilon^4$ 为首项。精确配平方差后，两密度的相对 Hermite 展开从 $H_4$ 开始分离，单次卡方首项为 $\Delta_4^2\epsilon^8/24$。独立读数的似然极限与第四累积量中点阈值给出相同误判。首项试验量为 $96z^2\epsilon^{-8}/\Delta_4^2$，包括两个方差带正好接触。
 
-若 $c>0$ 且 $q=q(\epsilon)$ 趋零，配平方差后的密度差带有因子 $q$，因为 $q=0$ 时两律完全相同。对配平密度作 $q$ 微分后，第四项之后的 Hermite 余项在高斯加权范数中由 $O(q\epsilon^6)$ 控制。同一阈值和似然比较此时给出首项 $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$。若用实际零点择门，以经典 RH 为零点制备输入，并在该协议中标定异号概率。[零点窗门制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
+若 $c>0$ 且 $q=q(\epsilon)$ 趋零，配平方差后的密度差带有因子 $q$，因为 $q=0$ 时两律完全相同。对配平密度作 $q$ 微分后，第四项之后的 Hermite 余项在高斯加权范数中由 $O(q\epsilon^6)$ 控制。同一阈值和似然比较此时给出首项 $96z^2\epsilon^{-8}/[q^2\Delta^2(4S+\Delta)^2]$。若用实际零点择门，用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)确定制备所用零点的位置，并在该协议中标定异号概率。[零点窗门制备](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293931854)
 
 ### 用零增量参考读数校准方差 {#ou-orthogonal-variance-reference-clock}
 

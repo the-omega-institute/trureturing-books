@@ -1,11 +1,11 @@
 """Behaviour at the native FILEMAP and release evidence boundaries."""
 import json
 import os
+from pathlib import Path
 import subprocess
 import tempfile
-import unittest
-from pathlib import Path
 from textwrap import dedent
+import unittest
 from unittest.mock import patch
 
 from ci import harness_accept as accept, harness_check as check, testing
@@ -162,13 +162,9 @@ mise() { printf '%s\n' "$*"; }
             self.assertEqual(run.call_count, 1)
             old.files.add(profile)
             old.data[check.REGISTRY]["files"].append(row(profile))
-            check.selection(old, new, [check.REGISTRY])
-            workflow = ".github/workflows/file-checks.yml"
-            old.files.add(workflow)
-            old.data[check.REGISTRY]["files"].append(row(workflow))
             with self.assertRaisesRegex(ValueError, "old-book.md"):
                 check.selection(old, new, [check.REGISTRY])
-            self.assertEqual(run.call_count, 2)
+            self.assertEqual(run.call_count, 1)
 
     def test_unknown_edges_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown.py"):
@@ -204,3 +200,125 @@ class AcceptanceTests(unittest.TestCase):
             self.assertEqual(run.call_args.args[0], ["git", "merge-base", "--is-ancestor", landed, deployed])
             self.assertEqual(diff.call_args_list[0].args[0][-3:], [landed + "^1", landed, "--"])
             self.assertEqual(diff.call_args_list[1].args[0][-3:], [landed, deployed, "--"])
+
+
+def inventory_observations():
+    """Exercise the Python adapter for the decisions checked by the Verus proof."""
+    for required in (False, True):
+        for extra_file in (False, True):
+            for extra_row in (False, True):
+                files = ["common", "unregistered"] if extra_file else ["common"]
+                rows = [row("common"), row("absent")] if extra_row else [row("common")]
+                try:
+                    check.registry(Tree(rows, *files), required=required)
+                    outcome = "Accept"
+                except ValueError as error:
+                    expected_errors = {
+                        f"{check.REGISTRY}: unregistered path in candidate: unregistered": "UnregisteredPath",
+                        f"{check.REGISTRY}: registered path absent from candidate: absent": "AbsentPath",
+                    }
+                    outcome = expected_errors[str(error)]
+                print("registry", str(required).lower(), str(extra_file).lower(), str(extra_row).lower(), outcome)
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        (root / "plain").touch()
+        (root / "dir").mkdir()
+        (root / "file-link").symlink_to("plain")
+        (root / "dir-link").symlink_to("dir", target_is_directory=True)
+        (root / "dangling").symlink_to("absent")
+        paths = ["plain", "dir", "file-link", "dir-link", "dangling", "absent"]
+        listed = ("\0".join(paths) + "\0").encode()
+        with patch.object(testing.subprocess, "check_output", return_value=listed):
+            observed = testing.WorkingTree(root).files
+        for path in paths:
+            print("working", path, str(path in observed).lower())
+
+    workflow_observations()
+    recipe_observations()
+    for name in ("file-checks", "check", "pages", "unrecognized-workflow"):
+        path = f".github/workflows/{name}.yml"
+        print("maintenance", name, str(check.plan._harness_maintenance(path)).lower())
+
+
+def recipe_observations():
+    """Run the actual composite action's recipe step with mise replaced at its call boundary."""
+    source = (check.ROOT / ".github/actions/harness-tools/action.yml").read_text()
+    shell = dedent(source.split("    - id: recipes\n", 1)[1].split("      run: |\n", 1)[1])
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        output = root / "outputs"
+        steps = {}
+        names = ("judge-registration", "judge-filemap", "judge-ci")
+        recipes = []
+        for i, tool in enumerate(names):
+            recipe = f'[tools."http:{tool}"]\nversion = "1.2.{i}"\n'
+            pin = root / f"{tool}.toml"
+            pin.write_text(recipe)
+            recipes.append(recipe)
+            steps[tool] = {"outputs": {"pin": str(pin), "executable": str(root / tool / "bin")}}
+        env = {"COMPONENT_STEPS": json.dumps(steps), "GITHUB_OUTPUT": str(output), "RUNNER_TEMP": temporary}
+        for limit in range(len(names) + 1):
+            def link(argv, *, check):
+                i = linked.call_count - 1
+                assert check and argv == ["mise", "link", "--force", f"http:{names[i]}@1.2.{i}", root / names[i]]
+                if i == limit:
+                    raise subprocess.CalledProcessError(1, argv)
+            with patch.dict(os.environ, env), patch.object(subprocess, "run", side_effect=link) as linked:
+                try:
+                    exec(compile(shell, "harness-tools/action.yml", "exec"), {})
+                except subprocess.CalledProcessError:
+                    pass
+            published = output.exists()
+            if published:
+                label, path = output.read_text().strip().split("=", 1)
+                assert label == "pins" and Path(path).read_text() == "".join(r.rstrip() + "\n\n" for r in recipes)
+                output.unlink()
+            print("recipes", limit, linked.call_count, str(published).lower())
+
+
+def workflow_observations():
+    """Execute the shipping bash step with its two external commands substituted."""
+    workflow = (check.ROOT / ".github/workflows/check.yml").read_text()
+    step = workflow.split("      - name: Check the book FILEMAP for this change\n", 1)[1]
+    step = step.split("\n      - ", 1)[0]
+    env_block, script = step.split("        run: |\n", 1)
+    for var, field in [("DEFAULT_BRANCH", "repository.default_branch"), ("BEFORE", "before"), ("FORCED", "forced")]:
+        if f"          {var}: ${{{{ github.event.{field} }}}}" not in env_block:
+            raise AssertionError(f"missing workflow environment binding for {var}")
+    stubs = r"""
+git() {
+    case "$*" in
+        "rev-parse HEAD^1") echo FirstParent ;;
+        "merge-base HEAD origin/main") echo MergeBase ;;
+        "cat-file -e incoming^{commit}") [[ "$PRESENT" == true ]] ;;
+        *) echo "unexpected Git arguments: $*" >&2; return 1 ;;
+    esac
+}
+mise() {
+    [[ $# == 7 && "$1 $2 $3 $4" == 'run harness-check --ci --base' &&
+        "$6 $7" == '--head candidate' ]] || return 1
+    if [[ "$5" == incoming ]]; then echo Before; else echo "$5"; fi
+}
+"""
+    for pr in (False, True):
+        for empty in (False, True):
+            for forced_branch in (False, True):
+                for present in (False, True):
+                    result = subprocess.run(
+                        ["bash", "-eu", "-o", "pipefail", "-c", stubs + dedent(script)],
+                        env=dict(os.environ, DEFAULT_BRANCH="main", BEFORE="0" * 40 if empty else "incoming",
+                                 GITHUB_EVENT_NAME="pull_request" if pr else "push",
+                                 GITHUB_REF_NAME="other" if forced_branch else "main",
+                                 FORCED=str(forced_branch).lower(), PRESENT=str(present).lower(), GITHUB_SHA="candidate"),
+                        capture_output=True, text=True, check=True,
+                    )
+                    print("workflow", str(pr).lower(), str(empty).lower(), str(forced_branch).lower(),
+                          str(present).lower(), result.stdout.strip())
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--inventory-observations"]:
+        inventory_observations()
+    else:
+        unittest.main()
