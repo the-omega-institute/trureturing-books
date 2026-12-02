@@ -369,6 +369,23 @@ For integer $J$, if $B<(C+1)/2$ and $(C+1-2B)/N\le q$, the sharp condition for e
 
 Three heat-trace readings can also constrain the thermal weight below a cut. Use the analytic multiplicities of the positive zero ordinates $\gamma$ as spectral weights for energies $E_0+a\gamma^2$, with $a>0$. At the reference inverse temperature $\beta$, the normalized thermal weights give the dimensionless energy $Y=\beta a\gamma^2$. Use the high-temperature limits of its mean and central moments of orders two, three, four, and six as the calibration $(1/2,1/2,1,15/4,755/8)$. The comparison spectra allow $Y\ge0$ and fixed positive real spectral weights, with all three heat traces finite. [Zero counting and thermal weights in §3.2](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
 
+**Tail budget and cutoff multiplicity (hand derivation, `ARGUED`).** To identify the multiplicity at a known cut, subtract the known background of lower levels, set the cut at $y=0$, and take three readings at inverse cutoffs $0,h,2h$ with $h>0$. Set $x=e^{-hy}$ and place the nonnegative real tail measure $\tau$ in $[1/4,1/2]$ with total weight at most $B$. The exact readings are $S_j=J+\int x^j\,\mathrm d\tau$ for $j=0,1,2$, where $J$ is a nonnegative integer. Classical RH [@thm-ou-ch03-imported-rh] lets us use the same coordinate on the actual positive zero spectrum with $y=(\gamma^2-T^2)/L^2$ for $T,L>0$. Then $J$ gives the jump of the phase-rotated hard sum at $T$, with analytic multiplicities. The tail window and the subtracted background are inputs to the measurement. [Phase-rotated hard cutoff](ch03-s02-real-part-weights-and-phase-cancellation.md)
+
+Let $D$ be the minimum separation between the readings of spectra with different cutoff multiplicities, measured by the largest absolute difference of the three components. The table covers all budgets. Adjacent rows give the same separation at their common boundary. In the fourth row, set $u=(3B-8)/(6B-8)$.
+
+| $B$ | $D$ | Test polynomial $p(x)$ |
+| --- | --- | --- |
+| $[0,8/5]$ | $1-B/4$ | $x^2$ |
+| $[8/5,48/13]$ | $(15-3B)/17$ | $x^2-1/16$ |
+| $[48/13,4]$ | $(6-B)/10$ | $x(x-1/4)$ |
+| $[4,20/3]$ | $B/(9B-16)$ | $(x-u)^2$ |
+| $[20/3,25]$ | $(25-B)/121$ | $(x-3/8)^2$ |
+| $[25,\infty)$ | $0$ | |
+
+Write $p(x)=\sum_{j=0}^2p_jx^j$. On the tail window, $0\le p\le P=\max p$. The spectrum with higher $J$ therefore has a polynomial reading at least $p(1)-BP$ above the other one. Dividing by $\sum_j|p_j|$ gives the lower bound in the table. With error at most $\eta$ in each reported reading, round $(\sum_j p_j\widetilde S_j-BP/2)/p(1)$ to the nearest nonnegative integer. The error before rounding is at most $(BP/2+\eta\sum_j|p_j|)/p(1)$.
+
+To attain the bounds, let $\delta_z$ denote a unit tail weight at $z$. In the first four rows, the spectrum with $J=0$ has tail $B\delta_{1/2}$. The tails for $J=1$ in those rows are, respectively, empty, $(B-1-D)\delta_{1/4}$, $4(B/2-1-D)\delta_{1/4}$, and $(B-1+D)\delta_u$. In the fifth row set $m=B-1+D$ and $r=4(1+3m/8+D)-B$. The tail is $(B-r)\delta_{1/4}+r\delta_{1/2}$ for $J=0$ and $m\delta_{3/8}$ for $J=1$. These weights are nonnegative and each spectrum respects the tail budget. Substitution in the three moments gives absolute difference $D$ in the second moment in the first row and in moments zero and two in the second row. In the third row, moments one and two attain $D$. The fourth and fifth rows give the difference $(D,-D,D)$. At $B=25$, the fifth row gives identical readings and even uses integer tail weights. The same pair remains admissible at every larger budget. At $\eta=D/2$ the midpoint belongs to both closed error boxes, so uniform recovery holds exactly for $\eta<D/2$. For example, at $B=5$ the two spectra have tail weights $5$ at $1/2$ and $121/29$ at $7/22$, respectively. The sharp radius is $5/58$. The witnesses allow the levels to move within the given window. Integer weights or fixed nodes in the actual spectrum may improve the tolerance.
+
 **Two heat traces with known integer total weight.** Fix a known right-closed cutoff $T>0$. By the critical-line result [@thm-ou-ch03-imported-rh], the Landau hard sum at fixed frequency $\lambda$ jumps by $e^{i\lambda T}J$ at $T$, where $J$ is the analytic multiplicity at that ordinate.
 
 `MODEL` In the finite comparison spectrum, subtract the common earlier spectrum. Place each of the known total of $n$ remaining unit-weight atoms either at $y=T^2$ or in a separated open mass interval to its right. Atoms may coincide. Write $J$ for the number of cutoff atoms. For $0<u_1<u_2$, put $x=e^{-u_1(y-T^2)}$ and $p=u_2/u_1$. Multiply each heat trace by $e^{u_jT^2}$ to obtain $\sum x,\sum x^p$. Then $x=1$ represents the cutoff, and the right interval becomes $0<l<x<r<1$.
