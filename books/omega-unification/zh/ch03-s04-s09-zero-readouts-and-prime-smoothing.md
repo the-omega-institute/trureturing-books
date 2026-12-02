@@ -497,6 +497,12 @@ $$
 
 冻结定理 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 证明了 Mathlib 命题 $\mathrm{RiemannHypothesis}$，[第 3 章的 Fejér 间隙定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap)给出可直接使用的冻结等价式。记 $U$ 为该定理的积分 Mangoldt 余项，$M$ 为其第一 Li 质量。对每个 $0<c<1/48$，存在阈值，使 $U(x)\leq M\sqrt{x}-c(\log x)^2$ 对此后所有 $x$ 成立。[Lean 与 Mathlib 的核验说明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
+能否直接用有限个素数幂测量一个取遍零点的几何量？在乘积腰部固定第二个观察者，让第一个沿子午线移动。写 $f(s)=\cos(\sqrt2 s)/\sqrt2-1/2$、$q(s)=2+1/f(s)$、$r_0=f(0)$、$q_0=q(0)$。在前述共同规范动能系数的模型中，移动前后的系数比为 $e^{-(q(s)-q_0)/2}q_0/q(s)$。以 [@thm-ou-ch03-imported-rh] 为输入，对每个正零点纵标 $\gamma$ 取 $s_\gamma=r_0\arctan(1/(2\gamma))$。将系数比从一减去，再按零点重数加总，记所得读数为 $D$。每项随 $\gamma$ 的增大量级为 $\gamma^{-2}$，所以总和收敛。
+
+令 $v_\gamma=(1+\gamma^2)^{-1}$。单个亏量是 $v_\gamma$ 的解析函数，因为 $\sin^2(s_\gamma/r_0)=v_\gamma/(4-3v_\gamma)$，而腰部剖面对 $s$ 为偶函数。把完成函数 $\xi$ 的零点按正负纵标配对，$-\partial_z\log\xi(1/2+\sqrt{1-z})$ 的第 $j-1$ 个幂次的系数就是 $\sum_{\gamma>0}v_\gamma^j$，其中 $j\ge1$。在 $z=0$，素数幂通过 $\zeta'/\zeta$ 在 $3/2$ 的绝对收敛级数给出这些矩，还须计入完成函数中的极点消去因子和伽马因子。
+
+同一生成函数的展开中心可以右移，以便实际截断素数。取 $a=\sqrt{400-401t}$，在 $s=1/2+a$ 将每个素数幂的贡献展开到 $t^{134}$。使用 $n\le4096$ 的全部 $604$ 个素数幂及显式无穷位与极点项，连同第一正纵标大于 $14$ 的已知界，得到 $0.0026395476766742848848<D<0.0026395476766742848878$。其中高阶几何项的总误差小于 $3.58\times10^{-22}$，删去其余素数幂的误差小于 $1.07\times10^{-21}$。这也给出误差放大的具体尺度。在所用归一化下，若每个保留的 $\Lambda(n)$ 都有至多 $\epsilon$ 的独立绝对扰动，有限读数的最大附加绝对误差约为 $0.01075058\,\epsilon$。这个系数是该线性读数从输入最大范数到输出绝对值的算子范数。[配对零点、有限素数幂与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7355539516)
+
 `ARGUED` 令 $L=\log x$，在观测窗口中取均值为零、方差为 $v$ 的实位移 $S$，且 $|S|\leq h$。只要 $L-h$ 超过上述阈值的对数，便有
 
 $$
