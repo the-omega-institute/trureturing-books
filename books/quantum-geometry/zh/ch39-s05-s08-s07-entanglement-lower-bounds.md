@@ -288,6 +288,8 @@ $$
 对每个 $s$，所选半链长的并集具有自然密度零。到 $x$ 为止，其个数至多为对 $K\le \log x/\log\Lambda+O(1)$ 求和所得的 $\sum_K 2^K$，即 $O(x^{\log 2/\log\Lambda})$，且 $\Lambda>2$。这些长度否定了每个起点处沿全体偶数长度的中点熵发散。附录 O.2.6 的密度一发散仍成立，上文的中点熵对数下界子序列也给出同一起点处的无界性。典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order]
 
 跃迁趋于相等时，即使在熵有界的子列上，中点熵的下沿也会升高。[弱调制开链的中点熵](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
+
+将 Rényi 阶降到半长的倒数，会使极小的非零占据权重也改变熵密度。[趋零 Rényi 阶的中点熵密度](ch39-s05-s08-s07-s04-vanishing-renyi-entropy.md)
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="指定 Tribonacci 偶前缀的中点熵随替代次数交替"}

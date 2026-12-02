@@ -173,24 +173,34 @@ Let $C\in\mathbb R$ with $0\le C<\sqrt{3/2}$. There are $n\in\mathbb N$, $g:\mat
 If $\mathcal R(P_n^4,C)$ held at every finite length, it would contradict [@thm-appe-su2-tangent-width-four-lower]. Expanding the negation at a length where it fails gives the gain, positive budget, and, for each potential, a directed edge exceeding the proposed bound. The full proof is checked by the Lean kernel.
 :::
 
-**A finite obstruction at width three.** On $P_{2000}^3$ there is a noncommuting rational gain with largest triangle defect $e<2849/20000$ whose optimum radius $R$ exceeds $827/5000$. In particular $R/e>3308/2849>2/\sqrt3$. For $N=5000$ and $v\in\mathbb Z^3$ put
-$$
- Q(v)=(N^2-|v|^2,2Nv)/(N^2+|v|^2)
-$$
-in real and imaginary coordinates. This has norm one. Give increasing edges of lengths $1,2,3$ gains $A=Q(0,0,2768)$, $B=Q(-894,-97,9040)$, $C=Q(-58597,-6369,-5376)$, and reverse by inversion. The three possible triangle cosines are $A^2\cdot B,AB\cdot C,BA\cdot C$. Their minimum is below one and above $1-E^2/2+E^4/24$ for $E=2849/20000$, so $0<e<E$. The loops with products $U=CA^{-3}$ and $AUA^{-1}$ can both be based at zero by translating the first loop by one vertex and using edge $01$. Their imaginary parts are nonparallel, as the [rational certificate](../replay/cubic-path-quaternion-bound.py) verifies.
+**A finite obstruction at width three.** Take $n=150000$. In $P_n^3$, increasing vertex order is a perfect elimination order, and four consecutive vertices form a clique. The graph is therefore chordal with clique number four. The rational quaternion gains below have actual largest triangle defect $0<e<E=.109984552$ and optimal free fitting radius $R$ strictly greater than $r=.12811262$. Thus $R/e>r/E=32028155/27496138$.
 
-To test an arbitrary potential, extend a weighted sequence of its values by zero outside the path. On finitely supported quaternion sequences $f_i$ consider
+Set $N=10^9$ and write $Q(v)=(N^2-|v|^2,2Nv)/(N^2+|v|^2)$ in real and imaginary coordinates. This has norm one. Give increasing edges of lengths $1,2,3$ the respective gains
 $$
- T(f)=\sum_i \left[w(f_i B)\cdot f_{i+2}+(1-w)(f_i C)\cdot f_{i+3}\right],
- \qquad w=29/800 .
+ A=Q(0,0,559674646),\quad B=Q(140944875,0,1794074670),\quad
+ C=Q(15384930454,0,-1143172749),
 $$
-In Fourier coordinates the largest eigenvalue of the Hermitian part of the shift operator is at most $s+|V|$, where $s=w\operatorname{Re} B\cos(2\theta)+(1-w)\operatorname{Re} C\cos(3\theta)$ and $V=w\operatorname{Im} B\sin(2\theta)+(1-w)\operatorname{Im} C\sin(3\theta)$. Indeed right multiplication by the imaginary quaternion $V$ is skew-adjoint and squares to $-|V|^2 I$. Complexification multiplies this part by $\pm i$. Put $q=98633/100000$. The certificate checks $q>w|\operatorname{Re}B|+(1-w)|\operatorname{Re}C|$, then puts $x=\cos\theta$ and expands $(q-s)^2-|V|^2$ as a degree-six polynomial in $x$. On each of the 128 equal subintervals of $[-1,1]$ its seven Bernstein coefficients exceed $10^{-7}$. The Bernstein basis is nonnegative and sums to one, so $s+|V|<q$. Plancherel gives $T(f)\le q\sum_i|f_i|^2$.
+and reverse by inversion. The three possible triangle cosines are $A^2\cdot B,AB\cdot C,BA\cdot C$. Their minimum $d_*$ is below one and exceeds the degree-eight Taylor upper bound $1-E^2/2+E^4/24-E^6/720+E^8/40320$ for $\cos E$. Hence $0<e<E$. The loop with product $U=CA^{-3}$ starts at vertex zero. Translate it by one vertex and go out and back along edge $01$ to obtain $AUA^{-1}$ at the same base vertex. The squared norm of the cross product of their imaginary parts exceeds $.00059925$, so the two loop products do not commute. [Rational certificate](../replay/cubic-path-quaternion-bound.py)
 
-For $n=2000$ take $a_i=\sin(\pi(i+1)/(n+1))$ on $0\le i<n$, zero elsewhere, and $f_i=a_i x_i$ there for any unit potentials $x_i$. Write $S=\sum_i a_i^2$ and $\phi=\pi/(n+1)$. The sine recurrence gives $\sum_i a_i a_{i+1}=S\cos\phi$. Telescoping $j$ shifts in $\ell^2$ yields $\sum_i a_i a_{i+j}\ge S[1-j^2(1-\cos\phi)]$. A fit of radius $r=827/5000$ would therefore satisfy $q\ge\cos r[1-9(1-\cos\phi)]$, since each product $a_i a_{i+j}$ is nonnegative. But
+For any finitely supported quaternion sequence $f_i$, take $w=.02201776238$ and consider
 $$
- (1-r^2/2+r^4/24-r^6/720)\bigl(1-9(22/7)^2/(2(n+1)^2)\bigr)>q+10^{-5}.
+ T(f)=\sum_i\left[w(f_i B)\cdot f_{i+2}+(1-w)(f_i C)\cdot f_{i+3}\right].
 $$
-Both factors bound the corresponding positive factors on the right of the necessary inequality from below. Compactness of the potentials now gives $R>r$.
+In Fourier coordinates the largest eigenvalue of the Hermitian part of the shift operator is at most $s+|V|$, where $s=w\operatorname{Re}B\cos(2\theta)+(1-w)\operatorname{Re}C\cos(3\theta)$ and $V=w\operatorname{Im}B\sin(2\theta)+(1-w)\operatorname{Im}C\sin(3\theta)$. Right multiplication by the imaginary quaternion $V$ is skew-adjoint and squares to $-|V|^2 I$. The complex Fourier symbol multiplies this part by $\pm i$.
+
+Set $q=.991804793$, $x=\cos\theta$ and $H=2wx\operatorname{Im}B+(1-w)(4x^2-1)\operatorname{Im}C$. Then $|V|^2=(1-x^2)|H|^2$, and $s$ becomes a polynomial in $x$ using $\cos(2\theta)=2x^2-1$ and $\cos(3\theta)=4x^3-3x$. The certificate checks $q>w|\operatorname{Re}B|+(1-w)|\operatorname{Re}C|$ to ensure $q-s>0$, followed by positivity of the degree-six polynomial $P(x)=(q-s)^2-(1-x^2)|H|^2$ on $[-1,1]$. For an interval $[l,h]$, write $P(l+(h-l)z)=\sum_{j=0}^6 b_j z^j$. Its Bernstein coefficients are $\sum_{j=0}^k b_j\binom{k}{j}/\binom{6}{j}$ for $0\le k\le6$. Start with $[-1,1]$ and bisect any interval with a coefficient at most $10^{-14}$. The resulting $25$ intervals have maximum depth $13$, and the smallest coefficient exceeds $1.9479\cdot10^{-12}$. The Bernstein basis is nonnegative and sums to one, so $P>0$ and $s+|V|<q$. By Plancherel, $T(f)\le q\sum_i|f_i|^2$.
+
+For $0\le i<n$, set $a_i=\sin(\pi(i+1)/(n+1))$, zero off the path. For arbitrary unit potentials $x_i$, take $f_i=a_i x_i$ on the path, zero elsewhere. Write $S=\sum_i a_i^2$ and $\phi=\pi/(n+1)$. The sine recurrence gives $\sum_i a_i a_{i+1}=S\cos\phi$. Telescoping $j$ one-step shift differences in $\ell^2$ gives $\sum_i a_i a_{i+j}\ge S[1-j^2(1-\cos\phi)]$. All products $a_i a_{i+j}$ are nonnegative and $\cos r>0$, so a fit of radius at most $r$ would require
+$$
+ q\ge\cos r\,[1-(9-5w)(1-\cos\phi)] .
+$$
+The certificate checks that both factors on the left below are positive and that
+$$
+ (1-r^2/2+r^4/24-r^6/720)
+ \left(1-\frac{(9-5w)(22/7)^2}{2(n+1)^2}\right)
+ >q+1.4485\cdot10^{-9}.
+$$
+These factors bound the corresponding factors of the necessary inequality from below, using $1-\cos\phi\le\phi^2/2$ for the window factor. Thus every potential has error greater than $r$ on some edge. Compactness of the finite potential space gives attainment of the optimum and hence $R>r$.
 
 ## E.8.1.9.5 Spherical Caps Across Defect Budgets
 

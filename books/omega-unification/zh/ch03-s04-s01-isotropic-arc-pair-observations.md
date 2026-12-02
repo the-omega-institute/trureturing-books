@@ -825,7 +825,7 @@ $$
 $$
 在定向基 $(p,U,V)$ 下，圆心与两切点的叉积沿所需切向。圆角弧长为 $R\sin\rho\,\phi$，测地曲率为 $1/(Rs)$。所得路线切向连续，各段解析。
 
-若原矩形的共同无量纲弧长为 $\ell$，每条圆角闭路的长度为 $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$。选共同速率 $v=\sin\rho$，其洛伦兹因子满足 $\Gamma v=s$。长度为 $n$ 的选路词具有同一终点和速度，坐标用时均为 $n\ell_\delta/v$，固有时均为 $n\ell_\delta/s$。圆角上的固有加速度模为 $s/R$，测地段为零，接合时刻可发生跳变。在这族路线上，共同重标固有时即可与可加对数钟的标签对齐。
+若原矩形的共同无量纲弧长为 $\ell$，每条圆角闭路的长度为 $\ell_\delta=R(\ell-8\delta+4\sin\rho\,\phi)$。选共同速率 $v=\sin\rho$，其洛伦兹因子满足 $\Gamma v=s$。长度为 $n$ 的选路词具有同一终点和速度，坐标用时均为 $n\ell_\delta/v$，固有时均为 $n\ell_\delta/s$。圆角上的固有加速度模为 $s/R$，测地段为零，接合时刻可发生跳变。在这族路线上，共同重标固有时即可与可加对数钟的标签对齐。 在[转向时间下界](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-vector-acceleration)中可见给定加速度预算所允许的圆角速率。
 
 `ARGUED` 以 $T$ 记空间单位切向。从陀螺量消去沿 $T$ 的规范助推，得到空间静止向量 $w$。助推后的陀螺量时间分量为 $\Gamma v(w\cdot T)$，空间分量为 $w+(\Gamma-1)(w\cdot T)T$。代入恒速下的 Fermi–Walker 方程，按空间弧长求导得
 $$
@@ -838,7 +838,7 @@ T_A&\longmapsto -s^2 T_B+c\sqrt{1+s^2}\,U,\\
 V&\longmapsto c\sqrt{1+s^2}\,T_B+s^2U.
 \end{aligned}
 $$
-在截短后的测地段上，单位端点 $x,y$ 之间的输运把 $w$ 送到 $w-(w\cdot y)(x+y)/(1+x\cdot y)$。用同一公式沿公共短弧把圆角旋转放回原底点标架。 若两路的指针比较限于同一有向平面，记 $\eta$ 为两路切向总转角之差。在恒定洛伦兹因子增量 $g=\Gamma-1$ 下，设两路指针的角差为 $\delta-g\eta$（模 $2\pi$），两个设置共用同一偏角 $\delta$。令 $d$ 为 $h\eta$ 到零的短弧距离。在 $g$ 与 $g+h$ 两个设置中，至少有一个的角差到零的距离不小于 $d/2$。取遍偏角时，只须令零点落在这两次读数之间的短弧中点即可取等号。若 $h=2$ 且 $2\eta$ 为 $\pi$ 的奇数倍，两读数对跖，保证值为 $\pi/2$。要使两设置都是洛伦兹因子增量，须取 $g,g+h\ge0$。固定的路线对有其自身的 $\delta$。[冻结的双速最小最大值](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax) · [冻结的对跖情形](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes)
+在截短后的测地段上，单位端点 $x,y$ 之间的输运把 $w$ 送到 $w-(w\cdot y)(x+y)/(1+x\cdot y)$。用同一公式沿公共短弧把圆角旋转放回原底点标架。 若两路的指针比较限于同一有向平面，记 $\eta$ 为两路切向总转角之差。在恒定洛伦兹因子增量 $g=\Gamma-1$ 下，设两路指针的角差为 $\delta-g\eta$（模 $2\pi$），两个设置共用同一偏角 $\delta$。令 $d$ 为 $h\eta$ 到零的短弧距离。在 $g$ 与 $g+h$ 两个设置中，至少有一个的角差到零的距离不小于 $d/2$。取遍偏角时，只须令零点落在这两次读数之间的短弧中点即可取等号。若 $h=2$ 且 $2\eta$ 为 $\pi$ 的奇数倍，两读数对跖，保证值为 $\pi/2$。要使两设置都是洛伦兹因子增量，须取 $g,g+h\ge0$。固定的路线对有其自身的 $\delta$。[冻结的双速最小最大值](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax) · [冻结的对跖情形](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes)。另见[自定平面读数律下的三地址标定算例](appendix-a-two-shape-tangent-clocks.md#ou-three-ordered-planar-pointers)。
 
 取 $t_m=35^m/(1+35^{2m})$、$s_m=2t_m/(1+t_m^2)$、$c_m=(1-t_m^2)/(1+t_m^2)$。精确矩阵属于 $F(\sqrt{1+s_m^2})$，其中 $F=\mathbb Q(\sqrt3,\sqrt{14})$ 来自两种边重叠 $1/2,11/25$。有理数在 $F$ 内有平方根时，它的有理平方类只能是 $1,3,14,42$。$1+s_m^2$ 模 $5$ 等于一，排除类 $3$。它的 $7$ 进赋值为零，排除类 $14,42$。若有有理正数 $d$ 满足 $d^2=1+s_m^2$，则 $(d-c_m,d+c_m,2)$ 给出面积为 $s_m^2$ 的有理直角三角形。把边长除以 $s_m$ 将得到面积等于一的有理直角三角形，与费马的直角三角形定理矛盾。因此新增平方根生成 $F$ 的二次扩张。
 

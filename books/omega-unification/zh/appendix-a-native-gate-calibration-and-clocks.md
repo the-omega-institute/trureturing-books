@@ -207,6 +207,10 @@ $$
 
 奇偶特征 $\chi_4$ 在保真度均值中精确相消，在二阶矩中保留。用同一平滑算术权重取平均，均值相对 $1/4$ 的偏差至多为 $\sqrt6/8$ 乘相应六项 $W_\chi/W_0$ 的欧氏范数，其中各特征提升到模 $128$。上节的权重界给出 $O(X^{-1/2})$。在 $X=4096$，有理区间把均值偏差夹在 $-0.001568299$ 和 $-0.001568298$ 之间。 [剩余类登记与保真度矩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
 
+**用素数窗反演四个壳。** `MODEL` 固定单位种子和两卦旋子的正实部代表。第 $i$ 壳的有向端点实部为 $x_i=1-i/2$，$i=0,1,2,3$。设壳质量为 $w_i$。若已知三个矩 $m_j=\sum_i w_i x_i^j$，$j=0,1,2$，仍可沿 $u=(1,-3,3,-1)$ 改变壳质量。再测 $y_Q=\sum_i w_i r_{i,Q}$，其中 $r_{i,Q}$ 是第 $i$ 壳的素数窗得分。令 $D_Q=\sum_i u_i r_{i,Q}$。当 $D_Q\ne0$，第四项的绝对误差 $\epsilon$ 最多引起 $3\epsilon/|D_Q|$ 的逐壳质量误差。在概率单纯形内部沿 $u$ 作对称小扰动即可取等。
+
+`ARGUED / CERT` 沿用正文的[素数二平滑读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)，使壳标签选择时延 $s_i=L+3g+gx_i$。两种读数共用载频 $Y$、归一化 $MS$ 和按重数抽取的实际零点谱，只将两层三角核的半宽从 $(d,g)$ 缩到 $(d/2,g/2)$。两种卷积在四个时延处都只遇到素数幂 $2$。宽窗的素数贡献在这四点上是仿射的，被 $u$ 精确消去。窄窗的前两个时延落在素数项支撑之外，后两个仍在支撑内，给 $D_\infty$ 添上 $L/(36\sqrt2\,gMS)$。用经典 RH 的冻结定理在临界线上配对零点，逐项复算到 $Q=11000$，再给其余尾项作绝对估计。对每个 $Q\ge4096$ 及全谱，窄窗的 $3/|D_Q|<2827$，同单位下比宽窗至少小 $293$ 倍。这一误差界使用精确的前三矩和给定的标签到时延标定。[素数贡献、逐截止包围与谱尾](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330349425)
+
 <a id="ou-native-parity-registration-averaging"></a>
 
 [保留变爻奇偶的登记平均](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-parity-registration-averaging-details)
@@ -796,6 +800,10 @@ $$
 ## 原生门串在霍普夫观测下的相位逼近 {#ou-native-word-hopf-phase-approximation}
 
 把读数换成逐条记录的霍普夫方向后，可以用轴向和横向相关量共同检验相位逼近。[霍普夫观测下的最优误差与标定](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-hopf-direction-errors)
+
+取书中五枚零点 $1,2,6,7,11$ 的相位 $z_j=\exp(i\gamma_j\log2)$，正权满足 $M_0=1,\ M_1=M_2=0$，其中 $M_n=\sum_j w_jz_j^n$。每拍以一半概率原地等待，其余时候独立抽两站取相位差。若只保留旋子到共同符号，怎样用原生门检验这只钟的半拍？在一份制备中保持同一个相位 $z=e^{i\theta}$，沿纤维累积到 $q=z^n$。地址 $30030$ 的左右因子同为 $g=(1+i+j+k)/2$，且 $gig^{-1}=j$。于是输出 $q'=gqg^{-1}$ 的霍普夫方向 $q'i(q')^{-1}$ 在 $i$ 轴上读出 $\cos(2n\theta)$。读头只用一个原生门，累积相位需保留纤维旋子和已标定的轴。
+
+在平方相位 $w=z^2$ 上，取 $b=(2,1,-2,-2,0,1,0,0,0,1,0,-2,-2,1,2)$。读数 $|\sum_{j=0}^{14}b_jw^j|^2/256$ 落在 $[0,1]$ 内，展开只含上述余弦。若按整拍谱取正平方根，每个偶谐波的乘子应为 $\sqrt{(1+|M_{2n}|^2)/2}$。从单位相位出发，代入这些乘子却给出 $-0.000121513$ 左右，故这组半拍读数无法由随机相位产生。对应的矩矩阵前十四阶顺序主子式严格为正，平方相位中次数至多十三的非负三角多项式均给非负均值。最高一项需同一相位累积十四次。若逐次重抽，测到的便是另一组矩。[五站实际相位、原生转轴与十四阶检验](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333977621)
 
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
