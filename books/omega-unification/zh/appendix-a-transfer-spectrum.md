@@ -163,6 +163,12 @@ $R$ 在 $0$ 处为零，在 $1,4,9$ 处有双零点，因而第二个核矩阵�
 
 ## 原生圆弧路径的反射正性与真实用时
 
+<a id="ou-hurwitz-shared-trigram-reflection"></a>
+
+`MODEL` 另设一个时钟，令每拍时长相同，以考察左右卦的相关性。取全部 $24$ 个带符号 Hurwitz 单位，初态均匀。将 $64$ 个原生地址作为字母表。按抽样概率直接执行相应的位移，包括抽到的零位移与非锐角端点。各拍独立。取 $a,b\in\{\pm1\}^3$ 及 $u_a=(1,a)/2$。以概率 $p\in[0,1]$ 均匀抽一卦并置 $b=a$，其余时候独立均匀抽取 $a,b$，状态变为 $u_aq\bar u_b$。两边的边缘分布恒为均匀分布，实际同卦概率为 $(1+7p)/8$。当 $p<1$ 时全部地址都有正概率，当 $p=1$ 时只有八个同卦地址可被抽中。
+
+`ARGUED` 写 $D$ 为同卦共轭平均、$A$ 为八枚旋子的左平均。单步转移 $K_p=(1-p)A^2+pD$ 的最小特征值为 $-p/2$。八枚旋子恰为群中实部 $1/2$ 的元素，取逆及群内共轭均置换它们。因此左、右平均都等于同一自伴算子 $A$，独立双卦给出 $A^2$。同卦的共轭置换 $U$ 满足 $U^3=I$，与其逆平均后的下界为 $-I/2$。令 $f(\pm i)=1,f(\pm j)=-1$，其余取零。坐标单位左乘八旋子后全为半整数单位。对半整数单位，八个积中恰各有一个落在 $\pm i$ 和 $\pm j$ 上，故 $Af=0$。八种共轭把 $i,j,k$ 的每根无向虚轴各四次送到其余两根虚轴中的每一根，同卦平均将 $f$ 送到 $-f/2$。这个函数给出 $K_p$ 的等号。每隔两拍记录一个端点，在这条端点路径上作[端点路径的链路反射](appendix-h-native-reflection-and-elapsed-time.md#ou-native-pell-link-reflection-detail)。两拍核 $K_p^2$ 总是半正定。若每拍先以概率 $\ell\in[0,1]$ 原地等待，其余时候执行 $K_p$，单拍反射正性的充要条件为 $\ell\ge p/(2+p)$。 [极值函数与转移算子证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7331025012)
+
 - <a id="ou-native-pell-link-reflection"></a>[两步原生圆弧路径的链路反射正性](appendix-h-native-reflection-and-elapsed-time.md#ou-native-pell-link-reflection-detail)
 - <a id="ou-native-endpoint-continuous-limit"></a>[有限端点值域的连续极限](appendix-h-native-reflection-and-elapsed-time.md#ou-native-endpoint-continuous-limit-detail)
 - <a id="ou-raw-duration-coarsening"></a>[原始总时长阻止进一步粗化](appendix-h-native-reflection-and-elapsed-time.md#ou-raw-duration-coarsening-detail)
