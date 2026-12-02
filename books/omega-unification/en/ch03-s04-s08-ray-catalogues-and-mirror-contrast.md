@@ -1029,6 +1029,14 @@ Every entry agrees with the uniform equator. A monomial containing any odd coord
 
 The two-step bridge has axis and body probabilities $2/3$ and $1/3$. Thus $\mathbb E n_1^4=7/27$, compared with $1/5$ on the uniform equator. Sign and permutation symmetries already match every moment through degree three. Degree four distinguishes this actual distribution. The three-step bridge has $1124,72,369$ words per individual axis, face and body direction respectively. The specified seventh-degree rule requires counts per direction in the ratio $40:32:27$. A deterministic history filter can retain at most two whole multiples, accepting $1680$ of the $10560$ bridges, a fraction $7/44$. With auxiliary randomized acceptance one can use all $72$ words per face direction, with accepted masses equivalent to $90,72,243/4$ words per axis, face and body direction. The conditional acceptance then reaches $63/352$.
 
+<a id="mirror-hexagram-antipodal-two-right-count"></a>
+
+**How many [three-step antipodal bridges](#mirror-hexagram-antipodal-bridge-first-hit-counts) actually make two right turns?** `MODEL` Travel from $p=1$ to $-p$ using independent uniform choices among the 64 gate addresses and short great-circle arcs between labels. A right turn requires defined, orthogonal incoming and outgoing unit tangents. Call the intermediate points $u,v$ in order.
+
+`ARGUED` The [tangent conditions between the poles](#mirror-antipodes-great-arc-right-join-classification) put both joins on the equator. The available equatorial gate labels are $\{\pm i,\pm j,\pm k\}$. Once $u$ is chosen, four points on the other two axes are available for $v$, giving $24$ ordered waypoint pairs. All three legs are quarter circles. Four addresses for each leg give $4^3=64$ words per pair. Exactly $1536$ of the $10560$ three-step antipodal words make both right turns, a conditional probability of $8/55$.
+
+These paths first hit the equator at $u$, travel $\pi/2$ along it and leave at $v$. The middle of the equatorial leg, $w=(u+v)/\sqrt2$, is uniform on the twelve oriented face diagonals. Each direction admits both waypoint orders. An ordinary endpoint pointer sees the [transport](#mirror-antipodes-right-joins-bisector-spin) $H_w=I-2ww^\mathsf T$ and thus retains only six unoriented bisector lines.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
