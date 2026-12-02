@@ -135,6 +135,7 @@
   - [30.2 正交虚空间割弦隧穿与阿秒时间双缝跨时刻自干涉](ch34-s27-imaginary-chord-tunneling-and-temporal-double-slit.md)
   - [30.3 极小圆弧体微积分重塑：以旋代差、矢高相变与有限精度斯托克斯定理](ch34-s30-arc-body-calculus-and-finite-stokes.md)
   - [30.4 时间双圆弧闭合、原初极小圆弧时空体与光锥小菱形切线包络解构](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)
+  - [30.5 极小圆弧体有理路径积分、空间体积—时间流速反比律、球面月牙相位与观察者选择切割](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md)
 - [第三十一章 极小圆弧体切入黎曼猜想：素数圆弧路径积分、算术枢轴隧穿与埃尔米特—比勒单调锁](ch31-arc-calculus-and-riemann-hypothesis.md)
   - [31.1 黎曼路径积分与素数极小圆弧体：欧拉绕行算子、半密度平方律与临界线相消](ch34-s28-riemann-path-integral-and-prime-arcs.md)
     - [31.1.1 欧拉乘积 $\equiv$ 路径积分：不可约素数极小圆弧体 $\Delta\mathcal{T}_p$、可加作用量 $S[\Gamma_n] = \ln n$ 与费米型莫比乌斯外积阶 $\Lambda^k$](ch34-s28-s01-euler-paths.md)

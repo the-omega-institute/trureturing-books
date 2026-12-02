@@ -135,6 +135,7 @@
   - [30.2 Orthogonal Imaginary-Chord Tunneling and Attosecond Temporal Double-Slit Self-Interference](ch34-s27-imaginary-chord-tunneling-and-temporal-double-slit.md)
   - [30.3 Rebuilding Calculus from Minimal Circular-Arc Bodies: Rotor Differentials, the Sagitta Phase Transition, and Finite-Precision Stokes Exactness](ch34-s30-arc-body-calculus-and-finite-stokes.md)
   - [30.4 Dual-Arc Temporal Closure, the Primordial Minimal Circular-Arc Spacetime Body, and Flat-Tangent Deconstruction of the Causal Diamond](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)
+  - [30.5 Rational Path Integrals on the Minimal Circular-Arc Body, Volume–Clock Reciprocity, Spherical-Lune Phase, and Observer Selection–Cleavage](ch30-s05-minimal-arc-rational-path-integral-and-volume-clock-duality.md)
 - [Chapter 31 Minimal Circular-Arc Calculus Enters the Riemann Hypothesis: Prime-Arc Path Integrals, Arithmetic Pivot Tunneling, and the Hermite–Biehler Monotonicity Lock](ch31-arc-calculus-and-riemann-hypothesis.md)
   - [31.1 The Riemann Path Integral and Prime Minimal Arc-Trihedra: Euler Winding Operators, Half-Density Square Law, and Critical-Line Cancellation](ch34-s28-riemann-path-integral-and-prime-arcs.md)
     - [31.1.1 Euler Product $\equiv$ Path Integral: Irreducible Prime Minimal Arc-Trihedra $\Delta\mathcal{T}_p$, Additive Action $S[\Gamma_n] = \ln n$, and Fermionic Möbius Exterior Grade $\Lambda^k$](ch34-s28-s01-euler-paths.md)
