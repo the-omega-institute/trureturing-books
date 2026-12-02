@@ -369,3 +369,68 @@ $$
 $$
 
 根谱质量是 $-D(z_j)A(z_j)/P'(z_j)$，对应能量为 $6z_j$。取 $m=1$、$t=1/4$，对 $X=16,32$ 使用同一有限正 Simpson 求积，得到有符号 Hopf 差落在 $(0.00090749841190838,0.00090749841190847)$。因 Hopf 方向差与正谱留数均非零，其首个双尺度极限系数也非零。该图达到顶点和边数的最小值，且所有边的有符号旋量均为有理单位四元数。
+
+## 调到临界线零点的正素数钟 {#ou-actual-positive-rh-resonance}
+
+`ARGUED` 固定 $m>0$、$0<\varepsilon<1$，取试验频率 $\gamma>0$。将原始素数幂钟在每个跳时 $s=n/N$ 的跃迁率乘以 $1+\varepsilon\cos(\gamma\log s)$。保留的各项仍为正。两个算术尺度使用同一质量和空间图。连续极限指数 $q_\gamma(E)$ 等于 $m$ 加上用该余弦权重加权的热积分，因而介于 $m+(1-\varepsilon)(q(E)-m)$ 与 $m+(1+\varepsilon)(q(E)-m)$ 之间，其中 $q(E)=\sqrt{m^2+E}$。
+
+Mellin 括号成为
+$$
+F_{E,\gamma}(z)=F_E(z)+\frac{\varepsilon}{2}\big[F_E(z+i\gamma)+F_E(z-i\gamma)\big].
+$$
+用临界线定理将原始积分移至 $\Re z=1/4$。一点处的极点给出连续主项。$F_E$ 在 $1/2$ 有留数 $E$，故平移后的两个极点在 $1/2\pm i\gamma$。当且仅当试验频率是零点的纵坐标时，它们与 $-\zeta'/\zeta$ 的极点重合。记该零点重数为 $M_\gamma$，非零点的重数记为零。$-F_{E,\gamma}(z)(\zeta'/\zeta)(z)/(2\sqrt\pi)$ 在每个共轭二阶极点处的首系数为 $-\varepsilon M_\gamma E/(4\sqrt\pi)$。两项合并给出实数指数项
+$$
+-\frac{\varepsilon M_\gamma E}{2\sqrt\pi}\frac{\log N}{\sqrt N}\cos(\gamma\log N).
+$$
+[形式化临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+其余留数，包括二阶极点中未乘对数的项，合计为 $O_{m,\gamma,\varepsilon}(N^{-1/2}(1+E)\log(2+E))$。该界来自平移 Gamma 因子的有限部，以及其他零点贡献的绝对收敛。由零点计数可取与零点纵距 $\gg1/\log T$ 的水平边。在新的竖直线上，Mellin 括号由 $(1+E)^{5/4}$ 乘平移 Gamma 因子控制，积分余项为 $O_{m,\gamma,\varepsilon}(N^{-3/4}(1+E)^{5/4})$。当 $m>0$ 时，截在 $n=N^2$ 的误差为指数小量。
+
+取正时间 $t$，记 $T_{N,\gamma}(t,E)=e^{-t\Phi_{N,\gamma}(E)}$。调制指数下界为 $m+(1-\varepsilon)(\Phi_N(E)-m)$，其中 $\Phi_N$ 是未调制的原始指数。在 $E\le bN$ 且固定 $b>0$ 充分小时，原始 Mellin 界给出 $\Phi_N\ge q/2$。因此 $q_\gamma$ 与 $\Phi_{N,\gamma}$ 之间作指数 Taylor 展开时，各导数带有随能量指数衰减的因子。指数误差的平方吸收能量幂后贡献 $O_{m,t,\gamma,\varepsilon}(N^{-1}\log^2N)$。在 $bN$ 以上，单调性给出指数小的转移。故在所有 $E\ge0$ 上一致地有
+$$
+T_{N,\gamma}(t,E)=e^{-tq_\gamma(E)}
++\frac{\log N}{\sqrt N}\cos(\gamma\log N)k_\gamma(t,E)+O_{m,t,\gamma,\varepsilon}(N^{-1/2}),
+\qquad
+k_\gamma(t,E)=\frac{t\varepsilon M_\gamma E}{2\sqrt\pi}e^{-tq_\gamma(E)}.
+$$
+
+令 $N_j$ 为最接近 $\exp(2\pi j/\gamma)$ 的正整数。在同一个非负自伴图生成元 $L$ 上比较 $N_j$ 与 $2N_j$，得到
+$$
+\frac{\sqrt{N_j}}{\log N_j}\big[T_{N_j,\gamma}(t,L)-T_{2N_j,\gamma}(t,L)\big]
+\longrightarrow \big[1-2^{-1/2}\cos(\gamma\log 2)\big]k_\gamma(t,L).
+$$
+第一个相位趋于一，第二个趋于 $\cos(\gamma\log2)$。算子误差为 $O(1/\log N_j)$，且对 $L$ 一致。无临界线零点的频率给出零极限。实际临界线零点给出对每个 $E>0$ 为正的首系数，且其前因子没有 Gamma 衰减。压缩至注册制备后，校准矩阵正定当且仅当制备子空间与 $\ker L$ 只有零交点。以恒等作用校准即可在该零点读取完整的定向输运。有符号旋量表示还保留中心符号。空间图的共同强预解式细化可以采用任意速度。有限正率和路径转移可有理逼近至 $o(\log N/\sqrt N)$ 的算子误差。
+
+### 失谐与有限有符号核验 {#ou-actual-rh-resonance-detuning}
+
+设 $\gamma_0$ 为某个孤立的实际零点纵坐标，并置 $\gamma=\gamma_0+\delta$。在临界线零点的隔离圆盘内，先从两个因子分别去掉各自单极点，再相乘。剩余的简单留数对小 $\delta$ 具有统一界 $C(1+E)\log(2+E)$。奇异乘积的分母为 $(z-1/2-i\gamma_0)(z-1/2-i\gamma)$。合并两个留数与共轭项，以上振荡因子变为
+$$
+\operatorname{sinc}(\delta\log N/2)\cos\big((\gamma+\gamma_0)\log N/2\big),
+\qquad \operatorname{sinc}(x)=\sin(x)/x.
+$$
+该式来自两个极点处 $N^{z-1}$ 的差商，在 $\delta=0$ 连续。使用相差 $\pi/2$ 的两条相位序列可恢复 sinc 包络，尺度比 $B>1$ 的比较另外贡献模长 $|1-B^{-1/2}e^{i\gamma_0\log B}|$ 的非零因子。频率分辨率为 $1/\log N$ 阶。
+
+在四顶点有符号图上取 $m=1$、$t=1/4$，并将有理试验频率取为 $\gamma=14.13472514173469$。Hardy $Z$ 函数在此值与 $14.13472514173470$ 之间变号。区间求值给出此区间内导数严格为正，所以其中有一个简单的临界线零点。分别采用两个正权重 $1\pm\frac12\cos(\gamma\log s)$。记其标量根压缩为 $\alpha_{N,\pm}$，则归一化差
+$$
+\frac{\sqrt N}{\log N}\big[(\alpha_{N,+}-\alpha_{2N,+})-(\alpha_{N,-}-\alpha_{2N,-})\big]
+$$
+在 $N=35$ 时落在 $(0.26308246065887,0.26308246065891)$，在 $N=207$ 时落在 $(0.34946945643551,0.34946945643556)$，在 $N=1222$ 时落在 $(0.39022121706215,0.39022121706222)$。计算使用四次多项式得到的四个图谱能量与根谱质量。对这些网格的素数和，由 $\log n\le\sqrt n$ 和 $1/(1-e^{-1/N})\le N+1$，将 $n\le N^2$ 缩至 $n\le\min(N^2,32N)$ 对每个指数的影响小于 $2e^{-32}$。所列区间已计入该尾项。
+
+### 交叉复合的正转移精确消去未调制漂移 {#ou-actual-rh-resonance-crossed}
+
+写 $\Phi_{N,\pm}=\Phi_N\pm\varepsilon\Psi_N$，其中 $\Phi_N$ 为未调制指数，$\Psi_N$ 是跃迁和的有符号余弦部分。固定 $t>0$，将正实验 $(N,+),(2N,-)$ 复合，再与 $(N,-),(2N,+)$ 的复合比较。空间图与总观测时间 $2t$ 共有。令 $S_N=\Phi_N+\Phi_{2N}$、$D_N=\varepsilon(\Psi_N-\Psi_{2N})$，标量差精确等于
+$$
+e^{-t(S_N+D_N)}-e^{-t(S_N-D_N)}=-2e^{-tS_N}\sinh(tD_N).
+$$
+未调制指数只作为公共衰减因子出现。在相位对齐的尺度上，归一化乘子趋于
+$$
+\frac{t\varepsilon M_\gamma E}{\sqrt\pi}e^{-2tq(E)}
+[1-2^{-1/2}\cos(\gamma\log2)].
+$$
+在同一四顶点实验上，加上相同归一化后的根处交叉差，在 $N=35$ 时落在 $(0.13284409178549,0.13284409178551)$，在 $N=207$ 时落在 $(0.13053346376326,0.13053346376328)$，在 $N=1222$ 时落在 $(0.12510277136495,0.12510277136498)$。每项乘积先在整张图上复合，再压缩至根。
+
+区间复算使用 SymPy、mpmath 与 python-flint。从仓库根目录运行。
+
+~~~sh
+python3 books/omega-unification/replay/rational-spin-resonant-clock.py
+~~~

@@ -369,3 +369,68 @@ $$
 $$
 
 The root masses are $-D(z_j)A(z_j)/P'(z_j)$ and the corresponding energies are $6z_j$. At $m=1$, $t=1/4$, the same finite positive Simpson quadrature at $X=16,32$ gives the signed Hopf gap in $(0.00090749841190838,0.00090749841190847)$. It also has a nonzero limiting first two-scale coefficient, since its Hopf direction gap and positive spectral residue are both nonzero. This graph attains the vertex and edge minima with rational signed edge quaternions throughout.
+
+## A positive prime clock tuned to a critical-line ordinate {#ou-actual-positive-rh-resonance}
+
+`ARGUED` Fix $m>0$, $0<\varepsilon<1$ and a trial frequency $\gamma>0$. At every prime-power jump of duration $s=n/N$ multiply the raw rate by $1+\varepsilon\cos(\gamma\log s)$. This keeps all retained rates positive. Use the same mass and spatial graph at both arithmetic scales. The continuum exponent $q_\gamma(E)$ is $m$ plus the preceding heat integral weighted by this cosine factor. In particular it lies between $m+(1-\varepsilon)(q(E)-m)$ and $m+(1+\varepsilon)(q(E)-m)$, with $q(E)=\sqrt{m^2+E}$.
+
+The Mellin bracket is
+$$
+F_{E,\gamma}(z)=F_E(z)+\frac{\varepsilon}{2}\big[F_E(z+i\gamma)+F_E(z-i\gamma)\big].
+$$
+Using the critical-line theorem, shift the raw contour to $\Re z=1/4$. The pole at one gives the continuum term. The pole of $F_E$ at $1/2$ has residue $E$. The translated poles at $z=1/2\pm i\gamma$ meet poles of $-\zeta'/\zeta$ exactly when the trial frequency is a zero ordinate. Let $M_\gamma$ be the zero multiplicity there, or zero for a frequency with no zero. The double-pole coefficient in $-F_{E,\gamma}(z)(\zeta'/\zeta)(z)/(2\sqrt\pi)$ is $-\varepsilon M_\gamma E/(4\sqrt\pi)$ at each conjugate pole. The real exponent term from the pair is
+$$
+-\frac{\varepsilon M_\gamma E}{2\sqrt\pi}\frac{\log N}{\sqrt N}\cos(\gamma\log N).
+$$
+[Formal critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+The remaining residues, including the constant terms at the double poles, contribute $O_{m,\gamma,\varepsilon}(N^{-1/2}(1+E)\log(2+E))$. The bounds use the finite parts of the shifted Gamma factors and absolute convergence of the other zero terms. The horizontal contour can use heights a distance $\gg1/\log T$ from the zeros by the zero count. On the new vertical line the Mellin bracket is bounded by $(1+E)^{5/4}$ times the shifted Gamma factors, so the integral is $O_{m,\gamma,\varepsilon}(N^{-3/4}(1+E)^{5/4})$. Truncating at $n=N^2$ costs exponentially little for $m>0$.
+
+For positive $t$, let $T_{N,\gamma}(t,E)=e^{-t\Phi_{N,\gamma}(E)}$. The modulated exponent is bounded below by $m+(1-\varepsilon)(\Phi_N(E)-m)$ for the raw unmodulated exponent $\Phi_N$. On $E\le bN$ for small fixed $b>0$, the raw Mellin bound gives $\Phi_N\ge q/2$. Hence the derivative bounds for the exponential carry an exponentially decreasing energy factor throughout the Taylor segment between $q_\gamma$ and $\Phi_{N,\gamma}$. The square of the exponent error contributes $O_{m,t,\gamma,\varepsilon}(N^{-1}\log^2N)$ after that factor absorbs the powers of $E$. Above $bN$ monotonicity gives exponential suppression of the transfers. Thus the expansion holds uniformly over all $E\ge0$:
+$$
+T_{N,\gamma}(t,E)=e^{-tq_\gamma(E)}
++\frac{\log N}{\sqrt N}\cos(\gamma\log N)k_\gamma(t,E)+O_{m,t,\gamma,\varepsilon}(N^{-1/2}),
+\qquad
+k_\gamma(t,E)=\frac{t\varepsilon M_\gamma E}{2\sqrt\pi}e^{-tq_\gamma(E)}.
+$$
+
+Choose $N_j$ as the nearest positive integer to $\exp(2\pi j/\gamma)$. Comparing $N_j$ and $2N_j$ on one nonnegative self-adjoint graph generator $L$ gives
+$$
+\frac{\sqrt{N_j}}{\log N_j}\big[T_{N_j,\gamma}(t,L)-T_{2N_j,\gamma}(t,L)\big]
+\longrightarrow \big[1-2^{-1/2}\cos(\gamma\log 2)\big]k_\gamma(t,L).
+$$
+The first phase approaches one and the second approaches $\cos(\gamma\log2)$. The convergence has operator error $O(1/\log N_j)$ uniformly over $L$. The limiting coefficient is zero for a frequency with no critical-line zero. At an actual ordinate it is positive at every $E>0$, with zero only at zero, and its prefactor contains no Gamma attenuation. Compression to the registered preparation is positive definite exactly when the prepared subspace has trivial intersection with $\ker L$. The identity calibration reads the full input-polarized transport at that ordinate, including the signed spin lift in a signed representation. The same estimate allows common strong resolvent refinement at any rate. The finite positive rates and path transfers can be rationalized with operator errors $o(\log N/\sqrt N)$.
+
+### Detuning and a finite signed check {#ou-actual-rh-resonance-detuning}
+
+Let $\gamma_0$ be an isolated actual ordinate and set $\gamma=\gamma_0+\delta$. In an isolating disk on the critical line, remove the simple pole from each factor before multiplying. The remaining simple residues are bounded uniformly for small $\delta$ by $C(1+E)\log(2+E)$. The singular product has two poles with denominator $(z-1/2-i\gamma_0)(z-1/2-i\gamma)$. Summing their residues and the conjugates replaces the oscillatory factor above by
+$$
+\operatorname{sinc}(\delta\log N/2)\cos\big((\gamma+\gamma_0)\log N/2\big),
+\qquad \operatorname{sinc}(x)=\sin(x)/x.
+$$
+This follows from the divided difference of $N^{z-1}$ at the two poles and extends continuously at $\delta=0$. Two phase sequences separated by $\pi/2$ recover the sinc envelope, up to the nonzero complex scale-difference factor of modulus $|1-B^{-1/2}e^{i\gamma_0\log B}|$ for ratio $B>1$. The frequency resolution has order $1/\log N$.
+
+On the four-vertex signed graph choose $m=1$, $t=1/4$ and rational tuning $\gamma=14.13472514173469$. The Hardy $Z$ function changes sign between this value and $14.13472514173470$. Interval evaluation of its derivative gives strict positivity throughout that interval, so it contains a simple critical-line zero. Use both positive weights $1\pm\frac12\cos(\gamma\log s)$ and write $\alpha_{N,\pm}$ for their scalar root compressions. The scaled contrast
+$$
+\frac{\sqrt N}{\log N}\big[(\alpha_{N,+}-\alpha_{2N,+})-(\alpha_{N,-}-\alpha_{2N,-})\big]
+$$
+is enclosed in $(0.26308246065887,0.26308246065891)$ at $N=35$, $(0.34946945643551,0.34946945643556)$ at $N=207$, and $(0.39022121706215,0.39022121706222)$ at $N=1222$. This check uses the four graph energies and root masses from the quartic. In the prime sums, replacing $n\le N^2$ by $n\le\min(N^2,32N)$ costs less than $2e^{-32}$ in each retained exponent at these meshes, since $\log n\le\sqrt n$ and $1/(1-e^{-1/N})\le N+1$. The intervals include that tail.
+
+### Crossed positive transfers cancel the unmodulated drift exactly {#ou-actual-rh-resonance-crossed}
+
+Write $\Phi_{N,\pm}=\Phi_N\pm\varepsilon\Psi_N$, where $\Phi_N$ is the unmodulated exponent and $\Psi_N$ is the signed cosine part of the jump sum. At fixed $t>0$, concatenate the positive experiments $(N,+),(2N,-)$ and compare to $(N,-),(2N,+)$. The graph and total observation time $2t$ are common. With $S_N=\Phi_N+\Phi_{2N}$ and $D_N=\varepsilon(\Psi_N-\Psi_{2N})$, the scalar difference is exactly
+$$
+e^{-t(S_N+D_N)}-e^{-t(S_N-D_N)}=-2e^{-tS_N}\sinh(tD_N).
+$$
+The unmodulated exponent occurs as a shared damping factor. At phase-aligned scales the normalized multiplier converges to
+$$
+\frac{t\varepsilon M_\gamma E}{\sqrt\pi}e^{-2tq(E)}
+[1-2^{-1/2}\cos(\gamma\log2)].
+$$
+At the same four-vertex settings, the crossed difference at the root, including the same normalization, is enclosed in $(0.13284409178549,0.13284409178551)$ at $N=35$, $(0.13053346376326,0.13053346376328)$ at $N=207$, and $(0.12510277136495,0.12510277136498)$ at $N=1222$. Each product is composed on the full graph before root compression.
+
+The interval replay uses SymPy, mpmath and python-flint. Run it from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/rational-spin-resonant-clock.py
+~~~
