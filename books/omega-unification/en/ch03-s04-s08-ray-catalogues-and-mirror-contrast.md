@@ -1013,6 +1013,18 @@ $$
 
 With error measured by absolute distance in the complex plane, an error strictly below half this worst-case chord guarantees separation of the direct route and every admitted detour.
 
+<a id="mirror-orthogonal-single-scheduled-position-sample"></a>
+
+**If a single snapshot in the endpoint plane is allowed, when should it be taken to identify the detour?** `MODEL` In the [orthogonal-arc experiment](#mirror-arc-orthogonal-octant-clock-matching), use radius $R$. The direct route runs from $Rp$ to $Rq$, while the detour visits $Rm$ orthogonal to both endpoints. Both routes move forward on their short arcs, may wait, and have speed cap $w>0$. Require both routes to be at $Rp$ at laboratory time $0$ and at $Rq$ at $T$, allowing waiting at either endpoint within the run. Assume $wT/R\ge\pi$ so the detour is feasible. At the minimum duration $wT/R=\pi$ the detour moves at the cap throughout. Positive detour waits require a longer run. At a predetermined time $0\le t\le T$ record the two coordinates of the position in the endpoint plane. Each path uses its own admissible speed schedule.
+
+`ARGUED` The direct projection lies on the quarter-circle of radius $R$. If the detour has traversed a total angle $\theta$, its projected radius is $R|\cos\theta|$. Its projection is on the $p$-axis during the first leg and on the $q$-axis during the second. Put $a=wt/R,\ b=w(T-t)/R$. The reachable interval for the traversed angle is precisely $[\max(0,\pi-b),\min(\pi,a)]$, since motion within the cap and waiting realize every value. Put $M=\min(\pi,\max(a,b))$, with $\pi/2\le M\le\pi$. The largest projected radius on the interval is $-R\cos M$. When $b\ge a$ the left endpoint attains it, and the direct route can still be at $Rp$ since the remaining time suffices to finish. When $a\ge b$ the right endpoint and $Rq$ give the symmetric construction. Thus the exact minimum Euclidean distance between the two sets of possible projections is
+
+$$
+D(t)=R(1+\cos M).
+$$
+
+For $\pi R/w\le T<2\pi R/w$ the unique optimal sampling time is $T/2$. A combined two-coordinate Euclidean error strictly below $R[1+\cos(wT/(2R))]/2$ permits discrimination. At equality the error disks for a closest pair touch. For $T\ge2\pi R/w$, every fixed sampling time admits a pair of schedules with identical projected positions at an endpoint. The amount of time available for waiting sets the limit of the single snapshot.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
