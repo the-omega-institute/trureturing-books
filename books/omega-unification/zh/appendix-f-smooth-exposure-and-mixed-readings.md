@@ -760,6 +760,21 @@ $$
 
 若两真空边缘精确已知，观察误差也能沿网格反传。在两列时 $\|\Delta C\|_1=2d\|\Delta v\|_1/(q_2-q_1)$。三行三列时，以 $\gamma$ 记相邻 $q$ 的最小间距。两个极端行的错列质量之和不超过 $d\|\Delta v\|_1/\gamma$，中间行的错列质量由列和守恒控制在同一个界内，因此 $\|\Delta C\|_1\le4d\|\Delta v\|_1/\gamma$，原谱全变差误差再乘至多 $a^{-2}$。给定牛顿总权时，从相邻窗差反演牛顿权的线性矩阵由首行的全一向量及各窗核在已知速率上的评价组成。前述零点论证确保它可逆，逐项水平误差先放大至多两倍，再乘该逆矩阵从最大范数到一范数的算子范数。此界要求真空边缘精确，不能直接用于节点也随测量误差漂移的反演。两档的物理质量平移及共同截止保持条件仍需独立制备证据。
 
+前面的算例用牛顿读数区分真空边缘相同的谱。零点相位模型也可用混合源响应区分边缘相同的两种制备（手工推导）。采用经典 RH，使显式公式的测试点 $(\rho-1/2)/i$ 等于实高度 $\gamma$。取非零、偶、非负的 Schwartz 函数 $h$，令 $\widehat h(\xi)=\int h(u)e^{-i\xi u}\,du$ 支撑在 $[-1,1]$。设 $H=\sqrt T$，按重数给正高度赋概率 $h((\gamma-T)/H)/Z_T$，其中 $Z_T$ 是窗权之和。记 $\ell_T=2\pi Z_T/(H\widehat h(0))$。[经典 RH](https://github.com/the-omega-institute/trureturing/blob/4a89c38cefeb7322bf477acd44664ceb7253bf78/D5/S3/Zeros/GRH.lean)
+
+对固定的 $r>1$，将 $h((t-T)/H)\cos(t\log r)$ 的偶部代入 Guinand–Weil 显式公式。傅里叶谱带以 $\pm\log r$ 为中心，半宽为 $1/H$。当 $T$ 充分大时，只有与 $\pm\log n$ 精确重合才可能留下素数项。两条谱带合计给出 $-\Lambda(n)/(\sqrt n\,\ell_T)$，其中 $\Lambda$ 为冯·曼戈尔特函数。零频率时，Stirling 公式和窗的偶性给出 $\ell_T=\log(T/(2\pi))+O(T^{-1})$。对每个固定非零频率，无穷位积分可反复分部积分，极点项和负高度尾项由窗的快速衰减控制，归一化后的误差对任意 $D>0$ 均为 $O_D(T^{-D})$。设 $A=\cos(\gamma\log4)$、$B=\cos(\gamma\log9)$，记 $(m,n,c)=(\mathbb EA,\mathbb EB,\mathbb E[AB])$。两条单独读数选出 $4$ 和 $9$。余弦积化和差后检验 $36$ 与 $9/4$，前者的 $\Lambda$ 值为零，后者没有整数共振。因此
+$$
+(m,n,c)=\left(-\frac{\log2}{2\ell_T},-\frac{\log3}{3\ell_T},0\right)+O_D(T^{-D}).
+$$
+
+两种制备都让两条读数共用一个 Haar 单位四元数 $(w,x,y,z)$，并令其独立于高度抽样。源耦合取模型读数 $X=4w^2A$、$Y=4x^2B$。第 11.2 节的阶乘恒等式给出 $\mathbb Ew^2=\mathbb Ex^2=2!/(4\cdot2!)=1/4$ 与 $\mathbb E[w^2x^2]=(2!)^2/(4^2\cdot3!)=1/24$。[《OMEGA 数学》§11.2](https://github.com/the-omega-institute/trureturing-books/blob/0d49a9a48e25cc549a70d8549f8dae23b8d7ed00/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)
+
+对 $\log\mathbb E e^{sX+tY}$ 在原点求混合导数，得 $C=\mathbb E[XY]-\mathbb EX\,\mathbb EY=\tfrac23c-mn$。保持边缘并独立抽取两相位时，$c=mn$ 精确成立。因此
+$$
+C_{\mathrm{ind}}-C_{\mathrm{shared}}=\frac23(mn-c)=\frac{\log2\,\log3}{9\ell_T^2}+O_D(T^{-D}).
+$$
+要把这一差值用于物理检验，十九点壳作用量还须给出两条可独立变分的源耦合、共同高度的制备规律与 Haar 标定，并使混合响应的比较能分辨 $(\log T)^{-2}$ 量级的差异。[第一问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q1-action-and-ew)
+
 **用牛顿窗预测另一质量档的真空窗（手工推导）。** 沿用这个层相关模型，在保持截止和层权固定时，把各层平方质量同时增加已知的 $s\ge0$。固定 $0<u<U<\infty$，对每个通道取 $u$ 处减 $U$ 处的读数，记真空窗为 $F(s)$、牛顿窗为 $G(s)$。两个背景只须在各自窗口的两端相同，可以随 $s$ 改变。直接在有限积分中求导得到
 $$
 F(s)=\int x^2\!\int_u^U v^{-3}e^{-v(z+s)/x}\,dv\,d\tau(z,x),

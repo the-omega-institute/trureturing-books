@@ -478,3 +478,276 @@ The replay checks $1/2<F_w<1$ for both arms. If $\delta$ is the difference of th
 python3 books/omega-unification/replay/waist-four-three-real.py
 python3 books/omega-unification/replay/waist-four-three-elimination.py
 ~~~
+
+## Rational synchronization needs at least eight suffix edges {#ou-waist-rational-three-four-exclusion}
+
+For every reflected comparison at $z=11/24$, a rational synchronized right-join waist return to $D$ needs at least eight edges across its two suffixes. Each arm already needs at least three acute edges, and the two three-edge arms cannot match length and reset. The remaining seven-edge case is three versus four. It is excluded for all rational turning marks by the exact elimination below.
+
+Use the two polynomials in $(t,s)$ from the preceding section: the common reset equation and $C^2-D^2r^2=0$ implied by common angular length and tangent transport. If the four-edge quantity $m$ vanishes, its first cosine would be $H/\sqrt{H^2+(w_4\cdot D)^2}$. The short-return tests above show that this is irrational for both possible incoming lines and both orders. A rational four-edge path thus has $m\ne0$. Strict acuteness gives $t,s,k,n_0,\ell_0,b_0,b_1\ne0$, where $b_0=Y_4\cdot Z_0$ and $b_1=u_4\cdot Z_0$. These quantities determine all sign choices in the polynomial equations.
+
+Let $\epsilon=\operatorname{sgn}m$ and $p=p_0/r$. The unit tangent $T_4$ satisfies $W\times T_4=D\times p$, while $T_1=\epsilon(q/r)W+(\ell_0/r)(D\times p)$. Consequently $Z_0\cdot W=-q\epsilon\ell_0/r$. The two middle edges are acute, so $b_0$ and $Z_0\cdot W$ have the same sign. In particular $\operatorname{sgn}b_0=-\operatorname{sgn}m\,\operatorname{sgn}\ell_0$.
+
+Two sign changes leave the eliminated equation invariant. Flipping the choices $(M,N,\Lambda)$ reverses both $C,D$. Flipping the choices $(b_0,b_1,\Lambda)$ also reverses $C,D$, since it negates $A_4$ and hence $B$. The reset equation is independent of those choices. These flips permit positive signs for the raw polynomials $m,b_0$, forcing the negative sign for $\ell_0$. The other five choices, for $t,s,k,n_0,b_1$, run through all $32$ combinations. This covers both signs of either first angle as well as the permissible orientations of the remaining arcs.
+
+These flips act only on the polynomial sign choices. They leave the actual candidate coordinates $(t,s)$ and the raw values in the reset equation unchanged. For an actual solution, start with its signs of the positive length factors, apply the two flips as needed, and keep that same $(t,s)$ in the normalized polynomial equations. The scan imposes no further sign inequalities. Both first edge cosines are positive, so the half-angle parameters are finite, and their edge lengths exclude zero. Common physical lengths imply equality of the length phases directly.
+
+On each of the four mountings and each assignment of three or four edges to the arms, the replay computes all $32$ resultants eliminating $s$. It removes only factors that are strictly positive at an admissible return. All $256$ resultants are nonzero and have no rational linear factor. A rational pair of first half-angle parameters would give a rational root in $t$ in one of the resultants. A rational first vertex gives a rational half-angle parameter by projection onto its rational frame, so no rational three-versus-four synchronization exists. The first lengths still to decide are four versus four and three versus five.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-three-rational-scan.py
+~~~
+
+## A Gaussian prime contrast at height 15 {#ou-waist-gaussian-early-contrast}
+
+Use the two fixed-start clock readings at the common early exposure established for the eight algebraic synchronized pairs. Put $\delta=C_1-C_2$. For the existing centered Gaussian prime observer
+$
+R_v(c)=-2\sum_{\gamma>0}m_\gamma e^{-v\gamma^2/2}\cos(c\gamma)
+$
+define $V_{v,H}(\delta)=R_{v,H}(\delta)-R_{v,H}(0)$, with $R_{v,H}$ retaining $0<\gamma\le H$. The full $V_v$ uses the absolutely convergent Gaussian series, by the $O(T\log(T+2))$ zero count. The same-ordinate squared chord identity gives
+$
+V_{v,H}(\delta)=\sum_{0<\gamma\le H}m_\gamma e^{-v\gamma^2/2}
+       |e^{i\gamma C_1}-e^{i\gamma C_2}|^2 .
+$
+Every term is nonnegative. At $v=1/64,\ H=15$ the first marked ordinate alone gives $V_{v,15}(\delta)>e^{-225/128}q_*^2$, where $q_*=23395739136/6726183492925$ is the uniform early chord bound. For $x=225/128$, the exponential is bounded above by $\sum_{j=0}^6 x^j/j!+x^7/(7!(1-x/8))<6$. Hence $V_v(\delta)\ge V_{v,15}(\delta)>q_*^2/6>1/500000$ in all eight cases. At the synchronized terminal readings $\delta=0$ and both contrasts vanish.
+
+In the prime formula, $V_v(\delta)$ evaluates the same centered observer at the signed clock difference and at zero. Equivalently it compares the two route phases at a common registered ordinate. The frozen RH input supplies the critical-line phases and the conjugate-paired Gaussian formula. Applying the contrast requires a device that retains that common phase reference or supplies the interior clock difference to the existing observer. [Gaussian prime observer](ch03-s04-s04-prime-frequency-clock-filters.md) · [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+On the whole interval $0\le d\le1/15$, termwise differentiation of the finite sum gives $V_{1/64,15}'(d)>40d$ for $d>0$. Each retained derivative is nonnegative since $\gamma d\le1$, and the first supplies the bound using $\sin(\gamma_1d)\ge2\gamma_1d/\pi$, $\gamma_1>14$, and $e^{-225/128}>1/6$. It follows that
+$
+|V_{1/64,15}(d_1)-V_{1/64,15}(d_2)|\ge20|d_1^2-d_2^2|.
+$
+Thus the contrast determines the clock-gap magnitude on this interval with a quadratic lower sensitivity at zero. Each of the eight early comparisons lies in the interval.
+
+The relative clock also has an exact finite prime-power representation. The two early overlaps are rational, so write $F_2/F_1=N_+/N_-$ in lowest terms. Then
+$
+\delta=\log(F_2/F_1)
+ =\sum_p v_p(N_+)\log p-\sum_p v_p(N_-)\log p,\qquad
+e^{i\gamma\delta}=\prod_p e^{i\gamma\log(p^{v_p(N_+)})}
+                        \prod_p e^{-i\gamma\log(p^{v_p(N_-)})},
+$
+where each product uses its nonzero valuations. For the eight comparisons the replay verifies both factorizations, with at most nine signed prime-power factors per pair and maximum individual prime power $701020794319$. This bound is on the integer factors used to represent the clock difference. The spectral cutoff in the contrast remains $15$. If each unit factor has chord error at most $\varepsilon$, telescoping the products gives an error at most $9\varepsilon$ in the relative unit phase.
+
+Across the eight rows there are $31$ distinct primes. A registered phase table can assign each prime the two symbols $e^{i\gamma\log p}$ and $e^{-i\gamma\log p}$. These use $62$ labels. Including the identity uses $63$ of the $64$ available labels. Repeating a symbol according to its exponent realizes each relative phase using at most ten symbols. The assignment requires those prime phases as the registered symbol actions.
+
+### An isolated prime window reads the early overlap
+
+Let $L=\log2$, $d=\log(9/8)$, and $g=d/8$. For $a>0$, put $T_a(x)=(1-|x|/a)_+/a$, the triangular probability density on $[-a,a]$, and set $K=T_d*T_g$. Calibrate the input overlap $F\in[-1,1]$ to the center $\ell(F)=L+d/2+dF/4$. Define
+$
+M(F)=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}K(\log n-\ell(F)).
+$
+For $x=\ell(F)-L\in[d/4,3d/4]$, every $x-y$ with $|y|\le g$ is on the positive linear part of $T_d$. The zero mean of $T_g$ gives $K(x)=(d-x)/d^2$. The union of the prime windows over $F\in[-1,1]$ is $[L-7d/8,L+15d/8]$, inside $(0,\log3)$, by $2^8 8^7>9^7$ and $2^8 9^{15}<3^8 8^{15}$. Thus its only prime-power term is $n=2$, and
+$
+M(F)=\kappa(2-F),\qquad \kappa=\frac{\log2}{4d\sqrt2}.
+$
+The inverse has Lipschitz constant $1/\kappa$. At the eight early comparisons $|F_1-F_2|\ge2626052352/6726183492925$, so $|M(F_1)-M(F_2)|>0.0004061649$.
+
+For the spectral formula write $w_a(t)=\operatorname{sinc}^2(at/2)$ and $h_\ell(t)=w_d(t)w_g(t)\cos(\ell t)/\pi$. Its angular Fourier transform is $K(u-\ell)+K(u+\ell)$. It is even and entire with fourth-power decay on horizontal strips. The book's Guinand–Weil formula then gives $M(F)=\pi[A(h_\ell)-\sum_\gamma h_\ell(\gamma)]$, with the specified pole and gamma background $A$ and both signed ordinates. The arithmetic side has one term. The formula's spectral sum is the full one. [Fourier and explicit-formula normalization](appendix-c.md#ou-overlapping-prime-power-windows)
+
+Each initial overlap $F(s)$ on the waist has $|F'(s)|\le1$ in angular arclength. Independent exposure shifts of at most $\eta_0=1/4000000$ keep both samples before the first corner, since $1/64-2\arctan(1/128)>\eta_0$ by the alternating arctangent expansion. The perturbed prime gap exceeds $0.0004056447$. On $F\in[1/2,1]$, the decoded normalized first-zero phase $\exp(-i\gamma_1\log(2-M/\kappa))$ has Lipschitz constant at most $30/\kappa$ in the prime reading. This observer uses a calibrated transfer from the actual interior overlap to $\ell(F)$.
+
+### A signed phase distinguishes both departure directions
+
+For each pinned mounting, consider arbitrary suffixes starting along the two prescribed right-join lines and with first edges longer than $s_*=2\arctan(1/128)$. In the pullback frame put $w_i=A\times u_i$ for the two reference directions. At the common exposure the four choices of signs $\sigma_0,\sigma_1\in\{-1,1\}$ give rational overlap ratios
+$
+R_{\sigma_0,\sigma_1}=
+\frac{(E\cdot A)\cos s_*+\sigma_1(E\cdot w_1)\sin s_*}
+     {(E\cdot A)\cos s_*+\sigma_0(E\cdot w_0)\sin s_*}.
+$
+In every mounting the four ratios are distinct, with pairwise distance greater than $1/1250$. At the first zero the phase values $e^{i\gamma_1\log R_{\sigma_0,\sigma_1}}$ have pairwise chord distance greater than $1/100$. Thus a signed relative phase measurement with registered first-zero reference and chord error below $1/200$ recovers both signs. The test uses no edges after the common exposure.
+
+~~~sh
+python3 books/omega-unification/replay/waist-gaussian-early-contrast.py
+~~~
+
+## The eight synchronized pairs have marking fields of degree 48 {#ou-waist-marking-degree-48}
+
+For each boxed algebraic three-versus-four synchronization, the field over $\mathbb Q$ generated by all marked normals has degree exactly $48$. Let $t,s$ be the signed first half-angle tangents of the two arms. The replay computes both resultants of the reset and phase polynomials over $\mathbb Q$. In each coordinate box, interval Horner evaluation excludes every irreducible factor except one of degree $48$. Thus $t$ and $s$ both have degree $48$ over $\mathbb Q$.
+
+To show that $s\in K=\mathbb Q(t)$, the replay specializes the two polynomials in $s$ at a simple root of the minimal polynomial of $t$ modulo a prime $p$. In the order of the two columns within each row of the earlier box table, the prime and residue pairs are
+$
+(29,16),\ (61,46),\ (19,2),\ (67,32),\
+(31,13),\ (31,8),\ (43,35),\ (61,33).
+$
+Hensel lifting gives an embedding of $K$ into $\mathbb Q_p$ with $t$ in that residue class. The replay checks that both leading coefficients in $s$ are $p$-adic units. After division by these coefficients the two polynomials are monic and integral. A monic common factor is integral and reduces in the same degree, since its roots are integral over $\mathbb Z_p$. The two reduced polynomials have gcd of degree one. The minimal polynomial of the actual $s$ over $K$ divides both, so it has degree one.
+
+All quantities in the phase elimination except the radii $r,q$ are now in $K$. The coefficient $D=B_\mathrm{im}(MK-N)$ is bounded away from zero on each root box. The unsquared relation $C+Dr=0$ therefore puts $r$ in $K$. The real part of the phase equation gives $q=((\Lambda M-B_\mathrm{re})r+B_\mathrm{im}K)/N$, with $N>0$ by the acute last edge. This puts $q$ and all marked normals in $K$. Conversely the first mark of the three-edge arm recovers $t$ by rational projection and normalization, so the marks generate $K$.
+
+The primitive minimal polynomials of both first parameters have coefficients of absolute value less than $2^{691}$. The Mahler measure is bounded by the coefficient Euclidean norm, so their absolute logarithmic Weil heights in base two are less than $(691+\tfrac12\log_2 49)/48<14.46$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-three-field.py
+~~~
+
+## Four edges per arm with the direct signed transport {#ou-waist-four-four-direct-transport}
+
+Each of the four pinned reflected comparisons has an algebraically marked synchronous waist return with four acute edges per arm. Both suffixes have the same signed transport as the direct minor arc from their common starting point to $D$. This prescribed transport provides a restricted arithmetic question. A pair of rational four-edge suffixes with this transport cannot match reset and physical length.
+
+Pull the suffixes back through the shared reflection to $A$. Fix $P_0$, the ordinary transport of the direct minor arc from $A$ to $D$. For each incoming line $u$, use $p=P_0u$ in the four-edge formula and retain its signed first angle as a free parameter. The replay applies the same interval contraction for the reset and physical length equations on boxes of coordinate radius $10^{-8}$ about the following centers.
+
+| Original order and mounting | First angles on the two arms |
+| --- | --- |
+| Short first, negative | $(-0.7588849566050414,-1.033976635361065)$ |
+| Short first, positive | $(-1.219877967189888,0.7148465614620995)$ |
+| Long first, negative | $(-1.108785170170453,-1.3015415125845131)$ |
+| Long first, positive | $(-1.1087851701704445,1.3015415125845051)$ |
+
+All edge overlaps lie in $(0,1)$ and all reflected overlaps with the fixed starting clock are positive on these boxes. Each relative rotation with respect to the direct transport preserves the line of $p$. Strict positivity of its signed quaternion numerator dot product with the direct numerator then selects the direct lift. Replacing the angular equations by equality of the corresponding complex phases gives a rational semialgebraic system in first half-angle tangents and the positive normalization roots. The certified length difference has modulus less than one on each box. As in the three-versus-four construction, the isolated solution is algebraic.
+
+For rational exclusion, $p=P_0u$ is rational on each arm. On a four-edge arm with signed first angle $a$, put $m=T_1\cdot D,\ n=T_1\cdot p,\ q^2=m^2+n^2,\ \ell=T_1\cdot(D\times p)$, and $Z_0=T_1\times(-nD+mp)$. For $b_0=Y\cdot Z_0$ and $b_1=u\cdot Z_0$, the length phase is
+$
+e^{iL}=B(\Lambda+iq),\qquad
+B=\frac{(\cos a+i|\sin a|)(|b_0|+i|b_1|)(|m|+i|n|)}{q^2},\qquad \Lambda=|\ell|.
+$
+The formula follows from the three last-edge factors with $r=1$. For the two arms let $T=B_1/B_2$. Equality of the phases implies
+$
+(\operatorname{Re}(T)\Lambda_1-\Lambda_2)^2
+ -(\operatorname{Im}(T))^2q_1^2=0 .
+$
+It accompanies the equality of the two rational reset products
+$
+\rho=\cos a\,m\frac{m(Y\cdot D)+n(Y\cdot p)}{m^2+n^2}.
+$
+For a rational return, $m\ne0$ by the short-return nonresidues used above. In particular $q>0$. The two middle edges are acute, so $\operatorname{sgn} b_0=-\operatorname{sgn}m\,\operatorname{sgn}\ell$, with no zero signs.
+
+As before, flipping both signs in either of the pairs $(m,n)$, $(b_0,b_1)$ and also flipping $\Lambda$ sends $B$ and $\Lambda$ both to their negatives. The eliminated phase equation stays invariant for a flip on either arm and the raw reset equation is independent of the sign choices. Normalize the polynomial choices for $m,b_0$ to positive and for $\ell$ to negative on each arm. Conjugating both $B$'s changes the sign of $\operatorname{Im}(T)$ only, so one first-sine choice can also be fixed. The replay traverses the $32$ remaining formal choices, without imposing extra inequalities on the normalized coordinates.
+
+For each original order it suffices to run these tests in the negative mounting. Reflection through the plane of $A,D$ interchanges the two original one-turn departure lines while preserving direct transport and the angle and reset products on that arm. The scan excludes a pair even when the fixed-start clock inequalities are omitted. For both orders all $32$ cleared resultants eliminating the other half-angle parameter are nonzero polynomials of degree $192$ without rational linear factors. Thus a rational synchronous four-versus-four return, if one exists, must use common transport different from the direct ordinary transport.
+
+### Dependence on the common transport parameter
+
+The direct examples continue to a real analytic family. Write $P_\tau$ for the direct transport followed by a rotation about $D$ with half-angle tangent $\tau$. Replace each terminal direction $p_0$ by $((1-\tau^2)p_0+2\tau D\times p_0)/(1+\tau^2)$ in the four-edge formula. The interval contraction uses the same two-angle boxes of radius $10^{-8}$ and the same fixed preconditioner as at $\tau=0$. It maps each box strictly inside itself with contraction constant below one for every $|\tau|\le 5\cdot10^{-12}$. All edge and clock inequalities hold uniformly. Taking the dot product against the positive direct lift composed with $(1+\tau D)/\sqrt{1+\tau^2}$ selects the prescribed signed lift. The contraction bound also gives an invertible derivative in the two angles, hence a locally real analytic branch. For each algebraic $\tau$ in the interval, the unique solution in the box has algebraic marks by the same length-phase equations. Every nonzero rational $\tau$ in this interval gives ordinary relative transport of infinite order.
+
+For the long-first negative mounting the replay also gives a separate box at $\tau=1/1000$, centered at first angles approximately $(-1.1032560440343217,-1.2977189773814153)$. The common ordinary transport is rational and of infinite order relative to direct transport. Its first arm terminal direction is nonparallel to $D\times S(u_1)$, so this solution lies outside the reflected-reversal construction. The same contraction holds for $|\tau-1/1000|\le5\cdot10^{-12}$.
+
+Throughout the boxes at and near $\tau=0$ and $\tau=1/1000$, the third-edge cosines differ by more than $1/5$. For a length match this forces the ratio of the factors $B_1/B_2$ to be nonreal, since a real ratio would make the two positive quadrant factors $\Lambda+i q$ identical. The long-first negative mounting also has a certified box at $\tau=-121/315$, centered approximately at $(-0.8304223582652231,0.5374699289354795)$, with third-edge cosine difference greater than $1/10$. These algebraic constructions give exact instances of the nonreal-ratio branch with matched signed Spin and reset.
+
+For the long-first negative mounting, neither $\tau=1/129$ nor $\tau=1/1000$ admits a rational four-versus-four match. At each transport, remove the factors from $1+t^2$ and the positive normalization squares. The 32 first-angle resultants covering both phase-ratio branches are nonzero polynomials of degree 192, with no rational root in $0<|t|<1$. Thus the certified algebraic synchronization at $\tau=1/1000$ requires irrational marks.
+
+Both phase-ratio branches are also excluded at $\tau=\pm1/2$ in all four mountings. Each of the eight transport fibres gives 32 degree-192 resultants. Substituting every acute rational first root into the original pair of equations and taking their gcd gives no acute rational second root. Reversing $p$ sends $\tau$ to $-1/\tau$, excluding $\tau=\pm2$ as well. Together with the direct, quarter-turn, and half-turn cases, this excludes rational matches at every Cayley height at most two.
+
+At $\tau=-121/315$, the 32 exact first-angle resultants have degrees $190$ or $192$. Their only rational linear root is $t=0$, excluded by a nonzero first edge. This rules out rational marks for exact synchronization at this transport. The rational families for the two individual arms can still approach the certified match with the signed transport fixed.
+
+The rotation matrix has rational entries in $\tau$. There are no two rational functions $t(\tau),s(\tau)$ that give the two first half-angle parameters of synchronized acute four-edge paths for infinitely many real values of $\tau$. Indeed, some single formal sign choice would hold at infinitely many values, so the two homogeneous necessary equations would vanish identically as rational functions of $\tau$.
+
+The same specialization excludes every algebraic family of odd degree over the transport parameter. In the direct-transport replay, the 67 distinct resultant factors have degree two or 48. Each monic factor has a prime of degree-preserving reduction where its GCD with $X^{p^k}-X$ is constant for every positive odd $k$ less than its degree. Thus every irreducible rational factor has even degree. Over any odd-degree residue field the finite half-angle factor $1+t^2$ is nonzero. The normalization $q^2$ cannot vanish either. A real embedding would then give $T_1=\pm(D\times p)$, contrary to the verified $u\cdot(D\times p)\ne0$ for the direct transport. The replay checks constant GCD on both projective boundaries and excludes the point with both half-angles infinite.
+
+On any smooth projective matching curve finite over the transport line, the fibre at $\tau=0$ has total residue degree counted with multiplicity equal to the degree of the map. If that degree were odd, an odd-degree closed point would supply the two projective half-angle values. All polynomial identities extend to those values, since the direct-transport coefficients are regular. The direct odd-degree exclusion gives a contradiction. Degree one recovers the rational-function obstruction. Individual rational fibres and even-degree families remain open.
+
+### The real phase-ratio curve has five elliptic factors
+
+In the real-ratio branch, equality of the length phases forces the ratio to be $1$ and the positive third-edge factors to agree. At fixed ordinary transport, put $\kappa_i=u_i\cdot(D\times P_\tau u_i)$ for arms $i=1,2$. If $\kappa_1^2,\kappa_2^2,1$ are nonzero and distinct, the common value $q$ of the third-edge sine is constrained by
+$
+y_0^2=f_0(q^2),\quad y_1^2=f_1(q^2),\quad y_2^2=f_2(q^2),
+\qquad (f_0(x),f_1(x),f_2(x))=(1-x,x-\kappa_1^2,x-\kappa_2^2).
+$
+These square roots recover the third-edge cosine and the two other coordinates in the first-angle planes. The smooth normalization has genus five. Its degree-eight map to the $q$-line has four simple ramification points over each of the six distinct values $\pm1,\pm\kappa_1,\pm\kappa_2$, and no ramification at infinity.
+
+For each pair $i<j$, the map $(x,v)=(q^2,q y_i y_j)$ gives the elliptic quotient $v^2=x f_i(x)f_j(x)$. The two remaining quotients are $v^2=f_0 f_1 f_2$ via $v=y_0y_1y_2$ and $v^2=x f_0 f_1 f_2$ via $v=q y_0y_1y_2$. The five pullbacks of $dx/v$ are respectively $2\,dq/(y_i y_j)$, $2q\,dq/(y_0y_1y_2)$, and $2\,dq/(y_0y_1y_2)$. The sign changes of the three square roots separate the three pair characters and the triple character. Within the triple character the functions $1$ and $q$ are independent. The pullbacks span the five-dimensional space of regular differentials, so the map of Jacobians to the product of these elliptic curves is an isogeny. For a fixed transport, any elliptic factor of rank zero gives a finite list of rational $q^2$ values from its torsion. Every surviving value still has to satisfy the reset and signed transport tests.
+
+### Finite-order relative transport is excluded for rational marks
+
+The scalar equations for a prescribed terminal tangent $p$ depend only on its line. Replacing $p$ by $-p$ reverses $n,\ell,b_0,b_1$ and leaves the positive length factors and reset unchanged. This extends the direct-transport exclusion to a half-turn from direct transport. The same exact $32$-choice replay with $p=D\times P_0u$ excludes a quarter-turn in either order. Reflection across the plane of $A,D$ exchanges the comparison mountings, reverses the quarter-turn orientation, and preserves the same terminal tangent line. Thus all four directed quarter-turn multiples relative to $P_0$ are excluded.
+
+A rational marked route has a rational ordinary transport matrix, since every edge uses the rational rotation with axis $X\times Y$ and cosine $X\cdot Y$. In a rational unit tangent frame at $D$, its rotation relative to $P_0$ is therefore a unit of $\mathbb Q(i)$. If this unit has finite order, it is an algebraic integer in $\mathbb Z[i]$ of norm one, hence one of $1,-1,i,-i$. An exact rational four-versus-four synchronization must therefore use an infinite-order relative rotation.
+
+### Unequal first-edge lengths are necessary for rational synchronization
+
+Allow any rational ordinary transport and suppose that both first edges have equal lengths. For signed first half-angle tangents $t,s$, this means $s=t$ or $s=-t$. Away from the relative half-turn, use the finite Cayley parameter $\tau$ and compute the final tangents after multiplying them by $1+\tau^2$. This scaling gives a common positive factor in the two terms of the reset difference. It also gives a common positive factor in the two terms of the eliminated phase equation.
+
+For each of the four mountings and each sign $s=\pm t$, the replay computes 32 exact resultants eliminating $\tau$. Their degrees are among $398,400,430,432$. The only rational linear factors are $t$, $t-1$, and $t+1$. All their roots violate strict acuteness, which requires $0<|t|<1$. The omitted relative half-turn is already excluded by the fixed transport test. The general rational four-versus-four problem therefore requires different first-edge lengths.
+
+### A reflected reversal gives explicit quadratic marks
+
+An exact construction works with one square root per pair. In the pullback sphere let $S$ be reflection through the plane perpendicular to $A-D$. It interchanges $A,D$ and is rational. On the arm with original three-edge departure $u_3$, use $w=A\times u_3$ and prescribe the final tangent line of $p=D\times S(u_1)$. Use this $p$ in the four-edge formula to produce $P=(A,Y,Z,W,D)$. The other arm is $S$ applied to the reversed path. Its initial seam is right because $W\in\operatorname{span}(D,p)$ is perpendicular to $S(u_1)$. Reversal and reflection preserve the arc lengths, right joins and reset factors.
+
+The signed transports agree exactly. If $Q_0$ is direct signed transport and $Q=BQ_0$ the signed lift of $P$, then $B=b+cD$ fixes $D$. Let $s$ be a spin lift of $-S$. The reflected reversal has lift $sQ^{-1}s^{-1}$. Covariance of the positive short-arc lift gives $sQ_0^{-1}s^{-1}=Q_0$. Also $sB^{-1}s^{-1}=b+cA$ because $-S$ sends $D$ to $-A$. Multiplying and using $Q_0 A Q_0^{-1}=D$ recovers $BQ_0$.
+
+Take the following signed first half-angles and exact squared normalization factors $q^2=m^2+n^2$.
+
+| Original order and mounting | First half-angle tangent | $q^2$ |
+| --- | ---: | --- |
+| Short first, negative | $1/2$ | $59066622388990801/168322806280140625$ |
+| Short first, positive | $-1/2$ | $34977560743990321/85136516687640625$ |
+| Long first, negative | $1/2$ | $690616033369/2193731265625$ |
+| Long first, positive | $-1/2$ | $2717892167502900512809/6532439788925977515625$ |
+
+The replay writes $Z,W$ as rational numerator vectors divided by $q$. It checks the two unit norms and all acuteness, seam and clock conditions by clearing these positive denominators. All marked vertices in either arm are in $\mathbb Q(q)$, and $q^2$ is nonsquare in every case. A nonzero coordinate of $W$ recovers $q$, so the marking fields here have degree exactly two. Their common ordinary transport is rational, since it carries the rational tangent frame at $A$ to the frame at $D$ with $u_3$ sent to one of $\pm p$. Both its sine and cosine relative to the direct transport are nonzero by the replay. Thus its relative rotation has infinite order.
+
+### The reflected reversal has no rational marks
+
+Put $h=S(u_1)$ and $\delta=|u_3\cdot h|$. Since $D\times p=-h$ and $T_1$ is a unit vector perpendicular to $u_3$, the two rational quantities $\ell=T_1\cdot(D\times p)$ and $k=T_1\cdot(u_3\times h)$ satisfy $\ell^2+k^2=1-\delta^2$. This follows by projecting $h$ onto $u_3^\perp$ and taking its perpendicular there. The four-edge formula also gives $\ell^2+q^2=1$. The norm $q$ is positive as $\delta>0$. If the vertices were rational then $T_1$ would be rational, and any nonzero coordinate of $W$ in its rational numerator formula would give $q\in\mathbb Q$. Thus rational marking requires a rational point of
+$
+L^2+K^2=R T^2,\qquad L^2+Q^2=d^2 T^2,\qquad \delta=a/d,\quad R=d^2-a^2.
+$
+The affine coordinates for $T=1$ are $(L,Q,K)=(d\ell,dq,dk)$. This smooth intersection is the two-covering with class $(1,-1,-1)$ for $E:y^2=x(x-d^2)(x-R)$, using this order of roots for the descent. A rational point on it would put the class in the image of $E(\mathbb Q)/2E(\mathbb Q)$, in the left kernel of the Cassels pairing. In fact it belongs to the two-Selmer group and has pairing $-1$ with another class in each of the four cases. [Cassels, *Second descents for elliptic curves*](https://doi.org/10.1515/crll.1998.001)
+
+| Original order and mounting | $a/d$ | Size of the two-Selmer group | First two square classes of pairing witness | Places with local factor $-1$ |
+| --- | --- | ---: | --- | --- |
+| Short first, negative | $22057931/82054325$ | 16 | $(697,697)$ | $41$ |
+| Short first, positive | $24979941/58356325$ | 16 | $(859251145,10455)$ | $3,41,246557$ |
+| Long first, negative | $156228/296225$ | 16 | $(1105,3995)$ | $2,13,47$ |
+| Long first, positive | $10283080732/16164702025$ | 32 | $(2237329,2237329)$ | $41,197,277$ |
+
+The replay obtains the local Kummer images by exhibiting classes of local points and generating a subgroup of size four at odd primes and eight at two. These are the indices of doubling on $E(\mathbb Q_p)$ with full rational two-torsion. At a prime outside $2adR$ the permitted classes have even valuations. A prime dividing precisely one of $d,R,a$ can occur only in the two coordinates for the corresponding root difference. At the real place the first coordinate is positive and the second can have either sign. These support and sign rules give the finite list filtered by the local images. The third class of a witness is the product of its first two.
+
+For the three conics obtained by omitting $L,Q,K$ respectively, take tangent forms $K-Q$, $RT-L_0L-K_0K$, and $dT-Q$, with $L_0^2+K_0^2=R$. The replay computes the Hilbert symbols of these three forms against the three witness coordinates. At every odd prime outside $adR$, the tangent forms have even valuation in primitive local coordinates whenever they are nonzero. Multiplying each by its complementary linear form gives, up to sign, $a^2T^2$, $(K_0L-L_0K)^2$, or $L^2$ respectively. If the two factors in one such product both vanished modulo the prime, the corresponding projected conic coordinates would all vanish modulo the prime, contrary to primitivity and the covering equations. The local factor at infinity is $1$ by taking $L=0$, $Q=-d$, $K=\sqrt R$, $T=1$, which makes all forms positive. The remaining places are evaluated in the replay, using exact square classes. Each row has an odd number of negative local factors, so every reflected reversal with these four pinned inputs has marking field degree at least two if it has algebraic marks. The explicit constructions above attain degree two. General synchronization with four edges per arm and infinite-order relative transport remains open.
+
+### An arithmetic period obstruction at every rational reflected reversal
+
+For any rational right-join arm between these endpoints, the common square class of the length-phase numerator norm and the Spin numerator norm is determined by its ordinary transport. Write $H=A\cdot D=748/1025$. At finite relative Cayley parameter $\tau$, the quaternion $(1+\tau D)(1+H+A\times D)$ has squared norm $2(1+H)(1+\tau^2)$. It represents the same ordinary rotation as the product of edge numerators. The two rational quaternions are proportional over $\mathbb Q$, so their squared norms differ by a rational square. At the relative half-turn use $D(1+H+A\times D)$ and the class of $2(1+H)$.
+
+If an angular length is a rational multiple of $\pi$, its phase must be one of $\{1,-1,i,-i\}$ because every edge has rational sine and cosine. The first pair requires the norm class to be trivial and the second requires class $2$. Therefore the only possible finite $\tau$ for such angular lengths satisfy $1+\tau^2\in (2\cdot41\cdot197)\mathbb Q^{\times 2}$ or $1+\tau^2\in (41\cdot197)\mathbb Q^{\times 2}$, respectively. Both conics of possible transports can be parametrized from rational points, using $2\cdot41\cdot197=5^2+127^2$ and $41\cdot197=66^2+61^2$. The relative half-turn has norm class $2\cdot41\cdot197$ and cannot give a rational period.
+
+Let $P$ be the ordinary transport of the suffix on the $u_3$ arm, of any positive number of acute edges, with each interior join right. Its reflected reversal has the required initial right join only if the final arc normal is parallel to $h=S(u_1)$. On each edge transport takes the departure tangent to the arrival tangent and preserves the arc normal. At a right join these two lines exchange their roles for the next edge. The first arc has normal line $u_3$. Thus $P(u_3)=\pm h$ for odd edge count and $P(u_3)=\pm(D\times h)$ for even edge count. For each of the four mountings and each of the four possibilities $v=P(u_3)$, exact rational substitution gives
+$
+v_{41}(1+\operatorname{tr}P)=-1,\qquad
+1+\operatorname{tr}P=1+A\cdot D+u_3\cdot v+(A\times u_3)\cdot(D\times v)>0.
+$
+
+With rational marks, the first departure frame is rational. Inductively each edge has rational cosine and sine because its signed displacement along the rational unit departure tangent is rational. The next departure line is the transported arc normal, again rational and of unit length. Write $c_j,s_j$ for the cosine and positive sine of edge angle $\theta_j$. The complex product $\prod_j(1+c_j+i s_j)=X+iY$ has norm square $N=X^2+Y^2=\prod_j2(1+c_j)$ and normalized phase $e^{iL/2}$ with $L=\sum_j\theta_j$. The product of quaternion edge numerators has the same norm square $N$ and rational coefficients. The trace identity above therefore forces $v_{41}(N)$ odd, since $1+\operatorname{tr}P$ is four times the square of the normalized quaternion's real part.
+
+The same rational calculation gives the square class of $N$. In table order the odd-edge squarefree representatives are $2\cdot41\cdot277$, $2\cdot41\cdot197$, $41$, and $41\cdot197\cdot277$. For even edge count multiply by two and remove a square factor. Both the signed Spin lift and the real and imaginary parts of the arclength half phase generate the corresponding real quadratic field whenever the marks are rational.
+
+In $\mathbb Q(i)$ write $41=(5+4i)(5-4i)$. The two Gaussian valuations of $X+iY$ above $41$ have odd sum, because $N=(X+iY)(X-iY)$ has odd $41$-adic valuation. Their difference, the valuation of $e^{iL}=(X+iY)/(X-iY)$ at $5+4i$, is also odd. In particular the arclength phase has no rational half phase in $\mathbb Q(i)$.
+
+If $L/\pi$ were rational then $e^{iL}=\prod_j(c_j+i s_j)$ would be a root of unity in $\mathbb Q(i)$, hence one of $1,-1,i,-i$. This puts $X+iY$ on a coordinate axis or a diagonal. Accordingly $N$ would be a rational square or twice a rational square, which has even $41$-adic valuation. Thus every rational reflected reversal of these pinned routes has $L/\pi$ irrational, including the five-edge families below.
+
+The period obstruction and quadratic field also hold for the entire crossed route. If the initial three- and two-edge paths have the common angle sum $L_0$, their rational complex half-angle numerators have positive real ratio because their phases agree. Their squared norms therefore differ by a rational square, so their product is a square. This product is the squared norm of the edge numerators of the crossed reflected prefix. The prefix has a rational signed Spin lift and adds $2L_0$ to the angle. Its contribution to the full length phase, $e^{2iL_0}$, is a square of a rational unit complex number. The signed lift of the full route retains the same normalization square class. The odd Gaussian valuation also persists, excluding a rational multiple of $\pi$ for the full angular length. [Crossed reflected prefix](#ou-waist-right-loop-correction)
+
+The eight pairs of mounting and edge parity have distinct nontrivial length-phase square classes in $\mathbb Q(i)$. Indeed $e^{iL}=(X+iY)^2/N$ has the class of $N$, and a positive rational is a square in $\mathbb Q(i)$ exactly when it is already a rational square. The same classes hold for the full routes. If two full angular lengths from different pairs had ratio $m/n$ with coprime positive integers $m,n$, their phases would satisfy $z_1^n=z_2^m$. Modulo squares, if one of the exponents is even the other would force a phase class to be trivial. If both are odd they would force the two classes to agree. Therefore these full angular lengths have irrational ratios. Gelfond–Schneider makes every such ratio transcendental, since the determinations $iL_1,iL_2$ exponentiate to algebraic numbers and $e^{iL_1}$ differs from zero and one. The same argument with the determination $i\pi$ of $\log(-1)$ makes each full $L/\pi$ transcendental.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-real.py
+python3 books/omega-unification/replay/waist-four-four-direct-scan.py
+python3 books/omega-unification/replay/waist-four-four-fixed-transport.py
+python3 books/omega-unification/replay/waist-four-four-reflected-reverse.py
+python3 books/omega-unification/replay/waist-reflected-jacobi-descent.py
+python3 books/omega-unification/replay/waist-four-four-equal-first-elimination.py
+~~~
+
+### Four degree-48 marked components have geometric genus at least 299 {#ou-waist-four-four-component-genus}
+
+Use the certified nonreal-phase branch near direct transport in each of the four mountings at $z=11/24$. Each branch satisfies strict acuteness, positive clocks and common signed Spin throughout $|\tau|\le5\cdot10^{-12}$. The contraction at every transport in the interval gives a nonconstant analytic branch with respect to $\tau$. Each marked component has a geometrically integral smooth projective normalization with geometric genus between $299$ and $2397$. Faltings's theorem gives finitely many rational marked pairs on each component. The proof below uses the long-first negative case, with first signed angles in the radius-$10^{-8}$ boxes around $-1.108785170170453$ and $-1.3015415125845131$.
+
+Write $F$ for the reset polynomial and use the phase polynomial with formal signs $(-1,1,1,1,1)$ in the order of the existing four-edge replay. Its factorization has a single factor $H$ that can vanish on the box. The respective degrees in $(t,s,\tau)$ of $F,H$ are $(8,8,8)$ and $(4,4,6)$. In $\operatorname{Res}_s(F,H)$ the only factor that can vanish on the box is a polynomial $R(t,\tau)$ of bidegree $(48,52)$ and multiplicity one. After making $R$ primitive integral, its reduction at $59$ preserves both degrees and is irreducible over $\mathbb F_{59}$. It has a smooth point at $(0,32)$ with gradient $(0,20)$. The geometric components of an irreducible finite-field polynomial are permuted transitively by Frobenius, and the unique component through a smooth rational point is fixed. The reduction is therefore absolutely irreducible. A characteristic-zero factorization would reduce to a nontrivial factorization over a residue extension at $59$. Both variable degrees are preserved in the product, so the degree of each factor in either variable is also preserved.
+
+The leading coefficients of $F,H$ as polynomials in $s$ have $t$-degrees less than $48$, so they remain nonzero over the function field of $R$. The Sylvester determinant has order one along $R$. Its matrix has nullity one there, since nullity $k$ over the residue function field forces order at least $k$ in the determinant over the discrete valuation ring at $(R)$. Thus $F,H$ have a linear common factor in $s$ over that field. This recovers $s$ rationally on the component. The unsquared length relation recovers each normalization root as a rational function as well. For each arm the replay constructs $U,V$ with $H\mid U^2-V^2 S$, where $S$ is that arm's squared normalization numerator, and checks that $V$ stays nonzero on the box. The positive root is one of $U/V,-U/V$ with a fixed choice on the branch. The marked curve is therefore birational to $R$. The degree of its transport projection is $48$. The arithmetic genus of the bidegree-$(48,52)$ closure in $\mathbb P^1\times\mathbb P^1$ is $(48-1)(52-1)=2397$, an upper bound for the genus of its normalization.
+
+For the lower bound, compute $D(\tau)=\operatorname{Res}_t(R,\partial_tR)$ modulo $59$ from the same primitive integral representative of $R$. Both $t$-degrees are preserved under reduction, so the fixed-size Sylvester determinant specializes to the computed resultant. Its reduction has degree $4940$. Its multiplicity-one part has degree $739$, and removing the zeros of the leading coefficient of $R$ in $t$ leaves a squarefree polynomial of degree $691$. The replay reconstructs the squarefree decomposition in the same reduction used for absolute irreducibility.
+
+Every one of these $691$ distinct roots in $\overline{\mathbb F}_{59}$ lifts by Hensel to a distinct simple root of the characteristic-zero $D$ at which the leading coefficient is nonzero. Each root lifts over a finite unramified extension with residue field containing the root, and the resulting root is algebraic over $\mathbb Q$ because it satisfies $D$. At such a value there is precisely one double $t$ root, since the Sylvester determinant has order one and the specialized polynomial and its derivative retain their degrees. Over the complete local ring at that transport value the double root gives a monic quadratic factor, while the other roots give pairwise disjoint simple factors. The quadratic discriminant has order one, since the leading coefficient and the cross resultants are units. Its square root gives ramification index two. These $691$ values therefore contribute at least $691$ to the degree of the ramification divisor of the degree-$48$ map to the transport line. Riemann–Hurwitz gives $2g-2\ge -96+691$, hence $g\ge299$.
+
+The finiteness also covers every finite rational triple satisfying $F=H=0$. In both elimination directions, each other resultant factor is either a univariate quadratic without rational roots or a quadratic in the remaining first control. The latter has leading coefficient without rational zeros and discriminant equal to a negative constant times the square of a quadratic without rational roots. Hence every rational solution projects to the respective degree-$48$ main factor in both directions. These two projected curves are birational, since the reverse resultant again has multiplicity one and the leading coefficients retain their degrees on its main factor. Every nonsingular rational point lifts to a rational point of the normalization, and there are only finitely many singular points. Both sets of projected rational pairs are therefore finite, which also gives finitely many triples and rational markings. Determining them and treating the other phase factor, sign choices and edge splits remain open.
+
+The replay checks the same degree, multiplicity, rational reconstruction and auxiliary-factor properties in all four mountings. In each case the selected projected polynomial reduces to an irreducible bidegree-$(48,52)$ polynomial modulo $59$ with the smooth point in the table. The last column counts the simple resultant roots after removing leading-coefficient zeros. For both $691$ and $692$ roots the genus lower bound is $299$.
+
+| Mounting | Formal signs | Smooth point and gradient modulo $59$ | Simple branch values |
+| --- | --- | --- | --- |
+| Short-first negative | $(-1,1,1,1,1)$ | $(1,40)$, $(3,21)$ | $692$ |
+| Short-first positive | $(-1,1,-1,1,1)$ | $(1,4)$, $(52,47)$ | $692$ |
+| Long-first negative | $(-1,1,1,1,1)$ | $(0,32)$, $(0,20)$ | $691$ |
+| Long-first positive | $(-1,1,-1,1,1)$ | $(1,21)$, $(51,36)$ | $691$ |
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-four-component-genus.py
+~~~

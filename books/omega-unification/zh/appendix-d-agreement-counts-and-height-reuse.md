@@ -39,7 +39,7 @@ $$
 
 只取第一枚正零点时，重抽与复用给出同一条件均值，所有非空因子均为零。加入第二枚正零点后，直接计算得其中 $28$ 个为负，其余为正。因此包含端点的截高最早在第二枚正零点处就能识别全部掩码概率。对这里的六个素数，$T=200$（79 个纵坐标）与 $T=600$（341 个纵坐标）时所有因子均严格为正。两次都是取全六个素数时因子最小，分别约为 $0.003100$ 与 $0.004218$。因此这两个有限实验都能区分任意两种不同的掩码概率律。[有限截高校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311628417)
 
-`ARGUED` 在 [@thm-ou-ch03-imported-rh] 下，$x^\rho/\sqrt{x}$ 给出相位 $x^{i\gamma}$。[附录 C.1 的尖截断估计](appendix-c.md#尖截断的陆道和)使六个不同素数的相位在极限中具有乘积均匀分布。因此给定 $M$ 后六位相符标记在极限中独立。按“不符、相符”排列行，按“重抽、复用”排列列，单位置的信道及其逆为
+`ARGUED` 由 [@thm-ou-ch03-imported-rh]，$x^\rho/\sqrt{x}$ 给出相位 $x^{i\gamma}$。[附录 C.1 的尖截断估计](appendix-c.md#尖截断的陆道和)使六个不同素数的相位在极限中具有乘积均匀分布。因此给定 $M$ 后六位相符标记在极限中独立。按“不符、相符”排列行，按“重抽、复用”排列列，单位置的信道及其逆为
 $$
 K=\begin{pmatrix}1/2&1/4\\1/2&3/4\end{pmatrix},\qquad
 K^{-1}=\begin{pmatrix}3&-1\\-2&2\end{pmatrix}.
@@ -109,3 +109,43 @@ $$
 在上述条件乘积模型中，考虑 $d\ge1$ 个门。若每个门仍能利用标签分别标定，最后只报告各门输出位的和，能否保住完整的复用数分布？要求每个二元随机化把公平位仍送到公平位，各门的随机选择独立。这就只能以某个概率 $b_i$ 翻转第 $i$ 位，所得相符对比为 $(1-2b_i)\delta_i$。由原始计数的判据，各有效对比同为非零 $\delta$ 恰是完全反演的条件。取 $\delta=\min_i|\delta_i|>0$、$b_i=(1-\delta/\delta_i)/2$ 可实现最强的共同对比。令 $t=1/(2\delta)$。报告 $k$ 个相符的逆列由 $(1+t-tX)^{d-k}(1-t+tX)^k$ 的系数组成，故列质量是 $(1+2t)^{d-k}(2t-1)^k$。前两列逐项异号且质量最大，给出锐增益 $2t(1+2t)^{d-1}$，其余可行对比的增益不小于此值。以四门率 $0,1/10,1/5,3/4$ 为例，在记录前分别以 $1/4,3/16,1/12,1$ 翻转，锐放大为 $5832$。若某门原始对比为零，任何此类平衡随机化都保留其零对比。[预处理、锐增益与精确例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7316985524)
 
 若各门独立使用任意本地二元随机化，最小锐增益仍取上述值。记各门输入为零和为一时输出一的概率分别为 $a_i,b_i$。新抽样门的输出均值为 $p_i=(a_i+b_i)/2$，复用门的增量为 $c_i=(b_i-a_i)\delta_i$。若计数分布决定完整的复用数分布，计数信道的核必包含于按复用数分组的映射之核。后一映射的秩已是 $d+1$，前一信道也只有 $d+1$ 行，故两核相同。只复用一门的各个掩码必须给出相同计数分布。比较仅复用 $i$ 与仅复用 $j$ 的生成多项式，约去其余门因子后得到 $c_i[1+p_j(z-1)]=c_j[1+p_i(z-1)]$，其中 $z$ 是生成多项式的变量。比较常数项及 $z-1$ 的系数可知，所有 $c_i$ 同为非零值、所有 $p_i$ 同为 $p$。零增量的门可自由翻转而不留读数。反之，若各门同时具有相同的新抽样输出概率 $p$ 和相同的非零增量 $c$，则得到同质可逆的计数信道。必要时把全部输出取反，使共同增量 $c>0$。这时解码的锐增益为 $\max(1+2p/c,\,2(1-p)/c-1)^{d-1}/c$。二元转移概率要求 $c\le 2\min(p,1-p)\min_i|\delta_i|$，代入即得前述最优值，且取等须令 $p=1/2$。[任意逐门编码的证明与有理核对](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317689270)
+
+## 从三个概率恢复六个素数时钟的固定分组 {#ou-six-clock-partition-three-rates}
+
+`MODEL` 对带标签的六个时钟 $2,3,5,7,11,13$，设未知分组 $P$ 在所有试验中固定。每组独立地从前两个正零点纵标 $g,h$ 中等概率抽一个。组内的时钟共用所抽纵标，两个独立组在个别试验中也可能抽到同一个高度。偏移向量 $v$ 独立于这些纵标，按归一化 Haar 测度上的密度 $1+\epsilon\cos(n\cdot v)$ 抽取，振幅 $0<\epsilon\le1$ 已知。每个总相位 $t_i$ 给出 $\cos(2^jt_i)$ 在 $j=0,1,2,3$ 时的四个符号，在零点取正号。按上述素数顺序，前三轴驱动左侧门字 $L$，后三轴驱动右侧门字 $R$。两侧的后续因子均按[双侧门构造](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail)逐次左乘。从固定而未知的射影 Hurwitz 射线 $F$ 出发，将所抽映射 $G(x)=Lx\bar R$ 作用两次。令 $Y_F(t)$ 为 $F,G(F),G^2(F)$ 两两正交的指示函数，观测它的总体均值。每种设定在左右两侧各调制两个时钟，其余两个时钟的偏移相互独立且均匀。
+
+`ARGUED` 在总相位 $t_i=v_i+g_i\log p_i$ 下，对归一化 Haar 测度 $\mu$ 取 $C_{F,n}=\int Y_F(t)\cos(n\cdot t)\,d\mu(t)$，并令 $u_D=\sum_{i\in D} n_i\log p_i$。由反射对称性，正弦系数为零。分别对各组的独立纵标取平均，概率为
+
+$$
+\frac{75}{512}+\epsilon C_{F,n}\cos\!\left(\frac{g+h}{2}\sum_D u_D\right)\prod_D\cos\!\left(\frac{h-g}{2}u_D\right).
+$$
+
+此式只取决于 $P$ 在四个受调制时钟上的限制。从六个单元素组出发，任取两种这样的设定，所覆盖的时钟对在十五对中至多占十二对。把一对未覆盖的时钟合入一组，两次限制都保持相同。即使按第一次的回报确定下一设定，第一次回报相同也会导致第二次选择相同。因此仅用两种设定无法辨认所有分组。
+
+`CERT` 取三个模式 $(5,3,0,-1,-2,0)$、$(0,5,3,0,-1,-2)$ 和 $(3,0,5,-2,0,-1)$。每个概率都能区分十二个标架与四个受调制时钟的十五种分组所成的全部 180 种组合。每一对时钟至少在一个设定中同时出现，所以三个限制就能恢复整个等价关系。203 种分组与十二个标架给出 2436 个不同的概率向量。任意两个不同向量间的最大坐标差，其最小值为 $\epsilon D$，其中 $D\simeq2.27916115761852\times10^{-10}$。若每个概率的绝对读数误差至多为 $\eta$，则各假设对应的闭盒两两不交，当且仅当 $\eta<\epsilon D/2$。取等时，距离最近的一对向量都可报告二者的中点。若只允许一个高度，所有分组都给出相同的相位律。这些总体概率所辨认的是跨试验固定的高度抽样规则。[整数四元数与区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/41d131e20b05a0d6dd19ec33aaa8d2a52d927b7c/experiments/ch39-omega-research/replay/native-axis-order/three-readout-height-partition.py) · [推导与间距界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355550608)
+
+### 多少个正交比特可以恢复随机分组律？ {#ou-repeat-orthogonality-partitions}
+
+`MODEL` 每批从一个未知概率律抽取六个带标签素数时钟的分组。起始射线已知。每次试验重置这条射线，各组重新独立等概率抽取两个高度之一，并按已知正调制幅度重新抽取偏移。只记录三条射线是否两两正交。对上文的三个四时钟设置，令 $p_j(P)$ 表示给定分组 $P$ 时设置 $j$ 的成功概率。设能取得观测记录的总体分布。
+
+`ARGUED` 预先确定设置序列和选取的试验子集。也可用独立于分组和试验噪声的随机性作此选择。给定这个选择，若子集中设置 $j$ 出现 $a_j$ 次，则所选试验全部成功的概率等于矩 $\mathbb E_P\prod_{j=1}^3 p_j(P)^{a_j}$。将部分试验边缘化可得较低次的矩。反过来，给定 $P$，每条带设置标签的记录的概率正比于若干 $p_j(P)$ 和 $1-p_j(P)$ 的乘积，每个观测比特贡献一个因子。即使根据之前的比特选择设置，固定与 $P$ 独立的公开随机种子后，沿记录指定的分支仍得到这样的乘积。因此每批至多记录 $k$ 个比特时，可观测概率都是总次数至多 $k$ 的多项式在分组律下的期望。若有非零向量消去这些多项式，它的分量之和为零，因为常数可观测。分别归一化其正负部分，就得到两个在所有这类协议下观测同分布的分组律。
+
+`CERT` 对十二种已知起始射线中的每一种，每个 $p_j$ 都是上文公式中相应分组余弦乘积的可逆仿射函数。在 203 种分组上，总次数至多八、至多九的单项式取值矩阵的秩分别为 165、203。若各批可使用不同的设置序列且保留设置标签，每批九个比特是充要的。例如，每次独立抽取设置，三个设置各有正概率，并保留标签。每个带标签设置序列的总体分布就给出相应的矩。这里数的是每批测量次数，取得记录的总体分布需要重复多批。
+
+若每批都使用同一确定的设置序列，并对三个设置分别测量 $(s_1,s_2,s_3)$ 次，可取得的幂次满足 $0\le a_j\le s_j$。对每个 $j$，都有七种分组在另两个设置下的限制完全相同。在这七种分组上，所有可观测函数只依赖 $p_j$，次数至多为 $s_j$。恢复任意概率律需要 $s_j\ge6$。取 $(6,6,6)$ 时秩为 203，所以这类固定序列的最短长度为十八次。[Loning 的秩与纤维复算 main()](https://github.com/the-omega-institute/trureturing-experiments/blob/288c513fdcda9d50a775eda7eeeb835bde8aaffa/experiments/ch39-omega-research/replay/native-axis-order/repeated-orthogonality-partition-law.py#L64) · [记录分布与次数下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356530045)
+
+#### 调制较弱时需要多少个独立批次？ {#ou-weak-modulation-batch-cost}
+
+在同一三个设置的实验中，让已知的正调制幅度 $\epsilon$ 趋向零。固定总变差误差 $0<\delta<1/2$、成功概率 $1/2<s<1$ 和已知起始射线 $F$。各设置的成功概率为 $b+\epsilon v_j(P)$，其中 $b=75/512$，已标定的 $v_j$ 取决于分组 $P$ 与起始射线。对于 203 种分组上的任意概率律，每批至多九次试验并保留可变设置标签时，所需独立批次数的极小极大阶为 $\Theta_{F,\delta,s}(\epsilon^{-18})$。若每批按同一固定序列在三个设置各测六次，则为 $\Theta_{F,\delta,s}(\epsilon^{-20})$。
+
+`ARGUED` 对同批不同次试验取 $d$ 个中心化比特 $Y-b$ 的乘积。给定分组，其期望等于 $\epsilon^d$ 乘以 $v(P)$ 的相应单项式。可变设置下，矩阵在九次单项式处首次达到秩 203。固定序列中，各坐标的幂次至多为六。总次数至多九的 190 个可用单项式给出秩 190，总次数至多十的 226 个给出秩 203。在首次可识别的次数 $d$ 上，对这些矩应用固定的线性左逆，再投影至概率单纯形，就能估计各分组的权重。为每种所需序列分配正比例的批次，取有界乘积的样本平均，$O_{F,\delta,s}(\epsilon^{-2d})$ 批就足以用至少 $s$ 的概率把误差控制在 $\delta$ 以内。
+
+证明下界时，取一个非零带符号向量，消去次数至多 $d-1$ 的全部可用单项式。其正部和负部的质量相等，分别归一化，可得总变差距离为一的两种分组律。把任一带标签的单批比特记录概率按 $\epsilon$ 展开，两种规律直到 $d-1$ 阶的系数完全相同。在弱调制下，给定公开随机种子和以往的观测，每个可达的单批结果都具有一致的正概率下界。单批记录集有限，故其 KL 散度为 $O_F(\epsilon^{2d})$。即使九次试验按此前的观测选择设置，对应的决策树也满足此界。各批独立抽取分组，用 KL 链式法则和两点检验界即得相同阶的下界。其中常数取决于精度、置信度和标定。[固定序列的区间秩证书](https://github.com/the-omega-institute/trureturing-experiments/blob/353f48c45464a635ac83c609fd70a7b4084c6127/experiments/ch39-omega-research/replay/native-axis-order/weak-modulation-orthogonality-ranks.py) · [弱调制推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357106518)
+
+#### 调制幅度也未知时需要几次试验？ {#ou-ten-uncalibrated-partition-trials}
+
+仍取同一个已知标架与三个设置，让共同幅度 $0<\epsilon\le 1$ 未知。在设置 $j$ 下，将一次观测的比特减去 $75/512$，再除以该设置已知的非零响应系数。给定分组 $P$，所得均值为 $\epsilon x_{P,j}$，其中 $x_{P,j}$ 为各组余弦的乘积。让不同批次采用不同的带标签序列，便可取得 $\epsilon x_P$ 的矩，总次数可达每批试验次数。
+
+`ARGUED / CERT` 从总体观测概率同时识别幅度和任意分组律，每批十次试验是充要的。每批九次时，复算程序构造了两种归一化的分组律，各自的 203 个权重全为正。分别取幅度 $1/2$ 与 $101/200$，两者至九阶的全部矩都相等，但未乘幅度的第三坐标均值相差超过 $0.0042663$。即使按已观测的比特选择下一个设置，它们仍给出相同的记录概率，因为沿每条指定路径的似然是总次数至多为九的多项式。
+
+证明十次足够时，把 203 个已标定的点记为 $X$。将两个候选幅度同时除以较大者，所得支撑集为 $X$ 与 $tX$，其中 $0<t<1$。把 $[0,1]$ 四等分，证书在每段上构造一个总次数至多为十、在 $X$ 上恒为零的多项式 $F$。对每个 $x\in X$，商 $F(tx)/(1-t)$ 可按多项式延拓到 $t=1$。它在所选区间上的十个 Bernstein 系数严格为正。每段共核验 2,030 个系数，从而对所有较小正幅度和所有候选点都有 $F(tx)>0$。因此可观测的 $F$ 的期望能区分任意两个不同的幅度，即使分组律集中在单个分组上。在幅度相等时，已验证非奇异的 203 阶子式可以恢复全部权重。该结论使用精确的总体观测概率和固定的已知标架。[Loning 的碰撞见证核验 verify_collision()](https://github.com/the-omega-institute/trureturing-experiments/blob/b930196a1326d25a02d184c2532c78904a747c29/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-inverse.py#L54) · [分离多项式核验 verify_separators()](https://github.com/the-omega-institute/trureturing-experiments/blob/b930196a1326d25a02d184c2532c78904a747c29/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-inverse.py#L85) · [有理数见证数据](https://github.com/the-omega-institute/trureturing-experiments/blob/b930196a1326d25a02d184c2532c78904a747c29/experiments/ch39-omega-research/replay/native-axis-order/uncalibrated-partition-witnesses.json) · [完整推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358100247)

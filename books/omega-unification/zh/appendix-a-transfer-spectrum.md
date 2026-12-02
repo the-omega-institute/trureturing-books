@@ -610,6 +610,20 @@ $$
 
 取 $c=805/214$、$R=28215/45796$，则两对坐标均满足 $(w-c)(v-c)=-R$。写 $Q(w)=U+(w-c)V$，两个读数相减先求出 $UV$，再代回求出 $U^2-RV^2$。这两项确定复数平方 $(U+i\sqrt R\,V)^2$，开方后得到 $Q(w)=\pm(1+w)/1024$。在三个相异极点取留数即可恢复各组内的权重差，唯一歧义是所有谱点同时换成各自的倒数。若改用共用刻度的 $(2,3)$ 和 $(3,5)$，在 $w=10/3$ 为零的非零一次多项式可给出与组内均分相同的两次读数。[两臂一致率的推导与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
 
+### 用有界时延读出第五与第六径向核 {#sec-ou-appa-bounded-radial-clock-readout}
+
+**手工推导（ARGUED）。** [第十二章](ch12-shared-arithmetic-clock.md#sec-ch12)的径向核在高度坐标下为 $k_j(g)=g^2/(g^2+j^2A^2)$，其中 $A>0$、$g>0$。取两臂高度 $G_1,G_2$，分别独立抽取速率为 $5A$、$6A$ 的指数时延 $T_5,T_6$，并使时延与高度对独立。以 $e_z$ 为源和探测方向，先绕 $x$ 轴转过 $T_5G_1$，再绕 $y$ 轴转过 $T_6G_2$。第一次旋转后的 $x$ 分量为零，所以第二次旋转后的 $z$ 分量是 $\cos(T_5G_1)\cos(T_6G_2)$。
+
+给定高度 $g$，取 $jA/(jA-ig)$ 的实部，得到
+
+$$
+\mathbb E[\cos(T_jg)]=\int_0^\infty jA e^{-jAt}\cos(tg)\,dt=1-k_j(g).
+$$
+
+因此读数均值为 $\mathbb E[(1-k_5(G_1))(1-k_6(G_2))]$。比较单臂边缘相同的两种联合制备时，常数项与两个单臂项相消。特别地，若比较两臂共用同一个高度 $G$ 和两臂从同一分布独立重抽，前者的均值减去后者的均值恰为 $\operatorname{Cov}(k_5(G),k_6(G))$。
+
+把两臂时延分别封顶于 $16/(5A)$ 和 $16/(6A)$。预抽的任一时延超界时，本次记零并计入平均分母。两时延独立，故超界概率为 $p_{\rm tail}=1-(1-e^{-16})^2=2e^{-16}-e^{-32}$。原读数的绝对值至多为一，每种制备的均值改变至多 $p_{\rm tail}$，所以两种制备的均值差改变至多 $2p_{\rm tail}<4.502\times10^{-7}$。这个推导适用于任意正高度分布。若按临界线上的实际零点来解释高度，则由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)（$H_{\rm RH}$）确定这些零点的位置。[有向读数与有界时延的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7293687660)
+
 ## 十五站预定读出的格拉姆压缩 {#sec-ou-appa-blind-plane-gram}
 
 [格拉姆压缩和十五站复算](appendix-a-shell-projection.md#ou-shell-blind-plane-gram)。
