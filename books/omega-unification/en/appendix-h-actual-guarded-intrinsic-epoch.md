@@ -511,3 +511,31 @@ Run the interval replay with SymPy and python-flint from the repository root.
 ~~~sh
 python3 books/omega-unification/replay/rh-resonant-scan-finite-arb.py
 ~~~
+
+## Equal-clock continuations recover the composable transport class {#ou-actual-composable-transport}
+
+`ARGUED` Fix a speed law on regular actual arc-body routes and a tangent or signed spin registration. The record of a deterministic route is $(x,y,\tau,U)$, where $x,y$ are endpoints, $\tau$ is elapsed time and $U$ is registered parallel transport. Equality of these records is preserved under concatenation, which adds elapsed times and multiplies transports in chronological order. A calibrated scalar reference exposure supplies the elapsed time, and the common positive prime-clock comparison with identity calibration supplies the registered transport. Thus these observations identify the corresponding path quotient. The signed version retains the central sign.
+
+The standalone conjugacy class does not determine readings under composition. On the four-vertex arc graph let $a=q_Lq_R$ and $b=q_Rq_L$. The two closed paths have the same clocks and same conjugacy class. Append the same physical reverse of the path producing $a$ to both. The new returns are $1$ and $a^{-1}b$, and the two chronological clock records still agree. The exact signed scalar deficit and normalized tangent trace deficit are
+$$
+1-\operatorname{Re}(a^{-1}b)=\frac{61952}{332150625},\qquad
+1-\frac{\operatorname{tr}\operatorname{Ad}_{a^{-1}b}}3
+=\frac{164603811958784}{330972113063671875}.
+$$
+These follow from $\operatorname{Re}(a^{-1}b)=a\cdot b$ and the unit quaternion trace formula. The trace needs no common external frame after the physical continuation.
+
+The same reversal argument applies to any routes from $x$ to $y$ with equal elapsed time. A signed trace after every admissible common continuation to $x$ determines the signed transport, because the reverse of one route gives the identity against the relative return. A unit quaternion has real part one only at identity. For the tangent trace the corresponding observation determines the projected proper rotation. In the closed Spin(3) group, any continuous group quotient identifying the four-vertex returns $a,b$ must identify the noncentral element $a^{-1}b$ with identity. A proper closed normal subgroup of Spin(3) is central, since its Lie algebra is an ideal of the simple Lie algebra and a discrete normal subgroup of a connected group is central. Hence such a quotient erases the whole closed transport factor. The elapsed-time factor is additive.
+
+### Four fixed scalar continuations with the same clocks {#ou-actual-equal-clock-trace-basis}
+
+Use four appended controls with signed returns $q_L^{19}$, $q_R^{19}$, $q_L^{10}q_R^9$ and $q_R^9q_L^{10}$. Each control consists of 19 forward triangles. Reflection gives matching physical lengths and normal overlaps at every leg position, so the four complete chronological clocks coincide at common speed.
+
+For an unknown signed return $q$, observe $\operatorname{Re}(C_iq)$ for these four controls. This is a linear map on the four quaternion coordinates with rows given by the conjugates of $C_i$. Its row Gram matrix has entries $C_i\cdot C_j$. The four exact rational pivots of this Gram matrix minus $(13/25)^2I$ are positive. The least singular value of the reading map therefore exceeds $13/25$, so the Euclidean reconstruction gain is below $25/13$. Fewer than four scalar linear readings cannot separate the full signed unit sphere, since opposite unit vectors in their common kernel have the same readings.
+
+The crossed resonant clock supplies these signed scalar reports on the four-vertex graph. Its root compression commutes with all right unit multiplications and is self-adjoint, hence is a real scalar $\beta_N$. The finite interval replay at $N=35$ gives $0.0798<\beta_{35}<0.0799$ before normalization, using the rational tuning above. To observe $\operatorname{Re}(C_iq)$, prepare the actual composed return $C_iq$ and use the real coordinate of the crossed root output. If the four raw reports have vector error $e$ and the common identity calibration has error $e_0$ with $|e_0|<\beta_N$, the reconstructed signed quaternion has error at most $(25\|e\|/13+|e_0|)/(\beta_N-|e_0|)$. This follows by applying the fixed trace inverse to the raw vector and dividing by the perturbed scalar calibration.
+
+The exact rational products and positive Gram pivots are checked by the following replay.
+
+~~~sh
+python3 books/omega-unification/replay/rational-spin-context.py
+~~~
