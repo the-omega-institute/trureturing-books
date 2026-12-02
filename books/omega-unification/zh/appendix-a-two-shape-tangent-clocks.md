@@ -928,6 +928,12 @@ $$
 
 `ARGUED` 以下构造只需两条支路。充分大 $T$ 时，取首个满足 $na\ge\alpha$ 的偶数 $n$，有 $\pi\le nb\le2\pi-na$。令 $M=\cos(na)$，给零次有效调用支路概率 $p=(1-M)/(3-M)$，给 $n$ 次支路概率 $1-p$。由于 $\cos(n\theta)$ 取遍 $[-1,M]$，重叠绝对值不超过 $(1+M)/(3-M)\le r$。零次支路把全部调用均分给辅助单态两臂，因而每次试验实际都使用 $n$ 次。若 $n$ 为奇数，用一次有效调用及成对分配的其余调用替代零次支路，此时全区间上有 $|F_{\rm odd}(\theta)|\le(1+M)/(3-M)+p(1-\cos b)$。`CERT` 单独代入 $T=600$ 所定的八度，得下界为奇数 $1\,229\,987$，按此设置得到的全区间成功率大于 $0.75000018$。因此在规定的相干余弦混合与投影读法中，该整数即为最小调用数。[证法与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7319505552)
 
+当下界恰好是奇数时，什么情况下还须多调用一次？写 $x=na$、$t=n\theta$，以概率 $p$ 给一次有效支路、其余给 $n$ 次支路，重叠为 $H(t,p)=p\cos(t/n)+(1-p)\cos t$。设 $p_0=(1-r)/2$。对充分大的奇数 $n$，在 $(\pi,p_0)$ 附近以 $H(y_n,p_n)=-r$、$\partial_tH(y_n,p_n)=0$ 定出谷底，再由 $H(x_n,p_n)=r$ 取 $\alpha$ 附近的解。 `ARGUED` 在 $\alpha$ 的一个固定邻域中，$n$ 次调用能保证全区间成功率 $3/4$，当且仅当 $x\ge x_n$。等号处必须使用上述两条支路与权重。这里比较的是每轮用足 $n$ 次调用、以联合初态投影读取的协议。
+
+为什么换用其他奇数支路也不能提早越过门槛？在两个相位 $t=y_n,x$ 读取每条支路，形成平面点 $(\cos(ky_n/n),\cos(kx/n))$。当 $0<s=x/y_n<1$ 时，曲线 $v\mapsto\cos(s\arccos v)$ 严格凹。谷底在 $\pi$ 右侧 $O(n^{-2})$ 处，故所有中间奇数 $k\le n-2$ 都位于曲线的首个单调半周。反射末支路的第一坐标到该半周，第二坐标比 $\cos x$ 大。因此中间点严格高于一次与 $n$ 次支路的连线。全区间保证要求谷底相位的混合读数至少为 $-r$，连线的正斜率遂使左端点读数至少为 $H(x,p_n)$。反过来，取这两条支路，$H$ 从左端下降到上述谷底，随后上升，右端读数小于 $r$。
+
+令 $C=p_0[(1-\cos\alpha)\pi^2/4-\alpha^2/2]/[(1-p_0)\sin\alpha]>0$。在 $n^{-2}=0$ 附近展开三个端点与切触方程，得到 $x_n=\alpha+C/n^2+O(n^{-4})$。当 $n=\lceil\alpha/a\rceil$ 为充分大的奇数时，多用一次的区间恰为 $\alpha n/x_n<\alpha/a\le n$，用 $n+1$ 次的偶数构造即能达标。该区间在变量 $\alpha/a$ 上的长度为 $C/(\alpha n)+O(n^{-3})$。 `CERT` 取 $n=101$，220 位区间计算给出 $0.85416792343517883<x_n<0.85416792343517885$。若取 $T=1/(2\sqrt{\tan(\alpha/101)})$，连续高度模型恰需 $102$ 次调用。[两相位的界、渐近展开与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332274751)
+
 ## 方差校准下一段与两段带符号弧时的分辨 {#ou-signed-orthogonal-noise-boundary}
 
 `ARGUED` 沿用[一段与两次正交读数](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates)的共同恒速标定。设两腿的归一化长度为 $\ell_1,\ell_2>0$，记 $A=\ell_1+\ell_2$、$D=|\ell_1-\ell_2|$、$S=A^2$、$\Delta=A^2-D^2=4\ell_1\ell_2$。短弧尺度为 $\epsilon$ 时，一段读数公平取 $\pm\epsilon A$。两次正交读数在共同换号下对称，其绝对值以概率 $1-q$ 取 $\epsilon A$，以概率 $q$ 取 $\epsilon D$，其中 $q$ 为两次结果异号的概率。仪器加独立高斯噪声，方差为 $1+\delta\epsilon^2$，$\delta\in[-c,c]$ 未知。两种假设各自在所有允许校准上满足同一目标误判率。

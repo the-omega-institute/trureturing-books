@@ -137,6 +137,10 @@ $$
 [完整的有限值域证明与原生实例](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
 给出精确采样假设、带符号锐角守卫，以及体注册与插值的适用边界。
 
+沿同一根连续指针计时，观测者能自由选择从哪里开始一拍吗？取第 $1,2,6,7,11$ 枚正零点所定的素数二相位 $z_j$，配权使 $E z=E z^2=0$。每拍有一半概率等待，其余时候独立取两站的相位差。记单位圆上的指针为 $U_t$，拍长为 $T$，其滑动一拍增量为 $R_t=U_{t+T}\bar U_t$。设在每个起点都测得这组相位差的同一概率律，其支撑 $D$ 只有二十一个点。以概率一，所有有理起点的 $R_t$ 都在 $D$ 内。若可见指针连续，滑动增量也连续，就只能沿整条时间轴保持同一个随机值 $A$。
+
+这时两拍的首谐波读数为 $E A^2=1/2$；独立重复整拍则给出 $(E A)^2=1/4$。只在预先约好的钟沿取样时，各段可沿独立抽取的短弧匀速转动，精确复现独立整拍。把起点在一拍内均匀移动后，窗口通常跨过两段转速不同的弧。按实际五站正权计算，滑动增量落在 $D$ 外的概率约为 $0.610721$。用同一圆弧承载两种观测时，是否保留了钟沿的位置会改变可复算的预测。[五站相位律、滑动钟窗与限速误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334353954) 对于两种太极行时，六站增量律与匀速指针的最优平均角误差见[太极弧钟的分布比较](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-six-station-transport)。
+
 **边界观测的商转移。** [注册纤维上的完整证明](appendix-a-actual-body-transport.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。保留地址与实际锐角原始钟时，最粗细化是射影相等，完整论证见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。
 
 <a id="ou-raw-duration-coarsening-detail"></a>
@@ -612,7 +616,7 @@ $Q_\alpha(F)=\mathbb E_{P_\alpha}[\overline{F(\Theta X)}F(X)]=\det H/R_h(2t)<0$�
 连续函数在其 $L^2$ 中稠密，而投影坐标分离点且含常数，Stone–Weierstrass 定理使其多项式一致稠密于连续函数。
 故可用这些多项式逼近 $h$，取该 $L^2$ 范数。平稳性给出各正、负测试时刻相同的逼近误差；
 Cauchy–Schwarz 不等式使有限个反射乘积收敛，足够好的有限次逼近仍有严格负配对。
-这个论证不要求跳跃路径连续。
+这个论证不要求跳跃路径连续。固定已知完整轨道时，[统一有限证书](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-certificate)将这个仿射证明推进为预定时间、系数与几何负裕量，并给出合法体多项式、读数／时间误差和独立整记录的置信界；任意轨道混合仍保留这里的存在性范围。
 
 **可逆例外也有显式负值。** 在有理单位载体上，例外为十二条 Hurwitz 射线。
 置 $h_H(x)=1_{\{x=[1]\}}$，它在其他原生轨道上为零。

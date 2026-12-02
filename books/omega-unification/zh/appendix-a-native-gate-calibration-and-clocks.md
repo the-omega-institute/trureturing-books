@@ -166,6 +166,22 @@ $$
 - [有限精度的回返检验](appendix-a-native-frame-return-tests.md#ou-app-native-finite-precision)
 - <a id="ou-rational-quarter-turn-resolution"></a>[有理轴的分母限额与标架分辨率](appendix-a-native-frame-return-tests.md#ou-app-native-rational-quarter-turn-resolution)
 
+## 从点击奇偶读出素数相位 {#ou-app-retained-click-prime-phase}
+
+在这个模型中，若各频率使用同一正留存率，零频读数先给出标定尺度。用此尺度归一化目标频率处三个偏置的总体奇偶期望之复合量，便得到高度分布的复相位。固定 $n\ge2$，从平稳分布 $\mu$ 抽高度 $\gamma$，独立均匀抽 $j\in\{0,\ldots,n-1\}$，置 $\theta=u\gamma+2\pi j/n$。每个间隙以概率 $\rho$ 保留整对 $(\gamma,j)$，其余情形从同一乘积分布重抽。初态、各次保留决定和各组新抽样均独立。给定隐藏轨迹，各次点击条件独立，成功率为 $(1+\cos(\theta-\beta))/2$，同一记录内偏置 $\beta$ 固定。
+
+::: {.theorem #ou-binary-history-leading-moment lean="D5/S3/Observer/Conditioning/BinaryHistoryMomentParity.word_parity"}
+在保留或重抽的二元历史矩递推中，取实数矩序列 $M,N$ 及实参数 $\rho$。若 $M_k=N_k$ 对 $0\le k<n$ 成立，则任意长 $n\ge1$ 的二元字在两序列下所得数值之差为 $\rho^{n-1}(-1)^{\#\mathrm{失败}}(M_n-N_n)$。在上述概率模型中，$M_k,N_k$ 是单次潜在成功率的 $k$ 阶矩，二元字对应有序事件。
+:::
+
+::: {.proof}
+一次成功将加权矩的指标增加一。失败取原矩减去增指标的矩。每次重抽分解出较短记录的矩，因此匹配的低阶矩消去所有有重抽的贡献。最高阶项来自连续 $n-1$ 次保留，每次失败再贡献一个负号。完整证明由 Lean 内核检查。
+:::
+
+令 $S(\beta,u)$ 是长 $n$ 记录中 $(-1)^{\#\mathrm{失败}}$ 的期望。对三种偏置 $\beta_j=2\pi j/(3n)$，置 $\zeta=e^{2\pi i/3}$、$Z(u)=\tfrac23\sum_{j=0}^2\zeta^jS(\beta_j,u)$。长度 $k<n$ 的保留段在等距角网格上平均 $\cos^k(\theta-\beta)$，只剩与偏置无关的常数。整组无重抽时留下的频率 $\pm n$ 各有系数 $2^{-n}$。三点求和消去常数和负频率，遂有 $Z(u)=(\rho/2)^{n-1}\int e^{inu\gamma}\,d\mu(\gamma)$。对 $\rho>0$，零频给出 $\rho=2|Z(0)|^{1/(n-1)}$，归一化 $Z(\log p/n)/Z(0)$ 给出 $\mathbb E[p^{i\gamma}]$。每个实读数的绝对误差至多 $\tau$ 时，三角组合的误差至多 $e=4\tau/3$，这个系数可达到。两次组合各满足该界且 $e<\alpha=(\rho/2)^{n-1}$ 时，复比值的误差至多 $2e/(\alpha-e)$。用 [C.7.2 的五地址类匹配制备](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint) 与 $[992,1008]$ 上的均匀扫描比较。在第 644、649、651、652、653 个正零点处，匹配制备的权重依次约为 $(0.07242063342,0.29095264102,0.01025586952,0.25511039873,0.37126045731)$。此时前六个素数中相位差模最大的是 $p=3$，约 $0.598054941491856192$。[三角合成、零频标定及球算术检查](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7339957516)
+
+若已知高度仅为第 644、649、651、652、653 个正零点，归一化的五个权重有四个自由参数。对前六素数任取两个，两个复相位的实虚部与质量归一化便确定全部权重，十五个相应行列式均非零。以校准后复相位误差的最大模作输入、五权误差的最大绝对值作输出，两素数中 $(2,11)$ 的最优线性恢复系数最小，约为 $1.35859444$。使用全部六个相位时，在给定五点支撑和总质量为一的条件下，精确实仿射反演的最优系数严格介于 $0.9222071194$ 和 $0.9222071200$。下界取权重和为零的可实现扰动，上界用六个复读数上线性泛函的对偶范数。该范数界控制逐坐标仿射估计的线性部分，额外将不相容的噪声数据投回概率单形须另算误差。[十五种素数对的可逆性](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7340306525) · [六素数恢复的上下界](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7340715140)
+
 ## 用平滑素数幂分配门址 {#ou-smoothed-prime-power-native-scheduling}
 
 沿用共用标架的斜率菱形 $d(s)=(\sigma_xas,\sigma_yb(1-s))$，其中 $s$ 是余弦设置的分配概率，$L$ 是两项参考标定的增益下界。 [门址舍入与得分阈值](appendix-a-window-cutoffs-and-path-memory.md#ou-native-64-label-slope-grid)
@@ -206,6 +222,10 @@ $$
 $$
 
 奇偶特征 $\chi_4$ 在保真度均值中精确相消，在二阶矩中保留。用同一平滑算术权重取平均，均值相对 $1/4$ 的偏差至多为 $\sqrt6/8$ 乘相应六项 $W_\chi/W_0$ 的欧氏范数，其中各特征提升到模 $128$。上节的权重界给出 $O(X^{-1/2})$。在 $X=4096$，有理区间把均值偏差夹在 $-0.001568299$ 和 $-0.001568298$ 之间。 [剩余类登记与保真度矩](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7309212408)
+
+**用素数窗反演四个壳。** `MODEL` 固定单位种子和两卦旋子的正实部代表。第 $i$ 壳的有向端点实部为 $x_i=1-i/2$，$i=0,1,2,3$。设壳质量为 $w_i$。若已知三个矩 $m_j=\sum_i w_i x_i^j$，$j=0,1,2$，仍可沿 $u=(1,-3,3,-1)$ 改变壳质量。再测 $y_Q=\sum_i w_i r_{i,Q}$，其中 $r_{i,Q}$ 是第 $i$ 壳的素数窗得分。令 $D_Q=\sum_i u_i r_{i,Q}$。当 $D_Q\ne0$，第四项的绝对误差 $\epsilon$ 最多引起 $3\epsilon/|D_Q|$ 的逐壳质量误差。在概率单纯形内部沿 $u$ 作对称小扰动即可取等。
+
+`ARGUED / CERT` 沿用正文的[素数二平滑读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)，使壳标签选择时延 $s_i=L+3g+gx_i$。两种读数共用载频 $Y$、归一化 $MS$ 和按重数抽取的实际零点谱，只将两层三角核的半宽从 $(d,g)$ 缩到 $(d/2,g/2)$。两种卷积在四个时延处都只遇到素数幂 $2$。宽窗的素数贡献在这四点上是仿射的，被 $u$ 精确消去。窄窗的前两个时延落在素数项支撑之外，后两个仍在支撑内，给 $D_\infty$ 添上 $L/(36\sqrt2\,gMS)$。用经典 RH 的冻结定理在临界线上配对零点，逐项复算到 $Q=11000$，再给其余尾项作绝对估计。对每个 $Q\ge4096$ 及全谱，窄窗的 $3/|D_Q|<2827$，同单位下比宽窗至少小 $293$ 倍。这一误差界使用精确的前三矩和给定的标签到时延标定。[素数贡献、逐截止包围与谱尾](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7330349425)
 
 <a id="ou-native-parity-registration-averaging"></a>
 
@@ -796,6 +816,10 @@ $$
 ## 原生门串在霍普夫观测下的相位逼近 {#ou-native-word-hopf-phase-approximation}
 
 把读数换成逐条记录的霍普夫方向后，可以用轴向和横向相关量共同检验相位逼近。[霍普夫观测下的最优误差与标定](appendix-a-hopf-fiber-clocks.md#ou-fiber-phase-hopf-direction-errors)
+
+取书中五枚零点 $1,2,6,7,11$ 的相位 $z_j=\exp(i\gamma_j\log2)$，正权满足 $M_0=1,\ M_1=M_2=0$，其中 $M_n=\sum_j w_jz_j^n$。每拍以一半概率原地等待，其余时候独立抽两站取相位差。若只保留旋子到共同符号，怎样用原生门检验这只钟的半拍？在一份制备中保持同一个相位 $z=e^{i\theta}$，沿纤维累积到 $q=z^n$。地址 $30030$ 的左右因子同为 $g=(1+i+j+k)/2$，且 $gig^{-1}=j$。于是输出 $q'=gqg^{-1}$ 的霍普夫方向 $q'i(q')^{-1}$ 在 $i$ 轴上读出 $\cos(2n\theta)$。读头只用一个原生门，累积相位需保留纤维旋子和已标定的轴。
+
+在平方相位 $w=z^2$ 上，取 $b=(2,1,-2,-2,0,1,0,0,0,1,0,-2,-2,1,2)$。读数 $|\sum_{j=0}^{14}b_jw^j|^2/256$ 落在 $[0,1]$ 内，展开只含上述余弦。若按整拍谱取正平方根，每个偶谐波的乘子应为 $\sqrt{(1+|M_{2n}|^2)/2}$。从单位相位出发，代入这些乘子却给出 $-0.000121513$ 左右，故这组半拍读数无法由随机相位产生。对应的矩矩阵前十四阶顺序主子式严格为正，平方相位中次数至多十三的非负三角多项式均给非负均值。最高一项需同一相位累积十四次。若逐次重抽，测到的便是另一组矩。[五站实际相位、原生转轴与十四阶检验](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7333977621)
 
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
