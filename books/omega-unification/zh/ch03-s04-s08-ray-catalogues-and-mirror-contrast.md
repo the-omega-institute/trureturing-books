@@ -822,6 +822,20 @@ $$
 
 使用书中以经典 RH 为输入的、宽度为一的中心全谱制备时，[原点的显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)给出 $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$，$Z$ 为归一化总质量。上述系数的一次矩为 $1/36$，故全谱的起始信号是 $\Delta=|x|\log|x|/(72Z)+O(|x|)$。第一处正延迟素数折点位于 $x=(\log 2)/4$；只有 $M(4x)$ 碰到首个素数幂，$\Delta$ 对 $x$ 的右导数减左导数为 $\log 2/(36Z\sqrt2)$，若按仪器时长 $s$ 求导则再除以五。此处共享纵坐标是仪器的制备条件；这项推导用三态读数检验两种已知路径系综的差异。
 
+<a id="mirror-orthogonal-boost-clock-and-frame"></a>
+
+**同一末态速度能否把两次正交变换等同于一次直达变换？** `MODEL` 给[圆弧的有理钟率](#mirror-s-arc-rational-equatorial-budget)选定平直 $2+1$ 维时空的解释，取光速一。令 $\nu=\tanh(\eta/2)$，则空间速度为 $2\nu/(1+\nu^2)=\tanh\eta$，走钟率为 $q=(1-\nu^2)/(1+\nu^2)=1/\cosh\eta$。在已标定的实验室轴上，依次作快度为 $\alpha,\beta$ 的正向 $x,y$ 主动助推。令 $L=B_y(\beta)B_x(\alpha)$；与之比较的单次操作 $C$ 是由静止态到同一个末态四速度的标准无旋转助推。此处比较的是速度空间中的端点。
+
+`ARGUED` 对静止四速度 $e_0=(1,0,0)$ 作矩阵乘法得 $Le_0=(g,X,Y)=(\cosh\alpha\cosh\beta,\sinh\alpha,\cosh\alpha\sinh\beta)$。因此在末态匀速飞行的同一段实验室时长内，两种制备给出相同钟率 $1/g=q_1q_2$。再给静止标架画一根有向轴，比较两种制备对它的输运。写 $u=(X,Y)^\mathsf T$，标准助推的两个非对角块为 $u^\mathsf T,u$，空间块为 $I+uu^\mathsf T/(1+g)$。以 $C^{-1}$ 消去共同末态速度，乘积 $C^{-1}L$ 固定 $e_0$；它在空间平面上的作用为
+
+$$
+\frac{1}{1+p^2}
+\begin{pmatrix}1-p^2&-2p\\2p&1-p^2\end{pmatrix},
+\qquad p=\tanh(\alpha/2)\tanh(\beta/2).
+$$
+
+例如两段取 $\nu_1=1/2,\nu_2=1/3$，其基本钟率为 $3/5,4/5$，末态四速度为 $(25/12,4/3,5/4)$，共同走钟率为 $12/25$。返回末态静止系比较两根标记轴，内积为 $35/37$，有向正弦为 $12/37$。所以同一观测切片上，末态钟与标记轴分别给出了精确可比的量。若还要比较整个加速过程的累计固有时与重逢事件，须指定助推在何处、经历多久。[§38.18 的双侧旋子门](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)给出另一种正交变换的实现；本例的变换属于洛伦兹群。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
