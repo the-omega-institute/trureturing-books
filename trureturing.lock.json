@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "47f5628e1976a063d4f41a38f21acdbe6a158cbe",
-  "pinned_at": "2026-12-02T11:23:52Z",
+  "commit": "97ee7a9e55ad5a7e24f24212b091759ac14b6af6",
+  "pinned_at": "2026-12-02T13:53:28Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1484,6 +1484,32 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.anchored_samples_identify": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.anchored_samples_identify",
+      "kind": "theorem",
+      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "line": 230,
+      "signature": "theorem anchored_samples_identify {M : ℕ} (hM : 0 < M) {w v : Fin M → ℝ} {S : Finset ℝ} (hS : ↑S ⊆ Ioc (0 : ℝ) 1) (hcard : S.card = M - 1) (h0 : multiplicityCoefficient (finiteMultiplicityWeights w) 0 = multiplicityCoefficient (finiteMultiplicityWeights v) 0) (heq : ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k) : w = v",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.AnchoredMultiplicitySamples.fewer_samples_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:05645b07edba43472d7bd2ccdf78a2abc70444b079824ee75ddb02acb4adc4a0",
+      "line": 308,
+      "signature": "theorem fewer_samples_collision {M : ℕ} {S : Finset ℝ} (hS : S.card < M) : ∃ w v : Fin M → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ k ∈ S, multiplicityCoefficient (finiteMultiplicityWeights w) k = multiplicityCoefficient (finiteMultiplicityWeights v) k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy.cauchy_poisson_energy": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/HalfPlanePoissonEnergy",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.HalfPlanePoissonEnergy.cauchy_poisson_energy",
@@ -1504,6 +1530,19 @@
       "statement_id": "sha256:5bbe67fb2afda4532ed899bf52ae6cdf54c1d406180534831dbee08fa3acad24",
       "line": 413,
       "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityInversion.weights_eq_of_coefficient_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:99093bcc88cd7adc271b4ef71e0372477c395483359029a51ead61f42bc540cb",
+      "line": 254,
+      "signature": "theorem weights_eq_of_coefficient_eq {w v : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (hv : ∀ n, 0 ≤ v n) (hsw : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) (hsv : Summable (fun n : ℕ => (n + 1 : ℝ) * v n)) (heq : EqOn (multiplicityCoefficient w) (multiplicityCoefficient v) (Icc 0 1)) : w = v",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -1538,6 +1577,19 @@
       "statement_id": "sha256:4464f4651e20dced023237095955c4aec117ff92fc8ab8726d4fa6986924962b",
       "line": 158,
       "signature": "theorem poisson_deficit_localization (a : ℝ≥0) (ha : 0 < a) (γ : ℝ) (m : ℕ) : (∀ r ∈ Icc (0 : ℝ) 1, Integrable (deficit m r) ∧ ∀ h : ℝ, 0 < h → Integrable (fun t : ℝ => deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t)) ∧ TendstoUniformlyOn (fun h r : ℝ => h⁻¹ * ∫ t : ℝ, deficit m r ((t - γ) / h) * cauchyPDFReal 0 a t) (fun r : ℝ => cauchyPDFReal 0 a γ * ∫ u : ℝ, deficit m r u) (𝓝[>] (0 : ℝ)) (Icc (0 : ℝ) 1)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ThreeMultiplicitySamples.three_samples_distinguish_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:5ef57de81bed3f97239bb58267e546d5de8c224b3512d3c07b8dc7b3e504ebfb",
+      "line": 131,
+      "signature": "theorem three_samples_distinguish_iff (k : Fin 3 → ℝ) (hk : ∀ i, 0 ≤ k i) (hmono : StrictMono k) : (∀ w v : Fin 3 → ℝ, (∀ i, 0 ≤ w i) → (∀ i, 0 ≤ v i) → (∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) → w = v) ↔ let a",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -8329,6 +8381,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/AngularReadouts/StaggeredPulseCollision.pulse_collision": {
+      "module": "D5/S3/Geometry/AngularReadouts/StaggeredPulseCollision",
+      "name": "D5.S3.Geometry.AngularReadouts.StaggeredPulseCollision.pulse_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:6ee904d47640772b5a93b820bdb43c896b8fab7ad864877653dab867343f992c",
+      "line": 165,
+      "signature": "theorem pulse_collision (x v : ℝ) : CollisionLaw x v (firstHistory x v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/BooleanRotationCodebook.finite_codebook_lower_bound": {
       "module": "D5/S3/Geometry/BooleanRotationCodebook",
       "name": "D5.S3.Geometry.BooleanRotationCodebook.finite_codebook_lower_bound",
@@ -14314,6 +14379,45 @@
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
+    "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.frame_recovery": {
+      "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
+      "name": "D5.S3.Geometry.UnitQuaternions.BlindAxisFidelity.frame_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:67b65bcfb15ad81dcfd0b7b290e7e3a9d2ed7796faeb79ff62ffd46774ac83ab",
+      "line": 112,
+      "signature": "theorem frame_recovery (R : Table) (orth : Rᵀ * R = 1) : (∀ q : ℍ[ℝ], ∑ i, radius q (R i)=Quaternion.normSq q+2*q.re^2) ∧ ∀ q p : ℍ[ℝ], Quaternion.normSq q=Quaternion.normSq p → (∀ i, blindEq q p (R i)) → q.re^2=p.re^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.native_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
+      "name": "D5.S3.Geometry.UnitQuaternions.BlindAxisFidelity.native_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:67b65bcfb15ad81dcfd0b7b290e7e3a9d2ed7796faeb79ff62ffd46774ac83ab",
+      "line": 159,
+      "signature": "theorem native_obstruction : (∀ i, oblique i ⬝ᵥ oblique i=1) ∧ Matrix.det (oblique : Table)≠0 ∧ (∃ w v : List Address, (native w).re^2=1/4 ∧ (native v).re^2=0 ∧ ∀ i, blindEq (native w) (native v) (oblique i) ∧ radius (native w) (oblique i)=(![1/3,1/3,9/35] : Axis) i) ∧ ¬∃ decode : Axis → ℝ, ∀ w : List Address, decode (fun i => radius (native w) (oblique i))=(native w).re^2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity.phase_criterion": {
+      "module": "D5/S3/Geometry/UnitQuaternions/BlindAxisFidelity",
+      "name": "D5.S3.Geometry.UnitQuaternions.BlindAxisFidelity.phase_criterion",
+      "kind": "theorem",
+      "statement_id": "sha256:67b65bcfb15ad81dcfd0b7b290e7e3a9d2ed7796faeb79ff62ffd46774ac83ab",
+      "line": 66,
+      "signature": "theorem phase_criterion (q p : ℍ[ℝ]) (n : Axis) : blindEq q p n ↔ radius q n=radius p n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
       "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
@@ -14366,6 +14470,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.balanced_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedApertureElimination.balanced_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:314bff44e16ff031b63f334553f7bd73ad28c4ed0c614bed8e6010045e8f46c0",
+      "line": 128,
+      "signature": "theorem balanced_obstruction : (∀ a b : ℝ, let q : Spin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.cross_recovery": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedApertureElimination.cross_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:314bff44e16ff031b63f334553f7bd73ad28c4ed0c614bed8e6010045e8f46c0",
+      "line": 86,
+      "signature": "theorem cross_recovery (q : Spin) : (axial q≠transverse q → eliminate (axial q) (transverse q) (q.re^2) (q.imI^2) (exposure side q) (exposure plus q) (exposure minus q)=y q) ∧ ∀ p : Spin, records q=records p → ((h q=h p ∧ y q=y p) ∨ (h q=y p ∧ y q=h p)) ∧ (q.imI^2<q.re^2 → adaptive q=adaptive p → y q=y p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse.plane_block_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse",
       "name": "D5.S3.Geometry.UnitQuaternions.PairedComplexSquareInverse.plane_block_law",
@@ -14404,6 +14534,28 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration.line_calibration_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TetrahedralLineCalibration",
+      "name": "D5.S3.Geometry.UnitQuaternions.TetrahedralLineCalibration.line_calibration_law",
+      "kind": "theorem",
+      "statement_id": "sha256:e9b149b325c593966f6ea946d6fdfafd5889b0a604f649a3cb38af9055cc0912",
+      "line": 357,
+      "signature": "theorem line_calibration_law (n : Axis) (p : Pose) : Calibration n p (reading n p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance.mirror_variance_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/TetrahedralMirrorVariance",
+      "name": "D5.S3.Geometry.UnitQuaternions.TetrahedralMirrorVariance.mirror_variance_law",
+      "kind": "theorem",
+      "statement_id": "sha256:9957d3f17f2ed6c4ce52b74551a2f02dc4280cf0d48f537403d99b36add0fae1",
+      "line": 140,
+      "signature": "public theorem mirror_variance_law (s : Channel) : Agrees s (readout s)",
+      "axioms": []
     },
     "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner.native_ambiguity": {
       "module": "D5/S3/Geometry/UnitQuaternions/TwoFrameIntertwiner",
@@ -14615,6 +14767,19 @@
       "statement_id": "sha256:6fe6a886c82286e87a7bdd4af0718e4b4e89b7329edcb2e4f1ff123b26e6a373",
       "line": 23,
       "signature": "theorem hasFDerivAt_readout_with_positive_det_factor {z : ℂ} {A R : ℂ → E →L[ℂ] E} {u : ℂ → E} {v e : E} {a : ℂ → ℝ} {p : ℂ → ℂ} {D : ℂ →L[ℝ] ℂ} (hA : ∀ᶠ x in 𝓝 z, (A x).toLinearMap.IsSymmetric) (hu : ∀ᶠ x in 𝓝 z, ‖u x‖ = 1) (he : inner ℂ e v = 0) (hAu : ∀ᶠ x in 𝓝 z, A x (u x) = (a x : ℂ) • u x) (hAv : ∀ᶠ x in 𝓝 z, A x v = p x • e) (hR : ∀ᶠ x in 𝓝 z, Function.LeftInverse (R x) (A x + rankOne ℂ (u x) (u x))) (huz : u z = v) (hne : e ≠ 0) (hcu : ContinuousAt u z) (hcR : ContinuousAt R z) (hp : HasFDerivAt p D z) (hRright : Function.RightInverse (R z) (A z + rankOne ℂ (u z) (u z))) (hpos : ∀ w ≠ ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound": {
+      "module": "D5/S3/HilbertOperators/GammaDirectionalSchur",
+      "name": "D5.S3.HilbertOperators.GammaDirectionalSchur.nonnegative_of_directional_schur_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:f00bfdacada7651bf5d492ca0b883feb2b39125eb4cdaa070969c5340e13ec84",
+      "line": 41,
+      "signature": "theorem nonnegative_of_directional_schur_bound (S : Submodule 𝕜 H) (B K : H →ₗ[𝕜] H) [(S.map B).HasOrthogonalProjection] (coarse : X → ℝ) (residual : X → H) (β τ : ℝ) (hτ : β < τ) (hB : ∀ u v, inner 𝕜 (B u) v = inner 𝕜 u (B v)) (hK : ∀ u v, inner 𝕜 (K u) v = inner 𝕜 u (K v)) (hKFloor : ∀ u, -(β * ‖u‖ ^ 2) ≤ re (inner 𝕜 u (K u))) (hMean : ∀ w, B w ∈ Sᗮ → τ * ‖B w‖ ^ 2 ≤ ‖w‖ ^ 2) (hFinite : ∀ x (y : S), let solution",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14982,6 +15147,19 @@
       "line": 108,
       "signature": "theorem unreadState_fixed_iff (hP : IsRecordMeasurement P) (rho : Matrix n n ℂ) : unreadState P rho = rho <-> forall k l, k ≠ l -> P k * rho * P l = 0"
     },
+    "D5/S3/Observer/Conditioning/BinaryHistoryMomentParity.word_parity": {
+      "module": "D5/S3/Observer/Conditioning/BinaryHistoryMomentParity",
+      "name": "D5.S3.Observer.Conditioning.BinaryHistoryMomentParity.word_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:a8b112ecf1b3166ecf187a4a1d2a54f86cb357bb5fe4dbf98ec4475741d1d76e",
+      "line": 59,
+      "signature": "theorem word_parity (M N : ℕ → ℝ) (r : ℝ) (b : Bool) (w : List Bool) (hm : ∀ i≤w.length, M i=N i) : word M r b w-word N r b w = r^w.length*parity (b::w)*(M (w.length+1)-N (w.length+1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent": {
       "module": "D5/S3/Observer/Conditioning/FiniteRecordPinchingIdempotence",
       "name": "D5.S3.Observer.Conditioning.FiniteRecordPinchingIdempotence.finite_record_pinching_idempotent",
@@ -14989,6 +15167,19 @@
       "statement_id": "sha256:aa98f3d97aefae1bd76833f5e8f63d71879209a9a35f8af5d9afd5f31ebb96f7",
       "line": 30,
       "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P"
+    },
+    "D5/S3/Observer/Conditioning/LaggedRetentionInverse.lagged_inverse": {
+      "module": "D5/S3/Observer/Conditioning/LaggedRetentionInverse",
+      "name": "D5.S3.Observer.Conditioning.LaggedRetentionInverse.lagged_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:948fc6eb0182c7c02b258d1d929e2105bbb3fec89e2b7569651985f121235d2b",
+      "line": 93,
+      "signature": "theorem lagged_inverse (a b X Y h₀ h₁ h₂ : ℝ) (ha : 0<a) (hb : 0<b) : ((∃ p : Rates, physical p ∧ lag a b p 1 = X ∧ lag a b p 2 = Y) ↔ feasible a b X Y) ∧ (∀ p : Rates, physical p → lag a b p 1 = X → lag a b p 2 = Y → fit a b X Y = p) ∧ (feasible a b X Y → let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight": {
       "module": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight",

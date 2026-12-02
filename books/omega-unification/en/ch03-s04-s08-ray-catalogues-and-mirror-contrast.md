@@ -101,122 +101,23 @@ For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ 
 
 ## D.5.5 A rational ray with unattained unit contrast {#mirror-ou-ray-congruence-obstruction}
 
-`ARGUED` Within the same ternary model one can distinguish arbitrarily accurate approximation from exact finite attainment. Choose the hub
-
-$$
-h=\frac{1+2i+3j+5k}{\sqrt{39}},\qquad
-2\cos(2\theta)=4/39-2 .
-$$
-
-Its three axis components are nonzero and the displayed rational number is nonintegral, so the preceding joint density result applies. The same program on both mirrors can give a projective gap arbitrarily close to one against the scalar ray. Divisibility gives a finite-word constraint.
-
-Represent the hub by the integer quaternion $(1,2,3,5)$. Compute each ternary operation directly as $A\bar Q B$, retaining common factors. Generator squared norms are $1$ or $39$, so every output squared norm is a nonnegative power of $39$ and remains invertible modulo $5$. Use the common map $T(p)=kp\bar k$. In coordinates modulo $5$, the integer representatives of $T(h)$ and $\bar h$ agree since the final component vanishes. On each coordinate seed the corresponding representatives give the same ray as well. The map $T$ preserves the heap, inner products and norms. Thus for every finite program the two mirror readings are congruent modulo $5$, even if the reference is also synthesized by the same rule on both mirrors. An exact unit gap requires one reading to be one and the other zero, contradicting the congruence.
-
-More explicitly, if the output and reference together use $m$ hub occurrences after full expansion, their two probabilities have a common denominator $39^m$. Consequently $1-|P_+-P_-|\geq39^{-m}$. Reuse of an intermediate preparation counts with its expanded multiplicity in $m$. This bounds finite expressions even in the absence of instrument noise.
-
-`ARGUED` The expanded occurrence count also controls preparation error. Use projective angle distance $d(X,Y)=\arccos|\langle X,Y\rangle|$. Multiplication on either side by a unit rotor and inversion are isometries. Replacing operands separately and using the triangle inequality gives
-
-$$
-d([A,Q,B],[A',Q',B'])\leq d(A,A')+d(Q,Q')+d(B,B').
-$$
-
-If only the hub has angular error at most $\delta$ and the other seeds and gates are exact, an output with $m$ expanded hub occurrences has angular error at most $m\delta$. If the reference is synthesized, include its hub occurrences in $m$. Since $|\cos^2u-\cos^2v|\leq|u-v|$, the absolute error of each projective probability is also at most $m\delta$. If both mirrors have this preparation tolerance, the predicted gap can change by at most $2m\delta$.
-
-The angular bound linear in expanded multiplicity can be attained. Start with $W_0=h$ and execute $W_{r+1}=[W_r,1,W_r]$, giving $W_r=h^{2^r}$. Shift $h$ by spinor angle $\delta$ along the same axis. While $2^r\delta<\pi/2$, the final ray distance is exactly $2^r\delta$. A fixed external gate preserves the distance between two inputs. Reusing the same intermediate state can accumulate many aligned errors in few instructions. The counts measure gate application and actual input multiplicity, respectively.
-
-`ARGUED` For an integer-coordinate hub $(w,x,y,z)$ and the four labeled coordinate rays, all odd primes coprime to its squared norm can be treated together. Take any intrinsic ternary program and compare its output with a reference prepared by the same rule on both mirrors. Let $m$ count all hub occurrences in the fully expanded output and reference. The difference of their projective probabilities has the following form, for a program-dependent polynomial $C$,
-
-$$
-P_+-P_-=\frac{wxyz}{N^m}\,C(w^2,x^2,y^2,z^2),\qquad
-N=w^2+x^2+y^2+z^2,\quad C\in\mathbb Z[X_0,X_1,X_2,X_3].
-$$
-
-Computing with integer quaternions gives an integer polynomial in the numerator. Changing the sign of one hub coordinate reflects four-space and fixes the four coordinate rays. Two reflections compose to a proper map preserving the heap and all projective comparisons. One reflection exchanges the roles of the original and mirror catalogue. Thus the numerator of the difference is odd separately in every coordinate. Each nonzero monomial contains all four coordinates to odd powers, leaving an integer polynomial in their squares after division by $wxyz$.
-
-When all four coordinates are nonzero and an odd prime $p\nmid N$, every finite program's nonzero probability difference has $p$-adic valuation at least $v_p(wxyz)$. The two-operation conjugation test gives $16wxyz/N^2$, attaining the common lower bound. In particular take integer hub $(1,1,1,p)$ for prime $p\geq5$. Its squared norm is $p^2+3$ and its angle satisfies $2\cos(2\theta)=4/(p^2+3)-2$, a nonintegral rational number. The joint outputs are therefore dense, yet every finite program's gap vanishes modulo $p$. This gives infinitely many preparations with arbitrarily close approximation and no exact unit gap.
-
-`CERT` For the particular hub of squared norm $39$, finite-step gaps give a direct check against the universal congruence. With reusable preparations and a terminal comparison to an original catalogue ray, the maximum gap in at most two ternary operations is $160/507$, rising to $661120/771147$ in at most three. The reduced denominators are coprime to $5$ and both numerators are divisible by $5$. Joint search on the two mirrors retaining simultaneously preparable intermediates gives $200$ output pairs within two operations and $3364$ within three. The preceding closure and congruence arguments govern density and finite nonattainment at greater lengths.
+[A rational ray with unattained unit contrast](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-ray-congruence-obstruction).
 
 ## D.5.6 Can a hub of squared norm thirty attain unit contrast? {#mirror-ou-norm30-mod-four}
 
-[Unit contrast at a hub of squared norm thirty](ch03-s04-norm-thirty-ray-contrast.md).
+[Can a hub of squared norm thirty attain unit contrast?](ch03-s04-norm-thirty-ray-contrast.md#hub-ou-norm30-mod-four).
 
 ## D.5.7 Which integer hubs can only approach unit contrast? {#mirror-integer-hub-height}
 
-`MODEL` Give each tuple in the positive integer box $1\leq w,x,y,z\leq H$ equal weight, set $N=w^2+x^2+y^2+z^2$, and normalize the tuple to a hub ray. Alternatively count only primitive tuples, giving each direction one representative. Density then means the limiting proportion in these boxes as $H$ increases.
-
-`ARGUED` Under either convention a density-one set of hubs has supremum one for the mirror gap, with every finite program giving absolute gap strictly below one. For finite attainment, fix a prime $p\geq7$. A tuple with exactly one coordinate divisible by $p$ and $p\nmid N$ cannot yield a gap of $\pm1$, by the integer polynomial formula above. Write $b_p$ for the fraction of residue classes of this type. Choose the zero coordinate and two nonzero entries. At most two values of the remaining nonzero entry make the sum of squares vanish. Hence
-
-$$
-\frac{4(p-1)^2(p-3)}{p^4}\leq b_p\leq \frac4p .
-$$
-
-For any finite set of primes $S\subseteq\{p\geq7\}$, the Chinese remainder theorem gives limiting proportion $\prod_{p\in S}(1-b_p)$ for avoiding all these obstructions. This product can be made arbitrarily small because the prime reciprocal sum diverges. To see divergence, expand the Euler product $\prod_{p\leq H}(1-1/p)^{-1}$. It covers at least the harmonic sum $\sum_{n\leq H}1/n$, whereas convergence of $\sum_p1/p$ would bound the product.
-
-For approximation, a rational multiple $\theta$ of $\pi$ would make $2\cos(2\theta)=4w^2/N-2$ both rational and an algebraic integer. For fixed $w,x,y$, the condition $4w^2/N\in\{1,2,3\}$ allows at most three positive values of $z$, hence at most $3H^3$ exceptional tuples. The remaining hubs have three nonzero axis components and satisfy the joint density criterion above. Finally the fraction of nonprimitive tuples is at most $\sum_{d\geq2}d^{-4}\leq5/48$. Conditioning on primitivity retains a positive fraction, so both exceptional sets still have density zero.
-
-The count also applies to angular neighborhoods shrinking to the identity ray. Take integers $H,L$, restrict $H/2\leq w\leq H$ and $1\leq x,y,z\leq L$, and let $L\to\infty$ with $L/H\to0$. Every hub lies within angular distance $\arctan(2\sqrt3\,L/H)$ of the identity ray. Each of the four coordinate intervals still grows in length, so every residue class modulo any fixed integer occurs with the same limiting frequency. The finite prime sieve above therefore makes the fraction attaining unit contrast in finitely many operations tend to zero. Meanwhile, eventually **every** hub in these boxes satisfies $1<4w^2/N-2<2$ and has three nonzero axis components. All can approximate unit contrast arbitrarily closely.
-
-To count primitive directions alone, let $W$ be the number of admissible $w$ values. The fraction with all coordinates divisible by $d$ is at most $(1/d+1/W)d^{-3}$ and vanishes for $d>L$. Summing over $2\leq d\leq L$ bounds the nonprimitive fraction by $5/48+O(1/W)$. The same conclusion thus holds for primitive directions. This small-arc limit counts integer directions and uses a transverse sampling width $L$ that tends to infinity.
+[Which integer hubs can only approach unit contrast?](ch03-s04-norm-thirty-ray-contrast.md#hub-integer-hub-height).
 
 ## D.5.8 What does it cost to distinguish mirrors on a shrinking arc? {#mirror-shrinking-arc-cost}
 
-`ARGUED` Take a prime $p\geq5$ and hub $h_p=(p+i+j+k)/\sqrt{p^2+3}$ at angular distance $\theta_p=\arctan(\sqrt3/p)$ from the identity ray. The prime $p$ divides the product of the hub coordinates and is coprime to $p^2+3$, so every finite program has absolute mirror gap strictly below one. An explicit program approaches one with a calculable cost. Compare the ray $h_p^k i h_p^{-k}$ with $j$ on both mirrors. After rotation about $(1,1,1)/\sqrt3$ through $t=2k\theta_p$, the $j$ component of $i$ is $(1-\cos t)/3+\sin t/\sqrt3$. The mirror reverses the sine term. The difference of the squared components is
-
-$$
-f(t)=\frac{4}{3\sqrt3}(1-\cos t)\sin t,\qquad
-f(2\pi/3)=1,\qquad f'(2\pi/3)=0 .
-$$
-
-Choose the integer $k$ nearest to $\pi/(3\theta_p)$. Then $|t-2\pi/3|\leq\theta_p$, and $|f''|\leq4/\sqrt3$ gives $1-f(t)\leq 2\theta_p^2/\sqrt3$. This program uses $2k=O(p)$ expanded hub occurrences and comes within $O(p^{-2})$ of unit contrast. Conversely, the mirror hubs lie exactly $2\theta_p$ apart. With $m$ expanded occurrences across the output and its reference, the angular distance bound above gives $|P_+-P_-|\leq2m\theta_p$. The minimum expanded count needed to maintain any fixed gap $0<c<1$ thus has order $\Theta(p)$.
-
-With reusable intermediates, binary powering by $[u,1,v]=uv$ constructs $h_p^k$ in at most $2\lfloor\log_2 k\rfloor$ operations. Two more implement the conjugation. Conversely, any output and reference produced with at most $d$ ternary operations together have at most $2\cdot3^d$ expanded hub occurrences. The minimum operation count for fixed $c$ therefore has order $\Theta(\log p)$. These counts assume ideal reuse. Converting them into elapsed physical time requires assumptions about the duration and availability of the operations.
-
-Let $C_d(p)$ denote the maximum absolute contrast attainable with at most $d$ operations. For fixed $d$, shrinking the arc sends all these contrasts to zero. For fixed $p$, the rational number $2\cos(2\theta_p)=4p^2/(p^2+3)-2$ lies strictly between one and two, so $\theta_p/\pi$ is irrational. The angles $2k\theta_p$ are dense modulo $2\pi$, and the formula for $f$ gives $C_d(p)\to1$ as the budget increases. Taking the limits along primes yields
-
-$$
-\lim_{d\to\infty}\lim_{p\to\infty}C_d(p)=0,\qquad
-\lim_{p\to\infty}\lim_{d\to\infty}C_d(p)=1 .
-$$
-
-`MODEL` When the instrument receives unknown pure-state copies of either $h_p$ or $\bar h_p$, the discrimination cost can be computed separately. Give the candidates equal priors, prepare the copies independently and allow a joint projective measurement. Put $s_p=(p^2-3)/(p^2+3)$. The two pure tensor products on $n$ copies have inner product $s_p^n$. On their span the difference of their trace-one projectors has trace zero and determinant $-(1-s_p^{2n})$. Its positive and negative eigenvalues give optimal binary success probability $(1+\sqrt{1-s_p^{2n}})/2$. For required success at least $(1+a)/2$, with fixed $0<a<1$, this gives
-
-$$
-n_{\min}=\left\lceil\frac{\log(1-a^2)}{2\log s_p}\right\rceil
-\sim\frac{-\log(1-a^2)}{12}\,p^2 .
-$$
-
-A fixed §38.18 gate with a scalar reference measured on each copy already achieves the same order. Use the analyzer $(1+i+j+k)/2$ from above. The two click probabilities are $(p\pm3)^2/[4(p^2+3)]$, with gap $3p/(p^2+3)$. Threshold the sample mean of $n$ independent bits halfway between the probabilities. Its variance is at most $1/(4n)$, so Chebyshev's inequality bounds the error by $1/[n(3p/(p^2+3))^2]$. The copy requirement for fixed success thus also has order $\Theta(p^2)$. The binary powering budget assumed reusable spinor preparations. The copy budget describes an instrument supplied with unknown inputs.
-
-For this fixed gate the limiting success probability can be computed directly. Let the copy count $n$ increase along with the prime $p$, with $n/p^2\to t>0$. The two click probabilities above both approach $1/4$. Subtract the midpoint of the two predicted means from the total click count and divide by $\sqrt{3n}/4$. Under the two candidates the limiting distributions are normal with respective means $\pm2\sqrt{3t}$ and unit variance, by the central limit theorem for bounded independent Bernoulli variables. The midpoint decision thus has limiting success $\Phi(2\sqrt{3t})$, where $\Phi$ is the standard normal distribution function. With joint measurements, $s_p^{2n}\to e^{-12t}$ gives limiting success $(1+\sqrt{1-e^{-12t}})/2$. For the same growth of the copy count as $p^2$, these limits predict distinct success curves for the stated native per-copy reading and the joint measurement.
+[What does it cost to distinguish mirrors on a shrinking arc?](ch03-s04-norm-thirty-ray-contrast.md#hub-shrinking-arc-cost).
 
 ## D.5.9 Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity? {#mirror-finite-unit-contrast}
 
-`ARGUED` Fix the axis $n=(i+j+3k)/\sqrt{11}$ and write $h(t)=\cos t+n\sin t$, with ray angles taken modulo $\pi$. For $t_*=\arccos(1/\sqrt{12})$, the hub $h(t_*)$ admits the three-operation unit-gap program above. For any positive integer $q$ and integer $a$, put
-
-$$
-t=\frac{t_*+a\pi}{q}.
-$$
-
-Raising $h(t)$ to the power $q$ recovers the ray of $h(t_*)$. The same program on the mirror recovers the conjugate ray. Use this prepared ray everywhere the three-operation construction calls for its hub, including the final reference. The resulting gap is exactly one. For a fixed $q$ these angles are spaced by $\pi/q$, so increasing $q$ approximates any point on this arc. Choosing $a=0$ in particular gives unit-gap examples tending to the identity ray. Each constructed $t/\pi$ is irrational because $t_*/\pi$ is irrational. Hence all these examples also satisfy the joint density criterion.
-
-The set of hubs on this arc that attain unit contrast in finitely many operations is at most countable. Fix any finite program of ternary operations and a choice of reference. Its signed gap $D(t)$ is a finite trigonometric polynomial because unit quaternion multiplication, conjugation and the squared projective inner product are polynomial in the coordinates. At $t=0$ the catalogues agree ray by ray, so $D(0)=0$ and $D(t)^2=1$ has only finitely many solutions per period. Taking the union over the countably many finite programs gives the claim. In every open angle interval on this fixed axis, hubs attaining unit contrast in finitely many operations are dense and have measure zero. Almost every angle permits arbitrarily close approximation to unit contrast. Finite-resolution angular calibration by itself cannot decide whether the gap can reach one.
-
-How sensitive is an exactly separating preparation to calibration error? Suppose the program and reference contain a total of $m$ expanded hub occurrences. Let the angular error of each mirror hub be at most $\delta$, with exact auxiliary seeds and operations. On the side giving ideal probability one, the perturbed output and reference lie at most $m\delta$ apart. On the side giving zero, they remain at least $\pi/2-m\delta$ apart. For $m\delta\leq\pi/4$ the observed gap is at least $\cos(2m\delta)$. Angular error can accumulate to first order, while the loss in probability contrast at its maximum is at most $2\sin^2(m\delta)$.
-
-The quadratic term can be computed on the fixed axis above. Set $x=\tan(t)/\sqrt{11}$ and use the representative $(1,x,x,3x)$. For the three-operation program $U,V,W$ with the hub as reference, the signed gap, taking the mirror probability minus the original one after normalization, is
-
-$$
-D(t)=\frac{3456x^5(7x^2-1)}{(11x^2+1)^4}.
-$$
-
-At $t=t_*$ we have $x=1$. As a function of $x$, the expression on the right has first and second derivatives $0,-2$ there, and $dx/dt=12/\sqrt{11}$. In the program that first takes a power $q$, shifting the root angle by $\epsilon$ along the same axis gives contrast
-
-$$
-D(t_*+q\epsilon)=1-\frac{144}{11}(q\epsilon)^2+O(|q\epsilon|^3).
-$$
-
-This expansion holds as $q|\epsilon|\to0$. For angular errors in arbitrary directions the preceding lower bound applies with $m=4q$. The three-operation output contains three expanded hub occurrences and the reference adds one more. Along $t_*/q$ approaching the identity ray, a sufficiently small fixed relative angular tolerance still allows a uniform positive contrast. If the absolute angle interval includes zero, it contains the identity hub, where every program gives zero contrast.
+[Can a hub attaining unit contrast in finitely many operations lie arbitrarily near the identity?](ch03-s04-norm-thirty-ray-contrast.md#hub-finite-unit-contrast).
 
 ## D.5.10 How much contrast survives a paired-zero readout of a perfect geometric test? {#mirror-ou-ray-rh-binary-transport}
 
@@ -802,6 +703,101 @@ $$
 The visibility is $|C|$. At $\gamma=5/4$ it ranges from $1/\sqrt2$ to $1$ as the spin preparation varies. At $\gamma=3/2$, a preparation with $r_z=0$ extinguishes the fringe while the two proper times are equal. At $\gamma=2$ the vector gyroscopes align again and the lift is $-I$. Every spin preparation then has full visibility, with the fringe shifted by $\pi$ relative to the calibrated reference.
 
 Align $z$ with the quaternion axis $\mathbf i$ by representing $\mathbf i$ as $-i\sigma_z$. Starting at $1$, the §38.18 gate words would have to reach the three **endpoints** $\exp(\mathbf i\pi/4),\mathbf i,-1$, respectively. In the [signed 64-gate orbit](#mirror-octant-native-endpoint-length) the first target is inaccessible and the last two require at least one and two instructions, respectively, with both minima attained. The continuous paths supply the relative angle, the gate words compare endpoints on the specified input, and the fringe reading requires coherent arms.
+
+<a id="mirror-s-arc-speed-permutation-spin"></a>
+
+**Can two speed assignments on the same S guide agree on both clocks and vector gyroscopes?** `MODEL` Use the flat laboratory, equal-split S guide and reflected return of the [Taiji reunion experiment](#mirror-s-arc-reunion-gyroscope). Divide each closed guide into eight arcs of length $d=\pi R/4$. On the outer circle the velocity turns by $-\pi/4$ on every segment. On the S guide the successive turns are $(\pi/2)(-1,-1,+1,+1,+1,+1,-1,-1)$. Compare two preparations that depart and reunite at the same slow velocity. Transport a torque-free gyroscope by the Fermi–Walker law and measure its angle in instantaneous rest axes obtained by a standard rotation-free boost of the laboratory axes. Allow ideal longitudinal speed pulses at joins with a common tangent.
+
+`ARGUED` Put $\beta_j=v_j/c$, $\gamma_j=(1-\beta_j^2)^{-1/2}$ and let $\Delta\theta_j$ be the signed turn on segment $j$. The laboratory time $T$, proper time $\tau$, and continuously tracked gyroscope angle $\Psi$ obey
+$$
+\frac{cT}{d}=\sum_{j=1}^8\frac1{\beta_j},\qquad
+\frac{c\tau}{d}=\sum_{j=1}^8\frac1{\gamma_j\beta_j},\qquad
+\Psi=-\sum_{j=1}^8(\gamma_j-1)\Delta\theta_j.
+$$
+The last expression integrates Thomas–Wigner precession on each constant-speed arc. The boosts across a longitudinal pulse are collinear and add zero rotation. The two clock readings depend only on how many segments use each speed, while the gyroscope angle also depends on which turn is taken at high speed.
+
+`CERT` Take seven segments at $5c/13$ and one at $35c/37$, with respective Lorentz factors $13/12,37/12$. Put the fast segment at position 2 in one run and position 3 in the other. Both give $cT/d=674/35$ and $c\tau/d=120/7$, hence $\tau/T=300/337$. The second schedule reaches the center at the end of segment 2 later by $54d/(35c)$, having accumulated $72d/(35c)$ more proper time. At the end of segment 3 both cumulative times agree again. The signed turns cancel on the all-slow S path. With one fast segment the gyroscope angles are respectively $+\pi$ and $-\pi$, which produce the same vector rotation. Use the two transports as coherently controlled arms with a common initial spin frame. With $z$ normal to the plane, their continuous spin-$1/2$ lifts are $\exp(-i\Psi\sigma_z/2)$. Their relative lift is $-I$, shifting the balanced-port interference fringe by $\pi$ after calibration of driving and recombination phases. On the outer circle the same speed exchange gives $\Psi=2\pi/3$ in both runs and relative lift $I$. Both guides use the same spacetime Fermi–Walker law. A coherent reference reads the relative sign. [Spin lift and reunion-port readout](#mirror-s-arc-reunion-spin-fringe)
+
+<a id="mirror-native-cyclic-spin-clock"></a>
+
+**Does the choice of starting tick affect what an interferometer can read about transport order?** `MODEL` Use three §38.18 bilateral gates $G_u(q)=u q\bar b$ with common right rotor $b=(1+i+j+k)/2$. Their left rotors are $a_A=b$, $a_B=(1+i-j-k)/2$ and $a_C=(1-i-j+k)/2$, at addresses $30030,2002,5005$ respectively. Use each gate once per period, with a fixed duration per address. Drawing a starting tick uniformly on each periodic word gives the same one-step law at every tick for the forward and reverse orders, and the same total time. The reverse order still applies each gate in its forward direction.
+
+`CERT` The common right factor is $\bar b^3=-1$, so the complete three-gate action on every input is left multiplication by one signed unit quaternion $U$. Direct multiplication in chronological execution order gives
+
+| Execution order | $ABC$ | $BCA$ | $CAB$ | $ACB,\ CBA,\ BAC$ |
+|---|---:|---:|---:|---:|
+| Total transport $U$ | $-k$ | $-i$ | $+j$ | $-1$ |
+
+For example, $U_{ABC}=-a_Ca_Ba_A=-k$. Moving the first gate to the end takes the composite $M$ to $G_1 M G_1^{-1}$. Changing the starting tick thus stays within one conjugacy class. Three ticks is the minimum length for this test of order with an unknown starting tick, since reversing a two-tick word already gives a cyclic shift.
+
+`ARGUED` Implement the total left rotor by $(i,j,k)\mapsto-i(\sigma_x,\sigma_y,\sigma_z)$. Compare its signed coherent implementation against an identity arm, calibrating the instrumental phase $\delta$. A balanced port gives $p_\delta=(1+\operatorname{Re}[e^{i\delta}\operatorname{tr}(\rho U)])/2$. An unpolarized input $\rho=I/2$ reads the normalized trace. At $\delta=0$ all three forward starts give probability $1/2$ and all three reverse starts give zero. A reference-phase scan yields visibilities zero and one respectively, distinguishing the direction even with the starting tick hidden. This readout requires preserving each transport’s sign relative to the reference arm. [Spin-interferometer readout convention](#mirror-s-arc-reunion-spin-fringe)
+
+For a repeatably prepared starting tick, fix the input Bloch vector to $(0,3/5,4/5)$ in laboratory coordinates and set $\delta=-\pi/2$. The three forward starts then have click probabilities $9/10,1/2,1/5$. Absolute probability errors below $3/20$ distinguish all three. Conjugating the probe along with the transport as the starting tick changes leaves $\operatorname{tr}(\rho U)$ invariant. If the start is redrawn uniformly for each trial and its label is discarded, the port reports the average of the corresponding probabilities.
+
+<a id="mirror-native-three-axis-clock-semigroup"></a>
+
+**Which continuous three-axis readings compose when one arc and two arcs have different lengths?** `MODEL` Let short arcs of angles $a,b$ meet at a right angle, with direct arc angle $c$, all below $\pi/2$. Set $T(a)=-K\log\cos a$ for $K>0$. The spherical identity $\cos c=\cos a\cos b$ gives $T(c)=T(a)+T(b)$. Read the unoriented axis by conjugation with the left rotor, with $i\to j\to k\to i$ as the forward direction. Label no net change, one forward change, and one reverse change by $0,1,2$ modulo three. Assume independent increments over disjoint clock intervals, a law depending only on elapsed time, and probability tending to one of retaining the initial axis as $t\downarrow0$. [Orthogonal short arcs and the logarithmic clock](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
+
+`ARGUED` Write $p_j(t)$ for these probabilities, put $\omega=e^{2\pi i/3}$ and let $z(t)=\sum_{j=0}^2p_j(t)\omega^j$. Composition gives $z(t+s)=z(t)z(s)$. A zero would persist under repeated halving, contradicting continuity at zero and $z(0)=1$. A continuous logarithm near zero is additive there, giving $z(t)=e^{\kappa t}$ for a complex constant $\kappa$ and then for all nonnegative times by composition. Fourier inversion yields $p_j=(1+2\operatorname{Re}(z\omega^{-j}))/3$. In particular, all three probabilities are right differentiable at zero. The rates $\lambda_+=p_1'(0+)$ and $\lambda_-=p_2'(0+)$ are nonnegative because the two probabilities start at zero. Differentiating gives
+
+$$
+z(t)=\exp\!\left(\left[-\frac32(\lambda_++\lambda_-)+i\frac{\sqrt3}{2}(\lambda_+-\lambda_-)\right]t\right).
+$$
+
+Conversely, take independent forward and reverse Poisson counts with these rates, and reduce their difference modulo three. This realizes every law in the formula. The distribution of the final axis on the direct arc equals the distribution obtained by composing the increments on the two orthogonal arcs.
+
+An interval can contain no gate event, with probability $e^{-(\lambda_++\lambda_-)t}$. Requiring exactly one native gate in every shortened interval would always move the unoriented axis. For two independent half-steps to have the same law as one such full step, the forward half-step probability $r$ must satisfy $2r(1-r)=0$, the probability of returning to the starting axis. The directions would then be deterministic and alternate across successive dyadic levels. A change of axis at arbitrarily small positive times precludes continuity at zero. This equality concerns the probabilities of the specified observations. A coherent path-amplitude model also requires phases and a recombination rule.
+
+<a id="mirror-native-cyclic-corner-time"></a>
+
+**If two words give the same endpoint map on every input, can the intermediate point on the longer route also be a finite-clock right corner?** `MODEL` Take $C(q)=bq\bar b$ with $b=(1+i+j+k)/2$. A single $C$ and two applications of $C^{-1}$ agree on every input. For a real unit quaternion $q=(w,x,y,z)$ let $m=C^{-1}q$ be the intermediate point and $d=Cq$ the endpoint. Connect successive points by short great-circle arcs in the unit three-sphere. For each arc with positive endpoint inner product $u$, use the clock $-K\log u$, $K>0$.
+
+`ARGUED` The action of $C$ cycles the three imaginary coordinates. Every off-diagonal entry of the Gram matrix of $q,m,d$ equals $u=w^2+xy+yz+zx$. For $0<u<1$, the two unit tangents from $m$ towards $q,d$ are $(q-um)/\sqrt{1-u^2}$ and $(d-um)/\sqrt{1-u^2}$. Their angle $\beta$ satisfies
+
+$$
+\epsilon=\cos\beta=\frac{u-u^2}{1-u^2}=\frac{u}{1+u},\qquad
+T_{\rm two}-T_{\rm one}=-K\log u=K\log\frac{1-\epsilon}{\epsilon}.
+$$
+
+All three candidate arcs carry the same clock cost. Every $0<u<1$ is realized by $q=(\sqrt u,\sqrt{1-u},0,0)$. As this gate orbit approaches a right corner, the excess clock time diverges at the displayed rate. At $u=0$, for example $q=i$, all three ordinary arc lengths are $\pi/2$ and the tangents at the intermediate point are perpendicular. Both logarithmic times diverge there. The excess time is defined on $u>0$ and has the one-sided limit just derived. At $u=1$ all three points coincide, so the corner angle is undefined there and tends to $\pi/3$ from within the domain. The full endpoint maps agree throughout this example, with a distinct, measurable time difference once the arc clock is specified.
+
+<a id="mirror-native-correlated-step-directions"></a>
+
+**When can two gates with correlated directions give the one-gate reading in the same frame?** `MODEL` Keep the [one-step axis measurement](#mirror-native-one-two-random-frames) on $(i,j,k)$. Each of the two steps has forward-cycle probability $p$, as does the single step, and their joint law is now part of the preparation. Let $e$ be the probability that their directions differ. Equal marginals force each of the two opposite-direction orders to have probability $e/2$. The composed axis thus has distribution $(e,1-p-e/2,p-e/2)$.
+
+`ARGUED` In comparison with the one-step law $(0,p,1-p)$, the differences on the two noninitial axes are $e/2\pm(2p-1)$. The total variation distance is
+
+$$
+d_{\rm TV}=\frac e2+\max\left\{\frac e2,|2p-1|\right\}.
+$$
+
+The axis laws coincide exactly when the directions are fair and the two steps always take the same direction. This condition suffices for the axis measurement. To compare the entire gates one must also specify the bilateral rotors.
+
+Let $b=(1+i+j+k)/2$ and use $G_+(q)=bq\bar b$ and $G_-(q)=\bar bqb$. Since $b^3=-1$, we have $G_+^2=G_-$ and $G_-^2=G_+$. Draw a fair sign $S$. Execute $G_S$ once in one arm and $G_{-S}$ twice in the other. In each paired realization the two arms give the same output for every input quaternion. On axis $i$ with $S=+$, the first arm follows $i\to j$ and the second follows $i\to k\to j$. Consecutive axes are perpendicular on each leg. Recording the intermediate $k$ distinguishes the second route. The composition specifies the endpoint map. A clock comparison also requires a timing law for the segments in each arm.
+
+<a id="mirror-native-one-two-random-frames"></a>
+
+**Can one transported axis distinguish one gate from two when a recorded endpoint agrees?** `MODEL` A native §38.18 gate acts by $T(q)=Lq\bar R$. Either factor can be any of the eight rotors $(1\pm i\pm j\pm k)/2$. The two factors within a draw may be dependent. Draw the single gate from a fixed distribution and draw both gates in the two-step word independently from that same distribution. The observer has calibrated unoriented axes $i,j,k$ and can evaluate the same realized gate or word on inputs $1,i$. Their relative orientation is $T(i)\overline{T(1)}=Li\bar L$, with the total left rotor for a word. If the preparations use $R=L$ throughout, the endpoint from input $1$ is always $1$ in both experiments.
+
+`ARGUED` Each left rotor acts on the three unoriented axes by a forward or reverse three-cycle. Every diagonal entry of the conjugation rotation matrix is the sum of two squared coordinates minus the other two, hence zero. The other entries are in $\{0,\pm1\}$, and each column is a unit vector. The resulting axis permutation has no fixed point and must be a three-cycle. Let $p$ be the probability of the forward cycle sending $i$ to $j$. Adding the steps modulo three gives the one-gate and two-gate distributions on axes $(i,j,k)$,
+
+$$
+u=(0,p,1-p),\qquad v=(2p(1-p),(1-p)^2,p^2).
+$$
+
+Returning to $i$ takes opposite directions on the two steps. For total variation $\tfrac12\sum_a|u_a-v_a|$, symmetry reduces the calculation to $p\ge1/2$. With $p_*=(\sqrt5-1)/2$, the distance is $2p(1-p)$ on $[1/2,p_*]$ and $p-(1-p)^2$ on $[p_*,1]$. The first expression decreases and the second increases, giving the sharp bound
+
+$$
+d_{\rm TV}(u,v)\ge 2(\sqrt5-2).
+$$
+
+For $b=(1+i+j+k)/2$, choose $L=R=b$ with probability $p_*$ and $L=R=\bar b$ otherwise. This attains the bound while fixing the recorded endpoint. Retaining the transported axis separates the two predicted distributions by at least about $0.4721$ in total variation. The comparison uses independent steps and a common calibrated frame. Matching the external duration of the two routes requires an additional segment-time calibration. [Gate order and spin transport](#mirror-native-cyclic-spin-clock)
+
+<a id="mirror-native-one-two-chiral-readout"></a>
+
+**Which phase measurement distinguishes one gate from a two-gate realization of the same bilateral transport?** `MODEL` Native address $30030$ has rotor pair $(b,b)$ with $b=(1+i+j+k)/2$, and address $1$ has the inverse pair $(\bar b,\bar b)$. Execute $30030$ once in one arm and $1$ twice in the other in a common frame. Since $b^3=-1$, the second word has rotor pair $(-b,-b)$. For every quaternion $q$ we have $(-b)q\overline{(-b)}=bq\bar b$. Even the full four real coordinates give the same endpoint transport. For $q=i$ the two routes are $i\to j$ and $i\to k\to j$. Interpolating by short great-circle arcs between successive axes gives total lengths $\pi/2$ and $\pi$. At the same angular speed they take different times. [Single-sided signs of native half-turn words](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
+
+`ARGUED` The relative element for these words in the cover $\operatorname{Spin}(4)=\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R$ of four-dimensional rotations is the central pair $(-1,-1)$. Suppose an instrument can coherently apply the **specified signed left rotor in each arm** to the same normalized chiral spinor $\psi$, with calibrated relative scalar phase. The outputs are $b\psi$ and $-b\psi$, giving bright-port probability $\|(b\psi-b\psi)/2\|^2=0$ at zero recombination phase. A control using the same lift in both arms gives probability $1$. An implementation of only the bilateral quaternion map specifies the rotation. The chiral reading additionally requires implementing its chosen lift and preserving the relative sign.
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
