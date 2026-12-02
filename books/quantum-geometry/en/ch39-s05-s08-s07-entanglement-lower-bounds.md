@@ -286,6 +286,8 @@ $$
 Here the eigenvalue inequality used in the trace estimate bounds the normalized arctangent filter. Combining the ranges in the sign formula gives $\|Q\operatorname{sgn}H(1-Q)\|_1=O_\rho(1)$. The even chain is invertible, and $P_-=(1-\operatorname{sgn}H)/2$, so the entropy inequality $S\le2\|QP_-(1-Q)\|_1$ gives the claimed bound. For the finitely many smaller $K$, the uniform length upper bound and $S\le n\log2$ suffice.
 
 For each $s$ the union of the selected half-lengths has natural density zero. The count up to $x$ is at most the sum of $2^K$ over $K\le \log x/\log\Lambda+O(1)$, which is $O(x^{\log 2/\log\Lambda})$ with $\Lambda>2$. These lengths refute divergence through all even lengths at every start. The density-one divergence in Appendix O.2.6 still holds, and the logarithmic midpoint lower subsequence above gives unbounded entropy at the same start. The logarithmic order at typical half-lengths is established below. [@rem-ch39-p2e-tribonacci-typical-midpoint-order]
+
+As the hoppings approach equality, even the bounded-entropy subsequences have a growing lower edge. [Midpoint entropy near the homogeneous chain](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="Midpoint Entropy Alternates with the Substitution Index on the Prescribed Even Prefixes"}
@@ -898,104 +900,4 @@ Fix $\rho,\varepsilon$ and choose the polynomial so that the normalized trace er
 **Lower-tail witnesses in every length window.** Use the same $K$. The midpoint bond interval $[s+M-1,s+2M-2]$ begins beyond the initial prefix of length less than $3\Lambda^K$. Skip any tile cut by the left endpoint. The next two complete tiles include an $R^K(A)$ since every non-$A$ letter of $W$ is immediately followed by $A$. The three tiles together have length less than $6\Lambda^K<M$. In the $A$ tile, independently taking child $4$ or $8$ at every level gives $2^K$ distinct midpoint bonds. Each midpoint has $n-1\ge M-1$ physical bonds on either side, so the entire tile of length less than $2\Lambda^K$ fits in the chain. Also $2n=O(\Lambda^K)$. The level-by-level decoupling and the full-chain low-frequency trace estimate of the bounded-midpoint proof therefore give the same bound $E_s(n)\le C_\rho$ on every selected address. For $0<\varepsilon<c(\rho)$ and sufficiently large $M$, each has $E_s(n)/\log n<c(\rho)-\varepsilon$. The lower bound follows from $2^K\asymp M^{\log 2/\log\Lambda}$. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
 
 For thresholds between the typical coefficient and either extreme, a constrained entropy rate determines the counting exponent in each length window. For an integer half-length chosen uniformly from $[M,2M)$, the fluctuations around $c(\rho)\log n$ have scale $\sqrt{\log n}$ and a Gaussian limit of positive variance, uniformly in the chain start. [@rem-ch39-p2e-tribonacci-midpoint-clt] The scalar integral in [Appendix O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md) evaluates the typical coefficient with a geometric truncation bound. A finite elementary expression remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
-:::
-
-::: {.remark #rem-ch39-p2e-weak-modulation-midpoint-edge title="A Sharp Uniform Entropy Lower Bound near the Homogeneous Chain"}
-**Manual derivation.** Consider an actual half-filled open path of $2n$ sites, zero on-site terms and nearest-neighbor hopping magnitudes in $[\rho^2,1]$. A diagonal gauge makes every hopping positive. Let $E_\alpha(n)$ be the Rényi entropy of the first $n$ sites in nats, with $\alpha=1$ denoting von Neumann entropy. As $n\to\infty$ and $\rho\uparrow1$, with arbitrary relative speeds, put $L=\min(n,(1-\rho)^{-1})$. Uniformly over the hopping words,
-
-$$
- \liminf\frac{E_\alpha(n)}{\log L}\ \ge\ \frac{1+1/\alpha}{12}\qquad (0<\alpha\le\infty),
-$$
-
-with $1/\infty=0$. If $n(1-\rho)=o(\log n)$, the ratio converges to the displayed coefficient for each fixed order, uniformly over all hopping words. For example, every Tribonacci start attains it when $1-\rho=(\log\log n)/n$. For the actual Tribonacci chains put $\eta=-\log\rho$. Whenever $\eta\log^2 n\to0$, one has $E_\alpha(n)/\log n\to(1+1/\alpha)/12$. Taking the long-chain limit first, their minimum midpoint entropy grows at least on the scale $\eta^{-1/2}$. Subtracting the bounded parity term preserves these asymptotics.
-
-**A clean block within the physical cut.** Let $H_0$ be the homogeneous path, $H$ the given path, $N=2n+1$, and $\epsilon=2(1-\rho^2)$. Row sums give $\|H-H_0\|\le\epsilon$. Write $S=\operatorname{sgn}H$, $S_0=\operatorname{sgn}H_0$. For small $\epsilon>0$ every coordinate vector satisfies
-
-$$
- \|(S-S_0)e_i\|\le C(N^{-1/2}+\sqrt\epsilon).
-$$
-
-Indeed the clean eigenvalues are $2\cos(\pi k/N)$ and the squared coordinate weights are at most $2/N$. Their absolute energies are at least $4|k-N/2|/N$. Thus for $R_0(t)=(H_0-it)^{-1}$,
-
-$$
- t^2\|R_0(t)e_i\|^2\le \frac4N\sum_{a=0}^{n-1}
- \frac{t^2}{t^2+[4(a+1/2)/N]^2}\le C(N^{-1}+t).
-$$
-
-The second bound follows by comparison with the integral of the decreasing summand. In the integral $S=(2/\pi)\int_0^\infty\operatorname{Re}(H-it)^{-1}\,dt$ the part below $\epsilon$ has multiplier of absolute value at most $\epsilon/\sqrt{\lambda^2+\epsilon^2}$, since $(2/\pi)\arcsin x\le x$. The resolvent identity at $t=\epsilon$ bounds the perturbed column norm there by twice the clean one. Above $\epsilon$ the column difference is bounded by $(\epsilon/t)\|R_0(t)e_i\|$, also for the conjugate resolvents. Integration over $[\epsilon,1]$ uses the displayed bound, and over $[1,\infty)$ it uses $\|R_0(t)\|\le1/t$. This proves the column estimate.
-
-Use $r=2\lfloor\min(n,\epsilon^{-1})/4\rfloor$ sites on either side of the cut. On this rectangle the sign difference has Hilbert–Schmidt norm $O(1)$, since $r/N+r\epsilon=O(1)$. Write the distances of the row and column from their respective boundary sites as $p,q=0,\ldots,r-1$, so $i=n-p$ and $j=n+1+q$. Summing the clean sine eigenvectors gives
-
-$$
- (S_0)_{ij}=\frac1N\left[
- \frac{\sin(\pi(i-j)/2)}{\sin(\pi(i-j)/(2N))}
- -
- \frac{\sin(\pi(i+j)/2)}{\sin(\pi(i+j)/(2N))}\right].
-$$
-
-Even on the full $n$ by $n$ cut this differs entrywise from $2\sin(\pi(i-j)/2)/(\pi(i-j))$ by $O(1/N)$. The function $\csc z-1/z$ stays bounded for $|z|\le\pi/2$, and $|\sin(\pi(i+j)/(2N))|\ge1/2$. Thus replacing the physical rectangle by this last kernel costs $O(1)$ in Hilbert–Schmidt norm. After diagonal sign changes its two nonzero parity blocks, with $m=r/2$, are
-
-$$
- \left[\frac1{\pi(a+b+\nu)}\right]_{0\le a,b<m},\qquad
- \nu=\tfrac12,\ \tfrac32 .
-$$
-
-**Moments of the cross singular values.** Embed either block as a step kernel on unit cells in $[1,m+1]$. It differs from the integral kernel $1/[\pi(x+y)]$ by at most $C/(1+a+b)^2$ on cell $(a,b)$, so their Hilbert–Schmidt distance is bounded. The unitary change $x=e^s$ sends this integral operator to convolution by $k(t)=1/[2\pi\cosh(t/2)]$ restricted to $[0,\ell]$, $\ell=\log(m+1)$. Its norm is at most one by $\int k=1$. Its Hilbert–Schmidt norm is $O(\sqrt\ell)$, as is that of the step kernels. The physical cross rectangle is a contraction. For two such bounded operators at Hilbert–Schmidt distance $O(1)$, the traces of $(X^*X)^a$, $a\ge1$ integral, differ by $O_a(\sqrt\ell)$. Indeed $\|X^*X-Y^*Y\|_1\le(\|X\|_2+\|Y\|_2)\|X-Y\|_2$, and the higher powers telescope.
-
-For the restricted convolution the trace of the $2a$th power divided by $\ell$ tends to $k^{*2a}(0)$. In the cyclic integral fix the $2a-1$ relative positions and integrate the common translation. Its allowed length divided by $\ell$ tends to one and is bounded by one. The product of kernels is integrable since $k$ is bounded and integrable. Its Fourier transform is $\widehat k(t)=\operatorname{sech}(\pi t)$, by $\int_0^\infty x^{-1/2-it}/(1+x)\,dx=\pi/\cosh(\pi t)$. Thus for any polynomial $P$ with $P(0)=0$, the two parity blocks give
-
-$$
- \lim \frac{\operatorname{Tr}P(Z_r^*Z_r)}{\log L}
- =\frac1\pi\int_{\mathbb R}P(\operatorname{sech}^2(\pi t))\,dt ,
-$$
-
-where $Z_r$ is the actual cross rectangle. Here $\ell=\log L+O(1)$.
-
-A cross singular value $z$ contributes $\varphi_\alpha(z)=h_\alpha((1-\sqrt{1-z^2})/2)$, where $h_\alpha(p)=\log(p^\alpha+(1-p)^\alpha)/(1-\alpha)$ with the continuous limits at one and infinity. This follows by diagonalizing the reduced Slater correlation matrix, since $C(I-C)=ZZ^*/4$ for the full sign cross block $Z$. Compressing $Z$ decreases each singular value, and $\varphi_\alpha$ is increasing. To approximate from below, truncate $\varphi_\alpha(\sqrt x)/x$ at height $B$ and extend the truncated function continuously to zero. Approximate it uniformly from below by polynomials, then multiply by $x$. Apply the moment limit and send the approximation error to zero and $B$ to infinity. The limiting lower coefficient is
-
-$$
- \frac1\pi\int_{\mathbb R}\varphi_\alpha(\operatorname{sech}(\pi t))\,dt
- =\frac1{\pi^2}\int_0^\infty h_\alpha\bigl((1+e^v)^{-1}\bigr)\,dv
- =\frac{1+1/\alpha}{12}.
-$$
-
-For $\alpha\ne1,\infty$ the last integrand is $[\log(1+e^{-\alpha v})-\alpha\log(1+e^{-v})]/(1-\alpha)$, and $\int_0^\infty\log(1+e^{-v})\,dv=\pi^2/12$ by its alternating series. At $\alpha=1$ the integrand is $\log(1+e^{-v})+v/(1+e^v)$, whose two terms each integrate to $\pi^2/12$. At $\alpha=\infty$ only the first term remains.
-
-**When the whole cut has the homogeneous coefficient.** Suppose $n(1-\rho)=o(\log n)$. The full cross block $Z$ is within Hilbert–Schmidt distance $O(\sqrt{1+n\epsilon})=o(\sqrt{\log n})$ of the clean one by the column estimate. For odd $n$, omitting one row and one column costs $O(1)$ in this norm because the block is a contraction. The same two parity kernels on the full clean cut have $\ell=\log n+O(1)$ and Hilbert–Schmidt norm $O(\sqrt{\log n})$. The trace-norm inequality above now gives the same polynomial moment limit for the full physical cut, with denominator $\log n$.
-
-Small singular values matter particularly at low Rényi orders. For every $p>0$ the full cut satisfies
-
-$$
- \sum_i s_i(Z)^p\le C_p\bigl(1+\log n+n\log(1/\rho)\bigr).
-$$
-
-To see this, order the sites by parity. The off-diagonal block of $H$ is bidiagonal, and its inverse entries are products of at most $n-1$ off-diagonal hoppings divided by at most $n$ diagonal hoppings. Thus their magnitudes are at most $\rho^{-2n}$, and all absolute energies lie in $[g,2]$ for $g=\rho^{2n}/n$.
-
-In the sign integral, approximate each scalar integrand $\lambda/(\lambda^2+t^2)$ over $[0,g]$, over dyadic intervals $[a,2a]$ starting at $g$ up to a final endpoint $T\in[4,8)$, and over $[T,\infty)$. On each finite interval let $b$ be the midpoint of its range of $t^2$. Expand about the denominator $\lambda^2+b$, keeping $k$ terms of the geometric series. The error divided by the absolute original integrand is at most $(3/5)^k$, since $|t^2-b|/(\lambda^2+b)\le3/5$, also on the first interval by $|\lambda|\ge g$. On the last interval expand in $\lambda^2/t^2\le1/4$. Because the scalar integrand has constant sign, integration and the spectral theorem give operator error at most $(3/5)^k$ for the sign itself.
-
-After integration, each finite interval gives a rational function of $H$ with poles at $\pm i\sqrt b$ of orders at most $k$. For either pole $z$ the cross block of $R=(H-z)^{-1}$ has rank at most one by Schur inversion across the single connecting bond. If $Q$ projects onto the left half, the ranges of $QR^j(1-Q)$ for $1\le j\le k$ lie in the span of $(QRQ)^h\operatorname{ran}(QR(1-Q))$, $0\le h<k$, by multiplying out once at each step. Partial fractions therefore give cross rank at most $2k$ per interval. The tail gives a polynomial of degree at most $2k-1$ in the tridiagonal $H$ and has cross rank at most $2k$ by bandwidth. With $D=O(1+\log(1/g))$ intervals, all singular values beyond index $2kD$ are at most $(3/5)^k$. Summing in groups of $2D$ proves the bound.
-
-Under the stated growth condition the right side is $O_p(\log n)$. Choose $0<p<\min(2,2\alpha)$, so $\varphi_\alpha(z)=o(z^p)$ at zero, including the logarithm at order one. For every $\eta>0$ the truncated-ratio approximation above gives a polynomial $P(0)=0$ with $|\varphi_\alpha(z)-P(z^2)|\le\eta z^p$ on $[0,1]$. Indeed a large truncation height affects only small $z$, and the uniform approximation to the truncated ratio contributes an error times $z^2$. The resulting trace error is $O_p(\eta\log n)$, and $\operatorname{sech}^p(\pi t)$ is integrable on the limiting side. Sending $\eta$ to zero gives the stated coefficient for every hopping word in this regime, including every Tribonacci start. Here $\log L/\log n\to1$. [Cross singular values and midpoint entropy](ch39-s05-s08-s07-s02-midpoint-clt.md)
-
-**How far the Tribonacci chain stays close to the homogeneous chain.** Write $\eta=-\log\rho$. On any segment of $m$ bonds choose positive numbers $d_i$ by taking $d_1=1$ at its first site and $d_{i+1}=t_i/d_i$ for hopping $t_i$. Each $\log d_i$ is, up to sign, $\eta$ times the alternating charge of a prefix of the segment. The frozen interval bound gives $|\log d_i|\le C\eta\log^2(m+2)$ at every start. [@thm-ch39-p2e-tribonacci-uniform-log-squared]
-
-On the full chain this writes $H=D H_0 D$, $D=\operatorname{diag}(d_i)$. Suppose $\delta=C\eta\log^2(2n+2)\to0$. Then $\|D^{\pm1}-I\|=O(\delta)$ and the gap is at least $c/n$ by $H^{-1}=D^{-1}H_0^{-1}D^{-1}$. In the preceding rational approximation use $g=c/n$, giving $\sum_i s_i(Z)^p=O_p(\log n)$ for every $p>0$. The two full cross blocks now differ in trace norm by $O(1+\delta\log n)$. Indeed
-
-$$
- (H-it)^{-1}=D^{-1}(H_0-itD^{-2})^{-1}D^{-1}.
-$$
-
-On $1/n\le t\le1$ the middle inverse has norm at most $\|D\|^2/t$ by its imaginary part. The resolvent identity bounds the difference from the clean resolvent by $O(\delta/t)$, including the two outer factors. The real cross blocks have rank at most two each. Below $1/n$ the gaps bound both resolvent norms by $O(n)$, and above one their real parts have norm at most $2/t^2$. Integrating proves the trace-norm estimate. Telescoping moments of the two contractions now costs $o(\log n)$, so the entropy approximation gives $E_\alpha(n)/\log n\to(1+1/\alpha)/12$ uniformly in the start whenever $\eta\log^2 n\to0$.
-
-Even if the chain is arbitrarily long, the same control on a segment about the midpoint gives absolute constants $c,C'>0$ such that for small $\eta$
-
-$$
- E_\alpha(n)\ \ge\ c\min\{\log n,\eta^{-1/2}\}-C' \qquad(0<\alpha\le\infty).
-$$
-
-To see this, fix an odd separation $l\ge3$ with $l\le n/3$ and $C\eta\log^2(3l+2)\le1$. For each pair $x\le n<y$ at this separation take the segment $[x-l,y+l]$. There $e^{-1}\le d_i\le e$. After the diagonal change above the interior hoppings are one and, at $1/l\le t\le2/l$, the diagonal imaginary masses $\tau_i=t/d_i^2$ lie between $e^{-2}/l$ and $2e^2/l$. Extend $D$ by one outside the segment. Eliminating either exterior adds a nonnegative mass at its boundary, by the positive determinant recurrence for the imaginary resolvent.
-
-Eliminating $l$ buffer sites towards $x$ or $y$ sends this arbitrary incoming mass into a bounded interval independent of $l$. For a unit bond the recursion is $v\mapsto1/(\tau_i+v)$, represented by $\left(\begin{smallmatrix}0&1\\1&\tau_i\end{smallmatrix}\right)$. A product of $l$ such matrices has norm at most $(1+2e^2/l)^l$. Pairing successive factors gives matrices with diagonal entries at least one and off-diagonals at least $e^{-2}/l$. The product of the $\lfloor l/2\rfloor$ pairs therefore has every entry bounded below by an absolute constant. A remaining factor interchanges the rows or columns and adds a nonnegative multiple of one to the other, preserving this bound. The ratio of the two output coordinates stays bounded for every nonnegative input.
-
-The interval $[x,y]$ now has bounded additional masses at both ends. Its positive determinant for the imaginary resolvent is bounded above independently of $l$: the interior continuant matrices $\left(\begin{smallmatrix}\tau_i&1\\1&0\end{smallmatrix}\right)$ have product norm at most $(1+2e^2/l)^{l+1}$, and the two endpoint factors are bounded. The endpoint cofactor has magnitude one since the interior bonds are one. Restoring $d_x^{-1}d_y^{-1}$ gives $|\operatorname{Re}(H-it)^{-1}_{xy}|\ge c_0>0$ on the chosen frequency interval. Here the odd separation makes the entry real, with the same sign at every positive frequency by the cofactor formula above. Integration yields $|S_{xy}|\ge c_1/l$. Exactly $l$ such pairs cross the midpoint at separation $l$. Summing their squares over the allowed odd separations gives $\|Z\|_2^2\ge c_2\min(\log n,\eta^{-1/2})-C_2$. Finally every order has $\varphi_\alpha(z)\ge\varphi_\infty(z)\ge z^2/4$. Thus the macroscopic Tribonacci lower edge divided by $\log(1/(1-\rho))$ diverges when the length limit is taken first. Its precise growth on the larger scale remains open.
 :::
