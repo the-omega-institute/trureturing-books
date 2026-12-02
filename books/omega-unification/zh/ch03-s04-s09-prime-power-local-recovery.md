@@ -197,7 +197,7 @@ $$
 $$
 |\widehat R-R|\le \frac{12+7\sqrt2}{\log2}\left(12\delta+\frac{4\epsilon}{\delta}\right).
 $$
-记上界为 $E$。若 $|\widehat R|>E$，即可排除原目录。对于仅额外含 $1/6$ 钟的模型，$h>3E/\sqrt2$ 足以保证即使取最不利误差也可检出。取 $\delta=10^{-5}$、$\epsilon=3\cdot10^{-10}$，有 $E<0.007583$，且 $3E/\sqrt2<0.016086$。额外 $10\%$ 的 $1/6$ 钟给出 $R=\sqrt2/15>0.09428$，两种模型的误差区间互不相交。若唯一误差来自独立抽取的余弦记录，每个设置取 $m$ 次，单次读数位于 $[-Y(0),Y(0)]$。由 Hoeffding 界与十二项并集界，$m\ge 2Y(0)^2\epsilon^{-2}\log(24/\alpha)$ 足以让十二个均值同时达到该精度的概率至少为 $1-\alpha$。取 $\alpha=0.05$ 并代入 $Y(0)<0.04614$，每个设置 $3\cdot10^{17}$ 次是一个保守的充分预算。[全谱归一常数界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+记上界为 $E$。原目录满足 $R=0$，故 $|\widehat R|>E$ 即可排除它。若额外钟只有速率 $1/6$，则 $R=2\sqrt2\,h/3$。两种制备给出的误差区间在 $R>2E$ 时互不相交，等价于份额 $h>3E/\sqrt2$。取等时，两闭区间在 $\widehat R=E$ 处相接，仅凭此界无法保证检出。取 $\delta=10^{-5}$、$\epsilon=3\cdot10^{-10}$，余差的误差界为 $E=24\cdot10^{-5}(12+7\sqrt2)/\log2\approx0.00758263$，对应的份额阈值为 $3E/\sqrt2\approx0.01608519$（约 $1.61\%$）。额外 $10\%$ 的 $1/6$ 钟给出 $R=\sqrt2/15>0.09428$，两种模型的误差区间互不相交。若唯一误差来自独立抽取的余弦记录，每个设置取 $m$ 次，单次读数位于 $[-Y(0),Y(0)]$。由 Hoeffding 界与十二项并集界，$m\ge 2Y(0)^2\epsilon^{-2}\log(24/\alpha)$ 足以让十二个均值同时达到该精度的概率至少为 $1-\alpha$。取 $\alpha=0.05$ 并代入 $Y(0)<0.04614$，每个设置 $3\cdot10^{17}$ 次是一个保守的充分预算。[全谱归一常数界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
 
 <a id="prime-local-clock-prime-divisor-inverse"></a>
 
