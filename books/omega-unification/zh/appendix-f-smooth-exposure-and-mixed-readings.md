@@ -379,6 +379,40 @@ $$
 
 逐项积分 $e^{-zv/x}$ 的 $160$ 阶 Taylor 多项式，以 $(zv/x)^{161}/161!$ 界定余项。二次项产生的对数用 $90$ 项反双曲正切级数及几何尾界包围。同样的有理运算给出 $D(0.91826066)\in(-2,-1)\times10^{-9}$、$D(0.91826067)\in(8,9)\times10^{-9}$，故两者之间有根 $r_*$，三个截止均在共同带内。因 $J_0$ 仍严格递增，令 $\lambda=[J_0(r_*)-J_0(r_*/2)]/[J_0(r_*)-J_0(r_*/3)]$，则两原子分布 $\lambda\delta_{r_*/3}+(1-\lambda)\delta_{r_*}$ 与 $\delta_{r_*/2}$ 的两窗读数相同。调节一个常数背景便使三项原始读数精确相同，但两分布在 $x$ 坐标中的 $W_1=r_*(1/2-\lambda/3)$ 落在 $(0.15929,0.15930)$。把两项平方质量同除以四、三个标签同乘四时，窗读数同乘 $1/16$，此时两项质量均低于 $M_P$。这一歧义适用于有共同截止缩放、可分别取值的常背景和固定正标量谱的一圈模型。
 
+**正截止下限限制高阶驻定（手工推导，ARGUED）。** 沿用 [§11.2.2](ch11-induced-gravity-and-dark-energy.md#sec-ch11-uv-cliff-gram) 的固定外部 $M_P$、零裸牛顿项与一圈有限谱，按平方质量 $z$ 合并牛顿权 $\alpha_z$。令归一有限实有符号截止测度 $\mu$ 支撑于 $x=Q^2/M_P^2\in[a,X]$，其中 $0<a<X\le1$，记 $B=\|\mu\|_{\mathrm{TV}}$。固定质量和权重，只把 $x$ 换为 $rx$，记 $D=r\,d/dr$。若 $K(1)=1$ 且 $D^jK(1)=0$（$1\le j\le N$，$N\ge2$），则正质量间隙和正截止下限给出指数型抵消预算。若有效牛顿谱只有零质量，则 $K(r)=rK(1)$，一阶已不可能驻定。
+
+设 $t=1/r$、$F(t)=2\pi t(DK)(1/t)$。由固有时积分的下限 $t/x$ 求导，$F(t)=\int\sum_z\alpha_z x e^{-zt/x}\,d\mu(x)$。以 $z_-,z_+$ 表示非零牛顿权的最小、最大正平方质量，令 $m=z_-/X$、$M=z_+/a$、$S=\sum_{z>0}|\alpha_z|z e^{-z/X}$。定义 $[m,M]$ 上的实有符号测度
+
+$$
+\sigma=\sum_{z>0}\alpha_z z\,(x\mapsto z/x)_*(e^{-z/x}\mu).
+$$
+
+推前不增加总变差，故 $\|\sigma\|_{\mathrm{TV}}\le SB$。此时 $F'(t)=-\int e^{-(t-1)y}\,d\sigma(y)$。紧支撑使求导与积分可交换。驻定使 $F$ 在 $t=1$ 处至少有 $N$ 重零点，故 $\int y^k\,d\sigma=0$ 对 $0\le k\le N-2$ 成立。由分部积分 $E_2(y)=e^{-y}-yE_1(y)$，得到 $2\pi(K(1)-DK(1))=-\int h(y)\,d\sigma(y)$，其中 $h(y)=e^yE_1(y)=\int_0^\infty e^{-v}/(y+v)\,dv$。于是次数低于 $d=N-1$ 的任一多项式 $P$ 满足 $2\pi\le SB\|h-P\|_\infty$。
+
+取 $u=(2y-M-m)/(M-m)$、$q_v=(\sqrt{M+v}-\sqrt{m+v})/(\sqrt{M+v}+\sqrt{m+v})$、$\Delta_v=\sqrt{(m+v)(M+v)}$、$q=q_0$。将两支复几何级数相加，用 $T_k(\cos\theta)=\cos(k\theta)$ 得
+
+$$
+\frac{1}{y+v}=\frac{1+2\sum_{k\ge1}(-q_v)^kT_k(u)}{\Delta_v}.
+$$
+
+取积分后次数低于 $d$ 的截断 $P$。由于 $q_v\le q<1$，级数可逐项积分。以 $q'_v=-q_v/\Delta_v$ 换元，余项绝对值至多 $2\int_0^q w^{d-1}/(1-w)\,dw\le2q^d/[d(1-q)]$。所以
+
+$$
+B\ge\frac{\pi d(1-q)}{S q^d}.
+$$
+
+固定带与谱时，这个必要代价随驻定阶指数增长。三谱共同标定至少承担各谱界的最大值。若 $a\downarrow0$，则 $q\uparrow1$，须另用无正下限的界。[《OMEGA 数学》§10.3 的流群反射与切比雪夫递推](https://github.com/the-omega-institute/trureturing-books/blob/f783837e195ba2a0cbcffbd35baa088b53bf8c78/books/omega-math/zh/ch10-peter-weyl-rational-spin-shells.md#thm-ch10-heap-chebyshev-recurrence)
+
+有限精度也可用同一截断。若 $P(y)=\sum_{k=0}^{d-1}p_ky^k$，定义阶数至多 $N$ 的实多项式
+
+$$
+C(s)=1-s+s\sum_{k=0}^{d-1}(-1)^{k+1}p_k\prod_{\ell=0}^{k}(1-s-\ell).
+$$
+
+由 $\partial_t^j=t^{-j}\prod_{\ell=0}^{j-1}(t\partial_t-\ell)$ 及 $t\partial_t[t(DK)(1/t)]=t[(1-D)DK](1/t)$，得到 $-\int(h-P)\,d\sigma=2\pi C(D)K(1)$。若 $K(1)$ 与前 $N$ 阶对数导数分别在目标 $(1,0,\ldots,0)$ 的逐项误差 $\varepsilon$ 内，则上述预算下界乘上 $\max(0,1-\varepsilon\sum_j|[s^j]C|)$ 后仍成立。系数绝对值之和是这条线性投影对导数误差最大范数的准确增益。
+
+例如两枚最小耦合实标量的 $(z,\alpha_z)$ 分别为 $(0,1/6),(1,1/6)$，取 $[a,X]=[1/8,1/2]$，则 $q=1/3$。$N=2,4$ 的必要预算分别约为 $278.56,7521.14$，而只用半平面模界与 Fejér 核给出约 $113.10,188.50$。在四个正截止 $1/8,3/16,3/8,1/2$ 解归一与二阶牛顿驻定的四行方程，权重总变差约 $27203.49$。这些界只使用牛顿矩，实际共同真空配平可能需要更多抵消。物理适用性仍取决于有符号截止处方和外部质量标定。
+
 **共同移尺下的截止总权（手工推导，ARGUED）。** 也可以固定质量谱，让未知量变成各截止层的权重。取有限的已知平方质量 $z=m^2/M_P^2\ge0$，合并同层实权 $w_z$。令基准逆截止 $y=M_P^2/Q_0^2$ 的正测度为 $\nu$，支撑在已知紧带 $[a,b]\subset(0,\infty)$，总权不超过 $M$。共同移尺把每个 $y$ 换成 $ty$，其中 $t\in[u,v]$、$0<u<v$。沿用 [§11.1 的归一化](ch11-induced-gravity-and-dark-energy.md#def-ou-ch11-four-layer-vacuum)，真空读数 $-32\pi^2\rho/M_P^4$ 取 $j=2$、$w_z=g_z$，牛顿读数 $2\pi K$ 取 $j=1$、$w_z=\alpha_z$。在一个通道中加上未知的实多项式背景 $P(t)$，次数至多 $p$。令 $H=t^j R_j$，把固有时变量换成 $tr$，则
 
 $$

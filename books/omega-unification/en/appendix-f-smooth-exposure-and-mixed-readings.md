@@ -379,6 +379,40 @@ $$
 
 Integrate the Taylor polynomial of degree $160$ for $e^{-zv/x}$ term by term and bound its remainder by $(zv/x)^{161}/161!$. Enclose the logarithm from the quadratic term using $90$ terms of the inverse hyperbolic tangent series and a geometric tail bound. Rational arithmetic gives $D(0.91826066)\in(-2,-1)\times10^{-9}$ and $D(0.91826067)\in(8,9)\times10^{-9}$, so there is a root $r_*$ between those values, with all three cutoffs in the common band. Since $J_0$ still increases strictly, set $\lambda=[J_0(r_*)-J_0(r_*/2)]/[J_0(r_*)-J_0(r_*/3)]$. The two-atom law $\lambda\delta_{r_*/3}+(1-\lambda)\delta_{r_*}$ then gives the same two window readings as $\delta_{r_*/2}$. Adjusting one constant background makes all three raw readings exactly equal, while the distance $W_1=r_*(1/2-\lambda/3)$ between the laws in the $x$ coordinate lies in $(0.15929,0.15930)$. Dividing both squared masses by four and multiplying all three labels by four scales the window readings by $1/16$ and puts both masses below $M_P$. The ambiguity holds in the one-loop model with common cutoff scaling, separately adjustable constant backgrounds, and a fixed positive scalar spectrum.
 
+**A positive cutoff floor limits high-order stationarity (hand derivation, ARGUED).** Use the fixed external $M_P$, zero bare Newton term, and finite one-loop spectrum of [Sec. 11.2.2](ch11-induced-gravity-and-dark-energy.md#sec-ch11-uv-cliff-gram), combining Newton weights $\alpha_z$ at each squared mass $z$. Let the normalized finite real signed cutoff measure $\mu$ be supported on $x=Q^2/M_P^2\in[a,X]$, where $0<a<X\le1$, and put $B=\|\mu\|_{\mathrm{TV}}$. Hold masses and weights fixed, replace $x$ by $rx$, and write $D=r\,d/dr$. If $K(1)=1$ and $D^jK(1)=0$ ($1\le j\le N$, $N\ge2$), a positive mass gap and a positive cutoff floor impose an exponential cancellation budget. If the effective Newton spectrum is entirely massless, then $K(r)=rK(1)$ and even first-order stationarity is impossible.
+
+Put $t=1/r$ and $F(t)=2\pi t(DK)(1/t)$. Differentiating the proper-time lower limit $t/x$ gives $F(t)=\int\sum_z\alpha_z x e^{-zt/x}\,d\mu(x)$. Let $z_-,z_+$ be the smallest and largest positive squared masses with nonzero Newton weight. Set $m=z_-/X$, $M=z_+/a$, and $S=\sum_{z>0}|\alpha_z|z e^{-z/X}$. Define the real signed measure on $[m,M]$
+
+$$
+\sigma=\sum_{z>0}\alpha_z z\,(x\mapsto z/x)_*(e^{-z/x}\mu).
+$$
+
+Pushforward does not increase total variation, so $\|\sigma\|_{\mathrm{TV}}\le SB$. Now $F'(t)=-\int e^{-(t-1)y}\,d\sigma(y)$. Compact support permits differentiation under the integral. Stationarity makes $F$ vanish to order at least $N$ at $t=1$, so $\int y^k\,d\sigma=0$ for $0\le k\le N-2$. Integration by parts gives $E_2(y)=e^{-y}-yE_1(y)$ and hence $2\pi(K(1)-DK(1))=-\int h(y)\,d\sigma(y)$, where $h(y)=e^yE_1(y)=\int_0^\infty e^{-v}/(y+v)\,dv$. Thus every polynomial $P$ of degree less than $d=N-1$ satisfies $2\pi\le SB\|h-P\|_\infty$.
+
+Set $u=(2y-M-m)/(M-m)$, $q_v=(\sqrt{M+v}-\sqrt{m+v})/(\sqrt{M+v}+\sqrt{m+v})$, $\Delta_v=\sqrt{(m+v)(M+v)}$, and $q=q_0$. Adding two complex geometric series and using $T_k(\cos\theta)=\cos(k\theta)$ gives
+
+$$
+\frac{1}{y+v}=\frac{1+2\sum_{k\ge1}(-q_v)^kT_k(u)}{\Delta_v}.
+$$
+
+Let $P$ be the integrated truncation of degree less than $d$. Since $q_v\le q<1$, termwise integration is valid. Changing variables using $q'_v=-q_v/\Delta_v$ bounds the absolute remainder by $2\int_0^q w^{d-1}/(1-w)\,dw\le2q^d/[d(1-q)]$. Consequently
+
+$$
+B\ge\frac{\pi d(1-q)}{S q^d}.
+$$
+
+For a fixed band and spectrum this necessary budget grows exponentially with the stationarity order. A common calibration of three spectra must meet the maximum of their individual bounds. As $a\downarrow0$, $q\uparrow1$, and the bounds for a band without a positive floor must be used separately. [Heap reflection and Chebyshev recurrence in OMEGA MATH, Sec. 10.3](https://github.com/the-omega-institute/trureturing-books/blob/f783837e195ba2a0cbcffbd35baa088b53bf8c78/books/omega-math/en/ch10-peter-weyl-rational-spin-shells.md#thm-ch10-heap-chebyshev-recurrence)
+
+The same truncation handles finite precision. If $P(y)=\sum_{k=0}^{d-1}p_ky^k$, define the real polynomial of degree at most $N$
+
+$$
+C(s)=1-s+s\sum_{k=0}^{d-1}(-1)^{k+1}p_k\prod_{\ell=0}^{k}(1-s-\ell).
+$$
+
+Using $\partial_t^j=t^{-j}\prod_{\ell=0}^{j-1}(t\partial_t-\ell)$ and $t\partial_t[t(DK)(1/t)]=t[(1-D)DK](1/t)$ yields $-\int(h-P)\,d\sigma=2\pi C(D)K(1)$. If $K(1)$ and its first $N$ logarithmic derivatives differ from the target $(1,0,\ldots,0)$ by at most $\varepsilon$ per entry, the budget bound remains valid after multiplication by $\max(0,1-\varepsilon\sum_j|[s^j]C|)$. The sum of absolute coefficients is the exact gain of this linear projection for the maximum norm of derivative errors.
+
+For example, take two minimally coupled real scalars with $(z,\alpha_z)=(0,1/6),(1,1/6)$ and $[a,X]=[1/8,1/2]$, so $q=1/3$. The necessary budgets for $N=2,4$ are about $278.56,7521.14$, compared with about $113.10,188.50$ from the half-plane modulus bound and Fejér kernel alone. Solving the four normalization and second-order Newton stationarity equations at $1/8,3/16,3/8,1/2$ gives weights with total variation about $27203.49$. These bounds use the Newton moments alone. Simultaneous vacuum balance may demand more cancellation. Physical applicability depends on the signed cutoff prescription and the external mass calibration.
+
 **Total cutoff weight under common rescaling (hand derivation, ARGUED).** One can also fix the mass spectrum and treat the cutoff weights as unknown. Take a known finite set of squared masses $z=m^2/M_P^2\ge0$ and combine the real weights $w_z$ at each mass. Let $\nu$ be a positive measure of the baseline inverse cutoff $y=M_P^2/Q_0^2$, supported on a known compact band $[a,b]\subset(0,\infty)$ with total weight at most $M$. Replace every $y$ by $ty$ for $t\in[u,v]$, with $0<u<v$. In the normalization of [Sec. 11.1](ch11-induced-gravity-and-dark-energy.md#def-ou-ch11-four-layer-vacuum), the vacuum reading $-32\pi^2\rho/M_P^4$ uses $j=2$ and $w_z=g_z$, and the Newton reading $2\pi K$ uses $j=1$ and $w_z=\alpha_z$. Add an unknown real polynomial background $P(t)$ of degree at most $p$ in the chosen channel. Write $H=t^jR_j$ and change the proper-time variable to $tr$. This gives
 
 $$
