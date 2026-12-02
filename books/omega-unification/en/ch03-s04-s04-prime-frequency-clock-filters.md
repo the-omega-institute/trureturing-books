@@ -968,8 +968,8 @@ To reproduce the bounds, normalize the positive pair weights proportional to $(1
 
 <a id="filter-fresnel-prime-tag"></a> The population mean of the clock cosine, weighted by the aperture contrast, can distinguish a shared absolute ordinate from an independent redraw. [Phase signal](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-prime-tag)
 
-<a id="filter-fresnel-finite-mark-couplings"></a> On a finite catalogue with known common marginals, the rank of the constant row and the clock cosine rows gives the criterion for identifying the joint sampling law. [Finite marks](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
+<a id="filter-fresnel-finite-mark-couplings"></a> On a finite catalogue with the same known strictly positive marginal on both sides, let the arc parameter $t$ range over any nonempty open subinterval of $(0,1)$. The joint sampling law is identifiable exactly when the matrix of the constant row and the clock cosine rows has full column rank. [Finite marks](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
 
-<a id="filter-fresnel-nine-readout-errors"></a> Nine readings allow the finite-catalogue coupling to be reconstructed. [Reconstruction error](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
+<a id="filter-fresnel-nine-readout-errors"></a> On the first four positive ordinates, the nine combinations of the three arc settings and the three clocks specified in the appendix recover the sampling coupling. [Reconstruction error](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
 
 <a id="filter-fresnel-gain-budget"></a> For shrinking arcs the resolution also depends on aperture width and phase gain. [Width and gain](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-gain-budget)

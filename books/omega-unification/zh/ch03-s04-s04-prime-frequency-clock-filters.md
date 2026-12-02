@@ -968,8 +968,8 @@ $$
 
 <a id="filter-fresnel-prime-tag"></a> 以孔径强度差加权的时钟余弦总体均值，可以区分共用绝对纵坐标与独立重抽。 [相位信号](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-prime-tag)
 
-<a id="filter-fresnel-finite-mark-couplings"></a> 在边缘分布相同且已知的有限目录上，常数行与时钟余弦行的秩给出联合抽样律的可辨条件。 [有限标记的判别条件](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
+<a id="filter-fresnel-finite-mark-couplings"></a> 在两侧具有同一已知严格正边缘分布的有限目录上，让弧参 $t$ 扫过 $(0,1)$ 中任一非空开区间时，联合抽样律可辨当且仅当常数行与时钟余弦行组成的矩阵满列秩。 [有限标记的判别条件](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
 
-<a id="filter-fresnel-nine-readout-errors"></a> 用九个读数可反演有限目录上的抽样耦合； [反演误差界](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
+<a id="filter-fresnel-nine-readout-errors"></a> 在前四个正纵坐标上，用附录指定的三档弧参与三个时钟组成九项读数，即可反演抽样耦合。 [反演误差界](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
 
 <a id="filter-fresnel-gain-budget"></a> 缩弧时还须计入孔宽与相位增益的代价。 [孔宽与增益](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-gain-budget)
