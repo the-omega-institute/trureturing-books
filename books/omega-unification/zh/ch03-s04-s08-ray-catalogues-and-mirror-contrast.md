@@ -981,6 +981,20 @@ $$
 
 `ARGUED` 可达固有时的全体恰为 $[7/6,4/3]$。速限给出 $\nu\le1/2$，故钟差不超过 $1/2$。另一端由匀速时固有时最大给出。为取得区间内的指定值 $\tau_*$，令移动段参数恒为 $q=T-\tau_*\in[1/3,1/2]$，以 $v_q=2q/(1+q^2)$ 行走。把余下的时间 $T-1/v_q$ 均分，在弧长的四分之一、四分之三处停留。前后半程均耗时 $T/2$，输运的空间轨迹相同，钟差精确为 $q$。每个有理目标读数都能以有理速度和有理等待时间实现。若要从极小圆弧体的赤道宽度预言其中哪一个读数，还需给出宽度如何决定逐点速率的规则。
 
+<a id="mirror-arc-clock-delay-and-memory-fringes"></a>
+
+**在[两只钟沿同一圆弧行走](#mirror-minimal-arc-time-profile)的例子中，如何用干涉读出钟差？** `MODEL` 设两条行程可以相干制备，权重相等，给定受控相位 $\theta$，钟相位与固有时的耦合为 $\omega\tau$。两路在装置中留下归一化记忆态 $m_A,m_B$。记 $q=\langle m_A|m_B\rangle$，前例给出 $\delta=\tau_B-\tau_A=-1/6$。以等幅加法合束，则正输出口的概率为
+$$
+p_+(\theta,\omega)=\tfrac12[1+\mathrm{Re}(q e^{i(\theta+\omega\delta)})].
+$$
+若两份记忆正交，只看合束端口时两边各占一半。若在 $(m_A\pm m_B)/\sqrt2$ 基底上读取记忆，按两个结果分组的正端口概率分别为 $(1\pm\cos(\theta-\omega/6))/2$。两个子样本的条纹错开半个周期，合在一起正好抵消。
+
+`ARGUED` 每个频率各测两种受控相位，组合
+$$
+z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
+$$
+若记忆重叠在两次制备间恒定且非零，则 $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$。由此能把未知钟差定位到模 $2\pi/|\omega_2-\omega_1|$ 的同余类；事先知道的钟差区间宽度小于该周期时可唯一恢复。若记忆相位随频率漂移，漂移量会进入同一个比值。这个两路模型为“观察者切割”指定了可记录的量、记忆读出的基底和能复算的概率。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
