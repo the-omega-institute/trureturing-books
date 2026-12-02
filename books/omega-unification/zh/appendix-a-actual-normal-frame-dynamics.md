@@ -284,7 +284,7 @@ $$
 \Delta\tau=\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}.
 $$
 
-共同返回的时间与三个静止原生操作、制备和读出一起，在[完整前向计时公式](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-full-forward-time)中各计一次。用前述已知曲率算子 $L$ 及 $d=(M,-X,Y)$，在有向正交腰部标架中有 $L=\operatorname{diag}(K_a,K_m,K_m)$。选 $n=L^{-1}d/\|L^{-1}d\|$，再选已知正交单位 $v,w$ 满足 $v\times w=n$。前述有向面积展开于是给出
+共同返回的时间与三个静止原生操作、制备和读出一起，在[完整前向计时公式](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-full-forward-time)中各计一次。[光滑停稳的 Fermi–Walker 实现](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-stopped-fermi-walker)在有限速度和固有加速度上限下精确保留同一经典 $G_j$ 与完整等时；量子信道复用另需所述相干自旋接口。用前述已知曲率算子 $L$ 及 $d=(M,-X,Y)$，在有向正交腰部标架中有 $L=\operatorname{diag}(K_a,K_m,K_m)$。选 $n=L^{-1}d/\|L^{-1}d\|$，再选已知正交单位 $v,w$ 满足 $v\times w=n$。前述有向面积展开于是给出
 
 $$
 A_{v,w}(G_1)=o(\eta^2),\qquad

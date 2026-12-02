@@ -199,9 +199,24 @@ Label each position by the coordinate time light needs to reach it along the rou
 
 Write this schedule and a maximizing schedule in the coordinate $y(t)$. Their pointwise convex combinations retain the endpoints $0,T_0$ and have derivative in $[0,1)$ almost everywhere. The Lipschitz inverse of $y(s)$ takes each combination back to an admissible arclength schedule of duration $T$. As the weight varies, $\dot\tau=N(s(t))\sqrt{1-\dot y^2}$ varies continuously almost everywhere and is bounded by $M$. Dominated convergence and the intermediate value theorem give every reading between the near-light-speed schedule's reading and the maximum.
 
-Now let the clocks choose their schedules independently and put $\ell_i(T)=m_i(T-T_{0,i})$. For $T>\max_i T_{0,i}$ the common readings form $I_1(T)\cap I_2(T)$. This intersection is nonempty exactly when $\max_i\ell_i(T)<\min_i V_i(T)$. Each clock can then choose a schedule attaining any specified value in the intersection. The geometric reading $\int dU=U(B)-U(A)$ depends only on the endpoints. Matching the carried readings leaves the local rates undetermined. Even the full family of intervals recovers exactly the lapse distribution $\mu$ above. The upper endpoints $V$ and the feasible domain determine $\mu$, which in turn gives $T_0,V$ and the lower end $m$ of its support. The rates can still occur in reverse order.
+Now let the clocks choose their schedules independently and put $\ell_i(T)=m_i(T-T_{0,i})$. For $T>\max_i T_{0,i}$ the common readings form $I_1(T)\cap I_2(T)$. This intersection is nonempty exactly when $\max_i\ell_i(T)<\min_i V_i(T)$. Each clock can then choose a schedule attaining any specified value in the intersection. The geometric reading $\int dU=U(B)-U(A)$ depends only on the endpoints.
 
-In one static field, clocks whose readings agree can wait together at $B$ for any further duration and still agree. The attained upper bounds above give $V_i(T)=\inf_{E\ge M_i}(ET-H_i(E))$, a finite concave function, hence continuous on its feasible domain. The strict intersection condition therefore holds on an open ray $(T_c,\infty)$ or nowhere. If both light-travel times equal $T_0$, taking $x=T_0/T$ on each route gives $V_i(T)\ge m_i\sqrt{T^2-T_0^2}$. Close enough to $T_0$ from above, this exceeds both linear lower bounds, so $T_c=T_0$. If the light-travel times differ, as $T$ decreases to the larger one, the newly feasible route's maximum tends to zero while the other route's lower bound tends to a positive value. Any ray then starts at $T_c>\max_i T_{0,i}$.
+In a constant lapse $n_0>0$, a route of length $L$ has light-travel time $a=L/(cn_0)$. The optimal speed above is now constant at $L/T$, so for $T>a$ the reading interval is $I_a(T)=\bigl(n_0(T-a),\,n_0\sqrt{T^2-a^2}\bigr]$. Let two routes have light-travel times $0<a\le b$. On their common feasible domain $T>b$, the shorter route sets the higher lower bound and the longer route sets the lower maximum. Both bounds are positive, so squaring gives
+
+$$
+T-a<\sqrt{T^2-b^2}\quad\Longleftrightarrow\quad
+T>T_c=\frac{a^2+b^2}{2a}=b+\frac{(b-a)^2}{2a}.
+$$
+
+For $a=b$ there is no timelike schedule at the threshold. For $a<b$ both routes are feasible at $T=T_c$, but the longer route's maximum is the excluded lower endpoint of the shorter route.
+
+Take three light-travel times $h,2h,3h$ and set $T=5h$. In units of $n_0h$, the three reading intervals are $(4,\sqrt{24}]$, $(3,\sqrt{21}]$ and $(2,4]$. The first two clocks can both read $9/2$ and the last two can both read $4$, yet the first and third have no common reading. The middle clock uses a different schedule for each match, so matching at one duration is not transitive. In the regular meridian–azimuth section, use the conformal coordinate $x(u)=\int_{u_0}^u dw/f(w)$ from the starting latitude and take the endpoint $(D,0)$ for sufficiently small $D>0$. For $k=1,2,3$, follow $\varphi_k(x)=\sqrt{k^2-1}\min\{x,D-x\}$. These routes share endpoints, and $x$ and $U$ increase strictly during motion. The section metric gives $ds=k f(u)\,dx=k\,du$, so the lengths are exactly $kd$, where $d=u(D)-u_0$ and $h=d/(cn_0)$.
+
+Comparing the entire reading set at each duration, with the empty set for an infeasible trip, gives an equivalence relation. Two routes have identical sets at every duration exactly when they have the same arclength lapse distribution $\mu=N_*ds$. Indeed, the nonempty sets identify the feasible domain and their upper endpoints give $V(T)$. The preceding inversion recovers $\mu$ from those data. Conversely, $\mu$ gives $T_0,V$ and the lower end $m$ of its support, hence every $I(T)$. Each route can reproduce every reading of the other on its own schedule. As the mirror arcs show, the rates can occur in reverse order and differ at corresponding arclengths even when all the reading sets agree.
+
+In one static field, clocks whose readings agree can wait together at $B$ for any further duration and still agree. The attained upper bounds above give $V_i(T)=\inf_{E\ge M_i}(ET-H_i(E))$, a finite concave function, hence continuous on its feasible domain. The strict intersection condition therefore holds on an open ray $(T_c,\infty)$ or nowhere. If both light-travel times equal $T_0$, taking $x=T_0/T$ on each route gives $V_i(T)\ge m_i\sqrt{T^2-T_0^2}$. Close enough to $T_0$ from above, this exceeds both linear lower bounds, so $T_c=T_0$.
+
+If $T_{0,1}<T_{0,2}=b$, route 1 already gives a positive reading at $b$. Waiting at $B$ then gives $V_1(T)\ge V_1(b)+n(B)(T-b)>\ell_2(T)$ because $n(B)\ge m_2$. Thus for $T>b$ only $D(T)=V_2(T)-\ell_1(T)>0$ needs checking. As $T\downarrow b$, $D(T)\to-m_1(b-T_{0,1})<0$. If the matching ray is nonempty, continuity gives $D(T_c)=0$ with $T_c>b$. This root is unique. Two zeros of a concave function would force all subsequent secant slopes from the second zero to be nonpositive, contradicting $D>0$ on the ray.
 
 The route profiles alone decide whether the ray exists. For both ordered pairs $(i,j)=(1,2),(2,1)$ we have $M_i\ge n(B)\ge m_j$. Waiting an extra $h$ at a maximum on route $i$ gives $V_i(T+h)\ge V_i(T)+M_i h$. Thus $M_i>m_j$ ensures $V_i(T)>\ell_j(T)$ for all sufficiently large $T$. If $M_i=m_j=a$, this last strict inequality eventually holds exactly when
 
@@ -212,6 +227,35 @@ $$
 Indeed, $aT-V_i(T)$ is nonincreasing and bounded below by $H_i(a)$. Take $E\downarrow a$ along the optimizing schedules on route $i$. At $T_E$ the difference is $H_i(E)-(E-a)T_E\le H_i(E)\to H_i(a)$, so its infimum is exactly $H_i(a)$. Equality in the criterion thus rules out a common reading. If both ordered pairs pass, their strict inequalities hold at the same sufficiently large durations.
 
 For an empty example, take the equal-length mirror arcs above in the smooth static field $n=1-2\chi/3$, with $0\le\chi\le1$. The closed middle segment of length $L/2$ on the first arc is disjoint from the second arc. Choose a smooth cutoff $\chi$ equal to $1$ on that segment with support disjoint from the second arc. Then $M_1=m_2=1$, but $H_1(1)\ge \frac{L}{2c}\sqrt{8}>L/c=T_{0,2}$. The geometric endpoint readings agree on the two arcs, yet their carried clocks cannot match at any feasible duration.
+
+### How far can a relative error in the stationary clock rate move the reunion threshold? {#ou-lapse-reunion-threshold-stability}
+
+`ARGUED` First multiply the common static lapse $n$ by a constant $k>0$. A schedule $s(t)$ of duration $kT$ becomes $s(kt)$ of duration $T$ in the new field. Its speed and instantaneous proper-time rate both gain a factor of $k$, so it accumulates the same proper time. Rescaling by $1/k$ recovers the original schedule. Thus $I_{kn}(T)=I_n(kT)$ on either route, including the empty sets at infeasible budgets. Light-travel times and every finite reunion threshold are divided by $k$ exactly.
+
+Now fix the routes and denote the light-travel times of the fast route $f$ and slow route $s$ by $a<b$. Replace $n$ with a single positive continuous lapse $\tilde n$ satisfying $pn\le\tilde n\le qn$ along both routes, where $p=1-\varepsilon$ and $q=1+\varepsilon$. If $0\le\varepsilon<(b-a)/(b+a)$, integrating $1/(c\tilde n)$ gives
+
+$$
+a/q\le\tilde a\le a/p<b/q\le\tilde b\le b/p .
+$$
+
+Both trips are feasible exactly when $T>\tilde b$. On that domain the preceding criterion says that independent schedules can give equal reunion readings exactly when $\tilde D(T)=\tilde V_s(T)-\tilde\ell_f(T)>0$. Their threshold $\tilde T_c$ is the infimum of the matching durations. When it is finite, the matching budgets are precisely those strictly above it.
+
+A schedule feasible in a smaller lapse remains feasible in a larger one, and its rate $\sqrt{N^2-(\dot s/c)^2}$ increases weakly at each time where the speed exists. Rescaling therefore bounds the slow route's maximum above by $V_s(qT)$ and, when $pT>b$, below by $V_s(pT)$. On the fast route, $pm_f\le\tilde m_f\le qm_f$ and $T>\tilde b$ implies $pT>a$. Thus $\tilde m_f(T-\tilde a)$ lies between $\ell_f(pT)$ and $\ell_f(qT)$. The unperturbed difference $D(t)=V_s(t)-m_f(t-a)$ now bounds the perturbed one on the indicated budgets.
+
+$$
+\begin{aligned}
+\tilde D(T)&\le D(qT)+2\varepsilon m_fT &&(T>\tilde b),\\
+\tilde D(T)&\ge D(pT)-2\varepsilon m_fT &&(T>b/p).
+\end{aligned}
+$$
+
+Suppose the original threshold $T_c>b$ is finite. Pick any $R>T_c$ and compute the secant slope $\kappa=D(R)/(R-T_c)>0$. Since $D$ is concave and $D(T_c)=0$, we have $D(t)\le\kappa(t-T_c)$ for $b<t\le T_c$ and $D(t)\ge\kappa(t-T_c)$ for $T_c\le t\le R$. Put $\eta=\varepsilon(1+2m_f/\kappa)$. If $\eta<1$ and $pT_c/(1-\eta)<R$, then
+
+$$
+\frac{T_c}{1+\eta}\le\tilde T_c\le\frac{T_c}{1-\eta}.
+$$
+
+At any jointly feasible budget below the left endpoint, $b<qT\le T_c$, so the difference is at most $\kappa[(1+\eta)T-T_c]<0$. Just above the right endpoint, $T_c<pT<R$, so the difference is at least $\kappa[(1-\eta)T-T_c]>0$. This also proves existence of a match after perturbation. For fixed profiles and $R$, both endpoints tend to $T_c$ as $\varepsilon\to0$, even when $M_s=m_f$. If $M_s>m_f$, waiting at a maximum on the slow route gives $D(t+h)-D(t)\ge(M_s-m_f)h$ for $t>b$ and $h>0$. One can then take $\kappa=M_s-m_f$ with no restriction involving $R$. The error bound depends on the separation of the light-travel times and the slope at which the original curves cross.
 
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
