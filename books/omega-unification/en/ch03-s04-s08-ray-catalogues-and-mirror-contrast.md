@@ -745,6 +745,20 @@ $$
 
 Every window with $\epsilon<\epsilon_*$ thus admits at most one nonreal axis family. At first contact take $n=(3i+j+k)/\sqrt{11}$. The native references $i$ and $(1+i+j+k)/2$ each have perpendicular residual $\sqrt{2/11}$. If the detector measures the plane projector and uses squared norms for probabilities, both references have probability $2/11$ outside the window. The tolerance is an amplitude and must be squared for this probability comparison.
 
+<a id="mirror-tetra-repeated-binary-readout"></a>
+
+**If one passage gives only a small discrimination advantage, how many are needed for a mean error below one percent?** `MODEL` In the [tetrahedral record experiment](#mirror-native-tetra-record-phase-threshold) put $p_*=\sqrt3/2$, $p>p_*$, $q=(1+p)/2$ and $q_*=(1+p_*)/2$. The target implements its channel independently on each use. The alternative applies a scalar phase mask to the four paths on each use, allowing classical correlations across uses. The alternatives have equal priors. Use the preceding phase and projector conventions. Each round sends a fresh equal-amplitude probe and records a binary click at $P=G/2$.
+
+`ARGUED` Both $G$ and $2I-G$ are positive semidefinite with unit diagonal, so each defines a channel by entrywise multiplication of the path density matrix. Since $G^2=2G$, their equal-amplitude outputs $G/4$ and $(2I-G)/4$ have orthogonal supports. For every $p$ the target matrix is exactly $C(p)=qG+(1-q)(2I-G)$. A bit equal to one with probability $q$ can thus select the channel component in a round, and the port projection reads that bit exactly.
+
+Write $B_{n,x}(k)=\binom nk x^k(1-x)^{n-k}$. After $n$ rounds with $k$ clicks, choose the target if $B_{n,q}(k)>B_{n,q_*}(k)$ and resolve ties arbitrarily. The rule chooses the target at the upper end of the click count. Every scalar mask gives click probability at most $q_*$ on every round. Even with correlated masks, the next fresh probe has click probability at most $q_*$ conditional on the previous outcomes. Generating each click and a coin of bias $q_*$ from the same fresh uniform random number keeps the total clicks below or equal to the coin count. An alternative repeating the boundary channel $C(p_*)$ independently attains the binomial law $B_{n,q_*}$. Thus the rule's worst-case mean error with equal priors is
+
+$$
+e_n=\frac12\sum_{k=0}^{n}\min\{B_{n,q}(k),B_{n,q_*}(k)\}.
+$$
+
+Even adaptive operations and auxiliary systems cannot reduce this worst-case error. Against the boundary channel, conditioning on the full bit string leaves exactly the same sequence of component channels under either hypothesis. Anyone given the string could simulate the strategy. The displayed error is optimal even with the entire string. At $p=1$ the target always clicks, giving $e_n=q_*^n/2$. The errors at $56$ and $57$ rounds are about $0.0102961$ and $0.0096064$, so the first count below one percent is $57$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
