@@ -1060,6 +1060,16 @@ P_m(J=-1\mid\text{成功})=\frac{4\,16^{-m}}{1+4\,16^{-m}}.
 $$
 奇分量读数从一拍的 $1/5$ 降到两拍的 $1/65$。初态若改为 $(|+1\rangle+|-1\rangle)/\sqrt2$，程序全程在偶子空间，复现原有十二标签程序。一开始保留哪种符号信息，因而足以改变可观测的拍数差异。
 
+<a id="mirror-hexagram-one-two-rh-swap-prime"></a>
+
+**在[一拍与两拍程序射线重合](#mirror-hexagram-one-two-same-program-ray)的设置上，若零点钟给负号引入相位差，怎样读出偏离？** `MODEL` 两个各自从单位标签出发的程序，一边走一拍，另一边走两拍。每拍对商群增量零施加 $-e^{i\delta}$，另两个增量取正号。两边的控制寄存器独立制备，整对试次共享同一个 $\delta$。所有控制擦除都成功后，测两程序的交换算子。记 $Q$ 为每对尝试中同时擦除成功并读到反对称结果的概率。
+
+`ARGUED` 三个傅里叶系数依次为 $x=(1-e^{i\delta})/2$ 和重复两次的 $y=-(1+2e^{i\delta})/4$。令 $a=|x|^2=\sin^2(\delta/2)$、$b=|y|^2=(9-8a)/16$。每个陪集的四个标签等振幅，将逆傅里叶变换及这四个标签的归一化计入后，一拍和两拍的成功率为 $(a+2b)/12$ 与 $(a^2+2b^2)/12$。两路未归一化态的格拉姆行列式等于 $2ab|x-y|^2/12^2$。反对称投影取其一半；由 $x-y=3/4$ 得
+$$
+Q(\delta)=\frac{ab}{256}=\frac{3-\cos\delta-2\cos(2\delta)}{8192}.
+$$
+精确负号对应 $\delta=0$，此时成功程序给出零反对称事件。按书中[经典 RH 零点钟与显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的归一泊松权抽取一个带符号纵坐标 $\gamma$，令 $\delta=g\gamma$。全部试次的平均读数为 $[3-F_\eta(g)-2F_\eta(2g)]/8192$。首个正素数折点在 $g=(\log2)/2$，只有倍频项在此遇到素数二；读数右导数减左导数为 $-\eta\log2/(2048Z\sqrt2)$。这一折点属于全谱曲线；有限张零点表给出光滑的余弦和。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
