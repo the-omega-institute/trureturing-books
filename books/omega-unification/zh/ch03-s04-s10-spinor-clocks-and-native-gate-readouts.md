@@ -552,7 +552,7 @@ $$
 \approx 1.053459923\times10^{-46}
 $$
 
-就能区分两路。在这个实际零点窗上，尖截断陆道估计可用来构造使两种误差区间在 $\epsilon_*$ 处接触的耦合。若霍普夫端点就是单位状态，记忆线固定为 $\operatorname{span}(e_1)$，且只有这两条备选路线，直路与折路的记忆和正交补份额分别为 $(1,0)$ 与 $(0,1)$。[快门推导、尖锐误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307172792)
+就能区分两路。在这个实际零点窗上，尖截断陆道估计可用来构造使两种误差区间在 $\epsilon_*$ 处接触的耦合。若霍普夫端点就是单位状态，记忆线固定为 $\operatorname{span}(e_1)$，且只有这两条备选路线，直路与折路的记忆和正交补份额分别为 $(1,0)$ 与 $(0,1)$。[快门推导、尖锐误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307172792) 另取等距角网格上的均匀随机角位，每次将角位与高度一起保留或一起重抽。各频率使用同一正留存率时，先在零频标定，再组合目标频率处三个仪器偏置的总体奇偶期望，就能恢复素数相位的复均值。 [从点击奇偶读出素数相位](appendix-a-native-gate-calibration-and-clocks.md#ou-app-retained-click-prime-phase)
 
 <a id="spinor-ou-labeled-gate-spinor-readout"></a>[带标签卦门的旋子读出](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
 
@@ -564,7 +564,7 @@ $$
 
 ## D.7.2 哪些原生输入或有理输入能识别随机双侧门？ {#spinor-ou-bilateral-gate-shared-inputs}
 
-`ARGUED` 为检验 §38.18 的双侧作用，改为随机选择同一个门 $g:z\mapsto Lz\bar R$ 并在两个已知输入上复用。记 $H$ 为 $24$ 个 Hurwitz 单位，$\mathcal G=(H\times H)/\{\pm(1,1)\}$ 有 $288$ 个不同的作用。观察量为有符号端点；只确定作用时同时翻转 $L,R$ 给出同一个元素。每个实验记录选取输入对 $(1,a)$，其中 $a=i,j,k$ 之一，在不同记录间重新抽取门。令 $C_a:z\mapsto az\bar a$。固定 $1$ 的作用必为共轭，再固定 $a$ 要求共轭因子属于 $\{\pm1,\pm a\}$。因此给定一对输出后只有两个可能的门。若 $p(g)$ 为门的点质量，观察到候选 $g$ 的这对输出的概率就是 $S_a(g)=p(g)+p(gC_a)$。
+`ARGUED` 从 $1$ 出发，可给原生双侧门重权以匹配 Haar 四次矩。任意原生地址律的完整六次张量平方缺陷至少为 $1/64$。两侧各加同一组四枚有理单位标签，一次制备即可消掉这个缺陷。[六次矩的锐界与有理配方](appendix-a-native-haar-moment-denominators.md#ou-native-projective-sixth-moment)。若要辨认 §38.18 的双侧作用本身，随机选择同一个门 $g:z\mapsto Lz\bar R$ 并在两个已知输入上复用。记 $H$ 为 $24$ 个 Hurwitz 单位，$\mathcal G=(H\times H)/\{\pm(1,1)\}$ 有 $288$ 个不同的作用。观察量为有符号端点；只确定作用时同时翻转 $L,R$ 给出同一个元素。每个实验记录选取输入对 $(1,a)$，其中 $a=i,j,k$ 之一，在不同记录间重新抽取门。令 $C_a:z\mapsto az\bar a$。固定 $1$ 的作用必为共轭，再固定 $a$ 要求共轭因子属于 $\{\pm1,\pm a\}$。因此给定一对输出后只有两个可能的门。若 $p(g)$ 为门的点质量，观察到候选 $g$ 的这对输出的概率就是 $S_a(g)=p(g)+p(gC_a)$。
 
 三个共轭 $C_i,C_j,C_k$ 均为对合且 $C_jC_i=C_k$。从三个输入对的输出分布可逐门读出
 

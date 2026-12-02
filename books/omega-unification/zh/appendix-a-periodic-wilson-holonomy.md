@@ -220,6 +220,50 @@ $$
 
 为使色曲率趋于零，令 $t=\tan(\theta/2)$。在弱场交叉点处，所有纯色、混合通道的行列式以及共同交换矩阵方程的一个非零八阶子式都是 $t$ 的有理函数，其分母为常数乘以 $1+t^2$ 的幂。它们的乘积在 $t=4/3$ 时非零，故在实轴上至多有有限个零点。对于每个充分小的 $t>0$，色和乐仍不可约，且充分小的弱场圆周仍有奇绕数。色链趋于恒等，而沿不同轴的旋转仍不交换，因此色曲率可任意小而非零。圆周半径可随 $t$ 缩小。该交叉点附近的弱场小面偏差较大。若 $W$ 中每个空间小面偏差都严格小于 $1/15$，本附录末节给出静态域每个连通分支上的平行相位，允许色、弱和超荷场同时具有曲率。这一一般性相位构造能否推广到更大的空间小面偏差，仍是开放问题。[静态小方格域上的指标](#ou-bare-static-wilson-index)[各动量行列式与和乐交换矩阵空间的精确计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298781771)
 
+## Borel 型 Wilson 族的站点项与高阶 Chern 特征 {#ou-borel-wilson-site-characters}
+
+`ARGUED` **Borel 型 Wilson 族中的站点丛。** 设 $G=S(U(3)\times U(2))$，以 $E$ 表示其五维定义表示。取整代表示 $W=E\oplus(\Lambda^2E)^*$ 在有限周期四维格子 $\Gamma$ 上的质量 $-1$ Wilson 算子，记弱场域为 $X=\{S_W<1/5\}$，其中方格缺陷在 $W$ 中计量。在 $X$ 的任一分支上，站点群 $K=G^\Gamma$ 作用的 Borel 构造在有限 CW 参数空间 $Z$ 上给出一个 $K$ 主丛及各站点伴随丛之间的实际规范链。沿链传输将各站点物质丛与选定站点的物质丛 $W_0$ 识别。修正后的相对质量比较给出下列整数 $K$ 理论恒等式。[Borel 站点项与相对质量比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
+
+$$
+ [\mathcal P_W]=2|\Gamma|[W_0]-\pi_![\mathcal W]\quad\text{in }K^0(Z),
+$$
+
+其中 $\mathcal P_W$ 是正谱丛，$\mathcal W$ 是重构的时空物质丛，$\pi_!$ 是沿定向四环面的 Dirac 推前。每次插入的辅助块都形变为新增站点空间的两个正自旋副本。正质量端点贡献每个细站点的两个副本，紧参数相对质量类在整数 $K$ 理论中给出连续指标。减去插入的副本后恰好余下原始站点计数，在含挠参数空间上仍成立。
+
+`ARGUED` **有理 Chern 特征的恒等式检验。** 在 $T^4$ 上固定一个带光滑联络的光滑 $G$ 丛 $P_0$。对每个充分细的周期 $N^4$ 格子，令 $X_N(P_0)$ 为 $X$ 中包含该联络真实平行移动采样的分支。连通的站点群 $K$ 保持这一分支。以下检验针对 $X_N(P_0)$ 的 Borel 构造。[Borel 特征检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
+
+令 $C,V$ 分别为三秩色丛和二秩弱丛，$E=C\oplus V$。写 $u=c_1(C)=-c_1(V)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$，上同调次数依次为 $2,4,4,6$。取 $x_0,\ldots,x_3$ 为各坐标圆上取正的整系数 $H^1(T^4)$ 生成元，按乘积定向有 $\int_{T^4}x_0x_1x_2x_3=1$。令 $x_I$ 为指标集 $I\subseteq\{0,1,2,3\}$ 按升序的外积，$x_\varnothing=1$。对每个 $g\in\{u,b,c,d\}$，取与 $g$ 同次的站点生成元 $s_g$，并对每个满足 $0<|I|<\deg(g)$ 的 $I$ 取混合生成元 $y_{g,I}$，次数为 $\deg(g)-|I|$。令 $R$ 为这些生成元上的自由分次交换有理代数。它是二十三个偶次生成元（四个站点生成元与十九个混合生成元）上的多项式代数与二十八个奇次混合生成元上的外代数的张量积。系数写在左边，在分次张量积 $R\otimes\Lambda(x_0,\ldots,x_3)$ 中按 $x_I y_{g,J}=(-1)^{|I|\deg(y_{g,J})}y_{g,J}x_I$ 相乘。[普通族的分次系数计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302408394)
+
+设 $\lambda_1,\ldots,\lambda_5$ 为 $E$ 的形式 Chern 根，由 $\prod_i(1+\lambda_i t)=(1+ut+bt^2+dt^3)(1-ut+ct^2)$ 给出初等对称式。$W$ 的根为 $\lambda_i$ 与 $-(\lambda_i+\lambda_k)$（$i<k$）。令 $T_j=\operatorname{ch}_j(W)$ 为这些根的 $j$ 次幂和除以 $j!$ 后写成的 $u,b,c,d$ 的多项式。引入零次变量 $v$，置
+
+$$
+\begin{aligned}
+ \widehat g&=s_g+\sum_{0<|I|<\deg(g)}y_{g,I}x_I+g(P_0),\\
+ B_j(v)&=2v\,T_j(s)-[x_0x_1x_2x_3]T_{j+2}(\widehat g)\qquad(j\ge1).
+\end{aligned}
+$$
+
+这里 $g(P_0)$ 是纯空间类，因次数所限 $d(P_0)=0$。$T_j(s)$ 表示代入四个站点生成元，方括号表示在空间因子移至右侧后提取系数。对每个族，将 $s_g,y_{g,I}$ 代为重构丛特征类的站点和混合 Künneth 系数。平坦四环面的 $\widehat A$ 类为 $1$，故族指标公式给出 $B_j(N^4)$，即 $\mathcal P_W$ 的 $2j$ 次 Chern 特征分量 $\operatorname{ch}_j(\mathcal P_W)$。一个有理多项式恒等式对每个充分细的 $N$ 及 $X_N(P_0)$ 的 Borel 构造中的每个有限 CW 族都成立，当且仅当代入 $B_j(v)$ 后在 $R[v]$ 中为零。[站点类与族指标代入公式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
+
+色行列式的格面磁通识别空间 $u$。原始传输分块对角，因此立方胞的函数演算、极分解识别和标量行列式修正均保留色、弱两块，重构联络也保留 $G$ 结构。两块的 Wilson 正谱秩在分支上恒定。逐块应用单纤维质量比较，得到相应指标 $\int_{T^4}(u^2/2-b)$ 和 $\int_{T^4}(u^2/2-c)$。已知 $u$ 后，由参考采样的这两个指标确定空间类 $b,c$。[磁通识别](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302475645) · [保留分块的重构](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301986828)
+
+为证必要性，给每个生成元各取一个参数因子。奇次 $r$ 取 $S^r$ 的基本上同调类，偶次 $r$ 取 $\mathbb{CP}^L$ 上的 $h^{r/2}$，其中 $h=c_1(\mathcal O(1))$。四个站点因子分别取 $h,h^2,h^2,h^3$。取 $L$ 大于所检验的上同调次数界，使赋值在该范围内为单射。特征映射 $(u,b,c,d):BG\to K(\mathbb Z,2)\times K(\mathbb Z,4)^2\times K(\mathbb Z,6)$ 识别两个单连通有限型空间的有理上同调环，故为有理同伦等价。由行列式映射的截面及其单连通核可知，该映射在 $\pi_2$ 上为同构。相对 Postnikov 提升在 $\{z_0\}\times T^4$ 固定参考丛。相对整系数同调自由，每个相对上同调基类都含正次参数因子。在每一级，以有限常值系数群的指数预合成球面次数映射和射影坐标幂映射，即可消去障碍，把各生成元乘以正整数，保持次数界内的单射性。取延拓参考联络的光滑联络，在各站点标架丛的纤维积上采样，得到经过参考轨道的 Borel 族。格面缺陷一致为 $O(N^{-2})$，同一紧参数族适用于每个充分细的格子。由于 $v=N^4$ 取无穷多个值，该族能检出给定次数界内在 $R[v]$ 中非零的代入结果。[Borel 采样及体积变量](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
+
+普通 Wilson 族使用固定站点标架，故四个 $s_g$ 均为零。对 $j\ge1$，$F_j(m)=B_j(v)|_{s=0}$ 仅依赖混合系数与空间色行列式磁通 $m=u(P_0)$。纯空间的 $b(P_0),c(P_0)$ 只影响秩。[普通 Wilson 族的恒等式检验与特征类推导](https://github.com/the-omega-institute/trureturing-books/blob/e40e6e024806e912825ee24834757a279a1bb240/books/omega-unification/zh/appendix-a-periodic-wilson-holonomy.md#L366-L527)
+
+**固定格子上的 Borel 特征。** 在自由场处取常超荷圆 $t\mapsto\operatorname{diag}(t^2 I_3,t^{-3} I_2)$。它在 $W$ 上的电荷为 $2,-3,-4,1,6$，重数分别为 $3,2,3,6,1$。第 $j$ 阶 Borel Chern 特征在 $BU(1)$ 上的限制，等于上述电荷的 $j$ 次幂和乘以 $2|\Gamma|h^j/j!$，其中 $h=c_1(\mathcal O(1))$。正偶次幂和均为正，对奇数 $j\ge5$ 又有 $6^j>3\cdot4^j+2\cdot3^j$。因此在一个固定格子的自由轨道上，每个 $j\ge2$ 且 $j\ne3$ 的特征的任意正次幂都非零。一次和三次幂和均为零。[自由超荷轨道](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)
+
+`ARGUED` **三阶 Chern 特征的稳定子检验。** 取 $\xi=x_0x_1$、$\eta=x_2x_3$，于是 $\int_{T^4}\xi\eta=1$。取整系数第一 Chern 类为 $c_1(L_\xi)=\xi$、$c_1(L_\eta)=\eta$ 的复线丛，令 $C=L_\xi\oplus L_\xi^*\oplus1$、$V=L_\eta\oplus L_\eta^*$，取保行列式体积的直和酉联络。两个特殊酉丛各来自二维环面，因而平凡。在行列式为一的全局标架中将联络缩放至零。格距充分细时，整条紧路径都满足 $S_W<1/5$，故采样背景属于真空分支。[真空分支上的稳定子构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302674365)
+
+在对角站点标架中，采样背景由参数为 $t\in U(1)$ 的圆稳定，该圆在色块和弱块的权分别为 $r=(1,0,-1)$、$s=(1,-1)$。按此定向取 $BU(1)$ 上的整系数生成元 $h=c_1(\mathcal O(1))$。以 $a=(1,-1,0)$、$\beta=(1,-1)$ 表示空间磁通系数。六条交叉对偶线的权为 $-(r_i+s_j)$，其空间第一 Chern 类为 $-a_i\xi-\beta_j\eta$，Dirac 指标为 $a_i\beta_j$。其余线的指标为零。由于整代物质的三次权和为零，每条线的自由正谱秩 $2N^4$ 在三阶特征中的总贡献为零。将六条交叉线的正谱秩各减去相应指标，得到
+
+$$
+ \operatorname{ch}_3(\mathcal P_W)|_{BU(1)}
+ =\frac{h^3}{6}\sum_{i,j}a_i\beta_j(r_i+s_j)^3=h^3 .
+$$
+
+该有理特征在稳定子上的限制是本原整系数生成元 $h^3\in H^6(BU(1);\mathbb Z)$ 的有理像。由 $c_1(\mathcal P_W)=0$，整系数 $c_3(\mathcal P_W)$ 在此限制为 $2h^3$。因此在同一个固定且充分细的真空分支上，每个 $j\ge2$ 的 Borel Chern 特征的任意正次幂都非零。有限体积等变行列式截面的存在性由独立的整系数第一 Chern 类论证给出。对这里的有限体积行列式构造，如何在整个弱场真空分支上得到具有体积一致空间局域界的测度流，仍是开放问题。[第十五章第二问](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q2-interacting-chiral-lattice)
+
 ## 时间自旋扭角环面上的 Chern 数 {#ou-temporal-spin-twist-chern}
 
 在有限空间格上取质量 $-1$ 的 Wilson 参考核，以 $s$ 参数化一条连续可微的静态空间链闭路。时间规范链保持恒等，时间自旋边界条件取相位 $e^{i\phi}$。假设时间零模块 $B(s)$ 沿路处处可逆。空间协变平移 $T_j(s)$ 可以含任意不交换的色链或弱链，并可同时带有超荷场。记完整 Wilson 哈密顿量的正谱投影为 $P$，以 $ds\wedge d\phi$ 为定向，定义
@@ -242,6 +286,27 @@ $$
 时间格长为 $n$ 时，允许的动量是 $p_k=(\phi+2\pi k)/n$，其中 $0\le k<n$。在切开的自旋扭角区间上，Fourier 分解把正谱丛对应为这些动量拉回丛的直和。将切口粘合时，各动量标号循环置换。可在这个同构丛上用直和联络计算 Chern 数，$n$ 个动量区间正好沿正向覆盖动量圆一周，因此每个有限时间格长都给出 $c=\operatorname{wind}_s\det B(s)$。若路径的两端由一个固定的空间站点规范变换联系，并用此变换粘合空间参数的接缝，也得到参数环面。该变换在上下坐标空间上的作用相同，且与 $p$ 无关，因此两组投影标架以相同的常值换基粘合，边界绕数公式仍然成立。
 
 `ARGUED` 周期时间的输运符号因而为 $(-1)^c$。对前述满足小面界的 Cartan 扭相闭路，$c=4\sum_a n^a\cdot m^a$，即使符号为 $+1$，这个整数也可以非零。对于自旋一色表示例子中的逆时针弱场闭路，交叉点的 Jacobian 行列式为负，给出 $c=-1$。颠倒任一参数方向都会使这个整数变号。它是正谱丛在空间闭路参数与自旋扭角构成的环面上的 Chern 数。若要将其与时空规范场的拓扑荷等同，还需另行证明相应的指标比较公式。[时间 Wilson 符号、标架转移与定向核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299100219)
+
+## 连通规范子群与弱场闭路的符号 {#ou-connected-wilson-determinant}
+
+`ARGUED` 设 $H\subset S(U(3)\times U(2))$ 为紧连通子群，$\chi_1,\ldots,\chi_5$ 为它的极大环面在基本表示 $E$ 中的五个权。所有链和站点规范识别均取在这个固定子群中。考虑所有有限矩形四维格、各物质分量共用的所有实自旋边界符号，以及所有有隙的 $H$ 值 Wilson 链场族。完整一代的行列式曲率对每种选择均恒为零，当且仅当某个 $\chi_j$ 在整个极大环面上平凡。此时沿任意闭路的行列式和乐属于 $\{+1,-1\}$。这里采用质量 $-1$ 的正谱投影和相同的实自旋边界符号。
+
+若某个基本特征标平凡，由 $\prod_j\chi_j=1$，单生成元计算中按互逆特征标及互补下标对进行的配对同样适用于整个极大环面的特征标。因此 $W=E\oplus(\Lambda^2E)^*$ 的特征标在极大环面上为实数，进而在 $H$ 上也为实数，故存在一个固定反酉算子与物质表示交织。将它与自旋反酉算子结合，就得到一个与 $P$、$P$ 的导数和站点群作用都交换的反酉算子。由此对称性，$\operatorname{Tr}(P[\partial_1P,\partial_2P])$ 为实数，而取伴随又表明它是纯虚数，因此该迹为零。同一对称性保证接缝识别后的 Kato 输运的单位行列式相位为实数。反过来，若五个基本特征标都不平凡，在极大环面的李代数中取方向 $X$ 避开五个微分核，置 $x_j=d\chi_j(X)/i$。`CERT` 沿此方向应用单生成元的双格面计算，在周期 $2^4$ 格上得到实迹曲率的三次系数 $(-62131/201600)\,60\prod_j x_j\ne0$。故在任意接近自由场处存在非零曲率。[单生成元的权配对和曲率计算](https://github.com/the-omega-institute/trureturing-books/blob/2756d50eb1988d5b3b8a02e161d469404e3381cc/books/omega-unification/zh/appendix-a-periodic-wilson-holonomy.md#L235-L242) · [连通子群判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300192745) · [单位电荷曲率的精确系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300052692)
+
+`ARGUED` **对一般有隙场，哪些子群仍需求全局符号？** 若 $H$ 在 $E$ 中固定一个非零向量，写成 $E=\mathbf1\oplus F$，便有 $W=\mathbf1\oplus F\oplus F^*\oplus(\Lambda^2 F)^*$ 且 $\det F=1$。共轭交换 $F,F^*$，Hodge 对合给中间外幂以实结构。因此在每个有隙场上，辛正谱体积元的符号都是 $+1$。若 $E$ 有极大环面零权但没有 $H$ 固定向量，则该权必在不可约的三维色分量内。事实上，具有零权的一维分量必平凡。含零权的不可约分量上的连通中心特征标平凡，而二维半单不可约酉像只有 $SU(2)$ 的双重态。对三维半单不可约酉像，维数三排除了两个非平凡单因子表示的张量积。维数至多八的紧单李代数只有 $\mathfrak{su}(2)$ 与 $\mathfrak{su}(3)$，而 $\mathfrak{su}(3)$ 的基本表示及其对偶都没有零权。剩下的色群像是自旋一表示中的 $SO(3)$，行列式条件使弱群像位于 $SU(2)$ 中。若弱群像为圆群，所有物质分量又都有实结构。若到两个因子的投影都满，则从两个单李代数的核理想可得全直积或对角图子群。在对角图情形，自旋一与自旋 $1/2$ 的张量积分解为自旋 $3/2$ 和自旋 $1/2$，故 $W$ 所含的赝实分量为一份自旋 $3/2$ 与两份双重态，后两份合在一起具有实结构。
+
+`ARGUED` **四维小方格域的细分。** 此处假设 $W|_H$ 自共轭，并固定其物质反酉算子，各物质分量共用实自旋边界符号。 在完整表示的平移中，以 $e_{ij}$ 表示第 $ij$ 面方向上所有站点的最大缺陷，记 $S=\sum_{i<j}e_{ij}$。对整条闭路假设 $\sup_s S(s)<1/5$，其中包括全部六种时空面方向。逐面严格小于 $1/30$ 是充分条件。Wilson 平方估计给出 $H^2\ge(1-5S)I$。在轴向格点加倍时，新平移有如下实分解
+
+$$
+ \begin{pmatrix}0&I\\T_i&0\end{pmatrix}
+ =\operatorname{diag}(-I,T_i)\begin{pmatrix}0&-I\\I&0\end{pmatrix}.
+$$
+
+末因子可在 $SO(2)$ 中转到恒等矩阵，同时保持与重复的横向平移交换。多出的 $T_i=-I$ 格层有 Wilson 矩阵 $\gamma_5(I+\sum_{j\ne i}(I-\Re T_j+\gamma_j(T_j-T_j^*)/2))$。将求和项收缩至零，括号内矩阵的 Hermitian 部分始终至少为 $I$，由此将重质量块连到固定的 $\gamma_5$。该块的行列式符号为一，包括带站点接缝的闭路。所有比较路径均与自旋和物质的反酉算子交换，故实符号保持。
+
+对复制后的网格，使用静态细分中的横向主对数插值。置 $r_i=\sum_{j\ne i}e_{ij}$，三种轴向面的缺陷上界合计至少减少 $0.99t r_i$，每对横向面的上界至多增加 $1.021t(e_{ij}+e_{ik})^2$。三个平方相加至多为 $2r_i^2$，故 $S'\le S-0.58t r_i$。依次对预先固定的四根轴取 $t=1/2$。当某张原始格面涉及的第一根轴开始被分割时，原面仍保留在此前的横向旧格层上。因此四个相继的 $r_i$ 之和至少为原来的 $S$，逐点得到 $S_{\rm new}\le0.71S$。对待处理的 $SO(3)\times SU(2)$ 约化，主对数保持色的实结构和弱的四元数结构，各因子的角度绝对值均小于 $2\arcsin(1/10)$，故张量积中的角度和仍在主值区间。对角图子群的伴随角为双重态角的两倍，也在该区间内。在这两种约化中，插值给出取值于物理子群的链；对一般 $H$，这里比较的是表示中的酉平移算子。[四轴细分、子群分类与重质量块](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300243160)
+
+`ARGUED` 在 $S<1/5$ 的每个连通分支上，第七章的定向结论给出正谱行列式线的规范等变 Kato 平行单位截面，前提是上述表示限制自共轭并共用实自旋接缝。该分支内的每条闭路，包括经站点规范变换闭合的闭路，符号均为 $+1$。该章的四轴估计给出更强的因子 $1773/2500$。前文构造的粗格 $SO(3)\times SU(2)$ 直积闭路已经给出符号 $-1$，弱场圆周缩小时，最大弱场格面缺陷趋于 $15/16$。对小面界以外的其他直积或对角图闭路，要由连续体 Witten 不变量确定符号，还需实参数族的定向比较。[自旋一色表示的奇符号闭路](#ou-spin-one-colour-obstruction) · [第七章有限体积 Wilson 相位](ch07-s02-lattice-weyl-and-taste-matching.md) · [有限格 Wilson 定向定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300728063)
 
 ## 光滑时空丛经空间采样所得的绕数 {#ou-smooth-spacetime-winding}
 
@@ -289,6 +354,48 @@ $$
 `ARGUED` 为检验 Ward 响应，假设在包含检验点的完整阿贝尔链角空间的一个开坐标图上，有光滑实流一形式 $\ell=\sum_e j_e\,d\alpha_e$，在整个图上满足同一曲率恒等式，并在局部站点规范变换下不变。一个站点的规范切向会改变所有与该站点相接的链，因而伸出双链平面。以 $\Pi_x$ 表示站点投影，令 $D_x=\sum M_q q\,\operatorname{Tr}(\Pi_x P_q)$。在站点 $x$ 作规范角变化时，投影的变化是 $[iq\Pi_x,P_q]$，物理变化 $\partial_\xi P_q$ 在 $P_q$ 的分次中则是非对角的。分块相乘给出 $i^{-1}\operatorname{Tr}(P_q[\partial_\xi P_q,[iq\Pi_x,P_q]])=q\operatorname{Tr}(\Pi_x\partial_\xi P_q)$。规范切向在链角坐标中为常向量，且测度流规范不变，故将旋度沿该规范方向求值，即得 $\partial_\xi(\sum_{\mathrm{out}\,x}j_e-\sum_{\mathrm{in}\,x}j_e)=\partial_\xi D_x$。完整群的测度流在其阿贝尔限制满足上述坐标图及规范不变性条件时，也受下述 Ward 界约束。站点 $0111,1111$ 与链 $a$ 的距离都为三，其单位超荷密度响应的精确三阶系数（`CERT`）分别为 $+930109/25804800$ 及其相反数，只需对前面算得的 $\partial_\xi P$ 在这两处取站点迹。二者在零至二阶均为零。完整一代的相应三阶系数依次为 $-2790327/17920$ 及其相反数。由单位超荷投影导数的范数至多为 $96$，同一 Cauchy 圆盘上有 $|\partial_\xi D_x|\le120\cdot4\cdot96=46080$。由此所得的认证区间（`CERT`）表明，在 $t=10^{-16}$ 处，第一个有向响应除以 $t^3$ 后介于 $-155.712$ 和 $-155.709$ 之间，第二个落在关于零对称的区间内。第七章的射线积分也用到了这些站点迹的响应。[远处的规范 Ward 响应](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300648471) · [第七章射线定相讨论](ch07-s02-lattice-weyl-and-taste-matching.md)
 
 `ARGUED` 若 $X,Y,Z$ 为彼此交换的无迹 Cartan 方向，以 $X$ 给定背景，以 $Y,Z$ 给定两条链上的变化。设三者的基本实权分别为 $x_j,y_j,z_j$。单位超荷三阶系数所乘的群因子是 $\sum_{\lambda\in W}\lambda(X)^3\lambda(Y)\lambda(Z)=3\sum_{j\ne k}y_jz_k\prod_{\ell\ne j,k}x_\ell$。这是将 $\sum_\lambda\lambda(X)^5=60\prod_jx_j$ 沿 $Y,Z$ 求混合导数并除以二十得到的。只要这个因子非零，就有同样的严格依赖半径障碍。[双链精确系数与支撑范围下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300585756)
+
+### 链间距离与一致衰减指数 {#ou-wilson-current-strict-range}
+
+`ARGUED` **每个规范不变的测度流都必须具有远距离导数。** 取质量为 $-1$ 的正谱 Wilson 投影，自旋在三个空间方向和时间方向均满足周期边界条件。在 $L\ge4$ 的周期 $N^3\times L$ 格子上，若光滑流在各站点独立规范变换下不变，且其曲率为所需的整代 Wilson 行列式曲率，则在真空分支的某处，存在端点距离至少为 $\lfloor L/2\rfloor-1$ 的非零链导数。六平面格面缺陷之和可任意小。特别地，在四维立方格 $N=L$ 上不存在与体积无关的严格依赖半径。有限体积的非零下界容许指数衰减。
+
+`OPEN` 整个弱场真空分支上是否存在一致指数局域的流仍是开放问题。
+
+取常空间弱链 $V_j=\exp(i\alpha_j\sigma_j)$，空间色链平凡，常时间链为 $z(\phi/L)$，其中 $z(\theta)=\operatorname{diag}(e^{2i\theta}I_3,e^{-3i\theta}I_2)$。只有空间对易子格面具有缺陷，这些格面缺陷在空间角趋于零时趋于零。对空间变分 $\partial_{\alpha_1},\partial_{\alpha_2}$，记一个弱双重态在空间动量 $k$、时间动量 $p$ 处的曲率为 $f_k(p)$。弱单态贡献为零。三个电荷 $+1$ 和一个电荷 $-3$ 的双重态给出总曲率
+
+$$
+ F(\alpha,\phi)=\sum_{k}\sum_{l=0}^{L-1}
+ \left[3f_k((2\pi l+\phi)/L)+f_k((2\pi l-3\phi)/L)\right].
+$$
+
+对 $T_j=e^{ik_j}V_j$，记 $A_k=\sum(1-\Re T_j)$、$C_k=A_k+i\sum\sigma_j^{\rm spin}\Im T_j$。时间矩阵平方的两个对角块是 $I+C_k^*C_k-2x A_k$ 与 $I+C_k C_k^*-2x A_k$，其中 $x=\cos p$。在 $k=0$，三个自旋与弱 Pauli 矩阵的张量积相互对易，同时本征值为 $\delta_j=\pm1$，满足 $\delta_1\delta_2\delta_3=-1$。取 $A=\sum(1-\cos\alpha_j)$、$S_\delta=\sum\delta_j\sin\alpha_j$，对应二能级曲率为
+
+$$
+ \frac{\sin p\,(\sin\alpha_1\,\delta_2\cos\alpha_2-\sin\alpha_2\,\delta_1\cos\alpha_1)}
+ {2(1+A^2+S_\delta^2-2A\cos p)^{3/2}} .
+$$
+
+令 $\alpha=(t,2t,4t)$，当 $t$ 从正侧趋零时，四个比值 $S_\delta^2/t^2$ 趋于 $1,9,25,49$。最大的根 $x_*=(1+A^2+S_\delta^2)/(2A)$ 对应三个负号，分子因子 $\sin(\alpha_2-\alpha_1)\ne0$。四个根均趋于正无穷。对每个非零空间动量，$A_k$ 在 $t=0$ 已正定，故固定 $N$ 时取 $t$ 充分小，两个矩阵束的根均有界。令 $x_*$ 超过这些根。在 $\phi_*=iL\operatorname{arcosh}x_*$ 处，$k=l=0$ 的三个电荷 $+1$ 副本有相同的 $3/2$ 阶奇性，其他项在此点附近均可解析延拓。事实上，使 $\phi$ 的实部为小正数，在其虚部为正时两个矩阵束的虚部定号，从而确定逆平方根的延拓。在终点，其他块的自变量取非实值、负实值或已越过正根；$l=0$ 的电荷 $-3$ 块取值 $\cosh(3\operatorname{arcosh}x_*)>x_*$。在非零谱附近选取局部分支即保持解析性。故曲率确实随实的时间环绕相位变化。
+
+将流作用到空间角度上，得到各空间链在固定 Pauli 方向的流系数之和。外微分给出 $F$，故在所选角度附近，至少一条空间链的系数对 $\phi$ 有非零导数。对这条链作随时间变化的中心站点规范变换，把环绕相位移至时间圆周对侧的接缝。它保持各空间链及所测生成元不变。由规范不变性，流系数在接缝规范下相同，而此时只有接缝上的时间链随 $\phi$ 变化。从该空间链所在的零号时间片计数。取 $s=\lfloor(L-1)/2\rfloor$，接缝两端位于第 $s$ 与 $s+1$ 片，到零号片的时间距离分别为 $s$ 和 $\min(s+1,L-s-1)$，故端点距离至少为 $s$。链式法则要求接缝上至少一条时间链的导数非零，从而得到奇、偶周长均适用的上述下界。[完整 Wilson 块计算与半周长下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303009608)
+
+`ARGUED` 对于 $N,L$ 可独立取充分大值的周期长方格，若在整个弱场真空分支上有体积一致界 $|D_fj_e|\le C e^{-\mu d(e,f)}$，其中 $d$ 是未缩放的端点图距离，则必须有 $\mu\le\log4$。固定较大奇数 $N$，取 $\alpha=(\pi+t,2t,4t)$，它趋向平坦的弱中心空间环绕。于 $t=0$ 置 $a_1=1+\cos k_1$、$a_{2,3}=1-\cos k_{2,3}$，自由平方矩阵束的根为
+
+$$
+ x_k=1+\frac{1+2\sum_{i<j}a_i a_j}{2\sum_i a_i}\ge5/4 .
+$$
+
+在 $[0,2]^3$ 的八个顶点检验多重仿射式 $2+4\sum_{i<j}a_i a_j-\sum_i a_i$ 即得此界。仅一个分量为二、其余为零的三个顶点取等号；$N$ 为奇数时只有 $k=0$ 实现其中一个。对充分小的正 $t$，四个零动量 Bell 根分离，对应的曲率分子均非零，其他根在所固定的 $N$ 处都比它们大。单个双重态的函数 $f_N(p)=\sum_k f_k(p)$ 在 $p=i b(t)$ 有奇点，其中 $b(t)$ 是最小 Bell 根的反双曲余弦，且 $b(t)\to\log2$。对其时间 Fourier 系数 $c_m$，由实性与解析延拓得到 $\limsup_{m\to\infty}|c_m|^{1/m}\ge e^{-b(t)}$。
+
+记流在 $\partial_{\alpha_j}$ 上取值的第一环绕角谐波为 $\widehat J_j$。把环绕相位移至对侧接缝得到 $|\widehat J_j|\le C_NL e^{-\mu L/2}$。曲率的第一谐波恰为 $3L c_L$，因为电荷 $-3$ 项的谐波数均被三整除。为控制旋度中的角度导数，在两个角度变量上用尺度 $\delta$ 的紧支测试函数取平均，使其积分为一且从一次至 $r-1$ 次的矩均为零。固定 $N$ 后，由有隙围道投影公式，曲率除以 $L$ 后任意固定阶的角度导数关于 $L$ 一致有界。用 Taylor 定理并对流作一次分部积分得到
+
+$$
+ |c_L|\le C_{N,r}\bigl(\delta^r+\delta^{-1}e^{-\mu L/2}\bigr).
+$$
+
+取 $\delta=e^{-\mu L/(2(r+1))}$，得到 $\mu r/(2(r+1))\le b(t)$。再令 $r\to\infty$、$t\downarrow0$，便有 $\mu\le2\log2$。此数值上界使用固定奇数 $N$ 而改变 $L$ 的体积族。[周期长方格的必要衰减指数界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7303090815)
+
+这些障碍同样适用于流值有界的普通全局光滑参考截面，起初可不要求站点等变。独立站点平均仅在原链处共轭各链变分，整数单链修正的流系数与场无关，因而保持严格依赖半径及给定的指数导数界。若有更小半径或更快一致衰减指数的普通参考，它就会在真空分支上给出具有相同性质的等变流。[独立站点平均](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302778374)
 
 ## 静态小方格域上的指标 {#ou-bare-static-wilson-index}
 
@@ -362,3 +469,228 @@ $$
 选取 $\mathcal E$ 的单位行列式平凡化。投影联络可以有迹，而物质表示延拓到 $U(5)$，故仍可与保行列式的 Cartan 参考联络作仿射插值。紧参数空间上的空间曲率有界。在足够细的网格上，光滑丛比较按前述定向给出 $\nu_E=Q(\mathcal E)$、$\nu_W=4Q(\mathcal E)$。两次细分比较都保持原格的两个整数。前述曲率支撑在单胞内部的粗格算例说明了为何这里需要控制所选延拓的曲率。[光滑丛比较](#ou-smooth-spacetime-winding)
 
 图标架中的行列式联络为 $i\,d\arg\det B_W/2$。行列式相位沿每条闭路的绕数均为四的倍数，所以在每个连通分支上都可取连续平方根。将图标架的体积元除以这个单位平方根，就得到平行相位，每个分支尚可乘一个常相位。沿站点规范轨道，行列式恒定，且 $\det W(g)=1$ 保证连通的站点规范群保持参考体积元，故所得相位规范等变，也适用于由站点变换闭合的路径。其余时间动量成对给出互补行列式体积元，若出现时间动量 $\pi$，相应块的主对数给出平行相位。这里的 $s$ 标记静态构型。将[体积一致的局域性界](ch07-s02-lattice-weyl-and-taste-matching.md#ou-plaquette-frame-local-current)推广到自由轨道的一个全维邻域或整个容许小方格域，仍是开放问题。[有限格链构造与估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7299681255)
+
+## Wilson 行列式的磁通扇区 {#ou-wilson-torus-flux-sectors}
+
+`ARGUED` **哪些环面磁通扇区具有有限体积相位？** 取质量 $-1$ 的 Wilson 算子的正谱投影，各权共用一个固定的标量边界特征标。对定义表示 $E$ 与格面 $P_{ij}(x)$，记 $S_*=\sum_{i<j}\max_x\|I-E(P_{ij}(x))\|_{\rm op}$。在有限矩形周期四维格上取 $T=U(1)^r$，整数物质权为 $\lambda$，重数为 $M_\lambda$。令 $L=\max(\{1\}\cup\{\|\lambda\|_1:M_\lambda>0\})$，并要求各定义圆特征标直和中的缺陷满足 $S_*<1/(5L)$。定义
+
+$$
+ B_1=\sum_\lambda M_\lambda\lambda,\qquad
+ T_3(A,B,C)=\sum_\lambda M_\lambda\lambda(A)\lambda(B)\lambda(C).
+$$
+
+在六个磁通向量为 $m_{ij}\in\mathbb Z^r$ 的非空扇区上，存在光滑、对站点规范群等变的行列式单位截面，当且仅当 $B_1=0$ 且对所有 $i<j$ 和所有 $A,B\in\mathbb R^r$ 均有 $T_3(m_{ij},A,B)=0$。由后两个变量的双线性，只需在整数余特征基上检验。特别地，零磁通扇区只要求一次荷和消失。例如电荷 $(1,1,-2)$ 在整个零磁通扇区上存在光滑有限体积相位，而在每个容许的非零磁通扇区上有非零第一 Chern 类。
+
+为将扇区约化到绕行角，记定义表示中的主值格面角为 $F$，其平移平均为 $\bar F$。每个立方胞六个面角的带号和的绝对值均小于 $2\pi$，因此 Bianchi 恒等式提升为实数上的 $dF=0$。差 $F-\bar F$ 的所有周期为零。在 $d$ 的像上选择固定的线性右逆，解 $dA=F-\bar F$。逐链乘以 $\exp(-isA_e)$、$0\le s\le1$，将面角插值到 $\bar F$，各面方向原有的最大缺陷始终仍是上界。这给出到常曲率场的规范等变形变收缩。两个常曲率场相差一个平坦余循环。在生成树上固定标架就能消去保持基点的规范变换，留下四个周期特征标构成的环面 $\mathcal T=T^4$ 及剩余常规范群 $T$。
+
+对单权记 $B_\lambda=\sum_{i<j}\lambda(m_{ij})x_i x_j$、$M_\lambda^{\rm mix}=\sum_j\alpha_j(\lambda)x_j$，其中 $x_i$ 与 $\alpha_j(\lambda)$ 分别为空间与周期特征标的归一化一次类。将光滑常曲率参考线与普适平坦族张量。插入站点并移至最终位置时，新矩形格面的面积均是旧面面积的一个比例，故 $R$ 的缺陷和仍由 $L S_*$ 控制，任意细的真实采样都具有相同的约化质量类。在指标比较中沿空间积分三次 Chern 特征得绕行环面上的普通行列式类 $c_1=-\frac12\sum_\lambda M_\lambda\int_{T^4}B_\lambda(M_\lambda^{\rm mix})^2$。在两个不同绕行方向的余特征 $A,B$ 上，其系数除定向符号外为 $T_3(m_{ij},A,B)$，其中 $i,j$ 是互补的两个空间方向。绕行环面的上同调无挠，故这些检验检出整数类。
+
+由各磁通扇区的正谱秩，剩余常规范群在行列式上的特征标为 $2|\Gamma|B_1-\sum_\lambda M_\lambda\lambda\,\operatorname{Pf}(\lambda(m))$，其中 $\operatorname{Pf}(\lambda(m))=\frac12\int_{T^4}B_\lambda^2$ 采用给定的空间定向。绕行环面上的类消失时，将 Pfaffian 和作用于余特征会得到若干含两个磁通向量的带号三次配对，它们均为零。这时行列式特征标平凡当且仅当 $B_1=0$。绕行环面切片上的普通单位截面可通过保基点规范作用和上述等变同伦延拓。该构造给出固定体积上的相位存在性，测度流的衰减界仍需额外分析。[逐磁通判据与常曲率约化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301648337)
+
+`ARGUED` **真空分支上的表示判据。** 对 $G=S(U(3)\times U(2))$ 的有限维酉表示 $R$，存在一个充分小且依赖于表示的格面缺陷阈值，使所有有限矩形周期格的自由场分支都具有光滑、站点规范等变的 Wilson 行列式单位截面，当且仅当
+
+$$
+ \det R=1,\qquad
+ \operatorname{ch}_3(R)\in\mathbb Q\,u^3,\qquad u=c_1(C).
+$$
+
+这些条件在所有 $\det C$ 空间磁通为零的弱场扇区中也充分。特别地，纯中央三次迹可在此有限体积真空检验下保留。
+
+令 $\pi(g)=\det C(g)$。其群截面 $j(z)=(\operatorname{diag}(z,1,1),\operatorname{diag}(z^{-1},1))$ 把 $u$ 拉回为圆的生成元，并把 $b=c_2(C)$、$c=c_2(V)$ 和 $d=c_3(C)$ 拉回为零。表示 $R_{\rm ab}=(R\circ j)\circ\pi$ 由行列式线的各次幂组成。在上述条件下，$R-R_{\rm ab}$ 的第一及第三 Chern 特征均为零。在定义块 $E=C\oplus V$ 中，一个充分界为 $S_E<1/(5\max(1,L_R,3L_j))$，其中 $L_R$ 控制 $E,E^*$ 的张量长度，$L_j$ 控制 $R\circ j$ 各权的绝对值。因子三来自 $|\det C(g)-1|\le3\|E(g)-I\|_{\rm op}$。对这一虚表示仍可作同样的 $\operatorname{Sq}^2c_2$ 模二计算，并应用整数六维骨架论证。因此在所有充分弱的扇区上，两条 Wilson 行列式线之比具有等变单位截面。$R_{\rm ab}$ 的线从一次荷和为零的阿贝尔零磁通扇区拉回，由磁通环面判据可取等变截面。两者相乘即得所需截面。[磁通环面判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301648337) · [一般表示与整数六维骨架论证](ch07-s02-lattice-weyl-and-taste-matching.md#ou-wilson-general-matter-criterion)
+
+为证必要性，写 $\operatorname{ch}_3(R)=A d+B u b+C_0 u c+D u^3$。三个参数曲面可在空间丛平凡的条件下检测前三个系数。先在 $S^2\times T^4$ 上用度一压缩映射拉回 $S^6$ 的殆复切丛作为 $C$，并取 $V$ 平凡，得到积分 $2A$。余下两项取参数圆 $s,t$，用 $c_1(L)=v=ds\,dx_0$ 的 Poincaré 线 $L$，以及 $c_2(K)=k=dt\,dx_1dx_2dx_3$ 的四元数线 $K$。后者沿通向 $S^4$ 的度一压缩映射拉回。取 $C=L\oplus K$、$V=L^{-1}\oplus\mathbf1$ 时，$u=v$、$b=k$、$c=0$、$d=vk$，除定向符号外检测 $A+B$。取 $C=L^2\oplus\mathbf1^2$、$V=L^{-1}\otimes K$ 时，$u=2v$、$b=d=0$、$c=k$，检测 $2C_0$。各站点限制的行列式类都为零，在参数曲面上均为平凡 $G$ 丛。令压缩映射在基参数的空间切片上取常值，且令该处的竖直联络平坦、完整绕行的平行移动为恒等。此时在该参数取平行标架即可使链全为恒等。在每个紧参数族上，各空间格面的缺陷一致为 $O(N^{-2})$。由相对质量与族指标比较，这些积分在定向符号外就是普通第一 Chern 数。因此三个系数都须消失，而自由场稳定子又要求 $\det R=1$。[真空扇区判据与三个测试族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301769680) · [相对质量比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301706947)
+
+`ARGUED` **经过指定光滑背景的分支。** 固定任意光滑空间 $G$ 丛 $P_0$ 及其联络，令 $m=c_1(C_0)$。固定依赖于表示的充分小的格面缺陷阈值。对每个充分细的周期 $N^4$ 格上含该背景真实采样的分支，若 $m=0$ 则适用真空判据，若 $m\ne0$ 则三次项须全部消失。两种情形都要求 $\det R=1$。事实上，常中央圆在两个定义表示块上按 $(z^2 I_3,z^{-3} I_2)$ 作用。采样场中电荷 $q$ 的正谱秩为 $2N^4\dim R_q-\operatorname{ind}D^+_{R_q(P_0)}$。连续体指标固定，因此非零的中央线性迹在大 $N$ 时给出非零行列式权。
+
+三个非中央系数也都能经过这个指定背景来检验。在 $S^2\times T^4$ 上，取一个避开基参数切片的六维球，用 $TS^6$ 的 $SU(3)$ 粘接映射在此球内重粘色丛。由切除原理，只有六次特征积分改变，于是检出 $2A$。再将 $P_0$ 在 $S^1_{x_0}\times B^3_{123}$ 上平凡化。在色块或弱块中使用度一映射 $B^3/\partial B^3\to SU(2)$ 构成规范变换，取其参数为 $t$ 的映射环面。在 $S^1_t\times T^3_{123}$ 上，由相对 $S^4$ 粘接可知受影响的第二 Chern 类增添周期 $\pm1$，另一块没有 $t$ 分量。令 $p=c_1(L)=ds\,dx_0$，将色块与弱块分别同 $L^2,L^{-3}$ 张量，以加入独立参数 $s$。新的行列式类为 $m+6p$。当 $A=0$ 时，两个混合检验分别读出 $\pm6B,\pm6C_0$，与原有空间瞬子数无关。
+
+若 $m_{kl}\ne0$，对互补方向 $i,j$ 同时取两个中央平坦扭转，使 $p=ds\,dx_i+dt\,dx_j$。此时 $|\int(m+6p)^3|=216|m_{kl}|$，故在该扇区还要求纯三次系数 $D$ 消失。这些测试曲面在所有站点处的 $G$ 丛均平凡，取站点标架后得到普通光滑弱链。可在基参数切片上指定原竖直联络，使测试族确实经过原采样配置。行列式磁通非零时，充分性来自一般表示的全扇区判据；磁通为零时，使用上文经过行列式圆的分解。充分细的格距阈值允许依赖给定的空间数据。[经过任意光滑背景的测试族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301830071) · [一般表示的全扇区判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301420068)
+
+## 普通 Wilson 参数族的特征类 {#ou-ordinary-wilson-characteristics}
+
+固定站点指标比较计算原格上的约化类，下文的上界在原格上成立。达到上界的参数族取自固定光滑环面数据的充分细采样。[第 7.2 节的固定站点指标比较](ch07-s02-lattice-weyl-and-taste-matching.md#ou-ordinary-wilson-index)
+
+`ARGUED` **达到十阶的算例。** 空间积分前，最高次项与 $d^4$ 成正比，其中 $d=c_3(C)$。形式上令 $u=b=c=0$，则 $W=3+2(C\oplus C^*)$，色根满足 $z^3=d$。$\operatorname{ch}_{12}(W)$ 中 $d^4$ 的系数为 $12/12!$。
+
+取 $Z=(S^5)^4$，记 $a_j$ 为各球面的单位类，$x_j$ 为空间的一次生成元。在 $Z\times T^4$ 上可实现满足 $c_2=0$、$c_3=M\sum_j a_jx_j$ 的色丛，其中 $M$ 为某个正整数，且丛在两条基点切片上平凡。为构造它，先过渡到缩并积 $X=Z\wedge T^4$。映射 $(c_2,c_3):BSU(3)\to K(\mathbb Z,4)\times K(\mathbb Z,6)$ 是有理同伦等价。对纤维化 $SU(2)\to SU(3)\to S^5$ 作分类空间提升，得到两个有理同伦群。四元数 Hopf 丛加一条平凡复线可检测 $c_2$。赋予标准八元数概复结构 $J_x(v)=x\times v$ 的 $TS^6$ 可检测 $c_3$。按该概复结构诱导的定向，这个秩三复丛的最高 Chern 数等于欧拉数 $\chi(S^6)=2$。因此同伦纤维在所需有限范围内只有有限同伦群。
+
+从 $X$ 到目标空间、代表 $(0,\sum_j a_jx_j)$ 的映射出发。在相对 Postnikov 提升问题中，因 $X$ 单连通，各层障碍都取常有限群系数。若某层系数群的指数为 $e$，就在各个 $S^5$ 因子上预合成度 $e$ 映射，在 $T^4$ 上取恒等。该缩并积的整系数同调是自由的，且每个正次数上同调基类均含球面因子。因此这个自映射消去该系数下全部正次数上同调，从而消去本层障碍。经过有限层，得到所述正整数乘子 $M$ 与真正的色丛。取弱丛平凡，选择在参数基点所对应的空间切片上平坦的光滑联络。在相容的整体站点标架中对实际平行输运采样，在这个固定环面上所有充分细的规则周期 $N^4$ 网格都得到经过自由场的弱链族。在匹配的定向下，$\sum_j a_jx_j$ 中的四项给出
+
+$$
+ \int_Z\operatorname{ch}_{10}(\mathcal P_W)
+ =-\frac{12}{12!}\int_{Z\times T^4}c_3(C)^4
+ =-\frac{288M^4}{12!}\ne0 .
+$$
+
+构造给出乘子和充分细格距的存在性。[上界与有限级提升的实现](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301907570)
+
+`ARGUED` **任意高阶的整系数 Chern 类。** 对每个 $D\ge2$，在 $\mathbb{CP}^D$ 上都可构造同一个光滑的普通参数族，使整代质量 $-1$ Wilson 正谱丛满足 $c_1=0$，且对每个 $2\le j\le D$ 都有 $c_j=m_jh^j$，其中 $m_j$ 为正整数，$h=c_1(\mathcal O(1))$。该族位于周期真空分支，在给定 $D$ 后的每个充分细的 $N^4$ 格子上都成立。
+
+用整系数生成元 $x_0,x_1,x_2,x_3$ 定向空间环面，置 $\alpha=x_0x_1+x_2x_3$，则其平方的积分为二。存在秩三和秩二的特殊酉丛 $C,V$，在两个基点切片上取定平凡化，并对某个正整数 $M$ 满足
+
+$$
+\begin{gathered}
+c_2(C)=0, \\
+c_2(V)=M h\alpha, \\
+c_3(C)=-M^2h^2\alpha
+\end{gathered}
+$$
+
+事实上，$\mathbb{CP}^D\wedge T^4$ 单连通且整系数同调自由，正次数上同调以 $h^ix_I$ 为基，其中 $i\ge1$、$I$ 非空。$BSU(3)\times BSU(2)$ 的特征映射 $(c_2(C),c_2(V),c_3(C))$ 到 $K(\mathbb Z,4)^2\times K(\mathbb Z,6)$ 是有理同伦等价。由 $SU(2)\to SU(3)\to S^5$ 得有理同伦群的秩，四元数 Hopf 丛与 $S^6$ 的八元数概复切丛检测相应生成元。因此各有限维提升阶段的障碍系数群均有限。射影空间的保基点映射 $[z_i]\mapsto[z_i^e]$ 将 $h$ 送至 $eh$；将它与空间恒等映射作缩并积，便消去系数群指数为 $e$ 的全部正次数上同调。在 Postnikov 塔的各级依次预合成这样的映射，有限步后即可提升三元组 $(0,h\alpha,-h^2\alpha)$。将各步在 $h$ 上的倍数相乘即得式中的 $M$。从缩并积拉回，在站点特殊酉标架中对光滑联络采样，取它在参数基点的空间切片为平坦联络，所得族经过自由场且表示中的格面误差为 $O(N^{-2})$。
+
+在表示环中 $W=2C+V+C^*V+1$。记 $c=c_2(V)$、$d=c_3(C)$。由 $\alpha^3=0$，$c,d$ 的一切三因子乘积为零。色根满足 $z^3=d$，弱根满足 $z^2=-c$，故 $\operatorname{ch}(W)$ 中空间次数为四的部分是 $c^2/3+cd/2+d^2/60$。其负值在空间环面上的积分给出 Wilson 正谱丛的正次 Chern 特征。利用 $\log c=\sum_{j\ge1}(-1)^{j-1}(j-1)!\operatorname{ch}_j$，在 $\mathbb Q[h]/(h^{D+1})$ 中得到
+
+$$
+\begin{gathered}
+\operatorname{ch}(\mathcal P_W)_{>0}=-\frac{2M^2}{3}h^2+M^3h^3-\frac{M^4}{30}h^4, \\
+c(\mathcal P_W)=\exp\!\left(\frac{2M^2}{3}h^2+2M^3h^3+\frac{M^4}{5}h^4\right).
+\end{gathered}
+$$
+
+每个整数 $j\ge2$ 都是若干个二和三之和，因此该指数式从二阶到 $D$ 阶的每个系数均为正。由整系数上同调，这些系数都是整数。普通有理 Chern 特征在十阶以上消失，而总 Chern 类的非零阶数没有与体积无关的上界。[射影空间参数族与总 Chern 类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302029994)
+
+`ARGUED` **高阶 Chern 特征的最优幂零指数。** 在每个站点纤维固定的普通弱场分支上，记 $I$ 为所有 $j\ge5$ 的 $\operatorname{ch}_j(\mathcal P_W)$ 在参数有理上同调中生成的理想，则 $I^7=0$。在每个充分细的周期格子上都存在同一构造给出的六十维真空族，使 $\operatorname{ch}_5(\mathcal P_W)^6\ne0$。二、三、四阶 Chern 特征在足够高维的射影参数空间中各自具有任意指定阶数的非零幂。
+
+为证上界，取 $u=c_1(C)$、$b=c_2(C)$、$c=c_2(V)$、$d=c_3(C)$，权重分别为 $1,2,2,3$。对 $\operatorname{ch}_{j+2}(W)$ 有贡献的单项式权重至少为七，故至少有三个因子。在普通族上每个因子的空间次数为正。若有四因子，每个都贡献一个空间一次类，且由权重界至少两个属于 $b,c,d$。若有三因子，含 $u$ 且权重至少为七的唯一可能是 $ud^2$。它的系数为零，因为对五个根作二项式展开并用 Newton 恒等式可得
+
+$$
+\begin{gathered}
+\operatorname{ch}_7(W)=-\frac{e_2 e_5}{24}
+ =-\frac{(b+c-u^2)dc}{24}, \\
+e_i=c_i(E).
+\end{gathered}
+$$
+
+因此有贡献的三因子必须都属于 $b,c,d$，其空间次数是 $1,1,2$ 的一个排列。积分后的每一项都至少包含十二个奇次参数类中的两个，这十二个类是 $b,c,d$ 中 $x_0,\ldots,x_3$ 的系数。从这组中取十三个因子必重复某个奇次生成元，乘积为零。取 $I$ 中七个因子已至少给出十四个这样的因子。
+
+为达到该界，令 $Z=(S^3)^8\times(S^5)^4\times\mathbb{CP}^8$。记 $a_i,b'_i,t_i$ 为三组各四个球面生成元，次数分别为 $3,3,5$，取射影空间生成元 $h$ 及 $\alpha=x_0x_1+x_2x_3$。指定
+
+$$
+\begin{gathered}
+A=\sum_i a_ix_i+h\alpha, \\
+B=\sum_i b'_ix_i+h\alpha, \\
+D_0=\sum_i t_ix_i+h^2\alpha .
+\end{gathered}
+$$
+
+对某个 $M>0$，$Z\times T^4$ 上的实际 $SU(3)\times SU(2)$ 丛实现 $u=0$、$c=MA$、$b+c=MB$、$d=M^2D_0$。在 $Z\wedge T^4$ 上对特征类 $(B-A,A,D_0)$ 逐级作有限 Postnikov 提升。若一级的系数群指数为 $e$，在各三维球面预合成次数 $e$ 的自映射，在各五维球面取次数 $e^2$，并在射影空间取 $h\mapsto eh$。该自映射在缩并积上消去相应系数的全部正次上同调。将各级的指数相乘即得 $M$。两个基点切片的平凡化给出相容的站点标架，可取经过自由场的真实联络采样。网格充分细时，由紧参数指标比较得 $\operatorname{ch}_5(\mathcal P_W)=M^4\int_{T^4}ABD_0/24$。
+
+置 $J_{ij}=\int_{T^4}x_ix_j\alpha$，则 $J$ 有两对标准辛基。外二次式 $\int ABD_0$ 在十二个奇次生成元上的矩阵至多差一个整体符号等于 $Q\otimes J$，其中
+
+$$
+\begin{gathered}
+Q=\begin{pmatrix}0&h^2&h\\ h^2&0&h\\h&h&0\end{pmatrix}, \\
+\det Q=2h^4, \\
+\left|\int_Z\operatorname{ch}_5(\mathcal P_W)^6\right|=4\cdot6!\left(\frac{M^4}{24}\right)^6 .
+\end{gathered}
+$$
+
+事实上，该斜对称矩阵在 $\mathbb Q[h]$ 上的行列式为 $16h^{16}$，故其 Pfaffian 为 $\pm4h^8$，在 $\mathbb{CP}^8$ 上仍非零。外二次式的六次幂用尽全部十二个球面生成元。[统一幂零指数与达到该界的族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302106974)
+
+`ARGUED` **约化特征代数。** 跨有限体积取全部普通族，将正次 Wilson 特征的有理多项式代数模去在每个族上成立的恒等关系，记作 $\mathcal A$。也可仅取真空分支来定义。两种情形下 $I$ 都恰是幂零根，且
+
+$$
+ \mathcal A/I=\mathbb Q[\operatorname{ch}_2,\operatorname{ch}_3,\operatorname{ch}_4]
+$$
+
+是三个生成元上的自由多项式代数。为检验代数独立性，取四个射影因子及其生成元 $h_i$，令 $A=h_1,B=h_2,C'=h_3^2,D'=h_4^2$。记 $\xi=x_0x_1$、$\eta=x_2x_3$，在与 $T^4$ 的缩并积上仍以坐标幂映射构造提升，实现 $u=b=0$、$c=M(A\xi+B\eta)$、$d=M^2(C'\xi+D'\eta)$。这里所有高阶特征均消失，三个低阶特征分别是
+
+$$
+ -\frac{2M^2}{3}AB,\qquad -\frac{M^3}{2}(AD'+BC'),\qquad -\frac{M^4}{30}C'D' .
+$$
+
+其中三个多项式去掉常数系数后，对 $A,B,C'$ 的 Jacobi 子式为 $D'(BC'-AD')\ne0$。代入四个相互独立的 $h_i$，并让每个因子的射影维数超过待测多项式代入后的总次数，对任意倍数 $M>0$ 都保持独立性。因此商代数约化，再由 $I^7=0$ 得到所述幂零根。[约化的特征代数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302152439)
+
+`ARGUED` **整系数 Chern 类全部消失时的任意有限稳定阶。** 对每个 $n\ge2$，周期真空分支上都存在一个普通光滑透镜空间族，规范场仅取值于弱 $SU(2)$ 子群，而整代质量 $-1$ 的 Wilson 正谱丛满足
+
+$$
+\begin{gathered}
+c(\mathcal P_W)=1, \\
+\operatorname{ord}_{\widetilde K^0}([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=n .
+\end{gathered}
+$$
+
+固定这个紧族的光滑数据后，结论在每个充分细的网格上成立。
+
+选 $D\ge3$ 使得 $n\mid H=\operatorname{lcm}(1,\ldots,D-1)$，置 $t=H/n$。在 $\mathbb{CP}^D\times T^4$ 上取色丛平凡、$c_2(V)=Mh(x_0x_1+x_2x_3)$ 的射影族。对 $c_2:BSU(2)\to K(\mathbb Z,4)$ 作有限 Postnikov 提升，得到某个 $M>0$ 及两个基点切片的平凡化。由 $W=7+4V$，约化正谱类只有 $\operatorname{ch}_2=-kh^2$，其中 $k=2M^2/3$，由 $c_2$ 的整性可知它是正整数。记 $a=[\mathcal O(1)]-1$、$\ell=\log(1+a)$。射影空间的 $K$ 环 $\mathbb Z[a]/a^{D+1}$ 无挠，故约化类等于 $-k\ell^2$。将 $h$ 送至 $mh$ 的坐标幂映射把它变成 $-km^2\ell^2=-tq\ell^2$。取 $m$ 为 $t$ 与任意所需公分母之积的倍数，即可使 $q=km^2/t$ 被该公分母整除。
+
+拉回到 $\mathcal O(1)^{\otimes q}$ 的单位圆丛，即透镜空间 $L^{2D+1}(q)$。普通上同调与复 $K$ 理论的 Gysin 正合列给出，对 $1\le j\le D$ 有
+
+$$
+\begin{gathered}
+H^{2j}(L^{2D+1}(q);\mathbb Z)=(\mathbb Z/q)h^j, \\
+K^0(L^{2D+1}(q))=\mathbb Z[a]/(a^{D+1},g_q), \\
+g_q=(1+a)^q-1 .
+\end{gathered}
+$$
+
+射影空间上的总 Chern 类为 $\exp(tq h^2)$。取 $D!\mid q$，每个正次系数都是 $q$ 的倍数，故拉回后消失。为算稳定阶，由于 $g_q=qa+O(a^2)$，给定整系数分子，除以 $g_q$ 后至 $D-1$ 次有唯一的有理商。这个商的系数全为整数，当且仅当分子模 $a^{D+1}$ 属于关系理想。利用 $z/(e^z-1)=1+\sum_{r\ge1}\beta_rz^r$，可得
+
+$$
+ \frac{q\ell^2}{g_q}=\ell+\sum_{r=1}^{D-2}\beta_r q^r\ell^{r+1}\pmod{a^D}.
+$$
+
+在此有限和中，使 $q$ 也被各 $\beta_r\ell^{r+1}$ 至 $D-1$ 次的全部系数分母整除，则 $\ell$ 之后的项均有整数系数。因此 $s$ 消去约化类当且仅当 $st\ell$ 至 $D-1$ 次的系数均为整数。由对数的各阶系数 $(-1)^{i-1}/i$，这等价于 $H\mid st$。最小正整数 $s$ 即为 $n$。[整系数 Chern 类均为零的任意有限稳定阶透镜空间族](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302245942)
+
+`ARGUED` **稳定阶的检测。** 透镜空间约化 $K$ 群上的一个加性特征标能检测这个有限阶。各 $H/i$ 的最大公因数为一，故可取整数 $b_i$ 满足 $\sum_{i=1}^{D-1}b_i(-1)^{i-1}H/i=1$。对常数项为零的整系数多项式 $f$，置
+
+$$
+\begin{gathered}
+\Phi([f])=-\sum_{i=1}^{D-1} b_i[a^i]\frac{f(a)}{g_q(a)}\pmod{\mathbb Z}, \\
+\Phi([\mathcal P_W]-\operatorname{rank}\mathcal P_W)=\frac1n\pmod{\mathbb Z}.
+\end{gathered}
+$$
+
+加上 $g_q$ 的整系数多项式倍数只使商改变整数系数，故 $\Phi$ 定义良好。由 $f/g_q$ 至 $D-1$ 次模整系数等于 $-t\ell$ 可得其值。真空分支上的正谱秩为 $r=30N^4$。$N$ 充分大时，$2r\ge2D+1$，右边是透镜底空间的维数。球面纤维 $U(k+1)/U(k)=S^{2k+1}$ 保证在维数至多为 $2k$ 的底空间上秩 $k$ 丛的稳定化为单射。因此，对 $s\ge1$，这个正谱丛的 $s$ 个副本存在普通全局光滑酉标架，当且仅当 $n\mid s$。[挠特征标与具有全局标架的精确副本数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302288329)
+
+`ARGUED` **无平方因子阶数的最优维数。** 当 $n$ 无平方因子、其最大素因子为 $p$ 时，在有限 CW 复形中最小可能参数维数为 $2p+2$，在闭定向光滑流形中为 $2p+3$。有限 CW 复形上满足 $c=1$ 的约化稳定类的有理 Chern 特征为零，由有理 Chern 特征同构知该类为有限阶挠类。将它乘以其阶数中与 $p$ 互素的部分，所得类的阶数是 $p$ 的幂，且由 Whitney 公式可知其总 Chern 类仍为一。所得类落在骨架滤过 $F^{2p+2}$ 中。在 $F^{2i}/F^{2i+1}$ 上，由球面的 Bott 归一化与 Newton 恒等式，$c_i$ 把 $2i$ 维胞腔上的相对 Bott 上链乘以 $(-1)^{i-1}(i-1)!$。若 $c_i=0$，相乘所得上链为上边缘，故相乘所得分次类为零。对 $i\le p$，该因子与 $p$ 互素，且奇数阶的滤过商消失。当底空间恰为 $2p+2$ 维闭定向流形时，顶维整系数上同调自由，$K$ 理论谱序列的入射微分只有挠像，因此顶层滤过无挠。为达到界限，取 $D=p+1$，此时 $n\mid\operatorname{lcm}(1,\ldots,p)$。透镜参数族的维数为 $2p+3$；限制到 $2p+2$ 维骨架仍保持该阶数，因为商空间为奇维球面，其约化 $K^0$ 为零。[无平方因子阶数的最优参数维数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302335454)
+
+`ARGUED` **普通真空分支上全部有理特征恒等式的检验。** 取两个定义块的特征类 $g=u,b,c,d_3$，其上同调次数为 $2,4,4,6$，其中 $d_3=c_3(C)$。对每个非空轴集 $I\subset\{0,1,2,3\}$，若 $|I|<\deg g$，引入次数为 $\deg g-|I|$ 的 $y_{g,I}$。令 $R$ 为由这十九个偶次、二十八个奇次生成元生成的自由分次交换有理代数。用空间外代数生成元 $x_i$ 及其有序乘积 $x_I$ 写出
+
+$$
+\begin{gathered}
+\bar g=\sum_I y_{g,I}x_I, \\
+\sum_{k=0}^5 e_k s^k=(1+\bar u s+\bar b s^2+\bar d_3 s^3)(1-\bar u s+\bar c s^2).
+\end{gathered}
+$$
+
+取 $p_0=5$，用 Newton 恒等式算五个根的幂和 $p_m$。合并 $E$ 及其二次外幂的对偶给出
+
+$$
+\begin{gathered}
+T_m=\frac1{m!}\left[p_m+\frac{(-1)^m}{2}
+ \left(\sum_{k=0}^m\binom mk p_kp_{m-k}-2^mp_m\right)\right], \\
+F_j=-[x_0x_1x_2x_3]T_{j+2}.
+\end{gathered}
+$$
+
+提取系数前按分次符号将空间类移到右侧。对正次 Chern 特征的任意有理多项式 $P$，它在每个有限体积的每个普通弱场真空族上消失，当且仅当 $R$ 中 $P(F_1,F_2,\ldots)=0$。可预置 $F_1=0$，以及 $j>10$ 时 $F_j=0$。对任一实际族，由于站点标架固定，重构特征类中空间次数为零的项消失；由到自由场的路径，纯空间项也消失。余下的混合系数给出从 $R$ 出发的同态。Wilson 指标中的负空间积分将 $F_j$ 送到 $\operatorname{ch}_j(\mathcal P_W)$。
+
+反过来，对固定的上同调次数界 $d$，构造一个参数流形 $Z$。每个 $r$ 次奇生成元各取一个球面 $S^r$，每个 $r$ 次偶生成元各取一个 $\mathbb{CP}^L$，其中 $L\ge\max(2,d)$。将各生成元分别送至对应的球面类或射影类 $h^{r/2}$。由乘积基，此赋值在 $d$ 次以内为单射。赋值后的四个 $\bar g$ 都来自 $Z\wedge T^4$。从 $BG$ 到 $K(\mathbb Z,2)\times K(\mathbb Z,4)^2\times K(\mathbb Z,6)$ 的映射 $(u,b,c,d_3)$ 识别了两个单连通有限型空间的有理多项式上同调环，故为有理同伦等价。其纤维在所需范围内的同伦群有限。在相对 Postnikov 塔的各级，设系数群指数为 $e$，在各球面取保基点的 $e$ 次映射，在每个射影因子取坐标幂映射 $h\mapsto eh$，再与空间恒等映射作缩并积并预合成。缩并积单连通且同调自由；每个正次约化基类都含参数因子，故相应的有限系数障碍消失。所得实际 $G$ 丛给各个独立生成元分别乘以正整数，仍在 $d$ 次以内保持单射。两个基点切片的平凡化给出相容站点标架和经过自由场的真实传输。由紧致性，在每个充分细的周期网格上都满足弱场界。因此同一个光滑族同时检测 $d$ 次以内全部非零的多项式值。[完整计算和实际参数族构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302408394)
+
+`ARGUED` **给定的光滑背景。** 固定光滑背景 $P_0$ 及其联络，在经过其充分细的真实采样的分支上，将 $\bar u$ 换为 $m+\bar u$，其中 $m=c_1(C_0)$ 是纯空间行列式磁通。这样便得到同样完整的检验，并对每个次数界得到经过给定背景的一个检测族。$b,c$ 的纯空间部分已用尽四个空间次数，只影响秩。为在任一族中识别 $m$，按采样 Chern 定向将每个坐标二维环面上的色行列式格面主角相加。以 $2\pi$ 为单位，此和为整数，沿弱场路径恒定。重复链的细分只会复制原切片或加入恒等格面，故保持该和。重构联络复现全部最终格边，其行列式曲率乘每个格面面积小于 $\pi$，故阿贝尔 Stokes 公式将磁通识别为它的 $c_1(C)$。同一论证在原始真实采样上给出 $c_1(C_0)$。
+
+提升时，在 $\{z_0\}\times T^4$ 上固定参考丛，在 $Z\times\{0\}$ 上取平凡丛，在相对于这两个切片之并的上同调中加入指定的混合类。由行列式映射的截面及其单连通核，特征映射在 $\pi_2$ 上为同构，故其同伦纤维以及各级 Postnikov 底空间均单连通，障碍的系数系为常值。相对上同调即缩并积的约化上同调，参数自映射在两切片上保持给定提升，并消去各级相对障碍。选取在 $z_0$ 与背景一致的联络和站点标架。对每个 $j\ge5$，形式多项式 $F_j$ 本身与 $m$ 无关。纯空间的 $m$ 至多还能容纳两个因子；权重至少为七的唯一候选 $ud_3^2$ 的系数为零。[固定光滑背景中的特征检验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302475645)
+
+`ARGUED` **各高阶特征的锐幂次界。** 对 $j=5,\ldots,10$，各阶特征的最大非零幂次为
+
+$$
+\begin{array}{c|rrrrrr}
+ j&5&6&7&8&9&10\\ \hline
+ \max s&6&5&3&2&1&1
+\end{array}
+$$
+
+经过给定背景的同一个族可同时达到这六个幂次。为核对各项，暂记 $d=c_3(C)$，在 Newton 计算后取空间四次项。六阶时唯一的三因子项正比于 $-d^2(4b+21c)$，每个含 $u$ 的四因子项也含 $d$。若从六次幂中选 $k$ 个三因子项和 $6-k$ 个四因子项，非零乘积要求奇次分量数满足 $2k+4(6-k)\le16$，故 $k\ge4$。每个三因子项至少用掉四个奇次 $d$ 分量中的一个，故 $k\le4$。当 $k=4$ 时，三因子项已用尽 $d$ 分量，且不含 $u$。余下两个四因子项必须提供全部四个 $u$ 分量，而含 $u$ 的每个四因子项都需要一个 $d$ 分量，故不可能。为达到五次幂，只在 $d$ 中允许一个辛的空间二次项。四个三因子项把 $4b+21c$ 的四个奇次分量与 $d$ 的四个奇次分量配对。剩余的四因子项在 $4b+21c=0$、$u=0$ 处正比于 $-95735c^4/256$，故五次幂非零。
+
+七至十阶的归一化输入多项式为 $Q_7=cd(2b^2+5bc+2c^2-du)$、$Q_8=d^2(3b^2+36bc+63c^2-du)$、$Q_9=cd^3$ 和 $Q_{10}=d^4$。七阶特征的四次幂需要四个 $u$ 分量，因而需要八个 $d$ 分量。八阶特征的每个因子至少用两个 $d$ 分量，最后两阶则分别用三个或四个。
+
+记 $\langle f\rangle=[x_0x_1x_2x_3]f=\int_{T^4} f$，提取时将参数生成元置于空间生成元之前。记 $(w)_i$ 为 $w$ 中 $x_i$ 的系数，四因子单项式的系数公式为
+
+$$
+ \langle w_1w_2w_3w_4\rangle
+ =\sum_{\pi\in S_4}\operatorname{sgn}(\pi)\,
+ (w_1)_{\pi(0)}(w_2)_{\pi(1)}(w_3)_{\pi(2)}(w_4)_{\pi(3)} .
+$$
+
+将空间生成元移过奇次参数生成元共需六次交换，总符号为正。参数生成元按 $u,b,c,d$ 分组，各组按轴号递增排列。$\langle Q_7\rangle^3$ 中 $u_3b_0b_1b_2b_3c_0c_1c_2d_0d_1d_2d_3$ 的系数为 $1152$。交错求和给出该单项式在 $\langle b^2cd\rangle^2\langle ucd^2\rangle$ 中的系数 $-96$，三次幂中与之匹配的项将其乘以 $3\cdot2^2\cdot(-1)$。由 $\operatorname{ch}_7(\mathcal P_W)=(-252/9!)\langle Q_7\rangle$，实际 Chern 特征的三次幂中该系数为 $1152(-252/9!)^3=-1/2592000$。八阶时，$\langle b^2d^2\rangle^2$ 在四个 $b$ 和四个 $d$ 分量的乘积上给出系数 $96$。最后两阶的一次幂由同样展开可知非零。[各阶特征的幂次与系数计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302546404)

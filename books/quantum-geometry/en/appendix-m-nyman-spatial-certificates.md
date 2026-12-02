@@ -381,7 +381,333 @@ $$
 
 The two half-width families belong to the retained logarithms and the periodic tail, respectively, and use separate indices. Every segment now follows a residue direction: after merging parallel segments, all directions belong to $d_2,\ldots,d_{11}$ in the old table, with zero coefficient for $d_1$. The common kernel correlates the actual coefficients; this remains an enclosure, without asserting independent variation.
 
+**Coupling residue errors through the same kernel (manual derivation).** The interval enclosure permits each residue coefficient to vary separately. At $J=1$, all twelve coefficients instead share one unknown function, so their errors can be coupled without changing the midpoint. Put
+
+$$
+\begin{aligned}
+B^-&=\mathcal L_NH_{12,L}^-,&
+B^+&=\mathcal U_NH_{12,L}^+,\\
+B^0&=\frac{B^-+B^+}{2},&
+D&=\frac{B^+-B^-}{2},\\
+V(x)&=\sum_{r=0}^{11}v_{1+r}x^r,&
+q&=\int_0^1V(x)\frac{K(x)}{P_{12}(x)}\,dx,\\
+\widehat q^{\mathrm{Lap}}&=\int_0^1V(x)B^0(x)\,dx.
+\end{aligned}
+$$
+
+The polynomial $D$ is nonnegative. For a partition $\mathcal P$ of $[0,1]$ into intervals $I_1,\ldots,I_m$ with rational endpoints, choose positive rational allocations $t_i$ with $\sum_i t_i=1$ and define
+
+$$
+\begin{aligned}
+\alpha_i&=\int_{I_i}D(x)\,dx,&
+C_i&=\alpha_i\int_{I_i}D(x)V(x)V(x)^{\top}\,dx,\\
+C_{\mathcal P}&=\sum_{i=1}^m\frac{C_i}{t_i},&
+e&=q-\widehat q^{\mathrm{Lap}},\\
+ee^{\top}&\preceq C_{\mathcal P}.
+\end{aligned}
+$$
+
+To prove the matrix inequality, write $K/P_{12}-B^0=D\xi$ with $|\xi|\le1$, choosing $\xi=0$ wherever $D=0$, and set $e_i=\int_{I_i}VD\xi$. For any real vector $y$, weighted Cauchy gives
+
+$$
+\begin{aligned}
+(y^{\top}e_i)^2&\le\alpha_i\int_{I_i}D(x)(y^{\top}V(x))^2\,dx
+                     =y^{\top}C_iy,\\
+(y^{\top}e)^2&\le\sum_i\frac{(y^{\top}e_i)^2}{t_i}
+                     \le y^{\top}C_{\mathcal P}y.
+\end{aligned}
+$$
+
+Thus the same shared error is bounded in every direction. Every $C_i$ and $C_{\mathcal P}$ is rational and positive semidefinite; the integrals are polynomial moments. A panel with zero error width causes no difficulty. For every rational positive semidefinite matrix $W$, taking the trace gives $e^{\top}We\le\operatorname{tr}(WC_{\mathcal P})$. In particular,
+
+$$
+\mathcal H_M:=\operatorname{tr}(\mathsf J_MC_{\mathcal P}),\qquad
+ e^{\top}\mathsf J_Me\le\mathcal H_M.
+$$
+
+After preparing the six distinct entries of $C_{\mathcal P}$, this alternative budget needs one matrix trace for each Gram update. It is an upper bound, not the exact maximum over the shared-error set. Neither a single panel nor arbitrary allocations must improve the interval certificate; retain the smaller certified bound.
+
+A concrete comparison uses $N=L=0$ and the actual $\mathsf J_4$ displayed in [@ex-appm-nyman-spatial-four-generators]. Here
+
+$$
+D(x)=\frac{12-2x-x^2-\cdots-x^{11}}{48}.
+$$
+
+Split the integral into four panels. The following rational square-root majorants satisfy $\operatorname{tr}(\mathsf J_4C_i)<s_i^2$, as direct polynomial integration shows:
+
+| $i$ | $I_i$ | $s_i$ |
+| --- | --- | --- |
+| $1$ | $[0,1/4]$ | $90/1000$ |
+| $2$ | $[1/4,1/2]$ | $107/1000$ |
+| $3$ | $[1/2,3/4]$ | $157/1000$ |
+| $4$ | $[3/4,1]$ | $187/1000$ |
+
+Freeze $t_i=s_i/(\sum_j s_j)$, namely $(t_1,t_2,t_3,t_4)=(90,107,157,187)/541$. The interval certificate and the shared-kernel certificate then satisfy
+
+$$
+\begin{aligned}
+\mathcal H_4
+ &<\left(\frac{541}{1000}\right)^2
+   =\frac{292681}{1000000}<\frac3{10}\\
+ &<\frac{3365097145805036581}{10805126043814502400}
+   =\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+The interval maximum is attained at the vertex exposed by $n=(1,3,-3)$. Both budgets use exactly the same $\widehat q^{\mathrm{Lap}}$ and Gram inverse. The shared-kernel trace itself is approximately $0.29061547$, rounded to eight decimal places. The single-panel trace exceeds $2/5$, and allocating $t_i=1/4$ also gives a larger value than $\mathcal E_4^{\mathrm{Lap}}$: the improvement depends on preserving the local correlations and choosing the allocations. None of these values is the actual anchor error.
+
+
+**The quartic residue kernel has an exact worst energy (manual derivation).** Begin with the exact worst energy at the first Gram cutoff, then extend it to every cutoff below. For $J=1$, retain the polynomial $D$ above and write
+
+$$
+\begin{aligned}
+g(x)&=(1-x+x^2)(1-x^2+x^4),&
+V(x)&=g(x)Q(x),\\
+Q(x)&=\begin{pmatrix}
+(1+x^2)(1+x+x^2)/2\\
+(1+2x)(1+x)(1+x^2)/3\\
+(1+2x+3x^2)(1+x+x^2)/4
+\end{pmatrix},\\
+\mathcal C_D&=\left\{\int_0^1D(x)V(x)\xi(x)\,dx:
+                  \xi:[0,1]\to\mathbb R\text{ measurable},\ |\xi|\le1\right\},&
+b_D&=\int_0^1D(x)V(x)\,dx.
+\end{aligned}
+$$
+
+Both factors of $g$ are at least $3/4$ on $[0,1]$, so $g>0$. Hence the support in any direction $n$ is $\int_0^1Dg|n^{\top}Q|\,dx$: choose $\xi=\operatorname{sgn}(n^{\top}Q)$ to attain it. Its sign changes are governed by a polynomial of degree at most four. For the actual inverse $\mathsf J_4$, an additional positivity removes even this root calculation.
+
+Let $a(x)=(1,x,x^2,x^3,x^4)^{\top}$ and let $U$ be the rational coefficient matrix defined by $Q(x)=Ua(x)$. Direct multiplication gives
+
+$$
+C:=U^{\top}\mathsf J_4U
+ =\frac19\begin{pmatrix}
+18&18&18&6&12\\
+18&72&72&78&48\\
+18&72&180&150&84\\
+6&78&150&146&76\\
+12&48&84&76&44
+\end{pmatrix}.
+$$
+
+Every entry is positive. For $e\in\mathcal C_D$, put $\mu_i=\int_0^1Dg x^i\xi\,dx$ and $\tau_i=\int_0^1Dg x^i\,dx$ for $0\le i\le4$. Then $e=U\mu$, $b_D=U\tau$, and $|\mu_i|\le\tau_i$. Entrywise positivity therefore gives
+
+$$
+\begin{aligned}
+e^{\top}\mathsf J_4e
+ &=\sum_{i,j=0}^4C_{ij}\mu_i\mu_j
+ \le\sum_{i,j=0}^4C_{ij}\tau_i\tau_j
+ =b_D^{\top}\mathsf J_4b_D,\\
+\max_{e\in\mathcal C_D}e^{\top}\mathsf J_4e
+ &=b_D^{\top}\mathsf J_4b_D
+ =:\mathcal K_D.
+\end{aligned}
+$$
+
+The choices $\xi\equiv1$ and $\xi\equiv-1$ attain the bound. This proves the maximum over the shared-error set, rather than only a matrix majorant; the true kernel error is one particular member of that set. All five moments and $\mathcal K_D$ are rational for every fixed $N,L$. This first calculation uses the actual $M=4$ inverse; positive semidefiniteness alone does not imply entrywise positivity.
+
+For the preceding $N=L=0$ example, exact integration gives
+
+$$
+\begin{aligned}
+b_D&=\left(\frac{1670604911}{11174042880},
+           \frac{700643407}{4190266080},
+           \frac{1224383071}{7449361920}\right)^{\top},\\
+\mathcal K_D
+ &=\frac{17674711289416249763}{70233319284794265600}
+ <\frac{13}{50}<\mathcal H_4<\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+Here $\mathcal H_4$ uses the four panels and allocations displayed above. The exact shared-set maximum is approximately $0.25165707$, rounded to eight decimal places. This improves the certificate with precisely the same anchor midpoint; it does not evaluate the actual anchor error.
+
+**The same constant signs maximize energy at every Gram cutoff (manual derivation).** Positive semidefinite order controls energies but does not preserve individual off-diagonal entries. To extend the exact identity, put $C_M=U^{\top}\mathsf J_MU$, with indices $0\le i,j\le4$. For integers $4\le s\le M\le t$, define
+
+$$
+\begin{aligned}
+p_i(s,t)&=(C_s)_{ii}-(C_t)_{ii},&
+\ell(s,t)&=\min_{i,j}\left\{(C_t)_{ij}
+                          -\frac{p_i(s,t)+p_j(s,t)}2\right\},\\
+(C_M)_{ij}&\ge\ell(s,t).
+\end{aligned}
+$$
+
+Indeed, $0\preceq C_M-C_t\preceq C_s-C_t$. For a positive semidefinite matrix $E$, $|E_{ij}|\le\sqrt{E_{ii}E_{jj}}\le(E_{ii}+E_{jj})/2$. Its diagonal entries here are at most $p_i(s,t)$, giving the stated lower bound without assuming entrywise monotonicity.
+
+One more finite matrix covers every larger cutoff. The Gram tail bound in M.6.3 gives $0\preceq A-A_T\preceq(B/T)I$, where $B=181/144$. Set
+
+$$
+\begin{aligned}
+L_T&=(A_T+(B/T)I)^{-1},&
+p_i^{\mathrm{tail}}&=\bigl[U^{\top}(\mathsf J_T-L_T)U\bigr]_{ii},\\
+\ell_T^{\mathrm{tail}}
+ &=\min_{i,j}\left\{(C_T)_{ij}
+                    -\frac{p_i^{\mathrm{tail}}+p_j^{\mathrm{tail}}}2\right\}.
+\end{aligned}
+$$
+
+For $M\ge T$, $L_T\preceq\mathsf J_M\preceq\mathsf J_T$. Apply the same entry bound to $U^{\top}(\mathsf J_T-\mathsf J_M)U$ to obtain $(C_M)_{ij}\ge\ell_T^{\mathrm{tail}}$. All matrices in the following table are rational: form $A_m=\sum_{1\le j<m}v_jv_j^{\top}/[j(j+1)]$, invert its three-by-three matrix, and evaluate the displayed minima. The last column gives rational lower bounds, not decimal estimates.
+
+| Cutoffs covered | Quantity evaluated | Lower bound |
+| --- | --- | --- |
+| $M=4$ | $\min_{i,j}(C_4)_{ij}$ | $666/1000$ |
+| $M=5$ | $\min_{i,j}(C_5)_{ij}$ | $660/1000$ |
+| $M=6$ | $\min_{i,j}(C_6)_{ij}$ | $596/1000$ |
+| $M=7$ | $\min_{i,j}(C_7)_{ij}$ | $756/1000$ |
+| $8\le M\le12$ | $\ell(8,12)$ | $187/1000$ |
+| $12\le M\le24$ | $\ell(12,24)$ | $202/1000$ |
+| $24\le M\le48$ | $\ell(24,48)$ | $381/1000$ |
+| $48\le M\le96$ | $\ell(48,96)$ | $468/1000$ |
+| $96\le M\le192$ | $\ell(96,192)$ | $510/1000$ |
+| $M\ge192$ | $\ell_{192}^{\mathrm{tail}}$ | $116/1000$ |
+
+Thus every entry of $C_M$ exceeds $1/10$ for every integer $M\ge4$. Repeating the nonnegative-moment argument gives, for every fixed nonnegative polynomial width $D$,
+
+$$
+\mathcal K_{D,M}:=\max_{e\in\mathcal C_D}e^{\top}\mathsf J_Me
+                =b_D^{\top}\mathsf J_Mb_D\qquad(M\ge4).
+$$
+
+The two constant signs still attain the maximum, including the degenerate case $D=0$. Once $b_D$ is prepared, each Gram update needs one rational quadratic form. For the same $N=L=0$ midpoint above, exact rational substitution gives $19/100<\mathcal K_{D,192}<1/5<1/4<\mathcal K_{D,4}$; the new value is approximately $0.19517067$, rounded to eight decimal places. This decrease concerns the certified shared-error set, not the unknown actual error.
+
 **One fewer normal plane leaves thirty-one energy comparisons.** Delete $d_1^\perp$ from the old arrangement. The other planes restrict to seven distinct lines in that plane: their last two normal coordinates follow $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$. Seven central lines have $14$ regions. Adding a plane creates as many regions as its restriction arrangement has, so deletion leaves $76-14=62$ regions, or $31$ antipodal pairs. A direct count gives the same result: the new arrangement has $18$ intersection axes, of which $9,6,3$ belong to $2,3,4$ planes, respectively, hence $2+2[9+2\cdot6+3\cdot3]=62$ regions. Apply the next section's normal construction to $d_2,\ldots,d_{11}$ alone to obtain at most $31$ energy values; vanishing coefficients remain allowed. The old $38$-entry table also remains valid, with extra candidates.
+
+**Constant signs maximize four-dimensional error at every cutoff (manual derivation).** Adding the fifth Nyman function makes the error space four-dimensional and increases the residue period from $12$ to $60$. First compute the exact maximum at the first Gram cutoff, then use uniform positivity to cover every later cutoff. To distinguish these matrices from the three-dimensional ones above, define
+
+$$
+\begin{aligned}
+v_j^{(5)}&=\left(\frac{j\bmod k}{k}\right)_{k=2}^5,&
+A_M^{(5)}&=\sum_{j=1}^{M-1}\frac{v_j^{(5)}(v_j^{(5)})^{\top}}{j(j+1)},&
+\mathsf J_M^{(5)}&=(A_M^{(5)})^{-1}\quad(M\ge5),\\
+V_5(x)&=\sum_{j=1}^{60}v_j^{(5)}x^{j-1},&
+S(x)&=P_3(x)P_4(x)P_5(x),&
+g_5(x)&=\frac{P_{60}(x)}{S(x)}.
+\end{aligned}
+$$
+
+Since $P_3,P_4,P_5$ are pairwise coprime and divide $P_{60}$, $g_5$ is a polynomial. Its numerator and denominator are positive on $[0,1]$, so $g_5>0$. Each coordinate satisfies $V_{5,k}=R_kP_{60}/P_k$, where $R_k(x)=\sum_{r=1}^{k-1}rx^{r-1}/k$. After canceling the common factor, the degree is at most eight:
+
+$$
+\begin{aligned}
+V_5(x)&=g_5(x)U_5a_8(x),&
+a_8(x)&=(1,x,\ldots,x^8)^{\top},\\
+U_5&=\operatorname{diag}(1/2,1/3,1/4,1/5)
+\begin{pmatrix}
+1&2&4&5&6&5&4&2&1\\
+1&4&7&10&12&11&8&5&2\\
+1&4&10&15&18&17&14&8&3\\
+1&4&10&19&25&26&20&11&4
+\end{pmatrix},\\
+\mathsf J_5^{(5)}&=\frac1{18}
+\begin{pmatrix}
+252&-36&-180&15\\
+-36&360&-144&-150\\
+-180&-144&720&-390\\
+15&-150&-390&625
+\end{pmatrix}.
+\end{aligned}
+$$
+
+Multiplying the last matrix by the defining four-term Gram sum gives the identity matrix. Put $C_5=U_5^{\top}\mathsf J_5^{(5)}U_5$. Its row minima give a finite rational positivity certificate:
+
+$$
+\left(\min_{0\le j\le8}(C_5)_{ij}\right)_{i=0}^8
+ =\frac1{18}(21,72,108,108,123,81,54,27,21)^{\top}.
+$$
+
+In particular, every entry is at least $7/6$, so $V_5(x)^{\top}\mathsf J_5^{(5)}V_5(y)>0$ for every $x,y\in[0,1]$. This uses the actual inverse and its coefficients; positive semidefiniteness alone does not imply it.
+
+Now allow any nonnegative integrable width $D$ and define
+
+$$
+\begin{aligned}
+\mathcal C_D^{(5)}&=\left\{\int_0^1D(x)V_5(x)\xi(x)\,dx:
+                 \xi\text{ measurable},\ |\xi|\le1\right\},&
+b_D^{(5)}&=\int_0^1D(x)V_5(x)\,dx,\\
+\mu_i&=\int_0^1Dg_5x^i\xi\,dx,&
+\tau_i&=\int_0^1Dg_5x^i\,dx\quad(0\le i\le8).
+\end{aligned}
+$$
+
+As in three dimensions, $e=U_5\mu$, $b_D^{(5)}=U_5\tau$ and $|\mu_i|\le\tau_i$. Hence
+
+$$
+e^{\top}\mathsf J_5^{(5)}e
+ \le\sum_{i,j=0}^8(C_5)_{ij}\tau_i\tau_j
+ =(b_D^{(5)})^{\top}\mathsf J_5^{(5)}b_D^{(5)},\qquad
+\max_{e\in\mathcal C_D^{(5)}}e^{\top}\mathsf J_5^{(5)}e
+ =(b_D^{(5)})^{\top}\mathsf J_5^{(5)}b_D^{(5)}.
+$$
+
+Constant signs $\xi\equiv\pm1$ attain equality. If $D$ is not zero almost everywhere, every summand in the difference is nonnegative, and equality forces $|\mu_0|=\tau_0$. Since $g_5>0$, this forces $\xi$ to have one constant sign almost everywhere for the measure $D(x)\,dx$. Thus the maximizing vectors are exactly $\pm b_D^{(5)}$.
+
+Use $p=60$ in the preceding Laplace endpoints and take $D=(\mathcal U_NH_{60,L}^+-\mathcal L_NH_{60,L}^-)/2$. The width is then a rational polynomial and the maximum is rational. The actual anchor and the midpoint of these same endpoints satisfy
+
+$$
+q^{(5)}=\int_0^1V_5\frac{K}{P_{60}}\,dx,\qquad
+\widehat q^{(5)}=\frac12\int_0^1V_5
+ (\mathcal U_NH_{60,L}^++\mathcal L_NH_{60,L}^-)\,dx,\qquad
+q^{(5)}-\widehat q^{(5)}\in\mathcal C_D^{(5)}.
+$$
+
+Already the coarsest choice $N=L=0$ gives an explicit check:
+
+$$
+\begin{aligned}
+D_0(x)&=\frac{60-2x-\sum_{r=2}^{59}x^r}{240},\\
+b_{D_0}^{(5)}&=\frac1{240}\sum_{j=1}^{60}v_j^{(5)}
+ \left(\frac{60}{j}-\frac2{j+1}-\sum_{r=2}^{59}\frac1{j+r}\right),\\
+\frac{447}{500}&<(b_{D_0}^{(5)})^{\top}\mathsf J_5^{(5)}b_{D_0}^{(5)}
+ <\frac{179}{200}.
+\end{aligned}
+$$
+
+The exact rational value is approximately $0.89474832$, rounded to eight decimal places. This maximum concerns the whole shared set; the true kernel error is one member of it. The following argument gives an exact maximum of the same form at every later cutoff.
+
+**Uniform positivity in four dimensions (manual derivation).** The first-cutoff calculation extends to an exact certificate for every update. Put
+
+$$
+\begin{aligned}
+C_M^{(5)}&=U_5^{\top}\mathsf J_M^{(5)}U_5,&
+B_5&=\sum_{k=2}^5\left(\frac{k-1}{k}\right)^2=\frac{6829}{3600},\\
+A^{(5)}&=\sum_{j=1}^{\infty}\frac{v_j^{(5)}(v_j^{(5)})^{\top}}{j(j+1)},&
+0&\preceq A^{(5)}-A_T^{(5)}\preceq\frac{B_5}{T}I.
+\end{aligned}
+$$
+
+The tail bound follows from $\lVert v_j^{(5)}\rVert_2^2\le B_5$ and $\sum_{j\ge T}1/[j(j+1)]=1/T$. The matrix $A_5^{(5)}$ is positive definite because the first four residue vectors are linearly independent; every subsequent addition is positive semidefinite. In the endpoint definitions of $p_i(s,t),\ell(s,t),L_T,\ell_T^{\mathrm{tail}}$ above, substitute $U_5,A_M^{(5)},\mathsf J_M^{(5)},B_5$, respectively, and use indices $0\le i,j\le8$. Denote the resulting bounds by $\ell_5(s,t)$ and $\ell_5^{\mathrm{tail}}(T)$. The same positive semidefinite enclosure proves the entry bounds without assuming that coefficients are monotone in the cutoff.
+
+| Cutoffs covered | Quantity evaluated | Strict lower bound |
+| --- | --- | --- |
+| $5\le M\le15$ | $\min_{5\le m\le15}\min_{i,j}(C_m^{(5)})_{ij}$ | $1048/1000$ |
+| $16\le M\le24$ | $\ell_5(16,24)$ | $435/1000$ |
+| $24\le M\le48$ | $\ell_5(24,48)$ | $242/1000$ |
+| $48\le M\le96$ | $\ell_5(48,96)$ | $965/1000$ |
+| $96\le M\le192$ | $\ell_5(96,192)$ | $982/1000$ |
+| $192\le M\le384$ | $\ell_5(192,384)$ | $991/1000$ |
+| $M\ge384$ | $\ell_5^{\mathrm{tail}}(384)$ | $551/1000$ |
+
+Each row uses only the defining finite rational Gram sums, four-by-four inverses and nine-by-nine coefficient matrices; the final row inverts $A_{384}^{(5)}+(B_5/384)I$. Thus this finite table covers every integer $M\ge5$ and gives $(C_M^{(5)})_{ij}>1/5$. Since $g_5>0$ and the coordinates of $a_8$ are nonnegative, the actual kernel is strictly positive throughout $[0,1]^2$ as well.
+
+For every fixed nonnegative integrable width $D$, the preceding nonnegative-moment argument and equality conditions therefore hold at every cutoff:
+
+$$
+\begin{aligned}
+\mathcal K_{D,M}^{(5)}
+ &:=\max_{e\in\mathcal C_D^{(5)}}e^{\top}\mathsf J_M^{(5)}e
+   =(b_D^{(5)})^{\top}\mathsf J_M^{(5)}b_D^{(5)}\quad(M\ge5),\\
+\mathcal K_{D,M}^{(5)}
+ &\downarrow(b_D^{(5)})^{\top}(A^{(5)})^{-1}b_D^{(5)}.
+\end{aligned}
+$$
+
+If $D$ is not zero almost everywhere, the maximizing vectors remain exactly $\pm b_D^{(5)}$; for $D=0$ the set is the zero vector. The same two vectors attain the limit: the inverses converge continuously, so take limits for each fixed error and use constant signs to attain the bound. Once $b_D^{(5)}$ is prepared, each Gram update needs one rational quadratic form. For the same $D_0$ and midpoint, exact substitution gives
+
+$$
+\frac7{10}<\mathcal K_{D_0,384}^{(5)}<\frac{701}{1000}
+ <\frac{447}{500}<\mathcal K_{D_0,5}^{(5)}.
+$$
+
+The new maximum is approximately $0.70016145$, rounded to eight decimal places. Monotonicity keeps the width and midpoint fixed; increasing precision still requires recomputing the midpoint and solve energy. This is a manual exact maximization over the shared-error set, not a measurement of the actual anchor error or an independent RH proof. The $31$- and $38$-comparison tables above still apply only to $K=4$.
 
 ## M.6.2 Enumerating every vertex through normal planes
 
@@ -562,6 +888,41 @@ $$
 $$
 
 For any fixed positive rational tolerance $\eta$, increase $N,L$ until the right side is strictly below $\eta^2$. This supplies a positive margin at $M_0=4$; then fix that anchor and use the existing Gram-cutoff budget to ensure finite stopping. Anchor precision now converges at a fixed cell cutoff. Comparing this scheme with centering changes both the midpoint and the error set, so the old solve energy cannot be reused, and enclosure energy is not the actual error.
+
+For the shared-kernel alternative at $J=1$, also freeze the rational partition and positive allocations. Since $C_{\mathcal P}\succeq0$ is fixed, inverse order makes $\mathcal H_M$ nonincreasing, and it converges to $\operatorname{tr}(A^{-1}C_{\mathcal P})$. Define
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{shared}}
+ &:=\min\{\mathcal E_M^{\mathrm{Lap}},\mathcal H_M\},&
+\mathcal S_M^{\mathrm{shared}}
+ &:=\mathcal E_M^{\mathrm{shared}}+\vartheta_M\mathcal F_M,\\
+\mathcal E_M^{\mathrm{shared}}
+ &\downarrow\min\{\mathcal E_\infty^{\mathrm{Lap}},
+                    \operatorname{tr}(A^{-1}C_{\mathcal P})\},&
+\mathcal S_M^{\mathrm{shared}}
+ &\downarrow\mathcal E_\infty^{\mathrm{shared}}.
+\end{aligned}
+$$
+
+Here $\mathcal E_\infty^{\mathrm{shared}}$ denotes the minimum in the preceding line. Both energy bounds control the same actual anchor error, so the energy splitting and finite-stopping argument apply with $\mathcal E_M^{\mathrm{shared}}$ in place of $\mathcal E_M^{\mathrm{sp}}$. Use the same formula for the Gram cutoff with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$. The limiting value is a certified upper bound, not necessarily the actual energy or the exact shared-error maximum. The original precision guarantee still applies because the minimum cannot exceed $\mathcal E_M^{\mathrm{Lap}}$. Altering $N,L$ changes the midpoint and requires recomputing $\mathcal F_M$; changing the partition or allocations also requires fixing the new data before invoking monotonicity.
+
+
+For the same fixed $D$, the exact maximum $\mathcal K_{D,M}$ is no greater than either previous budget: the interval enclosure contains $\mathcal C_D$, and the panel matrix bound applies to every member of $\mathcal C_D$. Replace the fixed first-cutoff cap by the current maximum and define
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{pos}}
+ &:=\mathcal K_{D,M},&
+\mathcal S_M^{\mathrm{pos}}
+ &:=\mathcal E_M^{\mathrm{pos}}+\vartheta_M\mathcal F_M,\\
+\mathcal S_M^{\mathrm{pos}}
+ &\downarrow b_D^{\top}A^{-1}b_D.
+\end{aligned}
+$$
+
+With the anchor fixed, inverse order makes $\mathcal K_{D,M}$ nonincreasing, and $A_M\to A$ gives its stated limit. Use the same finite-stopping formula with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$. The limiting anchor term is the exact maximum over $\mathcal C_D$ in the $A^{-1}$ energy; it need not be the actual error. As $N,L\to\infty$, $\int_0^1D\,dx\to0$, so the five nonnegative moments and $\mathcal K_D$ tend to zero, eventually providing a positive anchor margin for every positive tolerance. After changing precision, recompute the midpoint and $\mathcal F_M$, then fix the data before using the stopping formula.
+
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="Tail enclosures for the same Gram matrix (Manual derivation)"}
 Take $J=2$, $m_1=49/72$, and $h_1=1/72$. The positive logarithm series gives $2/3\le\log2\le25/36$, validating these parameters. Only the three tail coordinate segments and one logarithm segment are nonzero, giving exactly $14$ geometric vertices, or $7$ antipodal pairs. The actual matrix and maximum are

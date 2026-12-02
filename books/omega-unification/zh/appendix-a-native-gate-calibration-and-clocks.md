@@ -166,6 +166,22 @@ $$
 - [有限精度的回返检验](appendix-a-native-frame-return-tests.md#ou-app-native-finite-precision)
 - <a id="ou-rational-quarter-turn-resolution"></a>[有理轴的分母限额与标架分辨率](appendix-a-native-frame-return-tests.md#ou-app-native-rational-quarter-turn-resolution)
 
+## 从点击奇偶读出素数相位 {#ou-app-retained-click-prime-phase}
+
+在这个模型中，若各频率使用同一正留存率，零频读数先给出标定尺度。用此尺度归一化目标频率处三个偏置的总体奇偶期望之复合量，便得到高度分布的复相位。固定 $n\ge2$，从平稳分布 $\mu$ 抽高度 $\gamma$，独立均匀抽 $j\in\{0,\ldots,n-1\}$，置 $\theta=u\gamma+2\pi j/n$。每个间隙以概率 $\rho$ 保留整对 $(\gamma,j)$，其余情形从同一乘积分布重抽。初态、各次保留决定和各组新抽样均独立。给定隐藏轨迹，各次点击条件独立，成功率为 $(1+\cos(\theta-\beta))/2$，同一记录内偏置 $\beta$ 固定。
+
+::: {.theorem #ou-binary-history-leading-moment lean="D5/S3/Observer/Conditioning/BinaryHistoryMomentParity.word_parity"}
+在保留或重抽的二元历史矩递推中，取实数矩序列 $M,N$ 及实参数 $\rho$。若 $M_k=N_k$ 对 $0\le k<n$ 成立，则任意长 $n\ge1$ 的二元字在两序列下所得数值之差为 $\rho^{n-1}(-1)^{\#\mathrm{失败}}(M_n-N_n)$。在上述概率模型中，$M_k,N_k$ 是单次潜在成功率的 $k$ 阶矩，二元字对应有序事件。
+:::
+
+::: {.proof}
+一次成功将加权矩的指标增加一。失败取原矩减去增指标的矩。每次重抽分解出较短记录的矩，因此匹配的低阶矩消去所有有重抽的贡献。最高阶项来自连续 $n-1$ 次保留，每次失败再贡献一个负号。完整证明由 Lean 内核检查。
+:::
+
+令 $S(\beta,u)$ 是长 $n$ 记录中 $(-1)^{\#\mathrm{失败}}$ 的期望。对三种偏置 $\beta_j=2\pi j/(3n)$，置 $\zeta=e^{2\pi i/3}$、$Z(u)=\tfrac23\sum_{j=0}^2\zeta^jS(\beta_j,u)$。长度 $k<n$ 的保留段在等距角网格上平均 $\cos^k(\theta-\beta)$，只剩与偏置无关的常数。整组无重抽时留下的频率 $\pm n$ 各有系数 $2^{-n}$。三点求和消去常数和负频率，遂有 $Z(u)=(\rho/2)^{n-1}\int e^{inu\gamma}\,d\mu(\gamma)$。对 $\rho>0$，零频给出 $\rho=2|Z(0)|^{1/(n-1)}$，归一化 $Z(\log p/n)/Z(0)$ 给出 $\mathbb E[p^{i\gamma}]$。每个实读数的绝对误差至多 $\tau$ 时，三角组合的误差至多 $e=4\tau/3$，这个系数可达到。两次组合各满足该界且 $e<\alpha=(\rho/2)^{n-1}$ 时，复比值的误差至多 $2e/(\alpha-e)$。用 [C.7.2 的五地址类匹配制备](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint) 与 $[992,1008]$ 上的均匀扫描比较。在第 644、649、651、652、653 个正零点处，匹配制备的权重依次约为 $(0.07242063342,0.29095264102,0.01025586952,0.25511039873,0.37126045731)$。此时前六个素数中相位差模最大的是 $p=3$，约 $0.598054941491856192$。[三角合成、零频标定及球算术检查](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7339957516)
+
+若已知高度仅为第 644、649、651、652、653 个正零点，归一化的五个权重有四个自由参数。对前六素数任取两个，两个复相位的实虚部与质量归一化便确定全部权重，十五个相应行列式均非零。以校准后复相位误差的最大模作输入、五权误差的最大绝对值作输出，两素数中 $(2,11)$ 的最优线性恢复系数最小，约为 $1.35859444$。使用全部六个相位时，在给定五点支撑和总质量为一的条件下，精确实仿射反演的最优系数严格介于 $0.9222071194$ 和 $0.9222071200$。下界取权重和为零的可实现扰动，上界用六个复读数上线性泛函的对偶范数。该范数界控制逐坐标仿射估计的线性部分，额外将不相容的噪声数据投回概率单形须另算误差。[十五种素数对的可逆性](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7340306525) · [六素数恢复的上下界](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7340715140)
+
 ## 用平滑素数幂分配门址 {#ou-smoothed-prime-power-native-scheduling}
 
 沿用共用标架的斜率菱形 $d(s)=(\sigma_xas,\sigma_yb(1-s))$，其中 $s$ 是余弦设置的分配概率，$L$ 是两项参考标定的增益下界。 [门址舍入与得分阈值](appendix-a-window-cutoffs-and-path-memory.md#ou-native-64-label-slope-grid)
@@ -305,32 +321,9 @@ $$
 
 ### 闭合误差转动标架所需的累计角长 {#ou-closed-error-exact-holonomy}
 
-`ARGUED` 考虑已输运门误差的连续旋转模型。以 $u(t)$ 表示实验室角扰动，$R'(t)=[u(t)]_\times R(t)$，$R(0)=I$。要求一阶抵消 $\int_0^1u(t)\,dt=0$，累计角长记为 $L=\int_0^1|u(t)|\,dt$。给定末端主转角 $0<\phi\le\pi$，最短累计角长为
+[单侧闭合误差的推导](appendix-g-closed-gate-errors.md#ou-closed-error-exact-holonomy).
 
-$$
-L_{\min}(\phi)=\sqrt{\phi(4\pi+\phi)}.
-$$
-
-按弧长重参数化后，最短角长等价于最小能量 $\frac12\int_0^1|u|^2\,dt$。能量有界时，可取控制弱收敛、旋转一致收敛的子列，其积分方程和端点约束都传到极限。末端旋转非恒等时，联合约束 $\int u=0$ 与 $R(1)$ 的端点微分满秩。否则非零端点乘子会给出形如 $R(t)R(1)^{-1}b$ 的常向量，使 $u(t)$ 限在其固定轴。一阶积分为零便迫使 $R(1)=I$。
-
-能量乘子条件因此给出 $u=p+R(t)w$，其中 $p,w$ 为常向量。求导得 $u'=p\times u$。非平凡闭合控制垂直于 $p$ 并完整转过 $k$ 圈，$|p|=2\pi k$ 且 $k\ge1$。此时
-
-$$
-R(t)=\exp(t[p]_\times)\exp(t[u(0)-p]_\times).
-$$
-
-末端旋转的展开角为 $\sqrt{L^2+4\pi^2k^2}$。要取得主角 $\phi$，大于 $2\pi k$ 的最小展开角是 $2\pi k+\phi$。对 $k$ 取最小得上式，一圈控制达到等号。用共同共轭可指定末端轴。这个界适用于任意分段常值门误差控制，小预算时最大转角的 $L^2$ 首项系数为 $1/(4\pi)$。
-
-带符号旋子的方程 $Q'=uQ/2$ 有相同的满秩论证与旋转极值，而末端公式为 $Q(1)=(-1)^k\exp((u(0)-p)/2)$。若用 $\psi=2\arccos\operatorname{Re}Q(1)\in(0,2\pi]$ 表示带符号转角，最短角长为 $\sqrt{\psi(4\pi+\psi)}$。特别地，$Q(1)=-1$ 首次能在 $L=2\pi\sqrt3$ 达到。两种符号在任意轴上的 Hopf 读数相同，带符号旋子比较仍能区分。[原生门误差模型](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-word-error-transport)
-
-对 $m\ge3$ 个等长扰动组成的正多边形，令总角长为 $L$，$A=\exp(p/(2m))$、$B=\exp(u(0)/(2m))$，其中 $|p|=2\pi$。带符号乘积化为 $A^m(A^{-1}B)^m$。两轴垂直给出 $\operatorname{Re}(A^{-1}B)=\cos(\pi/m)\cos(L/(2m))$。固定 $L$，写 $S=\sqrt{4\pi^2+L^2}$。扣除一整圈后的展开角为
-
-$$
-2m\arccos\!\left(\cos(\pi/m)\cos(L/(2m))\right)-2\pi
-=S-2\pi-\frac{\pi^2L^2}{6Sm^2}+O_L(m^{-4}).
-$$
-
-带符号与射影主角各取相应分支。修正项刻画这族正多边形的收敛速度。[独立核对与四元数复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7298475679)
+[双侧闭合误差的推导](appendix-g-closed-gate-errors.md#ou-bilateral-closed-error-length).
 
 ### 相对拼接误差下的细分标定 {#ou-clock-relative-subdivision}
 
@@ -589,7 +582,7 @@ $$
 
 第二候选使绝对值为 $1/3$ 的横向分量换号，其余两个分量相同。左乘 $p$ 将两读数共同旋转，故候选中点相距 $2/3$。顶点读数都是带符号坐标轴，最小距离为 $\sqrt2$。欧氏读数误差小于 $1/3$ 时，逐段选最近候选即可恢复。上述两词有四对相距 $2/3$ 的中点读数，在允许报告值落在环境欧氏空间时达到该误差阈值。
 
-`ARGUED` 精确恢复可推广至任意已知带符号单位制备。对原生门 $q=u_ap\bar u_b$，若 $h_i(q)=h_i(p)$，则 $r=\bar p q=w+xi$。由 $ru_b=\bar p u_ap$ 的实部得 $w-b_1x=1$。单位圆与正重叠 $w>0$ 迫使 $r=1$。移动弧的 $p,q$ 在右乘的复数域 $\mathbb R+\mathbb R i$ 上线性独立。霍普夫读数相同的另一候选形如 $qc$，其中 $c$ 是单位右相位。两个短弧中点同读给出 $p+qc=(p+q)d$，非零复数 $d$ 吸收了归一化因子。线性独立迫使 $c=d=1$。从已知制备逐段递推即可恢复带符号轨迹。若测量体对角轴 $(i+j+k)/\sqrt3$，制备 $1$ 上的地址 $165$ 与 $455$ 产生不同的正重叠端点，但两条弧上的霍普夫读数各处相同。若用零点谱制备这些门词，还须以经典 RH 为输入，并验证制备规则能够依序实现这些地址。[任意制备的推导、独立复核与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300298124)
+`ARGUED` 精确恢复可推广至任意已知带符号单位制备。对原生门 $q=u_ap\bar u_b$，若 $h_i(q)=h_i(p)$，则 $r=\bar p q=w+xi$。由 $ru_b=\bar p u_ap$ 的实部得 $w-b_1x=1$。单位圆与正重叠 $w>0$ 迫使 $r=1$。移动弧的 $p,q$ 在右乘的复数域 $\mathbb R+\mathbb R i$ 上线性独立。霍普夫读数相同的另一候选形如 $qc$，其中 $c$ 是单位右相位。两个短弧中点同读给出 $p+qc=(p+q)d$，非零复数 $d$ 吸收了归一化因子。线性独立迫使 $c=d=1$。从已知制备逐段递推即可恢复带符号轨迹。若测量体对角轴 $(i+j+k)/\sqrt3$，制备 $1$ 上的地址 $165$ 与 $455$ 产生不同的正重叠端点，但两条弧上的霍普夫读数各处相同。若用零点谱制备这些门词，由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)可用临界线上的纵坐标标定相位，制备规则还须依序实现这些地址。[任意制备的推导、独立复核与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300298124)
 
 ### 两处局部直角的时钟与输运联合读数 {#ou-two-local-right-turn-transport}
 
@@ -793,6 +786,42 @@ $$
 
 还有一个恢复步骤。只要 $Xf$ 或 $Yf$ 在一点非零，取相应方向 $D$，就有 $f=(1-(DK)/(4Df))/2$。从该点起，已恢复的三个方向导数给出其余各点的值。若处处 $Xf=Yf=0$，李括号保证 $f$ 为常数。这个辨识使用带定向的标架读数及其基点变化；单独测量标架旋转角的绝对值会丢失求方向导数所用的符号。
 
+## 临界线制备的原生几何
+
+### 原生弧读数的高度精度界 {#ou-native-arc-height-resolution}
+
+`MODEL` 取黎曼 $\zeta$ 函数的一个非平凡零点，其纵坐标 $\gamma>0$。冻结的经典 RH 定理给出 $\rho=1/2+i\gamma$。采用 Cayley 复数对 $(a,b)\propto(\rho,\rho-1)$ 的单位四元数约定 $q=a-jb$，令 $t=1/(2\gamma)$，制备带符号旋子 $p_t=(t,1,t,1)/\sqrt{2(1+t^2)}$。选择一个原生地址，比较门输出之间的带符号短弧。弧钟读取正重叠。物理应用需要同时实现带符号制备、门与时钟。[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+`ARGUED` 地址 $110,42$ 在 $p_t$ 上给出 $q_\pm=A(t\pm i)/\sqrt{1+t^2}$，其中 $A=(i+k)/\sqrt2$。带符号端点弦长是 $2/\sqrt{1+t^2}$。两端点有相同的 $i$ 轴霍普夫值，与起点的正重叠同为 $t/(1+t^2)$。两条短弧采用共同插值系数 $a,b\ge0$，归一化点 $ap_t+bq_\pm$ 的霍普夫弦差为
+
+$$
+\frac{4abt}{(1+t^2)(a^2+b^2)+2abt}.
+$$
+
+它在 $a=b$ 取最大值 $2t/(1+t+t^2)$。一般地，若端点 $q,q'$ 有相同弧钟和 $i$ 轴读数，整弧读数的最大弦差在中点取得，等于 $\|h_i(p)-h_i(q)\|\|q-q'\|/(\|p+q\|\|p+q'\|)$。写成右相位 $q'=qc$ 后展开二维复行列式即得。上述两词的整弧光学间距随高度按 $1/\gamma$ 衰减，带符号端点弦长趋于 $2$。
+
+`CERT` 当 $0<t\le1/28$ 时，比较重叠分子和三个霍普夫分子的整数系数，得到 $48$ 个正重叠地址的 $20$ 个报告类。任意两个二次分子之差的系数绝对值不超过 $8$。若差多项式非零，$8t+8t^2<1$ 保证最低次非零项决定符号。识别相同的带符号输出后，$12$ 类各含两个输出。在带符号间距至少为 $1$ 的各对中，整弧霍普夫最大弦差的最小值恰为 $2t/(1+t+t^2)$，由 $110,42$ 取得。若遍历所有不同输出，对应最小值是 $2t^2/(2+t^2)$，由 $11,105$ 在带符号间距 $2t/\sqrt{1+t^2}$ 时取得。
+
+`CERT` 改用 $k$ 轴读数，有 $16$ 个射影类各含两个带符号端点。每类的两个对数时间都不同。固定 $K>0$ 且允许环境向量报告时，精确恢复的锐界为向量误差小于 $\sqrt2t/(1+t^2)$，且对数时间误差小于 $(K/2)\log[(1+t)/(1-t)]$。同钟地址 $2,110$ 达到第一个阈值，同读地址 $1,770$ 达到第二个阈值。在 $p_t$ 的原生轨道中，已知带符号起点共轭后仍落在坐标轴上的唯一坐标轴，就是对应的探测轴。原生因子置换带符号坐标轴。每段记录弧对应一个门且重叠为正时，可按此轴逐段恢复。[精确分类、证明与复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
+### 临界线制备的原生轨道与正交转角 {#ou-native-height-right-corners}
+
+`CERT` 固定带符号 Cayley 制备 $P=(t,1,t,1)$，其中 $0<t=1/(2\gamma)\le1/28$，将其归一化为单位旋子。相邻记录顶点由原生门词产生，并以两端点之间的一条锐角短弧计时。原生逆作用可把中点送回 $P$ 并保持原生轨道。设 $V=P\cdot P$，两个不同移动邻端为 $Q,R$，且 $B_Q=P\cdot Q,B_R=P\cdot R>0$。记 $F=V(Q\cdot R)-B_QB_R$，则归一化重叠余量为 $F/V^2$。
+
+加倍 Hurwitz 乘法给出 $144$ 个带符号轨道点。固定中点有 $66$ 个不同的正重叠移动邻端，共 $2145$ 对。对 $0<t\le1/28$ 用最低次非零项验证整数多项式，得到 $|F|\ge4t^4$，单位切向余弦的绝对值至少为 $t^4/(1+t^2+t^4)$。若 $Q\cdot R>0$，直弧与两段弧的对数钟时差至少为 $-K\log(1-t^4)$。此轨道上的各个非退化转角均无法进行精确直角替换，连续检验一次或两次均如此。
+
+邻端地址 $2,110$ 给出 $B_Q=B_R=2t$ 和 $Q\cdot R=2t^2$，达到重叠和切向余弦界。邻端地址 $11,105$ 给出 $B_Q=B_R=2$ 和 $Q\cdot R=2-2t^2$，达到重叠和对数钟差界。上述结论使用记录顶点之间的短弧。当输入取自黎曼 $\zeta$ 函数的零点时，制备须实现指定的带符号提升。[整数多项式枚举与精确界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
+`ARGUED` 长度小于 $\pi/4$ 的短弧被限制在同一个 $t=0$ 顶点上方的六点簇内。$t=0$ 的不同顶点至少相隔 $\pi/3$，每个顶点移动 $\arctan t$。在 $A=(i+k)/\sqrt2$ 处，固定 $A$ 的 Hurwitz 对给出六点 $A(1+tv)/\sqrt{1+t^2}$，其中 $v=\pm i,\pm j,\pm k$。横向腿与对向腿的正对数钟时分别为 $T_s=K\log(1+t^2)$ 与 $T_r=K\log[(1+t^2)/(1-t^2)]$，且 $T_r-2T_s=-K\log(1-t^4)$。此六点簇的最小单位切向余弦绝对值为 $t^2/(2+t^2)$，由两个相反的横向邻端达到。两条各少于 $t^{-2}-1$ 段正长度弧的路径若钟时精确相同，则两种腿的数量分别相同。钟时差是 $T_s$ 和 $T_r-2T_s$ 的整数线性组合，而后一项在此门数上限内的绝对值严格小于 $T_s$。
+
+### 保持霍普夫输入的相位选择可恢复正交转角 {#ou-native-height-phase-corners}
+
+`ARGUED` 将 $P(t)(1+si)$ 归一化为旋子 $p$，其中 $0<s,t\le1/28$。右相位保持 $i$ 轴霍普夫输入。原生门词 $(26,1430)$ 与 $(35,1365)$ 分别实现 $G(q)=i q\bar k$ 与 $H(q)=k q\bar i$，两作用彼此交换且各自平方为恒等。令 $u=(1-s^2)/(1+s^2)$、$v=(1-t^2)/(1+t^2)$。直接展开有 $p\cdot Gp=u$、$p\cdot Hp=v$ 和 $Gp\cdot Hp=uv$。
+
+路径 $Gp,p,Hp,HGp$ 有两个连续正交转角。其四个顶点依次使用归一化制备的参数 $(t,-s),(t,s),(-t,s),(-t,-s)$，故实际起点与 $P(t)$ 的霍普夫投影相同。相邻正重叠依次为 $u,v,u$，直接重叠为 $v$。第一个直角的两段短弧可以保钟替换。完整路径的对数钟时比直弧多 $-2K\log u$，在单位角速度下还比直弧多用 $2\arccos u=4\arctan s$。当 $s=0$ 时，首尾两段弧均退化为零长度。
+
+`CERT` 也可通过相位选择得到一个精确直角，其两邻端各由中点施加一个原生地址取得。对地址 $11,105$，记 $A=1-t^2-t^4$、$B=2-2t+t^2+2t^3-t^4$。未归一化重叠余量是 $-4(t^4-Bs^2-As^4)$，在 $s=t^2\sqrt{2/(B+\sqrt{B^2+4At^4})}$ 处为零。在所选高度带，两段弧的重叠均为正且小于一。[原生门词、相位计算与精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
 ## 实旋子射线上的标定
 
 对四条指定的混合交换子回路，用三条已标定射线可以检验负分量共用的双侧标架。[制备、稳定性与复算](appendix-a-hopf-fiber-clocks.md#ou-fiber-real-spinor-ray-calibration)
@@ -879,6 +908,16 @@ $$
 若仪器只给出标量，可以在 $u^\perp$ 内选取单位探测方向 $d_j$，让每路读取 $d_j\cdot Ra$。对同一个 $R$，单路精确读数在最坏情况下仍允许探测圆上的两个对径点，最坏欧氏误差为 $r$，单位球面上的最坏弦距为 $\sqrt{2-2|t|}$。两路不平行时，读出矩阵的最小奇异值为 $\sigma=\sqrt{1-|d_1\cdot d_2|}$。若两路合计的欧氏误差至多为 $\eta$，在上面的两种误差公式中用 $q=\min(1,\eta/(s\sigma))$ 代替 $q_0$ 即得精确值。沿最小奇异向量取弦，其两端的读数可共用一个带噪中点，这给出下界。两方向垂直时 $\sigma=1$，达到最小误差增益。 [同转动标量探测的上下界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7271832126)
 
 对张成 $u^\perp$ 的多路探测方向，若噪声预算改为每路各有 $|e_j|\le\eta$，令 $M$ 的第 $j$ 行是 $d_j^\top$，并令 $\tau=\min_{\|z\|_2=1}\|Mz\|_\infty$，其中 $z\in u^\perp$。探测轴在模 $\pi$ 的圆上最大间隔为 $\Delta_{\max}$ 时，$\tau=\cos(\Delta_{\max}/2)$。噪声低于饱和阈值时，两种精确误差使用 $q=\eta/(s\tau)$。在探测圆上取三个点，使其凸包包含圆心。计算三点在各路上的读数范围，取最宽的一路。在所有这类三点中将此宽度取到最小，再除以二，就得到饱和阈值。达到阈值时三个点可共用一次读数，误差取 $q=1$。例如三条等间距轴给出阈值 $3s/4$。若 $r>0$，欧氏最坏误差在这里从左极限 $\sqrt3\,r/2$ 跳到 $r$。 [逐路误差下的饱和证据](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272230163)
+
+`ARGUED` 同一对标定方向可以兼顾保真度反演和切线读数。取沿 $i$ 轴的射影旋子 $[w:x]$，令 $e^{i\phi}=(w+ix)^2/(w^2+x^2)$，用横向探针 $j$ 读出相位。记 $v=(\cos\phi,\sin\phi)$，两条单位参考方向 $u_0,u_\beta$ 的较短角距为 $0<\beta<\pi$。两路保真度为 $\kappa_a=(1+u_a\cdot v)/2$。以这两个方向为行组成矩阵 $U$，则 $\Delta\kappa=U\Delta v/2$，而 $UU^T$ 的特征值为 $1\pm\cos\beta$。所以以欧氏范数衡量保真度差时，最坏弦长反演增益为 $2/\sqrt{1-|\cos\beta|}$。取平行于最小奇异方向的单位圆弦即可达到此值。
+
+再用这对方向定义切线图 $x_a=\tan((\phi-a)/2)$，以直径为长度单位。对长为 $d$、中点相位为 $m$ 的闭弧，设 $\rho_a\in[0,\pi]$ 为 $m$ 到图的极点 $a+\pi$ 的圆周距离。图覆盖整条弧当且仅当 $\rho_a>d/2$，此时由正切差公式，端点坐标差的绝对值为 $2\sin(d/2)/(\cos(d/2)-\cos\rho_a)$。应选极点较远的图。两极点相距 $\beta$，故 $\max(\rho_0,\rho_\beta)\ge\beta/2$，而较短极点连弧的中点达到等号。因此 $0<d<\beta$ 时，所有闭弧中择优后的最大坐标差为 $2\sin(d/2)/(\cos(d/2)-\cos(\beta/2))$。
+
+若保真度反演增益的上限为有限的 $K\ge2$，可行角距须满足 $|\cos\beta|\le1-4/K^2$。最坏切线坐标差随 $\beta$ 严格递减，因此实圆上的最佳角距是 $\beta_*=\arccos(4/K^2-1)$，并给出
+$$
+B_*(d)=\frac{2\sin(d/2)}{\cos(d/2)-\sqrt2/K},\qquad 0<d<\beta_*.
+$$
+令 $d\downarrow0$，得到每弧度的最坏局部增益 $1/(1-\sqrt2/K)$。若 $\beta_*\le d\le\pi$，每种可行角距都允许一条长为 $d$ 的闭弧包含两图极点。若参考旋子限于有理射影点，达到上述实圆最优值还要求这些点能实现 $\beta_*$。 [双方向标定推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280802)
 
 顺序探测还需要一个漂移预算。保留第一路精确读数，并把目标定义为首次读数时的 $Rw$。若第二次测量的转动相对首次只绕 $u$ 漂移，且角度绝对值不超过 $\delta$，垂直探测方向仍使最坏误差最小。取垂直方向且第二路标量误差至多为 $\eta$ 时，两种精确误差公式中的参数变为 $q=\sin\min\{\pi/2,\,\delta+\arcsin\min(1,\eta/s)\}$。第一路固定一对镜像相位，第二路恰在其可行读数区间相交时无法区分两者。在垂直配置中，即使两次标量读数都精确，最坏欧氏误差仍为 $r\sin\min(\delta,\pi/2)$。一般两轴之间的锐角若不大于 $\delta$，允许的漂移可以把二者对齐，误差已饱和。此处的输入方向和漂移轴均已精确标定。 [顺序探测的误差界与标定条件](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7272569217)
 
