@@ -1080,6 +1080,20 @@ $$
 
 每条允许路线在 $K_h$ 的每个补区间内始终沿同一轴运动。在任一这样的开隙内选一个有紧支撑的非对称光滑脉冲 $d$，把脉冲在该隙内作时间反转，并在其余时间保持相同。新旧时程逐点有差异，但该隙上的 $\int d$ 和两轴固有时率各自的积分均保持不变。于是全部相位读数和全部终点钟都相同。任意正的最短停留时间都会在出发和抵达附近留下这种歧义。
 
+<a id="mirror-arc-three-turn-rational-band-calibration"></a>
+
+**三次直角转向都安排在有理时刻时，哪些偶次谐波能被看见？** `MODEL` 在[克利福德环面的三转向实验](#mirror-arc-three-turn-clock-and-phase-sufficiency)中取 $H=T/2$，设第一轴时间集为 $S=[0,a]\cup[a+c,H+c]$，其中 $0<a,c<H$。输入的度规时程为 $d(t)=\epsilon\cos(\omega_k t+\phi)$，$\omega_k=2\pi k/H$，$k$ 为正整数。用同一输入比较三转向与第一轴占 $[0,H]$ 的一次转向实验。分别制备 $\phi=0$ 与 $\phi=\pi/2$，从两个相位差读数取欧氏长度，并除以 $\epsilon s/\sqrt2$，定义响应 $G_k$。实际读数取足够小的已知振幅以便解缠。用两种输入相位，可避免单个实分量恰好为零。
+
+`ARGUED` 一次转向在这些频率上给出零修正。三转向的复积分 $\int_S e^{i\omega_k t}dt=(e^{i\omega_k a}-1)(1-e^{i\omega_k c})/(i\omega_k)$，而两路线相减给出两倍该积分。于是
+
+$$
+G_k=\frac{4H}{\pi k}\left|\sin(\pi k a/H)\sin(\pi k c/H)\right| .
+$$
+
+无论预先选多少个有理时刻方案，只要方案数有限，取所有分母的一个公倍数为 $k$ 就使这些读数同时为零。若预先指定频带 $1\le k\le K$，则可仅用一套有理时刻给每个频率正的响应下界。令 $\alpha=(\sqrt5-1)/2$ 并取首个 $q\ge4K$ 的斐波那契数，以前一个斐波那契数作 $p$。选择 $a=c=Hp/q$。例如 $K=64$ 时只需在半拍的 $233/377$ 处规定这个时长。
+
+若 $m$ 是最近于 $k\alpha$ 的整数，$\alpha'=(-1-\sqrt5)/2$ 是共轭根，则 $|(k\alpha-m)(k\alpha'-m)|=|m^2+km-k^2|\ge1$ 且 $|k\alpha'-m|\le\sqrt5 k+1/2<3k$，故 $\|k\alpha\|\ge1/(3k)$，这里 $\|\cdot\|$ 表示到最近整数的距离。相邻斐波那契数满足 $|\alpha-p/q|<1/q^2$（令 $q=F_n$，则 $|F_n\alpha-F_{n-1}|=\alpha^n<1/F_n$）。因此对 $k\le K$ 有 $\|kp/q\|\ge1/(3k)-k/q^2>1/(4k)$。代入 $|\sin(\pi x)|\ge2\|x\|$ 得到 $G_k\ge H/(\pi k^3)$。转向时刻均是半拍的有理份额。频带上端的仪表灵敏度仍需与这个下界比较。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

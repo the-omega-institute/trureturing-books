@@ -1080,6 +1080,20 @@ Continuity includes the endpoints. The two turns of a sliding half-window and th
 
 Every admissible route stays on the same axis throughout any one interval outside $K_h$. Place an asymmetric smooth pulse of compact support in such an open gap, reverse its time profile inside that gap and keep the rest of the history fixed. The two histories differ pointwise, yet the integral of $d$ and the separate integrals of both axial proper-time rates over the gap are preserved. Hence all phase readings and terminal clocks agree. Any positive minimum dwell time leaves this ambiguity near departure and arrival.
 
+<a id="mirror-arc-three-turn-rational-band-calibration"></a>
+
+**Which even harmonics can three right-angle turns reveal when their timings are rational?** `MODEL` In the [three-turn Clifford-torus experiment](#mirror-arc-three-turn-clock-and-phase-sufficiency), put $H=T/2$ and take the first-axis set $S=[0,a]\cup[a+c,H+c]$ with $0<a,c<H$. Drive the metric by $d(t)=\epsilon\cos(\omega_k t+\phi)$, where $\omega_k=2\pi k/H$ and $k$ is a positive integer. Compare the three-turn route to the one-turn route with first-axis set $[0,H]$ under the same input. Prepare $\phi=0$ and $\phi=\pi/2$, take the Euclidean norm of the two phase differences and divide by $\epsilon s/\sqrt2$ to define the response $G_k$. Use a sufficiently small known amplitude to unwrap the readout. Two input phases cover the case where one real component vanishes.
+
+`ARGUED` The one-turn route gives zero correction at these frequencies. The complex integral on the three-turn route is $\int_S e^{i\omega_k t}dt=(e^{i\omega_k a}-1)(1-e^{i\omega_k c})/(i\omega_k)$. Subtracting the route readings doubles this integral, giving
+
+$$
+G_k=\frac{4H}{\pi k}\left|\sin(\pi k a/H)\sin(\pi k c/H)\right| .
+$$
+
+Any finite collection of rational timings has a common blind frequency. Taking $k$ to be a common multiple of their denominators makes every response zero. For a specified band $1\le k\le K$, however, a single rational schedule gives an explicit positive lower bound throughout the band. Put $\alpha=(\sqrt5-1)/2$, take the first Fibonacci number $q\ge4K$ and let $p$ be the preceding Fibonacci number. Set $a=c=Hp/q$. For example, $K=64$ uses a duration of $233/377$ of a half-run.
+
+Let $m$ be a nearest integer to $k\alpha$, and let $\alpha'=(-1-\sqrt5)/2$ be its algebraic conjugate. Then $|(k\alpha-m)(k\alpha'-m)|=|m^2+km-k^2|\ge1$ and $|k\alpha'-m|\le\sqrt5 k+1/2<3k$. Hence $\|k\alpha\|\ge1/(3k)$, where $\|\cdot\|$ is distance to the nearest integer. Consecutive Fibonacci numbers satisfy $|\alpha-p/q|<1/q^2$, since for $q=F_n$ one has $|F_n\alpha-F_{n-1}|=\alpha^n<1/F_n$. For $k\le K$ it follows that $\|kp/q\|\ge1/(3k)-k/q^2>1/(4k)$. Using $|\sin(\pi x)|\ge2\|x\|$ gives $G_k\ge H/(\pi k^3)$. The laboratory timings are rational fractions of a half-run. Detectability near the top of the band still depends on the instrument's sensitivity at this gain.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
