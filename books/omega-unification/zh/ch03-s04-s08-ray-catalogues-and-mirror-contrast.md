@@ -788,65 +788,23 @@ $$
 
 <a id="mirror-singlet-fejer-harmonic-difference"></a>
 
-**同一延迟下，相邻的单态自旋阶数能恢复哪一项零点谐波？** `MODEL` 比较恒等旋转与 $q_\gamma=\cos(s\gamma/2)+i\sin(s\gamma/2)$。每轮在旋子一侧的全部 $N$ 次调用中复用同一泊松带符号纵坐标 $\gamma$。制备并检验两侧自旋 $N/2$ 表示之间的单态，记平均回返概率为 $P_N(s)$，令 $M(t)=\mathbb E\cos(t\gamma)$。相对旋转在此表示下的对角相位为 $e^{i(N/2-j)s\gamma}$，其中 $0\le j\le N$。将归一化相位和取模平方，按下标差 $k$ 计数，得到 Fejér 权重
-$$
- A_N=(N+1)^2P_N=(N+1)+2\sum_{k=1}^N(N+1-k)M(ks).
-$$
-定义 $P_0=A_0=1$、$A_{-1}=0$。对三角形权重作二阶差分，对每个 $N\ge1$ 得 $2M(Ns)=A_N-2A_{N-1}+A_{N-2}$。对归一化为总概率一的有限零点目录，同一恒等式也成立。[自旋单态回返振幅](#mirror-native-parallel-angle-comparator)
-
-`ARGUED` 若每项所测概率的加性误差绝对值至多为 $\varepsilon$，此反演的最大误差为 $C_N\varepsilon$，其中 $C_1=2$、$C_2=17/2$，$N\ge3$ 时 $C_N=2N^2+1$。这些常数是所测概率系数的绝对值之和，零次调用的读数精确已知。若一个仿射恒等式要求对全泊松零点律的所有延迟都成立，则再添加有限多个同延迟阶数也不能降低系数绝对值之和。事实上，$1,M(s),\ldots,M(Ks)$ 作为正延迟的函数线性无关。最高的非常数谐波是唯一在 $(\log2)/K$ 处发生斜率跳变的一项。由高阶向低阶递推，任何恒为零的组合中各项系数都须为零。因此由三角形公式，反演中各阶系数均唯一，常数项由 $P_0$ 固定。[全谱斜率跳变](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+[同一延迟下，相邻的单态自旋阶数能恢复哪一项零点谐波？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-fejer-harmonic-difference)
 
 <a id="mirror-singlet-positive-law-minimax"></a>
 
-**相位概率律的正性或非线性处理，能否改善同一延迟的最坏误差？** `ARGUED` 固定非零延迟，允许共用相位服从圆上任意偶概率律。各阶单态回返均可测量，每项回返概率分别允许至多 $\varepsilon$ 的绝对误差。当 $N\ge3$、$0<\varepsilon\le1/[4(3N^2+2)]$ 时，估计第 $N$ 个余弦矩的最小最坏误差恰为 $(2N^2+1)\varepsilon$，允许非线性估计也一样。上界由[三个相邻阶数](#mirror-singlet-fejer-harmonic-difference)给出。
-
-从圆周均匀相位律出发，其第 $j$ 阶回返为 $1/(j+1)$。令 $d_N=d_{N-2}=\varepsilon$、$d_{N-1}=-\varepsilon$，其余 $d_j=0$。写 $D_j=(j+1)^2d_j$，对 $k\ge1$ 令 $b_k=(D_k-2D_{k-1}+D_{k-2})/2$，负下标的 $D_j$ 延拓为零。只有 $k\le N+2$ 各项可能非零。两个偶密度
-$$
- \frac{1\pm2\sum_{k=1}^{N+2}b_k\cos(k\theta)}{2\pi}
-$$
-均已归一化，且由 $2\sum_k|b_k|\le4\varepsilon(3N^2+2)\le1$ 知它们处处非负。由余弦正交性，二者的余弦矩分别为 $\pm b_k$。用三角形权重对二阶差分求和即恢复 $D_j$，故两种相位律在所有阶数的回返概率与均匀律之差恰为 $\pm d_j$。均匀律的整组读数与两者同时相容，而二者的第 $N$ 个余弦矩分别为 $\pm(2N^2+1)\varepsilon$。该下界针对允许任意偶相位律的未知制备。零点目录确定时，其余弦矩也可直接按目录权重计算。
+[相位概率律的正性或非线性处理，能否改善同一延迟的最坏误差？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-positive-law-minimax)
 
 <a id="mirror-singlet-fejer-prime-scaling"></a>
 
-**提高自旋阶数并缩短每次调用的延迟，素数幂折点怎样变化？** `ARGUED` 先固定阶数 $N\ge1$。使用[冻结的临界线定理](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18)，取居中、宽度为一的带符号全谱 $M=F_1$，其中 $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ 为按重数计的总配对权重。在 $s=(a/b)\log p$ 处，单态回返概率的斜率右极限减左极限为
-$$
- J_N(s)=\frac{2b\log p}{(N+1)^2Z}
- \sum_{\ell=1}^{\lfloor N/b\rfloor}\ell(N+1-b\ell)p^{-a\ell/2},
-$$
-其中 $p$ 为素数，$a,b$ 为互素正整数。只有次数 $k=b\ell$ 的谐波在这里遇到素数幂，各项均为正，该式列尽正延迟上的所有跳变。首个折点在 $s=(\log2)/N$，斜率跳变为 $2N\log2/((N+1)^2 Z\sqrt2)$。[单态谱权重](#mirror-singlet-fejer-harmonic-difference) · [全谱素数幂跳变](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-现在固定 $x=(N+1)s>0$ 并令 $N$ 增大。由 $M$ 的连续性，归一化的 Fejér 加权和是收敛的黎曼和，得到
-$$
- H(x)=\lim_{N\to\infty}P_N(x/(N+1))
- =2\int_0^1(1-u)M(xu)\,du
- =\frac{2}{x^2}\int_0^x(x-t)M(t)\,dt.
-$$
-因此 $(x^2H)''=2M$，$H$ 在正延迟上有连续的二阶导数。对于素数幂 $n$，$H$ 在 $x=\log n$ 处的三阶导数右极限减左极限为 $2\Lambda(n)/(Z\sqrt n\,(\log n)^2)$。在两侧的开区间分别对 $x^2H$ 求导，再用低阶导数的连续性，即得该式。有限阶的首个折点在 $x=(1+1/N)\log2$，转换为 $x$ 坐标后，其一阶导数跳变为 $2N\log2/((N+1)^3 Z\sqrt2)$。极限中的三阶导数读数由积分公式给出。若仅使用有限零点目录，同一积分在 $x>0$ 光滑。
+[提高自旋阶数并缩短每次调用的延迟，素数幂折点怎样变化？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-fejer-prime-scaling)
 
 <a id="mirror-native-third-turn-order-reference"></a>
 
-**同一对原生门先后对调，终点何时能读出拼接次序？** `MODEL` 固定同一手的两条不同体对角线，绕各线走一个三分之一转。记两个单位旋子为 $A,B$，比较编译所得的代数乘积 $AB,BA$，先走 $B$ 再走 $A$ 得到 $AB$。这里读出单量子比特因子。通道的归一化 Choi 内积在固定泡利基中等于两个单位四元数的实内积，换代表的符号不影响其绝对值。
-
-`ARGUED` 一般地，若两腿的空间转角为 $\alpha,\beta$，单位轴为 $n,m$，则
-$$
-\langle AB,BA\rangle
-=1-2\sin^2(\alpha/2)\sin^2(\beta/2)\bigl(1-(n\cdot m)^2\bigr).
-$$
-两个乘积的实部相同。其虚部之差为 $2\operatorname{Im}(A)\times\operatorname{Im}(B)$，由两单位向量的弦距公式即得上式。原生三分之一转有 $\sin^2(\alpha/2)=\sin^2(\beta/2)=3/4$，不同体对角线满足 $(n\cdot m)^2=1/9$，代入恰得零。因此，若两门的方向与转向已经相对于实验室标定，给未知门字调用一次就可用一对正交 Choi 态识别这两种次序。在两条正交轴上各走半转，上式反而取 $-1$；此时射影通道相同，符号留在旋子提升上。
-
-若在两个假设下使用相同的有向门对抽样律，再独立抽一个未记录的均匀空间转架共同作用在这对门上，然后只给观察者编译后的一个词，$AB$ 与 $BA$ 甚至具有完全相同的随机通道律。给定原门，它们的实部及虚部长度逐项相同，而均匀转架把任一非零虚部的方向变为均匀。重复调用那个固定的编译词也只是在探测同一分布。若另给一个由本轮同一对有向门生成的 $AB$ 参考，各调用参考与样品一次，两个 Choi 输出的反对称投影在次序相同时永不点击，反序时则以 $(1-|\langle AB,BA\rangle|^2)/2=1/2$ 点击。这里的参考保留了两路共同的坐标架与转向。 若允许把输入跨两个词制成[自旋单态](#mirror-native-singlet-redraw-comparison)，同一组调用的单态返回概率就是 $|\langle AB,BA\rangle|^2$；在本例中，一次匹配参考与一次样品调用已能确定地区分同序与反序。
+[同一对原生门先后对调，终点何时能读出拼接次序？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-native-third-turn-order-reference)
 
 <a id="mirror-native-order-class-bit-reference"></a>
 
-**若观察者多记一比特，能把反序检出率提高多少？** `MODEL` 使用[同轮的正序参考与未知次序样品](#mirror-native-third-turn-order-reference)，每个词各以一个独立的最大纠缠探针调用一次。两门的体对角线不同，原转向独立公平，坐标架共同均匀转动。正序与反序的 Choi 向量记作 $q,r$，有 $q\cdot r=0$。保留原有三分之一转的正实部代表，其乘积的实部 $c$ 在两种次序下相同，等概率为 $0$ 或 $1/2$。要求测量在次序相同的输入上绝不告警。
-
-`ARGUED` 给定 $c=1/2$，同序态为 $q\otimes q$，其中 $q=(1/2,\sqrt3\,n/2)$，$n$ 遍历单位球面。它们张成十维对称空间中的九维子空间。的确，沿一条方向及反向取差给出三个一次球面坐标；无迹二次型给出五个独立方向；剩下一项为常数。唯一缺失的对称方向为
-$$
-w=\frac{3|00\rangle-\sum_{j=1}^3|jj\rangle}{\sqrt{12}},
-$$
-这里 $|0\rangle$ 为标量 Choi 基向量。反序态在反对称子空间的权重是 $1/2$。又因 $q_0r_0=1/4$ 且虚部内积为 $-1/4$，它在 $w$ 上的权重为 $1/12$。同时读取这两个正交事件就以 $7/12$ 的概率检出反序。零误报测量必须消去同序态的整个张成空间，这个数已经最优。
-
-给定 $c=0$ 时，两旋子纯虚，同序态张成三维轴空间的整个对称平方，最佳检出率为 $1/2$。若两个类别都可能出现却没有类别记录，纯虚同序态在 $w$ 上有非零分量，两类同序态合起来张满十维对称空间，于是同一测量的最佳无误报检出率也是 $1/2$。若记忆留存本轮的类别比特，就可逐类选择测量，平均达到 $(7/12+1/2)/2=13/24$。这些最优值均针对上述两个固定 Choi 探针及共同转架的实验。
+[若观察者多记一比特，能把反序检出率提高多少？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-native-order-class-bit-reference)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
