@@ -298,6 +298,7 @@
       - [E.8.1.14 全维度弦图重构的 König–Lewis–Lin 界与严格间隙](appendix-e-s08-s01-s14-all-dim-kll-chordal-gap.md)
       - [E.8.1.15 四顶点四元数拟合与精确边](appendix-e-s08-s01-s15-round-k4-fit.md)
       - [E.8.1.16 公共边的局部稳定性](appendix-e-s08-s01-s16-round-k4-local-stability.md)
+      - [E.8.1.17 有限页能以多快的速度逼近固定边半径](appendix-e-s08-s01-s17-critical-exponent.md)
     - [E.8.2 玻恩权重、动力学与系综](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 轨道、观察者与复结构](appendix-e-s08-s03-orbits-and-structure.md)
 - [附录 F 排除球、面极性与自旋因子定向分类](appendix-f.md)
