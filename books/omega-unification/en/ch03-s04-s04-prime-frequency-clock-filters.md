@@ -154,105 +154,11 @@ To bound $M$, use the phase variable $d\gamma$ and sample one circle on an equal
 
 <a id="ou-prime-pair-signed-tail"></a>
 
-**Equal-response windows for adjacent prime powers.** `MODEL` In the [composable smoothing windows](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows), averaging along a slope depends only on the mean displacement.
+**Equal-response windows for adjacent prime powers.** `MODEL` Convolve a tent with either a linear or a quadratic density of the same half-width and zero mean. The two calibrated centers read the weights of $8$ and $9$.
 
-Take $\ell=\log8$, $d=\log(9/8)/8$, $b=7d$, and centers $c_L=\ell+2d$ and $c_R=\ell+6d$. Define
+`ARGUED` Both kernels give diagonal response $5/7$, cross-response $1/7$ and inverse gain $7/4$ in the maximum norm. With cutoff $|\gamma|\le H$, the signed bias for the linear density has a nonzero $H^{-3}$ term. The quadratic density avoids those resonances, giving a bias of $O(H^{-4}\log(2H))$. Comparing the original and swapped weights at finite height requires a truncation calibration for each ordering.
 
-$$
-T_b(x)=(1-|x|/b)_+,\qquad
-p_k(x)=\frac{k+1}{2d}(1-|x|/d)_+^k,\qquad
-W_k=T_b*p_k,\quad k=1,2 .
-$$
-
-Here $y_+=\max(y,0)$. Both $p_k$ are even probability densities supported on $[-d,d]$. The union of the positive-frequency windows is $[\ell-6d,\ell+14d]$. The inequalities $8^7>7^4\,9^3$ and $10^4\,8^3>9^7$ place it strictly inside $(\log 7,\log 10)$. (`CERT` [144-bit certificate and output](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540))
-
-`ARGUED` At offsets $2d$ and $6d$, the probability averages stay on the affine segments of the tent over $[d,3d]$ and $[5d,7d]$, respectively. Thus $W_k(2d)=5/7$ and $W_k(6d)=1/7$. Ordering the two readings by center gives the full response and inverse
-
-$$
-Y=Aw,\quad w=(w_8,w_9)^{\mathsf T},\quad w_n=\frac{\Lambda(n)}{\sqrt n},
-\qquad
-A=\frac17\begin{pmatrix}5&1\\1&5\end{pmatrix},\qquad
-A^{-1}=\frac1{24}\begin{pmatrix}35&-7\\-7&35\end{pmatrix}.
-$$
-
-`MODEL` Treat the weights at the two known addresses as model inputs. When comparing a pair of weights with its swap, label the reports by the left and right window centers. Write the reported pair as $Y(w)+e$, allowing any error pair $e$ in the closed box $[-\eta,\eta]^2$, with $\eta\ge0$.
-
-`ARGUED` Write $Pw=(w_9,w_8)^{\mathsf T}$. The response matrix above gives $Y(w)-Y(Pw)=(4/7)(w_8-w_9)(1,-1)^{\mathsf T}$. The centers are $(4/7)|w_8-w_9|$ apart in each coordinate, so the boxes are disjoint exactly when $2\eta<(4/7)|w_8-w_9|$. When the distance is positive and equals $2\eta$, they meet only at the midpoint of the centers. For error-free readings, $Y_L+Y_R=(6/7)(w_8+w_9)$ and $|Y_L-Y_R|=(4/7)|w_8-w_9|$. Once the window labels are dropped, the unordered readings and these two quantities determine each other.
-
-`ARGUED` Now use the actual zeta zeros under classical RH [@thm-ou-ch03-imported-rh]. The projection $\rho\mapsto\gamma$ can be inverted by $\rho=1/2+i\gamma$ and counts each occurrence with its analytic multiplicity. An even test folds together the conjugate halves, and $\zeta(1/2)\ne0$ excludes ordinate $0$. With the angular-frequency convention $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$, use
-
-$$
-\begin{aligned}
-V_{k,c}(s)&=W_k(s-c)+W_k(s+c),\\
-h_{k,c}(t)&=\frac b\pi\cos(ct)\operatorname{sinc}^2(bt/2)\phi_k(t),\\
-\phi_1(t)&=\frac{2(1-\cos z)}{z^2},\qquad
-\phi_2(t)=\frac{6(1-\operatorname{sinc}z)}{z^2},\qquad z=dt .
-\end{aligned}
-$$
-
-Here $\operatorname{sinc}z=\sin z/z$ with value one at zero. By convolution, $\phi_k$ is the characteristic function of $p_k$. Integrating $(k+1)\int_0^1(1-u)^k\cos(zu)\,du$ by parts gives the stated formulas, each extending continuously to one at zero. Both $h_{k,c}$ are entire and decay as $O((1+|\Re t|)^{-4})$ on each fixed horizontal strip.
-
-`ARGUED` Guinand–Weil gives $Y_{k,c}=\sum_{n\ge2}w_n W_k(\log n-c)=C_{k,c}-\pi\sum_\gamma h_{k,c}(\gamma)$. The background $C_{k,c}$ includes the two pole terms and the gamma term.
-
-The constant terms vanish because $\int h_{k,c}(t)\,dt=V_{k,c}(0)=0$. In the series for $\psi=\Gamma'/\Gamma$, express $(j+1/4+it/2)^{-1}$ by a Laplace integral, rescale its variable to $2s$, and take the real part using evenness. Fourier inversion at $t=\pm i/2$ supplies the pole terms. This gives
-
-$$
-C_{k,c}=\int_0^\infty V_{k,c}(s)
-\left[e^{s/2}+e^{-s/2}-\frac{e^{-s/2}}{1-e^{-2s}}\right]\,ds .
-$$
-
-The finite digamma sums are bounded by $O(\log(2+|t|))$ on the real axis, which is integrable against $h_{k,c}$. On the frequency side the exponential series converges uniformly on the support, which stays away from zero. [Guinand–Weil formula, Lemma 5](https://arxiv.org/pdf/1309.1526v1#page=6) · [Digamma series, equation 5.7.6](https://dlmf.nist.gov/5.7.E6)
-
-**Which frequencies leave a cubic term?** `ARGUED` Retain $|\gamma|\le H$ and use the same background to form $Y_{k,c,H}$. The bias $E_{k,c}=Y_{k,c,H}-Y_{k,c}$ equals $\pi\sum_{|\gamma|>H}h_{k,c}(\gamma)$. The unit-height zero count is $O(\log(2+|t|))$, yielding an absolute-sum bound of $O(H^{-3}\log(2H))$ for both kernels. The signed sum also uses the phases of the terms.
-
-Fix $\lambda>0$ and put $D_\lambda=\Lambda(e^\lambda)e^{-\lambda/2}$, with value zero away from prime powers. Divide the fixed-frequency Landau formula by $e^{\lambda/2}$ to obtain $S_\lambda(t)=\sum_{0<\gamma\le t}e^{i\lambda\gamma}=-D_\lambda t/(2\pi)+R_\lambda(t)$, with $R_\lambda(t)=O_\lambda(\log(2t))$. Partial summation of this right-closed prefix gives, for $m>1$,
-
-$$
-\sum_{\gamma>H}\frac{e^{i\lambda\gamma}}{\gamma^m}
-=-\frac{D_\lambda}{2\pi(m-1)H^{m-1}}
- -\frac{R_\lambda(H)}{H^m}
- +m\int_H^\infty \frac{R_\lambda(t)}{t^{m+1}}\,dt .
-$$
-
-The last two terms together are $O_\lambda(H^{-m}\log(2H))$. The value $R_\lambda(H)$ accounts for the endpoint even when $H$ equals a zero ordinate. The linear density term is real, so only the cosine tail contains it. [Fixed-frequency Landau sum, Gonek's equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1) · [Original project discussion of the sharp endpoint, #1927](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7290785838)
-
-Pairing positive and negative ordinates gives $E_{k,c}=(4/b)\sum_{\gamma>H}(1-\cos b\gamma)\cos(c\gamma)\phi_k(\gamma)/\gamma^2$. For $p_1$ the tail is
-
-$$
-E_{1,c}=\frac8{bd^2}\sum_{\gamma>H}
-\frac{(1-\cos b\gamma)(1-\cos d\gamma)\cos(c\gamma)}{\gamma^4}.
-$$
-
-The numerator has frequencies $c$, $c\pm b$, $c\pm d$, and $c\pm b\pm d$, all on the grid $\ell+jd$ with $-6\le j\le14$. Only $j=0,8$ can match prime powers. The only matches are $c_L+b-d=\log 9$ for the left window and $c_R-b+d=\log 8$ for the right. Both cosine coefficients are $1/4$.
-
-For $p_2$, the constant in the numerator of $\phi_2$ leaves only $c,c\pm b$. The indices $-5,2,9$ on the left and $-1,6,13$ on the right miss both addresses. The quadratic density still has a corner at its center, so $\phi_2$ retains its leading inverse-square term.
-
-The part containing $\operatorname{sinc}(d\gamma)$ carries an extra $1/\gamma$ and is a sine combination on the same fixed frequency set. The imaginary part of the partial summation formula bounds it by $O(H^{-5}\log(2H))$. In left-to-right order, the bias vectors are
-
-$$
-E_1(H)=-\frac{(w_9,w_8)^{\mathsf T}}{3\pi bd^2 H^3}
-       +O(H^{-4}\log(2H)),\qquad
-E_2(H)=O(H^{-4}\log(2H)).
-$$
-
-With fixed windows and backgrounds, the first kernel's recovery bias has a nonzero cubic term. The ratio of the second kernel's recovery bias to the first's, measured in the maximum norm, is $O(\log(2H)/H)$.
-
-`MODEL` To compare the two hypotheses at a finite height $H$, specify a calibrated truncated reading $Y_{k,H}(v)$ for each $v\in\{w,Pw\}$ and define $E_k(H;v)=Y_{k,H}(v)-Av$. The report is $Y_{k,H}(v)+e$, allowing any error in the closed box $\|e\|_\infty\le\eta_{\rm rep}$ with $\eta_{\rm rep}\ge0$. For the actual $\zeta$ spectrum above this gives $E_k(H;w)=E_k(H)$. The swapped hypothesis needs its own specified truncated reading.
-
-`ARGUED` After applying $A^{-1}$, the exact worst error relative to $v$ is $\|A^{-1}E_k(H;v)\|_\infty+7\eta_{\rm rep}/4$. Choose a recovery coordinate with maximal absolute truncation bias. Align the signs of the errors with its inverse row, choosing their overall sign to add to the bias. The report boxes are disjoint exactly when $\|Y_{k,H}(w)-Y_{k,H}(Pw)\|_\infty>2\eta_{\rm rep}$. If only upper bounds on the two bias norms are available, add the larger bound to $\eta_{\rm rep}$ to get a common enclosing radius around the full-reading centers. Disjoint enclosing boxes suffice for discrimination.
-
-`CERT` The table covers the actual ζ spectrum with $w=(\log 2/\sqrt 8,\log 3/3)^{\mathsf T}$, both kernels $k=1,2$, cutoffs $H=128,256,512,1024$, and zero reporting error. Use $144$-bit Arb ball arithmetic in python-flint 0.9.0 and the right-closed prefix of the actual positive ordinates, counted with analytic multiplicity. [144-bit certificate and output](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
-
-Split the background integral in $s=c+du$ at $u=-8,-7,-6,-1,0,1,6,7,8$. Subtract the finite zero sum and the exact prime-side reading. The table gives rounded values of $\|A^{-1}E_k(H)\|_\infty$.
-
-| Cutoff $H$ | Positive ordinates | Linear density $p_1$ | Quadratic density $p_2$ |
-| ---: | ---: | ---: | ---: |
-| 128 | 42 | $3.80163748\times10^{-3}$ | $4.86480999\times10^{-3}$ |
-| 256 | 111 | $2.08240941\times10^{-4}$ | $4.54990211\times10^{-4}$ |
-| 512 | 278 | $8.66065399\times10^{-6}$ | $3.85650966\times10^{-5}$ |
-| 1024 | 668 | $2.99785059\times10^{-6}$ | $2.92774175\times10^{-6}$ |
-
-The biases reverse order by size between $H=512$ and $1024$.
+`CERT` For the actual $\zeta$ spectrum and zero reporting error, the recovery bias for the quadratic density is larger at $H=512$ and smaller at $H=1024$. [Window construction, tail derivation, error calibration and full table](appendix-a-prime-weights-at-critical-bandwidth.md#ou-app-prime-pair-signed-tail)
 
 `MODEL` For arcs, the radial endpoint and the Hopf fiber give separate readings. With two fixed acute legs and an isotropic preparation, a right-angle route has the same radial endpoint distribution as its corresponding direct arc. On the common logarithmic clock $t(a)=-K\log\cos a$, $K>0$, the two leg times also sum to the direct time. Connecting this geometric readout to the arithmetic windows requires calibrating the clock and fiber transport to the two logarithmic frequencies and the errors in each channel. [Endpoint and fiber observations in Appendix G.1](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations) [Logarithmic clock calibration](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
@@ -497,6 +403,78 @@ Download both certificate programs into the same directory. With Python and pyth
 `OPEN` With the same centered Gaussian sampling and labeled squared analyzers, can finite native gate words match the arm marginals across preparations, reproduce each preparation's mean contrast within the stated error budget, and realize a certified common total clock duration on every trial? This requires gate-address sampling, endpoint attitudes, an oriented frame, and a calibration from arc length to elapsed time. [Two-axis clock problem with common marginals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
 :::
 
+::: {.example #ex-ou-three-axis-gaussian-counts title="Counting three directed clicks in a Gaussian zero window"}
+`MODEL` Keep the preceding Gaussian weights and prepare three probes along the coordinate axes. Give each positive ordinate $\gamma$ weight $n_\gamma e^{-\gamma^2/128}$, with analytic multiplicity $n_\gamma$, and normalize before drawing. Set $a=(\log 2)/2$ and $b=(\log 3)/2$. In a fixed right-handed frame, turn first about the $x$ axis by $a\gamma$ and then about the $y$ axis by $b\gamma$, using active rotations. Prepare one probe along each of $e_x,e_y,e_z$ and analyze each along its own initial direction. For unit pure imaginary quaternion directions $n,u$, prescribe a pass probability $\kappa(n,u)=(1+n\cdot u)/2$. The experiment uses this directed real quaternion comparison. Classical RH supplies the critical-line locations. [@thm-ou-ch03-imported-rh] · [Real quaternion comparison kernel](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L72)
+
+In the shared preparation $P$, the three probes use the same ordinate. In the redraw preparation $Q$, each probe draws independently from the same ordinate law and uses its own draw for both turns. Conditional on all the drawn heights, the three clicks are independent. Each group reports the pass count $K$ out of three, the indicator that all three pass, or the indicator that the count is odd. A single preparation applies throughout the independent groups, with equal prior probabilities for the two preparations.
+
+`CERT` The table gives the fewest groups needed to bring the optimal average error to $5\%$ or less. The Haar column replaces the two angles supplied by a draw with two independent uniform circle phases. Sharing and redrawing still apply to whole phase pairs. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
+
+| Report retained per group | Gaussian zero window | Product Haar phases |
+| --- | ---: | ---: |
+| Full count $K$ | 17,578 | 169 |
+| All-pass indicator | 37,562 | 1,336 |
+| Parity | 79,561 | 169 |
+
+In the Gaussian window, $K=0$ favors the shared preparation and $K=2$ favors the redraw. Both counts are even, so merging them already changes the optimal decision for a single group. In the Haar column the likelihood ratio is fixed as soon as the parity is known.
+
+`ARGUED` Write $x=\cos(a\gamma)$ and $y=\cos(b\gamma)$. The diagonal of $R_y(b\gamma)R_x(a\gamma)$ is $(y,x,xy)$. The first probe stays on its axis through the first turn and picks up a cosine in the second. The second probe picks up a cosine in the first turn and keeps its projection on $e_y$ in the second. The third probe picks up a cosine in each turn. Thus the conditional means of the signed clicks $S_i=2B_i-1$ are $y,x,xy$, where $B_i$ is the pass bit. Swapping the turns preserves the three diagonal entries, so determining turn order or path calls for other probes. In the half-turn example, the endpoints $+k,-k$ belong to one `RayEquiv` class, and the directed comparison along $e_z$ gives pass probabilities $1,0$, respectively. [Four endpoints in the half-turn example](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+
+Let $\phi(t)=\mathbb E\cos(t\gamma)$, $A=\phi(a)$, $B=\phi(b)$ and $C=[\phi(a+b)+\phi(a-b)]/2$. The sum of the signed click means is $s=A+B+C$ under either law. Write $u=\sum_{i<j}\mathbb E(S_iS_j)$ and $d=\mathbb E(S_1S_2S_3)$. When the draw is shared, $u$ comes from $xy+xy^2+x^2y$ and $d$ from $x^2y^2$. The cosine product identities give
+
+$$
+\begin{aligned}
+u_P &= C+(A+B)/2+
+ [\phi(2a+b)+\phi(2a-b)+\phi(a+2b)+\phi(a-2b)]/4,\\
+d_P &= [1+\phi(2a)+\phi(2b)+(\phi(2(a+b))+\phi(2(a-b)))/2]/4,\\
+u_Q &= AB+(A+B)C,\qquad d_Q=ABC .
+\end{aligned}
+$$
+
+Multiply the three Bernoulli generating factors conditional on the heights and average to obtain $8\mathbb E z^K=(1+z)^3+s(z-1)(1+z)^2+u(z-1)^2(1+z)+d(z-1)^3$. The probabilities for $K=0,1,2,3$, in order, are
+
+$$
+\tfrac18(1-s+u-d,\ 3-s-u+3d,\ 3+s-u-3d,\ 1+s+u+d).
+$$
+
+The odd probability $(1+d)/2$ uses only the third moment. The full count also uses $u$, including the four mixed frequencies $2a\pm b,a\pm 2b$. For a law concentrated at a single ordinate, both preparations give the same probability to each labeled bit string, and the optimal average error is $1/2$ for any number of groups.
+
+For product Haar phases, the signed moments for any one or two distinct axes vanish in both preparations, with $d_P=1/4$ and $d_Q=0$. The four cells are $(3,15,9,5)/32$ and $(4,12,12,4)/32$, so the likelihood ratio is constant within each parity class. The odd probabilities are $5/8,1/2$, and the all-pass probabilities are $5/32,1/8$. To obtain the Haar comparison from actual zeros, draw uniformly by multiplicity from $0<\gamma\le T$ and let $T\to\infty$. Unique factorization gives $ma+nb\ne0$ for every nonzero integer pair $(m,n)$, so the fixed-frequency Landau sum and Weyl's criterion give joint equidistribution. The fixed Gaussian window uses the weighted spectral mean at each frequency. [Fixed-frequency Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+`CERT` In this Gaussian window the signed clicks on the first two axes have covariance $C-AB\approx0.0114640582745633$ under the shared preparation $P$ and zero covariance under the independent redraw preparation $Q$. Each cell below has absolute error less than $2\times10^{-18}$. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
+
+| Preparation | $K=0$ | $K=1$ | $K=2$ | $K=3$ |
+| --- | ---: | ---: | ---: | ---: |
+| Shared $P$ | 0.084772031665472205 | 0.319660123176474596 | 0.408753404702090602 | 0.186814440455962597 |
+| Redraw $Q$ | 0.081117231094508716 | 0.320399290051266640 | 0.418239472665396980 | 0.180244006188827664 |
+
+`ARGUED` For any one of the reports, call its cell probabilities $p_j,q_j$ under the two preparations. If cell $j$ appears $n_j$ times in $m$ groups, pick the preparation with greater likelihood. The smaller of the two observation masses contributes to the error, multiplied by the common prior. Summing gives
+
+$$
+E_m=\tfrac12\sum_{\sum_j n_j=m}\frac{m!}{\prod_j n_j!}
+    \min\left(\prod_j p_j^{n_j},\prod_j q_j^{n_j}\right).
+$$
+
+One can ignore the last group, so $E_m$ is nonincreasing in $m$. For the full count, fix the numbers $i,j$ of $K=0,3$ reports. Of the remaining $m-i-j$ groups, the number reporting $K=1$ is binomial with parameter $p_1/(p_1+p_2)$ under $P$, and with the corresponding parameter under $Q$. The log likelihood ratio is linear in this number, so each law contributes a one-sided binomial tail. All-pass and parity each use a two-cell sum directly. If the one-group report law under each preparation changes by total variation at most $\delta$, coupling the independent groups bounds the change in optimal risk by $m\delta$.
+
+`CERT` At one group below and at each Gaussian minimum, the risk centers in table order are $(0.0500042667934,0.0499994411656)$, $(0.0500009605023,0.0499971745943)$ and $(0.0500008415630,0.0499993745542)$, each with half-width $10^{-7}$. For the full count, retain $981\le i\le1935$ and $2547\le j\le3905$. In each conditional binomial tail, retain the integers within $470$ steps of the floor of its mean. Hoeffding bounds for the marginal and conditional binomials give a combined omitted risk below $2\times10^{-10}$. Interval arithmetic verifies the integer cutoffs of all likelihood boundaries used in the sum. The adjacent Haar risks for parity and all-pass are $(0.050296794389,0.049982730732)$ and $(0.050014714399,0.049900402426)$, each with half-width $10^{-11}$. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
+
+`ARGUED / CERT` To reproduce the calculation, use $W(t)=Z_0(t)$ from D.9 and normalize the twelve frequencies by $\phi(t)=W(t)/W(0)$. For the even test $h_t(u)=e^{-u^2/128}\cos(tu)$, the literature's Guinand–Weil formula gives
+
+$$
+\begin{aligned}
+2W(t)&=2e^{1/512}\cosh(t/2)
+ +\frac1\pi\int_0^\infty h_t(u)[\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du\\
+ &\quad-\sum_{n=p^k\ge2}\frac{\log p}{\sqrt n}
+       [L(t-\log n)+L(t+\log n)],\qquad L(z)=\frac{8e^{-32z^2}}{\sqrt{2\pi}} .
+\end{aligned}
+$$
+
+Keep prime powers through $404$. For the remainder, $\ell=\log n>6$ and $|t|<1.8$ give $32(\ell-|t|)^2>16\ell+450$. With $\log n\le\sqrt n$ and $\sum_{n>404}n^{-16}\le\int_{404}^{\infty}x^{-16}\,dx$, the two prime tails together contribute less than $10^{-200}$. Use the trapezoidal sum on $[0,96]$ with step $1/64$. The digamma strip bound from D.9 still gives a sum of the two boundary integrals below $10^{10}$ after inserting $\cos(tu)$, so the infinite-grid quadrature error is at most $10^{10}/(e^{32\pi}-1)$. Bound the remaining real nodes and the final half weight by the tail integral and first term of $(14+u)e^{-u^2/128}$. Enlarging each $W(t)$ by $10^{-21}$ covers these errors, and $W(0)\approx0.250113858767854421352$. The frozen compact-support formula requires two convergence inputs, and the integrated Mangoldt interface requires $y>0$. The Gaussian substitution here uses the literature formula. [Normalization and strip bound in D.9](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments) · [Carneiro, Chandee and Milinovich (2013), Lemma 5](https://arxiv.org/abs/1309.1526v1) · [Compact-support interface](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138) · [Integrated Mangoldt interface](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280)
+
+Run `three-axis-gaussian-count-certificate.py` with Python and python-flint 0.9.0. The program independently expands all eight labeled events on the spectral side. Positive zero occurrences $14,15$ bracket $T=64$, and $\gamma^2e^{-\gamma^2/128}$ decreases for $\gamma\ge64$. Multiplying the $1/\gamma^2$ sum bound by $T^2e^{-T^2/128}$ gives an unnormalized Gaussian tail below $4.60\times10^{-13}$. This independent enclosure covers every cell in the table. The prime-side calculation gives the narrower intervals. The three-click joint law and independence between groups are preparation conditions. Calibration of a native gate's directed mean constrains first-order readings. Implementing this experiment also requires calibrated joint clicks and a common elapsed clock. [Certificate program](../assets/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent, Platt and Trudgian, Lemma 1 and Example 1](https://doi.org/10.1090/mcom/3652) · [Native first-moment calibration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+:::
+
 Return to the four-factor acceptance law with center labels erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For the unshifted radial probe $v=n=e_z$, the shared-minus-independent difference $S_{00}$ in mean squared projections is one quarter of the variance of $\cos(\omega X)$. It depends only on the real parts of the first two clock harmonics. The orthogonal-loop bound above gives $0.1239949994<S_{00}<0.1240050006$. At fixed acceptance normalization, the full value minus the value obtained by omitting just the $\log 2$ term lies between $-0.001005$ and $-0.000995$. The appendix also gives a lower bound on the largest absolute gap among the four preset probes using only the harmonic magnitudes. [Radial interval and four probe settings](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
 **How accurately can finitely many cosine readings recover the short-time variance?** `MODEL` Keep the right-handed frame, the rotation order from $x$ to $y$, and the two preparations with a common marginal. Use angular gain $t$ on both arms, send in $e_y$, and analyze along the directed axis $e_x$. Reversing the analyzer reverses each projection, so the probe retains the orientation of the axis. The selected matrix entry is $\sin(tG_2)\sin(tG_1)$. The shared-minus-independent mean projection is therefore $\operatorname{Var}(\sin(tG))$ (`ARGUED`). Dividing by $t^2$ gives a limit of $\operatorname{Var}(G)$ if $\mathbb E G^2<\infty$. If also $\mathbb E G^4\le M_4$, the quotient differs from the variance by at most $2M_4t^2/3$.
@@ -666,6 +644,28 @@ $$
 `ARGUED` Set this term to zero at $h=0$. After subtraction, the reading is locally $C^1$. The coefficient comes from the slope jump of the real cosine reading at $\log 2$. The Hilbert transform transfers it to the sine reading because the spectrum uses positive frequencies. Replacing the zeros with the smooth counting density or its discrete midpoint ordinates, each normalized with the same reciprocal-quadratic weights, preserves the short-time scale and gives a continuous derivative at $t_0$. A fixed finite spectrum also has a continuous derivative. For a finite-precision comparison, the cutoff and readout accuracy can be set as functions of the shrinking tick offset. [Cosine slope jump](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-local-prime-power-recovery) · [Local proof, two-scale reading, and error bounds](appendix-a-window-cutoffs-and-path-memory.md#ou-app-li-two-axis-prime-two)
 
 `ARGUED` Switch the projection to $e_y$ as source and $e_x$ as analyzer, using the same delay $t$ on both legs. Subtracting the mean for independent redraws from the mean for a shared height gives one real reading $C_{11}(t)=\operatorname{Var}(\sin(tG))$. With the full positive-height first Li preparation, fix a center $a>0$ and take readings at $a,a\pm h,a\pm2h$ for each $0<h<a/2$. Form the centered difference $D(u)=C_{11}(a+u)+C_{11}(a-u)-2C_{11}(a)$ at $u=h,2h$. As $h\downarrow0$, the limit of $-D(h)/h$ gives the prime-power weight at the doubled delay $2a$. The combination $D(2h)-2D(h)$ cancels the linear term, and the coefficient of $h^2\log^2h$ is $-4J(a)^2/\pi^2$, where $J(a)$ is the nonnegative prime-power weight at delay $a$ and is zero at other delays. Both limits hold even if the mean phasor $m(a)$ vanishes. At $a=\log2$, the weights at the doubled and original delays are $\log 2/(2M)\approx7.50299$ and $\log 2/(\sqrt2 M)\approx10.61083$, coming from $4$ and $2$, respectively. [Five-delay limits, readout error and height cutoff](appendix-a-window-cutoffs-and-path-memory.md#ou-li-five-delay-prime-weights)
+
+`MODEL` In each trial, both arms use the same ordinate $\gamma$ drawn from a smoothed zero spectrum. By the frozen classical RH statement, the explicit formula samples at $(\rho-1/2)/i=\gamma\in\mathbb R$. We can therefore use the nonnegative weights $W_T(\gamma)/D_T$, counting signed ordinates with multiplicity. Set $H=\sqrt T$, $W_T(t)=w((t-T)/H)+w((t+T)/H)$ and $D_T=\sum_\gamma W_T(\gamma)$. Take a fixed even, nonnegative Schwartz profile $w$ with $\widehat w(0)=1$ and $\operatorname{supp}\widehat w\subset[-1,1]$, using $\widehat w(v)=\int w(t)e^{-ivt}\,dt$. For example, square the modulus of the Fourier transform of a nonzero smooth bump supported in $(-1/2,1/2)$ and normalize its integral to one, taking the bump real and even. Integrating the Riemann–von Mangoldt density over both windows and integrating the counting remainder by parts gives $D_T=HL/\pi+O(\log T+H^2/T)$, where $L=\log(T/(2\pi))$. [Frozen classical RH statement](https://github.com/the-omega-institute/trureturing/blob/e1c12e772422a580c82f3d526230fcf6e55837b4/D5/S3/Zeros/GRH.lean)
+
+Let $F_T(s)=\mathbb E\cos(s\gamma)$. For $s>1/H$, the positive-frequency explicit formula gives
+
+$$
+D_TF_T(s)=\int_0^\infty\varphi_s(v)B(v)\,dv-\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\varphi_s(\log m),\qquad
+\varphi_s(v)=\frac H\pi\widehat w(H(v-s))\cos(T(v-s)),
+$$
+
+where $B(v)=2\cosh(v/2)-e^{-v/2}/(1-e^{-2v})$ and $\Lambda(p^k)=\log p$, with zero weight elsewhere. Set $n=\lfloor\log T/(8\log3)\rfloor$, $\lambda_i=\log(5\cdot3^i)$ and $\mu_j=\log(2/(5\cdot3^j))$ for $1\le i,j\le n$. The arms read $U_i=\cos(\lambda_i\gamma)$ and $V_j=\cos(\mu_j\gamma)$. By evenness, use the absolute values of the marginal, sum and difference frequencies. On the diagonal, $\lambda_i+\mu_i=\log2$. The exponentials of all other absolute frequencies are half-integers or integers with at least two distinct prime factors. Each reduces to a fraction $u/v$ with $u\le25T^{1/4}$. For any unequal integer $m$ within one unit on the log scale, $|\log(u/v)-\log m|\ge 1/(eu)$, by $|u-mv|\ge1$. For sufficiently large $T$, only the diagonal windows contain a prime power. Over the tested positive frequencies, $\log(3/2)\le s\le\tfrac14\log T+\log25$. Substituting $x=H(v-s)$ and integrating by parts bounds the smooth integral by $O((H/T)e^{s/2})=O(T^{-3/8})$ uniformly. [Positive-frequency explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`ARGUED` The cosine product formula now gives
+
+$$
+C_{ij}=\operatorname{Cov}(U_i,V_j)=\frac{F_T(\lambda_i+\mu_j)+F_T(\lambda_i-\mu_j)}2-F_T(\lambda_i)F_T(\mu_j),\qquad
+C=-\beta_T I_n+E_T,\qquad \beta_T=\frac{H\log2}{2\pi\sqrt2\,D_T}.
+$$
+
+The entrywise remainder is $O(T^{-3/8}/D_T)$, so the operator norm $\|E_T\|_2$ is $O(T^{-7/8})$. Since $\beta_T\sim\log2/(2\sqrt2 L)$, the smallest singular value is of order $1/\log T$. Suppose a competing preparation uses the same law for a shared state $S$ at every setting pair, and each arm's conditional mean depends only on its own setting and $S$. With $R$ positive-probability states, the $R$ centered conditional mean vectors on the left sum to zero under the state probabilities as weights. The covariance between the conditional means thus has rank at most $R-1$. Conditional independence makes this the entire covariance, so reproducing $C$ requires $R\ge n+1$. If conditional correlations are allowed and $R\le n$, a unit right null vector of the covariance between the conditional means shows that the average conditional covariance must have operator norm at least $\beta_T-\|E_T\|_2$.
+
+For a calibration using two Haar-distributed unit rotors independent of one another and of $\gamma$, let $\kappa$ be the squared scalar part of each rotor. The orthonormality of $\chi_0=1$, $\chi_1=4\kappa-1$ and $\chi_2=16\kappa^2-12\kappa+1$ gives $\mathbb E_{\rm Haar}[\chi_2(a+b\kappa+u\kappa^2)]=u/16$, since $\kappa^2=(\chi_2+3\chi_1+2)/16$. Taking $u$ to be the cosine reading of each arm and weighting each polynomial readout by $\chi_2$ gives mixed covariance $C/256$ by independence conditional on $\gamma$. For Question 1, the shell action still has to produce the common sampling law, the source couplings and their measurable mixed response. Selecting an individual vacuum zero requires a dynamical mechanism. [Omega Math §11.3, Haar character orthonormality](https://github.com/the-omega-institute/trureturing-books/blob/39cbe373469ad6f6a11c3ed50e24f19435af0664/books/omega-math/zh/ch11-pi-free-haar-integration.md#L141) · [Question 1](ch15-unified-verdict-and-open-roadmap.md#prob-ou-q1-action-and-ew)
 
 The deviations of individual zeros from the smooth count also affect shell identification. Take the complete nonnegative integer shells of Chapter 1 with a positive diagonal point and at least two sites, project their sites onto the unit sphere and give each unordered pair of distinct sites equal weight. For a pair with angle $\theta$, take the carrier frequency $f=\log 2-\theta/(32s)$ with $s=19/160$ and the window $W(t)=[\sin(t/384)/(t/384)]^{12}$. The only prime power that can enter the band is 2. Center the window at zero, subtract the weighted cosine sum over positive and negative zeros up to absolute height 56,000 from the pole and archimedean terms, and average over pairs to obtain a real number $R$. All 72,152 positive zeros up to the cutoff are certified to lie on the critical line. A bound on the omitted terms across the entire critical strip gives an error below $4.8140\times10^{-23}$. Thus  $10^{-22}<R<10^{-16}$ singles out the original nineteen-site shell up to dilation by powers of two. The actual zeros give $R\approx3.31\times10^{-22}$ on that shell. Keeping the shell, window, nonprime terms and height cutoff fixed, the sum with the 72,151 positive solutions of $\bar N(g_n)=n-1/2$ on the increasing branch of the smooth count and their negative mirrors gives $R\approx0.53744$, outside the identification interval. [Complete shell definition](ch01-behrend-shell-and-frequencies.md#sec-ou-1-1) · [Critical-strip tail bound for the prime-2 window](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E7%B4%A0%E6%95%B0%E4%BA%8C%E5%8D%95%E7%AA%97%E6%95%B4%E5%A3%B3%E5%88%A4%E5%AE%9A%E5%8F%AA%E9%9C%80%E6%9C%89%E9%99%90%E4%B8%B4%E7%95%8C%E7%BA%BF%E8%AE%A4%E8%AF%81.md) · [Smooth counts in the same window](https://github.com/the-omega-institute/trureturing-experiments/blob/5ab858b4c28d4c201a3e719dbda557719f6216a9/experiments/ch39-omega-research/replay/%E4%B8%A4%E9%A1%B9%E6%9C%89%E9%99%90%E9%9B%B6%E7%82%B9%E8%AF%BB%E6%95%B0%E8%AF%86%E5%88%AB%E5%AE%8C%E6%95%B4%E5%8D%81%E4%B9%9D%E7%82%B9%E5%A3%B3.md)
 

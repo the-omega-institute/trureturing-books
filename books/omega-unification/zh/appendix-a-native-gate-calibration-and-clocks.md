@@ -166,6 +166,22 @@ $$
 - [有限精度的回返检验](appendix-a-native-frame-return-tests.md#ou-app-native-finite-precision)
 - <a id="ou-rational-quarter-turn-resolution"></a>[有理轴的分母限额与标架分辨率](appendix-a-native-frame-return-tests.md#ou-app-native-rational-quarter-turn-resolution)
 
+## 从点击奇偶读出素数相位 {#ou-app-retained-click-prime-phase}
+
+在这个模型中，若各频率使用同一正留存率，零频读数先给出标定尺度。用此尺度归一化目标频率处三个偏置的总体奇偶期望之复合量，便得到高度分布的复相位。固定 $n\ge2$，从平稳分布 $\mu$ 抽高度 $\gamma$，独立均匀抽 $j\in\{0,\ldots,n-1\}$，置 $\theta=u\gamma+2\pi j/n$。每个间隙以概率 $\rho$ 保留整对 $(\gamma,j)$，其余情形从同一乘积分布重抽。初态、各次保留决定和各组新抽样均独立。给定隐藏轨迹，各次点击条件独立，成功率为 $(1+\cos(\theta-\beta))/2$，同一记录内偏置 $\beta$ 固定。
+
+::: {.theorem #ou-binary-history-leading-moment lean="D5/S3/Observer/Conditioning/BinaryHistoryMomentParity.word_parity"}
+在保留或重抽的二元历史矩递推中，取实数矩序列 $M,N$ 及实参数 $\rho$。若 $M_k=N_k$ 对 $0\le k<n$ 成立，则任意长 $n\ge1$ 的二元字在两序列下所得数值之差为 $\rho^{n-1}(-1)^{\#\mathrm{失败}}(M_n-N_n)$。在上述概率模型中，$M_k,N_k$ 是单次潜在成功率的 $k$ 阶矩，二元字对应有序事件。
+:::
+
+::: {.proof}
+一次成功将加权矩的指标增加一。失败取原矩减去增指标的矩。每次重抽分解出较短记录的矩，因此匹配的低阶矩消去所有有重抽的贡献。最高阶项来自连续 $n-1$ 次保留，每次失败再贡献一个负号。完整证明由 Lean 内核检查。
+:::
+
+令 $S(\beta,u)$ 是长 $n$ 记录中 $(-1)^{\#\mathrm{失败}}$ 的期望。对三种偏置 $\beta_j=2\pi j/(3n)$，置 $\zeta=e^{2\pi i/3}$、$Z(u)=\tfrac23\sum_{j=0}^2\zeta^jS(\beta_j,u)$。长度 $k<n$ 的保留段在等距角网格上平均 $\cos^k(\theta-\beta)$，只剩与偏置无关的常数。整组无重抽时留下的频率 $\pm n$ 各有系数 $2^{-n}$。三点求和消去常数和负频率，遂有 $Z(u)=(\rho/2)^{n-1}\int e^{inu\gamma}\,d\mu(\gamma)$。对 $\rho>0$，零频给出 $\rho=2|Z(0)|^{1/(n-1)}$，归一化 $Z(\log p/n)/Z(0)$ 给出 $\mathbb E[p^{i\gamma}]$。每个实读数的绝对误差至多 $\tau$ 时，三角组合的误差至多 $e=4\tau/3$，这个系数可达到。两次组合各满足该界且 $e<\alpha=(\rho/2)^{n-1}$ 时，复比值的误差至多 $2e/(\alpha-e)$。用 [C.7.2 的五地址类匹配制备](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-native-ordered-midpoint) 与 $[992,1008]$ 上的均匀扫描比较。在第 644、649、651、652、653 个正零点处，匹配制备的权重依次约为 $(0.07242063342,0.29095264102,0.01025586952,0.25511039873,0.37126045731)$。此时前六个素数中相位差模最大的是 $p=3$，约 $0.598054941491856192$。[三角合成、零频标定及球算术检查](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7339957516)
+
+若已知高度仅为第 644、649、651、652、653 个正零点，归一化的五个权重有四个自由参数。对前六素数任取两个，两个复相位的实虚部与质量归一化便确定全部权重，十五个相应行列式均非零。以校准后复相位误差的最大模作输入、五权误差的最大绝对值作输出，两素数中 $(2,11)$ 的最优线性恢复系数最小，约为 $1.35859444$。使用全部六个相位时，在给定五点支撑和总质量为一的条件下，精确实仿射反演的最优系数严格介于 $0.9222071194$ 和 $0.9222071200$。下界取权重和为零的可实现扰动，上界用六个复读数上线性泛函的对偶范数。该范数界控制逐坐标仿射估计的线性部分，额外将不相容的噪声数据投回概率单形须另算误差。[十五种素数对的可逆性](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7340306525) · [六素数恢复的上下界](https://github.com/the-omega-institute/trureturing/issues/38242#issuecomment-7340715140)
+
 ## 用平滑素数幂分配门址 {#ou-smoothed-prime-power-native-scheduling}
 
 沿用共用标架的斜率菱形 $d(s)=(\sigma_xas,\sigma_yb(1-s))$，其中 $s$ 是余弦设置的分配概率，$L$ 是两项参考标定的增益下界。 [门址舍入与得分阈值](appendix-a-window-cutoffs-and-path-memory.md#ou-native-64-label-slope-grid)

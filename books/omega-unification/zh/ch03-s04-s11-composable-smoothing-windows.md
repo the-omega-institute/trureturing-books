@@ -69,7 +69,7 @@ $$
 
 `ARGUED` 截在 $|\gamma|\le H$ 时，偏差取截断读数减去完整读数。线性密度的左窗在 $\log 9$ 留下共振，右窗在 $\log 8$ 留下共振，偏差的 $H^{-3}$ 首项依次正比于 $-w_9$、$-w_8$，其中 $w_n=\Lambda(n)/\sqrt n$。平方密度撤掉了产生这两个首项的混合侧带，有符号偏差降到 $O(H^{-4}\log(2H))$。
 
-两种谱检验的逐项衰减仍同为四次，计数给出的绝对值求和界仍同为 $O(H^{-3}\log(2H))$。这项比较固定窗形、窗心和背景标定，有限高度的偏差大小可以换序。[附录 C.8 的推导与数值](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail) `CERT` 有限截高的换序可用同一组参数逐项复算。[144 位区间证书和输出](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
+两种谱检验的逐项衰减仍同为四次，计数给出的绝对值求和界仍同为 $O(H^{-3}\log(2H))$。这项比较固定窗形、窗心和背景标定，有限高度的偏差大小可以换序。[临界谱带宽附录中的推导与数值](appendix-a-prime-weights-at-critical-bandwidth.md#ou-app-prime-pair-signed-tail) `CERT` 有限截高的换序可用同一组参数逐项复算。[144 位区间证书和输出](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
 
 **用同一零点目录校准截断尾（手工推导）。** 当各窗共用一份目录，空窗可以读出遗漏谱权的总量。沿用[附录 C.1 的 sinc 核与背景项](appendix-c.md#ou-overlapping-prime-power-windows)，另取半宽 $B=1/8$，用四次或六次核 $K_m$ 分别调制成 $h_j(t)=2K_m(t)\cos(jt\log2)$，$j=0,1,2$。显式公式平滑对数素数幂测度 $\sum_{n\ge2}\Lambda(n)n^{-1/2}\delta_{\log n}$。三窗分别为空、只含素数 $2$、只含素数幂 $4$，完整读数 $Y_j$ 依次为 $0,(\log2)/\sqrt2,(\log2)/2$。由经典 RH [@thm-ou-ch03-imported-rh]，用实际零点的实纵标组成右闭前缀 $L_j=\pi[A(h_j)-\sum_{|\gamma|\le H}h_j(\gamma)]$，两种符号均按重数计。令 $r_j=L_j-Y_j$。将遗漏纵标的非负权 $2\pi K_m(\gamma)$ 推到 $x=\cos(\gamma\log2)$，所得测度的总量为 $T=r_0$，第一矩为 $r_1$，而 $r_2$ 是 $2x^2-1$ 的积分。
 

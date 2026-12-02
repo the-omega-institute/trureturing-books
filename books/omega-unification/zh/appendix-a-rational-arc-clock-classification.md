@@ -24,6 +24,27 @@ $$
 
 例如取 $G=15$，沿单位坐标轴 $a$ 取有理单位旋子 $(1+xa)/(1-xa)$，其中 $x=9/(25m)$，$m$ 与 $15$ 互素。它模 $9$ 余 $+1$，模 $25$ 余 $-1$。全局符号的两种选择各有一个素数检验不通过。这一旋转属于 $H_{15}$ 且随 $m$ 增长趋于恒等，可在任意窄的带内单独实现。按同样的顶点同余条件，它与恒等旋转无法共用逐腿钟。
 
+## 普通有理法线标架上的加强整数间隙 {#ou-app-rational-normal-chart-integer-gap}
+
+`ARGUED` 在三个普通有理标架注册中使用公共正分母 $D$。每个整数法线为 $a=(Y-X,b)$，其中 $X,Y$ 为正整数，$X^2+Y^2=D^2$，二维或三维横向坐标满足 $b\cdot b=(X+Y)^2$。该法线模平方为 $N=2D^2$。对互异且两两锐角的法线顶点 $a,b_0,c$，令 $U=a\cdot b_0$、$V=b_0\cdot c$、$W=a\cdot c$、$P=UV$、$R=NW$。折行读数是逐腿重置的法线对数钟之和 $-\log(U/N)-\log(V/N)$。减去直达钟 $-\log(W/N)$，差值精确为 $\log(R/P)$。三个整数重叠均介于 1 与 $N-1$ 之间。 [法线对数钟与重置约定](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+`ARGUED` 一般整数壳上的形式化混合 Gram 间隙允许极值构型 $U=V=N-1,W=N-2$。普通圆弧体标架排除此构型。所有注册法线的第一坐标与 $D$ 同奇偶。若极值构型成立，则 $a-b_0$ 与 $c-b_0$ 的模平方均为二，互点积为零。由奇偶性，两者第一坐标为零。至多三维横向空间中，两个各有两个 $\pm1$ 分量的正交向量必有相同支撑。经有符号坐标置换可写为 $(1,1,0),(1,-1,0)$。等模长条件迫使 $b_0$ 的相应两个横向坐标为 $(-1,0)$。其剩余横向坐标若为 $z$，则整数横向长度 $m=X+Y$ 满足 $m^2-z^2=1$。因式分解迫使 $m=1$，与 $m>D$ 矛盾。 [一般整数壳上的混合 Gram 间隙](appendix-a-rational-orthogonal-gates.md#thm-ou-integer-clock-products)
+
+`ARGUED` 令 $t=\lceil2\sqrt{N-1}\rceil$、$Q=\lfloor(2N-t)^2/4\rfloor$。若 $|P-R|=1$，令 $i=N-U$、$j=N-V$，则 $ij\equiv\pm1\pmod N$。$ij=1$ 唯一对应上述排除的极值构型。因此 $ij\ge N-1$ 且 $i+j\ge t$。由算术平均界有 $4P\le(2N-i-j)^2\le(2N-t)^2$，故 $P\le Q$。若 $|P-R|\ge2$，写 $N=2h$、$h\ge4$，则 $t\le h+2$ 给出 $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$。整数平方模 4 为 0 或 1，所以 $2Q>(N-1)^2\ge P$。两种情况下 $P\ne R$ 均得到
+
+$$
+Q|P-R|\ge\min(P,R),\qquad
+|\log(R/P)|\ge\log(1+1/Q).
+$$
+
+这里 $Q\le(N-\sqrt{N-1})^2$，加强了一般整数壳下界。
+
+`ARGUED` 在普通有理标架的三维横向空间中，取正整数 $D$、整数 $m>1$，使 $m^2=2D^2-1$，并取整数 $r,s$ 使 $2m-1=r^2+s^2$。由第一个等式，$m$ 为奇数，故 $X=(m-1)/2,Y=(m+1)/2$ 是正整数毕氏腿。取 $b_0=(1,0,0,m)$、$a=(1,r,s,m-1)$、$c=(1,-s,r,m-1)$。三根横向向量的长度都是 $m$。代入得 $U=V=N-m$、$W=N-2m+1$，且 $t=2m$。因此 $P=Q=(N-m)^2$、$R=P+1$，达到整数下界。普通有理归一标架使用上述分母约定。有理投影的腰部例可能具有无理的归一旋量坐标，需使用相应的分母约定。
+
+<a id="ou-app-rational-normal-chart-fixed-witnesses"></a>
+
+`CERT` 四组固定输入 $(D,m,r,s)$ 为 $(5,7,2,3)$、$(29,41,0,9)$、$(169,239,6,21)$、$(985,1393,9,52)$。对每组按上式生成法线，直接取整数点积，核对 $UV=Q$、$NW=Q+1$，依次得到 $Q=1849,2692881,3235675689,3759942049249$。在 $D=5$ 时，$X=3,Y=4$，法线为 $(1,2,3,6),(1,0,0,7),(1,-3,2,6)$，给出 $N=50,U=V=43,W=37$，故 $R/P=1850/1849$。[固定提交中的原算例与构造](https://github.com/the-omega-institute/trureturing-books/blob/dfb6ed10849cab6ae5ab057f68e966aaf98d6588/books/omega-unification/zh/ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap)
+
 ## 每对只读一次轴向即可恢复相对有符号旋量 {#ou-axial-paired-signed-spin}
 
 `MODEL` 在共同登记的腰部切标架中取单位子午方向 $e$，令 $E$ 为投影到实平面 $\operatorname{span}(1,e)$ 的正交投影。两条可重复路线给出有符号单位提升 $g_A,g_B$。每次配对试验制备 $X=g_A m$ 与 $Y=g_B m$，两端共用沿 $e$ 轴的右相位 $m=\exp(\kappa\tau\gamma e)$，其中零点 $\rho=1/2+i\gamma$ 的形式由已冻结的临界线输入给出，$m$ 为单位相位。制备需要共同曝露量及有符号相干参考。其概率律可以依赖先前历史。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [素数幂的相干校准](appendix-a-arc-body-transport.md#ou-short-orthogonal-signed-spin-clock)
