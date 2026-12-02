@@ -526,7 +526,7 @@ $\| (\widehat u_3,\widehat t)\|\le\sqrt2/4+14/128<1/2$。于是 $\|\widehat G-G\
 
 固定算术目录的 $\kappa_T$ 是一个数，并不自动形成上述开区间；只辨别已知两条路线也不是四维重建问题。下界不涵盖自适应设置、跨调用相关观测或完整向量／联合分布所携带的信息；一个三维向量不是一个标量。相邻的[固定夹角探针](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-five-fixed-angular-probes)恢复旋转到取逆等价类，其观测函数不同；[双原生探针的标架校准](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)使用自身的报告与漂移假设。这里的用途是将同增益奇偶接口中的完整局部旋转恢复压到四个预选总体均值，不改变那些观测模型的最少数结论。
 
-实际 G.12 族已有 $G_j-I=O(\eta^2)$，所以充分小的 $\eta$ 自动落在上述小邻域与正号分支；本文不赋予全部旋转这个保证。固定可行有限 $T$ 仍须 $m_1m_2m_3\ne0$，共同基础律不能由相同截高替代，(FP1) 的多坐标选择域也保持原义。每次仍只有一次前向路线输运，四个设置只改变已登记探针与分析轴；[完整前向日程](#ou-body-holonomy-full-forward-time)、中槽逆门哈密顿量与[平滑停点的自旋条件](#ou-body-holonomy-stopped-fermi-walker)原样保留。预选相同调用数时两路总时钟仍相等；这里没有额外参考输运，也不据此推断硬件标定或物理成本。
+实际 G.12 族已有 $G_j-I=O(\eta^2)$，所以充分小的 $\eta$ 自动落在上述小邻域与正号分支；本文不赋予全部旋转这个保证。固定可行有限 $T$ 仍须 $m_1m_2m_3\ne0$，共同基础律不能由相同截高替代，(FP1) 的多坐标选择域也保持原义。每次仍只有一次前向路线输运，四个设置按上表改变各槽所选的单坐标、已登记探针与分析轴；[完整前向日程](#ou-body-holonomy-full-forward-time)、中槽逆门哈密顿量与[平滑停点的自旋条件](#ou-body-holonomy-stopped-fermi-walker)原样保留。预选相同调用数时两路总时钟仍相等；这里没有额外参考输运，也不据此推断硬件标定或物理成本。
 
 ### 已校准方向的实际分离与调用预算 {#ou-body-holonomy-calibrated-parity-budget}
 
