@@ -513,6 +513,63 @@ $$
 
 Thus a collection of quarter-turn pages attains radius $r_*$ exactly when their axes lie in a common plane through the origin. Any two axes do. Three independent axes give $R>r_*$ by attainment of the minimum on the compact potential space. All these assignments have $e=\pi/2$.
 
+**Which obtuse defects admit finite attainment?** For $\pi/2\le e<\pi$, put $k=\cos e$, $K=\cos(e/2)$, $H=\sin(e/2)$, and let $r=\arccos u$ where $1-2(u/K)^2=u$. This is the sharp pinned radius in Section E.8.1.15.2. The supremum of the free radii over all finite books of defect $e$ is also $r$. A finite book attains it precisely when $e\ge e_b$, where
+
+$$
+\frac{1+3\cos e_b}{1-\cos e_b}=-u(e_b),\qquad e_b=118.8143\ldots^\circ .
+$$
+
+Indeed the left side decreases strictly from $1$ to $-1$ and $u$ decreases from $q$ to zero. At the crossing, $u_b$ is the unique root of $2u_b^3-5u_b^2-2u_b+1=0$ in $(0,q)$ and $\cos^2(e_b/2)=(1-u_b)/(3-u_b)$.
+
+Write $j=u/K=\sin(r/2)$ and $h=\cos(r/2)$. A page active at the pinned optimum must itself have defect $e$. The sharp bounds of Section E.8.1.15.2 increase strictly with the defect in this obtuse range, and smaller acute defects have pinned radius at most $\alpha e'<r_p$. Equality in the common-perpendicular bound forces the pair means to be antipodal with norm $K$. Right multiplication by one quaternion therefore writes the cyclic centers as
+
+$$
+ P=K+HU,\quad Q=K-HU,\quad T=-K-HV,\quad S=-K+HV
+$$
+
+with imaginary unit vectors $U,V$. The within-pair dot products are $k$, and the other two are $-K^2+H^2 U\cdot V$. Thus $d=U\cdot V\ge d_{\min}=(1+3k)/(1-k)$. Conversely each such configuration gives a page upon right multiplication by $S^{-1}$. At $W=1$ all maximizing private pairs have the form $y=j+hJ$, $z=-j+hJ$, where $J$ is a unit imaginary vector perpendicular to $U,V$. In fact the real projections must be at least $j$ and at most $-j$. Equality in $y\cdot z=1-\|y-z\|^2/2\le1-2j^2=u$ forces the displayed pair and equality of its four center cosines.
+
+For a small shared displacement $W=\exp(\tau t)$ with unit imaginary $t$, only the centers $Q,T$ move to $WQ,WT$. At a maximizing pair the resulting sum of the two cosine derivatives is
+
+$$
+ L_J(t)=H\{j(U-V)\cdot t-hJ\cdot[t\times(U+V)]\}.
+$$
+
+The four private derivatives of the center cosines can be assigned arbitrary values by tangential moves of $y,z$. For each point, the two gradients are independent since the point is outside the plane of its center pair. The derivative of the mutual cosine for these moves is $-j/K$ times the sum of those four derivatives, by $y-z=2j$. Thus all five total derivatives can be made equal to $L_J(t)/(4+K/j)$.
+
+When $U,V$ are independent, use axes $I,I'$ along $U-V,U+V$ and set $D=\sqrt{(1-d)/2}$, $E=\sqrt{(1+d)/2}$. Then $U=DI+EI'$, $V=-DI+EI'$ and $J=\pm II'$. The larger of the two values of $L_J(t)$ is $2H[jD(t\cdot I)+hE|t\cdot I|]$. If $d>-u$, then $hE>jD$, so this is positive off the plane $t\cdot I=0$. In the case $U=V$ choose $J$ so that $L_J(t)>0$ whenever $t$ is not parallel to $U$. For $e<\pi$, $d_{\min}>-1$ rules out $U=-V$. If $e<e_b$, a single direction can avoid these finitely many planes and lines for all active pages. Taking a sufficiently small positive displacement improves every active page, and the slack of all other pages and the shared edge persists. Compactness of the fixed-defect assignments gives a strict gap for each finite page count.
+
+**Covering the other shared potentials.** At any $0<v=d(1,W)<\pi-e$ take $U=V$ along the axis of $W$, with $\gamma=\cos(v/2)$ and $l=\sin(v/2)$. After left multiplication by $W^{-1/2}$, the two means have opposite directions and positive norms $K\gamma\pm Hl$. If one norm is smaller than $u$, radius $r$ is impossible. Otherwise the two private directions need angular separation at least
+
+$$
+ \arcsin\frac{u}{K\gamma+Hl}+\arcsin\frac{u}{K\gamma-Hl}
+ \ \ge\ 2\arcsin\frac{u}{K\gamma}>r .
+$$
+
+Here $a\mapsto\arcsin(u/a)$ is convex and decreasing, including $a=u$ by continuity. If $\pi-e\le v\le r$, use $P=S=T=1$ and $Q=-W^{-1}$. This gives a page of defect $\pi-v\le e$ with antipodal first center pair. Each strict exclusion persists on a neighborhood of $W$. Every compact annulus separated from $1$ can therefore be covered by finitely many pages. For any $\eta>0$, a single pinned extremizer already excludes radius $r-\eta$ near $1$ by continuity. Together these pages prove the asserted supremum for every $e$.
+
+For $e>e_b$ choose $d=d_{\min}<-u$. Orient the page at angle $v$ so that $W^{1/2}=\gamma-lI$. Its two means after the same left multiplication are $lHE\,II'\pm(\gamma K-lHD)$. Put $A=lHE$, $B=\gamma K-lHD$. For small $l>0$ both are positive with $B/A>j/h$. Private points at mutual distance $a\le r$ then have smaller mean projection at most $A\cos(a/2)+B\sin(a/2)\le Ah+Bj$, by bounding their half-sum and half-difference. This last bound is $\gamma u-lH(Dj-Eh)$. Since $Dj>Eh$, the loss is at least a positive multiple of $l$. Changing the axis through angle $\theta$ changes an original edge cosine by at most $\sin v\,\theta\le2l\theta$. A fixed finite direction net preserves the exclusion for all small $v$. The preceding annulus argument covers the remaining displacements.
+
+**At the critical angle.** Here $D=h$ and $E=j$ for the page $d=d_{\min}$. The two signs $J=\pm II'$ give two smooth local branches of the best minimum cosine at $W=1$. To verify smoothness, use local sphere coordinates for $y,z$, introduce the common height $b$, and impose the five cosine constraints with right side $b$. Their differentials have rank five by the independence of the first four private derivatives and their unique relation with the fifth. The stationary multipliers are positive, proportional to $(j/K,j/K,j/K,j/K,1)$. At the pinned endpoint their weighted sum of cosines, with this normalization, is a constant minus $\|y-z-2j\|^2/2$. Its Hessian is strictly negative on the tangent space of the five equalities. Indeed the height derivative there must vanish by the positive relation. A null direction would have $\dot y=\dot z$ orthogonal to $1,U,V,J$, hence zero. The derivative matrix for the stationarity and equality equations is invertible by this rank and definiteness, so the implicit function theorem gives the two smooth branches. Any nearby maximizer converges along a subsequence to one of the two pinned pairs. Linear independence of the constraint differentials persists, and the stationary multipliers, extended by zeros at slack inequalities, must converge to the unique positive multipliers there. All five constraints are consequently active near each limiting pair. Thus the larger of the two branch heights gives the optimum.
+
+The two branch derivatives are the individual values $L_J(t)/(4+K/j)$, obtained by differentiating the five equalities. One vanishes in every direction, while the other is strictly negative at $t=-I$. At that direction the mean estimate above gives $Ah+Bj=\gamma u$. In fact both heights are at most $u-c_0 l^2$ for a fixed $c_0>0$ and small $l$. If all five cosines were at least $u-c_0l^2$, the mutual distance would be at most $r+C c_0l^2$, and the same half-sum estimate would bound a mean projection by $\gamma u+C'c_0l^2<u-c_0l^2$ for sufficiently small $c_0$. Thus the zero-gradient branch has strictly negative second derivative in the direction $-I$. By continuity of its Hessian this remains negative on a closed cone of directions about $-I$. On a smaller such cone the other branch has uniformly negative first derivative. Finitely many rotations of this cone cover the sphere and exclude radius $r$ throughout a punctured neighborhood of $1$. Combining with the annular cover proves finite attainment at $e=e_b$.
+
+**The largest triangle defect.** Write $M_m(e)$ for the largest free fitting radius of a book with $m$ pages and defect $e$, and put $\Delta=\pi-e$. Near $e=\pi$ the number $N(e)$ of pages needed to attain the sharp pinned radius of Section E.8.1.15.2 obeys
+
+$$
+ N(\pi-\Delta)=\Theta(\Delta^{-3})\qquad(\Delta\downarrow0).
+$$
+
+At $\Delta=0$, every finite book admits a fit strictly below $\pi/2$, and $\pi/2-M_m(\pi)=\Theta(m^{-1/3})$.
+
+First, every $m$-page book has a fit of radius at most $\pi/2-a m^{-1/3}$ for a universal $a>0$. For each page exclude balls of radius $\eta$ about the two values $W=-pQ^{-1},-sT^{-1}$ on the unit three-sphere, using the center pairs $(p,WQ),(s,WT)$. Each ball has volume at most $C\eta^3$. Choosing $\eta=c_0m^{-1/3}$ with small fixed $c_0$ leaves a common potential $W$ in the ball $d(1,W)<\pi/4$. The two center-pair distances on each page are at most $\pi-\eta$, so both half-sum norms are at least $K'=\sin(\eta/2)$. The common-perpendicular construction of Section E.8.1.15.2 gives all five private cosines at least $K'/2$, since $1-2(1/2)^2\ge K'/2$. The shared edge also satisfies this bound. Conversely, take an angular $\eta$-net of the closed hemisphere $d(1,W)\le\pi/2$, including $1$. An $\eta$-net of size $O(\eta^{-3})$ exists by disjoint-ball packing in the three-sphere. For each net point $W'$ use $p=s=T=1$, $Q=-(W')^{-1}$. The page at $W'=1$ has defect $\pi$. For any common endpoint in the hemisphere, some first center pair is at distance at least $\pi-\eta$, forcing radius at least $(\pi-\eta)/2$. Outside the hemisphere the common edge already costs more. This proves the endpoint assertion.
+
+For positive $\Delta$ let $K=\cos(e/2)=\sin(\Delta/2)$, $H=\sin(e/2)$, and $r=\arccos u$ with $1-2(u/K)^2=u$. Then $u/\Delta\to1/(2\sqrt2)$ and $\pi/2-r\sim\Delta/(2\sqrt2)$. Combining this with the universal finite-page bound shows $N(e)\ge c\Delta^{-3}$.
+
+To attain $r$ take $d=d_{\min}$ in the critical-angle construction, so $E=K/H$ and $D=\sqrt{1-E^2}$ for small $\Delta$. For $0<v\le\Delta/2$ orient the page by $W^{1/2}=\gamma-lI$. Here $l\le\Delta/4$ and $K/\Delta\to1/2$, giving $B=\gamma K-lHD\ge\Delta/5$ uniformly for small $\Delta$, while $A=lHE=O(\Delta^2)$. Thus $B/A>j/h$ and the mean projection bound is $\gamma u-lH(Dj-Eh)\le u-l/2$, since $Dj-Eh\to1/\sqrt2$. A fixed sufficiently fine direction net preserves the deficit and excludes every $0<v\le\Delta/2$.
+
+On the annulus $\Delta/2\le v\le r$ take a net of mesh $\Delta/20$ in the three-sphere, with centers in the annulus. At a net point $W'=\exp(T_0v')$ use $p=s=T=1$ and $Q=\exp(T_0\min(e,\pi-v'))$. All four face defects are at most $e$. The first pair has distance $\min(e+v',\pi)\ge\pi-\Delta/2$, and at any point in its net ball this distance is at least $\pi-11\Delta/20$. Half that bound exceeds $r$ for all small $\Delta$, since $11/40<1/(2\sqrt2)$. The annular net has $O(\Delta^{-3})$ points. The near-identity pages ensure exact defect $e$ and force radius $r$ at $W=1$. Endpoints with $v>r$ are excluded by the shared edge. This establishes the upper bound on $N(e)$.
+
 **How much a finite book gains by moving its shared endpoint.** There is an absolute $c>0$ such that $\alpha-C_m\ge c/m$ for all $m\ge1$. Write $E$ for the book defect and $e$ for a single page defect. With $x_0=1$, choose the shared potential $W=\exp(v)$ from the ball $|v|\le r$ in imaginary three-space. A page has centers $p=B$, $Q=AB$, $s=1$, $T=C^{-1}$. Its private vertex potentials $yB^{-1},z$ give five cosines
 
 $$
