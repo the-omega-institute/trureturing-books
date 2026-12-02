@@ -279,29 +279,19 @@ For a clock satisfying $f(-q)=f(q)$, only four translated preparations are disti
 
 ## Horizontal transport and curvature {#ou-four-leg-hopf-phase}
 
-`ARGUED` A path-sensitive Hopf observer can distinguish all three native routes even with a spatially uniform clock. Specify the circle connection $\alpha_q(v)=\langle v,qi\rangle$ on $q\mapsto qi\bar q$. Follow a broken route and return along the reverse direct arc, forming a closed spinor polygon. Put $J=\oint\alpha$. The horizontal lift of its projected loop, with the same initial spinor, ends at the initial spinor multiplied on the right by $e^{-iJ}$. Indeed multiplying the reference lift by $e^{i\theta}$ adds $d\theta$ to its connection reading. Thus the exponential is fixed by the oriented projected path and is independent of the reference fiber coordinates along that path.
+`ARGUED` Use the standard circle connection $\alpha_q(v)=\langle v,qi\rangle$ on the Hopf projection $n(q)=qi\bar q$. Follow a broken native route and return along the reverse direct arc. If the loop integral is $J=\oint\alpha$, the horizontal lift of the projected loop returns to the initial fiber with relative phase $e^{-iJ}$. The direct arc followed by its reverse has $J=0$. In the preparation above with $A>B$, as the leg angle $a\to0$, $J_2/a^2\to(1+\sqrt5)/4$ and $J_4/a^2\to(\sqrt5-7)/4$. For sufficiently short legs, a continuous Hopf record therefore distinguishes all three routes, including the two with the same endpoints and logarithmic time.
 
-For an oriented short arc from $x$ to $y$ of length $L$, the connection integral equals $L\,(\operatorname{Im}(\bar x y))_i/\sin L$. This follows from the constant body velocity along the chosen great circle. In the native preparation take $A>B$. Denote by $J_2,J_4$ the loop integrals for two and four gates relative to the direct one. As $a\to0$,
+The reference connection has base curvature $-\omega/2$, with $\omega$ oriented by $(j,k)$ at $i$. For a smooth connection with curvature $-\kappa(n)\omega/2$, the two- and four-gate loops satisfy $J'_m=\kappa(i)J_m+O(a^3)$. One signed two-gate loop measures $\kappa(i)$ to leading order. Cycling the gate axes measures the same curvature value, and the connection can be chosen to remove both quadratic phase terms at that point.
 
-$$
-J_2/a^2\longrightarrow(1+\sqrt5)/4,\qquad J_4/a^2\longrightarrow(\sqrt5-7)/4.
-$$
+Frame changes preserving the entire native alphabet move the experiment to only the six signed coordinate axes. The conjugation rotations of these frames are precisely the $24$ proper signed coordinate permutations. The curvature multiplier of spherical mean one
 
-To see the coefficient, write each vertex as $w+v$ with common real part $w$ and imaginary part $v$. Before multiplying by $L/\sin L$ the segment contributes $[w(v_{\rm end}-v_{\rm start})-v_{\rm start}\times v_{\rm end}]_i$. The linear terms telescope around the polygon and their length-factor correction is $O(a^3)$. Summing the cross products of the listed vertices gives the two limits. The direct return has zero relative phase. For sufficiently short positive legs the two broken routes have small nonzero relative phases of opposite signs. This separates the three paths with the specified connection and continuous path readout, including the pair whose endpoints and logarithmic times agree.
+$
+\kappa(n)=\tfrac52(1-n_i^4-n_j^4-n_k^4)
+$
 
-Which part of this phase separation survives a change of connection? Allow a smooth principal circle connection $\alpha'=\alpha+n^*\beta$, where $\beta$ is a real one-form on the base sphere. Orient its area form $\omega$ at $i$ by the ordered pair $(j,k)$. The reference connection has base curvature $-\omega/2$. Indeed on tangent vectors $j,k$ at the identity its exterior derivative is $-2$, while the Hopf differential sends $j,k$ to $-2k,2j$, spanning oriented area $4$. Left quaternion rotations extend the computation over the sphere. Write the base curvature of $\alpha'$ as $-\kappa(n)\omega/2$.
+reduces the loop integrals at all six sites to $O(a^4)$. A smooth multiplier that vanishes in neighborhoods of all six sites can even make sufficiently small loop phases agree exactly with the direct return while preserving total curvature $-2\pi$. Equal phases in finitely many frames therefore allow different global curvature distributions.
 
-A shrinking native loop near the identity bounds a projected disk with signed area of order $a^2$. Stokes' formula and smoothness give $J'_m=\kappa(i)J_m+O(a^3)$ for the integrals with $m=2,4$. In particular one signed two-gate loop measures $\kappa(i)$ to leading order. Repeating it with cyclically permuted gate axes gives three different leading areas; their three readouts all measure this same scalar for a fixed Hopf axis and basepoint. As a check, choose $\beta=\lambda n_j\,dn_k$. At $i$ this makes $\kappa(i)=1-2\lambda$. Setting $\lambda=1/2$ removes the quadratic term of both native phases there while retaining a smooth connection on the Hopf bundle. Globally $\int_{S^2}d\beta=0$, so the curvature integral stays $-2\pi$. Local phase equality through quadratic order neither fixes the global curvature nor determines its physical connection.
-
-How many base directions can these shrinking experiments reach by changes of frame that preserve the entire single-instruction alphabet? Allow fixed left and right frame translations $q\mapsto S q T^{-1}$ and require a single native instruction for each original instruction on every input. Then $S$ and $T$ must separately conjugate the trigram set to itself. Its imaginary points are the eight vertices of a cube, so the induced rotations are precisely the $24$ proper signed coordinate permutations. Their quaternion lifts form a group. The reference family shrinks to $1$, hence its translated family shrinks to $S T^{-1}$, whose Hopf image is one of the six signed coordinate axes on the base sphere. All six occur. This count concerns the indicated global frame translations of this family.
-
-For this finite set of centers, smoothness and the global curvature integral allow a connection that loses the phase test in every available frame. For example the curvature multiplier
-
-$$
-\kappa(n)=\tfrac52\bigl(1-n_i^4-n_j^4-n_k^4\bigr)
-$$
-
-has spherical mean one since each coordinate fourth moment is $1/5$. It vanishes quadratically at every signed axis and is positive away from them. Its difference from the reference curvature has integral zero, so it is an exact two-form on $S^2$. Adding a base potential for that difference gives a smooth principal connection. Every translated native loop above now has $J'_m=O(a^4)$ as $a\to0$. One can obtain exact equality for sufficiently small loops by choosing instead a smooth nonnegative multiplier supported outside neighborhoods of the six axes and normalizing its spherical mean to one. The curvature then vanishes on the projected spanning disks. These connections illustrate how restricting preparations to this collection of frames limits what can be inferred from local phase equality, even though the total Hopf curvature is fixed.
+For the short-arc integral, the curvature coefficients, and the construction at the six axes, see [the derivation of horizontal transport and curvature for four-leg routes](appendix-a-hopf-fiber-clocks.md#ou-four-leg-hopf-phase-derivation).
 
 ## Zero-spectrum clocks on the circle {#ou-four-leg-hopf-zero-phase}
 

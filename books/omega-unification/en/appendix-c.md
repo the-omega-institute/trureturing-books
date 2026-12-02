@@ -16,21 +16,9 @@ $$
 
 where $\rho=\beta+i\gamma$ is counted with multiplicity and $\Lambda$ is the von Mangoldt function. This estimate for the sum of powers holds unconditionally.
 
-Set $\lambda=\log x$, $\sigma=1+1/\log(3x)$ and $s=\sigma+it$. The Hadamard product of the completed zeta function gives
+The nearest prime power $q$ determines the main term. At $x=q$ the oscillatory integral is $J_T(0)=T$.
 
-$$
-\sum_{\rho}\frac{\sigma-\beta}{(\sigma-\beta)^2+(t-\gamma)^2}
-=\Re\left(\frac1s+\frac1{s-1}-\frac{\log\pi}{2}
- +\frac12\psi(s/2)+\frac{\zeta'}{\zeta}(s)\right).
-$$
-
-Multiply by $e^{i\lambda t}$, integrate over $[0,T]$, and rescale by $x^\sigma/\pi$. Each kernel on the left has whole-line Fourier integral $\pi e^{-(\sigma-\beta)\lambda}e^{i\lambda\gamma}$. Replace its finite integral by the whole-line value for $0<\gamma\le T$ and by zero otherwise. The explicit total-zero count gives at most $50\log(3+|u|)$ signed ordinates in a unit interval centered at $u$. For $|\gamma|\le2T$, the Poisson tail bounds each replacement error by $8/(1+|\gamma|)+8/(1+|\gamma-T|)$, including $\gamma=T$. Grouping by integer distances from the endpoints bounds their total by $1600\log(8T)(1+\log(4T))$. On $R<|\gamma|\le2R$, $R=2^{j+1}T$, there are at most $200R\log(4R)$ ordinates and each error is at most $8T/R^2$. These shells cost at most $1600(\log(8T)+\log2)$. The sum of both errors before rescaling is less than $10^5\log^2(2T)$. [Explicit count, Corollary 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
-
-The real parts of the two pole terms decrease for $t\ge0$, and the real part of the digamma term increases. In the identity $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$, split the sum at $\lceil T\rceil$ for $1/2\le u\le1$ and $0\le v\le T/2$. The variation is at most $5+\log(2T)$ and $|\psi(u)|<3$. Integration by parts bounds the integral of these terms and the constant term by $30(\log(3x)+\log(2T))/\lambda$ before rescaling.
-
-Expanding $\Re(\zeta'/\zeta)$ gives, for each integer $n\ge2$, the two terms $J_T(\lambda\pm\log n)$ with coefficients $-\Lambda(n)(x/n)^\sigma/(2\pi)$. For all plus signs and for minus signs outside $[x/2,2x]$, use $|J_T(v)|\le2/|v|$ and sum with $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$. The latter bound follows by integrating $\log(t+1)t^{-\sigma}$ on $[n-1,n]$.
-
-Retain the nearest prime power $q$ in $[x/2,2x]$. The $j$th closest remaining prime power lies at least $j/2$ from $x$. Here $|\log(x/n)|\ge|x-n|/(2x)$ and $(x/n)^\sigma\le4$, for a total of at most $32x\log(2x)(1+\log(2x+1))$. Since $|(x/q)^\sigma-1|\le8|\log(x/q)|$, replacing the retained coefficient by $-\Lambda(q)/(2\pi)$ adds at most $16\log(2x)$ to the error. Combining the estimates with $x^\sigma\le ex$ gives the sharp-cutoff bound. The uniform formula with a big-O remainder appears in (1.6) of the cited paper. The numerical constant above comes from the estimates in this section. [Ford, Soundararajan and Zaharescu, p. 4, (1.6)](https://arxiv.org/pdf/0805.2745#page=4)
+The proof uses a unit-interval count needed again below. Any unit interval centered at $u$ contains at most $50\log(3+|u|)$ zero ordinates, counting both signs with multiplicity. [Proof with explicit estimates in C.7.3](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md#ou-appc-landau-sharp-cutoff-proof)
 
 **A prime-power reading from two clicks at a shared phase.** Fix a window width $h>0$. Choose whether a record is active, with probability $\eta_h(t)>0$ that may vary with the width and clock reading. Conditional on activity, draw a nontrivial zero ordinate from both signs with probability proportional to its analytic multiplicity times $G_h(\gamma)=2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. An active record shares $V_t=(1-\cos(t\gamma))/2$ between its trials. Other records use $V=0$. The active fraction may be unknown. Expectations of $V_t$ below use this conditional distribution. Use the same route throughout each experiment. Conditional on the shared state, draw the co-mounted gate independently for each trial and draw a fresh Bernoulli outcome using its click probability. The direct and broken routes have conditional probabilities $a\pm bV$, with $a=5/9,b=2/9$. For the count $K$ in two trials, put $q_1=\mathbb E[K]/2$ and $q_2=\Pr(K=2)$. When $q_1\ne a$, either route gives
 

@@ -262,6 +262,26 @@ For the archimedean term let $D(t)=\Re\psi(1/4+it/2)-\log\pi$. Its constant part
 
 The nonzero modes after normalization thus equal $-\Lambda(X)/(2\pi Z\sqrt X)$ plus remainders whose absolute sum on the cube is $o(1/\log T)$. Indeed $e^{-a/(2A)}\le(\log T)^{-24}$, and the archimedean error is $O(T^{-1/2}\log T)$ before normalization. The single-prime main terms have summable geometric coefficients. The preceding squared Fejér smoothing and closed-strip coupling therefore apply with this $H$. For a fixed unit input in the calibrated gate model, this controls word-only averages, including the fraction of preparation-side words preserving clock equivalence. Observations using the retained ordinate in addition to the word require a joint estimate. Stable representatives of every prescribed word can be selected within one Poisson width. [Stable gate words within one Poisson width](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)
 
+### The explicit constant in the sharp-cutoff Landau estimate {#ou-appc-landau-sharp-cutoff-proof}
+
+The gate-word sampling argument above uses the [sharp-cutoff Landau sum of Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). The following estimates give the constant $10^6$ in the notation of that formula.
+
+Set $\lambda=\log x$, $\sigma=1+1/\log(3x)$ and $s=\sigma+it$. The Hadamard product of the completed zeta function gives
+
+$$
+\sum_{\rho}\frac{\sigma-\beta}{(\sigma-\beta)^2+(t-\gamma)^2}
+=\Re\left(\frac1s+\frac1{s-1}-\frac{\log\pi}{2}
+ +\frac12\psi(s/2)+\frac{\zeta'}{\zeta}(s)\right).
+$$
+
+Multiply by $e^{i\lambda t}$, integrate over $[0,T]$, and rescale by $x^\sigma/\pi$. Each kernel on the left has whole-line Fourier integral $\pi e^{-(\sigma-\beta)\lambda}e^{i\lambda\gamma}$. Replace its finite integral by the whole-line value for $0<\gamma\le T$ and by zero otherwise. The explicit total-zero count gives at most $50\log(3+|u|)$ signed ordinates in a unit interval centered at $u$. For $|\gamma|\le2T$, the Poisson tail bounds each replacement error by $8/(1+|\gamma|)+8/(1+|\gamma-T|)$, including $\gamma=T$. Grouping by integer distances from the endpoints bounds their total by $1600\log(8T)(1+\log(4T))$. On $R<|\gamma|\le2R$, $R=2^{j+1}T$, there are at most $200R\log(4R)$ ordinates and each error is at most $8T/R^2$. These shells cost at most $1600(\log(8T)+\log2)$. The sum of both errors before rescaling is less than $10^5\log^2(2T)$. [Explicit count, Corollary 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
+
+The real parts of the two pole terms decrease for $t\ge0$, and the real part of the digamma term increases. In the identity $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$, split the sum at $\lceil T\rceil$ for $1/2\le u\le1$ and $0\le v\le T/2$. The variation is at most $5+\log(2T)$ and $|\psi(u)|<3$. Integration by parts bounds the integral of these terms and the constant term by $30(\log(3x)+\log(2T))/\lambda$ before rescaling.
+
+Expanding $\Re(\zeta'/\zeta)$ gives, for each integer $n\ge2$, the two terms $J_T(\lambda\pm\log n)$ with coefficients $-\Lambda(n)(x/n)^\sigma/(2\pi)$. For all plus signs and for minus signs outside $[x/2,2x]$, use $|J_T(v)|\le2/|v|$ and sum with $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$. The latter bound follows by integrating $\log(t+1)t^{-\sigma}$ on $[n-1,n]$.
+
+Retain the nearest prime power $q$ in $[x/2,2x]$. The $j$th closest remaining prime power lies at least $j/2$ from $x$. Here $|\log(x/n)|\ge|x-n|/(2x)$ and $(x/n)^\sigma\le4$, for a total of at most $32x\log(2x)(1+\log(2x+1))$. Since $|(x/q)^\sigma-1|\le8|\log(x/q)|$, replacing the retained coefficient by $-\Lambda(q)/(2\pi)$ adds at most $16\log(2x)$ to the error. Combining the estimates with $x^\sigma\le ex$ gives the sharp-cutoff bound. The uniform formula with a big-O remainder appears in (1.6) of the cited paper. The numerical constant above comes from the estimates in this section. [Ford, Soundararajan and Zaharescu, p. 4, (1.6)](https://arxiv.org/pdf/0805.2745#page=4)
+
 ## How many zero-spectrum readings resolve a shrinking arc? {#ou-exposure-shrinking-arc-counts}
 
 `ARGUED` Use the [signed triangular-window preparation](#ou-exposure-signed-window) with $\eta=1/20$, total mass $Z$, and characteristic function $F$. The frozen critical-line theorem places each nontrivial zero at $1/2+i\gamma$, where $\gamma$ is its ordinate. For $s\downarrow0$ the full spectrum satisfies
