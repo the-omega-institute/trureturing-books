@@ -432,7 +432,7 @@ The coefficients are positive and distinct, so only the identity address relabel
 $$
 \min_{F\ne I}\|C-C\circ F^{-1}\|_\infty=2(c_{11}-c_{13}) .
 $$
-For the actual unpaired frequencies normalized by $64$, the minimum differs from $(4L_H/\pi)(c_{11}-c_{13})$ by at most $2R_H$, since each frequency table has remainder at most $R_H$. The frozen classical RH and the sharp-cutoff Landau estimate give $R_H=O(\log^2(3H)/N(H))$, which is of smaller order than $L_H$. Thus for large enough $H$ the actual frequencies also admit only the identity address relabeling. The prime order and offset scheme here are fixed.
+For the actual unpaired frequencies normalized by $64$, the minimum differs from $(4L_H/\pi)(c_{11}-c_{13})$ by at most $2R_H$, since each frequency table has remainder at most $R_H$. The finite six-prime phase expansion above uses frozen classical RH and the sharp-cutoff Landau estimate to give $R_H=O(\log^2(3H)/N(H))=o(L_H)$. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration) Thus for large enough $H$ the actual frequencies also admit only the identity address relabeling. The prime order and offset scheme here are fixed.
 
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
