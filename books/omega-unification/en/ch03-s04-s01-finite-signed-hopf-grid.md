@@ -253,7 +253,7 @@ The value $P(0)=(11+16\lambda)/27$ calibrates the residual visibility. If the ap
 
 `ARGUED` At $s_*=\log(2)/2$, only the shared-pair term reaches the first prime. The right-minus-left slope jump is $(64/81)\lambda c_{12}J$, where $J=\log(2)/(\sqrt2 Z)$. More generally, phase modes $i,j$ oppositely and leave the third unphased. The jump is $4\lambda w_iw_j c_{ij}J$. Three choices recover all three pairwise sharing rates for $\lambda>0$. Draws that coincide by chance contribute to the independent term. [Paired-zero explicit formula and its slope jumps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
-`CERT` For modes $1,2$, take $d=10^{-3}$ and estimate the jump by $(P(s_*+d)-2P(s_*)+P(s_*-d))/d$. If each probability has absolute error at most $10^{-4}$, the jump error is below $0.93$. In fact $0.04586<Z<0.04614$ and the explicit formula gives $|M''|<110$ away from the prime on $[0.28,0.73]$, using $(Z+2\cosh(0.365)+(1-e^{-0.56})^{-1})/Z$. Within $0.01$ of $s_*$, a centered secant of half-width $0.05$ and $|M|\le1$ give $|M'|\le20+110(0.05)/2<23$. The formula for $P$ then gives $|P''|<527$ on either side of $s_*$ in this neighborhood. The three-point jump error is bounded by $527d+4\times10^{-4}/d$. At $\lambda=1$ the jump is zero for $c_{12}=0$ and exceeds $8$ for $c_{12}=1$, so a threshold of $4$ distinguishes these two models. [Full-spectrum normalization bounds](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-prime-fractions-rational-certificate)
+`CERT` For modes $1,2$, take $d=10^{-3}$ and estimate the jump by $(P(s_*+d)-2P(s_*)+P(s_*-d))/d$. If each probability has absolute error at most $10^{-4}$, the jump error is below $0.93$. In fact $0.04586<Z<0.04614$ and the explicit formula gives $|M''|<110$ away from the prime on $[0.28,0.73]$, using $(Z+2\cosh(0.365)+(1-e^{-0.56})^{-1})/Z$. Within $0.01$ of $s_*$, a centered secant of half-width $0.05$ and $|M|\le1$ give $|M'|\le20+110(0.05)/2<23$. The formula for $P$ then gives $|P''|<527$ on either side of $s_*$ in this neighborhood. The three-point jump error is bounded by $527d+4\times10^{-4}/d$. At $\lambda=1$ the jump is zero for $c_{12}=0$ and exceeds $8$ for $c_{12}=1$, so a threshold of $4$ distinguishes these two models. [Full-spectrum normalization bounds](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate)
 
 A single application of this diagonal phase channel on one three-mode input depends only on the pairwise rates, even if all delays and output measurements are varied. When $\lambda=0$, the averaged channel completely dephases the mode for every partition mixture. From this channel alone the three-way sharing fraction $q$ can be anywhere in $[0,1]$. At positive visibility the channel determines the pairwise rates. For fixed feasible pairwise rates the exact compatible interval is
 $$
@@ -272,7 +272,7 @@ $$
 $$
 Because $1+b=2\mathbb E\cos^2(s\Gamma)$, the coefficient is $2(1-b)\operatorname{Var}(\cos(s\Gamma))$. This formula gives the exact nondegeneracy condition for this probe. Redrawing the whole triplet independently for the second probe gives a product of one-use channels, which preserves the one-use ambiguity.
 
-`CERT` At $s=1/20$ the [full-spectrum interpolation](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-prime-fractions-rational-certificate) yields $0.0892<a<0.1021$ and $-0.1566<b<-0.1440$. Use $h=1/10$ and evaluate the stated bound for $1-M$ at $h/2,h$, with the same calibrated $Z$ and $Y(h)$ intervals. Endpoint substitution gives $0.94<A<0.98$. For exact pairwise rates and spectral calibration, an absolute error $\eta$ in $C$ gives an error at most $\eta/0.94$ in $q$. The two preparations with $c_{01}=c_{02}=c_{12}=1/4$ and $q=1/4$ or $0$ differ in joint projection probability by $vA/8>0.1175v$. Together with the three pair rates, this one joint setting determines the weights of all five partitions.
+`CERT` At $s=1/20$ the [full-spectrum interpolation](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate) yields $0.0892<a<0.1021$ and $-0.1566<b<-0.1440$. Use $h=1/10$ and evaluate the stated bound for $1-M$ at $h/2,h$, with the same calibrated $Z$ and $Y(h)$ intervals. Endpoint substitution gives $0.94<A<0.98$. For exact pairwise rates and spectral calibration, an absolute error $\eta$ in $C$ gives an error at most $\eta/0.94$ in $q$. The two preparations with $c_{01}=c_{02}=c_{12}=1/4$ and $q=1/4$ or $0$ differ in joint projection probability by $vA/8>0.1175v$. Together with the three pair rates, this one joint setting determines the weights of all five partitions.
 
 <a id="finite-phase-native-three-mode-partition-visibility"></a>
 
@@ -430,7 +430,7 @@ Choose $e_1,e_2$ orthonormal in a two-level environment and prepare $e_3,e_4$ as
 
 <a id="finite-phase-native-three-axis-record-tomography"></a>
 
-**Does a return probability of $11/27$ establish that the observer stored a path label at the junction?** `MODEL` At the [equal-clock three-mode junction](#finite-phase-native-three-axis-coherent-cut), let mode $j$ leave a unit environment record $e_j$ while retaining its label. The three contributions to the return port have positive amplitudes $w=(1,4,4)/9$. Use an inner product linear in its second argument and set $G_{jk}=\langle e_j,e_k\rangle$. Orthogonal records give return probability $11/27$. An alternative preparation takes $e_0=e_1=e$ and $e_2=e^{i\phi}e$, with $\cos\phi=-1/5$. Its return probability is also $|5+4e^{i\phi}|^2/81=11/27$. All three environment states in the latter preparation occupy one ray, and correcting the third-arm phase restores unit return.
+**Does a probability of $11/27$ for returning to the original port after two intervals establish that the observer stored a path label at the midpoint?** `MODEL` At the [equal-clock three-mode junction](#finite-phase-native-three-axis-coherent-cut), let mode $j$ leave a unit environment record $e_j$ while retaining its label. The three contributions to the return port have positive amplitudes $w=(1,4,4)/9$. Use an inner product linear in its second argument and set $G_{jk}=\langle e_j,e_k\rangle$. Orthogonal records give return probability $11/27$. An alternative preparation takes $e_0=e_1=e$ and $e_2=e^{i\phi}e$, with $\cos\phi=-1/5$. Its return probability is also $|5+4e^{i\phi}|^2/81=11/27$. All three environment states in the latter preparation occupy one ray, and correcting the third-arm phase restores unit return.
 
 `ARGUED` Add calibrated phase plates applying $0,t,3t$ to the three labels, and repeat with the same record preparation. Put $m=(0,1,3)$. The return probability becomes
 
@@ -622,6 +622,25 @@ Suppose the smaller vector is $v+z$ and take $\|v\|=r$. In each frame take the a
 
 The weight $r^{-2}$ is sharp as $r$ tends to zero. Opposite vectors $z=-v$ have lift distance $2r$ and squared-entry gap of order $r^3$, with a lower bound from the selected frame and an upper bound from the cubic entry formula. If one endpoint is held at the identity, the gap instead satisfies $2r^2\leq h\leq4r^2$. For the lower bound choose a diagonal axis having $|a\cdot v|^2\leq r^2/3$ and use the factor $1+R_{ii}\geq3/2$. For the upper bound, the diagonal deficits satisfy $1-R_{ii}^2\leq4r^2$ and each off-diagonal square is at most its row's diagonal deficit. Thus the sharp fixed-identity inverse exponent is $1/2$.
 
+## Fixed Analyzers with Error Bounds at Every Word Length {#finite-hopf-rounded-stable-axis}
+
+`ARGUED` Take the two free rounded loops at $m=2$. Their rotation matrices lie in a totally real degree-eight field and have common algebraic-integer denominator $D=5^4\cdot2251879892501^8$. For distinct $n$-letter positive words, write $W,V$ for their rotations and set $Q_\pm=\operatorname{Sym}(W\pm V)$. Freeness rules out equal and inverse rotations, so $Q_-\ne0$. Multiplication by $2D^n$ makes the entries of $Q_-$ algebraic integers, and each entry before scaling has conjugates of magnitude at most $2$. Taking the field norm of a nonzero entry gives $\|Q_-\|_{\mathrm{op}}\ge 2^{-15}D^{-8n}$.
+
+Rodrigues' formula gives $Q_+=cI+H$, where $c=\cos\theta_W+\cos\theta_V$ and $H$ is positive semidefinite with rank at most $2$ and trace $2-c$. Thus $c$ is an eigenvalue and the largest eigenvalue is at least $1+c/2$, giving $\|Q_+\|_{\mathrm{op}}\ge\max(|c|,1+c/2)\ge2/3$. Rotations about two orthogonal axes with both angle cosines equal to $-1/3$ attain this bound in $SO(3)$.
+
+For any nonzero real symmetric matrix $Q$, a uniform axis $a$ on $S^2$ satisfies $\Pr(|a^{\mathsf T}Qa|\le\epsilon\|Q\|_{\mathrm{op}})\le C\sqrt{\epsilon}$, where $C=4\sqrt{6/\pi}$. Write $a$ as the normalized direction of a standard three-dimensional Gaussian $G$. Its radius and direction are independent, and $\Pr(\|G\|^2\le6)\ge1/2$. The intersection of the small quadratic form event with this radius event implies $|G^{\mathsf T}QG|\le6\epsilon\|Q\|_{\mathrm{op}}$. In an eigenbasis, fix the other two coordinates. The square of the Gaussian coordinate for an eigenvalue of largest magnitude must lie in an interval of length at most $12\epsilon$. The allowed coordinate values have total length at most $2\sqrt{12\epsilon}$. Bound their probability by the maximum standard Gaussian density times this length and divide by the probability of the radius event.
+
+At depth $n$ there are at most $4^n$ quadratic forms. Put $c_0=1/(4C)$ and $\epsilon_n=c_0^2 2^{-4n}n^{-4}$. The total probability of the excluded events is at most $C c_0\sum_{n\ge1}n^{-2}<1/2$. Fix any axis outside those events, and write $M(W)=a^{\mathsf T}Wa$. At every positive depth the gaps satisfy
+
+$$
+\begin{aligned}
+|M(W)-M(V)| &> 2^{-15}c_0^2D^{-8n}2^{-4n}n^{-4},\\
+|M(W)^2-M(V)^2| &> \frac{2}{3}\,2^{-15}c_0^4D^{-8n}2^{-8n}n^{-8}.
+\end{aligned}
+$$
+
+The second gap is the product of the readouts of $Q_-$ and $Q_+$. Both gaps strictly exceed their displayed bounds, so nearest-reading decoding identifies the word uniquely with absolute error up to and including half the corresponding right-hand side.
+
 ## Identifying a gate action from four scalar readings {#finite-hopf-four-scalar-gate}
 
 **How many continued scalar readings distinguish a gate action?** On fresh copies of the same input, apply an unknown bilateral action $g(q)=Aq\bar B$, then a known continuation, and read the fixed memory fraction $\kappa_i=(1+i\cdot R_q i)/2$. The continuation selects a left and right axis pair $(x,y)$. Its imbalance $2\kappa_i-1$ is $(R_A^{-1}x)\cdot R_q(R_B^{-1}y)$. Equality of these functions on all unit spinors identifies the two pulled-back axes up to a simultaneous sign. Their quadratic form is a bilateral involution, whose factors are determined up to a common central sign.
@@ -681,111 +700,3 @@ An interval probe can remove the initial phase and retain the drifting increment
 For a coarsened static label $M=m(\Gamma)$ and a finite interval label $Y$ computed from $M$ and relative phases alone, let $Y_+,Y_-$ denote its evaluations on forward and reversed phases. Conditional on $M=m$, use the matrix $J_m(i,j)=\Pr(Y_-=i,Y_+=j\mid M=m)$. The cylinder algebra of $H,M,Y$ is reflection positive exactly when each positive-mass $m$ has $J_m$ positive semidefinite. The two geometric halves have independent identical laws conditional on $H_0,M$. Their two conditional mean vectors, indexed by the phase label, give the pairing $v^*J_m v$ averaged over $H_0,M$. Label indicators on each $m$ test every constant vector $v$. For sign-even $M$ and a binary label, let $p=\Pr(Y_+=1\mid m)$ and $q=\Pr(Y_-\ne Y_+\mid m)$. The centered law makes $J_m$ symmetric, its off-diagonal entries are $q/2$, and its determinant is $p(1-p)-q/2$. The positivity criterion is $q\le 2p(1-p)$.
 
 Two such labels can have positive marginal forms and a negative joint form under the actual zero law. Keep $M$ constant, choose one conjugate pair of mass $p_0\in(0,1)$ and a different pair of small mass $w>0$. On the first pair set both labels to 1. On the small pair set their vector to $(0,1)$ on its positive sign and $(1,0)$ on its negative sign. All other labels are $(0,0)$. Each assignment can use its own elapsed interval with phase injective on signed ordinates. The excluded durations form a countable set. Each marginal has $p=p_0+w/2$ and $q=w$, giving positivity for sufficiently small $w$. The joint matrix has zero diagonal and off-diagonal $w/2$ on the two states $(0,1),(1,0)$. Their contrast has reflection pairing $-w$.
-
-## Which signs are missing from a catalogue of rays? {#hopf-ray-ou-ray-gram-cycle-signs}
-
-For two labeled mirror catalogues in distinct oriented classes, the [one- and two-operation criterion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-ternary-depth-classification) gives the minimum operation count for a nonzero separation. The [finite congruence obstruction](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-ray-congruence-obstruction) addresses whether the separation can reach one.
-
-`ARGUED` With only projective overlaps $P_{ab}=G_{ab}^2$, the signed Gram matrix used above needs additional information. Join labels whose overlap is nonzero. Changing a spinor representative's sign switches all adjacent edge signs, while the product around any cycle stays fixed. Choose a spanning forest and choose representatives along its trees to make all tree inner products positive. Each remaining edge sign then equals the sign of its fundamental cycle with the tree. Thus the pairwise magnitudes and these cycle signs determine the catalogue up to an overall orthogonal map and individual representative signs. For an actual catalogue of rank at most four this supplies a sufficient set of additional readings. [Chien & Waldron](https://arxiv.org/abs/1312.5393)
-
-Pairwise projective data can genuinely miss a sign. Take three spinors with all three pairwise inner product magnitudes equal to $1/4$. The positive and negative cycle choices give Gram determinants $1-3/16+2/64$ and $1-3/16-2/64$. Both Gram matrices are positive definite and realizable in a real three-dimensional subspace, with identical projective overlaps.
-
-If the recovered catalogue spans real four-space, one can also decide whether an orientation-preserving map identifies it with its mirror. An orthogonal map fixing each labeled ray must multiply each representative by a sign. Preservation of inner products makes that sign constant on each connected component of the nonzero-overlap graph. The component spans are mutually orthogonal. Negating a component of rank $r$ multiplies the ambient orientation by $(-1)^{r}$. Thus a component of odd rank lets an orientation-preserving map identify the mirror. If all ranks are even, one orthogonal equivalence class splits into two oriented classes. Below full rank, reflection in a direction perpendicular to the total span adjusts the orientation.
-
-`ARGUED` On four linearly independent inputs, permuting the labeled operands sometimes suffices to detect orientation. Put $x=G_{12}G_{34},y=G_{13}G_{24},z=G_{14}G_{23}$. Under permutations the scalar $S$ in the preceding formula can take the values $x+y-z,x+z-y,y+z-x$. These three vanish together exactly when $x=y=z=0$. Thus two specified mirror catalogues admit a distinguishing test with one ternary operation and projective comparison to a catalogue ray exactly when four linearly independent inputs can be partitioned into two pairs, each with nonzero inner product. A repeated label gives $D=0$ and cannot witness the distinction in this test.
-
-Take five native rays from §38.18, represented by $1,i,j,k,H$, where $H=(1+i+j+k)/2$. The nonzero-overlap graph joins the center $H$ to four mutually orthogonal rays. It is connected and the span has dimension four, so quaternion conjugation gives a labeled mirror in a different oriented class. No four labels can supply the two nonorthogonal pairs. Every one-operation test against a catalogue ray therefore agrees on the mirrors.
-
-With two ternary operations form $U=[H,1,i]$ and then $V=[U,H,1]=Hi\bar H$. Compare the result projectively with $j$. Conjugation by $H$ cycles $i,j,k$, giving $V=j$ and reading one on the original catalogue. On the mirror, the same labeled program gives $\bar H(-i)H=-k$ and reads zero against the mirrored $-j$. Independent sign changes of the inputs preserve the ray at every step. Thus for this catalogue exactly two ternary operations suffice in a model that starts with catalogue preparations, uses the given heap operation, and compares the synthesized output with an original ray.
-
-`ARGUED` Replace the central ray by any unit spinor $h=w+xi+yj+zk$, retaining the labeled rays $1,i,j,k$. The pairwise projective readings now give $w^2,x^2,y^2,z^2$. If all four are nonzero, any realization of the same data can only choose coordinate signs once the four coordinate rays are fixed. The product of the four sign changes determines the orientation of that transformation and is invariant under an overall sign change of $h$. The two oriented classes thus differ by the sign of $wxyz$. If a coordinate vanishes, its axis can be reflected while fixing the entire catalogue, placing the mirror in the same oriented class.
-
-The same two-operation conjugation $hi\bar h$ compared projectively to $j$ gives the following readings on the original catalogue and its conjugate mirror,
-
-$$
-P_+=4(xy+wz)^2,\quad P_-=4(xy-wz)^2,\quad
-P_+-P_-=16wxyz .
-$$
-
-since the $j$ component of $hi\bar h$ is $2(xy+wz)$, while for the inverse rotation it is $2(xy-wz)$. The known squared coordinates give the average prediction $4(x^2y^2+w^2z^2)$. The sign of a terminal reading's displacement from this average therefore determines the orientation. With all four coordinates nonzero, two ternary operations are necessary and sufficient. When any coordinate vanishes this catalogue has no distinct mirror class to resolve. By the arithmetic–geometric mean inequality, the full gap $|16wxyz|=1$ is attained exactly when all four coordinate magnitudes are $1/2$.
-
-Using the orthogonal-rectangle input $h=q_\pm$ as the central ray gives gap magnitude $\sin^2a\sin^2b$, with leading term $a^2b^2$ for two short edges. With the other calibrations exact, absolute error strictly below $8|wxyz|$ suffices to separate the two specified mirrors using this single reading. At that value the midpoint becomes consistent with both.
-
-`ARGUED` The star catalogue's labels are part of the observation. Let the four orthogonal leaf rays be $e_i$ and the nonzero hub coordinates be $h_i$. Their weights $h_i^2$ are available from projective overlap. Given a pair of mirror preparations, erasing some leaf labels permits exchanges only when the weights and all retained labels agree. An orthogonal map $T$ preserving the resulting catalogue and the hub ray is a signed permutation satisfying
-
-$$
-Te_i=\epsilon_i e_{\sigma(i)},\qquad
-\epsilon_i=\delta\,h_{\sigma(i)}/h_i,\qquad
-\det T=\operatorname{sgn}(\sigma).
-$$
-
-Here $Th=\delta h$ with $\delta=\pm1$. The product of the $\epsilon_i$ is one because the four coordinate ratios have product one. Conversely the formula realizes every allowed permutation by a choice of signs. The mirror catalogues therefore remain in distinct oriented classes precisely when every interchangeable equal-weight class is a singleton. For a three-leaf star, use the orthogonal complement as a fixed fourth coordinate line and the same argument applies.
-
-For a class of $m$ previously indistinguishable equal-weight leaves, giving individual names to $m-1$ of them is both necessary and sufficient. Two unnamed equal-weight leaves still admit a transposition, which reverses orientation. At $H=(1+i+j+k)/2$ all four leaf weights equal $1/4$. At least three leaves must be identifiable to retain the mirror distinction tested by the two ternary operations. If all four weights are different, they already identify the leaves.
-
-`MODEL` The two ternary operations above use the actually prepared hub as an operand. With externally oriented gate addresses from §38.18 one can specify a different experiment explicitly. Fix a laboratory frame and take the candidate inputs to be $h=w+xi+yj+zk$ and $\bar h$. Apply the same gate $p\mapsto Lp\bar R$ to both and compare with the laboratory scalar ray. Its projective reading is $\langle v,p\rangle^2$ with $v=\bar L R$. A coordinate ray $v$ gives identical readings. For $v=(1,\epsilon_x,\epsilon_y,\epsilon_z)/2$ the difference is $w(\epsilon_x x+\epsilon_y y+\epsilon_z z)$.
-
-`CERT` Among the $64$ gates each of the eight half-integral rays appears as a reference $4$ times, and each of the four coordinate rays $8$ times. Thus the largest absolute gap for this calibrated scalar readout is $|w|(|x|+|y|+|z|)$. For the hub $H$ above, address $30$ implements $p\mapsto HpH$. The original candidate gives $H^3=-1$ and the mirror candidate gives $H\bar H H=H$. The projective readings are one and $1/4$, separated by $3/4$. This single-address experiment uses the same external rotors and scalar reference on both preparations. The intrinsic experiment assembles $hi\bar h$ from the actual input.
-
-`ARGUED` The classification by a single sufficient operation is sensitive to exact orthogonality, and its precision requirement can be tracked continuously. Keep $1,i,k,H$ fixed in the five-ray example and replace the comparison leaf $j$ by $j_\theta=j\cos\theta+i\sin\theta$, with $0<\theta<\pi/4$. The only new edge between leaves is $i,j_\theta$. A matching for a one-operation mirror test must consist of this edge and an edge from $H$ to $1$ or $k$. On these quadruples $|S|=\sin\theta/2$ and $|D|=\cos\theta/2$, since the other two matching products vanish and only the $j$ component contributes to the determinant. The largest projective gap over all one-operation tests is therefore $\sin\theta\cos\theta$.
-
-The two-operation conjugation $Hi\bar H$ compared with $j_\theta$ reads $\cos^2\theta$ on the original catalogue and zero on its conjugate mirror. Suppose each probability reading has absolute error bounded by $\delta$ with arbitrary sign. In the range
-
-$$
-\tfrac12\sin\theta\cos\theta\leq\delta<\tfrac12\cos^2\theta
-$$
-
-this nested test separates the two specified mirrors, while every one-operation catalogue comparison has overlapping error intervals. As $\theta$ decreases to zero the ratio of the optimum one-operation gap to this two-operation gap is $\tan\theta$. The allowed synthesis depth and the instrument's absolute resolution must therefore be specified together when testing observational equivalence near native orthogonality.
-
-## How much separation can one extra ternary operation give? {#hopf-ray-ou-ray-three-step-optimum}
-
-`MODEL` Take the star catalogue with rational ray representative $h=(1+2i+3j+4k)/\sqrt{30}$ and the four coordinate rays. Each operation may take any three reproducible preparations already available, including repeated selections. Compare the final ray with an original catalogue ray. The two inputs are the catalogue and its quaternion conjugate. Count the total number of ternary operations, allowing a prepared intermediate ray to be reused in subsequent steps.
-
-`CERT` At most two operations give a largest absolute projective gap of $32/75$. At most three raise it to $27008/28125$. One attaining program is
-
-$$
-U=[1,h,j],\qquad V=[k,h,U],\qquad W=[V,h,V],
-$$
-
-followed by comparison with $h$. Although two operations already distinguish the mirrors, the third raises the gap from about $0.427$ to about $0.960$ in this example.
-
-To check optimality, record each available state as a pair of rays, one output of the same program on each mirror. A nonzero integer quaternion represents a ray, with common coordinate factors and the overall sign removed for exact deduplication. One operation produces $26$ new state pairs beyond the original five. Enumerating pairs of new states that can coexist after two operations gives $1051$ possibilities up to storage order. For each possibility use both states with the original catalogue and scan every triple of operands for the third operation and every terminal comparator. The numbers of distinct reachable output pairs within two and three operations are $200$ and $3364$. This enumeration retains whether two intermediates can be prepared jointly within the program budget.
-
-## Joint closure of the two mirror outputs {#hopf-ray-ou-mirror-joint-reachability}
-
-`ARGUED` Allow reproducible exact inputs and any finite number of ternary operations. The joint closure of the outputs on both mirrors can then be determined. Based at the scalar ray, spinor rays form the rotation group $SO(3)$ with product and inverse realized by $[X,1,Y]$ and $[1,X,1]$. Regard the hub $h=\cos\theta+n\sin\theta$ as a spatial rotation $R$ of angle $2\theta$ about unit axis $n$. Suppose all three coordinates of $n$ are nonzero and $\theta/\pi$ is irrational. The group of output pairs attainable by the same program on the two mirrors has closure equal to the whole of $SO(3)\times SO(3)$.
-
-Indeed, the seeds include pairs of identical coordinate half-turns and the hub pair $(R,R^{-1})$. Integer powers of the latter are dense in a one-parameter subgroup, so the Lie algebra of the closure contains an anti-diagonal direction. Under the usual identification of infinitesimal rotations with vectors one has
-
-$$
-(n,-n),\qquad
-[(u,-u),(v,-v)]=(u\times v,u\times v)
-$$
-
-where the second expression gives diagonal directions from anti-diagonal brackets. Conjugating the first pair simultaneously by the coordinate half-turns negates any two coordinates of $n$. Since its three coordinates are nonzero, these vectors span three-space. This gives the full anti-diagonal subspace, and its brackets give the full diagonal algebra. Together they span the six-dimensional Lie algebra of the product. Connectedness of the product gives the claimed closure by the closed subgroup theorem. [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
-
-For $h=(1+2i+3j+4k)/\sqrt{30}$ one has $2\cos(2\theta)=-28/15$. If $\theta/\pi$ were rational, this rational algebraic integer would have to be an integer, proving irrationality in this example. For each positive tolerance there is a finite program with outputs close to the scalar ray and to the $i$ ray, respectively. Its projective gap against the scalar reference approaches one. The required operation count and the existence of exact unit contrast require further analysis.
-
-## Exact unit contrast at the native tetrahedral hub {#hopf-ray-ou-ray-native-joint-subgroup}
-
-`ARGUED` The native hub $H=(1+i+j+k)/2$ permits an exact description of every output pair. In the ray group write $K=\{1,i,j,k\}$, identifying overall signs. This is the Klein four-group. The tetrahedral rotation group is $G=K\rtimes\langle H\rangle$, with cyclic quotient $G/K$ of order three. Each seed pair has inverse components in this quotient, so all output pairs lie in
-
-$$
-\{(g_1,g_2)\in G^2:\ g_1K=(g_2K)^{-1}\}.
-$$
-
-Conversely the seeds contain the diagonal pairs $(v,v)$ for $v\in K$. Conjugation by $(H,H^{-1})$ gives $(\sigma v,\sigma^{-1}v)$, where $\sigma$ cycles the three nonidentity elements. The latter subgroup meets the diagonal only at the identity since $\sigma v=\sigma^{-1}v$ requires $\sigma^2v=v$. Both lie in the abelian group $K\times K$, so they generate all $16$ pairs. Multiplying by the three powers of the hub pair gives all $48$ pairs in the displayed set. Each mirror separately has $12$ reachable outputs. The quotient condition specifies exactly which can be reached together by the same program.
-
-`CERT` Starting at the same input $1$, the §38.18 addresses $(1,6,15,10,42)$ applied individually prepare the rays $1,i,j,k,H$, respectively. Exact quaternion traversal from these labeled rays and their mirrors gives the stated $48$ pairs. In particular every pair in $K\times K$ is exactly reachable and a scalar reference can separate outcomes one and zero.
-
-## Which four-dimensional ray catalogues require the second operation? {#hopf-ray-ou-ray-ternary-depth-classification}
-
-`ARGUED` Fix a finite labeled set of rays and collapse repeated rays to single vertices. Compare this catalogue with its specified mirror by applying ternary operations to available preparations and testing the output against an original ray. If the span is four-dimensional and the mirrors belong to different oriented classes, one operation suffices except for **one hub incident to three or four mutually orthogonal leaves**. This exceptional shape requires exactly two operations. Incidence here means nonzero real inner product.
-
-First suppose the graph is disconnected. Distinct mirror classes require every component to have even rank, so there must be two rank-two components. Choose two distinct adjacent rays from each. The pairs lie in orthogonal subspaces and together form a basis with the required matching, giving a one-operation test. Now consider a connected spanning graph. Take the two-plane spanned by the endpoints of each edge. Two planes with zero intersection again provide a basis with the required matching. Otherwise every two edge planes meet nontrivially.
-
-Choose distinct edge planes. They meet in a line $L$ and span a three-space $E$. Since the edge planes together span four-space, some edge plane lies outside $E$. Its intersections with the two chosen planes must be the same line, since otherwise they would span it inside $E$. Its intersection with $E$ is thus exactly $L$. The same argument puts $L$ in every edge plane outside $E$. Each edge plane inside $E$ must intersect the one outside and therefore also contains $L$.
-
-Group rays other than $L$ by the plane they span with $L$. Rays in different groups must be orthogonal, since an edge between them would span a plane containing $L$ and the groups would coincide. Full rank gives at least two groups, so connectedness requires $L$ itself to be a catalogue ray. If a group contained two distinct rays, they would span its entire plane including $L$. All other groups would then be orthogonal to $L$, contradicting connectedness. Thus every group is a single leaf nonorthogonal to $L$. Full rank requires three or four such leaves. Send any three to $1,i,j$ by an orientation-preserving map. The hub has nonzero components along these three directions. Full rank or its nonzero overlap with a fourth leaf gives a nonzero fourth component. The preceding two-operation conjugation test therefore has a positive separation. An oriented orthogonal change of four-dimensional coordinates acts by left and right unit rotors, preserving the heap and the projective readings.
-
-`CERT` For a finite replay take all $12$ Hurwitz unit rays, four coordinate axes and eight half-integral units modulo overall sign. Among all their spanning subsets, $3410$ admit a one-operation test, $120$ require two operations, and $3$ are properly congruent to their mirrors.
