@@ -1,6 +1,6 @@
 # Appendix B Controlled Glossary, Six-Tier Evidence Ledger, and Live Formalization Statistics
 
-This appendix provides four rapid-reference ledgers for `Omega Unification` (`OMEGA//UNIFY`): a controlled glossary and symbol dictionary across all five volumes, a six-tier epistemic evidence stratification ledger, an index of the `OMEGA//UNIFY` interactive laboratory and nine bespoke static figures, and live build-generated verification statistics compiled from the pinned `trureturing@dev` commit [{commit}](trureturing:). For the upstream replay repository layout, `ShellProjection.lean`, and the 34-script index, see [Appendix A](appendix-a.md).
+This appendix provides five rapid-reference ledgers for `Omega Unification` (`OMEGA//UNIFY`): a controlled glossary and symbol dictionary (B.1), a six-tier epistemic evidence stratification ledger (B.2), a guide to the chapter experiments, films and static figures (B.3), live build-generated verification statistics compiled from the pinned `trureturing@dev` commit [{commit}](trureturing:) (B.4), and the **Panoramic Matching and Cross-Volume Synthesis with Known Physics** across ten established physical domains ([B.5](appendix-b-known-physics-atlas.md)). The automorphic theta-lift, Hecke-frontier, and CM Weil positivity certificates formerly filed here now form [Appendix I](appendix-i.md); for the upstream replay repository layout and script index, see [Appendix A](appendix-a.md). [The Chapter 15 film and workbench](ch15-unified-verdict-and-open-roadmap.md#watch-four-question-ledger) serve two purposes. The film reviews the conditions and open questions for all four benchmarks. The workbench lets readers explore examples of shell geometry, winding and memory rank.
 
 ## B.1 Controlled Glossary and Core Symbol Dictionary {#sec-ou-appb-glossary}
 
@@ -47,11 +47,7 @@ Every theorem, interval bound, effective construction, and open target across th
 The index $\iota=(\ell,\iota_\ell)$ ranges over `PrimePadicIso`: $\ell$ is prime and $\iota_\ell:\mathbb C\simeq\overline{\mathbb Q}_\ell$ is a field isomorphism. The library's [`HeightLe(c,z)`](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe) means that some $H\ne0$, $\alpha\in\mathbb R$, and $e:\mathbb N\to\mathbb R$ satisfy
 
 $$
-\begin{aligned}
-|\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\
-|\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{every }\iota),\\
-\alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ sufficiently large}).
-\end{aligned}
+\begin{aligned} |\sigma H|&\le e^\alpha&& (\sigma\in\operatorname{Aut}\mathbb C),\\ |\iota_\ell(H z_\iota)|_\ell&\le e^{e_\ell}&& (\text{every }\iota),\\ \alpha+\sum_{\substack{\ell<M\\\ell\ \mathrm{prime}}}e_\ell&\le c&& (M\text{ sufficiently large}). \end{aligned}
 $$
 
 The $e_\ell$ need not be nonnegative. For example, the constant family $z_\iota=2$ admits $H=1/2$, $\alpha=-\log2$, and $e_\ell=0$, giving a negative height bound (manual substitution, `ARGUED`). The product formula's nonnegativity applies to the constant family $1$ below.
@@ -71,8 +67,7 @@ Let $W$ be a finite-dimensional complex inner-product space, $x:S\to W$ a basis 
 Then
 
 $$
-\operatorname{HeightLe}\left(\alpha+2\delta+kg,
-\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
+\operatorname{HeightLe}\left(\alpha+2\delta+kg,\left(\frac{\nu_{\theta(\iota)}^2}{\nu_o^2}\right)_\iota\right).
 $$
 
 Also, for every real $c$, $\operatorname{HeightLe}(c,1)\Rightarrow0\le c$.
@@ -93,20 +88,13 @@ Use the untwisted Gram determinant as the auxiliary number; the basis and inject
 `heightLe_volume_rows` completes the family to a basis with crude rows and invokes the determinant bound above; `heightLe_volume_ratio_sq` combines the single-lift height bounds. For auxiliary twists satisfying the full `IsFitFamily` conditions, the nonzero volume ratios $Z_\iota=\mathfrak z(\theta_\iota)/\mathfrak z(1)$ satisfy
 
 $$
-\begin{aligned}
-\operatorname{HeightLe}(V+2\delta+Db,Z),\\
-\operatorname{HeightLe}(2D(2B-h),Z^{-2}).
-\end{aligned}
+\begin{aligned} \operatorname{HeightLe}(V+2\delta+Db,Z),\qquad \operatorname{HeightLe}(2D(2B-h),Z^{-2}). \end{aligned}
 $$
 
 [Height bounds add in products](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.mul), and [squaring doubles the bound](lean:D5/S3/Zeros/GRH/New/Heights/Heights.HeightLe.pow). Since $Z^2Z^{-2}=1$, the product formula gives
 
 $$
-\begin{aligned}
-0&\le2(V+2\delta+Db)+2D(2B-h),\\
-D(h-2B-b)&\le V+2\delta,\\
-D(h-3B)&\le V+2\delta\qquad(b\le B).
-\end{aligned}
+\begin{aligned} 0&\le2(V+2\delta+Db)+2D(2B-h),\qquad D(h-2B-b)\le V+2\delta,\qquad D(h-3B)\le V+2\delta\quad(b\le B). \end{aligned}
 $$
 
 The last line is `integral_forms_long`: integral forms are long. The two height inputs and the full application of Theorem C are external source evidence here; they do not inherit the theorem box's badge. Even when the final target is classical $\zeta$, the existing proof still constructs auxiliary twists with suitable congruence and denominator bounds, controls single-lift Hecke special-value ratios, and pays basis-completion and normalization costs. Taking the target Dirichlet character to be trivial does not automatically remove these inputs.
@@ -143,7 +131,7 @@ Here $n_-$ counts negative eigenvalues with multiplicity, and the matrix is inde
 Choose one representative from each nonfixed two-element mirror orbit. Different representatives and their mirrors occupy disjoint standard-basis coordinates, and distinct multiplicity copies of the same zero are also orthogonal. Hence the ordinary Hilbert Gram matrix of these vectors is $2I$, while $Jv_{n,k}=-v_{n,k}$ makes the actual mirror Gram matrix $-2I$. Each selected orbit contributes exactly $m_n$ negative eigenvalues. Mirror fixedness is exactly critical-line location, and analytic multiplicities are positive, giving the final equivalence. The full proof is checked by the Lean kernel.
 :::
 
-The count keeps the existence of off-critical zeros conditional. Combining it with the external formalized RH fact cited in Chapter 3 gives $\kappa_T=0$ for every $T$ (a manual implication combining the two evidence tiers, `ARGUED`); the kernel theorem above supplies the exact inertia formula.
+The frozen theorem above gives the exact inertia of the mirror Gram matrix. By the critical-line theorem [@thm-ou-ch03-imported-rh], every nontrivial zero is fixed by reflection. It follows that $\kappa_T=0$ for every $T$ (a written deduction, `ARGUED`).
 
 When a Hermitian form is observed through finitely many resolvent directions, what ensures that no negative direction is missed? A sufficient guarantee is that the directions span the whole space being tested. Start with a two-point calculation (`ARGUED`): support points $x_0=0,x_1=1$ and center $z=-1$ give $C=\begin{pmatrix}1&1\\1/2&1/4\end{pmatrix}$ from two successive reciprocal powers, with $\det C=-1/4\ne0$. The two directions are independent; the same Vandermonde mechanism controls the general case.
 
@@ -550,8 +538,8 @@ With finite-dimensional recovery, detection under error, and independent positiv
 
 | Evidence Tier & Label | Verification Mechanism & Provenance | Logical Boundary & Warrant | Representative Coverage & Pointers |
 | :--- | :--- | :--- | :--- |
-| **Tier 1 — Lean 4 Frozen Anchors** (`LEAN ✓`) | Frozen declarations on `the-omega-institute/trureturing@dev` at pinned commit [{commit}](trureturing:) (spanning both zero-axiom `OmegaInit`/`OmegaMath` foundations and classical `Mathlib` gauge anchors) | Kernel-checked and frozen under `Golden/Frozen/state/`; live statistics in [§B.4](#sec-ou-appb-live-stats) separate axiom-free (`axioms: []`), recorded standard-axiom, and unrecorded-axiom-metadata frozen declarations | Rational projective overlap and Cayley orthogonal rotations, $\pi$-free Haar moments and Peter–Weyl orthonormality, rational Lagrange–Gram and Schur minimization, Hurwitz $F_3$ adjoint injectivity, and norm-$5$ Hecke bounds |
-| **Tier 2 — External Formalized RH/GRH Fact** (External Formalization) | Joint November 21, 2026 confirmation by the Lean FRO and Mathlib Initiative of [Alpöge's formalized proof of the Riemann Hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) | Cited strictly as an external formalized mathematical boundary; separated cleanly from our finite-height arithmetic computations and lending zero endorsement to physical matching hypotheses | Critical-line zero foundation in [Ch 3](ch03-riemann-zeros-fejer-and-landau.md) and finite-height arithmetic clock enclosures in [Ch 12](ch12-shared-arithmetic-clock.md) |
+| **Tier 1 — Lean 4 Frozen Anchors** (`LEAN ✓`) | Frozen declarations on `the-omega-institute/trureturing@dev` at pinned commit [{commit}](trureturing:) (spanning both zero-axiom `OmegaInit`/`OmegaMath` foundations and classical `Mathlib` gauge anchors) | Kernel-checked and frozen under `Golden/Frozen/state/`; live statistics in [§B.4](#sec-ou-appb-live-stats) separate axiom-free (`axioms: []`), recorded standard-axiom, and unrecorded-axiom-metadata frozen declarations | Classical RH and Dirichlet GRH ([@thm-ou-ch03-imported-rh]), rational projective overlap and Cayley orthogonal rotations, $\pi$-free Haar moments and Peter–Weyl orthonormality, rational Lagrange–Gram and Schur minimization, Hurwitz $F_3$ adjoint injectivity, and norm-$5$ Hecke bounds |
+| **Tier 2 — Independent verification of the original proof** | Joint November 21, 2026 confirmation by the Lean FRO and Mathlib Initiative of [Alpöge's formalized proof of the Riemann Hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) | The community verification documents the original proof. The book uses the port recorded in the frozen declarations in the preceding row. Finite-height enclosures and physical models have their own evidence | Critical-line zero foundation in [Ch 3](ch03-riemann-zeros-fejer-and-landau.md) and finite-height arithmetic clock enclosures in [Ch 12](ch12-shared-arithmetic-clock.md) |
 | **Tier 3 — Written Proofs & Literature Bounds** (`ARGUED`) | Author- and reviewer-checked algebraic, analytic, and combinatorial proofs (archived in the master replay record and 9 thematic dossiers) plus bounded literature references | Carries no `LEAN ✓` badge; requires explicit hypotheses and falsifiable counterexamples, with purely algebraic cores remaining candidates for future Lean formalization | Single-trace $r \le 189$ convexity exclusion ([Ch 5](ch05-kinetic-trace-and-uv-ceilings.md)), cyclic-breaking $\|[T,X]\|_{\mathrm{HS}} > 0.0414$ and 42-loop CP floor ([Ch 8](ch08-flavor-hierarchy-and-ckm.md)), Gauss–Radau and Bernstein moment bounds ([Ch 12](ch12-shared-arithmetic-clock.md)), and PDG experimental inputs |
 | **Tier 4 — Computational Certificates & Live Numerical Diagnostics** (`NUM`) | Fail-fast `Fraction` / `python-flint` (Arb, `fmpq_mat`) scripts across the 1,785-file replay archive (`experiments/ch39-omega-research/replay/` in `trureturing-experiments`), `Init`-replayed `ShellProjection.lean` (`rfl`), and explicitly labeled live numerical calculations in `OMEGA//UNIFY` | Exact rational, Arb, and `rfl` replay certificates carry zero floating-point drift strictly over stated input intervals and cutoffs; live sandbox diagnostics (such as finite-grid double-precision Jacobi spectra) explicitly disclose their precision and sampling limits; standalone `ShellProjection.lean` resides here rather than inside `trureturing@dev` frozen totals | Squared-radius-17 nine-point shell compression ([Appendix A §A.2](appendix-a.md#sec-ou-appa-shell-projection)), 35-bit seventh-time code `32071996606` ([Ch 12](ch12-shared-arithmetic-clock.md)), $> 1/4$ monotone exclusion and 105-winding witness ([Ch 13](ch13-winding-ladder-and-joint-vacuum.md)), and the $38 \to 19$ auxiliary-rank staircase ([Ch 14](ch14-624-channels-and-memory-rank.md)) |
 | **Tier 5 — Model-Internal Effective Constructions** (`MODEL`) | Explicit effective constructions specifying every auxiliary representation, potential, scale, and weight input (accounting for the **4/4** model-internal witnesses) | Never presented as zero-fit derivations; every construction records its free inputs and fine-tuning sensitivity alongside its numerical fit | $r = 400$ two-loop crossing and rank-5 Higgs portal ([Ch 5–6](ch05-kinetic-trace-and-uv-ceilings.md)), 54-mode matrix Higgs flavor fit and $\mathrm{U}(1)_X$ triality completion ([Ch 8–9](ch08-flavor-hierarchy-and-ckm.md)), four-layer curvature balance ([Ch 11](ch11-induced-gravity-and-dark-energy.md)), and 100-parameter 105-winding vacua ([Ch 13](ch13-winding-ladder-and-joint-vacuum.md)) |
@@ -564,7 +552,7 @@ With finite-dimensional recovery, detection under error, and independent positiv
 Supply the library's full `ZeroData` $Z$, including distinct zeros $\rho_n$, exact analytic multiplicities $m_n$, exhaustiveness, both symmetries, and local finiteness. Put $I_Z=\{(n,k)\in\mathbb N^2:k<m_n\}$ and $H_Z=\ell^2(I_Z;\mathbb C)$. The same-height mirror preserves multiplicity, inducing a coordinate involution $\sigma$ and the self-adjoint involutive isometry $(J_Z\psi)(v)=\psi(\sigma v)$. Write $[\psi,\phi]_Z=\langle\psi,J_Z\phi\rangle$, and let $C_Z$ be the bounded diagonal Cayley operator with coefficients $c_n=(\rho_n-1)/\rho_n$.
 
 ::: {.theorem #thm-ou-appb-mirror-j-unitarity title="Mirror Cayley Conservation and Strict Negative Directions" lean="D5/S3/Midline/Cayley/CanonicalZetaCayleyJUnitary.zeroCayleyOperator_j_unitary D5/S3/Midline/Cayley/CanonicalZetaMirrorFundamentalSymmetry.mirror_odd_vector_strictly_negative"}
-For every such `ZeroData` $Z$, with no additional RH hypothesis,
+For every such `ZeroData` $Z$, mirror symmetry alone gives
 
 $$
 C_Z^*J_ZC_Z=J_Z.
@@ -635,7 +623,7 @@ $$
 =(1+a)(I_n-P)-((n-1)a-1)P=G_n.
 $$
 
-The missing ingredient is therefore a test of joint port positivity, even with every source direction present. These submatrices select sublists of the fixed observation vectors; they do not test arbitrary linear combinations of those vectors. For any fixed limit $r\ge2$, choosing $n=r+1$ gives positive definite principal submatrices on every set of at most $r$ ports while the whole matrix is indefinite. Kernel positivity in a finite window requires control of the full quadratic form for arbitrary coefficients. These are algebraic models, with no claim to arise from actual zeros or to alter the external RH fact cited in Chapter 3.
+The missing ingredient is therefore a test of joint port positivity, even with every source direction present. These submatrices select sublists of the fixed observation vectors; they do not test arbitrary linear combinations of those vectors. For any fixed limit $r\ge2$, choosing $n=r+1$ gives positive definite principal submatrices on every set of at most $r$ ports while the whole matrix is indefinite. Kernel positivity in a finite window requires control of the full quadratic form for arbitrary coefficients. The nodes and matrices come from algebraic models. The actual zeros are located by the frozen theorem [@thm-ou-ch03-imported-rh].
 :::
 
 Complete Gram testing must also account for null directions in the block being eliminated. A positive definite block can be inverted directly; a singular positive semidefinite block can contain directions with zero self-pairing but nonzero cross-pairings with the remaining ports. Merely replacing the inverse by a pseudoinverse misses this obstruction.
@@ -739,7 +727,7 @@ $$
 The error $E=\eta\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ attains this error bound and makes this witness's quadratic form exactly zero at the threshold. Thus the strict threshold is sharp for the entrywise error guarantee of this fixed witness; it is not asserted to limit every method for detecting negative directions. Exact invertibility holds for every $h>0$, while the Gram error allowed by this certificate shrinks quadratically as $h\to0$. Node errors and infinite spectral tails are not controlled here.
 :::
 
-Thus the mirror conservation supplied by the functional equation allows positive and negative directions to balance. Chapter 3's unit-circle condition instead requires each Cayley coefficient itself to have modulus $1$. An independent spectral proof using mirror conservation still needs an additional positivity argument or the corresponding ordinary-unitarity condition. The external RH proof can support the critical-line conclusion, but this mirror identity alone supplies no independent Hilbert–Pólya operator construction.
+Thus the mirror conservation supplied by the functional equation allows positive and negative directions to balance. Chapter 3's unit-circle condition instead requires each Cayley coefficient itself to have modulus $1$. An independent spectral proof using mirror conservation still needs an additional positivity argument or the corresponding ordinary-unitarity condition. The frozen theorem locates the zeros. An independent Hilbert–Pólya approach still needs an operator satisfying the stated positivity condition.
 
 ### B.2.2 Theta Chains: First-Arrow Grams, Total Volume, and the Weakest Direction {#sec-ou-appb-theta-chain-volume}
 
@@ -927,12 +915,7 @@ This joins the local splitting repair to the analytic selection without assuming
 Let $P$ satisfy the library's original full parameter conditions. Fix a layer $s$, a prime $p$, and a local embedding into $\mathbb C_p$, with $\chi_d(p)\ne1$. The index set is $X=\Phi_s\times\{*\}$; write $|\alpha|=\sum_x\alpha_x$. Take $\Theta\in P.\operatorname{thetaProducts}(s,1,1,\{*\})$ with $\Theta(0)=1$, and a nonnegative function $N$ on multi-indices over $X$. Assume `IsCarriedBy(N,1,Θ)` and `IsCarriedBy(N,5,Θ⁻¹)`: for every coefficient $H_\alpha$ of $H=\Theta$ or $\Theta^{-1}$, respectively, $\alpha$ splits into $1$ or $5$ parts whose $N$ values have product at least $|H_\alpha|_p$. Given a multi-index $n$ and $i,y:\Phi_s\to\mathbb N$, assume the library's full `IsFrobPacking(p,n,i,y)` conditions, identifying $n_\sigma=n_{(\sigma,*)}$. Then there are $b,\tau\le n$ and six multi-indices $\alpha_1,\ldots,\alpha_6$ such that
 
 $$
-\begin{aligned}
-|b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\\
-|\tau|&=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\\
-\prod_{j=1}^6N(\alpha_j)&\ge
-p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}.
-\end{aligned}
+\begin{aligned} |b|&=\sum_\sigma y_\sigma(p^{i_\sigma}+1),\qquad |\tau|=\sum_\sigma y_\sigma,\qquad\sum_{j=1}^6\alpha_j=b,\qquad \prod_{j=1}^6N(\alpha_j)\ge p^{(1-1/(p-1))|\tau|+\rho_p|b|+\sum_{x\in X}v_p(\tau_x!)}. \end{aligned}
 $$
 :::
 
@@ -954,17 +937,25 @@ For real $\beta<x<1$, the same zero-free twist gives $r_{d,1}(x)=m_1(x)/(x(1-x))
 
 This combination identifies the task for an arithmetic estimate; it does not supply a new arithmetic bound at $M=1$. The compact edition's [`entireL_ne_zero_of_primeError_le`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/New/Endgame/OneSidedCriterion.lean#L28) handles all characters at a compatible common modulus: the zero-free twists remove every negative term in the residue sum, while any target zero contributes a positive integer multiplicity. Brox's fixed-modulus remainder decay acts on the estimate and does not replace this noncancellation choice. The transform pole is simple even when $m>1$. This therefore does not prove simplicity of zeros, extend the Dirichlet argument to general Dedekind, Hecke, or Artin GRH, or constitute a human proof independent of the original arithmetic argument.
 
-## B.3 Interactive Laboratory and Nine-Figure Visual Media Index {#sec-ou-appb-media-map}
+## B.3 Chapter Experiments, Films and Static Figures {#sec-ou-appb-media-map}
 
-The monograph is paired with one five-card interactive laboratory, **`OMEGA//UNIFY`** (directory ID `behrend-unification-lab`), and **9 bespoke bilingual static figures** generated from semantic scripts under `books/omega-unification/figures/` following the repository's unified color-role contract (green and blue reserved for Lean-verified and axiom-free anchors, purple for written proofs, computational certificates, and proved sharp obstructions, amber for active model choices, and red reserved strictly for open problems). The first table indexes all five interactive experimental cards:
+Each embedded experiment opens into its full laboratory. The chapter films offer complementary explanations. Use their bilingual scene menus to choose a topic.
 
 | Laboratory Code & Preset Card ID | Interactive Subject & Live Readouts | Embedded Chapter | Full Workbench |
 | :--- | :--- | :---: | :---: |
-| **`OMEGA//UNIFY`** · `shell-clocks` | 3D 19-point Behrend shell ($r^2 = 867$, 135-edge underlying graph), highlighted chord classes, and coupled dual quaternion clock phases | [Ch 1](ch01-behrend-shell-and-frequencies.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
+| **`OMEGA//PHASE`** | Quaternion axes, the critical line, Cayley rotations and triality | [2](ch02-quaternion-clocks-and-haar-zeros.md), [3](ch03-riemann-zeros-fejer-and-landau.md), [8](ch08-flavor-hierarchy-and-ckm.md), [9](ch09-proton-stability-and-baryon-triality.md) | Open the card in full screen |
+| **`OMEGA//BALANCE`** | Threshold projection, chiral trace weights and degenerate vacua | [4](ch04-gauge-crossings-and-monotone-barriers.md), [5](ch05-kinetic-trace-and-uv-ceilings.md), [6](ch06-higgs-portals-and-electroweak-scale.md) | Open the card in full screen |
+| **`OMEGA//CURVATURE`** | Hinge deficits and four-layer cancellation | [10](ch10-regge-gravity-and-spin2.md), [11](ch11-induced-gravity-and-dark-energy.md) | Open the card in full screen |
+| **`OMEGA//UNIFY`** · `shell-clocks` · `closest-pair` | 3D 19-point Behrend shell ($r^2 = 867$, 135-edge underlying graph), chord classes and dual clock phases. The closest-pair card compares minimum squared chord lengths on three complete diagonal shells | [Ch 1](ch01-behrend-shell-and-frequencies.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `three-gen-gap` | Five-charge mass spectra swept across dual clock angles, contrasting the site-variance cut $T$, fixed cutoff $9$, and torus-wide universal gap $(8.685, 9.6)$ | [Ch 7](ch07-chiral-three-generations.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `clock-bands` | Three-band spectral weight concentration ($>99.931\%$) under six clock inputs and 35-bit seventh-code separation | [Ch 12](ch12-shared-arithmetic-clock.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `winding-ladder` | 529-triangle dual-clock winding ladder ($19 \to 21 \to 27 \to 31 \to 36 \to 105$) and the $> 1/4$ monotone gap | [Ch 13](ch13-winding-ladder-and-joint-vacuum.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
 | **`OMEGA//UNIFY`** · `memory-rank` | Three-clock minimum auxiliary rank staircase ($38 \to 19$) versus old-shell squared-chord cutoff $D$ and the $D = 392$ symmetric floor | [Ch 14](ch14-624-channels-and-memory-rank.md) | [Ch 15](ch15-unified-verdict-and-open-roadmap.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `nyquist-projection-bridge` | Smooth 3D ternion prime-rotor coil (`1×` zero drift) vs. flat tangent $1 + x^2 = 1/\kappa$ error blowup and the $\operatorname{Re}(\rho) = 1/2$ bridge | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `four-step-gram-adelic-seesaw` | Definite Gram covolume, Adelic product floor, and the $X = 64$ square-root seesaw saddle $E_{64}(m) = 64/m + m$ at $m_* = 8$ | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `heap-equivalence-double-orthogonality` | Origin-free heap arc equivalence $(a,b)\sim_\Omega(c,d)$, $\perp^1$ spatial slice ($\kappa=1/2$), and $\perp^2$ causal time beat ($\kappa=0$) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `taiji-clifford-hopf-s-arc` | 3D *Taiji* $\kappa_+ = \kappa_- = 1/2$ Clifford torus, $\mathrm{Lk} = +1$ Hopf-linked fish-eyes, and $\pi$-free S-arc $\frac{1}{2}+\frac{1}{2}\equiv 1$ | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
+| **`OMEGA//UNIFY-BRIDGE`** · `hexagram-mod4-gates-and-red-lines` | `8 + 24 + 32 = 64` bilateral $\Omega\text{-FRACTRAN}$ mod-$4$ gate split, $M_6 = 30{,}030$ Robin margin, and three `OPEN` red lines | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) | [§15.5](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md) |
 
 The second table maps all **9 bespoke bilingual static figures** across the Prelude and Volumes I–V:
 

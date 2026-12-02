@@ -2,7 +2,7 @@
 
 [Projection balancing and rational certificates](appendix-m-nyman-gram-certificates.md) retain shared logarithm errors as a sum of segments, but enumerating their signs individually costs exponentially many choices as the cutoff grows. Here we use the actual $K=4$ Nyman basis: the errors lie in three dimensions, while every logarithm generator follows one of finitely many residue directions. Merging these segments and viewing the polytope through its supporting planes reduces every anchor cutoff to at most $38$ energy comparisons.
 
-Everything below is a **manual derivation, not separately checked in Lean**; it uses neither RH, external GRH, nor simplicity of zeros. Exactness concerns the entire certified error set, whose worst value need not equal the unknown actual anchor error.
+Everything below is a **manual derivation, not separately checked in Lean**; it uses neither RH, Dirichlet GRH, nor simplicity of zeros. Exactness concerns the entire certified error set, whose worst value need not equal the unknown actual anchor error.
 
 ## M.6.1 From shared logarithms to eleven directions
 
@@ -203,6 +203,94 @@ $$
 
 The retained error is at most $\beta/J^3$; the table bounds both $|D_{J,k}|$ and $E_{J,k}$ by $(1/8,2/9,5/16)$. Using $J^{-4}\le J^{-3}$ and adding the coordinate contributions gives the first line. The second uses $\mathsf J_M\preceq u_MI$ and the sum of the three rational squares. The positive logarithm series still reaches the required half-widths in finitely many steps. This budget neither evaluates the actual logarithm error nor constructs an original trial sequence attaining the sharp constant.
 
+**A third centering gives a fourth-order anchor width (manual derivation).** The second centering above retains the mean correction $D_Jb_J$. Retaining the mean of the periodic prefix $T_{J,k}$ reduces the remaining width by one order. Use $S_{J,k},D_{J,k},T_{J,k}$ above and define
+
+$$
+\begin{aligned}
+F_{J,k}&=\frac1k\sum_{m=1}^k T_{J,k}(m),&
+U_{J,k}(m)&=\sum_{r=1}^m(T_{J,k}(r)-F_{J,k}),\\
+G_{J,k}&=\max_{0\le m\le k}|U_{J,k}(m)|.
+\end{aligned}
+$$
+
+Empty sums are zero. The prefix $U_{J,k}$ also has period $k$ and vanishes at the end of a period. Adding their entries gives the following table; the second column is $J\bmod k$.
+
+| $k$ | residue | $F_{J,k}$ | $G_{J,k}$ |
+| --- | --- | --- | --- |
+| $2$ | $0$ | $-1/16$ | $1/16$ |
+| $2$ | $1$ | $1/16$ | $1/16$ |
+| $3$ | $0$ | $-1/9$ | $1/9$ |
+| $3$ | $1$ | $0$ | $1/9$ |
+| $3$ | $2$ | $1/9$ | $1/9$ |
+| $4$ | $0$ | $-5/32$ | $5/32$ |
+| $4$ | $1$ | $-3/32$ | $1/4$ |
+| $4$ | $2$ | $3/32$ | $5/32$ |
+| $4$ | $3$ | $5/32$ | $1/4$ |
+
+Put $\Delta w_j=w_j-w_{j+1}$ and define higher differences recursively. For $r=0,1,2,3$, the kernel derivatives and the fundamental theorem of calculus give
+
+$$
+\Delta^r w_J=(r+1)!\int_0^1\int_{[0,1]^r}
+ \frac{t}{(J+t+u_1+\cdots+u_r)^{r+2}}\,du\,dt\ge0.
+$$
+
+For $r=0$, omit the inner integral. All prefixes are bounded, and the weights and their differences tend to zero. The boundary terms in three summations by parts therefore vanish, giving the exact identity and remainder bound
+
+$$
+\begin{aligned}
+Q_{J,k}-\mu_ks_J
+ &=D_{J,k}w_J+F_{J,k}\Delta w_J
+       +\sum_{i\ge0}U_{J,k}(i+1)\Delta^3w_{J+i},\\
+|Q_{J,k}-\mu_ks_J-D_{J,k}w_J-F_{J,k}\Delta w_J|
+ &\le G_{J,k}\Delta^2w_J\le\frac{3G_{J,k}}{J^4}.
+\end{aligned}
+$$
+
+The first inequality uses $\sum_{i\ge0}\Delta^3w_{J+i}=\Delta^2w_J$; the second uses $6\int_0^1t\,dt=3$. This step and the enclosures below remain manual derivations, not separately checked in Lean.
+
+Retain the preceding rational approximations $c_J=(2J)^{-1}-(12J^2)^{-1}$ and $b_J=(2J^2)^{-1}-2/(3J^3)$, and put $d_J=b_J-b_{J+1}$. Their stated remainder bounds imply
+
+$$
+\begin{aligned}
+|s_J-c_J|&\le\delta_J^{(3)}:=\frac1{120J^4},\\
+|\Delta w_J-d_J|&\le\frac3{4J^4}+\frac3{4(J+1)^4},\\
+r_{J,k}^{(3)}&:=\frac{3G_{J,k}+3|D_{J,k}|/4}{J^4}
+       +\frac{3|F_{J,k}|}{4}\left(\frac1{J^4}+\frac1{(J+1)^4}\right).
+\end{aligned}
+$$
+
+Writing $F_J=(F_{J,k})_{k=2}^4$ gives an entirely rational midpoint and error set:
+
+$$
+\begin{aligned}
+\widehat q^{(3)}
+ &=\sum_{1\le j<J}v_j\left(m_j-\frac1{j+1}\right)
+                       +\mu c_J+D_Jb_J+F_Jd_J,\\
+\mathcal Z^{(3)}
+ &=\sum_{1\le j<J}[-h_jv_j,h_jv_j]
+       +[-\delta_J^{(3)}\mu,\delta_J^{(3)}\mu]
+       +\prod_{k=2}^4[-r_{J,k}^{(3)},r_{J,k}^{(3)}],\\
+q-\widehat q^{(3)}&\in\mathcal Z^{(3)}.
+\end{aligned}
+$$
+
+The deterministic correction $D_Jb_J+F_Jd_J$ changes only the midpoint. The coordinate segments still follow $d_1,d_2,d_3$, and the common scalar error follows $\mu=d_{11}/24$. Replacing the axial tail coefficients by $r_{J,k}^{(3)}$ and adding $\delta_J^{(3)}/24$ to $a_{11}$ therefore preserves the same $38$ energy comparisons. Fourth order describes the asymptotic rate; it need not give a narrower interval at every small cutoff.
+
+Three centerings give an explicit eighth-order anchor-energy budget. If $h_j\le J^{-5}$, the retained logarithm errors have coordinate half-widths at most $\beta/J^4$. Substituting the phase constants above and $(J+1)^{-4}\le J^{-4}$ gives
+
+$$
+\begin{aligned}
+|e|&\le\frac1{J^4}\left(\frac{421}{480},\frac{481}{360},
+                              \frac{571}{320}\right)^{\top}
+                      \quad(e\in\mathcal Z^{(3)}),\\
+\mathcal E_M^{(3)}
+ &:=\max_{e\in\mathcal Z^{(3)}}e^{\top}\mathsf J_Me
+ \le\frac{47597101\,u_M}{8294400J^8}\qquad(M\ge4).
+\end{aligned}
+$$
+
+The coordinate constants are $\beta_k+\mu_k/120+\max_{J\bmod k}(3G_{J,k}+3|D_{J,k}|/4+3|F_{J,k}|/2)$. The energy bound uses $\mathsf J_M\preceq u_MI$ and the sum of their squares. The preceding positive logarithm series still generates the required half-widths in finitely many steps. This budget does not construct an original trial sequence attaining the sharp constant.
+
 ## M.6.2 Enumerating every vertex through normal planes
 
 View the polytope using a normal vector $n$ paired with its error vectors. If $d_i^{\top}n\ne0$ for every $i$, its unique support point is
@@ -360,6 +448,14 @@ J^6>\frac{191789\,u_4}{57600\eta^2},
 $$
 
 then $M_0=4$ has a strictly positive margin, so the monotonicity and finite-stopping budget above apply. Changing the anchor precision requires restarting this argument with the new fixed data.
+
+For three centerings, fix $\widehat q^{(3)},\mathcal Z^{(3)}$ and recompute $\mathcal F_M$ with the new midpoint. The same argument gives monotonicity and the finite-stopping bound for $\mathcal S_M^{(3)}=\mathcal E_M^{(3)}+\vartheta_M\mathcal F_M$. If $h_j\le J^{-5}$ and
+
+$$
+J^8>\frac{47597101\,u_4}{8294400\eta^2},
+$$
+
+then $M_0=4$ already has a strictly positive anchor margin, and the Gram-cutoff budget above ensures stopping. Increasing the anchor precision requires restarting with the new fixed data.
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="Tail enclosures for the same Gram matrix (Manual derivation)"}
 Take $J=2$, $m_1=49/72$, and $h_1=1/72$. The positive logarithm series gives $2/3\le\log2\le25/36$, validating these parameters. Only the three tail coordinate segments and one logarithm segment are nonzero, giving exactly $14$ geometric vertices, or $7$ antipodal pairs. The actual matrix and maximum are

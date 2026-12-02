@@ -27,10 +27,10 @@ $$
 
 把窗内和窗外接到两盏相同的灯，读出亮度，再拿掉灯的标签。实平面上，记忆窗的轴向为 $\alpha$，输入的方位为 $\phi$，较暗的灯给出 $m_\alpha(\phi)=\min\{\cos^2(\phi-\alpha),\sin^2(\phi-\alpha)\}$。转动输入 $90^\circ$ 只会交换两灯。即使转动 $45^\circ$，也有两扇不同的窗在两次观察中都给出相同结果。例如轴向分别取 $-\pi/16$ 和 $\pi/16$，在 $\phi=0$ 和 $\phi=\pi/4$ 都无法辨别它们。改在 $\phi=\pi/8$ 复测，这对窗给出的较小份额分别为 $\sin^2(3\pi/16)$ 和 $\sin^2(\pi/16)$。
 
-这个 $22.5^\circ$ 间隔也使两次观察的最坏分辨能力达到最大。设两扇窗在允许交换正交补后相差 $h\in[0,\pi/4]$，以 $s=\sin h$ 衡量距离。只要两次输入的相对方位是 $\pi/8$，两次较暗读数中至少有一次相差 $s\sin(\pi/8)$ 或更多。取窗轴 $-\pi/16$ 与 $3\pi/16$ 就能达到等号。以经典 RH 为输入，若用第一个正零点纵坐标 $\gamma_1$ 的归一化相位驱动平面探针，$\phi=\gamma_1 t$，那么两次采样的最短最优对数时间间隔为 $\pi/(8\gamma_1)\approx0.02778257644$。这里的误差系数对应这个平面实验；把互补的读数命名为空间和时间仍属于本节的观察者模型。[最坏情形的推导和零点复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264050619)
+这个 $22.5^\circ$ 间隔也使两次观察的最坏分辨能力达到最大。设两扇窗在允许交换正交补后相差 $h\in[0,\pi/4]$，以 $s=\sin h$ 衡量距离。只要两次输入的相对方位是 $\pi/8$，两次较暗读数中至少有一次相差 $s\sin(\pi/8)$ 或更多。取窗轴 $-\pi/16$ 与 $3\pi/16$ 就能达到等号。若用第一个正零点纵坐标 $\gamma_1$ 的归一化相位驱动平面探针，$\phi=\gamma_1 t$，那么两次采样的最短最优对数时间间隔为 $\pi/(8\gamma_1)\approx0.02778257644$。这里的误差系数对应这个平面实验；把互补的读数命名为空间和时间仍属于本节的观察者模型。[最坏情形的推导和零点复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264050619)
 
 ::: {.example #ex-ch38-positive-spectrum-four-reads title="四次读数分辨两扇记忆窗"}
-在复二维空间中，一扇秩一窗由单位布洛赫向量 $x$ 表示。交换两盏灯的标签会把 $x$ 换成 $-x$。在对数时间 $0,h,2h,3h$ 各制备一次探针，记录较暗灯的份额 $m_x(t)=(1-|a(t)\cdot x|)/2$。固定轴向分量 $3/5$，让黎曼零点的正纵坐标 $\gamma$ 驱动横向相位。假设经典黎曼猜想，将零点按重数计入。给定非负归一化权 $w_\gamma$，制备的布洛赫向量为
+在复二维空间中，一扇秩一窗由单位布洛赫向量 $x$ 表示。交换两盏灯的标签会把 $x$ 换成 $-x$。在对数时间 $0,h,2h,3h$ 各制备一次探针，记录较暗灯的份额 $m_x(t)=(1-|a(t)\cdot x|)/2$。固定轴向分量 $3/5$，让黎曼零点的正纵坐标 $\gamma$ 驱动横向相位。由 [@conj-riemann-hypothesis]，将零点按重数计入。给定非负归一化权 $w_\gamma$，制备的布洛赫向量为
 $$
 F(t)=\sum_{\gamma>0}w_\gamma e^{i\gamma t},\qquad
 a(t)=\bigl(\tfrac45\operatorname{Re}F(t),\tfrac45\operatorname{Im}F(t),\tfrac35\bigr).
@@ -44,6 +44,33 @@ K(h)\sim\frac{3(3\log3-4\log2)}{100W}\,h
 $$
 两个零点的相位平均在原点光滑。完整正谱的高频尾部使 $1-\operatorname{Re}F(t)$ 的首项变为 $t\log(1/t)/(4W)$。四个采样位置共用的线性变化消去后，四点相对直线的偏离决定最难分辨的窗对。因此在短时间距下，把间隔减半，两零点实验的最小读数差相对于窗距约缩至四分之一，全正谱实验则约缩至一半。[两零点算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264136371) · [全正谱推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7264561982)
 :::
+
+让同一条有理射线依次通过两扇窗，再交换窗的次序。在有限维有理坐标空间内，设两窗分别投到非正交有理向量所张成的直线。记其方向向量为 $u,v$，并令 $A=u\cdot u$、$B=v\cdot v$、$k=u\cdot v$。以输入 $x$ 的平方长度归一化，记先过 $u$ 再过 $v$ 的保留能量为 $E_{uv}(x)$。
+
+::: {.theorem #thm-rational-window-order-tie title="有理双窗的正能量同读" lean="D5/S3/Geometry/Distances/RationalWindowOrder.rational_order"}
+对每个非零有理输入 $x$，
+$$
+E_{uv}(x)-E_{vu}(x)=\frac{k^2}{AB(x\cdot x)}
+\left(\frac{(u\cdot x)^2}{A}-\frac{(v\cdot x)^2}{B}\right).
+$$
+存在使两次序保留相同正能量的有理输入，当且仅当 $A/B$ 是有理数的平方。
+:::
+
+::: proof
+第一次投影得到 $(u\cdot x)u/A$，再投到 $v$ 得到 $k(u\cdot x)v/(AB)$。对其长度取平方，除以 $x\cdot x$，再减去交换次序后的结果，便得上式。正能量同读要求 $(u\cdot x)^2/(v\cdot x)^2=A/B$。反之，若有理数 $q$ 满足 $q^2=A/B$，取其符号使 $qk>0$。有理向量 $x=u+qv$ 满足 $u\cdot x=q(v\cdot x)=A+qk>0$，故两次序同读且能量为正。 完整证明由 Lean 内核检查。
+:::
+
+取锚窗 $u=(1,0)$ 和半步窗 $v=(1,1)$。这时 $A/B=1/2$，实平面中的两条同读线斜率为 $-1\pm\sqrt2$，每条有理输入射线都能区分次序。用互素整数 $(a,b)$ 代表射线，以 $a^2+b^2$ 为其高度。下界给出高度有上限时最坏情形的分辨精度保证。
+
+::: {.theorem #thm-rational-window-half-step title="半步窗的高度锐界" lean="D5/S3/Geometry/Distances/RationalWindowOrder.sharp_half_step"}
+取非零整数输入 $(a,b)$，记 $H=a^2+b^2$。两次序的能量差绝对值至少为 $1/(4H)$。从 $(1,0)$ 出发迭代 $(a,b)\mapsto(2a+b,a)$，所得各对坐标互素，高度无界，并且每步都达到等号，有符号差依次正负交替。
+:::
+
+::: proof
+此时有符号差为 $(a^2-2ab-b^2)/(4H)$。有理射线不会落在两条同读线上，故分子是非零整数。把递推代入后，分子恰好变号，而 $\gcd(2a+b,a)=\gcd(b,a)$。从 $(1,0)$ 起第一坐标每步至少翻倍，高度无界，分子则在 $1$ 与 $-1$ 间交替。 完整证明由 Lean 内核检查。
+:::
+
+前三个高度 $1,5,29$ 分别给出能量差 $1/4,-1/20,1/116$。高度取这些值或递推的任一后续值时，即使允许使用高度更低的射线，也得不到更小的绝对差。
 
 在 $\mathbf{Math}_\Omega$ 的有理射线载体 $\mathbb{Q}^d$ 上，若取 $\mathcal{W}_M$ 的一组两两正交有理基 $\{u_1, \dots, u_M\}$（$i \neq j \implies \langle u_i, u_j\rangle = 0$，$u_j \neq 0$），则窗内投影分量 $P_{\mathcal{W}_M}\psi = \sum_{j=1}^M \frac{\langle \psi, u_j\rangle}{\langle u_j, u_j\rangle} u_j$ 与归一化记忆份额
 
@@ -63,6 +90,30 @@ $$
 :::
 
 ---
+
+### 单个正交记忆窗与连续两个记忆窗 {#sec-ch38-12-memory-window-composition}
+
+`ARGUED` 在实有限维内积空间取两个记忆窗的正交投影 $P,Q$。取单窗正交投影 $R=R^\top=R^2$，对同一单位输入比较其保留能量 $\|Rx\|^2$ 与双窗保留能量 $\|QPx\|^2$。对所有输入相等当且仅当 $R=PQP$。记 $T=PQP$，则 $T-T^2=[(I-P)QP]^\top[(I-P)QP]$，因此 $T$ 是投影当且仅当 $PQ=QP$。此时 $R=PQ$ 投影到两窗交集，两个向量读数也相等。
+
+在实正交投影 $R=R^\top=R^2$ 中，最佳一致能量误差为
+
+$$
+\inf_R\|PQP-R\|_{\rm op}
+=\max_{\lambda\in\sigma(PQP)}\min(\lambda,1-\lambda)
+=\frac{1-\sqrt{1-4\|PQ-QP\|_{\rm op}^2}}2.
+$$
+
+按 $1/2$ 截断 $PQP$ 的谱即达到按特征值的误差。若 $Tu=\lambda u$ 且 $\|u\|=1$，则任一候选投影 $R$ 都满足 $\|(T-R)u\|^2=(1-\lambda)^2\|Ru\|^2+\lambda^2\|(I-R)u\|^2\ge\min(\lambda,1-\lambda)^2$。对 $\lambda$ 取最大值即得下界。在 $\operatorname{ran}P\oplus\ker P$ 中，对易子的非对角块是 $PQ(I-P)$ 及其负转置，故其范数平方等于 $\|T-T^2\|_{\rm op}$，得到最后一个等式。
+
+对平面两条实射线的单位生成元 $u,v$，选符号使 $c=u^\top v\ge0$，记 $s=\sqrt{1-c^2}$。向量读数在实正交投影 $R=R^\top=R^2$ 上的下确界满足 $\inf_R\|QP-R\|_{\rm op}=\min\{c,\sqrt{(1-c)(1+s)/2}\}$。零投影达到 $c$。对秩一候选 $ww^\top$，记 $x=w^\top(QP+PQ)w/2$，误差矩阵的 Frobenius 范数平方为 $c^2+1-2x$，行列式为 $x-c^2$。于是其最大奇异值平方为 $(c^2+1-2x+\sqrt{(1-c^2)(1+3c^2-4x)})/2$，随 $x$ 递减。角平分线在 $c(1+c)/2$ 取到 $x$ 的最大值，给出第二项。恒等投影在 $\ker P$ 上误差至少为一。两项在 $c=3/5$ 并列。夹角 $\theta$ 趋零时，向量误差为 $\theta/2+O(\theta^2)$，能量误差为 $\theta^2+O(\theta^4)$。各秩的有理投影稠密，所以限制 $R$ 的系数为有理数时下确界相同。$c=3/5$ 的有理生成元 $(1,0),(3/5,4/5)$ 有有理角平分线 $(2,1)$。
+
+将输入限制在子空间 $K$，单个投影能复现向量读数 $M=QP|_K$ 的充要条件是对所有 $x\in K$，$x-Mx$ 与 $M(K)$ 正交。此时投影到 $M(K)$ 即可。只读能量时，令 $A=P_KPQP|_K$。在 $K\oplus L$ 上存在压缩为 $A$ 的实正交投影 $R=R^\top=R^2$，当且仅当存在 $B:L\to K$ 使 $A(I-A)=BB^\top$。必要性来自幂等矩阵的左上块。记 $A^+$ 为 $A$ 的 Moore–Penrose 伪逆。为证充分性，取
+
+$$
+R=\begin{pmatrix}A&B\\B^\top&B^\top A^+ B\end{pmatrix}.
+$$
+
+令 $V=\binom{A^{1/2}}{B^\top(A^+)^{1/2}}$，则 $R=VV^\top$。由 $BB^\top=A(I-A)$，$V^\top V$ 是到 $\operatorname{ran}A$ 的投影，故 $R$ 幂等。实数辅助空间最小维数是缺陷矩阵秩。讨论有理实现时，在 $K\oplus L$ 中固定标准正交坐标，假设 $A$ 的元素有理，并要求 $R$ 在这些坐标中的元素有理。由有理满秩分解得 $A^+$ 也有理，此时最小辅助维数等于有理 Gram 因子的最少列数。有理 $LDL^\top$ 分解将缺陷矩阵化为正有理主元。对正整数 $a,b$ 所给的主元 $a/b$，把 $ab$ 写成四个整数平方之和，再除以 $b^2$，每个主元至多用四列，故有理最小维数至多是实数最小维数的四倍。[§23.5.1.1 四平方计数](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)$A=1/8$ 时四倍达到。此时 $A(I-A)=7/64$，可用 $(2,1,1,1)/8$ 的四个有理平方表示。若能用三个平方表示，清除分母并逐次约掉四的因子后，会得到模八为七的三个整数平方和，这是不可能的。先投影到 $e_1$，再投影到有理射线 $(1,2,1,1,1)$，即在首坐标射线得到 $1/8$ 的能量。 [§23.5.1.1 四平方计数](ch23-s05-quaternion-diophantine-skeleton.md#sec-ch23-5-1-lipschitz-hurwitz-jacobi)
 
 ## 38.12.3 破解闵可夫斯基负号之谜：正定勾股移项求余与记忆分类切面旋转 {#sec-ch38-12-3}
 

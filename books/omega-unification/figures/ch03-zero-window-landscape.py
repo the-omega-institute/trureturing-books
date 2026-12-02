@@ -7,11 +7,11 @@ WRAP = True
 ALT = {
     "zh": "第 11431 枚零点的绝对中点偏差比 10000 至 12999 中的次优中心小约 35.60 倍。"
           "等权 Fejér 对角占 94.62%，单碰撞带自由重配的额外配对最多占 23.66%。"
-          "右栏在对数时间轴上示意黎曼猜想条件下谐波亏额的三个窗口，长窗另有朗道估计假设。",
+          "右栏在对数时间轴上示意由黎曼猜想定理推出的三个谐波亏额窗口，长窗另有朗道估计假设。",
     "en": "The absolute midpoint error for zero 11431 is about 35.60 times smaller than the runner-up "
           "among centers 10000 through 12999. The equal-weight Fejér diagonal contributes 94.62%, "
           "and the extra pair contributes at most 23.66% under reweighting in the isolated band. "
-          "The right panel illustrates the three harmonic-deficit time windows under RH, with an additional "
+          "The right panel illustrates three harmonic-deficit windows derived from the RH theorem, with an additional "
           "Landau bound in the long window.",
 }
 
@@ -83,7 +83,7 @@ def draw(fig):
         axis.path([(lo, row), (hi, row)], role, 5)
         axis.points([(lo, row), (hi, row)], role, r=3.7)
         right.text(center, axis.Y(row) - 17, text, anchor="middle", size=14)
-    right.text(center, 330, t("各窗均以黎曼猜想为条件", "All three windows assume RH"),
+    right.text(center, 330, t("由黎曼猜想定理推出", "From the RH theorem"),
                anchor="middle", color="dim", size=13)
     right.text(center, 349, t("长窗另需朗道估计", "The long window also assumes a Landau bound"),
                anchor="middle", color="dim", size=13)
