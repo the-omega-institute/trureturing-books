@@ -178,7 +178,15 @@ As this book reads it, indistinguishability along a single diagonal fiber is not
      $$
 :::
 
-To prevent finite-dimensional toy models from masquerading as a completed theory of quantum gravity, we record covariant state reduction and evaporating-horizon unitarity explicitly as an open problem:
+**How often can one late radiation mode pass both pairing tests? (Hand derivation.)** Take three $d$-dimensional registers. Let $A$ represent an interior partner, $B$ a late radiation mode, and $R$ a partner selected from the early radiation. On either $AB$ or $BR$, test for the same pure state $\phi=\sum_{j=1}^d\sqrt{p_j}\,\lvert jj\rangle$, where $p_j\ge0$ and $\sum_jp_j=1$. Both tests use the same Schmidt basis on $B$. Write $F_{AB}$ and $F_{BR}$ for their respective success probabilities on the same preparation $\rho_{ABR}$. With $p_*=\max_jp_j$, they satisfy
+
+$$
+F_{AB}+F_{BR}\le 1+p_*.
+$$
+
+In register order $A,B,R$, the ranges of the two test projections have orthonormal bases $u_j=\phi\otimes\lvert j\rangle$ and $v_j=\lvert j\rangle\otimes\phi$, respectively. Expanding gives $\langle u_i,v_j\rangle=\delta_{ij}p_j$. Distinct indices therefore span mutually orthogonal subspaces. The sum of the projections acts on each nonzero $u_j\pm v_j$ with eigenvalue $1\pm p_j$ and vanishes on the orthogonal complement of both ranges. Choose $k$ with $p_k=p_*$ and normalize $u_k+v_k$. Both tests then succeed with probability $(1+p_*)/2$. For two Bell-pair targets on three qubits, the largest success probability attainable in both tests is $3/4$. Maximally entangled targets of dimension $d$ give $(1+1/d)/2$, in agreement with singlet monogamy. [Kay, Kaszlikowski and Ramanathan, 2009](https://doi.org/10.1103/PhysRevLett.103.050501)
+
+Applying this test at a physical horizon requires a prescription for selecting $R$ from the early radiation and a derivation of the Schmidt weights of the near-horizon state. These dynamical requirements, together with covariant state reduction and an emergent clock, enter the following open problem.
 
 ::: {.problem #prob-appendix-d-time-horizon title="Unified Dynamics of Covariant State Reduction, Emergent Quantum-Gravity Clocks, and Evaporating Black-Hole Horizon Unitarity"}
 How can one formulate a measurement dynamics strictly compatible with special- and general-relativistic causal structure without privileged Lorentz foliations or external background clocks, derive the macroscopic thermodynamic arrow of time rigorously from the Wheeler–DeWitt constraint $\hat{H}\lvert\Psi\rangle = 0$, and resolve the entanglement-monogamy firewall tension between late-time Page purification of Hawking radiation and smooth near-horizon vacuum entanglement (the AMPS paradox) within full quantum gravity? The finite-dimensional matrix entropy and finite-arena escape theorems above provide local algebraic analogies only; relativistic collapse covariance and quantum-gravitational horizon unitarity remain major open problems (`OPEN`).
