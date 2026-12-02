@@ -774,6 +774,21 @@ $$
 
 有理复算可取 $\Delta$ 的不同本征值集合 $S=\{-1/24,-1/420,0,1/120,1/30,1/12\}$。对每个 $a\in S$，将 $\prod_{b\in S\setminus\{a\}}(\Delta-bI)/(a-b)$ 作用于单位矩阵，所得投影按 $\max(a,0)$ 加权求和，即得 $\Delta_+$，其输出偏迹如上。压缩矩阵另有两个本征值 $-5/144$ 和 $0$，重数为 $6$ 和 $44$，用同一插值对各投影取迹可得重数。[精确 Choi 矩阵的构造](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py)
 
+<a id="mirror-three-axis-two-stages"></a>
+
+**若只在两批门之间控制一次，应把两个并行门放在前还是放在后？** `MODEL` 将[三轴实验](#mirror-three-axis-adaptive-success)的三次普通门调用分到两个时刻。同批的门各有独立输入端口，在任一输出可用之前备好这一批的联合输入。两批之间可以保留量子存储，并施加任意量子操作和测量。两种调度的随机公共标架及各门独立转向具有相同分布。
+
+`CERT` 将有理证书向外舍入，得等先验单轮成功率的区间。
+
+| 第一批门数 | 第二批门数 | 最优成功率 |
+| --- | --- | --- |
+| 2 | 1 | $[0.5365818493,\ 0.5365819181]$ |
+| 1 | 2 | $[0.5336671926,\ 0.5336672511]$ |
+
+两个并行门先行，成功率严格高出 $0.00291459$ 以上。这种调度可在 $8\times10^{-8}$ 以内逼近一般[三阶段上界](#mirror-three-axis-adaptive-success)。两门先行的最优值与允许三个阶段的最优值是否严格相等，仍待确定。
+
+`ARGUED` 将每批量子位合成一个输入寄存器和一个输出寄存器。依时间先后，两批寄存器维数 $(d_1,d_2)$ 分别为 $(4,2)$ 或 $(2,4)$。按 $Y_2X_2Y_1X_1$ 排列，判决算子及辅助算子满足 $E+F=I_{Y_2}\otimes S$、$\operatorname{Tr}_{X_2}S=I_{Y_1}\otimes R$、$\operatorname{Tr}R=1$。对偶上界采用 $U\succeq0,\ U\succeq\Delta$、$\operatorname{Tr}_{Y_2}U\preceq I_{X_2}\otimes V$ 和 $\operatorname{Tr}_{Y_1}V\preceq uI_{X_1}$。两个算例只需更换寄存器分组。在书库中运行 `python3 books/omega-unification/replay/three-axis-two-stage-certificate.py`，即可用整数消元核验两种可行判决器及两个上界。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-two-stage-witness.json)
+
 <a id="mirror-serial-bell-prime-aliases"></a>
 
 **素数幂重叠能否消除或反转串联 Bell 概率差的斜率跳变？** `MODEL` 对锐角三元组和原生三元组使用同一种三次旋转串联的端点测量。每轮抽取同一个带符号的泊松零点纵坐标 $\gamma$，三次旋转的角度均为 $s\gamma$，转向分别独立公平选取。令 $z=\cos^2(s\gamma/2)$，两个 Gram 行列式之差为 $4/27$。因此，锐角制备的 Bell 回返概率减去原生制备的回返概率为 $\Delta(s)=(4/27)\mathbb E\sin^6(s\gamma/2)$。由六次幂公式得到
