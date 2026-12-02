@@ -6,7 +6,9 @@ The two designs refine the intrinsic equal-length construction in the parent cha
 
 ### Transverse separation with a meridian middle leg {#ou-body-equal-time-transverse-maximum}
 
-`ARGUED` In the intrinsic equal-length family use first-order leg lengths $X,Y$ in the two angular directions and $M$ in the meridian direction. By symmetry exchange the angular directions so $0<Y<X$. Every strict choice $M<(\sqrt X-\sqrt Y)^2$ gives an actual match at sufficiently small scale, using the same one-join implicit-function construction. In the tangent limit its maximum length is $\sqrt{2(M^2+X^2+Y^2)}$, which exceeds $M+X+Y$ precisely in the stated strict range. Its minimum, approached with a vanishing angular leg, is smaller than $M+X+Y$.
+`ARGUED` In the intrinsic equal-length family use first-order leg lengths $X,Y$ in the two angular directions and $M$ in the meridian direction. By symmetry exchange the angular directions so $0<Y<X$. Put $U=\sqrt{X^2+Y^2}$. In the tangent limit, the pure angular leg of the one-join family has length $0\le x\le U$ from the condition $|q|^2=d_{\rm ang}\cdot q$. The length sum is $x+\sqrt{M^2+U^2-x^2}$. Its stationary maximum lies at $x=\sqrt{(M^2+U^2)/2}$ when $M\le U$, yielding $\sqrt{2(M^2+U^2)}$. For $M>U$ it increases throughout the interval and reaches $M+U$ at $x=U$.
+
+The endpoint $x=0$ gives the minimum $\sqrt{M^2+U^2}$, which is below the three-leg length $M+X+Y$. For $M>U$ the maximum $M+U$ is also below that length. For $M\le U$, subtracting the square of $M+X+Y$ from the squared maximum gives $(M-(\sqrt X-\sqrt Y)^2)(M-(\sqrt X+\sqrt Y)^2)$. The larger root lies above $U$, so an interior bracket exists exactly when $M<(\sqrt X-\sqrt Y)^2$. Any such strict choice gives an actual match at sufficiently small scale by lifting two interior settings on either side of the target with the one-join implicit-function construction.
 
 Put $R=r_0$, $s=\sqrt{Y/X}$, $m=M/X$ and $k=2R^2$. The endpoint clock and leading transverse separation use the same scale. The clock is asymptotic to $\epsilon^2[M^2+(X^2+Y^2)/(2R^2)]$. The inverse-curvature analyzer has denominator $2\|L^{-1}d\|$, with $\|L^{-1}d\|^2=R^4M^2+R^2(X^2+Y^2)/2$. Using the fixed Cayley calibration $\tau\sim1/(8\gamma^2)$, the coefficient of $\gamma^{-2}$ in the separation is therefore
 $$
@@ -46,9 +48,17 @@ $$
 $$
 on the $\gamma^{-2}$ scale. For the stated rational-angle choice it lies in $(0.02031667,0.02031669)$. This exceeds the meridian-middle-leg optimum within that family.
 
-This coefficient simplifies to $ABC/[8(A^2+B^2+C^2)^{3/2}]$, since $2M^2+U^2/R^2=A^2+B^2+C^2$. The same formula holds for any fixed near-waist three-leg design with a full normal cosine product and the curvature-calibrated analyzer. In a positively curved hypersurface, write $S$ for the shape operator in a principal orthonormal frame. The Gauss curvature operator on axes is $L=(\det S)S^{-1}$. Applying $S$ to the three physical leg vectors gives their leading normal vectors, which are mutually orthogonal by the full product law. Their determinant gains $\det S$, while $\|L^{-1}d\|=\|Sd\|/\det S$. The two factors cancel. Hence $1/(24\sqrt3)$ is a universal coefficient bound at fixed clock, by arithmetic–geometric mean. The equality condition requires three equal normal leg angles, together with feasibility of the actual equal-length comparison.
+In this construction the coefficient simplifies to $ABC/[8(A^2+B^2+C^2)^{3/2}]$, since $2M^2+U^2/R^2=A^2+B^2+C^2$. For the general near-waist calculation write $v_1,v_2,v_3$ for the oriented first-order physical legs and $d=v_1+v_2+v_3$. Let $S$ be the shape operator in an orthonormal principal frame and put $n_i=Sv_i$ and $Q=\sum_i\|n_i\|^2$. The second-order expansion of the full endpoint normal cosine product gives $\|Sd\|^2=Q$, or $n_1\cdot n_2+n_2\cdot n_3+n_1\cdot n_3=0$.
 
-Equal normal leg angles fail the leading actual length test. In a fully multiplicative three-leg route the three leading normal legs are mutually orthogonal. Orthogonality also in the actual metric at both joins forces either a pure meridian middle leg or a pure angular middle leg. Indeed a nonzero meridian component in the middle forces both outer legs into the angular plane, whose two orthogonal directions then force the middle to be meridional. With equal normal angles and meridian middle leg, the angular actual lengths are equal, and the strict failure follows from the preceding threshold.
+The Gauss curvature operator on axes is $L=(\det S)S^{-1}$. The curvature-calibrated separation has leading magnitude $\epsilon^2|\det(v_1,v_2,v_3)|/(2\|L^{-1}d\|)$ by the area contraction with $d$. The identity $\|L^{-1}d\|=\|Sd\|/\det S$ cancels the determinant factor from $S$, and the calibrated endpoint clock satisfies $\tau\sim\epsilon^2 Q/2\sim1/(8\gamma^2)$. Thus the coefficient of $\gamma^{-2}$ is
+$$
+\frac{|\det(n_1,n_2,n_3)|}{8Q^{3/2}}
+\le\frac{\|n_1\|\|n_2\|\|n_3\|}{8Q^{3/2}}
+\le\frac{1}{24\sqrt3}.
+$$
+This bound uses Hadamard's inequality and arithmetic–geometric mean and applies with the full endpoint product alone. Equality requires mutually orthogonal normal legs of equal length.
+
+For the equal-angle classification, impose both local normal right joins and the full endpoint product, together with both actual right joins. The two local conditions give $n_1\cdot n_2=n_2\cdot n_3=0$, and the endpoint identity then gives $n_1\cdot n_3=0$. Combining actual and normal orthogonality at each join forces the product of the two joined meridian components to vanish, since the two Gauss scales differ. A middle leg with nonzero meridian component therefore forces both outer legs into the angular plane. They are orthogonal there, so they span that plane and force the middle leg to be pure meridian. The remaining case has a pure angular middle leg. With equal normal angles and a meridian middle leg, the angular actual lengths are equal, and the preceding length threshold excludes a match.
 
 For an angular middle leg and equal unit normal lengths, let $h=1/\sqrt2$ and $t=\sin(2\theta)$. The three-leg actual length and the two displacement magnitudes in the tangent limit become
 $$
