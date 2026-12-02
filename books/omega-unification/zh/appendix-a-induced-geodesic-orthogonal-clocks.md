@@ -92,7 +92,7 @@ $$
 
 两式在 $x=V^2/2$ 一致。故整个可达读数范围内均可由 $R$ 反求 $x$。由门槛公式确定 $\kappa=k/\ell$，再得 $\ell=2\kappa T/(4+\kappa^2)$、$A=x/\ell$。
 
-当 $x\downarrow0$ 时，代入 $I(s)\sim s^3/6$ 与 $u\sim s/3$ 得 $T\sim3\sqrt{2\ell/A}$ 和 $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$。乘积 $TG\sim(40/27)\ell^2$ 在首项消去未知变速率。以经典黎曼猜想为条件，另将路线标定为正纵坐标 $\gamma$ 对应的 $\ell=\arctan(1/(2\gamma))$，则 $TG\sim(10/27)\gamma^{-2}$。沿固定正 $A$ 的高纵坐标族，联合反演对时间差分误差和整段钟差误差的放大分别为 $\gamma^{3/2}$ 与 $\gamma^{5/2}$ 阶。按首项幂次分解后对解析展开求导，可得 $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$，且 $d\log\gamma/d\log\ell\to-1$。
+当 $x\downarrow0$ 时，代入 $I(s)\sim s^3/6$ 与 $u\sim s/3$ 得 $T\sim3\sqrt{2\ell/A}$ 和 $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$。乘积 $TG\sim(40/27)\ell^2$ 在首项消去未知变速率。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个正高度的非平凡泽塔零点都可写为 $\rho=1/2+i\gamma$。若将路线标定为 $\ell=\arctan(1/(2\gamma))$，则沿 $\gamma\to\infty$ 有 $TG\sim(10/27)\gamma^{-2}$。沿固定正 $A$ 的高纵坐标族，联合反演对时间差分误差和整段钟差误差的放大分别为 $\gamma^{3/2}$ 与 $\gamma^{5/2}$ 阶。按首项幂次分解后对解析展开求导，可得 $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$，且 $d\log\gamma/d\log\ell\to-1$。
 
 ### 固定到达时刻的调速上限 {#ou-induced-geodesic-symmetric-speed-band}
 
