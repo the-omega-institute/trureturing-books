@@ -204,6 +204,21 @@ where the derivatives in $\Delta$ and $\nabla$ are Euclidean spatial derivatives
 
 The scalar equation $R'=4\Lambda$ alone admits more clock profiles. Here $R'=-6\Omega^{-3}\Delta\Omega$. The local positive solution of $\Omega''=2k^2\Omega^3$ with $\Omega(0)=1$ and $\Omega'(0)=0$ has $R'=-12k^2$ throughout its interval. At the source $\operatorname{Ric}'_{00}=2k^2$, while the tensor equation requires $\Lambda g'_{00}=3k^2$.
 
+<a id="ou-static-clock-shell-slicings"></a>
+
+**Does a clock running at half rate imply twice the spatial volume for a thin shell?** `MODEL` In the Schwarzschild vacuum exterior of a mass $M>0$, take $G=c=1$. Hold a clock at fixed areal radius $r>2M$ and fixed angles. Normalize the time rate to that of a static clock at infinity. Write $f=1-2M/r$, $v=\sqrt{2M/r}$, and let $d\Omega^2$ be the unit-sphere metric. Schwarzschild time $t_S$ and ingoing Painlevé–Gullstrand time $T$ obey $dT=dt_S+(v/f)\,dr$. The same spacetime metric has the two forms
+
+$$
+\begin{aligned}
+ds^2&=-f\,dt_S^2+f^{-1}dr^2+r^2d\Omega^2\\
+&=-dT^2+(dr+v\,dT)^2+r^2d\Omega^2 .
+\end{aligned}
+$$
+
+On the marked clock $dr=d\theta=d\phi=0$, hence $dT=dt_S$ and $d\tau/dT=d\tau/dt_S=\sqrt f$. A clock moving normal to the rain slices accumulates one unit of proper time per unit $T$. For the clock held at fixed radius the radial shift $v$ gives the rate $\sqrt{1-v^2}$. [*The Geometric Intuition of Quantum Computing*, §38.15.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-15-2)
+
+`ARGUED` Take two neighbouring spheres whose areal radii differ by $dr$. Their radial separation is $dr/\sqrt f$ on a constant-$t_S$ slice and $dr$ on a constant-$T$ slice. Multiplying each distance by the sphere area $4\pi r^2$ gives the proper three-volume element of the shell. At $r=8M/3$ the static clock runs at half rate, while the shell densities $dV/(4\pi r^2dr)$ are $2$ and $1$, respectively. Even when the one-step and two-step orthogonal routes share a calibrated clock budget, inferring spatial volume also requires a choice of simultaneous events on the two spheres. [Martel and Poisson, Eqs. (1.1), (2.4), and (2.7)](https://arxiv.org/pdf/gr-qc/0001069#page=2)
+
 <a id="ou-native-hopf-winding-heat-sum"></a>
 
 **If several return routes meet at one cut, which time differences survive their sum?** On the Hopf base loop above, set $\delta=nE/2$. The closed lifts have fibre integrals $\phi_m=\delta+2\pi m$. Use the [spinor optical probe](#ou-native-hopf-optical-fiber-return) with $\beta=2\xi R^2\eta$ and $L>2c|\xi|R^2$, so the source-clock gap is $4\xi R^2\phi_m$. Draw one winding in each trial, then send light along its guide of least mean return time. `MODEL` For $u>0$, give winding $m$ normalized weight proportional to $\exp(-\phi_m^2/(4u))$. These are the conditional weights of a real Gaussian of variance $2u$ given its value $\delta$ modulo $2\pi$, as in the heat kernel on a circle. The route-selection rule is an adjustable part of the preparation.
