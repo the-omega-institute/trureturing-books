@@ -11065,6 +11065,497 @@
       "capture_lock": "links"
     },
     {
+      "id": "arc-completeness-missing-gap-sandbox",
+      "code": "OMEGA//ARC-GAP",
+      "title": "信息不可生成之墙、素旋子完备生成与四类缺弧拓扑缺口沙盘",
+      "title_en": "Non-Generability Walls, Prime-Rotor Completeness & Missing-Arc Topological Gaps Lab",
+      "summary": "比较格拉姆与齐雷尔松边界，追踪范数 5 的素旋子怎样逐层铺开球面。拿掉奇素数、横向弧、共轭弧或桥弧，观察可达节点、纺锤与闭链和的变化。",
+      "summary_en": "Compare the Gram and Tsirelson bounds and watch norm-five prime rotors reach more points on the sphere at each step. Remove an odd prime, a transverse arc, a conjugate arc, or a bridge arc to see what happens to reachable points, the spindle, and the loop sum.",
+      "path": "arc-completeness-missing-gap-sandbox/",
+      "thumbnail": "arc-completeness-missing-gap-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 30,
+      "section": "30.6",
+      "presets": [
+        "non-generable-gram-and-blindspot-walls",
+        "complete-prime-rotor-spherical-filling",
+        "missing-odd-prime-clifford-24-cage",
+        "missing-transverse-and-conjugate-collapse",
+        "missing-bridge-arc-holonomy-and-dag-gap"
+      ],
+      "preset_titles": {
+        "non-generable-gram-and-blindspot-walls": {
+          "zh": "不可生成之墙：格拉姆枕、齐雷尔松上限与对角盲点",
+          "en": "Walls of non-generability: the Gram pillow, the Tsirelson bound and the diagonal blind spot"
+        },
+        "complete-prime-rotor-spherical-filling": {
+          "zh": "素旋子完备生成：p = 5 的词逐层铺满球面",
+          "en": "Prime-rotor completeness: words in the p = 5 rotors fill the sphere layer by layer"
+        },
+        "missing-odd-prime-clifford-24-cage": {
+          "zh": "缺奇素数：p = 2 的四分之一转锁死在 24 元克利福德笼里",
+          "en": "Missing odd prime: the p = 2 quarter turns lock into the 24-element Clifford cage"
+        },
+        "missing-transverse-and-conjugate-collapse": {
+          "zh": "缺横向弧与缺共轭弧：态困在一条圆上，纺锤瘪成一条线",
+          "en": "Missing transverse or conjugate arc: states trapped on one circle, the spindle flattened to a curve"
+        },
+        "missing-bridge-arc-holonomy-and-dag-gap": {
+          "zh": "缺桥弧：闭链和不再为零，下游节点失锁",
+          "en": "Missing bridge arc: the loop sum leaves zero and the downstream nodes come unlocked"
+        }
+      },
+      "tags": [
+        "格拉姆行列式",
+        "齐雷尔松界",
+        "素旋子",
+        "克利福德群",
+        "闭链和"
+      ],
+      "tags_en": [
+        "Gram determinant",
+        "Tsirelson bound",
+        "Prime rotors",
+        "Clifford group",
+        "Loop sum"
+      ],
+      "theory": [
+        {
+          "label": "§30.6 · 信息不可生成四禁戒、极小圆弧体临界唯一性、素旋子完备生成与四类缺弧拓扑缺口",
+          "label_en": "§30.6 · Four Non-Generability Boundaries, Critical Uniqueness of the Minimal Circular-Arc Body, Prime-Rotor Completeness, and Missing-Arc Topological Gaps",
+          "href": "../zh/ch30-s06-information-generability-and-missing-arc-gaps.html#sec-ch30-information-generability-and-missing-arc-gaps",
+          "href_en": "../en/ch30-s06-information-generability-and-missing-arc-gaps.html#sec-ch30-information-generability-and-missing-arc-gaps"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/GramRealizability.gram_realizability"
+        },
+        {
+          "gid": "D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_left_absorption"
+        },
+        {
+          "gid": "D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_ramanujan_margin"
+        },
+        {
+          "gid": "D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "octant-taiji-sphere-nesting-sandbox",
+      "code": "OMEGA//OCTANT-TAIJI",
+      "title": "八分球极小圆弧信息原胞、三正交维各向同性、三维太极球双鱼眼核环与有理自相似嵌套沙盘",
+      "title_en": "The One-Eighth Minimal-Arc Information Atom, Three-Axis Isotropy, the 3D Taiji Sphere Core Ring & Rational Self-Similar Nesting Lab",
+      "summary": "用三个正交切面截出八分之一球面，比较八分原胞的格拉姆行列式和闭环读数。拼起八个原胞观察太极球接缝，再转动双鱼眼核环的切片，比较二叉、四叉与八叉细分。",
+      "summary_en": "Cut out a spherical octant with three orthogonal planes and compare its Gram determinant and loop readouts. Assemble eight octants to see the Taiji seam, move the slice through the fish-eye core ring, and compare binary, quadtree, and octree subdivisions.",
+      "path": "octant-taiji-sphere-nesting-sandbox/",
+      "thumbnail": "octant-taiji-sphere-nesting-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 30,
+      "section": "30.7",
+      "presets": [
+        "three-cuts-to-one-eighth-octant",
+        "octant-extremality-holonomy-and-triality",
+        "eight-octant-assembly-and-taiji-seam",
+        "fisheye-core-ring-and-inner-spheres-slice",
+        "dyadic-quadtree-octree-self-similar-nesting"
+      ],
+      "preset_titles": {
+        "three-cuts-to-one-eighth-octant": {
+          "zh": "三刀正交切口：符号副本 8 → 4 → 2 → 1",
+          "en": "Three orthogonal cuts: sign copies 8 → 4 → 2 → 1"
+        },
+        "octant-extremality-holonomy-and-triality": {
+          "zh": "八分原胞：帕塞瓦尔和、平行移动的 90° 与三相旋子",
+          "en": "The octant atom: Parseval sum, the 90° of parallel transport and the triality rotor"
+        },
+        "eight-octant-assembly-and-taiji-seam": {
+          "zh": "八胞拼合：同类内边相消，网球缝成形",
+          "en": "Eight cells assemble: inner edges cancel, the tennis-ball seam forms"
+        },
+        "fisheye-core-ring-and-inner-spheres-slice": {
+          "zh": "鱼眼核环与两颗内切鱼眼球的切片",
+          "en": "The fish-eye core ring and a slice through the two inner eye balls"
+        },
+        "dyadic-quadtree-octree-self-similar-nesting": {
+          "zh": "二分、四分、八分：有理自相似嵌套",
+          "en": "Halving, quartering, octupling: rational self-similar nesting"
+        }
+      },
+      "tags": [
+        "球面八分体",
+        "三轴各向同性",
+        "太极球",
+        "双鱼眼核环",
+        "自相似细分"
+      ],
+      "tags_en": [
+        "Spherical octant",
+        "Three-axis isotropy",
+        "Taiji sphere",
+        "Fish-eye core ring",
+        "Self-similar subdivision"
+      ],
+      "theory": [
+        {
+          "label": "§30.7 · 八分球极小圆弧信息原胞、三正交维各向同性、三维太极球双鱼眼核环与有理自相似嵌套",
+          "label_en": "§30.7 · The One-Eighth Spherical Minimal-Arc Information Atom, Three-Axis Isotropy, the Three-Dimensional Taiji Sphere Core Ring, and Rational Self-Similar Nesting",
+          "href": "../zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.html#sec-ch30-octant-information-atom-and-taiji-self-similar-sphere",
+          "href_en": "../en/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.html#sec-ch30-octant-information-atom-and-taiji-self-similar-sphere"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_left_absorption"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.full_orbital_quadrupole"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.orbital_quadrupole"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSphericalHaarMidpoint.haar_evenChar_expectation"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "taiji-klein-mobius-reflux-sandbox",
+      "code": "OMEGA//TAIJI-KLEIN",
+      "title": "五重欧氏投影脱魅、双莫比乌斯缝合太极克莱因瓶、喉道尺度回流与 720° 旋量闭环沙盘",
+      "title_en": "Five Euclidean Shadows Unmasked, the Twin-Möbius Taiji Klein Bottle, Throat Scale Reflux & the 720° Spinor Loop Lab",
+      "summary": "切换五种欧氏投影，把两条莫比乌斯带沿共同边界缝成克莱因瓶。比较喉道两侧对偶射线的保真度与 360°、720° 的旋量读数，再用第四坐标分开三维浸入的自交。",
+      "summary_en": "Switch between five Euclidean projections and sew two Möbius bands along their common boundary to obtain a Klein bottle. Compare throat fidelity for dual rays and spinor readings after 360° and 720°, then separate the self-intersecting sheets of the immersion using a fourth coordinate.",
+      "path": "taiji-klein-mobius-reflux-sandbox/",
+      "thumbnail": "taiji-klein-mobius-reflux-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 30,
+      "section": "30.8",
+      "presets": [
+        "five-euclidean-projections-unmasked",
+        "twin-mobius-sewing-taiji-klein-bottle",
+        "klein-throat-reflux-dissolving-nested-spheres",
+        "antipodal-octant-twist-and-720-spinor-loop",
+        "lawson-s3-lift-zero-self-intersection"
+      ],
+      "preset_titles": {
+        "five-euclidean-projections-unmasked": {
+          "zh": "一个射影点，五种欧氏影子",
+          "en": "One projective point, five Euclidean shadows"
+        },
+        "twin-mobius-sewing-taiji-klein-bottle": {
+          "zh": "阴阳两条莫比乌斯带沿太极 S 界缝成克莱因瓶",
+          "en": "Yin and yang Möbius bands sewn along the Taiji S-boundary into a Klein bottle"
+        },
+        "klein-throat-reflux-dissolving-nested-spheres": {
+          "zh": "喉道回流：套娃球壳化成一张里外翻转的面",
+          "en": "Throat reflux: nested shells dissolve into one inside-out sheet"
+        },
+        "antipodal-octant-twist-and-720-spinor-loop": {
+          "zh": "对径八分体：360° 回到原处、旋量反号，720° 才复原",
+          "en": "Antipodal octant: back in place at 360° with the spinor reversed, restored at 720°"
+        },
+        "lawson-s3-lift-zero-self-intersection": {
+          "zh": "ℝ³ 影子里瓶颈穿墙，第四坐标 w 把两叶分开",
+          "en": "In the ℝ³ shadow the neck pierces the wall; the fourth coordinate w pulls the sheets apart"
+        }
+      },
+      "tags": [
+        "射影几何",
+        "莫比乌斯带",
+        "克莱因瓶",
+        "喉道反演",
+        "旋量双覆盖"
+      ],
+      "tags_en": [
+        "Projective geometry",
+        "Möbius band",
+        "Klein bottle",
+        "Throat inversion",
+        "Spinor double cover"
+      ],
+      "theory": [
+        {
+          "label": "§30.8 · 五重欧氏投影脱魅、双莫比乌斯缝合太极克莱因瓶、喉道尺度回流与 720° 旋量闭环",
+          "label_en": "§30.8 · Dissolving Five Euclidean Projection Illusions, Twin-Möbius Taiji Klein-Bottle Sewing, Throat Scale Reflux, and 720° Spinor Closure",
+          "href": "../zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.html#sec-ch30-mobius-klein-taiji-and-projective-throat-reflux",
+          "href_en": "../en/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.html#sec-ch30-mobius-klein-taiji-and-projective-throat-reflux"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale"
+        },
+        {
+          "gid": "D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry"
+        },
+        {
+          "gid": "D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.cycle_face_sides"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/QuaternionRayKernel.rayKernel_eq_hopf"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
+      "id": "spectre-chair44-taiji-klein-sandbox",
+      "code": "OMEGA//SPECTRE-KLEIN",
+      "title": "幽灵单砖、三维强非周期单砖 Chair44 与太极克莱因螺线管非周期展开投影沙盘",
+      "title_en": "The Spectre Chiral Monotile, the 3D Chair44 Monotile & Taiji–Klein Solenoid Aperiodic Unfolding Lab",
+      "summary": "比较平直克莱因条纹与 Spectre 的同手性拼砖，跟踪 Mystic 超砖的层间手性翻转，组装七卦限的 Chair44。用投影模型观察太极克莱因螺线管的非周期展开，对照三维闭合与四维接缝。",
+      "summary_en": "Compare flat Klein stripes with same-handed Spectre tiling, follow the Mystic supertile's handedness across scales, and assemble the seven-octant Chair44. Use the projection model to explore aperiodic unfolding of the Taiji–Klein solenoid and compare 3D closure with the 4D seam.",
+      "path": "spectre-chair44-taiji-klein-sandbox/",
+      "thumbnail": "spectre-chair44-taiji-klein-sandbox/thumb.jpg",
+      "status": "live",
+      "added": "2026-12-03",
+      "chapter": 30,
+      "section": "30.9",
+      "presets": [
+        "tile11-klein-stripes-to-spectre-s-arc-lock",
+        "mystic-seven-plus-one-chiral-scale-flip",
+        "chair44-seven-eighths-octant-superchair",
+        "klein-solenoid-frustration-aperiodic-projection",
+        "dimension-three-homochiral-lock-vs-4d-obstruction"
+      ],
+      "preset_titles": {
+        "tile11-klein-stripes-to-spectre-s-arc-lock": {
+          "zh": "镜像允许时砖拼成周期条带，S 弧一弯，镜像砖就被挤出",
+          "en": "With mirrors the tile locks into periodic stripes; bend the S-arcs and the mirror tiles are pushed out"
+        },
+        "mystic-seven-plus-one-chiral-scale-flip": {
+          "zh": "七块幽灵砖加一枚神秘核，每多一层翻一次手性",
+          "en": "Seven Spectres and a Mystic core, the hand flipping with every level"
+        },
+        "chair44-seven-eighths-octant-superchair": {
+          "zh": "七把八分体椅子围着一把中心椅，拼成两倍大的超椅",
+          "en": "Seven octant chairs round one central chair make a superchair twice the size"
+        },
+        "klein-solenoid-frustration-aperiodic-projection": {
+          "zh": "克莱因螺线管：喉环上走两圈，地面投出不重复的手性螺壳",
+          "en": "Klein solenoid: two laps of the throat ring cast non-repeating chiral shells"
+        },
+        "dimension-three-homochiral-lock-vs-4d-obstruction": {
+          "zh": "二维、三维、四维的砖与代换并排对账",
+          "en": "The tiles and substitutions of dimensions 2, 3 and 4 side by side"
+        }
+      },
+      "tags": [
+        "Spectre 单砖",
+        "Chair44",
+        "手性",
+        "非周期拼砖",
+        "太极克莱因螺线管"
+      ],
+      "tags_en": [
+        "Spectre monotile",
+        "Chair44",
+        "Chirality",
+        "Aperiodic tiling",
+        "Taiji–Klein solenoid"
+      ],
+      "theory": [
+        {
+          "label": "§30.9 · 幽灵单砖（Spectre）、三维强非周期单砖 Chair44 与太极克莱因螺线管非周期展开投影",
+          "label_en": "§30.9 · The Spectre Chiral Monotile, the 3D Chair44 Monotile, and Taiji–Klein Solenoid Aperiodic Unfolding",
+          "href": "../zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection",
+          "href_en": "../en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection"
+        }
+      ],
+      "lean": [
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.kappa_add_spread_eq_one"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_circle_unit"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton"
+        },
+        {
+          "gid": "D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant"
+        },
+        {
+          "gid": "D5/S1/Scale/MinkowskiModelSet.minkowski_model_set_spec"
+        },
+        {
+          "gid": "D5/S3/Geometry/Rauzy/TribonacciRegularClosure.rauzyFractal_prefix_cover"
+        },
+        {
+          "gid": "D5/S3/Geometry/Rauzy/TribonacciNullBoundary.rauzyFractal_frontier_volume_zero"
+        },
+        {
+          "gid": "D5/S1/Solenoid/ThroatTransitionCocycle.three_lift_difference_cocycle"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section"
+        },
+        {
+          "gid": "D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift"
+        },
+        {
+          "gid": "D5/S3/CompletionDynamics/GoldenMobius/GoldenHelixParityReadout.golden_helix_two_step_orientation_complete_state_distinct"
+        }
+      ],
+      "capture_lock": "links"
+    },
+    {
       "id": "taiji-clifford-hopf-hexagram-fractran-sandbox",
       "code": "OMEGA//TAIJI-64",
       "title": "OMEGA//TAIJI-64 · 三维真太极克利福德—霍普夫流形、零 π S 弧与 64 卦双侧旋子 Ω-FRACTRAN 沙盘",

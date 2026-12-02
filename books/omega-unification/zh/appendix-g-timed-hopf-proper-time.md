@@ -1,0 +1,83 @@
+# 半转环面与霍普夫读数给出的固有时
+
+[原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
+
+## 两个交换半转的正交条件 {#ou-native-half-turn-corner-factorization}
+
+`ARGUED` 令 $A=(i+k)/\sqrt2$，将带符号旋子写成 $p=Aq$，其中 $q$ 的单位坐标为 $(w,x,y,z)$。原生门词 $(26,1430)$ 与 $(35,1365)$ 给出 $G(p)=i p\bar k$ 与 $H(p)=k p\bar i$。移去共同左因子 $A$ 后，$G$ 翻转 $x,y$，$H$ 翻转 $y,z$。设 $u=p\cdot Gp$、$v=p\cdot Hp$ 和 $d=Gp\cdot Hp$，则正交余量为
+
+$$
+d-uv=4(wy-xz)(wy+xz).
+$$
+
+在归一化前的 $w=1$ 图上，零集两支为 $y=xz$ 与 $y=-xz$，分别是乘积 $(1+zk)(1+xi)$ 和 $(1+xi)(1+zk)$。两支具有相同的标量重叠。第一个乘积的 $i$ 轴霍普夫输入只依赖 $z$，在共同左标架中与反序乘积的读数弦差为 $4|xz|/[\sqrt{1+x^2}(1+z^2)]$。经典 RH 条件下的正零点输入取 $z=-1/(2\gamma)$。第一个环面上的两因子角坐标正交，角速度均为一。
+
+`ARGUED` 齐次零集的两支均为 Clifford 环面，分别由行向量 $(w,x),(z,y)$ 和 $(w,x),(-z,y)$ 的单位 Frobenius 矩阵的行列式定义。与最近单位秩一矩阵的内积等于最大奇异值。若 $d_\pm$ 是到两支的角距离，则 $|d-uv|=\sin(2d_+)\sin(2d_-)$。到其并集的距离不超过 $\frac12\arcsin\sqrt{|d-uv|}$，在 $wxyz=0$ 时取等。对锐角输入，首奇异向量保持最近秩一矩形的两腿为锐角。若最近点有一腿静止，则可用同一环面上的非退化锐角矩形逼近。
+
+`ARGUED` 在归一化前的 $w=1$ 图删去混合坐标 $y$，余量变为 $-4x^2z^2/(1+x^2+z^2)^2$。当 $xz\ne0$，从中点指向两个邻端的单位切向余弦为 $-|xz|/\sqrt{(1+x^2)(1+z^2)}$。当两个坐标一起缩小时，单位切向归一化使四阶重叠余量对应二阶角误差。若 $x^2+z^2<1$、$K>0$，直弧对数钟时比两腿之和多 $K\log[1+4x^2z^2/(1-(x^2+z^2)^2)]$。
+
+`ARGUED` 三个有序重叠由 $(1-u)/2=x^2+y^2$、$(1-v)/2=y^2+z^2$、$(1-d)/2=x^2+z^2$ 恢复四个单位坐标平方。当各坐标非零，$G,H$ 的射影轨道还由 $wxyz$ 的符号确定。有零坐标时，平方已确定轨道。固定平方并记 $a=|xz|$、$b=|wy|$，左标架中 $i$ 轴霍普夫读数的 $k$ 分量绝对值依符号为 $2|a-b|$ 或 $2(a+b)$。因此在 $ab>0$ 时，精确标量重叠与此分量低于 $2\min(a,b)$ 的读数误差可恢复射影轨道，两个读数的中值达到歧义阈值。[代数推导、距离计算与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301169749)
+
+## 带时间的 Hopf 投影与固有时 {#ou-native-timed-projection-proper-time}
+
+`MODEL` 在度量为 $-dT^2+ds_{S^3}^2$ 的静态乘积时空，取单位空间球面和恒定速率上限 $v\in(0,1)$。令 $A=(i+k)/\sqrt2$、$p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$，取 $a,b\in(0,\arctan(1/28)]$。两次连续正交的路线经过 $(a,-b)$、$(a,b)$、$(-a,b)$、$(-a,-b)$。直弧保持 $\beta=-b$。所有移动弧以速率 $v$ 行进，直弧在首尾各等候 $2b/v$。两路的带符号起终点相同，实验室总时同为 $(2a+4b)/v$。由于投影仅依赖 $\alpha$，两路每一时刻的 $i$ 轴 Hopf 读数均相同。
+
+`ARGUED` 直弧加等待的固有时多出 $(4b/v)(1-\sqrt{1-v^2})$。对任意带时间的绝对连续 Hopf 迹 $h(T)$ 和已知带符号起点，水平提升满足 $\dot q_0=(h\times\dot h)q_0/2$。全部提升形如 $q_0e^{i\beta(T)}$，速率平方为 $c(T)^2+\dot\beta^2$，其中 $c=|\dot h|/2$。给定带符号末端和绕数，记净相位为 $D$，令 $W=(v^2-c^2)^{1/2}$ 与 $R=(1-c^2)^{1/2}$。当 $c\le v$ 几乎处处且 $|D|\le\int W\,dT$ 时可实现此相位。
+
+最短固有时为实验室总时乘 $\sqrt{1-v^2}$，由满足净相位 $D$ 的 $\dot\beta=\pm W$ 实现。最长固有时选 $\dot\beta=\operatorname{sgn}(D)\min(\lambda R,W)$，以 $\lambda\in[0,v]$ 匹配同一净相位。未饱和处的 $\sqrt{R^2-\dot\beta^2}$ 对相位速度的导数相同，饱和处由 $\dot\beta$ 的上界得到同一支撑斜率的不等式，积分后得到极大值。对可行相位速度作线性插值可实现其间各值。绕数未指定时，绝对值最小的允许净相位给出最长固有时，各个可行绕数的最短固有时相同。
+
+双正交例的容量为 $4b<2\pi$，给定带符号端点时仅 $D=0$ 可行。绕行和直弧加等待分别达到固有时区间的两端。经典 RH 条件下以正零点纵坐标 $\gamma$ 制备时，取 $a=\arctan(1/(2\gamma))$，选择初始右相位仍保持同一临界线 Hopf 投影。[推导与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756)
+
+### 可行最长固有时的稳定性 {#ou-native-timed-projection-stability}
+
+`ARGUED` 取 $a=\arctan(1/(2\gamma))$，从 $A e^{-ka}$ 出发反复执行原生门词 $(35,1365)$，在 $A e^{-ka}$ 与 $A e^{ka}$ 之间沿短弧往返。每次往返在速率 $v$ 下用时 $4a/v$。在实验室总时 $L$ 内做 $\lfloor Lv/(4a)\rfloor$ 次完整往返，其余时间等候。与全程静止相比，带符号起终点一致，计时 Hopf 读数的最大弦差为 $2\sin(2a)$。零点升高时，读数和带符号端点都趋向 $A$ 处的静止路径。移动读数允许的最长固有时趋于 $L\sqrt{1-v^2}$，极限的静止读数允许固有时 $L$。移动时段的水平速度已达上限。
+
+`ARGUED` 设两条绝对连续的计时 Hopf 迹 $h_1,h_2$ 投影起点与投影终点分别相同，并满足 $|\dot h_i|\le2v$。各路径相对于各自水平提升的所需净相位均为零。若两迹的统一弦差至多为 $\epsilon$，且两导数均有有限全变差，则最长固有时满足
+
+$$
+|\tau_{\max}(h_1)-\tau_{\max}(h_2)|
+\le\frac{\epsilon\,[\operatorname{TV}(\dot h_1)+\operatorname{TV}(\dot h_2)]}{8(1-v^2)^{3/2}}.
+$$
+
+函数 $F(z)=\sqrt{1-|z|^2/4}$ 在 $|z|\le2v$ 上的 Hessian 范数至多为 $1/[4(1-v^2)^{3/2}]$。在此球内对两迹导数插值，将梯度配对分部积分。端点项为零，插值上的平均变差至多为两变差之和的一半，得到上界。[重复原生门词构造、解析上界与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301423906)
+
+### 给定末端相位时的稳定性 {#ou-native-timed-projection-endpoint-phase}
+
+`ARGUED` 两条计时 Hopf 迹具有相同的带符号起终点和实验室总时 $L$，并可在共同速率上限 $v<1$ 下实现。若两迹的统一弦差为 $\epsilon<2$，且导数全变差之和至多为 $B$，则两条轨迹的最长可行固有时相差至多
+
+$$
+\frac{vJ}{2\sqrt{1-v^2}}
++\frac{v}{\sqrt{1-v^2}}
+\left(\frac{\epsilon vL}{1-\epsilon^2/4}+2\sqrt{LvJ}\right),
+\qquad J=\sqrt{L\epsilon B}.
+$$
+
+首项控制水平速率之差。单位 Hopf 连接的曲率绝对值为面积形式的一半。把两条球面曲线作归一化直线插值，其跨越面积的曲率积分把所需相位差控制在 $\epsilon vL/(1-\epsilon^2/4)$。比较可行相位速度时，把一条轨迹的极优解裁到另一条的容量，再调整积分至所需净相位。余下代价由容量改变量绝对值的积分乘二控制。分部积分给出 $\int|\dot h_1-\dot h_2|^2\le\epsilon B$，容量的平方根律再给出容量改变量的上界 $\sqrt{LvJ}$。
+
+固定变差预算时，$\epsilon^{1/4}$ 的指数可取锐。第一单位实验室时间内沿同一大圆，第一迹的水平速率在 $v$ 与 $v-2\delta$ 间作 $n$ 个等周期交替，$\delta=v/(4n)$，第二迹以恒速 $v-\delta$ 行进。后一单位时间两投影均静止。两水平提升的末端相同，投影最大差为 $\delta^2$ 阶。选择共同带符号末端相位，使第一路线用尽容量。第二路线在移动时多出 $\sqrt{\delta}$ 阶的相位容量，可在末段降低相位速率，从而按同阶增加固有时。[末端相位估计、取锐构造与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721)
+
+## 有速率余量时的固有时稳定性 {#ou-native-proper-time-speed-margin}
+
+对相容的带符号端点，沿用[最长固有时问题](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756)与[一般变差估计](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721)。两条绝对连续的计时 Hopf 迹时长均为 $L$，统一弦差至多为 $\epsilon<2$，导数全变差之和至多为 $B$。
+
+`ARGUED` 保持相同的带符号端点和变差预算 $B$，再要求两迹的水平速率至多为 $v_*<v$。令 $s_v=\sqrt{1-v^2}$，则最长固有时满足
+
+$$
+|V_1-V_2|
+\le \frac{v^3\epsilon B}{8s_v(v^2-v_*^2)^{3/2}}
++\frac{\epsilon v^2L}{s_v(1-\epsilon^2/4)}.
+$$
+
+对 $z=\dot h$，设 $R=\sqrt{1-|z|^2/4}$、$W=\sqrt{v^2-|z|^2/4}$。最长固有时是 $\int\Phi_\mu(z)\,dT-\mu D$ 在 $0\le\mu\le v/s_v$ 上的下确界，其中 $\Phi_\mu=\max_{0\le u\le W}[\sqrt{R^2-u^2}+\mu u]$，$D$ 为绝对值最小的净相位。选取乘子可满足相位的积分约束。$\Phi_\mu$ 的两段分别为 $R\sqrt{1+\mu^2}$ 与 $s_v+\mu W$，两梯度在 $\mu=W/s_v$ 一致。在 $|z|\le2v_*$ 上，其 Hessian 范数均有上界 $v^3/[4s_v(v^2-v_*^2)^{3/2}]$。沿用变差分部积分与曲率界即得线性估计。[对偶公式与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301642579)
+
+统一线性界的速度余量必须含 $3/2$ 次幂。交替速率例的移动段改用 $v_*$、$v_*-2\delta$ 与两者均值 $v_*-\delta$，其中 $\delta=v_*/(4n)$。两条路径要求相同的带符号末端相位，导数全变差之和至多为 $8v^2+6v$。固定 $v_*$，相位容量增益渐近 $v^2\delta^2/[2(v^2-v_*^2)^{3/2}]$。将相应固有时增益除以最大投影弦差，极限是 $v_*v^3/[8s_v(v^2-v_*^2)^{3/2}]$，由此得到 $v_*$ 趋近 $v$ 时的发散阶。[饱和条件与锐阶](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301871846)
+
+在速度上限处，四分之一次锐例可在全部周期数上固定同一带符号起终点。取 $0<a<b<v<1/2$ 与 $W(c)=\sqrt{v^2-c^2}$。交替例的首个移动单位之后，两路再用共同水平速率 $a+\xi,b+\delta-\xi$ 各走一个单位，最后一单位投影静止。选 $\xi$ 使 $W(a+\xi)+W(b+\delta-\xi)+\sqrt{v\delta-\delta^2}=W(a)+W(b)$。因 $W'(a)-W'(b)>0$，对 $\sqrt\delta$ 可用隐函数定理。累计水平路长固定为 $v+a+b$，所需相位固定为 $v+W(a)+W(b)$。第一路用尽相位容量，第二路能在末段少用 $\sqrt\delta$ 阶的相位速率，投影弦差仍为 $\delta^2$ 阶。因此固定整个比较序列的带符号端点仍能取得四分之一次下界。[固定端点构造与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301987204)
+
+实验室总时为二，导数变差预算固定且至少为 $8v^2+6v$ 时，两种规律有统一的锐阶。对水平速率上界 $b\in[v/2,v]$，令 $\eta=v^2-b^2$。当弦误差容限 $\epsilon$ 充分小时，两条路径最长固有时的最大差值为下式的量级，且常数对 $b$ 一致。
+
+$$
+\frac{\epsilon}{(\eta+\sqrt{\epsilon})^{3/2}}.
+$$
+
+上界取线性与四分之一次估计中较小的一项。下界在交替速率构造中取 $b,b-2\delta$ 及两者均值 $b-\delta$，其中 $\delta=b/(4n)$。由 $W$ 的对称二次差分，相位容量增益至少为 $v^2\delta^2/[2(\eta+4v\delta)^{3/2}]$。弦差 $2\sin(\delta/(2n))$ 是 $\delta^2$ 阶，相邻 $n$ 对应的误差容限之比有界，故下界覆盖任意充分小的容限。[统一锐阶与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302153812)

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "3fde6c617adadbaa35e53da626200a9a078273b0",
-  "pinned_at": "2026-12-02T16:10:58Z",
+  "commit": "f6f0beb1b0de8950b47af44c9a172afcff280a07",
+  "pinned_at": "2026-12-02T17:34:44Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1538,40 +1538,25 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
       "kind": "theorem",
-      "statement_id": "sha256:8b31d8508bb4d8e80639045bf3bac90fe42f08b62dc1236d4fb9a608e5c944f6",
+      "statement_id": "sha256:e731161994dce679276849fea4a59b95de9789ce80b353868a6b6b0f306bf4e1",
       "line": 817,
-      "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one",
       "kind": "theorem",
-      "statement_id": "sha256:8b31d8508bb4d8e80639045bf3bac90fe42f08b62dc1236d4fb9a608e5c944f6",
+      "statement_id": "sha256:e731161994dce679276849fea4a59b95de9789ce80b353868a6b6b0f306bf4e1",
       "line": 786,
-      "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_injective_iff": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_injective_iff",
       "kind": "theorem",
-      "statement_id": "sha256:8b31d8508bb4d8e80639045bf3bac90fe42f08b62dc1236d4fb9a608e5c944f6",
+      "statement_id": "sha256:e731161994dce679276849fea4a59b95de9789ce80b353868a6b6b0f306bf4e1",
       "line": 758,
-      "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ShiftedPoissonSemigroup",
@@ -1614,6 +1599,19 @@
       "statement_id": "sha256:5ef57de81bed3f97239bb58267e546d5de8c224b3512d3c07b8dc7b3e504ebfb",
       "line": 131,
       "signature": "theorem three_samples_distinguish_iff (k : Fin 3 → ℝ) (hk : ∀ i, 0 ≤ k i) (hmono : StrictMono k) : (∀ w v : Fin 3 → ℝ, (∀ i, 0 ≤ w i) → (∀ i, 0 ≤ v i) → (∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) → w = v) ↔ let a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.translated_sampling_classification",
+      "kind": "theorem",
+      "statement_id": "sha256:585717c05ad52a4e4a46623bcc531ee6c511cb2db97868aa1e75b0accd79eee9",
+      "line": 294,
+      "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -15347,6 +15345,19 @@
       "statement_id": "sha256:a8b112ecf1b3166ecf187a4a1d2a54f86cb357bb5fe4dbf98ec4475741d1d76e",
       "line": 59,
       "signature": "theorem word_parity (M N : ℕ → ℝ) (r : ℝ) (b : Bool) (w : List Bool) (hm : ∀ i≤w.length, M i=N i) : word M r b w-word N r b w = r^w.length*parity (b::w)*(M (w.length+1)-N (w.length+1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/BinaryRefreshExactImage.attainable_interval": {
+      "module": "D5/S3/Observer/Conditioning/BinaryRefreshExactImage",
+      "name": "D5.S3.Observer.Conditioning.BinaryRefreshExactImage.attainable_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:9575424a995292db71f94d3cc8fbacf3a66eeaafc97a9eba4301f1bca9b075d4",
+      "line": 73,
+      "signature": "theorem attainable_interval (a b r y : ℝ) (ha : 0<a) (hb : 0≤b) (hu : b≤a) (hr : 0<r) : ((∃ z w, domain z w ∧ posterior a b r z w=y) ↔ 2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ∧ ((2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ↔ ∃! z, z ∈ Set.Icc (vertex a b r) 1 ∧ posterior a b r z (z^2)=y)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

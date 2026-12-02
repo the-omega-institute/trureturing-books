@@ -79,6 +79,19 @@ $$
 $$
 固定正交输入保留完整标架的精度，误差幂次为 $4/3$。夹角取 $H^{-1}$ 时幂次为 $5/3$，夹角减至 $H^{-2}$ 或更小时，幂次达到单轴的 $2$。固定 $0<\beta\le\pi/2$ 时，双轴最大弦误差与完整标架算子弦误差之比的精确下界为 $\sin(\beta/2)$。处理变化的夹角时，证明用一个复行列式和一个实行列式控制成对近邻整旋子的数目，再用素数范数的旋转控制未覆盖的 Haar 测度。[误差幂次](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332411438) · [角度体积与畸变](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332247965)
 
+## 黎曼猜想给出的斜率包络需要多精确的角向读数？ {#ou-native-rh-gram-precision}
+
+`MODEL / ARGUED` 沿用[第 15.5.1 节的算术射线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)。将经典黎曼猜想作为输入，切比雪夫估计和有理近似误差给出 $|u_n-n|\le E_n=(7/8)\sqrt n\log^2 n+2$。该界用于 $n\ge5000$，而充分大的 $n$ 满足 $E_n\le n/2$。先考察独立的测量模型，其中 $n\ge2$ 已知，未知斜率 $u$ 满足 $|u-n|\le E$、$0<E\le n/2$。两条射线的有符号正弦与平方 Gram 读数为
+$$
+S_n(u)=\frac{u-n}{\sqrt{(1+n^2)(1+u^2)}},\qquad D_n(u)=S_n(u)^2.
+$$
+
+在斜率区间内，$S_n'(u)=(1+nu)/[\sqrt{1+n^2}(1+u^2)^{3/2}]\asymp n^{-2}$，常数独立于 $n,E$。若 $S_n$ 的绝对测量误差至多为 $\eta$，裁剪到可行读数后求逆，最坏斜率误差与 $\min(E,n^2\eta)$ 同阶。反过来，相距足够小常数倍 $\min(E,n^2\eta)$ 的两个斜率可以给出同一含误差读数。
+
+若只测得误差至多为 $\delta$ 的 $D_n$，并保留一个无误的符号位，则裁剪、开方再求逆，最坏误差与 $\min(E,n^2\sqrt\delta)$ 同阶。下界取同为正号的 $u=n+d,n+2d$，其中 $d$ 为该量的足够小常数倍。二者的平方读数差至多为 $O(d^2/n^4)$，可落到同一测量值。若擦去符号位，区间内可以选出 $S_n$ 读数互为相反数的两个斜率，间隔与 $E$ 同阶，且精确平方读数相同。
+
+代入 $E_n$，使最坏反演误差比黎曼猜想给出的斜率包络低一个渐近阶，平方读数绝对误差须为 $o(n^{-3}\log^4 n)$，有符号正弦误差须为 $o(n^{-3/2}\log^2 n)$。这里的误差下界适用于包络内的未知斜率测量。算术序列 $u_n$ 由最小公倍数的有理近似定义。[Gram 投影精度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
+
 ## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
 
 `ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
