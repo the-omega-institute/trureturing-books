@@ -913,6 +913,17 @@ Then $0<c<a<b<\pi$. Both routes start at $(a,0)$ and end at $(b,\theta)$. Route 
 
 Relative to the polar orthonormal frame, a parallel pointer accumulates zero angle on a meridian and $-\cos\chi\,d\phi$ along a latitude. The accumulated difference A minus B is $\theta(\cos c-\cos b)=2\pi$, so the entire terminal vector transport agrees. The unit normal to this $S^2$ inside $S^3$ is parallel along both routes as well. Lifting the transport continuously in a common polar patch gives the relative spin sign $-1$ for the extra full turn. A coherent path reference can measure it. The admissible arcs, common speed, absence of additional pointer rotation at corners and spin readout specify the extent of this observational equivalence.
 
+<a id="mirror-round-shell-equal-route-aperture-cut"></a>
+
+**Can the latitude sweep in the [equal-clock, one- and two-join example](#mirror-round-shell-one-two-orthogonal-same-clocks) be reduced to half a turn?** `MODEL` Keep the same itineraries and take the two colatitudes $c,b$ with $0<c<b<\pi$ and $c+b<\pi$, so $\sin b>\sin c$. Start at $a\in(c,b)$ and use a positive latitude sweep $\theta$. `ARGUED` Equality of lengths and equality of terminal oriented vector transport respectively require
+$$
+2(a-c)=\theta(\sin b-\sin c),\qquad
+\theta(\cos c-\cos b)=2\pi k .
+$$
+Since $\theta>0$ and $\cos c>\cos b$, the integer $k$ is positive. The equations fix $\theta_k=2\pi k/(\cos c-\cos b)$ and $a_k=c+\pi k\cot((b+c)/2)$. Hence nondegenerate routes exist exactly for $k<(b-c)\tan((b+c)/2)/\pi$. A common speed also matches the clocks, and the relative sign of the continuous spin lifts is $(-1)^k$.
+
+A sweep shorter than one full turn additionally requires $k<\cos c-\cos b<2$. Only $k=1$ is possible, and the two latitudes must lie on opposite sides of the equator. With the stronger restriction $\theta\le\pi$ every admissible pair of colatitudes has $\theta(\cos c-\cos b)<2\pi$, so equal lengths and identical vector transport cannot coexist in this family. Allowing arbitrarily many turns and moving $b+c$ up to $\pi$ from below at fixed $b-c$ makes the number of attainable integers $k$ unbounded.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
