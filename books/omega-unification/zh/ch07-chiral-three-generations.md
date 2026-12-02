@@ -46,6 +46,7 @@ $$
 相位比在任意站点重定相下不变。每个非零整数荷都能区分这两条路径，因为单位根与其逆之和是代数整数，而这里 $\zeta+\zeta^{-1}=598/301$ 是非整数的有理数。若只取相位比的实部，相反电荷会给出相同读数。
 
 `CERT` 再把钟的输入从第一个正零点纵坐标 $\gamma_1$ 改为第二个 $\gamma_2$。沿用书中冻结的经典 RH 输入，取 $\theta_d=\arccos(1-d/(2R))$ 和两个钟角 $\gamma(\theta_{724}-\theta_{244})$、$\gamma(\theta_{804}-\theta_{244})$。上述可测相位比在两种背景上完全相同，全图的五个带电谱均发生变化。[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+固定一个背景，在壳三角形 $(5,1,29)\to(1,5,29)\to(13,23,13)\to(5,1,29)$ 的每条正向链路上给单位荷同乘 $e^{is}$，反向取逆。记零源 Wilson 相位为 $W$，令 $y=e^{iqs}$。两步质量平方和为 $S_q(s)=\operatorname{tr}(L_q^4-2cL_q^3+c^2L_q^2)$，共同辐边亏额 $0\le\delta<1$ 给出 $c=15-\delta/3$。三条边权均为一，三站加权度数为 $10,10,18-\delta$。贡献 $y^3$ 的闭走必须走完三条正向边。三步有三个起点，四步可在每个顶点的四个位置之一插入其对角因子，故 $B_q=[y^3]S_q=(-62+2\delta)W^q$。四个正向步无法闭合，所以谐波最多到 $y^{\pm3}$。取 $s_j=2\pi j/7$，$j=0,\ldots,6$，五个荷各自的七个谐波在这组采样上互异，故 $B_q=\frac17\sum_{j=0}^6 S_q(s_j)e^{-3iqs_j}$。采用单位四元数的标准右霍普夫圆作用，两项射线核 $R(x,y)=\langle x,y\rangle^2+\langle x,yi\rangle^2$ 因 $(-j)i=k$ 而给出 $R(k,-j)=1$，两端投影到同一点。从 $1$ 直达 $-j$ 的弧与到 $k$ 的折路首段都是水平的，末段的生成元 $\bar k(-j)=-i$ 沿纤维，故折路的水平终点为 $k=(-j)i$。若在同一背景下把折路的相对相位 $i$ 加在三角形的一条链路上，$B_q$ 便乘以 $i^q$。若两路在七个设置下的三个最低质量平方和分别相等，仅这一对共轭傅里叶系数就要求余下十六模的平方和之差的均方根至少为 $\sqrt2(62-2\delta)|i^q-1|$。从共同作用量导出链路耦合和三轻模的选取，以及构造四维相互作用外尔测度，仍待完成。[水平输运](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-2) · [霍普夫射线核](https://github.com/the-omega-institute/trureturing-books/blob/2cb4e3492d56ee546af1836b56e98bf5d7571968/books/omega-math/zh/ch04-heaps-and-lie-triple-curvature.md#L381)
 
 记 $d_v$ 为顶点度数，$W_q(abc)$ 为单位相位绕三角形一次的乘积。由 $L_q=\operatorname{diag}(d_v)-A_q$ 展开三次迹，每个无向三角形有三个起点、两个方向，
 $$
