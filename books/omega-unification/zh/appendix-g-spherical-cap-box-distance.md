@@ -86,3 +86,42 @@ $$
 等误差单位下，交换候选可令 $\alpha\le\pi/2$。名义轴对准坐标轴时，完整盒距在整个角域为 $2\sin t\max(s,\cos\alpha/\sqrt2)$。若名义轴对准体对角，定义 $\mu(s)=\sqrt{(1-3s^2)/2}$（$s\le1/3$）与 $\mu(s)=s/\sqrt3+\sqrt{1-s^2}/\sqrt6$（$s\ge1/3$）。当 $s\le1/3$，距离是 $2\sin t\,\mu(s)$。当 $s\ge1/3$，两项 $2\sin t\,\mu(s)$ 与 $2\cos(\alpha-t)/\sqrt3$ 取小值。后一比较来自沿允许报告差方向的对数凹性，所以只需比较高度为 $s$ 的方向与名义轴。 [两种标架的全角域计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296041567)
 
 例如 $s=1/2$ 时，体对角标架把盒距除以 $2\sin t$ 的系数从 $\sqrt6/4$ 提到 $(3\sqrt2+2\sqrt3)/12$，增幅约 $4.88\%$。角预算相同，变化来自逐坐标误差单位所定义的盒。 [两种标架的系数交叉区间](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295654466)
+
+## 终点球冠的投影保留多少分辨率？ {#ou-fiber-cap-projection-distances}
+
+设同一终态的名义霍普夫方向位于一个平面，各候选的清洁报告在名义方向周围填满半径 $\delta$ 的球冠。名义方向都在宽度 $L<\pi$ 的圆弧上，指定点对的最小半角为 $g>\delta$。完整方向的最小欧氏间距为 $2\sin(g-\delta)$。选择与原弧中向垂直的平面探测轴时，最好的单标量读数至少保留该间距的 $\cos(L/2-g)$。每个半角为 $\gamma$ 的弦，其中点离原弧中向至多 $L/2-\gamma$，且缩短弦长度至少为 $2\sin(g-\delta)$。同样半角的弦沿整段滑动时，弦方向的最短覆盖半径是 $L/2-g$，给出锐性。 [标量与完整方向的锐比例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294536510)
+
+若固定尺度且名义弧宽至多 $\pi/2$，把最佳标量间距除以完整方向间距，则该比例随 $\delta$ 非减。对第 $i$ 对，归一化缩短弦长度为 $\sin(\gamma_i-\delta)/\sin(g-\delta)$。最短弦的长度恒为一，其余长度增大。最短弦的极端方向间隔 $w$ 决定平台值 $\cos(w/2)$。对这些方向的中线 $u_*$，当所有其它归一化投影都达到平台值，最优比例便保持在该值。十零点目录的完整半角最优尺度约 $\lambda=103.9218409663$，此时比例从 $\delta=0$ 起恒为约 $0.9976296363908173$。 [平台阈值与十零点复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294672688)
+
+### 同一终态的两个平面坐标 {#ou-fiber-cap-planar-coordinate-distance}
+
+设两个名义方向的半角是 $\gamma>\delta$，名义有向弦的单位方向为 $u$。读取同一终态的两个平面坐标，球冠投影是单位圆盘与相应半平面的交集。沿 $u$ 的标量支持线给出下界，名义短弧上最接近的两个球冠端点达到该下界。因此两个平面坐标的清洁欧氏间距等于完整方向的间距 $D_0=2\sin(\gamma-\delta)$。对固定正交坐标用最大绝对值计量误差时，令 $\beta\in[0,\pi/4]$ 为 $u$ 与最近坐标轴的夹角，$t_0=\pi/2-\gamma$。精确盒距离为
+
+$$
+D_\infty=
+\begin{cases}
+D_0\cos\beta,&\beta\le t_0,\\
+2\sin\gamma\cos(\beta+\delta),&\beta>t_0,\ \beta+\delta\le\pi/4,\\
+\dfrac{D_0\sin\gamma}{\cos(\beta-t_0)+\sin(\beta-t_0)},&\beta>t_0,\ \beta+\delta>\pi/4 .
+\end{cases}
+$$
+
+这个式子在前两支由坐标方向的对偶支持线给出，第三支由球冠中心方向的对偶支持线给出。若逐项闭误差上界为 $\epsilon$，$\epsilon<D_\infty/2$ 才能保证区分。对任一 $\gamma\le\pi/4$ 的点对，第一支适用于任意平面正交坐标架。 [两坐标的欧氏间距和三支盒距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294673170)
+
+若所有合格点对均满足该半角上界，可把弦方位 $\alpha_i$ 折到周长 $\pi/2$ 的方向圆上。对给定的目标盒距离，按各对的完整间距在这条圆上取允许轴的闭弧。共同探测架能够达到目标，当且仅当这些闭弧有公共点。若完整间距均为 $D$，最大相邻空档为 $G$，则最优盒距为 $D\cos((\pi/2-G)/2)$。 [探测架覆盖](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294721255)
+
+### 异半径与三坐标盒误差 {#ou-fiber-cap-asymmetric-and-full-box}
+
+设两个球冠的半径为 $\delta_1,\delta_2$，名义中心夹角为 $a>\delta_1+\delta_2$。平面投影保留完整欧氏间距的充要条件是 $a+|\delta_1-\delta_2|\le\pi$。超过此界时，二维与三维间距之比是 $\sin((a+|\delta_1-\delta_2|)/2)$。半径较大的球冠的最近平面点可以落在投影弦段内部。对平面坐标盒距，支持函数只须比较两个坐标轴和两个名义方向上的归一化支持差，取四者的最大值。 [异半径欧氏间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294779301) · [异半径的两坐标盒距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294820110)
+
+若 $0<a<\pi$，正的平面盒距 $D$ 何时也等于完整三坐标盒距？取达到 $D$ 的平面对偶方向 $v$，使 $\|v\|_1=1$。任一平面最近对 $p,q$ 同时达到两个支持值，因为有向支持差给出 $D\le v\cdot(q-p)\le\|q-p\|_\infty=D$。两个支持面各为圆点或弦，且弦要求 $v$ 与相应名义中心平行，因此至多有一条弦。若两者均为圆点，它们本身就在球面上。若一边是弦 $F$、另一边是圆点 $q$，平面最近对中来自弦的点落在线段 $F\cap\{p:\|p-q\|_\infty\le D\}$。这样的 $p$ 提升回球面时，法向差的绝对值是 $\sqrt{1-\|p\|_2^2}$。因此两个盒距相等恰当且仅当该线段至少一个端点满足 $\|p\|_2^2\ge1-D^2$，因为范数平方在该线段的最大值可在端点取得。 [平面与完整盒距的等值判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294996851)
+
+在同半径情形，若 $\pi/2-\gamma<\beta<\pi/4$，令 $\nu=\gamma-\delta$、$A=\cos\beta\cot\gamma$、$B=\sin\beta$。当 $\nu$ 趋零时，完整三个坐标的最小盒距离为
+
+$$
+2\nu\cos\beta-\frac{(B^2-A^2)\cos^2\beta}{A}\nu^2+O(\nu^3).
+$$
+
+第三坐标的误差限制使两个最近报告的法向差与盒距同阶。故即使欧氏间距在平面中精确保留，两个平面坐标的盒距离也可能已有严格更小的一次系数。 [三坐标一次比较](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294820656) · [二次修正](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294853333)
+
+对任意两个球冠，检验三维盒距是否至多给定 $b$ 时，可取盒 $[-b,b]^3$ 内的报告差 $d$。单位球面上的两个报告有中点 $m$，必须满足 $m\cdot d=0$ 和 $\|m\|^2=1-\|d\|^2/4$。当 $0<\|d\|<2$，两个球冠条件在此中点圆上给出两条允许弧。闭弧相交即能由 $m\mp d/2$ 恢复候选报告。零位移和对径位移可直接代入中点条件。这个判据也可在实代数输入下精确求验。 [完整盒距的中点判据](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294937882)

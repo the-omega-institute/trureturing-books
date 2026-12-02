@@ -505,6 +505,28 @@ The first term comes from the crossings between angular bands and still uses the
 
 The next term of the zero count resolves the crossover on a logarithmic scale. Put $\ell=\log(T/(2\pi))$ and $f(h)=h\log h-h+1$. The count between $T$ and $hT$, multiplied by $2\pi/T$, is $(h-1)\ell+f(h)+O_r(\log T/T)$. The height at three quarters of this cumulative rank is $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$. Hence, with $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$, the two radius candidates near $r_0$, multiplied by $T$, are $1/(1+3r)-A(r)/\ell$ and $(7-4\sqrt3)/4-A(h_0)/\ell$, each up to $O_r(\ell^{-2})$. At $r=r_0+\beta/\ell$, the crossing term dominates for fixed $\beta<\beta_*$ and the within-band term dominates for $\beta>\beta_*$, where $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$. [Rank expansion and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
 
+### Correlated cyclic positions and adjacent gate depths {#ou-hopf-correlated-gate-depth}
+
+At each step draw the two trigram cycle positions $L,R\in\{1,-1\}\subset C_3$ with cell probabilities $(1+rLR)/4$, where $-1\le r\le1$. Conditional on the positions, draw the two $V_4$ factors independently and uniformly. Steps are independent. The $64$ native gates are uniform at $r=0$. Restricting to the $32$ gates with equal left and right cyclic positions gives $r=1$. Prepare $q=(1+2i+2j+4k)/5$ and read the directed $i$-Hopf vector in a common frame. Its three possible absolute-coordinate multisets distinguish the right axis type, since conjugation by $q$ sends $i,j,k$ to $(-15,16,12)/25$, $(0,-15,20)/25$, and $(20,12,9)/25$. The cyclic position within each multiset gives the left class. Thus the measured vector recovers the two total cycle positions. Given those positions, the remaining factors have the same conditional law at every positive depth.
+
+For equal priors on one and two gates, a one-step cell of mass $p$ has two-step mass $p^2$. To arrive in a nonzero position, a coordinate must take the same sign on both steps, and the one-step law is invariant under simultaneous sign reversal. Hence the common mass is $(1+r^2)/4$ and the best success is $(7-r^2)/8$.
+
+For general adjacent depths $d,d+1$, the real nonconstant Fourier coefficients of the one-step law are $u=-1/2$, $a=(1-3r)/4$, and $b=(1+3r)/4$. The four marginal modes have coefficient $u$, the two sum modes coefficient $a$, and the two difference modes coefficient $b$. Put $X=(1-u)u^d$, $Y=(1-a)a^d$, and $Z=(1-b)b^d$. Inverting on $C_3^2$ gives the exact single-word total variation
+
+$$
+\frac{|4X+2Y+2Z|+4|X-Y-Z|+2|-2X-Y+2Z|+2|-2X+2Y-Z|}{18}.
+$$
+
+For a shared random depth $D$, the same Fourier coefficients identify $\mathbb E u^D,\mathbb E a^D,\mathbb E b^D$. At $r=0$ the last two coincide. At $r=\pm1/3$ one coefficient vanishes and the other is $1/2$. At $r=\pm1$ one is identically one and the other equals $u$. [Nine-cell formula and exact convolution replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293820671)
+
+To compare trial counts uniformly as $|r|$ approaches one, put $v=(1+3|r|)/4$. For $d\ge4$, the single-word squared Hellinger distance is bounded above and below by absolute constant multiples of
+
+$$
+4^{-d}+\frac{(1-v)^2v^{2d}}{1-v^d},
+$$
+
+with the fraction assigned zero at $v=1$. To see the two contributions, orient the signs so that $r\ge0$. The three diagonal probabilities stay bounded below, and the six off-diagonal probabilities have order $1-v^d$. For the latter, the difference of the fast modes is $O(2^{-d}\min(1,d(1-v)))$, by the mean-value bound on the two bases of magnitude at most $1/2$. The slow mode changes by $(1-v)v^d$. Substituting the probability differences in the squared Hellinger formula gives the upper bound. The marginal cycle position and the off-diagonal indicator give the two lower bounds. The Hellinger affinity multiplies across independent words, so the reciprocal gives the order of the number of trials for any fixed success strictly between $1/2$ and one. For fixed $|r|<1$ this is order $\max(1/2,v)^{-2d}$. At $|r|=1$ it is order $4^d$. If the experiment can tune $r$ to the candidate depth, $1-v$ of order $1/d$ attains the optimal order $d^2$. The slow term is at most $(1-v)v^{d+1}/d=O(d^{-2})$, since $1-v^d\ge d(1-v)v^{d-1}$. At $v=1-1/d$ it has order $d^{-2}$. [Uniform endpoint derivation and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293876448)
+
 ## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
 
 Take the charge-five nineteen-site magnetic Laplacian $H$ at the $11431$st positive zero. Use a complex scalar field $\phi_n\in\mathbb C^{19}$ with fixed time step $h=1/4$ and periodic condition $\phi_N=\phi_0$. Add the same quartic potential at each site to obtain the action
