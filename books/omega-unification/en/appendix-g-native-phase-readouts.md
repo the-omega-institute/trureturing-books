@@ -1,0 +1,199 @@
+# G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts
+
+## What does phase error between two gates leave in the report? {#ou-fiber-intergate-phase-drift-details}
+
+Apply native hexagram gates $1\to1001$ to a preparation $q_he^{i\alpha}$ with unknown initial phase. If a phase $q\mapsto qe^{i\beta}$ with $|\beta|\le\eta$ intervenes, the effective input axis fills the closed spherical cap centered at $i$ with radius $\delta=\min\{2\eta,\pi\}$. Pulling the intermediate axis back through the first right factor makes it transverse to $i$. The rotation $2\beta$ sets the polar angle, and the initial phase supplies every azimuth. Put $s=\lambda/2$ and $\Theta(h)=2\arctan(s/h)$. Under critical-line calibration, the nominal scalar report is $W_k=\cos\Theta$. The projection of the cap onto the laboratory axis gives the interval
+
+$$
+\bigl[\cos\min\{\pi,\Theta(h)+\delta\},\
+\cos\max\{0,\Theta(h)-\delta\}\bigr].
+$$
+
+For $x<y$, put $\gamma=(\Theta(x)-\Theta(y))/2$ and $\mu=(\Theta(x)+\Theta(y))/2$. The clean scalar separation is $2\sin\mu\,\sin(\max\{0,\gamma-\delta\})$. On $[H,2H]$, to distinguish heights at least $Hd$ apart, the scale $s=H\sqrt{4-2d}$ makes $\mu=\pi/2$ for the top pair and maximizes its $\gamma$. The whole band attains the same guarantee. Set $t=\sin(\min\{\arcsin(1/3),\,\delta+\arcsin(\min\{\epsilon,1\})\})$. Under closed per-reading error radius $\epsilon$, the smallest worst-case height error is $2Ht/(1+t)$. [Cap reports and the worst error on a two-to-one band](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293534708)
+
+On a general band $[H,KH]$, fix a required gap $Hd$. The smallest clean scalar separation occurs at the bottom or the top qualifying pair. The fixed-length secant is multiplied by the phase factor $\cos\delta-\cot\gamma\sin\delta$, and the positive separation across the band can increase and then decrease at most once. Thus only the two endpoints are needed. The top pair's best scale $H\sqrt{K(K-d)}$ is optimal if the bottom separation there is at least as large. Otherwise the optimum is the unique scale between the pairwise optima where the two positive separations agree. [Endpoint reduction and scale equation for arbitrary bands](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293591932)
+
+Among the 4096 ordered two-gate words from §38.18, 512 give cap projections of $W_k$ and 512 give cap projections of $W_j$. In both classes the effective input returns to $\pm i$, and the respective output axes lie in $\pm k$ and $\pm j$. The other words admit a zero report at every height. The center angle for $W_j=\sin\Theta$ is $|\Theta-\pi/2|$, which can only reduce the angular separation. Whenever the optimal separation is positive, a $W_k$ word attains the best scalar separation for a specified pair and the best guarantee across a two-to-one band. [Gate-word enumeration and classification](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293650185)
+
+### Do the full direction and the full spinor distinguish the same heights? {#ou-fiber-intergate-full-reports-details}
+
+With the full endpoint Hopf direction, the two cap centers are $2\gamma$ apart. Points on their shortest connecting arc attain the minimum clean Euclidean separation $2\sin(\max\{0,\gamma-\delta\})$. With the full spinor, undoing the known gate factors gives the candidate set $q_he^{i\alpha}e^{v\beta}$, where $v\perp i$. The relative spinor has two $\mathbb C_i$ coordinates with magnitudes $\cos\gamma,\sin\gamma$. The free initial phases align both complex coordinates, and the transverse angle difference is at most $2\eta$. The minimum spinor chord is therefore $2\sin(\max\{0,\gamma-2\eta\}/2)$. The two readouts identify the same pairs at zero report error. If $\eta\ge\pi/4$, every pair of heights can share a complete spinor. [Full Hopf direction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293680416) · [Full spinor](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293681030)
+
+On $[H,KH]$, the smallest half-angle for either full report comes from the top pair, whose best scale is $H\sqrt{K(K-d)}$. Put $\xi=\sin(\min\{\arcsin((K-1)/(K+1)),\omega\})$. For Euclidean error radius $\epsilon$, use $\omega=\delta+\arcsin(\min\{\epsilon,1\})$ for the full Hopf direction and $\omega=2\eta+2\arcsin(\min\{\epsilon,1\})$ for the full spinor. The smallest worst-case height error is $HK\xi/(1+\xi)$ in both cases, using each report's own units for its error bound.
+
+### At which gate boundaries can the phase be reset? {#ou-fiber-intergate-checkpoints-details}
+
+For a native gate word, write $R^{(m)}=R_m\cdots R_1$. Pulling a right phase inserted after gate $m$ back to the preparation frame gives the axis $\overline{R^{(m)}}iR^{(m)}$. If every reset axis is parallel to $i$, the reset phases can be absorbed into the initial phase. If a transverse axis admits an arbitrary reset, an Euler product about $i$, that transverse axis, and $i$ lets any two heights give the same complete endpoint spinor. With $r$ arbitrary reset boundaries and a terminal input along $\pm i$, each nonempty segment needs at least two gates. Pairing inverse right factors attains $2(r+1)$ gates, and the final pair $1\to1001$ can retain the $W_k$ reading. [Boundary condition and minimum gate count](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293764411)
+
+For two boundaries whose pulled-back transverse axes are perpendicular, let $\eta_1,\eta_2$ bound the phase magnitudes. The allowed transverse angle in the relative spinor is $\Gamma=\arccos(\cos D\cos V)$, where $D=\min(2\eta_1,\pi/2)$ and $V=\min(2\eta_2,\pi/2)$. The minimum complete spinor chord is $2\sin(\max\{0,\gamma-\Gamma\}/2)$. With aligned axes, the phase angles can add directly. For small perpendicular budgets, the leading term is $2\sqrt{\eta_1^2+\eta_2^2}$. [Exact angle for two perpendicular transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
+
+## How can two Hopf directions share one preparation error? {#ou-fiber-shared-rotor-two-directions}
+
+### A common rotor and the joint box distance {#ou-fiber-shared-rotor-box}
+
+Use the [off-fiber Hopf readout of the equal-clock Taiji paths](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398), with calibrated endpoints $1,-i$. Take two orthogonal reports $H_j,H_k$ of the same rotor preparation. A three-cycle from a right Hurwitz factor changes the $j$ probe to $k$ in the same laboratory frame. Both reports of a candidate share a single $\operatorname{SO}(3)$ rotation-angle error. The centers are the identity and a half-turn about $i$, with radii $\alpha-\nu/2$ and $\pi-\alpha-\nu/2$. In the axial coordinates $i,j,k$, the joint error uses the maximum absolute value of the six coordinates. Put $s=\sin\alpha$ and $c=\cos\alpha$.
+
+The clean joint box distance satisfies $D_{\rm joint}/\nu\to\max(s,|c|)$. A single direction projects a rotation ball onto the entire spherical cap. Its clean distance therefore has linear coefficient $\max(s,|c|/\sqrt2)$. When $s<|c|/\sqrt2$, the two orthogonal reports improve the closed-error threshold by a factor of $\sqrt2$ at leading order. Two boundary reports on a geodesic about $i$ give the upper bound. For the lower bound, the two reported columns recover the third. A closest pair approaches one of the contacts at rotation angles $\pm\alpha$ about $i$. The $i$ component of the relative rotation must account for the angle gap $\nu$. The $jk$ block gives the matching linear lower bound. When $s\ge|c|$, the diagonal gaps in that block give the exact finite distance $2s\sin(\nu/2)$. [Joint lower bound and diagonal attainment](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297045597)
+
+### Quadratic correction with shared preparation {#ou-fiber-shared-rotor-quadratic}
+
+Take $0<\alpha<\pi/4$, and write $C=\cos(\alpha/2)$, $r=\tan(\alpha/2)$, and $P=r^{-1}-r$. The off-diagonal readouts give linear coefficient $c$, and transverse rotor components can reduce the quadratic term. The transverse difference between the reports is $O(\nu)$. Completing the square in the off-diagonal boundary gap shows that both transverse vectors are $O(\nu)$. Divide them by $\nu$ to obtain $u,v$. Put $w=v-u$ and $K=r^{-1}+r$. The first two coordinate budgets constrain a rotated $w$, with matrix rows $(\sin(\alpha/2),-C)$ and $(C,\sin(\alpha/2))$. Write the absolute value in the off-diagonal difference as a maximum over $|z|\le1$. The quadratic minimax formula then lets us complete the square in $u$ at fixed $w$. The resulting objective is $[-(1+z^2)\|w\|^2+2Kzw_1w_2]/P$. [Quadratic minimax derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
+Let $\xi$ be the ratio of the smaller absolute transverse component to the larger. Comparing signs and coordinate swaps gives an optimum with $0<\xi<r$. The ratio is the unique root of $r(r^2-\xi^2)(1+\xi^2)=\xi(1+r^2)(1-r^2\xi^2)$ in that interval. Then
+
+$$
+D_{\rm joint}
+=2c\sin(\nu/2)
+-\frac{c^2}{4C^2P}\,
+\frac{1+r\xi}{1-r\xi}\frac{1-\xi^2/r^2}{1+\xi^2}\,\nu^2
++O(\nu^3).
+$$
+
+The root comes from the logarithmic derivative of the positive rational factor. That derivative decreases strictly from a positive value to minus infinity. For $\alpha>3\pi/4$, exchange the preparations and left-multiply by the half-turn, replacing $\alpha$ in the formula by $\pi-\alpha$. If $\alpha-\pi/4=O(\nu)$, the diagonal and off-diagonal readouts constrain the error at the same order. Both terms then enter the minimum under the same transverse box constraint. [Quartic root](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297196180) · [Transition with both blocks active](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297286062)
+
+### Probe tilt at a finite angular gap {#ou-fiber-taiji-finite-probe}
+
+For a single tiltable geometric probe keep the radii $\alpha-\nu/2,\pi-\alpha-\nu/2$. Take nominal directions $\pm n\cos\epsilon+l\sin\epsilon$, with $\epsilon=\lambda\nu/2$ and $0\le\lambda\le1$. Let $F(\lambda)$ be the linear coefficient from the limiting contact circle. Project the closest pair's midpoint to that circle. Projecting its report difference to the tangent plane changes it by $O(\nu^2)$. Conversely a tangent difference with a quadratic height margin yields an admissible pair of cap reports. Hence $D_3=\nu F(\lambda)+O(\nu^2)$ uniformly on the closed interval.
+
+Take $n=(a,b,0),l=(b,-a,0)$ with $a>b>0$ and $a^2+b^2=1$. If $\tan\alpha\le\min(b/a,(a-b)/\sqrt{1+(a+b)^2})$ and $0<\alpha<\pi/2$, $F$ decreases at least linearly on either side of its optimum $\lambda_*=sb/(ca)$. Every optimum physical angle at finite gap is therefore $\lambda_*\nu/2+O(\nu^2)$. For sufficiently small $\nu$, the planar box distance is exactly
+
+$$
+D_{\rm p}
+=\frac{2\sin(\nu/2-\epsilon)\sin(\alpha+\epsilon)}
+       {(a+b)\cos\epsilon+(a-b)\sin\epsilon}.
+$$
+
+A closest planar pair consists of a short-arc boundary point of the first cap and a point on the projected chord of the second. The negative term $-\cot(\nu/2-\epsilon)$ dominates the logarithmic derivative, so the optimal planar tilt is exactly zero. [Finite tilt and exact planar formula](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
+
+## How can the closed error threshold for finitely many adaptive exposures be computed? {#ou-fiber-finite-adaptive-threshold}
+
+Fix two candidate heights and a preparation scale, and use the four sign-corrected native single-gate settings to read the entries of $uW(h)^{\mathsf T}$. Here $u$ is a unit phase vector and $W(h)$ uses the [critical-line coordinates for four exposures](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height). Each candidate may have at most $r$ hidden resets, with a constant unit right phase in each segment. For actual critical-line zeros, assume classical RH. Let $n$ be the exposure limit and $\epsilon$ the closed error radius per entry.
+
+For either candidate, a report prefix is feasible if a choice of reset locations and unit phases satisfies the error inequalities. With $m$ exposures left, a prefix is a losing state if every next setting admits a report that leads to a losing state. With no exposures left, it is losing exactly when both candidates are compatible. The magnitude of any possible next report is at most $1+\epsilon$. The phase space is compact, the possible segmentations are finite, and the closed error bounds survive taking limits, so the losing states at each stage form a closed set. The error budgets that lose at the empty prefix form a closed ray $[E_n,\infty)$. Guaranteed identification requires $\epsilon<E_n$. When the column coordinates are real algebraic, the report and unit-phase constraints are polynomial, so quantifier elimination over the reals can determine the algebraic endpoint $E_n$. Bounded angular displacement can also be included when the cosine bounds are given exactly as algebraic numbers. [Losing states and the closed endpoint](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292591359)
+
+If calibration changes every column gain of either candidate by at most $\eta$, the sharp radius changes by at most $\eta$. Fixing the phases and reset locations, each clean report changes by at most $\eta$. Enlarging the bound leaves the same report feasible, and the same prefix gives the same adaptive setting. If the doubled-angle bounds in the unreset gaps change from $\delta_i'$ to $\delta_i$, project each successive phase onto its reachable arc. The accumulated angular error is at most $A=\sum_i(\delta_i'-\delta_i)_+$. Each reading changes by at most $2M\sin(\min(A/2,\pi/2))$, where $M$ is the largest column magnitude. Exchanging the calibrations gives the reverse bound. [Stability under gain and angular calibration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292599806)
+
+When the phase is constant within each segment, finite phase sets bracket $E_n$ without quantifier elimination. Divide the circle into $N$ equal closed arcs. Restricting phases to their midpoints gives threshold $E_n^{\rm pt}$. Keeping a fixed arc but choosing each reading independently within the arc's corresponding coordinate interval gives threshold $E_n^{\rm arc}$. For each setting, the finite successor states are determined by interval endpoints and the open intervals between them. Replacing any phase in an arc by its midpoint changes each reading by at most $2M\sin(\pi/(2N))$, giving
+
+$$
+E_n^{\rm arc}\le E_n\le E_n^{\rm pt}
+\le E_n^{\rm arc}+2M\sin\frac{\pi}{2N}.
+$$
+
+For equal column magnitudes $b=1/\sqrt2$, integer endpoint recursion and Arb enclosures give $0.185<E_5/b<0.212501$ with one hidden reset and five exposures. The lower bound uses outward enclosures of 160 phase arcs. For the upper bound, use phases $2\pi j/128$ with $0\le j<128$, rounding coordinates to denominator $10^{12}$ with certified Arb error bounds. The rounded grid already prevents identification at normalized error $0.2125$. [Finite recursion on phase points and arcs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292805895)
+
+For reciprocal heights, let $a\ge b>0$ be the column magnitudes and put $\rho=b/a$. An overall sign change of one candidate's phase vector can put the opposite signs in the smaller column. After dividing each report by its column magnitude, the error radii are $\rho\epsilon/b$ on the larger column and $\epsilon/b$ on the smaller column. The normalized sharp threshold $E_n/b$ is therefore nonincreasing in $\rho$ and extends continuously to $\rho=0$, where the larger column is exact. The normalized error constraints vary continuously in the two parameters, so the closed set of losing budgets preserves the threshold in the limit at $\rho=0$. With this exact column and one hidden reset, five exposures guarantee identification for $\epsilon/b<1/\sqrt{10}$. The strategy starts with the larger column to determine one row's magnitude. A large magnitude leads to a comparison between columns on that row. A small magnitude leads to a probe of the other row. The branches count how many resets a shared sequence can still admit. [Monotonicity in the gain ratio](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [Five-exposure strategy](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
+
+## What survives several intermediate phase boundaries? {#ou-fiber-checkpoint-report-equivalence}
+
+Pull each intermediate phase back to the preparation frame. Let $P$ be the set of all ordered disturbance products and $A=\{e^{i\alpha}\}$ the initial-phase subgroup. After undoing the known gate factors, the complete spinors at height $h$ form $q_hAP$. Put $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$, the geodesic distance of a unit spinor from $A$. Comparing the two candidates reduces to the distance from their relative spinor to $APP^{-1}A$. The set $PP^{-1}$ is connected and contains the identity, so its transverse angles fill the interval from zero to $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$. The initial phases on the two sides fill out both complex coordinate phases at each transverse angle. For nominal Hopf half-angle $\gamma$, the clean full-spinor chord is therefore $2\sin(\max\{0,\gamma-\Gamma\}/2)$. When the gate axes and the cosines of the phase budgets are real algebraic, maximize the sum of the two transverse coordinate squares of the difference product over the compact semialgebraic parameter domain to obtain $\sin^2\Gamma$. [Full-spinor separation for finitely many boundaries](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)
+
+If the effective terminal input lies along $\pm i$, the clean full Hopf directions fill a closed cap of angular radius $\delta_H=2\max_{p\in P}\tau(p)$. For the native gates, each pulled-back axis is parallel or perpendicular to $i$. Symmetric phase budgets make $\{\bar p i p:p\in P\}$ invariant under a half turn about $i$. A point at the outer radius and its half-turn image give diameter $2\delta_H$ up to the equator. Once the set reaches the equator, opposite equatorial points give diameter $\pi$. Thus $\Gamma=\min\{\delta_H,\pi/2\}$. The full direction and full spinor each admit a common clean report when $\gamma\le\Gamma$. A separately calibrated tilted axis can break the equivalence. If its transverse component has length $\sigma\in(0,1)$ and its phase bound is $0<\eta<\pi/4$, then $\Gamma=\arcsin(\sigma\sin2\eta)$ is strictly below $\delta_H=2\arcsin(\sigma\sin\eta)$. A positive height pair with nominal half-angle between those bounds can share a full direction, while its spinors remain separated. [Equivalence for native boundaries and the tilted-axis example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294004434)
+
+### Which scale and direction work near phase saturation for a finite zero catalogue? {#ou-fiber-catalogue-phase-saturation}
+
+For a fixed catalogue, let $\gamma_i(s)$ be the nominal half-angle of qualifying pair $i$ and put $\gamma_*=\max_s\min_i\gamma_i(s)$. A scale with positive separation for every pair exists exactly when the phase budget satisfies $\delta<\gamma_*$. The positive $W_k$ separation of each pair increases and then decreases with scale, peaking at its reciprocal scale. Whenever the catalogue's best minimum separation is positive, its optimum scale is unique. It is either a controlling pair's reciprocal scale or a scale where two pairs on opposite monotone branches have equal positive separation. The latter scales solve equations of degree at most six. [Scale branches for a finite catalogue](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
+
+Fix the preparation scale. If any pair has $\gamma_i\le\delta$, its caps intersect and the worst-case scalar separation is zero. If all $\gamma_i>\delta$, the detector axis can vary in the plane, and the nominal directions lie on an arc of width at most $\pi/2$, shorten each oriented chord by $\sin(\gamma_i-\delta)/\sin\gamma_i$. The best scalar separation at fixed scale is the distance from the origin to the convex hull of these shortened chords. Each cap gap is at most the magnitude of the corresponding shortened projection. The axis given by the nearest hull point places every pair in one projection semicircle, so all those upper bounds are attained with the same axis. [Cap projections and the shortened chord hull](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294250406)
+
+For the seven-zero catalogue on $[26,52]$ with gaps of at least $26/5$, the reciprocal scale of $(\gamma_8,\gamma_{10})$ remains optimal for $W_k$ throughout the positive-separation regime. Its critical angle is about $0.06930031633$. For the ten-zero catalogue on $[31,62]$ with gaps of at least $48/5$, two controlling half-angles coincide at $\lambda\approx103.9218409663$, with critical angle $\gamma_*\approx0.09998052519$. Their opposite slopes make the optimal scale shift to first order in $\gamma_*-\delta$. For fixed $W_k$, the first-order spacing coefficient is about $1.99539867001164$. Allowing one planar axis for the entire catalogue gives about $1.99539868190111$, with the limiting axis about $0.00010866374$ radians from $W_k$. The nominal coordinates use classical critical-line calibration. [Saturation expansion for the fixed axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294249972) · [Saturation expansion for a selectable planar axis](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294336805)
+
+## Two symmetric phase tests at a finite zero height {#ou-native-two-symmetric-finite-phase-tests-detail}
+
+`MODEL` At a uniformly sampled positive ordinate $\gamma\le T$ counted with multiplicity, let $\theta_j=\gamma\log p_j$ for $(p_j)=(2,3,5,7,11,13)$. Choose an unordered pair $a,b$ uniformly and accept a comparison with probability $(1+\cos(\theta_a-\theta_b))/2$. Independently select one of the six clocks uniformly and accept a second comparison with probability $(1+\cos\theta_j)/2$. Conditional on the ordinate and selected clocks, use independent Bernoulli draws for the two comparisons. Measure the original depth-one repeated-word event on the trials passing both tests. Conditional on the ordinate, generate its correlated gate offsets independently of the comparisons. `CERT` At $T=284$ there are 128 positive ordinates. The acceptance probability lies between $0.18682281670224314$ and $0.18682281670224315$. All twelve conditional orthogonality probabilities differ. Their smallest separation lies between $0.00000545379605506208$ and $0.00000545379605506209$.
+
+`ARGUED` Write $V=1+\sum_{a<b}\cos(\theta_a-\theta_b)/15$ and $M=1+\sum_j\cos\theta_j/6$. The acceptance probability given $\theta$ is $VM/4$. For $h=\cos(\theta_a-\theta_b+\delta)$ the Haar integrals give $\int VM=1$ and $\int VMh=\cos\delta/30$. Expanding the three finite polynomials, the real part of the complex Fourier coefficient of $VMh$ at $e_j$ is $\cos\delta/20$ for an endpoint and $\cos\delta/180$ elsewhere. Let $P_-$ and $P_+$ denote the conditional orthogonality probabilities among accepted trials for the shift-one frames with signs $(-1,-1,1)$ and $(1,-1,-1)$, respectively. Their Haar limits coincide. With $c=1/(18\pi^2)$ and $w(p)=\log(p)/\sqrt p$, the inclusive Landau formula on the critical line gives
+
+$$
+ \lim_{T\to\infty}\frac{2\pi N(T)}T(P_--P_+)
+ =-\frac{8c}{45}\cos(43\pi/32)\{w(2)+w(11)-w(5)-w(7)\}
+ =-0.00011421751831542566\ldots .
+$$
+
+`CERT` At $T=284$ the difference lies between $-0.00015575329052460$ and $-0.00015575329052459$. `ARGUED / CERT` The difference is strictly negative at every real $T\ge10^{20}$. In fact a reduced rational frequency from these polynomials has numerator times denominator at most $13^5$. Number the six primes in the displayed order and write $h_{ab,\delta}=\cos(\theta_a-\theta_b+\delta)$. Set $g=2cVM(h_{1,5,-43\pi/32}-h_{3,4,43\pi/32})$. The inclusive sharp-cutoff estimate, with constant $10^6$, bounds the error in $(2\pi/T)\sum_{0<\gamma\le T}g(\gamma)$ relative to the displayed limiting value by $1.4\cdot10^{-8}$. Dividing this sum with its prefactor by $\langle VM\rangle_T=N(T)^{-1}\sum_{0<\gamma\le T}VM(\gamma)$ gives $(2\pi N(T)/T)(P_--P_+)$. The denominator is positive because $VM\ge0$ and the first 128 ordinates already have positive total weight. The probabilities use the correlated native offsets and the common height specified above. [Interval enumeration, coefficients and height bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302786694) [Explicit sharp-cutoff estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) [Height-calibrated native event](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-height-coded-bit)
+
+## How should the scale change for a wider height band? {#ou-four-exposure-wide-band}
+
+On $[H,KH]$ with $K>1$, require that every pair separated by at least $Hd$ be distinguishable, where $0<d\le K-1$. Divide the heights by $H$, and use $p=(\lambda/(2H))^2$ for the normalized squared scale. Put $p_0=K(K-d)$. On the unit circle traced by $W$, the half-angle differences for the top pair $(K-d,K)$ and the band endpoints $(1,K)$ are
+
+$$
+a(p)=\arctan\frac{d\sqrt p}{p+p_0},\qquad b(p)=\arctan\frac{(K-1)\sqrt p}{p+K}.
+$$
+
+If $a(p_0)+b(p_0)\le\pi/2$, the unique optimal scale is $p_{\rm opt}=p_0$. If the sum exceeds $\pi/2$, take the larger root $p_{\rm opt}>p_0$ of $(p+p_0)(p+K)=d(K-1)p$. In the latter case with $d=K-1$, the scale $p_0^2/p_{\rm opt}$ is also optimal. The maximum of the minimum box distance is $g(d)=\sin(2a(p_{\rm opt}))/\sqrt2$. The preparation scale is $\lambda=2H\sqrt{p_{\rm opt}}$. [Derivation for arbitrary height bands](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290391275)
+
+The absolute angular derivative decreases with height, so the half-angle difference $\beta$ of every qualifying pair lies in $[a,b]$. The balanced terms for the top pair and the band endpoints give the upper bound $\min\{\sin(2a),\sin(2b)\}/\sqrt2$. The bound comes from the top pair when $a+b\le\pi/2$ and from the band endpoints when the sum exceeds $\pi/2$. The angle $a$ peaks at $p_0$, and $b$ peaks at $K\le p_0$. Both decrease for $p>p_0$, and both are less than $\pi/4$ at $p=K^2$. If $a(p_0)+b(p_0)>\pi/2$, the upper bound first strictly increases and then strictly decreases, peaking where $a+b=\pi/2$. Otherwise, it strictly decreases from $p_0$ onward. For $p<p_0$, reflection to $q=p_0^2/p$ preserves $a$ and weakly decreases $b$. In fact, with $s=\sqrt p$, the denominator of $\tan b$ changes from $s+K/s$ to $p_0/s+Ks/p_0$, a difference of $(p_0-K)(1/s-s/p_0)$. For fixed $a$, the upper bound is nonincreasing in $b\ge a$. The difference between the denominators is positive for $d<K-1$. When reflection lands on the larger root, the original scale has $a+b>\pi/2$, which gives a strictly smaller upper bound. For $d=K-1$, reflection exchanges the two endpoint vectors $W$ and negates their first coordinates, so the box distances at the two scales agree.
+
+To attain the bound, take the specified $p=p_{\rm opt}\ge p_0$. Every qualifying pair $x<y$ satisfies $xy\le p$. Its mean endpoint angle $\mu$ lies in $[\pi/2,\pi-\beta]$. Thus $\|S\|_\infty\ge\sqrt2\cos\beta\ge1$ for $\beta\le\pi/4$, while $\|S\|_\infty\ge 2\cos\beta\sin\mu\ge\sin(2\beta)$ for $\beta>\pi/4$. Both estimates and the balanced term give at least $\sin(2a)$, since $\beta\in[a,b]$ and the chosen scale satisfies $a+b\le\pi/2$.
+
+For the difference vector, set $s=\sqrt p$, $X=x/s$, $Y=y/s$, $z=Y-X$, and $\ell=d/s$. At fixed $z\ge\ell$, extend the range of $X$ to $[0,K/s-z]$, throughout which $XY\le1$. The two coordinates of the difference are
+
+$$
+D_k=\frac{2z(X+Y)}{(1+X^2)(1+Y^2)},\qquad
+D_j=\frac{2z(1-XY)}{(1+X^2)(1+Y^2)}.
+$$
+
+The coordinate $D_j$ decreases with $X$. Write $D_k=f(X+z)-f(X)$ with $f(u)=(u^2-1)/(u^2+1)$. The derivative $f'$ increases to $1/\sqrt3$ and decreases thereafter. For intervals straddling that point, the derivative $f'(X+z)-f'(X)$ decreases with $X$. Hence the smallest value of $\max(D_k,D_j)$ can occur at an endpoint or where the two coordinates coincide. The right endpoint's $D_k$ strictly increases with $z$, so it is at least the top pair's first-coordinate difference.
+
+At $p=p_0$, the required lower bound is $\sin(2a)=4\ell/(4+\ell^2)$, with $\ell\le2$. The right endpoint's coordinate difference is at least the top pair's chord length $2\sin a$. At the left endpoint, $\max(D_k,D_j)\ge4z/(4+z^2)$ for $z\le1$, and $\max(D_k,D_j)\ge1$ for $z\ge1$. When the coordinates coincide, $X+Y=1-XY$ implies $XY\le3-2\sqrt2$ by $(X+Y)^2\ge4XY$. Consequently,
+
+$$
+\max(D_k,D_j)=\frac{\sqrt2\,z}{\sqrt{(1+XY)^2+z^2}}
+\ge\frac{\sqrt2\,\ell}{\sqrt{(4-2\sqrt2)^2+\ell^2}}
+>\frac{4\ell}{4+\ell^2}.
+$$
+
+Squaring the final strict inequality reduces it to $\ell^4+128\sqrt2-176>0$.
+
+At $p=p_{\rm opt}>p_0$, the identity $\tan a=1/\tan b>s/K$ gives $dK>p+p_0$, or $2d>K+p/K\ge2s$. Thus $z\ge\ell>1$, and the coordinate formulas give $D_k\ge D_j$. At the left endpoint $D_k=2z^2/(1+z^2)>1$. At the right endpoint $D_k$ is at least the top pair's first-coordinate difference. Since $K-d<s<K$, the top pair's endpoint angles straddle $\pi/2$. Their mean is at most $\pi/2+a$, so that coordinate difference is at least $2\sin a\cos a$. All three terms in the box-distance formula therefore attain the required lower bound.
+
+At $p_0$, the product $\tan a\tan b=d(K-1)/(2K(K-d+1))$ strictly increases with $d$. At $d=K-1$, it equals $(K-1)^2/(4K)$. The larger-root branch therefore occurs only for $K>K_*=(1+\sqrt2)^2$, with transition at $d_c=2K(K+1)/(3K-1)$. [Sharp bandwidth](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290280712)
+
+## When is the optimal error attained under closed error bounds? {#ou-four-exposure-wide-band-minimax}
+
+Set $g(0)=0$. The function $g(d)$ is continuous and strictly increasing. On the $p_0$ branch, $a=\arctan(d/(2\sqrt{K(K-d)}))$ increases with $d$. On the larger-root branch, $a$ increases with $d$ at fixed $p$, while $p_0(d)$ decreases with $d$. The larger root solving $a+b=\pi/2$ therefore increases with $d$. At that root, $b$ decreases and $a$ increases. When both branches occur, they meet at $d_c$, and $a\le\pi/4$ on both. Hence for $0<2\epsilon<g(K-1)$ there is a unique $d$ with $g(d)=2\epsilon$.
+
+At each fixed scale the clean report $uW(h)^{\mathsf T}$ is continuous in $h$ on the compact band and in $u$ on the unit circle. The minimum distance among all phase choices and all height pairs with gap at least $Hd$ is therefore attained. For any allowed report, the compatible heights form a compact set, obtained by projecting the closed subset of height and phase pairs whose clean reports lie within its error box.
+
+Every scale thus allows some pair separated by at least $Hd$ to share a report, by using the midpoint of nearest clean reports. The infimum of worst-case errors over scales and estimators is at least $Hd/2$. At the optimal scale for any $d'>d$, pairs that share a report are separated by less than $Hd'$. The midpoint of the smallest and largest heights compatible with a report gives error less than $Hd'/2$ on that report. Taking $d'$ down to $d$ gives the infimum $Hd/2$.
+
+When $a(p_0)+b(p_0)<\pi/2$, the scale $p_0$ attains the infimum. A gap larger than $Hd$ gives $\beta>a$ and $z>\ell$. The balanced term is strictly greater than $\sin(2a)$, and so is the bound for the sum vector. For the difference vector, both ends of the extended interval give strict bounds, and the bound where the coordinates coincide was already strict. Greater gaps therefore cannot share a report.
+
+For $K>K_*$ and $d_c\le d<K-1$, the infimum is unattained. The unique scale attaining $g(d)$ satisfies $a+b=\pi/2$. The band endpoints have box distance exactly $2\epsilon$ and can share the midpoint of two nearest clean reports. At any other scale, the minimum distance is strictly below $2\epsilon$. If a witnessing pair is separated by exactly $Hd$, moving one height slightly toward a band edge increases the gap and preserves ambiguity by continuity. Thus every scale has worst-case error strictly above $Hd/2$. When $\epsilon=0$, the readings identify height exactly. When $2\epsilon\ge g(K-1)$, the band center attains a worst-case error of half the bandwidth. For $K>K_*$, the saturation budget is $1/(2\sqrt2)$. [Inversion under closed error bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290449412)
+
+For direct inversion, set $\theta=\sqrt{(1-\sqrt{1-8\epsilon^2})/(1+\sqrt{1-8\epsilon^2})}$, which is $\tan a$. On the $p_0$ branch, put $t=\theta/\sqrt{1+\theta^2}$ to get $d=2Kt/(1+t)$. On the larger-root branch, use $\tan b=1/\theta$ to obtain
+
+$$
+s=\frac{(K-1)\theta+\sqrt{(K-1)^2\theta^2-4K}}{2},\qquad
+d=\frac{\theta(s^2+K^2)}{s+K\theta},
+$$
+
+where $s=\sqrt{p_{\rm opt}}$. This scale maximizes the separation guarantee for the specified gap. Under closed error bounds, the estimator can approach the infimum using a scale for a slightly larger target gap $Hd'$.
+
+## How many exposures are needed after a right-phase reset? {#ou-fiber-clock-exposure-resets}
+
+`ARGUED` At a fixed scale $s=\lambda/2$, the four single-gate settings read the four entries of $uW(h)^{\mathsf T}$ after sign correction. Here $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$ and $u$ is a unit phase vector. Label the settings in the two rows $A,B$ and $C,D$. The phase is constant within each segment and can be chosen independently across at most $r$ preparation resets. For actual zeros, assume classical RH. [Critical-line coordinates and native exposures](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+Suppose the candidates include a distinct reciprocal pair $xy=s^2$. Their first coordinates have opposite signs and their second coordinates agree. Call the positive column magnitudes $k,j$. If a segment reads both columns of a row and the two candidates give identical reports, their phase components in that row must both vanish. With at most three distinct settings, both phase vectors can lie on the axis of the row with a missing setting. That row is read in at most one column and the phase signs can match its reading. With logged resets, some segment must therefore read all four settings. The cyclic sequence $A,C,B,D$ achieves this in $3r+4$ exposures. Every shorter sequence can be split into segments of at most three exposures.
+
+With hidden resets, the two candidates may use different boundaries. Split the sequence at common resets and subdivide each resulting interval at the remaining resets. Equal reports tie the magnitudes in one row, unit length ties the other, and across every internal break one candidate retains its phase. The magnitudes therefore agree and are constant within each interval. If each row is read in both columns within some subdivision, both magnitudes would vanish. The cyclic sequence of length $4r+4$ always has such an interval. Every shorter sequence has a row with at most $2r$ column changes. The two candidates can cut all those changes with at most $r$ resets each and give identical reports. For nonreciprocal heights, any shared segment containing three distinct settings suffices. [Proof of the minimum fixed exposure counts](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291512464)
+
+For a known reciprocal pair, adaptive settings require exactly $2r+3$ exposures in the worst case, with either reset condition. Normalize the reports by their column magnitudes. After a nonzero reading, stay on the same row and change columns. After a zero reading, change rows. A common report sequence then requires at least one candidate reset after each column change from a nonzero reading. Between any two reset-free row changes, both candidates must reset at the same gap. With one fewer exposure, the candidates can use segments of at most two readings, setting each first reading to zero to allow a shared report. With a per-entry closed error budget satisfying $\epsilon/\min(k,j)<1/\sqrt{(4r+7)^2+9}$, a threshold in the same strategy still guarantees identification in $2r+3$ exposures. [Adaptive lower bound and closed error bounds](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291692674)
+
+With logged resets, the minimum clean box distance of the shortest fixed cyclic sequence is $\sqrt2\,kj$. For hidden resets, put $m=\min(k,j)$ and $M=\max(k,j)$. For $r\ge1$, the minimum clean box distance of the shortest fixed cyclic sequence satisfies
+
+$$
+\frac{m}{\sqrt{(2r+1)^2+2}+2r+1}
+\le D_r\le
+\min\left\{\sqrt2\,kj,\ 2M\sin\frac{\pi}{4(2r-1)}\right\}.
+$$
+
+The lower bound controls the change in squared phase magnitudes within an interval. The upper bound comes from alternating resets between the two candidates and rotating the phase magnitudes from one axis to the other over $2r-1$ segments. A closed per-entry error budget below $D_r/2$ guarantees identification. [Two-sided bounds on the box distance](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291587205)
+
+On a continuous height band $[H,KH]$, the choice $s\ge KH$ makes $W_j=2hs/(h^2+s^2)$ strictly increasing with height. Alternate the two rows of the second column. Logged resets leave an uninterrupted gap within $r+2$ exposures. Hidden resets leave a gap uninterrupted for both candidates within $2r+2$ exposures. Both counts are minimal. The two readings across the shared gap have minimum box distance equal to the difference in their radii $W_j$ divided by $\sqrt2$. After optimizing the scale, a closed error bound $\epsilon$ per reading gives the smallest worst-case height error
+
+$$
+\min\left\{\frac{2\sqrt2\,HK\epsilon}{1+2\sqrt2\,\epsilon},\ \frac{H(K-1)}2\right\}.
+$$
+
+[Exterior scale, minimum counts, and worst-case error](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)
