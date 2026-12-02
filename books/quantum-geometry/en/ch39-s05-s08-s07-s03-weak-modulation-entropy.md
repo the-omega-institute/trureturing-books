@@ -151,5 +151,174 @@ $$
 
 At least $c M^{\log 2/\log\Lambda}$ distinct half-lengths in the window meet the upper bound, with uniform constants. To locate them choose $K=\lfloor\log_\Lambda(M/C_*)\rfloor$ with a sufficiently large absolute $C_*$. The window of midpoint bonds begins beyond $D_K$. Every non-$A$ root is followed by $A$, and all root tiles have length $O(\Lambda^K)$, so after the initial fragment there is room for an entire $R^K(A)$ tile. Its $2^K$ addresses using only $4,8$ give distinct midpoints. Each selected chain contains the entire tile, since the two physical ends are at distance at least $M-1$ from its midpoint bond.
 
-If $K\eta\ge B_p$ for a sufficiently large constant, every estimate above is uniform already at that $K$. Indeed at levels $k\ge K/2$ one has $\eta k\ge H$, and $2p\eta K>\log\Lambda+1$ makes the low-frequency sum geometric. Taking $pB_p\ge\log\Lambda+1$ bounds the remaining cost by $C_p e^{-K}$. Thus the selected entropies are $O_\alpha(1/\eta)$. If $K\eta<B_p$, use the full-chain diagonal factorization and the frozen charge bound. They give $\|H^{-1}\|\le Cn\exp(C\eta\log^2(2n+2))$. The rational cross-rank estimate with $g=\|H^{-1}\|^{-1}$ therefore bounds the full entropy by $C_\alpha(1+\log n+\eta\log^2(2n+2))=O_\alpha(\log M)$ for every $n$ in the window. In this regime $\log M\le C_\alpha/\eta$, so this estimate also gives the claimed minimum of the two scales. The lower bound holds for every half-length by the disjoint rectangles. The leading coefficient on the $1/\eta$ scale remains open.
+If $K\eta\ge B_p$ for a sufficiently large constant, every estimate above is uniform already at that $K$. Indeed at levels $k\ge K/2$ one has $\eta k\ge H$, and $2p\eta K>\log\Lambda+1$ makes the low-frequency sum geometric. Taking $pB_p\ge\log\Lambda+1$ bounds the remaining cost by $C_p e^{-K}$. Thus the selected entropies are $O_\alpha(1/\eta)$. If $K\eta<B_p$, use the full-chain diagonal factorization and the frozen charge bound. They give $\|H^{-1}\|\le Cn\exp(C\eta\log^2(2n+2))$. The rational cross-rank estimate with $g=\|H^{-1}\|^{-1}$ therefore bounds the full entropy by $C_\alpha(1+\log n+\eta\log^2(2n+2))=O_\alpha(\log M)$ for every $n$ in the window. In this regime $\log M\le C_\alpha/\eta$, so this estimate also gives the claimed minimum of the two scales. The lower bound holds for every half-length by the disjoint rectangles. For von Neumann entropy the coefficient of $1/\eta$ is determined below.
+
+## The leading minimum of the midpoint entropy near the homogeneous chain
+
+Let $W$ be the fixed word beginning in $A$ of $\sigma(A)=AB,\ \sigma(B)=AC,\ \sigma(C)=A$. On sites $s,\ldots,s+2n-1$, use the open zero-diagonal Jacobi matrix with hoppings $(\rho^2,\rho,1)$ on the bonds of types $A,B,C$. Let $E_s(n)$ be the half-filled von Neumann entropy across bond $s+n-1$, in nats. Write $\eta=-\log\rho$ and $\Lambda=\beta^4$, where $\beta>1$ solves $\beta^3=\beta^2+\beta+1$. There is a finite, strictly positive constant $C_*$ such that, for each fixed $\delta>0$,
+$$
+ \lim_{\eta\downarrow0}\limsup_{M\to\infty}
+ \sup_{s\ge0}\left|\eta\min_{M\le n<(1+\delta)M}E_s(n)-C_*\right|=0 .
+$$
+The expression inside the limits also tends to zero along any sequence with $\eta\downarrow0$ and $\eta\log M\to\infty$. The same coefficient holds for $\eta\liminf_{n\to\infty}E_s(n)$, uniformly in $s$, and for $\eta\liminf_{n\to\infty}\inf_{s\ge0}E_s(n)$. All these conclusions survive subtraction of $(n\bmod 2)\log2$.
+
+### The finite matrices defining the coefficient
+
+Use the substitution
+$$
+ R(A)=ABACABABACABA,\qquad R(B)=ABACABACABA,\qquad R(C)=ABACABA.
+$$
+A state is a legal nine-letter word centered on a tile. An edge takes the center to one indexed child in its $R$-image and retains the nine-letter word around that child. The indices start at zero. Given a path $p$ of $L$ edges, expand the initial state by $R^L$, using its junctions as matrix sites. In this expanded word $J_L$ consists of the middle parent and its two immediate neighbors, and $J_0$ consists of the final selected span and its two immediate neighbors. Interpret intervals of spans as half-open site intervals from the left terminal seed up to, excluding, the right terminal seed.
+
+For $x\ge0$ put $v=e^{-4x}$ and use the positive matrix
+$$
+ P(v)=
+ \begin{pmatrix}
+ 2+3v+2v^2&1+2v+v^2&v+v^2\\
+ 2+2v+2v^2&1+v+v^2&v+v^2\\
+ 2+2v&1+v&v
+ \end{pmatrix}.
+$$
+Write $\mu(x)$ for its Perron root, $r(x)$ for its positive right eigenvector with $2r_C=1$, and $q(x)=v/\mu(x)$. At junction $i$ let $g_i$ be the sum of $r_X$ over its incident spans, with one term at the outer endpoints. Let $T$ have zero diagonal and the positive hopping on span $X$ between sites $i,i+1$ given by
+$$
+ T_{i,i+1}=\frac{e^{-3x}\mathbf1_{X\in\{A,B\}}+e^{-x}\mathbf1_{X=C}}{\sqrt{g_i g_{i+1}}}.
+$$
+Let $D_-$ and $D_+$ be diagonal with entry $\sqrt{m_i^\pm/g_i}$, where $m_i^\pm$ sums $r_X$ over the incident spans whose interiors belong to the left or right component of $J_L\setminus J_0$, respectively. With $h(u)=-u\log u-(1-u)\log(1-u)$ and $\phi(z)=h((1-\sqrt{1-z^2})/2)$, define
+$$
+ \Psi_L(x,p)=\sum_i\phi\!\left(s_i\!\left[
+ D_-\left(\frac2\pi\int_{q(x)^L}^{1}\operatorname{Re}(T-iy)^{-1}\,dy\right)D_+
+ \right]\right),\qquad f_L(x)=\min_p\Psi_L(x,p).
+$$
+Here $s_i$ are singular values, and the filter vanishes at a zero eigenvalue. There is a continuous function $f$ with
+$$
+ \sup_{0\le x\le B}|f_L(x)/L-f(x)|\le K_B/L,\qquad
+ f(0)=\frac{\log\Lambda}{6},\qquad
+ 0\le f(x)\le C(1+x)e^{-x}\quad(x\ge B_0).
+$$
+The constants $C,B_0$ are absolute and $K_B$ depends only on $B$. In particular $C_*=\int_0^\infty f(x)\,dx$.
+
+### Tile geometry and harmonic masses
+
+With $P_0=ABACABA$, the three image identities $\sigma^4(X)P_0=P_0R(X)$ give $W=D_jR^j(W)$, where $D_j=P_0R(P_0)\cdots R^{j-1}(P_0)$. The tile lengths are between absolute positive multiples of $\Lambda^j$ and $|D_j|=O(\Lambda^j)$. Indeed the total of the letter weights $(1,\beta-1,\beta^{-1})$ scales by $\beta$ under $\sigma$, and $R$ has the same letter counts as $\sigma^4$. The identity also gives compatible partitions beyond the relevant prefixes. Any factor of $W$ occurs in some $\sigma^h(A)$, hence in every $\sigma^{h+1}(X)$. This gives uniform recurrence.
+
+For reproducibility, the nine-letter states and the two-step connection can be checked by the following finite enumeration. Each indexed edge is counted separately.
+~~~
+image(w) = concatenate R(X) for the letters X in w
+fac(w) = the set of length-nine consecutive factors of w
+S = fac(image(R(A)))
+assert |S| = 19
+assert fac(image(R(X))) = S for X = A,B,C
+assert union(fac(image(w)) for w in S) = S
+for w in S:
+    d = length(image(w[0:4]))
+    G(w) = [image(w)[d+i-4:d+i+5] for 0 <= i < length(R(w[4]))]
+    assert set(G(w)) is contained in S
+assert sum(length(G(w)) for w in S) = 207
+assert union(set(G(u)) for u in G(w)) = S for every w in S
+~~~
+The nine-letter windows in any $R^j(X)$, $j\ge2$, belong to $S$ by induction. A window meets at most three images and the corresponding parent subword extends within $R^{j-1}(X)$ to a nine-letter window. Uniform recurrence ensures every legal word occurs in a sufficiently large $R^j(A)$, and these tiles occur in $W$. This identifies $S$ with the legal language. The equality for all $R^2(X)$ also places each prescribed collar wholly inside a tile two levels higher.
+
+When eliminating the interior of an odd span, its zero-energy lift from either endpoint occupies the parity of that seed. Along the span successive nonzero amplitudes multiply by the signed negative ratio of the even-index to the odd-index hopping. The effective hopping magnitude is the alternating product of hoppings. Applying this in each image gives the level-$j$ exponents
+$$
+ c_j=2j^2+4j,\quad b_j=c_j+2j+1,\quad a_j=b_j+1
+$$
+on $C,B,A$, respectively. In fact the next exponents are $4a_j-2b_j-c_j,\ 6a_j-3b_j-2c_j,\ 7a_j-4b_j-2c_j$ in that order.
+
+Let $A_j(X)=1+h_j(X)$ be the squared mass from one end of $R^j(X)$, with seed weight one and interior weight $h_j(X)$. The spans are palindromes so the masses agree at the two ends. Put $u_j(X)=A_j(X)-1/2$. The lift columns on the physical sites have disjoint supports, since inside any span adjacent columns occupy opposite parities. A junction of types $U,V$ has squared mass $u_j(U)+u_j(V)$, and a one-sided endpoint has mass $1/2+u_j(U)$.
+
+In a parent image the first $A$ contributes $u_j(A)$ to the shifted one-sided mass. Each following pair $YA$, $Y=B,C$, contributes $u_j(Y)+u_j(A)$ times the squared amplitude at their common seed. In this order the squared amplitudes start from one and successively multiply by $\rho^2$ on a $B$ pair and by $\rho^{4j+4}$ on a $C$ pair. The shift by $1/2$ exactly accounts for the shared seeds. The lists of pairs are given by $BCBBCB,\ BCBCB,\ BCB$ in the three images. This is an exact positive matrix recurrence with $u_0=(1/2,1/2,1/2)$, and its matrix is $P(e^{-4\eta j})+O_B(\eta)$ for $\eta j\le B$. The common first three pairs give the entire $C$ row and the first occurrences of all three masses. The later weights are no larger than those first weights. Consequently $u_j(C)=\min_X u_j(X)$, and $m_j=2u_j(C)$ is comparable to every squared junction and endpoint mass by absolute constants. Also
+$$
+ (1+2\rho^2)m_j\le m_{j+1}\le C m_j .
+$$
+The lower bound uses the first $A$ and the first $BA$ pair.
+
+On each compact $x$-interval the recurrence matrices have entries bounded above and below by positive constants. For a positive matrix with entries in $[c,C]$, the derivative of $y\mapsto\log(Pe^y)$ has rows of probability weights, each dominating $(c/C)e^{y_i}/\sum_\ell e^{y_\ell}$. Integration along a line therefore contracts the oscillation of log ratios by at least the factor $1-c/C$. This gives uniform contraction on rays. The normalized Perron vector is smooth on the compact interval by simplicity of its eigenvalue. Comparing each iterate with the moving Perron ray gives $u_j/m_j=r(\eta j)+O_B(\eta+\theta_B^j)$, with $\theta_B<1$. This also holds at $\eta=0$ with $r(0)$. Define
+$$
+ t_j=\rho^{c_j-j}/m_j .
+$$
+Then $t_0=1$ and $2\le t_j/t_{j+1}\le R_B$ for small $\eta$ on $\eta j\le B$. The lower bound holds at all scales. The ratio $t_{j+1}/t_j$ tends uniformly to $q(\eta j)$ as $\eta\to0,\ j\to\infty$ on compact intervals, since the exponent difference is $4j+5$. In units of $t_j$, the normalized hoppings have exponents $j,3j+1,3j+2$ for $C,B,A$ and the corresponding normalized mass denominators. These give the entries of $T$ in the limit. A diagonal sign gauge on the coarse path makes the hoppings positive and commutes with diagonal compression weights.
+
+### Resolvent comparison and localization
+
+Write $\mathcal H(X)=\sum_i\phi(s_i(X))$ for a contraction $X$. For the full cross block $Z=Q\,\operatorname{sgn}(H)(1-Q)$, where $Q$ projects onto the first $n$ sites, $E_s(n)=\mathcal H(Z)$. Indeed the occupied projection is $(1-\operatorname{sgn}H)/2$ and its left compression $C_Q$ satisfies $C_Q(1-C_Q)=ZZ^*/4$. The even open chain is invertible by the nonzero alternating matching. For $z=\operatorname{sech}u$ one has $\phi'(z)=u/\sinh u\in[0,1]$, with endpoint limits. The singular-value variation inequality of Mirsky gives
+$$
+ |\mathcal H(X)-\mathcal H(Y)|\le\|X-Y\|_1.
+$$
+Compressing both sides of $Z$ decreases each singular value. For an interval of positive frequencies the filter is $(2/\pi)\int\operatorname{Re}(H-it)^{-1}\,dt$. Each filter is a contraction by spectral calculus, and their full integral is $\operatorname{sgn}H$. The eigenvalue multiplier on $[l,h]$ is $(2/\pi)(\arctan(\lambda/l)-\arctan(\lambda/h))$.
+
+Eliminate complete level-$j$ span interiors in a regular segment and retain its terminal seeds and every physical exterior site. Write $D$ for the removed block, $E$ for its coupling to retained sites and $A_0$ for the retained block. At each step $i<j$ the pivot $B_i$ is a direct sum of even paths. Its even–odd bidiagonal inverse has at most six diagonals of entries bounded in magnitude by $\rho^{-b_i}$, since the ratios of shift hoppings to diagonal hoppings are at most one. Thus $\|B_i^{-1}\|\le6\rho^{-b_i}$. The zero-energy inverse identity at each step expresses $D^{-1}$ as $\sum_{i<j}W_i B_i^{-1}W_i^*$, with $W_i$ the lift restricted to the pivot columns and removed rows. Restricting to those rows leaves the same earlier pivots, since each Schur complement uses only the eliminated pivot. By disjointness and the mass bound $\|W_i\|^2\le C m_i$, so
+$$
+ \|D^{-1}\|\le C m_j\rho^{-b_{j-1}},\qquad
+ t_j\|D^{-1}\|\le C\rho^{j+3}.
+$$
+The first bound sums a geometric series using mass growth and monotonicity of $b_i$. Level zero has no removed block.
+
+Put $G=I+E^*D^{-2}E,\ V=\binom{-D^{-1}E}{I}G^{-1/2}$, and $T_j=G^{-1/2}(A_0-E^*D^{-1}E)G^{-1/2}$. For $z=it$, exact inversion gives a direct removed resolvent plus $V_zM(z)^{-1}V_{\bar z}^*$, where $V_z$ is obtained from $V$ by replacing $D^{-1}$ in the upper component with $(D-z)^{-1}$. With $F=D^{-1}EG^{-1/2}$ one has $\|F\|\le1$ and $M(z)=T_j-z-z^2F^*(D-z)^{-1}F$. These formulas follow by expanding $(D-z)^{-1}$ through its linear term. Thus $\|V_z-V\|\le t\|D^{-1}\|$. When $t\|D^{-1}\|\le1/2$, inversion around $T_j-z$ bounds $\|M(z)^{-1}\|\le2/t$ and the difference of the two coarse inverses by $2\|D^{-1}\|$. Including the direct removed resolvent gives
+$$
+ \|(H-it)^{-1}-V(T_j-it)^{-1}V^*\|\le C\|D^{-1}\|.
+ \tag{1}
+$$
+
+The physical complex cross resolvent has rank at most one by block inversion across its single cut bond. For a lifted coarse resolvent, first clip each lift column to the side of its seed. The coarse matrix is a path and its clipped cross resolvent also has rank at most one. Restoring the clipped pieces adds at most four to the rank, because at most two columns straddle the physical cut. Side compression preserves these bounds and taking real parts at most doubles them. The bounds also apply if coarse edges have been removed. Thus differences of such cross resolvents have trace norm bounded by an absolute multiple of their operator norm. In particular a band $[t_{k+1},t_k]$ costs $O_B(1)$ in trace norm on compact scaling intervals.
+
+At each level $i$ write $J_i$ for the crossed tile and its immediate neighbor on each side, using the half-open site convention above. The intervals are nested, since the two neighbors of a child can lie only in its parent or the parent's immediate neighbors. Each outer endpoint is at distance comparable to $\Lambda^i$ from the cut. Consider a block of scales $[a,b)$ and its nine level-$b$ tiles centered at the crossed tile. There are three spare tiles on each side of $J_b$. Compare the physical path with this isolated nine-tile interval, including both terminal sites for the isolated Hamiltonian. In both paths eliminate level-$j$ interiors in the same nine tiles. For the band at $k\in[a,b)$ put $d=\min(k-a,b-k)$ and, for large $d$, take $j=k-h$ with $h=\lfloor\kappa_B d\rfloor$, $0<\kappa_B<1/2$ and $R_B^{\kappa_B}\le\sqrt\Lambda$. Then $t\|D^{-1}\|\le C2^{-h}$ on the band, so (1) costs $O(2^{-h})$ after multiplication by $t$.
+
+Only a bounded number of level-$a$ columns meet $J_a$. A level-$j$ column expands in level-$a$ columns with raw ancestry coefficients of magnitude at most one, because each step has disjoint supports and uses only the ratios of the zero-energy lift. The normalized squared contribution of each such column is at most $C m_a/m_j$. Consequently $\|\mathbf1_{J_a}V\|\le C2^{-(k-a-h)/2}$, which bounds the scaled resolvent error for deleting $J_a$ from either side of the cross block.
+
+For the outer deletion, all level-$j$ coarse edges in the regular buffer have magnitudes at most $C t_j$. Across a stretch of those edges choose a positive diagonal weight with logarithmic slope $c\,t/t_j$, flat elsewhere. Conjugation changes the Jacobi matrix by at most $t/2$ in norm by row and column sums for sufficiently small $c$. The conjugated resolvent has norm at most $2/t$. Between the cut and the outside of $J_b$ there are at least $c'\Lambda^{b-j}$ regular edges available, allowing one span at each end for the lift supports. Choose the direction of the weight separately on each side. This gives a scaled operator error $C\exp[-c'(t/t_j)\Lambda^{b-j}]$ for the outer deletion.
+
+To compare with the isolated interval, remove two coarse edges at the same interior level-$j$ positions in the spare tiles in both paths. Both endpoints of each removed edge have their complete incident spans within the common regular region. The couplings removed have size at most $Ct_j$. The central paths and the lifts on $J_b$ agree exactly after removal. The weighted estimate between $J_b$ and the removed edges and the resolvent identity bound the scaled error on $J_b$ by
+$$
+ C(t_j/t)\exp[-c'(t/t_j)\Lambda^{b-j}].
+$$
+A weight can be flat throughout the physical exterior. Its bonds and the normalization at the auxiliary terminal seeds need no smallness estimate. Since $t/t_j\ge R_B^{-h-1}$, the exponential absorbs the prefactor and both outer errors are $O_B(e^{-c_Bd})$. Along with (1) and the inner deletion, the uniform cross ranks and integration in $dt/t$ give $O_B(e^{-c_Bd})$ trace-norm error for the band. At bounded $d$ use the $O_B(1)$ band bound. Summing over the distance from a block boundary costs $O_B(1)$ per block. This compares the physical band sum to the isolated band sum projected on the two sides of $J_b\setminus J_a$.
+
+### Freezing a block and taking its minimum
+
+In the isolated interval eliminate at level $a$. The first fixed number $h_0$ of bands cost $O_B(1)$ for both resolvents, by the cross-rank bound. Choose $h_0$ so $t_{a+h_0}\|D^{-1}\|\le1/2$. Over the remaining bands (1) integrates to at most $Ct_{a+h_0}\|D^{-1}\|$, also $O(1)$. The endpoints of the shells are level-$a$ seeds. Each projected lift Gram matrix is diagonal. Its numerator is the seed weight if included plus the sum of $h_a(X)$ over all incident span interiors included in the shell side. The denominator is the full squared column mass. Factoring the two projected lifts as partial isometries times the Gram square roots preserves the nonzero singular values of the compressed filter.
+
+For fixed $L=b-a$, divide the masses by $m_a$ and the coarse matrix and frequencies by $t_a$. The single seed weight tends to zero, the mass ratios tend to $r(\eta a)$, the coarse hoppings converge to the specified $T$, and $t_b/t_a$ converges to $q(\eta a)^L$. The filter is continuous in the finite Hermitian matrix and endpoints for positive lower endpoint, including at zero eigenvalues. There are finitely many indexed paths for fixed $L$, which gives uniform convergence for $\eta b\le B,\ a\to\infty,\ \eta\to0$. The same argument works at $\eta=0$. The score on the entire shell thus differs from $\Psi_L(\eta a,p)$ by $O_B(1)+o_{B,L}(1)$. The constant in the first term is independent of $L$. For several blocks, their projected filters act on disjoint row and column shells, so their scores add exactly. The trace error in the physical cross block is the sum of the per-block errors. This argument uses the singular spectrum of each entire projected band sum.
+
+In particular, split a frozen path of length $m+n$ into paths $p_1,p_2$ of lengths $m,n$ in descending order. Realize the finite path in a physical tile, using an enclosing $A$ tile two levels above the top collar. Such tiles occur arbitrarily far along $W$, so the collar fits around an actual midpoint. Let the bottom level grow with $\eta a\to x$ and compare a single block with the two disjoint shells for the same physical interval of frequencies. The previous bounds imply
+$$
+ |\Psi_{m+n}(x,p)-\Psi_m(x,p_1)-\Psi_n(x,p_2)|\le C_B\qquad(0\le x\le B).
+ \tag{2}
+$$
+The trace bound also gives $0\le\Psi_L\le C_B L$. The lower inequality in (2) passes to the minima. For the upper inequality, connect a minimizing $m$-path by two edges to the state two steps into a minimizing $n$-path and then use its remaining edges. By (2) the replacement of its first two edges costs $O_B(1)$. When $n\le2$ an arbitrary extension of that length costs $O_B(1)$. Hence $|f_{m+n}-f_m-f_n|\le K_B$. Subadditivity of $f_L+K_B$ and superadditivity of $f_L-K_B$ give the same limiting slope, and bound its distance to $f_L/L$ by $K_B/L$. Finite minima are continuous, so convergence is uniform on compacts to a continuous nonnegative $f$.
+
+### Actual length windows and the frequency endpoints
+
+Fix $B$ and $N=\lfloor B/\eta\rfloor$. Denote by $K_s(M,\eta,B)$ the minimum score of the physical cross filter on $[t_N,1]$ in the stated window. For $M\gg\Lambda^{N+2}$, all midpoints have nine complete level-$N$ tiles within their actual chains, uniformly in $s$. Omit the first $\lfloor\eta^{-1/2}\rfloor$ bands and the incomplete bottom block at cost $O_B(\eta^{-1/2}+L)$. In the lower estimate partition the remaining bands into $L$-blocks and use their independent minima $f_L(\eta a)$. In the upper estimate pack $L$-blocks from the top with two bridge levels between them, each bridge costing $O_B(1)$. Choose each minimizing path at its own $\eta a$ and connect the choices by the exact two-step rule.
+
+For physical realization, choose $K=\lfloor\log_\Lambda(c_\delta M)\rfloor$ with fixed $c_\delta>0$ sufficiently small. The midpoint bond window starts beyond $D_K$ and contains a complete $R^K(A)$ tile. Indeed all root tiles have length $O(\Lambda^K)$, and every non-$A$ root is followed by $A$ because $W=\sigma(W)$. The window contains the initial fragment and the next two complete tiles. Every midpoint in the selected tile yields a physical chain containing it, by the distance of both physical ends from the cut. Its half-length is $O_\delta(\Lambda^K)$. Take $K\ge N+3$, descend by child 4 of $A$ down to level $N+2$, and join the prescribed collar at level $N$ by two indexed steps. Child 4 is $A$, and at level $N+2$ its nine-tile collar fits within its parent. The construction works at every start. The block sums multiplied by $\eta$ have meshes $\eta L,\eta(L+2)$ and limit to $\int_0^B f_L(x)\,dx/L$ and $\int_0^B f_L(x)\,dx/(L+2)$, respectively. All block and bridge errors after rescaling are $O_B(1/L)+o_{B,L}(1)$. Letting $L\to\infty$ proves convergence of $\eta K_s(M,\eta,B)$ to $\int_0^B f$ uniformly in $s$, both with the long-chain limit first and under $\eta\log M\to\infty$. This realizes the independent block minima in a single physical address while accounting for the lengths spent on the connecting steps.
+
+Above $1$ the cross trace integral is $O(1)$, since the real cross rank is at most two and $\|\operatorname{Re}(H-it)^{-1}\|\le2/t^2$. For a lower bound on the full entropy, compress both sides to $J_N$. All block shells are preserved. For sufficiently large absolute $B$, (1) at level $N$ applies through $t_N$ and the low-frequency cross error integrates to $O(e^{-B})$. Only a bounded number of normalized lift columns meet $J_N$, so the compressed coarse low-frequency filter is a contraction of bounded rank and costs $O(1)$. The same block lower estimate therefore applies to the rescaled full entropy.
+
+For the upper bound use the address constructed above. On each band $k$ with $N+3\le k<K$, both the step into the crossed level-$k$ span and the step into its child are choices of child 4. In the coarse path the cut crosses the $A$ attachment immediately after the $C$ bond at index 3. The normalized $C$ dimer has hopping $f_d\asymp\rho^{c_k}/m_k$ and two attachments of norm at most $d_d=C\rho^{a_k}/m_k$. Deleting both attachments changes the resolvent, after multiplication by $t$, by at most $d_d^2/(f_dt)+2d_d/f_d+(d_d/f_d)^2$. Indeed the dimer inverse has norm at most $1/f_d$. Schur inversion in the complement creates a term of norm at most $d_d^2/f_d$. Both the detached complement resolvent and the compression of the full resolvent have norm at most $1/t$. The resolvent identity between those two complement blocks gives the first term. The mixed blocks and the dimer correction give the other terms. For $t\ge t_{k+1}$ the first term is at most $C\rho^{k-1}$, by the exponent identity $2a_k-c_k-(c_{k+1}-(k+1))=k-1$. The remaining terms and the level-$k$ Schur error satisfy the same bound.
+
+The two straddling lift columns have first contributing finer junctions $0,2$ and $13,11$ from the respective ends of $R(A)$. Their finer lifts reach at most junction 3 from the left and at least junction 10 from the right. The other raw coefficients have magnitude at most $\rho^{2k+1}$ by the first $B,C$ ratios and their squared mass after normalization is $O(\rho^{4k+2}m_{k-1}/m_k)$. Clipping the columns to their own sides has operator cost $O(\rho^{2k+1})$ on the lifts, and the clipped detached resolvent has zero cross block. Thus the physical scaled cross norm is at most $C\rho^{k-1}$. The band log ratio is $O(1+\eta k)$ by the mass ratio and exponent difference. The rank estimate and summation show that, after multiplication by $\eta$, the entire detached tail costs at most $C(1+B)e^{-B}$. The at most three intervening bands cost $O_B(1)$ before rescaling.
+
+To control the frequencies below $t_K$ on the full chain, put $g_k=c\rho^{b_{k-1}}/m_k$ with a sufficiently small absolute $c>0$ and $k\ge1$. There are at most $C(1+n/\Lambda^k)$ eigenvalues with $|\lambda|\le g_k$. To see this, place the physical bond word beyond $D_k$ by uniform recurrence and extend it to whole tiles. Deleting at most two bonds separates the original chain. Zeroing all seed rows and columns in the extended path is a perturbation of rank at most twice the seed count and leaves a direct sum of the even interiors and isolated zero seeds. The inverse estimate gives a gap larger than $g_k$ on those interiors. Rank interlacing at the two ends of the interval proves the count. The scalar low-frequency filter is bounded by $\min(1,Ct_K/|\lambda|)$. The energies below $g_K$ cost $O_\delta(1)$ since $n=O_\delta(\Lambda^K)$. With $h=\lceil K/2\rceil$, on $g_{k+1}<|\lambda|\le g_k$ for $h\le k<K$ the total cost is at most
+$$
+ C_\delta(1+\Lambda^{K-k})e^{-\eta[K+3+2K(K-1-k)]}.
+$$
+This uses $m_{k+1}\le m_K$ and $c_K-K-b_k\ge K+3+2K(K-1-k)$. Above $g_h$ the total cost is at most $C_\delta e^{K\log\Lambda-\eta K^2}$. The resulting bound is $O_\delta(1)$ once $\eta K$ is larger than a fixed absolute constant, by the geometric series. Compression decreases the trace norm. These estimates prove, in both limits, lower and upper bounds on the rescaled full minimum of $\int_0^B f(x)\,dx$ and $\int_0^B f(x)\,dx+C(1+B)e^{-B}$.
+
+### The two ends of the coefficient integral
+
+For fixed $x\ge B_0$, freeze a length-$L$ path consisting of child-4 steps, with one more such step below it for the clipping estimate. Realize it physically at bottom levels with $\eta a\to x$. The detached-band estimate bounds its physical score by $CL(1+x)e^{-x}+o_L(1)$. The freeze comparison costs $O_B(1)+o_{B,L}(1)$ for a compact interval containing $x$. Dividing by $L$ and letting $L\to\infty$ proves the claimed tail bound with absolute $C$.
+
+At $\rho=1$ the same block comparison gives $f(0)$ as the minimum clean core score per level as $N\to\infty$. More explicitly, take length windows with $M$ a sufficiently large fixed multiple of $\Lambda^{N+2}$. For each fixed $L$ discard a fixed number of initial levels, after which the fixed-$L$ freeze error is arbitrarily small. Partition and join blocks as above, using the constant weight $f_L(0)$. The two normalized bounds differ from $f_L(0)/L$ by $O(1/L)$ as $N\to\infty$. The clean chain gap is of order $1/n$ and $t_N=1/|R^N(C)|\asymp 1/n$ in these windows. Below $t_N$ the scaled frequency range, the gap and the cross-rank bound give $O(1)$ trace norm. The upper-frequency error is also $O(1)$.
+
+For completeness, the clean full midpoint score is $(1/6)\log n+o(\log n)$. The sine eigenvectors $\sqrt{2/(2n+1)}\sin(\pi ki/(2n+1))$ give the sign cross entries as $2\sin(\pi(i-j)/2)/(\pi(i-j))$ plus $O(1/n)$ uniformly on the cut. Summing the cosine progression gives a direct term with denominator $(2n+1)\sin(\pi(i-j)/(2(2n+1)))$ and a reflected term with $i+j$ in place of $i-j$. The reflected denominator is bounded below by a constant times $n$, and $\csc z-1/z$ is bounded there for the direct correction. After parity and sign changes the bulk entries give two blocks of the form $1/[\pi(p+q+\nu)]$, $\nu=1/2,3/2$, with row and column lengths $n/2+O(1)$. A bounded number of end rows or columns costs $O(1)$ in Hilbert–Schmidt norm. Embedding each block on unit cells of $[1,\lfloor n/2\rfloor+1]$ replaces it by the kernel $1/[\pi(x+y)]$ at $O(1)$ Hilbert–Schmidt cost, since the entrywise discrepancy on cell $(p,q)$ is $O((1+p+q)^{-2})$. The change $x=e^u$ sends this integral operator to convolution by $k(u)=1/(2\pi\cosh(u/2))$ restricted to an interval of length $\log n+O(1)$. Its norm is at most one and its Hilbert–Schmidt norm is $O(\sqrt{\log n})$. For each $a\ge1$ integral the cyclic integral for its $2a$-th power, divided by interval length, tends to $k^{*2a}(0)$. Fix the relative positions and apply dominated convergence to the common translation length, using $k\in L^1\cap L^\infty$. The Fourier transform is $\operatorname{sech}(\pi t)$ by the beta integral. The Hilbert–Schmidt comparisons change the cross moments $\operatorname{Tr}(Z^*Z)^a$ by $O_a(\sqrt{\log n})$, using the trace bound for $X^*X-Y^*Y$ and telescoping. Also $\|Z\|_1=O(\log n)$ directly from the gap, the cross-rank bound and integration in $dt/t$ between the gap and $1$. Since $\phi(z)=o(z)$ at zero, for every $\epsilon>0$ there is a polynomial $P$ with $P(0)=0$ and $|\phi(z)-P(z^2)|\le\epsilon z$. One obtains it by truncating $\phi(\sqrt y)/y$ at large height, approximating the truncated continuous ratio uniformly and multiplying by $y$. The moments and the trace bound then give the clean limit
+$$
+ \frac1\pi\int_{\mathbb R}\phi(\operatorname{sech}(\pi t))\,dt
+ =\frac1{\pi^2}\int_0^\infty h((1+e^u)^{-1})\,du
+ =\frac16 .
+$$
+In the last integral the terms $\log(1+e^{-u})$ and $u/(1+e^u)$ each integrate to $\pi^2/12$. As $\log n=N\log\Lambda+O(1)$ in the chosen windows, the block bounds give $f(0)=\log\Lambda/6$.
+
+Continuity at zero gives $C_*>0$, and the tail bound gives finiteness and a truncation error $O((1+B)e^{-B})$. Sending $B\to\infty$ in the two physical bounds proves the window assertions. The lower estimate applies at every sufficiently large length, uniformly in the start. The upper estimate supplies arbitrarily large witnessing lengths for each start with the same constants. These facts give both liminf statements. The parity adjustment changes every entropy by at most $\log 2$.
+
+An elementary expression or a numerical enclosure for $C_*$, the minimizing addresses at $x>0$, and the crossover with bounded $\eta\log M$ remain open here.
 :::
