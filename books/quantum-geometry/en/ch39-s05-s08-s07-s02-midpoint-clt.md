@@ -201,18 +201,20 @@ In the half-length coordinate the limiting root tiles start at $\kappa(d+\sum_{i
 
 The normalized start matters. Take $\xi=\kappa(5+4\beta+7\beta^2)/4$ and $s_j=\lfloor\xi\Lambda^j\rfloor$. With $\tau=\xi/\kappa$, the phase endpoints now have bond coordinates $y+\tau$ and $2y+\tau$. Their root indices are $34$ of type $C$ and $59$ of type $A$. The two prefix counts of $(A,B,C)$ are $(19,10,5)$ and $(32,18,9)$. Subtracting the root origins gives local coordinates $w_C/2$ and $z=(1-2\beta+\beta^2)/2$. In the first tile child $3$ fixes $w_C/2$ and cuts a dimer with reward $b_0$. In the second, children $4,8$ alternate between $z$ and $1-z$, each with reward zero. These identities follow from the child coordinate formula, and all three positions are more than $2/100$ from the tile ends. Repeating the two-strip argument with $r$ even gives the cusp coefficient $(-b_0-\mu)/(u_*\log\Lambda)$ for this moving start. It has the opposite sign to the fixed-start coefficient, even on a common depth subsequence.
 
-**How rough is a typical phase?** Fix $\rho$ and a finite normalized start $\xi$. Let $H$ be any physical limit profile above, and put $h_m=\Lambda^{-m}$. For Lebesgue-almost every $u\in(20,30)$ the positive and negative difference quotients both exceed every fixed multiple of $\sqrt m$ in magnitude along subsequences.
+**How rough is a typical phase?** Fix $\rho$ and a finite normalized start $\xi$, and let $H$ be any physical limit profile above. Put $h_m=\Lambda^{-m}$. For a given increment $h$ write $m=\lfloor\log_\Lambda(1/|h|)\rfloor$ and $D_hH(u)=[H(u+h)-H(u)]/h$. For Lebesgue-almost every $u\in(20,30)$ and each sign $q=\pm1$,
 
 $$
- \limsup_{m\to\infty}\frac{H(u+h_m)-H(u)}{h_m\sqrt m}=+\infty,\qquad
- \liminf_{m\to\infty}\frac{H(u+h_m)-H(u)}{h_m\sqrt m}=-\infty .
+ \frac{\sigma}{u}\ \le\ \limsup_{h\to0}
+ \frac{q\,D_hH(u)}{\sqrt{2m\log\log m}}\ \le\ \frac{3\sigma}{u}.
 $$
 
-At almost every phase the coefficient on the larger $|h|\log(1/|h|)$ scale is zero. For every fixed $\varepsilon>0$ the phases with $\limsup_{h\to0}|H(u+h)-H(u)|/(|h|\log(1/|h|))\ge\varepsilon$ have Hausdorff dimension strictly below one. These conclusions hold simultaneously for all limit profiles at the given $\xi$, since their differences are Lipschitz.
+Thus at a typical phase the slopes oscillate in both directions on the indicated iterated-logarithm scale. At almost every phase the coefficient on the larger $|h|\log(1/|h|)$ scale is zero. For every fixed $\varepsilon>0$ the phases with $\limsup_{h\to0}|H(u+h)-H(u)|/(|h|\log(1/|h|))\ge\varepsilon$ have Hausdorff dimension strictly below one. These conclusions hold simultaneously for all limit profiles at the given $\xi$, since their differences are Lipschitz.
 
 Let $T_m(x)=P_C-m\mu$ on each depth-$m$ cylinder $C$ of the limiting tape. Its length is $\kappa w_X\Lambda^{-m}$ for its last type $X$. The preceding estimate for the primitive $G$ gives mean slope $T_m+O_\rho(1)$ on every complete cylinder. Linear interpolation of $G$ at the depth-$m$ endpoints therefore has uniform error $O_\rho(\Lambda^{-m})$ on compact interior intervals. Indeed a child adds one bounded centered reward to $T_m$, so its interpolation slope differs from its parent's by $O_\rho(1)$. Consecutive interpolants coincide at the parent endpoints, differ by $O_\rho(\Lambda^{-m})$ inside, and converge to $G$ by continuity. Summing this geometric bound proves the error estimate. Consequently an increment of $G$ across any strip of length $O(h_m)$ equals the integral of $T_m$ there up to $O_\rho(h_m)$.
 
-Sample $x$ uniformly in any fixed interior interval. Then $T_m(x)/(\sigma\sqrt m)$ tends in law to a standard normal. On a complete cylinder of fixed depth the remaining digits have exactly the indexed transition law by the child lengths. Formula (7) with terminal observable one gives (8) for this law with the same $\psi$, hence the normal limit and $\sigma>0$. Approximate the interval by its complete cylinders of a fixed depth and then let that depth increase. The two omitted fragments have vanishing relative measure. On the bounded tape the same exponential moment estimate gives constants $C,c,a_0>0$ with
+Under uniform phase in a complete cylinder the digit transitions have exactly the indexed law, by the child lengths. For almost every $x$, the sequence $T_m(x)/\sqrt{2m\log\log m}$ has upper and lower limits $\sigma$ and $-\sigma$. Indeed after the first reset the pairs $(T,R_T)$ of (6) are independent and identically distributed. The centered cycle rewards $Y=R_T-\mu T$ have mean zero and variance $\sigma^2\mathbb E T>0$. The Hartman–Wintner law of the iterated logarithm applies to their partial sums. The time of the $j$th return is asymptotic to $j\mathbb E T$ by the strong law. The exponential tail and Borel–Cantelli give $T_j=O_\rho(\log j)$ almost surely for the $j$th cycle length, so the unfinished cycle changes the centered sum by only $O_\rho(\log m)$. The initial wait is finite almost surely. This proves the stated limits at all depths. [Hartman and Wintner, *On the Law of the Iterated Logarithm*](https://doi.org/10.2307/2371287)
+
+On the bounded tape the indexed exponential moment in (7) with terminal observable one gives constants $C,c,a_0>0$ with
 
 $$
  |\{x:|T_m(x)|\ge a m\}|\le C\exp(-ca^2m),\qquad 0<a\le a_0 .
@@ -220,14 +222,13 @@ $$
 
 Indeed $\psi(t)-\mu t=O_\rho(t^2)$ near zero. Use opposite real tilts of magnitude proportional to $a$ on each of the finitely many initial cylinders.
 
-For the forward strip at $u$ and the doubled strip at $2u$, take $k=\lceil3\log_\Lambda m\rceil$. The phases within $2h_m$ of a depth-$(m-k)$ endpoint at either location have measure $O(\Lambda^{-k})$. These measures are summable. Outside those sets each strip stays in a single such cylinder, so $T_m$ varies by $O_\rho(k)$ along it. The boundedness of $G$ and the formula for $H$ give
+Put $k=\lceil3\log_\Lambda m\rceil$. The phases for which $u$ or $2u$ lies within $2h_m$ of a depth-$(m-k)$ endpoint have measure $O(\Lambda^{-k})$. These measures are summable. Outside those sets, for every $h_m/\Lambda<|h|\le h_m$ both endpoint strips stay within their respective depth-$(m-k)$ cylinders. Along each strip $T_m$ therefore varies by $O_\rho(k)$. Interpolation, boundedness of $G$ and the formula for $H$ give
 
 $$
- u\,\frac{H(u+h_m)-H(u)}{h_m}
- =2T_m(2u)-T_m(u)+O_\rho(\log m)
+ u\,D_hH(u)=2T_m(2u)-T_m(u)+O_\rho(\log m)
 $$
 
-for almost every $u$ and all sufficiently large $m$. Now sample $u$ uniformly on any fixed interval inside $(20,30)$. Both $X_m=T_m(u)/(\sigma\sqrt m)$ and $Y_m=T_m(2u)/(\sigma\sqrt m)$ have standard normal marginal limits. For $A>0$, the event $Y_m>2A$, $X_m<3A$ implies $2Y_m-X_m>A$. Its limiting lower probability is at least $\Phi(3A)-\Phi(2A)>0$, by subtraction of the two marginal tails. Reversing signs gives the same lower bound for the negative excursion. The limsup sets for these excursions thus occupy at least this fixed fraction of every interior interval. By the Lebesgue density theorem each has full measure. Intersect over positive integer $A$ and use $20<u<30$ to obtain the two divergent limits.
+for almost every $u$ and all sufficiently large $m$, uniformly within each scale. At almost every $u$ the preceding iterated-logarithm limits hold at both $u$ and $2u$. Divide by $\sqrt{2m\log\log m}$. The three terms counted with multiplicity are each bounded in absolute value by $\sigma+o(1)$. On a subsequence where the normalized score at $2u$ tends to $q\sigma$, the signed difference has upper limit at least $2\sigma-\sigma=\sigma$. Taking $h=h_m$ realizes these subsequences. The exact constants depend on the joint endpoint fluctuations and remain open.
 
 For arbitrary $h$ choose $m$ with $\Lambda^{-m-1}<|h|\le\Lambda^{-m}$. Unless an endpoint strip meets a depth-$m$ cylinder with $|T_m|\ge am$, interpolation bounds the absolute profile increment by $3am|h|/u+O_\rho(|h|)$. Choose $a>0$ small enough that $a\le a_0$ and $3a/(20\log\Lambda)<\varepsilon$. The exponential bound and the minimum cylinder length give at most $C\Lambda^m e^{-ca^2m}$ exceptional cylinders. Enlarging each by $2h_m$ and taking its inverse image under either $u\mapsto u$ or $u\mapsto2u$ covers the exceptional phases at this scale by that many intervals up to a constant factor, of length $O(h_m)$. The limsup cover gives dimension at most $1-ca^2/\log\Lambda$ after decreasing $c$ if needed. The countable thresholds $\varepsilon=1/j$ give the almost-everywhere assertion. The exact dimension at a fixed threshold remains open.
 
