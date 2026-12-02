@@ -611,31 +611,9 @@ $$
  0<r(e)-M_9(e)\le r(e)-M_8(e)=O((e_b-e)^2)\quad(e\uparrow e_b).
 $$
 
-*Local improvement with at most three active pages.* Fix the defect at $e_b$. A page is active if its best private height at $W=1$ equals $u$. By the pinned classification, each active page has relative centers $P,Q,S,T$ with $U=DI+EI'$, $V=-DI+EI'$, $0\le D\le h$ and $E=\sqrt{1-D^2}$. For $U=V$ choose $I'=U$ and any perpendicular unit $I$. Write $N=II'$. Call a page critical when $D=h,E=j$. The formula for $L_J$ gives a first-order gain in the open hemisphere $t\cdot I>0$ for a critical page. A noncritical page improves at first order when $t\cdot I\ne0$ for $D>0$, or when $t$ is off the axis of $U$ for $D=0$.
+*Local improvement with at most three active pages.* At $e=e_b$, a page is active if its best private height at $W=1$ is $u$. On each active page write $U=DI+EI'$ and $V=-DI+EI'$, with $0\le D\le h$ and $E=\sqrt{1-D^2}$. In the axial case $D=0$, take $I'=U$ and any perpendicular unit $I$. Write $N=II'$.
 
-A critical page also improves at second order along its equator. Write $t=pI'+qN$, $p^2+q^2=1$, and use the symmetric frame with $W^{1/2}=\gamma+lt$, where $l=\sin(v/2)$ and $\gamma=\sqrt{1-l^2}$. After left multiplication by $W^{-1/2}$ the pair means are $\gamma K-lHtU$ and $-\gamma K-lHtV$. Their half-differences are $\gamma HU-lKt$ and $\gamma HV+lKt$. At the pinned pair $y_0=j-hN,z_0=-j-hN$, choose the tangent velocities $Y,Z$ in $l$ by imposing
-$$
-\begin{aligned}
- Y_{\rm re}&=Z_{\rm re}=(hD-jE)p/j,\\
- Y_N&=jY_{\rm re}/h,\qquad Z_N=-jZ_{\rm re}/h,\\
- U\cdot Y&=-jhq,\qquad V\cdot Z=jhq.
-\end{aligned}
-$$
-These equations annul the four first-order center changes, and the mutual cosine then has zero first-order change. Give each center cosine weight $j/K$ and the mutual cosine weight $1$. At $l=0$ this weighted sum is $1+2j^2-|y-z-2j|^2/2$. Normalize $y_0+lY$ and $z_0+lZ$ to obtain unit paths $y(l),z(l)$. The weighted identity, the two means and $Hj=K$ give the quadratic coefficient along these paths as
-$$
- C_2=-2j^2-|Y-Z|^2/2-2[(tU)\cdot Y+(tV)\cdot Z].
-$$
-For a critical page set $Y_I=Z_I=j^3q/h^2$, $Y_{I'}=-q/h$, $Z_{I'}=q/h$. This gives
-$$
- C_2=(8u-2u^2/h^2-2j^2)p^2+(2/h^2-6j^2)q^2>0 .
-$$
-The critical root bracket gives $3/10<u<301/1000$, hence $u<h^2<2/3$ and $j^2<7/20$. The two coefficients exceed $6u-2j^2>0$ and $3-6j^2>0$, respectively. For any $0<D\le h$ at $t=N$, choose $Y_I=Z_I=E/D^2-jh/D$, $Y_{I'}=-1/D$, $Z_{I'}=1/D$. Then
-$$
- C_2=2(1-j^2D^2-2EjhD)/D^2>0
-$$
-since $j^2<7/20$, $2ED\le1$ and $jh\le1/2$. Adding second-order tangent corrections before normalization can change the four center coefficients independently. Their effect on the mutual coefficient obeys the same linear relation as at first order. Thus the five quadratic coefficients can all be made equal to $C_2/(1+4j/K)>0$ on the normalized paths. All five cosines strictly exceed $u$ for sufficiently small $l>0$.
-
-If all the active pages are critical and their axes are independent, choose a direction with positive projection on every oriented axis. If their axes are dependent, take a common perpendicular. With one critical page or two nonopposite critical axes, avoid the noncritical exceptional planes and poles in the common open hemispheres. With no critical page, a generic direction works. With two opposite critical axes, use their equator and avoid the third active page's exceptional set when possible. If that third page is noncritical and its exceptional plane contains the entire equator, take its $t=N$, where the second-order gain applies. The shared edge and all inactive pages have strict slack at $W=1$. A sufficiently small common displacement therefore gives the whole book a radius strictly below $r$. This covers four-page books with at least one inactive page.
+At most three active pages always admit a common improving ray. A critical page improves at first order on its positive open hemisphere and at second order on its equator. The equatorial argument covers the case of opposite axes even when the third page's first variation is zero along the entire equator. The shared edge and inactive pages keep their strict slack for small displacements. A four-page book with an inactive page thus has a free radius strictly below $r$. Four active pages can rule out all sufficiently small displacements. Global attainment by four active pages depends on the fits at more distant shared potentials. [Local stability of the shared edge](appendix-e-s08-s01-s16-round-k4-local-stability.md#sec-appe-round-k4-local-stability)
 
 *Cap coverage for active pages.* Take $W=h^2-j^2+2hjt$, so $v=r$. Express the same direction on each page as $t=-cI+pI'+qN$. Left multiplication of the centers $P,WQ,S,WT$ by $(h+jt)^{-1}$ gives two pairs $M_1\pm L_1,M_2\pm L_2$. Multiplication in the basis $(1,I,I',N)$ gives
 $$
