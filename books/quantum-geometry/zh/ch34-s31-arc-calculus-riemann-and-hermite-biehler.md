@@ -325,7 +325,7 @@ $$
    * 反之，若在 $\delta = 0.20,\; \gamma_0 = \gamma_1$ 处反事实注入上述离轴四元组因子，其右半带零点 $\rho_+ = 0.70 + \hat{\mathbf{i}}\gamma_1$ 恰好落入 $\mathcal{R}(+0.10)$ 腹地，立刻激发出 $2\pi \approx \mathbf{6.2831853072}$ 的非零涡旋（$N = \mathbf{1}$）。上表的 $\Delta_{\epsilon,\mathrm{rogue},4}^{\mathrm{HB}}(0.10, \gamma_1) = -4.78267581\times 10^{-7} < 0$ 是单独的四元组因子在左墙 $u_0 = 0.10$ 处的双壳差；乘上 $\xi$ 之后，由于 $\xi$ 自己的零点 $\frac{1}{2} + \hat{\mathbf{i}}\gamma_1$ 也在这一高度，同一点的径向斜率反而为正，负坡只出现在约 $0.1155 < u < 0.20$ 一段（`NUM`）。正如第 31.3.3 节的反证所说，负坡必然出现在 $(0, \delta)$ 的某处，但不必出现在每一处。
 :::
 
-第 31.3.3 节的等价说：径向单调在一切高度上成立，当且仅当黎曼猜想成立。在有限高度内，单调性不必假设黎曼猜想就能证明（依赖已发表的数值验证）；关键是把每个离线零点 $\rho$ 与它的镜像 $1-\overline\rho$ 配对。
+由 [@conj-riemann-hypothesis] 和第 31.3.3 节等价式的正向推导，径向单调性在所有高度都成立。下面另给一个有限高度的论证，它利用已发表的数值验证，将每个假想的离线零点 $\rho$ 与其镜像 $1-\overline\rho$ 配对。
 
 ::: {.remark #rem-ch34-radial-lock-pair-disks title="径向单调的无条件窗口：一对离线零点只在一个圆盘内产生负坡（手工推导，依赖文献结果）"}
 **手工推导**，依赖三项文献结果（未在本书形式化）：$\xi$ 的阿达马乘积，即 $\frac{\xi'}{\xi}(s)=\sum_\rho\frac{m_\rho}{s-\rho}$ 按 $\{\rho,1-\rho\}$ 成对求和（第 31.3.2 节所引 Davenport 第 12 章）；D. Platt, T. Trudgian, *The Riemann hypothesis is true up to $3\cdot10^{12}$*, *Bull. London Math. Soc.* **53**, 792–797, 2021（DOI [10.1112/blms.12460](https://doi.org/10.1112/blms.12460)）：满足 $0<\gamma\le3\cdot10^{12}$ 的零点 $\beta+i\gamma$ 都有 $\beta=\tfrac12$（严格区间算术）；M. J. Mossinghoff, T. S. Trudgian, A. Yang, *Explicit zero-free regions for the Riemann zeta-function*, *Res. Number Theory* **10**, 论文号 11, 2024（DOI [10.1007/s40993-023-00498-y](https://doi.org/10.1007/s40993-023-00498-y)）：$\lvert t\rvert\ge2$ 时，$\zeta(\sigma+it)$ 在 $\sigma\ge1-\dfrac{1}{5.558691\log\lvert t\rvert}$ 上不为零。
@@ -350,11 +350,11 @@ $u>0$ 时，这一组为负当且仅当 $u^2+y^2<\delta^2$，即 $s\in D_\rho$�
 
 对角线以外，核的正性不能只在一个窗口里成立：任何开集上的正性都会传播到全平面。
 
-::: {.remark #rem-ch34-kernel-positivity-not-localizable title="核半正定不能局部化；窗口内只有显式的近似正性（手工推导，依赖文献结果）"}
+::: {.remark #rem-ch34-kernel-positivity-not-localizable title="开集上的核半正定性与有限高度下的最小特征值下界（手工推导，依赖文献结果）"}
 **手工推导。** 这里“$K$ 在集合 $U$ 上是正核”指：对 $U$ 中任意有限点组 $s_1,\dots,s_n$，矩阵 $\bigl[K(s_a,s_b)\bigr]$ 半正定。
 
 1. **传播引理。** 设 $K(w,s)=k(s,\overline w)$，$k$ 是 $\mathbb{C}^2$ 上的整函数。若 $K$ 在某个非空开集 $U\subset\mathbb{C}$ 上是正核，则它在 $\mathbb{C}$ 上是正核。
-2. **用于 $K_\epsilon$。** $K_\epsilon(w,s)=k(s,\overline w)$，其中 $k(s,z)=\dfrac{\xi'(s)\xi(z)+\xi(s)\xi'(z)}{2(s+z-1)}$ 是 $\mathbb{C}^2$ 上的整函数。所以对任意非空开集 $U\subset\mathbb{C}$：“$K_\epsilon$ 在 $U$ 上是正核”$\iff$“$K_\epsilon$ 在 $\mathbb{C}$ 上是正核”$\iff$ 黎曼猜想。$U$ 取 $s=1$ 的邻域时，这已包含在 [@rem-ch34-li-toeplitz-negative-index] 的末段中；第 1 款说任何开集都一样。因此 [@rem-ch34-radial-lock-pair-disks] 的窗口只能停在对角线上：在任何开窗口内证明完整的核半正定，就等于证明黎曼猜想。
+2. **用于 $K_\epsilon$。** $K_\epsilon(w,s)=k(s,\overline w)$，其中 $k(s,z)=\dfrac{\xi'(s)\xi(z)+\xi(s)\xi'(z)}{2(s+z-1)}$ 是 $\mathbb{C}^2$ 上的整函数。所以对任意非空开集 $U\subset\mathbb{C}$：“$K_\epsilon$ 在 $U$ 上是正核”$\iff$“$K_\epsilon$ 在 $\mathbb{C}$ 上是正核”$\iff$ 黎曼猜想。$U$ 取 $s=1$ 的邻域时，这已包含在 [@rem-ch34-li-toeplitz-negative-index] 的末段中；第 1 款说任何开集都一样。由冻结定理 [@conj-riemann-hypothesis] 和正向推导，核在每个这样的开集上都半正定。[@rem-ch34-radial-lock-pair-disks] 的有限高度计算独立给出对角线上的控制。第 3 款仅用有限高度信息与尾项界来估计有限点组上的最小特征值。
 3. **窗口内的近似正性。** 记 $\hat K(w,s)=\dfrac{K_\epsilon(w,s)}{\xi(s)\overline{\xi(w)}}=\dfrac{L(s)+\overline{L(w)}}{2(s+\overline w-1)}$，$L=\xi'/\xi$。设 $H=3\cdot10^{12}$，$0\le T<H$，点 $s_1,\dots,s_n$ 满足 $u_a>0$、$\lvert t_a\rvert\le T$。则
 
    $$

@@ -230,7 +230,7 @@ $$
 
 O.2.7 的回文前缀满足 $p_{4K-1}=D_{K-1}R^K(C)\operatorname{rev}(D_{K-1})$。孤立块的站点数为 $|R^K(C)|+1$。前缀链从两端各删去 $s$ 个站点，在 $0\le s\le |D_{K-1}|$ 时保留同一中央块，站点数为 $|p_{4K-1}|+1-2s$。字母长度权重 $(1,\beta-1,\beta^{-1})$ 在 $R$ 下放大 $\Lambda$ 倍，因而 $\beta^{-1}\Lambda^K\le |R^K(X)|\le\beta\Lambda^K$。两族的站点数均为 $\Theta(\Lambda^K)$，常数对允许的 $s$ 一致。每个固定起点 $s$ 最终都能取这些对称截短，中点的系数均为 $\log 2/\log\Lambda$。[@rem-ch39-p2e-tribonacci-log-entropy-lower]
 
-在 $W=D_jR^j(W)$ 中，$|D_j|<3\Lambda^j$，各后续块至多长 $\beta\Lambda^j$。任一含至少 $7\Lambda^j$ 条键的区间都越得过初始前缀或首个不完整块，并容纳一个完整的第 $j$ 级块。取满足 $7\Lambda^{K+1}\le N/3-2$ 的最大整数 $K$。充分长的链的中间三分之一区间于是包含一整个第 $K+1$ 级块，而每个这样的块都含有 $R^K(C)$。由 $K=\log N/\log\Lambda+O(1)$ 且 $N=O(\Lambda^K)$，所选中央切口的熵为 $(\log 2/\log\Lambda)\log N+O_\rho(1)$，误差对起点一致。这给出最大切口熵的同系数下界。指定的偶数 $B$ 前缀中点的系数严格较小，因为其二元熵平均中 $b>0$，且只有参数为 $1/2$ 时才取 $\log 2$。这些前缀的中点在充分大时达不到最大值。最大切口熵的匹配上界系数仍是开放问题。典型半链长的中点系数见 [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
+在 $W=D_jR^j(W)$ 中，$|D_j|<3\Lambda^j$，各后续块至多长 $\beta\Lambda^j$。任一含至少 $7\Lambda^j$ 条键的区间都越得过初始前缀或首个不完整块，并容纳一个完整的第 $j$ 级块。取满足 $7\Lambda^{K+1}\le N/3-2$ 的最大整数 $K$。充分长的链的中间三分之一区间于是包含一整个第 $K+1$ 级块，而每个这样的块都含有 $R^K(C)$。由 $K=\log N/\log\Lambda+O(1)$ 且 $N=O(\Lambda^K)$，所选中央切口的熵为 $(\log 2/\log\Lambda)\log N+O_\rho(1)$，误差对起点一致。这给出最大切口熵的同系数下界。指定的偶数 $B$ 前缀中点的系数严格较小，因为其二元熵平均中 $b>0$，且只有参数为 $1/2$ 时才取 $\log 2$。这些前缀的中点在充分大时达不到最大值。附录 O.2.8 给出匹配的上界，并将最大熵的加性误差控制为只依赖键比的常数。[@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]典型半链长的中点系数见 [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]。[@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-bounded-midpoints title="每个起点都有中点熵有界的子序列"}
@@ -286,6 +286,10 @@ $$
 这里用迹估计中的本征值不等式控制归一化的反正切滤波。按符号函数的积分公式合并各频段，得到 $\|Q\operatorname{sgn}H(1-Q)\|_1=O_\rho(1)$。偶数链可逆，且 $P_-=(1-\operatorname{sgn}H)/2$，所以用熵不等式 $S\le2\|QP_-(1-Q)\|_1$ 即得所求上界。对有限个较小的 $K$，用一致的长度上界和 $S\le n\log2$ 即可。
 
 对每个 $s$，所选半链长的并集具有自然密度零。到 $x$ 为止，其个数至多为对 $K\le \log x/\log\Lambda+O(1)$ 求和所得的 $\sum_K 2^K$，即 $O(x^{\log 2/\log\Lambda})$，且 $\Lambda>2$。这些长度否定了每个起点处沿全体偶数长度的中点熵发散。附录 O.2.6 的密度一发散仍成立，上文的中点熵对数下界子序列也给出同一起点处的无界性。典型半链长的中点熵为对数阶。[@rem-ch39-p2e-tribonacci-typical-midpoint-order]
+
+跃迁趋于相等时，即使在熵有界的子列上，中点熵的下沿也会升高。[弱调制开链的中点熵](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
+
+将 Rényi 阶降到半长的倒数，会使极小的非零占据权重也改变熵密度。[趋零 Rényi 阶的中点熵密度](ch39-s05-s08-s07-s04-vanishing-renyi-entropy.md)
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="指定 Tribonacci 偶前缀的中点熵随替代次数交替"}
@@ -757,18 +761,14 @@ $$
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-typical-entropy-coefficient title="典型半链长上的半填充中点熵首项系数"}
-**手工推导。** 固定 $0<\rho<1$，沿用实际 $2n$ 站点开链、整数起点 $s\ge0$ 及物理中点熵 $E_s(n)$ 的约定。存在只依赖 $\rho$ 的常数 $c(\rho)\in(0,\infty)$，使每个 $\varepsilon>0$ 都有
+**手工推导。** 固定 $0<\rho<1$，沿用实际 $2n$ 站点开链、整数起点 $s\ge0$ 及物理中点熵 $E_s(n)$ 的约定。存在只依赖 $\rho$ 的系数 $c(\rho)>0$。给定误差 $\varepsilon>0$，令 $D_s(I)$ 为区间 $I$ 内满足 $n\ge2$ 且 $|E_s(n)/\log n-c(\rho)|>\varepsilon$ 的整数半链长数。存在 $\eta=\eta(\rho,\varepsilon)\in(0,1)$，使
 
 $$
-\begin{aligned}
-&\lim_{M\to\infty}\sup_{s\ge0}\frac1M
- \#\{M\le n<2M: |E_s(n)/\log n-c(\rho)|>\varepsilon\}=0,\\
-&\lim_{x\to\infty}\sup_{s\ge0}\frac1x
- \#\{2\le n\le x: |E_s(n)/\log n-c(\rho)|>\varepsilon\}=0.
-\end{aligned}
+\sup_{s\ge0}D_s([M,2M))=O_{\rho,\varepsilon}(M^{1-\eta}),\qquad
+\sup_{s\ge0}D_s([2,x])=O_{\rho,\varepsilon}(x^{1-\eta}).
 $$
 
-这里 $M,n,s$ 取整数，$x$ 可取实数。以下用有限柱函数的平稳多项式矩隐式确定 $c(\rho)$。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]
+对 $0<\varepsilon<c(\rho)$，每个充分大的整数 $M$、每个起点又至少有常数倍 $M^{\log 2/\log\Lambda}$ 个半链长偏低。以下用有限柱函数的平稳多项式矩隐式确定 $c(\rho)$。[@rem-ch39-p2e-tribonacci-typical-midpoint-order] [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]
 
 **实际链的缓冲区。** 置 $\Lambda=\beta^4$、$\gamma=1+2\rho^2$、$q=\gamma^{-1/2}$、$\alpha=\rho q$。使用前文的三个奇长替代像 $R(A)=ABACABABACABA$、$R(B)=ABACABACABA$、$R(C)=ABACABA$。写 $\ell_j(X)=|R^j(X)|$。当 $M$ 充分大时取 $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$。由 $W=D_K R^K(W)$、$D_K=R(C)\cdots R^K(C)$、$|D_K|<3\Lambda^K$ 及 $\ell_K(X)<2\Lambda^K$，中点键 $b=s+n-1$ 位于正规 $K$ 级块中，且该块有前后两个完整相邻块。即使位于正规平铺的第一块，其前邻也是 $D_K$ 的末块 $R^K(C)$。沿中点任一方向走到这三个块并集的端点，除切口键外至多经过 $4\Lambda^K$ 个键，小于实际链两侧各有的 $n-1$ 个键。以下在这三个块的共同区间内逐级消去，保留两端点及全部外部站点和外部跃迁。
 
@@ -873,9 +873,11 @@ $$
 
 长度为 $K$ 的完整地址终止于 $Y'$ 时，从固定根状态出发的概率为 $w_{Y'}/(\Lambda^K w_X)$，而均匀物理键的概率为 $1/\ell_K(X)$。由 $w\le\boldsymbol 1\le\beta w$ 及 $J_R^K w=\Lambda^K w$，两路径律的密度比（物理对上述 Markov 律）在 $[\beta^{-1},\beta]$ 内。这一步比较整个路径事件，并不要求底层物理类型服从平稳律。
 
-对任意固定宽度的有下标窗口的有界函数，窗口平均依概率趋于平稳期望，且对六个初始状态一致。严格正的二步核具有各行共同的正质量，故每两个转移使任意函数的振幅乘以一个小于一的固定常数。对固定窗口长 $u$ 的两个函数值，若间隔超过 $u$，条件化于前窗末状态，后窗条件期望对该状态的振幅按间隔减去 $u$ 指数衰减。因而协方差可求和，平均的方差为 $O(1/K)$，由同一收缩其期望与平稳期望之差为 $O(1/K)$。常数可依赖窗口和函数，切比雪夫不等式得到所述一致收敛。有限端层省略无碍。用有界密度比将概率收敛传给完整块的均匀物理键。坏边界在条件于祖先类型时至多有四十个深度 $r$ 的子块路径，每个概率至多 $\beta\Lambda^{-r}$，故 $\mathbb E_\pi I\le40\beta\Lambda^{-r}$。实际窗口坏边界的平均也收敛于这个指标的平稳期望。
+**固定窗口的指数集中。** 令 $P$ 为六状态转移矩阵。因 $P^2$ 各行有共同的正质量，存在 $\theta<1$ 使 $\operatorname{osc}(P^j g)\le\theta^{\lfloor j/2\rfloor}\operatorname{osc}(g)$，其中 $\operatorname{osc}$ 表示最大值与最小值之差。设 $f$ 读取一个初状态和随后 $u$ 个有下标的子块选择，$|f|\le B$。令 $T_K$ 为一条深度 $K$ 的路径上所有完整窗口的得分之和。记 $g$ 为给定窗首状态时 $f$ 的条件期望。第 $j$ 步后开窗的得分期望为 $P^jg$ 在根状态的值。对 $j$ 求和并计入末端漏掉的 $u-1$ 项，得 $|\mathbb E T_K-K\mathbb E_\pi f|\le (u-1)B+4B/(1-\theta)$，对根状态一致。
 
-对任意起点 $s$，半链长 $M\le n<2M$ 的中点键形成长度 $M$ 的连续键区间。将相交的中心 $K$ 级块按全长计入，总长 $\le M+2\max_X\ell_K(X)\le2M$。因此柱函数与坏边界指标平均的任意固定容差例外数为 $o(M)$，对 $s$ 一致。实际模型和柱函数比较中使用了每个切口自己的外部，但好窗口的得分只由该地址决定。
+依次揭示有下标的选择，取 $T_K$ 的逐步条件期望。在同一已知前缀后比较下一条边的两种取值。至多 $u$ 个窗口含这条边，各自条件期望之差至多 $2B$。从新状态再走 $j$ 步才开始的窗口，条件期望之差至多 $2B\theta^{\lfloor j/2\rfloor}$。更早结束的窗口已固定。因此每个鞅增量的绝对值至多 $2Bu+4B/(1-\theta)$。由 Azuma–Hoeffding 不等式，对于任意固定 $t>0$，$|T_K/K-\mathbb E_\pi f|>t$ 的概率至多 $C e^{-\kappa K}$，其中 $\kappa>0$ 可依赖窗口、函数及容差。额外省去固定个数的端层只使平均改变 $O(1/K)$。坏边界指标同样适用，且给定祖先类型，坏边界至多含四十条深度 $r$ 的地址，每条概率至多 $\beta\Lambda^{-r}$，所以 $\mathbb E_\pi I\le40\beta\Lambda^{-r}$。
+
+有界密度比把这个概率界传到每个完整 $K$ 级块的均匀物理键。对任意起点 $s$，半链长 $M\le n<2M$ 的中点形成连续 $M$ 条键。将与之相交的块按全长计入，总长至多 $M+2\max_X\ell_K(X)\le2M$。故对固定的柱函数和坏边界指标，以及各自固定的正容差，例外数至多 $CM e^{-\kappa K}$，对 $s$ 一致。实际熵始终使用该半链长自身的两端。
 
 **逐次取极限。** 对固定 $m,d,h,r$ 令 $M\to\infty$，上一不等式及地址律表明，归一化矩在一致密度意义下距常数 $\mu_{m,d,h,r}=\mathbb E_\pi f_{m,d,h,r}$ 至多误差
 
@@ -893,7 +895,9 @@ $$
 c(\rho)=\frac1{\log\Lambda}\lim_{\nu\to\infty}\sum_{m\ge1}p_{\nu m}\mu_m.
 $$
 
-对熵容差先固定多项式逼近精度，再对有限个矩选柱窗口精度，最后令 $M\to\infty$。由 $\log n=K\log\Lambda+O(1)$（在所取长度窗中一致）得到首个计数极限。前文的典型对数下界和一致对数上界使 $c(\rho)$ 有限且严格为正。对自然密度极限，将 $n\le x$ 分入二进长度窗 $[2^j,2^{j+1})$，末窗按全长计数，固定有限个短窗的贡献除以 $x$ 趋于零，其余窗的例外比例可统一任意小。分别限制奇、偶半链长时，例外数至多仍是原来的例外数，分母为窗长的一半加 $O(1)$。在每个固定起点，按递减容差对足够晚的窗作对角选择，也可得到一组自然密度一的半链长，其上归一化熵趋于 $c(\rho)$。
+固定 $\rho,\varepsilon$ 后，先使多项式的归一化迹误差与系数逼近误差分别小于 $\varepsilon\log\Lambda/8$。对其有限个非零系数 $p_{\nu m}$，依次选 $d$、$h,r$ 和正的得分与指标容差，使归一化矩的全部误差乘以 $|p_{\nu m}|$ 后求和小于 $\varepsilon\log\Lambda/4$。这可由上面的确定性比较和柱均值的逐次极限做到。窗口从此固定，比较中的一致 $o(1)$、物理到模型的 $O_\rho(1)/K$ 以及用 $\log n=K\log\Lambda+O(1)$ 换分母的误差均可在充分大的 $M$ 吸收。对这些有限个得分和指标的例外集取并集，取相应 $\kappa$ 的最小值。由 $K=\log_\Lambda M+O(1)$，可取 $\eta=\min\{1/2,\kappa/\log\Lambda\}$。这证明首个计数界。前文的典型对数下界给出 $c(\rho)>0$。将第二个计数按 $[2^j,2^{j+1})$ 分窗，末窗计全长。因 $\eta<1$，几何和给出 $O_{\rho,\varepsilon}(x^{1-\eta})$。分别限制奇、偶半链长仍有同一计数上界。在固定起点，对足够晚的窗取逐次减小的容差，可得到自然密度一的半链长集合，其上归一化熵趋于 $c(\rho)$。
 
-该平稳矩公式给出系数的存在性与有限柱逼近定义，闭式求值和最优例外计数速率仍是开放问题。前文每个起点的有界熵子序列排除了沿全部半链长收敛到此正值。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
+**每个长度窗中的偏低见证。** 同取上述 $K$。中点键区间 $[s+M-1,s+2M-2]$ 已越过长小于 $3\Lambda^K$ 的初始前缀。略过左端可能截断的块，接下来的两个完整块中必有一个 $R^K(A)$，因为 $W$ 中每个非 $A$ 字母后紧接 $A$。三个块的总长小于 $6\Lambda^K<M$。在此 $A$ 块中每层任选子块 $4$ 或 $8$，得到 $2^K$ 条不同的中点键。每个中点两侧各有 $n-1\ge M-1$ 条物理键，容纳整个长小于 $2\Lambda^K$ 的块；又有 $2n=O(\Lambda^K)$。故有界中点证明的逐层切断与全链低频迹估计对这些地址给出同一上界 $E_s(n)\le C_\rho$。当 $0<\varepsilon<c(\rho)$ 且 $M$ 充分大时，每一条都满足 $E_s(n)/\log n<c(\rho)-\varepsilon$。由于 $2^K\asymp M^{\log 2/\log\Lambda}$，得到所述下界。[@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+在典型系数与两个极值之间，逐窗例外计数的对数指数有受约束的熵率变分表达。从整数窗 $[M,2M)$ 均匀抽取半链长时，围绕 $c(\rho)\log n$ 的波动以 $\sqrt{\log n}$ 为尺度，具有正方差的高斯极限，且对链起点一致。 [@rem-ch39-p2e-tribonacci-midpoint-clt] [附录 O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md) 给出典型系数的标量积分和几何截断误差界。有限初等表达式仍有待确定。 [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::

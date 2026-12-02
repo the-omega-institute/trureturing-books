@@ -1,4 +1,4 @@
-# Hecke Special Values, Norm Descent, and the GRH Frontier
+# I.2 Hecke Special Values, Norm Descent, and the GRH Frontier
 
 This section expands the Hecke special values used by [the theta lifts in Chapter 3](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), separating finite-order characters that descend through the norm to Dirichlet GRH from characters requiring new zero control.
 
