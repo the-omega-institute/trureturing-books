@@ -727,6 +727,26 @@ For [cross-component candidates of height at most $B$](#mirror-quarter-class-two
 
 Which directions can the apparatus reach? Write $v=x i+y j+z k$. For $v\ne-i$, set $g=(1-v i)/2$. Then $g i=v g$ and $N(g)=(1+x)/2$. All nonzero rational solutions of $q i=vq$ are $g c$, where $c$ is a nonzero rational complex number commuting with $i$. A norm-one solution exists precisely when $(1+x)/2$ is a sum of two rational squares, since the group of nonzero Gaussian rational norms is closed under inversion. A positive rational satisfies this test exactly when its valuation at every prime congruent to three modulo four is even, by clearing denominators and applying the integer two-square classification. For $v=-i$ take $q=j$. For example, $v=(i+2j+2k)/3$ is a rational unit direction, but $(1+x)/2=2/3$ has odd valuation at three, excluding a rational unit lift from $i$. [Frozen classification of sums of two squares](lean:D5/S3/PrimeForms/SumTwoSquaresClassification.eq_sq_add_sq_iff_even_factorization)
 
+<a id="mirror-quarter-hopf-dark-zero-budget"></a>
+
+**How many dark-port trials resolve a small change in the Hopf axis?** `MODEL` Take the reference spinor $1$ and an alternative $q=(D-1+b i+j+k)/D$ with $D=(b^2+3)/2$ and odd positive $b$. Its norm is one. Measuring the qubit with Bloch direction $v=q i\bar q$ along $i$ gives dark probability $u=(1-v\cdot i)/2=2/D^2$. A second apparatus uses a separately calibrated delay input, zero for the reference and $u$ for the alternative. On each independent trial it redraws a signed ordinate from its specified width-one Poisson spectrum. Its dark probability is $P=(1-F(u))/2$, with cosine mean $F$. In either experiment the ideal reference always gives a bright outcome. With equal prior probabilities the optimal decision selects the alternative as soon as a dark outcome occurs. For dark probability $p>0$ the mean error after $m$ fixed trials is $(1-p)^m/2$. [Single-axis observation](#mirror-quarter-hopf-axis-parity)
+
+`CERT` The table gives the minimum number of trials for mean error at most $5\%$, or an inclusive enclosure for that minimum. The catalogue normalizes the first 10,142 zero pairs on their own.
+
+| Preparation | Direct axis | Catalogue delay | Full-spectrum delay |
+|---|---:|---:|---:|
+| $b=5$, $D=14$, $u=1/98$ | 225 | 13 | 12 |
+| $b=49$, $D=1202$, $u=1/722402$ | 1,663,391 | 10,869,425 | 25,263–25,451 |
+
+Enclose each listed positive ordinate to radius $3\cdot10^{-9}$, sum $w_\gamma\sin^2(\gamma u/2)$ with $w_\gamma=2/(1+\gamma^2)$ and divide by the prefix mass. For the full spectrum use the endpoint calibration at $S=1/8$ and the existing positive Green kernel. Writing $C=\cosh S$, the same elementary bounds on its regular source $f$ give
+$$
+-1.84<-2\cosh(S/2)+\frac1{4C}-\frac{7SC}{12}
+\le f(x)\le-2+\frac{e^{S/2}}4+\frac{SC}{12}<-1.72 .
+$$
+The kernel integral therefore lies between $-1.84J$ and $-1.72J$, where $J$ is its integral against one. Substitution bounds the full dark probability in $(0.1755479,0.1775390)$ and $(0.00009047057,0.00009114311)$ respectively. Apply $\lceil\log10/[-\log(1-p)]\rceil$ before rounding probability endpoints for display. [Green kernel and endpoint calibration](#mirror-hurwitz-pell-full-spectrum-sample-bracket)
+
+`ARGUED` Could a fixed detector produce this gain from a single unknown output qubit alone? Let $E$ be its dark-outcome effect and $\lvert+i\rangle$ the bright reference. Zero dark probability on the reference implies $E\lvert+i\rangle=0$ by positivity. Since $0\le E\le I$, it follows that $E\le I-\lvert+i\rangle\langle+i\rvert$. Thus the maximum dark probability on this qubit is exactly $u$, attained by the direct axis measurement. At $D=14$ the full-spectrum probability exceeds $0.175$ for the same loss $1/98$. Its trial count assumes the extra delay input from the preparation.
+
 <a id="mirror-quarter-hopf-fixed-resolution"></a>
 
 **With the reference rotor fixed at $1$, what angular resolution does a single Hopf axis require?** `ARGUED` Compare the lines through $i$ and $q i\bar q$ for $q=(a+bi+cj+fk)/D$ in either other quadrant component, with reduced denominator $D\le B$ and $B\ge2$. All four numerators are odd. Their acute line angle $\theta$ satisfies
