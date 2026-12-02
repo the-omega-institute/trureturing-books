@@ -79,6 +79,7 @@
   - [D.5 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [D.5.17 时钟重逢与依赖路径的读数](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md)
     - [D.5.18 等钟路线与球壳测量](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md)
+    - [D.5.19 路径联合探针与首次赤道脉冲](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md)
   - [有限门词的镜像对比度与整数中心](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
