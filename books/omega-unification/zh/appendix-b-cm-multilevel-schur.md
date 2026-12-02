@@ -316,6 +316,20 @@ $$
 
 这个标量障碍针对将整个逆代价替换为 $\theta^{-1}\mathsf C$ 的充分条件。若先求带符号算子的试解，再只控制它留下的误差，便能保留不同粗格方向的真实响应。下面给出这一替代条件及其完整残差。
 
+### 从原坐标零格均值得到方向性证书 {#sec-ou-appb-cm-zero-means-schur}
+
+取整个 $1024$ 格空间作粗格空间。在 $Q_{1024}\mathcal H_{10}$ 上令 $A=A_h$、$B=A^{-1/2}$、$K=Q_{1024}(a_0I+V)Q_{1024}$。令 $M_0=\iota_{1024}^*\mathcal L\iota_{1024}$ 为完整粗格压缩，$R=Q_{1024}\mathcal L\iota_{1024}$ 为完整粗格耦合。取 $1024$ 的倍数 $m>1024$，令 $\mathcal S=(P_m-P_{1024})\mathcal H_{10}$。$A$ 的正下界保证 $B$ 有界且自伴。将归一化变量正交分解为 $z=v+w$，其中 $v\in B\mathcal S$。由 $B$ 的对称性，$Bw\perp\mathcal S$。$Bw$ 已属于 $Q_{1024}\mathcal H_{10}$，因此在每个细格上的均值均为零。设 $\tau_m=\tau_0(\pi m/10)$，原坐标中的 Gamma 界给出 $\|w\|^2\ge\tau_m\|Bw\|^2$。
+
+若 $\operatorname{Re}\langle u,Ku\rangle\ge-\beta\|u\|^2$ 且 $\tau_m>\beta$，剩余对角形式至少为 $(\tau_m-\beta)\|Bw\|^2$。完整带符号混合项将 $Bw$ 与 $Rx+KBv$ 配对。写 $v=By$，其中 $y\in\mathcal S$，并令 $a=B^2y=A^{-1}y$。若下式对所有 $x\in\mathbb C^{1024}$、$y\in\mathcal S$ 成立，[Lean 的 Schur 判据](lean:D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound) 给出完整归一化形式的非负性。
+
+$$
+\langle x,M_0x\rangle+\operatorname{Re}\langle y,a\rangle
++\operatorname{Re}\langle a,Ka\rangle+2\operatorname{Re}\langle a,Rx\rangle
+\ \ge\ \frac{\|Rx+Ka\|^2}{\tau_m-\beta}.
+$$
+
+若完整归一化形式具有一致正下界 $g$，且 $\rho,\kappa,\gamma$ 分别控制 $R,K,B$ 的范数，三角不等式与二维 Cauchy–Schwarz 不等式表明，当 $(\rho^2+(\kappa\gamma)^2)/(\tau_m-\beta)\le g$ 时，正下界足以支付联合扣除项。Schur 判据保留每个保留方向上的实际带符号残差。验证这里的具体不等式还需要上述 Gamma 算子的实现和完整保留 Gram 矩阵。已有 $\tau_{524288}>27.95$，且 $K\succeq-27.44I$，所以这一分解的分母为正。$2048$ 格逆算子证书使用另一分解，其中提出的 $335/32$ 下界已被有限见证排除。[零格均值的常数](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) · [有理反例](https://github.com/the-omega-institute/trureturing-books/issues/5883)
+
 ### 只用 Gamma 界控制带符号试解的残差 {#sec-ou-appb-cm-signed-residual-certificate}
 
 令 $N>256$ 为 $256$ 的倍数，$J_N$ 等距嵌入 $P_N-P_{256}$，$T_N=I-P_N$。重新定义全部保留块，不能沿用较小分解的剩余算子：
