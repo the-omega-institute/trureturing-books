@@ -950,6 +950,24 @@ $$
 
 With $B=p\wedge q$ the gap is $\pi R^2/4$ for every $m$. This setting also maximizes the worst-case absolute gap. Write $a=\langle B,p\wedge q\rangle$ and represent the linear functional $m\mapsto\langle B,(p-q)\wedge m\rangle$ by $b\in\operatorname{span}(p,q)^\perp$. As $m$ ranges over its circle the functional covers $[-\|b\|,\|b\|]$. The normalized minimum absolute gap is $\max(0,|a|-\|b\|)\le1$, with equality only for $B=\pm p\wedge q$. Thus in the endpoint plane a single reading with absolute error at most $\epsilon$ always distinguishes the two routes for $\epsilon<\pi R^2/8$. At equality their error intervals first meet. Recording the projected path supplies an additional test for routes already matched by endpoints and clocks.
 
+<a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a>
+
+**Can the same observations distinguish reversing the gate handedness from conjugating the zero?** `MODEL` In the [meridian gate-word phase average](#mirror-arc-klein-prime-zero-pair-quadrature), sample $AJJ,JAJ,JJA$ with equal probabilities. Their endpoint exponents are $+1,-1,+1$. Reverse all three exponents to obtain the second gate preparation, and label the preparations by $\alpha=\pm1$. Fix a calibrated positive zero ordinate $\gamma>0$ and a prime $\ell$. Put $t=\gamma\log\ell$ and use $\sigma=\pm1$ for the conjugate-zero label. On each history with exponent $e$ the observer applies the factor $\exp(ie\delta)$. At each setting $\delta=0,\pi/2$, record the real and imaginary parts of the average phase. The sign of the offset thus depends on the exponent of each history.
+
+`ARGUED` Write $b=1/3$ and $u=\sigma t+\delta$. Averaging over the signed exponents $(\alpha,-\alpha,\alpha)$ gives $(2e^{i\alpha u}+e^{-i\alpha u})/3$. The ordered pair of complex readings is
+
+$$
+Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
+$$
+
+Use the Euclidean distance on $\mathbb C^2$. Flipping only $\alpha$, only $\sigma$, or both labels gives the following half-distances in that order,
+
+$$
+b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
+$$
+
+The third is at least $b$. Thus the minimum half-distance among the four label combinations is $\min(1,\sqrt{10}|\sin t|)/3$. An error ball of strictly smaller Euclidean radius permits recovery of both labels. At equality the midpoint of a closest pair can arise from either member. Gate handedness alone has a constant half-distance of $1/3$ even with the zero label unknown. At $\sin t=0$ the two zero labels of a given gate preparation give identical readings. At this resonance an error of Euclidean norm strictly below $1/3$ still permits recovery of gate handedness.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

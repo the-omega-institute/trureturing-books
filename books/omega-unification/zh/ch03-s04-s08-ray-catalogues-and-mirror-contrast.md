@@ -950,6 +950,24 @@ $$
 
 选 $B=p\wedge q$ 就得到对所有 $m$ 都相同的差 $\pi R^2/4$。这个设置还最大化最坏情形的绝对差。实际上，令 $a=\langle B,p\wedge q\rangle$，用 $b\in\operatorname{span}(p,q)^\perp$ 表示线性函数 $m\mapsto\langle B,(p-q)\wedge m\rangle$。因为 $m$ 走遍一圈，该函数的值域是 $[-\|b\|,\|b\|]$。归一化后的最小绝对差为 $\max(0,|a|-\|b\|)\le1$，等号仅在 $B=\pm p\wedge q$ 取得。因此选端点平面时，两种路线各有绝对误差至多 $\epsilon$ 的单次读数，在 $\epsilon<\pi R^2/8$ 时一定可分；等号处两误差区间刚好相交。该读数需要记录沿途的投影，给按端点和钟读数配对的路线增加了一项可检验的路径数据。
 
+<a id="mirror-prime-two-offsets-gate-hand-zero-sign"></a>
+
+**把门方向反过来，与把零点换成共轭零点，可以用同一组观测分辨吗？** `MODEL` 在[子午线门序列的相位平均](#mirror-arc-klein-prime-zero-pair-quadrature)中，等概率选取 $AJJ,JAJ,JJA$，端点指数为 $+1,-1,+1$。把三者的指数同时反号作为另一种门制备，记两种制备的标签为 $\alpha=\pm1$。选取已标定的正零点纵坐标 $\gamma>0$ 和素数 $\ell$，置 $t=\gamma\log\ell$，用 $\sigma=\pm1$ 标记这对共轭零点。观察者在指数为 $e$ 的每条历程上施加相位因子 $\exp(ie\delta)$。两次设置 $\delta=0,\pi/2$，各自记录平均相位的实部和虚部。带符号的偏移取决于各条历程的指数。
+
+`ARGUED` 写 $b=1/3$。在设置 $\delta$，令 $u=\sigma t+\delta$，对反号制备后的三个指数 $(\alpha,-\alpha,\alpha)$ 求平均，得 $(2e^{i\alpha u}+e^{-i\alpha u})/3$。两次复读数按顺序为
+
+$$
+Y_{\alpha,\sigma}=(\cos t+i\alpha b\sigma\sin t,\;-\sigma\sin t+i\alpha b\cos t).
+$$
+
+在 $\mathbb C^2$ 取欧氏距离。只翻转 $\alpha$、只翻转 $\sigma$、两者都翻转时，两读数向量距离的一半依次为
+
+$$
+b,\qquad \sqrt{1+b^2}\,|\sin t|,\qquad \sqrt{\sin^2 t+b^2\cos^2 t}.
+$$
+
+第三项至少为 $b$。因此总误差以欧氏范数计时，四个标签组合的最小半间距为 $\min(1,\sqrt{10}|\sin t|)/3$。误差球半径严格小于这个数时可恢复两个标签；达到该数时最近一对的中点可由任一方产生。即使零点标签未知，单独辨认门方向仍有恒定的 $1/3$ 半间距。若 $\sin t=0$，同一门制备的两个零点标签给出完全相同的读数。在这个共振刻度，欧氏误差严格小于 $1/3$ 时仍能辨认门方向。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
