@@ -326,6 +326,22 @@ $$
 
 在六素数调度中，先按地址分别估计原表的 64 项，再把六个补测门派到第二次曝光的六个不同地址。两次曝光若都具备上面的深度一频率覆盖，则充分高的截断下每个所需地址均出现。每个地址单独取平均就保留上式的误差界。冻结的经典 RH 与书中的平滑、余项估计提供地址覆盖，原生门的测量数下界和稳定性来自标定后的有限输运模型。
 
+### 带符号端点的标定误差 {#ou-native-squared-trace-endpoint-error}
+
+在同一标定标架中，记录带符号的单位端点 $q,q'$，令 $W(x)=\overline{q'}xq$。实际输运 $T(x)=ax\bar b$ 的端点残差 $\|Tq-q'\|$ 恰等于 $\|b-Wa\|$，因为 $Tq-q'=q'(Wa-b)\bar b$。精确端点给出 $b=Wa$。如果两种旋子射线对具有相同的原始平方迹表，左投影差 $X=aa^{\mathsf T}-cc^{\mathsf T}$ 及右投影差 $WXW^{\mathsf T}$ 都是对角矩阵。若 $X\ne0$，无迹与秩至多为二迫使 $X=\lambda(E_{ii}-E_{jj})$，其中 $E_{ii}=e_i e_i^{\mathsf T}$。右矩阵中两个不同非零特征值的特征线就是 $We_i,We_j$，故两者都须是坐标轴。
+
+记 $\gamma_W=\min_{i<j}\|\operatorname{off}(W(E_{ii}-E_{jj})W^{\mathsf T})\|_F$。当 $W$ 把至多一条输入轴送到坐标轴时，$\gamma_W>0$，精确端点与原表便确定带符号输运。一般地，若有 $r$ 条这样的轴，最坏需要 $\max(0,r-1)$ 项原生补测。所有 $r$ 个坐标轴候选共享一张初表，每次原生补测至多挑出其中一个，而逐个检验左轴可排除到只剩一个。对恰有两个非零坐标的射线，初表至多留下交换坐标平方的两个候选，且出现歧义须有两条映到坐标轴的支撑轴。一个左轴读数即可区分它们，右侧选用原表中一个正边际作归一化。
+
+对两个候选 $T(x)=ax\bar b$ 与 $S(x)=cx\bar d$，把两个端点残差相加记为 $\rho=\|Tq-q'\|+\|Sq-q'\|$。记 $s=\|\operatorname{off}(aa^{\mathsf T}-cc^{\mathsf T})\|_F$，$t=\|\operatorname{off}(bb^{\mathsf T}-dd^{\mathsf T})\|_F$，两者可由初表的边际差得到。单位向量投影的差满足 $\|uu^{\mathsf T}-vv^{\mathsf T}\|_F\le\sqrt2\|u-v\|$，故 $\|\operatorname{off}(WXW^{\mathsf T})\|_F\le t+\sqrt2\rho$。当 $\gamma_W>0$ 时，
+$$
+\|X\|_F\le\sqrt3\,s+\frac{\sqrt2}{\gamma_W}(t+\sqrt3\,s+\sqrt2\rho),
+\qquad
+\|T-S\|_F\le2\|X\|_F+2\rho .
+$$
+取 $X$ 中绝对值最大的两个对角项，保留它们的半差，写成 $D_0=(X_{ii}-X_{jj})(E_{ii}-E_{jj})/2$。在 $X$ 的核中取两个正交单位向量，对角矩阵在这两个方向上的平方和至多为 $s^2$，而其下界为最小的两个对角项的平方和。因此无迹条件给出 $\|X-D_0\|_F\le\sqrt3s$，把 $D_0$ 送入 $W$ 后使用 $\gamma_W$ 即得第一式。第二式把两张输运各自与右旋子为 $Wa,Wc$ 的输运比较。两次替换的误差之和为 $2\rho$，替换后的输运距离由双侧迹公式恰给出 $2\|X\|_F$。
+
+若候选初表的逐项差至多为 $\epsilon$，半行和、半列和的差至多为 $4\epsilon$，Walsh 正交性给出 $s,t\le8\sqrt2\,\epsilon$。在精确端点下，取达到 $\gamma_W$ 的坐标轴对，有 $s=0,t=\gamma_W$，输运距离为 $2\sqrt2$，而两张归一化平方迹表的逐项差的均方根为 $\gamma_W/(8\sqrt2)$。所以标定接近 $\gamma_W=0$ 时，逆向误差放大可达 $32/\gamma_W$。对于同一对旋子射线的两个输运符号，两个端点残差的平方和为 $4$。每个候选的端点残差上限小于 $\sqrt2$ 时，至多一个符号可行，垂直端点给出等号情形。上述估计属于同一标架中的有限模型，冻结的经典 RH 及平滑与余项估计用于六素数地址覆盖。
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
