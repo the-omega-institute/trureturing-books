@@ -978,6 +978,18 @@ Now fix $d(t)=\epsilon\sin(4\pi t/T)$ in the same experiment. Take $M$ divisible
 
 Direct multiplication gives $P=-j,Q=-i$ in the first row and $P=(1+i-j-k)/2,Q=(1-i-j+k)/2$ in the second. In both classes $C$ is a unit imaginary rotor. The commutator of imaginary quaternions is twice their cross product, so the only reunion points of departure on the continuous sphere are $q=\pm C$. Negating the starting state negates both tangents and the endpoint, preserving the turn angles. Thus exactly 24 ordered trigram pairs each have two right-angle reunion starts, giving 48 preparations including the initial state. All reach their antipodes. The other nonparallel trigram pairs reverse direction at their reunion starts. The count applies to these two words and to addresses using equal left and right trigrams.
 
+<a id="mirror-arc-same-clock-one-two-turn-spin-readout"></a>
+
+**Under which spin observations do two right-angle routes with equal clocks remain equivalent?** `MODEL` Set the metric history to $d(t)=0$ in the [common-endpoint Clifford-torus routes](#mirror-arc-clifford-common-endpoint-clock-carrier). Compare one turn, with half a run on each axis, against two turns, with a quarter on axis one, a half on axis two and a quarter on axis one. They share their spinor endpoint, proper time and round Hopf transport. Equip a traveling probe with an additional calibrated spin transport. Its generators on the two axes are perpendicular unit imaginary quaternions $I,J$. Let $u$ be the rotor parameter for a half-run on either axis. Put $X=\exp(Iu/2)$ and $Y=\exp(Ju)$. Multiplying successive factors on the right gives the probe records $U_1=X^2Y$ and $U_2=XYX$.
+
+`ARGUED` Since $U_2=X^{-1}U_1X$, any readout of the conjugacy class of an individual probe rotor gives the same result for every $u$. In a common fixed spin frame, the calibrated model gives the relative rotor $C=U_1^{-1}U_2$. The measured output-ray fidelity is invariant under a change of sign of $C$. Resolving that sign also requires a coherent comparison of the two arms with a calibrated phase reference. The relation $IJ=-JI$ gives $|U_1-U_2|=|XY-YX|=2|\sin(u/2)\sin u|$. Both records are unit quaternions, so
+
+$$
+r=\operatorname{Re} C=1-2\sin^2(u/2)\sin^2 u .
+$$
+
+Write $v$ for the imaginary part of $C$. For a pure input with Bloch vector $n$ the output rays have fidelity $r^2+(v\cdot n)^2$, by the Pauli-matrix expansion of $|\langle n|C|n\rangle|^2$. If $v\ne0$, preparing the input along $v$ gives fidelity one, while a perpendicular input gives $r^2$. For instance, $u=\pi/2$ gives $U_1=IJ$, $U_2=J$ and $C=I$. An input along $I$ gives the same output ray, and a perpendicular input gives orthogonal output rays. This distinction can be measured with the additional probe transport and the specified readout frame.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
