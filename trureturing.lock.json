@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4398dc83da4ed8b17245ce1906d4159337f86d0f",
-  "pinned_at": "2026-12-02T06:59:30Z",
+  "commit": "3af3fae4e84280c041807da257ac159da726be07",
+  "pinned_at": "2026-12-02T08:04:54Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14386,6 +14386,19 @@
       "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
       "line": 104,
       "signature": "theorem readout_energy_peak (m : Frame) : meanSquare m=(energy m+diagonalEnergy m)/16 ∧ energy m≤10*(peak m)^2 ∧ (energy m=10*(peak m)^2 ↔ twoAt m.x m.y (third m) (peak m) ∧ oneAt m.a m.b m.c (2*peak m))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision.aligned_collision": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision",
+      "name": "D5.S3.Geometry.WrappedGyroscope.MatchedRowCollision.aligned_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:dbf113224caaa0b9e61d2c152fec07626b4453a549ce51f2f5b26fbdbc09dfb8",
+      "line": 22,
+      "signature": "theorem aligned_collision (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (m : ℕ) (a b : E) (A B : Fin m → E) (hab : ‖a‖ = ‖b‖) (hdim : m < finrank ℝ E) : ∃ (R : E ≃ₗᵢ[ℝ] E) (K : Submodule ℝ E), R a = b ∧ finrank ℝ E ≤ finrank ℝ K + m ∧ (∃ x ∈ K, ‖x‖ = 1) ∧ ∀ x ∈ K, inner ℝ a x = inner ℝ b (R x) ∧ ∀ i, inner ℝ (A i) x = inner ℝ (B i) (R x)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

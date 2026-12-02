@@ -45,6 +45,18 @@ $$
 两个获胜类别族都含一对共轭方向和一根轴；对应的四次式给出对所有方向的齐次下界。其余类别组三元组各有一个给出严格上界的整数方向。两族各有 $4\cdot8\cdot4$ 种地址选择。对两地址，四次式的一个线性零因子各给出一个整系数平面；两个过原点的平面有非零整数公共方向。这两个冻结声明验证了标定门分数的最优界和两门公共盲向。完整证明由 Lean 内核检查。
 :::
 
+若每条候选路线允许拟合自己的安装，一组固定地址能排除所有共同报告吗？把第一条路线上的安装写成单位向量 $x$，第二条写成 $y$。一次带标签的测量给出两个待比较的数 $\langle a,x\rangle$、$\langle b,y\rangle$。两条主行等长，就能先把这一次读数对齐。其余各对测量行每对至多消去一个自由维度。
+
+::: {.theorem #thm-ou-waist-matched-row-collision title="两种安装在一个子空间上同读" lean="D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision.aligned_collision"}
+设 $E$ 是 $d$ 维实内积空间，$a,b\in E$ 且 $\|a\|=\|b\|$。另给 $m<d$ 对向量 $(A_i,B_i)$。存在正交线性同构 $R:E\to E$ 及线性子空间 $K\subseteq E$，使 $Ra=b$、$d\le\dim K+m$，而且 $K$ 含有单位向量。对一切 $x\in K$，有 $\langle a,x\rangle=\langle b,Rx\rangle$，并且对每一个 $i$ 都有 $\langle A_i,x\rangle=\langle B_i,Rx\rangle$。
+:::
+
+::: proof
+取关于 $(a-b)^\perp$ 的反射。等长条件使它把 $a$ 送到 $b$，在 $a=b$ 时它是恒等映射。令 $K$ 为 $m$ 个线性形式 $x\mapsto\langle A_i,x\rangle-\langle B_i,Rx\rangle$ 的共同核。秩至多为 $m$，所以核中有非零向量，归一化后即给出所需的两个单位安装 $x,Rx$。完整证明由 Lean 内核检查。
+:::
+
+`CERT` 对本节两条腰球路线，任一固定原生地址都给一对单位四维行。上述结果保证任取四个地址都有两个独立安装的有符号读数逐项相等，取平方或再施加同一点击响应也仍然相等。对特定响应 $8(1+3u-4u^2)/15$，其中 $u$ 为平方内积，实际门数还有更强的界。按六位符号的字典序以正号在前、从零起编号，地址 $4,11,15,17,24,27,28$ 能分开所有安装。其双向折叠 $u=v$ 或 $u+v=3/4$ 可用有限个有理矩阵的秩与正定性排除。另一方面，在 32 种不同的无向地址对中任取六种，906,192 种选择归为 14,848 个对称轨道，每个代表都容许等范数的非零同读解。因此在两条路线各自拟合安装、测量地址预先固定时，这台仪器恰需七个地址。[六地址碰撞与七地址分离的可复算证书](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7336469736)
+
 ## 固定相对旋子时的配对次序差
 
 现在固定相对旋子 $s=(180-19i)/181$，看每个地址在同一输入上的两次序差。从八个实部为正的 Hurwitz 半单位中选取左右门旋子 $h,k$，下文以 $g=(h,k)$ 表示地址。令 $G_g(x)=hx\bar k$、$H(x)=xi\bar x$，以 $C_g(x)=\|H(G_g(x))-G_g(H(x))\|^2$ 表示两次序输出的平方弦长。[两路线的共同输入与读数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7326479938)
