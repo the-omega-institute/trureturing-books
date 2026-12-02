@@ -809,6 +809,42 @@ The first two identities follow from the curvature formula and the third from th
 
 There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
 
+## Native geometry of the critical-line preparation
+
+### Height-dependent resolution of a native arc {#ou-native-arc-height-resolution}
+
+`MODEL` Take a positive zero ordinate $\gamma$ under classical RH. In the unit quaternion convention $q=a-jb$ for the Cayley pair $(a,b)\propto(\rho,\rho-1)$, put $t=1/(2\gamma)$ and prepare the signed spinor $p_t=(t,1,t,1)/\sqrt{2(1+t^2)}$. Choose a native address and compare signed shortest arcs between successive outputs. The arc clock measures their positive overlap. Physical use requires the signed preparation, gate and clock to be realized together.
+
+`ARGUED` On $p_t$ the addresses $110,42$ yield $q_\pm=A(t\pm i)/\sqrt{1+t^2}$ with $A=(i+k)/\sqrt2$. The signed endpoint chord is $2/\sqrt{1+t^2}$. Both endpoints have the same $i$-axis Hopf value and the same positive overlap $t/(1+t^2)$ with the seed. For common coefficients $a,b\ge0$ along the short arcs, the Hopf chord between their normalized points $ap_t+bq_\pm$ is
+
+$$
+\frac{4abt}{(1+t^2)(a^2+b^2)+2abt}.
+$$
+
+Its maximum is $2t/(1+t+t^2)$ at $a=b$. For any equally clocked endpoints $q,q'$ that share the $i$-axis report, the corresponding maximum is the midpoint chord $\|h_i(p)-h_i(q)\|\|q-q'\|/(\|p+q\|\|p+q'\|)$. This follows by writing $q'=qc$ for a unit right phase and expanding the two-dimensional complex determinant. Thus the resolution of the complete optical trace decays as $1/\gamma$ in this example as the signed endpoint chord tends to $2$.
+
+`CERT` For $0<t\le1/28$, comparing integer coefficients of the overlap numerator and the three Hopf numerators gives $20$ positive-report classes among $48$ addresses. A nonzero difference of two such quadratics has integer coefficients of magnitude at most $8$. Its leading term controls the sign because $8t+8t^2<1$. After identifying coincident signed outputs, $12$ classes have two outputs. The smallest maximum Hopf chord among the pairs with signed separation at least $1$ is exactly $2t/(1+t+t^2)$, achieved by $110,42$. The smallest over all distinct outputs is $2t^2/(2+t^2)$, achieved by $11,105$ at signed separation $2t/\sqrt{1+t^2}$.
+
+`CERT` With the $k$-axis report there are $16$ projected classes with two distinct signed outputs each. A log-time reading distinguishes the two values in every class. The sharp simultaneous decoding bounds are vector error less than $\sqrt2t/(1+t^2)$ and log-time error less than $(K/2)\log[(1+t)/(1-t)]$, with ambient vector reports and fixed $K>0$. The equal-clock addresses $2,110$ attain the first boundary and the equal-report addresses $1,770$ attain the second. In the native orbit of $p_t$, the unique coordinate axis that the known signed starting spinor sends to a coordinate axis under conjugation is the corresponding probe. Native factors permute the signed axes. Thus the recovery applies along a word when each recorded positive-overlap arc corresponds to one gate. [Exact classification, proof and replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
+### Right corners on the native orbit of a critical-line preparation {#ou-native-height-right-corners}
+
+`CERT` Fix the signed Cayley preparation $P=(t,1,t,1)$ with $0<t=1/(2\gamma)\le1/28$ and normalize it to the unit sphere. Use one acute shortest arc between successive recorded vertices, each given by some native word. An inverse native action can send the middle vertex back to $P$ and preserves the available orbit. Let $V=P\cdot P$ and let $Q,R$ be two distinct moving neighbors with $B_Q=P\cdot Q,B_R=P\cdot R>0$. The signed radial overlap defect is $F/V^2$ for $F=V(Q\cdot R)-B_QB_R$.
+
+The doubled Hurwitz multiplication gives $144$ signed orbit points. At the fixed middle there are $66$ positive-overlap moving neighbors, with $2145$ unordered pairs. Checking the integer polynomials by their first nonzero term on $0<t\le1/28$ gives $|F|\ge4t^4$. The unit-tangent cosine has absolute value at least $t^4/(1+t^2+t^4)$. If $Q\cdot R>0$, the discrepancy between the direct log time and the two-arc total is at least $-K\log(1-t^4)$. Consequently every nonzero two-leg corner in this orbit falls outside exact right replacement. These conclusions include one or two consecutive right-corner tests.
+
+The neighbors $2,110$ attain the overlap and tangent bounds with $B_Q=B_R=2t$ and $Q\cdot R=2t^2$. The neighbors $11,105$ attain the overlap and log-time bounds with $B_Q=B_R=2$ and $Q\cdot R=2-2t^2$. The bound and examples concern the measured shortest arcs. A zero spectrum supplies the prescribed input when the signed lift is realized under classical RH. [Polynomial enumeration and exact bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
+`ARGUED` Short arcs of length below $\pi/4$ stay within the six vertices over the same $t=0$ point. Distinct points at $t=0$ are separated by at least $\pi/3$, and each vertex moves by $\arctan t$. At $A=(i+k)/\sqrt2$, the stabilizing Hurwitz pairs give the six points $A(1+tv)/\sqrt{1+t^2}$ for $v=\pm i,\pm j,\pm k$. Their positive leg times are $T_s=K\log(1+t^2)$ for transverse directions and $T_r=K\log[(1+t^2)/(1-t^2)]$ for opposite directions. Thus $T_r-2T_s=-K\log(1-t^4)$. In this short-arc cluster the minimum unit-tangent cosine magnitude is $t^2/(2+t^2)$, attained by two opposite transverse neighbors. Comparing two paths with fewer than $t^{-2}-1$ nonzero arcs each, exact equality of total times forces the same number of each leg type. The difference is an integer multiple of $T_s$ plus an integer multiple of $T_r-2T_s$, and the latter contribution is strictly smaller than $T_s$ in magnitude.
+
+### Phase selection restores right corners on the same Hopf input {#ou-native-height-phase-corners}
+
+`ARGUED` Normalize $P(t)(1+si)$ to a spinor $p$ with $0<s,t\le1/28$. The added right phase leaves the $i$-axis Hopf input unchanged. Use the native words $(26,1430)$ and $(35,1365)$, which implement $G(q)=i q\bar k$ and $H(q)=k q\bar i$. These are commuting involutions. Put $u=(1-s^2)/(1+s^2)$ and $v=(1-t^2)/(1+t^2)$. Direct expansion gives $p\cdot Gp=u$, $p\cdot Hp=v$ and $Gp\cdot Hp=uv$.
+
+The route $Gp,p,Hp,HGp$ has two successive right corners. In order its vertices use $(t,-s),(t,s),(-t,s),(-t,-s)$ in the normalized preparation. The actual start thus shares the initial Hopf projection of $P(t)$. Its positive consecutive overlaps are $u,v,u$, and the direct overlap is $v$. A replacement at the first right corner preserves the clock on those two arcs. The full route's log time exceeds its direct time by $-2K\log u$. At unit angular speed the full route also exceeds the direct duration by $2\arccos u=4\arctan s$. When $s=0$ the outer legs have zero length.
+
+`CERT` A phase can also give one exact right corner whose adjacent vertices are each a single native letter from the middle. For addresses $11,105$, set $A=1-t^2-t^4$ and $B=2-2t+t^2+2t^3-t^4$. The raw overlap defect is $-4(t^4-Bs^2-As^4)$, which vanishes at $s=t^2\sqrt{2/(B+\sqrt{B^2+4At^4})}$. The two leg overlaps are positive and below one on the chosen band. [Native words, phase calculation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
 ## Calibration on real spinor rays
 
 Three calibrated rays test the bilateral frame shared by the negative component on the four prescribed mixed commutator circuits. [Preparation, stability and replay](appendix-a-hopf-fiber-clocks.md#ou-fiber-real-spinor-ray-calibration)
