@@ -158,6 +158,19 @@ The table below collects five fundamental projective anchors and their exact rat
 | $[1 : 0]$ | $1$ | $0$ | $1$ | $(-1, 0)$ | Future antipodal pole (taming $\infty$) |
 | $[-1 : 1]$ | $2$ | $1/2$ | $1/2$ | $(0, -1)$ | Southern self-dual mirror of Present |
 
+### The optimal reference direction for a spread reading {#ou-projective-spread-optimal-reference}
+
+`ARGUED` Let an unknown slope $u$ lie in $[L,U]$ with $1\le L<U$. Relative to a fixed ray at angle $\theta$, its spread reading is $D_\theta(u)=\sin^2(\arctan u-\theta)$. Since $|D_\theta'(u)|\le(1+u^2)^{-1}$, the smallest absolute derivative over the interval is at most $(1+U^2)^{-1}$ for every reference.
+
+Take $\theta_*=\arctan U-\pi/4$, whose reference slope is $(U-1)/(U+1)$. This ray is rational when $U$ is rational. Put $\Delta=\arctan U-\arctan u$. Then $D_{\theta_*}'(u)=\cos(2\Delta)/(1+u^2)$, and
+$$
+(1+U^2)\cos(2\Delta)-(1+u^2)
+=(U-u)\left(U+u-\frac{2(U-u)}{1+u^2}\right)\ge0.
+$$
+The bracket is at least $2u$ because $u\ge1$. The minimum slope derivative is therefore exactly $(1+U^2)^{-1}$, attained at $u=U$.
+
+If a reading has absolute error at most $\delta$, clipping it to the attainable range and inverting gives worst-case slope error at most $(1+U^2)\delta$. Hold the interval fixed and let $\delta\downarrow0$. For any $0<\varepsilon<1$ set $h=2(1-\varepsilon)(1+U^2)\delta$. By the uniform derivative bound on $[U-h,U]$, the two endpoints have readings that differ by at most $2\delta$ for every reference when $\delta$ is sufficiently small. Returning their midpoint at each query makes the two observation histories identical, forcing worst-case error at least $h/2$. Letting $\varepsilon\downarrow0$ gives the exact leading coefficient $1+U^2$. [Optimal rational reference derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353298783)
+
 ## 2.3 Homogeneous Circle Multiplication, Norm Multiplicativity, and Finite Farey Horizons {#sec-ch02-circle-multiplication}
 
 Points of $\mathbb{QP}^1$ do not merely sit statically on a circle—they compose by a **purely integer circle multiplication** that never translates through radians or transcendental arctangents.
