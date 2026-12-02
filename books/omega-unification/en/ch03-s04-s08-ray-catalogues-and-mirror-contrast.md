@@ -468,6 +468,26 @@ $$
 $$
 Thus fair tags with the same pairwise sharing rates also have identical three-tag records. Bias supplies the missing third moment. [Single-use ambiguity at fixed pair rates](#mirror-native-three-mode-prime-visibility)
 
+<a id="mirror-native-paired-heights-at-log-four"></a>
+
+**How many zero pairs keep the sharing measurement identifiable at a prime-power delay?** `MODEL` Use the [same-trial probes](#mirror-native-three-mode-joint-phase) with independent draws across partition blocks and unit visibility. Condition the width-one signed Poisson law on the first $H$ positive ordinates and their conjugates, counting multiplicity, with $H=\infty$ for the complete law. Put $a=M_H(s)$, $b=M_H(2s)$ and $U=\cos(s\Gamma)$. Give a selected pair of modes **equal** delays $s$. Its contrast is $a^2+(1-a^2)c_{ij}$, since one shared phase cancels between those two histories. The two-probe measurement has coefficient $A_H$ on the all-shared fraction at fixed pair rates. Write
+$$
+ B_H=1-a^2=S_H+V_H,\qquad A_H=(1-b)(1+b-2a^2)=4S_HV_H,\qquad
+ S_H=\mathbb E(1-U^2),\quad V_H=\operatorname{Var}(U).
+$$
+At $H=1$ the ordinate sign is fair and $U$ is constant. Even the entire triplet of signed ordinates then has the [fair-tag law](#mirror-native-three-mode-dictionary-tags), which depends only on the three pair rates. Additional probes using that same triplet retain the ambiguity.
+
+`CERT` For **every** $2\le H\le\infty$ and $|s-\log4|\le0.001$ one has $B_H>0.90$ and $A_H>0.80$. Thus at the same actual delay the two earlier mixtures with $c_{ij}=1/4$ and all-shared fractions $1/4,0$ differ in joint projection probability by $A_H/8>0.10$. This includes finite calibration error in a common delay. Individual preparations with different delay errors require a separate comparison.
+
+To reproduce the bound, divide the stated delay interval into eight equal intervals. For the first $256$ positive heights $\gamma_j$ give each table entry radius $3\times10^{-9}$, set $w_j=2/(1+\gamma_j^2)$, $u_j=\cos(s\gamma_j)$, and accumulate $Z_n=\sum w_j$, $F_n=\sum w_ju_j$, $G_n=\sum w_ju_j^2$ over each prefix. Outward-rounded interval substitution of $a=F_n/Z_n$, $S_n=1-G_n/Z_n$, $V_n=G_n/Z_n-a^2$ gives $B_n>0.9057$ and $A_n>0.8024$ for $2\le n\le256$. For any larger prefix its mass on these $256$ pairs is at least $r=Z_{256}/0.04614$. Nonnegativity and the law of total variance give $S_H\ge rS_{256}$ and $V_H\ge rV_{256}$. On the eight intervals $rB_{256}>0.9209$ and $r^2A_{256}>0.8286$. [Tabulated heights and their precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Full-spectrum mass bound](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+
+`ARGUED / CERT` At $s_0=\log4$ the complete-spectrum curves also have actual slope jumps. Let $a=M_\infty(s_0)$, $b=M_\infty(2s_0)$, $Z=Z_\infty$ and $J=\log2/(2Z)$. The prime powers $4,16$ give the same right-minus-left jump $J$ for the slopes of $M_\infty(s)$ and $M_\infty(2s)$ as functions of $s$. The doubled argument contributes a factor of two. Hence
+$$
+ [B'_\infty]=-2aJ\in(0.60,0.79),\qquad
+ [A'_\infty]=J\bigl(-4a(1-b)+2(a^2-b)\bigr)\in(1.03,1.62).
+$$
+Sum the first $10142$ pair weights times the two cosines, enlarging each numerator by $\pm(0.04614-Z_{10142})$, and divide by $Z\in[Z_{10142},0.04614]$. This gives $-0.05208<a<-0.04003$ and $-0.000038<b<0.01177$. Each finite-height cosine sum is analytic. If the omitted mass fraction is $t$, then $\sup_s|M_H(s)-M_\infty(s)|\le2t$ by conditioning and $\sup_s|A_H(s)-A_\infty(s)|\le24t$ by the displayed polynomial. At any fixed positive amplitude tolerance, sufficiently high finite cutoffs therefore fit the complete curve even though their exact slope jumps vanish. [Prime-power jumps of the paired explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
 <a id="mirror-native-three-record-phase-mixtures"></a>
 
 **If all overlaps of three path records are known, can a single use of the junction identify the mechanism that produced them?** `MODEL` At the [equal-clock three-mode junction](#mirror-native-three-axis-coherent-cut), label $j$ is retained while the environment enters a unit state $e_j$. The path may be prepared and measured arbitrarily, and the environment is discarded after that use. For $G_{jk}=\langle e_j,e_k\rangle$ linear in its second argument, the $jk$ entry of the path density matrix is multiplied by $G_{kj}$. Applying random scalar phases $z_j$ of unit magnitude to the paths and averaging also gives this form, with $G_{jk}=\mathbb E(\bar z_j z_k)$.
