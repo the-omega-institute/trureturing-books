@@ -347,6 +347,115 @@ def certify_eight_critical_pages(u):
     print(f"Eight-page minimum certified margins (outer/inner): {margins}/{SCALE}.")
 
 
+def certify_quartic_nine_pages(u):
+    """Certify the critical cover for the shifted nine-page construction."""
+    from itertools import combinations
+
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    beta = h/j
+    w_max = Interval.rational(Fraction(1, 8)).sqrt()
+
+    raw_a = (
+        (99998, -588, 40), (316, 80488, 59343),
+        (-99998, 551, -69), (-322, -80501, -59326),
+        (0, 0, 1), (0, 0, 1), (0, 0, -1), (0, 0, -1),
+    )
+    raw_b = (
+        (588, 99998, -193), (1185, -59343, 80480),
+        (551, 99998, -135), (1189, -59325, 80493),
+        (99988, -1574, 0), (1139, 99994, 0),
+        (99987, -1588, 0), (1184, 99993, 0),
+    )
+
+    def cross(a, b):
+        return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+
+    def subtract(a, b):
+        return tuple(x-y for x, y in zip(a, b))
+
+    def unit(axis):
+        # Scale before taking the interval reciprocal of the norm.
+        magnitude = max(map(abs, axis))
+        assert magnitude > 0
+        coordinates = tuple(Interval.rational(Fraction(x, magnitude)) for x in axis)
+        norm = sum(x.square() for x in coordinates).sqrt()
+        return tuple(x/norm for x in coordinates)
+
+    cofactors = []
+    for i in range(4):
+        a, b, c = raw_a[:i]+raw_a[i+1:4]
+        cofactors.append((-1)**i*dot(a, cross(b, c)))
+    assert min(cofactors) > 0
+    print(f"Quartic nine-page positive spanning cofactors: {cofactors}.", flush=True)
+
+    frames = []
+    for a, seed in zip(raw_a, raw_b):
+        aa, ab = dot(a, a), dot(a, seed)
+        b = tuple(aa*y-ab*x for x, y in zip(a, seed))
+        frames.append((unit(a), unit(b), unit(cross(seed, a))))
+
+    # The origin is interior by the cofactor relation among the first four axes.
+    # Every supporting facet contains three affinely independent vertices.
+    axial = unit((100000, 17, -2))
+    vertices = [tuple(h*x+sign*j*y for x, y in zip(a, b))
+                for a, b, normal in frames for sign in (1, -1)]
+    vertices.extend((axial, tuple(-x for x in axial)))
+    outer_count, outer_margin = 0, SCALE
+    for a, b, c in combinations(vertices, 3):
+        normal = cross(subtract(b, a), subtract(c, a))
+        for sign in (1, -1):
+            n = tuple(sign*x for x in normal)
+            distance_numerator = dot(n, a)
+            if any(dot(n, subtract(vertex, a)).lo > 0 for vertex in vertices):
+                continue
+            margin = distance_numerator.square()-h.square()*sum(x.square() for x in n)
+            assert distance_numerator.lo > 0 and margin.lo > 0
+            outer_count += 1
+            outer_margin = min(outer_margin, margin.lo)
+    print(f"Quartic nine-page outer hull: {outer_count} oriented triples, "
+          f"minimum squared margin {outer_margin}/{SCALE}.", flush=True)
+
+    # Cover the six full cube faces, without assuming rotational symmetry.
+    side = 2**15
+    chart_counts, chart_margins = [], []
+    for face in range(3):
+        for sign in (-1, 1):
+            stack = [((-side, side), (-side, side), (0, side))]
+            visited, least = 0, SCALE
+            while stack:
+                box = stack.pop()
+                visited += 1
+                assert visited <= 200000, ("quartic nine-page box budget", face, sign, box)
+                coordinates = [Interval.rational(Fraction(lo, side), Fraction(hi, side))
+                               for lo, hi in box]
+                direction = coordinates[:2]
+                direction.insert(face, Interval.rational(sign))
+                norm = sum(x.square() for x in direction).sqrt()
+                w = coordinates[2]*w_max
+                margin = 0
+                for frame in frames:
+                    c, p, q = (dot(axis, direction)/norm for axis in frame)
+                    if c.lo <= 0:
+                        continue
+                    bounds = critical_weighted_margins(c, p.square(), q.square(), w, beta)
+                    margin = min(c.lo, *(bound.lo for bound in bounds))
+                    if margin > 0:
+                        break
+                if margin > 0:
+                    least = min(least, margin)
+                    continue
+                axis = max(range(3), key=lambda i: (box[i][1]-box[i][0])*(2 if i < 2 else 1))
+                lo, hi = box[axis]
+                mid = (lo+hi)//2
+                assert lo < mid < hi, ("unresolved quartic nine-page box", face, sign, box)
+                for half in ((mid, hi), (lo, mid)):
+                    stack.append(box[:axis]+(half,)+box[axis+1:])
+            chart_counts.append(visited)
+            chart_margins.append(least)
+    print(f"Quartic nine-page inner cover: {sum(chart_counts)} boxes ({chart_counts}).")
+    print(f"Quartic nine-page minimum certified margins: {chart_margins}/{SCALE}.")
+
+
 def unit_vector(vector):
     length = sqrt(dot(vector, vector))
     return tuple(x/length for x in vector) if length > 1e-15 else vector
@@ -528,6 +637,7 @@ def certify_critical_book():
     critical_root = Interval.rational(lower, upper)
     certify_critical_private_fits(critical_root)
     certify_eight_critical_pages(critical_root)
+    certify_quartic_nine_pages(critical_root)
 
 
 def main():

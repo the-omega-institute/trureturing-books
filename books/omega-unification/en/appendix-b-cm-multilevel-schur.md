@@ -280,7 +280,33 @@ $$
 
 The incompatible bounds exclude every positive scalar Gamma sufficient certificate for this fixed split, including $\theta=5/8$. The finite $2048$-cell $5/8$ comparison remains valid; the new obstruction uses $4096$-cell directions it did not test. It proves neither that either condition is individually impossible nor that the complete Weil form has a negative direction.
 
-This obstruction concerns the sufficient conditions that replace the entire inverse cost by $\theta^{-1}\mathsf C$. A trial solve for the signed operator, followed by a bound on its remaining error, can retain the actual response in different coarse-cell directions. We now derive this alternative condition and its complete residual.
+### The Smallest Eigenvalue of the Complete 4096-Cell Compression {#sec-ou-appb-cm-4096-toeplitz}
+
+The complete signed matrix $\mathsf T_{4096}$ itself has a positive but smaller margin than the one certified on $1024$ cells. In the orthonormal cell basis, the bounds are
+
+$$
+\frac{3079}{10^9}<\lambda_{\min}(\mathsf T_{4096})<\frac{3080}{10^9}.
+$$
+
+This is a rational certificate with a written proof (`ARGUED`). It uses the existing $4096$-cell coefficient intervals, including the complete Gamma kernel, all $322$ signed arithmetic terms and the three primitive corrections. The lower bound checks all directions on the finer grid. The upper bound shows that the $1024$-cell floor $1/100000$ cannot be used on that grid. [Original coefficient enclosures](https://github.com/the-omega-institute/trureturing-books/issues/5765) · [Finite certificate](https://github.com/the-omega-institute/trureturing-books/issues/5835)
+
+Let $d_j$ be the integer midpoint numerator at lag $j$, using denominator $2\cdot10^{40}$. Subtract from $d_0$ both the required lower floor in these units and an upper bound on the absolute row-sum error of the midpoint. If the original endpoints are $\ell_j,h_j$ in units of $10^{-40}$, the integer allowance for that error is $(h_0-\ell_0)+2\sum_{j>0}(h_j-\ell_j)$. Positive definiteness of the resulting Toeplitz matrix $T$ certifies the lower bound for every matrix in the input intervals.
+
+Use rounding to the nearest integer with ties rounded upwards. Set $Q=2^{80}$, $p_0=(Q)$ and $r_0=(Qd_0)$. At order $m$, append a zero to $p_{m-1}$ to obtain $\widetilde p$. Append $s_m=\sum_{j<m}d_{m-j}(p_{m-1})_j$ to $r_{m-1}$ to obtain $\widetilde r$. If $J$ reverses the $m+1$ coordinates, use
+
+$$
+\begin{aligned}
+k_m&=\operatorname{round}\left(-\frac{Q s_m}{(r_{m-1})_0}\right),\\
+p_m&=\operatorname{round}\bigl(\widetilde p+(k_m/Q)J\widetilde p\bigr),\\
+r_m&=\operatorname{round}\bigl(\widetilde r+(k_m/Q)J\widetilde r\bigr).
+\end{aligned}
+$$
+
+The last coordinate of the extended action is exactly $s_m$. Reversal commutes with each leading Toeplitz block $T_{m+1}$. A bound $e$ for the previous maximum coordinate error therefore grows by at most $(1+|k_m|/Q)e$ before rounding. Start at $e=0$, and at each step replace it by $\lceil(1+|k_m|/Q)e\rceil+\lceil(|d_0|+2\sum_{j>0}|d_j|)/2\rceil+1$. The second term covers rounding the entries of $p_m$, and the last term covers rounding the action entries. This encloses $T_{m+1}p_m$ around $r_m$ at every order.
+
+Use $Jp_m/Q$ as column $m$ of an upper triangular basis, padding with zeros. Its diagonal is one. An off-diagonal Gram entry is bounded by the earlier column's absolute sum times a bound for the later column's action on the earlier coordinates. All these bounds use the complete signed matrix. In the original coefficient units, the Gram diagonal is greater than $0.4589$ throughout and each off-diagonal absolute row sum is below $0.001291$. Strict diagonal dominance proves positive definiteness. For the upper bound, run the same rounded recurrence on the midpoint shifted only by $3080/10^9$, stopping when the first component of $r_m$ is nonpositive. It stops at order $4095$. Direct evaluation of this integer vector against the original coefficient intervals gives a Rayleigh quotient between $3.0796736\cdot10^{-6}$ and $3.0796739\cdot10^{-6}$. The same lower bound holds on the detail subspace $P_{4096}-P_{256}$. The signed residual criterion below can therefore use $H_{4096}\succ0$ as its finite input.
+
+The scalar obstruction concerns the sufficient conditions that replace the entire inverse cost by $\theta^{-1}\mathsf C$. A trial solve for the signed operator, followed by a bound on its remaining error, can retain the actual response in different coarse-cell directions. We now derive this alternative condition and its complete residual.
 
 ### Applying the Gamma Bound Only to the Signed Solve Residual {#sec-ou-appb-cm-signed-residual-certificate}
 
