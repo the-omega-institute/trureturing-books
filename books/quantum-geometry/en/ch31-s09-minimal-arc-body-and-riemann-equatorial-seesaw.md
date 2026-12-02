@@ -168,6 +168,24 @@ For the minimax estimates, the leg length and its calibrated height vary continu
 
 In the $B$ coordinate the short-leg branch extends to $B\in[\tau^2,10\tau^2]$ with $\ell\asymp\tau$. For any two parameter settings compatible with one report, each pair of true readings differs by at most $2\eta$. First compare the two locations at the same $B$. Correcting the change in $B$ introduces at most $O(\tau^2\eta)$ in $J$ and $O(\tau^3\eta)$ in $|D|$. The two secant bounds at fixed $B$ give $\big||s_1|^2-|s_2|^2\big|\lesssim\eta/\tau^4$ and $\big||s_1|-|s_2|\big|\lesssim\eta/\tau^5$. The implicit inverse has $|\partial_B\ell|\lesssim\tau^{-1}$ and $|\partial_s\ell|\lesssim\tau^3|s|$, so the leg lengths differ by at most $O(\eta/\tau)$. The height bound follows from $|dt/d\ell|\asymp\tau^{-2}$. The midpoint of the compatible extremes estimates each target. For the lower bounds, pair the waist with a nearby point sharing $B=B(0,3\tau/2)$ and pair nearby leg lengths at a fixed location. Separation by a sufficiently small constant times the stated bounds lets the two settings share their midpoint report.
 
+### Two reports and the height resolution of one diagonal {#sec-ch31-9-minimal-clock-report}
+
+Let $A_{\max}=\max(A_+,A_-)$. The two reports $B,A_{\max}$ suffice to recover the reflection class and the leg length with the same error orders as the three-report scheme. On the short-leg branch at fixed $B=b$, $A_{\max}-B=J+|D|/2$. Both components increase on the positive half-band. For $0\le s_1\le s_2$ the increment of the combined contrast is therefore comparable to $b^2(s_2^2-s_1^2)+b^{5/2}(s_2-s_1)$. Its derivative with respect to $b$ is $O(b)$, so correcting for a change in $B$ gives the same bounds as for three reports. The same pairs at fixed $B$ near the waist and at fixed location with nearby leg lengths give the lower bounds. The count is of reports. Taking the maximum requires both raw candidates or a prior orientation calibration that selects the longer diagonal. To recover both continuous coordinates from a single real continuous report, take a small circle in the interior of the parameter plane. Some antipodal pair on that circle has the same report.
+
+Suppose the instrument reports $\sqrt B,\sqrt{A_{\max}}$ with absolute length error at most $\varepsilon$ per report. Every true diagonal length in the scale window is comparable to $\tau$. The difference of squared readings equals the length difference times the sum of the two true lengths. Comparing pairs of settings that can share a report thus replaces the squared-reading error scale by $\eta\asymp\tau\varepsilon$ in both bounds. The minimax error for $|s|$ is $\asymp\min\{U,\sqrt{\varepsilon/\tau^3},\varepsilon/\tau^4\}$, and that for spectral height is $\asymp\min\{\tau^{-1},\varepsilon/\tau^2\}$. The two waist error rates cross at $\varepsilon\asymp\tau^5$.
+
+With the fixed label $A_+$, the function $A_+-B=J+D/2$ at fixed $B=b$ is strictly convex. Its derivative is negative at the waist and positive at a fixed point farther into the half-band. The unique minimum is at $s_b=\sqrt b\,K_m''(0)/(2^{5/2}G''(0))+O(b^{3/2})$, obtained by expanding the derivatives of the even $J$ and odd $D$ at the waist. There are equal readings on the two sides of the minimum. At fixed $B$ the leg length increases strictly with $s>0$ because $B_\ell>0$ and $B_s=-K_t'(s)\ell^4/3+O(\ell^6s)<0$. The two locations consequently give different calibrated heights.
+
+With $B=b$ fixed, the largest exact height ambiguity can also be computed. Let $\ell_0=\ell(0,b)$ and $H=K_m''(0)$. As a common reading rises from the minimum to the waist value, the left position decreases and the right position increases. The farthest pair is the waist and its matching point on the other branch. Dividing the change of $J+D/2$ from its waist value by $s$ and expanding gives $s_2=\ell_0 H/(2G''(0))+O(\ell_0^3)$. The implicit branch at fixed $b$ gives $\ell(s,b)-\ell_0=K_t''(0)\ell_0^3s^2/24+O(\ell_0^3s^4+\ell_0^5s^2)$. Since $dt/d\ell=-\ell^{-2}+O(1)$, the largest height difference is $K_t''(0)H^2\ell_0^3/[96G''(0)^2]+O(\ell_0^5)$.
+
+The report $B$ alone can still distinguish prescribed heights that are far enough apart. For the regular band $|s|\le U$ and fixed $\ell$ its range is exactly $[B(U,\ell),B(0,\ell)]$. Fix the greater height $t_2$ and let $t_*$ be the height of the short-leg root of $B(U,\ell(t_*))=B(0,\ell(t_2))$. For $t_1<t_2$ an exact common report is possible precisely when $t_2-t_1\le t_2-t_*$, where
+
+$$
+t_2-t_*=\frac{K_t(U)-K_t(0)}{12t_2}+O(t_2^{-3}).
+$$
+
+Substitution in the equation for $B$ gives $\ell(t_*)-\ell(t_2)=[K_t(U)-K_t(0)]\ell(t_2)^3/12+O(\ell(t_2)^5)$. The derivative $t'(\ell)=-(t^2+1/4)$ gives the height threshold. With absolute error at most $\eta$ in each report, the exact common-report condition is $B(U,\ell(t_1))-B(0,\ell(t_2))\le2\eta$.
+
 ---
 
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
@@ -254,6 +272,39 @@ Seen through minimal circular-arc geometry (`MODEL`), $\sigma = \frac{1}{2}$ rev
 ::: {.viz src="minimal-arc-body-riemann-seesaw-sandbox" preset="theta-lift-m-step-seesaw-sqrt-balance" height="520"}
 **$m$-Step $\theta$-Lift Chain Seesaw Balance and the $x^{1/2}$ Square-Root Saddle (`theta-lift-m-step-seesaw-sqrt-balance`).** At benchmark scale $X = 64$, the violet spindle $\mathcal{B}_\Omega$ carries two magenta polar entry flares $X/m$, $m$ violet middle rungs, and the cyan total-error chain above the ink seesaw beam carrying $X/m$ and $m$, paired on the right-hand plate with the decaying magenta curve $X/m$, rising violet line $m$, and cyan sum envelope; at the unique square-root saddle $m_* = \sqrt{X} = 8$ (`8 + 8 = 16 = 2√64`) the chain lies flush on the spindle and the beam stands level, while dragging the right-end amber handle away from $m_*$ tilts the beam across under- and over-segmented regimes (see [@thm-ch31-arc-rh-omega-axiom-free-anchors]).
 :::
+
+### Which finite Li readings retain radial displacement? {#sec-ch31-9-li-radial-projection}
+
+For actual nontrivial zeta zeros, take the classical Riemann hypothesis as the input that puts their Cayley rotors $z=1-1/\rho$ on the unit circle. To compare the finite readings of [the Li–sagitta model](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen), use synthetic quartets at phases $\pm\theta_j$ and radial logarithms $\pm\eta_j$. Radial projection sends both radii to one and retains every occurrence. One quartet contributes $4-4\cos(n\theta_j)\cosh(n\eta_j)$ to the $n$th Li sum. Its difference from the projected sum is $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$.
+
+Take $K$ quartets with $\theta_j=(2j+1)\pi/(2K)$ for $0\le j<K$ and a common radial displacement $\eta>0$. The $2K$ unit phases are the roots of $z^{2K}=-1$. Their $n$th power sum vanishes unless $n=2Km$, where it is $2K(-1)^m$. Consequently the first $2K-1$ Li readings agree exactly with the unit-phase projection. The first differing reading is $2K$, and the first negative reading is $4K$.
+
+The first difference cannot be delayed further for $K$ quartets. The original and projected monic root polynomials have degree $4K$, constant coefficient one and reciprocal coefficients, since the quartets are closed under inversion. Newton identities recover the first $2K$ coefficients from the first $2K$ power sums. Reciprocity supplies the rest. Equality of those Li readings would make the multisets coincide.
+
+The inverse map is $\rho=1/(1-z)$. For $z=e^\eta e^{i\theta}$ the half-plane offset and height are
+
+$$
+\operatorname{Re}\rho-\tfrac12=-\frac{\sinh\eta}{2(\cosh\eta-\cos\theta)},\qquad
+\operatorname{Im}\rho=\frac{\sin\theta}{2(\cosh\eta-\cos\theta)}.
+$$
+
+The points lie in the open strip if $\cos\theta<e^{-|\eta|}$. Taking $\eta=\alpha(\pi/(2K))^2$ with fixed $0<\alpha<1/2$ gives this condition. At the smallest phase the offset magnitude tends to $\alpha$ and the height is asymptotic to $2K/\pi$. The exact equality of the early finite readings therefore persists at a fixed nonzero limiting offset in this synthetic comparison.
+
+With the same phases calibrated in advance and separate small displacements $\eta_j$, only $K$ specified readings are needed to recover the squared displacements $u_j=\eta_j^2$. Use frequencies $\nu_0=2K$ and $\nu_i=i$ for $1\le i<K$. Let $U$ be the orthogonal cosine matrix with row zero constant $1/\sqrt K$ and entries $\sqrt{2/K}\cos(i\theta_j)$ in the other rows. Since $\cos(2K\theta_j)=-1$, the $2K$th Li residual supplies the constant row. After dividing each residual by $-2\nu_i^2$, applying the row normalization and reversing the sign of the constant row, the data are
+
+$$
+F_i(u)=\sum_j U_{ij}\frac{2(\cosh(\nu_i\sqrt{u_j})-1)}{\nu_i^2}.
+$$
+
+The leading term in $U^{\mathsf T}F(u)$ is $u$. The term of degree $m\ge2$ is $2U^{\mathsf T}\operatorname{diag}(\nu_i^{2m-2})Uu^{\circ m}/(2m)!$. Thus on $0\le u_j\le M$ the Euclidean Lipschitz constant of the remainder $R(u)=U^{\mathsf T}F(u)-u$ is at most $\sinh z/z-1$ for $z=2K\sqrt M$. At $z\le1$ this gives the lower Lipschitz bound $2-\sinh1$ on the normalized data map. For an open-strip comparison, choose the upper bounds of the closed estimation box so that $\cos\theta_j<e^{-\eta_j}$ holds throughout.
+
+If the calibrated unit baseline is known and each raw Li reading has error at most $\varepsilon$, normalization gives a Euclidean error bound
+
+$$
+\varepsilon\left[\frac1{64K^5}+\frac1{2K}\sum_{n=1}^{K-1}\frac1{n^4}\right]^{1/2}.
+$$
+
+For normalized data $y$, iterate $v\mapsto\Pi(U^{\mathsf T}y-R(v))$, where $\Pi$ projects onto the admitted box. Projection is nonexpansive and the map is a contraction. Its squared-displacement error is bounded by the normalized data error divided by $2-\sinh1$. Taking square roots gives coordinatewise radial error bounds. Fewer than $K$ continuous real readings cannot identify arbitrary displacements on an open $K$-dimensional box by invariance of domain. A common radial displacement is exactly invisible to the first $K-1$ selected frequencies, which explains the role of the $2K$th one.
 
 ---
 
