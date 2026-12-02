@@ -987,6 +987,20 @@ Here the local travel speed fixes $\nu$, and waiting adds no arclength. A single
 
 `ARGUED` The full attainable proper-time interval is $[7/6,4/3]$. The speed cap gives $\nu\le1/2$, bounding the clock deficit by $1/2$. Constant speed maximizes proper time at the other end. To realize any target $\tau_*$ inside, take the moving parameter $q=T-\tau_*\in[1/3,1/2]$ and travel at $v_q=2q/(1+q^2)$. Split the remaining time $T-1/v_q$ equally between pauses at the quarter and three-quarter marks. Each half takes exactly $T/2$. The transported spatial trace stays fixed and the clock deficit is exactly $q$. Every rational reading in the interval can be realized with rational speed and rational waits. Predicting a particular reading from the equatorial width of the minimal arc body requires a rule that fixes the local speed from that width.
 
+<a id="mirror-arc-clock-delay-and-memory-fringes"></a>
+
+**How can interference measure the clock difference for the [two trips along the same arc](#mirror-minimal-arc-time-profile)?** `MODEL` Prepare the two histories coherently with equal weights. Let $\theta$ be a controlled phase, and couple the clock phase as $\omega\tau$. The apparatus leaves normalized memory states $m_A,m_B$. Write $q=\langle m_A|m_B\rangle$ and take $\delta=\tau_B-\tau_A=-1/6$ from the clock example. Balanced recombination gives the plus port probability
+$$
+p_+(\theta,\omega)=\tfrac12[1+\mathrm{Re}(q e^{i(\theta+\omega\delta)})].
+$$
+Orthogonal memory records give probability one half at each unconditioned port. Reading memory in the $(m_A\pm m_B)/\sqrt2$ basis instead gives conditional plus-port probabilities $(1\pm\cos(\theta-\omega/6))/2$. The two subsets have fringes half a period apart that cancel when pooled.
+
+`ARGUED` At each frequency take two phase settings and form
+$$
+z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
+$$
+If the memory overlap stays constant and nonzero, then $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$. Two distinct frequencies determine the unknown delay modulo $2\pi/|\omega_2-\omega_1|$. A prior interval narrower than that period identifies it uniquely. A frequency-dependent memory phase enters the same ratio as a clock delay. This two-history model specifies a measurable record, a basis for reading the memory and the port probabilities associated with each observation.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
