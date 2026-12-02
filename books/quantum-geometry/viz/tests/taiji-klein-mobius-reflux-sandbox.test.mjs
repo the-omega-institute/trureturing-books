@@ -132,7 +132,7 @@ const reflect = (q) => product(conjugate(q), iUnit);
 const columns = Array.from({ length: 4 }, (_, i) => reflect(Array.from({ length: 4 }, (_, j) => Number(i === j))));
 const orientation = determinant(columns[0].map((_, i) => columns.map((v) => v[i])));
 const reflected = reflect([1, 2, 3, 4]);
-check('throat isometry q̄ i sends (w, x, y, z) to (x, w, −z, y) with determinant −1',
+check('throat reflection q̄ i sends (w, x, y, z) to (x, w, −z, y) with determinant −1',
   orientation === -1 && Number(bench.jDet) === orientation && same(reflected, [2, 1, -4, 3])
   && bench.jKeep.formula === `(${reflected.join(', ').replaceAll('-', '−')})`, JSON.stringify(bench.jKeep));
 
@@ -272,7 +272,7 @@ for (const station of [0, 2, 4]) {
     residual < 1e-10 && minGap > 1.69 && close(lift.dwMin, minGap, 1e-9) && close(lift.dwMax, maxGap, 1e-9)
     && close(lift.gap, lambda * minGap, 1e-9) && lift.lambda === lambda
     && pairs.three >= lift.pairs3 && lift.pairs3 > 0 && pairs.four === 0 && lift.pairs4 === pairs.four
-    && (await readout('roLift')).includes(`sampled min Δw ≈ ${minGap.toFixed(3)} · ${lift.pairs3} → 0`),
+    && (await readout('roLift')).includes(`Δw ≥ ${minGap.toFixed(3)} · ${lift.pairs3} → 0`),
     JSON.stringify({ lift, minGap, maxGap, residual, pairs }));
 }
 await lab.context().close();
