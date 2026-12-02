@@ -1,0 +1,46 @@
+# Oriented Right-Angle Diagonals on the Arc Body
+
+[Sectional curvature and radial clock errors](appendix-a-arc-body-transport.md#ou-body-radial-clock-curvature)
+
+## Oriented right-angle diagonals and finite-scale recovery of the reflection class {#ou-body-oriented-diagonal}
+
+`ARGUED` On the three-dimensional regular boundary, center the meridional arclength $u$ at the waist and fix an angular ray. The metric is $du^2+f(u)^2g_{S^2}$ with $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2>0$. At $p$ choose the meridional direction $E=\partial_u$ and an orthonormal angular pair $F_1,F_2$. With leg length $\ell>0$, take three squared intrinsic geodesic distances.
+
+$$
+A_\pm=d\bigl(\exp_p(\pm\ell E),\exp_p(\ell F_1)\bigr)^2,\qquad
+B=d\bigl(\exp_p(\ell F_1),\exp_p(\ell F_2)\bigr)^2.
+$$
+
+Set $J_\ell=(A_++A_-)/2-B$ and $D_\ell=A_+-A_-$. The actual past–future reflection preserves $J_\ell$ and reverses $D_\ell$. Reflections of the angular sphere give $J_{-\ell}=J_\ell$ and $D_{-\ell}=-D_\ell$. The signed reading requires a prior choice of meridional orientation. The absolute reading $|D_\ell|$ serves on reflection classes.
+
+**Derivation.** In normal coordinates let both endpoint vectors $X,Y$ be $O(\ell)$ and use the sign convention in which positive sectional curvature gives positive $R(X,Y,Y,X)$. The Jacobi expansion of the metric gives quadratic and cubic terms $-R(w,z,z,w)/3$ and $-(\nabla_zR)(w,z,z,w)/6$, with position $z$ and velocity $w$. On the straight coordinate chord $z=(1-t)X+tY$, the area element $w\wedge z$ is constant and $\int_0^1z\,dt=(X+Y)/2$. The geodesic differs from the chord in position and velocity by $O(\ell^3)$. The first variation of Euclidean energy vanishes, and the difference in the curvature corrections is $O(\ell^6)$. Hence
+
+$$
+d(\exp_pX,\exp_pY)^2
+=|X-Y|^2-\tfrac13R(X,Y,Y,X)-\tfrac1{12}(\nabla_{X+Y}R)(X,Y,Y,X)+O(\ell^6).
+$$
+
+The meridional sectional curvature is $K_m=-f''/f=2+1/f$ and the purely angular sectional curvature is $K_t=(1-(f')^2)/f^2=(2+1/f)^2/2$. Angular reflection fixes the meridional direction and cancels the angular derivative in the fifth-order coefficient. Along a meridian, $E$ and the unit angular frame are parallel, giving the derivative $K_m'(u)$. For sufficiently small $\ell$ on a fixed compact regular band $|u|\le U$, local squared distances are smooth in the endpoints and have uniform Taylor remainders including the stated derivatives with respect to $u$. The parities give
+
+$$
+J_\ell=\tfrac{\ell^4}{3}(K_t-K_m)+O_{C^2}(\ell^6),\qquad
+D_\ell=-\tfrac{\ell^5}{6}K_m'(u)+O_{C^1}(\ell^7).
+$$
+
+Both $K_m$ and $K_t-K_m=1/f+1/(2f^2)$ have positive second derivative with respect to $u$, since $f''=-(2f+1)<0$. Thus $-D_\ell$ is strictly increasing. The even function $J_\ell$ has second derivative comparable to $\ell^4$. For $0\le u\le v\le U$, the two reading differences are comparable to $\ell^4(v^2-u^2)$ and $\ell^5(v-u)$, respectively, with constants depending only on the band. At fixed small scale the exact unsigned reading determines $|u|$, and the exact signed reading also determines its sign.
+
+If the reported $J_\ell$ and $|D_\ell|$ each have absolute error at most $\varepsilon$, the minimax absolute error for $|u|$ is of order $\min\{U,\sqrt{\varepsilon/\ell^4},\varepsilon/\ell^5\}$. The midpoint of the feasible coordinate range gives the upper bound. The waist and a point at a sufficiently small constant times that minimum can share a report, giving the lower bound. Inversion of the oriented difference alone has gain of order $\ell^{-5}$. The two readings give comparable error bounds at $\varepsilon\asymp\ell^6$.
+
+For meridional and angular legs $a,b$, the oriented difference satisfies $D(a,b)=a^3b^2[-K_m'(u)/6+O_{C^1}(a^2+b^2)]$. Angular reflection makes the difference even in $b$, and interchange of the meridional endpoints makes it odd in $a$. The difference vanishes at $b=0$. The first variation of squared distance and meridional–angular orthogonality give $\partial_aD(0,b)=0$. Smooth division by $a^3b^2$ leaves a function even in both lengths, whose value at the origin comes from the fifth-order expansion. For fixed total length $a+b$ away from the waist, the leading magnitude of the oriented difference is largest at $a:b=3:2$. With $\lambda=a/(a+b)$, dividing the magnitude by $|u|(a+b)^5$ gives a positive multiple of $\lambda^3(1-\lambda)^2$ plus a uniform $O_{C^2_\lambda}((a+b)^2)$ perturbation. The leading maximum is unique and nondegenerate, so the optimum for sufficiently short finite total length has $a/(a+b)=3/5+O((a+b)^2)$. The difference vanishes at the waist, where optimizing its meridional derivative gives the same ratio.
+
+### Sixth-order diagonal difference in one plane at the waist {#ou-body-waist-fixed-plane}
+
+A great circle in the angular sphere sweeps out a totally geodesic surface fixed by an angular reflection. At the waist the curvature gradient vanishes and the curvature Hessian is $K_m''(0)\,du^2$, with $K_m''(0)=16+12\sqrt2$. Use the two-dimensional space form of curvature $K_m(0)$ as reference. In the respective normal coordinates the radial Jacobi scalar solves $j''+Kj=0$, $j(0)=0$, $j'(0)=1$. Expanding $j^2/r^2$ gives the leading metric difference $-\operatorname{Hess}K_m(z,z)|w\wedge z|^2/20$. The waist reflection composed with angular reflection makes the metric even, with remainder $O(|z|^6|w|^2)$. Both minimizing geodesics differ from the coordinate chord in position and velocity by $O(\ell^3)$. Bounding the difference of squared distances with the two minimizing paths permits integration of the leading metric difference along the chord with error $O(\ell^8)$.
+
+Rotate a positively oriented orthonormal frame in this same plane by $\theta=\pm\pi/4$ and take legs of length $\ell$. Write $C_+,C_-$ for the resulting squared diagonal lengths. Along both chords $|w\wedge z|^2=\ell^4$, while the mean squared meridional coordinates are $\ell^2/6$ and $\ell^2/2$, respectively. The two reference distances agree, giving
+
+$$
+C_+-C_-=\tfrac{K_m''(0)}{60}\ell^6+O(\ell^8).
+$$
+
+If a radial clock is exactly additive for all sufficiently short equal-leg right joins in this fixed plane, continuous rotation makes the clock constant between the two diagonal lengths. The midpoint of this interval varies continuously with $\ell$ and tends to zero, so the clock is locally constant throughout a short distance interval and hence constant there. Additivity forces that constant to vanish.

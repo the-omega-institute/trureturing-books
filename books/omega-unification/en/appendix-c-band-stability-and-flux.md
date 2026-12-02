@@ -6,6 +6,8 @@ This continuation records the sharpened directional flux enclosure and the first
 
 **Directional flux enclosure (CERT).** Analytic averaging in the third base coordinate followed by directed integration of the equal-weight average of the two cross-term signs, each over a full first-quadrant square, gives $\mathcal J/(8\pi)\in(0.05926775416,0.05926775994)$. The integration uses a pointwise bound on cells meeting the amplitude threshold and a fourth-derivative Simpson bound on smooth cells. [#3886](https://github.com/the-omega-institute/trureturing-books/issues/3886#issuecomment-7338752383)
 
+<a id="appc-equal-weight-square-samples"></a>
+
 ## Equality and stability for small equal-weight samples {#first-band-small-samples-calculations}
 
 Take the open centered square of side $2/3$ on the two-dimensional torus. Begin with all eight nonconstant first-band Fourier coefficients zero, then allow small error for samples with one hit. [Sampling and hit counts](appendix-c.md#sec-ou-appc-first-band-samples)
