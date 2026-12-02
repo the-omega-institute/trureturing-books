@@ -204,6 +204,30 @@ $$
 
 The pair at height $2T$ and offsets $\pm\delta$ attains this value. Thus the radial tolerance for the continuous comparison family is $\eta<a_*(T,\delta)/2$, whose upper endpoint is asymptotic to $\delta/(8T^2)$ at fixed $\delta$. A specified zero catalogue uses its actual amplitude $a$ in the exact test. Realizing the continuous extremizer with a zeta zero catalogue remains open.
 
+#### The radial test with missing and corrupted observations {#sec-ch38-12-reciprocal-radii-outliers}
+
+**Finite radial readout (`MODEL`).** Let $W_h(r)$ be the narrowest interval width containing at least $h$ entries of the log-radius list $r$, counted with multiplicity, with $W_0=0$. Allow at most $e$ erasures and at most $k$ arbitrary corruptions among the surviving entries. Each hypothesis may have its own unknown common gain. A report of length $\ell$ is compatible with the zero template exactly when $\max(0,n-e)\le\ell\le n$ and $W_{\max(0,\ell-k)}(y)\le2\eta$.
+
+Put $q=e+2k$ and $h=\max(0,n-q)$. The zero template and $r$ can give the same report exactly when
+
+$$
+W_h(r)\le4\eta.
+$$
+
+At least $h$ positions are good under both descriptions. The clean radii at these positions lie within $2\eta$ of the difference of the gains. For the converse choose $h$ entries in a shortest interval, center the gain difference on their range and report the midpoint of the two adjusted clean values there. Erase up to $e$ other entries and partition the remaining positions into two sets of size at most $k$. On each such set use the clean value under the hypothesis for which it is good. For a fixed observed erasure pattern, restrict the list to the survivors and use their number in place of $n$, with no further erasures.
+
+Suppose the full list is reciprocal and at least $m$ pairs have magnitude at least $a>0$. The sharp minimum of $W_h(r)$ over such lists is
+
+$$
+\begin{cases}
+2a & q<m,\\
+a & m\le q<\min(2m,\lceil n/2\rceil),\\
+0 & q\ge\min(2m,\lceil n/2\rceil).
+\end{cases}
+$$
+
+Fewer than $m$ omissions leave an extreme of each sign. Fewer than $2m$ omissions leave at least one extreme. When fewer than $\lceil n/2\rceil$ entries can be omitted, the jointly good subset has more than $\lfloor n/2\rfloor$ entries. It cannot lie wholly on one strict side of zero, so that remaining extreme gives width at least $a$. For the first two branches, take $m$ entries of each sign at magnitude $a$ and fill the remainder with zeros. In the second branch omit one extreme sign. In the third branch one can either keep just zeros when $q\ge2m$, or populate both signs with $\lfloor n/2\rfloor$ entries and keep a single sign when $q\ge\lceil n/2\rceil$. Thus uniform separation holds exactly when the displayed width exceeds $4\eta$. The continuous strip has these sharp thresholds with $a=a_*(T,\delta)$, realized by model pairs at height $2T$. For a prescribed zeta zero catalogue the criterion uses its own shortest width.
+
 ### Exact height recovery on a band and on its zero catalogue {#sec-ch38-12-memory-rh-zero-catalogue}
 
 **Conditional finite projection model (`MODEL`).** Under classical RH, use either of the scalar readings $f=d$ or $f=s$ above. If the true height belongs to a nonempty compact set $X\subseteq[T,2T]$ and the reading has absolute error at most $\varepsilon$, the deterministic minimax height error is
