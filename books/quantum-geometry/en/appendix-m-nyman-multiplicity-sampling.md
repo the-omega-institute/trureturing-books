@@ -130,3 +130,20 @@ A higher moment bound still permits two weight sequences with exponentially clos
 The difference of the two conditional generating functions is $2^{1-n}z^n(1-z)^n$. Substituting $z=1-y$ gives the absolute profile difference $\lambda 2^{1-n}[y(1-y)]^n$. The bounds $y(1-y)\le 1/4$ and $y(1-y)\le y$ give a profile gap of at most $\lambda 8^{1-n}y$. In the full-line integral, $y=r/(1+u^2)$ with $0\le r\le1$, so the gap between the integrals is at most $\pi\lambda 8^{1-n}$. Equal first moments cancel the constant term. Multiplying by $1+k\le2$ gives $\|C_w-C_v\|_\infty\le2\pi\lambda 8^{1-n}$. [Frozen witness theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability)
 
 For an error tolerance $\delta$, choose $n$ proportional to $\log(1/\delta)$. The examples give a lower inverse modulus at least of order $(\log(1/\delta))^{1-q}$ and rule out a uniform Hölder inverse of any positive exponent on this class. The first moments agree within each pair, and their common value can vary with $n$. This result concerns abstract multiplicity weights. An application to actual zeros also requires a realization of the multiplicity distributions.
+
+**Logarithmic stability under a joint moment cap.** Fix an integer $q\ge1$. Let $w,v$ be nonnegative weights on the positive multiplicities, with summable $q$-th moments whose sum is at most four. There is a constant $A_q>0$ depending only on $q$ such that, for any $0<\delta<1$, the uniform curve error $\|C_w-C_v\|_\infty\le\delta$ implies
+$$
+\sum_{m\ge1}m|w_m-v_m|\le \min\{4,A_q[\log(1/\delta)]^{1-q}\}.
+$$
+The two masses and first moments may differ. For $q=1$ the estimate is a constant bound. For $q\ge2$ it tends to zero as the tolerance decreases. On the smaller class of probability weights with each moment at most two, the parity construction and this upper bound give the same logarithmic order. [Frozen logarithmic stability theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentStability.bounded_moment_coefficient_stability)
+
+Write $f=F_w-F_v$ and $g=G_w-G_v$. The reading at $k=0$ gives $4\pi$ times the difference of first moments. Subtracting this contribution from the curve difference bounds $|g(r)|$ by $2\delta$ at every depth. The first moments sum to at most four, and $0\le F_w(y)\le yS_1(w)$ gives the second bound $|g(r)|\le 4\pi r$. Take the geometric mean of the two bounds and apply Abel composition. Its denominator $r\sqrt{z-r}$ cancels the factor $\sqrt r$ in the geometric mean, leaving the kernel $1/\sqrt{r(z-r)}$ of integral $\pi$. Thus for $0<z\le1$,
+$$
+\left|\int_0^z f(y)y^{-3/2}\,dy\right|\le\sqrt{8\pi\delta}.
+$$
+
+For $z\in[3/4,1]$, average to the left over an interval of length $h$, with $0<h\le1/2$. The sum of the first moments bounds the variation of $f$, so the values on that interval differ from $f(z)$ by at most $4h$. The weight $y^{-3/2}$ is at least one on the interval. The difference of the two primitive values then gives $|f(z)|\le 2\sqrt{8\pi\delta}/h+4h$. For small tolerances, taking $h=\delta^{1/4}$ controls the profile uniformly, including at $z=1$.
+
+The profile difference gives $\sum_{m\ge1}(w_m-v_m)t^m=f(1)-f(1-t)$. The uniform profile bound applies at both points. Truncate after $2N$ terms. On $0\le t\le1/100$ the discarded terms have combined absolute value at most $4(1/100)^{2N+1}$. After an affine change to $[-1,1]$, the Chebyshev endpoint derivative bound controls the coefficients at the original origin. For the first $N$ terms the contribution of truncation remains exponentially small. For small tolerances, choosing $N$ proportional to $\log(1/\delta)$ controls the contribution of the observation error to those terms. The higher moments bound the remaining first-moment weighted distance by $4/(N+1)^{q-1}$. At larger tolerances the first moments bound the full weighted distance by four.
+
+The estimate uses the full observation interval, including $k=0$. Applying the upper bound to actual zeros requires checking the higher moment bound for the chosen weights. Transferring the lower bound also requires a realization of its witness weights.
