@@ -351,6 +351,27 @@ The signed pair count identifies simultaneous negation of the two factors. The p
 
 Restricting the preparation domain to a single gate orbit can enlarge the stabilizer. On the orbit of $[1]$, the test $x\mapsto ix\bar i$ reads one on the four coordinate rays and zero on the eight half-unit rays. Conjugation by $(1+i+j+k)/2$ preserves those two sets. On the full rational domain, $[1]$ and $[1+i]$ both read one but their conjugated rays read one and zero.
 
+### Minimum number of test words for projective rigidity {#sec-ch38-12-memory-native-three-word-rigidity}
+
+**Finite projection model (`MODEL`).** Use the three one-step words with factor pairs $(u,u),(v,u),(w,v)$, where $u=(1+i+j+k)/2$, $v=(1+i-j-k)/2$, and $w=(1+i+j-k)/2$. Put $A=i+j+k$, $B=i-j-k$, and $C=i+j-k$. Their centered symmetric parts are proportional to $L_AR_A,L_BR_A,L_CR_B$. Each test has a nonzero scalar center. A carrier preserving its readout equivalence therefore commutes with its symmetric part.
+
+**Common commutant (`ARGUED`).** Let $n=A\times B$. An operator commuting with the first two tests also commutes with $L_n$, obtained by taking the pure part of their product in the left factor. The products $L_eR_f$ for $e,f\in\{1,i,j,k\}$ form an orthogonal basis of real endomorphisms, as follows from $\operatorname{tr}(L_pR_q)=4\operatorname{Re}(p)\operatorname{Re}(q)$. Only $1$ and $n$ span the left factors commuting with $n$. The operator thus has the form $X=R_q+L_nR_r$. Commutation with $L_AR_A$ gives $Aq=qA$ and $Ar=-rA$, since $nA=-An$ and the left factors $A,nA$ are independent.
+
+Write $C=an+p$ with $p\perp n$. Both $a$ and $p$ are nonzero. The commutator with $L_CR_B$ has independent left factors $C,1,np$, and the corresponding right coefficients are $Bq-qB$, $-a\|n\|^2(Br-rB)$ and $Br+rB$. Thus $r=0$ and $q$ commutes with both $A$ and $B$, so $q$ is real. The only orthogonal carriers are $I,-I$. The rational-input equivalence theorem above gives the same conclusion using rational preparations.
+
+To see that two test words are insufficient on $O(4)$, take the spectral plane projection $P$ of one nonconstant test and the symmetric involution $J$ with the two spectral planes of the other. Choose a unit eigenvector $x$ of the compression $PJP$ on $\operatorname{ran}P$. Then the span of $x,Jx$ is invariant under both $P$ and $J$, since $PJx$ is a multiple of $x$ and $J^2=I$. It is nonzero and has dimension at most two. The orthogonal map that changes sign on this span and fixes its orthogonal complement commutes with both symmetric parts, and is distinct from $I,-I$. A constant readout leaves every orthogonal carrier. Thus the full orthogonal group requires three tests.
+
+For the native group, use $(u,u)$ and $(w,v)$. On each side the two distinct body diagonals have trivial intersection of their order-three tetrahedral stabilizers. Only central units remain in the two lifts, giving $I,-I$. Every one-word test leaves at least nine projective native actions by the preceding table. Thus the native group requires two tests.
+
+**Finite replay (`CERT`).** For the three symmetric parts $M_i$, form $\mathcal C(X)=([M_i,X])_{i=1}^3$ in the matrix-unit basis, using Frobenius norms. The leading principal minors of all sixteen orders of $\mathcal C^*\mathcal C+\Pi_I-(7/16)I_{16}$ are positive over the rationals, with $\Pi_I$ denoting projection onto the scalar line. This gives the bound $\mathcal C^*\mathcal C\ge 7/16$ on trace-zero matrices. Consequently,
+
+$$
+\min_{\sigma=\pm1}\|H-\sigma I\|_{\rm op}
+\le \frac8{\sqrt7}\left(\sum_{i=1}^3\|H^*M_iH-M_i\|_{\rm F}^2\right)^{1/2}.
+$$
+
+Indeed, with $\alpha=\operatorname{tr}(H)/4$, the distance to the nearer scalar sign is at most $2\|H-\alpha I\|_{\rm F}$, since $\|H-\alpha I\|_{\rm op}\ge1-|\alpha|$. Each conjugation discrepancy equals its commutator discrepancy in Frobenius norm.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
