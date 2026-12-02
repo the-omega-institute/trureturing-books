@@ -870,17 +870,7 @@ $$
 
 - <a id="mirror-arc-orthogonal-repeated-turn-query-limit"></a> [若可以重复输运同一枚指针，并在两次输运间调整它，多久能分辨离散绕行方位？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-orthogonal-repeated-turn-query-limit)
 
-<a id="mirror-arc-all-hurwitz-holonomy-alias-classes"></a>
-
-**对[同一族自旋联络](#mirror-arc-octant-spin-connection-strength)，把所有原生路径都查一遍，能认证连续空间的平坦性吗？** `MODEL` 在二十四个带符号赫维茨旋子构成的群 $G$ 上，每一步可沿短大圆弧从 $x$ 到任意 $y\ne-x$。令 $h=x^{-1}y$，边输运为 $h^{-t}$，沿短弧选定幂。用校准参照区分自旋回指的 $+1$ 和 $-1$。
-
-`ARGUED` 每条原生闭路都回到 $+1$，恰好等价于
-$$
-t\equiv0\quad\text{或}\quad t\equiv1\pmod{12}.
-$$
-八分球闭路先迫使 $t$ 是模四余零或一的整数。此时取各段输运逆并按路径次序相乘，得到增量的普通整数幂 $h^t$。若所有闭路都平凡，从恒等元沿任一路径相乘就定义一个群同态。确实，将一条路径左平移不改变各步增量，故路线拼接给出乘法。对缺少的单步增量 $-1$ 可用 $i^2$，该同态也在此取 $(-1)^t$。
-
-若 $t\equiv0\pmod4$，四元子群 $Q_8$ 全映为恒等。于是 $h$ 和 $uhu^{-1}$ 对每个 $u\in Q_8$ 有相同的像，同时普通幂满足 $(uhu^{-1})^t=uh^tu^{-1}$。因此 $h^t$ 与 $Q_8$ 对易，只能是 $\pm1$。取六阶元 $h=(1+i+j+k)/2$ 得 $3\mid t$。若 $t\equiv1\pmod4$，同态在 $Q_8$ 上恒等，故 $h^t$ 与 $h$ 对 $Q_8$ 作相同共轭，得 $h^{t-1}\in\{\pm1\}$，于是 $3\mid(t-1)$。反过来，群中各元的阶都整除十二；上式的两类参数在原生边上逐条重现 $t=0$ 或 $t=1$ 的输运。这解释了为何 $t=12$ 时全部原生自旋闭路都平凡，而连续联络仍有曲率。
+- <a id="mirror-arc-all-hurwitz-holonomy-alias-classes"></a> [对同一族自旋联络，把所有原生路径都查一遍，能认证连续空间的平坦性吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-all-hurwitz-holonomy-alias-classes)
 
 <a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
 
@@ -895,93 +885,25 @@ $$
 
 区块内只要存在一次标记，忽略各步 $O(m/n)$ 的门演化后，所有标记合起来都等于一次对角投影 $\mathcal D$，因为 $\mathcal D^2=\mathcal D$。有标记区块的概率是 $O(1/n)$，因此这一近似对单块平均演化的误差为 $O(n^{-2})$，常数可依赖固定的 $m$。未标记区块按长度 $m/n$ 的相干门演化，从而连续观察方程中的强度正好是 $\kappa_m$。先对每个固定 $m$ 作细分极限，再令 $m$ 增加，有 $\kappa_m\sim cb/\sqrt{\pi m}$。同一零点留在观察者时钟中越久，独立起作用的记忆标记就越稀疏。
 
-<a id="mirror-arc-shared-unknown-reference-two-detours"></a>
+- <a id="mirror-arc-shared-unknown-reference-two-detours"></a> [若原生四方位的零方向没有对准实验室，重复自旋输运中还能读到格点吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-shared-unknown-reference-two-detours)
 
-**若原生四方位的零方向没有对准实验室，[重复自旋输运](#mirror-arc-orthogonal-repeated-turn-query-limit)中还能读到格点吗？** `MODEL` 每趟实验的格点整体转过均匀角 $\theta_0$。两条路线分别独立选取四个格点之一，但共享 $\theta_0$。对照制备为两条路线各自独立选取连续均匀方位。允许多次调用同一路线的固定输运，将调用安排预先指定。对任一单独路线取边缘分布，所得方位在两个模型里都是整圆均匀。
+- <a id="mirror-arc-two-rational-triangles-exact-flatness"></a> [增加一条有理路线，能否排除原生闭路的平坦假象？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-two-rational-triangles-exact-flatness)
 
-`ARGUED` 对两路线的谐波 $e^{i(k\theta_1+l\theta_2)}$，格点平均要求 $k,l$ 各为四的倍数，而共同零方位平均又要求 $k+l=0$。第一次有信息的阶数组合为 $(4,-4)$ 和 $(-4,4)$。若沿每条路线仅送入相同的初始极化 $i$，至少每路四枚指针才能访问它。恰取四枚时，两种两路联合态之差为 $(|1111,0000\rangle\langle0000,1111|+\text{其厄米共轭})/256$，迹距离为 $1/256$。
+- <a id="mirror-arc-rational-waypoint-random-spin-test"></a> [在有理中点的检验中，若观察者每次随机选一个中点，有限精度能否稳定识别所有原生平坦假象？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-rational-waypoint-random-spin-test)
 
-允许自由选输入和中途控制时，每次正向输运最多为该路线的密度矩阵增加两阶谐波，故至少各需两次调用。各用两次时，仅有每条路线内全升或全降、两路彼此符号相反的两条振幅历史可形成上面的一对谐波。交叉项的公共系数是 $1/16$，两向量在提出振幅系数后，范数乘积至多 $1/2$，由第一次调用前的两种极化概率给出。因此终点迹距离至多 $1/32$。先将一枚 $|+\rangle$ 自旋在第一路用两次，再在第二路用两次。每路的两次调用之间翻转自旋，在转到第二路时直接接续。两条极端历史范数相等且末端正交，得到等先验最优正确率 $33/64$。这项读数只需两条路线在同一观测框架中选定，不需要知道它们共享的零方向。
+- <a id="mirror-arc-logarithmic-rational-waypoint-bank"></a> [在随机中点检验中，已知 $1\le |k|\le K$ 时，要用多少个固定中点才能保证平均暗端口概率至少 $1/4$？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-logarithmic-rational-waypoint-bank)
 
-<a id="mirror-arc-two-rational-triangles-exact-flatness"></a>
+- <a id="mirror-arc-three-rational-waypoints-thirty-six"></a> [对 $1\le |k|\le36$，固定中点的最少数量能否精确算出？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-three-rational-waypoints-thirty-six)
 
-**增加一条有理路线，能否排除[原生闭路的平坦假象](#mirror-arc-all-hurwitz-holonomy-alias-classes)？** `MODEL` 仍只检验联络族 $A_t=t\omega$。先测八分球路线 $1\to j\to i$ 相对直达 $1\to i$ 的自旋回指，再允许一个原生目录之外的有理中点 $m=(3+4j)/5=\exp(j\alpha)$，用同一参照测 $1\to m\to i$。有 $\cos\alpha=3/5$，而 $\alpha/\pi$ 无理，否则 $e^{i\alpha}$ 为单位根，其与倒数之和 $2\cos\alpha=6/5$ 会是有理代数整数。
+- <a id="mirror-arc-prime-throat-signed-octant-word"></a> [同样的生成元各用一次，观察者凭什么读出弧段的拼接顺序？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-prime-throat-signed-octant-word)
 
-`ARGUED` 第一次准确读到 $+1$ 后，$t$ 必为模四余零或一的整数。第二条绕行的末腿长 $\pi/2$，生成元是 $m^{-1}i=i\cos\alpha+k\sin\alpha$。若 $t\equiv0\pmod4$，直达及末腿输运均为恒等，闭路为 $\exp(-jt\alpha)$。若 $t\equiv1\pmod4$，直达逆与末腿的乘积为 $m$，闭路为 $\exp[-j(t-1)\alpha]$。由 $\alpha/\pi$ 无理，两次同时准确回到 $+1$ 恰好给出 $t=0$ 或 $t=1$。在设定的联络族里，这两者正是曲率为零的全部参数。
+- <a id="mirror-arc-klein-throat-prime-denominator-gap"></a> [允许任意插入咽喉翻转，能否替代可生成性沙盘里缺少的素数弧？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-throat-prime-denominator-gap)
 
-有限精度仍须另计。取 $6\alpha/\pi$ 的连分数收敛分母 $q$，令 $t=12q$。全部原生路径读数与 $t=0$ 相同，第二条闭路到恒等的四元数距离却可小至 $2\pi/q$ 以内，因为 $12q\alpha$ 与某个 $2\pi$ 的整数倍相差至多 $2\pi/q$。当 $q$ 增大，曲率系数 $t(t-1)$ 可以无界。两个有理三角形给出精确辨识；要把仪器容差换成曲率上界，还需掌握参数范围或更多测量。
+- <a id="mirror-arc-klein-spin-periodic-unfolding-control"></a> [克莱因缝合与 $720^\circ$ 自旋复原，能否单独迫使平面展开失去平移周期？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-spin-periodic-unfolding-control)
 
-<a id="mirror-arc-rational-waypoint-random-spin-test"></a>
+- <a id="mirror-arc-klein-prime-eight-meridian-words"></a> [在素数旋子与咽喉门实验里，七次旋转与一次翻转的全部排列都能区分吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-prime-eight-meridian-words)
 
-**在[有理中点的检验](#mirror-arc-two-rational-triangles-exact-flatness)中，若观察者每次随机选一个中点，有限精度能否稳定识别所有原生平坦假象？** `MODEL` 已知全部原生回指精确平凡，所以 $t=12k$ 或 $t=1+12k$，$k\in\mathbb Z$。相对直达路，经过 $m=\exp(j\alpha)$ 的绕行在这两类里都有闭路 $\exp(-12kj\alpha)$。相对于标定参照作相干比较，暗端口概率为 $p(\alpha)=[1-\cos(12k\alpha)]/2$。
-
-`ARGUED` 若在 $(0,\pi/6)$ 上连续均匀采样，则 $k=0$ 时暗端口恒零，每个非零 $k$ 却都有 $\mathbb E p=1/2$，因为积分正好覆盖整数个余弦周期。对任意固定的可数离散取样律，包括只支持有理坐标中点的律，存在任意大的 $k$ 使 $\mathbb E p$ 任意接近零。取有限多个中点使剩余概率小于 $\delta$。由有限维环面上的同时逼近，存在任意大的 $k$ 使所有选中相位 $12k\alpha$ 同时接近 $2\pi$ 的倍数；若它们有共同精确周期，取其倍数即可。未选中点对均值的贡献至多为 $\delta$。
-
-若已知 $|k|\le K$，$K\ge1$ 为整数，则可改用有限有理标定。取 $M=K+1$ 个目标角 $\alpha_r=(r+1/2)\pi/(6M)$，$0\le r<M$，等权采样。单位根求和使每个 $1\le|k|\le K$ 的平均暗端口概率为 $1/2$。在同一圆弧上各选一个角度相差至多 $\varepsilon$ 的有理坐标点，两种平均读数之差至多 $6K\varepsilon$。故 $\varepsilon\le1/(24K)$ 即可为所有这些非零参数保证至少 $1/4$ 的暗端口概率。
-
-<a id="mirror-arc-logarithmic-rational-waypoint-bank"></a>
-
-**在[随机中点检验](#mirror-arc-rational-waypoint-random-spin-test)中，已知 $1\le |k|\le K$ 时，要用多少个固定中点才能保证平均暗端口概率至少 $1/4$？** `MODEL` 允许事先选定中点 $\alpha_l$ 及非负归一化权重，端口概率为 $p_k(\alpha_l)=[1-\cos(12k\alpha_l)]/2$。取 $K\ge1$ 为整数。
-
-`ARGUED` 若中点数为 $m$，把每个相位圆分成六个半开等区间。对 $j=0,\ldots,K$，将 $m$ 维相位向量 $(12j\alpha_l\bmod 2\pi)_l$ 投入 $6^m$ 个方盒。若 $K+1>6^m$，有两向量共盒，指标差给出某个 $1\le k\le K$，使每个相位离零均小于 $\pi/3$。该 $k$ 的所有端口概率均小于 $1/4$。所以至少需要 $\log_6(K+1)$ 个中点。
-
-反向取 $m=\lceil32\log(2K)\rceil$ 个角，在 $(0,\pi/6)$ 独立均匀采样、等权使用。对每个正 $k\le K$，均值为 $1/2$，Hoeffding 不等式使样本均值小于 $3/8$ 的概率至多为 $e^{-m/32}$。对 $K$ 个正指标求并，失败概率至多 $1/2$。选一份成功样本，各角用误差至多 $1/(48K)$ 的有理圆点替代，平均读数的改变量至多 $1/8$。因此固定有理中点数的最优量级为 $\log(K+1)$。给定有理圆点，可以用复数有理幂的实部直接验算每个 $k$ 的保证。
-
-<a id="mirror-arc-three-rational-waypoints-thirty-six"></a>
-
-**对 $1\le |k|\le36$，[固定中点的最少数量](#mirror-arc-logarithmic-rational-waypoint-bank)能否精确算出？** `ARGUED` 取三个等权有理圆点
-$$
-z_1=(35+12i)/37,\qquad z_2=(40+9i)/41,\qquad z_3=(285+68i)/293 .
-$$
-使用它们的辐角作上一实验的中点参数。平均暗端口概率为 $p_k=(3-\sum_l\operatorname{Re}z_l^{12k})/6$。以下全有理递推可复算证书：对每个 $z_l$ 置 $C_0=1,\ C_1=\operatorname{Re}z_l^{12}$，依次作 $C_{j+1}=2C_1C_j-C_{j-1}$ 至 $j+1=36$，逐列合成 $p_j$。正指标中的唯一最小值出现在 $j=16$，满足 $255/1000<p_{16}<256/1000$，故所有目标指标均超过 $1/4$。若只取两个中点，$37>6^2$ 给出某个正指标让两处读数同时低于 $1/4$。在所指定的加权端口实验里，恰需三个设置。
-
-<a id="mirror-arc-prime-throat-signed-octant-word"></a>
-
-**同样的生成元各用一次，观察者凭什么读出弧段的拼接顺序？** `MODEL` 从信息可生成性沙盘取范数五素数旋子 $1+2i$。此处让它在四元数寄存器上左乘为 $A(q)=(1+2i)q$；原沙盘在空间方向上用旋子共轭。用三次正交切割所得的八分球符号标记空间分量，另保留四个归一化坐标平方。取 $w>0$ 的输出代表元以固定整体符号。[§30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js) · [§30.7](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/octant-taiji-sphere-nesting-sandbox/main.js)
-
-把咽喉门取为 $J(q)=\bar q i$，即 $J(w,x,y,z)=(x,w,-z,y)$。从 $q=(0,1,1,1)$ 出发，直接用整数计算得到
-$$
-A(Jq)=(1,2,-3,-1),\qquad J(Aq)=(1,-2,-3,-1).
-$$
-`ARGUED` 两个输出的模方都为 $15$，全部四个坐标平方份额都为 $(1,4,9,1)/15$。两者却分别落在空间八分球 $(+,-,-)$ 和 $(-,-,-)$。相对共同腰部射线 $(1,1,0,0)$ 的平方投影 $(w+x)^2/(2\|q\|^2)$ 给出 $3/10$ 和 $1/30$。仅多保留这个有理读数，便能看到次序差 $4/15$。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js)
-
-再在两条指令末尾各接六个相同的 $A$，所得都是七次 $A$ 加一次 $J$。用已知的共同旋转作逆标定，仍给出同一读数差。这个安排借用 Spectre／Mystic 计数矩阵第一列的七与一作为受控字数。Chair44 的七外围加一中心是空间装配规则；判断拼法是否合法及是否非周期，还需分别使用相应拼片的匹配条件。这里检验的是从计数能恢复多少顺序信息。[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
-
-<a id="mirror-arc-klein-throat-prime-denominator-gap"></a>
-
-**允许任意插入[咽喉翻转](#mirror-arc-prime-throat-signed-octant-word)，能否替代可生成性沙盘里缺少的素数弧？** `MODEL` 从整数四元数 $q=1$ 出发。每个素数步用 §30.6 的六个范数五旋子之一左乘，其他步骤可任选 $J(q)=\bar q i$ 或整数坐标的带符号置换。以霍普夫方向 $H(q)=qi\bar q/\|q\|^2$ 读终点。目标是沙盘中的 $T=(3,4,12)/13$。[§30.6 正文](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s06-information-generability-and-missing-arc-gaps.md) · [素数旋子与目标的沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/arc-completeness-missing-gap-sandbox/main.js)
-
-`ARGUED` 用过 $d$ 个素数步后，$q=(w,x,y,z)$ 仍为整数，模方为 $n=5^d$，独立于其间的翻转与拼接次序。故 $H(q)=(A,B,C)/n$，其中
-$$
-A=w^2+x^2-y^2-z^2,\qquad B=2(xy+wz),\qquad C=2(xz-wy).
-$$
-因 $13\nmid n$，无法精确达到 $T$。还可给出定量检验：$A$ 为奇数，$B,C$ 为偶数，故正整数 $13n-3A-4B-12C$ 至少为二。两个方向都是单位矢量，因此
-$$
-\|H(q)-T\|\ge\frac{2}{\sqrt{13\cdot5^d}} .
-$$
-这是固定素数步数的弦距下界，随深度增加趋于零。若两个候选读数的欧氏误差都至多为 $\varepsilon<1/\sqrt{13\cdot5^d}$，两个误差球便分离。开放范数十三的旋子 $(2,2,-1,2)$ 后，从起点一步就有 $H=T$。改变中途观察的符号和开放一种新的素数生成元，对精确可达性产生的效应可以由这个目标直接区分。
-
-<a id="mirror-arc-klein-spin-periodic-unfolding-control"></a>
-
-**克莱因缝合与 $720^\circ$ 自旋复原，能否单独迫使平面展开失去平移周期？** `MODEL` 在整点方格上取 $a(x,y)=(x+1,y)$、$b(x,y)=(-x,y+1)$。沿 $a,b$ 识别得到紧致平坦克莱因瓶，因为 $bab^{-1}=a^{-1}$，且 $b^2$ 是竖直平移二。给第 $r$ 行的格子加两种独立标记。第一种是 [§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) 的咽喉作用 $J^r(1,2,3,4)$，第二种是一个内部自旋参照 $i^r$，表示同轴半周旋转的连续提升。水平一步保持两种标签，跨行滑移使它们各前进一步。
-
-`ARGUED` 两步后横向咽喉坐标换号，自旋标签也取得负号；四步后两种标签都复原。平面覆盖上带完整标签的图形仍有彼此独立的平移周期 $(1,0),(0,4)$。在每格内附上同一套局部八分球标记，并按各行的翻转传送，四行周期仍成立。这里的自旋是附在格子上的内部参照，其变换已明确指定。
-
-[§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) 的 Spectre 与 Chair44 因而给出了另一项可单独检验的要求：在各自的维数中，边界或接触规则究竟排除了哪些全局平移。上面的周期例子没有使用这两套拼片规则。它给出一张可以与非周期展开比较的对照图形，即使观察者已经保留了取向反转和自旋回程也可使用。
-
-<a id="mirror-arc-klein-prime-eight-meridian-words"></a>
-
-**在[素数旋子与咽喉门实验](#mirror-arc-prime-throat-signed-octant-word)里，七次旋转与一次翻转的全部排列都能区分吗？** `MODEL` 把寄存器限制在子午面 $z=w+ix$，以单位长度标定 $A(z)=e^{i\theta}z$，$\tan\theta=2,\ 0<\theta<\pi/2$。咽喉操作为 $J(z)=i\bar z$。取初值 $1$，先作 $h$ 次旋转，再过一次咽喉，最后作 $7-h$ 次旋转，$0\le h\le7$。所有位置均作为抽象门序列开放。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js) · [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
-
-`ARGUED` 子午面上 $J^2=1$ 且 $JAJ=A^{-1}$，故终点为 $z_h=i e^{i(7-2h)\theta}$。因 $\cos(2\theta)=-3/5$，$\theta/\pi$ 为无理数，否则单位根及其倒数之和 $2\cos(2\theta)=-6/5$ 将是有理代数整数。因此八个终点在射影线上也两两不同。只读两个坐标平方，则恰好将 $h$ 与 $7-h$ 配对，留下四个结果。这是因为两指数 $u,v$ 的 $\sin^2(u\theta)$ 与 $\sin^2(v\theta)$ 相等恰需 $u=\pm v$。共同腰部射线的投影是 $[1-\sin(2(7-2h)\theta)]/2$，每一对中的两值严格不同。八分球符号与腰部读数因而可以补回在平方坐标中丢失的手性。
-
-<a id="mirror-arc-klein-word-growth-and-octree"></a>
-
-**第一级数到八个的两种展开，在第二级还能数到同样多吗？** `MODEL` 采用 [§30.9 的替换计数](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)，令 $(S_d,M_d)^\mathsf T=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)^d(1,0)^\mathsf T$。把这些数用作[子午面门实验](#mirror-arc-klein-prime-eight-meridian-words)的旋转和咽喉门数量，开放具有相同计数的全部指令顺序。固定初始射线 $[1:0:0:0]$。在子午面上读取 $(w^2,x^2)/(w^2+x^2)$，另用斜向窗口 $[1:1:0:0]$ 读取 $(w+x)^2/[2(w^2+x^2)]$。另将 [§30.7 的嵌套](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 中的八分支规则作比较。原沙盘在 $L_{\max}$ 截止。为比较增长率，这里将该规则形式地延伸到任意深度，第 $d$ 层有 $8^d$ 个空间地址。
-
-`ARGUED` 由于 $J^2=1,\ JA=A^{-1}J$，每个门词可写成 $A^eJ^{M_d\bmod2}$，其中 $e$ 在 $-S_d,-S_d+2,\dots,S_d$ 中。对 $d\ge1$ 至少有一次 $J$，可在两组旋转之间放一次 $J$，把其余 $J$ 放在同一端，因而每个指数都能取到。旋转角与 $\pi$ 之比无理，所以有 $S_d+1$ 条可辨射影射线；坐标平方只读得 $|e|$，结果有 $\lfloor S_d/2\rfloor+1$ 种。每对非零相反指数的 $wx$ 异号，斜向窗口能把两者区分开。第一层 $(7,1)$ 给出八条射线和四个平方读数；第二层 $(55,8)$ 给出五十六条射线、二十八个平方读数，而八叉地址已到六十四。替换矩阵的主特征值为 $4+\sqrt{15}<8$，故 $(S_d+1)/8^d\to0$。
-
-上述计数分别针对指令终点及空间地址。子午面上的咽喉翻转两次复原；离开子午面，$J^2(w,x,y,z)=(w,x,-y,-z)$。检验 $720^\circ$ 自旋复原还需跟踪旋转的连续自旋提升与中心符号。仅凭替换计数，无法判定 Spectre 或 Chair44 拼接的平移周期。
+- <a id="mirror-arc-klein-word-growth-and-octree"></a> [第一级数到八个的两种展开，在第二级还能数到同样多吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-klein-word-growth-and-octree)
 
 <a id="mirror-arc-norm-five-dense-two-axis-approximation"></a>
 
