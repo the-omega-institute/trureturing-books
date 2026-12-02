@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "a6b8961118b25e11f0d597c1571a0c0b3a48fcc3",
-  "pinned_at": "2026-12-02T04:56:10Z",
+  "pinned_at": "2026-12-02T05:24:42Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -30562,6 +30562,32 @@
       "statement_id": "sha256:4afe43b854e2458ef67f9357e4f8b808f2257340b1afb27d2212da242bca7b99",
       "line": 416,
       "signature": "theorem sphere_two_open_orthogonality_free_cover_lower_six {k : ℕ} (U : Fin k → Set (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x, ∃ i, x ∈ U i) (hfree : ∀ i, OrthogonalityFree (U i)) : 6 ≤ k"
+    },
+    "D5/S3/TotalVariation/AffineClassIdentifiability.signed_collision": {
+      "module": "D5/S3/TotalVariation/AffineClassIdentifiability",
+      "name": "D5.S3.TotalVariation.AffineClassIdentifiability.signed_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:6ac387c3b7a964f5144333957d29db70843af4b9e99426e63bb961233ec857a7",
+      "line": 102,
+      "signature": "theorem signed_collision {n d : ℕ} (C : Columns n d) (s : Fin n → Bool) (w : Weights n) (hw : ∀ i, 0≤w i) (hp : 0 < sideMass s w) (hb : sideMass s w=sideMass (fun i => !(s i)) w) (hc : observe C (fun i => if s i then w i else -w i)=0) : ∃ p q : Weights n, law p ∧ law q ∧ observe C p=observe C q ∧ sideMass s p=1 ∧ sideMass s q=0 ∧ IsLeast (Set.range (pairRisk C s p q)) (1/2:ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/AffineClassIdentifiability.spanning_class": {
+      "module": "D5/S3/TotalVariation/AffineClassIdentifiability",
+      "name": "D5.S3.TotalVariation.AffineClassIdentifiability.spanning_class",
+      "kind": "theorem",
+      "statement_id": "sha256:6ac387c3b7a964f5144333957d29db70843af4b9e99426e63bb961233ec857a7",
+      "line": 64,
+      "signature": "theorem spanning_class {n d : ℕ} (C : Columns n d) (label : Fin n → ℕ) (r : ℕ) (spans : ∀ i, C i ∈ affineSpan ℝ (C '' {k | label k=r})) (f : ℕ → ℝ) : identifiable C (fun i => f (label i)) ↔ ∀ i, f (label i)=f r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/TotalVariation/DataProcessing.total_variation_channel_le": {
       "module": "D5/S3/TotalVariation/DataProcessing",

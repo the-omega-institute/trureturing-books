@@ -97,3 +97,28 @@ $$
 $$
 
 The integral near zero is entire in $z$. Above $X=1$, subtract $F_\lambda(1)$ inside the integral. The assumed rate makes the remaining integral holomorphic for $\operatorname{Re}z>1/2$. Restoring $F_\lambda(1)/(z-1)$ gives the original expression, with a possible pole only at $z=1$ in this half-plane. At a nontrivial zero $\rho$ to the right of the critical line the two powers in $F_\lambda(\rho)$ have different moduli and the Gamma factor is nonzero. The right-hand side would have a pole there. The functional equation excludes zeros on the other side of the critical line. At any fixed positive observation time, the mode reading $e^{-t\Phi_N(\lambda)}$ gives the same criterion, since $-\log(y)/t$ has a bounded derivative near its positive limiting value.
+
+## Positive theta scale averaging of the prime-power clock {#ou-actual-positive-theta-clock}
+
+`ARGUED` At mesh $X$, evaluate the clock exponents at meshes $Xe^t$ and take a positive weighted average. This adds the jump rates of the meshes with positive weights. For a bounded law of $t$ reweighted by $e^{t/2}$, the error at critical-line frequency $\gamma$ is multiplied, up to a common normalization, by the original law's characteristic function $\chi(\gamma)$. Take $t$ to be the sum of independent fair choices of $0$ or $\pi/\gamma_j$. The average cancels any prescribed finite set of frequencies $\gamma_j$. For $\operatorname{Re}z>1/2$, each Mellin factor $1+e^{(z-1/2)\pi/\gamma_j}$ remains nonzero. This finite cancellation preserves the preceding one-mode RH criterion.
+
+A fixed bounded interval of log meshes cannot remove every frequency. Center the interval of length $L$ at zero. The entire characteristic function obeys $\chi(0)=1$ and $\log|\chi(z)|\le L|\operatorname{Im}z|/2$. If it vanishes at $D(R)$ distinct positive frequencies through height $R$, Jensen's formula on the circle of radius $eR$ gives $2D(R)\le LeR/\pi$, counting their negative partners as well. Under RH the zero-counting remainder $O(\log R/\log\log R)$ bounds each zero's multiplicity. Together with the main term $R\log R/(2\pi)$ it gives $D(R)\gg R\log\log R$ for the distinct positive ordinates. Fixed $L$ therefore leaves a nonzero leading Fourier coefficient. Its survival rules out an $o(N^{-1/2})$ error along the full integer sequence at a fixed positive energy. [Carneiro, Chandee and Milinovich, *A note on the zeros of zeta and $L$-functions*, Theorem 1](https://arxiv.org/pdf/1503.00955)
+
+The positive even Jacobi theta density from Chapter 3 supplies full cancellation on an unbounded log-mesh interval. Write $K$ for its unnormalized even kernel, in the convention $\int_{\mathbb R}K(t)e^{(z-1/2)t}dt=\xi(z)$. Concretely $K=Q''-Q/4$ with $Q(t)=e^{t/2}\sum_{n\ge1}e^{-\pi n^2e^{2t}}$. Theta inversion makes $K$ even. For $t\ge0$ its termwise coefficients are $4b^2-6b$, where $b=\pi n^2e^{2t}\ge\pi$. This gives positivity and doubly exponential decay at both ends. Two integrations by parts and $x=e^{2t}$ prove the displayed formula for $\operatorname{Re}z>1$, and the integral extends to the whole plane. [Positive theta shift in Chapter 3](ch03-s04-s11-composable-smoothing-windows.md#ou-fejer-exponential-clock-stability) · [Frozen Fourier identity](lean:D5/S3/Analytic/Fourier/XiThetaTransform.source_theta_fourier_eq_xi)
+
+Average the clock exponents at meshes $Xe^t$ with probability density $e^{t/2}K(t)/\xi(1)$. Substituting $Y=Xe^t$ gives the Mellin multiplier $\xi(z)/\xi(1)$. It cancels every pole of $-\zeta'/\zeta$ at a nontrivial zero. Decay in vertical strips follows directly from Stirling's formula and the identity
+
+$$
+\xi(z)\frac{\zeta'(z)}{\zeta(z)}
+=\frac{z(z-1)}2\pi^{-z/2}\Gamma(z/2)\zeta'(z).
+$$
+
+The pole at $z=1$ still gives the continuum limit. Put $C=(\zeta'/\zeta)(1/2)>0$. The equation $\xi'(1/2)=0$ gives $C=(\log\pi-\psi(1/4))/2$, where $\psi$ is the digamma function. Add the positive heat drift $C\lambda/(2\sqrt{\pi Y})$ at each mesh $Y$. Its average cancels the residue at $z=1/2$. The cancellation uses the zeros of $\xi$, wherever they lie in the critical strip. Move the contour further to $\operatorname{Re}z=-3/4$. The coefficient of $s^{1/2}$ in $f_\lambda(s)$ is $-\lambda(m^2+\lambda/2)$, giving the residue of $F_\lambda$ at $-1/2$. The compensated exponent exceeds the continuum limit by
+
+$$
+\frac{\lambda(m^2+\lambda/2)\xi(-1/2)(\zeta'/\zeta)(-1/2)}{2\sqrt\pi\,\xi(1)}X^{-3/2}+O(X^{-7/4})
+$$
+
+on bounded energy intervals. At fixed $\lambda>0$ the coefficient is positive. Here $\xi(-1/2)=\xi(3/2)>0$, and the functional equation gives $(\zeta'/\zeta)(-1/2)=\log(2\pi)-\pi/2-\psi(3/2)-(\zeta'/\zeta)(3/2)>0$. For the first three terms use $\log(2\pi)>7/4$, $\pi/2<11/7$ and $\psi(3/2)=2-\gamma_{\rm E}-2\log2<1/6$. The Mangoldt series makes the last term positive.
+
+For a finite integer implementation, truncate the shifts to $|t|\le L_X$ with $L_X=\log\log X+O(1)$. The doubly exponential tails make the error of renormalizing smaller than any prescribed inverse power. Interpolate positively between the two integers bracketing each retained $Y=Xe^t$, keeping mean mesh $Y$. The infinite prime sum has second derivative $O(\log(2Y)/Y^2)$ by the same differentiated-sum bounds as before, split at $n=Y$. The average interpolation error is $O(X^{-2}\log(2X))$ since the theta shift has all exponential moments. The smallest mesh has order $Xe^{-L_X}$. Truncating the prime powers at the square of each integer mesh therefore costs less than the indicated power error. The finite positive average of integer-mesh clocks preserves the coefficient and the remainder.
