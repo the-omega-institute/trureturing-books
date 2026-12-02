@@ -87,7 +87,334 @@ More generally, a discrete clock using more than one distinct ordinate cannot fa
 
 The logarithmic clock has a finite continuum limit on paths with angular quadratic variation. For a sequence of partitions let $\delta$ be the largest step angle and suppose $\sum_j a_j^2\to Q$ as $\delta\to0$. On $[0,\delta]$ the second derivative of $-\log\cos a$ lies between $1$ and $\sec^2\delta$, giving $a^2/2\le-\log\cos a\le a^2\sec^2\delta/2$. Consequently the accumulated reading converges to $KQ/2$. A path of bounded length has $Q=0$ under angular refinement. Taking $N$ equal angular steps of size $1/\sqrt N$ gives $Q=1$ and a limiting reading $K/2$. These conclusions concern the stated refinements.
 
+<a id="ou-native-brownian-bridge-area"></a>
+
+**What can an area phase distinguish when random loops have the same endpoints and native clock?** `MODEL` In a flat two-dimensional angular tangent plane, let $B$ be a standard Brownian bridge of duration $T>0$ from the origin to itself. Its coordinates are independent, each with covariance $\min(s,t)-st/T$. For a constant positive semidefinite diffusion matrix $\Sigma$ put $X=\Sigma^{1/2}B$. On uniform dyadic grids take $a_j=\|\Delta X_j\|$ as the step angles and use the native logarithmic clock $-K\sum_j\log\cos a_j$ with $K>0$. Continuity eventually puts every step below $\pi/2$. The probability law on closed paths here is the Brownian bridge law.
+
+`ARGUED` The dyadic angular quadratic variation is $T\operatorname{tr}\Sigma$ almost surely. Indeed the standard bridge can be written $W_s-sW_T/T$. The linear correction has finite variation, and Brownian motion has dyadic quadratic covariation matrix $TI_2$. The preceding logarithmic clock estimate therefore gives $C=KT\operatorname{tr}\Sigma/2$. For positive trace, $\sum_j a_j\ge\sum_j a_j^2/\max_j a_j\to\infty$, so the polygonal optical path length diverges.
+
+Use the Stratonovich signed area $A=\tfrac12\int(X_1\circ dX_2-X_2\circ dX_1)$. Choose a positive zero ordinate $\gamma$ and a nonzero calibrated area phase gain $g$, and average the phase over repeated preparations. The linear transformation multiplies area by $\sqrt{\det\Sigma}$. Lévy's conditional characteristic function for a closed planar Brownian curve of duration $2\pi$ is $\pi u/\sinh(\pi u)$. Brownian scaling to duration $T$ scales area linearly in time, giving
+$$
+ F=\mathbb E e^{i\gamma g A}=\frac{z}{\sinh z},\qquad
+ z=\frac{|\gamma g|\,T\sqrt{\det\Sigma}}{2},\qquad F(0)=1 .
+$$
+[Lévy (1951), §§1.2–1.3, equations (1.3.3)–(1.3.4)](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf#page=3)
+
+The function $z/\sinh z$ decreases strictly for $z>0$ since $z\cosh z-\sinh z$ has derivative $z\sinh z>0$. Thus with $K,T,\gamma,g$ calibrated, one population mean phase gives $\det\Sigma$ and the clock $C$ gives $\operatorname{tr}\Sigma$. The two diffusion eigenvalues are the roots of $x^2-(\operatorname{tr}\Sigma)x+\det\Sigma$. Rotating the diffusion eigenframe preserves both readings.
+
+`CERT` Set $T=1$ and take $\Sigma_1=\operatorname{diag}(2r^2,0)$ and $\Sigma_2=r^2I_2$, with $r>0$. Both clocks read $Kr^2$. Setting $g=2/(\gamma_1 r^2)$ with the first positive ordinate $\gamma_1$ gives respective mean phases $1$ and $1/\sinh(1)\in(0.85091,0.85093)$. Holding the gain fixed as $r\downarrow0$ instead gives a gap of $(\gamma_1g)^2r^4/24+O(r^8)$. A separate check uses the four equally spaced vertices $p_j=X(jT/4)$. The closed quadrilateral has signed area $A_4=\det(p_2,p_3-p_1)/2$. From the bridge covariance the diagonal vectors are independent and each has law $N(0,T\Sigma/4)$. Conditioning on the first standard Gaussian vector and using the $\chi^2_2$ law for its squared length gives $\mathbb E e^{i\gamma g A_4}=1/(1+z^2/16)$. At the stated calibration the four-vertex mean phases are $1$ and $16/17$.
+
+<a id="ou-native-hopf-stereographic-bridge"></a>
+
+**Can the Hopf fiber read the planar bridge area phase on a sphere?** `MODEL` Take the [standard planar Brownian bridge of duration $T$](#ou-native-brownian-bridge-area) with $B=(X,Y)$ and $r^2=X^2+Y^2$. Use $z=\rho(X+iY)$ as the stereographic coordinate on the unit Bloch sphere $S^2$, for $\rho>0$. The spherical loop has the image law of this planar bridge. The section $u=(1,z)/\sqrt{1+|z|^2}$ of the Hopf bundle $S^3\to\mathbb CP^1$ gives the connection $\operatorname{Im}(u^\dagger du)$. A horizontal lift $e^{i\theta}u$ satisfies $d\theta=-\operatorname{Im}(u^\dagger\circ du)$, so the observed return in the fiber is $e^{-iH_\rho}$ with
+$$
+ H_\rho=\rho^2\int_0^T\frac{X\circ dY-Y\circ dX}{1+\rho^2r^2}.
+$$
+
+`ARGUED` Set $A_\rho=H_\rho/(2\rho^2)$ and let $A$ be the signed area of the same planar bridge. The bridge drift is radial and hence orthogonal to the tangent vector $(-Y,X)$. Multiplying that vector by a radial weight gives a divergence-free vector field, so the Stratonovich-to-Itô correction vanishes as well. With $v_t=t(T-t)/T$, the sixth radial moment $\mathbb E r^6=48v_t^3$ and the Itô isometry give
+$$
+ \mathbb E|A_\rho-A|^2
+ =\frac{\rho^4}{4}\int_0^T\mathbb E\frac{r^6}{(1+\rho^2r^2)^2}\,dt
+ \le\frac{3}{35}\rho^4T^4 .
+$$
+Keep the calibrated zero frequency $\lambda=|g\gamma|>0$. For a positive integer $m$ choose $\rho^2=\lambda/(2m)$ and take the $m$th power of the observed fiber value. The unit-circle phase is Lipschitz in its angle, so the preceding bound controls the difference from the planar population mean $F(z)=z/\sinh z$,
+$$
+ \left|\mathbb E e^{-imH_\rho}-F(\lambda T/2)\right|
+ \le \sqrt{3/35}\,\frac{\lambda^2T^2}{2m}.
+$$
+This measurement requires no winding count. The spherical native clock uses base-sphere angular distances. Quadratic variation in the unit-sphere metric $4|dz|^2/(1+|z|^2)^2$ gives its dyadic limit $C_\rho=4K\rho^2\int_0^T(1+\rho^2r^2)^{-2}\,dt$. Using $0\le1-(1+x)^{-2}\le2x$ and $\mathbb E r^2=2v_t$ yields $0\le T-\mathbb E[C_\rho/(4K\rho^2)]\le2\rho^2T^2/3$. `CERT` At $\lambda T=2$ and $m=64$ the mean fiber harmonic is within $0.00915$ of $1/\sinh(1)$, and the relative deficit in the expected normalized clock is at most $1/96$.
+
 There is an exact endpoint test for a `MODEL` with random directions. At each point on the sphere, choose the next tangent direction with zero conditional mean and take a fixed angle $a$ for every step. The conditional mean of the next position is $\cos a$ times the present position. After $N$ steps the mean projection onto the initial position is $(\cos a)^N$. Hence setting $\cos a=\exp[-t/(KN)]$ for $K>0$ gives an accumulated clock reading exactly $t$ and a mean endpoint projection exactly $\exp(-t/K)$ for every $N$. The zero conditional mean of the tangent direction is a physical hypothesis that can be tested separately.
+
+<a id="ou-native-bridge-free-pinned-cut"></a>
+
+**Does cutting a random loop at its midpoint give the same path integral as requiring that midpoint to pass through a marked position?** Use the [tangent-plane Brownian bridge and its area readout](#ou-native-brownian-bridge-area). Let the diffusion duration be $T$, put $h=T/2$, and take $X=\Sigma^{1/2}B$ with $\Sigma$ positive definite, where $B$ is a standard planar Brownian bridge from the origin back to the origin. A zero ordinate $\gamma>0$ and a nonzero gain $g$ give the phase $e^{ig\gamma\mathcal A}$ of the signed area $\mathcal A=\frac12\int(X_1\circ dX_2-X_2\circ dX_1)$. Write $u=|g\gamma| h\sqrt{\det\Sigma}/2$, $F(u)=u/\sinh u$ and $a=u\coth u>1$.
+
+`ARGUED` Given midpoint $X_h=x$, let $y=\Sigma^{-1/2}x$. The two legs are independent endpoint bridges. Lévy's conditional area formula gives the mean phase of the first leg as $F(u)\exp[-|y|^2(a-1)/(2h)]$. The second leg is the time reversal of a bridge of that same kind. Its area changes sign and its mean phase equals the same real number. Multiplying the leg means and integrating over the midpoint recovers the original loop. Indeed, $B_h$ has covariance $(h/2)I$, so $V=|B_h|^2/h$ is exponential with mean one. Hence
+
+$$
+\mathbb E e^{ig\gamma\mathcal A}
+=F(u)^2\int_0^\infty e^{-(a-1)v}e^{-v}dv
+=F(u)^2/a=F(2u).
+$$
+
+Requiring the midpoint to return to the origin gives the conditional reading $F(u)^2$. Its value at a probability-zero point is specified by the continuous family of endpoint bridges. A finite aperture accepts only paths with $V\le s$, for $s>0$. Its acceptance probability is $1-e^{-s}$ and its conditional mean phase is
+
+$$
+F(2u)\frac{1-e^{-as}}{1-e^{-s}}.
+$$
+
+At $u=\log2$, integration over all midpoints gives $16\log2/15$, while a fixed midpoint at the origin gives $16(\log2)^2/9$. Both preparations have the same endpoints and the same native elapsed time defined by quadratic variation. Selecting a midpoint changes the area distribution. Here the phase average uses the specified Brownian bridge probability. Diffusion duration and light propagation time along a guide are separate readings. [Lévy's conditional area formula, §1.3](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf)
+
+<a id="ou-native-pinned-midpoint-diffusion-axes"></a>
+
+**Which two midpoint marks recover the diffusion axes?** `MODEL` In the [planar bridge experiment](#ou-native-bridge-free-pinned-cut) take the diffusion duration and gain as calibrated. The native clock and the unconditional area phase supply $\operatorname{tr}\Sigma$ and $d=\det\Sigma$. Put $S=\Sigma^{-1}$, $\tau=\operatorname{tr}S=(\operatorname{tr}\Sigma)/d$ and $Q(x)=x^{\mathsf T}Sx$. The population mean phase at a physical midpoint $x$ is positive and equals $C(x)=F(u)^2\exp(-(a-1)Q(x)/h)$, where $a=u\coth u>1$. Thus $Q(x)=-h\log(C(x)/F(u)^2)/(a-1)$.
+
+`ARGUED` Mark $x=L(\cos\theta,\sin\theta)$ at a common physical radius $L>0$. Write $S_{11}=\tau/2+p$, $S_{22}=\tau/2-p$ and $S_{12}=q$. Then $Q(x)/L^2-\tau/2=p\cos(2\theta)+q\sin(2\theta)$. Two equally weighted settings with angular separation $\beta$ have singular values $\sqrt{1\pm|\cos(2\beta)|}$. A side and the diagonal of a flat equal-leg right-turn template supply the optimal directions $0,\pi/4$, with condition number one. Mark each guide at distance $L$ from the origin. For a finite spherical native corner with side dot products $s\in(0,1)$ and diagonal dot product $s^2$, the initial side and diagonal tangents have dot product $(s-s^3)/(\sqrt{1-s^2}\sqrt{1-s^4})=s/\sqrt{1+s^2}$. Transferring these two bearings to the tangent-plane experiment gives $\beta=\arctan(1/s)$ and condition number $1/s$, tending to one as the legs shrink. Let $y_\theta=Q(x)/L^2-\tau/2$. For the flat settings $p=y_0$ and $q=y_{\pi/4}$. For the finite bearings $p=y_0$ and $q=(y_\beta-y_0\cos(2\beta))/\sin(2\beta)$. Either inversion determines $\Sigma=d(\tau I-S)$ and its eigendirections whenever the eigenvalues differ. For a single direction, reflection in its line preserves the reading and the spectrum. The perpendicular direction gives the negative of the same traceless reading. For example, $S_{11}=S_{22}=2$ with $S_{12}=\pm1$ gives $Q/L^2=2$ on either coordinate axis and respectively $3,1$ on their positive diagonal.
+
+For a midpoint-only acceptance rule of positive probability supported on $|r-x|\le\delta$, apply the log inversion to the accepted mean and call the result $\widehat Q$. It lies between the extreme $Q(r)$ on the disk. In particular $|\widehat Q-Q(x)|\le\|S\|(2L\delta+\delta^2)$, with $\|S\|$ the largest eigenvalue. Accepting the whole circular aperture improves the population bias bound to
+$$
+-\frac{2(a+1)|Sx|^2}{h}\,\delta^2
+\ \le\ \widehat Q-Q(x)\ \le\ \|S\|\delta^2 .
+$$
+The midpoint density is proportional to $\exp(-Q(r)/h)$. Pair $v=r-x$ with $-v$ in the disk. Write $D=v^{\mathsf T}Sv$, $B=2v^{\mathsf T}Sx$ and $J(t)=\int_{|v|\le\delta}e^{-tD/h}\cosh(tB/h)\,dv$. The bias equals $-h\log(J(a)/J(1))/(a-1)$. The logarithmic derivative of $J$ is the weighted average of $-D/h+(B/h)\tanh(tB/h)$ with these positive integrand weights. For $1\le t\le a$ it lies between $-\|S\|\delta^2/h$ and $4t|Sx|^2\delta^2/h^2$, giving the displayed bound. One may use $|Sx|\le\|S\|L$ before the axes are known. With exact trace and determinant, if both quadratic readings have absolute error at most $E$, then at the optimal settings $\|\widehat\Sigma-\Sigma\|\le d\sqrt2 E/L^2$. Finite-sample uncertainty in the phase means enters separately.
+
+<a id="ou-native-bridge-polygon-area-spectrum"></a>
+
+**How many recorded slices of a closed path are needed before its signed area becomes visible?** For the [Brownian bridge area phase](#ou-native-brownian-bridge-area), retain the positions at the endpoints of $n$ equal time steps and connect them by straight segments. There are $n-1$ interior observation times. Whitening the covariance to the identity changes the area frequency to $\lambda=|g\gamma|\sqrt{\det\Sigma}$. Write $z=\lambda T/2$ and $h=T/n$. The mean phase of the polygonal record is
+
+$$
+F_n(z)=\frac{2z}{(1+z/n)^n-(1-z/n)^n},\qquad F_n(0)=1 .
+$$
+
+`ARGUED` For planar points set $x\wedge y=x_1y_2-x_2y_1$. Multiply the planar Gaussian transition density at time $h$ by the edge phase $\exp(i\lambda x\wedge y/2)$. Integrating over the successive intermediate positions gives an $m$-step kernel of the form $C_m\exp[-p_m|x-y|^2/(2h)+i\lambda x\wedge y/2]$. It starts with $p_1=1$ and $C_1=(2\pi h)^{-1}$. Completing the square in the next planar Gaussian integral, with $t=z/n$, gives $p_{m+1}=(p_m+t^2)/(1+p_m)$ and $C_{m+1}=C_m/(1+p_m)$. Set $D_m=(1+t)^m-(1-t)^m$. Then $p_m=t[(1+t)^m+(1-t)^m]/D_m$ and $1+p_m=D_{m+1}/D_m$. At the common endpoint zero, dividing $C_n$ by the untwisted return density $(2\pi n h)^{-1}$ gives the displayed formula, with $t=0$ obtained by continuity.
+
+The coefficient of $z^{j-1}$ in $1/F_n$ is $\binom nj/n^j$ for odd positive $j\le n$. For $j\ge3$ each such coefficient increases strictly once it appears. Thus $F_1=F_2=1$. With a single interior observation the polygon simply retraces its first segment. Two interior times already give $F_3=1/(1+z^2/27)$, while four segments give $F_4=1/(1+z^2/16)$. For fixed $z>0$, each extra segment from $n=2$ onward strictly decreases the mean polygonal phase, with limit $F(z)=z/\sinh z$. Expanding $n\log(1\pm z/n)$ gives $F_n/F=1+z^2/(2n)+O(n^{-2})$. The finite-slice bias consequently has a definite sign and a calculable convergence rate.
+
+<a id="ou-native-bridge-weil-prime-trace"></a>
+
+**How does the same closed-loop area phase appear on the Riemann-zero side and the prime side?** In the [planar bridge](#ou-native-brownian-bridge-area), the mean phase at a signed zero ordinate $\gamma$ is $h_b(\gamma)$, where $h_b(t)=bt/\sinh(bt)$, $h_b(0)=1$, and $b=|g|T\sqrt{\det\Sigma}/2$. Use the book's [frozen classical RH declaration](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) to write the nontrivial zeros as $1/2+i\gamma$, with multiplicity. Set $Z_b=\sum_\gamma h_b(\gamma)$, including both signs. For every positive $b$ this sum converges absolutely by exponential decay and the zero count $O(Y\log Y)$. It is the unnormalized spectral trace obtained by adding the mean of each mode.
+
+`ARGUED` Take $0<b<2\pi$. In the convention $\widehat h(x)=\int_{\mathbb R}h(t)e^{-ixt}dt$, the transform is $\widehat h_b(x)=(\pi^2/2b)\operatorname{sech}^2(\pi x/(2b))$. This is the transform pair for the signed-area density of a closed bridge and also follows from the Fourier integral of the squared hyperbolic secant. The nearest poles are at distance $\pi/b>1/2$ from the real axis. Inserting this test in the Guinand–Weil explicit formula and using $h_b(i/2)+h_b(-i/2)=b/\sin(b/2)$ gives
+
+$$
+Z_b=\frac{b}{\sin(b/2)}
++\frac1{2\pi}\int_{\mathbb R} h_b(t)
+  \bigl[\Re\psi(1/4+it/2)-\log\pi\bigr]dt
+-\frac{\pi}{2b}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+ \operatorname{sech}^2\!\left(\frac{\pi\log n}{2b}\right).
+$$
+
+Here $\psi=\Gamma'/\Gamma$ and $\Lambda(p^k)=\log p$, with $\Lambda$ zero at other integers. The last term converges absolutely since $\pi/b>1/2$. The same area reading thus assigns an explicit positive smoothing weight to each prime power. [Explicit formula and Fourier convention](https://arxiv.org/pdf/1309.1526)
+
+At $b=\pi/4$, the subtracted prime term becomes $8\sum_{n\ge2}\Lambda(n)n^{7/2}/(1+n^4)^2$. For an integer cutoff $X\ge2$, using $\Lambda(n)\le\log n$ and an integral comparison bounds the omitted magnitude between zero and $8X^{-7/2}(2\log X/7+4/49)$. At $X=10000$ the sum includes $1280$ prime powers, with a prime tail below $2.18\times10^{-13}$. As a numerical check, the right side at this cutoff is approximately $0.0006748367059953$, while the first $25$ pairs of zeros on the left give approximately $0.0006748367059726$. The analytic estimate concerns the omitted prime terms. The displayed decimals are numerical evaluations.
+
+<a id="ou-native-hopf-finite-polygon-phase"></a>
+
+**Can finitely many spherical images recover the spinor phase of a loop?** In the [stereographic bridge preparation](#ou-native-hopf-stereographic-bridge), take a standard planar bridge and record its complex positions $B_j$ at the endpoints of $n\ge2$ equal time steps over duration $T$, with $B_0=B_n=0$. Join consecutive images by shortest base-sphere geodesics. The northern section assigns the unit spinor $s_j=(1,\rho B_j)/\sqrt{1+\rho^2|B_j|^2}$. The horizontal lift of each edge ends at the phase representative whose overlap with the starting spinor is positive real. Consecutive images are antipodal with probability zero. Multiplying around the loop gives the spinor phase on returning to the starting base point
+
+$$
+P_{\rho,n}=\prod_{j=0}^{n-1}
+\frac{\overline{1+u_j}}{|1+u_j|},\qquad u_j=\rho^2\overline{B_j}B_{j+1}.
+$$
+
+The finite frames determine this product. Intermediate phase conventions cancel around the closed loop. For an integer $m\ge1$ and fixed calibrated frequency $\lambda=|g\gamma|>0$ choose $\rho^2=\lambda/(2m)$. The observable $P_{\rho,n}^m$ requires no winding labels. The corresponding [planar polygon area](#ou-native-bridge-polygon-area-spectrum) gives the mean reading $F_n(z)$ with $z=\lambda T/2$.
+
+`ARGUED` When every frame satisfies $|B_j|\le1/(\sqrt2\rho)$, we have $|u_j|\le1/2$, and the logarithm series gives $|\arg(1+u_j)-\Im u_j|\le |u_j|^2$. Also $m\sum_j\Im u_j$ is $\lambda$ times the signed area of the planar polygon. Both coordinate variances at each interior frame are at most $T/4$, so the probability of exceeding the frame bound is at most $(n-1)\exp[-1/(\rho^2 T)]$. Each frame has $\mathbb E|B_j|^4\le T^2/2$. Cauchy–Schwarz bounds the product of two consecutive squared radii, and $u_j$ vanishes on the first and last edges. Hence
+
+$$
+\left|\mathbb E P_{\rho,n}^m-F_n(z)\right|
+\le \frac{(n-2)\lambda^2T^2}{8m}
++2(n-1)e^{-2m/(\lambda T)}.
+$$
+
+At fixed $\lambda,T$, taking $n=\max(2,\lfloor\sqrt m\rfloor)$ and using the $O(1/n)$ planar polygon bias makes the mean spherical harmonic reading converge to $z/\sinh z$ with error $O(m^{-1/2})$. The lifted curve here follows the prescribed spherical guide connecting the observed frames.
+
+<a id="ou-native-hopf-polygon-martingale"></a>
+
+**As the frame rate increases, do the edge phase errors accumulate with a common sign?** In the [finite-frame Hopf lift](#ou-native-hopf-finite-polygon-phase), put $h=T/n$. Given $B_j$, align the real axis with that frame and write $r=|B_j|$. In these axes the next bridge position is $br+s(U+iV)$, where $b=(n-j-1)/(n-j)$, $s^2=hb$, and $U,V$ are independent standard real Gaussians. Define the local error $d_j=\mathbf1_{\{|u_j|\le1/2\}}(\arg(1+u_j)-\Im u_j)$. Reflecting the tangential component $V$ changes its sign while fixing the past and the truncation event. Each error has conditional mean zero, so the second moment of their sum is the sum of their second moments.
+
+`ARGUED` For $|u|\le1/2$, summing the logarithm series using $|\Im(u^k)|\le k|u|^{k-1}|\Im u|$ gives $|\arg(1+u)-\Im u|\le2|u|\,|\Im u|$. With $v_j=\overline B_jB_{j+1}$, the conditional Gaussian law gives
+
+$$
+\mathbb E\!\left[|v_j|^2(\Im v_j)^2\mid B_j\right]
+=r^4s^2(b^2r^2+4s^2).
+$$
+
+Each frame has $\mathbb E r^6\le3T^3/4$ and $\mathbb E r^4\le T^2/2$, and $s^2\le h$. Summing the expectation of the right side over $n\ge2$ steps gives at most $3T^4/4+2nh^2T^2\le7T^4/4$. Since $u_j=\rho^2v_j$ this gives $\|\sum_j d_j\|_2\le\sqrt7\,\rho^4T^2$ for every frame count.
+
+An edge outside the truncation requires some point on the continuous bridge to satisfy $|B_t|>1/(\sqrt2\rho)$. A one-dimensional real bridge crosses a positive level $x$ with probability $\exp(-2x^2/T)$, by reflecting after the crossing and taking the ratio of the Gaussian endpoint densities at $2x$ and zero. Apply this to both signs of each coordinate at $x=1/(2\rho)$. For $\rho^2=\lambda/(2m)$ we conclude that
+
+$$
+\left|\mathbb E P_{\rho,n}^{\,m}-F_n(\lambda T/2)\right|
+\le\frac{\sqrt7\,\lambda^2T^2}{4m}
+     +8e^{-m/(\lambda T)} .
+$$
+
+On the exceptional event the distance between two unit phases is at most two. At fixed $\lambda,T$, taking $n=m\ge2$ and including the planar polygon bias gives total error $O(1/m)$. Edge errors can align on an individual record. The bound uses the conditional reflection symmetry of the specified bridge.
+
+<a id="ou-native-hopf-full-poisson-spectrum"></a>
+
+**Can a single spherical guide preparation approximate the phase averaged over all zero ordinates?** `MODEL` Fix the bridge duration $T>0$, the calibrated gain $g\ne0$ and a Poisson width $w>0$. Independently of the bridge, draw a signed zero ordinate $\Gamma=\gamma$ with normalized mass proportional to $(w^2+\gamma^2)^{-1}$, counting both signs and multiplicities. By the [book's frozen RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero of $\zeta$ has real part $1/2$. The preparation samples the imaginary parts of these zeros with the weights specified above. Use the same stereographic scale $\rho$ and $n$ time intervals for every label. From the fiber return $P_{\rho,n}$ read its integer power $\operatorname{sgn}(g\gamma)m_\gamma$, where $\delta=2\rho^2$ and $m_\gamma$ is the nearest integer to $|g\gamma|/\delta$ with a fixed tie rule. The target is the population mean $\mathbb E_\Gamma F(T|g\Gamma|/2)$, with $F(z)=z/\sinh z$ and $F(0)=1$.
+
+`ARGUED` For each label the [edge error estimate](#ou-native-hopf-polygon-martingale) bounds the difference from the planar polygon mean $F_n(Tm_\gamma\delta/2)$ by $\sqrt7\,m_\gamma\rho^4T^2+8e^{-1/(\delta T)}$. Reflection of the bridge makes the mean real for either sign. The zeroth power gives one exactly. Rounding the frequency costs at most $\delta\,\mathbb E|A_n|/2$, where $A_n$ is the polygon area. Given the nodes, each segment has its chord's mean signed area. Indeed its centered bridge fluctuation has mean zero and reflection changes the sign of its own area. Thus $A_n=\mathbb E(A\mid\text{nodes})$ for the continuous area $A$. Expanding the [two area characteristic functions](#ou-native-bridge-polygon-area-spectrum) at zero and subtracting their variances gives
+$$
+\mathbb E(A-A_n)^2=\frac{T^2}{12}\left(\frac3n-\frac2{n^2}\right),\qquad
+\mathbb E|A_n|\le T/\sqrt{12}.
+$$
+
+For the population means a bound uniform in frequency is available. For $n\ge4$ and $0<z\le\sqrt n$, put $x=z/n$. The polygon formula gives $F_n/F=(1-x^2)^{-n/2}\sinh(z)/\sinh(n\operatorname{artanh}x)\le\exp(2z^2/(3n))$. Convexity gives $e^{2y/3}-1\le y$ on $0\le y\le1$, and $z^2 F(z)\le6$. Thus $0\le F_n-F\le6/n$ here. For $z\ge\sqrt n$, monotonicity in $n$ gives $F_n\le F_3=(1+z^2/27)^{-1}\le27/n$. This controls the full frequency range.
+
+Put $\epsilon=\delta T$. For $|\gamma|\le Y$, the frequency-dependent edge term is at most a constant times $\epsilon(1+|\gamma|)$ for fixed $g,T$ and $0<\epsilon<1$. For the remaining labels the phase error is at most two. Partial summation of $N(Y)=O(Y\log Y)$ against the Poisson weights gives a truncated first absolute moment $O(1+\log^2Y)$ and tail mass $O((1+\log Y)/Y)$. At $Y=1/\epsilon$ the absolute difference between the two full population means is therefore
+$$
+O_{T,g,w}\left(\epsilon(1+\log^2(1/\epsilon))+\frac1n\right).
+$$
+An instrument with finite harmonic range may retain only $|\gamma|\le Y$, using powers of magnitude at most $\lceil|g|Y/\delta\rceil$ and accounting for the discarded mass. Arbitrarily high ordinates use unbounded harmonic order. Each power is an operation on the measured fiber phase. The gate count for realizing the guide is a separate resource. [Poisson tail and truncated moments](appendix-a-cayley-label-information.md#ou-native-right-paired-ordinate-sign-tag)
+
+<a id="ou-native-bridge-weil-critical-band"></a>
+
+**Does the pole in the prime formula make the area reading diverge at $b=2\pi$?** The [zero trace](#ou-native-bridge-weil-prime-trace) $Z_b$ above converges absolutely for every $b>0$. The original prime sum reaches its convergence boundary at $b=2\pi$. Write $r=\pi/b$, $s_j=1/2+jr$, $L(s)=-\zeta'(s)/\zeta(s)$, and let $A_b$ denote the gamma integral above. The subtracted prime kernel is $2r\,n^{-s_1}(1+n^{-r})^{-2}$, multiplied by $\Lambda(n)$.
+
+`ARGUED` For an integer $M\ge0$, set $c_j=(-1)^{j-1}j$ and $S_M(x)=((M+1)+Mx)/(1+x)^2$. Removing the first $M$ powers of $(1+x)^{-2}$ leaves precisely $(-1)^Mx^MS_M(x)$. For $b<2\pi$, the absolutely convergent Euler sum for each extracted power gives $L(s_j)$. This yields a formula valid for $0<b<2\pi(M+1)$
+
+$$
+Z_b=A_b+\frac b{\sin(b/2)}-2r\sum_{j=1}^M c_jL(s_j)
++(-1)^{M+1}2r\sum_{n\ge2}
+\frac{\Lambda(n)S_M(n^{-r})}{n^{1/2+(M+1)r}} .
+$$
+
+The remaining prime sum converges absolutely and locally uniformly in this range. A sufficiently small complex neighborhood of each positive real parameter keeps the real part of its exponent above one. Exponential decay also gives analyticity of the zero sum and the gamma integral there. On the real axis $s>1/2$, the only pole of $L$ is at $s=1$. Nonvanishing of $\zeta$ on $0<s<1$ follows from the alternating Dirichlet series. At $b=2\pi j$ with $1\le j\le M$, take the limit of $b/\sin(b/2)$ together with $-2rc_jL(s_j)$. The expansion $L(s)=1/(s-1)-\gamma_{\rm E}+O(s-1)$ gives the finite combined limit $(-1)^{j-1}(\gamma_{\rm E}-2)$. After removal of these singularities the analytic identity extends throughout the interval.
+
+For example, $M=1$ gives the first boundary value directly
+
+$$
+Z_{2\pi}=A_{2\pi}+\gamma_{\rm E}-2+
+\sum_{n\ge2}\frac{\Lambda(n)}n
+\left[1-(1+n^{-1/2})^{-2}\right].
+$$
+
+The bracket lies between zero and $2n^{-1/2}$, giving a tail at integer $X\ge2$ of at most $4(\log X+2)/\sqrt X$. For any given $b>0$, $M=\lfloor b/(2\pi)\rfloor$ suffices. Within this power-subtraction method, removing one fewer term whenever $M\ge1$ leaves a kernel asymptotic to a nonzero constant times $n^{-p}$ with $p\le1$. The prime number theorem then implies that the remaining sum with weights $\Lambda(n)$ fails to converge absolutely. The gain thus determines which prime smoothing formula applies.
+
+<a id="ou-native-bridge-trace-spectrum-recovery"></a>
+
+**Which zero data survive in the full gain curve of the area trace?** Let $Z_b$ be the [bridge area trace over the zero spectrum](#ou-native-bridge-weil-prime-trace), counting both signs with multiplicity. For every required gain $kb$, the [all-gain prime formula](#ou-native-bridge-weil-critical-band) uses $M=\lfloor kb/(2\pi)\rfloor$ Euler terms and its convergent remainder. For $b>0$ set $H(b)=Z_b/(4b)$ and $G(b)=\sum_{\gamma>0}\gamma e^{-b\gamma}$. Expanding $1/\sinh(b\gamma)$ in odd exponential multiples gives
+
+$$
+H(b)=\sum_{k\ge1,\ k\ {\rm odd}}G(kb),\qquad
+G(b)=\sum_{k\ge1,\ k\ {\rm odd}}\mu(k)H(kb).
+$$
+
+`ARGUED` The terms on the right of the first identity are positive. The second uses the ordinary arithmetic Möbius function $\mu$ and the identity $\sum_{d\mid n}\mu(d)=\mathbf1_{n=1}$ for each odd index. Absolute convergence follows from the first positive ordinate $\gamma_1>0$ and exponential decay. More explicitly, given $0<a\le\gamma_1$ and $b\ge b_0>0$, we have $H(kb)\le H(b_0)e^{-a(kb-b_0)}$. Keeping only $k=1,3,\ldots,2J-1$ gives an absolute truncation error of at most
+
+$$
+H(b_0)\frac{\exp[-a((2J+1)b-b_0)]}{1-e^{-2ab}}.
+$$
+
+With $G$ recovered from the exact trace at all gains, the first positive height and its multiplicity $m_1$ are given by
+
+$$
+\gamma_1=-\lim_{b\to\infty}\frac{\log G(b)}b,\qquad
+m_1=\lim_{b\to\infty}\frac{e^{b\gamma_1}G(b)}{\gamma_1}.
+$$
+
+After multiplication by $e^{b\gamma_1}$, the first group contributes exactly $m_1\gamma_1$, and a summable exponential bound lets the higher contributions tend to zero. Subtracting $m_1\gamma_1e^{-b\gamma_1}$ allows the same two limits to recover the next distinct height and multiplicity in turn. At finite $b$, the ratio $G(2b)/G(b)$ is a positive weighted average of $e^{-b\gamma}$, so $-\log(G(2b)/G(b))/b$ is an upper bound for $\gamma_1$. Successive exact recovery uses the full gain function. Comparisons of finitely precise truncated curves require the measurement and truncation errors.
+
+<a id="ou-native-bridge-inversion-conditioning"></a>
+
+**With a finite precision on the trace, how far should the gain sum extend?** In the [odd-dilation inversion](#ou-native-bridge-trace-spectrum-recovery) fix $b\ge b_0>0$ and a known lower bound $a>0$ on the first positive ordinate. Suppose each **raw trace** $Z_{kb}$ is measured to the same absolute accuracy $\epsilon$. Stop the Möbius sum at odd $K$ and call the estimate from those measurements $\widehat G_K(b)$. Then
+
+$$
+|\widehat G_K(b)-G(b)|
+\le\frac{\epsilon}{4b}\!
+\sum_{\substack{k\le K\\ k\ {\rm odd}}}\frac{|\mu(k)|}{k}
++\frac{H(b_0)e^{-a((K+2)b-b_0)}}{1-e^{-2ab}} .
+$$
+
+`ARGUED` The first term uses $H(kb)=Z_{kb}/(4kb)$. If the instrument gives the same error bound $\epsilon_H$ on each normalized value $H(kb)$, that term becomes $\epsilon_H\sum|\mu(k)|$. The latter finite sum counts the odd squarefree integers up to $K$. Counting with $|\mu(k)|=\sum_{d^2\mid k}\mu(d)$ gives the main term $(K/2)\prod_{p>2}(1-p^{-2})=4K/\pi^2$. Integer rounding and the tail of the product's series contribute $O(\sqrt K)$. Partial summation gives $(4/\pi^2)\log K+O(1)$ for the sum with weight $1/k$. At fixed $b$ and in fixed reading units, as $\epsilon\to0$ choose an odd cutoff near $\log(1/\epsilon)/(ab)$. The resulting bound on the combined raw-trace noise and truncation is $O(\epsilon\log\log(1/\epsilon))$. This bound allows measurement errors at different gains to be correlated.
+
+For instance, suppose the estimates at $b,2b$ have absolute error bounds $D_b,D_{2b}$ and $\widehat G(2b)>D_{2b}$. Substituting the ratio lower bound $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ in the negative logarithm above gives an upper bound on the first positive ordinate. Fine structure high in a spectrum can be much smaller than the measurement precision. In a model spectrum, inserting one pair of ordinates $\pm Y$ changes every raw trace with $b\ge b_0$ by at most $2b_0Y/\sinh(b_0Y)$, which decays exponentially with $Y$. This compares candidate spectra at a specified observational precision. The book uses the imaginary parts of the actual nontrivial zeros of $\zeta$. Their real part is $1/2$ by the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis).
+
+<a id="ou-native-orthogonal-bridge-area-contrast"></a>
+
+**Between the same two endpoints, which path integral changes when the midpoint forms a right angle?** On a planar angular tangent space take a standard Brownian bridge with unit covariance per unit time of diffusion duration $T$ from $0$ to a marked $y\ne0$. Close the path by its direct chord to measure the signed area $\mathcal A=\frac12\int(X_1\circ dX_2-X_2\circ dX_1)$. The chord from $y$ back to zero contributes zero area. Choose the phase orientation $g\gamma>0$. At a calibrated zero frequency $\lambda=|g\gamma|>0$, write $\theta=\lambda T/4$, $a=\theta\coth\theta$ and $F(v)=v/\sinh v$. The [conditional area formula](#ou-native-bridge-free-pinned-cut) with only the endpoints specified gives the mean phase
+
+$$
+D=F(2\theta)\exp\!\left[-\frac{|y|^2}{2T}
+       (2\theta\coth(2\theta)-1)\right].
+$$
+
+Let $J$ rotate the plane through a positive right angle and specify the position $x=(y+Jy)/2$ at $T/2$. The two chords $x$ and $y-x$ are perpendicular and have equal length. This exact midpoint has probability zero. Use the continuous family of endpoint bridges as its regular conditional distribution and normalize the average within that preparation. The legs are independent, and translating the second leg adds $x\wedge y/2=-|y|^2/4$ to its area. Since $|x|^2+|y-x|^2=|y|^2$, the complex mean is
+
+$$
+P=e^{-i\lambda|y|^2/4} F(\theta)^2
+  \exp\!\left[-\frac{|y|^2}{T}(a-1)\right].
+$$
+
+`ARGUED` Both preparations have the same endpoints, diffusion duration and native quadratic-variation time $KT$. Their mean phase magnitudes satisfy
+
+$$
+\log\frac{|P|}{D}
+=\log(\theta\coth\theta)
+ +\frac{|y|^2}{2T}\left(1-\frac{2\theta}{\sinh(2\theta)}\right)>0 .
+$$
+
+Pinning this right-angle midpoint therefore strictly increases the magnitude of the signed area reading. The mirror midpoint $(y-Jy)/2$ conjugates the phase. Equal pairing over positive and negative zero heights returns $\cos(\lambda|y|^2/4)|P|$. At gain $\lambda|y|^2/4=\pi/2$ this paired reading vanishes for both mirrored corners, while the endpoint-only reading $D$ stays positive. A signed sine reading distinguishes the corners. The direct and right-angle descriptions specify recorded positions and chords. Each segment between them uses its corresponding bridge law.
+
+<a id="ou-native-hopf-right-leg-inversion"></a>
+
+**When a direct arc and two orthogonal legs give the same clock reading, can transport recover the two lengths?** `MODEL` Start at the north pole $B$ of the unit sphere and follow two perpendicular meridians through distances $0<a,b<\pi/2$ to $A,C$. Let $c$ be the shorter spherical distance from $A$ to $C$. The endpoint dot product is $q=\cos c=\cos a\cos b$. With the base-sphere clock $L(h)=-K\log\cos h$ for $K>0$, this gives $L(c)=L(a)+L(b)$. Fixing this reading fixes $q$ and leaves a continuous choice of leg lengths. The argument $h$ measures angular distance on the base sphere.
+
+Transport a spinor horizontally around the ordered boundary $B,A,C,B$. Put $u=\tan(a/2)$, $v=\tan(b/2)$ and $p=uv$. Choose the positive real and imaginary meridians in that order. In the [north section](#ou-native-hopf-finite-polygon-phase) the spinors are proportional to $(1,0),(1,u),(1,iv)$. The first and last overlaps are positive real. The middle overlap is proportional to $1+ip$, so multiplying the three horizontal lifts gives the return phase $U=(1-ip)/\sqrt{1+p^2}$. Reversing the boundary conjugates $U$. For the stated orientation a calibrated real quadrature suffices to find $p=\sqrt{(\Re U)^{-2}-1}$.
+
+`ARGUED` The clock and phase recover the lengths by a quadratic equation. For $k=(1-q)/(1+q)$,
+$$
+s=u^2+v^2=k(1+p^2),\qquad
+\{u^2,v^2\}=\{\text{the two roots of }z^2-sz+p^2=0\}.
+$$
+
+At any given $0<q<1$ the exact range is $0<p\le p_*=(1-\sqrt q)/(1+\sqrt q)$. Real roots require $s\ge2p$, or $2p/(1+p^2)\le k$, whose left side increases strictly on $(0,1)$. Conversely, both roots are positive, their product is $p^2<1$, and $(1-u^2)(1-v^2)=(1-k)(1+p^2)>0$, so both roots are below one and give admissible legs. The upper bound is reached precisely for equal legs. Near that point $(u-v)^2=(p_*-p)[2-k(p_*+p)]$, so a phase error can produce a square-root error in the leg difference. For example $u=1/2,v=1/3$ give $q=12/25$ and $U=(6-i)/\sqrt{37}$. Inversion returns the unordered squares $\{1/4,1/9\}$. A clock on one named arm determines which leg is longer.
+
+<a id="ou-native-bargmann-ported-octant"></a>
+
+**Can one calibrated port probability recover the oriented three-ray invariant?** `MODEL` Let the folded path run from $A$ through the right vertex $B$ to $C$, and the direct path from $A$ to $C$. The positive acute legs have lengths $a,b$ and the clock determines $q=\cos a\cos b$. Write $\sigma$ for the sign of $A\cdot(B\times C)$ on the outward unit sphere. For pure qubit projectors the cyclic product $\mathcal B=\operatorname{tr}(P_A P_B P_C)$ has a [frozen Bloch-vector formula](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch). Put $p=\sigma\tan(a/2)\tan(b/2)$ and $\phi=\arctan p$. The real and imaginary parts are $(1+q+\cos a+\cos b)/4$ and $\sigma\sin a\sin b/4$. Their ratio and $q$ give
+$$
+\mathcal B=\frac{1+q}{2(1-ip)},\qquad
+U=\frac{\overline{\mathcal B}}{|\mathcal B|}=e^{-i\phi}.
+$$
+Here $U$ denotes the folded horizontal lift relative to the direct lift. The inverse phase in $U$ follows by transporting consecutive spinors with real positive overlaps along each short arc.
+
+`ARGUED` Use equal coherent arms and a balanced recombiner with unit visibility. In folded, direct order the normalized path density matrix is $\frac12\left(\begin{smallmatrix}1&U\\\bar U&1\end{smallmatrix}\right)$, which is positive semidefinite. Any shared continuation acts on both lifts by the same fiber transport, so every such continuation gives the original port probability. Apply a calibrated phase $e^{i\alpha}$ to the **folded arm only**. The symmetric port then has probability $P_\alpha=(1+\operatorname{Re}(e^{i\alpha}U))/2$. An [octant circuit](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) of oriented solid angle $-\pi/2$ gives $\alpha=\pi/4$. Its three geodesic sides may each be split into two $\pi/4$ arcs with the same transport. The coarse clock assigns $-K\log\cos(\pi/2)=+\infty$ to an unsplit side. The six-segment calibration preserves the holonomy at additive clock cost $3K\log2$. An independently calibrated reference delay matches the arrival times. The experiment also requires coherent splitting, phase-stable recombination and calibration of extra dynamical phase.
+
+Since $|\phi|<\pi/4$, one calibrated probability gives $\phi=\pi/4-\arccos(2P_{\pi/4}-1)$. Together with the clock this fixes $\mathcal B$. For half-angle tangents $1/2,1/3$ the two mirror paths have $q=12/25$, $\mathcal B=(18\pm3i)/25$ and $U=(6\mp i)/\sqrt{37}$. Both give the same $P_0$. Their calibrated probabilities are $(1+7/\sqrt{74})/2$ and $(1+5/\sqrt{74})/2$, a gap of $1/\sqrt{74}$.
+
+For a separate finite phase model take $U=e^{2\pi i j/N}$, $N\ge3$, and allow integer repetitions of the calibrated octant, so $\alpha=k\pi/4$. Distinct labels $j,l$ collide exactly when $j+l+kN/4$ is an integer multiple of $N$. Such a pair exists precisely when $4\mid kN$, since the involution $j\mapsto-kN/4-j$ fixes at most two labels. Thus one setting suffices if $4\nmid N$. For $4\mid N$ each single setting has an ambiguity, and the two settings $0,\pi/2$ read the real and negative imaginary parts of $U$. For $N=1$ the phase is known in advance. For $N=2$ a single setting suffices, with a collision only for $k\equiv2\pmod4$. These counts assume the given finite phase alphabet and count distinct population-probability settings within the calibration family. The acute triangle supplies its own restricted phase interval.
+
+<a id="ou-native-area-splice-observation"></a>
+
+**How can route equivalence be made compatible with subsequent path composition?** For a piecewise smooth planar path starting at the origin, record the displacement $a$ and its signed area relative to its chord, $A=\frac12\int x\wedge dx$, where $x\wedge y=x_1y_2-x_2y_1$. Measure the next segment in coordinates based at its own start, then translate it to the joint. Direct integration gives the composition law
+
+$$
+(a,A)(b,B)=(a+b,A+B+\tfrac12 a\wedge b).
+$$
+
+Bilinearity of the wedge gives the same record for either grouping of three segments. Reversing a route gives $(-a,-A)$. If an instrument keeps only complex phases at nonzero gains $\lambda_j$, two routes of equal displacement are equivalent under every common prefix and suffix precisely when $A-A'$ is an integer multiple of every $2\pi/|\lambda_j|$. A common extension adds the same term to both areas. The empty extension gives necessity.
+
+`ARGUED` Two orthogonal straight segments give a direct test of order. Take displacements $(d,0)$ and $(0,e)$ with $d,e>0$. Reversing their order preserves the total displacement. The summed native arc-clock reading agrees when each leg uses the same calibration in both orders. Comparing elapsed proper times also requires a spacetime metric and a travel schedule. The signed areas are $de/2$ and $-de/2$. Changing every area record to $A+\phi(a)$ adds only the symmetric term $\phi(a+b)-\phi(a)-\phi(b)$ to the composition correction. The area difference $de$ under exchange of order therefore persists.
+
+In the following area-channel model the direct chord sets zero phase and a reference arm removes the common clock phase. Use a positive zero ordinate and a fixed gain to set $\lambda>0$, with $\lambda de=\pi$. The phases of the two orders are $+i,-i$ and their cosines both vanish. If the instrument can append the same closed loop of signed area $\pi/(2\lambda)$ to either path, the two cosines become $-1,+1$. More generally, an empty continuation and this calibrated loop give the cosine and negative sine of the original phase, enough to recover it and test the equivalence above. The protocol requires a repeatable common continuation with a calibrated net phase shift. A physical implementation requires independent measurements of its area coupling and reference phase.
+
+<a id="ou-native-reflected-arc-inverse"></a>
+
+**How can the readings establish that the legs meet at a right angle?** In the [spherical leg preparation](#ou-native-hopf-right-leg-inversion), allow an unknown oriented angle $\theta$ between the two arms leaving $B$. Repeat the experiment with the same first arm and the same second-arm length, reversing the outgoing tangent of the second arm. Record the full spherical distances $c_+,c_-$ between the outer endpoints and the spinor phase $U_+$ around the original triangular loop. Reversing the tangent can produce a distance beyond $\pi/2$, so the endpoint dot products must retain their signs. Their difference is $2\sin a\sin b\cos\theta$. Since both legs have positive length, equality of the dot products detects a right angle exactly.
+
+`ARGUED` These three readings also determine the oriented angle and the unordered lengths. Put $X=uv e^{i\theta}$, $p=|X|$, with $u=\tan(a/2),v=\tan(b/2)$. Spherical dot products and the overlap in the north section give
+$$
+Q=\frac{\cos c_++\cos c_-}{2}=\cos a\cos b,\qquad
+r=\frac{\cos c_+-\cos c_-}{2(1+Q)}=\frac{2\Re X}{1+p^2},\qquad
+U_+=\frac{\overline{1+X}}{|1+X|}.
+$$
+
+Writing $\zeta=\sqrt{1+r}\,\overline{U_+}$ gives $\zeta=(1+X)/L$, where $L=\sqrt{1+p^2}$. Substituting $X=L\zeta-1$ in $|X|^2=L^2-1$ yields a quadratic in $1/L$. Its roots are $1/L$ and $\Re X/L$. Since $p<1$, the larger root gives
+$$
+L=\frac{2}{\Re\zeta+\sqrt{(\Re\zeta)^2-2r}},\qquad X=L\zeta-1.
+$$
+
+Read the oriented angle modulo $2\pi$ from $\arg X$, then insert $Q,p$ in the half-angle quadratic from the orthogonal preparation. Exchanging the lengths assigned to the two marked rays preserves all three readings. A length reading on one named arm resolves this ambiguity for unequal legs. For $u=1/2,v=1/3$ and $e^{i\theta}=(3+4i)/5$, the dot products are $96/125$ and $24/125$, the phase is $(33-4i)/\sqrt{1105}$, and inversion returns $X=(3+4i)/30$. Mirroring the experiment by $\theta\mapsto-\theta$ preserves both dot products and conjugates the spinor phase.
+
+<a id="ou-native-mixed-hopf-trace-inverse"></a>
+
+**Can three frames still detect a right angle when all have lost contrast?** `MODEL` In the [three-frame arc experiment](#ou-native-reflected-arc-inverse) prepare each unit direction $\mathbf n_i$ as a two-level density matrix $\rho_i=(I+t\mathbf n_i\cdot\boldsymbol\sigma)/2$, where $\boldsymbol\sigma$ are the Pauli matrices. The three preparations share one unknown Bloch-vector length $0<t\le1$. Read the pair overlaps $X_{ij}=2\,\mathrm{tr}(\rho_i\rho_j)-1$ and the ordered triple reading $Y=4\Im\mathrm{tr}(\rho_1\rho_2\rho_3)$. Write $x=t^2$. Pauli multiplication gives $X_{ij}=x\,\mathbf n_i\cdot\mathbf n_j$ and $Y=t^3(\mathbf n_1\times\mathbf n_2)\cdot\mathbf n_3$. A mirror reflection reverses the latter reading.
+
+`ARGUED` Put the three observed $X_{ij}$ off the diagonal and $x$ on the diagonal of the Gram matrix of the three Bloch vectors. Its determinant is $Y^2$, so
+$$
+x^3-x(X_{12}^2+X_{23}^2+X_{31}^2)+2X_{12}X_{23}X_{31}-Y^2=0.
+$$
+
+Let $m=\max_{i<j}|X_{ij}|$. The derivative of the left side is positive for $x>m$ and nonnegative at $m$. Hence at most one root belongs to $[m,1]$. Any positive root there is realizable. All principal minors of order one or two are nonnegative, and the determinant is $Y^2$, so the matrix is positive semidefinite. Realize it with three real vectors and reflect them together if needed to match the sign of $Y$. Each spherical dot product is then $X_{ij}/x$. For three distinct, pairwise nonantipodal points, testing $xX_{13}=X_{12}X_{23}$ detects perpendicular tangents at the second frame. If all readings vanish, the only root is $x=0$, and the completely mixed preparation carries no directions.
+
+For unverified data set $a=X_{12}, b=X_{23}, c=X_{31}$ and $f(w)=w^3-w(a^2+b^2+c^2)+2abc$. A common preparation with $0\le t\le1$ exists exactly when $m\le1$ and $Y^2\le f(1)$. Indeed if $a=\pm m$ after relabeling, $f(m)=-m(b\mp c)^2\le0$, so the root exists on the interval. For nonzero contrast, if the two acute arcs are independently known to meet at a right angle, then $c=x(\mathbf n_1\cdot\mathbf n_2)(\mathbf n_2\cdot\mathbf n_3)>0$. The pair readings alone give $x=ab/c$. When the angle itself is in question, the triple reading supplies the independent test.
+
+Additional preparations can test the common contrast assumption. Allow each frame its own length $t_i$ and set $X_{12}=1/8$, $X_{23}=X_{31}=0$, $Y=+\sqrt{15/128}$. Both squared length triples $(t_1^2,t_2^2,t_3^2)=(1/2,1/2,1/2)$ and $(3/4,3/4,3/14)$ give this Gram determinant and positive definite matrices. The real part of the triple trace, $(1+X_{12}+X_{23}+X_{31})/4$, agrees as well. Yet the first two unit directions have dot product $1/4$ in one preparation and $1/6$ in the other. The angle reconstruction therefore depends on the calibration across frames.
 
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
@@ -434,6 +761,16 @@ The native bilateral words in Quantum Geometry §38.18 act by $q\mapsto Lq\bar R
 
 The two native axes have best first-order coefficient $\cos(\operatorname{dist}(2\alpha,(\pi/2)\mathbb Z)/2)$ relative to $2\sin t$. At a generic angle this gives a first-order deficit, while freely calibrated transverse probes have the quadratic deficit above. The calibrated same-clock comparison in §38.18 uses classical RH for the unit Cayley radius. The deficit calculation applies to its two rotation-angle candidate sets once their observation geometry is specified. [Native frame calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297632925)
 
+## A binary reading for octant arcs {#ou-octant-binary-spin-readout}
+
+The [two octant routes](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) can be compared using one bit per trial. With a co-mounted spin reference, a combination of three delay settings cancels the sum phase from the shared origin. Take the direct great-circle arc from $i$ to $k$ and the two arcs through $j$. Their signed Hopf endpoints coincide at $k$, while transport of the initial vector $k$ gives $-i$ and $-j$. These octant routes have different lengths. Take a level-$J$ packet under the compatible weights, strict rank bound $2|n|<|m|$, edge condition and sharp data of [@thm-ou-ch03-rallis-sharp-control]. The lift $L$ is injective there. Suppose this packet carries an irreducible spin-$8$ action and $L$ intertwines it with a Petersson-unitary action on the target, with invariant source inner product. Then $L^*L$ commutes with the spin action, and Schur's lemma and injectivity give $L^*L=\kappa I$ with $\kappa>0$. In the readout model the relative quarter turn acts about the packet's internal $i$ axis. Assume a co-mounted spin-$8$ pilot, calibrated preparation, coherent controlled powers and a binary measurement (`MODEL`).
+
+For the two spins together, the eigenvalues of the rotation generator $J_a$ along an axis $a$ range from $-16$ to $16$. With rotor phase $q=(3+4i)/5$, the register with exponents $-17,\ldots,17$ can accept weight $m$ with probability $m^2/256$ and zero first derivative in the spatial rotation angle. The exponent span is the largest exponent minus the smallest, here $34$ for $35$ exponents. To verify the register, write $D=\operatorname{diag}(p_k)$ for its branch probabilities and $z_k(t)=e^{ikt}$. The certificate constructs $0\le X\le D$ so that the acceptance $z(t)^*Xz(t)$ has the required values and zero slopes at $t=2m\arg q$. For span at most $33$, the overlap with the weight $-16$ pointer bounds a weighted sum at seven lags by $909/4$. The same sum exceeds $909/4$ at each possible exponent, ruling out even the nominal probabilities. [Pointer and overlap certificates](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307633355) An angular offset $\xi$ at a fixed axis, repeated coherently in each power, changes the local effect by at most $55808\xi^2$ in operator norm (`CERT`).
+
+Each arm draws a uniform axis from its own orthonormal triad, independently of the other draw, the delays and the preparation. Let the two arms share an origin and have matched absolute ordinates. Draw a fresh common sign with conditional probabilities $1/2,1/2$ given the origin, ordinate pair and mounts. Conditional on these variables and the sign, use product preparations and local measurements. In a calibrated basis with $J_i e_j=(8-j)e_j$, put $r=+1$ on the direct route and $r=-1$ on the broken route. For offsets $a,b$ and common origin $\tau$, set $Z=e^{-i\gamma(\tau+a)}$ and $U=e^{-i\eta(\tau+b)}$, with $|\eta|=|\gamma|$. In the signal arm prepare $(e_8+\sigma(r+i)Z e_9/\sqrt2)/\sqrt2$. The reference arm uses $e_8/\sqrt2+\sigma U(e_7+e_9)/2$. Each pilot is fully polarized along its calibrated transverse axis. At a chosen axis $a$ the acceptance effect is $J_a^2/256$ for the collective generator. Averaging over the triad gives $\mathbf J_{\rm tot}^2/768$. The two spin-$8$ Casimirs sum to $144$, so on a product with data spin mean $x$ along the pilot the acceptance probability is $(144+16x)/768$. The transverse spin ladder gives $x=3\sigma(r\Re Z-\Im Z)$ on the signal arm and $x=6\sigma\Re U$ on the reference arm. For the resulting local probabilities $p,q'$, average $pq'+(1-p)(1-q')$ over the fair sign to obtain the equal-bit probability $89/128+(r\Re Z-\Im Z)\Re U/64$. Let $p_B,p_L,p_R$ be the equal-bit probabilities at delays $(s/2,s/2),(s,0),(0,s)$. Draw the delay setting independently of the common origin, ordinate pair, sign and mounts. Use the same conditional preparations at all three settings and the same marginal ordinate law on the two routes. Choose these settings with probabilities $1/2,1/4,1/4$ and flip the equal-bit indicator at $L,R$. The common total delay gives all three settings the same sum-phase term. The opposite delay differences cancel the sine terms, leaving $p_B-(p_L+p_R)/2=\pm(1-\cos(\gamma s))/128$ at each matched ordinate. The score probability is $1/2+[p_B-(p_L+p_R)/2]/2$.
+
+For a worked trial with half-delay phase $(3+4i)/5$, the full-delay cosine is $-7/25$. In the calibrated preparation the raw contrast is $\pm(1+7/25)/128=\pm1/100$, with plus for the direct arc. The scored probabilities are $101/200$ and $99/200$. In the full signed zero law the cosine is averaged with weights proportional to $h\,\operatorname{sinc}^2(h\gamma/2)$, counting multiplicity. With classical RH [@thm-ou-ch03-imported-rh], $h=2^{-24}$ and $s=\log 2$, the prime-$2$ term makes this cosine average negative. Fixed-axis errors of at most $1/5500$ rad per arm still put the score probabilities on opposite sides of $1/2$. An automorphic implementation of the controls remains open. [Register certificate, preparations and error bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307633355)
+
 ## Clock calibration with finite frames {#shape-ou-finite-frame-clock}
 
 `ARGUED` Which finite set of orthogonal comparisons can detect every directional error in a quadratic tangent clock? Write $F(x)=x^\mathsf{T}Hx$ with $H$ the symmetric matrix representing the quadratic form, and let $H_0=H-\operatorname{tr}(H)I/3$. The addition defect of two orthogonal unit legs $u,v$ is $2u^\mathsf{T}Hv$. Fix $u=(\cos\theta,\sin\theta,0)$ and $v=(-\sin\theta,\cos\theta,0)$. This choice of an initial analyzer is a calibration assumption. Apply the twelve proper tetrahedral frame rotations $R$ generated by cyclic permutations and even sign flips, as available from the conjugating native rotors. Write $d_R=2(Ru)^\mathsf{T}H(Rv)$. Decompose $H_0=D+O$ into its diagonal and off-diagonal parts in this native frame. Then
@@ -497,106 +834,7 @@ Boundedness of $D$ allows averaging the cusp remainder and the term $|D|\log|D|$
 
 ## Which plane sections determine a clock in three dimensions? {#ou-two-shape-meridian-clock}
 
-`ARGUED` Fix an axis $e$ in a small ball of the three-dimensional tangent space. Suppose that every plane through this axis passes the exact two-shape composition test with both mirrors. The continuous nonnegative reading on each section must be $c_P|v|^2$. All sections contain a common segment of the axis. At any allowed $r>0$, the reading $F(re)/r^2$ gives the common value of all $c_P$. These meridian sections therefore force one quadratic clock throughout the ball. This experiment requires rotations of the tested shapes within each probe plane.
-
-For signed readings, meridian testing leaves additional freedom. Use Cartesian coordinates with common axis $z$. Put $F(x,y,z)=x^3/(x^2+y^2)$ where $x^2+y^2>0$, and set it to zero on the axis. This continuous function is linear on each meridian plane because at azimuth $\phi$ it equals the signed transverse coordinate times $\cos^3\phi$. On the equatorial plane the composition residual for displacements $2e_x,e_y$ is $-2/5$ and remains nonzero when both legs are scaled down together. If the full equatorial plane also passes the test, the common quadratic coefficient and the axial linear term on each meridian are fixed along the axis. The equatorial readings fix the remaining transverse linear term. Thus the complete signed reading has the form $c|v|^2+\ell(v)$ with $\ell$ a real linear functional in three dimensions.
-
-Suppose only $M\ge1$ equally spaced meridian planes can be measured. At a fixed radius assume the normalized reading $H(u)=F(ru)/r^2$ has Lipschitz constant at most $L$ in unit-sphere distance and equals $c$ on these planes. Every direction lies within spherical distance $\pi/(2M)$ of the closest measured great circle, with equality halfway between two planes on the equator. Hence $\|H-c\|_\infty\le L\pi/(2M)$. Taking $H(u)=c+L\,\mathrm{dist}(u,S)$ for the union $S$ of the measured great circles attains the bound.
-
-`ARGUED` If every starting direction gives equal times on average, must individual orthogonal concatenations also agree? In a three-dimensional tangent space take the first leg to be a unit vector $u$ and the second to be $tv$, with $v$ uniform on the unit circle perpendicular to $u$. Choose the positive reversible timing function
-
-$$
-T(x)=|x|^2\bigl[1+P_6(x_3/|x|)/32\bigr],\qquad P_6(s)=(231s^6-315s^4+105s^2-5)/16,\qquad T(0)=0 .
-$$
-
-The direct time minus the sum of the leg times is $D_t=T(u+tv)-T(u)-T(tv)$. Expanding the polynomial around the sampling circle and using $\langle\cos^{2k}\theta\rangle=\binom{2k}{k}/4^k$ and vanishing odd moments gives
-
-$$
-\mathbb E[D_t\mid u]=\frac{P_6(u_3)}{32}\frac{21t^2(4t^2-7)}{16(1+t^2)^2}.
-$$
-
-At $t=\sqrt7/2$ the conditional mean vanishes for every starting direction. For $u=e_1,\ v=e_2\cos\theta+e_3\sin\theta$ put $z=\sin^2\theta$. The individual difference is $441z^2(5-6z)/5632$, with root mean square $3087/90112$. Just $16$ equally spaced directions integrate both moments exactly because the square has trigonometric degree at most $12$. Scaling both legs by $r$ shrinks their timing difference by $r^2$, preserving the difference divided by $r^2$.
-
-The clock is strongly convex away from the origin. Along unit-speed great circles, $P_6(n_3)$ and its first and second derivatives have magnitudes at most $1,6,36$, respectively. Write it as the angular mean over $\phi$ of $(n_3+i(n_1\cos\phi+n_2\sin\phi))^6$. The complex linear projection and its derivative along a great circle each have modulus at most $1$. The Hessian of the degree-two radial extension consists of a scalar term, a radial-tangent cross term and the spherical Hessian. The smallest eigenvalue of the clock Hessian is therefore at least $2-(2+6+36)/32=5/8$. For $e_3,e_1$ the left side of the parallelogram identity minus its right side is $-63/1024$, excluding a quadratic form. The model passes the mean test at every starting direction while an individual orthogonal path reveals a discrepancy.
-
-`ARGUED` Which angular components can an averaged timing test miss when the two legs have equal lengths? Write $T(x)=|x|^2 f(x/|x|)$ with $f$ an even square-integrable function on the unit sphere. Fix the first leg $u$, sample the second leg $v$ uniformly on the perpendicular unit circle, and let $g(u)$ be the conditional mean of $T(u+v)-T(u)-T(v)$. Use the $L^2$ norm and distance for uniform spherical measure. Write $\mathcal Q$ for the restrictions of real symmetric quadratic forms to the unit sphere. Then
-
-$$
-\operatorname{dist}(f,\mathcal Q)\le\frac{4096}{2145}\,\|g\|_2 .
-$$
-
-The constant is attained. In particular, equality of mean times in almost every starting direction characterizes quadratic forms up to equality almost everywhere. A large positive constant angular term makes an attaining clock positive in every direction.
-
-On spherical harmonics of degree $\ell$, averaging over the circle of directions with dot product $c$ against $u$ has multiplier $P_\ell(c)$. This follows by rotational symmetry and evaluation of a zonal harmonic at its pole. The direct direction for equal legs has dot product $1/\sqrt2$ against $u$, and the squared displacement before normalization is $2$. Hence the multiplier for $g$ is $m_\ell=2P_\ell(1/\sqrt2)-1-P_\ell(0)$. It vanishes at degrees $0,2$, which together span $\mathcal Q$. Over even degrees $4\le\ell\le126$, rational evaluation of the Legendre coefficients gives minimum $|m_\ell|=2145/4096$ at $\ell=10$.
-
-For the infinite tail, average $(\cos\theta+i\sin\theta\cos\phi)^\ell$ over $\phi$ to obtain $P_\ell(\cos\theta)$ for $0<\theta<\pi$. Taking absolute values, applying $1-y\le e^{-y}$ and using $\sin\phi\ge2\phi/\pi$ on $0\le\phi\le\pi/2$ bounds $|P_\ell(\cos\theta)|$ by $\sqrt{\pi/2}/(\sqrt{\ell}\sin\theta)$. Thus for $\ell\ge128$ one has $|m_\ell|\ge1-(2\sqrt\pi+\sqrt{\pi/2})/\sqrt{\ell}>2145/4096$. Orthogonality across degrees gives the stability bound, with equality for any nonzero harmonic of degree ten. The mean test identifies the quadratic class. Distinguishing directional clock rates within that class requires directional readings.
-
-`ARGUED` Keeping the timing difference on each equal-leg orthogonal path also tests anisotropy within the quadratic class. Sample the ordered orthonormal frame $(u,v)$ uniformly and put $D=2f((u+v)/\sqrt2)-f(u)-f(v)$. Let $\bar f$ be the angular mean. In the even-function model above the following bound is attained:
-
-$$
-\|f-\bar f\|_2\le\sqrt{\mathbb E D^2/3}.
-$$
-
-Vanishing mean square of the individual residuals forces the rate to be uniform in almost every direction. A nonconstant quadratic form passes the preceding conditional-mean test and has a strictly positive mean square here. For example, $f(n)=1+c(n_3^2-1/3)$ with sufficiently small nonzero $c$ stays positive and attains equality.
-
-Put $w=(u+v)/\sqrt2$. All three unit vectors have uniform marginal distributions, with $u\cdot v=0$ and $u\cdot w=v\cdot w=1/\sqrt2$. Expand $D^2$ and average over frames. The coefficient on the squared norm in spherical harmonic degree $\ell$ is
-
-$$
-h_\ell=6+2P_\ell(0)-8P_\ell(1/\sqrt2).
-$$
-
-The constant term has $h_0=0$. Rational evaluation over even degrees $2\le\ell\le126$ gives the minimum $h_2=3$. For $\ell\ge128$ the preceding circle-integral estimate yields $h_\ell\ge6-(2\sqrt{\pi/2}+8\sqrt\pi)/\sqrt{\ell}>3$. Summation over degrees proves the inequality, and the degree-two harmonic attains the constant. If the root mean square error in the reported timing residuals is at most $\delta$, their reported root mean square plus $\delta$ bounds the true root mean square.
-
-`MODEL` How much directional timing error can a single bit per preparation reveal? Keep the uniform orthogonal frames and the even function $f$ above. Assume a known bound $\operatorname{ess\,sup}f-\operatorname{ess\,inf}f\le W$ with $W>0$. Draw one signed zero ordinate $\Gamma$ from the full centered Poisson preparation and use it on both the direct and the broken route of that trial. Draw an exponential gain $Y$ of mean $1$, with frame, ordinate and gain mutually independent. At effective phase scale $\tau>0$ the ideal detector clicks with conditional probability $[1-\cos(Y\tau\Gamma D)]/2$. If the equal legs have radius $r$, the timing scale $r^2$ is included in $\tau$.
-
-Let $M(x)=\mathbb E[(1+\Gamma^2x^2)^{-1}]$ be the [full-spectrum response to randomized gain](ch03-s04-s02-four-leg-orthogonal-routes.md), and put $\sigma^2=\|f-\bar f\|_2^2$. The overall click probability $q$ per preparation satisfies
-
-$$
-q\ge \frac{3\sigma^2}{8W^2}\,[1-M(2W\tau)] .
-$$
-
-`ARGUED` Integrating over the gain gives conditional click probability $\tau^2\Gamma^2D^2/[2(1+\tau^2\Gamma^2D^2)]$. Since $|D|\le2W$, replacing $D^2$ by $4W^2$ in the denominator gives a lower bound. The frame and the ordinate are independent, and the preceding pathwise estimate gives $\mathbb E D^2\ge3\sigma^2$. The full spectrum has nonzero ordinates, so at every $\tau>0$ the click probability vanishes exactly for clocks that are isotropic almost everywhere.
-
-For example, take a known positive lower bound $\gamma_*\le|\Gamma|$ and set $\tau=(2W\gamma_*)^{-1}$. Then $M(2W\tau)\le1/2$. For clocks with $\sigma\ge W/10$, the click probability is at least $3/1600$. In this ideal detector model the probability of observing no clicks in $2454$ independent preparations is at most $(1-3/1600)^{2454}<1/100$. An isotropic clock has zero click probability. This threshold bounds the miss rate of the proposed experiment. An application requires calibration of gain, dark counts and detection efficiency.
-
-`ARGUED` What else does scanning the effective scale $\tau$ reveal in this ideal one-bit experiment? Put $X=|D|$ and write $q(\tau)$ for the overall click probability above. For $0<s<1$,
-
-$$
-\mathbb E X^s=
-\frac{4\sin(\pi s/2)}{\pi\,\mathbb E|\Gamma|^s}
-\int_0^\infty q(\tau)\,\tau^{-1-s}\,d\tau .
-$$
-
-In the full centered Poisson preparation each ordinate carries weight of order its inverse height squared, and the count of positive ordinates is $O(T\log T)$. Thus the spectral moment is finite and strictly positive in this strip. Substitute the nonnegative conditional click probability, interchange integration and expectation, and change variable to $y=\tau|\Gamma|X$. The constant comes from $\int_0^\infty y^{1-s}/(1+y^2)\,dy=\pi/[2\sin(\pi s/2)]$. The case $X=0$ contributes zero. Independent sampling factors the moment of the product. Since $0\le X\le2W$, its moment is holomorphic in the complex variable $s$ for $\Re s>0$. Exact values on a real open interval determine all positive integer moments. Together with the total mass these determine the distribution of $X$ on its bounded interval. This conclusion uses the entire exact gain curve. Analytic continuation alone gives no stable inversion for noisy data.
-
-The fraction of paths with exactly equal times can also be read at high gain as $\Pr(D=0)=1-2\lim_{\tau\to\infty}q(\tau)$. Each nonzero residual contributes vanishing mean cosine in this limit. Suppose in addition that every nonzero $X$ is at least $h>0$, and $|\Gamma|\ge\gamma_*>0$. At a finite gain put $b=(1+\tau^2\gamma_*^2h^2)^{-1}$ and $m=1-2q(\tau)$. Then $\max\{0,(m-b)/(1-b)\}\le\Pr(D=0)\le m$. This interval follows by bounding the remaining cosine from each nonzero residual in $[0,b]$.
-
-`ARGUED` How accurately can a finite record identify the fraction of paths with exactly equal times? Consider two tangent clocks in the stated model, $T_0(x)=|x|^2$ and $T_\epsilon(x)=|x|^2+\epsilon x_3^2$, with $\epsilon>0$. Both are positive definite, smooth and reversible. On a uniform orthogonal frame $(u,v)$ the first clock has zero residual, and the second has $D=2\epsilon u_3v_3$. This residual is nonzero almost surely, and $|D|\le\epsilon$ since $u_3^2+v_3^2\le1$. The exact-equality fraction changes from $1$ to $0$ under an arbitrarily small perturbation of the clock rate.
-
-Give the ideal one-bit detector at most $N$ independent preparations. Each scale may depend on earlier records, subject to $\tau\le\tau_{\max}$. For $0<s<1$ the total variation distance between the full record laws of these clocks is at most
-
-$$
-\min\!\left\{1,\ \frac{N}{2}(\tau_{\max}\epsilon)^s\mathbb E|\Gamma|^s\right\}.
-$$
-
-Indeed, after averaging the exponential gain, the conditional click probability at $z=\tau|\Gamma D|$ obeys $z^2/[2(1+z^2)]\le z^s/2$. Couple the random choices of both experiments until the first click. The flat clock always gives a blank record. Even with adaptive changes of scale the chance that the records diverge is bounded by the sum of at most $N$ such bounds. Here the record includes the chosen scale, the click and optionally the frame label. Each preparation uses a fresh independent gain and ordinate. Taking $\epsilon$ small makes the record laws arbitrarily close. With equal priors, every test then has mean error at least arbitrarily close to $1/2$. Uniform inference of the exact-equality fraction at fixed sample count and maximum gain requires further control on nonzero residuals, or a timing tolerance can be specified instead.
-
-`ARGUED` For the quadratic clock above, the full zero spectrum gives a sample scale for detection. Fix the effective scale $\tau>0$, write $t=\tau\epsilon$, and use dimensionless phase units. Put $F(z)=\mathbb E\cos(z\Gamma)$ and let $c=\lim_{z\to0}(1-F(z))/(|z|\log(1/|z|))>0$ be the [cusp coefficient of the centered Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). The click probability per preparation satisfies
-
-$$
-q_\epsilon\sim\frac{2c}{3\pi}\,t\log(1/t)\qquad(t\downarrow0).
-$$
-
-Put $B=2|u_3v_3|$, so $q_\epsilon=\mathbb E[1-F(tYB)]/2$. The third row of a uniform frame is uniform on the sphere, and we can write $u_3=\sin\theta\cos\phi,\ v_3=\sin\theta\sin\phi$. Thus $\mathbb E B=\mathbb E\sin^2\theta\,\mathbb E|\sin(2\phi)|=4/(3\pi)$, while $\mathbb E Y=1$. On $Y\le t^{-1/2}$ the relative error in the cusp expansion tends uniformly to zero. The moment $\mathbb E[YB|\log(YB)|]$ is finite, with the integrand defined by continuity at zero. The remaining exponential tail contributes at most $e^{-t^{-1/2}}$ to the click probability. Averaging the cusp gives the displayed coefficient.
-
-For $0<\alpha<1$, distinguish the two specified simple hypotheses by declaring anisotropy at the first click. The minimum number of independent preparations for this rule to attain a miss rate at most $\alpha$ satisfies
-
-$$
-N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
-\sim\frac{3\pi\log(1/\alpha)}{2c\,t\log(1/t)}.
-$$
-
-This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.
+[Meridian Sections and Orthogonal Path Readings of a Three-Dimensional Clock](appendix-a-meridian-clock-tomography.md).
 
 ## Which moment distinguishes the routes when the height label is erased? {#ou-clock-untagged-octave-even-moments}
 
