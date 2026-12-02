@@ -580,6 +580,31 @@ $$
 
 取 $(x_1,x_2,x_3)=(2,3,6)$ 或 $(2,3,18)$，单独制备任意一对副本，所得的两个体积极限都独立且分布相同。三副本总量的形状也同为 $3d-1/2$。在首个三副本制备中，三种保留对的读数相等，第二个制备则有 $H_{\{1,3\}}/H_{\{1,2\}}=1/2$。记 $z_x=e^{i\gamma\log x}$，定义圆群的三元运算为 $[a,b,c]=ab^{-1}c$。圆群相乘实现输运 $[z_x,1,z_y]=z_{xy}$，复合载频无需在该频率具有 von Mangoldt 谱线。这里的周期注册和各扇区权重均由制备给定。 [共用零点](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301875984) · [子式读数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301927157) · [等价分类](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301975190)
 
+### 哪些涨落边会改变临界体积？ {#ou-regge-partial-links-prime-periods}
+
+`MODEL` 在八层 Regge 复形上取 $N=512$ 个站、$M=7680$ 条边、$\beta=\xi=0$、五锚作用和真空半径为一的有界希格斯双重态。对平方边长用 Lebesgue 测度，归一化形状域紧致、非退化且内点非空。连续模型中的场盒在每个站点都包含单位球面的完整邻域。对 $f$ 条边按独立的归一化 $SU(2)$ Haar 测度积分。固定边承载同一生成元 $J^2=-I$ 的可交换平坦背景，其周期为各个 $\exp(J\theta_j)$ 的整数幂之积。在固定边子图上选定一片生成森林，为每个树根选定对所有角通用的标架。在这一规范中，各树边上的输运取恒等，其他固定边的输运取其基本回路的完整输运。整个扇区积分都用这些标架定义各站点的有界场盒，所有角与截止高度均使用同一组场盒。固定边子图有 $c$ 个连通分量，孤立站也计入。收缩这些分量，保留全部积分边，所得连通多重图有 $r=f-c+1$ 个独立回路。仅沿**固定边**闭路所得的相位指数向量生成一个整数子群，记其秩为 $\nu$。在均匀角系综中，各角独立。场测度也可采用固定径向网格，单位壳质量为正，各站方向独立取 Haar 测度。边权重可包括连续、严格正、规范不变且不依赖尺度的 Wilson 因子。`ARGUED` 此时 $\Gamma_c$ 处未归一化体积密度的尾为 $g(V)\sim C V^{\sigma-1}$，其中 $C>0$，且
+
+$$
+ \sigma_{\rm cont}=(12803-3r-\nu)/4,\qquad
+ \sigma_{\rm grid}=(13827-3r-\nu)/4.
+$$
+
+对 $k\ge0$，$V^k$ 的积分有限当且仅当 $k+\sigma<0$。
+
+`ARGUED` 写 $V=a^2v(s)$。每个固定分量保留一个自由根方向。其余 $N-c$ 个站方向和 $f$ 条积分边各贡献三个宽度为 $a^{-1/2}$ 的切向坐标。连续径向变量的宽度为 $a^{-1}$，固定网格则在单位壳上已有正权重。在固定子图上取生成森林确定标架。角为 $\eta$ 的基本表示周期使每个单位双重态移动 $2|\sin(\eta/2)|$。沿固定回路累加正梯度能，便把 $\nu$ 个可见角坐标限制到 $a^{-1/2}$ 的宽度。取固定回路指数行所生成子群的整数基作为可见环面的坐标。均匀角在该环面上的推前为 Haar 测度，可见环面的原点恰好对应所有固定回路的联络输运均为恒等。缩放坐标上的高斯控制和单纯形重心方差恒等式给出严格正的渐近系数，尺度测度贡献 $a^{M-1}da$。`CERT` 全部边积分时 $r=7169$、$\nu=0$。保持 $4268$ 条积分边，固定子图连通时枚举给出 $r=4268$，孤立一个顶点而其余顶点仍连通时给出 $r=4267$。`ARGUED` 全部边积分时，两个矩门槛为 $2176$ 和 $1920$。上述两个固定子图的固定边均取恒等、场取连续时，尾密度由 $C V^{-5/4}$ 变为 $C'V^{-1/2}$。[部分 Haar 积分、锐门槛与固定子图枚举](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300859115)
+
+`MODEL` 令 $\theta_j=\gamma\log p_j$，其中不同素数选自 $2,3,5,7$，共同使用从 $0<\gamma\le T$ 的非平凡 $\zeta$ 零点中按解析重数等权抽取的一个纵坐标。`ARGUED` 当 $\epsilon=\Gamma-\Gamma_c\downarrow0$ 且 $\epsilon^{1/4}\log T\to\infty$ 时，对未归一化扇区权重取平均有三种极限。$\sigma>0$ 时，$\epsilon V$ 趋于 Gamma$(\sigma,1)$，各个固定非负阶矩也收敛。$\sigma=0$ 时，配分函数渐近于 $C\log(1/\epsilon)$，$\log^+ V/\log(1/\epsilon)$ 趋于 $[0,1]$ 上的均匀分布。$\sigma<0$ 时，未经缩放的体积分布趋于均匀角系综的有限临界分布。尖截断 Landau 估计使用冻结的经典 RH 定理 `riemannHypothesis`。该定理给出这些零点的形式 $\rho=\tfrac12+i\gamma$，故 $X>1$ 时 $X^\rho/\sqrt X=X^{i\gamma}$。由此得到的相位方盒估计经固定整数映射推至可见角空间，在 $V^{-1/4}\log T\to\infty$ 的尺度给出相同的临界密度系数，并控制乘以 $e^{-\epsilon V}$ 后的尾部。 [@thm-ou-ch03-imported-rh] · [尖截断相位方盒与边界条带估计](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)
+
+`MODEL` 例如，在固定子图中保留生成树与四个直行原始周期回路，将固定边总数补至 $3413$。分别用互异素数相位驱动一、二或三个不同周期，其余置为恒等。`ARGUED` 固定子图连通，故 $r=4267$，原始周期回路分别给出 $\nu=1,2,3$。连续场指数依次为 $1/4$、$0$ 和 $-1/4$。在同一张图上改变可见素数相位数，三种极限均能出现。[同一零点驱动部分积分联络的体积律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300903596)
+
+`MODEL / ARGUED` 取连续场，令 Wilson 权重恒为一。用素数二驱动高度周期，将周期输运置于高度接缝。跨缝的 $512$ 条边全部参与积分，其余 $7168$ 条边构成连通图。从中保留一棵生成树，并将固定边补至 $3413$ 条。在每个素数角下，所有固定边的输运都等于恒等元。对每个正倾斜参数和每个包含正零点纵坐标的截止高度，两种制备的各扇区权重均相同，所得体积分布完全相等。此时 $c=1$、$f=r=4267$、$\nu=0$，连续场指数为 $1/2$，故当 $\epsilon\downarrow0$ 时，共同分布满足 $\epsilon V\Rightarrow\operatorname{Gamma}(1/2,1)$。[固定边图与两种制备](https://github.com/the-omega-institute/trureturing-books/pull/5561#issuecomment-7333412923)
+
+`MODEL` 比较两种制备时，采用完全固定的平坦联络模型。取连续场、$f=0$，并匹配曲率耦合 $\beta=\xi v_*^2$。从上述素数中选取 $1\le m\le4$ 个互异素数，每个至少分配给一个原始周期。映射 $E$ 按需重复选定的素数角，并为恒等周期插入零。在带符号的主值角坐标中，角半径为 $\varrho=\|E\theta\|_\infty=\|\theta\|_\infty$。
+
+`ARGUED` 让每个抽取的零点保留原有概率，先用周期角为 $E\theta$ 的扇区配分函数归一化该扇区的体积分布，再取算术平均。沿每条 $T\to\infty$、$\epsilon\downarrow0$ 且 $\epsilon>0$ 的路径，未缩放体积均依分布收敛到 $Q_*$，即在素数角 $\theta\ne0$ 上按 Haar 测度混合归一化临界扇区所得的分布。在远离恒等元的闭角域上，四次势估计给出可积控制。在固定的有正测度的有界内点区域上积分，给出各扇区配分函数的一致正下界。因此，有界连续检验函数的扇区积分一致收敛到连续的临界扇区积分。由等分布，略去小角盒所致的误差可以任意小。故 $\epsilon V\to0$（依概率）。沿 $\epsilon^{1/4}\log T\to\infty$ 的路径，在同一完全固定模型中先平均未归一化权重，所得 $\epsilon V$ 趋于 $\operatorname{Gamma}((12803-m)/4,1)$。对任意固定的 $a>0$，事件 $\epsilon V\le a$ 在先归一化各扇区时概率趋于一，在先平均权重时趋于该 Gamma 律在 $a$ 的分布函数值。令 $a\downarrow0$，即得两种体积边缘分布的总变差距离趋于一。[固定联络估计](#ou-regge-flat-holonomy-critical-scale) · [先平均权重的 Gamma 极限](#ou-regge-prime-phase-volume)
+
+`ARGUED` 在同一完全固定连续场模型中，临界混合律满足 $Q_*(V>v)\sim C v^{-m/4}$，其中 $0<C<\infty$。按扇区归一化的有限高度混合律在 $v\to\infty$、$\epsilon v\to0$ 且 $v^{-1/4}\log T\to\infty$ 时也有相同的尾部渐近。写 $\theta=v^{-1/4}\rho\omega$，其中 $\rho>0$、$\|\omega\|_\infty=1$。固定扇区内 $V>v$ 的概率趋于 $\Pr(Y_\omega>\rho^4)$，其中 $Y_\omega$ 的分布是 $\epsilon=0$ 时沿周期方向 $E\omega$ 取 $\varrho\downarrow0$ 所得的 $\varrho^4 V$ 极限律。径向尺度积分给出该律的密度。角盒上界配合恒等元附近的扇区矩界 $\mathbb E_{\epsilon,\theta}[V^k]\le C_k(\epsilon+\varrho^4)^{-k}$（$k>m/4$），在放大后的二倍环带上给出可求和的 $O(R^{m-4k})$ 界。远离恒等元时，扇区矩一致有界，重标度后的贡献为 $O(v^{m/4-k})$。由重标度后的方盒极限，半径为 $\delta$ 的内盒的极限贡献至多为 $O(\delta^m)$。这些界允许对方向尾概率积分。先对 $\rho$ 积分即得 $C=\int \mathbb E[Y_\omega^{m/4}]\,d\sigma(\omega)/(m(2\pi)^m)$，锥测度按 $dx=\rho^{m-1}d\rho\,d\sigma$ 定义。四个不同素数使临界截断均值 $\mathbb E_{Q_*}\min(V,v)$ 渐近于 $C\log v$。[逐扇区抽样与尾部推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7301387889)
+
 ## 在壳迹权重对读数误差的锐界 {#sec-ou-regge-trace-readout-tolerance}
 
 沿用第十章的极点算例，固定展宽 $\gamma=3/10$。滤波谱支撑在 $x>-b$，其中 $b=10/3$。令最后一项读数满足 $|e^*I_2e+2/5|\le\varepsilon$，记 $W=e^*\rho(\{0\})e$。定义正测度及其矩

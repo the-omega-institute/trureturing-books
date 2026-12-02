@@ -115,6 +115,20 @@ $$
 
 任取固定探针，令 $\theta=\arccos|m\cdot i|$。绕 $i$ 换坐标后，两倍概率差写成 $(\sin\theta-\cos\theta\,x)^2+y^2$，其中 $(x,y)$ 遍历单位圆盘。把 $x$ 取为最接近 $\tan\theta$ 的圆盘横坐标，再取 $y=0$，得锐最小差 $\sin^2(\max\{\theta-\pi/4,0\})$。在 $\theta=\pi/2$ 直接代入也得到 $1/2$。完整端架的重合要求 $v=0$，而一次转角后的 $i$ 分量固定为 $-1/\sqrt2$。两次绕 $i$ 的四分之一转合为 $i$，恰好补偿相位。这里的端点转角属于给定的霍普夫模型。若要在实际弧体上执行，需校准诱导联络、转角走时与门的作用。 [相位条件与端点概率复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7328026397)
 
+`ARGUED` 再用同一圆球线速度走外半圆和完整 S 弧，检验两段用时能否来自同一根指针。此时它们的用时分别为 $T$ 与 $cT$，其中 $c=\sqrt2$。设一根连续指针 $U_t$ 在任意起点经过这两个时长，增量都属于同一有限集 $D$。各时长的滑动增量随起点连续，故沿每条这样的轨迹分别恒为 $a,b$。任意整数 $m,n$ 给出 $U_{t+mT+ncT}/U_t=a^m b^n$。因 $c$ 无理，这些平移稠密。连续延拓表明 $U_t/U_0$ 是实数加法群到圆周的连续同态，故 $U_t=U_0e^{i\omega t}$。随机制备可选择不同的角速率，公度的两段时长也可容许基本周期内的变速。
+
+`CERT` 若要求这两个时长都读到素数二的五站相位差，由经典黎曼猜想的定理 [@thm-ou-ch03-imported-rh]，第 $1,2,6,7,11$ 枚正零点的归一化相位为 $z_j=2^{\rho_j-1/2}=2^{i\gamma_j}$，令 $D=\{z_j\bar z_k\}$。另外限定指针角速率满足 $|\omega|T\le\pi$，则短拍增量的主幅角固定了 $\omega T=\arg a$。遍历二十个非单位 $a$ 和全部长拍中心 $b$，得到最小弦距 $|\exp(ic\arg a)-b|>0.01266$。因此在这个速率范围内，能在两种滑动钟拍下都读到该点集的连续指针只有静止指针。路线的线速度决定用时比，指针的角速率界决定能否排除额外整周。[两种用时、有限相位差与误差半径](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334297295)
+
+仪器容许误差时，可以只观测长度为 $(1+c)T$ 的一段连续运动。用 $T$ 作时间单位，取指针的连续实角提升 $f$，记 $\Delta_h f(t)=f(t+h)-f(t)$。设每个完整短窗和长窗的增量到 $D$ 的角距离至多 $\epsilon$，短窗的真实展开角在 $[-\pi,\pi]$ 内。对互不相交的小容差弧，连续性使两组增量各自留在固定的角区间。设其中心为 $A,B$，长窗保留实际整周。换元即得
+
+$$
+\int_0^c\Delta_1 f(t)\,dt=\int_0^1\Delta_c f(t)\,dt .
+$$
+
+因此 $|cA-B|\le(1+c)\epsilon$。五站的任一非单位短窗中心都要求 $\epsilon\ge\epsilon_*$，其中 $\epsilon_*\simeq0.00524548403$ 弧度。取实现最小失配的一对中心，令 $f(t)=vt$，$v=(A+B)/(1+c)$，便达到这项下界。窗口内变速也须满足同一积分关系。更小的误差迫使短窗靠近单位相位，仍允许指针在窗内微幅振荡。[角误差与取等速率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334675107)
+
+若已知指针的角速率绝对值至多 $\pi/T$，两种窗只需在有限多个预先安排的起点读取。每个窗口以报告到所选站心的角距离，加上仪器经校准的角误差上界，两者之和至多 $0.004$ 弧度才算通过。该总和约束真实增量到该站心的偏差。从 $t=7/10$ 起，若 $t<c$ 则取短窗并令 $t\gets t+1$，否则取起于 $t-c$ 的正向长窗并令 $t\gets t-c$。共作 $169$ 步。每种时长的相邻起点足够接近，限速使所选中心保持一致。沿同一条记录加上 $99$ 个短窗增量、减去 $70$ 个长窗增量，末点与起点仅相距 $|99-70c|T$。按限速和单窗误差折算，得到 $|cA-B|<0.010111$。非单位短窗中心所需的失配至少为 $0.0126637$，因此只要每个窗口都通过这项总误差检验，全部短窗只能读到单位相位附近。[有限个起点的取法与误差核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
+
 ### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)

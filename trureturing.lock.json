@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "5e6df37e302b2f81b15b018557359a9284e46ae4",
-  "pinned_at": "2026-12-02T08:58:43Z",
+  "pinned_at": "2026-12-02T09:38:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14425,6 +14425,32 @@
       "statement_id": "sha256:b018e35012d6c1a35501421f3161b5b441612348bcb8c4d908098c33342636c0",
       "line": 98,
       "signature": "theorem mirror_sequence (N a b : ℚ) (hN : 0 < N) (hab : a^2+b^2=N) : horizontal N a b ≠ 0 ∧ ∃ A B : ℕ → ℚ, (∀ k, (A k)^2 + (B k)^2=N) ∧ Tendsto (fun k => (measured N (A k) (B k):ℝ)) atTop (𝓝 (measured N a b:ℝ)) ∧ Tendsto (fun k => (horizontal N (A k) (B k):ℝ)) atTop (𝓝 (-(horizontal N a b:ℝ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.inverse_order": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SphericalClockInverse.inverse_order",
+      "kind": "theorem",
+      "statement_id": "sha256:7fe7bc504458265b11a9ca8adc8528e474c4770b902c6c484e3ceda143bf0c01",
+      "line": 60,
+      "signature": "theorem inverse_order (x : Legs) (hx : admissible x) : recover (clock x) (angle x)=x ∧ ∀ y : Legs, admissible y → below x y → (x.1≤y.1 ∧ y.2≤x.2) ∧ ((clock x<clock y ∨ angle x<angle y) → x.1<y.1 ∧ y.2<x.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.sharp_box": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SphericalClockInverse.sharp_box",
+      "kind": "theorem",
+      "statement_id": "sha256:7fe7bc504458265b11a9ca8adc8528e474c4770b902c6c484e3ceda143bf0c01",
+      "line": 210,
+      "signature": "theorem sharp_box (l u : Legs) (hl : admissible l) (hu : admissible u) (ord : below l u) : inBox l u l ∧ inBox l u u ∧ (∀ x : Legs, inBox l u x → l.1≤x.1 ∧ x.1≤u.1 ∧ u.2≤x.2 ∧ x.2≤l.2) ∧ (∀ x : Legs, inBox l u x → error (center l u) x ≤ radius l u) ∧ (∀ r : ℝ, (∃ e : Legs, ∀ x : Legs, inBox l u x → error e x ≤ r) ↔ radius l u ≤ r) ∧ (∀ L η : ℝ, clock l ≤ L → L ≤ clock u → angle l ≤ η → η ≤ angle u → ∃! x : Legs, admissible x ∧ clock x = L ∧ angle x = η) ∧ radius l u = (u.1-l.1)/2 ∧ (∀ e : Legs, (∀ x : Legs, inBox l u x → error e x ≤ radius l u) ↔ e.1 = (center l u).1 ∧ l.2-radius l u ≤ e.2 ∧ e",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

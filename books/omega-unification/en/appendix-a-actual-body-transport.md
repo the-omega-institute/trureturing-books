@@ -885,6 +885,32 @@ Removing the merged point leaves two copies of $\mathbb R^3$. The logarithms of 
 
 See the corresponding appendix section on [The actual boundary transport of a short orthogonal pair](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport).
 
+### When do one and two right joins characterize an endpoint clock? {#ou-conformal-right-join-clock}
+
+`MODEL` On the regular meridian–azimuth section of the minimal arc body, let $u$ be signed meridian arclength from the waist and $f(u)=\cos(\sqrt2u)/\sqrt2-1/2>0$. Take $dx=du/f(u)$ and unwrap the azimuth $\varphi$ on a coordinate rectangle. The induced metric is $ds^2=f(u)^2(dx^2+d\varphi^2)$. Each test leg is straight in this chart, with increasing $x$ and finite slope $m=d\varphi/dx$. Two legs meet at a right angle in the actual metric exactly when their slopes have product $-1$. An oblique chart segment can have nonzero geodesic curvature.
+
+Suppose a scalar clock accumulates $\int h(x,\varphi,m)\,dx$ along piecewise $C^1$ forward graphs, with $h$ of class $C^1$ in position and slope and no extra reading at a turn. Starting at each interior point $z$, let the common endpoint vary nearby. If the readings agree for every sufficiently short pair of routes with the same endpoints, one with a single right join and the other with two, then locally there is a function $F$ whose endpoint differences give the readings on all forward graphs.
+
+`ARGUED` Choose distinct $r,t>0$. For $p=r,t$ write $n_p=-1/p$. Choose a mean slope $q\in(n_r,r)\cap(n_t,t)$ and a sufficiently small total width $D>0$. To reach $z+D(1,q)$, allocate the following $x$-widths to slopes $p$ and $n_p$, respectively.
+
+$$
+D\lambda_p,\quad D(1-\lambda_p),\qquad \lambda_p=\frac{q-n_p}{p-n_p}\in(0,1).
+$$
+
+One route takes the two legs in the order $r,n_r$. The other takes three in the order $t,n_t,t$, splitting $D\lambda_t$ equally between the outer legs. Every width is positive, and each route advances by $Dq$ in azimuth. Divide the readings by $D$ and let $D\downarrow0$. By continuity, the limiting reading for slopes $p,n_p$ is $L_p(q)=\lambda_p h(z,p)+(1-\lambda_p)h(z,n_p)$. The affine functions $L_r,L_t$ agree on an open interval containing zero, so they define the same line. As $p$ ranges over the positive reals, the values of this line at $p,n_p$ give $h(z,m)=A(z)+B(z)m$ for every nonzero slope. Continuity supplies $m=0$. The readings at any one fixed pair of slopes determine the $C^1$ coefficients $A,B$, so the increment is $\omega=A\,dx+B\,d\varphi$.
+
+Take $q=0$. Traverse the two half-width legs of slopes $1,-1$ in either order. Each order gives the same reading as the three-leg route with slopes $2,-1/2,2$ and widths $D/10,4D/5,D/10$. The two one-join routes follow complementary edges of the parallelogram spanned by $\tfrac D2(1,1)$ and $\tfrac D2(1,-1)$. Subtracting their readings gives zero circulation around its boundary. By Green's theorem the integral of $B_x-A_\varphi$ over this parallelogram vanishes. Divide by its area and let $D\downarrow0$ to get $B_x=A_\varphi$ at every $z$. Since the rectangle is simply connected, $\omega=dF$ there. Conversely, integrating $dF$ along any forward graph gives the endpoint difference, so all of the comparisons hold.
+
+If the test uses only arrivals at the starting azimuth, the positive rate $h=1+m^2$ passes. Both slopes of each pair satisfy $m^2=1+(p-1/p)m$, so the total is $2D+(p-1/p)Dq$. Every route tested at $q=0$ reads $2D$, while a nonzero $q$ distinguishes different slope pairs. For a single fixed pair, even equal arrival readings can conceal a difference of $3\varepsilon/2$ at an interior crossing. [Readings at the crossing of a fixed pair](appendix-a-clock-rate-inversion.md#ou-one-two-crossing-period)
+
+If the clock also requires $h>0$ for every finite real slope, then $A+Bm>0$ forces $B=0$. Thus $A_\varphi=0$ and locally $dF=A(x)\,dx$ with $A(x)>0$. The rate per unit induced arclength is
+
+$$
+\frac{dF}{ds}=\frac{A(x)}{f(u)\sqrt{1+m^2}}.
+$$
+
+At the same position an oblique leg therefore accrues less per unit length than a meridian leg. The ratio $A(x)/f(u)$ determines how the meridian rate varies with position. The causal coordinate $U(u)=(1+\sqrt2\sin(\sqrt2u))/2$ selects one calibration, $A(x)=f(u)\cos(\sqrt2u)$. A carried physical clock accumulates proper time $\tau=c^{-1}\int\sqrt{-g(\dot\Gamma,\dot\Gamma)}\,d\lambda$ for the specified Lorentzian spacetime metric $g$ and timelike worldline $\Gamma$, with dots denoting derivatives in $\lambda$. [Endpoint and carried clocks](appendix-a-arc-body-transport.md#ou-arc-body-path-integral-clock)
+
 ## Bilateral rational rotors for the actual normal connection {#ou-body-normal-bilateral-rotor}
 
 See the corresponding appendix section on [Bilateral rational rotors for the actual normal connection](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport).
