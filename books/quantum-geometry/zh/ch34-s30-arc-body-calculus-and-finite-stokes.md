@@ -518,7 +518,7 @@ $$
 
 ### 高位 Li–Cayley 尾矩的积分算子极限 {#sec-ch34-li-cayley-tail-operator}
 
-**以经典 RH 为条件的手工推导。** 由冻结声明 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写为 $\rho=1/2+i\gamma$，故 $1-1/\rho$ 位于单位圆。按重数计正高度 $\gamma$，令 $a(\gamma)=2\arctan(1/(2\gamma))$。固定整数 $r\ge1$ 和截断比 $\Lambda>0$，对 $0\le j,k<n$ 构造矩阵
+**尾部核的手工推导。** 由冻结声明 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个非平凡零点都可写为 $\rho=1/2+i\gamma$，故 $1-1/\rho$ 位于单位圆。按重数计正高度 $\gamma$，令 $a(\gamma)=2\arctan(1/(2\gamma))$。固定整数 $r\ge1$ 和截断比 $\Lambda>0$，对 $0\le j,k<n$ 构造矩阵
 
 $$
 M_{n,\Lambda}^{(r)}[j,k]

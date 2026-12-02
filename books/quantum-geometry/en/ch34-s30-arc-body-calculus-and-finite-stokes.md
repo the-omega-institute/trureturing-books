@@ -518,7 +518,7 @@ With single-step rotor derivatives and one-dimensional product integrals unified
 
 ### Integral-operator limit of the high Li–Cayley tail {#sec-ch34-li-cayley-tail-operator}
 
-**Hand derivation under classical RH.** By the frozen declaration [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero is $\rho=1/2+i\gamma$, so $1-1/\rho$ lies on the unit circle. Count positive ordinates $\gamma$ with multiplicity and put $a(\gamma)=2\arctan(1/(2\gamma))$. Fix an integer $r\ge1$ and a cutoff ratio $\Lambda>0$. For $0\le j,k<n$, form the matrix
+**Hand derivation of the tail kernel.** By the frozen declaration [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero is $\rho=1/2+i\gamma$, so $1-1/\rho$ lies on the unit circle. Count positive ordinates $\gamma$ with multiplicity and put $a(\gamma)=2\arctan(1/(2\gamma))$. Fix an integer $r\ge1$ and a cutoff ratio $\Lambda>0$. For $0\le j,k<n$, form the matrix
 
 $$
 M_{n,\Lambda}^{(r)}[j,k]
