@@ -1028,6 +1028,14 @@ $$
 
 `ARGUED` 子午面上 $J^2=1$ 且 $JAJ=A^{-1}$，故终点为 $z_h=i e^{i(7-2h)\theta}$。因 $\cos(2\theta)=-3/5$，$\theta/\pi$ 为无理数，否则单位根及其倒数之和 $2\cos(2\theta)=-6/5$ 将是有理代数整数。因此八个终点在射影线上也两两不同。只读两个坐标平方，则恰好将 $h$ 与 $7-h$ 配对，留下四个结果。这是因为两指数 $u,v$ 的 $\sin^2(u\theta)$ 与 $\sin^2(v\theta)$ 相等恰需 $u=\pm v$。共同腰部射线的投影是 $[1-\sin(2(7-2h)\theta)]/2$，每一对中的两值严格不同。八分球符号与腰部读数因而可以补回在平方坐标中丢失的手性。
 
+<a id="mirror-arc-klein-word-growth-and-octree"></a>
+
+**第一级数到八个的两种展开，在第二级还能数到同样多吗？** `MODEL` 采用 [§30.9 的替换计数](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md)，令 $(S_d,M_d)^\mathsf T=\left(\begin{smallmatrix}7&6\\1&1\end{smallmatrix}\right)^d(1,0)^\mathsf T$。把这些数用作[子午面门实验](#mirror-arc-klein-prime-eight-meridian-words)的旋转和咽喉门数量，开放具有相同计数的全部指令顺序。固定初始射线 $[1:0:0:0]$。在子午面上读取 $(w^2,x^2)/(w^2+x^2)$，另用斜向窗口 $[1:1:0:0]$ 读取 $(w+x)^2/[2(w^2+x^2)]$。另将 [§30.7 的嵌套](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 中的八分支规则作比较。原沙盘在 $L_{\max}$ 截止。为比较增长率，这里将该规则形式地延伸到任意深度，第 $d$ 层有 $8^d$ 个空间地址。
+
+`ARGUED` 由于 $J^2=1,\ JA=A^{-1}J$，每个门词可写成 $A^eJ^{M_d\bmod2}$，其中 $e$ 在 $-S_d,-S_d+2,\dots,S_d$ 中。对 $d\ge1$ 至少有一次 $J$，可在两组旋转之间放一次 $J$，把其余 $J$ 放在同一端，因而每个指数都能取到。旋转角与 $\pi$ 之比无理，所以有 $S_d+1$ 条可辨射影射线；坐标平方只读得 $|e|$，结果有 $\lfloor S_d/2\rfloor+1$ 种。每对非零相反指数的 $wx$ 异号，斜向窗口能把两者区分开。第一层 $(7,1)$ 给出八条射线和四个平方读数；第二层 $(55,8)$ 给出五十六条射线、二十八个平方读数，而八叉地址已到六十四。替换矩阵的主特征值为 $4+\sqrt{15}<8$，故 $(S_d+1)/8^d\to0$。
+
+上述计数分别针对指令终点及空间地址。子午面上的咽喉翻转两次复原；离开子午面，$J^2(w,x,y,z)=(w,x,-y,-z)$。检验 $720^\circ$ 自旋复原还需跟踪旋转的连续自旋提升与中心符号。仅凭替换计数，无法判定 Spectre 或 Chair44 拼接的平移周期。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
