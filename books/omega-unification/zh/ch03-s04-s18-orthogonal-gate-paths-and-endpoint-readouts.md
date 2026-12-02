@@ -254,6 +254,20 @@ $$
 
 若 $S(H)=0$，最坏信道使两种次序的报告律相同。[共报构造和试验界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336955504)
 
+**中点精度提高后仍能保留多少次序信息？** 保持端点误差 $\eta\ge\eta_1$。在下列两个中点误差区间，最小总变差为 $\lambda_H C+O(R_H)$，其中
+
+$$
+C=\begin{cases}
+\displaystyle\frac14\sum_{r=1}^3(c_r+d_r),&0\le\varepsilon<\varepsilon_1,\\[5pt]
+\displaystyle\frac{16c_1+6c_2+2c_3+14d_1-2d_2-4d_3}{64},
+    &\varepsilon_1\le\varepsilon<\varepsilon_2 .
+\end{cases}
+$$
+
+低于 $\varepsilon_1$，报告能解码出整个中点。同一中点的坐标轴端点与三分之一圈端点可以交叉共报。有理复算表明，两种方向配对后剩余的首阶差额同号，因此恰好达到只读中点的下界。
+
+从 $\varepsilon_1$ 起，同类相邻中点也可共报。把异号带权标签沿允许共报的边配对，剩余质量等于最大割缺额。即使允许同类的任意两端点共报，固定一个中点的正质量也无法与对角中点的负质量配对。两个奇偶类各有一个这样的割达到下界。对实际端点共报图逐一核验正标签的子集，得到同样的最大缺额。第二段系数约为 $0.298321$。算术余项对最小总变差的影响至多为 $R_H$。[共报图与有理割证书](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337421956)
+
 ## 整数可执行性与钟脉冲的次序 {#orthogonal-integer-execution}
 
 把两条旋子指令编成一条时，可执行的输入是否也相同？《Omega 数学》§16.2 的右乘门通过逐坐标整除条件决定整数旋子能否执行。把这一检验推广到双侧作用，规定仅当卦门把 $v\in\mathbb Z^4$ 送到整数坐标时才允许执行，整个指令序列固定输入尺度。这里的单门及双门乘积，矩阵要么各项均为整数，要么每项均为奇数的一半。在后者的情形，精确定义域是 $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$。每个门都保持 $D_4$，因为整数输出的模方不变，坐标平方和与坐标和同奇偶。

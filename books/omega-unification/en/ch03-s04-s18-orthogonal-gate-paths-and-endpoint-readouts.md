@@ -254,6 +254,20 @@ $$
 
 If $S(H)=0$, a worst-case channel gives identical report laws under the two orders. [Shared reports and the trial bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336955504)
 
+**How much order information survives finer midpoint measurements?** Keep the endpoint error at $\eta\ge\eta_1$. In the two midpoint error intervals below, the minimum total variation is $\lambda_H C+O(R_H)$, with
+
+$$
+C=\begin{cases}
+\displaystyle\frac14\sum_{r=1}^3(c_r+d_r),&0\le\varepsilon<\varepsilon_1,\\[5pt]
+\displaystyle\frac{16c_1+6c_2+2c_3+14d_1-2d_2-4d_3}{64},
+    &\varepsilon_1\le\varepsilon<\varepsilon_2 .
+\end{cases}
+$$
+
+Below $\varepsilon_1$, the report determines the full midpoint label. At the same midpoint, any coordinate-axis endpoint and third-turn endpoint can share a report. Rational bounds show that the leading residuals in the two directions of this pairing have the same sign, attaining the lower bound from reading the midpoint alone.
+
+At $\varepsilon_1$ and above, adjacent midpoints in a parity class can also share a report. Pair signed label weights of opposite signs along admissible edges. The remaining mass equals the maximum cut deficit. Even if any two endpoints of the same parity could share a report, positive mass at one midpoint could not cancel negative mass at its opposite corner. One such cut in each parity gives the lower bound. Exhausting the positive-label subsets in the actual endpoint graph gives the same maximum deficit. The second coefficient is about $0.298321$. The arithmetic remainder changes the minimum total variation by at most $R_H$. [Shared-report graph and rational cut certificate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337421956)
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
