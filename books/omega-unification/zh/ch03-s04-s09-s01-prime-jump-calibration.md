@@ -878,6 +878,23 @@ $$
 
 允许依据既有记录改变下一次的增益也不能降低这个最差值。仍取同一三角形路径，在试验 $j$ 开始前给定全部历史，其成功概率 $p_j\le\theta_j A^2/(2\pi c)$。对首次成功时刻 $T$ 几乎必然有限的策略，$\mathbb E\sum_{j=1}^T p_j=1$，因为这些条件概率的期望和就是首次成功概率之和。故 $\mathbb E\sum_{j=1}^T\theta_j\ge2\pi c/A^2$。例如 $S=1/2,A=1/20$ 时，最佳增益为 $20\pi$，最差单次成功率为 $1/10$，期望总代价为 $200\pi$。这些数值计入切点抽取之前设定的增益，每次探测的其他固定耗费仍由仪器规定。
 
+<a id="jump-clock-fraction-of-full-peak-signal"></a>
+
+**峰值钟差为 $A$ 时，要把零点目录扩到多高才能保留一定比例的探测信号？** `MODEL` 固定暴露 $t=1/10$，令 $w=tA$、$c=S(1-S)>0$。在均匀切点的相干暗端口实验中，仅抽取 $0<|\gamma|\le H$ 的纵标，按保留总权重 $Z_H=2\sum_{0<\gamma\le H}(1+\gamma^2)^{-1}$ 归一化，计入重数。两臂共用这一抽取。对峰值至少为 $A$ 的路径，最弱信号由最快到峰再返回的钟给出。将每个频率的端口概率沿三角形钟差积分，得到
+$$
+p_H(A)=\frac{A}{2cZ_H}\sum_{0<\gamma\le H}\frac{2[1-\operatorname{sinc}(w\gamma)]}{1+\gamma^2},
+\qquad \operatorname{sinc}(x)=\sin(x)/x.
+$$
+
+`ARGUED` 当 $A\downarrow0$，取 $H=L/w$，固定 $L>0$，记完整目录的最弱信号为 $p_\infty(A)$。保留的比例趋于
+$$
+\frac{p_H(A)}{p_\infty(A)}\longrightarrow
+\Phi(L)=\frac4\pi\int_0^L\frac{1-\operatorname{sinc}u}{u^2}\,du .
+$$
+具体地，正纵标计数 $N(T)=T[\log(T/(2\pi))-1]/(2\pi)+O(\log T)$ 表明 $w\,dN(u/w)/\log(1/w)$ 在固定正区间内弱收敛到 $du/(2\pi)$。靠近零时，被积因子 $[1-\operatorname{sinc}u]/(u^2+w^2)$ 一致有界，缩放后的计数在 $[0,\delta]$ 的质量为 $O(\delta)$（先令 $w\downarrow0$）。且 $Z_H\to Y(0)$。这就给出有限上限的积分。完整谱的系数也可从 $\operatorname{sinc}u=\int_0^1\cos(ru)\,dr$ 和 $\int_0^\infty(1-\cos v)v^{-2}dv=\pi/2$ 核对，完整积分为 $\pi/4$。当 $L$ 逐渐增大，$\Phi(L)$ 从零严格增至一，在零附近为 $2L/(3\pi)+O(L^3)$。例如 $0.5523<\Phi(3)<0.5525$，$0.9025<\Phi(13)<0.9027$。这两个数是极限比例。复算时把 $1-\operatorname{sinc}u$ 的幂级数除以 $u^2$ 后积分，将 $(-1)^{j+1}L^{2j-1}/[(2j-1)(2j+1)!]$ 从 $j=1$ 累加到 $50$，用首个省略项控制余项，再乘 $4/\pi$。[冻结临界线输入与零点谱](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+若采用每条记录收费 $t|\gamma|$ 的增益标尺，对零点计数作分部求和得 $\mathbb E_H[t|\gamma|]\sim t(\log H)^2/[2\pi Y(0)]$。每次重新独立抽取纵标和切点，下一次付费的条件只是以往尚无计数，因此直到首次计数的最差期望总代价为 $\mathbb E_H[t|\gamma|]/p_H(A)$，等价于 $[4c/(\pi\Phi(L))]A^{-2}\log(1/A)$。不截断的宽度一分布在此标尺下连单次期望代价都发散。这里的收益和成本对应同一个明确的谱抽样规则。
+
 ### 由不同时长分割辨识有序钟率对 {#jump-clock-identify-ordered-pair}
 
 在边缘钟率分布固定时改变两段时长之比，由所得读数区分联合制备的特征。
