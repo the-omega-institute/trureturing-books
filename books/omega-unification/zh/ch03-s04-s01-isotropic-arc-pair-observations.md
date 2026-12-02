@@ -628,7 +628,7 @@ $$
 
 ### 同一原生钟时上的精确求积 {#ou-s3-native-exact-prefix-cubature}
 
-`ARGUED` 若长度为 $n$ 的前缀对旋转标架覆盖得足够密，可在至多 $d_{2L}$ 个标架上取正权，精确积分 $V_{2L}$ 的每个读数。旋转矩阵元为有理数时，权重也可取有理数。对两步混合所用的那对有理闭路，$L=1$ 时四个自旋的证书给出可用深度 $354$。以 [@thm-ou-ch03-imported-rh] 为临界线输入，从实际零点选取深度为 $354$ 的共同前缀时，总变差误差小于 $1/136$ 就足够。三个指定后缀各自接在这一前缀之后。在固定的物理圆角闭路上，覆盖论证给出旋转矩阵元所在数域内的正权。[二次共轭拼接构造](#ou-s3-rounded-positive-rational-cubature)在共同长度 $N=2n$ 上给出正有理权，支撑至多 $1+2(d_{2L}-1)$ 个词。[覆盖半径、矩判据与有限自旋证书](appendix-a-native-gate-calibration-and-clocks.md#ou-app-exact-native-prefix-cubature)
+`ARGUED` 若长度为 $n$ 的前缀对旋转标架覆盖得足够密，可在至多 $d_{2L}$ 个标架上取正权，精确积分 $V_{2L}$ 的每个读数。旋转矩阵元为有理数时，权重也可取有理数。`CERT` 对两步混合所用的那对有理闭路，$L=1$ 时四个自旋的检验证实深度 $354$ 足够。见[有限自旋求积证书](appendix-a-native-haar-moment-denominators.md#ou-native-haar-clock-cubature)。`ARGUED`以 [@thm-ou-ch03-imported-rh] 为临界线输入，从实际零点选取深度为 $354$ 的共同前缀时，总变差误差小于 $1/136$ 就足够。三个指定后缀各自接在这一前缀之后。在固定的物理圆角闭路上，覆盖论证给出旋转矩阵元所在数域内的正权。[二次共轭拼接构造](#ou-s3-rounded-positive-rational-cubature)在共同长度 $N=2n$ 上给出正有理权，支撑至多 $1+2(d_{2L}-1)$ 个词。[覆盖半径、矩判据与有限自旋证书](appendix-a-native-gate-calibration-and-clocks.md#ou-app-exact-native-prefix-cubature)
 
 ### 带宽尺度上的原生标架精确求积 {#ou-s3-native-bandwidth-cubature}
 
