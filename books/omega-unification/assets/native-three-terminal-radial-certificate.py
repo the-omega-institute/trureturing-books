@@ -2,7 +2,8 @@
 
 from collections import Counter
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations, product
+from math import prod
 
 
 RAYS = [tuple(2 * int(i == j) for i in range(4)) for j in range(4)]
@@ -62,6 +63,43 @@ def z_moment(x, z, counts):
     return sum((40 * j - 27) * n * x**i * z**j for (i, j), n in counts.items())
 
 
+def determinant(rows):
+    if len(rows) == 1:
+        return rows[0][0]
+    total = 0
+    for col, entry in enumerate(rows[0]):
+        minor = [row[:col] + row[col + 1:] for row in rows[1:]]
+        total += (-1)**col * entry * determinant(minor)
+    return total
+
+
+def check_weak_arms(counts, xlo, xhi, zlo, zhi):
+    # A mask selects an equal-ray (0) or distinct-ray same-coset (2) arm.
+    pair = [[relation(a, b) for b in LABELS] for a in LABELS]
+    hidden_counts = Counter()
+    for a, b, c in product(LABELS, repeat=3):
+        pattern = (pair[a][b], pair[a][c], pair[b][c])
+        orbit = (pattern.count(0), pattern.count(2))
+        for hidden in LABELS:
+            mask = (pair[a][hidden], pair[b][hidden], pair[c][hidden])
+            if 1 not in mask:
+                hidden_counts[orbit, mask] += 1
+
+    for mask in product((0, 2), repeat=3):
+        lower = 0
+        sign = (-1)**mask.count(2)
+        for subset in combinations(counts, 4):
+            event_rows, arm_rows = [], []
+            for i, j in subset:
+                event_rows.append([1, i, j, int((i, j) == (0, 3))])
+                count = hidden_counts[(i, j), mask]
+                arm_rows.append([1, i, j, F(sign * count, counts[i, j])])
+            coefficient = determinant(event_rows) * determinant(arm_rows)
+            x, z = (xlo, zlo) if coefficient >= 0 else (xhi, zhi)
+            lower += coefficient * prod(counts[i, j] * x**i * z**j for i, j in subset)
+        assert lower > 0, mask
+
+
 def check_triangle(counts):
     # F + (59/3) H = 11520 ((11 z^2 - 10) x + 11 z^3 + 14 z - 20).
     combined = {
@@ -79,6 +117,7 @@ def check_triangle(counts):
     xlo, xhi = x_at(lo), x_at(hi)
     assert xlo > 1 > hi > lo > 0 and xlo + lo > 2
     assert z_moment(xlo, lo, counts) > 0 > z_moment(xhi, hi, counts)
+    check_weak_arms(counts, xlo, xhi, lo, hi)
 
     partition_lower = sum(n * xlo**i * lo**j for (i, j), n in counts.items())
     partition_upper = sum(n * xhi**i * hi**j for (i, j), n in counts.items())
@@ -122,5 +161,6 @@ if __name__ == "__main__":
     check_relaxation()
     print("Forest endpoints: 129/4000 and 457/12000")
     print("Triangle: 0.030791813311668 < q < 0.030791813311670")
+    print("Weak hidden arms: all eight cubic coefficients are positive")
     print("Relaxed maximum: 9/80")
     print("Conditional smooth-prime mean gap: greater than 0.0005912")

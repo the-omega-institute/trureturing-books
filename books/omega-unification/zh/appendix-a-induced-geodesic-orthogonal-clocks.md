@@ -91,6 +91,88 @@ $$
 $$
 平面上以恒速 $v_-$ 走半径 $\Gamma_-^2v_-^2/a_*$ 的圆弧，在转角至多 $\pi$ 时取等。对[球面圆角](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，令 $b=a_*R\sin\delta$。同时满足加速度上限和最低速率的恒速必须满足 $v_-^2\le v^2\le b/(1+b)$，存在这样的速率当且仅当 $b\ge\Gamma_-^2v_-^2$。仅由加速度给出的速率上限在截角 $\delta$ 趋零时以 $\sqrt{a_*R\delta}$ 为首项。固定正的最低速率时，充分小的截角使圆角无法通过。
 
+## 用实际测地线腿测量角向环流 {#ou-induced-geodesic-angular-circulation}
+
+`MODEL / ARGUED` 在正则边界上用度量 $f(u(x))^2(dx^2+g_{S^2})$，其中 $dx=du/f(u)$。取标量时钟增量 $dF+\beta$，$\beta$ 为与 $x$ 无关的角向一形式，拐点没有额外读数。每条腿是诱导度量下的测地线，$x$ 递增且角速度满足 $|dn/dx|\le M$。对任意 $M>1$，一次与两次正交的路线能测出任意小角向三角形上的 $d\beta$ 积分，与恒角速度比较使用的是同一个环流量。[经向截面的角向时钟](appendix-a-meridian-clock-tomography.md#ou-forward-clock-hemisphere-kernel)
+
+若腿的角向投影沿大圆，其 Clairaut 常数大小记为 $p$，角速度为 $m_p(x)=p/\sqrt{f(u(x))^2-p^2}$。在 $x_i$ 以速率 $s_i$ 出发时，取 $p=f(u(x_i))s_i/\sqrt{1+s_i^2}$。对 $x$ 积分 $m_p$，便能由给定的充分小正角弧长确定该腿终点。取一族逐渐缩小的等腰球面三角形，底角 $\theta$ 趋于 $\theta_0$，使 $1<(\cos\theta_0)^{-1/2}<M$。第一腿以 $(\cos\theta_0)^{-1/2}$ 出发。在每个底角，若入腿速率为 $m_{\rm in}$，出腿初速取 $1/(m_{\rm in}\cos\theta)$，使两条实际切向正交。缩小三角形时，三腿的速率一致趋于 $(\cos\theta_0)^{-1/2}$，因而满足上限并留在正则坐标带内。三角投影在正跨度 $D$ 的末端回到同一角点。
+
+一次正交的对照路线在相同跨度 $[x_0,x_0+D]$ 内沿一条大圆往返。在候选折返点 $y$，两腿都取 Clairaut 常数的大小 $p_y=f(u(y))/\sqrt2$。两条腿在 $y$ 的角向速度为反向单位向量，因此实际相交为直角。两段无向角弧长分别是 $\int_{x_0}^y m_{p_y}(x)\,dx$ 与 $\int_y^{x_0+D}m_{p_y}(x)\,dx$。当 $D$ 充分小时，两积分随 $y$ 连续，其差在跨度两端异号，所以有一个内点使两段角弧长相等。在 $D$ 趋于零时，往返的速率一致趋于一。往返的角向积分相消，两条路线的读数差为 $\int_{\triangle}d\beta$。除以有向面积并缩小三角形，就得到曲率密度。
+
+在 $M=1$ 时，实际直角迫使折返点两侧的角速度大小都为一，故两腿的 Clairaut 常数大小均为 $f(u(y))/\sqrt2$。角速度上限要求 $y$ 两侧都有 $f(u(x))\ge f(u(y))$。正则弧体取 $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$，只有一个严格极大值且无局部极小值。因此在这个上限下，两条具有正宽度的前向测地线腿无法正交相接。[测地线构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349248557)
+
+### 接近单位角速时，实际测地线的可用跨度 {#ou-induced-geodesic-angular-cap-scale}
+
+`ARGUED` 记 $F(x)=f(u(x))$，并取 $1<M\le2$。对前述等腰角向三角形，令两腰角长为 $r$、顶角为 $\pi-2\alpha$，其中 $\alpha=\tfrac14\arccos(M^{-2})$。小半径时，底角 $\theta<2\alpha$，所以目标角速 $s=(\cos\theta)^{-1/2}\le M^{1/4}$。这一不等式来自 $\cos(2\alpha)=\sqrt{(1+M^{-2})/2}\ge M^{-1/2}$。在实际测地线腿上，
+
+$$
+(\log m_p)'=-(1+m_p^2)(\log F)'.
+$$
+
+以 $s$ 出发，在正交连接时按 $m_+=1/(m_-\cos\theta)$ 选出腿速率，相对于 $s$ 的对数偏差在该点反号。跨过三条腿时，偏差至多累积为常数倍 $\int|(\log F)'|\,dx$。具体地，先在 $1/2\le m_p\le3$ 内估计，角向周长至多 $4r$，对应横宽至多 $8r$。若这段邻域内的总对数半径变化至多为足够小常数倍 $\log M$，漂移估计就将全部角速限制在 $[1/2,M]$ 的内部，故可实现三条指定的角弧长。折返对照在正交点有单位角速，适用同一漂移界。离腰起点可取 $r$ 为充分小常数倍 $M-1$。腰部的 $(\log F)'$ 为零，漂移为 $O(r^2)$，可取 $r$ 为充分小常数倍 $\sqrt{M-1}$。
+
+这两个尺度在该三角形族内也是必要的。正交条件与角速上限迫使接点处两条腿的角速都至少为 $1/M$。同一腿的 $p/F=m/\sqrt{1+m^2}$ 守恒关系给出半径比限制。若 $F$ 单调递增，从入腿起点到接点的半径比至多为 $M$。若 $F$ 单调递减，从接点到出腿终点的半径比至多为 $M$。在离腰的固定单调邻域内，$|(\log F)'|$ 有正下界，受约束腿的横宽因而为 $O(\log M)$。递增时可用首腿，递减时可用末腿，两者的角长均为 $r$，横宽至少 $r/M$。在腰部出发时，$-(\log F)'(x)\asymp x$，首个连接点到出发点至少有 $r/M$ 的横距，接着底边腿的横宽也与 $r$ 同阶。该腿上的对数下降至少为常数倍 $r^2$，所以 $r^2=O(\log M)$。
+
+测量的仍是面积与 $r^2\sqrt{M-1}$ 同阶的角向三角形。若曲率密度的 Lipschitz 常数为 $L$，读数差的误差至多为 $\delta$，在离腰的 $\delta\lesssim L(M-1)^{7/2}$ 和腰部的 $\delta\lesssim L(M-1)^2$ 范围内，可选用平衡半径并保持一次读数误差为 $O(L^{2/3}(\delta/\sqrt{M-1})^{1/3})$。[充分跨度与漂移](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351037063) · [跨度必要性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351119775)
+
+### 跨度受限时，一次环流读数的精度如何变化？ {#ou-induced-geodesic-angular-noise-regimes}
+
+`ARGUED` 令 $\epsilon=M-1$。在上述实际测地线等腰三角形族内，可用半径尺度 $R$ 在离腰起点为 $\epsilon$，从腰部出发为 $\sqrt\epsilon$。固定半径 $r$ 时，角向投影与恒角速度构造相同，因此两种不可辨识曲率给出的下界仍分别为 $Lr$ 和 $\min(L,\delta/[r^2\sqrt\epsilon])$ 的常数倍。这里 $L$ 是球面曲率密度的 Lipschitz 上限，$\delta$ 是一次读数差的误差上限。[固定角向三角形的两个误差下界](appendix-a-meridian-clock-tomography.md#ou-forward-clock-angular-join-noise-lower)
+
+在该族内预先选定一个半径并读数一次，最坏点值误差的量级为
+
+$$
+\min\!\left\{L,\max\!\left[
+L^{2/3}\left(\frac{\delta}{\sqrt\epsilon}\right)^{1/3},
+\frac{\delta}{R^2\sqrt\epsilon}
+\right]\right\}.
+$$
+
+若平衡半径 $(\delta/[L\sqrt\epsilon])^{1/3}$ 处于可用尺度，取它并按面积归一。若它超过可用尺度，可取半径同阶于 $R$，此时噪声项主导，尺度以内任何更小的半径都受同一噪声下界限制。达到饱和区时，球面零平均和 Lipschitz 上限给出 $|k(P)|\le\pi L$，零估计即可达到该量级。离腰的两个噪声分界为 $L\epsilon^{7/2}$ 和 $L\epsilon^{5/2}$。腰部的分界为 $L\epsilon^2$ 和 $L\epsilon^{3/2}$。[可用跨度与单次读数精度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351354220)
+
+### 同一到达读数下的沿途时钟速率 {#ou-induced-geodesic-endpoint-rate}
+
+`MODEL / ARGUED` 在上一节的实际测地线构造中，记三角路线与对照路线的角速大小为 $m_\triangle(x)$、$m_{\rm ref}(x)$。缩小三角形时，两者分别一致趋于 $s_0>1$ 和 $1$，所以足够短的构造在同一 $x$ 上有 $m_\triangle>m_{\rm ref}$。两路的因果坐标 $U=(1+\sqrt2\sin(\sqrt2u))/2$ 有同一端点增量 $\int dU=U(u(x_0+D))-U(u(x_0))$，但每单位实际弧长的速率为
+
+$$
+\frac{dU}{ds}=\frac{\cos(\sqrt2u)}{\sqrt{1+m^2}}.
+$$
+
+在同一 $x$ 上，对照路线的每单位弧长读数较高。两条路线也可在给定静态度量中让携带钟在会合时读数相等。先用 $g=-c^2dt^2+g_B$，让两路共享足够慢的前向时程 $x(t)$，共同出发并同时到达。运动时的空间速率为 $\dot x f(u)\sqrt{1+m^2}$。三角路线的速率较高，因而在整个行程中积累的固有时较少。
+
+在三角路线某条腿内部取一个对照路线未经过的点。三角形的边分属不同大圆，而对照路线只用一个大圆，因此能选出这样一点。取光滑非负函数 $\chi$，让其支撑位于该点附近，与整条对照路线分离，并在三角路线的一段开子弧上为正。使用静态度量 $g_\lambda=-c^2(1+\lambda\chi)^2dt^2+g_B$，其中 $\lambda\ge0$。对照钟读数不变，三角钟的读数随 $\lambda$ 连续严格增加且无界，因为它经过 $\chi>0$ 的一段。恰有一个正的 $\lambda$ 使两钟到达读数相同。经过这一局部区域之前，两路的固有时速率仍不同。此处两钟沿指定路线和时程受到外导。[端点积分与静态时钟构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350196988)
+
+### 到达固有时相等需要多大的静态校准？ {#ou-induced-geodesic-lapse-calibration}
+
+`ARGUED` 固定两条路线、共同坐标时程 $0\le t\le T$ 和局部凸起 $\chi$。记三角路线与对照路线的空间速率除以 $c$ 为 $\nu_\triangle(t)$ 和 $\nu_{\rm ref}(t)$。设 $q=\sup_t\nu_\triangle(t)<1$，并令 $J=\int_0^T \chi(\Gamma_\triangle(t))\,dt>0$。单位 lapse 下，对照钟的领先量为
+
+$$
+\Delta_0=\int_0^T
+\frac{\nu_\triangle^2-\nu_{\rm ref}^2}
+{\sqrt{1-\nu_{\rm ref}^2}+\sqrt{1-\nu_\triangle^2}}\,dt.
+$$
+
+设 $\chi_\triangle=\chi\circ\Gamma_\triangle$。对三角钟固有时求导得到
+$$
+\tau_\triangle'(\lambda)=\int_0^T
+\frac{\chi_\triangle(1+\lambda\chi_\triangle)}
+{\sqrt{(1+\lambda\chi_\triangle)^2-\nu_\triangle^2}}\,dt .
+$$
+
+当 $\lambda\ge0$ 时，被积函数中的倍率介于 $1$ 和 $1/\sqrt{1-q^2}$。从零积分到两钟恰好对齐的参数 $\lambda_*$，得到
+$$
+\frac{\sqrt{1-q^2}\,\Delta_0}{J}
+\le \lambda_*\le \frac{\Delta_0}{J}.
+$$
+
+取共同线性时程 $\dot x=D/T$，固定 $x_0,T,c$，令三角路线缩小。两路角速度分别一致趋于 $s_0>1$ 和 $1$，故 $q\to0$ 且 $\Delta_0/D^2\to f(u(x_0))^2(s_0^2-1)/(2c^2T)$。若选取随路线缩放的凸起，使 $J/T\to\bar\chi>0$，那么
+$$
+\frac{\lambda_*}{D^2}\longrightarrow
+\frac{f(u(x_0))^2(s_0^2-1)}{2c^2T^2\bar\chi}.
+$$
+
+对齐所需的局部 lapse 振幅因此随共同横跨度的平方缩小，系数由两条路线的速度差和凸起的沿程暴露量决定。[有限跨度界与缩放推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
@@ -335,6 +417,14 @@ K\delta\log(1/\delta)\int_0^c\frac{1-\cos y}{y^2}\,dy.
 $$
 
 取 $c=\infty$ 得到完整系数。尾部计数在离零点有正距离处给出缩放测度 $K y^{-2}\,dy$。近零处用 $1-\cos y\le y^2/2$ 和截断二阶矩 $\mathbb E[\Gamma^2;|\Gamma|\le T]\sim K T\log T$，后二者由尾积分和端点扣除得到。大 $y$ 部分由缩放尾质量控制。固定截断下该延迟给出 $t^8$ 阶缺损。这些读数需要有符号标记相位与登记曝露保持一致。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+### 用黎曼零点尺度判别等时路线的读数 {#ou-waist-analytic-zero-sampling}
+
+`MODEL / ARGUED` 两条实际路线等时，若逐个零点调节尺度，两路的指定读数始终相同，能据此推断附近每个尺度都相同吗？取[腰部一次和两次正交路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)的一个固定镜像。由[冻结的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点位于临界线上。对正纵坐标 $\gamma$，以端点法向重合度 $w(\eta)=\gamma/\sqrt{\gamma^2+1/4}$ 调节腰部尺度 $\eta$。腰部展开给 $1-w(\eta)=c\eta^2+O(\eta^3)$，其中 $c>0$。因此正的匹配尺度随纵坐标趋于无穷而趋于零。
+
+固定解析的输运律、制备和标量读出。腰部度量解析，短测地线对数在共同凸邻域内解析。两次接合的五个约束各除以尺度平方后均解析，腰点的雅可比可逆。一次接合约束在两个镜像分别横截，剩下的等长方程在所选根 $x=(6-\sqrt{15})/10$ 处导数非零。因此固定镜像的顶点及各腿输运可解析延拓至尺度零。若两个这样的读数在无穷多个不同零点尺度精确吻合，取差后由一维解析恒等定理，它们在腰点附近全都吻合。只要读数差的首项为 $a_m\eta^m$ 且 $a_m\ne0$，充分小尺度上的绝对差就至少是 $|a_m|\eta^m/2$；实验分辨还要让这个差超过两次读数的误差之和。
+
+若制备允许任意光滑的辅助联络，在所选路线族共同凸邻域的充分小尺度内，可以使所有匹配的充分高零点读数精确吻合，并在该范围内相邻的不同零点之间处处可分。有限个较低的纵坐标能否实现相应的腰部路线，需要另行核对几何存在性。把重合度反解为 $t=w/(2\sqrt{1-w^2})$，取实的黎曼完成函数 $f=\Xi(t)=\xi(1/2+it)$。在短路线两条腿的分离角窗内，分别安装相位 $(+f,-f)$ 或 $(+f,+f)$，长路与共同返回保持单位输运。角窗用沿腿积分为一的光滑函数制备，随尺度给出的积分来自同一件固定装置。完成函数及其各阶导数在实轴无穷远指数衰减，而 $t$ 在腰点只有一阶极点，因此两件装置都可在腰点光滑延零。沿初始方向 $i$ 两路仍给同一个 Hopf 方向。以长路作有符号旋量参考，两件装置测得的保真度差额为 $\sin^2 f$。在充分小尺度，它恰好在所取零点处为零，一个 $m$ 重零点给出 $2m$ 重的差额零点。这种判别依赖所选的观测量和输运正则性。[解析分支、光滑联络及临界线区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345337308)
 
 ## 短实际测地腿的精确代数输运 {#ou-oblique-geodesic-transcendence}
 

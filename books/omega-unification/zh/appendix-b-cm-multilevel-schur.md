@@ -1,6 +1,6 @@
 # I.6 CM 多层消元与带符号 Gamma 比较
 
-[格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较，再用更细的试探排除这个固定分解的全部标量 Gamma 充分证书。随后保留带符号逆响应，只对试解的完整残差使用 Gamma 界，并用细格投影加显式误差矩阵认证实际试解的完整残差上界。一个 $8192$ 格精确见证进一步排除该试解所配的 $335/32$ 连续谱隙；通用残差方法仍需可行的连续下界。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
+[格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较，再用更细的试探排除这个固定分解的全部标量 Gamma 充分证书。随后保留带符号逆响应，只对试解的完整残差使用 Gamma 界，并用细格投影加显式误差矩阵认证实际试解的完整残差上界。一个 $8192$ 格精确见证进一步排除该试解所配的 $335/32$ 连续谱隙；通用残差方法仍需可行的连续下界。保持原区间支撑的 Gamma 插值将这一缺口化为尾下界与完整投影残差的有限矩阵判据，并允许试解的矩近似成立。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
 
 这里研究长度十的 CM 形式，始终保留完整 Gamma 核、全部 $322$ 个带符号算术项及 $25,625,15625$ 三处原始修正，不假设 RH 或 CM 零点位置。其地位与第 3 章所述、以约 $76\,000$ 行紧凑版及 Brox、Rubinstein 简化为基线的 [RH 与 Dirichlet GRH 验证](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)不同：有限支撑上的新证书并不扩展到一般 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
 
@@ -472,6 +472,201 @@ $$
 将 $\widehat W\pm10^{-13}C_0$ 除以表中精确范数，再与各有理端点比较，即得所列严格包围。$16384$ 格验算还用任意精度整数的多项式乘法独立核对全部相关量。核仍含完整 Gamma 尾、全部 $322$ 个带符号算术项与三个本原修正。
 
 $8192$ 格见证排除 $E_{2048}\succeq(335/32)I$，因而也排除 $E_{2048}\succeq(5/8)A_{2048}$。$16384$ 格见证进一步给出 $\mathfrak w(y)/\|v\|^2<19/2<10$，所以把谱隙降为 $10$ 仍不可行。若通过正标量下界 $E_{2048}\succeq\gamma I$ 使用残差证书，则必须有 $\gamma<19/2$，从而 $c=\gamma^{-1}>2/19>1/10$；矩阵余量也须按可行系数重新验算。两个见证的 Weil 能量均为正，没有给出完整形式的负方向，也没有否定通用残差恒等式。连续正性仍需独立证明。
+
+**区间支撑是谱隙条件的一部分。** 对任意 $\gamma>0$，上述平方完成给出精确等价
+
+$$
+E_{2048}\succeq\gamma I
+\quad\Longleftrightarrow\quad
+\mathfrak w(y)\ge\gamma\|T_{2048}y\|^2
+\quad(y\in Q_{256}\mathcal H_{10}\cap\mathcal Q).
+$$
+
+这里 $\mathcal Q$ 是闭形式的定义域。正向由平方项非负得到；反向对每个 $v\in T_{2048}\mathcal H_{10}\cap\mathcal Q$ 取 $a=-H_{2048}^{-1}F_{2048}^*v$ 即得。因而待证目标是 $\mathcal L-(17/2)Q_{2048}$ 在原区间的 $Q_{256}$ 子空间上非负；保留的低层细节不减去 $17/2$。
+
+**保持支撑的 Gamma 插值。** 可以先在原区间内消去正参考形式的交叉项，再为剩余的带符号耦合付出代价。下面给出完整的条件判据与证明（`ARGUED`），并不宣称实际 CM 矩阵已经满足判据。令 $\mathcal H=Q_{256}\mathcal H_{10}$、$N=2048$、$\gamma=17/2$，在此空间上定义
+
+$$
+\begin{aligned}
+A&=\mathcal G_{\mathcal H}+a_0I-\gamma Q_N,&
+K&=Q_{256}V_{10}Q_{256},\\
+\mathcal B&=A+K,&
+\mathfrak b(f)&=\mathfrak w(f)-\gamma\|Q_Nf\|^2.
+\end{aligned}
+$$
+
+这里 $\mathcal G_{\mathcal H}$ 是完整 Gamma 形式在 $\mathcal H$ 上限制后对应的自伴算子；没有使用整轴逆。长度十的算术算子 $V_{10}=V$ 仍保留全部 $322$ 个带符号项及三个本原修正。零格均值的 Robin 界与 $\pi>25/8$ 给出
+
+$$
+\begin{aligned}
+\mathcal G_{\mathcal H}
+ &\succeq\tau_0(\pi\cdot256/10)I\succ\frac{1259}{100}I,\\
+\sum_{j=0}^{255}\frac{16\cdot80^2}
+ {(2j+1)((2j+1)^2+4\cdot80^2)}
+ &>\frac{1259}{100},\\
+A&\succ\left(\frac{1259}{100}-\frac{103}{50}-\frac{17}{2}\right)I
+ =\frac{203}{100}I\succ2I.
+\end{aligned}
+$$
+
+第二行是第一行所用的有理下界，其余 Gamma 项均为正；最后一行使用已有的 $a_0>-103/50$。有界自伴移位保留闭性与算子定义域，故 $A^{-1}$ 有界、为正，且 $\|A^{-1}\|<1/2$。这一步不需要完整 CM 形式为正。
+
+取 $m$ 为 $N$ 的倍数，令 $J_m:\mathbb C^{m-256}\to\mathcal H$ 等距嵌入 $(P_m-P_{256})\mathcal H_{10}$，并记 $T=Q_m$。定义矩 Gram 与插值列
+
+$$
+\mathsf M=J_m^*A^{-1}J_m,\qquad
+Z=A^{-1}J_m\mathsf M^{-1}.
+$$
+
+对非零 $c$，有 $c^*\mathsf Mc=\|A^{-1/2}J_mc\|^2>0$，故有限矩阵 $\mathsf M$ 可逆。于是
+
+$$
+J_m^*Z=I,\qquad AZ=J_m\mathsf M^{-1},\qquad
+TAZ=0,\qquad Z^*AZ=\mathsf M^{-1}.
+$$
+
+对形式定义域内的任意 $f\in\mathcal H$，令 $c=J_m^*f$、$h=f-Zc$。由 $J_m^*h=0$ 与 $h\in\mathcal H$ 得 $P_mh=0$。因此 $h$ 仍支撑在 $(0,10)$，并在每个细格上均值为零；同时 $\mathfrak a_A(h,Zc)=\langle h,AZc\rangle=0$。插值列也因此在给定矩的所有向量中最小化 $A$ 能量：其他向量恰多出非负项 $\mathfrak a_A(h)$。完整移位形式变成
+
+$$
+\begin{aligned}
+C&=\mathsf M^{-1}+Z^*KZ,&R&=TKZ,\\
+\mathfrak b(f)&=c^*Cc+2\operatorname{Re}\langle h,Rc\rangle
+                  +\mathfrak b(h).
+\end{aligned}
+$$
+
+$T$ 不可省略：保留空间中的 $KZ$ 分量与 $h$ 正交，不应再次计入尾代价。若另行证明 $\mathfrak b(h)\ge d\|h\|^2$ 对所有 $h\in T\mathcal H\cap\mathcal Q$ 成立，其中 $d>0$，则平方完成给出
+
+$$
+\mathfrak b(f)\ge c^*\left(C-\frac{R^*R}{d}\right)c
+                    +d\left\|h+\frac{Rc}{d}\right\|^2.
+$$
+
+因此 $C-R^*R/d\succeq0$ 足以证明原来的 $E_{2048}\succeq(17/2)I$。上面的精确移位等价仍保留有限秩 Schur 修正；这里没有用未修正的高块替换 $E_{2048}$，也没有假定 $A$ 与任何投影或 $K$ 交换。
+
+**不形成矩逆的试解验收。** 实际验算还可以直接使用近似列。取列属于 $\operatorname{Dom}A$ 的任意 $Y:\mathbb C^{m-256}\to\mathcal H$，只要求 $E=J_m^*Y$ 可逆。例如可证明 $\|E-I\|<1$；无需先把矩调整到精确单位阵。置
+
+$$
+C_Y=Y^*\mathcal BY,\qquad R_Y=T\mathcal BY.
+$$
+
+对任意 $f$，在证明中取 $c=E^{-1}J_m^*f$、$h=f-Yc$，便有 $P_mh=0$，以及同样的恒等式与平方下界，只需将 $C,R$ 换成 $C_Y,R_Y$。所以验收可以留在试解坐标中：
+
+$$
+\begin{aligned}
+\|E-I\|&<1,\\
+C_Y&\succeq\widehat C-\varepsilon_CI,
+&\widehat G&\succeq R_Y^*R_Y,\\
+\widehat C-\varepsilon_CI-\frac{\widehat G}{d}&\succeq0.
+\end{aligned}
+$$
+
+这些有限条件不要求计算 $E^{-1}$ 或精确 Riesz 逆。$E$ 的可逆性确保分解覆盖整个 $\mathcal H$；若遗漏它，试解可能完全漏掉一个负方向。对任意有限矩阵 $\Lambda$，求解残差必须完整保留：
+
+$$
+D_Y=AY-J_m\Lambda,\qquad
+R_Y=T(D_Y+KY).
+$$
+
+若 $Y$ 含细格尾，$TD_Y$ 中还包括 $-\gamma TY$。分别丢掉 Gamma 求解误差或这项移位都会改变判据。应先合并残差，再取 Gram。若 $n$ 是 $m$ 的倍数，则正交分解给出精确关系
+
+$$
+R_Y^*R_Y=
+ \bigl((P_n-P_m)\mathcal BY\bigr)^*
+ \bigl((P_n-P_m)\mathcal BY\bigr)
+ +\bigl((I-P_n)\mathcal BY\bigr)^*
+  \bigl((I-P_n)\mathcal BY\bigr).
+$$
+
+第一项只是下界。对细格阶梯试解，下面的完整对数 Gamma 作用与带符号平移误差估计可以包围第二项；没有其上包围，就不能接受 $\widehat G$。
+
+一个不交换的有理例子使投影和求解误差的作用都可手算。取
+
+$$
+A=\begin{pmatrix}4&1&1\\1&5&2\\1&2&12\end{pmatrix},\quad
+K=\begin{pmatrix}20&0&1\\0&25&-1\\1&-1&-2\end{pmatrix},\quad
+J_m=(e_1,e_2),\quad T=\operatorname{diag}(0,0,1).
+$$
+
+$A$ 与 $K$ 及 $T$ 都不交换。$A$ 的顺序主子式为 $4,19,211$，$K+3I$ 的为 $23,644,593$。尾上的 $A$ 为 $12$，故可取 $d=9$。精确插值为
+
+$$
+Z=\begin{pmatrix}1&0\\0&1\\-1/12&-1/6\end{pmatrix}.
+$$
+
+$C-R^*R/9$ 的顺序主子式为 $15283/648$、$912925/1296$，都为正；若改扣未投影的 $KZ$，第一对角元却为 $-2213/108$。再取 $Z_0=Z+e_3(1/120,-1/100)$，则完整残差第一列的平方范数为 $25/16$，遗漏 Gamma 求解误差会低估为 $529/400$。令
+
+$$
+Y=Z_0E,\qquad
+E=\begin{pmatrix}1&1/10\\-1/20&1\end{pmatrix}.
+$$
+
+此时 $J_m^*Y=E$，$\|E-I\|\le1/10$、$\det E=201/200$，而 $C_Y-R_Y^*R_Y/9$ 的顺序主子式为 $763872371/32400000$、$10243734371461/14400000000$，均为正。它与 $Z_0$ 的矩阵判据恰由合同 $E^*(\cdot)E$ 联系。[精确有理诊断与收据](https://gist.github.com/AlyciaBHZ/77f3a93e63eee6fb92d8b577500a6bdf/c26d9e177fb48e64abf636ea29a42d4e70f1c7ed)还逐项检查完整块恒等式与平方余项。这些运算说明判据如何工作，不是实际 CM 矩阵的验收。
+
+保持载波端点相位的[局部化论证](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)还给出 $\|V_{\rm cross}\|<97/1024<1/10$，适用于任意多个对齐载波及其独立复包络。它控制异载波算术项；同载波块、完整 Gamma 耦合与其余补空间仍需保留。
+
+尚缺的连续输入也可以明确列出。若在 $Q_m$ 上证明 $V_{10}\succeq-\nu_m I$，则可取任何满足
+
+$$
+0<d\le a_0+\tau_0(\pi m/10)-\gamma-\nu_m
+$$
+
+的有理数。已有的绝对算术范数只能提供一个可能很昂贵的选择；改变 Gamma 坐标本身不减小它。更强的带符号尾下界和实际试解的完整 Gram 上包围均未在这里证明。因此原区间的连续 $17/2$ 谱隙仍待解决；上述内容给出保持支撑的验收条件，不是已完成的 CM 正性证明。
+
+不能把这个目标替换成整条实轴上的同样不等式。仅将现有的长度十算术算子
+
+$$
+V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*),
+\qquad r_n=\log n,
+$$
+
+连同 $a_0I$ 与完整 Gamma 形式延拓到 $L^2(\mathbb R)$，记所得辅助形式为 $\widetilde{\mathfrak w}_{10}$。其符号为
+
+$$
+\begin{aligned}
+\ell(t)&=a_0+\tau_0(t)+\sum_n a_n\cos(tr_n),\\
+\tau_0(t)&=2\sum_{j=0}^\infty
+ \frac{t^2}{\alpha_j(\alpha_j^2+t^2)},
+\qquad \alpha_j=j+\tfrac12.
+\end{aligned}
+$$
+
+取 $h=5/1024$、$t_*=(370688/5)\pi$、$L=80$，并令
+
+$$
+f_*(x)=L^{-1/2}e^{it_*x}\mathbf1_{[0,L]}(x).
+$$
+
+它的范数为一，支撑占 $16384$ 个细格。每个 $h$ 格恰含 $181$ 个整周期，故全实轴上宽度 $h$ 与 $8h$ 的格均值投影都精确为零。这不依赖数值均值或近似平面波。
+
+**保留带符号边界修正。** 自相关为 $C(v)=(1-|v|/L)_+e^{it_*v}$。令 $K(v)=1/(2\sinh(v/2))$，完整 Gamma 能量是 $2\int_0^\infty K(v)(1-\operatorname{Re}C(v))\,dv$，从而
+
+$$
+\begin{aligned}
+\widetilde{\mathfrak w}_{10}(f_*)
+ &=\ell(t_*)-\frac1L\sum_n a_nr_n\cos(t_*r_n)+\varepsilon_\Gamma,\\
+\varepsilon_\Gamma
+ &=\frac2L\int_0^L vK(v)\cos(t_*v)\,dv
+     +2\int_L^\infty K(v)\cos(t_*v)\,dv,\\
+|\varepsilon_\Gamma|
+ &\le\frac2{Lt_*}+2\log\coth(L/4)
+ <\frac1{9000000}.
+\end{aligned}
+$$
+
+第一行用到全部 $r_n<10<L$。第二行的第一个积分中，$g(v)=vK(v)$ 从 $1$ 单调降至 $0$；分部积分给出 $|\int_0^L g(v)\cos(t_*v)\,dv|\le1/t_*$。尾积分由 $\int_L^\infty K(v)\,dv=\log\coth(L/4)$ 控制。因此边界误差包含完整 Gamma 尾。原点附近的自相关亏损为 $O(v)$，与 $K(v)=O(1/v)$ 相乘可积，故该紧支撑测试属于形式定义域。
+
+[精确程序、输入与有理收据](https://gist.github.com/AlyciaBHZ/ec3539108f1a62efe950c8e4c3fbee19/403436f14472491791af66009a6bed95dc40b3aa)保留全部 $322$ 个符号及三个本原修正，认证
+
+$$
+\frac{8473}{1000}
+ <\widetilde{\mathfrak w}_{10}(f_*)
+ <\frac{339}{40}<\frac{17}{2}.
+$$
+
+验算以整数端点区间包围对数、$\pi$ 与余弦；Gamma 前 $2048$ 项之外，令 $a=2048+1/2$，完整尾被夹在 $\log(1+t_*^2/a^2)$ 与该值加 $2t_*^2/(a(a^2+t_*^2))$ 之间。最终比较均为精确有理数，连续论证仍为手工推导（`ARGUED`）。
+
+这排除了辅助整轴形式在零粗格均值子空间上的 $17/2$ 下界，即使只要求它覆盖长度八十的紧支撑测试。该测试不支撑在 $(0,10)$ 内；真实长度八十 CM 形式还会增加算术项。它既不反驳原来的长度十谱隙，也不提供真实 CM 形式的负方向。保持原支撑的连续 $17/2$ 下界仍待证明，下面的残差验收依然以它为条件。
 
 具体有限精度验收与前面的 Gamma 试解类似。设
 
