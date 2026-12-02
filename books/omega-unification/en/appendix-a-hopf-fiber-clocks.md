@@ -811,6 +811,8 @@ where $H_i(q)=qi\bar q$ and $\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}
 
 [Planar timing, body proper time and native reachability](appendix-g-s-arc-common-native-readout.md#s-arc-actual-spindle-metric)
 
+[Confined acute S-arc words, their minimum clocks and their spectrum](appendix-g-s-arc-common-native-readout.md#ou-s-arc-confined-acute-words).
+
 ## How accurately do four readings recover height? {#ou-four-exposure-box-height}
 
 `ARGUED` Use the critical-line coordinates $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$ with $p=(\lambda/2)^2>0$. The four single-gate readings at addresses $1,30,1001,30030$ share one unknown right phase. After correcting the known signs, the record is $uW(h)^{\mathsf T}$ with a unit phase vector $u$. Each reported entry has absolute error at most $\epsilon$. For preparations at actual zeros, the frozen theorem [@thm-ou-ch03-imported-rh] gives $\rho=1/2+ih$. Substitution into the calibrated Hopf readout gives $W(h)$. [Critical-line height readouts](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)

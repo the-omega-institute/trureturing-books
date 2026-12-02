@@ -811,6 +811,8 @@ $$
 
 [平面计时、弧体固有时与原生门可达性](appendix-g-s-arc-common-native-readout.md#s-arc-actual-spindle-metric)
 
+[S 弧限域急性门词、最短时钟及其谱](appendix-g-s-arc-common-native-readout.md#ou-s-arc-confined-acute-words)。
+
 ## 四项读数能多精确地恢复高度？ {#ou-four-exposure-box-height}
 
 `ARGUED` 取临界线坐标 $W(h)=((h^2-p)/(h^2+p),2h\sqrt p/(h^2+p))$，其中 $p=(\lambda/2)^2>0$。在地址 $1,30,1001,30030$ 各作一次单门曝光，四项读数共享未知右相位。校准已知符号后，记录为 $uW(h)^{\mathsf T}$，其中 $u$ 是单位相位向量。每项报告的绝对误差至多为 $\epsilon$。制备取实际零点时，冻结定理 [@thm-ou-ch03-imported-rh] 给出 $\rho=1/2+ih$。代入已标定的霍普夫读数即得 $W(h)$。 [临界线高度读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
