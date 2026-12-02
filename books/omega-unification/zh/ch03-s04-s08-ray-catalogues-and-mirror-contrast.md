@@ -1022,6 +1022,12 @@ $$
 
 [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) 的 Spectre 与 Chair44 因而给出了另一项可单独检验的要求：在各自的维数中，边界或接触规则究竟排除了哪些全局平移。上面的周期例子没有使用这两套拼片规则。它给出一张可以与非周期展开比较的对照图形，即使观察者已经保留了取向反转和自旋回程也可使用。
 
+<a id="mirror-arc-klein-prime-eight-meridian-words"></a>
+
+**在[素数旋子与咽喉门实验](#mirror-arc-prime-throat-signed-octant-word)里，七次旋转与一次翻转的全部排列都能区分吗？** `MODEL` 把寄存器限制在子午面 $z=w+ix$，以单位长度标定 $A(z)=e^{i\theta}z$，$\tan\theta=2,\ 0<\theta<\pi/2$。咽喉操作为 $J(z)=i\bar z$。取初值 $1$，先作 $h$ 次旋转，再过一次咽喉，最后作 $7-h$ 次旋转，$0\le h\le7$。所有位置均作为抽象门序列开放。[§30.8](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/taiji-klein-mobius-reflux-sandbox/main.js) · [§30.9](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md) · [沙盘源码](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/viz/spectre-chair44-taiji-klein-sandbox/main.js)
+
+`ARGUED` 子午面上 $J^2=1$ 且 $JAJ=A^{-1}$，故终点为 $z_h=i e^{i(7-2h)\theta}$。因 $\cos(2\theta)=-3/5$，$\theta/\pi$ 为无理数，否则单位根及其倒数之和 $2\cos(2\theta)=-6/5$ 将是有理代数整数。因此八个终点在射影线上也两两不同。只读两个坐标平方，则恰好将 $h$ 与 $7-h$ 配对，留下四个结果。这是因为两指数 $u,v$ 的 $\sin^2(u\theta)$ 与 $\sin^2(v\theta)$ 相等恰需 $u=\pm v$。共同腰部射线的投影是 $[1-\sin(2(7-2h)\theta)]/2$，每一对中的两值严格不同。八分球符号与腰部读数因而可以补回在平方坐标中丢失的手性。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
