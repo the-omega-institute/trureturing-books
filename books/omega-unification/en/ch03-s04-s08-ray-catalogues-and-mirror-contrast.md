@@ -816,6 +816,21 @@ Conversely, measure the number $k$ and issue a dark click with probability $e_k$
 
 For a known finite list of distinct $u_1,\dots,u_r\in(0,1)$ with targets $p_j\in(0,1)$, a common instrument can match all entries exactly. Let $\Delta$ be the smallest separation in $\{0,1,u_1,\dots,u_r\}$ and $s=\min_j\min(p_j,1-p_j)$. It suffices that $m\ge(2/\Delta^2)\log(4/s)$. Use disjoint count bins $|k/m-u_j|<\Delta/2$ and let $A_{ij}$ be the probability of bin $j$ under the binomial law at $u_i$. Hoeffding gives $1-A_{ii}\le\eta=2e^{-m\Delta^2/2}\le s/2$, hence $\|I-A\|_\infty\le2\eta$. Assign dark probability zero outside the bins and $c_j$ inside bin $j$. Solving $Ac=p$ gives $\|c-p\|_\infty\le\eta/(1-2\eta)\le s$, so every $c_j$ lies in $[0,1]$. The same instrument matches the full catalogue with zero false positives at the reference.
 
+<a id="mirror-quarter-rest-to-rest-gyro"></a>
+
+**When the travelers stop before changing direction, can torque-free gyroscopes still disagree at an equal-clock reunion?** `MODEL` In the [one-leg and two-leg experiment](#mirror-quarter-equal-clock-onboard-turn), apply longitudinal acceleration along each guided route, reaching rest at every change of direction. In the static spacetime let $e_0$ denote the unit time direction of the stationary observers and $e$ the great-circle tangent for unit spatial arclength. At rapidity $\eta$ the four-velocity and longitudinal comoving axis are
+$$
+U=\cosh\eta\,e_0+\sinh\eta\,e,\qquad
+E=\sinh\eta\,e_0+\cosh\eta\,e.
+$$
+Since $e$ is parallel along the great circle, $\nabla_U U=\dot\eta E$ and $\nabla_U E=\dot\eta U$, with dots denoting proper-time derivatives. Transverse spatial axes parallel along the arc also undergo Fermi–Walker transport. When the leg begins and ends at rest, $E$ agrees with the local spatial tangent at each end. The torque-free gyroscope thus realizes spatial parallel transport between the two rest frames. Changing guides at zero velocity without an angular impulse on the gyroscope lets these rest-to-rest transfers compose.
+
+`ARGUED` An equal-clock schedule exists with finite thrust. On each unit leg accelerate at constant proper acceleration $a$ up to rapidity $\eta>0$, then decelerate with the same magnitude to rest. Taking $a=2(\cosh\eta-1)$ gives length one. The laboratory duration is $\coth(\eta/2)$ and the proper duration is $2\eta/a$. Their difference is
+$$
+d(\eta)=\frac{\sinh\eta-\eta}{\cosh\eta-1}.
+$$
+It increases strictly since the sign of its derivative is that of $\eta-2\tanh(\eta/2)>0$. On each of the two broken-route legs use $\eta=\log2$. Each takes three units of laboratory time with $a=1/2$. On the direct route use the unique rapidity satisfying $d(\eta_*)=2d(\log2)$. It lies between $\log4$ and $\log5$, so the moving time is below $5/3$. Spend the remainder at rest. At $T=6$ both clocks read $8\log2$. All proper acceleration magnitudes stay below $16/5$, velocities are continuous, and accelerations can change discontinuously at switches. The initial axis $j$ arrives at $i$ as $j$ and $-1$ respectively, now comparable in the same rest frame.
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [Three-station clock calibration and spectral drift](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [Static clock rates and tidal shear along a route](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [Orthogonal apertures, returns and transported directions](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
