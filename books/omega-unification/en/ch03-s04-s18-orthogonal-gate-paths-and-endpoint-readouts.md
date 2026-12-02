@@ -221,6 +221,21 @@ $$
 
 With $z=b/Q$, the single-trial log likelihood ratio is $z+O(z^3)$ and $\|z\|_\infty=O(\sqrt{J_H})$. Its two means are $\pm J_H/2+O(J_H^{3/2})$ and its variances are $J_H+O(J_H^{3/2})$. The preceding normal approximation thus applies, and equal-prior optimality gives the matching trial constant. If all four differences vanish, the axis report has identical laws and the worst-case trial count is infinite. Frozen classical RH and the Landau estimate give $B_g(H)=O(R_H)$, so any finite worst-case count is $\Omega(R_H^{-2})$. [Coarse label count and likelihood bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336257700)
 
+**What remains when the endpoint can also be noisy?** Allow endpoint reports within projective quaternion chord distance $\eta$ of the true endpoint. The midpoint report still has error bound $\varepsilon$, and the two reports may be chosen jointly at random. Distinct nominal endpoints have absolute inner product $0$ or $1/2$. Every coordinate-axis endpoint has absolute inner product $1/2$ with every third-turn endpoint. The midpoint of their short arc gives a shared report at the first feasible radius $\eta_1=\sqrt{2-\sqrt3}$.
+
+Keep $\varepsilon_2\le\varepsilon<\varepsilon_\times$. At sufficiently large six-prime cutoffs, the minimum total variation over common channels chosen for the given window is
+
+$$
+\begin{cases}
+\displaystyle\sum_{g=1,i,j,k}|B_g(H)|,& \eta<\eta_1,\\[4pt]
+\displaystyle\left|\sum_{g=1,i,j,k}B_g(H)\right|,& \eta\ge\eta_1.
+\end{cases}
+$$
+
+Below $\eta_1$ every report still determines the endpoint and parity. At $\eta_1$ and above the midpoint report still determines parity, giving the second lower bound. To attain it, choose one third-turn endpoint per parity. Rational bounds certify signed masses of order $\lambda_H$ of both signs at each chosen endpoint. Pair each coordinate endpoint's class imbalance with opposite signed mass at the chosen endpoint for that parity. The total paired mass needed is only $O(R_H)$. Use the endpoint arc midpoint and the common midpoint axis for each paired report. Report the remaining mass at its own endpoint and parity axis to obtain the stated residual.
+
+At one zero ordinate, let $x_r,y_r$ be the arms' corresponding prime phase cosines multiplied by $2/\pi$. Left first reads the product of the left signs, and right first reads the negative of the product of the right signs. Thus the global parity contrast $\sum_g B_g(H)$ is the height-window mean of $(x_1x_2x_3+y_1y_2y_3)/2$. The equidistributed phases give positive jumps in the accumulated contrast at arbitrarily high ordinates. Hence even with shared endpoint reports, midpoint parity retains order information at arbitrarily large cutoffs. [Endpoint distances and signed-mass replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336903659)
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
