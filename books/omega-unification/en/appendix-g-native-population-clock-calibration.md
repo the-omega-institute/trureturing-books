@@ -153,6 +153,8 @@ The [eight overlaps and original address counts](appendix-h-native-reflection-an
 
 Any finite dataset of realized paths has strictly positive likelihood under every admissible parameter pair. Parameter-independent, nonanticipating stopping that is almost surely finite selects finite prefixes from this same common support. The finite data laws under two pairs are therefore mutually absolutely continuous, excluding an exact parameter certificate with zero error for every pair. Identifiability from exact $Q_N$ supplies neither exact recognition from finite samples nor uniform inverse stability, noise bounds or an effective accuracy certificate on the unrestricted parameter domain. The preceding saturation bound at large effective marks still applies. Preparation, visibility of every completion and raw-duration units remain separate `MODEL` premises; this written deduction establishes neither physical calibration nor full unification.
 
+Distinguishing zero from positive gain requires the joint dependence of just two completions, a different question from identifying all positive parameters above. The [full-vector boundary expansion and weight profiling](appendix-a-native-population-stability.md#ou-native-zero-record-law) prove exact zero-gain matching for one completion and a signal of order $\kappa\log(1/\kappa)$ for every fixed full-record length at least two, with information distances, independent-path risk bounds and failure of uniform joint inverse stability as gain tends to zero.
+
 Return to the [statement and observation contract](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration).
 
 ## Calibrating three-channel sharing from prime jumps {#ou-population-prime-jump-sharing}
