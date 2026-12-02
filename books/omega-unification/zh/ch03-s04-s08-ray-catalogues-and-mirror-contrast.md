@@ -870,6 +870,14 @@ $$
 
 [计时误差对体积和局部尺规的影响](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 
+<a id="mirror-arc-relative-detour-finite-order-trigram"></a>
+
+**两条绕行的完整速率记录都相同，哪几类有理中点会使相对平行输运在有限次后复原？** `MODEL` 在[圆球正交弧实验](#mirror-arc-orthogonal-octant-clock-matching)中固定 $p=1,q=i$。取 $\operatorname{span}(j,k)$ 内的单位中点 $m,n$。两条路线分别经过 $m$ 和 $n$，沿各自两段短大圆弧采用完全相同的速度表。路程、实验室时间、固有时及所有仅对速率积分的读数都相同。记 $P_m$ 为经 $m$ 的空间 Levi–Civita 平行输运，$D$ 为直达短弧的输运，均从 $T_pS^3$ 到 $T_qS^3$。在有向正交基 $(i,j,k)$ 中比较 $P_n^{-1}P_m$。
+
+`ARGUED` 大圆弧的切向沿弧平移，弧平面以外的常向量保持不变。由此 $D^{-1}P_m$ 将 $i$ 送到 $-m$，将 $m$ 送到 $i$，并固定与两者正交的方向。这是绕 $a_m=m\times i$ 正转四分之一圈，取自旋提升 $h_m=(1+a_m)/\sqrt2$。相对提升 $\bar h_n h_m$ 的实部为 $(1+m\cdot n)/2$。若 $m\cdot n$ 有理，有限阶要求 $1+m\cdot n$ 是一个根单位与其逆之和。因此它是位于 $[0,2]$ 的有理代数整数，只能取 $0,1,2$。反过来，这三种情形都出现。当 $m\cdot n=-1,0,1$ 时，相对向量输运的阶分别为 $2,3,1$，所取提升的阶分别为 $4,6,1$。其他有理点积给出无限阶输运。
+
+例如 $m=j,n=k$ 时，$\bar h_k h_j=(1-j)(1-k)/2=(1+i-j-k)/2$，恰为 §38.18 的一个三爻旋子。对它的共轭作用可以直接取六十四卦表中左右因子相同的门。向量框架三次复原，这一有号自旋提升的三次幂为 $-1$，六次幂为 $1$。此处取的是圆球的空间联络。比较重复实验时使用同一参考架与同一回路方向。[§38.18 原生门](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
