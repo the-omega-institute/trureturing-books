@@ -260,7 +260,7 @@ The new maximum is approximately $0.70016145$, rounded to eight decimal places. 
 
 ## M.7.3 Negative coefficients and a positive five-dimensional kernel {#sec-appm-nyman-k6-kernel}
 
-Adding the sixth Nyman function leaves the residue period at $60$ and raises the error dimension to five. Entrywise coefficient positivity now fails. The kernel itself can still be controlled on the whole square. Everything below remains a **manual derivation, not separately checked in Lean**.
+Adding the sixth Nyman function leaves the residue period at $60$ and raises the error dimension to five. Entrywise positivity in the power basis now fails. Absorbing the negative terms controls the first cutoff; switching to the nonnegative Bernstein basis controls the kernel at every cutoff. Everything below remains a **manual derivation, not separately checked in Lean**.
 
 $$
 \begin{aligned}
@@ -313,22 +313,92 @@ Q_6(x)^{\top}\mathsf J_6^{(6)}Q_6(y)&\ge2+\frac45(x+y)\ge2
 \end{aligned}
 $$
 
-The second line attains $2$ at $x=y=0$. The negative coefficients therefore do not refute kernel positivity. For any nonnegative integrable width $D$, define the shared set and constant-sign vector, then compare energies by a double integral:
+The second line attains $2$ at $x=y=0$. The negative coefficients therefore do not refute kernel positivity. To extend the result to every $M\ge6$, inverse order cannot be assumed to preserve individual coefficient bounds. Instead use a basis whose functions are nonnegative on the interval and sum to one:
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{10}{i}x^i(1-x)^{10-i},&
+\beta(x)&=(\beta_0(x),\ldots,\beta_{10}(x))^{\top},\\
+R_{ki}&=\begin{cases}\binom{i}{k}/\binom{10}{k},&k\le i,\\0,&k>i,\end{cases}&
+a_{10}(x)&=R\beta(x),\\
+Z_6&=U_6R,&
+H_M&=Z_6^{\top}\mathsf J_M^{(6)}Z_6,\\
+Q_6(x)^{\top}\mathsf J_M^{(6)}Q_6(y)
+ &=\beta(x)^{\top}H_M\beta(y),&
+\sum_{i=0}^{10}\beta_i(x)&=1.
+\end{aligned}
+$$
+
+The change of basis follows from $x^k=\sum_{i=k}^{10}\binom{i}{k}\beta_i(x)/\binom{10}{k}$. Thus a lower bound greater than $3/2$ for every Bernstein coefficient $(H_M)_{ij}$ makes the entire normalized kernel greater than $3/2$.
+
+A finite collection of rational matrices suffices. Put
+
+$$
+\begin{aligned}
+A^{(6)}&=\sum_{j=1}^{\infty}\frac{v_j^{(6)}(v_j^{(6)})^{\top}}{j(j+1)},&
+B_6&=\sum_{k=2}^6\left(\frac{k-1}{k}\right)^2=\frac{9329}{3600},\\
+0&\preceq A^{(6)}-A_T^{(6)}\preceq\frac{B_6}{T}I,&
+L_T&=\left(A_T^{(6)}+\frac{B_6}{T}I\right)^{-1}.
+\end{aligned}
+$$
+
+The tail bound follows from $\lVert v_j^{(6)}\rVert_2^2\le B_6$ and the telescoping sum $\sum_{j\ge T}1/[j(j+1)]=1/T$. The first Gram matrix is positive semidefinite, and the displayed inverse proves it invertible, so $A_6^{(6)}$ and all subsequent Gram matrices are positive definite. For any positive semidefinite enclosure $X\preceq H_M\preceq Y$, put
+
+$$
+\begin{aligned}
+d_i&=Y_{ii}-X_{ii},&
+\alpha(X,Y)&=\min_{i,j}\left(Y_{ij}-\frac32\right),\\
+\delta(X,Y)&=\min_{i,j}\left[\left(Y_{ij}-\frac32\right)^2-d_id_j\right],&
+(H_M)_{ij}&\ge Y_{ij}-\sqrt{d_id_j}.
+\end{aligned}
+$$
+
+For the last inequality, apply $0\preceq E\preceq Y-X$ and $|E_{ij}|^2\le E_{ii}E_{jj}\le d_id_j$ to $E=Y-H_M$. Hence $\alpha>0$ and $\delta>0$ certify that every coefficient exceeds $3/2$ using only rational inequalities. Inverse order supplies the following enclosures; direct rational arithmetic gives the last two columns:
+
+| Cutoffs covered | Lower endpoint $X$ | Upper endpoint $Y$ | $\alpha\ge$ | $\delta>$ |
+| --- | --- | --- | --- | --- |
+| $6\le M\le16$ | $H_{16}$ | $H_6$ | $1/2$ | $11/50$ |
+| $16\le M\le192$ | $H_{192}$ | $H_{16}$ | $7/20$ | $3/25$ |
+| $M\ge192$ | $Z_6^{\top}L_{192}Z_6$ | $H_{192}$ | $3/10$ | $9/250$ |
+
+The table requires four rational five-by-five inverses, of $A_6^{(6)},A_{16}^{(6)},A_{192}^{(6)}$ and $A_{192}^{(6)}+(B_6/192)I$, followed by entry comparisons for three pairs of eleven-by-eleven coefficient matrices. Checking the positive sign before squaring prevents a negative quantity from passing as a positive lower bound. The three ranges cover every integer $M\ge6$, giving
+
+$$
+\begin{aligned}
+(H_M)_{ij}&>\frac32\quad(0\le i,j\le10),\\
+\kappa_M(x,y)&:=V_6(x)^{\top}\mathsf J_M^{(6)}V_6(y)
+ >\frac32g_6(x)g_6(y)>0
+ \quad(M\ge6,\ 0\le x,y\le1).
+\end{aligned}
+$$
+
+This uniform lower bound is not claimed to be sharp. For any fixed nonnegative integrable width $D$, define the shared set and constant-sign vector, then compare energies at every cutoff by a double integral:
 
 $$
 \begin{aligned}
 \mathcal C_D^{(6)}&=\left\{\int_0^1DV_6\xi\,dx:
  \xi\text{ measurable},\ |\xi|\le1\right\},&
 b_D^{(6)}&=\int_0^1DV_6\,dx,\\
-(b_D^{(6)})^{\top}\mathsf J_6^{(6)}b_D^{(6)}-e^{\top}\mathsf J_6^{(6)}e
- &=\int_0^1\!\int_0^1D(x)D(y)\kappa_6(x,y)
+(b_D^{(6)})^{\top}\mathsf J_M^{(6)}b_D^{(6)}-e^{\top}\mathsf J_M^{(6)}e
+ &=\int_0^1\!\int_0^1D(x)D(y)\kappa_M(x,y)
        [1-\xi(x)\xi(y)]\,dx\,dy\ge0,\\
-\max_{e\in\mathcal C_D^{(6)}}e^{\top}\mathsf J_6^{(6)}e
- &=(b_D^{(6)})^{\top}\mathsf J_6^{(6)}b_D^{(6)}.
+\mathcal K_{D,M}^{(6)}
+ &:=\max_{e\in\mathcal C_D^{(6)}}e^{\top}\mathsf J_M^{(6)}e
+   =(b_D^{(6)})^{\top}\mathsf J_M^{(6)}b_D^{(6)}\quad(M\ge6).
 \end{aligned}
 $$
 
-The kernel is bounded and continuous and $D$ is integrable, so Fubini applies. Taking $\xi\equiv\pm1$ attains equality. With $\tau_0=\int_0^1Dg_6$ and $\mu_0=\int_0^1Dg_6\xi$, the energy difference is at least $2(\tau_0^2-\mu_0^2)$. If $D$ is not zero almost everywhere, equality forces $|\mu_0|=\tau_0$, so $\xi$ has one constant sign almost everywhere for the measure $D(x)\,dx$. The maximizing vectors are exactly $\pm b_D^{(6)}$. If $D=0$ almost everywhere, the shared set consists only of zero.
+The kernel is bounded and continuous and $D$ is integrable, so Fubini applies. Taking $\xi\equiv\pm1$ attains equality. With $\tau_0=\int_0^1Dg_6$ and $\mu_0=\int_0^1Dg_6\xi$, the energy difference is at least $(3/2)(\tau_0^2-\mu_0^2)$. If $D$ is not zero almost everywhere, equality forces $|\mu_0|=\tau_0$, so $\xi$ has one constant sign almost everywhere for the measure $D(x)\,dx$. At every cutoff, the maximizing vectors are exactly $\pm b_D^{(6)}$. If $D=0$ almost everywhere, the shared set consists only of zero.
+
+The inverses converge continuously and preserve order, so
+
+$$
+\mathcal K_{D,M}^{(6)}\downarrow
+ \max_{e\in\mathcal C_D^{(6)}}e^{\top}(A^{(6)})^{-1}e
+ =(b_D^{(6)})^{\top}(A^{(6)})^{-1}b_D^{(6)}.
+$$
+
+Taking limits for each fixed error vector gives the upper bound, and constant signs still attain it. The limiting kernel is at least $(3/2)g_6(x)g_6(y)$, so the same equality argument identifies all its maximizing vectors.
 
 Using the same $p=60$ Laplace endpoints and their midpoint places the actual anchor error in this shared set. Polynomial widths give rational exact maxima. For example, the preceding $D_0$ satisfies
 
@@ -341,4 +411,11 @@ b_{D_0}^{(6)}&=\frac1{240}\sum_{j=1}^{60}v_j^{(6)}
 \end{aligned}
 $$
 
-The rational value rounds to $0.94738989$ at eight decimal places. It is the maximum over the enclosing set; the actual error is one member. Inverse order makes it an energy upper bound for every $M\ge6$, without asserting that the exact maximizers remain unchanged at later cutoffs. The three-dimensional $31$- and $38$-comparison tables retain their $K=4$ scope.
+The first rational value rounds to $0.94738989$ at eight decimal places. Keeping the same width and midpoint, at $M=192$ one obtains
+
+$$
+\frac{743}{1000}<\mathcal K_{D_0,192}^{(6)}<\frac{93}{125}
+ <\frac{947}{1000}<\mathcal K_{D_0,6}^{(6)}.
+$$
+
+The new exact maximum is approximately $0.74325071$, rounded to eight decimal places. Once $b_D^{(6)}$ is prepared, each Gram update needs one rational quadratic form; increasing Laplace precision still requires recomputing the midpoint and solve energy. This is the maximum over the enclosing set, of which the actual error is one member; it does not supply an independent RH proof. The three-dimensional $31$- and $38$-comparison tables retain their $K=4$ scope.
