@@ -70,6 +70,53 @@ In coordinate time the carried reading is $\tau_i(t)=\int_0^t\sqrt{n_i(s(v))^2-\
 
 For the common wait, hold $s=s_0$ for $w>0$ and shift the rest of the schedule by $w$. All derivatives of positive order already vanish there, so the insertion is smooth and respects the cap. Time translation preserves the moving integrals. The wait adds $(1+\varepsilon)w$ and $w$, respectively, giving the first clock a lead of exactly $\varepsilon w$ at $(T+w,D)$.
 
+### Minimum travel time for prescribed stops {#ou-induced-geodesic-stop-budget}
+
+`ARGUED` Add every sample site, the reference site and their reflections about $L/2$ to the stop partition above. Both routes use the same arclength function $s(t)$, moving forward and coming to rest at each stop. Fix a speed cap $0<V<c$ and a cap $A=a_{\max}>0$ on spatial covariant acceleration in coordinate time. Consider a segment of length $h=h_j$ and duration $d$, with time measured from its start. On a unit-speed geodesic leg, $v=\dot s$ satisfies $|\dot v|=\|\nabla^{g_B}_t\dot x_i\|_{g_B}\le A$. Integrating from rest at each end gives $v(t)\le e_d(t)=\min\{V,At,A(d-t)\}$. The speed envelope has a plateau if it reaches $V$ before the midpoint. Its area gives
+
+$$
+h\le \int_0^d e_d(t)\,dt=
+\begin{cases}
+Ad^2/4, & d\le 2V/A,\\
+Vd-V^2/A, & d>2V/A.
+\end{cases}
+$$
+
+The area increases strictly with $d$ and equals $V^2/A$ at $d=2V/A$. Inverting gives $d\ge D(h)$, where
+
+$$
+D(h)=
+\begin{cases}
+2\sqrt{h/A}, & h\le V^2/A,\\
+h/V+V/A, & h>V^2/A.
+\end{cases}
+$$
+
+At $d=D(h)$ the envelope speed covers exactly $h$. Summing gives the bound $T_m\ge\sum_j D(h_j)$ on total moving time. To approach it with smooth motion flat at every stop, extend $e_d$ by zero. Its zero endpoint values keep the extension $A$-Lipschitz. For $\lambda>1$ put $q(t)=e_d(t/\lambda)/\lambda$. Its integral is still $h$, its speed is bounded by $V/\lambda$ and its Lipschitz constant by $A/\lambda^2$. For $\eta>0$ convolve $q$ with a smooth, even, nonnegative bump of integral one supported on $[-\eta,\eta]$, then shift right by $\eta$. This weighted average of translates preserves nonnegativity, the integral and both bounds. The smooth speed is supported on $[0,\lambda d+2\eta]$ and vanishes with all its derivatives at both ends.
+
+Integrating each speed and joining the segments gives smooth spatial paths through every stop on both routes. Use the same $\lambda,\eta$ and bump on reflected segments. Their equal lengths give identical speed profiles symmetric about their time midpoints, so $s(T_m-t)=L-s(t)$. For the reflected lapse profiles above, the two clocks consequently accumulate equal proper time during motion. There are finitely many segments, hence letting $\lambda\downarrow1$ and $\eta\downarrow0$ shows that the bound is the infimum.
+
+If the maximum stop spacing is $\ell=\max_j h_j\le V^2/A$, then $\sqrt{h_j}\ge h_j/\sqrt{\ell}$ and $\sum_j h_j=L$ give
+
+$$
+T_m\ge \frac{2L}{\sqrt{A\ell}}.
+$$
+
+For a uniform sample partition of spacing $\Delta=L/N\le V^2/A$, the infimum is exactly $2L/\sqrt{A\Delta}$. A fixed number of extra stops can accommodate joins and their reflections. Splitting a segment of length $h$ at distance $u$ adds $D(u)+D(h-u)-D(h)\le D(u)\le D(\Delta)$ to the infimum. Smooth schedules thus attain the same asymptotic order. This spacing estimate assumes a shared master schedule with stops prescribed at every sample site.
+
+### Measuring a local rate difference by moving one wait {#ou-induced-geodesic-dwell-contrast}
+
+`ARGUED` Fix one such smooth master schedule of duration $T_m$. Choose any sample stop $s_j$ and a reference stop $s_{\mathrm{ref}}$ whose lapse is known or common to both routes. In two runs insert the same wait of coordinate duration $w>0$, first at $s_{\mathrm{ref}}$ and then at $s_j$. Both runs start at $(0,A)$ and end at $(T_m+w,D)$. Flatness at the stops makes each insertion smooth and preserves the speed and acceleration caps.
+
+Since $n_i\ge1$ and $v\le V<c$, the carried clock rate $\sqrt{n_i(s(t))^2-v(t)^2/c^2}$ is positive. It depends only on position and speed, so translating a moving segment in coordinate time preserves its contribution on each route. At rest the rate is the local lapse. The two arrival readings on route $i$ therefore differ by
+
+$$
+\tau_i^{(j)}-\tau_i^{(\mathrm{ref})}
+=w\bigl(n_i(s_j)-n_i(s_{\mathrm{ref}})\bigr).
+$$
+
+If each arrival reading has absolute error at most $\epsilon$, subtracting and dividing by $w$ gives the local rate difference with error at most $2\epsilon/w$. Adding a known reference lapse estimates $n_i(s_j)$. If the reference lapse is common and unknown, subtracting the two routes' local rate differences cancels it and gives $n_1(s_j)-n_2(s_j)$.
+
 ## Common arcs and the information in a short first leg {#ou-induced-geodesic-short-leg-clock}
 
 A nonconstant acute normal arc and its inverse-Gauss image are geodesics of both metrics only for a waist arc or a pure meridian. For an oblique normal arc at normal unit speed, angular momentum $c=\cos^2\lambda\,\varphi'$ is constant. With $u=\cos\lambda$, the squared physical Clairaut constant would be
