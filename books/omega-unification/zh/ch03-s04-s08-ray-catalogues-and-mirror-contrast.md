@@ -1054,6 +1054,16 @@ $$
 $$
 迹距离为 $1/16$，等先验的一次最优判别正确率为 $17/32$。在这两个比特串的对称和反对称叠加上作投影即可达到。若每枚指针各自重新抽方向，终点态是同一个单枚平均态的张量积，任意份数都给出相同统计。四枚的门槛对应同一方向驱动、同一初始极化的制备。
 
+<a id="mirror-arc-orthogonal-two-entangled-detour-probes"></a>
+
+**把[固定极化的指针](#mirror-arc-orthogonal-four-native-detour-azimuths)换成两枚能联合制备的自旋，同一个中点方向能留下多强的终点差异？** `MODEL` 保留直达路逆输运标定。绕行相对直达路的布洛赫输运为绕赤道轴的一次四分之一转，转轴方位 $\theta$ 比中点方位相差固定的四分之一周。取相应基底使四个原生轴的 $e^{4i\theta}=1$。自旋提升可选为
+$$
+U_\theta=\frac{I-i(e^{-i\theta}|0\rangle\langle1|+e^{i\theta}|1\rangle\langle0|)}{\sqrt2}.
+$$
+两枚指针并行经过同一未知中点的输运，可另携外部参照。每种转轴只施加它自己的酉共轭，整体符号不影响概率。
+
+`ARGUED` 对一枚指针的任意输入，共轭至多含第二谐波，四点与整圆平均始终相同。对两枚，只有正负第四谐波保留下两种平均的差。令 $A=|00\rangle\langle11|$，原生减整圆的输出通道差为 $\Delta(X)=(AXA+A^\dagger X A^\dagger)/4$，有参照时各因子在参照上作用为恒等。把输入密度矩阵按两枚指针分块，输出差的迹范数为 $\|X_{11,00}\|_1/2$。正性给出 $\|X_{11,00}\|_1\le\sqrt{p_{11}p_{00}}\le1/2$，其中 $p_{aa}=\operatorname{tr}X_{aa,aa}$。故可达最大迹距离为 $1/8$，等先验最优正确率为 $9/16$。用 $(|00\rangle+|11\rangle)/\sqrt2$ 制备两枚指针即可达到。这个门槛衡量允许选择输入及终点联合测量的两次并行输运。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
