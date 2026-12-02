@@ -1028,6 +1028,24 @@ $$
 
 两种空间排列可以给出同一分布。取 $N_j(x)=1+\epsilon\sin(2\pi jx/L)$，$j=1,2$，其中 $0<\epsilon<1$。两者分别遍历一遍和两遍相同的速率分布，给出相同的穿越读数。在雷达位置 $L/4$ 固定一只钟，两个速率却为 $1+\epsilon$ 与 $1$。自由穿越记录足以识别钟速值各占多少路程，沿途定位还需要位置标记或分段干预。
 
+<a id="mirror-arc-free-clock-histogram-precision"></a>
+
+**[自由穿越钟](#mirror-arc-free-through-clock-lapse-histogram)的两条曲线都测得很准时，钟速平方的分布能恢复到多准？** `MODEL` 固定 $a>b>0,\ a+b=1,\ 0<\eta<1$。对整数 $m\ge1$，在 $0\le\theta\le2\pi$ 上令
+$$
+x_\pm(\theta)=\frac{L}{2\pi}\left(\theta\pm\frac{\eta}{m}\sin(m\theta)\right),
+\qquad N_\pm(x_\pm(\theta))^2=a+b\cos\theta .
+$$
+两套雷达坐标都严格递增，得到的静态钟速光滑且为正，在两端均归一到一。记 $\rho_\pm$ 为均匀雷达取样得到的 $N_\pm^2$ 分布。
+
+`ARGUED` 在 $\theta$ 坐标里，两种取样密度是 $(1\pm\eta\cos m\theta)/(2\pi)$。由于 $\cos m\theta$ 是 $\cos\theta$ 的多项式，合并同一钟速平方的两个原像时，密度差同号相加。因此两分布的总变差距离（密度差绝对值积分的一半）恒为 $2\eta/\pi$。由余弦正交性，小于 $m$ 阶的矩全部相等。第 $m$ 阶矩之差为 $\eta\,2^{1-m}b^m$。
+
+固定最小发射能量 $E_0>1$，置 $z_0=E_0^{-2}$。对所有 $E\ge E_0$，在两剖面间取差。展开 $(1-N^2/E^2)^{-1/2}$，系数至多为一，且 $0<N^2\le1$，从第一项尚未匹配的矩开始累加即得
+$$
+|\Delta(T/L)|\le\frac{2z_0^m}{1-z_0},\qquad
+|\Delta(EU/L)|\le\frac{2z_0^{m-1}}{1-z_0}.
+$$
+指定任意正的测量容差后，可选 $m$ 使整段高能区间上的两种读数都相差小于容差，而钟速平方分布仍相距 $2\eta/\pi$。这个精度限制涉及总变差距离，且实验只使用高于固定阈值的穿越钟。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
