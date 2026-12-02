@@ -4,6 +4,22 @@ The two designs refine the intrinsic equal-length construction in the parent cha
 
 ## Meridian and tilted middle-leg comparisons
 
+### Can the route’s own tangents distinguish the two joins? {#ou-waist-developed-triple-handedness}
+
+`MODEL / ARGUED` In the equal-time family with $X=1$ and $M=Y=1/10$, measure each forward unit tangent with the same Levi–Civita connection. Pull it back to the starting point $A$ by inverse parallel transport along the prefix already traversed. For two joins take the three forward legs $AB,BC,CD$. For one join take $AK,KD$ and the direct return $DA$ shared by the routes. Denote the columns by $U_1,U_2,U_3$ and choose the meridian, first latitudinal and second latitudinal directions as the positive orientation. A common rotation of the mount preserves the reading $V=\det(U_1,U_2,U_3)$. Even a reversal of frame preserves $|V|$.
+
+With two joins the columns form an orthonormal frame at every sufficiently small scale and $V=1$. The isometry reversing the first latitudinal direction fixes a totally geodesic surface. Choose $B,C,D$ in this surface. The last two legs meet at a physical right angle at $C$, and the first leg reaches $B$ along the surface normal. The Gauss-overlap product condition follows from Gauss orthogonality in the surface and the reflection symmetry. The Jacobian rows of the two remaining orthogonality conditions in the free vertex coordinates are $-(M,Y)$ and $-(2M,K_aY)$, with latitudinal sectional curvature $K_a\ne2$ at the waist. Thus the symmetric construction is the unique local solution of the original equal-time equations. Parallel transport preserves the tangent plane and its normal. The zero-scale limit fixes the orientation of the three columns.
+
+For one join and the direct return, the limiting triangle is planar while the actual closing tangent has a small out-of-plane component. Put $d=(M,-X,Y)$, $D_0=\|d\|$ and $S=X^2+Y^2$. The limiting lengths of the first and last legs are $a=(6+\sqrt{15})/10$ and $b=(6-\sqrt{15})/10$. Write $W=\pm b\sqrt{S-b^2}$ for the oriented determinant of the latitudinal endpoint and short-leg displacements, and $K_m$ for meridional sectional curvature. At scale $\eta$ the curvature term in the normal-coordinate expansion of the endpoint logarithm has coefficient $1/3$. Pulling the return tangent back along the prefix contributes a loop-area term with coefficient $1/2$. Their difference yields
+$$
+V=\frac{(K_a-K_m)M b W}{6aD_0}\,\eta^2+O(\eta^4).
+$$
+The two mirrors give coefficients $\pm0.01224468448\ldots$. If each unit tangent can independently carry the same angular error bound, the smallest bound allowing all three readings to lie in one plane is $\arcsin\min_{\|n\|=1}\max_j|n\cdot U_j|$. For two joins the exact threshold is $\arcsin(1/\sqrt3)$. For one join and the return it is approximately $0.00559583808\,\eta^2$ radians. Recovering the three labeled tangents requires more data than the two total clock readings. [Physical and Gauss right angles, curvature expansion and numerical transport on each leg](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348804214)
+
+**Can probes along the path distinguish routes whose endpoint transports a material already matches?** Take a connection $\widetilde\nabla_XY=\nabla_XY+\tau X\times Y$ preserving the metric and the same affinely parametrized geodesics. In a Levi–Civita parallel frame its material contribution along a unit tangent $t$ is a rotation about $t$ through $-\int\tau\,ds$. Carry all three probes to the first join, where the first two are orthogonal unit vectors $e,f$. Write the third as $p e+h f+v(e\times f)$ for the original connection. Backward transport through the material adds a rotation about $f$ through the integrated angle $\varphi$ on the second leg. The volume becomes $v\cos\varphi-p\sin\varphi$, while the inner product of the second and third probes remains $h$. In the reflection-symmetric waist family above, the volume for two joins is $\cos\varphi_{BC}$. For one join and the return, $p\to-a/D_0, h\to-b/D_0, v\to0$. For any fixed material bounded in a common waist neighborhood, the two absolute volumes still tend to $1,0$, respectively, even when the material makes the endpoint return transports coincide.
+
+Allow a different material at each scale with $\eta\sup|\tau|\le K$. In the first lobe the smallest limiting absolute volume for two joins is $\cos(MK)$, and the largest for one join is $(a/D_0)\sin(bK)$. The interiors of the controlled second legs can be tuned separately, so the first root at which the two values agree, $K_*=5.15774157\ldots$, gives the asymptotic budget for matching absolute volumes. Even at equal volume the second and third probes can have different inner products, since one set samples the last right-angle join and the other samples the angle between the final leg and the return. If both routes sample the same return tangent at the endpoint and carry it back along their respective complete prefixes, the asymptotic budget for matching all three probes by one rotation becomes $1.13590222\ldots$. The location of the probes determines the geometric quantities being compared. [Integrated material angles, shared reference and angular budgets](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350326426)
+
 ### Transverse separation with a meridian middle leg {#ou-body-equal-time-transverse-maximum}
 
 `ARGUED` In the intrinsic equal-length family use first-order leg lengths $X,Y$ in the two angular directions and $M$ in the meridian direction. By symmetry exchange the angular directions so $0<Y<X$. Put $U=\sqrt{X^2+Y^2}$. In the tangent limit, the pure angular leg of the one-join family has length $0\le x\le U$ from the condition $|q|^2=d_{\rm ang}\cdot q$. The length sum is $x+\sqrt{M^2+U^2-x^2}$. Its stationary maximum lies at $x=\sqrt{(M^2+U^2)/2}$ when $M\le U$, yielding $\sqrt{2(M^2+U^2)}$. For $M>U$ it increases throughout the interval and reaches $M+U$ at $x=U$.
@@ -78,6 +94,110 @@ For $0\le t\le1$ we have $M>U$. The largest one-join length is $M+U$.
 `CERT` On each cell $[i/128,(i+1)/128]$ for $i=0,\dots,127$, use $T(i/128)$ for the lower bound and $M((i+1)/128)+U(i/128)$ for the upper bound. The rational square-root enclosures give $T-(M+U)>0.03$ throughout every cell. Run `python3 books/omega-unification/replay/waist-design-certificates.py` to reproduce the three interval calculations and the tilted length bracket.
 
 `ARGUED` For a negative $t$ with $M>U$, the upper length $M(t)+U(t)$ is at most $M(-t)+U(-t)$, by the difference-of-square-roots formula and $h>R$. When $M\le U$ the upper length is at most $2\sqrt3 R<h+2R\le T$. This exhausts all orientations. The feasible limiting designs, with the sum of squared normal lengths fixed, form a closed subset of the compact set of lengths and orthogonal orientations. It excludes equal normal lengths, so its optimal leading coefficient is strictly below $1/(24\sqrt3)$.
+
+### What can rotated one- and two-turn routes reveal about the waist clock rate? {#ou-clairaut-rotated-lapse-jets}
+
+`ARGUED`. Take the equal-length Clairaut routes on the actual boundary, with azimuthal velocity signs $(+,+,-)$ and $(+,-,+)$ on the intervals separated by $u=-a,a$. Turn their common departure direction and azimuthal tangent to any unit tangent pair $(\omega_0,e)$ on $S^2$. Let the static lapse $n$ be smooth and use a fixed constant coordinate speed $v$ that is timelike throughout a neighborhood of the waist. Put $G(u,\omega)=\sqrt{n(u,\omega)^2/v^2-c^{-2}}$, the proper time per unit arclength. [The equal-length geodesic pair](appendix-a-arc-body-transport.md#ou-body-equal-clock-rate-geodesics)
+
+The two azimuths agree before the first split. Their difference is $2\int_{-a}^{u}H(w)\,dw$ on $[-a,a]$ and $2\int_{u}^{b}H(w)\,dw$ on $[a,b]$. Since $f_0=f(0)$, $H=1/f_0+O(a^2)$, $b=3a+O(a^3)$, and $ds/du=\sqrt2+O(a^2)$, the rescaled azimuth gap $f_0(\varphi_1-\varphi_2)/a$ extended by zero differs uniformly by $O(a^2)$ from the triangular function
+$$
+W(x)=2(2-|x-1|)_+,\qquad x=u/a .
+$$
+In the integral for $\tau_1-\tau_2$, write the difference of the two $G$ values as the integral of its azimuthal derivative between the routes. To leading order this gives
+$$
+\tau_1-\tau_2=\frac{8\sqrt2}{f_0}\,\partial_eG(0,\omega_0)\,a^2+O(a^3).
+$$
+Here $\partial_e$ takes the derivative along the unit sphere. Its coefficient equals the angular derivative of $n$ multiplied by $\partial_n G>0$. Thus an arrival difference $o(a^2)$ in every rotated comparison forces a constant lapse on the waist.
+
+More generally, assume that $\partial_u^jG(0,\omega)$ is independent of $\omega$ for each $j<k$. Inside the gap, the angular derivative of $G$ is $u^k\partial_e\partial_u^kG(0,\omega_0)/k!+O(a^{k+1})$. Multiplying by the gap and integrating against the common arclength element gives
+$$
+\tau_1-\tau_2
+=\frac{\sqrt2\,a^{k+2}}{f_0 k!}\,M_k\,\partial_e\partial_u^kG(0,\omega_0)
++O(a^{k+3}),\qquad
+M_k=\frac{2[3^{k+2}-2+(-1)^{k+2}]}{(k+1)(k+2)}>0.
+$$
+The moment $M_k=\int_{-1}^3x^k W(x)\,dx$ follows by writing $W$ as twice the convolution of the interval indicators of $[-1,1]$ and $[0,2]$. Exact equal arrival readings on any sequence $a\to0$ for each $(\omega_0,e)$ therefore force every meridian derivative of $G$ at the waist to be angularly constant. The same holds for $n=v\sqrt{G^2+c^{-2}}$. If $n(\cdot,\omega)$ is real analytic on a connected regular belt for each $\omega$, the equality of all meridian derivatives makes $n$ independent of $\omega$ on that belt. Conversely, an angularly independent lapse gives equal readings because the routes have the same $u(s)$.
+
+### Do reflected comparisons also determine continuous clock rates? {#ou-clairaut-reflected-lapse-rigidity}
+
+`ARGUED`. Let the lapse be continuous. Suppose $\tau_1=\tau_2$ at every sufficiently small scale and every rotation, also for the pair obtained by reflecting $u\mapsto-u$ and reversing both routes to travel with increasing $u$. The reflected comparison adds measurements on the other side of the waist. Together they force $n$ to depend only on $u$ on a neighborhood of the waist.
+
+Fix an oriented angular great circle. For a nonzero positive integer $m$, write $g_m(u)$ for the $m$-th angular Fourier coefficient of $G(u,\omega)$ on that circle. Around the split, the route azimuths are $I+d_a(u)$ and $I-d_a(u)$, where $d_a(u)=\int_{-a}^uH_a$ for $-a\le u\le a$ and $d_a(u)=\int_u^{b(a)}H_a$ for $a\le u\le b(a)$. Here $H_a$ is the Clairaut integrand at scale $a$. The two routes agree before $-a$, and their common arclength factor is $\rho_a(u)=ds/du$. The $m$-th Fourier coefficient in the common rotation angle factors by $2i e^{imI}$, leaving
+$$
+\int_{-a}^{b(a)} K(a,u)g_m(u)\,du=0,\qquad
+K(a,u)=\rho_a(u)\sin(m d_a(u)).
+$$
+The reflected pair gives the same equation with $g_m(-u)$ in place of $g_m(u)$. From their sum and difference, for each sign and $q(u)=g_m(u)\pm g_m(-u)$ on the positive side, we obtain
+$$
+\int_0^{a} [K(a,u)\pm K(a,-u)]q(u)\,du+
+\int_a^{b(a)}K(a,u)q(u)\,du=0.
+$$
+
+Use $r=b(a)$ as parameter, with $a=\alpha(r)$. The defining integral for $b(a)$ has positive derivative in $b$ at $(a,b)=(0,0)$ and gives $b'(0)=3$. On a common small interval $0\le r\le R$, the functions $\alpha,\rho_\alpha,H_\alpha$ are smooth and $\alpha(r)\le\kappa r$ for some $\kappa<1$. The two kernels agree at the moving split because $K(a,-a)=0$, and the upper kernel vanishes at $u=r$. Thus the first derivative in $r$ has no boundary terms. On differentiating again, continuity of $q$ suffices because the first derivative has no boundary terms proportional to $q$. The coefficient of $q(r)$ is $m\rho_\alpha(r)H_\alpha(r)>0$. The split contributes a bounded multiple of $q(\alpha(r))$. The two differentiated integral kernels are bounded on their closed domains, giving
+$$
+|q(r)|\le C_m|q(\alpha(r))|+C_m\int_0^r|q(s)|\,ds.
+$$
+At $r=0$, $\alpha'(0)=1/3$. Write $B_0=m\rho_0(0)H_0(0)$. The two partial derivatives of the first kernel at the origin contribute $B_0/3$ apiece, so their signed sum is $2B_0/3$ or $0$. The second kernel has partial derivative $B_0$. After division by the coefficient of $q(r)$, the delay coefficient in the bound therefore tends to $1/9$ or $1/3$, respectively. For each fixed $m$ it is at most $1/2$ for small $r$. On such an interval the supremum of $|q|$ is bounded above by itself times $1/2+C_mr$, so $q$ vanishes near $0$. Once $q$ vanishes on $[0,r_0]$, the delayed term vanishes on $[0,\min(R,r_0/\kappa)]$, and the integral inequality forces vanishing there. Repetition gives $q=0$ on $[0,R]$ for every $m>0$. Each angular great circle then has only the constant Fourier coefficient. Any two angular directions lie on one such circle, so $G$ and $n$ depend only on $u$ throughout the belt.
+
+### Can all the original comparisons miss a smooth angular variation? {#ou-clairaut-original-lapse-nonuniqueness}
+
+`ARGUED`. Consider the original one-turn and two-turn pair at every sufficiently small scale and every rotation. There is a smooth static lapse that gives the same arrival proper time on the two routes for every such comparison, while its angular dependence persists arbitrarily close to the waist. Use only a first spherical harmonic, writing $G(u,\omega)=G_0+g(u)(\omega\cdot e_0)$ for a fixed unit direction $e_0$. On every oriented great circle the angular factor is a first harmonic. Its difference at the two route azimuths is a constant depending on the rotation and mean azimuth times $\sin d_a(u)$. Thus all those comparisons reduce to the same radial equation.
+
+For $r=b(a)$, write $a=\alpha(r)$. Let $K_1(r,u)$ and $K_2(r,u)$ be the preceding middle and last kernels $\rho_a(u)\sin d_a(u)$. Put $f(s)=\exp(-1/s^2)$ on the negative meridian side, so $g(-s)=f(s)$ for $s>0$, and set $f(0)=0$. On the positive side seek $g(s)=q(s)$. The radial reading is
+$$
+I_+(q)(r)+I_-(f)(r)
+=\int_0^{\alpha(r)} K_1(r,s)q(s)\,ds
++\int_{\alpha(r)}^r K_2(r,s)q(s)\,ds
++\int_0^{\alpha(r)} K_1(r,-s)f(s)\,ds.
+$$
+The kernels in the first two integrals agree at the split and the last-leg kernel vanishes at $s=r$. These identities cancel all moving-boundary terms in the first derivative. The second derivative gives $I_+''(q)=Bq+Dq\circ\alpha+\mathcal A q$, where $\mathcal A$ integrates the piecewise second kernel derivatives against $q$. The coefficient at $s=r$ is $B=\partial_r K_2(r,r)=\rho_a(r)H_a(r)>0$, by differentiating $K_2(r,r)=0$. The split coefficient is $D=\alpha'(\partial_r K_1-\partial_r K_2)$ at $s=a$. Differentiate the matching identity at $a=\alpha(r)$ to replace the difference of partial $r$-derivatives by $-\alpha'(\partial_s K_1-\partial_s K_2)$. At the split the latter partial derivatives differ by $2\rho_a(a)H_a(a)\cos I$, since the two half-gaps have opposite $s$-derivatives. Hence $D/B$ tends to $-2/9$ as $\alpha'(r)\to1/3$. On a sufficiently short fixed interval, $\|\mathcal A/B\|$ is small in the supremum norm. The equation $I_+''(q)=-I_-''(f)$ therefore has a unique continuous solution by contraction.
+
+That solution is smooth and has all derivatives zero at $0$. To see this, put $Tq=-(D/B)q\circ\alpha-\mathcal A q/B$. For each $k$, equip $C^k$ with the norm $\sum_{j=0}^k\eta^j\|q^{(j)}\|_\infty$. Choose the interval short enough that $\alpha'<1$ and the undifferentiated operator has norm below $1$. In order $j\ge1$ the only term containing $q^{(j)}$ has coefficient $-(D/B)(\alpha')^j$, bounded in magnitude below $1$. Terms from movement of integration limits contain at most $q^{(j-1)}$, and integrals contain only $q$. All lower-order terms in the differentiated equations then carry a positive power of $\eta$. For each fixed $k$, sufficiently small $\eta>0$ makes $T$ a contraction. The closed subspace of functions with all derivatives through order $k$ zero at $0$ is preserved by $T$. The forcing $-I_-''(f)/B$ belongs to that subspace because $f$ has all derivatives zero there and $\alpha(0)=0$. Uniqueness in the continuous space identifies these solutions for all $k$. The positive and negative sides of $g$ thus fit smoothly.
+
+The combined reading and its first derivative vanish at $r=0$, so the zero second derivative makes the reading identically zero. Choose $G_0>\|g\|_\infty$ and set $n=v\sqrt{G^2+c^{-2}}$ to realize the field at the common timelike speed. On the negative meridian side $f(s)>0$ for every $s>0$, so stationary rates vary with angular position at points arbitrarily close to the waist.
+
+### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
+
+`ARGUED`. Fix one angular Fourier mode $m>0$, one reflection parity, and a sufficiently short measurement interval $[0,R_m]$ in the preceding construction. Let $q$ be the radial profile of that mode and write $J(r)$ for the corresponding normalized arrival difference. Suppose $\|q\|_{C^\beta}\le L$, where $0<\beta\le1$ and the norm includes the supremum, and that each reading of $J(r)$ has absolute error at most $\delta$. As $\delta/L\to0$, the optimal worst-case supremum error for $q$ has order
+$$
+L^{2/(2+\beta)}\delta^{\beta/(2+\beta)} .
+$$
+The constants can depend on the mode, the parity and the route interval. In a single-mode experiment, a pair of rotation angles in quadrature recovers the angular coefficient up to a fixed factor in the error bound.
+
+To see the upper bound, differentiate the arrival integral twice. The coefficient of $q(r)$ is bounded away from zero. After division by it, the delayed term has coefficient of absolute value at most $1/2$ and the integral has norm at most $C_mR_m$. Choose $R_m$ small enough to absorb both terms in the supremum bound. This gives $\|q\|_\infty\le C\|J''\|_\infty$. The terms proportional to $q(r)$ and $q(\alpha(r))$ are Hölder since their coefficients and the split position are smooth. Each integral of a twice-differentiated kernel is Lipschitz in $r$, by bounded first derivatives of the kernel on its own piece and bounded motion of its integration limits. This gives $\|J''\|_{C^\beta}\le C\|q\|_{C^\beta}$. For any two profiles compatible with the same observations, their arrival differences differ by at most $2\delta$ at the sampled points. Take an equally spaced grid of mesh comparable to $h$ over $[0,R_m]$. At each interior grid point, the centered second difference divided by the squared mesh is the average of $J''$ against a triangle of width twice the mesh. The difference of the two $J''$ values is therefore bounded by $C(\delta/h^2+Lh^\beta)$. Hölder continuity extends the bound between grid points and to both endpoints. Set $h=(\delta/L)^{1/(2+\beta)}$. Selecting any compatible profile attains the stated order with $O(1+R_m/h)$ readings.
+
+For the lower bound take opposite perturbations $A\psi((u-u_0)/h)$, with $u_0$ interior, $A$ a constant times $Lh^\beta$, and a nonzero smooth $\psi$ supported in $(-1,1)$ of integral zero. For the original kernel $K(a,u)=\rho_a(u)\sin(m d_a(u))$, each piece has $|\partial_u K|\le |\partial_u\rho_a|+m\rho_a H_a$, bounded on the fixed regular belt. The same bounds up to a factor of two apply to the parity kernels. They match at the split and vanish at the outer moving endpoint, so their zero extensions to $[0,R_m]$ are uniformly Lipschitz. Subtract their values at $u_0$ under the integral and use the mean-zero bump. The two profiles then differ in their readings by at most $CAh^2$ on the whole interval. Taking $h$ to be a sufficiently small multiple of $(\delta/L)^{1/(2+\beta)}$, midpoint replies make them indistinguishable at every scale, including adaptively chosen scales. On the positive side set the Fourier coefficient $g_m=q/2$ and extend it by the chosen parity. Use $G=G_0+2g_m(u)\operatorname{Re}((\omega_x+i\omega_y)^m)$ on the sphere, with $G_0>2\|g_m\|_\infty$. Then $n=v\sqrt{G^2+c^{-2}}$ realizes both profiles while keeping the speed strictly timelike.
+
+### How does the inverse error depend on the angular mode? {#ou-clairaut-reflected-lapse-mode-noise}
+
+`ARGUED`. Keep the previous bounded-error model and choose the scale interval $[0,R_m]$ with $R_m=\varepsilon/m$, where $\varepsilon>0$ is a sufficiently small geometric constant. Put $E=L^{2/(2+\beta)}(\delta/m)^{\beta/(2+\beta)}$. Uniformly for $m\ge1$, the optimal worst-case error has order
+$$
+\begin{cases}
+\min\{L,\max(E,m\delta)\}, & \text{even profile},\\
+\min\{Lm^{-\beta},E\}, & \text{odd profile}.
+\end{cases}
+$$
+The constants can depend on the fixed geometry and on $\beta,\varepsilon$. The transition occurs when $\delta$ has order $Lm^{-(1+\beta)}$. In the odd case, $q(0)=0$ limits the size of the entire profile on the short interval.
+
+Write $J''=Bq+Dq\circ\alpha+\mathcal A q$ using the two derivatives of the moving-boundary formula. Geometry makes $B(r)=m\rho_{\alpha(r)}(r)H_{\alpha(r)}(r)$ comparable to $m$. The first three scale derivatives of each piece of the original kernel are bounded by constants times $m,m^2,m^3$, respectively, by the chain rule for $\sin(md_a)$ and smoothness of $\alpha,\rho_a,H_a$. Thus the ratio $D/B$ differs from its value at zero by $O(mr)$, and the integral operator after division by $B$ has norm $O(mR_m)$. Taking $\varepsilon$ small gives $\|q\|_\infty\le C m^{-1}\|J''\|_\infty$ with a constant independent of $m$.
+
+Let $Q=\|q\|_\infty$. For two scales separated by $h$, the change in $J''$ is at most $C(mLh^\beta+m^2hQ)$. The first two terms in $J''$ use the Hölder bound on $q$ and the smooth motion of $\alpha$. The integrated terms use a third scale derivative of order $m^3$ over length $R_m$, plus the $O(h)$ change of the integration intervals. For two profiles that fit the observations at a grid of mesh comparable to $h$, the centered second differences and the supremum inverse bound give
+$$
+Q\le C\bigl(\delta/(mh^2)+Lh^\beta\bigr)+CmhQ
+$$
+for the profile difference, with $L$ and $\delta$ doubled in the constants. Absorb the last term by using a sufficiently small multiple of $R_m$ as the largest mesh. If $\delta\le Lm^{-(1+\beta)}$, take $h$ comparable to $(\delta/(mL))^{1/(2+\beta)}$ with a fixed small multiplier. Otherwise take $h$ comparable to $R_m$. The cap $L$ in the even case and $L R_m^\beta$ in the odd case follow from the prior.
+
+For the lower bound at small noise, use the interior mean-zero perturbations above. The kernel is $O(m)$-Lipschitz in $u$, including at the split and the zero extension, so a bump of width $h$ and amplitude $A$ changes every reading by at most $CmAh^2$. Taking $A$ comparable to $Lh^\beta$ yields the order $E$. At larger noise, an even constant profile of magnitude comparable to $\min(L,m\delta)$ changes each reading by at most a constant times its magnitude divided by $m$. In the odd case take a ramp proportional to $L R_m^\beta\,u/R_m$, with a small fixed multiplier to satisfy the Hölder bound. Its readings are $O(Lm^{-(1+\beta)})$. In both cases opposite profiles with a common midpoint observation give the lower bound.
+
+### How many scale readings are needed at one angular mode? {#ou-clairaut-reflected-lapse-reading-count}
+
+`ARGUED`. Fix the mode $m$, the reflection parity and the short interval $[0,R_m]$ from the inverse estimate. Allow at most $N\ge3$ readings of $J$, each with absolute error at most $\delta$. Let $E_{\rm noise}$ be the preceding error bound for the selected parity, with its dependence on $m,L,\delta$. For a Hölder radius $L$ and $0<\beta\le1$, the optimal worst-case supremum error of deterministic recovery has order
+$$
+\max\{L(R_m/N)^\beta,\ E_{\rm noise}\}.
+$$
+The constants are uniform in $m,N,L,\delta$. At low noise take at most $N$ equally spaced points with mesh comparable to $\max\{R_m/N,(\delta/(mL))^{1/(2+\beta)}\}$, capped by $R_m/2$. At each interior grid point the centered second difference controls the difference of two compatible second derivatives by $C(\delta/h^2+mLh^\beta+m^2hQ)$, where $Q$ is the supremum profile difference. Every point, including either endpoint on a three-point grid, lies within $h$ of an interior grid point. The inherited modulus for $J''$ extends the same bound to the whole interval. Dividing by $m$ through the inverse estimate and absorbing $CmhQ$ gives $Q\le C(\delta/(mh^2)+Lh^\beta)$. The extra Hölder error from the measurement budget has order $L(R_m/N)^\beta$. At high noise use the three-point grid or the prior bound as in the preceding argument. At zero noise use the $N$-point grid.
+
+To obtain the reading-budget lower bound, fix the sequence of scales the procedure chooses when every answer is zero. In an interior subinterval of $[0,R_m]$, pack $N+1$ disjoint smooth bumps $b_j$, each of height one and of width comparable to $R_m/N$. The $N$ or fewer prescribed real readings, restricted to their span, give a linear map with a nontrivial kernel. Choose a kernel vector $c_j$ with $\max_j|c_j|=1$. The profile $\sum_j c_jb_j$ has supremum one, and its Hölder seminorm is at most $C(N/R_m)^\beta$. On one support this is the rescaled bump bound. Across different supports, compare each value with the intervening zero boundary. Scale the profile by a sufficiently small multiple of $L(R_m/N)^\beta$. It and its opposite fit the prior and produce zero along the entire measurement sequence. Each is supported away from the waist, so parity extension preserves the Hölder bound up to a fixed factor. A positive angularly constant background for $G$ gives admissible clock rates and contributes zero to the route difference. The argument includes adaptive scale selection because each reply remains zero and therefore fixes the next scale. Their difference gives the budget term. The preceding noise lower bounds give the other term.
 
 ## Endpoint-axis and conjugacy measurements in one equal-time comparison
 

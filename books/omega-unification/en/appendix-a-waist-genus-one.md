@@ -478,3 +478,21 @@ The replay checks $1/2<F_w<1$ for both arms. If $\delta$ is the difference of th
 python3 books/omega-unification/replay/waist-four-three-real.py
 python3 books/omega-unification/replay/waist-four-three-elimination.py
 ~~~
+
+## Rational synchronization needs at least eight suffix edges {#ou-waist-rational-three-four-exclusion}
+
+For every reflected comparison at $z=11/24$, a rational synchronized right-join waist return to $D$ needs at least eight edges across its two suffixes. Each arm already needs at least three acute edges, and the two three-edge arms cannot match length and reset. The remaining seven-edge case is three versus four. It is excluded for all rational turning marks by the exact elimination below.
+
+Use the two polynomials in $(t,s)$ from the preceding section: the common reset equation and $C^2-D^2r^2=0$ implied by common angular length and tangent transport. If the four-edge quantity $m$ vanishes, its first cosine would be $H/\sqrt{H^2+(w_4\cdot D)^2}$. The short-return tests above show that this is irrational for both possible incoming lines and both orders. A rational four-edge path thus has $m\ne0$. Strict acuteness gives $t,s,k,n_0,\ell_0,b_0,b_1\ne0$, where $b_0=Y_4\cdot Z_0$ and $b_1=u_4\cdot Z_0$. These quantities determine all sign choices in the polynomial equations.
+
+Let $\epsilon=\operatorname{sgn}m$ and $p=p_0/r$. The unit tangent $T_4$ satisfies $W\times T_4=D\times p$, while $T_1=\epsilon(q/r)W+(\ell_0/r)(D\times p)$. Consequently $Z_0\cdot W=-q\epsilon\ell_0/r$. The two middle edges are acute, so $b_0$ and $Z_0\cdot W$ have the same sign. In particular $\operatorname{sgn}b_0=-\operatorname{sgn}m\,\operatorname{sgn}\ell_0$.
+
+Two sign changes leave the eliminated equation invariant. Flipping the choices $(M,N,\Lambda)$ reverses both $C,D$. Flipping the choices $(b_0,b_1,\Lambda)$ also reverses $C,D$, since it negates $A_4$ and hence $B$. The reset equation is independent of those choices. These flips permit positive signs for the raw polynomials $m,b_0$, forcing the negative sign for $\ell_0$. The other five choices, for $t,s,k,n_0,b_1$, run through all $32$ combinations. This covers both signs of either first angle as well as the permissible orientations of the remaining arcs.
+
+These flips act only on the polynomial sign choices. They leave the actual candidate coordinates $(t,s)$ and the raw values in the reset equation unchanged. For an actual solution, start with its signs of the positive length factors, apply the two flips as needed, and keep that same $(t,s)$ in the normalized polynomial equations. The scan imposes no further sign inequalities. Both first edge cosines are positive, so the half-angle parameters are finite, and their edge lengths exclude zero. Common physical lengths imply equality of the length phases directly.
+
+On each of the four mountings and each assignment of three or four edges to the arms, the replay computes all $32$ resultants eliminating $s$. It removes only factors that are strictly positive at an admissible return. All $256$ resultants are nonzero and have no rational linear factor. A rational pair of first half-angle parameters would give a rational root in $t$ in one of the resultants. A rational first vertex gives a rational half-angle parameter by projection onto its rational frame, so no rational three-versus-four synchronization exists. The first lengths still to decide are four versus four and three versus five.
+
+~~~sh
+python3 books/omega-unification/replay/waist-four-three-rational-scan.py
+~~~
