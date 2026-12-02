@@ -1044,6 +1044,12 @@ These counts refer to instruction endpoints and spatial addresses, respectively.
 
 The exact denominator obstruction persists at every finite depth. For example, successive left multiplications by $1+2j,1+2j,1-2k$ give $q=(-3,8,4,6)$ and Hopf direction $(21,28,120)/125$ with squared chord distance $4/325$ from the target. For every positive tolerance some finite norm-five word lands closer than that tolerance. Every such word still has strictly positive distance. Introducing the norm-thirteen rotor reaches distance zero in one step. Density establishes existence. Finding the shortest word for each tolerance is a separate quantitative problem.
 
+<a id="mirror-arc-identical-endpoint-midpoint-window"></a>
+
+**If two routes agree in every endpoint window, can the same equatorial window still reveal their order?** `MODEL` Use the [meridian instructions](#mirror-arc-klein-prime-eight-meridian-words) with initial state $z=1$, $A(z)=(1+2i)z/\sqrt5$, and $J(z)=i\bar z$. Give each of four instructions one quarter of the global comparison budget. Compare the chronological schedules $J,J,A,A$ and $A,A,J,J$. At budget $1/2$ take a single additional reading $I(z)=(\operatorname{Re}z)^2/|z|^2$. This model calibrates its budget by instruction count.
+
+`ARGUED` On this meridian $J^2=1$. Both routes end at the very same signed unit rotor $A^2(1)=(-3+4i)/5$ with total budget $1$. Every instrument depending only on this endpoint therefore gives identical readings. Halfway through, the first route has returned to $1$ and the second has reached $(-3+4i)/5$. The common window reads $1$ and $9/25$, with gap $16/25$. If each reading has absolute error strictly below $8/25$, the two possible midpoint intervals remain disjoint. This experiment gives independent tests of equal global budgets, identical signed endpoints, and distinguishable records when the observer retains a midway cut. Relating the budget to physical proper time requires a further clock law along each path.
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
