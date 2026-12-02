@@ -91,6 +91,10 @@ $$
 $$
 平面上以恒速 $v_-$ 走半径 $\Gamma_-^2v_-^2/a_*$ 的圆弧，在转角至多 $\pi$ 时取等。对[球面圆角](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，令 $b=a_*R\sin\delta$。同时满足加速度上限和最低速率的恒速必须满足 $v_-^2\le v^2\le b/(1+b)$，存在这样的速率当且仅当 $b\ge\Gamma_-^2v_-^2$。仅由加速度给出的速率上限在截角 $\delta$ 趋零时以 $\sqrt{a_*R\delta}$ 为首项。固定正的最低速率时，充分小的截角使圆角无法通过。
 
+设两条路线是同一条分段光滑类时世界线的观测。在第一位观察者的单位四速度连续、第二位以正速率转过直角的位置，源钟能走多快？允许两次观测都是纤维取类空间的光滑洛伦兹下沉，空间与时间坐标可以混合。用 $a_-,a_+$ 表示转向前后第一位观察者每单位源固有时经过的固有时。把归一源切向分成水平与垂直分量可得 $a_\pm\ge1$。在未来单位切向量的双曲面上，两侧源速度到各自归一化水平投影的距离为 $\operatorname{arcosh}a_\pm$。第一位观察者的两个投影重合。向第二侧投影收缩双曲距离，故观测到的快度跃变 $\chi$ 满足 $\chi\le\operatorname{arcosh}a_-+\operatorname{arcosh}a_+$。
+
+至少一侧的钟速倍率达到 $\cosh(\chi/2)$。在同一惯性标架内以光速为单位、以速度 $\beta$ 作直角转折时，$\cosh\chi=(1-\beta^2)^{-1}$。在 $\beta=3/5$ 时，锐界为 $\sqrt{41/32}$。平直源时空中可把两支四速度的差沿第一位观察者看不见的方向安放，恰好达到该界。由单侧连续性，第一位观察者在整段行程中积累的固有时严格多于源；两个观察钟仍可有相同总读数。若第二位在转折处光滑停车，则 $\chi=0$，这项转角约束随之消失。[未配对时空转折处的钟速锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7354016492)
+
 ## 用实际测地线腿测量角向环流 {#ou-induced-geodesic-angular-circulation}
 
 `MODEL / ARGUED` 在正则边界上用度量 $f(u(x))^2(dx^2+g_{S^2})$，其中 $dx=du/f(u)$。取标量时钟增量 $dF+\beta$，$\beta$ 为与 $x$ 无关的角向一形式，拐点没有额外读数。每条腿是诱导度量下的测地线，$x$ 递增且角速度满足 $|dn/dx|\le M$。对任意 $M>1$，一次与两次正交的路线能测出任意小角向三角形上的 $d\beta$ 积分，与恒角速度比较使用的是同一个环流量。[经向截面的角向时钟](appendix-a-meridian-clock-tomography.md#ou-forward-clock-hemisphere-kernel)
