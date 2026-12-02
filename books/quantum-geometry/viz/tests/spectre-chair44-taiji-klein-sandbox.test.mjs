@@ -245,6 +245,7 @@ const dimensions = [2, 3, 4].map((d) => {
 });
 const { chair: cubes, unitBox, doubled, panels } = dimensions[1];
 const inPocket = unitBox.filter((cell) => cell.every((x) => x === 1));
+const hasOffset = ({ offset }) => offset.some((component) => component !== 0);
 const { chair } = await click('[data-lam="4"]');
 const outer = chair.pieces.filter((piece) => piece.kind === 'outer');
 const centre = chair.pieces.filter((piece) => piece.kind === 'centre');
@@ -254,16 +255,30 @@ check('seven outer chairs and the central chair cover the doubled chair once per
   cubes.length === 7 && inPocket.length === 1 && cubes.length + inPocket.length === 8 && panels === 24
   && chair.lambda === 1 && chair.mode === 'homochiral' && chair.seated === unitBox.length
   && outer.length === cubes.length && centre.length === 1 && same(cellKeys(centre[0].cubes), cellKeys(pockets))
-  && chair.pieces.every((piece) => piece.cubes.length === cubes.length && nearVector(piece.offset, [0, 0, 0]))
+  && chair.pieces.every((piece) => piece.cubes.length === cubes.length && !hasOffset(piece))
   && same(cellKeys(chair.pieces.flatMap((piece) => piece.cubes)), cellKeys(doubled))
-  && (await readout('roChair')) === `λ = 1 · 7 + 1 = 8 · 8 × 7 = ${doubled.length} · ${panels}`);
+  && (await readout('roChair')) === `λ = 1 · 7 + 1 = 8 · 8 × 7 = ${doubled.length} · ${panels}`
+  && (await readout('roKey')).includes('8/8 seated'));
 const mirror = await click('[data-mode="mirror"]');
-const displaced = mirror.chair.pieces.filter((piece) => !nearVector(piece.offset, [0, 0, 0]));
+const displaced = mirror.chair.pieces.filter(hasOffset);
 check('the mirror defect leaves one outer chair off its seat at full assembly',
   mirror.chair.mode === 'mirror' && mirror.chair.lambda === 1 && mirror.chair.seated === unitBox.length - 1
   && displaced.length === 1 && displaced[0].kind === 'outer'
   && dot(displaced[0].offset, displaced[0].o.map((x) => 2 * x - 1)) > 0
   && (await readout('roKey')).includes('7/8 seated') && mirror.hud.sub.includes('mirror chair'), mirror.hud.sub);
+
+// The slider's step rounds this position to 4; the debug rail entry preserves it.
+const nearEndRail = 3.99999999;
+for (const mode of ['homochiral', 'mirror']) {
+  await click(`[data-mode="${mode}"]`);
+  const { t, chair: nearEnd } = await lab.evaluate((v) => window.SPECTRE_KLEIN_DEBUG.setRail(v), nearEndRail);
+  check(`the ${mode} chair keeps every carrier offset just before full assembly`,
+    t === nearEndRail && nearEnd.lambda === nearEndRail / 4 && nearEnd.mode === mode
+    && nearEnd.seated === 0 && nearEnd.pieces.length === unitBox.length
+    && nearEnd.pieces.every((piece) => piece.offset.every(Number.isFinite) && hasOffset(piece))
+    && (await readout('roKey')).includes('0/8 seated'),
+    JSON.stringify({ t, seated: nearEnd.seated, offsets: nearEnd.pieces.map((piece) => piece.offset) }));
+}
 
 // At the throat the u tangent is azimuthal. The v tangent has radial and vertical
 // components cos(u/2) and sin(u/2) + 2cos(u/2), so their cross product gives this normal.

@@ -875,7 +875,8 @@
     return [pt(0.28, 0.28), pt(0.92, 0.28), pt(0.28, 0.62)];
   });
   function chairOffset(p, lam) {
-    const e = 1 - smooth(lam);
+    // On [0, 1], smooth(1 - lam) equals 1 - smooth(lam) and preserves the residual near 1.
+    const e = smooth(1 - lam);
     if (p.kind === 'centre') return [0, 0, 1.25 * e];
     const dir = unit(p.o.map((x) => 2 * x - 1)),
       hold = state.chairMode === 'mirror' && isMirror(p) ? 0.42 : 0;
