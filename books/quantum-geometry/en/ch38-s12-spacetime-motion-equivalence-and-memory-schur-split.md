@@ -228,6 +228,27 @@ $$
 
 Fewer than $m$ omissions leave an extreme of each sign. Fewer than $2m$ omissions leave at least one extreme. When fewer than $\lceil n/2\rceil$ entries can be omitted, the jointly good subset has more than $\lfloor n/2\rfloor$ entries. It cannot lie wholly on one strict side of zero, so that remaining extreme gives width at least $a$. For the first two branches, take $m$ entries of each sign at magnitude $a$ and fill the remainder with zeros. In the second branch omit one extreme sign. In the third branch one can either keep just zeros when $q\ge2m$, or populate both signs with $\lfloor n/2\rfloor$ entries and keep a single sign when $q\ge\lceil n/2\rceil$. Thus uniform separation holds exactly when the displayed width exceeds $4\eta$. The continuous strip has these sharp thresholds with $a=a_*(T,\delta)$, realized by model pairs at height $2T$. For a prescribed zeta zero catalogue the criterion uses its own shortest width.
 
+#### Radial calibration when gain drifts with height {#sec-ch38-12-reciprocal-radii-gain-drift}
+
+**Finite radial readout (`MODEL`).** Retain each height tag $t_i$. A good report has the form $y_i=r_i+g(t_i)+e_i$, with $|e_i|\le\eta$ and $|g(t)-g(u)|\le L|t-u|$. For a fixed template, write $z_i=y_i-r_i$ on a proposed good set $S$. A fitting gain exists exactly when
+
+$$
+|z_i-z_j|\le L|t_i-t_j|+2\eta\qquad(i,j\in S).
+$$
+
+Subtracting good observations proves necessity. When $S$ is nonempty, $g(t)=\max_{i\in S}(z_i-\eta-L|t-t_i|)$ proves sufficiency. It is $L$-Lipschitz and the pairwise inequalities put $g(t_j)$ in $[z_j-\eta,z_j+\eta]$. An empty $S$ imposes no constraint.
+
+For two templates $r,s$ with the same tags, put $d_i=r_i-s_i$, $q=e+2k$ and $h=\max(0,n-q)$. Allow up to $e$ erasures and $k$ additional substitutions per hypothesis. Define
+
+$$
+D_L(S)=\max\left(\{0\}\cup
+\bigl\{|d_i-d_j|-2L|t_i-t_j|:i,j\in S\bigr\}\right).
+$$
+
+The two hypotheses share an admissible report exactly when $\min_{|S|=h}D_L(S)\le4\eta$. A common report has at least $h$ jointly good labels. Their $d_i$ fit the difference of the gains within $2\eta$, and the gain difference is $2L$-Lipschitz. Conversely, construct this difference by the preceding formula and assign its positive and negative halves to the two gains. At each jointly good label, the midpoint of the adjusted template values is admissible for both. Erase up to $e$ other labels and partition the remainder into two sets of size at most $k$. On each set use the adjusted value for the hypothesis that marks it good. If the erasure pattern is given, use the retained labels and set $e=0$ on that list.
+
+In a complete reciprocal catalogue, the two members of a reflected pair have the same height. Against the zero template, the largest-amplitude pair forces $D_L=2a$ on the full list, where $a=\max_i|r_i|$. The overlap threshold is therefore $a\le2\eta$ at every $L$. To see the effect of one erasure, place a pair $\pm a$ at height $2T$ and the remaining entries at zero radius in log units at height $T$. If at least one of these zero entries is present, erasing one member of the pair gives the exact minimum $\max(0,a-2LT)$. Erasing a zero leaves both extremes and gives $2a$. In the continuous Cayley comparison with $a=a_*(T,\delta)$, a gain drift $L\ge a_*(T,\delta)/(2T)$ suffices for ambiguity at zero noise after one erasure. At fixed $\delta$ this drift is of order $T^{-3}$.
+
 ### Exact height recovery on a band and on its zero catalogue {#sec-ch38-12-memory-rh-zero-catalogue}
 
 **Conditional finite projection model (`MODEL`).** Under classical RH, use either of the scalar readings $f=d$ or $f=s$ above. If the true height belongs to a nonempty compact set $X\subseteq[T,2T]$ and the reading has absolute error at most $\varepsilon$, the deterministic minimax height error is
