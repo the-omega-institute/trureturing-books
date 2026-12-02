@@ -423,149 +423,18 @@ $$
 
 ### 开弧、滑动时间窗与标记切点 {#jump-clock-open-arcs-and-windows}
 
-<a id="jump-clock-open-arc-random-cut"></a>
+- <a id="jump-clock-open-arc-random-cut"></a> [从过去极点到未来极点只走一遍，怎样检验中途的累计钟差？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-open-arc-random-cut)
+- <a id="jump-clock-moving-window-blindness"></a> [移动记忆窗的起点，能把固定切口漏掉的钟差全部找出来吗？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-moving-window-blindness)
+- <a id="ou-rational-clock-window-powers"></a> [不标记窗口的起点，用几个有理宽度能读出周期钟的各项频率功率？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-ou-rational-clock-window-powers)
+- <a id="ou-clock-bispectrum-reconstruction"></a> [起点没有时间标签，怎样从三次读数恢复周期内的钟速？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-ou-clock-bispectrum-reconstruction)
+- <a id="jump-clock-random-width-excursion"></a> [能否随机选择窗宽，让重复路径的累计钟差都有机会进入读数？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-random-width-excursion)
+- <a id="jump-clock-full-spectrum-peak-exposure"></a> [随机检查中途钟差时，保留多少零点会改变所需的试验次数吗？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-full-spectrum-peak-exposure)
+- <a id="jump-clock-cut-ordinate-maximal-drift"></a> [两只钟终点同步，途中曾相差 $A$，随机检查一次至少有多大概率看见？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-cut-ordinate-maximal-drift)
 
-**从过去极点到未来极点只走一遍，怎样检验中途的累计钟差？** `MODEL` 对一条路径，令 $v(u)\in[0,1]$ 为归一化主时 $0\le u\le1$ 处的钟率，$Q(a)=\int_0^a v(u)\,du$、$S=Q(1)$。以全程平均速率运行的钟与该路径到达时都读到 $S$。中途之差为 $F(a)=Q(a)-aS$。在每条路上独立抽取一个切点，密度为 $6a(1-a)$。以概率 $a$ 读前段平均钟率 $Q(a)/a$，否则读后段平均钟率 $[S-Q(a)]/(1-a)$。记选到的钟率为 $R$。这道选择由实验者随机执行，段平均可用端点累积读数相减获得。
-
-`ARGUED` 给定路径与切点，$R$ 的均值为 $S$，两种可能的偏差分别为 $F(a)/a$ 和 $-F(a)/(1-a)$。它们的条件方差为 $F(a)^2/[a(1-a)]$。用切点密度积分可得可复核的恒等式
-$$
-\mathbb E(R-S)^2=6\,\mathbb E\int_0^1 |Q(a)-aS|^2\,da .
-$$
-把选出的速率保持到探测结束，或用同样的探测延迟测全程均速。各记录独立按宽度一的完整零点谱抽取带符号纵标。取 $t=1/10$，未归一化的两个总体读数之差 $D=\mathbb E[Y(tR)-Y(tS)]$ 满足 $D\ge3mt^2\,\mathbb E\int_0^1|F(a)|^2da$，其中 $m=2.942$ 为 $Y''$ 的下界。因此 $D=0$ 当且仅当几乎每条路径上的钟以该路径自己的常速运行（允许零测集）。证明使用 $F$ 连续、绝对连续且 $F'=v-S$ 几乎处处成立。[全谱曲率与计时实验](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
-
-例如一半主时取弧参数 $\nu=1/3$，另一半取 $\nu=1/2$，速率依次为 $4/5,3/5$。此时 $S=7/10$，$F(a)=\min(a,1-a)/10$，所以 $\int F^2=1/1200$，随机读段的均方偏差为 $1/200$。在该模型中，途经赤道的累计钟读数与全程均速钟相差 $1/20$，终点读数仍然相同。
-
-<a id="jump-clock-moving-window-blindness"></a>
-
-**移动记忆窗的起点，能把固定切口漏掉的钟差全部找出来吗？** `MODEL` 设同一路径按主时周期一原样重复，钟率 $v(u)\in[0,1]$。这项重复制备需要单独规定。整圈平均为 $S=\int_0^1v$。从与路径独立的均匀随机起点 $U$ 读取宽 $h\in(0,1)$ 的窗平均 $R_h=h^{-1}\int_U^{U+h}v(u)\,du$，越过末端时接下一个周期。参考臂全程保持这次读到的钟率，在途臂积累一整圈。两种制备均从宽度一的中心全谱独立抽取带符号纵标，每次抽取后保持到该记录结束。用未归一化均值比较 $D_h=\mathbb E[Y(tR_h)-Y(tS)]$，取 $t=1/10$。[单延迟读数](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
-
-`ARGUED` 在每条路径上，对起点取平均有 $\mathbb E_U R_h=S$。记 $\widehat v_k=\int_0^1 v(u)e^{-2\pi iku}\,du$、$\operatorname{sinc}(z)=\sin(z)/z$。对窗内的傅里叶模态积分，再用帕塞瓦尔公式和谱曲率下界 $m=2.942$，得到
-$$
-D_h\ge\frac{mt^2}{2}\,\mathbb E\sum_{k\ne0}|\widehat v_k|^2\operatorname{sinc}^2(\pi kh).
-$$
-精确的 $D_h=0$ 当且仅当几乎每条路径的非零频率系数都落在 $kh\in\mathbb Z$ 的位置，因为此时窗平均恒为 $S$。最简有理窗宽 $h=p/q$ 对所有 $q$ 的倍频都失明；有限个有理窗宽一起使用，分母的最小公倍数仍给出一个盲频。任一无理窗宽的精确读数则能判定路径是否恒速。
-
-例如 $v(u)=[1+\cos(12\pi u)]/2$ 同时避开宽 $1/2$ 和 $1/3$ 的所有平移窗。即使无理窗宽也需要精度说明：取 $v_k(u)=[1+\cos(2\pi ku)]/2$，钟率方差恒为 $1/8$，但任一固定正窗宽的平均值随 $k\to\infty$ 一致趋于 $1/2$，所以 $D_h\to0$。移动起点可以排除哪些变化，由窗宽和测量误差共同决定。
-
-<a id="ou-rational-clock-window-powers"></a>
-
-**不标记窗口的起点，用几个有理宽度能读出周期钟的各项频率功率？** `MODEL` 在每条制备的路径上周期重复同一个实钟速 $v(u)$，周期取一。记该路径的整周期平均为 $S$。对固定宽度 $h$，每次在该周期上独立均匀取起点 $U$，读出 $R_h=h^{-1}\int_U^{U+h}v(u)\,du$，采用周期延拓。假定可以估计同一路径上的中心二阶矩，再按相同的路径制备取平均，记为 $V(h)=\mathbb E(R_h-S)^2$。设每条路径的非零傅里叶频率满足 $1\le |k|\le N$，写 $P_k=2\mathbb E|\widehat v(k)|^2$，$k=1,\ldots,N$。
-
-`ARGUED` 只需 $N$ 个宽度。令 $q=2N+1$，取 $h_m=m/q$、$1\le m\le N$。置 $D_m=h_m^2V(h_m)$，并以 $D_0=0$、$D_{q-m}=D_m$ 补全。对随机起点积分使异频交叉项消失，积分窗在第 $k$ 项上的振幅因子为 $|\sin(\pi k h)/(\pi k h)|$。因此
-$$
-D_m=\sum_{k=1}^N\frac{P_k}{2\pi^2k^2}\big(1-\cos(2\pi km/q)\big),\qquad
-P_k=-\frac{8\pi^2k^2}{q}\sum_{m=1}^N D_m\cos(2\pi km/q).
-$$
-第二式由 $q$ 点傅里叶正交性给出。少于 $N$ 个预先选定宽度时，二阶矩关于 $N$ 项功率的线性映射有非零核。可沿其方向略微扰动小的严格正功率，得到两个不同的功率表与完全相同的读数。两者都可用均值为 $1/2$ 的小振幅余弦叠加实现，钟速保持在 $[0,1]$ 内。这就给出仅使用这些二阶矩时的最少宽度数。
-
-若每个 $V(h_m)$ 的绝对估计误差至多为 $\epsilon$，代入反演式并求和 $\sum_{m=1}^N m^2=N(N+1)q/6$ 得
-$$
-|\widehat P_k-P_k|\le\frac{4\pi^2 k^2 N(N+1)}{3q^2}\,\epsilon.
-$$
-这是二阶矩估计误差的传播界。若已知正频率只落在有限集 $K$ 内，可选一个奇数 $q$，使各 $k\in K$ 模 $q$ 非零，且任意两项既不同余也不互为相反数。此时正交性仍可分开各功率，半网格测量矩阵的列满秩。选取 $|K|$ 个线性无关的行便足够，可由相应子矩阵的最小奇异值核验误差放大量。若两个频率落入同一非零余数对 $\{r,-r\}$，每个有理宽度 $m/q$ 对它们只能读出 $P_k/k^2$ 的和。即便功率全被恢复，均匀起点的这些二阶读数也保留不了各谐波的相位。
-
-<a id="ou-clock-bispectrum-reconstruction"></a>
-
-**起点没有时间标签，怎样从三次读数恢复周期内的钟速？** `MODEL` 重复同一条确定的实钟速曲线 $v(u)$，周期为一，平均速率 $S$ 已知。设 $v-S$ 的正频率为 $1,\ldots,N$，每项系数 $c_k$ 都非零，其模由[有理窗宽的功率读数](#ou-rational-clock-window-powers)给出。采用有限窗 $h=1/(2N)$，记 $w(u)=h^{-1}\int_u^{u+h}v(x)\,dx-S$。窗的傅里叶系数为 $b_k=c_ke^{\pi ikh}\operatorname{sinc}(\pi kh)$，其中 $\operatorname{sinc}x=\sin(x)/x$。在所用频带内，振幅因子至少为 $2/\pi$。一次联合记录须在同一个起点 $U$ 上读取有向时差 $0,s,t$ 处的三扇窗。起点均匀分布，绝对时间标签可以省去。
-
-`ARGUED` 取 $q=3N+1$，在 $s=m/q,\ t=n/q$ 上读取 $C(s,t)=\mathbb E_U[w(U)w(U+s)w(U+t)]$，其中 $0\le m,n<q$。连起点平均也能用有理格准确实现。让 $U$ 均匀遍历相对某个未知原点的 $q$ 个格点。对起点的乘积最高有 $3N$ 次谐波，因此格点平均恰等于整周期积分。设 $B_{kl}$ 是 $C$ 在时差格上的归一化二维离散傅里叶系数，使用负号指数。展开三项并取平均，得 $B_{kl}=b_kb_l\overline{b_{k+l}}$（$k,l>0$，$k+l\le N$）。这是保留下来的三时刻相位信息。
-
-平移原点使 $b_1$ 为正实数。令 $\theta_k=\arg b_k$，只用 $B_{1,k}$ 就能递推 $\theta_{k+1}=\theta_k-\arg B_{1,k}\pmod{2\pi}$。再用已知的模和窗因子恢复 $c_k$，从而将 $v$ 确定到一个整体平移。若每个格点的三阶矩估计有绝对误差至多 $\delta$，归一化变换使每个 $B_{1,k}$ 的误差也至多为 $\delta$。当 $N\ge2$ 且 $\rho=\min_{1\le k<N}|b_1b_kb_{k+1}|>\delta$ 时，半径 $\delta$ 的误差圆盘在原点所张的半角至多为 $\arcsin(\delta/\rho)$。固定同一原点后，第 $j$ 项相位的圆周距离误差至多为 $(j-1)\arcsin(\delta/\rho)$ 弧度。这里误差以估计的三阶矩为单位。[Bendory 等，双谱反演与频率递推](https://doi.org/10.1109/TSP.2017.2775591)
-
-若中间的系数为零，还可能缺少所有能联结两侧相位的三项。取 $v_\phi(u)=1/2+a\cos(2\pi u)+a\cos(6\pi u+\phi)$，其中 $0<a\le1/4$。中心化后的频率均为奇数，三项带符号频率之和永不为零，因此全部中心三阶相关均为零，功率也与 $\phi$ 无关。基频的相位已固定，改变 $\phi$ 模 $2\pi$ 就得到不同的平移等价类。不同曲线混合制备只给出各自双谱的平均，逐条重建需要对同一条曲线重复采样。
-
-<a id="jump-clock-random-width-excursion"></a>
-
-**能否随机选择窗宽，让重复路径的累计钟差都有机会进入读数？** `MODEL` 给定一条按主时周期一重复的路径，钟率为 $v\in[0,1]$，平均为 $S$。定义 $F(u)=\int_0^u(v-S)$ 并作周期延拓。取独立于路径的均匀起点 $U$，再独立地以密度 $3h^2$ 抽取窗宽 $H\in(0,1)$。读该窗平均钟率 $R$。对每条路径有 $\mathbb E(R\mid v)=S$，且
-$$
-\mathbb E[(R-S)^2\mid v]
-=3\int_0^1\!\int_0^1 |F(u+h)-F(u)|^2\,du\,dh
-=6V,\qquad V=\int_0^1(F-\bar F)^2\,du,\quad\bar F=\int_0^1F\,du .
-$$
-第一式中，抽窗密度抵消了取平均时的分母 $h^2$。第二式对一个完整周期积分。整圈和持窗实验采用相同的路径总体与探测时长，各记录独立按宽度一的完整中心谱抽取带符号纵标并保持。在 $t=1/10$ 比较未归一化均值，所得 $D=\mathbb E[Y(tR)-Y(tS)]\ge3mt^2\,\mathbb E V$，其中 $m=2.942$。$D=0$ 当且仅当几乎每条路径恒速至零测集。[单延迟强凸性界](ch03-s04-s09-two-leg-clock-sharing.md#jump-native-single-delay-clock-sharing)
-
-`ARGUED` 记 $B=\max F-\min F$。当 $0<S<1$ 时，$F'$ 介于 $-S$ 与 $1-S$。从最低点到最高点，轨迹在任一高度区间通过的时间至少是该区间宽度除以 $1-S$，返回时至少再加该宽度除以 $S$。即使中途折返，这一下界也成立：在上行段将非负连续权重 $w(F)$ 乘以 $F'\le1-S$ 再积分，下行段对 $-F'\le S$ 同理。令 $w(y)=(y-\bar F)^2$，可得
-$$
-V\ge\frac{1}{S(1-S)}\int_{\min F}^{\max F}(y-\bar F)^2\,dy
-\ge\frac{B^3}{12S(1-S)} .
-$$
-取 $w=1$ 得可行范围 $B\le S(1-S)$。在此范围内，以最大斜率穿过整个高度区间并以最大下降速率返回，把剩余时间停在区间中点，即能取到方差下界。$S=0$ 或 $1$ 时路径恒速。合并两式给 $\mathbb E B^3\le D/(mt^2)$。这里的 $B$ 是沿途两时刻的最大相对钟差，观察者可以任意选择计时零点。
-
-<a id="jump-clock-full-spectrum-peak-exposure"></a>
-
-**随机检查中途钟差时，保留多少零点会改变所需的试验次数吗？** `MODEL` 设 $0<S<1$ 为一条可重复路径的全程平均钟率，$F(u)=\int_0^u(v-S)$，$0\le v\le1$，已知峰值 $\max |F|\ge A>0$。每次均匀独立地选取切点。两臂用同一带符号纵标比较累计钟与均速钟，假设相干、单位可见度且相位零点已校准。以 $\gamma$ 的概率 $[(1+\gamma^2)Y(0)]^{-1}$ 从完整的带符号目录抽样，按重数计。固定暴露 $t=1/10$，两臂的相对相位为 $t\gamma F(u)$。对这个制备取均值后，暗端口概率为 $[Y(0)-Y(tF(u))]/[2Y(0)]$。
-
-`ARGUED` 记 $c=S(1-S)$。走到峰值再回到零，单位高度的上行和下行合计至少耗时 $1/c$。以端口概率这一非负偶函数加权积分，可得在 $0<A\le c$ 时的最小单次计数概率
-$$
-p_\infty(A)=\frac{1}{2Y(0)c}\int_0^A [Y(0)-Y(tx)]\,dx
-=\frac{t}{8Y(0)c} A^2\log(1/A)+O_{t,S}(A^2).
-$$
-钟率先取 $1$ 再取 $0$，以最快速度走到 $A$ 后返回，然后停在 $F=0$，即取到下界。渐近式用 $Y(s)=H(s)+\frac12\sinh(s)\log s$，其中 $H$ 在零点解析。[完整零点谱在零延迟的展开](#jump-clock-law-local-logarithm)
-
-对固定的有限目录，按所保留的质量重新归一化，记该分布的二阶矩为 $M_2=\mathbb E\gamma^2>0$。同一切割与路径优化给 $p_{\rm fin}(A)=t^2 M_2 A^3/(12c)+O(A^5)$。若要求在最差允许路径上至少看到一次计数、漏检概率至多 $\alpha\in(0,1)$，所需独立记录数为 $\lceil\log\alpha/\log(1-p)\rceil$。固定 $S,t,\alpha$ 后，完整谱的次数为 $\Theta(A^{-2}/\log(1/A))$，固定有限谱为 $\Theta(A^{-3})$。这两项只计算理想探测记录数。制备任意高纵标的仪器代价需要另行指定。
-
-<a id="jump-clock-cut-ordinate-maximal-drift"></a>
-
-**两只钟终点同步，途中曾相差 $A$，随机检查一次至少有多大概率看见？** `MODEL` 固定一条钟率 $v\in[0,1]$ 的路径，整程均速 $0<S=\int_0^1v<1$。在独立均匀切点 $u$，把累计钟与同一条路径的均速参考比较，记 $F(u)=\int_0^u(v-S)$、$A=\max|F|$。两臂使用同一带符号纵标，理想平衡干涉仪去除共同相位后，暗端口的条件概率为 $\sin^2(\theta F(u)/2)$，其中 $\theta$ 是所选纵标绝对值乘以已知增益和暴露时长。比较需要两臂相干、参考的 $S$ 已知、可见度为一。若需在终点读出，则须在切点后保持相对相位。[整条路径的累计读数](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
-
-`ARGUED` 令 $c=S(1-S)$，则 $A\le c$。例如 $F$ 达到正峰 $A$ 时，由 $F'\le1-S$ 和 $-F'\le S$，从零到峰、从峰回零分别至少用时 $A/(1-S)$ 和 $A/S$。负峰交换这两段。把任意非负连续权重 $w(F)$ 乘以这两条斜率上界并积分，即使中途折返，其在正峰两侧的总积分也至少为 $\int_0^A w(z)\,dz/c$（负峰对偶地取 $w(-z)$）。取偶函数 $w(z)=\sin^2(\theta z/2)$，得到精确的最小暗端口概率
-$$
-p_{\min}(\theta,A,S)=\frac{A-\sin(\theta A)/\theta}{2S(1-S)} .
-$$
-它对任何正 $\theta$ 都成立。钟率先取 $1$ 历时 $A/(1-S)$，再取 $0$ 历时 $A/S$，剩下时间取 $S$，即可达到该值。这里的钟率是模型参数。若把零钟率实现为相对论的类时钟，需要取趋光速的极限。
-
-取 $\theta=4\pi$，由于 $|F|\le1/4$，端口概率随 $|F|$ 从零单调升至一；正峰与负峰给出相同读数。对可重复的同一条路径，若最大钟差至少为 $A$，每次重抽切点且独立探测，$N$ 次均无计数的概率至多为 $[1-p_{\min}(\theta,A,S)]^N$。端点相同的两只钟因此可以用中途读数作定量比较。
-
-<a id="jump-clock-minimum-phase-exposure"></a>
-
-**允许观察者每次调整相位增益，怎样以最低总代价探出一次中途钟差？** `MODEL` 对同一可重复路径，固定整程均速 $0<S<1$，记 $c=S(1-S)$，已知最大累计钟差至少为 $0<A\le c$。一次记录先选相位增益 $\theta>0$，再独立抽均匀切点 $u$。暗端口概率为 $\sin^2(\theta F(u)/2)$，其中 $F(u)=\int_0^u(v-S)$。把该记录的资源消耗约定为 $\theta$，累计到首次暗端口计数。这一资源标尺适用于可调暴露或参考增益的理想装置。
-
-`ARGUED` 峰高恰为 $A$ 的三角形累计钟差以最大允许速度到峰、返回，然后保持为零。对每个 $\theta$，同一条路径都给出最小计数概率 $p_{\min}=A[1-\sin(\theta A)/(\theta A)]/(2c)$。令 $z=\theta A$，则
-$$
-\frac{p_{\min}}{\theta}=\frac{A^2}{2c}\frac{z-\sin z}{z^2}\le\frac{A^2}{2\pi c}.
-$$
-最后一个分式在 $z=\pi$ 取得唯一全局最大值。它的导数分子为 $2\sin z-z(1+\cos z)$，在 $(0,\pi)$ 为正，因为 $\tan(z/2)>z/2$；在 $(\pi,2\pi)$ 为负。对 $z\ge2\pi$ 用 $(z+1)/z^2<1/\pi$。因此固定 $\theta=\pi/A$，平均至多作 $2c/A$ 次独立试验就有首次计数，最差路径上的期望总代价为 $2\pi c/A^2$。
-
-允许依据既有记录改变下一次的增益也不能降低这个最差值。仍取同一三角形路径，在试验 $j$ 开始前给定全部历史，其成功概率 $p_j\le\theta_j A^2/(2\pi c)$。对首次成功时刻 $T$ 几乎必然有限的策略，$\mathbb E\sum_{j=1}^T p_j=1$，因为这些条件概率的期望和就是首次成功概率之和。故 $\mathbb E\sum_{j=1}^T\theta_j\ge2\pi c/A^2$。例如 $S=1/2,A=1/20$ 时，最佳增益为 $20\pi$，最差单次成功率为 $1/10$，期望总代价为 $200\pi$。这些数值计入切点抽取之前设定的增益，每次探测的其他固定耗费仍由仪器规定。
-
-<a id="jump-clock-fraction-of-full-peak-signal"></a>
-
-**峰值钟差为 $A$ 时，要把零点目录扩到多高才能保留一定比例的探测信号？** `MODEL` 固定暴露 $t=1/10$，令 $w=tA$、$c=S(1-S)>0$。在均匀切点的相干暗端口实验中，仅抽取 $0<|\gamma|\le H$ 的纵标，按保留总权重 $Z_H=2\sum_{0<\gamma\le H}(1+\gamma^2)^{-1}$ 归一化，计入重数。两臂共用这一抽取。对峰值至少为 $A$ 的路径，最弱信号由最快到峰再返回的钟给出。将每个频率的端口概率沿三角形钟差积分，得到
-$$
-p_H(A)=\frac{A}{2cZ_H}\sum_{0<\gamma\le H}\frac{2[1-\operatorname{sinc}(w\gamma)]}{1+\gamma^2},
-\qquad \operatorname{sinc}(x)=\sin(x)/x.
-$$
-
-`ARGUED` 当 $A\downarrow0$，取 $H=L/w$，固定 $L>0$，记完整目录的最弱信号为 $p_\infty(A)$。保留的比例趋于
-$$
-\frac{p_H(A)}{p_\infty(A)}\longrightarrow
-\Phi(L)=\frac4\pi\int_0^L\frac{1-\operatorname{sinc}u}{u^2}\,du .
-$$
-具体地，正纵标计数 $N(T)=T[\log(T/(2\pi))-1]/(2\pi)+O(\log T)$ 表明 $w\,dN(u/w)/\log(1/w)$ 在固定正区间内弱收敛到 $du/(2\pi)$。靠近零时，被积因子 $[1-\operatorname{sinc}u]/(u^2+w^2)$ 一致有界，缩放后的计数在 $[0,\delta]$ 的质量为 $O(\delta)$（先令 $w\downarrow0$）。且 $Z_H\to Y(0)$。这就给出有限上限的积分。完整谱的系数也可从 $\operatorname{sinc}u=\int_0^1\cos(ru)\,dr$ 和 $\int_0^\infty(1-\cos v)v^{-2}dv=\pi/2$ 核对，完整积分为 $\pi/4$。当 $L$ 逐渐增大，$\Phi(L)$ 从零严格增至一，在零附近为 $2L/(3\pi)+O(L^3)$。例如 $0.5523<\Phi(3)<0.5525$，$0.9025<\Phi(13)<0.9027$。这两个数是极限比例。复算时把 $1-\operatorname{sinc}u$ 的幂级数除以 $u^2$ 后积分，将 $(-1)^{j+1}L^{2j-1}/[(2j-1)(2j+1)!]$ 从 $j=1$ 累加到 $50$，用首个省略项控制余项，再乘 $4/\pi$。[冻结临界线输入与零点谱](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
-
-若采用每条记录收费 $t|\gamma|$ 的增益标尺，对零点计数作分部求和得 $\mathbb E_H[t|\gamma|]\sim t(\log H)^2/[2\pi Y(0)]$。每次重新独立抽取纵标和切点，下一次付费的条件只是以往尚无计数，因此直到首次计数的最差期望总代价为 $\mathbb E_H[t|\gamma|]/p_H(A)$，等价于 $[4c/(\pi\Phi(L))]A^{-2}\log(1/A)$。不截断的宽度一分布在此标尺下连单次期望代价都发散。这里的收益和成本对应同一个明确的谱抽样规则。
-
-<a id="jump-clock-optimal-fixed-cuts"></a>
-
-**若初、终极点已标定，还需标记几个切点，才能保证途中峰值钟差 $A$ 不会被全部漏掉？** `MODEL` 在同一可重复的开弧上固定平均钟率 $0<S<1$，记 $c=S(1-S)$、$F(u)=\int_0^u(v-S)$，其中 $0\le v\le1$。两个端点的 $F$ 都为零。允许在 $n$ 个内部标记处读取累计钟差。先考察精确读数，再计算相位端口有限次取样的误差。
-
-`ARGUED` 若所有标记与端点都满足 $|F|\le\delta$，相邻两标记相距 $b$，距左端 $x$ 处的上偏差至多为 $\delta+\min((1-S)x,S(b-x))$。负偏差交换 $S$ 与 $1-S$。故该格内 $|F|\le\delta+cb$。特别地，若每个标记均读到零，最长一格宽为 $b_{\max}$，仍可能有峰值 $cb_{\max}$：只在该格先以钟率 $1$ 运行 $Sb_{\max}$，再以钟率 $0$ 运行 $(1-S)b_{\max}$，其余处取 $S$。这个构造也说明，模型中的零钟率若对应类时世界线，要取趋光速极限。
-
-把 $n$ 个标记等距放置可使 $b_{\max}$ 最小，为 $1/(n+1)$。因此在所有峰值至少为 $A$ 的路径上，保证某个内部标记精确读到非零所需的最少标记数为 $\lfloor c/A\rfloor$，其中 $0<A\le c$。当 $c/A$ 为整数，少一个标记恰好可以藏下高度 $A$。即使观察者依照先前的精确读数确定下一标记，也可以在其全零读数产生的最终分割中构造同一反例。[记忆窗内的累计钟差](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
-
-例如 $S=1/2,A=1/20$，四个等距内部标记仍会漏检。五个等距内部标记则有一处 $|F|\ge1/120$。用独立的相干探测重复每个标记 $N$ 次，取相位增益 $\theta=4\pi$，条件暗端口概率为 $\sin^2(2\pi F)$。因为 $|F|\le1/4$，所有标记均无计数的概率至多为 $[1-\sin^2(\pi/60)]^N$。这个界以已知平均钟率与校准过的相位参考为前提。
-
-<a id="jump-clock-unlabelled-cut-time-origin"></a>
-
-**两条路径在每个增益下都给出同一切片直方图，能否断定它们在同一时刻有相同的钟读数？** `MODEL` 只用弧参数 $\nu=1/3,1/2$ 对应的钟率 $4/5,3/5$。把整程分成两个时间块，每块前半用快钟，后半用慢钟。路径一依次使用长度 $1/3,2/3$ 的块，路径二依次使用 $2/3,1/3$ 的块。两条路径的全程均速均为 $S=7/10$。钟差 $F(u)=\int_0^u(v-S)$ 在每块内以斜率 $\pm1/10$ 走出三角形，在块端点回到零。
-
-`ARGUED` 长度为 $b$ 的块的峰值是 $b/20$。在块内均匀取时刻，上升段和下降段的钟差都均匀分布在 $[0,b/20]$。所以只保留均匀切点的钟差、丢弃时刻标签，两条路径的读数都服从
-$$
-\tfrac13\,{\rm Unif}[0,1/60]+\tfrac23\,{\rm Unif}[0,1/30].
-$$
-这包括任意增益与独立零点谱制备下只依赖当前钟差的读数。如果两块在同一路径上周期重复，还可从一个匿名均匀起点按任意一组固定时差作多次读数。第二条周期路径是第一条平移 $1/3$ 所得，因此全部有序读数的联合分布也相同。这个多时刻结论用到了重复制备。
-
-保留起点极点的标记就可以实际区分。在 $u=1/3$，第一条路径有 $F=0$，第二条有 $F=1/30$。以同一已选纵标驱动均速参考和在途钟，取相位增益 $\theta=30\pi$，理想平衡合束器的暗端口概率 $\sin^2(\theta F/2)$ 分别为 $0,1$。极点标记规定了观察者将哪两个事件放在一起比较。[开弧的累计钟差读数](ch03-s04-s09-two-leg-clock-sharing.md#jump-clock-integrated-memory-partitions)
+- <a id="jump-clock-minimum-phase-exposure"></a> [允许观察者每次调整相位增益，怎样以最低总代价探出一次中途钟差？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-minimum-phase-exposure)
+- <a id="jump-clock-fraction-of-full-peak-signal"></a> [峰值钟差为 $A$ 时，要把零点目录扩到多高才能保留一定比例的探测信号？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-fraction-of-full-peak-signal)
+- <a id="jump-clock-optimal-fixed-cuts"></a> [若初、终极点已标定，还需标记几个切点，才能保证途中峰值钟差 $A$ 不会被全部漏掉？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-optimal-fixed-cuts)
+- <a id="jump-clock-unlabelled-cut-time-origin"></a> [两条路径在每个增益下都给出同一切片直方图，能否断定它们在同一时刻有相同的钟读数？](ch03-s04-s09-prime-power-local-recovery.md#prime-exposure-unlabelled-cut-time-origin)
 
 <a id="jump-clock-four-pulse-paired-cuts"></a>
 
