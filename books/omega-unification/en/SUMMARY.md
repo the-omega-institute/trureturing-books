@@ -101,6 +101,7 @@
   - [Haar moment denominators for equal-weight native gates](appendix-a-native-haar-moment-denominators.md)
   - [G.7 Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
+    - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)

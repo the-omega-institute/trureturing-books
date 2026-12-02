@@ -295,6 +295,8 @@ Chen 拼接与有界变差路径的签名背景见 Hambly–Lyons，*Uniqueness 
 
 在后面的[精确旗标 TFT 恒等式 (FP3)](#ou-body-holonomy-finite-phase-parity)中，在原相干自旋接口下保持同一个算术基础律、校准、槽目标与注册基，等长字的共同 $G=G_0^m$ 给出相同的整个 $\Theta_G$，包括任意辅助系统上的作用。其 $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ 通过 $G$ 依赖路径。故即使[全局七个线性均值](#ou-body-holonomy-seven-linear-global)恢复完整带增益矩阵，也不能区分本节的两条历史；(PO7) 增加的是沿途记录。冻结经典临界线定理 [@thm-ou-ch03-imported-rh] 为算术律提供 $\operatorname{Re}\rho=1/2$。式 (PO1)–(PO8) 使用实际度量、腰球对称性和指定日程。 [共同 RH 算术问题](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
+[三标记读数](#ou-body-holonomy-path-fed-parity)把这里的局部形式直接用于设置三个槽，将 (PO6) 转成仅公开总旗标的精确有限实验。
+
 ## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
 
 沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，在前向复合 $XY^{-1}(S_jZ)$ 中取 $y_0=v,z_0=w$，即左系数 $x=\lambda w$、$y=\lambda v$、$z=\lambda w$，中槽标签求逆前的右相位仍全为 $\pi/2$。这些相位对两备择相同。设
@@ -327,6 +329,30 @@ n_{\min}(T,\eta,\delta)\sim
 $$
 
 固定几何输入轴 $n$ 和输出分析轴 $v$ 已能达到同阶预算，无需校准 $u$。上述最优常数由输入轴 $u$ 及精确到 $o(\Delta_T)$ 的两均值中点达到。这里 $\Delta_T$ 是前向构造的间隙，不与第三槽共轭构造的范数间隙作数值等同。所有结论均采用上述理想登记输运与完整前向日程。预算计数独立重抽的复合普通调用，每个复合构造含一次前向自旋访问；它不计算完整物理耗时，也不比较直接路线或原始自旋观测的资源成本。
+
+### 实际等时闭路的主转角 {#ou-body-holonomy-principal-angle}
+
+`ARGUED` 将[实际一次与两次正交等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)沿共同的短直达测地线闭合。 实际截面曲率给出两路的输运差。腰部的经向平面曲率为 $K_m=\sqrt2/r_0$，纬向平面曲率为 $K_a=1/r_0^2$。经 Hodge 星，作用于有向面积的曲率算子化为作用于转轴向量的正自伴算子 $L$。令分析轴沿 $L^{-1}d$ 并归一化，其中 $d=(M,-X,Y)$ 是线性化端点方向。短测地多边形沿直达测地线返回后，其输运反对称部分的首项是 $\epsilon^2L$ 作用于极限多边形的有向面积向量。它由正规坐标中线性联络的积分及腰部曲率得出。故分析器首项把面积向量与 $d$ 收缩。一次接合三角形的收缩为零。两次折线的收缩幅度为 $XMY/2$，来自独立腿方向的混合积。一次接合的信号为 $o(\epsilon^2)$，两次接合的信号幅度为 $\epsilon^2XMY/(2\|L^{-1}d\|)+o(\epsilon^2)$。
+
+令去程为 $P_j$、共用回程为 $R$。起、终点分别换标架 $H_A,H_D$ 时，去程变成 $H_DP_jH_A^{-1}$，回程变成 $H_ARH_D^{-1}$。因此复合 $RP_j$ 只被起点标架共轭，主转角和迹都保留。若只测开路去程而让两端标架独立且不受约束，任一去程旋转都能通过末端换架表示为给定旋转。
+
+如果两套仪器可以分别旋转观测标架，还能从实际路线读出差异吗？仍将两路沿同一条短直达线闭合。记各自的主转角为 $\theta_1,\theta_2$。若允许独立转动标架，两次输运之间最小的相对转角恰为 $|\theta_1-\theta_2|$。三角不等式给出下界，把两根有向轴对齐即可取等。这个读数只需在同一条物理回程上闭合两次实验。
+
+令 $S=X^2+Y^2$，上述一次接合的末腿在极限中为纬向 $q$，满足 $|q|=x$ 和 $d\cdot q=x^2$。其三角形的有向面积向量为 $d\times q/2$。两次接合的三条极限腿依次为 $(0,-X,0),(M,0,0),(0,0,Y)$，对按顺序选出的三对腿取叉积并求和，除以二，即得第二个面积向量。令 $\theta_j=c_j\epsilon^2+o(\epsilon^2)$。用上述曲率算子分别作用于两个面积向量并取范数，得到
+
+$$
+4c_1^2=K_a^2x^2(S-x^2)+K_m^2M^2x^2,\qquad 4c_2^2=K_a^2X^2Y^2+K_m^2M^2S.
+$$
+
+在所取的等长区间内，唯一的极限末腿长为 $x\simeq0.212702$。沿用 $X=1$、$M=Y=1/10$，可得 $c_1\simeq2.436433$ 和 $c_2\simeq1.215137$。即使两台仪器各自选择最佳观察方向，两路仍有 $1.221296\ldots\,\epsilon^2+o(\epsilon^2)$ 的主转角差。若理想自旋接口将闭路提升施加到 Bell 对的一半，回到初态的概率为 $(1+\operatorname{tr}G_j)/4$，其中 $G_j$ 是第 $j$ 条路线的闭路旋转。两次接合比一次接合的留存概率高 $1.114912\ldots\,\epsilon^4+o(\epsilon^4)$。也可在各自的本地标架内对三根正交指针分别测返回内积，求和得到同一个迹。[面积计算、主转角与概率系数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337408588)
+
+### 物理标架能保持多少圈？ {#ou-body-holonomy-frame-memory}
+
+若接口可直接相干地调用闭路自旋输运，观测标架能保持多久会改变调用数。以相同先验概率给出[实际的一次与两次正交等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)。在一轮内固定一个未知方位，将同一闭路连续作用于 Bell 对的一半 $k$ 次。用本地的 Bell 测量读出返回概率 $\cos^2(k\theta_j/2)$。取最接近 $\pi/(c_2\eta^2)$ 的整数 $k$，一次正交的返回率接近一，两次正交的返回率趋零，单次测读的极限判错率约为 $0.0000317$。任意自适应策略还须能处理两备择的轴彼此对齐，此时每次前向调用的信道距离至多为 $|\theta_1-\theta_2|/2$（半钻石范数），逐次替换给出相同的 $\eta^{-2}$ 调用阶数下界。
+
+若每次调用都把接口的物理方位在完整四面体旋转群内均匀重抽，并隐藏所抽标签，一次 Bell 测量看见非单位误差的概率为 $p_j=\sin^2(\theta_j/2)$，三个非单位 Pauli 标签各占三分之一。即使向观察者提供所有误差标签也只能统计损失次数，新的 Bell 对逐次测量即可读到这些标签。因此任意 $n$ 次自适应策略的最优错误率由两个二项分布完全决定。当 $n\eta^4\to s$ 时，它们趋于均值为 $sc_j^2/4$ 的 Poisson 律；五个百分点的极限判错率对应 $s\simeq7.093519$。均匀抽取全部十二个方位需要有相应的物理共轭操作。原生 64 个地址的一拍左作用只覆盖八个三分之一转，三项误差标签的均分须另行检验。[标架保持时间与调用预算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337846935)
+
+若隐藏的物理标架连续保持 $B$ 次调用、随后独立重装，固定判错率所需的最少前向调用数为 $\Theta(\max\{\eta^{-2},1/(B\eta^4)\})$。这里每个新块的轴向量条件均值为零，块边界已知，并允许在最后一块中提前读出。对一包 $m$ 次相干走圈，新制备 Bell 对的非返回概率为 $\sin^2(m\theta_j/2)$。令 $m=\min(B,\lfloor\eta^{-2}\rfloor)$，两种伯努利律的 Bhattacharyya 系数为 $\cos(m|\theta_1-\theta_2|/2)$。重复整包就能达到此阶。反过来，对每个含 $k$ 次调用的自适应块，将转角从零连续增大。对隐藏轴平均后，一阶项为零。含任意辅助记忆的输出对转角的二阶导数迹范数至多为 $k^2$，因为每次调用的一、二阶导数钻石范数均至多为一。合计这个界和逐次替换的线性界，便得到相同阶数的下界。以 Cayley 重叠选尺度后，调用数为 $\max(\gamma^2,\gamma^4/B)$ 阶。[分块重装标架的证明与调用数计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337802088)
 
 ## 从实际几何得到秩一差值 {#ou-body-holonomy-call-scale}
 
@@ -514,6 +540,85 @@ $$
 
 冻结经典 RH [@thm-ou-ch03-imported-rh] 提供实际零点的临界线输入；[固定频率 Landau 公式](appendix-c.md#尖截断的陆道和)随后给
 $m_p(T)=a_T\ell_p+O(e_T)$。因此充分高截窗的三个左校准坐标均非零，且 $|m_p(T)|\asymp a_T\asymp1/\log T$。例如固定 $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ 后，充分高的 $T$ 对每个单位方向 $q$ 都允许 $c=\lambda q$，因为 $\sum_p|q_p|\le\sqrt3$。在某个具体有限 $T$，仍须用 (FP1) 校准，不能用渐近主项替代 $m_p(T)$。非零性和尺度来自算术估计；(FP2)–(FP3) 的消去是有限概率代数。第 15 章的[共享三槽零点反例](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)与[原生地址的 Walsh 压缩](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression)分别改变槽间依赖或记录地址字符；这里保留独立基础槽，新增的是控制相位后仅记录一个总符号的精确选择。
+
+### 三个沿途标记驱动三槽读数 {#ou-body-holonomy-path-fed-parity}
+
+`ARGUED / MODEL` 将 (PO6) 的三阶顺序积分接入 (FP3) 的槽系数，可在 $ABBA/BAAB$ 的等钟、等完整自旋回返对上精确读出其最早分离的固定空间形式阶数。这里采用共同校准的私有局部传感器和固定在 $P$ 的双比特自旋寄存器。沿途传感器保存三个按时间排序的标记，回返后依次设置 $Z,Y^{-1},X$，仅公开总旗标及最终量子输出。
+
+**共同抽样与顺序矩。** 在 (PO4) 中选择互为 $J$ 镜像的 $\alpha,\beta$，沿各自路径均非负。对任一长度为 $m$ 的正字 $W$，令 $a_W(t)=\alpha(\dot\gamma_W(t))$、$b_W(t)=\beta(\dot\gamma_W(t))$。共同逐字日程使 $a_W+b_W$ 是与字无关的同一个函数，且积分为 $m$。独立抽取三个时刻，使用共同密度 $\rho(t)=(a_W(t)+b_W(t))/m$，再排序为 $t_1<t_2<t_3$。密度连续，重合事件概率为零。在 $a_W>0$ 处标 $A$，在 $b_W>0$ 处标 $B$。零密度点任意赋标。对排序后的标记 $L_1,L_2,L_3$，置 $r_1=\mathbf1_{L_1=A}$、$r_2=\mathbf1_{L_2=B}$、$r_3=\mathbf1_{L_3=A}$，则
+
+$$
+q_W=\mathbb E(r_1r_2r_3)
+=\frac{6}{m^3}I_{\alpha\beta\alpha}(\gamma_W),
+\qquad q_{ABBA}=\frac3{16},\quad q_{BAAB}=0.
+\tag{PF1}
+$$
+
+排序密度为 $6\prod_i\rho(t_i)$。乘上三个标记指示函数后，其分子依次变为 $a_W(t_1)b_W(t_2)a_W(t_3)$，故 (PF1) 直接由 (PO4) 得出。$ABBA$ 中首尾两个 $A$ 各贡献 $1$，中间两个 $B$ 总共贡献 $2$，给出 (PO6) 的 $2$。同一传感器、归一化、时间密度与起点用于两条路径。
+
+**条件槽与完整信道。** 固定左素数 $p$ 及其注册轴 $e$，记 $\mu=m_p(T)$，两条路径使用同一有限基础律与校准。在第 $i$ 个槽令
+
+$$
+\Pr(F_i=f\mid\varepsilon,L_1,L_2,L_3)
+=\frac{1+f\operatorname{sgn}(\mu)r_i\varepsilon_p}{2},
+\qquad \operatorname{sgn}(0)=0.
+\tag{PF2}
+$$
+
+这就是 (FP1) 的单坐标目标 $c_i=|\mu|r_i e/a_T$。当 $\mu\ne0,r_i=1$ 时恰取可行域边界，条件概率为 $0$ 或 $1$。$r_i=0$ 或 $\mu=0$ 时用私有公平符号。零点、偏移、开关和辅助随机数在各槽独立抽取，并独立于路径、时刻和输入。给定三个标记后，各槽满足 (FP3) 的条件独立律。中槽先定义 $F_2$ 再逆转全部六相位。寄存器在路径运行期间保持恒等演化，回返后以共同正时长 $\delta_{\rm nat}$ 执行三个原生槽。
+
+由 (FP2)，每槽符号加权 Bloch 块为 $|\mu|r_i[e]_\times/2$，中槽取其转置。因为 $[e]_\times[e]_\times^{\mathsf T}[e]_\times=[e]_\times$，条件于标记和总旗标 $F=F_1F_2F_3=f$ 的信道为
+
+$$
+\mathcal C_{r,f}(A)=\mathcal D_4(A)
++f\frac{|\mu|^3r_1r_2r_3}{8}
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A).
+\tag{PF3}
+$$
+
+先条件于标记使用槽独立性，再平均 (PF1)，便得到任意输入及辅助系统上的完整输出
+
+$$
+\begin{aligned}
+\Upsilon_W(A)&=\frac12\sum_{f=\pm1}|f\rangle\langle f|\otimes
+\left[\mathcal D_4(A)+f d_W
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A)\right],\\
+d_W&=\frac{|\mu|^3q_W}{8}
+=\frac{3|\mu|^3}{4m^3}I_{\alpha\beta\alpha}(\gamma_W),\\
+d_{ABBA}&=d=\frac{3|m_p(T)|^3}{128},\qquad d_{BAAB}=0.
+\end{aligned}
+\tag{PF4}
+$$
+
+总旗标对任意输入公平，丢弃它后得到 $\mathcal D_4$。三个时刻的联合律与路径无关，(PO1)–(PO3) 的回返与完整钟剖面也分别相同。(FP2) 还使给定标记的原生标签均匀。寄存器的总固有时和参考时均为 $t_{\rm p}+mD+3\delta_{\rm nat}+t_{\rm r}$，载体的固有时为 $t_{\rm p}+\int_0^{mD}\sqrt{1-v(t)^2/c^2}\,dt+3\delta_{\rm nat}+t_{\rm r}$。这些时间均独立于标记和原生标签。模型规定私有传感、缓存与设置在该共同日程内完成，观察者只取得总旗标和最终输出。共同固定调用数保留总时间相等。
+
+**一个可精确提取的三值实验。** 取单位轴 $a,b$ 使 $e\times a=b$，令已知 $Q$ 的 Bloch 旋转为绕 $e$ 转 $\pi/2$。左寄存器在 $f=+1$ 时的条件信道是 $Q\circ\Psi_d$，其中 $\Psi_d$ 在 $(a,b,e)$ 上的 Bloch 矩阵为 $\operatorname{diag}(d,d,0)$。它是 Pauli 混合，$I,\sigma(e),\sigma(a),\sigma(b)$ 的概率依次为 $1/4+d/2,1/4-d/2,1/4,1/4$。$f=-1$ 时在输出额外共轭 $\sigma(e)$。因此先抽取
+
+$$
+P_d(+)=\frac14+\frac d2,\qquad
+P_d(-)=\frac14-\frac d2,\qquad P_d(0)=\frac12
+\tag{PF5}
+$$
+
+即可用与路径无关的处理精确模拟 (PF4)。$+$、$-$ 选择前两个 Pauli 操作，$0$ 时公平选择后两个，再产生公平旗标、作相应共轭并施加 $Q$ 与右侧退极化。这里 $0\le d\le3/(16\pi^3)<1/2$，因为 $|m_p(T)|\le2/\pi$，所有概率合法。反过来，每次制备左寄存器与辅助比特的 Bell 态，使用公开旗标撤销共轭和 $Q$，作 Bell 测量，并把 $\sigma(a),\sigma(b)$ 的两项合并为 $0$，便精确取得 (PF5)。右寄存器可制备为 $I_2/2$。这一制备和读出给出实际可访问的三值变量。
+
+**任意有限调用数的最优风险。** 每次重新独立抽取三个时刻和全部算术随机量，保持未知路径固定。模拟器把至多 $n$ 次调用的任意辅助系统、纠缠、适应性操作与停止规则化成 $P_d^{\otimes n}$ 或 $P_0^{\otimes n}$ 的共同处理，停止后可填入未使用的样本。Bell 实验逐次取得全部三值样本，故数据处理界达到等号。最优等先验平均错误率恰为
+
+$$
+\begin{aligned}
+R_n^*&=\frac{1-\operatorname{TV}(P_d^{\otimes n},P_0^{\otimes n})}{2}\\
+&=\frac12\sum_{k_++k_-+k_0=n}
+\frac{n!}{k_+!k_-!k_0!}\,4^{-(k_++k_-)}2^{-k_0}
+\min\{1,(1+2d)^{k_+}(1-2d)^{k_-}\}.
+\end{aligned}
+\tag{PF6}
+$$
+
+特别地 $R_0^*=1/2$、$R_1^*=1/2-d/4$。将三值变量记为 $+1,-1,0$ 后，两种均值为 $d,0$。以 $d/2$ 为样本均值阈值，Hoeffding 给出 $R_n\le\exp(-nd^2/8)$。另一方面 $\chi^2(P_d\Vert P_0)=2d^2$，所以 $\operatorname{TV}\le\tfrac12\sqrt{(1+2d^2)^n-1}$。对固定 $0<\delta<1/2$，后一个界要求 $n\ge\log(1+4(1-2\delta)^2)/\log(1+2d^2)$，前一个界给出充分预算 $n\ge8\log(1/\delta)/d^2$。故 $d\downarrow0$ 时所需调用数恰为 $\Theta(d^{-2})$。$d=0$ 时每个预算的风险均为 $1/2$，$d>0$ 时任意有限预算的两种律仍有共同支撑，零错误需无限预算，$\delta\ge1/2$ 时零调用即足。
+
+**有限算术起点与尺度。** [正零点证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)给出前两个简单零点并穷尽 $285$ 以下的正零点，故 $N(15)=1$。用[首个零点的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) $14.134725139<\gamma_1<14.134725145$，取 $p=2$，得到 $m_2(15)=(2/\pi)\cos(\gamma_1\log2)\approx-0.59292196$、$d\approx0.00488544$，均四舍五入至所示位数。冻结经典 RH [@thm-ou-ch03-imported-rh] 提供临界线输入，[固定频率 Landau 公式](appendix-c.md#尖截断的陆道和)与[零点计数及归一化](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)给出 $m_p(T)=a_T\ell_p+O(e_T)$，其中 $\ell_p=-2\log p/(\pi\sqrt p)\ne0$、$e_T=o(a_T)$、$a_T\sim1/\log T$。固定 $p$ 和路径对时，$d\sim3|\ell_p|^3a_T^3/128$，固定目标错误率的调用阶数为 $(\log T)^6$。某坐标恰有 $m_p(T)=0$ 时，该坐标的信道就是基线。
+
+这项推导把[路径顺序结果](https://github.com/the-omega-institute/trureturing-books/pull/5786)的显式顺序矩与[三槽旗标恒等式](https://github.com/the-omega-institute/trureturing-books/pull/5674)复合。[终端矩阵的七均值恢复](https://github.com/the-omega-institute/trureturing-books/pull/5756)读取共同终端旋转，这里的槽系数则由沿途标记提供。精确模拟与提取属于环境参数化信道方法，见 Wilde、Berta、Hirche 与 Kaur，*Amortized Channel Divergence for Asymptotic Quantum Channel Discrimination*，[第 VII.2 节，式 (239)–(249)](https://arxiv.org/html/1808.01498#S7.SS2)，[DOI 10.1007/s11005-020-01297-7](https://doi.org/10.1007/s11005-020-01297-7)。TFT 工作稿 [*Ordered Rotor Attention on Lifted Affine Triples*，第 3–4 节](https://github.com/the-omega-institute/ternion-field-transformer/blob/abf01150ec56e2dd57547e9f79a4cd697df868dc/paper/main.tex#L103)研究监督学习中的有序旋子更新。本节的量子寄存器、私有传感器、存储和共同日程属于明确的 `MODEL` 假设，(PF1)–(PF6) 给出这些假设下的数学结论。[共同研究问题](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
 ### 一个注册恒等参考校准全部九个矩阵元 {#ou-body-holonomy-single-reference}
 

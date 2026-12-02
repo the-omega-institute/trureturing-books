@@ -789,3 +789,124 @@ Choose distinct edge planes. They meet in a line $L$ and span a three-space $E$.
 Group rays other than $L$ by the plane they span with $L$. Rays in different groups must be orthogonal, since an edge between them would span a plane containing $L$ and the groups would coincide. Full rank gives at least two groups, so connectedness requires $L$ itself to be a catalogue ray. If a group contained two distinct rays, they would span its entire plane including $L$. All other groups would then be orthogonal to $L$, contradicting connectedness. Thus every group is a single leaf nonorthogonal to $L$. Full rank requires three or four such leaves. Send any three to $1,i,j$ by an orientation-preserving map. The hub has nonzero components along these three directions. Full rank or its nonzero overlap with a fourth leaf gives a nonzero fourth component. The preceding two-operation conjugation test therefore has a positive separation. An oriented orthogonal change of four-dimensional coordinates acts by left and right unit rotors, preserving the heap and the projective readings.
 
 `CERT` For a finite replay take all $12$ Hurwitz unit rays, four coordinate axes and eight half-integral units modulo overall sign. Among all their spanning subsets, $3410$ admit a one-operation test, $120$ require two operations, and $3$ are properly congruent to their mirrors.
+
+## Spin lifts of the twelve-ray graph {#grid-twelve-ray-spin-lifts}
+
+<a id="grid-twelve-ray-flat-frame-spin-defects"></a>
+
+**When the spatial frame closes on every triangular face, can one choose a spinor on each edge that also closes on every face?** `MODEL` Assign a three-dimensional rotation to each directed edge of the twelve-ray graph, with the inverse on reversal. Suppose the frame returns to its starting orientation around all $48$ genuine triangular faces. The net rotation around a generator of the fundamental group squares to the identity, so it is either the identity or a half-turn. Changing the starting frame can align any two half-turn axes. Lift each edge to a unit quaternion $U_{pq}$, with $U_{qp}=U_{pq}^{-1}$. Its ordered product on each face is $+1$ or $-1$. Both project to the identity spatial rotation.
+
+`ARGUED` In the identity class all face products can be $+1$. In the half-turn class the minimum number of faces with product $-1$ is **three**. With no negative faces the spinor transports too would represent the fundamental group. The image of its generator would square to $+1$. The only such unit quaternions are $\pm1$, both projecting to the identity rotation. A half-turn actually lifts to one of two opposite unit imaginary quaternions, each squaring to $-1$ when the same loop is repeated using the same edge lifts. The doubled loop is contractible in the face complex. With negative faces its ordered spin product still depends on the path. Now restrict to an octahedral cell boundary. This sphere is simply connected, so vertex frame changes can make its projected edge transports the identity. Lifting those changes makes the edge spinors central signs while preserving the face signs. Multiplying the eight faces then cancels every edge with its inverse. Each octahedron therefore meets an even number of negative faces. These faces form an even-degree subgraph of the simple dual graph, containing a cycle if nonempty. Every cycle of a simple graph has at least three edges.
+
+To attain the bound, use the three-face winding above. Take real edge angles $a_e$ with face sum $2\pi$ on $003,112,221$ and zero elsewhere, and with sum $\pi$ on $000$. Choose a unit imaginary quaternion $I$ and set $U_e=\exp(Ia_e/2)$. Precisely those three faces give $-1$, and the spatial holonomy of $000$ is a half-turn. Every flat frame table in this class is related to this example by vertex frame changes. Fix the frames along a spanning tree and align the half-turn axes at the root. Lifting those changes preserves the central face products, so the minimum applies to each such frame table.
+
+<a id="grid-twelve-ray-defect-gate-word-cost"></a>
+
+**Which hexagram addresses produce a negative spinor on the three faces?** Fix the axis $I=i$ in the [three-face construction](#grid-twelve-ray-flat-frame-spin-defects). The primes $2,3,5$ specify the left trigram signs, and $7,11,13$ the right signs, with a positive sign when the corresponding prime divides the address. Each instruction acts by $q\mapsto Lq\bar R$. Executing the addresses in the displayed order gives these actions for every input $q$. The empty word costs zero instructions.
+
+| Action | Addresses in execution order | Composed $(L,R)$ | Minimum |
+| --- | --- | --- | ---: |
+| $q\mapsto q$ | empty | $(1,1)$ | 0 |
+| $q\mapsto iq$ | $2,10010$ | $(i,1)$ | 2 |
+| $q\mapsto-iq$ | $1,3003$ | $(-i,1)$ | 2 |
+| $q\mapsto-q$ | $1,6,10$ | $(1,-1)$ | 3 |
+
+`ARGUED` Every single gate has a right trigram of scalar part $1/2$, so none acts by pure left multiplication on every input. The smallest scalar part of a product of two trigrams is $-1/2$. Both factor pairs $(1,-1),(-1,1)$ for the antipodal action require a factor $-1$, proving the three-step lower bound. To implement $\operatorname{Ad}(i)=\operatorname{Ad}(-i)$ directly on labelled spatial vectors, the word $1,33$ gives the pair $(-i,-i)$. A single bilateral gate implementing this half-turn on the three imaginary basis vectors would also have to fix $1$, since it preserves four-dimensional orientation and the half-turn preserves spatial orientation. This gives $L=R$, and conjugation by a single trigram has order three. The half-turn thus requires two steps. Both $\operatorname{Ad}(\pm1)$ take the empty word.
+
+`CERT` A reproducible edge table uses row and column indices from $0$ through $3$. The three matrices record exponents $e$ on the forward edges $A_iB_j,B_jC_k,A_iC_k$, respectively. The lift is $i^e$ and the reverse edge takes its inverse.
+$$
+E_{AB}=\begin{pmatrix}0&0&0&0\\0&2&1&1\\0&1&2&1\\0&1&1&0\end{pmatrix},\quad
+E_{BC}=\begin{pmatrix}1&0&0&2\\0&-1&0&0\\0&0&-1&0\\0&0&0&1\end{pmatrix},\quad
+E_{AC}=\begin{pmatrix}0&0&0&0\\1&1&0&2\\1&0&1&2\\1&0&0&1\end{pmatrix}.
+$$
+Around $A,B,C,A$, add the first two edge exponents and subtract the third. Among the $48$ genuine faces, $003,112,221$ give $2$ and the others give $0$. The additional loop $000$ gives $1$, so its spatial transport is a half-turn. On a negative face the final spinor $-q$ has signed inner product $-1$ with the input $q$. The other faces give $+1$. A spatial frame returns to its starting orientation on all of them.
+
+Executing every edge separately once requires $27$ identities, $14$ left multiplications by $i$, two by $-i$ and five antipodal actions. The total is $47$ instructions for the signed table or $32$ for spatial conjugations. The minimum signed total remains $47$ under central sign changes at the vertices. Fix $\sigma_{A_0}=0$, enumerate the other eleven binary labels and replace every exponent by $e_{pq}+2(\sigma_p-\sigma_q)\bmod 4$. Sixteen edges always have odd exponent. Among the $2048$ labellings, the least number of edges with exponent $2$ is five, attained by five labellings. The edge table also gives a direct lower bound. The three negative triangles and the two six-edge loops $A_0B_1C_3A_1B_0C_1A_0$ and $A_0B_2C_3A_2B_0C_2A_0$ share no edges. Each uses only central edges and has product $-1$, so each must retain a negative central edge. These totals count independent prescribed inputs and outputs on each edge. If only the final action of a negative face is required, the three-step word in the table suffices.
+
+<a id="grid-twelve-ray-central-lift-twist"></a>
+
+**Which lifts remain possible with the same spatial edge table and the same three negative faces?** Fix each spatial rotation and each signed face product from the [native gate table](#grid-twelve-ray-defect-gate-word-cost). Any two admissible lifts differ on each edge by a central sign. These relative signs multiply to $+1$ on every face, so their products around loops define a homomorphism from $\pi_1(\mathbb{RP}^3)$ to $\{\pm1\}$. Fix the sign at $A_0$. Changing signs at the other eleven vertices gives distinct tables. The relative sign around a generating loop can be $+1$ or $-1$, and any two tables in the same class can be matched by propagating vertex signs along a spanning tree. There are exactly two classes of $2^{11}$ tables each.
+
+`ARGUED` Write the edge lift as $U_e=i^{e}$. Inverting every edge exchanges the two classes. Indeed $U_e^{-1}=(-1)^e U_e$, every face has an even exponent sum, and the sum around loop $000$ is odd. Corresponding edges have the same minimum instruction count. Inversion fixes $\pm1$ and exchanges $i$ with $-i$, each costing two instructions. This pairs all $4096$ tables with costs preserved on every edge. In the preceding enumeration of vertex signs, if $n_2$ edges have exponent $2\bmod4$, the table costs $32+3n_2$ instructions. Five tables in each class attain the minimum of $47$, and one per class attains the maximum of $104$.
+
+One traversal of the oriented loop $A_0B_0C_0A_0$ distinguishes the classes. Calibrate the signed $i$ axis at the root and prepare any unit spinor $q$. The two outputs are $iq$ and $-iq$. Their real inner products with the reference $iq$ are $+1$ and $-1$, giving AXIOM-Ω readings $1$ and $0$. In the two tree-gauge representatives the native words $2,10010$ and $1,3003$ implement the respective transports. Comparison with the input $q$ itself gives zero in both cases. Traversing the loop twice ends at $-q$ in either class. The single traversal and signed reference axis supply the distinction.
+
+<a id="grid-twelve-ray-signed-loop-coherent-port"></a>
+
+**How well does one interference measurement identify the lift when the signed reference axis is known within an angular cap?** `MODEL` Give the [two lifts of the generating loop](#grid-twelve-ray-central-lift-twist) equal prior probabilities and write $\sigma=\pm1$ for their sign. A balanced splitter takes the same unknown unit input $q$ into both arms. Express the relative calibration error in a common real four-dimensional frame. The signal arm returns $\sigma w$ with $\angle(w,iq)\le\varepsilon$, and the reference arm executes a hexagram word $G$. Phase-lock the arms with calibrated path visibility $v\in[0,1]$. Read a binary output port after recombination and retain the setting used. Its probability is
+$$
+\Pr(+\mid\sigma,G,q,w)=\tfrac12[1+\sigma v\langle w,Gq\rangle].
+$$
+At full coherence this is one quarter of the squared norm of the sum of the two amplitudes. Partial coherence scales the interference term by $v$. A projective reading confined to the signal arm gives the same projector for both signs. The physical measurement also requires a coherent splitter, phase lock and recombiner in addition to the native gates.
+
+`ARGUED` Fix the input and the relative calibration error before the reader privately chooses a setting. The reader knows the cap, the setting and the port. Write $c_\varepsilon=\max(0,\cos\varepsilon)$ for $0\le\varepsilon\le\pi$. Express the discrimination bias as $2P_{\rm correct}-1$. With two reference gates, $2,10010$ give $Gq=iq$ and the optimal worst-case bias is $v c_\varepsilon$. For one fixed gate the worst-case bias is zero. Indeed for $G(q)=Lq\bar R$ one has $\langle iq,Gq\rangle=\Re(-iLq\bar R\bar q)$. Varying $q$ makes $q\bar R\bar q$ range over the sphere with real part $1/2$ and imaginary radius $\sqrt3/2$. The overlap therefore ranges over an interval centered at $\pm1/4$ with half-width $3/4$. Even at $w=iq$ some input makes the port independent of the sign.
+
+With a single reference gate and a randomized setting, the optimal bias is exactly $v c_\varepsilon/4$. Draw the addresses $30,30030,15,15015$ with equal probabilities, reversing the port labels for the last two. Adding the bilateral trigram actions with these signs gives the following identity for every $q$.
+$$
+G_{30}q+G_{30030}q-G_{15}q-G_{15015}q=iq .
+$$
+The resulting mean signed port contrast is $v\langle w,iq\rangle/4$. For optimality, draw $q$ uniformly on the unit spinor sphere and $w$ uniformly at angle $\min(\varepsilon,\pi/2)$ from $iq$. Then $\mathbb E[w\mid q]=c_\varepsilon\,iq$. Every single native gate satisfies $|\mathbb E_q\langle iq,Gq\rangle|=1/4$ because the imaginary part of $q\bar R\bar q$ averages to zero. A binary decoder depending on the labelled gate multiplies that setting's contrast by a number in $[-1,1]$. The resulting average bounds the worst case from above for every randomized one-gate strategy. With any two-gate word, the same argument uses $|\langle iq,Gq\rangle|\le1$ to give the two-gate upper bound. Once the cap reaches the equator, a fair guess attains zero bias. At $\varepsilon=\pi/3,\ v=4/5$, the worst-case single-shot success probabilities are $7/10$ for two gates, $11/20$ for one randomized gate and $1/2$ for one fixed gate.
+
+<a id="grid-twelve-ray-spin-defect-zero-spectrum"></a>
+
+**After randomizing the edge lift signs, does counting the negative faces distinguish the two frame classes?** `MODEL` Fix a face-flat spatial frame table. Use $b=0,1$ for identity or half-turn frame transport around the generator. Independently choose either spin lift with equal probability on each of the $48$ undirected edges, using its inverse on reversal. Let $W$ count the faces with spin product $-1$ among the $48$ faces. One trial uses the same edge sign in every face that contains it.
+
+`ARGUED` On the dual graph the negative faces form an edge set with even degree at each vertex. Let $M$ be the sixteen faces in the identity for twice the $000$ loop. The parity of the negative faces in $M$ equals $b$, since the spin transport around the generator squares to $(-1)^b$. First gauge the flat frame table to the common-axis representative above and apply the sixteen-face identity to its commuting lifts. Flipping one edge lift preserves the parity since each edge occurs an even number of times in the doubled boundary. Vertex frame changes also preserve central face signs. This condition and eleven independent even-degree conditions at dual vertices give all constraints. Indeed, after fixing a spanning tree the integer face matrix on the remaining edges has $36$ unit factors and one factor of $2$, giving rank $36$ modulo two. All $2^{36}$ defect patterns in a class are equally likely.
+
+Put $F_b(t)=\mathbb E_b e^{itW}$. Take a dual vertex subset $S$ up to complementation, and let $d_S$ be the size of the symmetric difference of $M$ with the edge cut $\partial S$. Averaging sign characters for the twelve parity constraints gives
+$$
+F_0(t)-F_1(t)=2^{-47}\sum_{S\ {\rm mod}\ S^c}
+(1+e^{it})^{48-d_S}(1-e^{it})^{d_S}.
+$$
+To reproduce the count, keep one dual vertex outside $S$ and vary membership of the other eleven. For each face compare the memberships of its two neighboring cells and take the exclusive-or of that bit with membership in $M$. The values $d_S=16,18,20,22,24,26,28,30$ occur $96,96,288,96,672,288,480,32$ times, respectively. The first fifteen moments of $W$ therefore agree between the classes.
+
+`MODEL` Accumulate one calibrated delay $\tau$ per negative face. Draw independently from an equally weighted pair of actual zero ordinates $\pm\gamma$, $\gamma>0$, retaining one ordinate throughout the accumulation. At gain $g$ the paired reading is $\Re F_b(t)$ with $t=g\gamma\tau$. The difference of the two readings at small delay is $3t^{16}/1024+O(t^{18})$. At $t=\pi/2$ the difference is exactly $1/8192$. This spectral readout uses the total number of negative faces in the table. Recording their positions also permits direct measurement of the intersection parity on the sixteen faces. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+<a id="grid-twelve-ray-noisy-spin-face-readouts"></a>
+
+**Can a single incorrect face sign hide the global frame class?** `MODEL` Continue to randomize the edge lift signs fairly, with equal class priors. Now let each of the $48$ face detectors independently report the wrong sign with probability $0<q<1/2$. On the dual graph each erroneous face toggles degree parity at its two incident cells. A single erroneous face is identified by these two odd vertices, after which the intersection parity on the sixteen faces $M$ can be corrected.
+
+`ARGUED` Let $A_v(k)$ be the joint probability that the erroneous edges have odd vertex set $v$ and intersection parity $k$ with $M$. When all $48$ signs are recorded, the smallest class error probability is
+$$
+\sum_v \min\{A_v(0),A_v(1)\}.
+$$
+The true configurations are uniform within each class. The likelihood of a reported configuration thus depends only on its odd vertex set and its sixteen-face parity. For reported parity $j$ and true class $b$, the error parity is $j\mathbin{\oplus}b$. To compute $A$, start with unit mass at $(\varnothing,0)$ and process one face at a time. Retain the state with weight $1-q$. With weight $q$, toggle the two incident vertices and the parity bit if the face lies in $M$.
+
+The error probability at small $q$ is $336q^2+O(q^3)$. Group pairs of distinct erroneous faces by their odd vertices to reproduce the coefficient. There are $48$ boundaries consisting of adjacent vertices. In each case one two-edge path through the third part gives parity opposite to the single edge. There are $18$ same-part pairs, each with eight two-edge paths split four to four between the parities. Among four-vertex boundaries, $216$ have two matchings of opposite parity, and $180$ have two matchings of the same parity. Thus the second-order coefficient is $48+18\cdot4+216$. At $q=1/100$, the optimal error from all faces is about $0.026611$. Reading only the fixed sixteen faces gives parity error $[1-(1-2q)^{16}]/2$, about $0.138101$.
+
+<a id="grid-twelve-ray-spin-count-optimal-gain"></a>
+
+**If the probe sees only the total defect count, which zero-clock gain best resolves the frame class?** `MODEL` Keep the independent fair edge lifts. Prepare the two frame classes with equal prior probabilities and measure the paired-ordinate phase at a balanced output port. Given the count $W$, the port clicks with probability $(1+\cos(tW))/2$, where $t=g\gamma\tau$. The optimal gain settings satisfy $t=\pi/2\bmod\pi$. Even then the one-trial success probability is only $1/2+1/32768$.
+
+`ARGUED` Set $x=\cos t$. Inserting the eight cut counts above gives $F_0-F_1=e^{24it}f(x)$, with
+$$
+8192 f(x)=(1-x)^8(1+x)^9 P(x),\qquad
+P(x)=2x^7-2x^6+6x^5+2x^4+x^3+3x^2-x+1 .
+$$
+To check the maximum, write $f'=3x(x-1)^7(x+1)^8Q(x)/2048$ with $Q=4x^7-4x^6+10x^5+4x^4-x^3+4x^2-2x+1$. In the degree-seven Bernstein basis on $[-2/3,0]$ and $[0,2/3]$, the minimum coefficients of $P$ are $1,55/63$ and those of $Q$ are $1,91/135$, respectively. Both polynomials are positive on these intervals. Thus $f$ increases up to its maximum at zero and then decreases within this range. For $2/3\le|x|\le1$, $|P|\le18$ gives $8192|f(x)|\le36(5/9)^8<1$. Therefore $|F_0-F_1|$ attains $1/8192$ only at $x=0$, where $e^{24it}=1$ and the real part attains the same value.
+
+The difference in click probabilities is half this real part. The optimal one-trial success with equal priors is one half plus half the absolute difference in click probabilities. Reading the integer $W$ directly and comparing the two count polynomials coefficient by coefficient instead gives optimal success $8590515233/17179869184$, about $0.500034$. Discarding the defect locations leaves only a small statistical difference from a globally distinguishable sign.
+
+<a id="grid-twelve-ray-spin-face-erasure-budget"></a>
+
+**How many face detectors must be chosen in advance to tolerate a missing report?** `MODEL` The task is to identify the global frame class from one static sign table, allowing any valid configuration in the class. Every functioning detector reports its sign correctly. With no fault the minimum is $16$ faces. Allowing one flagged missing report requires $32$. Two flagged missing reports or one unflagged sign reversal require all $48$.
+
+`ARGUED` The sixteen nontrivial three-edge loops of the dual graph partition the faces into disjoint triples. Each triple can support the difference of two allowed tables in opposite classes. To tolerate one erasure each triple must be covered at least twice. Two erasures require all three. With one unflagged error the two projected classes must be separated by distance at least three, again requiring all three faces in every triple. Conversely the full interclass distance is three, enough for either of the latter two faults.
+
+For one erasure there is an explicit layout with $32$ faces. The dual vertices are the rays of the coordinate normals $e_i\pm e_j$. Partition them into the following three blocks, choosing the displayed representatives.
+$$
+\begin{aligned}
+&\{e_0-e_1,e_0-e_2,e_0-e_3,-e_1-e_2,-e_1-e_3,-e_2-e_3\},\\
+&\{e_0+e_1,e_0+e_2,e_1-e_3,e_2-e_3\},\qquad
+\{e_0+e_3,e_1-e_2\}.
+\end{aligned}
+$$
+Monitor only the edges between blocks. The blocks contain $12,4,0$ internal edges. The chosen representatives have positive dot product across each internal edge, so every loop within a block closes on its signed lift. On a dual cycle $C$ its lift sign is $(-1)^{|M\cap C|}$. To check this directly, first orient each normal by its first nonzero coordinate. The set of negative-dot-product edges then differs from $M$ by the cut of the six vertices $[e_i+e_j]$, which meets each cycle evenly. After one crossing edge goes unreported, at most one unobserved edge joins distinct blocks. No simple cycle can use that edge. The difference of two opposite-class sign tables must therefore appear in the surviving reports.
+
+<a id="grid-twelve-ray-spin-face-tag-redraw"></a>
+
+**What happens if the count clock draws a new zero sign at every negative face?** `MODEL` Fix one randomly lifted table per trial and add the same delay $\tau$ at each negative face. Previously the whole trial shared one zero ordinate. Now redraw independently with equal weights from the same pair $\pm\gamma$ at every negative face, reading phase at the end as before. Write $t=g\gamma\tau$. Given $W$, the complex mean phase is $(\cos t)^W$, with unit phase when the count is zero.
+
+`ARGUED` Let $P_0,P_1$ be the count polynomials for the two classes, with $P_b(1)=2^{36}$. Redrawing gives contrast $[P_0(\cos t)-P_1(\cos t)]/2^{36}$. The dual cut formula now takes the real argument $x=\cos t$, so every term is nonnegative. The smallest symmetric difference has size $16$ and $1-\cos t=t^2/2+O(t^4)$. The first term near zero delay is therefore $3t^{32}/2^{26}$ with remainder $O(t^{34})$. Sharing an ordinate gives first term $3t^{16}/1024$. At the common setting $t=\pi/2$, redrawing retains only $W=0$, giving contrast $2^{-36}$. Sharing the sign gives $2^{-13}$, a factor of $2^{23}$ larger.
+
+Even after retuning the gain, the maximum contrast with redraws is only about $1.67628\times10^{-11}$. To reproduce the maximum, differentiate the cut polynomial for the unnormalized $P_0-P_1$ and divide by $48x^2(x-1)^{15}(x+1)^{17}$. The remaining polynomial has degree thirteen. Its Sturm sequence has $7,7,6,6$ sign variations at the four rational points $-1,0.25373187,0.25373189,1$, respectively. Apart from the known stationary point zero and the endpoints, the unique root in the indicated interval gives the optimum. Both preparations have the same one-face ordinate distribution. The difference comes from whether a trial retains its sampled sign.

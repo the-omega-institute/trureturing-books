@@ -296,6 +296,8 @@ Compared with the [address-55 loops with identical per-leg clocks](appendix-g-s-
 
 In the later [exact flagged TFT identity (FP3)](#ou-body-holonomy-finite-phase-parity), under the original coherent spin interface, retaining the same arithmetic base law, calibration, slot targets and registered frame makes words of equal length share $G=G_0^m$ and hence the entire $\Theta_G$, including its action with arbitrary auxiliary systems. Its $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ depends on the path through $G$. Even the [seven global linear means](#ou-body-holonomy-seven-linear-global), which recover the full matrix with its signed gain, cannot separate these histories; (PO7) adds a record of the route. The frozen classical critical-line theorem [@thm-ou-ch03-imported-rh] supplies $\operatorname{Re}\rho=1/2$ for the arithmetic law. Equations (PO1)–(PO8) use the actual metric, waist symmetry and the specified schedule. [Common RH arithmetic investigation](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
+The [three-mark readout](#ou-body-holonomy-path-fed-parity) uses these local forms to set the three slots, turning (PO6) into an exact finite experiment with only total parity disclosed.
+
 ## The fixed pair and the call-budget theorem {#ou-body-holonomy-call-theorem}
 
 Use G.12's actual one- and two-join routes and their common direct return, with $X=1$ and $M=Y=1/10$. At each scale $\eta$ fix the two registered alternatives $G_1,G_2$. Choose known orthogonal unit vectors $v,w$ with $n=v\times w=L^{-1}d/\|L^{-1}d\|$. Fix an admissible $\lambda>0$ and set $y_0=v,z_0=w$ in the forward composite $XY^{-1}(S_jZ)$: use left slot coefficients $x=\lambda w$, $y=\lambda v$, $z=\lambda w$, keeping all right phases at $\pi/2$ before inversion of the middle label. These phases are common to both alternatives. Put
@@ -328,6 +330,30 @@ n_{\min}(T,\eta,\delta)\sim
 $$
 
 The fixed geometric input axis $n$ and output analyzer $v$ already attain the same budget order without calibrating $u$. The optimal constant is attained with input axis $u$ and the pair's mean midpoint known to $o(\Delta_T)$. Here $\Delta_T$ is the forward construction's gap, with no numerical identification with the conjugated-third-slot norm gap. All conclusions use the ideal registered transport and full forward schedule specified above. The budget counts ordinary calls to independently redrawn composites, each constructed with one forward spin access. It does not count full physical elapsed time or compare resources with direct route or raw spin observations.
+
+### Principal angles of the actual equal-time loops {#ou-body-holonomy-principal-angle}
+
+`ARGUED` Close the [actual equal-time routes with one and two right-angle joins](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time) along the same short direct geodesic. The actual sectional curvatures give the difference in transport. At the waist these are $K_m=\sqrt2/r_0$ in meridian planes and $K_a=1/r_0^2$ in the angular plane. Via the Hodge star the curvature operator on oriented areas becomes a positive self-adjoint operator $L$ on axis vectors. Use the unit analyzer axis along $L^{-1}d$, where $d=(M,-X,Y)$ is the linearized endpoint direction. The antisymmetric part of the holonomy of a short geodesic polygon, returned along the direct geodesic, is to leading order $\epsilon^2L$ applied to the oriented area vector of the limiting polygon. This follows by integrating the linear connection in normal coordinates and using its curvature at the waist. The leading analyzer therefore contracts this area vector with $d$. A one-join triangle has zero such contraction. The twice-folded polygon has magnitude $XMY/2$ for the contraction, from the scalar triple product of its independent leg directions. Thus the one-join signal is $o(\epsilon^2)$ and the two-join signal has magnitude $\epsilon^2XMY/(2\|L^{-1}d\|)+o(\epsilon^2)$.
+
+Let $P_j$ denote the outbound transport and $R$ the common return transport. Under frame changes $H_A,H_D$ at the start and end, the two maps become $H_DP_jH_A^{-1}$ and $H_ARH_D^{-1}$. Thus the product $RP_j$ is conjugated by the starting frame change, preserving its principal angle and trace. For the open outbound path alone, an unrestricted change of the final frame can represent its rotation by any prescribed rotation.
+
+Can the two routes still be distinguished when each instrument may rotate its own observation frame? Close both routes along the same short direct geodesic and let their principal rotation angles be $\theta_1,\theta_2$. Under independent frame rotations, the smallest possible relative angle of the two transports is exactly $|\theta_1-\theta_2|$. The triangle inequality gives the lower bound, and aligning the oriented axes attains it. Both runs use the same physical return path.
+
+Write $S=X^2+Y^2$. The limiting last leg of the one-turn path is the latitudinal vector $q$, with $|q|=x$ and $d\cdot q=x^2$. Its triangle has oriented area vector $d\times q/2$. The limiting legs of the two-turn path are $(0,-X,0),(M,0,0),(0,0,Y)$ in order. Half the sum of the three ordered pairwise cross products gives the second area vector. Write $\theta_j=c_j\epsilon^2+o(\epsilon^2)$. Applying the curvature operator above to the two area vectors and taking norms gives
+
+$$
+4c_1^2=K_a^2x^2(S-x^2)+K_m^2M^2x^2,\qquad 4c_2^2=K_a^2X^2Y^2+K_m^2M^2S.
+$$
+
+The interval used for length matching admits a unique limiting last-leg length $x\simeq0.212702$. With $X=1$ and $M=Y=1/10$ as above, the coefficients are $c_1\simeq2.436433$ and $c_2\simeq1.215137$. Even after each instrument chooses its best orientation, the principal angles differ by $1.221296\ldots\,\epsilon^2+o(\epsilon^2)$. If an ideal spin interface applies the lifted loop to half of a Bell pair, the probability of returning to the initial state is $(1+\operatorname{tr}G_j)/4$, where $G_j$ is the loop rotation for path $j$. The two-turn return probability exceeds the one-turn value by $1.114912\ldots\,\epsilon^4+o(\epsilon^4)$. Each instrument can also measure the return overlaps of three orthogonal pointers in its own frame and sum them to obtain the same trace. [Area calculation, principal angles and probability coefficients](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337408588)
+
+### How long is the physical frame retained? {#ou-body-holonomy-frame-memory}
+
+An interface that can apply the lifted loop directly and coherently uses a different number of calls depending on how long its physical frame persists. Give the [actual equal-time routes with one and two turns](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time) equal prior probabilities. With one unknown orientation fixed throughout a run, apply the loop to half of a Bell pair $k$ times and measure its return probability $\cos^2(k\theta_j/2)$. Take the integer nearest to $\pi/(c_2\eta^2)$ for $k$. The one-turn return probability is close to one and the two-turn value tends to zero. One readout has limiting error about $0.0000317$. An adaptive strategy must also handle aligned axes under the two alternatives. Their channel distance per call is then at most $|\theta_1-\theta_2|/2$ in half diamond norm. Replacing one call at a time gives the matching lower bound of order $\eta^{-2}$ calls.
+
+Suppose instead that the orientation of the physical interface is independently drawn from the uniform distribution on the full tetrahedral rotation group at each call, with the label hidden. One Bell measurement reports a nonidentity error with probability $p_j=\sin^2(\theta_j/2)$, shared equally among the three nonidentity Pauli labels. Even an observer given every error label needs only the loss count, and a fresh Bell pair at each call reads the labels exactly. Two binomial distributions therefore determine the optimal error of any adaptive strategy with $n$ calls. For $n\eta^4\to s$ they approach Poisson laws of means $sc_j^2/4$. The limiting error reaches five percent at $s\simeq7.093519$. Uniform sampling of all twelve orientations requires the corresponding physical conjugations. A single native instruction from the 64 addresses gives only eight one-third turns on the left, so equal probabilities for the three error labels require a separate check. [Frame persistence and the number of transport calls](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337846935)
+
+Suppose the hidden physical frame persists for $B$ calls and is then independently reset. The minimum number of forward calls for a fixed error probability is $\Theta(\max\{\eta^{-2},1/(B\eta^4)\})$. Each new block has zero conditional mean axis, block boundaries are known, and the final block may end early. After $m$ coherent traversals, a freshly prepared Bell pair fails to return with probability $\sin^2(m\theta_j/2)$. Choose $m=\min(B,\lfloor\eta^{-2}\rfloor)$. The Bhattacharyya coefficient of the two Bernoulli laws is $\cos(m|\theta_1-\theta_2|/2)$, so repeating complete packets attains the stated order. For the converse, vary the angle continuously from zero in an adaptive block of $k$ calls. Averaging over the hidden axis cancels the first derivative. Even with arbitrary auxiliary memory, the second derivative of the output has trace norm at most $k^2$, since each call has first and second derivatives of diamond norm at most one. Adding these bounds over blocks and bounding the effect of replacing calls individually gives the matching lower bound. At the scale selected by Cayley overlap, the number of calls has order $\max(\gamma^2,\gamma^4/B)$. [Proof and call counts for blockwise physical reorientation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7337802088)
 
 ## The rank-one difference from actual geometry {#ou-body-holonomy-call-scale}
 
@@ -515,6 +541,85 @@ Since $\mathbf1_{\{F=f\}}=(1+fF)/2$, each block has trace $\operatorname{Tr}(A)/
 
 The frozen classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line input for the actual zeros; the [fixed-frequency Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives
 $m_p(T)=a_T\ell_p+O(e_T)$. Hence all three left calibration coordinates are nonzero at sufficiently high cutoff, with $|m_p(T)|\asymp a_T\asymp1/\log T$. For example, fixing $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ makes $c=\lambda q$ feasible for every unit direction $q$ at sufficiently high $T$, since $\sum_p|q_p|\le\sqrt3$. A particular finite $T$ still requires calibration by (FP1), using the actual $m_p(T)$ rather than its asymptotic main term. Arithmetic estimates provide nonvanishing and scale; the cancellations in (FP2)–(FP3) are finite probability algebra. Chapter 15's [shared-ordinate obstruction across three slots](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) and [Walsh compression of native addresses](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression) change slot dependence or record address characters, respectively. Here the base slots remain independent; the addition is exact selection by controlled phases with only one recorded total sign.
+
+### Three local path marks drive the three-slot readout {#ou-body-holonomy-path-fed-parity}
+
+`ARGUED / MODEL` Feeding the third-order integral in (PO6) into the slot coefficients of (FP3) recovers the earliest separating fixed-spatial-form degree on the equal-clock, equal-full-spin-return pair $ABBA/BAAB$. Use a commonly calibrated private local sensor and a two-qubit spin register stationary at $P$. The sensor stores three chronological marks along the path. After return they set $Z,Y^{-1},X$ in order, with only total parity and the final quantum output disclosed.
+
+**Common sampling and the ordered moment.** Choose $\alpha,\beta$ in (PO4) as $J$-mirrored forms, nonnegative along their respective paths. For any positive word $W$ of length $m$, put $a_W(t)=\alpha(\dot\gamma_W(t))$ and $b_W(t)=\beta(\dot\gamma_W(t))$. The common block schedule makes $a_W+b_W$ the same function for every word, with integral $m$. Draw three independent times from the common density $\rho(t)=(a_W(t)+b_W(t))/m$ and sort them as $t_1<t_2<t_3$. The density is continuous, so ties have probability zero. Mark $A$ where $a_W>0$ and $B$ where $b_W>0$, assigning zero-density points arbitrarily. For the ordered marks $L_1,L_2,L_3$, set $r_1=\mathbf1_{L_1=A}$, $r_2=\mathbf1_{L_2=B}$ and $r_3=\mathbf1_{L_3=A}$. Then
+
+$$
+q_W=\mathbb E(r_1r_2r_3)
+=\frac{6}{m^3}I_{\alpha\beta\alpha}(\gamma_W),
+\qquad q_{ABBA}=\frac3{16},\quad q_{BAAB}=0.
+\tag{PF1}
+$$
+
+The sorted density is $6\prod_i\rho(t_i)$. Multiplication by the three mark indicators replaces its numerator by $a_W(t_1)b_W(t_2)a_W(t_3)$, proving (PF1) from (PO4). In $ABBA$ the first and last $A$ contribute $1$ each and the middle two $B$ blocks contribute $2$, giving the value $2$ in (PO6). Both paths use the same sensor, normalization, time density and starting event.
+
+**Conditional slots and the complete channel.** Fix a left prime $p$ and its registered axis $e$, and write $\mu=m_p(T)$, using the same finite base law and calibration for both paths. In slot $i$ set
+
+$$
+\Pr(F_i=f\mid\varepsilon,L_1,L_2,L_3)
+=\frac{1+f\operatorname{sgn}(\mu)r_i\varepsilon_p}{2},
+\qquad \operatorname{sgn}(0)=0.
+\tag{PF2}
+$$
+
+This is the singleton target $c_i=|\mu|r_i e/a_T$ in (FP1). When $\mu\ne0,r_i=1$, it lies exactly on the feasibility boundary, with conditional probabilities $0$ or $1$. Use a private fair sign when $r_i=0$ or $\mu=0$. Draw the base zero, offsets, toggles and auxiliary randomness independently across slots and independently of the route, times and input. Conditional on the marks, this gives the independent slot laws of (FP3). Define $F_2$ before inverting all six middle phases. The register has identity evolution during the route and executes the three native slots after return, each for the common positive duration $\delta_{\rm nat}$.
+
+By (FP2), each sign-weighted slot has Bloch block $|\mu|r_i[e]_\times/2$, transposed in the middle slot. Since $[e]_\times[e]_\times^{\mathsf T}[e]_\times=[e]_\times$, the channel conditional on the marks and total parity $F=F_1F_2F_3=f$ is
+
+$$
+\mathcal C_{r,f}(A)=\mathcal D_4(A)
++f\frac{|\mu|^3r_1r_2r_3}{8}
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A).
+\tag{PF3}
+$$
+
+Apply slot independence conditional on the marks and then average (PF1). The complete output on arbitrary inputs and ancillary systems is
+
+$$
+\begin{aligned}
+\Upsilon_W(A)&=\frac12\sum_{f=\pm1}|f\rangle\langle f|\otimes
+\left[\mathcal D_4(A)+f d_W
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A)\right],\\
+d_W&=\frac{|\mu|^3q_W}{8}
+=\frac{3|\mu|^3}{4m^3}I_{\alpha\beta\alpha}(\gamma_W),\\
+d_{ABBA}&=d=\frac{3|m_p(T)|^3}{128},\qquad d_{BAAB}=0.
+\end{aligned}
+\tag{PF4}
+$$
+
+Total parity is fair for every input, and discarding it gives $\mathcal D_4$. The joint law of the three times is independent of the path. The returns and complete clock profiles agree separately by (PO1)–(PO3), and (FP2) also makes native labels uniform conditional on the marks. The register's total proper and reference times are both $t_{\rm p}+mD+3\delta_{\rm nat}+t_{\rm r}$, and the carrier's proper time is $t_{\rm p}+\int_0^{mD}\sqrt{1-v(t)^2/c^2}\,dt+3\delta_{\rm nat}+t_{\rm r}$. These times are independent of marks and native labels. The model places private sensing, buffering and setting within this common schedule, and supplies the observer with total parity and the final output. Equal predetermined call counts preserve equal total times.
+
+**An exactly accessible ternary experiment.** Choose unit axes $a,b$ with $e\times a=b$, and let the known channel $Q$ rotate Bloch vectors through $\pi/2$ about $e$. On the left register the $f=+1$ conditional channel is $Q\circ\Psi_d$, where $\Psi_d$ has Bloch matrix $\operatorname{diag}(d,d,0)$ in $(a,b,e)$. This is the Pauli mixture with probabilities $1/4+d/2,1/4-d/2,1/4,1/4$ for $I,\sigma(e),\sigma(a),\sigma(b)$, respectively. For $f=-1$ add output conjugation by $\sigma(e)$. Thus drawing
+
+$$
+P_d(+)=\frac14+\frac d2,\qquad
+P_d(-)=\frac14-\frac d2,\qquad P_d(0)=\frac12
+\tag{PF5}
+$$
+
+exactly simulates (PF4) by path-independent processing. The signs $+,-$ select the first two Pauli operations, and $0$ selects fairly between the other two. Generate a fair flag, apply its conjugation and then $Q$, and depolarize the right subsystem. Here $0\le d\le3/(16\pi^3)<1/2$, since $|m_p(T)|\le2/\pi$, so every probability is valid. Conversely, prepare a Bell state of the left register and an auxiliary qubit on each call, undo the flag conjugation and $Q$, measure in the Bell basis, and merge the two outcomes for $\sigma(a),\sigma(b)$ into $0$. This extracts (PF5) exactly. The right register may start in $I_2/2$. This preparation and readout make the ternary variable accessible.
+
+**Optimal risk at every finite call count.** Redraw the three times and all arithmetic randomness independently on every call, retaining the same unknown path. The simulator turns any policy with at most $n$ calls, arbitrary ancillas, entanglement, adaptation and stopping into common processing of $P_d^{\otimes n}$ or $P_0^{\otimes n}$. Pad a stopped policy with unused samples. The Bell experiment extracts every ternary sample, attaining the data-processing bound. The optimal equal-prior average error is exactly
+
+$$
+\begin{aligned}
+R_n^*&=\frac{1-\operatorname{TV}(P_d^{\otimes n},P_0^{\otimes n})}{2}\\
+&=\frac12\sum_{k_++k_-+k_0=n}
+\frac{n!}{k_+!k_-!k_0!}\,4^{-(k_++k_-)}2^{-k_0}
+\min\{1,(1+2d)^{k_+}(1-2d)^{k_-}\}.
+\end{aligned}
+\tag{PF6}
+$$
+
+In particular, $R_0^*=1/2$ and $R_1^*=1/2-d/4$. Scoring the ternary variable as $+1,-1,0$ gives means $d,0$. A sample-mean threshold at $d/2$ and Hoeffding give $R_n\le\exp(-nd^2/8)$. Also $\chi^2(P_d\Vert P_0)=2d^2$, so $\operatorname{TV}\le\tfrac12\sqrt{(1+2d^2)^n-1}$. For fixed $0<\delta<1/2$, this requires $n\ge\log(1+4(1-2\delta)^2)/\log(1+2d^2)$, and the Hoeffding bound gives the sufficient budget $n\ge8\log(1/\delta)/d^2$. Thus the required budget is $\Theta(d^{-2})$ as $d\downarrow0$. At $d=0$ every budget has risk $1/2$. At $d>0$ the two laws have common support at every finite budget, and their optimal error tends to zero with the call count. For $\delta\ge1/2$, zero calls suffice.
+
+**A finite arithmetic origin and the cutoff scale.** The [positive-ordinate certificate](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) gives the first two simple zeros and exhausts the positive zeros below $285$, hence $N(15)=1$. Using the [first-zero interval](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) $14.134725139<\gamma_1<14.134725145$ and $p=2$ gives $m_2(15)=(2/\pi)\cos(\gamma_1\log2)\approx-0.59292196$ and $d\approx0.00488544$, rounded to the displayed digits. Frozen classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line input. The [fixed-frequency Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) and [zero counting and normalization](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) give $m_p(T)=a_T\ell_p+O(e_T)$, where $\ell_p=-2\log p/(\pi\sqrt p)\ne0$, $e_T=o(a_T)$ and $a_T\sim1/\log T$. For a fixed prime and path pair, $d\sim3|\ell_p|^3a_T^3/128$, giving call order $(\log T)^6$ at fixed target error. A coordinate with $m_p(T)=0$ gives the baseline channel.
+
+This deduction composes the explicit ordered moment of the [path-order result](https://github.com/the-omega-institute/trureturing-books/pull/5786) with the [three-slot flagged identity](https://github.com/the-omega-institute/trureturing-books/pull/5674). The [seven-mean terminal tomography](https://github.com/the-omega-institute/trureturing-books/pull/5756) reads the shared terminal rotation. The present slot coefficients receive local path marks. Exact simulation and extraction use the environment-parametrized channel method of Wilde, Berta, Hirche and Kaur, *Amortized Channel Divergence for Asymptotic Quantum Channel Discrimination*, [Section VII.2, equations (239)–(249)](https://arxiv.org/html/1808.01498#S7.SS2), [DOI 10.1007/s11005-020-01297-7](https://doi.org/10.1007/s11005-020-01297-7). The TFT working manuscript [*Ordered Rotor Attention on Lifted Affine Triples*, Sections 3–4](https://github.com/the-omega-institute/ternion-field-transformer/blob/abf01150ec56e2dd57547e9f79a4cd697df868dc/paper/main.tex#L103) studies ordered rotor updates in supervised learning. The quantum register, private sensor, storage and common schedule here are explicit `MODEL` assumptions, with (PF1)–(PF6) giving their mathematical consequences. [Common research question](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
 ### One registered identity reference calibrates all nine entries {#ou-body-holonomy-single-reference}
 

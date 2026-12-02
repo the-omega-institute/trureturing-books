@@ -101,6 +101,7 @@
   - [等权原生门的 Haar 矩分母](appendix-a-native-haar-moment-denominators.md)
   - [G.7 原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
     - [G.7.1 原生门的标架回返检验](appendix-a-native-frame-return-tests.md)
+    - [互补角校准设置的选择](appendix-a-complementary-calibration-design.md)
     - [用两项或三项时钟谐波读取两个 CKM 概率](appendix-a-native-ckm-clock-harmonics.md)
   - [G.8 霍普夫纤维的原生门计时](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 S 弧与外半圆的同耗时原生读数](appendix-g-s-arc-common-native-readout.md)
