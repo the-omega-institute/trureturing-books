@@ -943,6 +943,8 @@ At that scale, the critical-line $k$-coordinate secant bound gives $\|D\|_\infty
 
 For $0<\epsilon\le2/9$, let $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$ and $d_\epsilon=4t_\epsilon/(1+t_\epsilon)$. The top pair at separation $Hd_\epsilon$ can share a report at any scale because its best distance equals $2\epsilon$. Choosing the optimal scale for $d_\epsilon$ excludes any larger separation within the compact set of heights compatible with each report. Its extreme midpoint attains worst-case error $Hd_\epsilon/2$. At zero noise the height is identified exactly. When $\epsilon\ge2/9$, the two band endpoints can share a report at every scale, and returning the band center attains error $H/2$. [Continuous-height derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
 
+See also [four exposures over arbitrary height bands](appendix-g-native-phase-readouts.md#ou-four-exposure-wide-band) and [right-phase resets between preparations](appendix-g-native-phase-readouts.md#ou-fiber-clock-exposure-resets).
+
 [Actual arc-body registration and tangent transport](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) continues the geometric construction and its exact normal clock.
 
 ## The global rational projective reflection of the minimal arc body {#ou-revolved-projective-reflection}
