@@ -818,7 +818,7 @@ $$
 D_3=-\frac{3r_3}{128\sqrt2\,Z},\qquad
 D_2=\frac{r_3}{16\sqrt2\,Z}+\frac{[1-M(L/2)]r_2}{48\sqrt2\,Z}.
 $$
-The full-spectrum cosine loss at the positive delay $L/2$ is strictly positive. Hence the first jump fixes $r_3$, the second fixes $r_2$, and the remainder gives $r_1$. If every record shares one ordinate, the jump ratio is $D_2/D_3=-8/3$. The criterion uses jumps of an ideal population curve. Applying it at finite resolution also requires an error bound for the instrument's derivative estimates. [Prime-power jump readout](#jump-prime-power-clock)
+The full-spectrum cosine loss at the positive delay $L/2$ is strictly positive. Hence the first jump fixes $r_3$, the second fixes $r_2$, and the remainder gives $r_1$. If every record shares one ordinate, the jump ratio is $D_2/D_3=-8/3$. The criterion uses jumps of an ideal population curve. Applying it at finite resolution also requires an error bound for the instrument's derivative estimates. [Prime-power jump in the Poisson trace](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 <a id="jump-clock-prime-fractions-two-exposures"></a>
 
@@ -848,6 +848,24 @@ $$
 \frac{d^2}{192\sqrt2\,Z}\,[1-M(g_k L/d)]\,f_{ij}.
 $$
 At each step the selected pair is the only remaining one with sum frequency $g_i+g_j=d$. Prime-power echoes belonging to earlier terms were removed when those terms were subtracted. On the last step the independent channel argument $4L/3$ lies strictly between $\log2$ and $\log3$ and has no slope jump. The full-spectrum cosine losses in brackets are positive at these nonzero delays. This recovers the three labelled pair fractions and then $f_0$ by subtraction from one. The instrument must cover both sides of each prescribed exposure. Individual jumps may vanish. At $L/3$ the subtractions include the prime power $4$ at multiplier $6$ and the difference frequency $4-1=3$. Positivity of the singleton losses also follows from the jump locations. If $M(u)=1$, positive spectral weights give $\cos(\gamma u)=1$ at every ordinate, making $u$ a period. The nonzero slope jump at $L$ would recur at $L+u$, whereas none of the three selected values of $L+u$ is the log of a prime power.
+
+<a id="jump-clock-prime-fractions-differences"></a>
+
+**How accurately can finite click frequencies resolve the two jumps from the first prime?** `MODEL` Use the [three-channel sharing experiment](#jump-clock-triple-prime-fractions) with calibrated probability and exposure axes. Under schedule $A$, $P$ is the full-spectrum probability that all three detectors register a dark-port click in the same record. It includes the $1/12$ probability that all three cells are active. At either $x=\log(2)/3$ or $x=\log(2)/2$, choose $h$ with $x-2h>0$ so that the only possible jump in $[x-2h,x+2h]$ is at its center. Supply a bound $|P'''|\le B$ on both open sides and an absolute probability error bound $\epsilon$ at each of the four settings.
+
+`ARGUED` An estimate of $D=P''(x+)-P''(x-)$ and its error are
+$$
+\widehat D_h=\frac{\widehat P(x+2h)-2\widehat P(x+h)+2\widehat P(x-h)-\widehat P(x-2h)}{h^2},
+\qquad |\widehat D_h-D|\le 2Bh+\frac{6\epsilon}{h^2}.
+$$
+The right second difference divided by $h^2$ averages $P''$ against a triangular probability density on $[x,x+2h]$ centered at $x+h$. The left difference has the reflected density. Subtraction cancels $P(x)$. Each average lies within $Bh$ of its one-sided limit, and the absolute measurement coefficients sum to $6/h^2$. For positive $B,\epsilon$, the bound is minimized at $h=(6\epsilon/B)^{1/3}$ when the window admits that spacing. Take $n$ independent records at each of the eight settings, scoring whether all three ports were dark. With $\epsilon=\sqrt{\log(16/\alpha)/(2n)}$, Hoeffding's inequality and a union bound give simultaneous coverage of both jumps with probability at least $1-\alpha$.
+
+Write $E_3,E_2$ for the two jump error bounds, $k=\sqrt2\,Z$, and $m=1-M(\log(2)/2)>0$. Substitution in the sharing equations bounds the three fraction errors by $e_3=128kE_3/3$, $e_2=(48kE_2+3e_3)/m$, and $e_3+e_2$, respectively. Add any certified truncation or readout bias to the per-setting $\epsilon$. If $m,k$ are known only within calibration intervals, propagate those intervals with a strictly positive lower bound for $m$. A fixed finite zero catalogue gives a smooth probability curve and requires an error bound relative to the full spectrum. Using $0<h\le10^{-3}$ in both windows excludes every other possible prime-power jump, the nearest candidate being $\log(3)/3$. [Explicit formula and smooth background for the Poisson trace](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+A value of $B$ for $h\le10^{-3}$ follows from the same trace. All arguments $j\ell$ for $j=1,2,3$ lie in $[0.22,1.06]$. On the smooth parts of $[0.2,1.09]$, the bound $|Y|<0.047$ and the explicit formula give $|Y''|\le0.047+2\cosh(1.09/2)+(1-e^{-0.4})^{-1}<6$. Splitting at $\log 2$, every required point admits a one-sided step of length $0.1$ within its smooth piece. Taylor's formula gives $|Y'|\le2(0.047)/0.1+6(0.1)/2<1.25$. Set $U=1.25/Z$, $V=6/Z$. Differentiating the three conditional click probabilities and using $0\le\mathbb E q,\mathbb E q^2\le1$ for $q=(1-\cos(\gamma\ell))/2$ gives $|K'|\le3U/2$ and $|K''|\le3(V+U^2)/2$. Differentiating $12\ell P=\int_0^\ell K$ three times on each open half-window and using $|K-12P|\le1$ gives the bound
+$$
+B=\frac{3(V+U^2)}{24b}+\frac{3U}{8b^2}+\frac{1}{2b^3},\qquad b=0.22.
+$$
 
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
