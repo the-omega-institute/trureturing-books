@@ -305,6 +305,7 @@
         - [E.8.1.18.3 Why quartic order requires at least nine pages](appendix-e-s08-s01-s18-s03-quartic-obstruction.md)
         - [E.8.1.18.4 The two signed fitting heights at the pin](appendix-e-s08-s01-s18-s04-signed-pin.md)
         - [E.8.1.18.5 The rate with three critical terminal pages](appendix-e-s08-s01-s18-s05-three-critical-terminal.md)
+      - [E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps](appendix-e-s08-s01-s19-l1-jung-exact-and-cube-gap.md)
     - [E.8.2 Born weights, dynamics, and ensembles](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 Orbits, observers, and complex structure](appendix-e-s08-s03-orbits-and-structure.md)
 - [Appendix F Exclusion Balls, Face Polarity, and Spin-Factor Orientation Classification](appendix-f.md)
