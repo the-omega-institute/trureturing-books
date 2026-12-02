@@ -553,6 +553,8 @@ $$
 
 用同一初始配对比较两次运行，将两次配对变化的 Frobenius 范数平方相加、开方，再除以初始配对的范数。对所有非零严格收缩配对，所得比值的最小值是 $2\sqrt2/(4\gamma^2+1)$。第一正零点的最小比值约 $0.00353482$，宽度约 $0.49222524$。若直接取 $x=\theta/2$ 作几何宽度，则转角为 $H(x)$，最小比值变为 $\sqrt2(1-\cos H(x))$。这时它乘以 $\gamma^4$ 趋于 $(3\sqrt2-4)/64$。同一组算术标记由此给出两种可校准的实验，一种指定转角，另一种指定边长。[腰部曲率积分、配对极值与真实零点计算](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7362219790)
 
+若每一腿都须沿测地线，可从腰点沿与子午线成 $45^\circ$ 的方向出发，在高度 $h$ 截止。记方位角为 $d$，依次利用 $\varphi=d$ 与 $u=0$ 的反射补成四条全等的边。令 $p=r/\sqrt2$。沿第一边积分联络角得 $\arcsin(p/f(h))-\pi/4$，其余三边贡献相同。所以选择满足 $f(h)=p/\sin(\pi/4+\theta/4)$ 的高度，就能沿四段测地线获得同一标定角。这个高度在 $0<h<1/10$ 内唯一，第一正零点给出 $h\approx0.07104962$。[四段测地线的推导和联络积分](https://github.com/the-omega-institute/trureturing-books/issues/6172#issuecomment-7362426695)
+
 ## 从原生门读数恢复相对旋转
 
 固定门地址 $g$。在每条路线上，把该路的输入送入两种操作次序，测量两个输出之间的平方弦距。两路的输入分别为 $x$ 与 $sx$，带符号的配对差为 $D=C_g(sx)-C_g(x)$。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
