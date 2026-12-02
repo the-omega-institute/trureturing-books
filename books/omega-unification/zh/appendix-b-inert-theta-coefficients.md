@@ -74,6 +74,10 @@ $$
 
 **PROVED / CERT.** 按 $v_p(p)=1$ 归一化赋值，从而 $v_p(\kappa)=-1+1/(p-1)$。对任意整数 $k\ge1$，若两个常数项为零的整指数 $\Psi$ 与 $P_k$ 模 $p^k$ 相等，经 $\kappa$ 缩放后，其指数级数之比的非恒定系数赋值至少为 $k-1+1/(p-1)$。若 $(\Psi-P_k)/p^k$ 的最低非零齐次项中存在单位系数，便达到此界。此高阶比较以给定的同余为前提，并适用于带有上述赋值的系数环。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
 
+**PROVED / CERT.** 在更深的比较中，令 $\Delta=(\Psi-P_k)/p^k$，则 $\Delta^j$ 的前因子赋值为 $j(k-1)+s_p(j)/(p-1)$，其中 $s_p(j)$ 为底数 $p$ 下的数位之和。对给定次数，在该次数可能出现的幂中取最小值。当 $k=1$ 时，达到统一下界的幂恰为 $j=p^a$；当 $k\ge2$ 时，仅 $j=1$ 达到下界。若唯一极小幂在该系数上贡献单位，则达到下界。多幂并列时，是否取等由首项剩余之和决定。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
+
 局部平移的加权乘积具有形式 $\exp(\kappa\Psi_0)\mathcal V$，其中 $\mathcal V$ 整。前两个配对次数为 $p+1$ 和 $p+p^2$，系数分别与 $u_1$ 和 $u_1+u_2$ 成正比。首个 $\sigma_3$ 伙伴出现于次数 $p^3+1$。一般而言，当一对深度的 Frobenius 指数为 $A=2a+1$ 和 $B=2b$ 时，伙伴映射为 $\sigma_1^{|A-B|}$，方向从较大幂指向较小幂。阶乘赋值允许将可被 $\pi$ 整除的指数余项吸收到整因子中。在局部整数代数上，Frobenius 是保格自同构，而在 $r$ 个变量的 $D$ 次截断喷射上乘以 $p$ 的格指标 $p$-adic 指数为 $2\varphi(N)\binom{D+r}{r}$（其中 $[E:\mathbb Q]=2\varphi(N)$）。识别整体标记素数算子还需要额外输入。 [#3721](https://github.com/the-omega-institute/trureturing-books/issues/3721#issuecomment-7258278118)
 
 **PROVED / CERT.** 在此塔上，由 $\sqrt{-839}\mapsto-\sqrt{-839}$ 与 $\zeta_{N_s}\mapsto\zeta_{N_s}^{11}$ 给定的整体自同构 $\tau_{\mathrm{glob}}$ 是所有 $192$ 个因子（共用剩余次数 $f_s$）上剩余域 Frobenius 的唯一整体提升，并置换标准分圆标架的生成元。对整数 $a\ge0$，逐系数的标量或半线性算子具有精确整体像理想 $\mathfrak P^a$（在其余所有有限素点处赋值为零），当且仅当 $[\mathfrak P]^a=1$。该素点的截断喷射指标指数为 $af_s\binom{D+r}{r}$，在所有因子上乘以 $11^a$ 则给出 $192af_s\binom{D+r}{r}$。这些像理想条件规定的是局部赋值。 [#3828](https://github.com/the-omega-institute/trureturing-books/issues/3828#issuecomment-7259925684)
+
+**PROVED / CERT.** 当 $d=839$ 时，该虚二次基域的理想类群是阶为 $33$ 的循环群，任一位于 $2$ 上方的素理想均给出生成元。各分圆层在 $11$ 处的剩余次数为 $f_s=2^{s+2}3^{\lfloor\log_3 s\rfloor+5}$，在 $s=0$ 时沿用上述约定。向发生分裂的虚二次子域取范数可证，标记素理想的类阶为 $32760/\gcd(32760,f_s)$ 的倍数。所得因子在 $s=0$ 时为 $910$，在 $s\ge1$ 时为 $455$。因此各层的标记素理想均不是主理想。 [#5737](https://github.com/the-omega-institute/trureturing-books/issues/5737#issuecomment-7341885348)
