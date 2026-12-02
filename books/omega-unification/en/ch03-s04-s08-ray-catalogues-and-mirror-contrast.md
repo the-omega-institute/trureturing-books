@@ -1057,6 +1057,17 @@ A(PQ)=A(P)+A(Q)+\tfrac12\det(D_P,D_Q).
 $$
 Each constant segment has zero area by itself. Exchanging two such segments preserves total distance and proper time and reverses the signed area. For half a beat each at $(r,q)=(3/5,4/5),(4/5,3/5)$, both orders end at $(7/10,7/10)$. Slow then fast gives $-7/200$ and fast then slow gives $7/200$. Replacing path concatenation by addition of the endpoints discards this signed determinant term.
 
+<a id="mirror-arc-two-segment-shared-zero-covariance"></a>
+
+**The [two speed orders](#mirror-arc-clock-spatial-signed-order-area) agree in total proper time at every frequency. What survives when the observer cuts the record at half a beat and shares one zero between segments?** `MODEL` The clock rates on the two half beats are $4/5$ and $3/5$ in opposite orders on the two routes. Subtracting route B from A gives segment delays $D_1=1/10$ and $D_2=-1/10$. Use the same signed ordinate $\gamma$ in separate referenced phase measurements of the two delays. The quadrature result $Y_j$ is $\pm1$, with conditional mean $\sin(g\gamma D_j)$. Prepare the two probes independently given $\gamma$. The whole-route relative phase is always one because total proper time agrees.
+
+`ARGUED` Zero pairing makes each individual mean vanish. Sharing the ordinate gives the product mean
+$$
+\mathbb E(Y_1Y_2)=-\mathbb E\sin^2(g\gamma/10)
+=-\frac{1-F_\eta(g/5)}2 .
+$$
+Independent zero draws on the two segments give zero mean product. By the [full-spectrum explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes), the shared-clock covariance meets its first positive prime corner at $g=5\log2$, with right-minus-left derivative jump $\eta\log2/(10Z\sqrt2)$. This test uses paired records from each trial. Averaging the two segments separately discards their correlation.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
