@@ -739,6 +739,25 @@ $$
 
 用 $\Pr_\lambda(K<k)=e^{-\lambda}\sum_{a=0}^{k-1}\lambda^a/a!$ 检验每个区间端点即可复算。表给的是以 $p_r$ 缩放的渐近常数。例如完整谱、内积延迟在风险 $5\%$ 时要约 $7.5435/p_r$ 次记录，明显区别于零延迟参考的 $\log10/p_r$。
 
+<a id="mirror-hurwitz-pell-full-spectrum-sample-bracket"></a>
+
+**平方延迟很小时，如何认证完整谱的样本需求？** `ARGUED` 对[Pell 中点暗端实验](#mirror-hurwitz-pell-zero-dark-samples)，记完整谱 $Y=ZM$、$p=(1-M)/2$。取 $S=1/8$，在 $0<s<S$ 用[首个素数之前的显式方程](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。写 $V(x)=Y(x)-\tfrac12\sinh x\log x$，则 $V(0)=Z$，且 $V''-V=f$，其中
+$$
+ f(x)=-2\cosh(x/2)+\frac{e^{x/2}}{2\sinh x}
+             -\frac{\cosh x}{x}+\frac{\sinh x}{2x^2}.
+$$
+在 $(0,S]$ 上 $-2<f<-3/2$。可先消去 $1/(2x)$，再用 $x\le\sinh x\le x\cosh S$、$0\le\sinh x-x\le x^3\cosh S/6$、$0\le\cosh x-1\le x^2\cosh S/2$ 及 $x/2\le e^{x/2}-1\le x e^{S/2}/2$ 夹逼各差项。
+
+令 $r=\sinh s/\sinh S$，$J=1-\cosh s+r(\cosh S-1)$。区间上 $-\partial_x^2+1$ 的零边值格林核 $G(s,x)$ 非负，其对 $x$ 的积分为 $J$，因为 $J$ 两端为零且 $-J''+J=1$。将解写成两端值的齐次插值减去 $\int Gf$，得到
+$$
+ p(s)=\frac J2+rp(S)+
+ \frac{\tfrac12\sinh s\log(S/s)+E}{2Z},
+ \qquad -2J\le E=\int_0^S G(s,x)f(x)\,dx\le-3J/2 .
+$$
+在 $S$ 只需一次谱校准。用前 10142 个正高度的 $Z_n,P_n(S)$ 区间和 $Z<0.04614$，遗漏暗端分子在 $[0,Z-Z_n]$ 中，所以 $P_n(S)/0.04614\le p(S)\le1-(Z_n-P_n(S))/0.04614$，外向舍入给出 $0.59428546<p(S)<0.60015014$。[完整质量界](#mirror-native-paired-heights-at-log-four)
+
+`CERT` 取平方延迟 $s=1/(4D_r^2)$ 和等先验风险 $5\%$，在上式代入 $\inf Z_n\le Z\le0.04614$ 后，以 $\lceil\log10/[-\log(1-p)]\rceil$ 转成记录预算。对 $D_r=17,99,577$，完整谱的最少记录数分别位于闭区间 $[85,87]$、$[1801,1824]$、$[44231,44724]$。对 $D_r=99$，$p(s)$ 位于 $(0.00126161,0.00127822)$。相比之下，该分母的同一前缀单独归一时需要 32,075 次。该区间估计同时使用谱质量及显式方程，适用于按所给零点律独立采样的探测器。
+
 <a id="mirror-native-register-axis-ambiguity"></a>
 
 **把所有地址的六个素数指数分别相加，能否判定三步后回到原来的轴？** `MODEL` 用 §38.18 的平方自由地址 $N\mid30030$ 代表已选的双侧旋子。这里测量的是 $i,j,k$ 的无向轴。右因子对三个轴的置换总是两个相反三循环中的一个。记 $\chi(N)=(N\mid71)$ 为模 71 的勒让德符号。它在地址素数 $2,3,5,7,11,13$ 上依次为 $+,+,+,-,-,-$。若右卦的三个符号为 $\beta_l$，则 $\chi(N)=-\beta_1\beta_2\beta_3$。直接共轭 $i$ 可见，它流向 $j$ 轴当且仅当 $\beta_1\beta_2\beta_3=1$。因此选定三循环的正向后，字中各步的有向步长为 $\chi(N)$ 或统一取其负号，终轴回返恰当这些步长之和模三为零。
