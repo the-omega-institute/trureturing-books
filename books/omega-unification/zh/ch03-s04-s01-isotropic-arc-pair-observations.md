@@ -52,7 +52,9 @@ $$
 
 若在同一条实现轨迹上保留中间位置与末位置，交叉项可以在二阶就恢复入射线。以下是圆球模型内的手算。固定共同的续接起点 $v$ 和校准标架，令 $P=tt^{\mathsf T}$ 为入射单位切向 $t\in v^\perp$ 的射影。记 $X_1,X_2$ 为两次续接位置在 $v^\perp$ 上的投影，$s=\sin d$、$c_e=\cos e$。则 $X_1=sE$、$X_2=sc_eE+\sin e\,J$，其中 $E$ 在 $t^\perp\cap v^\perp$ 的单位圆上均匀，给定 $E$ 后 $J$ 在 $E^\perp\cap v^\perp$ 的单位圆上均匀。圆上的二阶矩是平面投影的一半，且 $\mathbb E(J\mid E)=0$。因此中间点二阶矩对 $P$ 的系数为 $-s^2/2$，而在上述盲角 $\tan^2e=2s^2$，末点二阶矩对 $P$ 的系数为零。
 
-第二快门若每次只读一个有向轴坐标，仍可保留这项配对信息（圆球模型，手工推导）。每组在同一轨迹上把 $X_1$ 与标定轴 $n$ 上的末点有号读数相乘，再报告平均向量 $k(I-P)n$，其中 $k=s^2c_e/2>0$。第二框可以逐次绕 $n$ 转动，因为轴向坐标逐次守恒。只交付这一列时，垂直于 $n$ 的入射线全部同读。另用同一制备律取一组试次，在另一根标定轴上读数，组成 $C(P)=k(I-P)N$，其中 $N=(n_1,n_2)$ 的两列都是单位向量。令 $m=|n_1\cdot n_2|<1$。取谱范数，锐增益为
+`MODEL` 第二快门若每次只读一个有向轴坐标，仍可保留这项配对信息（圆球模型，手工推导）。每组在同一轨迹上把 $X_1$ 与标定轴 $n$ 上的末点有号读数相乘，再报告平均向量 $k(I-P)n$，其中 $k=s^2c_e/2>0$。第二框可以逐次绕 $n$ 转动，因为轴向坐标逐次守恒。只交付这一列时，垂直于 $n$ 的入射线全部同读。另用同一制备律取一组试次，在另一根标定轴上读数，组成 $C(P)=k(I-P)N$，其中 $N=(n_1,n_2)$ 的两列都是单位向量。令 $m=|n_1\cdot n_2|<1$。[配对探轴的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353053608)
+
+`ARGUED` 取谱范数，锐增益为
 
 $$
 k\sqrt{1-m}\,\|P-P'\|_{\rm op}\le \|C(P)-C(P')\|_{\rm op}\le k\sqrt{1+m}\,\|P-P'\|_{\rm op}.
@@ -70,9 +72,9 @@ $$
 
 这个增益大于 $s^2/2$ 且小于 $1$，所以最优读出仍收缩，反演的增益为 $1/G$。如果将两时刻的样本独立重配，交叉项为零，最大增益回到 $s^2/2$。例如 $\sin^2d=1/6$ 时，$\cos^2e=3/4$，保留配对使最大增益从 $1/12$ 提高到 $1/8$。精确读数恢复的是同一校准标架中的无向入射线。两条历史只要有相同的入射线，即使入射方向相反，也给出同一个配对读数。
 
-若两根探轴的倍率可分别漂移，精确辨识与带噪分辨会有不同的尺度。固定两根已配准的正交轴 $n_1,n_2$，将上述互矩沿轴的两列分别读成 $y_j=\lambda_j(I-P)n_j$，其中有效倍率 $\lambda_j\in[\ell,u]$ 包含互矩的公共因子，且 $0<\ell<u$。将 $n_j$ 投到非零报告张成的直线上便还原该投影列，零报告对应零投影列。两根探轴上的投影列共同确定无向入射线。
+`MODEL` 若两根探轴的倍率可分别漂移，精确辨识与带噪分辨会有不同的尺度。固定两根已配准的正交轴 $n_1,n_2$，将上述互矩沿轴的两列分别读成 $y_j=\lambda_j(I-P)n_j$，其中有效倍率 $\lambda_j\in[\ell,u]$ 包含互矩的公共因子，且 $0<\ell<u$。将 $n_j$ 投到非零报告张成的直线上便还原该投影列，零报告对应零投影列。两根探轴上的投影列共同确定无向入射线。 [倍率区间与反演界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353057223)
 
-**手工推导。** 用谱范数比较线距 $\delta=\|P-P'\|_{\rm op}$ 与报告差。同一固定校准的正向增益介于 $\min_j\lambda_j$ 与 $\max_j\lambda_j$。若两候选各自选倍率，所有相距 $\delta$ 的入射线的最小报告差满足 $\tfrac{\ell}{2}\delta^2\le\Delta_{\min}(\delta)\le\ell\delta$。对单列，设未缩放的投影长为 $a\ge b$、相差 $d_j$、方向夹角为 $\phi$，则 $d_j\le|\sin\phi|$。若 $b\le a\cos\phi$，有 $d_j\le a$，报告的横向差至少为 $\ell a|\sin\phi|\ge\ell d_j^2$。否则最小差由两倍率均取 $\ell$ 达到，也至少为 $\ell d_j^2$。零列直接满足这个界。两探轴平面与两候选线所张的平面有交线，$P-P'$ 在后者的两个奇异值都为 $\delta$，所以 $\max_j d_j\ge\delta/\sqrt2$。
+`ARGUED` 用谱范数比较线距 $\delta=\|P-P'\|_{\rm op}$ 与报告差。同一固定校准的正向增益介于 $\min_j\lambda_j$ 与 $\max_j\lambda_j$。若两候选各自选倍率，所有相距 $\delta$ 的入射线的最小报告差满足 $\tfrac{\ell}{2}\delta^2\le\Delta_{\min}(\delta)\le\ell\delta$。对单列，设未缩放的投影长为 $a\ge b$、相差 $d_j$、方向夹角为 $\phi$，则 $d_j\le|\sin\phi|$。若 $b\le a\cos\phi$，有 $d_j\le a$，报告的横向差至少为 $\ell a|\sin\phi|\ge\ell d_j^2$。否则最小差由两倍率均取 $\ell$ 达到，也至少为 $\ell d_j^2$。零列直接满足这个界。两探轴平面与两候选线所张的平面有交线，$P-P'$ 在后者的两个奇异值都为 $\delta$，所以 $\max_j d_j\ge\delta/\sqrt2$。
 
 近探轴处有锐极限 $\lim_{\delta\downarrow0}\Delta_{\min}(\delta)/\delta^2=\frac{\ell u}{u-\ell}$。报告差若为 $O(\delta^2)$，对 $d_j\ge\delta/\sqrt2$ 的一列，由横向差下界 $\ell a d_j$ 知两线都趋于该探轴，$a,b=O(\delta)$ 且 $d_j/\delta\to1$。报告长度相差 $O(\delta^2)$，故 $b\ge\ell a/u-O(\delta^2)$，两方向相差 $O(\delta)$，从而 $a-b=\delta+o(\delta)$。再用横向差下界即得所示系数。取两线都在 $n_1$ 与探轴平面法线张成的平面内，离 $n_1$ 的角分别为 $\arcsin r$、$\arcsin(\ell r/u)$，并将该列倍率取为 $\ell,u$。第一列等长，第二列相同，由此逼近该系数。半径 $\eta$ 的误差球内，任两条兼容线相距至多 $2\sqrt{\eta/\ell}$。近轴两报告的中点给出了平方根阶的取界例。
 
@@ -756,9 +758,7 @@ $$
 `ARGUED` 有理闭路对的相对转角满足 $z=e^{i\alpha}$，其中 $0<\alpha<\pi$。$z$ 的本原多项式是 $390625Z^2-482126Z+390625$，两根的模均为 $1$，故其绝对对数 Weil 高度为 $\log625$。对整数 $k\ge1$，取最接近 $k\alpha/(2\pi)$ 的整数 $m$，并固定 $\log z=i\alpha$、$\log(-1)=i\pi$。非零对数线性型 $\Lambda=k\log z-2m\log(-1)$ 满足 $|\Lambda|\le\pi$。用 Baker–Wüstholz 的修正高度，两个底数的高度分别为 $\log625$ 和 $\pi/2$，整数系数的修正高度至多为 $\log(2k)$。因此可取
 
 $$
-\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2},
-\qquad
-|1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
+\nu=18\cdot3!\cdot2^3\cdot64^4\log 8\cdot\log625\cdot\frac{\pi}{2}, \qquad |1-z^k|\ge\frac{2}{\pi}|\Lambda|>\frac{2}{\pi}(2k)^{-\nu}.
 $$
 
 [原刊定理，页 19–22](https://gdz.sub.uni-goettingen.de/dms/resolveppn/?PPN=GDZPPN002210908) · [附录 C 的频率分离](appendix-c.md)

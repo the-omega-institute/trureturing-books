@@ -807,9 +807,7 @@ Write the clock angle as $h=zn+yw$, with $w$ the normalized direction of $(\thet
 Set $F(z,t,\delta)=\lambda(zn+y_s w,t,\delta)$ and $z_f=n^{\mathsf T}h_f$. At $z_f$ we have $F_z=0$. Implicit differentiation of the tangential stationarity equation gives $F_{zz}=\lambda_{zz}-\lambda_{zy}^2/\lambda_{yy}$, the Schur complement of the angle Hessian after eliminating the tangential variable. Write $D_\delta=n^{\mathsf T}M_\delta^{-1}n$, so $F_{zz}(0,0,\delta)=2/D_\delta$. Integrating twice in $z$ gives the exact excess in the squared reading
 
 $$
-F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta),
-\qquad
-J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
+F(z,t,\delta)-F(z_f,t,\delta)=(z-z_f)^2 J(z,t,\delta), \qquad J=\int_0^1(1-s)F_{zz}(z_f+s(z-z_f),t,\delta)\,ds .
 $$
 
 The factor $J$ is positive and analytic, with $J(0,0,\delta)=1/D_\delta$. The scan minimum equals the free minimum precisely when the scan segment contains the free minimizing angle. [Positive-block minimization in OMEGA MATH](https://github.com/the-omega-institute/trureturing-books/blob/b13e90384cc1836301cae0544c606526c03b194d/books/omega-math/en/ch12-algebraic-extensions-and-schur-positivity.md#thm-ch12-schur-minimum)
@@ -876,9 +874,7 @@ For the second bound, expand $P(t)-P(0)$ at zero. The full-band remainder is at 
 Let $S=R-\Lambda_\eta I$. Subtract $\Lambda_\eta$ from the trial's squared Rayleigh quotient. Its numerator is $2\Re\langle Sx,v(t)\rangle+v(t)^*Sv(t)$ because the pole term cancels. The numerator is zero at the center and nonnegative on both sides, so $\Re\langle Sx,v'(0)\rangle=0$. Also $R^2\preceq5R$ gives $\|Sx\|\le\sqrt5 W+W^2$. With $r_0=1/4000$ and $Z=11.72+231r_0$, for $|t|\le r_0$ this yields
 
 $$
-0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta
-\le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2
-\le700t^2 .
+0\le\lambda_\eta(\theta_*+th,0,M_*)-\Lambda_\eta \le\frac{5Z^2+462(2.25W+W^2)}{(1-r_0Z)^2}\,t^2 \le700t^2 .
 $$
 
 Use the same pole-preserving correction when the deficit varies. Each of the three softened edges contributes a Laplacian of norm at most $2$, so $\|\partial_\delta P\|\le6/0.915<7$. Correcting a unit minimizer at one endpoint to a trial at the other changes the input by less than $41|\Delta\delta|$. The starting minimum lies in $[0,5]$, so the same quotient expansion bounds the one-sided error by $5(2+41|\Delta\delta|)41|\Delta\delta|/(1-41|\Delta\delta|)^2$. Interchanging the endpoints gives an absolute error of at most $500|\Delta\delta|$. Taking the minimum over layouts preserves this bound.
@@ -902,8 +898,7 @@ Positive definiteness first confines the qualifying phases to $\theta_f+O(\eta^4
 Use the fast kernel on the fixed coordinate axes for every orientation. A displacement crossing the ellipse boundary must reach at least the distance to the nearest boundary point, and the ball of radius $h/2$ about that point lies in the tube. These two distance bounds give the same brackets and complex second-derivative estimate uniformly under rotation. Applying the modewise Landau estimate and the disc-weighted tail above, absorb the inner-strip error for the boundary weight first and then bracket the closed window. This gives
 
 $$
-\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\}
-=N(T)\frac{rs}{4\pi}+O(Tr).
+\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\} =N(T)\frac{rs}{4\pi}+O(Tr).
 $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.

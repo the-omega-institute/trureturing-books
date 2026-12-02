@@ -382,6 +382,35 @@ Join two full labels when they can share a report. All labels compatible with a 
 
 For $\eta\ge\eta_1$ and $\varepsilon<\varepsilon_1$, the eight components are the exact midpoints. The trial count for $75\%$ success under each order still satisfies $\lambda_H^2 n_{75}\to 0.337457117\ldots$. For $\varepsilon_1\le\varepsilon<\varepsilon_2$, the two components are the parity classes. The positive-parity probability gap is $S(H)=\sum_g B_g(H)$ from above. Along windows with $S(H)\neq 0$, we have $n_{75}S(H)^2\to(\Phi^{-1}(3/4))^2$. When $S(H)=0$, the component laws agree and no trial count achieves $75\%$ success under both orders uniformly over instruments. The frozen theorem establishing classical RH [@thm-ou-ch03-imported-rh] places every nontrivial zeta zero on the line of real part $1/2$. The [sharp-cutoff Landau estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives the preparation remainder $R_H=o(\lambda_H)$. [Spanning tree construction and rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7338387957)
 
+#### When the midpoint instrument cannot read the endpoint {#ou-native-midpoint-shared-law}
+
+The exact minimum above allows the instrument to use the pair $(g,L)$, where $L$ is the nominal midpoint line, when it generates the noisy line $Y$. A midpoint instrument that reports before the endpoint is available has a different constraint. Its conditional law of $Y$ given $(g,L)$ is a function of $L$ alone and is common to both orders. In both experiments the decoder reads $(g,Y)$. The second constraint describes an instrument with no additional per-trial inputs correlated with $g$.
+
+Keep $\varepsilon_1\le\varepsilon<\varepsilon_2$. Coarsen $Y$ to a compatible edge, using a fixed ordering to resolve singleton reports. This coarsening uses $Y$ alone, so it respects the shared law and decreases information by conditional Jensen. Conversely, any vertex-to-edge allocation is realized by using an admissible common report for each edge. The two parities are disjoint in the report space.
+
+For a fixed midpoint parity, all four words have the same eight compatible endpoints. The identity and the coordinate half turns form a normal subgroup of the projective tetrahedral rotation group. The four midpoint rotors are one coset of this subgroup. The eight right words fill the two cosets that contain third turns. Multiplication of a fixed midpoint rotor by their inverses therefore gives the same two endpoint cosets throughout its parity. For each nominal line $i$ let $x_i\in\mathbb R^8$ have as coordinates the contrasts $D$ at its eight endpoints. The joint baseline mass of each compatible endpoint and line is $p_0=1/64$.
+
+Write $f_{i,e}$ for the mass, per compatible endpoint, that line $i$ sends to an incident edge $e$. Each row has sum $p_0$ and is shared across the eight endpoints. At an edge with positive mass $F_e=\sum_i f_{i,e}$, the conditional mean vector has numerator $\sum_i f_{i,e}x_i$ and denominator $F_e$. Thus the information erased from this parity equals
+
+$$
+\min_{z_e}\sum_{i,e\ni i} f_{i,e}\|x_i-z_e\|^2.
+$$
+
+Each $z_e$ may be restricted to the convex hull of the four $x_i$. The objective is linear in the allocation on a compact product of simplices and convex in the centers. The convex minimax theorem exchanges maximum erasure over allocations with minimum over centers. Maximizing an individual row puts its mass at an incident edge with largest squared residual. Bounding each such residual's norm by $r_i$ leaves one condition on each edge $ij$. The balls about $x_i,x_j$ with radii $r_i,r_j$ intersect precisely when $r_i+r_j\ge\|x_i-x_j\|$. An intersection point on the segment joining their centers lies in the required convex hull. The sharp result is therefore
+
+$$
+I_{\rm line}=I_{\rm joint}
+-\frac1{64}\sum_{\text{parities}}
+\min_{\substack{r_i\ge0\\r_i+r_j\ge\|x_i-x_j\|\ (ij\text{ an edge})}}
+\sum_{i=0}^3 r_i^2 .
+$$
+
+Here $I_{\rm joint}$ is the noiseless joint information at the start of this section. The minimum over instruments is attained since the finite allocation set is compact and each edge contribution tends to zero as its mass tends to zero.
+
+The registered six prime weights give $1.471998096766<I_{\rm line}<1.471998096790$. To reproduce the bound, group the 64 contrast values $D(m,b)$ by parity, line, and endpoint. Enclose each weight using the logarithm series and square-root brackets as above, then form the vector differences at the rational midpoint weights. The squared edge distances are rational. Enclosing their square roots outward yields two radius programs per parity whose minima bound the exact radius minimum at the midpoint weights. A radius program is solved by projecting the origin onto each independent set of active constraint rows and taking the smallest feasible squared norm. To propagate the weight errors, let $x,y$ be two full contrast tables and let $\|\cdot\|_0$ be the common baseline norm. For each fixed instrument the change in information is at most $(\|x\|_0+\|y\|_0)\|x-y\|_0$ by contraction of conditional expectation. The same bound applies to the minima.
+
+The contrast uses the registered bilateral gates and the equal-time observation model of the [three-dimensional Clifford–Hopf manifold](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3). The higher information lower bound comes from restricting the instrument input. Frozen classical RH and the sharp-cutoff Landau estimate still supply the uniform arithmetic remainder.
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
@@ -638,37 +667,7 @@ With the full $64$-instruction alphabet, the numbers of actions with shortest wo
 
 Does the equal-time property of the Taiji S-arc determine its dividing point? Split the horizontal diameter of a disk of radius $R$ into two intervals. Draw a semicircle on each interval as diameter, the first above the line and the second below it. Write their radii as $pR,(1-p)R$, with $0<p<1$. The two arcs have the same downward unit tangent at their join. For every $p$ the total length is $\pi R$, equal to the outer semicircle. At a common speed, elapsed time is therefore insensitive to the split.
 
-Area and curvature distinguish the splits. The upper region occupies half the disk less the first semicircular area plus the second, a fraction $1-p$ of the disk. The lower region occupies the fraction $p$. Equal areas therefore select $p=1/2$ uniquely. An alternative reading is the bending energy $E=\int\kappa_g^2\,ds$. On a semicircle its value is $\pi$ divided by the radius. Relative to the outer semicircle, the total for the two portions has ratio
-
-$$
-\frac{E_{\rm S}}{E_{\rm outer}}=\frac1p+\frac1{1-p}=\frac1{p(1-p)}\ge4.
-$$
-
-Equality occurs only at the symmetric split. This dimensionless formula relates the bending energy directly to the measured area fraction. Predicting a physical clock that also responds to acceleration or bending energy requires a coupling law for that response.
-
-`MODEL` The Hopf transport in §38.18 of *Quantum Geometry* gives another way to read the dividing point of the constant-speed S-arc. In its complex position chart take the outer radius $R>0$, and split the diameter into the fractions $p,1-p$ with $0<p<1$. Use the upper semicircle first and the lower one second. Both routes have the same length. With the connection $A=\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$, write $e^{-i\Phi_R(p)}$ for the horizontal phase of the S-arc relative to the upper outer semicircle. The positive half-disk flux for a disk of real center $c$ and radius $r$ is
-
-$$
-J(c,r)=\frac{\pi}{2}\left[1-\frac{1+c^2-r^2}{\sqrt{(1+c^2+r^2)^2-4c^2r^2}}\right].
-$$
-
-Then $\Phi_R(p)=J(0,R)-J((1-p)R,pR)+J(pR,(1-p)R)$. As $p$ increases, the first inner disk grows and the second shrinks. Since $dA=2\,dx\,dy/(1+|z|^2)^2$ is positive, the phase angle decreases strictly from $2\pi R^2/(1+R^2)$ to zero.
-
-`ARGUED` At the Cayley radius $R=1$ [@thm-ou-ch03-imported-rh], let both base paths traverse the radial length element $w(|z|^2)|dz|$ at the same fixed speed. Write $x=(1-2p)^2$ and let $H(x)$ denote the normalized time of the inner route. The outer route has normalized time $w(1)$. Equal times for every split characterize a constant density. One symmetric split can miss a varying density. [Reconstructing the clock from all split times, with error bounds](appendix-g-s-arc-common-native-readout.md#ou-split-scan-radial-clock-inversion)
-
-The standard Hopf connection still supplies an independent fiber phase. For an interior split $0<p<1$, if the left frame is fixed and compensation uses native pure-right words after timing, equality of the oriented two-axis endpoint readings requires $\Phi_1(p)$ to be an integer multiple of $\pi/2$. Strict phase monotonicity selects exactly $p=1/2$. Thus equality of both clocks and frames additionally requires $H(0)=w(1)$. The radial sphere clock $w(y)=c/(1+y)$ gives $H(0)/w(1)=\sqrt2$, whereas the constant planar-speed clock gives one. These comparisons use a known speed, a shared initial phase and fixed endpoint frames. The complete split scan reconstructs the radial length density. [Radial sphere clock and phase calibration](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
-
-**When are the two equal-duration routes equivalent in the endpoint readings?** Take the symmetric S split $p=1/2$. The two inner-disk contributions cancel in the formula above, leaving $\Phi=\pi R^2/(1+R^2)$. Starting with the same fiber phase, if the horizontal lift of the outer semicircle arrives at $q_{\rm out}$, the S-arc lift arrives at $q_{\rm out}e^{-i\Phi}$. With the planar arclength clock and a shared constant speed, both arrive at the same time. Apply the same left calibration at the endpoint to send the outer lift to a known $q_*$ and preserve the right phase difference. Choose $R_{q_*}i$ with positive, distinct coordinate magnitudes and use the [four gate readings at three equally spaced phases](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification). Quaternion conjugation doubles the spinor phase angle, so the two common phases differ by $-2\Phi$. Use a shared clock origin and starting phase, or compensate for a known relative difference.
-
-Allow a different unknown Hurwitz gate on each route. The exact endpoint readings can coincide exactly at $R=1$. At that radius $-2\Phi=-\pi$, and a right factor $B$ on the outer route can be matched by $Bi$ on the S route. For finite positive $R$ the phase satisfies $0<\Phi<\pi$, so a zero phase difference cannot occur. With the same gate on both routes, the exact records differ at every finite positive radius. The comparison uses the equal duration, the common endpoint Hopf fiber and the specified readings.
-
-Impose an axial phase $v$ at the endpoint. In the canonical frame $Q=(1+j)/\sqrt2$ at $R=1$, native gate words compensate every quarter turn. Use an angular comparator that measures projective spinor distance to the reference after the best native bilateral gate correction. Its reading is $r=d(v,(\pi/2)\mathbb Z)$. Both $v=\pi/24$ and $v=\pi/12$ pass a fixed tolerance of $\pi/8$. Now draw $\Theta\in(0,\pi)$ independently on each trial with density $\tfrac12\sin\theta$ and set the tolerance to $\Theta/4$. The probability of exceeding it is $\Pr(\Theta<4r)=(1-\cos 4v)/2$. The two inputs give probabilities $(2-\sqrt3)/4$ and $1/4$, respectively. If each trial independently resamples the height $|\Gamma|$, sets $v=s|\Gamma|$, and draws its tolerance independently of the height, trial averages estimate the mean cosine $\mathbb E\cos(4s|\Gamma|)$ at delay $s$. For the Poisson preparation the zero clock supplies the sampling weights. [Angular-tolerance calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7274428106)
-
-With $x=R_{q_*}i$, set $\mu=\min_j|x_j|$, $\eta=\min_{j\ne k}\bigl||x_j|-|x_k|\bigr|$ and $m=\sqrt{1-\max_j|x_j|^2}$. The [three-phase protocol](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification) gives the imbalance gap bound $c=\min(\mu,\eta,\sqrt{3/2}\,m)$ between distinct gate classes. With gates allowed to differ, any records from different routes are separated by at least
-$$
-\min\bigl(c,\,\sqrt3\,m\min(|\sin\Phi|,|\cos\Phi|)\bigr).
-$$
-Different gate classes are separated by $c$. Within one class the phase difference is $-2\Phi$ or $-2\Phi+\pi$. A total memory-fraction error per reading below one quarter of the lower bound suffices to distinguish the routes. Near $R=1$, the leading term of $|\cos\Phi|$ is $\pi|R-1|/2$. Using the same gate or its compensating right half-turn gives the upper bound $2\min(|\sin\Phi|,|\cos\Phi|)$, so the ideal separation tends to zero in proportion to the radius error. If the radius is assigned by the Cayley calibration $R=|(\rho-1)/\rho|$, classical RH puts every nontrivial zeta zero at this coincidence.
+Length reads only the sum of the two radii. The upper and lower regions occupy fractions $1-p$ and $p$, so equal areas select $p=1/2$. Under horizontal transport for the standard Hopf connection the two equal-duration routes at this split still differ by the phase angle $\pi R^2/(1+R^2)$. Comparing oriented endpoints also requires a reference phase and a probe. [Split fractions, curvature, and endpoint transport](appendix-g-s-arc-common-native-readout.md#ou-s-arc-area-and-endpoint-phase)
 
 ## Observers and frame transport along orthogonal arcs {#orthogonal-observer-frame-transport}
 
