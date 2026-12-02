@@ -177,7 +177,7 @@ $$
 $$
 The at most $2^{2n}$ terms have the same normalized logarithmic limit as their largest term at speed $n^2$. The denominator in each minor contributes $-\bar\ell_\rho$ at this speed. Hence the limit is $F_\rho(b)$.
 
-Finally put $x_j=n^{-1}\log((1-\nu_j)/\nu_j)$ for the restricted occupation eigenvalues. The interpolation estimate places them in a common compact interval. Each logarithmic determinant factor divided by $n$ differs from $(b-x_j)_+-(-x_j)_+$ by at most $2\log2/n$. Every subsequential empirical limit therefore has this transform equal to $F_\rho$. Differentiating twice in distributions identifies it uniquely as $F_\rho''$. The single-mode formula gives the asserted $\mathcal H_\rho(a)$ and convergence uniform on compact $a$ intervals. The upper bound $C_\rho/\sqrt a$ rules out an atom at zero and gives the large-$a$ limit. Differentiating the integral at zero gives $-\tfrac12\int |x|\,dF_\rho''(x)=-D_\rho$ by the finite determinant derivative. Evaluating the constrained energy explicitly at a general positive $a$ remains open.
+Finally put $x_j=n^{-1}\log((1-\nu_j)/\nu_j)$ for the restricted occupation eigenvalues. The interpolation estimate places them in a common compact interval. Each logarithmic determinant factor divided by $n$ differs from $(b-x_j)_+-(-x_j)_+$ by at most $2\log2/n$. Every subsequential empirical limit therefore has this transform equal to $F_\rho$. Differentiating twice in distributions identifies it uniquely as $F_\rho''$. The single-mode formula gives the asserted $\mathcal H_\rho(a)$ and convergence uniform on compact $a$ intervals. The upper bound $C_\rho/\sqrt a$ rules out an atom at zero and gives the large-$a$ limit. Differentiating the integral at zero gives $-\tfrac12\int |x|\,dF_\rho''(x)=-D_\rho$ by the finite determinant derivative. For $0<\rho<1$, evaluating this constrained energy explicitly at a general positive $a$ remains open.
 
 **The least occupied mode.** Write $B_\rho=\max\operatorname{supp}\omega_\rho$. The outer edge of the scaled log-occupation spectrum is
 $$
@@ -197,4 +197,36 @@ This is the endpoint cofactor formula already used in bounding $x$. The norm of 
 All finite paths are compressions of a two-sided operator in the hull. The common spectrum is the support of its density of states: any open spectral interval meeting the spectrum has a positive diagonal contribution somewhere for a nonnegative continuous function supported there, and continuity and minimality give positive invariant average. Thus $B_n\to B_\rho$ uniformly by weak convergence and compression, with norm comparison for varying couplings. For either endpoint amplitude at $\pm B_n$, the transfer estimate at $\pm B_\rho$ and the fixed-block continuity argument give a lower bound $C_\varepsilon^{-1}n^{-1/2}e^{-2\varepsilon n}$, after adjusting $\varepsilon$. Indeed all interior amplitudes of the unit eigenvector are propagated from that endpoint, and the determinant-one transfers have equal forward and inverse norms. For arbitrary words tending to the uniform path, use the fixed-length free transfers at $\pm2$, of norm $O(m+1)$, and continuity on the entire box of couplings near one. Thus the endpoint factors have zero normalized log cost. The product formula yields $n^{-1}\log\|(L^*)^{-1}\|\to b_\rho/2$. The smallest occupation is $\sigma_{\min}(L)^2$ and the sublattice sign sends $P_{LL}$ to $I-P_{LL}$. This proves the extreme limit.
 
 The same $b_\rho$ is the endpoint of the support of $F_\rho''$, so the result also locates the edge of the limiting distribution. For clarity, put $U(x)=\int\log|x-y|\,d(2\omega_\rho|_{(-\infty,0)})(y)$. The measure filling every negative node is $2\omega_\rho|_{(-\infty,0)}$. It maximizes the variational expression exactly when the gain of adding mass on the positive support does not exceed the cost of removing it on the negative support, that is, when $b\ge2(\operatorname*{ess\,sup}_{x>0}U(x)-\operatorname*{ess\,inf}_{x<0}U(x))$. For sufficiency expand the energy around the filled measure: the second variation of log energy on zero-mass signed measures is nonpositive, as follows by regularizing the Fourier representation $-\int_0^\infty|\widehat\tau(t)|^2dt/t$. Necessity follows by exchanging a small fraction of the negative and positive measures on sets with strict potential difference. The full logarithmic potential equals $\bar\ell_\rho$ almost everywhere under $\omega_\rho$ by the preceding equality and pointwise bound. Consequently $U(-x)+U(x)=2\bar\ell_\rho$ there by symmetry. On positive $x$, $U(x)=\int\log(x+y)d\mu_\rho(y)$ increases to $U(B_\rho)$. The threshold for saturation is exactly $b_\rho$. Above it $F_\rho$ is affine of slope one; below it the full negative selection fails to maximize, and the support of the limiting log-occupations reaches $b_\rho$. Symmetry gives the other endpoint.
+
+**The uniform chain in elliptic integrals.** For $0\le k<1$ write $K(k)=\int_0^{\pi/2}(1-k^2\sin^2 t)^{-1/2}\,dt$ and define
+$$
+ b(c)=\frac4\pi\int_0^c K(s/2)\,ds,\qquad 0\le c\le2 .
+$$
+The intermediate-order density has the explicit quadrature
+$$
+ \mathcal H_1(a)=\frac2{\pi^2}\int_0^2 K\!\left(\sqrt{1-c^2/4}\right)
+                 \log(1+e^{-a b(c)})\,dc .
+$$
+In particular, as $a\to\infty$ after the length limit,
+$$
+ \mathcal H_1(a)=\frac{\log(8a)+\gamma_{\rm E}-\zeta'(2)/\zeta(2)}{12a}
+                  +O\!\left(\frac{\log a}{a^3}\right).
+$$
+
+For the variational problem one may impose $\nu(dx)+\nu(-dx)=2\omega_1(dx)$ on the positive half-axis (here $2\omega_1(dx)=d\mu_1(x)$). Indeed the involution $\nu\mapsto 2\omega_1-\nu(-\cdot)$ preserves the negative mass and the energy, since the full potential is constant. Averaging the two measures can only raise the energy by concavity. Write $\nu(-dx)=(1+g(x))\,d\mu_1(x)/2$ and $\nu(dx)=(1-g(x))\,d\mu_1(x)/2$ for $0<x<2$, with $|g|\le1$. The objective is $b/2$ plus one half of
+$$
+ b\int g\,d\mu_1-\iint \log\frac{x+y}{|x-y|}\,g(x)g(y)\,d\mu_1(x)d\mu_1(y).
+$$
+For $b=b(c)\ge0$ a maximizing choice fills the region $0<x\le c$ with $g_c(x)=1$ and has $g_c(x)=(2/\pi)\arcsin(c/x)$ on $c<x\le2$. To verify it let $U_c$ be its potential under the displayed kernel. Its derivative at $x\in(0,2)$ away from $c$ equals $-(2/\pi)\operatorname{Re}C(x^2+i0)$ in the principal-value sense, where $C(z)=\int_0^4 [g_c(\sqrt t)/\sqrt{4-t}](z-t)^{-1}dt$. Write $L=c^2$. For $z>4$ and by continuation,
+$$
+ C(z)=\frac{2\sqrt L-\int_0^L\sqrt{L-t}\,(z-t)^{-1}dt}{\sqrt{(z-L)(z-4)}}
+     =\frac{2\arctan\sqrt{L/(z-L)}}{\sqrt{z-4}}.
+$$
+Choose the denominator in the first expression asymptotic to $z$. To check it, its upper boundary imaginary part times $-1/\pi$ equals $1/\sqrt{4-t}$ on $(0,L)$ and $2\arcsin\sqrt{L/t}/(\pi\sqrt{4-t})$ on $(L,4)$. The expression vanishes at infinity and has only an integrable logarithm at zero and an inverse-square-root singularity at four. The Cauchy integral formula therefore recovers the stated transform by its jump. Its real part on $(L,4)$ is zero and on $(0,L)$ it is $-2\operatorname{arcosh}(c/\sqrt t)/\sqrt{4-t}$. Hence $U_c$ increases from $U_c(0)=0$ up to a constant on $[c,2]$. That constant is $b(c)/2$, since twice its value is
+$$
+ \frac8\pi\int_0^c\frac{\operatorname{arcosh}(c/x)}{\sqrt{4-x^2}}\,dx
+$$
+with derivative $(4/\pi)K(c/2)$ and value zero at $c=0$. On the saturated region $b-2U_c\ge0$; elsewhere $b-2U_c=0$. These first-variation inequalities and concavity prove maximality. The strict negativity of log energy for a nonzero signed measure of mass zero gives uniqueness.
+
+Write $m(c)=\int g_c\,d\mu_1$. The optimized negative mass is $F_1'(b(c))=(1+m(c))/2$, since the maximizer is unique. There is no jump at either endpoint by continuity, and the measure is saturated for $b\ge b(2)$. Differentiating the explicit profile, the two contributions from the moving boundary cancel. Thus $m'(c)=(4/\pi^2)\int_c^2[(4-x^2)(x^2-c^2)]^{-1/2}dx=(2/\pi^2)K(\sqrt{1-c^2/4})$. Symmetry of the signed log-occupations gives the stated quadrature. For the tail use $b(c)=2c+O(c^3)$ and $K(\sqrt{1-c^2/4})=\log(8/c)+O(c^2\log(1/c))$. The density of the absolute log-occupation near $b=0$ is consequently $\pi^{-2}\log(16/b)+O(b^2\log(1/b))$. Scaling $t=ab$, the constant and logarithmic integrals of $\log(1+e^{-t})$ are the value and derivative at $s=1$ of $\Gamma(s)(1-2^{-s})\zeta(s+1)$. This gives the two displayed terms and the error.
 :::
