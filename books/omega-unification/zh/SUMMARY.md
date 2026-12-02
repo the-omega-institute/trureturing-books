@@ -73,6 +73,7 @@
   - [C.11 双钟共同真空的绕数证书与临界计数](appendix-c-winding-vacua.md)
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
   - [D.5 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
+  - [平方范数三十的枢纽能否达到单位对比度](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
     - [小弧次序与素数时钟读数](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
