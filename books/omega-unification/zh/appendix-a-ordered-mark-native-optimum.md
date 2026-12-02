@@ -863,7 +863,7 @@ $$
 
 这里截断函数为 $\operatorname{clip}_{[-1,1]}x=\max\{-1,\min\{1,x\}\}$，直接作用于得分而不作傅里叶截断。在由 $p\le Y$ 的素数索引的相位环面上，各相位同时平移 $\pi$ 使 $F,X,f$ 反号，故 $|f|\le1$ 且在归一化角 Haar 测度下 $\int f\,d\theta=0$。以下 $\mathbb E_T$ 表示按解析重数等权平均 $0<\gamma\le T$，其中 $\theta_p=\gamma\log p$。
 
-冻结经典 RH [@thm-ou-ch03-imported-rh] 与 [C.1 的锐高度截断](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)给出所需的两个矩。上节最近素数幂推导无需引入 $M$：对任意既约 $x=A/B>1$、$x\le T$，离共振时仍有 $|\log(x/q)|\ge1/(2A)$，且 $\log x\ge1/A$；又 $\log(3xT)\le2\log(3T)$。因此同一推导一致给出
+冻结经典 RH [@thm-ou-ch03-imported-rh] 与 [C.1 的锐高度截断](appendix-c.md#尖截断的陆道和)给出所需的两个矩。上节最近素数幂推导无需引入 $M$：对任意既约 $x=A/B>1$、$x\le T$，离共振时仍有 $|\log(x/q)|\ge1/(2A)$，且 $\log x\ge1/A$；又 $\log(3xT)\le2\log(3T)$。因此同一推导一致给出
 
 $$
 \mathbb E_T e^{i\gamma\log x}
