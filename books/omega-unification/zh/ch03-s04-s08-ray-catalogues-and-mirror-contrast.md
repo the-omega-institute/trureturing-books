@@ -873,93 +873,27 @@ $$
 
 <a id="mirror-short-order-calibration-noise"></a>
 
-**用端点读数预测微小换序差，直接相加要付出多少精度？** 沿用[正反向两次标定](#mirror-inverse-leg-calibrates-order)，取已知的等长短弧 $t$，未知但固定的轴内积 $d\in(-1,1)$。写 $u=\sin^2(t/2),\ C=1-u$。要估计的是两种可能次序的差量 $D=1-r=2u^2(1-d^2)$。每组对两个方向各作 $n$ 次独立 Bell 测量，样本频率为 $\hat p_\pm$，真实概率为 $p_\pm=(C\mp ud)^2$。
-
-`ARGUED` 直接代入标定式得到无偏估计 $1+\cos^2 t-\hat p_+-\hat p_-$，其方差是 $V/n$，其中 $V=p_+(1-p_+)+p_-(1-p_-)=4u+O(u^2)$。短弧时被估量仅为 $u^2$ 阶。若用这个估计量维持固定的相对均方根误差，每个方向所需次数因而是 $u^{-3}$ 阶，即 $t^{-6}$ 阶。
-
-另一种做法先读两种频率的差 $Z=\hat p_--\hat p_+$。它的均值 $\mu=4Cud$ 带着轴内积的信息，方差同为 $V/n$。独立重复两组，得 $Z_1,Z_2$。利用独立性可直接计算
-
-$$
-\widehat D=2u^2-\frac{Z_1Z_2}{8C^2},\qquad
-\mathbb E\widehat D=D,\qquad
-\operatorname{Var}(\widehat D)=\frac{2\mu^2 V/n+(V/n)^2}{64C^4}.
-$$
-
-于是对每个固定 $|d|<1$，$n$ 取足够大常数乘 $u^{-1}$ 即可达到指定的相对均方根精度，随 $t$ 缩短只需 $t^{-2}$ 阶。对于只收集上述独立 Bell 记录的实验，若要求同一估计量在 $d=0$ 与 $d=1/2$ 都达到 $1\%$ 的相对均方根误差，这个次数尺度不能再降。两种设置的真值分别为 $2u^2$ 与 $3u^2/2$，以中点分类并用切比雪夫界就能可靠区分；而若 $nu\to0$，每项读数不回返的概率均为 $O(u)$，两种设置都以趋近一的概率只留下“全部回返”的相同记录。这里估计的是既定两段门的性质。要识别另一个未知样本走的是哪条路线，则应使用[换序观测](#mirror-unknown-axis-short-order-budget)。
+[用端点读数预测微小换序差，直接相加要付出多少精度？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-short-order-calibration-noise)
 
 <a id="mirror-native-unknown-angle-minimax"></a>
 
-**如果只校准了相对转角的范围，观察者该怎样分配不同自旋的权重？** `MODEL` 沿用[并行比较器](#mirror-native-parallel-angle-comparator)。每侧普通通道调用 $k$ 次，要求在所有射影相等的输入上都没有误报。另一种制备的相对半角在 $[\theta_0,\pi/2]$，令 $x=\cos\theta,\ c=\cos\theta_0$。记 $U_\ell$ 为第二类切比雪夫多项式，因此 $f_\ell(x)=U_\ell(x)/(\ell+1)$ 正是归一化自旋角色。
-
-`ARGUED` 允许任意并行辅助系统和末端测量，最小的最坏漏报概率是
-$$
-\min_{\substack{w_\ell\ge0,\ \sum w_\ell=1\\ \ell=k,k-2,\ldots}}
-\ \max_{0\le x\le c}\left|\sum_\ell w_\ell f_\ell(x)\right|^2.
-$$
-固定第一侧为恒等并纯化输入。因为零误报，漏报算子在恒等输出上的本征值为一，故在另一输出上的漏报概率至少是两输出重叠的平方。先对未知转轴平均，均方重叠至少为平均重叠的模平方。后者的振幅就是上式角色和，$w_\ell$ 为输入在各自旋子空间的概率；同一组权重适用于全部候选转角。反过来，按这些权重相干叠加两侧对应自旋的单态，测量是否返回初态，对每个轴与每个转角恰好给出上式的漏报概率。因而这个优化式同时给出界和制备方法。
-
-取 $k=2$，返回振幅为 $1-t(1-x^2)$，其中 $0\le t=4w_2/3\le4/3$。它随 $x^2$ 单调，最坏误差由两个端点决定。若 $c^2\le1/2$，取 $t=2/(2-c^2)$ 使两端误差等幅反号，最优漏报率为 $[c^2/(2-c^2)]^2$；若 $c^2>1/2$，取 $t=4/3$，漏报率为 $[(4c^2-1)/3]^2$。对于单个非零半角且 $(k+1)\theta<\pi$ 的制备，$\sin y/y$ 在 $(0,\pi)$ 上严格递减，角色均为正，故只用最高自旋就使漏报率最小。
+[如果只校准了相对转角的范围，观察者该怎样分配不同自旋的权重？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-unknown-angle-minimax)
 
 <a id="mirror-native-angle-band-chebyshev-threshold"></a>
 
-**转角落在连续区间时，多项式的最佳误差界何时真能由自旋制备达到？** `MODEL` 使用[无误报并行比较](#mirror-native-unknown-angle-minimax)，两侧各调用 $N\ge2$ 次，$c=\cos\theta_0\in(0,1)$。取第一类切比雪夫多项式 $T_N(\cos t)=\cos(Nt)$。在所有次数至多为 $N$、满足 $A(1)=1$ 的实多项式中，使 $\max_{[-c,c]}|A|$ 最小的唯一选择是
-$$
-A_*(x)=\frac{T_N(x/c)}{T_N(1/c)} .
-$$
-在 $x_i=c\cos(i\pi/N)$ 处插值即可看出唯一性：节点按降序排列，在 $1$ 处的第 $i$ 个拉格朗日基函数符号为 $(-1)^i$。用它们表示 $A(1)$，再用 $T_N(x_i/c)=(-1)^i$，得到 $1\le\max|A|\,T_N(1/c)$；等号迫使每个节点取上述交错值除以 $T_N(1/c)$。自旋的候选振幅与 $N$ 同奇偶，因此在 $[0,c]$ 上有相同的最大模。
-
-`ARGUED` 可制备的振幅还须是归一化角色 $U_\ell(x)/(\ell+1)$ 的凸组合。$A_*$ 满足这个条件的充要条件是
-$$
-N(1-c^2)=N\sin^2\theta_0\ \ge1 .
-$$
-写 $\lambda=1/c$。在 $\lambda=1$ 时，$T_N=(U_N-U_{N-2})/2$，只有 $U_{N-2}$ 的系数为负。随 $\lambda$ 增大，$T_N(\lambda x)$ 的每个角色系数均不减。其导数为 $NxU_{N-1}(\lambda x)$。为核对系数符号，用生成函数将 $(1-2x\lambda t+t^2)^{-1}$ 展开为
-$$
-\sum_{m\ge0}(\lambda^2-1)^m t^{2m}
-\left(\sum_{\ell\ge0}U_\ell(x)(\lambda t)^\ell\right)^{m+1}.
-$$
-对 $\lambda\ge1$，乘积公式 $U_iU_j=\sum_{r=0}^{\min(i,j)}U_{i+j-2r}$ 保持系数非负，乘以 $x=U_1/2$ 也如此。比较 $T_N(\lambda x)$ 的最高两项，得到 $U_{N-2}$ 的系数 $\lambda^{N-2}((N-1)\lambda^2-N)/2$，恰在上述阈值变成非负。此时因为 $U_\ell(1)=\ell+1$，在 $1$ 处归一化就得到实在的概率权重。
-
-越过或达到阈值后，最佳最坏漏报概率精确为 $\operatorname{sech}^2(N\operatorname{arcosh}(1/c))$。阈值以下，由于可制备权重集紧致且交错解唯一，最佳漏报概率严格大于这个数。对固定的非退化转角区间，所需调用数增加后，误差的指数衰减率因此也有了确定值。
+[转角落在连续区间时，多项式的最佳误差界何时真能由自旋制备达到？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-angle-band-chebyshev-threshold)
 
 <a id="mirror-native-narrow-angle-confidence"></a>
 
-**当最小可分辨转角和容许漏报率一起下降时，短弧比较要放大多少倍？** `MODEL` 用[角带比较器](#mirror-native-angle-band-chebyshev-threshold)覆盖全部相对半角 $\theta\in[\theta_0,\pi/2]$，等门时零误报。设 $c=\cos\theta_0\in(0,1)$，$\eta=\operatorname{arcosh}(1/c)$，$N_{\min}$ 是使最坏漏报率不超过 $\delta\in(0,1)$ 的最少单侧并行调用数。第一类切比雪夫极值界给出 $N_{\min}\eta\ge\operatorname{arcosh}(\delta^{-1/2})$。
-
-`ARGUED` 每个 $N$ 都能制备的另一组权重对应振幅 $U_N(x/c)/U_N(1/c)$，因为第二类多项式在伸缩变量后仍有非负角色系数。在 $0\le x\le c$ 上，$|U_N(x/c)|$ 的最大值为 $N+1$，由 $x=c$ 达到。因而这组制备的最坏漏报率为
-$$
-\left(\frac{(N+1)\sinh\eta}{\sinh((N+1)\eta)}\right)^2 .
-$$
-令 $L=\log(1/\sqrt\delta)$、$y=(N+1)\eta$。当 $\eta\le1,\ y\ge1$ 时，返回振幅至多为 $6y e^{-y}$。对充分大的 $L$，取 $y\ge L+2\log L+4$ 并向上取整调用数，就能使它至多为 $e^{-L}$。结合下界及 $\eta/\theta_0\to1$，得到沿任何 $\theta_0\downarrow0,\ \delta\downarrow0$ 的联合极限
-$$
-N_{\min}\sim\frac{\log(1/\sqrt\delta)}{\theta_0}.
-$$
-例如两腿各走小空间转角 $t$，且轴夹角与 $0,\pi$ 的距离至少为固定的 $\beta_{\min}\in(0,\pi/2]$。为交换顺序的试验选取通用仪器时，可用半角下限 $\theta_0=2\arcsin(\sin^2(t/2)\sin\beta_{\min})$。覆盖从此下限到 $\pi/2$ 的整台仪器所需的单侧次数渐近为 $\log(1/\delta)/(t^2\sin\beta_{\min})$。
+[当最小可分辨转角和容许漏报率一起下降时，短弧比较要放大多少倍？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-narrow-angle-confidence)
 
 <a id="mirror-three-rational-clock-fringes"></a>
 
-**一条完整的干涉曲线能告诉观察者，各条等预算路径占多少权重吗？** `MODEL` 选取同一主节拍下的三条弧 $\nu=(1/2,1/3,0)$。按[赤道有理预算](#mirror-s-arc-rational-equatorial-budget)，对应的钟读数为 $q=(3/5,4/5,1)$。若入射纯态给三个正交路径标签的概率为 $p_j$，各臂获得相位 $\theta q_j$，末端投回入射态的概率便是 $|A_p(\theta)|^2$，其中 $A_p(\theta)=\sum_jp_j e^{i\theta q_j}$。这些是选定的相位耦合与合束方式。
-
-`ARGUED` 比较两种制备 $p=(1,5,6)/12$ 与 $w=(3,7,2)/12$。令 $z=e^{i\theta/5}$，从两振幅中提出共同因子 $e^{3i\theta/5}$ 后，得到
-
-$$
-F(z)=\frac{(1+2z)(1+3z)}{12},\qquad
-G(z)=\frac{(1+2z)(3+z)}{12}.
-$$
-
-单位圆上 $|1+3z|=|3+z|$，故两种制备在**所有** $\theta$ 上给出相同的回返概率。中间那只钟的权重却分别为 $5/12$ 与 $7/12$。在另行制备的试次中，于赤道直接读取中间路径就能检验这个差别。还有一种末端检验需要已标定且可相干控制的相位参照。在辅助比特两臂上分别执行恒等与上述相位演化，再读辅助比特的亮端口，概率为 $(1+\operatorname{Re}A)/2$。取 $\theta=5\pi$，原来的回返概率均为 $1/36$，有参照时两亮端口概率分别为 $5/12$ 与 $7/12$。这给出了同一组局部钟和全局节拍下，观察者实际需要增加哪一种读数才能区分两条干涉曲线背后的路径分布。
+[一条完整的干涉曲线能告诉观察者，各条等预算路径占多少权重吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-fringes)
 
 <a id="mirror-three-rational-clock-phase-inversion"></a>
 
-**只选一个相位设置，怎样同时读出三条路径的权重？** `MODEL` 保留[三只有理钟](#mirror-three-rational-clock-fringes)，在同一个 $\theta$ 上分别读带标定参照的两个正交分量，得到复振幅 $A=\sum_jp_jv_j$，其中 $v_j=e^{i\theta q_j}$。单个实分量只是概率三角形上的一个仿射函数，在其内部留下无法分开的权重。两项分量给出了复平面上三点 $v_j$ 的加权重心。
-
-`ARGUED` 取 $\theta=10\pi/3$，三个相位点依次为 $1,e^{2\pi i/3},e^{4\pi i/3}$。在这一设置，反演和误差换算都有简单的形式：
-
-$$
-p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
-\qquad \|\Delta p\|_2=\sqrt{2/3}\,|\Delta A|.
-$$
-
-这里的“最佳”指在所有实零和扰动上，使最小的振幅响应 $|\Delta A|/\|\Delta p\|_2$ 尽可能大。为看清它的上界，将三个相位列向量减去它们的平均值 $\bar v$。所得实线性映射在零和平面的两个奇异值平方之和为 $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$。较小者的平方至多是 $3/2$。等边设置在两个方向上都达到 $3/2$，给出上式。要取等，三个单位相位之和必须为零，即须构成等边三角形，所以全部最佳设置满足 $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$。此误差尺度针对标定后的复振幅。若两项分量由有限计数估计，还需按各自读数的方差传播统计误差。
+[只选一个相位设置，怎样同时读出三条路径的权重？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-phase-inversion)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
