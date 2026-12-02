@@ -897,6 +897,16 @@ $$
 
 对夹角为 $\beta$ 的两条轴，各走小空间转角 $t$。交换两段的先后次序给 $\theta=2\arcsin(\sin^2(t/2)|\sin\beta|)$，取 $t$ 足够小。固定 $|\sin\beta|>0$，得到 $N\sim 2\pi/(t^2|\sin\beta|)$。若改用彼此独立的正序与待测 Choi 态，单次交换测量的反序告警概率仅为 $\sin^2\theta/2\sim t^4\sin^2\beta/8$。这个次数比较使用同一门字在各次调用中稳定复现的假设。
 
+<a id="mirror-singlet-fejer-harmonic-difference"></a>
+
+**同一延迟下，相邻的单态自旋阶数能恢复哪一项零点谐波？** `MODEL` 比较恒等旋转与 $q_\gamma=\cos(s\gamma/2)+i\sin(s\gamma/2)$。每轮在旋子一侧的全部 $N$ 次调用中复用同一泊松带符号纵坐标 $\gamma$。制备并检验两侧自旋 $N/2$ 表示之间的单态，记平均回返概率为 $P_N(s)$，令 $M(t)=\mathbb E\cos(t\gamma)$。相对旋转在此表示下的对角相位为 $e^{i(N/2-j)s\gamma}$，其中 $0\le j\le N$。将归一化相位和取模平方，按下标差 $k$ 计数，得到 Fejér 权重
+$$
+ A_N=(N+1)^2P_N=(N+1)+2\sum_{k=1}^N(N+1-k)M(ks).
+$$
+定义 $P_0=A_0=1$、$A_{-1}=0$。对三角形权重作二阶差分，对每个 $N\ge1$ 得 $2M(Ns)=A_N-2A_{N-1}+A_{N-2}$。对归一化为总概率一的有限零点目录，同一恒等式也成立。[自旋单态回返振幅](#mirror-native-parallel-angle-comparator)
+
+`ARGUED` 若每项所测概率的加性误差绝对值至多为 $\varepsilon$，此反演的最大误差为 $C_N\varepsilon$，其中 $C_1=2$、$C_2=17/2$，$N\ge3$ 时 $C_N=2N^2+1$。这些常数是所测概率系数的绝对值之和，零次调用的读数精确已知。若一个仿射恒等式要求对全泊松零点律的所有延迟都成立，则再添加有限多个同延迟阶数也不能降低系数绝对值之和。事实上，$1,M(s),\ldots,M(Ks)$ 作为正延迟的函数线性无关。最高的非常数谐波是唯一在 $(\log2)/K$ 处发生斜率跳变的一项。由高阶向低阶递推，任何恒为零的组合中各项系数都须为零。因此由三角形公式，反演中各阶系数均唯一，常数项由 $P_0$ 固定。[全谱斜率跳变](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
