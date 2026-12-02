@@ -411,6 +411,30 @@ For attainability take $X$ uniform on $[0,1)$, set $U_2=U_4=X-1/2$ and $U_3=\{X+
 
 Even checking all three pairs for independence leaves a three-way ambiguity. Fix $0\le d<1$, let $v=1-w$, and draw independent uniform $X,Y$ on $[0,1)$. Set $(U_2,U_4,U_3)=(X-1/2,Y-1/2,\{X+Y+d\}-1/2)$. Conditioning on either input shows that each of the three pairs has the product law. Write $W=vX+wY$ and $k=\lfloor X+Y+d\rfloor$, so $S=k-d-W$. On $k=0$ one has $W<1-d$ and $S<0$ almost surely. On $k=2$ one has $W\ge X+Y-1\ge1-d$ and $S>1-d$. Subtracting the areas of these two corner triangles and using $W\overset{\rm law}=1-W$ gives $\Pr(S<0)=1/2-d+\Pr(W<d)$. For $0\le d\le\min(v,w)$ the last probability is $d^2/(2vw)$ by the triangle area. The shifts $d=vw$ and $d=1-vw$ therefore give negative-sign probabilities $(1-vw)/2\approx0.3786093$ and $(1+vw)/2\approx0.6213907$ at full spectrum. At height 20,000 each increases by at most $t/\max(v,w)<0.000007363$, since $t<1-d$ for both chosen shifts and only $k=1$ contributes new negative readings. Here $W$ has density at most $1/\max(v,w)$. The majority signs remain opposite for two instruments whose pairwise phase data agree. [Derivation for the three pairwise independent phases](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353565620)
 
+<a id="prime-local-cyclic-phase-moments"></a>
+
+**Can the clock residual recover a hidden phase shift?** `MODEL / ARGUED` In the pairwise independent cyclic family, suppose the instrument retains the scalar residual across repeated scans and the true gain is fixed. Write $S=(R/A-b_H)/(\alpha h)$, let $w=(\alpha-1)/\alpha$, $v=1-w$, and write $m_j=\mathbb E S^j$. For independent uniform $X,Y$ on $[0,1)$, the three errors are $U_2=X-1/2$, $U_4=Y-1/2$, and $U_3=\{X+Y+d\}-1/2$, with $d\in[0,1)$ a fixed shift. Then $S=wU_2+vU_4-U_3$. Its mean is zero and its variance is $(w^2+v^2+1)/12$ for every shift. [Three pairwise independent phase readings](#prime-local-independent-phase-clock)
+
+Put $q=d(1-d)$ and $C=(1+w^4+v^4)/80+(w^2v^2+w^2+v^2)/24$. The third and fourth population moments are
+
+$$
+m_3=-wvq(1/2-d),\qquad m_4=C+2wv(q^2-1/30).
+$$
+
+At $d=wv$ and $d=1-wv$ the skewness is approximately $-0.2560645$ and $+0.2560645$, respectively. The two moments identify every shift in this family. Take the nonnegative root $q=\sqrt{(m_4-C)/(2wv)+1/30}$. If $q=0$ the shift is zero modulo one. Otherwise $d=1/2+m_3/(wvq)$. The formula uses exact population moments, with the same centering at finite spectral cutoff.
+
+To verify it, set $B_1(x)=x-1/2$, $B_2(x)=x^2-x+1/6$, $B_3(x)=x(x-1/2)(x-1)$ and $B_4(x)=x^2(1-x)^2-1/30$. Splitting the unit interval at the jump gives $\int_0^1B_1(y)B_1(\{y+s\})\,dy=B_2(\{s\})/2$. Integration by parts using $B_3'=3B_2$ gives $\mathbb E[U_2U_4U_3]=B_3(d)/6$. Two integrations by parts give $\int_0^1B_2(x)B_2(\{x+d\})\,dx=-B_4(d)/6$. Since $B_1^2=B_2+1/12$, the mixed fourth moments with $U_2$ or $U_4$ squared are each $-B_4(d)/12$. Given $\{X+Y\}=s$, the circular reflection gives $\mathbb E[U_2U_4\mid s]=-B_2(s)/2$, so the mixed term with $U_3$ squared is $B_4(d)/12$. Expanding the two powers of $S$ yields the displayed formulas. [Moment derivation and exact finite-spectrum sign formulas](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354644064)
+
+The inverse is uniformly stable on the phase circle. Put $u(d)=e^{2\pi i d}$ and $Z(d)=-\pi^4B_4(d)/3+i\,2\pi^3B_3(d)/3$. The Fourier series of the two polynomials, obtained by integration by parts, gives $Z(d)=\sum_{n\ge1}[\cos(2\pi nd)/n^4+i\sin(2\pi nd)/n^3]$. The first harmonic equals $u(d)$. The change in harmonic $n$ between phases $d,e$ is at most $n^{-3}|u(d)^n-u(e)^n|\le n^{-2}|u(d)-u(e)|$. Summing from $n=2$ bounds the change in the tail by $(\pi^2/6-1)|u(d)-u(e)|$. Consequently
+
+$$
+(2-\pi^2/6)|u(d)-u(e)|\le |Z(d)-Z(e)|\le(\pi^2/6)|u(d)-u(e)|.
+$$
+
+This lower bound also applies at the shifts with zero third moment.
+
+For $N$ independent scans at one shift and known $b_H,A,w,v$, let $\widehat m_3,\widehat m_4$ be the sample averages of $S^3,S^4$. Given $0<\delta<1$ and $L=\log(4/\delta)$, Hoeffding's inequality for $-1\le S^3\le1$ and $0\le S^4\le1$ yields simultaneous errors at most $\eta_3=\sqrt{2L/N}$ and $\eta_4=\sqrt{L/(2N)}$ with probability at least $1-\delta$. Substitution into $Z$ gives error at most $\epsilon=\sqrt{(\pi^4\eta_4/6)^2+(2\pi^3\eta_3/3)^2}/(wv)$. Fit a shift $\widehat d$ that minimizes the distance to this observed complex value. The triangle inequality gives $|Z(\widehat d)-Z(d)|\le 2\epsilon$. Since a chord at circular distance $r\le1/2$ has length $2\sin(\pi r)\ge4r$, the circular error is at most $\min(1/2,\epsilon/[2(2-\pi^2/6)])$ on the same event. [Global stability and finite-sample error bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355194494)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **Can four prime powers test a population of unlabelled observer clocks?** `MODEL` Control the master delay $t$. Each acquisition draws a constant rate $\nu=0,1,1/2,1/3$ independently of the other acquisitions and of the spectral sample. Let $w_0$ be the fraction of stopped clocks and $w_d$ the fraction running at $1/d$. The fractions are nonnegative and sum to one. In the centered Poisson preparation of width one, set $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$, counting positive ordinates with multiplicity. With a known delay origin the instrument measures the mean $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$. Multiply a normalized cosine mean by the calibrated $Y(0)$ first. The cited frozen declaration places the real part of each nontrivial zero at $1/2$. The experiment specifies the rates and the sampling law. [Critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Explicit formula for paired zeros](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
