@@ -972,6 +972,14 @@ $$
 
 若已知 $|k|\le K$，$K\ge1$ 为整数，则可改用有限有理标定。取 $M=K+1$ 个目标角 $\alpha_r=(r+1/2)\pi/(6M)$，$0\le r<M$，等权采样。单位根求和使每个 $1\le|k|\le K$ 的平均暗端口概率为 $1/2$。在同一圆弧上各选一个角度相差至多 $\varepsilon$ 的有理坐标点，两种平均读数之差至多 $6K\varepsilon$。故 $\varepsilon\le1/(24K)$ 即可为所有这些非零参数保证至少 $1/4$ 的暗端口概率。
 
+<a id="mirror-arc-logarithmic-rational-waypoint-bank"></a>
+
+**在[随机中点检验](#mirror-arc-rational-waypoint-random-spin-test)中，已知 $1\le |k|\le K$ 时，要用多少个固定中点才能保证平均暗端口概率至少 $1/4$？** `MODEL` 允许事先选定中点 $\alpha_l$ 及非负归一化权重，端口概率为 $p_k(\alpha_l)=[1-\cos(12k\alpha_l)]/2$。取 $K\ge1$ 为整数。
+
+`ARGUED` 若中点数为 $m$，把每个相位圆分成六个半开等区间。对 $j=0,\ldots,K$，将 $m$ 维相位向量 $(12j\alpha_l\bmod 2\pi)_l$ 投入 $6^m$ 个方盒。若 $K+1>6^m$，有两向量共盒，指标差给出某个 $1\le k\le K$，使每个相位离零均小于 $\pi/3$。该 $k$ 的所有端口概率均小于 $1/4$。所以至少需要 $\log_6(K+1)$ 个中点。
+
+反向取 $m=\lceil32\log(2K)\rceil$ 个角，在 $(0,\pi/6)$ 独立均匀采样、等权使用。对每个正 $k\le K$，均值为 $1/2$，Hoeffding 不等式使样本均值小于 $3/8$ 的概率至多为 $e^{-m/32}$。对 $K$ 个正指标求并，失败概率至多 $1/2$。选一份成功样本，各角用误差至多 $1/(48K)$ 的有理圆点替代，平均读数的改变量至多 $1/8$。因此固定有理中点数的最优量级为 $\log(K+1)$。给定有理圆点，可以用复数有理幂的实部直接验算每个 $k$ 的保证。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
