@@ -1,4 +1,4 @@
-# G.8.2 Calibrating Native Clock Gain and Weights from Population Records
+# G.8.3 Calibrating Native Clock Gain and Weights from Population Records
 
 Consider the [raw-clock histories of a complete native orbit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification). Each path retains one spectral mark. The experiment below uses joint laws of durations from independently prepared paths to identify a common gain and the relative weights of legal gate addresses.
 
