@@ -79,19 +79,21 @@ $$
 J(c,r)=\frac{\pi}{2}\left[1-\frac{1+c^2-r^2}{\sqrt{(1+c^2+r^2)^2-4c^2r^2}}\right].
 $$
 
-于是 $\Phi_R(p)=J(0,R)-J((1-p)R,pR)+J(pR,(1-p)R)$。随着 $p$ 增大，第一个内圆盘扩张，第二个收缩。由于 $dA=2\,dx\,dy/(1+|z|^2)^2$ 为正，相位角从 $2\pi R^2/(1+R^2)$ 严格下降到零。
+`ARGUED` 于是 $\Phi_R(p)=J(0,R)-J((1-p)R,pR)+J(pR,(1-p)R)$。随着 $p$ 增大，第一个内圆盘扩张，第二个收缩。由于 $dA=2\,dx\,dy/(1+|z|^2)^2$ 为正，相位角从 $2\pi R^2/(1+R^2)$ 严格下降到零。
 
 `ARGUED` 在凯莱标定 $R=1$ [@thm-ou-ch03-imported-rh] 上，若两条基路以相同的固定速率走过，径向长度元为 $w(|z|^2)|dz|$，令 $x=(1-2p)^2$，以 $H(x)$ 记内路归一化用时，则外路的归一化用时为 $w(1)$。对每一个分割比例都等时，恰好刻画了常密度。单次对称分割则可能遗漏非常密度。[从全组分割用时重建时钟及其误差界](#ou-split-scan-radial-clock-inversion)
 
 纤维相位仍由同一标准霍普夫联络独立读出。对内部分割 $0<p<1$，只允许在计时窗外用原生纯右门串补相且固定左标架时，有向双轴端点读数相等要求 $\Phi_1(p)$ 为 $\pi/2$ 的整数倍，由相位的严格单调性恰得 $p=1/2$。故同时等钟、同标架的实验还须检验 $H(0)=w(1)$。径向球面钟 $w(y)=c/(1+y)$ 给出 $H(0)/w(1)=\sqrt2$，而平面恒速钟给出一。以上比较使用已知速度、共同初相及固定端点标架，连续的全分割扫描只重建径向长度密度。 [径向球面钟与相位标定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration)
 
-**等时两路何时在端点读数中等价？** 对称 S 弧取 $p=1/2$。上式中的两个小盘贡献抵消，故 $\Phi=\pi R^2/(1+R^2)$。由同一起始相位出发，若外半圆的水平提升到达 $q_{\rm out}$，S 弧的提升到达 $q_{\rm out}e^{-i\Phi}$。取平面弧长钟并共用恒速时，两路端点时刻相等。端点再用同一左侧标定把外路提升送到已知的 $q_*$，右侧相位差仍保留。让 $R_{q_*}i$ 的三个绝对坐标为正且互异，再用[三个等间距相位上的四组门读数](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification)。由于四元数共轭角是旋子相位角的两倍，两路的公共相位相差 $-2\Phi$。两路共用计时原点和起始相位，或先补偿已知的相对差。
+**等时两路何时在端点读数中等价？** `MODEL` 对称 S 弧取 $p=1/2$。上式中的两个小盘贡献抵消，故 $\Phi=\pi R^2/(1+R^2)$。由同一起始相位出发，若外半圆的水平提升到达 $q_{\rm out}$，S 弧的提升到达 $q_{\rm out}e^{-i\Phi}$。取平面弧长钟并共用恒速时，两路端点时刻相等。端点再用同一左侧标定把外路提升送到已知的 $q_*$，右侧相位差仍保留。让 $R_{q_*}i$ 的三个绝对坐标为正且互异，再用[三个等间距相位上的四组门读数](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification)。由于四元数共轭角是旋子相位角的两倍，两路的公共相位相差 $-2\Phi$。两路共用计时原点和起始相位，或先补偿已知的相对差。
 
-若两路各有一个待辨识的 Hurwitz 门，端点精确读数能重合恰在 $R=1$。此时 $-2\Phi=-\pi$，外路门的一个右因子 $B$ 可由 S 路上的 $Bi$ 补偿。对有限正 $R$，有 $0<\Phi<\pi$，所以不存在零相位差。若两边使用同一个门，任何有限正 $R$ 的两份精确记录都不同。这个判定同时用到了等时条件、端点霍普夫纤维与已指定的观察。
+`ARGUED` 若两路各有一个待辨识的 Hurwitz 门，端点精确读数能重合恰在 $R=1$。此时 $-2\Phi=-\pi$，外路门的一个右因子 $B$ 可由 S 路上的 $Bi$ 补偿。对有限正 $R$，有 $0<\Phi<\pi$，所以不存在零相位差。若两边使用同一个门，任何有限正 $R$ 的两份精确记录都不同。这个判定同时用到了等时条件、端点霍普夫纤维与已指定的观察。
 
-把端点上加的轴向相位记为 $v$。在 $R=1$ 的标准截面 $Q=(1+j)/\sqrt2$，原生门字可以补偿每个四分之一圈；用角度比较器测量经原生双侧门最佳补偿后旋子到参照的射影角距离，读数为 $r=d(v,(\pi/2)\mathbb Z)$。取 $v=\pi/24$ 与 $v=\pi/12$，二者都通过固定容差 $\pi/8$ 的检验。若每次独立抽取 $\Theta\in(0,\pi)$，密度为 $\tfrac12\sin\theta$，将容差调到 $\Theta/4$，则超限概率为 $\Pr(\Theta<4r)=(1-\cos 4v)/2$。原先都通过的两种输入现在分别以 $(2-\sqrt3)/4$ 与 $1/4$ 的概率超限。若每轮独立重抽高度 $|\Gamma|$，设 $v=s|\Gamma|$，并独立于高度抽取容差，重复试验就能估计给定延迟 $s$ 下的平均余弦 $\mathbb E\cos(4s|\Gamma|)$。在泊松制备中，抽样权重由零点钟指定。[角容差的计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7274428106)
+`MODEL` 把端点上加的轴向相位记为 $v$。在 $R=1$ 的标准截面 $Q=(1+j)/\sqrt2$，原生门字可以补偿每个四分之一圈；用角度比较器测量经原生双侧门最佳补偿后旋子到参照的射影角距离，读数为 $r=d(v,(\pi/2)\mathbb Z)$。取 $v=\pi/24$ 与 $v=\pi/12$，二者都通过固定容差 $\pi/8$ 的检验。若每次独立抽取 $\Theta\in(0,\pi)$，密度为 $\tfrac12\sin\theta$，将容差调到 $\Theta/4$，可据此积分。
 
-记 $x=R_{q_*}i$，令 $\mu=\min_j|x_j|$、$\eta=\min_{j\ne k}\bigl||x_j|-|x_k|\bigr|$、$m=\sqrt{1-\max_j|x_j|^2}$。[三相位读数](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification)给出不同门等价类之间的不平衡间距下界 $c=\min(\mu,\eta,\sqrt{3/2}\,m)$。允许两边各选门时，任意一对来自不同路线的记录至少相隔
+`ARGUED` 超限概率为 $\Pr(\Theta<4r)=(1-\cos 4v)/2$。原先都通过的两种输入现在分别以 $(2-\sqrt3)/4$ 与 $1/4$ 的概率超限。若每轮独立重抽高度 $|\Gamma|$，设 $v=s|\Gamma|$，并独立于高度抽取容差，重复试验就能估计给定延迟 $s$ 下的平均余弦 $\mathbb E\cos(4s|\Gamma|)$。在泊松制备中，抽样权重由零点钟指定。[角容差的计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7274428106)
+
+`ARGUED` 记 $x=R_{q_*}i$，令 $\mu=\min_j|x_j|$、$\eta=\min_{j\ne k}\bigl||x_j|-|x_k|\bigr|$、$m=\sqrt{1-\max_j|x_j|^2}$。[三相位读数](ch03-s04-s01-finite-signed-hopf-grid.md#ou-finite-hopf-phase-sample-identification)给出不同门等价类之间的不平衡间距下界 $c=\min(\mu,\eta,\sqrt{3/2}\,m)$。允许两边各选门时，任意一对来自不同路线的记录至少相隔
 $$
 \min\bigl(c,\,\sqrt3\,m\min(|\sin\Phi|,|\cos\Phi|)\bigr).
 $$
