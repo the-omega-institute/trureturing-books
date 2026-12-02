@@ -2,7 +2,7 @@
 
 from fractions import Fraction as Q
 from itertools import combinations
-from math import gcd, prod
+from math import gcd, isqrt, prod
 
 
 def add(left, right):
@@ -41,20 +41,39 @@ def open_numerator(path):
     return scalar, imaginary
 
 
-def certify_reflected_reverse(three_leg, two_leg, third_sine, last_sine, mounting):
+def certify_reflected_reverse(three_leg, two_leg, third_sine, last_sine, mounting, short_first):
     base, end = three_leg[0], three_leg[-1]
-    assert dot(base, cross(three_leg[1], two_leg[1])) != 0
+    departure = []
+    for path in (three_leg, two_leg):
+        first_vertex = path[1]
+        first_cosine = dot(base, first_vertex)
+        first_sine_sq = 1-first_cosine**2
+        numerator_root = isqrt(first_sine_sq.numerator)
+        denominator_root = isqrt(first_sine_sq.denominator)
+        first_sine = Q(numerator_root, denominator_root)
+        assert first_sine**2 == first_sine_sq and first_sine > 0
+        departure.append(scale(1/first_sine, add(first_vertex, scale(-first_cosine, base))))
+    departure_cosine = dot(*departure)
+    expected = {
+        (True, -1): Q(-161, 289),
+        (True, 1): Q(-6274359, 15770441),
+        (False, -1): Q(-68172, 80053),
+        (False, 1): Q(-42292, 56933),
+    }
+    assert departure_cosine == expected[short_first, mounting]
+    min_sine = abs(expected[True, 1])
+    assert min(departure_cosine**2, 1-departure_cosine**2) >= min_sine**2 > 0
     arrival = []
     for path, sine in ((three_leg, third_sine), (two_leg, last_sine)):
         previous = path[-2]
         arrival.append(scale(1/sine, add(scale(dot(previous, end), end), scale(-1, previous))))
     twice, once = arrival
 
-    def reflect(point):
+    def reflect(point, sign=-mounting):
         radial = scale(dot(end, point), end)
         tangent = add(scale(dot(twice, point), cross(end, once)),
                       scale(dot(cross(end, twice), point), once))
-        return add(radial, scale(-mounting, tangent))
+        return add(radial, scale(sign, tangent))
 
     extensions = []
     for path, other in ((three_leg, two_leg), (two_leg, three_leg)):
@@ -72,6 +91,10 @@ def certify_reflected_reverse(three_leg, two_leg, third_sine, last_sine, mountin
     assert open_numerator(first) == open_numerator(second)
     reflected_end = first[-1]
     assert dot(reflected_end, end) == dot(base, end)
+    if not short_first and mounting == 1:
+        overlap = dot(base, reflected_end)
+        assert overlap == Q(6887692, 7102225) and overlap**2 > Q(3, 4)
+        assert dot(base, reflect(three_leg[1], 1)) == Q(-1481632, 157887925)
     height, radial = Q(5, 13), Q(12, 13)
     elevated = tuple((height, *scale(radial, direction)) for direction in (reflected_end, end))
     assert all(dot(normal, normal) == 1 and dot((0, *base), normal) > 0 for normal in elevated)
@@ -229,7 +252,7 @@ def main():
             turn_once = triangle_slope(start, joint, end)
             assert turn_once == mounting*Q(1, 14)
             certify_reflected_reverse((start, first, second, end), (start, joint, end),
-                                      sg, sq, mounting)
+                                      sg, sq, mounting, p == short)
             arrival, rotation = append_loop(end, (joint, cq, sq), 1, *first_shape, overlap)
             assert rotation == Q(1, 21)
             once_after_first = phase_add(turn_once, rotation)
