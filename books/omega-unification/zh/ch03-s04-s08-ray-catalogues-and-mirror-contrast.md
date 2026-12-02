@@ -996,6 +996,23 @@ $$
 
 例如 $w=12/13,\ T=6L$，用 $2,3$ 两只素数钟，下界为 $65/81$。这计算的是对零点抽样的极限频率；若允许看见抽样时刻后再决定运动时间表，就要使用固定快照的最长空档判据。
 
+<a id="mirror-arc-area-phase-optimal-coupling"></a>
+
+**面积只通过一个周期相位显现时，怎样设定仪器增益？** `MODEL` 沿用[中间方向可偏离正交的面积实验](#mirror-detour-area-sharp-midpoint-gap)。取 $0<d<1/\sqrt2$。固定同一个面积原点和相位参考，设仪器对路线 $\Gamma$ 返回单位复数 $\exp(i\kappa I(\Gamma))$，可选耦合 $\kappa>0$。这里 $I$ 是有向端点平面中的空间面积积分。停等期间（包括端点停等）有 $dx=0$，按此面积读出规则，停等贡献的相位为零。
+
+`ARGUED` 写 $L=G(d)$ 为已求出的最小面积差。令 $a,b$ 表示中间方向与两个端点方向的点积，$f(x)=\arccos(x)/\sqrt{1-x^2}$。直达减绕行的面积差为 $R^2[\pi/4-(b f(a)+a f(b))/2]$。函数 $f$ 在 $(-1,1)$ 上为正且递减，因为换元 $x=\cos\theta$ 后，$\theta/\sin\theta$ 的导数符号由 $\sin\theta-\theta\cos\theta>0$ 给出。因此 $b f(a),a f(b)$ 均不小于 $-d f(-d)$，并在 $a=b=-d$ 同时取等号。整个点积方形 $[-d,d]^2$ 都有对应的单位中间方向。由连续性，许可面积差恰好填满 $[L,U]$，其中 $U=R^2[\pi/4+d f(-d)]$。
+
+面积差为 $\Delta$ 的两条路线给出的相位弦距是 $2|\sin(\kappa\Delta/2)|$。要使最坏弦距为正，整个角区间 $[\kappa L,\kappa U]$ 必须落在相邻两个周期间隔点 $2k\pi,2(k+1)\pi$ 之间。对固定的 $k\ge0$，离任一间隔点的最小角距是 $\kappa L-2k\pi$ 与 $2(k+1)\pi-\kappa U$ 的较小者。调到两者相等时达到最大值 $\pi[1-(2k+1)(U-L)/(U+L)]$，只考虑确实能容纳整个区间的周期。这个值随 $k$ 递减，故全局最优为
+
+$$
+\begin{aligned}
+\kappa_* &= \frac{2\pi}{L+U}, \\
+\min_{\Delta\in[L,U]}|1-e^{i\kappa_*\Delta}| &= 2\sin\!\left(\frac{\pi L}{L+U}\right).
+\end{aligned}
+$$
+
+若用复平面中的绝对距离界定读数误差，小于该最坏弦距的一半即可保证分辨直达与绕行。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
