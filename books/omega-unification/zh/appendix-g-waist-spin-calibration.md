@@ -133,6 +133,14 @@ $$
 
 在实际两次测量中，中段相位也随时钟一起前进。写 $e^{i\tau}=(3060+869i)/3181$，则 $q$ 时的相位对 $(x,y)=(q\alpha,q\tau)$ 到 $q+j$ 时变为 $(x+j\alpha,y+j\tau)$。`CERT` 将两刻半间距的较大者在整个相位环面上取最小，便得逐项可容误差的上确界 $G_j$。整数圈数的相位对稠密，故任意小于 $G_j$ 的误差能分开所有整数圈数，任意大于 $G_j$ 的误差都在某些圈数上产生歧义。150 位区间算术以闭方框覆盖环面得到严格下界，再以明确的一对相位给出严格上界。结果为 $0.001040<G_1<0.001043$ 与 $0.008900<G_2<0.008905$。[联动相位的全域区间与上界见证](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7332499487)
 
+**当真实零点漏检时。** `MODEL` 对每个正零点按重数计数，用其圈号 $n=\lfloor\gamma\log p/(2\pi)\rfloor$ 同时驱动两个预设。在每个候选历史内平均两个预设的平方分数，记 $g_n$ 为历史 $(2,1,2)$ 减 $(1,1,3)$ 的分数差。设第 $n$ 圈在完整标定中有 $m_n>0$ 个零点、权重为 $w_n$，则每个零点携带质量 $w_n/m_n$。选择消去十四对非零频率的权重，可使两历史的完整平均分别为 $3/8$ 与 $5/16$。若两个历史共同漏掉相同零点、存留者保留原权重，最后整体归一化，圈内留存比例 $r_n$ 给出差 $D=\sum_n w_nr_ng_n/\sum_n w_nr_n$。[真实零点的圈号、权重与漏检](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333442450)
+
+`CERT` 在 $p=5$、起始圈 $j=20$ 固定且每圈至多漏一个零点时，若可把非负权重自由配在 $j,\ldots,j+H$ 内有零点的圈上并精确消去上述频率，则末偏移 $H=80$ 的最佳最坏差约为 $-0.019833$。延长至 $H=81$，最佳最坏差约为 $0.010007$。所以 $81$ 是此固定起点能保证原次序的最小末偏移，起始圈对应偏移零。分界来自精确有理线性规划，其中两历史归一化后的分数都按存留质量计算。[有限高度上的锐分界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333442450)
+
+在完整窗上，两种历史若能各自选择未知起相，第一种在某处取值 $5/16$，第二种在某处取值 $3/8$，两处相位可以不同。因此所有起相上的最小绝对间距至多为 $1/16$。若每一对起相的间距都至少为 $1/16$，两条响应曲线就各自恒等于其均值。这一结论适用于任意相移、总和为一的有限实权窗。[独立起相的完整窗间距](lean:D5/S3/Geometry/AngularReadouts/ClockWindowPulseMeans.window_separation)
+
+`ARGUED / CERT` 若两台门钟的起相都未知，可要求同一组权重同时再现两条分数曲线及差的平方在二维相位环面上的均值。展开有三十六对非零频率，$\mathbb E_wg=1/16$，$\operatorname{Var}_w g=43/512$。若每个加权圈的漏检比例至多 $\rho<1$，对 $r_n,g_n$ 的协方差用柯西–施瓦茨不等式可得 $D\ge1/16-\rho\sqrt{43/512}/(2\sqrt{1-\rho})$。使三十六对频率同时消失的非负权重首次可置于偏移 $0,\ldots,137$，其中有七十四圈权重为正。取 $p=5,j=512$，这些圈共有 $267$ 个真实零点，每圈有三或四个。故每圈容许一次漏检时，对两个起相的任意选择都有 $D>0.0033447$。[二阶矩正权窗、分离证书与真实占据数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333621887)
+
 ## 同一零点相位上的两次曝光 {#ou-waist-correlated-exposures}
 
 同轴旋转还有一种保留方向的读法。取 $f(t)=\cos t+\cos 2t$，两次曝光共用实际零点相位 $t_i=\gamma_i\log x+\alpha$，其中安装偏角 $\alpha$ 未知。已知腰球参考角满足 $e^{i\eta}=(32039+6840i)/32761$。将参考曝光绕 $k$ 圈，读取 $f(t_i+k\eta)f(t_i+\theta)$。若权重之和为一并消去前四阶复相位矩，积化和差给出带标签的相关均值 $C_k(\theta)=[\cos(\theta-k\eta)+\cos(2\theta-2k\eta)]/2$，安装偏角在平均后消失。[配对曝光与有限相位校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7330558984)

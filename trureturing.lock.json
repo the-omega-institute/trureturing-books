@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "e1c12e772422a580c82f3d526230fcf6e55837b4",
-  "pinned_at": "2026-12-02T11:03:30Z",
+  "pinned_at": "2026-12-02T11:41:25Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -8323,6 +8323,19 @@
       "statement_id": "sha256:e809c73655db7f08cde2de4be72fd2187fb585914bf9cc0f59cb85bd02e71c27",
       "line": 69,
       "signature": "theorem collision_threshold {ι : Type*} (A B : ι → ℝ) (S : ℝ) (hA : ∀ i, 0<A i) (hS : IsLUB (range (fun i => B i/A i)) S) : IsGLB (collisions A B) (angle S) ∧ (∀ i E, E ∈ Icc 0 π → (reading (A i) (B i) E < cos E ↔ E < angle (B i/A i)) ∧ (reading (A i) (B i) E = cos E ↔ E = angle (B i/A i))) ∧ (∀ i, reading (A i) (B i) (angle S) = cos (angle S) ↔ B i/A i=S) ∧ ((¬∃ i, B i/A i=S) → (∀ i, reading (A i) (B i) (angle S) < cos (angle S)) ∧ ∀ ε>0, ∃ E ∈ collisions A B, angle S<E ∧ E<angle S+ε) ∧ (0<S → angle S=arctan (1/S))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/AngularReadouts/ClockWindowPulseMeans.window_separation": {
+      "module": "D5/S3/Geometry/AngularReadouts/ClockWindowPulseMeans",
+      "name": "D5.S3.Geometry.AngularReadouts.ClockWindowPulseMeans.window_separation",
+      "kind": "theorem",
+      "statement_id": "sha256:adb4fb52ed7fa57de6357a390919be6a4b58a14a3de4e5c6f1b91b4050a29b4d",
+      "line": 245,
+      "signature": "theorem window_separation (w : Window) (p : Phase) : ProfileLaw w p (readings w p)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
