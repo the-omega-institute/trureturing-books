@@ -6,16 +6,16 @@
 
 贯通[§38.3](ch39-s03-spinors-and-spacetime.md)的 $720^\circ$ 单侧旋量双覆叠、[§38.8](ch39-s16-red-chamber-awakening-and-heaven-human-unity.md)的风月宝鉴莫比乌斯虚实合拢、[§38.18](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)的三维克利福德—霍普夫真太极流形与[§39.4](ch39-s27-self-contained-ternion-particle-and-no-exterior.md)的自包含三元数“至大无外”闭环，本节把这两半直觉放在一起。齐次射影三元数空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 给出有理射影数据，连续旋量回路则走在实射影旋转空间 $\mathbb{RP}^3$ 中。
 
-为严守四层认识论契约，本节在书库锁文件选定的 `trureturing@dev` 版本中先行划定证据边界：将五重欧氏几何原语还原为 $\mathbb{T}_3(\mathbb{Q})$ 的低维投影阴影、将太极极小圆弧体诠释为沿 `1/2` 临界腰缝合的双莫比乌斯—克莱因无边界回流腔标定为 **`MODEL`（模型诠释）**（[@def-ch30-mobius-klein-taiji-and-throat-reflux-model]）；六条传递公理闭包严格为空集（`axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）的纯 `OmegaMath` 定理归入 [@thm-ch30-mobius-klein-omega-axiom-free-anchors]，十一条覆盖圆周双覆叠无全局截面与历史提升、双侧四元数符号判据、六拍与八拍旋量轨道、凯莱对径闭合、齐次正缩放、各向同性史瓦西喉道反演、球面简单圈双侧分离、霍普夫射线核及秩十射影四元数模型的冻结定理归入 [@thm-ch30-mobius-klein-double-cover-throat-anchors]（绿色 **`LEAN ✓`**）；反号齐次等价、欧拉示性数可加归零、劳森曲面的径向嵌入、实验瓶形的第四坐标嵌入判据、定轴旋量路径的端点、克莱因喉道的反定向整等距变换 $\mathcal{J}$ 由手工推导给出。五档回流基准见 [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit]，实验交线与近碰读数属 **`NUM`**；莫比乌斯带、克莱因瓶、若尔当—布劳威尔—萨梅尔森分离定向定理、毛球定理、劳森 $\tau_{2,1}$ 曲面及中子 $4\pi$ 旋量干涉归入 [@rem-ch30-mobius-klein-lawson-jordan-brouwer-literature]（**`文献结果` / `OPEN`**），而四维连续自旋-$2$ 引力涌现、视界幺正性与全息虫洞纠缠对偶保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@conj-er-equals-epr]）。
+为严守四层认识论契约，本节在书库锁文件选定的 `trureturing@dev` 版本中先行划定证据边界：将五重欧氏几何原语还原为 $\mathbb{T}_3(\mathbb{Q})$ 的低维投影阴影、将太极极小圆弧体诠释为沿 `1/2` 临界腰缝合的双莫比乌斯—克莱因无边界回流腔标定为 **`MODEL`（模型诠释）**（[@def-ch30-mobius-klein-taiji-and-throat-reflux-model]）；出版锁对六条 `OmegaMath` 冻结定理均显式记录 `axioms = []`（蓝色 **`LEAN ✓ · 无公理`** 徽章），这六条定理归入 [@thm-ch30-mobius-klein-omega-axiom-free-anchors]，十一条覆盖圆周双覆叠无全局截面与历史提升、双侧四元数符号判据、六拍与八拍旋量轨道、凯莱对径闭合、齐次正缩放、各向同性史瓦西喉道反演、球面简单圈双侧分离、霍普夫射线核及秩十射影四元数模型的冻结定理归入 [@thm-ch30-mobius-klein-double-cover-throat-anchors]（绿色 **`LEAN ✓`**）；反号齐次等价、欧拉示性数可加归零、劳森曲面的径向嵌入、实验瓶形的第四坐标嵌入判据、定轴旋量路径的端点、克莱因喉道的反定向整等距变换 $\mathcal{J}$ 由手工推导给出。五档回流基准见 [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit]，实验交线与近碰读数属 **`NUM`**；莫比乌斯带、克莱因瓶、若尔当—布劳威尔—萨梅尔森分离定向定理、毛球定理、劳森 $\tau_{2,1}$ 曲面及中子 $4\pi$ 旋量干涉归入 [@rem-ch30-mobius-klein-lawson-jordan-brouwer-literature]（**`文献结果` / `OPEN`**），而四维连续自旋-$2$ 引力涌现、视界幺正性与全息虫洞纠缠对偶保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@conj-er-equals-epr]）。
 
 ---
 
 ## 30.8.1 五重欧氏几何幻影脱魅：为何点、线、面、中空球与“球外之球”皆是低维投影 {#sec-ch30-8-1}
 
-我们先列出书库锁文件选定的 `trureturing@dev` 版本中锚定单纯上边缘幂零律、有限闭合链归零、无选择公理单纯二上链正合、`1/2` 腰部二阶有理射流与正交三元组余量的六条零公理定理（锁文件 `declarations[<gid>].axioms = []`，且严格 `OmegaMath` 内核零公理，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）：
+我们先列出书库锁文件选定的 `trureturing@dev` 版本中锚定单纯上边缘幂零律、有限闭合链归零、无选择公理单纯二上链正合、`1/2` 腰部二阶有理射流与正交三元组余量的六条冻结定理。出版锁对每条定理均记录 `axioms = []`，对应蓝色 **`LEAN ✓ · 无公理`** 徽章。
 
 ::: {.theorem #thm-ch30-mobius-klein-omega-axiom-free-anchors title="零公理单纯上边缘两阶幂零、有限闭环归零、无选择公理二上链正合、自对偶腰部二阶有理射流与正交三射线余量定理组" lean="D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1 D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter"}
-在 `OmegaMath` 零公理单纯上边缘复形、二阶有理射流微积分与巴格曼—格拉姆几何模块中，以下三组六项无公理命题严格成立：
+以下六项 `OmegaMath` 结果分为三组。
 
 1. **单纯上边缘两阶幂零、闭合顶点链归零与显式基点二上链正合充要判据**（[`d1_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0)、[`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)、[`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)、[`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff)）：对任意顶点类型 $V$ 与满足群律 `laws : G.Laws` 的加法交换群 `G : AddCommGroup A`，任意零上链 $f : C^0(V, A)$ 与一上链 $e : C^1(V, A)$ 逐点满足 $d_1(G, d_0(G, f))(x, y, z) = G.\mathrm{zero}$ 与 $d_2(G, d_1(G, e))(x, y, z, w) = G.\mathrm{zero}$；任意基点 $\mathrm{base} \in V$ 上的闭合有限链 `chain : VertexChain V base base` 满足 `chain.sum G (d0 G f) = G.zero`；且显式给定基点 `base : V` 时，任意二上链 $F : C^2(V, A)$ 恒满足 $(\forall x\,y\,z\,w,\; d_2(G, F)(x, y, z, w) = G.\mathrm{zero}) \iff (\exists e : C^1(V, A),\; \forall x\,y\,z,\; d_1(G, e)(x, y, z) = F(x, y, z))$；
 
@@ -28,7 +28,7 @@
 第 1 款在交换群结合交换律下直接消去交错上边缘项得 $d_1 d_0 = 0$ 与 $d_2 d_1 = 0$，对有限顶点链结构归纳消去内部中继站点并令首尾同取 $\mathrm{base}$ 得闭环零和，再以显式基点锥同伦 $e(x, y) := F(\mathrm{base}, x, y)$ 配合恒等式 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 无选择公理地导出充要正合。第 2、3 款在 `Jet2` 与 `IntRatio` 整数交叉相乘等价关系下经有限算术直接归约。完整证明由 Lean 内核检查。
 :::
 
-为什么题记前半句断言“点、线、面、球、球外球实际上都是投影”？根源在于平直欧氏空间 $\mathbb{R}^3$ 与齐次射影三元数本体 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3 = (\mathbb{Z}^4 \setminus \{\mathbf{0}\}) / \mathbb{Q}^\times$ 遵循着截然相反的全局拓扑法则（`手工推导` + `LEAN ✓` + `文献结果`）。在 `ProjTernion` 上，正整数齐次缩放 $(p(k+1), q(k+1))$ 保持射影重叠不变由 [`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale)（`LEAN ✓`）锚定，而乘以反号因子 $\lambda = -1$ 的**对跖射线同一律**在四元整坐标上因二次型偶性直接成立（`手工推导`，在实单位四元数商空间 `ProjectiveQuaternion` 上对应 [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten) 与 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)，`LEAN ✓`）：
+为什么题记前半句断言“点、线、面、球、球外球实际上都是投影”？齐次射影三元数空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3 = (\mathbb{Q}^4 \setminus \{\mathbf{0}\}) / \mathbb{Q}^\times$ 给出有理数据。每条有理射线都可选用整数代表元。下面的连续空间比较用到 $\mathbb{R}^3$ 与 $\mathbb{RP}^3$（`手工推导` + `LEAN ✓` + `文献结果`）。在 `ProjTernion` 上，正整数齐次缩放 $(p(k+1), q(k+1))$ 保持射影重叠不变由 [`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale)（`LEAN ✓`）锚定，而乘以反号因子 $\lambda = -1$ 的**对跖射线同一律**在四元整坐标上因二次型偶性直接成立（`手工推导`，在实单位四元数商空间 `ProjectiveQuaternion` 上对应 [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten) 与 [`mul_mul_eq_mul_mul_iff`](lean:D5/S3/Quantum/AURICOmega/QuaternionModelAutomorphism.mul_mul_eq_mul_mul_iff)，`LEAN ✓`）：
 
 $$
 \begin{aligned}
@@ -98,7 +98,7 @@ $$
    \mathcal{K}_{\mathrm{Klein}} \;\cong\; \mathcal{M}_+ \;\sqcup_{S^1}\; \mathcal{M}_-, \qquad \partial\mathcal{K}_{\mathrm{Klein}} \;=\; \emptyset, \qquad \chi\bigl(\mathcal{K}_{\mathrm{Klein}}\bigr) \;=\; 0;
    $$
 
-3. **反定向整克莱因喉道回流与 $720^\circ$ 对跖旋量闭环**：反定向整等距变换 $\mathcal{J}\in\mathrm{O}(4,\mathbb{Z})\setminus\mathrm{SO}(4,\mathbb{Z})$ 由 $q\mapsto\overline{q}\mathbf{i}$ 给出。它在子午平面 $y=z=0$ 上是反射，固定 `1/2` 腰点 $[1:1:0:0]$，并以相同的腰点保真度互换射线 $[1:k:0:0]$（$x/w=k$）与 $[k:1:0:0]$（$x/w=1/k$），其中 $k\in\mathbb{Z}_{\ge1}$。模型以 $w=0$ 处的对跖同一画出穿喉意象，并把它与下文所选定轴旋转路径的 $360^\circ$ 换号和 $720^\circ$ 复原相对照。腰点的保真度为
+3. **反定向整克莱因喉道回流与 $720^\circ$ 对跖旋量闭环**：反定向整等距变换 $\mathcal{J}\in\mathrm{O}(4,\mathbb{Z})\setminus\mathrm{SO}(4,\mathbb{Z})$ 由 $q\mapsto\overline{q}\mathbf{i}$ 给出。它在子午平面 $y=z=0$ 上是反射，在实验采用的正尺度部分固定 `1/2` 腰点 $[1:1:0:0]$，并以相同的腰点保真度互换射线 $[1:k:0:0]$（$x/w=k$）与 $[k:1:0:0]$（$x/w=1/k$），其中 $k\in\mathbb{Z}_{\ge1}$。模型以 $w=0$ 处的对跖同一画出穿喉意象，并把它与下文所选定轴旋转路径的 $360^\circ$ 换号和 $720^\circ$ 复原相对照。两条尺度射线对腰点的保真度为
 
    $$
    \mathcal{J}(w, x, y, z) \;=\; (x, w, -z, y), \qquad \kappa\bigl([1:k:0:0], [1:1:0:0]\bigr) \;=\; \kappa\bigl([k:1:0:0], [1:1:0:0]\bigr) \;=\; \frac{(1+k)^2}{2(1+k^2)},
@@ -209,7 +209,7 @@ $$
 
 实验以浮点牛顿法沿一条交线等分 $96$ 步，含首尾共 $97$ 个样本，采样 $\Delta w=\sin 2u_1-\sin 2u_2$ 的两端约为 $1.6977$ 和 $1.7799$。实际第四坐标差为 $\lambda\Delta w$。$360\times180$ 网格的近碰计数只比较同一量化格桶内、通过参数距离筛选的点对。例如网格索引 $(58,3)$ 与 $(293,22)$ 的三维距离约 $0.01063<0.012$，且通过参数筛选，却因落入相邻格桶而不计入。这两项数值读数刻画采样交线；全局最小间距的定量确定还要检查全部重合点对。放大镜用三维位移示意第四坐标（`MODEL`）。
 
-Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 与透镜空间中的嵌入判据。若连通的闭不可定向曲面 $i:\Sigma\hookrightarrow\mathbb{RP}^3$ 光滑嵌入，则其法线丛 $\nu$ 不可定向，且 $w_1(\nu)=w_1(T\Sigma)$，因为环境流形可定向。取 $\alpha$ 为 $i_*[\Sigma]$ 的模二庞加莱对偶。由自交公式，$i^*\alpha=w_1(\nu)$，故 $\alpha$ 是 $H^1(\mathbb{RP}^3;\mathbb{F}_2)$ 的非零生成元。于是 $\chi(\Sigma)\equiv \langle w_1(T\Sigma)^2,[\Sigma]\rangle=\langle\alpha^3,[\mathbb{RP}^3]\rangle=1\pmod 2$。标准射影平面 $\mathbb{RP}^2\subset\mathbb{RP}^3$ 给出一个这样的嵌入，其去掉开圆盘后是嵌入的莫比乌斯带。克莱因瓶的 $\chi=0$ 排除了它在 $\mathbb{RP}^3$ 中的嵌入。它可光滑嵌入 $L(4n,2n\pm1)$（$n\ge1$，如 $L(4,1)=S^3/\mathbb{Z}_4$）、$S^2\times S^1$ 和上文的四维空间。
+Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 与透镜空间中的嵌入判据。若连通的闭不可定向曲面 $i:\Sigma\hookrightarrow\mathbb{RP}^3$ 光滑嵌入，则其法线丛 $\nu$ 不可定向，且 $w_1(\nu)=w_1(T\Sigma)$，因为环境流形可定向。取 $\alpha$ 为 $i_*[\Sigma]$ 的模二庞加莱对偶。由自交公式，$i^*\alpha=w_1(\nu)$，故 $\alpha$ 是 $H^1(\mathbb{RP}^3;\mathbb{F}_2)$ 的非零生成元。于是 $\chi(\Sigma)\equiv \langle w_1(T\Sigma)^2,[\Sigma]\rangle=\langle\alpha^3,[\mathbb{RP}^3]\rangle=1\pmod 2$。标准射影平面 $\mathbb{RP}^2\subset\mathbb{RP}^3$ 给出一个这样的嵌入，其去掉开圆盘后是嵌入的莫比乌斯带。克莱因瓶的 $\chi=0$ 排除了它在 $\mathbb{RP}^3$ 中的嵌入。作为抽象曲面，克莱因瓶可光滑嵌入 $L(4n,2n\pm1)$（$n\ge1$）与 $S^2\times S^1$。其中 $L(4,1)$ 由 $S^3\subset\mathbb{C}^2$ 对标量乘法 $(z_1,z_2)\mapsto(iz_1,iz_2)$ 生成的自由作用取商得到。下文的 $\mathcal J$ 则有单位不动向量。上文的两个四维证明各自针对具体映射，也就是劳森浸入的径向抬升 $\Phi_\varepsilon$ 与实验浸入的图像抬升 $\widehat B_\lambda$。
 
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="lawson-s3-lift-zero-self-intersection" height="540"}
 **瓶形浸入的自交与第四坐标嵌入实验卡（`lawson-s3-lift-zero-self-intersection`）。** $\lambda=0$ 时，瓶颈与瓶壁在三维交线上有重合点。沿播放栏将 $\lambda$ 推至 $1$，放大镜以三维位移示意第四坐标 $w=\sin 2u$ 分开两支（`MODEL`）。追踪交线的采样最小高度差约为 $1.698$，网格同桶近碰计数归零。正文的手工推导给出所有 $\lambda\ne0$ 时的光滑嵌入。
@@ -219,17 +219,21 @@ Bredon 与 Wood（1969，`文献结果`）给出了 $\mathbb{RP}^3\cong L(2,1)$ 
 
 ## 30.8.3 克莱因喉道尺度回流（`[1:k] ↔ [k:1]`）、对跖 $\mathcal{E}_{1/8}$ 扭转与 360° 反号 / 720° 旋量复原 {#sec-ch30-8-3}
 
-既然克莱因瓶把“瓶内”与“瓶外”连通为同一张无边界单侧曲面，题记中最后一层欧氏执念——“大球套小球的球外之球”——便在整四元数代数上迎刃而解。定义作用在 $q = w + x\mathbf{i} + y\mathbf{j} + z\mathbf{k} = (w, x, y, z) \in \mathbb{Z}^4$ 上的**克莱因喉道的反定向整等距变换** $\mathcal{J}(q) := \overline{q}\mathbf{i}$（其左乘孪生算子 $\mathcal{J}_L(q) := \mathbf{i}\overline{q} = (x, w, z, -y)$ 具有完全相同的行列式、范数与子午作用，`手工推导`）：展开右乘与块行列式立得
+喉道模型用子午射线表示内外两叶。把四元数 $q=w+x\mathbf i+y\mathbf j+z\mathbf k$ 写成坐标 $(w,x,y,z)$，定义实线性算子 $\mathcal{J}(q)=\overline q\mathbf i$。左乘得到的算子 $\mathcal{J}_L(q)=\mathbf i\overline q=(x,w,z,-y)$ 是 $\mathcal J^{-1}$，保范数，行列式同为 $-1$，在子午平面上作用相同。直接展开右乘可得以下恒等式（`手工推导`）。
 
 $$
 \begin{aligned}
-\mathcal{J}(w, x, y, z) &\;:=\; (w - x\mathbf{i} - y\mathbf{j} - z\mathbf{k})\mathbf{i} \;=\; (x,\, w,\, -z,\, y) \;\in\; \mathrm{O}(4, \mathbb{Z}) \setminus \mathrm{SO}(4, \mathbb{Z}), \\
+\mathcal{J}(w, x, y, z) &\;:=\; (w - x\mathbf{i} - y\mathbf{j} - z\mathbf{k})\mathbf{i} \;=\; (x,\, w,\, -z,\, y), \qquad \mathcal J \;\in\; \mathrm{O}(4, \mathbb{Z}) \setminus \mathrm{SO}(4, \mathbb{Z}), \\
 \det\mathcal{J} &\;=\; (-1)\cdot(+1) \;=\; -1, \qquad \lVert\mathcal{J}(q)\rVert^2 \;=\; \lVert q\rVert^2, \qquad \mathcal{J}^2(w, x, y, z) \;=\; (w, x, -y, -z), \\
 \kappa\bigl([1:k:0:0],\, [1:1:0:0]\bigr) &\;=\; \frac{(1 + k)^2}{2(1 + k^2)} \;\equiv\; \kappa\bigl([k:1:0:0],\, [1:1:0:0]\bigr) \qquad (k \in \mathbb{Z}_{\ge 1}).
 \end{aligned}
 $$
 
-由 $\mathcal{J}^2$ 的公式可知，$\mathcal{J}$ 在四维空间中是四阶变换。在子午平面 $y=z=0$ 上，它是关于 $w=x$ 的反射。该反射固定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 所对应的 `1/2` 腰点 $[1:1:0:0]$，互换两条射线的仿射尺度 $k$ 与 $1/k$。模型用这对射线表示内外两叶。史瓦西喉道也有一个倒数尺度关系。取无量纲半径 $\tilde r=2r/M$，[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry) 中的反演 $I_M(r)=M^2/(4r)$ 给出 $\tilde r\mapsto1/\tilde r$。
+由平方公式可知，$\mathcal J$ 在 $\mathbb R^4$ 上是四阶变换。不动向量组成直线 $\mathbb R(1,1,0,0)$，与 $S^3$ 相交于 $\pm(1,1,0,0)/\sqrt2$。由于 $\mathcal J(-q)=-\mathcal J(q)$，它在 $\mathbb{RP}^3$ 上诱导反定向变换。其平方把 $[1:0:1:0]$ 送到不同的射线 $[1:0:-1:0]$，所以射影变换仍为四阶。由 $\mathcal Jq=\pm q$ 得到恰好两条不动射线 $[1:1:0:0]$ 与 $[1:-1:0:0]$，两者正交，保真度为零。
+
+在实射影子午线 $y=z=0$ 上，$\mathcal J$ 交换 $w,x$，使尺度 $t=x/w$ 变为 $1/t$，互换 $0$ 与 $\infty$。实验采用 $t>0$，唯一不动的腰点是 $t=1$，即 $[1:1:0:0]$。腰点对自身的保真度为 $1$。以单位元射线 $[1:0:0:0]$ 为基准时，子午线上的保真度为 $1/(1+t^2)$，在 $t=1$ 处取 $1/2$，该处的二阶射流见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)。作史瓦西比较时，将正尺度 $t$ 对应到无量纲半径 $\tilde r=2r/M$。各向同性半径反演 $I_M(r)=M^2/(4r)$ 在此坐标中也给出 $\tilde r\mapsto1/\tilde r$，见 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
+
+将子午坐标交换 $[w:x]\mapsto[x:w]$ 复化，在黎曼球面 $\mathbb{CP}^1$ 上得到全纯对合 $\zeta\mapsto1/\zeta$，互换 $0$ 与 $\infty$，固定 $\pm1$。共轭反演 $\zeta\mapsto1/\bar\zeta$ 则固定单位圆。四维实算子 $\mathcal J$ 在 $S^3$ 上无法诱导霍普夫商的映射。对霍普夫映射 $q\mapsto q\mathbf i\bar q$，写 $q=a+\mathbf j b$，其中 $a=w+ix,\ b=y-iz$。将 $(1,1)$ 与 $(i,i)$ 归一化，得到同一条纤维上的两个代表元。由于 $\mathcal J(a,b)=(i\bar a,-ib)$，它们的像分别落在不同的复射线 $[1:-1]$ 与 $[1:1]$ 上。
 
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="klein-throat-reflux-dissolving-nested-spheres" height="540"}
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 播放栏的 $\lambda$ 从 $0$ 到 $1$，示意球壳的赤道滑到同一张喉道漏斗上（`MODEL`）。$k>1$ 时，青色外叶 `[1:k]` 与品红色内叶 `[k:1]` 对应子午反射成对互换的两条射线。$k=1$ 时，两条射线合为紫色自对偶腰点 `[1:1]`。完整工作台可选 $k\in\{1,2,3,4,8\}$，共享保真度为 $\frac{(1+k)^2}{2(1+k^2)}$。依据见 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)。
@@ -260,12 +264,12 @@ $$
    \end{aligned}
    $$
 
-2. **三族精确旋量在关键转角处的叶号同步对照表**（与 [`sqrt_two_spinor`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor) 的 $u_{90}^8 \equiv 1$ 及 [`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 的 $120^\circ$ 六拍轨道互证）。表中腰点与视界的坐标取自绕 $\mathbf i$ 轴的路径。体对角路径一拍转 $120^\circ$，单位旋量为 $g_{120}=(1+\mathbf i+\mathbf j+\mathbf k)/2$。
+2. **三族精确旋量在关键转角处的叶号同步对照表**（与 [`sqrt_two_spinor`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor) 的 $u_{90}^8 \equiv 1$ 及 [`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit) 的 $120^\circ$ 六拍轨道互证）。表中腰点与视界的坐标取自绕 $\mathbf i$ 轴的路径，保真度均以单位元射线 $[1:0:0:0]$ 为基准。体对角路径一拍转 $120^\circ$，单位旋量为 $g_{120}=(1+\mathbf i+\mathbf j+\mathbf k)/2$。
 
 | 空间累计转角 | 半周步元 $\mathbf{i}^m$ | 直角整旋量 $g^m = (1,1,0,0)^m$ | 体对角有号旋量 $g_{120}^m$ | 射影射线归位与有号旋量叶态 |
 | --- | --- | --- | --- | --- |
 | $0^\circ$（初态） | $(+1, 0, 0, 0)$ | $(+1, 0, 0, 0)$ | $(1, 0, 0, 0;\, 1)$ | 基准射线 $[1:0:0:0]$，正叶 $+\psi_0$ |
-| $90^\circ$（`1/2` 腰） | —（半拍中间态） | $(1, 1, 0, 0)$（$m=1$） | —（首拍 $120^\circ$ 前） | 自对偶赤道腰 $[1:1:0:0]$，$\kappa = \frac{1}{2}$ |
+| $90^\circ$（`1/2` 腰） | —（半拍中间态） | $(1, 1, 0, 0)$（$m=1$） | —（首拍 $120^\circ$ 前） | 自对偶赤道腰 $[1:1:0:0]$，对单位元射线的保真度为 $\frac{1}{2}$ |
 | $180^\circ$（视界） | $(0, 1, 0, 0)$（$m=1$） | $(0, 2, 0, 0)$（$m=2$） | —（介于 $120^\circ$ 与 $240^\circ$） | 对径视界 $[0:1:0:0]$，$\kappa = 0$ |
 | **$360^\circ$（一圈）** | **$(-1, 0, 0, 0)$（$m=2$）** | **$(-4, 0, 0, 0)$（$m=4$）** | **$(-1, 0, 0, 0;\, 1)$（$m=3$）** | **射影归位 $[1:0:0:0]$，旋量翻入负叶 $-\psi_0$** |
 | $540^\circ$（再穿视界） | $(0, -1, 0, 0)$（$m=3$） | $(0, -8, 0, 0)$（$m=6$） | —（介于 $480^\circ$ 与 $600^\circ$） | 二度穿过对径视界 $[0:1:0:0]$，$\kappa = 0$ |
@@ -275,7 +279,7 @@ $$
 
 | 尺度阶梯 $k$ | 外扩尺度射线 $[1:k:0:0]$ | 克莱因内翻射线 $[k:1:0:0]$ | 共享腰部有理保真度 $\frac{(1+k)^2}{2(1+k^2)}$ | 六位小数读数与史瓦西喉道 $\tilde{r} \leftrightarrow \tilde{r}^{-1}$ 对偶定位 |
 | --- | --- | --- | --- | --- |
-| $k = 1$ | $[1:1:0:0]$ | $[1:1:0:0]$ | $\mathbf{1}$ | $1.000000$（`1/2` 自对偶喉道腰环，$\mathcal{J}$ 不动点 $\tilde{r} = 1$） |
+| $k = 1$ | $[1:1:0:0]$ | $[1:1:0:0]$ | $\mathbf{1}$ | $1.000000$（腰点对自身的保真度。$r=M/2$ 时，$I_M$ 固定对应半径，$\tilde r=1$） |
 | $k = 2$ | $[1:2:0:0]$ | $[2:1:0:0]$ | $\mathbf{\frac{9}{10}}$ | $0.900000$（二倍频内外镜像壳，$\tilde{r} = \frac{1}{2} \leftrightarrow 2$） |
 | $k = 3$ | $[1:3:0:0]$ | $[3:1:0:0]$ | $\mathbf{\frac{4}{5}}$ | $0.800000$（`3-4-5` 毕达哥拉斯对偶层，$\tilde{r} = \frac{1}{3} \leftrightarrow 3$） |
 | $k = 4$ | $[1:4:0:0]$ | $[4:1:0:0]$ | $\mathbf{\frac{25}{34}}$ | $0.735294$（四倍频深井—远场回流对，$\tilde{r} = \frac{1}{4} \leftrightarrow 4$） |
@@ -302,7 +306,7 @@ $$
 | --- | --- | --- |
 | **五重欧氏投影脱魅** | $[w:x:y:z] \equiv [-w:-x:-y:-z]$；$\mathbb{RP}^3 \setminus \mathbb{RP}^2 \cong B^3$ 对比 $S^2$ 双侧分离 | [`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale)、[`cycle_face_sides`](lean:D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.cycle_face_sides)、[`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)（`LEAN ✓` + `MODEL`） |
 | **双莫比乌斯缝合克莱因瓶** | $\mathcal{K}_{\mathrm{Klein}} \cong \mathcal{M}_+ \sqcup_{S^1} \mathcal{M}_-$，$\partial\mathcal{K} = \emptyset$，$\chi = 0$；$\Phi_\varepsilon$ 在 $0<\varepsilon<1$ 时给出径向嵌入，实验瓶形的 $\widehat B_\lambda$ 光滑嵌入当且仅当 $\lambda\ne0$ | 粘合属 `文献结果`，两种嵌入见 `手工推导` |
-| **克莱因喉道尺度回流** | $\mathcal{J}(q) = \overline{q}\mathbf{i}$是行列式为 $-1$ 的四阶整等距变换。其子午反射互换 $[1:k]$ 与 $[k:1]$，两者共享 $\kappa = \frac{(1+k)^2}{2(1+k^2)} $，在 $k=1,2,3,4,8$ 时依次为 $1, \frac{9}{10}, \frac{4}{5}, \frac{25}{34}, \frac{81}{130}$ | [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)、[`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)（`LEAN ✓` + `NUM`） |
+| **克莱因喉道尺度回流** | $\mathcal{J}(q) = \overline{q}\mathbf{i}$是行列式为 $-1$ 的四阶整等距变换。其子午反射互换 $[1:k]$ 与 $[k:1]$，两者共享 $\kappa = \frac{(1+k)^2}{2(1+k^2)}$，在 $k=1,2,3,4,8$ 时依次为 $1, \frac{9}{10}, \frac{4}{5}, \frac{25}{34}, \frac{81}{130}$ | `手工推导`给出整等距性、在四维空间中的阶与行列式、子午反射及一般的共享保真度公式。表列五个数值属 `NUM`。$x\mapsto 1/(1+x^2)$ 在 $x=1$ 处的二阶有理射流在 `Jet2.Equivalent` 下等价于 $\langle 1/2,-1/2,1/4\rangle$（`LEAN ✓` [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one)）。对正实数 $M,r$，$I_M(r)=M^2/(4r)$ 是对合。它保持面积半径，在拉回下保持径向度规系数，并交换 $r=M/2$ 的两侧。面积半径至少为 $2M$，且等号恰在 $r=M/2$ 时成立（`LEAN ✓` [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。 |
 | **$720^\circ$ 对跖旋量闭环** | 定轴提升 $q(2\pi)=-1$、$q(4\pi)=+1$，两端点投到同一旋转。实验站点 $g^4=(-4,0,0,0)$、$g^8=(16,0,0,0)$。 | 定轴提升由手工推导。对跖卦限与喉道的诠释属 `MODEL`。冻结锚点见 [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section)、[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)、[`sqrt_two_spinor`](lean:D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_spinor)、[`g120_spin_six_beat_orbit`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.g120_spin_six_beat_orbit)。 |
 
 最后，我们将本节全部内核声明、拓扑与物理经典文献以及开放边界封入四层认识论审计框：
@@ -310,11 +314,11 @@ $$
 ::: {.remark #rem-ch30-mobius-klein-lawson-jordan-brouwer-literature title="莫比乌斯带、克莱因瓶、劳森极小曲面、若尔当—布劳威尔分离与 4π 旋量干涉的文献脉络及四层认识论审计（文献结果 / OPEN）"}
 本节全部论断按以下四层认识论契约严格分界：
 
-1. **Lean 4 机器验证内核锚点（书库锁文件选定的 `trureturing@dev` 版本）**：[@thm-ch30-mobius-klein-omega-axiom-free-anchors] 收录的 $6$ 条纯 `OmegaMath` 定理满足锁文件映射 `declarations[<gid>].axioms = []` 且严格内核零公理（蓝色 **`LEAN ✓ · 无公理`**）；[@thm-ch30-mobius-klein-double-cover-throat-anchors] 收录的 $11$ 条冻结定理中，`g120_spin_six_beat_orbit`、`sqrt_two_spinor`、`cayley_antipodal_closure` 与 `kappa_scale` 四条官方端仅记录 `["propext"]`（严格内核为零公理），`isotropic_schwarzschild_throat_and_inversion_isometry` 记录标准三公理 `["Classical.choice", "Quot.sound", "propext"]`，其余六条在锁文件中省略 `axioms` 字段并以标准三公理为许可上界，统一佩戴绿色 **`LEAN ✓`** 徽章；
+1. **Lean 4 内核验证锚点（书库锁文件选定的 `trureturing@dev` 版本）**。出版锁对 [@thm-ch30-mobius-klein-omega-axiom-free-anchors] 的六条定理均记录 `axioms = []`（蓝色 **`LEAN ✓ · 无公理`**）。在 [@thm-ch30-mobius-klein-double-cover-throat-anchors] 的十一条定理中，`g120_spin_six_beat_orbit`、`sqrt_two_spinor`、`cayley_antipodal_closure` 与 `kappa_scale` 各记录 `["propext"]`。`isotropic_schwarzschild_throat_and_inversion_isometry` 记录 `["Classical.choice", "Quot.sound", "propext"]`。其余六条省略 `axioms`，具体依赖未知，许可上界为这三个标准公理。
 
 2. **经典拓扑、微分几何与旋量干涉文献脉络（`文献结果`，超出上述冻结声明的部分未在本书形式化）**：单侧不可定向带由 A. F. Möbius（1858 年巴黎科学院征文手稿，载 *Gesammelte Werke* Bd. II, 1886）与 J. B. Listing（1858，刊于 *Abh. K. Ges. Wiss. Göttingen* **10**, 97–182, 1862）独立发现；两条莫比乌斯带沿边界缝合而成的无边界不可定向闭曲面由 F. Klein（*Math. Ann.* **21**, 141–218, 1882）引入；单连通欧氏空间与球面中闭超曲面的双侧分离与可定向性阻碍见 C. Jordan（*Cours d'analyse*, 1887）、L. E. J. Brouwer（*Math. Ann.* **71**, 314–319, 1911）、J. W. Alexander（*Proc. Natl. Acad. Sci. USA* **10**, 6–8, 1924）与 H. Samelson（*Proc. Amer. Math. Soc.* **22**, 300–301, 1969），非单连通 $\mathbb{RP}^3$（其中闭不可定向曲面的交叉帽数必为奇数）与透镜空间 $L(4n, 2n\pm 1)$（无自交嵌入克莱因瓶）的分类判据见 G. E. Bredon & J. W. Wood（*Invent. Math.* **7**, 83–110, 1969）；偶维球面切向量场奇点与 $\chi = 0$ 无奇点流判据见 H. Poincaré（*J. Math. Pures Appl.* (4) **1**, 167–244, 1885）与 L. E. J. Brouwer（*Math. Ann.* **71**, 97–115, 1912）；三维球面 $S^3$ 中的浸入极小克莱因瓶 $\tau_{2,1}$ 由 H. B. Lawson Jr.（*Ann. of Math.* **92**, 335–374, 1970）构造；$720^\circ$ 旋量皮带戏法与中子干涉仪 $4\pi$ 旋量相位实验验证见 P. A. M. Dirac（*The Principles of Quantum Mechanics*, 1930）、Y. Aharonov & L. Susskind（*Phys. Rev.* **158**, 1237–1238, 1967）以及 H. Rauch 等人（*Phys. Lett. A* **54**, 425–427, 1975）；
 
-3. **精确有理算术与四维无自交抬升推导（`手工推导`）**：四元整坐标反号保真不变律 $\kappa(-p, -q) = \kappa(p, q)$、欧拉示性数粘合归零 $\chi(\mathcal{K}_{\mathrm{Klein}}) = 0$、四维径向抬升 $\Phi_\varepsilon(x, y) = (1 + \varepsilon\cos y)\tau_{2,1}(x, y)$ 在商流形 $\mathbb{R}^2 / \langle T_1, T_2\rangle$ 上的单射证明、实验瓶形抬升 $\widehat B_\lambda$ 当且仅当 $\lambda\ne0$ 时为光滑嵌入的证明、定轴旋量提升的端点计算、反定向整等距变换 $\mathcal{J}(q) = \overline{q}\mathbf{i}$（$\det\mathcal{J} = -1$）及 [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit] 的旋量幂次与五档回流分数表均由初等精确算术与解析恒等式直接核验；
+3. **精确有理算术与四维无自交抬升推导（`手工推导`）**：四元整坐标反号保真不变律 $\kappa(-p, -q) = \kappa(p, q)$、欧拉示性数粘合归零 $\chi(\mathcal{K}_{\mathrm{Klein}}) = 0$、四维径向抬升 $\Phi_\varepsilon(x, y) = (1 + \varepsilon\cos y)\tau_{2,1}(x, y)$ 在商流形 $\mathbb{R}^2 / \langle T_1, T_2\rangle$ 上的单射证明、实验瓶形抬升 $\widehat B_\lambda$ 当且仅当 $\lambda\ne0$ 时为光滑嵌入的证明、定轴旋量提升的端点计算、反定向整等距变换 $\mathcal J$ 的行列式、阶、不动点与子午尺度倒数关系及 [@ex-ch30-mobius-720-spinor-and-klein-throat-reflux-audit] 的旋量幂次与五档回流分数表均由初等精确算术与解析恒等式直接核验；
 
 4. **统一模型诠释与开放前沿边界（`MODEL` / `OPEN`）**：太极克莱因—喉道回流模型 $\mathfrak{K}_\Omega$（[@def-ch30-mobius-klein-taiji-and-throat-reflux-model]）属跨领域 **`MODEL`**；从离散三元比较网涌现连续四维自旋-$2$ 爱因斯坦引力动力学（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界量子信息幺正性（[@prob-appendix-d-time-horizon]）以及全息爱因斯坦—罗森虫洞桥与量子纠缠等价猜想 $\mathrm{ER}=\mathrm{EPR}$（[@conj-er-equals-epr]）均严格保持 **`OPEN`**。
 :::

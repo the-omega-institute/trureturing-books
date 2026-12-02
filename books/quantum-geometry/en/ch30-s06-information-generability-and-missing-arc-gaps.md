@@ -188,7 +188,7 @@ Consequently the number of points of cost exactly $0$ is $6$, the number at cost
 | Sphere points of cost at most $L$ | $6$ | $30$ | $150$ | $750$ | $3750$ |
 
 The target $t=(3,4,12)/13$ has least denominator divisible by $13$, so its exact cost in this alphabet is infinite. In general, a prime absent from all primitive gate norms is absent from each rotation matrix's denominators and from the least denominator of every word applied to $\mathbf e_1$.
-For a point $v$ of cost at most $L$, the positive number $1-v\cdot t$ has denominator dividing $13\cdot5^L$, giving a Euclidean distance of at least $\sqrt{2/(13\cdot5^L)}$. Density guarantees arbitrarily close approximations.
+Density guarantees arbitrarily close approximations. The example below gives lower bounds on the minimum angle at depth $L$ and shows where they are attained.
 For the rotor $q=2+2i-j+2k$ of squared norm $13$, the unit quaternion is $\widehat q=q/\sqrt{13}$ and one turn gives
 
 $$
@@ -220,6 +220,31 @@ Compare two independent generator sets. The first uses only the axial $p = 2$ qu
 | $p = 5$ prime-rotor tree: $L = 1$ | $7$ | $5$ | $(-\frac{3}{5},\, 0,\, \frac{4}{5})$ | $\frac{3}{5} = 0.600000 \implies 53.1301^\circ$ |
 | **$p = 5$ prime-rotor tree: $L = 2$ (breaks cage)** | **$37$** | **$25$** | **$(\frac{9}{25},\, \frac{12}{25},\, \frac{4}{5})$** | **$\frac{63}{65} \approx 0.969231 \implies \mathbf{14.2500^\circ < 22.6199^\circ}$** |
 | **$p = 5$ prime-rotor tree: $L = 3$ (deepest layer shown)** | **$187$** | **$125$** | **$(\frac{21}{125},\, \frac{28}{125},\, \frac{24}{25})$** | **$\frac{323}{325} \approx 0.993846 \implies \mathbf{6.3597^\circ}$** |
+
+**How well do the endpoints cover the sphere?** Let $P_L$ be the set of endpoints reached from the single seed $\mathbf e_1$ in the filling card with at most $L$ of the six $p=5$ letters. The covering radius $\rho_L$ at depth $L$ is the smallest angle such that every sphere direction lies within $\rho_L$ of a reachable endpoint. At depth $3$, the displayed target is about $6.3597^\circ$ from its nearest endpoint. Over the whole sphere, the farthest direction is $-\mathbf e_1$, about $31.13^\circ$ from its nearest endpoint.
+
+For comparison, with Clifford rotations free, start at any of the six signed coordinate poles and use at most $L$ of the $p=5$ letters. Clifford conjugation permutes these letters, so every free turn between letters can be moved to the seed without changing the endpoint set. The table gives both exact radii. The table lists every farthest direction for FILL, with the two $\pm$ signs independent. For six poles, all farthest directions are the signed coordinate permutations of $n/\|n\|$.
+
+| $L$ | FILL radius | Farthest FILL direction | Six-pole radius | Six-pole $n$ |
+| --- | --- | --- | --- | --- |
+| $0$ | $\pi$ | $-\mathbf e_1$ | $\arccos(1/\sqrt{3})$ | $(1,1,1)$ |
+| $1$ | $\arccos(1/3)$ | $(1,\pm2,\pm2)/3$ | $\arccos(7/(5\sqrt{3}))$ | $(1,1,1)$ |
+| $2$ | $\arccos(3/5)$ | $-\mathbf e_1$ | $\arccos(21/(5\sqrt{19}))$ | $(3,3,1)$ |
+| $3$ | $\arccos(107/125)$ | $-\mathbf e_1$ | $\arccos(931/(25\sqrt{1419}))$ | $(25,25,13)$ |
+
+The pure Clifford cage has the covering radius in the six-pole row for $L=0$. FILL first improves on that radius at $L=2$.
+
+**Finite certificate** (manual derivation). For either point set $P$ at depth $L$, put $D=5^L$ and $A=DP$, and define $h(u)=\max_{p\in A}u\cdot p$. Since $\arccos$ decreases, $\cos\rho_L=\min_{\|u\|=1}h(u)/D$. With one seed at $L=0$, $h(u)=u_x$ has minimum $-1$ only at $-\mathbf e_1$. The six-pole hull contains the coordinate octahedron. With one seed and $L\ge1$, the hull contains the square pyramid at depth $1$, with apex $\mathbf e_1$ and base vertices $(-3,\pm4,0)/5$ and $(-3,0,\pm4)/5$. Both hulls contain the origin in their interiors, so their support is positive in every direction.
+
+Generate $A$ layer by layer with the integer turn formula above, multiplying the previous numerators by $5$ to carry forward shorter words. Conjugation by any signed coordinate permutation permutes the six turns. The single-seed set is invariant under swapping $y,z$ or flipping either sign, so it suffices to use $y\ge z\ge0$. The six-pole set is invariant under all signed coordinate permutations, leaving $x\ge y\ge z\ge0$. In each region, rearranging the dot product lets us keep just the endpoint representative ordered in that region from each orbit (keeping the first coordinate fixed for one seed). Along a unit direction $u$, the farthest point of the polar polytope $\{v:p\cdot v\le1\text{ for all }p\in A\}$ is $u/h(u)$. Maximizing its squared norm finds the minimum support. The polar is bounded because the hull contains the origin in its interior. Include the region walls as constraints, solve every triple of independent equalities, and keep the intersections satisfying all inequalities. Every vertex has such a triple, and the strictly convex squared norm can attain a maximum only at a vertex. Integer determinants and rational comparisons give one maximizing vertex in each region at every depth with positive support. The maximum squared norms for FILL at $L=1,2,3$ are $9/25,1/225,1/11449$. For six poles at $L=0,1,2,3$ they are $3,3/49,19/11025,1419/21669025$. Restoring the symmetries gives all the equality directions in the table.
+
+**How sharp is the bound for the displayed target?** For $t=(3,4,12)/13$ and an endpoint $p=(a,b,c)/D$, the deficit $h_t=13D-3a-4b-12c$ is a positive integer, as $t$ has least denominator $13$. Since $p\cdot t=1-h_t/(13D)$, the six-pole minimum angle is at least $\arccos(1-1/(13D))$. In FILL, the integer turn matrices and the padding factor $5$ preserve the numerator modulo $4$, so $(a,b,c)\equiv(1,0,0)\pmod4$. From $a^2+b^2+c^2=D^2$ we get $a^2\equiv D^2\pmod{16}$, which with $a\equiv D\pmod4$ gives $a\equiv D\pmod8$. Thus $h_t\equiv2\pmod8$, and the minimum angle is at least $\arccos(1-2/(13D))$.
+
+Each step of the denominator descent above divides the numerator by $25$, preserving its residues modulo $4$. Together, a least denominator that is a power of $5$ and the numerator class $(1,0,0)$ characterize exact reachability from one seed. Continuing the same alphabet beyond the displayed depths, the six-pole bound is attained at $L=4$ by numerator $(144,183,580)$, and the single-seed bound at $L=9$ by $(450069,601380,1802908)$. Both endpoints have least denominator $D$. At $L=4$, the six-pole and single-seed minimum angles are $\arccos(1-1/8125)$ and $\arccos(1-18/8125)$, respectively. The single-seed deficit $18$ is attained by numerator $(105,184,588)$.
+
+To exclude the smaller candidates $2$ and $10$, take the numerator's dot products with $(-12,-3,4)$ and $(4,-12,3)$, which are orthogonal to each other and to $(3,4,12)$. Their squares sum to $h_t(26D-h_t)$. At $D=625$ this integer has odd valuation at $3$ when $h_t=2$ and at $7$ when $h_t=10$. A sum of two integer squares has even valuation at either prime if divisible by it.
+
+**Asymptotic question (OPEN).** Continuing the same rules to arbitrary depth, both models cover the sphere to within any prescribed positive angle. The $p=5$ turns about two coordinate axes have $2\cos\theta=-6/5$, so each angle is an irrational fraction of a full turn. The closure includes both full rotation circles, which generate $\mathrm{SO}(3)$. The endpoint union is therefore dense, and compactness of the sphere gives $\rho_L\to0$. The sharp asymptotic decay rates of the two radii are left open here.
 :::
 
 The dashed ink arc reaches $t=(3,4,12)/13$ in one turn of the squared-norm-$13$ rotor above. With free Clifford rotations, can that one gate reach every point of least denominator $13$? First consider what the full alphabet for a given prime can reach.
