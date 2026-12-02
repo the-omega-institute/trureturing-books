@@ -873,6 +873,17 @@ $$
 
 若[度规扰动](#mirror-shell-finite-echo-volume-blindness)完全支撑在原有观测站之间，则各站上的 $C$ 相同。在这两种度规下，用径向腿和沿观测壳的圆弧拼成任何有限路线，其总指针转角都相同。因为每一段圆弧只读出所在壳的 $C$，径向腿在这个标架中不累积转角。壳间仍可有不同的径向厚度和体积。
 
+<a id="mirror-shell-echo-distance-volume-region"></a>
+
+**固定[回波时长](#mirror-shell-finite-echo-volume-blindness)，再测得壳层的径向厚度，能给体积多紧的界？** `MODEL` 在 $0\le a<b<1$ 的两球壳间，记回波时长差的一半为 $M=\int_a^b q(r)\,dr$。定义无量纲读数 $u=\ell/M$、$w=V/(4\pi M)$。在概率测度 $q(r)\,dr/M$ 下，由 $\sqrt A=Nq$ 与 $r^2=1-N^2$ 得
+$$
+u=\mathbb E N,\qquad w=\mathbb E f(N),\qquad f(z)=z-z^3 .
+$$
+
+`ARGUED` 设 $\alpha=N(b)$，$\beta=N(a)$，用 $H$ 表示连接 $(\alpha,f(\alpha))$ 与 $(\beta,f(\beta))$ 的直线。可达读数的闭包精确为 $\alpha\le u\le\beta$、$H(u)\le w\le f(u)$。上界来自 $f$ 的严格凹性，下界来自其图像高于端点弦。集中于 $N=u$ 的点质量取到上边界，只在两端分配且有相同均值的质量取到下边界。两种测度的凸组合填满其间的竖线段。这些理想测度都能用总质量固定的光滑正密度逼近，实际处处正的密度满足严格不等式。
+
+例如 $a=0,\ b=4/5$ 时，若 $u=4/5$，则 $24/125\le w\le36/125$ 给出极限范围。为在逼近边界时精确保留这个内点均值，可在均值两侧各取相邻的光滑近似，再以正系数调节到指定均值。即使已取得径向厚度，体积还有一段可以量化的余量。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
