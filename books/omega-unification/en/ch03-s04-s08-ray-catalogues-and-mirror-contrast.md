@@ -1126,6 +1126,23 @@ Multiplication along a route cancels every intermediate $G_x^\dagger G_x$. The t
 
 This also occurs in a gate graph with positive clocks. Increase one native edge time by $D$ above a common positive beat. Two-step differences have values among $0,\pm D,\pm2D$. Include the original gains and their doubles in the simultaneous approximation. Every tested dark port can then be below tolerance while a true two-step discrepancy reaches $D$. An inference from finite-precision fixed-gain data therefore needs a delay bound or additional gain sampling.
 
+<a id="mirror-arc-minimum-native-clock-comparison-bank"></a>
+
+**How many two-step clock differences certify the [equal-depth timing law](#mirror-arc-hurwitz-finite-path-clock-condition) on all native routes?** `MODEL` Assign one unknown real time to each directed edge, including waits. A comparison returns one scalar difference between two two-step paths with common endpoints. Each of twenty-four rotors has twenty-three outgoing edges, for $552$ unknowns.
+
+`ARGUED` The equal-time model has one beat duration and twenty-four vertex potentials modulo a common additive constant, hence dimension $24$. Specifying this subspace by linear comparisons requires at least $552-24=528$ independent differences. Nonnegative edge times give the same lower bound since a strictly positive constant clock admits small perturbations in any undetected direction.
+
+Exactly $528$ suffice. Fix poles $p,S=-p$ and a third point $t$. The twenty-three edges out of $p$ and the edge $t\to S$ are free. Use one common-endpoint comparison for each remaining edge:
+
+| Edge being determined | First two-step route | Second two-step route |
+| --- | --- | --- |
+| $x\to y$ away from $S$, $x\ne p$ | $p,x,y$ | $p,p,y$ |
+| $x\to S$, $x\notin\{p,t,S\}$ | $p,x,S$ | $p,t,S$ |
+| $S\to y$, $y\notin\{p,S\}$ | $t,S,y$ | $t,p,y$ |
+| $S\to S$ | $S,S,t$ | $S,t,t$ |
+
+In table order each equality fixes a new edge. Passing all comparisons forces the vertex-potential formula and attains the lower bound. With tolerance $\epsilon$ per comparison, the [edgewise estimates](#mirror-arc-hurwitz-finite-clock-stability) give a discrepancy at most $4m\epsilon$ between two $m$-step paths with common endpoints.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
