@@ -34,6 +34,35 @@ Add a continuous modulator to the detector and use a prime $p$ to preset its dir
 
 To read both wires at the same physical station, fix the first instrument at the past pole of the outgoing half-arm. Let the prime $2$ wire measure the ray targets $\pm r$ and the prime $3$ wire measure the flag targets $\pm f$. At each station both preset angles decrease by the same horizontal phase $s\in[0,\alpha]$. The presets that hit both targets exactly form four diagonal segments on the torus of angle pairs, so their density among positive zeros is zero. Allow an angular error of $\varepsilon$ radians on each wire. Widening each segment in both coordinates sweeps out area $4\varepsilon(\alpha+\varepsilon)$. Until the four regions first touch, the density of zeros admitting a common station is $16\varepsilon(\alpha+\varepsilon)/\pi^2$. The formula also holds at first contact, $\varepsilon=(\pi-2r-\alpha)/2$. With a $1^\circ$ tolerance the limiting proportion is approximately $1.351\%$. Of the first $1024$ positive zeros, $16$ qualify. Zero number $898$ requires the least angular tolerance, about $0.00978^\circ$. [Common-station area and the finite zero count](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
 
+### Two right turns on a prime norm shell {#ou-prime-half-shell-two-right-turns}
+
+`ARGUED` Take integral quaternions $Q_0,Q_1,Q_2,Q_3$ of common squared norm $N=2p$, with $p$ an odd prime. Choose lifts so that the three short leg overlap numerators $m=Q_0\cdot Q_1$, $n=Q_1\cdot Q_2$ and $r=Q_2\cdot Q_3$ lie in $(0,N)$. Suppose the route has a right angle at both internal vertices. Its total logarithmic time cannot equal that of the direct projective arc between its endpoints. The claim applies to arbitrary selected integral endpoint arcs on the shell, including routes obtained from the native gates of *Quantum Geometry* §38.18.
+
+The two tangent orthogonality equations are $N(Q_0\cdot Q_2)=mn$ and $N(Q_1\cdot Q_3)=nr$. Let $k=Q_0\cdot Q_3$. Equal times would give $mnr=N^2|k|$. At least two of $m,n,r$ must equal $p$, the only positive multiple of $p$ below $N$. If $n=p$, the corner equations force both outer numerators even, which contradicts that requirement. Therefore $m=r=p$ and $n=4|k|$. Put $u=n/2$, an even integer strictly between $0$ and $p$, and set $b=u/p$, $d=k/N$.
+
+Eliminate the middle pair from the Gram matrix of the normalized vectors. That pair has Gram determinant $B=1-b^2$. The two outer residuals perpendicular to it have squared lengths $3/4$ and inner product $d-b/4$. The full Gram determinant is
+
+$$
+B\left[\frac9{16}-(d-b/4)^2\right].
+$$
+
+It is positive since $|d|=b/4<1/4$. It equals $(\det[Q_0,Q_1,Q_2,Q_3]/N^2)^2$, which is a rational square.
+
+For $d=b/4$, the determinant makes $B$ a rational square. Left multiplying by $\overline Q_1$ and dividing by $N$ puts the junction at the unit quaternion and its two tangent residuals in rational imaginary space. The residuals are orthogonal and have squared lengths $3/4,B$. Normalize the residual of squared length $B$ and send it to a coordinate axis by a rational reflection. Its perpendicular vector would express $3/4$ as a sum of two rational squares. The valuation at $3$ of a nonzero sum of two rational squares is even, which excludes this case.
+
+For $d=-b/4$, the determinant requires $(p^2-u^2)(9p^2-4u^2)$ to be a square. The positive factors have greatest common divisor dividing $5$, since subtracting four times the first from the second gives $5p^2$ and $p$ is prime to the first. Their common squarefree part is $1$ or $5$. If it is $5$, write the factors as $5w^2,5z^2$. Then $(z-2w)(z+2w)=p^2$. The distinct positive factors are $1,p^2$, giving $w=(p^2-1)/4>p/\sqrt5$, a contradiction to $5w^2=p^2-u^2$.
+
+For common squarefree part $1$, write $p^2=u^2+w^2$ and $9p^2=4u^2+z^2$. Reducing the second equation modulo three forces $3\mid u,z$. Dividing it by nine gives another primitive Pythagorean triple of hypotenuse $p$, now with even leg $2u/3$. Both triples are primitive because their positive even legs are below the prime $p$. A prime hypotenuse has a unique even leg in a primitive Pythagorean triple. The relatively prime conjugate Gaussian factors of the squared hypotenuse are associates of the squares of the two conjugate Gaussian primes over $p$. Hence $u=2u/3$, contrary to $u>0$.
+
+Selected endpoint arcs can match on a composite norm shell. At squared norm $450$, take
+
+$$
+Q_0=(-1,11,18,2),\quad Q_1=(1,5,10,18),\quad
+Q_2=(-6,10,5,17),\quad Q_3=(-2,-2,-9,19).
+$$
+
+The leg numerators are $270,400,270$, both skip-one numerators are $240$, and the direct numerator is $-144$. Both turns are right and the product of the three leg overlaps equals $8/25$, the absolute direct overlap. If an actual zero catalogue selects shells or preparations, its use of the critical line retains the classical RH premise. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ## Which symmetries appear exactly at a right angle? {#ou-native-projective-orthogonal-jump}
 
 `ARGUED` For two ordered unoriented input lines, arriving at a right angle can change which rational rotations the observation identifies. Take the lines through $A=(1,-1,1)$ and $B_t=(1,-1,-2)+tA$, with rational $t$. At every $t\ne0$ their only nonidentity stabilizer is the native half-turn about $(1,1,0)$, so their readings determine whether an unknown rational rotation is native. At $t=0$ they are perpendicular and both input half-turns stabilize the readings. Their primitive squared norms are three and six. The identity reading now includes a nonnative rotation. Conversely, with $A=(1,-1,0)$ and $B_t=(1,1,-2)+tA$, the common normal has forbidden norm three. Every $t\ne0$ distinguishes all rotations on the native domain. At the right angle the native half-turn about $A$ produces an exact collision. [Projective stabilizer calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
