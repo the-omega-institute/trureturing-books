@@ -29,7 +29,39 @@ S=\{0,1/10,1/2,9/10,1\},\qquad H(t)=\prod_{a\in S}\frac{t-a}{1/6-a},
 $$
 Here $H$ vanishes on $S$ and $H(1/6)=1$. On the regular chart $dU/dt=D f(u)\cos(\sqrt2 u)$ has minimum $\mu>0$ on $[0,1]$. Choose $0<\varepsilon<\mu/(2\max_{[0,1]}|H'|)$. On every leg of slope $m$, the clock rate $dU/dt+\varepsilon m H'(t)$ is positive since $|m|\le2$.
 
-On a straight segment from $t=a$ to $t=b$ the excess over $\Delta U$ is $\varepsilon m[H(b)-H(a)]$. Each of the five original legs begins and ends at a zero of $H$, so its excess is zero. At $X$ the $P$ prefix has excess $\varepsilon$, while $AJ$ contributes zero and $JX$ contributes $-\varepsilon/2$ on $Q$. Thus $\ell=3\varepsilon/2$ and $r=-3\varepsilon/2$ even though the arrival readings agree. The mirror routes below concern a carried clock whose proper time depends on the static lapse and the speed along its worldline.
+On a straight segment from $t=a$ to $t=b$ the excess over $\Delta U$ is $\varepsilon m[H(b)-H(a)]$. Each of the five original legs begins and ends at a zero of $H$, so its excess is zero. At $X$ the $P$ prefix has excess $\varepsilon$, while $AJ$ contributes zero and $JX$ contributes $-\varepsilon/2$ on $Q$. Thus $\ell=3\varepsilon/2$ and $r=-3\varepsilon/2$ even though the arrival readings agree.
+
+`ARGUED` Calibrate each original leg $VW\in\{AM,MB,AJ,JK,KB\}$ to $\Delta_{VW}=U(W)-U(V)$. For a smooth one-form $\omega$, impose $\omega(\dot e)>0$ only along the registered forward edges. Both arrival readings are then $\Delta_{AB}$. Write $p,q$ for the $P,Q$ prefix readings at $X$ and $\delta=p-q=\ell$, so $r=-\delta$. Splitting $AM$ and $JK$ into positive parts gives
+
+$$
+0<p<\Delta_{AM},\qquad \Delta_{AJ}<q<\Delta_{AK}.
+$$
+
+The two splits are independent, so their differences fill $J_0=(U(A)-U(K),\,U(M)-U(J))$. For any $\delta\in J_0$, choose such $p,q$ with $p-q=\delta$. Giving $AX$ weight $p$ and $JX$ weight $q-\Delta_{AJ}$ fixes all seven positive edge weights $w_e$ by calibration.
+
+Orient the section by its intrinsic area form $dA=f(u(x))^2\,dx\wedge d\varphi$. Write $\Omega_L,\Omega_R$ for the left and right lobes, with areas $a_L,a_R$ measured by $dA$. Route $P$ runs below $Q$ on the left and above it on the right, so $\partial\Omega_L=L$ and $\partial\Omega_R=-R$. For $d\omega=k\,dA$, Stokes gives
+
+$$
+\int_{\Omega_L} k\,dA=\ell=\delta=-r=\int_{\Omega_R} k\,dA.
+$$
+
+Put $a=\min(a_L,a_R)$ and $b=\max(a_L,a_R)$. The smaller lobe forces $\|k\|_\infty\ge|\delta|/a$. To attain equality, take $k=\delta/a$ if $a=b$. If $b>a$, exhaust the larger lobe from within by compact sets and choose a smooth cutoff $0\le\chi\le1$ supported in its interior, equal to one on a compact set of area greater than $b-a$. With $I=\int\chi\,dA>b-a$, set
+
+$$
+k=\frac{\delta}{a}\left(1-\frac{b-a}{I}\chi\right).
+$$
+
+The factor in parentheses lies in $(0,1]$ and equals one throughout the smaller lobe. Its integral over the larger lobe is $b-(b-a)=a$. Thus both fluxes are $\delta$ and the supremum of $|k|$ on the chart is $|\delta|/a$.
+
+A chart primitive of $k\,dA$ is $\beta=-\bigl(\int_0^\varphi k(x,z)f(u(x))^2\,dz\bigr)\,dx$. On each edge $e$ choose a smooth cutoff $0\le\eta_e\le1$ equal to one near both ends, with support so short that $\int_e\eta_e\,dU<w_e$. Then $q_e=[\eta_e+c_e(1-\eta_e)]\,dU$ has integral $w_e$ for a unique $c_e>0$. These positive densities have periods $\delta,-\delta$ on $L,R$, as does $\beta$ by Stokes. Hence integrating $q_e-\beta|_e$ from $A$ defines a single-valued trace $F$ on the graph.
+
+At each vertex $v$, take the two transverse lines containing its edges as axes with origin $v$. Integrate $dU-\beta$ along each axis from the value $F(v)$ to obtain $g(s),h(t)$. Since $q_e=dU$ near the ends, these functions extend every incident trace, including both halves of each line at $X$. Then $g(s)+h(t)-F(v)$ extends the trace near $v$. Along edge interiors extend the trace constantly in a transverse coordinate. Patch these extensions and zero on the graph complement by a smooth partition of unity. They agree on the graph wherever their domains meet it, so the resulting chart function $F$ gives $\omega=\beta+dF$ with edge restrictions $q_e$ and curvature $k\,dA$. For every $\delta\in J_0$ this clock attains $\min\|k\|_\infty=|\delta|/a$. Under a cap $\|k\|_\infty\le C$ with $C\ge0$, the attainable differences are exactly
+
+$$
+\delta\in (U(A)-U(K),\,U(M)-U(J))\cap[-Ca,Ca].
+$$
+
+The mirror routes below concern a carried clock whose proper time depends on the static lapse and the speed along its worldline.
 
 ## At which constant speed do clocks on mirror routes agree when they reunite? {#ou-lapse-single-speed-reunion}
 

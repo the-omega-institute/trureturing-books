@@ -29,7 +29,39 @@ S=\{0,1/10,1/2,9/10,1\},\qquad H(t)=\prod_{a\in S}\frac{t-a}{1/6-a},
 $$
 多项式 $H$ 在 $S$ 上为零，且 $H(1/6)=1$。在正则坐标图中，$dU/dt=D f(u)\cos(\sqrt2 u)$ 在 $[0,1]$ 上的最小值为 $\mu>0$。取 $0<\varepsilon<\mu/(2\max_{[0,1]}|H'|)$。每段的斜率 $m$ 都满足 $|m|\le2$，故沿各段的钟速 $dU/dt+\varepsilon m H'(t)$ 恒正。
 
-从 $t=a$ 到 $t=b$ 的直线段上，读数比 $\Delta U$ 多出 $\varepsilon m[H(b)-H(a)]$。原来五条线段的端点横坐标都在 $S$ 中，故每条整段上的差值均为零。到 $X$ 为止，$P$ 上的差值为 $\varepsilon$，而 $Q$ 上的 $AJ$ 段贡献为零，$JX$ 段贡献为 $-\varepsilon/2$。因此即使到站读数相等，仍有 $\ell=3\varepsilon/2$、$r=-3\varepsilon/2$。下文的镜像路线讨论随行钟，其固有时取决于静态钟速和沿世界线行进的速率。
+从 $t=a$ 到 $t=b$ 的直线段上，读数比 $\Delta U$ 多出 $\varepsilon m[H(b)-H(a)]$。原来五条线段的端点横坐标都在 $S$ 中，故每条整段上的差值均为零。到 $X$ 为止，$P$ 上的差值为 $\varepsilon$，而 $Q$ 上的 $AJ$ 段贡献为零，$JX$ 段贡献为 $-\varepsilon/2$。因此即使到站读数相等，仍有 $\ell=3\varepsilon/2$、$r=-3\varepsilon/2$。
+
+`ARGUED` 将原来的五段 $VW\in\{AM,MB,AJ,JK,KB\}$ 分别校准到 $\Delta_{VW}=U(W)-U(V)$。对光滑一形式 $\omega$，只要求它在图中各边的前进方向上满足 $\omega(\dot e)>0$。两路的到站读数于是同为 $\Delta_{AB}$。记 $P,Q$ 到 $X$ 的前段读数为 $p,q$，令 $\delta=p-q=\ell$，则 $r=-\delta$。在交点处分割 $AM$ 和 $JK$，各分段读数为正给出
+
+$$
+0<p<\Delta_{AM},\qquad \Delta_{AJ}<q<\Delta_{AK}.
+$$
+
+两处可独立分配，故读数差取遍 $J_0=(U(A)-U(K),\,U(M)-U(J))$。给定 $\delta\in J_0$，在上述区间内取 $p,q$ 使 $p-q=\delta$。令 $AX$ 的权重为 $p$，$JX$ 的权重为 $q-\Delta_{AJ}$，由校准条件即确定七条边的正权重 $w_e$。
+
+用截面的内蕴面积形式 $dA=f(u(x))^2\,dx\wedge d\varphi$ 定向。记左右两块区域为 $\Omega_L,\Omega_R$，用 $dA$ 量得的面积分别为 $a_L,a_R$。在交点左侧 $P$ 位于 $Q$ 下方，在右侧则位于上方，故 $\partial\Omega_L=L$、$\partial\Omega_R=-R$。设 $d\omega=k\,dA$，由斯托克斯公式得
+
+$$
+\int_{\Omega_L} k\,dA=\ell=\delta=-r=\int_{\Omega_R} k\,dA.
+$$
+
+令 $a=\min(a_L,a_R)$、$b=\max(a_L,a_R)$。在面积较小的一侧积分给出 $\|k\|_\infty\ge|\delta|/a$。若 $a=b$，取常数 $k=\delta/a$ 即达下界。若 $b>a$，用紧集从内部穷竭较大区域，可取光滑截断函数 $0\le\chi\le1$，其支撑紧含于该区域，且在面积大于 $b-a$ 的紧集上等于一。令 $I=\int\chi\,dA>b-a$，取
+
+$$
+k=\frac{\delta}{a}\left(1-\frac{b-a}{I}\chi\right).
+$$
+
+括号内的因子取值于 $(0,1]$，在较小区域恒为一，在较大区域的积分为 $b-(b-a)=a$。故两侧通量均为 $\delta$，而 $|k|$ 在整个坐标图上的上确界为 $|\delta|/a$。
+
+在坐标图上，$k\,dA$ 有原形式 $\beta=-\bigl(\int_0^\varphi k(x,z)f(u(x))^2\,dz\bigr)\,dx$。在每条边 $e$ 上取光滑截断函数 $0\le\eta_e\le1$，在两端附近均为一，支撑取得足够短，使 $\int_e\eta_e\,dU<w_e$。于是存在唯一的 $c_e>0$ 使 $q_e=[\eta_e+c_e(1-\eta_e)]\,dU$ 的积分为 $w_e$。这些正密度在 $L,R$ 上的周期为 $\delta,-\delta$，由斯托克斯公式，$\beta$ 也有这两个周期。故从 $A$ 出发逐边积分 $q_e-\beta|_e$，即可在图上定义单值函数 $F$。
+
+以每个顶点 $v$ 为原点，取各邻边所在的两条相交直线为坐标轴。从函数值 $F(v)$ 起沿两轴分别积分 $dU-\beta$，得 $g(s),h(t)$。因各边两端附近均有 $q_e=dU$，这两个函数延拓了每条邻边上的限制，在 $X$ 处也与每条直线两侧的限制吻合。故 $g(s)+h(t)-F(v)$ 在 $v$ 附近给出光滑延拓。在边的内部沿横向坐标作常值延拓。在图的补集上取零，用光滑单位分解拼接各局部函数。凡定义域与图相交处，各延拓在图上均取原值，故所得坐标图上的函数 $F$ 给出 $\omega=\beta+dF$，它在每条边上的限制为 $q_e$，曲率为 $k\,dA$。对于每个 $\delta\in J_0$，这个钟都达到最小值 $\min\|k\|_\infty=|\delta|/a$。给定曲率上限 $\|k\|_\infty\le C$，其中 $C\ge0$，可达的读数差恰为
+
+$$
+\delta\in (U(A)-U(K),\,U(M)-U(J))\cap[-Ca,Ca].
+$$
+
+下文的镜像路线讨论随行钟，其固有时取决于静态钟速和沿世界线行进的速率。
 
 ## 两只钟沿镜像路线行进，在哪个恒速下重逢时读数相等？ {#ou-lapse-single-speed-reunion}
 
