@@ -150,7 +150,7 @@ $$
 
 <a id="jump-observer-clock-mixture"></a>
 
-**四个素数幂能否检验一组未标记的观察者钟率？** `MODEL` 以主钟延迟 $t$ 为控制量。每次采集独立选取恒定钟率 $\nu=0,1,1/2,1/3$，与谱抽样独立。静止钟占比为 $w_0$，速率 $1/d$ 的占比为 $w_d$，各占比非负、和为一。对单位宽度的中心泊松制备，记 $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$，正纵标按重数计。仪器在已知延迟原点读出平均值 $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$。若仪器报归一化余弦平均，先乘以已标定的 $Y(0)$。冻结声明 给出零点实部，钟率目录与取样方式由实验设定。[临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+**四个素数幂能否检验一组未标记的观察者钟率？** `MODEL` 以主钟延迟 $t$ 为控制量。每次采集独立选取恒定钟率 $\nu=0,1,1/2,1/3$，与谱抽样独立。静止钟占比为 $w_0$，速率 $1/d$ 的占比为 $w_d$，各占比非负、和为一。对单位宽度的中心泊松制备，记 $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$，正纵标按重数计。仪器在已知延迟原点读出平均值 $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$。若仪器报归一化余弦平均，先乘以已标定的 $Y(0)$。所引冻结声明断定每个非平凡零点的实部均为 $1/2$。钟率目录与取样方式由实验设定。[临界线声明](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 `ARGUED` 令 $t_n=n\log2$，$J_n=2^{n/2}[G'(t_n+)-G'(t_n-)]/\log2$。速率 $1/d$ 把素数幂 $p^k$ 的延迟 $k\log p$ 移到 $dk\log p$，导数跳高变为 $(\log p)p^{-k/2}/d$。唯一分解给出
 $$
