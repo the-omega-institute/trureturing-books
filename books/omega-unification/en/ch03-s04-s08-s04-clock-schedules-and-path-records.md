@@ -162,7 +162,7 @@ Recording the accumulated time $\tau_v(x)$ up to every radar coordinate at one f
 
 **If each of the sixty-four addresses supplies a register-independent unit phase, does equality along common-endpoint routes of equal depth force a common phase on every address?** `MODEL` On the signed Hurwitz group $G$ use the same $z_{lr}$ at all inputs $x$ for the address taking $x$ to $l x r^{-1}$. Compare phases with a calibrated reference. Apply the [two-step transport criterion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-unitary-flat-transport) in one dimension after comparing parallel gate addresses. It gives $z_{lr}=C f(l x r^{-1})/f(x)$ for a unit constant $C$ and a circle-valued function normalized by $f(1)=1$.
 
-`ARGUED` Fix the right trigram and compose the permutation for one left trigram with the inverse for another. This produces pure left multiplication by $l_1 l_2^{-1}$. Since every address has a register-independent multiplier, the ratio of the two $f$ readings under each such left translation is independent of $x$. Trigram quotients cover every group element except $-1$, and hence generate $G$. Thus $f(hx)=f(h)f(x)$ for all $h,x$, so $f$ is a character $\chi$. Conversely every character gives equal phase at fixed depth and endpoints, with
+`ARGUED` Fix the right trigram and compose the permutation for one left trigram with the inverse for another. This produces pure left multiplication by $l_1 l_2^{-1}$. Since every address has a register-independent multiplier, the ratio of the two $f$ readings under each such left translation is independent of $x$. Trigram quotients cover every group element except $-1$, and hence generate $G$. Thus $f(hx)=f(h)f(x)$ for all $h,x$, so $f$ is a character $\chi$. Conversely, every character gives the same phase to routes with the same start, end and depth, with
 $$
 z_{lr}=C\,\chi(lr^{-1}).
 $$
@@ -281,7 +281,7 @@ Now make a [guided crossing with a speed change](ch03-s04-s08-ray-catalogues-and
 
 <a id="schedule-high-energy-clock-transport-resolution"></a>
 
-**How much of the [high-energy clock resolution limit](#schedule-free-clock-histogram-precision) persists if distribution error measures the cost of moving lapse values?** `MODEL` Keep the two smooth profiles and the fixed parameters $a,b,\eta,E_0$ of the preceding example. Compare the distributions of $q=N^2$ under uniform radar length using the first Wasserstein distance $W_1$. This is the least possible mean displacement in squared lapse when transporting one distribution to the other. On the real line it equals the integrated absolute difference of their cumulative distribution functions.
+**How much of the [high-energy clock resolution limit](#schedule-free-clock-histogram-precision) persists if distribution error measures the cost of moving lapse values?** `MODEL` Use the smooth lapse profiles $N_+,N_-$ and fixed parameters $a,b,\eta,E_0$ from the linked high-energy resolution example. Compare the distributions of $q=N^2$ under uniform radar length using the first Wasserstein distance $W_1$. This is the least possible mean displacement in squared lapse when transporting one distribution to the other. On the real line it equals the integrated absolute difference of their cumulative distribution functions.
 
 `ARGUED` At $u=a+b\cos\theta$ with $0\le\theta\le\pi$, integrating over angles giving values at most $u$ yields $F_+(u)-F_-(u)=-2\eta\sin(m\theta)/(\pi m)$. Thus
 $$
