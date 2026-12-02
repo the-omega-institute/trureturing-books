@@ -645,6 +645,63 @@ $$
 
 六是这个测量类中辨识任意三记录矩阵的最少预设标量读数。三个复内积有六个实坐标，单位矩阵附近所有充分小的厄米零对角扰动仍为正定相关矩阵。各设置的返回率是这六个坐标的仿射函数，少于六行时沿其公共核作小扰动，便有不同记录矩阵给出相同的全部读数。
 
+<a id="mirror-quarter-equal-clock-onboard-turn"></a>
+
+**一次正交与两次正交可以同地、同时、等钟重逢。再给双方同一条行进指令，会走到哪里？** `MODEL` 取静态乘积时空 $dt^2-R^2ds^2_{S^3}$，$c=1$、$R=2/\pi$，所以每条大圆的四分之一弧长为一。沿用[两条路线的等钟标定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)，从 $1$ 前往 $i$。直接路线先静止 $9/4$，再以速率 $12/13$ 走一段。折线经 $j$，以速率 $3/5$ 走两段，允许在转角瞬时换向。双方都在实验室时刻 $10/3$ 抵达。直接钟记录 $9/4+(13/12)(5/13)=8/3$，折线钟记录 $(10/3)(4/5)=8/3$。这些等式规定了速率与等待时间。
+
+`ARGUED` 先用随空间 Levi-Civita 连接平行输运的有向指针。沿一段正交弧 $x\to y$，初始切向 $y$ 变为 $-x$，与 $x,y$ 都垂直的方向保持固定。若初始指针是 $j$，直接路线把它送为 $j$；折线第一段把它送为 $-1$，第二段仍为 $-1$。令双方从重逢点 $i$ 出发，沿各自指针走相同圆心角 $\theta$。两个末端是
+
+$$
+x_{\rm direct}=i\cos\theta+j\sin\theta,\qquad
+x_{\rm via}=i\cos\theta-1\sin\theta .
+$$
+
+再走一个象限，双方分别到 $j$ 和 $-1$，其方向点的内积为零。若由外部标架直接指向同一目标 $j$，两者都到 $j$。指令所用的参照系是这里可检验的差别。
+
+任意单位初始指针 $a i+b j+d k$ 在两条路线后分别为 $-a+bj+dk$ 和 $-b-aj+dk$，二者内积恰为 $d^2$。同样续行后，两末端内积为 $\cos^2\theta+d^2\sin^2\theta$。当 $\sin\theta=0$ 时，一切指针都给出相同位置。其余角度恰有 $+k,-k$ 两个有向指针给出相同位置。沿 $j$ 的指针给出上面的直角结果。这里计算的是圆球的平行输运。两路的几何末端不同时，要复现两个末端，确定性控制器就必须能区分在 $i$ 的两个状态，例如读取随身指针或一位路线记录。固定的原生门字以 $i$ 为输入时，只给出一个带符号的输出。初始指针为 $j$ 且续行一个象限时，直达分支选用原生地址 $65$，折行分支选用地址 $10$，即可分别复现带符号的末端 $j$ 与 $-1$。从 $i$ 出发，原生门字的末端限于 24 个带符号的 Hurwitz 单位。连续圆弧及其计时由几何模型给出。
+
+<a id="mirror-quarter-midpoint-three-first-arrivals"></a>
+
+**观察者只接收闪光，能读出折线经过了赤道的哪一侧吗？** `MODEL` 在静态圆球乘积时空中，半径为 $R$，取 $c=1$。折线的中点为 $m=bj+ck$。携初始指针 $+i$，在重逢点 $i$ 沿随身方向续行已知角 $0<\theta\le\pi/2$，在 $x=i\cos\theta-m\sin\theta$ 发出一次闪光。接收站位于 $j,-j,k$，共享时钟零点，发射时刻未知。最早光信号走最短大圆弧。令 $s=\sin\theta$，$t_0$ 为发射时刻加 $R\pi/2$，则三个首达时刻分别为
+
+$$
+t_j=t_0+R\arcsin(bs),\quad t_{-j}=t_0-R\arcsin(bs),\quad t_k=t_0+R\arcsin(cs).
+$$
+
+从前两站的平均值读出 $t_0$。于是 $b=\sin((t_j-t_0)/R)/s$，$c=\sin((t_k-t_0)/R)/s$。同一次闪光就确定有向中点。
+
+`ARGUED` 对整个实赤道圆，未知公共时移使两座固定接收站只留下一个连续的到时差 $D(m)$。函数 $D(m)-D(-m)$ 在半圈后变号，故至少一对对径点无法区分。上述三站达到了最少站数。若每个时间戳的绝对误差至多 $\eta$，两个扣除基准后的时间误差 $u,v$ 满足 $|u|\le\eta,\ |u|+|v|\le2\eta$，因为前两站的半差绝对值与半和绝对值之和至多 $\eta$。正弦函数为 $1$-Lipschitz，故原始重建在 $(b,c)$ 平面的欧氏误差至多 $2\eta/(R\sin\theta)$。续行角趋于零时，同一时间分辨率对应更大的方向误差。
+
+<a id="mirror-quarter-receiver-first-prime"></a>
+
+**两只钟同读之后，怎样把一个可测的路线差接到素数谱上？** `MODEL` 仍取 $R=2/\pi$。从 $i$ 沿两条路线带来的 $j,-1$ 指针各走同一角 $\theta\in[0,\pi/2]$，两端在同一实验室时刻发光。静止于 $j$ 的接收站与两个光源的圆心角分别为 $\pi/2-\theta$ 和 $\pi/2$，测得首达时差 $\delta=R\theta$。保存两个时间戳，再用共用相位参考制备两个等幅、同时到达合束器的相干通道。把两时间戳之差按单位增益转成相位差 $\Gamma\delta$。这是由读出装置施加的耦合。
+
+`ARGUED` 用书中[经典临界线声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)给出的有符号零点纵坐标 $\gamma$。每次独立抽取一个 $\Gamma$，两通道共用此次抽样。按重数给每个条目概率 $1/[Z(1+\gamma^2)]$，$Z=\sum_\gamma(1+\gamma^2)^{-1}$。写 $F(u)=\mathbb E\cos(\Gamma u)$，则平衡合束器的暗端概率为 $P(\theta)=(1-F(R\theta))/2$。[显式公式的斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出 $F'(\log m+)-F'(\log m-)=\Lambda(m)/(Z\sqrt m)$。扫描覆盖 $0\le R\theta\le1$，而 $\log2<1<\log3$，故内部只有一处素数幂折点：
+
+$$
+\theta_0=\tfrac{\pi}{2}\log2,\qquad P'(\theta_0+)-P'(\theta_0-)=-\frac{R\log 2}{2Z\sqrt2}.
+$$
+
+任意有限零点表产生光滑的余弦和。观测到有限差分时，要判定折点还需给出尾项与测量误差界。
+
+<a id="mirror-arc-same-path-memory-different-clocks"></a>
+
+**同一赤道展度、同一记忆标记、同一条纹，是否固定了运动钟走过的时间？** `MODEL` 在平直实验室中，从同一事件同时发出两只钟，让它们沿互为镜像的路线运动，在实验室时间 $T/2$ 到达坐标 $\pm d$，其中 $d=(3/5)cT/2$，再于 $T$ 返回原点。考虑两种速度安排。第一种在前半程以 $3c/5$ 匀速向外，后半程原路返回。第二种在前半程用 $7/8$ 的时间以 $4c/5$ 向外，再用 $1/8$ 的时间以相同速率向内，后半程按相反顺序折返。两者都满足中点条件，因为 $(7/8-1/8)(4/5)=3/5$。允许理想瞬时换向。每种安排内两只钟读数相等。用始终留在实验室的钟作参考，第一种的固有时为 $4T/5$，第二种为 $3T/5$。
+
+`ARGUED` 单独用两路相干制备读取记忆。在两种速度安排中都指定等幅和纯标记 $d_0=(1,0)$、$d_1=(3/5,4/5)$，匹配其他自由度并扫描已标定的相对相位 $\phi$。平衡合束的亮端概率都是 $(1+(3/5)\cos\phi)/2$。若对每一轮的两路取相同先验，只读标记，最佳识路成功率为 $(1+\sqrt{1-|\langle d_0,d_1\rangle|^2})/2=9/10$。每种安排内与固有时成比例的共同相位在两路相减时消失。实验室比钟能读出两种安排相差的 $T/5$；条纹与这对标记给出同样的统计。这里的钟、路线标记和末端合束是三个独立指定的观测步骤。
+
+<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
+
+[三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+
+<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
+
+[由掠射回波直接测量整个壳层的体积](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+
+<a id="mirror-arc-shell-volume-and-local-noise"></a>
+
+[计时误差对体积和局部尺规的影响](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。

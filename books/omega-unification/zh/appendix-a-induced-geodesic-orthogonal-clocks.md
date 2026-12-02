@@ -91,6 +91,34 @@ $$
 $$
 平面上以恒速 $v_-$ 走半径 $\Gamma_-^2v_-^2/a_*$ 的圆弧，在转角至多 $\pi$ 时取等。对[球面圆角](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，令 $b=a_*R\sin\delta$。同时满足加速度上限和最低速率的恒速必须满足 $v_-^2\le v^2\le b/(1+b)$，存在这样的速率当且仅当 $b\ge\Gamma_-^2v_-^2$。仅由加速度给出的速率上限在截角 $\delta$ 趋零时以 $\sqrt{a_*R\delta}$ 为首项。固定正的最低速率时，充分小的截角使圆角无法通过。
 
+## 两个有向 Hopf 轴与固有时 {#ou-two-axis-proper-time}
+
+`ARGUED` 两个已校准的非平行有向体轴 $m,n$ 的霍普夫向量确定旋子的空间旋转。令 $c=m\cdot n$，取正交标架 $m,(n-cm)/\sqrt{1-c^2},(m\times n)/\sqrt{1-c^2}$，对两读数使用相同公式即得旋转后的标架。给定连续记录和已知带符号起点，提升这条旋转轨迹可恢复带符号旋子。
+
+对体速度 $\xi=\bar q\dot q$，两个读数导数合并后的范数平方为 $4\xi^{\mathsf T}(2I-mm^{\mathsf T}-nn^{\mathsf T})\xi$。最小奇异值是 $2\sqrt{\mu}$，其中 $\mu=1-|c|$，两轴正交时此值最大。固定已校准姿态后，导数反演的锐增益为 $1/(2\sqrt\mu)$。对两旋子 $p,q$，记 $d=\min(|p-q|,|p+q|)$，合并弦差 $E$ 的锐下界为 $2\sqrt\mu\,d\sqrt{1-d^2/4}$。有共同带符号起点且统一读数差 $\epsilon<2\sqrt\mu$ 时，带符号轨迹保持在近支，且 $\|p-q\|_\infty\le\rho=\sqrt{2-2\sqrt{1-\epsilon^2/(4\mu)}}$。[双轴推导与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302297755)
+
+### 有限读数与带符号提升 {#ou-two-axis-sampled-proper-time}
+
+`ARGUED` 设静态乘积时空中，在时刻 $T_j$ 精确读出旋转 $R_j$，速率上限 $0<v<1$。已知带符号起点和另行指定的带符号终点须投影到相应采样。令 $\Delta_j=T_j-T_{j-1}$。对给定带符号采样提升，若相邻球面距离为 $d_j$，可行条件恰为每段 $d_j\le v\Delta_j$。其固有时的完整区间为
+
+$$
+\left[\sqrt{1-v^2}\sum_j\Delta_j,\ \sum_j\sqrt{\Delta_j^2-d_j^2}\right].
+$$
+
+恒速最短弧取得上端。每段追加有限往返并作恒速重参数化，即可实现其余各值。末端符号未指定时，逐段选择距离为 $a_j=\theta_j/2$ 的较近提升，$\theta_j$ 为主相对旋转角。若近提升已违反任一段的速率上限，整组采样不可行。近提升可行时，若要求相反末端符号，须在奇数条边上选距离 $b_j=\pi-a_j$ 的另一提升。若没有满足 $b_j\le v\Delta_j$ 的边，相反末端符号不可行。否则最大固有时是近提升序列的上端减去这些边中的最小罚值 $\sqrt{\Delta_j^2-a_j^2}-\sqrt{\Delta_j^2-b_j^2}$。所有采样同为一个带符号旋子时，总时固定时，静止与按速率上限往返之间的区间在任意有限采样数下都保持同样宽度。[精确采样区间与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302432737)
+
+### 有速度变差预算的采样 {#ou-two-axis-finite-stability}
+
+`ARGUED` 设两迹带符号起终点相同、速率至多为 $v$，且环境空间的速度变差之和至多为 $B_q$。采样时合并读数差至多为 $\epsilon<2\sqrt\mu$，最大采样间隔为 $\Delta$。当 $2v\Delta<\pi-4\arcsin(\rho/2)$ 时，各采样处符号一致，因为跨到异号支需要更大的相对行程。比较较近的采样点，得到统一带符号弦差至多为 $\rho+v\Delta$。在速度球内 $\sqrt{1-|u|^2}$ 的 Hessian 范数至多为 $(1-v^2)^{-3/2}$。对两速度插值并利用同端点分部积分，得到
+
+$$
+|\tau(p)-\tau(q)|\le\frac{(\rho+v\Delta)B_q}{2(1-v^2)^{3/2}}.
+$$
+
+若两个轨迹都与同一组误差至多为 $\eta$ 的读数相容，则用 $\epsilon=2\eta$。即使精确采样，在一个间隔以固定速率 $w\in(0,v]$ 往返一次，比全程静止少 $\Delta(1-\sqrt{1-w^2})$ 的固有时，速度变差至多为 $4w+w^2\Delta$。给定任何正变差预算，取足够小的固定 $w$，即可达到采样间隔的一次阶。[有限取样稳定界与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302568438)
+
+实验总时足够长时，符号窗在固定误差容限下可取锐。设 $\alpha=2\arcsin(\rho/2)$，取 $e$ 为两轴读数的最弱体轴。反向大圆 $e^{ex}$ 和 $e^{-ex}$ 的读数差是 $2\sqrt\mu|\sin 2x|$。在一个间隔内以速率 $v$ 从 $x=\alpha/2$ 走至 $x=(\pi-\alpha)/2$，用时 $(\pi-2\alpha)/(2v)$，两个采样端点的光学差均为 $\epsilon$，带符号支在这段内改变。反向走回并在两端接到 $x=0$，即可匹配带符号起终点。出现此类异号采样的最短实验室总时为 $(\pi-\alpha)/v$，因为相对球面距离须至少增至 $\pi-\alpha$ 再返回，相对速率至多为 $2v$。[符号窗与总时锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302691210)
+
 ## 用实际测地线腿测量角向环流 {#ou-induced-geodesic-angular-circulation}
 
 `MODEL / ARGUED` 在正则边界上用度量 $f(u(x))^2(dx^2+g_{S^2})$，其中 $dx=du/f(u)$。取标量时钟增量 $dF+\beta$，$\beta$ 为与 $x$ 无关的角向一形式，拐点没有额外读数。每条腿是诱导度量下的测地线，$x$ 递增且角速度满足 $|dn/dx|\le M$。对任意 $M>1$，一次与两次正交的路线能测出任意小角向三角形上的 $d\beta$ 积分，与恒角速度比较使用的是同一个环流量。[经向截面的角向时钟](appendix-a-meridian-clock-tomography.md#ou-forward-clock-hemisphere-kernel)
@@ -114,6 +142,21 @@ $$
 这两个尺度在该三角形族内也是必要的。正交条件与角速上限迫使接点处两条腿的角速都至少为 $1/M$。同一腿的 $p/F=m/\sqrt{1+m^2}$ 守恒关系给出半径比限制。若 $F$ 单调递增，从入腿起点到接点的半径比至多为 $M$。若 $F$ 单调递减，从接点到出腿终点的半径比至多为 $M$。在离腰的固定单调邻域内，$|(\log F)'|$ 有正下界，受约束腿的横宽因而为 $O(\log M)$。递增时可用首腿，递减时可用末腿，两者的角长均为 $r$，横宽至少 $r/M$。在腰部出发时，$-(\log F)'(x)\asymp x$，首个连接点到出发点至少有 $r/M$ 的横距，接着底边腿的横宽也与 $r$ 同阶。该腿上的对数下降至少为常数倍 $r^2$，所以 $r^2=O(\log M)$。
 
 测量的仍是面积与 $r^2\sqrt{M-1}$ 同阶的角向三角形。若曲率密度的 Lipschitz 常数为 $L$，读数差的误差至多为 $\delta$，在离腰的 $\delta\lesssim L(M-1)^{7/2}$ 和腰部的 $\delta\lesssim L(M-1)^2$ 范围内，可选用平衡半径并保持一次读数误差为 $O(L^{2/3}(\delta/\sqrt{M-1})^{1/3})$。[充分跨度与漂移](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351037063) · [跨度必要性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351119775)
+
+### 跨度受限时，一次环流读数的精度如何变化？ {#ou-induced-geodesic-angular-noise-regimes}
+
+`ARGUED` 令 $\epsilon=M-1$。在上述实际测地线等腰三角形族内，可用半径尺度 $R$ 在离腰起点为 $\epsilon$，从腰部出发为 $\sqrt\epsilon$。固定半径 $r$ 时，角向投影与恒角速度构造相同，因此两种不可辨识曲率给出的下界仍分别为 $Lr$ 和 $\min(L,\delta/[r^2\sqrt\epsilon])$ 的常数倍。这里 $L$ 是球面曲率密度的 Lipschitz 上限，$\delta$ 是一次读数差的误差上限。[固定角向三角形的两个误差下界](appendix-a-meridian-clock-tomography.md#ou-forward-clock-angular-join-noise-lower)
+
+在该族内预先选定一个半径并读数一次，最坏点值误差的量级为
+
+$$
+\min\!\left\{L,\max\!\left[
+L^{2/3}\left(\frac{\delta}{\sqrt\epsilon}\right)^{1/3},
+\frac{\delta}{R^2\sqrt\epsilon}
+\right]\right\}.
+$$
+
+若平衡半径 $(\delta/[L\sqrt\epsilon])^{1/3}$ 处于可用尺度，取它并按面积归一。若它超过可用尺度，可取半径同阶于 $R$，此时噪声项主导，尺度以内任何更小的半径都受同一噪声下界限制。达到饱和区时，球面零平均和 Lipschitz 上限给出 $|k(P)|\le\pi L$，零估计即可达到该量级。离腰的两个噪声分界为 $L\epsilon^{7/2}$ 和 $L\epsilon^{5/2}$。腰部的分界为 $L\epsilon^2$ 和 $L\epsilon^{3/2}$。[可用跨度与单次读数精度](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351354220)
 
 ### 同一到达读数下的沿途时钟速率 {#ou-induced-geodesic-endpoint-rate}
 
@@ -409,7 +452,7 @@ $$
 
 固定解析的输运律、制备和标量读出。腰部度量解析，短测地线对数在共同凸邻域内解析。两次接合的五个约束各除以尺度平方后均解析，腰点的雅可比可逆。一次接合约束在两个镜像分别横截，剩下的等长方程在所选根 $x=(6-\sqrt{15})/10$ 处导数非零。因此固定镜像的顶点及各腿输运可解析延拓至尺度零。若两个这样的读数在无穷多个不同零点尺度精确吻合，取差后由一维解析恒等定理，它们在腰点附近全都吻合。只要读数差的首项为 $a_m\eta^m$ 且 $a_m\ne0$，充分小尺度上的绝对差就至少是 $|a_m|\eta^m/2$；实验分辨还要让这个差超过两次读数的误差之和。
 
-若制备允许任意光滑的辅助联络，可以使全部零点尺度精确吻合，同时在相邻的不同零点之间处处可分。把重合度反解为 $t=w/(2\sqrt{1-w^2})$，取实的黎曼完成函数 $f=\Xi(t)=\xi(1/2+it)$。在短路线两条腿的分离角窗内，分别安装相位 $(+f,-f)$ 或 $(+f,+f)$，长路与共同返回保持单位输运。角窗用沿腿积分为一的光滑函数制备，随尺度给出的积分来自同一件固定装置。完成函数及其各阶导数在实轴无穷远指数衰减，而 $t$ 在腰点只有一阶极点，因此两件装置都可在腰点光滑延零。沿初始方向 $i$ 两路仍给同一个 Hopf 方向。以长路作有符号旋量参考，两件装置测得的保真度差额为 $\sin^2 f$。在充分小尺度，它恰好在所取零点处为零，一个 $m$ 重零点给出 $2m$ 重的差额零点。这种判别依赖所选的观测量和输运正则性。[解析分支、光滑联络及临界线区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345337308)
+若制备允许任意光滑的辅助联络，在所选路线族共同凸邻域的充分小尺度内，可以使所有匹配的充分高零点读数精确吻合，并在该范围内相邻的不同零点之间处处可分。有限个较低的纵坐标能否实现相应的腰部路线，需要另行核对几何存在性。把重合度反解为 $t=w/(2\sqrt{1-w^2})$，取实的黎曼完成函数 $f=\Xi(t)=\xi(1/2+it)$。在短路线两条腿的分离角窗内，分别安装相位 $(+f,-f)$ 或 $(+f,+f)$，长路与共同返回保持单位输运。角窗用沿腿积分为一的光滑函数制备，随尺度给出的积分来自同一件固定装置。完成函数及其各阶导数在实轴无穷远指数衰减，而 $t$ 在腰点只有一阶极点，因此两件装置都可在腰点光滑延零。沿初始方向 $i$ 两路仍给同一个 Hopf 方向。以长路作有符号旋量参考，两件装置测得的保真度差额为 $\sin^2 f$。在充分小尺度，它恰好在所取零点处为零，一个 $m$ 重零点给出 $2m$ 重的差额零点。这种判别依赖所选的观测量和输运正则性。[解析分支、光滑联络及临界线区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345337308)
 
 ## 短实际测地腿的精确代数输运 {#ou-oblique-geodesic-transcendence}
 
