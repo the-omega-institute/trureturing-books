@@ -867,6 +867,17 @@ $$
 B=\frac{3(V+U^2)}{24b}+\frac{3U}{8b^2}+\frac{1}{2b^3},\qquad b=0.22.
 $$
 
+<a id="jump-clock-prime-fractions-short-exposures"></a>
+
+**Before the first prime echo, can one short exposure and its double distinguish the sharing mechanisms?** `MODEL` Use the three [pure-preparation all-dark probabilities](#jump-clock-triple-prime-fractions) $P_3,P_2,P_1$ with independent ordinate draws across blocks, fixed start distribution, the same zero spectrum, and calibrated ports. Put $w(s)=s\log(1/s)$. The [local expansion of the full Poisson spectrum](#jump-clock-law-local-logarithm) gives $1-M(js)\sim j w(s)/(2Z)$ for each fixed positive integer $j$.
+
+`ARGUED` For a given actual phase delay $t$ in the three active cells, put $q=(1-\cos(\gamma t))/2$ and average over the drawn ordinate $\gamma$. With $w=w(t)$ the multiple-angle formulas give leading terms $w/(4Z),w/(8Z),3w/(32Z)$ for $\mathbb E q,\mathbb E q^2,\mathbb E q^3$, respectively. The three sharing mechanisms use $\mathbb E q^3$, $\mathbb E q^2\,\mathbb E q$, and $(\mathbb E q)^3$. Integrate each from $0$ to $s$ and divide by $12s$. Since $\int_0^s w(t)^j\,dt\sim s w(s)^j/(j+1)$, the three readings satisfy
+$$
+P_3(s)\sim A w(s),\quad P_2(s)\sim B w(s)^2,\quad P_1(s)\sim \frac{w(s)^3}{3072Z^3},
+\qquad A=\frac1{256Z},\quad B=\frac1{1152Z^2}.
+$$
+Set $F=P_3-P_1$ and $G=P_2-P_1$. Form the matrix with rows at $s,2s$ and columns $F,G$. Since $w(2s)/w(s)\to2$, its determinant satisfies $\Delta(s,2s)\sim2ABw(s)^3=w(s)^3/(147456Z^3)>0$. Every sufficiently small rational $s>0$ and its double therefore identify all three fractions from population means. With exact pure-preparation templates and absolute error at most $\eta$ on each mixture reading, the absolute row sums of the inverse are asymptotic to $5/(2Aw(s))$ and $3/(2Bw(s)^2)$. Multiplication by $\eta$ bounds the worst errors in the full-sharing and pair-sharing fractions. Shortening the exposure raises the precision requirement faster for the pair-sharing fraction.
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
