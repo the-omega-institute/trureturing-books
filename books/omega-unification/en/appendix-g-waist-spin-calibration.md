@@ -293,6 +293,21 @@ Two admissible preparations attain the gain exactly. Choose a unit right singula
 
 `CERT` Take four outcomes, $b=(1,1,1,1)/4$, slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/16$, and parameter in $[-1,1]^2$. The exact two-exposure gain is $128$. A bit that reports whether the first outcome occurred depends only on the first parameter. Equal weights on the four corners and equal weights on the two same-sign corners give the same first-parameter law, hence the same bit records at every length. Their mixed second moments are zero and one, respectively. In the full two-exposure record, the probability of the first outcome followed by the third differs by $1/128$. [Finite-difference construction and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346619912)
 
+### Exact gain on a fixed preparation list {#ou-waist-catalogue-exact-gain}
+
+`ARGUED` Suppose the parameter must be chosen from a nonempty list $\{t_1,\ldots,t_N\}$. The possible directions of the highest-moment difference between two preparations with matching lower moments are exactly the nonzero directions in the subspace
+
+$$
+S_n=\left\{\sum_j c_j t_j^{\otimes n}:
+          \sum_j c_j t_j^{\otimes k}=0\text{ for all }0\le k<n\right\}.
+$$
+
+Use $t_j^{\otimes0}=1$. The coefficients of any nonzero moment difference have equal positive and negative total mass. Normalizing the two parts gives admissible preparations with a difference in the same direction. If $S_n=\{0\}$, the lower moments determine the $n$th moment. Otherwise restrict $A^{\otimes n}$ to $S_n$. When this restriction is injective, its least singular value gives the exact worst-case inverse gain by taking the reciprocal. A pair of normalized preparations attains it. With a nonzero kernel, some two preparations give identical full records and different highest moments. The statement allows $A$ itself to have deficient rank because the preparation list determines the directions that need to be resolved.
+
+For $n+1$ different points on a line, let $s_j$ denote their scalar coordinates on that line. Use coefficients $c_j=1/\prod_{k\ne j}(s_j-s_k)$. These are the leading coefficients of the Lagrange basis polynomials, so $\sum_j c_j s_j^k=0$ for $k<n$, and $\sum_jc_j s_j^n=1$. Normalizing the positive and negative parts then gives two preparations with matching lower moments.
+
+`CERT` In the four-outcome model above, restrict the list to $(0,0),(1/3,0),(1,0)$. One preparation uses the endpoints with weights $2/3,1/3$. The other uses only the middle point. Their second moments along the first axis differ by $2/9$. The attainable difference space is the line spanned by the square tensor of that axis, giving exact gain $32$. Placing the same three coordinates along the second parameter axis gives exact gain $128$ for the full record. A bit that reports whether the first outcome occurred gives the same record law everywhere on this second list. [Rational checks for fixed and unequally spaced preparations](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346881922)
+
 ## Recovering the relative rotation from native readings
 
 Fix the gate address $g$. On each route, apply both operation orders to that route's input and measure the squared chord between their outputs. The two route inputs are $x$ and $sx$, giving the signed difference $D=C_g(sx)-C_g(x)$. For a relative rotor $s=s_0+u$, gate direction $\alpha=\operatorname{Im}(\bar k h)$ and rotated pointer $p$, write $R=\operatorname{Ad}_{\bar s}$. The difference is $D=-2p^\mathsf{T}(R-I)\alpha$. Its reachable half-width is $b_g=4|u\times\alpha|$. The common inputs $1,h_0,\bar h_0$, with $h_0=(1+i+j+k)/2$, turn the address pointer through an orthonormal basis. Their three squared differences therefore sum to $b_g^2$. [Three calibrated inputs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
