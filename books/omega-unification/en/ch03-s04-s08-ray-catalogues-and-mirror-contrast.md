@@ -969,6 +969,14 @@ P_{\rm opposite}=0,\quad P_{\rm reject}=(3-2F_1-F_2)/8 .
 $$
 They sum to one. The correct and rejection probabilities meet their first positive prime corner at $g=(\log2)/2$, with derivative jumps $+\eta\log2/(4Z\sqrt2)$ and its negative. The neighboring labels first meet a positive corner at $\log2$. These gain locations use the full-spectrum explicit formula. A finite zero table gives smooth readings.
 
+<a id="mirror-hexagram-two-cut-required-input-correlations"></a>
+
+**Are the correlated input weights in the [exact two-traversal readout](#mirror-hexagram-two-traversals-exact-order-class) necessary?** `MODEL` Keep the conjugate quarter-cycle pulses at first equator passage and allow a general parallel input. Purify it with a reference. Let $W_{ab}$ be the joint probabilities of the two pointers' coordinate labels. Perfect decoding of all twelve classes requires four mutually orthogonal joint outputs within each plane.
+
+`ARGUED` Within a plane every relative process is diagonal in the input basis, so orthogonality depends only on $W$. Vanishing of the nonconstant Fourier coefficients is equivalent to uniformity of $e(a)-e(b)$ modulo four. For plane axes $i,j$ and spectator $k$, residue zero gives $\sum_a W_{aa}=1/4$, residue two gives $W_{ij}+W_{ji}=1/4$, and residue one gives $W_{ik}+W_{kj}=1/4$. Apply these equations in all three planes. Put $D_{ab}=W_{ab}-1/8$ for $a\ne b$. Then $D_{ab}=-D_{ba}$, and the remaining equations give $D_{ik}=D_{jk}$, $D_{ij}=-D_{jk}$ and $D_{ij}=D_{ik}$. Every off-diagonal cell is thus exactly $1/8$. The diagonal cells may be nonnegative with total $1/4$. These weights suffice when orthogonal reference labels record the input pair coherently.
+
+Independent preparations would give $W_{ab}=p_aq_b$. Equal positive values for all off-diagonal cells force both marginals to be uniform, giving $1/9$ in each cell, incompatible with $1/8$. This proves a cross-traversal correlation requirement for this parallel readout.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
