@@ -43,7 +43,7 @@ $$
 
 2. **实射影直线的仿射图与实射影平面的局部图（对应 `1D` 割线与 `2D` 双侧面）**。去掉实射影圆 $\mathbb{RP}^1 \cong S^1$ 的无穷远点 $[1:0]$，余下的点 $[p:q]$ 由实坐标 $p/q$ 参数化。有理子集 $\mathbb{QP}^1$ 是可数的，在同一张图中仅取有理坐标。凯莱公式把无穷远点送到对径点，见 [`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)。$\mathbb{RP}^2$ 的局部欧氏图则遮蔽了使其单侧的对跖粘连。
 
-3. **外在径向范数冗余与尺度截影（造出套娃式“球外之球”）**：把 $\mathbb{R}^4$ 草稿纸上的等比球壳 $\lVert q\rVert = R_n$（齐次缩放下实为同一射线，[`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale)）及跨 `1/2` 喉道的尺度对 $[1:k] \leftrightarrow [k:1]$ 误认作层层外包的俄罗斯套娃容器（注意：[第 21 章](ch21-diagonalization-and-escape.md)的观测拓扑严格加细并非外挂空间大盒子，而是在**同一座**无外射影流形内部按需加密有理分辨率格网，`MODEL`）。
+3. **外在径向范数冗余与尺度截影（造出套娃式“球外之球”）**：把 $\mathbb{R}^4$ 草稿纸上的等比球壳 $\lVert q\rVert = R_n$及跨 `1/2` 喉道的尺度对 $[1:k] \leftrightarrow [k:1]$ 误认作层层外包的俄罗斯套娃容器（注意：[第 21 章](ch21-diagonalization-and-escape.md)的观测拓扑严格加细并非外挂空间大盒子，而是在**同一座**无外射影流形内部按需加密有理分辨率格网，`MODEL`）。按实射影商的定义，两个非零代表元属于同一射影类，当且仅当它们位于同一条过原点的直线上。每条这样的直线与任一正半径球壳恰交于一对对跖点，因此每个球壳上的投影都满射到 $\mathbb{RP}^3$，纤维恰为对跖点对。对 $p,q,k\in\mathrm{Omega.Nat}$，将 $p,q$ 同时乘以 $k+1$，重叠值在 `Omega.Ratio.Equivalent` 下不变（[`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale)）。
 
 | 欧氏银幕上的表观对象 | 对应的射影或几何对象 | 投影遮蔽的维度与酿成的认知错觉 |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ $$
 | **`1D` 无限割线** | 实射影圆 $\mathbb{RP}^1 \cong S^1$ 及其有理子集 $\mathbb{QP}^1$ | 去掉 $[1:0]$ 后，坐标 $p/q$ 在实图中遍历 $\mathbb{R}$，在有理子集中遍历 $\mathbb{Q}$ |
 | **`2D` 正反双侧平面片** | 单侧不可定向射影截面 $\mathbb{RP}^2 \subset \mathbb{RP}^3$（余集 $\mathbb{RP}^3 \setminus \mathbb{RP}^2 \cong B^3$ 连通） | 局部欧氏图卡遮蔽对跖粘连，把同一单侧面误判为隔绝的正反两面 |
 | **中空双侧球壳 $S^2$** | 霍普夫底空间商投影 $\pi_{\mathrm{Hopf}} : S^3 \to S^2$（$\chi(S^2) = 2$，[`cycle_face_sides`](lean:D5/S3/Combinatorics/Graph/PlanarMatching/RotationFaces.cycle_face_sides)） | 丢弃 $S^1$ 纤维扭转，凭若尔当—布劳威尔分离凭空捏造空腔与外部虚空 |
-| **套娃式“球外之球”** | 外在 $\mathbb{R}^4$ 径向冗余壳 $\lVert q\rVert = R_n$ 与跨 `1/2` 腰的尺度对 $[1:k] \leftrightarrow [k:1]$ | 齐次缩放下同归一条射线（[`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale)），或经克莱因喉道回流为同一腔体 |
+| **套娃式“球外之球”** | 外在 $\mathbb{R}^4$ 径向冗余壳 $\lVert q\rVert = R_n$ 与跨 `1/2` 腰的尺度对 $[1:k] \leftrightarrow [k:1]$ | 每个正半径球壳都投影到整个 $\mathbb{RP}^3$，纤维恰为对跖点对。跨球壳的代表元属于同一射影类，当且仅当它们位于同一条过原点的直线上。自然数输入同时乘以正自然数时重叠不变（[`kappa_scale`](lean:D5/S3/Quantum/AURICOmega/ProjectiveOverlapScaling.kappa_scale)）。尺度对由同一模型腔体内的克莱因喉道回流交换。 |
 
 下面在第一张预设实验卡中亲手剥离这五层欧氏投影幕布：
 
