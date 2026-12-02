@@ -137,6 +137,10 @@ $$
 [完整的有限值域证明与原生实例](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
 给出精确采样假设、带符号锐角守卫，以及体注册与插值的适用边界。
 
+沿同一根连续指针计时，观测者能自由选择从哪里开始一拍吗？取第 $1,2,6,7,11$ 枚正零点所定的素数二相位 $z_j$，配权使 $E z=E z^2=0$。每拍有一半概率等待，其余时候独立取两站的相位差。记单位圆上的指针为 $U_t$，拍长为 $T$，其滑动一拍增量为 $R_t=U_{t+T}\bar U_t$。设在每个起点都测得这组相位差的同一概率律，其支撑 $D$ 只有二十一个点。以概率一，所有有理起点的 $R_t$ 都在 $D$ 内。若可见指针连续，滑动增量也连续，就只能沿整条时间轴保持同一个随机值 $A$。
+
+这时两拍的首谐波读数为 $E A^2=1/2$；独立重复整拍则给出 $(E A)^2=1/4$。只在预先约好的钟沿取样时，各段可沿独立抽取的短弧匀速转动，精确复现独立整拍。把起点在一拍内均匀移动后，窗口通常跨过两段转速不同的弧。按实际五站正权计算，滑动增量落在 $D$ 外的概率约为 $0.610721$。用同一圆弧承载两种观测时，是否保留了钟沿的位置会改变可复算的预测。[五站相位律、滑动钟窗与限速误差界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334353954)
+
 **边界观测的商转移。** [注册纤维上的完整证明](appendix-a-actual-body-transport.md#ou-boundary-native-observation)给出：对每个严格正锐角权重和每个有限 $n\ge1$，此全有理核 $P^n$ 不可强集总，且所述全支撑平稳律的边界观测非 Markov；同处保留十二条 Hurwitz 射线的可集总例外及实 Haar 准备的几乎处处 Markov 因子。保留地址与实际锐角原始钟时，最粗细化是射影相等，完整论证见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。
 
 <a id="ou-raw-duration-coarsening-detail"></a>
