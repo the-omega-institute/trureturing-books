@@ -191,6 +191,36 @@ $$
 3. **同号的倍增与折返**：仍取 $\mathbf{a}=1$、$\mathbf{b}=2+\mathbf{i}$，但令 $\mathbf{c}=\mathbf{a}$。此时 $B=2\cdot2\cdot1/(1\cdot5\cdot1)=4/5$，与倍增时的 $12/25$ 同号，且两者的格拉姆行列式都为零。若同时把倍增算例的 $\mathbf{b},\mathbf{c}$ 共轭，弧的定向反转，$B$ 与三条边保真度却全部保留。
 :::
 
+### 一次散度读数能容许多大的绝对误差？ {#ou-projective-spread-finite-noise}
+
+`ARGUED` 设未知斜率 $u$ 位于区间 $[L,U]$，其中 $1\le L<U$。每次测量可指定参考角 $\theta$，得到绝对误差至多为 $\delta$ 的读数 $D_\theta(u)=\sin^2(\arctan u-\theta)$。记 $A(x)=\arctan x$。取 $h_*$ 为满足 $\sin(A(U)-A(U-h))\le2\delta$ 的最大 $h\in[0,U-L]$。最小的最坏斜率绝对误差恰为 $h_*/2$。选定一条参考射线即可达到此界。若 $h_*=U-L$，直接取区间中点即可。
+
+下界来自斜率 $U-h_*$ 与 $U$。由正弦平方差恒等式，两者相对任意参考方向的散度差绝对值至多为 $\sin(A(U)-A(U-h_*))$。仪器每次返回两条真实读数的中点。即使下一条参考射线由先前读数决定，两个斜率仍给出同一观测历程，其中至少一个斜率的估计误差不小于 $h_*/2$。
+
+为证上界，设 $0<h_*<U-L$，令 $V=U-h_*$，选取 $2\theta=A(V)+A(U)-\pi/2$。散度 $D_\theta$ 在 $[L,U]$ 上严格递增，且 $V,U$ 的散度差恰为 $2\delta$。对于区间内任意 $x,y=x+h_*$，记 $t=V-x=U-y\ge0$。正弦平方差恒等式给出
+$$
+D_\theta(y)-D_\theta(x)=
+\frac{h_*[(1+xV)(1+yU)-t^2]}
+{(1+x^2)(1+y^2)\sqrt{(1+V^2)(1+U^2)}}.
+$$
+分子括号内的表达式为
+$$
+(1+x^2)(1+y^2)
++t[x(1+y^2)+y(1+x^2)]+t^2(xy-1).
+$$
+因 $x,y\ge1$，每对相距 $h_*$ 的斜率都有至少 $2\delta$ 的读数差。由严格单调性，间距更大时读数差也严格更大。取与观测相容的斜率区间的中点。该区间的直径至多为 $h_*$，故误差至多为 $h_*/2$。当 $\delta=0$ 时，严格递增的参考读数可精确求逆。
+
+未达到全区间宽度时，正切差公式给出
+
+$$
+w=\frac{2\delta}{\sqrt{1-4\delta^2}},\qquad
+h_*=\frac{(1+U^2)w}{1+Uw}.
+$$
+
+这个参考方向使最靠近上端点、读数仍可落入同一误差区间的那对斜率取得最大的角向割线差。当 $\delta$ 趋于零时，$h_*/2\sim(1+U^2)\delta$。参考角改动 $\epsilon$ 时，任意斜率的散度改动至多为 $|\epsilon|$，故有理参考射线可任意逼近最优值。取 $L=2,\ U=4,\ \delta=13/170$，便有 $V=19/8$、$\tan\theta=1/2$，用有理射线精确达到最坏误差 $13/16$。
+
+以经典 RH 为输入时，算术斜率包络取 $U=n+E_n$、$L=n-E_n$，其中 $E_n=(7/8)\sqrt n\log^2n+2$。充分大的 $n$ 使 $1\le L<U$。斜率误差尺度为 $\min\{E_n,n^2\delta\}$，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+
 ## 6.4 有理球面角盈定理、正弦与勾股律及精确算例
 
 一旦三射线 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 不共大圆（线性无关），$\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ 便严格为正，量化出三点在弯曲球面上围出的有理曲率体积平方。更重要的是，这单一的闭合行列式直接统一了球面正弦定理、余弦定理与球面勾股定理的纯有理版本。
