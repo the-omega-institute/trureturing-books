@@ -60,6 +60,90 @@ $$
 
 The rest-to-rest threshold is $2\ell/C_*+C_*/A$, where $D_{2\ell}(C_*)=K$. The function $D_L$ is strictly increasing below its maximal feasible plateau speed, since its derivative is $(Cd'(C)-d(C))(L/C^2-1/A)$. Its value tends to zero as $C$ tends to zero. At the minimum feasible long-route time it equals the largest deficit for length $2\ell$, greater than $K$. If the long route must also stop at its join, its two lengths are both $\ell$. The minimal deficit as a function of time is strictly convex, with derivative $d(C)-Cd'(C)$ increasing in time. The optimal allocation is equal time in both legs. The sharp threshold in that case is $2(\ell/C_*+C_*/A)$ with $D_\ell(C_*)=K/2$.
 
+### A rate-of-change cap at a fixed arrival time {#ou-induced-geodesic-symmetric-speed-band}
+
+The [two rational approximants](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rational-swapped-closure) in §H.2.3 can match proper time by varying speed over a common coordinate duration $T$. `ARGUED` In the same ultrastatic model, let $v_l$ be the long route's constant speed and $v_s$ be the short route's mean speed, with $0<v_s\le v_l<c$. Confine the latter to $[v_s-a,v_s+a]\subset(0,c)$ with $a>0$. Suppose the endpoints have free speeds and the short route's speed is $A$-Lipschitz in coordinate time, with $A>0$. Put $b=\min(a,AT/2)$ and $f(v)=\sqrt{1-v^2/c^2}$. The least average proper-time rate on the short route is
+
+$$
+m_A=\frac1{AT}\int_{v_s-b}^{v_s+b} f(v)\,dv+
+\left(\frac12-\frac b{AT}\right)\bigl(f(v_s-b)+f(v_s+b)\bigr).
+$$
+
+An attaining schedule rises from $v_s-b$ to $v_s+b$ at slope $A$ and spends half of the remaining time at each endpoint speed. To see why it is optimal, first rearrange any admissible schedule by increasing speed. Crossing any two speeds in its range takes at least their difference divided by $A$, so the increasing quantile remains $A$-Lipschitz. The attaining schedule minus this quantile is nonpositive on its lower plateau, nonnegative on its upper plateau, and nondecreasing over the ramp. If the schedules differ, compare the derivatives of $f$ at their crossing speed. Both speeds lie below that value before the crossing and above it afterwards. By concavity, the difference in their $f$ values on either side is at most the derivative at the crossing times their speed difference. Integration makes this bound zero because the means agree.
+
+Jensen's inequality makes the constant speed $v_s$ the maximizer. Convex combinations of the minimizing and maximizing schedules keep both the cap and the mean, so exact clock matching is possible precisely when $f(v_l)\ge m_A$. With $a>0$ fixed and $\Delta=v_l-v_s$ approaching zero from above, the least required acceleration $A_{\min}$ satisfies
+
+$$
+A_{\min}T=\sqrt{24v_s(1-v_s^2/c^2)\Delta}+O(\Delta^{3/2}).
+$$
+
+In this limit the ramp fills the time window. Integrating over its uniform speed interval gives $m_A=f(v_s)+f''(v_s)(AT)^2/24+O((AT)^4)$. Equating it to $f(v_l)$ yields the expansion. The cap here governs the change in speed along a route. Vector acceleration on bends or at right-angle joins also depends on how the direction of travel changes.
+
+### Turn duration under a proper-acceleration cap {#ou-induced-geodesic-vector-acceleration}
+
+`ARGUED` In an ultrastatic product with unit light speed, write $E$ for the spatial unit tangent, $\kappa$ for geodesic curvature, and $\dot v$ for the speed derivative with respect to coordinate time. Covariantly differentiating the four-velocity $\Gamma(\partial_t+vE)$ with respect to proper time gives
+$$
+a_{\rm prop}^2=\Gamma^6\dot v^2+\Gamma^4v^4\kappa^2.
+$$
+The temporal and spatial tangential components combine into the first term. The spatial normal component has magnitude $\Gamma^2v^2\kappa$. Suppose $a_{\rm prop}\le a_*$ with $a_*>0$ and a speed of at least $v_->0$, with $\Gamma_-=(1-v_-^2)^{-1/2}$. When parallel-transported back along the path to the start, the tangent moves on the unit tangent sphere at speed $v\kappa$. The angle $\theta$ between the initial and transported final tangents thus bounds the coordinate duration $\Delta t$ by
+$$
+\Delta t\ \ge\ \frac{\theta\Gamma_-^2v_-}{a_*}.
+$$
+A planar circular arc of radius $\Gamma_-^2v_-^2/a_*$ traveled at speed $v_-$ attains equality for angles up to $\pi$. On the [spherical fillet](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words), put $b=a_*R\sin\delta$. The acceleration cap and the speed floor require $v_-^2\le v^2\le b/(1+b)$. Such a constant speed exists exactly when $b\ge\Gamma_-^2v_-^2$. As the cut angle $\delta$ tends to zero, the cap alone gives a speed ceiling asymptotic to $\sqrt{a_*R\delta}$. With a fixed positive speed floor, sufficiently small cuts admit no traversal.
+
+## Measuring angular circulation with actual geodesic legs {#ou-induced-geodesic-angular-circulation}
+
+`MODEL / ARGUED` Use the regular boundary metric $f(u(x))^2(dx^2+g_{S^2})$, where $dx=du/f(u)$, and a scalar clock increment $dF+\beta$ with $\beta$ an angular one-form independent of $x$. The clock has no extra reading at a turn. Each leg is now a geodesic of the induced metric, with increasing $x$ and angular speed $|dn/dx|\le M$. For any $M>1$, one-join and two-join routes can detect $d\beta$ on an arbitrarily small angular triangle. This uses the same circulation integral as the constant-angular-speed comparison. [Angular clocks on meridian sections](appendix-a-meridian-clock-tomography.md#ou-forward-clock-hemisphere-kernel)
+
+For a leg whose angular direction follows a great circle, the positive magnitude of its Clairaut constant is $p$. Its angular speed is $m_p(x)=p/\sqrt{f(u(x))^2-p^2}$. To give a leg starting at $x_i$ initial speed $s_i$, take $p=f(u(x_i))s_i/\sqrt{1+s_i^2}$. A sufficiently small positive angular length fixes its end by integrating $m_p$ in $x$. Choose a shrinking isosceles spherical triangle with base angle $\theta$ tending to $\theta_0$, where $1<(\cos\theta_0)^{-1/2}<M$. Start the first leg at speed $(\cos\theta_0)^{-1/2}$. At each base vertex, if the incoming speed is $m_{\rm in}$, set the outgoing initial speed to $1/(m_{\rm in}\cos\theta)$. The actual tangent inner product then vanishes. All three speeds approach $(\cos\theta_0)^{-1/2}$ uniformly as the triangle shrinks, so the legs fit the cap and stay in the regular chart. The angular loop returns to its starting point at the end of a positive $x$ span $D$.
+
+For the one-join route, follow one great circle out and back over the same span $[x_0,x_0+D]$. At a proposed join $y$, give both legs the Clairaut magnitude $p_y=f(u(y))/\sqrt2$. Their angular velocities at $y$ are opposite unit vectors and the join is right. The two unsigned angular lengths are $\int_{x_0}^y m_{p_y}(x)\,dx$ and $\int_y^{x_0+D}m_{p_y}(x)\,dx$. For small $D$ they are continuous in $y$. Their difference changes sign between the two span endpoints, so some interior join gives equal angular lengths. Its two speeds approach one uniformly as $D$ tends to zero. The out-and-back angular integral cancels. The two readings differ by $\int_{\triangle}d\beta$, which after division by the oriented area recovers the curvature density as the triangle shrinks.
+
+At $M=1$, a right join forces both angular speeds at the join to equal one, so both Clairaut magnitudes equal $f(u(y))/\sqrt2$. The cap would require $f(u(x))\ge f(u(y))$ on both sides of $y$. The regular arc body has $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$, with a single strict maximum and no local minimum. Thus no two forward geodesic legs of positive widths can make a right join at this cap. [Geodesic construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349248557)
+
+### Rates along routes with the same arrival reading {#ou-induced-geodesic-endpoint-rate}
+
+`MODEL / ARGUED` For the actual geodesic routes above, write $m_\triangle(x)$ and $m_{\rm ref}(x)$ for the angular speeds of the triangle and reference routes. As the triangle shrinks, these speeds converge uniformly to $s_0>1$ and $1$, respectively. On sufficiently short routes, $m_\triangle>m_{\rm ref}$ at each common $x$. Both routes have the same causal-coordinate increment $\int dU=U(u(x_0+D))-U(u(x_0))$, with $U=(1+\sqrt2\sin(\sqrt2u))/2$. The rate per unit actual arclength is
+
+$$
+\frac{dU}{ds}=\frac{\cos(\sqrt2u)}{\sqrt{1+m^2}}.
+$$
+
+The reference route therefore accrues more per unit arclength at the same $x$. Carried clocks can also agree on arrival in a prescribed static metric. Start with $g=-c^2dt^2+g_B$ and give both routes the same sufficiently slow forward schedule $x(t)$, so they depart and arrive together. Their spatial speeds while moving are $\dot x f(u)\sqrt{1+m^2}$. The triangle route moves faster and accrues less proper time over the trip.
+
+Choose a point in the interior of a triangle leg that the reference route misses. The triangle edges use distinct great circles, and the reference route stays on one great circle. Take a smooth nonnegative function $\chi$ supported near this point, with support disjoint from the entire reference route and positive on an open subarc of the triangle route. Use the static metric $g_\lambda=-c^2(1+\lambda\chi)^2dt^2+g_B$, with $\lambda\ge0$. The reference reading is fixed. The triangle reading increases continuously, strictly and without bound as $\lambda$ grows, since the triangle crosses a subarc on which $\chi>0$. Exactly one positive $\lambda$ equalizes the arrival readings. The proper-time rates still differ before either clock reaches the region where the lapse changes. Both clocks are guided along the prescribed routes and schedule. [Endpoint integral and static clock construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350196988)
+
+### How large a static calibration makes the arrival proper times agree? {#ou-induced-geodesic-lapse-calibration}
+
+`ARGUED` Fix the two routes, their common coordinate schedule $0\le t\le T$, and the local bump $\chi$. Write $\nu_\triangle(t)$ and $\nu_{\rm ref}(t)$ for the spatial speeds in units of $c$. Set $q=\sup_t\nu_\triangle(t)<1$ and $J=\int_0^T \chi(\Gamma_\triangle(t))\,dt>0$. At unit lapse the reference clock leads by
+
+$$
+\Delta_0=\int_0^T
+\frac{\nu_\triangle^2-\nu_{\rm ref}^2}
+{\sqrt{1-\nu_{\rm ref}^2}+\sqrt{1-\nu_\triangle^2}}\,dt.
+$$
+
+Write $\chi_\triangle=\chi\circ\Gamma_\triangle$. Differentiating the triangle clock's proper time gives
+$$
+\tau_\triangle'(\lambda)=\int_0^T
+\frac{\chi_\triangle(1+\lambda\chi_\triangle)}
+{\sqrt{(1+\lambda\chi_\triangle)^2-\nu_\triangle^2}}\,dt .
+$$
+
+For $\lambda\ge0$, the factor multiplying $\chi_\triangle$ lies between $1$ and $1/\sqrt{1-q^2}$. Integrating from zero to the parameter $\lambda_*$ that aligns the two clocks gives
+$$
+\frac{\sqrt{1-q^2}\,\Delta_0}{J}
+\le \lambda_*\le \frac{\Delta_0}{J}.
+$$
+
+Take the common linear schedule $\dot x=D/T$ and hold $x_0,T,c$ fixed as the triangle shrinks. The two angular speeds converge uniformly to $s_0>1$ and $1$, respectively. Then $q\to0$ and $\Delta_0/D^2\to f(u(x_0))^2(s_0^2-1)/(2c^2T)$. If the bump scales with the route so that $J/T\to\bar\chi>0$, then
+$$
+\frac{\lambda_*}{D^2}\longrightarrow
+\frac{f(u(x_0))^2(s_0^2-1)}{2c^2T^2\bar\chi}.
+$$
+
+The required lapse amplitude therefore shrinks with the square of the common span. Its coefficient is set by the route speeds and the time spent in the bump. [Finite-span bound and scaling derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
@@ -382,3 +466,79 @@ The exact integer replay checks the two-turn construction and the single-shell c
 ~~~sh
 python3 books/omega-unification/replay/prime-power-waist-turns.py
 ~~~
+
+## Exact rational waist corrections at the sharp geometric tolerance {#ou-rational-waist-sharp-equalization}
+
+`ARGUED` Take two rational vertex paths on the actual round waist with the same endpoints and equal angular length $S<\pi$. Each leg is acute and each interior join is right. Use the same rational short closing arc to register their signed based returns. Suppose the relative spin is $W=\cos\theta+u\sin\theta$, with $0\le\theta<\pi/2$ and positively registered scalar part. Then the exact smallest maximum principal rotation angle needed in two rational correcting returns that equalize the signed outputs is $\theta$. The correcting returns can have identical physical lengths and adjacent-overlap clocks. [Actual waist and its right turns](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
+
+To see the arithmetic, at a rational corner $B$ the neighboring tangent projections are $A-(A\cdot B)B$ and $C-(C\cdot B)B$. The second is a rational multiple of the cross product of $B$ with the first, because these are nonzero rational vectors along the same line. Their lengths are the corresponding positive sines. Hence along each path all sines have rational ratios. All half-angle tangents are rational multiples of a common $r$ with $r^2\in\mathbb Q$. In the factors $1+i\tan(\theta_j/2)$ the product has rational real part because every even power of $r$ is rational. Multiplying that real part by $\prod_j\cos(\theta_j/2)$ gives $\cos(S/2)$.
+
+Each unnormalized leg spin $1+\overline{N_{j+1}}N_j$ has norm squared $(2\cos(\theta_j/2))^2$. Thus its path norm product times a nonzero rational square equals $\cos^2(S/2)$. The two path products are in the same rational square class, and the common closing factor preserves this equality. For rational closed numerators $A_0,B_0$, the denominator $\sqrt{N(A_0)N(B_0)}$ in $W=\bar A_0 B_0/\sqrt{N(A_0)N(B_0)}$ is rational. The meridian vector is parallel along the totally geodesic waist, and in the registered tangent coordinates it is rational. Both returns fix it, so $u$ can be chosen as a signed rational unit meridian. It follows that $\tan(\theta/2)=\sin\theta/(1+\cos\theta)$ is rational.
+
+For $\theta>0$ choose positive rationals $a,b<1$ with $ab=\tan(\theta/2)$. In mounted unit normal coordinates $1,j,k$ take $U=c_a+s_a j$, $V=c_b+s_b k$ with $c_a=(1-a^2)/(1+a^2)$ and $s_a=2a/(1+a^2)$, and the corresponding $b$ formulas. Choose the orientation so $jk=u$. These are rational waist vertices and all overlaps are positive. The triangle $1\to U\to V\to1$ has unnormalized spin $2[(1+c_a)(1+c_b)+s_a s_b u]$. Its signed unit spin is $h=\exp(u\theta/2)$ because the axial to scalar ratio is $ab$. The reverse triangle gives $h^{-1}$ with precisely the same length and adjacent clock. Prepending them gives adjusted relative spin $h^{-1}Wh^{-1}=1$. At the same constant physical speed the adjusted paths retain the common coordinate and proper times. When $\theta=0$ the corrections can be empty.
+
+The initial relative tangent rotation has principal angle $2\theta$. Two corrections of angle at most $r$ can decrease it by at most $2r$ by the triangle inequality for the invariant distance on $\mathrm{SO}(3)$. Thus the exact rational construction attains the lower bound. The published matched waist example with half-angle tangents $(1/18,1/21,11/24)$ and $(1/3,3/14)$ gives $W=(220+21u)/221$ in one mounting. The replay checks exact equal angular lengths and rational equality after corrections with $a=1/4$, $b=4/21$.
+
+At total angle $S=\pi$ the cosine condition has a genuine obstruction even with common rational endpoints. For a rational unit vertex $A$ and rational perpendicular tangent $V$ of squared norm $d$, a half-angle tangent $a\sqrt d$ gives next vertex $B=cA+kV$, where $c=(1-da^2)/(1+da^2)$ and $k=2a/(1+da^2)$. The forward tangent at $B$ of squared norm $d$ is $cV-dkA$. Use either signed cross product with $B$ to turn right. Starting at $(1,0,0)$, take $(d,V,a_1,a_2,a_3)=(2,(0,1,1),1/4,1/2,1/2)$ and $(5,(0,1,2),1/5,2/5,1/5)$, choosing the negative then positive cross signs. All legs are acute. Each total is $\pi$ because $d(a_1a_2+a_1a_3+a_2a_3)=1$ and the half-angle product is positive imaginary. The final normals are $(-41,64,28)/81$ and $(-41,68,16)/81$. The rational rotation about the starting axis with cosine $60/61$ and sine $11/61$ aligns them. Subdivide their common minor return into rational positive-overlap legs. The two forward norm products are $2(32/9)^2$ and $5(20/9)^2$, and the common return changes them by the same factor. Their signed or tangent outputs cannot be equalized by rational corrections of equal norm square class. This boundary example uses two right turns in each route.
+
+~~~sh
+python3 books/omega-unification/replay/rational-waist-sharp-equalization.py
+~~~
+
+### Finite prime tests leave arbitrarily short equal-angle candidates {#ou-waist-finite-norm-tests}
+
+`ARGUED` In the equal-angle waist problem, fix any finite set $\mathcal S$ of primes congruent to $3\bmod4$. There are arbitrarily small positive rational parameters $t=A'/B'$ satisfying both rational-square conditions and the real acute condition, for which $A',B'$, and $2A'^2-A'B'+B'^2$ all have even valuation at every prime of $\mathcal S$. Here $c=1-2t/(1+2t^2)$. The result treats any prescribed finite set of the norm tests in the rational carrier criterion. [Prime-power exclusion and rational carrier criterion](#ou-prime-power-waist-turns)
+
+The quartic $y^2=4t^4+16t^3-4t^2+8t+1$ is parametrized by the elliptic curve
+$$
+ E:\quad W^2=U^3-4U^2+12U,\qquad
+ t=\frac{W+2U}{U(U-2)},\qquad
+ y=(2U-2)t^2-1-4t
+$$
+on the open set of the displayed denominators. Substitution of the last two expressions verifies the quartic identity using the cubic for $W^2$. The point $P=(6,12)$ has infinite order. Indeed $2P=(1,3)$ and $4P=(121/36,-1243/216)$. Under $X=9U-12,\ Y=27W$, the short integral model is $Y^2=X^3+540X+8208$, and the $X$-coordinate of $4P$ is $73/4$. The Nagell–Lutz integrality condition excludes torsion at that point. At $P_0=-P=(6,-12)$, the rational function $t$ has a simple zero. The curve derivative $dW/dU$ there is $-3$, and differentiating $t$ gives $dt/dU=-1/24$.
+
+For each $p\in\mathcal S$, take a sufficiently small open subgroup of $E(\mathbb Q_p)$ on which the elliptic logarithm $\log_p$ is an analytic additive coordinate. These neighborhoods exist at identity for an elliptic curve over $\mathbb Q_p$, including primes of bad reduction. Normalize the logarithm by the invariant differential $dU/(2W)$. At $P_0$ this gives $dU/d\log_p=2W=-24$, so the translated simple zero satisfies
+$$
+ t(P_0+Z)=\log_p Z+O((\log_p Z)^2).
+$$
+After shrinking the subgroup, the leading term controls the valuation for every nonzero $Z$ in it. Choose a common nonzero multiple $Q_0$ of $P$ in all these subgroups, using their finite indices in the respective compact groups $E(\mathbb Q_p)$. For a positive integer $M$, replacing $Q_0$ by $MQ_0$ adds $v_p(M)$ to the valuation of $t(P_0+Q_0)$ at every $p\in\mathcal S$. Taking a product of powers of these primes therefore gives a multiple $Q$ for which each valuation is positive and even. In fact any sufficiently large valuations at these finitely many primes can be chosen independently.
+
+Take $K=\prod_{p\in\mathcal S}p$. In the sequence $P_0+(1+jK)Q$, the logarithm is multiplied by a unit at each selected prime, so its valuation is preserved. The real elliptic group is a circle, since $U^2-4U+12>0$ for real $U$ and the cubic has only one real root. A non-torsion point on this circle generates a dense subgroup, so this progression visits the real arc near $P_0$ on which $t$ is positive and as small as desired. The denominator remains defined there, and $c^3+c^2>1$ for these small parameters. For positive even $v_p(t)$, the reduced denominator $B'$ is a unit and $2A'^2-A'B'+B'^2\equiv B'^2\bmod p$. This proves the local claims for all three norm factors at once. The full rational carrier requires the even-valuation conditions at every prime congruent to $3\bmod4$.
+
+#### The elliptic candidates form one explicit sequence {#ou-waist-elliptic-generator}
+
+The rational group of $E$ is generated by $P=(6,12)$ and the two-torsion point $T_2=(0,0)$. For the rank, use the companion curve $E':W^2=U(U^2+8U-32)$ in the standard two-isogeny descent. On $E$ the possible square classes of $U$ are $1,2,3,6$, since $U>0$ away from $T_2$ and its squarefree class divides $12$. The torsion class $3$ and the class $6$ of $P$ generate all four. On $E'$ the possible classes are $1,-1,2,-2$, including $-2$ from torsion. Class $2$ would give a primitive solution of $N^2=2M^4+8M^2e^2-16e^4$. If exactly one of $M,e$ is divisible by three, this is impossible modulo three. If both are units, the ratio $M^2/e^2$ modulo nine is $1,4$, or $7$. In all three cases the right side divided by $e^4$ is $3\bmod9$, also impossible for a square. Class $-1$ is then excluded by the subgroup property. The descent rank formula $2^{\operatorname{rank} E}=|\alpha(E)||\alpha(E')|/4$ gives rank one.
+
+The absence of a larger rational generator follows from a height bound. For $U=a/b$ in lowest terms use $H=\max(a,b)$, including projective coordinates $[1:0]$ at infinity. Duplication gives homogeneous coordinates
+$$
+ F=(a^2-12b^2)^2,\qquad G=4ab(a^2-4ab+12b^2).
+$$
+A common odd prime outside three would force $a/b\equiv6$ and $a^2/b^2\equiv12$, so it would divide $24$. At three the common valuation is at most two. At two it is at most six, by separating odd $a$ and $a=2k$, where odd $k$ gives $k^2-3b^2\equiv6\bmod8$. Thus $\gcd(F,G)\le576$. On the real curve $a,b\ge0$, and
+$$
+ H^4/4\le\max(F,G)\le169H^4 .
+$$
+When $b\ge a$ the lower bound follows from $F$. When $a\ge b$, put $r=b/a$. For $r<1/5$, use $(1-12r^2)^2\ge1/4$. For $r\ge1/5$, use $1-4r+12r^2\ge2/3$ in $G$. Hence with $h=\log H$ and $h_\infty$ twice the usual canonical height,
+$$
+ h-\frac{\log2304}{3}\le h_\infty\le h+\frac{\log169}{3}.
+$$
+This follows by applying the duplication bounds to $4^{-n}h(2^n Q)$ and summing the geometric series.
+
+The $U$-height of $4P$ is $121$. If a generator had index at least two in $P$ modulo torsion, its $h_\infty$ would be at most $(\log121+\log169/3)/64$. Its naive height would then be below $\log15$. The same naive bound applies to torsion. Enumerating $H\le14$ gives only $U=0,1,2,6,12$, with $|W|=0,3,4,12,36$, respectively. These points and the identity are $T_2$, the signs of $2P,P+T_2,P,2P+T_2$, and the identity. This proves both the torsion order and the primitivity of $P$.
+
+The replay then examines every $nP$ and $nP+T_2$ with $|n|\le240$, combining the symmetry $t\mapsto1/(2t)$ which leaves $c$ fixed. The exceptional points in the rational coordinate map lead to poles, $t=0$, or $t=1/2$, outside the real admissible interval. There are $42$ distinct real-admissible parameters on the smaller branch. Each has an odd valuation at a prime $p\equiv3\bmod4$, $p<20000$, in at least one of the three integer norm factors. The full search beyond $|n|=240$ remains open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-finite-norm-tests.py
+~~~
+
+The same sequence can be checked through $|n|=5000$ without forming its large rational coordinates. Translation by $T_2$ gives $U'=12/U,\ W'=-12W/U^2$. Substituting in the formula for $t$ yields $t(Z+T_2)=1/(2t(Z))$, so this translation preserves the cosine and its carrier criterion. We test both signs of $W(nP)$.
+
+For good odd primes, evaluate the elliptic division polynomials at $P$ modulo $p^2$ or $p^3$. If $X,Y,Z$ are the resulting projective multiple coordinates with $U=X/Z^2,\ W=Y/Z^3$, the two representatives of $t$ are $(Y+2XZ)Z$ and $X(X-2Z^2)$. Finite known valuations suffice to reject an odd valuation of $t$, or of $2A'^2-A'B'+B'^2$ after cancelling the common power of $p$. An inconclusive residue stays in the search. The primes $p\equiv3\bmod4$ below $5000$, together with the real acute criterion checked by Arb, leave $21$ index-and-sign pairs in the added interval. Repeating modulo $p^3$ up to $p<200000$ leaves $(1186,+),(1187,-),(3098,+),(3099,-)$.
+
+For each of those four, evaluate the rational group law about $P$ with certified $2$-adic precision. The odd unit part of $t$ is $3\bmod4$ in every case. A nonzero sum of two rational squares has odd unit part $1\bmod4$, as follows by scaling both squares to integral $2$-adic values with at least one unit and reducing modulo four or eight. A ratio of two such sums is again a norm. The four remaining parameters therefore violate the carrier condition on $A'$ and $B'$. This finishes the bounded exclusion through $|n|=5000$.
+
+~~~sh
+python3 books/omega-unification/replay/waist-modular-generator-sieve.py
+~~~
+
+The prescribed finite tests may include the $2$-adic norms of both $t$ and $2t^2-t+1$. Include a deep $2$-adic logarithm subgroup when choosing $Q_0$, deep enough that $t(P_0+Z)/\log_2 Z\equiv1\bmod4$ and $v_2(t)>2$. After the odd-prime parity adjustments, multiply by an odd integer coprime to $\mathcal S$ with the residue modulo four that makes the odd unit of $\log_2 Q$ equal to $1$. The Chinese remainder theorem permits that choice. Take $K=4\prod_{p\in\mathcal S}p$ in the real progression. The odd unit of $t$ stays $1\bmod4$, and $2t^2-t+1\equiv1\bmod4$, so both are norms from $\mathbb Q_2(i)$. The $2$-adic norm criterion follows from the unit calculation above and the fact that every $1\bmod4$ unit is a sum of two $2$-adic squares. For a $1\bmod8$ unit take a square root, and for a $5\bmod8$ unit subtract $4$ first.

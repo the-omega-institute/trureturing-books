@@ -410,7 +410,7 @@ Take $M=\theta A+(1-\theta)B$ and $N=\phi C+(1-\phi)D$ along the two center segm
 $$
  E=\begin{cases}
  ab, & d\ge uab,\\
- ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d<uab .
+ ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d < uab .
  \end{cases}
 $$
 
@@ -429,7 +429,7 @@ $$
  +2\sqrt{1-k^2}\sqrt{\|m\|^2\|n\|^2-(m\cdot n)^2}.
 $$
 
-At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d<uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
+At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d < uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
 
 $$
  H(t)^2=t^2a^2+(1-t)^2b^2+2t(1-t)E .
@@ -672,7 +672,7 @@ For an inner layer choose an offset length $s_0$, set $a=K-\xi s_0$, $W_0=\exp(-
 
 Let $N(e)$ be the least page count attaining the pinned radius $r(e)$ at exact defect $e$. It is constant on a sufficiently small punctured right neighborhood of $e_b$, with value $N_+$. To see this, use $k=\cos e$ as parameter. For a fixed $m$, all page constraints are polynomial conditions on real quaternion coordinates. Exact defect means all face cosines are at least $k$ and one equals $k$. Quantifying over page gains, the common endpoint and private unit points describes the optimal cosine $\cos M_m(e)$ by a semialgebraic graph. The positive root $u(k)$ is algebraic. By real quantifier elimination the equality set for each $m$ is a finite union of intervals and points in $k$. The uniform eight-page bound below leaves only finitely many $m$ to consider, giving a constant least count on a punctured right neighborhood. A convergent subsequence of optimal books as $e\downarrow e_b$ attains the pinned radius at $e_b$.
 
-On the left the same graph gives more than two logarithmic bounds for each fixed sufficiently large $m$. The positive gap in cosine tends to zero by the inner-shell construction. A positive semialgebraic function of one real variable tending to zero has a leading Puiseux term. Since $\sin e_b>0$ and $\sin r(e_b)>0$, changing from $k-\cos e_b$ to $\delta$ and from cosine to radius preserves the exponent. Thus $r(e)-M_m(e)\sim a_m\delta^{p_m}$ for some $a_m>0$ and rational $p_m>0$. The uniform page-count bounds imply $p_m\asymp m$ for sufficiently large $m$ by taking $\delta\downarrow0$ at fixed $m$ in the underlying gap bounds. The individual exponents and coefficients remain open.
+On the left the same graph gives a leading power law for each fixed sufficiently large $m$. The positive gap in cosine tends to zero by the inner-shell construction. A positive semialgebraic function of one real variable tending to zero has a leading Puiseux term. Since $\sin e_b>0$ and $\sin r(e_b)>0$, changing from $k-\cos e_b$ to $\delta$ and from cosine to radius preserves the exponent. Thus $r(e)-M_m(e)\sim a_m\delta^{p_m}$ for some $a_m>0$ and rational $p_m>0$. The uniform page-count bounds imply $p_m\asymp m$ for sufficiently large $m$ by taking $\delta\downarrow0$ at fixed $m$ in the underlying gap bounds. The nine-page exponent is determined below.
 
 **How many pages suffice at the transition?** Eight quaternion pages attain the pinned radius at the critical angle and throughout a sufficiently small right neighborhood. A shifted eight-page book comes within cubic error of the pinned radius for $\delta=e_b-e>0$ sufficiently small. Together with the four-page obstruction these results give
 $$
@@ -873,7 +873,7 @@ which exceeds $u$ by a positive multiple of $s$.
 
 On the unshifted orbit the direction $t=e_0$ has $|c|=216/|A_1|>0$ for every page. For $c>0$ use the $F_+$ branch. There $(hE-jD)(hE+jD)=(d_{\min}+u)/2$, and the derivative of $d_{\min}+u$ in $e$ at the crossing is strictly negative. Indeed $d_{\min}$ increases strictly in $k$ with derivative $4/(1-k)^2$, $u$ increases in $K$ by the pinned-height derivative, and both $k,K$ decrease with $e$. Thus $\lambda_+$ is bounded below by a positive multiple of $\delta$ on the left. For $c<0$ use $F_-$, whose gain is linear in $v=s/20$. In both cases the $O(s^2)$ remainders are smaller than the gain, and each page has height at least $u+c_1\delta s$ for some $c_1>0$. The shared cosine $\cos(s/20)$ also exceeds $u+c_1\delta s$ for small $\delta$, since $u_b<1$. Combining the private pairs at this same $W$ gives $\cos R_{\rm sh}(e)\ge u+c_2\delta^3$ with $c_2>0$. Hence $r(e)-R_{\rm sh}(e)=\Omega(\delta^3)$ for the displayed shifted family.
 
-The exact order of the optimized gap $r(e)-M_8(e)$ remains open. At and just above $e_b$, attainment with five, six or seven pages and the equality $N(e_b)=N_+$ also remain open.
+For each fixed page count $m$, the optimized deficit below the critical defect $e_b$ obeys $r(e)-M_m(e)\ge c_m\delta^{\lceil m/2\rceil}$ for sufficiently small $\delta=e_b-e>0$. The lower bound is cubic for seven pages and quartic for nine. The shifted eight-page construction, the obstruction to quartic order with eight pages and the nine-page construction together give $3\le p_8<4$ and $p_9=4$. The exact eight-page exponent and the leading coefficients for eight and nine pages remain open. So do attainment with five, six or seven pages at or just above $e_b$ and the equality $N(e_b)=N_+$. [The optimized eight- and nine-page deficits](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 **The largest triangle defect.** Put $\Delta=\pi-e$. Near $e=\pi$ the number $N(e)$ of pages needed to attain the sharp pinned radius of Section E.8.1.16.2 obeys
 
