@@ -950,6 +950,20 @@ First set $d=c$ on $I$ and throughout the remaining times. The mean of $d$ is $c
 
 Next keep the history on $J$ and use a constant $c_*$ on $I$ such that $g(c_*)$ equals the mean of $g(d)$ on $J$. Monotonicity and strict concavity give a unique $c<c_*<c+\eta$. On the two remaining time intervals interpolate continuously between $c$ and $c_*$ to obtain a $T$-periodic history. Now the proper times match exactly, while the connection integrals differ by $\sqrt2 s h(c_*-c)$. Taking $\sqrt2 s h\eta<2\pi$ makes the horizontal endpoints distinct even modulo $2\pi$. The pair of orthogonal-turn routes thus tests proper time and the specified transport as independent conditions.
 
+<a id="mirror-arc-common-endpoint-phase-noise"></a>
+
+**With finite phase precision, how accurately can exchanging two short arcs recover a local metric history?** `MODEL` In the [horizontal transport experiment on the Clifford torus](#mirror-arc-clifford-common-endpoint-clock-carrier), assume $d$ is $L$-Lipschitz on the periodic time circle, with $L>0$. One independent local clock calibration gives the exact value of $d(t_0)$. Each horizontal endpoint phase has circular error at most $\delta$ radians. Choose disjoint windows $I,J$ of length $h$ centered at $t,t_0$. Use two common-endpoint routes whose first-axis time sets differ only by exchanging $I$ and $J$, retaining total length $T/2$.
+
+`ARGUED` With the sign of the subtraction calibrated, the true phase difference is $\sqrt2 s\int_I d-\sqrt2 s\int_J d$ modulo $2\pi$. Since $|d|<1$, the principal value retains the true small angle with error at most $2\delta$ when $2\sqrt2s h+2\delta<\pi$. Divide the difference by $\sqrt2 s h$ and add $d(t_0)$. A centered window mean differs from its center value by at most $Lh/4$. The resulting absolute error for $d(t)$ is therefore bounded by
+
+$$
+\frac{\sqrt2\,\delta}{s h}+\frac{Lh}{2}.
+$$
+
+If $h=(2\sqrt2\,\delta/(sL))^{1/2}$ meets the separation, size and unwrapping conditions, this gives $2^{3/4}\sqrt{L\delta/s}$. It applies at fixed distinct times for sufficiently small positive angular error.
+
+A uniformly smaller order cannot replace the square-root rate for this measurement protocol. Compare the zero history with a triangular pulse away from $t_0$, of height $x$, side slopes of magnitude $L$, width $2x/L$ and area $x^2/L$. Every allowed route phase changes by at most $s x^2/(\sqrt2 L)$. Take $x=(2\sqrt2 L\delta/s)^{1/2}$ and choose $\delta$ small enough to fit the pulse and keep $x<1$. The two sets of phase readings differ by at most $2\delta$ on every route, admitting a common report at each angular midpoint. The histories have identical local calibration at $t_0$ but differ by $x$ at the peak. Any estimator incurs error at least $x/2$ in one of the two cases. The lower bound uses the data consisting of all horizontal endpoint phases and the single local clock calibration.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
