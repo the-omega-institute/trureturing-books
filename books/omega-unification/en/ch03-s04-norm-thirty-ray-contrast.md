@@ -2,7 +2,7 @@
 
 The calculation tests whether a hub of squared norm thirty attains unit contrast.
 
-`ARGUED` Return to $h=(1+2i+3j+4k)/\sqrt{30}$. Joint density above gives a supremum of one. To decide finite attainment, use the spatial rotation $R_h$ induced by the unit spinor. Its denominator is odd, so its entries admit reduction modulo $4$. With $D$ the coordinate half-turn about $i$, direct calculation gives
+`ARGUED` Return to $h=(1+2i+3j+4k)/\sqrt{30}$. [Joint density](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-mirror-joint-reachability) gives a supremum of one. To decide finite attainment, use the spatial rotation $R_h$ induced by the unit spinor. Its denominator is odd, so its entries admit reduction modulo $4$. With $D$ the coordinate half-turn about $i$, direct calculation gives
 
 $$
 R_h=\frac1{15}\begin{pmatrix}-10&2&11\\10&-5&10\\5&14&2\end{pmatrix},
