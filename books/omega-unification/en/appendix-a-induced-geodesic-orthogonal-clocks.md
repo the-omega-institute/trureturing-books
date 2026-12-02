@@ -101,6 +101,18 @@ For the one-join route, follow one great circle out and back over the same span 
 
 At $M=1$, a right join forces both angular speeds at the join to equal one, so both Clairaut magnitudes equal $f(u(y))/\sqrt2$. The cap would require $f(u(x))\ge f(u(y))$ on both sides of $y$. The regular arc body has $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$, with a single strict maximum and no local minimum. Thus no two forward geodesic legs of positive widths can make a right join at this cap. [Geodesic construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349248557)
 
+### Rates along routes with the same arrival reading {#ou-induced-geodesic-endpoint-rate}
+
+`MODEL / ARGUED` For the actual geodesic routes above, write $m_\triangle(x)$ and $m_{\rm ref}(x)$ for the angular speeds of the triangle and reference routes. As the triangle shrinks, these speeds converge uniformly to $s_0>1$ and $1$, respectively. On sufficiently short routes, $m_\triangle>m_{\rm ref}$ at each common $x$. Both routes have the same causal-coordinate increment $\int dU=U(u(x_0+D))-U(u(x_0))$, with $U=(1+\sqrt2\sin(\sqrt2u))/2$. The rate per unit actual arclength is
+
+$$
+\frac{dU}{ds}=\frac{\cos(\sqrt2u)}{\sqrt{1+m^2}}.
+$$
+
+The reference route therefore accrues more per unit arclength at the same $x$. Carried clocks can also agree on arrival in a prescribed static metric. Start with $g=-c^2dt^2+g_B$ and give both routes the same sufficiently slow forward schedule $x(t)$, so they depart and arrive together. Their spatial speeds while moving are $\dot x f(u)\sqrt{1+m^2}$. The triangle route moves faster and accrues less proper time over the trip.
+
+Choose a point in the interior of a triangle leg that the reference route misses. The triangle edges use distinct great circles, and the reference route stays on one great circle. Take a smooth nonnegative function $\chi$ supported near this point, with support disjoint from the entire reference route and positive on an open subarc of the triangle route. Use the static metric $g_\lambda=-c^2(1+\lambda\chi)^2dt^2+g_B$, with $\lambda\ge0$. The reference reading is fixed. The triangle reading increases continuously, strictly and without bound as $\lambda$ grows, since the triangle crosses a subarc on which $\chi>0$. Exactly one positive $\lambda$ equalizes the arrival readings. The proper-time rates still differ before either clock reaches the region where the lapse changes. Both clocks are guided along the prescribed routes and schedule. [Endpoint integral and static clock construction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350196988)
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
