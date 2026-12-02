@@ -172,6 +172,33 @@ For $E>M$, the trip at speed $v_E$ takes $T_E=\int_0^L ds/v_E(s)$. This duration
 
 If $T_*=\infty$, these moving schedules cover every finite feasible duration. If $T_*<\infty$, the set where $N=M$ has zero arclength and $1/v_M$ is integrable. Now $t(s)=\int_0^s du/v_M(u)$ is absolutely continuous and maps that set to a set of times of measure zero. Its inverse is Lipschitz since $v_M\le cM$, and has speed $v_M$ almost everywhere else. It attains the bound at $T_*$. For $T\ge T_*$, wait an additional $T-T_*$ at any point of maximum lapse. The clock ticks there at $\dot\tau=M$ and still attains equality, giving $V(T)=MT-H(M)$ on this part of the curve. For example, if $N(s)=M-as$ with $a>0$ and $M>aL$, then $1/v_M$ grows like $s^{-1/2}$ near the start, where the clock can spend the extra time. A plateau of positive length at the maximum gives $T_*=\infty$.
 
+**Which derivative detects the onset of optimal waiting?** `ARGUED` Suppose the lapse attains $M$ only at one or both endpoints. At each maximizing endpoint $j$, measure arclength $r$ inward and assume $M-N=a_j r+o(r)$ with $a_j>0$. Then $1/v_M$ grows like $r^{-1/2}$ there, so $T_*$ is finite. At $T_*$ the clock completes the critical traversal with zero waiting time. For $T>T_*$ it spends a total time $T-T_*$ at maximum lapse. If both endpoints attain $M$, every split of that wait between them gives the same optimal reading.
+
+Write $F(E)=T_E$, $q=E-M>0$ and $S=\sum_j a_j^{-1}$. Differentiating the travel-time integral with respect to $E$ gives
+
+$$
+-F'(E)=\int_0^L\frac{N}{c(E^2-N^2)^{3/2}}\,ds,\qquad
+F''(E)=\int_0^L\frac{3EN}{c(E^2-N^2)^{5/2}}\,ds .
+$$
+
+The leading contribution comes from distances of order $q/a_j$ from the maximizing endpoints. Set $r=qu/a_j$. For fixed $u$, $(E^2-N^2)/q\to 2M(1+u)$. In a fixed small neighborhood, $a_jr/2\le M-N\le 2a_jr$. After rescaling, the integrands for $-\sqrt q\,F'$ and $q^{3/2}F''$ are bounded by constants times $(1+u)^{-3/2}$ and $(1+u)^{-5/2}$, respectively. These powers integrate to $2$ and $2/3$ on the half-line. On the rest of the route the lapse stays uniformly below $M$, so its scaled contributions vanish. Dominated convergence and addition over the maximizing endpoints give
+
+$$
+-\sqrt q\,F'(M+q)\longrightarrow B,\qquad
+q^{3/2}F''(M+q)\longrightarrow B/2,\qquad B=\frac{S}{c\sqrt{2M}} .
+$$
+
+Put $\delta=T_*-T$. Integrating $-F'$ gives $\delta\sim2B\sqrt q$. The linear example above checks the constant directly. Integrating for $N=M-as$ gives $caF(E)=\operatorname{arcosh}(E/(M-aL))-\operatorname{arcosh}(E/M)$. The first term is smooth at $E=M$, and the second is asymptotic to $\sqrt{2q/M}$.
+
+On the moving branch $H'(E)=F(E)=T$, so differentiating $V(T)=ET-H(E)$ gives $V'(T)=E$. Integrating $E(t)-M$ from $T$ to $T_*$, with $E(t)=F^{-1}(t)$, gives the cubic gap below the waiting line,
+
+$$
+MT-H(M)-V(T)=\frac{Mc^2}{6S^2}\,\delta^3+o(\delta^3)
+\qquad (T\uparrow T_*) .
+$$
+
+On the moving branch $V''=1/F'\sim-\delta/(2B^2)$ and $V'''=-F''/(F')^3\to Mc^2/S^2$. The waiting branch is affine. At the join $V'(T_*)=M$ and $V''(T_*)=0$. The bounded third derivatives on either side give a locally Lipschitz second derivative across the join by the mean value theorem. Thus $V$ is locally $C^{2,1}$. The third derivative first distinguishes the branches, with one-sided values $Mc^2/S^2$ on the left and zero on the right. Given $M,c$, the jump determines the sum of reciprocal slopes $S$. When both endpoints attain the maximum, their individual slopes cannot be recovered from the jump alone.
+
 Write $\mu=N_*ds$, so $\mu(I)$ is the length of the stretches with $N(s)\in I$ for each rate interval $I$. Its total mass is $L$, and continuity makes $M$ the upper endpoint of its support. The quantities $T_0,T_E,T_*,H(E)$ above are integrals against $\mu$. Thus equal measures give equal feasible domains and equal maximum readings throughout.
 
 Conversely, suppose both routes have the same feasible domain and reading curve. For each $E$ above both maximum lapses, the bound and its attainment at $T_E$ give
@@ -186,6 +213,159 @@ The right-hand integral agrees on both routes. Near $E^{-2}=0$ the square-root s
 Equality of the maxima at one specified duration supplies one scalar equation. For example, let both routes visit the same four distinct lapse plateaus with identical transitions between levels. At fixed $E>M$, preserving the total length, $T_E$ and $H(E)$ gives three linear constraints on the four plateau lengths. Starting with positive lengths, make a small change along a nonzero null vector and translate the intervening transitions. This changes $\mu$ while preserving the duration $T_E$ and its optimal reading. [Moment inversion for the constant-speed sweep](appendix-a-arc-body-transport.md#ou-clairaut-proper-time-speed-sweep)
 
 On the mirror arcs $\varphi_\pm(\lambda)=\pm b(1-\lambda^2/b^2)$ above, prescribe the single static field $n=1+(U-1/2)W_y$. Here $U-1/2=\sin\lambda/\sqrt2$ and $W_y=f\sin\varphi$, so the bound $|W_y|<1/4$ gives $n>0$ along the arcs. Switching arcs changes the sign of $W_y$, while reversing latitude changes the sign of $U-1/2$ and preserves arclength. Hence $N_-(s)=N_+(L-s)$. At corresponding positions with $0<\lambda<b$ we have $N_+>N_-$. For the same $E>M$ each clock uses its own optimal speed, and their local carried rates there are $N_+^2/E$ and $N_-^2/E$. The greatest reunion readings agree for every feasible $T$. The endpoint clocks also agree at each matched arclength because the arcs share $U$ there, and both integrals over the full route give $\sqrt2\sin b$. The two Clairaut routes that encounter the same lapse bump early and late give another instance of this reversal. [Endpoint clocks on the mirror arcs](#ou-lapse-single-speed-reunion) · [The lapse bump on the Clairaut routes](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
+### When can two clocks choose schedules that give the same reunion reading? {#ou-lapse-attainable-reunion-readings}
+
+`ARGUED` Fix the reunion event $(T,B)$. A clock can wait where the stationary rate is lowest, or spend more time on stretches where it is higher. Write $m=\min N$. With waits allowed as above, there is no feasible reading for $T\le T_0$. For $T>T_0$ the carried clock can attain exactly the readings in
+
+$$
+I(T)=\bigl(m(T-T_0),\,V(T)\bigr].
+$$
+
+Label each position by the coordinate time light needs to reach it along the route, $y(s)=\int_0^s du/(cN(u))$. Along a schedule, $x=\dot y=v/(cN)$ and $\int_0^T x\,dt=T_0$. The inequality $\sqrt{1-x^2}\ge 1-x$ gives $\dot\tau\ge m(1-x)$. Positive route length forces $0<x<1$ on a set of positive time measure, where the square-root inequality is strict. Integration gives the strict lower bound. For $T_0/T<q<1$, travel at $x=q$ and wait for $T-T_0/q$ at any minimum. The moving clock accumulates at most $M(T_0/q)\sqrt{1-q^2}$ during travel, so its total reading tends to the lower endpoint as $q\uparrow1$.
+
+Write this schedule and a maximizing schedule in the coordinate $y(t)$. Their pointwise convex combinations retain the endpoints $0,T_0$ and have derivative in $[0,1)$ almost everywhere. The Lipschitz inverse of $y(s)$ takes each combination back to an admissible arclength schedule of duration $T$. As the weight varies, $\dot\tau=N(s(t))\sqrt{1-\dot y^2}$ varies continuously almost everywhere and is bounded by $M$. Dominated convergence and the intermediate value theorem give every reading between the near-light-speed schedule's reading and the maximum.
+
+Now let the clocks choose their schedules independently and put $\ell_i(T)=m_i(T-T_{0,i})$. For $T>\max_i T_{0,i}$ the common readings form $I_1(T)\cap I_2(T)$. This intersection is nonempty exactly when $\max_i\ell_i(T)<\min_i V_i(T)$. Each clock can then choose a schedule attaining any specified value in the intersection. The geometric reading $\int dU=U(B)-U(A)$ depends only on the endpoints.
+
+In a constant lapse $n_0>0$, a route of length $L$ has light-travel time $a=L/(cn_0)$. The optimal speed above is now constant at $L/T$, so for $T>a$ the reading interval is $I_a(T)=\bigl(n_0(T-a),\,n_0\sqrt{T^2-a^2}\bigr]$. Let two routes have light-travel times $0<a\le b$. On their common feasible domain $T>b$, the shorter route sets the higher lower bound and the longer route sets the lower maximum. Both bounds are positive, so squaring gives
+
+$$
+T-a<\sqrt{T^2-b^2}\quad\Longleftrightarrow\quad
+T>T_c=\frac{a^2+b^2}{2a}=b+\frac{(b-a)^2}{2a}.
+$$
+
+For $a=b$ there is no timelike schedule at the threshold. For $a<b$ both routes are feasible at $T=T_c$, but the longer route's maximum is the excluded lower endpoint of the shorter route.
+
+Take three light-travel times $h,2h,3h$ and set $T=5h$. In units of $n_0h$, the three reading intervals are $(4,\sqrt{24}]$, $(3,\sqrt{21}]$ and $(2,4]$. The first two clocks can both read $9/2$ and the last two can both read $4$, yet the first and third have no common reading. The middle clock uses a different schedule for each match, so matching at one duration is not transitive. In the regular meridian–azimuth section, use the conformal coordinate $x(u)=\int_{u_0}^u dw/f(w)$ from the starting latitude and take the endpoint $(D,0)$ for sufficiently small $D>0$. For $k=1,2,3$, follow $\varphi_k(x)=\sqrt{k^2-1}\min\{x,D-x\}$. These routes share endpoints, and $x$ and $U$ increase strictly during motion. The section metric gives $ds=k f(u)\,dx=k\,du$, so the lengths are exactly $kd$, where $d=u(D)-u_0$ and $h=d/(cn_0)$.
+
+Comparing the entire reading set at each duration, with the empty set for an infeasible trip, gives an equivalence relation. Two routes have identical sets at every duration exactly when they have the same arclength lapse distribution $\mu=N_*ds$. Indeed, the nonempty sets identify the feasible domain and their upper endpoints give $V(T)$. The preceding inversion recovers $\mu$ from those data. Conversely, $\mu$ gives $T_0,V$ and the lower end $m$ of its support, hence every $I(T)$. Each route can reproduce every reading of the other on its own schedule. As the mirror arcs show, the rates can occur in reverse order and differ at corresponding arclengths even when all the reading sets agree.
+
+In one static field, clocks whose readings agree can wait together at $B$ for any further duration and still agree. The attained upper bounds above give $V_i(T)=\inf_{E\ge M_i}(ET-H_i(E))$, a finite concave function, hence continuous on its feasible domain. The strict intersection condition therefore holds on an open ray $(T_c,\infty)$ or nowhere. If both light-travel times equal $T_0$, taking $x=T_0/T$ on each route gives $V_i(T)\ge m_i\sqrt{T^2-T_0^2}$. Close enough to $T_0$ from above, this exceeds both linear lower bounds, so $T_c=T_0$.
+
+If $T_{0,1}<T_{0,2}=b$, route 1 already gives a positive reading at $b$. Waiting at $B$ then gives $V_1(T)\ge V_1(b)+n(B)(T-b)>\ell_2(T)$ because $n(B)\ge m_2$. Thus for $T>b$ only $D(T)=V_2(T)-\ell_1(T)>0$ needs checking. As $T\downarrow b$, $D(T)\to-m_1(b-T_{0,1})<0$. If the matching ray is nonempty, continuity gives $D(T_c)=0$ with $T_c>b$. This root is unique. Two zeros of a concave function would force all subsequent secant slopes from the second zero to be nonpositive, contradicting $D>0$ on the ray.
+
+The route profiles alone decide whether the ray exists. For both ordered pairs $(i,j)=(1,2),(2,1)$ we have $M_i\ge n(B)\ge m_j$. Waiting an extra $h$ at a maximum on route $i$ gives $V_i(T+h)\ge V_i(T)+M_i h$. Thus $M_i>m_j$ ensures $V_i(T)>\ell_j(T)$ for all sufficiently large $T$. If $M_i=m_j=a$, this last strict inequality eventually holds exactly when
+
+$$
+H_i(a)<aT_{0,j}.
+$$
+
+Indeed, $aT-V_i(T)$ is nonincreasing and bounded below by $H_i(a)$. Take $E\downarrow a$ along the optimizing schedules on route $i$. At $T_E$ the difference is $H_i(E)-(E-a)T_E\le H_i(E)\to H_i(a)$, so its infimum is exactly $H_i(a)$. Equality in the criterion thus rules out a common reading. If both ordered pairs pass, their strict inequalities hold at the same sufficiently large durations.
+
+For an empty example, take the equal-length mirror arcs above in the smooth static field $n=1-2\chi/3$, with $0\le\chi\le1$. The closed middle segment of length $L/2$ on the first arc is disjoint from the second arc. Choose a smooth cutoff $\chi$ equal to $1$ on that segment with support disjoint from the second arc. Then $M_1=m_2=1$, but $H_1(1)\ge \frac{L}{2c}\sqrt{8}>L/c=T_{0,2}$. The geometric endpoint readings agree on the two arcs, yet their carried clocks cannot match at any feasible duration.
+
+### How far can a relative error in the stationary clock rate move the reunion threshold? {#ou-lapse-reunion-threshold-stability}
+
+`ARGUED` First multiply the common static lapse $n$ by a constant $k>0$. A schedule $s(t)$ of duration $kT$ becomes $s(kt)$ of duration $T$ in the new field. Its speed and instantaneous proper-time rate both gain a factor of $k$, so it accumulates the same proper time. Rescaling by $1/k$ recovers the original schedule. Thus $I_{kn}(T)=I_n(kT)$ on either route, including the empty sets at infeasible budgets. Light-travel times and every finite reunion threshold are divided by $k$ exactly.
+
+Now fix the routes and denote the light-travel times of the fast route $f$ and slow route $s$ by $a<b$. Replace $n$ with a single positive continuous lapse $\tilde n$ satisfying $pn\le\tilde n\le qn$ along both routes, where $p=1-\varepsilon$ and $q=1+\varepsilon$. If $0\le\varepsilon<(b-a)/(b+a)$, integrating $1/(c\tilde n)$ gives
+
+$$
+a/q\le\tilde a\le a/p<b/q\le\tilde b\le b/p .
+$$
+
+Both trips are feasible exactly when $T>\tilde b$. On that domain the preceding criterion says that independent schedules can give equal reunion readings exactly when $\tilde D(T)=\tilde V_s(T)-\tilde\ell_f(T)>0$. Their threshold $\tilde T_c$ is the infimum of the matching durations. When it is finite, the matching budgets are precisely those strictly above it.
+
+A schedule feasible in a smaller lapse remains feasible in a larger one, and its rate $\sqrt{N^2-(\dot s/c)^2}$ increases weakly at each time where the speed exists. Rescaling therefore bounds the slow route's maximum above by $V_s(qT)$ and, when $pT>b$, below by $V_s(pT)$. On the fast route, $pm_f\le\tilde m_f\le qm_f$ and $T>\tilde b$ implies $pT>a$. Thus $\tilde m_f(T-\tilde a)$ lies between $\ell_f(pT)$ and $\ell_f(qT)$. The unperturbed difference $D(t)=V_s(t)-m_f(t-a)$ now bounds the perturbed one on the indicated budgets.
+
+$$
+\begin{aligned}
+\tilde D(T)&\le D(qT)+2\varepsilon m_fT &&(T>\tilde b),\\
+\tilde D(T)&\ge D(pT)-2\varepsilon m_fT &&(T>b/p).
+\end{aligned}
+$$
+
+Suppose the original threshold $T_c>b$ is finite. Pick any $R>T_c$ and compute the secant slope $\kappa=D(R)/(R-T_c)>0$. Since $D$ is concave and $D(T_c)=0$, we have $D(t)\le\kappa(t-T_c)$ for $b<t\le T_c$ and $D(t)\ge\kappa(t-T_c)$ for $T_c\le t\le R$. Put $\eta=\varepsilon(1+2m_f/\kappa)$. If $\eta<1$ and $pT_c/(1-\eta)<R$, then
+
+$$
+\frac{T_c}{1+\eta}\le\tilde T_c\le\frac{T_c}{1-\eta}.
+$$
+
+At any jointly feasible budget below the left endpoint, $b<qT\le T_c$, so the difference is at most $\kappa[(1+\eta)T-T_c]<0$. Just above the right endpoint, $T_c<pT<R$, so the difference is at least $\kappa[(1-\eta)T-T_c]>0$. This also proves existence of a match after perturbation. For fixed profiles and $R$, both endpoints tend to $T_c$ as $\varepsilon\to0$, even when $M_s=m_f$. If $M_s>m_f$, waiting at a maximum on the slow route gives $D(t+h)-D(t)\ge(M_s-m_f)h$ for $t>b$ and $h>0$. One can then take $\kappa=M_s-m_f$ with no restriction involving $R$. The error bound depends on the separation of the light-travel times and the slope at which the original curves cross.
+
+### Where does a change in clock rate move the matching threshold? {#ou-lapse-reunion-threshold-first-variation}
+
+`ARGUED` At a finite threshold $T_c>b>a$, the slow route's maximum reading equals the infimum on the fast route. The fast clock approaches that reading by traveling at nearly light speed and waiting where the lapse is lowest. Independent schedules give equal readings at the same reunion event exactly for budgets $T>T_c$. Keep the routes fixed and perturb their common static field to $n_\varepsilon=n(1+\varepsilon h+o(\varepsilon))$, with $h$ continuous and the remainder uniform on both routes. Suppose the slow optimum at the crossing has $E>M_s$ and the fast lapse attains its minimum $m=m_f$ at a unique site $w$.
+
+Write $dt_s=ds/v_E$ for coordinate time on the slow optimal trip and $dt_f^0=ds/(cN_f)$ for light-travel time on the fast route. Each integral samples $h$ at the point visited. The threshold has first variation
+
+$$
+T_c'(0)=
+\frac{m\left[\int_f h\,dt_f^0+(T_c-a)h(w)\right]-E\int_s h\,dt_s}{E-m}.
+$$
+
+The denominator is the difference of the slopes at the crossing and is positive since $E>M_s\ge n(B)\ge m$. The fast route weights each stretch by its light-travel time and places an additional weight $T_c-a$ at the waiting site. The slow route weights each stretch by the time the optimal clock spends there. If the two weighted totals in the numerator agree, the threshold has zero first variation even though local clock rates can change.
+
+To obtain the slow term, write $V_s=ET-H_s(E)$. Near $E>M_s$ the integrand of $T_E=\partial_E H_s$ is smooth with strictly negative $E$-derivative. The implicit function theorem makes the solution of $T_E=T$ smooth in the duration and the lapse profile with its uniform norm. In the differential of $ET-H_s(E)$ the $dE$ terms cancel, so $\partial_T V_s=E$. At fixed $E$, differentiating the integrand of $H_s$ under the relative lapse perturbation gives $-Eh\,ds/v_E$. Thus the variation of the slow reading at fixed duration is $E\int_s h\,dt_s$. On the fast route $a'(0)=-\int_f h\,dt_f^0$. By compactness and uniqueness the perturbed minimizers converge to $w$. Bounding the change of minimum by the profile changes at the old and new minimizers gives $m'(0)=mh(w)$. The preceding stability bound gives $T_c(\varepsilon)-T_c=O(|\varepsilon|)$, so inserting these first-order expansions in the crossing equation $V_s=m(T-a)$ gives the formula.
+
+For $h\equiv H$ the two time measures have masses $T_c$ and $a$, respectively. Hence $T_c'(0)=-HT_c$, in agreement with the exact constant rescaling $T_c/(1+\varepsilon H)$. For $|h|\le1$ the triangle inequality gives $|T_c'(0)|\le T_c(E+m)/(E-m)$. On a stretch shared by both routes the same $h$ enters both integrals, allowing cancellation.
+
+`ARGUED` When the optimal slow clock waits at an endpoint $z$, a change in the stationary rate there contributes in proportion to the waiting time. Suppose the slow profile $N=N_s$ is $C^1$, attains its maximum $M$ only at $z$, and has strictly negative inward arclength derivative there. Keep the unique fast minimum at $w$ and take the relative field expansion in the $C^1$ norm on the slow route. Write $dt_* = ds/v_M$ for the coordinate time spent moving at the optimal speed and $T_*=\int_s dt_*$. At every $T\ge T_*$, varying the duration by $\delta T$ and the field in the direction $\delta n=nh$ gives the joint differential of the greatest reading
+
+$$
+dV_s=M\,\delta T+M\int_s h\,dt_*+(T-T_*)M h(z).
+$$
+
+To control the zero of $v_M$, measure arclength $r\in[0,L]$ inward from $z$. For a nearby profile $P$ write $M_P=P(0)$ and $G_P(r)=(P(0)-P(r))/r$. Since $G_P(r)=-\int_0^1 P'(tr)\,dt$, the quotient extends continuously to $-P'(0)$ at zero and $\lVert G_P-G_N\rVert_\infty\le\lVert P'-N'\rVert_\infty$. Uniqueness of the maximum and the endpoint slope give $G_N$ a positive minimum on the closed interval. Thus $P$ and $G_P$ have uniform positive lower bounds under small $C^1$ perturbations, and $z$ remains the unique maximum. In these variables
+
+$$
+\begin{aligned}
+T_*(P)&=\int_0^L\frac{M_P}{cP\sqrt{(M_P+P)G_P}}\,\frac{dr}{\sqrt r},\\
+H_P(M_P)&=\int_0^L\frac{\sqrt{(M_P+P)G_P}}{cP}\sqrt r\,dr .
+\end{aligned}
+$$
+
+Both weights are integrable. The remaining factors are smooth with uniformly bounded derivatives over the indicated range. Thus $T_*(P)$ is finite and locally Lipschitz in $P$, and we can differentiate the second integral under the integral sign. For $r>0$, the differential of $\sqrt{M^2-N^2}/(cN)$ is $(\delta M-Mh)\,dt_*/dr$, with $\delta M=Mh(z)$. Hence $W(P,T)=M_PT-H_P(M_P)$ has the displayed reading differential. For $T>T_*$, nearby optimal schedules can also wait, so $V_P=W$.
+
+At the boundary $T=T_*$, vary the profile and budget together to $(P,T')$. Write $T_P(E)=\partial_E H_P(E)$ for $E>M_P$. If $T'<T_*(P)$, choose $q>0$ so that $T_P(M_P+q)=T'$. Otherwise set $q=0$. For each fixed $\eta>0$, we have $T_P(M_P+\eta)\to T_N(M+\eta)<T_*$, so strict decrease of the travel time forces $q\to0$. Comparing the dual objective $ET'-H_P(E)$ at $M_P$ and at its minimizer $M_P+q$ gives
+
+$$
+0\le W(P,T')-V_P(T')
+=\int_0^q [T_P(M_P+y)-T']\,dy
+\le q\,\max\{T_*(P)-T',0\}.
+$$
+
+The right side is $o(\lVert P-N\rVert_{C^1}+|T'-T_*|)$. Thus $V_s$ has the same joint differential from either branch, with zero waiting weight at the boundary.
+
+Suppose the crossing occurs at $T_c\ge T_*$. The other common endpoint has lapse below $M$, so $m<M$. Insert the joint differential and the fast-route derivatives $a'(0),m'(0)$ into $V_s(T_c)=m(T_c-a)$. Using the preceding stability bound $T_c(\varepsilon)-T_c=O(|\varepsilon|)$ gives
+
+$$
+\begin{aligned}
+A_f(h)&=\int_f h\,dt_f^0+(T_c-a)h(w),\\
+A_s(h)&=\int_s h\,dt_*+(T_c-T_*)h(z),\\
+T_c'(0)&=\frac{m A_f(h)-M A_s(h)}{M-m}.
+\end{aligned}
+$$
+
+The slow weights come from the schedule attaining the greatest reading. The fast weights come from the limiting schedule that approaches the infimum. Since the denominator is positive, the threshold is stationary to first order exactly when $mA_f(h)=MA_s(h)$. This measures a single difference of weighted totals, so rate changes at different sites can cancel. Each time measure has mass $T_c$, giving $T_c'(0)=-HT_c$ for $h\equiv H$. For any constant $k>0$ the schedule rescaling above gives $T_c(kn)=T_c(n)/k$, and $v_{kM}(kN)=k v_M(N)$ gives $T_*(kn)=T_*(n)/k$.
+
+In the regular meridian–azimuth section of the arc body, take a short meridian interval $u_A\le u\le u_B$ with radius $f(u)>0$ and $dU/du=\cos(\sqrt2 u)>0$. Put $\xi=\int_{u_A}^u du'/f(u')$ and $D=\xi(u_B)$. The fast route follows $\varphi=0$ and the slow route follows $\varphi=\sqrt{K^2-1}\min\{\xi,D-\xi\}$, with $K=9/\sqrt2$. Along either route $U$ increases strictly during motion from $A$ to $B$, and both geometric clocks read $U(B)-U(A)$. The metric $ds^2=du^2+f(u)^2d\varphi^2$ gives arclength elements $du$ and $K\,du$, respectively. Set $d=u_B-u_A$, $x=(u-u_A)/d$ and $\theta=d/c$. One static field $n=3/\sqrt{1+8x}$ attains $M=3$ at $A$ and $m=1$ at $B$. Substituting into the two travel speeds gives
+
+$$
+dt_f^0=\frac{\theta}{3}\sqrt{1+8x}\,dx,\qquad
+dt_*=\frac{3\theta(1+8x)}{4\sqrt x}\,dx .
+$$
+
+Integration gives $a=13\theta/18$, $b=Ka$, $T_*=11\theta/2$ and $H_s(3)=K\theta\int_0^1\sqrt{8x}\,dx=12\theta$. The equation $3T-H_s(3)=T-a$ gives $T_c=203\theta/36=T_*+5\theta/36$, on the waiting branch as required. The slow clock waits $5\theta/36$ at $A$. For $T\le b$ the clocks cannot both complete the trip. For $b<T\le T_c$ both can finish, but the slow maximum first reaches the excluded fast lower endpoint at $T_c$. Exactly for $T>T_c$, the clocks can choose independent schedules that give equal proper times at reunion.
+
+For the common perturbation $h=1-x$, the time elements above give $\int_f h\,dt_f^0=37\theta/120$ and $\int_s h\,dt_*=13\theta/5$, while $h(B)=0$ and $h(A)=1$. Thus $T_c'(0)=[37/120-3(13/5+5/36)]\theta/2=-949\theta/240$, with the $5/36$ contributed by the slow clock's wait at departure.
+
+If exactly the two slow endpoints tie for the maximum, both inward slopes are strictly negative, $T_c>T_*$, $m<M$ and the fast minimum is unique, replace $h(z)$ in the waiting term of $A_s(h)$ by $\max\{h(A),h(B)\}$ for the right derivative and by $\min\{h(A),h(B)\}$ for the left. Indeed, small $C^1$ perturbations preserve a uniform inward decrease near each endpoint and a strict lapse gap away from them, so $M_P=\max\{P(A),P(B)\}$. The perturbed critical time density is bounded by a constant times $\operatorname{dist}(r,\{0,L\})^{-1/2}$. Hence $T_*(P)\to T_*$ and the crossing stays on the strict waiting branch. Rationalizing $\sqrt{M_P^2-P^2}-\sqrt{M^2-N^2}$ gives a denominator at least $\sqrt{M^2-N^2}$, so the same integrable bound controls its difference quotient. Differentiating on each side gives the stated replacements. Since the waiting time is positive, the two derivatives agree exactly when $h(A)=h(B)$.
+
+Tied minima can give a cusp. Take the routes $k=1,2$ above, of lengths $d,2d$, with constant initial lapse $n_0$. Then $a=d/(cn_0)$, $b=2a$ and $T_c=5a/2$. On the straight fast route $r=u-u_0$ measures arclength. Choose a smooth bump $0\le g\le1$ compactly supported in $(d/4,d/2)$ with peak value $1$. In tube coordinates $(r,y)$ around the middle of the fast route choose a smooth compactly supported transverse cutoff $0\le\chi(y)\le1$ with $\chi(0)=1$, narrow enough to miss the slow route. Set
+
+$$
+h(r,y)=\chi(y)\,[g(r)-g(d-r)]
+$$
+
+and extend by zero outside the tube. This gives one field $n_\varepsilon=n_0(1+\varepsilon h)$. Its fast-route perturbation is antisymmetric about the midpoint, has extrema $\pm1$ and has zero arclength mean. Thus $a_\varepsilon=a+O(\varepsilon^2)$ while the minimum is exactly $n_0(1-|\varepsilon|)$. The slow lapse stays constant, so the crossing solves $\sqrt{T^2-4a^2}=(1-|\varepsilon|)(T-a_\varepsilon)$. At $T=5a/2$ the left side has derivative $5/3$ in $T$, exceeding the original right slope by $2/3$. The original waiting time is $3a/2$, giving
+
+$$
+T_c(\varepsilon)=\frac{5a}{2}-\frac{9a}{4}|\varepsilon|+O(\varepsilon^2).
+$$
+
+Reversing the perturbation moves the best waiting site from one peak to its mirror image. The light-travel time has zero first variation, yet the left and right threshold derivatives are $9a/4$ and $-9a/4$.
 
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
