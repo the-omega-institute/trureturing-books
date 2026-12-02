@@ -873,7 +873,7 @@ $$
 
 对固定原点的门，仍可在给定高度逐个检验窗条件，再用全谱计数控制未检验的尾部。第十二章用这一方法给出起始高度 $H=100$ 时逆平方加权的共同钟读数的上下界，并从窗口计数余项推出按对数高度平均的一阶偏差（[@rem-ou-ch12-windowed-rate]、[@prob-ou-ch12-windowed-haar-rate]）。
 
-对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$。应用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)后，可在同一夹逼中取更大带宽，得到 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章采用的四维环面上，各原坐标傅里叶次数至多为 $K$ 时的最优单侧逐点平均误差 $E_K^\pm$ 满足 $K E_K^\pm\to C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73011721$（即 [附录 C.2](appendix-c.md#bounds-for-the-brackets-and-fourier-sums) 的方向边界通量常数）。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
+对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$。应用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)后，可在同一夹逼中取更大带宽，得到 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章的四维环面上，令 $E_K^\pm$ 为各原坐标的傅里叶次数至多为 $K$ 时逐点上、下夹逼的最优平均误差。[附录 C.2](appendix-c.md#带限夹逼和求和常数) 证明两侧均有 $\liminf_{K\to\infty}K E_K^\pm\ge C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73005$。四个坐标同时限制带宽时，该节留下了能否达到 $C_W$ 的问题。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
 
 ## 2.4 最短原弧的无穷分裂素数细分与二维面积律密度坍缩 {#sec-ou-2-4}
 
