@@ -124,13 +124,13 @@ $$
 
 **同一束光线的计时误差，对体积和局部径向标尺有相同的影响吗？** `MODEL` 在[掠射回程实验](#route-shell-arc-shell-volume-from-grazing-returns)中取 $1\le r\le3$，令 $x=b^2$、$f(x)=A(\sqrt x)$，把回程曲线记为 $Y(x)=T(\sqrt x)$。设所有 $x\in[1,9]$ 的绝对计时误差至多 $\epsilon$。壳体积由可积的正权重直接作用于 $Y$，故其误差随 $\epsilon$ 线性变化。局部标尺则来自 $Q(x)=\int_x^9 Y(z)/\sqrt{z-x}\,dz$ 的导数 $f=-Q'/\pi$。
 
-`ARGUED` 若有 $|f(x)-f(y)|\le M|x-y|^\alpha$，$0<\alpha\le1$，在 $[x,x+h]$ 上以 $[Q(x)-Q(x+h)]/(\pi h)$ 估计 $f(x)$。靠近右端改用后向区间。对 $0<h\le4$，总误差至多
+`ARGUED` 若有 $|f(x)-f(y)|\le M|x-y|^\alpha$，$M>0$ 且 $0<\alpha\le1$，在 $[x,x+h]$ 上以 $[Q(x)-Q(x+h)]/(\pi h)$ 估计 $f(x)$。靠近右端改用后向区间。对 $0<h\le4$，总误差至多
 $$
 \frac{M h^\alpha}{\alpha+1}+\frac{4\epsilon}{\pi\sqrt h}.
 $$
 首项由区间平均得到。噪声项的有符号核在左端长 $h$ 的区间上为正，其积分为 $2\sqrt h$；在余段上为负，绝对积分至多 $2\sqrt h$，最后再除以 $\pi h$。选 $h=(\epsilon/M)^{1/(\alpha+1/2)}\le4$，得到局部读数的一致误差阶 $M^{1/(2\alpha+1)}\epsilon^{2\alpha/(2\alpha+1)}$。
 
-小噪声下，此阶不能对所有容许标尺同时改进。在常数标尺 $f=1$ 上叠加内部扰动 $Mh^\alpha(1-|x-x_0|/h)_+^\alpha$。它保留正性和规定的 Hölder 常数。其光时改变量至多 $2\sqrt{2h}\,Mh^\alpha$，由在长度 $2h$ 的区间上积分平方根核即得。选择 $h$ 使此值等于 $2\epsilon$，两条回程曲线的中点读数同时容许两种标尺，而两标尺在 $x_0$ 处相差 $Mh^\alpha$。因此，即使两个读出都使用线性运算，误差放大率也由所求的观测量决定。
+小噪声下，此阶不能对所有容许标尺同时改进。在常数标尺 $f=1$ 上叠加内部扰动 $Mh^\alpha(1-|x-x_0|/h)_+^\alpha$。它保留正性和规定的 Hölder 常数。其光时改变量至多 $2\sqrt{2h}\,Mh^\alpha$，由在长度 $2h$ 的区间上积分平方根核即得。选择 $h$ 使此值等于 $2\epsilon$，两条回程曲线的中点读数同时容许两种标尺，而两标尺在 $x_0$ 处相差 $Mh^\alpha$。因此，即使两个读出都使用线性运算，误差放大率也由所求的观测量决定。若 $M=0$，尺规为常数 $f=C$，有 $Y(x)=2C\sqrt{9-x}$。估计量 $\widetilde Y(1)/(4\sqrt2)$ 的最坏误差为 $\epsilon/(4\sqrt2)$。取相差 $\epsilon/(2\sqrt2)$ 的两个正常数，两条回波曲线的一致距离为 $2\epsilon$。两条曲线的逐点中值对二者都是可能的读数，故任何估计量的最坏误差都至少为上述数值。
 
 <a id="route-shell-arc-shell-finite-ray-volume"></a>
 
