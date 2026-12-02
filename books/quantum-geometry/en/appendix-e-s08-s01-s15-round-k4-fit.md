@@ -674,10 +674,10 @@ Let $N(e)$ be the least page count attaining the pinned radius $r(e)$ at exact d
 
 On the left the same graph gives more than two logarithmic bounds for each fixed sufficiently large $m$. The positive gap in cosine tends to zero by the inner-shell construction. A positive semialgebraic function of one real variable tending to zero has a leading Puiseux term. Since $\sin e_b>0$ and $\sin r(e_b)>0$, changing from $k-\cos e_b$ to $\delta$ and from cosine to radius preserves the exponent. Thus $r(e)-M_m(e)\sim a_m\delta^{p_m}$ for some $a_m>0$ and rational $p_m>0$. The uniform page-count bounds imply $p_m\asymp m$ for sufficiently large $m$ by taking $\delta\downarrow0$ at fixed $m$ in the underlying gap bounds. The individual exponents and coefficients remain open.
 
-**How many pages suffice at the transition?** Eight explicit quaternion pages attain the pinned radius at the critical angle and throughout a sufficiently small right neighborhood. The four-page obstruction and the construction give
+**How many pages suffice at the transition?** Eight quaternion pages attain the pinned radius at the critical angle and throughout a sufficiently small right neighborhood. A shifted eight-page book comes within cubic error of the pinned radius for $\delta=e_b-e>0$ sufficiently small. Together with the four-page obstruction these results give
 $$
- 5\le N(e_b)\le N_+\le 8,\qquad
- 0<r(e)-M_9(e)\le r(e)-M_8(e)=O((e_b-e)^2)\quad(e\uparrow e_b).
+ 5\le N(e_b)\le N_+\le8,\qquad
+ 0<r(e)-M_8(e)\le C\delta^3.
 $$
 
 *Local improvement with at most three active pages.* Fix the defect at $e_b$. A page is active if its best private height at $W=1$ equals $u$. By the pinned classification, each active page has relative centers $P,Q,S,T$ with $U=DI+EI'$, $V=-DI+EI'$, $0\le D\le h$ and $E=\sqrt{1-D^2}$. For $U=V$ choose $I'=U$ and any perpendicular unit $I$. Write $N=II'$. Call a page critical when $D=h,E=j$. The formula for $L_J$ gives a first-order gain in the open hemisphere $t\cdot I>0$ for a critical page. A noncritical page improves at first order when $t\cdot I\ne0$ for $D>0$, or when $t$ is off the axis of $U$ for $D=0$.
@@ -818,13 +818,78 @@ $$
 $$
 The last quadratic is convex on $[1/\sqrt3,h]$. At the left endpoint $\beta<1/(\sqrt3-1)$ makes the square roots of the last two terms smaller than $1/\sqrt3$. At the right endpoint the certificate's rational bounds give $h^2+\beta^2(1-h)^2+(1-j)^2<1$. Thus the private exclusion is strict even at $v=r$, with a uniform margin by compactness.
 
-*Continuation on both sides of the critical angle.* Keep the orientations fixed and update $K,H,u,h,j$ with $e$. On the eight pages and the cyclically oriented pages use $U=DI+EI'$, $V=-DI+EI'$. On the right take $D=h(e),E=j(e)$, so $d=-u(e)\ge d_{\min}(e)$. On the left take $D=\sqrt{(1-d_{\min})/2},E=\sqrt{(1+d_{\min})/2}$. Keep $U=V=e_m$ on the axial pages. These $U,V$ are unit vectors, so all centers and gains are unit quaternions. The two within-pair face cosines still equal $k(e)$, and the other two are at least $k(e)$ by $d\ge d_{\min}(e)$. Thus every page has defect exactly $e$. At $W=1$ the means are still $\pm K$, and the same unit private pair and mean bound give optimal height exactly $u(e)$.
+*The unshifted books on either side of the transition.* Keep the eight and nine page orientations fixed and update $K,H,u,h,j$ with $e$. On the critical-page orientations take $D=h,E=j$ on the right, so $d=-u\ge d_{\min}$. On the left take $d=d_{\min}$, $D=\sqrt{(1-d)/2}$ and $E=\sqrt{(1+d)/2}$. The three axial pages keep $U=V$. The within-pair face cosines are $k$, and the cross-face cosines are at least $k$. Each book has exact defect $e$ and best private height $u$ at $W=1$.
 
-For each direction choose the page selected by an inner terminal box containing $w=0$. It has $c>0$, and its certificate also applies to that direction for sufficiently small positive $w$. At zero, $W=1$, $\gamma=1$, $K\gamma=K>0$, and the weighted center denominator $\beta+wc$ equals $\beta>0$. The normalizations and weights are defined there. Use the continuous expression for $G$ there and the strict private exclusion for $w>0$. The two branches from the stationary equations above also depend smoothly on $e,D,E$, since the derivative matrix is invertible at the critical parameters and the pinned pairs still have $J=\pm N$. For fixed $t$, the parametrization $W=\exp(2\arctan(w)t)$ is smooth at zero. The formula for $L_J$ gives the $w$-derivatives $4H(hE-jD)c/(4+K/j)$ for $J=+N$ and $-4H(jD+hE)c/(4+K/j)$ for $J=-N$. At the critical angle the first is zero, so the certified loss $\rho w^2$ forces that branch's second derivative to be strictly negative. The second branch has strictly negative first derivative.
+At $w=0$ the inner covers above select critical-page orientations with $c$ bounded below by a positive constant. On their closed sets of directions the certified quadratic loss gives strictly negative quadratic coefficient for the $J=+N$ branch, whose first derivative vanishes at $e_b$. The $J=-N$ branch has strictly negative first derivative there. Smoothness preserves these bounds on neighborhoods of the selected sets, uniformly for small displacements and nearby parameters. With $v=d(1,W)$, the $J=+N$ branch on the right still has zero first derivative since $hE=jD$. Both branches thus lie strictly below $u$ for small $v>0$. On the left the $J=+N$ slope is $O(\delta)$, so the excess of this branch is at most $C\delta v-\eta v^2\le C'\delta^2$ for a fixed $\eta>0$. The other branch is at most $u$. Away from $v=0$ the strict critical exclusion persists by compactness up to the moving endpoint $v=r(e)$. For $v>r(e)$ the shared cosine is below $u$. This proves right-side attainment and the $O(\delta^2)$ radius-gap bound for the unshifted eight- and nine-page books.
 
-By smooth dependence these negative derivative bounds persist in a neighborhood of each direction and the critical parameters for its selected page. A finite cover of the direction sphere gives a common $w_0>0$ for the Taylor estimates. On the right $hE-jD=0$, so both branches lie strictly below $u(e)$ for $0<w\le w_0$. Continuity and compactness also preserve the strict exclusion by each book on $w_0\le w\le\tan(r(e)/2)$. A sequence violating it as $e\to e_b$ would have a subsequence converging to a direction and displacement in the closed range at $e_b$, contradicting strict exclusion there. This includes the moving outer endpoint. The eight-page book therefore attains the pinned radius throughout a sufficiently small right neighborhood.
+*Eight pages below the transition.* Keep the four orientations from the first seed unshifted and assign the four from the second seed a shift $s=A\delta^2$, with a fixed $A>0$ chosen below. In a page's own frame $(I,I',N)$ let $s_i$ be its assigned shift, either $0$ or $s$, and put
+$$
+ a=K-s_i/8,\quad b=\sqrt{1-a^2},\quad d=\frac{k+a^2}{1-a^2},
+ \qquad D=\sqrt{\frac{1-d}{2}},\quad E=\sqrt{\frac{1+d}{2}}.
+$$
+Use $U=DI+EI'$, $V=-DI+EI'$ and the centers
+$$
+ P=a+bU,\quad Q=\exp(s_i I)(a-bU),\quad
+ S=-a+bV,\quad T=\exp(s_i I)(-a-bV).
+$$
+These are unit quaternions since $a\in(0,1)$ and $d\in(-1,1)$ near the critical parameters. Give each page unit spokes and gains $g_{12}=QP^{-1}$, $g_{23}=PS^{-1}$, $g_{31}=ST^{-1}$, with inverse gains on the reverse edges and unit diagonal. The private vertices $2,3$ are separate for each page. In the common basis $e_0e_1=e_2$, the corresponding matrices are obtained by sending $q=q_{\rm re}+q_0e_0+q_1e_1+q_2e_2$ to
+$$
+ \begin{pmatrix}q_{\rm re}+\mathrm i q_0&q_1+\mathrm i q_2\\
+ -q_1+\mathrm i q_2&q_{\rm re}-\mathrm i q_0\end{pmatrix}.
+$$
+This map preserves multiplication and takes unit quaternions to $\mathrm{SU}(2)$.
 
-On the left put $\delta=e_b-e$, so $hE-jD=O(\delta)$. The $J=-N$ branch still decreases linearly, and the excess of the $J=+N$ branch above $u(e)$ is at most $C\delta w-c_0w^2\le C'\delta^2$ for some $c_0>0$. With the fit at $W=1$, the exclusion on the remaining range and the shared-edge bound, taking inverse cosines gives the stated left-side error for eight and nine pages. The strict gap follows from subcritical nonattainment at every finite count. Attainment with five, six, or seven pages at or just above the critical angle and the equality $N(e_b)=N_+$ remain open.
+The four face cosines are $P\cdot Q$, $P\cdot S$, $S\cdot T$ and $Q\cdot T$, the last coming from the product $QT^{-1}$. The two cross-face cosines satisfy $Q\cdot T=P\cdot S=-a^2+b^2d=k$. The other two both equal
+$$
+ (2a^2-1)\cos s_i+2abD\sin s_i .
+$$
+The signs agree because $U\cdot I=D$ and $V\cdot I=-D$ enter the two squared factors $(a-bU)^2$ and $(-a-bV)^2$ with opposite signs. The derivative of this cosine in $s_i$ at $(e_b,0)$ is $2K(Hh-1/4)>1/4$. Indeed $Hj=K$, $h>j$ and $K>1/2$ there, the last inequality following from $K^2=(1-u_b)/(3-u_b)$ and $u_b<1/3$. Thus both within-pair face cosines are at least $k+s_i/4$ for small $s_i\ge0$ and nearby $e$, and every page has defect exactly $e$.
+
+Take the same $W=\exp X$ on all pages, set $x_0=1,x_1=W$ and put $x_2=yP^{-1},x_3=zS^{-1}$ on each page. The five private cosines are $y\cdot P,y\cdot WQ,z\cdot S,z\cdot WT,y\cdot z$. Write $F_i(W)$ for the maximum of their minimum over unit $y,z$ on page $i$. The radius $R_{\rm sh}(e)$ of the displayed book satisfies
+$$
+ \cos R_{\rm sh}(e)=\max_W\min\{\operatorname{Re}W,F_1(W),\ldots,F_8(W)\}.
+$$
+Each page can choose its private pair independently at the chosen $W$. Near $1$ its moving centers are those of the reference page with opposed means $\pm a$ evaluated at $X_i'=\log(\exp X\exp(s_i I))$. Integrating the mixed derivative of this smooth logarithm and using its exact values on $X=0$ and $s_i=0$ gives $X_i'=X+s_i I+O(s_i|X|)$. In particular the perturbation is $O(s_i)$, and the direction changes by $O(s_i/|X|)$ when $|X|$ is a sufficiently large multiple of $s_i$.
+
+Let $u_a=u(a)$ solve $1-2(u_a/a)^2=u_a$ and put $j_a=u_a/a$, $h_a=\sqrt{1-j_a^2}$. The reference page at $X_i'=0$ has best height $u_a$. The mean projections at that height force $\operatorname{Re}y\ge j_a$ and $\operatorname{Re}z\le-j_a$. Equality in the mutual bound $y\cdot z\le1-2j_a^2$ then forces $y=j_a+h_a J$, $z=-j_a+h_a J$, with $J=\pm N$ by the four center equalities. Implicit differentiation gives
+$$
+ \frac{d u_a}{da}=\frac{4u_a^2}{a(a^2+4u_a)}>0.
+$$
+In particular $u=u(K)$ and $u_a\le u-\alpha s_i$ for a fixed $\alpha>0$ near the critical parameters.
+
+The two reference branches $F_\pm$ are smooth in the parameters and in $X_i'$. At either pinned pair the four center derivatives in the private variables are independent, since each pair of centers and its private point are linearly independent. The five equalities to a common height have full rank in the private variables and height. Their stationary multipliers are proportional to $(j_a/a,j_a/a,j_a/a,j_a/a,1)$ because the mutual derivative is $-j_a/a$ times the sum of the four center derivatives. The weighted cosine sum at $X_i'=0$ is $1+2j_a^2-\|y-z-2j_a\|^2/2$. On the tangent space to the five equalities the height derivative is zero by the multiplier relation. Any null Hessian direction must have $\dot y=\dot z$ perpendicular to $1,U,V,N$, and is zero. The stationary equations are therefore nondegenerate even at zero directional slope. Compactness sends nearby maximizing pairs to the two pinned pairs, and rank and strict positivity of the limiting multipliers force all five constraints to be active near them. Consequently $F_i(W)=\max(F_+,F_-)$ at the reference argument $X_i'$.
+
+Write $v'=|X_i'|$, $t'=X_i'/v'$ and $c'=-t'\cdot I$ when $v'>0$. The two slopes in $v'$ at zero are $\lambda_+c'$ and $-\lambda_-c'$, with
+$$
+ \lambda_+=\frac{2b(h_aE-j_a D)}{4+a/j_a},\qquad
+ \lambda_-=\frac{2b(j_aD+h_aE)}{4+a/j_a}.
+$$
+Indeed the moving centers contribute $b\{j_a(U-V)\cdot t'-h_aJ\cdot[t'\times(U+V)]\}$ to the sum of the first four derivatives. The mutual derivative relation divides this sum by $4+a/j_a$ to give the common slope. At $(e_b,0)$, $\lambda_+=0$ and $\lambda_->0$. Thus $|\lambda_+|\le C(\delta+s_i)$, $\lambda_-$ is uniformly positive, and the Taylor remainders are bounded in absolute value by $Cv'^2$.
+
+Each four-page orbit supplies a direction with $c=-t\cdot I>1/20$ for every unit $t$. In fact the four sign vectors are the vertices of a regular tetrahedron of inradius $1/\sqrt3$. Rescaling their coordinates by the signed components of $A_i/|A_i|$ gives the four vectors $-I$. Their convex hull contains the ball of radius $\min_j|A_{i,j}|/(\sqrt3|A_i|)>1/20$, by $400\min_j A_{i,j}^2>3|A_i|^2$ for both seeds. The eight critical cover sets of directions also supply a uniform positive $c$ margin and, by the certified quadratic loss above, a uniform negative quadratic coefficient for $F_+$. Smoothness extends both strict bounds to fixed neighborhoods of those sets. For a direction in the extended set of a page, and small $v'$, we therefore have
+$$
+ F_+\le u_a+C(\delta+s_i)v'-\eta v'^2
+$$
+for fixed $C,\eta>0$. The $F_-$ branch is at most $u_a$ for small $v'$ whenever the direction is in an extended set or $c'\ge1/40$. All constants are uniform over the pages.
+
+Choose a fixed small $v_*>0$ so these estimates hold for $v'\le2v_*$. Let $L$ be a large fixed constant, so $v\ge Ls$ implies $v/2\le v'\le2v$ and changes the direction by less than $1/40$. Fix $B$ sufficiently large in terms of $C,\eta$, then fix $A$ sufficiently large in terms of $B,C,\alpha$. Take $\delta>0$ small enough that $Ls<B\delta<v_*$ and $s\le\delta$. To bound the height of the whole book, it suffices to find one page at each displacement.
+
+- For $0<v\le Ls$ choose a page from the unshifted orbit with $c>1/20$. Its $F_-$ branch is at most $u$. Its $F_+$ branch is at most $u+C\delta v+Cv^2=u+O(\delta^3)$. At $v=0$ any unshifted page has height $u$.
+- For $Ls\le v\le B\delta$ choose a shifted page with $c>1/20$. Then $c'>1/40$. The $F_-$ branch is at most $u_a$, and the $F_+$ branch is at most $u-\alpha s+C'(B+B^2)\delta^2\le u$ for the chosen large $A$, with $C'$ independent of $A,B$.
+- For $B\delta\le v\le v_*$ choose a page from the critical cover at the direction of $X$. The drift $O(s/v)$ tends uniformly to zero, so the reference direction stays in the extended set. With $v'\ge v/2$ and $s_i\le\delta$, large $B$ gives $C(\delta+s_i)\le\eta v'/2$. Both branches are at most $u_a\le u$.
+- For $v_*\le v\le r(e)$ the strict critical private exclusion persists by compactness, since all eight pages converge to the critical book. For $v>r(e)$ the shared edge itself has cosine below $u$.
+
+It follows that $\cos R_{\rm sh}(e)\le u+O(\delta^3)$. Since $\arccos$ has derivative bounded above and below in magnitude near $u_b$, $r(e)-R_{\rm sh}(e)=O(\delta^3)$. Maximizing the free radius over books yields the claimed upper bound for $r(e)-M_8(e)$. Strict positivity follows from finite-book nonattainment below $e_b$.
+
+*The cubic order for this family.* Set the common $X=(s/20)e_0$. For each shifted page, $X_i'\cdot I\ge19s/20-O(s^2)$. Let $u'_b$ be the derivative of $u(a)$ at $a=K(e_b)$ and let $\lambda_-^b$ be the critical value of $\lambda_-$. At the critical parameters $u'_b=4j^2/(K+4j)$ and $\lambda_-^b=4Hj^2h/(K+4j)$ by $Hj=K$, so $\lambda_-^b/u'_b=Hh>1/2$. The shifted $F_-$ branch at this endpoint is at least
+$$
+ u+s\left(\tfrac{19}{20}\lambda_-^b-\tfrac18 u'_b\right)-O(\delta s+s^2),
+$$
+which exceeds $u$ by a positive multiple of $s$.
+
+On the unshifted orbit the direction $t=e_0$ has $|c|=216/|A_1|>0$ for every page. For $c>0$ use the $F_+$ branch. There $(hE-jD)(hE+jD)=(d_{\min}+u)/2$, and the derivative of $d_{\min}+u$ in $e$ at the crossing is strictly negative. Indeed $d_{\min}$ increases strictly in $k$ with derivative $4/(1-k)^2$, $u$ increases in $K$ by the pinned-height derivative, and both $k,K$ decrease with $e$. Thus $\lambda_+$ is bounded below by a positive multiple of $\delta$ on the left. For $c<0$ use $F_-$, whose gain is linear in $v=s/20$. In both cases the $O(s^2)$ remainders are smaller than the gain, and each page has height at least $u+c_1\delta s$ for some $c_1>0$. The shared cosine $\cos(s/20)$ also exceeds $u+c_1\delta s$ for small $\delta$, since $u_b<1$. Combining the private pairs at this same $W$ gives $\cos R_{\rm sh}(e)\ge u+c_2\delta^3$ with $c_2>0$. Hence $r(e)-R_{\rm sh}(e)=\Omega(\delta^3)$ for the displayed shifted family.
+
+The exact order of the optimized gap $r(e)-M_8(e)$ remains open. At and just above $e_b$, attainment with five, six or seven pages and the equality $N(e_b)=N_+$ also remain open.
 
 **The largest triangle defect.** Put $\Delta=\pi-e$. Near $e=\pi$ the number $N(e)$ of pages needed to attain the sharp pinned radius of Section E.8.1.15.2 obeys
 
