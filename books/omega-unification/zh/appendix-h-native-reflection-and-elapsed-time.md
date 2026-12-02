@@ -247,7 +247,7 @@ $$
 
 ### 完整 Poisson 标记下的轨道回返松弛 {#ou-native-poisson-return-relaxation}
 
-`ARGUED` 隐去一个始终不重抽的零点标记后，原生源状态能否在指令历元趋向均匀，而路径仍保留该标记的记忆？答案是可以。固定一条完整有限有符号轨道或完整射线轨道 $O$，大小为 $d$，始终保留全部 64 地址、严格守卫与地址重数。下文给出历元回返的精确慢首项、同一源保持钟的 Abel 回返首项，以及一个有界跳跃读数的非零长期平均协方差；[真实时间的逐点证明](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)给出相同慢首项。全部结论在固定轨道上条件化；没有对不同轨道交换极限。
+`ARGUED` 隐去一个始终不重抽的零点标记后，原生源状态能否在指令历元趋向均匀，而路径仍保留该标记的记忆？答案是可以。固定一条完整有限有符号轨道或完整射线轨道 $O$，大小为 $d$，始终保留全部 64 地址、严格守卫与地址重数。下文给出历元回返的精确慢首项、同一源保持钟的 Abel 回返首项，以及一个有界跳跃读数的非零长期平均协方差；[真实时间的逐点证明](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)给出相同慢首项。本节结论在固定轨道上条件化；整个原几何准备的[准确基线、充分控制与速率障碍](appendix-h-native-pointwise-return.md#ou-native-geometric-return-baselines)另行证明，不由此处交换轨道极限。
 
 **先确定实际标记尾。** 沿用[完整有符号 Poisson 准备](ch03-s04-poisson-preparations-and-clock-readouts.md)，固定 $a>0$、$u\in\mathbb R$。若正纵坐标 $\lambda$ 的重数为 $m_\lambda$，则绝对标记的质量为
 
