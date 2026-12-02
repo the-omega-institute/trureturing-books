@@ -341,6 +341,127 @@ $$
 
 Read the boundaries through their actual experiments: $G=0$ forces $k=0$, yielding no information about $h$ and $\mathcal I=0$; at $G=1$, every positive-weight tag has unit gain, and all $k$ give exact equivalence to the original parity sign, with $\mathcal I=1$, including the zero-weight tag at $k=1$; at $\mu=0$, every geometry is uninformative about $h$. The two-call risk formula remains valid on these boundaries. Domination holds at every finite budget, strict two-call improvement uses a common equal prior, and the budget prefactors concern the weak-bias limit at fixed axes.
 
+## Complete Experiment Order across Geometries {#ou-tft-rotation-complete-experiment-order}
+
+`MODEL / ARGUED` When both $G$ and $k$ vary, optimal one-call contrast does not determine the order of complete calls. For any two known quarter-turn geometries, exact simulation is decided by the maximal reliability and one truncated expectation. Retain the hidden common parity preparation, independent fresh complete calls, and the same known bias magnitude $0<\mu\le1$; denote the candidate source and target geometries by $S,W$.
+
+Write the gain of tag $J$ as a random reliability $R=m_J$. For $G<1$ and $k>0$, its two-point law is
+
+$$
+\begin{aligned}
+\ell&=\frac{G-k}{1-Gk},&
+u&=\frac{G+k}{1+Gk},\\
+\Pr(R=u)&=w=\frac{1+Gk}{2},&
+\Pr(R=\ell)&=1-w.
+\end{aligned}
+$$
+
+At $k=0$, the two gains coalesce into the constant $R=G$; for $G=1$, take $R=1$ directly; $G=0$ forces $k=0$ and hence $R=0$. Below, $\ell_i,u_i$ always mean the minimum and maximum of the actual positive-mass support of $R_i$; both equal $G_i$ for a constant reliability. In every case, $\mathbb E R_i=G_i$.
+
+Under the equal prior, the posterior mean given the complete record is $\mathbb E[h\mid J,t]=\mu tR$. Put $y=tR$, and let $q$ be the symmetric reference distribution obtained by drawing $R$ and then an independent uniform sign $t$. Then
+
+$$
+q_h(y)=q(y)(1+h\mu y),\qquad h\in\{\pm1\}.
+$$
+
+Conditional on $y$, the original record $(J,t)$ has a law independent of $h$: each contributing term has the same factor $1+h\mu y$. Coalescing records and restoring them with the reference conditional law are therefore exact simulations. This also covers coalescing and restoring the sign when $R=0$. An output of zero probability under one state causes no difficulty for this kernel.
+
+Define the positive part $(a)_+=\max(a,0)$ and the stop-loss function
+
+$$
+C_i(x)=\mathbb E(R_i-x)_+,\qquad x\ge0.
+$$
+
+For two distinct values, $C_i(x)=(1-w_i)(\ell_i-x)_++w_i(u_i-x)_+$; for a constant reliability it is $(G_i-x)_+$. Write $S\succeq W$ when a random kernel independent of $h$ exactly simulates the target experiment from the source, the Blackwell domination used above ([Blackwell, 1953, DOI:10.1214/aoms/1177729032](https://doi.org/10.1214/aoms/1177729032)). The necessary and sufficient conditions are
+
+$$
+\boxed{\quad u_S\ge u_W,\qquad
+C_S(\ell_S)\ge C_W(\ell_S).\quad}
+$$
+
+Equivalently, $C_S(x)\ge C_W(x)$ for every $x\ge0$. These finite conditions are computed directly from the two parameter pairs $(G,k)$; sufficiency follows from the finite random kernel constructed below.
+
+**Necessity and the finite test.** If a kernel sends $q_{S,h}$ to $q_{W,h}$, averaging over the two states gives a reference joint law $(X,Y)$. Taking their difference and using $\mu>0$ gives $\mathbb E[X\mid Y]=Y$. Conditional Jensen for the convex function $(|z|-x)_+$ yields $C_S(x)\ge C_W(x)$. At $x=u_S$, this forces $u_W\le u_S$; at $x=\ell_S$, it gives the second finite condition.
+
+Conversely, the two finite conditions already imply the mean comparison, so $G_S\ge G_W$ need not be added:
+
+$$
+G_W\le\ell_S+C_W(\ell_S)
+\le\ell_S+C_S(\ell_S)=G_S.
+$$
+
+Let $D=C_S-C_W$. On each affine interval $[0,\ell_S]$ and $[\ell_S,u_S]$ of $C_S$, the function $D$ is concave. Its endpoint values satisfy $D(0)=G_S-G_W\ge0$, $D(\ell_S)\ge0$, and $D(u_S)=0$, so it is nonnegative throughout both intervals. Above $u_S$, both functions vanish. Omit coincident or zero-length intervals. This proves all the stop-loss inequalities.
+
+**An explicit simulation kernel.** First suppose the source reliability is a constant $a>0$. Since $u_W\le a$, for each target value $Y=y$ set
+
+$$
+\Pr(X=a\mid Y=y)=\frac{1+y/a}{2},\qquad
+\Pr(X=-a\mid Y=y)=\frac{1-y/a}{2}.
+$$
+
+Symmetry of the target reference law gives $X$ marginal mass $1/2$ at each source point, and $\mathbb E[X\mid Y]=Y$. If $a=0$, the conditions force the target to be constantly zero as well, and the trivial kernel suffices.
+
+Now suppose $\ell_S<u_S$, abbreviate $\ell=\ell_S$, $u=u_S$, and let $w_S=\Pr(R_S=u)$. In the source grid $\{-u,-\ell,\ell,u\}$, coalesce the repeated zero if present. For $y\in[-u,u]$, interpolate between its adjacent bracketing grid points $a<b$: choose $X=a$ with probability $(b-y)/(b-a)$ and $X=b$ with probability $(y-a)/(b-a)$; at a grid point set $X=y$. This conditional law $Q_0(X\mid y)$ has mean $y$ and conditional total mass $(|y|-\ell)_+/(u-\ell)$ at the two outer points. Its marginal outer mass is therefore
+
+$$
+M=\frac{C_W(\ell)}{u-\ell}
+\le\frac{C_S(\ell)}{u-\ell}=w_S.
+$$
+
+A second conditional law $Q_1$ interpolates only between $-u,u$, with $\Pr_{Q_1}(X=\pm u\mid y)=(1\pm y/u)/2$. It also has mean $y$, and its outer mass is one. If $M<1$, mix the two laws with weight
+
+$$
+\lambda=\frac{w_S-M}{1-M}\in[0,1],\qquad
+Q=(1-\lambda)Q_0+\lambda Q_1
+$$
+
+If $M=1$, the inequality already forces $w_S=1$, so no mixing is needed. By reflection symmetry, the $X$ marginal has mass $w_S/2$ at each outer point and $(1-w_S)/2$ at each inner point, merging the latter into a single zero when $\ell=0$. The marginal is exactly $q_S$, and the conditional mean remains $Y$.
+
+Write this finite joint law as $\pi(x,y)=q_W(y)Q(x\mid y)$, using the preceding conditional law in the constant case too. On each source output with $q_S(x)>0$, reverse it to obtain $H(y\mid x)=\pi(x,y)/q_S(x)$. Then
+
+$$
+\begin{aligned}
+\sum_x q_{S,h}(x)H(y\mid x)
+&=\sum_x(1+h\mu x)\pi(x,y)\\
+&=q_W(y)\bigl(1+h\mu\mathbb E[X\mid Y=y]\bigr)\\
+&=q_W(y)(1+h\mu y)=q_{W,h}(y).
+\end{aligned}
+$$
+
+This proves sufficiency with a kernel independent of both $h$ and $\mu$. Restoring the original tags completes the simulation of the full letter record.
+
+**Operational decision costs.** Under the equal prior, allow the decisions $+,-$, or abstain: an incorrect classification costs one, a correct classification zero, and abstention costs $c_x=(1-\mu x)/2$, where $0\le x\le1$. Given the record, optimal forced classification has risk $(1-\mu R)/2$. Taking the better of classification and abstention, then averaging, gives exactly
+
+$$
+L_i(x)=c_x-\frac\mu2 C_i(x).
+$$
+
+Comparing this family of actual decision risks therefore characterizes the complete experiment order. If the upper-support condition fails, choose $x=u_S$: the target has $C_W(u_S)>0=C_S(u_S)$. If the second condition fails, choose $x=\ell_S$. Either failure supplies a decision in which the target is strictly better, ruling out its simulation by the source. At $x=0$, the risk reduces to the forced classification risk $(1-\mu G_i)/2$, which tests only the mean.
+
+For example, use the preceding coplanar unit-axis construction to realize
+
+$$
+\begin{aligned}
+(G_S,k_S)&=(4/5,1/5),&
+(\ell_S,u_S,w_S)&=(5/7,25/29,29/50),\\
+(G_W,k_W)&=(7/10,2/5),&
+(\ell_W,u_W,w_W)&=(5/12,55/64,16/25).
+\end{aligned}
+$$
+
+The source $S$ has both larger $G$ and larger $u$, and its forced classification risk is smaller than that of $W$ by $\mu/20$. However,
+
+$$
+C_S(5/7)=\frac3{35}=\frac{12}{140}
+<\frac{13}{140}=C_W(5/7).
+$$
+
+At abstention cost $c=(1-5\mu/7)/2$, the risk for $W$ is smaller by $\mu/280$. These two realizable geometries are therefore incomparable, directly falsifying the criterion that larger $G$ and larger $u$ suffice for domination.
+
+For $\mu>0$, mutual simulation holds exactly when the reliability distributions coincide: two-way stop-loss inequalities give the same $C$, whose right derivative $C'_+(x)=-\Pr(R>x)$ and total mass one recover the entire distribution. Conversely, equal distributions allow each experiment's tags to be coalesced and restored. Thus this is a partial order on reliability distributions. For $0<G<1$, equality of distributions also means equality of $(G,k)$: the mean fixes $G$, and the preceding strict fixed-$G$ comparison fixes $k$. The uninformative $G=0$ experiment is minimal and dominates only its own uninformative class; all $k$ at $G=1$ belong to the maximal original parity-sign experiment. At $\mu=0$, every geometry is equivalent; a negative bias is first removed by a known sign relabeling.
+
+By the preceding Bell extraction and channel simulation, applying the kernel at each call simulates every ordinary adaptive target protocol at any common finite budget, preserving known controls and ancillary systems. Domination therefore holds for any common prior and decision loss. The order of one specified product experiment when the one-call experiments are incomparable is a separate comparison problem; unknown axes, additional access to hidden records, and different preparation biases also fall outside this experiment contract. The next section instead fixes the geometry and sends the common bias to zero.
+
 ## Local Weak-Bias Limit and the Exact Budget Constant {#ou-tft-rotation-local-risk}
 
 Fix the axes with $\mathcal I>0$ and let $\mu\downarrow0$. For integer budgets satisfying $n\mu^2\mathcal I\to s^2<\infty$, with $s\ge0$,
