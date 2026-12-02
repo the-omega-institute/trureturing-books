@@ -167,6 +167,20 @@ $$
 **克莱因喉道反定向尺度回流 `[1:k] ↔ [k:1]` 消解嵌套套娃球壳实验卡（`klein-throat-reflux-dissolving-nested-spheres`）。** 紫色 `1/2` 自对偶喉道腰环 `[1:1]` 居中不动，沿底部播放栏推进回流参数 $\lambda \in [0, 1]$，反定向整克莱因反射 $\mathcal{J}(q) = \overline{q}\mathbf{i}$（$\det\mathcal{J} = -1$）顺着墨色子午回流线将青色外叶球壳（$r = k > 1$，标 `[1:8]`）与品红色内叶球壳（$r = 1/k < 1$，标 `[8:1]`）化为同一张里外翻转曲面（完整工作台下可切换 $k \in \{1, 2, 3, 4, 8\}$ 核验共享保真度 $\frac{(1+k)^2}{2(1+k^2)}$，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 及 [`isotropic_schwarzschild_throat_and_inversion_isometry`](lean:D5/S3/Geometry/Lorentz/ADMHamiltonianGravity4D.isotropic_schwarzschild_throat_and_inversion_isometry)）。
 :::
 
+::: {.example #ex-ch30-four-labelled-throat-readings title="四个有标签的喉道读数能确定多准的方向？"}
+在共同的 $jk$ 标架中，待测的两条运输线互相正交，保留它们的标签。第一条与 $j$ 的夹角是 $\theta\bmod\pi$，用倍角向量 $v(t)=(\cos t,\sin t)$ 表示它，$t=2\theta$。横向旋子 $[1:0:2:0]$ 绕 $j$ 轴转动，投影回 $jk$ 平面后两分量的绝对幅值权重为 $1,3/5$。以绝对幅值比读取喉道保真度，扣去 $1/2$，两条线给出 $P_\pm(t)=15|\sin t|/(34\pm16\cos t)$。第二个设置在横转之前加同轴旋子 $[1:2:0:0]$，即将 $t$ 换成 $t+\beta$，其中 $(\cos\beta,\sin\beta)=(-7/25,-24/25)$。记这四个有序读数为 $G(t)$。[仪器与两路线的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356514264)
+
+两个设置下都保留两条路线，便可稳定恢复实方向。对任意两个状态，倍角向量的欧氏弦距与最大坐标读差满足
+$$
+\|v(t)-v(u)\|_2\le \frac{\sqrt{4581161}}{70}\,\|G(t)-G(u)\|_\infty .
+$$
+这个系数约为 $30.576638407885$，并可取等。若只取前三个数，有理斜率仍能精确复原，但存在不同实方向的三数完全相同；逼近这些方向的有理状态使逆误差没有统一上界。[三个与四个读数的区别](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356839506)
+
+为何最坏误差由一对对径的倍角向量给出？固定两状态在倍角圆上短弧的中点，将每个坐标的读差除以弦长。把分子中两个正弦按同号、异号展开，对每个设置取两种标签中的较大者，都至少达到同一中点的对径割线之值。对径时弦长为 $2$，路线标签互换，四个读数中的最大差降为两个设置的路径分隔。其最小值为 $140/\sqrt{4581161}$，相除即得上式。若一次观测与两个候选状态的每个坐标都相差至多 $\epsilon$，两候选的倍角弦距至多 $2(\sqrt{4581161}/70)\epsilon$。若横转后的分量权重为 $1,r$（$0<r<1$），对每个短弧中点逐一缩减到对径的充要条件为 $r\ge\sqrt2-1$。本例的 $r=3/5$ 落在这个范围。[全局割线复算](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357330516)　[闭式常数的解析推导](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357440793)
+
+若某个设置可能整组误报，还需多测几次？让同轴预转分别作用零、一、二、三次，各测两条路线。任意两个设置都能确定方向。两个不同方向因此至少有三组读数不同，把其中一组任意改写仍能纠正。三个设置则总有一对方向在指定的一组上相同：取关于该设置的测量轴反射的两个方向，再把其余两组分给两个候选各改写一组，便得到共同报告。四个连续预转设置中，即使有一组误报，若其余各坐标误差均不超过 $\epsilon$，候选倍角弦距仍不超过 $2(\sqrt{4581161}/70)\epsilon$。比较可能同时诚实的六对设置，最坏的一对恰是相邻的两次预转。[整组误报时的最少设置与锐界](https://github.com/the-omega-institute/trureturing-books/issues/6171#issuecomment-7357800841)
+:::
+
 与此同时，在 $\mathbb{QP}^3 \cong \mathrm{SO}(3, \mathbb{Q})$ 的三维空间卦限上，沿[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)正卦限信息原子 $\mathcal{E}_{1/8}(+,+,+)$ 向外直行的射线 $[w : +x : +y : +z]$ 在抵达 $w = 0$ 对跖视界球面（[`cayley_antipodal_closure`](lean:D5/S3/Quantum/AURICOmega/OmegaCircleClosure.cayley_antipodal_closure)）时，因齐次反号同一律立刻粘贴至对跖反卦限入口，沿 $\pi_1(\mathbb{RP}^3) \cong \mathbb{Z}_2$ 的不可缩非平凡闭环（[`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section)、[`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)）触发自旋-$\frac{1}{2}$ 费米子的 **$360^\circ$ 换叶反号与 $720^\circ$ 双圈复原**：
 
 $$

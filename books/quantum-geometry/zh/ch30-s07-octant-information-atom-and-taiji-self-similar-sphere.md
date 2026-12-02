@@ -61,6 +61,8 @@ $$
 **三道正交记忆大圆切割（`1 → 1/2 → 1/4 → 1/8`）与三直角信息原胞生成实验卡（`three-cuts-to-one-eighth-octant`）。** 舞台中央悬浮带青色（$x = 0, y = 0$）与品红色（$z = 0$）切面环线的球体，随三道正交切分依次落下，球面份额从整球 `1` 经半球 `1/2`、月牙 `1/4` 收束至紫色三直角八分球极小圆弧原胞 $\mathcal{E}_{1/8}$，将射线 `(3, 4, 12)/13` 的八枚带号副本从品红色混叠簇逐级筛至唯一的青色正卦限代表点并投向墨色读数单纯形板（消除 `8 → 4 → 2 → 1` 符号混叠）；拨动底部导览栏与播放步进条可逐刀回放切割过程（蓝色 `LEAN ✓ · 无公理` 锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)，绿色 `LEAN ✓` 锚定 [`orthogonal_complement_projection_identities`](lean:D5/S3/Quantum/Algebra/OrthogonalProjectionComplement.orthogonal_complement_projection_identities)）。
 :::
 
+在同一平面上保留两条正交线的标签，还可以定量追问带误差的平方读数能恢复多准的方向。先横转、再投影回原平面，用两个已知的预转设置各测一对喉道保真度，就得到一个对所有实方向都有界的反演。[四个有标签喉道读数的方向误差](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md#ex-ch30-four-labelled-throat-readings)
+
 以三根正交纯虚基矢 $\mathbf{e}_1 = (0,1,0,0)$、$\mathbf{e}_2 = (0,0,1,0)$、$\mathbf{e}_3 = (0,0,0,1)$ 为顶点的三直角八分球原胞 $\mathcal{E}_{1/8}$，同时锁死三项无可替代的几何极值（`手工推导` / `NUM` + `LEAN ✓`）：
 
 1. **三射线巴格曼—格拉姆行列式的全局极值 `detGram3(e₁, e₂, e₃) ≡ 1`**：由阿达马（Hadamard）不等式与 [`detGram3_nonneg`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg)，任意非零三射线的归一化格拉姆行列式恒满足 $0 \le \operatorname{detGram3}(a, b, c) \le 1$（共大圆退化为 $0$，半步三元组 $(\mathbf{1}, p_{1/2}, q_{1/2})$ 取 $\frac{1}{4}$，见 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter)），唯独两两正交的 $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$ 抵达全局上确界 $\operatorname{detGram3}(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3) = \det \mathbf{I}_3 \equiv 1$，以零串扰承载三路完全独立的比较信息；
