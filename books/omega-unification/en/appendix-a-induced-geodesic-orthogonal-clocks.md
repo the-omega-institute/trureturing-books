@@ -72,6 +72,28 @@ $$
 
 The rest-to-rest threshold is $2\ell/C_*+C_*/A$, where $D_{2\ell}(C_*)=K$. The function $D_L$ is strictly increasing below its maximal feasible plateau speed, since its derivative is $(Cd'(C)-d(C))(L/C^2-1/A)$. Its value tends to zero as $C$ tends to zero. At the minimum feasible long-route time it equals the largest deficit for length $2\ell$, greater than $K$. If the long route must also stop at its join, its two lengths are both $\ell$. The minimal deficit as a function of time is strictly convex, with derivative $d(C)-Cd'(C)$ increasing in time. The optimal allocation is equal time in both legs. The sharp threshold in that case is $2(\ell/C_*+C_*/A)$ with $D_\ell(C_*)=K/2$.
 
+### Recovering the arc length and slew from the first-arrival clocks {#ou-native-slew-two-clock-inverse}
+
+`ARGUED` In the free-endpoint comparison above, record the earliest common matched first-arrival time $T$ and the supremum $G$ of the absolute proper-time difference over its entire history. With the speed cap $V$ fixed, the two readings determine the arc length $\ell$ and scalar slew bound $A$. Write $x=A\ell$, $s=\min(V,\sqrt{2x})$, $u=2\ell/T$, and $J(u)=ud(u)-I(u)$. At the threshold the long speed is uniquely constant by strict Jensen. Equality in the short one-crossing argument fixes its speed distribution to the waiting atom, the full ramp on $[0,s]$, and the cap plateau if present. A passage across the whole ramp exhausts its occupation time and saturates the Lipschitz bound. The descending orientation leaves a final stationary interval, so first arrival selects the rising orientation.
+
+The history difference increases until the short speed first reaches $u$ and decreases to zero afterward. Its exact maximum is $G=d(u)(T-\ell/s-s/(2A))+J(u)/A$. The measured ratio $R=G/T$ is a function of $x$ alone. When $s=\sqrt{2x}$, put $m=I(s)/s^2$. Then $u=2m/(1+m^2)$ and $R=d(u)(1-u/s)+uJ(u)/s^2$. The positive power series of $d(v)/v^2$ gives $I(s)/s^3\le I(1)=1-\pi/4<1/4$, so $u<s/2$. Also $m$ increases strictly, since $s d(s)>2I(s)$. The partial $s$ derivative of $R$ is $u[d(u)-2J(u)/s]/s^2>0$. Writing $r=u/s$, the partial $u$ derivative is at least $d'(u)(1-r)^2+J(u)/s^2>0$ by $d(u)\le ud'(u)$. Consequently $R$ strictly increases in the uncapped regime.
+
+With $s=V$, define $e=d(V)/V$ and $E=(V/2)d(V)-I(V)$. The threshold obeys $2d(u)/u=e-E/x$, and
+
+$$
+ R=d(u)(1-u/(2V))+\frac{uF(u)}{2x},\qquad F(u)=J(u)-(V/2)d(u).
+$$
+
+The bound $u\le 4e/(4+e^2)$ and the identity $V=2e/(1+e^2)$ give $u/V<4/5$. Using $d(u)\le ud'(u)/2$ and $2x\ge V^2$ gives $R_u\ge(2/5)d'(u)$. Indeed the coefficient lower bound is $1-3r/4+u(u-3V/4)/(2x)$ with $r=u/V$. For $r\le3/4$ it is at least $1-3r/2+r^2$ and for $r\ge3/4$ it is at least $1-3r/4$. The log slope $v d'(v)/d(v)$ is at most $8/3$ for $v\le u$. Thus $I(u)\ge3u d(u)/11$, yielding $F(u)\le(9/110)Vd(u)$. Since $d(u)/d(V)\le(u/V)^2$ and $E\ge Vd(V)/6$, this gives $F(u)<2E/5$. Differentiating the threshold equation now yields
+
+$$
+ \frac{dR}{dx}=\frac{u}{2x^2}\left[\frac{EuR_u}{ud'(u)-d(u)}-F(u)\right]>0.
+$$
+
+The two formulas agree at $x=V^2/2$. Inverting $R$ thus gives $x$ throughout the admissible image. Put $\kappa=k/\ell$ from the threshold formula and recover $\ell=2\kappa T/(4+\kappa^2)$ and $A=x/\ell$.
+
+For $x\downarrow0$, the substitutions $I(s)\sim s^3/6$ and $u\sim s/3$ give $T\sim3\sqrt{2\ell/A}$ and $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$. The product $TG\sim(40/27)\ell^2$ eliminates the unknown slew at leading order. If classical RH is assumed and the route is separately calibrated by $\ell=\arctan(1/(2\gamma))$ at a positive ordinate $\gamma$, then $TG\sim(10/27)\gamma^{-2}$. Along large heights with fixed positive $A$, the joint inverse amplifies additive time and history-gap errors by respective powers $\gamma^{3/2}$ and $\gamma^{5/2}$. This follows by differentiating the analytic expansions after extracting their leading powers, which give $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$ and $d\log\gamma/d\log\ell\to-1$.
+
 ### A rate-of-change cap at a fixed arrival time {#ou-induced-geodesic-symmetric-speed-band}
 
 The [two rational approximants](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rational-swapped-closure) in §H.2.3 can match proper time by varying speed over a common coordinate duration $T$. `ARGUED` In the same ultrastatic model, let $v_l$ be the long route's constant speed and $v_s$ be the short route's mean speed, with $0<v_s\le v_l<c$. Confine the latter to $[v_s-a,v_s+a]\subset(0,c)$ with $a>0$. Suppose the endpoints have free speeds and the short route's speed is $A$-Lipschitz in coordinate time, with $A>0$. Put $b=\min(a,AT/2)$ and $f(v)=\sqrt{1-v^2/c^2}$. The least average proper-time rate on the short route is
@@ -620,6 +642,20 @@ The exact integer replay checks the two-turn construction and the single-shell c
 python3 books/omega-unification/replay/prime-power-waist-turns.py
 ~~~
 
+## Reflection classes under the meridian ternary comparison {#ou-actual-body-meridian-heap-classes}
+
+`ARGUED` On a fixed regular meridian let $q(\theta)=e^{i\theta}$ and apply the Omega ternary comparison $[x,y,z]=xy^{-1}z$. Center the three angles at the waist, writing $u,v,w$, and assume $|u|+|v|+|w|<\pi/4$ so every compared output stays in the regular meridian. The output coordinate is $u-v+w$. A common reflection of all three inputs negates that output. Separate input reflection classes determine a unique output class precisely when at most one of $u,v,w$ is nonzero. Indeed requiring $(s_1u-s_2v+s_3w)^2$ to be constant over the eight sign patterns forces its three distinct pair-sign coefficients $-2uv,2uw,-2vw$ to vanish.
+
+The simultaneous-reflection-invariant squares and pair products do determine the output through
+$$
+(u-v+w)^2=u^2+v^2+w^2-2uv+2uw-2vw.
+$$
+A fixed finite spectral height space can recover the odd Hopf height products from disk measurements. For the angular products use $u=-\arcsin Z/2$ for height $Z$, and multiply the recovered $Z_iZ_j/4$ by the two even factors $\arcsin(Z_i)/Z_i$ and $\arcsin(Z_j)/Z_j$ with their limiting values at zero. On a compact regular band these factors are Lipschitz in the corresponding squared heights. Thus a linear kernel error gives a linear error in the squared ternary output, with square-root resolution for its absolute angle at the waist. [Meridian reflection and correlations](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
+For positive input magnitudes $a,b,c$, the four candidate output magnitudes are $a+b+c$, $|a+b-c|$, $|a-b+c|$ and $|-a+b+c|$. The latter three squared differences are $4a(b-c)$, $4b(a-c)$ and $4c(a-b)$. There are four distinct classes when the magnitudes are pairwise distinct, three when exactly two agree and two when all agree. The minimum squared separation also includes the gaps to the largest value, namely $4a(b+c)$, $4b(a+c)$ and $4c(a+b)$. An error below half the minimum gap preserves the nearest label. [Class count and separation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307074622)
+
+The common reflection formula used the one-meridian carrier. In the full-imaginary-spindle analogue, the ordinary rays $2+i$, $1+i$, $1+j$ give ternary output $3-i+3j-k$. Its reflection is proportional to $11-3i+9j-3k$. Reflecting the inputs first gives the output $3+i+3j+k$. The two output directions are distinct even in the reflection quotient, since actual reflection preserves the oriented imaginary direction. [Exact rational replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
 ## Exact rational waist corrections at the sharp geometric tolerance {#ou-rational-waist-sharp-equalization}
 
 `ARGUED` Take two rational vertex paths on the actual round waist with the same endpoints and equal angular length $S<\pi$. Each leg is acute and each interior join is right. Use the same rational short closing arc to register their signed based returns. Suppose the relative spin is $W=\cos\theta+u\sin\theta$, with $0\le\theta<\pi/2$ and positively registered scalar part. Then the exact smallest maximum principal rotation angle needed in two rational correcting returns that equalize the signed outputs is $\theta$. The correcting returns can have identical physical lengths and adjacent-overlap clocks. [Actual waist and its right turns](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
@@ -695,3 +731,45 @@ python3 books/omega-unification/replay/waist-modular-generator-sieve.py
 ~~~
 
 The prescribed finite tests may include the $2$-adic norms of both $t$ and $2t^2-t+1$. Include a deep $2$-adic logarithm subgroup when choosing $Q_0$, deep enough that $t(P_0+Z)/\log_2 Z\equiv1\bmod4$ and $v_2(t)>2$. After the odd-prime parity adjustments, multiply by an odd integer coprime to $\mathcal S$ with the residue modulo four that makes the odd unit of $\log_2 Q$ equal to $1$. The Chinese remainder theorem permits that choice. Take $K=4\prod_{p\in\mathcal S}p$ in the real progression. The odd unit of $t$ stays $1\bmod4$, and $2t^2-t+1\equiv1\bmod4$, so both are norms from $\mathbb Q_2(i)$. The $2$-adic norm criterion follows from the unit calculation above and the fact that every $1\bmod4$ unit is a sum of two $2$-adic squares. For a $1\bmod8$ unit take a square root, and for a $5\bmod8$ unit subtract $4$ first.
+
+## One and two right joins on the same actual boundary {#ou-body-two-right-joins}
+
+`ARGUED` For four successive unit normals $N_A,N_B,N_C,N_D$, let $a,b,c$ be their three consecutive acute overlaps. If the two local normal joins are right, then $N_A\cdot N_C=ab$ and $N_B\cdot N_D=bc$. Write $N_A=aN_B+\sqrt{1-a^2}P$ and $N_D=cN_C+\sqrt{1-c^2}Q$. The local equalities make $P,Q$ unit vectors orthogonal to the middle plane $\operatorname{span}\{N_B,N_C\}$. Hence
+$$
+N_A\cdot N_D=abc+\sqrt{(1-a^2)(1-c^2)}\,P\cdot Q.
+$$
+The logarithmic normal clock adds on the whole three-leg route precisely when $P\perp Q$. The middle plane has a two-dimensional orthogonal complement for the normal sphere of the three-dimensional boundary. A two-dimensional meridian–angular section has only one complementary dimension, so two local joins there cannot satisfy this whole-route equality at nonzero leg angles.
+
+Every triple $0<a,b,c<1$ with the full product law can be realized on the regular actual body. Choose the middle meridional normal arc from latitude $-\beta/2$ to $\beta/2$, where $\beta=\arccos b$, with fixed imaginary direction $i$. Take $P=j$ and $Q=k$. The other two legs are angular at $B,C$, so both actual joins are also orthogonal by the Gauss scales. Their first coordinates have magnitude at most $\sin(\beta/2)<1/\sqrt2$. All three legs and the acute shortcuts stay in the belt. The shortcuts that cross the waist have endpoint first coordinates of opposite signs, and the two sine interpolation coefficients on each acute arc belong to $[0,1]$. [Regular normal belt and actual right-join criterion](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
+
+Replace the first two legs by the inverse-Gauss shortcut from $A$ to $C$. The join at $C$ remains right for the actual metric because the final tangent is angular and the two normal tangents are perpendicular. Thus the two routes have the same actual endpoints, one or two right joins respectively, and common endpoint clock $\tau=-\log(abc)$. Their relative tangent fidelity loss is
+$$
+\delta_1=\frac{(1-a)(1-b)}{2(1+ab)}.
+$$
+Indeed they share the last transport from $C$ to $D$, leaving the first right triangle for the comparison. [Cosine products and ordered frames on round spinor routes](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+Compare the twice-folded route with the direct arc from $A$ to $D$. In the common tangent frame at $C$, its loop is a product of the two triangle loops $C\to A\to B\to C$ and $C\to D\to A\to C$. Their axes are the unit normals to the two triangle planes in the ambient four-space. The first axis is $\pm Q$. The second is perpendicular to $Q$, since its plane contains $Q$ through $N_D=cN_C+\sqrt{1-c^2}Q$. Thus the scalar part of the product of the two unit rotors is the product of their scalar parts. The Gram formula gives the corresponding fidelity
+$$
+1-\delta_3=\frac{(1+a)(1+b)(1+c)}{4(1+abc)}.
+$$
+
+At fixed clock, strict convexity of $x\mapsto\log(1+e^{-x})$ minimizes the numerator when $a=b=c=e^{-\tau/3}$. Thus the sharp loss is $1-\cosh^3(\tau/6)/\cosh(\tau/2)=\tau^2/12+O(\tau^4)$. For one join with product $w=abc$, minimizing the sum of the two overlaps gives the sharp loss $(1-\sqrt w)^2/[2(1+w)]=\tau^2/16+O(\tau^4)$. Under the Cayley calibration $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ their leading losses are $1/(768\gamma^4)$ and $1/(1024\gamma^4)$, respectively. Comparing the matched one- and two-join routes directly at the balanced three-leg split gives the loss $\delta_1=1/(2304\gamma^4)+O(\gamma^{-6})$.
+
+### Matching the actual lengths at one constant travel speed {#ou-body-equal-speed-one-two-joins}
+
+`ARGUED` There are also one- and two-join routes with the same actual arclength. Let $r_0=(\sqrt2-1)/2$ be the waist width. Use the three-leg construction above with normal leg angles $\epsilon/r_0,\sqrt2\epsilon/10,\epsilon/(10r_0)$. The actual lengths divided by $\epsilon$ tend to $1,1/10,1/10$. The inverse-Gauss metric near the waist is $d\lambda^2/2+r(\lambda)^2d\omega^2$, where $r(\lambda)=(\sqrt2\cos\lambda-1)/2$ and $d\omega^2$ is the metric of the angular unit sphere. This gives the three limits by evaluating the differential on meridional and angular normal tangents.
+
+For fixed endpoints $N_A,N_D$, construct a one-join route with angular final leg at its intermediate normal $N_K$. Let $w=N_A\cdot N_D$, let $M_D$ be the unit normal-sphere meridian toward increasing latitude at $N_D$, and put $f=\sqrt{1-N_{D,0}^2}$ and $\ell=N_{D,0}/f$. For a unit angular tangent $E$ at $N_D$, write $p=N_A\cdot E$ and $C_*=w-\ell N_A\cdot M_D$. In the small-angle regime $C_*>0$. For $p>0$ set
+$$
+z=\frac{p}{\sqrt{C_*^2+\ell^2p^2}},\qquad
+\theta=\arctan z,\qquad
+V=\ell zM_D+\sqrt{1-\ell^2z^2}\,E,\qquad
+N_K=\cos\theta\,N_D+\sin\theta\,V.
+$$
+Then $N_{K,0}\cos\theta=N_{D,0}$ and $N_A\cdot V=w\tan\theta$. The first identity makes the tangent toward $D$ angular at $K$. The second gives $(N_A\cdot N_K)(N_K\cdot N_D)=w$. Hence the normal join and the actual join are both right, and the endpoint clock is the same as on the three-leg route.
+
+Write $M=1/10$ for the first-order actual meridional displacement divided by $\epsilon$, and $U=\sqrt{101}/10$ for its angular counterpart. In the angular plane at $N_D$ choose the direction $E$ continuously so its projection onto the angular part of $N_A$ is $x/U$ of the maximum, with $1/10\le x\le1/2$. Then the right route has limiting actual lengths, divided by $\epsilon$, of $x$ and $\sqrt{M^2+U^2-x^2}$. Indeed $\theta=p+O(\epsilon^2)$, and the differential of inverse Gauss at the waist sends its angular displacement to actual length $x\epsilon+O(\epsilon^2)$. The other leg has the remaining orthogonal angular component and the meridional component. The expansions are uniform across this closed interval of $x$. The limiting two-leg sum at $x=1/10$ is $(1+\sqrt{101})/10<6/5$, and at $x=1/2$ is $(5+\sqrt{77})/10>6/5$. For sufficiently small $\epsilon>0$ the exact lengths retain these strict inequalities. Continuity in $x$ gives a one-join route with exactly the three-leg arclength.
+
+In the static product spacetime with light speed one, traverse both routes at the same constant arclength speed $0<v_0<1$. Their coordinate and proper durations agree since their actual lengths agree. Their normal endpoint clocks agree as well. The antisymmetric transverse analyzer from the round normal sphere can be used in their common ambient tangent frame. It vanishes on the one-join route, while its magnitude on the three-leg route is $|\det(N_A,N_B,N_C,N_D)|/(2\sin d)>0$, where $d=\arccos w$. The three residual normal directions give a nonzero determinant. The clock and duration equalities therefore leave a measurable difference of actual transport. [Transverse triangle and three-leg analyzer](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+If the positive classical RH zero has ordinate $\gamma$, the Cayley overlap $w_\gamma$ can be imposed exactly for all sufficiently large $\gamma$. The product of the three leg cosines decreases continuously from one on a small positive interval. Choosing the unique $\epsilon$ at $w=w_\gamma$ gives the scale of order $\gamma^{-1}$ and the transverse analyzer of order $\gamma^{-2}$. This uses the zero ordinate as the input to the specified calibration. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)

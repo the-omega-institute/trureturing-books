@@ -236,6 +236,69 @@ The ternary transport and rational fidelity kernel in *Omega Math* §1.3 have th
 Can both localization windows and the counting window have half-bandwidth strictly below $\log13$ while certifying the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$? In that bandwidth the prime sum can use at most $2,3,4,5,7,8,9,11$.
 :::
 
+::: {.example #ex-ou-two-zero-window-prime-certificate title="Distinguishing a double zero from two simple zeros with prime powers"}
+The preceding example uses windows of compact Fourier support to locate two zeros separately. A count of two in a single window can come from two simple zeros or one double zero. At the centroid, a double zero puts both contributions at the peak of the Poisson kernel. A split pair lowers both contributions.
+
+`ARGUED` Let $W=[a,b]$ and suppose the positively oriented rectangle $R=[1/4,3/4]\times iW$ has no zeros on its boundary. Take $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$, set $z=(s-1/2)/i$, and define
+
+$$
+P_j=\frac{1}{2\pi i}\oint_{\partial R}z^j\frac{\xi'(s)}{\xi(s)}\,ds .
+$$
+
+The analytic extension of $\xi/\zeta$ is holomorphic and nonvanishing on the rectangle, so the integral can use $\zeta'/\zeta$. The frozen classical RH places the nontrivial zeros on the critical line [@thm-ou-ch03-imported-rh]. Each residue counts analytic multiplicity. If $P_0=2$, list the ordinates as $\gamma_1\le\gamma_2$ with repetitions, so that $P_j=\gamma_1^j+\gamma_2^j$. Write $m=P_1/2$ for the centroid and obtain the centered moment $M_2(c)$ by replacing $z^2$ with $(z-c)^2$. The two-by-two moment determinant is the squared gap.
+
+$$
+\begin{aligned}
+D&=2P_2-P_1^2=(\gamma_2-\gamma_1)^2,\\
+D&=2M_2(c)-4(m-c)^2 .
+\end{aligned}
+$$
+
+For $h>1/2$, set $s=1/2+h+ic$ and $K_h(x)=h/(h^2+x^2)$. The points $s$ and $1-\bar s$ are both zero-free for $\xi$. Subtract their normalized logarithmic derivatives to cancel the constant. The functional equation and conjugation make the left side $2\operatorname{Re}(\xi'/\xi)(s)$, and each critical-line zero contributes $2K_h(c-\gamma)$ per copy. Put $Q(c)=\operatorname{Re}(\xi'/\xi)(s)$ and let $B(c)$ be the sum of the kernels at zeros outside the window. Then $U(c)=Q(c)-B(c)$ consists of the two in-window terms. [Frozen normalized resolvent with its nonvanishing hypothesis](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+At the centroid, $U(m)=2h/(h^2+D/4)$. Write $E_h(c)=2/h-U(c)$ for the deficit. Then $D=4h^2E_h(m)/U(m)\ge 2h^3E_h(m)$. The offsets are symmetric at the centroid, so $U'(m)=0$, and $|K_h''|\le 2/h^3$. Moving the probe to $c$ costs at most $2|c-m|^2/h^3$ in the lower bound for the deficit. The count, a centroid bracket, an upper bound on the total reading, and a lower bound on the exterior contribution thus suffice to test for a positive gap.
+
+A second reading uses the stationary point $t_*$ between the zeros. The function $f(t)=\xi(1/2+it)$ is real on the real axis. The same resolvent gives $(\log|f|)''=-\sum_\gamma m_\gamma/(t-\gamma)^2<0$ between zeros, where $m_\gamma$ is analytic multiplicity. Between the two distinct zeros the derivative of $\log|f|$ falls from positive infinity to negative infinity, so $f'$ vanishes exactly once there. For a double zero take $t_*$ to be that zero, which also satisfies $f'(t_*)=0$. The deficit $E_h(t_*)$ is the sum of the two terms $|\gamma_j-t_*|^2/[h(h^2+|\gamma_j-t_*|^2)]$, positive for a split pair and zero for a double zero. The bracket for $t_*$ costs at most $2\sup|K_h'|$ times its radius.
+
+`CERT` Take $W=[111.02,111.88]$. Along the bottom, right, top and left edges, the net signed crossings of the positive real ray by $\zeta$ are $(0,1,0,1)$. Each of the open subwindows $(111.029,111.030)$ and $(111.874,111.875)$ has count one, so both zeros are simple and
+
+$$
+\frac{44521}{62500}<D<\frac{178929}{250000},
+\qquad |m-111.45|<\frac{1}{400}.
+$$
+
+The exterior window $[114,115]$ has count one. To bracket $t_*$, evaluate $(\log|f|)'$ at $111.372723$ and $111.372724$, where it is positive and negative respectively. Both test points lie between the two subwindows. Substituting the brackets for the roots and the stationary point directly gives $0.642<E_{3/4}(t_*)<0.645$. The same contour method gives count two in the comparison window $[14,22]$, with one zero each in $(14.134,14.135)$ and $(21.022,21.023)$.
+
+At $h=3/4$ one has $\operatorname{Re}(s)=5/4$, where the logarithmic derivative of the Euler product converges absolutely. With $\psi=\Gamma'/\Gamma$, the prime-power calculation is
+
+$$
+\begin{aligned}
+Q(c)&=A(c)-\sum_{p^k\ge 2}(\log p)\,p^{-5k/4}\cos(ck\log p),\\
+A(c)&=\operatorname{Re}\left(\frac1s+\frac1{s-1}
+                 -\frac{\log\pi}{2}+\frac{\psi(s/2)}2\right).
+\end{aligned}
+$$
+
+A sieve gives $23150$ genuine prime powers through $X=2^{18}$. At $c=111.45,111.375$, the partial sums lie in $(-0.867193,-0.867192)$ and $(-0.863730,-0.863729)$ respectively, and $A(c)<1.438$ at both centers. Use $\sum_{n<j\le 2n}\Lambda(j)\le\log\binom{2n}{n}\le2n\log 2$ on successive dyadic intervals to bound the absolute tail by $2(\log 2)X^{-1/4}/(1-2^{-1/4})<0.385071$.
+
+- **Centroid reading.** At $c=111.45$ we get $Q(c)<2691/1000$. The exterior zero gives $B(c)\ge K_h(115-c)=150/2633$, with every other exterior term nonnegative. Subtracting $1/33750$ for the centroid offset gives $D>11590063/421280000$. This step uses the in-window count, the centroid bracket and one exterior zero as spectral inputs.
+- **Stationary-point reading.** At $c=111.375$ we get $Q(c)<336/125$ and $B(c)\ge48/877$, with $|c-t_*|<1/200$. Since $2\sup|K_{3/4}'|=4/\sqrt3<7/3$, we obtain $E_{3/4}(t_*)>8/3-336/125+48/877-7/600=19059/877000>1/50$.
+
+The replay uses $38$-digit interval arithmetic. The contours use Euler–Maclaurin with $N=128$ and $16$ correction terms, with periodic Bernoulli remainder less than $10^{-19}$. Cauchy's estimate on disks of radius $1/8$ bounds the derivative remainder at the stationary-point probes. Bisect each edge until the image of each segment under $\zeta$ lies in an open half-plane excluding zero. Check the endpoint imaginary signs on segments that may cross the positive real ray. Compute $\psi$ from the differentiated Stirling expansion with its periodic Bernoulli remainder after shifting right by $32$, then use the recurrence to shift back. [Replay program](../assets/two-zero-window-certificate.py) · [mpmath 1.3.0](https://pypi.org/project/mpmath/1.3.0/)
+
+`ARGUED` For any rational window whose boundary is already known to be zero-free, a finite Dirichlet sum plus the pole term gives refinable enclosures for $\zeta$ and $\zeta'$ in $\operatorname{Re}(s)>0$. Comparing term by term with $\int_N^\infty x^{-s}dx$ bounds the remainder for $\zeta$ by $|s|N^{-\sigma}/\sigma$, where $\sigma=\operatorname{Re}(s)$. Differentiation uses $x^{-\sigma-1}(1+|s|\log x)$ in the remainder integral. Subdivision on the compact contour bounds the denominator away from zero and allows the moment integrals to be refined. Whenever $D>0$, the enclosures eventually give a positive rational lower bound.
+
+Finite-tolerance local readings have a quantitative limitation. The even quartics $((t-2)^2-r^2)((t+2)^2-r^2)$ have count two in $W_0=[7/4,9/4]$, a zero-free boundary and centroid $2$ for all $0\le r\le1/8$, with $D=4r^2$. The centered second difference bounds the change in the two-term Poisson sum from $r=0$ by $2r^2/h^3$, uniformly in $c$. For $h=3/4$ and $r=1/128$, this gives $D=1/4096$ and a reading difference of at most $1/3456$. Smaller positive $r$ allow a split pair and a double zero to agree within any fixed positive tolerance in this model. The actual $\zeta$ spectrum must also satisfy its full prime-power identity.
+
+On the real projective line, $\operatorname{spread}([h:\sqrt D/2],[1:0])=hE_h(m)/2$. The exact separation of AXIOM-Ω Law II applies on a carrier equipped with the specified symmetric rational fidelity. If $\sqrt D/(2h)$ could be certified to be rational with reduced denominator at most $H$, every nonzero gap would satisfy $D\ge4h^2/H^2$. [OMEGA MATH on Law II and rational fidelity](https://github.com/the-omega-institute/trureturing-books/blob/f01ebf6407a2948f4020e2b08c726403648d2dc1/books/omega-math/en/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega)
+
+`MODEL` Use the preceding example's Cayley angle, fixed orthogonal axes and directed unit projection. Replacing the ordinates by the subwindow midpoints changes the projection by less than $8.1\times10^{-8}$. For each angle divide the half-width $0.0005$ by the square of the lower endpoint plus $1/4$, then replace the rotation factors one at a time. This bound covers ordinate substitution. Shared and independent draws require specified probabilities and joint preparations. The S-arc clock, Hopf projection and bilateral gates each use their own transport and calibration conditions. The directed distinction in the half-turn example concerns its specified readout.
+:::
+
+::: {.problem #prob-ou-two-zero-window-gap-promise title="A positive gap promise for actual two-count windows"}
+Given any rational window $W$ certified to have a zero-free boundary and count two with multiplicity, can the arithmetic of the actual $\zeta$ function certify a rational $\eta(W)>0$ in finite time with $D=0$ or $D\ge\eta(W)$, including when $D=0$? A verifiable rational denominator bound for the normalized half-gap of the actual ordinates remains open.
+:::
+
 A linear transport equation can retain information that a sum of tangent increments loses. On each accepted ordinate of the label-erased gate, set $\theta=\omega\gamma/2$. Take two unit quaternions $U=\cos\theta+\mathbf n\sin\theta$ and $V=\cos\theta+\mathbf k\sin\theta$ with fixed unit imaginary axes. Their separate traces in the defining complex representation depend only on $\theta$. Their ordered product $K=UVU^{-1}V^{-1}$ also probes $c=\mathbf n\cdot\mathbf k$. Quaternion multiplication gives $1-\operatorname{Re}K=2(1-c^2)\sin^4\theta$. Treating the four tangent increments as an ordinary sum gives zero for every choice of axes. Multiplication on the left by a fixed quaternion, however, is a linear map on four real coordinates, and ordered composition reproduces the exact result.
 
 Writing $m_j=\mathbb E[e^{ij\omega\gamma}\mid\mathrm{accepted}]$, the mean loop deficit is $(1-c^2)(3-4\operatorname{Re}m_1+\operatorname{Re}m_2)/4$. Parallel axes give zero. For orthogonal axes the mean lies between $0.74799$ and $0.74801$. The prime $2$ contributes between $-0.00201$ and $-0.00199$ to that mean through the second harmonic. This `CERT` bound uses the full zero spectrum filtered by the four-factor gate. The two transport axes and the loop observable are additional `MODEL` choices. The separate clock spectra leave their relative orientation undetermined.
@@ -903,82 +966,10 @@ The gap between the model means has order $t^4$. For the empirical mean of $Y$ t
 
 To reproduce the bounds, normalize the positive pair weights proportional to $(1/4+\gamma^2)^{-1}$ and enclose each listed ordinate within $3\cdot10^{-9}$. Average over $2048$ midpoint panels in the angular time of one leg and multiply by $T/W$, since reversing the second leg preserves its delay profile. For $u_\gamma=1-\cos(\gamma h(v))$ use $|u_\gamma|\le2$, $|u_\gamma'|\le\gamma|h'|$ and $|u_\gamma''|\le\gamma^2|h'|^2+\gamma|h''|$. With the two interpolation derivative bounds in the preceding finite example, the product rule and the midpoint error bound $\sup|f''|/(24\cdot2048^2)$ enclose all four integrals. [Odlyzko's ordinate intervals](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-<a id="filter-fresnel-prime-tag"></a>
+<a id="filter-fresnel-prime-tag"></a> A prime-power phase changes the aperture intensity when the two draws keep the same zero. [Phase signal](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-prime-tag)
 
-**Can a prime-power phase reveal whether the midpoint cut keeps the same zero?** `MODEL` Use the native right corner with a randomized sign for the phase gradient and the matched aperture width $\sigma^2=a$. In the preceding calibration choose units and settings $M=L=\hbar=K=g=1$, giving $a=\operatorname{artanh}(t^2)$ and $d=\sqrt2\,t/(1+t^2)$. At a given positive ordinate $\gamma$, divide the intensities at the two aperture centers $d,0$ by their respective mask-off intensities, then take the difference. This gives
-$$
- W_t(\gamma)=e^{-a\gamma^2/2}\bigl(\cosh(d\gamma)-1\bigr).
-$$
-Draw an ordinate from the centered Poisson law of width one. After pairing signs, the weight at positive $\gamma$ is proportional to $2m_\gamma/(1+\gamma^2)$ with multiplicity $m_\gamma$. For an integer $x>1$ also record $\cos(\Gamma'\log x)$ and weight this reading by the aperture contrast, giving $Q_x=\mathbb E[W_t(\Gamma)\cos(\Gamma'\log x)]/\mathbb E W_t(\Gamma)$. Both factors are even, so sharing the absolute ordinate suffices. This statistic is a ratio of population means. An independent redraw gives exactly $\mathbb E\cos(\Gamma'\log x)$ for every arc parameter. [Phase readings at matched aperture width](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-paired-phase-cut)
+<a id="filter-fresnel-finite-mark-couplings"></a> The available marks determine which joint sampling laws can be distinguished. [Finite marks](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
 
-`ARGUED` With a common draw from the full spectrum,
-$$
- \lim_{t\downarrow0}\log(1/t)\,Q_x=-\frac{\Lambda(x)}{\sqrt x}.
-$$
-Write both numerator and denominator as unnormalized sums over positive heights. Replacing $(1+\gamma^2)^{-1}$ by $\gamma^{-2}$ changes each sum by $O(t^2)$ since $W_t(\gamma)\le C t^2\gamma^2$ and $\sum_\gamma(1+\gamma^2)^{-1}<\infty$. Put $u=t\gamma$ and $f_t(u)=e^{-a u^2/(2t^2)}(\cosh(du/t)-1)/u^2$, extending continuously at zero. Both $f_t$ and $f_t'$ are uniformly bounded on $[0,1]$ and have a common Gaussian bound at infinity. Write $I=\int_0^\infty e^{-u^2/2}(\cosh(\sqrt2 u)-1)u^{-2}\,du>0$. Since $a/t^2=1+O(t^4)$ and $d/t=\sqrt2+O(t^2)$, $\int f_t=I+O(t^2)$. Partial summation of $2t^2 f_t(t\gamma)$ against the Riemann–von Mangoldt count gives denominator $(t/\pi)[I\log(1/t)+O(1)]$. The corresponding Landau cosine count has main term $-H\Lambda(x)/(2\pi\sqrt x)$. Partial summation of its $O_x(\log(2+H))$ remainder costs $O_x(t^2\log(2/t))$, giving numerator $-tI\Lambda(x)/(\pi\sqrt x)+O_x(t^2\log(2/t))$. In particular $Q_x=O_x(t)$ at integers other than prime powers. For a fixed finite catalogue, $W_t(\gamma)/t^2\to\gamma^2$, so the common reading tends to the finite cosine mean with weights $m_\gamma\gamma^2/(1+\gamma^2)$. [Frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) · [Landau's fixed-frequency formula, equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+<a id="filter-fresnel-nine-readout-errors"></a> Nine readings allow the finite-catalogue coupling to be reconstructed. [Reconstruction error](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
 
-`CERT` At $t=1/64$ the following intervals enclose the full-spectrum population readings.
-
-| $x$ | Common absolute ordinate | Independent redraw |
-|---|---:|---:|
-| $2$ | $(-0.234440,-0.234439)$ | $(-0.3825,-0.3686)$ |
-| $6$ | $(0.040865,0.040866)$ | $(0.2843,0.2977)$ |
-
-Use the $668$ positive ordinates below $H=1024$ for the common draw and the $10142$ below $H=10000$ for the redraw. Enclose each tabulated height within $3\cdot10^{-9}$. By the bound $\sum_{\gamma>H}\gamma^{-2}\le L_H$ above, the unnormalized denominator tail for the redraw lies in $[0,2L_H]$ and the signed numerator tail has magnitude at most $2L_H$. For the common draw multiply both bounds by $e^{-aH^2/2+dH}$ since this envelope decreases beyond $H>d/a$. The tail bounds apply to unnormalized sums. A mean conditional on catalogue retention must first be multiplied by its retained weight. Interval division with the enlarged positive denominator and signed numerator includes all omitted zeros in the table. [Odlyzko's zero tables and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Tail bound for positive ordinates](https://doi.org/10.1090/mcom/3652)
-
-<a id="filter-fresnel-finite-mark-couplings"></a>
-
-**If two clocks always give the readings predicted by independent sampling, must the two sampled heights be independent?** `MODEL` Restrict the [cut experiment](#filter-fresnel-prime-tag) to $n$ distinct positive ordinates $\gamma_j$, with the same known strictly positive marginal $p$ on both sides. Let $P_{ij}$ be the probability that the cut uses $\gamma_i$ and the clock uses $\gamma_j$. Write $w(t)_i=W_t(\gamma_i)$ and $c_x(j)=\cos(\gamma_j\log x)$. The reading is $w(t)^TPc_x/(w(t)^Tp)$. Form $A$ from the constant row $\mathbf1^T$ and the clock rows $c_x^T$, and let $r$ be its rank.
-
-`ARGUED` Put $E=P-pp^T$. On any nonempty open interval of arc parameters, all the marks give their independent readings precisely when $EA^T=0$, subject also to the marginal constraint $\mathbf1^TE=0$. For necessity, each $W_t(\gamma_j)$ is real analytic on $0<t<1$. A linear combination vanishing on an open interval vanishes throughout. As $t\uparrow1$, $a=\operatorname{artanh}(t^2)\to\infty$ and $d\to1/\sqrt2$. Divide by $e^{-a\gamma_j^2/2}$ for the smallest height. Only its coefficient survives, multiplied by the positive factor $\cosh(\gamma_j/\sqrt2)-1$. Eliminating heights in order proves linear independence. Each row of the perturbation must therefore lie in $\ker A$. Its first $n-1$ rows can be chosen freely there, and the column sums determine the final row. Strict positivity of the product law gives local dimension $(n-1)(n-r)$ for perturbations with identical readings. For any $m$ prescribed marks, $m+2$ distinct positive heights suffice to obtain different joint laws with the same readings.
-
-`CERT` Take the first four actual positive ordinates with $p_j$ proportional to $(1+\gamma_j^2)^{-1}$, and let the rows of $A$ be $\mathbf1^T,c_2^T,c_6^T$ in that order. Delete column $j$ to obtain $A_{-j}$ and set $b_j=(-1)^{j-1}\det A_{-j}$, $v=b/\|b\|_\infty$. Enclosing $14.134725142,21.022039639,25.010857580,30.424876126$ within $3\cdot10^{-9}$ each puts the signed minors in $(-0.757,-0.756)$, $(1.316,1.317)$, $(-0.736,-0.735)$ and $(0.174,0.175)$ respectively. With $\epsilon=p_4^2/2$ the matrix
-$$
- P=pp^T+\epsilon(e_1-e_4)v^T
-$$
-is strictly positive, and $Av=0$ preserves the marginals and every reading of the two marks. Any three columns in this catalogue are independent. An example supported on a subset of these four heights therefore requires all four. Every nonzero perturbation row changes four cells, and the zero column sums require at least two rows. The displayed perturbation changes exactly eight cells. These counts refer to absolute ordinates. [Odlyzko's zero tables and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
-
-Adding delay $\log11$ gives $1.87664<v^Tc_{11}<1.87665$. At $t=1/64$ alone the difference from the independent reading is $\epsilon(w_1-w_4)v^Tc_{11}/(w^Tp)\in(-0.019114,-0.019113)$. To recover any joint law with the prescribed marginals on these four heights, take the nine combinations of $t=1/10,1/16,1/32$ and $x=2,6,11$. Form $B$ from the row $\mathbf1^T$ followed by the three rows $w(t)^T$, and append $c_{11}^T$ to $A$ to form $C$. Interval substitution gives $0.0062072<\det B<0.0062073$, and $v^Tc_{11}\ne0$ makes $C$ invertible. Multiplying each of the nine readings by its known denominator $w(t)^Tp$ and supplying the known marginals gives all entries of $BPC^T$. Inverting on both sides recovers $P$. Positive four-height joint laws with fixed marginals have nine degrees of freedom, so nine fixed scalar linear readings are also necessary to identify all of them.
-
-<a id="filter-fresnel-nine-readout-errors"></a>
-
-**How accurately can nine intensity ratios determine a single joint probability?** `MODEL` Use the [nine readings on the first four positive zeros](#filter-fresnel-finite-mark-couplings) with the probe matrices and both marginals $p$ calibrated. The tabulated ordinate intervals enclose the amplification for each admissible exact calibration. Keep the clocks $\log2,\log6,\log11$ and take arc parameters $h/10,h/16,h/32$ in that order. Divide each probe row of the preceding matrix $B$ by $w(t)^Tp$ to form $\widetilde B_h$. Delete the first column of each of $\widetilde B_h^{-1},C^{-1}$ to obtain $L_h,R$, respectively. Write $\|A\|_\infty=\max_i\sum_j|A_{ij}|$ and $\|A\|_{\max}=\max_{ij}|A_{ij}|$.
-
-`ARGUED` Let $E$ be the error matrix in the nine normalized readings, with $|E_{rs}|\le\delta$. With the marginals fixed, the error in the recovered probability matrix is $L_hER^T$. Its exact worst-case amplification is
-$$
- K(h)=\sup_{\|E\|_{\max}\le1}\|L_hER^T\|_{\max}
-     =\|L_h\|_\infty\|R\|_\infty .
-$$
-Taking absolute values term by term gives the upper bound. For equality, choose the maximum absolute row sum in each factor and use the outer product of those two rows' sign vectors for $E$.
-
-`CERT` At the original scale $h=1$, interval inversion with the preceding ordinate enclosures yields $61.7748<K(1)<61.7751$. The maximizing rows are row three of $L_1$ and row one of $R$. Both have sign vector $s=(-1,1,-1)^T$. For $\delta=10^{-4}$ take the two tables
-$$
- P_\pm=pp^T\pm\delta(L_1s)(Rs)^T .
-$$
-Every entry in both tables exceeds $0.011$, both have marginals $p$, and each of the nine readings differs from its product-law reading by exactly $\delta$ in magnitude. For the third cut height and first clock height, $P_{31}$ differs between the two tables by $2\delta K(1)\in(0.0123549,0.0123551)$. If the observed readings equal those of the product law, either table meets the error budget. Every estimator then incurs error at least $\delta K(1)$ in that cell for one of them. Here $\delta$ bounds errors in the final normalized ratios.
-
-`ARGUED` As $h\downarrow0$, $K(h)=h^{-4}(\kappa+O(h^2))$. Set $\xi_j=\gamma_j^2$, $\mu=p^T\xi$, with powers of vectors taken componentwise. In the normalized row $w(t)^T/(p^Tw(t))$ the coefficients of $1,t^2,t^4$ are polynomials in $\xi$ of degrees one, two and three, with leading coefficients $1/\mu,-1/(3\mu),19/(360\mu)$. Let $J$ have rows $\mathbf1^T,\xi^T/\mu,-(\xi^2)^T/(3\mu),19(\xi^3)^T/(360\mu)$. Replacing these leading monomials by the full coefficient polynomials left-multiplies $J$ by a unit lower triangular matrix. Let $V$ have first row $(1,0,0,0)$ and remaining rows $(0,1,b,b^2)$ for $b=10^{-2},16^{-2},32^{-2}$. Multiplying $\widetilde B_h$ by $V^{-1}$ on the left and dividing the third and fourth rows by $h^2,h^4$ gives the coefficient matrix up to $O(h^2)$. The distinct nodes give invertibility of both $V$ and $J$. The unit lower triangular transformation fixes the last basis vector $e_4$. Delete the first column of $J^{-1}e_4e_4^TV^{-1}$ to obtain $D$. Then $\kappa=\|D\|_\infty\|R\|_\infty$, and the same ordinate intervals give $68.0548<\kappa<68.0551$. Maintaining a fixed bound on the cellwise inversion error thus requires a normalized reading-error budget of order $h^4$ at these shrinking arc parameters. [Zero table and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
-
-<a id="filter-fresnel-gain-budget"></a>
-
-**How much resolution can aperture width or phase gain recover on a shrinking arc?** `MODEL` Use the [same nine normalized intensity ratios](#filter-fresnel-nine-readout-errors) at $t=h/m$ for $m=10,16,32$, adjusting the physical settings at the cut. In the preceding units $a=\operatorname{artanh}(t^2)$ and $d=\sqrt2\,t/(1+t^2)$. Put $v=\sigma^2/a>0$, $b=v/(1+v^2)\le1/2$ and apply the phase gradient $\pm g\gamma$ with equal probabilities. Dividing the intensities at the two aperture centers by their respective mask-off intensities, the Gaussian formula gives the difference
-$$
- W(\gamma)=e^{-A\gamma^2}(\cosh(D\gamma)-1),\qquad
- A=bag^2,\quad D=2bdg .
-$$
-Each clock records $w^TPc_x/(w^Tp)$ with $w_j=W(\gamma_j)$ and the preceding finite catalogue, marginals and clock calibration.
-
-`ARGUED` Allow any positive width and nonzero gain at each of the three settings. Set $r=h\max_m|g_m|$. As $r\to0$, put $\xi_j=\gamma_j^2$ and expand $W/(D^2/2)$ to obtain the vector $\xi+(D^2/12-A)\xi^2+O(r^4)$. Here $A=O(r^2)$, $D=O(r)$, the remainder is uniform over the four heights and all widths, and the $p$-mean tends to $p^T\xi>0$. Let $u_j$ be proportional to $\prod_{\ell\ne j}(\xi_j-\xi_\ell)^{-1}$ with $\max|u_j|=1$. Lagrange interpolation gives $u^T\mathbf1=u^T\xi=u^T\xi^2=0$. The two tables
-$$
- P_\pm=pp^T\pm0.005\,u(e_1-e_4)^T
-$$
-have the same marginals and are strictly positive since $\min p_j>0.108$. Their largest cell difference is $0.01$, yet each of the nine normalized readings differs by only $O(r^4)$. With a fixed gain these candidates persist under any choice of the three aperture widths. Uniformly bounded inverse amplification down to arbitrarily small arcs therefore requires a maximum phase gain of at least order $1/h$.
-
-`CERT` A common physical gain $g=1/h$ across the three settings with matched apertures $\sigma^2=a$ attains that order. Throughout $0<h\le0.1$ each mean contrast $w^Tp$ exceeds $0.3295$, and the nine-reading error amplification defined above is below $68$. To reproduce the uniform bounds put $z=h^2/m^2$ and enclose the whole interval with $1\le\operatorname{artanh}(z)/z\le1+z^2/[3(1-z^2)]$. Use
-$$
- A=\frac{\operatorname{artanh}(z)/z}{2m^2},\qquad
- D=\frac{\sqrt2}{m(1+z)} .
-$$
-Interval evaluation on the four ordinates gives $w^Tp$ and the normalized rows, followed by the inverse row sums. Suppose the marked and unmarked mean intensities at each aperture center have absolute error at most $\epsilon$ in units of its calibrated mask-off intensity. Both the numerator and denominator differences then have error at most $2\epsilon$. Since $|Q_x|\le1$, the cellwise probability error is at most $68\cdot4\epsilon/(0.3295-2\epsilon)$ for $2\epsilon<0.3295$. Both mask-off intensities are at least $1/(e\sqrt2)$ times the open-cut endpoint intensity. At matched width their respective fractions are $1/\sqrt2$ and $e^{-d^2/(2a)}/\sqrt2$, with $d^2\le2a$.
-
-Restoring the length scale $L$, the largest required phase gradient on the catalogue is $\gamma_4/(Lh)$. For a free probe with finite kinetic energy entering the phase element independently of the gradient sign, multiplication by $e^{\pm i\gamma Y/(Lh)}$ shifts transverse momentum by $\pm\hbar\gamma/(Lh)$. Averaging over the two signs increases kinetic energy by $\hbar^2\gamma^2/(2ML^2h^2)$. These are the phase-gradient and probe-energy scales for this resolution.
+<a id="filter-fresnel-gain-budget"></a> For shrinking arcs the resolution also depends on aperture width and phase gain. [Width and gain](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-gain-budget)
