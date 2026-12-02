@@ -948,6 +948,8 @@ $$
 
 交换地址的两拍输出为交换子 $RLR^{-1}L^{-1}$。三个陪集组成交换群 $A_4/H$，故陪集必返回。精确旋子等于 $+1$ 需要两个三爻旋子可交换，即其虚部向量平行。对每个 $L$，八种 $R$ 中恰有两种满足这一条件。要得到 $-1$ 则须反交换；两旋子的实部均为 $1/2$，反交换会要求两个虚部互为相反数，这时乘积恰为 $1$。所以在交换地址协议中，射影恒等与带符号恒等同时发生。粗测陪集时每次都闭合，精测旋子时等权地址中只有四分之一闭合。
 
+在书库根目录运行 `python3 books/omega-unification/replay/trigram-prime-clock-returns.py`，即可用整数重算四种两拍地址的三列返回计数、共轭端点的全部差向量，以及最优单轴探针的最小间距。安装 `python-flint==0.8.*` 后，在同一命令末尾加上 `--zeros`，即可用 128 位区间运算逐行重算前 128 个正零点的返回计数，并给出两种平滑抽样方案的平均返回概率区间。[复算源码](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/trigram-prime-clock-returns.py)
+
 <a id="mirror-arc-swapped-gates-dark-port"></a>
 
 **每条路径都走两拍时，64 种门地址能在同一个探测端口完全相消吗？** `MODEL` 取[交换两拍地址](#mirror-arc-prime-clocks-reused-trigram-returns)得到的旋子 $C(L,R)=RLR^{-1}L^{-1}$。给每一行独立的正交地址标签 $|j\rangle$；给七种实际末态 $1,\pm i,\pm j,\pm k$ 配置正交的计算寄存器标签 $|C_j\rangle$。从 $N$ 行等幅叠加出发，规定路径相位 $w_j=\pm1$，末态为 $N^{-1/2}\sum_j w_j|j\rangle|C_j\rangle$。现在对地址寄存器投影到等幅态 $N^{-1/2}\sum_j|j\rangle$，将投影成功记作一次探测。64 个等权地址取 $N=64$；用零点驱动时，每个正纵标保留自己的行号，包括地址相同的行。
