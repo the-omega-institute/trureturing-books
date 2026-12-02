@@ -412,7 +412,7 @@ For rotations through $\theta,\phi$ on two orthogonal coordinate planes, put $x=
 $$
 \gamma_W^2=\min\{2x^2,\,2y^2,\,(x^2+y^2)/2\}.
 $$
-For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The frozen classical RH supplies six-prime address coverage, and the quaternion calibration determines the gap order and coefficient.
+For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the zeros used in sampling. The depth-one frequency estimate gives six-prime address coverage, and the quaternion calibration determines the gap order and leading coefficient.
 
 ### Transporting probes and reinstalling the native register {#ou-native-square-table-frame-covariance}
 
@@ -424,7 +424,7 @@ A rational example shows how reinstalling the probes changes the observation at 
 $$
 C_r(i)=(-15i+16j+12k)/25,\qquad \gamma_{C_r}^2=288/625 .
 $$
-After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference, and the frozen classical RH supplies six-prime address coverage.
+After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference. For samples from the zeros located by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), six-prime address coverage follows from the depth-one frequency estimate.
 
 ### The relabeling gap for unpaired prime main terms {#ou-native-prime-relabeling-gap}
 

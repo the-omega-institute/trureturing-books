@@ -322,11 +322,11 @@ $$
 
 当符号恒为 $e$ 时，乘积是某个转角为 $\beta$ 的单位四元数的七次幂，其中 $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$。乘积为标量要求 $\beta$ 是 $\pi/7$ 的整数倍。对 $e=+1$，急角区间只有 $s,-s$ 两个余弦值满足条件。对 $e=-1$，唯一适用的余弦值为 $\cos(2\pi/7)$，在正角 $2\phi$ 处取得。由此得到表中三个角及各自的闭合符号。
 
-### 条件 RH 小角的竖向余量
+### 小 Cayley 相位的竖向余量 {#条件-rh-小角的竖向余量}
 
 设 $E=43\pi/588$。若 $\tan\alpha\le1/256$，精确射影闭合要求 $H^2>\sin E/(1+\sin E)$。若此不等式失效，则各偏差满足 $|\varepsilon_i|\le E$。将其和定向为 $+\pi/2$，每个偏差至少为 $\pi/2-6E=(36/42)(\pi/14)$。由正交乘积关系和 $\sin x/x$ 递减可得 $|u_i\cdot\mathbf k|\ge(36/43)H$。七个符号中至少四个同号，故 $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$。而射影闭合使 $\prod_i(1+\tan\alpha\,u_i)$ 的虚部为零。高阶项给出 $\|\sum_i u_i\|\le21/256+99/256^2<5/43$，矛盾。
 
-使用经典 RH 条件 [@thm-ou-ch03-imported-rh]，对非平凡零点 $\rho=1/2+i\gamma$，$\gamma>0$，其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高度的非平凡零点可写为 $\rho=1/2+i\gamma$。其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ### 接近最小竖向分量时恢复共同转角
 

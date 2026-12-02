@@ -322,11 +322,11 @@ The cubic $8s^3-4s^2-4s+1$ has a simple root $3$ modulo $13$, inducing an embedd
 
 For a constant sign $e$ the product is the seventh power of a unit quaternion of angle $\beta$, where $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$. Scalarity requires $\beta$ to be an integer multiple of $\pi/7$. For $e=+1$ the possible interior cosines on the acute interval are $s,-s$. For $e=-1$ the only eligible cosine is $\cos(2\pi/7)$, reached at the positive angle $2\phi$. This gives the three angles and return signs in the table.
 
-### A margin at small conditional RH angles
+### A vertical margin for small Cayley phases {#a-margin-at-small-conditional-rh-angles}
 
 Put $E=43\pi/588$. If $\tan\alpha\le1/256$, an exact projective return requires $H^2>\sin E/(1+\sin E)$. Otherwise all deviations would satisfy $|\varepsilon_i|\le E$. Orient their sum to $+\pi/2$. Each deviation is then at least $\pi/2-6E=(36/42)(\pi/14)$. The right-join products, together with the decrease of $\sin x/x$, give $|u_i\cdot\mathbf k|\ge(36/43)H$. Since seven signs have a majority of at least four, $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$. But the imaginary part of $\prod_i(1+\tan\alpha\,u_i)$ vanishes at a projective return. Its higher terms bound $\|\sum_i u_i\|$ by $21/256+99/256^2<5/43$, a contradiction.
 
-Using the classical RH input [@thm-ou-ch03-imported-rh], a nontrivial zero $\rho=1/2+i\gamma$ with $\gamma>0$ has Cayley phase $\alpha=\arg(1-1/\rho)$ with $\tan(\alpha/2)=1/(2\gamma)$. Every $\gamma\ge257$ satisfies the small-angle bound. This supplies an axial requirement beyond the overlap clock $-\log\cos\alpha$ for exact odd transport at that height. [Taiji Clifford–Hopf geometry and registered bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+By the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), a nontrivial zero at positive height has the form $\rho=1/2+i\gamma$. Its Cayley phase $\alpha=\arg(1-1/\rho)$ satisfies $\tan(\alpha/2)=1/(2\gamma)$. Every $\gamma\ge257$ satisfies the small-angle bound. This supplies an axial requirement beyond the overlap clock $-\log\cos\alpha$ for exact odd transport at that height. [Taiji Clifford–Hopf geometry and registered bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ### Recovering the angle near the minimum vertical component
 
