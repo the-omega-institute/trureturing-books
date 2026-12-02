@@ -1,8 +1,8 @@
-"""Interval certificates for the two conjugate squares and the nine critical pages in E.8.1.15.7."""
+"""Interval certificates for the conjugate squares and critical page counts in E.8.1.15.7."""
 
 from fractions import Fraction
 from functools import lru_cache
-from math import factorial, isqrt
+from math import factorial, isqrt, sqrt
 
 SCALE = 10**14
 K_MIN = Fraction(21, 500)
@@ -253,6 +253,151 @@ def critical_book_cover(beta, reversed_order):
     return boxes
 
 
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def unit_vector(vector):
+    length = sqrt(dot(vector, vector))
+    return tuple(x/length for x in vector) if length > 1e-15 else vector
+
+
+def mean_direction(a, b):
+    return unit_vector(tuple((x+y)/2 for x, y in zip(a, b)))
+
+
+def triangle_direction(a, b, c):
+    """Propose a direction from the plane projection or an edge midpoint."""
+    edge_midpoints = (tuple((x+y)/2 for x, y in zip(left, right))
+                      for left, right in ((a, b), (a, c), (b, c)))
+    nearest = min(edge_midpoints, key=lambda x: dot(x, x))
+    v = tuple(y-x for x, y in zip(a, b))
+    w = tuple(y-x for x, y in zip(a, c))
+    vv, ww, vw = dot(v, v), dot(w, w), dot(v, w)
+    av, aw = -dot(a, v), -dot(a, w)
+    determinant = vv*ww - vw*vw
+    if determinant > 1e-15:
+        s = (ww*av - vw*aw)/determinant
+        t = (vv*aw - vw*av)/determinant
+        if s >= 0 and t >= 0 and s+t <= 1:
+            nearest = tuple(x+s*y+t*z for x, y, z in zip(a, v, w))
+    return unit_vector(nearest)
+
+
+def endpoint_centers(c, p, q, d, e, h, j, K, H):
+    """Centers on one active page at v=r, in the symmetric frame."""
+    m1 = (h*K-j*H*(d*c-e*p), j*H*e*q, -j*H*d*q, j*H*(e*c+d*p))
+    m2 = (-h*K+j*H*(d*c+e*p), j*H*e*q, j*H*d*q, j*H*(e*c-d*p))
+    l1 = (0, h*H*d+j*K*c, h*H*e-j*K*p, -j*K*q)
+    l2 = (0, -h*H*d-j*K*c, h*H*e+j*K*p, j*K*q)
+    return tuple(tuple(x+sign*y for x, y in zip(mean, half_difference))
+                 for mean, half_difference in ((m1, l1), (m2, l2))
+                 for sign in (1, -1))
+
+
+def endpoint_parameters(direction, s, h, norm, root):
+    length = norm(direction)
+    c, p, q = (x/length for x in direction)
+    d = h*s
+    return c, p, q, d, root(1-d*d)
+
+
+def propose_private_pair(centers, height, drift):
+    """Use floats to choose two integer vectors for the exact check."""
+    a, b, c, d = centers
+    z = mean_direction(c, d)
+    for _ in range(9):
+        y = triangle_direction(a, b, z)
+        z = triangle_direction(c, d, y)
+        if (min(dot(y, a), dot(y, b), dot(z, c), dot(z, d)) > height+drift+1e-5
+                and dot(y, z) > height+1e-5):
+            return tuple(tuple(round(100000*x) for x in point) for point in (y, z))
+    return None
+
+
+def certifies_private_pair(pair, centers, height, drift):
+    y, z = pair
+    y_norm = Interval.rational(dot(y, y)).sqrt()
+    z_norm = Interval.rational(dot(z, z)).sqrt()
+    assert y_norm.lo > 0 and z_norm.lo > 0
+    # Cross-multiply by the positive norms of the integer vectors.
+    target = height + Interval.rational(drift)
+    return (all((dot(y, point)-target*y_norm).lo > 0 for point in centers[:2])
+            and all((dot(z, point)-target*z_norm).lo > 0 for point in centers[2:])
+            and (dot(y, z)-height*y_norm*z_norm).lo > 0)
+
+
+def certify_critical_private_fits(u):
+    """Cover each face wherever the endpoint response is at most 753/1000."""
+    cap = Fraction(753, 1000)
+    # Bound the solid angle of one hull triangle by pi/4.
+    assert Fraction(1733, 1000)**2 > 3 and (1+Fraction(4142, 10000))**2 < 2
+    assert 3*Fraction(1733, 1000)*cap*(1-cap**2) < Fraction(4142, 10000)*(9*cap**2-1)
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    K = u/j
+    H = K/j
+    sqrt_two = Interval.rational(2).sqrt()
+    center_s, center_face = Fraction(6, 5), Fraction(17, 20)
+    response_s, response_face = Fraction(7, 5), Fraction(10, 7)
+    assert (H*h/j - center_s).hi < 0
+    assert (j*sqrt_two - center_face).hi < 0
+    assert (h/j - response_s).hi < 0
+    assert (sqrt_two - response_face).hi < 0
+
+    u_float = (u.lo+u.hi)/(2*SCALE)
+    h_float, j_float = sqrt((1+u_float)/2), sqrt((1-u_float)/2)
+    K_float = u_float/j_float
+    H_float = K_float/j_float
+    grid = 2**24
+    face_counts = []
+    for face, sign in ((0, -1), (0, 1), (1, 1), (2, 1)):
+        # Coordinates are ordered c,p,q. Only c can be negative.
+        first = (0 if face == 0 else -grid, grid)
+        stack = [(first, (0, grid), (0, grid))]
+        visited, discarded, fitted = 0, 0, 0
+        while stack:
+            box = stack.pop()
+            visited += 1
+            widths = [hi-lo for lo, hi in box]
+            face_half_width = Fraction(max(widths[:2]), 2*grid)
+            s_half_width = Fraction(widths[2], 2*grid)
+            fit_drift = center_s*s_half_width + center_face*face_half_width
+            response_drift = response_s*s_half_width + response_face*face_half_width
+            x, y, s = (Fraction(lo+hi, 2*grid) for lo, hi in box)
+            direction = [x, y]
+            direction.insert(face, sign)
+            float_direction = tuple(map(float, direction))
+            c, p, q, d, e = endpoint_parameters(
+                float_direction, float(s), h_float, lambda v: sqrt(dot(v, v)), sqrt)
+            response = d*c+e*p
+            try_discard = response-float(response_drift) > float(cap)+1e-6
+            pair = None
+            if float(fit_drift) < 0.20:
+                centers = endpoint_centers(c, p, q, d, e, h_float, j_float, K_float, H_float)
+                pair = propose_private_pair(centers, u_float, float(fit_drift))
+            if try_discard or pair is not None:
+                C, P, Q, D, E = endpoint_parameters(
+                    tuple(map(Interval.rational, direction)), Interval.rational(s), h,
+                    lambda v: sum(x.square() for x in v).sqrt(), Interval.sqrt)
+                if try_discard and (D*C+E*P-Interval.rational(response_drift)-cap).lo > 0:
+                    discarded += 1
+                    continue
+                if pair is not None:
+                    centers = endpoint_centers(C, P, Q, D, E, h, j, K, H)
+                    if certifies_private_pair(pair, centers, u, fit_drift):
+                        fitted += 1
+                        continue
+            axis = max(range(3), key=lambda i: widths[i]*(2 if i == 2 else 1))
+            lo, hi = box[axis]
+            mid = (lo+hi)//2
+            assert lo < mid < hi, (face, sign, box)
+            for half in ((lo, mid), (mid, hi)):
+                stack.append(box[:axis]+(half,)+box[axis+1:])
+        assert visited == 2*(discarded+fitted)-1
+        face_counts.append(visited)
+    print(f"Critical private fits cover four faces ({sum(face_counts)} boxes: {face_counts}).")
+
+
 def certify_critical_book():
     lower, upper = Fraction(300896, 10**6), Fraction(300897, 10**6)
     def cubic(u):
@@ -272,6 +417,7 @@ def certify_critical_book():
     assert numerator > 0 and numerator**2 < 32*(1-k_min**2)*Fraction(8064, 10000)**2
     counts = [critical_book_cover(beta, reverse) for reverse in (False, True)]
     print(f"Nine critical pages cover both cyclic coordinate orders ({counts[0]} and {counts[1]} boxes).")
+    certify_critical_private_fits(u)
 
 
 def main():

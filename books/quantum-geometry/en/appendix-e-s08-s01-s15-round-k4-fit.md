@@ -601,17 +601,76 @@ Start with a fixed finite set of rotations of the unshifted page ($a=K$) whose n
 
 For an inner layer choose an offset length $s_0$, set $a=K-\xi s_0$, $W_0=\exp(-s_0 I)$, and pretranslate the two moving centers by $W_0^{-1}$ as above. Take $0<\xi< HD/2$ uniformly near the critical parameter. At $d=d_{\min}$ the formerly slack adjacent cosine is now $-a^2+(1-a^2)d\ge -K^2+(1-K^2)d=k$, since $d>-1$. The other two adjacent cosines increase for small $s_0$, so the actual page has defect at most $e$. Its opposed reference height $u_a$ is at most $u-c_1s_0$. At actual $W$, the unshifted two-branch bound applies to $WW_0^{-1}$. If $W=\exp(vt)$ with $t$ in the narrower cone and $v\ge Ls_0$ for a sufficiently large fixed $L$, then $w=d(1,WW_0^{-1})\asymp v$ and the direction remains in the larger cone. This follows from smooth logarithm coordinates, where the perturbation has size at most $C s_0$. Both branches are at most $u$ throughout $Ls_0\le v\le b s_0/\delta$ for a sufficiently small constant $b$, since $s_0v$ is absorbed by the pinned loss for $v_0$ small. A fixed number of rotated pages covers this shell. Given an outer radius $R$, choose $s_0=\delta R/b$ to reach the inner radius $(L/b)\delta R$. Repeating $l$ times from $R=C_0\delta$ leaves an inner ball where the unshifted pages bound the gain by $C\delta^2(C'\delta)^l$. The unshifted pages ensure that the whole book has exact defect $e$. Taking inverse cosines gives the stated upper estimate on the required count.
 
-The nine-page construction below attains $r(e)$ throughout a sufficiently small right neighborhood of the critical angle. Let $N_+$ be the eventual least such count. To see that it stabilizes, use $k=\cos e$ as parameter. For a fixed $m$, all page constraints are polynomial conditions on real quaternion coordinates. Exact defect means all face cosines are at least $k$ and one equals $k$. Quantifying over page gains, the common endpoint and private unit points describes the optimal cosine $\cos M_m(e)$ by a semialgebraic graph. The positive root $u(k)$ is algebraic. By real quantifier elimination the equality set for each $m$ is a finite union of intervals and points in $k$. Only finitely many $m$ up to the uniform bound need be considered, giving a constant least count on a punctured right neighborhood. Passing to a convergent subsequence of optimal books gives $N(e_b)\le N_+$. Whether these counts agree remains open.
+Let $N(e)$ be the least page count attaining the pinned radius $r(e)$ at exact defect $e$. It is constant on a sufficiently small punctured right neighborhood of $e_b$, with value $N_+$. To see this, use $k=\cos e$ as parameter. For a fixed $m$, all page constraints are polynomial conditions on real quaternion coordinates. Exact defect means all face cosines are at least $k$ and one equals $k$. Quantifying over page gains, the common endpoint and private unit points describes the optimal cosine $\cos M_m(e)$ by a semialgebraic graph. The positive root $u(k)$ is algebraic. By real quantifier elimination the equality set for each $m$ is a finite union of intervals and points in $k$. The uniform nine-page bound below leaves only finitely many $m$ to consider, giving a constant least count on a punctured right neighborhood. A convergent subsequence of optimal books as $e\downarrow e_b$ attains the pinned radius at $e_b$. Whether the two least counts agree remains open.
 
 On the left the same graph gives more than two logarithmic bounds for each fixed sufficiently large $m$. The positive gap in cosine tends to zero by the inner-shell construction. A positive semialgebraic function of one real variable tending to zero has a leading Puiseux term. Since $\sin e_b>0$ and $\sin r(e_b)>0$, changing from $k-\cos e_b$ to $\delta$ and from cosine to radius preserves the exponent. Thus $r(e)-M_m(e)\sim a_m\delta^{p_m}$ for some $a_m>0$ and rational $p_m>0$. The uniform page-count bounds imply $p_m\asymp m$ for sufficiently large $m$ by taking $\delta\downarrow0$ at fixed $m$ in the underlying gap bounds. The individual exponents and coefficients remain open.
 
-**How many pages suffice at the transition?** Six cyclically oriented pages and three axial pages attain the pinned radius at the critical angle and throughout a sufficiently small right neighborhood. Together with the three-page lower bound below, this gives
+**How many pages suffice at the transition?** Six cyclically oriented pages and three axial pages attain the pinned radius at the critical angle and throughout a sufficiently small right neighborhood. The four-page obstruction and the construction give
 $$
- 4\le N(e_b)\le N_+\le 9,\qquad
+ 5\le N(e_b)\le N_+\le 9,\qquad
  0<r(e)-M_9(e)=O((e_b-e)^2)\quad(e\uparrow e_b).
 $$
 
-Take a right-handed imaginary unit basis $(e_0,e_1,e_2)$. At the critical angle, for each $m=0,1,2$ and $s=\pm1$, take a page with $-I=s e_m$, $I'=e_{m+1}$ (indices modulo three), and
+*Local improvement with at most three active pages.* Fix the defect at $e_b$. A page is active if its best private height at $W=1$ equals $u$. By the pinned classification, each active page has relative centers $P,Q,S,T$ with $U=DI+EI'$, $V=-DI+EI'$, $0\le D\le h$ and $E=\sqrt{1-D^2}$. For $U=V$ choose $I'=U$ and any perpendicular unit $I$. Write $N=II'$. Call a page critical when $D=h,E=j$. The formula for $L_J$ gives a first-order gain in the open hemisphere $t\cdot I>0$ for a critical page. A noncritical page improves at first order when $t\cdot I\ne0$ for $D>0$, or when $t$ is off the axis of $U$ for $D=0$.
+
+A critical page also improves at second order along its equator. Write $t=pI'+qN$, $p^2+q^2=1$, and use the symmetric frame with $W^{1/2}=\gamma+lt$, where $l=\sin(v/2)$ and $\gamma=\sqrt{1-l^2}$. After left multiplication by $W^{-1/2}$ the pair means are $\gamma K-lHtU$ and $-\gamma K-lHtV$. Their half-differences are $\gamma HU-lKt$ and $\gamma HV+lKt$. At the pinned pair $y_0=j-hN,z_0=-j-hN$, choose the tangent velocities $Y,Z$ in $l$ by imposing
+$$
+\begin{aligned}
+ Y_{\rm re}&=Z_{\rm re}=(hD-jE)p/j,\\
+ Y_N&=jY_{\rm re}/h,\qquad Z_N=-jZ_{\rm re}/h,\\
+ U\cdot Y&=-jhq,\qquad V\cdot Z=jhq.
+\end{aligned}
+$$
+These equations annul the four first-order center changes, and the mutual cosine then has zero first-order change. Give each center cosine weight $j/K$ and the mutual cosine weight $1$. At $l=0$ this weighted sum is $1+2j^2-|y-z-2j|^2/2$. Normalize $y_0+lY$ and $z_0+lZ$ to obtain unit paths $y(l),z(l)$. The weighted identity, the two means and $Hj=K$ give the quadratic coefficient along these paths as
+$$
+ C_2=-2j^2-|Y-Z|^2/2-2[(tU)\cdot Y+(tV)\cdot Z].
+$$
+For a critical page set $Y_I=Z_I=j^3q/h^2$, $Y_{I'}=-q/h$, $Z_{I'}=q/h$. This gives
+$$
+ C_2=(8u-2u^2/h^2-2j^2)p^2+(2/h^2-6j^2)q^2>0 .
+$$
+The critical root bracket gives $3/10<u<301/1000$, hence $u<h^2<2/3$ and $j^2<7/20$. The two coefficients exceed $6u-2j^2>0$ and $3-6j^2>0$, respectively. For any $0<D\le h$ at $t=N$, choose $Y_I=Z_I=E/D^2-jh/D$, $Y_{I'}=-1/D$, $Z_{I'}=1/D$. Then
+$$
+ C_2=2(1-j^2D^2-2EjhD)/D^2>0
+$$
+since $j^2<7/20$, $2ED\le1$ and $jh\le1/2$. Adding second-order tangent corrections before normalization can change the four center coefficients independently. Their effect on the mutual coefficient obeys the same linear relation as at first order. Thus the five quadratic coefficients can all be made equal to $C_2/(1+4j/K)>0$ on the normalized paths. All five cosines strictly exceed $u$ for sufficiently small $l>0$.
+
+If all the active pages are critical and their axes are independent, choose a direction with positive projection on every oriented axis. If their axes are dependent, take a common perpendicular. With one critical page or two nonopposite critical axes, avoid the noncritical exceptional planes and poles in the common open hemispheres. With no critical page, a generic direction works. With two opposite critical axes, use their equator and avoid the third active page's exceptional set when possible. If that third page is noncritical and its exceptional plane contains the entire equator, take its $t=N$, where the second-order gain applies. The shared edge and all inactive pages have strict slack at $W=1$. A sufficiently small common displacement therefore gives the whole book a radius strictly below $r$. This covers four-page books with at least one inactive page.
+
+*Cap coverage for active pages.* Take $W=h^2-j^2+2hjt$, so $v=r$. Express the same direction on each page as $t=-cI+pI'+qN$. Left multiplication of the centers $P,WQ,S,WT$ by $(h+jt)^{-1}$ gives two pairs $M_1\pm L_1,M_2\pm L_2$. Multiplication in the basis $(1,I,I',N)$ gives
+$$
+\begin{aligned}
+ M_1&=(hK-jH(Dc-Ep),jHEq,-jHDq,jH(Ec+Dp)),\\
+ M_2&=(-hK+jH(Dc+Ep),jHEq,jHDq,jH(Ec-Dp)),\\
+ L_1&=(0,hHD+jKc,hHE-jKp,-jKq),\\
+ L_2&=(0,-hHD-jKc,hHE+jKp,jKq).
+\end{aligned}
+$$
+The smaller squared mean norm is $(1+k\cos r-\sin e_b\sin r\,g)/2$, where $g=Dc+E|p|=\max\{-t\cdot U,t\cdot V\}$. The interval certificate below proves that if $g\le753/1000$, all five private cosines can simultaneously exceed $u$. Changing the sign of $q$ reflects both center pairs and both private points by $\operatorname{diag}(1,-1,-1,1)$ and reverses the centers in each pair. Changing the sign of $p$ applies $\operatorname{diag}(-1,1,-1,1)$, exchanges the center pairs with reversals within each pair, and exchanges the private points. These orthogonal transformations preserve the cosine constraints, so it suffices to check $p,q\ge0$.
+
+Put $D=hs$, $0\le s\le1$, and write $(c,p,q)=X/|X|$. Scale $X$ so that its largest coordinate magnitude is $1$. The four faces are $X_1=-1, X_1=1, X_2=1, X_3=1$, with second and third coordinates nonnegative. Take the product of each face with the full $s$ interval. In a closed box let $d_s$ be the $s$ half-width and $d_x$ the larger half-width of the two free face coordinates. Every segment from the midpoint to a point in the box lies on a face where $|X|\ge1$. The derivative of normalization is $(\mathrm{Id}-\hat X\hat X^T)/|X|$ for $\hat X=X/|X|$, with operator norm at most $1$. The direction therefore moves by at most $\sqrt2 d_x$. Also $|(D,E)'(s)|=h/E\le h/j$, so each of $U,V$ moves by at most $(h/j)d_s$. The original centers and the quaternion factors are unit vectors. Each symmetric-frame center thus moves from its midpoint value by at most
+$$
+ H(h/j)d_s+j\sqrt2 d_x\le (6/5)d_s+(17/20)d_x=:b_f.
+$$
+The unit-vector dot product bound gives the response drift for $g=Dc+Ep$ as
+$$
+ (h/j)d_s+\sqrt2 d_x\le (7/5)d_s+(10/7)d_x=:b_g.
+$$
+
+The function `certify_critical_private_fits` checks these four rational constants by strict interval comparisons. It discards a box if the lower bound for $g$ at the midpoint minus $b_g$ exceeds $753/1000$. A witness consists of two nonzero integer vectors $a,b$ divided by their norms. It works on the entire box if their four midpoint center cosines exceed $u+b_f$ and $a\cdot b/(|a||b|)>u$. The code checks these inequalities by multiplying by the positive norms. The drift bounds are exact rationals, and the midpoint comparisons use integer intervals rounded outward in units of $10^{-14}$. Floating-point triangle projections only propose the integer vectors, and a floating-point response estimate only decides whether to try discarding the box. A box that passes neither interval check splits into two closed halves. The four face traversals visit $321,26895,61975,9397$ boxes, respectively. Every terminal box passes one of the two checks, covering the entire closed parameter domain. [Interval certificate](../replay/two-page-quaternion-check.py)
+
+At $v=r$ an active page can obstruct a strict private fit only inside the two caps of height $\tau=753/1000$ centered at $-U,V$. Even ten such caps cannot cover the unit sphere. A cover by $m\le10$ caps would put the ball of radius $\tau$ in the convex hull of their centers, since every directional support is at least $\tau$. Triangulate its faces without adding vertices. Euler's formula gives at most $2m-4\le16$ triangles. If a triangle with unit vertices $a,b,c$ lies in a face plane at distance $d\ge\tau$ from the origin, its solid angle $\Omega$ satisfies
+$$
+ \tan(\Omega/2)=\frac{|\det(a,b,c)|}{1+a\cdot b+b\cdot c+c\cdot a}
+ \le \frac{3\sqrt3\,d(1-d^2)}{9d^2-1}<\sqrt2-1.
+$$
+The determinant is twice $d$ times the triangle area. The equilateral triangle has maximal area on its circumcircle of radius $\sqrt{1-d^2}$. The denominator equals $(|a+b+c|^2-1)/2$, and the normal component of $a+b+c$ is $3d$. The upper bound decreases for $d\ge\tau$ and is below $0.4142$ already at $\tau$. Each triangle therefore subtends less than $\pi/4$, contradicting the total solid angle $4\pi$.
+
+With at most five active pages and no inactive page, choose a direction outside all these caps. Every page then admits strict private fits at $v=r$. Return the private points to the original frame and hold them fixed while decreasing $v$ slightly. Continuity preserves strict slack on the private edges, and the shared-edge cosine becomes larger than $u$. Together with the local improvement for at most three active pages, this proves that a five-page book attaining $r$ would need exactly four active pages and one inactive page.
+
+At fixed page count and defect the gain assignments form a compact set. The optimal free radius is continuous as the minimum of a continuous objective on the compact potential space. The strict improvement for every book of at most four pages consequently gives $M_m(e_b)<r(e_b)$ for $1\le m\le4$. If the gap for those page counts were arbitrarily small as $e$ approaches $e_b$, a convergent subsequence of gains at one fixed count would attain equality at $e_b$ by continuity of the defect, the free radius and $r(e)$. The gap therefore has a uniform positive lower bound there.
+
+*Nine pages attain the bound and continue through the transition.* Take a right-handed imaginary unit basis $(e_0,e_1,e_2)$. At the critical angle, for each $m=0,1,2$ and $s=\pm1$, take a page with $-I=s e_m$, $I'=e_{m+1}$ (indices modulo three), and
 $$
  U=hI+jI',\qquad V=-hI+jI'.
 $$
@@ -677,16 +736,7 @@ The last quadratic is convex on $[1/\sqrt3,h]$. At the left endpoint $\beta<1/(\
 
 To continue through the transition, use the two smooth branches of the private optimum established above. For each direction at the critical angle choose a terminal box containing $w=0$ and its selected page. The box also applies to that direction for sufficiently small positive $w$, and $c>0$. At $W=1$ both branches attain $u$. The formula for $L_J$ gives the $w$-derivatives $4H(hE-jD)c/(4+K/j)$ on the $J=+N$ branch and $-4H(jD+hE)c/(4+K/j)$ on the $J=-N$ branch, using again $U=DI+EI'$, $V=-DI+EI'$. The first branch has zero gradient at the critical angle, so the certified loss $\rho w^2$ forces its second derivative to be strictly negative. The second branch has strictly negative first derivative. These two negative derivative bounds persist for each selected page in a neighborhood of its direction and of the critical parameters by smooth dependence. A finite cover of the direction sphere gives one $w_0>0$ for the Taylor bounds on $0<w\le w_0$. Continuity and compactness preserve the strict margin of the nine pages on the remaining range $w_0\le w\le\tan(r(e)/2)$, including its moving outer endpoint.
 
-On the right take $D=h(e),E=j(e)$, so $d=-u(e)\ge d_{\min}(e)$ and the zero-gradient branch still has zero first derivative. On the left take $d=d_{\min}(e)$, so $hE-jD=O(\delta)$ with $\delta=e_b-e$. Keep $U=V=e_m$ on the axial pages on both sides. Each page still has two face cosines equal to $k(e)$ and thus has defect exactly $e$. Both branches are below $u(e)$ on the right. On the left, the $J=-N$ branch still decreases linearly, and on the $J=+N$ branch the excess above $u(e)$ is at most $C\delta w-c_0w^2\le C'\delta^2$ for some $c_0>0$. Together with $W=1$, the remaining range and the shared-edge bound, taking inverse cosines gives the stated left-side error for nine pages. The strict gap follows from subcritical nonattainment at every finite count. Whether four through eight pages can attain the critical radius remains open.
-
-For the lower count, an active page with $d=-u$ improves in its open hemisphere $t\cdot I>0$. It also improves on its equator, at second order. Here are the coefficients needed to see this and to deal with an additional active page. Write $t=YI'+ZN$, $Y^2+Z^2=1$, and use the private pair $y_0=j+\sigma hN,z_0=-j+\sigma hN$ with $\sigma=\pm1$. Put $g=(jE+\sigma hD)Y+\sigma hjZ$. For $D>0$ an attainable balanced coefficient of $v^2$, multiplied by $1+4j/K$, is
-$$
- (jY-Z/D)^2/2-g^2/(2h^2)
- +g[(-E/j+\sigma D/h)Y+(E/D+\sigma j/h)Z]-j^2 .
-$$
-Indeed take private velocities $a,b$, $L=(a+b)/2$, $V_0=(a-b)/2$, and $q=Hg$. Choose $L_{\rm re}=-q/(2K)$, $V_{0,N}=\sigma jq/(2Kh)$, $V_{0,I'}=(j/(2K))(KY-HZ/D)$, $L_I=(q/2-HEV_{0,I'})/(HD)$, with all other components zero. These tangent vectors cancel the four center slopes. The weighted cosine identity gives the quadratic numerator $-2|V_0|^2+(j/K)(a\cdot tQ+b\cdot tT-u)$, producing the displayed expression. Independent second-order tangent moves balance the five coefficients by their same linear relation. When $D=h,E=j,\sigma=-1$ this expression is $(-j^2/2+2u-u^2/(2h^2))Y^2+(1/(2h^2)-3j^2/2)Z^2$, positive since its coefficients exceed $.357,.244$. At $Y=0,Z=1$ it is $[(E/D+\sigma jh)^2+h^4]/2>0$ for every nonparallel active page.
-
-With at most three pages, if all three are critical and their axes span three dimensions, choose a direction with all three projections positive. If all are critical and span at most two dimensions, use their common perpendicular. For one critical page, or two nonopposite critical pages, choose a direction in the common open hemispheres avoiding the finitely many exceptional planes or poles of noncritical active pages. With no critical page any generic direction works. For two opposite critical axes, use their equator and avoid the third page's exceptional set if possible. If the third nonparallel page has that entire equator as its exceptional plane, take its $t=N$, which improves it at second order. All inactive and shared edges retain their strict slack. Hence every three-page book improves at $e_b$. Compactness also gives a uniform positive gap for at most three pages throughout a neighborhood of the transition.
+On the right take $D=h(e),E=j(e)$, so $d=-u(e)\ge d_{\min}(e)$ and the zero-gradient branch still has zero first derivative. On the left take $d=d_{\min}(e)$, so $hE-jD=O(\delta)$ with $\delta=e_b-e$. Keep $U=V=e_m$ on the axial pages on both sides. Each page still has two face cosines equal to $k(e)$ and thus has defect exactly $e$. Both branches are below $u(e)$ on the right. On the left, the $J=-N$ branch still decreases linearly, and on the $J=+N$ branch the excess above $u(e)$ is at most $C\delta w-c_0w^2\le C'\delta^2$ for some $c_0>0$. Together with $W=1$, the remaining range and the shared-edge bound, taking inverse cosines gives the stated left-side error for nine pages. The strict gap follows from subcritical nonattainment at every finite count. Whether five through eight pages can attain the critical radius remains open.
 
 **The largest triangle defect.** Put $\Delta=\pi-e$. Near $e=\pi$ the number $N(e)$ of pages needed to attain the sharp pinned radius of Section E.8.1.15.2 obeys
 
