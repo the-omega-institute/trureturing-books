@@ -1084,6 +1084,16 @@ A gain window $0<g<G$ contains this first corner only for $d_{ij}>12\log 2/(7G)$
 
 Now make a [guided crossing with a speed change](#mirror-arc-static-lapse-clock-cell-reconstruction). Select an interval enclosing the smaller bump in only one of the two placements. Slow down there and use a single faster speed elsewhere. The profiles have equal full integrals $\int N\,dx$ but different integrals over the selected interval. The guided clock's final proper time therefore distinguishes the two placements. The added intervention specifies how the equivalence class for endpoint observations becomes smaller.
 
+<a id="mirror-arc-rh-biased-window-signed-clock"></a>
+
+**The [first prime corner](#mirror-arc-rh-first-prime-regional-clock-distances) measures an absolute delay. Can one phase scan also recover the sign of a clock difference?** `MODEL` Let the signed clock difference $D$ satisfy the known bound $|D|\le A$. Impose a calibrated reference delay so that the paired-zero probe sees $B+D$, with $B>A$. The instrument scans only the open window $g_0<g<G$, where $0<g_0<G$. Require that the first positive prime corner of the full response lie inside the window for every allowed $D$.
+
+`ARGUED` Set $\lambda=\log 2$. The first corner lies at $g_*=\lambda/(B+D)$. The entire prior range satisfies the window requirement exactly when
+$$
+A+\frac{\lambda}{G}<B<\frac{\lambda}{g_0}-A .
+$$
+Such a bias exists precisely for $2A<\lambda(1/g_0-1/G)$. Taking $B=(\lambda/G+\lambda/g_0)/2$ leaves equal margins on the two sides in delay coordinates. Under this prior the first corner observed in the window is the global first corner, and one scan gives $D=\lambda/g_*-B$. If the estimate $\widehat g$ and true value $g_*$ both lie inside the window and differ by at most $\delta$, then $|\widehat D-D|\le\lambda\delta/g_0^2$. This window condition concerns decoding from the first corner. The delay bias requires calibration independently of the two original clock readings.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

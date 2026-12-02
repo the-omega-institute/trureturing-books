@@ -1084,6 +1084,16 @@ $$
 
 另作一次[分段控速穿越](#mirror-arc-static-lapse-clock-cell-reconstruction)。选一个区间只包住所比较两种放置中的一座小隆起，在此段减速，其余全程用同一个较高速率。两剖面的全程 $\int N\,dx$ 相同，此段的 $\int N\,dx$ 不同，故控制钟的终点固有时能区分两种放置。由此可以具体指出，加入哪一种沿途操作会缩小端点观察的等价类。
 
+<a id="mirror-arc-rh-biased-window-signed-clock"></a>
+
+**[首个素数拐点](#mirror-arc-rh-first-prime-regional-clock-distances)只依赖延迟绝对值。能否用一次相位扫描同时读出钟差的符号？** `MODEL` 已知有符号钟差 $D$ 满足 $|D|\le A$。在配对零点探针的参考臂施加已标定的延迟偏置，使总延迟为 $B+D$，其中 $B>A$。仪器只在开区间 $g_0<g<G$ 观测，$0<g_0<G$。目标是对每一个允许的 $D$ 都能在窗口内找到全局第一个正素数拐点。
+
+`ARGUED` 置 $\lambda=\log 2$。全局首拐点位于 $g_*=\lambda/(B+D)$。对全部候选值满足窗口要求，当且仅当
+$$
+A+\frac{\lambda}{G}<B<\frac{\lambda}{g_0}-A .
+$$
+存在这样的偏置，恰好等价于 $2A<\lambda(1/g_0-1/G)$。若取 $B=(\lambda/G+\lambda/g_0)/2$，则延迟区间两端到可见边界的余量相等。在此先验下，窗内的第一个拐点就是全局首拐点，单次扫描给出 $D=\lambda/g_*-B$。若估计值 $\widehat g$ 与真实 $g_*$ 均在窗内且相差至多 $\delta$，误差满足 $|\widehat D-D|\le\lambda\delta/g_0^2$。这项窗口条件描述用首拐点解码的访问范围；偏置与原有两只钟的读数须独立标定。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
