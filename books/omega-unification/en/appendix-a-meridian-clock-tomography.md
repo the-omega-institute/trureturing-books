@@ -181,4 +181,35 @@ More generally, for a smooth angular one-form $\beta$ independent of $x$, let $d
 
 For small circles at a fixed cap height $t\in(0,1)$, take each oriented axis $v$ and wind forward along the positive boundary of the cap $n\cdot v\ge t$. Subtract the reading of a fixed-angle forward path. By Stokes' theorem the difference is the integral of $k$ over the cap. The constant multiplier is $2\pi(1-t)$, and the other multipliers are $2\pi(1-t^2)P_\ell'(t)/[\ell(\ell+1)]$. The union of the derivative zero sets over all degrees is countable. At any other cap height, the comparisons over all axes determine $k$ uniquely. The circle has circumference $2\pi\sqrt{1-t^2}$, so for any positive horizontal span an allowed cap height sufficiently close to $1$ meets the angular speed bound.
 
+### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
+
+`ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
+
+For $\ell\ge1$, let $s_2(a)$ be the binary digit sum of a nonnegative integer. Remove the common factor $2^{-\ell}$ and alternating signs from the coefficients of $P_\ell'$. The coefficient at $x^{\ell-2k-1}$ is
+
+$$
+C_k=\frac{(2\ell-2k)!}{k!(\ell-k)!(\ell-2k-1)!},\qquad
+0\le k\le\left\lfloor\frac{\ell-1}{2}\right\rfloor .
+$$
+
+The factorial valuation formula gives
+
+$$
+v_2(C_k)=1+s_2(k)+s_2(\ell-2k-1)\ge 1+s_2(\ell-1)=v_2(C_0).
+$$
+
+The inequality uses binary carries in $\ell-1=2k+(\ell-2k-1)$. If a valuation above $2$ has $v_2(t)<0$, the highest-degree term has uniquely smallest valuation in $P_\ell'(t)$, so the sum is nonzero. This applies directly to $t=1/2$. For the second family, let $\zeta=e^{i\pi/2^{j+1}}$, so $2t=\zeta^{-1}(1+\zeta^2)$. The extension over $\mathbb Q(\zeta^2)$ has degree two, and the norm of $1+\zeta^2$ in the smaller field is $\Phi_{2^{j+1}}(-1)=2$. Hence the norm of $t$ in $\mathbb Q(\zeta)$ is $2^{2-2^{j+1}}$, whose negative valuation implies a negative valuation at some extension above $2$.
+
+At fixed $\theta$, Darboux asymptotics and $(1-t^2)P_\ell'(t)=\ell(P_{\ell-1}(t)-tP_\ell(t))$ give
+
+$$
+\lambda_\ell(t)=
+2\pi\sqrt{\frac{2\sin\theta}{\pi}}\ \ell^{-3/2}
+\sin\left((\ell+\tfrac12)\theta-\tfrac\pi4\right)+O_\theta(\ell^{-5/2}).
+$$
+
+The two phases are $\pi(4\ell-1)/12$ and $\pi(2\ell+1-2^j)/2^{j+2}$. Since both numerators are odd, each fixed angle gives a positive lower bound on the absolute sine. The valuation argument handles the finitely many low degrees. [Darboux asymptotic formula](https://dlmf.nist.gov/18.15#E4_5)
+
+For angular curvature in an $H^s$ ball of radius $R$, $s>0$, suppose all-axis cap data have $L^2$ error at most $\delta$. Inverting the multipliers through degree $N$ bounds the $L^2$ error by a constant times $RN^{-s}+\delta N^{3/2}$. At $N\asymp(R/\delta)^{1/(s+3/2)}$, the worst-case error has order $R^{3/(2s+3)}\delta^{2s/(2s+3)}$ for $0<\delta\le R$. Opposite signs of one unit harmonic at a comparable degree with amplitude of order $RN^{-s}$ can both give zero observed data, yielding the matching lower bound. For $\delta\ge R$, the error has order $R$.
+
 [Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)
