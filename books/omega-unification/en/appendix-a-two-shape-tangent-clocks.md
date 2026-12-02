@@ -831,7 +831,9 @@ With a countable dense list and no regularity the ambiguity persists even for bo
 
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns-details}
 
-`ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. On the short-arc branch $0<a<\pi/4$, put $s=\cos^2 a$, $k=(1-s)/s\in(0,1)$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
+Use the isotropic frame resets and pairwise direct-arc readings of the shared zero-clock experiment in units $K=1$, now allowing correlations between turns. On the short-arc branch $0<a<\pi/4$, put $s=\cos^2 a>1/2$, $k=(1-s)/s\in(0,1)$, and $f(z)=-\log(1+kz)$. For pair $j$, let $Z_j$ be the turn cosine and $X_j=s+(1-s)Z_j$ the endpoint cosine. The accumulated direct-minus-two-leg reading is $\delta_N=-\sum_{j=1}^N\log X_j+N\log s=\sum_{j=1}^N f(Z_j)$.
+
+`ARGUED` Choose one of the $N$ pairs uniformly, independently of the turns, and call its turn cosine $Z$. Then $\mathbb E\delta_N/N=\mathbb E f(Z)$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the **mean** clock excess per pair satisfies the sharp bounds
 
 $$
 \frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
@@ -839,7 +841,11 @@ $$
 
 The two bounds are attained by turn laws supported on $\{-v,1\}$ and $\{-1,v\}$, respectively, with the probabilities fixed by the zero mean. To obtain the lower bound, match a quadratic to $f$ and its derivative at $-v$ and to $f$ at $1$. The interpolation error has the sign of $f'''(z)(z+v)^2(z-1)$ with the third derivative evaluated at an intermediate point. It is nonnegative. Contact at $v$ and $-1$ gives the upper bound. Strict convexity of $f$ makes zero mean excess possible only if every pair turns exactly at a right angle almost surely. No independence between pairs is required here.
 
-`MODEL` Correlations do change the spectral signal. Take sufficiently large even $N$ at fixed $t>0$ and put $s=e^{-t/N}$, and prescribe opposite turn cosines $+z,-z$ in each consecutive pair of pairs, with $0<z\le1$. Their order may be chosen by a fair coin. Then $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$ on every record. The short-delay expansion for the same shared four-center clock gives mean phase deficit asymptotic to $(At^2z^2/4)(\log N)/N$. The preceding independent-turn experiment can have exactly the same single-turn distribution and a different rate of decay. [Total arc-pair excess $\delta_N$ and independent turns](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-shared-phase) · [Short-delay expansion for the shared clock](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+`MODEL` Correlations can change the rate at which the spectral signal decays. Fix $t>0$, take sufficiently large even $N$, and set $s=e^{-t/N}$. In each successive block of two arc pairs, prescribe the turn cosines $+z,-z$ with $0<z\le1$. A fair coin can determine their order in each block. Either order gives $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$ on every record.
+
+Draw one ordinate $\Gamma$ from the full signed four-center Poisson preparation independently of the turns and retain it across both path records. Write $\Phi_{\mathrm P}(x)=\mathbb E e^{ix\Gamma}$ and $L_N=\mathbb E[1-\cos(\Gamma\delta_N)]$. As $x\to0$, the cusp is $1-\Re\Phi_{\mathrm P}(x)\sim(A_{\mathrm P}/2)|x|\log(1/|x|)$, where $A_{\mathrm P}=\sum_j p_j a_{\mathrm P}/\mathcal Z_j$, $p_j$ are the center probabilities, $a_{\mathrm P}$ is the common Poisson width, and $\mathcal Z_j$ is the normalizer at center $j$ over the full signed spectrum, counting multiplicity. Substituting the deterministic delay gives $L_N\sim(A_{\mathrm P}t^2z^2/4)(\log N)/N$. [Short-delay expansion for the shared clock](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+Independent equal-probability choices $Z_j=\pm z$ have the same single-turn law and variance $v=z^2$ as the fair-coin construction. With the same full signed preparation, the independent turns give $L_N\sim(A_{\mathrm P}tz/4)\sqrt{2/\pi}\,(\log N)/\sqrt N$. [Independent-turn experiment on a shared zero clock](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-shared-phase)
 
 [Return to the constant-speed clock and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 

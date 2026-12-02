@@ -991,4 +991,4 @@ At fixed spectral law the small-phase detection time has different scales for in
 
 When the between-trial redraw probability is of order the squared delay, the probability of seeing no clicks can be estimated directly. [Single-detector survival estimate](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
 
-<a id="ou-first-click-log-horizon"></a>High ordinates can affect the first-click rate when the observation horizon grows logarithmically. [Derivation at the logarithmic horizon](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon)
+<a id="ou-first-click-log-horizon"></a>High ordinates can change the decay rate of first-click survival when the observation horizon grows logarithmically. [Derivation at the logarithmic horizon](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon)

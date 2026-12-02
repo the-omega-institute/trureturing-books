@@ -991,4 +991,4 @@ $$
 
 试验之间按时延平方的量级重抽纵标时，可以直接估计尚无点击的概率。[单探测器生存概率](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
 
-<a id="ou-first-click-log-horizon"></a>观测时长增至对数尺度时，高处零点会影响首次点击率。[对数时长的推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon)
+<a id="ou-first-click-log-horizon"></a>观测时长增至对数尺度时，高处零点可能改变首次点击的生存概率衰减率。[对数时长的推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon)

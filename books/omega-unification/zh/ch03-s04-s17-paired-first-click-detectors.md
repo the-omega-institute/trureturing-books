@@ -43,7 +43,13 @@ $$
 
 `MODEL` 要将缩小的非零霍普夫相位与直达原路返回区分开，所需的实验记录数依赖于何时抽取纵标。对每次制备的路线相位 $J$，记 $\tau=2\lambda|\sin(J/2)|$，规定一个二元探测器在纵标 $g$ 下以条件概率 $p_g(\tau)=\sin^2(g\tau/2)$ 点击。直达原路返回时点击概率为零。在另一路径下以第一次点击作为检出，预先指定漏检概率 $0<\varepsilon<1$。
 
-固定完整带符号泊松谱律 $\mu$ 及其宽度，记 $\Phi_\mu(\tau)=\mathbb E_\mu e^{ig\tau}$，用 $1-\Re\Phi_\mu(\tau)\sim(A/2)\tau\log(1/\tau)$ 定义归一化常数 $A$。若每条记录都独立重抽完整泊松律的零点纵标，并独立进行探测试次，则由小延迟展开，单次平均点击概率为 $[1-\Re \Phi_\mu(\tau)]/2\sim(A/4)\tau\log(1/\tau)$。达到目标所需的最少记录数满足 $N_\varepsilon\sim4\log(1/\varepsilon)/(A\tau\log(1/\tau))$。若整次实验共用一个纵标 $\Gamma$，则规定探测试次**给定该纵标后条件独立**。当 $N\tau^2\to c>0$，由有界收敛定理，漏检概率 $\mathbb E(1-p_\Gamma(\tau))^N$ 趋于 $\mathbb E e^{-c\Gamma^2/4}$。带符号零点纵标在零处无质量，所以后者连续地由一严格减至零。因此 $N_\varepsilon\sim c_\varepsilon/\tau^2$，其中 $c_\varepsilon$ 是 $\mathbb E e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$ 的唯一解。
+谱律 $\mu$ 由有限个中心 $u_j\in\mathbb R$ 的泊松制备混合而成。先以概率 $p_j\ge0$（$\sum_jp_j=1$）选中心，再以权重 $a_{\mathrm P}/[Z_j(a_{\mathrm P}^2+(u_j-g)^2)]$ 抽取零点纵标 $g$。这里各中心共用宽度 $a_{\mathrm P}>0$，归一化因子 $Z_j=\sum_g a_{\mathrm P}/[a_{\mathrm P}^2+(u_j-g)^2]$ 遍历完整带符号谱并按重数求和，抽样也按重数计。所有制备参数在 $\tau\downarrow0$ 时保持固定。篇首以零为中心的谱律 $\mu_a$ 对应 $u_1=0$、$p_1=1$、$a_{\mathrm P}=a$。
+
+对 $\Gamma\sim\mu$，记特征函数 $\Phi_\mu(t)=\mathbb E_\mu e^{it\Gamma}$，并置 $A_{\mathrm P}=\sum_j p_j a_{\mathrm P}/Z_j>0$。当 $t\to0$ 时，$1-\Re\Phi_\mu(t)\sim(A_{\mathrm P}/2)|t|\log(1/|t|)$。[完整带符号泊松制备与短延迟尖点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+在每种方案中，记 $N_\varepsilon$ 为使漏检概率不超过 $\varepsilon$ 的最少记录数。若每条记录都从 $\mu$ 独立重抽纵标，并独立进行探测试次，则单次平均点击概率为 $\mathbb E_\mu p_\Gamma(\tau)=[1-\Re\Phi_\mu(\tau)]/2\sim(A_{\mathrm P}/4)\tau\log(1/\tau)$。漏检概率是单次未点击概率的 $N$ 次幂，因此 $N_\varepsilon\sim4\log(1/\varepsilon)/(A_{\mathrm P}\tau\log(1/\tau))$。
+
+若整次实验共用一个纵标 $\Gamma\sim\mu$，则各次探测**给定该纵标后条件独立**。当 $\tau\downarrow0$ 且 $N\tau^2\to c>0$ 时，由有界收敛定理，漏检概率 $\mathbb E_\mu[(1-p_\Gamma(\tau))^N]$ 趋于 $\mathbb E_\mu e^{-c\Gamma^2/4}$。由于 $\mu(\{0\})=0$，这个极限随 $c$ 从 $0$ 增至无穷而连续地由 $1$ 严格降至 $0$。令 $c_\varepsilon$ 为 $\mathbb E_\mu e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$ 的唯一解。漏检概率随 $N$ 单调不增，故取 $c_\varepsilon$ 两侧的常数夹逼可得 $N_\varepsilon\sim c_\varepsilon/\tau^2$。
 
 沿用上文完整带符号泊松谱律 $\mu$，在同一 $\tau$ 下做两次探测。设仪器能根据第一次的纵标 $g$，以概率 $w(g)$ 从 $2w\,d\mu$ 独立重抽第二次的纵标，否则保留 $g$。给定两个纵标后，探测试次条件独立。取 $B>0$ 使 $\rho=\mu(|g|>B)<1/4$。令 $w_0$ 在 $|g|\le B$ 时等于 $1/[2(1-\rho)]$，在谱尾等于零，再比较 $w_0$、常数 $1/2$ 和 $1-w_0$。三种方案的平均重抽概率都是 $1/2$，每条记录的边缘谱律都是 $\mu$。记单次点击率为 $m$，上文共用纵标时两次均点击的概率为 $M$，并置 $V=M-m^2$。若校准所得的 $m,V$ 满足 $8m^2+B^4\tau^4/16<V$，则以 $P_{00}$ 表示两次均未点击的概率，归一化漏检降幅 $(1-2m+M-P_{00})/V$ 在三种方案中分别落在 $[0,1/8)$、$\{1/2\}$ 和 $(7/8,1]$。
 
