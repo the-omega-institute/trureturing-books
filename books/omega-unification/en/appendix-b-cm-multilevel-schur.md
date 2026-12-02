@@ -603,6 +603,8 @@ $$
 
 Then $J_m^*Y=E$, $\|E-I\|\le1/10$, and $\det E=201/200$. The leading principal minors of $C_Y-R_Y^*R_Y/9$ are $763872371/32400000$ and $10243734371461/14400000000$, both positive. This criterion and the one for $Z_0$ are related exactly by congruence $E^*(\cdot)E$. The [exact rational diagnostics and receipt](https://gist.github.com/AlyciaBHZ/77f3a93e63eee6fb92d8b577500a6bdf/c26d9e177fb48e64abf636ea29a42d4e70f1c7ed) also check the entire block identity and square remainder. These computations illustrate the criterion; they are not acceptance of the actual CM matrices.
 
+Retaining carrier endpoint phases, the [localization argument](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) also gives $\|V_{\rm cross}\|<97/1024<1/10$ for arbitrarily many aligned carriers with independent complex envelopes. It controls arithmetic crossings; the same-carrier blocks, complete Gamma coupling and remaining complement must still be retained.
+
 The missing continuous input can also be stated explicitly. If $V_{10}\succeq-\nu_m I$ is proved on $Q_m$, any rational number satisfying
 
 $$
