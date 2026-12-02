@@ -948,6 +948,16 @@ At a common endpoint, $F\oplus G=\mathbf1_{C_0}$. Starting anywhere in $C_0$, th
 
 Swapping addresses gives the commutator $RLR^{-1}L^{-1}$. The three cosets form the abelian group $A_4/H$, so the coset always returns. The signed spinor returns to $+1$ precisely when the trigrams commute, which requires parallel imaginary vectors. For every $L$ exactly two of the eight choices for $R$ qualify. A return to $-1$ would require anticommutation. As both real parts equal $1/2$, this would force opposite imaginary vectors, in which case their product is $1$. Projective and signed identity thus coincide for the swapped protocol. Its coset closes on every input, while the spinor closes on one quarter of the equally weighted inputs.
 
+<a id="mirror-arc-swapped-gates-dark-port"></a>
+
+**When every path takes two ticks, can all 64 addresses cancel at one detection port?** `MODEL` Use the spinor $C(L,R)=RLR^{-1}L^{-1}$ from the [swapped-address protocol](#mirror-arc-prime-clocks-reused-trigram-returns). Give each row its own orthogonal address label $|j\rangle$. Assign orthogonal computational register labels $|C_j\rangle$ to the seven possible endpoints $1,\pm i,\pm j,\pm k$. Prepare $N$ rows with equal amplitudes, assign path phases $w_j=\pm1$, and form $N^{-1/2}\sum_j w_j|j\rangle|C_j\rangle$. Project the address register onto its uniform state $N^{-1/2}\sum_j|j\rangle$, counting a successful projection as a detection. The uniformly weighted address table has $N=64$. In a zero-driven preparation each positive ordinate keeps its own row label, including rows that select the same address.
+
+`ARGUED` Let $n_q$ count the rows ending at $q$ and put $b_q=\sum_{j:C_j=q}w_j$. The unnormalized successful amplitude is $\sum_q(b_q/N)|q\rangle$, giving detection probability $\sum_q b_q^2/N^2$. Bypassing the address projection and reading just the endpoint instead gives probability $n_q/N$ for $q$. Even with equal gate durations along all paths, these readings depend on how the experiment treats the address record and the path phases.
+
+Order the labels as $(1,+i,-i,+j,-j,+k,-k)$. Quaternion multiplication over the 64 addresses gives $n_q=(16,8,8,8,8,8,8)$. With all phases positive the address projection succeeds with probability $5/32$. Among successes the endpoint equals $1$ with probability $2/5$. Now take $w_j$ to be the product of the six signs in the imaginary coordinates of the two trigrams. All seven $b_q$ vanish, giving a dark port. This can be checked in the same enumeration by adding the sign product of each trigram pair to the bin for its commutator.
+
+For the addresses chosen by the first six primes at the first 128 positive ordinates, $n_q=(24,16,25,21,18,9,15)$. The sign-product weights give $b_q=(-2,6,-1,-1,2,1,-9)$ and detection probability $1/128$. All-positive phases give $79/512$. This finite path sum specifies its amplitudes, phases and projection. Relating its readout to a spacetime detector would require a physical implementation of those operations.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
