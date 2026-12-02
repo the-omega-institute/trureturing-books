@@ -51,6 +51,25 @@ The fixed-start normal clock has its own endpoint identity. We have $N_A\cdot N(
 
 `MODEL / ARGUED` If the schedule allows stops and instantaneous speed changes, insert a stationary wait of coordinate duration $w>0$ at arclength $s_0$ on each route, then resume the same symmetric moving schedule. The moving contributions still agree. During the wait $d\tau_i=n_i(s_0)\,dt$, with $n_1(s_0)=1+\varepsilon$ and $n_2(s_0)=1$. At their common arrival $(T+w,D)$ the first clock leads by exactly $\varepsilon w$.
 
+### Smooth traversal under an acceleration bound {#ou-induced-geodesic-smooth-traversal}
+
+`ARGUED` To bring both clocks smoothly to rest at every turn, collect $0,L,s_0,L-s_0$, every right-join arclength of either route, and their reflections about $L/2$. Sort the distinct values as $0=a_0<\cdots<a_m=L$. Set $h_j=a_{j+1}-a_j$ and $t_j=Ta_j/L$. Fix a smooth symmetric bump $\rho$ supported on $[0,1]$, positive on $(0,1)$ and of integral one. Its integral $\sigma(u)=\int_0^u\rho(v)\,dv$ increases strictly from zero to one, has all positive-order derivatives zero at both ends, and satisfies $\sigma(1-u)=1-\sigma(u)$. On $[t_j,t_{j+1}]$ use the same arclength on both routes,
+$$
+s(t)=a_j+h_j\,\sigma\!\left(\frac{t-t_j}{Th_j/L}\right),\qquad x_i(t)=\Gamma_i(s(t)).
+$$
+Reflected intervals have equal durations, so $s(T-t)=L-s(t)$ and $\dot s(T-t)=\dot s(t)$. Each geodesic leg is smooth up to its ends. By the chain rule every time derivative of positive order of $x_i$ in a local chart vanishes on approach to a partition time from either side. Thus both spatial paths are $C^\infty$ through every right turn.
+
+On each open interval $\Gamma_i$ is a unit-speed $g_B$-geodesic, so the spatial covariant acceleration of $x_i$ in coordinate time is $\nabla^{g_B}_t\dot x_i=\ddot s\,\Gamma_i'(s)$. It vanishes at partition times. On the full traversal,
+$$
+\|\dot s\|_\infty\le\frac{L\|\sigma'\|_\infty}{T},\qquad
+\|\nabla^{g_B}_t\dot x_i\|_{g_B}=|\ddot s|\le\frac{L^2\|\sigma''\|_\infty}{T^2\min_j h_j}.
+$$
+The finite partition has $\min_j h_j>0$. Given any cap $a_{\max}>0$, choose $T$ large enough that the speed bound is below $c$ and the acceleration bound is at most $a_{\max}$. Both worldlines are then timelike since $n_i\ge1$.
+
+In coordinate time the carried reading is $\tau_i(t)=\int_0^t\sqrt{n_i(s(v))^2-\dot s(v)^2/c^2}\,dv$, valid also at rest. Since $n_2(s(t))=n_1(s(T-t))$ and the speed is symmetric, $\dot\tau_2(t)=\dot\tau_1(T-t)$ and $\tau_1(T)=\tau_2(T)$. At $s=s_0$ the clocks are at rest and tick at $1+\varepsilon$ and $1$, respectively. At $T/2$ both reach $s=L/2$. Since $s_0+r<L/2$, only the first clock has crossed a lapse bump, so $\tau_1(T/2)>\tau_2(T/2)$.
+
+For the common wait, hold $s=s_0$ for $w>0$ and shift the rest of the schedule by $w$. All derivatives of positive order already vanish there, so the insertion is smooth and respects the cap. Time translation preserves the moving integrals. The wait adds $(1+\varepsilon)w$ and $w$, respectively, giving the first clock a lead of exactly $\varepsilon w$ at $(T+w,D)$.
+
 ## Common arcs and the information in a short first leg {#ou-induced-geodesic-short-leg-clock}
 
 A nonconstant acute normal arc and its inverse-Gauss image are geodesics of both metrics only for a waist arc or a pure meridian. For an oblique normal arc at normal unit speed, angular momentum $c=\cos^2\lambda\,\varphi'$ is constant. With $u=\cos\lambda$, the squared physical Clairaut constant would be
