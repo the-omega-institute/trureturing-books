@@ -1,0 +1,25 @@
+# Stability of Loop Comparisons with Three Selected Suffixes
+
+[Native directions and loop calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
+
+## Stability when each frame selects three suffixes {#ou-native-adaptive-suffix-stability}
+
+`ARGUED` Take the two rational native loops $g,h$ with the same clock reading and use their four two-letter suffixes $gg,gh,hg,hh$. Let $F\in V_L$ be a real readout, $L\ge1$, with $F_0=F-\int F$. At each frame $X_i$ choose any three suffixes and compare them along two connecting edges. Let $Q_i$ be the sum of the squared differences. If positive normalized weights $w_i$ satisfy the lower Gram bound $\sum_i w_iU(X_i)^2\ge a\|U\|_2^2$ on $V_{2L}$ for $a>0$, then
+
+$$
+\|F_0\|_2\le\frac{\sqrt{96(d_L-1)/a}}{\tau_L}\left(\sum_i w_iQ_i\right)^{1/2},
+\qquad
+\tau_L=\frac{4(1-s_2^2)}{(3+\sqrt5)(192\mathrm e)^{4L}}.
+$$
+
+Here $d_L=\dim V_L$ and $s_2<1$ is the norm of the fair two-step average on the Haar mean-zero space. If each raw reading has error at most $\eta$, add $2\sqrt2\,\eta$ to the measured weighted root-mean-square difference. [Two-step spectral gap and band-limited cubature](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing)
+
+Removing the common left factor from the four suffixes gives $1,d,e,ed$, where $d=g^{-1}h$ and $e=g^{-1}dg$. The readout differences on $(1,d)$ and $(e,ed)$ have the same Haar $L^2$ norm $A$. Fix a reference comparison for each triple using one of those edges and one crossing edge of norm $B$. The other edge of norm $A$ completes a four-point path of edge lengths $A,B,A$. The triangle inequality bounds the sum of the six squared pair norms by $8A^2+8AB+4B^2\le(6+2\sqrt5)(A^2+B^2)$. The same sum is eight times the mean squared difference of two independent fair suffixes, so it is at least $16(1-s_2^2)\|F_0\|_2^2$. The reference squared defect $Q_T$ therefore has Haar integral at least $\gamma\|F_0\|_2^2$, where $\gamma=8(1-s_2^2)/(3+\sqrt5)$.
+
+When $F_0\ne0$, each set on which $Q_T\le\tau_L\|F_0\|_2^2$ has Haar mass below $1/8$. Use axis-angle coordinates about a maximum of $Q_T$. Since the angle density $(1-\cos t)/\pi$ is at most $2/\pi$, a set of mass $1/8$ or more meets some axis circle in a subset of $0\le t\le\pi$ of angular measure at least $\pi/16$. The restriction of $Q_T$ has trigonometric degree at most $2L$. For degree $k$, a bound on such a subset of fraction $u$ of the full circle controls the full supremum with factor $(6\mathrm e/u)^{2k}$. To obtain this bound, choose $2k+1$ points separated by at least $\pi u/(2k+1)$ and interpolate the ordinary polynomial obtained by multiplication by $z^k$. With $u=1/32$ this puts the maximum below or equal to $\gamma\|F_0\|_2^2/2$, contradicting the integral lower bound. [Interpolation denominators and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280244991)
+
+Let $D$ sum the squared products of the two edge differences over the three perfect matchings of the four readings. Outside the four small-value sets, each consecutive triple of the sorted readings has span at least $\sqrt{\tau_L/2}\,\|F_0\|_2$. Matching the first to the third and the second to the fourth therefore gives $\int D\ge\tau_L^2\|F_0\|_2^4/8$. At each node, the three matchings use one edge each from the selected triple. The three internal squared differences sum to at most $3Q_i$, and each complementary squared difference is at most $4(d_L-1)\|F_0\|_2^2$. Each product of two edge differences belongs to $V_{2L}$, so the lower Gram bound gives $\sum_iw_iD(X_i)\ge a\int D$. Combining the inequalities proves the stability estimate.
+
+The inversion constant grows at least exponentially in bandwidth when it must hold for every permitted triple selection. Let $\delta_0>0$ be the least angle between the four suffix rotations and set $\rho=\cos^2(\delta_0/4)<1$. For $F_L(X)=((1+\operatorname{tr}X)/4)^L$, the four translated peaks have centers at least $\delta_0$ apart. At each frame at least three readings lie in $[0,\rho^L]$, and choosing them gives $Q_i\le2\rho^{2L}$. The Haar coordinate moments of a unit quaternion give mean-zero squared norm $\mathrm{Cat}_{2L}/4^{2L}-(\mathrm{Cat}_L/4^L)^2\asymp L^{-3/2}$. Thus any uniform inversion factor is at least a constant times $L^{-3/4}\rho^{-L}$, even with all four suffixes available. The rational loop pair here gives $\rho=29927/31250$.
+
+In the finite-height word law under classical RH, let $\delta$ be the total variation distance for complete words. Prefixes with fewer than three available suffixes have fair mass at most $2\delta$. Each excluded prefix is missing at least two suffixes and total variation bounds their fair mass. For uniform sampling of the retained fair prefixes, the Gram error on $V_{2L}$ is at most $s_n\sqrt{(d_{4L}-1)d_{2L}}+2\delta d_{2L}$, where $s_n$ is the contraction norm of the fair average at depth $n$. If the bound is below one, take $a$ to be one minus the bound. [Band-limited calibration from random prefixes](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-random-prefix-calibration)

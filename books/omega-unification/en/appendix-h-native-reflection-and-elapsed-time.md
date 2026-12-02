@@ -248,7 +248,7 @@ These conclusions assume exact relative weights $w$, known $\kappa$, and exact r
 
 ### Orbit return relaxation under the full Poisson mark law {#ou-native-poisson-return-relaxation}
 
-`ARGUED` Can the native source state approach uniformity at instruction epochs while its path retains memory of a hidden zero mark that is never redrawn? It can. Fix one complete finite signed orbit or complete ray orbit $O$, of size $d$, retaining all 64 addresses, the strict guard and address multiplicities. We derive the exact slow leading term of epoch returns, the Abel return term for the same source-holding clock, and a nonzero long-time averaged covariance of a bounded jump reading. Every result is conditioned on this fixed orbit; no limit is exchanged across different orbits.
+`ARGUED` Can the native source state approach uniformity at instruction epochs while its path retains memory of a hidden zero mark that is never redrawn? It can. Fix one complete finite signed orbit or complete ray orbit $O$, of size $d$, retaining all 64 addresses, the strict guard and address multiplicities. We derive the exact slow leading term of epoch returns, the Abel return term for the same source-holding clock, and a nonzero long-time averaged covariance of a bounded jump reading; the [pointwise native-time proof](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law) gives the same slow leading term. Results in this section are conditioned on the fixed orbit. The [exact baselines, sufficient controls, and rate obstruction for the whole original geometric preparation](appendix-h-native-pointwise-return.md#ou-native-geometric-return-baselines) are proved separately, without exchanging orbit limits here.
 
 **The actual mark tail comes first.** Use the [full signed Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md), with fixed $a>0$ and $u\in\mathbb R$. If the positive ordinate $\lambda$ has multiplicity $m_\lambda$, its absolute-mark mass is
 
@@ -349,7 +349,7 @@ $$
 \end{aligned}
 $$
 
-These are leading terms for Abel time averages. The proof makes no Tauberian inference of a sharp pointwise decay rate.
+These are leading terms for Abel time averages. The [pointwise return law](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law) follows from a separate product estimate on the actual duration layers; the Abel proof below supplies no Tauberian inference.
 
 **The exact holding-time transform.** Let $Q_z(t)_{xy}$ be the one-step probability of reaching $y$ from $x$ with duration $t$, summing addresses separately. Each $Q_z(t)$ is symmetric with row sum $f_{O,z}(t)$. Set
 
@@ -405,7 +405,7 @@ $$
 \sim\frac{\tau_{\min}}{\bar m_O}q(T).
 $$
 
-The bound $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ controls the difference directly, with no spectral moment assumption. Bounded transition probabilities and $\sum\alpha_\lambda=1$ justify all exchanges of Laplace integrals and mark sums. If the top graph is connected, its uniform positive gap also gives $\mathcal A_\alpha(s)=O(s)$, again without a pointwise time-decay assertion.
+The bound $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ controls the difference directly, with no spectral moment assumption. Bounded transition probabilities and $\sum\alpha_\lambda=1$ justify all exchanges of Laplace integrals and mark sums. If the top graph is connected, its uniform positive gap also gives $\mathcal A_\alpha(s)=O(s)$; its pointwise exponential bound follows separately from the [stopped-product proof](appendix-h-native-pointwise-return.md#ou-native-pointwise-boundaries).
 
 ### Observable jump memory after source-state relaxation {#ou-native-window-memory}
 
@@ -430,7 +430,7 @@ $$
 
 For the second identity multiply the first limit by $J_h(0)$, apply bounded convergence, use the conditional mean $h/m_z$, and subtract the square of the unconditional mean. Neither pointwise mixing nor nonarithmetic holding times are required; the Cesaro covariance is not a pointwise limit. The original full multiple-mark law gives strict positivity on every nonconstant-duration orbit: differentiating the finite sum gives $m'_z=-\operatorname{Var}_z(\tau)<0$, and both choices of $\alpha$ retain every mark. Constant-duration exceptions, single-mark preparations and the boundary $\kappa=0$ have zero variance. In general the exact criterion is whether $m_{\kappa\lambda}$ is constant almost surely under the chosen $\alpha$.
 
-This is an explicit observation consequence of the [persistent posterior](#ou-native-persistent-posterior-detail) and [stationary path memory](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory): vanishing epoch return excess and Abel return averages do not erase the common mark from distant jump windows. The result concerns complete rays on a fixed orbit. Body registration can hide jumps, and different orbits have no shared positive duration floor. Source holding, positive $w$, gain $\kappa$, time preparation and physical clock calibration remain specified `MODEL` contracts. RH supplies the arithmetic spectral positions; it selects none of these dynamical contracts and does not establish physical unification.
+This is an explicit observation consequence of the [persistent posterior](#ou-native-persistent-posterior-detail) and [stationary path memory](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory): vanishing epoch and [pointwise native-time return excess](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law) do not erase the common mark from distant jump windows. The result concerns complete rays on a fixed orbit. Body registration can hide jumps, and different orbits have no shared positive duration floor. Source holding, positive $w$, gain $\kappa$, time preparation and physical clock calibration remain specified `MODEL` contracts. RH supplies the arithmetic spectral positions; it selects none of these dynamical contracts and does not establish physical unification.
 
 <a id="ou-native-censored-epoch-filter-detail"></a>
 
