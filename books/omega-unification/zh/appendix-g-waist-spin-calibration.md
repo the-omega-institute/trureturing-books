@@ -417,6 +417,19 @@ $$
 
 `CERT` 取斜率列 $(1,-1,0,0)/8$、$(0,0,1,-1)/9$，参数域为 $[-1/4,1/4]^2$，则 $G_0=\operatorname{diag}(32,81/2)$。两组基准 $(1/2,1/8,3/16,3/16)$ 和 $(9/16,1/16,3/16,3/16)$ 都仅沿第一参数轴偏移。其 $\beta$ 分别为 $144/17$ 和 $256/17$，处于阈值 $17/2$ 的两侧。后一组在每个 $n\ge2$ 都提高增益，前一组保持原增益。[阈值推导和有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348484908)
 
+### 秩一修正造成多大的谱缺口？ {#ou-waist-affine-spectral-deficit}
+
+`ARGUED` 记 $H=G_0+vv^\top$，$\kappa_n=\lambda_{\max}(K_n)$，并沿用 $\Lambda=\lambda_{\max}(H)$、$\beta=\|v\|^2$。若 $H$ 的最高特征空间中有单位向量 $y\perp v$，则 $y^{\otimes n}$ 恰好达到上界 $\kappa_n=\Lambda^n$。否则最高特征值简单。取其单位向量 $y$，令 $a=|\langle v,y\rangle|^2>0$，则 $\kappa_n<\Lambda^n$，因为 $y^{\otimes n}$ 是 $H^{\otimes n}$ 唯一的最高特征方向，而修正项在这个方向上为正。
+
+在对称张量空间中，写 $e=y^{\otimes n}$、$u=v^{\otimes n}$，记 $w$ 为 $u$ 在 $e^\perp$ 上的投影，$B$ 为 $H^{\otimes n}$ 在 $e^\perp$ 上的限制。至少有两个参数时，记 $H$ 的次大特征值为 $\Lambda_2$。上一节的下界给出 $d_n=\Lambda^{n-1}(\Lambda-\Lambda_2)-\beta^n>0$ 时，$\kappa_n$ 严格超过 $\lambda_{\max}(B)=\Lambda^{n-1}\Lambda_2$。在此区间，秩一特征值方程 $1=\langle u,(H^{\otimes n}-\kappa_n I)^{-1}u\rangle$ 可沿 $e$ 与 $e^\perp$ 分解，得到
+
+$$
+\Lambda^n-\kappa_n
+=\frac{a^n}{1+\langle w,(\kappa_n I-B)^{-1}w\rangle}.
+$$
+
+因 $\|w\|^2=\beta^n-a^n$，右侧介于 $a^n/[1+(\beta^n-a^n)/d_n]$ 与 $a^n$ 之间。由 $\beta<\Lambda$，条件 $d_n>0$ 对充分大的 $n$ 成立，且两界除以 $a^n$ 后都趋于一。因此缺口渐近于 $a^n$，相对缺口渐近于 $(a/\Lambda)^n$。在单参数情形，补空间为空，缺口恒为 $a^n$。[秩一谱缺口推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351563736)
+
 ## 用五次完整绕行测量腰部的两个截面曲率 {#ou-body-holonomy-scaled-probe}
 
 `MODEL / ARGUED` 取腰点的纯纬向截面和一个经向截面，各做一个等臂直角测地三角形，用相同的实际边长 $\eta$。让同一指针沿边通过同一材料，每次绕行可选择相对增益 $g$。保度量联络是 $\nabla_XY+g\tau X\times Y$，其中标量 $\tau$ 沿边可积，在两截面的整个缩尺三角形族上有同一个绝对上界，每次通过同一点都复现。记正绕一圈的返回旋转为 $H_g$。先以单位增益正绕两圈，再以四倍增益正绕一圈，最后以三倍增益反绕两圈。同一安装下，五圈的乘积为 $W=H_3^{-2}H_4H_1^2$。整台仪器的方位可以未知。

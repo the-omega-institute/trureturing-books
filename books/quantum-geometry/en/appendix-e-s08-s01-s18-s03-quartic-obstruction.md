@@ -13,7 +13,7 @@ $$
 
 Assume $G\sim g\tau^4$ with $g>0$. A positive slack has a Puiseux leading term $s_i\sim b_i\tau^{a_i}$, $b_i>0$. For $s_i\equiv0$ set $a_i=+\infty$. A page is terminal if $a_i\ge4$. Criticality is a property of the *limiting page*. In the pinned reference coordinates of E.8.1.18 it means $U_i\cdot V_i\to-u_b$. Denote the actual oriented reference axis by $I_i(\tau)$ and its limit by $\bar I_i$. A line is unoriented, whereas an axis in a cone or a hemisphere keeps its orientation.
 
-There are only two possible allocations of the **critical** pages.
+The slack-order windows and small-turn trials leave at most the following two allocations of the **critical** pages. The open semicircle count also rules out the seven-critical allocation. [Exclusion of seven critical limits](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
 
 | Critical limits | Slack order $2$ | Slack order $3$ | Terminal critical pages |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ $$
  \end{aligned}
 $$
 
-In set notation $B$ denotes order-$3$ critical pages, while $B(W)$ is the book height. Windows with left endpoints just above $1$, just above $2$, and just below $3$ contain exactly $A$, $J\cup B$, and $D$, respectively, among critical pages. Finiteness of the orders lets us choose each window with untied endpoints. Thus $A,J\cup B,D,T$ each have at least two members and no common positive open hemisphere. An $A$ pair transfers to $J\cup D\cup T$, and a $D$ pair transfers to $T$. A rank-two $D$ triple has a terminal critical line in its plane. The disjoint sets $A,D$ account for at least four pages outside the terminal group, so the total number of terminal pages, including $N$, is at most four. Four total terminals give $p\le13/4$, excluding that count at quartic order. A terminal slack may be identically zero. [The four-terminal bound](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
+In set notation $B$ denotes order-$3$ critical pages, while $B(W)$ is the book height. Windows with left endpoints just above $1$, just above $2$, and just below $3$ contain exactly $A$, $J\cup B$, and $D$, respectively, among critical pages. Finiteness of the orders lets us choose each window with untied endpoints. Thus $A,J\cup B,D,T$ each have at least two members and no common positive open hemisphere. An $A$ pair transfers to $J\cup D\cup T$, and a $D$ pair transfers to $T$. A rank-two $D$ triple has a terminal critical line in its plane. The disjoint sets $A,D$ account for at least four pages outside the terminal group, so the total number of terminal pages, including $N$, is at most four. Four total terminals give $p\le3$, excluding that count at quartic order. A terminal slack may be identically zero. [The four-terminal bound](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal)
 
 In particular, when $J=\varnothing$ the right-of-$2$ window forces $|B|\ge2$. When $|J|=1$ it forces $|B|\ge1$. If $|J|=|B|=1$, their axes are opposite. This distinction will be needed even when $D$ itself is a pair.
 
@@ -125,7 +125,7 @@ Write tuples in the order $(|A|,|J|,|D|,|T|)$. The minima $(2,0,2,2)$ use six cr
 
 **$(2,0,3,2)$.** The cone test puts an opposite $B$ pair on the $A$ line $M$. If $L=M$ for the terminal pair, the third $D$ ray cannot supply both transverse signs. Otherwise choose $t_0\in M^\perp$ nonorthogonal to $L$, with strictly positive projection on the third $D$ axis if it is transverse to $M$. At $x=3-\varepsilon$ the $B$ pair retains its slacks and the terminals gain weakly. The third $D$ page gains strongly if transverse, retains its order-$3$ slack if parallel and in $B$, or retains its slack after projection onto its actual equator if parallel and in $H$. These margins also accommodate $N$.
 
-**$(3,0,2,2)$.** Here $D=B$, and its two pages are opposite on the terminal line $L$ by transfer. This allocation survives.
+**$(3,0,2,2)$.** Here $D=B$, and its two pages are opposite on the terminal line $L$ by transfer. This allocation satisfies the window constraints. A seven-critical limit violates the open semicircle count.
 
 ## Eight critical limits with three terminals
 
@@ -141,7 +141,7 @@ Since $A,D$ use at least two pages each, exactly one extra page goes into $A,J,D
 
 Let $L$ be the opposite terminal line. Distributing the two extra pages among $A,J,D$ beyond $(2,0,2)$ gives six tuples.
 
-**$(4,0,2,2)$.** Here $D=B$ and the pair lies on $L$ by transfer. This allocation survives.
+**$(4,0,2,2)$.** Here $D=B$ and the pair lies on $L$ by transfer. This allocation satisfies the window constraints. The two-pole test below rules out the two opposite pairs on one axis line.
 
 **$(3,1,2,2)$.** Transfer puts the $D$ pair on $L$. If $L$ lies outside $\operatorname{span}(A)$, take a normal of $\operatorname{span}(A)$ nonorthogonal to $L$ and choose its sign for the selected reference derivative of the $J$ page. At $x=2-\varepsilon$, $A$ retains its slacks by the small-drift bound, $J$ retains its slack by the signed derivative, and $D,T$ gain weakly. If $L$ lies inside $\operatorname{span}(A)$, the lone $J$ ray cannot fill the nonzero quotient.
 
@@ -157,9 +157,9 @@ If $B$ has at least two members, $D$ has at most one $H$ member. The first order
 
 ## The surviving circuits and the optimized exponent
 
-In each surviving allocation $B=D$ is an opposite pair on the terminal line $L$. The order-$2$ cone test puts $L$ in the lineality of the cone of selected strong $A$ axes. The cone of all $A$ axes therefore already equals the cone of all critical axes, since the additional rays belong to $L$. It is the full critical space of dimension $d=3$ or $d=2$, with exactly $d+1$ axes. They have a strictly positive dependence. For example, express the negative of each axis as a nonnegative combination of the axes and sum the resulting relations. Their rank is $d$, so the space of relations is one-dimensional, and the positive relation makes every proper subset linearly independent. Each proper subset thus generates a pointed cone. Since the strong $A$ cone contains a line, every $A$ page must have a selected strong branch. This gives the positive tetrahedral and triangular circuits in the table.
+In each allocation allowed by the window and cone tests, $B=D$ is an opposite pair on the terminal line $L$. The order-$2$ cone test puts $L$ in the lineality of the cone of selected strong $A$ axes. The cone of all $A$ axes therefore already equals the cone of all critical axes, since the additional rays belong to $L$. It is the full critical space of dimension $d=3$ or $d=2$, with exactly $d+1$ axes. They have a strictly positive dependence. For example, express the negative of each axis as a nonnegative combination of the axes and sum the resulting relations. Their rank is $d$, so the space of relations is one-dimensional, and the positive relation makes every proper subset linearly independent. Each proper subset thus generates a pointed cone. Since the strong $A$ cone contains a line, every $A$ page must have a selected strong branch. This gives the positive tetrahedral and triangular circuits in the table.
 
-For the optimized gap $\cos M_8(e)-u$, compactness and semialgebraic choice give a minimizing physical book for each sufficiently small $\tau>0$ and a convergent semialgebraic arc of such books after restriction. If $p_8=4$, that arc has one of the two allocations above.
+For the optimized gap $\cos M_8(e)-u$, compactness and semialgebraic choice give a minimizing physical book for each sufficiently small $\tau>0$ and a convergent semialgebraic arc of such books after restriction. If $p_8=4$, the open semicircle count excludes the seven-critical allocation. The arc must then have eight critical pages with the four $A$ axes forming the positive tetrahedral circuit above.
 
 ## Testing the two poles at a finite angle
 
@@ -286,4 +286,4 @@ If the lower limit of $G/\tau^2$ were zero, a subsequence would have $G=o(\tau^2
 
 ## Why is nine the minimum?
 
-In both slack allocations the four collinear pages have slack $o(\tau^2)$. The finite-angle endpoint gives $G\ge c\tau^2$, contradicting $G\sim g\tau^4$. Semialgebraic choice would supply such a physical arc if the optimized exponent were four. Thus eight pages have a strictly smaller exponent. Repeating a page preserves the free radius and defect, so every smaller page count is also excluded. The nine-page construction attains quartic order. Whether eight pages can beat cubic order and the value of their optimized leading coefficient remain open. [The nine-page quartic construction](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+In both slack allocations the four collinear pages have slack $o(\tau^2)$. The finite-angle endpoint gives $G\ge c\tau^2$, contradicting $G\sim g\tau^4$. Semialgebraic choice would supply such a physical arc if the optimized exponent were four. Thus eight pages have a strictly smaller exponent. Repeating a page preserves the free radius and defect, so every smaller page count is also excluded. The nine-page construction attains quartic order. Whether eight pages can beat cubic order and the value of their optimized leading coefficient remain open. [The nine-page quartic construction](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent) The early-axis constraint at lower slack orders further gives $p_8\le11/3$. [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)

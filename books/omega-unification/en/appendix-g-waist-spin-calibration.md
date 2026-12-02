@@ -417,6 +417,19 @@ When $v\perp E$, the threshold can be computed directly from $G_0$. We have $\La
 
 `CERT` Take slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/9$ and parameter domain $[-1/4,1/4]^2$, so $G_0=\operatorname{diag}(32,81/2)$. The baselines $(1/2,1/8,3/16,3/16)$ and $(9/16,1/16,3/16,3/16)$ tilt only along the first parameter axis. They give $\beta=144/17$ and $\beta=256/17$, respectively, on either side of the threshold $17/2$. The second baseline increases gain for every $n\ge2$, and the first leaves the gain equal to the matched-moment value. [Threshold derivation and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348484908)
 
+### How much does the rank-one correction reduce the top eigenvalue? {#ou-waist-affine-spectral-deficit}
+
+`ARGUED` Put $H=G_0+vv^\top$ and $\kappa_n=\lambda_{\max}(K_n)$, with $\Lambda=\lambda_{\max}(H)$ and $\beta=\|v\|^2$ as above. If the top eigenspace of $H$ contains a unit vector $y\perp v$, its power $y^{\otimes n}$ attains $\kappa_n=\Lambda^n$. Otherwise the top eigenvalue is simple. Let $y$ be its unit eigenvector and set $a=|\langle v,y\rangle|^2>0$. Then $\kappa_n<\Lambda^n$, because the rank-one term is positive on $y^{\otimes n}$, the only top eigendirection of $H^{\otimes n}$.
+
+On the symmetric tensor space, put $e=y^{\otimes n}$ and $u=v^{\otimes n}$. Let $w$ be the projection of $u$ onto $e^\perp$ and $B$ the restriction of $H^{\otimes n}$ to $e^\perp$. For at least two parameters write $\Lambda_2$ for the second eigenvalue of $H$. The preceding lower bound shows that if $d_n=\Lambda^{n-1}(\Lambda-\Lambda_2)-\beta^n>0$, then $\kappa_n$ exceeds $\lambda_{\max}(B)=\Lambda^{n-1}\Lambda_2$. In that interval the rank-one eigenvalue equation $1=\langle u,(H^{\otimes n}-\kappa_n I)^{-1}u\rangle$ splits along $e$ and $e^\perp$, giving
+
+$$
+\Lambda^n-\kappa_n
+=\frac{a^n}{1+\langle w,(\kappa_n I-B)^{-1}w\rangle}.
+$$
+
+Since $\|w\|^2=\beta^n-a^n$, the right-hand side lies between $a^n/[1+(\beta^n-a^n)/d_n]$ and $a^n$. The inequality $\beta<\Lambda$ makes $d_n>0$ for sufficiently large $n$. Both bounds divided by $a^n$ tend to one. Thus the deficit is asymptotic to $a^n$, and the relative deficit is asymptotic to $(a/\Lambda)^n$. With a single parameter the complement is empty and the deficit is exactly $a^n$. [Rank-one spectral deficit derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351563736)
+
 ## Measuring both waist curvatures with five complete traversals {#ou-body-holonomy-scaled-probe}
 
 `MODEL / ARGUED` Choose the angular section and a meridional section through the waist point. In each, form a right geodesic triangle with two equal legs of the same physical length $\eta$. Send one pointer along the edges through the same material, selecting a relative gain $g$ for each circuit. Its metric connection is $\nabla_XY+g\tau X\times Y$, where the scalar $\tau$ is integrable along each edge, has a common absolute bound over the entire family of shrinking triangles in both sections, and is repeatable at each position. Write $H_g$ for the rotation after one forward circuit. Make two forward circuits at unit gain, one forward circuit at four times that gain, and two reverse circuits at three times the gain. In a common mount the product is $W=H_3^{-2}H_4H_1^2$. The overall orientation of the instrument may be unknown.
