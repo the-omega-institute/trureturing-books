@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "47f5628e1976a063d4f41a38f21acdbe6a158cbe",
-  "pinned_at": "2026-12-02T10:34:56Z",
+  "commit": "aa670b10026cfa2d3c4fc63a6f74bafc0c75ce47",
+  "pinned_at": "2026-12-02T11:05:52Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14932,6 +14932,19 @@
       "statement_id": "sha256:3fd7a21edfbcbab67f68210ebcce0fc11fba19166510569af2ece042b6df68b2",
       "line": 36,
       "signature": "theorem rank_one_born_pairing_weight {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (rho : Matrix n n ℂ) (k : kappa) (phi psi : n -> ℂ) (hP : IsRecordMeasurement P) (hState : rho.PosSemidef ∧ Matrix.trace rho = 1) (hProjection : P k = Matrix.vecMulVec phi (star phi)) (hPureState : rho = Matrix.vecMulVec psi (star psi)) : recordWeight P rho k = ((‖star phi ⬝ᵥ psi‖ ^ 2 : ℝ) : ℂ) ∧ recordWeight P rho k = Matrix.trace (rho * P k) ∧ unreadState P rho = ∑ j, recordWeight P rho j • conditionalState P rho j"
+    },
+    "D5/S3/Observer/Conditioning/RetentionRiskCrossing.retention_crossing": {
+      "module": "D5/S3/Observer/Conditioning/RetentionRiskCrossing",
+      "name": "D5.S3.Observer.Conditioning.RetentionRiskCrossing.retention_crossing",
+      "kind": "theorem",
+      "statement_id": "sha256:d4eaf5a88e12d502fcfa9c225baff7ffbef2f26bd4331f5385c7c1ecfcf24d1e",
+      "line": 67,
+      "signature": "theorem retention_crossing (n : ℕ) (m v : ℕ → ℝ) (r : ℝ) : (r ≠ 1 → gap n m v r = (1-r)^n * (oddsPoly n m v).eval (r/(1-r))) ∧ ∀ l h : ℝ, 0 ≤ l → l < h → h ≤ 1 → (oddsPoly n m v).signVariations ≤ 1 → 0 < gap n m v l → gap n m v h < 0 → ∃ t ∈ Ioo l h, gap n m v t = 0 ∧ ∀ u ∈ Ioo (0:ℝ) 1, (gap n m v u = 0 ↔ u = t) ∧ (u < t → 0 < gap n m v u) ∧ (t < u → gap n m v u < 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection.unread_state_orthogonal_projection": {
       "module": "D5/S3/Observer/Conditioning/UnreadStateOrthogonalProjection",
