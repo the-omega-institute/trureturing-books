@@ -811,6 +811,18 @@ Q(u)\sim\frac{JC}{(\alpha+1)L^\alpha}u^{\alpha+1}\quad(u\downarrow0).
 $$
 The forward implication follows by integration. In reverse, the bounds give $H(y)\sim C y^{\alpha+1}/(\alpha+1)$. Fix $b>1$. The secant slopes of $H$ on $[y/b,y]$ and $[y,by]$ bound the nondecreasing function $F(y)$ from below and above. Take $y\downarrow0$ and then $b\downarrow1$ to obtain the stated coefficient. For $\alpha=0$, $C$ is the fraction running at exactly unit rate. The observed four-point difference $K(u)=Q(u)+O(u^3)$ preserves the equivalence for $0\le\alpha<2$. A cubic or higher-order onset requires accounting for the smooth background. This scan probes the rate distribution near its fast endpoint.
 
+<a id="clock-first-prime-spliced-tail"></a>
+
+**How does redrawing the path halfway through a tick change the prime spectrum?** `MODEL` Give each half a master duration $t/2$. Keep one sampled zero frequency $\Gamma$ for the whole path, independent of the clock rates. Sharing rate $X$ gives total phase $\Gamma tX$. With an independent midpoint redraw, the two rates $X_1,X_2$ have the same law and the phase is $\Gamma tS$, where $S=(X_1+X_2)/2$. For a proper-time realization, use two constant-speed loops returning to the same junction. Set each speed to $c\sqrt{1-X_i^2}$ and adjust the loop length to its sampled rate. Both protocols share the master duration and reunion events and give the same mean elapsed clock time. Use the unnormalized width-one paired-zero trace $Y$ below. Assume $F(y)=\Pr(1-X\le y)\sim C y^\alpha$ with $C>0,\alpha>0$.
+
+`ARGUED` The average rate is within $y$ of one exactly when the two rate deficits sum to at most $2y$. Put $D=1-X$. Conditional on $D\le s$, the distribution function $F(sv)/F(s)$ of $D/s$ tends to $v^\alpha$ for $0\le v\le1$. Monotonicity of the distribution functions and continuity of the limit give uniform convergence on the unit interval. Integrate the probability of the second deficit meeting the remaining allowance over the first deficit, then set $s=2y$. This gives
+$$
+\Pr(1-S\le y)\sim C^2(2y)^{2\alpha}\int_0^1(1-v)^\alpha\,d(v^\alpha).
+$$
+The integral is $\Gamma(\alpha+1)^2/\Gamma(2\alpha+1)$, where $\Gamma(\cdot)$ denotes the gamma function. By the [first-prime response of the fastest-clock tail](#jump-clock-first-prime-tail), the two prime contributions start at powers $\alpha+1$ and $2\alpha+1$. If $0<\alpha<1$, both precede the $O(u^3)$ smooth remainder in the four-point difference of the measured means.
+
+For the [uniform arc parameter](#jump-clock-arc-mixture-moments), $F(y)=\sqrt{y/(2-y)}$. Independent redraw gives $\Pr(1-S\le y)\sim\pi y/4$. Write $u=t-L\downarrow0$ after $L=\log2$ and use $J=L/\sqrt2$ as the unit. The leading term of the four-point difference $K(u)/J$ is $2u^{3/2}/(3\sqrt{2L})$ with a shared path and $\pi u^2/(8L)$ with a midpoint redraw. The measured exponent tests how the two halves are joined.
+
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
