@@ -23,7 +23,7 @@ $$
 \end{aligned}
 $$
 
-Lean 中展开 `Qform` 与 `eisNorm` 后由交换环策略 `ring` 一步核验。完整证明由 Lean 内核检查。
+冻结证明使用整数环上的多项式证书验证两边展开式相等。完整证明由 Lean 内核检查。
 :::
 
 为什么无论参数 $t \in \mathbb{Z}$ 怎么变，$\operatorname{Qform}(t, P, Q)$ 都能通过行列式为 $1$ 的整矩阵 $\begin{pmatrix} 1 & -(t+1) \\ 0 & 1 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{Z})$ 无损还原回 $x^2 + xy + y^2$？因为它的二次型判别式 $\Delta = b^2 - 4ac$ 被死死钉在了艾森斯坦六角晶格的基本判别式 $-3$ 上，连一丝一毫对 $t$ 的依赖都已在代数抵消中蒸发殆尽！
@@ -47,17 +47,17 @@ $$
 由于剪切变换 $(P, Q) \mapsto (P - (t+1)Q, Q)$ 在整数格 $\mathbb{Z} \times \mathbb{Z}$ 上拥有显式整系数逆变换 $(x, y) \mapsto (x + (t+1)y, y)$，整族无穷多个二次型 $\operatorname{Qform}(t, \cdot, \cdot)$ 在 $\mathbb{Z} \times \mathbb{Z}$ 上所能表出的整数集合，当场坍缩为同一个集合——艾森斯坦主范数型的值域！
 
 ::: {.corollary #cor-qform-range-eq-eisnorm title="单参数交越二次型族的值域恒等于艾森斯坦范数集" lean="D5/S3/PrimeForms/Crossing/CrossingNormForm.Qform_range_eq_eisNorm"}
-对任意整数 $t \in \mathbb{Z}$，映射 $(P, Q) \mapsto \operatorname{Qform}(t, P, Q)$ 在 $\mathbb{Z} \times \mathbb{Z}$ 上的值域（`Set.range`）恒等于艾森斯坦主范数型 $(x, y) \mapsto \operatorname{eisNorm}(x, y)$ 的值域：
+对任意整数 $t,n$，整数 $n$ 的两种表示满足
 
 $$
-\operatorname{ Set.range }\bigl(\lambda p : \mathbb{Z} \times \mathbb{Z} \Rightarrow \operatorname{Qform}(t, p.1, p.2)\bigr)
-\;=\;
-\operatorname{ Set.range }\bigl(\lambda p : \mathbb{Z} \times \mathbb{Z} \Rightarrow \operatorname{eisNorm}(p.1, p.2)\bigr).
+\bigl(\exists\,P,Q\in\mathbb Z,\ \operatorname{Qform}(t,P,Q)=n\bigr)
+\quad\Longleftrightarrow\quad
+\bigl(\exists\,x,y\in\mathbb Z,\ \operatorname{eisNorm}(x,y)=n\bigr).
 $$
 :::
 
 ::: proof
-对外延相等的两侧包含关系分别取证：（$\subseteq$）若 $n = \operatorname{Qform}(t, P, Q)$，由 [@thm-qform-eq-eisnorm] 知 $n = \operatorname{eisNorm}(P - (t+1)Q, Q)$，故 $n$ 属于右端值域；（$\supseteq$）若 $n = \operatorname{eisNorm}(x, y)$，取整点对 $(P, Q) = (x + (t+1)y,\; y) \in \mathbb{Z} \times \mathbb{Z}$，由 [@thm-qform-eq-eisnorm] 及整环消去 $(x + (t+1)y) - (t+1)y = x$ 知 $\operatorname{Qform}(t, x + (t+1)y, y) = \operatorname{eisNorm}(x, y) = n$，故 $n$ 属于左端值域。完整证明由 Lean 内核检查。
+若 $(P,Q)$ 表示 $n$，剪切把它送到 $(P-(t+1)Q,Q)$。由 [@thm-qform-eq-eisnorm]，这对整数的艾森斯坦范数为 $n$。反之，若 $\operatorname{eisNorm}(x,y)=n$，取 $(P,Q)=(x+(t+1)y,y)$。剪切的第一坐标化为 $x$，同一恒等式给出 $\operatorname{Qform}(t,P,Q)=n$。完整证明由 Lean 内核检查。
 :::
 
 ::: {.viz src="norm-lattice" preset="range" height="500"}
