@@ -666,6 +666,90 @@ Acceptance encloses logarithms, $\pi$ and cosines with integer interval endpoint
 
 This excludes a $17/2$ lower bound for the auxiliary whole-line form on the zero-coarse-mean subspace, even if required only for compact tests of length eighty. The test is not supported in $(0,10)$; the actual length-eighty CM form would also add arithmetic terms. It neither refutes the original length-ten gap nor supplies a negative direction for the actual CM form. The continuous $17/2$ bound with the original support remains unproved, and the residual acceptance below remains conditional on it.
 
+**A complete two-carrier test on the original interval.** At $m=524288$, one usable continuous target is $\mathfrak g(h)/2+\langle h,V_{10}h\rangle\ge-121\|h\|^2/40$ for every $h\in Q_m\mathcal H_{10}\cap\mathcal Q$. Together with the established $\tau_0(\pi m/10)>2795/100$ and $a_0>-103/50$, it would give $d>39/100$ above. The following accepts only an explicit $512$-dimensional subspace, retaining the complete Gamma kernel, all $322$ signed arithmetic terms and the three primitive corrections; the continuous kernel derivation remains manual (`ARGUED`).
+
+Set $\Delta=10/256$, $I_j=(j\Delta,(j+1)\Delta)$, and take
+
+$$
+t_p=\frac{m p\pi}{5},\qquad
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{I_j}(x)e^{it_px},
+\quad p\in\{1,2\},\quad0\le j<256.
+$$
+
+Each fine cell contains $p$ complete periods, and each envelope cell contains $2048p$. Thus these $512$ functions are orthonormal and their span $\mathcal S$ lies entirely in $Q_m\mathcal H_{10}$. The finitely many jumps after zero extension give an $O(v)$ squared translation difference, placing every column in the complete Gamma form domain. The two envelopes may have arbitrary, independent complex coefficients.
+
+**The Gamma cross kernel can be summed directly.** Write $\alpha=\alpha_\ell=\ell+1/2$, $u_\alpha=1-e^{-\alpha\Delta}$ and $z_{pq}(\alpha)=((\alpha-it_p)(\alpha-it_q))^{-1}$. Denote the Gamma form matrix in this basis by $G_{\mathcal S}$, and put
+
+$$
+E=G_{\mathcal S}-\operatorname{diag}(\tau_0(t_1)I,\tau_0(t_2)I).
+$$
+
+Each exponential kernel contributes $2\|f\|^2/\alpha-\iint e^{-\alpha|x-y|}\overline{f(x)}f(y)\,dx\,dy$ to the form. Since the carrier phase is $1$ at every cell endpoint, splitting a same-cell integral into two triangles and separating the different-cell integrals gives the complete block Toeplitz coefficients:
+
+$$
+\begin{aligned}
+E_0^{pq}&=\frac2\Delta\operatorname{Re}
+             \sum_{\ell=0}^{\infty}u_\alpha z_{pq}(\alpha),\\
+E_d^{pq}&=-\frac1\Delta\sum_{\ell=0}^{\infty}
+ e^{-\alpha(d-1)\Delta}u_\alpha^2z_{pq}(\alpha)
+ \quad(1\le d<256),\\
+E_{-d}^{pq}&=\overline{E_d^{qp}}.
+\end{aligned}
+$$
+
+Here $d$ is the column cell index minus the row cell index; orthogonality removes the same-cell mass term when $p\ne q$. Each carrier block has absolute row sum at most $4\Delta^{-1}\sum_\ell(\alpha_\ell^2+t_1^2)^{-1}$: the same-cell term contributes at most half, and the geometric series over positive and negative cell distances contributes at most the other half. Summing over both carriers and comparing a decreasing function with its integral gives
+
+$$
+\|E\|\le\frac8\Delta\left(\frac1{t_1^2}+\frac\pi{2t_1}\right)
+ <\frac1{1000}.
+$$
+
+The right side uses $t_1>327680$. These absolutely convergent series retain the infinite Gamma tail throughout.
+
+**The arithmetic cross kernel is also retained.** For any $p,q$, its matrix entries are exactly
+
+$$
+V_{ij}^{pq}=\frac1{2\Delta}\sum_n a_n
+ \sum_{\varepsilon=\pm1}e^{i\varepsilon t_qr_n}
+ \int_{I_i\cap(I_j-\varepsilon r_n)}
+                 e^{i(t_q-t_p)x}\,dx.
+$$
+
+An empty intersection contributes zero. For $p\ne q$, the integral with endpoints $a,b$ is $(e^{i(t_q-t_p)b}-e^{i(t_q-t_p)a})/(i(t_q-t_p))$, with absolute value at most $2/|t_q-t_p|$. Each directed translation meets at most two envelope cells, so both row and column sums give
+
+$$
+\|V^{12}\|\le\frac{4\sum_n|a_n|}{\Delta(t_2-t_1)}
+ <\frac1{32},\qquad \sum_n|a_n|<97.
+$$
+
+The last sum concerns the uncombined coefficients, rather than the operator norm. Each diagonal carrier block $V^{pp}$ is Hermitian Toeplitz. Put $s_n=\lfloor r_n/\Delta\rfloor$ and $\theta_n=r_n/\Delta-s_n$; its positive-distance coefficients are
+
+$$
+b_{p,d}=\frac12\sum_n a_ne^{it_pr_n}
+ \left((1-\theta_n)\mathbf1_{d=s_n}
+                   +\theta_n\mathbf1_{d=s_n+1}\right),
+\qquad 1\le d<256.
+$$
+
+Every $r_n>\Delta$, so the diagonal vanishes; negative distances take conjugates. The [integer-interval program and complete rational receipt](https://gist.github.com/AlyciaBHZ/ba0c99835ccbfcadfc81242433bdc8e2/6863eb9739a8b30d2e0000c6aff89b2eb245a3b8) round the coefficients with $D=2^{30}$ to Hermitian matrices $Q_p$ over Gaussian integers, proving $\|V^{pp}-Q_p/D\|<1/4000000$. Arbitrary-precision integer matrix products and upward-rounded integer square roots bound the absolute row sums of $Q_p^2$:
+
+| Carrier $p$ | Upper bound for $\max_i\sum_j|(Q_p^2)_{ij}|$ |
+| --- | ---: |
+| $1$ | $113829273726151219082$ |
+| $2$ | $108168343730964712525$ |
+
+Since $Q_p$ is self-adjoint, $\|Q_p/D\|^2\le D^{-2}\max_i\sum_j|(Q_p^2)_{ij}|$. These integer bounds and the coefficient errors prove $\|V^{11}\|,\|V^{22}\|<10$. Acceptance encloses logarithms, $\pi$, sines and cosines with integer endpoints; it uses neither numerical eigenvalues nor numerical quadrature.
+
+The same program proves $\tau_0(t_1)>2933/100$ using the first $2048$ positive Gamma terms and the complete decreasing integral tail; also $\tau_0(t_2)\ge\tau_0(t_1)$. Combining both self-adjoint diagonal blocks with the complete cross block gives, for every nonzero $h\in\mathcal S$,
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-10-\frac1{2000}-\frac1{32}
+ >\frac92>-\frac{121}{40}.
+$$
+
+Thus no superposition of arbitrary complex envelopes on the smallest adjacent carrier pair refutes the proposed mixed floor. Other carrier pairs and arbitrary fine-cell tail vectors remain outside this acceptance. The mixed floor on all of $Q_{524288}$, the actual trial's complete Gram acceptance and the continuous CM gap $17/2$ remain unproved. This is finite-space acceptance within the original support; it supplies no new proof of RH, general Hecke/Dedekind/Artin GRH or zero simplicity.
+
 Finite-precision acceptance follows the preceding Gamma trial-solve argument. Suppose
 
 $$

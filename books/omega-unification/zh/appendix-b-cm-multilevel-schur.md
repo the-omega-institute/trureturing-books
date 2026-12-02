@@ -666,6 +666,90 @@ $$
 
 这排除了辅助整轴形式在零粗格均值子空间上的 $17/2$ 下界，即使只要求它覆盖长度八十的紧支撑测试。该测试不支撑在 $(0,10)$ 内；真实长度八十 CM 形式还会增加算术项。它既不反驳原来的长度十谱隙，也不提供真实 CM 形式的负方向。保持原支撑的连续 $17/2$ 下界仍待证明，下面的残差验收依然以它为条件。
 
+**原区间上的完整双载波测试。** 在 $m=524288$ 时，一个可用的连续目标是 $\mathfrak g(h)/2+\langle h,V_{10}h\rangle\ge-121\|h\|^2/40$，对所有 $h\in Q_m\mathcal H_{10}\cap\mathcal Q$ 成立。结合已有的 $\tau_0(\pi m/10)>2795/100$ 与 $a_0>-103/50$，它会给出上述 $d>39/100$。下面仅验收一个明确的 $512$ 维子空间，保留完整 Gamma 核、全部 $322$ 个带符号算术项及三个本原修正；连续核推导仍是手工论证（`ARGUED`）。
+
+令 $\Delta=10/256$、$I_j=(j\Delta,(j+1)\Delta)$，并取
+
+$$
+t_p=\frac{m p\pi}{5},\qquad
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{I_j}(x)e^{it_px},
+\quad p\in\{1,2\},\quad0\le j<256.
+$$
+
+每个细格有 $p$ 个完整周期，每个包络格有 $2048p$ 个完整周期。因此这 $512$ 个函数正交归一，其张成空间 $\mathcal S$ 完全包含在 $Q_m\mathcal H_{10}$ 中。零延拓后的有限个跳跃给出 $O(v)$ 的平移平方差，所以各列都在完整 Gamma 形式定义域内。两个包络的系数可以是任意、彼此独立的复数。
+
+**Gamma 交叉核可直接求和。** 写 $\alpha=\alpha_\ell=\ell+1/2$、$u_\alpha=1-e^{-\alpha\Delta}$、$z_{pq}(\alpha)=((\alpha-it_p)(\alpha-it_q))^{-1}$。记 $G_{\mathcal S}$ 为此基下的 Gamma 形式矩阵，令
+
+$$
+E=G_{\mathcal S}-\operatorname{diag}(\tau_0(t_1)I,\tau_0(t_2)I).
+$$
+
+每个指数核对形式的贡献为 $2\|f\|^2/\alpha-\iint e^{-\alpha|x-y|}\overline{f(x)}f(y)\,dx\,dy$。利用全部格端点处的载波相位为 $1$，在相同格内分成两个三角形，在不同格上分离两个积分，得到完整的块 Toeplitz 系数：
+
+$$
+\begin{aligned}
+E_0^{pq}&=\frac2\Delta\operatorname{Re}
+             \sum_{\ell=0}^{\infty}u_\alpha z_{pq}(\alpha),\\
+E_d^{pq}&=-\frac1\Delta\sum_{\ell=0}^{\infty}
+ e^{-\alpha(d-1)\Delta}u_\alpha^2z_{pq}(\alpha)
+ \quad(1\le d<256),\\
+E_{-d}^{pq}&=\overline{E_d^{qp}}.
+\end{aligned}
+$$
+
+这里 $d$ 是列格号减行格号；$p\ne q$ 的同格质量项因正交性消失。每个载波块的绝对行和不超过 $4\Delta^{-1}\sum_\ell(\alpha_\ell^2+t_1^2)^{-1}$：同格项贡献至多一半，正负格距的几何级数贡献至多另一半。对两个载波求和，再用递减函数的积分比较，得到
+
+$$
+\|E\|\le\frac8\Delta\left(\frac1{t_1^2}+\frac\pi{2t_1}\right)
+ <\frac1{1000}.
+$$
+
+右侧使用 $t_1>327680$；这些绝对收敛的级数保留了无限 Gamma 尾，并未把它截去。
+
+**算术交叉核同样保留。** 对任意 $p,q$，其矩阵元恰为
+
+$$
+V_{ij}^{pq}=\frac1{2\Delta}\sum_n a_n
+ \sum_{\varepsilon=\pm1}e^{i\varepsilon t_qr_n}
+ \int_{I_i\cap(I_j-\varepsilon r_n)}
+                 e^{i(t_q-t_p)x}\,dx.
+$$
+
+空交集的积分取零。若 $p\ne q$，端点为 $a,b$ 的积分为 $(e^{i(t_q-t_p)b}-e^{i(t_q-t_p)a})/(i(t_q-t_p))$，绝对值不超过 $2/|t_q-t_p|$。每个带方向的平移至多与两个包络格相交，故行和、列和同时给出
+
+$$
+\|V^{12}\|\le\frac{4\sum_n|a_n|}{\Delta(t_2-t_1)}
+ <\frac1{32},\qquad \sum_n|a_n|<97.
+$$
+
+后一个和是未合并系数的绝对和，不是算子范数。对角载波块 $V^{pp}$ 是 Hermitian Toeplitz 矩阵。令 $s_n=\lfloor r_n/\Delta\rfloor$、$\theta_n=r_n/\Delta-s_n$，其正格距系数为
+
+$$
+b_{p,d}=\frac12\sum_n a_ne^{it_pr_n}
+ \left((1-\theta_n)\mathbf1_{d=s_n}
+                   +\theta_n\mathbf1_{d=s_n+1}\right),
+\qquad 1\le d<256.
+$$
+
+所有 $r_n>\Delta$，故对角元为零，负格距取共轭。[整数区间程序与完整有理收据](https://gist.github.com/AlyciaBHZ/ba0c99835ccbfcadfc81242433bdc8e2/6863eb9739a8b30d2e0000c6aff89b2eb245a3b8)以 $D=2^{30}$ 将系数取整为 Hermitian 高斯整数矩阵 $Q_p$，并证明 $\|V^{pp}-Q_p/D\|<1/4000000$。任意精度整数矩阵乘法及整数平方根上取整给出 $Q_p^2$ 的绝对行和上界：
+
+| 载波 $p$ | $\max_i\sum_j|(Q_p^2)_{ij}|$ 的上界 |
+| --- | ---: |
+| $1$ | $113829273726151219082$ |
+| $2$ | $108168343730964712525$ |
+
+因为 $Q_p$ 自伴，$\|Q_p/D\|^2\le D^{-2}\max_i\sum_j|(Q_p^2)_{ij}|$。这两个整数上界连同系数误差证明 $\|V^{11}\|,\|V^{22}\|<10$。验收用整数端点包围对数、$\pi$、正弦及余弦；不使用数值特征值或数值积分。
+
+同一程序以 Gamma 的前 $2048$ 个正项和完整递减积分尾证明 $\tau_0(t_1)>2933/100$；$\tau_0(t_2)\ge\tau_0(t_1)$。将两个自伴对角块与完整交叉块合并，得到对每个非零 $h\in\mathcal S$，
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-10-\frac1{2000}-\frac1{32}
+ >\frac92>-\frac{121}{40}.
+$$
+
+因此最小相邻载波对的任意复包络叠加都不能反驳所提混合下界。其他载波对和任意细格尾向量尚未由此覆盖；全 $Q_{524288}$ 的混合下界、实际试解的完整 Gram 验收及连续 CM 谱隙 $17/2$ 仍待证明。这是原支撑内的有限空间验收，不提供新的 RH、一般 Hecke／Dedekind／Artin GRH 或零点单重性证明。
+
 具体有限精度验收与前面的 Gamma 试解类似。设
 
 $$
