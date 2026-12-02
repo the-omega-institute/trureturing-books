@@ -121,7 +121,7 @@ $$
 
 ## 用一次符号比较读出共同素数相位 {#ou-shared-phase-cycle-agreement}
 
-`MODEL` 在同一试验内，将同一深度二双侧门字作用两次。用 $Y_x$ 表示初始射线 $[x]$ 和两个后继射线两两正交的事件。取 $0<\epsilon\le1$，将六个门偏移相对于六维环面上归一化 Haar 测度的密度设为 $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$。六个时钟共用正零点纵标 $g$，令 $A=g\log(77/6)$。载波相位为 $\theta_p=g\log p$，故 $\theta_2+\theta_3-\theta_7-\theta_{11}=-A$。以实际相位 $t=\theta+v$ 换元，密度中的余弦成为 $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$。正交事件关于各个相位是偶函数，故
+`MODEL` 在同一试验内，将同一深度二双侧门字作用两次。初始射线 $[x]$ 取十二条射线之一，其代表元为 $1,i,j,k$ 和 $1\pm i\pm j\pm k$，三个符号独立选取。用 $Y_x$ 表示这条射线与两个后继射线两两正交的事件。取 $0<\epsilon\le1$，将六个门偏移相对于六维环面上归一化 Haar 测度的密度设为 $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$。六个时钟共用正零点纵标 $g$，令 $A=g\log(77/6)$。载波相位为 $\theta_p=g\log p$，故 $\theta_2+\theta_3-\theta_7-\theta_{11}=-A$。以实际相位 $t=\theta+v$ 换元，密度中的余弦成为 $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$。正交事件关于各个相位是偶函数，故
 
 $$
 \Pr(Y_x=1\mid A,\phi)=P_0+\epsilon h_x\cos(A-\phi),\qquad
