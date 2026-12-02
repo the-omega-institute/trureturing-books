@@ -45,6 +45,7 @@
 - [Chapter 14 The 624 Internal Channels, Local Memory Rank, and Inverse-Identifiability Limits](ch14-624-channels-and-memory-rank.md)
 - [Chapter 15 The Four-Question Balance Sheet, Five Structural Tensions, and the Open Roadmap](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
+    - [Using One Zero to Prepare the Seed and Gate Address](ch15-s05-s01-one-zero-gate-and-seed.md)
 
 # Coda and Appendices
 
@@ -65,6 +66,7 @@
     - [Reunion readings of a local clock field](ch03-s04-mirror-clock-resolution.md)
     - [Finite Signed Hopf Transport from Two Comparisons](ch03-s04-s01-finite-signed-hopf-grid.md)
     - [C.7.2 Orthogonal Gate Paths and Endpoint Readouts](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
+      - [Midpoint Reports with a Limited Endpoint Label](ch03-s04-s18-s01-midpoint-endpoint-label-budget.md)
     - [C.7.3 Three Exposures, Finite Spectral Windows and Clock Sharing](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
   - [C.8 Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md)
   - [C.9 Zero-Spectrum Readouts and Prime Smoothing](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
@@ -119,6 +121,8 @@
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)
     - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
+    - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
+    - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)
@@ -131,6 +135,7 @@
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
     - [Fresh Calls for Equal-Time Holonomy Readout](appendix-a-holonomy-fresh-calls.md)
     - [First Visible Order and Optimal Native Slot Readout](appendix-a-ordered-mark-native-optimum.md)
+    - [TFT Rotation Axes, Parity Retention, and Complete-Call Risk](appendix-g-tft-rotation-parity.md)
     - [Recovering Clock Rates from Arrival Proper Time](appendix-a-clock-rate-inversion.md)
     - [Recovering the Slow-Route Lapse from Threshold Curvature](appendix-a-clock-threshold-second-response.md)
     - [Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)

@@ -496,3 +496,65 @@ On each of the four mountings and each assignment of three or four edges to the 
 ~~~sh
 python3 books/omega-unification/replay/waist-four-three-rational-scan.py
 ~~~
+
+## A Gaussian prime contrast at height 15 {#ou-waist-gaussian-early-contrast}
+
+Use the two fixed-start clock readings at the common early exposure established for the eight algebraic synchronized pairs. Put $\delta=C_1-C_2$. For the existing centered Gaussian prime observer
+$
+R_v(c)=-2\sum_{\gamma>0}m_\gamma e^{-v\gamma^2/2}\cos(c\gamma)
+$
+define $V_{v,H}(\delta)=R_{v,H}(\delta)-R_{v,H}(0)$, with $R_{v,H}$ retaining $0<\gamma\le H$. The full $V_v$ uses the absolutely convergent Gaussian series, by the $O(T\log(T+2))$ zero count. The same-ordinate squared chord identity gives
+$
+V_{v,H}(\delta)=\sum_{0<\gamma\le H}m_\gamma e^{-v\gamma^2/2}
+       |e^{i\gamma C_1}-e^{i\gamma C_2}|^2 .
+$
+Every term is nonnegative. At $v=1/64,\ H=15$ the first marked ordinate alone gives $V_{v,15}(\delta)>e^{-225/128}q_*^2$, where $q_*=23395739136/6726183492925$ is the uniform early chord bound. For $x=225/128$, the exponential is bounded above by $\sum_{j=0}^6 x^j/j!+x^7/(7!(1-x/8))<6$. Hence $V_v(\delta)\ge V_{v,15}(\delta)>q_*^2/6>1/500000$ in all eight cases. At the synchronized terminal readings $\delta=0$ and both contrasts vanish.
+
+In the prime formula, $V_v(\delta)$ evaluates the same centered observer at the signed clock difference and at zero. Equivalently it compares the two route phases at a common registered ordinate. The frozen RH input supplies the critical-line phases and the conjugate-paired Gaussian formula. Applying the contrast requires a device that retains that common phase reference or supplies the interior clock difference to the existing observer. [Gaussian prime observer](ch03-s04-s04-prime-frequency-clock-filters.md) · [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+On the whole interval $0\le d\le1/15$, termwise differentiation of the finite sum gives $V_{1/64,15}'(d)>40d$ for $d>0$. Each retained derivative is nonnegative since $\gamma d\le1$, and the first supplies the bound using $\sin(\gamma_1d)\ge2\gamma_1d/\pi$, $\gamma_1>14$, and $e^{-225/128}>1/6$. It follows that
+$
+|V_{1/64,15}(d_1)-V_{1/64,15}(d_2)|\ge20|d_1^2-d_2^2|.
+$
+Thus the contrast determines the clock-gap magnitude on this interval with a quadratic lower sensitivity at zero. Each of the eight early comparisons lies in the interval.
+
+The relative clock also has an exact finite prime-power representation. The two early overlaps are rational, so write $F_2/F_1=N_+/N_-$ in lowest terms. Then
+$
+\delta=\log(F_2/F_1)
+ =\sum_p v_p(N_+)\log p-\sum_p v_p(N_-)\log p,\qquad
+e^{i\gamma\delta}=\prod_p e^{i\gamma\log(p^{v_p(N_+)})}
+                        \prod_p e^{-i\gamma\log(p^{v_p(N_-)})},
+$
+where each product uses its nonzero valuations. For the eight comparisons the replay verifies both factorizations, with at most nine signed prime-power factors per pair and maximum individual prime power $701020794319$. This bound is on the integer factors used to represent the clock difference. The spectral cutoff in the contrast remains $15$. If each unit factor has chord error at most $\varepsilon$, telescoping the products gives an error at most $9\varepsilon$ in the relative unit phase.
+
+Across the eight rows there are $31$ distinct primes. A registered phase table can assign each prime the two symbols $e^{i\gamma\log p}$ and $e^{-i\gamma\log p}$. These use $62$ labels. Including the identity uses $63$ of the $64$ available labels. Repeating a symbol according to its exponent realizes each relative phase using at most ten symbols. The assignment requires those prime phases as the registered symbol actions.
+
+### An isolated prime window reads the early overlap
+
+Let $L=\log2$, $d=\log(9/8)$, and $g=d/8$. For $a>0$, put $T_a(x)=(1-|x|/a)_+/a$, the triangular probability density on $[-a,a]$, and set $K=T_d*T_g$. Calibrate the input overlap $F\in[-1,1]$ to the center $\ell(F)=L+d/2+dF/4$. Define
+$
+M(F)=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}K(\log n-\ell(F)).
+$
+For $x=\ell(F)-L\in[d/4,3d/4]$, every $x-y$ with $|y|\le g$ is on the positive linear part of $T_d$. The zero mean of $T_g$ gives $K(x)=(d-x)/d^2$. The union of the prime windows over $F\in[-1,1]$ is $[L-7d/8,L+15d/8]$, inside $(0,\log3)$, by $2^8 8^7>9^7$ and $2^8 9^{15}<3^8 8^{15}$. Thus its only prime-power term is $n=2$, and
+$
+M(F)=\kappa(2-F),\qquad \kappa=\frac{\log2}{4d\sqrt2}.
+$
+The inverse has Lipschitz constant $1/\kappa$. At the eight early comparisons $|F_1-F_2|\ge2626052352/6726183492925$, so $|M(F_1)-M(F_2)|>0.0004061649$.
+
+For the spectral formula write $w_a(t)=\operatorname{sinc}^2(at/2)$ and $h_\ell(t)=w_d(t)w_g(t)\cos(\ell t)/\pi$. Its angular Fourier transform is $K(u-\ell)+K(u+\ell)$. It is even and entire with fourth-power decay on horizontal strips. The book's Guinand–Weil formula then gives $M(F)=\pi[A(h_\ell)-\sum_\gamma h_\ell(\gamma)]$, with the specified pole and gamma background $A$ and both signed ordinates. The arithmetic side has one term. The formula's spectral sum is the full one. [Fourier and explicit-formula normalization](appendix-c.md#ou-overlapping-prime-power-windows)
+
+Each initial overlap $F(s)$ on the waist has $|F'(s)|\le1$ in angular arclength. Independent exposure shifts of at most $\eta_0=1/4000000$ keep both samples before the first corner, since $1/64-2\arctan(1/128)>\eta_0$ by the alternating arctangent expansion. The perturbed prime gap exceeds $0.0004056447$. On $F\in[1/2,1]$, the decoded normalized first-zero phase $\exp(-i\gamma_1\log(2-M/\kappa))$ has Lipschitz constant at most $30/\kappa$ in the prime reading. This observer uses a calibrated transfer from the actual interior overlap to $\ell(F)$.
+
+### A signed phase distinguishes both departure directions
+
+For each pinned mounting, consider arbitrary suffixes starting along the two prescribed right-join lines and with first edges longer than $s_*=2\arctan(1/128)$. In the pullback frame put $w_i=A\times u_i$ for the two reference directions. At the common exposure the four choices of signs $\sigma_0,\sigma_1\in\{-1,1\}$ give rational overlap ratios
+$
+R_{\sigma_0,\sigma_1}=
+\frac{(E\cdot A)\cos s_*+\sigma_1(E\cdot w_1)\sin s_*}
+     {(E\cdot A)\cos s_*+\sigma_0(E\cdot w_0)\sin s_*}.
+$
+In every mounting the four ratios are distinct, with pairwise distance greater than $1/1250$. At the first zero the phase values $e^{i\gamma_1\log R_{\sigma_0,\sigma_1}}$ have pairwise chord distance greater than $1/100$. Thus a signed relative phase measurement with registered first-zero reference and chord error below $1/200$ recovers both signs. The test uses no edges after the common exposure.
+
+~~~sh
+python3 books/omega-unification/replay/waist-gaussian-early-contrast.py
+~~~
