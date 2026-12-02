@@ -111,6 +111,7 @@
     - [H.1.1 有限体积读数的速率矩与曲率辨号](appendix-h-regge-volume-readings.md)
   - [H.2 有限温转移谱的辨识与误差](appendix-a-transfer-spectrum.md)
     - [H.2.1 原生圆弧路径的反射正性与真实用时](appendix-h-native-reflection-and-elapsed-time.md)
+    - [H.2.2 具有正反射型的随机化 Hopf 读数](appendix-h-randomized-hopf-readout.md)
     - [半圆停向的固定时延检验](appendix-h-stopped-semicircle-test.md)
 - [附录 I 自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书](appendix-i.md)
   - [I.1 惯性素数处的局部系数界](appendix-b-inert-theta-coefficients.md)
