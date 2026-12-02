@@ -899,6 +899,22 @@ This threshold uses chord distances between unit direction vectors.
 
 For three distinct target lines, the three dot products are either all negative or have exactly one negative entry. With all signs negative the two Gram matrices share eigenvectors, giving singular-value sum $(\sqrt5+4\sqrt2)/3$. With one negative pair, the difference of its two index vectors gives eigenvalue $8/9$. The other two eigenvalues have sum $7/3$ and product $40/81$, since $\operatorname{tr}(AG)=29/9,\ \det A=20/27,\ \det G=16/27$. The singular-value sum is $S=(2\sqrt2+\sqrt{21+4\sqrt{10}})/3>2.876$. With exactly two coincident target lines the rank is at most two and $\operatorname{tr}(AG)\le37/9$, so the sum is at most $\sqrt{74}/3<2.868$. If all three coincide the sum is at most $\sqrt5$. Maximizing over these cases gives $\delta^2=2-2S/3$. If the instrument's RMS chord error is strictly below $\delta/2$, the error neighborhoods of this triple and of the entire common-native-frame family are disjoint.
 
+<a id="mirror-native-cyclic-test-three-path-frames"></a>
+
+**Can an observer read the obstruction to a shared frame without an absolute direction reference?** `MODEL` Compare the [two triples with squared pair overlaps $1/9$](#mirror-native-body-axis-shared-frame). The native triple has dot-product cycle $B=-1/27$ and the other has $B=+1/27$. In each trial apply the same uniformly random spatial rotation to all three axes. Choose each path's sense of rotation independently and fairly. Hold the frame and senses fixed within the trial and redraw them in the next trial. Each path acts on a spin through a third-turn.
+
+`ARGUED` Access to two paths gives the same joint channel law in both models. The two unoriented axes have the same angle, so a proper rotation can map one pair of lines to the other. The uniform frame absorbs that rotation and the independent senses absorb any sign changes of the representatives. Thus even repeated measurements of the two chosen paths have identical outcome laws when every classical branch visits at most two distinct labels in a trial. The argument uses the refreshed frame protocol.
+
+Use each path once on one of three maximally entangled spin pairs to produce three Choi states. In the scalar and imaginary quaternion basis state $j$ is $\frac12|0\rangle\pm\frac{\sqrt3}{2}|n_j\rangle$. Project each state onto the imaginary subspace. All three pass with probability $27/64$. The remaining product of pure axis states is insensitive to the separate representative signs. Let $V$ cyclically permute the three surviving qutrits and measure the projection $(I+V+V^{-1})/3$ onto its fixed subspace. Since $\langle V\rangle=B$, the joint probability of passing the filters and clicking in the fixed subspace is
+$$
+\frac{27}{64}\frac{1+2B}{3}=
+\begin{cases}
+25/192,& B=-1/27,\\
+29/192,& B=+1/27 .
+\end{cases}
+$$
+Only a known permutation of the three outputs is required for this readout. Independent repetitions distinguish the two proposed preparations through a click-rate gap of $1/48$. Keeping the frame fixed for calibration across trials would change what could be learned by observing two paths at a time.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
