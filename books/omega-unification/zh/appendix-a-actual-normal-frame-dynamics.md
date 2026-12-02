@@ -175,6 +175,102 @@ $$
 
 该三腿族的端点法向重叠从一开始下降，其二次项严格为负。光滑展开给出小正尺度下重叠严格递减。对足够高的正零点选定 Cayley 重叠 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ 时，尺度为 $\gamma^{-1}$ 阶，输运分离量为 $\gamma^{-2}$ 阶。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### 用 TFT 三次信道读取等时路线的实际输运 {#ou-body-holonomy-ternary-readout}
+
+`MODEL / ARGUED` 上述等时族提供实际几何，[第 15 章的三次素数偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)提供算术输入。把第三槽通过登记的实际输运共轭，就能以已知制备和分析轴读取未知输运的任意指定矩阵元。这里的接口假设是，可以在左量子比特上调用固定未知 $G\in SO(3)$ 的登记自旋提升 $S$ 及其逆。$G$ 作用于同一起始切空间，独立于三个槽的零点和偏移抽样。把有向实际切标架与左 Pauli 标架登记在一起。沿用 [Choi 编码的 $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout)，取 $\sigma_1=iU(i)$、$\sigma_2=iU(j)$、$\sigma_3=iU(k)$，其中矩阵前的 $i$ 是复单位。写 $\sigma(v)=\sum_jv_j\sigma_j$，则
+
+$$
+\sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v),\qquad
+S\sigma(v)S^\dagger=\sigma(Gv).
+$$
+
+提升的整体符号在共轭中消失。一般 $G$ 把第三槽的原生 $A_4$ 支撑移到共轭子群，下面的公式因此在两量子比特算子空间中计算。原生 $144$ 标签上的概率律保留其原有适用范围。
+
+**一致的三次信道公式。** 使用所引章节相同的独立抽样、冻结经典 RH 输入及固定频率 Landau 估计。取至少保留一个正零点的截止 $T$，令 $N(T)$ 计入重数，设
+
+$$
+a_T=\frac{T}{2\pi N(T)},\qquad e_T=\frac{\log^2(3T)}{N(T)},\qquad
+\ell_p=-\frac{2\log p}{\pi\sqrt p},\qquad \mathcal P_L=(2,3,5),\quad \mathcal P_R=(7,11,13).
+$$
+
+每槽独立均匀抽取 $0<\gamma\le T$ 的一个零点出现，并对六个素数独立抽取密度为 $1+\cos(2\pi u_p)$ 的圆偏移。符号为 $s_p=\operatorname{sgn}_+\cos(\gamma\log p+2\pi u_p+\phi_p)$，其中零值取正号，同槽共享 $\gamma$。在每槽的左边指定向量 $x,y,z$，各坐标满足 $|c_p|\le|\ell_p|$。已知相位 $\phi_p=\arccos(c_p/\ell_p)$ 实现这些系数，右边三个相位都取 $\pi/2$。所引固定频率估计给出
+
+$$
+\Pr_T(s)=2^{-6}\left(1+a_T\sum_{p\in\mathcal P_L}c_p s_p\right)+R_T(s),\qquad
+\sum_s|R_T(s)|\le C e_T.
+$$
+
+记 $\mathcal D(A)=\operatorname{Tr}(A)I_2/2$，定义线性算子 $\mathcal K_v(I_2)=0$、$\mathcal K_v(\sigma(r))=\sigma(v\times r)/2$。原生左旋转为 $\rho_s r=-r/2+s(s\cdot r)/2+(s\times r)/2$。对八个符号平均得到零，以 $(v\cdot s)/8$ 加权则得到 $[v]_\times/2$。右边均匀平均也为 $\mathcal D$，故各槽平均信道为
+
+$$
+\overline\Phi_X=\mathcal D\otimes\mathcal D+a_T\mathcal K_x\otimes\mathcal D+O(e_T),\qquad
+\overline\Phi_{Y^{-1}}=\mathcal D\otimes\mathcal D+a_T\mathcal K_y^\dagger\otimes\mathcal D+O(e_T).
+$$
+
+这里 $\dagger$ 是 Hilbert–Schmidt 伴随，其中间 Bloch 块为 $[y]_\times^{\mathsf T}/2$，$[v]_\times r=v\times r$。令 $\mathcal C_S(A)=SAS^\dagger$。第三槽改为 $(\mathcal C_S\otimes\operatorname{id}_R)\circ\Phi_Z\circ(\mathcal C_{S^{-1}}\otimes\operatorname{id}_R)$，共轭只作用于左子系统。因 $\mathcal D$ 在此共轭下不变，$\mathcal K_z$ 变为 $\mathcal K_{Gz}$。按 $XY^{-1}Z$ 的乘法次序复合信道，即最右槽先作用，独立性使平均值等于平均信道的复合。$\mathcal D\mathcal K_v=\mathcal K_v\mathcal D=0$ 消去一次与二次项，故
+
+$$
+\begin{aligned}
+\overline\Phi_{T,G}&=\mathcal D\otimes\mathcal D
++a_T^3(\mathscr L_{R_G}\otimes\mathcal D)+\mathcal E_{T,G},\\
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}[Gz]_\times}{8},\qquad
+\mathscr L_R(I_2)=0,\quad\mathscr L_R(\sigma(r))=\sigma(Rr),\\
+\| (\mathcal E_{T,G}\otimes\operatorname{id}_A)(\omega)\|_1&\le C e_T.
+\end{aligned}
+$$
+
+末式对所有 $G$、所有有限维辅助系统 $A$ 和输入态 $\omega$ 一致成立。每槽余项是总绝对权 $O(e_T)$ 的有限酉信道有符号和。共轭保留此界，逐槽替换并用其余有限有符号和的有界范数，给出上式，常数独立于 $G$ 和辅助维数。相位 Haar 基线每槽恰为 $\mathcal D\otimes\mathcal D$，共轭后及复合后仍如此。
+
+**一个矩阵元与两次设置的反对称分析器。** 给定已知单位向量 $v,w$，选已知单位 $x_0\perp w$，令 $m=x_0\times w$。固定 $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$，编程
+
+$$
+x=\lambda x_0,\qquad y=\lambda w,\qquad z=\lambda v.
+$$
+
+左边制备 $(I_2+\sigma(m))/2$，右边制备任意态，测量 $\sigma(w)\otimes I_2$。记相对于其零值相位 Haar 基线的期望为 $M_{v,w}(G)$。由 $x_0\cdot w=0$，有 $R_G=-\lambda^3w(x_0\times Gv)^{\mathsf T}/8$，并且 $(x_0\times Gv)\cdot(x_0\times w)=\langle w,Gv\rangle$。因此
+
+$$
+M_{v,w}(G)=-\frac{\lambda^3}{8}a_T^3\langle w,Gv\rangle+O(e_T),\qquad
+-\frac{8M_{v,w}(G)}{\lambda^3a_T^3}
+=\langle w,Gv\rangle+O(e_T/a_T^3).
+$$
+
+取 $v,w$ 为登记坐标轴便读出指定矩阵元。交换 $v,w$，重新选择垂直于新分析轴的已知 $x_0$，得到第二次设置。两次读数的半差为
+
+$$
+\begin{aligned}
+S_{v,w}(G)&=\frac{M_{v,w}(G)-M_{w,v}(G)}2
+=-\frac{\lambda^3}{8}a_T^3 A_{v,w}(G)+O(e_T),\\
+A_{v,w}(G)&=\left\langle w,\frac{G-G^{\mathsf T}}2v\right\rangle.
+\end{aligned}
+$$
+
+对正交单位 $v,w$，$A_{v,w}$ 就是反对称输运沿 $n=v\times w$ 的有向转轴分量。把回路反向使 $G$ 变为 $G^{\mathsf T}$，此分量变号。所有相位、制备与分析轴只依赖已知登记及 $v,w$，无需未知 $G$ 的矩阵元。
+
+**用于实际一次与两次正交接合。** 以上述族的尺度 $\eta=\epsilon$，固定 $X=1$、$M=Y=1/10$。从共同起点 $A$ 到共同终点 $D$，记两条实际切向平行输运为 $P_1,P_2$，共同短直达测地线的输运为 $P_0$，取 $G_j=P_0^{-1}P_j$。用腰部标架沿径向平行输运登记起始标架，两条回路都沿路线去、沿直达线返回。两路线的共同实际长度记作 $\ell(\eta)$，有 $\ell(\eta)/\eta\to6/5$，全程法向钟均为 $-\log(N_A\cdot N_D)$。在超静态乘积 $-c^2dt^2+g_B$ 中，以共同恒定实际速率 $0<V<c$ 遍历，并采用理想瞬时接合，两条路线有精确相同的
+
+$$
+\Delta t=\ell(\eta)/V,\qquad
+\Delta\tau=\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}.
+$$
+
+共同返回再增加相同的坐标时间和固有时间。若比较完整读数的总耗时，接口还须为两路线中对应的自旋调用与算术操作提供相同登记时长。用前述已知曲率算子 $L$ 及 $d=(M,-X,Y)$，在有向正交腰部标架中有 $L=\operatorname{diag}(K_a,K_m,K_m)$。选 $n=L^{-1}d/\|L^{-1}d\|$，再选已知正交单位 $v,w$ 满足 $v\times w=n$。前述有向面积展开于是给出
+
+$$
+A_{v,w}(G_1)=o(\eta^2),\qquad
+|A_{v,w}(G_2)|=\frac{XMY}{2\|L^{-1}d\|}\eta^2+o(\eta^2).
+$$
+
+此处采用几何推导给出的幅度，符号随回路取向约定。取三槽算术截止 $T\to\infty$，同时令 $\eta\downarrow0$，满足 $e_T=o(a_T^3\eta^2)$，便得到
+
+$$
+|S_{v,w}(G_2)-S_{v,w}(G_1)|
+=\frac{\lambda^3XMY}{16\|L^{-1}d\|}a_T^3\eta^2
++o(a_T^3\eta^2).
+$$
+
+由零点计数，$e_T/a_T^3\asymp(\log T)^4/T$，故可取 $T\eta^2/(\log T)^4\to\infty$。若用前述 Cayley 重叠在几何零点 $\gamma_\ast$ 处设定 $\eta=\Theta(\gamma_\ast^{-1})$，则任意固定 $\nu>0$ 的 $T=\gamma_\ast^{2+\nu}$ 都满足要求。几何零点独立于三个槽各自抽取的零点及偏移。对足够小的尺度，两次设置的平均读数因此区分实际等钟路线。此结论把已有曲率信号传入 RH 驱动的 TFT 三次信道，登记自旋调用与完整读数日程的共同算术计时接口是模型前提。实际装置的实现及资源成本仍待确定。
+
 ### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
 
 [阅读推导](appendix-a-clock-rate-inversion.md#ou-lapse-speed-noise)
@@ -212,6 +308,12 @@ $$
 取首个正零点的区间 $[14.134724,14.134726]$ 和 $p=2$。有理不等式验证 $3/64$ 在充分区间内。另有 $x_A-x_A^3/3>1/32$ 和 $3x_B/2<1/16$，故精确区间夹在 $1/32$ 与 $1/16$ 之间，分母整除 $32$ 时没有可行值。[正零点证书](appendix-a-transfer-spectrum.md#sec-ou-appa-blind-plane-gram)
 
 若参考角速度 $\nu>0$ 有理，令 $t_0(z)=0$、$t_{k+1}(z)=(t_k(z)+z)/(1-z t_k(z))$。对满足 $k h(A)<\pi/2$ 的非负整数 $k$，正切加法给出 $t_k(z)=\tan(k\arctan z)$。模型的第 $k$ 个速度阈值 $\nu\tan(kh(\gamma))$ 因而夹在两个有理值 $\nu t_k(x_B)$ 与 $\nu t_k(x_A)$ 之间。条件 $k x_A<1$ 可完全用有理数检验，并足以保证递推分母为正。
+
+`ARGUED` 当两路已配平总时间和端点重叠时，共用的角度阈值若有误差，累计读数差最多会变多少？设两路各有 $n\ge2$ 条正锐角腿，角长和与余弦乘积都相等。令 $F=G_B-G_A$。在角长拐点以外，$F'$ 等于 $B$ 与 $A$ 中超过阈值的角长个数之差。角长和相等排除了差为 $n$。若差为 $n-1$，两个计数只能为 $(n,1)$ 或 $(n-1,0)$。在第一种情况下，$A$ 中除了最大角以外的所有角都比 $B$ 中的角小，因而按降序比较的每个真前缀和在 $A$ 中都更大。第二种情况下，$B$ 中最大的 $n-1$ 个角比 $A$ 中所有角都大，反过来是 $B$ 的真前缀和更大。两种情况都与角长和不变时 $\log\cos t$ 的严格凹性以及余弦乘积相等矛盾。交换两路线处理负斜率，故 $F$ 的 Lipschitz 常数至多为 $n-2$。当 $n=2$ 时，$F$ 恒为零。
+
+每个 $n\ge3$ 都能取到这个斜率。取正数 $\theta,\eta$ 和足够小的 $0<\epsilon<\theta$，记 $\mu=\theta+\eta$。第一组取 $n-2$ 个 $\theta-\epsilon$ 和两个 $\theta+[n\eta+(n-2)\epsilon]/2$。第二组取 $n-1$ 个 $\mu-u$ 和一个 $\mu+(n-1)u$，其中 $0\le u\le\eta$。两组均值为 $\mu$。第一组离均差平方和为 $n(n-2)(\eta+\epsilon)^2/2$，第二组的值从零增至 $n(n-1)\eta^2$，后者严格更大。把各角一并乘以小正数 $s$。由 $\log\cos(sx)=-s^2x^2/2+O(s^4)$，两组对数余弦和之差在 $u=0,\eta$ 异号。连续性给出一个内点 $u$，使余弦乘积相等。在阈值 $s\theta$ 附近，第一组恰有两个角在其上方，第二组的所有角都在其上方。按前缀余弦乘积构造，可在同一正则逆 Gauss 图内配准端点。
+
+于是只知高度位于 $[A,B]$ 时，共同的第 $k$ 个角度阈值从 $kh(B)$ 移到 $kh(A)$，使两路累计读数差最多变化 $(n-2)k[h(A)-h(B)]$。这条界比较的是两条路线在同一个阈值上的读数。
 
 ## 四锚法线钟的反演与标定 {#ou-four-anchor-normal-clock-calibration}
 

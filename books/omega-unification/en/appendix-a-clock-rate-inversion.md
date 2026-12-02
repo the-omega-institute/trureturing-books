@@ -2,6 +2,157 @@
 
 These inversions use the static lapse model on the minimal arc body.
 
+## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
+
+`ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
+
+In the prescribed static metric, write $N_1(s),N_2(s)\in[m,M]$ for the continuous lapse profiles on the two routes, with $m>0$. Set $p=dt/ds$ and choose a constant baseline $p_0>1/(cm)$. For a shared schedule $p(s)$, the coordinate arrival time and the two proper times are
+$$
+T(p)=\int_0^L p(s)\,ds,\qquad
+\tau_i(p)=\int_0^L F(N_i(s),p(s))\,ds,\qquad
+F(N,p)=\sqrt{N^2p^2-c^{-2}}.
+$$
+Identical profiles give equal proper times for every shared schedule. If the profiles differ, exchange the labels if necessary and take an open arclength interval $I$ where $N_1>N_2$. The interval can avoid the corners of the two piecewise smooth routes. Take a nonzero smooth function $\eta$ supported inside $I$ with integral zero, for example the difference of two bumps of equal area. Scaling $\eta$ down keeps the three schedules $p_0,p_0+\eta,p_0-\eta$ timelike and within any given positive longitudinal acceleration cap (the absolute coordinate speed derivative is $|p'|/p^3$) and within an open slowness band containing $p_0$. All three give $T=Lp_0$.
+
+At fixed $p$, the second slowness derivative of the proper-time density increases strictly with $N$. Direct differentiation gives
+$$
+F_{pp}(N,p)=-\frac{c^{-2}N^2}{(N^2p^2-c^{-2})^{3/2}},
+\qquad
+\frac{\partial F_{pp}}{\partial N}
+=\frac{c^{-2}N(N^2p^2+2c^{-2})}{(N^2p^2-c^{-2})^{5/2}}>0.
+$$
+Thus $p\mapsto F(N_1(s),p)-F(N_2(s),p)$ is strictly convex on $I$. Write $D(p)=\tau_1(p)-\tau_2(p)$. Add the two perturbed readings, subtract twice the baseline, and integrate along arclength to get
+$$
+D(p_0+\eta)+D(p_0-\eta)-2D(p_0)>0.
+$$
+The contributions outside $I$ cancel, and those inside are strictly positive wherever $\eta\ne0$. If the constant baseline already gives $D(p_0)=0$, at least one of the two speed changes therefore reveals a difference. The two profiles being compared determine the choice of $I$. The fixed-budget problem below addresses how to locate differences in an unknown profile.
+
+Equality of proper time under every such small shared speed change at the same arrival time holds exactly when the lapses agree pointwise in arclength. Under every schedule, $\int dU$ gives $U(B)-U(A)$ on both routes. When both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise gives $\Phi_A(B)-\Phi_A(A)$ on both routes. [Fixed-start normal potential and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
+## How large a gap can four common schedules produce at the same arrival time? {#ou-lapse-four-schedule-gap}
+
+`ARGUED` Three common schedules suffice to distinguish a given pair of distinct clock-rate profiles at the same coordinate arrival time. To bound the gap in proper time, introduce a short delay where the profiles differ most. Repeat that delay at a second slowness, making up the time on the same stretch in both runs. Comparing the two responses cancels the contribution from that stretch for any lapse there.
+
+Let $N_1,N_2$ be the lapse profiles along two routes of common length $L$, with arclength $s\in[0,L]$ and $0<m\le N_i\le M$. Fix $m<M$, a compact slowness interval $[p_-,p_+]$ with $mp_->1/c$, and $p_0=T/L\in(p_-,p_+)$. A common schedule prescribes the same Lipschitz slowness $p=dt/ds$ on both routes. Require $p_-\le p\le p_+$, $\int_0^L p\,ds=T$ and $|p'|\le A p^3$ almost everywhere, with fixed $A>0$. The arrival reading and the profile gap are
+
+$$
+\tau_N(p)=\int_0^L F(N(s),p(s))\,ds,\qquad
+F(n,p)=\sqrt{n^2p^2-c^{-2}},\qquad
+\Delta=\|N_1-N_2\|_\infty .
+$$
+
+Take $\Delta>0$. Interchange the profiles and reflect $s\mapsto L-s$ as needed so that $g=N_1-N_2$ takes the value $\Delta$ at some $x\in[0,L/2]$. A schedule constructed in the reflected coordinate pulls back by the same reflection. Within the first half of the route, at least one direction from $x$ has length $L/4$ available. If $\operatorname{Lip}(N_i)\le K$ for fixed $K>0$, take $I$ from $x$ in that direction for a distance $r=\min\{L/8,\Delta/(4K)\}$. Then $g\ge\Delta-2Kr\ge\Delta/2$ on $I$.
+
+If instead $\operatorname{Lip}(N_i')\le S$ for fixed $S>0$, put $H=2S$ and $R=\min\{L/4,\sqrt{\Delta/H}\}$. Measure $t$ from $x$ in the chosen direction and write $f(t)$ for $g$ there. The chord $\ell$ joining $f(0)=\Delta$ to $f(R)\ge-\Delta$ satisfies $\ell(t)\ge\Delta-2\Delta t/R$. Since $f(t)\pm Ht^2/2$ are respectively convex and concave, $|f(t)-\ell(t)|\le Ht(R-t)/2$. For $0\le t\le R/8$ the two losses are at most $\Delta/4$ and $\Delta/16$. Thus the initial segment $I$ of length $r=R/8$ has $g\ge\Delta/2$, even when the maximum occurs at a route endpoint.
+
+Take $b$ piecewise linear, with vertices $(s/L,b(s))$ given by
+
+$$
+(0,1),\quad (1/2,1),\quad (5/8,0),\quad (3/4,0),\quad (1,-9/2).
+$$
+
+Its positive and negative areas both have magnitude $9L/16$, and $\operatorname{Lip}(b)=18/L$. Choose a compensation interval $J$ of length $r$ in $[5L/8,3L/4]$. For $E=I,J$, let $u_E$ be the tent that vanishes off $E$, rises with slope $1$ to height $r/2$ and falls with slope $-1$. Each tent has area $r^2/4$. Set
+
+$$
+d=\kappa(u_I-u_J),\qquad
+p_{ij}=p_0+i h b+j d,\qquad i,j\in\{0,1\}.
+$$
+
+Both perturbations have zero integral, so all four runs have coordinate duration $T$. With $\rho=\min\{p_0-p_-,p_+-p_0\}$, fix $h,\kappa>0$ small enough that
+
+$$
+\frac{9h}{2}+\frac{\kappa L}{16}\le\rho,\qquad
+\frac{18h}{L}+\kappa\le A p_-^3 .
+$$
+
+Since $r\le L/8$ and the tents have disjoint supports, these inequalities give the slowness and acceleration bounds for every placement.
+
+Write $D_{ij}=\tau_{N_1}(p_{ij})-\tau_{N_2}(p_{ij})$ and $Q=D_{11}-D_{10}-D_{01}+D_{00}$. Outside $I\cup J$ the integrand of $Q$ vanishes because $d=0$. On $J$ it vanishes because $b=0$, so each profile contributes the same response to $d$ at both baselines. On $I$ the two slowness increments are $h$ and $\kappa u_I(s)$. On the compact rectangle $[m,M]\times[p_-,p_+]$ the derivative
+
+$$
+F_{npp}(n,p)=
+\frac{c^{-2}n(n^2p^2+2c^{-2})}{(n^2p^2-c^{-2})^{5/2}}
+$$
+
+has a strictly positive minimum $\mu$. Integrating this derivative over the lapse interval and both slowness increments gives
+
+$$
+\begin{aligned}
+Q&=\int_I\int_0^h\int_0^{\kappa u_I(s)}\int_{N_2(s)}^{N_1(s)}
+ F_{npp}(n,p_0+y+z)\,dn\,dz\,dy\,ds\\
+ &\ge \mu h\kappa\,\frac{\Delta}{2}\int_I u_I(s)\,ds
+ =\frac{\mu h\kappa\Delta r^2}{8},\\
+\max_{i,j}|D_{ij}|&\ge \frac{Q}{4}\ge\frac{\mu h\kappa\Delta r^2}{32}.
+\end{aligned}
+$$
+
+For small $\Delta$ this guarantees a gap of at least a fixed multiple of $\Delta^3$ under the Lipschitz bound, or $\Delta^2$ under the Lipschitz derivative bound. The placement of $I$ uses the given pair. The parameters $h,\kappa$ depend only on the fixed control bounds and $L$.
+
+To see why both powers are sharp, fix $n_*\in(m,M)$ and a smooth bump $\beta$ supported in $(0,1)$ with $0\le\beta\le1$ and $\max\beta=1$. Put $z(s)=\delta\beta((s-a)/w)$ with $[a,a+2w]\subset(0,L)$. For small $\delta>0$ the profiles $N_1(s)=n_*+z(s)$ and $N_2(s)=n_*+z(s-w)$ lie in $[m,M]$. Moving the bump by one width preserves the arclength distribution and puts its peak on the other profile's constant part, so $\Delta=\delta$. Write $G(z,p)=F(n_*+z,p)-F(n_*,p)$. The common background cancels. Translating the second bump integral back by $w$ gives
+
+$$
+\tau_{N_1}(p)-\tau_{N_2}(p)
+=\int_a^{a+w}\bigl[G(z(s),p(s))-G(z(s),p(s+w))\bigr]\,ds .
+$$
+
+For $0\le z\le\delta$, integration in $n$ gives $|G_p(z,p)|\le\delta\max|F_{np}|$ on the fixed rectangle. Every admissible schedule has $|p(s+w)-p(s)|\le A p_+^3 w$, so the absolute reading gap is at most $A p_+^3\max|F_{np}|\,\delta w^2$. Taking $w=\delta\|\beta'\|_\infty/K$ enforces $\operatorname{Lip}(N_i)\le K$ and gives $O(\delta^3)$. Taking $w=(\delta\|\beta''\|_\infty/S)^{1/2}$ enforces $\operatorname{Lip}(N_i')\le S$ and gives $O(\delta^2)$. Thus each class contains pairs for which every common schedule obeys the matching upper bound.
+
+## Which clock rates do speed changes symmetric about the midpoint determine? {#ou-lapse-symmetric-pair-inverse}
+
+`ARGUED` The preceding schedules could probe one short stretch on its own. Now write $R(s)=L-s$ and require the same slowness at $s$ and $R(s)$ on each run. Let $N_i:[0,L]\to[m,M]$ be continuous, with $0<m<M$. Keep the compact timelike band $[p_-,p_+]$ with $mp_->1/c$, the baseline $p_0=T/L\in(p_-,p_+)$ and the longitudinal acceleration cap $A>0$. A smooth common schedule $p$ takes values in the band and satisfies $p=p\circ R$, $\int_0^L p\,ds=T$ and $|p'|\le A p^3$. The arrival proper times $\tau_{N_i}(p)=\int_0^L F(N_i(s),p(s))\,ds$ agree for all such schedules sufficiently close to $p_0$ in $C^1$ if and only if the paired rates at every $s\in[0,L]$ satisfy the multiset identity
+
+$$
+\{N_1(s),N_1(R(s))\}=\{N_2(s),N_2(R(s))\}.
+$$
+
+For sufficiency, fold the integral at the midpoint. Each pair of positions contributes two terms of $F(n,p)=\sqrt{n^2p^2-c^{-2}}$ at the same slowness, so exchanging the two rates just exchanges the summands.
+
+Conversely, suppose all these readings agree. In any open interval $I$ inside $(0,L/2)$ take two smooth bumps of equal area with disjoint compact supports in $I$. Let $\eta$ be their difference, extended by zero, and put $p_\varepsilon=p_0+\varepsilon(\eta+\eta\circ R)$. The perturbation is symmetric with integral zero. For each fixed $\eta$, shrinking $|\varepsilon|$ keeps the slowness in the band and gives $\|p_\varepsilon'\|_\infty\le A p_-^3$. The interval can be arbitrarily small. On each half the delay is made up within the same interval as the bumps, so the test requires no stretch of known lapse.
+
+Write $q_k(n)=\partial_p^k F(n,p_0)$ and $d_k(s)=q_k(N_1(s))-q_k(N_2(s))$. The first four slowness derivatives of $F$ are continuous and bounded on the compact timelike rectangle, so we may differentiate the reading gap under the integral. Taking its second and fourth derivatives at $\varepsilon=0$ and pairing the two halves gives
+
+$$
+0=\int_0^{L/2}\bigl[d_k(s)+d_k(R(s))\bigr]\eta(s)^k\,ds,
+\qquad k=2,4.
+$$
+
+If the continuous bracket were nonzero anywhere in the open first half, we could choose $I$ where it has strict sign. Both powers are even, so $\eta^k$ is nonnegative and positive on an open subinterval, contradicting the zero integral. Both brackets vanish on $(0,L/2)$. Continuity includes $0$ and $L/2$, and reflection covers the rest of $[0,L]$.
+
+How do these two derivative sums determine a pair of rates? Set $a=c^{-2}$ and $D=n^2p_0^2-a$, so $t=\sqrt{a/D}>0$ decreases strictly with $n$. Write $x(t)=t+t^3$ and $y(t)=4t+13t^3+14t^5+5t^7$. Differentiating the square root and substituting $D=a/t^2$ gives
+
+$$
+\begin{aligned}
+-F_{pp}(n,p_0)&=\frac{an^2}{D^{3/2}}=\frac{\sqrt a}{p_0^2}\,x(t),\\
+-F_{pppp}(n,p_0)&=\frac{3an^4(4n^2p_0^2+a)}{D^{7/2}}
+=\frac{3\sqrt a}{p_0^4}\,y(t).
+\end{aligned}
+$$
+
+Since $x'(t)>0$, write $H(x(t))=y(t)$. With $z=t^2$, the slope and its derivative with respect to $z$ are
+
+$$
+\begin{aligned}
+H'(x(t))=\frac{y'(t)}{x'(t)}&=\frac{4+39z+70z^2+35z^3}{1+3z},\\
+\frac{d}{dz}\left(\frac{4+39z+70z^2+35z^3}{1+3z}\right)
+&=\frac{27+140z+315z^2+210z^3}{(1+3z)^2}>0.
+\end{aligned}
+$$
+
+Both $z$ and $x$ increase strictly with $t$, so $H$ is strictly convex. The second derivative identity fixes the sum $S$ of the two $x$ values at a reflected pair. The fourth fixes $H(u)+H(S-u)$, where $u\ge S/2$ is the larger value. On the allowed interval the derivative is $H'(u)-H'(S-u)>0$ for $u>S/2$, so this sum is strictly increasing for $u\ge S/2$ and determines $u$ even when the rates coincide. Strict monotonicity of $n\mapsto x(t(n))$ recovers the unordered rates. The calculation applies throughout any such timelike band.
+
+Reflecting the whole profile exchanges the rates at every pair of positions. Swaps can also be made locally. Take nonnegative smooth bumps $b_1,b_2$ of height $1$ with disjoint compact supports in $(0,L/2)$. Write $b_j^R=b_j\circ R$ and $h=(M-m)/5$, and take
+
+$$
+\begin{aligned}
+N_1&=m+h(b_1+2b_1^R+3b_2+4b_2^R),\\
+N_2&=m+h(2b_1+b_1^R+3b_2+4b_2^R).
+\end{aligned}
+$$
+
+Either bump pair can be swapped independently while preserving every multiset. Here the first swap changes the profile. The second pair still rises $3h$ above background at the peak of $b_2$, where reflecting the whole profile would give $4h$.
+
+On the domain of $U$, the integral $\int dU$ depends only on the endpoints and equals $U(B)-U(A)$ on both routes. If both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise equals $\Phi_A(B)-\Phi_A(A)$. The identification uses exact readings for the whole family of symmetric perturbations. For constant-speed sweeps, we next ask how measurement error limits recovery of the clock-rate distribution.
+
 ## How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-lapse-speed-noise}
 
 `ARGUED` Fix the two equal-length Clairaut routes $\Gamma_1,\Gamma_2$ of G.10. Let $s$ denote arclength in the actual spatial metric $g_B$ and $L$ their common length. In the static metric $g=-c^2n^2dt^2+g_B$, $c$ is the speed of light and $n$ is a smooth lapse shared by the routes. Fix clock-rate bounds $0<m<M$ and require $m\le n\le M$. Along route $i$, the measure $\mu_i=(n\circ\Gamma_i)_*ds$ assigns to each set $E$ of clock rates the length of the route on which the rate lies in $E$. On each run, hold the coordinate speed $v=ds/dt$ constant and let $\tau_i(v)$ be the total proper time on the carried clock at arrival. Substituting $dt=ds/v$ gives the scan reading
@@ -180,6 +331,8 @@ Write $Y(x)=(\tau_{N_x}(p_j))_{j=1}^q$. Each integrand is continuous in $x$ and 
 For this $x$, some $|x_i|=1$. At $s_i-\ell/4$ and $s_i+\ell/4$ one profile takes the values $m,m+A$ and the other takes them in reverse order. Thus $\|N_x-N_{-x}\|_{\infty,J}=A$. Even with all constant-speed readings supplied, the triangle inequality gives uniform error at least $A/2$ on one of the two profiles for any estimate from the common data.
 To realize the pair in one smooth static field, use the shared arclength coordinate $s(u)$ in the band of G.10. Multiply $N_x-m$ and $N_{-x}-m$ by the respective smooth angular cutoffs and add both to the background $m$. The cutoffs have disjoint supports and each equals one on its own track.
 
+**A fixed menu of speed schedules.** Fix a menu of $H\ge1$ admissible slowness schedules. A controller can choose its next entry from earlier readings and reuse an entry. The construction above with $H+1$ cells gives two profiles with the same entire constant-speed sweep and the same reading at every menu entry. Starting from that common data, any deterministic controller therefore selects the same entries and receives the same readings on both profiles, one run at a time. Even an unlimited number of runs leaves worst-case uniform error at least $\tfrac12\min\{M-m,KB/[D(H+1)]\}$. For example, take $H=64$ if each of the 64 hexagram addresses is assigned one fixed schedule in advance. If the controller can synthesize new slowness functions from its readings, the number of available schedules depends on the synthesis rule.
+
 **Locating the rates with the same clock.** For $q\ge3$, divide $J$ into $k=\lfloor(q-1)/2\rfloor$ cells of width $\ell'=B/k$ with midpoints $z_i$. Make one baseline run at $p_0=T/L$ and two runs per cell at $p_0\pm d_i$. Take $r=\ell'/2$ and set $d_i(s)=\kappa r\psi((s-z_i)/r)$, where $\psi$ is smooth and compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$.
 The zero mean gives the same coordinate arrival $T$ for all $1+2k\le q$ runs. Fix $p_*\in(1/(cm),p_0)$ and a longitudinal coordinate acceleration cap $a_{\max}>0$. Choose $\kappa>0$ with $\kappa B\|\psi\|_\infty/2\le p_0-p_*$ and $\kappa\|\psi'\|_\infty\le a_{\max}p_*^3$. Then all slownesses lie in $[p_*,2p_0-p_*]$ and $|dv/dt|=|p'|/p^3\le a_{\max}$. The same $p_*,\kappa,\psi$ work at every budget.
 
@@ -303,3 +456,47 @@ c_1\max\{2^{-q},\varepsilon^{1/3}\}
 $$
 
 The constants $c_1,c_2>0$ and the noise threshold depend only on the previously fixed parameters. For exact readings these bounds leave the optimal dependence on $q$ for arbitrary deterministic feedback undetermined.
+
+### Encoding peak positions in a single arrival reading {#ou-lapse-dyadic-slot-feedback}
+
+`ARGUED` Suppose each peak has three possible positions. Once its height is known, we can assign a slowness to each position so that the final arrival reading records the positions of all the peaks under study. Keep the prescribed static lapse model and read one exact arrival proper time per run. Divide $J$ from left to right into blocks of length $\ell_j=B2^{-j}$ for $j=1,2,\ldots$. Divide block $j$ into three equal slots $I_{jr}$, $r=0,1,2$. On the middle half of each slot draw a triangular tent $\phi_{jr}$ with height one at the midpoint and zero at both ends. Extend it by zero. The three tents in a block are translates. In block $j$ the profile is $m+a_j\phi_{j r_j}$, with unknown slot $r_j$ and height $0\le a_j\le h_j=H2^{-j}$. Give an empty block the slot number $r_j=0$.
+
+Fix $0<H\le\min\{M-m,KB/12\}$. From the peak to either end of its base the horizontal distance is $\ell_j/12$, so the absolute slope is at most $12h_j/\ell_j\le K$. Keeping the first $n$ tents and setting the rest of the route to its background value $m$ gives a continuous piecewise linear profile with this Lipschitz bound on the whole route. The largest omitted height is at most $h_{n+1}$. The uniform limit therefore has the same bound through the accumulation point.
+
+Make a baseline run at $p_0=T/L$. In each slot of the first $n$ blocks fix a smooth cutoff $\chi_{jr}$ between zero and one, compactly supported in the slot and equal to one across the tent's base. Fix a smooth nonnegative bump $b$ of integral one in the reference interval where the lapse is known to equal $m$. To increase the slowness by $d_{jr}\in[0,d_n]$ on each tent, use
+
+$$
+w=\sum_{j=1}^n\sum_{r=0}^2 d_{jr}\chi_{jr},\qquad
+p=p_0+w-b\int_0^L w(s)\,ds .
+$$
+
+The reference interval gives back exactly the coordinate time spent on the increases, so every run takes time $T$. For fixed $n$ there are finitely many cutoffs. Thus $\|p-p_0\|_\infty$ and $\|p'\|_\infty$ are each bounded by $d_n$ times a constant depending only on these cutoffs and $b$. Choose $d_n>0$ in advance so the first bound is at most $\min\{p_0-p_-,p_+-p_0\}$ and the second is at most $A p_-^3$. Every choice of shifts then lies in the prescribed slowness band and obeys $|p'|/p^3\le A$.
+
+Take the difference from the baseline reading and subtract the same difference computed for the constant lapse $m$. This cancels the reference interval and every stretch with no peak. Peaks beyond block $n$ also cancel because their slowness is unchanged. We can calibrate the contribution of any occupied slot using its translate in slot zero, giving
+
+$$
+\begin{aligned}
+D_N(p)&=\tau_N(p)-\tau_N(p_0)-\tau_m(p)+\tau_m(p_0)
+       =\sum_{j=1}^n G_j(a_j,d_{j r_j}),\\
+G_j(a,d)&=\int_{I_{j0}}\int_0^{a\phi_{j0}(s)}\int_0^d
+             F_{np}(m+x,p_0+t)\,dt\,dx\,ds .
+\end{aligned}
+$$
+
+The triple integral takes the increments of the kernel $F$ in both lapse and slowness. The slow-band condition $mp_->\sqrt{2}/c$ gives $F_{np}>0$ throughout the integral. Thus $G_j$ is continuous and strictly increasing in either argument whenever the other is positive. It vanishes when either argument is zero.
+
+Now make one run per block, shifting all three slots of that block by $d_n$ and leaving the other blocks at baseline. Its corrected reading $g_j=G_j(a_j,d_n)$ uniquely determines $a_j$. If the first $n$ heights all vanish, their profiles are already known. Otherwise set $\eta=\tfrac12\min_{j:g_j>0}g_j$. For the final run choose the three shifts in each occupied block to give
+
+$$
+G_j(a_j,d_{jr})=\eta\,r\,3^{-j},\qquad r=0,1,2 .
+$$
+
+Each target lies in $[0,g_j]$, so continuity and strict monotonicity give a unique shift in $[0,d_n]$. Use zero shifts in empty blocks. The final reading gives the finite ternary expansion $D_N(p)/\eta=\sum_{j=1}^n r_j3^{-j}$. For example, three blocks with slot numbers $2,0,1$ give $2/3+0/9+1/27=19/27$. In general, multiply by $3^n$ and write the resulting integer in base three with exactly $n$ digits, padding on the left with zeros. Its digits recover the slots in order. One baseline run, $n$ height readings and at most one final reading recover the first $n$ block profiles exactly. With $q\ge3$ readings take $n=q-2$ and estimate the rest by $m$. The worst uniform error is at most $h_{n+1}=H2^{1-q}$.
+
+A schedule fixed in advance can use the same baseline and two runs per block. The first shifts all three slots by $d_n$ to measure the height. The second again changes only that block, shifting its slots by $0,d_n/2,d_n$ in order. For a positive height the three possible corrected readings are strictly increasing, so the reading identifies the slot. This recovers $n$ blocks in $1+2n$ runs. Taking $n=\lfloor(q-1)/2\rfloor$ gives an error of order at most $2^{-q/2}$.
+
+Why does selecting controls continuously from the readings give the same rate? On the plane $V=\{v\in\mathbb R^3:\sum_r v_r=0\}$, the difference between the largest and smallest coordinate is a norm. In $V^n$ take the unit sphere $\max_j(\max_r u_{jr}-\min_r u_{jr})=1$. Radial rescaling identifies it with $S^{2n-1}$ and preserves antipodes. Let $t_j$ be the median of the $j$th triple. Give slot $r$ in that block height $h_j\max\{u_{jr}-t_j,0\}$, and set the profile to $m$ beyond block $n$. At most one coordinate exceeds the median, so these profiles belong to the class and vary continuously in the uniform norm. At $-u$ the median changes to $-t_j$. The difference of the two profiles at the marked peak of slot $r$ is therefore $h_j(u_{jr}-t_j)$. In some block the extreme coordinates differ by one, so at least one is at distance $1/2$ or more from the median. The antipodal profiles are thus separated by at least $h_n/2$.
+
+If each control depends continuously on the history in $L^1([0,L])$, the earlier reading estimate gives, one reading at a time, a continuous map from this sphere to $\mathbb R^q$. For $q\le 2n-1$, Borsuk–Ulam gives two antipodal profiles with identical readings, padding the map with zero coordinates if needed. Their common estimate has error at least $h_n/4$ on one of them. Taking $n=\lfloor q/2\rfloor+1$ and using the fixed schedule above gives the optimal worst-case error $\Theta(2^{-q/2})$ for both fixed and continuously selected controls on this class.
+
+An unrestricted deterministic rule can make the jump used in the final run. As one positive height tends to zero with another peak present, $\eta$ can tend to zero and then jump back to a positive value when the block becomes empty. If $k$ is the last occupied block among the first $n$, the minimum spacing of attainable corrected readings is $\eta\,3^{-k}$. All code values are integer multiples of this spacing, and changing digit $k$ from zero to one attains it. The spacing can be arbitrarily small. The resulting $O(2^{-q})$ upper bound relies on exact readings. The preceding lower bound for the full class uses peaks that can translate. The improvement here concerns the three-slot profiles. The optimal exact-data rate for arbitrary deterministic feedback on the full Lipschitz class remains open.

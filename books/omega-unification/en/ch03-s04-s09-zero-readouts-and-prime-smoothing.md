@@ -419,6 +419,25 @@ The inversion applies when the denominator is nonzero. Even with the marginals o
 
 For either band, under equal priors and for any fixed target success strictly between $1/2$ and one, the minimum number of independent binary readings has order $\Theta(1/s)$. Thresholding at the midpoint of the probabilities uses a sample mean of variance $O(s/M)$ and a mean gap of order $s$. A sufficiently large constant times $1/s$ therefore suffices. Conversely, if $Ms\to0$, both candidates produce an all-zero record with probability tending to one. Quantitatively, success is at most $1/2$ plus half the sum of the two probabilities of any click, so a fixed success advantage also requires $M$ of at least order $1/s$.
 
+<a id="readout-native-real-echo-blind-order"></a>
+
+**When can a cosine reading miss a refreshed zero on a fixed native arc and its return?** `MODEL` Traverse one leg of the native right corner at $t=1/2$ and retrace it. The endpoint overlap is $3/5$ on both legs, so each costs $\tau=\log(5/3)$ in units with $K=1$. Read the mark $f_j(s)=\cos(\gamma_j s)$ at the same local time and phase orientation on each leg, resetting the readout clock at the turn. The calibrated delay $s$ is gain times local elapsed time. Choose at least two distinct positive ordinates from a finite catalogue with positive probabilities $p_j$. Take half the squared difference of the two real readings as the loss. Retaining the height gives zero ideal loss on every run. An independent redraw at the turn gives mean loss $G(s)=\operatorname{Var}_p f_j(s)$. [Native leg and logarithmic time](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) · [Frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18)
+
+`ARGUED` The loss $G(s_0)$ vanishes precisely when all cosines have the same value $c$. If $|c|<1$, their derivatives have distinct magnitudes $\gamma_j\sqrt{1-c^2}$. The leading term of $G(s_0+x)$ is therefore $\operatorname{Var}_p(f'_j(s_0))x^2$ with positive coefficient. If $|c|=1$, all first derivatives vanish and the second derivatives are $-c\gamma_j^2$. The leading term is $\operatorname{Var}_p(\gamma_j^2)x^4/4$. Thus every blind point has order exactly two or four in the calibrated delay. In another analytic control $u$, if $s(u)-s_0$ has a zero of order $k$, the observed orders become $2k$ and $4k$, respectively.
+
+`CERT` Choose the first two positive ordinates $\gamma_1,\gamma_2$ with equal probabilities. Put $A=(\gamma_1+\gamma_2)/2$ and $B=(\gamma_2-\gamma_1)/2$. The independent-redraw losses in the cosine and sine quadratures are
+$$
+ G_{\cos}(s)=\sin^2(As)\sin^2(Bs),\qquad
+ G_{\sin}(s)=\cos^2(As)\sin^2(Bs).
+$$
+Fix the gain at $g=s_*/\tau$ with $s_*=\pi/A$ and read at the end of each leg. The two cosines agree while the sines have opposite signs. Enclosing the tabulated heights $14.134725142,\,21.022039639$ within $3\cdot10^{-9}$ gives $0.1787190984<s_*<0.1787190986$. For any common delay offset $|x|\le0.001$,
+$$
+ 101x^2\le G_{\cos}(s_*+x)\le105x^2,\qquad G_{\sin}(s_*+x)>0.3299 .
+$$
+Substitute the ordinate intervals into the two formulas and use $1-(Ax)^2/6\le\operatorname{sinc}(Ax)\le1$. [Odlyzko's zero tables and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+Now allow each leg its own delay error of at most $0.001$ and each sine reading an additional absolute error of at most $0.1$. Each reading departs from its ideal value at $s_*$ by at most $0.1+0.001\gamma_2<0.122$. The exact difference between the two heights' sine readings is $2\sqrt{G_{\sin}(s_*)}>1.154$. Thus an observed absolute difference above $0.5$ identifies different heights on that pair of legs exactly. In five independent trials retention yields no false positive and the probability that independent redrawing escapes detection on all five is $1/32$. This count uses the calibrated sine value on each run under the stated deterministic error bounds.
+
 If the retain-or-redraw assumption is removed, can all equal-gain echoes determine the order of the two stages? Choose three distinct positive ordinates $a<b<c$ of the full centered Poisson law and their negatives. Write $p_x$ for the mass at $x$. Perturb the independent baseline $p_xp_y$ on finitely many pairs. Let $A_{xy}=1$ on the cycle $a\to b\to c\to a$ and its simultaneous sign reversal, take $-1$ on the reversed edges of both cycles, and set all other entries to zero. Put
 
 $$

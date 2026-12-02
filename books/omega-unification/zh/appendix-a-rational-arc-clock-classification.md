@@ -47,3 +47,69 @@ $$
 $$
 
 在轴向 RH 制备中，缩小 $h$ 时 $a$ 可固定。达到有符号旋量误差 $\varepsilon$ 需要 $O(h^{-2}\varepsilon^{-2}\log(1/\delta))$ 次试验。若两臂收到不同的轴向相位 $m_A,m_B$，记 $z=Eg_B$。逐次试验的分母为 $g_B\bar z$，分子为 $g_A m_A\bar m_B\bar z$。两项均值采用相同的保留权重时，精确均值比为 $g_A\mathbb E[m_A\bar m_B]\bar g_B$。偏差的四元数范数为 $|\mathbb E[m_A\bar m_B]-1|$。由于 $1-\Re(m_A\bar m_B)$ 非负且仅在相位相等时为零，偏差为零当且仅当有符号相位在保留权重下几乎处处相等。这允许两臂曝露之差为所保留零点的整周期。
+
+## 有限高度下的约数测试 {#ou-hurwitz-height-cap-proof}
+
+`MODEL / ARGUED` 设 $I_X$ 是高度实验允许的无平方因子乘积集合，记 $w(n)=2^{\omega(n)}$。对两个输入分布之差 $\mu$，令 $F(t)=\sum_{n\in I_X:t\mid n}\mu(n)$，于是 $F(1)=0$。允许的乘积对取约数封闭，故反演为 $(JF)(s)=\sum_{s\mid t}(-1)^{\omega(t/s)}F(t)$。固定共同的单位和观察者种子，各个可通过的前缀便是嵌套的整除要求。相邻的存活质量之差给出首次失败的质量，再计入末端存活结果，就得到单次运行的链公式。对任意整除链 $t_1\mid\cdots\mid t_j$，依次施加标量指令 $1/t_1,t_1/t_2,\ldots,t_{j-1}/t_j$ 即可实现。因此 $0,F(t_1),\ldots,F(t_j),0$ 的变差的一半在所有链上的最大值 $D(F)$ 恰好等于最优记录距离，特别有 $|F(t)|\le D(F)$。[单次运行与制备高度上限](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-height-cap)
+
+对支撑不交的两类分布，$\|JF\|_1=2$。每一项 $F(t)$ 至多贡献给 $w(t)$ 个约数，而 $F(1)=0$，故 $2\le D(F)(A_b(X)-1)$。另取反链 $\mathcal A=I_X\cap(X/p_*,X]$，记其总权为 $W$。以概率 $w(t)/W$ 抽中其中的 $t$ 之后，在其素因子中分别抽一个均匀偶子集或奇子集。对任意真子乘积，翻转一个未要求的素因子就把两类配对，存活质量相同。在 $t$ 本身的差则是 $(-1)^{\omega(t)}2/W$。任意链至多触及一个非零项，而用任何反链成员作标量除数就达到 $2/W$ 的距离。这一构造适用于由非平凡乘积组成的任何非空反链。
+
+当每个乘积至多用到两个素数时，设 $e$ 是边数，$v_0$ 是孤立点数。所有边和所有孤立点构成权为 $4e+2v_0$ 的反链。为证锐性，把每个非孤立顶点分配给与它相连的一条边。对每条边，保留这条边的 $F$ 值及分给它的单点值，其余置零，再在这个二素数小立方体中反演。孤立点各自在单素数立方体中反演。将所得有符号测度延零后相加，其上集和就是 $F$，因而总和为 $JF$。一条边 $e'$ 内的链读到 $0,x,F(e'),0$。若单点分给了这条边，这条链就是原实验中的链；省略单点时变差的一半为 $|F(e')|$。由二位立方体不等式，每条边的质量范数至多为 $4D(F)$。每个孤立点至多贡献 $2D(F)$。因此只要存在一个可变素数而没有可行的三素数乘积，就有 $d_b(X)=1/(2e+v_0)$。当 $b=5$ 时适用范围为 $13\le X<6409$，取 $X=6408$ 得到 $1/615$。[二位立方体不等式](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-stopped-height-chain) · [Loning，trureturing-experiments 中 `hurwitz-height-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-height-cap.py)
+
+加权计数的误差可以直接估计。以 $\chi_{-4}$ 表示模四的非主 Dirichlet 特征，记 $z_p=p^{-s}$。加权计数的 Dirichlet 级数为 $\zeta(s)L(s,\chi_{-4})G_b(s)$，其中
+
+$$
+G_b(s)=(1-z_2)(1-z_b)^2
+\prod_{p\equiv1\ (4),\ p\ne b}(1-3z_p^2+2z_p^3)
+\prod_{p\equiv3\ (4)}(1-z_p^2).
+$$
+
+$G_b$ 的系数 $g(d)$ 在 $\sigma>1/2$ 时满足 $\sum_d |g(d)|d^{-\sigma}<\infty$，而收敛乘积的各因子为正，故 $G_b(1)>0$。乘积 $\zeta L$ 的系数是 $r_2(n)/4$，其中 $r_2$ 计入顺序与正负号，统计两平方和表示。计算圆盘边界上的单位正方形，得到 $\sum_{n\le y}r_2(n)/4=(\pi/4)y+O(\sqrt y)$。与 $g$ 卷积时，圆盘误差至多是 $O(\sqrt X\sum_{d\le X}|g(d)|/\sqrt d)$，主项的尾部至多是 $O(X\sum_{d>X}|g(d)|/d)$。在 $1/2<\sigma<1$ 时两者都是 $O_{b,\sigma}(X^\sigma)$。所以 $A_b(X)=C_bX+O_{b,\varepsilon}(X^{1/2+\varepsilon})$，其中 $C_b=(\pi/4)G_b(1)>0$。由顶端区间所得的两个渐近端点之比是 $p_*/(p_*-1)$。[NIST《数字数学函数库》第 27.13 节，Jacobi 恒等式 (27.13.7)](https://dlmf.nist.gov/27.13.E7)
+
+为进一步收紧范围，固定 $b=5$、$X\ge13$。将有符号测度的正负部分归一化，得到 $d_5(X)=2/M(X)$，其中 $M(X)=\max_{F(1)=0,\,D(F)\le1}\|JF\|_1$。取前四个或前五个可变素数组成 $P$，$q$ 是下一个可变素数，$B$ 是 $P$ 的子集乘积。每个输入唯一分解成 $md$，其中 $m$ 不含 $P$ 中的素因子且 $d\in B$。在 $B_t=B\cap[1,t]$ 上定义 $c(t)$ 为局部链范数至多一时反演质量范数的最大值。局部允许在 1 处自由取值，因为它在整块中对应 $F(m)$。先对 $d$ 反演，再对 $m$ 反演，局部的反演结果带符号地贡献给 $m$ 的每个约数。由三角不等式，$M(X)\le\sum_m w(m)c(X/m)$。这里及下文的 $m$ 遍历不超过 $X$ 且不含 $P$ 中素因子的允许乘积。
+
+局部极值可以精确枚举。给定可行函数 $f$，令 $V(x)$ 为从初始零到 $x$ 的链变差最大值，此时尚未返回末端的零。于是 $|f(x)|\le V(x)\le2-|f(x)|$，且 $x\mid y$ 时有 $V(y)-V(x)\ge|f(y)-f(x)|$。函数 $(V\pm f)/2$ 单调递增，值在 $[0,1]$ 中。在同一个阈值处取二者上水平集的示性函数之差，再对阈值积分，便得到 $f$。任何一对上集的示性函数之差，在每条链上至多有一个非零的同号区间，因而可行。反演范数是凸函数，故只需枚举上集对就可求得极值。
+
+另一侧令 $g(t)$ 为 $B\cap(t/q,t]$ 中反链权重的最大值。所选乘积 $md$ 都落在 $(X/q,X]$ 内。若来自不同 $m$ 的两个乘积可相互整除，商中必含至少为 $q$ 的素因子，这在该区间中不可能。同一块内已按反链选取。$X\ge q$ 时，并集不含 1。在并集上置 $F(t)=(-1)^{\omega(t)}$，其余置零。链范数至多为一。在同一个约数 $s$ 处，所有反演贡献的符号都是 $(-1)^{\omega(s)}$，所以 $\sum_m w(m)g(X/m)\le M(X)$。
+
+从计数中删去 $P$ 中的素数，相当于将 Euler 乘积除以 $\prod_{p\in P}(1+2p^{-s})$，其倒数的级数在 $s=1$ 附近绝对收敛。主项系数变为 $C_5 K$，其中 $K=\prod_{p\in P}p/(p+2)$。对阶梯函数 $h=c,g$，取零为初值，写作 $h(t)=\sum_{v\le t}\Delta h(v)$。与 $m$ 的计数交换有限求和次序，就得到以 $C_5 X$ 为单位的主项系数 $K\sum_v\Delta h(v)/v$。函数 $c$ 的断点在 $B$ 中，$g$ 的断点在 $B\cup qB$ 中，计算 $g$ 时须排除严格下边界 $t/q$。精确分数如下。
+
+| $P$ | $q$ | 由 $c$ 得到的上界系数 | 由 $g$ 得到的下界系数 | 端点之比 |
+| --- | ---: | ---: | ---: | ---: |
+| $13,17,29,37$ | 41 | $319108/344565$ | $2164/2337$ | $3270857/3270345$ |
+| $13,17,29,37,41$ | 53 | $1524604/1646255$ | $13988/15105$ | $60603009/60599513$ |
+
+在 $d_5=2/M$ 中取倒数，质量范数的上界系数进入距离的下界。四素数分块已经使首个允许三素数乘积处的有限上下界重合，给出 $M(6409)=1230$；在 $X=9061$ 则得到 $1728\le M(9061)\le1732$。[四素数枚举与有限上下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329584537) · [Loning，trureturing-experiments 中 `hurwitz-four-prime-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-four-prime-cap.py)
+
+在带标号的五个坐标上，另一次有限枚举比较了局部反演范数与不加区间限制的最大反链权重。在含空下集的全部 7,581 个下集上二者相等，坐标置换下的 210 个代表覆盖了这 7,581 个下集。区间限制会改变这个有限问题的值。取 $t=11713$ 时，不限区间的反链权重和局部范数均为 40，而带区间限制的权重为 36。任意维数上的等式，以及距离的极限常数，仍待解决。[五素数证明与精确系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329705241) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-five-prime-cap.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/94609f50a9e496341fed76c5ae51edc64d875634/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-five-prime-cap.cpp)
+
+## 立方根项的留数与四次根误差的障碍 {#ou-hurwitz-height-heat-proof}
+
+`MODEL / ARGUED` 对指数加权的高度计数，记 $\chi=\chi_{-4}$、$\beta(s)=L(s,\chi)$。本书引用的零点定位结论将 zeta 的非平凡零点及 Dirichlet $L$ 函数在开临界带内的零点置于直线 $\Re s=1/2$ 上，并给出 $\Re s>1/2$ 时的非消失性，其中主特征在 $s=1$ 处例外。这些输入在官方 Mathlib 后端的冻结登记列出 `Classical.choice`、`Quot.sound` 和 `propext`。下述分解与估计均为书面推导。[第 3.1 节的形式化输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [带量词的声明](https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/D5/S3/Zeros/GRH/Statements.lean#L20) · [官方冻结登记](https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+在 $\Re s>1$ 时，权重的 Dirichlet 级数为 $D(s)=\prod_{p\equiv1\ (4),\ p\ne5}(1+2p^{-s})$。写 $z=p^{-s}$，对这些素数取 $d_p(z)=1+2z$，其余素数取 $d_p(z)=1$。逐个比对 Euler 因子，得到
+
+$$
+D(s)=\frac{\zeta(s)\beta(s)\zeta(3s)\beta(3s)}{\zeta(2s)^2\beta(2s)}G(s),\qquad
+G_p(s)=d_p(z)\frac{(1-z)(1-\chi(p)z)(1-z^3)(1-\chi(p)z^3)}{(1-z^2)^2(1-\chi(p)z^2)}.
+$$
+
+每个保留的分裂素数处有 $G_p=1+O(z^4)$，惰性素数处有 $G_p=(1-z^6)/(1-z^4)$，所列局部公式也包括 2 和 5。因此 $G=\prod_pG_p$ 在 $\Re s>1/4$ 内局部绝对收敛，在实数 $s>1/4$ 处为正。分母在此半平面没有零点。其 zeta 因子在 $s=1/2$ 处的极点使商为零。$D$ 在该半平面内的两个简单极点为 $1$ 和 $1/3$。用核 $e^{-x}$ 作 Mellin 反演，分别将它们的留数乘以 $\Gamma(1)=1$ 和 $\Gamma(1/3)$。首个留数是高度计数的 $C_5$，另一个系数为
+
+$$
+B_5=\frac{\Gamma(1/3)\zeta(1/3)\beta(1/3)\beta(1)G(1/3)}{3\zeta(2/3)^2\beta(2/3)}<0 .
+$$
+
+beta 的交错级数在这里的正实参数处给出正值，交错 eta 级数给出 $\zeta(1/3)<0$。分母中的 3 来自 $\zeta(3s)$ 的极点。将反演积分从 $\Re s>1$ 移至 $1/4<\sigma<1/3$ 的直线。在 $1/2$ 右侧的每个固定闭竖带上，当 $|t|$ 足够大时，zeta 和 beta 的倒数至多按多项式增长。以 $2+it$ 为圆心，在无零半平面内部的圆盘上取解析对数，由绝对收敛的 Euler 乘积确定中心值。多项式增长给出其实部的上界 $O(\log(2+|t|))$。在覆盖所需直线的较小同心圆盘上，Borel–Carathéodory 不等式给出解析对数的模的同阶上界，更靠右的部分直接用绝对收敛。由 $\Gamma$ 沿竖直方向的指数衰减，移线后积分为 $O_\sigma(X^\sigma)$。取 $\sigma$ 充分靠近 $1/4$ 即得余项估计。[平滑计数与双尺度预测](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-height-heat)
+
+若要排除保留的分裂素数中的一个有限集合 $P$，先在 $G_p$ 的局部公式中对每个 $p\in P$ 置 $d_p(z)=1$，然后再移线。这样就在乘积中约去了被移除的 Euler 因子 $1+2p^{-s}$，包括它们的复零点。有限个改动后的因子都在 $\Re s>1/4$ 上全纯，因此同一移线估计适用于反演质量的有限分块上下界。写 $V_h(Y)=\sum_m a(m)h(Y/m)$，其中 $m$ 的素因子避开 $P$，$h$ 是高度证明里两个非零非负阶梯函数之一。在 $X^{-1}\int_0^\infty e^{-Y/X}V_h(Y)\,dY$ 中，对每个 $m$，函数在 $v$ 处的跳跃量 $\Delta h(v)$ 会在乘以 $a(m)$ 前贡献 $\Delta h(v)e^{-mv/X}$。因此在两个极点 $j\in\{1,1/3\}$ 处，完整计数的相应系数都要乘以
+
+$$
+\frac{\sum_v\Delta h(v)v^{-j}}{\prod_{p\in P}(1+2p^{-j})}.
+$$
+
+由分部求和，分子等于 $j\int_0^\infty h(t)t^{-j-1}\,dt>0$。两个五素数估计的指数平均都有负立方根项。两者的一次项系数不同，真最优值的次主项系数仍未确定。[有限分块估计](#ou-hurwitz-height-cap-proof)
+
+要看四次根指数的障碍，先展开 $G_p$。在保留的分裂素数处，$z^4$ 的系数为 $-3$，惰性素数处则为 $+1$。提取 $\zeta(4s)^{-1}\beta(4s)^{-2}$ 后，这些四次项消去，除有限个素数外，剩余因子为 $1+O(p^{-5s})$，乘积在 $\Re s>1/5$ 内局部绝对收敛。固定非实 zeta 零点 $\rho$，取 $s_0=\rho/2$，于是 $\Re s_0=1/4$。由开临界带的零点定位，$s_0$ 和 $3s_0$ 处的 zeta、beta 因子都非零。$4s_0$ 位于 $\Re s=1$ 的非实部分，该处的因子也非零。其余有限与一般局部因子在 $s_0$ 处同样非零，特别是 $1+2p^{-s_0}=0$ 将要求 $p^{1/4}=2$，即 $p=16$。因而绝对收敛的剩余乘积在此处非零。$\zeta(2s)$ 的零点使 $\Gamma(s)D(s)$ 在 $s_0$ 处有至少二阶的极点。
+
+当 $\Re s>1$ 时，Mellin 变换 $\int_0^\infty S(X)X^{-s-1}\,dX$ 等于 $\Gamma(s)D(s)$。由于指数衰减，$X<1$ 的积分为整函数。对 $X\ge1$，两个显式幂项的积分延拓为在 $s_0$ 处正则的有理函数。若剩余误差的上界为 $O(X^{1/4})$，将 $s=s_0+\delta$ 代入它的变换并令实数 $\delta\downarrow0$，增长至多为 $O(1/\delta)$。这与至少二阶的极点矛盾。[完整推导与 Euler 因子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329942427)
