@@ -62,7 +62,7 @@
   - [C.7 泊松制备与时钟读数](ch03-s04-poisson-preparations-and-clock-readouts.md)
     - [霍普夫纤维的光学回返](ch03-s04-optical-hopf-fiber-return.md)
     - [从雷达时间与往返固有时恢复静止钟速](ch03-s04-radar-clock-inversion.md)
-    - [六次重逢读数的有限钟速分辨率](ch03-s04-mirror-clock-resolution.md)
+    - [用重逢读数测量局部钟场](ch03-s04-mirror-clock-resolution.md)
     - [两条比较读数恢复有限带符号 Hopf 输运](ch03-s04-s01-finite-signed-hopf-grid.md)
     - [C.7.2 正交门路径与端点读数](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md)
     - [C.7.3 三次曝光、有限谱窗与时钟共享](ch03-s04-s19-three-exposure-clocks-and-spectral-cutoffs.md)
