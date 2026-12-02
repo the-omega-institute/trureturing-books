@@ -944,6 +944,21 @@ For $p=2$, 128-bit interval arithmetic on the first 128 positive ordinates puts 
 
 Sort the absolute coordinates of $a$ as $0\le x\le y\le z$. A gap of at least $d$ for every distinct pair requires $2x\ge d,\ y-x\ge d,\ z-y\ge d$. The complete difference list also makes these conditions sufficient. They imply $1\ge(1^2+3^2+5^2)d^2/4$. Taking $a=(1,3,5)/\sqrt{35}$ attains the optimum $d=2/\sqrt{35}$. An absolute error strictly less than $1/\sqrt{35}$ in a single scalar reading therefore distinguishes the sign for every distinct candidate pair. At the threshold the midpoint of a closest pair is ambiguous. This decoding uses the known candidate addresses and a signed reference.
 
+<a id="mirror-arc-dark-port-best-memory-bit"></a>
+
+**Which one bit of path memory makes the dark port of the 64 gates brightest?** `MODEL` In the [equal-duration two-tick dark-port experiment](#mirror-arc-swapped-gates-dark-port), prepare 64 equal-amplitude addresses and give each row the phase $w_j$ equal to the product of its six trigram signs. Endpoint $q$ has $n_q$ rows, half of each phase sign. Copy a deterministic address bit $m_j\in\{+1,-1\}$ to two orthogonal memory states, retaining all trials. With the memory unread, perform the original uniform projection on the address register. The copying operation adds no phase.
+
+`ARGUED` Each endpoint originally has zero signed row sum. Put $t_q=\sum_{j\to q} w_jm_j$. The signed sums in the two memory branches are $t_q/2,-t_q/2$, giving total click probability
+
+$$
+P(m)=\frac{1}{2\cdot64^2}\sum_q t_q^2
+ \ \le\ \frac{1}{2\cdot64^2}\sum_q n_q^2=\frac5{64}.
+$$
+
+Equality holds exactly when for each endpoint some sign $s_q$ gives $m_j=s_qw_j$ on all its rows. One bit can therefore attain the maximum. Copying the full six-bit address gives every row a distinct memory label and a total click probability of $1/64$. The two memory resolutions preserve different interference terms.
+
+If the instrument can read the parity of a nonempty subset of address bits, there are 63 choices up to flipping the whole readout. Substituting the sign products in $t_q$, the probabilities $0,1/256,1/128,1/64,3/128,5/128,5/64$ occur $20,24,6,6,3,3,1$ times respectively. To reproduce the count, enumerate both triples of signs, group by the commutator $q=RLR^{-1}L^{-1}$, and add $w_jm_j$ for each mask. Recording any one of the six original bits keeps the port dark. The parity of all six is the unique maximizing parity readout.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
