@@ -906,6 +906,24 @@ $$
 
 选定素数 $\ell$，由书中采用的[经典 RH 冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点写为 $\rho=1/2+i\gamma$。以归一化素数因子 $\ell^{\rho-1/2}$ 作刻度，即 $t=\gamma\log\ell$。共轭零点给 $-t$。在这一对上等权平均恰得 $[F(t)+F(-t)]/2=C(t)$，有向正弦读数消去，即使原门序列具有偏差也如此。分别保留带正负标记的两次读数，可在实测 $\sin$ 分量非零处检验偏差。每对零点的计算都不需要取无限和。
 
+<a id="mirror-arc-klein-three-history-phase-port"></a>
+
+**三条历程时长相等，某个端点的探测概率能否降到零？** `MODEL` 在[素转子与喉口的子午线](#mirror-arc-klein-word-growth-and-octree)上取一次旋转 $A$ 与两次喉口 $J$。每条指令占一个实验室节拍。三个算子乘积 $AJJ,JAJ,JJA$ 均从 $1$ 出发，从右往左作用。借助 $J^2=1$ 与 $JAJ=A^{-1}$，三条历程按序到达指数 $+1,-1,+1$。另设一个寄存器，以两个正交标签记录指数。这项记录可由已知指令字计算。子午线上的两条实际射线可以有非零重叠。
+
+把三个已知门字编码成正交基态 $|1\rangle,|2\rangle,|3\rangle$。等幅制备历程后，用可逆查表将各自的指数写入标签寄存器，并将临时记录复原到同一个状态。这样只需实现有限的标签运算。校准三条支路的固定相位后，以旋钮制备联合态
+
+$$
+|\Psi_\phi\rangle=(|1,+\rangle+e^{i\phi}|2,-\rangle+e^{2i\phi}|3,+\rangle)/\sqrt3 .
+$$
+
+在历程寄存器上只读出等幅端口 $|u\rangle=(|1\rangle+|2\rangle+|3\rangle)/\sqrt3$，并读出指数标签。`ARGUED` 投影后的两个振幅为 $(1+e^{2i\phi})/3$、$e^{i\phi}/3$。端口与标签的联合概率为
+
+$$
+P(u,+)=\tfrac49\cos^2\phi,\qquad P(u,-)=\tfrac19 .
+$$
+
+调至 $\phi=\pi/2$，原有两条历程抵达的正号标签在这个端口完全变暗。若预先对历程寄存器作完全消相干，同两个联合概率为 $2/9,1/9$，且与旋钮无关。两套制备编码相同的三拍指令字及其端点重数，制备和探测所花的时间另计。区分两套制备的实验读数来自相位扫描及指定的合束端口。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
