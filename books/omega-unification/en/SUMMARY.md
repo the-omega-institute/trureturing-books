@@ -80,6 +80,7 @@
     - [D.8.1 Inferring Height Reuse from Agreement Records](appendix-d-agreement-counts-and-height-reuse.md)
   - [Marked Prime Frequencies in Native Gate Words](appendix-d-marked-native-words.md)
   - [D.9 Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
+  - [Prime-power weights at critical spectral bandwidth](appendix-a-prime-weights-at-critical-bandwidth.md)
   - [D.10 Minimum Mutual Information for Finite Cayley Labels](appendix-a-cayley-label-information.md)
 - [Appendix E The CKM Transition Near Orthogonal Mass Lines](appendix-e.md)
 - [Appendix F Finite-Spectrum Heat and Vacuum Ambiguities](appendix-f.md)
