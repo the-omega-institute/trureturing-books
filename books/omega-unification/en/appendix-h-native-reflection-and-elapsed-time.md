@@ -643,6 +643,8 @@ Cauchy–Schwarz makes the finitely many reflection products converge.
 A sufficiently good finite-degree approximation retains a strictly negative pairing.
 No continuity of the jump paths is required.
 
+On a fixed known complete orbit, the [uniform finite certificate](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-certificate) extends this affine proof to prespecified times, coefficient, and geometric negative margin, with a lawful body polynomial, readout/timing errors, and independent whole-record confidence bounds. Arbitrary orbit mixtures retain the existence scope proved here.
+
 **An explicit negative value in the reversible exception.** On the rational-unit carrier the exception consists of twelve Hurwitz rays.
 Set $h_H(x)=1_{\{x=[1]\}}$, which vanishes on every other native orbit.
 If this orbit has time mass $e_H>0$, the uniform source law and constant duration $\ell$ give
