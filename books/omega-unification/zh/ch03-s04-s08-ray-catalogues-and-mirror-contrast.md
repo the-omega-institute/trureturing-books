@@ -946,6 +946,16 @@ v=\cos(\beta/2)w-\sin(\beta/2)h,\qquad h\in p^\perp\cap w^\perp,\quad \|h\|=1 .
 $$
 这个平面里的单位圆就是保留下来的自由度。测量 $u$ 在平面内两个已标定正交方向上的分量，就能恢复 $h$。只测一个分量时，一般还剩一对镜像路线。有限零点表会把上面用于反演的尖点平滑掉。
 
+<a id="mirror-pole-circle-four-coherent-memory-copies"></a>
+
+**在[极点间尚未确定的方向圆](#mirror-pole-clock-spin-circle-of-routes)上，观察者需要保留几份方向记忆？** `MODEL` 取 $p=1,\ w=i$，令 $u=(4i+3h)/5,\ v=(4i-3h)/5$，其中 $h=(\cos\phi)j+(\sin\phi)k$。第一种制备等概率选择 $\phi=0,\pi/2,\pi,3\pi/2$，第二种把四个方向都转过 $\theta$，其中 $(\cos\theta,\sin\theta)=(3/5,4/5)$。八个方向互异且坐标有理。两种制备的末端输运、固有时和只耦合固有时的零点钟相同。给已选定的同一经典方向制备 $n$ 份记忆，各为 $|\phi\rangle=(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2$。两种制备先验各半。
+
+`ARGUED` 在计算基底中，$n$ 份记忆的密度矩阵元包含 $e^{i(k-\ell)\phi}$，其中 $k,\ell$ 是两基向量的激发数。四向平均只留下 $4\mid k-\ell$ 的项。$n\le3$ 时便只余 $k=\ell$，两种制备的密度矩阵相同。$n=4$ 时，二者之差只含 $|0000\rangle\langle1111|$ 及其共轭项，单个系数的模为 $|1-e^{4i\theta}|/16$。这个二阶厄米块的本征值正负对称，以最优二元测量读取四份记忆，正确率为
+$$
+\frac12+\frac{|1-e^{4i\theta}|}{32}=\frac{14}{25}.
+$$
+若每制备一份记忆前都独立重抽方向，则两种模型都给出 $(I/2)^{\otimes n}$，任意份数的最佳正确率均为 $1/2$。四份读数的差别来自它们共享同一次路径选择。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
