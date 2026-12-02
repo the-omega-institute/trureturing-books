@@ -22,6 +22,8 @@
     {"path": "books/quantum-geometry/en/appendix-e-s08-s01-s18-s07-double-triangle.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/en/appendix-e-s08-s01-s18-s08-local-eight-exponent.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/zh/appendix-e-s08-s01-s18-s07-double-triangle.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
-    {"path": "books/quantum-geometry/zh/appendix-e-s08-s01-s18-s08-local-eight-exponent.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}}
+    {"path": "books/quantum-geometry/zh/appendix-e-s08-s01-s18-s08-local-eight-exponent.md", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"path": "books/omega-unification/zh/ch03-s04-s08-s01-spectral-loops-and-gate-order.md","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/en/ch03-s04-s08-s01-spectral-loops-and-gate-order.md","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}}
   ]
 }
