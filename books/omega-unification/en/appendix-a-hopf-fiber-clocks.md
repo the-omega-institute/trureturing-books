@@ -83,6 +83,37 @@ At a generic allocation angle the loss in resolution is quadratic when both tran
 
 Three circuits with separate leg timings supply the six directional readings needed to recover the local timing metric. [Calculation and conditioning](appendix-a-two-shape-tangent-clocks.md#ou-three-circuit-metric-recovery)
 
+## What does phase error between two gates leave in the report? {#ou-fiber-intergate-phase-drift}
+
+Apply native hexagram gates $1\to1001$ to a preparation $q_he^{i\alpha}$ with unknown initial phase. If a phase $q\mapsto qe^{i\beta}$ with $|\beta|\le\eta$ intervenes, the effective input axis fills the closed spherical cap centered at $i$ with radius $\delta=\min\{2\eta,\pi\}$. Pulling the intermediate axis back through the first right factor makes it transverse to $i$. The rotation $2\beta$ sets the polar angle, and the initial phase supplies every azimuth. Put $s=\lambda/2$ and $\Theta(h)=2\arctan(s/h)$. Under critical-line calibration, the nominal scalar report is $W_k=\cos\Theta$. The projection of the cap onto the laboratory axis gives the interval
+
+$$
+\bigl[\cos\min\{\pi,\Theta(h)+\delta\},\
+\cos\max\{0,\Theta(h)-\delta\}\bigr].
+$$
+
+For $x<y$, put $\gamma=(\Theta(x)-\Theta(y))/2$ and $\mu=(\Theta(x)+\Theta(y))/2$. The clean scalar separation is $2\sin\mu\,\sin(\max\{0,\gamma-\delta\})$. On $[H,2H]$, to distinguish heights at least $Hd$ apart, the scale $s=H\sqrt{4-2d}$ makes $\mu=\pi/2$ for the top pair and maximizes its $\gamma$. The whole band attains the same guarantee. Set $t=\sin(\min\{\arcsin(1/3),\,\delta+\arcsin(\min\{\epsilon,1\})\})$. Under closed per-reading error radius $\epsilon$, the smallest worst-case height error is $2Ht/(1+t)$. [Cap reports and the worst error on a two-to-one band](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293534708)
+
+On a general band $[H,KH]$, fix a required gap $Hd$. The smallest clean scalar separation occurs at the bottom or the top qualifying pair. The fixed-length secant is multiplied by the phase factor $\cos\delta-\cot\gamma\sin\delta$, and the positive separation across the band can increase and then decrease at most once. Thus only the two endpoints are needed. The top pair's best scale $H\sqrt{K(K-d)}$ is optimal if the bottom separation there is at least as large. Otherwise the optimum is the unique scale between the pairwise optima where the two positive separations agree. [Endpoint reduction and scale equation for arbitrary bands](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293591932)
+
+Among the 4096 ordered two-gate words from §38.18, 512 give cap projections of $W_k$ and 512 give cap projections of $W_j$. In both classes the effective input returns to $\pm i$, and the respective output axes lie in $\pm k$ and $\pm j$. The other words admit a zero report at every height. The center angle for $W_j=\sin\Theta$ is $|\Theta-\pi/2|$, which can only reduce the angular separation. Whenever the optimal separation is positive, a $W_k$ word attains the best scalar separation for a specified pair and the best guarantee across a two-to-one band. [Gate-word enumeration and classification](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293650185)
+
+### Do the full direction and the full spinor distinguish the same heights? {#ou-fiber-intergate-full-reports}
+
+With the full endpoint Hopf direction, the two cap centers are $2\gamma$ apart. Points on their shortest connecting arc attain the minimum clean Euclidean separation $2\sin(\max\{0,\gamma-\delta\})$. With the full spinor, undoing the known gate factors gives the candidate set $q_he^{i\alpha}e^{v\beta}$, where $v\perp i$. The relative spinor has two $\mathbb C_i$ coordinates with magnitudes $\cos\gamma,\sin\gamma$. The free initial phases align both complex coordinates, and the transverse angle difference is at most $2\eta$. The minimum spinor chord is therefore $2\sin(\max\{0,\gamma-2\eta\}/2)$. The two readouts identify the same pairs at zero report error. If $\eta\ge\pi/4$, every pair of heights can share a complete spinor. [Full Hopf direction](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293680416) · [Full spinor](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293681030)
+
+On $[H,KH]$, the smallest half-angle for either full report comes from the top pair, whose best scale is $H\sqrt{K(K-d)}$. Put $\xi=\sin(\min\{\arcsin((K-1)/(K+1)),\omega\})$. For Euclidean error radius $\epsilon$, use $\omega=\delta+\arcsin(\min\{\epsilon,1\})$ for the full Hopf direction and $\omega=2\eta+2\arcsin(\min\{\epsilon,1\})$ for the full spinor. The smallest worst-case height error is $HK\xi/(1+\xi)$ in both cases, using each report's own units for its error bound.
+
+### At which gate boundaries can the phase be reset? {#ou-fiber-intergate-checkpoints}
+
+For a native gate word, write $R^{(m)}=R_m\cdots R_1$. Pulling a right phase inserted after gate $m$ back to the preparation frame gives the axis $\overline{R^{(m)}}iR^{(m)}$. If every reset axis is parallel to $i$, the reset phases can be absorbed into the initial phase. If a transverse axis admits an arbitrary reset, an Euler product about $i$, that transverse axis, and $i$ lets any two heights give the same complete endpoint spinor. With $r$ arbitrary reset boundaries and a terminal input along $\pm i$, each nonempty segment needs at least two gates. Pairing inverse right factors attains $2(r+1)$ gates, and the final pair $1\to1001$ can retain the $W_k$ reading. [Boundary condition and minimum gate count](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293764411)
+
+For two boundaries whose pulled-back transverse axes are perpendicular, let $\eta_1,\eta_2$ bound the phase magnitudes. The allowed transverse angle in the relative spinor is $\Gamma=\arccos(\cos D\cos V)$, where $D=\min(2\eta_1,\pi/2)$ and $V=\min(2\eta_2,\pi/2)$. The minimum complete spinor chord is $2\sin(\max\{0,\gamma-\Gamma\}/2)$. With aligned axes, the phase angles can add directly. For small perpendicular budgets, the leading term is $2\sqrt{\eta_1^2+\eta_2^2}$. [Exact angle for two perpendicular transverse axes](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293765093)
+
+- <a id="ou-fiber-quarter-turn-threshold"></a> [The exact finite-gap threshold at the two quarter-turn allocations](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
+- <a id="ou-fiber-quarter-turn-reduction"></a> [Reducing the planar box distance](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
+- <a id="ou-fiber-quarter-turn-loss"></a> [The first loss of the geodesic bound](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
+
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
 For the derivation and calibration bounds, see [Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).

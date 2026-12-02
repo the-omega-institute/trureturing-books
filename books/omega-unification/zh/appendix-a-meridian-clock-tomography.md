@@ -220,6 +220,14 @@ Lr+\frac{C\delta}{r^2\sqrt{M-1}}.
 $$
 只要平衡尺度 $r\asymp(\delta/[L\sqrt{M-1}])^{1/3}$ 对正则带足够小，这一次比较就给出量级为 $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$ 的误差上界。[三角形面积与测量误差的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350118952)
 
+### 固定三角形的一次读数能达到什么精度？ {#ou-forward-clock-angular-join-noise-lower}
+
+`ARGUED` 在上面的等腰三角形族中固定半径 $r$，记球面面积为 $A_r$。投影三角形的顶点为 $0,U,V$，其中 $|U|=|V|=\tan r$、$U\cdot V=-(\tan r)^2\cos(2\alpha)$。用三角形重心坐标积分，得到欧氏匀面积下的 $|z|^2$ 平均为 $(\tan r)^2(1/3-\cos(2\alpha)/6)$。球面面积密度的上下界给出球面平均 $a_r\asymp r^2$，常数与 $M$ 无关。
+
+将 $a_r-|z|^2$ 乘以一个在该三角形上为一的光滑截断，截断支撑在距 $P$ 为 $2r$ 的球冠内，梯度大小至多为常数倍 $1/r$。再乘以足够小的常数倍 $L/r$，并用远处固定的光滑凸起把全局球面平均调为零。局部项大小为 $O(Lr)$，支撑面积为 $O(r^2)$，远处校正量因而为 $O(Lr^3)$。所得光滑密度 $k$ 可取 Lipschitz 常数至多为 $L$，在 $P$ 处大小同阶于 $Lr$，而三角形积分为零。零球面均值保证二形式 $k\,d\mathrm{area}$ 是某个角向一形式的外微分。两种符号给出相同的精确读数，因此任何估计器的最坏点值误差至少为常数倍 $Lr$。
+
+另取在 $P$ 和三角形上为一、在远处补偿到零均值的固定光滑密度。乘以足够小的常数倍 $\min(L,\delta/A_r)$ 后，其两种符号在允许误差内均可返回零读数，从而给出同阶的噪声下界。结合 $A_r\asymp r^2\sqrt{M-1}$，当平衡半径可用时，在该三角形族内优化一次读数的最坏点值误差，恰为 $L^{2/3}(\delta/\sqrt{M-1})^{1/3}$ 的量级。[固定三角形的单次读数下界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350699073)
+
 ### 哪个固定球冠能稳定保留全部角向次数？ {#ou-forward-clock-stable-cap}
 
 `ARGUED` 沿用前向小圆绕行得到的球冠积分。取帽高 $t=\cos\theta$，其中 $\theta=\pi/3$，或 $\theta=\pi/2^{j+1}$ 且 $j\ge1$。这些高度处每个球谐次数 $\ell$ 的帽积分乘子非零，绝对值与 $(1+\ell)^{-3/2}$ 同阶，常数取决于固定的 $\theta$。第二族可以把绕行所需的横宽降到任意正值以内。

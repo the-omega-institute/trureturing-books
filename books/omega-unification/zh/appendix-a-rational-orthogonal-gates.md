@@ -905,6 +905,14 @@ $$
 
 在仓库根目录运行 `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` 可复算圆角闭路的轴向量。
 
+### 最高两权的独立复算与矩稳定性 {#ou-s3-native-top-weight-exactness}
+
+`ARGUED` 作为上述全带宽证明的独立复算，对每个整数 $2\le L\le504$，在两个闭路模型中验证最高两个自旋的极端权。用次数 $(2L,2L)$ 与 $(2L,2L-2)$ 的顶行齐次多项式作输入，输出次数分别为 $4L$、$4L-2$。模 $1009$ 下取虚数单位 $469$。当输出次数 $k\le1008$，取 $k+1$ 个互异点。更高次数时，对所有点取值，再对前 $k+1-1009$ 个点取形式导数。若这些列全为零，合计 $k+1$ 个重根迫使多项式为零，故取值变换可逆。两个模型全部 $2012$ 个最高权矩阵均满秩。 [取值与 Hermite 复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282200854)
+
+对每个固定的 $L\ge2$，使总能量确定全部矩的旋转对还构成非空的 Zariski 开集。系数是单位四元数 $g,h$ 的多项式。取 $g=1$、$h$ 无限阶，两项比较相同，单项能量证明给出满秩。相应极大子式在 $S^3\times S^3$ 上并非恒零，其零集的 Haar 测度为零。对整数带宽取可数交，然后经双覆盖投到 $SO(3)^2$，几乎每对旋转在所有整数 $L\ge2$ 都有此性质。 [几乎处处论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280711793)
+
+对本节的两个固定闭路对，令 $\nu$ 为候选概率测度与 Haar 概率之差。如果对所有实 $f\in V_L$ 有 $|\nu(Q(f,f))|\le\epsilon\|f\|_2^2$，则对 $F\in V_{2L}$ 有 $|\nu(F)|\le C(L+1)^{3/2}\epsilon\|F\|_2$。$C$ 仅依赖所用闭路对。证明在对称张量范数中对图隔离和反对称收缩取右逆。固定互素因子的 Bézout 右逆可由对称张量乘法延伸到更高次数，范数一致有界。最高权的公共二次因子除法代价为 $O(\sqrt L)$，由输入张量的核范数与 Haar 归一化给出的 $O(L^{-1/2})$ 因子抵消。次高权使用相差一或二的输入权，分母只取固定的非零相位差。于是每个自旋顶行的泛函范数为 $O(\epsilon)$。左平移和 Schur 正交性给自旋 $J$ 的 Haar 归一化矩上界 $O((2J+1)\epsilon)$，对这些块用 Cauchy–Schwarz 得所述多项式界。 [范数估计与重建](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282505760)
+
 ## Haar 矩的公分母与局部化整除条件 {#ou-s3-native-haar-moment-denominators}
 
 [等权原生门的 Haar 矩分母](appendix-a-native-haar-moment-denominators.md)。
