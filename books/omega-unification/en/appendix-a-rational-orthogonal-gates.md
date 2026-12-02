@@ -497,6 +497,19 @@ $$
 
 Every native gate is an isometry of the spinor sphere, so the preparation cap reaches an endpoint cap of radius $\alpha$. Rotating the endpoint about an axis perpendicular to the needle can turn the needle by $2\alpha$ along any chosen great circle for a spinor displacement of $\alpha$ within the range up to the antipode. Varying the displacement fills the cap. Analyzer and readout errors can extend it along the same great circle. The possible records for each gate thus fill the cap of radius $\min(\pi,2\alpha+\beta+\eta)$ around its nominal direction. At the stated threshold the great-circle midpoint of a closest pair is attainable for both. This decoding experiment assumes an input action from the specified single-gate dictionary. The intermediate path and its timing require their own observations even after the address has been identified.
 
+<a id="native-pulse-allocation-quadratures"></a>
+
+**Can the Dazhuang gate reveal the phase applied on each leg when the scalar total is the same?** `MODEL` Take the native gate $G(q)=a q\bar b$ at address $210$, with $b=(1+i-j-k)/2$. On every unit spinor $q$, $G^2(q)$ agrees with the single gate at address $143$. Write a right clock pulse as $E(s)=\exp(is)$, where $s$ is the quaternion exponent angle. Keep the total phase $\Theta$ fixed within a record, applying $\alpha$ after the first gate and $\Theta-\alpha$ after the second. Prepare a reference arm at the same input and total, applying $s,\Theta-s$ respectively with calibrated signed pulses. For each setting, repeated preparations estimate the signed spinor comparison $\kappa=(1+p\cdot q')/2$. A detector accumulating only scalar phases reads $\exp(i\Theta)$ for every allocation.
+
+`ARGUED` Set $n=bi\bar b=-j$. Removing the common left factor $G^2(q)$ gives the test and reference outputs $U(\alpha)$ and $U(s)$, where
+$$
+U(z)=\exp(nz)\exp(i(\Theta-z)),\qquad
+U(\alpha)\cdot U(s)=\cos^2(\alpha-s).
+$$
+The four unit quaternions $1,i,n,ni$ are mutually orthogonal, so the two factors each contribute a cosine. All phase after the last gate, equal pulses after each gate, and all phase between the gates correspond to $s=0,\Theta/2,\Theta$. The first and last allocations have inner product $\cos^2\Theta$, and each has inner product $\cos^2(\Theta/2)$ with the equal split.
+
+The two reference settings $s=0$ and $s=\pi/4$ yield $4\kappa_0-3=\cos(2\alpha)$ and $4\kappa_{\pi/4}-3=\sin(2\alpha)$. These determine $\alpha\bmod\pi$ and hence the corresponding class of the second pulse from the known total. Adding $\pi$ to $\alpha$ and subtracting it from the second pulse changes the sign of both exponential factors, preserving even the full signed spinor. `CERT` At $\Theta=\pi$, the splits $\alpha=\pi/6$ and $5\pi/6$ both have inner product $3/4$ with the endpoint-only reference. The second reference gives $4\kappa_{\pi/4}-3=+\sqrt3/2$ and $-\sqrt3/2$ respectively. When $\alpha$ is drawn anew per record, the two averaged settings yield the real and imaginary parts of $\mathbb E e^{2i\alpha}$. If $\alpha=g\gamma t$ and both signs of the ordinate have equal weight, the sine mean vanishes. A reference pulse of fixed sign distinguishes the two directions on records conditioned on the ordinate or prepared at a fixed ordinate.
+
 When both routes reach the same projective endpoint, a reading taken in transit can still reveal the turn. [Shutter error and the chord for each probe axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
 
 <a id="sec-ou-four-projective-gate-readings"></a>[Identification from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
