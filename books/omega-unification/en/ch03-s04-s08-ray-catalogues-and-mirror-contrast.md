@@ -661,6 +661,25 @@ The determinant is $-2/125$, so the two fractions identify the mixture within th
 
 `CERT` Finitely many rational clock ratios reproduce both threshold fractions exactly. Divide $[0,1]$ into $m$ equal cells with $6\mid m$, choosing the left endpoint of each cell as its rational preparation parameter. For the three rows respectively, assign the cell the increment of $v$, $r(v)^2$ or $1-X(v)$ between its endpoints. These rational weights are nonnegative and sum to one. Both thresholds are grid points in parameter space, at $\nu=1/2,1/3$, so this assignment preserves the mass on each side. Since $|X'(\nu)|=4\nu/(1+\nu^2)^2\le2$, each rounded reading moves by at most $2/m$. Thus the finite mean converges to its value in the table with the same bound. Clock readings are independent of azimuth, so finitely many equally weighted azimuths suffice to reproduce the same threshold statistics.
 
+<a id="mirror-s-arc-preparation-threshold-spacing"></a>
+
+**Do any two distinct clock thresholds distinguish the three preparations, and which errors depend on their spacing?** `MODEL / ARGUED` In the classical mixture of the [three continuous preparations](#mirror-s-arc-three-preparation-measures), let $u,d,1-u-d$ be the weights for parameter length, disk area and hemisphere area. At an interior threshold $x$ write $P(x)=\Pr(X\le x)$, $v=\sqrt{(1-x)/(1+x)}$ and $b(x)=x(1-x)$. Expanding the three distribution functions and subtracting the hemisphere contribution gives
+$$
+y(x)=\frac{x-P(x)}{b(x)}=uR(x)+d,\qquad R(x)=\frac{(1-v)(1+v^2)}{2v(1+v)}.
+$$
+As a function of $v$, the logarithmic derivative of $R$ is $-1/(1-v)+2v/(1+v^2)-1/v-1/(1+v)<0$, since $2v/(1+v^2)<1/v$ on $0<v<1$. Thus $R$ strictly increases with $x$. Any $0<x_1<x_2<1$ determine $u=(y_2-y_1)/(R_2-R_1)$ and $d=y_1-uR_1$, with subscripts denoting evaluation at the thresholds. In the original probability units the determinant is $b_1b_2(R_1-R_2)$. With $x_1=x$ fixed and $x_2=x+h$ it equals $-b(x)^2 R'(x)h+O(h^2)$. At either endpoint $0,1$, all three continuous distributions give the same reading.
+
+If each measured probability has absolute error at most $e$, the recovered $u$ has error at most $e(1/b_1+1/b_2)/(R_2-R_1)$. Opposite errors at the two thresholds attain the bound for the linear inverse. For $3/5,4/5$ it is $25e$. At fixed $x=3/5$ one has $bR'=29/96$, so the amplification factor for nearby thresholds is asymptotic to $192/(29h)$. The two observation equations remain linearly independent for every positive interior spacing, while solving them divides the measurement noise by a small difference.
+
+`ARGUED` Consider sampling error with exact threshold comparisons and independent trials. Replace the two probabilities in the inverse by the observed fractions and retain the resulting linear estimate $\widehat u$. Fix the mixture and an interior $x$, and put $P=P(x)$, $f=P'(x)>0$ and $b=b(x)$. Applying both thresholds to the same $n$ clock values, or drawing an independent batch of $n$ clocks for each threshold, gives respectively
+$$
+\lim_{h\downarrow0}nh\,\operatorname{Var}(\widehat u_{\rm shared})
+=\frac{f}{b^2R'(x)^2},\qquad
+\lim_{h\downarrow0}nh^2\,\operatorname{Var}(\widehat u_{\rm independent})
+=\frac{2P(1-P)}{b^2R'(x)^2}.
+$$
+For shared records the difference of the two indicators is exactly the indicator of $(x,x+h]$, with variance $fh+O(h^2)$. The first-threshold indicator also enters with coefficient $1/b_1-1/b_2=O(h)$, contributing variance and covariance corrections of order $h^2$. For independent batches the two variances add. Each design uses $2n$ threshold comparisons, consuming $n$ or $2n$ independent clock values respectively. Reuse reduces this sampling cost. Separate calibration errors at the two thresholds still obey the deterministic error bound above.
+
 <a id="mirror-s-arc-observer-window-lune"></a>
 
 **Which reading changes when the memory window rotates, the spherical lune reverses or the path is marked?** `MODEL` At $\nu=1/2$ the [rational budget](#mirror-s-arc-rational-equatorial-budget) gives the unit vector $u=(3/5,4/5)$. Use the line spanned by a unit vector $m$ as a Euclidean memory window and record the squared projection $|\langle u,m\rangle|^2$ and the squared orthogonal remainder. The window $m=(1,0)$ gives $(9/25,16/25)$, while $m=(4/5,3/5)$ gives $(576/625,49/625)$. Both pairs sum to one. Rotating this readout leaves the proper time of the same worldline unchanged. A clock interpretation of the projection calls for a physical calibration such as the preceding protocol.
