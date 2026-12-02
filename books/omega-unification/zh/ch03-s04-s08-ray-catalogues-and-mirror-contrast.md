@@ -1005,6 +1005,16 @@ A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\i
 $$
 在 $\alpha=\pi$ 时，$k$ 与 $-k-1$ 的权重相同、相位相反，每对均相消。这一步对任意可归一化的非负对称权重都成立。对这里选取的热权重，雅可比乘积中除 $\cos(\alpha/2)$ 外的各因子在实轴上严格为正，乘积收敛到非零值。因此全部暗点恰是 $\alpha=\pi\bmod 2\pi$，振幅在各暗点均为一阶零点。增加一圈相位周期 $2\pi$ 会改变振幅的符号，投回概率保持原值。给定共同终点后，实验仍须指明绕数如何制备、获得何种相对相位，以及最后投到哪个态上。[NIST，雅可比第二 theta 函数乘积式](https://dlmf.nist.gov/20.5.E2)
 
+<a id="mirror-arc-static-balanced-observer-clock-isometry"></a>
+
+**观察者用线性读数比较一段空间里各地的钟，会怎样改变差异的大小？** `MODEL` 在[终点读钟的分段实验](#mirror-arc-static-lapse-clock-cell-reconstruction)中，取 $k=2^p,\ p\ge1$ 个等长雷达区间，各段积分为 $I_j$，总和为 $J$。取由 $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ 做 $p$ 次张量积得到的符号矩阵。除全正行外，每行 $h$ 恰有一半正号，一半负号。在正号区间以 $3/5$ 的速率行进，在负号区间取 $4/5$。第二只钟把正负安排互换。所有安排的雷达时长都是 $35L/24$，适于比较相同起讫事件。
+
+`ARGUED` 这对安排给出 $\tau_{\pm h}=25J/24\pm(7/24)\,h\cdot I$。标定后的差分 $Y_h=12(\tau_h-\tau_{-h})/(7\sqrt{k})$ 正好等于 $h\cdot I/\sqrt{k}$。由矩阵行的正交性，
+$$
+\sum_{h\ \text{非恒定}} |Y_h|^2=\sum_{j=1}^k |I_j-J/k|^2.
+$$
+所以对任意两套区域钟速剖面，标定差分读数之间的欧氏距离恰好等于两套去平均积分之间的距离。每对钟的和还给出 $J=12(\tau_h+\tau_{-h})/25$。若只求精确恢复，取所有非恒定行各一个方向，再给其中一行加做反向，共需 $k$ 次穿越。这里的等距性指给定单位后的正交线性变换；实际两只钟的读数噪声还会随差分与标定系数传入结果。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
