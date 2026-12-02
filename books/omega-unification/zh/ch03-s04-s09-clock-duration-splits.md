@@ -233,3 +233,25 @@ $$
 钟率先取 $1$ 再取 $0$，以最快速度走到 $A$ 后返回，然后停在 $F=0$，即取到下界。渐近式用 $Y(s)=H(s)+\frac12\sinh(s)\log s$，其中 $H$ 在零点解析。[完整零点谱在零延迟的展开](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
 
 对固定的有限目录，按所保留的质量重新归一化，记该分布的二阶矩为 $M_2=\mathbb E\gamma^2>0$。同一切割与路径优化给 $p_{\rm fin}(A)=t^2 M_2 A^3/(12c)+O(A^5)$。若要求在最差允许路径上至少看到一次计数、漏检概率至多 $\alpha\in(0,1)$，所需独立记录数为 $\lceil\log\alpha/\log(1-p)\rceil$。固定 $S,t,\alpha$ 后，完整谱的次数为 $\Theta(A^{-2}/\log(1/A))$，固定有限谱为 $\Theta(A^{-3})$。这两项只计算理想探测记录数。制备任意高纵标的仪器代价需要另行指定。
+
+## 带零点标签的钟率读数 {#duration-tagged-clock-rate-spectral-tags}
+
+<a id="duration-tagged-correlated-clock-spectral-label"></a>
+
+**若观察者的钟率随所抽零点改变，所有延迟的读数还能唯一确定钟率吗？** `MODEL` 沿用[归一化正谱](ch03-s04-s09-prime-power-local-recovery.md#prime-local-all-delay-clock-law)，但允许同一记录的钟率 $X$ 与纵标 $\gamma$ 相关。取两个不同的正纵标 $g<h$，令 $r=g/h$。从这两处的谱概率中各取一份相同的质量 $\lambda>0$，剩余概率质量全部配上停钟 $X=0$。
+
+| 被选择的纵标 | 第一种制备的钟率 | 第二种制备的钟率 |
+|---|---:|---:|
+| $g$ | $1$ | $r$ |
+| $h$ | $r^2$ | $r$ |
+
+`ARGUED` 第一种制备的两项频率 $\gamma X$ 依次为 $g,gr$，第二种依次为 $gr,g$。由此两条完整的 $\mathbb E\cos(\gamma Xt)$ 曲线逐点相等，两次使用的零点频率分布也相同。它们都有停钟占比 $1-2\lambda$，而第一种的平均钟率高出 $\lambda(1-r)^2>0$。若在抽取时保留纵标标签，改读 $\mathbb E[\mathbf1_{\{\gamma=g\}}\cos(\gamma Xt)]$，两种制备相差 $\lambda[\cos(gt)-\cos(grt)]$。取 $t=\pi/g$，因 $0<r<1$，差值严格为负。一次设定的带标签均值已能在这两个模型之间作出区分。该构造保持每处的谱概率，并改变钟率与纵标在同一记录中的配对。
+
+<a id="duration-tagged-two-ordinate-clock-values"></a>
+
+**前两个正零点给出的带标签差值有多大？** `CERT` 取[两种相关制备](#duration-tagged-correlated-clock-spectral-label)中的 $g=14.134725142$、$h=21.022039639$，各表值按 $3\cdot10^{-9}$ 的半宽包围。由 $Y(0)<0.047$，两处的单个正纵标概率均至少为 $2/[(1+h^2)\,0.047]>0.05$，因此可从每处选择全体记录的 $5\%$，其余 $90\%$ 全用停钟。将两个纵标区间代入公式，得到
+$$
+0.00536685<0.05(1-g/h)^2<0.00536687,\qquad
+0.02422732<0.05[1+\cos(\pi g/h)]<0.02422734.
+$$
+第一项是两组的平均钟率差。第二项是在校准延迟 $t=\pi/g\simeq0.22226061$ 时，读数 $\mathbf1_{\{\gamma=g\}}\cos(\gamma Xt)$ 的全体平均值之差的绝对值。若只对标签为 $g$ 的记录作条件平均，需要再除以该标签的总概率。[Odlyzko 正零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
