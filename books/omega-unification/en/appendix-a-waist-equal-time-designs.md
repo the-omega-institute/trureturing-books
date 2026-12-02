@@ -174,7 +174,7 @@ At one fixed scale, a single rotation cannot guarantee this detection over all s
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
 
-`ARGUED`. At one fixed scale with $mI\le\pi/4$, let the harmonic phase $\chi$ be unknown and constant along the routes. Use the same second-speed model and curvature bound $k>0$. Assume $|F'''|\le M$ on the same angular range and take the amplitude $\|g\|_\infty$ sufficiently small in terms of $k,M$. Three fixed rotations suffice to detect the angular variation. Two rotations can both give zero even when the second is chosen using the first reading.
+`ARGUED`. At one fixed scale with $mI\le\pi/4$, let the harmonic phase $\chi$ be unknown and constant along the routes. Use the same second-speed model and curvature bound $k>0$. Assume $|F'''|\le M$ on the same angular range and take the amplitude $\|g\|_\infty$ sufficiently small in terms of $k,M$. Three fixed rotations suffice to detect the angular variation on the split portion. Two rotations can both give zero even when the second is chosen using the first reading.
 
 Choose rotations with harmonic angle offsets $0,\pi/6,\pi/2$. For an unknown common phase $b=mI-\chi$, write $b_j$ for $b$ plus the three offsets, and let $s=(\sin b_j)_j$, $d=(\sin 2b_j)_j$. The component of $d$ perpendicular to $s$ has length at least a positive constant $\mu$, uniformly in $b$. At most one entry of $s$ is zero. If all three are nonzero, proportionality of $d$ to $s$ would give the same cosine at three distinct angles. If one is zero, the other two would have equal cosines only if their offsets were symmetric about that of the zero entry modulo $2\pi$. The chosen offsets exclude this. Continuity on the phase circle gives $\mu>0$.
 
@@ -197,7 +197,7 @@ $$
 \frac{\Delta_j}{s_j}-\frac{\Delta_\ell}{s_\ell}
 =-2\int\rho_a g\sin x\, (M_j-M_\ell)\,du.
 $$
-Each divided difference is the average of $F'$ on its input interval. The two input intervals are separated by at least $|g|\nu/2$. Where $g\ne0$, the sign of $M_j-M_\ell$ is the sign of $Cg(c_j-c_\ell)$, and its magnitude is at least $k|g|\nu/2$. After multiplication by $g$, the sign is independent of $u$. If all three arrival differences are at most $\delta$ in magnitude, the last display gives $\int\rho_a g^2\sin x\,du\le4\delta/(k\nu^2)$. The three angles are fixed regardless of phase. The pair used in the proof only certifies that some reading detects the variation.
+Each divided difference is the average of $F'$ on its input interval. Put $D=|c_j-c_\ell|$. The two input intervals are separated by at least $|g|(D-2x)\ge |g|D/2$. Where $g\ne0$, the sign of $M_j-M_\ell$ is the sign of $Cg(c_j-c_\ell)$, and its magnitude is at least $k|g|D/2$. After multiplication by $g$, the sign is independent of $u$. Multiply the last display by $s_js_\ell$ and use $|s_js_\ell|D\ge\nu$. If all three arrival differences are at most $\delta$ in magnitude, this gives $\int\rho_a g^2\sin x\,du\le2\delta/(k\nu)$. The three angles are fixed regardless of phase. The pair used in the proof only certifies that some reading detects the variation.
 
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
