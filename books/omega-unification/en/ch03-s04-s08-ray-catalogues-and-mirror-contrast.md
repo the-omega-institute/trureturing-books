@@ -1005,6 +1005,16 @@ A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\i
 $$
 At $\alpha=\pi$, the labels $k$ and $-k-1$ have equal weights and opposite phases, so each pair cancels. This step holds for any normalizable nonnegative weights with that symmetry. For the specified heat weights, every factor in the Jacobi product apart from $\cos(\alpha/2)$ is strictly positive on the real axis and their product converges to a nonzero value. Thus the dark settings are exactly $\alpha=\pi\bmod 2\pi$, all simple zeros of the amplitude. Increasing $\alpha$ by $2\pi$ reverses the amplitude's sign and preserves the return probability. Even with common endpoints, the measurement depends on the winding preparation, the relative phases and the state used for the final projection. [NIST, Jacobi product for the second theta function](https://dlmf.nist.gov/20.5.E2)
 
+<a id="mirror-arc-static-balanced-observer-clock-isometry"></a>
+
+**How does a linear readout change the size of regional clock contrasts?** `MODEL` In the [cell experiment with endpoint clocks](#mirror-arc-static-lapse-clock-cell-reconstruction), use $k=2^p,\ p\ge1$ cells of equal radar length, with integrals $I_j$ and total $J$. Take the $p$-fold tensor power of $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$. Each row $h$ apart from the constant row has equally many plus and minus signs. Travel at $3/5$ in the plus cells and at $4/5$ in the minus cells. A second clock uses the opposite assignment. All schedules take radar time $35L/24$ between the same initial and final events.
+
+`ARGUED` The pair gives $\tau_{\pm h}=25J/24\pm(7/24)\,h\cdot I$. The calibrated difference $Y_h=12(\tau_h-\tau_{-h})/(7\sqrt{k})$ equals $h\cdot I/\sqrt{k}$. Orthogonality of the sign rows gives
+$$
+\sum_{h\ \mathrm{nonconstant}}|Y_h|^2=\sum_{j=1}^k|I_j-J/k|^2 .
+$$
+For any two regional clock profiles the Euclidean distance between their calibrated contrast readings is exactly the distance between their mean-subtracted cell integrals. A single pair also gives $J=12(\tau_h+\tau_{-h})/25$. For exact recovery one can take one orientation of each nonconstant row and the reverse of one row, for $k$ crossings in total. The isometry concerns the orthogonal linear transform in the specified units. Noise in the original clocks enters through the differencing and calibration factors.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
