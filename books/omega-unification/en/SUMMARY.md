@@ -104,7 +104,6 @@
   - [G.6 Rational Inputs and Exact Right Turns of Native Gates](appendix-a-rational-orthogonal-gates.md)
   - [Haar Moments of Bilateral Gates and Denominators for Equal-Weight Preparations](appendix-a-native-haar-moment-denominators.md)
   - [G.7 Calibration and Clocks for Native Gate Paths](appendix-a-native-gate-calibration-and-clocks.md)
-    - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
     - [G.7.1 Native Gate Frame Return Tests](appendix-a-native-frame-return-tests.md)
     - [Hopf Resolution with Axial Calibration Error](appendix-g-hopf-axial-calibration.md)
     - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)

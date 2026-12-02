@@ -104,7 +104,6 @@
   - [G.6 原生门的有理输入与精确直角](appendix-a-rational-orthogonal-gates.md)
   - [双侧门的 Haar 矩与等权制备的分母](appendix-a-native-haar-moment-denominators.md)
   - [G.7 原生门路径的标定与时钟](appendix-a-native-gate-calibration-and-clocks.md)
-    - [半转环面与霍普夫读数给出的固有时](appendix-g-timed-hopf-proper-time.md)
     - [G.7.1 原生门的标架回返检验](appendix-a-native-frame-return-tests.md)
     - [轴向校准误差下的霍普夫分辨率](appendix-g-hopf-axial-calibration.md)
     - [互补角校准设置的选择](appendix-a-complementary-calibration-design.md)
