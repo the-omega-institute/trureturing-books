@@ -938,6 +938,24 @@ $$
 
 若 $0\le d<1/\sqrt2$，则 $|\langle p,m\rangle|^2+|\langle q,m\rangle|^2\le2d^2<1$，所有许可中间点都在端点平面以外。短弧随端点连续变化，许可集合紧致，故读数差有依赖 $d$ 的严格正下界。到 $d=1/\sqrt2$，取 $m=(p+q)/\sqrt2$，两段短弧恰好把直达弧平分，读数差为零。于是在这一点积容差下，$1/\sqrt2$ 是最坏情形失去可辨性的精确边界。在边界例中，沿途空间曲线也重合；若额外测量停留时间，仍须规定中间点的时钟协议。
 
+<a id="mirror-detour-area-sharp-midpoint-gap"></a>
+
+**中间点的两个点积都容许误差 $d$ 时，面积仪需要多准？** `MODEL` 在[近似正交的中间点实验](#mirror-arc-area-midpoint-tolerance)中，取 $0\le d<1/\sqrt2$，记 $a=\langle p,m\rangle,\ b=\langle q,m\rangle$。端点平面的面积读数在两条路线之间有如下最小差值：
+
+$$
+G(d)=R^2\left(\frac{\pi}{4}-\frac{d\arccos d}{\sqrt{1-d^2}}\right).
+$$
+
+`ARGUED` 取非负权重 $s=1-u-v,u,v$，记 $z=sp+uq+vm$。在平面三角形 $D=\{u,v\ge0,\ u+v\le1\}$ 上用 $Rz/\|z\|$ 参数化对应的球面三角形。沿 $m$ 在端点平面外的分量选取单位法向方向 $h$，置 $c=\sqrt{1-a^2-b^2}>0$。在基 $(p,q,h)$ 下，$\det(z,q-p,m-p)=c$。径向投影的面积元为 $R^2 c\,du\,dv/\|z\|^3$。再乘球面外法向在 $h$ 上的分量 $vc/\|z\|$，有向投影面积成为
+
+$$
+R^2(1-a^2-b^2)\int_D\frac{v\,du\,dv}{(s^2+u^2+v^2+2v(sa+ub))^2}.
+$$
+
+在 $|a|,|b|\le d$ 上，前因子以 $1-2d^2$ 为最小值，而积分的分母在 $a=b=d$ 逐点最大。因此最小面积恰在两个点积都取 $d$ 时得到。若 $d>0$，任何一个点积严格小于 $d$ 都会在三角形内点严格缩小分母。
+
+对这一最坏中间点，每段大圆弧的圆心角为 $\arccos d$。从单位方向 $x$ 到 $y$ 的短弧在端点平面上的有向面积读数为 $R^2\theta\langle p\wedge q,x\wedge y\rangle/(2\sin\theta)$，其中 $\theta=\arccos\langle x,y\rangle$。两段的外积读数均为 $d$。用直达读数 $\pi R^2/4$ 减去两段之和，即得 $G(d)$。因此单次面积读数的绝对误差严格小于 $G(d)/2$ 就能保证分辨。等号处，最坏中间点与直达路线的误差区间接触。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
