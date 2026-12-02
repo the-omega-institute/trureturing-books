@@ -3,7 +3,7 @@
 > “$4/4$ 问有模型内结果。依原书标准，从同一主联络无事后拟合地完整推出的有 $0/4$。”
 > —— [研究总录](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)
 
-物理学史上有两种截然不同的“大统一”写法。一种是胜利者的神话学：先画出一张气势恢宏的统一蓝图，把不合拍的质量阈值藏进“高阶修正”，把手工调节的耦合系数包装成“自然标度”，再宣布宇宙已在一页方程里彻底闭合。另一种是制图者的解剖学：把同一套离散几何结构推到算术精度、区间证明与形式化内核的聚光灯下，看看它究竟能自己走出多远，又在**哪一条精确的数值悬崖上**撞墙停步。
+物理学史上有两种截然不同的“大统一”写法。一种是胜利者的神话学：先画出一张气势恢宏的统一蓝图，把不合拍的质量阈值藏进“高阶修正”，把手工调节的耦合系数包装成“自然标度”，再宣布宇宙已在一页方程里彻底闭合。另一种是制图者的解剖学：把同一套离散几何结构推到算术精度、区间证明与形式化内核的聚光灯下，看看它究竟能自己走出多远，又在**哪一条精确的数值悬崖上**撞墙停步。从[第一章的最近点对实验](ch01-behrend-shell-and-frequencies.md)逐对比较三个候选壳。
 
 本书《OMEGA 统一》选择第二条路。全书围绕《量子计算的几何直觉》第三十三章第九节（研究源码沿用原编号 `ch39`）立下的**四道大统一开放问题**，以十九点贝伦德球壳 $x_1^2 + x_2^2 + x_3^2 = 867$、四元数双时钟与黎曼 $\zeta$ 函数非平凡零点谱为共同试验场，完整呈现从基础整数算术、规范交汇与希格斯门户、四维格点手征三代与味谱障碍、质子重子三重选择定则、离散雷吉引力与暗能量配平，到五百二十九面双钟绕数阶梯、六百二十四内部通道记忆秩与四问全景总账的整张数学边界地图。
 
@@ -33,7 +33,7 @@
 
 把纯数学定理、外部形式化证明、区间算术证书、经典物理文献、模型内构造与尚未解决的开放问题混在同一口锅里熬汤，是理论物理与跨学科专著最常见的失真来源。本书在每一页都严格执行**六层认识论诚实契约**，绝不允许任何结论借邻居的徽章越级升格。
 
-::: {.remark #rem-ou-epistemic-contract title="全书六层认识论诚实契约与外部 RH/GRH 事实说明"}
+::: {.remark #rem-ou-epistemic-contract title="全书证据分级与 RH、狄利克雷 GRH 的冻结证明"}
 本书对每一条数学与物理断言实行严格的六级分层标注，各层职责、符号边界与核验方式如下：
 
 | 证据层级 | 标识 | 适用范围与核验载体 | 严禁越界条款 |
@@ -41,22 +41,22 @@
 | **第一层：Lean 4 内核冻结定理** | `LEAN ✓` | 书中全部 `theorem`、`lemma`、`proposition`、`corollary` 均携带 `lean="<GID>"`，指向 `the-omega-institute/trureturing` 主干 `dev` 分支在锁文件所钉提交上的冻结声明 | 盒内陈述严格对齐 Lean 签名与假设；对携带 `propext` 或经典公理的导出绝不宣称空公理闭包 |
 | **第二层：外部已核验形式化事实** | `EXT-LEAN` | 只有外部来源的内核核验结果 | 引用外部声明与核验记录 |
 | **第三层：文献结果与手工推导** | `ARGUED` | 同行评审经典定理（如朗道显式公式、外尔等分布、迈耶二次型定理、两圈重整化群方程）与正文逐步展开的解析/代数推导及排除证明 | 由作者与审稿人负责正确性，不计入 Lean 内核验证计数 |
-| **第四层：计算证书与数值实验诊断** | `NUM` | 固定复算快照中的精确整数/有理代数证书、FLINT/Arb 严格区间包围与独立纯 `Init` Lean 反射文件（如 `ShellProjection.lean`），以及交互实验室 `OMEGA//UNIFY` 中由页面脚本实时计算的数值诊断 | 精确有理、Arb 与 `rfl` 复算证书具零浮点漂移保证，但仅覆盖声明窗口与输入；交互实验室的有限网格双精度实时计算显式标明精度与抽样边界；本层均不冒充一般解析定理，也不计入 `trureturing@dev` 冻结统计 |
+| **第四层：计算证书与数值实验诊断** | `NUM`（有证书的计算也标为 `CERT`） | 复算归档索引及正文中单独钉版链接所对应的精确整数/有理代数证书、FLINT/Arb 严格区间包围与独立纯 `Init` Lean 反射文件（如 `ShellProjection.lean`），以及交互实验室 `OMEGA//UNIFY` 中由页面脚本实时计算的数值诊断 | 精确有理、Arb 与 `rfl` 复算证书具零浮点漂移保证，但仅覆盖声明窗口与输入；交互实验室的有限网格双精度实时计算显式标明精度与抽样边界；本层均不冒充一般解析定理，也不计入 `trureturing@dev` 冻结统计 |
 | **第五层：模型内构造与诠释** | `MODEL` | 十九点贝伦德球壳选取、双时钟相位映射、磁拉普拉斯质量谱、门户投影、格点重叠核与 $529$ 面绕数作用量 | 邻近代数恒等式经 Lean 验证，不自动把物理映射升格为自然律 |
 | **第六层：第一性原理开放前沿** | `OPEN` | 尚未从单一主联络无事后拟合导出的核心物理闭合问题（特定模型假设下的已证定量障碍按其证明载体归入第三或第四层） | 不以条件拟合或单窗命中掩盖缺失的统一作用量与尺度来源 |
 
 经典黎曼猜想与狄利克雷广义黎曼猜想的 Lean 形式化主仓库由 Lean 社群维护。[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
 
-**关于经典黎曼猜想（RH）与狄利克雷广义黎曼猜想（Dirichlet GRH）的外部形式化事实说明。** 2026 年 11 月 20 日，Levent Alpöge 公布覆盖经典 RH 与全体狄利克雷 $L$ 函数 GRH 的 Lean 4（`v4.33.1`，共 $175{,}187$ 个模块）形式化证明；2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 发表[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，经独立比对工具 `comparator` 与 `con-leche --compare` 确认其所证命题与纯 Mathlib 中的 `RiemannHypothesis` 完全一致。本组织维护的可复现构建与分片重放仓库为 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis)，源码静态扫描确认零 `sorry`、零 `admit`、零自定义公理，终端五定理仅依赖标准 Lean 公理闭包 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$，并已由全球多支独立团队在 `leanchecker`、`lean4lean`、`nanoda` 与 `con-leche` 上完成全量模块核验。
+**经典 RH 与狄利克雷 GRH 的证明来源。** 2026 年 11 月 20 日，Levent Alpöge 公布覆盖经典 RH 与全体狄利克雷 $L$ 函数 GRH 的 Lean 4（`v4.33.1`，共 $175{,}187$ 个模块）形式化证明；2026 年 11 月 21 日，Lean FRO 与 Mathlib Initiative 发表[联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)，经独立比对工具 `comparator` 与 `con-leche --compare` 确认其所证命题与纯 Mathlib 中的 `RiemannHypothesis` 完全一致。本组织维护的可复现构建与分片重放仓库为 [`the-omega-institute/riemann-hypothesis`](https://github.com/the-omega-institute/riemann-hypothesis)，源码静态扫描确认零 `sorry`、零 `admit`、零自定义公理，终端五定理仅依赖标准 Lean 公理闭包 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$，并已由全球多支独立团队在 `leanchecker`、`lean4lean`、`nanoda` 与 `con-leche` 上完成全量模块核验。
 
-本书从 D5 引用经典 RH 与狄利克雷 GRH 的冻结形式化证明。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
+本书将经典黎曼猜想（RH）作为已证定理使用。每个非平凡黎曼零点均可写为 $\rho=1/2+i\gamma$。第三章引用 D5 的冻结定理 `riemannHypothesis`，它直接证明 Mathlib 的 `RiemannHypothesis`，也可传给早期引理的同名显式前提。第三章同时给出狄利克雷 $L$ 函数的相应冻结定理。零点是否单重和指定的物理时钟是否实现同一谱律仍须各自的证据。 [第三章](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
 
-**复算仓库永久快照与归档位置。** 本书引用的全部 Python/Arb 复算脚本、数据与独立检验文件，均已归档至组织实验库 [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) 的 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) 目录，并固定指向提交快照 [`ba0ac953`](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)。
+**复算仓库永久快照与归档位置。** 实验库的 `ba0ac953` 提交快照收录了 Python/Arb 复算脚本、数据与独立检验文件。正文直接链接某次提交中的脚本时，按该提交复算。研究议题链接提供推算过程及支持数据。 [`experiments/ch39-omega-research/`](https://github.com/the-omega-institute/trureturing-experiments/tree/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research) · [`the-omega-institute/trureturing-experiments`](https://github.com/the-omega-institute/trureturing-experiments) · [`ba0ac953` 快照说明](https://github.com/the-omega-institute/trureturing-experiments/blob/ba0ac9539cdb641744054bf3a0398494f4cba1c8/experiments/ch39-omega-research/README.md)
 :::
 
 ## 0.3 全书五卷版图：从十九点球壳到四问全景总账 {#sec-ou-0-3}
 
-全书十五章按“几何算术底座 $\to$ 分问逐一攻坚 $\to$ 跨问耦合与总账裁决”的逻辑骨架编排为五卷，外加终章与四篇技术附录。每一卷都把正向构造与刚性障碍并排陈列，让读者一眼看清同一枚球壳如何在不同物理扇区中牵一发而动全身。
+全书十五章按“几何算术底座 $\to$ 分问逐一攻坚 $\to$ 跨问耦合与总账裁决”的逻辑骨架编排为五卷，外加终章与九篇按已知物理学科重组的技术附录（[附录 A](appendix-a.md)–[附录 I](appendix-i.md)）。每一卷都把正向构造与刚性障碍并排陈列，并在[附录 B.5 已知物理全景匹配与跨卷组合总图](appendix-b-known-physics-atlas.md)中与现代基础物理的全部十大支柱逐一对照，让读者一眼看清同一枚球壳如何在不同物理扇区中牵一发而动全身。
 
 ::: {.figure src="ou-five-volumes"}
 **《OMEGA 统一》全书五卷架构图。** 顶栏青色框汇总全书共同算术入口（十九点贝伦德球壳与黎曼零点）；青色箭头自上而下依次串联五卷中性边框卡片——第一卷（球壳、双钟与零点算术）、第二卷（规范交汇与希格斯门户）、第三卷（手征三代、味与质子稳定性）、第四卷（雷吉引力与暗能量）与第五卷（共同算术钟、联合真空与记忆秩）——最终落笔于底栏模型态总账裁决（`4/4` 项有模型见证、`0/4` 项有零拟合推导）。
@@ -69,7 +69,7 @@
 - **第三卷（[第七章](ch07-chiral-three-generations.md)–[第九章](ch09-proton-stability-and-baryon-triality.md)）：第二与第三问——手征三代、味谱层级与质子稳定性。** 比较常数分界 $9$ 与站点方差最小割分界，检验四维格点重叠算子与粗糙背景手征指数障碍（第七章）；分析轮换对称破缺、汤川层级重模份额障碍与夸克 CKM 混合重构（第八章）；厘清六维重子算符 $QQQL$ 与重子三重对称 $\mathbb{Z}_3$ 选择定则的微扰与非微扰边界（第九章）。
 - **第四卷（[第十章](ch10-regge-gravity-and-spin2.md)–[第十一章](ch11-induced-gravity-and-dark-energy.md)）：第四问——离散雷吉引力、诱导牛顿常数与暗能量。** 在有理欧氏度量 $g = I - J/5$ 上构造四维单纯形雷吉作用、长波 Fierz–Pauli 自旋二传播子与整数铰链负载驻点（第十章）；展开诱导引力标定、四层热核真空配平及暗能量敏感性审计（第十一章）。
 - **第五卷（[第十二章](ch12-shared-arithmetic-clock.md)–[第十五章](ch15-unified-verdict-and-open-roadmap.md)）：跨四问耦合、选权动力学与统一总账。** 当四个物理分支被迫共用同一组零点谱权时，审视三高度带浓缩与第七时间超窄预言（第十二章）；沿 $529$ 面双钟作用的绕数阶梯（$19 \to 21 \to 27 \to 31 \to 36 \to 105$ 圈）追踪单调权十位码排除与第 $2{,}306{,}888{,}100{,}085$ 枚联合零点见证（第十三章）；清点 $624$ 内部通道、局部记忆秩与近真空反演的精度悬崖（第十四章）；最终在[第十五章](ch15-unified-verdict-and-open-roadmap.md)落笔四问全景总账、五重结构张力与第一性原理未解路线。
-- **终章与附录（[终章](coda.md)、[附录 A](appendix-a.md)、[附录 B](appendix-b.md)、[附录 C](appendix-c.md)、[附录 D](appendix-d.md)）。** 反思为何“诚实的零圆满”比虚构的假大统一更具科学力量，并提供完整的复算脚本目录、证书索引、双语受控术语表、实时形式化统计入口、固定哈尔窗的显式计数常数和 Fourier 双基的共同态秩界。
+- **终章与九篇物理专题附录（[终章](coda.md)、[附录 A](appendix-a.md)–[附录 I](appendix-i.md)）。** 反思为何“诚实的零圆满”比虚构的假大统一更具科学力量，并按已知物理学科编排九篇技术附录：复算仓库与标准模型壳物理证书（[附录 A](appendix-a.md)），受控术语词典、六层证据总账、实时统计与**已知物理全景匹配总图**（[附录 B](appendix-b.md)、[B.5](appendix-b-known-physics-atlas.md)），固定哈尔窗常数与零点—素数平滑（[附录 C](appendix-c.md)），Fourier 双基态层析、路径记忆与互信息（[附录 D](appendix-d.md)），CKM 正交重线味物理过渡区（[附录 E](appendix-e.md)），有限谱热迹与暗能量真空歧义（[附录 F](appendix-f.md)），旋量输运、霍普夫纤维几何相位与相对论固有时运动学（[附录 G](appendix-g.md)），离散雷吉引力稳定域、四引力子顶点与转移谱反射正性（[附录 H](appendix-h.md)），以及自守 Theta 提升、Hecke 特征谱与 CM Weil 正性证书（[附录 I](appendix-i.md)）。
 
 这条路线也可以一口气走完。下面的长片《四问，零圆满》约 22 分钟，七幕依次对应前言、五卷与终章；每一幕都以一个问题收尾，交给下一幕回答，播放器的章节菜单可以直接跳到任何一卷。
 
@@ -89,8 +89,8 @@
 
 读者既可顺卷通读，也可按专业兴趣切入：
 
-- **偏重数论、表示论与形式化验证的读者**，可精读第一卷（第一章至第三章）与第五卷（第十二章、第十四章），重点对照文中的 Lean 4 内核定理与伽罗瓦特征标、舒尔正交性及费耶尔—兰道解析界，并在[附录 B](appendix-b.md)查阅全部冻结声明的实时统计。
-- **偏重粒子物理、规范场论与格点手征费米子的读者**，可在浏览第一章的球壳定义后直入第二卷与第三卷（第四章至第九章），再回头查看第二章的零点哈尔积分器与有限威尔逊扩散判据，看清离散几何构造如何在两圈跑动、希格斯门户与低能强子数据面前经受检验。
-- **偏重离散引力与跨分支动力学约束的读者**，可直接将第四卷（第十章至第十一章）与第十三章的 $529$ 面双钟绕数阶梯对照阅读，观察曲率窗口如何与味坐标 $|c|$ 联手把允许的相位环面压缩到万分之二以下。
+- **偏重数论、量子信息、表示论与形式化验证的读者**，可精读第一卷（第一章至第三章）与第五卷（第十二章、第十四章），并配合[附录 C](appendix-c.md)（零点平滑）、[附录 D](appendix-d.md)（量子层析与路径记忆）及[附录 I](appendix-i.md)（自守 Hecke/CM Weil 证书），在[附录 B](appendix-b.md)查阅全部冻结声明的实时统计。
+- **偏重粒子物理、规范场论与格点手征费米子的读者**，可在浏览第一章的球壳定义后直入第二卷与第三卷（第四章至第九章），再回头查看第二章的零点哈尔积分器，并对照[附录 A.14](appendix-a-gaussian-shell-bond-currents.md)（高斯壳键流与通量反演）及[附录 E](appendix-e.md)（CKM 过渡区），看清离散几何构造如何在两圈跑动、希格斯门户与低能强子数据面前经受检验。
+- **偏重离散引力、相对论运动学与跨分支动力学约束的读者**，可将第四卷（第十章至第十一章）与第十三章的 $529$ 面双钟绕数阶梯、以及[附录 F](appendix-f.md)（热核真空歧义）、[附录 G](appendix-g.md)（旋量霍普夫与固有时）和[附录 H](appendix-h.md)（雷吉稳定域与反射正性）对照阅读，观察曲率窗口如何与味坐标 $|c|$ 联手把允许的相位环面压缩到万分之二以下。
 
-[附录 A](appendix-a.md)索引固定快照 `ba0ac953` 中的计算证书、复算脚本和校验命令。固定哈尔窗显式常数的手工推导见[附录 C](appendix-c.md)。现在，让我们卸下一切关于“大统一理应如此”的先验幻想，从一颗在非负卦限恰有十九个整数坐标点的小球出发，步入[第一章 十九点贝伦德球壳与二十二独立频率](ch01-behrend-shell-and-frequencies.md)。
+[附录 A](appendix-a.md)索引固定快照 `ba0ac953` 中的计算证书、复算脚本和校验命令，[附录 B.5](appendix-b-known-physics-atlas.md)给出全书与十大已知物理支柱的全景对照。现在，让我们卸下一切关于“大统一理应如此”的先验幻想，从一颗在非负卦限恰有十九个整数坐标点的小球出发，步入[第一章 十九点贝伦德球壳与二十二独立频率](ch01-behrend-shell-and-frequencies.md)。

@@ -185,7 +185,7 @@ $$
 the latter being the Itô drift; for the fluctuations, along dyadic partitions $2^{n/2}\bigl(\sum_k v_k - \frac{3}{2}T\bigr)$ converges in law to $N\bigl(0, \frac{3}{2}T^2\bigr)$ (J. Jacod & P. Protter, *Discretization of Processes*, Springer, 2012, `Literature`). This extends the equal-step case of [@thm-ch34-accumulated-sagitta-phases] to arbitrary partitions and general paths; the constant $\frac{1}{2}\sigma_0^2 T$ on the circle above is the one-dimensional case $d[x]_t = \sigma_0^2\,dt$.
 :::
 
-Recast the Cayley ratio $w=(s-1)/s$ of [§22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4) in the language of this section: it is a rotor. For a point $\rho=\tfrac12+i\gamma$ on the critical line ($\gamma>0$), $u_\rho:=1-\tfrac1\rho$ lies on the unit circle; its chord $\Delta_\rho=u_\rho-1=-\tfrac1\rho$ has length $1/\lvert\rho\rvert$, its sagitta is $v_\rho=\operatorname{Re}\tfrac1\rho=\tfrac{2}{1+4\gamma^2}$, and the two obey the exact chord–sagitta identity of §30.3.1, $\lvert\Delta_\rho\rvert^2=2v_\rho$ (manual derivation). Sum $1-u_\rho^{\,n}$ over all nontrivial zeros of $\zeta$, counted with multiplicity and whether or not they lie on the critical line, and the resulting number has a name in analytic number theory: the Li coefficient (literature result; see [@rem-ch34-li-criterion-sagitta-literature] below). For a zero on the critical line the real part of the term, $1-\operatorname{Re}u_\rho^{\,n}$, is exactly the sagitta of the $n$-th power of the rotor $u_\rho$; [@conj-riemann-hypothesis] cites the external proof that every nontrivial zero lies on the line. The pinned repository freezes the Li coefficients in their derivative definition, together with the following facts.
+Recast the Cayley ratio $w=(s-1)/s$ of [§22.4](ch22-s04-critical-line-and-rh.md#sec-ch22-4) in the language of this section: it is a rotor. For a point $\rho=\tfrac12+i\gamma$ on the critical line ($\gamma>0$), $u_\rho:=1-\tfrac1\rho$ lies on the unit circle; its chord $\Delta_\rho=u_\rho-1=-\tfrac1\rho$ has length $1/\lvert\rho\rvert$, its sagitta is $v_\rho=\operatorname{Re}\tfrac1\rho=\tfrac{2}{1+4\gamma^2}$, and the two obey the exact chord–sagitta identity of §30.3.1, $\lvert\Delta_\rho\rvert^2=2v_\rho$ (manual derivation). Sum $1-u_\rho^{\,n}$ over all nontrivial zeros of $\zeta$, counted with multiplicity and whether or not they lie on the critical line, and the resulting number has a name in analytic number theory: the Li coefficient (literature result; see [@rem-ch34-li-criterion-sagitta-literature] below). For a zero on the critical line the real part of the term, $1-\operatorname{Re}u_\rho^{\,n}$, is exactly the sagitta of the $n$-th power of the rotor $u_\rho$; the frozen theorem [@conj-riemann-hypothesis] shows that every nontrivial zero lies on the line. The pinned repository freezes the Li coefficients in their derivative definition, together with the following facts.
 
 ::: {.proposition #prop-ch34-li-sagitta-frozen title="Chord–Sagitta Identities for Cayley Nodes, the Derivative-Defined Li Coefficients, and Their Two Relations to `RiemannHypothesis`" lean="D5/S3/Weil/FiniteSpectralCayleyIdentity.cayleyNode_normSq D5/S3/Weil/FiniteSpectralCayleyIdentity.cayleyNode_one_sub_normSq D5/S3/Weil/FiniteSpectralCayleyIdentity.finiteLiCoefficient_eq_diagonalHilbertSchmidtDefect D5/S3/Zeros/Endpoints/CanonicalLiLocalExpansion.canonical_li_one D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.actual_complex_pairWeight_hasSum D5/S3/Weil/Probability/CanonicalLiNonnegativeConverse.canonical_li_nonnegative_implies_rh D5/S3/Weil/Probability/CanonicalLiDiskEquivalence.rh_iff_canonical_li_disk_summable D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.zetaZeroData_representation_iff"}
 Let $\xi$ be the $\operatorname{xiReading}$ of [@def-xi-reading], let `RiemannHypothesis` be Mathlib's proposition (spelled out in item 2 of [@thm-cayley-critical-line-criterion]), and let $\gamma_{\mathrm{EM}}$ be the Euler–Mascheroni constant.
@@ -206,7 +206,7 @@ Let $\xi$ be the $\operatorname{xiReading}$ of [@def-xi-reading], let `RiemannHy
 Item 1 adds the squares of the real and imaginary parts of $c(\gamma)$, using $\bigl(\sqrt{x(1-x)}\bigr)^2=x(1-x)$ for $0<x\le1$; the summed identity expands $\lvert1-w\rvert^2=1-2\operatorname{Re}w+\lvert w\rvert^2$ term by term and inserts $\lvert c^n\rvert=1$. Item 2: for $n=0$ the definition reduces to the real part of $\xi'(1)/\xi(1)$, whose closed form is a frozen result of the same repository and uses Mathlib's asymptotics of zeta near $s=1$. Item 3 evaluates the partial-fraction expansion of $\xi'/\xi$ over the zeros at $s=1$, then uses the reflection $\xi'/\xi(0)=-\xi'/\xi(1)$ and the closed form of item 2. Item 4: $\lambda_{n+1}$ is the Taylor coefficient at $z=0$ of $(1-z)^{-2}\,(\xi'/\xi)\bigl(\tfrac{1}{1-z}\bigr)$; a power series with nonnegative coefficients has a singularity at its radius of convergence on the positive real axis, whereas this function is analytic at every point of the real segment $0\le z<1$, because the zeros of $\xi$ lie in the critical strip and $\tfrac{1}{1-z}\ge1$ is not one of them; hence the radius is at least $1$ and the sum $L(z)$ of the series is analytic in the unit disk; $\varphi(z)=\xi\bigl(\tfrac1{1-z}\bigr)$ satisfies $\varphi'=L\varphi$ near the origin, and by analytic continuation throughout the disk; if $\varphi$ vanished at a point of the disk, all its derivatives would vanish there and $\varphi$ would be identically zero, contradicting $\varphi(0)=\tfrac12$; so $\xi\bigl(\tfrac1{1-z}\bigr)$ has no zero in the unit disk, that is, $\xi$ has no zero with $\operatorname{Re}s>\tfrac12$, and the right-half-strip reduction yields `RiemannHypothesis`. The forward direction of item 5 derives analyticity of that function in the unit disk from `RiemannHypothesis`; the converse repeats the last step of item 4. The full proof is checked by the Lean kernel.
 :::
 
-The node $c(\gamma)$ of item 1 is the zero rotor: for $\gamma\ge0$, $c(\gamma)=u_\rho=1-\tfrac{1}{1/2+i\gamma}$; for $\gamma<0$, $c(\gamma)=c(-\gamma)=\overline{u_\rho}$ (the square root in the definition is nonnegative); in both cases $x(\gamma)=\tfrac12v_\rho$ (manual derivation). So the summed identity of item 1 says that twice the total sagitta of the $n$-th powers equals the total squared chord of the $n$-th powers. It is the chord–sagitta identity applied to $u^n$; it holds for any family of **real** $\gamma_j$ and says nothing about where the zeros of $\zeta$ lie. The sum in item 3 is exactly twice the closed form of item 2, hence $\lambda_1=\sum_k m_k\cdot\tfrac{1}{2\rho_k(1-\rho_k)}$ (manual derivation). Item 4 gives a sufficient condition for `RiemannHypothesis` and item 5 an equivalent form of it; these results alone do not establish either premise (all $\lambda_n\ge0$ or summability for every $r<1$). The external proof of RH is cited in [@conj-riemann-hypothesis].
+The node $c(\gamma)$ of item 1 is the zero rotor: for $\gamma\ge0$, $c(\gamma)=u_\rho=1-\tfrac{1}{1/2+i\gamma}$; for $\gamma<0$, $c(\gamma)=c(-\gamma)=\overline{u_\rho}$ (the square root in the definition is nonnegative); in both cases $x(\gamma)=\tfrac12v_\rho$ (manual derivation). So the summed identity of item 1 says that twice the total sagitta of the $n$-th powers equals the total squared chord of the $n$-th powers. It is the chord–sagitta identity applied to $u^n$; it holds for any family of **real** $\gamma_j$ and says nothing about where the zeros of $\zeta$ lie. The sum in item 3 is exactly twice the closed form of item 2, hence $\lambda_1=\sum_k m_k\cdot\tfrac{1}{2\rho_k(1-\rho_k)}$ (manual derivation). Item 4 gives a sufficient condition for `RiemannHypothesis` and item 5 an equivalent form of it; these results alone do not establish either premise (all $\lambda_n\ge0$ or summability for every $r<1$). The frozen theorem [@conj-riemann-hypothesis] proves classical RH.
 
 ::: {.remark #rem-ch34-li-criterion-sagitta-literature title="Li's Criterion Read Through the Sagitta (Literature result, not formalized in this book)"}
 **Literature result, not formalized in this book.** By the Hadamard product, the $\lambda_n$ of item 2 of [@prop-ch34-li-sagitta-frozen] equals $\sum_\rho\bigl[1-(1-\tfrac1\rho)^n\bigr]$, summed over all nontrivial zeros with multiplicity, truncated symmetrically at $\lvert\operatorname{Im}\rho\rvert\le H$ and then letting $H\to\infty$ (X.-J. Li, *J. Number Theory* **65**, 325–333, 1997). The functional equation pairs $\rho$ with $1-\rho$, and their rotors are reciprocal: $u_{1-\rho}=u_\rho^{-1}$. Put $v_\rho:=1-\tfrac12\bigl(u_\rho+u_\rho^{-1}\bigr)=\dfrac{1}{2\rho(1-\rho)}$; on the critical line this is the $\operatorname{Re}\tfrac1\rho$ used above, and off the line it is a complex number. Such a pair contributes $2\bigl[1-T_n(1-v_\rho)\bigr]$, with $T_n$ the Chebyshev polynomial of the first kind, so that
@@ -331,13 +331,13 @@ $$
 
 (manual derivation). Li's criterion tests $T_n(c^{\mathrm{Li}})$ only at the all-ones vector; Toeplitz positivity asks for nonnegativity at every vector, so the premise of item 5 implies that of item 4 of [@prop-ch34-li-sagitta-frozen] (every $\lambda_n\ge0$). Item 4 says the converse thing: a single $\lambda_n<0$ already gives $T_n(c^{\mathrm{Li}})$ a negative eigenvalue at most $\lambda_n/(n\lambda_1)$ (manual derivation, a special case of item 4).
 
-The other direction needs the zeros. Under the zero-sum representation of [@rem-ch34-li-criterion-sagitta-literature] (literature result), if every zero lies on the critical line, then the second difference of $1-\cos n\theta$ is $2(1-\cos\theta)\cos n\theta$, so $\lambda_{n+1}-2\lambda_n+\lambda_{n-1}=\sum_\rho2v_\rho\cos n\theta_\rho$ and $\lambda_1=\sum_\rho v_\rho$, and
+The other direction needs the zeros. By [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), every nontrivial zero lies on the critical line. In the zero-sum representation of [@rem-ch34-li-criterion-sagitta-literature] (literature result), the second difference of $1-\cos n\theta$ is $2(1-\cos\theta)\cos n\theta$, so $\lambda_{n+1}-2\lambda_n+\lambda_{n-1}=\sum_\rho2v_\rho\cos n\theta_\rho$ and $\lambda_1=\sum_\rho v_\rho$, and
 
 $$
 c^{\mathrm{Li}}_k=\sum_\rho\frac{v_\rho}{\lambda_1}\cos k\theta_\rho
 $$
 
-is the sequence of circle moments of the probability measure $\sum_\rho\frac{v_\rho}{\lambda_1}\delta_{u_\rho}$, in which each zero rotor is weighted by its own sagitta. By item 2 every $T_N(c^{\mathrm{Li}})$ is then positive semidefinite (a derivation assuming RH, and which uses the literature result above). Together, the Riemann hypothesis is equivalent to "every $T_N(c^{\mathrm{Li}})$ is positive semidefinite": "positive semidefinite implies the conjecture" is item 5; "the conjecture implies positive semidefinite" rests on the zero-sum representation and is not frozen in the pinned repository. The pinned repository also has a conditional equivalence for arbitrary sequences, [`li_curvature_criterion_without_herglotz`](lean:D5/S3/Weil/Probability/LiCurvatureProbabilityCompletion.li_curvature_criterion_without_herglotz); it lists as explicit hypotheses the full Li criterion (including the direction "the conjecture implies nonnegativity", which is not frozen), the second-difference recurrence, and "if the conjecture holds, then $c$ is the moment sequence of a probability measure on the unit circle". The representation theorem on the circle (a sequence with $c_0=1$ and every $T_N$ positive semidefinite is exactly the moment sequence of a unique probability measure on the unit circle) is frozen as [`circle_herglotz_iff`](lean:D5/S3/Weil/Probability/CircleHerglotzCompletion.circle_herglotz_iff) and is no longer a hypothesis. The explicit hypotheses are not proved in the repository for $\lambda_n$. This is one more equivalent reformulation; the external proof is cited in [@conj-riemann-hypothesis]. A different equivalent reformulation is due to M. Suzuki, *Li coefficients as norms of functions in a model space*, [arXiv:2301.05779](https://arxiv.org/abs/2301.05779) (2023): the Riemann hypothesis holds if and only if every $\lambda_n$ is the norm of a certain concrete function (literature result).
+is the sequence of circle moments of the probability measure $\sum_\rho\frac{v_\rho}{\lambda_1}\delta_{u_\rho}$, in which each zero rotor is weighted by its own sagitta. By item 2 every $T_N(c^{\mathrm{Li}})$ is then positive semidefinite (a derivation from the proved Riemann Hypothesis and the literature result above). Together, the Riemann hypothesis is equivalent to "every $T_N(c^{\mathrm{Li}})$ is positive semidefinite": "positive semidefinite implies the conjecture" is item 5; "the conjecture implies positive semidefinite" rests on the zero-sum representation and is not frozen in the pinned repository. The pinned repository also has a conditional equivalence for arbitrary sequences, [`li_curvature_criterion_without_herglotz`](lean:D5/S3/Weil/Probability/LiCurvatureProbabilityCompletion.li_curvature_criterion_without_herglotz); it lists as explicit hypotheses the full Li criterion (including the direction "the conjecture implies nonnegativity", which is not frozen), the second-difference recurrence, and "if the conjecture holds, then $c$ is the moment sequence of a probability measure on the unit circle". The representation theorem on the circle (a sequence with $c_0=1$ and every $T_N$ positive semidefinite is exactly the moment sequence of a unique probability measure on the unit circle) is frozen as [`circle_herglotz_iff`](lean:D5/S3/Weil/Probability/CircleHerglotzCompletion.circle_herglotz_iff) and is no longer a hypothesis. The explicit hypotheses are not proved in the repository for $\lambda_n$. This is one more equivalent reformulation; classical RH is proved by the frozen theorem [@conj-riemann-hypothesis]. A different equivalent reformulation is due to M. Suzuki, *Li coefficients as norms of functions in a model space*, [arXiv:2301.05779](https://arxiv.org/abs/2301.05779) (2023): the Riemann hypothesis holds if and only if every $\lambda_n$ is the norm of a certain concrete function (literature result).
 
 Item 6 can also be read in terms of rotors. The Cayley coordinate $w=i\,\dfrac{1+u}{1-u}$ of a rotor $u$ sends the unit circle (with $u=1$ removed) to the real line and the map $u\mapsto1/\overline u$ to complex conjugation; for the zero rotor $u_\rho=1-\tfrac1\rho$ one gets $w_\rho=i(2\rho-1)$, which is real exactly when $\operatorname{Re}\rho=\tfrac12$, and $\overline{w_\rho}=w_{1-\overline\rho}$. So for any finite list of points closed under $\rho\mapsto1-\overline\rho$, item 6 says: the matrix $H$ built from $r_k=i(2\rho_k-1)$ is positive semidefinite if and only if all the points lie on the critical line (manual derivation, by substitution into item 6).
 
@@ -408,12 +408,12 @@ The numbers below were computed at 60 to 200 digits and rounded to the digits sh
 **A genus-2 curve.** For $y^2=x^5+2x+1$ over $\mathbb{F}_3$: $N_1,N_2,N_3,N_4=7,15,19,83$ (by counting points), the $L$-polynomial is $1+3T+7T^2+9T^3+9T^4$, and the $N_3,N_4$ it predicts agree with the count. The $4\times4$ matrix $\bigl(p_{\lvert j-k\rvert}\bigr)$, built from $N_1,N_2,N_3$ only, has eigenvalues $0.185386$, $2.26672$, $5.73328$, $7.81461$, all positive. For contrast, a polynomial of the shape $1+15T^2+25T^4$ ($q=5$) gives the rotors $\pm i\varphi$, $\pm i\varphi^{-1}$ with $\varphi=\tfrac{1+\sqrt5}{2}$; then $p_1=p_3=0$ and $p_2=-6$, the eigenvalues of the matrix are exactly $10,10,-2,-2$, the two negative eigenvalues correspond to the two pairs of rotors off the unit circle, and the Li sum first turns negative at $n=4$ ($\Lambda_4=-10$). By Weil's theorem no curve has this $L$-polynomial (manual derivation).
 :::
 
-::: {.remark #rem-ch34-li-curvature-wiener-and-sign-changes title="Exact Consequences for Li Coefficients and Curvature Toeplitz Spectra under RH: Strict Positive Definiteness, Linear-Logarithmic Growth, Wiener Mean-Square Non-Decay, and Infinitely Many Sign Changes (Manual derivation, literature result, and 70-digit numerical check)"}
-**Provenance and hypothesis boundary.** Assuming the frozen classical Riemann Hypothesis ([@conj-riemann-hypothesis]) together with the symmetrically truncated Hadamard zero-sum representation $\lambda_n = \lim_{H\to\infty}\sum_{\lvert\operatorname{Im}\rho\rvert \le H} \bigl[1 - (1 - 1/\rho)^n\bigr]$ of [@rem-ch34-li-criterion-sagitta-literature] (rewritten in paired absolutely convergent form as $\sum_\rho [1 - T_n(1 - v_\rho)]$; X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, *J. Number Theory* **65**, 325–333, 1997, Theorem 1, [10.1006/jnth.1997.2137](https://doi.org/10.1006/jnth.1997.2137); E. Bombieri & J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, *J. Number Theory* **77**, 274–287, 1999, §1 and Theorem 1, [10.1006/jnth.1999.2392](https://doi.org/10.1006/jnth.1999.2392)), this remark derives four exact structural consequences for $\lambda_n$ and the Li curvature sequence $c^{\mathrm{Li}}_k$. Write the distinct critical-line nontrivial zeros of $\zeta$ as $\rho = \tfrac12 + i\gamma$ ($\gamma \in \mathbb{R} \setminus \{0\}$, paired under $\pm\gamma$) with analytic multiplicity $m_\rho \ge 1$, zero rotor $u_\rho := 1 - \tfrac{1}{\rho} = e^{i\theta_\rho} \in S^1 \setminus \{1, -1\}$ (since $\tfrac{1}{\rho} \neq 0$, $\zeta(\tfrac12) \neq 0$ by [@prop-zeta-real-axis-sign], and $\rho \mapsto u_\rho$ is injective), sagitta $v_\rho := \tfrac{2}{1 + 4\gamma^2} \in (0, 2)$, and normalized atomic weight $w_\rho := \tfrac{m_\rho v_\rho}{\lambda_1} > 0$. By items 2 and 3 of [@prop-ch34-li-sagitta-frozen], $\sum_{\rho\;\text{distinct}} w_\rho = 1$, so $\mu_{\mathrm{Li}} := \sum_{\rho\;\text{distinct}} w_\rho\,\delta_{u_\rho}$ is a **purely atomic Borel probability measure** on $S^1$ with Fourier–Stieltjes moments $c^{\mathrm{Li}}_k = \int_{S^1} z^{-k}\,d\mu_{\mathrm{Li}}(z) = \sum_{\rho\;\text{distinct}} w_\rho \cos(k\theta_\rho) = \sum_{\rho\;\text{distinct}} w_\rho u_\rho^k$ ($k \in \mathbb{Z}$).
+::: {.remark #rem-ch34-li-curvature-wiener-and-sign-changes title="Exact Consequences for Li Coefficients and Curvature Toeplitz Spectra: Strict Positive Definiteness, Linear-Logarithmic Growth, Wiener Mean-Square Non-Decay, and Infinitely Many Sign Changes (Manual derivation, literature result, and 70-digit numerical check)"}
+**Sources.** Combining [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) with the symmetrically truncated Hadamard zero-sum representation $\lambda_n = \lim_{H\to\infty}\sum_{\lvert\operatorname{Im}\rho\rvert \le H} \bigl[1 - (1 - 1/\rho)^n\bigr]$ of [@rem-ch34-li-criterion-sagitta-literature] (rewritten in paired absolutely convergent form as $\sum_\rho [1 - T_n(1 - v_\rho)]$; X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, *J. Number Theory* **65**, 325–333, 1997, Theorem 1, [10.1006/jnth.1997.2137](https://doi.org/10.1006/jnth.1997.2137); E. Bombieri & J. C. Lagarias, *Complements to Li's criterion for the Riemann hypothesis*, *J. Number Theory* **77**, 274–287, 1999, §1 and Theorem 1, [10.1006/jnth.1999.2392](https://doi.org/10.1006/jnth.1999.2392)), this remark derives four exact structural consequences for $\lambda_n$ and the Li curvature sequence $c^{\mathrm{Li}}_k$. Write the distinct critical-line nontrivial zeros of $\zeta$ as $\rho = \tfrac12 + i\gamma$ ($\gamma \in \mathbb{R} \setminus \{0\}$, paired under $\pm\gamma$) with analytic multiplicity $m_\rho \ge 1$, zero rotor $u_\rho := 1 - \tfrac{1}{\rho} = e^{i\theta_\rho} \in S^1 \setminus \{1, -1\}$ (since $\tfrac{1}{\rho} \neq 0$, $\zeta(\tfrac12) \neq 0$ by [@prop-zeta-real-axis-sign], and $\rho \mapsto u_\rho$ is injective), sagitta $v_\rho := \tfrac{2}{1 + 4\gamma^2} \in (0, 2)$, and normalized atomic weight $w_\rho := \tfrac{m_\rho v_\rho}{\lambda_1} > 0$. By items 2 and 3 of [@prop-ch34-li-sagitta-frozen], $\sum_{\rho\;\text{distinct}} w_\rho = 1$, so $\mu_{\mathrm{Li}} := \sum_{\rho\;\text{distinct}} w_\rho\,\delta_{u_\rho}$ is a **purely atomic Borel probability measure** on $S^1$ with Fourier–Stieltjes moments $c^{\mathrm{Li}}_k = \int_{S^1} z^{-k}\,d\mu_{\mathrm{Li}}(z) = \sum_{\rho\;\text{distinct}} w_\rho \cos(k\theta_\rho) = \sum_{\rho\;\text{distinct}} w_\rho u_\rho^k$ ($k \in \mathbb{Z}$).
 
 1. **Strict positive definiteness of every $T_N(c^{\mathrm{Li}})$ and strict positivity $\lambda_n > 0$ (manual derivation, using the classical infinitude of $\zeta$-zeros)**: For every $N \ge 1$ and $a = (a_0, \dots, a_{N-1})^\top \in \mathbb{C}^N$, setting $P_a(z) := \sum_{j=0}^{N-1} a_j z^j$ yields $a^* T_N(c^{\mathrm{Li}}) a = \sum_{\rho\;\text{distinct}} w_\rho \lvert P_a(u_\rho)\rvert^2 \ge 0$. Because $\zeta$ has infinitely many distinct nontrivial zeros (literature result) and $\rho \mapsto u_\rho$ is injective, $\operatorname{supp}(\mu_{\mathrm{Li}})$ is infinite; a polynomial $P_a$ of degree $< N$ vanishing at every $u_\rho$ must therefore satisfy $a = 0$. Hence **$T_N(c^{\mathrm{Li}}) \succ 0$ is strictly positive definite for every $N \ge 1$**, and evaluating at $a = \mathbf{1}_n$ yields **$\lambda_n > 0$ strictly for every $n \ge 1$** (even as $\lambda_{\min}(T_N(c^{\mathrm{Li}}))$ collapses super-exponentially to $0$ as $N \to \infty$; see [@rem-ch34-li-toeplitz-superexponential-collapse]).
 
-2. **Linear-logarithmic growth versus the quadratic upper bound $\lambda_n \le n^2\lambda_1$ (literature result)**: While the unit-circle sagitta bound gives $0 < \lambda_n \le n^2\lambda_1$, by J. C. Lagarias (*Li coefficients for automorphic $L$-functions*, *Ann. Inst. Fourier* **57**(5), 1689–1740, 2007, [10.5802/aif.2311](https://doi.org/10.5802/aif.2311), §1 and Theorem 1.1 specialized to $\zeta(s)$ of degree $N = 1$, literature result), under RH the Li coefficients grow only linearly-logarithmically:
+2. **Linear-logarithmic growth versus the quadratic upper bound $\lambda_n \le n^2\lambda_1$ (literature result)**: While the unit-circle sagitta bound gives $0 < \lambda_n \le n^2\lambda_1$, by J. C. Lagarias (*Li coefficients for automorphic $L$-functions*, *Ann. Inst. Fourier* **57**(5), 1689–1740, 2007, [10.5802/aif.2311](https://doi.org/10.5802/aif.2311), §1 and Theorem 1.1 specialized to $\zeta(s)$ of degree $N = 1$, literature result), the proved Riemann Hypothesis then gives Li coefficients that grow only linearly-logarithmically:
    $$
    \lambda_n \;=\; \frac{n}{2}\ln n + \frac{\gamma_{\mathrm{EM}} - 1 - \ln(2\pi)}{2}\,n + O\!\bigl(\sqrt{n}\ln n\bigr) \qquad (n \to \infty),
    $$
@@ -454,7 +454,7 @@ The numbers below were computed at 60 to 200 digits and rounded to the digits sh
      $$
      2\sum_{j=1}^{\infty} \left(\frac{v_j}{\lambda_1}\right)^2 \;\in\; \bigl[\,0.0347766320,\; 0.0347769668\,\bigr]
      $$
-     (giving $W_{\mathrm{Li}} \ge 2\sum_{j=1}^\infty a_j^2 \ge 0.0347766320$ and $\liminf_{k\to\infty} c^{\mathrm{Li}}_k \le -0.0347766320$ under RH without assuming zero simplicity; exact equality $W_{\mathrm{Li}} = 2\sum_{j=1}^\infty a_j^2$ holds if and only if all nontrivial zeros are simple, and in particular zero simplicity implies $W_{\mathrm{Li}} \in [0.0347766320,\; 0.0347769668]$). As a consistency check, the Cesàro mean and mean square evolve from $(0.907776,\, 0.830813) \to (0.588295,\, 0.437957) \to (0.379936,\, 0.235461)$ at $N = 20, 50, 100$ (exact Li coefficients) to $(0.071121,\, 0.062603) \to (0.005747,\, 0.040972)$ at $N = 500, 2000$ ($1{,}000$-zero cosine sum), tracking toward the mean limit $0$ and the simple-zero baseline $2\sum_{j=1}^\infty a_j^2 \approx 0.034777$.
+     (giving $W_{\mathrm{Li}} \ge 2\sum_{j=1}^\infty a_j^2 \ge 0.0347766320$ and $\liminf_{k\to\infty} c^{\mathrm{Li}}_k \le -0.0347766320$ without assuming zero simplicity; exact equality $W_{\mathrm{Li}} = 2\sum_{j=1}^\infty a_j^2$ holds if and only if all nontrivial zeros are simple, and in particular zero simplicity implies $W_{\mathrm{Li}} \in [0.0347766320,\; 0.0347769668]$). As a consistency check, the Cesàro mean and mean square evolve from $(0.907776,\, 0.830813) \to (0.588295,\, 0.437957) \to (0.379936,\, 0.235461)$ at $N = 20, 50, 100$ (exact Li coefficients) to $(0.071121,\, 0.062603) \to (0.005747,\, 0.040972)$ at $N = 500, 2000$ ($1{,}000$-zero cosine sum), tracking toward the mean limit $0$ and the simple-zero baseline $2\sum_{j=1}^\infty a_j^2 \approx 0.034777$.
 :::
 
 In [@ex-ch34-toeplitz-versus-li-numbers] the off-line rotors all sit very close to the unit circle, and the Li sums take a long time to turn negative. For a single pair of rotors the waiting time can be estimated exactly.
@@ -509,12 +509,164 @@ So the chain is: the intersection form is negative semidefinite on the orthogona
 
 **Relation to [@prop-ch34-fermat-weil-bound-frozen] (manual derivation, using literature results).** Let $d\ge3$ with $d\mid q-1$; then the characteristic of $\mathbb{F}_q$ does not divide $d$, and the plane curve $x^d+y^d=z^d$ is smooth of genus $g=\tfrac{(d-1)(d-2)}2$ (literature result). Since $d\mid q^n-1$, the proposition applies to every $\mathbb{F}_{q^n}$ and gives $\lvert p_n\rvert\le2g$ ($n\ge1$). By the rationality of the zeta function (F. K. Schmidt, *Math. Z.* **33**, 1–32, 1931; literature result), $\sum_{n\ge1}p_nz^n=\sum_i\dfrac{u_iz}{1-u_iz}$; the coefficients on the left are bounded, so the right-hand side has no pole in $\lvert z\rvert<1$ and $\lvert u_i\rvert\le1$; closure under $u\mapsto1/\overline u$ gives $\lvert u_i\rvert=1$, and item 2 of [@prop-ch34-finite-toeplitz-circle-criterion] makes every $\bigl(p_{\lvert j-k\rvert}\bigr)_{j,k<N}$ positive semidefinite. This route goes through Jacobi sums, not through the Hodge index theorem, and covers only this family of curves.
 
-**What is missing for $\zeta$ (literature result and commentary).** For $\zeta$ no surface is known that plays the role of $\overline C\times\overline C$: no lattice with an intersection form is known in which $-T_N(c^{\mathrm{Li}})$ is the Gram matrix of some family of classes, and there is no corresponding Hodge index theorem (the external proof [@conj-riemann-hypothesis] does not construct a surface analogue of $\overline C\times\overline C$, proceeding instead via chains of theta lifts on definite unitary groups and Bost's slope inequality). Weil proved that the Riemann hypothesis is equivalent to the positivity of a quadratic functional built from the explicit formula (A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Comm. Sém. Math. Univ. Lund, 1952; literature result); this is another equivalent reformulation, and the external proof is cited in [@conj-riemann-hypothesis]. The finite-field argument above only shows where positivity comes from in that setting; it does not provide a route for $\zeta$.
+**What is missing for $\zeta$ (literature result and commentary).** For $\zeta$ no surface is known that plays the role of $\overline C\times\overline C$: no lattice with an intersection form is known in which $-T_N(c^{\mathrm{Li}})$ is the Gram matrix of some family of classes, and there is no corresponding Hodge index theorem (the frozen theorem [@conj-riemann-hypothesis] does not construct a surface analogue of $\overline C\times\overline C$, proceeding instead via chains of theta lifts on definite unitary groups and Bost's slope inequality). Weil proved that the Riemann hypothesis is equivalent to the positivity of a quadratic functional built from the explicit formula (A. Weil, *Sur les « formules explicites » de la théorie des nombres premiers*, Comm. Sém. Math. Univ. Lund, 1952; literature result); this is another equivalent reformulation, and classical RH is proved by the frozen theorem [@conj-riemann-hypothesis]. The finite-field argument above only shows where positivity comes from in that setting; it does not provide a route for $\zeta$.
 :::
 
-Each of the statements above either concerns finite families or is an equivalent reformulation for zeta; none of them decides whether all the zeros of zeta lie on the critical line, and the external proof is cited in [@conj-riemann-hypothesis].
+Each of the statements above either concerns finite families or is an equivalent reformulation for zeta; none of them decides whether all the zeros of zeta lie on the critical line, and classical RH is proved by the frozen theorem [@conj-riemann-hypothesis].
 
 With single-step rotor derivatives and one-dimensional product integrals unified, we arrive at the architectural crown of calculus: exterior differentiation and the generalized Stokes theorem on curved manifolds.
+
+### Integral-operator limit of the high Li–Cayley tail {#sec-ch34-li-cayley-tail-operator}
+
+**Hand derivation of the tail kernel.** By the frozen declaration [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), each nontrivial zero is $\rho=1/2+i\gamma$, so $1-1/\rho$ lies on the unit circle. Count positive ordinates $\gamma$ with multiplicity and put $a(\gamma)=2\arctan(1/(2\gamma))$. Fix an integer $r\ge1$ and a cutoff ratio $\Lambda>0$. For $0\le j,k<n$, form the matrix
+
+$$
+M_{n,\Lambda}^{(r)}[j,k]
+=2\sum_{\gamma>\Lambda n}(\gamma^2+1/4)^{-r}\cos((j-k)a(\gamma)).
+$$
+
+The $r=1$ weight is proportional to the Li curvature weight of [@prop-ch34-li-curvature-toeplitz]. The matrix is positive semidefinite because every positive ordinate contributes the sum of two real rank-one matrices. Embed $n^{2r-2}M_{n,\Lambda}^{(r)}/\log n$ in $L^2[0,1]$ using the orthonormal vectors $\sqrt n\,1_{[j/n,(j+1)/n)}$, with zero action on their orthogonal complement. In trace norm the resulting operator equals
+
+$$
+\mathcal K_{r,\Lambda}+\frac{1}{\log n}\mathcal L_{r,\Lambda}
++O_{r,\Lambda}(n^{-1}),
+$$
+
+where, for $h=x-y$, the two kernels are
+
+$$
+K(h)=\frac{1}{\pi}\int_0^{1/\Lambda}v^{2r-2}\cos(hv)\,dv,\qquad
+L(h)=\frac{1}{\pi}\int_0^{1/\Lambda}v^{2r-2}
+\log\!\frac{1}{2\pi v}\cos(hv)\,dv.
+$$
+
+The factor $n$ from the two grid basis functions makes the step-kernel normalization $n^{2r-1}/\log n$. Write the step kernel at height $t$ using the two rank-one projectors for the unit functions $x\mapsto e^{\mathrm{i}\lfloor nx\rfloor a(t)}$ and its conjugate. For unit functions $u,v$, the trace norm of their projector difference is at most $2\|u-v\|_2$, by splitting the difference into two rank-one terms. Hence the derivative of the weighted projector sum has trace norm $O_r(t^{-2r-1}+nt^{-2r-2})$.
+
+The classical Riemann–von Mangoldt formula gives the positive zero count with multiplicity $N(t)=\frac{t}{2\pi}(\log(t/(2\pi))-1)+O(\log t)$. Stieltjes integration by parts against its error term gives a trace-norm bound of $O_{r,\Lambda}(n^{-2r}\log n)$ before normalization. The boundary term uses $N(\Lambda n)$ for the strict cutoff. Under the smooth counting density, replace the weight by $t^{-2r}$ and the two functions by $e^{\pm\mathrm{i}nx/t}$. The error in each exponent is $O(t^{-1}+nt^{-3})$ uniformly in $x$. The same projector estimate therefore gives a normalized error $O_{r,\Lambda}(1/n)$. The substitution $v=n/t$ gives the two displayed kernels.
+
+The leading operator has trace $\Lambda^{1-2r}/[\pi(2r-1)]$ by integrating the positive sine and cosine features. At $r=1$ its kernel is $\sin(h/\Lambda)/(\pi h)$, with the diagonal value obtained by continuity. This is the standard time and band restriction kernel on the unit interval. For every fixed eigenvalue index the operator norm estimate gives convergence of the scaled matrix eigenvalue to the corresponding eigenvalue of the leading operator.
+
+**Eigenvalues in the small-band limit.** Normalize $\mathcal K_{r,\Lambda}$ by its trace and recenter its time interval at zero. Put $b=1/\Lambda$ and give $u\in[-1,1]$ the law $d\mu_r(u)=(2r-1)|u|^{2r-2}\,du/2$. The trace-one operator is $F_b^*F_b$, where $F_b$ takes the Fourier integral of a time function against $e^{-\mathrm{i}bux}$. Let $h_j^{\rm time}$ and $h_j^{\rm freq}$ be the squared norms of the monic degree-$j$ orthogonal polynomials for Lebesgue measure on $[-1/2,1/2]$ and for $\mu_r$. For each fixed $j\ge0$, its $(j+1)$-st largest eigenvalue is
+
+$$
+\frac{h_j^{\rm time}h_j^{\rm freq}}{(j!)^2}\,
+b^{2j}\bigl(1+O_{r,j}(b^2)\bigr),\qquad
+h_j^{\rm time}=\frac{1}{(2j+1)\binom{2j}{j}^2}.
+$$
+
+Expand the Fourier operator into the rank-one terms $(-\mathrm{i}b)^m\,|u^m\rangle\langle x^m|/m!$. The norm of its $k$-th exterior power is the product of its largest $k$ singular values. The unique lowest-order term uses degrees $0,\ldots,k-1$. Its two wedge norms are the square roots of the corresponding moment Gram determinants. The only term one order higher replaces $k-1$ by $k$. Time and frequency reflection place that term in the opposite parity block on both sides, so it does not change the leading norm at relative order $b$. All further terms are bounded by absolute convergence of the rank-one series. Taking consecutive exterior-power ratios gives the displayed law.
+
+The frequency moments of even order $2m$ are $(2r-1)/(2r-1+2m)$ and the odd moments vanish. Thus the second eigenvalue is $C_rb^2+O_r(b^4)$ with $C_r=(2r-1)/(12(2r+1))$, and the third starts with $(2r-1)b^4/[180(2r+3)(2r+1)^2]$. The top eigenvalue is $1-C_rb^2+O_r(b^4)$. To see its coefficient directly, expand the normalized kernel through order $b^2$ and take its constant-vector quadratic form. The normalized second moment of $(x-y)$ on the unit square is $1/6$, and the constant eigenvalue is isolated by a unit gap at $b=0$.
+
+**A growing cutoff with relative errors at each eigenvalue.** Now cut the actual tail at $T$ with $n,T\to\infty$ and $b=n/T\to0$. Set $p=2r-1$ and $L=\log(T/(2\pi))$. Use the uniform time measure at $x_j=(j-(n-1)/2)/n$. Use the tail probability measure $\nu_T$ at $u=\pm T a(\gamma)$, with weights proportional to $(\gamma^2+1/4)^{-r}$ for $\gamma>T$. The actual tail matrix divided by its trace is exactly $F_b^*F_b$ for these two measures. In the time basis $\sqrt n\,1_{\{x_j\}}$, its entries are $n^{-1}\int e^{\mathrm{i}b(x_j-x_k)u}\,d\nu_T(u)$.
+
+For fixed integer $m\ge0$, the same counting estimate gives the unnormalized $2m$-th frequency moment
+
+$$
+\frac{T^{-p}}{\pi}
+\left(\frac{L}{p+2m}+\frac{1}{(p+2m)^2}\right)
++O_{r,m}(T^{-p-1}\log T).
+$$
+
+Dividing by the $m=0$ expression gives $p/(p+2m)$ plus its negative $p$ derivative divided by $L$, with error $O_{r,m}(L^{-2}+T^{-1})$. The norm of each fixed-degree monic orthogonal polynomial depends smoothly on the moments through a ratio of two positive Gram determinants. Its frequency factor is therefore $h_j(p)-h'_j(p)/L+O_{r,j}(L^{-2}+T^{-1})$. The limiting norm is
+
+$$
+h_j(p)=\frac{p}{p+2j}\binom{j+p/2-1}{\lfloor j/2\rfloor}^{-2}.
+$$
+
+Indeed for $j=2k+e$, $e\in\{0,1\}$, the monic polynomial is $u^eQ_k(u^2)$. After the substitution $v=u^2$ its norm uses the weight $(p/2)v^{p/2+e-1}$ on $[0,1]$. The shifted Jacobi norms give the formula.
+
+The exterior-power estimate is uniform for these time and frequency measures, since the supports stay bounded and each fixed-order limiting Gram determinant is positive. The midpoint time moments differ from the continuous ones by $O_j(n^{-2})$. Thus the actual $(j+1)$-st trace-normalized eigenvalue is
+
+$$
+\frac{h_j^{\rm time}h_j(p)}{(j!)^2} b^{2j}
+\left[
+1-\frac{h_j'(p)}{Lh_j(p)}
++O_{r,j}\!\left(b^2+n^{-2}+L^{-2}+T^{-1}\right)
+\right].
+$$
+
+For the second eigenvalue one can keep the exact midpoint time factor $(1-n^{-2})/12$. Its relative logarithmic correction is $-2/[p(p+2)L]$. The estimate is relative to the individual eigenvalue even when its magnitude is below the absolute kernel error of the fixed-ratio limit.
+
+**Exact midpoint factors and the next Li–Cayley bandwidth term.** For a fixed eigenvalue index $j\ge0$, take $n,T\to\infty$ and $b=n/T\to0$. Put $p=2r-1$ and $L=\log(T/(2\pi))$. The squared norm $h_j^{(n)}$ of the monic degree-$j$ polynomial for the uniform time midpoint law is exact for $j<n$:
+
+$$
+h_j^{(n)}
+=\frac{(j!)^4}{(2j)!(2j+1)!}
+\prod_{\ell=1}^j\left(1-\frac{\ell^2}{n^2}\right).
+$$
+
+To see this, use integer nodes $x=0,\ldots,n-1$ before scaling. Set $Q_j(x)=(x)_{\downarrow j}(x-n)_{\downarrow j}$, where the subscript denotes the falling factorial. The polynomial $P_j=j!\Delta^j Q_j/(2j)!$ is monic. Summation by parts transfers the $j$ forward differences to $j$ backward differences of a test polynomial. The boundary terms vanish because $Q_j$ vanishes at $0,\ldots,j-1$ and $n,\ldots,n+j-1$. This proves orthogonality to all lower degrees. On testing against $P_j$, the backward difference is $j!$. The weight sum is
+
+$$
+\sum_{y=j}^{n-1}(-1)^jQ_j(y)
+=(j!)^2\sum_{y=j}^{n-1}\binom{y}{j}\binom{n+j-1-y}{j}
+=(j!)^2\binom{n+j}{2j+1}.
+$$
+
+Multiplying the resulting norm on integer nodes by $n^{-2j-1}$ accounts for the scale of the monic polynomial and the probability weights. Expanding the binomial gives the product above.
+
+For either even time or even frequency law, let $S_k$ be the sum of the first $k$ monic recurrence coefficients $h_\ell/h_{\ell-1}$. Use the midpoint time law and the limiting frequency law $(p/2)|u|^{p-1}\,du$ to form
+
+$$
+\begin{aligned}
+S_k^x(n)
+&=\left(1-\frac{1}{4n^2}\right)\frac{k(k+1)}{8(2k+1)}
+-\frac{k(k+1)(2k+1)}{96n^2},\\
+S_k^u(p)&=\frac{m(k+p/2-m)}{k+p/2},
+\qquad m=\left\lfloor\frac{k+1}{2}\right\rfloor,\qquad
+A_k=S_k^x(n)S_k^u(p).
+\end{aligned}
+$$
+
+The first sum follows from the product for $h_\ell^{(n)}$, whose consecutive ratio is $(1-\ell^2/n^2)\ell^2/[4(4\ell^2-1)]$. The second follows by taking the coefficient of $u^{k-1}$ in the monic degree-$(k+1)$ polynomial, using the shifted Jacobi polynomial in $u^2$. In either recurrence this coefficient is $-S_k$. Set
+
+$$
+C_0=0,\qquad C_1=A_1/2,\qquad
+C_k=\frac{A_k}{k(k+1)}+\frac{A_{k-1}}{(k-1)k}\quad(k\ge2).
+$$
+
+Then the $(j+1)$-st eigenvalue of the actual trace-normalized matrix is
+
+$$
+\lambda_j
+=\frac{b^{2j}h_j^{(n)}h_j(p)}{(j!)^2}
+\left[
+1-\frac{h'_j(p)}{Lh_j(p)}-2(C_{j+1}-C_j)b^2
++O_{r,j}\left(b^4+\frac{b^2}{L}+L^{-2}+T^{-1}\right)
+\right].
+$$
+
+Here $h_j(p)$ is the limiting frequency norm from the growing-cutoff expansion. For the bandwidth correction, expand the $k$-th exterior power of the Fourier operator. The set of degrees $0,\ldots,k-1$ gives the lowest-order rank-one term. The term one order higher lies in the opposite reflection block. At two orders higher, replace degree $k-1$ by $k+1$, or the two degrees $k-2,k-1$ by $k-1,k$. Their projections onto the leading wedge direction have coefficients $S_k$ and $-S_{k-1}$ on each side. The factorial ratios are $1/[k(k+1)]$ and $1/[(k-1)k]$, and the common relative Fourier phase is $-1$. Only the first replacement occurs for $k=1$.
+
+After dividing the leading block by its lowest power of $b$, its top singular value has a simple positive limit and a relative correction $-C_k b^2$. Reflection leaves the next error in this block of order $b^4$. Bounded support gives a uniform bound for the series remainder, and the fixed-degree moment Gram determinants are bounded away from zero for large $n,T$. The other block has order $b$ after the same division. The consecutive squared singular-value product ratio therefore contributes $-2(C_{j+1}-C_j)b^2$. The actual frequency recurrence sums differ from the limiting ones by $O_{r,j}(L^{-1})$, which contributes the mixed error $O_{r,j}(b^2/L)$. The factor $h_j^{(n)}$ and the time recurrence sums retain the finite midpoint dependence exactly.
+
+**The smooth counting law and relative error.** All corrections from the smooth zero-counting density can be kept together. Set $\eta=(L+1/p)^{-1}$, let $d\mu_p=(p/2)|u|^{p-1}\,du$ on $[-1,1]$, and replace the actual frequency law $\nu_T$ by the probability law
+
+$$
+d\bar\nu_T=\frac{L-\log|u|}{L+1/p}\,d\mu_p
+=d\mu_p-\eta\,\partial_p(d\mu_p).
+$$
+
+The density is positive for $L>0$ and has total mass one because $\int-\log|u|\,d\mu_p=1/p$. For any nonnegative integer $d$, the moment difference between the two laws is $O_r(T^{-1})$ uniformly in $d$. For even $d$, the unnormalized zero-counting test is $f(t)=(t^2+1/4)^{-r}[Ta(t)]^d$. This is decreasing and at most $t^{-2r}$. Strict-tail Stieltjes integration by parts bounds the error by a constant times $f(T)\log T+\int_T^\infty(-f')\log t\,dt$. A further integration by parts gives the uniform bound $O_r(T^{-2r}\log T)$. In the smooth integral put $y=T/t$. The bound $0\le y^d-[Ta(t)]^d=O(dy^d/t^2)$ and the weight error $O_r(t^{-2r-2})$ together contribute $O_r(T^{-2r-1}\log T)$ because $(1+d)/(2r+d+1)$ is bounded. Changing variables to $y$ gives the displayed law after division by the total mass, of order $T^{1-2r}\log T$. Odd moments vanish.
+
+Let $K_{\sigma,b}=F_{\sigma,b}^*F_{\sigma,b}$ denote the trace-one midpoint matrix with frequency law $\sigma$. For fixed $k$, the exterior power $\bigwedge^k K_{\sigma,b}$ is a double series in increasing degree sets $\alpha,\beta$ from the two Fourier expansions. Each term is a bounded time rank-one operator times the frequency determinant $\det(\int u^{\alpha_i+\beta_\ell}\,d\sigma)_{i,\ell=1}^k$ and a coefficient of magnitude $b^{|\alpha|+|\beta|}/(\alpha!\beta!)$. Here $|\alpha|$ is the sum of the degrees and $\alpha!$ is the product of their factorials. The determinant difference between the two laws is $O_{r,k}(T^{-1})$ by expanding the determinant and telescoping each product. The first power of $b$ is $b^{k(k-1)}$, and division by that power leaves an absolutely summable series for $0<b\le1$. Thus the exterior-power difference in trace norm is $O_{r,k}(b^{k(k-1)}T^{-1})$.
+
+For sufficiently small $b$, the largest eigenvalue of the effective exterior power is bounded below by a positive constant times $b^{k(k-1)}$. Its lowest term is rank one and proportional to the two moment Gram determinants, which stay positive for fixed $k$ and large $n,T$. The largest exterior-power eigenvalue is the product of the first $k$ eigenvalues. Taking consecutive product ratios therefore gives, for every fixed $j$,
+
+$$
+\lambda_j(K_{\nu_T,b})
+=\lambda_j(K_{\bar\nu_T,b})\bigl(1+O_{r,j}(T^{-1})\bigr).
+$$
+
+The relative estimate holds even when $b$ tends to zero rapidly. Let $P_j(p)$ be the monic degree-$j$ orthogonal polynomial under $\mu_p$. Differentiating its orthogonality shows that the first change of the monic polynomial under $d\mu_p-\eta\,\partial_p(d\mu_p)$ is $-\eta\partial_pP_j$. Substitution in the norm gives the frequency factor
+
+$$
+h_j(p)-\eta h_j'(p)-\eta^2\|\partial_pP_j\|_{\mu_p}^2
++O_{r,j}(\eta^3+T^{-1}).
+$$
+
+The quadratic coefficient is zero for $j=0,1$ and strictly negative for $j\ge2$, since the coefficient $-S^u_{j-1}$ of $u^{j-2}$ has a nonzero $p$ derivative. Put $D_j=C_{j+1}-C_j$ and $G_j=h_j'/h_j$. In the eigenvalue divided by its leading factor $b^{2j}h_j^{(n)}h_j(p)/(j!)^2$, the $\eta b^2$ coefficient is $2(\partial_pD_j+G_jD_j)$. This follows by changing the frequency moments by $-\eta$ times their $p$ derivatives in the bandwidth term and multiplying by the frequency norm. With the displayed quadratic term retained, the relative remainder is $O_{r,j}(\eta^3+\eta^2b^2+b^4+T^{-1})$.
 
 ## 30.3.3 Zero-Error Finite-Mesh Stokes Exactness on `1—3—3—1`, a Three-Line Gauss–Bonnet Proof, and Non-Abelian Surface Whiskering {#sec-ch34-30-3}
 

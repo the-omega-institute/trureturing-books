@@ -1,0 +1,110 @@
+# D.8.2 Radial Graphs and Three-Terminal Orthogonality on the Twelve Native Rays
+
+## Why two-terminal elimination preserves the radial cone {#ou-native-radial-two-terminal-proof}
+
+The native quaternion rays form the twelve tetrahedral rotations. Partition them into the three cosets of the Klein four subgroup. Equal rays have rotation distance zero, rays in different cosets are $2\pi/3$ apart, and distinct rays in one coset are $\pi$ apart. On each edge of a finite undirected multigraph give these pairs weights $x\ge y\ge z\ge0$, respectively. Sum over uniformly counted internal rays, leaving two distinct terminals. If every edge also satisfies $x+z\ge2y$, then the effective terminal weights obey $X\ge Y\ge Z$ and $X+Z\ge2Y$. The condition is necessary for an edge type to preserve the distance ordering on every graph that uses it.
+
+To prove sufficiency, call two cosets $+$ and $-$ and label each of their four rays by $a\in\mathbb F_2^2$. Fix all internal vertices in the third coset and their labels; their edges to the other cosets have weight $y$. For two remaining spins with signs $\sigma_i,\sigma_j$, twice the edge weight is $A+\sigma_i\sigma_j B$. With $I=1_{a_i=a_j}$ and $H=2I-1$, expand $A=(z+y)1+(x-z)I$ and $B=(y-z)H+(x+z-2y)I$. The coefficients are nonnegative. Subtract opposite terminal signs from equal terminal signs at fixed terminal labels $0,d$. Summing the internal signs selects the $B$-edge sets odd at the terminals and even elsewhere. Contract equality edges and discard constant edges. The surviving $H$-edges have just these terminal parities after contraction.
+
+Write $Q(p,q)=p+q+pq$ over $\mathbb F_2$, so $H(a,b)=(-1)^{Q(a+b)}$. For distinct terminal vertices, take $d=0$ or $d=(1,0)$ by symmetry. Expanding the exponent leaves $Q(d)+p^TMq+1_{d\ne0}v^Tq$, where $M$ is the interior adjacency matrix modulo two with loops omitted, and $v$ gives the second terminal's interior edge multiplicities modulo two. Summing the $m$ interior $p$-coordinates imposes $Mq=0$. At $d=0$ the result is $C=2^m|\ker M|$. At $d\ne0$ it is $-C$ or zero by character orthogonality. Contracting the terminals together gives zero for unequal labels and a nonnegative count for equal labels. Thus each nonnegative expansion term contributes $(C,-C)$ or $(C,0)$ to $(X-Y,Z-Y)$, proving the inequalities. [Full proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304253090)
+
+For necessity, normalize a single edge so $x+8y+3z=1$. Uniform averaging over the full group and over the Klein subgroup gives nested orthogonal projections. On the two nonconstant summands the eigenvalues are $s=x+3z-4y$ and $t=x-z$. At depth two, the difference between the one-ray weights at $2\pi/3$ and $\pi$ is $(t^2-s^2)/4$. Thus $x+z<2y$ reverses the ordering in two steps. An actual selection among the 64 bilateral labels realizes $x=y=1/9$, $z=0$. At each native input retain every order-three relative increment and four of the eight identity labels by one fixed right-letter sign. The acceptance probability is $36/64$. After two independent accepted steps the three per-ray weights are $9/81,6/81,8/81$. Fresh positions of a fixed-depth six-prime word have the required independent Haar bits in the positive-zero limit. The preparation includes the half-integer branch of the bilateral rotors. [Label counts and squared-angle action threshold](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7304035913)
+
+## Two stars with the same pair marginals {#ou-native-radial-three-terminal-forests}
+
+`MODEL` Assign a native ray to each vertex of a finite undirected multigraph. The weight of an assignment is the product of its edge weights. Normalize by the positive partition sum to obtain a probability law. Every edge lies in the radial cone above. There are no additional vertex weights. Take three distinct terminals $A,B,C$ and prescribe the full $12\times12$ joint table of each pair to be $P/12$. In the conditional kernel $P$, the **per-ray** probabilities for an equal ray, a different coset, and a distinct ray of the same coset are respectively
+
+$$
+\left(\frac{23}{200},\frac{33}{400},\frac{3}{40}\right).
+$$
+
+The three classes contain $1,8,3$ rays in each row, so the row sums to one. We ask for the probability $q$ that the three terminal rays are pairwise orthogonal, with $A=[1]$ as the common reference.
+
+`ARGUED` Take integer representatives $2e_0,\ldots,2e_3$ and the eight vectors $(1,\pm1,\pm1,\pm1)$, all of squared norm $4$. The absolute integer dot products in the three classes above are $4,2,0$, respectively. The coordinate axes form one coset. The product of the last three signs distinguishes the other two. Let $G$ be the Gram matrix of **real inner products** between the three unit representatives. By the equality condition in Hadamard's inequality, $\det G=1$ precisely when the labels are distinct and belong to the same coset. Reversing a representative changes the signs in its row and column together and preserves the determinant.
+
+In the quaternion ray model, cancellation in AXIOM-Ω lets us choose $[1]$ as the identity for the comparison, and bilateral fidelity preserves the pair readings under a common change of reference. The fidelity $\kappa$ here is the squared real inner product and takes the three values $1,1/4,0$. Law II uses $\kappa$ as the entries of its fidelity kernel, whereas $G$ uses the signed inner products. The frozen Gram result gives nonnegativity of the normalized determinant. The equality condition and the graph probabilities follow from the arguments on this page. Graph weights are invariant under simultaneous permutations of the cosets and of their labels, so $A$ is uniform and conditioning on $A=[1]$ leaves $q$ equal to the unconditioned probability. [The three laws of AXIOM-Ω](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/en/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega) · [Normalized Gram determinant](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/en/ch06-bargmann-gram-spherical-trigonometry.md#def-ch06-bargmann-and-gram3) · [Frozen Gram nonnegativity theorem](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/omega-math/en/ch06-bargmann-gram-spherical-trigonometry.md#thm-ch06-detgram3-nonneg)
+
+The bilateral gates of §38.18 supply native labels for these rays. The pi-free S-arc clock divides arclength by a prescribed constant speed. The graph model assigns weights to projective endpoints. Equal travel time and Hopf projection each have their own observation conditions. [Constant-speed arcs and bilateral gates in *Quantum Geometry*, §38.18](https://github.com/the-omega-institute/trureturing-books/blob/e43ef0c8359992a70823bcabd3949387b1b5bd5e/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+In the two-step example using pure quaternion conjugation with initial axis $k$, both $(1,1)$ and $(i,j)$ end at $+k$, while $(i,1)$ and $(1,j)$ end at $-k$. The directed endpoints $+k$ and $-k$ have different readings and lie on the same ray under RayEquiv. [Half-turn example in D.10](https://github.com/the-omega-institute/trureturing-books/blob/7e9b989f3197386b713925ebe7a3e1fe5e98b0df/books/omega-unification/en/appendix-a-cayley-label-information.md#L953)
+
+First join the terminals to one hidden vertex. With $(30,9,6)$ on each arm, $q=129/4000$. With $(26,11,2)$ on each arm, $q=457/12000$. Both stars give the three prescribed joint tables. Given $A=[1]$, there are six eligible ordered labels for the other two terminals. For any such pair, the three hidden labels agreeing with a terminal contribute $3xz^2$, the fourth label in the same coset contributes $z^3$, and the eight labels in the other cosets contribute $8y^3$. Both arm weights have row sum $120$, giving $q=6(3xz^2+z^3+8y^3)/120^3$.
+
+These two values exhaust the possible readings on forests. Separate components would give independent uniform marginals. Since $P$ is nonuniform, all three terminals belong to one tree. Eliminating branches outside the minimal subtree joining the terminals contributes only label-independent row sums. Divide each remaining edge weight matrix by $d=x+8y+3z$. Its eigenvalues on constants, on vectors summing to zero within each coset, and on contrasts between cosets, respectively, are
+
+$$
+1,\qquad \lambda=\frac{x-z}{d},\qquad \mu=\frac{x+3z-4y}{d}.
+$$
+
+All edges share these three spaces, so their eigenvalues multiply in series. Number the effective arms at the junction of the three terminal paths by $1,2,3$. The pair kernel $P$ gives $\lambda_i\lambda_j=1/25$ and $\mu_i\mu_j=1/100$ for every distinct pair of arms. The $\lambda_i$ are nonnegative, hence all are $1/5$. The $\mu_i$ have a common sign and absolute value $1/10$. A zero-length arm would have $\lambda_i=1$, so the junction is hidden. The row sum and the two eigenvalues determine the arm weights. The positive sign gives $(30,9,6)/120$, and the negative sign gives $(26,11,2)/120$. Multiplying two arm kernels also verifies the joint tables directly.
+
+## A triangle with the same pair marginals {#ou-native-radial-three-terminal-triangle}
+
+`ARGUED` Use only the three terminals and give each edge weights $(x,1,z)$. Let $i$ count equal-ray pairs and $j$ count distinct-ray pairs within a coset. The table counts ordered triples.
+
+| $(i,j)$ | $(3,0)$ | $(1,2)$ | $(1,0)$ | $(0,3)$ | $(0,1)$ | $(0,0)$ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| $n_{ij}$ | 12 | 108 | 288 | 72 | 864 | 384 |
+
+For example, there are $3\cdot4\cdot3\cdot2=72$ ways to choose three distinct rays in the same coset. Put $Z=\sum_{i,j}n_{ij}x^iz^j$. By exchangeability of the terminals, the two pair probabilities are $\mathbb E i/3$ and $\mathbb E j/3$. Simultaneous relabeling acts transitively on ordered ray pairs in each class, so setting these probabilities to $23/200$ and $9/40$ fixes all three joint tables to $P/12$. The equations are
+
+$$
+\begin{aligned}
+F(x,z)&=\sum_{i,j}(200i-69)n_{ij}x^iz^j=0,\\
+H(x,z)&=\sum_{i,j}(40j-27)n_{ij}x^iz^j=0.
+\end{aligned}
+$$
+
+`CERT` The combination $F+(59/3)H$ eliminates $x^3$ and gives $x=(11z^3+14z-20)/(10-11z^2)$. At the rational endpoints $0.91284322586273099$ and $0.91284322586273100$ for $z$, the values of $H(x(z),z)$ are positive and negative, respectively. Throughout the interval the numerator of $x(z)$ is positive and increasing, and its denominator is positive and decreasing. The box satisfies $x>1>z>0$ and $x+z>2$. Continuity gives a root. Bounding the positive-coefficient polynomial $Z$ at the interval endpoints yields
+
+$$
+0.030791813311668<q_\triangle=\frac{72z^3}{Z}<0.030791813311670<\frac{129}{4000}.
+$$
+
+Run the program from this edition with Python 3 to enumerate the $12^3$ triples, check the full joint tables of both stars, and reproduce the rational root interval and reading bounds. [Exact arithmetic certificate](../assets/native-three-terminal-radial-certificate.py)
+
+`ARGUED` The triangle reading also applies whenever the hidden vertices can be eliminated one at a time with at most two neighbors at elimination, leaving only the three terminals. Self-loops contribute constants and parallel edges can be combined before counting neighbors. A hidden vertex with at most one neighbor contributes a constant. A hidden vertex with two neighbors contributes an effective edge between them. Two-terminal closure keeps these operations in the radial cone. Fill in missing terminal edges with constant weights. The joint tables have positive entries throughout, so every remaining edge gives positive weight to all three pair classes.
+
+On each edge divide by its weight for different cosets. Take the logs of the equal-ray and distinct-ray same-coset weights as the two parameters. The gradient of the log partition sum gives the means of the two indicators per edge. Its Hessian is the strictly positive definite covariance matrix of the six indicators. With the terminals in three different cosets all six indicators vanish. For each terminal pair, placing that pair in one coset and the third terminal in another makes it possible to set either indicator of that pair to one with the rest zero. Thus every nonzero linear combination has positive variance, and distinct parameter vectors have distinct gradients. The three tables uniquely fix the normalized edge weights. Hence this elimination gives the same three-terminal law as the equal-weight triangle. For example, it applies to one hidden vertex with three arms whenever one arm has positive constant weight.
+
+## Strict bounds for all finite graphs {#ou-native-radial-three-terminal-bound}
+
+`ARGUED` Split each edge into three nonnegative terms and let $T$ record the edges on which the final term is chosen.
+
+$$
+z\,1_{\{\text{same coset}\}}+y\,1_{\{\text{different cosets}\}}+(x-z)\,1_{\{\text{same ray}\}}.
+$$
+
+Expanding the product of the edge weights gives a joint law on the labels and $T$. Given $T$ and the coset of each vertex, every connected component of $T$ independently chooses one of its four labels uniformly. Two terminals $U,V$ in the same $T$ component have equal rays. If they share a coset and belong to distinct components, their rays agree with probability $1/4$. The prescribed table gives an equal-ray probability of $23/200$ and a same-coset probability of $17/50$, so
+
+$$
+\Pr(U\leftrightarrow_T V)=
+\frac43\left(\frac{23}{200}-\frac14\cdot\frac{17}{50}\right)=\frac1{25}.
+$$
+
+Pairwise orthogonality requires all three terminals to share a coset and to occupy three distinct $T$ components. Then the three independent labels are all distinct with probability $3/8$. Requiring only $A,B$ to share a coset and to be in distinct components gives $q\le(3/8)(17/50-1/25)=9/80$.
+
+Both inequalities are strict even for graphs with zero weights. Positivity of the partition sum gives $x>0$ on every edge. If $y=0$ then $z=0$, so contract all edges forcing equal rays. The terminals stay distinct, since a contraction identifying two would contradict their joint table. Discard the self-loops, which have positive constant weight. Every remaining edge directly joining two terminals has $z>0$, because their table assigns positive probability to distinct rays in the same coset. Assign the three terminals distinct labels in one coset and give every other vertex the same label from a second coset. Edges between terminals then carry positive $z$, edges from terminals to hidden vertices carry positive $y$, and edges between hidden vertices carry positive $x$. Thus $q>0$.
+
+For strictness at the upper end, assign $A,B$ distinct labels in the first coset, put $C$ in the second, and give every other vertex the same label in the third. Use the positive $y$ term across cosets, the positive $z$ term on any $A,B$ edge, and a positive term from $z$ and $x-z$ between hidden vertices. This term has positive weight. Here $A,B$ share a coset and occupy different $T$ components, while $C$ lies in a different coset. The bound counting only $A,B$ therefore counts an extra event of positive probability.
+
+Allowing direct mixtures of coset and component patterns attains the bound. With probabilities $1/25,3/10,33/50$, choose all terminals in one coset and one component, in one coset and three components, or in three different cosets, respectively. Choose the cosets symmetrically and the labels independently and uniformly per component. Each pair has equal-ray probability $1/25+(3/10)/4=23/200$ and same-coset probability $17/50$, reproducing all three full tables. The resulting orthogonality probability is $(3/10)(3/8)=9/80$. This is a probability relaxation of the component law.
+
+::: {.problem #prob-ou-native-radial-three-terminal-extrema title="Sharp Bounds over All Graphs with Three Prescribed Pair Tables"}
+What are the infimum and supremum of $q$ over finite field-free radial-cone graphs with these three joint tables? In particular, can a four-vertex graph with three nonconstant hidden arms and three terminal edges lower the triangle reading?
+:::
+
+## Switching a smooth prime readout on the orthogonality event {#ou-native-radial-three-terminal-prime-switch}
+
+C.9.4 asks what information survives along a whole route when its shorter subpath marginals are fixed. In the field-free radial graph, all three full terminal pair tables are fixed and the three-terminal orthogonality event can still distinguish preparations. [Shorter subpaths and whole-route readings](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-proper-route-marginals)
+
+`ARGUED` Take the smooth bump $\phi(v)=\exp(1-1/(1-v^2))$ for $|v|<1$ and zero elsewhere, so $\phi(0)=1$. For $p=2,3$, set $g_p(u)=\phi(10(u-\log p))$ and $G_p(s)=\int_{\mathbb R}g_p(u)e^{su}\,du$. Each window contains only one logarithm of a positive integer, $\log p$. The actual von Mangoldt sum is therefore exactly $\log p$. Testing the positive-lag identity with $e^{u/2}g_p(u)$ gives the same value in spectral form. For $u>0$ the background $2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$ equals $e^{u/2}-e^{-5u/2}/(1-e^{-2u})$. Multiplying by $e^{u/2}$ gives $e^u-\sum_{k\ge1}e^{-2ku}$, so
+
+$$
+\sum_{n\ge2}\Lambda(n)g_p(\log n)
+ = G_p(1)-\sum_{\gamma}G_p(1/2+i\gamma)-\sum_{k\ge1}G_p(-2k).
+$$
+
+The frozen RH result [@thm-ou-ch03-imported-rh] puts every nontrivial zero on $\Re s=1/2$. The sum includes both signs of the ordinates with analytic multiplicity, and the formula retains the pole contribution and the negative-even background. Smooth compact support gives decay faster than any inverse power along the critical line. Together with zero counting, this makes the zero sum absolutely convergent. [Positive-lag explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+`MODEL` Record the orthogonality event first, then use a calibrated conditional switch to read $g_3$ on that event and $g_2$ otherwise. The mean is $\log 2+q\log(3/2)$, so a probability error $\delta q$ becomes an absolute readout error $|\delta q|\log(3/2)$. The mean on any forest exceeds the triangle mean by at least $(129/4000-q_\triangle)\log(3/2)>0.0005912$. Mean errors smaller than $0.0002956$ for each preparation give disjoint readout ranges. A physical instrument must implement this conditional switch and establish its error budget.
