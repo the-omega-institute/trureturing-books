@@ -477,7 +477,94 @@ $$
 
 这两个有理数由 $abT,baT$ 的实部直接相乘得到，且均在 $[0,1]$ 内。概率不同给出重复 Bell 读数中的可辨信号，有限次实验仍有抽样误差。该模型明确使用沿路标签控制、相干存储和 Bell 制备与读出。
 
-指定门串的整数可整除性也有精确范围。原生双侧门的整数分子除以 $4$，扩充门的整数分子除以 $25$。将第 $j$ 步写成整数线性映射 $N_j/d_j$，对初始整数提升 $Z_0$ 乘 $D=\prod_{j=1}^r d_j$。施行前 $k$ 步后得到 $(D/\prod_{j=1}^kd_j)N_k\cdots N_1Z_0$，因而每一步保持整数。这里保证的是预先指定的词。字面 $\Omega$-FRACTRAN 按有序规则表选择首个可整除项，要使它恰好选择此词仍需守卫构造来禁止更早规则抢先匹配。清分母本身没有提供这个优先选择证明。
+### 任意有限字的固定双侧程序 {#ou-ordered-fixed-fractran}
+
+`MODEL / ARGUED` 清分母之后，能否由一张固定的首个可整除规则表读取有理 TFT 门 $a,b$ 的任意有限二进制字？两条双侧规则就够了。在下面的编码上，每个字母恰好启用一条规则，读完后两条都失败。这也覆盖全部带标记的自由切点族。
+
+对一般预先指定的门串，原生双侧门的整数分子除以 $4$，扩充门的整数分子除以 $25$。将第 $j$ 步写成整数线性映射 $N_j/d_j$，对初始整数提升 $Z_0$ 乘 $D=\prod_{j=1}^r d_j$。施行前 $k$ 步后得到 $(D/\prod_{j=1}^kd_j)N_k\cdots N_1Z_0$，因而每一步保持整数。要由一张固定规则表选择预定字，还须证明其他规则会被拒绝。下文对 $a,b$ 给出这个证明。
+
+令 $\mathcal H_{\mathbb Z}$ 为 Lipschitz 整四元数，$N(q)=q\bar q$。取
+
+$$
+X_A=3+2i,\qquad X_B=3+2j,\qquad N(X_A)=N(X_B)=13,
+$$
+
+并令 $C_A=25a$、$C_B=25b$，于是 $N(C_A)=N(C_B)=625$。使用固定有序程序 $[R_A,R_B]$。对 $s\in\{A,B\}$，规则 $R_s$ 把整状态 $Q$ 送到
+
+$$
+R_s(Q)=\frac{C_sQ\bar X_s}{25\cdot13}
+$$
+
+当且仅当完整分子 $C_sQ\bar X_s$ 的每个坐标都被 $325$ 整除。这个逐坐标测试之前不做约分。
+
+选取满足 $13\nmid N(u)$ 的整种子 $u$，其中包括 $u=1$。对 $W=w_1\cdots w_L$，定义
+
+$$
+P_k=C_{w_k}\cdots C_{w_1},\qquad
+S_k=X_{w_L}\cdots X_{w_{k+1}},\qquad
+Q_k=25^{L-k}P_k uS_k,
+$$
+
+其中 $0\le k\le L$，空积取 $1$。完整编码输入是 $Q_0$。在 $Q_k$ 处下一个应读字母是 $w_{k+1}$。若 $s=w_{k+1}$，则 $S_k=S_{k+1}X_s$，从而
+
+$$
+C_sQ_k\bar X_s
+=25^{L-k}13P_{k+1}uS_{k+1}
+$$
+
+完整分子因此被 $325$ 整除，且 $R_s(Q_k)=Q_{k+1}$。这给出整四元数上的匹配跃迁。
+
+同一状态会拒绝另一条规则。模 $13$ 化并用
+
+$$
+\rho(w+xi+yj+zk)=
+\begin{pmatrix}w+5x&y+5z\\-y+5z&w-5x\end{pmatrix}
+$$
+
+把 $\mathcal H_{\mathbb Z}/13\mathcal H_{\mathbb Z}$ 识别为 $M_2(\mathbb F_{13})$。这里 $i\mapsto\operatorname{diag}(5,-5)$、$j\mapsto\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$、$k=ij$。两个基矩阵的平方均为 $-I$ 且彼此反交换，所以 $\rho$ 保持乘法。四个基像线性独立，且 $\det\rho(q)=N(q)\pmod {13}$。所以 $u$、每个 $C_s$、每个 $P_k$ 和 $25$ 在这个商中都可逆。两个右因子的秩一分解为
+
+$$
+\rho(X_A)=(0,1)^{\mathsf T}(0,6),\qquad
+\rho(X_B)=(3,11)^{\mathsf T}(1,5)
+$$
+
+将所列列向量与行向量记为 $a_s,b_s^{\mathsf T}$。四个行列收缩 $b_s^{\mathsf T}a_t$ 按 $(s,t)=(A,A),(A,B),(B,A),(B,B)$ 排列，在 $\mathbb F_{13}$ 中依次为 $(6,1,5,6)$。因此对 $k<L$，$\rho(S_k)=\lambda a_{w_L}b_{w_{k+1}}^{\mathsf T}$ 且 $\lambda\ne0$，其右核由最右因子决定。非零秩一 $2\times2$ 矩阵的伴随阵像空间就是它的核。模 $13$ 下，乘积 $S_k\operatorname{adj}(X_s)$ 恰在 $\ker X_s=\ker S_k$ 时为零。行向量 $(0,6)$ 与 $(1,5)$ 不成比例，所以两个右核不同。这就给出
+
+$$
+S_k\bar X_s\equiv0\pmod {13}
+\quad\Longleftrightarrow\quad s=w_{k+1}
+$$
+
+在这个表示中 $\bar X_s$ 正是 $X_s$ 的伴随阵。左侧可逆因子和模 $13$ 的单位 $25^{L-k}$ 不会改变这个零检验。因此只有匹配分子的模 $13$ 余数为零，而上面的整数计算又给出了因子 $25$。不匹配规则的坐标不能全被 $325$ 整除，于是保持 $R_A$ 先于 $R_B$ 的优先级就会准确选择下一个字母。
+
+在 $k=L$ 时，$S_L=1$ 且 $Q_L=P_Lu$ 模 $13$ 可逆。因此两个 $C_sQ_L\bar X_s$ 都不为零模 $13$，两条规则都失败。$L=0$ 也包含在内。实际跃迁恰有 $L$ 次，然后精确停机。
+
+停机时有
+
+$$
+\frac{Q_Lu^{-1}}{25^L}=q(w_L)\cdots q(w_1)
+$$
+
+前文的恒等式 $J(q)=k\bar q\bar k$ 可从这个反序乘积恢复 $q(W)$，并保持实部。取 $u=1$ 时，OM29 的观测量正好是
+
+$$
+\chi(W)=\frac{\operatorname{Re}(Q_L)^2}{N(Q_L)}
+$$
+
+已有标记输入 $\widehat U_1,\widehat V_1$ 因而精确给出 OM29 的两个概率，(OM27) 的论证继续分离每个 $n\ge1$ 的标记对。
+
+每个阶段的平方范数为
+
+$$
+N(Q_k)=25^{2(L-k)}625^kN(u)13^{L-k}
+=25^{2L}N(u)13^{L-k}
+$$
+
+所以每次跃迁都把平方范数除以 $13$，同一长度且使用同一种子的字在每条记录中都有相同范数。每个实际状态都不为零模 $13$，故四个坐标的 $13$-进赋值最小值为零。约定 $v_{13}(0)=\infty$，从 $v_{13}(N(Q_k))$ 中减去该最小值的两倍就得到 $L-k$。非零有理缩放 $Q\mapsto tQ$ 分别给这两个赋值加上 $2v_{13}(t)$ 和 $v_{13}(t)$，故这个差是有理射线不变量。实际整数规则仍依赖所选尺度。固定 $u$ 时，由所列范数界可知输入及每个状态的四坐标共占 $O(L+1)$ 比特，运行恰有 $L$ 次跃迁。
+
+此前的[逐字守卫编译与字面 $64$ 门限制](appendix-a-arc-body-transport.md#ou-short-waist-native-replay)保留各自范围。守卫编译覆盖一般有限归一化门串，带标量素数标签的规则表随门串改变。字面原生表则反复选择最初启用的同一门。本节固定的是两条双侧规则，随字长变化的是编码输入。它沿用[《Omega Math》§16.2 的右侧整除模型](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md#sec-om-ch16-omega-fractran-spinor-gate)的逐坐标测试，双侧门约定见[§15.5.3](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-3)。[《Omega Math》§14.4 的模 $5$ 非零归纳](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch14-adelic-closure-and-hurwitz-primes.md#thm-ch14-reduced-word-non-scalar)提供了秩一方法，模 $13$ 的具体论证已完整写在上面。该构造的证据级别是 `MODEL / ARGUED`，[§16.1 冻结的标量 FRACTRAN 语义](https://github.com/the-omega-institute/trureturing-books/blob/100ed2c03150003158219069bd0575e6661de947/books/omega-math/zh/ch16-omega-fractran-and-nonabelian-stack.md#sec-om-ch16-scalar-fractran)仍针对标量程序。
+
+算术状态携带完整字，未读后缀在右侧，其原始中间取向包含尚未消费的输入。一次跃迁消费一个字母，跃迁数给出算术拍数。输出解码恢复 OM28–OM29 的同一有理门积与标记迹。几何微字母日程、Bell 制备和沿路控制器仍按 OM28–OM29 的模型分别规定。
 
 冻结经典 RH 继续为 (OM24) 的素数相位均值与 Landau 尺度提供独立的算术校准。(OM25)–(OM29) 的确定性酉迹只用有理门乘法和沿路标签，不使用零点抽样。两者在同一实际路径族上保留不同的可观测接口，门控制、存储与读出的物理代价仍由各自模型规定。
 

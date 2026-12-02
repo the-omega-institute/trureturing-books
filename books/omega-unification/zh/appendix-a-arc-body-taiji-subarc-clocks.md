@@ -267,7 +267,7 @@ $$
 r=2\operatorname{arsinh}\!\left(\frac{\sqrt Q}{2\sqrt m}\right).
 $$
 
-固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。经典 RH 作为显式输入把真实非平凡零点置于该线上。是否属于零点及其重数由指定的谱目录提供。
+固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)将每个实际非平凡零点定位在这条线上。是否属于零点及其重数由指定的谱目录提供。
 
 再假定有向正交轴 $I,J$ 已标定，且对选定竖直轴 $K$ 有 $IJ=K$。恢复的两个角可以分配到任一轴，任一腿都可先走。令 $a=\tan\alpha_1$、$b=\tan\alpha_2$、$\theta=\arctan(b/a)$、$\phi=\arctan(ab)$、$d=|\theta-\pi/4|$。路线端点为 $m+U\pm VK$，第一次角分配时 $U=m(aI+bJ)$，且 $V=\sin\alpha_1\sin\alpha_2>0$。换序翻转竖直符号，交换角分配则把 $U$ 的方位由 $\theta$ 变成 $\pi/2-\theta$。纤维内转到急角水平代表，会再把该方向旋转 $+\phi$ 或 $-\phi$。因此四个完整底空间端点的方位是 $\theta\pm\phi$、$\pi/2-\theta\pm\phi$，相差一个共用的参考偏移。
 
@@ -347,11 +347,11 @@ $$
 
 当符号恒为 $e$ 时，乘积是某个转角为 $\beta$ 的单位四元数的七次幂，其中 $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$。乘积为标量要求 $\beta$ 是 $\pi/7$ 的整数倍。对 $e=+1$，急角区间只有 $s,-s$ 两个余弦值满足条件。对 $e=-1$，唯一适用的余弦值为 $\cos(2\pi/7)$，在正角 $2\phi$ 处取得。由此得到表中三个角及各自的闭合符号。
 
-### 条件 RH 小角的竖向余量
+### 小 Cayley 相位的竖向余量 {#条件-rh-小角的竖向余量}
 
 设 $E=43\pi/588$。若 $\tan\alpha\le1/256$，精确射影闭合要求 $H^2>\sin E/(1+\sin E)$。若此不等式失效，则各偏差满足 $|\varepsilon_i|\le E$。将其和定向为 $+\pi/2$，每个偏差至少为 $\pi/2-6E=(36/42)(\pi/14)$。由正交乘积关系和 $\sin x/x$ 递减可得 $|u_i\cdot\mathbf k|\ge(36/43)H$。七个符号中至少四个同号，故 $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$。而射影闭合使 $\prod_i(1+\tan\alpha\,u_i)$ 的虚部为零。高阶项给出 $\|\sum_i u_i\|\le21/256+99/256^2<5/43$，矛盾。
 
-使用经典 RH 条件 [@thm-ou-ch03-imported-rh]，对非平凡零点 $\rho=1/2+i\gamma$，$\gamma>0$，其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高度的非平凡零点可写为 $\rho=1/2+i\gamma$。其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ### 接近最小竖向分量时恢复共同转角
 
