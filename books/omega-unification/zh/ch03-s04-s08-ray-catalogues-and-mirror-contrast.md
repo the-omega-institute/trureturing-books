@@ -926,6 +926,14 @@ $$
 
 还可在出发前比较不同的指针制备。对于同一未预告方向的两种相反顺序 $h,-h$，任意单位初态 $r$ 的中途读数相距 $2\sin\alpha\sqrt{(r\cdot w)^2+(r\cdot h)^2}$。在 $w^\perp$ 的横向平面里可选 $h$ 垂直于 $r$ 的横向投影，故最小间距为 $2\sin\alpha|r\cdot w|$。仅 $r=\pm w$ 使这一保证达到 $2\sin\alpha$。
 
+<a id="mirror-pole-midpoint-spin-two-passes"></a>
+
+**把[有向中途指针](#mirror-pole-midpoint-pointer-reconstructs-waypoints)换成一颗自旋，单次测量辨认相反接点顺序的概率有多大？** `MODEL` 两种等先验制备分别选 $h$ 和 $-h$，以标号 $h$ 定义两种答案。测量时可用这一标号，出发时只须知道 $w$。两种相对于直达参考校准后的中途输运互逆，在平面 $(w,h)$ 中各转 $\mp\alpha$，$\alpha=\beta/2$。
+
+`ARGUED` 制备布洛赫向量为 $w$ 的纯自旋。到达后的两个纯态的布洛赫夹角为 $2\alpha$，故态内积的模为 $\cos\alpha$，最优等先验判别率为 $(1+\sin\alpha)/2$。相对幺正的两个本征值为 $e^{\pm i\alpha}$。对任意输入及保留的辅助量子系统，纯化后两输出态的内积是这两个本征值的凸组合，其模至少为 $\cos\alpha$。因此辅助系统不能提高这里的单次上界。
+
+以 $\beta=\pi/2$ 为例，$\alpha=\pi/4$，单次最优正确率为 $(2+\sqrt2)/4$。若同一条行程的有向选择在两次调用间保持固定，把校准后的自旋相干送回原输入标架，再施加第二次相同的中途输运，即在 $(w,h)$ 中连续转过 $\mp2\alpha$。此时两个输出布洛赫向量是相反的 $h$ 和 $-h$，可由一次末端测量完全辨认。两次调用共用路径标号和可复用的标架校准。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
