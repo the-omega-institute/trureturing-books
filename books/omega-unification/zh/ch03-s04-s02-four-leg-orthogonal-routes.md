@@ -691,9 +691,7 @@ $$
 `ARGUED` 恒速探测器能从一次精确直角替换中读出什么？固定起始与终端旋子提升 $p,r$，两者之间的锐角距离为 $c>0$。设经过 $q$ 的直角路线两腿长度均为锐角，满足 $0<a,b<\pi/2$，总长度为 $L$。如果两条路线均以同一个已知速率 $v>0$ 行进且无等待，则到达时刻之差为 $(L-c)/v$，而对数钟时代价相同。在连续旋子模型中，全部计时窗口与反演公式为
 
 $$
-c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
-\{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad
-D=\arccos(2\cos c-\cos L).
+c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad \{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad D=\arccos(2\cos c-\cos L).
 $$
 
 事实上，$\cos a\cos b=\cos c$，由积化和差即得 $\cos(a-b)=2\cos c-\cos L$。固定 $c$，将对数代价在两条腿之间连续分配。由于对数代价的反函数严格凹，两腿总长度在等分时最大，其中一条腿收缩时总长度趋于 $c$。在上端点，反演具有平方根灵敏度。若 $L=L_*-h$ 且 $h\downarrow0$，则 $D\sim\sqrt{2\sin(L_*)h}$。故由计时可以求得不计次序的两腿长度，接近等分时的分辨精度会降低。
@@ -854,8 +852,7 @@ $$
 若保留的纵标高度与分块数按相同尺度增长，衰减指数本身就能反映截止高度。对同一个中心制备，设 $H/k\to h$，其中 $0<h\leq\infty$，则
 
 $$
-\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k}
-=\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
+\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k} =\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
 $$
 
 对有限的 $h$，指数随 $h$ 严格增加。当 $h\to\infty$ 时，积分趋于 $\pi S/2$，恢复完整谱指数 $A_{\rm P}S/2$。当 $h\downarrow0$ 时，积分渐近于 $S^2h/2$，与截断二阶矩给出的系数一致。
@@ -988,10 +985,8 @@ $$
 
 ## 重复试次中的小相位辨识 {#ou-native-phase-trials}
 
-在无背景点击的二元探测器上，保持纵标与逐次独立重抽会改变辨认小相位所需的记录数。给定相同单次谱律，两门相位的两种量级分别为 $a^{-4}$ 与 $1/[a^2\log(1/a)]$。参见[专题推导](ch03-s04-s17-paired-first-click-detectors.md#phase-trials-by-height-sampling)。
-
 ### 首次点击与观测时长 {#ou-first-click-refreshed-zero}
 
-在单探测器模型中，试验之间重抽纵坐标的概率与时延的平方成正比。[单探测器的重抽规则与生存概率估计](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+<a id="ou-first-click-log-horizon"></a>
 
-<a id="ou-first-click-log-horizon"></a>观测时长达到对数尺度时，高处零点可能改变首次点击的速率。[单探测器的对数时长推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [回到恒速计时与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+固定谱律下，独立重抽和整段保留纵标给出两种不同的小相位检出时间尺度。[阅读重复试次的小相位辨识](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details)。

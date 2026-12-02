@@ -39,17 +39,23 @@ $$
 
 取 $\tau=e^{-\sqrt{\log q_n}}/q_n$。其任一固定倍数最终都小于 $\|q_{n-1}\alpha\|$，结合全尺度上界即可达到端点 $s=1$。对 $s_0<s<1$，取一条满足 $\log q_n/\log q_{n+1}<s-\eta$ 的子列，其中 $\eta>0$。取 $\tau=q_n^{-1/s}$，则任一固定倍数最终都位于 $\|q_n\alpha\|$ 与 $\|q_{n-1}\alpha\|$ 之间，从而 $Q(h\tau)=q_n$，指数趋于 $F(2+2s)$。用对角子列可达下端点。若 $s_0=1$，两界已经一致。[完整返回尺度证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7297482829)
 
-## 辨别小相位时纵标应如何取样 {#phase-trials-by-height-sampling}
-
-以下计算沿用[原章节中的观察模型](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-phase-trials)。
+## 重复试次中的小相位辨识 {#ou-native-phase-trials-details}
 
 `MODEL` 要将缩小的非零霍普夫相位与直达原路返回区分开，所需的实验记录数依赖于何时抽取纵标。对每次制备的路线相位 $J$，记 $\tau=2\lambda|\sin(J/2)|$，规定一个二元探测器在纵标 $g$ 下以条件概率 $p_g(\tau)=\sin^2(g\tau/2)$ 点击。直达原路返回时点击概率为零。在另一路径下以第一次点击作为检出，预先指定漏检概率 $0<\varepsilon<1$。
 
-若每条记录都独立重抽完整泊松律的零点纵标，并独立进行探测试次，则由小延迟展开，单次平均点击概率为 $[1-\Re F(\tau)]/2\sim(A/4)\tau\log(1/\tau)$。达到目标所需的最少记录数满足 $N_\varepsilon\sim4\log(1/\varepsilon)/(A\tau\log(1/\tau))$。若整次实验共用一个纵标 $\Gamma$，则规定探测试次**给定该纵标后条件独立**。当 $N\tau^2\to c>0$，由有界收敛定理，漏检概率 $\mathbb E(1-p_\Gamma(\tau))^N$ 趋于 $\mathbb E e^{-c\Gamma^2/4}$。带符号零点纵标在零处无质量，所以后者连续地由一严格减至零。因此 $N_\varepsilon\sim c_\varepsilon/\tau^2$，其中 $c_\varepsilon$ 是 $\mathbb E e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$ 的唯一解。
+固定完整带符号泊松谱律 $\mu$ 及其宽度，记 $\Phi_\mu(\tau)=\mathbb E_\mu e^{ig\tau}$，$A$ 为这条特征函数的小延迟尖点系数。若每条记录都独立重抽完整泊松律的零点纵标，并独立进行探测试次，则由小延迟展开，单次平均点击概率为 $[1-\Re \Phi_\mu(\tau)]/2\sim(A/4)\tau\log(1/\tau)$。达到目标所需的最少记录数满足 $N_\varepsilon\sim4\log(1/\varepsilon)/(A\tau\log(1/\tau))$。若整次实验共用一个纵标 $\Gamma$，则规定探测试次**给定该纵标后条件独立**。当 $N\tau^2\to c>0$，由有界收敛定理，漏检概率 $\mathbb E(1-p_\Gamma(\tau))^N$ 趋于 $\mathbb E e^{-c\Gamma^2/4}$。带符号零点纵标在零处无质量，所以后者连续地由一严格减至零。因此 $N_\varepsilon\sim c_\varepsilon/\tau^2$，其中 $c_\varepsilon$ 是 $\mathbb E e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$ 的唯一解。
 
 沿用上文完整带符号泊松谱律 $\mu$，在同一 $\tau$ 下做两次探测。设仪器能根据第一次的纵标 $g$，以概率 $w(g)$ 从 $2w\,d\mu$ 独立重抽第二次的纵标，否则保留 $g$。给定两个纵标后，探测试次条件独立。取 $B>0$ 使 $\rho=\mu(|g|>B)<1/4$。令 $w_0$ 在 $|g|\le B$ 时等于 $1/[2(1-\rho)]$，在谱尾等于零，再比较 $w_0$、常数 $1/2$ 和 $1-w_0$。三种方案的平均重抽概率都是 $1/2$，每条记录的边缘谱律都是 $\mu$。记单次点击率为 $m$，上文共用纵标时两次均点击的概率为 $M$，并置 $V=M-m^2$。若校准所得的 $m,V$ 满足 $8m^2+B^4\tau^4/16<V$，则以 $P_{00}$ 表示两次均未点击的概率，归一化漏检降幅 $(1-2m+M-P_{00})/V$ 在三种方案中分别落在 $[0,1/8)$、$\{1/2\}$ 和 $(7/8,1]$。
 
-对于满足 $\tau\sim\lambda(1+\sqrt5)a^2/4$ 的两门相位，上述两种记录数的量级分别为 $1/[a^2\log(1/a)]$ 与 $a^{-4}$。两种方案使用相同的单次谱律，以及上述无背景点击的理想二元探测器，并把几何相位作为额外的时钟输入。
+记 $p=p_g(\tau)$、$\nu_w=2w\mu$。在重抽分支上，两次的点击率是从 $\nu_w$ 独立抽得的 $p$ 值。与保留首个纵标相比，两次均点击的概率降低了 $\tfrac12\operatorname{Var}_{\nu_w}(p)$。由于两次的边缘分布固定，两次均漏检的概率也降低同样的量。将降幅除以 $V$ 得 $R_w$，于是 $R_{1/2}=1/2$。在中心带有 $0\le p\le B^2\tau^2/4$，方差至多为极差平方的四分之一，故 $R_{w_0}\le B^4\tau^4/(128V)$。$\nu_{w_0}$ 与 $\nu_{1-w_0}$ 的等权混合是 $\mu$。记 $m_0=\mathbb E_{\nu_{w_0}}p$，由全方差公式得 $1-R_{1-w_0}=R_{w_0}+(m_0-m)^2/V$。两组均值皆非负且和为 $2m$，因此 $|m_0-m|\le m$。校准条件保证 $B^4\tau^4/(128V)+m^2/V$ 严格小于 $1/8$，即得两端的严格界。
+
+对于满足 $\tau\sim\lambda(1+\sqrt5)a^2/4$ 的两门相位，上述两种记录数的量级分别为 $1/[a^2\log(1/a)]$ 与 $a^{-4}$。两种方案使用相同的单次谱律，以及上述无背景点击的理想二元探测器，并把几何相位作为额外的时钟输入。这里 $a\downarrow0$ 指几何弧腿的角度趋于零。[两门路线的相位校准](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-hopf-phase) · [泊松时钟的短延迟系数](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
+
+### 首次点击与观测时长 {#ou-first-click-refreshed-zero-details}
+
+在单探测器模型中，试验之间重抽纵坐标的概率与时延的平方成正比。[单探测器的重抽规则与生存概率估计](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+
+<a id="ou-first-click-log-horizon-details"></a>观测时长达到对数尺度时，高处零点可能改变首次点击的速率。[单探测器的对数时长推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [回到恒速计时与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
 
 ## G.2.1.5 单探测器的生存概率估计 {#ou-single-detector-survival-estimates}
 

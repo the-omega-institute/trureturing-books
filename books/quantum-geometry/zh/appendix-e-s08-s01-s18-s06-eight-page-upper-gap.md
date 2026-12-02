@@ -32,6 +32,8 @@ $$
 
 ## 为什么超过 $7/2$ 需要三、三、二分组？
 
+对于 $p>3$ 的物理弧，七临界极限已由有限端点的开半圆计数排除。下面的尺度论证也直接处理这一反设，以说明各窗口分别约束哪些余量。 [七临界极限的排除](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-seven-critical-exclusion)
+
 既有的一致下界给出 $G\ge \cos M_8(e)-u\gtrsim\tau^4$，所以 $p\le4$。设 $p>7/2$，令 $q=p-2$、$r=p-1$。八张极限页均在固定端点活跃。七张临界页时，其有向极限轴正张成一个平面。八张临界页时，其有向极限轴正张成三维空间。对端点避开各有限 $a_i$ 的窗口 $(x,x+1)$，$1<x<r$，其中的临界页与末组的临界页分别没有共同的正开半球，各组至少有两张临界页。若一组恰有两张临界页，则两根有向极限轴反向。若窗口里有一对临界页，其轴线须在较高阶的一张临界页上再次出现。若窗口里的三张临界页张成平面，该平面须包含一条较高阶的临界轴线。这里较高阶指 $a_i>x+1$。 [极限与窗口的轴线约束](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 两个不交的窗口占去至少四张临界页，总末组至多四张。四张末组页的界与三张临界末组页的界留下恰好两张临界末组页。它们的反向极限轴定义 $L$。 [四张末组页的界](appendix-e-s08-s01-s18-s01-four-terminal.md#sec-appe-round-k4-four-terminal) · [三张临界末组页的界](appendix-e-s08-s01-s18-s05-three-critical-terminal.md#sec-appe-round-k4-three-critical-terminal)
