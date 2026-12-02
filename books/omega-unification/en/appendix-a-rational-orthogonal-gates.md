@@ -456,7 +456,9 @@ g(\ell)=\frac{1-\cos(\pi\ell)}{2\pi\ell}
 =\frac{\sin^2(\pi\ell/2)}{\pi\ell}.
 $$
 
-Writing $r=\pi\ell/2$, the derivative has the sign of $2r\cos r-\sin r$, while $\tan r/r$ increases strictly from $1$ to infinity. Let $r_*$ be the unique root of $\tan r_*=2r_*$ in $(0,\pi/2)$. The optimal length is $\max(1/M,2r_*/\pi)$. For $M=2$ the optimal exposure covers approximately $0.742$ of the total time, with worst-case gap approximately $0.362306$, exceeding the half-duration maximum-gain gap $1/\pi$. With exact terminal Hopf axes and scalar error strictly below $g(\ell)/2$, the shortest compatible native word for a qualifying broken-path record still has two gates. The midpoint of a closest pair of predictions attains the half-gap error. This threshold assumes the separate constant speeds and the exact three-vertex divider condition.
+Writing $r=\pi\ell/2$, the derivative has the sign of $2r\cos r-\sin r$, while $\tan r/r$ increases strictly from $1$ to infinity. Let $r_*$ be the unique root of $\tan r_*=2r_*$ in $(0,\pi/2)$. The optimal length is $\max(1/M,2r_*/\pi)$. `NUM` For $M=2$ the optimal exposure covers approximately $0.742$ of the total time, with worst-case gap approximately $0.362306$, exceeding the half-duration maximum-gain gap $1/\pi$. [Numerical exposure length and gap](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337162164)
+
+`ARGUED` With exact terminal Hopf axes and scalar error strictly below $g(\ell)/2$, the shortest compatible native word for a qualifying broken-path record still has two gates. The midpoint of a closest pair of predictions attains the half-gap error. This threshold assumes the separate constant speeds and the exact three-vertex divider condition.
 
 `ARGUED` The small-angle identification also has an error margin. Take any sequence of nondegenerate exact right turns with equal leg angle $a\to0$ in the real spinor sphere. For a native candidate $H\ne GF$, measure the ordinary Euclidean chord error $e=\|GFq-Hq\|$ on the full unit spinor. Then
 
