@@ -24,6 +24,20 @@ $$
 
 例如取 $G=15$，沿单位坐标轴 $a$ 取有理单位旋子 $(1+xa)/(1-xa)$，其中 $x=9/(25m)$，$m$ 与 $15$ 互素。它模 $9$ 余 $+1$，模 $25$ 余 $-1$。全局符号的两种选择各有一个素数检验不通过。这一旋转属于 $H_{15}$ 且随 $m$ 增长趋于恒等，可在任意窄的带内单独实现。按同样的顶点同余条件，它与恒等旋转无法共用逐腿钟。
 
+## 哪些正整数标量输入能按两种次序执行四分之一转？ {#ou-registered-quarter-turn-integer-words}
+
+`MODEL` 在有理直角回路 $t=m/n$ 的切标架内，取本原高斯步 $U=1+i$、$V=1+j$、$X=n+mi$、$Y=n+mj$，其中 $0<m<n$ 互素，$S=n^2+m^2$。正向字母使整数四元数状态右乘相应步；逆字母使状态右乘其共轭，再除以平方范数，四个坐标均须整除。给定当前状态 $\psi$、整数四元数分子 $G$、正整数分母 $p$ 和下一整数状态 $z$，一步满足 $\psi G=pz$。[整数右乘步骤的原定义](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean#L25)
+
+`ARGUED` 按执行顺序，两个词为 $A=U^{-1}VU$ 与 $B=Y^{-1}X^{-1}UVU^{-1}XY$，其有理右乘子分别为 $1-k$ 与 $1+v_B$。事实上 $UVU^{-1}=1+k$。令 $a=(n^2-m^2)/S$，$b=2mn/S$。计算 $Y^{-1}X^{-1}$ 的共轭作用时，先绕 $i$ 轴反转，将 $k$ 送到 $b\,j+a\,k$，再绕 $j$ 轴反转，将其送至 $v_B=-ab\,i+b\,j+a^2k$。这两个右乘子分别表示绕 $v_A=-k$ 和 $v_B$ 的正四分之一转，两条轴均取自[注册切标架](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-signed-ordinate-quarter-turns)。非零旋子代表元 $Q$ 通过 $u\mapsto QuQ^{-1}$ 作用在纯四元数方向 $u$ 上。
+
+从正整数标量 $D$ 起步，$AB$ 和 $BA$ 两种次序的所有前缀均可整除，当且仅当 $\operatorname{lcm}(2,S^2)$ 整除 $D$。词 $A$ 的首个前缀分母为二。词 $B$ 的第二个前缀分子为本原四元数 $(n^2,-mn,-mn,-m^2)$，分母为 $S^2$。由 $m,n$ 互素可知 $\gcd(n^2,m^2)=1$，故这两个前缀迫使两个整除条件同时成立。反之，设 $\operatorname{lcm}(2,S^2)\mid D$。初始状态的四个坐标均为偶数，故可从 $D$ 执行 $A$。由 $S^2\mid D$，便可执行 $B$ 的头两个字母。中段 $UVU^{-1}$ 的正向前缀均为整数，整段乘积为 $1+k$，余下两个字母也是整数。执行 $AB$ 时，$A$ 的最终乘子 $1-k$ 给随后每个前缀加上一个整数左因子。执行 $BA$ 时，$B$ 作用于 $D$ 的端点是
+
+$$
+\frac{D}{S^2}\bigl(S^2,-2mn(n^2-m^2),2mnS,(n^2-m^2)^2\bigr).
+$$
+
+若 $S$ 为奇数，$D$ 为偶数，故 $D/S^2$ 为偶数。若 $S$ 为偶数，则 $m,n$ 均为奇数，括号内四个分量全为偶数。因此随后都可执行 $A$ 的首个逆步。对这些斜率，四元数乘法给出 $D(AB-BA)=2Db(i+aj)$。两个端点的标量部同为 $D(1+a^2)>0$，平方范数同为 $4D^2$。由 $b>0$ 可知两条射线不同。取 $t=1/2$，最小输入为 $50$，$AB,BA$ 的端点分别为 $(68,16,64,-32)$ 与 $(68,-64,16,-32)$。二者平方范数同为 $10{,}000$，射线不同。该最小值针对这里写出的两个词及标量输入。[推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [分母不超过 64 的全部 1,259 个既约斜率的整数重放](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py) 在程序目录运行 `python3 registered-quarter-turn-guards.py --max-denominator 64` 即可核验全部 1,259 个斜率。
+
 ## 每对只读一次轴向即可恢复相对有符号旋量 {#ou-axial-paired-signed-spin}
 
 `MODEL` 在共同登记的腰部切标架中取单位子午方向 $e$，令 $E$ 为投影到实平面 $\operatorname{span}(1,e)$ 的正交投影。两条可重复路线给出有符号单位提升 $g_A,g_B$。每次配对试验制备 $X=g_A m$ 与 $Y=g_B m$，两端共用沿 $e$ 轴的右相位 $m=\exp(\kappa\tau\gamma e)$，其中零点 $\rho=1/2+i\gamma$ 的形式由已冻结的临界线输入给出，$m$ 为单位相位。制备需要共同曝露量及有符号相干参考。其概率律可以依赖先前历史。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [素数幂的相干校准](appendix-a-arc-body-transport.md#ou-short-orthogonal-signed-spin-clock)
@@ -200,6 +214,6 @@ $$
 
 范数十一的原生轨道有一个精确的八段负提升回路，相邻重叠交替为 $1/2$ 和 $7/11$。在相干提升中，所有跨两边重叠为乘积 $7/22$。细回路和两种隔点四顶点回路的有符号迹均为 $-(7/22)^4=-2401/234256$。 平方范数 $44$ 的带符号整数提升依次为 $(2,2,6,0)$、$(5,-3,3,-1)$、$(1,-3,3,-5)$、$(0,-6,-2,-2)$、$(0,-6,2,2)$、$(1,-3,-3,5)$、$(5,-3,-3,1)$、$(2,2,-6,0)$ 和 $(-2,-2,-6,0)$。八段双地址词依执行顺序为 $(1,15015),(3,66),(3,30030),(1,33),(6,10010),(1,55),(2,5005),(2,110)$。地址沿用[《量子几何》§38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates) 的六素数约定。
 
-对角长已定的单点删除，读出比值的误差 $\delta$ 使 $t_i$ 的误差至多为 $\delta/(\tan\alpha_i\tan\beta_i)$。在经典 RH 条件 [@thm-ou-ch03-imported-rh] 下，若两个角来自同一正高零点的 Cayley 标定，则反演因子渐近于 $\gamma^2$。同角的 $O(\gamma)$ 段回路满足 $|\tau|=(\cos\alpha_i)^n\to1$，所以有符号迹保持一阶量级时，局部反演仍会放大误差。
+对角长已定的单点删除，读出比值的误差 $\delta$ 使 $t_i$ 的误差至多为 $\delta/(\tan\alpha_i\tan\beta_i)$。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高零点可写为 $1/2+i\gamma$。若两个角取自同一零点的 Cayley 标定，则反演因子渐近于 $\gamma^2$。同角的 $O(\gamma)$ 段回路满足 $|\tau|=(\cos\alpha_i)^n\to1$，所以有符号迹保持一阶量级时，局部反演仍会放大误差。
 
 若要辨别多个局部缺陷，在各标记接点设 $\lambda_i=\tan\alpha_i\tan\beta_i\in(0,1)$，并要求各标记点的三顶点邻域两两无公共顶点。对子集 $S$ 的删除读数取正比值的实对数，得到 $\sum_{i\in S}\log(1-\lambda_i t_i)$。固定各删除子集后，线性系统的矩阵就是子集关联的零一矩阵。在指定角小于 $\pi/4$ 时，各局部缺陷可独立变化。以同一点作为每个标记接点，独立选择两条切向并按指定角放置两邻点。各三点块可用急边连接，因为桥接端点距公共中心均小于 $\pi/4$。在此制备族上，仅从比值辨别全部缺陷当且仅当矩阵列满秩。逐点读出达到由此得到的最小读数，即每个标记接点一个。

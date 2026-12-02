@@ -207,6 +207,16 @@ $$
 
 Once the single-rotation trace gives $\theta$, this signed trace difference recovers the common conjugacy class over the full angle range.
 
+`ARGUED` Suppose the single-rotation trace is exact and the relative-product trace has absolute error at most $\epsilon\ge0$. These two readings give an exact worst-case error for recovering the axis overlap. Set $a=c^2\in(0,1)$, $x=\cos\alpha\in[-1,1]$, $z=a+(1-a)x$, and $L=2a-1$. The single-rotation trace gives $a$, and the exact relative-product trace is $4z^2-1$ with $z\in[L,1]$. This range includes parallel axes. Restricting to nonparallel axes gives the same worst-case error by approaching the endpoints. The smallest worst-case absolute error over all estimators is
+
+$$
+R(a,\epsilon)=\frac{\min\{1,\sqrt{L^2+\epsilon/2}\}-L}{1-L}.
+$$
+
+Two candidates $z,z'$ can produce the same report exactly when $|z^2-z'^2|\le\epsilon/2$, since their trace error intervals must intersect. For each report, the midpoint of the smallest and largest compatible overlaps has worst-case error equal to half their separation. Every estimate incurs at least that much error at one of these two endpoints. It therefore suffices to find the largest separation between compatible candidates.
+
+If $L\ge0$, write the pair as $z,z+g$ with $g\ge0$. The difference of squares $g(2z+g)$ is nondecreasing in $z$, so the lower endpoint can move down to $L$ while preserving the gap. The largest gap is attained with endpoints $L$ and $\min\{1,\sqrt{L^2+\epsilon/2}\}$. If $L<0$, take a pair with a negative endpoint $-u$ and a nonnegative endpoint. At fixed $u$, the largest gap is $u+\min\{1,\sqrt{u^2+\epsilon/2}\}$, which is nondecreasing in $u$ and hence maximal at $u=-L$. For a same-sign pair, the absolute difference of squares is at least the square of the gap, and the gap is at most $1$. Such a gap is therefore at most $\min\{1,\sqrt{\epsilon/2}\}$ and cannot exceed the largest opposite-sign gap. In both cases, dividing the largest gap in $z$ by $2(1-a)=1-L$ gives the claimed error. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7290312912)
+
 **Keeping only the signed trace difference.** Write $a=\cos^2(\theta/2)\in[A,B]\subset(0,1)$ and $x=\cos\alpha\in[-1,1]$. Divide the signed difference by $16$ to obtain $a(1-a)x$. Suppose the single-rotation trace has error at most $\varepsilon_s$ and each product trace has error at most $\varepsilon$. Set $\eta=\varepsilon_s/2$ and $\nu=\varepsilon/4$. Let $r_0,r_1$ be the smallest and largest values of $|a-1/2|$ on $[A,B]$. Set $m=1/4-r_1^2$ and $M=1/4-\max(r_0,r_1-\eta)^2$. For the single trace and the compressed difference, the exact minimax error in $x$ is
 
 $$
@@ -412,7 +422,7 @@ For rotations through $\theta,\phi$ on two orthogonal coordinate planes, put $x=
 $$
 \gamma_W^2=\min\{2x^2,\,2y^2,\,(x^2+y^2)/2\}.
 $$
-For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The frozen classical RH supplies six-prime address coverage, and the quaternion calibration determines the gap order and coefficient.
+For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) locates the zeros used in sampling. The depth-one frequency estimate gives six-prime address coverage, and the quaternion calibration determines the gap order and leading coefficient.
 
 ### Transporting probes and reinstalling the native register {#ou-native-square-table-frame-covariance}
 
@@ -424,7 +434,7 @@ A rational example shows how reinstalling the probes changes the observation at 
 $$
 C_r(i)=(-15i+16j+12k)/25,\qquad \gamma_{C_r}^2=288/625 .
 $$
-After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference, and the frozen classical RH supplies six-prime address coverage.
+After reinstalling the register, the right probe $(1+i+j+k)/2$ gives table entry $169/10000$ for the transformed $S$ and $1/16$ for $T$. The signed endpoint and operators have moved together in the coordinate change. The reinstalled probes change their squared-trace equivalence. The finite quaternion calculation determines this difference. For samples from the zeros located by the [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), six-prime address coverage follows from the depth-one frequency estimate.
 
 ### The relabeling gap for unpaired prime main terms {#ou-native-prime-relabeling-gap}
 
@@ -467,7 +477,7 @@ $$
 I_f=\|\mathbb E[d\mid f]\|_2^2,\qquad
 I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f]\bigl(\omega\bigr)\bigr)^2 .
 $$
-This follows by summing candidate probabilities in each fiber before taking the same quadratic expansion. If two addresses merge, choose a prime bit whose signs differ between them. Compare the candidates that differ by flipping just that bit. The contrast is $d=2c_p\omega_p$, giving $I=4c_p^2$. The two merged values differ by $4c_p$. Against any common mean, these entries alone incur a loss of at least $(4c_p)^2/(2\cdot64)=I/32$. A per-draw map retaining all leading binary information must therefore distinguish all 64 addresses. The result uses the registered native relabelings, independent sampling, and a fixed label map. Frozen classical RH supplies the uniform address remainder. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
+This follows by summing candidate probabilities in each fiber before taking the same quadratic expansion. If two addresses merge, choose a prime bit whose signs differ between them. Compare the candidates that differ by flipping just that bit. The contrast is $d=2c_p\omega_p$, giving $I=4c_p^2$. The two merged values differ by $4c_p$. Against any common mean, these entries alone incur a loss of at least $(4c_p)^2/(2\cdot64)=I/32$. A per-draw map retaining all leading binary information must therefore distinguish all 64 addresses. The result uses the registered native relabelings, independent sampling, and a fixed label map. The sharp-cutoff Landau estimate in the six-prime phase expansion gives the uniform address remainder. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
 #### Worst-direction loss with 56 report labels {#ou-native-walsh-span-loss}
 
@@ -489,7 +499,7 @@ A two-address output with weights $1,1/4$ contributes the outer product of its W
 
 Every channel with at most 56 labels satisfies $\operatorname{tr}B\ge3/4$. At one label write $a_x=K(y\mid x)$, $S=\sum_xa_x$, and $m=\max_xa_x$. Each distinct pair differs on at least three edges, so the label contributes at least $6(S-m)/64$ to the trace. This follows from the sum of weighted squared differences over unordered pairs and $\sum_xa_x^2\le mS$. The values of $S$ sum to 64 over the labels, and $m\le1$. Equality in the trace bound requires all 56 maxima to be 1 and every positive weight at a label to equal its maximum. This gives a deterministic channel. A top eigenvalue of $1/16$ would force trace equality, yet the deterministic lower bound is $1/8$. The channel simplex is compact, and a label contributes vanishing covariance as its output probability tends to zero. Thus the optimal randomized worst-direction loss lies strictly above $1/16$ and at most $1/10$.
 
-The comparison concerns a fixed readout applied after address registration. If a specified arc observation cut gives the same channel, its leading loss is given by the same $B$. Frozen classical RH supplies the uniform remainder upstream of address registration. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
+The comparison concerns a fixed readout applied after address registration. If a specified arc observation cut gives the same channel, its leading loss is given by the same $B$. The uniform remainder before address registration comes from the sharp-cutoff Landau estimate in the six-prime phase expansion. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
 #### Quadratic prime terms at the projective endpoint of the unit seed {#ou-native-projective-quadratic}
 
