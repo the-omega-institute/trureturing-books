@@ -313,6 +313,21 @@ N^2|m/N-p_*|=\frac{|N^2-7j^2|}{2\sqrt7\,|1+\sqrt7 j/N|},\qquad |\Phi'_1(p_*)|=\f
 $$
 On any subsequence with bounded $N^2e_N$ the optimizing fractions must tend to $p_*$. The numerator is at least two, giving the lower bound. For $N+j\sqrt7=(3+\sqrt7)(8+3\sqrt7)^k$ the norm stays two, both coefficients are odd, and $j/N\to1/\sqrt7$. These switches attain the limiting bound. `CERT` Switching after $31$ of $45$ ticks gives an error of approximately $0.000339485$ radians. The quadratic rate describes an optimal subsequence of tick counts.
 
+<a id="mirror-s-arc-rational-clock-split"></a>
+
+**Which travelling-clock readings are possible at the same arc spread, endpoints and total laboratory time?** `MODEL` Take the diameter section of §38.18.2. The outer semicircle has radius $R$, and the inner S guide joins two tangent semicircles of radius $R/2$. Each guide has length $L=\pi R$. Their greatest distances from the diameter axis are $R$ and $R/2$, respectively. Use the laboratory spacetime metric $ds^2=-c^2dt^2+dx^2+dy^2$ and measure guide arclength by $d\ell^2=dx^2+dy^2$. Traverse either guide once, forward, from the same start to the same finish in a fixed laboratory duration $T$. Put $\lambda=L/(cT)<1$ and reach the halfway arclength mark at time $zT$. On the S guide this mark is the tangential junction. [Geometry and common arclength speed of the Taiji S arc](#mirror-s-arc-fixed-clock-field)
+
+`ARGUED` For $\lambda/2\le z\le1-\lambda/2$, applying Jensen’s inequality to $\sqrt{1-v^2/c^2}$ separately on each half gives the maximum proper-time ratio at the prescribed mark time,
+$$
+\frac{\tau_{\max}(z)}{T}
+=\sqrt{z^2-(\lambda/2)^2}+\sqrt{(1-z)^2-(\lambda/2)^2}.
+$$
+Constant arclength speed on each half attains this value. The right side is symmetric and strictly concave in $z$, so the unique optimal split under the total budget is $z=1/2$. Constant speed throughout attains the upper bound $\sqrt{1-\lambda^2}$. A light-speed segment at a causal endpoint contributes zero proper time. Once the guide is specified, its radius enters through the distance travelled. The clock experiment also requires the measured duration or a speed calibration.
+
+`CERT` Set $\lambda=15/17$. Uniform speed $15c/17$ on either guide yields $8T/17$ on the travelling clock. Keeping that very guide, allocate $61T/136,75T/136$ to its two equal lengths. The speeds become $60c/61,4c/5$, giving proper times $11T/136,45T/136$ and total $7T/17$. All these clock ratios are rational. The physical outer radius is $R=15cT/(17\pi)$.
+
+In the same flat metric, choose units with $c=1$ and compare the direct segment from $(0,0)$ to $(3,4)$ with two segments turning at right angles at $(3,0)$. Fix $T=661/60$ and keep the speed constant on each segment. One allocation $(15/4,109/15)$ gives proper times $(9/4,91/15)$ totalling $499/60$. A second allocation $(87/20,20/3)$ gives $(63/20,16/3)$ totalling $509/60$. The uniform direct clock reads $589/60$. Each entry satisfies $\tau_j^2=(\Delta t_j)^2-\ell_j^2$. Changing only the time of passage through the same spatial corner gives a difference of $1/6$ on reunion at the same final event. This right angle is in the Euclidean laboratory plane. The S guide itself has a common tangent at its junction.
+
 <a id="mirror-s-arc-fixed-clock-field"></a>
 
 **Which clock fields can S-arcs between one pair of endpoints measure?** `MODEL` Take the diameter $[-R,R]$ as the $x$-axis and traverse the §38.18 arcs at a prescribed planar speed $v$. A passive clock accumulates $T=v^{-1}\int L(x,y)\,d\ell$ in a static positive field $L$. Keep the center and radius fixed. The left and right inner semicircles have radii $pR,(1-p)R$. For $\sigma=+1$ the left arm and outer arc bend upward and the right arm downward. Use $\sigma=-1$ for their mirror. Moving the center and shrinking the radius supplies additional spatial derivative data. [Clock fields with moving centers](appendix-a-two-shape-tangent-clocks.md#ou-s-arc-clock-calibration)
