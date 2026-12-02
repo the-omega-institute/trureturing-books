@@ -160,6 +160,160 @@ $$
  \qquad 1567.08<\frac{\mu A}{2}<1567.09 \quad (A=8192).
 $$
 
-This height coefficient is for the displayed amplitude. The corresponding radius deficit is asymptotic to $G/\sqrt{1-u_b^2}$. To replay the outward rounded interval checks from the repository root, run the following command. [Integer interval certificate](../replay/two-page-quaternion-check.py)
+This height coefficient is for the displayed amplitude. The corresponding radius deficit is asymptotic to $G/\sqrt{1-u_b^2}$. Choosing new quadratic amplitudes on these six pages and adding cubic shifts on the last two gives a radius coefficient below $0.472286$.
+
+## How do shifts at the two poles bring the cubic radius coefficient below $0.472286$?
+
+Keep the eight page frames in the table above. There is a physical eight-page family with all four face defects on every page exactly $e$ for each $e<e_b$ sufficiently close to $e_b$. Measure $\delta=e_b-e$ in radians, and let $R(e)$ be the free radius obtained by optimizing the shared endpoint over the entire unit quaternion sphere. The balanced shifts below attain
+
+$$
+\begin{aligned}
+ r(e)-R(e)&=C_{\mathrm{bal}}\,\delta^3+o(\delta^3),\\
+ 0.47228542&\le C_{\mathrm{bal}}\le0.47228543,\\
+ \limsup_{e\uparrow e_b}\frac{r(e)-M_8(e)}{\delta^3}
+   &\le C_{\mathrm{bal}}<0.472286 .
+\end{aligned}
+$$
+
+Here $M_8(e)$ is the maximum free radius over all eight-page books of exact defect $e$. All cubic coefficients below use $\delta$. With $\tau=k-k_b$ as above, set $s_b=\sin e_b=2K_bH_b$ and $\eta=\tau/s_b$. Then $\tau=s_b\delta+O(\delta^2)$, $\eta=\delta+O(\delta^2)$, and $dk/d\delta=s_b$ at criticality. The weak slope per radian is $\mu_\delta=s_b\mu$, where $\mu$ is the coefficient per unit $\tau$ in the six-shift construction.
+
+### Exact face defects and shift amplitudes
+
+On page $i$ apply the signed shift $\sigma_i$ about $I_i=-a_i$. Take
+
+$$
+\begin{aligned}
+ b_m&=\sqrt{1-m^2},&
+ d&=\frac{k+m^2}{1-m^2},&
+ D&=\sqrt{(1-d)/2},&
+ E&=\sqrt{(1+d)/2},\\
+ U&=DI_i+Eb_i,& V&=-DI_i+Eb_i,&
+ R_i&=\exp(\sigma_i I_i),\\
+ P&=m+b_mU,& Q&=R_i(m-b_mU),&
+ S&=-m+b_mV,& T&=R_i(-m-b_mV).
+\end{aligned}
+$$
+
+Choose the root $m$ near $K$ of $z_m\cos\sigma_i+y_m\sin\sigma_i=k$, with $z_m=2m^2-1$ and $y_m=2mb_mD$. At $\sigma_i=0$ the derivative of the left side in $m$ is $4K>0$, giving a unique local root for small shifts of either sign. The two within-pair face cosines equal the left side of the equation, and both cross-pair face cosines equal $-m^2+b_m^2d=k$. Use unit spoke gains and rim gains $QP^{-1},PS^{-1},ST^{-1}$, with inverse gains on reversed edges. The half-angle formulas for the rotations and the local choice of root make the family below semialgebraic in $\eta$. [Exact face equation and fitting branches](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+
+In the factorization for $B_e=H(hE_e-jD_e)$ above, $h_bE_b+j_bD_b=2j_bh_b$. Differentiate $4u^2+(1+k)u-(1+k)=0$ and $d_{\min}=(1+3k)/(1-k)$ in $k$, then multiply by $dk/d\delta=s_b$ at criticality. This gives
+
+$$
+\begin{aligned}
+ B_e&=b_0\delta+O(\delta^2),\\
+ b_0&=\frac{s_b H_b}{4j_bh_b}
+   \left(\frac{1-u_b}{8u_b+1+k_b}+\frac{4}{(1-k_b)^2}\right),\\
+ \Lambda&=u_bK_bh_b,\qquad A_0=b_0^2/\Lambda,\\
+ \lambda&=\frac{4j_b^2H_bh_b}{K_b+4j_b},&
+ \mu_\delta&=\frac{2b_0}{4+K_b/j_b},&
+ \beta&=\frac{2/h_b^2+2j_b^2}{4(1+4j_b/K_b)} .
+\end{aligned}
+$$
+
+The derivative of the weak slope in $\delta$ is $\mu_\delta$. Its derivative in $\tau$ is $\mu_\delta/s_b$. Fix $\xi\ge0$ and set
+
+$$
+ 2\tan(\sigma_i/2)=
+ \begin{cases}
+    5200\,\eta^2 & i=1,3,5,6,\\
+    A_0\eta^2+\eta^{5/2} & i=2,4,\\
+    (2\xi/\lambda)\eta^3 & i=7,8.
+ \end{cases}
+$$
+
+### How do the two nonzero polar turns disappear?
+
+Pages $2,8$ contact the negative pole and pages $4,7$ the positive pole. Write $a=\pm x$ for the common axis of the contact pair. At $W=\exp(vt)$ with $|t|=1$, the smaller squared norm of the two moved pair means on a contact page is
+
+$$
+ \mathcal D(v,t)=\frac{1+k\cos v-\sin e\,\sin v
+             \left(D_s\,a\cdot t+E_s|b_s\cdot t|\right)}{2},
+ \qquad
+ \begin{aligned}
+ b_s&=\cos\sigma_i\,b_i+\sin\sigma_i\, I_i b_i,\\
+ D_s&=(y_m\cos\sigma_i-z_m\sin\sigma_i)/\sin e,\\
+ E_s&=\sqrt{1-D_s^2}.
+ \end{aligned}
+$$
+
+The imaginary parts of $QP^{-1}$ and $TS^{-1}$ are $\sin e\,(D_s a\mp E_s b_s)$, respectively. A page reaching height $u$ requires $\mathcal D(v,t)\ge u^2$. At $t=a$, left multiplication by $W^{-1/2}$ puts the squared norm in the form
+
+$$
+ \mathcal D(v,a)=
+ \left[m\cos\frac{v-\sigma_i}{2}-b_mD\sin\frac{v-\sigma_i}{2}\right]^2
+   +K^2\sin^2\frac{v-\sigma_i}{2}.
+$$
+
+The second term uses $b_m E=K$. At $\sigma_i=0$ and $v=r(e)$ the expression is $u^2+B_e^2$. At criticality the quantity in square brackets vanishes. The radial derivative of the second term there is $K_b^2j_bh_b=u_bK_bh_b$. Thus $\partial_v\mathcal D=\Lambda$ and $\partial_{\sigma_i}\mathcal D=-\Lambda$ there, and for $|\sigma_i|=O(\delta^2)$,
+
+$$
+ \mathcal D(r(e),a)-u^2=b_0^2\delta^2-\Lambda\sigma_i+O(\delta^3).
+$$
+
+The shared edge requires $v\le r(e)$. In a fixed small neighborhood of the pole write $t=a\sqrt{1-|z|^2}+z$, with $z\perp a$. The positive radial derivative on the axis and the positive lower bound on $\sin e\,\sin v\,E_s/2$ give constants $c,C>0$, uniform in $e$, such that each contact satisfies
+
+$$
+ \mathcal D(v,t)\le
+ \mathcal D(r(e),a)-c\bigl(r(e)-v\bigr)-c|b_s\cdot z|+C|z|^2 .
+$$
+
+The two rolls are independent at criticality, so the sum of their absolute projections bounds $|z|$ from below by a fixed positive multiple. If both pages reach $u$, add their inequalities, absorb the $O(|z|^2)$ term, and use the two $O(\delta^2)$ axial surpluses. This gives $r(e)-v+|z|=O(\delta^2)$ and allows any fixed signed cubic shift on the other contact. On page $2$ or $4$ the axial surplus is $-\Lambda\delta^{5/2}+O(\delta^3)$, while the angular quadratic term can recover at most $O(\delta^4)$. Thus neither polar neighborhood contains an endpoint reaching $u$. The critical book has only the three maximizers proved above. By compactness and continuity, all other endpoints reaching $u$ lie in any prescribed neighborhood of $1$ once $e$ is sufficiently close to $e_b$.
+
+For the same axes and contact pairs, suppose the marked page at one pole has $\sigma_i/\delta^2\to A<A_0$ and its mate has shift $O(\delta^3)$. At $t=a$ and $v=r(e)-\varepsilon\delta^2$, for sufficiently small fixed $\varepsilon>0$, both contact pages have strictly positive quadratic surplus in the smaller squared mean norm. Their normalized means supply the four private center cosines, and the mutual cosine tends to $1$. Each of the other six pages has private margin greater than $0.0200789$ at the critical pole, so those pages still fit strictly at the trial endpoint. The shared cosine gains at quadratic order as well. Thus $G\ge c_0\delta^2$ for some $c_0>0$. This gives the leading threshold $A_0$ for this polar shift pattern. The positive $\eta^{5/2}$ correction ensures exclusion at that leading amplitude.
+
+### Which small turns can reach $u$?
+
+Write $W=\exp X$, let $L_i(X)=a_i\cdot X$, and use the weak quadratic form $Q_i(X)$ from above. The reference page sees $X_i'=\log(\exp X\,R_i)=X-\sigma_i a_i+O(|\sigma_i||X|)$. Its actual private optimum is the larger of two smooth branches. The face equation gives $m=K-H_bh_b\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$. Differentiating $u_m=1-2(u_m/m)^2$ with respect to $m$ gives the critical derivative $4j_b^2/(K_b+4j_b)$. Thus at $X_i'=0$ the reference height is $u-\lambda\sigma_i/2+O(\delta|\sigma_i|+\sigma_i^2)$. The strong slope along $a_i$ is $-\lambda+O(\delta+|\sigma_i|)$, and $2B_e/(4+K/j)$ gives the leading weak slope $\mu_\delta\delta$. Substitution of $X_i'$ gives
+
+$$
+\begin{aligned}
+ F_{i,-}-u
+   &=\lambda\sigma_i/2-(\lambda+O(\delta+|\sigma_i|))L_i(X)
+        +O(\delta|\sigma_i|+\sigma_i^2+|X|^2),\\
+ F_{i,+}-u
+   &=-\lambda\sigma_i/2+\mu_\delta\delta L_i(X)+\beta Q_i(X)\\
+   &\quad+O\bigl(\delta|\sigma_i|+\sigma_i^2+
+            (\delta^2+|\sigma_i|)|X|+\delta |X|^2+|X|^3\bigr).
+\end{aligned}
+$$
+
+The errors are uniform for the eight fixed frames and their specified small shifts. The weak branch comes from the $+N_i$ private pair at the reference pin and the strong branch from the $-N_i$ pair. The shift changes their intercepts with opposite signs. [Signed branches, quadratic form and local optimality](appendix-e-s08-s01-s18-s01-four-terminal.md#four-terminal-cubic-coefficient)
+
+First let $v=|X|\ge70\delta$, with $X$ in a sufficiently small fixed neighborhood of the pin. Apply the $w=0$ directional certificate to select a page with $L_i(X/v)>0$ and $Q_i(X/v)<-L_i(X/v)/32$. The strict bounds on the closed boxes give the selected projection a uniform positive lower bound. The strong branch loses a positive multiple of $v$. The weak branch has a nonpositive shift intercept, and its leading angular terms are bounded above by $vL_i(X/v)(\mu_\delta\delta-\beta v/32)$. Since $\beta>0.16$, $\mu_\delta<0.34$, and $0.16(70)/32>0.34$, this is a uniform strict quadratic loss. All other errors are $o(v^2)$ apart from $O(v^3)$, which is absorbed by shrinking the fixed neighborhood. Thus these endpoints fall below $u$. A negative cubic shift gives only an $O(\delta^3)$ intercept, also absorbed by this loss.
+
+Now let $v\le70\delta$. Orthonormality and $0<\kappa<1$ give $|Q_i(X)|\le v^2$. On each of the four nonpolar pages the weak surplus divided by $\delta^2$ is at most
+
+$$
+ -\lambda\,5200/2+70\mu_\delta+70^2\beta+o(1)
+ < -858+856.8+o(1),
+$$
+
+using $\lambda>0.33$ and $\beta<0.17$. A nonnegative surplus therefore requires $L_i(X)\le C_1\delta^2$ on the strong branch of each of those pages. Their axes span three-space and sum to zero, so their maximum projection is bounded below by a fixed positive multiple of $|X|$. Hence $|X|=O(\delta^2)$ uniformly at every endpoint reaching $u$. At this scale the weak branches of pages $2,4$ have strict quadratic losses. Their opposite strong projection constraints give
+
+$$
+ q=|x\cdot X|\le (A_0/2+o(1))\delta^2 .
+$$
+
+### How do the pin and the displaced endpoint determine the coefficient?
+
+At $X=0$, each of pages $7,8$ has strong surplus $\xi\delta^3+O(\delta^4)$, and the other six pages have strictly positive quadratic slack. The two terminal pages fit at $u$ exactly at the pin when $\xi=0$. Thus $G\ge0$ for small $\delta$. On any maximizing endpoint select the page from $7,8$ with $L_i(X)=q$. Its strong surplus is at most $\xi\delta^3-(\lambda+O(\delta))q+O(\delta^4)$, and its weak surplus is $-\xi\delta^3+\mu_\delta\delta q+O(\delta^4)$. With $g=\mu_\delta A_0/2$, this gives $G/\delta^3\le\max(\xi,g-\xi)+o(1)$, including endpoints with $q$ of cubic or smaller order.
+
+For each fixed $0<\varepsilon<1$, try $X=\pm(1-\varepsilon)(A_0/2)\delta^2 x$. Both marked polar pages have strictly positive quadratic strong surplus. So do the four nonpolar pages, since $A_0<6<5200$. The strong surplus of the terminal page with negative projection is $\lambda(1-\varepsilon)(A_0/2)\delta^2+O(\delta^3)$. The terminal page with positive projection gains $[(1-\varepsilon)g-\xi]\delta^3+O(\delta^4)$ on the weak branch. The shared cosine tends to $1$ at all of these trial endpoints. Letting $\delta\downarrow0$ and then $\varepsilon\downarrow0$ gives
+
+$$
+ \frac{G}{\delta^3}\longrightarrow\max(\xi,g-\xi).
+$$
+
+Choose $\xi=g/2$. Since $G=\cos R(e)-u$ and the derivative of $\arccos$ at $u_b$ is $-1/\sqrt{1-u_b^2}$, this gives $C_{\mathrm{bal}}=g/(2\sqrt{1-u_b^2})$, half the coefficient with $\xi=0$. Keep the other six shifts fixed and allow independent finite signed coefficients on pages $7,8$, so $\tan(\sigma_i/2)=(\xi_i/\lambda)\eta^3+o(\eta^3)$. At $X=\delta^3(\xi_7-\xi_8)x/(2\lambda)$ both terminal strong branches have cubic coefficient $(\xi_7+\xi_8)/2$. The two contracted quadratic trials give separate lower bounds $g-\xi_7$ and $g-\xi_8$. Therefore
+
+$$
+ \liminf_{\delta\downarrow0}\frac{G}{\delta^3}\ge
+ \max\left(\frac{\xi_7+\xi_8}{2},\,g-\min(\xi_7,\xi_8)\right)
+ \ge \frac g2 .
+$$
+
+Equality requires $\xi_7=\xi_8=g/2$, and the symmetric shifts above attain it. This optimality is within the two signed cubic coefficients specified here. Since $M_8(e)\ge R(e)$, the construction gives the one-sided global bound at the start of the section. The unrestricted optimal coefficient and the existence of a supercubic exact-defect family remain open.
+
+Run the following command from the repository root to reproduce the critical angular certificate, the strict private margins at the poles, and the outward-rounded enclosure of $C_{\mathrm{bal}}$. [Integer interval certificate](../replay/two-page-quaternion-check.py)
 
     python3 books/quantum-geometry/replay/two-page-quaternion-check.py --double-triangle
