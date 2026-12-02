@@ -98,7 +98,7 @@ The oriented triangles $ABC,ACD$ have spin slopes $xy$ and $\cos\alpha\sin\beta\
 
 $$
 (1+M)(1-r)^2-(1+K)(1+r)^2
-=\frac{16xz[1-y(x+z)](1+r^2)}{(1+x^2)(1+y^2)(1+z^2)}
+=\frac{16xz\bigl(1-y(x+z)\bigr)(1+r^2)}{(1+x^2)(1+y^2)(1+z^2)}
 $$
 
 gives $k>r>0$. The right side is positive because $1-y(x+z)>xz$ follows from $L<\pi$. The left side also equals $4(1+K)(k-r)(1-kr)/(1-k)^2$, with $r,k<1$. Hence the relative signed spin tangents of the three-leg path compared to the positive and negative two-leg mountings are $(r-k)/(1+rk)$ and $(r+k)/(1-rk)$. The spinor chord for any two phases $\phi,\psi$ is $2|\sin((\phi-\psi)/2)|$.
@@ -107,7 +107,7 @@ At $z=0$ one has $k=r=xy$. In the real matching branch there, the positive-side 
 
 The full fixed-start clock history gives a different partition of the same five paths. At angular arclength $s$, the two-leg overlap with $A$ changes from $\cos s$ to $\cos p\cos(s-p)$ at its single join. Its first derivative changes from $-\sin p$ to zero there. The three-leg history has both joins, with derivative changes from $-\sin\alpha$ to zero and from $-\cos\alpha\sin\beta$ to $\sin\alpha$. All overlaps are positive along the paths, so the fixed-start logarithmic clock preserves these kink locations. The full history identifies turn count and leg order, with the two reflected joints equal at each order. The signed transport identifies the reflection sign and groups the two leg orders at fixed sign. Together their reports distinguish all five paths. Any prime or zero filter that receives only the common terminal clock still receives the same input for every path in the fibre. [Prime-clock readouts](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
 
-#### The earliest fixed fraction for one clock sample
+### The earliest fixed fraction for one clock sample
 
 Write $S=\alpha+\beta$ and $\tau_*=\alpha/S$. The fixed sampling fractions that recover the partition of the full history are exactly $\tau\in[\tau_*,1)$, at angular arclength $s=\tau L$. On the small branch $z<1/1000$, as the quadratic above is already negative at $1/1000$. Then $\gamma<\alpha-\beta$ because $\tan((\alpha-\beta)/2)=3/379>z$. Also $M>\cos(\alpha-\beta)$ by $M-u=2z(v-uz)/(1+z^2)>0$, so $\min(p,q)>\beta$. To bound the larger leg, $\alpha>L/2$ and $\cos\alpha\cos(L-\alpha)<H$ by the positive outer-sign overlap formula. The function $\cos t\cos(L-t)$ decreases strictly for $L/2<t<L$, so $\max(p,q)<\alpha$. The sample has $s>\alpha$. If $s\le S$, the three overlaps have the form $\cos d\cos(s-d)$ for the distinct first leg lengths $d=p,q,\alpha$. Their pairwise differences are $-\sin(d+d'-s)\sin(d-d')$ and the sums $p+q=L$ and $\alpha+\min(p,q)>S$ exceed $s$.
 
