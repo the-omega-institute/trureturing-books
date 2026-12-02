@@ -1,4 +1,4 @@
-# A wall-site source on the nineteen-site Gaussian shell
+# A.13 A Wall-Site Source on the Nineteen-Site Gaussian Shell
 
 The calculation uses the [energy-level cycle criterion for transfer spectra](appendix-a-transfer-spectrum.md#sec-ou-appa-transfer-spectrum).
 

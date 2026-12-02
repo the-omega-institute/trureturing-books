@@ -22,6 +22,7 @@
  "scenes": [
   {
    "id": "ground",
+   "chapter": {"zh": "临界线与单位圆", "en": "The critical line and the unit circle"},
    "name": "THE GROUND",
    "lead": 1.5,
    "tail": 0.5,
@@ -108,6 +109,7 @@
   },
   {
    "id": "phases",
+   "chapter": {"zh": "相位抵消与碰撞", "en": "Phase cancellation and collisions"},
    "name": "PHASES FALL SHORT",
    "lead": 0.5,
    "tail": 0.5,
@@ -170,8 +172,8 @@
      "接上顶边就得到包络；这一步只是论证，未作引用。"
     ],
     [
-     "Stitch the windows, and Lean checks that the scaled near-collision count tends to one over root pi.",
-     "把各时间窗拼起来，Lean 检验：近碰撞的归一化计数趋于 1/√π。"
+     "At the required scales, Lean checks that the scaled near-collision total tends to one over root pi.",
+     "在满足尺度条件时，Lean 检验归一化的加权近碰撞和趋于 1/√π。"
     ]
    ],
    "cues": [
@@ -184,6 +186,7 @@
   },
   {
    "id": "window",
+   "chapter": {"zh": "候选零点窗", "en": "Candidate zero windows"},
    "name": "ZERO 11431",
    "lead": 0.5,
    "tail": 0.5,
