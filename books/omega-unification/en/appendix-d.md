@@ -1,6 +1,6 @@
 # Appendix D Support Differences and Rank Bounds for Fourier Bases
 
-[Chapter 8 §8.1](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction) uses cyclic differences in the support of the first readout to bound the minimum rank of a shared state. It also characterizes when a second readout can force that rank to equal the support size. Difference sets can attain the resulting dimension threshold. A subset with repeated differences can yield a tighter upper bound.
+[Chapter 8 §8.1](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-cyclic-obstruction) uses cyclic differences in the support of the first readout to bound the minimum rank of a shared state and characterizes when a second readout forces that rank to equal the support size. Sections D.1–D.4 establish modular Golomb-ruler and Fourier dual-basis rank bounds, while child sections [D.5](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)–[D.10](appendix-a-cayley-label-information.md) gather ray-catalogue mirror contrast, integer-square spinor tomography, individual 64-gate frequencies, three-time path memory under spectral cutoffs, and minimum mutual information for finite Cayley labels—anchoring the quantum measurement, state tomography, and quantum-information track (see [Appendix B.5](appendix-b-known-physics-atlas.md)). [The Chapter 8 experiment and film](ch08-flavor-hierarchy-and-ckm.md) illustrate the rational rotation used in mixing reconstruction.
 
 ## D.1 Distinct Differences and Modular Golomb Rulers {#sec-ou-appd-golomb}
 
@@ -297,6 +297,39 @@ If $T$ is nonorthogonal, the unit vectors satisfying $\|Tz\|=1$ comprise at most
 
 If $m=0$, then $E$ is spanned by the columns of $G=B^{-1}$ on $A$, so $t=7$ is necessary. Its principal block is $G_{A,A}=-V_A^{-1}$, hence $G$ vanishes on all nonzero differences of $A$. For each missing unoriented lag $h$, let $L_h$ be the corresponding real symmetric circulant lag matrix. The matrix $B L_h B$ has zero compression on $E$ because $L_h$ vanishes on $A\times A$. These matrices are independent because $B$ is invertible. The two-dimensional compression kernel already contains the noncirculant matrix $S$, so at most one unoriented lag is missing. Each column of $G$ on $A$ therefore has at most three nonzero sites. Full coordinate support requires these seven columns to cover all twenty sites. There are at most twenty-one column-site incidences, so at most one site is covered by two columns. In this basis all other coordinate projections are diagonal. The coordinate measurements span at most eight dimensions. With the eleven real Fourier measurements, the total is at most nineteen, contradicting the required twenty-eight.
 
+### D.2.3 Gram interval and orientation for a two-port response with three poles {#sec-ou-appd-three-pole-gram-trace}
+
+**Hand derivation.** Fourier readings add matrix entries with the same index difference. The unordered spectrum of a three-pole response has a related collision, this time between Gram entries with the same index sum. Use the two complex ports and zero visible block $A=0$ of Chapter 14, and fix three distinct active poles $t_j\in(-1,1)$. Put $D(w)=\prod_j(w-t_j)$ and write $M(w)=D(w)S(w)$ as $a(w)I+(Ve(w))\cdot\sigma$, with $\sigma=(\sigma_x,\sigma_y,\sigma_z)$, $e(w)=(1,w,w^2)^{\mathsf T}$, and a real three-by-three matrix $V$. Five distinct real clocks away from the poles determine the half-trace polynomial $a$ of degree at most two and the squared half-gap polynomial of degree at most four $Q(w)=\|Ve(w)\|^2$. Write $Q(w)=\sum_{j=0}^4 q_jw^j$. Comparing coefficients gives
+$$
+G=V^{\mathsf T}V=
+G_0+hN=
+\begin{pmatrix}q_0&q_1/2&h\\q_1/2&q_2-2h&q_3/2\\h&q_3/2&q_4\end{pmatrix},
+\qquad
+N=\begin{pmatrix}0&0&1\\0&-2&0\\1&0&0\end{pmatrix}.
+$$
+Here $G_0$ is obtained at $h=0$. With indices starting at zero, the only merged coefficient is $q_2=G_{11}+2G_{02}$.
+
+Suppose the five-clock data come from a strictly contractive self-adjoint realization. Whenever $G_0+hN\succeq0$, the corresponding $h$ yields a response by taking a Gram factor $V$. The spectrum of each residue $R_j=M(t_j)/D'(t_j)$, as well as the spectra of $I-S(1)$ and $I+S(-1)$, depend only on $a,Q$. They therefore retain the nonzero positive semidefinite residues and positive definite endpoints of the original realization. Factor each residue as $R_j=B_j^*B_j$, take the hidden block $H=\bigoplus_j t_j I_{\operatorname{rank}R_j}$, and stack the blocks $B_j$ to form $B$. Schur complementation over $I\mp H$ makes positivity at the two endpoints equivalent to strict contraction of the propagation block. The hidden eigenspaces for distinct poles are orthogonal, so this realization has minimum memory dimension $\sum_j\operatorname{rank}R_j$, constant across the entire isospectral family. [Response model in Chapter 14](ch14-624-channels-and-memory-rank.md#sec-ch14)
+
+The feasible values of $h$ form a closed interval, possibly a singleton. Positive semidefiniteness is a convex constraint, and $|h|\le\sqrt{q_0q_4}$. If a strict convex combination of two feasible matrices has a kernel vector, both matrices annihilate that vector. Their difference is a nonzero multiple of the invertible matrix $N$, so every interior point of a nondegenerate interval is positive definite. Both endpoints must be singular, since positive definiteness would extend the interval. Two factors with the same $G$ are related by an isometry of their images. At full rank the sign of $\det V$ determines whether the isometry preserves orientation. At lower rank it can be extended using the orthogonal complement to preserve orientation. The action of $SO(3)$ on Pauli vectors is the conjugation action of a single $SU(2)$ matrix on the ports. Thus there are two orbits of opposite orientation at every interior point and one orbit at each singular point.
+
+Take $1\le x<y<z$ and read $T=\operatorname{tr}(S(x)S(y)S(z))$ in a shared port frame. Write $P=D(x)D(y)D(z)$ and $W=(y-x)(z-x)(z-y)$, with the cyclic sum over $(x,y,z),(y,z,x),(z,x,y)$. Pauli multiplication and $e(u)^{\mathsf T}Ne(w)=(u-w)^2$ give
+$$
+\begin{aligned}
+(P/2)\operatorname{Re}T&=a(x)a(y)a(z)+
+ \sum_{\rm cyc}a(x)e(y)^{\mathsf T}G_0e(z)+Ch,\\
+C&=\sum_{\rm cyc}a(x)(y-z)^2>0,\\
+(P/2)\operatorname{Im}T&=W\det V.
+\end{aligned}
+$$
+At each clock to the right of the spectrum, $S$ is nonzero and positive semidefinite, and $D>0$, so $a>0$. The last line expands the oriented volume of the three vectors $Ve(w)$ using the Vandermonde determinant. The two components recover $h$ and $\det V$, respectively. With the exact unordered spectra and poles held fixed, absolute errors bounded by $\eta_{\rm re},\eta_{\rm im}$ in the two components give errors at most $P\eta_{\rm re}/(2C)$ in $h$ and $P\eta_{\rm im}/(2W)$ in $\det V$. The operator-norm error of the Gram matrix is $2|\delta h|$.
+
+For the worked example take $t_j=-1/2,0,1/2$, $a(w)=(3w^2-1/4)/32$, and $Q(w)=(w^2+1/4)^2/32^2$. Put $s=16384h$. The diagonal of $16384G$ is $(1,8-2s,16)$, and its only possibly nonzero off-diagonal entries are the two symmetric entries $s$. Positive semidefiniteness gives exactly $-4\le s\le4$. The jointly diagonal and non-jointly diagonal examples from Chapter 14 have $s=4,-4$, respectively. Their raw complex traces at $1,2,3$ are $741/1433600$ and $431/860160$. At the interior point $s=28/25$, take the two Gram factors
+$$
+Ve(w)=\frac1{128}\bigl(1+(28/25)w^2,\ \pm(12/5)w,\ (96/25)w^2\bigr)^{\mathsf T}.
+$$
+Every residue has spectrum $(0,1/16)$. Substituting $w=1,2,3$ in the triple-product formula gives $T=18321/35840000\pm i/8400000$. Recording just the real part or just the modulus therefore merges these two mirror responses. With residue $I/32$ at each pole instead, $Q=0$ and positivity forces $G=0$. Both endpoint Schur complements are $85I/96$. This strict contraction has a singleton set of feasible Gram matrices.
+
 ## D.3 Pure-State Radius on Three Sites and Minimum Rank on Four Consecutive Sites {#sec-ou-appd-three-site-radius}
 
 Fix positive coordinate probabilities $p_1,p_2,p_3$ on three sites of $\mathbb Z_d$, with zero probability elsewhere. Let $R$ be the smallest Euclidean distance from the uniform Fourier probability vector $u$ to a pure state's Fourier readout $q$ at these fixed probabilities. Label the edges around the triangle and set $A=\sqrt{p_1p_2}$, $B=\sqrt{p_2p_3}$, $C=\sqrt{p_3p_1}$. In a progression, site 2 is the midpoint. Write $T=\max(0,2\max(A,B,C)-A-B-C)$.
@@ -570,7 +603,95 @@ The four populations and three real Fourier constraints give a realization of ra
 
 For strictly positive populations and a uniform Fourier readout, a pure state exists exactly when $|(a-c)(b-d_0)|\le4\sqrt{abcd_0}$. Here $x=y=\beta=0$. When both blocks have rank one, the real-linear map from $z$ to $(\operatorname{Re}X_{11},\operatorname{Im}X_{22})$ has a unit vector in its kernel exactly when $\operatorname{Re}(P_{12}\bar Q_{12})=0$. This real part is $(a-c)(b-d_0)/4+\operatorname{Im}u\,\operatorname{Im}v$. Let $r=\operatorname{Re}u=-\operatorname{Re}v$. As $r$ increases from $0$ to $\min(\sqrt{ac},\sqrt{bd_0})$, the absolute product of the imaginary parts decreases continuously from $\sqrt{abcd_0}$ to zero, with either sign available. For example, $(9,9,1,1)$ exceeds the pure-state bound. Taking $u=v=3i$ and a zero even-to-odd block gives a rank-two witness with uniform readout. These are hand derivations for the finite model.
 
+### D.3.6 Unknown independent factors of the complete Cayley law {#ou-cayley-finite-unknown-factors}
+
+`ARGUED` The [complete Cayley law](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-cayley-independent-factor-obstruction) cannot be a sum of two independent fluctuating phases. Nevertheless, every finite harmonic prefix has such a realization, even with symmetric factors. A quantitative lower bound on the spread of both factors changes this conclusion: some finite prefix then separates every allowed independent model. These statements concern scalar addition modulo $2\pi$.
+
+Write $\widehat\sigma(n)=\int e^{in\phi}\,d\sigma(\phi)$ for a probability measure on the circle. The target is the symmetric Li-weighted law $\mu$ with moments $t_n=\widehat\mu(n)$, $t_0=1$, defined in the linked passage. The frozen declaration [D5/S3/Zeros/GRH.riemannHypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis) puts the zeros on the critical line and hence their Cayley phases on this circle. Its support is infinite with unique accumulation point $0$. All deductions here are written arguments.
+
+**Exact finite feasibility.** For $H\ge1$, put $a_0=b_0=1$, $a_{-n}=\bar a_n$, $b_{-n}=\bar b_n$, and $T_H(a)=(a_{k-j})_{j,k=0}^H$. A complex prefix $c_1,\ldots,c_H$ is the sum-law prefix of two independent circle phases exactly when there exist $a,b$ such that
+
+$$
+T_H(a)\succeq0,\qquad T_H(b)\succeq0,\qquad
+ a_nb_n=c_n\quad(1\le n\le H).
+$$
+
+Necessity follows by integrating polynomial squares and multiplying the two characteristic functions. Conversely, the [finite Toeplitz realization](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-finite-clock-resolution) produces a probability measure for each positive semidefinite matrix with zeroth moment one; take the product of those measures to impose independence. Equivalently use the classical full-circle Vandermonde decomposition in [Yang and Xie, arXiv:1605.02431v3, Theorem 1](https://arxiv.org/pdf/1605.02431v3): a positive semidefinite Toeplitz matrix has an atomic representing measure, unique when the matrix is rank deficient. Their $a(f)a(f)^*$ convention corresponds to our angle $-2\pi f$; diagonal entry one normalizes the masses. No interval-support constraint or full-rank uniqueness is used. If symmetric factors are required, impose real $a_n,b_n$; symmetrizing their representing measures preserves these moments. This criterion includes all consequences of the retained moments, including the existing Fejér-window readings, without imposing any unobserved higher moments. For cosine-only observations impose $\Re(a_nb_n)=c_n$ instead. Arbitrary asymmetric factors can have complex moments even when every reported $c_n$ is real.
+
+A factor is non-Dirac exactly when $|a_1|<1$: equality in $|\int e^{i\phi}d\sigma|\le1$ forces $e^{i\phi}$ to be constant almost surely. Thus both strict inequalities $|a_1|,|b_1|<1$ make the finite feasibility criterion exact for two fluctuating factors too. Positive semidefiniteness alone also allows deterministic factors.
+
+**Why every finite target prefix is ambiguous.** The matrix $T_H(t)$ is positive definite. Its quadratic form is $\int|\sum_{j=0}^H v_j e^{ij\phi}|^2d\mu$; a nonzero polynomial has finitely many roots and cannot vanish on the infinite support of $\mu$. Choose a sufficiently small $0<\varepsilon<\pi/(2H)$ and set
+
+$$
+\nu_\varepsilon=\tfrac12(\delta_\varepsilon+\delta_{-\varepsilon}),
+\qquad a_n=\cos(n\varepsilon),\qquad
+b_n=\frac{t_n}{\cos(n\varepsilon)}\quad(0\le n\le H).
+$$
+
+As $\varepsilon\downarrow0$, $T_H(b)\to T_H(t)$, so $T_H(b)$ remains positive definite. Its real moments have a symmetric representing law $\eta_\varepsilon$. Both factors are non-Dirac: $\nu_\varepsilon$ has two distinct atoms, and positive definiteness of the principal two-by-two block gives $|b_1|<1$. Their convolution matches all the retained complex moments exactly. The factors depend on $H$; there is no fixed pair of non-Dirac factors matching every order. In this construction the first factor's spread tends to zero, which is the boundary excluded next.
+
+**A rotation-invariant calibration.** Define $s(\sigma)=1-|\widehat\sigma(1)|\in[0,1]$. Rotation changes the phase of the moment but leaves $s$ unchanged, and $s=0$ exactly for a deterministic phase. Suppose an independent calibration guarantees $s(\nu),s(\eta)\ge\kappa$ for a specified $0<\kappa\le1$. Let
+
+$$
+ d_H(\kappa)=\min_{\substack{\nu,\eta\text{ probability measures}\\
+ s(\nu),s(\eta)\ge\kappa}}
+ \max_{1\le n\le H}|\widehat\nu(n)\widehat\eta(n)-t_n|.
+$$
+
+The same minimum is obtained by minimizing $\max_{1\le n\le H}|a_nb_n-t_n|$ over $T_H(a),T_H(b)\succeq0$, $a_0=b_0=1$, and $|a_1|,|b_1|\le1-\kappa$. The feasible set is compact: its coordinates have modulus at most one, its inequalities are closed, and the Toeplitz realization supplies actual factors. The minimum is attained and $d_H$ is nondecreasing in $H$.
+
+Some finite $H$ has $d_H(\kappa)>0$. Otherwise select exact-prefix factors for $H\to\infty$. Weak compactness of probability measures on the compact circle gives a subsequence of both factors converging to $\nu,\eta$. Fourier moments and the spread floor pass to the limit. Every moment of $\nu*\eta$ equals that of $\mu$; uniqueness of circle Fourier coefficients gives $\nu*\eta=\mu$. The support argument in the linked passage then forces one factor to be deterministic, contradicting its positive spread floor. If each hypothesis permits complex moment error at most $e$, their report sets are disjoint whenever $2e<d_H(\kappa)$. At equality the closed error balls can meet at the midpoint of a minimizing pair of moment vectors.
+
+For cosine-only data define $d_H^{\rm cos}$ by replacing the absolute difference with $|\Re(\widehat\nu(n)\widehat\eta(n))-t_n|$. It satisfies $d_H^{\rm cos}\le d_H$, and it too is positive for some finite horizon. To see this, a putative limiting convolution $\rho=\nu*\eta$ would satisfy $(\rho+\rho^-)/2=\mu$, where $\rho^-$ is reflection through zero. Positivity forces $\operatorname{supp}\rho\subseteq\operatorname{supp}\mu$. Its support is infinite, since its symmetrization has infinite support, and it has unique accumulation point $0$. The same support-sum proof forces a deterministic factor. This does not equate the two finite horizons or determine the missing sine moments. With symmetric factors the two criteria coincide. The [two-reference readout](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-finite-heading-law-confidence) supplies complex harmonic intervals with its stated calibration and small-denominator costs.
+
+At $\kappa=0$, $(\delta_0,\mu)$ fits every order, so every $d_H(0)=0$. Requiring non-Dirac factors without a fixed positive floor still leaves $d_H$ with infimum zero, by the explicit finite-prefix construction. Floors greater than one are impossible. For each fixed $H$, the constructed factors have two positive spreads, so $d_H(\kappa)=0$ for every $\kappa$ up to their smaller spread. No fixed horizon separates all positive floors.
+
+**The exact one-harmonic boundary.** Put $r=1-\kappa$. The attainable products $a_1b_1$ fill the disk $|z|\le r^2$; each factor first moment fills $|z|\le r$. Since $0<t_1<1$,
+
+$$
+ d_1(\kappa)=d_1^{\rm cos}(\kappa)
+ =\max\{0,t_1-r^2\},\qquad
+ \kappa_*=1-\sqrt{t_1}.
+$$
+
+For $t_1\le r^2$, take both first moments equal to $\sqrt{t_1}$, realized by equal masses at $\pm\arccos\sqrt{t_1}$. For $t_1>r^2$, first moments $r,r$ attain the nearest point $r^2$. These examples are symmetric. Thus the first harmonic separates exactly when $\kappa>\kappa_*$; equality is feasible. At $\kappa=1$ both first moments vanish and the distance is $t_1$.
+
+For a rational illustration use the already cited $\gamma_1>14$. Every target angle obeys
+
+$$
+\cos\theta_\gamma=1-\frac{2}{1+4\gamma^2}>\frac{783}{785},
+\qquad
+ d_1(1/500)>\frac{783}{785}-\left(\frac{499}{500}\right)^2
+ =\frac{56843}{39250000}>\frac{14}{10000}.
+$$
+
+Thus error at most $7/10000$ in each hypothesis's first complex moment, or its cosine alone, leaves disjoint reports. The rational gap is approximately $0.00144823$. The calibration must guarantee the spread floors for both actual marginals after its own uncertainty is included. This is an arithmetic noise illustration, not a measured apparatus calibration.
+
+**What makes a finite noise certificate effective?** Compactness does not give a numerical $H$ or noise radius. For any specified rational $\kappa>0$, arbitrarily accurate certified moment enclosures do give a terminating finite search. At precision $\delta=2^{-j}$ let rational $q_n$ satisfy $|q_n-t_n|\le\delta$ for $n\le H$. Test whether the finite Toeplitz and spread constraints admit
+
+$$
+ |a_nb_n-q_n|\le3\delta\quad(1\le n\le H).
+$$
+
+Infeasibility certifies distance greater than $2\delta$ from the true target prefix, hence disjoint report sets for per-hypothesis error at most $\delta$. This is finite real polynomial feasibility: express complex coordinates in real and imaginary parts, square moduli, and use all principal minors for positive semidefiniteness. It needs no new moment relaxation. An elementary certificate search can cover the bounded coordinate cube by rational boxes. Discard a box only when interval bounds violate a product constraint, a spread cap, or a Toeplitz quadratic form at a vector with rational real and imaginary parts. When the closed feasible set is empty every point has a strict violation of one such condition, so compactness supplies a finite covering by discardable boxes. Enumerating boxes and vectors eventually finds it. Dovetail the searches over $(H,j)$; at a horizon with $d_H>0$, choosing $\delta<d_H/4$ guarantees infeasibility. For a computable positive nonrational floor, any certified smaller positive rational floor suffices. The cosine version uses real products in the same argument.
+
+The arithmetic inputs can be bounded explicitly. Write $N(U)$ for the positive-zero count with analytic multiplicity and $\lambda_->0$ for a certified lower bound on $\lambda_1$. Given explicit $C,T_0$ with $N(U)\le CU\log(eU)$ for $U\ge T_0$, a complete finite zero enclosure through $T\ge T_0$ gives the uniform moment-tail bound
+
+$$
+\left|t_n-\frac1{\lambda_1}\sum_{0<\gamma\le T}
+ \frac{m_\gamma\cos(n\theta_\gamma)}{\gamma^2+1/4}\right|
+ \le\frac{2C}{\lambda_-}\frac{\log(eT)+1}{T}.
+$$
+
+Indeed, partial summation bounds $\sum_{\gamma>T}m_\gamma/\gamma^2$ by $2\int_T^\infty N(U)U^{-3}dU$ after dropping its nonpositive endpoint term; the count bound gives $N(U)/U^2\to0$ at infinity. Integrating $\log(eU)/U^2$ gives $(\log(eT)+1)/T$. Enclose the finite terms, multiplicities and normalization as well; use $z_\gamma=(\rho-1)/\rho$ and $\cos(n\theta_\gamma)=\Re z_\gamma^n$ to avoid any angle-branch ambiguity. The identity $\lambda_1=1+\gamma_{\rm E}/2-\log(4\pi)/2$ supplies a computable normalization: differentiate $\log\xi(s)$ at $s=1$, using $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$, $\zeta(s)=(s-1)^{-1}+\gamma_{\rm E}+O(s-1)$ and $\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\rm E}-2\log2$. For explicit count constants one may use [Trudgian, arXiv:1208.5846v2, Corollary 1](https://arxiv.org/pdf/1208.5846v2), which bounds the difference from $U\log(U/(2\pi e))/(2\pi)+7/8$ by $0.111\log U+0.275\log\log U+2.450+0.2/T_0$ for $U\ge T_0\ge e$. Taking limits from above covers endpoint zeros with full multiplicity. For example, this implies $N(U)\le U\log(eU)$ for $U\ge10$: use $2\pi>6$, $\log\log U\le\log U$, and $7/8+2.450+0.2/10<4$ to bound the count by $(U/6+0.386)\log U+4$, which is smaller than $U\log(eU)$.
+
+This gives effective finite certification conditional on a quantified calibration, certified complete finite zero enclosures and explicit arithmetic error bounds. The frozen RH statement by itself and an unspecified $O(U\log U)$ constant do not constitute a numerical certificate. Apart from the one-harmonic illustration, no horizon or noise margin for an arbitrary calibration has been computed here. The [specified symmetric Lévy-clock tests](ch03-s04-s11-composable-smoothing-windows.md#ou-window-finite-harmonics) retain their own jump-support hypotheses. Scalar convolution here does not identify native bilateral spinor composition or transfer a calibration to a physical instrument.
+
+For any four-site readout with nonnegative populations and positive trace, the one-empty-parity branch with occupied parity populations $c_1,c_2$ is settled directly by $x=y=0$ and $(\beta/2)^2\le c_1c_2$, while with both parities occupied a monic degree-$16$ polynomial in the real even-pair coherence $r$ (formula and tests in the tracking supplement, §3.1) decides pure-state feasibility. Its real roots are tested with $R^2=ac-r^2\ge0$, $s=\beta/2-r$, $T^2=bd_0-s^2\ge0$, $m,n\ge0$, and the original sign equations for the two imaginary parts. The remaining relative phase solves a real-linear system on the unit circle, yielding all isolated pure states and any phase circles. For uniform readout at populations $(9,9,1,1)/20$, every compatible state has trace-norm distance greater than $21/1000$ from every pure state. [#3814](https://github.com/the-omega-institute/trureturing-books/issues/3814#issuecomment-7338716255)
+
 ## D.4 Fourteen- and Fifteen-Site Supports {#sec-ou-appd-fourteen-fifteen}
+
+For sixteen sites whose directed nonzero differences are all distinct, the minimum cyclic dimension satisfies $245\le v_{16}\le255$. Prime-quotient equations exclude $241,242,244$, and integer occupancy lifting of projections from ambient modulus $243$ through modulus $27$ under the projected ambient missing-pair stabilizer excludes $243$. The support $\{1,3,16,25,41,48,62,90,145,146,157,165,217,223,227,253\}$ in $\mathbb Z_{255}$ has $240$ distinct directed differences. [#3814](https://github.com/the-omega-institute/trureturing-books/issues/3814#issuecomment-7338716255)
 
 The smallest cyclic dimension for fourteen sites is $183$. The support $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ in $\mathbb Z_{183}$ realizes all $14\cdot13$ required differences. For fifteen sites, Gordon's affine backtracking classification gives exactly $\{255\}\cup\{v:v\ge267\}$ as the feasible cyclic dimensions. At the minimum, the support $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$ in $\mathbb Z_{255}$ has $210$ distinct directed differences. The following paragraphs record independent local checks of selected moduli in this range. [Gordon, Section III](https://arxiv.org/abs/2408.16721v3) · [#3611](https://github.com/the-omega-institute/trureturing-books/issues/3611#issuecomment-7255525434)
 

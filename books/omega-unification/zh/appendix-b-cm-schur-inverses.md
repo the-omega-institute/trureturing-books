@@ -1,4 +1,4 @@
-# CM 格 Schur 证书与逆界
+# I.5 CM 格 Schur 证书与逆界
 
 [七波包正交补的障碍](appendix-b-cm-localization.md#sec-ou-appb-cm-complement)要求保留能量与残差耦合的方向关系。本页从同一截断算子 $L=L_{2048}=sI+V-K$ 出发，先用格均值分离无限维余项；固定截断在更长支撑上失效时，再用完整 Gamma 型的显式边界残差建立 Schur 归约。仿射和二阶逆界及 Gram 型则控制长度九的连续投影误差，先认证两个方向，再覆盖整个粗格空间。全部连续论证仍为手工推导（`ARGUED`）。
 

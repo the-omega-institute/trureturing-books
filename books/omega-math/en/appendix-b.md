@@ -30,7 +30,7 @@ The lookup table below maps core concepts and symbols of classical ZFC + real/co
 
 Every claim across the monograph is assigned to one of six explicit epistemic tiers so that zero-axiom kernel proofs, one-way bridges, classical gauges, constructive derivations, computational certificates, conceptual models, and open frontiers remain strictly separated:
 
-Classical RH and GRH for all Dirichlet $L$-functions are cited separately as externally verified formal facts, with the [evidence boundaries in Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-rh-epistemology). They belong neither to Tier 6 open problems nor to Tier 1 zero-axiom results. The Cayley-radius example there is a Tier 4 manual algebraic derivation; it supplies no reverse bridge from rational finite matrices to global zero theory.
+The classical analysis library contains frozen declarations for [classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) and for the [zeros of every Dirichlet $L$-function in the open critical strip](lean:D5/S3/Zeros/GRH.LFunction_eq_zero_re). [Chapter 15](ch15-rational-hecke-ramanujan-spectrum.md#rem-ch15-rh-epistemology) gives their proof sources and axiom audit. The Cayley-radius example there is a Tier 4 manual algebraic derivation; it supplies no reverse bridge from rational finite matrices to global zero theory.
 
 | Evidence Tier and Label | Repository Scope and Check Mechanism | Axiom Closure and Logical Boundary | Representative Coverage and Pointers |
 | :--- | :--- | :--- | :--- |
