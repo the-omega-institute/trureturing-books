@@ -518,6 +518,72 @@ The finite open-chain Jordan–Wigner map in the site occupation basis gives uni
 
 The specified even prefixes start with $A$, leaving the first site unmatched, so $k<N_j/2$. For $N_3=6$, the bond word $ABACA$ gives one occupied mode at strong-$C$ filling and three at half filling. [Hastings, *An area law for one-dimensional quantum systems*](https://doi.org/10.1088/1742-5468/2007/08/P08024)
 
+**Filling all $B,C$ dimers (manual derivation).** On an actual finite open chain, let $k$ be the number of bonds of type $B$ or $C$. They form a matching. For $0<\rho<1/(2\sqrt2)$, the chemical potentials $\mu=\mp\rho/2$ select respectively $k$ and $N-k$ particles on $N$ sites. Both grand-canonical ground states are unique, with a gap at least $\rho/2-\sqrt2\,\rho^2$ uniformly over the chains. For a contiguous site interval $I$, let $S(I)$ be the spatial entropy of the corresponding fixed-particle-number ground state and let $\nu(I)\in\{0,1,2\}$ count matching bonds with exactly one endpoint in $I$. At either filling,
+
+$$
+S(I)=\nu(I)\log 2+O\!\left(\rho^2\log(1/\rho)\right)\qquad(\rho\downarrow0).
+$$
+
+The error is uniform in chain length, starting site, and interval, and its order is sharp. For each fixed $0<\rho<1/(2\sqrt2)$, the interval entropies are bounded uniformly in the same variables. For the bulk gap throughout $0<\rho<1$ and the role of a physical open end, see [Appendix O.2.6.1](ch39-s05-s08-s06-s01-dimer-bulk-bands.md).
+
+Keep just the $B,C$ hoppings in $H_0$. Its nonzero eigenvalues are one pair $\pm\rho$ or $\pm1$ per dimer. The remaining sites are singletons at energy zero. The perturbation $V=H-H_0$ contains only $A$ bonds and obeys $\|V\|\le\sqrt2\,\rho^2$. Indeed a run $AAA$ would require two consecutive one-letter images $\sigma(C)=A$ before the third $A$. The preimage has no $CC$. Thus the nonzero components of $V$ are paths of one or two bonds, of norms $\rho^2$ or $\sqrt2\,\rho^2$. Weyl's bound along $H_0+tV$, $0\le t\le1$, preserves the stated gap about either chemical potential and the number of occupied levels. Occupying all levels below it gives the unique Fock ground state. Along growing actual factors, $k/N\to1-\beta^{-1}$ uniformly in the starting site. The letter frequencies are proportional to $(1,\beta^{-1},\beta^{-2})$ and sum to one after division by $\beta$. To see uniformity, first divide a long factor into complete blocks of a fixed substitution depth and two partial end blocks. Primitivity and the Perron eigenvector give the same limiting frequencies in each of the three long block types. Taking the factor length limit first makes the two end blocks negligible.
+
+For the small-$\rho$ estimate use $\mu=-\rho/2$, $P=\mathbf1_{(-\infty,\mu)}(H)$ and the corresponding $P_0$ for $H_0$. Put $q=2\sqrt2\,\rho<1$. At $z=\mu+it$ the block diagonal resolvent $R_0(z)=(z-H_0)^{-1}$ has norm at most $(t^2+(\rho/2)^2)^{-1/2}$. In the vertical-line integral for $P-P_0$ only terms $(R_0 V)^jR_0$, $j\ge1$, occur. For each eigenvalue $E$, the symmetric scalar integral of $(\mu+it-E)^{-1}/(2\pi)$ is $\tfrac12\operatorname{sgn}(\mu-E)$. The constant cancels between the two projections. The norm integral of the $j$th term, including the factor $1/(2\pi)$, is bounded by
+
+$$
+\frac{q^j}{2\pi}\int_{-\infty}^{\infty}(1+y^2)^{-(j+1)/2}\,dy
+\le \tfrac12q^j .
+$$
+
+This integrable geometric series justifies termwise integration. Order the singleton and dimer blocks along the chain. Each factor $V$ connects only neighboring blocks. A matrix block of $P-P_0$ between blocks at distance $r$ therefore has norm at most $q^{\max(1,r)}/[2(1-q)]$.
+
+For a prefix cut, at most one block meets both sides, and at block distance $r\ge1$ at most $r+1$ ordered block pairs straddle the cut. Each restricted block has trace norm at most twice its operator norm because its dimensions are at most two. For an interval, split its complement into the two end segments and apply this estimate at each boundary. Let $Q$ project onto $I$, and put $U=1-2P$, $U_0=1-2P_0$, $Z=QU(1-Q)$ and $Z_0=QU_0(1-Q)$. The resolvent series gives $\delta=\|U-U_0\|\le q/(1-q)$, and the block sum gives $\epsilon=\|Z-Z_0\|_1=O(\rho)$ uniformly for $0<\rho\le1/8$. The block sum is finite throughout $q<1$.
+
+The fixed-number argument below applies to these Slater states. When $I$ is moved before the left segment, the two amplitudes in each nonzero term of the site partial trace have the same interval occupation count, so their exchange signs cancel. The ordinary site entropy is therefore $\operatorname{Tr}h(QPQ|_{\operatorname{ran}Q})$. As in O.2.8, this equals $\sum_j\varphi(z_j)$, where $z_j$ are the singular values of $Z$ in decreasing order and $\varphi(z)=h((1-\sqrt{1-z^2})/2)$ is $1$-Lipschitz. The singular values of $Z_0$ are $1$ for each of the $\nu=\nu(I)$ split dimers and zero otherwise. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient]
+
+On the span of the $\nu$ split-dimer endpoints in $I$, $QU_0x=0$. Since $U$ is unitary, $\|Z^*x\|^2=\|x\|^2-\|QUx\|^2\ge(1-\delta^2)\|x\|^2$ there. For $\delta<1$, min–max gives $z_j\ge\sqrt{1-\delta^2}$ for $j\le\nu$, so these terms lose at most $\nu\delta^2$ from $\nu\log 2$. Trace-norm variation of singular values gives $\sum_{j>\nu}z_j\le\epsilon$. The bounds $p=(1-\sqrt{1-z^2})/2\le z^2/2$ and $h(p)\le p\log(e/p)$ give $\varphi(z)\le z^2\log(e/z)$. As $z\log(e/z)$ increases on $[0,1]$, for $\epsilon\le1$ we obtain
+
+$$
+-\nu\delta^2\le S(I)-\nu\log 2\le\epsilon^2\log(e/\epsilon),
+$$
+
+with the right side taken as zero at $\epsilon=0$. This gives the uniform error. For every fixed $q<1$, $\varphi(z)\le z$ also gives $S(I)\le\|Z\|_1\le 2+\epsilon$.
+
+The alternating site-sign operator $D$ satisfies $DHD=-H$. The occupied projection at $\mu=+\rho/2$ is $1-DPD$. Its interval occupations are complementary to those at $\mu=-\rho/2$, giving exactly the same entropy.
+
+For sharpness, take the actual prefix $ABA$ as the bond word of a four-site chain and let $I=\{0\}$ be the first site. Here $k=1$ and $\nu(I)=0$. The energy $E=(\rho+\sqrt{\rho^2+4\rho^4})/2$ has eigenvector proportional to $(u,1,1,u)$, where $u=\rho^2/E$. Applying $D$ gives the sole occupied mode at $\mu=-\rho/2$, of energy $-E$. The first-site occupation is $p=u^2/[2(1+u^2)]=\rho^2/2+O(\rho^4)$, so $S(I)=h(p)=\rho^2\log(1/\rho)+O(\rho^2)$. This attains the error order at both fillings.
+
+**The common chemical-potential interval.** Fix $0<\rho<1$ and put $a=\rho^2$. For $w\in\{BCB,BCBCB,BCBBCB\}$, let $D_w$ be upper bidiagonal with diagonal $\rho$ at $B$ and $1$ at $C$, and superdiagonal $a$. Write $L(\rho)=\min_w\sigma_{\min}(D_w)$. The chemical potentials $\mu=-\eta$ and $+\eta$, with $\eta>0$, select the unique $k$- and $(N-k)$-particle ground states with a common positive gap over every actual nonempty finite open chain exactly when
+
+$$
+\sqrt2\,a<\eta<L(\rho).
+$$
+
+For all even site counts $N\ge2$ and all starts, the exact interval is $a<\eta<L(\rho)$. The latter interval also applies exactly to the family with $k\ge1$, with either parity. For each family and admissible $\eta$, the infimum of the Fock gaps is $\min\{\eta-E,L(\rho)-\eta\}$, where $E$ is the lower endpoint.
+
+To reconstruct the bond words, use $\sigma(A)=AB$, $\sigma(B)=AC$, $\sigma(C)=A$. Every image starts with $A$, and $B$ and $C$ occur only at image ends, so the words between consecutive $A$'s are empty, $B$, or $C$. Substituting each gap and appending the initial $A$ of the next image gives $A,ACA,AA$ between consecutive $B$'s. Repeating gives $ABA,ABAABA,ABABA$ between consecutive $C$'s. Each $AA$ consists of $\sigma(C)$ and the first $A$ of the next image. Thus if $v$ lies between consecutive $C$'s, the marked word is $A\sigma(v)AA$. Stripping both $AA$ markers gives $BACAB,BACABABACAB,BACABACAB$. In the order $BCB,BCBCB,BCBBCB$ of their dimer lists, the complete marked words start at zero-based bond positions $43,19,6$ in $\sigma^7(A)$. Primitivity gives recurrent copies of every finite factor with a complete marker on either side.
+
+Order the eigenvalues of $H$ as $\lambda_1\ge\cdots\ge\lambda_N$. For $k\ge1$, compress to the $2k$ dimer endpoints. An $AA$ gap disconnects this compression. Its components have odd–even blocks $D_w$ or their transposes, with possible contiguous truncations at the physical ends. The inverse of a contiguous bidiagonal truncation is the corresponding principal block of the full inverse, so truncation can only increase the least singular value. Interlacing gives $\lambda_k\ge L(\rho)$. Each stripped word is itself an actual even chain with $N=2k$, so the minimizing word attains equality.
+
+For the other edge with $k\ge1$, retain every site outside the dimers and one endpoint per dimer. Keep all right endpoints if there is no trailing $AA$, and all left endpoints if there is a trailing but no leading $AA$. With $AA$ at both ends, keep the right endpoint of the first dimer and the left endpoints of all later dimers. The switch crosses a single $A$, since the first complete word between markers has at least three dimers joined by single $A$'s. An internal $AA$ then meets at most one retained dimer endpoint, and a boundary $AA$ retains just its bond between sites outside the dimers. The compression consists of isolated sites and isolated bonds of weight $a$, so interlacing gives $\lambda_{k+1}\le a$. For $k=0$ the only bond words are empty, $A$, and $AA$, with largest energies $0,a,\sqrt2\,a$. The two-site $A$ and three-site $AA$ occur at positions $0$ and $6$ in $\sigma^4(A)$ and attain the respective lower endpoints. The five-site $AABA$ at position $6$ attains the lower endpoint $a$ among chains with dimers. It has eigenvalue $a$ with vector $(1,1,0,-a/\rho,-a/\rho)$ and $\lambda_1\ge\rho>a$. Alternating site signs pair the energies. The Fock gap is the distance to the one-particle spectrum, and each active endpoint gives a zero excitation energy on its witness. Crossing it changes the prescribed count there. In particular, the original $\eta=\rho/2$ works exactly for $\rho<1/(2\sqrt2)$ over all chains and $\rho<1/2$ over even chains, since $L(\rho)\ge\rho-a$.
+
+The even-chain interval is nonempty exactly for $\rho<(\sqrt5-1)/2$. The all-chain interval is nonempty exactly for $\rho<\rho_*$, where $\rho_*$ is the unique solution of $L(\rho_*)=\sqrt2\,\rho_*^2$ and
+
+$$
+\frac{509071787}{10^9}<\rho_*<\frac{509071788}{10^9}.
+$$
+
+Indeed, put $m_j=1$ at $B$ and $m_j=2$ at $C$. After alternating diagonal sign conjugation, the inverse of $D_w/a$ has entries $\rho^{m_i+\cdots+m_j}$ for $i\le j$. Increasing $\rho$ to $\rho'$ multiplies each nonzero entry by at least $\rho'/\rho>1$. Testing on nonnegative vectors shows that the operator norm strictly increases, so $L(\rho)/a$ decreases strictly and continuously. For $x=\rho^{-2}$, the leading minors of $(D_w/a)^*(D_w/a)-cI$ obey
+
+$$
+p_0=1,\quad p_1=x^{m_1}-c,\quad
+p_j=(x^{m_j}+1-c)p_{j-1}-x^{m_{j-1}}p_{j-2}.
+$$
+
+At $c=1$ and $x=(3+\sqrt5)/2$, use $x^2=3x-1$. All three lists start with $x-1,4x-2,5x-2$. The lists for $BCBCB$ and $BCBBCB$ continue with $24x-9,29x-11$ and $3x-1,8x-3,0$, respectively. Positive preceding pivots and the last zero give $L/a=1$. At $c=2$ the lower rational bound gives all positive minors. The upper rational bound changes only the last minor for $BCBBCB$ to a negative sign, certifying the bracket.
+
+On every two-sided chain with factors from $W$, $a<\eta<L(\rho)$ suffices for the one-particle gap bound $g=\min\{\eta-a,L(\rho)-\eta\}$ at $\pm\eta$. Place a finitely supported vector and its nearest neighbors inside an even finite window and pass $\|(H-\mu)v\|\ge g\|v\|$ to the full operator by density. Approximate a continuous cutoff agreeing with the Fermi step on the gapped spectra by polynomials to obtain local convergence from these windows. For a fixed polynomial, the bulk and window diagonals agree away from a bounded collar at each end. Applying the finite dimer counts to the normalized traces gives bulk densities $1-\beta^{-1}$ and $\beta^{-1}$. At $z=\mu+it$, the interval-to-complement resolvent block has rank at most two and norm bounded by $\min\{g^{-1},2/t^2\}$ by the block resolvent identity. Integrating on the vertical line bounds $\|Z\|_1$ uniformly, and $S(I)\le\|Z\|_1$. Local convergence also transfers the small-$\rho$ split-dimer estimate above. The sharp two-sided gap endpoints remain open.
+
 ::: {.remark #rem-ch39-p2e-tribonacci-half-filled-interval title="Interval Entropy at Half Filling in Actual Tribonacci Open Chains"}
 **Manual derivation.** Fix $0<\rho<1$. Let $W$ be the Tribonacci fixed word starting from $A$, with substitution $A\mapsto AB$, $B\mapsto AC$, $C\mapsto A$. For every even $N\ge2$ and start $s\ge0$, use the $N-1$ bonds of the actual factor $W_{[s,s+N-1)}$. The full single-particle Hamiltonian $H$ on sites $0,\ldots,N-1$ has zero diagonal and hopping $t_{W_{s+i}}$ across $(i,i+1)$, where $(t_A,t_B,t_C)=(\rho^2,\rho,1)$. There is no closing bond between the physical ends. The bidiagonal block below makes this even open chain invertible, and the alternating site signs pair positive and negative energies. Filling the $N/2$ modes of the negative-energy projection $P_-$ therefore gives the unique Slater ground state at $\mu=0$. For a set of sites $I$, let $S(I)$ be the entropy of its reduced state in the site occupation tensor product, using natural logarithms. For every interval $I$,
 
