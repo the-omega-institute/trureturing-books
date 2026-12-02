@@ -133,7 +133,7 @@ A marker allowed to depend jointly on internal level and dwell setting gives an 
 
 <a id="ou-native-conformal-clock-degeneracy"></a>
 
-**Can a clock at the source determine clock rates elsewhere by timing every possible light return?** `MODEL` A stationary clock at $p$ sends and receives light along guides with prescribed spatial tracks. Take ideal mirrors or guide junctions with zero dwell time. For any smooth positive spatial function $\Omega(q)$ with $\Omega(p)=1$, change the stationary spacetime metric from $g$ to $g'=\Omega^2 g$. In the notation above, $N'=\Omega N$, $h'=\Omega^2h$ and $\beta'=\beta$. Every future-directed light segment obeys
+**Can a clock at the source determine clock rates elsewhere by timing every possible light return?** `MODEL` A stationary clock at $p$ sends and receives light along guides with prescribed spatial tracks. Take ideal mirrors or guide junctions with zero dwell time. For any smooth positive spatial function $\Omega(q)$ with $\Omega(p)=1$, change the stationary spacetime metric from $g$ to $g'=\Omega^2 g$. In the [stationary-light metric notation](ch03-s04-radar-clock-inversion.md#ou-c7-stationary-light-reciprocity), $N'=\Omega N$, $h'=\Omega^2h$ and $\beta'=\beta$. Every future-directed light segment obeys
 
 $$
 dt=\beta+\frac{ds_{h'}}{cN'}=\beta+\frac{ds_h}{cN}.
