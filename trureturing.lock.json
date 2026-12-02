@@ -1568,6 +1568,19 @@
       "line": 254,
       "signature": "theorem weights_eq_of_coefficient_eq {w v : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (hv : ∀ n, 0 ≤ v n) (hsw : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) (hsv : Summable (fun n : ℕ => (n + 1 : ℝ) * v n)) (heq : EqOn (multiplicityCoefficient w) (multiplicityCoefficient v) (Icc 0 1)) : w = v"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityMomentInstability.bounded_moment_coefficient_instability",
+      "kind": "theorem",
+      "statement_id": "sha256:5efad769127f8ace00639dd55a073ea23e070d1d6bba56b16639ce60869189c2",
+      "line": 336,
+      "signature": "theorem bounded_moment_coefficient_instability (n q : ℕ) (hn : 2 ≤ n) : ∃ w v : ℕ → ℝ, (∀ i, 0 ≤ w i ∧ 0 ≤ v i) ∧ (∀ i, 2 * n ≤ i → w i = 0 ∧ v i = 0) ∧ (∑' i, w i) = 1 ∧ (∑' i, v i) = 1 ∧ (∑' i : ℕ, (i + 1 : ℝ) * w i) = (∑' i : ℕ, (i + 1 : ℝ) * v i) ∧ (∑' i : ℕ, w i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, v i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, (i + 1 : ℝ) * |w i - v i|) = 3 * (n : ℝ) / ((2 * n : ℕ) : ℝ)^q ∧ ∀ k ∈ Icc (0 : ℝ) 1, |multiplicityCoefficient w k - multiplicityCoefficient v k| ≤ 2 * Real.pi / (((2 * n : ℕ) : ℝ)^q * (8 : ℝ)^(n-1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_inverse_norm",
@@ -1614,19 +1627,6 @@
       "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
       "line": 549,
       "signature": "theorem translated_scaled_inverse_limit (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) {c : ℝ} (hc : c ∈ Ioc (0 : ℝ) (1 - u (Fin.last (n + 1)))) (hsingular : translationCoeff n u c = 0) : let D",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
-    },
-    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability": {
-      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability",
-      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityMomentInstability.bounded_moment_coefficient_instability",
-      "kind": "theorem",
-      "statement_id": "sha256:5efad769127f8ace00639dd55a073ea23e070d1d6bba56b16639ce60869189c2",
-      "line": 336,
-      "signature": "theorem bounded_moment_coefficient_instability (n q : ℕ) (hn : 2 ≤ n) : ∃ w v : ℕ → ℝ, (∀ i, 0 ≤ w i ∧ 0 ≤ v i) ∧ (∀ i, 2 * n ≤ i → w i = 0 ∧ v i = 0) ∧ (∑' i, w i) = 1 ∧ (∑' i, v i) = 1 ∧ (∑' i : ℕ, (i + 1 : ℝ) * w i) = (∑' i : ℕ, (i + 1 : ℝ) * v i) ∧ (∑' i : ℕ, w i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, v i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, (i + 1 : ℝ) * |w i - v i|) = 3 * (n : ℝ) / ((2 * n : ℕ) : ℝ)^q ∧ ∀ k ∈ Icc (0 : ℝ) 1, |multiplicityCoefficient w k - multiplicityCoefficient v k| ≤ 2 * Real.pi / (((2 * n : ℕ) : ℝ)^q * (8 : ℝ)^(n-1))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

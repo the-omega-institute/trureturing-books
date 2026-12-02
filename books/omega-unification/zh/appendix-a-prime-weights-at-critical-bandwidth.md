@@ -47,7 +47,15 @@ $$
 
 记 $F_\Gamma(t)=Z_\Gamma^{-1}\sum_{0<\gamma\le\Gamma}m_\gamma\cos(\gamma t)/\gamma^2$，其中 $t$ 为总相位时间。折路每段用一半固有时，两种未归一化返回振幅分别为 $F_\Gamma(t)$ 和 $F_\Gamma(t/2)^2$。若制备仅保留一对共轭零点，并以 $14.134724\le\gamma\le14.134726$ 为输入，则在 $t=0.01$ 时直达减折路的振幅差为 $-\sin^2(\gamma t/2)$，介于 $-0.0050$ 与 $-0.0049$ 之间。任意固定非空截断在充分短时也给出负差。
 
-令 $D_\Gamma(t)=F_\Gamma(t)-F_\Gamma(t/2)^2$，$Z=\lim_{\Gamma\to\infty}Z_\Gamma$。全谱在短时给出相反的差 $D_\infty(t)\sim t\log2/(4Z)$。若 $\Gamma t/L\to\lambda>0$，则 $ZD_\Gamma(t)/t\to(\log2)/4-1/(2\pi\lambda)$。因此等长两段的首项判别阈值为 $\lambda_*=2/(\pi\log2)\approx0.91845$。这里尾部估计使用谐波 $1-2\cos(v/2)+\cos v$，而两个单段亏损的乘积只贡献 $O(t^2L^2)$。在 $\Gamma t=\lambda_*(L+\kappa\log L+O(1))$ 的尺度上，固定 $\kappa\ne1$ 时最终符号与 $\kappa-1$ 相同。若把所有初始试验作为分母，比较每条路线通过全部投影的概率，短时差也有这个符号。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298714079)
+令 $D_\Gamma(t)=F_\Gamma(t)-F_\Gamma(t/2)^2$，$Z=\lim_{\Gamma\to\infty}Z_\Gamma$。全谱在短时给出相反的差 $D_\infty(t)\sim t\log2/(4Z)$。若 $\Gamma t/L\to\lambda>0$，则 $ZD_\Gamma(t)/t\to(\log2)/4-1/(2\pi\lambda)$。因此等长两段的首项判别阈值为 $\lambda_*=2/(\pi\log2)\approx0.91845$。这里尾部估计使用谐波 $1-2\cos(v/2)+\cos v$，而两个单段亏损的乘积只贡献 $O(t^2L^2)$。在 $\Gamma t=\lambda_*(L+\kappa\log L+O(1))$ 的尺度上，固定 $\kappa\ne1$ 时最终符号与 $\kappa-1$ 相同。短时的两个返回振幅均为正，以所有初始试验为分母计算两路通过全部投影的概率，平方后差值的符号不变。下面的实验在每次试验中固定两次测量的时刻，改换带符号模的配对，考察连续投影能读出什么。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298714079)
+
+<a id="ex-ou-waist-frequency-sign-pairing"></a>
+
+**等长腰面路线上的两次等概率读数（模型内算例，ARGUED）。** 在圆腰面上取 $x=\sin(\pi/8)$、$y=\cos(\pi/8)$、$A=yi+xk$、$D=yj+xk$。沿大圆走 $A\to k\to D$ 或 $A\to i\to j\to D$，分别转一次和两次直角，角长均为 $3\pi/4$。在静态乘积时空中，两路同时出发，以相同的恒定亚光速行进，便在同一事件到达，经历相等的固有时。两路平行输运同一初始指针 $j$，得到正交的抵达方向 $xj-yk$ 和 $-i$。用同一个等距标定将它们分别编码为四模时钟的 $e_1^+$ 和 $e_2^+$。由经典黎曼猜想定理 [@thm-ou-ch03-imported-rh]，两对共轭零点为 $1/2\pm\mathrm i\gamma_j$，其中 $\gamma_1,\gamma_2$ 为最小的两个互异正纵坐标。时钟在相位时延 $h$ 内让 $e_j^\pm$ 乘上 $e^{\pm\mathrm i\gamma_j h}$，两路将固有时换算为相位时间的比例相同。[腰面输运](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport) · [零点纵坐标表值](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-native-real-echo-blind-order)
+
+将 $e_j^+$ 与 $e_{\pi(j)}^-$ 配对，以和、差方向 $(e_j^+\pm e_{\pi(j)}^-)/\sqrt2$ 对应探测器的两个结果。连续做两次同样的理想投影测量，中间让时钟自由演化相位时间 $h$。保留同一次试验的两个符号，舍去高度和频率正负标签。第一次测量把初始正频率模投影到配对两模的叠加态。第二次测量时，它们的相对相位给出同号概率 $(1+\cos((\gamma_j+\gamma_{\pi(j)})h))/2$。单看任何一次测量，两个符号各占一半。自由演化保持正频率平面，两个单次测量效应在这个平面上都是恒等算子的一半。若用同样的固定效应在平面内连续测量，两次符号的四种组合等概率。交叉调换负频率伙伴后，两路都读到频率 $\gamma_1+\gamma_2$，故在任一共用时延下都给出相同的联合分布。在 $h=1/20$ 时，这个共同分布与均匀分布的总变差距离约为 $0.09298$。
+
+`CERT` 采用同高度配对，名义时延 $h_0=1/20$ 时，两路的同号概率相差约 $0.33171$。同号与异号各自等分为两种有序记录，所以只留同号判定位就保留了全部总变差距离。若两路的时延各自偏离名义值至多 $0.001$，且时延的选取与第一次测量的符号无关，距离仍大于 $0.29938$。余弦在所用的相位范围严格递减，两个相位区间最早在 $2\gamma_1(h_0+\varepsilon)=2\gamma_2(h_0-\varepsilon)$ 时相接。因此首次容许两路分布重合的时延误差半径为 $h_0(\gamma_2-\gamma_1)/(\gamma_2+\gamma_1)\approx0.00979515$。在时延误差半径为 $0.001$ 时，每路同号概率的报告绝对误差达到最小概率差的一半时首次容许共用报告，约为 $0.14969017$。[推导与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346198927)
 
 **共用起点的两次保真度读数（模型内算例）。** 在折路到达转角的同一个坐标时刻比较两路的前缀。以一段弧长除以光速为时间单位，直达路仍在等待，两路此时的固有时依次为 $5/3$ 和 $4/3$。令相干钟的相位时间随固有时按 $3q/5$ 的比例增长，得到时延 $q$ 和 $4q/5$。从同一全谱初态分别制备出发态和两个前缀态，每个带符号模的权重为 $m_\gamma/(2Z\gamma^2)$。在 $|\gamma|\le 12/(5q)$ 内选一个正交投影，两对状态共用它。要求三种制备各有至少一半的接受概率，读数为每对两次都接受后归一化态的平方重叠。
 
