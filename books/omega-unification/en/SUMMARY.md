@@ -126,6 +126,7 @@
     - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
     - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
+    - [Recovering axial budgets from native transverse probes](appendix-a-native-calibration-inversion.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)
