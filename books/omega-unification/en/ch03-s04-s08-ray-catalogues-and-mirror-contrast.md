@@ -1036,6 +1036,16 @@ If each station's clock deficit has absolute error at most $\epsilon$, the diffe
 
 `ARGUED` Multiplication gives $ab=j$ and $ba=i$. Slow then fast acts by conjugation with $i$. Fast then slow acts by conjugation with $j$. An initial oriented pointer $i$ stays at $i$ in the first case and ends at $-i$ in the second. Its unoriented axis agrees in both. Among $N\ge1$ successive blocks, let $r$ count the fast-then-slow order. The terminal pointer is $(-1)^r i$. The two half-turn conjugations around $i,j$ commute and each squares to the identity. For fixed $N$ the whole terminal transformation therefore depends only on the parity of $r$. Each terminal reading represents $2^{N-1}$ histories. Recording the oriented pointer after each block and comparing successive signs recovers the speed order in every block.
 
+<a id="mirror-arc-clock-schedule-spin-lift"></a>
+
+**When the [bilateral pointer](#mirror-arc-clock-schedule-hexagram-parity) reports the parity of the speed order, how well can one infer the sign of a spin lift?** `MODEL` Each block independently chooses slow then fast or fast then slow with equal probabilities. Calibrate a signed spin lift for each gate and supply a coherent reference defining its sign. Each block multiplies by $i$ or $j$, giving the signed product $Q_N$. Disclose only its projective class $\{Q_N,-Q_N\}$ and ask for the best guess of $Q_N$.
+
+`ARGUED` The two possible projective classes each have mass one half. Independence gives $\mathbb E Q_N=((i+j)/2)^N$, as the ordered expansion lists all $2^N$ words. For $N=2m\ge2$ the classes are $\{\pm1\},\{\pm k\}$. For $N=2m+1$ they are $\{\pm i\},\{\pm j\}$. Since $(i+j)^2=-2$, with an even block count the difference between the probabilities of $+1$ and $-1$ is $(-1)^m2^{-m}$, and the two signs of $k$ occur equally often. With an odd block count the positive-minus-negative probability difference is $(-1)^m2^{-m-1}$ in each class. Choosing the more likely sign in each class gives optimal mean success
+$$
+\frac12+2^{-\lfloor N/2\rfloor-1},\qquad N\ge1 .
+$$
+It is one for a single block and $3/4$ for two or three blocks. Ordinary bilateral conjugation gives the same pointer map for $q$ and $-q$. The separate lift calibration and reference define the signed quantity being guessed.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
