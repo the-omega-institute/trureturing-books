@@ -1012,6 +1012,23 @@ D&50&54&58&62&66&70&74\\\hline
 $$
 故最小总变差是 $25/72$，最大是 $37/72$。全部 $e_i=0$ 达到最小值。相应地，即使观察者能为每个空间方向自由选定提升，这个规范化的逐步独立抽取实验仍留下正的带符号差异。
 
+<a id="mirror-arc-literal-pointer-prime-gains"></a>
+
+**能否把[单、双象限实验](#mirror-orthogonal-signed-endpoint-law)的指针读数接入零点钟，并从中重建初始方向？** `MODEL` 初始单位指针为 $r$，末端同已知直达参照比较。对折线路线，随机相对转轴在三个无向坐标轴中均匀选取。以 $d_a=1-r_a^2$ 表示绕轴 $a$ 时指针内积相对一的损失。给读出装置输入该损失。以书中[经典临界线声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)的带符号零点纵坐标为 $\Gamma$，按重数取概率 $(1+\gamma^2)^{-1}/Z$。设 $F(t)=\mathbb E\cos(\Gamma t)$，两条相干通道共用同一次抽样。折线在增益 $g$ 上的理想暗端概率为
+$$
+P(g)=\tfrac16\sum_{a=i,j,k}[1-F(gd_a)] .
+$$
+直接路线有 $d=0$，故暗端概率恒为零。相位耦合由装置施加。
+
+`ARGUED` 若 $d_{\max}$ 是最大非零损失，恰出现 $s$ 次，则第一个正增益折点在 $g_*=\log2/d_{\max}$。因为每一非零通道的[第一个素数幂折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)均来自素数二，且各通道斜率跳跃同号，在这里有
+$$
+P'(g_*+)-P'(g_*-)
+=-\frac{s\,d_{\max}\log2}{6Z\sqrt2}.
+$$
+位置给出 $d_{\max}$，幅度给出重数 $s$。从全曲线扣除这些通道的已知贡献，包含其所有后续素数幂折点，再对余项重复。用已知的通道总数三补齐零损失，即恢复三个 $r_a^2$ 的无标号集合。
+
+若保留末端轴标签，则给定 $u=i$ 的折线只会绕另外两根轴相对转动，各占一半；同理可测其余两种条件曲线。三条带标签的曲线成对相加并减去第三条，即可分离各轴通道。这一操作保留了轴的名字。分量的符号仍在平方时消失。有限零点表会把上述折点平滑化，实际反演还需要谱尾与斜率误差的控制。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
