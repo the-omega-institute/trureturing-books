@@ -40,6 +40,18 @@ The polynomial is strictly decreasing on $[0,1]$. The derivative of $(s-2)s^4$ i
 
 `CERT` Substituting the rational endpoints in $P$ with outward bounds on $k$ encloses the root by $0.46822469<s_*<0.46822470$. Evaluating $C$ on this interval gives $0.00209484<C(s_*,(1-s_*)^2)<0.00209486$. The replay uses integer square roots with denominator $2^{100}$ for the outward bounds.
 
+### Can independently mounted instruments match both mirrors? {#ou-waist-mirror-radial-principal-angles}
+
+`MODEL / ARGUED` Take $X=1$ and $M=Y=1/10$. Close both one-join mirrors and the two-join route along the same short geodesic. Measuring only their principal loop angles $\theta_+,\theta_-,\theta_2$ allows a separate mounting for each instrument. Add $\tau(u)V\times W$ to the metric connection, where $u$ is signed meridian arc length. Install one smooth odd radial material $\tau(u)=tu+bu^3+cu^5+O(u^7)$ throughout. Reflection in the meridian plane through the angular projections of the endpoints preserves length and both orthogonality conditions and exchanges the two local one-join solutions. Reflection reverses the cross product, giving $\theta_-(\tau)=\theta_+(-\tau)$. The two mirrors with the same installed material therefore require separate measurements.
+
+Put $S=X^2+Y^2$, $L=X+M+Y$ and $x=(L-\sqrt{2(S+M^2)-L^2})/2$. Write $a=r_0^{-2}$ and $k=\sqrt2/r_0$ for the latitudinal and meridional sectional curvatures at the waist. On the limiting oriented area, the material adds a skew term about the meridian to the curvature operator. At geometric scale $\eta$, the constant term of the squared-angle difference $(\theta_\pm^2-\theta_2^2)/\eta^4$ is $M^2(S-x^2)(t_0^2-t^2)/4$, where
+$$
+t_0^2=\frac{a^2\{x^2(S-x^2)-X^2Y^2\}}{M^2(S-x^2)}-k^2.
+$$
+Both roots $t=\pm t_0$ are simple, with $t_0=43.00026331\ldots$. Fix either mirror and allow the slope of the linear material to vary with scale. The implicit function theorem gives a local branch on which its principal angle matches the two-join angle exactly.
+
+For one fixed material to match all three angles at every sufficiently small scale, the sixth-order squared-angle terms force the cubic coefficients $b=2367.276915\ldots$ and $b=-1804.571736\ldots$ at the positive and negative roots, respectively. With these coefficients the mirror difference $(\theta_+^2-\theta_-^2)/\eta^8$ has nonzero limits in $(-.036369,-.036368)$ and $(.033873,.033875)$, respectively. In the segment-by-segment expansion of transport, the fifth-order material term cancels from the mirror difference. Higher coefficients cannot alter either limit. Two small equal-area rectangles give another check independent of mounting. The principal angles per unit area tend to $a$ in the waist and $\sqrt{k^2+t^2}$ in a meridian section, a difference of $20.22535513\ldots$ at either matching root. The actual zeros placed on the critical line by the [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) give a sequence of these shrinking scales via Cayley calibration. The fixed-material constraint and the second measurement both come from the stated probe model. [Expansion coefficients, shared return and geodesic replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347424802)
+
 ### A waist-equator construction with tilted outer legs {#ou-body-tilted-intrinsic-equal-time}
 
 `ARGUED` The middle leg can lie on the waist equator. Take its endpoints $N_B,N_C$ on an equatorial great circle of the normal sphere and choose a unit imaginary vector $e$ perpendicular to their two-plane. Let $e_0$ be the unit real direction and choose orthogonal residuals
@@ -172,6 +184,19 @@ c_{2m}(u)=\frac{g(u)^2}{6\pi}
 $$
 The first integration uses $\sin(2t)=2\sin t\cos t$, and the second uses $(\sin^3t)'=3\sin^2t\cos t$. Thus $c_{2m}$ has the sign of $C$ wherever $g\ne0$ and vanishes exactly where $g=0$. If a constant $k>0$ satisfies $|F''(x)|\ge k$ for every $u\in[-a,b(a)]$ and every $x\in[A(u)-|g(u)|,A(u)+|g(u)|]$, then $|c_{2m}(u)|\ge k g(u)^2/8$.
 
+The coefficient also gives a local calibration of the squared amplitude. Fix $u$, hold $A$ constant for this calculation, and let $C_2(g)$ be the real coefficient above. Replacing $g$ by $-g$ preserves $C_2$, so use $g\ge0$. Suppose $k\le|F''|\le K$ on the angular range covering the amplitudes being compared. For $0\le g_1\le g_2$ one has
+$$
+\frac{k}{8}(g_2^2-g_1^2)
+\le\operatorname{sgn}(C)[C_2(g_2)-C_2(g_1)]
+\le\frac{K}{8}(g_2^2-g_1^2).
+$$
+Indeed, write $B(g,z)=[F(A+gz)+F(A-gz)]/2$. For $0\le z\le1$, the two terms of $\partial_z\partial_g B$ are
+$$
+\frac{F'(A+gz)-F'(A-gz)}2+
+\frac{gz}{2}\,[F''(A+gz)+F''(A-gz)] .
+$$
+After multiplying by $\operatorname{sgn}(C)$, their sum lies between $2kgz$ and $2Kgz$. For $V=\cos^2 t$ with uniform $t$, the coefficient is $\mathbb E[B(g,\sqrt V)(2V-1)]$. The signed $g$-derivative of $B(g,\sqrt V)$, as a function of $V$, has slopes between $kg$ and $Kg$. For any increasing function of $V$, its covariance with $2V-1$ is nonnegative by comparing two independent copies. Subtract the two linear bounds in turn and use $\mathbb E[V(2V-1)]=1/4$. This places the signed derivative $C_2'(g)$ between $kg/4$ and $Kg/4$. Integrating gives the displayed estimate. With known $A$, the doubled mode therefore gives a stable conversion from its amplitude to $g^2$. Both signs of $g$ give the same doubled reading.
+
 Rotate the original pair on the chosen circle and take the $2m$-th coefficient of the arrival difference at speed $w$. The route azimuths $I\pm d_a(u)$ on the split portion give a common phase $2i e^{2imI}$ times
 $$
 \int_{-a}^{b(a)}\rho_a(u)\sin(2m d_a(u))c_{2m}(u)\,du.
@@ -186,7 +211,98 @@ Two rotations suffice when the harmonic phase is known. Choose $\vartheta$ so th
 
 If the harmonic has an unknown constant phase $\chi$, use two pairs of rotations separated within each pair by $\pi/m$, with the second pair offset by $\pi/(4m)$ from the first. For one of the two pairs the absolute factor $|\sin(2m(I+\vartheta)-2\chi)|$ is at least $1/\sqrt2$. That factor multiplies $\sin(2md_a)$ with a common sign over the split. If all four arrival differences have magnitude at most $\delta$, the weighted integral is at most $2\sqrt2\,\delta/k$.
 
+Equally spaced rotations estimate the doubled coefficient with a bounded number of readings. Put $\lambda=v^2/w^2$ as above, let $G_*=\sup_u|g(u)|$ and $A_*=\sup_u(|A(u)|+|g(u)|)$ on the split, and let $b_*>0$ be a lower bound on $\lambda(A(u)+g(u)\cos t)^2+C$ for real $t$. Choose $s>0$ such that
+$$
+\lambda G_*(e^s-1)[2A_*+G_*(e^s-1)]\le b_*/2.
+$$
+For a complex angle $t+iy$ with $|y|\le s$, the cosine changes by at most $e^s-1$. The complex squared input to the square root therefore stays within $b_*/2$ of its value at real angle $t$. Its real part stays positive, so the principal square root gives an analytic continuation of the arrival difference as a $2\pi$-periodic function of $t=m\vartheta$. On that strip its magnitude is at most
+$$
+M_s=2L\sqrt{\lambda[A_*+G_*(e^s-1)]^2+|C|},
+$$
+where $L$ is the common route length. Shifting the contour across the periodic strip by Cauchy's theorem bounds the Fourier coefficient of order $j$ by $M_s e^{-s|j|}$.
+
+Use $N\ge5$ angles with $m\vartheta=2\pi j/N$, and compute the discrete coefficient of order $2$. The terms of orders $2+\ell N$, $\ell\ne0$, contribute a difference from the continuous coefficient of at most $2M_s e^{-s(N-2)}/(1-e^{-sN})$. Each reading error of magnitude at most $\eta$ contributes at most $\eta$ to the normalized discrete average in total. If the resulting coefficient has magnitude at most $\delta$, the continuous coefficient has magnitude at most
+$$
+\delta+\eta+\frac{2M_s e^{-s(N-2)}}{1-e^{-sN}} .
+$$
+Substituting this quantity into the doubled-coefficient bound controls the same weighted square integral. A constant unknown phase shifts the Fourier phase and leaves these bounds valid.
+
+The pointwise density has an exact strip width. For fixed $u$, write $b=\sqrt{|C|/\lambda}$ and $g_0=|g(u)|$. If $g_0=0$, the density is constant in the angle. If $g_0>0$, its maximal symmetric open strip about the real axis has half-width
+$$
+s_*=
+\begin{cases}
+\operatorname{arcosh}((A-b)/g_0),& C<0,\\
+\operatorname{arcosh}\!\left(
+\dfrac{\sqrt{(A-g_0)^2+b^2}+\sqrt{(A+g_0)^2+b^2}}{2g_0}
+\right),& C>0 .
+\end{cases}
+$$
+For a complex cosine value $z$, the least absolute imaginary part of a preimage is $\operatorname{arcosh}((|z-1|+|z+1|)/2)$. This follows because the image of a horizontal line at height $y$ is the ellipse with foci $\pm1$ and sum of focal distances $2\cosh y$. When $C<0$, the positive timelike input satisfies $A-g_0>b$. The zero at input $+b$ is closer than the zero at $-b$. When $C>0$, the zeros at inputs $\pm ib$ have the same distance. Substitution gives the two expressions.
+
+The radicand has a holomorphic square root inside the zero-free strip, which is simply connected. Choosing its positive value on the real axis fixes the branch and makes it periodic. At the nearest zero both the input and the derivative of the cosine are nonzero because $C\ne0$ and the zero is off the real axis. The radicand thus has a simple zero, across which the square root cannot be holomorphic. For the route integral one may use any $s<\inf_u s_*(u)$, with pointwise bound $\sqrt{\lambda (A+g_0\cosh s)^2+|C|}$ in place of the earlier strip estimate. This controls the sampling error without requiring a claim about which singularities survive route integration.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
+
+### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
+
+`ARGUED`. At one fixed scale with $mI\le\pi/4$, let the harmonic phase $\chi$ be unknown and constant along the routes. Use the same second-speed model and curvature bound $k>0$. Assume $|F'''|\le M$ on the same angular range and take the amplitude $\|g\|_\infty$ sufficiently small in terms of $k,M$. Three fixed rotations suffice to detect the angular variation on the split portion. Two rotations can both give zero even when the second is chosen using the first reading.
+
+Choose rotations with harmonic angle offsets $0,\pi/6,\pi/2$. For an unknown common phase $b=mI-\chi$, write $b_j$ for $b$ plus the three offsets, and let $s=(\sin b_j)_j$, $d=(\sin 2b_j)_j$. The component of $d$ perpendicular to $s$ has length at least a positive constant $\mu$, uniformly in $b$. At most one entry of $s$ is zero. If all three are nonzero, proportionality of $d$ to $s$ would give the same cosine at three distinct angles. If one is zero, the other two would have equal cosines only if their offsets were symmetric about that of the zero entry modulo $2\pi$. The chosen offsets exclude this. Continuity on the phase circle gives $\mu>0$.
+
+Put $x=md_a(u)$, and define three scalar integrals over the split interval.
+$$
+\begin{aligned}
+X&=\int\rho_a F'(A)g\sin x\,du,\\
+Y&=\int\rho_a F''(A)g^2\sin(2x)\,du,\\
+S&=\int\rho_a g^2\sin(2x)\,du .
+\end{aligned}
+$$
+Taylor expansion of $F(A+gz)$ in $g$, with $z=\cos(b_j\pm x)$, expresses the vector of arrival differences as $-2sX-dY/2+\mathcal R$. The derivative in $z$ of the remainder is bounded by $M|g|^3/2$ for $|z|\le1$. Since the two cosines differ by at most $2\sin x$ and $\sin x\le\sin(2x)/\sqrt2$, the remainder vector has norm at most $C M\|g\|_\infty S$ for a numerical constant $C$. The curvature has constant sign, so $|Y|\ge kS$. Orthogonal projection to $s^\perp$ gives an arrival vector of norm at least $k\mu S/4$ when $C M\|g\|_\infty\le k\mu/4$. The bound holds for every $\chi$. If the three true arrival differences all have magnitude at most $\delta$, then $S\le4\sqrt3\,\delta/(k\mu)$.
+
+For any deterministic two-rotation procedure, fix the angles it would choose after zero readings. Choose $\chi$ so the first mean harmonic angle is zero. The first rotation then gives zero for every profile. At the second rotation either the two cosines again coincide or opposite bumps cancel its one arrival difference as above. The bumps can be arbitrarily small and supported inside the split. This makes the response indistinguishable from that of $g=0$ even at exact precision.
+
+When the split angles are shorter, the same three rotations work at any amplitude allowed by timelikeness. Put $c_j=\cos b_j$ and $s_j=\sin b_j$, and let $\nu=\min_b\max_{j<\ell}|s_js_\ell(c_j-c_\ell)|$. The argument for the perpendicular component gives $\nu>0$. For every phase select a pair attaining the maximum. Its sines have magnitude at least $\nu/2$ and its cosines differ by at least $\nu$.
+
+If $mI\le\nu/4$, each endpoint $\cos(b_j\pm x)$ lies within $x\le\nu/4$ of $c_j$. The cosine intervals of the selected pair are therefore ordered and separated by at least $\nu/2$. At each $u$, let $M_j$ be the divided difference of $F$ between the two inputs $A+g\cos(b_j+x)$ and $A+g\cos(b_j-x)$, using $F'$ at a coincident input. If $\Delta_j$ is the arrival difference at rotation $j$, then
+$$
+\frac{\Delta_j}{s_j}-\frac{\Delta_\ell}{s_\ell}
+=-2\int\rho_a g\sin x\, (M_j-M_\ell)\,du.
+$$
+Each divided difference is the average of $F'$ on its input interval. Put $D=|c_j-c_\ell|$. The two input intervals are separated by at least $|g|(D-2x)\ge |g|D/2$. Where $g\ne0$, the sign of $M_j-M_\ell$ is the sign of $Cg(c_j-c_\ell)$, and its magnitude is at least $k|g|D/2$. After multiplication by $g$, the sign is independent of $u$. Multiply the last display by $s_js_\ell$ and use $|s_js_\ell|D\ge\nu$. If all three arrival differences are at most $\delta$ in magnitude, this gives $\int\rho_a g^2\sin x\,du\le2\delta/(k\nu)$. The three angles are fixed regardless of phase. The pair used in the proof only certifies that some reading detects the variation.
+
+### When do two unknown-phase rotations suffice after a baseline measurement? {#ou-clairaut-second-speed-baseline-rotations}
+
+`ARGUED`. Fix a scale and assume that $G_v=A+g(u)\cos(m\varphi-\chi)$ on the chosen circle has a constant angular mean $A>0$. Suppose the original routes have equal arrival readings at speed $v$ for every rotation on that circle. At the second speed $w$, two fixed rotations detect any nonzero continuous signed $g$ on the split, when $mI\le1/(4\sqrt2)$. The two speeds must be timelike throughout the angular range. The amplitude is subject to these physical bounds.
+
+Put $x=md_a(u)$. The first-speed arrival difference at rotation $\vartheta$ is $-2\sin b\int\rho_a g\sin x\,du$, where $b=m(I+\vartheta)-\chi$. Equality for every rotation gives $\int\rho_a g\sin x\,du=0$. At the second speed choose rotations separated by $\pi/(4m)$. At least one has $|\sin(2b)|\ge1/\sqrt2$, so $|\sin b\cos b|\ge1/(2\sqrt2)$ and $|\cos b|\ge1/(2\sqrt2)$. On that rotation the two cosines $\cos(b\pm x)$ have the sign of $\cos b$ and magnitude at least $|\cos b|/2$.
+
+Let $M_b(u)$ be the divided difference of $F$ between $A+g\cos(b+x)$ and $A+g\cos(b-x)$. It is the average of $F'$ over the two input values, with the derivative used for equal inputs. Constancy of $A$ allows the first-speed identity to subtract $F'(A)$, giving the second-speed arrival difference
+$$
+\Delta_b=-2\sin b\int\rho_a g\sin x\,[M_b(u)-F'(A)]\,du .
+$$
+If $k$ is the curvature lower bound on the full angular range, then $|M_b-F'(A)|\ge k |g\cos b|/2$. Where $g\ne0$ its sign is that of $Cg\cos b$, so the integrated terms after multiplication by $g$ have one sign. It follows that
+$$
+|\Delta_b|\ge\frac{k}{2\sqrt2}\int\rho_a g^2\sin x\,du.
+$$
+For one fixed rotation an unknown phase can make $b=0$, in which case both arguments of $F$ agree at every position. At this scale, two disjoint smooth bumps with opposite coefficients can satisfy the single linear baseline moment for any $m$. The smooth first-harmonic field invisible at the first speed gives a nonzero admissible profile, even when first-speed equality is imposed at all sufficiently small scales. Its angular orientation can realize that phase on the chosen circle.
+
+### How does error in the first-speed calibration affect the test? {#ou-clairaut-second-speed-calibration-error}
+
+`ARGUED`. Use the same two rotations separated by $\pi/(4m)$, with $mI\le1/(4\sqrt2)$. At each rotation record the signed arrival differences $\Delta_v,\Delta_w$ at the two speeds. For a constant angular mean $A$, form $P=\Delta_w-F'(A)\Delta_v$. This cancels the term proportional to the first-speed difference for every profile. At the rotation with $|\sin b\cos b|\ge1/(2\sqrt2)$, the divided-difference estimate gives
+$$
+|P|\ge K S,\qquad
+K=\frac{k}{2\sqrt2},\quad S=\int\rho_a(u)g(u)^2\sin x\,du .
+$$
+If the two corrected observations each have magnitude at most $\delta$ and the absolute errors at speeds $v,w$ are at most $\varepsilon_v,\varepsilon_w$, then $S\le(\delta+\varepsilon_w+|F'(A)|\varepsilon_v)/K$.
+
+For a varying angular mean $A(u)$, use a fixed scalar $c_0$ in the correction and put $\mu=\sup_u|F'(A(u))-c_0|$. Write $W=\int\rho_a(u)\sin x\,du$. Compared with subtracting the local $F'(A(u))$, the corrected gap changes by at most $2\mu\sqrt{WS}$ by Cauchy–Schwarz. With $\eta=\delta+\varepsilon_w+|c_0|\varepsilon_v$ we obtain
+$$
+K S\le\eta+2\mu\sqrt{WS},\qquad
+S\le\frac{2\eta}{K}+\frac{4\mu^2W}{K^2}.
+$$
+Thus the first-speed readout error enters linearly into the weighted-square bound, while a small uniform error in the derivative used for correction contributes quadratically.
+
+If the same constant-mean model holds along the full route and $A$ is unknown, measure one route's individual proper times at the first speed in two rotations separated by $\pi/m$. Let $L$ be its actual length. The angular term in the density changes sign pointwise, so the sum of the two readings is $2AL$. If each reading has absolute error at most $\varepsilon_\tau$, the mean estimated from the sum has error at most $\varepsilon_\tau/L$. If $|F''|\le B$ over the interval between the true and estimated means, the resulting coefficient error is at most $B\varepsilon_\tau/L$. Every first-speed route difference cancels the common term $AL$. The individual readings retain it.
 
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
@@ -230,6 +346,38 @@ $$
 The constants are uniform in $m,N,L,\delta$. At low noise take at most $N$ equally spaced points with mesh comparable to $\max\{R_m/N,(\delta/(mL))^{1/(2+\beta)}\}$, capped by $R_m/2$. At each interior grid point the centered second difference controls the difference of two compatible second derivatives by $C(\delta/h^2+mLh^\beta+m^2hQ)$, where $Q$ is the supremum profile difference. Every point, including either endpoint on a three-point grid, lies within $h$ of an interior grid point. The inherited modulus for $J''$ extends the same bound to the whole interval. Dividing by $m$ through the inverse estimate and absorbing $CmhQ$ gives $Q\le C(\delta/(mh^2)+Lh^\beta)$. The extra Hölder error from the measurement budget has order $L(R_m/N)^\beta$. At high noise use the three-point grid or the prior bound as in the preceding argument. At zero noise use the $N$-point grid.
 
 To obtain the reading-budget lower bound, fix the sequence of scales the procedure chooses when every answer is zero. In an interior subinterval of $[0,R_m]$, pack $N+1$ disjoint smooth bumps $b_j$, each of height one and of width comparable to $R_m/N$. The $N$ or fewer prescribed real readings, restricted to their span, give a linear map with a nontrivial kernel. Choose a kernel vector $c_j$ with $\max_j|c_j|=1$. The profile $\sum_j c_jb_j$ has supremum one, and its Hölder seminorm is at most $C(N/R_m)^\beta$. On one support this is the rescaled bump bound. Across different supports, compare each value with the intervening zero boundary. Scale the profile by a sufficiently small multiple of $L(R_m/N)^\beta$. It and its opposite fit the prior and produce zero along the entire measurement sequence. Each is supported away from the waist, so parity extension preserves the Hölder bound up to a fixed factor. A positive angularly constant background for $G$ gives admissible clock rates and contributes zero to the route difference. The argument includes adaptive scale selection because each reply remains zero and therefore fixes the next scale. Their difference gives the budget term. The preceding noise lower bounds give the other term.
+
+## A common mounting and observation times on symmetric waist routes {#ou-waist-mounting-time-tolerance}
+
+Use the same [six-prime gates and quartic click response](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md).
+
+`MODEL` With all 64 addresses held at equal weight, can recalibrating the mounting alone make the routes agree? Keep the original spherical endpoints and constant speed. The legs of the two-turn route subtend central angles $\epsilon,b,\epsilon$. Both legs of the one-turn route subtend $p=\epsilon+b/2$. Multiplying each angle by the waist radius $r_0=(\sqrt2-1)/2$ gives its physical length. The central angles satisfy $\tan(b/2)=(1+\sqrt2)\tan\epsilon$. Apply the same left quaternion multiplication to every mounting on the second instrument. The endpoint click curves first agree at all angles when $\epsilon=\pi/8$. Then $b=\pi/2$ and $p=3\pi/8$. With the mountings unchanged the maximum endpoint gap is about $0.00724150$. Left multiplication of the second mounting by $(1+i)/\sqrt2$ removes the gap. For axial endpoint rotors $e^{i\theta_1},e^{i\theta_2}$, agreement requires $\theta_2\equiv\pm\theta_1\pmod{\pi/4}$. Before the first intersection both angles increase and $\theta_1>\theta_2$. Setting their sum equal to $\pi/4$ reduces to $(1+\sqrt2)y^3+2y-1=0$, where $y=(1+\sqrt2)\tan^2\epsilon$. Its unique positive root $y=\sqrt2-1$ gives the stated leg length. [Proof and interval checks for the first matching endpoints](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342083659)
+
+`ARGUED / CERT` The sampling times now matter. Fix $\epsilon=\pi/8$. If both the start and the endpoint are retained with one mounting recalibration across both times, the smallest attainable peak click gap is $c/(15\sqrt{1+c^2})\approx0.00719916$, with $c=(112\sqrt2-127)/289$. For time labels $j$, put $a_j=\cos(4\theta_{1j})$ and $b_j=\cos(4\theta_{2j})$. Optimizing a common mounting change amounts to minimizing $\max_j(a_j^2+b_j^2-2a_jb_jy)$ over $-1\le y\le1$, taking the square root and dividing by 30. Both angles vanish at the start, so exact agreement there forces $y=1$. [One mounting change across labeled times](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342172012)
+
+The rational waist routes with terminal spins proportional to $(745,144,0,0)$ and $(756,65,0,0)$ give a separate two-exposure test. Start both at the unit spin and use a single labeled 64-address distribution on each route at both times. Impose a total variation budget $d\ge0.2850489$ between those distributions. Keeping the relative left mounting $g=(2+i+j)/\sqrt6$ fixed across the two exposures gives a minimum worst-direction click gap $0.00323116<E_g<0.004$. Under aligned mountings the corresponding optimum is $1616757120/331500729121\approx0.00487708$. For the upper bound, a pair of rational tables at distance $0.2850489$ makes the two signed bounds at each time positive quartics on the unit sphere, certified by four positive definite Gram matrices. For the lower bound, a signed average of 16 start directions and 20 end directions separates the two 64-address ranges for all table pairs. Using the ten quadratic monomials in the four coordinates, one recovers all 35 quartic coefficients for each matrix and finds its ten leading principal minors positive. The integer weights in the lower-bound certificate have absolute sum 999999. Measure mounting distance by the shorter arc to either sign on the unit quaternion sphere. Squared overlap changes by at most this distance, and the click probability has derivative of magnitude at most $8/3$ with respect to squared overlap. Thus the optimal gap is $8/3$-Lipschitz in mounting distance. A neighborhood of radius $0.00032890674662348$ radians around $g$ therefore retains a positive gap strictly below the aligned optimum. [Rational tables and the four Gram matrices](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344018382) · [The 36-direction separator](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344100694)
+
+Return to the symmetric routes with outer legs $\epsilon=\pi/8$ and uniform weights on both 64-address tables. Choose one relative left mounting for the whole record. Close the traversed path back to the start along the shortest great-circle arc at each instant, then read its axial transport in the same initial frame. Keeping the instruments aligned minimizes the largest gap over the whole journey, giving approximately $0.00786043$. The maximum occurs at angular distance $5\pi/8$, or $5/6$ of the total time, just as the two-turn route finishes its middle leg. Put $t=\tan(3\pi/16)\tan(\pi/8)$ and $C(t)=(1-6t^2+t^4)/(1+t^2)^2$. At that time the coefficients are $C(t)$ and $1/\sqrt2$. Both are positive, so their absolute difference divided by 30 bounds the error from below for every common recalibration. Split at the turning times. On the three nonconstant pieces the gap is the absolute value of a rational function of the half-angle tangent measured from the start of that piece, with positive denominator. Bounds on 1, 3 and 54 closed subintervals, respectively, control the values away from the turning point. On the two pieces meeting there, the derivative signs put the peak at their common endpoint. This gives the matching upper bound for aligned instruments. [Spherical areas and peak-gap certificate for the complete journey](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342259285)
+
+One can retain the full history while allowing the second instrument to move its time labels. Keep all 64 addresses equally weighted. The second clock may use any continuous, strictly increasing time map fixing both endpoints and differing from the first, constant-speed clock by at most a fraction $\gamma$ of the total duration. Let $E_\epsilon(\gamma)$ be the infimum over these maps and common mounting recalibrations of the worst click gap over times and mountings. With $K=1+\sqrt2$ and $P=1+K$, for every $0\le\gamma\le1$,
+$$
+E_\epsilon(\gamma)=\frac{K^2}{15}\max\{K^2-4,\,(K-1-2P\gamma)_+^2\}\,\epsilon^4+O(\epsilon^6).
+$$
+The first term comes from the fixed endpoint. The second comes from an intermediate reading that the second clock cannot reach in time. Once the allowed shift reaches $[\sqrt2-\sqrt{2\sqrt2-1}]/[2(2+\sqrt2)]\approx0.00908264$ of the duration, the fourth-order coefficient reaches its endpoint floor. With zero allowance the most distinguishable time tends to fraction $0.91421356$ of the journey. The largest time shift needed to reach the endpoint floor occurs at a fraction tending to $0.89604829$. [Clock readings on shrinking arcs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342464328) · [Endpoint threshold and the two distinct times](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7342872762)
+
+Rescale the duration to $T=2P$ and put $D=T\gamma$. Two increasing squared response profiles $F,J$, each with an initial zero plateau, govern the fourth-order discrepancy. For a peak bound $H$, omitting the common probability factor, every feasible clock must satisfy $F(y)-J(\min\{T,y+D\})\le H$. Take $H$ to be the maximum of the left side. Keep the original time when $F(y)\le H$. Otherwise advance the second clock to $\max\{y,J^{-1}(F(y)-H)\}$ using the inverse beyond its plateau. The resulting clock is continuous, strictly increasing and fixes both endpoints. The discrepancy in the opposite direction also stays below the same bound. The normalized remainders of both actual area profiles are $O(\epsilon^2)$ uniformly over the full time interval. Every admissible clock takes values in that interval, so the same bound holds after composition. It survives the infimum over clocks uniformly for $0\le\gamma\le1$. [Lower bound and one clock attaining it for every time budget](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343101992)
+
+If each instrument can also choose one address distribution to use for the entire route, a second part of the timing discrepancy becomes observable. Align their coordinate axes and bound the total variation between their two 64-address distributions by $\delta\epsilon^4$. For the same time budget $\gamma$, set $D=2P\gamma$ and define the largest positive and negative fourth-order shape differences by their magnitudes
+$$U=\tfrac14K^2\max\{K^2-4,(K-1-D)_+^2\},\qquad L=\frac{P^2(K-D)_+^2}{16(P^2-1)}.$$
+Match the two routes by their fractions of final shape after matching the initial plateaus linearly. Clamping this increasing clock to the permitted time band attains both bounds at once. Optimizing the two fixed tables on $[-L,U]$ gives the limiting worst click gap divided by $\epsilon^4$ as $(4U-\min\{3\delta,4U(U-L)/(3U+L)\})/15$. For $\delta=2$, time budgets of $0$, $1$, $10$ and $36$ percent give coefficients $0.563249$, $0.516224$, $0.497319$ and $0.473638$. [Joint optimization for intermediate calibration budgets](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343524765)
+
+For a finite outer leg $0<\epsilon\le\pi/8$ put $b=2\arctan[(1+\sqrt2)\tan\epsilon]$ and $T=2\epsilon+b$. Write $v_1>v_2$ for the two final shapes $v(t)=t^2/(1+t^2)^2$, where $t$ is the half-area tangent. With a total variation budget of at least $4(v_1-v_2)/9$, the start and finish together impose a worst click gap of $8(v_1-v_2)/45$. To attain that same gap over the whole route the least time budget is exactly $1/2-\epsilon/T$. The first route stays at zero shape until halfway, the second only until $\epsilon/T$. With endpoint-optimal tables, comparing a zero first shape with a positive second shape strictly raises the gap. Matching normalized progress on the increasing parts of the routes attains the bound, with maximal clock displacement exactly at the end of the first plateau. The required fraction is $1/3$ at $\epsilon=\pi/8$ and tends to $1/(2\sqrt2)$ on shrinking arcs. For uniform address tables the smaller threshold of $0.908264$ percent above concerns the positive peak alone. [Finite-arc proof and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7343640738)
+
+When mounting directions themselves must be prepared from native gates, the permitted reference changes what the instrument can resolve. With uniform address weights and the same left mounting $g=\exp(i\pi/8)$, every axial waist spin gives probability $19/30$ on the four coordinate lines and $41/60$ on the eight native sign lines. Write a mounting as $z+wj$ with $z,w$ complex. The transport-dependent term is proportional to $\operatorname{Re}(z^4+w^4)$. On all twelve native lines $z^4+w^4$ is real, and the chosen mounting multiplies it by $i$. Thus each of these settings gives the same single-exposure click probability throughout both routes. [Exact twelve-line calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344478828)
+
+One reference waist $W=(180+19i)/181$ per setting suffices to distinguish the routes whenever $\gamma<1/2-\epsilon/T$, even for arbitrary fixed address distributions and unknown fixed mountings on the two instruments. Use the 25 listed directions among the native lines and $LWR$ for native $L,R$, at the start and halfway along the first route. Set $t_*=\tan(\epsilon/2)\tan([T(1/2-\gamma)-\epsilon]_+/2)$. Some reading differs by at least $v(t_*)/(75\sqrt{10})$. At one of the two epochs the degree-four spherical harmonic click difference has root-mean-square value at least $2v(t_*)/(15\sqrt5)$. The evaluation Gram matrix $K$ of the 25 directions has $K-I/8$ positive definite by exact rational principal minors, transferring that bound to a measured direction. Together with the blind mounting, this determines the minimum worst-case number of calls to $W$ per setting when the observations consist of one-click probabilities indexed by direction and time. The optimal worst-case call count per setting is one. Twenty-five directions suffice for this construction. The minimum number of directions remains open here. [Two-epoch mean-square bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344346387) · [Reachable settings and the frame bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344420646)
+
+Paired observations can reveal correlations caused by reusing a gate address. In the same blind mounting with uniform weights, use only the coordinate line $h=1$. Suppose the initial spin is the identity, the later one is proportional to $(1,t,0,0)$, and both clicks are independent given their addresses. Retain the first address for the later exposure with probability $\rho$, otherwise redraw uniformly. Both marginal click rates are $19/30$, but the probability of two clicks is smaller than its value at $t=0$ by $2\rho t^2(t^2+18)/(225(1+t^2)^2)$. At equal-clock halfway the first route still has $t=0$ and the second has $t=\tan(\epsilon/2)\tan(b/4)>0$. Thus one native line suffices in this paired experiment at positive retention. [Joint probability with a retained gate address](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7344766934)
 
 ## The height window for shrinking symmetric routes on the waist sphere {#ou-shrinking-equal-time-height-window}
 
