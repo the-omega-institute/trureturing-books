@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "81ee92b7b475faa2fffc86046e9c4fc0242db1dd",
-  "pinned_at": "2026-12-02T21:15:21Z",
+  "commit": "947c989078688061417e391c92ef802ddd968d2b",
+  "pinned_at": "2026-12-02T21:12:51Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1594,11 +1594,63 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_inverse_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 658,
+      "signature": "theorem translated_endpoint_inverse_norm (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) (hsingular : translationCoeff n u (1 - u (Fin.last (n + 1))) = 0) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_sqrt_slope": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_endpoint_sqrt_slope",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 123,
+      "signature": "theorem translated_endpoint_sqrt_slope (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_interior_inverse_norm": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_interior_inverse_norm",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 596,
+      "signature": "theorem translated_interior_inverse_norm (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) (1 - u (Fin.last (n + 1)))) (hsingular : translationCoeff n u c = 0) : let sample (t : ℝ) (w : Fin (n + 2) → ℝ) (i : Fin (n + 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_scaled_inverse_limit": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.NymanEndpointSamplingStability.translated_scaled_inverse_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:994d875bd2070b5a1e6318f387bba2dca702389769d668fabce61e97d685f9be",
+      "line": 549,
+      "signature": "theorem translated_scaled_inverse_limit (n : ℕ) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) {c : ℝ} (hc : c ∈ Ioc (0 : ℝ) (1 - u (Fin.last (n + 1)))) (hsingular : translationCoeff n u c = 0) : let D",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
       "kind": "theorem",
-      "statement_id": "sha256:e7e084e8c69f3213d78922fc5c85a1616424ea6c88854e0596506c37753d8f8a",
+      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
       "line": 817,
       "signature": "theorem positive_samples_collision_of_odd {n : ℕ} (hn : Even n) (hnpos : 0 < n) : ∃ k : Fin (n+1) → ℝ, StrictMono k ∧ (∀ i, k i ∈ Ioo (0 : ℝ) 1) ∧ ∃ w v : Fin (n+1) → ℝ, w ≠ v ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ v i) ∧ ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)"
     },
@@ -1606,7 +1658,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one",
       "kind": "theorem",
-      "statement_id": "sha256:e7e084e8c69f3213d78922fc5c85a1616424ea6c88854e0596506c37753d8f8a",
+      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
       "line": 786,
       "signature": "theorem positive_samples_identify_of_even_or_one {n : ℕ} (hn : n = 0 ∨ Odd n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) {w v : Fin (n+1) → ℝ} (he : ∀ i, multiplicityCoefficient (finiteMultiplicityWeights w) (k i) = multiplicityCoefficient (finiteMultiplicityWeights v) (k i)) : w = v"
     },
@@ -1614,7 +1666,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_injective_iff",
       "kind": "theorem",
-      "statement_id": "sha256:e7e084e8c69f3213d78922fc5c85a1616424ea6c88854e0596506c37753d8f8a",
+      "statement_id": "sha256:d3fda6624e0d3f4d8f032b8e64a30e8e3abb8b99d40c95397eef3d7c625acd3d",
       "line": 758,
       "signature": "theorem positive_samples_injective_iff {n : ℕ} (hnpos : 0 < n) (k : Fin (n+1) → ℝ) (hmono : StrictMono k) (hk : ∀ i, k i ∈ Ioc (0 : ℝ) 1) : Function.Injective (fun (w : Fin (n+1) → ℝ) i => multiplicityCoefficient (finiteMultiplicityWeights w) (k i)) ↔ (Lagrange.interpolate Finset.univ (depth ∘ k) (fun i => (1 + Real.sqrt (1 - depth (k i)))^2 / (depth (k i))^2)).coeff n ≠ 0"
     },
@@ -1623,7 +1675,7 @@
       "name": "D5.S3.Analytic.ShiftedXiPoisson.ShiftedPoissonSemigroup.xiReading_eq_zero_iff_nontrivial",
       "kind": "theorem",
       "statement_id": "sha256:cb5b35f3f879e3dcc08e75396f59afd4bb6a44b7058176a70ff34c2ff88285da",
-      "line": 40,
+      "line": 49,
       "signature": "lemma xiReading_eq_zero_iff_nontrivial (rho : ℂ) : xiReading rho = 0 ↔ Zeta23.IsNontrivialZero rho"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.endpoint_deficit_mass": {
@@ -1669,14 +1721,9 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.translated_sampling_classification",
       "kind": "theorem",
-      "statement_id": "sha256:585717c05ad52a4e4a46623bcc531ee6c511cb2db97868aa1e75b0accd79eee9",
+      "statement_id": "sha256:102b8cb9d4406ba554bf2822c32214403e0d07911396495a92330f64aeb1f4de",
       "line": 294,
-      "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b",
-      "axioms": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ]
+      "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b"
     },
     "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder",
