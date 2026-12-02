@@ -236,6 +236,18 @@ Below $\eta_1$ every report still determines the endpoint and parity. At $\eta_1
 
 At one zero ordinate, let $x_r,y_r$ be the arms' corresponding prime phase cosines multiplied by $2/\pi$. Left first reads the product of the left signs, and right first reads the negative of the product of the right signs. Thus the global parity contrast $\sum_g B_g(H)$ is the height-window mean of $(x_1x_2x_3+y_1y_2y_3)/2$. The equidistributed phases give positive jumps in the accumulated contrast at arbitrarily high ordinates. Hence even with shared endpoint reports, midpoint parity retains order information at arbitrarily large cutoffs. [Endpoint distances and signed-mass replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336903659)
 
+Global parity also gives the complete statistical observation of a worst-case instrument in this range. Put $S=\sum_g B_g(H)$ and let $Q_p$ be the average probability of parity $p=\pm1$ under the two orders. From each label's probability difference subtract $pS/Q_p$ times its average probability. The adjusted differences sum to zero in each parity, and each endpoint's net difference remains $O(R_H)$. Within that parity, join the chosen third-turn endpoint to the four coordinate axes and join the identity endpoint to the other three third-turn endpoints. Every edge of this tree can share a report. Its two internal vertices retain adjusted signed mass of order $\lambda_H$ of both signs.
+
+Root the tree at the identity. On each edge cancel the absolute net difference of the child subtree using the opposite sign at the parent. The finitely many demands are $O(R_H)$ and fit within the capacities of the internal vertices. Report the rest at its own endpoint and parity axis. Each report's probability difference divided by its average probability is now the class value $pS/Q_p$. Given parity, the remaining report has exactly the same conditional law under either order.
+
+For $\eta\ge\eta_1$ and $\varepsilon_2\le\varepsilon<\varepsilon_\times$, the trial count based on parity alone is therefore the worst-case count. The two average probabilities tend to $1/2$, giving information $(4+o(1))S(H)^2$. Along cutoffs with $S(H)\ne0$, the worst-case count for at least $75\%$ success under each order satisfies
+
+$$
+n_{75}(H) S(H)^2\ \longrightarrow\ (\Phi^{-1}(3/4))^2 .
+$$
+
+If $S(H)=0$, a worst-case channel gives identical report laws under the two orders. [Shared reports and the trial bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7336955504)
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
