@@ -80,6 +80,7 @@
     - [D.8.1 从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md)
   - [原生门词中的带标记素数频率](appendix-d-marked-native-words.md)
   - [D.9 谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
+  - [临界谱带宽上的素数幂权重](appendix-a-prime-weights-at-critical-bandwidth.md)
   - [D.10 有限凯莱标签的最小互信息](appendix-a-cayley-label-information.md)
 - [附录 E CKM 质量重线趋于正交时的过渡区](appendix-e.md)
 - [附录 F 有限谱的热迹与真空读数歧义](appendix-f.md)
