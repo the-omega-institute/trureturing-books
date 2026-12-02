@@ -1019,6 +1019,19 @@ $$
 $$
 Every entry agrees with the uniform equator. A monomial containing any odd coordinate exponent averages to zero on both sides. A polynomial through degree seven vanishing on every gate direction must therefore have zero uniform equator mean. The preceding observable $C$ attains $4/315$ at degree eight, which proves minimality. The assigned weights establish the lower bound. Predictions for uniformly sampled gate addresses require the actual path probabilities of hitting each direction.
 
+<a id="mirror-hexagram-antipodal-bridge-first-hit-counts"></a>
+
+**How does the actual first-hit distribution for uniform addresses compare with the [weights matching seven degrees of moments](#mirror-hexagram-first-equator-least-degree)?** `MODEL` Start at $+1$, draw each gate address independently and uniformly, and condition on arrival at $-1$ at the prescribed depth. Use short great-circle arcs to read the first equator hit.
+
+`ARGUED` Write $N_1$ for the [one-step address counts](#mirror-hexagram-uniform-two-step-source). A transition from $q$ to $b$ has multiplicity $N_1(bq^{-1})$. Keep a count for each current point and first-hit class. On first crossing into the southern hemisphere, count the nonzero coordinates of $q_0 b_{\rm sp}-b_0 q_{\rm sp}$ to assign the axis, face or body class. A first hit at an equatorial gate endpoint takes the axis class. Carry each assigned class through later transitions. Multiplying by the transition counts and summing gives the following gate-word counts at the south pole.
+
+| Bridge depth | Axis words | Face-diagonal words | Body-diagonal words |
+| --- | ---: | ---: | ---: |
+| Two steps | 96 | 0 | 48 |
+| Three steps | 6744 | 864 | 2952 |
+
+The two-step bridge has axis and body probabilities $2/3$ and $1/3$. Thus $\mathbb E n_1^4=7/27$, compared with $1/5$ on the uniform equator. Sign and permutation symmetries already match every moment through degree three. Degree four distinguishes this actual distribution. The three-step bridge has $1124,72,369$ words per individual axis, face and body direction respectively. The specified seventh-degree rule requires counts per direction in the ratio $40:32:27$. A deterministic history filter can retain at most two whole multiples, accepting $1680$ of the $10560$ bridges, a fraction $7/44$. With auxiliary randomized acceptance one can use all $72$ words per face direction, with accepted masses equivalent to $90,72,243/4$ words per axis, face and body direction. The conditional acceptance then reaches $63/352$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
