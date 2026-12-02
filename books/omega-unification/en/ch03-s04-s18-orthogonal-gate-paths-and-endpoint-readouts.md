@@ -105,6 +105,26 @@ How much of the fiber motion survives in the full record? On a leg with $B'\ne0$
 
 The constant-rate S-arc in the same section supplies a different clock experiment. Its two semicircles have half the diameter of the reference semicircle. Each takes half its time at a common speed, giving equal total times. This ratio uses no numerical value for $\pi$. In the gate experiment $210$ and $143$ label two distinct instructions. The equality holds for the resulting rotation, while a clock that advances once per instruction reads $2$ or $1$. Exact enumeration of the $64^2$ ordered pairs gives $287$ distinct composite rotations. Exactly $640$ words equal a single hexagram gate, with $10$ words per gate. Of those words, $144$ carry the input $1$ through three pairwise perpendicular spinors. These counts concern the bilateral rotations and the specified starting spinor.
 
+### Order information along equal-length bilateral paths {#ou-native-ordered-midpoint}
+
+At the unit seed, split the bilateral gate of §38.18 into left multiplication by $u_a$ and right multiplication by $\bar u_b$, where $u_a=(1,a)/2$ and $a,b\in\{-1,1\}^3$. Both orders reach the same spinor $u_a\bar u_b$ because the two actions commute. Join each pair of successive spinors by its short great-circle arc on the unit three-sphere. Left and right multiplications are isometries, and the endpoint inner product on each leg is $1/2$. With the same constant speed, the two paths have equal total clock times. The endpoint alone gives an identical report under every address distribution.
+
+Prepare the two addresses using the same zero ordinate for six primes. Let $c,d$ be the prime-weight vectors on the two arms. The leading correction relative to uniform address probability is $-\lambda_H(c^\top a+d^\top b)$, with remainder $O(R_H)$. For a fixed readout let $I$ be the mean square of the difference of leading scores under the two orders, evaluated at their common baseline. Write $m$ for the midpoint's sign triple. Left first gives $m=a$, and right first gives $m=-b$. The midpoint alone therefore gives $I_{\mathrm{mid}}=\|c+d\|^2$.
+
+Recording both the projective endpoint $g=[u_a\bar u_b]$ and the midpoint $[u_m]$ gives a bijection from the 64 addresses to a common set of 64 reports under either order. In the left-first coordinates $(m,b)$, the right-first input is $(-R_m b,-m)$, where $R_m$ is the rotation of imaginary quaternions by conjugation with $u_m$. This follows from $u_{-R_m b}=u_m\bar u_b\bar u_m$. The score difference is $(c+d)^\top m+(d+R_m^\top c)^\top b$. Uniform $m,b$ are independent with zero mean, and the mean of $R_m$ is zero. Hence
+
+$$
+I_{\mathrm{joint}}=\|c+d\|^2+\|c\|^2+\|d\|^2.
+$$
+
+The oriented midpoint Hopf vector $R_m i$ takes values $\pm j,\pm k$. The two triples giving each vector differ by right multiplication of their projective rotors by $[i]$. At fixed endpoint this pairs both $m$ and $b$ by $(x,y,z)\mapsto(-x,-xz,xy)$. The parity $p=xyz$ stays fixed, and each of $m,b$ retains one transverse component on averaging the pair. For the right-first left word, the average first applies a half turn about $i$ to the second $b$ in the pair, leaving the complementary transverse component. The rotation $R_m$ sends this component to a transverse axis if the two parities coincide and to $i$ if they differ. The parities are independent and balanced, and the complementary components are orthogonal within each parity class. This gives
+
+$$
+I_{(g,R_m i)}=\tfrac12c_1^2+\tfrac34(c_2^2+c_3^2)+(d_2^2+d_3^2)+c_2d_2+c_3d_3 .
+$$
+
+With only the line of $R_m i$, each fiber at fixed $g$ contains a whole midpoint parity class. The input sign means on the corresponding parity classes vanish for either order. Combining that line with the endpoint still gives $I=0$, and the probability difference between the orders is $O(R_H)$. Order information here comes from the registered midpoint and the prime distribution. The two paths still have equal arc lengths and total times in the specified constant-speed model. [First-order correction of six-prime frequencies](appendix-a-native-frame-return-tests.md#ou-native-prime-frequency-calibration)
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.
