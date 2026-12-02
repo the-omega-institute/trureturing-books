@@ -99,7 +99,7 @@ $$
 
 Since $s>w>0$, the minimum occurs at $t=1$. One attaining pair is $j$ and $(Di-k)/\sqrt{1+D^2}$. These probes are chosen for the seed. For closed Euclidean error balls, the collision radius again equals half the corresponding minimum chord.
 
-## Which integer states can execute both quarter-turn orders? {#ou-registered-quarter-turn-integer-words}
+## Which positive scalar inputs admit both quarter-turn orders? {#ou-registered-quarter-turn-integer-words}
 
 `MODEL` In the tangent frame of the rational right corner $t=m/n$, take primitive Gaussian legs $U=1+i$, $V=1+j$, $X=n+mi$, $Y=n+mj$, with $0<m<n$ coprime and $S=n^2+m^2$. A forward letter multiplies the integer quaternion state on the right. An inverse letter multiplies by the conjugate and divides by the squared norm, checking divisibility in all four coordinates. For a current state $\psi$, integer numerator $G$, positive denominator $p$ and next integer state $z$, one step means $\psi G=pz$. [The original integer right-step relation](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean#L25)
 
@@ -111,7 +111,7 @@ $$
 \frac{D}{S^2}\bigl(S^2,-2mn(n^2-m^2),2mnS,(n^2-m^2)^2\bigr).
 $$
 
-When $S$ is odd, $D$ is even and $D/S^2$ is even. When $S$ is even both $m,n$ are odd and all four components inside the parentheses are even. Thus the first inverse in $A$ succeeds in both cases. For all these slopes, quaternion multiplication gives $D(AB-BA)=2Db(i+aj)$. Both endpoints have scalar part $D(1+a^2)>0$ and squared norm $4D^2$. Since $b>0$, their rays differ. At $t=1/2$ the minimum is $50$ and the endpoints of $AB,BA$ are $(68,16,64,-32)$ and $(68,-64,16,-32)$. Their squared norms are both $10{,}000$ and their rays differ. This minimum is for the two written words on scalar inputs. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [Integer replay on all 1,259 reduced slopes with denominator at most 64](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py)
+When $S$ is odd, $D$ is even and $D/S^2$ is even. When $S$ is even both $m,n$ are odd and all four components inside the parentheses are even. Thus the first inverse in $A$ succeeds in both cases. For all these slopes, quaternion multiplication gives $D(AB-BA)=2Db(i+aj)$. Both endpoints have scalar part $D(1+a^2)>0$ and squared norm $4D^2$. Since $b>0$, their rays differ. At $t=1/2$ the minimum is $50$ and the endpoints of $AB,BA$ are $(68,16,64,-32)$ and $(68,-64,16,-32)$. Their squared norms are both $10{,}000$ and their rays differ. This minimum is for the two written words on scalar inputs. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [Integer replay on all 1,259 reduced slopes with denominator at most 64](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py) Run `python3 registered-quarter-turn-guards.py --max-denominator 64` from the program’s directory to check all 1,259 slopes.
 
 ## Recovering relative signed spin with one axial reading per pair {#ou-axial-paired-signed-spin}
 

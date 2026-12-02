@@ -75,6 +75,41 @@ $$
 
 A closest planar pair consists of a short-arc boundary point of the first cap and a point on the projected chord of the second. The negative term $-\cot(\nu/2-\epsilon)$ dominates the logarithmic derivative, so the optimal planar tilt is exactly zero. [Finite tilt and exact planar formula](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
 
+## How should two probes and their laboratory frame be chosen? {#ou-fiber-shared-single-rotor-frame}
+
+Read $Rj,Rk$ from one rotor preparation. The rotation balls are centered at the identity and a half-turn about $i$, with radii $\alpha-t,\pi-\alpha-t$. The same laboratory frame measures both columns. For each frame, minimize the maximum absolute difference across the six coordinates. Write $D_{\rm best}(\alpha,t)$ for the maximum of this clean box distance over laboratory frames.
+
+### Linear coefficient in any orthonormal frame {#ou-fiber-joint-frame-linear}
+
+At $t=0$ the balls touch at rotation angles $\pm\alpha$ about $i$. Write the contact columns as $p_\sigma=R_i(\sigma\alpha)j$ and $r_\sigma=R_i(\sigma\alpha)k$, with $\sigma=\pm1$. For any laboratory frame put $N_i(x)=\inf_{z\in\mathbb R}\|x+zi\|_\infty$. The joint box distance in that frame divided by $2t$ tends to
+
+$$
+\min_{\sigma=\pm1}\max\{N_i(p_\sigma),N_i(r_\sigma)\}.
+$$
+
+The two columns determine the rotation. A closest pair differs by an $O(t)$ relative rotation. The differentials of the two center distances require the normalized component along $i$ to have magnitude at least one. If the relative perturbation is $\xi i+A p_\sigma+B r_\sigma$, the linear column differences are $\xi r_\sigma-Bi$ and $-\xi p_\sigma+Ai$. The two axial corrections can be chosen independently, giving the quotient norm. A symmetric perturbation with slightly more than unit radial speed puts both reports inside the balls, and taking the slack to zero gives the matching bound. [Bounds in an arbitrary frame](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297555412)
+
+Put $d=\operatorname{dist}(2\alpha,(\pi/2)\mathbb Z)$. The optimal linear coefficient is $\cos(d/2)$. Align one axis with $i$. In its perpendicular plane, place the frame phase at the midpoint of the shorter arc between the two contact frames modulo $\pi/2$. Each contact is at distance $d/2$ from its nearest axis. If an arbitrary frame exceeded this coefficient at both contacts, each contact would have a report line within angle $d/2$ of a coordinate line. The angle between lines from different contacts stays at least $d$ away from $\{0,\pi/2\}$, contradicting the triangle inequality.
+
+### Finite gaps in the central and outer sectors {#ou-fiber-joint-frame-finite}
+
+Geodesic witnesses at both contacts also give the finite upper bound $2\sin t\cos(d/2)$. For each fixed $\alpha\in[\pi/8,7\pi/8]$, equality holds at sufficiently small positive $t$. Use the native axial frame on $[3\pi/8,5\pi/8]$. On the rest of the central sector, rotate the laboratory frame about $i$ by $\pi/4$. Half the difference of the rotated $jk$ block's off-diagonal entries reads $2ab\cos(\pi/4)-(a^2-b^2)\sin(\pi/4)$ for scalar and $i$ components $a,b$. The transverse terms cancel. Near the positive contact, the preparation constraints give an upper bound for the first report and a lower bound for the second, separated by $2\sin t\cos(\alpha-\pi/4)$. A signed permutation handles the other contact. For $\alpha>\pi/2$, exchanging the preparations and left-multiplying by the half-turn reduces the calculation to $\pi-\alpha$. [Exact finite value on the central sector](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297632925)
+
+For $0<\alpha<\pi/8$, every $0<t\le\alpha$ gives strictly less than $2\sin t\cos\alpha$. A frame can attain the geodesic witness bound only if it contains the $j$ or $k$ axis line. Replacing the second witness $a+bi$ by $\sqrt{a^2-x^2}+bi+xj$ keeps its preparation constraint and decreases every saturated difference. Taking $x$ of order $t$ and allowing either sign in the $j$ or $k$ perturbation bounds the loss below uniformly in a neighborhood of those frames. The native axial expansion supplies the matching order from above, giving a loss $\Theta(t^2)$. Exchanging the balls gives the corresponding result for $\alpha>7\pi/8$. [Strict finite deficit](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297700724) · [Quadratic deficit](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297786872)
+
+### Nonorthogonal probes {#ou-fiber-joint-probe-spacing}
+
+Replace $j,k$ by two unit directions in $i^\perp$ separated by $\delta\in(0,\pi)$. Their reports still determine the common rotation. The linear map from the transverse rotation to the two normal report components has determinant of magnitude $\sin\delta$. Both quotient norms can therefore still be attained independently. The optimum over laboratory frames is
+
+$$
+\cos(d_\delta/2),
+\qquad
+d_\delta=\min_{\eta\in\{0,\delta,-\delta\}}
+\operatorname{dist}(2\alpha+\eta,(\pi/2)\mathbb Z).
+$$
+
+The three phase differences come from selecting the same probe or exchanging probes across the contacts. If the probe angle can also be calibrated, take $\delta$ to represent $2\alpha$ modulo $\pi/2$ in $[\pi/4,3\pi/4)$. This attains coefficient one and gives $\sin\delta\ge1/\sqrt2$. For relative rotation angle $\theta$ and report box distance $D$, the bound $6D^2\ge4\sin^2(\theta/2)(1-|\cos\delta|)$ then gives a uniform error bound for recovering the rotation. [Nonorthogonal probes and rotation recovery](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297876739)
+
 ## How can the closed error threshold for finitely many adaptive exposures be computed? {#ou-fiber-finite-adaptive-threshold}
 
 Fix two candidate heights and a preparation scale, and use the four sign-corrected native single-gate settings to read the entries of $uW(h)^{\mathsf T}$. Here $u$ is a unit phase vector and $W(h)$ uses the [critical-line coordinates for four exposures](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height). Each candidate may have at most $r$ hidden resets, with a constant unit right phase in each segment. For actual critical-line zeros, assume classical RH. Let $n$ be the exposure limit and $\epsilon$ the closed error radius per entry.

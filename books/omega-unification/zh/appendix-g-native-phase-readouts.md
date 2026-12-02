@@ -75,6 +75,41 @@ $$
 
 平面最近对由第一球冠的短弧边界点与第二球冠的投影弦取得。对数导数由 $-\cot(\nu/2-\epsilon)$ 项支配，故平面最优倾角恰为零。 [有限倾角和精确平面式](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
 
+## 怎样同时选择两条探针和实验室标架？ {#ou-fiber-shared-single-rotor-frame}
+
+在同一旋子制备中读取 $Rj,Rk$，两转角球仍以恒等与绕 $i$ 的半转为中心，半径分别为 $\alpha-t,\pi-\alpha-t$。实验室的三条坐标轴共用于两条报告。把两份六坐标报告的最大绝对差最小化，得到该标架的清洁盒距。再在所有标架上取最大值，记为 $D_{\rm best}(\alpha,t)$。
+
+### 任意正交标架的首阶系数 {#ou-fiber-joint-frame-linear}
+
+两个球在 $t=0$ 时接触于绕 $i$ 的 $\pm\alpha$ 转角。记接触列为 $p_\sigma=R_i(\sigma\alpha)j$ 和 $r_\sigma=R_i(\sigma\alpha)k$，$\sigma=\pm1$。对任意实验室标架令 $N_i(x)=\inf_{z\in\mathbb R}\|x+zi\|_\infty$。固定标架的联合盒距除以 $2t$ 的极限是
+
+$$
+\min_{\sigma=\pm1}\max\{N_i(p_\sigma),N_i(r_\sigma)\}.
+$$
+
+两个已测列确定完整旋转。最近报告对的相对转动为 $O(t)$，两中心距离的微分要求沿 $i$ 的归一化分量绝对值至少为一。若相对扰动写为 $\xi i+A p_\sigma+B r_\sigma$，两列的一次变化为 $\xi r_\sigma-Bi$ 和 $-\xi p_\sigma+Ai$。两个多余的 $i$ 分量可独立调整，所以出现商范数。取所需径向速度略大于一并对称扰动两个球面报告，最后让余量趋零，可达到此界。 [任意标架的下界与构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297555412)
+
+令 $d=\operatorname{dist}(2\alpha,(\pi/2)\mathbb Z)$。最优首阶系数为 $\cos(d/2)$。将 $i$ 对准一条坐标轴，在其垂直平面内，把坐标轴相位取在两接触标架模 $\pi/2$ 的最短弧中点。两个接触标架离最近轴均为 $d/2$。若任意标架在两个接触点都超过该值，每个接触点必有一条报告方向距某个坐标轴小于 $d/2$。跨接触方向之间的射影夹角距 $\{0,\pi/2\}$ 至少为 $d$，与角距三角不等式矛盾。
+
+### 有限角间隙的中心带和两侧 {#ou-fiber-joint-frame-finite}
+
+两接触测地线上的试验对也给出有限上界 $2\sin t\cos(d/2)$。对每个固定 $\alpha\in[\pi/8,7\pi/8]$，充分小的 $t>0$ 下有等号。在 $[3\pi/8,5\pi/8]$ 选原生轴向列。在其余中心带内绕 $i$ 将实验室标架转 $\pi/4$。转后 $jk$ 块的两个非对角元之差的一半读取 $2ab\cos(\pi/4)-(a^2-b^2)\sin(\pi/4)$，其中 $a,b$ 是旋子的实部和 $i$ 分量。横向项在该读数中消去。在正接触附近，两个球的角预算分别给出该读数的上界和下界，差恰为 $2\sin t\cos(\alpha-\pi/4)$。负接触由带符号置换处理。对 $\alpha>\pi/2$，交换两球并左乘半转，归到 $\pi-\alpha$ 的计算。 [中心带的精确有限值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297632925)
+
+当 $0<\alpha<\pi/8$ 时，所有 $0<t\le\alpha$ 都严格低于 $2\sin t\cos\alpha$。要达到测地线试验的上界，标架中必须有 $j$ 或 $k$ 坐标线。只需将第二球的试验旋子 $a+bi$ 换成 $\sqrt{a^2-x^2}+bi+xj$，即可保持同一转角预算并缩小所有饱和差值。若令 $x$ 与 $t$ 同阶，并同时允许沿 $j$ 或 $k$ 和两个符号作扰动，邻近这些标架的一致下界给出损失 $\Theta(t^2)$。固定原生标架的展开给出同阶上界。交换两球得到 $\alpha>7\pi/8$ 的对应陈述。 [有限严格损失](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297700724) · [二阶损失](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297786872)
+
+### 允许非正交探针时 {#ou-fiber-joint-probe-spacing}
+
+把 $j,k$ 换成 $i^\perp$ 内夹角为 $\delta\in(0,\pi)$ 的两个单位方向。两个报告依旧确定共同旋转。横向扰动到两条报告法向分量的线性映射有行列式绝对值 $\sin\delta$，所以首阶商范数仍可独立取到。最佳标架的系数为
+
+$$
+\cos(d_\delta/2),
+\qquad
+d_\delta=\min_{\eta\in\{0,\delta,-\delta\}}
+\operatorname{dist}(2\alpha+\eta,(\pi/2)\mathbb Z).
+$$
+
+三个相位差来自跨接触选择同一探针或交换探针。若探针夹角也可校准，取 $\delta$ 为 $2\alpha$ 模 $\pi/2$ 在 $[\pi/4,3\pi/4)$ 内的代表，便达到系数一，并有 $\sin\delta\ge1/\sqrt2$。若两旋转的相对转角为 $\theta$，两组报告的盒距 $D$ 满足 $6D^2\ge4\sin^2(\theta/2)(1-|\cos\delta|)$，所以该探针选择同时给出统一的旋转恢复误差界。 [非正交探针和条件数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297876739)
+
 ## 怎样核定有限次自适应曝光的闭误差阈值？ {#ou-fiber-finite-adaptive-threshold}
 
 固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。实际临界线零点的制备采用经典 RH。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。

@@ -996,4 +996,4 @@ $$
 
 ## 相关转角的计时 {#ou-isotropic-correlated-turns}
 
-[阅读相关转角的计时推导](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details)。
+在短弧支路 $0<a<\pi/4$ 上，若转角余弦均值为零且方差为正，每对弧的平均超额严格为正，二阶矩给出锐的上下界。[阅读相关转角的计时推导](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details)。
