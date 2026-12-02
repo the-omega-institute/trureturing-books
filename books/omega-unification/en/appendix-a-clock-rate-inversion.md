@@ -172,6 +172,33 @@ For $E>M$, the trip at speed $v_E$ takes $T_E=\int_0^L ds/v_E(s)$. This duration
 
 If $T_*=\infty$, these moving schedules cover every finite feasible duration. If $T_*<\infty$, the set where $N=M$ has zero arclength and $1/v_M$ is integrable. Now $t(s)=\int_0^s du/v_M(u)$ is absolutely continuous and maps that set to a set of times of measure zero. Its inverse is Lipschitz since $v_M\le cM$, and has speed $v_M$ almost everywhere else. It attains the bound at $T_*$. For $T\ge T_*$, wait an additional $T-T_*$ at any point of maximum lapse. The clock ticks there at $\dot\tau=M$ and still attains equality, giving $V(T)=MT-H(M)$ on this part of the curve. For example, if $N(s)=M-as$ with $a>0$ and $M>aL$, then $1/v_M$ grows like $s^{-1/2}$ near the start, where the clock can spend the extra time. A plateau of positive length at the maximum gives $T_*=\infty$.
 
+**Which derivative detects the onset of optimal waiting?** `ARGUED` Suppose the lapse attains $M$ only at one or both endpoints. At each maximizing endpoint $j$, measure arclength $r$ inward and assume $M-N=a_j r+o(r)$ with $a_j>0$. Then $1/v_M$ grows like $r^{-1/2}$ there, so $T_*$ is finite. At $T_*$ the clock completes the critical traversal with zero waiting time. For $T>T_*$ it spends a total time $T-T_*$ at maximum lapse. If both endpoints attain $M$, every split of that wait between them gives the same optimal reading.
+
+Write $F(E)=T_E$, $q=E-M>0$ and $S=\sum_j a_j^{-1}$. Differentiating the travel-time integral with respect to $E$ gives
+
+$$
+-F'(E)=\int_0^L\frac{N}{c(E^2-N^2)^{3/2}}\,ds,\qquad
+F''(E)=\int_0^L\frac{3EN}{c(E^2-N^2)^{5/2}}\,ds .
+$$
+
+The leading contribution comes from distances of order $q/a_j$ from the maximizing endpoints. Set $r=qu/a_j$. For fixed $u$, $(E^2-N^2)/q\to 2M(1+u)$. In a fixed small neighborhood, $a_jr/2\le M-N\le 2a_jr$. After rescaling, the integrands for $-\sqrt q\,F'$ and $q^{3/2}F''$ are bounded by constants times $(1+u)^{-3/2}$ and $(1+u)^{-5/2}$, respectively. These powers integrate to $2$ and $2/3$ on the half-line. On the rest of the route the lapse stays uniformly below $M$, so its scaled contributions vanish. Dominated convergence and addition over the maximizing endpoints give
+
+$$
+-\sqrt q\,F'(M+q)\longrightarrow B,\qquad
+q^{3/2}F''(M+q)\longrightarrow B/2,\qquad B=\frac{S}{c\sqrt{2M}} .
+$$
+
+Put $\delta=T_*-T$. Integrating $-F'$ gives $\delta\sim2B\sqrt q$. The linear example above checks the constant directly. Integrating for $N=M-as$ gives $caF(E)=\operatorname{arcosh}(E/(M-aL))-\operatorname{arcosh}(E/M)$. The first term is smooth at $E=M$, and the second is asymptotic to $\sqrt{2q/M}$.
+
+On the moving branch $H'(E)=F(E)=T$, so differentiating $V(T)=ET-H(E)$ gives $V'(T)=E$. Integrating $E(t)-M$ from $T$ to $T_*$, with $E(t)=F^{-1}(t)$, gives the cubic gap below the waiting line,
+
+$$
+MT-H(M)-V(T)=\frac{Mc^2}{6S^2}\,\delta^3+o(\delta^3)
+\qquad (T\uparrow T_*) .
+$$
+
+On the moving branch $V''=1/F'\sim-\delta/(2B^2)$ and $V'''=-F''/(F')^3\to Mc^2/S^2$. The waiting branch is affine. At the join $V'(T_*)=M$ and $V''(T_*)=0$. The bounded third derivatives on either side give a locally Lipschitz second derivative across the join by the mean value theorem. Thus $V$ is locally $C^{2,1}$. The third derivative first distinguishes the branches, with one-sided values $Mc^2/S^2$ on the left and zero on the right. Given $M,c$, the jump determines the sum of reciprocal slopes $S$. When both endpoints attain the maximum, their individual slopes cannot be recovered from the jump alone.
+
 Write $\mu=N_*ds$, so $\mu(I)$ is the length of the stretches with $N(s)\in I$ for each rate interval $I$. Its total mass is $L$, and continuity makes $M$ the upper endpoint of its support. The quantities $T_0,T_E,T_*,H(E)$ above are integrals against $\mu$. Thus equal measures give equal feasible domains and equal maximum readings throughout.
 
 Conversely, suppose both routes have the same feasible domain and reading curve. For each $E$ above both maximum lapses, the bound and its attainment at $T_E$ give

@@ -97,3 +97,28 @@ $$
 $$
 
 零附近的积分对 $z$ 是整函数。在 $X\ge1$ 减去 $F_\lambda(1)$ 后，假设使该积分在 $\operatorname{Re}z>1/2$ 全纯。加回 $F_\lambda(1)/(z-1)$ 恢复原式。于是该半平面中只有 $z=1$ 能成为极点。若存在非平凡零点 $\rho$ 且 $\operatorname{Re}\rho>1/2$，$F_\lambda(\rho)$ 中两个幂的模不同，且 Gamma 因子非零。零点处的极点无法消去，产生矛盾。函数方程排除左半边的非平凡零点。固定正观测时间的模态读数 $e^{-t\Phi_N(\lambda)}$ 也给出同一判据，因为在其正的极限值附近，$-\log(y)/t$ 有有界导数。
+
+## 正 θ 尺度混合如何平滑素数幂钟 {#ou-actual-positive-theta-clock}
+
+`ARGUED` 对网格 $X$ 使用 $Xe^t$，再对所得的钟指数作正权平均。这相当于叠加各个网格的跳跃速率，保留每个速率的非负性。若 $t$ 由有界区间内的分布给出，并按 $e^{t/2}$ 重新加权，则某一临界线频率 $\gamma$ 的误差项按原分布的特征函数 $\chi(\gamma)$ 缩减。令 $t$ 为若干独立公平二点位移之和，第 $j$ 个位移取 $0$ 或 $\pi/\gamma_j$，便可精确消去指定的有限组频率。对 $\operatorname{Re}z>1/2$，每个乘子 $1+e^{(z-1/2)\pi/\gamma_j}$ 仍非零。因此这种有限消频保留前节的单模态 RH 判据。
+
+固定的有界尺度区间容纳不了所有频率。设区间长度为 $L$，把它平移到零的两侧。$\chi$ 是整函数，满足 $\chi(0)=1$ 及 $\log|\chi(z)|\le L|\operatorname{Im}z|/2$。若消去了高度 $R$ 以下的 $D(R)$ 个不同正频率，Jensen 公式在半径 $eR$ 的圆上给出 $2D(R)\le LeR/\pi$。RH 下的零点计数余项 $O(\log R/\log\log R)$ 限制了各个零点的重数，联合主项 $R\log R/(2\pi)$ 得到 $D(R)\gg R\log\log R$。因此固定 $L$ 至少留下一个非零的前导 Fourier 系数。这个系数排除了固定正能量上全序列的 $o(N^{-1/2})$ 误差。 [Carneiro、Chandee 与 Milinovich，*A note on the zeros of zeta and $L$-functions*，定理 1](https://arxiv.org/pdf/1503.00955)
+
+采用第 3 章的正偶 Jacobi θ 密度可在无界尺度区间中实现全频消除。令 $K$ 为归一化前的偶核，取其 Mellin 表示为 $\int_{\mathbb R}K(t)e^{(z-1/2)t}dt=\xi(z)$。具体写法是 $K=Q''-Q/4$，其中 $Q(t)=e^{t/2}\sum_{n\ge1}e^{-\pi n^2e^{2t}}$。θ 倒换使 $K$ 为偶函数。在 $t\ge0$，$K$ 的逐项系数为 $4b^2-6b$，其中 $b=\pi n^2e^{2t}\ge\pi$，所以核为正且两端双指数衰减。对 $\operatorname{Re}z>1$ 做两次分部积分并令 $x=e^{2t}$ 直接得到 $\xi(z)$，再延拓到全平面。 [第 3 章的正 θ 位移](ch03-s04-s11-composable-smoothing-windows.md#ou-fejer-exponential-clock-stability) · [已冻结的 Fourier 恒等式](lean:D5/S3/Analytic/Fourier/XiThetaTransform.source_theta_fourier_eq_xi)
+
+用密度 $e^{t/2}K(t)/\xi(1)$ 对网格 $Xe^t$ 的钟指数取平均。代换 $Y=Xe^t$ 表明 Mellin 被积函数多出 $\xi(z)/\xi(1)$。它消去 $-\zeta'/\zeta$ 在所有非平凡零点处的极点。竖直带中的衰减可直接用恒等式
+
+$$
+\xi(z)\frac{\zeta'(z)}{\zeta(z)}
+=\frac{z(z-1)}2\pi^{-z/2}\Gamma(z/2)\zeta'(z)
+$$
+
+和 Stirling 公式。$z=1$ 给出的连续极限保持原值。令 $C=(\zeta'/\zeta)(1/2)>0$，由 $\xi'(1/2)=0$ 可得 $C=(\log\pi-\psi(1/4))/2$，这里 $\psi$ 是 digamma 函数。在每个网格 $Y$ 的跳跃钟上加正热漂移 $C\lambda/(2\sqrt{\pi Y})$。混合后的漂移正好消去 $z=1/2$ 的留数。消除临界带内极点只用 $\xi$ 包含这些零点。将反演直线继续左移到 $\operatorname{Re}z=-3/4$。$f_\lambda(s)$ 的 $s^{1/2}$ 系数是 $-\lambda(m^2+\lambda/2)$，给出 $F_\lambda$ 在 $-1/2$ 处的留数。在有界能量区间上，补偿后的钟指数相对连续极限的超量为
+
+$$
+\frac{\lambda(m^2+\lambda/2)\xi(-1/2)(\zeta'/\zeta)(-1/2)}{2\sqrt\pi\,\xi(1)}X^{-3/2}+O(X^{-7/4})。
+$$
+
+对固定 $\lambda>0$，该系数为正。$\xi(-1/2)=\xi(3/2)>0$，函数方程给出 $(\zeta'/\zeta)(-1/2)=\log(2\pi)-\pi/2-\psi(3/2)-(\zeta'/\zeta)(3/2)>0$。前三项用 $\log(2\pi)>7/4$、$\pi/2<11/7$ 和 $\psi(3/2)=2-\gamma_{\rm E}-2\log2<1/6$，最后一项由 Mangoldt 级数为正。
+
+在整数版实现中，把尺度位移截到 $|t|\le L_X$，其中 $L_X=\log\log X+O(1)$。双指数尾可使重归一化造成的误差小于任意预定逆幂。对每个保留的 $Y=Xe^t$，用它两侧的整数网格作正线性内插，权重使平均网格仍为 $Y$。原无穷素数和的二阶导数为 $O(\log(2Y)/Y^2)$，由前节求导估计同样分开 $n\le Y$ 与 $n>Y$ 得到。积分内插误差是 $O(X^{-2}\log(2X))$，因为 θ 位移具有全部指数矩。最小网格为 $Xe^{-L_X}$ 量级，每个整数网格再在平方处截断素数幂，截断误差仍低于上述幂率。有限个整数网格上的正权混合保持该系数和余项。
