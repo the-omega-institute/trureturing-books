@@ -501,6 +501,31 @@ To compute the coefficient, write $J_v(w)=v\times w$. The uniform mean of a sing
 
 The quadratic coefficients of the full projective report determine $sI_3-dc^\top$. Its trace is $2s$, which gives the outer product $dc^\top$. With magnitudes fixed at the registered prime weights, the outer product determines the six signs up to simultaneous reversal of both arms. Reporting only seed fidelity groups the endpoints into the identity, the three half turns, and the other eight rotations. Their quadratic probability increments are $\lambda_H^2(s,-s,0)/8$. The mod-four divisibility flag merges the first two classes and cancels the quadratic term. More precisely, if $\mu_L,\mu_R$ are the means of the products of the three signs on each arm, independence gives pass probability $(1+\mu_L\mu_R)/2=1/2+O(R_H^2)$. These comparisons use the fixed unit-seed readout. The arithmetic remainder comes from frozen classical RH and the Landau estimate. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
+#### Sample size for the quadratic endpoint signal {#ou-native-projective-quadratic-testing}
+
+With independent zero-ordinate preparation and a fixed sign orientation on each arm, there are 32 leading classes. Simultaneously reversing the two triples leaves the outer product unchanged. For a pair of candidates write $X=dc^\top-d'c'^\top$ and $A=(\operatorname{tr}X)I-X$. Their leading probability difference is $\lambda_H^2\operatorname{tr}(AM_g^\top)/16$. Weighting the squared coefficient by the reciprocal baseline gives
+$$
+I(X)=\sum_g\frac{\bigl(\operatorname{tr}(AM_g^\top)/16\bigr)^2}{p_0(g)}
+=\frac{2\|X\|_F^2-\|\operatorname{diag}X\|_2^2+(\operatorname{tr}X)^2}{8}.
+$$
+The matrix entries have squared sum $4$ on $A_4$. On $V_4$ only the diagonal entries survive, also with squared sum $4$. Thus the weighted sum is $(2\|A\|_F^2-\|\operatorname{diag}A\|_2^2)/8$. The trace transformation adds $(\operatorname{tr}X)^2$ to the diagonal norm square and leaves the off-diagonal squares fixed.
+
+The sharp minimum over distinct classes is
+$$
+I_*=\frac{\log^2 2}{2}\sum_{q\in\{7,11,13\}}\frac{\log^2 q}{q}.
+$$
+Equality holds precisely for flipping the prime-$2$ bit, modulo simultaneous reversal. A single flip changes one row or column of the outer product. Its trace-square term cancels the diagonal subtraction, giving $c_i^2\|d\|_2^2$ for a left flip and $d_j^2\|c\|_2^2$ for a right flip.
+
+For multiple flips choose the representative of the relative mask with at most three bits. Each matrix entry with one of its two bits flipped changes by twice its magnitude. The first two terms of $I$ contribute $d_i^2c_j^2$ for each changed off-diagonal entry and half that for each changed diagonal entry. With at least five changed entries, use $I\ge(5-3/2)(0.490\cdot0.710)^2$. The remaining case flips one bit on each arm. Four entries change, at most two on the diagonal, and at least one changed off-diagonal entry lies outside the first column. If the flipped column is the first, use the two other columns of the flipped row. Otherwise use the two other rows of the flipped column. Thus $I\ge(2\cdot0.490^2+0.630^2)0.710^2$. Both bounds and the right-flip bound $0.710^2(0.490^2+0.630^2+0.710^2)$ exceed $3(0.491\cdot0.736)^2$, which bounds $I_*$ from above. The decimals follow from the positive series for $\log p$ with ratio $(p-1)/(p+1)$ and a geometric tail bound.
+
+For two distinct leading classes the affinity is
+$$
+\sum_g\sqrt{P(g)Q(g)}=1-\frac{\lambda_H^4}{8}I(X)+o(\lambda_H^4).
+$$
+This follows from the squared difference of the square roots and $R_H=o(\lambda_H^k)$ for each fixed $k$. Let $A_{\max}$ be the largest affinity across classes. Maximum likelihood over the 64 oriented laws returns a wrong class with probability at most $62A_{\max}^n$, by the square-root likelihood ratio bound. The closest pair gives a minimax lower bound $A_{\max}^{2n}/4$. For large $H$ and $0<\varepsilon\le1/8$, the required number of trials therefore has order $(\log H)^4\log(1/\varepsilon)$.
+
+For shared-ordinate preparation the difference between candidates is $O(R_H)$ on the positive baseline. The corresponding affinity deficit is $O(R_H^2)$. Distinguishing such a pair at error $\varepsilon$ requires at least order $R_H^{-2}\log(1/\varepsilon)$ samples whenever the pair is distinguishable. The same lower bound applies to simultaneous reversal within one class under independent preparation. These estimates use the fixed unit-seed readout, with classical RH and the sharp-cutoff Landau bound only for the upstream arithmetic remainder.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
