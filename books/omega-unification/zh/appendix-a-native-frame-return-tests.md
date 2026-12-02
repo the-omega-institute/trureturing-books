@@ -459,7 +459,7 @@ $$
 若改为对每次抽样的地址应用固定确定性映射 $f$，不同地址可返回同一个标签。此时首项差变成均匀地址下的条件平均 $\mathbb E[d\mid f]$，似然展开中的平方分离量变成
 $$
 I_f=\|\mathbb E[d\mid f]\|_2^2,\qquad
-I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f](\omega)\bigr)^2 .
+I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f]\bigl(\omega\bigr)\bigr)^2 .
 $$
 这是把候选概率在每个纤维内求和后再作相同的二次展开。若两条不同地址被合并，选出一位在两地址上符号相反的素数位。比较只翻转该位的两个候选，首项差为 $d=2c_p\omega_p$，所以 $I=4c_p^2$。同一标签上的两个 $d$ 值相差 $4c_p$，无论共同均值为何，这两项合计至少损失 $(4c_p)^2/(2\cdot64)=I/32$。因此保留全部二元首项信息的逐次映射必须区分全部 64 个地址。该结论的观测模型固定了原生重标记、抽样和标签映射。冻结的经典 RH 用于统一地址余项。[六素数频率的一阶校正](#ou-native-prime-frequency-calibration)
 

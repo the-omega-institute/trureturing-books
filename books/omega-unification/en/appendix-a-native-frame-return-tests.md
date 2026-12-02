@@ -459,7 +459,7 @@ The span of leading differences has dimension exactly 12. Move a prime's edge ch
 A fixed deterministic map $f$ applied to each draw can merge distinct addresses into one label. The leading difference then becomes the conditional mean $\mathbb E[d\mid f]$ under the uniform address law. The squared separation in the likelihood expansion becomes
 $$
 I_f=\|\mathbb E[d\mid f]\|_2^2,\qquad
-I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f](\omega)\bigr)^2 .
+I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f]\bigl(\omega\bigr)\bigr)^2 .
 $$
 This follows by summing candidate probabilities in each fiber before taking the same quadratic expansion. If two addresses merge, choose a prime bit whose signs differ between them. Compare the candidates that differ by flipping just that bit. The contrast is $d=2c_p\omega_p$, giving $I=4c_p^2$. The two merged values differ by $4c_p$. Against any common mean, these entries alone incur a loss of at least $(4c_p)^2/(2\cdot64)=I/32$. A per-draw map retaining all leading binary information must therefore distinguish all 64 addresses. The result uses the registered native relabelings, independent sampling, and a fixed label map. Frozen classical RH supplies the uniform address remainder. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
