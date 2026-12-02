@@ -1,5 +1,7 @@
 # 有限门词的镜像对比度与整数中心
 
+<a id="平方范数三十的枢纽能否达到单位对比度"></a>
+
 由[两种镜像输出的共同闭包](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-mirror-joint-reachability)给出的上确界，可以同有限门词实际达到的对比度比较。
 
 ## 只能逼近满幅的有理射线例子 {#hub-ou-ray-congruence-obstruction}
