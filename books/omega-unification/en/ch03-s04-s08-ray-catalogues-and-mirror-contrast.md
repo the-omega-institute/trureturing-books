@@ -1029,6 +1029,16 @@ $$
 
 If the particular $h$ is disclosed before compression, one bit suffices. Group the axes by the sign of $n\cdot(Ai+Bh)$, assigning zero terms arbitrarily. The triangle inequality is now an equality for this $h$. With no axis label retained the two marker mixtures agree by sign symmetry. The six-label and one-bit requirements correspond to different disclosure times.
 
+<a id="mirror-hexagram-coherent-path-sum"></a>
+
+**What endpoints do one and two rounds of the [64 gates](#mirror-pole-marking-hexagram-hours) give when the gate labels remain coherent and are then erased?** `MODEL` Use the 12 projective Hurwitz rotor classes, forming the tetrahedral group $A_4$, as an orthonormal program basis. Start at its identity. At each step prepare a fresh control in the uniform superposition of the 64 left and right trigram labels, apply the controlled update $q\mapsto lqr^{-1}$ and project that control back onto its initial superposition. Read the program conditioned on success at every projection. The unnormalized one-step operator is $K=(1/64)\sum_{l,r}U_{l,r}$.
+
+`ARGUED` Let $H$ be the Klein four subgroup of $A_4$. The eight projective trigram rotors uniformly fill the two nonidentity cosets of $A_4/H$. For $m\ge1$ put $t=4^{-m}$. The sums of amplitudes in the three cosets are $\pi_0=(1+2t)/3$ and $\pi_1=\pi_2=(1-t)/3$. Amplitudes add over ordered gate histories. The one-step quotient increment has mean $1/4$ under either nontrivial character, and the four program labels within each coset have equal weight. Each actual label has amplitude $\pi_j/4$. The probability of successful erasure at every step is therefore
+$$
+S_m=\frac14\sum_j\pi_j^2=\frac{1+2\cdot16^{-m}}{12}.
+$$
+In the retained subensemble, the three Hopf coordinate-line probabilities are $\pi_j^2/\sum_k\pi_k^2$. One step gives $S_1=3/32$ and line probabilities $(2/3,1/6,1/6)$. Two steps give $S_2=43/512$ and probabilities $(18/43,25/86,25/86)$. Tracing out the gate labels without coherent projection gives a probability mixture of label histories with line probabilities $\pi_j$. The specified gate weights and control readout define this finite path sum.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
