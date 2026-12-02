@@ -644,6 +644,19 @@ $$
 $$
 因此对球内每条分段光滑路径 $c$，其对数传递与端点势差之间的误差至多为 $\tfrac12 B\int |c\wedge dc|$，径向路径的误差恰为零。单位切向上的最大误差至多 $Br/2$。二维圆盘上的 $\alpha=B(x\,dy-y\,dx)/2$ 表明即使另选势函数，统一界也不能改小。沿半径 $\rho<r$ 的圆积分，任意梯度积分均为零，而 $\oint\alpha=B\pi\rho^2$。除以周长再让 $\rho\uparrow r$，给出同一最坏下界 $Br/2$。这里控制的是既定模型下无穷小比较的面积归一化误差；有限仪器读数要推断这个界，还须给出尺度误差的控制。
 
+<a id="ou-native-right-bend-finite-resolution"></a>
+
+**测量一条有限直角闭路，怎样估计顶点处的传递误差？** 在[径向势的误差估计](#ou-native-right-bend-rate-stability)的欧氏坐标平面中，以原点为直角顶点，做两直角边均长 $h$ 的三角形。记 $K(x)=(d\alpha)_x(e_1,e_2)$。设 $K$ 的 Lipschitz 常数至多为 $H$，实测对数环路因子为 $z=\int_{\triangle}K\,dA+\eta$，$|\eta|\le\epsilon$。于是 $2z/h^2$ 估计 $K(0)$。
+
+`ARGUED` 单条闭路读数的最坏绝对误差恰有上确界
+$$
+\frac{2\epsilon}{h^2}+C Hh,\qquad
+C=\frac{1+\log(1+\sqrt2)/\sqrt2}{3}.
+$$
+第一项来自面积归一化。第二项是 $H$ 乘以三角形上到顶点的平均距离。用极坐标积分得该距离为 $(2h/3)\int_0^{\pi/2}(\cos\theta+\sin\theta)^{-3}d\theta=Ch$。给定同一数据 $z$，令 $K_\pm(x)=2z/h^2\pm[2\epsilon/h^2+H(Ch-|x|)]$，分别选噪声 $\mp\epsilon$。二者都给出指定的 $z$，顶点值关于估计量对称且达到界。若要求 $K$ 光滑，用光滑近似替换 $|x|$ 并减去其面积平均，即可使顶点值任意逼近两端。这也证明任意只用这一标量读数的估计方法都不能改善统一误差界。
+
+若 $H,\epsilon>0$ 且容许相应尺度，误差最小时的边长为 $h_*=[4\epsilon/(CH)]^{1/3}$。进一步缩小直角会增大噪声项。在一个顶点上测得的这个分量，只有在别的位置和正交平面也独立得到约束后，方可用于整个区域的钟速势误差估计。
+
 <a id="ou-native-regional-congruence-clock"></a>
 
 **选定一群携钟观察者后，怎样判断光频传递能否只由端点钟速决定？** `MODEL` 在四维洛伦兹时空取 $c=1$，度量符号为 $(-,+,+,+)$。设 $u$ 是观察者的光滑未来单位四速度场。记 $u^\flat=g(u,\cdot)$，$h=g+u^\flat\otimes u^\flat$ 是空间投影度量。令 $a_b=u^c\nabla_c u_b$ 为加速度，$\Theta=\nabla_c u^c$ 为膨胀率，$\sigma$ 为速度梯度在观察者空间投影后的对称无迹部分（剪切）。考虑[光频守恒实验](#ou-native-redshift-relay-sphere)所需的正钟速场 $L$，即沿每条仿射零测地线保持 $L\nu$ 恒定。
@@ -704,19 +717,6 @@ $$
 \eta_*=\frac12\left(\frac{\log2}{\sqrt2}-\frac{2\log3}{3\sqrt3}\right)\simeq0.0336365 .
 $$
 $\eta<\eta_*$ 时两组相容区间互不相交；等号时 $V(2)$ 与 $V(3)$ 的中点就是同一份相容记录。这是本例仅用 $b_3$ 时容限的约 $135.47$ 倍。对于实际的三处失谐读数，应先把原始测量及有限高度误差传播到系数上；这里的尖锐性针对传播后允许独立变化的系数区间。
-
-<a id="ou-native-right-bend-finite-resolution"></a>
-
-**测量一条有限直角闭路，怎样估计顶点处的传递误差？** 在[径向势的误差估计](#ou-native-right-bend-rate-stability)的欧氏坐标平面中，以原点为直角顶点，做两直角边均长 $h$ 的三角形。记 $K(x)=(d\alpha)_x(e_1,e_2)$。设 $K$ 的 Lipschitz 常数至多为 $H$，实测对数环路因子为 $z=\int_{\triangle}K\,dA+\eta$，$|\eta|\le\epsilon$。于是 $2z/h^2$ 估计 $K(0)$。
-
-`ARGUED` 单条闭路读数的最坏绝对误差恰有上确界
-$$
-\frac{2\epsilon}{h^2}+C Hh,\qquad
-C=\frac{1+\log(1+\sqrt2)/\sqrt2}{3}.
-$$
-第一项来自面积归一化。第二项是 $H$ 乘以三角形上到顶点的平均距离。用极坐标积分得该距离为 $(2h/3)\int_0^{\pi/2}(\cos\theta+\sin\theta)^{-3}d\theta=Ch$。给定同一数据 $z$，令 $K_\pm(x)=2z/h^2\pm[2\epsilon/h^2+H(Ch-|x|)]$，分别选噪声 $\mp\epsilon$。二者都给出指定的 $z$，顶点值关于估计量对称且达到界。若要求 $K$ 光滑，用光滑近似替换 $|x|$ 并减去其面积平均，即可使顶点值任意逼近两端。这也证明任意只用这一标量读数的估计方法都不能改善统一误差界。
-
-若 $H,\epsilon>0$ 且容许相应尺度，误差最小时的边长为 $h_*=[4\epsilon/(CH)]^{1/3}$。进一步缩小直角会增大噪声项。在一个顶点上测得的这个分量，只有在别的位置和正交平面也独立得到约束后，方可用于整个区域的钟速势误差估计。
 
 <a id="ou-native-finite-height-prime-alias"></a>
 
