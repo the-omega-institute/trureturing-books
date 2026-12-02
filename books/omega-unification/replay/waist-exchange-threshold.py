@@ -4,10 +4,13 @@ Each symmetric pair contributes to two cells of the joint law and has zero charg
 Each directed cell has unit charge. The stored support and dual potentials certify
 the optimum without a numerical optimizer. Address bits are ordered from -1 to +1.
 """
+import json
+from fractions import Fraction
 from itertools import combinations, product
 from math import prod
+from pathlib import Path
 
-from flint import acb, arb, ctx, fmpq_mat
+from flint import acb, arb, arb_poly, ctx, fmpq_mat
 
 PRIMES = (2, 3, 5, 7, 11, 13)
 ADDRESSES = list(product((-1, 1), repeat=6))
@@ -64,9 +67,13 @@ def outputs(spin):
             for word in ADDRESSES]
 
 
+def prime_means(index):
+    height = acb.zeta_zero(index).imag
+    return [(height * arb(p).log()).cos() for p in PRIMES]
+
+
 def address_weights_660():
-    height = acb.zeta_zero(660).imag
-    means = [(height * arb(p).log()).cos() for p in PRIMES]
+    means = prime_means(660)
     return [prod(1 + bit*c for bit, c in zip(word, means)) / 64 for word in ADDRESSES]
 
 
@@ -213,9 +220,93 @@ def invisible_pairing():
     return contrast
 
 
+def verify_population_faces():
+    """Each row of the JSON gives four corner bits and its directed rational flow."""
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled to check the certificate.")
+    records = json.loads(Path(__file__).with_name("waist-invisible-face.json").read_text())
+    corners = list(product((0, 1), repeat=4))
+    assert sorted(tuple(bits) for bits, _ in records) == corners
+    unit_axes = [tuple(int(i == j) for i in range(4)) for j in range(4)]
+    gates = list(zip(*(outputs(axis) for axis in unit_axes)))
+    directions = set()
+    for corner, cells in records:
+        outgoing = [Fraction(0) for _ in ADDRESSES]
+        incoming = outgoing.copy()
+        skew = [Fraction(0) for _ in PLANE_COORDINATES]
+        occupied = set()
+        for i, j, value in cells:
+            assert 0 <= i < 64 and 0 <= j < 64 and i != j
+            assert (i, j) not in occupied and (j, i) not in directions
+            mass = Fraction(value)
+            assert mass > 0
+            occupied.add((i, j))
+            directions.add((i, j))
+            outgoing[i] += mass
+            incoming[j] += mass
+            for index, (a, b) in enumerate(PLANE_COORDINATES):
+                forward = sum(x*y for x, y in zip(gates[i][a], gates[j][b]))
+                backward = sum(x*y for x, y in zip(gates[i][b], gates[j][a]))
+                skew[index] += mass * (forward - backward)
+        expected = []
+        for word in ADDRESSES:
+            if word[2] == word[5] == 1:
+                signs = (word[0], word[1], word[3], word[4])
+                expected.append(Fraction(prod(2 + s*k for s, k in zip(signs, corner)), 256))
+            else:
+                expected.append(Fraction(0))
+        assert outgoing == incoming == expected and sum(expected) == 1
+        assert not any(skew)
+    return len(records), len(directions)
+
+
+def largest_address_obstruction():
+    """Enclose the Haar mass on which an address has probability above one third."""
+    ctx.prec = 128
+    bins = 32768
+    log_two = arb(2).log()
+    threshold = (bins * (6 - arb(3).log()/log_two)).floor().unique_fmpz()
+    assert threshold is not None
+    cdf = [arb(0)]
+    for k in range(1, bins):
+        cdf.append(2*((k*log_two/bins).exp()-1).asin()/arb.pi())
+    cdf.append(arb(1))
+    probabilities = arb_poly([hi-lo for lo, hi in zip(cdf, cdf[1:])])
+    totals = (probabilities**6).coeffs()
+    assert sum(totals).contains(1)
+    first = int(threshold) + 1
+    lower = sum(totals[first:])
+    upper = lower + sum(totals[first-6:first])
+    assert lower > arb("0.34751774") and upper < arb("0.34761340")
+    return lower, upper
+
+
+def finite_population_window():
+    ctx.prec = 128
+    half, third = arb(1)/2, arb(1)/3
+    sufficient, excluded = [], []
+    for index in range(593, 707):
+        means = [abs(c) for c in prime_means(index)]
+        assert all(c < half or c > half for c in means)
+        hit = all(sum(c < half for c in group) >= 2 for group in (means[:3], means[3:]))
+        largest = prod(1+c for c in means)/64
+        assert largest < third or largest > third
+        if hit:
+            sufficient.append(index)
+        if largest > third:
+            excluded.append(index)
+    assert sufficient == [598, 605, 619, 631, 633, 646, 655, 675, 689, 695]
+    assert len(excluded) == 29 and not set(sufficient).intersection(excluded)
+    assert 660 not in sufficient and 660 not in excluded
+    return len(sufficient), len(excluded), 114-len(sufficient)-len(excluded)
+
+
 if __name__ == '__main__':
     lower, upper = certificate()
     print("Minimum TV(P, transpose(P)), dual and primal enclosures:")
     print(lower.str(36))
     print(upper.str(36))
     print("All-spin reversal witness, original calibrated contrast:", invisible_pairing().str(24))
+    print("Population face corners and distinct directed cells:", verify_population_faces())
+    print("Largest-address obstruction, lower and upper enclosures:", largest_address_obstruction())
+    print("593–706, sufficient / excluded / unresolved by these two tests:", finite_population_window())
