@@ -110,7 +110,7 @@ Substituting $E_n$, an inversion error of order $o(E_n)$ requires a squared read
 
 ### How much precision does the fixed rational reference $(1,1)$ retain? {#ou-native-rh-separated-gram}
 
-`ARGUED`. Keep classical RH as the input for the arithmetic slope envelope. Write $L=n-E_n$ and $U=n+E_n$. For sufficiently large $n$, $L\ge n/2\ge\sqrt3$. Relative to the fixed rational ray $(1,1)$ the squared Gram reading is
+`ARGUED`. Use the arithmetic slope envelope derived above from [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis). Write $L=n-E_n$ and $U=n+E_n$. For sufficiently large $n$, $L\ge n/2\ge\sqrt3$. Relative to the fixed rational ray $(1,1)$ the squared Gram reading is
 $$
 D(u)=\frac{(u-1)^2}{2(1+u^2)},\qquad
 D'(u)=\frac{u^2-1}{(1+u^2)^2}.
@@ -666,6 +666,31 @@ For $s=s^{(4)}$ and $t=s^{(6)}$, the last two signs of $s$ are positive and the 
 Consequently $h=0$, and any later sign vector must satisfy $W(s)=0$. The last two plus signs force $s^{(4)}=(-,+,+,+)$, so $q_1\cdot q_4>0$. By reversal, $q_2\cdot q_5>0$ and $q_2\cdot q_6<0$. The positive three-leg basis beginning at $q_1$ gives $q_5$ the sign vector $(-,+,+,+)$ there. Its only extension gives $q_6$ the vector $(-,+,-,+)$, which instead forces $q_2\cdot q_6>0$. This excludes six and proves the bound.
 
 A rational five-leg trace uses the unit quaternions $(72,60,20,15)/97$, $(0,12,4,3)/13$, $(0,0,4,3)/5$, $(0,0,0,1)$, $(-5,0,0,12)/13$, and $(-5,6,-18,12)/23$. Their adjacent overlaps are $(65/97,5/13,3/5,12/13,13/23)$. The fifteen exact inner products verify every contiguous comparison, with positive signs through two legs. Clearing denominators by $145015$ puts the six vertices on one integer shell. Left and right multiplication by $P=(116012,1,41375,-29110)$ and $R=(-3,0,0,-2)$ also gives six primitive integral vertices with two odd coordinates and common squared norm $208234869310$. The normalized Gram entries are preserved. An exact check of all 320 direct native address comparisons gives zero realizations of these adjacent ray pairs, which use selected round arcs. This bound also applies to the subcatalogue selected using calibrated ordinates of the critical-line zeros given by classical RH.
+
+### Which five-leg signs occur on a rational shell? {#ou-projective-five-leg-rational-signs}
+
+Use the preceding contiguous clock and local right-turn conditions. Record the signs of the three successive three-leg overlaps as a word and abbreviate the sign columns as $s_j=s^{(j)}$. The positive-start transitions and their reversals leave only $++-$, $-++$, $+-+$, $-+-$ and $---$. The previous rational trace gives $++-$ and its reversal gives $-++$. The following six unit quaternions realize $+-+$.
+$$
+\frac{(68544,23560,42408,12369)}{84881},\quad
+\frac{(0,40,72,21)}{85},\quad
+\frac{(0,0,24,7)}{25},\quad
+(0,0,0,1),\quad
+\frac{(0,-21,0,20)}{29},\quad
+\frac{(2945,-8568,0,8160)}{12193}.
+$$
+Their adjacent overlaps are $(2945/4993,15/17,7/25,20/29,11832/12193)$. The only negative pairs are $04,14,15$. All fifteen absolute overlaps are the corresponding contiguous products. Common left multiplication by $(-714990,64270,214221,969253)$ gives six primitive integer points of squared norm $1500683347850$, each with two odd coordinates. None of the 320 direct native gate images gives its assigned adjacent target up to sign. The trace uses selected round arcs. Normalizing any common integer shell and rotating by the conjugate of its first normalized point gives rational unit quaternions $\overline{Q_0}Q_i/N$ without changing overlaps, so the rational exclusions below apply also to such shells.
+
+For a negative first triple, use $h,d_i,W$ from the inverse pairing above and put $c=a_3$, $u=x_3/d_2=c^2/(1-c^2)$. If the last triple is negative, $s_5$ ends in $(-,+)$, so $W(s_5)=s_{50}-s_{51}+4u+2>0$. This forces $h>0$. For $-+-$ the fourth sign column is $(\sigma,+,+,+)$. Its self-pairing gives $x_4=x_3$ when $\sigma=-$, so $\sigma=+$ and $W(s_4)=2$. The positive $45$ pairing then forces $W(s_5)=2$, hence $u=1/2$ and $c^2=1/3$. This excludes rational $-+-$.
+
+For $---$, let $A,B,C$ be the signs of $04,15,05$, so $s_4=(A,-,+,+)$ and $s_5=(C,B,-,+)$. With $y=h/d_1$, the positive $45$ pairing gives
+$$
+y=\frac{W(s_4)(W(s_5)-W(s_4))}{6+2B}.
+$$
+The scaled Gram determinant is $h d_1 d_2 x_3$, so $y(1-c^2)$ must be a rational square. For $(A,B,C)=(+,+,+),(-,-,-),(+,+,-)$ the required squares are respectively $3c^2-1,2c^2,4c^2-2$. The first gives a primitive equation $P^2+Q^2=3R^2$ excluded modulo 3, and the second is impossible for $c>0$. Every overlap is the scalar coordinate of a rational unit relative quaternion. An even reduced denominator of that quaternion has valuation one at 2, since all four numerators are odd modulo 4 and their squares sum to 4 modulo 8. Thus $v_2(c)\ge-1$. The last required square has valuation one for $v_2(c)\ge0$, and is 7 modulo 8 otherwise.
+
+For the reversed pair $(+,-,+),(-,+,+)$, this pairing instead gives $W(s_4)^2/y=4/u$. With $b=a_2$, the fourth self-pairing gives $a_4^{-2}=(1+3b^2)/(1-b^2)$. Thus $(1-b^2)(1+3b^2)$ would be a rational square $z^2$. The substitution $X=-3b^2,Y=3bz$ gives $E:Y^2=X(X-1)(X+3)$. For the root $(0,0)$, the 2-isogenous curve is $Y^2=X(X^2-4X+16)$. The two square-class image sizes are four and one. On $E$ the classes of $(0,0)$ and $(3,6)$ generate $1,-1,3,-3$. On the isogenous curve only $1,2$ are possible and class 2 would require $M^2=2U^4-4U^2V^2+8V^4$ for coprime $U,V$, excluded modulo 16. This gives rank zero. The good reductions at 5 and 7 each have eight points. The rational points are infinity, $(0,0),(1,0),(-3,0),(-1,\pm2),(3,\pm6)$, and none gives rational $0<b<1$.
+
+The $---$ word remains open for the long signs $(-,-,+),(+,-,-),(-,+,-)$, the last two related by reversal.
 
 ## What can a single reference recover by varying the arc length? {#ou-pure-axis-angle-scan}
 

@@ -150,7 +150,7 @@ $$
 \sum_i f_i(z)(B_i^{(j)})^2
 \le I-\tfrac12\mathcal L_j(z)
 \le (1-\tfrac12\gamma_j e^{-b_jz})I
-\quad\hbox{在 }\operatorname{ran}H_j\hbox{ 上}.
+\quad\text{在 }\operatorname{ran}H_j\text{ 上}.
 $$
 
 设 $I_1,I_2,\ldots$ 是待完成边之后的独立时长层标签，$\Pr(I_l=i)=f_i(z)$，并置
@@ -668,10 +668,10 @@ $$
 两钟在短时已有严格区别。对原生平稳切口，$0<t<\delta$ 至多完成一条指令，每条合法边都改变源状态或完整射线。由剩余时间密度，
 
 $$
-\Pr_z(\hbox{一次完成于 }(0,t])
+\Pr_z(\text{一次完成于 }(0,t])
 =\sum_i\frac{f_i(z)}{m_z}\int_0^t dr
 =\frac t{m_z},\qquad
-r_z^{\rm native}(t)=1-\frac t{m_z}.
+r_z^{\mathrm{native}}(t)=1-\frac t{m_z}.
 $$
 
 对素数外钟，$1-e^{-sE}<sE$ 对 $s,E>0$，故 $0<f_N(E)<E$。严格守卫给 $P_z(x,x)=0$，所以 $d^{-1}\operatorname{tr}H_z=1/m_z$；连通性给 $d-1$ 个正能量。因此每个 $t>0$ 都有
@@ -681,7 +681,7 @@ $$
 \frac1d\operatorname{tr}e^{-tf_N(H_z)}
 &>1-\frac t d\operatorname{tr}f_N(H_z)\\
 &>1-\frac t{m_z}
-=r_z^{\rm native}(t),\qquad 0<t<\delta.
+=r_z^{\mathrm{native}}(t),\qquad 0<t<\delta.
 \end{aligned}
 $$
 
