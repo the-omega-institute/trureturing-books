@@ -71,6 +71,22 @@ All denominators $\prod_{j\ne i}(r_i-r_j)$ in the divided difference stay fixed 
 
 Finite inversion here uses a known multiplicity bound and exact readings. For the actual zeros, the frozen classical Riemann Hypothesis theorem gives their critical-line location. Applying any finite-design criterion requires that the multiplicities lie within the chosen bound. [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
+**Sharp amplification rates for fixed finite grids.** Take any $M\ge2$ and offsets $0=u_0<\cdots<u_{M-1}<1$. Define $b$, $r_i$, $k_i$ and $D(t)$ as above. Keep the offsets fixed and write $A_t w=(C_w(k_i))_i$ for the map from the $M$ real multiplicity weights to the $M$ readings. Give both spaces the maximum norm. At a regular translate, $\|A_t^{-1}\|_{\infty\to\infty}$ is the largest weight error per unit reading error when the reading error may have either sign.
+
+Let $K_t$ interpolate $H$ and let $N_{t,y}$ interpolate the normalized values $y_i/((1+k_i)r_i^2)$, both at the translated depths. Write $L_t(y)=[r^{M-1}]N_{t,y}$. Let $T$ send the original weights to the coefficients of the polynomial $G(r)/r$ defined above. The scaled inverse satisfies
+$$
+D(t)\,T(A_t^{-1}y)
+=L_t(y)(1+rK_t(r))-D(t)rN_{t,y}(r).
+$$
+Here we write $T(A_t^{-1}y)$ as its polynomial. The coefficient of degree $M$ cancels. If $D(c)=0$, taking the limit along regular admissible translates gives the rank-one map $y\mapsto L_c(y) T^{-1}(1+rK_c(r))$ in operator norm. The direction is nonzero because its polynomial has constant coefficient one. The functional is nonzero because the readings $y_i=(1+k_i)r_i^2 r_i^{M-1}$ give $L_c(y)=1$ at $c$. This limit and the two-sided inverse formula apply to each fixed array with $M\ge 2$ and a singular admissible translate. [Rank-one limit of the scaled sampling inverse](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_scaled_inverse_limit)
+
+For an odd grid and $0<c<b$, $|t-c|\,\|A_t^{-1}\|_{\infty\to\infty}$ tends to a finite positive constant from both sides. The constant is the norm of the rank-one map divided by $|D'(c)|$. If $D(b)=0$, the largest depth equals one at $b$. Set $s=\sqrt{b-t}$. At the last node $H(1-s^2)=(1-s)^{-2}$, whose derivative at $s=0$ is two. The other depths change by $s^2$ and contribute zero to this derivative. Consequently
+$$
+\lim_{t\uparrow b}\frac{D(t)-D(b)}{\sqrt{b-t}}
+=\frac{2}{\prod_{j<M-1}(u_{M-1}-u_j)}>0.
+$$
+Thus $\sqrt{b-t}\,\|A_t^{-1}\|_{\infty\to\infty}$ tends to a finite positive constant from the left, given by the norm of the rank-one map divided by this coefficient. The constants are local to the fixed support and offsets. Applying these rates to readings from the actual zeta zeros requires an independently established multiplicity bound. [Interior rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_interior_inverse_norm) · [Square-root coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_sqrt_slope) · [Endpoint rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
+
 **Error amplification in the inverse.** Apply the observation law to nonnegative multiplicity weights. For an integer $n\ge2$, set $\lambda=2/n$ and give both distributions a common mass $1-\lambda$ at $m=1$. Place the remaining mass $\lambda$ at $m=1+J$, where $J$ is binomial with parameters $(n,1/2)$. The first distribution conditions on odd $J$ and the second on even $J$. The binomial identities give $\mathbb E J=n/2$ under each condition, so both distributions have total mass one and first moment two. Their parity parts have disjoint support, giving first-moment weighted distance $2+4/n$. In the generating functions with $z=1-y$, the difference comes from $z(1-z)^n$, so $F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n$.
 
 Write $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$. Substituting $y=r/(1+u^2)$ gives the $G$ difference $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$. The beta integral gives $I_{n+1}/I_n=1-1/(2n)$. For $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$, the unweighted endpoint is exactly

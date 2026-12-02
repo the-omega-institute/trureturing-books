@@ -69,6 +69,22 @@ $
 
 这里的有限反演要求已知重数上界和精确读数。对实际零点，临界线位置由已冻结的经典黎曼猜想定理给出，应用任何有限取样判据时，都要求实际重数落在所选上界以内。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
 
+**固定有限网格的精确误差放大率。** 对任意 $M\ge2$，取 $0=u_0<\cdots<u_{M-1}<1$，仍按上文定义 $b$、$r_i$、$k_i$ 和 $D(t)$。固定这些偏移，记 $A_t w=(C_w(k_i))_i$ 为从 $M$ 个实重数权重到 $M$ 个读数的映射，两边都用最大范数。在可逆的平移位置，$\|A_t^{-1}\|_{\infty\to\infty}$ 是每单位读数误差能引起的最大权重误差，其中读数误差可取任意符号。
+
+在平移后的深度处，用 $K_t$ 插值 $H$，用 $N_{t,y}$ 插值归一化读数 $y_i/((1+k_i)r_i^2)$，并记 $L_t(y)=[r^{M-1}]N_{t,y}$。令 $T$ 把原权重映射到上文多项式 $G(r)/r$ 的系数。乘上 $D(t)$ 后的逆满足
+$$
+D(t)\,T(A_t^{-1}y)
+=L_t(y)(1+rK_t(r))-D(t)rN_{t,y}(r).
+$$
+这里把 $T(A_t^{-1}y)$ 写成对应的多项式，右边的 $M$ 次项相消。若 $D(c)=0$，沿允许且可逆的平移位置逼近 $c$，这个缩放后的逆在算子范数下趋于秩一映射 $y\mapsto L_c(y)T^{-1}(1+rK_c(r))$。该方向的多项式常数项为一。取 $c$ 处的读数 $y_i=(1+k_i)r_i^2 r_i^{M-1}$，可使 $L_c(y)=1$，所以该泛函也非零。对每个固定的 $M\ge2$ 点阵列，只要给定允许的奇异平移，以上极限和双侧逆公式均成立。[缩放后取样逆的秩一极限](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_scaled_inverse_limit)
+
+对奇数点网格，若 $0<c<b$，则 $|t-c|\,\|A_t^{-1}\|_{\infty\to\infty}$ 从左右两侧都趋于同一个有限正数，即秩一映射的范数除以 $|D'(c)|$。若 $D(b)=0$，最大深度在 $b$ 达到一。令 $s=\sqrt{b-t}$，末点的 $H(1-s^2)=(1-s)^{-2}$ 在 $s=0$ 的导数为二。其余深度只改变 $s^2$，对该导数的贡献为零。因此
+$$
+\lim_{t\uparrow b}\frac{D(t)-D(b)}{\sqrt{b-t}}
+=\frac{2}{\prod_{j<M-1}(u_{M-1}-u_j)}>0.
+$$
+于是 $\sqrt{b-t}\,\|A_t^{-1}\|_{\infty\to\infty}$ 从左侧趋于有限正数，等于秩一映射的范数除以上式系数。常数依赖固定的支撑范围和偏移。在实际 zeta 零点的读数上应用这些放大率，需要独立确立重数上界。[内点放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_interior_inverse_norm) · [平方根系数](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_sqrt_slope) · [端点放大率](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
+
 **反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是 $F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n$。
 
 写 $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$。把 $y=r/(1+u^2)$ 代入，$G$ 差等于 $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$。Beta 积分给出 $I_{n+1}/I_n=1-1/(2n)$。若 $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$，去权端点的差精确为
