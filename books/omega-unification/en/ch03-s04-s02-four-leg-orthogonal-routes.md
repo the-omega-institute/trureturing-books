@@ -541,13 +541,10 @@ Consequently the classes of based loops here form $\mathbb Z/2$, detected comple
 There is a local operator test for replacing the two legs by one. At a junction $[q]$ between distinct projective neighbors $[p],[r]$, take unit representatives. Use $P_p=pp^\mathsf{T}$ and similarly for the others. The discrepancy is the entire matrix
 
 $$
-P_pP_qP_r-P_pP_r
-=\big((p\cdot q)(q\cdot r)-p\cdot r\big)\,p r^\mathsf{T}.
+P_pP_qP_r-P_pP_r =\big((p\cdot q)(q\cdot r)-p\cdot r\big)\,p r^\mathsf{T}.
 $$
 
-The coefficient is minus the inner product of the projections of $p,r$ into the tangent space at $q$. Thus for nonzero acute legs the two linear operators are equal exactly when the two geodesic tangents at the junction are orthogonal. In particular an exact right replacement can be made inside any longer ordered product without changing that product. Signs of the chosen representatives have no effect.
-
-If the two leg angles at the endpoints of the junction are $a,b$ and their tangent angle there is $\theta$, the operator norm of the discrepancy is $\sin a\,\sin b\,|\cos\theta|$. It is at most $ab|\cos\theta|$. Multiplying by any preceding or following sequence of orthogonal projectors can only reduce or preserve this norm. If several junction replacements have respective local discrepancies bounded by $\epsilon_j$ at the steps where they are made, telescoping gives total operator error at most $\sum_j\epsilon_j$. This specifies a linear readout for which an individual error cannot be amplified by continuing the route. Inferring a physical identification of the two histories still requires specifying a detector that implements this ordered product.
+The coefficient is minus the inner product of the projections of $p,r$ into the tangent space at $q$. Thus for nonzero acute legs the two linear operators are equal exactly when the two geodesic tangents at the junction are orthogonal. In particular an exact right replacement can be made inside any longer ordered product without changing that product. Signs of the chosen representatives have no effect. If the two leg angles at the endpoints of the junction are $a,b$ and their tangent angle there is $\theta$, the operator norm of the discrepancy is $\sin a\,\sin b\,|\cos\theta|$. It is at most $ab|\cos\theta|$. Multiplying by any preceding or following sequence of orthogonal projectors can only reduce or preserve this norm. If several junction replacements have respective local discrepancies bounded by $\epsilon_j$ at the steps where they are made, telescoping gives total operator error at most $\sum_j\epsilon_j$. This specifies a linear readout for which an individual error cannot be amplified by continuing the route. Inferring a physical identification of the two histories still requires specifying a detector that implements this ordered product.
 
 ## Right replacements on native orbits {#ou-native-right-moves}
 
