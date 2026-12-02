@@ -12,7 +12,7 @@
 
 `ARGUED / CERT` 令 $\mu$ 在每个 $\pm\log n$ 处赋质量 $\Lambda(n)/\sqrt n$（$n\ge2$），取固定半宽 $w=1/16$、峰高为一的核 $K(u)=(1-u^2/w^2)_+^6$。设 $M=\sum_\gamma(1/4+\gamma^2)^{-1}$，按带号零点纵标和重数求和。把两制备各自的位移律与 $\mu$、$K$ 卷积，再除以 $M$，得到完整合报。写 $zf(s)=f(s-h)$，有向质量差对应的移位算子为 $z^{-3}(z+1)(z-1)^5/60$。因此在 $s\in[1/2,17/8]$，合报的最大绝对差至多为 $78336(h/w)^5/M$。在 $s=\log 2+w/2$ 只有素数二有贡献，核的五阶导数非零，故该差确为五阶。逐档报告则在同一点保留非零的一阶差。对这一缩小档距的制备族，从合报反求位移律的 Lipschitz 常数至少按 $h^{-4}$ 增长。
 
-按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 用于[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的实频表示。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
+按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 定理给出 $\operatorname{Re}\rho=1/2$。[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)中的频率是纵坐标 $\gamma=\operatorname{Im}\rho$。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
 
 ## 跨射影接缝的算术得分标定
 
