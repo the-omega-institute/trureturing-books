@@ -571,7 +571,7 @@ The two constant signs still attain the maximum, including the degenerate case $
 
 **One fewer normal plane leaves thirty-one energy comparisons.** Delete $d_1^\perp$ from the old arrangement. The other planes restrict to seven distinct lines in that plane: their last two normal coordinates follow $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$. Seven central lines have $14$ regions. Adding a plane creates as many regions as its restriction arrangement has, so deletion leaves $76-14=62$ regions, or $31$ antipodal pairs. A direct count gives the same result: the new arrangement has $18$ intersection axes, of which $9,6,3$ belong to $2,3,4$ planes, respectively, hence $2+2[9+2\cdot6+3\cdot3]=62$ regions. Apply the next section's normal construction to $d_2,\ldots,d_{11}$ alone to obtain at most $31$ energy values; vanishing coefficients remain allowed. The old $38$-entry table also remains valid, with extra candidates.
 
-**Constant signs still maximize four-dimensional error at the first cutoff (manual derivation).** Adding the fifth Nyman function makes the error space four-dimensional and increases the residue period from $12$ to $60$. The whole shared-error set still has an exact maximum at the first Gram cutoff. To distinguish these matrices from the three-dimensional ones above, define
+**Constant signs maximize four-dimensional error at every cutoff (manual derivation).** Adding the fifth Nyman function makes the error space four-dimensional and increases the residue period from $12$ to $60$. First compute the exact maximum at the first Gram cutoff, then use uniform positivity to cover every later cutoff. To distinguish these matrices from the three-dimensional ones above, define
 
 $$
 \begin{aligned}
@@ -661,7 +661,53 @@ b_{D_0}^{(5)}&=\frac1{240}\sum_{j=1}^{60}v_j^{(5)}
 \end{aligned}
 $$
 
-The exact rational value is approximately $0.89474832$, rounded to eight decimal places. This maximum concerns the whole shared set; the true kernel error is one member of it. Inverse order makes the first-cutoff maximum an error-energy bound for every $M\ge5$ as well. Whether constant signs give the exact maximum at those later cutoffs requires a separate proof. The $31$- and $38$-comparison tables above retain their $K=4$ scope.
+The exact rational value is approximately $0.89474832$, rounded to eight decimal places. This maximum concerns the whole shared set; the true kernel error is one member of it. The following argument gives an exact maximum of the same form at every later cutoff.
+
+**Uniform positivity in four dimensions (manual derivation).** The first-cutoff calculation extends to an exact certificate for every update. Put
+
+$$
+\begin{aligned}
+C_M^{(5)}&=U_5^{\top}\mathsf J_M^{(5)}U_5,&
+B_5&=\sum_{k=2}^5\left(\frac{k-1}{k}\right)^2=\frac{6829}{3600},\\
+A^{(5)}&=\sum_{j=1}^{\infty}\frac{v_j^{(5)}(v_j^{(5)})^{\top}}{j(j+1)},&
+0&\preceq A^{(5)}-A_T^{(5)}\preceq\frac{B_5}{T}I.
+\end{aligned}
+$$
+
+The tail bound follows from $\lVert v_j^{(5)}\rVert_2^2\le B_5$ and $\sum_{j\ge T}1/[j(j+1)]=1/T$. The matrix $A_5^{(5)}$ is positive definite because the first four residue vectors are linearly independent; every subsequent addition is positive semidefinite. In the endpoint definitions of $p_i(s,t),\ell(s,t),L_T,\ell_T^{\mathrm{tail}}$ above, substitute $U_5,A_M^{(5)},\mathsf J_M^{(5)},B_5$, respectively, and use indices $0\le i,j\le8$. Denote the resulting bounds by $\ell_5(s,t)$ and $\ell_5^{\mathrm{tail}}(T)$. The same positive semidefinite enclosure proves the entry bounds without assuming that coefficients are monotone in the cutoff.
+
+| Cutoffs covered | Quantity evaluated | Strict lower bound |
+| --- | --- | --- |
+| $5\le M\le15$ | $\min_{5\le m\le15}\min_{i,j}(C_m^{(5)})_{ij}$ | $1048/1000$ |
+| $16\le M\le24$ | $\ell_5(16,24)$ | $435/1000$ |
+| $24\le M\le48$ | $\ell_5(24,48)$ | $242/1000$ |
+| $48\le M\le96$ | $\ell_5(48,96)$ | $965/1000$ |
+| $96\le M\le192$ | $\ell_5(96,192)$ | $982/1000$ |
+| $192\le M\le384$ | $\ell_5(192,384)$ | $991/1000$ |
+| $M\ge384$ | $\ell_5^{\mathrm{tail}}(384)$ | $551/1000$ |
+
+Each row uses only the defining finite rational Gram sums, four-by-four inverses and nine-by-nine coefficient matrices; the final row inverts $A_{384}^{(5)}+(B_5/384)I$. Thus this finite table covers every integer $M\ge5$ and gives $(C_M^{(5)})_{ij}>1/5$. Since $g_5>0$ and the coordinates of $a_8$ are nonnegative, the actual kernel is strictly positive throughout $[0,1]^2$ as well.
+
+For every fixed nonnegative integrable width $D$, the preceding nonnegative-moment argument and equality conditions therefore hold at every cutoff:
+
+$$
+\begin{aligned}
+\mathcal K_{D,M}^{(5)}
+ &:=\max_{e\in\mathcal C_D^{(5)}}e^{\top}\mathsf J_M^{(5)}e
+   =(b_D^{(5)})^{\top}\mathsf J_M^{(5)}b_D^{(5)}\quad(M\ge5),\\
+\mathcal K_{D,M}^{(5)}
+ &\downarrow(b_D^{(5)})^{\top}(A^{(5)})^{-1}b_D^{(5)}.
+\end{aligned}
+$$
+
+If $D$ is not zero almost everywhere, the maximizing vectors remain exactly $\pm b_D^{(5)}$; for $D=0$ the set is the zero vector. The same two vectors attain the limit: the inverses converge continuously, so take limits for each fixed error and use constant signs to attain the bound. Once $b_D^{(5)}$ is prepared, each Gram update needs one rational quadratic form. For the same $D_0$ and midpoint, exact substitution gives
+
+$$
+\frac7{10}<\mathcal K_{D_0,384}^{(5)}<\frac{701}{1000}
+ <\frac{447}{500}<\mathcal K_{D_0,5}^{(5)}.
+$$
+
+The new maximum is approximately $0.70016145$, rounded to eight decimal places. Monotonicity keeps the width and midpoint fixed; increasing precision still requires recomputing the midpoint and solve energy. This is a manual exact maximization over the shared-error set, not a measurement of the actual anchor error or an independent RH proof. The $31$- and $38$-comparison tables above still apply only to $K=4$.
 
 ## M.6.2 Enumerating every vertex through normal planes
 
