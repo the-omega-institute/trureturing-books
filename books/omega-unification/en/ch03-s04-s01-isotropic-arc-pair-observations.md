@@ -986,7 +986,7 @@ With a fresh copy of the same spinor at every setting, two calibrated gate instr
 
 ### Aperture threshold for unoriented Hopf readouts {#ou-unoriented-hopf-layer}
 
-Two labelled unoriented axes distinguish all endpoints on a known polar layer exactly when the half-angle is below $\pi/4$. [Derivation](appendix-g-hopf-axial-calibration.md#ou-unoriented-hopf-half-turn-stabilizer)
+For a known polar layer $0<c<\pi/2$, two labelled, nonparallel unoriented axes distinguish all endpoints exactly when $c<\pi/4$. [Derivation](appendix-g-hopf-axial-calibration.md#ou-unoriented-hopf-half-turn-stabilizer)
 
 ## Double-Gate Clock Equivalence and Hopf Transport {#ou-hopf-clock-equivalence}
 

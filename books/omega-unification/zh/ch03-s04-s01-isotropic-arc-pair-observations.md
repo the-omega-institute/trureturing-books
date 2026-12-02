@@ -986,7 +986,7 @@ $$
 
 ### 无向霍普夫读数的口径阈值 {#ou-unoriented-hopf-layer}
 
-已知极角层上，两条带标签的无向轴恰在半角小于 $\pi/4$ 时区分所有端点。 [完整推导](appendix-g-hopf-axial-calibration.md#ou-unoriented-hopf-half-turn-stabilizer)
+在已知极角 $0<c<\pi/2$ 的层上，两条已标记且不平行的无向轴恰在 $c<\pi/4$ 时区分所有端点。 [完整推导](appendix-g-hopf-axial-calibration.md#ou-unoriented-hopf-half-turn-stabilizer)
 
 ## 双门时钟等价与霍普夫输运 {#ou-hopf-clock-equivalence}
 
