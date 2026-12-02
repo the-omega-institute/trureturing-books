@@ -745,6 +745,19 @@ $$
 $$
 Indeed, the three pair-only fractions are $c_{ij}-q$, and the independent fraction is $1-\sum_{i<j}c_{ij}+2q$. For instance, $1/4$ all shared and $3/4$ independent gives the same entire channel as assigning $1/4$ to each of the three pair-only partitions and $1/4$ to the independent one. This ambiguity concerns one use of the phase channel. The [three-detector experiment](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions) also measures a joint three-click probability.
 
+<a id="mirror-native-three-mode-joint-phase"></a>
+
+**Can two probes in the same trial determine the remaining three-way sharing fraction?** `MODEL` Prepare two distinguishable three-mode probes in $(|0,1\rangle+|2,2\rangle)/\sqrt2$. Apply the same diagonal phase unitary to each probe, with phase $s\Gamma_j$ on mode $j$ and with the **same realized triplet** $(\Gamma_0,\Gamma_1,\Gamma_2)$ throughout that trial. A projection back onto the prepared superposition has probability $(1+C)/2$, where $C=\mathbb E\cos(s(\Gamma_0+\Gamma_1-2\Gamma_2))$. This requires coherent preparation and joint readout. If the two-history coherence has a known constant visibility $v>0$, the observed contrast is $vC$ and zero delay calibrates $v$.
+
+`ARGUED` Put $a=M(s)$ and $b=M(2s)$. The five partitions (all shared, only $01$, only $02$, only $12$, independent) have contrasts $1,b^2,a^2,a^2,a^2b$. Using the [pairwise sharing rates](#mirror-native-three-mode-prime-visibility), we obtain
+$$
+ C=a^2b+c_{01}(b^2-a^2b)+(c_{02}+c_{12})(a^2-a^2b)+qA,\qquad
+ A=(1-b)(1+b-2a^2).
+$$
+Because $1+b=2\mathbb E\cos^2(s\Gamma)$, the coefficient is $2(1-b)\operatorname{Var}(\cos(s\Gamma))$. This formula gives the exact nondegeneracy condition for this probe. Redrawing the whole triplet independently for the second probe gives a product of one-use channels, which preserves the one-use ambiguity.
+
+`CERT` At $s=1/20$ the [full-spectrum interpolation](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-prime-fractions-rational-certificate) yields $0.0892<a<0.1021$ and $-0.1566<b<-0.1440$. Use $h=1/10$ and evaluate the stated bound for $1-M$ at $h/2,h$, with the same calibrated $Z$ and $Y(h)$ intervals. Endpoint substitution gives $0.94<A<0.98$. For exact pairwise rates and spectral calibration, an absolute error $\eta$ in $C$ gives an error at most $\eta/0.94$ in $q$. The two preparations with $c_{01}=c_{02}=c_{12}=1/4$ and $q=1/4$ or $0$ differ in joint projection probability by $vA/8>0.1175v$. Together with the three pair rates, this one joint setting determines the weights of all five partitions.
+
 <a id="mirror-native-tetra-record-phase-threshold"></a>
 
 **How much uniform loss of coherence lets scalar phase noise explain four tetrahedral records?** `MODEL` Four paths with matched clocks leave records $e_1=(1,0)$ and $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$ for $k=0,1,2$ in the same two-level environment. Write $G_{ij}=e_i^*e_j$. Mixing this preparation with complete dephasing gives $C(p)=pG+(1-p)I$ for $0\le p\le1$. Measure the pairwise complex overlaps in a common phase reference with normalized diagonal. Tetrahedral records in phase damping are studied by [Kayser, Luoma and Strunz](https://doi.org/10.1103/PhysRevA.92.052117).
