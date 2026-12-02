@@ -1064,6 +1064,18 @@ After interchanging the integrals, every position with $q(x)<u$ on this slope co
 
 For $m-1$ interior sites the worst case takes $(m-1)+\lfloor(m-1)/2\rfloor$ changes. Even-indexed interior sites cover every swap edge. Alternating two colors absent at the endpoints, and swapping them throughout the interior, attains the count. If each legal two-step replacement changes the total clock reading by at most $\epsilon$, the discrepancy between the two specified paths is at most $(|D|+\nu)\epsilon$. The move count is exact. Attaining the time bound from the triangle inequality additionally requires compatible local errors.
 
+<a id="mirror-arc-rh-first-prime-regional-clock-distances"></a>
+
+**When two final clock readings drive a paired-zero probe, can the first prime corner identify the faster region?** `MODEL` Use the [cell crossings with common endpoint events](#mirror-arc-static-lapse-clock-cell-reconstruction). The cell integrals are $I_i$ with total $J$, and clock $i$ gives $\tau_i=3J/4+7I_i/12$. Use the book's verified [classical RH input](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) and the full width-one distribution on paired zero ordinates. Prepare equal arms, use $\tau_i-\tau_j$ as their relative delay, and read the dark-port probability $[1-F_1(g(\tau_i-\tau_j))]/2$ at positive gain $g$. [Paired zeros and the explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
+
+`ARGUED` Cosine pairing makes the response even. Its first derivative jump on the positive delay axis occurs at $\log 2$. Thus whenever $I_i\ne I_j$, the first corner at positive gain $g_{ij}$ gives
+$$
+d_{ij}=|I_i-I_j|=\frac{12\log 2}{7g_{ij}} .
+$$
+Equal integrals give a permanently dark port. Given a known distinct pair $a,b$, choose coordinates $y_a=0,\ y_b=d_{ab}$. Comparing each remaining cell with both references gives $y_j=(d_{aj}^2+d_{ab}^2-d_{bj}^2)/(2d_{ab})$. This uses $2k-3$ pairs of curves for $k\ge2$. The labeled positions are determined up to a common translation and a possible reflection. If $J$ is measured independently, center the coordinates at $J/k$. The resulting two candidates are $I_j$ and $2J/k-I_j$, subject to any known lapse bounds. The independently measured sign of one separated clock difference fixes the orientation. If all readings coincide, $J$ determines every integral as $J/k$.
+
+A gain window $0<g<G$ contains this first corner only for $d_{ij}>12\log 2/(7G)$. This threshold applies to detecting the first corner in the window. The exact near-zero shape still carries information about the delay. A finite zero table gives an analytic finite cosine sum. The corner localization uses the full spectrum and exact curves, establishing identifiability for the specified observation protocol.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

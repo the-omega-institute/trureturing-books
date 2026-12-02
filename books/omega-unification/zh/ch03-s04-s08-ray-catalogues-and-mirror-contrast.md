@@ -1064,6 +1064,18 @@ $$
 
 有 $m-1$ 个内点时，最坏替换次数为 $(m-1)+\lfloor(m-1)/2\rfloor$。选内点序号的偶数位就能覆盖每条互换边；两个未在端点出现的颜色交替排满内点，再整体互换，达到该数。若每次合法两步替换引起的总钟差至多为 $\epsilon$，则两条指定路线的钟差至多为 $(|D|+\nu)\epsilon$。替换计数是精确的；由三角不等式得到的计时上界还取决于不同局部误差能否同向累积。
 
+<a id="mirror-arc-rh-first-prime-regional-clock-distances"></a>
+
+**把不同导轨安排的终点钟差送入配对零点探针，首个素数拐点能读出哪一段走得更快吗？** `MODEL` 沿用[相同起讫事件的分段穿越](#mirror-arc-static-lapse-clock-cell-reconstruction)。区间积分为 $I_i$、总和为 $J$，第 $i$ 只钟给出 $\tau_i=3J/4+7I_i/12$。采用书中核验的[经典 RH](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18)及宽度一的完整配对零点分布。两臂等振幅，把 $\tau_i-\tau_j$ 作为相对延迟，在正增益 $g$ 下记录暗端口概率 $[1-F_1(g(\tau_i-\tau_j))]/2$。[配对零点与显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
+
+`ARGUED` 余弦配对使响应为偶函数。正延迟轴上第一个导数跳跃位于 $\log 2$。因此，只要 $I_i\ne I_j$，正增益轴上第一个拐点 $g_{ij}$ 就给出
+$$
+d_{ij}=|I_i-I_j|=\frac{12\log 2}{7g_{ij}} .
+$$
+相同积分给出恒暗曲线。设已知一对不同的区间 $a,b$，取坐标 $y_a=0,\ y_b=d_{ab}$。除 $a,b$ 外，每个区间与它们各比较一次，就有 $y_j=(d_{aj}^2+d_{ab}^2-d_{bj}^2)/(2d_{ab})$。这共用 $2k-3$ 对曲线，其中 $k\ge2$。所有带标签的位置相差一个共同平移和可能的一次反射。若独立测得 $J$，将所得坐标移到平均值 $J/k$ 即可，相容的两种安排为 $I_j$ 和 $2J/k-I_j$，还须满足已知的钟速范围。独立读取一对不同区间钟差的符号即可定向。若所有区间读数相同，则给定 $J$ 后每段都是 $J/k$。
+
+限于 $0<g<G$ 的装置只有在 $d_{ij}>12\log 2/(7G)$ 时才能在窗口内看到这个首拐点。此阈值只适用于在窗口内寻找首拐点。完整曲线的近零形状仍含钟差信息。有限零点表的响应是解析的有限余弦和。以上定位使用完整谱及精确曲线，给出了该观测协议的可辨识性。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
