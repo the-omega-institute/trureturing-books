@@ -770,39 +770,9 @@ The conditional mean for one block belongs to $\{-1/6,1/6,3/6,5/6\}$, and $B$ is
 
 For every $0<G<2\log2$, choose $0<\epsilon<1/2$ so that $(1/2+\epsilon)G<\log2$. Both $(1,1/2,1/2)$ and $(1,1/2+\epsilon,1/2-\epsilon)$ come from unit pointers. Throughout $0<g<G$, only their shared unit-deficit channel can contribute jumps. Their jump records therefore agree exactly. This lower bound applies to an instrument recording jump locations and heights. Values of the curve on smooth intervals supply different data.
 
-<a id="mirror-arc-rational-travelling-clock-range"></a>
-
-**Which clock readings occur in the [two-clock experiment on a single spatial arc](#mirror-minimal-arc-time-profile)?** `MODEL` Keep the length $L=1$, coordinate duration $T=5/3$ and first midpoint crossing time $5/6$ fixed. Travel forward with speed at most $4/5$ and set $c=1$. Write $\nu=v/(1+\sqrt{1-v^2})$. Then $v=2\nu/(1+\nu^2)$ and $\dot\tau=(1-\nu^2)/(1+\nu^2)$. Integrating $1-\dot\tau=\nu v$ in coordinate time gives
-$$
-T-\tau=\int_{\rm arc}\nu\,d\ell .
-$$
-Here the local travel speed fixes $\nu$, and waiting adds no arclength. A single clock deficit thus measures an arclength integral of the speed parameter.
-
-`ARGUED` The full attainable proper-time interval is $[7/6,4/3]$. The speed cap gives $\nu\le1/2$, bounding the clock deficit by $1/2$. Constant speed maximizes proper time at the other end. To realize any target $\tau_*$ inside, take the moving parameter $q=T-\tau_*\in[1/3,1/2]$ and travel at $v_q=2q/(1+q^2)$. Split the remaining time $T-1/v_q$ equally between pauses at the quarter and three-quarter marks. Each half takes exactly $T/2$. The transported spatial trace stays fixed and the clock deficit is exactly $q$. Every rational reading in the interval can be realized with rational speed and rational waits. Predicting a particular reading from the equatorial width of the minimal arc body requires a rule that fixes the local speed from that width.
-
-<a id="mirror-arc-clock-delay-and-memory-fringes"></a>
-
-**How can interference measure the clock difference for the [two trips along the same arc](#mirror-minimal-arc-time-profile)?** `MODEL` Prepare the two histories coherently with equal weights. Let $\theta$ be a controlled phase, and couple the clock phase as $\omega\tau$. The apparatus leaves normalized memory states $m_A,m_B$. Write $q=\langle m_A|m_B\rangle$ and take $\delta=\tau_B-\tau_A=-1/6$ from the clock example. Balanced recombination gives the plus port probability
-$$
-p_+(\theta,\omega)=\tfrac12[1+\mathrm{Re}(q e^{i(\theta+\omega\delta)})].
-$$
-Orthogonal memory records give probability one half at each unconditioned port. Reading memory in the $(m_A\pm m_B)/\sqrt2$ basis instead gives conditional plus-port probabilities $(1\pm\cos(\theta-\omega/6))/2$. The two subsets have fringes half a period apart that cancel when pooled.
-
-`ARGUED` At each frequency take two phase settings and form
-$$
-z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
-$$
-If the memory overlap stays constant and nonzero, then $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$. Two distinct frequencies determine the unknown delay modulo $2\pi/|\omega_2-\omega_1|$. A prior interval narrower than that period identifies it uniquely. A frequency-dependent memory phase enters the same ratio as a clock delay. This two-history model specifies a measurable record, a basis for reading the memory and the port probabilities associated with each observation.
-
-<a id="mirror-clock-stations-invisible-speed-orders"></a>
-
-**Can an observer recover travel order by cutting the same arc repeatedly and recording coordinate and proper time at each station?** `MODEL` Use the [arclength integral for the clock deficit](#mirror-arc-rational-travelling-clock-range). Divide a fixed oriented arc into $N$ intervals. Independently choose the speeds of their first and second halves to be $3/5$ followed by $4/5$, or the reverse order. Stations read both clocks upon first arrival. Spatial transport follows the same oriented arc throughout.
-
-`ARGUED` In either order, an interval of length $L$ takes coordinate time $(5/3+5/4)L/2=35L/24$ and proper time $(4/3+3/4)L/2=25L/24$. All $2^N$ orders therefore give identical readings at the original stations. Coupling the same zero ordinate $\gamma$ to the phase $\gamma\tau$ at those stations also gives identical readings at each frequency. Insert a new station at arclength $x$ from the interval entrance. Between the two orders, the first-arrival coordinate time and the accumulated proper time now differ by
-$$
-\frac5{12}\min(x,L-x),\qquad \frac7{12}\min(x,L-x),
-$$
-respectively. Both separations peak at the midpoint. One interior station in each interval recovers every speed order. In this family of independent binary choices, flipping the order in any interval with no added station preserves every other reading. Even with adaptive station placement and exact observations, recovery in the worst case requires sampling every interval.
+- <a id="mirror-arc-rational-travelling-clock-range"></a> [Which clock readings occur in the two-clock experiment on a single spatial arc?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-rational-travelling-clock-range)
+- <a id="mirror-arc-clock-delay-and-memory-fringes"></a> [How can interference measure the clock difference for the two trips along the same arc?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-delay-and-memory-fringes)
+- <a id="mirror-clock-stations-invisible-speed-orders"></a> [Can an observer recover travel order by cutting the same arc repeatedly and recording coordinate and proper time at each station?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-clock-stations-invisible-speed-orders)
 
 <a id="mirror-compact-round-shell-heat-resolution"></a>
 
@@ -815,29 +785,9 @@ H(s)=e^s\sum_{n\ge1}n^2 e^{-sn^2},\qquad
 $$
 The series converges for each $s>0$. The limit follows from a Riemann sum of mesh $\sqrt s$. Keeping only fields with equal values at antipodes $u,-u$ selects even $\ell$, hence odd $n$, and halves the leading trace coefficient. The antipodal quotient $\mathbb{RP}^3$ also halves the original volume $2\pi^2$. Both spaces are homogeneous, so dividing the trace by volume gives the diagonal heat kernel. In both cases it is asymptotic to $(4\pi s)^{-3/2}$ as $s\downarrow0$. Finite volume thus permits arbitrarily small diffusion scales. Interpreting a finite sum over rational gates as a continuum path integral requires a choice of weights, refinements and sense of convergence.
 
-<a id="mirror-arc-clock-reconstruct-speed-resolution"></a>
-
-**What limits local speed recovery from [finitely many clock stations](#mirror-clock-stations-invisible-speed-orders)?** `MODEL` Let $x$ denote arclength on an arc traversed without backtracking. At first arrival define $D(x)=t(x)-\tau(x)$, allowing finitely many waits. On the moving portions put $\nu(x)=v/(1+\sqrt{1-v^2})$. Any two stations satisfy $D(b)-D(a)=\int_a^b\nu(x)\,dx$. Waiting increments both clocks equally, so changing the wait schedule can preserve the entire $D$ curve. Dense exact clock deficits determine $D$ by continuity. Differentiation recovers the moving parameter $\nu$ almost everywhere, hence $v=2\nu/(1+\nu^2)$.
-
-`ARGUED` Assume $|\nu(x)-\nu(y)|\le K|x-y|$. Use two stations a distance $h$ apart to estimate $\nu$ at their midpoint. The mean distance from a point of the interval to its midpoint is $h/4$, so replacing the midpoint value by the interval average incurs bias at most $Kh/4$. With only this interval average $m$ available, take $\nu(x)=m\pm K(|x-h/2|-h/4)$ for $0\le x\le h$, choosing $m,h$ so both profiles remain in the admissible speed range. They have the same average and midpoint values $m\mp Kh/4$. Thus the bound can be attained.
-
-If each station's clock deficit has absolute error at most $\epsilon$, the difference estimate has midpoint error at most $Kh/4+2\epsilon/h$. For $K,\epsilon>0$ the spacing $h=\sqrt{8\epsilon/K}$ minimizes this bound at $\sqrt{2K\epsilon}$ when that spacing is available. Forward averaging preserves a uniform input error bound. Recovering speed differences the two clock readings and divides by $h$, so a smaller spacing increases that part of the error.
-
-<a id="mirror-arc-clock-schedule-hexagram-parity"></a>
-
-**If [both clocks agree at every station](#mirror-clock-stations-invisible-speed-orders), how can the apparatus record the order of the two speeds?** `MODEL` Trigger one bilateral gate on each slow half and another on each fast half, once per half. Take the trigrams $a=(1+i+j+k)/2$ and $b=(1+i+j-k)/2$. Couple a slow half to $p\mapsto apa^{-1}$ and a fast half to $p\mapsto bpb^{-1}$. Each gate uses an identical left and right trigram. Triggering these gates by speed is an extra apparatus coupling. [The 64 gates in *Quantum Geometry*, §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
-
-`ARGUED` Multiplication gives $ab=j$ and $ba=i$. Slow then fast acts by conjugation with $i$. Fast then slow acts by conjugation with $j$. An initial oriented pointer $i$ stays at $i$ in the first case and ends at $-i$ in the second. Its unoriented axis agrees in both. Among $N\ge1$ successive blocks, let $r$ count the fast-then-slow order. The terminal pointer is $(-1)^r i$. The two half-turn conjugations around $i,j$ commute and each squares to the identity. For fixed $N$ the whole terminal transformation therefore depends only on the parity of $r$. Each terminal reading represents $2^{N-1}$ histories. Recording the oriented pointer after each block and comparing successive signs recovers the speed order in every block.
-
-<a id="mirror-arc-clock-schedule-spin-lift"></a>
-
-**When the [bilateral pointer](#mirror-arc-clock-schedule-hexagram-parity) reports the parity of the speed order, how well can one infer the sign of a spin lift?** `MODEL` Each block independently chooses slow then fast or fast then slow with equal probabilities. Calibrate a signed spin lift for each gate and supply a coherent reference defining its sign. Each block multiplies by $i$ or $j$, giving the signed product $Q_N$. Disclose only its projective class $\{Q_N,-Q_N\}$ and ask for the best guess of $Q_N$.
-
-`ARGUED` The two possible projective classes each have mass one half. Independence gives $\mathbb E Q_N=((i+j)/2)^N$, as the ordered expansion lists all $2^N$ words. For $N=2m\ge2$ the classes are $\{\pm1\},\{\pm k\}$. For $N=2m+1$ they are $\{\pm i\},\{\pm j\}$. Since $(i+j)^2=-2$, with an even block count the difference between the probabilities of $+1$ and $-1$ is $(-1)^m2^{-m}$, and the two signs of $k$ occur equally often. With an odd block count the positive-minus-negative probability difference is $(-1)^m2^{-m-1}$ in each class. Choosing the more likely sign in each class gives optimal mean success
-$$
-\frac12+2^{-\lfloor N/2\rfloor-1},\qquad N\ge1 .
-$$
-It is one for a single block and $3/4$ for two or three blocks. Ordinary bilateral conjugation gives the same pointer map for $q$ and $-q$. The separate lift calibration and reference define the signed quantity being guessed.
+- <a id="mirror-arc-clock-reconstruct-speed-resolution"></a> [What limits local speed recovery from finitely many clock stations?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-reconstruct-speed-resolution)
+- <a id="mirror-arc-clock-schedule-hexagram-parity"></a> [If both clocks agree at every station, how can the apparatus record the order of the two speeds?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-schedule-hexagram-parity)
+- <a id="mirror-arc-clock-schedule-spin-lift"></a> [When the bilateral pointer reports the parity of the speed order, how well can one infer the sign of a spin lift?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-schedule-spin-lift)
 
 <a id="mirror-arc-shell-static-clocks-radar"></a>
 
