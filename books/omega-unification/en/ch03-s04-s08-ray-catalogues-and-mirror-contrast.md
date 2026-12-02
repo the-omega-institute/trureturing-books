@@ -746,6 +746,17 @@ Conversely, take independent forward and reverse Poisson counts with these rates
 
 An interval can contain no gate event, with probability $e^{-(\lambda_++\lambda_-)t}$. Requiring exactly one native gate in every shortened interval would always move the unoriented axis. For two independent half-steps to have the same law as one such full step, the forward half-step probability $r$ must satisfy $2r(1-r)=0$, the probability of returning to the starting axis. The directions would then be deterministic and alternate across successive dyadic levels. A change of axis at arbitrarily small positive times precludes continuity at zero. This equality concerns the probabilities of the specified observations. A coherent path-amplitude model also requires phases and a recombination rule.
 
+<a id="mirror-native-cyclic-corner-time"></a>
+
+**If two words give the same endpoint map on every input, can the intermediate point on the longer route also be a finite-clock right corner?** `MODEL` Take $C(q)=bq\bar b$ with $b=(1+i+j+k)/2$. A single $C$ and two applications of $C^{-1}$ agree on every input. For a real unit quaternion $q=(w,x,y,z)$ let $m=C^{-1}q$ be the intermediate point and $d=Cq$ the endpoint. Connect successive points by short great-circle arcs in the unit three-sphere. For each arc with positive endpoint inner product $u$, use the clock $-K\log u$, $K>0$.
+
+`ARGUED` The action of $C$ cycles the three imaginary coordinates. Every off-diagonal entry of the Gram matrix of $q,m,d$ equals $u=w^2+xy+yz+zx$. For $0<u<1$, the two unit tangents from $m$ towards $q,d$ are $(q-um)/\sqrt{1-u^2}$ and $(d-um)/\sqrt{1-u^2}$. Their angle $\beta$ satisfies
+$$
+\epsilon=\cos\beta=\frac{u-u^2}{1-u^2}=\frac{u}{1+u},\qquad
+T_{\rm two}-T_{\rm one}=-K\log u=K\log\frac{1-\epsilon}{\epsilon}.
+$$
+All three candidate arcs carry the same clock cost. Every $0<u<1$ is realized by $q=(\sqrt u,\sqrt{1-u},0,0)$. As this gate orbit approaches a right corner, the excess clock time diverges at the displayed rate. At $u=0$, for example $q=i$, all three ordinary arc lengths are $\pi/2$ and the tangents at the intermediate point are perpendicular. Both logarithmic times diverge there. The excess time is defined on $u>0$ and has the one-sided limit just derived. At $u=1$ all three points coincide, so the corner angle is undefined there and tends to $\pi/3$ from within the domain. The full endpoint maps agree throughout this example, with a distinct, measurable time difference once the arc clock is specified.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
