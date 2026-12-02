@@ -60,6 +60,28 @@ $$
 
 The rest-to-rest threshold is $2\ell/C_*+C_*/A$, where $D_{2\ell}(C_*)=K$. The function $D_L$ is strictly increasing below its maximal feasible plateau speed, since its derivative is $(Cd'(C)-d(C))(L/C^2-1/A)$. Its value tends to zero as $C$ tends to zero. At the minimum feasible long-route time it equals the largest deficit for length $2\ell$, greater than $K$. If the long route must also stop at its join, its two lengths are both $\ell$. The minimal deficit as a function of time is strictly convex, with derivative $d(C)-Cd'(C)$ increasing in time. The optimal allocation is equal time in both legs. The sharp threshold in that case is $2(\ell/C_*+C_*/A)$ with $D_\ell(C_*)=K/2$.
 
+### Recovering the arc length and slew from the first-arrival clocks {#ou-native-slew-two-clock-inverse}
+
+`ARGUED` In the free-endpoint comparison above, record the earliest common matched first-arrival time $T$ and the supremum $G$ of the absolute proper-time difference over its entire history. With the speed cap $V$ fixed, the two readings determine the arc length $\ell$ and scalar slew bound $A$. Write $x=A\ell$, $s=\min(V,\sqrt{2x})$, $u=2\ell/T$, and $J(u)=ud(u)-I(u)$. At the threshold the long speed is uniquely constant by strict Jensen. Equality in the short one-crossing argument fixes its speed distribution to the waiting atom, the full ramp on $[0,s]$, and the cap plateau if present. A passage across the whole ramp exhausts its occupation time and saturates the Lipschitz bound. The descending orientation leaves a final stationary interval, so first arrival selects the rising orientation.
+
+The history difference increases until the short speed first reaches $u$ and decreases to zero afterward. Its exact maximum is $G=d(u)(T-\ell/s-s/(2A))+J(u)/A$. The measured ratio $R=G/T$ is a function of $x$ alone. When $s=\sqrt{2x}$, put $m=I(s)/s^2$. Then $u=2m/(1+m^2)$ and $R=d(u)(1-u/s)+uJ(u)/s^2$. The positive power series of $d(v)/v^2$ gives $I(s)/s^3\le I(1)=1-\pi/4<1/4$, so $u<s/2$. Also $m$ increases strictly, since $s d(s)>2I(s)$. The partial $s$ derivative of $R$ is $u[d(u)-2J(u)/s]/s^2>0$. Writing $r=u/s$, the partial $u$ derivative is at least $d'(u)(1-r)^2+J(u)/s^2>0$ by $d(u)\le ud'(u)$. Consequently $R$ strictly increases in the uncapped regime.
+
+With $s=V$, define $e=d(V)/V$ and $E=(V/2)d(V)-I(V)$. The threshold obeys $2d(u)/u=e-E/x$, and
+
+$$
+ R=d(u)(1-u/(2V))+\frac{uF(u)}{2x},\qquad F(u)=J(u)-(V/2)d(u).
+$$
+
+The bound $u\le 4e/(4+e^2)$ and the identity $V=2e/(1+e^2)$ give $u/V<4/5$. Using $d(u)\le ud'(u)/2$ and $2x\ge V^2$ gives $R_u\ge(2/5)d'(u)$. Indeed the coefficient lower bound is $1-3r/4+u(u-3V/4)/(2x)$ with $r=u/V$. For $r\le3/4$ it is at least $1-3r/2+r^2$ and for $r\ge3/4$ it is at least $1-3r/4$. The log slope $v d'(v)/d(v)$ is at most $8/3$ for $v\le u$. Thus $I(u)\ge3u d(u)/11$, yielding $F(u)\le(9/110)Vd(u)$. Since $d(u)/d(V)\le(u/V)^2$ and $E\ge Vd(V)/6$, this gives $F(u)<2E/5$. Differentiating the threshold equation now yields
+
+$$
+ \frac{dR}{dx}=\frac{u}{2x^2}\left[\frac{EuR_u}{ud'(u)-d(u)}-F(u)\right]>0.
+$$
+
+The two formulas agree at $x=V^2/2$. Inverting $R$ thus gives $x$ throughout the admissible image. Put $\kappa=k/\ell$ from the threshold formula and recover $\ell=2\kappa T/(4+\kappa^2)$ and $A=x/\ell$.
+
+For $x\downarrow0$, the substitutions $I(s)\sim s^3/6$ and $u\sim s/3$ give $T\sim3\sqrt{2\ell/A}$ and $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$. The product $TG\sim(40/27)\ell^2$ eliminates the unknown slew at leading order. If classical RH is assumed and the route is separately calibrated by $\ell=\arctan(1/(2\gamma))$ at a positive ordinate $\gamma$, then $TG\sim(10/27)\gamma^{-2}$. Along large heights with fixed positive $A$, the joint inverse amplifies additive time and history-gap errors by respective powers $\gamma^{3/2}$ and $\gamma^{5/2}$. This follows by differentiating the analytic expansions after extracting their leading powers, which give $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$ and $d\log\gamma/d\log\ell\to-1$.
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
