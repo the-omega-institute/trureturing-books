@@ -241,6 +241,192 @@ $$
 
 上述结论假定 $w$ 的相对值与 $\kappa$ 精确已知，射线及钟也精确读出。若 $\kappa$ 未知，一条持久路径能识别的参数是 $z$；它不区分原带符号纵坐标的符号或同一绝对纵坐标内的出现标签。若相对权重也未知，变换 $z\mapsto z+c$、$w(u)\mapsto w(u)u^{-c}$ 在 $z+c>0$ 时保持每个条件核，产生进一步标定歧义。实单位球的推广沿用有限严格正 Borel 权重。这里的分类、似然与极限是指定 `MODEL` 上的书面推导，对任意有限或可数的不同有限正标记及其正概率成立；已证 RH [@thm-ou-ch03-imported-rh] 提供原模型的实际临界线零点身份，不充当这些概率推导的新证明。
 
+### 完整 Poisson 标记下的轨道回返松弛 {#ou-native-poisson-return-relaxation}
+
+`ARGUED` 隐去一个始终不重抽的零点标记后，原生源状态能否在指令历元趋向均匀，而路径仍保留该标记的记忆？答案是可以。固定一条完整有限有符号轨道或完整射线轨道 $O$，大小为 $d$，始终保留全部 64 地址、严格守卫与地址重数。下文给出历元回返的精确慢首项、同一源保持钟的 Abel 回返首项，以及一个有界跳跃读数的非零长期平均协方差。全部结论在固定轨道上条件化；没有对不同轨道交换极限。
+
+**先确定实际标记尾。** 沿用[完整有符号 Poisson 准备](ch03-s04-poisson-preparations-and-clock-readouts.md)，固定 $a>0$、$u\in\mathbb R$。若正纵坐标 $\lambda$ 的重数为 $m_\lambda$，则绝对标记的质量为
+
+$$
+p_\lambda=\frac{a m_\lambda}{Z_a(u)}
+\left[\frac1{a^2+(u-\lambda)^2}+\frac1{a^2+(u+\lambda)^2}\right].
+$$
+
+经典 RH 的冻结定理 [@thm-ou-ch03-imported-rh] 提供这些实际零点的临界线位置；它不提供原生采样或物理标定。此处另用计重数的 Riemann–von Mangoldt 零点计数律
+
+$$
+N_+(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T).
+$$
+
+这是[谱截断论证](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-spectrum-cutoff-refinement)所用计数律的含余项形式。对固定中心与宽度，两符号核之和为 $2a/t^2+O(t^{-4})$。Stieltjes 分部求和给出
+
+$$
+\begin{aligned}
+\int_{(T,\infty)}t^{-2}dN_+(t)
+&=-\frac{N_+(T)}{T^2}+2\int_T^\infty\frac{N_+(t)}{t^3}dt\\
+&=\frac{\log(T/(2\pi))+1}{2\pi T}
++O\!\left(\frac{\log T}{T^2}\right),\\
+q(T):=\sum_{\lambda>T}p_\lambda
+&=\frac{a}{\pi Z_a(u)}\frac{\log(T/(2\pi))+1}{T}
++O\!\left(\frac{\log T}{T^2}\right).
+\end{aligned}
+$$
+
+边界项在无穷远趋零，核余项的积分为 $O(\log T/T^3)$；计数余项给显示的较大误差。因此 $q(T)\sim A\log T/T$，其中 $A=a/(\pi Z_a(u))$。$p$ 已合并正负号与重数，没有假定零点单重，也没有用有限窗口重新归一化。
+
+**谱层决定首项。** 以 $P_z$ 表示上面的实际地址核在 $O$ 上的状态转移矩阵；权始终为 $w(v)e^{-z(-\log v)}=w(v)v^z$，固定 $0<w(v)<\infty$，且 $z=\kappa\lambda$、$\kappa>0$。沿用[重叠层定义](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-levels)：$U=v_1>\cdots>v_k$，$n_0=d$，$n_j$ 为重叠至少 $v_j$ 的图的分量数，$n_k=1$，令 $b_j=\log(U/v_j)$。归一行和为 $m_U w(U)U^z(1+o(1))$；同一极小极大证明给各非恒定谱隙
+
+$$
+\begin{aligned}
+\nu_{j,\ell}(z)&=c_{j,\ell}e^{-b_jz}(1+o(1)),\\
+c_{j,\ell}&=\frac{w(v_j)\mu_{j,\ell}}{m_Uw(U)}>0,
+\qquad 1\le\ell\le n_{j-1}-n_j.
+\end{aligned}
+$$
+
+这里 $\mu_{j,\ell}$ 仍来自逐地址计数的层拉普拉斯。固定正权改变首系数 $c$，不改变指数、分量维数或以下混合首项。共轭传递性使任一点的回返等于归一迹。原历元乘积准备下，隐藏标记的回返超额为
+
+$$
+\begin{aligned}
+E_n&:=\sum_\lambda p_\lambda(P_{\kappa\lambda}^n)(x,x)-\frac1d,\\
+E_n&=C_O\frac{\log\log n}{\log n}
++o\!\left(\frac{\log\log n}{\log n}\right),\\
+C_O&=\frac{a\kappa}{\pi Z_a(u)d}
+\sum_{j=1}^k(n_{j-1}-n_j)b_j.
+\end{aligned}
+$$
+
+为证明无限混合的极限，先取一个 $b>0$ 的模式，令 $L=\log n/(\kappa b)$。固定 $0<\epsilon<1$，其谱隙在充分大标记上夹于 $c_-e^{-\kappa b\lambda}$ 与 $c_+e^{-\kappa b\lambda}$。在 $\lambda\le(1-\epsilon)L$ 的该范围，正转移特征值的 $n$ 次幂至多为 $\exp(-c_-n^\epsilon)$；有限剩余标记各有严格正谱隙。在 $\lambda>(1+\epsilon)L$，该幂一致趋一，误差至多 $c_+n^{-\epsilon}$。中带贡献由其概率质量控制。$q((1\pm\epsilon)L)/q(L)\to(1\pm\epsilon)^{-1}$，故上下夹逼后令 $\epsilon\downarrow0$，该模式贡献渐近于
+
+$$
+q(L)\sim A\kappa b\,\frac{\log\log n}{\log n}.
+$$
+
+逆地址对给所有 $P_z$ 的谱下界 $-1/2$，负转移模式的贡献绝对值至多 $2^{-n}$。$b=0$ 的模式在大标记下远离一，在有界标记区间亦有一致谱隙，故指数衰减。模式总数有限，求和即得 $C_O$。该常数为正当且仅当最高重叠图不连通，即 $n_1>1$。若 $n_1=1$，$P_z$ 在 $z\to\infty$ 时趋于连通顶层核；连续性、有限区间的连通性与 $-1/2$ 谱界给某个固定 $r<1$，使所有 $n\ge1$ 都有 $|E_n|\le(d-1)r^n/d$。若 $k=1$，则 $b_1=0$，故 $C_O=0$，同样适用此界。
+
+**正系数的完整原生实例。** 取前述 Pell 输入 $q=(1+2j+2k)/3$ 的完整有符号轨道，不取 96 状态的整数前缀限制。它在 $G$ 下自由，故 $d=288$。直接将八个 $s_\alpha=(1+\alpha_1i+\alpha_2j+\alpha_3k)/2$ 两两配对，计算 $q\cdot s_\alpha q\bar s_\beta$，合格重叠及逐地址重数为
+
+$$
+\begin{array}{c|rrrrrrrr}
+v&17/18&8/9&5/6&2/3&5/9&1/2&5/18&2/9\\
+c(v)&4&2&4&8&4&2&8&8
+\end{array}.
+$$
+
+最高层的四个 $(\alpha,\beta)$ 为 $(---,+--)$、$(-++,+++)$、$(+--,---)$、$(+++,-++)$；此处每个符号串有三项。下一层两对为 $(--+,-+-)$、$(++-,+-+)$。这些计数可由上述四元数乘法式逐项复核。下面直接确定分量，避免从受限字母表移植计数。令 $R$ 为 Hurwitz 自同构 $i\mapsto-i,j\mapsto k,k\mapsto j$，$p=s_{---}$、$r=s_{-++}$。最高层恰为 $(p,Rp),(r,Rr)$ 及其逆。因 $\bar p r=k$，而 $p$ 的共轭循环三个坐标轴，$p,r$ 生成 $H$。故最高层生成图子群 $\{(A,RA):A\in H\}/\{\pm(1,1)\}$，阶为 12。对下一层 $A=s_{--+},B=s_{-+-}$，乘掉图子群中同左因子的元素，得到 $(1,(RA)^{-1}B)=(1,p)$。在图子群下共轭这些右因子，得到 $p$ 在 $H$ 内的正规闭包；它是全部 $H$：与坐标单位的非中心交换子及其共轭生成 $Q_8$，$p$ 再生成三阶商。因此加入该层生成整个 $G$。自由性将陪集数转成 $n_1=24,n_2=1$，其余 $n_j=1$；因此
+
+$$
+C_O=\frac{23a\kappa}{288\pi Z_a(u)}\log\frac{17}{16}>0.
+$$
+
+这里使用完整字母表重新计算了最高层；整数前缀的度数或三类计数没有移植到完整轨道。
+
+### 同一源保持钟的 Abel 回返 {#ou-native-source-held-abel-return}
+
+`ARGUED` 保持[平稳源保持准备](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)的实际路径、持时与切口相位。仍固定 $O$，记 $\tau_{\min}=-\log U>0$、$\tau_{\max}=\max T_O$、$m_z=m_O(z)$、$\bar m_O=\sum p_\lambda m_{\kappa\lambda}$。在此轨道条件下，分量准备的时间标记律为 $\alpha_\lambda=p_\lambda$，原 Palm 准备则为 $\alpha_\lambda=p_\lambda m_{\kappa\lambda}/\bar m_O$。对二者分别置
+
+$$
+\begin{aligned}
+R_\alpha(t)&=\Pr_\alpha(X(t)=X(0)\mid O),\\
+\mathcal A_\alpha(s)&=s\int_0^\infty e^{-st}\left(R_\alpha(t)-\frac1d\right)dt.
+\end{aligned}
+$$
+
+这里 $X$ 读当前有符号状态或完整射线，与 $d$ 的选取一致。$s\downarrow0$ 时
+
+$$
+\begin{aligned}
+\mathcal A_{p}(s)&=C_O\frac{\log\log(1/s)}{\log(1/s)}
++o\!\left(\frac{\log\log(1/s)}{\log(1/s)}\right),\\
+\mathcal A_{\mathrm{Palm}}(s)&=\frac{\tau_{\min}}{\bar m_O}C_O
+\frac{\log\log(1/s)}{\log(1/s)}
++o\!\left(\frac{\log\log(1/s)}{\log(1/s)}\right).
+\end{aligned}
+$$
+
+这是 Abel 时间平均的首项；以下证明不作逐点锐衰减的 Tauberian 推断。
+
+**精确持时变换。** 令 $Q_z(t)_{xy}$ 为从 $x$ 以时长 $t$ 到 $y$ 的单步概率，逐一累加地址。每个 $Q_z(t)$ 对称且行和为 $f_{O,z}(t)$。定义
+
+$$
+\begin{aligned}
+B_z(s)&=\sum_{t\in T_O}e^{-st}Q_z(t),\qquad P_z=\sum_tQ_z(t),\\
+\phi_z(s)&=\sum_t e^{-st}f_{O,z}(t),\qquad
+g_z(s)=\frac{1-\phi_z(s)}{s m_z},\qquad L_z=I-P_z.
+\end{aligned}
+$$
+
+从历元开始，尚未完成第一条边的存活变换为 $(1-\phi_z(s))I/s$。按第一条完成边分解，更新方程给源状态转移矩阵的变换为 $(1-\phi_z(s))(I-B_z(s))^{-1}/s$。从平稳切口开始，待完成边及残时 $r$ 的联合密度为 $Q_z(t)\,dr/m_z$，$0<r<t$。因此首条完成边的变换为 $(P_z-B_z(s))/(m_zs)$，首残时的存活变换为 $1/s-(1-\phi_z(s))/(m_zs^2)$。将此首段接到历元更新方程，得到精确恒等式
+
+$$
+\begin{aligned}
+s\widehat F_z(s)&=I-g_z(s)L_z(I-B_z(s))^{-1},\\
+F_z(t)_{xy}&=\Pr_z(X(t)=y\mid X(0)=x).
+\end{aligned}
+$$
+
+由于 $\phi_z(s)<1$，逆矩阵存在。这一步保留源保持观测，并未将它替换成指数持时链。
+
+**控制全部标记的有限矩阵论证。** 各 $Q_z(t)$ 的行和恒定，所以
+
+$$
+I-B_z(s)=(1-\phi_z(s))I+L_{B,z},\qquad
+L_{B,z}:=\phi_z(s)I-B_z(s)\ge0.
+$$
+
+图能量逐边比较，连同 $1-e^{-st}=s\int_0^t e^{-sr}dr$，给出二次型界
+
+$$
+\begin{aligned}
+e^{-s\tau_{\max}}(s m_z I+L_z)
+&\le I-B_z(s)\le s m_z I+L_z,\\
+e^{-s\tau_{\max}}&\le g_z(s)\le1.
+\end{aligned}
+$$
+
+在常数的正交补上取逆，再与 $L_z\ge0$ 相乘取迹。即使这些矩阵不交换，$\operatorname{tr}(L_zD^{-1})=\operatorname{tr}(L_z^{1/2}D^{-1}L_z^{1/2})$ 仍保序，且 $\operatorname{tr}[L_z(s m_zI+L_z)^{-1}]\le d-1$。所以精确变换给
+
+$$
+\frac1d\operatorname{tr}s\widehat F_z(s)-\frac1d
+=\frac1d\sum_{\ell=2}^d\frac{s m_z}{s m_z+\nu_\ell(z)}+O(s),
+$$
+
+误差对所有 $z\ge0$ 一致，常数只依赖固定轨道的 $d,\tau_{\max}$。对任意概率标记律混合仍是 $O(s)$。这里的分式只是证明中的比较量，实际过程仍由 $F_z$ 描述。
+
+现有 $\tau_{\min}\le m_z\le\tau_{\max}$ 使每个 $b>0$ 模式的分式在 $\lambda=(1\pm\epsilon)\log(1/s)/(\kappa b)$ 两侧分别一致趋于零与一。较低标记侧的误差为 $O(s^\epsilon)$，有限标记部分亦如此；沿用上面的尾部夹逼即可得到相同首系数。$b=0$ 模式贡献 $O(s)$。最后，有限时长律在 $z\to\infty$ 集中于 $\tau_{\min}$，故 $m_z\to\tau_{\min}$，而
+
+$$
+\sum_{\lambda>T}\frac{p_\lambda m_{\kappa\lambda}}{\bar m_O}
+\sim\frac{\tau_{\min}}{\bar m_O}q(T).
+$$
+
+用 $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ 直接控制差即可，不需谱矩。所有拉普拉斯积分和标记求和因转移概率有界且 $\sum\alpha_\lambda=1$ 可交换。顶层连通时，一致正谱隙还给 $\mathcal A_\alpha(s)=O(s)$；此结论同样没有给出逐点时间衰减率。
+
+### 源状态松弛之后仍可见的跳跃记忆 {#ou-native-window-memory}
+
+`ARGUED` 在同一固定轨道的任一上述平稳准备下，取 $0<h<\tau_{\min}$，用有限窗有界读数
+
+$$
+J_h(t)=\mathbf1\{X(t+h)\ne X(t)\}
+$$
+
+记录是否发生一次跳跃。窗内至多一次指令完成，且严格合格边总改变完整射线，所以擦去地址后仍可读此量。平稳残时公式给 $\mathbb E_zJ_h(0)=h/m_z$。每次完成在时间轴上贡献长为 $h$ 的读数区间；这些区间不交，边界误差至多 $2h$。给定标记后，完整时长独立同分布且有界，强律给 $S_n/n\to m_z$；初残时有界，逆计数不等式给完成计数 $C(T)/T\to1/m_z$。因此
+
+$$
+\frac1T\int_0^T J_h(t)dt\longrightarrow\frac h{m_z}
+\quad\text{几乎必然}.
+$$
+
+$$
+\lim_{T\to\infty}\frac1T\int_0^T
+\operatorname{Cov}_\alpha(J_h(0),J_h(t))dt
+=h^2\operatorname{Var}_\alpha(1/m_{\kappa\lambda}).
+$$
+
+第二式的证明只需将第一式乘以 $J_h(0)$，以有界收敛取期望，再用条件均值 $h/m_z$，减去无条件均值的平方。因此无需假定逐点混合或非算术持时，也不把 Cesàro 协方差误作逐点极限。原完整多标记律在非恒定时长轨道上给严格正值：有限和微分得 $m'_z=-\operatorname{Var}_z(\tau)<0$，两种 $\alpha$ 都保留全部标记。常时长例外、单标记准备或边界 $\kappa=0$ 时方差为零；一般准确判据是 $m_{\kappa\lambda}$ 在所用 $\alpha$ 下是否几乎处处恒定。
+
+这给[持久后验](#ou-native-persistent-posterior-detail)与[平稳路径记忆](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory)一个显式观测后果：历元回返超额与 Abel 回返平均消失，并不使相隔很远的跳跃窗失去共同标记。结论针对完整射线与固定轨道；圆弧体注册可隐藏跳跃，不同轨道也没有共同正的时长下界。源保持规则、正权 $w$、增益 $\kappa$、时间准备及物理钟校准都是既定 `MODEL` 合同。RH 提供算术谱的位置，不选择这些动力学合同，也不由此推出物理统一。
+
 <a id="ou-native-censored-epoch-filter-detail"></a>
 
 **未完成指令的年龄删失。** `ARGUED` 将历元记录延至一个

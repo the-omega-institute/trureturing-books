@@ -192,6 +192,16 @@ At $v_j<U$ the component process itself also converges in Skorokhod $J_1$ on the
 
 Under fixed positive pure-power calibration $s=\kappa\gamma$ at unbounded positive zero ordinates, a layer $v_j$ has rescaled address time $\exp[\kappa\gamma\log(U/v_j)]$. The frozen theorem `riemannHypothesis` in `D5.S3.Zeros.GRH` supplies the critical-line positions. [Frozen critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+On the same fixed orbit, mixing the full persistent Poisson marks turns these exponential layers into observable slow relaxation. Take Poisson width $a>0$, center $u$ and fixed positive gain $\kappa$, retain fixed finite positive $w$, and set $d=n_0$, $b_j=\log(U/v_j)$. The hidden-mark return excess $E_n$ under the original epoch preparation satisfies
+
+$$
+E_n=C_O\frac{\log\log n}{\log n}
++o\!\left(\frac{\log\log n}{\log n}\right),\qquad
+C_O=\frac{a\kappa}{\pi Z_a(u)d}\sum_j(n_{j-1}-n_j)b_j.
+$$
+
+This is an `ARGUED` deduction: $C_O>0$ exactly when the top graph is disconnected; a connected top graph gives uniform exponential epoch decay. The [proof of the full tail, mixture limit and native instance](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation) retains the original Poisson normalization and every address. For [Abel returns of the same source-holding clock](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return), the component preparation keeps $C_O$, while the original Palm preparation multiplies it by $\tau_{\min}/\bar m_O$, where $\tau_{\min}=-\log U$ and $\bar m_O$ is the mean instruction duration under the original Poisson mark law. This time-averaged result asserts no sharp pointwise rate.
+
 ### Boundary registration and native stationary observations {#ou-boundary-native-observation}
 
 Retain the full 64-address kernel $P$, group $G$, full-support height law $\mu$ and normalization $Z$ from the [full rational unit sphere extension in the transfer-spectrum appendix](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection), together with its real Haar preparation. We test the observations of these specified processes through the registration above, keeping their weights and preparations. The coarsest state retaining addresses and raw clocks is projective equality; see [guarded return tomography](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state) for necessity and sufficiency. With addresses erased, the [raw summed-duration proof for the transfer kernel](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening) establishes the joint endpoint/duration obstruction for every coarser state and the stationary past/future clock dependence.
@@ -453,6 +463,8 @@ $$
 Both events are recovered from adjacent complete rays without address labels; the segment determines the orbit and $t_*$. If the ray sequence were $m$th-order Markov, then conditioning on a segment of at least $m$ states would make the next ray independent of the earlier past, forcing this covariance to vanish. A single current ray has $\pi_h=p$ and already disproves first-order closure. Thus the inference that epochwise independence of ray and mark allows multiplication of the prior-averaged kernel to recover the original persistent path law is false. The prior average supplies the stationary one-time conditional transition.
 
 Under the rational height law, every nonexceptional ray and legal finite segment has positive mass, so this is an actual failure for the original preparation. Under the real Haar product law, the same factorization holds for almost every current ray and its conditional legal segments, and the finite exception is null. The bounds $0\le r_z\le1$ control every infinite mark sum. On $\mathcal E$ all conditional kernels coincide, and the ray process on a blind-only preparation is Markov. This non-Markov conclusion uses the specified stationary reversible product preparation. A known fixed mark, or another preparation in which the visible invariant orbit determines the mark, has different hypotheses and is not excluded.
+
+Two short jump windows also quantify this path memory. In the stationary source-holding preparations below, fix the orbit and choose $0<h<\tau_{\min}$. Complete rays give $J_h(t)=\mathbf1\{X(t+h)\ne X(t)\}$, whose long-time Cesaro covariance is exactly $h^2\operatorname{Var}_\alpha(1/m_{\kappa\lambda})$. The [finite-window observation proof](appendix-h-native-reflection-and-elapsed-time.md#ou-native-window-memory) uses the component and original Palm time-mark laws specified here. Source return relaxation and this persistent path memory can therefore coexist.
 
 ### Stationary raw-clock preparations and the epoch Palm law {#ou-native-raw-clock-preparations}
 

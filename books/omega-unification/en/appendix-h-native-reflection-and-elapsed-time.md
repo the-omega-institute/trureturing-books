@@ -242,6 +242,192 @@ With at least three distinct marks, strict convexity excludes $n\ne n'$, and the
 
 These conclusions assume exact relative weights $w$, known $\kappa$, and exact ray and clock readings. If $\kappa$ is unknown, a single persistent path identifies $z$. It distinguishes neither the sign of the original ordinate nor an occurrence label within an aggregated absolute ordinate. If relative weights are also unknown, $z\mapsto z+c$ and $w(u)\mapsto w(u)u^{-c}$ preserve every conditional kernel wherever $z+c>0$, giving further calibration ambiguity. The real-unit extension keeps finite strictly positive Borel weights. The classification, likelihood and limits are written deductions on the specified `MODEL`, valid for any finite or countable law of distinct finite positive marks with positive masses. Proved RH [@thm-ou-ch03-imported-rh] supplies the actual critical-line zero identity in the original model; these probability deductions are not new RH proofs.
 
+### Orbit return relaxation under the full Poisson mark law {#ou-native-poisson-return-relaxation}
+
+`ARGUED` Can the native source state approach uniformity at instruction epochs while its path retains memory of a hidden zero mark that is never redrawn? It can. Fix one complete finite signed orbit or complete ray orbit $O$, of size $d$, retaining all 64 addresses, the strict guard and address multiplicities. We derive the exact slow leading term of epoch returns, the Abel return term for the same source-holding clock, and a nonzero long-time averaged covariance of a bounded jump reading. Every result is conditioned on this fixed orbit; no limit is exchanged across different orbits.
+
+**The actual mark tail comes first.** Use the [full signed Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md), with fixed $a>0$ and $u\in\mathbb R$. If the positive ordinate $\lambda$ has multiplicity $m_\lambda$, its absolute-mark mass is
+
+$$
+p_\lambda=\frac{a m_\lambda}{Z_a(u)}
+\left[\frac1{a^2+(u-\lambda)^2}+\frac1{a^2+(u+\lambda)^2}\right].
+$$
+
+The frozen classical RH theorem [@thm-ou-ch03-imported-rh] supplies the critical-line positions of these actual zeros; it supplies neither native sampling nor physical calibration. Separately, use the Riemann-von Mangoldt zero count with multiplicities,
+
+$$
+N_+(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+O(\log T).
+$$
+
+This is the version with remainder of the counting law used in the [spectral cutoff argument](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-spectrum-cutoff-refinement). For fixed center and width, the paired kernels sum to $2a/t^2+O(t^{-4})$. Stieltjes partial summation gives
+
+$$
+\begin{aligned}
+\int_{(T,\infty)}t^{-2}dN_+(t)
+&=-\frac{N_+(T)}{T^2}+2\int_T^\infty\frac{N_+(t)}{t^3}dt\\
+&=\frac{\log(T/(2\pi))+1}{2\pi T}
++O\!\left(\frac{\log T}{T^2}\right),\\
+q(T):=\sum_{\lambda>T}p_\lambda
+&=\frac{a}{\pi Z_a(u)}\frac{\log(T/(2\pi))+1}{T}
++O\!\left(\frac{\log T}{T^2}\right).
+\end{aligned}
+$$
+
+The boundary term at infinity vanishes, and integrating the kernel remainder gives $O(\log T/T^3)$; the counting remainder gives the larger displayed error. Thus $q(T)\sim A\log T/T$, where $A=a/(\pi Z_a(u))$. The law $p$ already combines both signs and multiplicities. No simplicity assumption or finite-window renormalization enters.
+
+**The spectral layers determine the leading term.** Write $P_z$ for the state transition matrix of the actual address kernel above on $O$. Its weights remain $w(v)e^{-z(-\log v)}=w(v)v^z$, with fixed $0<w(v)<\infty$ and $z=\kappa\lambda$, $\kappa>0$. Use the [overlap-layer definitions](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-levels): $U=v_1>\cdots>v_k$, $n_0=d$, $n_j$ is the number of components of the graph with overlap at least $v_j$, $n_k=1$, and $b_j=\log(U/v_j)$. The normalizing row sum is $m_Uw(U)U^z(1+o(1))$. The same min-max proof gives the nonconstant spectral gaps
+
+$$
+\begin{aligned}
+\nu_{j,\ell}(z)&=c_{j,\ell}e^{-b_jz}(1+o(1)),\\
+c_{j,\ell}&=\frac{w(v_j)\mu_{j,\ell}}{m_Uw(U)}>0,
+\qquad 1\le\ell\le n_{j-1}-n_j.
+\end{aligned}
+$$
+
+Here $\mu_{j,\ell}$ still comes from the layer Laplacian counting each address. Fixed positive weights change the prefactors $c$, but leave the exponents, component dimensions and following mixture coefficient unchanged. Conjugation transitivity makes the return at each state equal to the normalized trace. Under the original epoch product preparation, the hidden-mark return excess is
+
+$$
+\begin{aligned}
+E_n&:=\sum_\lambda p_\lambda(P_{\kappa\lambda}^n)(x,x)-\frac1d,\\
+E_n&=C_O\frac{\log\log n}{\log n}
++o\!\left(\frac{\log\log n}{\log n}\right),\\
+C_O&=\frac{a\kappa}{\pi Z_a(u)d}
+\sum_{j=1}^k(n_{j-1}-n_j)b_j.
+\end{aligned}
+$$
+
+To justify the infinite-mixture limit, take a mode with $b>0$ and put $L=\log n/(\kappa b)$. Fix $0<\epsilon<1$. At all sufficiently large marks its gap lies between $c_-e^{-\kappa b\lambda}$ and $c_+e^{-\kappa b\lambda}$. In this range below $(1-\epsilon)L$, the $n$th power of a positive transition eigenvalue is at most $\exp(-c_-n^\epsilon)$; the finitely many remaining marks each have a strictly positive gap. Above $(1+\epsilon)L$, the power tends uniformly to one, with error at most $c_+n^{-\epsilon}$. The middle band contributes at most its probability mass. Since $q((1\pm\epsilon)L)/q(L)\to(1\pm\epsilon)^{-1}$, squeezing and then taking $\epsilon\downarrow0$ makes this mode's contribution asymptotic to
+
+$$
+q(L)\sim A\kappa b\,\frac{\log\log n}{\log n}.
+$$
+
+Inverse address pairs give the spectral lower bound $-1/2$ for every $P_z$, so negative transition modes contribute at most $2^{-n}$ in absolute value. Modes with $b=0$ stay away from one at large marks and have a uniform gap on bounded mark intervals, hence decay exponentially. There are finitely many modes, giving $C_O$ by summation. This coefficient is positive exactly when the top-overlap graph is disconnected, namely $n_1>1$. If $n_1=1$, then $P_z$ tends to the connected top-layer kernel as $z\to\infty$. Continuity, connectivity on finite intervals and the lower bound $-1/2$ give a fixed $r<1$ such that $|E_n|\le(d-1)r^n/d$ for every $n\ge1$. When $k=1$, $b_1=0$, hence $C_O=0$, and this bound applies as well.
+
+**A complete native instance with positive coefficient.** Take the complete signed orbit of the Pell input $q=(1+2j+2k)/3$ above, with no restriction to the 96-state integral prefix. Its $G$ action is free, so $d=288$. Pair the eight factors $s_\alpha=(1+\alpha_1i+\alpha_2j+\alpha_3k)/2$ and evaluate $q\cdot s_\alpha q\bar s_\beta$. The eligible overlaps and address multiplicities are
+
+$$
+\begin{array}{c|rrrrrrrr}
+v&17/18&8/9&5/6&2/3&5/9&1/2&5/18&2/9\\
+c(v)&4&2&4&8&4&2&8&8
+\end{array}.
+$$
+
+The four top-layer pairs $(\alpha,\beta)$ are $(---,+--)$, $(-++,+++)$, $(+--,---)$ and $(+++,-++)$, with three entries in each sign string. The next layer has $(--+,-+-)$ and $(++-,+-+)$. These counts can be checked directly in the quaternion multiplication formula. We determine the components directly, avoiding counts from a restricted alphabet. Let $R$ be the Hurwitz automorphism $i\mapsto-i,j\mapsto k,k\mapsto j$, and put $p=s_{---}$, $r=s_{-++}$. The top layer consists exactly of $(p,Rp),(r,Rr)$ and their inverses. Since $\bar p r=k$ and conjugation by $p$ cycles the three coordinate axes, $p,r$ generate $H$. The top subgroup is therefore the graph $\{(A,RA):A\in H\}/\{\pm(1,1)\}$, of order 12. For the next-layer pair $A=s_{--+},B=s_{-+-}$, cancel the graph element with the same left factor to obtain $(1,(RA)^{-1}B)=(1,p)$. Conjugating these right factors by the graph generates the normal closure of $p$ in $H$, which is all of $H$: its noncentral commutator with a coordinate unit and its conjugates generate $Q_8$, and $p$ supplies the order-three quotient. Thus this layer generates all of $G$. Freeness converts the coset counts to $n_1=24,n_2=1$, with all later $n_j=1$, so
+
+$$
+C_O=\frac{23a\kappa}{288\pi Z_a(u)}\log\frac{17}{16}>0.
+$$
+
+The top layer was computed on the complete alphabet. Neither integral-prefix degrees nor its three-class counts were transferred to this orbit.
+
+### Abel returns for the same source-holding clock {#ou-native-source-held-abel-return}
+
+`ARGUED` Retain the actual paths, durations and cut phases of the [stationary source-holding preparations](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations). Still fix $O$, and put $\tau_{\min}=-\log U>0$, $\tau_{\max}=\max T_O$, $m_z=m_O(z)$ and $\bar m_O=\sum p_\lambda m_{\kappa\lambda}$. Conditioned on this orbit, the component preparation has time-mark law $\alpha_\lambda=p_\lambda$, whereas the original Palm preparation has $\alpha_\lambda=p_\lambda m_{\kappa\lambda}/\bar m_O$. For each, define
+
+$$
+\begin{aligned}
+R_\alpha(t)&=\Pr_\alpha(X(t)=X(0)\mid O),\\
+\mathcal A_\alpha(s)&=s\int_0^\infty e^{-st}\left(R_\alpha(t)-\frac1d\right)dt.
+\end{aligned}
+$$
+
+Here $X$ reads the current signed state or complete ray, consistently with the choice of $d$. As $s\downarrow0$,
+
+$$
+\begin{aligned}
+\mathcal A_{p}(s)&=C_O\frac{\log\log(1/s)}{\log(1/s)}
++o\!\left(\frac{\log\log(1/s)}{\log(1/s)}\right),\\
+\mathcal A_{\mathrm{Palm}}(s)&=\frac{\tau_{\min}}{\bar m_O}C_O
+\frac{\log\log(1/s)}{\log(1/s)}
++o\!\left(\frac{\log\log(1/s)}{\log(1/s)}\right).
+\end{aligned}
+$$
+
+These are leading terms for Abel time averages. The proof makes no Tauberian inference of a sharp pointwise decay rate.
+
+**The exact holding-time transform.** Let $Q_z(t)_{xy}$ be the one-step probability of reaching $y$ from $x$ with duration $t$, summing addresses separately. Each $Q_z(t)$ is symmetric with row sum $f_{O,z}(t)$. Set
+
+$$
+\begin{aligned}
+B_z(s)&=\sum_{t\in T_O}e^{-st}Q_z(t),\qquad P_z=\sum_tQ_z(t),\\
+\phi_z(s)&=\sum_t e^{-st}f_{O,z}(t),\qquad
+g_z(s)=\frac{1-\phi_z(s)}{s m_z},\qquad L_z=I-P_z.
+\end{aligned}
+$$
+
+At an epoch origin, survival before the first completion has transform $(1-\phi_z(s))I/s$. Decomposing at that completion gives the renewal equation and the source transition transform $(1-\phi_z(s))(I-B_z(s))^{-1}/s$. At a stationary cut, the pending edge and residual time $r$ have joint density $Q_z(t)\,dr/m_z$ for $0<r<t$. Thus the first-completion transform is $(P_z-B_z(s))/(m_zs)$, and residual survival has transform $1/s-(1-\phi_z(s))/(m_zs^2)$. Joining this first segment to the epoch renewal equation gives the exact identity
+
+$$
+\begin{aligned}
+s\widehat F_z(s)&=I-g_z(s)L_z(I-B_z(s))^{-1},\\
+F_z(t)_{xy}&=\Pr_z(X(t)=y\mid X(0)=x).
+\end{aligned}
+$$
+
+The inverse exists because $\phi_z(s)<1$. This calculation retains source holding and does not replace it by exponential holding times.
+
+**A finite matrix argument uniform in the mark.** The constant row sums of the $Q_z(t)$ give
+
+$$
+I-B_z(s)=(1-\phi_z(s))I+L_{B,z},\qquad
+L_{B,z}:=\phi_z(s)I-B_z(s)\ge0.
+$$
+
+Comparing graph energies edge by edge, and using $1-e^{-st}=s\int_0^t e^{-sr}dr$, gives the quadratic-form bounds
+
+$$
+\begin{aligned}
+e^{-s\tau_{\max}}(s m_z I+L_z)
+&\le I-B_z(s)\le s m_z I+L_z,\\
+e^{-s\tau_{\max}}&\le g_z(s)\le1.
+\end{aligned}
+$$
+
+Invert on the orthogonal complement of the constants, multiply by $L_z\ge0$, and take traces. Commutation is unnecessary: $\operatorname{tr}(L_zD^{-1})=\operatorname{tr}(L_z^{1/2}D^{-1}L_z^{1/2})$ preserves order, and $\operatorname{tr}[L_z(s m_zI+L_z)^{-1}]\le d-1$. The exact transform therefore yields
+
+$$
+\frac1d\operatorname{tr}s\widehat F_z(s)-\frac1d
+=\frac1d\sum_{\ell=2}^d\frac{s m_z}{s m_z+\nu_\ell(z)}+O(s),
+$$
+
+uniformly for all $z\ge0$, with an error constant depending only on this orbit's $d,\tau_{\max}$. Mixing against any probability law of marks leaves an $O(s)$ error. The fractions are comparison quantities in the proof; $F_z$ still describes the actual process.
+
+Since $\tau_{\min}\le m_z\le\tau_{\max}$, for each mode with $b>0$ these fractions tend uniformly to zero and one on the two sides of $\lambda=(1\pm\epsilon)\log(1/s)/(\kappa b)$. The error below the lower threshold is $O(s^\epsilon)$, as is the finite-mark contribution. The preceding tail squeeze gives the same leading coefficient. Modes with $b=0$ contribute $O(s)$. Finally, the finite duration law concentrates on $\tau_{\min}$ as $z\to\infty$, so $m_z\to\tau_{\min}$ and
+
+$$
+\sum_{\lambda>T}\frac{p_\lambda m_{\kappa\lambda}}{\bar m_O}
+\sim\frac{\tau_{\min}}{\bar m_O}q(T).
+$$
+
+The bound $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ controls the difference directly, with no spectral moment assumption. Bounded transition probabilities and $\sum\alpha_\lambda=1$ justify all exchanges of Laplace integrals and mark sums. If the top graph is connected, its uniform positive gap also gives $\mathcal A_\alpha(s)=O(s)$, again without a pointwise time-decay assertion.
+
+### Observable jump memory after source-state relaxation {#ou-native-window-memory}
+
+`ARGUED` In either stationary preparation on the same fixed orbit, choose $0<h<\tau_{\min}$ and use the bounded finite-window reading
+
+$$
+J_h(t)=\mathbf1\{X(t+h)\ne X(t)\}
+$$
+
+to record a jump. At most one instruction completes in the window, and every strictly eligible edge changes the complete ray, so this remains observable after address erasure. The stationary residual formula gives $\mathbb E_zJ_h(0)=h/m_z$. Each completion contributes a time interval of length $h$ to this reading; these intervals are disjoint, with boundary error at most $2h$. Conditional on the mark, complete durations are IID and bounded, so the strong law gives $S_n/n\to m_z$. The initial residual is bounded, and the inverse-count inequalities give the completion count $C(T)/T\to1/m_z$. Consequently
+
+$$
+\frac1T\int_0^T J_h(t)dt\longrightarrow\frac h{m_z}
+\quad\text{almost surely}.
+$$
+
+$$
+\lim_{T\to\infty}\frac1T\int_0^T
+\operatorname{Cov}_\alpha(J_h(0),J_h(t))dt
+=h^2\operatorname{Var}_\alpha(1/m_{\kappa\lambda}).
+$$
+
+For the second identity multiply the first limit by $J_h(0)$, apply bounded convergence, use the conditional mean $h/m_z$, and subtract the square of the unconditional mean. Neither pointwise mixing nor nonarithmetic holding times are required; the Cesaro covariance is not a pointwise limit. The original full multiple-mark law gives strict positivity on every nonconstant-duration orbit: differentiating the finite sum gives $m'_z=-\operatorname{Var}_z(\tau)<0$, and both choices of $\alpha$ retain every mark. Constant-duration exceptions, single-mark preparations and the boundary $\kappa=0$ have zero variance. In general the exact criterion is whether $m_{\kappa\lambda}$ is constant almost surely under the chosen $\alpha$.
+
+This is an explicit observation consequence of the [persistent posterior](#ou-native-persistent-posterior-detail) and [stationary path memory](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory): vanishing epoch return excess and Abel return averages do not erase the common mark from distant jump windows. The result concerns complete rays on a fixed orbit. Body registration can hide jumps, and different orbits have no shared positive duration floor. Source holding, positive $w$, gain $\kappa$, time preparation and physical clock calibration remain specified `MODEL` contracts. RH supplies the arithmetic spectral positions; it selects none of these dynamical contracts and does not establish physical unification.
+
 <a id="ou-native-censored-epoch-filter-detail"></a>
 
 **Age censoring of an unfinished instruction.** `ARGUED` Extend the epoch record to a

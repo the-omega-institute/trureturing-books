@@ -192,6 +192,16 @@ $$
 
 固定正标定 $s=\kappa\gamma$，沿无界的正零点纵坐标取纯幂模型时，重叠层 $v_j$ 的缩放地址时间为 $\exp[\kappa\gamma\log(U/v_j)]$。`D5.S3.Zeros.GRH` 中的冻结定理 `riemannHypothesis` 给出零点的临界线位置。[临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+在同一固定轨道上，完整 Poisson 持久标记混合将这些指数分层变成可测的慢松弛。取 Poisson 宽度 $a>0$、中心 $u$ 和固定正增益 $\kappa$，保留固定有限正权 $w$，令 $d=n_0$、$b_j=\log(U/v_j)$。原历元准备的隐藏标记回返超额 $E_n$ 满足
+
+$$
+E_n=C_O\frac{\log\log n}{\log n}
++o\!\left(\frac{\log\log n}{\log n}\right),\qquad
+C_O=\frac{a\kappa}{\pi Z_a(u)d}\sum_j(n_{j-1}-n_j)b_j.
+$$
+
+这是 `ARGUED` 推导：$C_O>0$ 恰在顶层图不连通时成立；顶层连通则历元回返一致指数衰减。[完整尾部、混合极限与原生实例的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)保留原 Poisson 归一化与所有地址。在[同一源保持钟的 Abel 回返](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return)中，分量准备保留 $C_O$，原 Palm 准备乘 $\tau_{\min}/\bar m_O$，其中 $\tau_{\min}=-\log U$，$\bar m_O$ 是原 Poisson 标记律下的平均单步时长；该时间平均结论不宣称逐点锐速率。
+
 ### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
 
 沿用[转移谱附录的全有理单位球扩展](appendix-a-transfer-spectrum.md#ou-native-pell-link-reflection)中的完整 64 地址核 $P$、群 $G$、全支撑高度律 $\mu$ 及归一化常数 $Z$，以及该处的实 Haar 准备。以下检验这些既定过程经上面注册后的观测，不改变其权重或准备。保留地址与原始钟所需的最粗状态是射影相等，完整必要性与充分性见[守卫下的返回层析](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state)。擦去地址后，每个更粗状态的联合端点／总时长障碍及平稳过去–未来钟相关，见[转移核的原始总时长证明](appendix-a-transfer-spectrum.md#ou-raw-duration-coarsening)。
@@ -437,6 +447,8 @@ $$
 两事件均由紧邻的完整射线恢复，无需地址标签；片段本身确定所用轨道及 $t_*$。假如射线序列为 $m$ 阶 Markov，给定任一长至少 $m$ 个状态的片段后，下一射线与更早过去应条件独立，令上式为零，矛盾。取单个当前射线时 $\pi_h=p$，已否定一阶闭合。因此“每个历元射线与标记独立，故将先验平均核逐步相乘就得到原持久路径律”这一推论为假；先验平均只给出平稳单时刻条件转移。
 
 在有理高度律上，每个非例外射线及合法有限片段都有正质量，所以这是原准备的实际失败。在实 Haar 乘积律上，同一分解对几乎每个当前射线及其条件合法片段成立，有限例外集为零测。全部无限标记和由 $0\le r_z\le1$ 控制。$\mathcal E$ 上条件核完全相同，盲集上的射线过程确为 Markov。此非 Markov 结论使用指定平稳可逆乘积准备；已知固定标记，或标记本来由可见不变轨道确定的其他准备，均有不同条件，不能由此排除。
+
+上述路径记忆还可由两个短跳跃窗定量读出。在下面的平稳源保持准备中，固定轨道并取 $0<h<\tau_{\min}$，完整射线给 $J_h(t)=\mathbf1\{X(t+h)\ne X(t)\}$；其长期 Cesàro 协方差恰为 $h^2\operatorname{Var}_\alpha(1/m_{\kappa\lambda})$。[有限窗观测的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-window-memory)分别采用此处规定的分量时间标记律与原 Palm 时间标记律。源状态回返的松弛与这种持久路径记忆因此可以同时成立。
 
 ### 原始钟的平稳准备与历元 Palm 律 {#ou-native-raw-clock-preparations}
 
