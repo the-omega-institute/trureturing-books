@@ -31,3 +31,17 @@ K\log\frac{4}{1-t^2}\in[2K\log 2,3K\log 2].
 $$
 
 双步输出为 $q\mapsto a a' q\overline{b^2}$，且 $\overline{b^2} i b^2=k$。两个输入相差右乘 $i$，这使 $H_k$ 反号，故固定 Hopf 读数互为反向。共同相位用于标定读数方向。有理射线可取整数代表 $X_0$，以 $16X_0$ 执行所选双步，使两次分母四除法均为整数。对一般相位，共用同一卦门字、耗时相等且产生有向横向分离，最少恰需两条地址。在 $\theta=0$ 时，上述单地址已经满足两项要求。
+
+## 等时正交回返的有理同址读数 {#ou-actual-rational-common-address}
+
+`ARGUED` 取实际圆弧体上等端点、等时长和等回返主角的一次、两次正交路线，用同一条返回路径闭合。沿高斯球的切平面输运给出相同的实际 Levi–Civita 回返。选定端点决定的轴 $k$ 和同一个定向标架，正实部的旋量为 $q_j=w+v_j$。两者的虚部范数均为 $r$，并且 $v_2\cdot k=0$，$|v_3\cdot k|=a$，其中 $a^2=1/95626$。 [实际等时路线与有符号回返](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details)
+
+令 $\alpha=i+j+k$。地址 $30030$ 作用为 $Gq=gq\bar g$，其中 $g=(1+\alpha)/2$。它按 $i\to j\to k\to i$ 循环置换虚部坐标，故对整数旋量执行时分母四恰能整除。其重叠为 $1-(3r^2-(\alpha\cdot v)^2)/2$。可对两次制备一起绕 $k$ 转动同一角度，使 $\alpha\cdot v_3=\epsilon\alpha\cdot v_2$，其中 $\epsilon=\pm1$。记两个横向投影为 $u_2,u_3$。选取使 $|u_3-\epsilon u_2|$ 较大的符号，则其平方至少为 $2r^2-a^2>a^2$。绕 $k$ 转动时，$(i+j)\cdot(u_3-\epsilon u_2)$ 的振幅大于 $a$，所以它能抵消 $v_3\cdot k$。两次重叠完全相同，且属于 $[1-3r^2/2,1-r^2/2]\subset(0,1)$。加上该地址的相同对数费用仍保留时长相等。
+
+地址后的轴向读数 $i\cdot H_i(Gq)$ 等于 $k\cdot H_k(q)=w^2-r^2+2(v\cdot k)^2$。用共同阈值 $w^2-r^2+a^2$ 居中，所得两个符号读数为 $-a^2,+a^2$。这也可用两探针能量表达。对单位探针 $e$ 有 $|qe\bar q-e|^2=4(r^2-(v\cdot e)^2)$，故探针 $i,j$ 的总位移能量差为 $4a^2=2/47813$。三正交探针的总能量都是 $8r^2$，与回返轴的朝向无关。
+
+### 保持精确同址成本的有理制备 {#ou-actual-rational-common-address-cayley}
+
+设 $P(v)=\alpha(\alpha\cdot v)/3$，$E=\alpha^\perp$。两虚部在 $E$ 上的投影等长，有一个定向平面旋转 $R$ 把第一个投影送到第二个。对有理 $\tau$，令 $Jv=\alpha\times v$ 并用 $[(1-3\tau^2)I+2\tau J]/(1+3\tau^2)$ 在 $E$ 上逼近 $R$。这个有理 Cayley 族在旋转圆上稠密。先用球极坐标的有理参数把 $q_2$ 逼近为单位旋量 $w'+u$，再取第二个旋量 $w'+R_\tau(I-P)u+\epsilon Pu$。两个制备具有相同实部、相同范数和相同的 $(\alpha\cdot v)^2$，所以同址重叠严格相等。Hopf 读数在单位球上是 $2$-Lipschitz 的。把两个制备的逼近误差都控制在 $a^2/4$ 以内，原阈值两侧仍至少有 $a^2/2$ 的余量。
+
+两个有理制备清除分母后即可执行整数地址。实际路线的回返先确定目标旋量，再由有理制备重现其有符号读数。把该比特用作独立素数窗口的两个滞后选择，有限高度 $Q\ge4096$ 的均值间隔至少为 $4c$，其中 $c$ 是已给出的窗口斜率下界。 [临界线频率的有限高度素数窗口](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)

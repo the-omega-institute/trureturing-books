@@ -172,32 +172,44 @@ For $E>M$, the trip at speed $v_E$ takes $T_E=\int_0^L ds/v_E(s)$. This duration
 
 If $T_*=\infty$, these moving schedules cover every finite feasible duration. If $T_*<\infty$, the set where $N=M$ has zero arclength and $1/v_M$ is integrable. Now $t(s)=\int_0^s du/v_M(u)$ is absolutely continuous and maps that set to a set of times of measure zero. Its inverse is Lipschitz since $v_M\le cM$, and has speed $v_M$ almost everywhere else. It attains the bound at $T_*$. For $T\ge T_*$, wait an additional $T-T_*$ at any point of maximum lapse. The clock ticks there at $\dot\tau=M$ and still attains equality, giving $V(T)=MT-H(M)$ on this part of the curve. For example, if $N(s)=M-as$ with $a>0$ and $M>aL$, then $1/v_M$ grows like $s^{-1/2}$ near the start, where the clock can spend the extra time. A plateau of positive length at the maximum gives $T_*=\infty$.
 
-**Which derivative detects the onset of optimal waiting?** `ARGUED` Suppose the lapse attains $M$ only at one or both endpoints. At each maximizing endpoint $j$, measure arclength $r$ inward and assume $M-N=a_j r+o(r)$ with $a_j>0$. Then $1/v_M$ grows like $r^{-1/2}$ there, so $T_*$ is finite. At $T_*$ the clock completes the critical traversal with zero waiting time. For $T>T_*$ it spends a total time $T-T_*$ at maximum lapse. If both endpoints attain $M$, every split of that wait between them gives the same optimal reading.
+**How does the optimal reading meet the waiting line?** `ARGUED` Suppose the lapse attains $M$ at finitely many points. Measure arclength $r$ away from each maximum, counting one side at an endpoint and both sides separately at an interior point. On side $j$ assume $d=M-N\sim A_j r^{\beta_j}$ with $A_j>0$ and $0<\beta_j<2$. There $1/v_M$ is of order $r^{-\beta_j/2}$, so $T_*$ is finite. At $T=T_*$ the critical traversal uses the entire budget. For $T>T_*$ equality requires speed $v_M$ between maxima. Every allocation of the remaining $T-T_*$ among the maxima gives the same optimal reading.
 
-Write $F(E)=T_E$, $q=E-M>0$ and $S=\sum_j a_j^{-1}$. Differentiating the travel-time integral with respect to $E$ gives
+Put $q=E-M$ and $\delta=T_*-T_E$. Write $G(\delta)=M(T_*-\delta)-H(M)-V(T_*-\delta)$ for the proper-time gap below the waiting line. Define $b=\max_j\beta_j$, $S=\sum_{\beta_j=b}A_j^{-1/b}$ and $k=1/(2c\sqrt{2M})$. As $q\downarrow0$, three cases arise.
 
-$$
--F'(E)=\int_0^L\frac{N}{c(E^2-N^2)^{3/2}}\,ds,\qquad
-F''(E)=\int_0^L\frac{3EN}{c(E^2-N^2)^{5/2}}\,ds .
-$$
-
-The leading contribution comes from distances of order $q/a_j$ from the maximizing endpoints. Set $r=qu/a_j$. For fixed $u$, $(E^2-N^2)/q\to 2M(1+u)$. In a fixed small neighborhood, $a_jr/2\le M-N\le 2a_jr$. After rescaling, the integrands for $-\sqrt q\,F'$ and $q^{3/2}F''$ are bounded by constants times $(1+u)^{-3/2}$ and $(1+u)^{-5/2}$, respectively. These powers integrate to $2$ and $2/3$ on the half-line. On the rest of the route the lapse stays uniformly below $M$, so its scaled contributions vanish. Dominated convergence and addition over the maximizing endpoints give
+- **$b<2/3$.** Put $J=\int_0^L N\,ds/[c(M^2-N^2)^{3/2}]$. Then $\delta\sim Jq$ and $G(\delta)\sim\delta^2/(2J)$. Raising the lapse slightly on a stretch away from all maxima strictly increases the integrand. Routes with identical peaks can therefore have different coefficients.
+- **$b=2/3$.** Put $C=3kS/2$. Then $\delta\sim Cq\log(q_0/q)$ and $G(\delta)\sim\delta^2/[2C\log(\delta_0/\delta)]$, for any fixed positive reference scales $q_0,\delta_0$.
+- **$2/3<b<2$.** Put $\alpha=1/b-1/2$ and $p=1+1/\alpha=(2+b)/(2-b)$. Then
 
 $$
--\sqrt q\,F'(M+q)\longrightarrow B,\qquad
-q^{3/2}F''(M+q)\longrightarrow B/2,\qquad B=\frac{S}{c\sqrt{2M}} .
+\delta\sim Dq^\alpha,\qquad G(\delta)\sim\frac{D^{-1/\alpha}}{p}\,\delta^p,\qquad
+D=\frac{kS}{\alpha}\int_0^\infty\frac{du}{(1+u^b)^{3/2}} .
 $$
 
-Put $\delta=T_*-T$. Integrating $-F'$ gives $\delta\sim2B\sqrt q$. The linear example above checks the constant directly. Integrating for $N=M-as$ gives $caF(E)=\operatorname{arcosh}(E/(M-aL))-\operatorname{arcosh}(E/M)$. The first term is smooth at $E=M$, and the second is asymptotic to $\sqrt{2q/M}$.
-
-On the moving branch $H'(E)=F(E)=T$, so differentiating $V(T)=ET-H(E)$ gives $V'(T)=E$. Integrating $E(t)-M$ from $T$ to $T_*$, with $E(t)=F^{-1}(t)$, gives the cubic gap below the waiting line,
+Why does the transition occur at $2/3$? For $q>0$, differentiating the travel-time integral with respect to $E$ gives
 
 $$
-MT-H(M)-V(T)=\frac{Mc^2}{6S^2}\,\delta^3+o(\delta^3)
-\qquad (T\uparrow T_*) .
+K(q)=\frac{d\delta}{dq}=\int_0^L\frac{P(q,s)}{(q+d)^{3/2}}\,ds,\qquad
+P(q,s)=\frac{N}{c(M+q+N)^{3/2}} .
 $$
 
-On the moving branch $V''=1/F'\sim-\delta/(2B^2)$ and $V'''=-F''/(F')^3\to Mc^2/S^2$. The waiting branch is affine. At the join $V'(T_*)=M$ and $V''(T_*)=0$. The bounded third derivatives on either side give a locally Lipschitz second derivative across the join by the mean value theorem. Thus $V$ is locally $C^{2,1}$. The third derivative first distinguishes the branches, with one-sided values $Mc^2/S^2$ on the left and zero on the right. Given $M,c$, the jump determines the sum of reciprocal slopes $S$. When both endpoints attain the maximum, their individual slopes cannot be recovered from the jump alone.
+Near a maximum $P\to k$ as $(q,d)\to(0,0)$. Outside the peak neighborhoods $d$ is bounded away from zero, so that contribution stays bounded. At $q=0$ the integrand on side $j$ is of order $r^{-3\beta_j/2}$, integrable exactly when $\beta_j<2/3$. It dominates the integrand for $q>0$, giving $K(q)\to J$ when $b<2/3$.
+
+On a critical side, for each small $\varepsilon>0$ fix a radius $\rho>0$ on which $d$ lies between $A_j(1\pm\varepsilon)r^{2/3}$ and $|P/k-1|\le\varepsilon$ for all sufficiently small $q$. For either bound take $B=A_j(1\pm\varepsilon)$ and substitute $u=Br^{2/3}/q$. The comparison integral is
+
+$$
+\int_0^\rho\frac{dr}{(q+Br^{2/3})^{3/2}}
+=\frac{3}{2B^{3/2}}\int_0^{B\rho^{2/3}/q}\frac{u^{1/2}}{(1+u)^{3/2}}\,du .
+$$
+
+The last integrand is asymptotic to $1/u$ at infinity. Divide by $\log(q_0/q)$, let $q\downarrow0$, then let $\varepsilon\downarrow0$. When $b=2/3$, the lower-order sides contribute a bounded term and the critical sides sum to give $K(q)\sim C\log(q_0/q)$.
+
+For $b>2/3$, set $r=q^{1/b}u$ on every side and extend the rescaled integrand by zero beyond its neighborhood. After factoring out $q^{\alpha-1}$, the bound $d\ge h r^b$ for some $h>0$ gives an integrable majorant proportional to $(1+hu^b)^{-3/2}$. At each $u>0$ the limit is $k(1+A_j u^b)^{-3/2}$ on a side of order $b$. On a lower-order side $d/q\to\infty$ and the limit is zero. Dominated convergence and substitution of $A_j^{-1/b}u$ for $u$ give $K(q)\sim\alpha Dq^{\alpha-1}$. With $w=u^b$, the integral in $D$ equals $\mathrm{B}(1/b,3/2-1/b)/b$, where $\mathrm{B}$ is the Euler beta function. Thus at and above the critical order the leading coefficient retains only the sum $S$ over the highest-order sides. That sum loses their locations and, when several sides contribute, their individual coefficients.
+
+Integrating $K$ from zero to $q$ gives the three duration deficits. On the moving branch $H'(E)=T_E$, so $V'(T_E)=E$. With $q(x)$ the inverse of $\delta(q)$, the gap satisfies $G(0)=0$ and $G(\delta)=\int_0^\delta q(x)\,dx$. In the critical case $\log(\delta_0/\delta)\sim\log(q_0/q)$, so $q(x)\sim x/[C\log(\delta_0/x)]$. Integrating the leading terms of the three inverses gives the stated proper-time gaps. The moving branch has $V''=-1/K$, which tends to $-1/J$ for $b<2/3$. The waiting branch has zero second derivative. Both slopes tend to $M$ at $T_*$. For $b\ge2/3$ the second derivatives tend to zero from both sides, so the mean value theorem gives a $C^2$ join.
+
+For example, at $b=1$ we have $S=\sum_{\beta_j=1}1/A_j$ and $D=4kS$, giving $G(\delta)\sim Mc^2\delta^3/(6S^2)$. If the only dominant sides meet at an interior peak and have equal slope magnitudes, they give one quarter of the cubic coefficient of either side alone. The linear profile $N=M-as$ gives a direct check. Here $caT_E=\operatorname{arcosh}(E/(M-aL))-\operatorname{arcosh}(E/M)$ and the second term is asymptotic to $\sqrt{2q/M}$.
+
+At $b=1$ the third derivative also detects the join. Multiplying the integrand of $K$ by $3E/(E^2-N^2)$ gives the integrand of $-K'$. Under the same rescaling the integrand of $-q^{3/2}K'$ is bounded by a constant times $(1+hu)^{-5/2}$. Only the linear sides contribute, and $\int_0^\infty(1+u)^{-5/2}du=2/3$ gives $-q^{3/2}K'\to kS$. Hence $V'''=-K'/K^3$ tends to $Mc^2/S^2$ on the left and is zero on the right. The bounded third derivatives make $V''$ locally Lipschitz across the join. Given $M,c$, the jump determines the sum of reciprocal slopes.
 
 Write $\mu=N_*ds$, so $\mu(I)$ is the length of the stretches with $N(s)\in I$ for each rate interval $I$. Its total mass is $L$, and continuity makes $M$ the upper endpoint of its support. The quantities $T_0,T_E,T_*,H(E)$ above are integrals against $\mu$. Thus equal measures give equal feasible domains and equal maximum readings throughout.
 
