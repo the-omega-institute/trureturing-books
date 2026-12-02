@@ -204,6 +204,21 @@ $$
 
 单独要求标量曲率 $R'=4\Lambda$ 会容许更多钟速分布。这里 $R'=-6\Omega^{-3}\Delta\Omega$。取 $\Omega''=2k^2\Omega^3$ 满足 $\Omega(0)=1$、$\Omega'(0)=0$ 的局部正解，整个区间上都有 $R'=-12k^2$。源点的 $\operatorname{Ric}'_{00}=2k^2$，而张量方程要求 $\Lambda g'_{00}=3k^2$。
 
+<a id="ou-static-clock-shell-slicings"></a>
+
+**钟走慢一半，同一薄球壳的空间体积就加倍吗？** `MODEL` 在质量 $M>0$ 的施瓦西真空外部取 $G=c=1$。把钟固定在面积半径 $r>2M$、角位置不变处。以无穷远静止钟归一化时间速率。记 $f=1-2M/r$，$v=\sqrt{2M/r}$，$d\Omega^2$ 为单位球面度量。施瓦西时刻 $t_S$ 与向内自由落体的雨坐标时刻 $T$ 满足 $dT=dt_S+(v/f)\,dr$。同一时空度量可写为
+
+$$
+\begin{aligned}
+ds^2&=-f\,dt_S^2+f^{-1}dr^2+r^2d\Omega^2\\
+&=-dT^2+(dr+v\,dT)^2+r^2d\Omega^2 .
+\end{aligned}
+$$
+
+在这只钟上，$dr=d\theta=d\phi=0$，故 $dT=dt_S$，两种描述都给出 $d\tau/dT=d\tau/dt_S=\sqrt f$。雨坐标的切片法向钟每单位 $T$ 积累一单位固有时。固定半径的钟则受径向位移项 $v$ 影响，其速率为 $\sqrt{1-v^2}$。[《量子计算的几何直觉》§38.15.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-15-2)
+
+`ARGUED` 比较面积半径相差 $dr$ 的两个邻近球面。在 $t_S$ 同时面上，它们的径向距离是 $dr/\sqrt f$，在 $T$ 同时面上是 $dr$。各乘球面积 $4\pi r^2$ 即得薄壳的固有三维体积元。在 $r=8M/3$ 处，静止钟的速率是 $1/2$，而体积密度 $dV/(4\pi r^2dr)$ 在两种同时面上分别为 $2$ 和 $1$。即便一次正交与两次正交已经按同一钟时预算标定，要从这个读数推出空间体积，仍须说明两个球面上的哪些事件算作同时。[Martel 与 Poisson，式 (1.1)、(2.4)、(2.7)](https://arxiv.org/pdf/gr-qc/0001069#page=2)
+
 <a id="ou-native-hopf-winding-heat-sum"></a>
 
 **同一切口允许多条返回路线时，相加后还看得见每条路的时差吗？** 在上述霍普夫底圈上记 $\delta=nE/2$。闭合提升的纤维积分取值 $\phi_m=\delta+2\pi m$。沿用[旋子光探针](#ou-native-hopf-optical-fiber-return)的 $\beta=2\xi R^2\eta$、$L>2c|\xi|R^2$，出发钟读到的时差为 $4\xi R^2\phi_m$。每次先抽一个绕数，再沿该类的最短平均时长导路发光。`MODEL` 取 $u>0$，按 $\exp(-\phi_m^2/(4u))$ 归一化抽样。这是用方差 $2u$ 的实高斯变量按模 $2\pi$ 值 $\delta$ 作条件化所得的权重，也可由圆周热核取得。路径的选择规则在这里是可调的实验制备。
