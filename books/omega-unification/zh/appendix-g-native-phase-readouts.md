@@ -75,6 +75,25 @@ $$
 
 平面最近对由第一球冠的短弧边界点与第二球冠的投影弦取得。对数导数由 $-\cot(\nu/2-\epsilon)$ 项支配，故平面最优倾角恰为零。 [有限倾角和精确平面式](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
 
+## 怎样核定有限次自适应曝光的闭误差阈值？ {#ou-fiber-finite-adaptive-threshold}
+
+固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。实际临界线零点的制备采用经典 RH。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。
+
+一份报告前缀对某个候选是否可行，可以枚举重置位置并检验单位相位与报告误差不等式。若还剩 $m$ 次曝光，把前缀称为失败状态的充要条件是，每种下一设置都能续出一份进入失败状态的报告。剩余次数为零时，失败恰为前缀对两个候选均兼容。对固定设置，续报的绝对值至多 $1+\epsilon$。相位集合紧致，重置切分有限，闭误差约束也保留于极限，所以每层失败状态都是闭集。空前缀的失败预算是闭射线 $[E_n,\infty)$，确定辨别要求 $\epsilon<E_n$。当列坐标为实代数数时，报告与单位相位约束为多项式关系，可由实闭域量词消元求得代数端点 $E_n$。若给定有界角位移，这一步还能纳入精确代数的余弦约束。 [有限次失败状态和闭端点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292591359)
+
+如果校准改变每个候选的列增益至多 $\eta$，锐半径改变至多 $\eta$。给定相位与重置安排，清洁报告逐项改变至多 $\eta$，扩大误差预算可保留同一份报告。相同前缀也使自适应策略沿用同一设置。如果各非重置间隙的二倍角上界从 $\delta_i'$ 收紧到 $\delta_i$，可把每一步相位沿最短弧投影到可达范围。累积角差至多 $A=\sum_i(\delta_i'-\delta_i)_+$，而逐项读数偏差至多 $2M\sin(\min(A/2,\pi/2))$，其中 $M$ 是最大列幅值。交换校准给出反向界。 [增益与角位移的稳定性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292599806)
+
+区段内相位固定时，有限相位集合可以在无需量词消元的情形下夹住 $E_n$。把圆周等分为 $N$ 个闭弧。若每个区段的相位只能取各弧中点，得到阈值 $E_n^{\rm pt}$。若固定一个闭弧，且每次报告都可在该弧的相应坐标区间独立取值，则得到阈值 $E_n^{\rm arc}$。每种设置的有限续报按区间端点与开区间划分。以弧中点代替弧内相位，每项偏差至多 $2M\sin(\pi/(2N))$，故
+
+$$
+E_n^{\rm arc}\le E_n\le E_n^{\rm pt}
+\le E_n^{\rm arc}+2M\sin\frac{\pi}{2N}.
+$$
+
+例如两列等幅 $b=1/\sqrt2$ 时，用整数端点递归和 Arb 包围圆弧坐标，可以在一次隐藏重置、五次曝光下核定 $0.185<E_5/b<0.212501$。下界使用向外包围的 160 个相位圆弧，上界使用相位 $2\pi j/128$（$0\le j<128$），将坐标舍入到分母 $10^{12}$ 并以 Arb 核验舍入误差。点网格在归一化误差 $0.2125$ 时已无法辨别。 [相位点与圆弧的有限递归](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292805895)
+
+对互反高度，若两列幅值为 $a\ge b>0$ 并令 $\rho=b/a$，必要时整体反转某一候选的相位向量，把两候选的反号置于小列。把报告按各列幅值归一化后，大列的误差半径是 $\rho\epsilon/b$，小列是 $\epsilon/b$。因此归一化锐阈值 $E_n/b$ 随 $\rho$ 非增，并连续延伸至大列相位报告精确的 $\rho=0$。归一化误差约束对两参数连续，失败预算闭集的极限保留了 $\rho=0$ 的临界端点。在精确大列、一次隐藏重置的条件下，五次曝光能保证辨别任意归一化预算 $\epsilon/b<1/\sqrt{10}$。先查询大列确定一行的幅值。若该行幅值较大，在同一行查询两列。幅值偏小则转到另一行。闭误差的强弱分支让每次仍兼容两候选的读数变化都消耗可追踪的重置次数。 [增益比的单调性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [五次策略](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
+
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
 把各中途相位搬回制备坐标，令 $P$ 为所有允许扰动因子的有序乘积集合，$A=\{e^{i\alpha}\}$ 为初相子群。撤去已知门因子后，高度 $h$ 的完整旋子集合为 $q_hAP$。记 $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$，即单位旋子到 $A$ 的测地距离。两个候选的比较化为相对旋子到 $APP^{-1}A$ 的距离。$PP^{-1}$ 连通且含恒等元，其横向角 $\tau$ 取遍从零到 $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$ 的区间。两侧初相在同一横向角上补齐两个复坐标的相位。因此，若名义霍普夫方向的半夹角为 $\gamma$，完整旋子的清洁弦距恰为 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。各门轴与相位界的余弦为实代数数时，可在紧半代数参数域上最大化差乘积的两个横坐标平方和，先求 $\sin^2\Gamma$。 [有限边界的旋子间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)
@@ -102,3 +121,89 @@ $$
 $$
 
 `CERT` 在 $T=284$，概率差介于 $-0.00015575329052460$ 和 $-0.00015575329052459$ 之间。`ARGUED / CERT` 对每个实数 $T\ge10^{20}$，该概率差严格为负。上述多项式中每个有理频率的最简分子与分母之积至多为 $13^5$。按上文次序将六个素数从一开始编号，记 $h_{ab,\delta}=\cos(\theta_a-\theta_b+\delta)$，置 $g=2cVM(h_{1,5,-43\pi/32}-h_{3,4,43\pi/32})$。用常数 $10^6$ 的含端点尖锐截断估计，将 $(2\pi/T)\sum_{0<\gamma\le T}g(\gamma)$ 与上式极限值之差的绝对值控制在 $1.4\cdot10^{-8}$ 以内。再将此带因子的和除以 $\langle VM\rangle_T=N(T)^{-1}\sum_{0<\gamma\le T}VM(\gamma)$，即得 $(2\pi N(T)/T)(P_--P_+)$。因 $VM\ge0$ 且前 128 个纵标的总权重已为正，分母严格为正。这里使用原生门的相关偏移和上文的共同高度。[区间枚举、系数与高度界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302786694) [含端点的尖截断估计](appendix-c.md#尖截断的陆道和) · [临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) [按高度标定的原生事件](ch03-s04-s16-individual-gate-word-frequencies.md#ou-native-frame-height-coded-bit)
+
+## 高度带变宽后如何选择尺度？ {#ou-four-exposure-wide-band}
+
+在 $[H,KH]$ 上，$K>1$，要求区分高度差至少为 $Hd$ 的两次制备，其中 $0<d\le K-1$。将高度除以 $H$，以下用 $p=(\lambda/(2H))^2$ 表示归一化后的平方尺度。令 $p_0=K(K-d)$。在 $W$ 的单位圆上，顶端对 $(K-d,K)$ 和整带端点 $(1,K)$ 的半端角差分别为
+
+$$
+a(p)=\arctan\frac{d\sqrt p}{p+p_0},\qquad b(p)=\arctan\frac{(K-1)\sqrt p}{p+K}.
+$$
+
+若 $a(p_0)+b(p_0)\le\pi/2$，唯一的最佳尺度为 $p_{\rm opt}=p_0$。若该和大于 $\pi/2$，则取方程 $(p+p_0)(p+K)=d(K-1)p$ 的较大根 $p_{\rm opt}>p_0$。后一情形在 $d=K-1$ 时还有一个最佳尺度 $p_0^2/p_{\rm opt}$。最大化后的最小盒距离是 $g(d)=\sin(2a(p_{\rm opt}))/\sqrt2$。取原制备尺度时用 $\lambda=2H\sqrt{p_{\rm opt}}$。 [任意高度带的尺度推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290391275)
+
+端角对高度的导数绝对值随高度递减，所以任一合格对的半端角差 $\beta$ 都在 $[a,b]$ 内。顶端对和整带端点的平衡项给出上界 $\min\{\sin(2a),\sin(2b)\}/\sqrt2$。它在 $a+b\le\pi/2$ 时取自顶端对，超过 $\pi/2$ 时取自整带端点。$a$ 在 $p_0$ 达到最大，$b$ 在 $K\le p_0$ 达到最大。两角在 $p>p_0$ 时都递减，且在 $p=K^2$ 时都小于 $\pi/4$。若 $a(p_0)+b(p_0)>\pi/2$，则这一上界随 $p$ 先严格增大再严格减小，在 $a+b=\pi/2$ 处达到最大。否则上界从 $p_0$ 起严格递减。对 $p<p_0$，反射到 $q=p_0^2/p$ 保持 $a$，并使 $b$ 不增。事实上设 $s=\sqrt p$，则 $\tan b$ 的分母由 $s+K/s$ 增至 $p_0/s+Ks/p_0$，两者之差为 $(p_0-K)(1/s-s/p_0)$。固定 $a$ 时，上界在 $b\ge a$ 上不增。当 $d<K-1$ 时分母之差为正。若反射后的尺度恰为较大根，原尺度有 $a+b>\pi/2$，从而上界严格较小。当 $d=K-1$ 时，反射使端点的 $W$ 向量交换并对第一坐标取反，故两尺度的盒距离相同。
+
+验证上界可达时，取所定的 $p=p_{\rm opt}\ge p_0$。合格对 $x<y$ 满足 $xy\le p$。若 $\mu$ 是两端角的平均，则 $\pi/2\le\mu\le\pi-\beta$。因此 $\|S\|_\infty\ge\sqrt2\cos\beta\ge1$ 当 $\beta\le\pi/4$，而 $\|S\|_\infty\ge 2\cos\beta\sin\mu\ge\sin(2\beta)$ 当 $\beta>\pi/4$。这两种界以及平衡项都至少为 $\sin(2a)$，因为 $\beta\in[a,b]$ 且所选尺度满足 $a+b\le\pi/2$。
+
+对差向量，设 $s=\sqrt p$、$X=x/s$、$Y=y/s$、$z=Y-X$、$\ell=d/s$。在固定 $z\ge\ell$ 时，可把 $X$ 的检验区间扩展为 $[0,K/s-z]$，其中 $XY\le1$。差向量的两个坐标为
+
+$$
+D_k=\frac{2z(X+Y)}{(1+X^2)(1+Y^2)},\qquad
+D_j=\frac{2z(1-XY)}{(1+X^2)(1+Y^2)}.
+$$
+
+$D_j$ 随 $X$ 递减。写 $D_k=f(X+z)-f(X)$，其中 $f(u)=(u^2-1)/(u^2+1)$，则 $f'$ 在 $1/\sqrt3$ 左侧增、右侧减。跨过此点时，差的导数 $f'(X+z)-f'(X)$ 随 $X$ 递减。因此 $\max(D_k,D_j)$ 的最小值可在区间端点或两坐标的交点取得。右端 $D_k$ 随 $z$ 严格增大，所以它至少为顶端对的第一坐标差。
+
+若 $p=p_0$，所需下界为 $\sin(2a)=4\ell/(4+\ell^2)$，且 $\ell\le2$。区间右端的坐标差至少为顶端对的弦长 $2\sin a$。区间左端在 $z\le1$ 时给出 $\max(D_k,D_j)\ge 4z/(4+z^2)$，在 $z\ge1$ 时至少为 $1$。若两坐标相等，则 $X+Y=1-XY$，由 $(X+Y)^2\ge4XY$ 得 $XY\le3-2\sqrt2$，所以
+
+$$
+\max(D_k,D_j)=\frac{\sqrt2\,z}{\sqrt{(1+XY)^2+z^2}}
+\ge\frac{\sqrt2\,\ell}{\sqrt{(4-2\sqrt2)^2+\ell^2}}
+>\frac{4\ell}{4+\ell^2}.
+$$
+
+最后一个严格不等式平方后化为 $\ell^4+128\sqrt2-176>0$。
+
+若 $p=p_{\rm opt}>p_0$，有 $\tan a=1/\tan b>s/K$，故 $dK>p+p_0$，即 $2d>K+p/K\ge2s$。于是 $z\ge\ell>1$，从坐标式得到 $D_k\ge D_j$。在区间左端有 $D_k=2z^2/(1+z^2)>1$。在区间右端，$D_k$ 至少为顶端对的第一坐标差。因 $K-d<s<K$，两端角分居 $\pi/2$ 两侧，其平均不超过 $\pi/2+a$，该坐标差至少为 $2\sin a\cos a$。由此三项均达到所需下界，上界便可取到。
+
+在 $p_0$ 处，$\tan a\tan b=d(K-1)/(2K(K-d+1))$，此积随 $d$ 严格增大。在 $d=K-1$ 时，它等于 $(K-1)^2/(4K)$。因此只有当 $K>K_*=(1+\sqrt2)^2$ 时才出现第二种尺度，转换的差距是 $d_c=2K(K+1)/(3K-1)$。 [锐带宽](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290280712)
+
+## 闭误差下何时能达到最佳误差？ {#ou-four-exposure-wide-band-minimax}
+
+令 $g(0)=0$。$g(d)$ 连续且严格递增。在 $p_0$ 分支，$a=\arctan(d/(2\sqrt{K(K-d)}))$ 随 $d$ 增大。在较大根分支，固定 $p$ 时 $a$ 随 $d$ 增大，而 $p_0(d)$ 随 $d$ 减小，所以使 $a+b=\pi/2$ 的较大根随 $d$ 增大。该根处 $b$ 减小，$a$ 增大。当两分支都出现时，它们在 $d_c$ 接合，且 $a\le\pi/4$。于是当 $0<2\epsilon<g(K-1)$ 时，有唯一 $d$ 满足 $g(d)=2\epsilon$。
+
+在固定尺度下，清洁报告 $uW(h)^{\mathsf T}$ 对紧高度带上的 $h$ 和单位圆上的相位向量 $u$ 连续。因此在相距至少 $Hd$ 的全部高度对及两组相位中，最小距离可取到。给定任一允许报告，清洁报告落入其误差盒的高度和相位构成闭集，向高度轴投影后所得的兼容高度集仍是紧集。
+
+对任何尺度，都有相距至少 $Hd$ 的点对能共享最近的两份清洁报告的中点。因此所有制备尺度与估计器的最坏误差下确界至少为 $Hd/2$。取任意 $d'>d$ 的最佳尺度，则共享报告的点对相距小于 $Hd'$。取与报告兼容的最小和最大高度的中点可使误差小于 $Hd'/2$，并让 $d'$ 趋向 $d$，所以该下确界正好是 $Hd/2$。
+
+当 $a(p_0)+b(p_0)<\pi/2$ 时，尺度 $p_0$ 达到下确界。此时高度差大于 $Hd$ 给出 $\beta>a$ 及 $z>\ell$。平衡项严格大于 $\sin(2a)$，和向量的界也严格。差向量在扩展区间左右端的界严格，交点处已是严格不等式。于是相距更远的制备无法共享报告。
+
+在宽带 $K>K_*$ 上，若 $d_c\le d<K-1$，下确界无法取到。唯一使 $g(d)$ 取到的尺度满足 $a+b=\pi/2$，其整带端点距离恰为 $2\epsilon$，可以共享最近两份清洁报告的中点。任何其他尺度的最小间距严格小于 $2\epsilon$，若见证对恰好相距 $Hd$，仍可让其一端向带边稍移，在保有共同报告的同时增大距离。因此所有尺度的最坏误差都严格超过 $Hd/2$。当 $\epsilon=0$ 时读数精确识别高度。当 $2\epsilon\ge g(K-1)$ 时，返回带中心可达到半带宽误差。宽带的饱和预算是 $1/(2\sqrt2)$。 [闭误差反演](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7290449412)
+
+反演时令 $\theta=\sqrt{(1-\sqrt{1-8\epsilon^2})/(1+\sqrt{1-8\epsilon^2})}$，即 $\tan a$。若 $d$ 在 $p_0$ 分支，记 $t=\theta/\sqrt{1+\theta^2}$，便有 $d=2Kt/(1+t)$。若 $d$ 在较大根分支，$\tan b=1/\theta$ 给出
+
+$$
+s=\frac{(K-1)\theta+\sqrt{(K-1)^2\theta^2-4K}}{2},\qquad
+d=\frac{\theta(s^2+K^2)}{s+K\theta},
+$$
+
+其中 $s=\sqrt{p_{\rm opt}}$。此尺度最大化规定高度差的分离保证，在闭误差预算下，估计器可用稍大 $d'$ 所对应的尺度来逼近最坏误差下确界。
+
+## 重置右相位后要重复多少次曝光？ {#ou-fiber-clock-exposure-resets}
+
+`ARGUED` 在固定尺度 $s=\lambda/2$，四种单门设置经符号校正，读取 $uW(h)^{\mathsf T}$ 的四项。这里 $W(h)=((h^2-s^2)/(h^2+s^2),2hs/(h^2+s^2))$，$u$ 是单位相位向量。把两行的设置分别记为 $A,B$ 和 $C,D$。至多有 $r$ 个重新制备边界，每个区段内相位固定，跨边界可重新选择相位。对实际零点采用经典 RH 作为条件。 [临界线读数与原生曝光](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-right-frame-rh-clock)
+
+若候选含相异互反高度 $xy=s^2$，则两高度的第一列反号，第二列同号，列幅值分别为 $k,j>0$。同一区段内，若某行读齐两列，而两个互反候选的报告完全一致，该行的相位分量必同时为零。区段至多读三种设置时，将相位取在缺项所在行的轴上。该行最多读一列，可用相位符号使报告一致。因而边界已记录时，至少要有一个区段读齐四项。周期顺序 $A,C,B,D$ 取 $3r+4$ 次即可，任意更短序列都可分为每段至多三次。
+
+边界未记录时，两个候选可采用不同边界。先按候选共有边界分区，再按单边边界细分。同一区间内，每次重合的报告约束一行幅值，单位长度约束另一行，而单边边界处有一方延续原相位，故两行的相位幅值在区间内恒定。若区间内两行各有一个小段读齐两列，就迫使两个幅值都为零。周期顺序取 $4r+4$ 次时总会出现这样的区间。任何更短序列中必有一行至多换列 $2r$ 次，可为每次换列分配一个单边断点，每个候选至多 $r$ 个，从而构造重合报告。非互反对只要一个共同小段有三种不同设置即可区分。 [最少固定曝光次数的证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291512464)
+
+对已知的互反高度对，允许根据报告选择设置时，两种边界条件下的最少最坏次数都是 $2r+3$。按各列幅值归一化报告后，有非零读数便在同一行换列，读数为零则换行。若两个候选仍可共享报告，每次有非零读数后的换列都需要至少一方重置。每两个无需重置的换行之间都需要一次双方同时重置。少一次曝光时，可令每段至多两次并将首个报告置零，让双方都与同一份报告兼容。在逐项闭误差预算 $\epsilon/\min(k,j)<1/\sqrt{(4r+7)^2+9}$ 时，带阈值的同一策略仍能用 $2r+3$ 次确定辨别。 [自适应下界与闭误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291692674)
+
+边界已记录时，最短固定周期序列的最小清洁报告盒距离为 $\sqrt2\,kj$。边界隐藏时，令 $m=\min(k,j)$、$M=\max(k,j)$，则对 $r\ge1$，最短固定周期序列的最小盒距离满足
+
+$$
+\frac{m}{\sqrt{(2r+1)^2+2}+2r+1}
+\le D_r\le
+\min\left\{\sqrt2\,kj,\ 2M\sin\frac{\pi}{4(2r-1)}\right\}.
+$$
+
+下界来自同一区间内对两行幅值平方变化的控制。上界来自让两候选交替重置，并在 $2r-1$ 个小段把相位幅值从一轴逐步旋到另一轴。逐项闭误差预算小于 $D_r/2$ 时可确定辨别。 [两侧距离界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291587205)
+
+对连续带 $[H,KH]$，可取 $s\ge KH$ 使 $W_j=2hs/(h^2+s^2)$ 随高度严格递增。始终交替读第二列的两行。已记录边界时，$r+2$ 次便有一个未重置的间隙。隐藏边界时，$2r+2$ 次便有一个两候选都未重置的间隙。两种次数都是最少的。对共同间隙的两次读数，最小盒距离等于半径 $W_j$ 之差的 $1/\sqrt2$。优化尺度后，逐项闭误差上界 $\epsilon$ 对应的最小最坏高度误差为
+
+$$
+\min\left\{\frac{2\sqrt2\,HK\epsilon}{1+2\sqrt2\,\epsilon},\ \frac{H(K-1)}2\right\}.
+$$
+
+[带外尺度、最少次数及最坏误差](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291640183)

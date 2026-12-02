@@ -221,6 +221,28 @@ The finite-noise reference aligns the maximum angular secant with the uppermost 
 
 Under classical RH the arithmetic slope envelope uses $U=n+E_n$, $L=n-E_n$, and $E_n=(7/8)\sqrt n\log^2n+2$. For sufficiently large $n$, $1\le L<U$. The error scale is $\min\{E_n,n^2\delta\}$, with the exact bound above applying to the unknown-slope model on this interval. [The arithmetic projection in Omega Unification](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/en/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
 
+### What changes when the reference rays come from a finite library? {#ou-projective-spread-finite-reference-library}
+
+`ARGUED`. Use the bounded-error spread model above on $[L,U]$, now with $L\ge\sqrt3$. Let the allowed reference angles form a nonempty finite set $\Theta\subset[0,\pi/4]$. For a slope gap $h\in[0,U-L]$ define
+$$
+F(h)=\max_{\theta\in\Theta}\bigl[D_\theta(U)-D_\theta(U-h)\bigr].
+$$
+The smallest guaranteed worst-case slope error is $h_\Theta/2$, where $h_\Theta$ is the largest $h$ for which $F(h)\le2\delta$.
+
+For any allowed reference, the spread increases and is concave on $[L,U]$. With $A(u)=\arctan u$, direct differentiation gives
+$$
+D_\theta''(u)=\frac{2\cos(3A(u)-2\theta)}{(1+u^2)^{3/2}}\le0,
+$$
+since $3A(u)-2\theta$ lies in $[\pi/2,3\pi/2)$. Thus among pairs of slopes separated by $h$, the smallest reading gap for this reference is the one at the upper endpoint. For $0<h_\Theta<U-L$, choose a reference attaining $F(h_\Theta)=2\delta$. All greater slope gaps then give reading gaps larger than $2\delta$, so the midpoint of the feasible interval attains error $h_\Theta/2$. In the saturated case use the interval midpoint. At zero noise any allowed reference inverts exactly. For the lower bound, $U-h_\Theta$ and $U$ give gaps at most $2\delta$ for every allowed reference. Their midpoint readings defeat even adaptive reference selection.
+
+Put $\theta_h=(A(U-h)+A(U))/2-\pi/4$. The reference attaining $F(h)$ is one of the nearest angles to $\theta_h$, since the gap is
+$$
+\sin\bigl(A(U)-A(U-h)\bigr)\cos\bigl(2(\theta-\theta_h)\bigr).
+$$
+For rational references of slope $p/q$ with $0\le p\le q\le H$, choose $q=H$ and round $H\tan\theta_h$. The angle error is at most $1/(2H)$. Hence $F(h)$ is at least $\cos(1/H)$ times the unrestricted maximum. The unrestricted gap $G(h)=\sin(A(U)-A(U-h))$ is convex in $h$, since its second derivative is $[2V\cos\Delta-\sin\Delta]/(1+V^2)^2>0$ for $V=U-h$, $\Delta=A(U)-A(V)$. With $G(0)=0$, this gives $h_*\le h_\Theta\le h_*/\cos(1/H)$ for the full library, including saturation. Thus even a finite height incurs a relative loss of order at most $H^{-2}$.
+
+For $H=1$ the available slopes are $0,1$. Take $[L,U]=[7/4,4]$ and $\delta=7/85$. The larger gap between slopes $2$ and $4$ is $14/85$, attained by slope $1$. Hence $h_\Theta=2$ and the exact error is $1$.
+
 ## 6.4 Rational Spherical Excess, Vertex Spreads, and Worked Triads
 
 Whenever $\mathbf{a}, \mathbf{b}, \mathbf{c}$ are not collinear on any great circle (linearly independent), $\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ is a strictly positive rational number measuring the squared curvature volume spanned by the triad. Even better, this single closure determinant unifies the rational spherical sine, cosine, and Pythagorean laws.
