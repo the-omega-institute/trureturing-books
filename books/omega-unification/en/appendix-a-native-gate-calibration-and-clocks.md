@@ -618,6 +618,29 @@ $$
 
 On this angle range $f_a$ has a uniform positive lower bound, and $f_a,f_a'$ are uniformly bounded. Recovering $x$ from $g$ and then $y$ from $\chi$ shows that the distance between reading pairs is of the same order as $t^2$ times the unit circle chord. The endpoint overlap is bounded away from zero, so the direct logarithmic clock has the same order in place of $g$. The inverse gain is of order $a^{-2}$, attained in order by keeping $x$ fixed and reversing a nonzero $y$. [Four-leg Gram calculation](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
 
+### How long can every contiguous absolute clock match? {#ou-projective-contiguous-five-leg-bound}
+
+`ARGUED` Take an acute route $q_0,\ldots,q_m$ on $S^3$ in its successive acute lifts. Write $a_i=q_{i-1}\cdot q_i$ and require $0<a_i<1$. Suppose every local turn is right, and the absolute endpoint overlap of each contiguous subpath equals its product of adjacent overlaps. The longest such route has five legs. This is the absolute-overlap version of the [signed contiguous product comparison](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram).
+
+Set $T_i=\prod_{k=1}^i a_k$, $x_i=T_i^2$, and $v_i=T_iq_i$. The empty product is one. For $i<j$ the scaled overlap is a signed $x_j$. With a positive first three-leg sign, the first four vectors have Gram matrix $M_{ij}=x_{\max(i,j)}$. Their differences $v_i-v_{i+1}$ for $i=0,1,2$, together with $v_3$, are orthogonal. For each $j>3$ let $s^{(j)}$ be its four overlap signs with this basis. The norm condition is $x_j^{-1}=(s^{(j)})^\top M^{-1}s^{(j)}$. Positive overlap between $q_j,q_k$ for $j<k$ requires $(s^{(j)})^\top M^{-1}s^{(k)}=x_j^{-1}$.
+
+In the difference basis the latter pairing is the positive-weight dot product of the three sign differences and the last sign. Each nonzero difference and the last sign must stay the same to attain the self-pairing. The strict decrease of $x_j$ requires at least one additional difference. The last two signs for $q_4$ are positive. A fully positive vector gives $x_4=x_3$. Of the other three vectors, $(-,+,+,+)$ can extend only to $(-,+,-,+)$, $(+,-,+,+)$ has no extension, and $(-,-,+,+)$ can extend only to $(+,-,+,+)$. Neither extension can be followed by another strict addition. The first choice gives an actual five-leg route for arbitrary first three acute overlaps. Choose each $x_j$ by its norm condition and reconstruct $v_j$ from its overlaps with the basis.
+
+A six-leg route would therefore have negative signs on its initial and final three-leg windows. For the negative initial sign, set $w_i=v_i-v_{i+1}$, $i=0,1,2$, and $w_3=v_3$. Write $d_i=x_i-x_{i+1}$. The only nonzero cross terms are $w_0\cdot w_2=2x_3$ and $w_0\cdot w_3=-2x_3$. Removing the two projections from $w_0$ leaves squared length $h=d_0-4x_3^2/d_2-4x_3$.
+
+Write $\delta_i(s)=s_i-s_{i+1}$, $\ell(s)=s_3$, and $W(s)=\delta_0(s)-2x_3\delta_2(s)/d_2+2\ell(s)$. If $h>0$, the inverse pairing is
+
+$$
+s^\top M^{-1}t=\frac{\delta_1(s)\delta_1(t)}{d_1}+\frac{\delta_2(s)\delta_2(t)}{d_2}
++\frac{\ell(s)\ell(t)}{x_3}+\frac{W(s)W(t)}{h}.
+$$
+
+For $s=s^{(4)}$ and $t=s^{(6)}$, the last two signs of $s$ are positive and the last sign of $t$ is negative. Thus $\delta_2(s)=0$, $W(s)\ge0$, and $W(t)\le0$. The pairing is strictly below the self-pairing, since the last-sign contribution is negative. This contradicts the required positive overlap $q_4\cdot q_6$ across a local right turn.
+
+Consequently $h=0$, and any later sign vector must satisfy $W(s)=0$. The last two plus signs force $s^{(4)}=(-,+,+,+)$, so $q_1\cdot q_4>0$. By reversal, $q_2\cdot q_5>0$ and $q_2\cdot q_6<0$. The positive three-leg basis beginning at $q_1$ gives $q_5$ the sign vector $(-,+,+,+)$ there. Its only extension gives $q_6$ the vector $(-,+,-,+)$, which instead forces $q_2\cdot q_6>0$. This excludes six and proves the bound.
+
+A rational five-leg trace uses the unit quaternions $(72,60,20,15)/97$, $(0,12,4,3)/13$, $(0,0,4,3)/5$, $(0,0,0,1)$, $(-5,0,0,12)/13$, and $(-5,6,-18,12)/23$. Their adjacent overlaps are $(65/97,5/13,3/5,12/13,13/23)$. The fifteen exact inner products verify every contiguous comparison, with positive signs through two legs. Clearing denominators by $145015$ puts the six vertices on one integer shell. Left and right multiplication by $P=(116012,1,41375,-29110)$ and $R=(-3,0,0,-2)$ also gives six primitive integral vertices with two odd coordinates and common squared norm $208234869310$. The normalized Gram entries are preserved. An exact check of all 320 direct native address comparisons gives zero realizations of these adjacent ray pairs, which use selected round arcs. This bound also applies to the subcatalogue obtained by assuming classical RH and using calibrated zero ordinates.
+
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
 The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
