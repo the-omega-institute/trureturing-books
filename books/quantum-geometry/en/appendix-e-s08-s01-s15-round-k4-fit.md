@@ -601,42 +601,83 @@ Start with a fixed finite set of rotations of the unshifted page ($a=K$) whose n
 
 For an inner layer choose an offset length $s_0$, set $a=K-\xi s_0$, $W_0=\exp(-s_0 I)$, and pretranslate the two moving centers by $W_0^{-1}$ as above. Take $0<\xi< HD/2$ uniformly near the critical parameter. At $d=d_{\min}$ the formerly slack adjacent cosine is now $-a^2+(1-a^2)d\ge -K^2+(1-K^2)d=k$, since $d>-1$. The other two adjacent cosines increase for small $s_0$, so the actual page has defect at most $e$. Its opposed reference height $u_a$ is at most $u-c_1s_0$. At actual $W$, the unshifted two-branch bound applies to $WW_0^{-1}$. If $W=\exp(vt)$ with $t$ in the narrower cone and $v\ge Ls_0$ for a sufficiently large fixed $L$, then $w=d(1,WW_0^{-1})\asymp v$ and the direction remains in the larger cone. This follows from smooth logarithm coordinates, where the perturbation has size at most $C s_0$. Both branches are at most $u$ throughout $Ls_0\le v\le b s_0/\delta$ for a sufficiently small constant $b$, since $s_0v$ is absorbed by the pinned loss for $v_0$ small. A fixed number of rotated pages covers this shell. Given an outer radius $R$, choose $s_0=\delta R/b$ to reach the inner radius $(L/b)\delta R$. Repeating $l$ times from $R=C_0\delta$ leaves an inner ball where the unshifted pages bound the gain by $C\delta^2(C'\delta)^l$. The unshifted pages ensure that the whole book has exact defect $e$. Taking inverse cosines gives the stated upper estimate on the required count.
 
-The critical construction also controls the two one-sided limits for a fixed book size. Just above $e_b$, the gradient of the branch that was zero at the transition has the excluding sign on the same cone, since $hE-jD<0$. Its quadratic decrease persists. Thus the same finite number of rotated and annular pages attains $r(e)$ uniformly there. Let $N_+$ be the eventual least such count. To see that it stabilizes, use $k=\cos e$ as parameter. For a fixed $m$, all page constraints are polynomial conditions on real quaternion coordinates. Exact defect means all face cosines are at least $k$ and one equals $k$. Quantifying over page gains, the common endpoint and private unit points describes the optimal cosine $\cos M_m(e)$ by a semialgebraic graph. The positive root $u(k)$ is algebraic. By real quantifier elimination the equality set for each $m$ is a finite union of intervals and points in $k$. Only finitely many $m$ up to the uniform bound need be considered, giving a constant least count on a punctured right neighborhood. Passing to a convergent subsequence of optimal books gives $N(e_b)\le N_+$. Whether these counts agree remains open.
+The nine-page construction below attains $r(e)$ throughout a sufficiently small right neighborhood of the critical angle. Let $N_+$ be the eventual least such count. To see that it stabilizes, use $k=\cos e$ as parameter. For a fixed $m$, all page constraints are polynomial conditions on real quaternion coordinates. Exact defect means all face cosines are at least $k$ and one equals $k$. Quantifying over page gains, the common endpoint and private unit points describes the optimal cosine $\cos M_m(e)$ by a semialgebraic graph. The positive root $u(k)$ is algebraic. By real quantifier elimination the equality set for each $m$ is a finite union of intervals and points in $k$. Only finitely many $m$ up to the uniform bound need be considered, giving a constant least count on a punctured right neighborhood. Passing to a convergent subsequence of optimal books gives $N(e_b)\le N_+$. Whether these counts agree remains open.
 
 On the left the same graph gives more than two logarithmic bounds for each fixed sufficiently large $m$. The positive gap in cosine tends to zero by the inner-shell construction. A positive semialgebraic function of one real variable tending to zero has a leading Puiseux term. Since $\sin e_b>0$ and $\sin r(e_b)>0$, changing from $k-\cos e_b$ to $\delta$ and from cosine to radius preserves the exponent. Thus $r(e)-M_m(e)\sim a_m\delta^{p_m}$ for some $a_m>0$ and rational $p_m>0$. The uniform page-count bounds imply $p_m\asymp m$ for sufficiently large $m$ by taking $\delta\downarrow0$ at fixed $m$ in the underlying gap bounds. The individual exponents and coefficients remain open.
 
-**How many pages suffice at the transition?** Every three-page book admits a displacement of the shared endpoint that improves the fit. A family of 36 oriented pages excludes every such improvement at the critical angle and just above it. Thus $4\le N(e_b)\le N_+\le36$. On the left the same number gives $0<r(e)-M_{36}(e)=O((e_b-e)^2)$.
-
-For the 36 pages take the six signed coordinate vectors as $-I$. In the transverse coordinate plane use the six lines at azimuths $15^\circ,45^\circ,\ldots,165^\circ$ modulo $180^\circ$ for $I'$, with either choice of orientation. Put $N=II'$, $U=hI+jI'$, $V=-hI+jI'$. Write $W^{1/2}=\gamma+lt$, $t=-cI+pI'+qN$, $\gamma=\sqrt{1-l^2}$ and suppose $0<l\le1/3$. After left multiplication by $W^{-1/2}$, the two means and half-differences are $m_1=\gamma K-lHtU$, $\Delta_1=\gamma HU-lKt$, $m_2=-\gamma K-lHtV$, $\Delta_2=\gamma HV+lKt$. Form the two weighted centers $m_1+\alpha\Delta_1,m_2-\alpha\Delta_2$ with $\alpha=-ljq/(\gamma h)$, of magnitude less than one. Each weighted projection bounds the smaller original cosine from above, by convexity. Their half-sum and half-difference are
+**How many pages suffice at the transition?** Six cyclically oriented pages and three axial pages attain the pinned radius at the critical angle and throughout a sufficiently small right neighborhood. Together with the three-page lower bound below, this gives
 $$
- A=lHj(p+cN)+(j/h)Ft,\qquad B=(G-Lc)+LpN-(lHq/h)I',
- \quad G=\gamma K,\ L=lHh,\ F=l^2Kq/\gamma .
-$$
-If the mutual cosine is at least $u$, write $(y+z)/2=sx$ and $(y-z)/2=d z_0$ for orthogonal unit directions, $d\le j$ and $s=\sqrt{1-d^2}$. The average of the two weighted cosines is $sA\cdot x+dB\cdot z_0$. Put $X=z_0-1$, $Y=x-N$. Use $1\cdot X=-|X|^2/2$, $N\cdot Y=-|Y|^2/2$, $X\cdot N+1\cdot Y=-X\cdot Y$. The average equals
-$$
- (js-dh)[lH(p+cN)+(F/h)t]\cdot x
- +d\left[G-\tfrac12((G-Lc)|X|^2+2Lp X\cdot Y+Lc|Y|^2)
- -(lHq/h)X\cdot I'+Fq+Ft\cdot Y\right].
-$$
-Complete the square first in $Y$, adding $|Ft-LpX|^2/(2Lc)$, then in $X$. Write $A_0=G-L(1-q^2)/c$, $D_0=lH+|F|/h$. When $A_0>0$, $G>D_0/h$, the term $dG+(js-dh)D_0$ increases to $jG=\gamma u$ on $[0,j]$. Bounding the remaining correction by its value with $d=j$ gives an upper bound $\gamma u+l^2 C(c,q)$, where
-$$
- C(c,q)=jq^2\left[\frac K\gamma+
- \frac{(H/h)^2+2(H/h)l(K/\gamma)p^2/c+(lK/\gamma)^2p^2/c^2}{2A_0}
- +\frac{l(K/\gamma)^2}{2Hhc}\right].
+ 4\le N(e_b)\le N_+\le 9,\qquad
+ 0<r(e)-M_9(e)=O((e_b-e)^2)\quad(e\uparrow e_b).
 $$
 
-Choose $-I$ at the largest absolute coordinate of $t$. Fold the transverse azimuth to $0\le\phi\le45^\circ$ by reflection and exchange of coordinates. Then $c\ge\cos\phi/\sqrt{1+\cos^2\phi}$ and $|q|\le\sqrt{1-c^2}\sin\beta$ for a nearest line at angular error $\beta$. The five ranges with upper endpoints $30,32,35,40,45$ degrees have respective $\beta$ bounds $15,15,13,10,5$ degrees. The corresponding bounds $(c_{\min},|q|_{\max},C_{\max})$ are
+Take a right-handed imaginary unit basis $(e_0,e_1,e_2)$. At the critical angle, for each $m=0,1,2$ and $s=\pm1$, take a page with $-I=s e_m$, $I'=e_{m+1}$ (indices modulo three), and
 $$
- (.654,.197,.143),\ (.646,.198,.149),\ (.633,.175,.127),\
- (.608,.139,.096),\ (.577,.072,.035).
+ U=hI+jI',\qquad V=-hI+jI'.
 $$
-Here every decimal is a rational bound. The critical cubic gives $.300896<u<.300897$, $j<.592$, $.806<h<.807$, $.508<K<.510$, $.860<H<.862$, and $\gamma>.942$. To check a row $(c_*,Q,C_*)$, put $p^2\le1-c_*^2$ and $A_0\ge.942\cdot.508-(.862\cdot.807/3)(1-q^2)/c_*$. This lower denominator is positive even at $q=0$, so $q^2$ divided by it is increasing and one may substitute $Q^2$ in that ratio. Direct substitution in $C$ gives the displayed strict bounds. The sine and cosine estimates follow by their alternating series through degrees five and six with $\pi<22/7$, using $\cos^2 45^\circ=1/2$. Also $.942\cdot.508>[.862/3+.510\cdot.198/(9\cdot.942\cdot.806)]/.806$. Hence $G>D_0/h$. Since $1-\gamma\ge l^2/2$, the average is at most $u-l^2/1000$ on one of these pages.
+For the other three pages take $U=V=e_m$. With the relative centers $P,Q,S,T$ above, set the three spokes from vertex $0$ to unit gain and set the gains on $12,23,31$ to $QP^{-1},PS^{-1},ST^{-1}$, respectively. The two within-pair face cosines are $k$ and the other two are $-K^2+H^2 U\cdot V\ge k$, so every page has defect exactly $e_b$. Right multiplication by $S$ puts the private points and centers in these coordinates, with the five private cosines $y\cdot P,y\cdot WQ,z\cdot S,z\cdot WT,y\cdot z$. At $W=1$ all pages attain height $u$. For $v=d(1,W)\ge r$ the shared edge already rules out a radius below $r$.
 
-For $v_0=2\arcsin(1/3)\le v<r$ select the dominant signed axis and its diagonal page with largest $|p|$. This page has smaller squared pair-mean norm $[1+k\cos v-\sin e\sin v(hc+j|p|)]/2$. It is below $u^2$ if $hc+j|p|>f(v)=(1-2u^2+k\cos v)/(\sin e\sin v)$. Here $hc+j|p|=hc+j(a+b)/\sqrt2\ge h$, with equality only on a coordinate axis. To check it, the ordered cone is spanned by $(1,0,0),(1,1,0),(1,1,1)$; the response divided by the norm on these rays is $h,h/\sqrt2+j/2,(h+\sqrt2 j)/\sqrt3$. The last two exceed $h$ and the triangle inequality gives the claim everywhere in the cone. The derivative of $f$ has the sign of the increasing function $-k-(1-2u^2)\cos v$. At $v_0$ one has $f=(7k+9(1-2u^2))/(4\sqrt{2(1-k^2)})<.8064<h$, by $.300896<u<.300897$ and $k=-(1+u)/(3-u)$. At $r$ one has $f(r)=h$. Thus $f(v)<h$ for $v_0\le v<r$. The shared edge covers $v\ge r$, and at $v=0$ each page attains the pinned height $u$.
+In the inner region $0<v\le v_0=2\arcsin(1/3)$, write $W^{1/2}=\gamma+lt$ and $w=l/\gamma=\tan(v/2)$, where $\gamma=\cos(v/2)$, $l=\sin(v/2)$ and $t$ is a unit imaginary vector. On a cyclically oriented page put $N=II'$, $\beta=h/j$, and $t=-cI+pI'+qN$, choosing the axis sign with $c\ge0$. At the critical angle $u=Kj$ and $Hj=K$. After left multiplication by $W^{-1/2}$ and division by $K\gamma$, the pair means are $A+B,A-B$ and their half-differences are $D_1,D_2$. In the $(1,I,I',N)$ coordinates,
+$$
+\begin{aligned}
+ A&=w(p,q,0,c), & B&=(1-\beta wc,0,-\beta wq,\beta wp),\\
+ D_1&=(0,\beta+wc,1-wp,-wq), & D_2&=(0,-\beta-wc,1+wp,wq).
+\end{aligned}
+$$
+Set $\mu=-2wp$ and $\alpha=-wq/(\beta+wc)$ and use the weighted centers
+$$
+ M=(1+\mu)(A+B)+\alpha D_1,\qquad
+ M'=(1-\mu)(A-B)-\alpha D_2.
+$$
+Since $0\le w\le1/\sqrt8$ and $|\mu|+|\alpha|\le2w+w/\beta<1$, the four center weights are positive and sum to $2$. If the four center cosines are at least $u$, the scaled weighted average $(y\cdot M+z\cdot M')/2$ is at least $j/\gamma$, with $y,z$ still unit vectors.
 
-The only possible equalities on the outer annulus occur at $v=r$ in the six axial directions. Keep the twelve diagonal pages fixed. For each signed axis tilt its $15^\circ$ page slightly in its $(I,I')$ plane. At the original axial direction the new response is $h\cos\epsilon+j\sin\epsilon>h$ for all small positive tilts $\epsilon$. The inner estimates tolerate these tilts. In fact the bound $C(c,q)$ and both denominator estimates have strict uniform margins on the finitely many closed orientation ranges for $0\le l\le1/3$, using their displayed continuous extensions at zero. The diagonal pages still strictly exclude every other point of the outer annulus. The resulting 36 pages give strict private exclusion throughout that closed annulus.
+Put $A'=(M+M')/2$ and $B'=(M-M')/2$. If $y\cdot z\ge u$, write $(y+z)/2=\sqrt{1-\eta^2}\,x$ and $(y-z)/2=\eta z_0$, where $x,z_0$ are orthonormal and $0\le\eta\le j$. At fixed $\eta$ the largest weighted average is the sum of the two singular values of the matrix with columns $\sqrt{1-\eta^2} A'$ and $\eta B'$. Its square is
+$$
+ (1-\eta^2)|A'|^2+\eta^2|B'|^2+2\eta\sqrt{1-\eta^2}\,|A'\wedge B'|.
+$$
+If $|B'|>|A'|$, this expression increases on $[0,j]$, since $j^2<1/2$. Evaluate it at $\eta=j$ and divide by $j^2$ to compare the resulting bound with the threshold $1/\gamma^2=1+w^2$.
 
-The margins persist for nearby $e$. On the right the inner pages with $U=hI+jI',V=-hI+jI'$ are admissible since $-u\ge d_{\min}$. On the left put $\delta=e_b-e$ and take $U=DI+EI',V=-DI+EI'$ with $d=d_{\min}$. At the same $e$ this changes the virtual axes by $O(\delta)$. The means change by $O(l\delta)$ and the half-differences by $O(\delta)$, multiplied by $\alpha=O(l)$. For mutual cosine at least $u$, the gain above $u$ on the selected inner page is at most $-c_0 l^2+C\delta l\le C'\delta^2$. The outer exclusion persists through $r(e)$ by compactness. Taking inverse cosines proves the left estimate.
+Put $P_2=p^2$, $Q_2=q^2$, $D=\beta+wc$, and define
+$$
+\begin{aligned}
+ F&=2\beta+1/D, & L&=-2\beta P_2+Q_2/D, & E&=-1+2\beta wc,\\
+ Z&=\beta-2wc, & J_0&=\beta+1/D, & N_0&=c+wL,\qquad b=-\beta c-2wP_2.
+\end{aligned}
+$$
+Then $A'=w a_0$ and $B'=1+w b_0$, where $1$ is the real unit vector and
+$$
+ a_0=(pE,0,wpqF,N_0),\qquad b_0=(b,-2wpq,-qJ_0,pZ).
+$$
+For $R=(1+4P_2-|b_0|^2-\beta^2|a_0|^2)/(2\beta)$, the threshold minus the bound is exactly
+$$
+ 2\beta w\big(c+wR-|a_0\wedge B'|\big).
+$$
+The $(1,N)$ wedge component is $-c+wU_0$, with $U_0=P_2EZ-L-cb-wLb$. Each of the other five components has a factor $w$. Let $M_2$ be the sum of their squares after division by that factor. For $w>0$,
+$$
+ \frac{(c+wR)^2-|a_0\wedge B'|^2}{w}
+ =G:=2c(R+U_0)+w(R^2-U_0^2-M_2).
+$$
+The three checks are $c+wR>0$, $G>0$, and $(1+wb)^2-w^2|a_0|^2>0$, which suffices for $|B'|>|A'|$. The continuous expressions define all three checks at $w=0$.
+
+Order the absolute coordinates of $t$ as $C\ge A_0\ge B_0$. If they decrease along the coordinate cycle, use $(c,|p|,|q|)=(C,A_0,B_0)$. In the reverse order, either $(C,B_0,A_0)$ or $(A_0,C,B_0)$ may pass the checks. The function `critical_book_cover` covers the domain in $(C,B_0^2,w)$ with $A_0^2=1-C^2-B_0^2$, keeping both closed halves of every split. In `critical_page_excludes`, `margin` is $G$ and `norm_gap` is the last check. Interval endpoints are rounded outward in units of $10^{-14}$. A box is discarded only if it contains no feasible coordinates. In every other terminal box a selected page passes all three strict checks. The two cyclic orders require visits to $9273$ and $12717$ boxes, respectively. [Interval certificate](../replay/two-page-quaternion-check.py)
+
+The strict interval bounds on the finite closed cover give uniform positive margins. Dividing the difference of squares by $(c+wR)+|a_0\wedge B'|$ bounds the gap between the threshold and the squared upper bound below by a positive multiple of $w^2$. Restoring the $K\gamma$ units and taking square roots leaves a gap of the same order between $u$ and the upper bound on the weighted average. If the five cosines were all at least $u-\rho w^2$, the weighted average's required value would drop by only $\rho w^2$ in the original cosine units. The upper limit on $\eta$ would increase by $O(\rho w^2)$. The maximum weighted average is uniformly Lipschitz in $\eta$ near $j$ because the coefficients $\sqrt{1-\eta^2},\eta$ have bounded derivatives there and both vectors have bounded norms. A sufficiently small fixed $\rho>0$ leaves a strict gap. Thus the selected page's best private height is at most $u-\rho w^2$.
+
+On the outer annulus $v_0\le v\le r$, the smaller squared norm of the two unweighted means on a page is $(1+k\cos v-\sin e_b\sin v\,g)/2$. Here $g=hc+j|p|$ on a cyclically oriented page with $c\ge0$, and $g=|t\cdot U|$ on an axial page. If
+$$
+ g>f(v):=\frac{1-2u^2+k\cos v}{\sin e_b\sin v},
+$$
+the smaller mean norm is below $u$. At $v=r$ on the cyclically oriented page with $c=1$, both means are $uN$, giving $f(r)=h$. Using the rational root bracket $0.300896<u<0.300897$ for the critical cubic, the certificate checks $f(v_0)<0.8064<0.8065<h$. The sign of $f'$ is the sign of the increasing function $-k-(1-2u^2)\cos v$, so $f(v)\le h$ throughout the closed annulus.
+
+In every direction the largest of the nine responses exceeds $h$. If the largest absolute coordinate $C$ exceeds $h$, the corresponding axial page suffices. Otherwise let $a,b_*$ be the forward and backward coordinate magnitudes in the cycle from that coordinate. If both cyclic responses $hC+ja$ and $hb_*+jC$ were at most $h$, then
+$$
+ 1=C^2+a^2+b_*^2\le C^2+\beta^2(1-C)^2+(1-C/\beta)^2<1 .
+$$
+The last quadratic is convex on $[1/\sqrt3,h]$. At the left endpoint $\beta<1/(\sqrt3-1)$ makes the square roots of the last two terms smaller than $1/\sqrt3$. At the right endpoint the certificate's rational bounds give $h^2+\beta^2(1-h)^2+(1-j)^2<1$. Thus the private exclusion is strict even at $v=r$, with a uniform margin by compactness.
+
+To continue through the transition, use the two smooth branches of the private optimum established above. For each direction at the critical angle choose a terminal box containing $w=0$ and its selected page. The box also applies to that direction for sufficiently small positive $w$, and $c>0$. At $W=1$ both branches attain $u$. The formula for $L_J$ gives the $w$-derivatives $4H(hE-jD)c/(4+K/j)$ on the $J=+N$ branch and $-4H(jD+hE)c/(4+K/j)$ on the $J=-N$ branch, using again $U=DI+EI'$, $V=-DI+EI'$. The first branch has zero gradient at the critical angle, so the certified loss $\rho w^2$ forces its second derivative to be strictly negative. The second branch has strictly negative first derivative. These two negative derivative bounds persist for each selected page in a neighborhood of its direction and of the critical parameters by smooth dependence. A finite cover of the direction sphere gives one $w_0>0$ for the Taylor bounds on $0<w\le w_0$. Continuity and compactness preserve the strict margin of the nine pages on the remaining range $w_0\le w\le\tan(r(e)/2)$, including its moving outer endpoint.
+
+On the right take $D=h(e),E=j(e)$, so $d=-u(e)\ge d_{\min}(e)$ and the zero-gradient branch still has zero first derivative. On the left take $d=d_{\min}(e)$, so $hE-jD=O(\delta)$ with $\delta=e_b-e$. Keep $U=V=e_m$ on the axial pages on both sides. Each page still has two face cosines equal to $k(e)$ and thus has defect exactly $e$. Both branches are below $u(e)$ on the right. On the left, the $J=-N$ branch still decreases linearly, and on the $J=+N$ branch the excess above $u(e)$ is at most $C\delta w-c_0w^2\le C'\delta^2$ for some $c_0>0$. Together with $W=1$, the remaining range and the shared-edge bound, taking inverse cosines gives the stated left-side error for nine pages. The strict gap follows from subcritical nonattainment at every finite count. Whether four through eight pages can attain the critical radius remains open.
 
 For the lower count, an active page with $d=-u$ improves in its open hemisphere $t\cdot I>0$. It also improves on its equator, at second order. Here are the coefficients needed to see this and to deal with an additional active page. Write $t=YI'+ZN$, $Y^2+Z^2=1$, and use the private pair $y_0=j+\sigma hN,z_0=-j+\sigma hN$ with $\sigma=\pm1$. Put $g=(jE+\sigma hD)Y+\sigma hjZ$. For $D>0$ an attainable balanced coefficient of $v^2$, multiplied by $1+4j/K$, is
 $$

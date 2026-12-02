@@ -1,4 +1,4 @@
-"""Interval certificate for the two conjugate squares of Appendix E.8.1.15.7."""
+"""Interval certificates for the two conjugate squares and the nine critical pages in E.8.1.15.7."""
 
 from fractions import Fraction
 from functools import lru_cache
@@ -187,6 +187,93 @@ def crossover(x):
     return 4*x**6-44*x**5-23*x**4+44*x**3+14*x**2-8*x+1
 
 
+def critical_page_excludes(c, q2, w, beta):
+    """Positive center weights and the two-column singular-value bound."""
+    p2 = 1 - c.square() - q2
+    if p2.hi < 0:
+        return True
+    p2 = Interval(max(0, p2.lo), p2.hi)
+    inverse = 1 / (beta + w*c)
+    f = 2*beta + inverse
+    ell = -2*beta*p2 + q2*inverse
+    e = -1 + 2*beta*w*c
+    z = beta - 2*w*c
+    j = beta + inverse
+    n = c + w*ell
+    b = -beta*c - 2*w*p2
+    w2 = w.square()
+    a_norm2 = p2*e.square() + w2*p2*q2*f.square() + n.square()
+    b_norm2 = b.square() + 4*w2*p2*q2 + q2*j.square() + p2*z.square()
+    r = (1 + 4*p2 - b_norm2 - beta.square()*a_norm2) / (2*beta)
+    u = p2*e*z - ell - c*b - w*ell*b
+    # Squares of the five non-(1,N) wedge components divided by w^2.
+    other_components = (
+        4*w2*p2.square()*q2*e.square()
+        + p2*q2*(e*j + f*(1+w*b)).square()
+        + 4*w2.square()*p2.square()*q2.square()*f.square()
+        + 4*w2*p2*q2*n.square()
+        + q2*(n*j + w*p2*f*z).square()
+    )
+    margin = 2*c*(r+u) + w*(r.square()-u.square()-other_components)
+    norm_gap = (1+w*b).square() - w2*a_norm2
+    return (c+w*r).lo > 0 and margin.lo > 0 and norm_gap.lo > 0
+
+
+def critical_book_cover(beta, reversed_order):
+    """Cover all ordered coordinate magnitudes and 0 <= tan(v/2) <= 1/sqrt(8)."""
+    initial = (
+        Interval.rational(Fraction(577350, 10**6), 1),
+        Interval.rational(0, Fraction(333334, 10**6)),
+        Interval.rational(0, Fraction(353554, 10**6)),
+    )
+    stack = [initial]
+    boxes = 0
+    while stack:
+        box = stack.pop()
+        boxes += 1
+        c, smallest2, w = box
+        largest2 = c.square()
+        middle2 = 1 - largest2 - smallest2
+        if middle2.hi < smallest2.lo or middle2.lo > largest2.hi or smallest2.lo > largest2.hi:
+            continue
+        middle2 = Interval(max(0, middle2.lo), middle2.hi)
+        if reversed_order:
+            covered = (critical_page_excludes(c, middle2, w, beta)
+                       or critical_page_excludes(middle2.sqrt(), smallest2, w, beta))
+        else:
+            covered = critical_page_excludes(c, smallest2, w, beta)
+        if covered:
+            continue
+        axis = max(range(3), key=lambda i: box[i].hi - box[i].lo)
+        coordinate = box[axis]
+        mid = (coordinate.lo + coordinate.hi) // 2
+        assert coordinate.lo < mid < coordinate.hi, "unresolved critical-page interval"
+        for half in (Interval(coordinate.lo, mid), Interval(mid, coordinate.hi)):
+            stack.append(box[:axis] + (half,) + box[axis+1:])
+    return boxes
+
+
+def certify_critical_book():
+    lower, upper = Fraction(300896, 10**6), Fraction(300897, 10**6)
+    def cubic(u):
+        return 2*u**3 - 5*u**2 - 2*u + 1
+    assert cubic(lower) > 0 > cubic(upper)
+    u = Interval.rational(lower, upper)
+    beta = ((1+u)/(1-u)).sqrt()
+    assert Fraction(577350, 10**6)**2 < Fraction(1, 3) < Fraction(333334, 10**6)
+    assert 8*Fraction(353554, 10**6)**2 > 1
+    assert Fraction(34, 25)**2 < (1+lower)/(1-lower)
+    assert (1+upper)/(1-upper) < Fraction(273, 200)**2 and Fraction(473, 273)**2 > 3
+    assert Fraction(8065, 10000)**2 < (1+lower)/2 < (1+upper)/2 < Fraction(651, 1000)
+    assert Fraction(591, 1000)**2 < (1-upper)/2
+    assert Fraction(651, 1000) + Fraction(15, 8)*Fraction(194, 1000)**2 + Fraction(409, 1000)**2 < 1
+    k_min, k_max = -(1+upper)/(3-upper), -(1+lower)/(3-lower)
+    numerator = 7*k_max + 9*(1-2*lower**2)
+    assert numerator > 0 and numerator**2 < 32*(1-k_min**2)*Fraction(8064, 10000)**2
+    counts = [critical_book_cover(beta, reverse) for reverse in (False, True)]
+    print(f"Nine critical pages cover both cyclic coordinate orders ({counts[0]} and {counts[1]} boxes).")
+
+
 def main():
     left, right = Fraction(87401, 100000), Fraction(87402, 100000)
     assert crossover(left) > 0 > crossover(right)
@@ -207,4 +294,7 @@ def main():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so the interval inequalities are checked.")
     main()
+    certify_critical_book()
