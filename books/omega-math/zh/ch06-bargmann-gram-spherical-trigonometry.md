@@ -221,6 +221,28 @@ $$
 
 以经典 RH 为输入时，算术斜率包络取 $U=n+E_n$、$L=n-E_n$，其中 $E_n=(7/8)\sqrt n\log^2n+2$。充分大的 $n$ 使 $1\le L<U$。斜率误差尺度为 $\min\{E_n,n^2\delta\}$，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
 
+### 参考射线限于有限集合时，误差界怎样变化？ {#ou-projective-spread-finite-reference-library}
+
+`ARGUED`。沿用上面的有界误差模型，设 $[L,U]$ 满足 $L\ge\sqrt3$。可选参考角为非空有限集合 $\Theta\subset[0,\pi/4]$。对斜率间距 $h\in[0,U-L]$，令
+$$
+F(h)=\max_{\theta\in\Theta}\bigl[D_\theta(U)-D_\theta(U-h)\bigr].
+$$
+最小的最坏斜率误差为 $h_\Theta/2$，其中 $h_\Theta$ 是满足 $F(h)\le2\delta$ 的最大 $h$。
+
+相对于每条可选参考射线，散度在 $[L,U]$ 上递增且为凹函数。记 $A(u)=\arctan u$，直接求导得
+$$
+D_\theta''(u)=\frac{2\cos(3A(u)-2\theta)}{(1+u^2)^{3/2}}\le0,
+$$
+因为 $3A(u)-2\theta\in[\pi/2,3\pi/2)$。所以对同一参考，间距为 $h$ 的斜率对中，靠区间上端的读数差最小。若 $0<h_\Theta<U-L$，选一条达到 $F(h_\Theta)=2\delta$ 的参考。斜率差更大时，读数差严格大于 $2\delta$，故相容区间的中点达到误差 $h_\Theta/2$。达到全宽时取原区间中点。零噪声时任一允许参考都可精确求逆。反向取 $U-h_\Theta$ 与 $U$，两斜率对每条可选参考的读数差均至多为 $2\delta$。返回两读数的中点，即使自适应选参考也无法区分。
+
+记 $\theta_h=(A(U-h)+A(U))/2-\pi/4$。达到 $F(h)$ 的是一条最接近 $\theta_h$ 的参考角，因为读数差为
+$$
+\sin\bigl(A(U)-A(U-h)\bigr)\cos\bigl(2(\theta-\theta_h)\bigr).
+$$
+对 $0\le p\le q\le H$ 的有理参考斜率 $p/q$，可取 $q=H$，把 $H\tan\theta_h$ 舍入到最近整数。角差至多为 $1/(2H)$，所以 $F(h)$ 至少为不限制参考时最大值的 $\cos(1/H)$ 倍。不受限的读数差 $G(h)=\sin(A(U)-A(U-h))$ 关于 $h$ 为凸函数。令 $V=U-h$、$\Delta=A(U)-A(V)$，其二阶导数为 $[2V\cos\Delta-\sin\Delta]/(1+V^2)^2>0$。又 $G(0)=0$，故完整有理参考集满足 $h_*\le h_\Theta\le h_*/\cos(1/H)$，包括达到全宽的情形。有限高度造成的相对误差增量至多为 $H^{-2}$ 的常数倍。
+
+取 $H=1$，可用的参考斜率为 $0,1$。在 $[L,U]=[7/4,4]$ 上，令 $\delta=7/85$。斜率 $2$ 与 $4$ 的最大读数差为 $14/85$，由参考斜率 $1$ 取得。因此 $h_\Theta=2$，精确误差为 $1$。
+
 ## 6.4 有理球面角盈定理、正弦与勾股律及精确算例
 
 一旦三射线 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 不共大圆（线性无关），$\det\mathbf{G}_3(\mathbf{a}, \mathbf{b}, \mathbf{c}) > 0$ 便严格为正，量化出三点在弯曲球面上围出的有理曲率体积平方。更重要的是，这单一的闭合行列式直接统一了球面正弦定理、余弦定理与球面勾股定理的纯有理版本。
