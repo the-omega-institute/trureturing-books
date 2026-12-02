@@ -117,71 +117,23 @@ $$
 
 <a id="ou-native-stationary-light-reciprocity"></a>
 
-**两地停着的钟等速，沿同一条闭路相向发出的两束光会同时回来吗？** `MODEL` 用一只静止钟同时发光，在固定导路中分别沿折路和直达路组成的三角圈正、反向各走一周。取定常度量
-$$
-ds^2=-c^2N(q)^2\bigl(dt-\beta_q(dq)\bigr)^2+h_q(dq,dq)
-$$
-其中 $N>0$，$h$ 是空间度量，$\beta$ 是沿路积分给时间的一形式，并在实验区要求 $cN\|\beta\|_h<1$。静止钟满足 $d\tau=N\,dt$。未来向光线沿固定导路满足 $dt=\beta_q(dq)+ds_h/(cN)$。设出发点为 $p$，反转同一回路使 $\beta$ 的积分变号，保持空间长度项，故出发钟测得的返回时差为 $2N(p)\oint\beta$，两次返回时长的平均为 $N(p)\oint ds_h/(cN)$。在时间坐标 $t'=t+f(q)$ 中，$\beta$ 变为 $\beta+df$，两个闭路读数都保持原值。[定常时空中的萨尼亚克效应](https://arxiv.org/abs/1808.07914)
-
-`ARGUED` 在局部平面取 $N=1$，$h$ 为欧氏度量，$\beta=\kappa(x\,dy-y\,dx)/2$。三点依次是 $(0,0),(a,0),(a,a)$，闭合边为直达路的逆向。各地的驻留钟等速，而正向减反向的返回时差恰为 $\kappa a^2$。平均光行时为 $(2+\sqrt2)a/c$。若同样绕行 $n$ 次，两项都乘以 $n$。把总平均光行时限制为 $T$，则总时差至多为 $|\kappa|caT/(2+\sqrt2)$，随弧缩小而趋零。若要在此模型中维持固定的非零时差，所需总平均光行时至少按 $1/a$ 增长。
+[两地停着的钟等速，沿同一条闭路相向发出的两束光会同时回来吗？](ch03-s04-radar-clock-inversion.md#ou-c7-stationary-light-reciprocity)
 
 <a id="ou-native-spherical-optical-clock-budget"></a>
 
-**把上述光路放回旋子球面，按哪只钟固定预算会改变极小弧极限吗？** `MODEL` 在半径 $R$ 的旋子三球面上取一个大二球面，用单位球坐标 $(X,Y,Z)$ 标记位置。顶点 $B$ 在北极，端点为 $A=(\sin a,0,\cos a)$ 和 $C=(0,\sin a,\cos a)$，$0<a<\pi/2$。两条角长 $a$ 的边在 $B$ 垂直，直达边角长 $d=\arccos(\cos^2 a)$。原生钟取 $T(s)=-K\log\cos s$，故 $T(d)=2T(a)$：直达与两段折行精确等时，完整三角圈的原生钟时为 $4T(a)$。
-
-给光探针另选前述定常度量，取 $N=1$ 及 $\beta=\xi R^2(X\,dY-Y\,dX)/(1+Z)$，$\xi$ 为每单位面积的时间。用余纬 $\theta$ 和经度 $\varphi$ 可写为 $\xi R^2(1-\cos\theta)d\varphi$。令 $c|\xi|R\tan(a/2)<1$，则整个三角形内都满足光探针的时间坐标条件。定向三角圈 $B,A,C,B$ 的单位球面积即球面角超
-$$
-E(a)=2\arctan\bigl(\tan^2(a/2)\bigr).
-$$
-在球面平行输运空间切向量，其转角的大小为 $E(a)$。而 $d\beta$ 等于面积形式乘 $\xi$，故同一导路两束反向光的返回时差为 $\Delta\tau=2\xi R^2 E(a)$，平均时长为 $T_{\rm opt}=R(2a+d)/c$。
-
-`ARGUED` 若固定原生钟预算 $C_0>0$，可以完成 $n=\lfloor C_0/[4T(a)]\rfloor$ 周。由 $E(a)\sim a^2/2$、$4T(a)\sim2Ka^2$ 和 $d\sim\sqrt2 a$，
-$$
-n\Delta\tau\longrightarrow\frac{C_0\xi R^2}{2K},\qquad
-nT_{\rm opt}\sim\frac{C_0 R(2+\sqrt2)}{2Kc\,a}.
-$$
-固定平均光行时预算则只容许 $O(1/a)$ 周，累计时差随 $a$ 趋零。这两种极限来自相同的旋子三角形。前者以对数弧钟支付每圈，后者以出发地的静止钟计量光脉冲实际返回所需的时间。
+[把上述光路放回旋子球面，按哪只钟固定预算会改变极小弧极限吗？](ch03-s04-optical-hopf-fiber-return.md#ou-c7-spherical-optical-clock-budget)
 
 <a id="ou-native-hopf-optical-fiber-return"></a>
 
-**沿霍普夫底球面绕一圈回到起点后，旋子也回到了初态吗？** §38.18 把旋子投到球面方向。这次把上例的三角形画在霍普夫底球面。写 $z=(z_1,z_2)\in S^3\subset\mathbb C^2$，取投影 $\pi(z)=(2\Re(\bar z_1z_2),2\Im(\bar z_1z_2),|z_1|^2-|z_2|^2)$，纤维作用为 $z\mapsto e^{i\chi}z$。定义一形式 $\eta=\Im(\bar z_1dz_1+\bar z_2dz_2)$。在北极邻域写 $z=e^{i\chi}(\cos(\theta/2),e^{i\varphi}\sin(\theta/2))$，便有
-
-$$
-\eta=d\chi+\tfrac12(1-\cos\theta)d\varphi,\qquad
-d\eta=\tfrac12\pi^*\omega ,
-$$
-
-其中 $\omega$ 是单位球面上向外定向的面积形式。球面总面积为 $4\pi$。若 $\xi\ne0$，全局光滑的一形式 $\beta$ 无法在整个底球面满足 $d\beta=\xi R^2\omega$，因为闭曲面上恰当二形式的积分为零。旋子三球面上则有全局光滑的 $2\xi R^2\eta$。
-
-`MODEL` 在旋子空间为导引光另选空间度量 $h=R^2\pi^*g_{S^2}+L^2\eta^2$ 和偏移形式 $\beta=2\xi R^2\eta$，其中 $g_{S^2}$ 为单位底球度量，$L>2c|\xi|R^2$。探针的时空度量为 $-c^2(dt-\beta)^2+h$。沿正向三角圈 $B,A,C,B$ 作水平提升，即要求 $\eta=0$。由上式积分及斯托克斯公式，终态比初态多一个相位 $-E/2$（模 $2\pi$），其中 $E$ 为上例的球面角超。补一段沿纤维单调走过 $\Phi_m=E/2+2\pi m$ 的路线，就回到同一个带符号旋子，$m\in\mathbb Z$。在同一起点同时发出两束光，沿这条完整导路相向传播。出发钟只登记两束光分别完成指定路线后的到达时刻，包括预定的全部纤维圈数。即使光束提前经过接收器，也让它继续走完。所测正向减反向的时差及两者平均时长为
-
-$$
-\Delta\tau_m=4\xi R^2\Phi_m,\qquad
-\bar T_m=\frac{R(2a+d)+L|\Phi_m|}{c}.
-$$
-
-纤维绕数 $m$ 每增加一，投影导路相同，正向减反向的完成时差变化量为 $8\pi\xi R^2$。平均时长公式采用了指定的水平段和纤维段。
-
-`ARGUED` 用书中经典 RH 输入的一对零点纵坐标 $\pm\gamma$（$\gamma>0$）标记同一时差。设增益 $g$ 把时差换算为谱变量。正高度的复相位 $e^{ig\gamma\Delta\tau_m}$ 对所有绕数相同，当且仅当 $4g\gamma\xi R^2\in\mathbb Z$。例如 $\xi\ne0$ 时取 $g=(4\gamma|\xi|R^2)^{-1}$，相位为 $e^{i\,\operatorname{sgn}(\xi)E/2}$。对正、负纵坐标对应的复相位取等权平均，得到 $\cos(E/2)$。取 $\tan(a/2)=1/2$，同一仪表对每个 $m$ 都读到 $4/\sqrt{17}$，而出发钟仍能分辨绕数。这个数值依赖探针的耦合和增益标定。
+[沿霍普夫底球面绕一圈回到起点后，旋子也回到了初态吗？](ch03-s04-optical-hopf-fiber-return.md#ou-c7-hopf-optical-fiber-return)
 
 <a id="ou-native-hopf-optimal-return-cut"></a>
 
-**每一圈都让旋子归位，和只在最后一圈归位，会得到同一个时差吗？** 保留上例的三角形和光探针，允许导路沿底边前进时同时沿纤维运动。记一圈在底球面的实际长度为 $\ell=R(2a+d)$，绕 $n\ge1$ 圈后才要求回到初态。在可延拓到整个三角盘的北极截面中，任一闭合提升都有 $\oint\eta=\Phi_{n,m}=nE/2+2\pi m$。这个整数记录相对于截面的纤维绕数，全程的投影路线已经固定。
-
-`ARGUED` 记 $v$ 为沿给定底路线前进的速率（按半径 $R$ 计长），$w=\eta(\dot z)$。旋子导路的长度等于 $\int\sqrt{v^2+L^2w^2}\,du$。对平面向量 $(v,Lw)$ 的积分用三角不等式，得到固定 $m$ 时两束反向光的最短平均返回时间以及相应的返回时差
-$$
-\bar T^{\min}_{n,m}=\frac{\sqrt{(n\ell)^2+L^2\Phi_{n,m}^2}}{c},\qquad
-\Delta\tau_{n,m}=4\xi R^2\Phi_{n,m}.
-$$
-取 $w=\Phi_{n,m}v/(n\ell)$ 即取到等号。具体做法是先作水平提升，再按累计底弧长成比例地补偿纤维相位，终点恰好闭合。
-
-若绕数也可选，最早平均返回的导路取 $|\Phi_{n,m}|=\operatorname{dist}(nE/2,2\pi\mathbb Z)\le\pi$。落在两个绕数的正中间时，两者平均返回时间相同，时差符号相反。逐圈要求归位则每一圈最快的提升都取 $m=0$。取 $\tan(a/2)=1/2$，每圈的 $\alpha=E/2=\arctan(1/4)$。在第十三圈，$13\alpha$ 已超过 $\pi$。逐圈归位积得 $4\xi R^2(13\alpha)$，只在最后归位并选最快导路则读到 $4\xi R^2(13\alpha-2\pi)$。两份实验记录的是同样十三圈底路线和相同的最终旋子，闭合要求改变了导路及返回时差。
-
-对同一角度，严格水平行走任意有限正圈都不能恰好归位。若 $\alpha/\pi$ 为有理数，$e^{2i\alpha}=(15+8i)/17$ 将为单位根，故其与共轭的和 $30/17$ 应是有理代数整数，从而应为整数，矛盾。由无理旋转的稠密性，水平方向的纤维相位仍可任意接近起始值。最后回到上例的极小弧族。固定原生预算 $C_0$ 并取 $n=\lfloor C_0/[4T(a)]\rfloor$ 时，$nE/2\to C_0/(8K)$。若极限不在 $(2\mathbb Z+1)\pi$，只在末端归位所得的最短导路，将此极限按 $2\pi$ 取到 $(-\pi,\pi)$ 后再乘 $4\xi R^2$，即给出返回时差的极限。 恰在正的边界预算时也能确定符号。令 $t=\tan^2(a/2)$，则 $T(a)=2K\operatorname{artanh}t$，$E/2=\arctan t$。由 $0<\arctan t<\operatorname{artanh}t$ 可知 $nE/2<C_0/(8K)$。从下方趋近奇数倍 $\pi$ 时，最快导路的剩余相位趋于 $+\pi$。
+[每一圈都让旋子归位，和只在最后一圈归位，会得到同一个时差吗？](ch03-s04-optical-hopf-fiber-return.md#ou-c7-hopf-optimal-return-cut)
 
 <a id="ou-native-conformal-clock-degeneracy"></a>
 
-**即使在出发地量遍所有光路的返回时间，能从中算出沿途各地的静止钟速吗？** `MODEL` 取一只位于 $p$ 的静止钟，给定导路的几何轨迹，以同一只钟发光和接收。沿路使用理想反射镜或导路接缝，忽略装置的驻留时延。对任意光滑正函数 $\Omega(q)$，要求 $\Omega(p)=1$，将定常时空的度量 $g$ 改为 $g'=\Omega^2 g$。在上文的记号中，$N'=\Omega N$，$h'=\Omega^2h$，$\beta'=\beta$。每个未来指向的光段满足
+**即使在出发地量遍所有光路的返回时间，能从中算出沿途各地的静止钟速吗？** `MODEL` 取一只位于 $p$ 的静止钟，给定导路的几何轨迹，以同一只钟发光和接收。沿路使用理想反射镜或导路接缝，忽略装置的驻留时延。对任意光滑正函数 $\Omega(q)$，要求 $\Omega(p)=1$，将定常时空的度量 $g$ 改为 $g'=\Omega^2 g$。采用[定常光路度规的记号](ch03-s04-radar-clock-inversion.md#ou-c7-stationary-light-reciprocity)，$N'=\Omega N$，$h'=\Omega^2h$，$\beta'=\beta$。每个未来指向的光段满足
 
 $$
 dt=\beta+\frac{ds_{h'}}{cN'}=\beta+\frac{ds_h}{cN}.
@@ -204,80 +156,40 @@ $$
 
 单独要求标量曲率 $R'=4\Lambda$ 会容许更多钟速分布。这里 $R'=-6\Omega^{-3}\Delta\Omega$。取 $\Omega''=2k^2\Omega^3$ 满足 $\Omega(0)=1$、$\Omega'(0)=0$ 的局部正解，整个区间上都有 $R'=-12k^2$。源点的 $\operatorname{Ric}'_{00}=2k^2$，而张量方程要求 $\Lambda g'_{00}=3k^2$。
 
+<a id="ou-static-clock-shell-slicings"></a>
+
+**钟走慢一半，同一薄球壳的空间体积就加倍吗？** `MODEL` 在质量 $M>0$ 的施瓦西真空外部取 $G=c=1$。把钟固定在面积半径 $r>2M$、角位置不变处。以无穷远静止钟归一化时间速率。记 $f=1-2M/r$，$v=\sqrt{2M/r}$，$d\Omega^2$ 为单位球面度量。施瓦西时刻 $t_S$ 与向内自由落体的雨坐标时刻 $T$ 满足 $dT=dt_S+(v/f)\,dr$。同一时空度量可写为
+
+$$
+\begin{aligned}
+ds^2&=-f\,dt_S^2+f^{-1}dr^2+r^2d\Omega^2\\
+&=-dT^2+(dr+v\,dT)^2+r^2d\Omega^2 .
+\end{aligned}
+$$
+
+在这只钟上，$dr=d\theta=d\phi=0$，故 $dT=dt_S$，两种描述都给出 $d\tau/dT=d\tau/dt_S=\sqrt f$。雨坐标的切片法向钟每单位 $T$ 积累一单位固有时。固定半径的钟则受径向位移项 $v$ 影响，其速率为 $\sqrt{1-v^2}$。[《量子计算的几何直觉》§38.15.2](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s15-static-canvas-and-legless-sphere-observer.md#sec-ch38-15-2)
+
+`ARGUED` 比较面积半径相差 $dr$ 的两个邻近球面。在 $t_S$ 同时面上，它们的径向距离是 $dr/\sqrt f$，在 $T$ 同时面上是 $dr$。各乘球面积 $4\pi r^2$ 即得薄壳的固有三维体积元。在 $r=8M/3$ 处，静止钟的速率是 $1/2$，而体积密度 $dV/(4\pi r^2dr)$ 在两种同时面上分别为 $2$ 和 $1$。即便一次正交与两次正交已经按同一钟时预算标定，要从这个读数推出空间体积，仍须说明两个球面上的哪些事件算作同时。[Martel 与 Poisson，式 (1.1)、(2.4)、(2.7)](https://arxiv.org/pdf/gr-qc/0001069#page=2)
+
 <a id="ou-native-hopf-winding-heat-sum"></a>
 
-**同一切口允许多条返回路线时，相加后还看得见每条路的时差吗？** 在上述霍普夫底圈上记 $\delta=nE/2$。闭合提升的纤维积分取值 $\phi_m=\delta+2\pi m$。沿用[旋子光探针](#ou-native-hopf-optical-fiber-return)的 $\beta=2\xi R^2\eta$、$L>2c|\xi|R^2$，出发钟读到的时差为 $4\xi R^2\phi_m$。每次先抽一个绕数，再沿该类的最短平均时长导路发光。`MODEL` 取 $u>0$，按 $\exp(-\phi_m^2/(4u))$ 归一化抽样。这是用方差 $2u$ 的实高斯变量按模 $2\pi$ 值 $\delta$ 作条件化所得的权重，也可由圆周热核取得。路径的选择规则在这里是可调的实验制备。
-
-用单个正零点高度 $\gamma$ 和增益 $g$ 读时差，令 $b=4g\gamma\xi R^2$。从两个相差四分之一周期的参考相位读出实、虚部，平均复相位为
-$$
-F(b)=\frac{\sum_m e^{-\phi_m^2/(4u)} e^{ib\phi_m}}{\sum_m e^{-\phi_m^2/(4u)}}
-=\frac{\sum_{k\in\mathbb Z}e^{-u(k-b)^2}e^{ik\delta}}
-        {\sum_{k\in\mathbb Z}e^{-uk^2}e^{ik\delta}} .
-$$
-`ARGUED` 第二式来自移位高斯的泊松求和。逐个绕数的权重严格为正，故 $|F(b)|=1$ 恰在 $b\in\mathbb Z$ 时成立，此时 $F(b)=e^{ib\delta}$。当 $\delta=\pi$、$b=1/2$ 时，每条导路的相位都是 $+i$ 或 $-i$。取负号把所有 $\phi_m$ 两两配对，伙伴权重相等，故任意 $u>0$ 都给 $F=0$。单测等权正负零点的余弦时，单条导路也已读零；保留有符号高度的正弦读数才能区分这两种实验。
-
-这个切口角可以精确制备。取任何整数 $n\ge5$ 并令 $a=2\arctan\sqrt{\tan(\pi/n)}$。于是 $nE/2=\pi$，随着 $n$ 增大，$a\sim2\sqrt{\pi/n}$。因 $0<E/2<\pi/4$，五圈是达到这项切口角的最少圈数。按每圈指定的三个底弧段计时，$4nT(a)\to8\pi K$，这是底圈的原生预算。每一类实际导路的光学平均时长为 $\sqrt{(n\ell)^2+L^2\phi_m^2}/c$。固定 $u$ 时 $\mathbb E\phi_m^2$ 有限且不随 $n$ 变，由 $\sqrt{x^2+y^2}\le x+y^2/(2x)$，制备的平均时长渐近于 $n\ell/c\sim2R(2+\sqrt2)\sqrt{\pi n}/c$。这里按正权重抽取导路、再平均相位。费曼实时路径积分给各条历史赋予含作用量的振幅；要把这项制备变成量子传播实验，还须指定这些振幅及其相干合束方式。[费曼的路径振幅](https://doi.org/10.1103/RevModPhys.20.367)
+[同一切口允许多条返回路线时，相加后还看得见每条路的时差吗？](ch03-s04-optical-hopf-fiber-return.md#ou-c7-hopf-winding-heat-sum)
 
 <a id="ou-native-compact-rational-path-integral"></a>
 
-**等预算的圆弧何时给出一个路径积分？** `MODEL` 在[有理钟预算实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)中，先选两条允许路径，取 $\nu=0,1/2$，以同一主节拍抵达终点，并采用有理钟读数 $q_0=1,\ q_1=3/5$。令它们等振幅入射，给第 $j$ 条路径的作用相位规定为 $\theta q_j$，最后相干合束。亮端口概率为
-$$
-P_+(\theta)=\tfrac12[1+\cos(2\theta/5)].
-$$
-在 $\theta=0$ 时亮端口必响，在 $\theta=5\pi/2$ 时它完全变暗。这两次实验使用相同路径、节拍和有理分配。选定的作用相位和合束读出决定了可测差异。连续路径模型还须给出采用何种路径权重或极限构造。[费曼的路径振幅](https://doi.org/10.1103/RevModPhys.20.367)
-
-`ARGUED` 可以在周长 $2\pi$ 的紧致圆上直接看到短时问题。取生成元为 $\partial_x^2$ 的热方程，其热核满足
-$$
-K_t(0,0)=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{-tn^2}
-=\frac1{\sqrt{4\pi t}}\sum_{k\in\mathbb Z}e^{-\pi^2 k^2/t}
-\sim (4\pi t)^{-1/2}\quad(t\downarrow0).
-$$
-第一式按圆周傅里叶模态展开，第二式为泊松求和。每个 $t>0$ 上都可在中途插入积分 $\int K_t(x,z)K_t(z,y)\,dz=K_{2t}(x,y)$，遍历整圈的中点。只记录某一个中点对应另一项实验。紧致性限制位置范围，整数频率 $n$ 仍可任意大。在这个自由模型中，实时间 $s$ 的核可由 $K_{\varepsilon+is}$ 在 $\varepsilon\downarrow0$ 时按分布取极限。例如在 $s=2\pi$，所有傅里叶乘子均为一，得到圆上的周期狄拉克核。[圆周绕数与热核准备](#ou-native-hopf-winding-heat-sum)
+[等预算的圆弧何时给出一个路径积分？](ch03-s04-optical-hopf-fiber-return.md#ou-c7-compact-rational-path-integral)
 
 <a id="ou-native-radar-moving-clock-inverse"></a>
 
-**在光路上添一只可带回来的钟，能恢复沿途的钟速吗？** `MODEL` 从 $p$ 沿一条固定的无自交导路布置一族可即时反光的终点。每次比较同一条路线从 $p$ 到 $q$ 的一段。一次反光事件的去程发射和回程接收都由起点钟记时，读数为 $\tau_e,\tau_r$。定义雷达距离 $r=c(\tau_r-\tau_e)/2$ 和雷达时间 $s=(\tau_r+\tau_e)/2$。沿路积分未来光段公式，并统一起点钟的零时刻，得到
-$$
-r=N(p)\int_p^q\frac{ds_h}{N},\qquad
-s=N(p)\left(t-\int_p^q\beta\right).
-$$
-反向时 $\beta$ 变号，因此在这条导路张成的二维时空上，度量化为 $f(r)^2(-c^2ds^2+dr^2)$，其中 $f(r)=N(q)/N(p)$。
-
-`ARGUED` 把一只理想随行钟以固定雷达速度 $|dr/ds|=v$ 送到距离 $r$ 后原路送回，$0<v<c$。假定转向所用的时间可忽略。设它从出发到返回的读数增量为 $C(r)$。由固有时沿世界线积分，
-$$
-C(r)=A\int_0^r f(x)\,dx,\qquad A=\frac{2}{v}\sqrt{1-v^2/c^2},\qquad f(r)=C'(r)/A .
-$$
-例如 $v=3c/5$ 且 $f(r)=1+kr>0$ 时，$C(r)=8(r+kr^2/2)/(3c)$。各趟雷达回波都给出相同的往返光时 $2r/c$，随行钟读数中的二次项则测出 $k$。
-
-当每趟 $C$ 的绝对读数误差至多为 $\epsilon$，且 $f$ 对雷达距离的利普希茨常数至多为 $H$，在能取到 $r\pm h$ 的内点，用两趟读数作差可得
-$$
-\left|\frac{C_{\rm obs}(r+h)-C_{\rm obs}(r-h)}{2hA}-f(r)\right|
-\le \frac{\epsilon}{Ah}+\frac{Hh}{2}.
-$$
-后一项是区间内 $H|x-r|$ 的平均值。若 $H,\epsilon>0$ 且可达到所需间距，取 $h=\sqrt{2\epsilon/(AH)}$ 给出误差上界 $\sqrt{2\epsilon H/A}$。恢复的是这条导路上相对于起点钟的静止钟速。所需额外观测为随行钟在不同折返点的实际累计读数。
+[在光路上添一只可带回来的钟，能恢复沿途的钟速吗？](ch03-s04-radar-clock-inversion.md#ou-c7-radar-moving-clock-inverse)
 
 <a id="ou-native-radar-optimal-clock-error"></a>
 
-**在更多距离处折返，能进一步缩小某一点的钟速误差吗？** 沿用[往返随行钟](#ou-native-radar-moving-clock-inverse)的读数 $C(r)=A\int_0^r f(x)\,dx$。在这条导路上 $f(0)=1$、$f>0$，钟速比 $f$ 的利普希茨常数至多为 $H>0$。允许每次读数有绝对值至多为 $\epsilon>0$ 的未知误差，误差之间可以相关。设 $\delta=\epsilon/A$、$h=\sqrt{2\delta/H}$、$b=Hh<1$。考虑内点 $r_0$，其左侧有长于 $(1+\sqrt2)h$ 的可测导路，右侧有长于 $h$ 的可测导路。上例在 $r_0-h$ 和 $r_0+h$ 折返两次，已经能把 $f(r_0)$ 的误差限制在 $b$ 以内。
-
-`ARGUED` 即使每个折返点都测一次，这个最坏误差仍能达到。在 $r_0$ 放一个高 $b$、两边斜率绝对值为 $H$ 的三角形脉冲。在它左边紧邻放一个朝下的三角形脉冲，高度绝对值为 $b/\sqrt2$，斜率绝对值相同。在其余位置取零，所得函数记为 $w$。从左往右，两块有向面积分别是 $-\delta$ 和 $2\delta$，故 $\left|\int_0^r w(x)\,dx\right|\le\delta$ 对每个 $r$ 成立。两个候选钟速 $f_\pm=1\pm w$ 均为正，满足起点标定及同一斜率界。整份观测记录 $Y(r)=Ar$ 与两个候选都相容，但它们在 $r_0$ 的值相差 $2b$。任何估计至少对其中一个产生 $b$ 的误差。于是两趟读数的最坏误差 $\sqrt{2\epsilon H/A}$ 已经最小。若要求光滑钟速，用支撑足够小的非负光滑核平滑 $w$，原函数的绝对值界与斜率界仍成立，可使两值的差任意接近 $2b$。
-
-若 $\epsilon=0$，所有半径的精确累计读数由求导给出 $f$。但有限次精确读数仍可遗漏指定点的钟速。在 $r_0$ 附近取光滑函数 $B(x)=(x-r_0)\psi(x)$，其中 $\psi$ 在 $r_0$ 附近等于一，支撑避开起点和其余已测半径。即使测过 $r_0$，各个已测点的 $B$ 也全为零。把常数钟速改为 $1+\lambda B'$，只要非零的 $|\lambda|$ 充分小，各项标定仍成立，所有已测累计读数相同，$r_0$ 的钟速却改变了 $\lambda$。
+[在更多距离处折返，能进一步缩小某一点的钟速误差吗？](ch03-s04-radar-clock-inversion.md#ou-c7-radar-optimal-clock-error)
 
 <a id="ou-native-einstein-directional-radar"></a>
 
-**已知真空场方程后，要沿几个方向折返才能恢复钟速？** 在[定常共形爱因斯坦模型](#ou-native-optical-einstein-clock)中，取 $F(\mathbf x)=1+\mathbf b\cdot\mathbf x$、$\Omega=1/F$，源点为 $\mathbf0$。给定 $\Lambda=-3k^2<0$，故 $|\mathbf b|=k$。在半径 $R$ 满足 $kR<1$ 的标记光学球内，沿单位方向 $e$ 把[随行钟](#ou-native-radar-moving-clock-inverse)送到 $R$ 再原路折返，雷达速率固定为 $v$。每趟只读取终点返回的累计固有时。用共轭旋子 $u=(1+i+j+k)/2$ 标记正交轴时，§38.18 的双侧门 $q\mapsto u q\bar u$ 将 $i,j,k$ 循环置换。把这三轴与实验室三根导路对准是制备的一部分。
-
-`ARGUED` 雷达距离就是这套坐标中的欧氏径向距离。置 $A=2\sqrt{1-v^2/c^2}/v$、$z=R\,\mathbf b\cdot e$。随行钟读数为
-
-$$
-C_e=AR\,G(z),\qquad G(z)=\int_0^1\frac{du}{1+uz}
-=\frac{\log(1+z)}{z},\qquad G(0)=1 .
-$$
-
-在 $z>-1$ 上，$G'(z)=-\int_0^1 u(1+uz)^{-2}du<0$，故一次精确折返即可唯一恢复 $\mathbf b$ 在该方向的分量。沿三根线性无关的轴测量即可确定 $\mathbf b$。即使第二个方向可由第一次的结果选定，两个方向也无法对所有 $\mathbf b$ 保证识别。设第一次读到 $AR$，照此选第二个方向，取同时垂直于两个方向的单位向量 $n$。两个允许的场 $\mathbf b=\pm k n$ 在两趟都给出 $AR$，在标记点 $Rn$ 的钟速却不同。这里计数的每次实验只允许一个指定方向、一个折返点和一个累计读数。
-
-若导路正交且每趟绝对误差至多为 $\epsilon$，先把归一化读数截到 $G([-kR,kR])$ 中再反演。因 $-G'(z)\ge1/[2(1+kR)^2]$，三分量的合成欧氏误差至多为 $2\sqrt3(1+kR)^2\epsilon/(AR^2)$。这个界随距离缩小而增大，决定它的是随行钟的计时精度和三条导路的长度。
+[已知真空场方程后，要沿几个方向折返才能恢复钟速？](ch03-s04-radar-clock-inversion.md#ou-c7-einstein-directional-radar)
 
 <a id="ou-native-einstein-right-turn-clock-slice"></a>
 
@@ -308,45 +220,15 @@ $$
 
 <a id="ou-native-mirror-clock-einstein-hessian"></a>
 
-**把两段正交弧的顺序对换，两份读数的和还能测出什么？** `MODEL` 考虑更广的定常时空 $g=\Omega(\mathbf x)^2\eta$，其中 $\eta$ 为闵可夫斯基度量，$\Omega>0$ 有三阶连续导数。保持同一套标记的光学直角坐标，在出发点 $p$ 用该点静止钟标定，令 $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$。沿用[直角钟实验](#ou-native-einstein-right-turn-clock-slice)的时间表，$R$ 在固定光学坐标中计量。将各路固有时除以 $\Omega(p)T\sqrt{1-v^2/c^2}$，读数为沿路平均 $M=\int_0^1 f(\mathbf x(u))du$。这里 $u=t/T$。取正交单位向量 $e,j$，直达路为 $\mathbf x_D=p+Ru(e+j)$。两条折行路分别先走 $e$、先走 $j$。置 $w=e-j$ 和 $m(u)=\min(u,1-u)$，两路坐标便是 $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$。
-
-`ARGUED` 用三只相遇的钟构成半差 $O=(M_+-M_-)/2$ 和平均折行相对直行的差 $E=(M_++M_-)/2-M_D$。沿 $w$ 在直达路两侧作泰勒展开，$\int_0^1m\,du=1/4$，$\int_0^1m^2\,du=1/12$，故
-
-$$
-O=\tfrac R4\,df_p(w)+O(R^2),\qquad E=\tfrac{R^2}{24}\,\nabla^2 f_p(w,w)+O(R^3).
-$$
-
-在固定标架下 $\nabla^2$ 表示普通空间二阶导数。由于 $f(p)=1$，测量组合
-
-$$
-Q(w)=\lim_{R\to0}\frac{24}{R^2}\left(E-\tfrac43 O^2\right)
-=-\nabla^2(1/f)_p(w,w)
-$$
-
-直接检验倒钟速的二阶变化。取 $w=e_i+e_j$ 与 $e_i-e_j$（$i<j$），正号通过反转第二条轴实现。六个 $Q$ 确定整个对称矩阵。两符号读数之差给出四倍的相应非对角元，半和给出两个对角元之和，三对这样的和确定三个对角元。
-
-单点通过全部六项检验只确定该点的二阶导数。例如在原点附近取 $\Omega=1+\lambda x_1^3>0$，$\lambda\ne0$，六项在原点都为零。在连通开区域内逐点测量，因 $1/f=\Omega(p)/\Omega$，所有读数为零恰当且仅当 $1/\Omega$ 在固定坐标中为仿射函数。这就恢复了[定常共形真空族](#ou-native-optical-einstein-clock)的形式。若宇宙常数已预先指定，还须用一阶钟速读数核对仿射斜率的模。实际有限弧段只给出上述极限的近似。
+[把两段正交弧的顺序对换，两份读数的和还能测出什么？](ch03-s04-mirror-clock-resolution.md#ou-c7-mirror-clock-einstein-hessian)
 
 <a id="ou-native-mirror-clock-resolution"></a>
 
-**有读数噪声时，怎样选极小弧，才能测到钟速的二阶变化？** 对[三路重逢实验](#ou-native-mirror-clock-einstein-hessian)，再把两根导路的方向同时反转，得到同一起点两侧的六份归一化钟读数。沿原方向测得的半差、平均折行减直行之差记为 $O_R,E_R$，反转后记为 $O_{-R},E_{-R}$。取 $v=(O_R-O_{-R})/2$、$u=(E_R+E_{-R})/2$。在包含六条路线的球内，设 $|\nabla f|\le G$，三阶、四阶导数的算子范数分别至多为 $D_3,D_4$。
-
-[误差界及达到同阶误差的两种制备](ch03-s04-mirror-clock-resolution.md)。
+[有读数噪声时，怎样选极小弧，才能测到钟速的二阶变化？](ch03-s04-mirror-clock-resolution.md#ou-c7-mirror-clock-resolution)
 
 <a id="ou-native-signed-zero-mirror-clock"></a>
 
-**如果钟只保存黎曼零点相位，还能检验倒钟速的二阶变化吗？** 对[镜像直角的三份校正读数](#ou-native-mirror-clock-einstein-hessian) $M_+,M_-,M_D$，从本书冻结的经典 RH 输入中选一对纵坐标 $\pm\gamma$，$\gamma>0$。先保留正高度的标记，设标定增益给出非零的 $\kappa=g\gamma$。三路保存 $U_j=\exp(i\phi+i\kappa M_j)$，同一趟实验的参考相位 $\phi$ 可以未知。取两个相位乘积的虚部
-
-$$
-o=\frac{\Im(U_+\bar U_-)}{2\kappa},\qquad
-e=\frac{\Im(U_+U_-\bar U_D^{\,2})}{2\kappa}.
-$$
-
-`ARGUED` 共同参考相位逐项消去。令 $O=(M_+-M_-)/2$、$E=(M_++M_-)/2-M_D$。两份读数恰为 $\sin(2\kappa O)/(2\kappa)$ 和 $\sin(2\kappa E)/(2\kappa)$。在固定增益下 $O=O(R)$、$E=O(R^2)$，故由 $|\sin x-x|\le |x|^3/6$ 得 $o-O=O(R^3)$、$e-E=O(R^6)$。用 $24(e-4o^2/3)/R^2$ 取极限，即可恢复上文的 $Q(w)$，整个过程直接使用相位乘积。
-
-若两种高度等权且其符号不保存在记录中，情况取决于仪器还保存什么。取 $f_1=(1+\mathbf b\cdot\mathbf x)^{-1}$、$f_2=2-f_1$，在使两者为正的小球内实验，以原点标定。每条校正路线都有 $M_j^{(2)}=2-M_j^{(1)}$。若每次共同抽取一个等权符号 $S=\pm1$，只读各路之间的相位 $e^{iS\kappa(M_j-M_l)}$，两模型给出完全相同的联合分布；对换 $S$ 就逐条配对这一趟的记录。重复实验时，若整组符号的分布在同时取反下保持不变，这个配对也适用于全套记录。例如每趟独立等概率抽取符号即满足条件。第一模型在原点有 $Q_1(w)=0$，第二个却给 $Q_2(w)=-4[df_1(w)]^2$。在 $\mathbf b\cdot w\ne0$ 的方向，这些观测无法辨别两种二阶钟律。
-
-相位参考提供一个可实施的额外读数。对要比较的相位差 $\kappa d$，在正负高度配对之前加入同样随 $S$ 变号的已知偏置 $\pi/2$，配对读数为 $\cos(\kappa d+\pi/2)=-\sin(\kappa d)$。在上述反射例中，取 $d=M_+-M_-$，只要 $\mathbf b\cdot w\ne0$ 且 $R$ 充分小，这份正弦读数就非零，能分辨两模型。若只对已配对的读数乘以 $i$，所得是 $i\cos(\kappa d)$。这里用到了零点的有符号纵坐标、共同抽样规则和参考相位的施加位置。
+[如果钟只保存黎曼零点相位，还能检验倒钟速的二阶变化吗？](ch03-s04-mirror-clock-resolution.md#ou-c7-signed-zero-mirror-clock)
 
 <a id="ou-native-timelike-double-scale"></a>
 
