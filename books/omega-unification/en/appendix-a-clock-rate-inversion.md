@@ -27,7 +27,7 @@ D(p_0+\eta)+D(p_0-\eta)-2D(p_0)>0.
 $$
 The contributions outside $I$ cancel, and those inside are strictly positive wherever $\eta\ne0$. If the constant baseline already gives $D(p_0)=0$, at least one of the two speed changes therefore reveals a difference. The two profiles being compared determine the choice of $I$. The fixed-budget problem below addresses how to locate differences in an unknown profile.
 
-Equality of proper time under every such small shared speed change at the same arrival time holds exactly when the lapses agree pointwise in arclength. The endpoint readings $\int dU$ and $\int d\Phi_A$ continue to agree for every schedule because each integrates to its potential difference. [Fixed-start normal potential and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+Equality of proper time under every such small shared speed change at the same arrival time holds exactly when the lapses agree pointwise in arclength. Under every schedule, $\int dU$ gives $U(B)-U(A)$ on both routes. When both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise gives $\Phi_A(B)-\Phi_A(A)$ on both routes. [Fixed-start normal potential and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
 
 ## How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-lapse-speed-noise}
 
@@ -207,6 +207,8 @@ Write $Y(x)=(\tau_{N_x}(p_j))_{j=1}^q$. Each integrand is continuous in $x$ and 
 For this $x$, some $|x_i|=1$. At $s_i-\ell/4$ and $s_i+\ell/4$ one profile takes the values $m,m+A$ and the other takes them in reverse order. Thus $\|N_x-N_{-x}\|_{\infty,J}=A$. Even with all constant-speed readings supplied, the triangle inequality gives uniform error at least $A/2$ on one of the two profiles for any estimate from the common data.
 To realize the pair in one smooth static field, use the shared arclength coordinate $s(u)$ in the band of G.10. Multiply $N_x-m$ and $N_{-x}-m$ by the respective smooth angular cutoffs and add both to the background $m$. The cutoffs have disjoint supports and each equals one on its own track.
 
+**A fixed menu of speed schedules.** Fix a menu of $H\ge1$ admissible slowness schedules. A controller can choose its next entry from earlier readings and reuse an entry. The construction above with $H+1$ cells gives two profiles with the same entire constant-speed sweep and the same reading at every menu entry. Starting from that common data, any deterministic controller therefore selects the same entries and receives the same readings on both profiles, one run at a time. Even an unlimited number of runs leaves worst-case uniform error at least $\tfrac12\min\{M-m,KB/[D(H+1)]\}$. For example, take $H=64$ if each of the 64 hexagram addresses is assigned one fixed schedule in advance. If the controller can synthesize new slowness functions from its readings, the number of available schedules depends on the synthesis rule.
+
 **Locating the rates with the same clock.** For $q\ge3$, divide $J$ into $k=\lfloor(q-1)/2\rfloor$ cells of width $\ell'=B/k$ with midpoints $z_i$. Make one baseline run at $p_0=T/L$ and two runs per cell at $p_0\pm d_i$. Take $r=\ell'/2$ and set $d_i(s)=\kappa r\psi((s-z_i)/r)$, where $\psi$ is smooth and compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$.
 The zero mean gives the same coordinate arrival $T$ for all $1+2k\le q$ runs. Fix $p_*\in(1/(cm),p_0)$ and a longitudinal coordinate acceleration cap $a_{\max}>0$. Choose $\kappa>0$ with $\kappa B\|\psi\|_\infty/2\le p_0-p_*$ and $\kappa\|\psi'\|_\infty\le a_{\max}p_*^3$. Then all slownesses lie in $[p_*,2p_0-p_*]$ and $|dv/dt|=|p'|/p^3\le a_{\max}$. The same $p_*,\kappa,\psi$ work at every budget.
 
@@ -330,3 +332,47 @@ c_1\max\{2^{-q},\varepsilon^{1/3}\}
 $$
 
 The constants $c_1,c_2>0$ and the noise threshold depend only on the previously fixed parameters. For exact readings these bounds leave the optimal dependence on $q$ for arbitrary deterministic feedback undetermined.
+
+### Encoding peak positions in a single arrival reading {#ou-lapse-dyadic-slot-feedback}
+
+`ARGUED` Suppose each peak has three possible positions. Once its height is known, we can assign a slowness to each position so that the final arrival reading records the positions of all the peaks under study. Keep the prescribed static lapse model and read one exact arrival proper time per run. Divide $J$ from left to right into blocks of length $\ell_j=B2^{-j}$ for $j=1,2,\ldots$. Divide block $j$ into three equal slots $I_{jr}$, $r=0,1,2$. On the middle half of each slot draw a triangular tent $\phi_{jr}$ with height one at the midpoint and zero at both ends. Extend it by zero. The three tents in a block are translates. In block $j$ the profile is $m+a_j\phi_{j r_j}$, with unknown slot $r_j$ and height $0\le a_j\le h_j=H2^{-j}$. Give an empty block the slot number $r_j=0$.
+
+Fix $0<H\le\min\{M-m,KB/12\}$. From the peak to either end of its base the horizontal distance is $\ell_j/12$, so the absolute slope is at most $12h_j/\ell_j\le K$. Keeping the first $n$ tents and setting the rest of the route to its background value $m$ gives a continuous piecewise linear profile with this Lipschitz bound on the whole route. The largest omitted height is at most $h_{n+1}$. The uniform limit therefore has the same bound through the accumulation point.
+
+Make a baseline run at $p_0=T/L$. In each slot of the first $n$ blocks fix a smooth cutoff $\chi_{jr}$ between zero and one, compactly supported in the slot and equal to one across the tent's base. Fix a smooth nonnegative bump $b$ of integral one in the reference interval where the lapse is known to equal $m$. To increase the slowness by $d_{jr}\in[0,d_n]$ on each tent, use
+
+$$
+w=\sum_{j=1}^n\sum_{r=0}^2 d_{jr}\chi_{jr},\qquad
+p=p_0+w-b\int_0^L w(s)\,ds .
+$$
+
+The reference interval gives back exactly the coordinate time spent on the increases, so every run takes time $T$. For fixed $n$ there are finitely many cutoffs. Thus $\|p-p_0\|_\infty$ and $\|p'\|_\infty$ are each bounded by $d_n$ times a constant depending only on these cutoffs and $b$. Choose $d_n>0$ in advance so the first bound is at most $\min\{p_0-p_-,p_+-p_0\}$ and the second is at most $A p_-^3$. Every choice of shifts then lies in the prescribed slowness band and obeys $|p'|/p^3\le A$.
+
+Take the difference from the baseline reading and subtract the same difference computed for the constant lapse $m$. This cancels the reference interval and every stretch with no peak. Peaks beyond block $n$ also cancel because their slowness is unchanged. We can calibrate the contribution of any occupied slot using its translate in slot zero, giving
+
+$$
+\begin{aligned}
+D_N(p)&=\tau_N(p)-\tau_N(p_0)-\tau_m(p)+\tau_m(p_0)
+       =\sum_{j=1}^n G_j(a_j,d_{j r_j}),\\
+G_j(a,d)&=\int_{I_{j0}}\int_0^{a\phi_{j0}(s)}\int_0^d
+             F_{np}(m+x,p_0+t)\,dt\,dx\,ds .
+\end{aligned}
+$$
+
+The triple integral takes the increments of the kernel $F$ in both lapse and slowness. The slow-band condition $mp_->\sqrt{2}/c$ gives $F_{np}>0$ throughout the integral. Thus $G_j$ is continuous and strictly increasing in either argument whenever the other is positive. It vanishes when either argument is zero.
+
+Now make one run per block, shifting all three slots of that block by $d_n$ and leaving the other blocks at baseline. Its corrected reading $g_j=G_j(a_j,d_n)$ uniquely determines $a_j$. If the first $n$ heights all vanish, their profiles are already known. Otherwise set $\eta=\tfrac12\min_{j:g_j>0}g_j$. For the final run choose the three shifts in each occupied block to give
+
+$$
+G_j(a_j,d_{jr})=\eta\,r\,3^{-j},\qquad r=0,1,2 .
+$$
+
+Each target lies in $[0,g_j]$, so continuity and strict monotonicity give a unique shift in $[0,d_n]$. Use zero shifts in empty blocks. The final reading gives the finite ternary expansion $D_N(p)/\eta=\sum_{j=1}^n r_j3^{-j}$. For example, three blocks with slot numbers $2,0,1$ give $2/3+0/9+1/27=19/27$. In general, multiply by $3^n$ and write the resulting integer in base three with exactly $n$ digits, padding on the left with zeros. Its digits recover the slots in order. One baseline run, $n$ height readings and at most one final reading recover the first $n$ block profiles exactly. With $q\ge3$ readings take $n=q-2$ and estimate the rest by $m$. The worst uniform error is at most $h_{n+1}=H2^{1-q}$.
+
+A schedule fixed in advance can use the same baseline and two runs per block. The first shifts all three slots by $d_n$ to measure the height. The second again changes only that block, shifting its slots by $0,d_n/2,d_n$ in order. For a positive height the three possible corrected readings are strictly increasing, so the reading identifies the slot. This recovers $n$ blocks in $1+2n$ runs. Taking $n=\lfloor(q-1)/2\rfloor$ gives an error of order at most $2^{-q/2}$.
+
+Why does selecting controls continuously from the readings give the same rate? On the plane $V=\{v\in\mathbb R^3:\sum_r v_r=0\}$, the difference between the largest and smallest coordinate is a norm. In $V^n$ take the unit sphere $\max_j(\max_r u_{jr}-\min_r u_{jr})=1$. Radial rescaling identifies it with $S^{2n-1}$ and preserves antipodes. Let $t_j$ be the median of the $j$th triple. Give slot $r$ in that block height $h_j\max\{u_{jr}-t_j,0\}$, and set the profile to $m$ beyond block $n$. At most one coordinate exceeds the median, so these profiles belong to the class and vary continuously in the uniform norm. At $-u$ the median changes to $-t_j$. The difference of the two profiles at the marked peak of slot $r$ is therefore $h_j(u_{jr}-t_j)$. In some block the extreme coordinates differ by one, so at least one is at distance $1/2$ or more from the median. The antipodal profiles are thus separated by at least $h_n/2$.
+
+If each control depends continuously on the history in $L^1([0,L])$, the earlier reading estimate gives, one reading at a time, a continuous map from this sphere to $\mathbb R^q$. For $q\le 2n-1$, Borsuk–Ulam gives two antipodal profiles with identical readings, padding the map with zero coordinates if needed. Their common estimate has error at least $h_n/4$ on one of them. Taking $n=\lfloor q/2\rfloor+1$ and using the fixed schedule above gives the optimal worst-case error $\Theta(2^{-q/2})$ for both fixed and continuously selected controls on this class.
+
+An unrestricted deterministic rule can make the jump used in the final run. As one positive height tends to zero with another peak present, $\eta$ can tend to zero and then jump back to a positive value when the block becomes empty. If $k$ is the last occupied block among the first $n$, the minimum spacing of attainable corrected readings is $\eta\,3^{-k}$. All code values are integer multiples of this spacing, and changing digit $k$ from zero to one attains it. The spacing can be arbitrarily small. The resulting $O(2^{-q})$ upper bound relies on exact readings. The preceding lower bound for the full class uses peaks that can translate. The improvement here concerns the three-slot profiles. The optimal exact-data rate for arbitrary deterministic feedback on the full Lipschitz class remains open.
