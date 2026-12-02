@@ -134,6 +134,34 @@ $$
 
 The walk starts at identity. Symmetry and transitivity identify the squared density norm with the trace of the transition operator to power $2t$. Removing the constant gives the displayed sums of spectral powers. **Finite replay (`CERT`).** The two twelve-dimensional integer characteristic polynomials and both density laws through eight steps agree with direct quaternion counting.
 
+### Five explicit comparisons with a global linear inverse {#sec-ch38-12-memory-native-five-folded}
+
+**Rational design (`MODEL`).** For the §38.18.4 letter given by conjugation by $(1+i+j+k)/2$, take the rational eigenbasis $1,i+j+k,i-j,i+j-2k$. Its first two vectors have eigenvalue one in the symmetric part and the last two have eigenvalue $-1/2$. In these coordinates the rays $i+2j$ and $i-2j$ have tuples $(0,1,-1/2,1/2)$ and $(0,-1/3,3/2,-1/6)$ and signed readings $2/5,-2/5$. On either plane use $(x,y)\mapsto(cx-3dy,dx+cy)$, where $c=(1-3t^2)/(1+3t^2)$ and $d=2t/(1+3t^2)$. This preserves $x^2+3y^2$. Each row below gives the two parameters for the first ray followed by the two for the second ray.
+
+| Pair | Parameters |
+| ---: | --- |
+| 1 | $(-4/11,0,-1/2,-1/5)$ |
+| 2 | $(-1,0,4,1/12)$ |
+| 3 | $(-5/4,-7/10,-7/12,1/6)$ |
+| 4 | $(2/9,4/5,5/12,4/3)$ |
+| 5 | $(4/3,3/10,9/4,1/3)$ |
+
+**Exact algebraic certificate (`CERT`).** Every symmetric conjugate is $I/4-(3/4)L_aR_b$ for unit imaginary quaternions $a,b$, by the double-sided quaternion representation of $SO(4)$. A reflection commuting with the reference symmetric part changes the sign of the determinant of the carrier without changing its conjugate. Put $Z=ab^\top$ and let $U_x$ be conjugation by $x$ on imaginary quaternions. Then the signed reading at $x$ is $1/4+(3/4)\langle Z,U_x\rangle_{\rm F}$. Adjoin a homogeneous coordinate $s$. Use the nine two-by-two minors of $Z$ and the equation $\|Z\|_{\rm F}^2=s^2$. For each pair $(x,y)$, impose one equation from
+
+$$
+\langle Z,U_x-U_y\rangle_{\rm F}=0,
+\qquad
+\langle Z,U_x+U_y\rangle_{\rm F}+2s/3=0.
+$$
+
+For each of the 32 choices, reduce the rational coefficients modulo $65521$. The five linear forms are independent, leaving five free variables. Substitute into the ten quadratics. Multiplying them by every monomial of degree $d-2$ and taking coefficient rank gives degree-four quotient dimension zero for the 31 branches using any first equation. The all-second branch has degree-three quotient dimension one.
+
+These are upper bounds on the corresponding characteristic-zero quotient dimensions. Before eliminating the linear forms, the dimensions are determined by coefficient ranks of monomial multiples of the homogeneous generators, and reduction modulo the prime cannot increase rank. Every projective point gives a nonzero evaluation at each positive degree, and two distinct points admit two independent evaluations. Thus the 31 branches are empty and the all-second branch has exactly the known reference, represented by $s=1$ and $Z$ the all-ones matrix divided by three.
+
+The five derivatives have rank four modulo the same prime on the tangent basis $c a_0^\top,a_0 c^\top$ with $a_0=(1,1,1)/\sqrt3$ and $c=(1,-1,0),(0,1,-1)$, after a common scaling. They therefore have rank four over the reals. The reference readings are nonzero, giving a local linear inverse for positive-plane displacement in operator norm. Compactness and the exact zero set give the global linear inverse.
+
+For another native letter, transport the two factors independently. Let $n_0=i+j+k$ and write a target factor as $(1+n)/2$. The rational quaternion $p=n+n_0$ satisfies $p n_0=n p$ when $n\ne -n_0$. If $n=-n_0$, use $p=i-j$. Doing this on both sides gives the rational similarity $x\mapsto p x\bar q$ that intertwines the reference and target letters. Its common length scale cancels in every quotient.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
