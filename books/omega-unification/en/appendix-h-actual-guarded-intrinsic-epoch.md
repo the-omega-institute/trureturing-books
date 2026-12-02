@@ -263,3 +263,620 @@ $$
 approximates $\Phi_X(L_h)-mI$ to any prescribed operator norm accuracy. The bound combines the heat average errors weighted by their rates, the total rate error, and $|D-D'|/\Delta$. The drift acts as an exact single lazy step in the generator. For $r=D'/\Delta+\sum_j\nu_j'>0$, write $G_0=r(I-B_0)$, where $B_0$ is the corresponding convex combination of $B$ and $P_{s_j,K_j}(B)$. It is rational, positive and preserves the scalar constant. The same Poisson polynomial with base $B_0$ and epoch $1/r$ approximates $e^{-tG_0}$ with any prescribed error. The scalar and tangent updates use the same choices of original paths.
 
 Multiplying by a common positive rational approximation to $e^{-tm}$ keeps the scalar constant readings exactly equal across the two clock scales. All operators in the generator approximation are functions of $B$, so the exponential error from approximating the generator is at most $t\|G_0-(\Phi_X(L_h)-mI)\|$. Take the generator, outer Poisson and mass-factor errors at most $X^{-2}$ for each scale. These bounds are $o(X^{-3/2})$ on the entire graph, independently of its maximum energy. The rational transfers realize the same normalized two-scale coefficient on the original spatial edges.
+
+## Recovering registered transport from the two-scale coefficient {#ou-actual-paired-theta-transport}
+
+`ARGUED` Take the actual paths with one and two right joins at equal geometric clock, and keep common source and target frames. Let $R_i$ carry a source vector to the target fiber along route $i$. Use the same injection $J$ from that target fiber into the prepared fields of a connection operator $L$ for each route, for example a fixed envelope in a registered target chart. To read the signed transport component for input $b$ and analyzer $a$, use the two full-window squared norms of $F_X(L)J(a+R_i b)$ and $F_X(L)J(a-R_i b)$, and divide their difference by four. Polarization gives $\langle Ja,F_X(L)^2 J R_i b\rangle$ in the real Hilbert space. [Matched physical right joins](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-matched-orthogonal-clocks)
+
+The normalized difference of these readings at scales $X$ and $2X$ tends to $-a^T B_t R_i b$, with
+
+$$
+B_t=J^*\big[2t c(L)e^{-2tQ(L)}\big]J.
+$$
+
+The time-$2t$ version of the preceding transfer expansion gives this formula, also under common strong resolvent refinement with converging basis preparations. The scalar multiplier vanishes at zero and is positive at every positive energy. Hence $B_t$ is positive definite exactly when $J^{-1}(\ker L)=\{0\}$. The tangent curvature comparison gives this condition for the actual body. On a connected signed spin graph it holds if some loop has coherent holonomy $q\ne1$. The kernel of the edge energy consists of parallel sections, and a nontrivial left quaternion multiplication fixes only zero. The matrix of all readings is $-B_tR_i$, so equality of readings in a complete common frame is equivalent to equality of registered transport. A signed spin frame distinguishes opposite central signs. A tangent frame distinguishes proper rotations and identifies the opposite lifts of each rotation.
+
+At finite $X$, the same polarization gives the two-scale route matrix $-A_{X,h}R_i$, where $A_{X,h}=J^*[F_{2X}(L_h)^2-F_X(L_h)^2]J$. Applying the identity in the same preparation gives the calibration matrix $-A_{X,h}$. In a common convergent graph family with fixed nondegenerate limit, $X^{3/2}A_{X,h}/(1-2^{-3/2})$ tends to $B_t$. In particular $A_{X,h}$ is eventually invertible, and dividing by the measured calibration matrix recovers $R_i$ exactly from exact data at the finite scales. If the route and calibration errors in operator norm are each at most $\eta<\sigma_{\min}(A_{X,h})$, the error in the recovered rotation is at most $2\eta/(\sigma_{\min}(A_{X,h})-\eta)$. This follows by subtracting the exact matrix product before multiplying by the perturbed inverse. Thus the positive-time arithmetic expansion sets the scale of the noise amplification.
+
+With all output components observed, two nonparallel tangent inputs suffice, since a proper rotation fixing both inputs also fixes their cross product. One input can lie on the axis of a relative rotation. For signed spin, any one nonzero quaternion input suffices since multiplication by it is invertible. In the actual small equal-clock pair the tangent transport discrepancy is of order $\varepsilon^2$ at path scale $\varepsilon$. At fixed graph, the normalized finite-$X$ discrepancy has error $O(X^{-1/4})\|R_1-R_2\|$, since a single compressed clock factor multiplies the route matrix difference. The raw signed gap is therefore of order $X^{-3/2}\varepsilon^2$ for exact registered paths and a sufficiently fine common graph whose compression is nondegenerate.
+
+### What an independent change of frame can remove {#ou-actual-paired-theta-frame-orbits}
+
+Close the two physical routes along the same short return chord. Changing the frame at the closed base conjugates its return. For two rotations of angles $\vartheta_1,\vartheta_2\in[0,\pi]$, the minimum Frobenius distance between their conjugates is $2\sqrt2\sin(|\vartheta_1-\vartheta_2|/2)$. To obtain it, write their quaternion lifts as $\cos(\vartheta_i/2)+u_i\sin(\vartheta_i/2)$ with unit imaginary axes $u_i$. The absolute real part of the relative lift is maximized by aligning the axes, since both cosine and sine factors are nonnegative. This yields the distance from the trace formula for a relative rotation.
+
+For the actual small one-join and two-join pair, the common closure gives $\vartheta_i=O(\varepsilon^2)$ and a normalized trace gap with leading term $ABC(A+B+C)\varepsilon^4/6$. The identity $1-\operatorname{tr}R/3=(4/3)\sin^2(\vartheta/2)$ turns that gap into $|\sin(\vartheta_1/2)-\sin(\vartheta_2/2)|\asymp\varepsilon^2$, by factoring the difference of squares and using the upper bound $O(\varepsilon^2)$ on the sum. Even independently rotated closed frames leave a discrepancy of order $\varepsilon^2$. The invariant $\|R-I\|_F=2\sqrt2\sin(\vartheta/2)$ reads it directly from the calibrated matrix and is 1-Lipschitz in Frobenius norm. For open routes with independently chosen frames at both ends, the independent left and right rotation actions are transitive, which makes the common closing path part of this observation protocol.
+
+After identity calibration one can read the angle with a scalar isotropic probe. Pick independent uniform unit tangent vectors $a,b$ and measure $|a^T(R-I)b|$. The two nonzero singular values of $R-I$ equal $2\sin(\vartheta/2)$. For any fixed vector $y$, the mean of $|a^Ty|$ is $|y|/2$. With $u$ the rotation axis, $u^Tb$ is uniform on $[-1,1]$, so the mean of $\sqrt{1-(u^Tb)^2}$ is $\pi/4$. Hence the mean absolute reading is $(\pi/4)\sin(\vartheta/2)$. This gives an order-$\varepsilon^2$ scalar gap without an external frame across trials. Each trial uses the same local preparation for its return and identity reading. Any fixed conjugation-invariant $C^2$ scalar has zero derivative at the identity because the rotation action on its tangent Lie algebra has no invariant linear functional. Its gap on the same small loops is at most order $\varepsilon^4$. The trace realizes that order.
+
+### A native Hopf readout on a rational signed arc graph {#ou-actual-paired-theta-native-spin}
+
+Let $m_0=(0,1,1,0)$, $m_1=(0,1,-1,0)$, $m_2=(1,0,0,1)$ and $m_3=(1,0,0,-1)$ be orthogonal cleared normal vectors of squared length two. Put $a=24/25$, $b=7/25$, $c=a^2-b^2=527/625$, and $s=2ab=336/625$. Use the four cyclic cleared vertices
+
+$$
+m_0,\quad cm_0+sm_1,\quad c^2m_0+csm_1+csm_2+s^2m_3,\quad cm_0+sm_2.
+$$
+
+The second quadrilateral swaps $m_2,m_3$. Each adjacent unit-normal dot is $c$, and the real coordinate of each cleared normal has absolute value at most $\max(s,cs+s^2)<a$. Normalizing a positive chord between adjacent unit normals divides by at least $a$. All minor arcs thus remain in the regular normal belt and pull back to actual paths. Reflection in the $k$ coordinate exchanges the two quadrilaterals. Their corresponding physical edge lengths agree, and both orders of visiting the two loops have equal overlap clocks edge by edge and equal elapsed time at common speed. This finite construction uses squares on the normal sphere and inverse Gauss paths on the body. The physical right-join paths in the preceding argument use induced geodesics. [Actual bilateral edge transport](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+In the registering gauge $X=NY$, the edge from cleared $n$ to $p$ transports signed spin by left multiplication by $\overline{2+\bar n p}/(4a)$. Indeed, writing $u=(1+\bar N P)/\sqrt{2+2c}$, the tangent action is $Y\mapsto u^{-1}Yu$ and the continuous spin path starts at identity. All edge factors are rational unit quaternions. Their chronological products give the two returns
+
+$$
+q_L=(385823,16464,-56448,-16464)/390625,\qquad
+q_R=(385823,56448,-16464,16464)/390625.
+$$
+
+The ordered returns $q_Lq_R$ and $q_Rq_L$ are conjugate by $q_L$, so their rotation angles are exactly equal. Their registered directions can be compared in one common root frame. The resulting distinction depends on that registration.
+
+The graph has six vertices, with unit edge conductances and uniform mass. For a root spinor $v$, the four-edge left loop gives $|1-q_L|^2|v|^2=(9604/390625)|v|^2\le4\mathcal E$, where $\mathcal E$ is the total edge energy. Each site is within two edges of the root. Telescoping along those paths gives $\|u\|\le(625/49+\sqrt2)\sqrt{\mathcal E}<15\sqrt{\mathcal E}$. The maximum degree is three, so the spin connection spectrum is in $[1/225,36]$.
+
+Let $J$ insert a spinor isometrically at the root. The spin operator and $J$ intertwine simultaneous right multiplication by unit quaternions. Hence $J^*F_X(L)J$ commutes with every right multiplication. On a single quaternion line this makes it left multiplication by its value on $1$. Self-adjointness makes that value a real scalar $\alpha_X$. By the transfer expansion,
+
+$$
+\alpha_X=\alpha_\infty-t\beta X^{-3/2}+O(X^{-7/4}),\qquad
+\alpha_\infty=\langle J1,e^{-tQ(L)}J1\rangle,\quad
+\beta=\langle J1,c(L)e^{-tQ(L)}J1\rangle>0.
+$$
+
+Prepare $q_Lq_R$ and $q_Rq_L$ with the same native address 55, whose left and right factors are $(1-i-j+k)/2$ and $(1-i+j-k)/2$. The two gate overlaps are both $20906042669546915181697/23283064365386962890625$. The $k$-coordinate of $H_i(z)=z i\bar z$ differs at their normalized outputs by $d_H=1717373006626987809792/23283064365386962890625$. These fractions follow by multiplying the displayed quaternions and taking dot products. After clock transfer take the Hopf coordinate of the coherent root amplitude. The coordinate gap is $\alpha_X^2 d_H$. Its normalized $X$ minus $2X$ difference tends to $-2t\alpha_\infty\beta d_H$, of magnitude at least $2t c(1/225)e^{-2tQ(36)}d_H$. The rational Poisson realization preserves the right-multiplication symmetry and the coefficient. The two routes and two arithmetic scales all use the same address and same Hopf coordinate.
+
+For a stochastic implementation, sample two independent copies of the rational clock path from the root with the same prepared spinor. Write $V,V'$ for their returned signed spinors, using zero for a killed path or a different endpoint. Reversibility gives the compressed transfer as their common mean. The $k$-coordinate of $(V i\bar V'+V'i\bar V)/2$ has expectation equal to the $k$-coordinate of $H_i(\mathbb E V)$ by independence. This implements the same coherent quadratic readout using the original path samples.
+
+### A finite positive clock at scales 16 and 32 {#ou-actual-paired-theta-finite-clock}
+
+`ARGUED` Change the spin gauge along a spanning tree so the shared edge has identity action and the return of each length-three alternative carries its original loop spinor. Write $D(z)=(2-z)^2-1$, $A(z)=(3-z)D(z)-2(2-z)$ and $q_L+q_R=w+v$ with $v$ imaginary. Eliminate the two interior vertices on each length-three branch of $L/6-zI$. Their inverse has diagonal $(2-z)/D(z)$ and off-diagonal $1/D(z)$. The two endpoint diagonal blocks after elimination are $A(z)/D(z)$, and the off-diagonal blocks are left multiplication by $-(D(z)+q_L+q_R)/D(z)$ and its quaternion conjugate. The root diagonal of the resolvent is therefore
+
+$$
+\frac{D(z)A(z)}{P(z)},\qquad P(z)=A(z)^2-(D(z)+w)^2-|v|^2.
+$$
+
+At a simple real root $z_j$ of $P$, the spectral energy is $E_j=6z_j$ and its root mass is $\omega_j=-D(z_j)A(z_j)/P'(z_j)$. Exact real root isolation finds six simple roots and positive masses. The least energy is between $0.01173378162099$ and $0.01173378162100$. This reduces the root amplitude to $\alpha_X=\sum_j\omega_j e^{-t\Phi_X(E_j)}$.
+
+For a concrete positive quadrature take $m=1$, $t=1/4$, and integrate in the mesh variable $Y$ on $[X/8,8X]$. The unnormalized shift weight is $e^{u/2}K(u)\,dY/Y$ with $u=\log(Y/X)$. Use the first eight terms of the positive theta series for $K(|u|)$ and two composite Simpson panels on each unit mesh interval. At each quadrature node split the weight between its adjacent integers by the linear interpolation weights, then normalize. Keep the prescribed positive drift and the prime-power cutoff at the square of each integer mesh. Evaluating the six terms by interval arithmetic gives the unnormalized two-scale gap
+
+$$
+-0.00164835643733661<d_H(\alpha_{16}^{2}-\alpha_{32}^{2})<-0.00164835643733649.
+$$
+
+For this enclosure one may sum only $n\le32N$ at mesh $N$. For $2\le N\le256$, the omitted jump rate is less than $e^{-32}$ by $\log n\le\sqrt{n}$ and $(1-e^{-1/N})^{-1}\le N+1$. This interval applies to the specified finite positive quadrature. It also implies a strict finite rational path gap after rationalizing the transfers with error at most $10^{-8}$ each in operator norm.
+
+## Four vertices suffice for an equal-clock signed order comparison {#ou-actual-theta-minimal-spin-carrier}
+
+`ARGUED` Work in the class of connected simple arc graphs with one prescribed minor normal arc per adjacent pair and the reversed lift on its reverse. Gauge the edges of a spanning tree to identity. Every based closed transport is then a word in the $E-V+1$ chord labels, where $E$ counts unoriented edges and $V$ counts vertices. With at most one chord all closed transports commute. A noncommuting order comparison thus requires $E-V+1\ge2$. Simplicity forces $V\ge4$, and then $E\ge5$.
+
+Reuse the orthogonal cleared basis $m_0,m_1,m_2,m_3$ of the six-vertex graph. Put $c=119/169$, $s=120/169$, $d=3713/4225$ and take
+
+$$
+n_0=m_0,\quad n_1=cm_0+sm_1,\quad
+n_2=cm_0+s(4273m_1+364m_2+3640m_3)/5625,
+$$
+
+with $n_3$ the reflection of $n_2$ in the $k$ coordinate. The identity $4273^2+364^2+3640^2=5625^2$ gives squared norm two. Let $L$ and $R$ be the triangles $0120$ and $0130$, with the common edge counted once. The normal dot list is $(c,d,c)$ on both triangles, since $c^2+s^2(4273/5625)=d$. The positive half-angle cosines are $12/13$ and $63/65$. The real coordinate of each cleared normal has absolute value at most $2464/4875<12/13$, so each minor arc is contained in the regular normal belt. Reflection matches the physical lengths of corresponding inverse Gauss arcs. The two orders therefore agree in both chronological overlap and physical elapsed time at common speed.
+
+Each signed edge quaternion follows from $\overline{2+\bar n p}/(4a_e)$ with the rational half-angle cosine $a_e$ of that edge. Chronological multiplication gives
+
+$$
+q_L=(403,40,-4,0)/405,\qquad q_R=(403,4,-40,0)/405,
+$$
+
+which do not commute. In the convention that the right factor acts first, $q_Lq_R$ and $q_Rq_L$ have integer numerators $(162089,17732,-17732,\mp1584)$ at denominator $164025$. Address 55 gives the same input–output overlap $8652806699/8968066875$ for both. Its Hopf $k$-coordinate gap in that order is $-114110656/2989355625$. The common frame makes the coordinate comparison well defined. These two returns have equal conjugacy class, since $q_L^{-1}(q_Lq_R)q_L=q_Rq_L$.
+
+In the signed quaternion model of AXIOM-Ω, the ternary operation is $[x,y,z]=xy^{-1}z$ and the reading kernel is $\kappa(x,y)=(1+x\cdot y)/2$, with feature vector $(1,x)/\sqrt2$. Associativity and cancellation follow by quaternion multiplication, and simultaneous left or right multiplication by a unit is an isometry. Here $[q_L,1,q_R]\ne[q_R,1,q_L]$ and the kernel between the two outputs is $1-(176/18225)^2$. The scalar clocks and conjugacy class agree while the registered Ω comparison has a strict deficit.
+
+Use the vertex Laplacian $L_{\rm arc}=6\Delta$ with uniform masses. Its smallest signed-spin energy is positive since a parallel section is fixed at the root by $q_L\ne1$ and hence vanishes. The scalar root compression of the signed spin clock follows from right-multiplication symmetry as above. Its resolvent uses $D=2-z$, $A=(3-z)D-2$ and $P=A^2-(D+w)^2-|v|^2$ with $w+v=q_L+q_R$. The one interior vertex on each length-two branch gives the stated $D$ in the elimination. The primitive polynomial is
+
+$$
+2025 z^4-20250 z^3+64800 z^2-64840 z+112.
+$$
+
+The root masses are $-D(z_j)A(z_j)/P'(z_j)$ and the corresponding energies are $6z_j$. At $m=1$, $t=1/4$, the same finite positive Simpson quadrature at $X=16,32$ gives the signed Hopf gap in $(0.00090749841190838,0.00090749841190847)$. It also has a nonzero limiting first two-scale coefficient, since its Hopf direction gap and positive spectral residue are both nonzero. This graph attains the vertex and edge minima with rational signed edge quaternions throughout.
+
+## A positive prime clock tuned to a critical-line ordinate {#ou-actual-positive-rh-resonance}
+
+`ARGUED` Fix $m>0$, $0<\varepsilon<1$ and a trial frequency $\gamma>0$. At every prime-power jump of duration $s=n/N$ multiply the raw rate by $1+\varepsilon\cos(\gamma\log s)$. This keeps all retained rates positive. Use the same mass and spatial graph at both arithmetic scales. The continuum exponent $q_\gamma(E)$ is $m$ plus the preceding heat integral weighted by this cosine factor. In particular it lies between $m+(1-\varepsilon)(q(E)-m)$ and $m+(1+\varepsilon)(q(E)-m)$, with $q(E)=\sqrt{m^2+E}$.
+
+The Mellin bracket is
+$$
+F_{E,\gamma}(z)=F_E(z)+\frac{\varepsilon}{2}\big[F_E(z+i\gamma)+F_E(z-i\gamma)\big].
+$$
+Using the critical-line theorem, shift the raw contour to $\Re z=1/4$. The pole at one gives the continuum term. The pole of $F_E$ at $1/2$ has residue $E$. The translated poles at $z=1/2\pm i\gamma$ meet poles of $-\zeta'/\zeta$ exactly when the trial frequency is a zero ordinate. Let $M_\gamma$ be the zero multiplicity there, or zero for a frequency with no zero. The double-pole coefficient in $-F_{E,\gamma}(z)(\zeta'/\zeta)(z)/(2\sqrt\pi)$ is $-\varepsilon M_\gamma E/(4\sqrt\pi)$ at each conjugate pole. The real exponent term from the pair is
+$$
+-\frac{\varepsilon M_\gamma E}{2\sqrt\pi}\frac{\log N}{\sqrt N}\cos(\gamma\log N).
+$$
+[Formal critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+The remaining residues, including the constant terms at the double poles, contribute $O_{m,\gamma,\varepsilon}(N^{-1/2}(1+E)\log(2+E))$. The bounds use the finite parts of the shifted Gamma factors and absolute convergence of the other zero terms. The horizontal contour can use heights a distance $\gg1/\log T$ from the zeros by the zero count. On the new vertical line the Mellin bracket is bounded by $(1+E)^{5/4}$ times the shifted Gamma factors, so the integral is $O_{m,\gamma,\varepsilon}(N^{-3/4}(1+E)^{5/4})$. Truncating at $n=N^2$ costs exponentially little for $m>0$.
+
+For positive $t$, let $T_{N,\gamma}(t,E)=e^{-t\Phi_{N,\gamma}(E)}$. The modulated exponent is bounded below by $m+(1-\varepsilon)(\Phi_N(E)-m)$ for the raw unmodulated exponent $\Phi_N$. On $E\le bN$ for small fixed $b>0$, the raw Mellin bound gives $\Phi_N\ge q/2$. Hence the derivative bounds for the exponential carry an exponentially decreasing energy factor throughout the Taylor segment between $q_\gamma$ and $\Phi_{N,\gamma}$. The square of the exponent error contributes $O_{m,t,\gamma,\varepsilon}(N^{-1}\log^2N)$ after that factor absorbs the powers of $E$. Above $bN$ monotonicity gives exponential suppression of the transfers. Thus the expansion holds uniformly over all $E\ge0$:
+$$
+T_{N,\gamma}(t,E)=e^{-tq_\gamma(E)}
++\frac{\log N}{\sqrt N}\cos(\gamma\log N)k_\gamma(t,E)+O_{m,t,\gamma,\varepsilon}(N^{-1/2}),
+\qquad
+k_\gamma(t,E)=\frac{t\varepsilon M_\gamma E}{2\sqrt\pi}e^{-tq_\gamma(E)}.
+$$
+
+Choose $N_j$ as the nearest positive integer to $\exp(2\pi j/\gamma)$. Comparing $N_j$ and $2N_j$ on one nonnegative self-adjoint graph generator $L$ gives
+$$
+\frac{\sqrt{N_j}}{\log N_j}\big[T_{N_j,\gamma}(t,L)-T_{2N_j,\gamma}(t,L)\big]
+\longrightarrow \big[1-2^{-1/2}\cos(\gamma\log 2)\big]k_\gamma(t,L).
+$$
+The first phase approaches one and the second approaches $\cos(\gamma\log2)$. The convergence has operator error $O(1/\log N_j)$ uniformly over $L$. The limiting coefficient is zero for a frequency with no critical-line zero. At an actual ordinate it is positive at every $E>0$, with zero only at zero, and its prefactor contains no Gamma attenuation. Compression to the registered preparation is positive definite exactly when the prepared subspace has trivial intersection with $\ker L$. The identity calibration reads the full input-polarized transport at that ordinate, including the signed spin lift in a signed representation. The same estimate allows common strong resolvent refinement at any rate. The finite positive rates and path transfers can be rationalized with operator errors $o(\log N/\sqrt N)$.
+
+### Detuning and a finite signed check {#ou-actual-rh-resonance-detuning}
+
+Let $\gamma_0$ be an isolated actual ordinate and set $\gamma=\gamma_0+\delta$. In an isolating disk on the critical line, remove the simple pole from each factor before multiplying. The remaining simple residues are bounded uniformly for small $\delta$ by $C(1+E)\log(2+E)$. The singular product has two poles with denominator $(z-1/2-i\gamma_0)(z-1/2-i\gamma)$. Summing their residues and the conjugates replaces the oscillatory factor above by
+$$
+\operatorname{sinc}(\delta\log N/2)\cos\big((\gamma+\gamma_0)\log N/2\big),
+\qquad \operatorname{sinc}(x)=\sin(x)/x.
+$$
+This follows from the divided difference of $N^{z-1}$ at the two poles and extends continuously at $\delta=0$. Two phase sequences separated by $\pi/2$ recover the sinc envelope, up to the nonzero complex scale-difference factor of modulus $|1-B^{-1/2}e^{i\gamma_0\log B}|$ for ratio $B>1$. The frequency resolution has order $1/\log N$.
+
+On the four-vertex signed graph choose $m=1$, $t=1/4$ and rational tuning $\gamma=14.13472514173469$. The Hardy $Z$ function changes sign between this value and $14.13472514173470$. Interval evaluation of its derivative gives strict positivity throughout that interval, so it contains a simple critical-line zero. Use both positive weights $1\pm\frac12\cos(\gamma\log s)$ and write $\alpha_{N,\pm}$ for their scalar root compressions. The scaled contrast
+$$
+\frac{\sqrt N}{\log N}\big[(\alpha_{N,+}-\alpha_{2N,+})-(\alpha_{N,-}-\alpha_{2N,-})\big]
+$$
+is enclosed in $(0.26308246065887,0.26308246065891)$ at $N=35$, $(0.34946945643551,0.34946945643556)$ at $N=207$, and $(0.39022121706215,0.39022121706222)$ at $N=1222$. This check uses the four graph energies and root masses from the quartic. In the prime sums, replacing $n\le N^2$ by $n\le\min(N^2,32N)$ costs less than $2e^{-32}$ in each retained exponent at these meshes, since $\log n\le\sqrt n$ and $1/(1-e^{-1/N})\le N+1$. The intervals include that tail.
+
+### Crossed positive transfers cancel the unmodulated drift exactly {#ou-actual-rh-resonance-crossed}
+
+Write $\Phi_{N,\pm}=\Phi_N\pm\varepsilon\Psi_N$, where $\Phi_N$ is the unmodulated exponent and $\Psi_N$ is the signed cosine part of the jump sum. At fixed $t>0$, concatenate the positive experiments $(N,+),(2N,-)$ and compare to $(N,-),(2N,+)$. The graph and total observation time $2t$ are common. With $S_N=\Phi_N+\Phi_{2N}$ and $D_N=\varepsilon(\Psi_N-\Psi_{2N})$, the scalar difference is exactly
+$$
+e^{-t(S_N+D_N)}-e^{-t(S_N-D_N)}=-2e^{-tS_N}\sinh(tD_N).
+$$
+The unmodulated exponent occurs as a shared damping factor. At phase-aligned scales the normalized multiplier converges to
+$$
+\frac{t\varepsilon M_\gamma E}{\sqrt\pi}e^{-2tq(E)}
+[1-2^{-1/2}\cos(\gamma\log2)].
+$$
+At the same four-vertex settings, the crossed difference at the root, including the same normalization, is enclosed in $(0.13284409178549,0.13284409178551)$ at $N=35$, $(0.13053346376326,0.13053346376328)$ at $N=207$, and $(0.12510277136495,0.12510277136498)$ at $N=1222$. Each product is composed on the full graph before root compression.
+
+The interval replay uses SymPy, mpmath and python-flint. Run it from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/rational-spin-resonant-clock.py
+~~~
+
+## Directed word clusters and a prime clock on the same native generator {#ou-original-prime-directed-clusters}
+
+Can the prime clock act on the original 64-address process while retaining every actual instruction? It can: one outer-clock event records an entire directed instruction word, including empty words and closed returns. Its state transfer is exactly the subordinated transfer of the original generator. A common rescaling of all prime rates also matches the original micro-event intensity and complete Palm word law. Several instructions then occur at one outer time, and recovering native time requires a change of cut preparation. We give the construction and its calibrated resonance coefficient below.
+
+The following deductions are `ARGUED` within the declared `MODEL`. Keep the [native companion's](appendix-h-native-uniform-reflection-certificate.md#ou-native-marked-companion) known complete finite ray orbit $O$, every legal address, finite positive overlap weights, and finite gain. Write $d=|O|$, $\pi(x)=1/d$, with native durations $0<\delta\le\tau_b(x)=-\log u_b(x)\le L$. Give each signed zero occurrence, including every multiplicity copy, its own label $\xi\in\Xi$ with original probability
+
+$$
+\rho_\xi=\frac{a_0}{Z_{a_0}(u_0)[a_0^2+(u_0-\gamma_\xi)^2]},
+\qquad \sum_\xi\rho_\xi=1.
+$$
+
+Draw $\xi$ once and retain it throughout the record. Keep the original $K_\xi=K_{\kappa|\gamma_\xi|}$, stationary two-sided addressed skeleton $Q_\xi$, and mean duration $m_\xi=\mathbb E_{Q_\xi}\tau_0\in[\delta,L]$. Set $P_\xi(x,y)=\sum_{b:g_bx=y}K_\xi(x,b)$ and retain the same Hamiltonian
+
+$$
+r_\xi=m_\xi^{-1},\qquad H_\xi=r_\xi(I-P_\xi),
+\qquad 0\le H_\xi\le E_*I,\quad E_*=2/\delta.
+$$
+
+Inverse-address balance makes $P_\xi$ self-adjoint, and Markov contractivity gives the spectral bound. The original legal graph is connected, so each $H_\xi$ has exactly the constants as its kernel. Denote the separate fixed trial frequency by $\theta>0$, independently of all $\gamma_\xi$. The proved [classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the critical-line input to the arithmetic estimate; it does not select the clock of the probability model below.
+
+### Atomic probability, empty clusters, and the original generator {#ou-original-prime-cluster-law}
+
+Fix $N\ge2$, $m>0$, $0<\varepsilon<1$, and use the preceding positive prime rates
+
+$$
+v_N(s)=\frac{\Lambda(n)e^{-m^2s}s^{-3/2}}{2\sqrt\pi N}
+[1+\varepsilon\cos(\theta\log s)],\quad s=n/N,\quad 2\le n\le N^2,
+$$
+
+writing
+
+$$
+V_N=\sum_s v_N(s)>0,\quad
+\psi_N(E)=\sum_s v_N(s)(1-e^{-sE}),\quad
+a_N=\sum_s s v_N(s)>0.
+$$
+
+Conditional on $\xi$, outer clusters arrive at a stationary two-sided Poisson set of rate $V_N$. At each arrival choose $s$ with probability $v_N(s)/V_N$, then independently choose $k\sim\operatorname{Poisson}(r_\xi s)$ and follow $k$ original $K_\xi$ instructions from the current ray. The record is $(s,k,w)$, where
+
+$$
+w=(x_0,b_1,x_1,\tau_1,\ldots,b_k,x_k,\tau_k),
+\qquad x_j=g_{b_j}x_{j-1},\quad \tau_j=\tau_{b_j}(x_{j-1}).
+$$
+
+For $k=0$, $w=(x_0)$ is a visible cluster too; nonempty returns with $x_k=x_0$ are retained. Given the starting point, the atom $(s,k,w)$ has probability
+
+$$
+\frac{v_N(s)}{V_N}e^{-r_\xi s}\frac{(r_\xi s)^k}{k!}
+\prod_{j=1}^k K_\xi(x_{j-1},b_j).
+$$
+
+Summing over legal words gives one for the product sum; summing next over $k$ gives one, and finally summing over $s$ still gives one. This is therefore an actual probability construction. A uniform initial state $\pi$, independent word lengths, and stationary Markov concatenation define the stationary two-sided cluster law $\mathcal P_{N,\xi}$ and its mixture $\mathcal P_N=\sum_\xi\rho_\xi\mathcal P_{N,\xi}$. It observes every intermediate ray, literal address, address multiplicity, native duration, and outer cluster time; $s$ is the outer clock's operational-time jump size. Internal operational offsets are unrecorded and cannot be inferred from the ordered word.
+
+For every $k\ge0$ put
+
+$$
+\alpha_{\xi,k}=\sum_s v_N(s)e^{-r_\xi s}\frac{(r_\xi s)^k}{k!},
+\qquad c_\xi=\sum_{k\ge1}\alpha_{\xi,k}=\psi_N(r_\xi)>0.
+$$
+
+Empty clusters have rate $\alpha_{\xi,0}=V_N-c_\xi$. After summing over words, the state generator is
+
+$$
+\begin{aligned}
+\sum_{k\ge0}\alpha_{\xi,k}(P_\xi^k-I)
+&=\sum_s v_N(s)\{e^{-r_\xi s}e^{r_\xi sP_\xi}-I\}\\
+&=-\psi_N(H_\xi).
+\end{aligned}
+$$
+
+This directly connects the visible words to the specified generator. Clusters whose state endpoints coincide remain visible records. The conservative transfer satisfies $e^{-t\psi_N(H_\xi)}1=1$; the original mass term instead gives $e^{-t(m+\psi_N(H_\xi))}1=e^{-tm}$, an independent scalar killing factor. The latter is not a normalized path probability. Below we use the conservative probability, with the common mass factor available separately for readouts.
+
+### Directed closed words and reflection of the entire marked future {#ou-original-prime-cluster-rp}
+
+Ordinary reflection sends outer time $t$ to $-t$, reverses the state with left limits, and replaces the whole word by
+
+$$
+w^\dagger=(x_k,b_k^\dagger,x_{k-1},\tau_k,\ldots,
+b_1^\dagger,x_0,\tau_1).
+$$
+
+It fixes $s,k,\xi$, including the zero's sign and multiplicity copy. The inverse of $b=(\alpha,\beta)$ is $b^\dagger=(-\alpha,-\beta)$. With later factors multiplying on the left, reflection inverts the ordered gate product $g_{b_k}\cdots g_{b_1}$.
+
+Endpoints or an unoriented whole-word pair lose actual information. Take any legal $(x,b)$. Since $g_b$ is orthogonal and $g_b^3=I$, all three steps of $x\to g_bx\to g_b^2x\to x$ have the same strictly acute overlap. Both $bbb$ and its reverse $b^\dagger b^\dagger b^\dagger$ are legal, have the same durations and endpoints, and are distinct literal records. The unoriented pair $\{w,w^\dagger\}$ identifies them; the directed word retains their order. Both gate products here are identity, so even the full gate product cannot replace the word. These products are native actions; identifying the actual arc-body connection still requires a map.
+
+Let $\mathscr F_+$ be the $\sigma$-algebra generated by static $\xi$, states at $t\ge0$, and the outer times and complete $(s,k,w)$ of all clusters in $(0,\infty)$. It includes cluster counts in arbitrary bounded windows, internal addresses, their joint functions, and closure to the entire future. No spanning-cut gap, past age, pending-word register, or pending-edge register is additionally supplied. Almost surely a deterministic cut is not a cluster time.
+
+Multiplying inverse-address balance along the edges gives
+
+$$
+\pi(x_0)\prod_{j=1}^kK_\xi(x_{j-1},b_j)
+=\pi(x_k)\prod_{j=k}^1K_\xi(x_j,b_j^\dagger).
+$$
+
+The product on the right runs through $j=k,k-1,\ldots,1$. Multiplication by the common $v_N(s)e^{-r_\xi s}(r_\xi s)^k/k!$ preserves equality, including the empty word. A finite-window Poisson density is $e^{-V_Nt}$ times the cluster rates; reflection preserves it, proving complete marked-path reversibility. Given $B=(\xi,Z(0))$, the Poisson half-lines are independent, as are the two halves of the addressed Markov skeleton. The displayed balance identifies the reflected negative-half conditional law with the positive-half law. Thus for future $L^2$ functions $F,G$,
+
+$$
+\mathbb E_{\mathcal P_N}[\overline{F\circ\Theta_N}G]
+=\sum_\xi\rho_\xi\sum_x\pi(x)
+\overline{\mathbb E[F\mid B=(\xi,x)]}\mathbb E[G\mid B=(\xi,x)].
+$$
+
+Prove this first for finite marked cylinders, then approximate in $L^2$ by conditional expectations on increasing finite windows and readings. Conditional expectation is contractive, so the identity extends to the full future. Taking $F=G$ proves ordinary OS positivity for the complete marked algebra; its nullspace consists exactly of functions with zero boundary conditional mean. The proof survives a common positive scalar rescaling of all cluster rates. It uses the native companion's [Poissonization and marked balance](appendix-h-native-uniform-reflection-certificate.md#ou-native-marked-companion-rp), with a separate marked proof beyond state spectral positivity.
+
+### Three intensities, Palm laws, and common rate calibration {#ou-original-prime-cluster-palm}
+
+At a time cut, $(\xi,Z(0))$ still has law $\rho_\xi\pi(x)$. Distinguish three counts: all clusters, nonempty clusters, and micro-events counted individually in internal order with their multiplicities. Their uncalibrated intensities are respectively
+
+$$
+V_N,\qquad C_N=\sum_\xi\rho_\xi c_\xi,\qquad
+I_N=a_NJ,\quad J=\sum_\xi\rho_\xi r_\xi\in[1/L,1/\delta].
+$$
+
+Since $\sum_{k\ge1}k\alpha_{\xi,k}=r_\xi a_N$, size-biasing a cluster by $k$ and choosing a uniform rank among its $k$ micro-events gives precisely the micro-event Palm law. The all-cluster Palm occurrence law is $\rho_\xi$; the nonempty-cluster law is $\rho_\xi c_\xi/C_N$; the micro-event law is
+
+$$
+\widehat\rho_\xi=\frac{\rho_\xi r_\xi}{J},\qquad
+\Pr_\xi^{\rm micro}(k,j)=\frac{\alpha_{\xi,k}}{r_\xi a_N},
+\quad k\ge1,\quad 1\le j\le k.
+$$
+
+The last probabilities sum to one over $(k,j)$; if $s$ is read too, replace the numerator by its corresponding summand in $\alpha$. Cutting at the selected rank and flattening all two-sided words gives exactly $Q_\xi$ as the entire addressed skeleton law: cluster sizes and $s$ are chosen independently of the skeleton, $\pi$ is invariant under every power of $P_\xi$, and $Q_\xi$ is invariant under every integer shift. The independent random shift selecting a rank therefore preserves every finite two-sided word probability. A monotone-class argument extends this to the entire skeleton. This retains parallel addresses and all durations, beyond one-edge marginal matching.
+
+Now select **common scalar calibration of the pure prime rates**: divide every $v_N(s)$ by the same $a_N$. Outer jump sizes and relative prime rates are preserved, as are $H_\xi$, $K_\xi$, and native-duration annotations. The three intensities become $V_N/a_N$, $C_N/a_N$, and $J$; the three normalized Palm laws are unchanged, and the state Hamiltonian becomes $\psi_N(H_\xi)/a_N$. This exactly matches the absolute micro-event intensity and complete normalized micro-Palm word law of the original $P_O^{\mathrm{comp}}$. If candidates may only multiply all rates by a common $q>0$, their micro-intensity is $qa_NJ$, which equals $J$ exactly when $q=1/a_N$. Uniqueness is confined to this scalar class.
+
+For finite $N$, $V_N<\infty$ and $c_\xi\le r_\xi a_N\le a_N/\delta$. Hence the full prior has neither cluster explosion nor infinite expected micro-event count. There are infinitely many micro-events in both directions conditionally, since $c_\xi\ge\psi_N(1/L)>0$. These bounds require no ordinate moment, cutoff, or uniform positive spectral gap.
+
+### Exact native source-law recovery with a visible independent phase {#ou-original-prime-cluster-recovery}
+
+Write $\mathcal P_N^{\rm cal}$ for the calibrated law. Add an independent static $U_*\sim\operatorname{Unif}(0,1)$, fixed by ordinary reflection. The boundary becomes $(\xi,Z(0),U_*)$, so the conditional square proof still applies. Flatten the words on both sides of the cut, let $e_0$ be the first micro-event after the cut with $x_0=Z(0)$, and index $e_n=(x_n,b_n,x_{n+1},\tau_n)$ to obtain $Q_\xi$. The outer waiting gap spanning the cut has not become a new native event. Change preparation to
+
+$$
+d\nu_N=W\,d\mathcal P_N^{\rm cal}\,du,
+\qquad W=\frac{\tau_0}{m_\xi},\qquad
+\delta/L\le W\le L/\delta,\quad \mathbb E[W\mid\xi]=1.
+$$
+
+Every source has conditional mean duration $m_\xi$, so this is a normalized probability preserving $\rho_\xi\pi(x)$. Define native epochs by
+
+$$
+S_0=-U_*\tau_0,\qquad S_{n+1}-S_n=\tau_n\quad(n\in\mathbb Z).
+$$
+
+The decoder $\mathcal R_N$ holds $x_n$ on $[S_n,S_{n+1})$ and reports the complete $b_n,\tau_n$ at its right endpoint. The bound $\tau_n\ge\delta$ makes epoch sums diverge in both directions. Successively selecting the unique containing interval is measurable, defining the complete bilateral record. For every bounded measurable functional $G$ of that record, independent phase and the substitution $a=u\tau_0$ give
+
+$$
+\begin{aligned}
+\mathbb E_{\nu_N}[G\circ\mathcal R_N]
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\left[\tau_0\int_0^1G(\Phi_{u\tau_0}\omega)\,du\right]\\
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\int_0^{\tau_0}G(\Phi_a\omega)\,da
+=P_O^{\mathrm{comp}}(G).
+\end{aligned}
+$$
+
+This is the [original occupation formula](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations), hence an identity of full source laws. Nonnegative functions use Tonelli; bounded $G$ is dominated using bounded density, $\delta\le m_\xi\le L$, and $\sum\rho_\xi=1$, retaining every signed multiplicity occurrence. We have $W=1$ almost surely exactly when all legal durations coincide, since each legal address has positive probability at every finite label.
+
+The seed, $x_0$, and the complete directed positive-half words suffice to recover the whole native future. A native window $[0,t]$ needs at most $\lfloor t/\delta\rfloor+2$ future micro-events, covered by at most that many nonempty clusters. At each label the nonempty-cluster rate is $c_\xi/a_N>0$, so the required outer waiting time is finite with no deterministic upper bound. Restrict the readout to $[0,H]$ in outer time. Its missing-event probability tends to zero as $H\to\infty$; bounded $W$ gives $L^2$ approximation for bounded cylinders, and conditional expectations then extend to the entire future $L^2$ space. This is inclusion of entire future algebras rather than a correspondence of fixed windows.
+
+Recovery uses $\nu_N$, whereas marked positivity was proved for $\mathcal P_N^{\rm cal}du$. After reflection the next micro-event is the previous event's inverse, so $W\circ\Theta_N=\tau_{-1}/m_\xi$. The first native residual is $U_*\tau_0$ under $\Theta\mathcal R_N$, and $(1-U_*)\tau_{-1}$ under $\mathcal R_N\Theta_N$. Given the edges, these agree at just one seed value, hence differ almost surely, even for constant duration $\tau_n=\ell$ with $W=1$. Changing seed reflection to $U_*\mapsto1-U_*$ would give the visible static future function $U_*-1/2$ reflection pairing $-1/12$, destroying positivity on the full algebra.
+
+For every $s>0,r_\xi>0$, the probability of $k\ge2$ is positive. These micro-events share one outer time but must map to distinct native epochs; no strictly increasing time homeomorphism can implement that event-by-event map. With internal operational offsets unrecorded, there is no selected operational-path recovery or clock cocycle with the same origin. The construction recovers word records and their probability exactly, with the outer-clock, preparation, and reflection contracts specified separately.
+
+### Calibrated resonance and the zero-energy boundary {#ou-original-prime-cluster-resonance}
+
+Fix $\theta,m,\varepsilon$ and define the positive continuum measure and moments
+
+$$
+v(ds)=\frac{e^{-m^2s}s^{-3/2}}{2\sqrt\pi}
+[1+\varepsilon\cos(\theta\log s)]\,ds,\qquad
+\psi(E)=\int(1-e^{-Es})v(ds),\quad a=\int s\,v(ds),\quad b=\int s^2v(ds).
+$$
+
+Then $0<a,b<\infty$ and $a\in[(1-\varepsilon)/(2m),(1+\varepsilon)/(2m)]$. Let $M_\theta$ be the actual zero multiplicity, zero at a frequency with no zero, and put
+
+$$
+A_\theta=\frac{\varepsilon M_\theta}{2\sqrt\pi},\qquad
+u_N=\frac{\log N}{\sqrt N}\cos(\theta\log N),\qquad
+G(E)=aE-\psi(E),\quad G_N(E)=Ea_N-\psi_N(E).
+$$
+
+The preceding Mellin residue argument gives $\psi_N(E)=\psi(E)-A_\theta Eu_N+O(EN^{-1/2})$ on the fixed band $[0,E_*]$. To obtain $a_N$, apply that calculation directly to the first-moment kernel $e^{-m^2s}s^{-1/2}$, whose Mellin transform is
+
+$$
+D(z)=\Gamma(z-1/2)(m^2)^{1/2-z}.
+$$
+
+Its residue at $1/2$ is one. The modulated conjugate poles each give double-pole coefficient $-\varepsilon M_\theta/(4\sqrt\pi)$, yielding
+
+$$
+a_N=a-A_\theta u_N+O(N^{-1/2}).
+$$
+
+This does not differentiate an uncontrolled big-$O$ remainder. For the remainder, use the [original Mellin contour](#ou-actual-prime-power-critical-line-error): shift to $\Re z=1/4$, sum the other zero residues absolutely using Gamma decay and zero counting, bound the new vertical integral by $O(N^{-3/4})$, and control the cutoff tail exponentially using $m>0$. Constants at a fixed frequency may depend on that frequency.
+
+To retain the calibrated bound through $E=0$, subtracting two unweighted remainders is insufficient. Use the identity
+
+$$
+Es-1+e^{-Es}=E^2s^2\int_0^1(1-u)e^{-uEs}\,du.
+$$
+
+The unmodulated kernel for $G_N$ is $e^{-m^2s}(Es-1+e^{-Es})s^{-3/2}$, with Mellin transform
+
+$$
+ED(z)-F_E(z)
+=E^2\Gamma(z+1/2)\int_0^1(1-u)(m^2+uE)^{-z-1/2}\,du.
+$$
+
+It has no kernel pole at $1/2$ or, after modulation, at $1/2\pm i\theta$. Multiplication by $-\zeta'/\zeta$ therefore leaves only simple zero poles and no resonant double-pole term. The displayed formula is bounded by $E^2$ times a uniform Gamma decay bound for $E\in[0,E_*]$. On the same contour the continuum term is $G(E)$, the remaining residues are $O(E^2N^{-1/2})$, the new vertical line is $O(E^2N^{-3/4})$, and the cutoff tail also has a factor $E^2$. Consequently
+
+$$
+G_N(E)=G(E)+O(E^2N^{-1/2})\qquad(0\le E\le E_*).
+$$
+
+Since $a_N\to a>0$, its reciprocal has a uniform expansion for sufficiently large $N$. Use $\psi_N/a_N=E-G_N/a_N$ and $u_N^2=O(N^{-1/2})$ to obtain
+
+$$
+\frac{\psi_N(E)}{a_N}
+=\frac{\psi(E)}a-\frac{A_\theta G(E)}{a^2}u_N
++O(E^2N^{-1/2}).
+$$
+
+For fixed $t\ge0$, the compact band and $G(E)=O(E^2)$ control the exponential Taylor remainder. The two resulting readouts are
+
+$$
+\begin{aligned}
+e^{-t\psi_N(E)}
+&=e^{-t\psi(E)}+tA_\theta E e^{-t\psi(E)}u_N+O(EN^{-1/2}),\\
+U_N(t,E):=e^{-t\psi_N(E)/a_N}
+&=e^{-t\psi(E)/a}+k(t,E)u_N+O(E^2N^{-1/2}),\\
+k(t,E)&=\frac{tA_\theta G(E)}{a^2}e^{-t\psi(E)/a}.
+\end{aligned}
+$$
+
+Intensity calibration thus changes the coefficient. At $E=0$ both readouts equal one exactly for every $N$. We have $G(E)>0$ exactly when $E>0$, since $Es-1+e^{-Es}>0$ for $Es>0$ and $v$ is positive. Moreover,
+
+$$
+G(E)=\tfrac12 bE^2+O(E^3),\qquad
+\frac{E^2}{2}\int s^2e^{-E_*s}v(ds)\le G(E)\le\frac{bE^2}{2}.
+$$
+
+The finite third moment justifies the Taylor remainder. At an actual zero and $t>0$, $k(t,E)$ is therefore comparable to $E^2$ on the entire compact band. If the multiplicity or $t$ is zero, the coefficient is zero.
+
+Let $N_j$ be the integer nearest $e^{2\pi j/\theta}$. Taking the difference and multiplying by $\sqrt{N_j}/\log N_j$ gives
+
+$$
+\frac{\sqrt{N_j}}{\log N_j}
+[U_{N_j}(t,E)-U_{2N_j}(t,E)]
+=B_\theta k(t,E)+O(E^2/\log N_j),\qquad
+B_\theta=1-2^{-1/2}\cos(\theta\log2)>0.
+$$
+
+Integer rounding changes the phase by $O(1/N_j)$, and $\log(2N_j)=\log N_j+\log2$ gives the stated error. The uncalibrated readout has the same $B_\theta$ but coefficient $tA_\theta E e^{-t\psi(E)}$. The uncalibrated crossed or scan calibration formulas above have not been imported here; each different phase needs its own first-moment normalization.
+
+All bounds depend only on fixed $m,\theta,\varepsilon,t,E_*$, not on $\xi$, its ordinate, or positive weights. Finite-dimensional spectral calculus for self-adjoint $H_\xi$ bounds operator errors by the supremum over the energy band. The same bound holds on $\bigoplus_\xi\ell^2(O,\rho_\xi\pi)$. Probability readouts use dominated convergence when summed against $\rho$, and nonnegative quantities use Tonelli, retaining all signed multiplicity occurrences. At an actual zero and $t>0$, the coefficient operator's kernel consists exactly of componentwise constants, including every static function of $\xi$. If conditional gaps tend to zero, there is no uniform detection floor on all contrasts and no uniformly bounded inverse calibration.
+
+### Why intensity matching has not selected a physical clock {#ou-original-prime-cluster-clock-choice}
+
+Outside the common scalar class there is another mean-one convention. Since $a_N\to a$, we have $\sup_{N\ge2}a_N<\infty$. Choose fixed $0<\eta<1/\sup_Na_N$ and add positive operational drift $d_N=1-\eta a_N$. Its conservative exponent is
+
+$$
+f_N^{\rm drift}(E)=d_NE+\eta\psi_N(E)=E-\eta G_N(E),
+\qquad (f_N^{\rm drift})'(0)=1.
+$$
+
+The drift supplies single instructions at rate $d_Nr_\xi$ and the clusters supply micro-intensity $\eta a_Nr_\xi$, totaling $r_\xi$ with Palm skeleton still $Q_\xi$. Yet $G_N=G+O(E^2N^{-1/2})$, so this clock's enhanced $\log N/\sqrt N$ resonance cancels completely. Intensity matching alone selects neither a unique clock nor a unique resonant coefficient. The selected common rescaling of pure prime rates preserves the original arithmetic jump sizes and relative-rate convention and makes its resonance quantitative.
+
+Thus the same native $H_\xi$ now supports complete directed word records, ordinary marked positivity, exact micro-Palm calibration, and full source-law recovery. Recovering native time uses a different preparation; seed reflection and simultaneous micro-events specify the changed reflection and clock contracts. Physical selection of this clock, weights, and gain, and a map from native gate actions to the actual arc-body connection, remain concrete gaps in the unification objective. The finite scan and actual closed-path comparisons below retain their own declared graphs, phases, and calibrations.
+
+## Locating critical-line ordinates with a finite positive clock scan {#ou-actual-rh-resonance-scan}
+
+`ARGUED` Fix a compact interval $I\subset(0,V]$, a mass $m>0$, time $t>0$, modulation $0<\varepsilon<1$, and a fixed finite nonnegative signed graph generator $L$ with spectrum in $[0,E_*]$. Use the frozen classical RH theorem to place the nontrivial zeta poles of $-\zeta'/\zeta$ on $\Re z=1/2$. Let $d\in(0,1/4]$ be a certified radius such that each trial $\nu\in I$ is within $d$ of at most one signed ordinate, and any such ordinate lies in $I$. The unmodulated trial $0$ has no ordinate within $d$. Let $M_*$ bound the multiplicities in $I$ and $\sigma$ bound the separation of distinct ordinates there from below. Isolation data can supply these bounds without entering the scan as trial frequencies. [Frozen critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+For $H=\log N$ form the crossed products at meshes $N,2N$ with positive weights $1\pm\varepsilon\cos(\nu\log s+\phi)$. Set $C_N$ equal to $\sqrt N/H$ times the phase-$0$ difference plus $i$ times the phase-$\pi/2$ difference. Both products use the same spatial generator and total observation time. Write $G(E)=t\varepsilon E e^{-2t\sqrt{m^2+E}}/\sqrt\pi$, $S(x)=\int_0^1 e^{ixv}\,dv$, and $b(\nu)=1-2^{-1/2+i\nu}$. If an ordinate $\gamma$ of multiplicity $M$ lies within $d$ of the trial, the multiplier is
+$$
+C_N(\nu,E)=G(E)M e^{i\gamma H} b(\gamma) S((\nu-\gamma)H)+R_N,\qquad |R_N|\le C/H .
+$$
+At trials with no ordinate within $d$, the leading term is zero and the same bound holds. An explicit $C$ is given below. Compress to a unit root preparation with $g_*=\langle G(L)\rangle>0$. The demodulated reading $Z_N=e^{-i\nu H}\langle C_N\rangle/(g_*b(\nu))$ obeys
+$$
+\left|Z_N-M e^{-i(\nu-\gamma)H/2}\operatorname{sinc}((\nu-\gamma)H/2)\right|\le C_0/H,
+\qquad
+C_0=\frac{C/g_*+\sqrt 2 M_* \log 2}{1-1/\sqrt2}.
+$$
+Here $\operatorname{sinc}x=\sin(x)/x$ with value one at zero. The extra term uses $|(\nu-\gamma)S((\nu-\gamma)H)|\le2/H$ and $|b'|\le \log 2/\sqrt2$. A raw absolute measurement error $c_{\rm meas}/\sqrt N$ per real contrast increases $C_0$ by $\sqrt2 c_{\rm meas}/[g_*(1-1/\sqrt2)]$.
+
+Use a grid containing the endpoints with spacing at most $1/H$. Keep $|Z_N|\ge1/2$ and group consecutive retained trials with gaps at most $H^{-1/2}$. Put $W=6M_*$, $a=\operatorname{sinc}(1/2)$, and $\Delta=\operatorname{sinc}(1/4)-a$. Take
+$$
+H>\max\left\{\frac{1}{2d},\,4W^2,\,\frac{4}{\sigma^2},\,8 C_0,\,\frac{4 C_0}{\Delta},\,\frac{4}{a}(1+M_*/a)C_0\right\}.
+$$
+Omit the separation term if there is at most one ordinate. The bound $|S(x)|\le 2/|x|$ confines retained trials to windows of radius $W/H$. The nearest trial to every ordinate has magnitude at least $\operatorname{sinc}(1/4)-C_0/H$. The window widths and their mutual distances therefore give exactly one group per ordinate. In each group take a maximizer $\nu$. Since the largest magnitude over $|x|\ge1$ of $\operatorname{sinc}(x/2)$ is $a$, the gap $\Delta$ gives $|(\nu-\gamma)H|<1$. Hence
+$$
+\widehat\gamma=\nu+2\arg Z_N/H,\quad
+|\widehat\gamma-\gamma|\le 4C_0/(aH^2),\quad
+\widehat M=\operatorname{round}\frac{|Z_N|}{\operatorname{sinc}((\nu-\widehat\gamma)H/2)}=M.
+$$
+The phase error is at most $2C_0/(aH)$ since the main magnitude is at least $a$ and its phase lies in $(-1/2,1/2)$. The derivative of $x\mapsto\operatorname{sinc}(x/2)$ has modulus at most $1/4$ by its cosine integral. Consequently the denominator in the multiplicity estimator is at least $a/2$, and the error before rounding is at most $(2/a)(1+M_*/a)C_0/H<1/2$. The grid uses $O_I(H)$ trials. Each trial uses eight positive elementary transfers.
+
+### A uniform remainder constant {#ou-actual-rh-resonance-scan-constant}
+
+Let $J_N(\nu,E)$ denote $(2\sqrt\pi N)^{-1}$ times the sum up to $N^2$ of $\Lambda(n)g_E(n/N)e^{-i\nu\log(n/N)}$, where $g_E(s)=e^{-m^2s}(1-e^{-Es})s^{-3/2}$. Its Mellin factor is
+$$
+F_E(z)=\frac{K_E(z)}{z-1/2},\qquad K_E(z)=\Gamma(z+1/2)\int_0^E(m^2+u)^{1/2-z}\,du .
+$$
+For $w=z-1/2$ the centered Hadamard product gives $\xi'/\xi(z)=\sum_{\gamma>0}M_\gamma(1/(w-i\gamma)+1/(w+i\gamma))$. The functional equation and order one fix the exponential factor after pairing. The alternating eta series gives $\xi(1/2)\ne0$. Evaluating at $z=1$ and using the Laurent expansion gives $\sum_{\gamma>0}M_\gamma/(\gamma^2+1/4)=1+\gamma_{\rm Euler}/2-\log(4\pi)/2<3/125$. Thus use $A=3/125$ for the paired zero mass weighted by $(1+\gamma^2)^{-1}$.
+
+Put $U=1+V$, $\kappa=\pi/4$, $\ell=\max(|\log m^2|,|\log(m^2+E_*)|)$ and set
+$$
+\begin{aligned}
+B_d&=20U+10AU^2/d,\\
+P_d&=E_*[B_d+4\sqrt2 AU^2(1+4/(e^2\kappa^2))/d+M_*(2+\ell)],\\
+K_*&=E_*\Gamma(3/4)(\cos\kappa)^{-3/4}\max(1,(m^2+E_*)^{1/4}),\\
+J_*&=2U^2/\kappa+4U/\kappa^2+4/\kappa^3,\\
+A_0&=[P_d+4K_*(40A+20)J_* /(2\pi)+1/m^2]/(2\sqrt\pi).
+\end{aligned}
+$$
+Shift the Mellin line from $2$ to $1/4$. The pole at one gives $F_E(1-i\nu)/(2\sqrt\pi)$. With $\rho=1/2+i\gamma$ and $z_\nu=1/2+i\nu$, the product of the two singular factors $-ME/[(z-\rho)(z-z_\nu)]$ contributes
+$$
+-\frac{EM}{2\sqrt{\pi N}}e^{i\gamma H}H S((\nu-\gamma)H).
+$$
+At equality the same expression follows from the double pole. The remaining residues sum in modulus to at most $P_d/(2\sqrt{\pi N})$. To see this, regularize $-\zeta'/\zeta$ at $z_\nu$ by deleting the selected pole when present. Pair the ordinates. For $\gamma'\le2U$ each remaining reciprocal denominator is at most $1/d$ in modulus and $1+\gamma'^2\le5U^2$. For $\gamma'>2U$ the paired term has modulus at most $16U/(1+\gamma'^2)$. The rational terms in the completed zeta derivative and its digamma term cost at most $20U$. The bound $|\psi(a+iy)|\le1+(1+|y|)(1/a+1)$ for $0<a\le1$ follows by isolating the $n=0$ term in its reciprocal series and summing $\sum_{n\ge1}1/(n(n+1))$. This proves the bound $B_d$.
+
+Rotating Euler's Gamma integral by $\pm\kappa$ gives $|K_E(1/2+iv)|\le\sqrt2 E e^{-\kappa|v|}$. At other ordinates use $|\gamma'-\nu|\ge d$ and $1+\gamma'^2\le 2U^2(1+(\gamma'-\nu)^2)$. The resulting other residues cost the second term of $P_d$, using $(1+x^2)e^{-\kappa|x|}\le1+4/(e^2\kappa^2)$. On the half line $|\partial_v K_E(1/2+iv)|\le E(2+\ell)$ by differentiating the Gamma integral, which gives the third term after removing $K_E(1/2)=E$. On the shifted line the same zero split with denominator distance $1/4$ bounds $|\zeta'/\zeta(1/4+iv)|$ by $(40A+20)(1+|v|)^2$. The rotated integral bounds $|K_E(1/4+iv)|$ by $K_*e^{-\kappa|v|}$, and the integral of $(U+|v|)^2e^{-\kappa|v|}$ is $J_*$. The horizontal integrals vanish along heights at distance $\gg (1+|v|)^{-2}$ from the zeros. Such heights exist by the weighted zero mass bound on each unit band, and the Gamma factors decay exponentially there. The cutoff error after $N^2$ is at most $e^{-m^2N}/(2\sqrt\pi m^2\sqrt N)$ by $\Lambda(n)\le\log n\le\sqrt n$ and a geometric sum. Thus the remainder of $J_N$ after the continuum and displayed resonance is at most $A_0/\sqrt N$. This also applies to $\nu=0$ with the resonance absent.
+
+Write the positive products as $e^{-t(S_N\pm D_\phi)}$ with $S_N=2m+J_N(0)+J_{2N}(0)$ and $D_0+iD_{\pi/2}=\varepsilon(J_N(\nu)-J_{2N}(\nu))$. Set
+$$
+\begin{aligned}
+C_S&=(1+1/\sqrt2)A_0,\quad c=\varepsilon C_S,\quad
+D_*=\frac{\varepsilon E_*M_*(1+\sqrt2)}{2\sqrt\pi}+\frac{c}{\log2},\\
+Q&=\frac{\varepsilon E_*M_*\log2}{2\sqrt{2\pi}},\\
+C&=e^{-2tm}\left[2t(c+Q)+\sqrt2\left(\frac{4t^2 C_S D_*}{e}+\frac{9t^3 D_*^3}{e^3}\right)\right].
+\end{aligned}
+$$
+In fact $|S_N-2\sqrt{m^2+E}|\le C_S/\sqrt N$ and $|D_\phi|\le D_*H/\sqrt N$. After subtracting $-2t e^{-tS_N}D_\phi$, the odd Taylor remainder is at most $(t^3/3)e^{-2tm}|D_\phi|^3$, since both positive exponents are at least $2m$. Replacing the common damping by its continuum value costs at most $2t^2e^{-2tm}C_S|D_\phi|/\sqrt N$. Combine the two real errors and use $\sup_{H\ge0}H e^{-H/2}=2/e$ and $\sup_{H\ge0}H^3e^{-H}=27/e^3$. The two arithmetic remainders cost $c/H$ after scaling. The integral identity $HS(\delta H)=\int_0^H e^{i\delta u}du$ bounds the change from $H+\log2$ to $H$ by $\log2$, giving the scaled cost $Q/H$. These bounds give the stated constant.
+
+On a prepared eigenspace of known energy $E>0$, the two log transfers differ by exactly $-2tD_\phi$. This readout uses $t\varepsilon E/\sqrt\pi$ for calibration and the smaller raw constant $2t(c+Q)$. A product is bounded below by $\exp[-t(2\sqrt{m^2+E}+C_S/\sqrt N+D_*H/\sqrt N)]$. If the absolute transfer error is below half this lower bound, its log error is at most twice the absolute error divided by the lower bound. The explicit mesh threshold may be large. The finite tuned values in the preceding section record individual probes.
+
+### An interval check at meshes 35 and 70 {#ou-actual-rh-resonance-scan-finite}
+
+On the actual four-vertex graph take $m=1$, $t=1/4$, $\varepsilon=1/2$ and $N=35$. Arb gives zero positive ordinates below $14$ and one below $15$. Using all prime powers through each squared mesh and 1024 closed frequency cells, the replay encloses the difference between the complex root response and the first-ordinate template, extended across $[14,15]$, by $0.074573$ in modulus. On the whole interval $|Z_{35}|>0.6657$, so the threshold $1/2$ retains the entire interval. The derivative of $\Im Z_{35}$ lies between $-1.027$ and $-0.1249$. Its unique crossing is in $(14.1247859813,14.1247859815)$. The certified first ordinate lies higher by $(0.0099391602,0.0099391605)$. The phase crossing supplies a finite candidate with a measured center bias.
+
+Run the interval replay with SymPy and python-flint from the repository root.
+
+~~~sh
+python3 books/omega-unification/replay/rh-resonant-scan-finite-arb.py
+~~~
+
+## Equal-clock continuations recover the composable transport class {#ou-actual-composable-transport}
+
+`ARGUED` Fix a speed law on regular actual arc-body routes and a tangent or signed spin registration. The record of a deterministic route is $(x,y,\tau,U)$, where $x,y$ are endpoints, $\tau$ is elapsed time and $U$ is registered parallel transport. Equality of these records is preserved under concatenation, which adds elapsed times and multiplies transports in chronological order. A calibrated scalar reference exposure supplies the elapsed time, and the common positive prime-clock comparison with identity calibration supplies the registered transport. Thus these observations identify the corresponding path quotient. The signed version retains the central sign.
+
+The standalone conjugacy class does not determine readings under composition. On the four-vertex arc graph let $a=q_Lq_R$ and $b=q_Rq_L$. The two closed paths have the same clocks and same conjugacy class. Append the same physical reverse of the path producing $a$ to both. The new returns are $1$ and $a^{-1}b$, and the two chronological clock records still agree. The exact signed scalar deficit and normalized tangent trace deficit are
+$$
+1-\operatorname{Re}(a^{-1}b)=\frac{61952}{332150625},\qquad
+1-\frac{\operatorname{tr}\operatorname{Ad}_{a^{-1}b}}3
+=\frac{164603811958784}{330972113063671875}.
+$$
+These follow from $\operatorname{Re}(a^{-1}b)=a\cdot b$ and the unit quaternion trace formula. The trace needs no common external frame after the physical continuation.
+
+The same reversal argument applies to any routes from $x$ to $y$ with equal elapsed time. A signed trace after every admissible common continuation to $x$ determines the signed transport, because the reverse of one route gives the identity against the relative return. A unit quaternion has real part one only at identity. For the tangent trace the corresponding observation determines the projected proper rotation. In the closed Spin(3) group, any continuous group quotient identifying the four-vertex returns $a,b$ must identify the noncentral element $a^{-1}b$ with identity. A proper closed normal subgroup of Spin(3) is central, since its Lie algebra is an ideal of the simple Lie algebra and a discrete normal subgroup of a connected group is central. Hence such a quotient erases the whole closed transport factor. The elapsed-time factor is additive.
+
+### Four fixed scalar continuations with the same clocks {#ou-actual-equal-clock-trace-basis}
+
+Use four appended controls with signed returns $q_L^{19}$, $q_R^{19}$, $q_L^{10}q_R^9$ and $q_R^9q_L^{10}$. Each control consists of 19 forward triangles. Reflection gives matching physical lengths and normal overlaps at every leg position, so the four complete chronological clocks coincide at common speed.
+
+For an unknown signed return $q$, observe $\operatorname{Re}(C_iq)$ for these four controls. This is a linear map on the four quaternion coordinates with rows given by the conjugates of $C_i$. Its row Gram matrix has entries $C_i\cdot C_j$. The four exact rational pivots of this Gram matrix minus $(13/25)^2I$ are positive. The least singular value of the reading map therefore exceeds $13/25$, so the Euclidean reconstruction gain is below $25/13$. Fewer than four scalar linear readings cannot separate the full signed unit sphere, since opposite unit vectors in their common kernel have the same readings.
+
+The crossed resonant clock supplies these signed scalar reports on the four-vertex graph. Its root compression commutes with all right unit multiplications and is self-adjoint, hence is a real scalar $\beta_N$. The finite interval replay at $N=35$ gives $0.0798<\beta_{35}<0.0799$ before normalization, using the rational tuning above. To observe $\operatorname{Re}(C_iq)$, prepare the actual composed return $C_iq$ and use the real coordinate of the crossed root output. If the four raw reports have vector error $e$ and the common identity calibration has error $e_0$ with $|e_0|<\beta_N$, the reconstructed signed quaternion has error at most $(25\|e\|/13+|e_0|)/(\beta_N-|e_0|)$. This follows by applying the fixed trace inverse to the raw vector and dividing by the perturbed scalar calibration.
+
+The exact rational products and positive Gram pivots are checked by the following replay.
+
+~~~sh
+python3 books/omega-unification/replay/rational-spin-context.py
+~~~
+
+### Six equal-clock traces determine tangent transport {#ou-actual-six-tangent-traces}
+
+`ARGUED` Use the actual four inverse-Gauss vertices with unit normals $N_i/\sqrt{50}$, where $N_i$ are $(1,7,0,0)$, $(-1,7,0,0)$, $(1,0,7,0)$, and $(1,0,0,7)$. Write $L=0120$ and $R=0130$. Reflection exchanging the third and fourth coordinates fixes the common edge and maps $L$ to $R$. It preserves each corresponding physical leg duration at common constant speed and each corresponding normal overlap. Thus the six words
+$$
+LLLL,\quad LLRR,\quad LRRR,\quad RLRL,\quad RRLL,\quad RRLR
+$$
+have identical ordered physical and normal clock data. [Actual inverse-Gauss loops and bilateral rotation](appendix-a-arc-body-transport.md#ou-body-normal-bilateral-rotor-transport)
+
+For a leg $i\to j$ use the positive normalization of $50+\overline{N_j}N_i$. In the closed based tangent coordinate $X=(N_0/\sqrt{50})Y$, the ambient bilateral product $X\mapsto AXB$ becomes $Y\mapsto B^{-1}YB$, since the base normal is fixed. Thus later factors multiply on the left in the lift. The unnormalized leg products for $L,R$ are $9800 A,9800 B$ with $A=(50,0,7,1)$ and $B=(50,0,-1,7)$. Both have norm squared $2550$. The integer word products $D_i$ using $A,B$ therefore give unit lifts $D_i/2550^2$.
+
+For a registered based unit return $q$, appending the $i$th control gives normalized tangent trace $[4(c_i\cdot q)^2-1]/3$, with $c_i=\overline{D_i}/2550^2$. The trace identity follows from the rotation of the imaginary quaternion space by conjugation. Exact rational calculation shows every four-row set spans. Every pair of complementary triples has normal lines with nonzero mutual inner product. The replay checks the fifteen four-row determinants and ten complementary cofactor-normal dot products modulo $101$. Conjugating all rows is a common orthogonal transformation, so those tests can use the $D_i$ directly.
+
+If $q,r$ have the same six traces, set $u=q-r$, $v=q+r$. Then $u\cdot v=0$ and $(c_i\cdot u)(c_i\cdot v)=0$ for each row. If both vectors are nonzero, assign every row to one of the vectors to which it is perpendicular. Each side has at most three rows by the four-row spanning property, so the two groups have three rows each. The two vectors then lie on complementary normal lines, which have nonzero mutual inner product. It follows that $r=\pm q$. This is precisely equality of registered tangent transport. For open paths with common endpoints, apply the same test after a shared closure.
+
+Six is minimal for fixed scalar continuation traces on the full unit-quaternion carrier modulo sign. Given at most five rows, split them into groups of sizes at most two and three. Choose nonzero $v$ perpendicular to the three-row group and nonzero $u$ perpendicular to $v$ and to the other group. The two vectors $(v+u)/\sqrt{|u|^2+|v|^2}$ and $(v-u)/\sqrt{|u|^2+|v|^2}$ give equal squared measurements and represent different rays.
+
+The same certificate gives a uniform separation bound. For orthogonal unit vectors $u_0,v_0$, write $b=\max_i|(c_i\cdot u_0)(c_i\cdot v_0)|$. Assign each row to a factor of magnitude at most $\sqrt b$. The replay bounds all three-row and four-row smallest nonzero singular values from below by $s_3=1/173$ and $s_4=1/700$. It bounds all complementary unit normal dot magnitudes from below by $c=3/100$. If a group has at least four rows then $s_4\le 2\sqrt b$. In a $3+3$ partition each assigned vector is within Euclidean distance $\sqrt{6b}/s_3$ of a choice of unit normal, by projecting onto the normal line and choosing its closest sign. Since $u_0,v_0$ are perpendicular, $c\le2\sqrt{6b}/s_3$. Thus $b\ge\min(s_4^2/4,c^2s_3^2/24)>1/900000000$. Applying this to the normalized difference and sum of $q,r$ gives
+$$
+\max_i\big|\operatorname{tr}(U_iU_q)/3-\operatorname{tr}(U_iU_r)/3\big|
+\ \ge\ \frac{\min(\|q-r\|,\|q+r\|)}{500000000}.
+$$
+Here $\|q-r\|\|q+r\|\ge\sqrt2\min(\|q-r\|,\|q+r\|)$ and the trace factor is $4/3$. The bound includes coincident rays by continuity.
+
+Twelve forward triangles per control give a stronger bound with the same six scalar readings. In chronological order take $(RRRRRRRLRRRR,RRRRLLLLLLLL,LRRRRRLLLLLR,LLRLLLLLRRLR,RRRRRRRRRRLL,LLLLLRRLRRRL)$. The rational Gram tests improve $s_3$ to $7/50$, $s_4$ to $1/25$ and $c$ to $13/20$. In the same formula the output gap is at least the projective chord divided by $1600$.
+
+For integer quaternions $X,Y\ne0$, the same observations give a direct ray test. Their equalities take the form $(D_i\cdot X)^2N(Y)=(D_i\cdot Y)^2N(X)$, using conjugated rows in the observation convention and squared norm $N$. Pick a row with $\beta=D_i\cdot X\ne0$ and let $\alpha=D_i\cdot Y$. Then $\alpha^2N(X)=\beta^2N(Y)$ and $\alpha\ne0$. The integer vectors $\alpha X-\beta Y$ and $\alpha X+\beta Y$ are orthogonal. Each row evaluates to zero on one of them by the same difference-of-squares identity. The complementary row proof implies one vector vanishes, giving integer ray multipliers. The converse follows by quadratic scaling.
+
+~~~sh
+python3 books/omega-unification/replay/rational-six-tangent-traces.py
+~~~
+
+## Exact aggregate clocks for rational marked closures {#ou-actual-rational-swapped-closure}
+
+`ARGUED` In the actual induced-geodesic pair let $\varepsilon$ be its small path scale and $U_1,U_2$ its common-frame transports. The relative matrix has form $U_1^{-1}U_2=I+\varepsilon^2A+O(\varepsilon^3)$, with $A\ne0$ for the matched shape $(1,1,4)$. In the normal chart, the leading three-leg polygon is built from orthogonal chords $u,v,z$ with these lengths. Its oriented area vector is $(u\times v+u\times z+v\times z)/2$, with projection $ABC/(2\sqrt{A^2+B^2+C^2})=\sqrt2/3$ along the common chord $u+v+z$. The area of the closed two-leg path is perpendicular to this chord. The Gauss normal connection coincides with ambient tangential projection, so these area vectors are the second-order transport generators. [Matched induced-geodesic paths](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-matched-orthogonal-clocks)
+
+Sample every smooth physical leg at arclength steps at most $\delta=\varepsilon^2$, keeping all joins. Replace each segment by the inverse Gauss path of the minor arc between its sampled normals. In the regular neighborhood their transport difference is $O(\delta^2)$ per segment by the parallel-transport equation. The length difference is also $O(\delta^2)$. In regular coordinates the two curves have the same endpoints and their unit-interval derivatives differ by $O(\delta^2)$ by bounded Christoffel symbols and bounded derivatives of the Gauss map. Perturb the sampled vertices by $O(\eta)$ with $\eta=\varepsilon^4$ to rational registered cleared normals, sharing the rational endpoint choices. The acute rotor formula and normalized chord curves are uniformly Lipschitz in the endpoint normals, including in their first parameter derivatives. This gives an extra $O(\eta)$ error in length and transport per segment. The common endpoint registrations can be continued to the nearby rational normals along the same short normal connector. Summing over $O(\varepsilon/\delta)$ segments gives errors $O(\varepsilon^3)$ in both length and transport.
+
+Call the new spatial transports $V_1,V_2$ and lengths $L_1,L_2$. Walk route 2 forward followed by route 1 backward, or route 1 forward followed by route 2 backward. Their exact length is $L_1+L_2$ in both orders. A common constant subluminal speed therefore gives the same coordinate and proper elapsed time. Their aggregate products of positive normal overlaps are equal because edge reversal preserves overlap and the two paths use the same edge multiset. The transports are $W=V_1^{-1}V_2$ and $W^{-1}$, giving
+$$
+W-W^{-1}=2\varepsilon^2A+O(\varepsilon^3).
+$$
+The chronological overlap lists follow the order of the two blocks. The construction realizes the relative information of the two intrinsic geodesics through rational marked paths. The tangent matrices are rational, and the coherent signed lift can keep its exact algebraic half-angle factors.
+
+There is an explicit rational check of the chord-projected component. In the cleared normal basis of the four-vertex graph, use stereographic normals
+$$
+n(x)=\frac{(1-|x|^2/4)m_0+\sum_j x_jm_j}{1+|x|^2/4}.
+$$
+For the three-leg path take vertices with coordinates $0,\varepsilon(1,0,0),\varepsilon(1,1,0),\varepsilon(1,1,4)$. For the two-leg path take $0,\varepsilon(2,-1,2),\varepsilon(1,1,4)$. The signed chord projection matches the leading component above since the two-leg oriented area is perpendicular to the chord. Probe the swapped difference with the unit input $(1,-1,0)/\sqrt2$ and analyzer $(2,2,-1)/3$. After multiplying the scalar reading by $\sqrt2/\varepsilon^2$, the limit is $4/3$. Exact rational rotor evaluations at $\varepsilon=1/20,1/40,1/80,1/160$ verify belt admissibility and place each scaled reading within $10\varepsilon$ of $4/3$.
+
+Adjusting the speeds on the two forward approximants can match both coordinate time and proper time. Fix $0<v_0<c$ and use the common coordinate time $T=L_0/v_0$, where $L_0$ is the original common continuum length. Write $v_s=L_s/T$ and $v_l=L_l/T$ for the mean speeds, and travel at constant $v_l$ on the longer route. Give the shorter route a symmetric speed interval $[v_s-a,v_s+a]\subset(0,c)$ and keep its mean speed at $v_s$. Put $f(v)=\sqrt{1-v^2/c^2}$. With piecewise constant speeds, the attainable proper time divided by $T$ fills exactly the interval
+
+$$
+\left[\frac{f(v_s-a)+f(v_s+a)}{2},\,f(v_s)\right].
+$$
+
+The chord of the concave function $f$ gives the lower bound, attained by spending half the time at each endpoint speed. Constant speed attains the upper bound. Decreasing the two deviations from the mean continuously sweeps the interval. For $v_l>v_s$ sufficiently close to $v_s$, the lower endpoint decreases strictly with $a$. Equating it to $f(v_l)$ gives the minimum amplitude
+
+$$
+a_{\min}^2=\frac{(c^2-v_l^2)(v_l^2-v_s^2)}{c^2-v_l^2+v_s^2}.
+$$
+
+Squaring the equation $f(v_s-a)+f(v_s+a)=2f(v_l)$ twice gives this expression. Equal mean speeds permit constant speed on both routes. For smooth speed profiles, $a_{\min}$ is the infimum. At any slightly larger admissible amplitude a smooth, mean-preserving approximation of the two constant segments puts the average proper-time rate below the target. Continuously reducing the amplitude then reaches the exact target.
+
+Here $v_l-v_s=O(\varepsilon^2)$, so $a_{\min}=O(\varepsilon)$. For instance, the profile $v_s+a\cos(2\pi t/T)$ has average proper-time rate $f(v_s)+a^2 f''(v_s)/4+O(a^4)$. It also needs an amplitude of order at most $\varepsilon$, with ratio to $a_{\min}$ tending to $\sqrt2$ as the positive speed gap goes to zero. The tangential acceleration of this smooth profile is $O(1)$. Spatial transport follows the geometry of each route.
+
+The rational arc readouts can be reproduced by the following replay.
+
+~~~sh
+python3 books/omega-unification/replay/rational-swapped-arc-replay.py
+~~~

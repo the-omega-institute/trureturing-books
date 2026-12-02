@@ -159,3 +159,81 @@ The cutoff misses $O(w)$ mass and the full-route central difference has Taylor e
 For the whole route take $K$ equal cells of width $w=L/K$. Use one estimate throughout each cell. The bound holds up to its endpoints. Sharing the three global readings gives $4K+3$ in total. Taking $K=\lceil L\delta^{-1/3}\rceil$ gives the same uniform error rate. For a small target error $\eta$, a model-dependent choice of $K=O(\eta^{-1})$ and $\delta\le c_0\eta^3$ suffices.
 
 If each local probe can also be measured at exact half amplitude, use the fixed Richardson combination $(4C_{u/2}-C_u)/3$ for each of $\widehat Z,\widehat B$. The implicit differentiation above bounds the fifth amplitude derivative for the first difference and the sixth for the second by $O(w)$. The combination cancels the $u^2$ term, leaving Taylor error $O(wu^4)$ with noise amplification still $O(1/u)$ and $O(1/u^2)$, respectively. Choose $w\asymp\delta^{2/5}$ and $u\asymp\delta^{1/10}$, and use the ordinary central cutoff calibration at amplitude $\sqrt w$. This achieves $O(\delta^{2/5})$ pointwise and uniformly, with eleven readings for one target or $8K+3$ for $K=\lceil L\delta^{-2/5}\rceil$ cells.
+
+## What lapse difference can three fixed-amplitude readings resolve? {#ou-threshold-curvature-fixed-amplitude}
+
+`ARGUED` Keep the amplitude fixed and shrink only the stretch of route exposed to the probe. Raising and lowering the lapse produce two threshold contrasts with different dependences on local lapse. Their ratio gives lapse relative to energy. The size of either contrast then gives the lapse itself.
+
+Fix the arcs, arclength, $c$, units and the entire known fast trace, hence $a,m$ and both endpoint values. Take a positive Lipschitz reference trace $N_*$ with the prescribed endpoints and a strict moving crossing $a<b_*<T_*$, $E_*>\max N_*$. Either candidate in the two-root example above supplies such a trace. Choose $\Lambda>\operatorname{Lip}(N_*)$ and $r>0$. The class of unknown slow traces is
+
+$$
+\mathcal N=\{N:N(0)=N_*(0),\ N(L)=N_*(L),\
+\|N-N_*\|_\infty\le r,\ \operatorname{Lip}(N)\le\Lambda\}.
+$$
+
+Each run starts from the same $N$ and applies a known affine relative control $f$ exactly. Any continuous $f$ compactly supported in the slow interior with $\|f\|_\infty\le\varepsilon<1$ is allowed. It vanishes on the fast route. The only observation is a number $Y(f)$ within $\delta$ of the matching threshold $T_N(f)$ for $P=N(1+f)$. The errors may vary arbitrarily between runs. This threshold is the infimum budget for agreement when the clocks choose their schedules independently. Write $b(P)=\int ds/(cP)$ for the altered slow light-travel time. At $t\le b(P)$ the trips cannot both finish. At $b(P)<t\le T_N(f)$ both can finish and every pair disagrees. At $t>T_N(f)$ some pair agrees.
+
+To make every control admissible, choose known energies $e_-<E_*<e_+$ with $e_->\max(m,\max N_*)$. Write $F(e,P)=(e-m)H_e(e,P)-H(e,P)+ma$. Since $F(E_*,N_*)=0$ and $F_e=(e-m)H_{ee}<0$, we have $F(e_-,N_*)>0>F(e_+,N_*)$. Fix $r,\varepsilon>0$ small enough that $n_-=\min N_*-r>0$, $n_+=\max N_*+r$ and $(1+\varepsilon)n_+<e_-$. Require these same endpoint signs and $b(P)>a$ for every $P$, with uniform positive margins. Such choices exist because $\|P-N_*\|_\infty\le r+\varepsilon n_+$ and the integrands are uniformly continuous on this energy interval and lapse range. Hold these known bounds fixed as the noise tends to zero.
+
+Every $P$ now has a unique root $E_P$ in $(e_-,e_+)$. Throughout the energy interval $-H_{ee}=\int P\,ds/[c(e^2-P^2)^{3/2}]$ has a positive lower bound, and so does $-F_e$. The moving schedule gives $T_N(f)=H_e(E_P,P)>b(P)$ with a uniform time gap since $P\ge(1-\varepsilon)n_->0$ and $E_P\le e_+$. The crossing argument above identifies this root with the matching threshold.
+
+Fix $0<u\le\varepsilon$. Rescale a nonnegative unit-height tent $\psi$ supported in the middle half of $[0,1]$ to a cell $I$ of width $w$, giving the probe $h$. Read $Y(0),Y(uh),Y(-uh)$. Write $E=E_N$ for the unperturbed root and put $P_\pm=N(1\pm uh)$. To see the effect of adjusting the energy along the entire route, set
+
+$$
+J(e,P)=\frac{H(e,P)-ma}{e-m},\qquad
+J_e=\frac{F(e,P)}{(e-m)^2}.
+$$
+
+At its own root, $J(E_P,P)=T_N(f)$ and $J_e(E_P,P)=0$. At fixed $E$ we have $F(E,P_\pm)-F(E,N)=O(w)$ because a bounded integrand changes only on $I$. The lower bound on $-F_e$ gives $|E_{P_\pm}-E|=O(w)$. Expand $J$ at the perturbed root. The linear term vanishes and $J_{ee}$ is uniformly bounded, so
+
+$$
+T_N(\pm uh)-T_N(0)=J(E,P_\pm)-J(E,N)+O(w^2).
+$$
+
+The difference on the right is an integral over $I$. For any $s\in I$ put $n=N(s)$, $p=(n/E)^2$ and $S=E/[cn(E-m)]$. Replacing $N$ by $n$ throughout the cell changes its pointwise value by at most $\Lambda w$. The frozen-energy integrand has bounded lapse derivative, so the integral incurs a further error of only $O(w^2)$. With $\phi(k,p)=\sqrt{k^{-2}-p}$ and unit-cell coordinate $x$, define the known functions
+
+$$
+\begin{aligned}
+A_+(p)&=\int_0^1[\phi(1,p)-\phi(1+u\psi(x),p)]\,dx,\\
+A_-(p)&=\int_0^1[\phi(1-u\psi(x),p)-\phi(1,p)]\,dx .
+\end{aligned}
+$$
+
+Writing the integrand of $H(E,kn)$ as $E\phi(k,p)/(cn)$ gives
+
+$$
+\begin{aligned}
+D_+&=\frac{Y(0)-Y(uh)}{w}=S A_+(p)+O(w+\delta/w),\\
+D_-&=\frac{Y(-uh)-Y(0)}{w}=S A_-(p)+O(w+\delta/w).
+\end{aligned}
+$$
+
+The reading errors contribute at most $2\delta/w$ to each contrast, including when they share the same baseline reading. Both signals retain their exact dependence on the fixed $u$.
+
+Why does the ratio distinguish the two sides of the speed fold? The parameter lies in the known compact interval $I_p=[(n_-/e_+)^2,(n_+/e_-)^2]\subset(0,(1+u)^{-2})$. Put $W(k,p)=-\partial_k\phi=k^{-3}/\sqrt{k^{-2}-p}$. The two contrasts integrate this positive kernel over $[1,1+u\psi(x)]$ and $[1-u\psi(x),1]$, respectively, and then over $x$. Thus the logarithmic derivatives of $A_+,A_-$ are weighted averages of $\partial_p\log W=1/[2(k^{-2}-p)]$. This quantity increases strictly with $k$, and $\psi>0$ on a set of positive measure. The first average therefore strictly exceeds the second. It follows that $R_u=A_+/A_-$ has continuous strictly positive derivative on $I_p$, with a positive minimum. Both $S A_\pm$ also have uniform positive lower bounds.
+
+For $w+\delta/w$ sufficiently small, both measured contrasts are positive. Let $\Pi$ be nearest-point projection onto the closed interval $R_u(I_p)$. Clip the noisy ratio to this range and use $1/(cS)=n-m\sqrt p$ to recover the lapse.
+
+$$
+\widehat p=R_u^{-1}\!\left(\Pi(D_+/D_-)\right),\qquad
+\widehat n=m\sqrt{\widehat p}+\frac{A_+(\widehat p)}{cD_+}.
+$$
+
+Projection cannot increase the ratio error. The Lipschitz inverse and the positive lower bounds for $p$ and the two contrasts give $|\widehat n-N(s)|\le C(w+\delta/w)$ for every $s$ in the cell. The formula also works at $p=1/2$ and needs no separate energy reading. With $w\asymp\sqrt\delta$, three readings suffice for $O(\sqrt\delta)$ error at one interior point. For the whole route take $K=\lceil L/\sqrt\delta\rceil$ equal cells of width $w=L/K$. Use the constant estimate from each cell and insert the known fast-trace values at the endpoints. One baseline and two signed readings per cell give the same sup-norm bound on $[0,L]$ in $2K+1$ queries.
+
+## Can adaptive measurements improve the noise exponent? {#ou-threshold-curvature-noise-lower-bound}
+
+Fix an interior point $s_0$. The lapse can change there by $d$ on a stretch whose length is proportional to $d$. To see how much of this change any one reading can detect, take two members of the class and write $\Delta=N_1-N_0$, $N_t=N_0+t\Delta$ for $0\le t\le1$. The class is convex. Fix the same allowed control $f$, put $P_t=N_t(1+f)$, and let $E_t$ be its crossing energy and $v_t=cP_t\sqrt{1-P_t^2/E_t^2}$. The relative derivative of $P_t$ is $\Delta/N_t$. Differentiating the stationary value cancels the energy derivative, giving
+
+$$
+\begin{aligned}
+\frac{d}{dt}T_{N_t}(f)&=-\frac{E_t}{E_t-m}\int_0^L\frac{\Delta}{N_t v_t}\,ds,\\
+|T_{N_1}(f)-T_{N_0}(f)|&\le C_1\|\Delta\|_{L^1(ds)} .
+\end{aligned}
+$$
+
+Take $C_1$ to be a uniform upper bound for $E_t/[(E_t-m)N_t v_t]$ on the given ranges. The lapse and energy margins make this finite independently of the support or oscillation of the control.
+
+Set $N_0=N_*$ and choose $0<\kappa\le\Lambda-\operatorname{Lip}(N_*)$. Add the tent $\Delta(s)=\max\{d-\kappa|s-s_0|,0\}$ to obtain $N_1$. For $d\le r$ and $d/\kappa<\min(s_0,L-s_0)$, both traces belong to the class, their endpoints agree, and the tent has area exactly $d^2/\kappa$. Set $d=\sqrt{2\kappa\delta/C_1}$. For all sufficiently small $\delta>0$, the true thresholds differ by at most $2\delta$ for every allowed control. Returning their midpoint at each $f$ defines a legal response function for both traces. A deterministic adaptive procedure picks the same next control after identical replies. Induction gives identical transcripts, including the stopping decision. At $s_0$ its common estimate errs by at least $d/2$ on one trace. The same bound holds for the sup-norm loss.
+
+Taking the worst error over this fixed nondegenerate class and all allowed errors, then the infimum over deterministic procedures with access only to the threshold oracle, gives $\Theta(\sqrt\delta)$ at a fixed interior point and in whole-route sup norm. The known endpoints have zero pointwise error. The uniform constants depend on the fixed class, control amplitude and probe shape.

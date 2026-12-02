@@ -200,7 +200,7 @@ E_n=C_O\frac{\log\log n}{\log n}
 C_O=\frac{a\kappa}{\pi Z_a(u)d}\sum_j(n_{j-1}-n_j)b_j.
 $$
 
-这是 `ARGUED` 推导：$C_O>0$ 恰在顶层图不连通时成立；顶层连通则历元回返一致指数衰减。[完整尾部、混合极限与原生实例的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)保留原 Poisson 归一化与所有地址。在[同一源保持钟的 Abel 回返](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return)中，分量准备保留 $C_O$，原 Palm 准备乘 $\tau_{\min}/\bar m_O$，其中 $\tau_{\min}=-\log U$，$\bar m_O$ 是原 Poisson 标记律下的平均单步时长；该时间平均结论不宣称逐点锐速率。
+这是 `ARGUED` 推导：$C_O>0$ 恰在顶层图不连通时成立；顶层连通则历元回返一致指数衰减。[完整尾部、混合极限与原生实例的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)保留原 Poisson 归一化与所有地址。在[同一源保持钟的 Abel 回返](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return)中，分量准备保留 $C_O$，原 Palm 准备乘 $\tau_{\min}/\bar m_O$，其中 $\tau_{\min}=-\log U$，$\bar m_O$ 是原 Poisson 标记律下的平均单步时长。[逐点真实时间回返](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law)以逐时长层的停止乘积估计独立证明相同首项，并覆盖格点相位。
 
 ### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
 
@@ -845,6 +845,32 @@ $$
 ## 短正交双路的实际边界输运 {#ou-actual-body-holonomy}
 
 见专题附录中的[短正交双路的实际边界输运](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)。
+
+### 一次与两次直角折行何时足以确定端点钟？ {#ou-conformal-right-join-clock}
+
+`MODEL` 在极小圆弧体的正则子午–方位截面上，令 $u$ 为自腰部起算的有符号子午弧长，$f(u)=\cos(\sqrt2u)/\sqrt2-1/2>0$。取 $dx=du/f(u)$，在局部矩形内展开方位角 $\varphi$。诱导度规为 $ds^2=f(u)^2(dx^2+d\varphi^2)$。试验的每条腿都是这张坐标图中的直线段，沿 $x$ 增加的方向行进，斜率 $m=d\varphi/dx$ 有限。两腿在实际度规下成直角，当且仅当斜率之积为 $-1$。斜行的坐标直线段可以有非零测地曲率。
+
+设标量读数沿分段 $C^1$ 的前向图线按 $\int h(x,\varphi,m)\,dx$ 累加，其中 $h$ 对位置和斜率为 $C^1$，折点没有额外读数。从每个内点 $z$ 出发，让附近的共同终点变化。若每一对充分短、同端点的一次与两次直角折行读数相等，则局部存在 $F$，使每条前向图线的读数都是 $F$ 的端点差。
+
+`ARGUED` 取不同的 $r,t>0$。对 $p=r,t$，记 $n_p=-1/p$。选平均斜率 $q\in(n_r,r)\cap(n_t,t)$，取总宽 $D>0$ 充分小。要抵达 $z+D(1,q)$，分给斜率 $p$ 和 $n_p$ 的 $x$ 宽度分别是
+
+$$
+D\lambda_p,\quad D(1-\lambda_p),\qquad \lambda_p=\frac{q-n_p}{p-n_p}\in(0,1).
+$$
+
+一路按 $r,n_r$ 走完两段。另一路按 $t,n_t,t$ 走三段，把 $D\lambda_t$ 平分给首尾两段。每段宽度都为正，两路的方位增量都是 $Dq$。读数除以 $D$ 后令 $D\downarrow0$。由连续性，斜率对 $p,n_p$ 的极限读数为 $L_p(q)=\lambda_p h(z,p)+(1-\lambda_p)h(z,n_p)$。于是仿射函数 $L_r,L_t$ 在含零的开区间上相等，代表同一条直线。让 $p$ 遍取正数，这条直线在 $p,n_p$ 处的值就给出所有非零斜率上的 $h(z,m)=A(z)+B(z)m$。连续性补上 $m=0$。由任取一对斜率的读数可解出 $C^1$ 系数 $A,B$，故增量为 $\omega=A\,dx+B\,d\varphi$。
+
+取 $q=0$。把斜率 $1,-1$ 的两条半宽腿交换次序，两种走法都与斜率 $2,-1/2,2$、宽度 $D/10,4D/5,D/10$ 的同一条三腿路线等读数。两条单折路线合起来恰好围成以 $\tfrac D2(1,1)$ 和 $\tfrac D2(1,-1)$ 为邻边的平行四边形。将读数相减，得到沿其边界的环流为零。由格林公式，$B_x-A_\varphi$ 在这个平行四边形上的积分为零。除以面积再令 $D\downarrow0$，可知每个 $z$ 处都有 $B_x=A_\varphi$。矩形是单连通的，因此有 $\omega=dF$。反过来，积分 $dF$ 在每条前向图线上都给出同一端点差，因而通过所有这些比较。
+
+若只测首尾同方位的路线，正速率 $h=1+m^2$ 就能通过比较。斜率对中的两个值都满足 $m^2=1+(p-1/p)m$，故总读数为 $2D+(p-1/p)Dq$。取 $q=0$ 时各路都读 $2D$，取非零的 $q$ 即可区分不同斜率对。若只测固定的一对路线，还可能在抵达时相等、在途中交点相差 $3\varepsilon/2$。[固定路线对的交点读数](appendix-a-clock-rate-inversion.md#ou-one-two-crossing-period)
+
+若另要求每个有限实斜率上 $h>0$，则 $A+Bm>0$ 迫使 $B=0$，从而 $A_\varphi=0$，局部有 $dF=A(x)\,dx$ 且 $A(x)>0$。沿诱导弧长的速率为
+
+$$
+\frac{dF}{ds}=\frac{A(x)}{f(u)\sqrt{1+m^2}}.
+$$
+
+因此在同一位置，斜行每单位弧长积累的读数比沿子午线直行时小。读数沿子午线如何随位置变化，则取决于 $A(x)/f(u)$。因果坐标 $U(u)=(1+\sqrt2\sin(\sqrt2u))/2$ 选定其中一种校准，即 $A(x)=f(u)\cos(\sqrt2u)$。随行的物理钟按给定的洛伦兹时空度规 $g$ 和类时世界线 $\Gamma$ 积累固有时 $\tau=c^{-1}\int\sqrt{-g(\dot\Gamma,\dot\Gamma)}\,d\lambda$，点表示对 $\lambda$ 求导。[端点钟与随行钟](appendix-a-arc-body-transport.md#ou-arc-body-path-integral-clock)
 
 ## 实际法线联络的双侧有理旋子 {#ou-body-normal-bilateral-rotor}
 

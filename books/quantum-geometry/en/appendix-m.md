@@ -114,67 +114,7 @@ $$
 
 The ratio of the unweighted to weighted leading coefficients is the average of $1-c_{m_\gamma}$ with weights proportional to $m_\gamma/(\gamma^2+1/4)$. Since $c_1=1/2$ and $c_m$ strictly decreases, the ratio is at least $1/2$, with equality exactly when all nontrivial zeros are simple. The fixed-damping cutoff rate, the weighted small-damping coefficient, and the arithmetic Mellin norm comparison for the unweighted error use written derivations. [Derivation and review record](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
-**Continuous weights and recovery by multiplicity.** Vary the weight continuously between the two endpoints. For $k\in[0,1]$ put $\beta=1-k$ and consider the squared error of $x^{-\beta\epsilon}f_{2\epsilon}+\chi$. The critical-line Mellin transform of the finite synthesis uses $s_0-\beta\epsilon$, and its Möbius sum converges to $1/\zeta(s_0+(2-\beta)\epsilon)$. [The Riesz cutoff rate for continuous weights](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight) gives one constant $K_{\epsilon,b}$ for each fixed $0<b<\epsilon\le1/4$. After multiplication by $x^{k\epsilon}$, the finite Riesz synthesis and the infinite synthesis both belong to $L^2(dx)$ on the positive half-line. Their squared distance is at most $K_{\epsilon,b}X^{-2b}$ for every $k\in[0,1]$ and $X>0$. The multiplier is at most one on $0<x\le1$. On $x>1$, the Riesz loss at term $n$ is $\min(1,n/X)$, which accounts for the bias on retained terms and for the omitted tail. The bound $(n/X)^b$ controls both contributions. The written Mellin calculation then identifies the transform of the limit plus $\chi$ as
-
-$$
-\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
-{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
-$$
-
-The completed zeta ratio is $\overline{B_\epsilon(t+ik\epsilon)}$. Apply the completion-factor estimate above at $s_-=s_0-(1-k)\epsilon$ and $s_+=s_0+(1+k)\epsilon$. The same $K$ bounds the norm correction by $K\epsilon$ for all $k\in[0,1]$. The Mellin norm uses $a=1/2$. For any fixed $a>0$, let $S_1=\sum_\gamma m_\gamma P_a(\gamma)$. The first term of the Poisson identity is $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$ uniformly in $k$.
-
-The factor at $\gamma$ in the squared-modulus product is
-$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$.
-Set $t=\gamma+(1+k)\epsilon u$ and put
-
-$$
-r=\frac{4k}{(1+k)^2},\qquad
-F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
-G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du .
-$$
-
-[The Poisson energy identity at general height](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy) applies to a nonnegative shift $\epsilon$ and height $y$ with $h=y+\epsilon>0$, at a fixed nonnegative Cauchy scale $a$. At each signed ordinate $\gamma$, the squared-modulus product has factor $((t-\gamma)^2+(y-\epsilon)^2)/((t-\gamma)^2+h^2)$ raised to the analytic multiplicity. Here $y=k\epsilon$ and $h=(1+k)\epsilon$, so the ratio $\lambda=y/h=k/(1+k)$ gives depth $4\lambda(1-\lambda)=4k/(1+k)^2$.
-
-[The uniform first-order energy of the actual shifted quotient](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order) gives the limit of the Poisson energy $E_a(h,\lambda)$ divided by $h$ as $h\to0^+$, uniformly in $\lambda\in[0,1]$. At each fixed $a>0$ the limit is $4\pi(1-\lambda)S_1-G(4\lambda(1-\lambda))$. At $a=0$ the measure is Dirac at zero and the uniform limit is zero. Since $h/\epsilon=1+k$ lies between one and two, normalization by $\epsilon$ preserves uniformity in $k\in[0,1]$. At $a=1/2$, the written Mellin norm comparison transfers this coefficient to the arithmetic error and gives
-
-$$
-\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
-=\epsilon C(k)+o(\epsilon),\qquad
-C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
-$$
-
-The value $C(0)$ gives $S_1$. The map $k\mapsto r$ is a strictly increasing bijection on $[0,1]$, so the full curve gives $G$. Substituting $y=r/(1+u^2)$ on the positive half-axis gives the Abel integral
-
-$$
-\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
-\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
-=\pi\int_0^z F(y)y^{-3/2}\,dy .
-$$
-
-For the second identity, interchange the two integrations and use $\mathrm B(1/2,1/2)=\pi$. Integrability follows from $0\le F(y)\le S_1y$. Differentiation recovers $F(z)$ for $0<z<1$, and continuity gives $F(1)$. If $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$, the coefficients of $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ give the Poisson weight for each multiplicity.
-
-**Error amplification in the inverse.** Apply the observation law to nonnegative multiplicity weights. For an integer $n\ge2$, set $\lambda=2/n$ and give both distributions a common mass $1-\lambda$ at $m=1$. Place the remaining mass $\lambda$ at $m=1+J$, where $J$ is binomial with parameters $(n,1/2)$. The first distribution conditions on odd $J$ and the second on even $J$. The binomial identities give $\mathbb E J=n/2$ under each condition, so both distributions have total mass one and first moment two. Their parity parts have disjoint support, giving first-moment weighted distance $2+4/n$. In the generating functions with $z=1-y$, the difference comes from $z(1-z)^n$, so
-
-$$
-F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n.
-$$
-
-Write $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$. Substituting $y=r/(1+u^2)$ gives the $G$ difference $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$. The beta integral gives $I_{n+1}/I_n=1-1/(2n)$. For $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$, the unweighted endpoint is exactly
-
-$$
-\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
-\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
-$$
-
-Set $x=n(1-r)$. Using $1+k=2/(1+\sqrt{1-r})$, for $x\in[0,n]$ we get
-
-$$
-\frac{\Delta_n(k)}{\Delta_n(1)}
-=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
-\le (1+2x)e^{-x}\le 2/\sqrt e.
-$$
-
-At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed. [Manual derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+At a fixed positive Poisson scale, the leading coefficient across continuous weights determines the multiplicity weights. [Recovery and sampling of multiplicity weights](appendix-m-nyman-multiplicity-sampling.md) gives the inversion from the full curve, the sampling criterion for finite support, and the error amplification.
 
 **Recovering ordinates by varying the Poisson scale.** The Mellin norm above uses $a=1/2$. If the boundary coefficient $C_a(0)$ is available at varying scales, then $C_a(0)/(8a)=T(a^2)$, where
 
