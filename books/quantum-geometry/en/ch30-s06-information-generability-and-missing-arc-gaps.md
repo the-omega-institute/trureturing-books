@@ -157,6 +157,53 @@ $$
 
 permanently zeroing out the entire $v_{p_m} \neq 0$ arithmetic sector; geometrically in $\mathbb{QP}^3 \cong \mathrm{SO}(3)$, deleting the $p = 5$ odd-prime arcs while keeping only $p = 2$ quarter-turn Clifford generators traps infinite gate composition inside a **finite $24$-state polyhedral cage**!
 
+**Density after deleting a rotor** (manual derivation). Write $q=w+xi+yj+zk$ and set $N(q)=q\bar q$. Regard a vector as a pure imaginary quaternion, so the rotor acts by $R_q(v)=qv\bar q/N(q)$. The coordinate quarter turns can send $\mathbf e_1$ to any of the six poles and give four turns fixing $\mathbf e_1$. They therefore generate all $24$ proper signed coordinate permutations, denoted by $\mathcal C_{24}$. This group acts transitively on the six signed coordinate directions, so conjugating any one of the displayed $p=5$ rotors by $\mathcal C_{24}$ gives the other five. Each conjugate uses one occurrence of the retained rotor.
+
+Represent each nonzero rational quaternion ray by an integer quaternion whose coordinate gcd is $1$. The closure in $\mathrm{SO}(3)$ of finite words in $\mathcal C_{24}$ and any set of such additional rotors is the whole group exactly when some representative has an odd prime divisor in its squared norm. Otherwise the closure is $\mathcal C_{24}$.
+If every squared norm is a power of two, primitivity ensures at least one odd coordinate. Divisibility by four forces all four coordinates to be odd, so the squared norm is then $4$ modulo $8$. Thus the only possibilities are $1,2,4$, with respectively one, two or four nonzero entries, each equal to $\pm1$. The diagonal entries of the matrix of $v\mapsto qv\bar q$ are signed sums of the four squares. Its off-diagonal entries are twice sums or differences of coordinate products. In these cases all entries are divisible by $N(q)$. The resulting integral orthogonal matrix is a proper signed permutation.
+
+If an odd prime $p$ divides $N(q)$, left multiplication by one of $1,i,j,k$ (all Clifford rotations) brings a coordinate prime to $p$ into the real part $w$, up to sign. The resulting angle $\theta$ satisfies $2\cos\theta=4w^2/N(q)-2$, whose reduced denominator is divisible by $p$. A rational fraction of a full turn would make $2\cos\theta$ a sum of two roots of unity and hence a rational algebraic integer, which must be an integer. Thus positive powers of this rotation are dense in its axis circle. The Clifford group preserves no common line, so conjugation supplies a second, nonparallel axis.
+A quarter turn about the first axis sends the second to a third direction linearly independent of the first two. The map taking three angles to the product of the three axial rotations has an invertible differential at zero. The three circles therefore generate a subgroup containing a neighborhood of the identity. Connectedness gives all of $\mathrm{SO}(3)$. In particular, the full Clifford group and any one of the displayed $p=5$ rotors generate a dense subgroup.
+
+**Exact gate cost on the rational sphere** (manual derivation). Start at $\mathbf e_1$ and charge one gate per $p=5$ occurrence, with Clifford rotations free. For any $v=(a,b,c)/D\in S^2(\mathbb Q)$, take $D>0$ to be its least common denominator, so $\gcd(a,b,c,D)=1$. The minimum cost is exactly $L$ if $D=5^L$ for $L\ge0$. Points with any other denominator have infinite cost. The same cost holds with any single $p=5$ rotor retained, by Clifford conjugation.
+
+The first-axis gate $R_{1+2\varepsilon i}$, with $\varepsilon=\pm1$, acts before reduction by
+
+$$
+\frac{(a,b,c)}{D}\ \longmapsto\
+\frac{(5a,\,-3b-4\varepsilon c,\,4\varepsilon b-3c)}{5D}.
+$$
+
+Cyclic coordinate permutation gives the other two axes. Clifford rotations preserve the least denominator, and one $p=5$ gate gives a divisor of $5D$. Starting at $D=1$, after $m$ such gates the denominator divides $5^m$, so $D=5^L$ costs at least $L$.
+
+For $L>0$ we have $a^2+b^2+c^2=D^2$. Modulo five the nonzero squares are $\pm1$. Three of them cannot sum to zero, and two zero coordinates would force all three to vanish modulo five, contrary to primitivity. Thus exactly one coordinate vanishes modulo five. Cycle the coordinates so that it is $a$.
+Modulo twenty-five, $b$ is invertible and $a^2,D^2$ vanish, so $r=c/b$ satisfies $r^2=-1$. The roots are $\pm7$. Indeed $7^2\equiv-1$ modulo $25$, so $25$ divides $(r-7)(r+7)$ and its two factors cannot both be divisible by $5$. For $r=7$ take $\varepsilon=-1$, giving $-3+4r$ and $-4-3r$ both zero modulo twenty-five. For $r=-7$ take $\varepsilon=1$, giving the same divisibility.
+Since $25\mid5a$, reduction gives a denominator at most $D/5$. The inverse gate can increase it by at most five, so the new denominator is exactly $D/5$. Descend to a signed coordinate pole, then reverse and invert the turns to synthesize $v$ in exactly $L$ gates.
+
+At positive depth the opposite turn about the same axis leaves a numerator nonzero modulo five, since the two transverse matrices sum to $-6I_2$, which is invertible modulo five. A turn about either other axis acts on one zero and one nonzero transverse residue with coefficients $\pm4$ or $-3$, again leaving a nonzero residue. Thus each such point has one descending and five ascending choices.
+Each pole has two turns that fix it and four that ascend to the first layer. An ascending endpoint has a unique descending turn, which identifies its predecessor and the ascending turn, so every new endpoint is counted once.
+For an explicit construction at arbitrary depth, repeat $R_{1+2j}$ from $\mathbf e_1$. The first turn ascends, and at each subsequent step the unique descending turn is the inverse of the turn just taken.
+
+Consequently the number of points of cost exactly $0$ is $6$, the number at cost $L\ge1$ is $24\cdot5^{L-1}$, and the number of cost at most $L$ is $6\cdot5^L$. To reproduce the counts with integers, enumerate pairs $(a,b)$ with $a^2+b^2\le D^2$ for each $D=5^L$. Take the signed integer square roots $c$ of $D^2-a^2-b^2$ and keep triples with $\gcd(a,b,c,D)=1$. At $L=0,1,2,3,4$ these sets agree point for point with the new layers obtained by applying the six turns breadth-first from the six poles.
+
+| Cost bound $L$ | $0$ | $1$ | $2$ | $3$ | $4$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sphere points of cost exactly $L$ | $6$ | $24$ | $120$ | $600$ | $3000$ |
+| Sphere points of cost at most $L$ | $6$ | $30$ | $150$ | $750$ | $3750$ |
+
+The target $t=(3,4,12)/13$ has least denominator divisible by $13$, so its exact cost in this alphabet is infinite. In general, a prime absent from all primitive gate norms is absent from each rotation matrix's denominators and from the least denominator of every word applied to $\mathbf e_1$.
+For a point $v$ of cost at most $L$, the positive number $1-v\cdot t$ has denominator dividing $13\cdot5^L$, giving a Euclidean distance of at least $\sqrt{2/(13\cdot5^L)}$. Density guarantees arbitrarily close approximations.
+For the rotor $q=2+2i-j+2k$ of squared norm $13$, the unit quaternion is $\widehat q=q/\sqrt{13}$ and one turn gives
+
+$$
+q i\bar q=3i+4j+12k,\qquad
+\widehat q\, i\,\overline{\widehat q}=(3i+4j+12k)/13.
+$$
+
+More generally, for a rational unit vector $t$ viewed as a pure imaginary quaternion, the ray $q=1-ti$ sends $i$ to $t$ because $qi=tq=i+t$. At $t=i$ this gives the identity. At the antipode $t=-i$ the formula gives zero, so use the half turn $q=j$ instead.
+
+At its integer depth $L$, the filling card above lists points of shortest word length at most $L$ from the single pole $\mathbf e_1$ using the six displayed $p=5$ letters alone. Its cumulative sphere point counts for $L=0,1,2,3$ are $1,5,25,125$. The turn of squared norm $13$ is drawn as a separate arc to the target. The next example compares the laboratory settings, where each letter counts toward depth.
+
 ::: {.example #ex-ch30-clifford-24-cage-vs-lps-p5-filling-audit title="Quantitative Audit: The 24-State Projective Octahedral Clifford Cage (p = 2) versus LPS p = 5 Spherical Filling"}
 Compare the projective quaternion subgroup generated solely by the axial $p = 2$ quarter-turn rotors $\{[1:\pm 1:0:0],\, [1:0:\pm 1:0],\, [1:0:0:\pm 1]\}$ against the $p = 5$ LPS six-generator tree $\{[1:\pm 2:0:0],\, [1:0:\pm 2:0],\, [1:0:0:\pm 2]\}$ when targeting the primitive Pythagorean state $\mathbf{q}_* = [0:3:4:12]$ (unit sphere point $\mathbf{n}_* = (\frac{3}{13}, \frac{4}{13}, \frac{12}{13}) \in S^2(\mathbb{Q})$, since $3^2 + 4^2 + 12^2 = 169 = 13^2$) (`manual derivation` / `NUM`):
 
