@@ -175,11 +175,11 @@ PR 在实际合并树上按相对第一父提交的文件变化选择任务；�
 5. **需要新定理时先上游、后回写。** 最强的正确陈述尚无冻结声明时，先在 `trureturing` 按其规则形式化并冻结（[theorem-formalize](skills/theorem-formalize/SKILL.md)），再回写本书；在此之前正文按现有证据标注，不提前升级标签。上游判定只是已有结果的改写、不新增声明的，正文保持 `手工推导` 或直接引用已有冻结声明。
 6. **逐条交代。** 每处实质更正在 PR 描述中按“原文 → 改后 → 为何为真 → 依据”列出，补引用与改标签分列；中文先改，英文同位置对齐，环境序列不变。可视化与静态图的图注随其页面一并修改，口径与正文一致。
 
-## 14. 已知外部形式化事实：黎曼猜想（RH）与狄利克雷广义黎曼猜想（GRH）
+## 14. 经典 RH 与狄利克雷 GRH 的冻结定理及原证明
 
 **经典黎曼猜想（RH）**与**全体狄利克雷 $L$ 函数的广义黎曼猜想（Dirichlet GRH）**均已有 Lean 证明。本书引用 `trureturing@dev` 中对应的冻结声明，并保留原版证明与独立重放的出处。
 
-2026 年 11 月 21 日，Lean 与 Mathlib 社群发表了由 Lean FRO 和 Mathlib Initiative 背书的联合声明，认证 Alpöge 对经典黎曼假设的命题与证明均正确。两种独立工具 `comparator` 和 `con-leche --compare` 均确认库中所证命题与仅导入 Mathlib 时陈述的 `RiemannHypothesis` 完全一致。[Lean 与 Mathlib 社群联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+2026 年 11 月 21 日，Lean 与 Mathlib 社群发表了由 Lean FRO 和 Mathlib Initiative 背书的联合声明，确认 Alpöge 的证明正确，且其结论正是 Mathlib 的经典黎曼猜想。两种独立工具 `comparator` 和 `con-leche --compare` 均确认库中所证命题与仅导入 Mathlib 时陈述的 `RiemannHypothesis` 完全一致。[Lean 与 Mathlib 社群联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [社群仓库中的终端声明](https://github.com/leanprover-community/riemann-hypothesis/blob/56213504fa5f5b758a85fd6d8aa19df1db58ce1b/src/Main.lean#L9)
 
 经典黎曼猜想与狄利克雷广义黎曼猜想的 Lean 形式化主仓库由 Lean 社群维护。[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
 
@@ -190,7 +190,7 @@ PR 在实际合并树上按相对第一父提交的文件变化选择任务；�
    - **Elliot Arledge 与 Luis Rivera（两套独立构建）**：二者导出的五定理归档文件具有逐字节一致的 SHA-256 校验和 `4301ce4828d397c728e87f3e6a1251aa42abe5e12809bb9e0b73cc3d33072e7e`，各自独立运行的 `nanoda` 均零错误通过全部 `1,484,729` 条声明，Rivera 并附公开的纯 Mathlib 挑战 `con-leche` 比对结果（[Arledge 回执](https://github.com/Infatoshi/rh-verification-receipts/blob/ac99f18cef21952de094234fab95db342ed16638/VERIFICATION_RESULT.txt) · [Rivera 校验和](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/export/main.ndjson.sha256) · [Rivera nanoda](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/nanoda/nanoda-out.txt) · [Rivera con-leche](https://github.com/chubakueno/riemann-lean-verification/blob/975074872445beee5af4ea2d8e296b4b59f1d592/evidence/con-leche-compare/compare-out-windows.txt)）。
    - **LUMI 超算团队**：全沙盒构建全部 `175,187` 个模块最终零失败（含 718 次重试），产出 `Main.olean` 的 SHA-256 为 `9146dfb4148e24d2252e04c50742f3e49dd126dfcc5006d10bf5f873ddf796ad`，与 MIT 构建完全一致（[LUMI 构建记录](https://github.com/aapolipponen/rh-lean-check-lumi/blob/82d91dbbd04d71f2cb45c3f2898f421b91c1c9d7/results/build-summary.json)）。
 3. **本书库的证据分级与写作口径**：
-   - 后续推导可直接引用参考库已经证明的算术定理。正文写明所用 Lean 声明及其在本书论证中推出的那一步。
+   - 后续推导直接引用参考库已证明的算术定理。经典 RH 已由 Lean 证明并冻结，正文、附录、图注、研究记录与 PR 说明一律按已证定理引用，禁止将它写成待成立的假设或开放问题。使用时写明冻结声明及其在论证中推出的那一步，例如“由经典黎曼猜想的冻结定理，黎曼 $\zeta$ 函数的每个非平凡零点都在临界线上”。下游冻结声明若有显式 `RiemannHypothesis` 参数，准确保留其陈述，并在实际零点的推论中说明该参数由冻结定理提供。用到文献中的 RH 蕴含式时，写清哪条定理提供 RH、哪条文献结果给出所用估计。另行标明读出或几何模型所需的前提。
    - `trureturing@dev` 的冻结模块 `D5.S3.Zeros.GRH` 提供 `riemannHypothesis : RiemannHypothesis`、`LFunction_eq_zero_re : DirichletLZerosOnLine` 和同模块中的右半平面非零性等声明。《量子计算的几何直觉》第 22 章通过对应的 `lean=` 引用给出绿色 `LEAN ✓` 定理条目。其余推论按自身证据适用第 4 节与第 13 节。[冻结声明](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [书中定理](books/quantum-geometry/zh/ch22-s04-critical-line-and-rh.md)
    - 正式出版物（`books/**`）严格遵守第 5 节的零模型标识铁律：只署名作者 Levent Alpöge、镜像仓库与独立内核重放证据，不写入任何语言模型或智能体名称。
 4. **严格范围边界（仍保持 `OPEN` 或 `MODEL` 的事项）**：上述证明只覆盖有理数域 $\mathbb{Q}$ 上的黎曼 $\zeta$ 函数与全部模 $N \ge 1$ 的狄利克雷 $L$ 函数。以下命题**不由** RH 与狄利克雷 GRH 推出，在本书库中继续严格保持各自身份：

@@ -348,7 +348,7 @@ This envelope permits dominated convergence on central windows satisfying the fo
 
 ### Pair-moment condition for actual zeta ordinates
 
-Under the existing RH interface, take all zeta zeros with $0<\gamma\le T$, using analytic multiplicities $m_\gamma$ and weights $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$. Put $W(T)=\sum_\gamma a_\gamma$, $w_\gamma=a_\gamma/W(T)$, and $P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$. Set $c=1/(2\pi)$. The Riemann–von Mangoldt counting asymptotic gives $N(T)-N(3T/4)\ge cT\log T/8$ for all sufficiently large $T$. In the upper band $3T/4<\gamma\le T$, the weight satisfies $a_\gamma\ge m_\gamma/(2T)$, so the band's total weight is at least $c\log T/16$. The harmonic mass asymptotic gives $W(T)\le c(\log T)^2$ and $W(T/2)\ge c(\log T)^2/16$.
+The frozen theorem [@conj-riemann-hypothesis] places the zeros on the critical line. Take all zeta zeros with $0<\gamma\le T$, using analytic multiplicities $m_\gamma$ and weights $a_\gamma=m_\gamma\gamma/(1/4+\gamma^2)$. Put $W(T)=\sum_\gamma a_\gamma$, $w_\gamma=a_\gamma/W(T)$, and $P_k(T)=\sum_{\gamma,\gamma'}w_\gamma w_{\gamma'}(\gamma-\gamma')^k$. Set $c=1/(2\pi)$. The Riemann–von Mangoldt counting asymptotic gives $N(T)-N(3T/4)\ge cT\log T/8$ for all sufficiently large $T$. In the upper band $3T/4<\gamma\le T$, the weight satisfies $a_\gamma\ge m_\gamma/(2T)$, so the band's total weight is at least $c\log T/16$. The harmonic mass asymptotic gives $W(T)\le c(\log T)^2$ and $W(T/2)\ge c(\log T)^2/16$.
 
 The normalized masses of the lower and upper bands are at least $1/16$ and $1/(16\log T)$ respectively, and frequency differences between the two bands have modulus at least $T/4$. Retaining the ordered pairs from the lower band to the upper band gives
 
@@ -432,7 +432,7 @@ Choose $L_n$ with $\eta_nL_n\to+\infty$ and $L_n\ge A_n/s_n$. Set $\varepsilon_n
 
 ### Short noncentral times for actual zeta ordinates
 
-Retain the actual harmonic weights defined above and write $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$. Under the existing RH interface, there is a fixed $L>1$ such that for $T\ge L$ and $1/T\le |t|\le1/L$,
+Retain the actual harmonic weights defined above and write $Z_T(t)=\sum_\gamma w_\gamma e^{i\gamma t}$. With RH supplied by the frozen theorem [@conj-riemann-hypothesis], there is a fixed $L>1$ such that for $T\ge L$ and $1/T\le |t|\le1/L$,
 
 $$
 1-|Z_T(t)|\ge\frac{\log(1/|t|)}{524288(\log T)^2}.
@@ -483,11 +483,11 @@ $$
 N(x,y)\ge\frac{(y-x)\log x}{8\pi}.
 $$
 
-[Short-window lower count](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.short_window_count_lower) Both estimates hold without an RH premise. Under the positive-ordinate RH interface, the latter is an actual multiplicity-weighted lower count for moving bands of logarithmic width. Turning these counts into a uniform bound for the Fourier phase deficit at longer times requires additional estimates of the favorable phase intervals and their joint weighted contribution.
+[Short-window lower count](lean:D5/S3/Weil/ZeroData/CumulativeRvmError.short_window_count_lower) Both estimates hold without an RH premise. Applying the critical-line theorem to the positive ordinates makes the latter an actual multiplicity-weighted lower count for moving bands of logarithmic width. Turning these counts into a uniform bound for the Fourier phase deficit at longer times requires additional estimates of the favorable phase intervals and their joint weighted contribution.
 
 ### Opposite phase arcs on reciprocal-logarithmic time windows
 
-Under the RH interface, there exist fixed $L>1$ and $b>0$ such that for $T\ge L$ and $16\pi/T\le|t|\le b/\log T$,
+Using [@conj-riemann-hypothesis] with the estimates below, there exist fixed $L>1$ and $b>0$ such that for $T\ge L$ and $16\pi/T\le|t|\le b/\log T$,
 
 $$
 1-|Z_T(t)|\ge\frac{1}{4096\log T}.
@@ -508,12 +508,12 @@ The uniform Landau estimate in the next section extends the phase bound from $b/
 
 ### From a uniform Landau bound to logarithmic times
 
-Under RH, let $F_V(t)=\sum_{0<\gamma\le V}m_\gamma e^{i\gamma t}$. Use the following four-term estimate in the transfer below. Its proof under RH follows from the contour calculation.
+Applying [@conj-riemann-hypothesis], let $F_V(t)=\sum_{0<\gamma\le V}m_\gamma e^{i\gamma t}$. Use the following four-term estimate in the transfer below. A contour calculation gives the bound using the critical-line theorem.
 $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+e^{|t|/2}(1+\log V)+\frac{\log V}{|t|}\right]
 \qquad(V>1,\ t\ne0).
 $$
-Gonek's uniform Landau formula supplies this premise at the literature level. With $x=e^{|t|}$, RH permits division of the zero sum by $\sqrt{x}$ to recover $F_V(|t|)$. The main term and nearest-prime-power error are both bounded by a constant times $V|t|e^{-|t|/2}$, using $\Lambda(x)\le\log x$ and the truncation by $V$ in the error. The other three terms follow from the two errors containing $x$ and the error as $x\to1$. Conjugation gives the estimate at negative times. [Gonek, Theorem 1, equation (3), pp. 92–93](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
+Gonek's uniform Landau formula supplies this premise at the literature level. With $x=e^{|t|}$, the critical-line location from [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) permits division of the zero sum by $\sqrt{x}$ to recover $F_V(|t|)$. The main term and nearest-prime-power error are both bounded by a constant times $V|t|e^{-|t|/2}$, using $\Lambda(x)\le\log x$ and the truncation by $V$ in the error. The other three terms follow from the two errors containing $x$ and the error as $x\to1$. Conjugation gives the estimate at negative times. [Gonek, Theorem 1, equation (3), pp. 92–93](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf)
 
 The rectangular contour separates the estimates that enter the uniform formula. With $x=e^{|t|}$, the first term of the right-edge bound after division by $\sqrt{x}$ is $O(V)$ because $\log(2x)/\sqrt{x}$ is bounded for $x>1$.
 
@@ -548,7 +548,7 @@ The zeta functional equation gives $-\zeta'(s)/\zeta(s)=\log(3/4+iu)+r(u)$ with 
 The left edge is oriented downward, so its normalized contribution to the contour integral with $\zeta'/\zeta$ is the integral in the theorem times $1/(2\pi)$. With $x=e^{|t|}$, division by $\sqrt{x}$ yields a term of order $V$ and a term bounded by a constant times $(1+\log V)/|t|$.
 
 ::: {.theorem #thm-ch34-landau-inclusive-cutoff title="Uniform bound for the inclusive zeta zero phase sum" lean="D5/S3/Weil/ZetaExplicit/LandauUniformCutoff.actual_cutoff_landau_envelope"}
-Assume RH. There is an absolute constant $C>0$ such that for every real $V>1$ and $t\ne0$,
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. There is an absolute constant $C>0$ such that for every real $V>1$ and $t\ne0$,
 
 $$
 |F_V(t)|\le C\left[V+e^{|t|/2}(1+|t|)^2+\frac{\log V}{|t|}\right].
@@ -556,7 +556,7 @@ $$
 :::
 
 ::: proof
-Set $x=e^{|t|}$. Choose a zero-free height at most $2$ above $V$. Keep the bottom edge at height $1$ and use the two preceding bounds on the vertical edges. The zeta functional equation extends the square-logarithmic bound from the right of the critical line to the entire top edge. The weighted argument principle counts the zeros inside the rectangle with analytic multiplicity. Under RH, each $x^\rho$ contains a common factor $\sqrt{x}$, which cancels when we recover the phase sum. The top contribution is bounded by a constant times $\sqrt{x}\log^2(V+9)$. If $x\le V$, this is bounded by a constant times $V$. If $x>V$, bound the logarithm in terms of $x$. The transfer back to $V$ crosses a window of bounded length with total analytic multiplicity $O(\log(V+9))$. The cutoff is empty for $1<V\le6$. Complex conjugation handles negative frequencies.
+Set $x=e^{|t|}$. Choose a zero-free height at most $2$ above $V$. Keep the bottom edge at height $1$ and use the two preceding bounds on the vertical edges. The zeta functional equation extends the square-logarithmic bound from the right of the critical line to the entire top edge. The weighted argument principle counts the zeros inside the rectangle with analytic multiplicity. By [@conj-riemann-hypothesis], each $x^\rho$ contains a common factor $\sqrt{x}$, which cancels when we recover the phase sum. The top contribution is bounded by a constant times $\sqrt{x}\log^2(V+9)$. If $x\le V$, this is bounded by a constant times $V$. If $x>V$, bound the logarithm in terms of $x$. The transfer back to $V$ crosses a window of bounded length with total analytic multiplicity $O(\log(V+9))$. The cutoff is empty for $1<V\le6$. Complex conjugation handles negative frequencies.
 :::
 
 The four-term bound above follows by adding the nonnegative term. This controls the norm of the whole phase sum. Gonek’s Theorem 1 gives the explicit prime-power main term.
@@ -571,7 +571,7 @@ $$
 The Lean theorem verifies this transfer with the uniform estimate as an explicit premise. [Logarithmic-time harmonic deficit](lean:D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLandauWindowTransfer.harmonic_landau_window_deficit)
 
 ::: {.theorem #thm-ch34-zeta-harmonic-collision-limit title="Gaussian collision limit for harmonic-weighted zeta zeros" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHLogarithmicCollisionLimit.harmonic_zeta_collision_limit"}
-Assume the Riemann hypothesis (RH) in Mathlib’s formulation. If $\zeta(s)=0$, $s\ne1$, and $s\ne-2(k+1)$ for every natural number $k$, then $\operatorname{Re}s=1/2$. Also assume the uniform estimate above for some fixed $C>0$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$ and set $s_n=\sqrt{nP_2(T_n)/2}$. If $\eta_n$ is eventually positive, $\eta_n/s_n\to0$ and $\eta_n\log T_n\to\infty$, then
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. In Mathlib’s formulation, if $\zeta(s)=0$, $s\ne1$, and $s\ne-2(k+1)$ for every natural number $k$, then $\operatorname{Re}s=1/2$. Also assume the uniform estimate above for some fixed $C>0$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$ and set $s_n=\sqrt{nP_2(T_n)/2}$. If $\eta_n$ is eventually positive, $\eta_n/s_n\to0$ and $\eta_n\log T_n\to\infty$, then
 
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
@@ -600,7 +600,7 @@ m_\gamma m_{\gamma'}\frac{4\cos\bigl(t(\gamma-\gamma')\bigr)}
 $$
 
 ::: {.theorem #thm-ch34-zeta-harmonic-critical-collision-limit title="Conditional Gaussian collision limit at critical resolution" lean="D5/S3/Weil/Mertens/IntegratedExplicit/PrimePower/SublinearOrder/RHCriticalCauchyThreshold.harmonic_zeta_critical_collision_limit_of_cauchy_cap"}
-Assume RH in Mathlib’s formulation. Let $c=1/(2\pi)$ and assume there is a fixed $\kappa<2\pi c^2$ such that for each fixed $A>1$ and all sufficiently large $Y$, $G_Y(t)\le\kappa Y\log^2 Y$ uniformly on $\log Y\le |t|\le A\log Y$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$. Use the same harmonic weights, $W(T_n)$, and $s_n=\sqrt{nP_2(T_n)/2}$ as above. Assume $\eta_n/s_n\to0$ and there is an $a>0$ with $\eta_n\log T_n\ge a$ eventually. Then
+The formal statement takes a `RiemannHypothesis` argument, supplied by [@conj-riemann-hypothesis]. Let $c=1/(2\pi)$ and assume there is a fixed $\kappa<2\pi c^2$ such that for each fixed $A>1$ and all sufficiently large $Y$, $G_Y(t)\le\kappa Y\log^2 Y$ uniformly on $\log Y\le |t|\le A\log Y$. Let $T_n\to\infty$ with $(\log T_n)^2/n\to0$. Use the same harmonic weights, $W(T_n)$, and $s_n=\sqrt{nP_2(T_n)/2}$ as above. Assume $\eta_n/s_n\to0$ and there is an $a>0$ with $\eta_n\log T_n\ge a$ eventually. Then
 $$
 \frac{s_n E_n(\eta_n)}{\eta_n W(T_n)^{2n}}\longrightarrow\frac1{\sqrt\pi}.
 $$
@@ -617,7 +617,7 @@ Take $R=\delta Y$ with $\delta>0$ small enough that $\kappa<2\pi c^2/(1+2\delta)
 For each fixed $A>1$, the normalized integral through $A\log T_n$ tends to the central Gaussian constant. For sufficiently large $A$, relative truncation bounds the remaining fraction by $64/(aA)$. At any fixed resolution multiple $\lambda\eta_n$ with $\lambda>0$, the lower-bound parameter becomes $\lambda a$ and the bound is $64/(\lambda aA)$. Choosing $A$ arbitrarily large before taking the limit in $n$ lets the two secants at neighboring resolutions recover the inclusive hard-band limit. The full proof is checked by the Lean kernel.
 :::
 
-This threshold includes the uniform condition $G_Y(t)=o(Y\log^2 Y)$, which would follow from Montgomery's pair-correlation conjecture. The long-band threshold for actual $\zeta$ zeros remains an arithmetic premise of this theorem. The result includes $\eta_n\log T_n\to a$ for $0<a<\infty$. For fixed finite support and fixed positive variance, the occupation-diagonal bound below gives a finer-resolution regime in which the normalized Fejér moment diverges. Under RH and the finer asymptotic in Conjecture 5, Ford–Soundararajan–Zaharescu’s Theorem 1.4 gives phase cancellation. Theorem 1.3 then gives the short-interval prime consequence. Lemma 1 bounds the phase sum using differences of translated centered pair sums. [§1 and Theorems 1.3–1.4](https://arxiv.org/html/0805.2745v3#S1) · [Lemma 1](https://arxiv.org/html/0805.2745v3#Thmlemma1)
+This threshold includes the uniform condition $G_Y(t)=o(Y\log^2 Y)$, which would follow from Montgomery's pair-correlation conjecture. The long-band threshold for actual $\zeta$ zeros remains an arithmetic premise of this theorem. The result includes $\eta_n\log T_n\to a$ for $0<a<\infty$. For fixed finite support and fixed positive variance, the occupation-diagonal bound below gives a finer-resolution regime in which the normalized Fejér moment diverges. Using the proved Riemann Hypothesis and assuming the finer asymptotic in Conjecture 5, Ford–Soundararajan–Zaharescu’s Theorem 1.4 gives phase cancellation. Theorem 1.3 then gives the short-interval prime consequence. Lemma 1 bounds the phase sum using differences of translated centered pair sums. [§1 and Theorems 1.3–1.4](https://arxiv.org/html/0805.2745v3#S1) · [Lemma 1](https://arxiv.org/html/0805.2745v3#Thmlemma1)
 
 ::: {.theorem #thm-ch34-montgomery-bounded-count-upper title="A uniform pair-sum upper bound from bounded count discrepancy" lean="D5/S3/Analytic/Oscillation/MontgomeryCountUpper.pairSum_le_of_bounded_discrepancy"}
 Take any locally finite spectrum of positive ordinates with positive integer multiplicities. Use the inclusive count $N(Y)$ and the ordered pair sum $G_Y(t)$ above, and let $c=1/(2\pi)$. If there is a constant $D$ such that $|N(Y)-cY(\log(cY)-1)|\le D$ for all sufficiently large $Y$, then for each $\varepsilon>0$ the bound
@@ -651,7 +651,7 @@ Let $N_\zeta(T)$ count the nontrivial zeros with $0<\operatorname{Im}\rho\le T$,
 There are only finitely many zero ordinates in $(T,T+1]$. In a short open interval immediately to the right of $T$, there are no zero ordinates and the count equals $N_\zeta(T)$. Taking the right limit preserves the bound and includes the full multiplicity at the cutoff. The full proof is checked by the Lean kernel.
 :::
 
-**Manual derivation.** Under RH, equation (1) and Theorem 2 of Carneiro, Chandee and Milinovich give $|N_\zeta(T)-M(T)|\le C\log T/\log\log T$ at sufficiently large heights away from zero ordinates, for some constant $C$. This envelope is continuous at sufficiently large heights, so the right-limit theorem extends it to every sufficiently large inclusive cutoff. The actual ζ ordinates therefore satisfy the sublogarithmic condition, and the uniform pair-sum bound applies. The critical collision theorem still requires a fixed coefficient strictly below $2\pi c^2$ on the long bands. [Equation (1) and Theorem 2](https://arxiv.org/abs/1309.1526)
+**Manual derivation.** Applying [@conj-riemann-hypothesis], equation (1) and Theorem 2 of Carneiro, Chandee and Milinovich give $|N_\zeta(T)-M(T)|\le C\log T/\log\log T$ at sufficiently large heights away from zero ordinates, for some constant $C$. This envelope is continuous at sufficiently large heights, so the right-limit theorem extends it to every sufficiently large inclusive cutoff. The actual ζ ordinates therefore satisfy the sublogarithmic condition, and the uniform pair-sum bound applies. The critical collision theorem still requires a fixed coefficient strictly below $2\pi c^2$ on the long bands. [Equation (1) and Theorem 2](https://arxiv.org/abs/1309.1526)
 
 At a finite cutoff, expand multiplicities into distinct copies and choose pairs with disjoint endpoints whose ordinates are at distance at most one. Let $C(u)$ count the retained copies within distance one of the first endpoint $\gamma_u$. The ordered sum above satisfies
 $$
@@ -781,7 +781,7 @@ Then for every real $D$ and $H_0$ there is a real $H\ge H_0$ with $|N(H)-F(H)|>D
 Fix a real Schwartz function $g$ with Fourier support in $[-1,1]$ and test the band profile against $p=|\widehat g|^2$. Then $p$ is continuous, bounded, integrable, and zero outside the band. For large $H$ we have $L>0$. Since $\int_{\mathbb R}e^{-2L|\alpha|}\,d\alpha=1/L$, the error contributes at most $B\|p\|_\infty/L+e(H)\|p\|_1$ to the tested integral. Both terms vanish. In the normalized peak integral substitute $v=L\alpha$ to obtain the integrand $e^{-2|v|}p(v/L)$. Continuity and dominated convergence give the peak contribution $p(0)$ in the limit. The variance limit and the variance bound under bounded count discrepancy from the preceding proof therefore apply. The full proof is checked by the Lean kernel.
 :::
 
-Formula (1.4) of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh supplies the two error terms with $e(H)=O(L^{-1/2})$. Their statistic uses complex zero differences. With the zeros on the critical line by the Riemann hypothesis, swapping the members of each ordered pair reduces it to the ordinate cosine sum. Evenness extends the estimate from $[0,1]$ to $[-1,1]$. With that identification, the discrepancy of the zeta zero count from the two-term main term is unbounded on every real tail. The collision theorem still requires a separate bound on the longer band. [Unit-band formula, (1.1)–(1.4)](https://arxiv.org/html/2306.04799v1#S1.E4)
+Formula (1.4) of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh supplies the two error terms with $e(H)=O(L^{-1/2})$. Their statistic uses complex zero differences. With the zeros on the critical line by [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), swapping the members of each ordered pair reduces it to the ordinate cosine sum. Evenness extends the estimate from $[0,1]$ to $[-1,1]$. With that identification, the discrepancy of the zeta zero count from the two-term main term is unbounded on every real tail. The collision theorem still requires a separate bound on the longer band. [Unit-band formula, (1.1)–(1.4)](https://arxiv.org/html/2306.04799v1#S1.E4)
 
 ### Occupation diagonal lower bound for finite support
 
