@@ -123,6 +123,23 @@ $$
 $$
 At $r=0$, $\alpha'(0)=1/3$. Write $B_0=m\rho_0(0)H_0(0)$. The two partial derivatives of the first kernel at the origin contribute $B_0/3$ apiece, so their signed sum is $2B_0/3$ or $0$. The second kernel has partial derivative $B_0$. After division by the coefficient of $q(r)$, the delay coefficient in the bound therefore tends to $1/9$ or $1/3$, respectively. For each fixed $m$ it is at most $1/2$ for small $r$. On such an interval the supremum of $|q|$ is bounded above by itself times $1/2+C_mr$, so $q$ vanishes near $0$. Once $q$ vanishes on $[0,r_0]$, the delayed term vanishes on $[0,\min(R,r_0/\kappa)]$, and the integral inequality forces vanishing there. Repetition gives $q=0$ on $[0,R]$ for every $m>0$. Each angular great circle then has only the constant Fourier coefficient. Any two angular directions lie on one such circle, so $G$ and $n$ depend only on $u$ throughout the belt.
 
+### Can all the original comparisons miss a smooth angular variation? {#ou-clairaut-original-lapse-nonuniqueness}
+
+`ARGUED`. Consider the original one-turn and two-turn pair at every sufficiently small scale and every rotation. There is a smooth static lapse that gives the same arrival proper time on the two routes for every such comparison, while its angular dependence persists arbitrarily close to the waist. Use only a first spherical harmonic, writing $G(u,\omega)=G_0+g(u)(\omega\cdot e_0)$ for a fixed unit direction $e_0$. On every oriented great circle the angular factor is a first harmonic. Its difference at the two route azimuths is a constant depending on the rotation and mean azimuth times $\sin d_a(u)$. Thus all those comparisons reduce to the same radial equation.
+
+For $r=b(a)$, write $a=\alpha(r)$. Let $K_1(r,u)$ and $K_2(r,u)$ be the preceding middle and last kernels $\rho_a(u)\sin d_a(u)$. Put $f(s)=\exp(-1/s^2)$ on the negative meridian side, so $g(-s)=f(s)$ for $s>0$, and set $f(0)=0$. On the positive side seek $g(s)=q(s)$. The radial reading is
+$$
+I_+(q)(r)+I_-(f)(r)
+=\int_0^{\alpha(r)} K_1(r,s)q(s)\,ds
++\int_{\alpha(r)}^r K_2(r,s)q(s)\,ds
++\int_0^{\alpha(r)} K_1(r,-s)f(s)\,ds.
+$$
+The kernels in the first two integrals agree at the split and the last-leg kernel vanishes at $s=r$. Therefore $I_+''(q)=Bq+Dq\circ\alpha+\mathcal A q$ with $B=\rho_a(r)H_a(r)>0$ and a piecewise integral operator $\mathcal A$. At the origin the $r$-derivatives of $K_1,K_2$ are $B(0)/3,B(0)$, respectively. This gives $D/B\to-2/9$ because $\alpha'(0)=1/3$. On a sufficiently short fixed interval, $\|\mathcal A/B\|$ is small in the supremum norm. The equation $I_+''(q)=-I_-''(f)$ therefore has a unique continuous solution by contraction.
+
+That solution is smooth and has all derivatives zero at $0$. To see this, put $Tq=-(D/B)q\circ\alpha-\mathcal A q/B$. For each $k$, equip $C^k$ with the norm $\sum_{j=0}^k\eta^j\|q^{(j)}\|_\infty$. Choose the interval short enough that $\alpha'<1$ and the undifferentiated operator has norm below $1$. In order $j\ge1$ the only term containing $q^{(j)}$ has coefficient $-(D/B)(\alpha')^j$, bounded in magnitude below $1$. Terms from movement of integration limits contain at most $q^{(j-1)}$, and integrals contain only $q$. All lower-order terms in the differentiated equations then carry a positive power of $\eta$. For each fixed $k$, sufficiently small $\eta>0$ makes $T$ a contraction. The closed subspace of functions with all derivatives through order $k$ zero at $0$ is preserved by $T$. The forcing $-I_-''(f)/B$ belongs to that subspace because $f$ has all derivatives zero there and $\alpha(0)=0$. Uniqueness in the continuous space identifies these solutions for all $k$. The positive and negative sides of $g$ thus fit smoothly.
+
+The combined reading and its first derivative vanish at $r=0$, so the zero second derivative makes the reading identically zero. Choose $G_0>\|g\|_\infty$ and set $n=v\sqrt{G^2+c^{-2}}$ to realize the field at the common timelike speed. On the negative meridian side $f(s)>0$ for every $s>0$, so stationary rates vary with angular position at points arbitrarily close to the waist.
+
 ### How does arrival noise limit angular clock-rate recovery? {#ou-clairaut-reflected-lapse-noise}
 
 `ARGUED`. Fix one angular Fourier mode $m>0$, one reflection parity, and a sufficiently short measurement interval $[0,R_m]$ in the preceding construction. Let $q$ be the radial profile of that mode and write $J(r)$ for the corresponding normalized arrival difference. Suppose $\|q\|_{C^\beta}\le L$, where $0<\beta\le1$ and the norm includes the supremum, and that each reading of $J(r)$ has absolute error at most $\delta$. As $\delta/L\to0$, the optimal worst-case supremum error for $q$ has order
