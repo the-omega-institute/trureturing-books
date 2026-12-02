@@ -951,6 +951,14 @@ Choosing the four internal labels independently and uniformly given the two cose
 
 Divide a full tick into $n$ equal steps with independent fresh address pairs. The minimum mutual information between the complete left and right address sequences is $n[\log2-h(s_{1/n})]$. The minimum per step tends to $\log2$, while the number of nonmatching coset draws in a full tick is binomial with parameters $n$ and $2(1-4^{-1/n})/3$. It converges to a Poisson law of mean $(2/3)\log4$. These counts measure the dependence needed to choose gates and the number of actual moves between the three cosets, respectively.
 
+<a id="mirror-arc-coherent-half-gates-memory-cut"></a>
+
+**When the [two half ticks](#mirror-arc-native-fractional-clock-gate-law) are implemented coherently, can a record made at their midpoint change the endpoint reading?** `MODEL` At each step prepare the address control with amplitudes $\sqrt{p_{lr}}$, apply the controlled rotor gate, and project the control back onto the same preparation. On success, the unnormalized program operator is $K_t=\sum p_{lr}U_{lr}$. Thus the operator for success at both half ticks is $K_{1/2}^2=K_1$, exactly the operator for success at one full tick. The retention probability and unnormalized final state agree for every input, including one entangled with an external reference.
+
+`ARGUED` Start at the identity program and let $|j\rangle$ denote the normalized uniform state in each coset. After the first successful half tick the unnormalized vector is $(2/3,1/6,1/6)/2$, with squared norm $1/8$. On this three-dimensional span the second half tick has diagonal entries $2/3$ and off-diagonal entries $1/6$, giving each column squared norm $1/2$. If the intermediate coset $j$ is copied to orthogonal memory states and that record is ignored, the three branch probabilities add. Both projections succeed with probability $(1/8)(1/2)=1/16$. Without the record the probability is $3/32$.
+
+More generally associate $|j\rangle$ with a unit memory state $|m_j\rangle$ and give all distinct memory states the same real overlap $\lambda$. The diagonal contribution is still $1/16$, and every interference term is multiplied by $\lambda$. The probability of success at both steps becomes $(2+\lambda)/32$. The three-state Gram matrix has eigenvalues $1+2\lambda,1-\lambda,1-\lambda$, so the full range $-1/2\le\lambda\le1$ is achievable. How the intermediate record distinguishes paths thus selects a final count that tests equivalence between one tick and two half ticks.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
