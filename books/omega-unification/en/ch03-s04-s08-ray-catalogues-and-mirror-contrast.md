@@ -764,6 +764,23 @@ $$
 $$
 At this one time setting, every pair of population return intervals is separated by more than $0.09198$. If the observed frequency differs from its true probability by less than $0.0459$, choosing the nearest interval identifies the preparation. Under ideal projection and independent repetitions, 880 return bits suffice for error probability below $5\%$, since $2\exp(-2\cdot880\cdot0.0459^2)<0.05$. This is a sufficient sample budget. [Complete spectral mass bound](#mirror-native-paired-heights-at-log-four)
 
+<a id="mirror-quarter-bridge-mixture-two-times"></a>
+
+**How can terminal-component returns estimate the fractions of all three preparations?** `MODEL` In each trial choose one of the [three preparations](#mirror-quarter-native-zero-clock-three-returns) with fixed probabilities $(w_0,w_1,w_2)$. In order these are terminal observation with a retained ordinate, midpoint projection with retention, and midpoint projection with a redraw. Use the same fractions at both durations and the preceding conditional calibrations for spectral draws and projections. For half-duration $t_q=\log(q)/3$ put $f=F(\log q),g=F(\log(q^2))$. The three pure terminal return rates are
+$$
+ P_{0q}=(5+4g)/9,\quad P_{1q}=(15+8f+4g)/27,\quad P_{2q}=(9+2(1+2f)^2)/27 .
+$$
+At one duration the reading leaves a free direction in the interior of the two-dimensional weight simplex. At two durations set $a_q=P_{0q}-P_{2q}$, $b_q=P_{1q}-P_{2q}$ and subtract the redraw reference from each measured return rate $y_q$ to obtain $z_q=y_q-P_{2q}$. Write the two rows $(a_q,b_q)$ as $(a,b),(c,d)$ and the corresponding centered readings as $z,z'$. For $D=ad-bc\ne0$ the inverse is
+$$
+ \widehat w_0=(dz-bz')/D,\quad \widehat w_1=(az'-cz)/D,\quad
+ \widehat w_2=1-\widehat w_0-\widehat w_1.
+$$
+With exact spectral calibration and absolute error at most $\delta$ in each return rate, every weight has error at most $K\delta$. The exact maximum-norm gain of this linear error map is $K=\max\{|d|+|b|,|c|+|a|,|c-d|+|a-b|\}/|D|$, including the third weight obtained by normalization.
+
+`CERT` Fix the first setting at $q=2$. For the complete width-one spectrum, choosing $q=3$ for the second row gives $-0.00772<D<-0.00296$ and $54.24<K<150.04$. Choosing $q=121=11^2$ gives second-row pure return rates in $(0.47437,0.48007)$, $(0.59452,0.60031)$ and $(0.48814,0.49382)$, respectively, with $0.02074<D<0.02402$ and $K<10.88$. Both settings independently sample the same mechanism mixture. The first duration separates the three pure mechanisms, and the second supplies the extra row needed to identify their fractions.
+
+For replication, use the first 10142 positive heights with radius $3\cdot10^{-9}$ in the cosine numerators of $F$ and apply the preceding omitted-mass bound to each numerator. Evaluate $a_q=(4+12g-8f-8f^2)/27$, $b_q=(4+4g-8f^2)/27$ and $a_q-b_q=8(g-f)/27$ directly before enclosing the determinant and $K$. If only this prefix normalized on itself is used to calibrate the $(2,121)$ templates, its inverse gain is below $9.765$. Enclosing the differences between all six prefix and full-spectrum pure probabilities gives an absolute discrepancy below $0.00331$ for each. Nonnegative mixing carries that same bound to each return rate. Using the prefix inverse on full-spectrum data therefore gives weight errors at most $9.765(\delta+0.00331)$. The first term accounts for measurement error and the second for the finite calibration table. [Height table and full-spectrum tail bound](#mirror-quarter-native-zero-clock-three-returns)
+
 <a id="mirror-native-bridge-signed-revival"></a>
 
 **Can the endpoint distinguish two evolutions that agree on every sequence of component records?** `MODEL` Compare two actions on the [24 signed stations](#mirror-quarter-native-bridge-observation). The bilateral gate $Vx=\bar Hx\bar H$ satisfies $V^3=I$. Left multiplication $Sx=Hx$ satisfies $S^3=P$, where $P|x\rangle=|-x\rangle$ interchanges antipodes. Both advance the component label by one. For $Z=V,S$ choose the Hamiltonian $aA+b(Z+Z^{-1})$. Start within one component and initially allow only projective component readings.
