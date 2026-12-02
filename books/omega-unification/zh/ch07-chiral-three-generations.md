@@ -342,7 +342,7 @@ $$
 
 对最优类的六个站对，若第五条边把四环的荷接到极点，取等时两盒在极点都读到零。其余 149 类普通异轨四环可利用严格交叠余量混入少量平凡特征，使极点强度为正。若极点边读取新荷，该荷可直接取平凡特征。
 
-因此固定四项或五项的最优门槛同为 $\varepsilon_*$。低于此值，上述四项保证判别，达到此值时任一至多五项的方案都可能重合（手工推导与区间证书，`ARGUED` / `CERT`）。 [完整推导与谱投影包围](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7269037725) · [有理复算程序与输出](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7270121164)
+因此固定四项或五项的最优门槛同为 $\varepsilon_*$。低于此值，上述四项保证判别，达到此值时任一至多五项的方案都可能重合（手工推导与区间证书，`ARGUED` / `CERT`）。 [完整推导与谱投影包围](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7269037725) · [有理复算程序与输出](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7270121164) 在同一制备和增益模型下，再在 $k=(13,23,13)$ 读取荷 $2,-4$ 的两项强度，得到两个共享布居的交叉比。这个固定六项方案的首个相容误差严格介于 $0.0007807352$ 与 $0.0007807356$ 之间（手工推导与区间证书）。因此它的容误门槛高于任一固定四项或五项方案。 [共享布居与有理包围](appendix-a-shell-projection.md#sec-ou-appa-three-station-charge-mix)
 
 **固定三缺站布局的全环面恢复（`CERT`）。** 保留极点，固定失去 $(1,29,5)$、$(7,17,23)$ 与 $(23,13,13)$。在整个共同双钟环面及 $0\leq\delta\leq10^{-8}$ 内，十六个读数的最小奇异值严格大于 $2.9\times10^{-7}$，输入基取五荷三个循环特征的单位范数轻线。因此，无论普通站在何处相消，极点都能补足这一布局的读数。区间复算先用三角多项式近似轻线，再在每个角盒用同一个左逆候选控制插值矩阵，最后扣除插值、舍入和谱投影误差。三个缺站一起循环轮换时下界相同。[全环面区间证书与复算](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7238769348)
 

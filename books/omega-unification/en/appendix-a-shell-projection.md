@@ -72,6 +72,49 @@ If the apparatus must choose all references before it takes a reading, how many 
 
 Two fixed references with rows $(1,0),(0,1)$ therefore suffice. Rows $(1,0),(1,2)$ leave two pairs, represented by $(0,\pi/2)$ and $(\pi,\pi/2)$ together with their conjugates. One preset reference always leaves a continuous ambiguity across possible preparations. The adaptive measurement above avoids this by selecting its row after reading the three unshifted cosines.
 
+The path swaps distinguish the orientation of the two clock angles with a known phase reference. For intensities, unknown gains and charge populations change what can be distinguished. Two cross-ratios from three stations then provide the comparison.
+
+## Mixed intensities at three stations and two charges {#sec-ou-appa-three-station-charge-mix}
+
+For a second way to distinguish clock backgrounds, use the two angular boxes, common spoke deficit, and cyclic-diagonal populations of [Chapter 7](ch07-chiral-three-generations.md#sec-ch07-spectral-gap). Let $P_q$ project onto the three-dimensional light band, and let $Q_\ell$ project onto the $\omega^\ell$ eigenspace of the station cycle $Ue_v=e_{(v_2,v_3,v_1)}$, where $\omega=e^{2\pi i/3}$. The pure intensities are $T_{rq\ell}=(P_qQ_\ell)_{rr}$. Write $i,j,k$ for the three stations in order. For each charge, $(s,t)=(I_{iq}/I_{jq},I_{kq}/I_{jq})$ ranges over the convex hull of the three points $(T_{iq\ell}/T_{jq\ell},T_{kq\ell}/T_{jq\ell})$. The convex weights are proportional to $\pi_{q\ell}T_{jq\ell}$. Conversely, divide each convex weight by $T_{jq\ell}$ and normalize to recover the populations.
+
+Write $R=(s_{B,2}/s_{B,-4})/(s_{A,2}/s_{A,-4})$, $S=(t_{B,2}/t_{B,-4})/(t_{A,2}/t_{A,-4})$, and $F=(1+\varepsilon)/(1-\varepsilon)$. The three-station, two-charge gain elimination in Chapter 7 gives the compatibility condition $\max(1,R,S)/\min(1,R,S)\le F^4$ for a fixed pair of candidates. Compatibility therefore requires $R^{758}S\le F^{3036}$. Enclose each pure ratio point coordinatewise. Let $L_{Xq}$ be the minimum of $s^{758}t$ on the hull of the three lower corners and $V_{Xq}$ its maximum on the hull of the upper corners. The objective increases in each coordinate. Enumerate the three edges and their endpoints to find the extrema. On an edge $(s+u\Delta s,t+u\Delta t)$ a stationary point satisfies $758\Delta s\,t+s\Delta t+759u\Delta s\Delta t=0$.
+
+Take logarithms of the entrywise ratios of the two nominal arrays and write $d_r$ for the difference between charges in row $r$. The two invariants are $d_i-d_j=\log R$ and $d_k-d_j=\log S$. A change in relative charge gain translates all three $d_r$ by the same amount, so their range determines the error after quotienting by station and charge gains. Shift the charge difference by $-(\max d_r+\min d_r)/2$, then use each station gain to make the two residuals in its row opposite. The minimum possible maximum absolute entrywise residual is $(\max d_r-\min d_r)/4$. A common record requires overlap of the two error intervals in every entry, which is equivalent to this residual being at most $\log F$.
+
+Use the directed edge phases for the nineteen stations in Chapter 7. All three softened spokes have weight $1-\delta$, and omissions apply only to the readout. Put $X=(9.1425I-L_q)/32$. The spectral gap gives $1/80<|x|\le1$ for every spectral value. Iterate $g(x)=(3x-x^3)/2$ twenty-three times from $X$, take $(I+g^{\circ23}(X))/2$, multiply by $Q_\ell=(I+\omega^{-\ell}U+\omega^{-2\ell}U^2)/3$, and take the diagonal. Below $1/2$, the absolute spectral values grow by at least $11/8$ per step. They exceed $1/2$ after fourteen steps, and the final nine use $1-g(x)^2\le(1-x^2)^2$. Truncate each complex component toward zero on the $10^{-56}$ grid. Compute geometric phases by integer square roots and clock phases by Taylor polynomials of degree $120$ with remainder below $7^{121}/121!$. The input and each iteration have operator rounding error below $1000\cdot10^{-56}$. On matrices of norm at most $1.01$, the Lipschitz constant of $g$ is below $4$. With character-phase rounding included, each computed intensity has error below $e=10^{-35}$.
+
+At each angular center and $\delta=D/2$, compute the intensities and their central differences with step $\tau=D/4$, where $D=10^{-8}$. Each clock edge class is three two-leaf stars, and the common-deficit derivative has norm at most $4$. Set $v=(3|q|/2,3|q|/2,4)$ and $b=(3q^2/2,3q^2/2,0)$. Integrating products of two and three resolvents along the spectral dividing line $9.1425+iy$ gives the entrywise Hessian bound $H_{ij}=4v_iv_j+2b_i\mathbf 1_{i=j}$. Let $\rho=(h_X,h_X,D/2)$. At an offset $\Delta$ from the center, each true intensity equals its computed central value plus the linear term from the central differences, with remainder bounded in absolute value by
+
+$$
+E=e+\sum_a\rho_a(e/\tau+H_{aa}\tau/2)+\tfrac12\sum_{a,b}\rho_a\rho_b H_{ab}.
+$$
+
+For a pure ratio $a/b$, take the central ratio $r=\hat a/\hat b$ and use $a/b-r=(a-rb)/b$ to combine the differences from both entries. If $A_j,B_j$ are the computed differences for these entries and $\underline b=\hat b-\sum_j\rho_j|B_j|-E>0$, the ratio deviates by at most $\bigl[\sum_j\rho_j|A_j-rB_j|+(1+r)E\bigr]/\underline b$. Both entries use the same $\Delta$. Round the ratio endpoints outward to $10^{-15}$.
+
+The table gives the closed endpoints for the pure ratios in units of $10^{-15}$. The entries for each box and charge are ordered by character $0,1,2$.
+
+| Box and charge | Character | Interval for $s$ | Interval for $t$ |
+|---|---|---|---|
+| $(A,2)$ | $0$ | $[1000954705532611,1000954705723876]$ | $[972587860539164,972587866410887]$ |
+| $(A,2)$ | $1$ | $[1001300628190514,1001300628532638]$ | $[51511917573401,51511924155264]$ |
+| $(A,2)$ | $2$ | $[1003999010752806,1003999011709216]$ | $[69134498969091,69134519340814]$ |
+| $(A,-4)$ | $0$ | $[1003135200032234,1003135200645375]$ | $[899896311841177,899896331740435]$ |
+| $(A,-4)$ | $1$ | $[1024556011690365,1024556018161632]$ | $[399842431136913,399842619479796]$ |
+| $(A,-4)$ | $2$ | $[1002249490091976,1002249490770569]$ | $[184033083560662,184033104107046]$ |
+| $(B,2)$ | $0$ | $[1003066376205264,1003066376236942]$ | $[438155487661336,438155488656195]$ |
+| $(B,2)$ | $1$ | $[1001219461484436,1001219461560721]$ | $[1307876904272342,1307876907802702]$ |
+| $(B,2)$ | $2$ | $[1003954839635594,1003954839825723]$ | $[5514615394974455,5514615406841296]$ |
+| $(B,-4)$ | $0$ | $[993930880416083,993930880484874]$ | $[795211374082026,795211376421199]$ |
+| $(B,-4)$ | $1$ | $[947329769658119,947329770826705]$ | $[2288272031155150,2288272089770945]$ |
+| $(B,-4)$ | $2$ | $[994850820656768,994850820821357]$ | $[367776205708107,367776209189738]$ |
+
+$$
+R^{758}S\ge \frac{L_{B,2}L_{A,-4}}{V_{A,2}V_{B,-4}}>114.505778>F^{3036}\qquad(\varepsilon=0.0007807352).
+$$
+
+At both angular centers take $\delta=D/2$ and the convex weights $(357975,0,642025)/10^6,(0,0,1),(0,1,0),(565141,0,434859)/10^6$ in the order $(A,2),(A,-4),(B,2),(B,-4)$. The rational enclosures give $1<R,S<1.00626543203<F^4$ at $\varepsilon=0.0007807356$, so gains and entrywise errors can match the readings. Both endpoint comparisons are strict. Compactness of the boxes and population simplices gives a first compatibility error strictly between the endpoints.
+
 ## Double-clock flavor averages and charged shell filling {#ou-shell-clock-flavor-and-filling}
 
 The [five-charge shell analysis](ch07-chiral-three-generations.md#sec-ch07-spectral-gap) supplies the two clock phases, flavor observables and mass ordering for these calculations.

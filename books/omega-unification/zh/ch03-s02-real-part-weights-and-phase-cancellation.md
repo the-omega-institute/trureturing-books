@@ -49,6 +49,23 @@ $$
 
 沿用带宽为一、积分为一的偶核 $K(u)=\frac{3}{8\pi}(\sin(u/4)/(u/4))^4$。设 $q(u)=\mathbf1_{u>0}-\int_{-\infty}^uK(v)\,dv$。高度窗与其平滑版之差为 $q(x)-q(x-T)$。Guinand–Weil 公式的素幂侧只保留 $|\pm\log n-\lambda|\le1$ 的项，各项的时间积分至多为 $2/|\lambda\mp\log n|$。因 $\Lambda(X)=0$，素幂侧与极点项合计为 $O_X(1)$。恢复硬窗时，对计数公式分部积分，移动端点贡献 $S(T+)$，其余移动项是辐角奇延拓与 $L(u)=e^{i\lambda u}(i\lambda q(u)-K(u))$ 的积分。再分部积分，便由 $S_1(T+u)$ 在正轴上的值及其偶延拓对有限测度 $-dL(u)$ 积分。该测度在原点有原子 $-i\lambda\delta_0$，连续部分按 $(1+|u|)^{-3}$ 衰减。对 $|u|\le T/2$ 应用由经典临界线定理导出的 $S_1$ 点态界，外侧积分只贡献 $O_X(T^{-2}\log T)$。在每个零点高度，旋回后的硬和与 $S(T+)$ 同时跳过该高度的全部重数。[第 3.1 节的 RH 输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Carneiro、Chandee 与 Milinovich，定理 1](https://arxiv.org/pdf/1309.1526#page=2)
 
+<a id="ou-landau-three-imaginary-endpoint"></a>
+
+**一个载频，三个截止（手工推导，`ARGUED`）。** 要读出截止高度 $T$ 的重数，可以固定非共振频率 $\lambda=\log X>0$，把左右两次快门置于 $a<T<b$，并取三道旋回虚部并扣除已知光滑背景 $v(t)=\operatorname{Im}\sum_{0<\gamma\le t} e^{-i\lambda(t-\gamma)}$。由临界线定理，每枚实际零点的实部权重为一。在中心恰好入窗的原子以实数进入，故 $v(T)$ 本身看不到它。设 $\alpha=\lambda(T-a)$、$\beta=\lambda(b-T)$，两角均在 $(0,\pi/2]$，且 $a>0$。除中心外，$(a,b]$ 内至多有已知整数 $M\ge0$ 份重数，每份离中心至少 $d>0$。记 $\delta=\lambda d$，$k(\theta)=\sin(\max(\theta-\delta,0))/\sin\theta$，$B=M\max(k(\alpha),k(\beta))$。若给出的是非整数计数上限，先向下取整。
+
+将 $Z(t)=\sum_{0<\gamma\le t}e^{-i\lambda(t-\gamma)}$ 从 $T$ 向左旋回、向右推进，再分别取虚部。两式中的 $\operatorname{Re}Z(T)$ 相消，得到
+
+$$
+D(v)=\frac{-v(a)+v(T)\cos\alpha}{\sin\alpha}
++\frac{-v(b)+v(T)\cos\beta}{\sin\beta}=m+r,\qquad 0\le r\le B.
+$$
+
+这里 $m$ 是 $T$ 处的重数。$r$ 将 $(a,T)$ 内的重数乘以 $\sin(\lambda(\gamma-a))/\sin\alpha$，将 $(T,b]$ 内的重数乘以 $\sin(\lambda(b-\gamma))/\sin\beta$，再相加。$a$ 处的原子归入旧态，$b$ 处的原子贡献为零。每路误差至多 $\eta$ 时，$D$ 的误差至多 $G\eta$，其中 $G=\cot(\alpha/2)+\cot(\beta/2)$。只需在闭区间 $[D(\widetilde v)-G\eta-B,D(\widetilde v)+G\eta]$ 中找非负整数。$B+2G\eta<1$ 时至多一个整数，实际零点的应用需要独立核定 $M,d$。
+
+在合成整数谱中，若允许任意复旧态 $Z(a)$ 和可移动的局部原子，该区间给出全部可行重数。若要求由正高度上的整数历史制备任意旧态，$a\ge2\pi/\lambda$ 即为充分条件。选 $k$ 较大的一侧，将 $M$ 份放在同一可移动的高度，正弦权连续覆盖直到最大值，零污染由空尾实现。旧态的两个实坐标可配平前两路，因为 $\sin\alpha>0$，第三路随 $D$ 确定。因而端点相差一份的报告带在 $B<1$ 时相距 $(1-B)/G$，沿 $(-1,1,-1)$ 取等。两份真报告的中点在误差半径 $(1-B)/(2G)$ 时同时相容。$B\ge1$ 时精确读数也可简并。
+
+固定总跨度 $\alpha+\beta$、隔离距离和计数上限，若对称快门可用且有正的噪声阈值，则左右均分唯一使阈值最大。$k(\theta)$ 不减，故均分使 $B$ 最小。$\cot(\theta/2)$ 严格凸，故均分也使 $G$ 严格最小。比如左右角的余弦、正弦分别为 $(3/5,4/5)$ 与 $(4/5,3/5)$，取 $M=1$、$\sin\delta=7/25$、$\delta<\pi/2$，则 $B=3/4$，$G=5$，阈值为 $1/40$。均分相同的总跨度后，阈值为 $2(\sqrt2-1)/25$。
+
 因此用同一个截止高度读取两条固定非共振频率，再各自旋回并相减，辐角项会消去。两路各有绝对误差至多 $\eta$ 时，差值的额外误差至多为 $2\eta$。这个比较需要共同的截止和重数记账。
 
 **整数端点读数的最优窗长（手工推导，`ARGUED`）。** 也可保留单路在截止处的跳量。由 [@thm-ou-ch03-imported-rh]，零点的实部权重为一。把右闭硬和在 $T$ 处的跳量乘以 $e^{-i\lambda T}$，得到该高度的解析重数 $J$。考虑以 $T$ 为共同相位原点的局部读头，已校准并扣去 $T$ 左侧的响应。写 $x=\gamma-T$，取因果差核 $k(s)=e^{-as}-e^{-bs}$（$s\ge0$，$s<0$ 时取零），其中 $0<a<b$。在延迟 $u$ 的实读数为 $Jk(u)+\int k(u-x)\cos(\lambda x)\,\mathrm d\mu_+(x)$，$\mu_+$ 是 $x>0$ 上按整数计重的模型谱。两个指数权的比较与[第五章的正热迹](ch05-kinetic-trace-and-uv-ceilings.md#def-ou-ch05-kinetic-trace)同样需要固定谱权。此处指数的自变量是相对高度产生的延迟，第五章的指数权使用平方质量。
