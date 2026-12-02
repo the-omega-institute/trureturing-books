@@ -24375,6 +24375,14 @@
       "line": 327,
       "signature": "theorem rational_endpoint_rank_le_three (L R : Matrix Bool Bool ℂ) : (∃ S : Matrix (Bool × Bool) (Bool × Bool) ℂ, S.PosSemidef ∧ partialTraceRight S = L ∧ partialTraceLeft S = R ∧ S.rank ≤ 3 ∧ ∀ i j, RationalEntry (S i j)) ↔ L.PosSemidef ∧ R.PosSemidef ∧ L.trace = R.trace ∧ (∀ i j, RationalEntry (L i j)) ∧ ∀ i j, RationalEntry (R i j)"
     },
+    "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint.four_rational_squares": {
+      "module": "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint",
+      "name": "D5.S3.Quantum.Entanglement.Marginals.RationalQubitMixedEndpoint.four_rational_squares",
+      "kind": "theorem",
+      "statement_id": "sha256:c5c127040849bde61747012d1bc12b64d20c1fcf6596d1d4578cf2ec81610905",
+      "line": 30,
+      "signature": "theorem four_rational_squares (q : ℚ) (hq : 0 ≤ q) : ∃ p r s t : ℚ, p ^ 2 + r ^ 2 + s ^ 2 + t ^ 2 = q"
+    },
     "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint.rational_rank_two_of_maximally_mixed_endpoint": {
       "module": "D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint",
       "name": "D5.S3.Quantum.Entanglement.Marginals.RationalQubitMixedEndpoint.rational_rank_two_of_maximally_mixed_endpoint",
