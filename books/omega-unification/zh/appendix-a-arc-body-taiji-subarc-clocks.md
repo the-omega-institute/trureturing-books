@@ -242,7 +242,7 @@ $$
 r=2\operatorname{arsinh}\!\left(\frac{\sqrt Q}{2\sqrt m}\right).
 $$
 
-固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。经典 RH 作为显式输入把真实非平凡零点置于该线上。是否属于零点及其重数由指定的谱目录提供。
+固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)将每个实际非平凡零点定位在这条线上。是否属于零点及其重数由指定的谱目录提供。
 
 再假定有向正交轴 $I,J$ 已标定，且对选定竖直轴 $K$ 有 $IJ=K$。恢复的两个角可以分配到任一轴，任一腿都可先走。令 $a=\tan\alpha_1$、$b=\tan\alpha_2$、$\theta=\arctan(b/a)$、$\phi=\arctan(ab)$、$d=|\theta-\pi/4|$。路线端点为 $m+U\pm VK$，第一次角分配时 $U=m(aI+bJ)$，且 $V=\sin\alpha_1\sin\alpha_2>0$。换序翻转竖直符号，交换角分配则把 $U$ 的方位由 $\theta$ 变成 $\pi/2-\theta$。纤维内转到急角水平代表，会再把该方向旋转 $+\phi$ 或 $-\phi$。因此四个完整底空间端点的方位是 $\theta\pm\phi$、$\pi/2-\theta\pm\phi$，相差一个共用的参考偏移。
 
