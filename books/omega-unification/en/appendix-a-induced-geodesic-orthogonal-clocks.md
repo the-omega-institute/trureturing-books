@@ -39,6 +39,18 @@ The right-hand side exceeds $2\ell/V$ and tends to $5\ell/2$ as $V$ increases to
 python3 books/omega-unification/replay/native-inverse-two-step-clock-certificate.py
 ~~~
 
+### Timing a native orthogonal triple with a fixed Hamiltonian {#ou-native-autonomous-orthogonal-clock}
+
+`MODEL` Give the complexified quaternion state space a calibrated time-independent Hermitian Hamiltonian. Let $W>0$ bound its spectral diameter, and let $t$ denote laboratory time in $U(t)=e^{-itH/\hbar}$. For the native order-three letter above choose $q$ so that $q,Gq,G^2q$ are mutually orthogonal. Each minimum below ranges over Hamiltonians satisfying the same bandwidth cap. Choose a time-independent generator separately for each task and, when switching is allowed, separately for each leg. A generator for which $q$ is an eigenvector leaves its ray fixed. One example of the native triple is $q=1$, $u_a=(1+i+j+k)/2$ and $u_b=(1-i-j+k)/2$, for which the successive signed states are $1,j,-i,1$. An endpoint transfer only specifies $q\mapsto G^2q$. Specifying the inverse gate also prescribes its action on the other inputs.
+
+`ARGUED` One orthogonal transfer requires $t\ge\pi\hbar/W$. Center the occupied energies at the middle of their range. For $Wt/\hbar<\pi$ all centered spectral phases have positive real part, so their weighted sum cannot vanish. In the plane of $q,G^2q$, the Hamiltonian $i(W/2)(|G^2q\rangle\langle q|-|q\rangle\langle G^2q|)$ attains the bound, including the endpoint sign. For a single Hamiltonian producing three pairwise orthogonal states at $0,t,2t$, the stronger sharp bound is $t\ge4\pi\hbar/(3W)$. To see this, let $x$ be the centered energy times $t/\hbar$, sampled with the input state's spectral weights. Orthogonality gives $\mathbb E e^{-ix}=\mathbb E e^{-2ix}=0$, hence $\mathbb E\cos x=0$ and $\mathbb E\cos^2x=1/2$. If $Wt/\hbar\le4\pi/3$, put $a=\cos(Wt/(2\hbar))$. Then $a\le\cos x\le1$ gives
+$$
+0\le\mathbb E[(\cos x-a)(1-\cos x)]=-1/2-a .
+$$
+Thus $a\le-1/2$. At equality the occupied phases are $0,\pm2\pi/3$ after centering, with total weight $1/3$ each by the first complex moment. Conversely these weights give both cancellations. This characterizes saturation, including degenerate energy eigenspaces. A test for each of the two consecutive overlaps measures the same first moment. Testing the overlap of the initial and final states also checks the second moment.
+
+Implementing the inverse gate on this input's three-dimensional cyclic subspace therefore takes at least $4\pi\hbar/(3W)$, since repeating the same evolution samples the orthogonal triple in reverse order. The cyclic shift and its inverse have eigenvalues $1,e^{2\pi i/3},e^{-2\pi i/3}$. Assign energy $0$ to phase $1$, $-W/2$ to phase $e^{2\pi i/3}$, and $W/2$ to phase $e^{-2\pi i/3}$. The remaining fixed direction also has zero energy. Exponentiation realizes each entire gate at the bound. Two identical forward steps reach the same endpoint in a minimum total time of $8\pi\hbar/(3W)$. The shortest endpoint-only transfer, whole inverse gate and repeated forward gate thus take $1,4/3,8/3$ in units of $\pi\hbar/W$. For two separately controlled orthogonal transfers through the same middle state, the single-transfer bound is attainable on each leg, giving $2\pi\hbar/W$ in total. These minima constrain gate actions and sampled states. For a guided material route, specify the spatial trajectory between samples and synchronize the drive to its coordinate time. The carried clock then integrates proper time along that worldline. [Geodesic clocks and the speed schedule](#ou-native-inverse-two-step-arrival) · [N. Margolus and L. B. Levitin, *The maximum speed of dynamical evolution* (1998), §2.2, Eq. (13), orthogonal cycles at fixed mean energy](https://arxiv.org/abs/quant-ph/9710043) · [Derivation and calibration sources](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355749443)
+
 ### Common first arrival with a bound on speed change {#ou-native-inverse-two-step-speed-change}
 
 `ARGUED / CERT` Keep the round short-arc lengths $\ell,2\ell$ with $\ell>0$ and the flat static-product proper-time rate $\sqrt{1-v^2}$. On both routes require $0\le v\le V$ with $0<V<1$ and $|v(t)-v(t')|\le A|t-t'|$ for $A>0$. The bound controls the scalar coordinate speed. Write $d(v)=1-\sqrt{1-v^2}$, $I(s)=\int_0^s d(v)\,dv$ and $s=\min(V,\sqrt{2A\ell})$. With free endpoint speeds the exact earliest common first arrival at equal elapsed proper time is
@@ -200,6 +212,23 @@ $$
 $$
 
 The required lapse amplitude therefore shrinks with the square of the common span. Its coefficient is set by the route speeds and the time spent in the bump. [Finite-span bound and scaling derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
+
+## Endpoint residual and clock range for two local right angles {#ou-two-local-right-turn-clock}
+
+`ARGUED` Take the three short arc lengths in $0<a_j<\pi/2$. Suppose a three-leg route has right angles at its two adjacent turns. Write $s_j=\cos a_j$ and let $u=q_0-s_1q_1$, $w=q_3-s_3q_2$. The two right angles give $q_0\cdot q_2=s_1s_2$ and $q_1\cdot q_3=s_2s_3$. Thus $u,w$ lie in $\operatorname{span}(q_1,q_2)^\perp$, and the endpoint residual is
+
+$$
+q_0\cdot q_3-s_1s_2s_3=u\cdot w.
+$$
+
+After replacing the first two legs by their direct arc, the unnormalized tangents at $q_2$ pointing toward $q_0$ and $q_3$ also have inner product $u\cdot w$. The remaining turn is therefore right exactly when $u\perp w$. For $q_0\cdot q_3>0$, use the clock $T(x)=-K\log\cos x$ with $K>0$. The sum of the three leg readings minus the direct reading is
+
+$$
+K\log(1+\eta\cos\theta),\qquad
+\eta=\frac{\tan a_1\tan a_3}{\cos a_2},
+$$
+
+where $\theta$ is the angle between $u$ and $w$, and the clocks agree at $\cos\theta=0$. For fixed leg lengths the middle two vertices have a two-dimensional orthogonal complement, so every $\theta$ can be realized. If $\eta<1$, the exact range of the time difference is $[K\log(1-\eta),K\log(1+\eta)]$. If $\eta\ge1$, the exact range with positive endpoint inner product is $(-\infty,K\log(1+\eta)]$. [A native rotor phase witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
@@ -454,47 +483,9 @@ Fix an analytic transport law, preparation and scalar readout. The waist metric 
 
 Within the common convex neighborhood of the chosen route family, smooth auxiliary connections can agree at every matched scale for sufficiently high zeros and differ everywhere between neighboring distinct zeros in that range. Extending the comparison to the finitely many lower ordinates requires a separate check that the corresponding waist routes exist. Invert the overlap to get $t=w/(2\sqrt{1-w^2})$ and use the real completed Riemann function $f=\Xi(t)=\xi(1/2+it)$. In disjoint angular windows on the two legs of the short route, install phases $(+f,-f)$ or $(+f,+f)$, with identity transport on the long route and the common return. Smooth profiles of unit integral along each leg realize the scale-dependent integrals in a single fixed device. The completed function and all its derivatives decay exponentially at real infinity, while $t$ has only a simple pole at the waist, so both devices extend smoothly by zero there. With initial direction $i$ the two routes still give the same Hopf direction. Using the long route as a signed spinor reference gives a fidelity difference of $\sin^2 f$ between the devices. At sufficiently small scales this vanishes precisely at the matched zeros, and an ordinate of multiplicity $m$ gives a zero of multiplicity $2m$ in the fidelity difference. The conclusion concerns the chosen observable and the regularity of its transport. [Analytic branch, smooth connections and critical-line interval checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345337308)
 
-## One and two right joins on the same actual boundary {#ou-body-two-right-joins}
+The growth of the derivatives determines when sampling identifies the reading. Let $L(n)=\log(e+n)$ and suppose the reading difference $R$ obeys $|R^{(n)}|\le C A^n n!L(n)^{\alpha n}$ throughout a fixed neighborhood containing the waist point. For $0\le\alpha\le1$, exact agreement at infinitely many distinct zero scales determines the difference throughout a neighborhood of the waist. The sampled roots accumulate there, so repeated applications of Rolle's theorem make every derivative vanish at the waist. Consecutive ratios of the equivalent derivative weights $W_n=\prod_{k=1}^{n} k L(k)^\alpha$ give the divergent series $\sum 1/(n L(n)^\alpha)$. The Denjoy–Carleman quasianalyticity criterion therefore makes these derivatives determine $R$ uniquely. For $0<\alpha\le1$ this also covers nonanalytic readings in the class.
 
-`ARGUED` For four successive unit normals $N_A,N_B,N_C,N_D$, let $a,b,c$ be their three consecutive acute overlaps. If the two local normal joins are right, then $N_A\cdot N_C=ab$ and $N_B\cdot N_D=bc$. Write $N_A=aN_B+\sqrt{1-a^2}P$ and $N_D=cN_C+\sqrt{1-c^2}Q$. The local equalities make $P,Q$ unit vectors orthogonal to the middle plane $\operatorname{span}\{N_B,N_C\}$. Hence
-$$
-N_A\cdot N_D=abc+\sqrt{(1-a^2)(1-c^2)}\,P\cdot Q.
-$$
-The logarithmic normal clock adds on the whole three-leg route precisely when $P\perp Q$. The middle plane has a two-dimensional orthogonal complement for the normal sphere of the three-dimensional boundary. A two-dimensional meridian–angular section has only one complementary dimension, so two local joins there cannot satisfy this whole-route equality at nonzero leg angles.
-
-Every triple $0<a,b,c<1$ with the full product law can be realized on the regular actual body. Choose the middle meridional normal arc from latitude $-\beta/2$ to $\beta/2$, where $\beta=\arccos b$, with fixed imaginary direction $i$. Take $P=j$ and $Q=k$. The other two legs are angular at $B,C$, so both actual joins are also orthogonal by the Gauss scales. Their first coordinates have magnitude at most $\sin(\beta/2)<1/\sqrt2$. All three legs and the acute shortcuts stay in the belt. The shortcuts that cross the waist have endpoint first coordinates of opposite signs, and the two sine interpolation coefficients on each acute arc belong to $[0,1]$. [Regular normal belt and actual right-join criterion](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
-
-Replace the first two legs by the inverse-Gauss shortcut from $A$ to $C$. The join at $C$ remains right for the actual metric because the final tangent is angular and the two normal tangents are perpendicular. Thus the two routes have the same actual endpoints, one or two right joins respectively, and common endpoint clock $\tau=-\log(abc)$. Their relative tangent fidelity loss is
-$$
-\delta_1=\frac{(1-a)(1-b)}{2(1+ab)}.
-$$
-Indeed they share the last transport from $C$ to $D$, leaving the first right triangle for the comparison. [Cosine products and ordered frames on round spinor routes](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
-
-Compare the twice-folded route with the direct arc from $A$ to $D$. In the common tangent frame at $C$, its loop is a product of the two triangle loops $C\to A\to B\to C$ and $C\to D\to A\to C$. Their axes are the unit normals to the two triangle planes in the ambient four-space. The first axis is $\pm Q$. The second is perpendicular to $Q$, since its plane contains $Q$ through $N_D=cN_C+\sqrt{1-c^2}Q$. Thus the scalar part of the product of the two unit rotors is the product of their scalar parts. The Gram formula gives the corresponding fidelity
-$$
-1-\delta_3=\frac{(1+a)(1+b)(1+c)}{4(1+abc)}.
-$$
-
-At fixed clock, strict convexity of $x\mapsto\log(1+e^{-x})$ minimizes the numerator when $a=b=c=e^{-\tau/3}$. Thus the sharp loss is $1-\cosh^3(\tau/6)/\cosh(\tau/2)=\tau^2/12+O(\tau^4)$. For one join with product $w=abc$, minimizing the sum of the two overlaps gives the sharp loss $(1-\sqrt w)^2/[2(1+w)]=\tau^2/16+O(\tau^4)$. Under the Cayley calibration $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ their leading losses are $1/(768\gamma^4)$ and $1/(1024\gamma^4)$, respectively. Comparing the matched one- and two-join routes directly at the balanced three-leg split gives the loss $\delta_1=1/(2304\gamma^4)+O(\gamma^{-6})$.
-
-### Matching the actual lengths at one constant travel speed {#ou-body-equal-speed-one-two-joins}
-
-`ARGUED` There are also one- and two-join routes with the same actual arclength. Let $r_0=(\sqrt2-1)/2$ be the waist width. Use the three-leg construction above with normal leg angles $\epsilon/r_0,\sqrt2\epsilon/10,\epsilon/(10r_0)$. The actual lengths divided by $\epsilon$ tend to $1,1/10,1/10$. The inverse-Gauss metric near the waist is $d\lambda^2/2+r(\lambda)^2d\omega^2$, where $r(\lambda)=(\sqrt2\cos\lambda-1)/2$ and $d\omega^2$ is the metric of the angular unit sphere. This gives the three limits by evaluating the differential on meridional and angular normal tangents.
-
-For fixed endpoints $N_A,N_D$, construct a one-join route with angular final leg at its intermediate normal $N_K$. Let $w=N_A\cdot N_D$, let $M_D$ be the unit normal-sphere meridian toward increasing latitude at $N_D$, and put $f=\sqrt{1-N_{D,0}^2}$ and $\ell=N_{D,0}/f$. For a unit angular tangent $E$ at $N_D$, write $p=N_A\cdot E$ and $C_*=w-\ell N_A\cdot M_D$. In the small-angle regime $C_*>0$. For $p>0$ set
-$$
-z=\frac{p}{\sqrt{C_*^2+\ell^2p^2}},\qquad
-\theta=\arctan z,\qquad
-V=\ell zM_D+\sqrt{1-\ell^2z^2}\,E,\qquad
-N_K=\cos\theta\,N_D+\sin\theta\,V.
-$$
-Then $N_{K,0}\cos\theta=N_{D,0}$ and $N_A\cdot V=w\tan\theta$. The first identity makes the tangent toward $D$ angular at $K$. The second gives $(N_A\cdot N_K)(N_K\cdot N_D)=w$. Hence the normal join and the actual join are both right, and the endpoint clock is the same as on the three-leg route.
-
-Write $M=1/10$ for the first-order actual meridional displacement divided by $\epsilon$, and $U=\sqrt{101}/10$ for its angular counterpart. In the angular plane at $N_D$ choose the direction $E$ continuously so its projection onto the angular part of $N_A$ is $x/U$ of the maximum, with $1/10\le x\le1/2$. Then the right route has limiting actual lengths, divided by $\epsilon$, of $x$ and $\sqrt{M^2+U^2-x^2}$. Indeed $\theta=p+O(\epsilon^2)$, and the differential of inverse Gauss at the waist sends its angular displacement to actual length $x\epsilon+O(\epsilon^2)$. The other leg has the remaining orthogonal angular component and the meridional component. The expansions are uniform across this closed interval of $x$. The limiting two-leg sum at $x=1/10$ is $(1+\sqrt{101})/10<6/5$, and at $x=1/2$ is $(5+\sqrt{77})/10>6/5$. For sufficiently small $\epsilon>0$ the exact lengths retain these strict inequalities. Continuity in $x$ gives a one-join route with exactly the three-leg arclength.
-
-In the static product spacetime with light speed one, traverse both routes at the same constant arclength speed $0<v_0<1$. Their coordinate and proper durations agree since their actual lengths agree. Their normal endpoint clocks agree as well. The antisymmetric transverse analyzer from the round normal sphere can be used in their common ambient tangent frame. It vanishes on the one-join route, while its magnitude on the three-leg route is $|\det(N_A,N_B,N_C,N_D)|/(2\sin d)>0$, where $d=\arccos w$. The three residual normal directions give a nonzero determinant. The clock and duration equalities therefore leave a measurable difference of actual transport. [Transverse triangle and three-leg analyzer](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
-
-If the positive classical RH zero has ordinate $\gamma$, the Cayley overlap $w_\gamma$ can be imposed exactly for all sufficiently large $\gamma$. The product of the three leg cosines decreases continuously from one on a small positive interval. Choosing the unique $\epsilon$ at $w=w_\gamma$ gives the scale of order $\gamma^{-1}$ and the transverse analyzer of order $\gamma^{-2}$. This uses the zero ordinate as the input to the specified calibration. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+For every $\alpha>1$, the two angular windows above can satisfy the same derivative budget and still yield agreement at every zero scale. Set $f(\eta)=\lambda\exp[-\exp(\eta^{-b})]\,\Xi(t(\eta))$ with $\lambda\ne0$. Choose the derivative-weight exponent $1<\beta<\alpha$ for the angular cutoffs, then choose its exponent so that $\beta+1/b\le\alpha$. The growth bound for the entire completed function on complex disks of radius proportional to $\eta^{1+b}$ gives the angle law derivative-weight exponent $1+1/b$. Installing the windows on the actual legs also requires derivatives of angular coordinates as the legs shrink toward the waist. The resulting spatial one-form coefficients have weight exponent at most $\beta+1/b$. The envelope is positive at every positive scale, so a coherent reading can still distinguish the routes between successive zeros. Decreasing $|\lambda|$ places the fidelity difference on the whole interval within any prescribed positive error band. This gives separate tests of uniqueness from exact samples and of the absolute precision the instrument needs. [Derivative estimates, fixed angular windows and readout precision](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351165483)
 
 ## Exact algebraic transport of a short physical leg {#ou-oblique-geodesic-transcendence}
 
@@ -526,6 +517,45 @@ If $R_0\ne R_1$, the positive denominator makes algebraicity of the transport co
 Any finite product of algebraic bilateral quaternion gates has algebraic full-frame coefficients in algebraic frames. Its signed lift is algebraic as well, since the spin covering has finite algebraic fibres. Therefore the oblique waist-departure case prevents exact one-leg reproduction by such gates even for double-rational endpoints. A mixed leg arriving at the waist can be followed by one or two algebraic waist geodesics with actual right joins by using successive perpendicular angular directions. Their algebraic factors preserve the obstruction to the full route transport when there is just one nonalgebraic factor. Products of several oblique corrections can have other cancellation conditions.
 
 The cancellation case also gives an exact rational signed family. At opposite latitudes $-\lambda,+\lambda$ with angular separation $\Phi$, the normal-minor signed denominator squared is $2+2\langle N_0,N_1\rangle=4\cos^2\lambda\cos^2(\Phi/2)$. Choose $\lambda=2\arctan a$ and $\Phi=4\arctan q$ for small positive rational $a,q$. Both endpoint normals and their registered body rays are rational, and the positive denominator and the signed step are rational. The actual oblique leg shares this exact signed step even with its transcendental momentum. The earlier Clairaut obstruction separates the two geometric trajectories.
+
+## Single-axis registration and proper-time sampling
+
+### One Hopf direction on the regular spindle {#ou-actual-body-one-axis-meridian}
+
+`ARGUED` In the three-dimensional spindle the registered unit spinor has positive scalar representative $q=a+bi+cj$. Keep only the observed Hopf direction $H_i(q)=qi\bar q$. It has coordinates $(1-2c^2,2bc,-2ac)$ in $i,j,k$. For $c\ne0$ the first coordinate gives $|c|$, the last gives its sign, and the two transverse coordinates recover $a,b$. The regular meridian $c=0$ has the single common report $i$.
+
+Put $(a,b)=\sqrt{1-c^2}(\cos\phi,\sin\phi)$. The round carrier has line element $dc^2/(1-c^2)+(1-c^2)d\phi^2$, and the observed direction has line element $4dc^2/(1-c^2)+4c^2(1-c^2)d\phi^2$. Thus the singular values are $2$ and $2|c|$ relative to the round carrier. On a compact regular registration patch the body and carrier metrics are uniformly equivalent, so inverse conditioning grows as $1/|c|$ near the meridian.
+
+The finite same-sign bound has the same sharp gain. For $|c|,|c'|\ge c_*>0$, put $\lambda=\arcsin|c|$, $r=\cos\lambda$ and $u=(\cos\phi,\sin\phi)$, with primed variables for the other spinor. The squared spinor chord is
+$$
+4\sin^2((\lambda-\lambda')/2)+rr'|u-u'|^2,
+$$
+and for $cc'>0$ the squared report chord is
+$$
+4\sin^2(\lambda-\lambda')+4|cc'|rr'|u-u'|^2.
+$$
+The radial chord quotient is $2\cos((\lambda-\lambda')/2)\ge2c_*$, and the angular quotient is $2\sqrt{|cc'|}\ge2c_*$. Varying $\phi$ at fixed $|c|=c_*$ attains the bound. On a patch with $a\ge a_*>0$, opposite signs at the same cutoff differ in the last reported coordinate by at least $4a_*c_*$.
+
+In the static product clock with the registered body metric, the paths $q(t)=e^{i\phi_0}$ and $q(t)=e^{i(\phi_0+\eta\sin^2(\pi t/L))}$ share signed endpoints and every timed $H_i$ report. On a regular meridian compactly inside $0<\phi<\pi/2$, body speed is $|\dot\phi|/\sqrt2$. The first path has proper time $L$, and the second has strictly smaller proper time with a fixed subluminal margin for small $\eta>0$. For nonzero fixed $c$ replace each spinor by $\sqrt{1-c^2}q+cj$. Their report chords are $2|c|$ times their spinor chords, while their body proper-time gap converges to the same positive gap as $c\to0$. This gives poor uniform conditioning on regular patches that permit arbitrarily small transverse separation. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304482613)
+
+Which one-axis report collapses depends on the analyzer. For a unit imaginary axis $n$ put $Jq=qn$, $e=-Jn_0$ with $n_0=k$ normal to the selected carrier, and $c_n(q)=\langle q,e\rangle$. The right phase circle $q\cos t+Jq\sin t$ meets the carrier only at an antipodal pair when $c_n\ne0$. Otherwise the circle lies in the carrier. The smaller singular value is $2|c_n|$ because it is twice the normal component of the fiber tangent. The same finite secant bound follows from $|H_n(q)-H_n(q')|^2=4(1-\langle q,q'\rangle^2-\langle Jq,q'\rangle^2)$ by splitting the carrier into $e$ and its perpendicular two-plane. For $n=k$, $e=1$ and $c_k=a>0$, so a single perpendicular analyzer suffices on the selected spindle. Its inverse gain is at most $1/(2a_*)$ on a patch with $a\ge a_*>0$. An analyzer with a nonzero in-plane component has regular zeroes of $c_n$ and a collapsed fiber. [General-axis gain](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304578529)
+
+### Fourth-order sampling in the actual body metric {#ou-actual-body-intrinsic-proper-time}
+
+`ARGUED` Use the static product $dt^2-g$ with the actual body metric $g$ on a compact regular patch and impose a fixed speed cap $v<1$. Two oriented nonparallel Hopf readings recover the spinor ray at each timed sample. The regular registration turns these rays into positions in the body metric. The perpendicular calibrated direction also supplies these positions on the selected three-dimensional spindle. Assume a bounded $C^{3,1}$ path norm in local charts, with gaps short enough to fit in common convex normal charts. For a gap of duration $\ell$ and endpoint distance $d$, set $\tau_{\mathrm{geo}}=(\ell^2-d^2)^{1/2}$. At the gap midpoint let $V$ be the velocity and $A$ its covariant acceleration. Then the geodesic estimate has the leading discrepancy
+$$
+\tau_{\mathrm{geo}}-\tau_{\mathrm{gap}}
+=\frac{\ell^3}{24}\left(
+\frac{\|A\|_g^2}{\sqrt{1-\|V\|_g^2}}+
+\frac{\langle V,A\rangle_g^2}{(1-\|V\|_g^2)^{3/2}}
+\right)+O(\ell^5).
+$$
+
+To see why this uses intrinsic acceleration, take normal coordinates $y$ at the path midpoint. For bounded coordinate vectors $z$, the difference between metric and Euclidean squared lengths is bounded by $C|y\wedge z|^2$. The Gauss lemma annihilates the radial component, and the metric is Euclidean to second order at the chart origin. The true path is $y(t)=tV+O(\ell^2)$ with velocity $V+O(\ell)$, so the correction to its lapse integral is $O(\ell^5)$. The straight coordinate chord and the constant-speed minimizing geodesic have the same position and velocity estimates. Comparing their energies bounds $d^2/\ell^2-|\overline{y'}|^2$ by $O(\ell^4)$, since the straight chord minimizes Euclidean energy. Taylor expansion of $\sqrt{1-|y'|^2}$ about its mean velocity gives the stated coefficient. The centered covariance contributes $\ell^3 A\otimes A/12$, and the leading terms of odd order in the midpoint coordinate integrate to zero.
+
+Compute a correction using only retained samples on a mesh with gaps between fixed positive multiples of a common spacing $H$. In the normal chart at the first sample of each gap, use the chord velocity for $V$ and the midpoint second derivative of the cubic through the gap endpoints and their immediate neighbors for $A$. At either end of the full mesh use the nearest three samples and their interpolating quadratic. The metric there is Euclidean up to $O(H^2)$. In that chart the true midpoint differs from half a chord by $O(H^2)$, and the connection vanishes on the radial velocity along the chord. The interior coefficient error is therefore $O(H^2)$, and the two end coefficient errors are $O(H)$. Subtract these sampled coefficients with the indicated $\ell^3/24$ weights and sum to obtain absolute error $O(H^4)$.
+
+Reflection of the whole sampled path is an isometry of the actual metric. Each normal-coordinate stencil transforms by the differential of the same isometry at its basepoint, so both the geodesic estimates and the sampled corrections are exactly reflection invariant. [Proof and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7304391236)
 
 ## The least prime-power shell for two consecutive waist turns {#ou-prime-power-waist-turns}
 
@@ -649,3 +679,45 @@ python3 books/omega-unification/replay/waist-modular-generator-sieve.py
 ~~~
 
 The prescribed finite tests may include the $2$-adic norms of both $t$ and $2t^2-t+1$. Include a deep $2$-adic logarithm subgroup when choosing $Q_0$, deep enough that $t(P_0+Z)/\log_2 Z\equiv1\bmod4$ and $v_2(t)>2$. After the odd-prime parity adjustments, multiply by an odd integer coprime to $\mathcal S$ with the residue modulo four that makes the odd unit of $\log_2 Q$ equal to $1$. The Chinese remainder theorem permits that choice. Take $K=4\prod_{p\in\mathcal S}p$ in the real progression. The odd unit of $t$ stays $1\bmod4$, and $2t^2-t+1\equiv1\bmod4$, so both are norms from $\mathbb Q_2(i)$. The $2$-adic norm criterion follows from the unit calculation above and the fact that every $1\bmod4$ unit is a sum of two $2$-adic squares. For a $1\bmod8$ unit take a square root, and for a $5\bmod8$ unit subtract $4$ first.
+
+## One and two right joins on the same actual boundary {#ou-body-two-right-joins}
+
+`ARGUED` For four successive unit normals $N_A,N_B,N_C,N_D$, let $a,b,c$ be their three consecutive acute overlaps. If the two local normal joins are right, then $N_A\cdot N_C=ab$ and $N_B\cdot N_D=bc$. Write $N_A=aN_B+\sqrt{1-a^2}P$ and $N_D=cN_C+\sqrt{1-c^2}Q$. The local equalities make $P,Q$ unit vectors orthogonal to the middle plane $\operatorname{span}\{N_B,N_C\}$. Hence
+$$
+N_A\cdot N_D=abc+\sqrt{(1-a^2)(1-c^2)}\,P\cdot Q.
+$$
+The logarithmic normal clock adds on the whole three-leg route precisely when $P\perp Q$. The middle plane has a two-dimensional orthogonal complement for the normal sphere of the three-dimensional boundary. A two-dimensional meridian–angular section has only one complementary dimension, so two local joins there cannot satisfy this whole-route equality at nonzero leg angles.
+
+Every triple $0<a,b,c<1$ with the full product law can be realized on the regular actual body. Choose the middle meridional normal arc from latitude $-\beta/2$ to $\beta/2$, where $\beta=\arccos b$, with fixed imaginary direction $i$. Take $P=j$ and $Q=k$. The other two legs are angular at $B,C$, so both actual joins are also orthogonal by the Gauss scales. Their first coordinates have magnitude at most $\sin(\beta/2)<1/\sqrt2$. All three legs and the acute shortcuts stay in the belt. The shortcuts that cross the waist have endpoint first coordinates of opposite signs, and the two sine interpolation coefficients on each acute arc belong to $[0,1]$. [Regular normal belt and actual right-join criterion](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
+
+Replace the first two legs by the inverse-Gauss shortcut from $A$ to $C$. The join at $C$ remains right for the actual metric because the final tangent is angular and the two normal tangents are perpendicular. Thus the two routes have the same actual endpoints, one or two right joins respectively, and common endpoint clock $\tau=-\log(abc)$. Their relative tangent fidelity loss is
+$$
+\delta_1=\frac{(1-a)(1-b)}{2(1+ab)}.
+$$
+Indeed they share the last transport from $C$ to $D$, leaving the first right triangle for the comparison. [Cosine products and ordered frames on round spinor routes](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+Compare the twice-folded route with the direct arc from $A$ to $D$. In the common tangent frame at $C$, its loop is a product of the two triangle loops $C\to A\to B\to C$ and $C\to D\to A\to C$. Their axes are the unit normals to the two triangle planes in the ambient four-space. The first axis is $\pm Q$. The second is perpendicular to $Q$, since its plane contains $Q$ through $N_D=cN_C+\sqrt{1-c^2}Q$. Thus the scalar part of the product of the two unit rotors is the product of their scalar parts. The Gram formula gives the corresponding fidelity
+$$
+1-\delta_3=\frac{(1+a)(1+b)(1+c)}{4(1+abc)}.
+$$
+
+At fixed clock, strict convexity of $x\mapsto\log(1+e^{-x})$ minimizes the numerator when $a=b=c=e^{-\tau/3}$. Thus the sharp loss is $1-\cosh^3(\tau/6)/\cosh(\tau/2)=\tau^2/12+O(\tau^4)$. For one join with product $w=abc$, minimizing the sum of the two overlaps gives the sharp loss $(1-\sqrt w)^2/[2(1+w)]=\tau^2/16+O(\tau^4)$. Under the Cayley calibration $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ their leading losses are $1/(768\gamma^4)$ and $1/(1024\gamma^4)$, respectively. Comparing the matched one- and two-join routes directly at the balanced three-leg split gives the loss $\delta_1=1/(2304\gamma^4)+O(\gamma^{-6})$.
+
+### Matching the actual lengths at one constant travel speed {#ou-body-equal-speed-one-two-joins}
+
+`ARGUED` There are also one- and two-join routes with the same actual arclength. Let $r_0=(\sqrt2-1)/2$ be the waist width. Use the three-leg construction above with normal leg angles $\epsilon/r_0,\sqrt2\epsilon/10,\epsilon/(10r_0)$. The actual lengths divided by $\epsilon$ tend to $1,1/10,1/10$. The inverse-Gauss metric near the waist is $d\lambda^2/2+r(\lambda)^2d\omega^2$, where $r(\lambda)=(\sqrt2\cos\lambda-1)/2$ and $d\omega^2$ is the metric of the angular unit sphere. This gives the three limits by evaluating the differential on meridional and angular normal tangents.
+
+For fixed endpoints $N_A,N_D$, construct a one-join route with angular final leg at its intermediate normal $N_K$. Let $w=N_A\cdot N_D$, let $M_D$ be the unit normal-sphere meridian toward increasing latitude at $N_D$, and put $f=\sqrt{1-N_{D,0}^2}$ and $\ell=N_{D,0}/f$. For a unit angular tangent $E$ at $N_D$, write $p=N_A\cdot E$ and $C_*=w-\ell N_A\cdot M_D$. In the small-angle regime $C_*>0$. For $p>0$ set
+$$
+z=\frac{p}{\sqrt{C_*^2+\ell^2p^2}},\qquad
+\theta=\arctan z,\qquad
+V=\ell zM_D+\sqrt{1-\ell^2z^2}\,E,\qquad
+N_K=\cos\theta\,N_D+\sin\theta\,V.
+$$
+Then $N_{K,0}\cos\theta=N_{D,0}$ and $N_A\cdot V=w\tan\theta$. The first identity makes the tangent toward $D$ angular at $K$. The second gives $(N_A\cdot N_K)(N_K\cdot N_D)=w$. Hence the normal join and the actual join are both right, and the endpoint clock is the same as on the three-leg route.
+
+Write $M=1/10$ for the first-order actual meridional displacement divided by $\epsilon$, and $U=\sqrt{101}/10$ for its angular counterpart. In the angular plane at $N_D$ choose the direction $E$ continuously so its projection onto the angular part of $N_A$ is $x/U$ of the maximum, with $1/10\le x\le1/2$. Then the right route has limiting actual lengths, divided by $\epsilon$, of $x$ and $\sqrt{M^2+U^2-x^2}$. Indeed $\theta=p+O(\epsilon^2)$, and the differential of inverse Gauss at the waist sends its angular displacement to actual length $x\epsilon+O(\epsilon^2)$. The other leg has the remaining orthogonal angular component and the meridional component. The expansions are uniform across this closed interval of $x$. The limiting two-leg sum at $x=1/10$ is $(1+\sqrt{101})/10<6/5$, and at $x=1/2$ is $(5+\sqrt{77})/10>6/5$. For sufficiently small $\epsilon>0$ the exact lengths retain these strict inequalities. Continuity in $x$ gives a one-join route with exactly the three-leg arclength.
+
+In the static product spacetime with light speed one, traverse both routes at the same constant arclength speed $0<v_0<1$. Their coordinate and proper durations agree since their actual lengths agree. Their normal endpoint clocks agree as well. The antisymmetric transverse analyzer from the round normal sphere can be used in their common ambient tangent frame. It vanishes on the one-join route, while its magnitude on the three-leg route is $|\det(N_A,N_B,N_C,N_D)|/(2\sin d)>0$, where $d=\arccos w$. The three residual normal directions give a nonzero determinant. The clock and duration equalities therefore leave a measurable difference of actual transport. [Transverse triangle and three-leg analyzer](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+If the positive classical RH zero has ordinate $\gamma$, the Cayley overlap $w_\gamma$ can be imposed exactly for all sufficiently large $\gamma$. The product of the three leg cosines decreases continuously from one on a small positive interval. Choosing the unique $\epsilon$ at $w=w_\gamma$ gives the scale of order $\gamma^{-1}$ and the transverse analyzer of order $\gamma^{-2}$. This uses the zero ordinate as the input to the specified calibration. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
