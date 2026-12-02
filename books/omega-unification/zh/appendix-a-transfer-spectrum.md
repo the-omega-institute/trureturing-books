@@ -405,6 +405,31 @@ $$
 
 当 $B=3/4$、$a=1/32$ 时，Guinand–Weil 显式公式将底权扫描写成 $VH_C$ 与 $V$ 的两个全零点和之比。两侧都保留极点和 Gamma 项。乘积的 Fourier 核支撑于 $[-7/8,7/8]$，对数变量里的加权 von Mangoldt 原子只剩 $\log 2$ 一项，分母的频带 $[-1/8,1/8]$ 不含素数幂。以固定 $C$ 截去 $|g|>T$ 时，分子、分母的零点尾分别为 $O(T^{-7}\log T)$、$O(T^{-3}\log T)$。此校准的两条同读曲线可以按原底权复算。由实际弧钟制备可选的谱权仍须由动力学确定。[显式公式的角频率约定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
+**保留镜像方向后的谱辨识（手工推导）。** 将上面的两窗总增益固定为一，却令正、负镜像窗的权重分别为 $(1+\lambda)/2$ 和 $(1-\lambda)/2$，其中 $\lambda\in[-1,1]$ 已知。记 $f_B(t)=\operatorname{sinc}^4(Bt/4)$，有向扫线为 $S_\lambda(C)=\sum_g p_g[(1+\lambda)f_B(C-g)+(1-\lambda)f_B(C+g)]/2$。中心坐标的正向、原点及尺度均须共用。取 $F_p(u)=\sum_g p_g e^{igu}$，在角频率约定 $\widehat S_\lambda(u)=\int S_\lambda(C)e^{-iuC}\,dC$ 下，
+
+$$
+\widehat S_\lambda(u)=2\pi Q_B(u)
+\bigl(\Re F_p(u)-i\lambda\Im F_p(u)\bigr).
+$$
+
+因此 $\lambda\ne0$ 时，带内读数给出整个复特征函数。由于所有 $g>0$，$F_p$ 在上半平面有界全纯且连续到实轴。两份概率谱精确同读时，其函数差在一个实开区间为零，Schwarz 反射和恒等定理使它恒零，再由 Fourier 唯一性得到 $p=q$。此处无需高度矩先验。$\lambda=0$ 则回到上述尾权补偿。将 Fourier 报告除以 $2\pi Q_B(0)$，在 $|u|\le B/2$ 有 $Q_B(u)/Q_B(0)\ge1/4$，复模误差的线性逆增益至多 $4/|\lambda|$。即使 $\lambda$ 固定非零，在高处越靠越近的实际零点仍可给彼此接近的扫线及有限复矩，而两份单点概率的 $\ell^1$ 距离恒为二。
+
+取 $B=3/4$、$\lambda=1/2$，以第 $11431$ 枚零点为钟原点，读取 $\log 2$ 的前九次复谐波。给第 $11422$ 至 $11440$ 枚及第 $11443$ 枚等权，再向第 $11444$ 枚加入 $1/4000$ 的质量。用原二十点权解九个复矩、总量及频率 $u=3/8$ 的余弦矩不变的二十行线性方程。区间算术给全部候选权严格正，窗内质量减少约 $0.000207862$。同频的归一化有向 Fourier 报告虚部相差约 $1.34430\times10^{-5}$，因此这两份制备的同报误差半径小于 $6.72149\times10^{-6}$ 时可以分辨。此算例只固定一道带内余弦，不要求整条对称扫线相同。
+
+指定的具名零点窗却具有一致误差界。令 $W=\Gamma\cap[l,h]$，$0<l<h$，两边界与所有目录点的距离至少为 $d>0$。若两份谱的 $F_p-F_q$ 在 $[-b,b]$ 上的最大模至多为 $\eta\in(0,2)$，其中 $0<b\le B/2$，置 $A=\log(2/\eta)$。任取 $y,R>0$，令 $\vartheta_R=2by/[\pi((R+b)^2+y^2)]$、$L=(h-l)e^{yh+y^2d/(2R)}$，则
+
+$$
+\begin{aligned}
+|p(W)-q(W)|\le \min\biggl\{1,\;&4e^{-dR/2}\\
+&+\frac{2L}{\pi}\left(R e^{-A\vartheta_R}+
+\frac{e^{-dR/2}}{d}\right)\biggr\}.
+\end{aligned}
+$$
+
+Poisson 调和测度在 $|\Re z|\le R,\ \Im z=y$ 至少为 $\vartheta_R$，故由次调和最大值原理，$|F_p(z)-F_q(z)|\le2e^{-A\vartheta_R}$。以方差 $d/R$ 的 Gaussian 平滑窗指标，目录上的逐点近似误差至多 $2e^{-dR/2}$。将平滑指标乘以 $e^{yg}$，它的 Fourier 变换的模至多 $L e^{-du^2/(2R)}$，可与复频点 $u+iy$ 的特征函数差配对。分开 $|u|\le R$ 与外带积分便得上式。取 $R=A^{1/3}$、固定 $y>0$，误差界随 $\eta\downarrow0$ 趋零。复算窗 $[11081.5,11097.5]$ 恰含第 $11422$ 至 $11440$ 枚零点，$d=1/10$ 可取。该界很保守，尚需实验给出整个有向扫线的噪声预算。
+
+对原固定底权 $p_g\propto m_gV(g)$，算术侧也可用于标定有向扫线。将镜像差项乘以 $\tanh t$，即取偶测试 $J(t)=V(t)[f_B(t-C)+f_B(t+C)+\lambda\tanh(t)(f_B(t-C)-f_B(t+C))]/2$。正高度上的近似误差经归一化至多 $|\lambda|e^{-2\min\Gamma}$。Guinand–Weil 的分子改用 $J$，仍保留极点和 Gamma 项。其 Fourier 核 $K_J(u)=(2\pi)^{-1}\int J(t)e^{-iut}\,dt$ 可将积分线下移 $3i/4$，故 $|K_J(u)|\le L_J e^{-3u/4}$（$u\ge0$），其中 $L_J=(2\pi)^{-1}\int|J(t-3i/4)|\,dt$。对整数 $X\ge3$，素数幂侧截去 $n>X$ 的误差至多 $2L_J(4\log X+16)X^{-1/4}$。镜像差使带标签的校准一般需要更多素数幂。物理制备能否获得该正向标签及指定的谱权，仍须由弧钟模型确定。[显式公式，命题 5](https://doi.org/10.1007/s00209-021-02820-9)
+
 **临界素数带宽下的一道余弦矩（手工推导）。** 把制备限为 $p_g=m_g U(g)>0$、$\sum_gp_g=1$，其中 $U(t)=\int k(u)e^{itu}du$，$k$ 是支撑在 $[-A,A]$ 的实偶 $C^2$ 核，$A=1/8$，四阶分布导数是有限测度。由 [@thm-ou-ch03-imported-rh] 将非平凡零点写作 $1/2\pm ig$。对 $B=q=\log 2$，记 $P(C)$ 为 $\mathcal E(UH_C)$ 的带符号素数幂项，$\mathcal E$ 按正负纵坐标计重求和。只有 $\log 2$ 的原子进入。按 $\widehat P(v)=\int P(C)e^{-iCv}dC$，四盒卷积在边沿的三次亏量给出 $\widehat P(q-u)=-c_q u^3 k(u)$、$\widehat P(q+u)=0$，其中 $0<u\le A$、$c_q=4\pi(q/\sqrt2)/[6(q/2)^4]$。精确的 $P$ 由此确定核与窗口质量。
 
 在无素数幂原子的频段 $(0,q)$，[Guinand–Weil 显式公式，命题 5](https://arxiv.org/pdf/2103.06237#page=3)的极点项与 Gamma 项给分布 $\sum_gm_g\cos(gu)$ 的密度 $D(u)=\cosh(u/2)-e^{-u/2}/[2(1-e^{-2u})]$。取 $\tau=1/4$，将两份平移核平均，得到 $M=\sum_gp_g\cos(\tau g)=2\int_0^A k(u)G(u)du$，其中 $G(u)=[D(\tau+u)+D(\tau-u)]/2$。对任一固定有限窗 $W$，设 $K(u)=\sum_{g\in W}m_g\cos(gu)$、$a=K(0)/D(\tau)$ 和 $R=K-aG$。于是 $R$ 是零阶项消失的偶函数。
