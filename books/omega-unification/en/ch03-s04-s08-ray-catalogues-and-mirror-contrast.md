@@ -759,6 +759,21 @@ $$
 
 Even adaptive operations and auxiliary systems cannot reduce this worst-case error. Against the boundary channel, conditioning on the full bit string leaves exactly the same sequence of component channels under either hypothesis. Anyone given the string could simulate the strategy. The displayed error is optimal even with the entire string. At $p=1$ the target always clicks, giving $e_n=q_*^n/2$. The errors at $56$ and $57$ rounds are about $0.0102961$ and $0.0096064$, so the first count below one percent is $57$.
 
+<a id="mirror-native-fiber-slice-phase-threshold"></a>
+
+**Which phase circle cut from the same rotor orbit can reproduce higher four-path visibility?** `MODEL` Take the $24$ signed Hurwitz units reachable from $1$ in §38.18. Fix a pure unit axis $n$ and retain the reference states on its circle $S^1_n=\{\cos\theta+n\sin\theta\}$. Identify $n$ with the positive imaginary direction of a common complex analyzer, keep the four arms' phase offsets fixed, and allow independent application of the selected phases to the labeled paths. This uses the states preparable from $1$ together with an additional path control. [Signed native endpoint orbit](#mirror-octant-native-endpoint-length)
+
+`ARGUED` The orbit consists of $\{\pm1,\pm i,\pm j,\pm k\}$ and the sixteen units $(\pm1\pm i\pm j\pm k)/2$. Its intersection with a coordinate-axis circle gives the fourth roots of unity on each of three unoriented lines. Each of the four body diagonals gives the sixth roots. Every other line gives only real signs. For the [tetrahedral target](#mirror-native-tetra-record-phase-threshold) $C(p)$, the first row's three off-diagonal entries equal $t=p/\sqrt3$ and the three directed correlations $23,34,42$ equal $it$. The four-phase palette realizes the four boundary masks above, so its highest $p$ is $\sqrt3/2$. Real signs have real correlations and reach only $p=0$.
+
+The six-phase threshold is $p_6=3/(2+\sqrt3)\simeq0.80385$. Remove the common phase and write the last three as $\zeta^{a_1},\zeta^{a_2},\zeta^{a_3}$ for $\zeta=(1+i\sqrt3)/2$. Let $X$ be their mean and let $D$ be the mean of the directed edges $\bar z_2z_3,\bar z_3z_4,\bar z_4z_2$. Each mask satisfies $\operatorname{Re}X+2\operatorname{Im}D/\sqrt3\le1$. The enumeration below uses integers. With zero-based arrays $c=(2,1,-1,-2,-1,1)$ and $s=(0,1,1,0,-1,-1)$, take $a_1,a_2,a_3=0,\ldots,5$ and compute $m=\sum_j c_{a_j}=6\operatorname{Re}X$ and $k=\sum_j s_{(a_{j+1}-a_j)\bmod6}=6\operatorname{Im}D/\sqrt3$, where $a_4=a_1$.
+
+| $k$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Number of triples | 6 | 36 | 18 | 96 | 18 | 36 | 6 |
+| Maximum $m$ | 0 | 2 | 4 | 6 | 4 | 2 | 0 |
+
+Thus $m+2k\le6$. Averaging on the target gives $t(1+2/\sqrt3)\le1$. To attain the bound set $b=2-\sqrt3$, select exponent triples $(0,0,0),(0,1,4),(0,2,4)$ with probabilities $b,\ 3-9b,\ 8b-2$, and apply a uniform cyclic shift. Their triples $(6\operatorname{Re}X,6\operatorname{Re}D,k)$ are $(6,6,0),(2,-2,2),(0,-3,3)$, respectively, with $X$ real in each case. All first-row correlations therefore equal $\sqrt3 b$ and all directed edges equal $i\sqrt3 b$, attaining $p=3b=p_6$. Mixing with independent uniform six-phase masks covers all lower $p$. For example, $p=5/6$ is achievable on a coordinate-axis slice and exceeds the body-diagonal bound.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
