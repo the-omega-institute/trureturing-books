@@ -560,6 +560,40 @@ $$
 python3 books/omega-unification/replay/native-long-wall-critical-cap-certificate.py
 ~~~
 
+### 临界格上的误差与离开读数 {#ou-native-rational-wall-critical-transfer}
+
+`ARGUED` 在布朗轴极限中，令 $x_i$ 为按序排列的轴点，$\lambda_i\ge0$ 为其有界强度，$g_i=x_{i+1}-x_i\ge g_0>0$。允许加入零强度轴点以对齐两个制备。对 $t>0$，记 $k=\sqrt{2t}$、$C(g)=k\coth(kg)/2$、$R(g)=k/[2\sinh(kg)]$ 及 $F_i=\mathbb E_{x_i}e^{-tT}$。首事件方程为
+$$
+[\lambda_i+C(g_{i-1})+C(g_i)]F_i
+-R(g_{i-1})F_{i-1}-R(g_i)F_{i+1}=\lambda_i .
+$$
+
+推导时在杀死或抵达任一相邻点时停止。对边界回报 $f_L,f_R$ 与杀死回报 $v$，在两段分别解 $f''=2tf$。Itô–Tanaka 的局部时项结合存活因子，给出导数跳跃 $2\lambda_i(f(x_i)-v)$。代入两段解得到 $Df(x_i)=\lambda_i v+R(g_{i-1})f_L+R(g_i)f_R$，其中 $D=\lambda_i+C(g_{i-1})+C(g_i)$。利用抵达相邻点时指数阈值的无记忆性，得到上式。当 $t=0$ 时，同一组系数给三个终止事件的概率，此时 $R(g)=C(g)=1/(2g)$。
+
+每行对角系数减去相邻系数之和至少为 $\Delta_t=k\tanh(kg_0/2)>0$。对角系数有一致上界，除以对角系数后得到有界序列上的严格压缩。正逆算子的上确界范数由常数屏障界定为至多 $1/\Delta_t$。在零强度等距格上取常数源项可达此界。对间隔均以下界 $g_0$ 控制的两个对齐阵列，相减得
+$$
+\|F-F'\|_\infty\le
+\frac{\|\lambda-\lambda'\|_\infty+
+\dfrac{k^2}{2\sinh^2(kg_0/2)}\|g-g'\|_\infty}{\Delta_t}.
+$$
+强度项为 $(\lambda_i-\lambda'_i)(1-F'_i)$。间隔项使用 $|C'(g)|+|R'(g)|\le k^2/[4\sinh^2(kg_0/2)]$ 与 $0\le F'_i\le1$。趋于零折扣时，逆界按 $1/(tg_0)$ 增长。
+
+对固定临界格，比较满足 $2d+|\beta-\beta'|<1/2$ 的相位 $\beta,\beta'$。两危险带合并后给出一组共用轴点，其间隔至少为一。两个间隔较小的不同轴点会有小于 $1/2$ 的纵向间隔，这与取极限前的收敛分数界矛盾。每个强度等于 $A[(1-((v+\beta)/d)^2)_+]^{1/2}$。二次函数取正部后对 $(v+\beta)/d$ 有 2-Lipschitz 界，故共用轴点处的变换之差满足
+$$
+\frac{A}{k\tanh(k/2)}\sqrt{\frac{2|\beta-\beta'|}{d}}
+$$
+的上界。在方格模型中，相位 $d$ 使强度全为零。相位 $d-\varepsilon$ 使各整数点的强度为 $\lambda=A\sqrt{2\varepsilon/d-\varepsilon^2/d^2}$。由整数点起步的变换为 $\lambda/(\lambda+k\tanh(k/2))$，所以平方根指数在这个模型中是锐的。指定转角是否出现方形极限格仍为开放问题。
+
+在轴点 $y$ 被杀死的联合极限折扣为 $\mathbb E_x\int_0^\infty e^{-tu-H_u}\lambda_y\,dL_u^y$，其中 $H_u$ 是累积局部时危险量。离散缩放下，移动轴点的 Tanaka 证明可在有界时间区间联合使用。鞅极大不等式以终点等距界的四倍控制整个区间，Taylor 余项仍一致。故缩放局部时作为过程收敛，极限连续。对有限组轴点，存活因子收敛且每次访问的对数危险量与离散杀死概率只差 $O(q_j^{-2})$，因而加权 Stieltjes 和收敛到上述积分。轴上极大界与非零危险测度下寿命的紧性分别去掉空间和时间截断。
+
+由 $(y,v)$ 给出的杀死点，其离开重叠与峰值之比趋于 $b_y=1-((v+\beta)/d)^2$。对数超额为 $-\log b_y$，短弧超额除以峰值重叠后为 $1-b_y$。带边界上的轴点没有极限离开质量。累计短弧长度除以 $q_j^2$ 后趋于 $\arccos(18/25)T$。离开以前每个轴移动的重叠均为 $C_j/25\to18/25$。同理，累计负对数读数除以 $q_j^2$ 后趋于 $-\log(18/25)T$。在任意固定缩放时界内，从重叠小于 $e^{-\varepsilon q_j^2}$ 的边离开的概率为 $O(q_j^2e^{-c_0\varepsilon q_j^2})$，所以最后一边的贡献依概率可略。弧长除以指定的恒定速率即为行程时间。
+
+`CERT` 复算用精确有理系数解有限周期例，并核对强度扰动界。
+
+~~~sh
+python3 books/omega-unification/replay/native-long-wall-critical-transfer-certificate.py
+~~~
+
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` [单三角形判据](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias)使用了**所有**左右平移下的不变性。如果只要求 §38.18 的有限原生门群对称，则任何有限条指定的大圆弧都允许一个解析反例。令 $\mathcal P$ 为这些弧所在的二维线性平面及其全部原生门像组成的有限集。在单位旋量球上定义

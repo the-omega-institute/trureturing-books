@@ -560,6 +560,40 @@ The mean is $a^{-1}+x(1-x)$. Occurrence of the corresponding square limit lattic
 python3 books/omega-unification/replay/native-long-wall-critical-cap-certificate.py
 ~~~
 
+### Error and exit readouts for the critical lattice {#ou-native-rational-wall-critical-transfer}
+
+`ARGUED` In the Brownian axial limit let $x_i$ be the ordered sites, $\lambda_i\ge0$ their bounded strengths and $g_i=x_{i+1}-x_i\ge g_0>0$. Sites of strength zero can align two preparations. For $t>0$ write $k=\sqrt{2t}$, $C(g)=k\coth(kg)/2$, $R(g)=k/[2\sinh(kg)]$, and $F_i=\mathbb E_{x_i}e^{-tT}$. The first-event equation is
+$$
+[\lambda_i+C(g_{i-1})+C(g_i)]F_i
+-R(g_{i-1})F_{i-1}-R(g_i)F_{i+1}=\lambda_i .
+$$
+
+To derive it, stop at killing or a hit of either neighbor. For boundary payoffs $f_L,f_R$ and killing payoff $v$, solve $f''=2tf$ on the two intervals. The local-time term of Itô–Tanaka and the survival factor give a derivative jump $2\lambda_i(f(x_i)-v)$. Substituting the interval solutions gives $Df(x_i)=\lambda_i v+R(g_{i-1})f_L+R(g_i)f_R$, with $D=\lambda_i+C(g_{i-1})+C(g_i)$. Use the exponential threshold's memorylessness at a neighbor to obtain the displayed equation. At $t=0$, the three terminal-event probabilities are given by the same coefficients with $R(g)=C(g)=1/(2g)$.
+
+The row excess of the diagonal over the neighbor coefficients is at least $\Delta_t=k\tanh(kg_0/2)>0$. The diagonal is uniformly bounded, so dividing by it gives a strict contraction of bounded sequences. The positive inverse has supremum norm at most $1/\Delta_t$ by comparison with a constant barrier. That bound is attained on a uniform grid with zero strengths, for constant forcing. For two matched arrays with gap lower bound $g_0$, subtraction gives
+$$
+\|F-F'\|_\infty\le
+\frac{\|\lambda-\lambda'\|_\infty+
+\dfrac{k^2}{2\sinh^2(kg_0/2)}\|g-g'\|_\infty}{\Delta_t}.
+$$
+The strength term is $(\lambda_i-\lambda'_i)(1-F'_i)$. The gap term uses $|C'(g)|+|R'(g)|\le k^2/[4\sinh^2(kg_0/2)]$ and $0\le F'_i\le1$. The inverse bound grows as $1/(tg_0)$ near zero discount.
+
+For a fixed critical lattice, compare phases $\beta,\beta'$ with $2d+|\beta-\beta'|<1/2$. The union of the two active strips yields a common set of sites with gaps at least one. Two distinct sites of smaller gap would have vertical distance below $1/2$, which the finite convergent estimate rules out upon passing to the limit. Each strength is $A[(1-((v+\beta)/d)^2)_+]^{1/2}$. The positive-part quadratic is 2-Lipschitz in $(v+\beta)/d$. Hence the transform difference at the common sites is bounded by
+$$
+\frac{A}{k\tanh(k/2)}\sqrt{\frac{2|\beta-\beta'|}{d}} .
+$$
+In the square lattice model, at phase $d$ the strengths vanish. At phase $d-\varepsilon$ each integer site has strength $\lambda=A\sqrt{2\varepsilon/d-\varepsilon^2/d^2}$. Its transform from an integer is $\lambda/(\lambda+k\tanh(k/2))$. Thus the square-root exponent is sharp in this model. Occurrence of the square limit for the specified angle remains open.
+
+The joint limiting discount for killing at a site $y$ is $\mathbb E_x\int_0^\infty e^{-tu-H_u}\lambda_y\,dL_u^y$, where $H_u$ is the cumulative local-time hazard. For the discrete scaling, the moving-site Tanaka proof works jointly on bounded time intervals. The martingale maximal inequality replaces the terminal isometry bound by at most four times that bound and the Taylor remainder stays uniform. The scaled local times therefore converge as processes with continuous limits. For finitely many sites, the hazard-weighted Stieltjes sums converge to the displayed integral, since the survival factors converge and the logarithmic hazard differs from the discrete killing probability by $O(q_j^{-2})$ per visit. The axial maximal bound and tightness of the lifetime for a nonzero hazard measure remove the spatial and temporal cutoffs.
+
+At the killing site from $(y,v)$, the limiting overlap relative to its peak is $b_y=1-((v+\beta)/d)^2$. The excess log reading is $-\log b_y$ and the excess minor arc divided by the peak overlap is $1-b_y$. Boundary sites have zero limiting exit mass. The cumulative minor-arc length divided by $q_j^2$ converges to $\arccos(18/25)T$. Before departure each axial move has the same overlap $C_j/25\to18/25$. Likewise the cumulative negative-log reading divided by $q_j^2$ converges to $-\log(18/25)T$. The last edge contributes negligibly in probability because for any fixed time bound the chance of departing through an overlap below $e^{-\varepsilon q_j^2}$ is $O(q_j^2 e^{-c_0\varepsilon q_j^2})$. The arc length converts to travel time by division by the specified constant speed.
+
+`CERT` The replay solves finite periodic examples with exact rational coefficients and checks the strength perturbation bound.
+
+~~~sh
+python3 books/omega-unification/replay/native-long-wall-critical-transfer-certificate.py
+~~~
+
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
 `ARGUED` The [single-triangle criterion](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-direct-broken-frame-alias) assumes invariance under **all** left and right translations. Requiring the finite native gate symmetries of §38.18 allows an analytic counterexample on any prescribed finite set of great-circle arcs. Let $\mathcal P$ contain their two-dimensional linear planes and all images of these planes under the native gate group. On the unit spinor sphere put
