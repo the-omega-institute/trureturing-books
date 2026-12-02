@@ -24,6 +24,27 @@ The square root of such a factor $r$ has projective vector $t=\operatorname{Im}(
 
 For example, for $G=15$ take a coordinate axis $a$, let $x=9/(25m)$ with $m$ coprime to $15$, and use the rational unit lift $(1+xa)/(1-xa)$. It gives $+1$ modulo $9$ and $-1$ modulo $25$, so both choices of global sign fail one of the two tests for $K_{15}$. The rotation belongs to $H_{15}$ and tends to identity as $m$ grows. It can be realized separately in an arbitrarily thin collar, yet it and the identity cannot share the same ordered clock under these normal congruences.
 
+## A stronger integer gap on the ordinary rational normal chart {#ou-app-rational-normal-chart-integer-gap}
+
+`ARGUED` Use a common positive denominator $D$ for the three ordinary rational chart registrations. Each integer normal has form $a=(Y-X,b)$, with $X,Y$ positive integers, $X^2+Y^2=D^2$ and $b\cdot b=(X+Y)^2$ in two or three transverse coordinates. Its squared norm is $N=2D^2$. For distinct, pairwise acute normal vertices $a,b_0,c$, put $U=a\cdot b_0$, $V=b_0\cdot c$, $W=a\cdot c$, $P=UV$, $R=NW$. The folded reading sums the legwise-reset normal logarithmic clocks $-\log(U/N)-\log(V/N)$. Subtracting the direct clock $-\log(W/N)$ gives exactly $\log(R/P)$. All three overlaps lie between 1 and $N-1$. [Normal logarithmic clock and reset convention](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+`ARGUED` The formal integer mixed-Gram gap allows the extreme pattern $U=V=N-1,W=N-2$ on a general integer shell. The ordinary body chart excludes that pattern. The first coordinates of all registered normals have parity $D$. If that pattern occurred, $a-b_0$ and $c-b_0$ would have squared norms two and mutual dot zero. Their first coordinates must vanish by parity. In at most three transverse coordinates, two vectors supported on exactly two coordinates with entries $\pm1$ and mutual dot zero must share their support. A signed coordinate permutation puts them at $(1,1,0),(1,-1,0)$. Equal norms force the first two transverse coordinates of $b_0$ to be $(-1,0)$ in this permutation. Its remaining transverse coordinate $z$ would then give the integer transverse length $m=X+Y$ with $m^2-z^2=1$. Factoring forces $m=1$, contradicting $m>D$. [Mixed-Gram gap on a general integer shell](appendix-a-rational-orthogonal-gates.md#thm-ou-integer-clock-products)
+
+`ARGUED` Let $t=\lceil2\sqrt{N-1}\rceil$ and $Q=\lfloor(2N-t)^2/4\rfloor$. If $|P-R|=1$, put $i=N-U$, $j=N-V$. Then $ij\equiv\pm1\pmod N$. The excluded corner is the only possibility with $ij=1$. Hence $ij\ge N-1$ and $i+j\ge t$. The arithmetic mean bound gives $4P\le(2N-i-j)^2\le(2N-t)^2$, so $P\le Q$. If $|P-R|\ge2$, write $N=2h$, $h\ge4$. The bound $t\le h+2$ gives $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$. Since an integer square is 0 or 1 modulo 4, $2Q>(N-1)^2\ge P$. In all cases $P\ne R$ gives
+
+$$
+Q|P-R|\ge\min(P,R),\qquad
+|\log(R/P)|\ge\log(1+1/Q).
+$$
+
+Here $Q\le(N-\sqrt{N-1})^2$, strengthening the unconstrained shell bound.
+
+`ARGUED` In the ordinary rational chart with three transverse coordinates, take a positive integer $D$ and an integer $m>1$ with $m^2=2D^2-1$, and take integers $r,s$ with $2m-1=r^2+s^2$. The first equation makes $m$ odd, so $X=(m-1)/2,Y=(m+1)/2$ are positive Pythagorean legs. Take $b_0=(1,0,0,m)$, $a=(1,r,s,m-1)$ and $c=(1,-s,r,m-1)$. The three transverse vectors have length $m$. Substitution gives $U=V=N-m$, $W=N-2m+1$ and $t=2m$. Hence $P=Q=(N-m)^2$ and $R=P+1$, attaining the integer bound. This denominator convention uses ordinary rational normalized chart data. The rational projective waist examples can have irrational normalized spinor coordinates and require their own denominator convention.
+
+<a id="ou-app-rational-normal-chart-fixed-witnesses"></a>
+
+`CERT` The four fixed inputs $(D,m,r,s)$ are $(5,7,2,3)$, $(29,41,0,9)$, $(169,239,6,21)$ and $(985,1393,9,52)$. Form the normals above and take their integer dot products to check $UV=Q$, $NW=Q+1$ and, respectively, $Q=1849,2692881,3235675689,3759942049249$. At $D=5$, $X=3,Y=4$ and the normals are $(1,2,3,6),(1,0,0,7),(1,-3,2,6)$. They give $N=50,U=V=43,W=37$ and hence $R/P=1850/1849$. [Original example and construction at the fixed commit](https://github.com/the-omega-institute/trureturing-books/blob/dfb6ed10849cab6ae5ab057f68e966aaf98d6588/books/omega-unification/en/ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap)
+
 ## Recovering relative signed spin with one axial reading per pair {#ou-axial-paired-signed-spin}
 
 `MODEL` Use a common registered waist tangent frame, with unit meridian $e$. Let $E$ project quaternions to the real plane $\operatorname{span}(1,e)$. Two repeatable routes give signed unit lifts $g_A,g_B$. Prepare $X=g_A m$ and $Y=g_B m$ on each paired trial with the same right phase $m=\exp(\kappa\tau\gamma e)$ for the zero $\rho=1/2+i\gamma$. The frozen critical-line input supplies this form of $\rho$ and the mark $m$ is unit. This preparation requires a common exposure and a signed coherent reference. Its law may depend on the preceding history. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Coherent prime-power calibration](appendix-a-arc-body-transport.md#ou-short-orthogonal-signed-spin-clock)

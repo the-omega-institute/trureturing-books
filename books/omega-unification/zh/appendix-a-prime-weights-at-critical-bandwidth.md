@@ -1,6 +1,112 @@
 # 临界谱带宽上的素数幂权重
 
-这项实验检验截断的零点纵标表如何改变素数幂权重的读数。
+以下各例考察零点谱的截断和边界项如何影响素数幂读数。
+
+## 相邻素数幂同响应窗的有符号截断偏差 {#ou-app-prime-pair-signed-tail}
+
+`MODEL` 在[可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows)中，斜坡上的平均取值只取决于位移均值。
+
+取 $\ell=\log8$、$d=\log(9/8)/8$、$b=7d$，窗心为 $c_L=\ell+2d$、$c_R=\ell+6d$。令
+
+$$
+T_b(x)=(1-|x|/b)_+,\qquad
+p_k(x)=\frac{k+1}{2d}(1-|x|/d)_+^k,\qquad
+W_k=T_b*p_k,\quad k=1,2 .
+$$
+
+这里 $y_+=\max(y,0)$。两种 $p_k$ 都是支撑在 $[-d,d]$ 上的偶概率密度。两处正频窗的联合支撑是 $[\ell-6d,\ell+14d]$。由 $8^7>7^4\,9^3$、$10^4\,8^3>9^7$，支撑严格位于 $(\log 7,\log 10)$。 (`CERT` [144 位区间证书和输出](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540))
+
+`ARGUED` 在偏移 $2d$ 与 $6d$ 处，概率平均分别取自三角形在 $[d,3d]$ 与 $[5d,7d]$ 上的仿射段，故 $W_k(2d)=5/7$、$W_k(6d)=1/7$。把两路按窗心排序，完整读数及逆矩阵是
+
+$$
+Y=Aw,\quad w=(w_8,w_9)^{\mathsf T},\quad w_n=\frac{\Lambda(n)}{\sqrt n},
+\qquad
+A=\frac17\begin{pmatrix}5&1\\1&5\end{pmatrix},\qquad
+A^{-1}=\frac1{24}\begin{pmatrix}35&-7\\-7&35\end{pmatrix}.
+$$
+
+`MODEL` 把两个已知地址上的权重作为模型输入。比较一组权重和它的换位时，按左、右窗心的顺序保留报告标签。设报告读数为 $Y(w)+e$，误差对 $e$ 可在闭盒 $[-\eta,\eta]^2$ 中任取，$\eta\ge0$。
+
+`ARGUED` 记 $Pw=(w_9,w_8)^{\mathsf T}$。上面的响应矩阵给出 $Y(w)-Y(Pw)=(4/7)(w_8-w_9)(1,-1)^{\mathsf T}$。两盒在每一坐标上的中心距离均为 $(4/7)|w_8-w_9|$，所以恰在 $2\eta<(4/7)|w_8-w_9|$ 时不相交。若该距离为正且恰等于 $2\eta$，两盒只在两个盒心的中点相接。读数无误差时，$Y_L+Y_R=(6/7)(w_8+w_9)$，且 $|Y_L-Y_R|=(4/7)|w_8-w_9|$，故去掉窗心标签后，无序读数与这两项信息互相确定。
+
+`ARGUED` 现在取经典 RH [@thm-ou-ch03-imported-rh] 下实际 $\zeta$ 的零点。投影 $\rho\mapsto\gamma$ 可由 $\rho=1/2+i\gamma$ 反解，按解析重数保留各次出现。偶检验将共轭两侧折合，纵坐标 $0$ 由 $\zeta(1/2)\ne0$ 排除。以角频率约定 $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$，取
+
+$$
+\begin{aligned}
+V_{k,c}(s)&=W_k(s-c)+W_k(s+c),\\
+h_{k,c}(t)&=\frac b\pi\cos(ct)\operatorname{sinc}^2(bt/2)\phi_k(t),\\
+\phi_1(t)&=\frac{2(1-\cos z)}{z^2},\qquad
+\phi_2(t)=\frac{6(1-\operatorname{sinc}z)}{z^2},\qquad z=dt .
+\end{aligned}
+$$
+
+其中 $\operatorname{sinc}z=\sin z/z$，原点处取一。由卷积公式，$\phi_k$ 是 $p_k$ 的特征函数。对 $(k+1)\int_0^1(1-u)^k\cos(zu)\,du$ 分部积分即得上式，原点处两式皆连续取一。两种 $h_{k,c}$ 都是整函数，在每个固定水平条带内为 $O((1+|\Re t|)^{-4})$。
+
+`ARGUED` Guinand–Weil 公式给出 $Y_{k,c}=\sum_{n\ge2}w_n W_k(\log n-c)=C_{k,c}-\pi\sum_\gamma h_{k,c}(\gamma)$。背景 $C_{k,c}$ 包含两个极点及伽马项。
+
+因 $\int h_{k,c}(t)\,dt=V_{k,c}(0)=0$，常数项为零。在 $\psi=\Gamma'/\Gamma$ 的级数中用 Laplace 积分表示 $(j+1/4+it/2)^{-1}$，把积分变量换为 $2s$，以偶性取实部。极点用 Fourier 反演代入 $t=\pm i/2$，于是
+
+$$
+C_{k,c}=\int_0^\infty V_{k,c}(s)
+\left[e^{s/2}+e^{-s/2}-\frac{e^{-s/2}}{1-e^{-2s}}\right]\,ds .
+$$
+
+伽马级数的有限和在实轴上由 $O(\log(2+|t|))$ 控制，与 $h_{k,c}$ 的乘积可积。变换支撑远离零点，频率侧的指数级数一致收敛。[Guinand–Weil 公式，引理 5](https://arxiv.org/pdf/1309.1526v1#page=6) · [Digamma 级数，式 5.7.6](https://dlmf.nist.gov/5.7.E6)
+
+**哪些频率留下三次项？** `ARGUED` 保留 $|\gamma|\le H$，用同一背景得截断读数 $Y_{k,c,H}$。记 $E_{k,c}=Y_{k,c,H}-Y_{k,c}$，等于 $\pi\sum_{|\gamma|>H}h_{k,c}(\gamma)$。单位高度零点计数为 $O(\log(2+|t|))$，给两核的绝对值尾和界 $O(H^{-3}\log(2H))$。有符号的和还可利用各项的相位。
+
+固定 $\lambda>0$，记 $D_\lambda=\Lambda(e^\lambda)e^{-\lambda/2}$，非素数幂处取零。将固定频率的兰道公式除以 $e^{\lambda/2}$，得 $S_\lambda(t)=\sum_{0<\gamma\le t}e^{i\lambda\gamma}=-D_\lambda t/(2\pi)+R_\lambda(t)$，其中 $R_\lambda(t)=O_\lambda(\log(2t))$。对右闭前缀分部求和，对于 $m>1$ 有
+
+$$
+\sum_{\gamma>H}\frac{e^{i\lambda\gamma}}{\gamma^m}
+=-\frac{D_\lambda}{2\pi(m-1)H^{m-1}}
+ -\frac{R_\lambda(H)}{H^m}
+ +m\int_H^\infty \frac{R_\lambda(t)}{t^{m+1}}\,dt .
+$$
+
+末两项之和为 $O_\lambda(H^{-m}\log(2H))$，即使 $H$ 恰等于一个纵坐标，端点也由 $R_\lambda(H)$ 正确计入。线性密度项为实数，只有余弦尾含该项。[固定频率兰道和，Gonek 式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1) · [本书硬端点问题的原讨论 #1927](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7290785838)
+
+将正负谱合并，得 $E_{k,c}=(4/b)\sum_{\gamma>H}(1-\cos b\gamma)\cos(c\gamma)\phi_k(\gamma)/\gamma^2$。对 $p_1$，尾和是
+
+$$
+E_{1,c}=\frac8{bd^2}\sum_{\gamma>H}
+\frac{(1-\cos b\gamma)(1-\cos d\gamma)\cos(c\gamma)}{\gamma^4}.
+$$
+
+展开分子，频率为 $c$、$c\pm b$、$c\pm d$、$c\pm b\pm d$，都落在 $\ell+jd$ 的网格上，其中 $-6\le j\le14$。与素数幂匹配只需检查 $j=0,8$。左窗仅有 $c_L+b-d=\log 9$，右窗仅有 $c_R-b+d=\log 8$，两项余弦系数均为 $1/4$。
+
+对 $p_2$，$\phi_2$ 中的常数分子只留下 $c,c\pm b$，左窗的 $j=-5,2,9$ 和右窗的 $j=-1,6,13$ 全避开这两个地址。平方密度在中心仍有折点，因而 $\phi_2$ 的二次衰减首项仍在。
+
+含 $\operatorname{sinc}(d\gamma)$ 的项多一因子 $1/\gamma$，且是同一组固定频率上的正弦组合，由上式的虚部得到 $O(H^{-5}\log(2H))$。因此，以左右顺序记偏差向量，
+
+$$
+E_1(H)=-\frac{(w_9,w_8)^{\mathsf T}}{3\pi bd^2 H^3}
+       +O(H^{-4}\log(2H)),\qquad
+E_2(H)=O(H^{-4}\log(2H)).
+$$
+
+固定两窗及其背景时，第一种窗的恢复偏差有非零三次首项。第二种的恢复偏差与第一种之比为 $O(\log(2H)/H)$，这里比较两者的最大范数。
+
+`MODEL` 在有限高度 $H$ 的两假设比较中，为每个 $v\in\{w,Pw\}$ 单独指定已校准的截断读数 $Y_{k,H}(v)$，定义 $E_k(H;v)=Y_{k,H}(v)-Av$。报告为 $Y_{k,H}(v)+e$，误差 $e$ 可取遍闭盒 $\|e\|_\infty\le\eta_{\rm rep}$，其中 $\eta_{\rm rep}\ge0$。对前文已定的实际 $\zeta$ 谱，这个定义给出 $E_k(H;w)=E_k(H)$。换位假设须另行指定它的截断读数。
+
+`ARGUED` 施加 $A^{-1}$ 后，相对于 $v$ 的精确最坏误差是 $\|A^{-1}E_k(H;v)\|_\infty+7\eta_{\rm rep}/4$。取截断偏差绝对值最大的恢复坐标，将误差各项符号与逆矩阵相应行对齐，再选共同正负号使两项偏差相加。两假设的报告盒恰在 $\|Y_{k,H}(w)-Y_{k,H}(Pw)\|_\infty>2\eta_{\rm rep}$ 时分离。若只掌握两项截断偏差的范数上界，可取 $\eta_{\rm rep}$ 加上其中较大的界作为以完整读数为中心的共同外接半径。外接盒分离即足以判别。
+
+`CERT` 下表只复算实际 ζ 谱的 $w=(\log 2/\sqrt 8,\log 3/3)^{\mathsf T}$，两核 $k=1,2$，截高 $H=128,256,512,1024$ 及零报告误差。用 python-flint 0.9.0 的 $144$ 位 Arb 球算术，取实际正纵坐标的右闭前缀，按解析重数计。 [144 位区间证书和输出](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
+
+背景积分在 $s=c+du$ 的折点 $u=-8,-7,-6,-1,0,1,6,7,8$ 间分段，再减去有限零点和与精确素数侧读数。下表为 $\|A^{-1}E_k(H)\|_\infty$ 的舍入值。
+
+| 截高 $H$ | 正纵坐标数 | 线性密度 $p_1$ | 平方密度 $p_2$ |
+| ---: | ---: | ---: | ---: |
+| 128 | 42 | $3.80163748\times10^{-3}$ | $4.86480999\times10^{-3}$ |
+| 256 | 111 | $2.08240941\times10^{-4}$ | $4.54990211\times10^{-4}$ |
+| 512 | 278 | $8.66065399\times10^{-6}$ | $3.85650966\times10^{-5}$ |
+| 1024 | 668 | $2.99785059\times10^{-6}$ | $2.92774175\times10^{-6}$ |
+
+两种密度在 $H=512$ 与 $1024$ 处的偏差大小次序相反。
+
+[素数频率与时钟筛选中的主结论](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
+
+## 欧拉因子与零点高度截断
 
 **开临界带之外的一个素数幂权重。** 设 $L_2(z)=\zeta(z)(1-2^{-z})$ 为模 $2$ 的主特征 $L$ 函数。附加因子在开临界带内处处非零，所以两套零点连重数也相同。经典黎曼猜想的冻结定理给出这些共同零点的形式 $\rho=1/2+i\gamma$。因此两源在相同滞后和相同谱宽 $\eta>0$ 下，给出同一归一化的中心泊松读数。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [正滞后的显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 

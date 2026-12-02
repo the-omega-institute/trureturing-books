@@ -1,6 +1,112 @@
 # Prime-power weights at critical spectral bandwidth
 
-The experiment checks how a finite table of zero ordinates changes the reading of a prime-power weight.
+The examples below track how height cutoffs and boundary terms affect prime-power readings.
+
+## Signed cutoff bias for equal-response windows at adjacent prime powers {#ou-app-prime-pair-signed-tail}
+
+`MODEL` In the [composable smoothing windows](ch03-s04-s11-composable-smoothing-windows.md#window-composable-prime-windows), averaging along a slope depends only on the mean displacement.
+
+Take $\ell=\log8$, $d=\log(9/8)/8$, $b=7d$, and centers $c_L=\ell+2d$ and $c_R=\ell+6d$. Define
+
+$$
+T_b(x)=(1-|x|/b)_+,\qquad
+p_k(x)=\frac{k+1}{2d}(1-|x|/d)_+^k,\qquad
+W_k=T_b*p_k,\quad k=1,2 .
+$$
+
+Here $y_+=\max(y,0)$. Both $p_k$ are even probability densities supported on $[-d,d]$. The union of the positive-frequency windows is $[\ell-6d,\ell+14d]$. The inequalities $8^7>7^4\,9^3$ and $10^4\,8^3>9^7$ place it strictly inside $(\log 7,\log 10)$. (`CERT` [144-bit certificate and output](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540))
+
+`ARGUED` At offsets $2d$ and $6d$, the probability averages stay on the affine segments of the tent over $[d,3d]$ and $[5d,7d]$, respectively. Thus $W_k(2d)=5/7$ and $W_k(6d)=1/7$. Ordering the two readings by center gives the full response and inverse
+
+$$
+Y=Aw,\quad w=(w_8,w_9)^{\mathsf T},\quad w_n=\frac{\Lambda(n)}{\sqrt n},
+\qquad
+A=\frac17\begin{pmatrix}5&1\\1&5\end{pmatrix},\qquad
+A^{-1}=\frac1{24}\begin{pmatrix}35&-7\\-7&35\end{pmatrix}.
+$$
+
+`MODEL` Treat the weights at the two known addresses as model inputs. When comparing a pair of weights with its swap, label the reports by the left and right window centers. Write the reported pair as $Y(w)+e$, allowing any error pair $e$ in the closed box $[-\eta,\eta]^2$, with $\eta\ge0$.
+
+`ARGUED` Write $Pw=(w_9,w_8)^{\mathsf T}$. The response matrix above gives $Y(w)-Y(Pw)=(4/7)(w_8-w_9)(1,-1)^{\mathsf T}$. The centers are $(4/7)|w_8-w_9|$ apart in each coordinate, so the boxes are disjoint exactly when $2\eta<(4/7)|w_8-w_9|$. When the distance is positive and equals $2\eta$, they meet only at the midpoint of the centers. For error-free readings, $Y_L+Y_R=(6/7)(w_8+w_9)$ and $|Y_L-Y_R|=(4/7)|w_8-w_9|$. Once the window labels are dropped, the unordered readings and these two quantities determine each other.
+
+`ARGUED` Now use the actual zeta zeros under classical RH [@thm-ou-ch03-imported-rh]. The projection $\rho\mapsto\gamma$ can be inverted by $\rho=1/2+i\gamma$ and counts each occurrence with its analytic multiplicity. An even test folds together the conjugate halves, and $\zeta(1/2)\ne0$ excludes ordinate $0$. With the angular-frequency convention $V_{k,c}(s)=\int_{\mathbb R}h_{k,c}(t)e^{-ist}\,dt$, use
+
+$$
+\begin{aligned}
+V_{k,c}(s)&=W_k(s-c)+W_k(s+c),\\
+h_{k,c}(t)&=\frac b\pi\cos(ct)\operatorname{sinc}^2(bt/2)\phi_k(t),\\
+\phi_1(t)&=\frac{2(1-\cos z)}{z^2},\qquad
+\phi_2(t)=\frac{6(1-\operatorname{sinc}z)}{z^2},\qquad z=dt .
+\end{aligned}
+$$
+
+Here $\operatorname{sinc}z=\sin z/z$ with value one at zero. By convolution, $\phi_k$ is the characteristic function of $p_k$. Integrating $(k+1)\int_0^1(1-u)^k\cos(zu)\,du$ by parts gives the stated formulas, each extending continuously to one at zero. Both $h_{k,c}$ are entire and decay as $O((1+|\Re t|)^{-4})$ on each fixed horizontal strip.
+
+`ARGUED` Guinand–Weil gives $Y_{k,c}=\sum_{n\ge2}w_n W_k(\log n-c)=C_{k,c}-\pi\sum_\gamma h_{k,c}(\gamma)$. The background $C_{k,c}$ includes the two pole terms and the gamma term.
+
+The constant terms vanish because $\int h_{k,c}(t)\,dt=V_{k,c}(0)=0$. In the series for $\psi=\Gamma'/\Gamma$, express $(j+1/4+it/2)^{-1}$ by a Laplace integral, rescale its variable to $2s$, and take the real part using evenness. Fourier inversion at $t=\pm i/2$ supplies the pole terms. This gives
+
+$$
+C_{k,c}=\int_0^\infty V_{k,c}(s)
+\left[e^{s/2}+e^{-s/2}-\frac{e^{-s/2}}{1-e^{-2s}}\right]\,ds .
+$$
+
+The finite digamma sums are bounded by $O(\log(2+|t|))$ on the real axis, which is integrable against $h_{k,c}$. On the frequency side the exponential series converges uniformly on the support, which stays away from zero. [Guinand–Weil formula, Lemma 5](https://arxiv.org/pdf/1309.1526v1#page=6) · [Digamma series, equation 5.7.6](https://dlmf.nist.gov/5.7.E6)
+
+**Which frequencies leave a cubic term?** `ARGUED` Retain $|\gamma|\le H$ and use the same background to form $Y_{k,c,H}$. The bias $E_{k,c}=Y_{k,c,H}-Y_{k,c}$ equals $\pi\sum_{|\gamma|>H}h_{k,c}(\gamma)$. The unit-height zero count is $O(\log(2+|t|))$, yielding an absolute-sum bound of $O(H^{-3}\log(2H))$ for both kernels. The signed sum also uses the phases of the terms.
+
+Fix $\lambda>0$ and put $D_\lambda=\Lambda(e^\lambda)e^{-\lambda/2}$, with value zero away from prime powers. Divide the fixed-frequency Landau formula by $e^{\lambda/2}$ to obtain $S_\lambda(t)=\sum_{0<\gamma\le t}e^{i\lambda\gamma}=-D_\lambda t/(2\pi)+R_\lambda(t)$, with $R_\lambda(t)=O_\lambda(\log(2t))$. Partial summation of this right-closed prefix gives, for $m>1$,
+
+$$
+\sum_{\gamma>H}\frac{e^{i\lambda\gamma}}{\gamma^m}
+=-\frac{D_\lambda}{2\pi(m-1)H^{m-1}}
+ -\frac{R_\lambda(H)}{H^m}
+ +m\int_H^\infty \frac{R_\lambda(t)}{t^{m+1}}\,dt .
+$$
+
+The last two terms together are $O_\lambda(H^{-m}\log(2H))$. The value $R_\lambda(H)$ accounts for the endpoint even when $H$ equals a zero ordinate. The linear density term is real, so only the cosine tail contains it. [Fixed-frequency Landau sum, Gonek's equation (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1) · [Original project discussion of the sharp endpoint, #1927](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7290785838)
+
+Pairing positive and negative ordinates gives $E_{k,c}=(4/b)\sum_{\gamma>H}(1-\cos b\gamma)\cos(c\gamma)\phi_k(\gamma)/\gamma^2$. For $p_1$ the tail is
+
+$$
+E_{1,c}=\frac8{bd^2}\sum_{\gamma>H}
+\frac{(1-\cos b\gamma)(1-\cos d\gamma)\cos(c\gamma)}{\gamma^4}.
+$$
+
+The numerator has frequencies $c$, $c\pm b$, $c\pm d$, and $c\pm b\pm d$, all on the grid $\ell+jd$ with $-6\le j\le14$. Only $j=0,8$ can match prime powers. The only matches are $c_L+b-d=\log 9$ for the left window and $c_R-b+d=\log 8$ for the right. Both cosine coefficients are $1/4$.
+
+For $p_2$, the constant in the numerator of $\phi_2$ leaves only $c,c\pm b$. The indices $-5,2,9$ on the left and $-1,6,13$ on the right miss both addresses. The quadratic density still has a corner at its center, so $\phi_2$ retains its leading inverse-square term.
+
+The part containing $\operatorname{sinc}(d\gamma)$ carries an extra $1/\gamma$ and is a sine combination on the same fixed frequency set. The imaginary part of the partial summation formula bounds it by $O(H^{-5}\log(2H))$. In left-to-right order, the bias vectors are
+
+$$
+E_1(H)=-\frac{(w_9,w_8)^{\mathsf T}}{3\pi bd^2 H^3}
+       +O(H^{-4}\log(2H)),\qquad
+E_2(H)=O(H^{-4}\log(2H)).
+$$
+
+With fixed windows and backgrounds, the first kernel's recovery bias has a nonzero cubic term. The ratio of the second kernel's recovery bias to the first's, measured in the maximum norm, is $O(\log(2H)/H)$.
+
+`MODEL` To compare the two hypotheses at a finite height $H$, specify a calibrated truncated reading $Y_{k,H}(v)$ for each $v\in\{w,Pw\}$ and define $E_k(H;v)=Y_{k,H}(v)-Av$. The report is $Y_{k,H}(v)+e$, allowing any error in the closed box $\|e\|_\infty\le\eta_{\rm rep}$ with $\eta_{\rm rep}\ge0$. For the actual $\zeta$ spectrum above this gives $E_k(H;w)=E_k(H)$. The swapped hypothesis needs its own specified truncated reading.
+
+`ARGUED` After applying $A^{-1}$, the exact worst error relative to $v$ is $\|A^{-1}E_k(H;v)\|_\infty+7\eta_{\rm rep}/4$. Choose a recovery coordinate with maximal absolute truncation bias. Align the signs of the errors with its inverse row, choosing their overall sign to add to the bias. The report boxes are disjoint exactly when $\|Y_{k,H}(w)-Y_{k,H}(Pw)\|_\infty>2\eta_{\rm rep}$. If only upper bounds on the two bias norms are available, add the larger bound to $\eta_{\rm rep}$ to get a common enclosing radius around the full-reading centers. Disjoint enclosing boxes suffice for discrimination.
+
+`CERT` The table covers the actual ζ spectrum with $w=(\log 2/\sqrt 8,\log 3/3)^{\mathsf T}$, both kernels $k=1,2$, cutoffs $H=128,256,512,1024$, and zero reporting error. Use $144$-bit Arb ball arithmetic in python-flint 0.9.0 and the right-closed prefix of the actual positive ordinates, counted with analytic multiplicity. [144-bit certificate and output](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7337956540)
+
+Split the background integral in $s=c+du$ at $u=-8,-7,-6,-1,0,1,6,7,8$. Subtract the finite zero sum and the exact prime-side reading. The table gives rounded values of $\|A^{-1}E_k(H)\|_\infty$.
+
+| Cutoff $H$ | Positive ordinates | Linear density $p_1$ | Quadratic density $p_2$ |
+| ---: | ---: | ---: | ---: |
+| 128 | 42 | $3.80163748\times10^{-3}$ | $4.86480999\times10^{-3}$ |
+| 256 | 111 | $2.08240941\times10^{-4}$ | $4.54990211\times10^{-4}$ |
+| 512 | 278 | $8.66065399\times10^{-6}$ | $3.85650966\times10^{-5}$ |
+| 1024 | 668 | $2.99785059\times10^{-6}$ | $2.92774175\times10^{-6}$ |
+
+The biases reverse order by size between $H=512$ and $1024$.
+
+[Main result in Prime Frequencies and Clock Filtering](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-pair-signed-tail)
+
+## Euler factors and zero-height cutoffs
 
 **A prime-power weight outside the open critical strip.** Let $L_2(z)=\zeta(z)(1-2^{-z})$ be the principal Dirichlet $L$-function modulo $2$. The extra factor is nowhere zero in the open strip, so the two lists of zeros agree with multiplicities. The frozen Riemann Hypothesis theorem gives $\rho=1/2+i\gamma$ for these common zeros. The two sources therefore give identical normalized centered Poisson readings at each shared lag and width $\eta>0$. [Frozen Riemann Hypothesis theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Positive-lag explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 

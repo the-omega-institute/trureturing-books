@@ -552,7 +552,7 @@ $$
 \approx 1.053459923\times10^{-46}
 $$
 
-就能区分两路。在这个实际零点窗上，尖截断陆道估计可用来构造使两种误差区间在 $\epsilon_*$ 处接触的耦合。若霍普夫端点就是单位状态，记忆线固定为 $\operatorname{span}(e_1)$，且只有这两条备选路线，直路与折路的记忆和正交补份额分别为 $(1,0)$ 与 $(0,1)$。[快门推导、尖锐误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307172792)
+就能区分两路。在这个实际零点窗上，尖截断陆道估计可用来构造使两种误差区间在 $\epsilon_*$ 处接触的耦合。若霍普夫端点就是单位状态，记忆线固定为 $\operatorname{span}(e_1)$，且只有这两条备选路线，直路与折路的记忆和正交补份额分别为 $(1,0)$ 与 $(0,1)$。[快门推导、尖锐误差界与复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307172792) 另取等距角网格上的均匀随机角位，每次将角位与高度一起保留或一起重抽。各频率使用同一正留存率时，先在零频标定，再组合目标频率处三个仪器偏置的总体奇偶期望，就能恢复素数相位的复均值。 [从点击奇偶读出素数相位](appendix-a-native-gate-calibration-and-clocks.md#ou-app-retained-click-prime-phase)
 
 <a id="spinor-ou-labeled-gate-spinor-readout"></a>[带标签卦门的旋子读出](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-labeled-gate-spinor-readout)
 
