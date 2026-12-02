@@ -584,3 +584,23 @@ $$
 $$
 
 Thus arbitrarily many finite pages force the pinned coefficient as a uniform bound. If countably many pages are allowed, one assignment with dense axis lines has radius exactly $r_p$, by the same comparison with arbitrarily close axes and the pinned upper bound.
+
+**How many pages attain the square radius?** For $e_0\le e<\pi/2$, let $N(e)$ be the least number of pages that attain the maximum pinned radius $r_\square(e)$ with free potentials. This number is finite throughout the interval. As $e\uparrow\pi/2$,
+
+$$
+N(e)=\Theta\bigl((\cos e)^{-1/2}\bigr).
+$$
+
+Use conjugates of the square above. Put $c=\sqrt{\cos e}$, $b=\sqrt{(1-c^2)/2}$, $r=r_\square(e)=2\arccos h$, $j=\sqrt{1-h^2}$ and $u=\cos r=ch+bj$. At $c=0$ this equation gives $4u^2+u-1=0$, hence $u=q$. The derivative of $2h^2-1-ch-b\sqrt{1-h^2}$ in $h$ is positive. At $c=0$ its derivative in $c$ is $-h<0$, so $u-q\asymp c$ as $c\downarrow0$. In fact $u>q$ throughout the interval. At the root for $c=0$, the new right side increases since $1/\sqrt2-b\le c^2/\sqrt2$ and $h>j$. Thus $\alpha-r/e=O(c)$ at the endpoint. The uniform deficit $\alpha-C_m\ge c_1/m$ proved above gives $N(e)\ge c_2/c$ for small $c$.
+
+Write the common potential $W=\exp(Tv)$ with unit imaginary $T$. Only $0<v\le r$ needs to be excluded from a fit of radius smaller than $r$. Let $l=\sin(v/2)$, $\gamma=\cos(v/2)$ and $l_*=c/\sqrt{b^2+c^2}$. By rotating a page we may assign any coordinates $(X,F,Y)$ of norm $l$ to its imaginary half-angle vector. First take $X=Y=0,F=l$ for $l\le l_*$. The two means are $A\pm BI$ with $A=c\gamma-bl\ge0$, $B=b\gamma$. For private points at distance $d\le r$, the smaller of their two mean cosines is at most $A\cos(d/2)+B\sin(d/2)$, by taking the half-sum and half-difference of the unit points. This is at most $Ah+Bj$ because $B/A\ge b/c>j/h$, with the endpoint $A=0$ obtained directly. Here $b/c>1$ follows from $\cos e\le\cos e_0<49/1000$. The upper bound is $\gamma u-bhl\le u-bhl$.
+
+For $l\ge l_*$ choose $X=0$, $F=c\gamma/b$ and $Y=\sqrt{l^2-F^2}$. The means have opposite directions with norms $b(\gamma-Y),b(\gamma+Y)$, both positive because $v\le r<\pi/2$. More generally, for any $X=0$ and $Y\ge0$ subtract the real coordinate $A=c\gamma-bF$ from both means. The resulting norms have squared sum $2b^2(\gamma^2+Y^2)\le1$. Enlarge both by the common factor making that sum one. In the opposite-direction inequality $F(u,c)$ above the normalized product parameter is now
+
+$$
+z=\frac{\gamma^2-Y^2}{\gamma^2+Y^2}.
+$$
+
+That calculation bounds the least of the two projections and the mutual cosine by $q-(1-z)/12\le q-Y^2/6$. For positive projections enlargement can only help, and nonpositive projections also satisfy the bound. Restoring the real coordinate adds at most $|A|$ to this upper bound. With $F=c\gamma/b$ it is strictly below $u$. For a fixed $c>0$ compactness covers the annulus $l_*\le l\le\sin(r/2)$ by finitely many rotated pages. On $l\le l_*$ a fixed angular net suffices, because moving the direction of $W$ through angle $\theta$ changes a private edge cosine by at most $\sin v\,\theta\le2l\theta$. Choosing $2\theta<bh$ preserves the first exclusion. At $W=1$ the square has radius $r$, and for $v>r$ the shared edge itself exceeds $r$. This proves finite attainment.
+
+To count the pages uniformly, fix $d_0>0$ with $u-q\ge d_0c$ for all small $c$. If $l\ge 4\sqrt c$, orient $Y=l$, $X=F=0$. The upper bound is $q-l^2/6+c\le q-l^2/12$. One net of angular radius $\epsilon\sqrt c$ preserves the exclusion over this range for sufficiently small fixed $\epsilon>0$, and has $O(1/c)$ points by the spherical cap area bound. In the middle range $l_*\le l\le4\sqrt c$, use intervals $[L,(1+\epsilon)L]$ starting at $l_*$. For each interval and each direction on its net, choose $X=0$ and the fixed orientation satisfying $F/l=c\sqrt{1-L^2}/(bL)$. Throughout the interval $|A|=c|\sqrt{1-l^2}-(l/L)\sqrt{1-L^2}|\le3\epsilon c$. A net of angular radius $\epsilon c/L$ adds at most $2(1+\epsilon)\epsilon c$ to the edge cosines. Taking their sum smaller than $d_0c$ excludes a fit. Each interval costs $O((L/c)^2)$ pages. The geometric sum through $L\le4\sqrt c$ is $O(1/c)$. The fixed net for $l\le l_*$ costs only a bounded number as $c\downarrow0$, completing the matching upper bound.
