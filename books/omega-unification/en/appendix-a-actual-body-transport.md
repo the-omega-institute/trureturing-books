@@ -627,7 +627,7 @@ $$
 
 It preserves time mark law $p$, has intensity $J_{\mathrm{mark}}=\sum_\lambda p_\lambda/B_\eta(\kappa\lambda)$,
 and Palm mark law $p_\lambda/(B_\eta(\kappa\lambda)J_{\mathrm{mark}})$.
-The uniform positive bounds above make this intensity finite. These are distinct preparations, without a physical selection rule.
+The uniform positive bounds above make this intensity finite. These distinct preparations have separately normalized [whole-source ray return baselines](appendix-h-native-pointwise-return.md#ou-native-geometric-return-baselines); the [logarithmic limit-passage theorem and common-weight counterexample](appendix-h-native-pointwise-return.md#ou-native-geometric-return-control) show that finite global mean does not control the normalized remainder. No physical selection rule has been specified.
 For the rational law the exception mass is $(24/Z)\log2/M_\mu$ under $P^{\mathrm{Palm}}$
 and $24/Z$ under $P^{\mathrm{comp}}$; both have conditional mark law $p$ within the exception.
 The finite Haar exception remains null under these absolutely continuous suspensions.
