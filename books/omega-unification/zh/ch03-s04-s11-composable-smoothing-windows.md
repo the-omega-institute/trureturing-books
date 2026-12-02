@@ -33,6 +33,14 @@ $$
 
 取 $H=4096$，只计截断时，两套质量误差上界分别小于 $0.020900$ 和 $4.267\times10^{-9}$。
 
+**按首个旁瓣选卷积次数（手工推导）。** 同一频带与同一双窗响应也允许取 $n=\lfloor dH/\alpha\rfloor$，其中 $\alpha>0$ 固定，$H$ 足够大。令 $M(\alpha)=\sup_{x\ge\alpha}|\operatorname{sinc}(x)|$，记单路的绝对尾和为 $E_c(\alpha,H)=\pi\sum_{|\gamma|>H}|h_c(\gamma)|$。每个遗漏纵标都满足 $d|\gamma|/n>\alpha$。按上面的倍增壳求和，尾和至多为 $400[2\log(5H)+2\log 2]M(\alpha)^n/(bH)$。
+
+这个界的指数率在实际零点上可以达到。任取 $0<\delta<M(\alpha)$，在 $\alpha$ 右侧选一小段使 $|\operatorname{sinc}|\ge M(\alpha)-\delta$。将它按 $n/d$ 放大，得到高度与长度都和 $H$ 同阶的区间。黎曼–冯·曼戈尔特公式在其中给出与 $H\log H$ 同阶的零点数。$\sin^2(bt/2)\cos^2(ct)$ 的常数项为 $1/4$。其余各项是固定的非零谐波，由兰道零点和公式知，每项在该区间的总和为 $O(H)$。由 $|\cos(ct)|\ge\cos^2(ct)$ 得到尾和下界 $C(\log H)/H\,[M(\alpha)-\delta]^n$，其中 $C>0$ 与 $H$ 无关。取指数率并令 $\delta$ 趋于零，得到
+$-\lim_{H\to\infty} H^{-1}\log E_c(\alpha,H)=(d/\alpha)\log(1/M(\alpha))$。
+该指数率衡量绝对尾和。带符号截断偏差可以因相消而更小。[兰道零点和公式，式 (1)](https://www.sas.rochester.edu/mth/people/faculty/gonek-steve/assets/pdf/8-landau-form.pdf#page=1)
+
+设 $s_1$ 为 $|\operatorname{sinc}|$ 的首个旁瓣峰值，约为 $0.217234$。对 $x\ge2\pi$，$|\operatorname{sinc}(x)|$ 至多为 $1/(2\pi)$，低于首瓣在 $3\pi/2$ 的值 $2/(3\pi)$。因此在 $0<\alpha\le\pi$ 上，$M(\alpha)=\max(\operatorname{sinc}(\alpha),s_1)$。交点前，$\log(\alpha/\sin\alpha)/\alpha$ 随 $\alpha$ 严格上升，因为分子从零出发且严格凸。交点后，$\log(1/s_1)/\alpha$ 严格下降。对 $\alpha\ge\pi$，在 $\alpha+\pi$ 前必能找到 $|\sin x|=1$ 的点，所以指数率除以 $d$ 至多为 $\log(\alpha+\pi)/\alpha\le\log(2\pi)/\pi<0.585015$。交点给出约 $0.597902$，故它是这个卷积族的唯一最优参数。取 $\alpha\approx2.553566$，每单位高度的指数率由基线的约 $0.007493$ 提高到 $0.008803$。在 $H=4096$ 时，$\alpha=3$ 和精确交点分别取 $n=20,23$。将两套绝对尾界都乘以 $7/4$ 后，纯截断引起的权重误差上界分别为 $1.930\times10^{-12}$ 和 $1.978\times10^{-14}$。
+
 **同步卷积窗能辨认哪个截高？** `MODEL` 保留上述两个带标签的窗心，改用附录 C.1 的四次和六次 sinc 检验。记各自的两路质量矩阵为 $M_4,M_6$，把它们叠为 $Aw=(M_4w,M_6w)$。四路共用未知的右闭截高 $H\in[L,U]$。令 $b_k$ 从零起累加 $(L,H]$ 中每对共轭零点带来的改变量 $-2\pi h_c(\gamma)$，按整组同高重数增添，$k$ 标记可达前缀。在从四路读数减去参考高度 $L$ 的截断偏差估计后，观察式为 $y=Aw+b_k+e$，其中 $\|e\|_\infty\le\varepsilon$，统一采用乘过 $\pi$ 的读数单位。参考偏差可用截至整数 $T\ge U$ 的独立谱表估计，须把附录 C.1 的余尾 $D_m(T)$、谱表和仪器误差一并计入 $\varepsilon$。 [四次与六次检验、响应矩阵及尾界](appendix-c.md#ou-overlapping-prime-power-windows)
 
 `ARGUED` 令 $\mathcal W$ 为仪器模型所允许的质量对组成的非空集合。两种前缀能够给出同一个报告，当且仅当某个 $\Delta w\in\mathcal W-\mathcal W$ 使 $\|b_k-b_\ell+A\Delta w\|_\infty\le2\varepsilon$。必要性来自两份报告相减，充分性来自两份无误差记录的中点。对允许的质量差和不同前缀取距离的下确界，其一半即为阈值。误差小于阈值时，每份报告唯一确定前缀；大于阈值时，至少一对前缀能够共报。误差恰等于阈值时，共报的充要条件是某对不同前缀与一个允许的质量差实际达到该下确界。仅有一个前缀时阈值为无穷。真实 $\zeta$ 的质量固定为 $(\log 2/\sqrt8,\log 3/3)$，此时距离直接取 $\|b_k-b_\ell\|_\infty$。若仪器的两项质量可在非负象限自由变化，则所有实质量差都允许。写 $Q(u,v)=v-M_6M_4^{-1}u$，便可用 $Q(b_k-b_\ell)$ 在 $Q[-1,1]^4$ 中的规范求距离。单核时质量矩阵可逆，因此任意两个前缀都能靠调整自由质量给出同一精确报告。
