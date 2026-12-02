@@ -80,6 +80,7 @@
   - [C.12 First-Band Stability, Second-Band Hit Minimum, and Directional Flux](appendix-c-band-stability-and-flux.md)
 - [Appendix D Support Differences and Rank Bounds for Fourier Bases](appendix-d.md)
   - [D.5 Ray Catalogues and Mirror Contrast](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
+    - [Spectral Loops and Native Gate Order](ch03-s04-s08-s01-spectral-loops-and-gate-order.md)
     - [D.5.17 Clock reunions and path-dependent readings](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md)
     - [D.5.18 Equal-clock routes and radial shell measurements](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md)
     - [D.5.19 Joint path probes and first-equator pulses](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md)
