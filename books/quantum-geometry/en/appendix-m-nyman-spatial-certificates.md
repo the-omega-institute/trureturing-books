@@ -522,6 +522,98 @@ Here $\mathcal H_4$ uses the four panels and allocations displayed above. The ex
 
 **One fewer normal plane leaves thirty-one energy comparisons.** Delete $d_1^\perp$ from the old arrangement. The other planes restrict to seven distinct lines in that plane: their last two normal coordinates follow $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$. Seven central lines have $14$ regions. Adding a plane creates as many regions as its restriction arrangement has, so deletion leaves $76-14=62$ regions, or $31$ antipodal pairs. A direct count gives the same result: the new arrangement has $18$ intersection axes, of which $9,6,3$ belong to $2,3,4$ planes, respectively, hence $2+2[9+2\cdot6+3\cdot3]=62$ regions. Apply the next section's normal construction to $d_2,\ldots,d_{11}$ alone to obtain at most $31$ energy values; vanishing coefficients remain allowed. The old $38$-entry table also remains valid, with extra candidates.
 
+**Constant signs still maximize four-dimensional error at the first cutoff (manual derivation).** Adding the fifth Nyman function makes the error space four-dimensional and increases the residue period from $12$ to $60$. The whole shared-error set still has an exact maximum at the first Gram cutoff. To distinguish these matrices from the three-dimensional ones above, define
+
+$$
+\begin{aligned}
+v_j^{(5)}&=\left(\frac{j\bmod k}{k}\right)_{k=2}^5,&
+A_M^{(5)}&=\sum_{j=1}^{M-1}\frac{v_j^{(5)}(v_j^{(5)})^{\top}}{j(j+1)},&
+\mathsf J_M^{(5)}&=(A_M^{(5)})^{-1}\quad(M\ge5),\\
+V_5(x)&=\sum_{j=1}^{60}v_j^{(5)}x^{j-1},&
+S(x)&=P_3(x)P_4(x)P_5(x),&
+g_5(x)&=\frac{P_{60}(x)}{S(x)}.
+\end{aligned}
+$$
+
+Since $P_3,P_4,P_5$ are pairwise coprime and divide $P_{60}$, $g_5$ is a polynomial. Its numerator and denominator are positive on $[0,1]$, so $g_5>0$. Each coordinate satisfies $V_{5,k}=R_kP_{60}/P_k$, where $R_k(x)=\sum_{r=1}^{k-1}rx^{r-1}/k$. After canceling the common factor, the degree is at most eight:
+
+$$
+\begin{aligned}
+V_5(x)&=g_5(x)U_5a_8(x),&
+a_8(x)&=(1,x,\ldots,x^8)^{\top},\\
+U_5&=\operatorname{diag}(1/2,1/3,1/4,1/5)
+\begin{pmatrix}
+1&2&4&5&6&5&4&2&1\\
+1&4&7&10&12&11&8&5&2\\
+1&4&10&15&18&17&14&8&3\\
+1&4&10&19&25&26&20&11&4
+\end{pmatrix},\\
+\mathsf J_5^{(5)}&=\frac1{18}
+\begin{pmatrix}
+252&-36&-180&15\\
+-36&360&-144&-150\\
+-180&-144&720&-390\\
+15&-150&-390&625
+\end{pmatrix}.
+\end{aligned}
+$$
+
+Multiplying the last matrix by the defining four-term Gram sum gives the identity matrix. Put $C_5=U_5^{\top}\mathsf J_5^{(5)}U_5$. Its row minima give a finite rational positivity certificate:
+
+$$
+\left(\min_{0\le j\le8}(C_5)_{ij}\right)_{i=0}^8
+ =\frac1{18}(21,72,108,108,123,81,54,27,21)^{\top}.
+$$
+
+In particular, every entry is at least $7/6$, so $V_5(x)^{\top}\mathsf J_5^{(5)}V_5(y)>0$ for every $x,y\in[0,1]$. This uses the actual inverse and its coefficients; positive semidefiniteness alone does not imply it.
+
+Now allow any nonnegative integrable width $D$ and define
+
+$$
+\begin{aligned}
+\mathcal C_D^{(5)}&=\left\{\int_0^1D(x)V_5(x)\xi(x)\,dx:
+                 \xi\text{ measurable},\ |\xi|\le1\right\},&
+b_D^{(5)}&=\int_0^1D(x)V_5(x)\,dx,\\
+\mu_i&=\int_0^1Dg_5x^i\xi\,dx,&
+\tau_i&=\int_0^1Dg_5x^i\,dx\quad(0\le i\le8).
+\end{aligned}
+$$
+
+As in three dimensions, $e=U_5\mu$, $b_D^{(5)}=U_5\tau$ and $|\mu_i|\le\tau_i$. Hence
+
+$$
+e^{\top}\mathsf J_5^{(5)}e
+ \le\sum_{i,j=0}^8(C_5)_{ij}\tau_i\tau_j
+ =(b_D^{(5)})^{\top}\mathsf J_5^{(5)}b_D^{(5)},\qquad
+\max_{e\in\mathcal C_D^{(5)}}e^{\top}\mathsf J_5^{(5)}e
+ =(b_D^{(5)})^{\top}\mathsf J_5^{(5)}b_D^{(5)}.
+$$
+
+Constant signs $\xi\equiv\pm1$ attain equality. If $D$ is not zero almost everywhere, every summand in the difference is nonnegative, and equality forces $|\mu_0|=\tau_0$. Since $g_5>0$, this forces $\xi$ to have one constant sign almost everywhere for the measure $D(x)\,dx$. Thus the maximizing vectors are exactly $\pm b_D^{(5)}$.
+
+Use $p=60$ in the preceding Laplace endpoints and take $D=(\mathcal U_NH_{60,L}^+-\mathcal L_NH_{60,L}^-)/2$. The width is then a rational polynomial and the maximum is rational. The actual anchor and the midpoint of these same endpoints satisfy
+
+$$
+q^{(5)}=\int_0^1V_5\frac{K}{P_{60}}\,dx,\qquad
+\widehat q^{(5)}=\frac12\int_0^1V_5
+ (\mathcal U_NH_{60,L}^++\mathcal L_NH_{60,L}^-)\,dx,\qquad
+q^{(5)}-\widehat q^{(5)}\in\mathcal C_D^{(5)}.
+$$
+
+Already the coarsest choice $N=L=0$ gives an explicit check:
+
+$$
+\begin{aligned}
+D_0(x)&=\frac{60-2x-\sum_{r=2}^{59}x^r}{240},\\
+b_{D_0}^{(5)}&=\frac1{240}\sum_{j=1}^{60}v_j^{(5)}
+ \left(\frac{60}{j}-\frac2{j+1}-\sum_{r=2}^{59}\frac1{j+r}\right),\\
+\frac{447}{500}&<(b_{D_0}^{(5)})^{\top}\mathsf J_5^{(5)}b_{D_0}^{(5)}
+ <\frac{179}{200}.
+\end{aligned}
+$$
+
+The exact rational value is approximately $0.89474832$, rounded to eight decimal places. This maximum concerns the whole shared set; the true kernel error is one member of it. Inverse order makes the first-cutoff maximum an error-energy bound for every $M\ge5$ as well. Whether constant signs give the exact maximum at those later cutoffs requires a separate proof. The $31$- and $38$-comparison tables above retain their $K=4$ scope.
+
 ## M.6.2 Enumerating every vertex through normal planes
 
 View the polytope using a normal vector $n$ paired with its error vectors. If $d_i^{\top}n\ne0$ for every $i$, its unique support point is
