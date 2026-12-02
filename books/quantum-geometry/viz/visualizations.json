@@ -11069,8 +11069,8 @@
       "code": "OMEGA//ARC-GAP",
       "title": "信息不可生成之墙、素旋子完备生成与四类缺弧拓扑缺口沙盘",
       "title_en": "Non-Generability Walls, Prime-Rotor Completeness & Missing-Arc Topological Gaps Lab",
-      "summary": "比较格拉姆与齐雷尔松边界，追踪范数 5 的素旋子怎样逐层铺开球面。拿掉奇素数、横向弧、共轭弧或桥弧，观察可达节点、纺锤与闭链和的变化。",
-      "summary_en": "Compare the Gram and Tsirelson bounds and watch norm-five prime rotors reach more points on the sphere at each step. Remove an odd prime, a transverse arc, a conjugate arc, or a bridge arc to see what happens to reachable points, the spindle, and the loop sum.",
+      "summary": "比较格拉姆与齐雷尔松边界，追踪六个范数 5 的旋子怎样逐层逼近球面目标。切换到只用范数 2 的四分之一转，或观察缺横向弧、共轭弧和桥弧时可达点、纺锤与闭链和的变化。",
+      "summary_en": "Compare the Gram and Tsirelson bounds and watch six norm-five rotors approach a target on the sphere layer by layer. Switch to norm-two quarter turns alone, or remove a transverse arc, a conjugate arc, or a bridge arc to see what happens to reachable points, the spindle, and the loop sum.",
       "path": "arc-completeness-missing-gap-sandbox/",
       "thumbnail": "arc-completeness-missing-gap-sandbox/thumb.jpg",
       "status": "live",
@@ -11090,12 +11090,12 @@
           "en": "Walls of non-generability: the Gram pillow, the Tsirelson bound and the diagonal blind spot"
         },
         "complete-prime-rotor-spherical-filling": {
-          "zh": "素旋子完备生成：p = 5 的词逐层铺满球面",
-          "en": "Prime-rotor completeness: words in the p = 5 rotors fill the sphere layer by layer"
+          "zh": "六个 p = 5 素旋子逐层逼近球面目标",
+          "en": "Six p = 5 rotors approach a target on the sphere as word length grows"
         },
         "missing-odd-prime-clifford-24-cage": {
-          "zh": "缺奇素数：p = 2 的四分之一转锁死在 24 元克利福德笼里",
-          "en": "Missing odd prime: the p = 2 quarter turns lock into the 24-element Clifford cage"
+          "zh": "只用 p = 2 四分之一圈旋子得到 24 元 Clifford 牢笼",
+          "en": "The p = 2 quarter turns alone give the 24-element Clifford cage"
         },
         "missing-transverse-and-conjugate-collapse": {
           "zh": "缺横向弧与缺共轭弧：态困在一条圆上，纺锤瘪成一条线",

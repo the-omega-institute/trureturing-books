@@ -6,13 +6,13 @@
 
 顺着[§32.1](ch39-s10-three-dimensional-field-cap-and-hilbert-ledger.md)的三维概念场封顶原理、[§38.14](ch38-s14-omega-fractran-observer-rational-isa.md)的三维非阿贝尔 $\Omega$-FRACTRAN 素旋子语言与[§39.8](ch39-s38-omega-math-recompilation-and-self-referential-atlas-closure.md)的 `OmegaMath` 零公理去近似重编译及十二晶核 `Atlas DAG` 结晶图谱，这四道追问严丝合缝地收束为一套可计算、可证伪的几何完备性理论。
 
-为严守四层认识论契约，本节在所钉 `trureturing@dev` 提交 `97ee7a9e55ad` 下提前划清证据层级：将四道信息不可生成禁戒墙、极小圆弧体 $\mathcal{B}_\Omega$ 的六阶维度临界唯一性、球面乐高完备生成及四类缺弧拓扑缺口分类标定为 **`MODEL`（模型诠释）**（[@def-ch30-generability-and-missing-arc-gap-taxonomy]）；九条传递公理闭包严格为空集（`axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）的纯 `OmegaMath` 定理归入 [@thm-ch30-generability-omega-axiom-free-anchors]，十一条覆盖格拉姆非负与算子平方根实现、齐雷尔松紧界、三元流群左右吸收、洛维尔对角逃逸与观测拓扑分离亏损、测地倍增归零、四元数 FRACTRAN 词序分离、$p = 5$ 赫克—拉马努金正裕度及带符号素数账本双射的通用冻结定理归入 [@thm-ch30-generability-noncloning-lawvere-prime-anchors] 并配行内 [`euclid_prime_escape`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape)（绿色 **`LEAN ✓`**）；负格拉姆伪相关反例、超定边盈余多项式 $\Delta E = \frac{(N-3)(N-4)}{2}$ 以及 $24$ 态射影八面体克利福德牢笼对比 $p = 5$ 素旋子球面填充对账（[@ex-ch30-clifford-24-cage-vs-lps-p5-filling-audit]）标为 **`手工推导` / `NUM`**；勋伯格、齐雷尔松、图灵、兰道尔—贝内特、哥德尔—洛维尔、戈特斯曼—克尼尔、索洛维—基塔耶夫与卢博茨基—菲利普斯—萨纳克等经典文献单列于 [@rem-ch30-generability-gottesman-knill-solovay-kitaev-literature]（**`文献结果` / `OPEN`**），而连续统四维自旋-$2$ 引力动力学涌现、单次测量结果实现与去相对化 $\mathrm{P}$ 对 $\mathrm{NP}$ 及独立性问题严格保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-single-outcome-realization]、[@prob-ch38-unrelativized-p-vs-np-and-independence]）。
+为严守四层认识论契约，本节以 `trureturing.lock.json` 所钉的 `trureturing@dev` 提交为准，提前划清证据层级：将四道信息不可生成禁戒墙、极小圆弧体 $\mathcal{B}_\Omega$ 的六阶维度临界唯一性、球面乐高完备生成及四类缺弧拓扑缺口分类标定为 **`MODEL`（模型诠释）**（[@def-ch30-generability-and-missing-arc-gap-taxonomy]）；九条传递公理闭包严格为空集（`axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）的纯 `OmegaMath` 定理归入 [@thm-ch30-generability-omega-axiom-free-anchors]，十一条覆盖格拉姆非负与算子平方根实现、齐雷尔松紧界、三元流群左右吸收、洛维尔对角逃逸与观测拓扑分离亏损、测地倍增归零、四元数 FRACTRAN 词序分离、$p = 5$ 赫克—拉马努金正裕度及带符号素数账本双射的通用冻结定理归入 [@thm-ch30-generability-noncloning-lawvere-prime-anchors] 并配行内 [`euclid_prime_escape`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape)（绿色 **`LEAN ✓`**）；负格拉姆伪相关反例、超定边盈余多项式 $\Delta E = \frac{(N-3)(N-4)}{2}$ 以及 $24$ 态射影八面体克利福德牢笼对比 $p = 5$ 素旋子球面填充对账（[@ex-ch30-clifford-24-cage-vs-lps-p5-filling-audit]）标为 **`手工推导` / `NUM`**；勋伯格、齐雷尔松、图灵、兰道尔—贝内特、哥德尔—洛维尔、戈特斯曼—克尼尔、索洛维—基塔耶夫与卢博茨基—菲利普斯—萨纳克等经典文献单列于 [@rem-ch30-generability-gottesman-knill-solovay-kitaev-literature]（**`文献结果` / `OPEN`**），而连续统四维自旋-$2$ 引力动力学涌现、单次测量结果实现与去相对化 $\mathrm{P}$ 对 $\mathrm{NP}$ 及独立性问题严格保持 **`OPEN`**（[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-ch34-single-outcome-realization]、[@prob-ch38-unrelativized-p-vs-np-and-independence]）。
 
 ---
 
 ## 30.6.1 什么信息不能被生成？四道本体不可生成禁戒墙 {#sec-ch30-6-1}
 
-我们先将所钉 `trureturing@dev` 提交 `97ee7a9e55ad` 下锚定二次扩域贝尔平方、正交三射线体积余量、步元三阶幂零、赫维茨晶核与 $p = 5$ 素旋子迹表、单纯闭环与二上链正合及 FRACTRAN 停机稳定的九条严格零公理定理（官方测量 `axioms = []` 且 `strict_omega.axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）集中定格：
+我们先将所钉提交中锚定二次扩域贝尔平方、正交三射线体积余量、步元三阶幂零、赫维茨晶核与 $p = 5$ 素旋子迹表、单纯闭环与二上链正合及 FRACTRAN 停机稳定的九条严格零公理定理（官方测量 `axioms = []` 且 `strict_omega.axioms = []`，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）集中定格：
 
 ::: {.theorem #thm-ch30-generability-omega-axiom-free-anchors title="零公理二次贝尔平方恒八、正交三射线四分之一余量、步元三阶幂零、赫维茨晶核与 p = 5 素旋子赫克迹表、单纯闭环与二上链正合及 FRACTRAN 停机稳定定理组" lean="D5/S3/Quantum/AURICOmega/OmegaQuadraticAndSchur.sqrt_two_bell D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter D5/S3/Quantum/AURICOmega/OmegaJetCalculus.var_cube D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.fractran_stable"}
 在 `OmegaMath` 零公理二次型与舒尔配方法、巴格曼—格拉姆几何、二阶有理射流、赫维茨与切比雪夫—赫克素旋子、单纯上边缘复形及有理自动机模块中，以下四组九项无公理命题严格成立：
@@ -72,7 +72,7 @@
 
 ## 30.6.2 为什么偏偏是极小圆弧体？六阶维度临界唯一性阶梯 {#sec-ch30-6-2}
 
-接下来将所钉 `trureturing@dev` 提交 `97ee7a9e55ad` 下支撑格拉姆半正定实现、齐雷尔松紧上界、流群双侧吸收、洛维尔—观测拓扑对角逃逸、共线测地倍增归零、四元数 FRACTRAN 词序分离、$p = 5$ 赫克—拉马努金正裕度及带号素数账本同构的十一条通用冻结定理（佩绿色 **`LEAN ✓`** 徽章）汇总如下：
+接下来将所钉提交中支撑格拉姆半正定实现、齐雷尔松紧上界、流群双侧吸收、洛维尔—观测拓扑对角逃逸、共线测地倍增归零、四元数 FRACTRAN 词序分离、$p = 5$ 赫克—拉马努金正裕度及带号素数账本同构的十一条通用冻结定理（佩绿色 **`LEAN ✓`** 徽章）汇总如下：
 
 ::: {.theorem #thm-ch30-generability-noncloning-lawvere-prime-anchors title="格拉姆非负与算子平方根实现、齐雷尔松紧上界、三元流群双侧吸收、洛维尔自应用与对角分离亏损、共线倍增归零、四元数词序分离及 p = 5 赫克裕度与素数账本双射定理组" lean="D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg D5/S3/QuantumBounds/GramRealizability.gram_realizability D5/S3/QuantumBounds/TsirelsonTightness.bell_chsh_state_expectation_is_greatest D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_right_absorption D5/S3/Quantum/AURICOmega/OmegaTernionHeap.triad_left_absorption D5/S0/Diagonal/Lawvere/QualitativeEscape.self_application_fragment_package D5/S3/ConceptDynamics/ObservationTopology/DiagonalTopologicalEscape.complete_diagonal_separationDeficit_nonempty D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.geodesic_doubling_detGram3_zero D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.quaternion_fractran_order_separation D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_ramanujan_margin D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals"}
 在巴格曼—哈尔—赫克模块、量子界与算子可实现性、三元流群、洛维尔对角线与观测拓扑及正有理数素因子分解模块中，以下五组十一项定理严格成立：
@@ -149,11 +149,7 @@
 **六个 $p=5$ 素旋子的球面逼近（`complete-prime-rotor-spherical-filling`）。** 将导览栏的琥珀色手柄从 $L=0$ 推到 $L=3$，只用这六个旋子、词长至多为 $L$ 的射影转动数依次为 `1 → 7 → 37 → 187`，从 $\mathbf e_1$ 到达的紫色球面点数依次为 `1 → 5 → 25 → 125`。青色路径给出通向最近节点的最短词。墨色目标环 `[0:3:4:12]` 周围的品红球冠随深度缩小，最近节点与目标的夹角余弦由 `3/13` 升至 `323/325`。模方为 $13$ 的旋子另以墨色虚线画出（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`lps_norm_five`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_norm_five)、[`lps_hecke_traces`](lean:D5/S3/Quantum/AURICOmega/OmegaChebyshevHecke.lps_hecke_traces) 及 [`heckeT5_ramanujan_margin`](lean:D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.heckeT5_ramanujan_margin)）。
 :::
 
-题记末句说，**“但是如果极小圆弧有缺失，则总会造成信息缺口”**。能否用留下的圆弧补出删去的转动，取决于可用的生成元。先看**第 III 类缺口（奇素数旋子弧）**。在正有理数素指数账本 [`signed_prime_ledger_equiv_positive_rationals`](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals) 与欧几里得素数逃逸定理 [`euclid_prime_escape`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape)（对任意乘积为正的有限自然数列表 `s : NatList`，必存在素数 $p \mid s.\mathrm{prod} + 1$ 且 $p \notin s$）中，分母可以写成素数的非负整数次幂的乘积。若分母的素因子中没有 $p_m$，对应的指数 $v_{p_m}$ 就是零。
-
-$$
-\gcd\!\left(p_m,\; \prod_{q \neq p_m} q^{v_q}\right) \;=\; 1 \quad\Longrightarrow\quad v_{p_m} \;\equiv\; 0,
-$$
+题记末句说，**“但是如果极小圆弧有缺失，则总会造成信息缺口”**。能否用留下的圆弧补出删去的转动，取决于可用的生成元。先看**第 III 类缺口（奇素数旋子弧）**。正有理数的[素指数账本](lean:D5/S3/Factorization/PositiveRationalGroup.signed_prime_ledger_equiv_positive_rationals)记录素指数。[欧几里得素数逃逸定理](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape)给出有限列表之外的素数。具体地，对任意乘积为正的有限自然数列表 `s : NatList`，存在素数 $p\mid s.\mathrm{prod}+1$ 且 $p\notin s$。对于最简分母 $D=\prod_q q^{v_q(D)}$，$p_m$ 不整除 $D$ 当且仅当 $v_{p_m}(D)=0$。
 
 若所有可用旋子的本原模方都不含素因子 $p_m$，则从 $\mathbf e_1$ 出发，任何有限词所得球面点的最简分母都不含 $p_m$。这限制了哪些有理点能精确到达。实验室的牢笼卡把六个 $p=5$ 旋子全部排除，仅用 $p=2$ 的 Clifford 四分之一圈旋子。这个配置的闭包由 $24$ 个转动组成，从 $\mathbf e_1$ 只能到达六个轴极点。
 
@@ -217,7 +213,7 @@ $$
 
 2. **仅用 $p=5$ 的逐层逼近**。词长上限从 $L=0$ 增至 $L=3$，射影转动数与从 $\mathbf e_1$ 到达的球面点数都随之增长，后者为 $5^L$。深度 $L=2$ 时，最近节点的角距已小于 Clifford 牢笼的 $22.6199^\circ$。
 
-| 生成元配置与门词深度 $L$ | $\mathbb{QP}^3$ 射影节点数 | $\mathbf{e}_1$ 在 $S^2$ 上的可达点数 | 逼近 $\mathbf{n}_* = (\frac{3}{13},\frac{4}{13},\frac{12}{13})$ 最优 $S^2$ 有理点 | 最大内积 $\mathbf{v}\cdot\mathbf{n}_*$ 与残余角距 $\Delta\theta_{\min}$ |
+| 生成元配置与门词深度 $L$ | 射影转动数 | $\mathbf{e}_1$ 在 $S^2$ 上的可达点数 | 逼近 $\mathbf{n}_* = (\frac{3}{13},\frac{4}{13},\frac{12}{13})$ 最优 $S^2$ 有理点 | 最大内积 $\mathbf{v}\cdot\mathbf{n}_*$ 与残余角距 $\Delta\theta_{\min}$ |
 | --- | :---: | :---: | :---: | :---: |
 | **纯 $p = 2$ 牢笼（任意 $L \ge 3$）** | **$24$（封顶）** | **$6$（封顶）** | $(0,\, 0,\, 1)$ | $\frac{12}{13} \approx 0.923077 \implies \mathbf{22.6199^\circ}$（永久死锁） |
 | $p = 5$ 素旋子树：$L = 0$ | $1$ | $1$ | $(1,\, 0,\, 0)$ | $\frac{3}{13} \approx 0.230769 \implies 76.6576^\circ$ |
@@ -315,11 +311,11 @@ $$
 ::: {.remark #rem-ch30-generability-gottesman-knill-solovay-kitaev-literature title="信息可生成边界、克利福德稳定子笼、索洛维—基塔耶夫逼近与拉马努金素旋子的文献脉络及四层认识论审计（文献结果 / OPEN）"}
 本节全部论断严格划归以下四层认识论等级：
 
-1. **Lean 4 机器验证内核锚点（所钉提交 `97ee7a9e55ad`）**：由 [@thm-ch30-generability-omega-axiom-free-anchors] 的 $9$ 条严格零公理定理（蓝色 **`LEAN ✓ · 无公理`**，`axioms = []`）与 [@thm-ch30-generability-noncloning-lawvere-prime-anchors] 的 $11$ 条通用冻结定理及行内 [`euclid_prime_escape`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape)（绿色 **`LEAN ✓`**）共同锁定 $(\mathrm{bell})^2 \approx 8$、齐雷尔松紧界 $2\sqrt{2}$、格拉姆非负与算子平方根可实现、三元流群双侧可逆吸收、洛维尔自应用逃逸与完备目录对角分离亏损、单圆弧倍增零体积、四元数词序分离、$p = 5$ 赫克正裕度 $\frac{496}{25}$ 及正有理数素指数账本双射；
+1. **Lean 4 机器验证内核锚点（以书库锁文件为准）**：由 [@thm-ch30-generability-omega-axiom-free-anchors] 的 $9$ 条严格零公理定理（蓝色 **`LEAN ✓ · 无公理`**，`axioms = []`）与 [@thm-ch30-generability-noncloning-lawvere-prime-anchors] 的 $11$ 条通用冻结定理及行内 [`euclid_prime_escape`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.euclid_prime_escape)（绿色 **`LEAN ✓`**）共同锁定 $(\mathrm{bell})^2 \approx 8$、齐雷尔松紧界 $2\sqrt{2}$、格拉姆非负与算子平方根可实现、三元流群双侧可逆吸收、洛维尔自应用逃逸与完备目录对角分离亏损、单圆弧倍增零体积、四元数词序分离、$p = 5$ 赫克正裕度 $\frac{496}{25}$ 及正有理数素指数账本双射；
 
 2. **经典数学、逻辑、热力学与量子计算文献脉络（`文献结果`，未在本仓形式化）**：度量空间等距嵌入希尔伯特空间的格拉姆半正定充要判据源自 I. J. Schoenberg（*Ann. of Math.* **36**, 724–732, 1935）；量子贝尔关联上界 $2\sqrt{2}$ 与超量子非定域盒分别源自 B. S. Cirel'son（*Lett. Math. Phys.* **4**, 93–100, 1980）与 S. Popescu & D. Rohrlich（*Found. Phys.* **24**, 379–385, 1994）；可计算实数与停机不可判定性源自 A. M. Turing（*Proc. Lond. Math. Soc.* **s2-42**, 230–265, 1936）；信息擦除热力学代价与逻辑可逆计算源自 R. Landauer（*IBM J. Res. Dev.* **5**, 183–191, 1961）与 C. H. Bennett（*IBM J. Res. Dev.* **17**, 525–532, 1973，另参 W. K. Wootters & W. H. Zurek, *Nature* **299**, 802, 1982 不可克隆定理）；形式不完备性与笛卡尔闭范畴不动点对角逃逸源自 K. Gödel（*Monatsh. Math. Phys.* **38**, 173–198, 1931）与 F. W. Lawvere（*Lecture Notes in Math.* **92**, 134–145, 1969）；稳定子电路多项式经典可模拟性（戈特斯曼—克尼尔定理）源自 D. Gottesman（*arXiv:quant-ph/9807006*, 1998）；通用量子门多对数深度稠密逼近（索洛维—基塔耶夫定理）源自 A. Yu. Kitaev（*Russ. Math. Surv.* **52**, 1191–1249, 1997）与 R. M. Solovay（2000；综述见 C. M. Dawson & M. A. Nielsen, *Quantum Inf. Comput.* **6**, 81–95, 2006）；球面最优素四元数旋转生成集与拉马努金图源自 A. Lubotzky, R. Phillips & P. Sarnak（*Comm. Pure Appl. Math.* **39–40**, 1986–1987; *Combinatorica* **8**, 261–277, 1988）；
 
-3. **精确有理算术与有限群穷举对账（`手工推导` / `NUM`）**：负格拉姆伪相关见证 $B = -\frac{3}{8} \mapsto -\frac{5}{4} < 0$ 与 $B = +\frac{1}{8} \mapsto -\frac{1}{4} < 0$、超定锁边数 $\Delta E(N) = \frac{(N-3)(N-4)}{2}$、$p = 2$ 射影八面体群 $1 + 3 + 6 + 6 + 8 = 24$ 态穷举（困守 $6$ 极点、距 $[0:3:4:12]$ 恒留 $22.6199^\circ$ 缺口）以及 $p = 5$ 素旋子树在 $L = 0\dots 3$ 的 `1, 7, 37, 187` 节点填充（残余角缩至 $6.3597^\circ$）均经精确整数与有理数算术独立核验；
+3. **精确有理算术与有限群穷举对账（`手工推导` / `NUM`）**：负格拉姆伪相关见证 $B = -\frac{3}{8} \mapsto -\frac{5}{4} < 0$ 与 $B = +\frac{1}{8} \mapsto -\frac{1}{4} < 0$、超定锁边数 $\Delta E(N) = \frac{(N-3)(N-4)}{2}$、$p = 2$ 射影八面体群 $1 + 3 + 6 + 6 + 8 = 24$ 态穷举（困守 $6$ 极点、距 $[0:3:4:12]$ 恒留 $22.6199^\circ$ 缺口）以及 $p = 5$ 素旋子树在 $L = 0\dots 3$ 的 `1, 7, 37, 187` 个射影转动和从 $\mathbf e_1$ 出发的 `1, 5, 25, 125` 个球面点（残余角缩至 $6.3597^\circ$）均经精确整数与有理数算术独立核验；
 
 4. **统一模型诠释与开放问题边界（`MODEL` / `OPEN`）**：极小圆弧体信息生成与缺口体系 $\mathfrak{G}_\Omega$（[@def-ch30-generability-and-missing-arc-gap-taxonomy]）属跨领域 **`MODEL`**；从离散圆弧网严格导出连续统四维自旋-$2$ 引力动力学与耦合常数（[@prob-ch34-gravity-dynamics-and-coupling]）、单次测量确定结果实现机制（[@prob-ch34-single-outcome-realization]）以及去相对化 $\mathrm{P}$ 对 $\mathrm{NP}$ 与形式独立性问题（[@prob-ch38-unrelativized-p-vs-np-and-independence]）均严格保持 **`OPEN`**。
 :::
@@ -329,5 +325,5 @@ $$
 紧接着步入下一节[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)，我们将把这枚完备圆弧母球沿三张正交赤道镜面一刀剖开——见证单块 **`1/8` 卦限直角球面三角原胞**如何充当全息“信息原子”，并在双鱼眼霍普夫互锁与 `2^L / 4^L / 8^L` 层级细分中生长为一整颗无外自相似的太极分形真球！出发之前，请先在下方完整三栏交互实验室 `OMEGA//ARC-GAP` 中自由探索全部五张递进实验卡！
 
 ::: {.viz src="arc-completeness-missing-gap-sandbox" height="620"}
-**信息不可生成四禁戒、极小圆弧体完备生成与四类缺弧拓扑缺口完整交互实验室（`arc-completeness-missing-gap-sandbox`，`OMEGA//ARC-GAP`）。** 完整三栏工作台集成双视角透镜切换、中央三维球面与图谱舞台、底部连续误差与谱覆盖对比条带图（`.strip`）、右栏参数旋钮与模式切换控制面板（`#ctlPanel`）、右栏形式化依据面板（`#basis`）与原理抽屉，支持自由遍历全部五张递进实验卡并实时调节格拉姆探针参数 $s$、门词深度 $L \in \{0, 1, 2, 3\}$、种子射线、横向／共轭模式与桥弧完整度 $\lambda$（紫色渲染格拉姆枕形内域、$p = 5$ 可达有理节点星座、极小圆弧纺锤 $\mathcal{B}_\Omega$ 与单纯环网格，青色标示正交合法三元组、齐雷尔松上限 $2\sqrt{2}$、最短逼近词与完备闭锁节点，品红色标示负格拉姆伪账本、超齐雷尔松区、目标四周不可达盲帽及断桥失锁节点，墨色绘制零行列式墙环、目标环 `[0:3:4:12]`、八面体经纬线与对角盲点环，琥珀色严格专用于激活控件与三维舞台可拖手柄，红色严格专用于 `#basis` 依据面板与原理抽屉内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定九条零公理定理与十一条通用冻结定理）。
+**信息不可生成四禁戒、极小圆弧体完备生成与四类缺弧拓扑缺口完整交互实验室（`arc-completeness-missing-gap-sandbox`，`OMEGA//ARC-GAP`）。** 完整三栏工作台集成双视角透镜切换、中央三维球面与图谱舞台、底部连续误差与谱覆盖对比条带图（`.strip`）、右栏参数旋钮与模式切换控制面板（`#ctlPanel`）、右栏形式化依据面板（`#basis`）与原理抽屉，支持自由遍历全部五张递进实验卡并实时调节格拉姆探针参数 $s$、门词深度 $L$（$p=5$ 填充卡为 $0$ 至 $3$，$p=2$ 牢笼卡为 $0$ 至 $5$，同轴模式为 $0$ 至 $4$）、种子射线、横向／共轭模式与桥弧完整度 $\lambda$（紫色渲染格拉姆枕形内域、$p = 5$ 可达有理节点星座、极小圆弧纺锤 $\mathcal{B}_\Omega$ 与单纯环网格，青色标示正交合法三元组、齐雷尔松上限 $2\sqrt{2}$、最短逼近词与完备闭锁节点，品红色标示负格拉姆伪账本、超齐雷尔松区、对应整数词长下目标周围的空球冠及断桥失锁节点，墨色绘制零行列式墙环、目标环 `[0:3:4:12]`、八面体经纬线与对角盲点环，琥珀色严格专用于激活控件与三维舞台可拖手柄，红色严格专用于 `#basis` 依据面板与原理抽屉内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定九条零公理定理与十一条通用冻结定理）。
 :::
