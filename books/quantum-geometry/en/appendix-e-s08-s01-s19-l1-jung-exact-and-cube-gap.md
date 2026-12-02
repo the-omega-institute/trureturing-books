@@ -1,6 +1,6 @@
 # E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps {#sec-appe-l1-jung-exact-cube-gap}
 
-How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten it lies in $[7/8,25/28]$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights give a written improvement to $158/177$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
 
 The real coordinate space $\ell_1^d$ has norm $\|x\|_1=\sum_{k=1}^d |x_k|$. Write $F_d(r)$ for the assertion that every nonempty finite cloud $S\subset\ell_1^d$ of diameter at most $1$ has a center $c\in\ell_1^d$ with $\|y-c\|_1\le r$ for every $y\in S$. Allowing any nonempty cloud of diameter at most $1$ gives the assertion $A_d(r)$. Set $J(\ell_1^d)=\inf\{r:A_d(r)\}$. Positive diameters can be rescaled to $1$, and a cloud of diameter zero is covered by a ball centered at its sole site.
 
@@ -170,12 +170,28 @@ Use [@thm-appe-l1-jung-even] for $\kappa=1/10$ and [@thm-appe-l1-jung-even-sharp
 
 ## E.8.1.19.5 The open problem in dimension ten
 
+A diameter bound constrains how much weight a contact point can carry. Put a minimum enclosing center at the origin. Choose contact points $y_i$ of norm $R$, norming signs $s_i\in\{\pm1\}^{10}$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$ and $\sum_i\alpha_i s_i=0$. For each $j$ this gives $R=\sum_i\alpha_i s_i\cdot(y_i-y_j)\le1-\alpha_j$. Thus a gap in the possible values of the largest weight can exclude an entire range of candidate radii.
+
+Consider a minimal certificate with eleven labels. Suppose that the smaller sign class in each coordinate contains five labels and that these ten classes, called shores, cover all eleven labels. Each shore has weight $1/2$. Its indicator is one row of an integer matrix $B$ whose first row consists of ones. Minimality makes $B$ invertible, since an affine dependence of the signs would allow one weight to be reduced to zero while preserving balance. In this setting the first possible maximum weight above $3/28$ is $4/37$.
+
+To see the size of the finite calculation, write $D=|\det B|$. Subtract $5/11$ of the first row from each shore row. Each centered row has squared norm $30/11$, so Hadamard's inequality gives $D\le\sqrt{11}(30/11)^5<501$. By Cramer's rule $a_i=2D\alpha_i$ is an integer. Set $n=14\max_i a_i-3D$, $b_i=\max_j a_j-a_i$ and $K=(D+5n)/14$. The $b_i$ sum to $K$ on every shore and to $5K-n$ overall. Coverage gives $0\le b_i\le K$, and some $b_i$ is zero. A maximum weight strictly between the two endpoints requires $0<37n<D$.
+
+There is a second volume test before the rank calculation. For $S=11\sum_i b_i^2-(5K-n)^2$, the squared projection of each centered row onto the direction of the centered $b$ is $h=D^2/(11S)$. Indeed its scalar product with the centered $b$ is $K-5(5K-n)/11=-D/11$. The ten projections have total squared length $10h$. In the other nine orthogonal directions the total is $10(30/11-h)$. Applying Hadamard's inequality to the columns in this basis and bounding the product of the nine squared norms by their mean to the ninth power gives
+
+$$
+D^2\le 110h\left[\frac{10}{9}\left(\frac{30}{11}-h\right)\right]^9.
+$$
+
+After sorting the labels, the sum and volume tests leave $1{,}291{,}927$ integer profiles in the open gap. For each profile, collect all five-element subsets with sum $K$. Their indicators together with the all-ones row always have rank below eleven. Reduction modulo $503$ suffices because any nonsingular choice of ten shore rows and the all-ones row has determinant of magnitude at most $500$. At the endpoint the weights $(8,8,8,8,7,7,7,6,5,5,5)/74$ admit ten independent shores together with the all-ones row and cover every label. This realizes the balance equations. A cloud with maximum weight above $3/28$ in this class must have $R\le1-4/37=33/37$. [Exact enumeration and endpoint witness](../assets/jung-five-shore-weights.mjs)
+
+The other contact types require distance information. Write $\delta=25/28-R$. In the remaining four-saturated-label case, replace same-sign coordinates of the saturated points by their group means. A pair's distance on opposite-sign coordinates initially lies in $[1-14\delta,1]$. Tracking the change only on the three-point side bounds the difference of two group widths by $11(14\delta)/3$. One group has just one positive-width coordinate. Comparing the other three groups with it gives $3/14\le1062\delta$. The six-saturated-label and six-shore estimates also exclude $\delta<1/4956$. Together with the weight gap and the reduction for fewer contacts, this gives the written upper bound $25/28-1/4956=158/177$. The frozen ten-dimensional upper bound in [@thm-appe-l1-jung-bounded-ten] is $25/28$. [Distance estimates and proof for all contact types](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7355459320)
+
 ::: {.problem #prob-appe-l1-jung-ten-exact title="Determine the Jung constant of $\ell_1^{10}$"}
 What is the exact value of $J(\ell_1^{10})$? The known interval satisfies
 
 $$
-\frac78\le J(\ell_1^{10})\le\frac{25}{28}<\frac{17}{19}<\frac9{10}.
+\frac78\le J(\ell_1^{10})\le\frac{158}{177}<\frac{25}{28}.
 $$
 
-The Sylvester cloud witnesses the lower endpoint, and [@thm-appe-l1-jung-bounded-ten] gives the upper bound. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual caps are $7$ in dimensions eight and nine, $25/3$ in dimension ten, and $Q_{h,\kappa}/(1-Q_{h,\kappa})$ for the corresponding even dimensions.
+The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual caps are $7$ in dimensions eight and nine, $25/3$ in dimension ten, and $Q_{h,\kappa}/(1-Q_{h,\kappa})$ for the corresponding even dimensions.
 :::
