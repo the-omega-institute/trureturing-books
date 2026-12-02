@@ -23,6 +23,7 @@
   - [7.4 Identifying a matter representation from Cartan windings](ch07-s03-cartan-winding-matter.md)
 - [Chapter 8 Cyclic Symmetry Breaking, Yukawa Hierarchy Obstructions, and Quark Mixing Reconstructions](ch08-flavor-hierarchy-and-ckm.md)
   - [8.5 Flavor Boundaries, Covariant Selection, and Spectral Gates](ch08-flavor-boundaries-and-gates.md)
+    - [8.5.5 Scalar Spectral Gates and Ordered-Flag Running Budgets](ch08-s05-scalar-gates-and-flag-running.md)
 - [Chapter 9 Dimension-Six Baryon Operators and Baryon Triality Selection Rules](ch09-proton-stability-and-baryon-triality.md)
   - [9.2 Lepton Occupation and Operator Dimension at Fixed Baryon-Number Change](ch09-s02-lepton-occupation.md)
   - [9.3 Shell-Triality Algebra and Discrete Anomaly Inflow](ch09-shell-algebra-and-inflow.md)

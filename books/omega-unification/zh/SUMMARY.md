@@ -23,6 +23,7 @@
   - [7.4 用 Cartan 绕数识别物质表示](ch07-s03-cartan-winding-matter.md)
 - [第八章 轮换破缺、汤川层级障碍与夸克混合重构](ch08-flavor-hierarchy-and-ckm.md)
   - [8.5 味谱边界、协变选型与谱门控](ch08-flavor-boundaries-and-gates.md)
+    - [8.5.5 标量谱门控障碍与有序标架跑动预算](ch08-s05-scalar-gates-and-flag-running.md)
 - [第九章 六维重子算符与重子三重对称选择定则](ch09-proton-stability-and-baryon-triality.md)
   - [9.2 固定重子数变化下的轻子占据与算符维数](ch09-s02-lepton-occupation.md)
   - [9.3 壳三重代数与离散反常流入](ch09-shell-algebra-and-inflow.md)
