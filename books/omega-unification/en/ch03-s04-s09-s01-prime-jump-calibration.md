@@ -565,7 +565,7 @@ with probability at least $1-\alpha$. The first term allows for bias even when t
 
 <a id="jump-clock-prime-parity"></a>
 
-**If three successive signed readings agree in law, can a different observation distinguish two clock populations?** `MODEL` A preparation draws a constant rate $X$. In the [shared-path experiment with fresh copies](#jump-clock-shared-orthogonal-signs), measure each fresh qubit twice and retain the product $U$ of its two signs. Calibrating the Bloch axes to have dot product $X$ makes the conditional mean of $U$ equal to $X$. Under the chapter’s classical RH input, a second apparatus scans the master delay $t$ from a common calibrated origin. It draws a paired-zero frequency independently of the clock, reads $\cos(\gamma Xt)$, and returns the unnormalized full-spectrum mean $G(t)=\mathbb E Y(Xt)$, where $Y(s)=\sum_{\gamma>0}2\cos(\gamma s)/(1+\gamma^2)$ counts multiplicities. Use the same clock preparation for both experiments. [Explicit formula and three-point readings](#jump-observer-clock-mixture)
+**If three successive signed readings agree in law, can a different observation distinguish two clock populations?** `MODEL` A preparation draws a constant rate $X$. In the [shared-path experiment with fresh copies](#jump-clock-shared-orthogonal-signs), measure each fresh qubit twice and retain the product $U$ of its two signs. Calibrating the Bloch axes to have dot product $X$ makes the conditional mean of $U$ equal to $X$. By the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), the nontrivial zeros have real part $1/2$. The second apparatus scans the master delay $t$ from a common calibrated origin. Independently of the rate it samples a signed ordinate $\gamma$ from the full width-one spectrum with probability proportional to its multiplicity divided by $1+\gamma^2$. It reads $\cos(\gamma Xt)$, and returns the unnormalized full-spectrum mean $G(t)=\mathbb E Y(Xt)$, where $Y(s)=\sum_{\gamma>0}2\cos(\gamma s)/(1+\gamma^2)$ counts multiplicities. Use the same clock preparation for both experiments. [Explicit formula and three-point readings](#jump-observer-clock-mixture)
 
 `ARGUED` Place $n+1$ rates $x_j=a+(b-a)j/n$ on $[a,b]$, where $0<a<b\le1$ and $b/a<\log3/\log2$. One population uses the even indices and the other the odd indices, with probabilities $2^{1-n}\binom nj$ on each support. The conditional probability of a record of at most $n-1$ signs is a polynomial of degree at most $n-1$ in $x$. Its $n$th finite difference vanishes, so every sign string has the same probability under both preparations. [Moment matching on the parity grid](#jump-clock-block-transport)
 
@@ -632,6 +632,10 @@ a=(m_2-m_1+1/6)/\Delta,\qquad d=6(m_1-1/2-Aa),\qquad h=1-a-d.
 $$
 With just one retained sign per independent path, the pure uniform-parameter preparation gives the same record law as a mixture drawing by disk area with probability $3(\pi-3)$ and by hemisphere area otherwise. Their means agree, and the former has a second moment larger by $\Delta$. With two copies sharing a path, its probability of equal signs is therefore larger by $\Delta/2\simeq0.01254$. Redrawing an independent path before the second copy makes the probability of equal signs $(1+m_1^2)/2$ in both cases.
 
+### First-prime recovery of one clock-rate law {#jump-clock-single-law-first-prime}
+
+A fixed law for the rate gives three related questions about the first prime kink: the size of its tail, recovery of the law, and sensitivity to error.
+
 <a id="jump-clock-first-prime-tail"></a>
 
 **What can the edge at the prime $2$ tell an observer about an unknown population of nearly full-speed clocks?** `MODEL` Let $0\le X\le1$ be the clock rate, drawn independently of the sampled zero, and put $F(y)=\Pr(1-X\le y)$. In the [first-prime delay scan](#jump-clock-first-prime-arc-measures), take $L=\log2,\ J=L/\sqrt2,\ t=L+u,\ y=u/t$. Let $Q(u)$ be this prime’s contribution to the full-spectrum mean. Write $\sinh(t(y-z)_+)$ as an integral of its first derivative in the available excess, with $z$ the deficit of the clock rate below one. Interchanging the integral and expectation gives
@@ -648,9 +652,38 @@ Q(u)\sim\frac{JC}{(\alpha+1)L^\alpha}u^{\alpha+1}\quad(u\downarrow0).
 $$
 The forward implication follows by integration. In reverse, the bounds give $H(y)\sim C y^{\alpha+1}/(\alpha+1)$. Fix $b>1$. The secant slopes of $H$ on $[y/b,y]$ and $[y,by]$ bound the nondecreasing function $F(y)$ from below and above. Take $y\downarrow0$ and then $b\downarrow1$ to obtain the stated coefficient. For $\alpha=0$, $C$ is the fraction running at exactly unit rate. The observed four-point difference $K(u)=Q(u)+O(u^3)$ preserves the equivalence for $0\le\alpha<2$. A cubic or higher-order onset requires accounting for the smooth background. This scan probes the rate distribution near its fast endpoint.
 
+<a id="clock-first-prime-volterra"></a>
+
+**How much of the clock distribution can a scan recover before it reaches the second prime?** `MODEL` Put $L=\log2,\ J=L/\sqrt2$ and calibrate the first prime’s contribution $Q(t)$ to the full-spectrum mean at master delay $t$. Calibration of the smooth background is an input to this experiment. For $0\le y\le Y<1-L/\log3$ set $t=L/(1-y)$, $F(y)=\Pr(1-X\le y)$ and $S(y)=Q(t)/(Jt)$. The [endpoint integral](#jump-clock-first-prime-tail) gives $S(y)=\int_0^y\cosh(t(y-z))F(z)\,dz$.
+
+`ARGUED` Distribution functions are right continuous, so the right derivative, including at an atom, satisfies
+$$
+S'_+(y)=F(y)+\int_0^y k(y,z)F(z)\,dz,\qquad
+k(y,z)=\frac{L(1-z)}{(1-y)^2}\sinh\!\frac{L(y-z)}{1-y}.
+$$
+Solve this integral equation starting at $F(0)=S'_+(0)$. Denote its integral operator by $\mathcal K$. On $[0,Y]$, the kernel satisfies $0\le k\le M=L\sinh(LY/(1-Y))/(1-Y)^2$, so the sup norm of the $n$th iterate is bounded by $(MY)^n/n!$. The series $\sum_{n\ge0}(-\mathcal K)^nS'_+$ converges uniformly to $F$. If two sets of calibrated right slopes differ by at most $\delta$ throughout the interval, their recovered distribution functions differ by at most $e^{MY}\delta$. At $Y=1/4$ the factor is less than $1.08$. This recovers cumulative fractions down to rate $3/4$, including any mass at that threshold.
+
+Errors in mean readings have a different effect. Move all mass from an interior rate $x$ to $x+\epsilon$. The two distribution functions have sup distance one. For $t<\log3$ the calibrated prime means differ by at most $J(\log3)\cosh(\log3-L)\epsilon$, the Lipschitz bound for $J\sinh((tx-L)_+)$. The stability estimate above requires control of the right slopes in $y$.
+
+<a id="jump-clock-first-prime-transport-error"></a>
+
+**How closely can mean curves alone locate the distribution of fast clocks?** `MODEL` Use the [scan coordinate for rate deficits](#jump-clock-first-prime-tail), with $0<Y<1-L/\log3,\ t=L/(1-y),\ L=\log2$. Cap the deficit $1-X$ at $Y$ on each trial and consider its distribution. Let the normalized prime contributions $S_i(y)=Q_i(t)/(Jt)$ of two populations differ by at most $\epsilon$ throughout $[0,Y]$, where $J=L/\sqrt2$. The smooth background has been subtracted. Put $F_i(y)=\Pr_i(1-X\le y)$ and $H_i(y)=\int_0^y F_i(z)\,dz$.
+
+`ARGUED` Integration by parts in the endpoint integral gives
+$$
+S_i(y)=H_i(y)+\int_0^y t\sinh(t(y-z))H_i(z)\,dz .
+$$
+For $T=L/(1-Y)$ the kernel is bounded by $B=T\sinh(TY)$. The integral inequality gives $\|H_1-H_2\|_\infty\le\delta=e^{BY}\epsilon$. For $0<h<Y$, average each $F_i$ forward on $[0,Y-h]$ using $[H_i(y+h)-H_i(y)]/h$. Each monotone distribution function incurs integrated error at most $h/2$ because the integral of its increase under a shift $s$ is at most $s$. The forward averages differ by at most $2\delta/h$ pointwise, and the last interval has length $h$. The first Wasserstein distance between the capped laws is $\int_0^Y|F_1-F_2|$, hence at most $2h+2Y\delta/h$. Taking $h=\sqrt{Y\delta}$ when $0<\delta<Y$ gives $4\sqrt{Y\delta}$.
+
+The square-root order is attained. Take the $2m+1$ points $jY/(2m)$. One population puts mass $1/(2m)$ at each endpoint and $1/m$ at each interior even index. The other puts mass $1/m$ at every odd index. On successive intervals the cumulative difference alternates between $\pm1/(2m)$. The transport distance is $Y/(2m)$ and $\|H_1-H_2\|_\infty=Y/(4m^2)$. The integral equation bounds the mean-curve difference by $(1+BY)Y/(4m^2)$. A uniform bound over the clock populations therefore cannot improve the exponent beyond $1/2$.
+
+### Sharing and switching rates on two gate legs {#jump-clock-switch-two-legs}
+
+Keep the same spectral probe and change the rule for selecting the two leg rates. The first-prime response can then depend on how the rates are coupled.
+
 <a id="clock-first-prime-spliced-tail"></a>
 
-**How does redrawing the path halfway through a tick change the prime spectrum?** `MODEL` Give each half a master duration $t/2$. Keep one sampled zero frequency $\Gamma$ for the whole path, independent of the clock rates. Sharing rate $X$ gives total phase $\Gamma tX$. With an independent midpoint redraw, the two rates $X_1,X_2$ have the same law and the phase is $\Gamma tS$, where $S=(X_1+X_2)/2$. For a proper-time realization, use two constant-speed loops returning to the same junction. Set each speed to $c\sqrt{1-X_i^2}$ and adjust the loop length to its sampled rate. Both protocols share the master duration and reunion events and give the same mean elapsed clock time. Use the unnormalized width-one paired-zero trace $Y$ below. Assume $F(y)=\Pr(1-X\le y)\sim C y^\alpha$ with $C>0,\alpha>0$.
+**How does redrawing the path halfway through a tick change the prime spectrum?** `MODEL` Give each half a master duration $t/2$. Keep one sampled zero frequency $\Gamma$ for the whole path, independent of the clock rates. Sharing rate $X$ gives total phase $\Gamma tX$. With an independent midpoint redraw, the two rates $X_1,X_2$ have the same law and the phase is $\Gamma tS$, where $S=(X_1+X_2)/2$. For a proper-time realization, use two constant-speed loops returning to the same junction. For $X_i>0$, set the speed on the timelike loop to $c\sqrt{1-X_i^2}$ and adjust its length to the sampled rate. Treat $X_i=0$ as the ideal zero-rate limit as the speed approaches $c$. Both protocols share the master duration and reunion events and give the same mean elapsed clock time. Use the unnormalized width-one paired-zero trace $Y$ below. Assume $F(y)=\Pr(1-X\le y)\sim C y^\alpha$ with $C>0,\alpha>0$.
 
 `ARGUED` The average rate is within $y$ of one exactly when the two rate deficits sum to at most $2y$. Put $D=1-X$. Conditional on $D\le s$, the distribution function $F(sv)/F(s)$ of $D/s$ tends to $v^\alpha$ for $0\le v\le1$. Monotonicity of the distribution functions and continuity of the limit give uniform convergence on the unit interval. Integrate the probability of the second deficit meeting the remaining allowance over the first deficit, then set $s=2y$. This gives
 $$
@@ -667,63 +700,6 @@ For the [uniform arc parameter](#jump-clock-arc-mixture-moments), $F(y)=\sqrt{y/
 `ARGUED` At $L<t<\log3$, after subtraction of the smooth background, the prime $2$ contributes $J\mathbb E f(X)$ or $J\mathbb E f(S)$ with $f(x)=\sinh((tx-L)_+)$. Convexity gives $\mathbb E f(S)\le\mathbb E f(X)$. Equality at fixed $t$ holds precisely when almost every pair satisfies $X_1=X_2$ or $\max(X_1,X_2)\le L/t$. Whenever one rate clears the threshold and the rates differ, the interval between them contains a strictly convex segment. This identifies the couplings visible at that delay.
 
 `CERT` Take rates $3/5$ and $4/5$ with equal marginal probabilities, and let $r=\Pr(X_1\ne X_2)$. At $t_*=5L/4$ the single-gate mean has an upward slope jump of $2J/5$. Only the pair of fast clocks reaches the prime at this setting, with probability $(1-r)/2$. The two-step jump is therefore $2J(1-r)/5$. Sharing the clock, redrawing independently, and always exchanging fast and slow give $2J/5,J/5,0$, respectively. Read three full-spectrum means at $t_*-\delta,t_*,t_*+\delta$ with $\delta=0.005$. The nearest other kink is over $0.12$ away, and all accumulated lags passed to the spectral trace $Y$ lie in $[0.5,1]$. By the [smooth-curvature bound for the three-point window](#jump-clock-prime-parity), absolute error at most $10^{-5}$ per mean bounds the jump error by $4\delta+4\cdot10^{-5}/\delta=0.028$. The three error intervals are disjoint.
-
-<a id="jump-clock-grid-split-reconstruction"></a>
-
-**How can one duration ratio identify which clock rate followed which?** `MODEL` Calibrate both legs to the same equally spaced catalogue $x_i=a+i(b-a)/(m-1)$, $0\le i<m$, where $m\ge2$, $0<a<b\le1$ and $b/a<\log3/\log2$. The ordered pair $(i,j)$ has unknown probability $p_{ij}$. Share one independently sampled zero across the two steps and scan the master delay $t$ at fixed split. Give the first leg duration $t/(m+1)$ and the second $mt/(m+1)$. Their effective rate is
-$$
-S_{ij}=\frac{x_i+mx_j}{m+1}=a+(i+mj)\Delta,\qquad \Delta=\frac{b-a}{m^2-1}.
-$$
-The index $i+mj$ takes every value from $0$ through $m^2-1$ exactly once.
-
-`ARGUED` At $t_{ij}=\log2/S_{ij}$, only this pair reaches the first prime, and all physical delays are below $\log3$. The full mean’s slope therefore jumps by $J S_{ij}p_{ij}$, where $J=(\log2)/\sqrt2$. Dividing by the known factor recovers this cell probability, including a zero probability. For any duration ratio all $m^2$ effective rates lie in $[a,b]$, so their smallest separation is at most $\Delta$. The specified ratio attains the bound. In master delay the closest pair occurs at the fast end, with separation $(\log2)\Delta/[b(b-\Delta)]$.
-
-`CERT` Take $m=4,\ a=2/3,\ b=5/6$. At duration ratio $1:4$, the sixteen effective rates are spaced by $1/90$ and the closest two kinks are more than $0.0112$ apart. Use the [three-point window](#jump-clock-prime-parity) of half-width $0.003$ at each setting. All physical delays lie in $[0.5,1]$ and the absolute smooth curvature is below four. If each mean has error at most $10^{-6}$, each recovered $p_{ij}$ has absolute error at most $(4\cdot0.003+4\cdot10^{-6}/0.003)/(aJ)<0.041$. This one duration ratio requires a scan across sixteen kinks.
-
-<a id="jump-clock-first-prime-transport-error"></a>
-
-**How closely can mean curves alone locate the distribution of fast clocks?** `MODEL` Use the [scan coordinate for rate deficits](#jump-clock-first-prime-tail), with $0<Y<1-L/\log3,\ t=L/(1-y),\ L=\log2$. Cap the deficit $1-X$ at $Y$ on each trial and consider its distribution. Let the normalized prime contributions $S_i(y)=Q_i(t)/(Jt)$ of two populations differ by at most $\epsilon$ throughout $[0,Y]$, where $J=L/\sqrt2$. The smooth background has been subtracted. Put $F_i(y)=\Pr_i(1-X\le y)$ and $H_i(y)=\int_0^y F_i(z)\,dz$.
-
-`ARGUED` Integration by parts in the endpoint integral gives
-$$
-S_i(y)=H_i(y)+\int_0^y t\sinh(t(y-z))H_i(z)\,dz .
-$$
-For $T=L/(1-Y)$ the kernel is bounded by $B=T\sinh(TY)$. The integral inequality gives $\|H_1-H_2\|_\infty\le\delta=e^{BY}\epsilon$. For $0<h<Y$, average each $F_i$ forward on $[0,Y-h]$ using $[H_i(y+h)-H_i(y)]/h$. Each monotone distribution function incurs integrated error at most $h/2$ because the integral of its increase under a shift $s$ is at most $s$. The forward averages differ by at most $2\delta/h$ pointwise, and the last interval has length $h$. The first Wasserstein distance between the capped laws is $\int_0^Y|F_1-F_2|$, hence at most $2h+2Y\delta/h$. Taking $h=\sqrt{Y\delta}$ when $0<\delta<Y$ gives $4\sqrt{Y\delta}$.
-
-The square-root order is attained. Take the $2m+1$ points $jY/(2m)$. One population puts mass $1/(2m)$ at each endpoint and $1/m$ at each interior even index. The other puts mass $1/m$ at every odd index. On successive intervals the cumulative difference alternates between $\pm1/(2m)$. The transport distance is $Y/(2m)$ and $\|H_1-H_2\|_\infty=Y/(4m^2)$. The integral equation bounds the mean-curve difference by $(1+BY)Y/(4m^2)$. A uniform bound over the clock populations therefore cannot improve the exponent beyond $1/2$.
-
-<a id="jump-clock-splice-joint-law"></a>
-
-**If the two rates can vary continuously, how many duration splits identify their joint distribution?** `MODEL` Draw an ordered pair $(X_1,X_2)$ on $[0,1]^2$ and use the same independent zero on both legs. Give them durations $wt,(1-w)t$, holding the clock preparation fixed. The exact delay curve is $\mathbb E Y(tS_w)$, where $S_w=wX_1+(1-w)X_2$. The [logarithmic coefficient inversion](#jump-clock-law-local-logarithm) gives the distribution of $S_w$ from any open interval inside $0<t<\log2$. Each split here uses an interval of exact means.
-
-`ARGUED` Any infinite set of distinct splits suffices. For $n\ge1$,
-$$
-\mathbb E S_w^n=\sum_{j=0}^n\binom nj w^j(1-w)^{n-j}\,\mathbb E[X_1^jX_2^{n-j}].
-$$
-The right side is a polynomial of degree at most $n$ in $w$, fixed by its values at $n+1$ distinct splits. The basis functions are independent because division by $(1-w)^n$ gives powers of $w/(1-w)$. This recovers all mixed moments degree by degree, and polynomial approximation on the compact square determines the joint law.
-
-Conversely, for any finite list of predetermined splits there are two different joint distributions with identical complete curves at every setting, even when both individual marginals are supplied. Add $0,1$ to the listed splits. For each $w$ choose a short nonzero vector $v_w$ perpendicular to $(w,1-w)$. Convolve the signed measures $\delta_{v_w/2}-\delta_{-v_w/2}$ and translate the result by $(1/2,1/2)$. Short enough vectors keep the support inside the square. In each listed projection at least one factor projects to zero, so the convolution does also. The convolution itself is nonzero because a sufficiently small Fourier frequency perpendicular to none of the vectors makes every sine factor nonzero. Normalize the positive and negative parts separately to obtain the two populations. [One duration ratio on a finite equally spaced catalogue](#jump-clock-grid-split-reconstruction)
-
-<a id="clock-first-prime-volterra"></a>
-
-**How much of the clock distribution can a scan recover before it reaches the second prime?** `MODEL` Put $L=\log2,\ J=L/\sqrt2$ and calibrate the first prime’s contribution $Q(t)$ to the full-spectrum mean at master delay $t$. Calibration of the smooth background is an input to this experiment. For $0\le y\le Y<1-L/\log3$ set $t=L/(1-y)$, $F(y)=\Pr(1-X\le y)$ and $S(y)=Q(t)/(Jt)$. The [endpoint integral](#jump-clock-first-prime-tail) gives $S(y)=\int_0^y\cosh(t(y-z))F(z)\,dz$.
-
-`ARGUED` Distribution functions are right continuous, so the right derivative, including at an atom, satisfies
-$$
-S'_+(y)=F(y)+\int_0^y k(y,z)F(z)\,dz,\qquad
-k(y,z)=\frac{L(1-z)}{(1-y)^2}\sinh\!\frac{L(y-z)}{1-y}.
-$$
-Solve this integral equation starting at $F(0)=S'_+(0)$. Denote its integral operator by $\mathcal K$. On $[0,Y]$, the kernel satisfies $0\le k\le M=L\sinh(LY/(1-Y))/(1-Y)^2$, so the sup norm of the $n$th iterate is bounded by $(MY)^n/n!$. The series $\sum_{n\ge0}(-\mathcal K)^nS'_+$ converges uniformly to $F$. If two sets of calibrated right slopes differ by at most $\delta$ throughout the interval, their recovered distribution functions differ by at most $e^{MY}\delta$. At $Y=1/4$ the factor is less than $1.08$. This recovers cumulative fractions down to rate $3/4$, including any mass at that threshold.
-
-Errors in mean readings have a different effect. Move all mass from an interior rate $x$ to $x+\epsilon$. The two distribution functions have sup distance one. For $t<\log3$ the calibrated prime means differ by at most $J(\log3)\cosh(\log3-L)\epsilon$, the Lipschitz bound for $J\sinh((tx-L)_+)$. The stability estimate above requires control of the right slopes in $y$.
-
-<a id="jump-clock-exchangeable-split-alias"></a>
-
-**If the two legs are exchangeable, can a full equal-duration spectrum tell how their clocks are paired?** `MODEL` Take rates $x_i=2/3+i/18$ for $0\le i\le3$. Each preparation draws an ordered index pair $(i,j)$. Its law is symmetric in the two legs. The detector reads the effective rate through the phase accumulated at one common zero frequency drawn independently of the indices.
-
-`ARGUED` Expand $H(z,w)=(z-1)(w-1)(z-w)^2$, with coefficients $h_{ij}$ of $z^iw^j$. Prepare two populations with respective probabilities $\max(h_{ij},0)/6$ and $\max(-h_{ij},0)/6$. Each has total mass one and is symmetric. The identities $H(z,1)=H(1,w)=0$ give the same single-leg marginals, and $H(z,z)=0$ gives the same distribution of $i+j$. The equal-duration effective rates thus have identical laws, including the exact full-spectrum mean at every delay. Four rates are the minimum needed for this exchangeable ambiguity on a single equally spaced catalogue. The generating polynomial of any such difference must be divisible by $z-1,w-1,z-w$. Symmetry makes the quotient after division by $z-w$ antisymmetric, so it vanishes again on the diagonal. A nonzero difference therefore has degree at least three in each variable.
-
-`CERT` Give the legs durations $t/3,2t/3$. The effective rate becomes $s_k=2/3+k/54$ with $k=i+2j$. The coefficient of $z^6$ in $H(z,z^2)$ is $-3$, so the probability difference at $s_6=7/9$ is $-1/2$. At $t_*=9\log2/7$ only this rate reaches the first prime, giving a slope jump difference of $-7\log2/(18\sqrt2)$, first minus second. Take a three-point window of half-width $0.005$. The nearest other kink lies more than $0.020$ away, and all physical delays lie in $[0.5,1]$. With absolute errors at most $10^{-5}$ per raw mean, the jump error is at most $0.028$ for each population, leaving an observed difference of magnitude greater than $0.13$. [Three-point jump error](#jump-clock-prime-parity)
 
 <a id="jump-native-clock-jitter-flat-window"></a>
 
@@ -748,6 +724,56 @@ $$
 
 Under uniform hemisphere area and the saturating three-event clock calibration, $X$ is uniform on $[0,1]$. Oppositely ordered quantiles then give effective rate $1/2$ and zero response throughout the first-prime window. The same ordering gives $[\cosh(t-L)-1]/t$. For independent legs the density of the effective rate at $s\ge1/2$ is $4(1-s)$. Integrating from $s=L/t$ to one gives $4[\sinh(t-L)-(t-L)]/t^2$. All three values are in the same prime-contribution units $J$. [Three arc preparations](#jump-clock-arc-mixture-moments)
 
+<a id="jump-native-clock-crossing-bound"></a>
+
+**When the prime responses of the single gate and the two-step gate nearly agree, how often can a fast clock switch to a slow one at the junction?** `MODEL` Use the [passive clock on the Dazhuang gate](#jump-native-two-gate-clock-coupling). Allow any joint law for two rates in $[0,1]$, with both marginals equal to the single-gate law. Share a zero independent of the full pair and use the unnormalized width-one trace. Measure the calibrated prime-$2$ contributions at $L<t<\log3$, where $L=\log2$. Let $d$ be the single-gate contribution minus the two-step contribution, divided by $J=L/\sqrt2$, and put $q=L/t$. For a pair of rates $(x,y)$ the difference is
+$$
+\frac{f(x)+f(y)}2-f\big((x+y)/2\big),\qquad f(x)=\sinh((tx-L)_+).
+$$
+
+`ARGUED` Fix a margin $g>0$. If the slower rate is at most $q-g$ and the faster at least $q+g$, the pair contributes at least $tg/2$. To see this, decompose $f$ as $t(x-q)_+$ plus a convex remainder. For $x\le q\le y$ the midpoint gap of the hinge is exactly $t\min(q-x,y-q)/2$. The probability of crossing the threshold with this margin is therefore at most $2d/(tg)$. For pairs already in the fast region, $\min(x,y)\ge q+g$ gives $f''\ge t^2\sinh(tg)$ throughout the interval. Subtract $t^2\sinh(tg)x^2/2$ from $f$ and apply midpoint convexity to obtain
+$$
+\mathbb E\!\left[(X_1-X_2)^2\mathbf1_{\{\min(X_1,X_2)\ge q+g\}}\right]\le
+\frac{8d}{t^2\sinh(tg)} .
+$$
+For example, let $t=4L/3$ and $g=1/20$. An upper bound of $0.001$ on $d$ then puts the probability of one rate at most $0.70$ and the other at least $0.80$ below $0.044$. If both calibrated prime contributions simultaneously have absolute errors at most $\epsilon$, the observed normalized difference plus $2\epsilon/J$ is an upper bound on $d$.
+
+### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
+
+Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
+
+<a id="jump-clock-grid-split-reconstruction"></a>
+
+**How can one duration ratio identify which clock rate followed which?** `MODEL` Calibrate both legs to the same equally spaced catalogue $x_i=a+i(b-a)/(m-1)$, $0\le i<m$, where $m\ge2$, $0<a<b\le1$ and $b/a<\log3/\log2$. The ordered pair $(i,j)$ has unknown probability $p_{ij}$. Share one independently sampled zero across the two steps and scan the master delay $t$ at fixed split. Give the first leg duration $t/(m+1)$ and the second $mt/(m+1)$. Their effective rate is
+$$
+S_{ij}=\frac{x_i+mx_j}{m+1}=a+(i+mj)\Delta,\qquad \Delta=\frac{b-a}{m^2-1}.
+$$
+The index $i+mj$ takes every value from $0$ through $m^2-1$ exactly once.
+
+`ARGUED` At $t_{ij}=\log2/S_{ij}$, only this pair reaches the first prime, and all physical delays are below $\log3$. The full mean’s slope therefore jumps by $J S_{ij}p_{ij}$, where $J=(\log2)/\sqrt2$. Dividing by the known factor recovers this cell probability, including a zero probability. For any duration ratio all $m^2$ effective rates lie in $[a,b]$, so their smallest separation is at most $\Delta$. The specified ratio attains the bound. In master delay the closest pair occurs at the fast end, with separation $(\log2)\Delta/[b(b-\Delta)]$.
+
+`CERT` Take $m=4,\ a=2/3,\ b=5/6$. At duration ratio $1:4$, the sixteen effective rates are spaced by $1/90$ and the closest two kinks are more than $0.0112$ apart. Use the [three-point window](#jump-clock-prime-parity) of half-width $0.003$ at each setting. All physical delays lie in $[0.5,1]$ and the absolute smooth curvature is below four. If each mean has error at most $10^{-6}$, each recovered $p_{ij}$ has absolute error at most $(4\cdot0.003+4\cdot10^{-6}/0.003)/(aJ)<0.041$. This one duration ratio requires a scan across sixteen kinks.
+
+<a id="jump-clock-exchangeable-split-alias"></a>
+
+**If the two legs are exchangeable, can a full equal-duration spectrum tell how their clocks are paired?** `MODEL` Take rates $x_i=2/3+i/18$ for $0\le i\le3$. Each preparation draws an ordered index pair $(i,j)$. Its law is symmetric in the two legs. The detector reads the effective rate through the phase accumulated at one common zero frequency drawn independently of the indices.
+
+`ARGUED` Expand $H(z,w)=(z-1)(w-1)(z-w)^2$, with coefficients $h_{ij}$ of $z^iw^j$. Prepare two populations with respective probabilities $\max(h_{ij},0)/6$ and $\max(-h_{ij},0)/6$. Each has total mass one and is symmetric. The identities $H(z,1)=H(1,w)=0$ give the same single-leg marginals, and $H(z,z)=0$ gives the same distribution of $i+j$. The equal-duration effective rates thus have identical laws, including the exact full-spectrum mean at every delay. Four rates are the minimum needed for this exchangeable ambiguity on a single equally spaced catalogue. The generating polynomial of any such difference must be divisible by $z-1,w-1,z-w$. Symmetry makes the quotient after division by $z-w$ antisymmetric, so it vanishes again on the diagonal. A nonzero difference therefore has degree at least three in each variable.
+
+`CERT` Give the legs durations $t/3,2t/3$. The effective rate becomes $s_k=2/3+k/54$ with $k=i+2j$. The coefficient of $z^6$ in $H(z,z^2)$ is $-3$, so the probability difference at $s_6=7/9$ is $-1/2$. At $t_*=9\log2/7$ only this rate reaches the first prime, giving a slope jump difference of $-7\log2/(18\sqrt2)$, first minus second. Take a three-point window of half-width $0.005$. The nearest other kink lies more than $0.020$ away, and all physical delays lie in $[0.5,1]$. With absolute errors at most $10^{-5}$ per raw mean, the jump error is at most $0.028$ for each population, leaving an observed difference of magnitude greater than $0.13$. [Three-point jump error](#jump-clock-prime-parity)
+
+<a id="jump-clock-splice-joint-law"></a>
+
+**If the two rates can vary continuously, how many duration splits identify their joint distribution?** `MODEL` Draw an ordered pair $(X_1,X_2)$ on $[0,1]^2$ and use the same independent zero on both legs. Give them durations $wt,(1-w)t$, holding the clock preparation fixed. The exact delay curve is $\mathbb E Y(tS_w)$, where $S_w=wX_1+(1-w)X_2$. The [logarithmic coefficient inversion](#jump-clock-law-local-logarithm) gives the distribution of $S_w$ from any open interval inside $0<t<\log2$. Each split here uses an interval of exact means.
+
+`ARGUED` Any infinite set of distinct splits suffices. For $n\ge1$,
+$$
+\mathbb E S_w^n=\sum_{j=0}^n\binom nj w^j(1-w)^{n-j}\,\mathbb E[X_1^jX_2^{n-j}].
+$$
+The right side is a polynomial of degree at most $n$ in $w$, fixed by its values at $n+1$ distinct splits. The basis functions are independent because division by $(1-w)^n$ gives powers of $w/(1-w)$. This recovers all mixed moments degree by degree, and polynomial approximation on the compact square determines the joint law.
+
+Conversely, for any finite list of predetermined splits there are two different joint distributions with identical complete curves at every setting, even when both individual marginals are supplied. Add $0,1$ to the listed splits. For each $w$ choose a short nonzero vector $v_w$ perpendicular to $(w,1-w)$. Convolve the signed measures $\delta_{v_w/2}-\delta_{-v_w/2}$ and translate the result by $(1/2,1/2)$. Short enough vectors keep the support inside the square. In each listed projection at least one factor projects to zero, so the convolution does also. The convolution itself is nonzero because a sufficiently small Fourier frequency perpendicular to none of the vectors makes every sine factor nonzero. Normalize the positive and negative parts separately to obtain the two populations. [One duration ratio on a finite equally spaced catalogue](#jump-clock-grid-split-reconstruction)
+
 <a id="jump-clock-split-selection-control"></a>
 
 **How can an observer check whether changing the duration split changes the preparation?** `MODEL` The [joint-law reconstruction from many splits](#jump-clock-splice-joint-law) holds the joint preparation fixed. There are exchangeable clock populations varying smoothly with the split $w$ for which both marginals and the effective rate $S_w=wX_1+(1-w)X_2$ agree with those of two independent uniform clocks at every setting.
@@ -768,20 +794,6 @@ X_1=\frac{(1-v)S_w-(1-w)S_v}{w-v},\qquad
 X_2=\frac{wS_v-vS_w}{w-v}.
 $$
 If both readings have absolute error at most $\eta$, each recovered rate has absolute error at most $\eta\max(2-w-v,w+v)/|w-v|$. At $w=1/3,v=2/3$ the factor is three. This control uses paired observations of individual clocks.
-
-<a id="jump-native-clock-crossing-bound"></a>
-
-**When the prime responses of the single gate and the two-step gate nearly agree, how often can a fast clock switch to a slow one at the junction?** `MODEL` Use the [passive clock on the Dazhuang gate](#jump-native-two-gate-clock-coupling). Allow any joint law for two rates in $[0,1]$, with both marginals equal to the single-gate law. Share a zero independent of the full pair and use the unnormalized width-one trace. Measure the calibrated prime-$2$ contributions at $L<t<\log3$, where $L=\log2$. Let $d$ be the single-gate contribution minus the two-step contribution, divided by $J=L/\sqrt2$, and put $q=L/t$. For a pair of rates $(x,y)$ the difference is
-$$
-\frac{f(x)+f(y)}2-f\big((x+y)/2\big),\qquad f(x)=\sinh((tx-L)_+).
-$$
-
-`ARGUED` Fix a margin $g>0$. If the slower rate is at most $q-g$ and the faster at least $q+g$, the pair contributes at least $tg/2$. To see this, decompose $f$ as $t(x-q)_+$ plus a convex remainder. For $x\le q\le y$ the midpoint gap of the hinge is exactly $t\min(q-x,y-q)/2$. The probability of crossing the threshold with this margin is therefore at most $2d/(tg)$. For pairs already in the fast region, $\min(x,y)\ge q+g$ gives $f''\ge t^2\sinh(tg)$ throughout the interval. Subtract $t^2\sinh(tg)x^2/2$ from $f$ and apply midpoint convexity to obtain
-$$
-\mathbb E\!\left[(X_1-X_2)^2\mathbf1_{\{\min(X_1,X_2)\ge q+g\}}\right]\le
-\frac{8d}{t^2\sinh(tg)} .
-$$
-For example, let $t=4L/3$ and $g=1/20$. An upper bound of $0.001$ on $d$ then puts the probability of one rate at most $0.70$ and the other at least $0.80$ below $0.044$. If both calibrated prime contributions simultaneously have absolute errors at most $\epsilon$, the observed normalized difference plus $2\epsilon/J$ is an upper bound on $d$.
 
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
