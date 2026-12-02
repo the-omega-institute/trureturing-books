@@ -237,6 +237,75 @@ $$
 
 For a moving relative threshold $E_s(n)<\tau\log n$ with $\tau\downarrow0$ and $T=\tau\log M\to\infty$, the first correction to $(\log_\Lambda4)\log M$ is asymptotic to $(T/d_4)\log(1/\tau)$, uniformly over starts. At every sufficiently large fixed $B$, $L_s(M,B)=M^{\log_\Lambda4+o_{\rho,B}(1)}$ uniformly over starts. Every finite chain has strictly positive entropy at its physical midpoint. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 
+**Minimum midpoint entropy on finite chains.** On a half of odd length, chiral symmetry forces one entanglement eigenvalue to be $1/2$. Remove its contribution and write $F_s(n)=E_s(n)-(n\bmod2)\log2$. Among all actual chains of half-length $n\ge2$, at every fixed $0<\rho<1$ the minimum of $F_s(n)$ is attained precisely by the six-site bond word $CABAC$. If $d>1$ is the unique root above one of $(d^2-1)(d+\rho)=\rho^4d$, put
+
+$$
+ z_*=\frac{\rho^5 d}{(1+d^2)(d+\rho)^2+\rho^4d^2},\qquad
+ \varphi(z)=h\bigl((1-\sqrt{1-z^2})/2\bigr).
+$$
+
+The minimum is $2\varphi(z_*)$. At $\rho=1/2$ it is about $0.000275435$ nats. As $\rho\downarrow0$ it is asymptotic to $(5/4)\rho^{10}\log(1/\rho)$. For each fixed ratio the chains with $n\ge4$ stay a positive distance above this value.
+
+Center the cut at $0\mid1$, let $Q$ project onto the left half, and set $Z=Q\operatorname{sgn}(H)(1-Q)$. The even path is invertible because its perfect matching has nonzero hoppings. The left compression of the sign has only its two off-diagonal parity blocks, $B$ and $B^*$. The paired eigenvalues $\pm s_j(B)$ contribute $2h((1-s_j(B))/2)$ each pair, and the extra zero for odd $n$ contributes $\log2$. On the left parity containing site $-1$ there are $\lfloor n/2\rfloor$ sites. The corresponding cross block $Z_-$ satisfies $Z_-Z_-^*=I-B^*B$ with $B$ defined from this parity to the other. Thus $F_s(n)=2\sum_j\varphi(s_j(Z_-))\ge2\varphi(|Z_{-1,2}|)$. When $n=3$ this parity cross block is one by one and equality holds.
+
+Denote the five successive hoppings nearest the cut by $D,B_1,A,C_1,G$, with $A$ crossing the cut. For $n=2$ put the two absent outer hoppings equal to zero. Delete sites $0,1$. At spectral parameter $it$, $t>0$, write $iu$ and $iv$ for the endpoint diagonal entries of the two tail resolvents. Their symmetric spectral measures give $u=t\mathbb E[(t^2+\lambda^2)^{-1}]$ and the same formula for $v$. Jensen's inequality and the second moments $D^2,G^2$ give $t/u\le t^2+D^2$, $t/v\le t^2+G^2$. Schur complementation at the two deleted sites gives
+
+$$
+ -\operatorname{Re}(H-it)^{-1}_{-1,2}=
+ \frac{A B_1 C_1}{(t/u+B_1^2)(t/v+C_1^2)+ A^2/(uv)} .
+$$
+
+This entry has fixed sign. Its integral times $2/\pi$ is $|Z_{-1,2}|$. For $w=t^2$ it is bounded below by $w A B_1 C_1/P(w)$, where
+
+$$
+ P(w)=w(w+D^2+B_1^2)(w+G^2+C_1^2)+A^2(w+D^2)(w+G^2).
+$$
+
+On a six-site chain the two tails are dimers, so both Jensen bounds are equalities.
+
+The length-five factors of the word, up to reversal, are $AABAC,ABAAB,ABABA,ABACA,BABAC,BACAB,CABAC$. Indeed $W=R(C)R(W)$, each image has length at least seven, begins with $ABAC$ and ends with $CABA$. Read five consecutive letters within the three images or across the junction $CABAABAC$. In particular $CABAC$ occurs (at bond $23$, indexing from zero). For $n=2$ one can extend the three observed letters to such a factor and use positive outer hoppings in the denominator, strictly weakening the lower bound. The initial length-three prefix $ABA$ also occurs at the center of $CABAC$.
+
+To compare the denominators, write $(d_1,b,a,c,g)$ for the hopping exponents of a factor in powers of $\rho$ and put $l=5-a-b-c$. In $\rho^5P(w)/(A B_1 C_1)$ the exponent lists of the coefficients of $w^3,w^2,w,1$ are respectively
+
+$$
+ (l),\quad l+2(d_1,b,a,c,g),\quad
+ l+2(d_1+g,d_1+c,b+g,b+c,a+d_1,a+g),\quad
+ (l+2(a+d_1+g)).
+$$
+
+For $CABAC$ the four sorted lists are $(0),(0,0,2,4,4),(0,2,2,4,4,8),(2)$. Substituting the other six displayed words gives lists coordinatewise greater than or equal to these, with at least one strict coordinate in each word. For example $BABAC$ gives $(0),(0,2,2,4,4),(2,2,4,4,6,8),(4)$. Since $0<\rho<1$, the denominator divided by $A B_1 C_1$ is largest for $CABAC$ at every $w>0$. Thus the six-site $CABAC$ entry gives the sharp lower bound.
+
+For $n\ge4$ each tail contains at least three sites. At its endpoint the variance of $\lambda^2$ is the squared product of the first two hoppings from that endpoint, at least $\rho^8$, because $H_{\rm tail}^2$ maps that coordinate to itself and the site two steps away. The support of $\lambda^2$ lies in $[0,4]$. On $1\le t\le2$, Taylor's inequality for $(t^2+x)^{-1}$ strengthens Jensen by at least $\rho^8/(t^2+4)^3$ in $u/t$ and $v/t$. The Schur denominator increases strictly with $t/u,t/v$. By continuity on this compact $t$-interval and the finite set of local hopping words the integrated lower bound improves by a positive amount depending only on $\rho$. This separates all longer chains and proves the equality classification.
+
+On the minimizing word, reflection splits $H$ into three-site blocks $H_\pm$ with off-diagonal entries $1,\rho^2$ and final diagonal entry $\pm\rho$. With $J=\operatorname{diag}(1,-1,1)$ one has $H_-=-JH_+J$. The determinant of $H_+$ is $-\rho$ and its leading two-site submatrix has eigenvalues $\pm1$, so it has exactly one negative eigenvalue $-d$. Its eigenvector is proportional to $(1,-d,d\rho^2/(d+\rho))$ and the eigenvalue equation gives the cubic above. The function $(d^2-1)(1+\rho/d)$ increases strictly from zero for $d\ge1$. The left sign compression is $(\operatorname{sgn}H_+-J\operatorname{sgn}H_+J)/2$. For the normalized negative eigenvector $v$, $\operatorname{sgn}H_+=I-2vv^*$. The parity cross singular value is therefore $|1-2|v_2|^2|$, with $v_2$ the middle coordinate. Substituting the vector and cubic gives $z_*$. Finally $d\to1$, so $z_*\sim\rho^5/2$. Since $2\varphi(z)=z^2\log(1/z)+O(z^2)$, the stated asymptotic follows.
+
+For the entropy measured without a parity adjustment, the minimizing chain has four sites. Write $b,a,c$ for its three successive hoppings. Among all starts and all $n\ge1$, the minimum is attained exactly at $BAC$ and its reflection $CAB$. Its value is $2\varphi(z_0)$, where
+
+$$
+ z_0=\frac{\rho^2}{\sqrt{(1+\rho)^2+\rho^4}}.
+$$
+
+At $\rho=1/2$ the minimum is about $0.0814593$ nats. As $\rho\downarrow0$ it is asymptotic to $2\rho^4\log(1/\rho)$.
+
+Indeed, when $n$ is even the left parity blocks have the same size. Since $B^*B$ and $BB^*$ have the same spectrum, either cross block gives the entropy bound, in particular $E_s(n)\ge 2\varphi(|Z_{0,1}|)$. At $it$ the same Schur complement gives the positive cross entry $a/[(t+b^2u)(t+c^2v)+a^2]$ for the central bond. Both $u,v\le 1/t$, with equality for the single-site tails of the four-site chain. A longer tail has positive endpoint second moment, so its inequality is strict for all $t>0$. Integration bounds $|Z_{0,1}|$ below by its four-site value for the same central triple. To compute that value, order the sites by parity. The off-diagonal block of the Hamiltonian is $\left(\begin{smallmatrix}b&0\\a&c\end{smallmatrix}\right)$, whose polar factor is the rotation with tangent $a/(b+c)$. Thus $|Z_{0,1}|=a/\sqrt{(b+c)^2+a^2}$ on four sites, where the corresponding parity cross block is scalar. The five-letter list above gives exactly seven triples, $AAB,ABA,ACA,BAA,BAB,BAC,CAB$. With $(A,B,C)=(\rho^2,\rho,1)$ the ratio $a/(b+c)$ reaches its minimum $\rho^2/(1+\rho)$ only at the last two. This ratio is below $1/2$, giving $2\varphi(z_0)<2h((1-2/\sqrt5)/2)<\log2$. Every odd half-length has at least $\log2$ entropy. The asymptotic follows from $z_0\sim\rho^2$.
+
+The two cross entries also constrain the full entanglement spectrum. Put $p(z)=(1-\sqrt{1-z^2})/2$ and $v(p)=(1-p,p)$. The spectrum of the reduced Slater state is the tensor product of the binary probability vectors of its entanglement modes. A sign pair $\pm\sqrt{1-z^2}$ contributes $v(p(z))^{\otimes2}$ up to exchanging the probabilities in one factor. An odd half-length contributes the additional factor $v(1/2)$. [Slater correlation matrices and reduced states](ch39-s05-s08-s03-slater-prefix.md)
+
+Order probabilities from largest to smallest and pad with zeros. One vector majorizes another if all its initial partial sums are at least as large. For $0\le p\le p'\le1/2$, randomly exchanging the entries of $v(p)$ with a suitable probability gives $v(p')$. Appending a binary factor also spreads the spectrum, since the factor can be obtained by mixing a pure factor $(1,0)$ in the same way. After removing the forced mode, the six-site spectrum $v(p(z_*))^{\otimes2}$ therefore majorizes all spectra of half-length $n\ge2$. For the raw spectrum, $v(p(z_0))^{\otimes2}$ on four sites majorizes every even-half-length spectrum, and the single dimer's $v(1/2)$ majorizes every odd-half-length spectrum. These two spectra are incomparable. The four-site spectrum has largest probability $(1-p(z_0))^2>1/2$ and first two probabilities summing to $1-p(z_0)<1$.
+
+This order determines the minimizing chain for every positive Rényi order. Write $h_\alpha(p)=\log((1-p)^\alpha+p^\alpha)/(1-\alpha)$ with its continuous value at $\alpha=1$. For each hopping ratio there is a unique $\alpha_c\in(0,1)$ satisfying $2h_{\alpha_c}(p(z_0))=\log2$. The left side decreases strictly with $\alpha$ from $2\log2$ as $\alpha\downarrow0$ to a value below $\log2$ at $\alpha=1$. For $0<\alpha<\alpha_c$ only the single dimers minimize the raw entropy. For $\alpha>\alpha_c$ only the four-site words $BAC,CAB$ minimize it, with both classes attaining equality at $\alpha_c$. With the forced mode removed, $CABAC$ uniquely minimizes the entropy at every positive order among half-lengths $n\ge2$. As $\rho\downarrow0$, $p(z_0)\sim\rho^4/4$. The four-site entropy tends to zero at each positive order, so $\alpha_c\to0$. The defining equation gives $p(z_0)^{\alpha_c}\to\sqrt2-1$ and hence $\alpha_c\sim\log(1+\sqrt2)/(4\log(1/\rho))$.
+
+The transition order increases strictly and analytically with $\rho$. To invert it, set $t=\rho^2/(1+\rho)$, $x=(1-1/\sqrt{1+t^2})/2$ and $A=(\log2)/2$. Write $G(\alpha,x)=\log(x^\alpha+(1-x)^\alpha)-(1-\alpha)A$. At $\alpha_c<1$ one has $G_x>0$ and $G_\alpha<0$. Indeed the logarithmic term is strictly convex in $\alpha$ by its second derivative, the tilted variance of $\log x,\log(1-x)$. The two zeros $G(\alpha_c,x)=G(1,x)=0$ force a negative derivative at the first. Since $x$ increases with $\rho$, implicit differentiation proves the claim. At $\rho\uparrow1$ the curve extends analytically to the root $\alpha_*\approx0.55071939$ in $(0,1)$ for $x=(1-2/\sqrt5)/2$.
+
+For $0<\alpha<\alpha_*$ the odds $q=x/(1-x)$ solve
+
+$$
+\frac{1+q^\alpha}{(1+q)^\alpha}=2^{(1-\alpha)/2},\qquad
+t=\frac{2\sqrt q}{1-q},\qquad \rho_c=\frac{t+\sqrt{t^2+4t}}2 .
+$$
+
+The ratio on the left increases strictly on $0<q<1$. For rational $\alpha=m/k$ the root $y=q^{1/k}$ is algebraic, satisfying $(1+y^m)^{2k}=2^{k-m}(1+y^k)^{2m}$. At $\alpha=1/3$, cubing $x^{1/3}+(1-x)^{1/3}=2^{1/3}$ gives $x(1-x)=1/54$, hence $t=\sqrt2/5$ and $\rho_c\approx0.691733$. At $\alpha=1/2$ one obtains $t=\sqrt{(\sqrt2-1)/2}$ and $\rho_c\approx0.939491$. For either order the four-site chain wins below the displayed hopping ratio, and the dimer wins above it.
+
 **Entropy cost of splitting a component.** For $M\le n<2M$ put $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The midpoint belongs to a complete level-$K$ tile whose two neighbors also lie in the actual chain. Let $V$ count steps of the $K$-step address at which the selected bond survives detachment of the $A$ attachments of the $C$ dimers. At such a step the fine-grid cut splits a component. There are constants $g_\rho>0$ and $C_\rho<\infty$ such that
 
 $$
@@ -304,8 +373,6 @@ Weight a step of cost $r$ by $e^{-Hr}$ and put $w=e^{-Hd}$. After a detachment, 
 For the number $L_s(M,B)$ of actual half-lengths with entropy below $B$, this gives $\log L_s(M,B)\le K\log\lambda+H(B+C_\rho)+O_\rho(\log K)$. The same bound includes equality at $B$. Take $w=4B/(dK)$ and choose the upper limit $\varepsilon_\rho$ on $B/K$ small enough for the block estimate. Then $H=d^{-1}\log(dK/(4B))$ and $K\log\lambda=K\log4+B/d+O_\rho(B(B/K)^\zeta)$.
 
 For the reverse inequality, enter $A$ through a fixed two-step bridge in the whole root. At the remaining $k=K-O(1)$ steps, choose $j=\lfloor(B-C'_\rho)/d\rfloor$ positions for the middle index $6$ and one of the four detached indices everywhere else. Take $C'_\rho$ larger than the physical comparison and bridge costs, and $B_0$ large enough for $j\ge1$. All $\binom kj4^{k-j}$ distinct half-lengths have entropy strictly below $B$. For $j\le k/2$, Stirling's formula gives $\log\binom kj=j[\log(k/j)+1]+O(j^2/k+\log(j+1))$. Replacing $j$ by $B/d$ and $k$ by $K$ costs $O_\rho(\log K)$ in the main term. This gives the claimed finite-window estimate. For the relative threshold $\tau\log n$, squeeze between $B=\tau\log M$ and $B=\tau\log M+\tau\log2$. Dividing by $\log M$ at fixed $\tau$ gives the stated expansion of $D_-$. At fixed large $B$, the lower and upper limits of $(\log L_s(M,B)-K\log4)/\log K$ both lie within $O_\rho(1)$ of $B/d$. The exact power for a specified physical threshold remains open.
-
-Finally apply the two-site resolvent of O.2.7 at the physical midpoint bond. Its hopping $u$ lies in $[\rho^2,1]$ and the two self-energies $\Sigma_L,\Sigma_R$ lie between $0$ and $1/t$ for $t>0$. The real cross entry $u/((t+\Sigma_L)(t+\Sigma_R)+u^2)$ is positive at every frequency and at least $\rho^2/10$ on $1\le t\le2$. The corresponding occupied cross entry therefore has magnitude at least $\rho^2/(10\pi)$. The left occupied compression $C$ satisfies $C(1-C)=XX^*$ for the occupied cross block $X$. Using $h(x)\ge2x(1-x)$ gives $E_s(n)\ge\rho^4/(50\pi^2)>0$. Thus the count for sufficiently large fixed $B$ includes strictly positive bounded entropies, and the finite-chain count at $E_s(n)=0$ is zero. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-upper-edge-tail title="Counting Addresses near Maximal Midpoint Entropy"}

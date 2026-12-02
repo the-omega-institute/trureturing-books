@@ -70,6 +70,53 @@ In coordinate time the carried reading is $\tau_i(t)=\int_0^t\sqrt{n_i(s(v))^2-\
 
 For the common wait, hold $s=s_0$ for $w>0$ and shift the rest of the schedule by $w$. All derivatives of positive order already vanish there, so the insertion is smooth and respects the cap. Time translation preserves the moving integrals. The wait adds $(1+\varepsilon)w$ and $w$, respectively, giving the first clock a lead of exactly $\varepsilon w$ at $(T+w,D)$.
 
+### Minimum travel time for prescribed stops {#ou-induced-geodesic-stop-budget}
+
+`ARGUED` Add every sample site, the reference site and their reflections about $L/2$ to the stop partition above. Both routes use the same arclength function $s(t)$, moving forward and coming to rest at each stop. Fix a speed cap $0<V<c$ and a cap $A=a_{\max}>0$ on spatial covariant acceleration in coordinate time. Consider a segment of length $h=h_j$ and duration $d$, with time measured from its start. On a unit-speed geodesic leg, $v=\dot s$ satisfies $|\dot v|=\|\nabla^{g_B}_t\dot x_i\|_{g_B}\le A$. Integrating from rest at each end gives $v(t)\le e_d(t)=\min\{V,At,A(d-t)\}$. The speed envelope has a plateau if it reaches $V$ before the midpoint. Its area gives
+
+$$
+h\le \int_0^d e_d(t)\,dt=
+\begin{cases}
+Ad^2/4, & d\le 2V/A,\\
+Vd-V^2/A, & d>2V/A.
+\end{cases}
+$$
+
+The area increases strictly with $d$ and equals $V^2/A$ at $d=2V/A$. Inverting gives $d\ge D(h)$, where
+
+$$
+D(h)=
+\begin{cases}
+2\sqrt{h/A}, & h\le V^2/A,\\
+h/V+V/A, & h>V^2/A.
+\end{cases}
+$$
+
+At $d=D(h)$ the envelope speed covers exactly $h$. Summing gives the bound $T_m\ge\sum_j D(h_j)$ on total moving time. To approach it with smooth motion flat at every stop, extend $e_d$ by zero. Its zero endpoint values keep the extension $A$-Lipschitz. For $\lambda>1$ put $q(t)=e_d(t/\lambda)/\lambda$. Its integral is still $h$, its speed is bounded by $V/\lambda$ and its Lipschitz constant by $A/\lambda^2$. For $\eta>0$ convolve $q$ with a smooth, even, nonnegative bump of integral one supported on $[-\eta,\eta]$, then shift right by $\eta$. This weighted average of translates preserves nonnegativity, the integral and both bounds. The smooth speed is supported on $[0,\lambda d+2\eta]$ and vanishes with all its derivatives at both ends.
+
+Integrating each speed and joining the segments gives smooth spatial paths through every stop on both routes. Use the same $\lambda,\eta$ and bump on reflected segments. Their equal lengths give identical speed profiles symmetric about their time midpoints, so $s(T_m-t)=L-s(t)$. For the reflected lapse profiles above, the two clocks consequently accumulate equal proper time during motion. There are finitely many segments, hence letting $\lambda\downarrow1$ and $\eta\downarrow0$ shows that the bound is the infimum.
+
+If the maximum stop spacing is $\ell=\max_j h_j\le V^2/A$, then $\sqrt{h_j}\ge h_j/\sqrt{\ell}$ and $\sum_j h_j=L$ give
+
+$$
+T_m\ge \frac{2L}{\sqrt{A\ell}}.
+$$
+
+For a uniform sample partition of spacing $\Delta=L/N\le V^2/A$, the infimum is exactly $2L/\sqrt{A\Delta}$. A fixed number of extra stops can accommodate joins and their reflections. Splitting a segment of length $h$ at distance $u$ adds $D(u)+D(h-u)-D(h)\le D(u)\le D(\Delta)$ to the infimum. Smooth schedules thus attain the same asymptotic order. This spacing estimate assumes a shared master schedule with stops prescribed at every sample site.
+
+### Measuring a local rate difference by moving one wait {#ou-induced-geodesic-dwell-contrast}
+
+`ARGUED` Fix one such smooth master schedule of duration $T_m$. Choose any sample stop $s_j$ and a reference stop $s_{\mathrm{ref}}$ whose lapse is known or common to both routes. In two runs insert the same wait of coordinate duration $w>0$, first at $s_{\mathrm{ref}}$ and then at $s_j$. Both runs start at $(0,A)$ and end at $(T_m+w,D)$. Flatness at the stops makes each insertion smooth and preserves the speed and acceleration caps.
+
+Since $n_i\ge1$ and $v\le V<c$, the carried clock rate $\sqrt{n_i(s(t))^2-v(t)^2/c^2}$ is positive. It depends only on position and speed, so translating a moving segment in coordinate time preserves its contribution on each route. At rest the rate is the local lapse. The two arrival readings on route $i$ therefore differ by
+
+$$
+\tau_i^{(j)}-\tau_i^{(\mathrm{ref})}
+=w\bigl(n_i(s_j)-n_i(s_{\mathrm{ref}})\bigr).
+$$
+
+If each arrival reading has absolute error at most $\epsilon$, subtracting and dividing by $w$ gives the local rate difference with error at most $2\epsilon/w$. Adding a known reference lapse estimates $n_i(s_j)$. If the reference lapse is common and unknown, subtracting the two routes' local rate differences cancels it and gives $n_1(s_j)-n_2(s_j)$.
+
 ## Common arcs and the information in a short first leg {#ou-induced-geodesic-short-leg-clock}
 
 A nonconstant acute normal arc and its inverse-Gauss image are geodesics of both metrics only for a waist arc or a pure meridian. For an oblique normal arc at normal unit speed, angular momentum $c=\cos^2\lambda\,\varphi'$ is constant. With $u=\cos\lambda$, the squared physical Clairaut constant would be
@@ -117,3 +164,34 @@ K\delta\log(1/\delta)\int_0^c\frac{1-\cos y}{y^2}\,dy
 $$
 
 when $\delta T\to c>0$. In the latter formula $c=\infty$ gives the full coefficient. The tail count gives the scaled measure $K y^{-2}\,dy$ away from zero. Near zero use $1-\cos y\le y^2/2$ and the truncated second moment $\mathbb E[\Gamma^2;|\Gamma|\le T]\sim K T\log T$, which follows by tail integration with endpoint subtraction. Large $y$ is bounded by the scaled tail. At a fixed cutoff the delay instead gives a deficit of order $t^8$. These readings need the signed marked phase on the same registered exposure. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+## Exact algebraic transport of a short physical leg {#ou-oblique-geodesic-transcendence}
+
+`ARGUED` Work in a sufficiently short convex chart at the regular waist. Take a physical minimizing geodesic with algebraic endpoint normals in algebraic oriented frames. Assume its angular projection is nonconstant. If the leg leaves the waist, its conserved angular momentum $p$ is transcendental. Its full signed transport has algebraic coefficients precisely when the endpoint latitudes satisfy $\lambda_1=-\lambda_0$. The waist and pure meridians have algebraic transport for algebraic endpoints. A qualifying oblique leg departing the waist has a nonalgebraic tangent ray there.
+
+Put $b=1/\sqrt2$, $A=b-1/2$ and $B=b+1/2$. Choose azimuth increasing along the physical leg, with total change $\Phi>0$. The angular section is fixed by reflection and uniqueness. If $p$ were algebraic, $x=\tan(\lambda/2)$ would express the azimuth as an integral on the elliptic curve
+
+$$
+E:\quad y^2=(A-Bx^2)^2-p^2(1+x^2)^2,\qquad
+\omega=i\,d\varphi=\frac{2ibp(1+x^2)\,dx}{(A-Bx^2)y}.
+$$
+
+The physical sheet uses $y=(1+x^2)R(\lambda)b\,d\lambda/ds$, with $s$ physical arclength. The formula extends through a latitude turn because $dx/y$ is regular at a branch point. Since the leg leaves the waist, $0<p<A$. The four roots of the quartic are distinct, with squared values $(A-p)/(B+p)$ and $(A+p)/(B-p)$. At infinity the differential is regular. Its four simple poles form the two sheets over $x=\pm\sqrt{A/B}$, at which $y=\pm ip(1+x^2)$. Substitution in the residue formula gives residues $\pm b/\sqrt{AB}=\pm\sqrt2$. The algebraic endpoint normals make both endpoints on $E$ algebraic and give an algebraic number $e^{i\Phi}$.
+
+Let $D$ be the reduced modulus of these four poles and $J_D$ the generalized Jacobian of $E$ with that modulus. It is an extension of the ordinary elliptic Jacobian by a rank-three torus. The algebraic based Abel map pulls an invariant algebraic differential $\alpha$ on $J_D$ back to $\omega$. In the analytic presentation of $J_D$ as the dual space of forms modulo integration periods, the torus periods are generated by the small loops around the punctures, with one sum relation. Each period is $2\pi i$ times a torus cocharacter, and evaluating $\alpha$ on it gives $2\pi i$ times the corresponding residue. Hence on integral torus cocharacters the values of $\alpha$ are in $\sqrt2\mathbb Z$. The Abel path logarithm $u$ has algebraic exponential and $\alpha(u)=i\Phi$. [Generalized Jacobians and their periods](https://arxiv.org/pdf/1805.10104#page=53)
+
+Apply Wüstholz's analytic subgroup theorem in its logarithm formulation to $(u,i\Phi)$ in the Lie algebra of $J_D\times\mathbb G_m$. This vector has algebraic exponential and lies in the algebraic hyperplane $\alpha(v)-w=0$. A connected algebraic subgroup $H$ contains the vector in its complexified Lie algebra, which lies in that hyperplane. Its projection to the last multiplicative factor is nontrivial because $i\Phi\ne0$. The quotient of $H$ by its torus is an abelian variety, which has no nonconstant map to $\mathbb G_m$. Thus this projection is nontrivial on the torus of $H$. An integral cocharacter of this torus has a nonzero integer last coordinate. The hyperplane condition puts that integer in $\sqrt2\mathbb Z$, a contradiction. This proves transcendence of $p$. At a waist endpoint the physical meridional-to-horizontal slope has magnitude $\sqrt{R(0)^2-p^2}/p$. An algebraic slope would give algebraic $p^2$. [Analytic subgroup theorem](https://arxiv.org/pdf/1805.10104#page=59) · [Original theorem](https://doi.org/10.2307/1971515)
+
+In particular, two mixed legs with algebraic endpoint normals cannot make an actual right join at the waist when their physical lengths and their positive endpoint-normal overlaps match. These two readings determine absolute latitude and angular distance in the short chart, so the two physical slopes have the same magnitude $\sigma$. The dot product of the two normalized horizontal azimuth directions is algebraic. Rightness would make it equal to $\pm\sigma^2$, which is transcendental. For small rational $q>0$ take absolute latitude $2\arctan(q/10)$ and angular distance $2\arctan q$. The resulting $\sigma$ tends to $b/[10R(0)]<1$. Such a prescribed clock admits right joins with real azimuths and excludes them with algebraic azimuths.
+
+The normal-minor leg has algebraic signed transport, from the algebraic minimal rotation between its two endpoint normals. Its angular section has an algebraic perpendicular axis. Let $A_P=\int_P\sin\lambda\,d\varphi$ and $R_j=R(\lambda_j)$. The actual correction relative to the normal-minor leg has signed half-angle given by half their area-integral difference. The two endpoint expressions $\arccos(p/R_j)$ for $A_P$ enter with equal or opposite signs depending on the latitude turns. At a turn $p=R(\lambda)$ and the arccosine term is zero. A turn at either endpoint would contradict transcendence of $p$. If $c=\cos A_P$, squaring the product of the two square roots in the cosine formula gives
+
+$$
+p^2=\frac{(R_0R_1)^2(1-c^2)}{R_0^2+R_1^2-2R_0R_1c}.
+$$
+
+If $R_0\ne R_1$, the positive denominator makes algebraicity of the transport correction impossible. Equal nonzero endpoint latitudes give a latitude turn, so the magnitude of $A_P$ is $2\arccos(p/R_0)>0$ and the same inverse applies. For sufficiently short lengths the latitude stays on its initial side in this last case. The unit-speed equation has the form $\lambda''=-a(s)\lambda$ with $0\le a\le K$ locally. Two zeros would contradict the Dirichlet Poincaré inequality on an interval shorter than $\pi/\sqrt K$. Strict acceleration toward the waist then gives the unique turn. For opposite endpoint latitudes, the isometry $(\lambda,\varphi)\mapsto(-\lambda,\Phi-\varphi)$ exchanges the vertices. Uniqueness gives antisymmetry of latitude in azimuth for both the physical and the normal-minor leg, so both area integrals vanish and their signed transports agree exactly.
+
+Any finite product of algebraic bilateral quaternion gates has algebraic full-frame coefficients in algebraic frames. Its signed lift is algebraic as well, since the spin covering has finite algebraic fibres. Therefore the oblique waist-departure case prevents exact one-leg reproduction by such gates even for double-rational endpoints. A mixed leg arriving at the waist can be followed by one or two algebraic waist geodesics with actual right joins by using successive perpendicular angular directions. Their algebraic factors preserve the obstruction to the full route transport when there is just one nonalgebraic factor. Products of several oblique corrections can have other cancellation conditions.
+
+The cancellation case also gives an exact rational signed family. At opposite latitudes $-\lambda,+\lambda$ with angular separation $\Phi$, the normal-minor signed denominator squared is $2+2\langle N_0,N_1\rangle=4\cos^2\lambda\cos^2(\Phi/2)$. Choose $\lambda=2\arctan a$ and $\Phi=4\arctan q$ for small positive rational $a,q$. Both endpoint normals and their registered body rays are rational, and the positive denominator and the signed step are rational. The actual oblique leg shares this exact signed step even with its transcendental momentum. The earlier Clairaut obstruction separates the two geometric trajectories.

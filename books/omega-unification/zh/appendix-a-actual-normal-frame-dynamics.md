@@ -271,6 +271,10 @@ $$
 
 由零点计数，$e_T/a_T^3\asymp(\log T)^4/T$，故可取 $T\eta^2/(\log T)^4\to\infty$。若用前述 Cayley 重叠在几何零点 $\gamma_\ast$ 处设定 $\eta=\Theta(\gamma_\ast^{-1})$，则任意固定 $\nu>0$ 的 $T=\gamma_\ast^{2+\nu}$ 都满足要求。几何零点独立于三个槽各自抽取的零点及偏移。对足够小的尺度，两次设置的平均读数因此区分实际等钟路线。此结论把已有曲率信号传入 RH 驱动的 TFT 三次信道，登记自旋调用与完整读数日程的共同算术计时接口是模型前提。实际装置的实现及资源成本仍待确定。
 
+### 区分等时路线需要多少次新鲜调用？ {#ou-body-holonomy-fresh-call-budget}
+
+在同一隐藏路线下独立重抽已构造的三槽复合，只需上述平均分离条件，就有精确的自适应判别下界。校准两备择后，最小固定置信度预算有阶 $a_T^{-6}\eta^{-4}$ 及精确渐近常数，固定几何分析轴也达到同阶。[定理与完整证明](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
+
 ### 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-clairaut-speed-noise}
 
 [阅读推导](appendix-a-clock-rate-inversion.md#ou-lapse-speed-noise)

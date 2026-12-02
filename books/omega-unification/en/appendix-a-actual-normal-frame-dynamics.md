@@ -269,6 +269,10 @@ $$
 
 Zero counting gives $e_T/a_T^3\asymp(\log T)^4/T$, so it suffices that $T\eta^2/(\log T)^4\to\infty$. If the preceding Cayley overlap sets $\eta=\Theta(\gamma_\ast^{-1})$ at a geometric zero $\gamma_\ast$, then $T=\gamma_\ast^{2+\nu}$ works for every fixed $\nu>0$. The geometric zero is separate from the independently drawn zeros and offsets in the three slots. For sufficiently small scales, the two-setting population readings therefore distinguish the actual equal-clock routes. The conclusion transfers the existing curvature signal into the RH-driven TFT cubic channel. Registered spin access and a common arithmetic timing interface for the complete readout schedule are model premises. Physical realization and resource costs remain to be determined.
 
+### How many fresh calls distinguish the equal-time routes? {#ou-body-holonomy-fresh-call-budget}
+
+Independently redraw the already constructed three-slot composite under the same hidden route. The population separation condition above suffices for an exact adaptive discrimination lower bound. With the two alternatives calibrated, the minimum fixed-confidence budget has order $a_T^{-6}\eta^{-4}$ and an exact asymptotic constant. The fixed geometric analyzer attains the same order. [Theorem and complete proof](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
+
 ### How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-clairaut-speed-noise}
 
 [Read the derivation](appendix-a-clock-rate-inversion.md#ou-lapse-speed-noise)
