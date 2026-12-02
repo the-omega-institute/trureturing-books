@@ -1034,6 +1034,19 @@ $$
 $$
 The last term is accessible from the two segment clocks and arclengths. It quantifies the effect of replacing the two segment means by a single allocation.
 
+<a id="mirror-arc-four-rates-endpoint-clock-match"></a>
+
+**Can two schedules with completely different [rational speeds](#mirror-s-arc-rational-equatorial-budget) share a guide, laboratory duration and final proper time?** `MODEL` In a flat inertial laboratory, set duration and light speed to one. Fix the two endpoint events and let each schedule determine its intermediate arrival times. Both clocks travel forward from the same point on the guide. Each instantaneous pair $(r,q)$ consists of spatial speed and proper-time rate with $r^2+q^2=1$. The duration fractions below use laboratory time.
+
+| Route | First $(r,q)$ and time fraction | Second $(r,q)$ and time fraction |
+| --- | --- | --- |
+| A | $(5/13,12/13)$, $13/48$ | $(4/5,3/5)$, $35/48$ |
+| B | $(3/5,4/5)$, $35/48$ | $(12/13,5/13)$, $13/48$ |
+
+`ARGUED` Taking the two weighted sums in either row gives arclength and proper time both equal to $11/16$. The clocks reach the same point on the guide simultaneously. Coupling the same zero frequency solely to total proper time gives identical endpoint phase at every frequency. The time average of squared speed, however, is larger on A by $7/520$, separating the speed distributions.
+
+Why do four available speeds suffice? If at most three speeds are specified in advance, three distinct points on a circle are noncollinear. Duration, arclength and proper time uniquely determine their time fractions. For four distinct circle points these give three independent linear constraints and one direction of ambiguity. The two rows exhibit normalized nonnegative solutions with disjoint supports along this direction. Time fractions themselves allow arbitrary reordering of the segments.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
