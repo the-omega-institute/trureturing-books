@@ -60,6 +60,25 @@ $$
 
 The rest-to-rest threshold is $2\ell/C_*+C_*/A$, where $D_{2\ell}(C_*)=K$. The function $D_L$ is strictly increasing below its maximal feasible plateau speed, since its derivative is $(Cd'(C)-d(C))(L/C^2-1/A)$. Its value tends to zero as $C$ tends to zero. At the minimum feasible long-route time it equals the largest deficit for length $2\ell$, greater than $K$. If the long route must also stop at its join, its two lengths are both $\ell$. The minimal deficit as a function of time is strictly convex, with derivative $d(C)-Cd'(C)$ increasing in time. The optimal allocation is equal time in both legs. The sharp threshold in that case is $2(\ell/C_*+C_*/A)$ with $D_\ell(C_*)=K/2$.
 
+### A rate-of-change cap at a fixed arrival time {#ou-induced-geodesic-symmetric-speed-band}
+
+The [two rational approximants](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rational-swapped-closure) in §H.2.3 can match proper time by varying speed over a common coordinate duration $T$. `ARGUED` In the same ultrastatic model, let $v_l$ be the long route's constant speed and $v_s$ be the short route's mean speed, with $0<v_s\le v_l<c$. Confine the latter to $[v_s-a,v_s+a]\subset(0,c)$ with $a>0$. Suppose the endpoints have free speeds and the short route's speed is $A$-Lipschitz in coordinate time, with $A>0$. Put $b=\min(a,AT/2)$ and $f(v)=\sqrt{1-v^2/c^2}$. The least average proper-time rate on the short route is
+
+$$
+m_A=\frac1{AT}\int_{v_s-b}^{v_s+b} f(v)\,dv+
+\left(\frac12-\frac b{AT}\right)\bigl(f(v_s-b)+f(v_s+b)\bigr).
+$$
+
+An attaining schedule rises from $v_s-b$ to $v_s+b$ at slope $A$ and spends half of the remaining time at each endpoint speed. To see why it is optimal, first rearrange any admissible schedule by increasing speed. Crossing any two speeds in its range takes at least their difference divided by $A$, so the increasing quantile remains $A$-Lipschitz. The attaining schedule minus this quantile is nonpositive on its lower plateau, nonnegative on its upper plateau, and nondecreasing over the ramp. If the schedules differ, compare the derivatives of $f$ at their crossing speed. Both speeds lie below that value before the crossing and above it afterwards. By concavity, the difference in their $f$ values on either side is at most the derivative at the crossing times their speed difference. Integration makes this bound zero because the means agree.
+
+Jensen's inequality makes the constant speed $v_s$ the maximizer. Convex combinations of the minimizing and maximizing schedules keep both the cap and the mean, so exact clock matching is possible precisely when $f(v_l)\ge m_A$. With $a>0$ fixed and $\Delta=v_l-v_s$ approaching zero from above, the least required acceleration $A_{\min}$ satisfies
+
+$$
+A_{\min}T=\sqrt{24v_s(1-v_s^2/c^2)\Delta}+O(\Delta^{3/2}).
+$$
+
+In this limit the ramp fills the time window. Integrating over its uniform speed interval gives $m_A=f(v_s)+f''(v_s)(AT)^2/24+O((AT)^4)$. Equating it to $f(v_l)$ yields the expansion. The cap here governs the change in speed along a route. Vector acceleration on bends or at right-angle joins also depends on how the direction of travel changes.
+
 ## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
