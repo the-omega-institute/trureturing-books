@@ -147,4 +147,69 @@ The error order persists even with arbitrarily many adaptive comparisons. Take a
 
 The signed circulation is the integral of $d\omega$ over the oriented region. Its density relative to the actual induced area $f(u)^2\,dx\wedge d\varphi$ is $K/f(u)^2$. At the fixed measurement point this density rescales the error bounds by $1/f(u(z))^2$.
 
+## Which circulations can meridian sections detect? {#ou-forward-clock-global-winding}
+
+`MODEL / ARGUED` Keep azimuth modulo $2\pi$ in the bounded-slope model on the regular section of the minimal arc body. Suppose the one-form $\omega=A\,dx+B\,d\varphi$ is closed and the allowed slopes satisfy $|d\varphi/dx|\le M$ with $M\ge1$. The angular period
+
+$$
+P=\int_0^{2\pi}B(x,\varphi)\,d\varphi
+$$
+
+is independent of $x$ since $B_x=A_\varphi$. Integration gives a potential on the universal cover. For the same physical endpoints, increasing the winding by one adds $P$ to the reading. A single-valued endpoint clock on the whole section exists exactly when $P=0$. [Bounded-slope model](#ou-forward-clock-bounded-slopes)
+
+Let the principal angular separation be $\theta\in[0,\pi]$ and the horizontal span be $D$. A route with genuine right joins and positive widths has mean slope strictly in $(-M,M)$. The two closest distinct angular lifts can be chosen as $\theta$ and $\theta-2\pi$. Both are attainable exactly for
+
+$$
+D>(2\pi-\theta)/M.
+$$
+
+The threshold is an unattained infimum, because an extremal mean slope requires a zero leg width of the opposite sign. For a nonnegative target mean use slopes $M,-1/M$, and for a negative target mean use $1/M,-M$. Allocate the positive widths by linear interpolation. Splitting one leg around the other produces a two-join route with the same displacement. A one-join route and a two-join route on the two lifts then read one signed period $P$ by a single comparison. If the endpoints are freely chosen, the shortest span has infimum $\pi/M$ at $\theta=\pi$.
+
+### Which angular curvature do the meridian great circles miss? {#ou-forward-clock-hemisphere-kernel}
+
+On the three-dimensional regular boundary of the four-dimensional body of revolution, the angular fibre is the unit sphere $S^2$. Each fixed great circle gives a section of the preceding kind. [Induced metric on the actual boundary](appendix-a-arc-body-transport.md#ou-body-radial-clock-curvature)
+
+Write $(X,Y,Z)$ for sphere coordinates and take
+
+$$
+\beta=Z(X\,dY-Y\,dX),\qquad \omega=A(x)\,dx+\kappa\beta .
+$$
+
+Then $\beta=Z(1-Z^2)\,d\varphi$ and $d\beta=(3Z^2-1)\,d\mathrm{area}$. This density is antipodally even and has zero total integral. Its integral over each hemisphere is zero, so Stokes' theorem gives zero period on every great circle. On each meridian great-circle section, $\omega$ is exact. A winding at latitude $Z=Z_0$, compared with a fixed angular path, gives a difference of $2\pi\kappa Z_0(1-Z_0^2)$. This is nonzero when $0<|Z_0|<1$ and $\kappa\ne0$. Bound angular speed by $|dn/dx|\le M$ in the unit sphere norm. A span of at least $2\pi\sqrt{1-Z_0^2}/M$ keeps the winding within the angular speed bound. As $\|\beta\|=|Z|\sqrt{1-Z^2}\le1/2$, a choice $A(x)>|\kappa|M/2$ makes the readings positive in all permitted directions.
+
+More generally, for a smooth angular one-form $\beta$ independent of $x$, let $d\beta=k\,d\mathrm{area}$. All great-circle periods give the hemisphere integrals of $k$. In spherical harmonic degree $\ell$, the multiplier is $2\pi\int_0^1P_\ell(t)\,dt$, obtained by averaging about the pole to retain the zonal harmonic. The constant multiplier is $2\pi$. For $\ell\ge1$, integrating the Legendre equation gives $2\pi P_\ell'(0)/[\ell(\ell+1)]$. The derivative vanishes at zero in positive even degrees. In odd degrees $P_\ell(0)=0$ and a zero derivative there would force the polynomial to vanish identically by uniqueness for the differential equation. The great-circle periods therefore lose exactly the positive even degrees of angular curvature. The example uses degree two.
+
+For small circles at a fixed cap height $t\in(0,1)$, take each oriented axis $v$ and wind forward along the positive boundary of the cap $n\cdot v\ge t$. Subtract the reading of a fixed-angle forward path. By Stokes' theorem the difference is the integral of $k$ over the cap. The constant multiplier is $2\pi(1-t)$, and the other multipliers are $2\pi(1-t^2)P_\ell'(t)/[\ell(\ell+1)]$. The union of the derivative zero sets over all degrees is countable. At any other cap height, the comparisons over all axes determine $k$ uniquely. The circle has circumference $2\pi\sqrt{1-t^2}$, so for any positive horizontal span an allowed cap height sufficiently close to $1$ meets the angular speed bound.
+
+### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
+
+`ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
+
+For $\ell\ge1$, let $s_2(a)$ be the binary digit sum of a nonnegative integer. Remove the common factor $2^{-\ell}$ and alternating signs from the coefficients of $P_\ell'$. The coefficient at $x^{\ell-2k-1}$ is
+
+$$
+C_k=\frac{(2\ell-2k)!}{k!(\ell-k)!(\ell-2k-1)!},\qquad
+0\le k\le\left\lfloor\frac{\ell-1}{2}\right\rfloor .
+$$
+
+The factorial valuation formula gives
+
+$$
+v_2(C_k)=1+s_2(k)+s_2(\ell-2k-1)\ge 1+s_2(\ell-1)=v_2(C_0).
+$$
+
+The inequality uses binary carries in $\ell-1=2k+(\ell-2k-1)$. If a valuation above $2$ has $v_2(t)<0$, the highest-degree term has uniquely smallest valuation in $P_\ell'(t)$, so the sum is nonzero. This applies directly to $t=1/2$. For the second family, let $\zeta=e^{i\pi/2^{j+1}}$, so $2t=\zeta^{-1}(1+\zeta^2)$. The extension over $\mathbb Q(\zeta^2)$ has degree two, and the norm of $1+\zeta^2$ in the smaller field is $\Phi_{2^{j+1}}(-1)=2$. Hence the norm of $t$ in $\mathbb Q(\zeta)$ is $2^{2-2^{j+1}}$, whose negative valuation implies a negative valuation at some extension above $2$.
+
+At fixed $\theta$, Darboux asymptotics and $(1-t^2)P_\ell'(t)=\ell(P_{\ell-1}(t)-tP_\ell(t))$ give
+
+$$
+\lambda_\ell(t)=
+2\pi\sqrt{\frac{2\sin\theta}{\pi}}\ \ell^{-3/2}
+\sin\left((\ell+\tfrac12)\theta-\tfrac\pi4\right)+O_\theta(\ell^{-5/2}).
+$$
+
+The two phases are $\pi(4\ell-1)/12$ and $\pi(2\ell+1-2^j)/2^{j+2}$. Since both numerators are odd, each fixed angle gives a positive lower bound on the absolute sine. The valuation argument handles the finitely many low degrees. [Darboux asymptotic formula](https://dlmf.nist.gov/18.15#E4_5)
+
+For angular curvature in an $H^s$ ball of radius $R$, $s>0$, suppose all-axis cap data have $L^2$ error at most $\delta$. Inverting the multipliers through degree $N$ bounds the $L^2$ error by a constant times $RN^{-s}+\delta N^{3/2}$. At $N\asymp(R/\delta)^{1/(s+3/2)}$, the worst-case error has order $R^{3/(2s+3)}\delta^{2s/(2s+3)}$ for $0<\delta\le R$. Opposite signs of one unit harmonic at a comparable degree with amplitude of order $RN^{-s}$ can both give zero observed data, yielding the matching lower bound. For $\delta\ge R$, the error has order $R$.
+
 [Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)

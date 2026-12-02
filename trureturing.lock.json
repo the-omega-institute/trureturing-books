@@ -14159,6 +14159,19 @@
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
     },
+    "D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap": {
+      "module": "D5/S3/Geometry/ProjectionRange/EqualShareContinuation",
+      "name": "D5.S3.Geometry.ProjectionRange.EqualShareContinuation.equal_share_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:e913b8631b24f6bc394435428509f6453524d95ca83a4438061b69f117a62892",
+      "line": 138,
+      "signature": "theorem equal_share_gap (t : Tilt) (p : EqualPair) : Separation t p (gap t p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProjectionRange/TwoVectorWidth.two_vector_width": {
       "module": "D5/S3/Geometry/ProjectionRange/TwoVectorWidth",
       "name": "D5.S3.Geometry.ProjectionRange.TwoVectorWidth.two_vector_width",
