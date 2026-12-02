@@ -397,6 +397,75 @@ $$
 
 For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix the common endpoint potentials $x_0=x_1=1$. The single-page pinned bound gives a fit of radius at most $\alpha e$ on each page. Their private potentials combine to give the same bound on $B_m$. Duplicating a page preserves the defect and radius of an assignment, so $C_m$ is nondecreasing.
 
+**Exact fit at a fixed shared potential.** Fix $x_0=1$ and $W=x_1$, and let $u=\cos r\in(0,1)$. The shared edge requires $\operatorname{Re}W\ge u$. With $p,q_1,t$ as in Section E.8.1.15.2, choose any unit quaternion $S$ as a common right factor and set $P=pS$, $Q=q_1S$, $T=tS$. The private points $y=x_2P$, $z=x_3S$ have center pairs $(P,WQ)$ and $(S,WT)$, respectively. The fifth private cosine is $y\cdot z$. With $W$ fixed, each page can be tested independently for whether these five cosines all reach $u$.
+
+For arbitrary unit centers $A,B,C,D$ in $\mathbb R^4$, seek one pair of unit vectors $y,z$ satisfying
+
+$$
+ A\cdot y,\quad B\cdot y,\quad C\cdot z,\quad D\cdot z,\quad y\cdot z\ \ge u .
+$$
+
+Take $M=\theta A+(1-\theta)B$ and $N=\phi C+(1-\phi)D$ along the two center segments, and write $a=\|M\|$, $b=\|N\|$, $d=M\cdot N$. Define
+
+$$
+ E=\begin{cases}
+ ab, & d\ge uab,\\
+ ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d<uab .
+ \end{cases}
+$$
+
+A private fit exists if and only if every $(\theta,\phi)\in[0,1]^2$ satisfies $a\ge u$, $b\ge u$, and, given these norm bounds,
+
+$$
+ E+\sqrt{(a^2-u^2)(b^2-u^2)}\ge u^2 .
+$$
+
+A fit with all five cosines strictly greater than $u$ exists if and only if all three inequalities are strict throughout the closed parameter square. A segment through zero fails the norm bound. If $M,N$ are nonzero and point in the same or opposite directions, the formula gives $E=ab$ or $E=-uab$, respectively, without dividing by $ab$.
+
+Fix $\theta,\phi$. For $0\le t\le1$, let $H(t)$ be the maximum of $tM\cdot y+(1-t)N\cdot z$ over unit vectors with $y\cdot z\ge u$. For a fixed $k=y\cdot z<1$, write $z=ky+\sqrt{1-k^2}\,f$, where $y,f$ are orthogonal unit vectors. With $m=tM$ and $n=(1-t)N$, the objective is the sum of the dot products of $y,f$ with the two columns $m+kn,\sqrt{1-k^2}\,n$. Applying the same two-dimensional orthogonal change of coordinates to the columns and to the unit pair preserves that sum. Diagonalize the Gram matrix of the columns in this way. The resulting columns are orthogonal, so the maximum is the sum of their lengths, attained by taking unit vectors along them and completing the orthonormal pair freely for any zero columns. The square of this maximum is the trace of the Gram matrix plus twice the square root of its determinant. Expanding gives
+
+$$
+ \|m\|^2+\|n\|^2+2k\,m\cdot n
+ +2\sqrt{1-k^2}\sqrt{\|m\|^2\|n\|^2-(m\cdot n)^2}.
+$$
+
+At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d<uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
+
+$$
+ H(t)^2=t^2a^2+(1-t)^2b^2+2t(1-t)E .
+$$
+
+Simultaneously reversing $y,z$ reverses the objective and preserves their mutual cosine, so $H(t)\ge0$. The two endpoints of $H(t)\ge u$ require $a,b\ge u$. Put $\xi=a^2-u^2$ and $\eta=b^2-u^2$. Then
+
+$$
+ H(t)^2-u^2
+ =\bigl(\sqrt{\xi}\,t-\sqrt{\eta}\,(1-t)\bigr)^2
+ +2t(1-t)\bigl(E-u^2+\sqrt{\xi\eta}\bigr).
+$$
+
+A nonnegative coefficient in the last parentheses suffices. If $\xi,\eta>0$, take the interior $t$ where the square vanishes to see that it is also necessary. If only $\xi=0$, divide the quadratic by $t(1-t)$ and let $t\to1$. If only $\eta=0$, let $t\to0$. If both are zero, use $t=1/2$. These cases give the same condition.
+
+Any set of four nonnegative weights summing to one can be written as $(t\theta,t(1-\theta),(1-t)\phi,(1-t)(1-\phi))$. If both weights of one pair vanish, its segment parameter is arbitrary. A private fit gives $H(t)\ge u$ for every choice of weights. Conversely, suppose that all these maxima are at least $u$. Take the convex hull of the four center scores from all unit pairs $(Y,Z)$ with $Y\cdot Z\ge u$. This hull is compact since any convex combination reduces to at most five terms by adjusting the weights along an affine dependence.
+
+If the hull misses $[u,\infty)^4$, let $s_0$ be a point of the hull nearest to that orthant. Its nearest point $b_0$ in the orthant is obtained by raising each coordinate below $u$ to $u$. Put $\lambda=b_0-s_0$, a nonzero vector with nonnegative coordinates. Differentiating the squared distance to $b_0$ along the segment from $s_0$ to any point $s$ of the hull gives $\lambda\cdot(s-s_0)\le0$. Since $(b_0)_j=u$ wherever $\lambda_j>0$, we have $\lambda\cdot s_0=u\sum_j\lambda_j-\|\lambda\|^2$. Normalizing $\lambda$ to sum to one gives weights with $H(t)<u$, a contradiction. Thus there are finitely many unit pairs $Y_i,Z_i$ with probability weights $p_i$ whose four average center scores are at least $u$ and each of whose mutual cosines is at least $u$.
+
+To recover a single pair in the physical space $\mathbb R^4$, let $\bar Y=\sum_i p_iY_i$. Choose a nonzero $v$ having nonnegative dot product with all four centers. If they are linearly independent, solve $X\cdot v=1$ for $X=A,B,C,D$. If they are dependent, choose a nonzero vector perpendicular to their span. Starting from $\|\bar Y\|\le1$, move along $v$ until reaching the unit sphere at $y$. Each center projection can only increase, so in particular $A\cdot y,B\cdot y\ge u$.
+
+Take $\alpha,\beta,\gamma\ge0$ with $\alpha+\beta+\gamma=1$ and set $L=\beta C+\gamma D$. The first inequality below uses the unit norms and $L\cdot y\ge L\cdot\bar Y$. The second is Cauchy–Schwarz.
+
+$$
+ \|\alpha y+L\|^2
+ \ge\sum_i p_i\|\alpha Y_i+L\|^2
+ \ge\left(\sum_i p_i Z_i\cdot(\alpha Y_i+L)\right)^2
+ \ge u^2 .
+$$
+
+The last step follows from $Y_i\cdot Z_i\ge u$ and the two average scores for $C,D$. The triangle $\operatorname{conv}\{y,C,D\}$ therefore lies at distance at least $u$ from the origin. Let $L_0$ be its nearest point to the origin. Differentiating the squared norm along the segment from $L_0$ to each vertex $x$ gives $L_0\cdot(x-L_0)\ge0$. Hence $z=L_0/\|L_0\|$ satisfies $z\cdot x\ge\|L_0\|\ge u$, completing all five comparisons in $\mathbb R^4$.
+
+A strict fit gives $H(t)>u$ for every $t$, so the endpoints give $a,b>u$ and the interior zero of the square gives the third strict inequality. Conversely, if all three inequalities are strict on the closed parameter square, compactness gives a uniform positive margin. The two branches of $E$ agree at $d=uab$, and the norm margins keep the square roots defined when $u$ rises slightly. Continuity then gives a single higher threshold for which the weak inequalities hold on the whole square. This yields a strict fit at the original threshold.
+
+For example, if $A=B=-C=-D$, then $a=b=1$ and $E=-u$. The criterion reduces to $1-u-u^2\ge u^2$, or $u\le1/2$. At equality, choose any unit $J\perp A$ and take $y=A/2+\sqrt{3}\,J/2$, $z=-A/2+\sqrt{3}\,J/2$. All five cosines equal $1/2$. If $A=-B$, the choice $\theta=1/2$ excludes every positive height.
+
 **Two pages and the sharp small-defect radius.** For every $m\ge2$ and each fixed $0<e\le\pi/4$, the largest fitting radius on the book is exactly $2e/3$. For the upper bound, pin $01$ on every page. In this interval the collapsed quadrilateral gives the larger term $2e/3$ in the sharp pinned formula of Section E.8.1.15.2. A page of smaller defect satisfies the same bound with its own defect.
 
 For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count.
