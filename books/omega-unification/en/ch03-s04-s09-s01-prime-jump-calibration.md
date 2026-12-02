@@ -748,6 +748,20 @@ Indeed $12C=\mathbb EX^3-\mathbb ES^3$, and the average of two cubes minus the c
 
 `ARGUED` Thus $C\ge0$, and $C=0$ precisely when the two leg rates agree almost surely. Since $X_1+X_2\ge|X_1-X_2|$, the mean absolute rate discrepancy satisfies $\mathbb E|X_1-X_2|\le(32C)^{1/3}$. Assigning equal probability to $(d,0)$ and $(0,d)$ attains equality for every $0<d\le1$. If both rates are at least $\eta>0$, the root-mean-square discrepancy is at most $\sqrt{16C/\eta}$. For equal marginal weights at $3/5,4/5$ and mismatch probability $r$, one gets $C=7r/4000$. These bounds start with a recovered logarithmic coefficient. Its extraction from finite delay readings requires a [six-point error estimate](#jump-six-delay-third-clock-moment).
 
+<a id="jump-native-single-delay-clock-sharing"></a>
+
+**Can a comparison at one delay test whether both legs kept the same rate?** `MODEL` Two applications of the Dazhuang gate $G$ and the single gate $D$ give the same endpoint on every spinor. Give the single gate duration $t$ and each leg duration $t/2$. Within a record, carry one signed zero ordinate independent of the rates through the entire route. The passive clock accumulates scalar phase. Let the direct rate $X$ have the same marginal law as each of $X_1,X_2\in[0,1]$, with arbitrary dependence between the legs. Put $S=(X_1+X_2)/2$. Compare the unnormalized population means by $\Delta(t)=\mathbb E Y(tX)-\mathbb E Y(tS)$, with $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$ counting multiplicities. [Gate endpoints and clock composition](#jump-native-two-gate-clock-coupling)
+
+`ARGUED` Fix $0<t\le 1/10$. For $0<s\le t$ the explicit formula before the first prime signal and $|Y(s)|<0.047$ give
+$$
+Y''(s)\ge m(t)=\frac{1}{2\sinh t}-2\cosh(t/2)-0.047>0 .
+$$
+Subtracting $m(t)s^2/2$ from $Y(s)$ leaves a convex function on $(0,t]$, extending by continuity to $[0,t]$. Compare its values at $tX_1,tX_2$ with its value at their midpoint and take expectations. This gives
+$$
+\Delta(t)\ge \frac{m(t)t^2}{8}\,\mathbb E (X_1-X_2)^2 .
+$$
+At this one delay, the exact means agree if and only if both legs have the same rate almost surely. At $t=1/10$, the coefficient of the mean square exceeds $0.0036777$. If each measured mean has absolute error at most $10^{-6}$ and both readings coincide, the root-mean-square rate difference is below $0.02332$. This precision refers to the two calibrated population means. A proper-time interpretation requires a physical calibration between the clock and the worldline. [Explicit formula before the first prime signal](#jump-clock-law-local-logarithm)
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
