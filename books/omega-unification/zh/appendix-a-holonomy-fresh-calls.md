@@ -145,6 +145,156 @@ G.12 给出 $\ell(\eta)/\eta\to6/5$，强凸邻域中的共同返回有 $\ell_0(
 
 若携带的是相干二维内部自旋空间，还须另行规定其在共同静止 Pauli 标架中的传播，除标量相位外，正是[连续空间自旋提升](#ou-body-holonomy-spin-timing)的局部方程；输运和静止存储不引入退相干、额外非标量旋转或与运动自由度的残留纠缠，右子系统保持恒等。此条件给出对任意输入及辅助系统的信道 $\operatorname{Ad}(S_j)\otimes\operatorname{id}_R$，其中 $S_j=\widehat S_0^\dagger\widehat S_j$；其整体符号和标量相位在该信道中消失。于是原 $Z,S_j,Y^{-1},X$ 构造、三阶总体读数和新鲜调用数论证精确复用，且每次仍只有一次前向 $S_j$。经典陀螺方向相等本身不推出这一相干量子接口，也不校准路径叠加实验的相对标量相位。这里建立的是实际停稳测地回路的经典精确实现及所述接口下的条件性复用；圆球圆角回路的结果仍针对其自己的曲线和速度处方，实际量子比特装置仍需独立动力学依据。
 
+## 等钟、等回返的路径次序 {#ou-body-holonomy-path-order}
+
+`ARGUED / MODEL` 正则腰球上的两个实际闭路可以拼出终点、完整时钟剖面和带符号 $\operatorname{Spin}(3)$ 回返都相同的路径。在固定空间一形式的迭代积分中，$AB$ 与 $BA$ 最早在二阶分开，$ABBA$ 与 $BAAB$ 最早在三阶分开。
+
+### 实际几何、共同日程与带符号回返
+
+采用[腰部全测地面及平行子午方向](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls)的正则度量
+
+$$
+g_B=du^2+f(u)^2g_{S^2},\quad |u|<\frac{\pi}{4\sqrt2},\qquad
+f(u)=\frac{\sqrt2\cos(\sqrt2u)-1}{2}>0,\qquad
+r=f(0)=\frac{\sqrt2-1}{2}.
+$$
+
+反射 $u\mapsto-u$ 使腰球 $u=0$ 全测地，且 $f'(0)=0$ 使 $e_0=\partial_u$ 沿腰球平行。在方向球取正交单位向量 $v_0,v_1,v_2$，固定 $0<\epsilon<\pi/4$。以 $P=(0,v_0)$ 为共同注册基点，令 $A$ 依次沿腰球短测地线经过
+
+$$
+v_0,\quad q=\cos\epsilon\,v_0+\sin\epsilon\,v_1,
+\quad z=\cos\epsilon\,v_0+\sin\epsilon\,v_2,\quad v_0.
+$$
+
+令 $Jv_0=v_0,Jv_1=-v_1,Jv_2=-v_2$，取 $B=JA$，方向与腿序由 $J$ 推送。字母表示实际体路径，按时间从左到右读。两三角形除 $P$ 外互不相交，均处于 $v_0\cdot v>0$ 的小凸球帽内。三腿的法向角依次为 $(\epsilon,b,\epsilon)$，其中 $b=\arccos(\cos^2\epsilon)<\pi/2$；实际腿长为 $h=(r\epsilon,rb,r\epsilon)$。它们是实际空间测地线，腰球上的单位外法向为 $N=(0,v)$。腰球的内在曲率为 $r^{-2}$。取其定向使 $A$ 的平行输运角为 $\Omega>0$，Gauss–Bonnet 给出 $\Omega=r^{-2}\operatorname{Area}(A)$。$J$ 保向并固定 $P$，故两回返都固定 $e_0$，并在同一个注册切平面旋转同一角 $\Omega$。
+
+还须确定提升的符号。在同一正则坐标邻域选定适配子午方向的自旋标架，把两回路随 $\epsilon\downarrow0$ 连续缩到常值路径，并从 $+1$ 提升。在腰球上联络保持平行的 $e_0$，所以提升位于同一轴的 $\operatorname{Spin}(2)$ 子群。两条提升投影相同，且连续从同一 $+1$ 出发，因而精确有
+
+$$
+G_A=G_B=G_0,\qquad S_A=S_B=S_0,
+\qquad G_W=G_0^m,\quad S_W=S_0^m\quad(|W|=m).
+\tag{PO1}
+$$
+
+各字的回返映射统一写在 $P$ 的同一个参考标架中。
+
+`MODEL / ARGUED` 对每个字母的三腿复用光滑停稳日程。第 $k$ 腿以 $s_k(t)=h_k\sigma((t-t_k)/d_k)$ 行进，沿用其中的 $\sigma,K_1,K_2,V_*,A_*,\Gamma_*$，取
+
+$$
+d_k=\max\{K_1h_k/V_*,\sqrt{\Gamma_*^3K_2h_k/A_*}\},
+\qquad D=\sum_{k=1}^3d_k.
+$$
+
+每个顶点与字母接头都平滑停稳，速度和各阶导数为零，故时间参数化的路径光滑，空间像分段正则。纵向加速满足原来的速度和固有加速度界。无力矩陀螺的静止端映射仍精确为 (PO1)。 [光滑停稳日程](#ou-body-holonomy-stopped-fermi-walker)在超静态模型 $-c^2dt^2+g_B$ 中，任意两个长度为 $m$ 的正字，在 $0\le t\le mD$ 的每个共同时间具有同一速率 $v(t)$，故其参考钟和移动钟的完整剖面分别为
+
+$$
+t_{\rm ref}(t)=t,\qquad
+\tau(t)=\int_0^t\sqrt{1-v(a)^2/c^2}\,da.
+\tag{PO2}
+$$
+
+法向钟也逐时刻匹配。依序列出全部腿，设当前腿为 $k$，已走法向角为 $\theta_k(t)$，完整腿角为 $\theta_j\in\{\epsilon,b\}$。每腿重置并累加的钟和固定基点势分别为
+
+$$
+C_{\rm leg}(t)=\sum_{j<k}-\log\cos\theta_j
+-\log\cos\theta_k(t),\qquad
+U_P(t)=-\log\bigl(N_P\cdot N_{\gamma_W(t)}\bigr).
+\tag{PO3}
+$$
+
+$J$ 保留弧长、每腿起点的法向内积及 $N_P$，且两字在同一时间处于同一字母内位置，故 (PO3) 中两条剖面对任意同长字都相同。全部内积为正。每完成一个字母，$C_{\rm leg}$ 增加 $-4\log\cos\epsilon>0$，$U_P$ 回到零。
+
+### 归一化顺序积分与四维记录器
+
+在 $A$ 一条腿的内部取一个与 $B$ 不交的小管状邻域，选沿该腿正向坐标 $\xi$ 与非负光滑截断 $\chi$，使 $\int_A\chi\,d\xi>0$，并将 $\widetilde\alpha=\chi\,d\xi$ 零延拓到空间邻域。在 $B$ 的私有腿段同样取 $\widetilde\beta$。一次固定
+
+$$
+\alpha=\frac{\widetilde\alpha}{\int_A\widetilde\alpha},\qquad
+\beta=\frac{\widetilde\beta}{\int_B\widetilde\beta},\qquad
+\int_A(\alpha,\beta)=(1,0),\quad
+\int_B(\alpha,\beta)=(0,1).
+$$
+
+各候选字共用这组无量纲标定。对固定光滑空间一形式 $\omega_1,\ldots,\omega_d$ 定义
+
+$$
+I_{i_1\cdots i_k}(\gamma)=
+\int_{0<t_1<\cdots<t_k<T}
+\omega_{i_1}(\dot\gamma(t_1))\cdots
+\omega_{i_k}(\dot\gamma(t_k))\,dt_1\cdots dt_k,
+\qquad I_\varnothing=1.
+\tag{PO4}
+$$
+
+把这些系数按非交换字组成级数 $\mathcal S_\omega(\gamma)$，则分割积分单纯形得 Chen 拼接式 $\mathcal S(\gamma\delta)=\mathcal S(\gamma)\mathcal S(\delta)$。对已固定的 $(\alpha,\beta)$，记其形式字母为 $X,Y$。由于另一形式在整块上为零，单变量积分给出 $\mathcal S(A)=e^X,\mathcal S(B)=e^Y$，其中同字重复 $k$ 次的系数是 $1/k!$。于是 $I_{\alpha\beta}(AB)=1$、$I_{\alpha\beta}(BA)=0$，虽然这两路径的全部上述钟与完整回返相同。任意固定形式的一次积分只按加法累积，仍无法分辨 $AB/BA$。
+
+$ABBA$ 与 $BAAB$ 对任意固定的空间一形式族都匹配第一、第二阶。对任意上述有限形式族，写两块级数为 $1+a+a_2+\cdots$ 与 $1+b+b_2+\cdots$，下标为齐次次数。$ABBA$ 与 $BAAB$ 的一次项同为 $2(a+b)$，二次项同为
+
+$$
+2(a_2+b_2)+a\otimes a+b\otimes b
++2(a\otimes b+b\otimes a).
+\tag{PO5}
+$$
+
+这是对任意固定形式的恒等式，保留了块内二次积分。用所选局部形式，级数为 $e^Xe^{2Y}e^X$ 与 $e^Ye^{2X}e^Y$，故精确有
+
+$$
+I_{\alpha\beta\alpha}(ABBA)=2,\qquad
+I_{\alpha\beta\alpha}(BAAB)=0.
+\tag{PO6}
+$$
+
+`MODEL / ARGUED` 用 $E_{ij}$ 表示 $4\times4$ 矩阵单位，置 $M_\alpha=E_{12}+E_{34}$、$M_\beta=E_{23}$。数学记录器取 $H(0)=I_4$、右乘方程
+
+$$
+dH=H(M_\alpha\alpha+M_\beta\beta),\qquad
+H_{14}(T)=I_{\alpha\beta\alpha}(\gamma).
+$$
+
+因所有四次矩阵积为零，且唯一非零的三次积为 $M_\alpha M_\beta M_\alpha=E_{14}$，这里没有高阶余项。两块输出分别为 $I_4+M_\alpha,I_4+M_\beta$。按时间从左到右相乘得到
+
+$$
+H_{ABBA}=\begin{pmatrix}1&2&2&2\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix},\qquad
+H_{BAAB}=\begin{pmatrix}1&2&2&0\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix}.
+\tag{PO7}
+$$
+
+记录器沿途取样 $\alpha,\beta$。如果允许在 $P$ 重设起点，循环移位两个字母就会交换 $ABBA$ 与 $BAAB$。式 (PO7) 固定起始事件、初值和空间注册。
+
+### 无界字长下没有固定充分的截断阶
+
+取正 Thue–Morse 字 $U_0=A,V_0=B$，递归 $U_{n+1}=U_nV_n,V_{n+1}=V_nU_n$。以 $[w]F$ 表示级数 $F$ 中字 $w$ 的系数，$[a,b]=ab-ba$ 表示交换子。对每个 $n\ge1$，两字长均为 $2^n$，任意固定有限空间形式族的全部迭代积分到次数 $n$ 都相同；对所选 $(\alpha,\beta)$，第一次分离恰在次数 $n+1$，且
+
+$$
+[X^nY]\bigl(\mathcal S(U_n)-\mathcal S(V_n)\bigr)
+=(-1)^{n-1}2^{(n-1)(n-2)/2}\ne0.
+\tag{PO8}
+$$
+
+给出保留块内积分的证明。记 $P_n=\mathcal S(U_n),Q_n=\mathcal S(V_n),D_n=P_n-Q_n$。拼接式给出
+
+$$
+D_{n+1}=P_nQ_n-Q_nP_n=D_nQ_n-Q_nD_n.
+$$
+
+$D_1$ 没有一次项，二次项为 $[a,b]$，若 $D_n$ 的最低次数至少为 $n+1$，则上式中的常数项抵消，其余乘积的次数至少为 $n+2$。这证明对任意固定形式族的共同低阶部分。对局部形式，$(Q_n)_1=2^{n-1}(X+Y)$。若 $d_n=(D_n)_{n+1}$，则
+
+$$
+d_1=[X,Y],\qquad d_{n+1}=2^{n-1}[d_n,X+Y].
+$$
+
+两字各含 $2^{n-1}$ 个 $A$，故纯 $X$ 系数相同。设 $c_n=[X^nY]d_n$，则右乘产生的纯 $X^{n+1}$ 项为零，左乘只贡献 $-2^{n-1}c_n$。从 $c_1=1$ 得 (PO8)，也证明此前各次相同而该次非零。因而对任意固定阶 $k$，取 $n\ge\max(1,k)$，便有实际不同的路径同时匹配端点、(PO1)–(PO3) 及全部至 $k$ 阶的固定形式积分。路径留在同一个球帽内。长度与历时都是单块值的 $2^n$ 倍。该障碍也适用于矩阵积超过 $k$ 次即为零的记录器。
+
+### 等价范围、出处与 TFT 接口
+
+换元表明保向重参数化保持 (PO4)，静止区间的贡献为零。给定指标序列 $i_1,\ldots,i_k$，可用联络 $\sum_{j=1}^k E_{j,j+1}\omega_{i_j}$ 的输运矩阵第 $(1,k+1)$ 项读取该积分。唯一有贡献的乘积依次使用 $k$ 个相邻矩阵单位。若光滑同伦的微分秩至多为一，拉回到同伦矩形的联络曲率为零。矩形上的平坦输运与常值端点轨迹使两条路径的该项相同。因而 (PO6) 和 (PO8) 的非零差也区分各自的固定端点薄同伦类。
+
+Chen 拼接与有界变差路径的签名背景见 Hambly–Lyons，*Uniqueness for the signature of a path of bounded variation and the reduced path group*，*Annals of Mathematics* **171** (2010), 109–167，[DOI:10.4007/annals.2010.171.109](https://doi.org/10.4007/annals.2010.171.109)。相关的 $k$-二项 Thue–Morse 分离归于 Ochsenschläger，见 Lejeune–Leroy–Rigo，[arXiv:1812.07330，Lemma 30](https://arxiv.org/abs/1812.07330)，*JCTA* **176** (2020), 105284，[DOI:10.1016/j.jcta.2020.105284](https://doi.org/10.1016/j.jcta.2020.105284)。该引理计数散布子序列。式 (PO8) 还包含带阶乘分母的块内积分。
+
+与[逐段等钟的地址 55 闭路](appendix-g-s-arc-common-native-readout.md#ou-actual-rational-loop-order-address)、[四顶点五边的最小非交换回返图](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-theta-minimal-spin-carrier)相比，这里的回返矩阵本身已相同。[相干中心转移](appendix-a-actual-normal-frame-dynamics.md#ou-actual-central-transfer)保留投影标架遗漏的符号，本节连该符号也匹配。[有限 Stokes 的有向传递检验](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-bend-redshift-potential)读取一形式的闭路周期；(PO5) 进一步令任意固定一形式的一、二阶读数同时相同。
+
+在后面的[精确旗标 TFT 恒等式 (FP3)](#ou-body-holonomy-finite-phase-parity)中，在原相干自旋接口下保持同一个算术基础律、校准、槽目标与注册基，等长字的共同 $G=G_0^m$ 给出相同的整个 $\Theta_G$，包括任意辅助系统上的作用。其 $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ 通过 $G$ 依赖路径。故即使[全局七个线性均值](#ou-body-holonomy-seven-linear-global)恢复完整带增益矩阵，也不能区分本节的两条历史；(PO7) 增加的是沿途记录。冻结经典临界线定理 [@thm-ou-ch03-imported-rh] 为算术律提供 $\operatorname{Re}\rho=1/2$。式 (PO1)–(PO8) 使用实际度量、腰球对称性和指定日程。 [共同 RH 算术问题](https://github.com/the-omega-institute/trureturing-books/issues/3967)
+
 ## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
 
 沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，在前向复合 $XY^{-1}(S_jZ)$ 中取 $y_0=v,z_0=w$，即左系数 $x=\lambda w$、$y=\lambda v$、$z=\lambda w$，中槽标签求逆前的右相位仍全为 $\pi/2$。这些相位对两备择相同。设
@@ -527,6 +677,117 @@ $\| (\widehat u_3,\widehat t)\|\le\sqrt2/4+14/128<1/2$。于是 $\|\widehat G-G\
 固定算术目录的 $\kappa_T$ 是一个数，并不自动形成上述开区间；只辨别已知两条路线也不是四维重建问题。下界不涵盖自适应设置、跨调用相关观测或完整向量／联合分布所携带的信息；一个三维向量不是一个标量。相邻的[固定夹角探针](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-five-fixed-angular-probes)恢复旋转到取逆等价类，其观测函数不同；[双原生探针的标架校准](appendix-a-native-frame-return-tests.md#frame-ou-native-independent-and-shared-calibration)使用自身的报告与漂移假设。这里的用途是将同增益奇偶接口中的完整局部旋转恢复压到四个预选总体均值，不改变那些观测模型的最少数结论。
 
 实际 G.12 族已有 $G_j-I=O(\eta^2)$，所以充分小的 $\eta$ 自动落在上述小邻域与正号分支；本文不赋予全部旋转这个保证。固定可行有限 $T$ 仍须 $m_1m_2m_3\ne0$，共同基础律不能由相同截高替代，(FP1) 的多坐标选择域也保持原义。每次仍只有一次前向路线输运，四个设置按上表改变各槽所选的单坐标、已登记探针与分析轴；[完整前向日程](#ou-body-holonomy-full-forward-time)、中槽逆门哈密顿量与[平滑停点的自旋条件](#ou-body-holonomy-stopped-fermi-walker)原样保留。预选相同调用数时两路总时钟仍相等；这里没有额外参考输运，也不据此推断硬件标定或物理成本。
+
+### 七个固定线性均值的全局恢复 {#ou-body-holonomy-seven-linear-global}
+
+**MODEL / ARGUED；手工推导，未在本书形式化。** 去掉局部正号分支后，问题变为：对 $M=gG$、$G\in SO(3)$ 与独立未知的 $g\in\mathbb R\setminus\{0\}$，最少需要几个固定齐次线性标量 $L_i(M)$ 才能全局恢复 $(g,G)$？答案是七个。下面先分类全部差值，再给出避开差值的二维核，最后证明三维核不可能。这里计数的是报告的总体标量均值；原生设置数与有限样本成本另计。
+
+**差值的完整分类。** 记 $\mathcal S=\{gG:g\ne0,\ G\in SO(3)\}$，矩阵奇异值按 $s_1\ge s_2\ge s_3\ge0$ 排序。则
+
+$$
+(\mathcal S-\mathcal S)\setminus\{0\}
+=\{A\ne0:s_1(A)=s_2(A)\ \text{或}\ s_2(A)=s_3(A)\}.
+\tag{GL1}
+$$
+
+先证必要性。若 $A=gR-hS$，令 $Q=R^{\mathsf T}S\in SO(3)$。在其旋转轴与垂直平面上，$(gI-hQ)^{\mathsf T}(gI-hQ)$ 的特征值分别为 $(g-h)^2$ 与重数为二的 $g^2+h^2-2gh\cos\theta$，故两个奇异值相等。$g,h$ 可以异号；此时重复值可以是较小的一对。
+
+反过来，若 $A\ne0$ 有重复奇异值 $b\ge0$，保向奇异值分解给出
+
+$$
+A=U\operatorname{diag}(b,b,a)V^{\mathsf T},\qquad U,V\in SO(3),\quad a\in\mathbb R.
+$$
+
+具体地，先把重复的一对排列到前两个位置，再把普通奇异值分解的两个正交因子的行列式符号吸收到第三个对角元；因此 $|a|$ 是余下的奇异值，秩不足时也成立。令 $H=\operatorname{diag}(-1,-1,1)\in SO(3)$。当 $a\ne\pm b$ 时，
+
+$$
+\operatorname{diag}(b,b,a)=gI-hH,
+\qquad g=(a+b)/2,\quad h=(b-a)/2,
+$$
+
+两个增益都非零，乘上 $U,V^{\mathsf T}$ 就得到两个保向旋转之差。这包含秩一的 $b=0,a\ne0$ 和秩二的 $a=0,b>0$；秩二且两个非零奇异值不同的矩阵不在差值集中。剩下 $a=\pm b$ 时必有 $b>0$：对角阵分别为 $bI$ 或 $-bH$，都是某个 $sR$，再写成 $2sR-sR$ 即可。故三个奇异值全相等的非零矩阵也在差值集中，(GL1) 两向均成立。
+
+**七个可直接取均值的形式。** 定义
+
+$$
+\begin{aligned}
+L(M)&=(M_{13},M_{23},M_{31},M_{32},M_{33},L_6,L_7),\\
+L_6&=(M_{11}-2M_{22})/3,\qquad
+L_7=(M_{21}+2M_{12})/3.
+\end{aligned}
+\tag{GL2}
+$$
+
+它的核恰为二维平面
+
+$$
+K=\left\{\begin{pmatrix}2a&-b&0\\2b&a&0\\0&0&0\end{pmatrix}:a,b\in\mathbb R\right\}.
+\tag{GL3}
+$$
+
+令 $r=\sqrt{a^2+b^2}$；前两列正交，长度为 $2r,r$，故每个非零核元的奇异值为 $2r,r,0$，严格互异。(GL1) 因而保证 $L$ 在 $\mathcal S$ 上单射。恢复 $M$ 后，$g=\sqrt[3]{\det M}$ 是实立方根，$G=M/g$，没有正分支承诺。
+
+**为何六个固定齐次线性标量不够？** 若线性映射 $\mathbb R^{3\times3}\to\mathbb R^k$ 在 $\mathcal S$ 上单射，其核的每个非零矩阵必须有三个互异奇异值。假设核含三维子空间 $W$，在 $P(W)\simeq\mathbb{RP}^2$ 上令 $\lambda$ 为典范线丛。由于 $A^{\mathsf T}A$ 的三个特征值处处互异，归一化后的谱投影连续，故它的三条连续特征线丛 $V_1,V_2,V_3$ 分解平凡三维丛；改变代表 $A$ 为非零倍数不改变这些线。前两个奇异值处处正，故 $U_i=A(V_i)$（$i=1,2$）也是连续线丛，令 $U_3=(U_1\oplus U_2)^\perp$，它们同样分解平凡三维丛。即使 $s_3=0$，这些定义仍有效。
+
+所用文献事实为 [Hatcher, *Vector Bundles & K-Theory*, Theorem 3.1（自然性、Whitney 乘法公式与典范线丛的 $w_1$），Proposition 3.10（实线丛按 $w_1$ 分类、张量积对应加法）](https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf)，以及 [*Algebraic Topology*, Theorem 3.19](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)：
+
+$$
+H^*(\mathbb{RP}^2;\mathbb F_2)=\mathbb F_2[x]/(x^3),\qquad w_1(\lambda)=x.
+$$
+
+这些事实怎样产生矛盾？任何把平凡三维丛分成三条实线丛的分解，若各线的 $w_1$ 为 $a_ix$、$a_i\in\{0,1\}$，乘法公式都要求
+
+$$
+\prod_{i=1}^3(1+a_ix)=1,
+\qquad \sum_i a_i=0,\qquad\sum_{i<j}a_ia_j=0.
+$$
+
+第一式的一次系数要求 $1$ 的个数为零或二；二次系数排除二，故三个 $a_i$ 全为零。对 $V_i$ 与 $U_i$ 两个分解分别应用，得到它们的 $w_1$ 全为零。但取值映射 $A\otimes v\mapsto Av$ 给出线丛同构 $\lambda\otimes V_1\simeq U_1$，因为最大奇异值从不为零。于是 $w_1(U_1)=x+w_1(V_1)=x\ne0$，矛盾。所有丛都在紧致 CW 空间 $\mathbb{RP}^2$ 上，满足所引定理的条件。故核维数至多二，而秩–零度公式给 $k\ge9-2=7$。(GL2) 达到这个界。
+
+**全局稳定性与增益零点。** 用 Frobenius 范数与输出的欧氏范数。对任意两个允许的 $M,N$，上述归一化满足尖锐不等式
+
+$$
+\frac{1}{3\sqrt2}\|M-N\|_F
+\le\|L(M)-L(N)\|_2\le\|M-N\|_F.
+\tag{GL4}
+$$
+
+给出常数的推导。含零的重复奇异值集合记作 $\mathcal C$；对任意 $A,B$，有序奇异值满足
+
+$$
+\sum_i(s_i(A)-s_i(B))^2\le\|A-B\|_F^2.
+$$
+
+这是把两边平方展开并用迹不等式 $\operatorname{Tr}(A^{\mathsf T}B)\le\sum_i s_i(A)s_i(B)$ 得到的；在奇异值分解中，两个正交变换的交叉系数绝对乘积组成行列和至多一的非负矩阵（Cauchy–Schwarz），再由重排不等式给出这个迹界。对 (GL3) 的 $B$，最近的重复有序三元组把相邻一对平均，故 $\operatorname{dist}(B,\mathcal C)=r/\sqrt2=\|B\|_F/\sqrt{10}$。下界来自上式，上界可取相同奇异向量，把 $(2r,r,0)$ 改为 $(3r/2,3r/2,0)$。
+
+令 $A=M-N\in\mathcal C$、$B=P_KA$，其中 $P_K$ 为正交投影。对每个实数 $t$，
+
+$$
+\|A-tB\|_F^2\ge\frac{t^2}{10}\|B\|_F^2.
+$$
+
+取 $t=10/9$ 并用 $\langle A,B\rangle=\|B\|_F^2$，得 $\|B\|_F^2\le(9/10)\|A\|_F^2$，因此 $\|P_{K^\perp}A\|_F\ge\|A\|_F/\sqrt{10}$。$K^\perp$ 的七个正交单位坐标是前五个矩阵元以及 $3L_6/\sqrt5,3L_7/\sqrt5$。所以
+
+$$
+\|L(A)\|_2\ge\frac{\sqrt5}{3}\|P_{K^\perp}A\|_F
+\ge\frac{\|A\|_F}{3\sqrt2}.
+$$
+
+各坐标缩放至多一也给出 (GL4) 上界。$A=\operatorname{diag}(1,1,0)=\tfrac12I-\tfrac12H$ 是合法差值，$L(A)$ 只有第六项 $-1/3$ 非零，故下界常数不能提高。
+
+(GL4) 统一控制矩阵恢复，旋转恢复还需远离零增益。例如两个候选 $M=gG,N=hR$ 均有 $|g|,|h|\ge g_0>0$，且 $e=\|M-N\|_F<g_0$ 时，连接它们的线段可逆（相对 $M$ 的算子扰动小于 $|g|$），故行列式同号，$gh>0$。恒等式
+
+$$
+e^2=3(g-h)^2+gh\|G-R\|_F^2
+$$
+
+给出 $|g-h|\le e/\sqrt3$、$\|G-R\|_F\le e/g_0$。若观测向量误差至多 $\epsilon$，任一可行拟合的残差不大于真实参数的残差，则 (GL4) 给 $e\le6\sqrt2\epsilon$；若只对真增益已知 $|g|\ge g_0$，$e<g_0/2$ 仍先保证同号，再由该恒等式得到 $|h|\ge g_0/2$ 与 $\|G-R\|_F\le\sqrt2e/g_0$。这描述稳定性，不另设控制器或优化算法。$g\to0$ 时不同旋转的均值一起趋零，故没有跨越零增益的统一旋转误差界。
+
+**由现有原生设置实现有界分数。** 在共同基础律与独立新鲜调用下，上表每个条目分数 $S_{ad}=FB\in\{\pm1\}$ 都有均值 $M_{ad}=\kappa_TG_{ad}$。前五组直接使用对应设置。第六组在每次调用前独立以概率 $1/3$ 选 $11$ 设置并报告 $S_{11}$，以概率 $2/3$ 选 $22$ 设置并报告 $-S_{22}$；第七组以概率 $1/3$ 选 $21$、以概率 $2/3$ 选 $12$，均报告原分数。条件期望恰为 (GL2)，每次报告仍是一个 $\{\pm1\}$ 分数。混合选择可保密；除七个组的身份与最终分数外，原生标签、相位开关与各槽符号仍隐藏。不必先估计再相减九个条目均值，也不必知道 $\kappa_T$ 来编程这些概率。
+
+因此七是这个固定齐次线性模型中的标量均值数；上述实现的原始菜单仍用到九个条目设置。每次仍只有一次前向输运，且保留定义中槽符号后逆转全部六相位、共同制备／门／读出时长与相干自旋接口。相同预定调用数保持实际两路等时。预定每组 $n$ 次调用时，Hoeffding 不等式与七组合界以概率至少 $1-\delta$ 把输出误差控制在 $\sqrt{14\log(14/\delta)/n}$ 内；结合 (GL4) 给出充分的旋转精度预算 $O(|\kappa_T|^{-2}\epsilon^{-2}\log(1/\delta))$（固定组数、远离零增益）；实际 RH／Landau 输入仍只负责 $\kappa_T\ne0$ 及其高截高尺度 $|\kappa_T|\asymp(\log T)^{-3}$。同一截高不能替代同一基础律；某个固定算术目录也不自动实现任意独立增益。
+
+**与已有旋转表示的范围比较。** 已知增益符号时，前两列的六个线性条目已足够：列长给 $|g|$，符号给 $g$，归一化后叉积补第三列；已知非零增益时也如此。若允许两种符号，$(g,G)$ 与 $(-g,G\operatorname{diag}(-1,-1,1))$ 的前两列相同，六个条目不再单射。[Zhou 等，*On the Continuity of Rotation Representations in Neural Networks*, §4.2，Cases 3–4](https://arxiv.org/html/1812.07035#S4.SS2) 的六维表示使用两列与正交化，五维缩减还使用非线性投影；它们不提供全带符号增益域的五或六个齐次线性均值。这里衔接的是[九条目共同增益接口](#ou-body-holonomy-single-reference)与[局部四均值分支](#ou-body-holonomy-four-scalar-inverse)：七的下界仅针对所述全域固定线性总体均值，不是硬件设置、自适应实验、一般非线性观测或所有物理接口的下界。
 
 ### 已校准方向的实际分离与调用预算 {#ou-body-holonomy-calibrated-parity-budget}
 
