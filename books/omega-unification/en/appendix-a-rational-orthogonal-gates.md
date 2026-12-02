@@ -449,6 +449,15 @@ Sort the absolute coordinates of $n$ as $a\ge b\ge c$. The largest $|v\cdot n|$ 
 
 `CERT` Take $x=(1,1,1,1)/2$. In execution order, the words $(143,1)$, $(91,91)$, and $(91,1)$ leave the divider on the first leg, the second leg, and the direct arc, respectively. Use direct gates $14,14,10$ in those cases. The signed cross terms $(x^{\mathsf T}Jy,y^{\mathsf T}Jz,x^{\mathsf T}Jz)$ are $(1,0,0)$, $(0,-1,0)$, and $(0,0,1)$. The first two words share their initial state and terminal quotient orbit. A single fixed sample always misses one of their excursions.
 
+`ARGUED` If the instrument permits only one contiguous exposure and reports the mean divider reading during that interval, one accumulated observation can still distinguish the two gate depths. Let the exposure length be $\ell\in[1/M,1]$, where $M\ge1$ caps the normalized weight. An interval lying entirely in one half misses the excursion on the other leg. For an interval straddling the corner, let $u,v$ be the durations covered in the two halves, so $u+v=\ell$. The mean amplitudes of the two possible broken-path excursions are $(1-\cos(2\pi u))/(2\pi\ell)$ and $(1-\cos(2\pi v))/(2\pi\ell)$. Their numerators increase strictly over a half-duration, so the smaller amplitude is uniquely maximized at $u=v=\ell/2$. The direct excursion $\sin(\pi t)$ is pointwise at least half the sum of the two broken-path pulses. Under this centered exposure the worst-case gap over all three cases is therefore
+
+$$
+g(\ell)=\frac{1-\cos(\pi\ell)}{2\pi\ell}
+=\frac{\sin^2(\pi\ell/2)}{\pi\ell}.
+$$
+
+Writing $r=\pi\ell/2$, the derivative has the sign of $2r\cos r-\sin r$, while $\tan r/r$ increases strictly from $1$ to infinity. Let $r_*$ be the unique root of $\tan r_*=2r_*$ in $(0,\pi/2)$. The optimal length is $\max(1/M,2r_*/\pi)$. For $M=2$ the optimal exposure covers approximately $0.742$ of the total time, with worst-case gap approximately $0.362306$, exceeding the half-duration maximum-gain gap $1/\pi$. With exact terminal Hopf axes and scalar error strictly below $g(\ell)/2$, the shortest compatible native word for a qualifying broken-path record still has two gates. The midpoint of a closest pair of predictions attains the half-gap error. This threshold assumes the separate constant speeds and the exact three-vertex divider condition.
+
 `ARGUED` The small-angle identification also has an error margin. Take any sequence of nondegenerate exact right turns with equal leg angle $a\to0$ in the real spinor sphere. For a native candidate $H\ne GF$, measure the ordinary Euclidean chord error $e=\|GFq-Hq\|$ on the full unit spinor. Then
 
 $$
