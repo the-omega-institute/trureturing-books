@@ -370,6 +370,14 @@ $$
 $$
 若三个读数的绝对误差均至多为 $\epsilon$，总误差至多为 $(3t+4\epsilon/t)/\log2$。取 $\epsilon=10^{-6}$ 和 $t=2\sqrt{\epsilon/3}$，该界小于 $0.0100$。最慢的运行钟可以任意接近零。
 
+<a id="jump-clock-shared-orthogonal-signs"></a>
+
+**观察者是在一条路径上重复读数，还是每次重新选择路径？** `MODEL` 在[平直时空折返协议](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)中，固定实验室的总时长 $T$、中途时刻 $T/2$ 和该时刻的横向位移，使每半程作匀速直线运动，以 $X=\tau/T=(1-\nu^2)/(1+\nu^2)$ 记该路线的固有时比例。再把[两次理想正交读出](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-retained-clock-angle)的轴夹角标定为 $n\cdot m=X$，保留两个符号的乘积 $U=st$。同一路径可以供多份独立制备的量子比特共用，测量之间取恒等演化。这一装置规定了钟与读出轴之间的关系。
+
+`ARGUED` 每份制备上 $\mathbb E[U\mid X]=X$。同一条记录中若两份制备共享路径，并且在给定路径后独立，则 $\mathbb E[U_1U_2]=\mathbb E X^2$；若各自独立重抽路径，则该期望为 $(\mathbb EX)^2$。差值恰为路径钟率的方差。在等权选择 $\nu=1/2$ 与 $\nu=1/3$ 的例子中，两种钟率为 $3/5,4/5$。两种协议的单份乘积均值均为 $7/10$，双份乘积均值分别为 $1/2$ 和 $49/100$。只记录 $U_1,U_2$ 是否相等也可以检验，两种相等概率相差 $1/200$。
+
+对 $k$ 份共享路径的条件独立制备，同理得到 $\mathbb E\prod_{i=1}^kU_i=\mathbb E X^k$。若另用同一钟率分布独立抽取零点，则奇数 $k$ 的结果可以与[素数跳跃前的对数项](#jump-clock-law-local-logarithm)交叉核对。上例的三份乘积均值为 $91/250$，故零点曲线中 $t^3\log t$ 的系数应为 $91/3000$。
+
 <a id="jump-native-lap-two-widths"></a>
 
 在同一个整圈格上改变制备，能否检验格内是否有两个不同的跳跃位置？取两个泊松半宽 $0<\eta_1<\eta_2$，保持同一格、正质量及耗时增益。格内偏移 $x_a$ 处的素数幂 $m_a$ 具有显式公式跳高 $J_a(\eta)=\eta b_a/Z_\eta$，其中 $b_a=\Lambda(m_a)/\sqrt{m_a}$ 在两次制备中相同。在每个半宽下分别扣除邻格跳跃与光滑背景。记四个采样点给出的两个残差为 $U_\eta,V_\eta$，构造
