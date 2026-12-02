@@ -1127,6 +1127,26 @@ $$
 
 将高度取为 284、$A=1/4$，以 128 位球算术求首 129 个正零点，验证第 128 和 129 个纵标夹住 284。对前 128 个纵标逐一代入 $Q_\gamma$、求和除以 284，在 $m=2,4,6$ 时分别得到 $-0.01186,-0.02936,-0.06213$（保留五位小数）。这一高度上，含素因子 2 与 3 的 $m=6$ 给出的绝对读数最大，提供了有限高度幅值排序与素数幂极限判据分离的实例。
 
+<a id="mirror-arc-four-route-fourth-order-prime-harmonic"></a>
+
+**只改变允许路线的权重，能否把首次出现的角向素数幂信号从二阶移到四阶？** `MODEL` 在[互补弧的相干和](#mirror-arc-complementary-visibility-prime-frequency)中，设 $H=T/2$、$\omega=2\pi/H$、$\lambda=s/\sqrt2$。用第一轴时间集 $S(a,c)=[0,a]\cup[a+c,H+c]$ 走三次直角转向。对输入 $d(t)=\epsilon\sin(\omega t+\theta)$，相对于标准圆球输运的联络积分为 $(2\lambda\epsilon/\omega)\operatorname{Re}(e^{i\theta} Z)$，其中 $Z=(1-e^{i\omega a})(1-e^{i\omega c})$。取 $(a,c)/H=(1/4,3/4)$ 或 $(1/4,1/4)$，所得 $Z$ 分别等于 $2$ 和 $-2i$。再加上这两条路线的补路线，四条等权。所有转向都在八分之一拍的整数倍。
+
+`ARGUED` 以 $B=4\lambda\epsilon/\omega$ 记增益，四条路线的归一化相干和为
+
+$$
+V(\theta)=\tfrac12[\cos(B\cos\theta)+\cos(B\sin\theta)] .
+$$
+
+其二阶项 $-B^2/4$ 与 $\theta$ 无关，四阶项为 $B^4(3+\cos4\theta)/192$。把输入角再转过 $\pi/4$ 并取差，就有
+
+$$
+\left|\frac{96[V(\theta)-V(\theta+\pi/4)]}{B^4}-\cos4\theta\right|\le\frac{2B^2}{15}.
+$$
+
+这里对每个余弦用六阶余项界 $|x|^6/720$，再用 $\cos^6\theta+\sin^6\theta\le1$。每个归一化相干和的读数若有误差 $\eta$，所得差分的附加误差至多 $192\eta/B^4$。
+
+令 $\theta=2\gamma\log m$，其中 $m\ge2$ 是固定整数，按解析重数取 $0<\gamma\le X$。在[书中核验的经典 RH](lean:D5/S3/Zeros/GRH.riemannHypothesis)下，[附录 C.1 的显式公式](appendix-c.md)在 $x=m^8$ 给出 $\cos4\theta$ 之和除以 $X$ 的极限 $-\Lambda(m)/(2\pi m^4)$。四路线差分的归一化总误差至多 $2N(X)B^2/(15X)$，取 $B=1/\log X$ 时也趋于零。以 $B=1/4$、高度 284、首 128 个正零点作 128 位球算术验证，$m=2,4,6$ 的四路线差分和各除以 284 后分别为 $-0.02942,-0.05601,-0.00105$（五位小数）。同样的端点预算允许不同的角向谐波成为首个可见项，这里由四条路径的制备对称性决定。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
