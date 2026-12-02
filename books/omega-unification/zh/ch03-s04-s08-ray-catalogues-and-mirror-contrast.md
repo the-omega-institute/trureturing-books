@@ -803,6 +803,18 @@ $$
 $$
 将 $A=1$ 改为 $1+\lambda\chi g$，取充分小的 $\lambda>0$ 保持正性。上述每条已测光线的用时都严格相同，而体积增加 $4\pi\lambda\int\chi g^2\,dr$。这里的有限测量只读取按发射角标记的回程时间；连续发射角扫描能得到[体积的积分公式](#mirror-arc-shell-volume-from-grazing-returns)。
 
+<a id="mirror-arc-shell-positive-energy"></a>
+
+**对[同钟球壳](#mirror-arc-regional-clocks-radar-and-volume)加入引力场方程，哪些边界数据足以确定内部？** `MODEL` 取光滑静态球对称度规，$G=c=1$，宇宙常数为零。$\rho$ 与 $p_r$ 是静止正交标架中的能量密度和径向压强。令 $m(r)=r(1-A^{-2})/2$，爱因斯坦方程给出
+$$
+m'=4\pi r^2\rho,\qquad (\log(NA))'=4\pi r A^2(\rho+p_r).
+$$
+第二式由质量方程与 $N'/N=A^2(m/r^2+4\pi r p_r)$ 相加得到。[静态球对称场方程](https://arxiv.org/abs/0905.3546)
+
+`ARGUED` 设两个边界的面积半径为 $a,B$。若边界局部标定得 $A(a)=A(B)=1$，且整个壳层上 $\rho\ge0$，则 $m$ 单调不减、两端均为零，故 $m=0$ 且 $A=1$。若又量得 $N(a)=N(B)$，并且径向零能量条件 $\rho+p_r\ge0$ 成立，第二式使 $\log(NA)$ 单调不减，两端相等，只能处处恒定。以源站钟定单位即得 $N=1$。这些条件使该静态区域平直。
+
+$A$ 的边界标定在实验中有独立含义。令源钟处 $N(a)=1$，由相邻反射面的面积半径与往返光时斜率可得 $T'(r)=2A(r)/N(r)$，再由静止钟频比给出 $N(r)$。几个相隔站点的往返时刻仅给出 $A/N$ 的区间积分。前面的多项式例子在两端确有 $A=1$，内部却有 $A\ne1$；若把它代入上述场方程，$m'$ 必在某处为负，一切测量站的数据吻合也无法替代这一能量条件。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
