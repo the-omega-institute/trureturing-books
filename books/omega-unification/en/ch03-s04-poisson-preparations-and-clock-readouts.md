@@ -218,6 +218,22 @@ $$
 
 The cut angle admits an exact preparation. For any integer $n\ge5$ take $a=2\arctan\sqrt{\tan(\pi/n)}$. Then $nE/2=\pi$ and $a\sim2\sqrt{\pi/n}$ as $n$ increases. Since $0<E/2<\pi/4$, five is the minimum number of laps attaining this cut angle. Keeping the three specified base segments per lap gives native clock cost $4nT(a)\to8\pi K$. This budget counts the base laps. The optical mean time of the actual guide in class $m$ is $\sqrt{(n\ell)^2+L^2\phi_m^2}/c$. At fixed $u$, the finite moment $\mathbb E\phi_m^2$ is independent of $n$. Applying $\sqrt{x^2+y^2}\le x+y^2/(2x)$ shows that the ensemble mean time is asymptotic to $n\ell/c\sim2R(2+\sqrt2)\sqrt{\pi n}/c$. This preparation selects a guide with a positive probability and then averages its phase. Feynman's real-time path integral assigns action-dependent amplitudes to histories. Using it to model such an experiment requires a choice of those amplitudes and a coherent recombination protocol. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
 
+<a id="ou-native-compact-rational-path-integral"></a>
+
+**When do equal-budget arcs define a path integral?** `MODEL` In the [rational-clock budget experiment](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget), first select two allowed paths at $\nu=0,1/2$, give them one common arrival tick and take rational clock readings $q_0=1,\ q_1=3/5$. Send equal path amplitudes, prescribe action phase $\theta q_j$ on path $j$ and recombine coherently. The bright-port probability is
+$$
+P_+(\theta)=\tfrac12[1+\cos(2\theta/5)].
+$$
+At $\theta=0$ this port fires with certainty, while at $\theta=5\pi/2$ it is dark. Both runs use identical routes, ticks and rational allocations. The specified action phase and recombination readout determine the difference. A continuum path model also requires path weights or a limiting construction. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
+
+`ARGUED` The short-time behavior is explicit on a compact circle of circumference $2\pi$. With heat generator $\partial_x^2$, its diagonal heat kernel satisfies
+$$
+K_t(0,0)=\frac1{2\pi}\sum_{n\in\mathbb Z}e^{-tn^2}
+=\frac1{\sqrt{4\pi t}}\sum_{k\in\mathbb Z}e^{-\pi^2 k^2/t}
+\sim (4\pi t)^{-1/2}\quad(t\downarrow0).
+$$
+The first expression expands in circular Fourier modes and the second follows by Poisson summation. At each $t>0$ the midpoint integral $\int K_t(x,z)K_t(z,y)\,dz=K_{2t}(x,y)$ ranges over the entire circle. Recording a particular intermediate point defines a different experiment. Compactness bounds the position range, while the integer frequencies $n$ are unbounded. In this free model the real-time kernel at $s$ is the distributional limit of $K_{\varepsilon+is}$ as $\varepsilon\downarrow0$. At $s=2\pi$, for example, every Fourier multiplier equals one and the kernel is the periodic Dirac delta. [Circle winding and heat-kernel preparations](#ou-native-hopf-winding-heat-sum)
+
 <a id="ou-native-radar-moving-clock-inverse"></a>
 
 **Can a clock that travels out and returns recover the clock rates along a light guide?** `MODEL` Place instant reflectors at a family of endpoints along one prescribed, non-self-intersecting stationary guide from $p$. Each experiment uses the segment from $p$ to its endpoint $q$. For a reflection event let $\tau_e$ and $\tau_r$ be emission and reception times on the source clock. Define radar distance $r=c(\tau_r-\tau_e)/2$ and radar time $s=(\tau_r+\tau_e)/2$. Integrate the future light-segment formula in both directions, choosing a common zero for the source clock, to obtain
@@ -760,6 +776,70 @@ $$
 k_j=\frac C{j!}\sum_{\gamma,c} b^{j+1}\sin(bh)\cos(A+j\pi/2).
 $$
 On $|w|\le W$ the remainder is at most $C\sum_{\gamma,c}b|\sin(bh)|(bW)^9/9!<0.000002486$. Expanding the interval for $k_0$ in both directions by $\sum_{j=1}^8|k_j|W^j$ plus this remainder gives the derivative bound on the whole window. The finite table thus supplies a strictly monotone calibration. Give each flank a total error allowance $\epsilon$, including the numerical error of using representative tabulated values. Clipping the difference to the calibration range and inverting gives an offset error at most $2\epsilon/1.758$. Divide by $10000$ for the error in log scale. This inversion uses the specified window and table. Identifying an exact prime-power center is still subject to the [nearby-scale ambiguity at finite height](#ou-native-finite-height-prime-alias).
+
+<a id="ou-native-jitter-prime-clock"></a>
+
+**How much of a prime-power peak survives scale jitter when the same zeros are measured?** `MODEL` For the [height-normalized flank readings](#ou-native-certified-finite-flanks), take nominal log scale $\log2+w/T$. Each trial adds the common log-scale shift $J/T$, where $J$ is a centered Gaussian independent of the ordinate and has standard deviation $s$. Use the same cosine phase function for every real log scale to define the Gaussian average. For route multiplier $c$ and ordinate $\gamma$, averaging multiplies the cosine by $\exp[-(cs\gamma/T)^2/2]$. The normalization subtracts six from the mean energy and multiplies by $2\pi N(T)/T$.
+
+`ARGUED` Use the book's [classical RH and Landau zero sum](#ou-native-echo-landau-prime-clock) and apply partial summation at the fixed center $u=\log2$. The linear terms in the zero sums occur on the routes selecting $4,8$, with coefficients $b_2=\log2,\ b_3=\log2/\sqrt2$. In the height limit the Gaussian-averaged reading is
+$$
+F_s(w)=\sum_{c=2,3} b_c\int_0^1 e^{-(cs t)^2/2}\cos(cwt)\,dt .
+$$
+At the peak center $w=0$ the weight has total variation at most one on $[0,1]$, uniformly over $s\ge0$. The remainder in the fixed-center zero sum therefore gives a uniform $O(\log T/T)$ error in $s$. The peak height decreases strictly with $s$, and
+$$
+\lim_{s\to\infty}sF_s(0)=\sqrt{\pi/2}\left(\frac{b_2}{2}+\frac{b_3}{3}\right).
+$$
+If the input log-scale standard deviation is $\sigma_T$, then $s=T\sigma_T$. Even a vanishing $\sigma_T$ erases the normalized peak in the limit when $T\sigma_T\to\infty$. Fixed $s$ retains the positive height given by the integral above.
+
+`CERT` On the same $T=10000$ table, summing the $10142$ positive ordinates with half-width $3\cdot10^{-9}$ at $s=0,1,3,10$ gives central normalized readings of $1.17710,0.61482,0.20907,0.05994$, respectively, rounded to five decimal places. These differences arise by attenuating the same cosine components.
+
+<a id="ou-native-jitter-spectrum-aperture"></a>
+
+**Can scanning an entire resonance identify an unknown jitter law?** `MODEL` In the [common timing-jitter experiment](#ou-native-jitter-prime-clock), allow any law of $J$ with $\mathbb E|J|<\infty$, and denote its characteristic function by $\phi(\omega)=\mathbb E e^{i\omega J}$. Take the same known center $\log2$ and count normalization. Assume exact height-limit data $P(w)$ at every real detuning $w$.
+
+`ARGUED` For the nominal offset $w+J$, partial summation at the fixed center gives a remainder $O((1+|w+J|)\log T/T)$. Its expectation vanishes in the height limit. Writing each sinc as a Fourier integral on a uniform interval and changing variables gives
+$$
+P(w)=\int_{\mathbb R} e^{i\omega w} h(\omega)\phi(\omega)\,d\omega,\qquad
+h(\omega)=\frac{b_2}{4}\mathbf1_{|\omega|<2}+\frac{b_3}{6}\mathbf1_{|\omega|<3}.
+$$
+Uniqueness of the Fourier transform on $L^1$ recovers $h\phi$ almost everywhere. Continuity of characteristic functions then determines $\phi$ throughout $[-3,3]$. Distinct jitter laws can give exactly the same full profile. Choose a nonzero real even smooth frequency function compactly supported in $3<|\omega|<4$. Its inverse transform $q$ is real, rapidly decreasing and has $\int q=0$. With the positive density $p_0(x)=2/[\pi(1+x^2)^2]$, the two laws $p_0\pm\varepsilon q$ stay nonnegative for sufficiently small $\varepsilon>0$ and have finite first absolute moment. They agree on every reading. If the jitter law is known to have compact support, its characteristic function is entire, so the exact interval data determine the entire law by analytic continuation.
+
+Concatenating paths offers another way to extend the observed frequency range. Traverse route $2$ serially $n$ times, holding the same $J$ throughout each trial. For this single concatenated path subtract two from the mean energy and multiply by $2\pi N(T)/T$. The accumulated phase selects the prime power $2^{2n}$, with coefficient $b_{2n}=2\log2/2^n$. Its frequency weight is $b_{2n}/(4n)$ on $|\omega|<2n$. All positive integers $n$ together recover the full characteristic function. The cost is explicit. Dividing the reconstructed Fourier density by the weight multiplies its error inside the band by $4n/b_{2n}$. This factor uses frequency-domain error. Measurement errors in the detuning curve require their own propagation.
+
+<a id="ou-native-route-correlation-prime-clock"></a>
+
+**Can two matching marginal peak measurements tell whether the routes share a timing fluctuation?** `MODEL` Use center $u=\log2$ in the [scale-jitter experiment](#ou-native-jitter-prime-clock). Give routes $2,3$ separate log-scale shifts $J_2/T,J_3/T$, where the two $J_i$ are jointly Gaussian, centered, independent of the ordinate, and have the same known standard deviation $s>0$. Denote their correlation by $\rho$. The mean energy on each separate route depends only on its marginal distribution. Pair the same positive ordinate in both paths of the same trial. Count ordinates with analytic multiplicity and multiply the raw mean cosine of the phase difference by $-4\pi N(T)/T$ to obtain
+$$
+K_T=-\frac{4\pi}{T}\sum_{0<\gamma\le T}\mathbb E\cos\!\left(\gamma\left[u+(3J_3-2J_2)/T\right]\right).
+$$
+
+`ARGUED` The central phase selects the prime $2$, and the random combination has variance $(13-12\rho)s^2$. Partial summation of the [central zero sum](#ou-native-echo-landau-prime-clock) in the height variable, with $b=2\log2/\sqrt2$, gives
+$$
+K(\rho)=\lim_{T\to\infty}K_T=b\int_0^1 e^{-(13-12\rho)s^2t^2/2}\,dt .
+$$
+For $\rho\in[-1,1]$ the derivative satisfies $K'(\rho)\ge 6b s^2\int_0^1 t^2 e^{-25s^2t^2/2}\,dt=m_s>0$. One cross reading therefore recovers the correlation in this joint Gaussian model. With total error at most $\epsilon$, clipping to the range and inverting gives correlation error at most $\epsilon/m_s$. For example, at $s=1$ the perfectly anticorrelated, independent and perfectly correlated preparations give limiting readings $0.245714,0.340638,0.838733$, respectively. Each individual route has the same jitter distribution in all three preparations. When calibrating with the limiting curve, include trial-averaging error, ordinate error and finite-height bias in $\epsilon$. If $s$ is unknown, the cross term only gives $(13-12\rho)s^2$. A single-route peak at the known resonance can calibrate $s$, with its uncertainty propagated into the inference. For a general joint law the cross term depends on the characteristic function of $3J_3-2J_2$.
+
+<a id="ou-native-omega-phase-correlation"></a>
+
+**With only the two mean spinor phases fixed, how much path correlation do the AXIOM-Ω comparison readings permit?** `MODEL` Take two random unit phases $Z_2,Z_3$ on the same oriented quaternion circle. The frozen quaternion model supplies the real kernel $\kappa(P,Q)=(1+\operatorname{Re}(\bar P Q))/2$. Recover the real inner product as $2\mathbb E\kappa-1$. The calibrated references $1,i$ give the real and imaginary parts of $\alpha=\mathbb E Z_2$ and $\beta=\mathbb E Z_3$. Within the same trial, comparing $Z_3$ with $Z_2$ and then with a calibrated $iZ_2$ reads the real and imaginary parts of $C=\mathbb E(\overline Z_2 Z_3)$. [Frozen quaternion comparison source](https://github.com/the-omega-institute/trureturing/blob/1f9725d5811fe79f4a73cd7cc4c1cd0059c93895/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean)
+
+`ARGUED` With just the first moments fixed and the joint phase law free, the exact attainable set for $C$ is the closed disk
+$$
+|C-\bar\alpha\beta|\le\sqrt{(1-|\alpha|^2)(1-|\beta|^2)} .
+$$
+Necessity follows by applying Cauchy–Schwarz to the centered phases. Conversely, the disk condition makes the candidate Hermitian Gram matrix for $1,Z_2,Z_3$ positive semidefinite with unit diagonal. To realize it by phases, consider the compact convex set of all such three-by-three matrices. Write a rank-$r$ member for $r\ge2$ as $V^*V$ with three columns $v_j$ spanning $\mathbb C^r$. The real dimension $r^2$ of the Hermitian matrices exceeds three, so a nonzero Hermitian $H$ solves the three equations $v_j^*Hv_j=0$. The two small perturbations $V^*(I\pm tH)V$ are distinct and feasible. Every extreme point therefore has rank one and is a phase matrix. Take a convex combination and normalize the first phase to one in each term to obtain the required joint law.
+
+For $\alpha=\beta=0$, a uniform $Z_2$ and $Z_3=e^{i\theta}Z_2$ attain every boundary point. Independent phases attain the center. Requiring the routes to share an [actual zero ordinate and a specified jitter law](#ou-native-route-correlation-prime-clock) can further restrict the attainable set. Sufficiency of the disk condition here uses the written argument about extreme points of complex matrices.
+
+<a id="ou-native-four-path-psd-obstruction"></a>
+
+**Does positivity still guarantee a common-circle realization when a fourth reference phase is added?** `ARGUED` Complex Gram positivity suffices for the [three-variable comparison disk](#ou-native-omega-phase-correlation). Take the four unit vectors $v_1=e_1,\ v_2=e_2,\ v_3=(e_1+e_2)/\sqrt2,\ v_4=(e_1+i e_2)/\sqrt2$ and set $C_{ij}=v_i^*v_j$. This positive semidefinite matrix has unit diagonal and two exact column relations. For four scalar unit phases $z_j$ on each trial consider
+$$
+X=|\sqrt2 z_3-z_1-z_2|^2+|\sqrt2 z_4-z_1-i z_2|^2.
+$$
+Expanding the squares and averaging uses only the real and imaginary parts of $\mathbb E(\bar z_i z_j)$, accessible to signed pair comparisons. On the vector Gram matrix the same linear reading is zero by its two column relations.
+
+Every scalar phase assignment satisfies $X\ge6-4\sqrt2$. Put $a=z_2/z_1$ and $r_3=|1+a|,\ r_4=|1+ia|$. The reverse triangle inequality gives $X\ge(\sqrt2-r_3)^2+(\sqrt2-r_4)^2$. Rationalizing the two squares gives numerators $4(\operatorname{Re}a)^2$ and $4(\operatorname{Im}a)^2$, both with denominators at most $(2+\sqrt2)^2$. Since $|a|=1$, the sum is at least $4/(2+\sqrt2)^2=6-4\sqrt2$. The assignment $(1,1,1,(1+i)/\sqrt2)$ attains the bound, which also holds for every mixture of assignments. A measured witness value below $6-4\sqrt2$ rules out scalar phases on a common circle for these four routes. A larger value does not settle whether such a representation exists.
 
 <a id="ou-native-affine-timestamp-transfer"></a>
 
