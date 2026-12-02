@@ -1040,6 +1040,17 @@ $$
 
 这组路线首次在 $u$ 命中赤道，沿赤道走 $\pi/2$ 后从 $v$ 离开。中段弧长过半处 $w=(u+v)/\sqrt2$ 均匀落在十二个有向面对角方向，每个方向对应两种接点次序。若只读取末端普通指针，其[输运](#mirror-antipodes-right-joins-bisector-spin)为 $H_w=I-2ww^\mathsf T$，只留下六条无向平分轴。
 
+<a id="mirror-hexagram-native-semicircle-pointer-gap"></a>
+
+**[两个直角的门路径](#mirror-hexagram-antipodal-two-right-count)有平滑半圈给出相同的末端指针，这条半圈本身能否由原有门走出？** `MODEL` 取 $u=i,v=j$，故 $w=(i+j)/\sqrt2$。比较路线须由门的短大圆弧组成，并沿同一平滑大圆半圈首次到达南极。两极切空间沿用同一组环境坐标。
+
+`ARGUED` 一步门不能从北极直达南极，因此半圈内部至少有一个赫维茨端点。如果它在赤道，它是有向坐标轴；若其四个坐标均为 $\pm1/2$，它确定的赤道方向是单位体对角线。每个这样的方向都能借相应中间点用两步实现。面对角 $w$ 所在的直达半圈内部没有这样的门端点。记合法平滑半圈的方向为 $n$，其末端输运为 $H_n=I-2nn^\mathsf T$。面对角 $w$ 与各 $n$ 的最大绝对内积为 $\sqrt{2/3}$，在 $n_\pm=(i+j\pm k)/\sqrt3$ 处达到。因此
+$$
+\min_n\|H_n-H_w\|_{\rm op}
+=\min_n 2\sqrt{1-(w\cdot n)^2}=\frac{2}{\sqrt3}.
+$$
+把初始指针对准 $w$，两种输运所得向量之间的距离就等于式中的算子范数。让两条路线在终点对准时钟也保留这个差别。这个正下界来自门可提供的中间点。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
