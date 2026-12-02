@@ -113,14 +113,14 @@ $$
 
 去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
-**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。[连续权重下的 Riesz 截断速率](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight)对每个固定 $0<b<\epsilon\le1/4$ 给出同一个常数 $K_{\epsilon,b}$。将有限 Riesz 合成与无穷合成同乘 $x^{k\epsilon}$ 后，二者都在正半轴的 $L^2(dx)$ 中，且平方距离至多为 $K_{\epsilon,b}X^{-2b}$，适用于所有 $k\in[0,1]$ 与 $X>0$。在 $0<x\le1$，乘子至多为一。在 $x>1$，第 $n$ 项的 Riesz 亏损为 $\min(1,n/X)$，包括截断留下的权重偏差和截去的尾项，两部分由 $(n/X)^b$ 一并控制。接下来的书面 Mellin 推导给出 $L^2$ 极限加上 $\chi$ 的变换
+**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，在 $(1+k)\epsilon<1/2$ 时，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。[连续权重下的 Riesz 截断速率](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight)对每个固定 $0<b<\epsilon\le1/4$ 给出同一个常数 $K_{\epsilon,b}$。将有限 Riesz 合成与无穷合成同乘 $x^{k\epsilon}$ 后，二者都在正半轴的 $L^2(dx)$ 中，且平方距离至多为 $K_{\epsilon,b}X^{-2b}$，适用于所有 $k\in[0,1]$ 与 $X>0$。在 $0<x\le1$，乘子至多为一。在 $x>1$，第 $n$ 项的 Riesz 亏损为 $\min(1,n/X)$，包括截断留下的权重偏差和截去的尾项，两部分由 $(n/X)^b$ 一并控制。[Mellin 极限定理](lean:D5/S3/Weil/Analytic/NymanMellinArithmetic.actual_mellin_limit)适用于 $0<\epsilon\le1/4$ 的全部 $k\in[0,1]$。同一列 Riesz 截断在半轴上强收敛，并在 $(1+k)\epsilon<1/2$ 时给出频域的逐点极限。借助几乎处处收敛的子列，可将该逐点极限与对数半密度变换后的 Fourier 值识别，频率取 $-t/(2\pi)$。在 $(\epsilon,k)=(1/4,1)$ 处，权重趋于一时的强极限给出除极点频率 $t=0$ 外的商。该频率的测度为零。加上 $\chi$ 后的符号为
 
 $$
 \frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
 {(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
 $$
 
-完备化以后，ζ 比值中的完备函数之商为 $\overline{B_\epsilon(t+ik\epsilon)}$。将上面的完备化因子误差界应用于 $s_-=s_0-(1-k)\epsilon$、$s_+=s_0+(1+k)\epsilon$，同一个 $K$ 对全部 $k\in[0,1]$ 给出 $K\epsilon$ 的范数修正。取 $a=1/2$ 对应 Mellin 范数。对每个固定 $a>0$，记 $S_1=\sum_\gamma m_\gamma P_a(\gamma)$。Poisson 恒等式的第一项是 $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$，其中余项对 $k$ 一致。
+完备化以后，ζ 比值中的完备函数之商为 $\overline{B_\epsilon(t+ik\epsilon)}$。将上面的完备化因子误差界应用于 $s_-=s_0-(1-k)\epsilon$、$s_+=s_0+(1+k)\epsilon$，在 $0\le\epsilon\le1/8$ 时，同一个 $K$ 对全部 $k\in[0,1]$ 给出 $K\epsilon$ 的范数修正。[平方范数恒等式](lean:D5/S3/Weil/Analytic/NymanMellinArithmetic.arithmetic_residual_norm_sq)把该符号的模平方按 $dt/(2\pi)$ 积分。与完备化商比较时，因子 $|s_0|^{-2}$ 将该测度转换为尺度 $a=1/2$ 的柯西密度。对每个固定 $a>0$，记 $S_1=\sum_\gamma m_\gamma P_a(\gamma)$。Poisson 恒等式的第一项是 $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$，其中余项对 $k$ 一致。
 
 模平方亏损中，第 $\gamma$ 个因子为
 $\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$。
@@ -150,7 +150,7 @@ $$
 =\pi\int_0^z F(y)y^{-3/2}\,dy .
 $$
 
-第二个等式交换两层积分后使用 $\mathrm B(1/2,1/2)=\pi$，由 $0\le F(y)\le S_1y$ 保证可积。微分恢复 $0<z<1$ 的 $F(z)$，连续性给出 $F(1)$。若 $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$，则 $F(1)-F(1-z)=\sum_{m\ge1}W_mz^m$ 的幂级数系数依次给出每个重数组的权重。
+第一个恒等式适用于 $0<r\leq1$。第二个取 $0<z\leq1$，记 $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$。这些权重非负，且一阶矩 $\sum_{m\ge1}mW_m=S_1$ 有限。由 $0\le F(y)\le S_1y$，加权输入由 $S_1y^{-1/2}$ 控制。交换两层积分后，中间积分为 $\mathrm B(1/2,1/2)=\pi$。[重数剖面的 Abel 合成](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition) 微分恢复 $0<z<1$ 的 $F(z)$，连续性给出 $F(1)$。对 $0<q<1$，生成级数为 $F(1)-F(1-q)=\sum_{m\ge1}W_mq^m$。比较两组权重时，消去已知相等的低阶项，除以余下的最低次幂，再让 $q\to0^+$，便得到该项权重。一阶矩有限保证除法后的高阶余项趋于零。由此，两组非负且一阶矩有限的权重若在整个 $k\in[0,1]$ 上给出相同的 $C(k)$，则各重数组的权重相等。对于任一固定的正 Poisson 尺度 $a$，此结论确定相应的 $W_m$。[整条曲线确定重数权重](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq)
 
 **反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是
 

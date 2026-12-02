@@ -109,6 +109,34 @@ $$
 
 This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.
 
+## Which directions need supplemental tests when slopes are bounded? {#ou-forward-clock-bounded-slopes}
+
+`MODEL / ARGUED` Use the [right-join routes on the regular section](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock) and let $h(z,m)$ be the local rate per unit $dx$. Assume $h$ is $C^1$ in position $z$ and slope $m$, and the instrument allows slopes in $[-M,M]$ for $M\ge1$. The slopes at a right join have product $-1$, so every leg on a one-join or two-join route satisfies $1/M\le |m|\le M$. A smooth rate perturbation supported in $|m|<1/M$ leaves these comparisons unchanged.
+
+For a missing slope $q$, compare its straight leg with the two-join route of slopes $1,-1,1$. The respective $x$-widths are $D(1+q)/4,D(1-q)/2,D(1+q)/4$, all positive, and both routes have endpoint displacement $(D,Dq)$. Continuity makes a dense set of supplemental slopes sufficient throughout the missing interval. Any open interval left untested still admits an invisible smooth perturbation supported there.
+
+Suppose every tested reading differs by at most $\varepsilon D$, where $D$ is the common horizontal width. Shrink each pair of routes to the start $z$. Let $\ell_p(q)$ interpolate the rates at slopes $p,-1/p$ at mean slope $q$. The right-join comparisons give $|\ell_p(q)-\ell_1(q)|\le\varepsilon$ wherever both slope pairs admit $q$. For $p\ge1$, continuity extends this bound to $[-1/p,1]$. The errors at both ends are at most $\varepsilon$. Extrapolating to $p$ gives
+
+$$
+\left|h(z,p)-\ell_1(p)\right|
+\le \varepsilon\left(1+\frac{2(p-1)}{1+1/p}\right)
+\le (2M-1)\varepsilon .
+$$
+
+Reversing azimuth handles extrapolation at the other end. The supplemental slopes have error at most $\varepsilon$, giving a uniform fit to $(2M-1)\varepsilon$ throughout $[-M,M]$. When $\varepsilon=0$, the rate is $A(z)+B(z)m$. Compare both orders of the one-join route with slopes $1,-1$ against a common two-join route to test zero circulation around arbitrarily small diamonds. This gives $B_x=A_\varphi$, so the increment on the rectangle is $dF$. Positivity throughout the permitted interval is equivalent to $A>M|B|$.
+
+The linear growth in $M$ is attainable in order. Take a smooth even function $g$ with $g(m)=|m|$ for $|m|\ge1/M$ and $0\le g(m)\le1/M$ elsewhere. For example, convolve absolute value with a smooth even probability density supported in $(-1/M,1/M)$. Use $h(z,m)=2+\varepsilon g(m)$. For any allowed pair $p,-1/p$, its interpolated $g$ reading at mean slope $q$ lies in $[|q|,|q|+1]$. The excess over $|q|$ is largest at $q=0$, where it is $2p/(1+p^2)\le1$. The discrepancy between any tested right-join pair is therefore at most $\varepsilon D$. The supplemental $g(q)$ differs from the $1,-1$ reference value $1$ by at most $1$. At $-M,0,M$, any affine fit has uniform error at least $\varepsilon(M-g(0))/2$.
+
+### How accurately can finitely many tests measure the residual on the missing slopes? {#ou-forward-clock-blind-slope-sampling}
+
+Suppose the right-join comparisons are exact, so $h(z,m)=\ell_1(m)$ on visible slopes. Fix $z$. The blind interval has width $W=2/M$, and the residual $r(m)=h(z,m)-\ell_1(m)$ has known zero values at both endpoints. Adding a common endpoint increment leaves all route comparisons invariant. Absolute rates require independent calibration. Assume $r$ is $C^2$ with $|r''|\le\Lambda$. Each supplemental test gives a local residual at a chosen slope to absolute error at most $\varepsilon$. Take $N$ equally spaced interior samples and interpolate linearly using the two exact endpoints. The error is at most $\varepsilon+\Lambda W^2/(8(N+1)^2)$. Estimating zero gives the independent bound $\Lambda W^2/8$.
+
+Any deterministic scheme following an all-zero transcript leaves a gap of length at least $W/(N+1)$. Scale a fixed smooth bump to a subinterval of length $W/(N+1)$ in this gap, with second derivative bound $\Lambda$. Its height is of order $\Lambda W^2/(N+1)^2$. Both signs of the bump give the zero transcript. For a randomized scheme, put a randomly signed bump uniformly in one of $2(N+1)$ equal subintervals. With the random seed fixed, the all-zero transcript visits at most $N$ subintervals. The two signs therefore give a common output in at least half the cases, giving the same order of expected uniform loss. A separate smooth bump of height $\min\{\varepsilon,c\Lambda W^2\}$ for a fixed $c>0$ can be hidden by the error at every slope. Together these lower bounds give a minimax uniform error of the following order, with worst-case expected uniform loss for randomized schemes.
+
+$$
+\min\left\{\Lambda W^2,\ \varepsilon+\frac{\Lambda W^2}{(N+1)^2}\right\}.
+$$
+
 ## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
 
 `MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
@@ -118,5 +146,154 @@ To measure at an interior point $z$, take $s>0$, start at $p=z-(2s,s)$, and use 
 The error order persists even with arbitrarily many adaptive comparisons. Take a smooth function $\rho$ compactly supported in the unit disk with $\partial_2\rho(0)=1$, and set $M=\|\rho\|_\infty$ and $C=\|\nabla\partial_2\rho\|_\infty$. Center two positive clocks at $z$ with $A_\pm(q)=2\pm \eta r\rho((q-z)/r)$ and $B_\pm=0$, where $\eta>0$ now denotes the amplitude and $r=C\eta/L$. Their values of $K(z)$ are $\mp\eta$ and both Lipschitz constants are at most $L$. Since each leg has increasing $x$, each route uses at most $2r$ of horizontal width inside the support. Relative to the constant clock $2\,dx$, a route reading therefore changes by at most $2\eta r^2M$, and a comparison by at most $4\eta r^2M$. Take $\eta=(\delta L^2/(4MC^2))^{1/3}$ and let $\delta$ be small enough for the support to fit and the clocks to be positive. Both clocks can then return the constant clock's zero difference on every trial, so an adaptive choice also sees the same data. Any deterministic estimate has absolute error at least $\eta$ on one of the models. For randomized trials, use the same random seed for both models, so the zero data give a common output $X$. Since $\mathbb E|X-\eta|+\mathbb E|X+\eta|\ge2\eta$, at least one model has expected absolute error at least $\eta$. For fixed $L>0$ and a fixed interior point, the minimax error is thus of order $L^{2/3}\delta^{1/3}$ as the noise decreases.
 
 The signed circulation is the integral of $d\omega$ over the oriented region. Its density relative to the actual induced area $f(u)^2\,dx\wedge d\varphi$ is $K/f(u)^2$. At the fixed measurement point this density rescales the error bounds by $1/f(u(z))^2$.
+
+## Which circulations can meridian sections detect? {#ou-forward-clock-global-winding}
+
+`MODEL / ARGUED` Keep azimuth modulo $2\pi$ in the bounded-slope model on the regular section of the minimal arc body. Suppose the one-form $\omega=A\,dx+B\,d\varphi$ is closed and the allowed slopes satisfy $|d\varphi/dx|\le M$ with $M\ge1$. The angular period
+
+$$
+P=\int_0^{2\pi}B(x,\varphi)\,d\varphi
+$$
+
+is independent of $x$ since $B_x=A_\varphi$. Integration gives a potential on the universal cover. For the same physical endpoints, increasing the winding by one adds $P$ to the reading. A single-valued endpoint clock on the whole section exists exactly when $P=0$. [Bounded-slope model](#ou-forward-clock-bounded-slopes)
+
+Let the principal angular separation be $\theta\in[0,\pi]$ and the horizontal span be $D$. A route with genuine right joins and positive widths has mean slope strictly in $(-M,M)$. The two closest distinct angular lifts can be chosen as $\theta$ and $\theta-2\pi$. Both are attainable exactly for
+
+$$
+D>(2\pi-\theta)/M.
+$$
+
+The threshold is an unattained infimum, because an extremal mean slope requires a zero leg width of the opposite sign. For a nonnegative target mean use slopes $M,-1/M$, and for a negative target mean use $1/M,-M$. Allocate the positive widths by linear interpolation. Splitting one leg around the other produces a two-join route with the same displacement. A one-join route and a two-join route on the two lifts then read one signed period $P$ by a single comparison. If the endpoints are freely chosen, the shortest span has infimum $\pi/M$ at $\theta=\pi$.
+
+### Which angular curvature do the meridian great circles miss? {#ou-forward-clock-hemisphere-kernel}
+
+On the three-dimensional regular boundary of the four-dimensional body of revolution, the angular fibre is the unit sphere $S^2$. Each fixed great circle gives a section of the preceding kind. [Induced metric on the actual boundary](appendix-a-arc-body-transport.md#ou-body-radial-clock-curvature)
+
+Write $(X,Y,Z)$ for sphere coordinates and take
+
+$$
+\beta=Z(X\,dY-Y\,dX),\qquad \omega=A(x)\,dx+\kappa\beta .
+$$
+
+Then $\beta=Z(1-Z^2)\,d\varphi$ and $d\beta=(3Z^2-1)\,d\mathrm{area}$. This density is antipodally even and has zero total integral. Its integral over each hemisphere is zero, so Stokes' theorem gives zero period on every great circle. On each meridian great-circle section, $\omega$ is exact. A winding at latitude $Z=Z_0$, compared with a fixed angular path, gives a difference of $2\pi\kappa Z_0(1-Z_0^2)$. This is nonzero when $0<|Z_0|<1$ and $\kappa\ne0$. Bound angular speed by $|dn/dx|\le M$ in the unit sphere norm. A span of at least $2\pi\sqrt{1-Z_0^2}/M$ keeps the winding within the angular speed bound. As $\|\beta\|=|Z|\sqrt{1-Z^2}\le1/2$, a choice $A(x)>|\kappa|M/2$ makes the readings positive in all permitted directions.
+
+More generally, for a smooth angular one-form $\beta$ independent of $x$, let $d\beta=k\,d\mathrm{area}$. All great-circle periods give the hemisphere integrals of $k$. In spherical harmonic degree $\ell$, the multiplier is $2\pi\int_0^1P_\ell(t)\,dt$, obtained by averaging about the pole to retain the zonal harmonic. The constant multiplier is $2\pi$. For $\ell\ge1$, integrating the Legendre equation gives $2\pi P_\ell'(0)/[\ell(\ell+1)]$. The derivative vanishes at zero in positive even degrees. In odd degrees $P_\ell(0)=0$ and a zero derivative there would force the polynomial to vanish identically by uniqueness for the differential equation. The great-circle periods therefore lose exactly the positive even degrees of angular curvature. The example uses degree two.
+
+For small circles at a fixed cap height $t\in(0,1)$, take each oriented axis $v$ and wind forward along the positive boundary of the cap $n\cdot v\ge t$. Subtract the reading of a fixed-angle forward path. By Stokes' theorem the difference is the integral of $k$ over the cap. The constant multiplier is $2\pi(1-t)$, and the other multipliers are $2\pi(1-t^2)P_\ell'(t)/[\ell(\ell+1)]$. The union of the derivative zero sets over all degrees is countable. At any other cap height, the comparisons over all axes determine $k$ uniquely. The circle has circumference $2\pi\sqrt{1-t^2}$, so for any positive horizontal span an allowed cap height sufficiently close to $1$ meets the angular speed bound.
+
+### Which fixed cap preserves every angular degree with a stable bound? {#ou-forward-clock-stable-cap}
+
+`ARGUED` Use the cap integrals obtained from forward small-circle windings. Set the cap height to $t=\cos\theta$, with either $\theta=\pi/3$ or $\theta=\pi/2^{j+1}$ for $j\ge1$. At these heights each spherical harmonic multiplier is nonzero and has magnitude comparable to $(1+\ell)^{-3/2}$, with constants depending on the chosen angle. The second family admits arbitrarily short winding spans.
+
+For $\ell\ge1$, let $s_2(a)$ be the binary digit sum of a nonnegative integer. Remove the common factor $2^{-\ell}$ and alternating signs from the coefficients of $P_\ell'$. The coefficient at $x^{\ell-2k-1}$ is
+
+$$
+C_k=\frac{(2\ell-2k)!}{k!(\ell-k)!(\ell-2k-1)!},\qquad
+0\le k\le\left\lfloor\frac{\ell-1}{2}\right\rfloor .
+$$
+
+The factorial valuation formula gives
+
+$$
+v_2(C_k)=1+s_2(k)+s_2(\ell-2k-1)\ge 1+s_2(\ell-1)=v_2(C_0).
+$$
+
+The inequality uses binary carries in $\ell-1=2k+(\ell-2k-1)$. If a valuation above $2$ has $v_2(t)<0$, the highest-degree term has uniquely smallest valuation in $P_\ell'(t)$, so the sum is nonzero. This applies directly to $t=1/2$. For the second family, let $\zeta=e^{i\pi/2^{j+1}}$, so $2t=\zeta^{-1}(1+\zeta^2)$. The extension over $\mathbb Q(\zeta^2)$ has degree two, and the norm of $1+\zeta^2$ in the smaller field is $\Phi_{2^{j+1}}(-1)=2$. Hence the norm of $t$ in $\mathbb Q(\zeta)$ is $2^{2-2^{j+1}}$, whose negative valuation implies a negative valuation at some extension above $2$.
+
+At fixed $\theta$, Darboux asymptotics and $(1-t^2)P_\ell'(t)=\ell(P_{\ell-1}(t)-tP_\ell(t))$ give
+
+$$
+\lambda_\ell(t)=
+2\pi\sqrt{\frac{2\sin\theta}{\pi}}\ \ell^{-3/2}
+\sin\left((\ell+\tfrac12)\theta-\tfrac\pi4\right)+O_\theta(\ell^{-5/2}).
+$$
+
+The two phases are $\pi(4\ell-1)/12$ and $\pi(2\ell+1-2^j)/2^{j+2}$. Since both numerators are odd, each fixed angle gives a positive lower bound on the absolute sine. The valuation argument handles the finitely many low degrees. [Darboux asymptotic formula](https://dlmf.nist.gov/18.15#E4_5)
+
+For angular curvature in an $H^s$ ball of radius $R$, $s>0$, suppose all-axis cap data have $L^2$ error at most $\delta$. Inverting the multipliers through degree $N$ bounds the $L^2$ error by a constant times $RN^{-s}+\delta N^{3/2}$. At $N\asymp(R/\delta)^{1/(s+3/2)}$, the worst-case error has order $R^{3/(2s+3)}\delta^{2s/(2s+3)}$ for $0<\delta\le R$. Opposite signs of one unit harmonic at a comparable degree with amplitude of order $RN^{-s}$ can both give zero observed data, yielding the matching lower bound. For $\delta\ge R$, the error has order $R$.
+
+### How many axes suffice to recover bandlimited angular curvature? {#ou-forward-clock-finite-axes}
+
+`ARGUED` Fix a cap height with nonzero multipliers of magnitude $|\lambda_\ell|\asymp(1+\ell)^{-3/2}$. A real mean-zero angular curvature with spherical harmonic degrees at most $L$, where $L\ge1$, has dimension $d=(L+1)^2-1$. Let $t_i,w_i$ be the $L+1$ Gauss–Legendre nodes and weights. At each latitude choose $2L+1$ equally spaced azimuths $\varphi_j$, giving sphere weights $2\pi w_i/(2L+1)$. The azimuth sum in a product of spherical harmonics kills every nonzero difference of their orders because its absolute value is at most $2L$. When the orders agree at $m$, the latitude factor is $(1-t^2)^{|m|}$ times a polynomial of degree at most $2L-2|m|$, so Gauss–Legendre integrates it exactly. Sampling therefore preserves the sphere $L^2$ inner product and norm through degree $L$.
+
+For weighted discrete $L^2$ data error at most $\delta$, project the observations onto the sampled mean-zero bandlimited space and divide by the multipliers. The worst-case $L^2$ error equals $\delta/\min_{1\le\ell\le L}|\lambda_\ell|$, of order $\delta L^{3/2}$. For the lower bound take a unit harmonic in a degree whose multiplier has minimal absolute value, with amplitude $\delta/|\lambda_\ell|$. Both signs can return all-zero observations. For any fixed sampling scheme with positive weights summing to $4\pi$, the spherical harmonic addition formula gives mean eigenvalue $1$ for the sampled Gram matrix on each degree. Some unit direction has sampled norm at most $1$. The same signed pair yields the noise lower bound for every such scheme.
+
+Exact recovery also has a sample-count lower bound. If a deterministic adaptive procedure stops after fewer than $d$ axes on its all-zero transcript, the selected real linear functionals have a nonzero common kernel. A nonzero curvature in that kernel reproduces the queries, replies and stopping decision. At least $d$ readings are necessary. The Gauss–Legendre grid has full column rank, so choosing $d$ independent rows from it attains the exact count. Retaining the full grid supplies the noise bound above.
+
+### How accurately do random axes recover angular curvature without a degree cutoff? {#ou-forward-clock-random-axes}
+
+`ARGUED` Use the stable cap transform $T$ at a fixed height and normalize sphere area to a probability measure. Let the unknown mean-zero angular curvature $k$ have $H^s$ norm at most $R$ for $s>0$. Measure $Tk$ on $N$ independent uniform axes. The complete error vector has empirical root mean square at most $\delta$. Since $T$ gains $3/2$ Sobolev orders, $Tk$ is continuous and the point readings are defined.
+
+Fit the real mean-zero spherical harmonics through degree $L$ by least squares. Their dimension is $d=(L+1)^2-1$. The addition formula gives squared row norm $d$ and expected Gram matrix $I$. Matrix Chernoff gives $\Pr(\lambda_{\min}(G)<1/2)\le d\exp(-N/(8d))$. Return zero on that event. Otherwise fit the cap data and invert the multipliers. On acceptance the least-squares map amplifies empirical error by at most $\sqrt2$ in the sphere $L^2$ norm. The discarded cap-data tail $r=T(I-\Pi_L)k$ satisfies $\mathbb E\|r\|_N^2=\|r\|_2^2\lesssim R^2L^{-2s-3}$, with $\|\cdot\|_N$ the empirical root mean square. Combine the $L^{3/2}$ multiplier amplification with the curvature truncation error. For $N\ge C_s L^2\log(L+1)$ the contribution of returning zero is also bounded by a constant times $RL^{-s}$. The expected $L^2$ error is at most a constant times $RL^{-s}+\delta L^{3/2}$. [Matrix Chernoff bound](https://arxiv.org/abs/1004.4389)
+
+For $0<\delta\le R$, choose $L$ as the smaller of the degree supported by the sample count and the degree at the Sobolev balance. For sufficiently large $N$, the expected error is at most a constant times
+
+$$
+R\left(\frac{\log(N+1)}{N}\right)^{s/2}
++R^{3/(2s+3)}\delta^{2s/(2s+3)} .
+$$
+
+Even exact adaptive readings have a lower bound of order $RN^{-s/2}$. A deterministic method on the zero transcript imposes at most $N$ real linear conditions. There is an unseen direction in a band through degree $K\asymp\sqrt N$ of dimension $d'\ge2N$. For random methods take the uniform prior on the Euclidean sphere of radius $r\asymp RK^{-s}$ in this band. With the seed and previous readings fixed, the unknown residual is uniform on a sphere in the common kernel. A reading linearly independent of the previous ones removes in expectation one remaining dimension's share of the squared residual. Thus the final radius $\rho$ satisfies $\mathbb E\rho^2\ge r^2(d'-N)/d'$. Since $\rho\le r$, this gives $\mathbb E\rho\ge r/2$. Conditional reflection symmetry bounds every estimator's expected distance below by $\mathbb E\rho$. Averaging over the seed gives the same worst-case lower bound.
+
+For the iid design the empirical noise has the same order of obstruction as continuum data. Use both signs of one harmonic at the Sobolev balance, with true $L^2$ cap-data norm at most $\delta/2$. By Markov's inequality, on at least three quarters of the sample grids the empirical norm is at most $\delta$. Both signed inputs can then yield the same zero measurements with admissible errors. This bounds worst-case expected error below by a constant times $R^{3/(2s+3)}\delta^{2s/(2s+3)}$ for $\delta\le R$, with the bound capped at $R$ for $\delta\ge R$.
+
+### How do noiseless random axes attain the optimal sample rate? {#ou-forward-clock-multilevel}
+
+`ARGUED` Let $g=Tk$ denote exact observations at a stable cap height, with $\|k\|_{H^s}\le R$ for $s>0$. Normalize the sphere measure to probability. For $j\ge0$, put $L_j=2^j$ and let $V_j$ be the mean-zero spherical harmonics through degree $L_j$, with dimension $d_j=(L_j+1)^2-1$ and orthogonal projection $\Pi_j$. Start with $\widehat g_{-1}=0$. At level $j$ draw $m_j=\lceil c_s d_j\rceil$ fresh independent uniform axes. Use a real orthonormal basis of $V_j$ to estimate the coefficients of the residual $r_j=g-\widehat g_{j-1}$ empirically. Add the resulting function to the previous approximation to obtain $\widehat g_j$.
+
+Write $X_{ji}$ for the axes at level $j$, and $Y_\nu$ for that level's basis functions. The update is
+
+$$
+\widehat g_j(y)=\widehat g_{j-1}(y)+\frac{1}{m_j}\sum_{i=1}^{m_j}r_j(X_{ji})\sum_{\nu=1}^{d_j}Y_\nu(X_{ji})Y_\nu(y).
+$$
+
+Conditionally on the earlier levels, the empirical coefficient vector has mean $\Pi_jr_j$. The spherical harmonic addition formula gives a squared feature norm $d_j$ at every point. The total variance of the empirical coefficients is
+
+$$
+\frac{d_j\|r_j\|_2^2-\|\Pi_jr_j\|_2^2}{m_j}.
+$$
+
+The in-band estimation error and the omitted tail are orthogonal. Writing $a_j=\mathbb E\|g-\widehat g_j\|_2^2$, we obtain
+
+$$
+a_j\le\|(I-\Pi_j)g\|_2^2+\frac{d_j}{m_j}a_{j-1}
+\lesssim R^2 L_j^{-2s-3}+\frac{d_j}{m_j}a_{j-1}.
+$$
+
+Choose $c_s\ge 2^{2s+4}$. Multiplying each level's error by $L_j^{2s+3}$ makes the coefficient of the previous level at most $1/2$, so $a_J\lesssim_s R^2 L_J^{-2s-3}$. The initial bound $a_{-1}\lesssim R^2$ suffices.
+
+Divide the coefficients of $\widehat g_J$ by the cap multipliers to estimate curvature. This amplifies the squared in-band error by at most a constant times $L_J^3$. The squared curvature tail is $O(R^2L_J^{-2s})$. Use the largest level affordable with budget $N$. Its cumulative count is comparable to $L_J^2$, and successive cumulative budgets have a bounded ratio. Thus the root-mean-square $L^2$ curvature error is $O_s(RN^{-s/2})$. Returning zero below the first-level budget fits the same bound after changing the constant. This noiseless random-axis rate matches the lower bound for arbitrary exact adaptive axes.
+
+## How much angular curvature do the native-gate Hopf axes measure? {#ou-forward-clock-native-cap-axes}
+
+`MODEL / ARGUED` Start at $q=1$ and use the 64 native bilateral letters $q\mapsto u q\bar v$ to select cap axes $n=qi\bar q$. Each factor $u$ or $v$ is one of the eight trigram units $(1\pm i\pm j\pm k)/2$. Every native word stays among the 24 Hurwitz units, so the only oriented axes are $\pm i,\pm j,\pm k$. For literal one-step addresses, examples in that order are $(+++,+++),(+++,+--),(++-,+--),(++-,+++),(+++,++-),(+++,+-+)$. With the strict clock guard $0<\langle q,q'\rangle<1$, the first step gives only $\pm j,\pm k$. Starting at $1$, take $(+++,++-)$ and then either $(++-,+--)$ or $(++-,-+-)$ to reach the $+i$ or $-i$ Hopf axis. Each traversed leg has overlap $1/2$. The spinor identification $q\sim-q$ preserves all six oriented axes.
+
+At a stable cap height the nonzero harmonic multipliers preserve the sampling rank. For mean-zero real angular curvature through degree $L$, the rank on the six axes is $0,3,5,5,6$ for $L=0,1,2,3,\ge4$. The three linear coordinates fill the odd readings. Trace-free diagonal quadratics contribute two even readings, and mixed quadratic terms vanish on the axes. Cubics remain in the odd space. The harmonic quartic $x^4+y^4+z^4-(3/5)(x^2+y^2+z^2)^2$ is $2/5$ on all six axes, filling the last even dimension. If the instrument averages the two readings on each antipodal pair, the ranks become $0,0,2,2,3$.
+
+At the level of normalized gate actions, the existing extra rational letter with dense closure can approximate any finite axis grid. Let the ideal Gauss–Legendre grid have total weight $4\pi$. Suppose each implemented axis is within angular distance $\epsilon$ of its target. The addition formula and Laplace eigenvalues give
+
+$$
+\|\nabla g\|_\infty\le
+\sqrt{\frac{L(L+1)^2(L+2)}{8\pi}}\|g\|_2
+$$
+
+for bandlimited cap data $g$ through degree $L$. Integrating along the short angular arcs bounds the perturbation of the weighted sampling operator by $\epsilon\sqrt{L(L+1)^2(L+2)/2}$. If this is at most $1/2$, the singular values of the actual sample map remain in $[1/2,3/2]$. Weighted least squares on the known realized axes, followed by inversion of the stable multipliers, then retain curvature error $O(\delta L^{3/2})$ for weighted data noise of norm at most $\delta$. The density of the normalized gate actions supplies finite words at these angular tolerances. [Density from a rational gate](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+### Changing the known starting spinor {#ou-forward-clock-rotated-native-axes}
+
+Allow a known unit starting spinor $q$. The existing single-sided constructions generate all Hurwitz pairs from the native letters. Let $R$ denote conjugation by $q$ and $G$ the order-12 tetrahedral rotation group. The Hopf axes are $\{g(\pm R e_a):g\in G,\ 1\le a\le3\}$. For almost every $R$ there are 72 oriented axes. The generic ranks for mean-zero angular curvature of maximum permitted degree $1$ through $9$ are $3,8,15,24,35,48,60,69,72$, and remain 72 thereafter. This uses the full native word actions.
+
+The antipodally odd and even readings each carry three regular representations of $G$. For the real irreducibles of dimensions $1,2,3$, the sampling multiplicities are $(3,3,9)$. Summing $\chi_\ell(\vartheta)=1+2\sum_{m=1}^\ell\cos(m\vartheta)$, odd harmonics through degree $7$ have character $(36,-4,0)$ on the identity, half-turns and one-third-turns, giving multiplicities $(2,2,10)$. The odd rank is at most $33$. The even space through degree $7$ has dimension $27$, and the even sample space caps the degree-$8$ rank at $36$. The resulting total upper bounds are $60,69$ in degrees $7,8$. The row and column counts give the other upper bounds.
+
+At $q=(1,2,3,4)/\sqrt{30}$ the 72 axes have rational coordinates. Homogeneous harmonic polynomials of degree $\ell$ are determined by their value and normal derivative at $z=0$. For each $\epsilon$, take all monomials $F(x,y)$ of degree $\ell-\epsilon$. The recursion $\partial_z^2=-\partial_x^2-\partial_y^2$ gives the columns
+
+$$
+H_{\ell,\epsilon,F}(x,y,z)=
+\sum_{k\ge0}\frac{(-1)^k z^{2k+\epsilon}}{(2k+\epsilon)!}
+(\partial_x^2+\partial_y^2)^k F(x,y),
+\qquad \epsilon\in\{0,1\}.
+$$
+
+All denominators are units modulo the prime $1\,000\,003$. The modular ranks give the matching real lower bounds at this anchor. A selected nonzero minor is polynomial in the entries of $R$ and remains nonzero away from its proper zero set. The finitely many collision tests are also polynomial. Thus the bounds are attained on an open dense set of full measure.
 
 [Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)

@@ -594,7 +594,7 @@ $$
 每个顶点若仅在一个袋内，就取该袋平移后的势值。若在两个袋内，由路径上的交集性质，这两个袋必相邻，于是取二者势值的中点。对一条袋内棱，若两端都未共享，保留原残差。若两端在同一个分隔集内，残差就是两袋残差的均值，两项都由 $M(T,K)\varepsilon$ 控制。其余情形中，两端至多各贡献一次位移，且对应不同入射树棱，未共享的端点贡献为零。因此误差至多为 $(1-2/|K(a)|+\tau(a))\varepsilon$。每个权重都在 $[0,1)$ 内，树有限，故 $\tau(a)<2$，从而 $M(T,K)<3$。完整证明由 Lean 内核检查。
 :::
 
-**手工推导。** 两项都允许任意大的袋，也都允许袋内的棱连接不同的入射分隔集，可与 [@thm-appe-complete-cliquesum-banach] 中的分离团和条件比较。任意有限 $m\ge1$ 都给出 $R_\ell<1+\ell$（$\ell\ge1$），因为递推中最后一项严格小于 $1+R_\ell$。故第 1 项在 $D\le5$ 时给出严格小于 $3$ 的系数，在 $D\le7$ 时给出严格小于 $4$ 的系数。若 $m\le4$ 且 $D\le19$，用 $m=4$ 的递推作上界，得 $R_9=373533/131072<20/7$，严格低于 [@thm-appe-multitier-universal-banach] 的一般 $4$-树上界。第 2 项在每个顶点至多属于两个袋时，对任意直径都给出 $M(T,K)<3$。团大小不受限时的精确通用常数见 [@thm-appe-chordal-banach-sharp-four]。在四顶点完全图上，手工推导给出精确值 $C_{\mathrm{SU}(2)}(K_4)=c_*$。见[附录 E.8.1.15](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-sharp-sectors)。
+**手工推导。** 两项都允许任意大的袋，也都允许袋内的棱连接不同的入射分隔集，可与 [@thm-appe-complete-cliquesum-banach] 中的分离团和条件比较。任意有限 $m\ge1$ 都给出 $R_\ell<1+\ell$（$\ell\ge1$），因为递推中最后一项严格小于 $1+R_\ell$。故第 1 项在 $D\le5$ 时给出严格小于 $3$ 的系数，在 $D\le7$ 时给出严格小于 $4$ 的系数。若 $m\le4$ 且 $D\le19$，用 $m=4$ 的递推作上界，得 $R_9=373533/131072<20/7$，严格低于 [@thm-appe-multitier-universal-banach] 的一般 $4$-树上界。第 2 项在每个顶点至多属于两个袋时，对任意直径都给出 $M(T,K)<3$。团大小不受限时的精确通用常数见 [@thm-appe-chordal-banach-sharp-four]。在四顶点完全图上，手工推导给出精确值 $C_{\mathrm{SU}(2)}(K_4)=c_*$。见[附录 E.8.1.16](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-sharp-sectors)。
 
 给前驱与团袋中的星势加权，可以分别利用旧残差的抵消和相邻团袋的共同权重来控制重构误差。
 
@@ -677,7 +677,7 @@ $$
 
 记 $\omega(G)$ 为最大团的顶点数。在 $\omega(G)\le4$ 时，第 1 款给出旧的 $R=(\sqrt{17}-1)/2\approx1.5616$ 上界。对所有满足 $\omega(G)\le4$ 的有限弦图，[@thm-appe-three-tree-clique-four-bracket] 给出 $\frac43\le S_4\le\frac{72537}{50000}=1.45074<\frac32$。在 $\omega(G)\le5$ 时可取 $R=2<(3+\sqrt{33})/4$，因而所有 $4$-树都有 $2\varepsilon$ 的统一上界。第 2 款在 $\omega(G)\le6$ 时给出 $2\sqrt3-1\approx2.4641<3$，改进了前述界。第 3 款在 $\omega(G)\le7$ 时给出 $(3+\sqrt7)/2\approx2.8229<3$，因而所有 $6$-树都有严格小于 $3$ 的统一系数。
 
-团大小不受限时，最优实 Banach 统一系数恰为 $4$，双不变伪度量群的最优统一系数亦为 $4$，见 [@thm-appe-chordal-banach-sharp-four]。支配团条件下的可选上界 $3$ 仍需形式化依据。对于取圆度量的非阿贝尔群 $\mathrm{SU}(2)$，Lean 4 给出统一上界系数 $\frac{434}{125}=3.472<\frac72<4$，另有小缺陷和小团数下的重构界，见[附录 E.8.1.7](appendix-e-s08-s01-s07-chordal-su2-sharp-bounds.md#sec-appe-chordal-su2-sharp-bounds)。最优统一系数仍待确定。四顶点完全图的精确系数见[附录 E.8.1.15](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-sharp-sectors)，其全局 Lean 形式化见 [@prob-appe-round-quaternion-k4-optimal-constant]。
+团大小不受限时，最优实 Banach 统一系数恰为 $4$，双不变伪度量群的最优统一系数亦为 $4$，见 [@thm-appe-chordal-banach-sharp-four]。支配团条件下的可选上界 $3$ 仍需形式化依据。对于取圆度量的非阿贝尔群 $\mathrm{SU}(2)$，Lean 4 给出统一上界系数 $\frac{434}{125}=3.472<\frac72<4$，另有小缺陷和小团数下的重构界，见[附录 E.8.1.7](appendix-e-s08-s01-s07-chordal-su2-sharp-bounds.md#sec-appe-chordal-su2-sharp-bounds)。最优统一系数仍待确定。四顶点完全图的精确系数见[附录 E.8.1.16](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-sharp-sectors)，其全局 Lean 形式化见 [@prob-appe-round-quaternion-k4-optimal-constant]。
 
 接下来固定非线性目标群，考察完全图上的最优系数。
 
@@ -834,7 +834,7 @@ $$
 **手工推导。** 角域包含整个闭的 $3.4^\circ\times4.2^\circ$ 角度盒，即 $a,b,c$ 各距 $90^\circ$ 至多 $3.4^\circ$，且 $0\le u,v\le4.2^\circ$，方位角 $w$ 任意。角域不等式的左边在该盒上至多为 $6(7\pi/300)^2<\frac{4497}{500}(3/50)^2$。辐棱规范化和共轭均保持比值，故四分之一转类是严格局部极大点。在紧致的规范化增益空间中，取该邻域内部的补集，即得全局等式尚待在 Lean 中处理的紧集。见 [@prob-appe-round-quaternion-k4-optimal-constant]。
 
 ::: {.problem #prob-appe-round-quaternion-k4-optimal-constant title="$K_4$ 圆四元数锐系数的 Lean 形式化"}
-记 $C_{\mathrm{SU}(2)}(K_4)$ 为 $K_4$ 上所有正三角缺陷的圆度量单位四元数增益实例中，最小拟合半径与最大三角缺陷之比的上确界。由 [@thm-appe-round-quaternion-k4-bounds] 的统一上界和四分之一转实例得到 $c_*\le C_{\mathrm{SU}(2)}(K_4)\le4/5$。由 [@thm-appe-round-quaternion-equal-rim-minimax]，循环等增益外缘族的最大比值 $c_*$ 仅在四分之一转处取得。[@thm-appe-round-quaternion-local-sharpness] 将这一严格界推广到四分之一转的角度邻域。附录 E.8.1.15 给出一般增益的书面推导。全局锐系数为 $c_*$，正缺陷的等号恰在循环四分之一转的规范等价类上取得。若要求指定边精确拟合，锐系数为 $2\arccos((\sqrt{17}-1)/8)/\pi$。待完成的任务是将一般增益的锐界和等号条件形式化为冻结的 Lean 声明。[完整推导](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-sharp-sectors)
+记 $C_{\mathrm{SU}(2)}(K_4)$ 为 $K_4$ 上所有正三角缺陷的圆度量单位四元数增益实例中，最小拟合半径与最大三角缺陷之比的上确界。由 [@thm-appe-round-quaternion-k4-bounds] 的统一上界和四分之一转实例得到 $c_*\le C_{\mathrm{SU}(2)}(K_4)\le4/5$。由 [@thm-appe-round-quaternion-equal-rim-minimax]，循环等增益外缘族的最大比值 $c_*$ 仅在四分之一转处取得。[@thm-appe-round-quaternion-local-sharpness] 将这一严格界推广到四分之一转的角度邻域。附录 E.8.1.16 给出一般增益的书面推导。全局锐系数为 $c_*$，正缺陷的等号恰在循环四分之一转的规范等价类上取得。若要求指定边精确拟合，锐系数为 $2\arccos((\sqrt{17}-1)/8)/\pi$。待完成的任务是将一般增益的锐界和等号条件形式化为冻结的 Lean 声明。[完整推导](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-sharp-sectors)
 :::
 
 **小缺陷与上确界取到（手工推导）。** 缺陷 $\varepsilon$ 趋零时，将辐棱规范化为 $1$，再取切空间对数 $z_{ij}=\log g_{ij}$。每条外缘增益都距 $1$ 至多 $\varepsilon$，所以各对数的范数至多为 $\varepsilon$。三角乘积取对数的一阶项为三个对数之和，故加法三角缺陷至多为 $\varepsilon+O(\varepsilon^2)$。平均 $4$ 个加法星形势得到范数为 $O(\varepsilon)$ 的势，棱误差至多为 $\varepsilon/2+O(\varepsilon^2)$。将势取指数时的二阶误差仍为 $O(\varepsilon^2)$，因此重构误差与缺陷之比至多为 $1/2+O(\varepsilon)$。最小拟合半径是紧致势空间上连续误差函数的最小值，因而随增益连续。最大三角缺陷也是连续的。由于 $c_*>1/2$，充分小的正缺陷给出的比值都小于 $c_*$，故上确界在远离零缺陷的紧集上取到。
@@ -967,3 +967,5 @@ $$
 对正八边形目标，精确通用重构系数等于面的读数嵌入的投影常数；固定有限弦图还可取得显式的正间隙。见[附录 E.8.1.13](appendix-e-s08-s01-s13-exact-octagon-constant.md#sec-appe-exact-octagon-constant)。
 
 对所有二维实赋范目标与有限弦图，通用系数 $\frac43$ 最优。从维数 $3$ 起，König–Lewis–Lin 界可统一扣除只依赖维数的正量。见[附录 E.8.1.14](appendix-e-s08-s01-s14-all-dim-kll-chordal-gap.md#sec-appe-all-dim-kll-chordal-gap)。
+
+在实 $\ell_p^d$ 中，前驱点云的凸包半径给出依赖于 $p$ 的重构界。维数至少为 $23$ 且 $1\le p\le2$ 时，这个界严格低于绝对投影常数。见[附录 E.8.1.15](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)。

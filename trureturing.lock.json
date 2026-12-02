@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "2bd0d2a85e453f27db89937c70b09a463ae79580",
-  "pinned_at": "2026-12-02T09:49:59Z",
+  "commit": "e1c12e772422a580c82f3d526230fcf6e55837b4",
+  "pinned_at": "2026-12-02T11:03:30Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1491,6 +1491,32 @@
       "statement_id": "sha256:e15b8b4c5b31b029d337a032683c9ca127275c7355af12460b47a3b39de7741e",
       "line": 310,
       "signature": "theorem cauchy_poisson_energy (a : NNReal) (ha : 0 < a) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f {z : ℂ | 0 < z.im}) (hc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hbound : ∀ z : ℂ, 0 ≤ z.im → ‖f z‖ ≤ 1) : (∫ t : ℝ, ‖1 - f (t : ℂ)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (f (I * (a : ℝ))).re) - (∫ t : ℝ, (1 - ‖f (t : ℂ)‖ ^ 2) ∂cauchyMeasure 0 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityAbelComposition.profile_integral_abel_composition",
+      "kind": "theorem",
+      "statement_id": "sha256:5bbe67fb2afda4532ed899bf52ae6cdf54c1d406180534831dbee08fa3acad24",
+      "line": 413,
+      "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityInversion.weights_eq_of_coefficient_eq",
+      "kind": "theorem",
+      "statement_id": "sha256:99093bcc88cd7adc271b4ef71e0372477c395483359029a51ead61f42bc540cb",
+      "line": 254,
+      "signature": "theorem weights_eq_of_coefficient_eq {w v : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (hv : ∀ n, 0 ≤ v n) (hsw : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) (hsv : Summable (fun n : ℕ => (n + 1 : ℝ) * v n)) (heq : EqOn (multiplicityCoefficient w) (multiplicityCoefficient v) (Icc 0 1)) : w = v",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3632,6 +3658,58 @@
       "statement_id": "sha256:38d5fab07852dbb8aa66f47a403215668b9ace37101045a11e0489cc7eaafff0",
       "line": 118,
       "signature": "theorem round_width_four_family_lower {C : ℝ} (hC : 0 ≤ C) (hfit : ∀ n, RoundUpper (BanachPathPower.pathPower n 4) C) : Real.sqrt (3 / 2 : ℝ) ≤ C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.chordal_reconstruction_le_four_mul_hull_radius": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.chordal_reconstruction_le_four_mul_hull_radius",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 228,
+      "signature": "theorem chordal_reconstruction_le_four_mul_hull_radius [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) (g : V → V → E) (hg : Skew g) (ht : ∀ x y z, Triangle G x y z → ‖holonomy g x y z‖ ≤ 1) (r : ℝ) (hr : 1 / 2 ≤ r) (hcenter : ∀ s : Finset E, s.Nonempty → (∀ x ∈ s, ∀ y ∈ s, ‖x - y‖ ≤ 2) → ∃ c ∈ convexHull ℝ (s : Set E), ∀ y ∈ s, ‖y - c‖ ≤ 2 * r) : ∃ u : V → E, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 4 * r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_le": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.lp_chordal_reconstruction_le",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 257,
+      "signature": "theorem lp_chordal_reconstruction_le [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) {d : ℕ} (hd : 1 ≤ d) {p : ℝ} (hp : 1 ≤ p) (hp₂ : p ≤ 2) (g : V → V → CoordinateSpace p d) (hg : ∀ x y, g y x = -g x y) (ht : ∀ x y z, Triangle G x y z → ‖g x y + g y z - g x z‖ ≤ 1) : ∃ u : V → CoordinateSpace p d, ∀ x y, G.Adj x y → ‖g x y + u x - u y‖ ≤ 2 * (2 * (d : ℝ) / (d + 1)) ^ (1 / p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_reconstruction_strict_lt_two": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.lp_chordal_reconstruction_strict_lt_two",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 297,
+      "signature": "theorem lp_chordal_reconstruction_strict_lt_two [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) {d : ℕ} (hd : 6 ≤ d + 1) (hmod : ¬ 4 ∣ d + 1) {p : ℝ} (hp : 1 < p) (hp₂ : p < 2) (g : V → V → CoordinateSpace p d) (hg : ∀ x y, g y x = -g x y) (ht : ∀ x y z, Triangle G x y z → ‖g x y + g y z - g x z‖ ≤ 1) : let r",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap.lp_chordal_strictly_below_absProjConst": {
+      "module": "D5/S3/Combinatorics/Graph/Chordal/Reconstruction/UniversalLpHullAndProjectionGap",
+      "name": "SimpleGraph.lp_chordal_strictly_below_absProjConst",
+      "kind": "theorem",
+      "statement_id": "sha256:f397cf11553376872472012c37ea1220f613add115e248049b0a76ca233cf428",
+      "line": 376,
+      "signature": "theorem lp_chordal_strictly_below_absProjConst [Finite V] {G : SimpleGraph V} (hG : G.IsChordal) {d : ℕ} (hd : 23 ≤ d) {p : ℝ} (hp : 1 ≤ p) (hp₂ : p ≤ 2) (g : V → V → CoordinateSpace p d) (hg : ∀ x y, g y x = -g x y) (ht : ∀ x y z, Triangle G x y z → ‖g x y + g y z - g x z‖ ≤ 1) : letI : Fact (1 ≤ ENNReal.ofReal p)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14146,6 +14224,19 @@
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
     },
+    "D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap": {
+      "module": "D5/S3/Geometry/ProjectionRange/EqualShareContinuation",
+      "name": "D5.S3.Geometry.ProjectionRange.EqualShareContinuation.equal_share_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:e913b8631b24f6bc394435428509f6453524d95ca83a4438061b69f117a62892",
+      "line": 138,
+      "signature": "theorem equal_share_gap (t : Tilt) (p : EqualPair) : Separation t p (gap t p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProjectionRange/TwoVectorWidth.two_vector_width": {
       "module": "D5/S3/Geometry/ProjectionRange/TwoVectorWidth",
       "name": "D5.S3.Geometry.ProjectionRange.TwoVectorWidth.two_vector_width",
@@ -14386,6 +14477,19 @@
       "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
       "line": 104,
       "signature": "theorem readout_energy_peak (m : Frame) : meanSquare m=(energy m+diagonalEnergy m)/16 ∧ energy m≤10*(peak m)^2 ∧ (energy m=10*(peak m)^2 ↔ twoAt m.x m.y (third m) (peak m) ∧ oneAt m.a m.b m.c (2*peak m))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision.aligned_collision": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision",
+      "name": "D5.S3.Geometry.WrappedGyroscope.MatchedRowCollision.aligned_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:dbf113224caaa0b9e61d2c152fec07626b4453a549ce51f2f5b26fbdbc09dfb8",
+      "line": 22,
+      "signature": "theorem aligned_collision (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (m : ℕ) (a b : E) (A B : Fin m → E) (hab : ‖a‖ = ‖b‖) (hdim : m < finrank ℝ E) : ∃ (R : E ≃ₗᵢ[ℝ] E) (K : Submodule ℝ E), R a = b ∧ finrank ℝ E ≤ finrank ℝ K + m ∧ (∃ x ∈ K, ‖x‖ = 1) ∧ ∀ x ∈ K, inner ℝ a x = inner ℝ b (R x) ∧ ∀ i, inner ℝ (A i) x = inner ℝ (B i) (R x)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -31160,11 +31264,37 @@
         "propext"
       ]
     },
+    "D5/S3/Weil/Analytic/NymanMellinArithmetic.actual_mellin_limit": {
+      "module": "D5/S3/Weil/Analytic/NymanMellinArithmetic",
+      "name": "D5.S3.Weil.Analytic.NymanMellinArithmetic.actual_mellin_limit",
+      "kind": "theorem",
+      "statement_id": "sha256:6e471f69a6d0494fc28cfb5516a272faa19225a282411f26d6916b7a3e6ed71e",
+      "line": 423,
+      "signature": "theorem actual_mellin_limit {e k : ℝ} (he0 : 0 < e) (he1 : e ≤ 1 / 4) (hk0 : 0 ≤ k) (hk1 : k ≤ 1) : ∃ hmem : MemLp (continuousSynthesis e k) 2 positiveMeasure, ∀ᵐ t ∂(volume : Measure ℝ), (𝓕 (logarithmicEquiv (hmem.toLp (continuousSynthesis e k))) : Lp ℂ 2 volume) (-t / (2 * Real.pi)) = mellinSymbol e k t",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Weil/Analytic/NymanMellinArithmetic.arithmetic_residual_norm_sq": {
+      "module": "D5/S3/Weil/Analytic/NymanMellinArithmetic",
+      "name": "D5.S3.Weil.Analytic.NymanMellinArithmetic.arithmetic_residual_norm_sq",
+      "kind": "theorem",
+      "statement_id": "sha256:6e471f69a6d0494fc28cfb5516a272faa19225a282411f26d6916b7a3e6ed71e",
+      "line": 454,
+      "signature": "theorem arithmetic_residual_norm_sq {e k : ℝ} (he0 : 0 < e) (he1 : e ≤ 1 / 4) (hk0 : 0 ≤ k) (hk1 : k ≤ 1) : ∃ hg : MemLp (continuousSynthesis e k) 2 positiveMeasure, ‖hg.toLp (continuousSynthesis e k) + target‖ ^ 2 = ∫ t, ‖1 / line 0 t + mellinSymbol e k t‖ ^ 2 ∂mellinMeasure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Weil/Analytic/NymanMellinL2.mellin_critical_norm_sq": {
       "module": "D5/S3/Weil/Analytic/NymanMellinL2",
       "name": "D5.S3.Weil.Analytic.NymanMellinL2.mellin_critical_norm_sq",
       "kind": "theorem",
-      "statement_id": "sha256:4822d11e1ddf10ade64c7fdb7bb2115fb18e50a84b90d102a52b3086f2a6cf09",
+      "statement_id": "sha256:e8592a8a15a5026022b32b269a048ed7617198f837562d979ed24f0cdffba9cb",
       "line": 179,
       "signature": "theorem mellin_critical_norm_sq (f : Carrier) (hf : MellinConvergent (f : ℝ → ℂ) (1 / 2 : ℂ)) : (∫ ξ : ℝ, ‖mellin (f : ℝ → ℂ) ((1 / 2 : ℂ) - ((2 * π * ξ : ℝ) : ℂ) * Complex.I)‖ ^ 2) = ‖f‖ ^ 2",
       "axioms": [
@@ -31177,9 +31307,14 @@
       "module": "D5/S3/Weil/Analytic/NymanRieszHalflineRate",
       "name": "D5.S3.Weil.Analytic.NymanRieszHalflineRate.halfline_rate_fixed_damping",
       "kind": "theorem",
-      "statement_id": "sha256:c821397061fa91bf9ae1fc0c12126f3d653d193cdc31d48536be43f50364b6c8",
+      "statement_id": "sha256:1847cd260f09cb9f3611c7febcc729c9b9625b947475fc5f236d8851669bdd53",
       "line": 422,
-      "signature": "theorem halfline_rate_fixed_damping {e b : ℝ} (he : e ≤ 1 / 4) (hb : 0 < b) (hbe : b < e) : MemLp (infinite e) 2 positiveMeasure ∧ ∃ K : ℝ, 0 < K ∧ ∀ X : ℝ, 0 < X → MemLp (weighted e X) 2 positiveMeasure ∧ Integrable (fun x => ‖infinite e x - weighted e X x‖ ^ 2) positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖infinite e x - weighted e X x‖ ^ 2) ≤ K * X ^ (-2 * b)"
+      "signature": "theorem halfline_rate_fixed_damping {e b : ℝ} (he : e ≤ 1 / 4) (hb : 0 < b) (hbe : b < e) : MemLp (infinite e) 2 positiveMeasure ∧ ∃ K : ℝ, 0 < K ∧ ∀ X : ℝ, 0 < X → MemLp (weighted e X) 2 positiveMeasure ∧ Integrable (fun x => ‖infinite e x - weighted e X x‖ ^ 2) positiveMeasure ∧ (∫ x in Ioi (0 : ℝ), ‖infinite e x - weighted e X x‖ ^ 2) ≤ K * X ^ (-2 * b)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Weil/Analytic/NymanZetaReflectionBound.zeta_reflection_norm_le": {
       "module": "D5/S3/Weil/Analytic/NymanZetaReflectionBound",

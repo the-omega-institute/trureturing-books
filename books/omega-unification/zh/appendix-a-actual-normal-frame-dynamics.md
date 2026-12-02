@@ -129,10 +129,7 @@ $$
 若两路使用同一条腿，能否用同一套有理刻度匹配总长与端点？设三腿半角正切依次为 $a,b,c$。记 $C(x)=(1-x^2)/(1+x^2)$、$S(x)=2x/(1+x^2)$，以 $\sigma=\pm1$ 记录两次同向或异向转弯。写 $C_a=C(a)$、$S_a=S(a)$，其余下标同理。三腿的端点余弦是 $T=C_a C_b C_c+\sigma S_a S_c$。等长两腿路若保留第一条外腿，其端点余弦为 $U=C_a(C_bC_c-S_bS_c)$；若保留中腿，则为 $V=C_b(C_aC_c-S_aS_c)$。
 
 ::: {.theorem #thm-ou-cayley-shared-leg-gap title="共用一腿时的端点余弦差" lean="D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.shared_leg_criterion D5/S3/Geometry/WrappedGyroscope/CayleySharedLegGap.equal_setting_gap"}
-设 $a,b,c\in\mathbb Q$、$0<a\le1$、$b>0$、$c\ne0$。则 $U-T=-S_c(C_aS_b+\sigma S_a)$，$V-T=-(C_b+\sigma)S_aS_c\ne0$。$U=T$ 当且仅当 $\sigma=-1$ 且 $S_a=C_aS_b$；此时存在面积为一的正有理直角三角形。等参数恒等式的代数定义域更广。对任意 $p\in\mathbb Q$，取 $a=b=c=p^{-1}$、$\sigma=-1$，令 $g(p)=U-T$，约定 $0^{-1}=0$。则 $g(p)=8p^2/(p^2+1)^3$，且对任意 $q\in\mathbb Q$、$q^2\ge p^2$，
-$$
-\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}.
-$$
+设 $a,b,c\in\mathbb Q$、$0<a\le1$、$b>0$、$c\ne0$。则 $U-T=-S_c(C_aS_b+\sigma S_a)$，$V-T=-(C_b+\sigma)S_aS_c\ne0$。$U=T$ 当且仅当 $\sigma=-1$ 且 $S_a=C_aS_b$；此时存在面积为一的正有理直角三角形。等参数恒等式的代数定义域更广。对任意 $p\in\mathbb Q$，取 $a=b=c=p^{-1}$、$\sigma=-1$，令 $g(p)=U-T$，约定 $0^{-1}=0$。则 $g(p)=8p^2/(p^2+1)^3$，且对任意 $q\in\mathbb Q$、$q^2\ge p^2$，有 $\frac{8}{q^2+1}\le 8-q^4g(q)\le\frac{24}{p^2+1}$。
 :::
 
 ::: proof
@@ -143,9 +140,23 @@ $$
 
 随机输入也能标定相对自旋。素数壳的四阶矩给出末端线保真度，带符号的次序差还能约束共同输入的朝向。[素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md) 推导了这些读数的分辨界。
 
-这个角差也有一个全程可按分数核对的算例。取三腿角的半角正切为 $(1/18,1/21,11/24)$，两外腿伸向同侧。取两腿角的半角正切为 $(1/3,3/14)$，两条路线的总角半角正切均为 $23/39$，端点内积均为 $748/1025$。在上文的 $i,j,k$ 坐标中，从两路共同的初始单位指针 $j$ 出发。两腿路线选取端点两侧的两个镜像折点时，与三腿路线的终端指针弦距平方分别为 $17056900/1895470369$ 和 $1764/48841$。两种镜像都能分辨。[有理顶点与逐腿输运](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [用闭合路径的球面面积核对弦距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
+这个角差也有一个全程可按分数核对的算例。取三腿角的半角正切为 $(1/18,1/21,11/24)$，两外腿伸向同侧。取两腿角的半角正切为 $(1/3,3/14)$，两条路线的总角半角正切均为 $23/39$，端点内积均为 $748/1025$。在上文的 $i,j,k$ 坐标中，从两路共同的初始单位指针 $j$ 出发。两腿路线选取端点两侧的两个镜像折点时，与三腿路线的终端指针弦距平方分别为 $17056900/1895470369$ 和 $1764/48841$。取后一个折点，两个角向指针的内积为 $c=1-(1764/48841)/2=47959/48841$。[有理顶点与逐腿输运](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [用闭合路径的球面面积核对弦距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
 
-这组读数还能反推出两转弯路线的哪段长度？固定一转弯参考的角长 $P,Q>0$、总角长 $L=P+Q<\pi$ 与端点余弦 $H=\cos P\cos Q$。用同一初始指针读两种镜像的较小端点夹角 $\delta=E_1-E_2$，其中 $E_1=2\arctan(\tan(P/2)\tan(Q/2))$。令 $c=\cos(L/2)$，$f=\sqrt{(1+H)/2}$，$x=f\cos((E_1-\delta)/2)$，$y=f\sin((E_1-\delta)/2)$。设三段角长为 $A,B,C$，外段同侧取 $\sigma=+1$、异侧取 $\sigma=-1$。旋量乘积给出 $\cos(B-L/2)=c+2g$，其中同侧取 $g=y$、异侧取 $g=x-c$。这给每种符号至多两个 $0<B<L$ 的根。对同侧根取 $d=2\arccos(x/\cos(B/2))$，对异侧根取 $d=2\arcsin(y/\sin(B/2))$。保留实数解 $0\le d<L-B$，两外段由 $(L-B\pm d)/2$ 配成一对。代回旋量坐标即可验证每个保留解都能实现。[四支重建与可行性条件](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317908150)
+`MODEL / ARGUED` **共用续程上的子午份额。** 起点把指针改为 $(m+j)/\sqrt2$，其中 $m$ 是沿带符号子午弧长 $r$ 增大的单位方向。腰面上 $f'(0)=0$，两路都保持子午分量，故会合时子午分量的平方同为 $1/2$。若要实际记录该读数，可用相同制备另做一轮，让用于续程的全指针保持完整。以单转路线到达时的单位角向分量定一次共用方向 $a$。两路从会合点沿子午线到 $r=-\arcsin(3/5)/\sqrt2$，沿 $a$ 指定的大圆方向在该纬面走过角距 $5\pi/12$，再沿子午线回腰面。[弧体联络](appendix-a-arc-body-transport.md#ou-actual-body-holonomy-transport)
+
+该纬面上 $f'(r)=3/5$，故 $(m,a)$ 平面内的平行输运转角为 $-\pi/4$。终点取同一条子午记忆直线，读数为 $(x_m+x_a)^2/2$，其中 $x_m,x_a$ 是会合时在共用标架中的分量。代入两路的 $x_m=1/\sqrt2$ 和各自的 $x_a=1/\sqrt2,c/\sqrt2$，得到子午份额 $1$ 和 $(48400/48841)^2$。按同一恒定实际速率通过原路线和共用续程时，两路仍同时到达。在静态乘积时空中，取共同速率低于光速，两路固有时也相等。`NUM` 若把共用方位从单转路线的角向指针改到两路角向指针内角平分线朝二者之差偏转约 $60.05006^\circ$ 的方向，在原纬面上走过相同角距，这对固定指针的份额差就从约 $0.01797707$ 增到约 $0.12325192$。这是固定角距下该对指针的最大差。对共用等距续程 $T$，取会合时的子午直线为第一条线，把终点子午直线用 $T^{-1}$ 拉回为第二条线。在上述纬面算例中，两线夹角是 $\pi/4$。若在会合点制备 $(m+a)/\sqrt2$ 与 $(m-a)/\sqrt2$，两者初始份额同为 $1/2$，终点份额恰为 $1$ 和 $0$，达到了上界。[共用方位标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7333204833) · [续程推导与有理数复核](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329961579)
+
+::: {.theorem #thm-ou-equal-share-continuation title="同读指针在共用续程后的最大份额差" lean="D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap"}
+在三维实欧氏空间中，单位指针在线上的份额是其正交投影的平方范数。取两条直线，无向夹角为 $\beta\in[0,\pi/2]$。在第一条线上份额相同的所有单位指针对中，第二条线上份额之差的绝对值有可达最大值。当 $0\le\beta\le\pi/4$ 时为 $\sin(2\beta)$，当 $\pi/4\le\beta\le\pi/2$ 时为 $1$。每对同读指针都保持同读，当且仅当 $\beta=0$。
+:::
+
+::: proof
+取两条直线的单位方向 $m,n$。把一根指针反向不改变两次份额，所以可令 $m\cdot x=m\cdot y$。平行指针的份额差为零。其余情形将 $x-y,x+y$ 归一化，得到相互正交的单位向量 $q,p$，且 $q\perp m$。由 $\|x-y\|\|x+y\|\le2$，终份额差至多为 $2t\sqrt{1-t^2}$，其中 $t=|n\cdot q|\le\sin\beta$。此式在 $t=1/\sqrt2$ 之前递增、之后递减。要取到上界，在 $m^\perp$ 内选单位向量 $q$ 使 $n\cdot q=\min(\sin\beta,1/\sqrt2)$，沿 $n$ 在 $q^\perp$ 上的投影取单位向量 $p$，再令 $x=(p+q)/\sqrt2$、$y=(p-q)/\sqrt2$。两者初份额相同，终份额差达到所给最大值。完整证明由 Lean 内核检查。
+:::
+
+`MODEL / ARGUED` 现在回到从 $(m+j)/\sqrt2$ 出发、分别沿单转和双转路线到达的两根指针。在会合点以单转路线的单位角向分量为 $a$，取同时垂直于 $m,a$ 的单位向量 $b$，用共用正交标架 $(m,a,b)$ 读两路。两指针沿 $a$ 的分量分别为 $1/\sqrt2$ 和 $c/\sqrt2$。由经典 RH，零点 $\rho=1/2+i\gamma$ 的凯莱相位 $z_\gamma=1-1/\rho$ 在单位圆上。设仪器在两路上采用相同的标定，沿测量行 $(\Re z_\gamma,\Im z_\gamma,0)$ 取分量的平方，并对首对共轭零点等权平均。正负纵标抵消交叉项，单转减双转的平均读数差为 $(1-c^2)(\Im z_{\gamma_1})^2/2$。`NUM` 用首个正纵标的区间传播该式，所得差介于 $0.00008934780$ 与 $0.00008934783$ 之间。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [凯莱判据](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-fejer-gap) · [首个正纵标的区间](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery) · [谱读数复核](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7329961579)
+
+现在回到腰面，保持一转路线与初始角向指针作为参照，分别观测两种镜像的两转路线。把每种镜像的末端单位角向分量与参照路线的末端单位角向分量比较，取这两个夹角中的较小者。在上面的几何中，两种一转参照给出的两项原始夹角约为 $(0.09489745,0.19033241)$ 弧度和次序相反的一对。任选一个固定的一转参照，反演读数都是较小值 $\delta\approx0.09489745$。前文固定三段路线与第二拐角参照的单次比较给出较大值，其余弦 $47959/48841$ 供延拓读数使用。较小角能确定两转弯路线的哪段长度？固定一转弯参考的角长 $P,Q>0$、总角长 $L=P+Q<\pi$ 与端点余弦 $H=\cos P\cos Q$。用同一初始指针读两种镜像的较小端点夹角 $\delta=E_1-E_2$，其中 $E_1=2\arctan(\tan(P/2)\tan(Q/2))$。令 $c=\cos(L/2)$，$f=\sqrt{(1+H)/2}$，$x=f\cos((E_1-\delta)/2)$，$y=f\sin((E_1-\delta)/2)$。设三段角长为 $A,B,C$，外段同侧取 $\sigma=+1$、异侧取 $\sigma=-1$。旋量乘积给出 $\cos(B-L/2)=c+2g$，其中同侧取 $g=y$、异侧取 $g=x-c$。这给每种符号至多两个 $0<B<L$ 的根。对同侧根取 $d=2\arccos(x/\cos(B/2))$，对异侧根取 $d=2\arcsin(y/\sin(B/2))$。保留实数解 $0\le d<L-B$，两外段由 $(L-B\pm d)/2$ 配成一对。代回旋量坐标即可验证每个保留解都能实现。[四支重建与可行性条件](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317908150)
 
 $\tan(P/2)=1/3$、$\tan(Q/2)=1/8$、$\delta=E_1/500$ 时，按递增次序得到 $B=0.24791204,0.24874327,0.64346783,0.64429906$ 弧度，外段符号依次为 $+,-,-,+$。这个歧义可用另一纬面上的读数解决。把四条角路线放在同一正则纬面 $0<t=f'(u)<1/\sqrt2$，配准角向和子午线标架，以腰面输运 $U(0)$ 为基准读 $U(0)^{-1}U(t)$。在从恒等元连续选取的四元数提升中，量标量部 $W$ 及沿起点子午线的向量分量绝对值 $Z$。逐段相乘得 $W=\cos(tB/2)\cos(t(A-\sigma C)/2)$、$Z=\sin(tB/2)|\sin(t(A+\sigma C)/2)|$。当四根互异且 $0<\delta<E_1$ 时，$W_4>W_1>W_2=W_3$ 且 $Z_3>Z_2$。在上例的 $t=1/2$，三处严格差分别约为 $4.8182,2.8720,4.7816$ 个 $10^{-7}$。所以中段被确定，两外段的交换和整体镜像仍被保留。[全体正则斜率的比较](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318134443) · [空间旋转矩阵复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318636254)
 

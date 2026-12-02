@@ -145,6 +145,158 @@ G.12 给出 $\ell(\eta)/\eta\to6/5$，强凸邻域中的共同返回有 $\ell_0(
 
 若携带的是相干二维内部自旋空间，还须另行规定其在共同静止 Pauli 标架中的传播，除标量相位外，正是[连续空间自旋提升](#ou-body-holonomy-spin-timing)的局部方程；输运和静止存储不引入退相干、额外非标量旋转或与运动自由度的残留纠缠，右子系统保持恒等。此条件给出对任意输入及辅助系统的信道 $\operatorname{Ad}(S_j)\otimes\operatorname{id}_R$，其中 $S_j=\widehat S_0^\dagger\widehat S_j$；其整体符号和标量相位在该信道中消失。于是原 $Z,S_j,Y^{-1},X$ 构造、三阶总体读数和新鲜调用数论证精确复用，且每次仍只有一次前向 $S_j$。经典陀螺方向相等本身不推出这一相干量子接口，也不校准路径叠加实验的相对标量相位。这里建立的是实际停稳测地回路的经典精确实现及所述接口下的条件性复用；圆球圆角回路的结果仍针对其自己的曲线和速度处方，实际量子比特装置仍需独立动力学依据。
 
+## 等钟、等回返的路径次序 {#ou-body-holonomy-path-order}
+
+`ARGUED / MODEL` 正则腰球上的两个实际闭路可以拼出终点、完整时钟剖面和带符号 $\operatorname{Spin}(3)$ 回返都相同的路径。在固定空间一形式的迭代积分中，$AB$ 与 $BA$ 最早在二阶分开，$ABBA$ 与 $BAAB$ 最早在三阶分开。
+
+### 实际几何、共同日程与带符号回返
+
+采用[腰部全测地面及平行子午方向](appendix-a-arc-body-transport.md#ou-actual-off-waist-controls)的正则度量
+
+$$
+g_B=du^2+f(u)^2g_{S^2},\quad |u|<\frac{\pi}{4\sqrt2},\qquad
+f(u)=\frac{\sqrt2\cos(\sqrt2u)-1}{2}>0,\qquad
+r=f(0)=\frac{\sqrt2-1}{2}.
+$$
+
+反射 $u\mapsto-u$ 使腰球 $u=0$ 全测地，且 $f'(0)=0$ 使 $e_0=\partial_u$ 沿腰球平行。在方向球取正交单位向量 $v_0,v_1,v_2$，固定 $0<\epsilon<\pi/4$。以 $P=(0,v_0)$ 为共同注册基点，令 $A$ 依次沿腰球短测地线经过
+
+$$
+v_0,\quad q=\cos\epsilon\,v_0+\sin\epsilon\,v_1,
+\quad z=\cos\epsilon\,v_0+\sin\epsilon\,v_2,\quad v_0.
+$$
+
+令 $Jv_0=v_0,Jv_1=-v_1,Jv_2=-v_2$，取 $B=JA$，方向与腿序由 $J$ 推送。字母表示实际体路径，按时间从左到右读。两三角形除 $P$ 外互不相交，均处于 $v_0\cdot v>0$ 的小凸球帽内。三腿的法向角依次为 $(\epsilon,b,\epsilon)$，其中 $b=\arccos(\cos^2\epsilon)<\pi/2$；实际腿长为 $h=(r\epsilon,rb,r\epsilon)$。它们是实际空间测地线，腰球上的单位外法向为 $N=(0,v)$。腰球的内在曲率为 $r^{-2}$。取其定向使 $A$ 的平行输运角为 $\Omega>0$，Gauss–Bonnet 给出 $\Omega=r^{-2}\operatorname{Area}(A)$。$J$ 保向并固定 $P$，故两回返都固定 $e_0$，并在同一个注册切平面旋转同一角 $\Omega$。
+
+还须确定提升的符号。在同一正则坐标邻域选定适配子午方向的自旋标架，把两回路随 $\epsilon\downarrow0$ 连续缩到常值路径，并从 $+1$ 提升。在腰球上联络保持平行的 $e_0$，所以提升位于同一轴的 $\operatorname{Spin}(2)$ 子群。两条提升投影相同，且连续从同一 $+1$ 出发，因而精确有
+
+$$
+G_A=G_B=G_0,\qquad S_A=S_B=S_0,
+\qquad G_W=G_0^m,\quad S_W=S_0^m\quad(|W|=m).
+\tag{PO1}
+$$
+
+各字的回返映射统一写在 $P$ 的同一个参考标架中。
+
+`MODEL / ARGUED` 对每个字母的三腿复用光滑停稳日程。第 $k$ 腿以 $s_k(t)=h_k\sigma((t-t_k)/d_k)$ 行进，沿用其中的 $\sigma,K_1,K_2,V_*,A_*,\Gamma_*$，取
+
+$$
+d_k=\max\{K_1h_k/V_*,\sqrt{\Gamma_*^3K_2h_k/A_*}\},
+\qquad D=\sum_{k=1}^3d_k.
+$$
+
+每个顶点与字母接头都平滑停稳，速度和各阶导数为零，故时间参数化的路径光滑，空间像分段正则。纵向加速满足原来的速度和固有加速度界。无力矩陀螺的静止端映射仍精确为 (PO1)。 [光滑停稳日程](#ou-body-holonomy-stopped-fermi-walker)在超静态模型 $-c^2dt^2+g_B$ 中，任意两个长度为 $m$ 的正字，在 $0\le t\le mD$ 的每个共同时间具有同一速率 $v(t)$，故其参考钟和移动钟的完整剖面分别为
+
+$$
+t_{\rm ref}(t)=t,\qquad
+\tau(t)=\int_0^t\sqrt{1-v(a)^2/c^2}\,da.
+\tag{PO2}
+$$
+
+法向钟也逐时刻匹配。依序列出全部腿，设当前腿为 $k$，已走法向角为 $\theta_k(t)$，完整腿角为 $\theta_j\in\{\epsilon,b\}$。每腿重置并累加的钟和固定基点势分别为
+
+$$
+C_{\rm leg}(t)=\sum_{j<k}-\log\cos\theta_j
+-\log\cos\theta_k(t),\qquad
+U_P(t)=-\log\bigl(N_P\cdot N_{\gamma_W(t)}\bigr).
+\tag{PO3}
+$$
+
+$J$ 保留弧长、每腿起点的法向内积及 $N_P$，且两字在同一时间处于同一字母内位置，故 (PO3) 中两条剖面对任意同长字都相同。全部内积为正。每完成一个字母，$C_{\rm leg}$ 增加 $-4\log\cos\epsilon>0$，$U_P$ 回到零。
+
+### 归一化顺序积分与四维记录器
+
+在 $A$ 一条腿的内部取一个与 $B$ 不交的小管状邻域，选沿该腿正向坐标 $\xi$ 与非负光滑截断 $\chi$，使 $\int_A\chi\,d\xi>0$，并将 $\widetilde\alpha=\chi\,d\xi$ 零延拓到空间邻域。在 $B$ 的私有腿段同样取 $\widetilde\beta$。一次固定
+
+$$
+\alpha=\frac{\widetilde\alpha}{\int_A\widetilde\alpha},\qquad
+\beta=\frac{\widetilde\beta}{\int_B\widetilde\beta},\qquad
+\int_A(\alpha,\beta)=(1,0),\quad
+\int_B(\alpha,\beta)=(0,1).
+$$
+
+各候选字共用这组无量纲标定。对固定光滑空间一形式 $\omega_1,\ldots,\omega_d$ 定义
+
+$$
+I_{i_1\cdots i_k}(\gamma)=
+\int_{0<t_1<\cdots<t_k<T}
+\omega_{i_1}(\dot\gamma(t_1))\cdots
+\omega_{i_k}(\dot\gamma(t_k))\,dt_1\cdots dt_k,
+\qquad I_\varnothing=1.
+\tag{PO4}
+$$
+
+把这些系数按非交换字组成级数 $\mathcal S_\omega(\gamma)$，则分割积分单纯形得 Chen 拼接式 $\mathcal S(\gamma\delta)=\mathcal S(\gamma)\mathcal S(\delta)$。对已固定的 $(\alpha,\beta)$，记其形式字母为 $X,Y$。由于另一形式在整块上为零，单变量积分给出 $\mathcal S(A)=e^X,\mathcal S(B)=e^Y$，其中同字重复 $k$ 次的系数是 $1/k!$。于是 $I_{\alpha\beta}(AB)=1$、$I_{\alpha\beta}(BA)=0$，虽然这两路径的全部上述钟与完整回返相同。任意固定形式的一次积分只按加法累积，仍无法分辨 $AB/BA$。
+
+$ABBA$ 与 $BAAB$ 对任意固定的空间一形式族都匹配第一、第二阶。对任意上述有限形式族，写两块级数为 $1+a+a_2+\cdots$ 与 $1+b+b_2+\cdots$，下标为齐次次数。$ABBA$ 与 $BAAB$ 的一次项同为 $2(a+b)$，二次项同为
+
+$$
+2(a_2+b_2)+a\otimes a+b\otimes b
++2(a\otimes b+b\otimes a).
+\tag{PO5}
+$$
+
+这是对任意固定形式的恒等式，保留了块内二次积分。用所选局部形式，级数为 $e^Xe^{2Y}e^X$ 与 $e^Ye^{2X}e^Y$，故精确有
+
+$$
+I_{\alpha\beta\alpha}(ABBA)=2,\qquad
+I_{\alpha\beta\alpha}(BAAB)=0.
+\tag{PO6}
+$$
+
+`MODEL / ARGUED` 用 $E_{ij}$ 表示 $4\times4$ 矩阵单位，置 $M_\alpha=E_{12}+E_{34}$、$M_\beta=E_{23}$。数学记录器取 $H(0)=I_4$、右乘方程
+
+$$
+dH=H(M_\alpha\alpha+M_\beta\beta),\qquad
+H_{14}(T)=I_{\alpha\beta\alpha}(\gamma).
+$$
+
+因所有四次矩阵积为零，且唯一非零的三次积为 $M_\alpha M_\beta M_\alpha=E_{14}$，这里没有高阶余项。两块输出分别为 $I_4+M_\alpha,I_4+M_\beta$。按时间从左到右相乘得到
+
+$$
+H_{ABBA}=\begin{pmatrix}1&2&2&2\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix},\qquad
+H_{BAAB}=\begin{pmatrix}1&2&2&0\\0&1&2&2\\0&0&1&2\\0&0&0&1\end{pmatrix}.
+\tag{PO7}
+$$
+
+记录器沿途取样 $\alpha,\beta$。如果允许在 $P$ 重设起点，循环移位两个字母就会交换 $ABBA$ 与 $BAAB$。式 (PO7) 固定起始事件、初值和空间注册。
+
+### 无界字长下没有固定充分的截断阶
+
+取正 Thue–Morse 字 $U_0=A,V_0=B$，递归 $U_{n+1}=U_nV_n,V_{n+1}=V_nU_n$。以 $[w]F$ 表示级数 $F$ 中字 $w$ 的系数，$[a,b]=ab-ba$ 表示交换子。对每个 $n\ge1$，两字长均为 $2^n$，任意固定有限空间形式族的全部迭代积分到次数 $n$ 都相同；对所选 $(\alpha,\beta)$，第一次分离恰在次数 $n+1$，且
+
+$$
+[X^nY]\bigl(\mathcal S(U_n)-\mathcal S(V_n)\bigr)
+=(-1)^{n-1}2^{(n-1)(n-2)/2}\ne0.
+\tag{PO8}
+$$
+
+给出保留块内积分的证明。记 $P_n=\mathcal S(U_n),Q_n=\mathcal S(V_n),D_n=P_n-Q_n$。拼接式给出
+
+$$
+D_{n+1}=P_nQ_n-Q_nP_n=D_nQ_n-Q_nD_n.
+$$
+
+$D_1$ 没有一次项，二次项为 $[a,b]$，若 $D_n$ 的最低次数至少为 $n+1$，则上式中的常数项抵消，其余乘积的次数至少为 $n+2$。这证明对任意固定形式族的共同低阶部分。对局部形式，$(Q_n)_1=2^{n-1}(X+Y)$。若 $d_n=(D_n)_{n+1}$，则
+
+$$
+d_1=[X,Y],\qquad d_{n+1}=2^{n-1}[d_n,X+Y].
+$$
+
+两字各含 $2^{n-1}$ 个 $A$，故纯 $X$ 系数相同。设 $c_n=[X^nY]d_n$，则右乘产生的纯 $X^{n+1}$ 项为零，左乘只贡献 $-2^{n-1}c_n$。从 $c_1=1$ 得 (PO8)，也证明此前各次相同而该次非零。因而对任意固定阶 $k$，取 $n\ge\max(1,k)$，便有实际不同的路径同时匹配端点、(PO1)–(PO3) 及全部至 $k$ 阶的固定形式积分。路径留在同一个球帽内。长度与历时都是单块值的 $2^n$ 倍。该障碍也适用于矩阵积超过 $k$ 次即为零的记录器。
+
+### 等价范围、出处与 TFT 接口
+
+换元表明保向重参数化保持 (PO4)，静止区间的贡献为零。给定指标序列 $i_1,\ldots,i_k$，可用联络 $\sum_{j=1}^k E_{j,j+1}\omega_{i_j}$ 的输运矩阵第 $(1,k+1)$ 项读取该积分。唯一有贡献的乘积依次使用 $k$ 个相邻矩阵单位。若光滑同伦的微分秩至多为一，拉回到同伦矩形的联络曲率为零。矩形上的平坦输运与常值端点轨迹使两条路径的该项相同。因而 (PO6) 和 (PO8) 的非零差也区分各自的固定端点薄同伦类。
+
+Chen 拼接与有界变差路径的签名背景见 Hambly–Lyons，*Uniqueness for the signature of a path of bounded variation and the reduced path group*，*Annals of Mathematics* **171** (2010), 109–167，[DOI:10.4007/annals.2010.171.109](https://doi.org/10.4007/annals.2010.171.109)。相关的 $k$-二项 Thue–Morse 分离归于 Ochsenschläger，见 Lejeune–Leroy–Rigo，[arXiv:1812.07330，Lemma 30](https://arxiv.org/abs/1812.07330)，*JCTA* **176** (2020), 105284，[DOI:10.1016/j.jcta.2020.105284](https://doi.org/10.1016/j.jcta.2020.105284)。该引理计数散布子序列。式 (PO8) 还包含带阶乘分母的块内积分。
+
+与[逐段等钟的地址 55 闭路](appendix-g-s-arc-common-native-readout.md#ou-actual-rational-loop-order-address)、[四顶点五边的最小非交换回返图](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-theta-minimal-spin-carrier)相比，这里的回返矩阵本身已相同。[相干中心转移](appendix-a-actual-normal-frame-dynamics.md#ou-actual-central-transfer)保留投影标架遗漏的符号，本节连该符号也匹配。[有限 Stokes 的有向传递检验](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-right-bend-redshift-potential)读取一形式的闭路周期；(PO5) 进一步令任意固定一形式的一、二阶读数同时相同。
+
+在后面的[精确旗标 TFT 恒等式 (FP3)](#ou-body-holonomy-finite-phase-parity)中，在原相干自旋接口下保持同一个算术基础律、校准、槽目标与注册基，等长字的共同 $G=G_0^m$ 给出相同的整个 $\Theta_G$，包括任意辅助系统上的作用。其 $R_G=[x]_\times[y]_\times^{\mathsf T}G[z]_\times/8$ 通过 $G$ 依赖路径。故即使[全局七个线性均值](#ou-body-holonomy-seven-linear-global)恢复完整带增益矩阵，也不能区分本节的两条历史；(PO7) 增加的是沿途记录。冻结经典临界线定理 [@thm-ou-ch03-imported-rh] 为算术律提供 $\operatorname{Re}\rho=1/2$。式 (PO1)–(PO8) 使用实际度量、腰球对称性和指定日程。 [共同 RH 算术问题](https://github.com/the-omega-institute/trureturing-books/issues/3967)
+
+[三标记读数](#ou-body-holonomy-path-fed-parity)把这里的局部形式直接用于设置三个槽，将 (PO6) 转成仅公开总旗标的精确有限实验。
+
 ## 固定路线对与调用数定理 {#ou-body-holonomy-call-theorem}
 
 沿用 G.12 的实际一次、两次正交路线及共同直达返回，固定 $X=1$、$M=Y=1/10$。在每个尺度 $\eta$ 固定登记的两备择 $G_1,G_2$。选已知正交单位向量 $v,w$，使 $n=v\times w=L^{-1}d/\|L^{-1}d\|$。固定容许的 $\lambda>0$，在前向复合 $XY^{-1}(S_jZ)$ 中取 $y_0=v,z_0=w$，即左系数 $x=\lambda w$、$y=\lambda v$、$z=\lambda w$，中槽标签求逆前的右相位仍全为 $\pi/2$。这些相位对两备择相同。设
@@ -364,6 +516,85 @@ $$
 
 冻结经典 RH [@thm-ou-ch03-imported-rh] 提供实际零点的临界线输入；[固定频率 Landau 公式](appendix-c.md#尖截断的陆道和)随后给
 $m_p(T)=a_T\ell_p+O(e_T)$。因此充分高截窗的三个左校准坐标均非零，且 $|m_p(T)|\asymp a_T\asymp1/\log T$。例如固定 $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ 后，充分高的 $T$ 对每个单位方向 $q$ 都允许 $c=\lambda q$，因为 $\sum_p|q_p|\le\sqrt3$。在某个具体有限 $T$，仍须用 (FP1) 校准，不能用渐近主项替代 $m_p(T)$。非零性和尺度来自算术估计；(FP2)–(FP3) 的消去是有限概率代数。第 15 章的[共享三槽零点反例](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)与[原生地址的 Walsh 压缩](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression)分别改变槽间依赖或记录地址字符；这里保留独立基础槽，新增的是控制相位后仅记录一个总符号的精确选择。
+
+### 三个沿途标记驱动三槽读数 {#ou-body-holonomy-path-fed-parity}
+
+`ARGUED / MODEL` 将 (PO6) 的三阶顺序积分接入 (FP3) 的槽系数，可在 $ABBA/BAAB$ 的等钟、等完整自旋回返对上精确读出其最早分离的固定空间形式阶数。这里采用共同校准的私有局部传感器和固定在 $P$ 的双比特自旋寄存器。沿途传感器保存三个按时间排序的标记，回返后依次设置 $Z,Y^{-1},X$，仅公开总旗标及最终量子输出。
+
+**共同抽样与顺序矩。** 在 (PO4) 中选择互为 $J$ 镜像的 $\alpha,\beta$，沿各自路径均非负。对任一长度为 $m$ 的正字 $W$，令 $a_W(t)=\alpha(\dot\gamma_W(t))$、$b_W(t)=\beta(\dot\gamma_W(t))$。共同逐字日程使 $a_W+b_W$ 是与字无关的同一个函数，且积分为 $m$。独立抽取三个时刻，使用共同密度 $\rho(t)=(a_W(t)+b_W(t))/m$，再排序为 $t_1<t_2<t_3$。密度连续，重合事件概率为零。在 $a_W>0$ 处标 $A$，在 $b_W>0$ 处标 $B$。零密度点任意赋标。对排序后的标记 $L_1,L_2,L_3$，置 $r_1=\mathbf1_{L_1=A}$、$r_2=\mathbf1_{L_2=B}$、$r_3=\mathbf1_{L_3=A}$，则
+
+$$
+q_W=\mathbb E(r_1r_2r_3)
+=\frac{6}{m^3}I_{\alpha\beta\alpha}(\gamma_W),
+\qquad q_{ABBA}=\frac3{16},\quad q_{BAAB}=0.
+\tag{PF1}
+$$
+
+排序密度为 $6\prod_i\rho(t_i)$。乘上三个标记指示函数后，其分子依次变为 $a_W(t_1)b_W(t_2)a_W(t_3)$，故 (PF1) 直接由 (PO4) 得出。$ABBA$ 中首尾两个 $A$ 各贡献 $1$，中间两个 $B$ 总共贡献 $2$，给出 (PO6) 的 $2$。同一传感器、归一化、时间密度与起点用于两条路径。
+
+**条件槽与完整信道。** 固定左素数 $p$ 及其注册轴 $e$，记 $\mu=m_p(T)$，两条路径使用同一有限基础律与校准。在第 $i$ 个槽令
+
+$$
+\Pr(F_i=f\mid\varepsilon,L_1,L_2,L_3)
+=\frac{1+f\operatorname{sgn}(\mu)r_i\varepsilon_p}{2},
+\qquad \operatorname{sgn}(0)=0.
+\tag{PF2}
+$$
+
+这就是 (FP1) 的单坐标目标 $c_i=|\mu|r_i e/a_T$。当 $\mu\ne0,r_i=1$ 时恰取可行域边界，条件概率为 $0$ 或 $1$。$r_i=0$ 或 $\mu=0$ 时用私有公平符号。零点、偏移、开关和辅助随机数在各槽独立抽取，并独立于路径、时刻和输入。给定三个标记后，各槽满足 (FP3) 的条件独立律。中槽先定义 $F_2$ 再逆转全部六相位。寄存器在路径运行期间保持恒等演化，回返后以共同正时长 $\delta_{\rm nat}$ 执行三个原生槽。
+
+由 (FP2)，每槽符号加权 Bloch 块为 $|\mu|r_i[e]_\times/2$，中槽取其转置。因为 $[e]_\times[e]_\times^{\mathsf T}[e]_\times=[e]_\times$，条件于标记和总旗标 $F=F_1F_2F_3=f$ 的信道为
+
+$$
+\mathcal C_{r,f}(A)=\mathcal D_4(A)
++f\frac{|\mu|^3r_1r_2r_3}{8}
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A).
+\tag{PF3}
+$$
+
+先条件于标记使用槽独立性，再平均 (PF1)，便得到任意输入及辅助系统上的完整输出
+
+$$
+\begin{aligned}
+\Upsilon_W(A)&=\frac12\sum_{f=\pm1}|f\rangle\langle f|\otimes
+\left[\mathcal D_4(A)+f d_W
+(\mathscr L_{[e]_\times}\otimes\mathcal D)(A)\right],\\
+d_W&=\frac{|\mu|^3q_W}{8}
+=\frac{3|\mu|^3}{4m^3}I_{\alpha\beta\alpha}(\gamma_W),\\
+d_{ABBA}&=d=\frac{3|m_p(T)|^3}{128},\qquad d_{BAAB}=0.
+\end{aligned}
+\tag{PF4}
+$$
+
+总旗标对任意输入公平，丢弃它后得到 $\mathcal D_4$。三个时刻的联合律与路径无关，(PO1)–(PO3) 的回返与完整钟剖面也分别相同。(FP2) 还使给定标记的原生标签均匀。寄存器的总固有时和参考时均为 $t_{\rm p}+mD+3\delta_{\rm nat}+t_{\rm r}$，载体的固有时为 $t_{\rm p}+\int_0^{mD}\sqrt{1-v(t)^2/c^2}\,dt+3\delta_{\rm nat}+t_{\rm r}$。这些时间均独立于标记和原生标签。模型规定私有传感、缓存与设置在该共同日程内完成，观察者只取得总旗标和最终输出。共同固定调用数保留总时间相等。
+
+**一个可精确提取的三值实验。** 取单位轴 $a,b$ 使 $e\times a=b$，令已知 $Q$ 的 Bloch 旋转为绕 $e$ 转 $\pi/2$。左寄存器在 $f=+1$ 时的条件信道是 $Q\circ\Psi_d$，其中 $\Psi_d$ 在 $(a,b,e)$ 上的 Bloch 矩阵为 $\operatorname{diag}(d,d,0)$。它是 Pauli 混合，$I,\sigma(e),\sigma(a),\sigma(b)$ 的概率依次为 $1/4+d/2,1/4-d/2,1/4,1/4$。$f=-1$ 时在输出额外共轭 $\sigma(e)$。因此先抽取
+
+$$
+P_d(+)=\frac14+\frac d2,\qquad
+P_d(-)=\frac14-\frac d2,\qquad P_d(0)=\frac12
+\tag{PF5}
+$$
+
+即可用与路径无关的处理精确模拟 (PF4)。$+$、$-$ 选择前两个 Pauli 操作，$0$ 时公平选择后两个，再产生公平旗标、作相应共轭并施加 $Q$ 与右侧退极化。这里 $0\le d\le3/(16\pi^3)<1/2$，因为 $|m_p(T)|\le2/\pi$，所有概率合法。反过来，每次制备左寄存器与辅助比特的 Bell 态，使用公开旗标撤销共轭和 $Q$，作 Bell 测量，并把 $\sigma(a),\sigma(b)$ 的两项合并为 $0$，便精确取得 (PF5)。右寄存器可制备为 $I_2/2$。这一制备和读出给出实际可访问的三值变量。
+
+**任意有限调用数的最优风险。** 每次重新独立抽取三个时刻和全部算术随机量，保持未知路径固定。模拟器把至多 $n$ 次调用的任意辅助系统、纠缠、适应性操作与停止规则化成 $P_d^{\otimes n}$ 或 $P_0^{\otimes n}$ 的共同处理，停止后可填入未使用的样本。Bell 实验逐次取得全部三值样本，故数据处理界达到等号。最优等先验平均错误率恰为
+
+$$
+\begin{aligned}
+R_n^*&=\frac{1-\operatorname{TV}(P_d^{\otimes n},P_0^{\otimes n})}{2}\\
+&=\frac12\sum_{k_++k_-+k_0=n}
+\frac{n!}{k_+!k_-!k_0!}\,4^{-(k_++k_-)}2^{-k_0}
+\min\{1,(1+2d)^{k_+}(1-2d)^{k_-}\}.
+\end{aligned}
+\tag{PF6}
+$$
+
+特别地 $R_0^*=1/2$、$R_1^*=1/2-d/4$。将三值变量记为 $+1,-1,0$ 后，两种均值为 $d,0$。以 $d/2$ 为样本均值阈值，Hoeffding 给出 $R_n\le\exp(-nd^2/8)$。另一方面 $\chi^2(P_d\Vert P_0)=2d^2$，所以 $\operatorname{TV}\le\tfrac12\sqrt{(1+2d^2)^n-1}$。对固定 $0<\delta<1/2$，后一个界要求 $n\ge\log(1+4(1-2\delta)^2)/\log(1+2d^2)$，前一个界给出充分预算 $n\ge8\log(1/\delta)/d^2$。故 $d\downarrow0$ 时所需调用数恰为 $\Theta(d^{-2})$。$d=0$ 时每个预算的风险均为 $1/2$，$d>0$ 时任意有限预算的两种律仍有共同支撑，零错误需无限预算，$\delta\ge1/2$ 时零调用即足。
+
+**有限算术起点与尺度。** [正零点证书](appendix-a-window-cutoffs-and-path-memory.md#ou-app-two-axis-weight-recovery)给出前两个简单零点并穷尽 $285$ 以下的正零点，故 $N(15)=1$。用[首个零点的区间](ch03-s04-s04-prime-frequency-clock-filters.md#ex-ou-first-two-ordinates-prime-certificate) $14.134725139<\gamma_1<14.134725145$，取 $p=2$，得到 $m_2(15)=(2/\pi)\cos(\gamma_1\log2)\approx-0.59292196$、$d\approx0.00488544$，均四舍五入至所示位数。冻结经典 RH [@thm-ou-ch03-imported-rh] 提供临界线输入，[固定频率 Landau 公式](appendix-c.md#尖截断的陆道和)与[零点计数及归一化](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)给出 $m_p(T)=a_T\ell_p+O(e_T)$，其中 $\ell_p=-2\log p/(\pi\sqrt p)\ne0$、$e_T=o(a_T)$、$a_T\sim1/\log T$。固定 $p$ 和路径对时，$d\sim3|\ell_p|^3a_T^3/128$，固定目标错误率的调用阶数为 $(\log T)^6$。某坐标恰有 $m_p(T)=0$ 时，该坐标的信道就是基线。
+
+这项推导把[路径顺序结果](https://github.com/the-omega-institute/trureturing-books/pull/5786)的显式顺序矩与[三槽旗标恒等式](https://github.com/the-omega-institute/trureturing-books/pull/5674)复合。[终端矩阵的七均值恢复](https://github.com/the-omega-institute/trureturing-books/pull/5756)读取共同终端旋转，这里的槽系数则由沿途标记提供。精确模拟与提取属于环境参数化信道方法，见 Wilde、Berta、Hirche 与 Kaur，*Amortized Channel Divergence for Asymptotic Quantum Channel Discrimination*，[第 VII.2 节，式 (239)–(249)](https://arxiv.org/html/1808.01498#S7.SS2)，[DOI 10.1007/s11005-020-01297-7](https://doi.org/10.1007/s11005-020-01297-7)。TFT 工作稿 [*Ordered Rotor Attention on Lifted Affine Triples*，第 3–4 节](https://github.com/the-omega-institute/ternion-field-transformer/blob/abf01150ec56e2dd57547e9f79a4cd697df868dc/paper/main.tex#L103)研究监督学习中的有序旋子更新。本节的量子寄存器、私有传感器、存储和共同日程属于明确的 `MODEL` 假设，(PF1)–(PF6) 给出这些假设下的数学结论。[共同研究问题](https://github.com/the-omega-institute/trureturing-books/issues/3967)
 
 ### 一个注册恒等参考校准全部九个矩阵元 {#ou-body-holonomy-single-reference}
 

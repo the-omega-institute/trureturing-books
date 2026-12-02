@@ -1,6 +1,6 @@
 # I.6 CM Multilevel Elimination and Signed Gamma Comparison
 
-The [cell Schur reduction](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur) leaves an inverse-operator cost between finite-cell positivity and continuous Weil positivity. Enlarging the finite space must also update the remaining operator. This page derives the complete two-level elimination identity and certifies the corrected $5/8$ Gamma comparison in a $2048$-cell probe; the continuous remainder still needs separate control. All continuous arguments below are manual derivations (`ARGUED`); finite computation is not Lean verification.
+The [cell Schur reduction](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur) leaves an inverse-operator cost between finite-cell positivity and continuous Weil positivity. Enlarging the finite space must also update the remaining operator. This page derives the complete two-level elimination identity, certifies the corrected $5/8$ Gamma comparison in a $2048$-cell probe, then uses finer probes to exclude every scalar Gamma sufficient certificate for this fixed split. It then retains the signed inverse response and applies the Gamma bound only to a trial solve's complete residual, giving another sufficient condition for a continuous lift. All continuous arguments below are manual derivations (`ARGUED`); finite computation is not Lean verification.
 
 We study the length-ten CM form, retaining the complete Gamma kernel, all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$, without assuming RH or CM zero location. Its status differs from the [RH and Dirichlet GRH verification](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) discussed in Chapter 3, whose baseline is the compact edition of about $76\,000$ lines and the Brox and Rubinstein simplifications: a new certificate at finite support does not extend to general Hecke, Dedekind or Artin GRH, or prove zero simplicity.
 
@@ -125,7 +125,7 @@ $$
 
 The first line uses symmetric row sums; the second uses both row and column sums. Since $L_0^{-1}=Z_0(L_0Z_0)^{-1}$, the last line bounds $L_0L_0^*$ below by more than the entire error, proving $A_\sigma\succ0$. These are factor budgets in the stated rational coordinates, not a continuous operator gap. Neither numerical eigenvalues nor numerical quadrature enter acceptance.
 
-## The Two Bounds Still Needed for a Continuous Lift {#sec-ou-appb-cm-multilevel-lift}
+## Continuous Sufficient Conditions and Their Scalar Obstruction {#sec-ou-appb-cm-multilevel-lift}
 
 Let $A_h$ be the operator associated with the complete Gamma form restricted to $Q_{1024}\mathcal H_{10}$. The zero-cell-mean Robin bound gives $A_h\succeq\tau_0(\pi\cdot1024/10)I\succ0$, without a strict Fourier cutoff. A precise sufficient condition for lifting the finite certificate to the complete length-ten form is
 
@@ -134,7 +134,7 @@ E_\infty\succeq\frac58A_h,\qquad
 S_2-\frac85R_2^*A_h^{-1}R_2\succeq0.
 $$
 
-These continuous conditions remain unproved; they are not consequences of the preceding finite computation. Together with $H\succ0$, the first makes $D$ strictly positive by a bounded invertible block-triangular transformation. For $r\in Q_{1024}\mathcal H_{10}$, square completion gives
+These are continuous sufficient conditions, not consequences of the preceding finite computation; the obstruction below shows they cannot hold together for this fixed split. If the first holds, then together with $H\succ0$ it makes $D$ strictly positive by a bounded invertible block-triangular transformation. For $r\in Q_{1024}\mathcal H_{10}$, square completion gives
 
 $$
 \langle r,E_\infty^{-1}r\rangle
@@ -231,5 +231,176 @@ $$
 \end{aligned}
 $$
 
-The second continuous condition is therefore reduced to finite matrix acceptance with explicit error budgets. This page has not supplied a trial $Z$, complete residual Gram and margin that pass it. The first, signed continuous Schur comparison also remains unproved. Both are required before deducing complete length-ten Weil positivity; CM zero localization for arbitrary support and a complete human proof independent of the existing Dirichlet GRH proof still require their own arguments.
+This inverse-cost enclosure remains valid. For the fixed coarse space and retained details here, however, the obstruction below shows that more accurate residual integration cannot make the two sufficient conditions hold together.
+
+### Why the Fixed Split Excludes Every Scalar Gamma Certificate {#sec-ou-appb-cm-signed-gamma-scalar-obstruction}
+
+The finite $5/8$ comparison retains every arithmetic sign but tests only one detail level. A finer variational probe gives a different conclusion: for the fixed $P_{256}/P_{1024}$ split, no positive scalar satisfies both conditions
+
+$$
+\nexists\theta>0:\qquad
+E_\infty\succeq\theta A_h,
+\qquad S_2-\theta^{-1}\mathsf C\succeq0.
+$$
+
+This remains a manual derivation (`ARGUED`), with its finite part supported by the [integer inputs, rational kernel enclosures and exact acceptance](https://github.com/the-omega-institute/trureturing-books/issues/5765). The kernel enclosures retain the complete Gamma energy, all $322$ signed arithmetic terms and the primitive corrections at $25,625,15625$. Neither floating eigenvalues nor numerical quadrature enter acceptance.
+
+**The inverse cost requires $\theta>3/4$.** Take the coarse vector $x$ in the acceptance input and put $u=(\iota-W_2)x$. In orthonormal cell coordinates, choose a rational candidate $\widetilde u\in P_{1024}\mathcal H_{10}$ with the same coarse projection. Rational factors verify $\mathsf T_{1024}\succeq\eta I$, hence $H\succeq\eta I$, where $\eta=1/100000$. Write
+
+$$
+\begin{aligned}
+e&=(P_{1024}-P_{256})\mathcal L\widetilde u,&
+\sigma&=\mathfrak w(\widetilde u),&
+d&=\|e\|/\eta,\\
+\|\widetilde u-u\|&\le d,&
+0&<\sigma-\|e\|^2/\eta
+ \le x^*S_2x\le\sigma.
+\end{aligned}
+$$
+
+These bounds follow from the finite $H$-equation residual and square completion, covering the solve error. Now take a rational probe $v\in(P_{4096}-P_{1024})\mathcal H_{10}$. Let $\beta<128$ be the certified rational absolute row-sum upper bound for the complete cell compression, so $\|\mathsf T_{4096}\|\le\beta$; this bound applies only to the finite compression, not the unbounded continuous operator $\mathcal L$. Since $v\in P_{4096}$ and $\widetilde u-u\in P_{1024}$, the Gamma inverse variational formula gives
+
+$$
+\begin{aligned}
+\ell&=2\operatorname{Re}\langle v,\mathcal L\widetilde u\rangle
+        -\mathfrak g(v),\\
+x^*\mathsf Cx&\ge\ell-2\beta\|v\|d
+ >\frac34\sigma\ge\frac34x^*S_2x>0.
+\end{aligned}
+$$
+
+The exact program accepts the strict inequality using rational intervals, including norm upper bounds and all solve errors. The second sufficient condition therefore requires $\theta>3/4$. This is a variational lower bound on inverse cost; it neither substitutes a projected residual for a complete residual upper bound nor requires assembling the complete residual Gram.
+
+**The signed Schur comparison requires $\theta<7/10$.** Choose a separate rational vector $y\in(P_{2048}-P_{256})\mathcal H_{10}$ and put $v_0=Q_{1024}y$. Square completion on the finite detail block $H$ shows that the first sufficient condition would imply $\mathfrak w(y)\ge\theta\mathfrak g(v_0)$. The same exact acceptance gives
+
+$$
+\mathfrak g(v_0)>0,\qquad
+\theta\le\frac{\mathfrak w(y)}{\mathfrak g(v_0)}<\frac7{10}.
+$$
+
+The incompatible bounds exclude every positive scalar Gamma sufficient certificate for this fixed split, including $\theta=5/8$. The finite $2048$-cell $5/8$ comparison remains valid; the new obstruction uses $4096$-cell directions it did not test. It proves neither that either condition is individually impossible nor that the complete Weil form has a negative direction.
+
+This obstruction concerns the sufficient conditions that replace the entire inverse cost by $\theta^{-1}\mathsf C$. A trial solve for the signed operator, followed by a bound on its remaining error, can retain the actual response in different coarse-cell directions. We now derive this alternative condition and its complete residual.
+
+### Applying the Gamma Bound Only to the Signed Solve Residual {#sec-ou-appb-cm-signed-residual-certificate}
+
+Let $N>256$ be divisible by $256$, let $J_N$ isometrically embed $P_N-P_{256}$, and put $T_N=I-P_N$. Redefine all retained blocks rather than carrying over the remaining operator from a smaller split:
+
+$$
+\begin{aligned}
+H_N&=J_N^*\mathcal L J_N,& C_N&=J_N^*\mathcal L\iota,\\
+U_N&=\iota-J_NH_N^{-1}C_N,&
+S_N&=M-C_N^*H_N^{-1}C_N,\\
+F_N&=T_N\mathcal L J_N,& R_N&=T_N\mathcal L U_N,\\
+E_N&=D_N-F_NH_N^{-1}F_N^*.
+\end{aligned}
+$$
+
+Assume $H_N\succ0$. Here $D_N$ is the operator associated with the complete closed form restricted to $T_N\mathcal H_{10}$; $A_N$ is the Gamma form operator on the same space. Since the columns of $J_N$ belong to $\operatorname{Dom}\mathcal L$, $F_N$ is bounded, and the finite-rank correction leaves the operator domain of $D_N$ unchanged.
+
+Assume further that the continuous lower bound $E_N\succeq\gamma I$ has been proved independently, where $\gamma>0$. Then $E_N^{-1}$ is bounded. For any finite-column map $Z:\mathbb C^{256}\to\operatorname{Dom}E_N$, define
+
+$$
+\begin{aligned}
+\mathcal E_Z&=R_N-E_NZ,\\
+\mathsf J_Z&=Z^*R_N+R_N^*Z-Z^*E_NZ.
+\end{aligned}
+$$
+
+Expand $\mathcal E_Z^*E_N^{-1}\mathcal E_Z$ and use $E_N^{-1}E_NZ=Z$ to obtain the exact identity and two-sided bounds:
+
+$$
+\begin{aligned}
+R_N^*E_N^{-1}R_N
+ &=\mathsf J_Z+\mathcal E_Z^*E_N^{-1}\mathcal E_Z,\\
+\mathsf J_Z&\preceq R_N^*E_N^{-1}R_N
+ \preceq\mathsf J_Z+\gamma^{-1}\mathcal E_Z^*\mathcal E_Z.
+\end{aligned}
+$$
+
+The columns of $R_N$ need not belong to $\operatorname{Dom}E_N$. If one also has the closed-form comparison $E_N\succeq\alpha A_N$ and $A_N\succeq aI$, where $\alpha,a>0$, then $\gamma=\alpha a$ is available, with the sharper remainder bound $\mathcal E_Z^*E_N^{-1}\mathcal E_Z\preceq\alpha^{-1}\mathcal E_Z^*A_N^{-1}\mathcal E_Z$; no commutation is required. Such a comparison amplifies only the residual, while $\mathsf J_Z$ retains the main signed inverse response. The general certificate needs only the continuous gap $\gamma$, without first proving a relative Gamma comparison. Square completion on the finite details and continuous complement gives the full form's coarse Schur matrix $S_N-R_N^*E_N^{-1}R_N$. Under the stated positivity assumptions,
+
+$$
+S_N-\mathsf J_Z-\gamma^{-1}
+                 \mathcal E_Z^*\mathcal E_Z\succeq0
+$$
+
+therefore suffices for nonnegativity of the complete length-ten Weil form. This conditional derivation does not prove the continuous gap itself.
+
+**A noncommuting example by hand.** Take
+
+$$
+\begin{aligned}
+A&=\begin{pmatrix}16&0\\0&32\end{pmatrix},&
+E&=\begin{pmatrix}8&4\\4&32\end{pmatrix},\\
+r&=\begin{pmatrix}0\\4\end{pmatrix},&
+z&=\begin{pmatrix}-1/16\\1/8\end{pmatrix},& s&=\frac34.
+\end{aligned}
+$$
+
+The matrices $E$ and $A$ do not commute, but $E\succeq(2/5)A$: the difference has first leading principal minor $8/5$ and determinant $368/25$, both positive. Requiring a positive scalar $\theta>0$ to satisfy $E\succeq\theta A$ and $s\ge\theta^{-1}r^*A^{-1}r$ fails. The first coordinate of the former forces $\theta\le1/2$, whereas $r^*A^{-1}r=1/2$ makes the latter require $\theta\ge2/3$. The signed trial solve instead gives
+
+$$
+\begin{aligned}
+r^*E^{-1}r&=\frac8{15},&
+\mathsf J_z&=\frac{17}{32},&
+r-Ez&=\begin{pmatrix}0\\1/4\end{pmatrix},\\
+\mathsf J_z+\frac5{32}\|r-Ez\|^2
+ &=\frac{277}{512}<\frac34.
+\end{aligned}
+$$
+
+Thus the directional residual condition can pass for the same $s$ even when every global scalar Gamma certificate fails. This compares methods in finite dimensions; it does not certify the actual CM operator.
+
+**The complete residual and its error measure.** Take $m>N$ divisible by $N$ and choose the columns of $Z$ in $P_m-P_N$. These step functions belong to $\operatorname{Dom}E_N$, with $D_NZ=T_N\mathcal L Z$. Put
+
+$$
+\begin{aligned}
+V_Z&=U_N-Z+J_NH_N^{-1}F_N^*Z,\\
+\mathcal K_Z&=\mathcal L V_Z=(a_0I+V)V_Z+\mathcal G V_Z,\\
+\mathcal E_Z&=T_N\mathcal K_Z,\\
+\mathcal E_Z^*\mathcal E_Z
+ &=\mathcal K_Z^*\mathcal K_Z
+   -(P_N\mathcal K_Z)^*(P_N\mathcal K_Z).
+\end{aligned}
+$$
+
+The last term in $V_Z$ is essential: it restores exactly $F_NH_N^{-1}F_N^*Z$. After combining the jumps of $V_Z$ at shared boundaries, the complete Gamma action is still the jump sum with kernel $\Phi(t)=\operatorname{sgn}(t)\log\coth(|t|/4)$. The existing [complete Gram integral decomposition](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-integrals) applies to this new cell space, but must be recomputed at its new boundaries while retaining every signed arithmetic cross term. This requires only $V_Z\in\operatorname{Dom}\mathcal L$, not $\operatorname{Dom}\mathcal L^2$. Every finitely projected residual Gram is only a lower bound on the complete Gram; an exact Galerkin solve still leaves the unprojected residual to control.
+
+For $N=2048$, we have $\pi N/10>640$. The Robin bound and termwise rational lower bounds give
+
+$$
+\begin{aligned}
+\sum_{j=0}^{2047}
+ \frac{16\cdot640^2}{(2j+1)((2j+1)^2+4\cdot640^2)}
+ &\ge\frac{8378389490217}{500000000000}>\frac{67}{4},\\
+A_{2048}&\succeq\tau_0(\pi\cdot2048/10)I\succ\frac{67}{4}I.
+\end{aligned}
+$$
+
+The first line can be checked by rounding each summand down to a multiple of $10^{-12}$ before summing. The complete Gamma tail is retained. A separate proof of $E_{2048}\succeq(5/8)A_{2048}$ would give $E_{2048}\succeq(335/32)I$, allowing residual coefficient $c=32/335$. The weaker floor $A_{2048}\succeq16I$ would give $1/10$. Proving this continuous gap directly also suffices; it is weaker than the relative Gamma comparison.
+
+Finite-precision acceptance follows the preceding Gamma trial-solve argument. Suppose
+
+$$
+\begin{aligned}
+S_N&\succeq\underline S,&
+\mathsf J_Z&\preceq\widehat J+\varepsilon_JI,\\
+\mathcal E_0^*\mathcal E_0&\preceq\widehat\Gamma,&
+\|\mathcal E_0\|&\le b,&
+\|\mathcal E_Z-\mathcal E_0\|&\le\varepsilon_E.
+\end{aligned}
+$$
+
+All norms map the orthonormal coarse-cell coefficient space into the complete $L^2$ space. With $c=\gamma^{-1}$, the sufficient condition is
+
+$$
+\underline S-\widehat J-c\widehat\Gamma
+ -\bigl(\varepsilon_J+c(2b\varepsilon_E+\varepsilon_E^2)\bigr)I
+ \succeq0.
+$$
+
+One may define $Z$ as the rational step candidate itself, without proving proximity to an ideal trial solve: the identity holds for every such $Z$. The solves for $H_N^{-1}C_N$ and $H_N^{-1}F_N^*Z$, and the kernel integrals, still need error enclosures. Because $\mathcal L$ is unbounded, an error bound on $V_Z$ in $L^2$ alone is insufficient. Errors in the same step space must be controlled by the complete action Gram $(\mathcal L\iota_m)^*(\mathcal L\iota_m)$, together with kernel approximation error.
+
+This gives the exact acceptance condition when retaining all signed details in $P_{2048}-P_{256}$ and using a trial solve in $P_{4096}-P_{2048}$. The complete continuous residual-Gram upper enclosure, the required continuous gap and the stronger continuous $5/8$ comparison remain unproved here. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof still require their own arguments.
 
