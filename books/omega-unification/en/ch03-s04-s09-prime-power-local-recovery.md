@@ -292,6 +292,61 @@ Substituting continuous peaks for grid points gives a two-sided bound $|R|/A<5.1
 
 Using this arithmetic prediction on routes of the minimal arc body calls for independently measured route durations and calibration of the directed observation axis, the conversion to positive lag and the multiplicity-weighted spectral response. One ray class can contain opposite directed endpoints, so a directed reading uses the calibrated axis. The constant-speed law for equal arc lengths constrains the arc-length parametrization. Predicting joint peak shifts also requires the joint observation law for shared or independently redrawn spectral samples. [Directed endpoints and projective readings](appendix-a-cayley-label-information.md#ou-cayley-squared-orthogonal-projections)
 
+<a id="prime-local-shared-phase-clock-residual"></a>
+
+**How often does shifting the grid reverse the clock residual?** `MODEL` Use the same three labeled peaks, windows, and positive affine clock as above. Draw one phase $\theta$ uniformly on $[0,1)$ per scan. In each window select the highest exact reading on the same grid $h(\mathbb Z+\theta)$ with $h=10^{-5}$. Write $g_n=h(k_n+\theta)$ and $u_n=b+Ag_n$ for $n=2,3,4$. The clock fitted at 2 and 3 has gain $\widehat A=(u_3-u_2)/L$, with $L=\log(3/2)$ and $\alpha=\log2/L$. For $d_{ij}=k_i-k_j$ the held-out residual at 4 satisfies
+
+$$
+R/A=h(d_{42}-\alpha d_{32}),\qquad
+R/\widehat A=Ld_{42}/d_{32}-\log2.
+$$
+
+`ARGUED / CERT` At full spectrum the symmetric peak in each window is centered at $\ell_n=\log n$. Apart from ties of probability zero, $k_n=\lfloor\ell_n/h+1/2-\theta\rfloor$. At phase zero the three indices are $(69315,109861,138629)$. Each falls by one at $\tau_n=\{\ell_n/h+1/2\}$, where braces denote fractional part. In label order the switch phases are approximately $(0.218055995,0.728866811,0.936111989)$. The disjoint phase intervals give the following distribution. The first row joins the two ends of the unit interval.
+
+| Phase | $(d_{32},d_{42})$ | $10^6R/\widehat A$ (approx.) | Probability (approx.) |
+|---|---|---:|---:|
+| $[0,\tau_2)\cup(\tau_4,1)$ | $(40546,69314)$ | $+1.551828189$ | $0.281944005$ |
+| $(\tau_2,\tau_3)$ | $(40547,69315)$ | $-5.543237396$ | $0.510810816$ |
+| $(\tau_3,\tau_4)$ | $(40546,69315)$ | $+11.551954172$ | $0.207245178$ |
+
+Although a majority of scans give a negative residual, $\mathbb E(R/A)=0$. Indeed $e_n=(g_n-\ell_n)/h=\{\theta-\tau_n\}-1/2$ almost surely, so each individual rounding error has zero mean. The three errors depend on the same draw. For $v=\{\tau_j-\tau_i\}$, integrating the product of the two sawtooths across its break at $v$ gives $\operatorname{Cov}(e_i,e_j)=1/12-v(1-v)/2$.
+
+**Which signs survive a finite spectral cutoff?** `ARGUED` Use the height and curvature tail bounds above, which apply to every $H\ge20000$ by absolute summability of their positive majorants. For any phase, the nearest grid point lies within $h/2$ of $\ell_n$. The same height comparison confines every maximizing grid point to $|s-\ell_n|<\rho=10^{-4}$. Here $P_H$ is strictly concave, and the full profile satisfies $-P_\infty''>m_n$ with $(m_2,m_3,m_4)=(4000,5100,2700)$. Write $D_n(x)=P_H(\ell_n+x+h/2)-P_H(\ell_n+x-h/2)$ for the height difference of two neighbors. Their full-spectrum difference vanishes at $x=0$ and its derivative is less than $-m_n h$ when both neighbors lie in the neighborhood. A slope tail bound $E_1$ changes the difference by less than $hE_1$. Thus $D_n$ has a unique local root $x_n$ with $|x_n|<E_1/m_n$. Strict concavity and the signs of the adjacent differences select the grid point nearest to $\ell_n+x_n$. The switch phases now have real lifts $\sigma_n=\tau_n+x_n/h$.
+
+At $H=20000$ put $\lambda_n=0.00581/(m_n h)$. Every grid index agrees with its full-spectrum value on $(\tau_2+\lambda_2,\tau_3-\lambda_3)$, of length greater than $0.25163924$. Under the common phase, the probability of any index changing is at most $\sum_n\lambda_n<0.474357$, by taking the union of the arcs from each original switch to its displaced switch. Starting at $\theta=1/2$, the residual is negative. In the next period the switches occur at $\sigma_3$, $\sigma_4$ and $1+\sigma_2$, with $\sigma_3<1+\sigma_2$. In event orders $(3,2,4)$ and $(3,4,2)$ the successive signs, including the initial one, are $(-,+,+,-)$. In order $(4,3,2)$ they are $(-,-,+,-)$. These follow by decreasing the corresponding $k_n$ by one in the residual formula. Simultaneous switches have zero interval between them. The probability $p_H$ of a negative residual therefore satisfies
+
+$$
+p_{20000}=\sigma_3-\max(\sigma_2,\sigma_4-1),\qquad
+0.25163924<p_{20000}<0.76998239.
+$$
+
+`CERT` A higher cutoff certifies the majority sign. At $H_0=30000$ use $a=21.65$ and $b_*=396/10^{12}$ in the contour tail certificate above. Rational arithmetic gives $64a^2<H_0$ and $b_*\sum_{k=0}^{80}a^k/k!>1$. The same exponential sums at $11,3,9$ certify $e^{11}>H_0$, $e^3>11$ and $6e^9>H_0$, giving $C(H_0)<12$ and the stated bound on $M'$. For $j=1$ the expression $(J_1+24F_1+12I_1/H_0)/16$ is below $0.000159$. Its positive absolute tail majorizes the slope error at every $H\ge H_0$. Even with $E_1=0.00017$, the three switch intervals now lie in $(0,1)$ in their original disjoint order. The residual has the same three possible values as the table. In particular,
+
+$$
+p_H=\sigma_3-\sigma_2,\qquad
+|p_H-(\tau_3-\tau_2)|<
+\frac{0.00017}{h}\left(\frac1{4000}+\frac1{5100}\right),
+\qquad 0.5032<p_H<0.5184\quad(H\ge30000).
+$$
+
+The rational logarithm enclosures above give both probability intervals. At finite $H$ the uniform shift gives $\mathbb E(g_n)=\ell_n+x_n$, hence $\mathbb E(R/A)=x_4+(\alpha-1)x_2-\alpha x_3$. The majority sign at $H=20000$ can be determined by locating the displaced switches. Using these probabilities for arc-route timings requires a scan with the specified common phase, labeled positive lags and a calibrated affine clock. [Three-peak spectral input and tail bounds](#prime-local-smooth-three-peak-cutoff)
+
+**Where do the switches actually occur at height 20,000?** `CERT` Write $Q(y)=P_{20000}(y+h/2)-P_{20000}(y-h/2)$ and let $(k_2,k_3,k_4)=(69315,109861,138629)$. The center of the comparison at phase $s$ is $y=h(k_n-1/2+s)$. The zero of $Q$ gives $\sigma_n$. The following integer pairs enclose the three switches. Divide both endpoints by $2^{24}$.
+
+| Label | Left numerator | Right numerator |
+|---|---:|---:|
+| 2 | 3658330 | 3658331 |
+| 3 | 12228406 | 12228407 |
+| 4 | 15705347 | 15705348 |
+
+The switches preserve their full-spectrum order. Subtracting the interval for $\sigma_2$ from that for $\sigma_3$ gives $8570075/2^{24}<p_{20000}<8570077/2^{24}$. Thus 51.0816276% to 51.0816396% of these scans give a negative residual. For comparison, the full-spectrum probability is about 51.0810816%.
+
+FLINT 3.6.0 isolates the first 22,492 positive ordinates in ordered disjoint balls and verifies that exactly the first 22,491 lie below the stated cutoff. The contribution of ordinate $\gamma$ to $Q$ is $4\delta\Phi(\delta\gamma)\sin(y\gamma)\sin(h\gamma/2)$. On the grid $x=j/512$ use Poisson summation for the window transform and the two background integrals. At $|t|\le312.5$ the aliases satisfy $|2\pi\,512k\pm t|>52^2|k|$ for nonzero integer $k$. The preceding contour bound makes their sum smaller than $16e^{-52}(1+2/52+2/52^2)<2^{-68}$. On the same contour $|B(s+\delta z)|<4$ at the queried positions. Multiplying by $4\delta$ for each background integral bounds the combined alias error by $2^{-67}$. With these errors included, 112-bit ball arithmetic verifies a positive $Q$ at each left endpoint and a negative $Q$ at each right endpoint. Strict local concavity supplies the unique intervening switch. [C source and error budget](https://github.com/the-omega-institute/trureturing-experiments/blob/c63b23bc134dd5e5d56ac6a02619e760910e1f9e/experiments/ch39-omega-research/replay/ch39-prime-peak-shared-grid.md) · [Phase brackets and independently reproducible inputs](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352332304)
+
+**How much shared reading error can reverse the half-grid result?** `ARGUED / CERT` Fix $\theta=1/2$ and allow one additive function of lag with Lipschitz constant at most $K$. To get a positive residual, at least one selected peak must move right for label 2 or 4, or left for label 3. A single grid step of any one of these kinds suffices. Put $t_n=g_n+h,g_n-h,g_n+h$, respectively, and $T_n=[P_{20000}(g_n)-P_{20000}(t_n)]/h$. The direct interval calculation gives $0.011320231444<T_2<0.011320231446$, $0.011891863279<T_3<0.011891863281$ and $0.016009061620<T_4<0.016009061622$.
+
+For a winning point $t$ in one of the three directions, $K\ge[P_{20000}(g_n)-P_{20000}(t)]/|t-g_n|$. Within the strictly concave neighborhood the first step minimizes this secant slope. Farther out let $d=|g_n-\log n|\le h/2$ and $x=|t-\log n|$. For $\rho\le x<\delta$ the slope is bounded below by $w_n[(x/\delta)^2-d^2/(\delta^2-d^2)]/(x+d)-0.00581$. The lower bound increases in $x$ and decreases in $d$ here. Inserting $x=10^{-4}$, $d=h/2$ and $w_n>1/3$ gives more than $0.12$. For $x\ge\delta$ the full peak has vanished. The height bound and $|t-g_n|\le0.35$ give more than $0.97$ using the smallest peak weight $\log2/2$. Thus $K<T_2$ preserves the negative sign. For $K>T_2$ the error $K\max(0,h-|s-t_2|)$ raises just the right neighbor of peak 2 among all grid points, making the residual positive. At equality that neighbor and the original peak tie. [Three adjacent differences in the finite spectrum](https://github.com/the-omega-institute/trureturing-experiments/blob/c63b23bc134dd5e5d56ac6a02619e760910e1f9e/experiments/ch39-omega-research/replay/ch39-prime-peak-shared-grid.c)
+
 <a id="prime-local-observer-clock-mixture"></a>
 
 **Can four prime powers test a population of unlabelled observer clocks?** `MODEL` Control the master delay $t$. Each acquisition draws a constant rate $\nu=0,1,1/2,1/3$ independently of the other acquisitions and of the spectral sample. Let $w_0$ be the fraction of stopped clocks and $w_d$ the fraction running at $1/d$. The fractions are nonnegative and sum to one. In the centered Poisson preparation of width one, set $Y(s)=2\sum_{\gamma>0}\cos(\gamma s)/(1+\gamma^2)$, counting positive ordinates with multiplicity. With a known delay origin the instrument measures the mean $G(t)=w_0Y(0)+\sum_{d=1}^3w_dY(t/d)$. Multiply a normalized cosine mean by the calibrated $Y(0)$ first. The cited frozen declaration places the real part of each nontrivial zero at $1/2$. The experiment specifies the rates and the sampling law. [Critical-line declaration](https://github.com/the-omega-institute/trureturing/blob/51b3225a38a341ff6436cd5f8851868f0d52d311/D5/S3/Zeros/GRH.lean#L18) · [Explicit formula for paired zeros](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
