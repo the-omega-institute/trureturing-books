@@ -459,7 +459,7 @@ The span of leading differences has dimension exactly 12. Move a prime's edge ch
 A fixed deterministic map $f$ applied to each draw can merge distinct addresses into one label. The leading difference then becomes the conditional mean $\mathbb E[d\mid f]$ under the uniform address law. The squared separation in the likelihood expansion becomes
 $$
 I_f=\|\mathbb E[d\mid f]\|_2^2,\qquad
-I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f](\omega)\bigr)^2 .
+I-I_f=64^{-1}\sum_\omega\bigl(d(\omega)-\mathbb E[d\mid f]\bigl(\omega\bigr)\bigr)^2 .
 $$
 This follows by summing candidate probabilities in each fiber before taking the same quadratic expansion. If two addresses merge, choose a prime bit whose signs differ between them. Compare the candidates that differ by flipping just that bit. The contrast is $d=2c_p\omega_p$, giving $I=4c_p^2$. The two merged values differ by $4c_p$. Against any common mean, these entries alone incur a loss of at least $(4c_p)^2/(2\cdot64)=I/32$. A per-draw map retaining all leading binary information must therefore distinguish all 64 addresses. The result uses the registered native relabelings, independent sampling, and a fixed label map. Frozen classical RH supplies the uniform address remainder. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
@@ -484,6 +484,22 @@ A two-address output with weights $1,1/4$ contributes the outer product of its W
 Every channel with at most 56 labels satisfies $\operatorname{tr}B\ge3/4$. At one label write $a_x=K(y\mid x)$, $S=\sum_xa_x$, and $m=\max_xa_x$. Each distinct pair differs on at least three edges, so the label contributes at least $6(S-m)/64$ to the trace. This follows from the sum of weighted squared differences over unordered pairs and $\sum_xa_x^2\le mS$. The values of $S$ sum to 64 over the labels, and $m\le1$. Equality in the trace bound requires all 56 maxima to be 1 and every positive weight at a label to equal its maximum. This gives a deterministic channel. A top eigenvalue of $1/16$ would force trace equality, yet the deterministic lower bound is $1/8$. The channel simplex is compact, and a label contributes vanishing covariance as its output probability tends to zero. Thus the optimal randomized worst-direction loss lies strictly above $1/16$ and at most $1/10$.
 
 The comparison concerns a fixed readout applied after address registration. If a specified arc observation cut gives the same channel, its leading loss is given by the same $B$. Frozen classical RH supplies the uniform remainder upstream of address registration. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
+
+#### Quadratic prime terms at the projective endpoint of the unit seed {#ou-native-projective-quadratic}
+
+Apply the bilateral rotors of §38.18 to the unit seed and report $g=[(1,a)\overline{(1,b)}/4]$, with $a,b\in\{-1,1\}^3$. The report takes 12 values in the tetrahedral rotation group $A_4$. Let $V_4$ consist of the identity and the three coordinate half turns. On each arm the two parities of the three-bit word give the two nonidentity cosets of $V_4$, with four words per coset. For fixed $g$, the left coset is $g$ times the right coset. This gives eight pairs for each $g\in V_4$ and four for each other endpoint, so the uniform baseline $p_0(g)$ is $1/8$ and $1/16$, respectively. Every sign character of degree one or two sums to zero within each parity class. Thus the twelve single-arm Walsh characters have zero conditional mean at every endpoint.
+
+Write $\lambda_H=2L_H/\pi$, $R_H=\log^2(3H)/N(H)$, and take $c_i=\log p_i/\sqrt{p_i}$ and $d_j=\log q_j/\sqrt{q_j}$ in the two registered prime orders. When the arms **share one zero ordinate**, frozen classical RH and the sharp-cutoff Landau estimate give $64P_H(a,b)=1-\lambda_H(c^\top a+d^\top b)+O(R_H)$. Every mixed frequency involves at least two distinct primes and has no prime-power main term. The projective fibers erase the single-arm terms, leaving $p_H(g)=p_0(g)+O(R_H)$. Zero counting gives $R_H=o(\lambda_H^k)$ for every fixed positive integer $k$.
+
+When the arms **draw their zero ordinates independently**, use the same height window and offset law on each arm. The address probability is then the product of the two three-bit marginals. Their first-order terms multiply to give the quadratic endpoint term. Let $M_g$ be the rotation matrix of $g$ and put $s=c^\top d$. Then
+
+$$
+p_H(g)=p_0(g)+\frac{\lambda_H^2}{16}\operatorname{tr}\bigl((sI_3-dc^\top)M_g^\top\bigr)+O(R_H).
+$$
+
+To compute the coefficient, write $J_v(w)=v\times w$. The uniform mean of a single-arm rotation is zero. Its mean weighted by $c^\top a$ is $J_c/2$, since the rotation's linear term is $J_a/2$ and the other terms have zero weighted mean. Inverting the right rotation gives its transpose. The product has weighted mean $J_cJ_d^\top/4=(sI_3-dc^\top)/4$. The quadratic weight sums to zero on each $V_4$ coset. The nine entry functions $(M_g)_{ij}$ are orthogonal on the 12 endpoints, each with squared sum 4, and span the functions with zero sum on each coset. Dividing the weighted mean by 4 therefore gives the displayed coefficient.
+
+The quadratic coefficients of the full projective report determine $sI_3-dc^\top$. Its trace is $2s$, which gives the outer product $dc^\top$. With magnitudes fixed at the registered prime weights, the outer product determines the six signs up to simultaneous reversal of both arms. Reporting only seed fidelity groups the endpoints into the identity, the three half turns, and the other eight rotations. Their quadratic probability increments are $\lambda_H^2(s,-s,0)/8$. The mod-four divisibility flag merges the first two classes and cancels the quadratic term. More precisely, if $\mu_L,\mu_R$ are the means of the products of the three signs on each arm, independence gives pass probability $(1+\mu_L\mu_R)/2=1/2+O(R_H^2)$. These comparisons use the fixed unit-seed readout. The arithmetic remainder comes from frozen classical RH and the Landau estimate. [First-order correction of six-prime frequencies](#ou-native-prime-frequency-calibration)
 
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
