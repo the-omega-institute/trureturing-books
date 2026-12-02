@@ -167,6 +167,31 @@ $$
 
 若已知指针的角速率绝对值至多 $\pi/T$，两种窗只需在有限多个预先安排的起点读取。每个窗口以报告到所选站心的角距离，加上仪器经校准的角误差上界，两者之和至多 $0.004$ 弧度才算通过。该总和约束真实增量到该站心的偏差。从 $t=7/10$ 起，若 $t<c$ 则取短窗并令 $t\gets t+1$，否则取起于 $t-c$ 的正向长窗并令 $t\gets t-c$。共作 $169$ 步。每种时长的相邻起点足够接近，限速使所选中心保持一致。沿同一条记录加上 $99$ 个短窗增量、减去 $70$ 个长窗增量，末点与起点仅相距 $|99-70c|T$。按限速和单窗误差折算，得到 $|cA-B|<0.010111$。非单位短窗中心所需的失配至少为 $0.0126637$，因此只要每个窗口都通过这项总误差检验，全部短窗只能读到单位相位附近。[有限个起点的取法与误差核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
 
+### 等钟的补偿转角与连续路线的腿数上界 {#ou-horizontal-clock-compensation-and-length}
+
+`ARGUED` 在单位 $S^3$ 上取两条急角水平圆弧。记 $c_i=\cos\alpha_i$、$s_i=\sin\alpha_i$、$C=c_1c_2$、$u=s_1s_2/C$。令 $t$ 是两个沿前进方向的体坐标切向内积，直角时 $t=0$。两单位四元数因子的乘积标量为 $C-s_1s_2t$，竖直分量幅度为 $s_1s_2\sqrt{1-t^2}$。因此终端 Hopf 纤维的水平代表有非负标量 $M$，满足
+
+$$
+M^2=C^2(1+u^2-2ut).
+$$
+
+若 $0<M<1$，这是同一纤维中唯一急角水平端点。$M=1$ 时，保持纤维的替代路线是常值弧。$M=0$ 时，该对数钟发散。取比例 $\kappa>0$，两腿对数钟减替代单腿钟为 $D(t)=(\kappa/2)\log(1+u^2-2ut)$。两钟恰在 $t=u/2$ 时相等，条件为 $u\le2$。$u<2$ 时两个转向都可实现，$u=2$ 时必须沿前向共线。固定 $u$ 时，有效钟容差 $\delta$ 允许的余弦恰为
+
+$$
+[-1,1]\cap\left[\frac{1+u^2-e^{2\delta/\kappa}}{2u},
+                 \frac{1+u^2-e^{-2\delta/\kappa}}{2u}\right].
+$$
+
+在等钟点，恢复的余弦对 $D$ 的导数为 $-1/(\kappa u)$。以经典 RH 为条件，使用指定的临界线 Cayley 角 $\alpha_i=2\arctan(1/(2\gamma_i))$。两个正高度均趋大时，补偿余弦渐近于 $1/(2\gamma_1\gamma_2)$，绝对误差因子渐近于 $\gamma_1\gamma_2/\kappa$。这里的钟使用重叠读数。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+现在要求水平路线的每个连接都为直角，并在每个连续子段比较逐腿重叠积与端点绝对重叠。体轴在两个正交方向之间交替，符号记为 $\sigma_i$。两腿读数总相等。三腿子段的带号重叠为 $c_{i+1}(c_ic_{i+2}-\sigma_i\sigma_{i+2}s_is_{i+2})$。其绝对值与逐腿积相等，当且仅当重复轴同号且 $\tan\alpha_i\tan\alpha_{i+2}=2$。故取 $\tan\alpha_1=\tan\alpha_3=\sqrt2$ 及任一急角中腿可得三腿。若有四腿，两项三腿条件会令两个正切积都等于二，四腿带号重叠除以逐腿积为 $1-2-2-4=-7$，其中四轴交替积的标量为负。四腿因而不可实现。
+
+对三腿有理准备，记 $a=c_1,b=c_3$。条件变为 $b^2=(1-a^2)/(1+3a^2)$。令 $z=b(1+3a^2)$、$X=-3a^2$、$Y=3az$，则候选落在 $E\colon Y^2=X(X-1)(X+3)$ 上。其 $2$-同源曲线为 $Y^2=X(X^2-4X+16)$。$E$ 的同源平方类是 $1,-1,3,-3$，其中 $X=-1,3$ 给出两类，$(0,0)$ 给出末类。在同源曲线上 $X\ge0$，候选只有 $1,2$。类二需要互素 $U,V$ 满足 $N^2=2U^4-4U^2V^2+8V^4$。$U$ 奇数时模八不成立。$U$ 偶数时 $V$ 必为奇数，模十六不成立。由秩公式得到秩零。
+
+模五和模七约化各有八个点。挠点注入给出无穷远点以及 $(0,0),(1,0),(-3,0),(-1,\pm2),(3,\pm6)$。区间 $-3<X<0$ 内只有 $X=-1$，要求 $a^2=1/3$。故相邻重叠均有理时，最多两腿。选坐标水平轴与有理圆周对 $(3/5,4/5)$ 可达到两腿，清去共同分母即得共整壳。
+
+存在支持两腿直角连接的共整壳，当且仅当 Hopf 轴平行于有理方向。壳上相对步的两个正交虚部均为有理向量，其叉积给出该方向。反之，在轴的垂直平面内选两个非零、相互正交的有理向量 $p_i$，缩到范数小于一。有理单位因子 $(1-\|p_i\|^2+2p_i)/(1+\|p_i\|^2)$ 给出沿指定轴的急角腿。清去依序乘积的共同分母即得整数壳。
+
 ### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
@@ -242,7 +267,7 @@ $$
 r=2\operatorname{arsinh}\!\left(\frac{\sqrt Q}{2\sqrt m}\right).
 $$
 
-固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。经典 RH 作为显式输入把真实非平凡零点置于该线上。是否属于零点及其重数由指定的谱目录提供。
+固定 $m$ 时，$P$ 的误差 $\varepsilon$ 给出至多 $\sqrt{\varepsilon/m}$ 的 $r$ 误差，来自 $\operatorname{arsinh}$ 的 Lipschitz 界。从等角开始把 $Q$ 由零扰动到 $\varepsilon$ 时，渐近达到这个界。若事先指定临界线 Cayley 编码 $\alpha_i=2\arctan(1/(2\gamma_i))$，公式给出无序参数 $\gamma_i$。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)将每个实际非平凡零点定位在这条线上。是否属于零点及其重数由指定的谱目录提供。
 
 再假定有向正交轴 $I,J$ 已标定，且对选定竖直轴 $K$ 有 $IJ=K$。恢复的两个角可以分配到任一轴，任一腿都可先走。令 $a=\tan\alpha_1$、$b=\tan\alpha_2$、$\theta=\arctan(b/a)$、$\phi=\arctan(ab)$、$d=|\theta-\pi/4|$。路线端点为 $m+U\pm VK$，第一次角分配时 $U=m(aI+bJ)$，且 $V=\sin\alpha_1\sin\alpha_2>0$。换序翻转竖直符号，交换角分配则把 $U$ 的方位由 $\theta$ 变成 $\pi/2-\theta$。纤维内转到急角水平代表，会再把该方向旋转 $+\phi$ 或 $-\phi$。因此四个完整底空间端点的方位是 $\theta\pm\phi$、$\pi/2-\theta\pm\phi$，相差一个共用的参考偏移。
 
@@ -322,11 +347,11 @@ $$
 
 当符号恒为 $e$ 时，乘积是某个转角为 $\beta$ 的单位四元数的七次幂，其中 $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$。乘积为标量要求 $\beta$ 是 $\pi/7$ 的整数倍。对 $e=+1$，急角区间只有 $s,-s$ 两个余弦值满足条件。对 $e=-1$，唯一适用的余弦值为 $\cos(2\pi/7)$，在正角 $2\phi$ 处取得。由此得到表中三个角及各自的闭合符号。
 
-### 条件 RH 小角的竖向余量
+### 小 Cayley 相位的竖向余量 {#条件-rh-小角的竖向余量}
 
 设 $E=43\pi/588$。若 $\tan\alpha\le1/256$，精确射影闭合要求 $H^2>\sin E/(1+\sin E)$。若此不等式失效，则各偏差满足 $|\varepsilon_i|\le E$。将其和定向为 $+\pi/2$，每个偏差至少为 $\pi/2-6E=(36/42)(\pi/14)$。由正交乘积关系和 $\sin x/x$ 递减可得 $|u_i\cdot\mathbf k|\ge(36/43)H$。七个符号中至少四个同号，故 $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$。而射影闭合使 $\prod_i(1+\tan\alpha\,u_i)$ 的虚部为零。高阶项给出 $\|\sum_i u_i\|\le21/256+99/256^2<5/43$，矛盾。
 
-使用经典 RH 条件 [@thm-ou-ch03-imported-rh]，对非平凡零点 $\rho=1/2+i\gamma$，$\gamma>0$，其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高度的非平凡零点可写为 $\rho=1/2+i\gamma$。其 Cayley 相位 $\alpha=\arg(1-1/\rho)$ 满足 $\tan(\alpha/2)=1/(2\gamma)$。每个 $\gamma\ge257$ 都满足上述小角条件。该高度上的精确奇数段输运，除重叠钟 $-\log\cos\alpha$ 外还受竖向余量约束。 [真太极克利福德—霍普夫几何与双侧旋子门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ### 接近最小竖向分量时恢复共同转角
 
