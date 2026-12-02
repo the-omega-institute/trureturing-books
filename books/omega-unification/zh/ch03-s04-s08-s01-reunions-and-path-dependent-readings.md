@@ -185,6 +185,21 @@ $$
 
 即使三站的绝对钟率及标签均已确定，中间的场仍有自由度。在静态空间弧长坐标 $x=-h,0,h$，已刊例中的正钟率函数 $1+z/4$ 与 $1+z/4+z^2(1-z^2)/8$（$z=x/h$）在三站逐点一致。在 $-N^2dt^2+dx^2$ 中，它们在中央的标量曲率分别为零与 $-1/(2h^2)$，所以本节的所有驻留谱均值及尖点都一致。这些观测检验站点钟率，沿路径的固有时还依赖中间的度规与世界线。[三只静止钟的曲率例](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-static-three-clock-curvature)
 
+<a id="reunion-route-three-clock-affine-spectral-sign"></a>
+
+**三个等距站的静止钟率成等差数列。用黎曼零点作频率时，读数也成等差数列吗？** `MODEL` 取正钟率 $A-d,A,A+d$，其中 $0<d<A$。每个站各自用本地静止钟计时，对同一坐标时长 $s$ 读取已标定的余弦均值 $M$。比较 $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$。零点钟是规定的探测器制备，三处均值可以分次读取。若以非空有限表的正权配对零点为频谱，则余弦展开给出 $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$。
+
+`ARGUED` 采用书中经典 RH 输入，宽度一的完整配对谱有[局部显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。正延迟时，$ZM(t)=H(t)+\tfrac12\sinh(t)\log t$，$H$ 在原点解析，$Z$ 为总谱质量。在三站的差中，常数、线性项和 $s\log s$ 项都消去，于是
+
+$$
+\lim_{s\downarrow0}\frac{2Z C(s)}{s}
+=(A-d)\log(A-d)+(A+d)\log(A+d)-2A\log A>0 .
+$$
+
+严格正号来自 $x\log x$ 的严格凸性。在足够短的正延迟下，每一张固定有限表都给出负号，完整谱给出正号。首个正折点位于 $s=(\log2)/(A+d)$。只有最快的站钟触及素数二，其右导数减左导数等于 $(A+d)\log2/(Z\sqrt2)$。
+
+`CERT` 这一差异也可在给定延迟上复算。取 $A=1,\ d=1/2,\ s=2/25$。对纵坐标 $\gamma$，单次谱贡献为 $2\cos(s\gamma)(\cos(s\gamma/2)-1)$。第一对零点给 $-0.1326<C<-0.1325$。取[列出的前 10142 个正纵坐标及总质量界](#reunion-route-reunion-four-strip-zero-sign-test)，各纵坐标误差至多 $3\cdot10^{-9}$，以权重 $2/(1+\gamma^2)$ 作向外舍入求和。前缀质量大于 $0.04586940$，总质量小于 $0.04614$，故遗漏质量小于 $0.00027060$。遗漏分子的绝对值至多是该遗漏质量的四倍。完整谱给 $0.1423<C<0.1906$。三处均值各有至多 $0.03$ 的绝对误差时，钟差组合的误差至多为 $0.12$，仍可用符号区分第一对零点与完整谱。
+
 <a id="reunion-route-three-station-common-drift-resolution"></a>
 
 **两只或三只驻留钟怎样在三个有限延迟上消去仪器漂移？** `MODEL` 在每个标号钟道 $i$ 同步测量 $s_j=u+jh$（$j=-1,0,1$，$u>h>0$）。五项合在一条记录中，$y_{ij}=M(N_i s_j)+d(s_j)+a_i+b_i s_j+e_{ij}$。公共加性漂移 $d$ 在各钟道上相同，$a_i,b_i$ 分别为各道未知的零点和线性漂移，原始读数各有 $|e_{ij}|\le\epsilon$。采用[三站谱均值](#reunion-route-three-station-first-prime-inverse)的共同增益标定。令 $K_i=y_{i,-1}-2y_{i,0}+y_{i,1}$。差 $K_i-K_l$ 同时消去公共漂移和各道线性项，其误差至多 $8\epsilon$。公共漂移可以任意光滑，三处的值可以由二次多项式插值。若每道还叠加二阶导数绝对值至多为 $L_i$ 的余项，差值误差再加 $(L_i+L_l)h^2$ 即为充分界。
@@ -257,6 +272,18 @@ $$
 
 $f$ 严格凹，故 $B\le f(A)$，分母至少为 $v^2$。例如 $v=3/5,\ N_c=1$，若 $\Delta_0/T=1/4,\ \Delta_v/T=7/20$，便有 $A=7/8,\ B=5/8,\ d=1/8$。两端钟率是 $3/4$ 与 $1$。在三个等距站点上，中站钟率有别于两端均值，因此本例要求非仿射钟率。交换端站会保留两次读数，一次带站名的端钟比较即可确定次序。两站之间的钟率曲线仍可取无穷多种形状。
 
+<a id="reunion-route-two-orthogonal-clock-tidal-vector"></a>
+
+**直连一次和沿两个正交方向分段比较，在哪些读数上严格等价？** `MODEL` 把[径向端站实验](#reunion-route-reunion-redshift-acceleration-curvature)放到带有平直空间标尺的静态度规 $ds^2=N(x,y)^2dt^2-dx^2-dy^2$ 中，取正的 $C^2$ 钟率 $N$。取光速为一，各站用同一个平行空间轴系记录静止加速度 $\mathbf g=\nabla\log N$。从 $p$ 到 $q$，记录静止钟率比 $r_{pq}=N(q)/N(p)$，从起站发光到终站时，接收频率与发射频率之比为 $1/r_{pq}$。把终站的加速度按钟率比换算后减去起站读数，记为 $\mathbf T_{pq}$。对任意分段光滑路线 $\Gamma$，
+
+$$
+\mathbf T_{pq}=r_{pq}\mathbf g(q)-\mathbf g(p)
+=\frac{\nabla N(q)-\nabla N(p)}{N(p)}
+=\frac{1}{N(p)}\int_{\Gamma}(\operatorname{Hess}N)\,d\mathbf x .
+$$
+
+`ARGUED` 于是 $r_{pu}=r_{pq}r_{qu}$，而 $\mathbf T_{pu}=\mathbf T_{pq}+r_{pq}\mathbf T_{qu}$。后一式的权重把第二段读数换算到起站钟。直连与正交折线给出同一对终点数据。取边长 $h$ 的正方形，$p=(0,0),\ q=(h,0),\ u=(h,h)$，并取在正方形上为正的 $N=1+\lambda xy$。第一段的加速度差为 $(0,\lambda h)$，第二段为 $(\lambda h,0)$，而 $r_{pq}=1$。两段之和恰为直连的 $(\lambda h,\lambda h)$。沿 $x$ 方向移站得到 $y$ 分量的变化，正好测出了混合二阶导数。在本度规下潮汐张量取 $\operatorname{Hess}N/N$ 的符号约定，两对角分量均为零，非对角分量为 $\lambda/N$。对初始时相对于局部静止标架静止的自由下落质点，沿 $x$ 方向的无穷小分离 $\xi^x$ 给出测地偏离分量 $(D^2\xi/d\tau^2)^y=-(\lambda/N)\xi^x$。取 $\lambda\ne0$ 即可同时观察到端点比较等价与局部潮汐剪切。这个拼接律适用于静止站之间的校准比较；随身钟沿路线积累的固有时另由世界线积分给出。
+
 ## D.5.17.9 重逢时的加速度计、孔径与钟比较 {#reunion-field-accelerometers-and-aperture}
 
 <a id="reunion-route-octant-route-accelerometers"></a>
@@ -273,18 +300,6 @@ $$
 
 两个旋转顺序在此由实际路线规定。全程只比较端站钟率时，两种行程等价；另外标定沿路传递的空间方向后，可以在同一双端站上测出差值。这个算例使用静态度规与指定的空间平行输运。随旅者的计时还需要给出行程的速度历史。
 
-<a id="reunion-route-two-orthogonal-clock-tidal-vector"></a>
-
-**直连一次和沿两个正交方向分段比较，在哪些读数上严格等价？** `MODEL` 把[径向端站实验](#reunion-route-reunion-redshift-acceleration-curvature)放到带有平直空间标尺的静态度规 $ds^2=N(x,y)^2dt^2-dx^2-dy^2$ 中，取正的 $C^2$ 钟率 $N$。取光速为一，各站用同一个平行空间轴系记录静止加速度 $\mathbf g=\nabla\log N$。从 $p$ 到 $q$，记录静止钟率比 $r_{pq}=N(q)/N(p)$，从起站发光到终站时，接收频率与发射频率之比为 $1/r_{pq}$。把终站的加速度按钟率比换算后减去起站读数，记为 $\mathbf T_{pq}$。对任意分段光滑路线 $\Gamma$，
-
-$$
-\mathbf T_{pq}=r_{pq}\mathbf g(q)-\mathbf g(p)
-=\frac{\nabla N(q)-\nabla N(p)}{N(p)}
-=\frac{1}{N(p)}\int_{\Gamma}(\operatorname{Hess}N)\,d\mathbf x .
-$$
-
-`ARGUED` 于是 $r_{pu}=r_{pq}r_{qu}$，而 $\mathbf T_{pu}=\mathbf T_{pq}+r_{pq}\mathbf T_{qu}$。后一式的权重把第二段读数换算到起站钟。直连与正交折线给出同一对终点数据。取边长 $h$ 的正方形，$p=(0,0),\ q=(h,0),\ u=(h,h)$，并取在正方形上为正的 $N=1+\lambda xy$。第一段的加速度差为 $(0,\lambda h)$，第二段为 $(\lambda h,0)$，而 $r_{pq}=1$。两段之和恰为直连的 $(\lambda h,\lambda h)$。沿 $x$ 方向移站得到 $y$ 分量的变化，正好测出了混合二阶导数。在本度规下潮汐张量取 $\operatorname{Hess}N/N$ 的符号约定，两对角分量均为零，非对角分量为 $\lambda/N$。对初始时相对于局部静止标架静止的自由下落质点，沿 $x$ 方向的无穷小分离 $\xi^x$ 给出测地偏离分量 $(D^2\xi/d\tau^2)^y=-(\lambda/N)\xi^x$。取 $\lambda\ne0$ 即可同时观察到端点比较等价与局部潮汐剪切。这个拼接律适用于静止站之间的校准比较；随身钟沿路线积累的固有时另由世界线积分给出。
-
 <a id="reunion-route-quarter-hop-finite-aperture"></a>
 
 **观察窗有有限宽度时，两次正交步有多大比例会落进一次正交步的切片？** `MODEL` 在单位四元数球面 $S^3$ 上固定起点 $p$。从 $p^\perp$ 的单位二球均匀抽取中点 $v$，再从 $v^\perp$ 的单位二球均匀抽取终点 $w$。每一步均走四分之一大圆弧。此规则只规定相邻站点正交；若还要求两段弧的切线在中点正交，得到书中另一种[正交转弯制备](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations)。
@@ -292,21 +307,6 @@ $$
 令 $t=p\cdot w$，并将 $w$ 在起点赤道的投影归一化为 $n=(w-tp)/\sqrt{1-t^2}$。因 $p\perp v$，给定 $v$ 后的 $t$ 是均匀二球上沿一条单位轴的坐标，故在 $[-1,1]$ 均匀。给定 $t$ 时，保持 $p$ 的旋转群仍在赤道上可迁，因而 $n$ 在赤道均匀且与 $t$ 独立。$t=\pm1$ 两个例外值的概率为零。
 
 `ARGUED` 对 $0<\varepsilon\le1$，观察窗 $|t|\le\varepsilon$ 恰接受 $\varepsilon$ 比例的试次。只要记录通过者的 $n$，便在任何正开口下准确重现一次正交步的终点分布。若同时记录原始纵向分量，其条件平方均值为 $\varepsilon^2/3$，一次正交步则恒为零。给定一般终点 $w$，中点 $v$ 仍均匀分布在 $p^\perp\cap w^\perp$ 的单位圆上，因为固定 $p,w$ 的旋转保持整个制备，且在该圆上可迁。规定这条圆上的条件测度也给出了零宽切片的几何解释。这里按正概率相加；若要计算量子相干路径和，还需为各条路径指定振幅与相位。
-
-<a id="reunion-route-three-clock-affine-spectral-sign"></a>
-
-**三个等距站的静止钟率成等差数列。用黎曼零点作频率时，读数也成等差数列吗？** `MODEL` 取正钟率 $A-d,A,A+d$，其中 $0<d<A$。每个站各自用本地静止钟计时，对同一坐标时长 $s$ 读取已标定的余弦均值 $M$。比较 $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$。零点钟是规定的探测器制备，三处均值可以分次读取。若以非空有限表的正权配对零点为频谱，则余弦展开给出 $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$。
-
-`ARGUED` 采用书中经典 RH 输入，宽度一的完整配对谱有[局部显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。正延迟时，$ZM(t)=H(t)+\tfrac12\sinh(t)\log t$，$H$ 在原点解析，$Z$ 为总谱质量。在三站的差中，常数、线性项和 $s\log s$ 项都消去，于是
-
-$$
-\lim_{s\downarrow0}\frac{2Z C(s)}{s}
-=(A-d)\log(A-d)+(A+d)\log(A+d)-2A\log A>0 .
-$$
-
-严格正号来自 $x\log x$ 的严格凸性。在足够短的正延迟下，每一张固定有限表都给出负号，完整谱给出正号。首个正折点位于 $s=(\log2)/(A+d)$。只有最快的站钟触及素数二，其右导数减左导数等于 $(A+d)\log2/(Z\sqrt2)$。
-
-`CERT` 这一差异也可在给定延迟上复算。取 $A=1,\ d=1/2,\ s=2/25$。对纵坐标 $\gamma$，单次谱贡献为 $2\cos(s\gamma)(\cos(s\gamma/2)-1)$。第一对零点给 $-0.1326<C<-0.1325$。取[列出的前 10142 个正纵坐标及总质量界](#reunion-route-reunion-four-strip-zero-sign-test)，各纵坐标误差至多 $3\cdot10^{-9}$，以权重 $2/(1+\gamma^2)$ 作向外舍入求和。前缀质量大于 $0.04586940$，总质量小于 $0.04614$，故遗漏质量小于 $0.00027060$。遗漏分子的绝对值至多是该遗漏质量的四倍。完整谱给 $0.1423<C<0.1906$。三处均值各有至多 $0.03$ 的绝对误差时，钟差组合的误差至多为 $0.12$，仍可用符号区分第一对零点与完整谱。
 
 <a id="reunion-route-four-ray-random-hop-test"></a>
 
