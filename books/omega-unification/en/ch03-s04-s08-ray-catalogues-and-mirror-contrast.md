@@ -842,6 +842,22 @@ At fixed $b,\delta$ both bounds scale as $t^{-2}$. If the axes are neither paral
 
 For the upper bound, prepare two spin-$k/2$ systems in a singlet. Send one side through $k$ parallel reference calls and the other through $k$ parallel sample calls. Equal orders always return. For exchanged orders the return probability is the squared normalized character $[\sin((k+1)\theta)/((k+1)\sin\theta)]^2$, at most $[(k+1)\sin\theta_L]^{-2}$. The cost counts calls needed to witness the unknown transport order. Its conversion to clock time requires a physical duration per call and a specification of which calls can run concurrently.
 
+<a id="mirror-short-order-calibration-noise"></a>
+
+**How precisely can endpoint counts predict a small order defect?** Use the [forward and inverse-leg calibration](#mirror-inverse-leg-calibrates-order) with known equal short angles $t$ and an unknown fixed axis inner product $d\in(-1,1)$. Put $u=\sin^2(t/2),\ C=1-u$. The quantity to estimate is the separation $D=1-r=2u^2(1-d^2)$ between the two possible orders. Each group makes $n$ independent Bell measurements per setting. The frequencies $\hat p_\pm$ estimate $p_\pm=(C\mp ud)^2$.
+
+`ARGUED` Direct substitution gives the unbiased estimate $1+\cos^2 t-\hat p_+-\hat p_-$. Its variance is $V/n$, where $V=p_+(1-p_+)+p_-(1-p_-)=4u+O(u^2)$. The quantity of interest is of order $u^2$. To maintain a fixed relative root mean square error, this estimator needs a number of shots per setting of order $u^{-3}$, or $t^{-6}$.
+
+Alternatively, use the difference $Z=\hat p_--\hat p_+$. Its mean $\mu=4Cud$ carries the axis inner product, and its variance is again $V/n$. Take $Z_1,Z_2$ from two independent groups. Independence gives
+
+$$
+\widehat D=2u^2-\frac{Z_1Z_2}{8C^2},\qquad
+\mathbb E\widehat D=D,\qquad
+\operatorname{Var}(\widehat D)=\frac{2\mu^2 V/n+(V/n)^2}{64C^4}.
+$$
+
+For each fixed $|d|<1$, choosing $n$ to be a sufficiently large constant times $u^{-1}$ attains the specified relative root mean square precision. This costs order $t^{-2}$ shots as $t$ shrinks. Within this independent Bell measurement scheme the order is necessary if one estimator must attain relative root mean square error at most $1\%$ at both $d=0$ and $d=1/2$. The target values are $2u^2$ and $3u^2/2$. Thresholding at their midpoint discriminates them reliably by the second-moment bound. Yet if $nu\to0$, each shot fails to return with probability $O(u)$, and both settings yield the identical all-returns record with probability tending to one. These counts estimate a property of the two fixed gates. The [order test](#mirror-unknown-axis-short-order-budget) addresses the separate task of identifying the route taken by an unknown sample.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
