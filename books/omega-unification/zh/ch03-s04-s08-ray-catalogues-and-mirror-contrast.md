@@ -875,6 +875,24 @@ $$
 
 固定有限零点表给出光滑的余弦多项式。上述跃变使用完整谱的总体读数。有限采样若以对称差分估计折点，高度值的绝对误差 $\epsilon$ 在半宽 $h$ 上最多贡献 $4\epsilon/h$；控制其余偏差还需要给出一侧曲率界和背景导数在窗口内的变化量。
 
+<a id="mirror-quarter-class-local-resolution"></a>
+
+**只考察某个实方向附近的测站，能改善最难区分的两个分支之间的距离吗？** `ARGUED` 固定实单位球面上的任一非空开集 $U$。把两端测站都限制在 $U$ 中，分母上限仍为 $B$。则[全局最小弦长](#mirror-quarter-class-two-station-distance)的首项系数在这个窗口内也能达到。$C_0$ 与任一非平凡类之间为 $\sqrt2/B+O_U(B^{-3/2})$，两个非平凡类之间为 $2/B+O_U(B^{-3/2})$。
+
+先取正奇数 $n$、$D=(n^2+1)/2$，构造三点
+$$
+p=(D-1,n,0,0)/D,\qquad q_\pm=(D,n,\pm1,1)/(D+1).
+$$
+它们分别占据三个分支并都趋于 $1$。将原始测站 $A/E$ 提升为 $X=(E,A)$；双线性型 $\ell(X,Y)=E_XE_Y-A_X\cdot A_Y$ 给出弦长平方 $2\ell(X,Y)/(E_XE_Y)$。从 $p$ 到两点的配对均为一，两点之间为二。
+
+在 $U$ 中选一有理方向，其原始提升为 $u$。以 $P=(1,1,0,0,0)$ 表示参考提升。若 $P$ 的方向已经落在 $U$，直接用上述三点。否则，选非零整向量 $w=(0,\mathbf w)$ 满足 $\ell(w,u)=0$，置 $d=-\ell(w,w)>0$。对 $m\in4\mathbb Z$ 作变换
+$$
+S_m X=X+m[\ell(X,u)w-\ell(X,w)u]+\tfrac12m^2d\,\ell(X,u)u .
+$$
+这是先对 $w$ 再对 $w+(md/2)u$ 作双线性型反射的复合，故保持 $\ell$。它与逆 $S_{-m}$ 都是整矩阵且模四等于单位阵，保持提升的原始性、测站的分支标签及未来零锥。因 $\ell(P,u)>0$，$S_mP$ 的方向随 $m\to\infty$ 趋于 $u$ 的方向。固定一个使其落入 $U$ 的 $m$。
+
+把此变换同时用于三点的提升。所得三方向都趋于 $S_mP$ 的方向，各高度都有相同正首项 $a n^2$，余项为 $O_U(n)$。于是对所有充分大的 $B$ 都可选奇数 $n$ 使三个高度均在 $[B-O_U(\sqrt B),B]$。配对仍为一、一、二。代入弦长公式给出所述上界，再用全局下界即可。该结论固定了开窗口，允许达到误差项所需的高度随窗口变化。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
