@@ -906,6 +906,18 @@ $$
 
 A nonzero reading implies nonzero tidal curvature somewhere in the interval. Vanishing on every subinterval is equivalent to affine $N$, which gives flat spacetime here. If $E$ has a known constant sign on the interval, a single zero reading implies that it vanishes throughout. A single pair of endpoints can miss sign-changing curvature. For instance, replace $N=1+gx$ on $[0,L]$ by $1+gx+\varepsilon x^2(x-L)^2$, with nonzero $\varepsilon$ small enough to keep $N>0$. The endpoint rates and accelerations agree exactly with the affine case, while $E$ is nonzero at interior points.
 
+<a id="mirror-static-hidden-rate-bound"></a>
+
+**If both endpoint clocks and accelerometers agree with an accelerated flat laboratory, how far can an interior clock depart from the prediction?** `MODEL` Fix the rate normalization in the [endpoint clock experiment](#mirror-reunion-redshift-acceleration-curvature) and use radial proper distance $x\in[0,L]$. Let $b(x)$ be a positive affine reference rate. Suppose $N$ and $N'/N$ agree with the reference at both ends. An independent bound $|N''|\le K$ then gives
+
+$$
+\max_{0\le x\le L}|N(x)-b(x)|\le \frac{KL^2}{16}.
+$$
+
+`ARGUED` Put $u=N-b$. Both $u$ and $u'$ vanish at either end. At an interior maximum $z$ of $|u|$, the derivative vanishes too. On $[0,z]$ its magnitude is at most $K\min(x,z-x)$. Integrating gives $|u(z)|\le Kz^2/4$. Integrating back from the right gives $K(L-z)^2/4$. Taking the smaller bound proves the estimate. To attain it, take $u''=K$ on the first and last quarters and $u''=-K$ on the middle half. Integrating from $u(0)=u'(0)=0$ gives $u(L)=u'(L)=0$ and $u(L/2)=KL^2/16$. This profile has Lipschitz first derivative. Compress it into a slightly shorter interior interval, scale its height by the square of the length factor, extend by zero and smooth. The smooth profiles approach the bound while preserving the derivative bound and all four endpoint readings.
+
+With clocks alone the parabolic envelopes give the sharp bound $KL^2/8$, attained by $u=Kx(L-x)/2$. Adding the two accelerometer readings halves the largest discrepancy that can be hidden. For a grid of stations matching the same affine reference, replace $L$ by the largest station spacing. If the prior is a tidal bound $|N''/N|\le\kappa$, a calibrated upper limit $N\le U$ supplies $K=U\kappa$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
