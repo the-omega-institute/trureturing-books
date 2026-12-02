@@ -18,6 +18,18 @@ $$
 
 `ARGUED` 三个有序重叠由 $(1-u)/2=x^2+y^2$、$(1-v)/2=y^2+z^2$、$(1-d)/2=x^2+z^2$ 恢复四个单位坐标平方。当各坐标非零，$G,H$ 的射影轨道还由 $wxyz$ 的符号确定。有零坐标时，平方已确定轨道。固定平方并记 $a=|xz|$、$b=|wy|$，左标架中 $i$ 轴霍普夫读数的 $k$ 分量绝对值依符号为 $2|a-b|$ 或 $2(a+b)$。因此在 $ab>0$ 时，精确标量重叠与此分量低于 $2\min(a,b)$ 的读数误差可恢复射影轨道，两个读数的中值达到歧义阈值。[代数推导、距离计算与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301169749)
 
+## 路长固定时改钟
+
+回到[共轴八分球面路径](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-right-route-variance)。在半径 $R$ 的静态圆球上，令八分体折路使用坐标时长 $T$，原恒速为 $v_0=\pi R/T<c_{\rm light}$。把行程比例钟改为 $t+\epsilon\eta(t)$，光滑函数 $\eta$ 在两端和转折时刻为零。记 $\beta=v_0/c_{\rm light}$。总固有时损失为
+
+$$
+ \tau_0-\tau_\epsilon
+ =\frac{T\beta^2}{2(1-\beta^2)^{3/2}}\,
+   \epsilon^2\int_0^1|\eta'(t)|^2\,dt+O_\eta(|\epsilon|^3).
+$$
+
+速度为 $v_0(1+\epsilon\eta')$。由于 $\int_0^1\eta'=0$，固有时积分的一阶项消失。固定直达弧的比例钟后，全程位置读数的两个镜像最坏方向可以有一阶响应。只在 $t=0.2834364\ldots$ 附近使 $\eta=1$，并使其支撑避开其余接触时刻，一个最小值下降 $0.6414260\ldots\,\epsilon+O(\epsilon^2)$，另一个仍为原值。对一阶变分非零的固定改钟形状，两个最小值之差因此按固有时损失的平方根变化。 [改钟、接触导数与锐能量界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
+
 ## 带时间的 Hopf 投影与固有时 {#ou-native-timed-projection-proper-time}
 
 `MODEL` 在度量为 $-dT^2+ds_{S^3}^2$ 的静态乘积时空，取单位空间球面和恒定速率上限 $v\in(0,1)$。令 $A=(i+k)/\sqrt2$、$p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$，取 $a,b\in(0,\arctan(1/28)]$。两次连续正交的路线经过 $(a,-b)$、$(a,b)$、$(-a,b)$、$(-a,-b)$。直弧保持 $\beta=-b$。所有移动弧以速率 $v$ 行进，直弧在首尾各等候 $2b/v$。两路的带符号起终点相同，实验室总时同为 $(2a+4b)/v$。由于投影仅依赖 $\alpha$，两路每一时刻的 $i$ 轴 Hopf 读数均相同。
