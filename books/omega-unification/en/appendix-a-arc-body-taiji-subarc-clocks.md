@@ -261,3 +261,45 @@ $$
 All raw radii guarantee recovery for strict error bounds. A midpoint of closest candidates is ambiguous at equality. The reports recover the induced base map, whose ordered word realizations may have identical reports.
 
 Ignoring the overall sign of an image identifies $G$ and $-G$. The twelve quotient actions have the same sharp single-probe radius in the raw Euclidean sign quotient. For the same permutation, flipping one coordinate up to overall sign has distance twice the smaller of that coordinate magnitude and the norm of the other two. For different permutations the best absolute dot product is again the aligned sum. A signed nonzero phase resolves the last antipodal choice. An unknown positive image gain bounded below by $g_0$ multiplies the raw error radii by $g_0$, since two unit centers $u,v$ satisfy $\|gu-hv\|^2=(g-h)^2+2gh(1-u\cdot v)\ge g_0^2\|u-v\|^2$, with equality at $g=h=g_0$.
+
+## Seven right legs at the minimum vertical component {#ou-seven-leg-sharp-clock}
+
+Consider seven equal acute legs on the round unit quaternion sphere, written $g_i=\cos\alpha+\sin\alpha\,u_i$ with unit imaginary directions $u_i$. The cyclic joins are right, so $u_i\cdot u_{i+1}=0$. The Hopf axis $\mathbf k$ is fixed in left coordinates. Let $H=\max_i|u_i\cdot\mathbf k|$, $s=\sin(\pi/14)$, $a=\sqrt{s/(1+s)}$ and $\phi=\arcsin\sqrt{s}$. Projective closure allows $g_0\cdots g_6=\pm1$. The sharp bound is $H\ge a$. Equality at a projective return occurs at exactly these angles.
+
+| Common angle $\alpha$ | Lift of the return |
+| --- | --- |
+| $\arccos(\sqrt{2}\,s)-\phi$ | $-1$ |
+| $2\phi$ | $+1$ |
+| $\arccos(-\sqrt{2}\,s)-\phi$ | $+1$ |
+
+Project the direction lines to $\mathbf k^\perp$ and let $\varepsilon_i\in[-\pi/2,\pi/2]$ be their deviations from consecutive right angles, taken modulo $\pi$. Their sum lies in $\pi/2+\pi\mathbb Z$. When $H<1$, the right-join equation gives $|\sin\varepsilon_i|\le H^2/(1-H^2)$, so $H\ge a$. At equality the deviations are all $\pi/14$ or all $-\pi/14$, and every axial magnitude is $a$. Orient the lines towards positive axial component. Their oriented planar angles advance by $4\pi/7$ throughout, or by $-4\pi/7$ throughout.
+
+Set $h=\cos(2\pi/7)+\mathbf k\sin(2\pi/7)$ and $u=(\mathbf i+\sqrt{s}\,\mathbf k)/\sqrt{1+s}$. A common axial rotation puts the first positively oriented line at $u$. The successive signed directions are $u_i=e_i h^i u h^{-i}$, where $e_i\in\{-1,1\}$. Conjugation by $\mathbf j$ sends $h$ to $h^{-1}$ and $u$ to $-u$, covering the opposite planar advance. The unit product is scalar precisely when the product of $(1+e_i\tan\alpha\,u)h$ is scalar, since $h^7=1$.
+
+To test mixed signs, write $A=\cos(2\pi/7)$, $B=\sin(2\pi/7)$, $L=A^2/B^2=(1-s)/(1+s)$ and $y=(aB/A)\tan\alpha$. Put $I=(A/(B\sqrt{s}))\mathbf i$, $K=(B/A)\mathbf k$ and $J=IK$. The squares of these three imaginary basis elements are $-L/s,-1/s,-1/L$, respectively. Each factor divided by $A$ has coordinates
+
+$$
+(1-e_i y)+e_i y I+e_i y J+(1+e_i Ly)K .
+$$
+
+The cubic $8s^3-4s^2-4s+1$ has a simple root $3$ modulo $13$, inducing an embedding of $\mathbb Q(s)$ into $\mathbb Q_{13}$. For each of the 18 mixed words up to cyclic shift, the three imaginary polynomials divided by $y$ retain degree six under reduction and have gcd one in $\mathbb F_{13}[y]$. The replay multiplies the factors with $L=6$ and imaginary squares $11,4,2$. Making one of the three polynomials monic with a unit leading coefficient makes any monic common divisor integral over $\mathbb Z_{13}$. Reduction would preserve its degree, proving that no positive $y$ gives a scalar mixed product.
+
+For a constant sign $e$ the product is the seventh power of a unit quaternion of angle $\beta$, where $\cos\beta=\cos(\alpha+e\phi)/\sqrt2$. Scalarity requires $\beta$ to be an integer multiple of $\pi/7$. For $e=+1$ the possible interior cosines on the acute interval are $s,-s$. For $e=-1$ the only eligible cosine is $\cos(2\pi/7)$, reached at the positive angle $2\phi$. This gives the three angles and return signs in the table.
+
+### A margin at small conditional RH angles
+
+Put $E=43\pi/588$. If $\tan\alpha\le1/256$, an exact projective return requires $H^2>\sin E/(1+\sin E)$. Otherwise all deviations would satisfy $|\varepsilon_i|\le E$. Orient their sum to $+\pi/2$. Each deviation is then at least $\pi/2-6E=(36/42)(\pi/14)$. The right-join products, together with the decrease of $\sin x/x$, give $|u_i\cdot\mathbf k|\ge(36/43)H$. Since seven signs have a majority of at least four, $|\sum_i u_i\cdot\mathbf k|\ge (15/43)H>5/43$. But the imaginary part of $\prod_i(1+\tan\alpha\,u_i)$ vanishes at a projective return. Its higher terms bound $\|\sum_i u_i\|$ by $21/256+99/256^2<5/43$, a contradiction.
+
+Using the classical RH input [@thm-ou-ch03-imported-rh], a nontrivial zero $\rho=1/2+i\gamma$ with $\gamma>0$ has Cayley phase $\alpha=\arg(1-1/\rho)$ with $\tan(\alpha/2)=1/(2\gamma)$. Every $\gamma\ge257$ satisfies the small-angle bound. This supplies an axial requirement beyond the overlap clock $-\log\cos\alpha$ for exact odd transport at that height. [Taiji Clifford–Hopf geometry and registered bilateral gates](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+### Recovering the angle near the minimum vertical component
+
+Let $\mathcal A$ be the three angles in the table. For a sequence of equal acute legs with exact cyclic right joins, put $d=H^2-a^2$. If $d\le1/128$, then for some absolute constant $C$,
+
+$$
+\operatorname{dist}(\alpha,\mathcal A)\le C\left(d+\frac{\|\operatorname{Im}(g_0\cdots g_6)\|}{\alpha}\right).
+$$
+
+Write $e_0=\pi/14$. On $0\le x\le1/4$ the derivative of $\arcsin(x/(1-x))$ is below two. The projected deviations therefore have magnitude at most $e_0+2d$. Orient their sum to $\pi/2$. Each deviation is then in $[e_0-12d,e_0+2d]$. The right-join products give $|u_i\cdot\mathbf k|/H\ge(e_0-12d)/(e_0+2d)$. Hence the axial magnitudes differ from $a$ by at most $35d$. After choosing the positive axial orientations, the azimuth error from the regular progression is at most $72d$ over six increments. The planar radius $\sqrt{1-z^2}$ is 1-Lipschitz on $0\le z\le1/2$. This places each direction within $150d$ of a direction in the equality normal form with the same sign.
+
+For each word in that normal form, the imaginary norm of its product is at least $k\alpha\operatorname{dist}(\alpha,\mathcal A)$ for a common $k>0$. The mixed words have no interior zeros and have a nonzero leading imaginary coefficient at the right endpoint. The constant words have the simple interior zeros given by the seventh-power formula, and nonzero imaginary norms at $\pi/2$. At zero angle the first variation has axial magnitude at least $a$, since the sign sum of seven terms is odd. Compactness gives a positive common $k$. The differences of the unit products telescope to at most $1050d\sin\alpha\le1050d\alpha$, which gives the stated estimate.
