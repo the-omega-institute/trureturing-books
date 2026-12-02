@@ -1,5 +1,6 @@
-"""Interval certificates for the conjugate squares and critical page counts in E.8.1.15.7."""
+"""Interval certificates for the conjugate squares and critical shared-edge books."""
 
+from argparse import ArgumentParser
 from fractions import Fraction
 from functools import lru_cache
 from math import factorial, isqrt, sqrt
@@ -609,11 +610,26 @@ def certify_critical_private_fits(u):
     print(f"Critical private fits cover four faces ({sum(face_counts)} boxes: {face_counts}).")
 
 
-def certify_critical_book():
+def critical_height_polynomial(u):
+    return 2*u**3 - 5*u**2 - 2*u + 1
+
+
+def critical_height_bracket():
     lower, upper = Fraction(300896, 10**6), Fraction(300897, 10**6)
-    def cubic(u):
-        return 2*u**3 - 5*u**2 - 2*u + 1
-    assert cubic(lower) > 0 > cubic(upper)
+    assert critical_height_polynomial(lower) > 0 > critical_height_polynomial(upper)
+    return lower, upper
+
+
+def check_critical_outer_threshold(lower, upper):
+    # Bound the pair-mean threshold at v0 = 2*arcsin(1/3) by h.
+    k_min, k_max = -(1+upper)/(3-upper), -(1+lower)/(3-lower)
+    numerator = 7*k_max + 9*(1-2*lower**2)
+    assert numerator > 0 and numerator**2 < 32*(1-k_min**2)*Fraction(8064, 10000)**2
+    assert Fraction(8065, 10000)**2 < (1+lower)/2
+
+
+def certify_critical_book():
+    lower, upper = critical_height_bracket()
     u = Interval.rational(lower, upper)
     beta = ((1+u)/(1-u)).sqrt()
     assert Fraction(577350, 10**6)**2 < Fraction(1, 3) < Fraction(333334, 10**6)
@@ -623,14 +639,12 @@ def certify_critical_book():
     assert Fraction(8065, 10000)**2 < (1+lower)/2 < (1+upper)/2 < Fraction(651, 1000)
     assert Fraction(591, 1000)**2 < (1-upper)/2
     assert Fraction(651, 1000) + Fraction(15, 8)*Fraction(194, 1000)**2 + Fraction(409, 1000)**2 < 1
-    k_min, k_max = -(1+upper)/(3-upper), -(1+lower)/(3-lower)
-    numerator = 7*k_max + 9*(1-2*lower**2)
-    assert numerator > 0 and numerator**2 < 32*(1-k_min**2)*Fraction(8064, 10000)**2
+    check_critical_outer_threshold(lower, upper)
     counts = [critical_book_cover(beta, reverse) for reverse in (False, True)]
     print(f"Nine critical pages cover both cyclic coordinate orders ({counts[0]} and {counts[1]} boxes).")
     for _ in range(34):
         mid = (lower+upper)/2
-        if cubic(mid) > 0:
+        if critical_height_polynomial(mid) > 0:
             lower = mid
         else:
             upper = mid
@@ -638,6 +652,128 @@ def certify_critical_book():
     certify_critical_private_fits(critical_root)
     certify_eight_critical_pages(critical_root)
     certify_quartic_nine_pages(critical_root)
+
+
+def planar_heptagon_margins(c, p, q, w, ratio, x, beta):
+    """Four sufficient margins after removing the zero at the pin."""
+    def abs_bound(value):
+        return Interval(0, max(-value.lo, value.hi))
+
+    denominator = 1 - beta*w*c
+    if denominator.lo <= 0:
+        return None
+    m = -p / denominator
+    a = -q / (beta + w*c)
+    d = m*beta*q + a*p
+    w2 = w.square()
+    weight = 1 - w*(abs_bound(m) + abs_bound(a)) - w2*abs_bound(d)
+    if weight.lo <= 0:
+        return None
+
+    ell = m*beta*p - a*q
+    n0 = c + w*ell
+    x0 = -beta*c + w*m*p
+    y0 = w*(m*q + d*(beta+w*c))
+    t0 = -beta*q + a - w2*d*p
+    v0 = beta*p + w*m*c - w2*d*q
+    transverse2 = y0.square() + t0.square()
+    x2 = x0.square() + transverse2
+    perp2 = (1+w*x0).square() + w2*transverse2
+    norm_gap = perp2 + w2*(v0.square() - n0.square())
+    if norm_gap.lo <= 0:
+        return None
+
+    e0 = (2*x0 + w*x2) / (1 + perp2.sqrt())
+    q0 = 1 - 2*m*p - x2 - v0.square() - beta.square()*n0.square()
+    p0 = 2*beta*(ell + n0*e0)
+    return weight, norm_gap, q0-p0, ratio*(q0+p0) + 4*beta*x
+
+
+def certify_planar_heptagon():
+    """Cover the inner directions by seven planar pages and check the outer annulus."""
+    def clip(value, lo, hi):
+        return Interval(max(value.lo, lo), min(value.hi, hi))
+
+    lower, upper = critical_height_bracket()
+    check_critical_outer_threshold(lower, upper)
+    u = Interval.rational(lower, upper)
+    j, h = ((1-u)/2).sqrt(), ((1+u)/2).sqrt()
+    beta = h/j
+    one, zero = Interval.rational(1), Interval.rational(0)
+    vertical = Interval.rational(Fraction(72, 97))
+    horizontal = Interval.rational(Fraction(65, 97))
+    w_limit = (one/8).sqrt()
+
+    # The unique root above 1/2 is cos(2*pi/7), by the seventh roots of unity.
+    def cosine_polynomial(x):
+        return 8*x**3 + 4*x**2 - 4*x - 1
+
+    left, right = Fraction(62348980, 10**8), Fraction(62348981, 10**8)
+    assert cosine_polynomial(left) < 0 < cosine_polynomial(right)
+    cosine = Interval.rational(left, right)
+    sine = (1-cosine.square()).sqrt()
+    cos_half = ((1+cosine)/2).sqrt()
+    assert ((1-cos_half)/(1+cos_half)).sqrt().hi < SCALE//4
+    outer = cos_half*(1-j.square()*vertical.square()).sqrt()
+    outer_margins = ((outer-h).lo, (outer*j + j*vertical*h - h).lo)
+    assert min(outer_margins) > 0
+    assert j.lo > SCALE*59//100 and h.hi < SCALE*81//100
+    assert (1-1/(8*j.square()) - 1/(8*j)).lo > 0
+
+    rotations = [(one, zero)]
+    ca, sa = one, zero
+    for _ in range(3):
+        ca, sa = ca*cosine-sa*sine, ca*sine+sa*cosine
+        rotations.extend(((ca, sa), (ca, -sa)))
+
+    # The coordinates are tan(phi/2), tan(theta/2), and w/sin(theta).
+    stack = [(Interval.rational(Fraction(-1, 4), Fraction(1, 4)),
+              Interval.rational(0, 1), Interval.rational(0, 1))]
+    visited = accepted = outside = 0
+    minima = None
+    while stack:
+        box = stack.pop()
+        angle, polar, ratio = box
+        visited += 1
+        assert visited <= 500000, "unresolved planar heptagon cover"
+
+        # Rational unit-circle coordinates for the longitude and polar angle.
+        radius = clip(2*polar/(1+polar.square()), 0, SCALE)
+        height = clip((1-polar.square())/(1+polar.square()), 0, SCALE)
+        w = radius*ratio
+        if w.lo > w_limit.hi:
+            outside += 1
+            continue
+        w = clip(w, 0, w_limit.hi)
+        cos_phi = (1-angle.square())/(1+angle.square())
+        sin_phi = 2*angle/(1+angle.square())
+
+        for ca, sa in rotations:
+            x = clip(dot((cos_phi, sin_phi), (ca, sa)), -SCALE, SCALE)
+            if x.lo <= 0:
+                continue
+            c = radius*x
+            tangent = radius*dot((sin_phi, -cos_phi), (ca, sa))
+            p = clip(horizontal*tangent + vertical*height, -SCALE, SCALE)
+            q = clip(vertical*tangent - horizontal*height, -SCALE, SCALE)
+            margins = planar_heptagon_margins(c, p, q, w, ratio, x, beta)
+            if margins is not None and all(bound.lo > 0 for bound in margins):
+                lows = tuple(bound.lo for bound in margins)
+                minima = lows if minima is None else tuple(map(min, zip(minima, lows)))
+                accepted += 1
+                break
+        else:
+            axis = max(range(3), key=lambda i: box[i].hi - box[i].lo)
+            lo, hi = box[axis].lo, box[axis].hi
+            mid = (lo+hi)//2
+            assert lo < mid < hi, ("unresolved planar heptagon box", box)
+            for half in (Interval(lo, mid), Interval(mid, hi)):
+                stack.append(box[:axis] + (half,) + box[axis+1:])
+
+    assert minima is not None and visited == 2*(accepted+outside)-1
+    print(f"Planar heptagon outer endpoint margins: {outer_margins}/{SCALE}.")
+    print(f"Planar heptagon boxes (visited, accepted, outside): {visited}, {accepted}, {outside}.")
+    print(f"Planar heptagon inner minimum margins: {minima}/{SCALE}.")
 
 
 def main():
@@ -662,5 +798,11 @@ def main():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the interval inequalities are checked.")
-    main()
-    certify_critical_book()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--heptagon", action="store_true",
+                        help="run only the planar heptagon certificate")
+    if parser.parse_args().heptagon:
+        certify_planar_heptagon()
+    else:
+        main()
+        certify_critical_book()

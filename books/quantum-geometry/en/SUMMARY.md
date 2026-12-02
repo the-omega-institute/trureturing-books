@@ -300,6 +300,8 @@
       - [E.8.1.16 Round Quaternion Reconstruction on Four Vertices with and without an Exact Edge](appendix-e-s08-s01-s15-round-k4-fit.md)
       - [E.8.1.17 Local stability of the shared edge](appendix-e-s08-s01-s16-round-k4-local-stability.md)
       - [E.8.1.18 How fast can a finite book approach the pinned radius?](appendix-e-s08-s01-s17-critical-exponent.md)
+        - [E.8.1.18.1 The rate with four terminal pages](appendix-e-s08-s01-s18-s01-four-terminal.md)
+        - [E.8.1.18.2 A heptagonal eight-page book attains the critical pinned radius](appendix-e-s08-s01-s18-s02-planar-heptagon.md)
     - [E.8.2 Born weights, dynamics, and ensembles](appendix-e-s08-s02-born-dynamics-ensembles.md)
     - [E.8.3 Orbits, observers, and complex structure](appendix-e-s08-s03-orbits-and-structure.md)
 - [Appendix F Exclusion Balls, Face Polarity, and Spin-Factor Orientation Classification](appendix-f.md)

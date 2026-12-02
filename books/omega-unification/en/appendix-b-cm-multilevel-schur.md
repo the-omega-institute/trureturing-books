@@ -316,6 +316,20 @@ Recompute the cell integral enclosures of the complete Gamma kernel at $\Delta=1
 
 The scalar obstruction concerns the sufficient conditions that replace the entire inverse cost by $\theta^{-1}\mathsf C$. A trial solve for the signed operator, followed by a bound on its remaining error, can retain the actual response in different coarse-cell directions. We now derive this alternative condition and its complete residual.
 
+### A Direction-Dependent Certificate from Zero Cell Means {#sec-ou-appb-cm-zero-means-schur}
+
+Take the whole $1024$-cell space as the coarse space. On $Q_{1024}\mathcal H_{10}$ take $A=A_h$, $B=A^{-1/2}$ and $K=Q_{1024}(a_0I+V)Q_{1024}$. Denote the complete coarse compression and coupling by $M_0=\iota_{1024}^*\mathcal L\iota_{1024}$ and $R=Q_{1024}\mathcal L\iota_{1024}$. For a finer grid with $m>1024$ divisible by $1024$, put $\mathcal S=(P_m-P_{1024})\mathcal H_{10}$. The positive floor of $A$ makes $B$ bounded and self-adjoint. The normalized coordinate splits orthogonally as $z=v+w$ with $v\in B\mathcal S$. Symmetry moves the orthogonality through $B$, giving $Bw\perp\mathcal S$. Since $Bw$ belongs to $Q_{1024}\mathcal H_{10}$, it has zero means on the fine cells. The zero-mean Gamma bound therefore gives $\|w\|^2\ge\tau_m\|Bw\|^2$, where $\tau_m=\tau_0(\pi m/10)$.
+
+If $\operatorname{Re}\langle u,Ku\rangle\ge-\beta\|u\|^2$ and $\tau_m>\beta$, the remaining diagonal form pays $(\tau_m-\beta)\|Bw\|^2$. The signed mixed term pairs $Bw$ with $R x+KBv$. Write the retained part as $v=By$, $y\in\mathcal S$, and set $a=B^2y=A^{-1}y$. The [Lean Schur criterion](lean:D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound) gives nonnegativity of the full normalized form if the following inequality holds for all $x\in\mathbb C^{1024}$ and $y\in\mathcal S$.
+
+$$
+\langle x,M_0x\rangle+\operatorname{Re}\langle y,a\rangle
++\operatorname{Re}\langle a,Ka\rangle+2\operatorname{Re}\langle a,Rx\rangle
+\ \ge\ \frac{\|Rx+Ka\|^2}{\tau_m-\beta}.
+$$
+
+The triangle inequality and two-coordinate Cauchy–Schwarz show that a uniform positive gap $g$ of the full normalized form pays this joint debit when $(\rho^2+(\kappa\gamma)^2)/(\tau_m-\beta)\le g$, where $\rho,\kappa,\gamma$ bound $R,K,B$. The Schur criterion uses the actual signed residual in each retained direction. A proof of the concrete inequality also requires the Gamma operator realization used here and verification of the full retained Gram matrix. The established $\tau_{524288}>27.95$ and the bound $K\succeq-27.44I$ give a positive denominator for this split. The conditional $2048$-cell inverse certificate concerns a different split and its proposed lower bound $335/32$ is excluded by a finite witness. [Zero-cell-mean constants](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) · [Exact obstruction](https://github.com/the-omega-institute/trureturing-books/issues/5883)
+
 ### Applying the Gamma Bound Only to the Signed Solve Residual {#sec-ou-appb-cm-signed-residual-certificate}
 
 Let $N>256$ be divisible by $256$, let $J_N$ isometrically embed $P_N-P_{256}$, and put $T_N=I-P_N$. Redefine all retained blocks rather than carrying over the remaining operator from a smaller split:
@@ -586,5 +600,45 @@ S_{2048}-\mathsf J_Z-\frac{32}{335}\widehat\Gamma
  \succeq\frac1{2000000}I.
 $$
 
-This residual acceptance and its continuous error proof remain manual derivations (`ARGUED`), not Lean verification. They supply the fixed trial's complete Gram upper bound and finite-solve error control, but do not complete the continuous lift: the $8192$- and $16384$-cell witnesses exclude the accompanying gap $E_{2048}\succeq(335/32)I$ and the weaker replacement $E_{2048}\succeq10I$, respectively; the stronger continuous $5/8$ comparison is also excluded. The general residual method needs a viable continuous lower bound and a matrix margin checked with the corresponding coefficient. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
+**A weaker gap needs a matching smaller margin.** The continuous gap accompanying the preceding bound has been excluded; changing its value does not preserve the matrix conclusion. For the same rational trial, the [complete residual budget and rational directional witness](https://github.com/the-omega-institute/trureturing-books/issues/5917) certify that coefficient $2/17$ retains margin $1/10^8$, but cannot retain the original $1/2000000$. This remains a manual analytic and computational certificate (`ARGUED`).
+
+Write $\widehat K,\widehat G,\widehat T$ for the program's energy, projected Gram and projection-error matrices, with operator errors $\varepsilon_K,\varepsilon_G,\varepsilon_T$, and choose a rational upper bound $d\ge16\|r\|$. First certify the complete residual norm separately:
+
+$$
+e_0^*e_0\preceq\widehat G+\widehat T
+ +(\varepsilon_G+\varepsilon_T)I\preceq\frac94I.
+$$
+
+Thus the error formula's $b=4$ can be sharpened to $b=3/2$. Since $\|\mathcal E_Z-e_0\|\le d$, the new complete upper enclosure and its margin are
+
+$$
+\begin{aligned}
+\widehat\Gamma_{3/2}
+ &=\widehat G+\widehat T+
+   (\varepsilon_G+\varepsilon_T+3d+d^2)I
+ \succeq\mathcal E_Z^*\mathcal E_Z,\\
+S_{2048}-\mathsf J_Z-\frac2{17}\widehat\Gamma_{3/2}
+ &\succeq\frac1{10^8}I.
+\end{aligned}
+$$
+
+Acceptance retains the same complete kernel and signed arithmetic terms, including the error in $S_{2048}-\mathsf J_Z\succeq\widehat K-(\varepsilon_K+\|r\|^2/4)I$. The final triangular factor floor exceeds $3/10^8$, its factor residual is below $1/10^{10}$, and the remaining total error is below $1/(4\cdot10^7)$; the first strictly exceeds the other two combined. This proves the new matrix inequality. If the continuous bound $E_{2048}\succeq(17/2)I$ is proved separately, the preceding square completion implies nonnegativity of the complete length-ten Weil form; that continuous bound is not proved here.
+
+**An actual direction excludes the old margin.** Take the certificate's nonzero integer coarse-cell vector $x$ and put $k_x=x^*\widehat Kx/\|x\|^2$, $g_x=x^*\widehat Gx/\|x\|^2$. A rational number $b_x$ satisfies $b_x^2\ge g_x+\varepsilon_G$, hence $\|(P_n-P_N)e_0x\|\le b_x\|x\|$. Using the projected Gram only as a lower bound and including the complete finite-solve correction gives
+
+$$
+\begin{aligned}
+\frac{\|\mathcal E_Zx\|^2}{\|x\|^2}
+ &\ge g_x-\varepsilon_G-2b_xd,\\
+\frac{x^*(S_{2048}-\mathsf J_Z-
+                  \frac2{17}\mathcal E_Z^*\mathcal E_Z)x}{\|x\|^2}
+ &\le k_x+\varepsilon_K-
+       \frac2{17}(g_x-\varepsilon_G-2b_xd)
+ <\frac{33}{10^8}<\frac1{2000000}.
+\end{aligned}
+$$
+
+Every final strict comparison uses exact rational arithmetic. This excludes the original margin for the same trial at coefficient $2/17$, even with a tighter complete Gram upper bound; it does not exclude a smaller positive margin or other trials.
+
+The new conditional residual budget therefore holds, while the continuous gap $17/2$ still needs an independent proof. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof each require their own arguments.
 
