@@ -220,6 +220,41 @@ $$
 
 为使色曲率趋于零，令 $t=\tan(\theta/2)$。在弱场交叉点处，所有纯色、混合通道的行列式以及共同交换矩阵方程的一个非零八阶子式都是 $t$ 的有理函数，其分母为常数乘以 $1+t^2$ 的幂。它们的乘积在 $t=4/3$ 时非零，故在实轴上至多有有限个零点。对于每个充分小的 $t>0$，色和乐仍不可约，且充分小的弱场圆周仍有奇绕数。色链趋于恒等，而沿不同轴的旋转仍不交换，因此色曲率可任意小而非零。圆周半径可随 $t$ 缩小。该交叉点附近的弱场小面偏差较大。若 $W$ 中每个空间小面偏差都严格小于 $1/15$，本附录末节给出静态域每个连通分支上的平行相位，允许色、弱和超荷场同时具有曲率。这一一般性相位构造能否推广到更大的空间小面偏差，仍是开放问题。[静态小方格域上的指标](#ou-bare-static-wilson-index)[各动量行列式与和乐交换矩阵空间的精确计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298781771)
 
+## 实型表示、Cartan 电荷与 Wilson 行列式 {#ou-kramers-cartan-wilson}
+
+`ARGUED` **含时色场和弱场上的平行体积元。** 固定色群中的 $2+1$ 嵌入 $SU(2)_C\subset SU(3)$，以 $SU(2)_V$ 作用在弱双重态上，并在全部链上把超荷取为恒等。两个规范场可以独立地沿四个时空方向变化。采用相同的实自旋边界符号时，在质量 $-1$ Wilson 参考核的每个有隙分支上，完整一代的正谱行列式线都有规范等变的 Kato 平行单位体积元。用作规范识别的变换取自这个固定的约化群。
+
+记两个基本双重态为 $C,V$，则 $E=C\oplus\mathbf1\oplus V$，而 $W=E\oplus(\Lambda^2E)^*$ 的限制为
+
+$$
+ W=C^{\oplus2}\oplus V^{\oplus2}\oplus(C\otimes V)\oplus\mathbf1^{\oplus3}.
+$$
+
+每个双重态都有平方为 $-I$ 的不变反酉算子 $j$。在两个相同的双重态上取 $(x,y)\mapsto(jy,-jx)$，在张量积上取 $j_C\otimes j_V$，二者平方均为 $I$。再对单态取复共轭，就可以选取固定标准正交基，使该表示中的所有链为实矩阵。取 $\gamma_{0,1,2}=\sigma_x\otimes(\sigma_x,\sigma_y,\sigma_z)$、$\gamma_3=\sigma_y\otimes I$、$\gamma_5=\sigma_z\otimes I$。在自旋、站点与物质空间上令 $J=(\gamma_1\gamma_3\otimes I)K$，其中 $K$ 为共轭。两个纯虚 gamma 矩阵为 $\gamma_1,\gamma_3$，其乘积为实矩阵，平方为 $-I$，经其共轭这两个矩阵都变号。因此 $J^2=-I$，且 $J$ 与各 gamma 矩阵、实平移、Hermitian Wilson 算子及其正谱投影 $P$ 都交换。
+
+在各邻域内取标准正交标架，按 $e_1,Je_1,\ldots,e_m,Je_m$ 排列标架，标架间的变换属于紧辛群，因而这些标架给出同一个单位行列式体积元。由 $[\dot P,P]$ 生成的 Kato 输运和站点规范变换都与 $J$ 交换，故保持该体积元。为得到两处独立的时空混合曲率，取偶数个周期时间切片。在偶数切片上，对空间轴 $0$ 的色链取 $e^{ia\sigma_x}$，对空间轴 $1$ 的弱链取 $e^{ib\sigma_y}$，其余链皆取恒等。当 $a,b$ 均充分小且非零时，两种时空方格的和乐都非平凡。因前后向平移的自旋投影彼此正交，每个改动方向对 Wilson 算子范数变化的贡献至多为相应角度的绝对值。自由场谱隙至少为一，故此处谱隙至少为 $1-|a|-|b|$。[实结构与含时场](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300028835)
+
+`ARGUED` **单个 Cartan 生成元的判据。** 设生成元在基本表示中的本征值为 $ix_1,\ldots,ix_5$，其中 $x_j\in\mathbb R$、$\sum x_j=0$。令所有链和用于规范识别的变换都属于对应的固定单参数子群。$W$ 的权是五个 $x_j$ 和十个 $-x_j-x_k$，其中 $j<k$。若基本表示中有一个权为零，例如 $x_5=0$，则其余四个单指标权分别与含指标五的双指标权互为相反数。剩下六个双指标权按互补的下标对也两两互为相反数。在每对权之间交换并取复共轭，对中性分量取普通复共轭，即得上述实结构。因此在任何格子大小下，每个有隙构型都具有平行体积元，链可以随时间变化。
+
+若五个基本权均非零，则在周期 $2^4$ 格子上存在可缩闭路，方格缺陷可任意小，行列式和乐仍非平凡。为求有关的系数，置 $p_j=\sum_i x_i^j$、$p_0=5$。展开二项式并扣去重复指标，得到 $\sum_{i<j}(x_i+x_j)^k=\tfrac12\sum_{r=0}^k\binom kr p_r p_{k-r}-2^{k-1}p_k$。因此完整一代的权多重集 $\mathcal Q$ 满足
+
+$$
+ \sum_{q\in\mathcal Q}q=0,\qquad \sum_{q\in\mathcal Q}q^3=0,\qquad
+ \sum_{q\in\mathcal Q}q^5=12p_5-10p_2p_3=60\prod_{j=1}^5x_j .
+$$
+
+最后一个等式由 $e_1=0$ 时的 Newton 恒等式得到。在周期 $2^4$ 格上，以 $n$ 为站点坐标，四条正向链的角度取 $t(1,(-1)^{n_0},(-1)^{n_3},1)$。在原点沿方向 $0$ 出发的链角上再加 $\eta$。设 $P$ 为单位电荷的 Wilson 正谱投影，取 $F(t)=\operatorname{Tr}(P[\partial_tP,\partial_\eta P])(t,0)/i$。`CERT` 精确投影递推给出 $F(t)$ 的三阶系数 $-62131/201600$，零至二阶系数均为零。权 $q$ 给出的曲率实系数是 $q^2 F(qt)$，因而三阶项带有因子 $q^5$，对全部权求和后仍非零。原点处有向 $23$ 和 $01$ 格面的角度依次为 $2t$ 与 $\eta-2t$。电荷 $q$ 分量的 Wilson 扰动范数至多为 $|q|(4|t|+|\eta|)$，故扰动后的谱隙至少为 $1-|q|(4|t|+|\eta|)$，在充分小的矩形上保持打开。在充分小的 $t\ne0$ 处，即使允许完整规范群的共轭，这两个角也可在局部区分。每个格面的基本表示迹的实部是 $\sum_j\cos(rx_j)$，其导数为 $-r\sum_jx_j^2+O(r^3)$，两个角又可独立变化。取曲率通量非零且充分小的矩形便得到上述和乐。[曲率三阶系数的精确值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300052692) [推广到连通规范子群](https://github.com/the-omega-institute/trureturing-books/blob/0392d0df8b2d7710424b35a609f5269e48357d66/books/omega-unification/zh/appendix-a-periodic-wilson-holonomy.md#L292-L309)
+
+`ARGUED` 对两个独立的无迹对角生成元，以 $X$ 决定背景振幅 $t$，以 $Y$ 决定局部变化 $\eta$，两者在 $E$ 上的实权分别为 $x_j,y_j$。$Y$ 仍沿原点出发的同一条方向 $0$ 的链作变化。在 $(t,0)$ 处，物质权 $\lambda$ 的贡献为 $\lambda(X)\lambda(Y)F(\lambda(X)t)$。将五阶矩恒等式沿 $Y$ 求导，得到三阶系数中的群因子
+
+$$
+ \sum_{\lambda\in W}\lambda(X)^4\lambda(Y)=12\sum_j y_j\prod_{k\ne j}x_k .
+$$
+
+对 $x=(-1,1,-2,2,0)$、$y=(0,0,0,-1,1)$，它等于 $48$。整个单生成元 $X$ 族都有平行体积元，加入该独立变化方向便有非零曲率。若 $x$ 至少有两个分量为零，上述三阶混合系数对每个对角 $Y$ 都为零。[Cartan 分类与混合迹](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300068508)
+
+**超荷的具体取值。** 取 $x=(-2,-2,-2,3,3)$，不同超荷 $(-2,3,4,-1,-6)$ 的重数依次为 $(3,2,3,6,1)$。其一阶、三阶与五阶矩为 $0,0,-4320$。`CERT` 独立算术重放使用 Lean 4.35.0 和提交 `3c2b40898227cb21e1bb59aaa3060dec83c488d8` 的严格 OmegaMath，其声明 `chargeTrace`、`cubicCancellation`、`quinticCharge` 分别核验这三个整数恒等式，每条声明打印的公理闭包均为空。行列式的结论还用到上述 Clifford 对称性以及曲率展开和谱隙的解析推导。[Lean 算术证书](https://github.com/the-omega-institute/trureturing-experiments/blob/d4ed3efba95e411dc4078dc005d03991659d3428/experiments/ch39-omega-research/replay/HyperchargeMoments.lean) · [严格整数库源码](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Data/Int.lean) · [严格整数声明及其适用范围](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7300037618)
+
 ## Borel 型 Wilson 族的站点项与高阶 Chern 特征 {#ou-borel-wilson-site-characters}
 
 `ARGUED` **Borel 型 Wilson 族中的站点丛。** 设 $G=S(U(3)\times U(2))$，以 $E$ 表示其五维定义表示。取整代表示 $W=E\oplus(\Lambda^2E)^*$ 在有限周期四维格子 $\Gamma$ 上的质量 $-1$ Wilson 算子，记弱场域为 $X=\{S_W<1/5\}$，其中方格缺陷在 $W$ 中计量。在 $X$ 的任一分支上，站点群 $K=G^\Gamma$ 作用的 Borel 构造在有限 CW 参数空间 $Z$ 上给出一个 $K$ 主丛及各站点伴随丛之间的实际规范链。沿链传输将各站点物质丛与选定站点的物质丛 $W_0$ 识别。修正后的相对质量比较给出下列整数 $K$ 理论恒等式。[Borel 站点项与相对质量比较](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7302614171)

@@ -610,6 +610,20 @@ Give the three upper nodes masses $2243/13440,9237/55552,139051/833280$, respect
 
 Take $c=805/214$ and $R=28215/45796$. Both pairs satisfy $(w-c)(v-c)=-R$. Write $Q(w)=U+(w-c)V$. Subtract the two readings to solve for $UV$, then substitute to find $U^2-RV^2$. These terms specify the complex square $(U+i\sqrt R\,V)^2$, whose square roots give $Q(w)=\pm(1+w)/1024$. The residues at the three distinct poles recover the mass difference within each pair. The only ambiguity is simultaneous exchange of every node with its reciprocal. With queries $(2,3)$ and $(3,5)$, a nonzero affine polynomial vanishing at the shared coordinate $w=10/3$ can give the same two readings as a balanced preparation. [Agreement derivation and exact calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7276396119)
 
+### Reading the fifth and sixth radial kernels with bounded delays {#sec-ou-appa-bounded-radial-clock-readout}
+
+**Hand derivation (ARGUED).** In height coordinates, the radial kernels of [Chapter 12](ch12-shared-arithmetic-clock.md#sec-ch12) are $k_j(g)=g^2/(g^2+j^2A^2)$ for $A>0$ and $g>0$. For arm heights $G_1,G_2$, draw independent exponential delays $T_5,T_6$ with rates $5A,6A$, independently of the height pair. Use $e_z$ as the source and detector direction. Rotate first about the $x$ axis through $T_5G_1$, then about the $y$ axis through $T_6G_2$. The first rotation leaves the $x$ component zero, so the final $z$ component is $\cos(T_5G_1)\cos(T_6G_2)$.
+
+At a given height $g$, taking the real part of $jA/(jA-ig)$ gives
+
+$$
+\mathbb E[\cos(T_jg)]=\int_0^\infty jA e^{-jAt}\cos(tg)\,dt=1-k_j(g).
+$$
+
+The mean readout is therefore $\mathbb E[(1-k_5(G_1))(1-k_6(G_2))]$. When two joint preparations have matching single-arm marginals, the constant and single-arm terms cancel in the difference. In particular, subtracting the mean for independent draws from the mean for two arms sharing a single draw $G$ from the same distribution gives exactly $\operatorname{Cov}(k_5(G),k_6(G))$.
+
+Cap the delays at $16/(5A)$ and $16/(6A)$, respectively. If either sampled delay exceeds its cap, score the trial as zero and count it in the denominator. Independence gives an exceedance probability of $p_{\rm tail}=1-(1-e^{-16})^2=2e^{-16}-e^{-32}$. The original score has absolute value at most one, so each preparation's mean changes by at most $p_{\rm tail}$. The difference of means thus changes by at most $2p_{\rm tail}<4.502\times10^{-7}$. The derivation applies to any distribution of positive heights. Interpreting the heights as actual zero ordinates on the critical line uses [the critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) ($H_{\rm RH}$) to locate those zeros. [Derivation of the directional readout and delay bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7293687660)
+
 ## Gram compression with preset fifteen-site readings {#sec-ou-appa-blind-plane-gram}
 
 [Gram compression and the fifteen-site calculation](appendix-a-shell-projection.md#ou-shell-blind-plane-gram).
