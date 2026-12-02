@@ -1,8 +1,8 @@
-# 味谱边界、协变选型与谱门控
+# 8.5 味谱边界、协变选型与谱门控
 
-本子页收录[第八章](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions)补充小节 8.4.3–8.4.6。
+本子页收录[第八章](ch08-flavor-hierarchy-and-ckm.md#sec-ch08-ckm-reconstructions)补充小节 8.5.1–8.5.4。
 
-## 8.4.3 轻子—中微子见证、三维普适 Nelson–Barr 强 CP 实现与输运格拉姆重块界 {#sec-ou-ch08-leptons-nelsonbarr-gram-bounds}
+## 8.5.1 轻子—中微子见证、三维普适 Nelson–Barr 强 CP 实现与输运格拉姆重块界 {#sec-ou-ch08-leptons-nelsonbarr-gram-bounds}
 
 针对第三问味侧边界（追踪议题 `#2375`），独立论证与复算将轻子扇区、强 CP 机制与输运重块界的三条结构性分界精确落定如下：
 
@@ -60,7 +60,7 @@ $$
 
 两点反例（$P_L = |1\rangle\langle 1|$、$P_R = |2\rangle\langle 2|$ 配单跳 $Y = |1\rangle\langle 2|$ 与 $|2\rangle\langle 1|$）证明：单凭轻子空间主夹角或站点泄漏既不能强迫任何正的重—重下界，也不能限制重块上界。在 #22027、#28325 与 #2,306,888,100,085 上，不加轻质量层级条件时，固定 $h$ 的无约束重—轻算子比下界落在 $[0.0349, 0.1048]$（$8$ 项）与 $[0.00514, 0.0127]$（$27$ 项）；而一旦通过半正定条件 $s G_{\mathrm{HH}} - U + \mu(D - U) \succeq 0$ 注入所需的轻味比率 $r_d = 61.365$、$r_e = 84.981$，重块下界立即跃升至 $16.637$–$16.687$（$8$ 项）与 $0.2977$–$0.4473$（$27$ 项），清晰揭示了第 8.2 节重块代价来源于跨味层级约束而非单纯的轻空间几何夹角。
 
-## 8.4.4 全泛函演算协变味选择律、单辐破缺恒等式与原生缺口 CP 禁行界 {#sec-ou-ch08-covariant-spectral-flavor-nogo}
+## 8.5.2 全泛函演算协变味选择律、单辐破缺恒等式与原生缺口 CP 禁行界 {#sec-ou-ch08-covariant-spectral-flavor-nogo}
 
 针对第 8.4.2 节跨零点刚性阶梯留下的联络协变谱算子出路（追踪议题 `#2466`），将循环选择律推广至完整谱泛函演算并在单辐软化壳上检验原生与自由缺口，确立如下三条精确结论：
 
@@ -76,7 +76,7 @@ $$
 Y \;=\; f(L_{q_L})\operatorname{diag}\bigl(g(L_{q_H})h\bigr)\tilde{f}(L_{q_R})
 $$
 
-及其在匹配荷空间之间的复合与线性组合均严格规范协变。在未破缺的 $\mathbb{Z}_3$ 对称球壳上（$[P, L_q]=0$，特征标重数 $(7,6,6)$），若希格斯向量携带单一特征标 $Ph = \omega^k h$（如由不变种子经谱函数生成的 $k=0$ 态），则 $Y$ 仅连通 $j_L - j_R \equiv k \pmod 3$ 的特征标对；当共同轻空间在三特征标各含一线且质量无简并时，夸克 CKM 与狄拉克 PMNS 仍被锁死为置换加相位矩阵且 $J = 0$。同一选择律把第 8.4.3 节的循环马约拉纳 Takagi 简并 $(|a|,|b|,|b|)$ 无条件推广至全部单特征标谱顶点与跷跷板机制：当轻空间在三特征标各含一线、狄拉克块满足 $P_L Y P_R^\dagger = \omega^a Y$ 且可逆惰性块满足 $\overline{P_R} M_R P_R^\dagger = \omega^b M_R$ 时，Schur 补严格满足 $P_L(Y M_R^{-1} Y^T)P_L^T = \omega^{2a-b}(Y M_R^{-1} Y^T)$，从而排除三个互异活跃马约拉纳质量（跨不同希格斯特征标求和虽保规范协变，但一般不再满足单特征标选择律）。
+及其在匹配荷空间之间的复合与线性组合均严格规范协变。在未破缺的 $\mathbb{Z}_3$ 对称球壳上（$[P, L_q]=0$，特征标重数 $(7,6,6)$），若希格斯向量携带单一特征标 $Ph = \omega^k h$（如由不变种子经谱函数生成的 $k=0$ 态），则 $Y$ 仅连通 $j_L - j_R \equiv k \pmod 3$ 的特征标对；当共同轻空间在三特征标各含一线且质量无简并时，夸克 CKM 与狄拉克 PMNS 仍被锁死为置换加相位矩阵且 $J = 0$。同一选择律把第 8.5.1 节的循环马约拉纳 Takagi 简并 $(|a|,|b|,|b|)$ 无条件推广至全部单特征标谱顶点与跷跷板机制：当轻空间在三特征标各含一线、狄拉克块满足 $P_L Y P_R^\dagger = \omega^a Y$ 且可逆惰性块满足 $\overline{P_R} M_R P_R^\dagger = \omega^b M_R$ 时，Schur 补严格满足 $P_L(Y M_R^{-1} Y^T)P_L^T = \omega^{2a-b}(Y M_R^{-1} Y^T)$，从而排除三个互异活跃马约拉纳质量（跨不同希格斯特征标求和虽保规范协变，但一般不再满足单特征标选择律）。
 
 2. **单辐对易恒等式与原生缺口下的有界协变响应 CP 禁行界（ARGUED / NUM）**：仅把单条极辐 $(17,17,17)\text{--}(1,5,29)$ 的边权减小 $\epsilon$，在极点规范下无论荷 $q$ 均向 $L_q$ 叠加秩一微扰 $-\epsilon E$（$E = (e_p - e_{(1,5,29)})(e_p - e_{(1,5,29)})^\dagger$），精确给出循环破缺对易范数 $\|P L_q P^\dagger - L_q\|_{\mathrm{op}} = \sqrt{3}\,\epsilon$；而把原生三辐 $\delta(\gamma)$ 星（$\delta(\gamma) = \frac{(23/25)2^{-20}}{\gamma^2 + 30 + 1/4 + 2/15}$）替换为单条 $\delta(\gamma)$ 辐则产生范数恰好为 $3\delta$ 的拉普拉斯差。在七枚基准零点（`28325, 48067, 58214, 22027, 11661, 11934, 12207`）及整个单辐区间 $0 \le \epsilon \le 1$ 上，二进网格定向区间证书认证了截断 $|\lambda(\lambda - c)| < 9$（$c = \operatorname{tr}(L_0)/18$）在全部四类带电荷扇区保持相同三条单轻模（原生轻重原始间距 $>0.60$）及孤立的第十条 $q=3$ 希格斯特征线（间距 $>0.017$）。考虑宽度为 $1$ 的实有理协变响应族
 
@@ -114,9 +114,9 @@ $$
 
 **第二个单辐条区间上的质量和混合。** 在 $\epsilon=60.564$ 时，一组宽度为一的共同参数给出七零点质量与 CKM 联合评分 $0.162<\mathrm{RMS}<0.164$（CERT），其中包含有符号的 Jarlskog 残差。两段秩三定义域上的全局最小值与精确联合基准能否达到仍待解决。 [#3552](https://github.com/the-omega-institute/trureturing-books/issues/3552#issuecomment-7254776325)
 
-## 8.4.5 多特征标轻希格斯、单站点协变相位锚定、谱门控界与共享希格斯七零点味谱 {#sec-ou-ch08-multicharacter-covariant-flavor}
+## 8.5.3 多特征标轻希格斯、单站点协变相位锚定、谱门控界与共享希格斯七零点味谱 {#sec-ou-ch08-multicharacter-covariant-flavor}
 
-直接检验第 8.4.4 节留下的多特征标希格斯出路（追踪议题 `#2611`）表明：在未破缺的 $\mathbb{Z}_3$ 对称十九点球壳上组合三条轻希格斯特征线，不仅越过单特征标与原生单辐 CP 禁行界，还能用同一套跨七枚基准零点共享的参数同时校准夸克、带电轻子与跷跷板中微子：
+直接检验第 8.5.2 节留下的多特征标希格斯出路（追踪议题 `#2611`）表明：在未破缺的 $\mathbb{Z}_3$ 对称十九点球壳上组合三条轻希格斯特征线，不仅越过单特征标与原生单辐 CP 禁行界，还能用同一套跨七枚基准零点共享的参数同时校准夸克、带电轻子与跷跷板中微子：
 
 在七个零点上，同一组希格斯系数可同时检验夸克和轻子混合。具体的相位锚定、谱门控阶数与各零点误差列在附录。 [复算细节](appendix-a-core-replay-certificates.md#sec-ou-appa-seven-zero-higgs)
 
@@ -124,19 +124,19 @@ $$
 
 令 $D=TT^\dagger-T^\dagger T$，$H,H'$ 分别为 $KK^\dagger,K^\dagger K$ 的去迹部分，内积取 $\langle A,B\rangle=\operatorname{tr}(AB)/2$。二者等范数且 $H-H'=|b|^2D$，所以 $D\ne0$ 时 $H'$ 是 $H$ 关于 $D^\perp$ 的反射。置 $n=H/\|H\|$，乘开两谱投影即得 $\kappa=1-\langle n,D/\|D\|\rangle^2$。固定该校准响应时，取 $n,m$ 为两条无序左轴在实去迹厄米空间中的单位代表，定义夹角 $\delta=\arccos|\langle n,m\rangle|\in[0,\pi/2]$。两次重叠读数之差的绝对值至多为 $\sin\delta$，因为这是两条轴的实正交投影之差的算子范数。两轴不同时，投影之差在它们张成的平面上有特征值 $\pm\sin\delta$。正规响应在仍有劈裂时给 $\kappa=1$。
 
-当较小的奇异值降到零，$K^\dagger$ 把左零模送到零。较大平方质量的公式仍有定义，两枚互补投影 $I-P,I-Q$ 给出零模标记的同一重叠。此时 $K$ 为秩一，$\kappa=|\operatorname{tr}K|^2/\operatorname{tr}(KK^\dagger)$。把 $T$ 酉三角化，令对角元为 $\eta_1,\eta_2$，上非对角元模长为 $r$。在 $as/b=-\eta_j$ 的每个秩一端点，$\kappa=|\eta_1-\eta_2|^2/(|\eta_1-\eta_2|^2+r^2)$。因此两个不同的降秩端点给出相同读数，而重根且 $r>0$ 时，降秩点给出零重叠。非正规响应只在 $as/b=-\operatorname{tr}T/2$ 使 $H$ 平行于 $D$，这是唯一的反向候选。该点的行列式 $\det(K/b)=-(\eta_1-\eta_2)^2/4$，故当且仅当 $T$ 的两本征值互异时它有两枚正奇异值。接入第 9.2 节的共同味单态计数时，两套背景须分别只劈裂上型和下型，使被劈裂平面有两枚互异正奇异值，另一型保留正二重块。两套背景须共用旧左线及各型的旧右线，两型各自的旧质量在两个背景中均为正且与平面谱隔离。还须核对共同左圆、带电轻子的同一正单谱及配对，并按右圆的重合情形选用相应的计数。 [秩一延拓与反向点的推导](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7273031585) [正谱味群条件](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
+当较小的奇异值降到零，$K^\dagger$ 把左零模送到零。较大平方质量的公式仍有定义，两枚互补投影 $I-P,I-Q$ 给出零模标记的同一重叠。此时 $K$ 为秩一，$\kappa=|\operatorname{tr}K|^2/\operatorname{tr}(KK^\dagger)$。把 $T$ 酉三角化，令对角元为 $\eta_1,\eta_2$，上非对角元模长为 $r$。在 $as/b=-\eta_j$ 的每个秩一端点，$\kappa=|\eta_1-\eta_2|^2/(|\eta_1-\eta_2|^2+r^2)$。因此两个不同的降秩端点给出相同读数，而重根且 $r>0$ 时，降秩点给出零重叠。非正规响应只在 $as/b=-\operatorname{tr}T/2$ 使 $H$ 平行于 $D$，这是唯一的反向候选。该点的行列式 $\det(K/b)=-(\eta_1-\eta_2)^2/4$，故当且仅当 $T$ 的两本征值互异时它有两枚正奇异值。若归零的是共同旧线而平面仍为正谱，单轨道也能使两型的右标记同时反向，且两个劈裂谱都没有碰撞。这个边界见于[单轨道循环核的复算](appendix-a-core-replay-certificates.md#sec-ou-appa-seven-zero-higgs)。 接入第 9.2 节的共同味单态计数时，两套背景须分别只劈裂上型和下型，使被劈裂平面有两枚互异正奇异值，另一型保留正二重块。两套背景须共用旧左线及各型的旧右线，两型各自的旧质量在两个背景中均为正且与平面谱隔离。还须核对共同左圆、带电轻子的同一正单谱及配对，并按右圆的重合情形选用相应的计数。 [秩一延拓与反向点的推导](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7273031585) [正谱味群条件](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
 
 同一希格斯同时作用于多个部门，还可以分离右手配对与左手谱线的变化。在十九点壳的局部点乘模型中，固定共同夸克左轻模、各右轻模及带电轻子矩阵。取一套只劈裂上型的归一背景，另取一条只劈裂下型的归一背景路径。两处劈裂共用左本征线，两型旧质量始终与各自的平面谱分离。手工构造给出下型右投影的恒定重叠 $169/610$，上型右投影的重叠则连续走过 $[0,1]$，从反向重合变为同向重合。若把参与汤川乘积的两条轨道上的中性振幅限制在第一套背景的中性复直线上，此构造的上型重叠只能取 $1/1090$。壳算符和希格斯势如何选取这些剖面仍是动力学问题。 [逐站构造与复算](appendix-a.md#sec-ou-appa-dynamical-flavor-checks)
 
-在同一两方向模型中，即使两处劈裂左轴不同，也可用对侧端点的左质量线作分析线，直接测出一侧的右标记重叠（手工推导）。在待测部门用二重端的酉因子识别左右平面，令其二重块为 $sI$、劈裂块为 $C$。写 $A=CC^\dagger$，其两枚平方质量为 $\alpha>\beta>0$，较大根投影为 $P$。取 $Q$ 为对侧部门在本部门二重端的较大左质量投影，记 $a_Q=\operatorname{tr}(QA)=\beta+(\alpha-\beta)\operatorname{tr}(QP)$。两个背景各用实际劈裂部门的较大左线标记，故待测重叠为 $\kappa=(\operatorname{tr}(QC^\dagger C)-\beta)/(\alpha-\beta)$。
+在同一两方向模型中，即使两处劈裂左轴不同，也可用对侧端点的左质量线作分析线，直接测出一侧的右标记重叠（手工推导）。在待测部门用二重端的酉因子识别左右平面，令其二重块为 $sI$、劈裂块为 $C$。写 $A=CC^\dagger$，其平方质量为 $\alpha>\beta>0$，较大根投影为 $P$。取 $Q$ 为对侧部门在本部门二重端的较大左质量投影，令 $q=\operatorname{tr}(QP)$。每个背景都用当端实际劈裂部门的大根线作标记。记 $A_0=A-(\operatorname{tr}A)I/2$，其余去迹矩阵同样记号。
 
-以 $Y_z=sI+rzC$ 作相干探针，$r>0$、$|z|=1$，上型使用共轭的物理系数。统一乘回探针归一所用的背景范数平方。在 $z=1,i$ 读取平面谱和即可标定 $\tau=\operatorname{tr}C$，因为谱和为 $2s^2+r^2(\alpha+\beta)+2sr\operatorname{Re}(z\tau)$。二维伴随矩阵满足 $\operatorname{adj}C=\tau I-C$，对其取右 Gram 得 $C^\dagger C=\overline\tau C+\tau C^\dagger+(\alpha+\beta-|\tau|^2)I-A$。若 $\tau\ne0$，取 $z=\overline\tau/|\tau|$，一次读取 $m=\operatorname{tr}(QY_zY_z^\dagger)$ 即得
+用 $Y_z=sI+rzC$ 作相干探针，其中 $r>0$、$|z|=1$，上型使用共轭的物理系数。将平方质量及投影能量乘回归一所用的背景范数平方。由 $z=1,i$ 的谱和 $2s^2+r^2(\alpha+\beta)+2sr\operatorname{Re}(z\tau)$ 求得 $\tau=\operatorname{tr}C$。由 $\operatorname{adj}C=\tau I-C$ 得 $C^\dagger C=\bar\tau C+\tau C^\dagger+(\alpha+\beta-|\tau|^2)I-A$。因此 $\kappa=(\operatorname{tr}(QC^\dagger C)-\beta)/(\alpha-\beta)=1-q+2\operatorname{Re}(\bar\tau\operatorname{tr}[C(Q-I/2)])/(\alpha-\beta)$。
 
-$$
-\kappa=\frac{|\tau|(m-s^2-r^2a_Q)/(sr)+\alpha-|\tau|^2-a_Q}{\alpha-\beta}.
-$$
+若 $\tau\ne0$，取 $z=\bar\tau/|\tau|$，读取 $m=\operatorname{tr}(QY_zY_z^\dagger)$，便有 $2sr\operatorname{Re}(z\operatorname{tr}(QC))=m-s^2-r^2[\beta+(\alpha-\beta)q]$。探针补平面为单谱时，可用两枚平方质量和较大质量线与 $Q$ 的带标签重叠取得 $m$。若 $\tau=0$，直接得到 $\kappa=1-q$。
 
-若 $\tau=0$，则 $\kappa=1-\operatorname{tr}(QP)$。探针补平面是单谱时，可由其两枚平方质量和大根左线与 $Q$ 的带标签重叠计算 $m$。这一读数依赖跨背景左质量线及相干系数的标定。共同壳作用如何提供这种标定仍待推导。
+若仪器在每次制备只比较同一次的两条左质量线，仍可用两份相干振幅档同时恢复两侧重叠（手工推导）。固定两条线性独立的单位希格斯方向 $h_0,h_1$ 与两型响应。通过各自二重端的酉因子识别平面后，$h_0+rz h_1$ 给出线性侧 $sI+rzT$ 和共轭线性侧 $B+ru\bar z I$，其中 $s,u>0$。令 $A=TT^\dagger$、$D=BB^\dagger$，端点谱隙 $\Delta_A,\Delta_D>0$ 和跨端大根重叠 $q=\operatorname{tr}(P_AP_D)$ 须标定。对探针的左格拉姆矩阵 $H,K$，乘回归一因子后的两谱隙 $g_H,g_K$ 与同次带标签重叠 $p$ 给出 $M=\operatorname{tr}(H_0K_0)=g_Hg_K(p-1/2)$。各相位都须能区分旧线和两枚正的单谱平面质量。
+
+取两个不同正幅度 $r$，各在 $z=1,i,-1,-i$ 读谱和与 $M$。对四值取 $\frac14\sum_z\bar z(\cdot)$，谱和给出 $rs\operatorname{tr}T$ 与 $ru\operatorname{tr}B$。展开 $M$ 后，同一平均除以 $r$ 给出 $s m_T+r^2u m_B$，其中 $m_T=\operatorname{tr}(TD_0)$、$m_B=\operatorname{tr}(A_0B)$。两档相减先求 $m_B$，回代再求 $m_T$。用 $Q-I/2=D_0/\Delta_D$ 代入前式，线性侧重叠为 $1-q+2\operatorname{Re}(\overline{\operatorname{tr}T}\,m_T)/(\Delta_A\Delta_D)$，另侧将 $T,m_T$ 换成 $B,m_B$。谱积可省，两种共轴标签 $q=0,1$ 也包含在内。共同壳作用如何提供相干制备与跨端标定仍待推导。
 
 若两轨各自保有中性振幅，而两个背景都只允许同一个非零希格斯荷，右手配对的可达范围会缩小（手工推导）。在两轨有效点乘模型中，固定共同的可逆对角左腿及各部门的可逆对角右腿。令各轨响应为 $c_{r,0}I+c_{r,k}S^k$，其中 $Se_j=e_{j+1\bmod 3}$，上型取伴随核。两个背景都保持第零字符的旧左右配对，旧质量为正且与平面谱隔离。两部门在不同背景劈裂，所有平面质量均为正，未劈裂端为二重值。
 
@@ -168,7 +168,7 @@ $$
 
 给每枚平方质量加上由读数误差确定的区间，用线性插值与区间四则运算包住 $S,\Delta,x,W$。设 $x\in[\ell,h]\subset[0,\infty)$、$|W|\in[a,b]$，取 $R>0$ 使 $R\ge\max(A,S)$，可用两量区间的上端点。由 $|W|\le Rx$，令 $b_*=\min(b,Rh)$。在这些约束下 $W^2/x$ 的精确下、上界是 $a^2/h$ 和 $b_*^2/\max(\ell,b_*/R)$，分子为零时取零。这个量等于 $x(|d|^2-E)^2$，在 $x=0$ 时亦为零。令 $U=N_1/\sqrt S$，把右投影都经 $U$ 送回左平面后，大根投影之差就是 $N_tN_t^\dagger-UN_t^\dagger N_tU^\dagger$ 除以 $\Delta$。取差的平方迹的一半，得 $1-\kappa=|1-t|^4x(|d|^2-E)^2/(S\Delta^2)$。因此，当 $S,\Delta$ 的区间下端点皆正时，用该因子的区间缩放即可夹定 $\kappa$。在相位固定、质量读数有界且 $S,\Delta$ 有统一正下界时，区间宽度随读数误差线性缩小，即使带荷混合趋于零。
 
-三个探针取三次单位根时，所有 $g_s$ 都消失。例如令 $\omega=\exp(2\pi i/3)$，取 $j=0,1$，并设 $e=1$、$p_j=j+2i\sqrt{3}/3$、$d_j=1-p_j$、$q_j=\omega^j$、$r_j=-\overline{q_j}$。两组带标签谱完全相同，$\kappa$ 分别为 $0$ 和 $15/16$。在相位有利时，有限误差的区间可以排除同向或反向重合。确证精确重合仍需足以固定端点的额外信息。同一壳作用如何制备相位并追踪旧线标签仍待推导。 [四相位基线](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7251304308) · [带噪谱反演的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7270251455) · [支撑条件与三字符反例](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7270796868)
+三个探针取三次单位根时，所有 $g_s$ 都消失。例如令 $\omega=\exp(2\pi i/3)$，取 $j=0,1$，并设 $e=1$、$p_j=j+2i\sqrt{3}/3$、$d_j=1-p_j$、$q_j=\omega^j$、$r_j=-\overline{q_j}$。两组带标签谱完全相同，$\kappa$ 分别为 $0$ 和 $15/16$。在相位有利时，有限误差的区间可以排除同向或反向重合。确证精确重合仍需足以固定端点的额外信息。若制备如本节前述的两方向相干探针，则可用端点谱筛查等距读数留下的歧义（手工推导）。在二重端识别左右平面并除去已知尺度，将探针写成 $I+zE$，将共同相位原点移入 $E$。把三份平面谱的和、积 $(T,D)$ 任意配给 $z^3=1$，以三点平均求 $h=\langle T\bar z\rangle$ 和 $b=\langle D\bar z\rangle-h$。在临界层 $|h|=1$，展开探针行列式的模方得 $b=\bar h d+\bar d$，其中 $d=\det E$。若 $EE^\dagger$ 的已知平方质量为 $\alpha>\beta>0$，则 $|d|^2=\alpha\beta$。对相容读数合并两式，候选 $d$ 满足 $d^2-hbd+h\alpha\beta=0$。写 $S=\alpha+\beta$，酉三角化给出可实现条件 $2S\ge1+|h^2-4d|$，因为两特征值的模方占去这部分范数，剩余范数可由上三角元补足。比较左右大根投影，用 $E^2=hE-dI$ 得到 $\kappa=(S-2\operatorname{Re}(d\bar h^2))/(\alpha-\beta)^2$。可行候选最多给出两个配对值，三个读数换序只旋转或反射三角形，保留这组值。已知 $h$ 且端点谱固定时，两根相切处的分支误差一般按谱积误差的平方根缩小。 同一壳作用如何制备相位并追踪旧线标签仍待推导。 [四相位基线](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7251304308) · [带噪谱反演的推导与复算](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7270251455) · [支撑条件与三字符反例](https://github.com/the-omega-institute/trureturing-books/issues/3115#issuecomment-7270796868)
 
 在固定轻模与汤川响应的模型中，右味圆的定向可以由质量谱读出。将三条轻希格斯特征模的系数取为 $h(z)=(1,z,z)/\sqrt{3}$（$|z|=1$），固定中性系数，让两条带荷系数相对它一起转动。设两型在两个背景中换侧劈裂，劈裂确定同一个左平面圆。两型在两端的质量均为正，保留同一条旧左单值线及各型固定配对的旧右线，旧值均与平面谱隔离。每型的旧左线与旧右线都只支撑于同一对特征标，各自在这两个特征标上的振幅模相等。把劈裂平面中较大的平方质量所对应的左本征线经两端的极分解向右回拉。所得两条右线的平方重叠 $\kappa$ 等于 $1$ 时，两圆同向重合，等于 $0$ 时反向重合，介于二者之间时两圆互异。[第 9.2 节的味群判据](ch09-proton-stability-and-baryon-triality.md#sec-ch09-triality-uv)
 
@@ -176,7 +176,19 @@ $$
 
 同一套谱还能判定两侧右味旋转是否独立。另取旧左线在两个特征标上不等幅、各型中性响应在旧线上的振幅为零的分支，仍保持固定旧配对、共同左圆与正谱隔离。记部门 $f$ 二重端的平面平方质量为 $S_f$，旧平方质量为 $o_f$。手工计算给出，两个比值 $S_u/o_u$ 与 $S_d/o_d$ 相等时，联合右群是共轭对角 $SU(2)$。比值不等时，联合右群是两个独立的 $SU(2)$。一对十九点壳见证在两端给出相同的左右平面质量矩阵，却分别实现这两种群型，区别可从旧平方质量读出。 [谱比推导与平面同谱反例](appendix-a.md#sec-ou-appa-tagged-flavor-spectra)
 
-## 8.4.6 动力学 $\mathbb{Z}_3$ 破缺壳层四次势、旗舰零点盲迁移、轻强 CP 审计与低阶全顶点门控 {#sec-ou-ch08-dynamical-z3-higgs-blind-transfer-strong-cp}
+<a id="ou-classical-flavor-four-shots"></a> **四次经典味跃迁能读出什么？（ARGUED）** 从味概率律 $\nu$ 抽取一个高度 $g$。依次制备行 $u,c,u,c$，每次记录出口列。给定 $g$ 与制备行，四次出口独立，转移概率为 $B_{aj}(g)=|V_{aj}(g)|^2$。把相邻的两次视为一对。只要有一对的两个标签不同，就记零分。若每对内部都相同，两对的列标签不同时记 $+1/4$，四次全是同一列则记 $-1/4$。平均得分为 $\mathbb E_\nu[J^2]$。例如，$d,d,s,s$ 记 $+1/4$，$d,d,d,d$ 记 $-1/4$。若每次制备都独立重抽高度，计分公式中的每项转移概率就要换成它的边缘均值。以等概率选取三个循环置换矩阵时，共用高度的平均得分为零，逐次重抽时为 $1/108$。若 $B$ 不随高度变化，两种制备的记录同分布。若能提供相位参考并作相干投影，还可读出 $J$ 的符号。[第五章的相干概率差](ch05-kinetic-trace-and-uv-ceilings.md#ou-coherent-flavor-signed-projection)
+
+固定高度，令 $x_j=B_{uj}B_{cj}$。两行正交意味着三个复数 $z_j=V_{uj}\overline{V_{cj}}$ 首尾相接成三角形。由 $|z_j|^2=x_j$ 和 $J^2=(\operatorname{Im}z_1\bar z_2)^2$ 得 $4J^2=2\sum_{i<j}x_ix_j-\sum_j x_j^2$。上述计分中，两对标签出现的概率恰好给出右边的乘积。
+
+**最少跃迁次数（ARGUED）。** 若同一估计量须对所有三代酉矩阵的 $J^2$ 无偏，经典跃迁至少需要四次。选行策略可以依赖此前记录，但策略、计分规则和随机化的概率律均独立于未知酉矩阵。取概率矩阵的前两行为 $(1/3+t,1/3,1/3-t)$、$(1/3,1/3+t,1/3-t)$，按照列和为一补出第三行。在 $t=0$ 附近，三个长度 $\sqrt{x_j}$ 能构成严格三角形，故可调节振幅的相位使前两行正交，再补成酉矩阵。$J^2$ 中 $t^4$ 项的系数为 $-1/4$，而最多三次跃迁的每份记录的概率关于 $t$ 至多为三次。固定任意有限次数，若要对所有酉矩阵无偏，计分就必须允许负值。实正交矩阵 $I-\tfrac23\mathbf1\mathbf1^\mathsf T$ 的九项概率皆正且 $J=0$。对几乎每个随机种子，策略允许的每份记录在这个矩阵上都可达，故均值为零的非负计分在这些记录上必须全为零，无法在 $J^2>0$ 时给出正的均值。[四次计分恒等式与次数下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295110237)
+
+**同钟比较（MODEL）。** 固定六面模型中已标定的实 Yukawa 系数与第十二章的原 cut-9 三窗和尺度。保留六个接触零点及其算术权重，将原七点钟的尾部质量自由分给有限多个合格的实际高零点，权重非负。各钟的味概率律由同一中性壳响应 $\eta$ 对算术律 $p$ 重加权，$d\nu=\eta\,dp/\mathbb E_p[\eta]$。两只钟满足原三带预算，在 $p$ 下的十二项未舍入读数与在 $\nu$ 下的九项单次跃迁均值分别精确相同。共同值取决于所选的钟对。[第十二章七点钟的起始权重](https://github.com/the-omega-institute/trureturing-books/blob/e0aadaebd82914561570b4a604eeac98fcff073f/books/omega-unification/zh/ch12-shared-arithmetic-clock.md#L328-L338)
+
+在六个相位中心取双随机矩阵的四个独立条目与常数。带交替符号的五阶子式使这五行相消，将权重的正负部分别归一便得到两份极限相位律。区间复算（CERT）用尾部质量除以极限归一化因子的上界 $1.00361818883$ 作缩放，给出 $\mathbb E_\nu[J]$ 在六中心极限下大于 $9.01165\times10^{-9}$ 的差值下界。实际零点上的存在性论证（ARGUED）利用合格相位盒内的高零点回访，再用有限个固定锚点消除矩误差，使算术矩、中性壳归一化因子与四项重加权的跃迁矩在有限高度上精确相同，并保留大于 $9.01\times10^{-9}$ 的差。论证给出这类有限钟的存在性，最终高零点的编号与权重由构造决定。[六中心区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295110237) · [固定锚点矩修正](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7294766836)
+
+**任意固定的有限深度（ARGUED）。** 对每个预先固定的有限深度，可以重选一对钟，使共用高度的全部经典行列记录同分布，而 $\mathbb E_\nu[J]$ 仍不同。上述数值下界限于单次跃迁的比较。四次跃迁的完整记录同分布时，计分恒等式已迫使 $\mathbb E_\nu[J^2]$ 相同。[有限深度证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7295110237)
+
+## 8.5.4 动力学 $\mathbb{Z}_3$ 破缺壳层四次势、旗舰零点盲迁移、轻强 CP 审计与低阶全顶点门控 {#sec-ou-ch08-dynamical-z3-higgs-blind-transfer-strong-cp}
 
 四项检验分别考察循环破缺势的极小点（含显式四算子全壳 CP 破缺极小轨道 $J_{\mathrm{CKM}} \in (9.42094, 9.42095)\times 10^{-9}$ 与独立的原始轻子空间破缺见证，`#3226`）、固定味系数在未见零点上的迁移、轻场行列式的强 CP 相位，以及控制全顶点范数所需的门控阶数（含冻结 $G_3$ 重拟合的硬星连续环面界 $\|Y_u\|_{\mathrm{op}} < 0.999$、$\|Y_d\|_{\mathrm{op}} < 0.0205$ 及至少 $4\times 10^{-24}\,\mathrm{rad}^2$ 的接受矩形面积）。 [附录 A.6.2 给出推导与数值见证](appendix-a.md#sec-ou-appa-dynamical-flavor-checks)
 

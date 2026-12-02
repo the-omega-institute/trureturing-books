@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//PHASE · Four Hand Computations Read on the Unit Circle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//PHASE · 单位圆上的四个手算读数</title>
+<meta name="description" content="四张卡，各取一章的一个手算，画出它的几何对象，再读成单位圆上的一点。第 2 章：U = 1/√5 + (2/√5)i，V 的虚轴与 U 的虚轴夹角 θ，交换子亏量 E = |u × v|² = (16/25)sin²θ，|UV − VU|² = 4E。第 3 章：凯莱映射 z = 1 − 1/ρ 把 Re ρ = 1/2 送到单位圆，合成探针 ρ = 1/2 + i 落在 3/5 + 4i/5。第 8 章：绕 z 轴的有理凯莱旋转，半角 t = 1/2 给出 (3/5, 4/5)。第 9 章：重子三元性的相位 e^(−2πiΔB/3)，只有 ΔB 为 3 的倍数时等于 1。 Four cards, each a hand computation of one chapter, drawn as its geometric object and read as a point of the unit circle: the commutator defect E = (16/25)sin²θ of two quaternion clocks, the Cayley map z = 1 − 1/ρ, the rational Cayley rotation with half-angle t = 1/2, and the baryon-triality phase e^(−2πiΔB/3).">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="phase-readouts">
+<div class="app lab" id="app">
+  <header class="top">
+    <div class="brand">
+      <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+      <h1 class="logo" data-text="OMEGA//PHASE">OMEGA<b>//</b>PHASE</h1>
+      <div class="tagline">
+        <span class="zh">单位圆上的四个手算读数 · <em>四元数钟的交换子、凯莱映射、有理旋转与重子三元性，各自落成单位圆上的一个点。</em></span>
+        <span class="en">Four hand computations read on the unit circle · <em>the commutator of two quaternion clocks, the Cayley map, a rational rotation and baryon triality each land on one point of the unit circle.</em></span>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="pill" id="pillVar">—</span>
+      <span class="pill hot" id="pillPhase">—</span>
+      <div class="langs" role="group" aria-label="语言" data-aria-en="Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div>
+    </div>
+  </header>
+
+  <aside class="col deck" id="rail" aria-label="实验卡与玩法" data-aria-en="Experiments and how to play">
+    <section class="panel sec">
+      <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">4</span></h2>
+      <div class="presets cards" id="presets">
+        <button class="preset" data-preset="quaternion-axes" aria-pressed="false"><span class="code">CH 2 · E = 16/25 · sin²θ</span><span class="cn zh">两只四元数钟的虚轴与交换子亏量</span><span class="cn en">Two quaternion clocks: imaginary axes and the commutator defect</span></button>
+        <button class="preset" data-preset="cayley-circle" aria-pressed="false"><span class="code">CH 3 · z = 1 − 1/ρ</span><span class="cn zh">凯莱映射：Re ρ = 1/2 落到单位圆</span><span class="cn en">Cayley map: Re ρ = 1/2 lands on the unit circle</span></button>
+        <button class="preset" data-preset="cayley-fold" aria-pressed="false"><span class="code">CH 8 · t = 1/2 → (3/5, 4/5)</span><span class="cn zh">有理凯莱旋转：绕 z 轴转动标架</span><span class="cn en">Rational Cayley rotation of a frame about z</span></button>
+        <button class="preset" data-preset="baryon-triality" aria-pressed="false"><span class="code">CH 9 · ΔB mod 3</span><span class="cn zh">重子三元性：只有 3 的倍数中性</span><span class="cn en">Baryon triality: only multiples of 3 are neutral</span></button>
+      </div>
+      <p class="note" id="presetNote"></p>
+    </section>
+    <section class="panel sec">
+      <h2><span class="zh">怎么玩</span><span class="en">How to play</span></h2>
+      <p class="note"><span class="zh">每张卡打开一章里的一个手算。时间轴、舞台上的拖动与 ←→ 键推动同一个量：夹角 θ、探针实部 β、半角 t 或重子数变化 ΔB。左图是对象本身，右图（窄屏时在下方）是它在单位圆上的读数。</span><span class="en">Each card opens one hand computation of a chapter. The rail, a drag on the stage and the ← → keys move the same quantity: the angle θ, the real part β of the probe, the half-angle t or the baryon-number change ΔB. The left picture is the object itself; the right one (below it on narrow screens) is its reading on the unit circle.</span></p>
+    </section>
+  </aside>
+
+  <main class="center">
+    <div class="stage" id="stage" data-thumb aria-label="两幅图：左边是本卡的几何对象（四元数虚轴与平行四边形、复平面上的探针、绕 z 轴转动的标架或重子数阶梯），右边是它在单位圆上的读数" data-aria-en="Two pictures: on the left the object of the card (the imaginary axes and their parallelogram, the probe in the complex plane, the frame turning about z, or the ladder of baryon numbers), on the right its reading on the unit circle">
+      <canvas class="fill" id="cv"></canvas>
+      <div class="scan"></div><div class="vig"></div>
+      <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+      <div class="hud-tl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+      <div class="hud-bl" id="legend"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <div class="tour" id="tour">
+      <button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button>
+      <div class="what"></div>
+      <button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button>
+    </div>
+    <div class="strip">
+      <section class="panel">
+        <div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div>
+        <canvas id="plot" aria-label="条带小图：本卡的读数随时间轴上的量变化" data-aria-en="Strip plot: the reading of the card against the quantity on the rail"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <aside class="col side" id="evidence" aria-label="读数与依据" data-aria-en="Readouts and evidence">
+    <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口 · 这不是证明</span><span class="en">Theory interface · not a proof</span></button>
+    <section class="panel sec" id="readouts" aria-live="polite">
+      <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+      <dl class="ro">
+        <div class="key"><dt id="roKeyL">—</dt><dd><b id="roKey">—</b><span id="roKeySub"></span></dd></div>
+        <div class="wide" id="roR1"><dt id="roL1">—</dt><dd id="roV1">—</dd></div>
+        <div class="wide" id="roR2"><dt id="roL2">—</dt><dd id="roV2">—</dd></div>
+        <div class="wide" id="roR3"><dt id="roL3">—</dt><dd id="roV3">—</dd></div>
+        <div class="wide" id="roR4"><dt id="roL4">—</dt><dd id="roV4">—</dd></div>
+      </dl>
+      <p class="note" id="roNote"></p>
+    </section>
+    <section class="panel sec" id="basis">
+      <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">trureturing</span></h2>
+      <div class="lean num"><span class="ok">NUM</span><span><span class="zh">页面上的数都由脚本按双精度实时算出：四元数乘积 UV、VU 与 UVU⁻¹V⁻¹，复数 1 − 1/ρ，3 × 3 旋转矩阵及 RᵀR，以及单位根 e<sup>−2πiΔB/3</sup>。量落在有理锚点上时，分数由整数运算给出：θ = 90° 时 E = 16/25、4E = 64/25、1 − 2E = −7/25；β = 1/2 时 z = 3/5 + 4i/5；t = 1/2 时 R e₁ = (3/5, 4/5)；ΔB = 1 时相位是 −1/2 − (√3/2)i。这是数值演示，不是证明。</span><span class="en">Every number on the page is computed live by the script in double precision: the quaternion products UV, VU and UVU⁻¹V⁻¹, the complex number 1 − 1/ρ, the 3 × 3 rotation matrix and RᵀR, and the root of unity e<sup>−2πiΔB/3</sup>. Where the quantity sits on a rational anchor, the fractions come from integer arithmetic: at θ = 90° E = 16/25, 4E = 64/25 and 1 − 2E = −7/25; at β = 1/2 z = 3/5 + 4i/5; at t = 1/2 R e₁ = (3/5, 4/5); at ΔB = 1 the phase is −1/2 − (√3/2)i. This is a numerical illustration, not a proof.</span></span></div>
+      <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">手工推导（各章正文）：U = x + u、V = y + v 时 UV − VU = 2u × v，故 |UV − VU|² = 4|u × v|² = 4E，而 E = 1 + 2xyz − x² − y² − z² 与 |u × v|² 相等；|1 − 1/ρ|² − 1 = (1 − 2 Re ρ)/|ρ|²，所以 |z| = 1 当且仅当 Re ρ = 1/2；(1 − t²)² + (2t)² = (1 + t²)²，所以半角 t 给出单位圆上的有理点；对超荷中性的色单态算符 X<sub>eff</sub> ≡ −hB (mod 3)，取 h = 1 时相位 e<sup>−2πiΔB/3</sup> 等于 1 当且仅当 3 整除 ΔB。</span><span class="en">Derived by hand (in the chapters): with U = x + u and V = y + v, UV − VU = 2u × v, so |UV − VU|² = 4|u × v|² = 4E, and E = 1 + 2xyz − x² − y² − z² equals |u × v|²; |1 − 1/ρ|² − 1 = (1 − 2 Re ρ)/|ρ|², so |z| = 1 exactly when Re ρ = 1/2; (1 − t²)² + (2t)² = (1 + t²)², so the half-angle t gives a rational point of the unit circle; on hypercharge-neutral colour singlets X<sub>eff</sub> ≡ −hB (mod 3), and with h = 1 the phase e<sup>−2πiΔB/3</sup> equals 1 exactly when 3 divides ΔB.</span></span></div>
+      <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">画法与假设：第 2、8 章两张卡的三维图是固定视角的平行投影。第 3 章卡的 ρ = β + i 是合成探针，不是 ζ 的零点，只用来看映射。第 8 章卡按 R = (I + K)(I − K)⁻¹（K 是 s = (0, 0, t) 的叉乘矩阵）取转向，只演示三维有理旋转的一个切片，不是对 CKM 矩阵的拟合。第 9 章卡取 h = 1 与超荷中性的色单态，给出的是选择定则，不是衰变率。把四个结果读成单位圆上的点，是本页串联四章的方式。</span><span class="en">Drawing and assumptions: the 3D pictures of the cards of Chapters 2 and 8 are parallel projections from a fixed view. On the card of Chapter 3, ρ = β + i is a synthetic probe, not a zero of ζ; it only shows the map. The card of Chapter 8 takes its sense of rotation from R = (I + K)(I − K)⁻¹ (K the cross-product matrix of s = (0, 0, t)); it shows one slice of a rational 3D rotation and is not a fit of the CKM matrix. The card of Chapter 9 takes h = 1 and hypercharge-neutral colour singlets; it gives a selection rule, not a decay rate. Reading the four results as points of the unit circle is how this page ties the four chapters together.</span></span></div>
+    </section>
+  </aside>
+
+  <footer class="rail">
+    <div class="transport">
+      <button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button>
+      <button class="tbtn" id="play" aria-label="播放 / 暂停" data-aria-en="Play / pause" aria-pressed="false">▶</button>
+      <span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed">
+        <button class="chip" data-speed="0.5" aria-pressed="false">0.5×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2" aria-pressed="false">2×</button>
+      </span>
+    </div>
+    <div class="clock">
+      <span class="tau" id="tau"></span>
+      <input type="range" id="now" min="0" max="360" step="any" value="90" aria-label="时间轴：本卡的夹角 θ、探针实部 β、半角 t 或重子数变化 ΔB" data-aria-en="Rail: the angle θ, the real part β of the probe, the half-angle t or the baryon-number change ΔB of the card">
+    </div>
+    <div class="keys">
+      <kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">一步</span><span class="en">one step</span> · <span id="stepHint"></span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 四个手算与它们的单位圆读数</span><span class="en">Theory interface · four hand computations and their unit-circle readings</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+    <div class="zh">
+      <p class="lede">四张卡各取一章的一个手算，画出它的几何对象，再把结果读成单位圆上的一个点。读者拖动的是一个量：夹角 θ、探针实部 β、半角 t 或整数 ΔB。这是数值演示，不是证明：数由脚本实时计算，精确分数只在有理锚点处由整数运算给出。</p>
+      <ol>
+        <li><b>四元数双时钟（<a href="../../zh/ch02-quaternion-clocks-and-haar-zeros.html#sec-ou-2-1" target="_top">§2.1</a>）。</b>取 U = 1/√5 + (2/√5)i 与 V = 1/√5 + (2/√5)(cos θ · i + sin θ · j)。实部 x = y = 1/√5，z = Re(UV⁻¹) = xy + u·v = 1/5 + (4/5)cos θ，E = 1 + 2xyz − x² − y² − z² = |u × v|² = (16/25)sin²θ。交换子满足 |UV − VU|² = 4E 与 Re(UVU⁻¹V⁻¹) = 1 − 2E。θ = 90° 就是正文影片里的 U = (1 + 2i)/√5、V = (1 + 2j)/√5：E = 16/25，交换子在单位圆上的读数是 (−7/25, 24/25)。</li>
+        <li><b>凯莱单位圆判据（<a href="../../zh/ch03-riemann-zeros-fejer-and-landau.html#sec-ou-3-1" target="_top">§3.1</a>）。</b>凯莱系数 (s − 1)/s = 1 − 1/s。对 ρ = β + iγ 有 |z|² − 1 = (1 − 2β)/|ρ|²，所以 |z| = 1 当且仅当 β = 1/2。本卡让一个合成探针沿 γ = 1 的水平线移动；它不是 ζ 的零点。这条线的像是圆心 1 + i/2、半径 1/2 的圆，它在 β = 1/2 处与单位圆相交于 3/5 + 4i/5，另一个交点 z = 1 对应 β → ±∞。</li>
+        <li><b>有理凯莱折叠（<a href="../../zh/ch08-flavor-hierarchy-and-ckm.html#sec-ch08-cayley-folding" target="_top">§8.3</a>）。</b>取 s = (0, 0, t)。本页的约定 R = (I + K)(I − K)⁻¹ 保持 z 轴，把 e₁ 送到 ((1 − t²)/(1 + t²), 2t/(1 + t²), 0)，把 e₂ 送到 (−2t/(1 + t²), (1 − t²)/(1 + t²), 0)，转角 φ = 2 arctan t。t = 1/2 给出 (3/5, 4/5) 与 (−4/5, 3/5)。右图是半角构造：从 (−1, 0) 经 (0, t) 的直线再交单位圆于 R e₁ 的端点。这只是一个切片，不是 CKM 拟合。</li>
+        <li><b>重子三元性（<a href="../../zh/ch09-proton-stability-and-baryon-triality.html#sec-ch09-triality-uv" target="_top">§9.2</a>）。</b>在超荷中性的色单态算符上，有效离散荷 X<sub>eff</sub> ≡ −hB (mod 3)。取 h = 1，重子数变化 ΔB 的算符得到相位 e<sup>−2πiΔB/3</sup>。ΔB ≡ 1、2 (mod 3) 时相位是 1 的两个非平凡立方根，算符被禁止，例如 ΔB = 1 的 QQQL；ΔB 是 3 的倍数时相位为 1。这是选择定则：它只说哪些算符可以出现，不给衰变率。</li>
+      </ol>
+    </div>
+    <div class="en">
+      <p class="lede">Each of the four cards takes one hand computation of a chapter, draws its geometric object and reads the result as one point of the unit circle. The reader moves one quantity: the angle θ, the real part β of the probe, the half-angle t or the integer ΔB. This is a numerical illustration, not a proof: the script computes the numbers live, and exact fractions come from integer arithmetic only at rational anchors.</p>
+      <ol>
+        <li><b>Dual quaternion clocks (<a href="../../en/ch02-quaternion-clocks-and-haar-zeros.html#sec-ou-2-1" target="_top">§2.1</a>).</b> Take U = 1/√5 + (2/√5)i and V = 1/√5 + (2/√5)(cos θ · i + sin θ · j). The real parts are x = y = 1/√5, z = Re(UV⁻¹) = xy + u·v = 1/5 + (4/5)cos θ, and E = 1 + 2xyz − x² − y² − z² = |u × v|² = (16/25)sin²θ. The commutator satisfies |UV − VU|² = 4E and Re(UVU⁻¹V⁻¹) = 1 − 2E. At θ = 90° these are U = (1 + 2i)/√5 and V = (1 + 2j)/√5 of the film in the text: E = 16/25, and the commutator reads (−7/25, 24/25) on the unit circle.</li>
+        <li><b>The Cayley unit-circle criterion (<a href="../../en/ch03-riemann-zeros-fejer-and-landau.html#sec-ou-3-1" target="_top">§3.1</a>).</b> The Cayley coefficient is (s − 1)/s = 1 − 1/s. For ρ = β + iγ, |z|² − 1 = (1 − 2β)/|ρ|², so |z| = 1 exactly when β = 1/2. The card moves a synthetic probe along the horizontal line γ = 1; it is not a zero of ζ. The image of that line is the circle with centre 1 + i/2 and radius 1/2; it meets the unit circle at 3/5 + 4i/5, where β = 1/2, and at z = 1, which belongs to β → ±∞.</li>
+        <li><b>Rational Cayley folding (<a href="../../en/ch08-flavor-hierarchy-and-ckm.html#sec-ch08-cayley-folding" target="_top">§8.3</a>).</b> Take s = (0, 0, t). With the convention R = (I + K)(I − K)⁻¹ of this page, R keeps the z axis, sends e₁ to ((1 − t²)/(1 + t²), 2t/(1 + t²), 0) and e₂ to (−2t/(1 + t²), (1 − t²)/(1 + t²), 0), and turns by φ = 2 arctan t. t = 1/2 gives (3/5, 4/5) and (−4/5, 3/5). The right picture is the half-angle construction: the line from (−1, 0) through (0, t) meets the unit circle again at the tip of R e₁. This is one slice, not a CKM fit.</li>
+        <li><b>Baryon triality (<a href="../../en/ch09-proton-stability-and-baryon-triality.html#sec-ch09-triality-uv" target="_top">§9.2</a>).</b> On hypercharge-neutral colour singlets the effective discrete charge is X<sub>eff</sub> ≡ −hB (mod 3). With h = 1, an operator that changes the baryon number by ΔB picks up the phase e<sup>−2πiΔB/3</sup>. For ΔB ≡ 1, 2 (mod 3) the phase is one of the two nontrivial cube roots of 1 and the operator is forbidden, for example QQQL with ΔB = 1; when ΔB is a multiple of 3 the phase is 1. This is a selection rule: it says which operators may appear and gives no decay rate.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
