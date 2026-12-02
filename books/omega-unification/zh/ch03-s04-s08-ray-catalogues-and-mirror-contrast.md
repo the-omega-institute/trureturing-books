@@ -993,6 +993,18 @@ $$
 
 `ARGUED` 在第一遍加一个校准过的自旋旁路。控制为零时自旋经单位参考支路，为一时自旋随未知路线输运；两种情况下指针都照常走指定路线并接受脉冲。将控制制备成等幅叠加并对齐支路时钟与所有附带记录。对于任意自旋输入 $\psi$，末端多保留的态为 $(|0\rangle\psi+|1\rangle S_w\psi)/\sqrt2$，与两遍指针读数可分别保存。解出十二类后，在其中选定一个约定方向 $w_0$，在控制为一的支路施以 $S_{w_0}^\dagger$。若路线采用该方向，控制读为正叠加；若路线共同反向，则读为负叠加。两者正交，故同样两遍即可在此参考设置下分出二十四条有向路线。若旁路另有未知固定相位，改动该相位 $\pi$ 和共同反向会给出同一记录，因而校准属于这项结论的条件。
 
+<a id="mirror-hexagram-only-rejection-recovers-zero-clock"></a>
+
+**[两遍读头](#mirror-hexagram-two-quarter-pulse-rh-noise)若只登记“拒收”，还能查出零点钟的谱吗？** `MODEL` 各增益沿用相同的对称相位频率分布。记 $D(g)=1-F(g)$。拒收概率 $R(g)=[2D(g)+D(2g)]/8$ 对十二个真实路线标号相同，不需要登记哪一个邻类被误报。
+
+`ARGUED` 解出 $D(g)=4R(g)-D(2g)/2$ 并迭代，得
+$$
+D(g)=4\sum_{j=0}^{m-1}(-1/2)^j R(2^jg)+(-1/2)^m D(2^m g).
+$$
+最后一项绝对值至多 $2^{1-m}$。若每个拒收率测得的绝对误差至多 $\epsilon$，略去末项所得估计误差不超过 $8(1-2^{-m})\epsilon+2^{1-m}$，所需增益最高为 $2^{m-1}g$。精确知道所有正增益的拒收概率，便可还原 $F$；对称概率分布由其特征函数唯一确定。
+
+对书中[全谱泊松零点钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，取整数 $n\ge2$。在 $g=\log n$ 处，基频与倍频分别读取 $n$ 与 $n^2$。拒收曲线右导数减左导数为 $-\eta[\Lambda(n)/\sqrt n+\Lambda(n^2)/n]/(4Z)$。两项均可由同一个算术函数核对；若 $n$ 不是素数幂，此处导数连续。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
