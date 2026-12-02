@@ -2,6 +2,58 @@
 
 These inversions use the static lapse model on the minimal arc body.
 
+## At which constant speed do clocks on mirror routes agree when they reunite? {#ou-lapse-single-speed-reunion}
+
+`ARGUED` Set two carried clocks to zero at the same departure event. On the following smooth mirror routes both geometric clocks agree at every arclength, yet the carried clocks record equal arrival proper times at exactly one common constant speed. In the regular meridian–azimuth section of the minimal arc body, put $\lambda=\sqrt2\,u$, where $u$ is signed meridian arclength from the waist. The section has radius $f=\cos\lambda/\sqrt2-1/2$ and induced metric $g_B=\tfrac12\,d\lambda^2+f^2d\varphi^2$. Fix $0<b\le\pi/12$ and guide the clocks from $A=(-b,0)$ to $B=(b,0)$ along
+
+$$
+\varphi_\pm(\lambda)=\pm b(1-\lambda^2/b^2),\qquad -b\le\lambda\le b.
+$$
+
+Both routes have $ds=\rho\,d\lambda$ with $\rho=\sqrt{1/2+4f^2\lambda^2/b^2}$. Thus at matched arclength $s$ they share the latitude $\lambda$ and causal coordinate $U=1/2+\sin\lambda/\sqrt2$. The unit normal $N=(\sin\lambda,\cos\lambda\cos\varphi,\cos\lambda\sin\varphi)$ gives the fixed-start overlap
+
+$$
+q=N_A\cdot N=-\sin b\sin\lambda+\cos b\cos\lambda\cos\varphi
+\ge\cos^3 b-\sin^2 b>0.
+$$
+
+Since $q$ is even in $\varphi$, the fixed-start normal potential $\Phi_A=-\log q$ also agrees pointwise. From $A$ to every $s$, the two routes therefore give identical readings for each of $\int dU$ and $\int d\Phi_A$. [Fixed-start normal potential and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
+Use the spatial coordinate $W_y=f\sin\varphi$ to prescribe one static lapse $n=1/h$ near both routes, with $h=1+(U-1/2)(1/2+W_y)$. Along the routes $|W_y|\le f\le f(0)<1/4$, so $|h-1|<R_b=3\sin b/(4\sqrt2)<3/16$. By continuity $h>0$ on a neighborhood. In the metric $g=-c^2n^2dt^2+g_B$, a common constant speed $v=ds/dt>0$ brings both clocks to $B$ at coordinate time $L/v$, where $L$ is their common length. Put $x=(v/c)^2$. Timelikeness requires $xh^2<1$ along both routes, and $v\,d\tau/ds=f_x(h)=\sqrt{1-xh^2}/h$.
+
+For $0<\lambda<b$ write $Y=f\sin\varphi_+$ and $r_\pm=(\sin\lambda/\sqrt2)(1/2\pm Y)$. Since $0<Y<1/4$, we have $0<r_-<r_+<R_b$. Both $Y$ and $\rho$ are even in latitude, so the restrictions $h_\pm$ satisfy $h_\pm(\lambda)=1+r_\pm$ and $h_\pm(-\lambda)=1-r_\pm$. Pairing the two latitudes gives the arrival difference
+
+$$
+\begin{aligned}
+S_x(r)&=f_x(1+r)+f_x(1-r),\\
+D(x)&=v(\tau_+(B)-\tau_-(B))
+=\int_0^b [S_x(r_+)-S_x(r_-)]\,\rho\,d\lambda .
+\end{aligned}
+$$
+
+We have $\partial_x f_x=-Q_x/2$ with $Q_x(h)=h/\sqrt{1-xh^2}$. For $x>0$, strict convexity follows from $Q_x''(h)=3xh/(1-xh^2)^{5/2}>0$, so $Q_x(1+r)+Q_x(1-r)$ strictly increases with $r>0$. Differentiating the smooth integrand on the compact routes gives $D'(x)<0$ throughout the common timelike interval.
+
+Since $f_x'(h)=-1/[h^2\sqrt{1-xh^2}]$, comparing the squares of the two positive denominators shows that for $r>0$, $\partial_r S_x$ has the sign of $T(r)-x$, where
+
+$$
+T(r)=\frac{(1+r)^4-(1-r)^4}{(1+r)^6-(1-r)^6}
+=\frac{2(1+r^2)}{3+10r^2+3r^4}.
+$$
+
+$T$ decreases strictly from $2/3$ since $1/T=\tfrac32(1+r^2)+2r^2/(1+r^2)$ increases strictly. On every $[r_-,r_+]$ with $0<\lambda<b$, $S_x$ thus increases strictly at $x=T(R_b)$ and decreases strictly at $x=2/3$. Hence $D(T(R_b))>0>D(2/3)$. Both test values are timelike since $(2/3)(1+3/16)^2<1$. Continuity and strict monotonicity give exactly one $x_*\in(T(R_b),2/3)$ at which the reunion proper times agree. As $b\to0$, $R_b\to0$ gives $v_*/c=\sqrt{x_*}\to\sqrt{2/3}$.
+
+At every common timelike speed, $h_+<h_-$ for $-b<\lambda<0$ and $h_+>h_-$ for $0<\lambda<b$. Since $f_x'<0$, the accumulated reading difference increases strictly up to the waist and decreases strictly thereafter. At $v_*$ it starts at zero and returns to zero at $B$, so the plus clock leads at every $0<s<L$, with its largest lead at the waist. This calculation assumes the prescribed static lapse and guided motion. A physical realization would require dynamics for the lapse source and the guiding forces.
+
+The equal-time speed and the waist lead have different size dependences. Let $t=|\lambda|/b$, $f_0=1/\sqrt{2}-1/2$ and
+$$
+I_j=\int_0^1t^j(1-t^2)\sqrt{\tfrac12+4f_0^2t^2}\,dt.
+$$
+Uniformly for $0\le t\le1$, $r_+^2-r_-^2=f_0b^3t^2(1-t^2)+O(b^5)$, and $r_+^2+r_-^2=b^2t^2/4+O(b^4)$. The even Taylor expansion of $S_x$ has quadratic coefficient $\partial_h^2 f_x(1)=(2-3x)/(1-x)^{3/2}$ and quartic coefficient $\partial_h^4 f_x(1)/12$. At $x=2/3$ the first coefficient has derivative $-9\sqrt3$ in $x$, and the second is $-7\sqrt3$. The root bracket gives $x_*-2/3=O(b^2)$. Substituting in $D(x_*)=0$ gives
+$$
+x_*=\frac23-\frac{7 I_4}{36 I_2}b^2+O(b^4).
+$$
+On the first half, $h_--h_+=\sqrt2 f_0b^2t(1-t^2)+O(b^4)$. At $x_*$, the derivative $\partial_h f_x(1)=-\sqrt3+O(b^2)$ and the second derivative at $1$ is $O(b^2)$. Thus integrating the first-half rate difference and dividing by $v_*$ gives the waist lead $(3f_0/c)I_1 b^3+O(b^5/c)$. The arrival difference is exactly zero at that speed.
+
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
@@ -410,6 +462,22 @@ Each address has one of four colors $(\chi(i_{\rm left}),\chi(i_{\rm right}))$. 
 For the reverse bound, visit $s=+1,-1$ in that order and the ordered pairs $(L,R)\in E_s^2$ in lexicographic order. Start each row $v$ at zero and set $v_{64j+8L_j+R_j}=1$ for $j=0,1,2$. Keep a table of normalized rows $P_h$ over $\mathbb F_{101}$, initially empty. While $v\ne0$, take the smallest $h$ with $v_h\ne0$. If $P_h$ exists, replace $v$ by $v-v_hP_h$ and repeat. Otherwise store $P_h=v/v_h$, record the original row at $h$ and proceed to the next pair. This gives $64,60,60$ pivots in the three position blocks. The minor on the recorded original rows and pivot columns, both ordered by $h$, has determinant $13\bmod 101$. Its integer determinant is nonzero, proving $r=184$ over $\mathbb Q$.
 
 Apply the moving-bump construction above to the $r$ basis words, using $r+1$ cells and writing $b=\beta$, $D=\|b'\|_\infty$. Borsuk–Ulam gives two antipodal profiles with equal basis readings, hence equal readings on every word in $W$. Translating the bumps preserves their entire common constant-speed sweep. The two profiles differ in sup norm by $\min\{M-m,KB/[(r+1)D]\}$. By the triangle inequality, any estimate from the common data misses one profile by at least half this distance. For the 640 words, $r+1=185$ gives a worst-case lower bound of $\tfrac12\min\{M-m,KB/(185D)\}$. A controller choosing adaptively from this catalog receives the same reading after each common choice, so its entire history agrees on the pair.
+
+**Rank of the full closing catalog at every depth.** `ARGUED` Assume the fixed templates above admit every closing word of length $d$. For the full catalog, the rational rank $r_d$ in the basis-reading bound is
+
+$$
+(r_1,r_2,r_3,r_4,r_5)=(0,64,184,251,316),\qquad r_d=63d+1\quad(d\ge6).
+$$
+
+Every trigram rotor has real part $1/2$, so no single beat closes. In two beats the second rotor on each side must be the inverse of the first, since its negative inverse has real part $-1/2$. There is one row per first address, and the first block of these $64$ rows is the identity matrix. The three-beat rank was computed above.
+
+For four beats, take $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ and $t=(1+i+j+k)/2$ in the group $H$ of $24$ Hurwitz units. Conjugation by $t$ cycles $i,j,k$. The elements of $tQ_8=\{\pm t,\pm ti,\pm tj,\pm tk\}$ with positive real part have sign triples $(+,+,+),(+,-,-),(-,+,-),(-,-,+)$, precisely the trigrams of color $\chi=+1$. Their inverses give the four trigrams of color $\chi=-1$ in $t^{-1}Q_8$. These cosets and $Q_8$ exhaust $H$, so $Q_8$ is normal and the colors represent $+1,-1$ in $H/Q_8\simeq C_3$. On each side of a closing word the four colors sum to a multiple of $3$. Among $-4,-2,0,2,4$ only zero qualifies, so each color occurs twice. Weighting each column by its left or right $\chi$ gives two column relations. Varying either color alone within one block proves independence modulo the block-sum relations. Thus $r_4\le256-3-2=251$, while block sums alone give $r_5\le320-4=316$.
+
+To reproduce the lower bounds, number the sign triples for the following computations in lexicographic order with $+1$ first. Using the doubled-coordinate product above, store each triple $(a,b,c)$ in $E(u_cu_bu_a)$ in lexicographic order. Visit prefixes of $d-3$ addresses in lexicographic order, with address $8i_L+i_R$. For prefix products $g,h$, take $s=+1,-1$ in order and append the left and right triples from each $E(sg^{-1})\times E(sh^{-1})$ in lexicographic pair order. Set columns $64j+8L_j+R_j$ to one and use the preceding smallest-pivot reduction modulo $101$. Depth four reaches rank $251$ at row $77\,113$ and depth five reaches rank $316$ at row $3\,276\,001$. Ordering the recorded original rows and pivot columns by pivot index gives minor determinants $1,92$ respectively modulo $101$, proving the matching rational lower bounds.
+
+For $d\ge6$, visit all pairs of triples $(L,R)$ in lexicographic order and group them by endpoint in $G=(H\times H)/\langle(-1,-1)\rangle$. Every $E(g)$ is nonempty, so three beats reach all $24$ signed units on each side and all $288$ bilateral endpoints. Subtract the first incidence row in each group from each later row in that group. The resulting matrix has $192$ columns. The same reduction gives $63,63,63$ pivots by block and a minor determinant of $36$ modulo $101$. Each difference sums to zero within each block, so the rational rank is exactly $189$ and the three block indicators span the kernel.
+
+Read cyclically from any beat. Let $x,y,z$ be the products in $G$ of the first three beats, the next three and the fixed remainder. A cyclic shift conjugates the total product, so closure requires $zyx=1$. The second triple can realize $y=z^{-1}x^{-1}$, giving any two first triples with endpoint $x$ the same completion. Subtracting their closing-row equations puts the restriction of any global kernel vector to the first triple in the difference matrix's kernel. As the starting beat varies, this shows that the $64$ entries at each position share a value $c_j$. Evaluating on any closing word gives $\sum_j c_j=0$, and every such choice of constants lies in the kernel. Its dimension is $d-1$, giving the stated rank from $64d$ columns.
 
 **Locating the rates with the same clock.** For $q\ge3$, divide $J$ into $k=\lfloor(q-1)/2\rfloor$ cells of width $\ell'=B/k$ with midpoints $z_i$. Make one baseline run at $p_0=T/L$ and two runs per cell at $p_0\pm d_i$. Take $r=\ell'/2$ and set $d_i(s)=\kappa r\psi((s-z_i)/r)$, where $\psi$ is smooth and compactly supported in $(-1,1)$ with $\int\psi=0$ and $\int\psi^2=1$.
 The zero mean gives the same coordinate arrival $T$ for all $1+2k\le q$ runs. Fix $p_*\in(1/(cm),p_0)$ and a longitudinal coordinate acceleration cap $a_{\max}>0$. Choose $\kappa>0$ with $\kappa B\|\psi\|_\infty/2\le p_0-p_*$ and $\kappa\|\psi'\|_\infty\le a_{\max}p_*^3$. Then all slownesses lie in $[p_*,2p_0-p_*]$ and $|dv/dt|=|p'|/p^3\le a_{\max}$. The same $p_*,\kappa,\psi$ work at every budget.

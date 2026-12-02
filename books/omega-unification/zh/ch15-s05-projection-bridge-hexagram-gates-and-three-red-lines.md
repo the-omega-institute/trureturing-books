@@ -329,7 +329,7 @@ $$
  \kappa=1-2(4E_{d+1}-E_d).
 $$
 
-两种深度可以独立采样，同一深度内两态须共用门字。两份均值各有至多 $\varepsilon$ 的绝对误差时，所得保真度误差至多 $10\varepsilon$。在 §15.5.2 的同方向坐标圆弧上，分别比较起点与一、两次半步的终点，读出 $1/2$ 与 $0$。若只问一拍的两条精确强度是否不同，起点与两步终点的异读概率为 $1/4$，半步与两步终点的异读概率为 $3/4$。[共用门字的辨别概率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324647437) · [双深度保真度反演](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324678178)
+两种深度可以独立采样，同一深度内两态须共用门字。两份均值各有至多 $\varepsilon$ 的绝对误差时，所得保真度误差至多 $10\varepsilon$。在 §15.5.2 的同方向坐标圆弧上，分别比较起点与一、两次半步的终点，读出 $1/2$ 与 $0$。若只问一拍的两条精确强度是否不同，起点与两步终点的异读概率为 $1/4$，半步与两步终点的异读概率为 $3/4$。[共用门字的辨别概率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324647437) · [双深度保真度反演](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7324678178) 第 $89$ 枚零点还可用来比较平滑前后的选门容差。固定每次曝光偏移的边际分布后，两次偏移的联合分布仍会改变临界半径。见[素数窗口的计时标定](ch03-s04-s04-prime-frequency-clock-filters.md#ou-prime-gate-exposure-bias)。
 
 `ARGUED / CERT` 有限零点窗里，射影分布可以固定，同时消掉带符号门的零迹偏差。这里另取前十二个素数，将同一纵标 $\gamma$ 的 $\operatorname{sgn}\cos(\gamma\log p)$ 每三位分给 $L_1,R_1,L_2,R_2$。冻结的经典 RH 给出归一化相位 $p^{\rho-1/2}=e^{i\gamma\log p}$。两拍终态为 $T(x)=(L_2L_1)x\overline{R_2R_1}$。零迹意味着至少一侧乘积纯虚。对那一侧将两旋子逆序共轭，便把 $T$ 变为 $-T$，同时保持原生地址集合。整数枚举得到 63 个这样的反号对。实际零点在前 512 枚中只呈现了 47 对的两侧，第 1709 枚时为 62 对。第 1710 枚首次补齐，截断高度可取 $2208$。只出现一侧的对无法用逐项严格正权配平。
 
