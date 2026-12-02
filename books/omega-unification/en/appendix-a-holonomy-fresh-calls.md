@@ -289,3 +289,234 @@ $$
 Choose the two-join route when the absolute sample mean exceeds $g_T/2$, and the one-join route otherwise. At sufficiently small scales $|\mu_1|\le g_T/4$ and $|\mu_2|\ge3g_T/4$. Hoeffding's sign bound makes either conditional error at most $2\exp(-ng_T^2/32)$, so $O(\Delta_T^{-2})$ calls suffice for fixed $\delta>0$. The common simulator gives the universal $\Omega(\Delta_T^{-2})$ lower bound. This test uses the known geometric magnitude without calibrating the pair's midpoint or $u$.
 
 The step specific to this readout is the Choi-positive exact common simulator for G.12's actual equal-time channels, which yields the adaptive converse under the population separation condition. Environment-parametrized simulation, the Bernoulli normal limit and Chapter 15's budget bracketing supply the established methods. With zero counting giving $a_T\asymp1/\log T$, the call order is $(\log T)^6\eta^{-4}$. The ideal schedule above supplies a time per composite; the call theorem does not assign physical costs to calibration, private label generation or adaptive processing.
+
+## One total phase flag gives an exact finite-height cubic readout {#ou-body-holonomy-finite-phase-parity}
+
+**MODEL / ARGUED** Adding one disclosed total parity sign to the same forward experiment selects the cubic term exactly at fixed feasible cutoff $T$, removing the additive Landau readout remainder. The controller keeps the zeros, offsets, native labels, phase toggles and individual slot signs private. We specify this separate observation interface and prove its calibration domain, operator identity and fresh-call converse. The preceding fixed-phase interface without a flag retains its original meaning and budget conditions.
+
+**Finite calibration and a bounded randomized sign.** Retain $N(T)>0$, $a_T$ and the six-prime order. Each slot first draws a zero and six independent offsets as in G.12, with all base draws independent across the three slots. Set the base left phases to $0$ and the right phases to $\pi/2$, and write $b_p$ for the six base signs. The finite catalogue gives the exact left marginals
+
+$$
+m_p(T)=\mathbb E_T b_p
+=\frac{2}{\pi N(T)}\sum_{0<\gamma\le T}
+\cos(\gamma\log p),\qquad p\in\mathcal P_L,
+$$
+
+where the sum counts analytic multiplicity. Independently draw six fair toggles $\varepsilon_p\in\{\pm1\}$, adding $\pi$ to a phase when $\varepsilon_p=-1$. The implemented gate signs are $s_p=\varepsilon_pb_p$; cosine ties still have probability zero. For a target left vector $c$, set
+
+$$
+\theta_p=\frac{a_Tc_p}{m_p(T)},\qquad
+h_c(\varepsilon)=\sum_{p\in\mathcal P_L}\theta_p\varepsilon_p,
+\qquad
+\Pr(F_\tau=f\mid\text{all base draws},\varepsilon)
+=\frac{1+fh_c(\varepsilon)}2 .
+$$
+
+Implement the last draw with a private uniform random number independent of all base draws and toggles, using independent random numbers across slots. Here $F_\tau$ is slot $\tau$'s private sign. This linear selector is feasible if and only if
+
+$$
+c_p=0\ \text{if }m_p(T)=0,\qquad
+\sum_{p:m_p(T)\ne0}\frac{a_T|c_p|}{|m_p(T)|}\le1.
+\tag{FP1}
+$$
+
+At a zero coordinate set $\theta_p=0$ without division. Indeed, $\max_\varepsilon|h_c(\varepsilon)|=\sum_p|\theta_p|$, so (FP1) puts every conditional probability in $[0,1]$, including its equality boundary. For the zero target use an independent fair sign. This weighted $\ell^1$ domain is exact for the stated selector; G.12's coordinatewise box constraint alone does not imply (FP1).
+
+**Exact selection of one or several singleton characters.** For a subset $A$ of the six coordinates, Walsh orthogonality of the toggles gives
+
+$$
+\mathbb E_\varepsilon\!\left[
+h_c(\varepsilon)\prod_{p\in A}\varepsilon_p\right]
+=
+\begin{cases}
+\theta_p,&A=\{p\},\ p\in\mathcal P_L,\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+
+Alternatively fix all base draws: a specified $s$ arises only from $\varepsilon_p=s_pb_p$. Integrating the private random number and the base draws therefore gives the exact joint law of the complete bilateral label and slot sign,
+
+$$
+\Pr(s,F_\tau=f)=2^{-7}\left(1+f a_T
+\sum_{p\in\mathcal P_L}c_ps_p\right).
+\tag{FP2}
+$$
+
+This step requires no independence among the six base signs in one slot and retains their shared zero. It holds with one nonzero selected coordinate or several. In particular $F_\tau$ is fair, and ignoring it leaves all six gate signs uniform. Retain the bilateral action $U(u_s)\otimes\overline{U(u_t)}$ and $\sigma_a=iU(e_a)$, where $s,t$ are the left and right sign triples, and put $\mathcal D(A)=\operatorname{Tr}(A)I_2/2$. The uniform average is $\mathcal D_4=\mathcal D\otimes\mathcal D$, and the sign-weighted average is $a_T\mathcal K_c\otimes\mathcal D$, where $\mathcal K_c(I_2)=0$ and $\mathcal K_c(\sigma(r))=\sigma(c\times r)/2$. The right conjugation convention is unchanged.
+
+For the middle slot first generate $(Y,F_Y)$ with target $y$, then add $\pi$ to all six implemented phases to realize $Y^{-1}$. Since $u_{-s}=\bar u_s$, this realizes the [exact inverse middle law](#ou-body-holonomy-native-timing) on the same draw. Relative to the inverse label $s'=-s$, the linear term in (FP2) becomes $-f a_Ty\cdot s'_L$; $F_Y$ is still defined using the toggles before inversion. Thus its sign-weighted mean is $a_T\mathcal K_y^\dagger\otimes\mathcal D$, with Bloch block $[y]_\times^{\mathsf T}/2=-[y]_\times/2$, without another sign change of $F_Y$. The three right phases must also be inverted.
+
+**The complete operator identity conditioned only on total parity.** Let the slot targets $x,y,z$ each satisfy (FP1), and retain the order $Z,S,Y^{-1},X$. Disclose only
+$F=F_XF_YF_Z$. Independence makes the unweighted composite mean $\mathcal D_4$ and the $F$-weighted mean the ordered composition of the three sign-weighted slot means. Using $\mathcal C_S\mathcal D=\mathcal D$ gives the exact flagged channel on every input operator $A$,
+
+$$
+\begin{aligned}
+\Theta_G(A)&=\frac12\sum_{f=\pm1}|f\rangle\langle f|\otimes
+\left[\mathcal D_4(A)+f a_T^3
+(\mathscr L_{R_G}\otimes\mathcal D)(A)\right],\\
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}G[z]_\times}{8},
+\qquad \mathscr L_R(I_2)=0,\quad
+\mathscr L_R(\sigma(r))=\sigma(Rr).
+\end{aligned}
+\tag{FP3}
+$$
+
+Since $\mathbf1_{\{F=f\}}=(1+fF)/2$, each block has trace $\operatorname{Tr}(A)/2$. Thus $F$ is fair for every input, and the bracket is the channel conditional on $F=f$. The identity also tensors with any ancillary system. It has no additive remainder and takes no limit in $T$; discarding $F$ leaves exactly $\mathcal D_4$. Correlation between the total sign and the readout carries the signal, while individual slot signs and all toggles remain private.
+
+The frozen classical RH [@thm-ou-ch03-imported-rh] supplies the critical-line input for the actual zeros; the [fixed-frequency Landau formula](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) then gives
+$m_p(T)=a_T\ell_p+O(e_T)$. Hence all three left calibration coordinates are nonzero at sufficiently high cutoff, with $|m_p(T)|\asymp a_T\asymp1/\log T$. For example, fixing $0<\lambda<\min_{p\in\mathcal P_L}|\ell_p|/\sqrt3$ makes $c=\lambda q$ feasible for every unit direction $q$ at sufficiently high $T$, since $\sum_p|q_p|\le\sqrt3$. A particular finite $T$ still requires calibration by (FP1), using the actual $m_p(T)$ rather than its asymptotic main term. Arithmetic estimates provide nonvanishing and scale; the cancellations in (FP2)–(FP3) are finite probability algebra. Chapter 15's [shared-ordinate obstruction across three slots](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) and [Walsh compression of native addresses](appendix-a-native-frame-return-tests.md#ou-native-prime-walsh-compression) change slot dependence or record address characters, respectively. Here the base slots remain independent; the addition is exact selection by controlled phases with only one recorded total sign.
+
+### One registered identity reference calibrates all nine entries {#ou-body-holonomy-single-reference}
+
+**MODEL / ARGUED** All entries of the registered rotation $G$ can be read without supplying the controller with the three exact singleton means. Each slot uses one left coordinate's private phase toggle as its slot sign. Choosing three distinct coordinates across the slots makes every setting share one unknown product. A separate experiment with a known registered identity action cancels that product at the population level. The finite-sample guarantee below accounts for estimating both means.
+
+**A controller without unknown parameters.** Write $(p_1,p_2,p_3)=(2,3,5)$, $m_a=m_{p_a}(T)$, and let $e_1,e_2,e_3$ be G.12's registered left axes. Retain the base phases and sampling law above. In a slot selecting coordinate $a$, set $F_\tau=\varepsilon_{p_a}$ directly. Then
+
+$$
+\Pr(s,F_\tau=f)=2^{-7}(1+f m_a s_{p_a}).
+$$
+
+This is the same toggle integration as (FP2): conditional on the base signs, $F_\tau=s_{p_a}b_{p_a}$, and averaging leaves just $m_a$. The rule remains defined at $m_a=0$. More generally, a supplied $|t|\le1$ allows $\Pr(F_\tau=f\mid\varepsilon)=(1+ft\varepsilon_{p_a})/2$, giving coefficient $tm_a$. Here $t=1$, including the valid probability boundary. The controller needs just coordinates, toggles and these bounded probabilities. The middle slot still inverts all six phases after defining $F_Y$. All base draws, toggles, native labels and individual slot signs stay private; only $F_XF_YF_Z$ is disclosed.
+
+Let $X,Y,Z$ select distinct coordinates $a,b,c$, respectively. Independence and the three weighted slot means in (FP3) give the signal Bloch block
+
+$$
+\kappa_T[e_a]_\times[e_b]_\times^{\mathsf T}G[e_c]_\times,
+\qquad \kappa_T=\frac{m_1m_2m_3}{8}.
+\tag{FR1}
+$$
+
+The singleton vectors here describe the actual means; they are not programming inputs. The three slots, reference group, all probe settings and repeated calls must use the same base zero distribution, cutoff, offset law and base phases, with fresh independent draws across slots and calls. Matching cutoffs alone does not ensure matching distributions. The six base signs within a slot may still share their zero. This common law makes the product invariant under coordinate permutations between slots.
+
+**Nine valid settings and one reference.** To read $G_{ad}=e_a^{\mathsf T}Ge_d$, choose $c\ne a,d$ and let $b$ be the remaining coordinate; when $a=d$, choose either $c\ne a$. Put $r=e_d\times e_c$, prepare left state $(I_2+\sigma(r))/2$ and right state $I_2/2$, and measure $\sigma(-e_b)\otimes I_2$, with outcome $B\in\{\pm1\}$. The table supplies fixed choices for every entry. Its slot column lists $X,Y,Z$; execution remains $Z,S,Y^{-1},X$.
+
+| Entry | Slot coordinates $(a,b,c)$ | Left probe $r$ | Analyzer axis |
+| :--- | :--- | :--- | :--- |
+| $G_{11}$ | $(1,3,2)$ | $e_3$ | $-e_3$ |
+| $G_{12}$ | $(1,2,3)$ | $e_1$ | $-e_2$ |
+| $G_{13}$ | $(1,3,2)$ | $-e_1$ | $-e_3$ |
+| $G_{21}$ | $(2,1,3)$ | $-e_2$ | $-e_1$ |
+| $G_{22}$ | $(2,1,3)$ | $e_1$ | $-e_1$ |
+| $G_{23}$ | $(2,3,1)$ | $e_2$ | $-e_3$ |
+| $G_{31}$ | $(3,1,2)$ | $e_3$ | $-e_1$ |
+| $G_{32}$ | $(3,2,1)$ | $-e_3$ | $-e_2$ |
+| $G_{33}$ | $(3,2,1)$ | $e_2$ | $-e_2$ |
+
+Since $[e_a]_\times[e_b]_\times^{\mathsf T}=-e_be_a^{\mathsf T}$ and $e_c\times(e_d\times e_c)=e_d$, the parity score has exact mean
+
+$$
+\mu_{ad}(G)=\mathbb E(FB)=\kappa_TG_{ad}.
+$$
+
+The additional trusted operation replaces $S$ by a known identity action $S_0=I$ in the same registered coordinates. This is the native Hurwitz pair $(1,1)$, realized by $H_{1,1}=0$ in the earlier [native control prescription](#ou-body-holonomy-native-timing). Run this reference with the table's $G_{11}$ setting, giving $\mu_0=\kappa_T$. Thus a target group and the reference group under the matched law give
+
+$$
+G_{ad}=\frac{\mu_{ad}(G)}{\mu_0}\qquad(\mu_0\ne0).
+\tag{FR2}
+$$
+
+The same reference setting serves all nine groups. Its registered action, the probe directions and the analyzer axes are known. The reference is a separate calibration experiment; target groups retain one forward transport and the existing equal-time route prescription. Preparation, native slots and readout obey the common setting-duration assumptions above. The reference may run at rest at the starting point; it need not share the route trials' proper time.
+
+If any $m_a=0$, all nine settings and the reference in (FR1) reduce to $\mathcal D_4$ with a fair independent flag and cannot identify $G$. Unknown gain changes between settings or slots also fall outside (FR2). For sufficiently high actual zero cutoffs, the RH and Landau inputs above give $m_a=a_T\ell_{p_a}+O(e_T)$, where every $\ell_{p_a}\ne0$ and $e_T=o(a_T)$. Hence $|\kappa_T|\asymp a_T^3\asymp(\log T)^{-3}$. This establishes nonvanishing and the sample scale; a particular finite cutoff still needs the denominator check below.
+
+**A confidence guarantee using the measured reference.** Fix $n\ge1$ and $0<\delta<1$ before sampling. Use exactly $n$ independent fresh calls in each of the reference and nine target groups, totaling $10n$. Denote the ten sample means of $FB$ by $\widehat\mu_0,\widehat\mu_{ad}$ and put
+
+$$
+r_n=\sqrt{\frac{2\log(20/\delta)}n},\qquad
+L=|\widehat\mu_0|-r_n.
+$$
+
+For each group of $\{\pm1\}$ scores, Hoeffding's inequality bounds a deviation exceeding $r_n$ by $2e^{-nr_n^2/2}$. A union bound over ten groups gives failure probability at most $\delta$. Thus with probability at least $1-\delta$, all ten deviations are at most $r_n$. On this event, whenever $L>0$, we have $|\kappa_T|\ge L$, and entrywise clipping to $[-1,1]$ gives
+
+$$
+\widehat G_{ad}=\operatorname{clip}_{[-1,1]}
+\frac{\widehat\mu_{ad}}{\widehat\mu_0},\qquad
+\max_{a,d}|\widehat G_{ad}-G_{ad}|
+\le\frac{2r_n}{|\widehat\mu_0|}\le\frac{2r_n}{L}.
+\tag{FR3}
+$$
+
+Indeed, the numerator $\widehat\mu_{ad}-G_{ad}\widehat\mu_0$ has absolute value at most $r_n+|G_{ad}|r_n\le2r_n$, and clipping cannot increase its distance from the true entry. If $L\le0$, this guarantee supplies no ratio precision. Its probability statement uses a predetermined sample count. For $0<\epsilon\le1$, the sufficient condition
+
+$$
+n\ge\frac{32}{|\kappa_T|^2\epsilon^2}\log\frac{20}{\delta}
+$$
+
+ensures $L\ge|\kappa_T|/2$ and error at most $\epsilon$ in (FR3) on the same event. This is a sufficient constant. Each group therefore has scale $O((\log T)^6\epsilon^{-2}\log(1/\delta))$: cancellation in the population ratio retains an inverse-square gain cost in sampling.
+
+**Drift, geometric separation and calibration scope.** Suppose the reference's true gain is $\kappa_0\ne0$ and target gains satisfy a supplied absolute bound $|\kappa_{ad}-\kappa_0|\le d$. The same proof replaces the numerator bound in (FR3) by $2r_n+d$. The population ratio has systematic error at most $d/|\kappa_0|$. Without matching or a bound, the reference cannot eliminate unknown drift. The earlier [signed readings and carrier calibration in a finite zero window](appendix-a.md#sec-ou-appa-finite-sine-mask) already exhibits common preparation, a signed reference and carrier mismatch. Here that calibration principle is applied to G.12's actual flagged transport; it does not infer an unspecified spectrum from the reference. [Earlier calibration example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7278372190)
+
+For the actual pair $G_1,G_2$, a common nonzero gain preserves each linear contrast: $\mu_{ad}(G_2)-\mu_{ad}(G_1)=\kappa_T(G_2-G_1)_{ad}$. Put $n_0=v\times w$. The preceding geometry gives $|n_0\cdot(b_2-b_1)|=|w^{\mathsf T}(G_2-G_1)v|=k\eta^2+o(\eta^2)$. To estimate all eighteen entries with a shared reference, retain $n$ calls per group, replace $20$ by $38$ in $r_n$, and use $19n$ calls in total. Entrywise error $E$ bounds the paired contrast error by $6E$ for any unit $v,w$, since each matrix error has operator norm at most $3E$. A sufficiently small $E=O(\eta^2)$ resolves the geometric gap with sufficient per-group budget $O(|\kappa_T|^{-2}\eta^{-4}\log(1/\delta))$; recovering its leading coefficient requires $E=o(\eta^2)$. The drift error $d/|\kappa_0|$ must likewise be at most a sufficiently small constant times $\eta^2$; preserving the leading coefficient requires $o(\eta^2)$. This guarantee does not inherit the optimal constant below for supplied pair calibration.
+
+The reference supplies an independent measurement of the gain, not the three separate $m_a$. Compared with supplying their exact values, it adds reference samples and denominator uncertainty. In the exact all-entry population model $M=\kappa_TG$ with $G\in SO(3)$, the determinant promise already gives $\det M=\kappa_T^3$ and the signed gain $\kappa_T=\sqrt[3]{\det M}$. The identity reference provides independent calibration rather than first establishing identifiability in that complete population model. These are written deductions within the specified interface.
+
+### Actual separation and call budgets for calibrated directions {#ou-body-holonomy-calibrated-parity-budget}
+
+**Actual rank-one separation at fixed feasible $T$.** Take $v,w,n=v\times w$ and $G_j$ from the preceding actual equal-time routes. Fix $T$ and $\lambda>0$ such that $x=z=\lambda w$ and $y=\lambda v$ satisfy (FP1), and retain
+
+$$
+c_T=\lambda^3a_T^3/8,\qquad
+b_j=w\times G_j^{\mathsf T}w,\qquad
+\Delta_T=c_T\|b_2-b_1\|,\qquad
+u=(b_2-b_1)/\|b_2-b_1\|.
+$$
+
+Since $[w]_\times[v]_\times^{\mathsf T}=-vw^{\mathsf T}$, the conditional channel in (FP3) is exactly
+$\mathcal D_4+f c_T(\mathscr L_{v b_j^{\mathsf T}}\otimes\mathcal D)$. The [rank-one separation from actual geometry](#ou-body-holonomy-call-scale) gives $G_j-I=O(\eta^2)$ and
+$|n\cdot(b_2-b_1)|=k\eta^2+o(\eta^2)$, where $k=XMY/(2\|L^{-1}d\|)>0$. Thus $\Delta_T=\Theta(c_T\eta^2)>0$ at this fixed feasible $T$. The two-setting skew readout also has the exact asymptotic relation
+
+$$
+|S^{F}_{v,w}(G_2)-S^{F}_{v,w}(G_1)|
+=c_T k\eta^2+o(c_T\eta^2),
+$$
+
+where $S^{F}$ replaces the original means by means of flag times measurement sign. The condition $e_T=o(a_T^3\eta^2)$ is no longer needed; the geometric $o(\eta^2)$ remains.
+
+**An adaptive converse and sharp constant for fresh flagged calls.** Construct a common simulator anew for this interface. Put $\bar b=(b_1+b_2)/2$, $r_0=c_T\bar b$, $r_\perp=r_0-(r_0\cdot u)u$, and set
+
+$$
+s_*=\sqrt{1-\|r_\perp\|^2}-|r_0\cdot u|.
+$$
+
+At fixed feasible $T$ and sufficiently small positive $\eta$, we have $s_*>0$, $s_*\to1$ and $q_*=\Delta_T/(2s_*)<1$. Replace the conditional blocks in (FP3) by
+$\mathcal D_4+f(\mathscr L_{v(r_0\pm s_*u)^{\mathsf T}}\otimes\mathcal D)$ to define two flagged channels $\Xi_\pm$ independent of the unknown $j$. Their vectors satisfy $\|r_0\pm s_*u\|\le1$: after expanding squares the larger value is $\|r_\perp\|^2+(|r_0\cdot u|+s_*)^2=1$. For any vector $r$ the conditional block has normalized Choi matrix
+
+$$
+\frac1{16}\left[I_{16}
++f(\sigma(v)\otimes I_R)\otimes
+(\sigma(r)\otimes I_R)^{\mathsf T}\right],
+$$
+
+with eigenvalues $(1\pm\|r\|)/16$. Thus $\Xi_\pm$ are completely positive and trace preserving, and exactly satisfy
+
+$$
+\Theta_{G_j}=\frac{1+h_jq_*}{2}\Xi_+
++\frac{1-h_jq_*}{2}\Xi_-,
+\qquad h_1=-1,\quad h_2=1.
+\tag{FP4}
+$$
+
+Draw simulator signs independently across calls. The preceding [common-simulation and data-processing argument](#ou-body-holonomy-call-simulator) gives the finite-sample bound for arbitrary ancillas, entanglement, adaptation and stopping with at most $n$ calls,
+
+$$
+p_n^{F}\le\frac12\left[1+\operatorname{TV}\left(
+\operatorname{Bin}\!\left(n,\frac{1-q_*}{2}\right),
+\operatorname{Bin}\!\left(n,\frac{1+q_*}{2}\right)\right)\right].
+$$
+
+Directly prepare left Bloch vector $u$, measure $\sigma(v)\otimes I_R$ with result $B$, and score $FB$. Each fresh score is exactly a Bernoulli sign of mean $m_j=c_Tb_j\cdot u$, with $m_j\to0$ and $m_2-m_1=\Delta_T$. The rank-one part of the difference map is
+$(\sigma(v)\otimes I_R)\operatorname{Tr}[(\sigma(u)\otimes I_R)A]/4$. Measure the input's $\sigma(u)$ and prepare the matching or opposite eigenstate of $\sigma(v)$, replacing the right state by $I_R/2$. These give two completely positive trace-preserving channels whose half-difference is the rank-one map, so its diamond norm is at most one. Input $+u$ attains one, and the trace norms of the two orthogonal fair-flag blocks add. Thus the difference of the flagged channels has diamond norm exactly $\Delta_T$, and optimal one-call equal-prior success is $1/2+\Delta_T/4$.
+
+The simulator signs have mean gap $\Delta_T/s_*\sim\Delta_T$, the direct scores have mean gap $\Delta_T$, and both midpoints tend to zero. These verify the independent bounded-sign, vanishing-midpoint and vanishing-gap hypotheses of the [existing normal-limit proof](#ou-body-holonomy-call-power). At fixed feasible $T$ as $\eta\downarrow0$, optimal success $p_n^{F}$ has the same three limits: $1/2,\Phi_{\rm N}(\sqrt\tau/2),1$ when $n\Delta_T^2$ tends to $0,\tau\in(0,\infty),\infty$, respectively. With the pair calibrated and the readout midpoint known to $o(\Delta_T)$, for $0<\delta<1/2$,
+
+$$
+n_{\min}^{F}(T,\eta,\delta)\sim
+\frac{4[\Phi_{\rm N}^{-1}(1-\delta)]^2}{\Delta_T^2}.
+\tag{FP5}
+$$
+
+This gives $\Theta(\eta^{-4})$ at fixed $T$, or $\Theta(a_T^{-6}\eta^{-4})$ along uniformly feasible cutoff families with fixed $\lambda$. The constant in (FP5) uses the actual $\|b_2-b_1\|$, without identifying its limiting coefficient with the axial lower bound $k$. Scores with the fixed geometric input $n$ have means $-c_T\langle w,G_jv\rangle$, so the [fixed-analyzer proof](#ou-body-holonomy-call-fixed-axis) still bounds each conditional error by $2\exp[-n(c_Tk\eta^2)^2/32]$ at sufficiently small scale and attains the same budget order. For $\delta\ge1/2$, zero calls suffice; when $q_*<1$, every finite simulator-sign sequence has positive probability under both alternatives, so no finite budget gives $\delta=0$.
+
+**Full equal-time scheduling and scope.** Before the [full forward schedule](#ou-body-holonomy-full-forward-time) starts, the controller generates the base draws, all phase toggles, private random numbers, slot signs and total sign. Each of the three native gates still occupies $\delta_{\rm nat}$, including the inverse middle slot. Process and disclose the final total sign within the common readout slot; if an additional fixed stationary duration $t_F\ge0$ is needed, add $t_F$ to both routes' complete coordinate and proper times. Its duration is independent of route, labels, toggles, signs and measurement outcome. The [smooth-stop schedule on the actual geodesics](#ou-body-holonomy-stopped-fermi-walker) also applies unchanged: its classical gyroscope reading remains $\langle w,G_jv\rangle$, with the original speed and proper-acceleration caps and coherent spin interface conditions. Complete clocks agree exactly at a common fixed call count; elapsed time after adaptive stopping still needs separate accounting.
+
+These error rates and converses concern flagged channels that redraw all private randomness on each call while retaining the same unknown route, with exact finite calibration and pair calibration supplied as data. They coexist with the preceding budgets for the unflagged interface under its original separation condition. Repeated use of one retained composite, unidentified calibration and actual hardware are outside (FP4)–(FP5); these call counts still supply no resource comparison with direct geometric or raw spin observations.
