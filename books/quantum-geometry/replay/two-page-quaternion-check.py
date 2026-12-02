@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from fractions import Fraction
 from functools import lru_cache
+from itertools import combinations
 from math import factorial, isqrt, sqrt
 
 SCALE = 10**14
@@ -263,12 +264,14 @@ def dot(a, b):
     return sum(x*y for x, y in zip(a, b))
 
 
-def eight_critical_frames():
-    seeds = (
-        ((-216, -905, 366), (820, -372, -435)),
-        ((-480, -134, 867), (776, -526, 348)),
-    )
-    rotations = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+EIGHT_PAGE_SEEDS = (
+    ((-216, -905, 366), (820, -372, -435)),
+    ((-480, -134, 867), (776, -526, 348)),
+)
+PROPER_SIGNS = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+
+
+def eight_critical_frames(seeds=EIGHT_PAGE_SEEDS, *, rescale=False):
     for a, seed in seeds:
         aa, ab = dot(a, a), dot(a, seed)
         b = tuple(aa*y-ab*x for x, y in zip(a, seed))
@@ -277,10 +280,19 @@ def eight_critical_frames():
         cross = (ay*bz-az*by, az*bx-ax*bz, ax*by-ay*bx)
         frame = []
         for axis in (a, b, cross):
-            norm = Interval.rational(dot(axis, axis)).sqrt()
-            frame.append(tuple(Interval.rational(x)/norm for x in axis))
-        for signs in rotations:
+            # Rescale large integer rolls before the rounded reciprocal of the norm.
+            scale = max(map(abs, axis)) if rescale else 1
+            coordinates = tuple(Interval.rational(Fraction(x, scale)) for x in axis)
+            norm = sum(x.square() for x in coordinates).sqrt()
+            frame.append(tuple(x/norm for x in coordinates))
+        for signs in PROPER_SIGNS:
             yield tuple(tuple(x*s for x, s in zip(axis, signs)) for axis in frame)
+
+
+def cube_direction(face, sign, x, y):
+    direction = [x, sign*y] if face < 2 else [x, y]
+    direction.insert(face, Interval.rational(sign if face == 2 else 1))
+    return direction
 
 
 def eight_page_cover(frames, h, j, face, sign, outer):
@@ -297,9 +309,7 @@ def eight_page_cover(frames, h, j, face, sign, outer):
         visited += 1
         coordinates = [Interval.rational(Fraction(lo, side), Fraction(hi, side))
                        for lo, hi in box]
-        x, y = coordinates[:2]
-        direction = [x, sign*y] if face < 2 else [x, y]
-        direction.insert(face, Interval.rational(sign if face == 2 else 1))
+        direction = cube_direction(face, sign, *coordinates[:2])
         norm = sum(x.square() for x in direction).sqrt()
         if not outer:
             w = coordinates[2]*w_max
@@ -330,9 +340,10 @@ def eight_page_cover(frames, h, j, face, sign, outer):
     return visited, smallest_margin
 
 
-def certify_eight_critical_pages(u):
+def certify_eight_critical_pages(u, frames=None):
     h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
-    frames = tuple(eight_critical_frames())
+    if frames is None:
+        frames = tuple(eight_critical_frames())
     chart_counts = []
     margins = [SCALE, SCALE]
     for face in range(3):
@@ -346,6 +357,7 @@ def certify_eight_critical_pages(u):
     total = sum(sum(counts) for counts in chart_counts)
     print(f"Eight critical pages cover all six charts ({total} boxes, outer/inner: {chart_counts}).")
     print(f"Eight-page minimum certified margins (outer/inner): {margins}/{SCALE}.")
+    return chart_counts, margins
 
 
 def certify_quartic_nine_pages(u):
@@ -809,6 +821,350 @@ def certify_quartic_obstruction():
     print("Quartic obstruction comparisons passed.")
 
 
+def cubic_weak_form(frame, direction, kappa, projection):
+    _, roll, normal = frame
+    return (dot(normal, direction).square() - dot(roll, direction).square()
+            - kappa*projection.square())
+
+
+def cubic_scale_cover(frames, kappa, thresholds, face, sign):
+    """Cover the closed direction-radial chart for one threshold pattern."""
+    side = 2**16
+    stack = [((0, side),)*3]
+    visited = 0
+    smallest_margin = SCALE
+    while stack:
+        box = stack.pop()
+        visited += 1
+        assert visited <= 10000, ("cubic scale box budget", face, sign, box)
+        x, y, z = (Interval.rational(Fraction(lo, side), Fraction(hi, side))
+                   for lo, hi in box)
+        direction = cube_direction(face, sign, x, y)
+        w = 1-z
+        best = 0
+        for index, frame in enumerate(frames):
+            c = dot(frame[0], direction)
+            if c.lo <= 0:
+                continue
+            form = cubic_weak_form(frame, direction, kappa, c)
+            if index < 4:
+                score = w*c + z*form
+            else:
+                score = z*w*c + z.square()*form - thresholds[index-4]*w.square()
+            best = max(best, min(c.lo, -score.hi))
+        if best > 0:
+            smallest_margin = min(smallest_margin, best)
+            continue
+        axis = max(range(3), key=lambda i: (box[i][1]-box[i][0])*(2 if i < 2 else 1))
+        lo, hi = box[axis]
+        mid = (lo+hi)//2
+        assert lo < mid < hi, ("unresolved cubic scale box", face, sign, box)
+        for half in ((mid, hi), (lo, mid)):
+            stack.append(box[:axis]+(half,)+box[axis+1:])
+    return visited, smallest_margin
+
+
+def cubic_radial_cover(frames, kappa, thresholds, face, sign, *, polar_window):
+    """Enclose all possible nonnegative radii on each closed angular box."""
+    side = 2**17
+    stack = [((0, side),)*2]
+    thresholds = (Interval.of(0),)*4 + thresholds
+    visited = 0
+    smallest_margin = None
+    smallest_curvature = None
+    while stack:
+        box = stack.pop()
+        visited += 1
+        assert visited <= 10000, ("cubic radial box budget", face, sign, box)
+        if face == 2 and max(hi for _, hi in box) <= side*polar_window:
+            continue
+        x, y = (Interval.rational(Fraction(lo, side), Fraction(hi, side)) for lo, hi in box)
+        direction = cube_direction(face, sign, x, y)
+        lower_bound, upper_bound = 0, None
+        margin = curvature = 0
+        for frame, threshold in zip(frames, thresholds):
+            projection = dot(frame[0], direction)
+            if projection.lo <= 0:
+                continue
+            form = cubic_weak_form(frame, direction, kappa, projection)
+            c = Interval(projection.hi, projection.hi)
+            q = Interval(form.hi, form.hi)
+            curvature = max(curvature, min(projection.lo, -q.hi))
+            discriminant = c.square() + 4*q*threshold
+            if discriminant.hi < 0:
+                margin = -discriminant.hi
+                break
+            numerator = c + discriminant.sqrt()
+            lower_bound = max(lower_bound, (2*threshold/numerator).lo)
+            if q.hi < 0:
+                candidate = (numerator/(-2*q)).hi
+                upper_bound = candidate if upper_bound is None else min(upper_bound, candidate)
+            if upper_bound is not None and lower_bound > upper_bound:
+                margin = lower_bound - upper_bound
+                break
+        if margin > 0:
+            # The same page has positive projection and a negative quadratic term.
+            assert curvature > 0
+            smallest_margin = margin if smallest_margin is None else min(smallest_margin, margin)
+            smallest_curvature = (curvature if smallest_curvature is None
+                                  else min(smallest_curvature, curvature))
+            continue
+        axis = max(range(2), key=lambda i: box[i][1]-box[i][0])
+        lo, hi = box[axis]
+        mid = (lo+hi)//2
+        assert lo < mid < hi, ("unresolved cubic angular box", face, sign, box)
+        for half in ((mid, hi), (lo, mid)):
+            stack.append(box[:axis]+(half,)+box[axis+1:])
+    assert smallest_margin is not None and smallest_curvature is not None
+    return visited, smallest_margin, smallest_curvature
+
+
+def cubic_chart_results(cover, frames, kappa, thresholds):
+    assert thresholds[0] == thresholds[1] and thresholds[2] == thresholds[3]
+    for face in range(3):
+        for sign in (1, -1):
+            # Proper sign changes compose by XOR. Masks 0 and 1 fix the thresholds.
+            for rotation in (0, 2):
+                pattern = tuple(Interval.rational(thresholds[i ^ rotation]) for i in range(4))
+                yield cover(frames, kappa, pattern, face, sign)
+
+
+def solve_rational_system(rows, rhs):
+    """Solve a square rational system or return None for a singular matrix."""
+    matrix = [list(map(Fraction, row)) + [Fraction(value)] for row, value in zip(rows, rhs)]
+    for column in range(len(matrix)):
+        pivot = next((i for i in range(column, len(matrix)) if matrix[i][column]), None)
+        if pivot is None:
+            return None
+        matrix[column], matrix[pivot] = matrix[pivot], matrix[column]
+        divisor = matrix[column][column]
+        matrix[column] = [value/divisor for value in matrix[column]]
+        for i, row in enumerate(matrix):
+            if i != column and row[column]:
+                matrix[i] = [value-row[column]*entry
+                             for value, entry in zip(row, matrix[column])]
+    return tuple(row[-1] for row in matrix)
+
+
+def cubic_sign_cell_maximum(rows, rhs):
+    """Match a feasible rational vertex to a nonnegative objective multiplier."""
+    objective = (0, 0, 0, 1)
+    for active in combinations(range(len(rows)), 4):
+        basis = [rows[i] for i in active]
+        bounds = [rhs[i] for i in active]
+        point = solve_rational_system(basis, bounds)
+        if point is None or any(dot(row, point) > bound for row, bound in zip(rows, rhs)):
+            continue
+        dual = solve_rational_system(zip(*basis), objective)
+        if min(dual) >= 0:
+            assert tuple(dot(dual, column) for column in zip(*basis)) == objective
+            assert dot(dual, bounds) == point[-1]
+            return point[-1]
+    raise AssertionError("unresolved cubic sign cell")
+
+
+def certify_cubic_linear_programs(seeds, caps):
+    centered, shifted = [
+        [tuple(x*s for x, s in zip(axis, signs)) for signs in PROPER_SIGNS]
+        for axis, _ in seeds
+    ]
+    maxima = []
+    for mask in range(1, 15):
+        rows = [axis+(0,) for axis in shifted]
+        for i, axis in enumerate(centered):
+            rows.append(tuple(-x for x in axis)+(1,) if mask & (1 << i) else axis+(0,))
+        maxima.append(cubic_sign_cell_maximum(rows, caps+(0,)*4))
+
+    # Saturate the two cap rows and tie the two positive centered projections.
+    difference = tuple(x-y for x, y in zip(centered[0], centered[2]))
+    witness = solve_rational_system((shifted[0], shifted[2], difference), (caps[0], caps[2], 0))
+    assert witness is not None
+    projections = tuple(dot(axis, witness) for axis in centered)
+    cap_values = tuple(dot(axis, witness) for axis in shifted)
+    weight = Fraction(centered[0][1], 2*shifted[0][1])
+    assert weight > 0
+    assert all(weight*(a+b) == (c+d)/2
+               for a, b, c, d in zip(shifted[0], shifted[2], centered[0], centered[2]))
+    maximum = max(maxima)
+    assert projections[0] == projections[2] == maxima[4] == maximum == weight*(caps[0]+caps[2])
+    assert max(projections[1], projections[3]) < 0
+    assert all(value <= cap for value, cap in zip(cap_values, caps))
+    print(f"Cubic LP maxima in mask order 1 to 14: {', '.join(map(str, maxima))}.")
+    print(f"Cubic LP maximum: {maximum}.")
+    return maximum, witness, cap_values
+
+
+def certify_cubic_floor(frames, kappa, ratios, minimum_amplitude):
+    trial = tuple(Interval.rational(Fraction(x, 100000)) for x in (-297, 365916, -7106))
+    margins = []
+    for index, frame in enumerate(frames):
+        c = dot(frame[0], trial)
+        assert c.lo > 0 or c.hi < 0
+        if c.lo > 0:
+            form = cubic_weak_form(frame, trial, kappa, c)
+            threshold = 0 if index < 4 else minimum_amplitude*ratios[index-4]
+            margin = (c+form-threshold).lo
+            assert margin > 0
+            margins.append((index, margin))
+    assert [index for index, _ in margins] == [1, 3, 5, 7]
+    print(f"Cubic floor trial margins (zero-based page, numerator): {margins}, scale {SCALE}.")
+
+
+def cubic_radius_coefficient(u, amplitude, maximum, norm_ratio):
+    K = ((1-u)/(3-u)).sqrt()
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    H = (1-K.square()).sqrt()
+    k = 2*K.square()-1
+    gamma = 4*j.square()/(K+4*j)
+    lam = gamma*H*h
+    mu = H*(8*K*H/(1-k).square() + gamma*H/2)/((4+K/j)*2*j*h)
+    beta = (2/h.square()+2*j.square())/(4*(1+4*j/K))
+    return (mu*mu*mu*amplitude*maximum*norm_ratio
+            / (beta*lam*(1-u.square()).sqrt()))
+
+
+def certify_restricted_cubic_family(u_precise):
+    seeds = (EIGHT_PAGE_SEEDS[0], (EIGHT_PAGE_SEEDS[1][0], (7522, -5714, 3281)))
+    ratios = (Fraction(1), Fraction(1), Fraction(27, 25), Fraction(27, 25))
+    amplitude, minimum_amplitude = Fraction(467, 100), Fraction(4663, 1000)
+    frames = tuple(eight_critical_frames(seeds))
+    lower, upper = critical_height_bracket()
+    check_critical_outer_threshold(lower, upper)
+    u = Interval.rational(lower, upper)
+    counts, _ = certify_eight_critical_pages(u, frames)
+    assert sum(map(sum, counts)) == 63128
+
+    kappa = (1-u.square())/(5-u.square())
+    thresholds = tuple(amplitude*ratio for ratio in ratios)
+    counts, margins = zip(*cubic_chart_results(cubic_scale_cover, frames, kappa, thresholds))
+    assert sum(counts) == 17652 and min(margins) > 0
+    print(f"Cubic intermediate-scale cover: {sum(counts)} boxes ({list(counts)}).")
+    print(f"Cubic intermediate-scale minimum margin: {min(margins)}/{SCALE}.")
+
+    maximum, witness, caps = certify_cubic_linear_programs(seeds, ratios)
+    assert maximum == Fraction(2353, 335)
+    assert witness == (Fraction(-61, 48300), Fraction(-13, 1675), Fraction(-3, 4025))
+    assert caps == (1, Fraction(171, 805), Fraction(27, 25), Fraction(-9227, 4025))
+    certify_cubic_floor(frames, kappa, ratios, minimum_amplitude)
+
+    centered, shifted = (axis for axis, _ in seeds)
+    assert (dot(centered, centered), dot(shifted, shifted)) == (999637, 1000045)
+    norm_ratio = (Interval.rational(dot(shifted, shifted))/dot(centered, centered)).sqrt()
+    coefficient = cubic_radius_coefficient(u_precise, amplitude, maximum, norm_ratio)
+    floor = coefficient*(minimum_amplitude/amplitude)
+    assert 2296294414093208 <= coefficient.lo <= coefficient.hi <= 2296294425577768
+    assert 2292852431031394 <= floor.lo <= floor.hi <= 2292852442498763
+    assert coefficient.hi < Fraction("22.963")*SCALE
+    assert coefficient.hi-floor.lo < Fraction("0.035")*SCALE
+    print(f"Cubic coefficient enclosure: [{coefficient.lo}, {coefficient.hi}]/{SCALE}.")
+    print(f"Cubic restricted floor enclosure: [{floor.lo}, {floor.hi}]/{SCALE}.")
+
+
+def certify_sharper_cubic_family(u):
+    seeds = (
+        ((-285, -852, 366), (7797, -4485, -4369)),
+        ((-502, -123, 867), (7142, -6196, 3256)),
+    )
+    frames = tuple(eight_critical_frames(seeds, rescale=True))
+    counts, margins = certify_eight_critical_pages(u, frames)
+    assert sum(map(sum, counts)) == 68794
+    assert margins == [209876362, 103278330]
+
+    kappa = (1-u.square())/(5-u.square())
+    axis, roll, normal = frames[4]
+    matrix = [[normal[i]*normal[j]-roll[i]*roll[j]-kappa*axis[i]*axis[j]
+               for j in range(3)] for i in range(3)]
+    T_star = axis[2].square()/(-4*matrix[2][2])
+    z_star = axis[2]/(-2*matrix[2][2])
+
+    # The two positive polar projections belong to pages 0 and 3.
+    window = Fraction(1, 8)
+    transverse = Interval.rational(-window, window)
+    assert dot(axis, (transverse, transverse, 1)).lo > 0
+    assert dot(frames[7][0], (transverse, transverse, 1)).lo > 0
+    discriminant_form = [[axis[i]*axis[j]+4*T_star*matrix[i][j] for j in range(3)]
+                         for i in range(3)]
+    exx, exy, exz = discriminant_form[0]
+    _, eyy, eyz = discriminant_form[1]
+    slope = exz/eyz
+    polar_curvature = exx-2*slope*exy+slope.square()*eyy
+    cross = exy-slope*eyy
+    assert polar_curvature.hi < Fraction('-2.18')*SCALE
+    assert max(-slope.lo, slope.hi) < Fraction('.018')*SCALE
+    assert eyz.lo > Fraction('4.39')*SCALE
+    assert 0 < cross.lo <= cross.hi < Fraction('7.03')*SCALE
+    assert eyy.hi < Fraction('1.85')*SCALE
+    assert window*(2*Fraction('7.03')+Fraction('1.85')*(1+Fraction('.018'))) \
+        < 2*Fraction('4.39')
+
+    threshold = Interval.rational(Fraction(213, 100))
+    assert threshold.hi < T_star.lo
+    angular = [cubic_radial_cover(frames, kappa, (threshold,)*4, face, sign,
+                                 polar_window=window)
+               for face in range(3) for sign in (1, -1)]
+    visited, gaps, curvatures = zip(*angular)
+    assert visited == (193, 11, 183, 57, 277, 75)
+    assert min(gaps) > 0 and min(curvatures) > 0
+    print(f"Nonpolar cubic cover: {sum(visited)} boxes ({list(visited)}).")
+    print(f"Nonpolar radial and joint curvature lower bounds: "
+          f"{[min(gaps), min(curvatures)]}/{SCALE}.")
+
+    # A turn with a single positive shifted projection bounds each signed shift.
+    trial = tuple(Interval.rational(Fraction(x, 1000)) for x in (-360, -1540, 11))
+    strip = (Interval.of(0), Interval.rational(Fraction(-1, 10), Fraction(1, 10)), z_star)
+    for i, frame in enumerate(frames):
+        c = dot(frame[0], trial)
+        if i in (0, 2, 4):
+            target = Fraction(43, 25) if i == 4 else 0
+            assert c.lo > 0 and (c+cubic_weak_form(frame, trial, kappa, c)).lo > target*SCALE
+        else:
+            assert c.hi < 0
+        c = dot(frame[0], strip)
+        if i in (0, 3):
+            assert c.lo > 0 and (c+cubic_weak_form(frame, strip, kappa, c)).lo > 10*SCALE
+        elif i in (4, 7):
+            assert c.lo > 0
+        else:
+            assert c.hi < 0
+
+    # Opposite polar pages have equal quadratic term on the strip.
+    derivative = axis[1]+2*matrix[1][2]*z_star
+    assert derivative.lo > Fraction('5.1')*SCALE and matrix[1][1].lo > 0
+    floor, upper = Fraction(17, 10), Fraction(533, 250)
+    assert T_star.hi < upper*SCALE
+    assert (upper-floor)/Fraction('5.1') < Fraction(1, 10)
+
+    maximum, witness, caps = certify_cubic_linear_programs(seeds, (1,)*4)
+    assert maximum == Fraction(284, 41)
+    assert witness == (0, Fraction(-1, 123), 0) and caps == (1, -1, 1, -1)
+    centered, shifted = (seed[0] for seed in seeds)
+    v = Fraction(-centered[0], centered[2])
+    denominator = shifted[0]+shifted[2]*v
+    multiplier = (-shifted[0]+shifted[2]*v)/denominator
+    assert denominator > 0 and 2*abs(centered[0])/denominator < maximum
+    assert multiplier > 1 and multiplier*(upper-floor) < upper+floor
+
+    norm_squared = dot(centered, centered), dot(shifted, shifted)
+    assert norm_squared == (941085, 1018822)
+    norm_ratio = Interval.rational(Fraction(norm_squared[1], norm_squared[0])).sqrt()
+    coefficient = cubic_radius_coefficient(u, T_star, maximum, norm_ratio)
+    balanced = coefficient/2
+    assert 1075259828132165 <= coefficient.lo <= coefficient.hi <= 1075259828137146
+    assert 537629914066082 <= balanced.lo <= balanced.hi <= 537629914068573
+    print(f"Optimal shift threshold enclosure: [{T_star.lo}, {T_star.hi}]/{SCALE}.")
+    print(f"Optimal centered coefficient enclosure: [{coefficient.lo}, {coefficient.hi}]/{SCALE}.")
+    print(f"Balanced cubic coefficient enclosure: [{balanced.lo}, {balanced.hi}]/{SCALE}.")
+
+
+def certify_cubic_coefficient():
+    lower, upper = Fraction("0.30089628493153"), Fraction("0.30089628493154")
+    assert critical_height_polynomial(lower) > 0 > critical_height_polynomial(upper)
+    check_critical_outer_threshold(lower, upper)
+    u = Interval.rational(lower, upper)
+    certify_restricted_cubic_family(u)
+    certify_sharper_cubic_family(u)
+
+
 def main():
     left, right = Fraction(87401, 100000), Fraction(87402, 100000)
     assert crossover(left) > 0 > crossover(right)
@@ -837,11 +1193,15 @@ if __name__ == "__main__":
                               help="run only the two-latitude comparisons")
     certificates.add_argument("--heptagon", action="store_true",
                         help="run only the planar heptagon certificate")
+    certificates.add_argument("--cubic-coefficient", action="store_true",
+                              help="run only the eight-page cubic coefficient certificate")
     args = parser.parse_args()
     if args.quartic_obstruction:
         certify_quartic_obstruction()
     elif args.heptagon:
         certify_planar_heptagon()
+    elif args.cubic_coefficient:
+        certify_cubic_coefficient()
     else:
         main()
         certify_critical_book()
