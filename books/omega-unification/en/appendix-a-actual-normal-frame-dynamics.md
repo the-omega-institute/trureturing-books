@@ -173,6 +173,102 @@ Consequently both routes share the endpoint normal clock, their coordinate time 
 
 The endpoint normal overlap along the constructed three-leg family decreases from one with a strictly negative quadratic term. The smooth expansion gives a strictly decreasing overlap for sufficiently small positive scale. Choosing the prescribed Cayley overlap $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ at a sufficiently high positive zero makes the scale of order $\gamma^{-1}$ and the transport separation of order $\gamma^{-2}$. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### Reading actual equal-time transport through the TFT cubic channel {#ou-body-holonomy-ternary-readout}
+
+`MODEL / ARGUED` The equal-time family above supplies the actual geometry, and [Chapter 15's cubic prime bias](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) supplies the arithmetic input. Conjugating the third slot by registered actual transport lets known preparation and analyzer axes read any prescribed matrix coefficient of that unknown transport. The interface assumption is access on the left qubit to a registered spin lift $S$ of a fixed unknown $G\in SO(3)$ and to its inverse. Here $G$ acts at the common starting tangent space and is independent of the zero and offset draws in the three slots. Register the oriented actual tangent frame with the left Pauli frame. Using the [Choi encoding's $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout), set $\sigma_1=iU(i)$, $\sigma_2=iU(j)$ and $\sigma_3=iU(k)$, where the prefactor $i$ is the complex unit. Write $\sigma(v)=\sum_jv_j\sigma_j$. Then
+
+$$
+\sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v),\qquad
+S\sigma(v)S^\dagger=\sigma(Gv).
+$$
+
+The lift's overall sign cancels in conjugation. A general $G$ moves the third slot's native $A_4$ support into a conjugate subgroup, so the formulas below are computed on two-qubit operator space. The probability law on the native $144$ labels retains its original scope.
+
+**A uniform cubic channel formula.** Use the cited section's independent sampling, frozen classical RH input and fixed-frequency Landau estimate. Take a cutoff $T$ retaining at least one positive zero, let $N(T)$ count multiplicity, and put
+
+$$
+a_T=\frac{T}{2\pi N(T)},\qquad e_T=\frac{\log^2(3T)}{N(T)},\qquad
+\ell_p=-\frac{2\log p}{\pi\sqrt p},\qquad \mathcal P_L=(2,3,5),\quad \mathcal P_R=(7,11,13).
+$$
+
+Each slot independently draws one zero occurrence uniformly from $0<\gamma\le T$ and independent circle offsets of density $1+\cos(2\pi u_p)$ for the six primes. Its signs are $s_p=\operatorname{sgn}_+\cos(\gamma\log p+2\pi u_p+\phi_p)$, with ties positive and one shared $\gamma$ within the slot. Prescribe the left vectors $x,y,z$ in the three slots, with each coordinate satisfying $|c_p|\le|\ell_p|$. Known phases $\phi_p=\arccos(c_p/\ell_p)$ realize these coefficients, and all three right phases are $\pi/2$. The cited fixed-frequency estimate gives
+
+$$
+\Pr_T(s)=2^{-6}\left(1+a_T\sum_{p\in\mathcal P_L}c_p s_p\right)+R_T(s),\qquad
+\sum_s|R_T(s)|\le C e_T.
+$$
+
+Write $\mathcal D(A)=\operatorname{Tr}(A)I_2/2$ and define the linear map $\mathcal K_v(I_2)=0$, $\mathcal K_v(\sigma(r))=\sigma(v\times r)/2$. The native left rotation is $\rho_s r=-r/2+s(s\cdot r)/2+(s\times r)/2$. Averaging over the eight signs gives zero, and weighting by $(v\cdot s)/8$ gives $[v]_\times/2$. The uniform right average is also $\mathcal D$, so the slot means are
+
+$$
+\overline\Phi_X=\mathcal D\otimes\mathcal D+a_T\mathcal K_x\otimes\mathcal D+O(e_T),\qquad
+\overline\Phi_{Y^{-1}}=\mathcal D\otimes\mathcal D+a_T\mathcal K_y^\dagger\otimes\mathcal D+O(e_T).
+$$
+
+Here $\dagger$ is the Hilbert–Schmidt adjoint, whose middle Bloch block is $[y]_\times^{\mathsf T}/2$, with $[v]_\times r=v\times r$. Put $\mathcal C_S(A)=SAS^\dagger$. Replace the third slot by $(\mathcal C_S\otimes\operatorname{id}_R)\circ\Phi_Z\circ(\mathcal C_{S^{-1}}\otimes\operatorname{id}_R)$, conjugating on the left subsystem. Since this conjugation preserves $\mathcal D$, it sends $\mathcal K_z$ to $\mathcal K_{Gz}$. Compose the channels in the multiplication order $XY^{-1}Z$, so the rightmost slot acts first. Independence makes their mean equal the composition of their means. The identities $\mathcal D\mathcal K_v=\mathcal K_v\mathcal D=0$ cancel the linear and quadratic terms, giving
+
+$$
+\begin{aligned}
+\overline\Phi_{T,G}&=\mathcal D\otimes\mathcal D
++a_T^3(\mathscr L_{R_G}\otimes\mathcal D)+\mathcal E_{T,G},\\
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}[Gz]_\times}{8},\qquad
+\mathscr L_R(I_2)=0,\quad\mathscr L_R(\sigma(r))=\sigma(Rr),\\
+\| (\mathcal E_{T,G}\otimes\operatorname{id}_A)(\omega)\|_1&\le C e_T.
+\end{aligned}
+$$
+
+The last bound is uniform over every $G$, every finite-dimensional ancilla $A$ and every input state $\omega$. Each slot remainder is a finite signed sum of unitary channels with total absolute weight $O(e_T)$. Conjugation preserves this bound. Replacing the slots one at a time and using the bounded norms of the remaining finite signed sums gives the stated estimate, with a constant independent of $G$ and ancillary dimension. The Haar-phase baseline in every slot is exactly $\mathcal D\otimes\mathcal D$, which remains unchanged after conjugation and composition.
+
+**One matrix coefficient and a two-setting skew analyzer.** Given known unit vectors $v,w$, choose a known unit $x_0\perp w$ and put $m=x_0\times w$. Fix $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$ and program
+
+$$
+x=\lambda x_0,\qquad y=\lambda w,\qquad z=\lambda v.
+$$
+
+Prepare $(I_2+\sigma(m))/2$ on the left, any state on the right, and measure $\sigma(w)\otimes I_2$. Let $M_{v,w}(G)$ be its expectation relative to its zero Haar-phase baseline. Since $x_0\cdot w=0$, we have $R_G=-\lambda^3w(x_0\times Gv)^{\mathsf T}/8$ and $(x_0\times Gv)\cdot(x_0\times w)=\langle w,Gv\rangle$. Thus
+
+$$
+M_{v,w}(G)=-\frac{\lambda^3}{8}a_T^3\langle w,Gv\rangle+O(e_T),\qquad
+-\frac{8M_{v,w}(G)}{\lambda^3a_T^3}
+=\langle w,Gv\rangle+O(e_T/a_T^3).
+$$
+
+Choosing $v,w$ among the registered coordinate axes reads a prescribed matrix entry. Exchange $v,w$ and choose a known $x_0$ perpendicular to the new analyzer axis for the second setting. The half difference of the two readings is
+
+$$
+\begin{aligned}
+S_{v,w}(G)&=\frac{M_{v,w}(G)-M_{w,v}(G)}2
+=-\frac{\lambda^3}{8}a_T^3 A_{v,w}(G)+O(e_T),\\
+A_{v,w}(G)&=\left\langle w,\frac{G-G^{\mathsf T}}2v\right\rangle.
+\end{aligned}
+$$
+
+For orthogonal unit $v,w$, $A_{v,w}$ is the signed axial component of skew transport along $n=v\times w$. Reversing the loop replaces $G$ by $G^{\mathsf T}$ and reverses this component's sign. All phases, preparations and analyzer axes depend on known registration and $v,w$, without requiring the unknown entries of $G$.
+
+**Application to actual one- and two-join routes.** Use scale $\eta=\epsilon$ in the preceding family, with $X=1$ and $M=Y=1/10$. From the common starting point $A$ to the common endpoint $D$, write $P_1,P_2$ for actual tangent parallel transport along the two routes and $P_0$ for transport along the common short direct geodesic. Set $G_j=P_0^{-1}P_j$. Register the starting frame by radial parallel transport of the waist frame. Each loop follows its route outward and the direct geodesic back. The two routes have common actual length $\ell(\eta)$, with $\ell(\eta)/\eta\to6/5$, and full normal clock $-\log(N_A\cdot N_D)$. In the ultrastatic product $-c^2dt^2+g_B$, traverse them at a common constant actual speed $0<V<c$, with ideal instantaneous joins. Their times are exactly equal:
+
+$$
+\Delta t=\ell(\eta)/V,\qquad
+\Delta\tau=\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}.
+$$
+
+The common return adds the same coordinate and proper times. To compare total elapsed readout times, the interface must also supply equal registered durations for corresponding spin calls and arithmetic operations in the two route alternatives. With the known curvature operator $L$ and $d=(M,-X,Y)$ above, we have $L=\operatorname{diag}(K_a,K_m,K_m)$ in the oriented orthonormal waist frame. Choose $n=L^{-1}d/\|L^{-1}d\|$ and known orthogonal unit $v,w$ with $v\times w=n$. The preceding oriented-area expansion then gives
+
+$$
+A_{v,w}(G_1)=o(\eta^2),\qquad
+|A_{v,w}(G_2)|=\frac{XMY}{2\|L^{-1}d\|}\eta^2+o(\eta^2).
+$$
+
+This uses the magnitude established by the geometric derivation, with the sign set by the loop orientation convention. Let the three-slot arithmetic cutoff $T\to\infty$ while $\eta\downarrow0$, subject to $e_T=o(a_T^3\eta^2)$. It follows that
+
+$$
+|S_{v,w}(G_2)-S_{v,w}(G_1)|
+=\frac{\lambda^3XMY}{16\|L^{-1}d\|}a_T^3\eta^2
++o(a_T^3\eta^2).
+$$
+
+Zero counting gives $e_T/a_T^3\asymp(\log T)^4/T$, so it suffices that $T\eta^2/(\log T)^4\to\infty$. If the preceding Cayley overlap sets $\eta=\Theta(\gamma_\ast^{-1})$ at a geometric zero $\gamma_\ast$, then $T=\gamma_\ast^{2+\nu}$ works for every fixed $\nu>0$. The geometric zero is separate from the independently drawn zeros and offsets in the three slots. For sufficiently small scales, the two-setting population readings therefore distinguish the actual equal-clock routes. The conclusion transfers the existing curvature signal into the RH-driven TFT cubic channel. Registered spin access and a common arithmetic timing interface for the complete readout schedule are model premises. Physical realization and resource costs remain to be determined.
+
 ### How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-clairaut-speed-noise}
 
 [Read the derivation](appendix-a-clock-rate-inversion.md#ou-lapse-speed-noise)
