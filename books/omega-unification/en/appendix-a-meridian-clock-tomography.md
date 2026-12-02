@@ -220,4 +220,21 @@ For weighted discrete $L^2$ data error at most $\delta$, project the observation
 
 Exact recovery also has a sample-count lower bound. If a deterministic adaptive procedure stops after fewer than $d$ axes on its all-zero transcript, the selected real linear functionals have a nonzero common kernel. A nonzero curvature in that kernel reproduces the queries, replies and stopping decision. At least $d$ readings are necessary. The Gauss–Legendre grid has full column rank, so choosing $d$ independent rows from it attains the exact count. Retaining the full grid supplies the noise bound above.
 
+### How accurately do random axes recover angular curvature without a degree cutoff? {#ou-forward-clock-random-axes}
+
+`ARGUED` Use the stable cap transform $T$ at a fixed height and normalize sphere area to a probability measure. Let the unknown mean-zero angular curvature $k$ have $H^s$ norm at most $R$ for $s>0$. Measure $Tk$ on $N$ independent uniform axes. The complete error vector has empirical root mean square at most $\delta$. Since $T$ gains $3/2$ Sobolev orders, $Tk$ is continuous and the point readings are defined.
+
+Fit the real mean-zero spherical harmonics through degree $L$ by least squares. Their dimension is $d=(L+1)^2-1$. The addition formula gives squared row norm $d$ and expected Gram matrix $I$. Matrix Chernoff gives $\Pr(\lambda_{\min}(G)<1/2)\le d\exp(-N/(8d))$. Return zero on that event. Otherwise fit the cap data and invert the multipliers. On acceptance the least-squares map amplifies empirical error by at most $\sqrt2$ in the sphere $L^2$ norm. The discarded cap-data tail $r=T(I-\Pi_L)k$ satisfies $\mathbb E\|r\|_N^2=\|r\|_2^2\lesssim R^2L^{-2s-3}$, with $\|\cdot\|_N$ the empirical root mean square. Combine the $L^{3/2}$ multiplier amplification with the curvature truncation error. For $N\ge C_s L^2\log(L+1)$ the contribution of returning zero is also bounded by a constant times $RL^{-s}$. The expected $L^2$ error is at most a constant times $RL^{-s}+\delta L^{3/2}$. [Matrix Chernoff bound](https://arxiv.org/abs/1004.4389)
+
+For $0<\delta\le R$, choose $L$ as the smaller of the degree supported by the sample count and the degree at the Sobolev balance. For sufficiently large $N$, the expected error is at most a constant times
+
+$$
+R\left(\frac{\log(N+1)}{N}\right)^{s/2}
++R^{3/(2s+3)}\delta^{2s/(2s+3)} .
+$$
+
+Even exact adaptive readings have a lower bound of order $RN^{-s/2}$. A deterministic method on the zero transcript imposes at most $N$ real linear conditions. There is an unseen direction in a band through degree $K\asymp\sqrt N$ of dimension $d'\ge2N$. For random methods take the uniform prior on the Euclidean sphere of radius $r\asymp RK^{-s}$ in this band. With the seed and previous readings fixed, the unknown residual is uniform on a sphere in the common kernel. A reading linearly independent of the previous ones removes in expectation one remaining dimension's share of the squared residual. Thus the final radius $\rho$ satisfies $\mathbb E\rho^2\ge r^2(d'-N)/d'$. Since $\rho\le r$, this gives $\mathbb E\rho\ge r/2$. Conditional reflection symmetry bounds every estimator's expected distance below by $\mathbb E\rho$. Averaging over the seed gives the same worst-case lower bound.
+
+For the iid design the empirical noise has the same order of obstruction as continuum data. Use both signs of one harmonic at the Sobolev balance, with true $L^2$ cap-data norm at most $\delta/2$. By Markov's inequality, on at least three quarters of the sample grids the empirical norm is at most $\delta$. Both signed inputs can then yield the same zero measurements with admissible errors. This bounds worst-case expected error below by a constant times $R^{3/(2s+3)}\delta^{2s/(2s+3)}$ for $\delta\le R$, with the bound capped at $R$ for $\delta\ge R$.
+
 [Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)
