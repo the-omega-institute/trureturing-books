@@ -191,6 +191,22 @@ $$
 
 `ARGUED` 在 $24$ 个 Hurwitz 单位确定的 $12$ 条实射线中，这个选择使三输入符号同步法所用的 Gram 最小特征值达到最大。这里要求初态内积非零的边将三个顶点连通。任意两条不同的原生射线，其绝对内积只能为 $0$ 或 $1/2$，可由坐标基与半整数符号向量直接核对。连通三元组至少有一对绝对内积为 $1/2$，那一对的二阶 Gram 子矩阵最小特征值为 $1/2$。把这两个坐标上的最小特征向量补零，在三阶矩阵中代入瑞利商，就得 $\lambda_{\min}\le1/2$。上述三元组达到上界。该最优性针对这一个 Gram 误差估计；双侧标架的实际测量容差还受各回路结构影响。
 
+### 恢复同一截面后，双侧门能交换两个镜像报告吗？ {#ou-bilateral-registered-chair-observer}
+
+`MODEL` 前面的标定比较实旋子射线。这次在纯虚三维截面 $V=\mathrm{span}(i,j,k)$ 中比较两种铺砌。取 Chair44 的未刻面七格骨架，由一个 $2\times2\times2$ 立方体去掉正角单元得到。每套铺砌用同一朝向的平移副本，平移格分别取 $L_+=\ker(x+2y+4z\bmod7)$ 与 $L_-=\ker(x+4y+2z\bmod7)$。用瓷片的三条面法向线作坐标轴，选取在缺角对角线 $d=i+j+k$ 上投影为正的方向，并固定空间取向。轴名因此可循环换用。取任一瓷片的包围盒中心作原点，在闭球内逐点记录其他包围盒中心的完整位移，同时保留原点。半径以小立方体边长为单位。[七格骨架与面板接合](https://github.com/the-omega-institute/trureturing-books/blob/9cb52c0a96d77a929470ed3131a4190ed0b996d0/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3) · [两个格的中心采样](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357482199)
+
+`ARGUED` 七个单元原点在两种商下都恰好取遍七类，所以两格各给一个平移铺砌。三个轴向七步平移是独立周期。交换后两轴的反射 $S(x,y,z)=(x,z,y)$ 互换两个格，也保持单块瓷片。要求整块瓷片对应时，面法向迫使刚体运动的线性部分为带符号的轴置换，缺角方向再迫使各轴符号为正。保向的选择只剩循环置换，分别保持两个不同的格，因而无法互换两种整砖铺砌。[整砖等距与周期的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357509971)
+
+`MODEL` 允许从 64 枚双侧几何门中任意选取有限字，包括空字。每步作用为 $X\mapsto u_\epsilon X\bar u_\eta$，其中 $u_\epsilon=(1+\epsilon_1i+\epsilon_2j+\epsilon_3k)/2$，两组三符号独立选取。中间可离开 $V$，末态须送回整个 $V$ 并固定有向向量 $d$。固定优先级与逐步整除会进一步限制实际可走的字。[门的定义](https://github.com/the-omega-institute/trureturing-books/blob/9cb52c0a96d77a929470ed3131a4190ed0b996d0/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3) · [末态标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357578004)
+
+`ARGUED` 任一字的作用为 $T(X)=UX\bar W$。因 $V^\perp=\mathbb R1$，末态保留 $V$ 当且仅当 $U\bar W=s\in\{\pm1\}$，此时 $T|_V=s\,\mathrm{Ad}_U$，其中 $\mathrm{Ad}_U(X)=UX\bar U$。每个左生成元的共轭矩阵对角元为零，非对角元为 $(\epsilon_a\epsilon_b\pm\epsilon_c)/2$，其中 $c$ 是余下的轴。它的条目都是整数，正交性迫使每行每列恰有一个 $\pm1$，所以它是带符号的坐标三轮换。乘积的置换为偶，且三个符号之积为正。若还要求 $T(d)=d$，三个最终坐标符号均为正，故 $s=1$。所得作用恰为循环群 $C_3$。空字给出恒等，左右都取 $u=(1+(i+j+k))/2$ 或都取 $u=(1-(i+j+k))/2$ 的一步门给出两个相反方向的三轮换。循环换轴只将每组同余权重乘以模七单位，因而两个格各自保留。[任意有限字的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357578004)
+
+`ARGUED` 闭球半径小于 $\sqrt5$ 时，两格都只含原点和落在球内的 $\pm(1,1,1)$。平方范数为 $1$ 或 $4$ 的轴向位移和平方范数为 $2$ 的两轴带号单位和都不满足同余式。平方范数为 $3$ 时，三项带号权重之和只有在同号时才是七的倍数。平方范数为 $5$ 的整数向量都是 $(\pm2,\pm1,0)$ 的置换。对 $L_+$，系数 $2$ 使权重 $1,2,4$ 依次变为 $2,4,1\pmod7$。这三个余数与它们的负数不重合，故单位项必须用相反符号配上同余的权重。同余式于是留下 $(2,-1,0)$ 的三个循环置换及其负向量，$S$ 把它们送到 $L_-$ 的另一组六点，两组互不相交。因此在上述有向瓷片标架下，首次可辨的闭球半径恰为 $\sqrt5$。[半径下界与壳层推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357482199)
+
+`CERT` 对每个格，只输入平方范数为 $5$ 的上述六个整数位移，逐点计算 $(v_x-v_y)(v_y-v_z)(v_z-v_x)(v_x+v_y+v_z)$。在 $L_+$ 中，代表点 $(2,-1,0)$ 给 $3(-1)(-2)(1)=6$，循环换轴和整体取负保持项值。交换后两轴给相反项值。六项和依次为 $36$ 和 $-36$。[六点公式与代表点的精确复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357482199)
+
+`ARGUED` 换一种采样方式，结论也会改变。$S$ 是保距双射，所以在任意半径内只记录距离和重数会得到相同报告。去掉标架后，两格的中心对称性使保向旋转 $-S$ 也互换两格。若把闭球内的中心位移正交投影到 $y=z$ 平面，投影 $P$ 满足 $PS=P$，所以任意相同半径下的投影点及其重数都相同。[径向读数的保距配对](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357482199)
+
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
 
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
