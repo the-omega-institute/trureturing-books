@@ -25,69 +25,9 @@ $$
 
 常数与门词和深度无关，故足够大的固定 $C$ 保证每条完整门词的质量至少为 $64^{-d}/2$。将盒子估计用于每个折叠区间的中央一半，得到稳定区域的质量 $2^{-6}64^{-d}(1+O(2^d/\log T))$。增大常数 $C$ 后，该质量至少为 $2^{-7}64^{-d}$。由所有折叠映射的 Lipschitz 常数 $2$，可在每条坐标的相位误差小于 $2^{-d-3}$ 时保持整条 64 门词。任一纵坐标的解析重数至多为 $O(\log T)$，所以每条门词的稳定区域有至少 $cT64^{-d}$ 个不同纵坐标。若同一条门词最多需要重复 $R$ 次，$T\ge C'R64^d$ 是额外的充分条件。 [零点计数与重数界](ch03-riemann-zeros-fejer-and-landau.md)
 
-**从六个相符标记恢复共用高度的位置。** 令 $p$ 依次取 $2,3,5,7,11,13$，逐位比较两组符号并保留每个相符标记的素数标签。第一组符号都用 $\Gamma$，第二组在隐藏子集 $M$ 上复用 $\Gamma$，其余位置使用同一次独立抽取的 $\Gamma'$。两次抽样均从不超过 $T$ 的正零点纵坐标中按重数均匀抽取，$M$ 与两次抽样独立。给定 $M,\Gamma,\Gamma'$，十二个符号独立生成，使用高度 $\gamma$ 的素数 $p$ 位置取均值 $\cos(\gamma\log p)$。
+<a id="ou-agreement-finite-walsh-moment"></a><a id="proof-ou-agreement-finite-walsh-moment"></a><a id="ou-agreement-finite-cell-recovery"></a><a id="proof-ou-agreement-finite-cell-recovery"></a><a id="ou-agreement-tensor-inverse-gain"></a><a id="proof-ou-agreement-tensor-inverse-gain"></a>
 
-有限截高时，各位置仍通过所抽的高度关联。把相符记为 $o_i=+1$，不符记为 $o_i=-1$。对任意位置集 $S$，设 $\chi_S(o)=\prod_{i\in S}o_i$，而 $c_S(h)=\prod_{i\in S}c_i(h)$、$d_S(k)=\prod_{i\in S}d_i(k)$ 分别是两种制备的均值乘积，空积为一。本例两种均值都是 $c_p(h)=d_p(h)=\cos(h\log p)$。
-
-::: {.theorem #ou-agreement-finite-walsh-moment title="固定共享位置时的相符矩" lean="D5/S3/TotalVariation/SharedHeightAgreement.agreement_walsh_moments"}
-给定共享集合 $M$，令高度 $h,k$ 独立地取有限多个值。给定高度后，各处的符号币独立。第一组在各处的均值为 $c_i(h)$。第二组在 $i\in M$ 处的均值为 $c_i(h)$，其余处为 $d_i(k)$。相符记录的矩满足
-$$
-\mathbb E[\chi_S(o)\mid M]=\mathbb E_h[c_S(h)c_{S\cap M}(h)]\,\mathbb E_k[d_{S\setminus M}(k)].
-$$
-:::
-
-::: {.proof #proof-ou-agreement-finite-walsh-moment}
-给定两个高度和复用集合后，每一位的相符符号是两次独立抛币的乘积。把 $S$ 中各位的条件均值相乘，依高度 $h$、$k$ 分组；两个高度独立，故平均可拆为所示两因子。 完整证明由 Lean 内核检查。
-:::
-
-::: {.theorem #ou-agreement-finite-cell-recovery title="由相符矩恢复逐格概率" lean="D5/S3/TotalVariation/SharedHeightAgreement.agreement_cell_reconstruction"}
-在同一设置中，若共有 $n$ 个位置，则每个指定记录 $r\in\{-1,+1\}^n$ 的条件概率为
-$$
-\Pr(o=r\mid M)=2^{-n}\sum_{S\subseteq\{1,\ldots,n\}}\chi_S(r)\,\mathbb E_h[c_S(h)c_{S\cap M}(h)]\,\mathbb E_k[d_{S\setminus M}(k)].
-$$
-:::
-
-::: {.proof #proof-ou-agreement-finite-cell-recovery}
-记录恰为 $r$ 的指示函数等于 $\prod_i(1+r_i o_i)/2^n$。展开乘积，每选取一个子集 $S$ 就得到一项 $\chi_S(r)\chi_S(o)$，再取条件平均并代入前一式即可。 完整证明由 Lean 内核检查。
-:::
-
-以 $M$ 为列、$r$ 为行，此式给出实际有限截高信道的每一项。
-
-在哪些截高上，记录能确定每种复用掩码的概率？记抽到的两个高度为 $z=(h,k)$。由于高度抽样独立于掩码，每个掩码共用同一归一化概率律 $w_z$。在素数位置 $i$，重抽时相符符号的条件均值为 $x_i(z)=c_i(h)d_i(k)$，复用时为 $y_i(z)=c_i(h)^2$。以 $S$ 为行、$M$ 为列的矩阵 $B$ 给出每个掩码下 $\chi_S$ 的条件矩。行列采用相同的子集顺序时，行列式分解为
-$$
- \det B=\prod_{S}\delta_S,\qquad
- \delta_S=\sum_z w_z\prod_{i\in S}(y_i(z)-x_i(z)).
-$$
-空集因子为一。在全部掩码的概率单纯形上，矩映射为单射当且仅当每个非空子集的因子都非零。Walsh 反演说明同一判据也适用于观测词的分布。[已冻结的行列式分解](lean:D5/S3/TotalVariation/HeightReuseIdentifiability.mask_moment_determinant) · [已冻结的概率单纯形判据](lean:D5/S3/TotalVariation/HeightReuseIdentifiability.mask_moment_identifiability)
-
-只取第一枚正零点时，重抽与复用给出同一条件均值，所有非空因子均为零。加入第二枚正零点后，直接计算得其中 $28$ 个为负，其余为正。因此包含端点的截高最早在第二枚正零点处就能识别全部掩码概率。对这里的六个素数，$T=200$（79 个纵坐标）与 $T=600$（341 个纵坐标）时所有因子均严格为正。两次都是取全六个素数时因子最小，分别约为 $0.003100$ 与 $0.004218$。因此这两个有限实验都能区分任意两种不同的掩码概率律。[有限截高校准](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311628417)
-
-`ARGUED` 在 [@thm-ou-ch03-imported-rh] 下，$x^\rho/\sqrt{x}$ 给出相位 $x^{i\gamma}$。[附录 C.1 的尖截断估计](appendix-c.md#尖截断的陆道和)使六个不同素数的相位在极限中具有乘积均匀分布。因此给定 $M$ 后六位相符标记在极限中独立。按“不符、相符”排列行，按“重抽、复用”排列列，单位置的信道及其逆为
-$$
-K=\begin{pmatrix}1/2&1/4\\1/2&3/4\end{pmatrix},\qquad
-K^{-1}=\begin{pmatrix}3&-1\\-2&2\end{pmatrix}.
-$$
-六位极限信道为 $K^{\otimes6}$。在充分大的有限截高，实际信道收敛至这个可逆矩阵。校准实际矩阵后，带标签记录的联合分布就确定全部 $64$ 项混合权重。
-
-读数需要多精确？对有限实矩阵 $L$，令 $\|e\|_{\mathrm{TV}}=\tfrac12\sum_i|e_i|$。总质量为零且范数为一的误差 $e$ 是两个概率向量之差，$Le$ 因而是列差的凸组合。反过来，任意两列的差都可由两个点质量之差产生。故对 $C\ge0$，所有零和误差都满足 $\|Le\|_{\mathrm{TV}}\le C\|e\|_{\mathrm{TV}}$，恰当且仅当任意两列间的总变差都至多为 $C$。[冻结的列距判据](lean:D5/S3/TotalVariation/HeightReuseInverseGain.signed_gain_iff_columns)
-
-::: {.theorem #ou-agreement-tensor-inverse-gain title="相符记录的张量逆增益" lean="D5/S3/TotalVariation/HeightReuseInverseGain.height_reuse_tensor_gain"}
-对 $n+1$ 个位置取 $V=(K^{-1})^{\otimes(n+1)}$，其中 $n\ge0$ 为整数。给定 $C\ge0$，对所有零和实误差 $e$ 有 $\|Ve\|_{\mathrm{TV}}\le C\|e\|_{\mathrm{TV}}$ 的充要条件为 $4\cdot5^n\le C$。
-:::
-
-::: {.proof #proof-ou-agreement-tensor-inverse-gain}
-含 $k$ 个相符的逆列的绝对值和为 $5^{n+1-k}3^k$。全不符列与仅一处相符的列逐行异号，且两者的列质量最高，故任意两列的总变差距离至多为 $(5^{n+1}+3\cdot5^n)/2=4\cdot5^n$，这对列恰好取等。 完整证明由 Lean 内核检查。
-:::
-
-六个位置时，含 $k$ 个相符标记的逆矩阵列其 $\ell^1$ 范数为 $5^{6-k}3^k$。取没有相符标记的列 $v_0$ 和仅在素数 $13$ 处相符的列 $v_1$，它们的对应项异号，给出 $(5^6+3\cdot5^5)/2=12500$。从均匀混合 $u$ 出发，$u+(v_0-v_1)/10^5$ 的最小权重为 $1181/200000$，两种混合的总变差为 $1/8$，记录分布仅差 $10^{-5}$。这个增益是极限值，实际标定信道的增益随截高增大而趋于它。对上面两个有限截高，逐对比较实际逆矩阵的列，最坏放大倍数约为 $87890.55$ 与 $49121.21$。两次均由全不符与仅在素数 $13$ 相符的记录唯一达到。 [六位信道推导与精确算例](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7306051951)
-
-回到给定复用掩码后各门独立的极限实验，保留六个门的标签。有限截高时应把逐门翻转施加在前面标定的联合信道上。设第 $i$ 门的相符位独立地以标定概率 $\eta_i\in[0,1]$ 翻转，翻转也与掩码和相位独立。新抽样门报告相符的概率仍为 $1/2$，复用门则为 $3/4-\eta_i/2$。当 $\eta_i=1/2$ 时两列相同，无法恢复此门的复用状态。当 $\eta_i>1/2$ 时将报告位取反，所得误报率为 $1-\eta_i$。在处理后的各率均小于 $1/2$ 时，令 $t_i=2/(1-2\eta_i)$、$w_i=1+2t_i$。按不符、相符排列两列，单门逆矩阵的新抽样行为 $(1+t_i,1-t_i)$，复用行为 $(-t_i,t_i)$。取达到最高误报率的一门 $j$，乘积逆矩阵对零和误差的锐总变差放大倍数为 $\prod_i w_i-\prod_{i\ne j}w_i$。全不符与仅在门 $j$ 相符的两份记录达到此界。若每门均有一成误报，放大倍数由 $12500$ 增至 $6^6-6^5=38880$。[冻结的单门反演](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.inverse_gate_cancels_flips) · [冻结的锐增益](lean:D5/S3/TotalVariation/HeterogeneousHeightReuseNoise.heterogeneous_reporting_gain)
-
-若只记录六门中共有多少门相符，记 $p_k$ 为恰有 $k$ 门相符的概率。在同质、给定掩码后各门独立且逐门误报率 $\eta_i=0$ 的极限实验中，求出多项式 $\sum_{k=0}^6 p_k(3-2X)^{6-k}(2X-1)^k$ 即得复用数的分布，其 $X^j$ 系数为恰好复用 $j$ 门的概率。每个新抽样门平均给因子 $1$，每个复用门平均给因子 $X$，所以这条反演允许任意带标签掩码的初始分布。两个只在不同素数处复用一门的掩码有相同的计数读数。对计数分布的零和误差，逆变换的锐总变差放大仍为 $4\cdot5^5=12500$，在零个与一个相符两列的差上达到。有限截高共用纵坐标的实验须沿用其标定信道。[计数分布的冻结反演](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_law_reconstruction) · [计数误差的冻结锐增益](lean:D5/S3/TotalVariation/HeightReuseCountReadout.count_inverse_gain)
-
-若各门的误报率不同，只读总数会丢掉哪些信息？记 $M$ 为复用门集合，$K$ 为报告的相符总数，$\delta_i=(1-2\eta_i)/4$。两个门的误报率分别为 $0,1/10$ 时，总是只复用第二门给出计数概率 $(3/20,1/2,7/20)$。以 $4/5$ 概率只复用第一门、其余情形两门均重新抽样，也给出同一计数分布。若各门的 $\delta$ 相同且非零，计数仍可恢复整个复用数分布。在解码多项式中，将不符、相符报告对应的因子 $3-2X,2X-1$ 分别改为 $1+t(1-X),1-t(1-X)$，其中 $t=1/(2\delta)$。新抽样门的因子期望为 $1$，复用门的因子期望为 $X$。
-
-若各 $\delta_i$ 都非零且至少两个不同，仅凭原始计数对每种掩码分布都能确定的期望 $\mathbb E f(|M|)$，恰由 $f(r)=a+b\,\mathbf 1_{r=d}$ 给出，其中 $d$ 为门的总数。令 $F_R(z)=\mathbb E[z^K\mid M=R]$、$B(z)=(1+z)/2$。取 $R$ 外两个率不同的门 $i,j$，由新抽样因子 $B$ 与复用因子 $B+\delta_i(z-1)$ 可得 $\delta_j F_{R\cup\{i\}}-\delta_i F_{R\cup\{j\}}+(\delta_i-\delta_j)F_R=0$。三个系数之和为零。将正项与负项各自归一化，得到计数分布相同的两种掩码制备，故当 $0\le r\le d-2$ 时须有 $f(r+1)=f(r)$。另一方面，取 $z=-1$ 即得全复用概率 $\Pr(|M|=d)=\mathbb E[(-1)^K]/\prod_i(-2\delta_i)$。若有某门误报率为 $1/2$，翻转此门的复用状态不改变计数分布，从而 $f(r+1)=f(r)$ 直至 $r=d-1$。[原始计数、精确算例与证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7315911855)
+对成对门词重复抽样，便可从相符记录研究哪些位置倾向于复用同一高度。保留素数标签且标定信道为单射时，记录的总体分布决定复用掩码的分布。若只保留各次相符的总数，可辨认的复用数统计量取决于各门的翻转率。[从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md) 给出有限截高的矩公式、极限通道的误差增益与逐门标定方法。
 
 逐词频率可以用来统计终点固定坐标随高度变化且不受未知共同右相位影响的门词。在临界线制备中，读取终点 $H_i$ 向量的实验室 $i$ 坐标。合成右旋子须使有效输入轴为 $\pm i$，合成左旋子须使有效输出轴为 $\pm j$ 或 $\pm k$。体对角线转子在三根无向坐标轴上实现两个方向的三循环，均匀门词下各占一半。经过 $d$ 步，单侧回到无向 $i$ 轴的概率为 $r_d=1/3+(2/3)(-1/2)^d$。左右两侧独立，因此有用门词的比例为 $r_d(1-r_d)$。深度一时比例为零，深度二唯一达到最大值 $1/4$，之后趋于 $2/9$。在同一 $T,d$ 范围内，对这类门词求和可得零点频率 $r_d(1-r_d)(1+O(2^d/\log T))$。 [坐标轴判据与门词计数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7287945755)
 
