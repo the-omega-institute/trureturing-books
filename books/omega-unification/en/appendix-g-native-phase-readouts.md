@@ -121,18 +121,22 @@ For reciprocal heights, let $a\ge b>0$ be the column magnitudes and put $\rho=b/
 
 ## One binary agreement reading isolates a shared prime phase {#ou-shared-phase-cycle-agreement}
 
-`MODEL` Apply the same depth-two bilateral word twice. At the starting ray $[x]$ let $Y_x$ record mutual orthogonality of the three successive rays. Use the four-offset density $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$ against Haar measure, $0<\epsilon\le1$. All six clocks share a positive zero ordinate $g$ on each trial. Set $A=g\log(77/6)$. The cosine of the signed combination of the four actual clock phases is $\cos(-A)$. Substituting $v=t-\theta$ into the density gives $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$. The event is even in each actual phase. The constant and first Fourier terms therefore give
+`MODEL` Apply the same depth-two bilateral word twice. At the starting ray $[x]$ let $Y_x$ record mutual orthogonality of the three successive rays. Draw the six offsets with density $1+\epsilon\cos(v_2+v_3-v_7-v_{11}-\phi)$ relative to normalized Haar measure on the six-torus, $0<\epsilon\le1$. All six clocks share a positive zero ordinate $g$ on each trial. Set $A=g\log(77/6)$. For the carrier phases $\theta_p=g\log p$, the signed sum $\theta_2+\theta_3-\theta_7-\theta_{11}$ equals $-A$. The gate uses the total phases $t_p=\theta_p+v_p$. Substituting $v=t-\theta$ into the density gives $\cos(t_2+t_3-t_7-t_{11}+A-\phi)$. The event is even in each actual phase. The constant and first Fourier terms therefore give
+
 $$
 \Pr(Y_x=1\mid A,\phi)=P_0+\epsilon h_x\cos(A-\phi),\quad
 P_0=384/4096=3/32,\quad h_k=-h_1=D/2,\quad D=(\sqrt2-1)^2/\pi^4 .
 $$
+
 The last equality is for the frames $[k],[1]$. In the Walsh contraction, the coefficients grouped by number of doubled sign factors are $(0,0,128,0,0)$ and $(0,0,-128,0,0)$ for those frames. [Four-phase count at depth two](appendix-d-finite-gate-depth-and-return.md#ou-even-depth-four-phase-orthogonality-detail) · [Pinned gate enumeration](https://github.com/the-omega-institute/trureturing-experiments/blob/1ec35a2af690c88b639d0bc6eb5e7b1478bc803a/experiments/ch39-omega-research/replay/native-axis-order/even-depth-frame-harmonics.py)
 
-Take a reference carrier $B$ on the same trial. Draw the setting $\phi$ independently of the carriers, with moments $m_j=\mathbb E e^{ij\phi}$. Given the carriers and setting, the native gate has the law above and the independently randomized reference sign $R$ has mean $\cos(B-\phi)$. Report the single bit $R=2Y_x-1$. `ARGUED` Its conditional probability after averaging over settings is
+Take a reference carrier $B$ on the same trial. Draw the setting $\phi$ independently of the carriers, with moments $m_j=\mathbb E e^{ij\phi}$. Given the carriers and setting, the native gate has the law above and the independently randomized reference sign $R$ has mean $\cos(B-\phi)$. Report one when $R=2Y_x-1$ and zero otherwise. `ARGUED` Its conditional probability after averaging over settings is
+
 $$
 \tfrac12+(P_0-\tfrac12)\Re(e^{iB}\bar m_1)
 +\tfrac{\epsilon h_x}{2}\bigl[\cos(A-B)+\Re(e^{i(A+B)}\bar m_2)\bigr].
 $$
+
 This follows by multiplying the conditional sign means and applying the product-to-sum identity. Under $m_1=m_2=0$, a matched reference $B=A$ preserves the frame contrast $\epsilon D/2$ at every height. With $B=A+g\log 2$ it yields $\epsilon D\cos(g\log2)/2$. Both gate and reference use the same $g$ and $\phi$. The book's independent five-point setting on the prime-2 phases of positive ordinates $1,2,6,7,11$, with the moment-cancelling weights of that construction, supplies the same cancellation. [Five-ordinate phase law](appendix-a-transfer-spectrum.md)
 
 For the absolute reading to equal $1/2+(\epsilon h_x/2)\cos(A-B)$ for every pair of carrier angles in this same cosine-reference family, both moments must vanish if $P_0\ne1/2$ and $\epsilon h_x\ne0$. Varying $A$ at fixed $B$ forces $m_2=0$, then varying $B$ forces $m_1=0$. At least three distinct settings of positive probability are needed. The columns of the matrix with rows $\sqrt{w_j}(1,z_j,z_j^2)$, $z_j=e^{i\phi_j}$, are orthonormal. At exactly three settings, row norms force $w_j=1/3$, and row orthogonality forces the ratios of distinct $z_j$ to be primitive cube roots of unity. Conversely every rotated equilateral triple with these weights works. If only the frame contrast is wanted, the common $m_1$ term cancels. The condition $m_2=0$ is necessary and sufficient for all $A,B$. The minimum is two equal weights with angle separation $\pi/2$ modulo $\pi$, since two unit complex numbers with vanishing positive weighted mean must be antipodal with equal weights. These minimum counts cover this single agreement bit, with the indicated carrier variations.
@@ -140,10 +144,12 @@ For the absolute reading to equal $1/2+(\epsilon h_x/2)\cos(A-B)$ for every pair
 For an imperfect setting law, the largest absolute error of the conditional frame contrast relative to the ideal over both carrier angles is exactly $\epsilon D|m_2|/2$. With two masses $w,1-w$ separated by $\pi/2+\delta$, the squared leakage factor is $(2w-1)^2+4w(1-w)\sin^2\delta$. This follows by taking the squared modulus of $w-(1-w)e^{2i\delta}$.
 
 For the detuned setting, average $0<g<T$ with analytic multiplicity and weights $w_g=(g/T)^2(1-g/T)^2$, normalized by $Z_T=\sum w_g>0$. The frozen critical-line input gives $2^\rho=\sqrt2 e^{ig\log2}$. The sharp-height Landau estimate of Appendix C.1 and partial summation, using $\int_0^1 u^2(1-u)^2\,du=1/30$, give the averaged contrast
+
 $$
 -\frac{\epsilon D T\log2}{120\pi\sqrt2\, Z_T}
 +O\!\left(\frac{\epsilon D\log^2(3T)}{Z_T}\right),\qquad T\to\infty .
 $$
+
 `NUM` At $T=284$, $\epsilon=1$, the 128 fixed rounded catalogue ordinates give matched $0.000880682046370391$ and detuned $-0.000142560778390712$. These are probability differences of the specified repeated-gate readout. Equating elapsed times of physical routes requires a relation between their measured clocks. [Frozen RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [Sharp-height estimate](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) · [Rounded inputs](https://github.com/the-omega-institute/trureturing-books/blob/9822d4b3b78ad95acef2a7dd41da2c8dc2dfa9b1/books/omega-unification/films/two-quaternion-clocks/data/zeros.json) · [Derivation and finite readouts](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353560898)
 
 ## What survives several intermediate phase boundaries? {#ou-fiber-checkpoint-report-equivalence}
