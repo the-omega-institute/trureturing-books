@@ -104,6 +104,7 @@
   - [G.12 Actual Normal Time and Coherent Frame Dynamics](appendix-a-actual-normal-frame-dynamics.md)
     - [Fresh Calls for Equal-Time Holonomy Readout](appendix-a-holonomy-fresh-calls.md)
     - [Recovering Clock Rates from Arrival Proper Time](appendix-a-clock-rate-inversion.md)
+    - [Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)
 - [Appendix H Discrete Regge Gravity Stability, Four-Graviton Vertices, and Transfer-Spectrum Reflection Positivity](appendix-h.md)
   - [H.1 Regge Stability Regions and Four-Graviton Tests](appendix-a-regge-stability.md)
     - [The squared-edge inner product and the transverse traceless residue](appendix-h-regge-edge-norm.md)
