@@ -48,34 +48,23 @@ $$
 
 In the axial RH preparation, $a$ can be fixed as $h$ decreases, giving $O(h^{-2}\varepsilon^{-2}\log(1/\delta))$ trials for signed-spin error $\varepsilon$. If the arms receive different axial phases $m_A,m_B$, write $z=Eg_B$. Then the pointwise denominator is $g_B\bar z$ and the numerator is $g_A m_A\bar m_B\bar z$. With the same retained weights in the two means, the exact mean ratio is $g_A\mathbb E[m_A\bar m_B]\bar g_B$. The bias in quaternion norm is $|\mathbb E[m_A\bar m_B]-1|$. Its vanishing requires equality of the signed phases almost surely under the retained weighting, because $1-\Re(m_A\bar m_B)$ is nonnegative and vanishes only at phase agreement. This includes agreement modulo the period of a retained ordinate.
 
-## Which prime shells admit a native right return? {#ou-native-unequal-prime-shell-cycles}
+### Reading an endpoint sign from a cycle of projectors {#ou-projector-cycle-signed-clock}
 
-Write $c_1,c_2>0$ for the neighboring inner products of acute unit lifts. At a right turn the overlap across the two legs is $c_1c_2$, so the folded path's overlap clock $-\log c_1-\log c_2$ equals the direct arc's overlap clock. For the bilateral gates, each overlap is measured on the short arc between the endpoints of its gate word. [Bilateral Hurwitz gates](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
-
-`ARGUED` Fix a prime $p\equiv11\pmod{12}$ and an integer $h\ge1$. Allow the preparation to vary and require its integer quaternion vertices to be primitive at $p$, with at least one coordinate a $p$-adic unit, and to have common squared norm $N$ with $\nu_p(N)=h$. Each leg may use any finite native word for its endpoint action. An acute right corner exists exactly when at least one of $-2,-11$ is a nonzero square modulo $p$. The same condition characterizes the existence of a positive four-leg return.
-
-Modulo $p$, the quaternion norm becomes a two-by-two determinant. A primitive shell vertex $uv^{\mathsf T}$ has rank one. The gate $(L,R):Q\mapsto LQ\bar R$ sends it to $(Lu)(R^{-\mathsf T}v)^{\mathsf T}$. Polarizing the determinant gives twice the inner product, which factors as $(u\wedge Lu)(v\wedge R^{-\mathsf T}v)$. The noncentral axis units and half-units have discriminant square classes $-1,-3$ respectively, both nonsplit at these primes. An acute leg with one central factor therefore has overlap $1/2$, and a leg with two noncentral factors has overlap of valuation $-h$. Two adjacent overlaps of valuation $-h$ would put the gap-two overlap at valuation $-2h$, below the shell bound $-h$. Two half-overlaps would require the scalar part of a rational unit quaternion to be $1/4$. If a rational unit quaternion has an even denominator, clear the minimal power $2^k$. Reduction modulo four forces all four integer coordinates to be odd, and reduction modulo eight gives $k=1$. A right corner must therefore mix the two types of leg.
-
-Reverse or conjugate the path to put the half-overlap first, given by left multiplication by $A=1/2+a$. Set $(L,R)$ for the second leg. Cancel the common nonzero row wedge in the equality between the gap-two overlap and half the second overlap. The identity $u-\tfrac12 Au=-aAu$ gives a fixed column line $[Au]$ for $a^{-1}L$. This matrix has determinant $4/3$ and trace $(8/3)a\cdot\operatorname{Im}L$. Its discriminant is $-32/9$ for an axis unit. For a half-unit the absolute dot product is $3/4$ or $1/4$, giving discriminants $-4/3,-44/9$ respectively. The square classes $-2,-11$ can therefore provide the required line. The degenerate prime $p=11$ is already covered by $-2\equiv9$.
-
-Two integer families realize the two square conditions. Fix $A=(1-i-j+k)/2$. The first family has $Q=(t+1,-1,1,t-1)$, $B=(j,-i)$, and $N=2(t^2+2)$. The normalized signed overlaps along $A^{-1}Q,Q,BQ$ are $1/2,b$, with $b=(2-t^2)/(t^2+2)$, and the gap-two overlap is $b/2$. The opposite tangents of $A$ and $A^{-1}$ at $Q$ give $b/2$ for both diagonals of $Q,BQ,A^{-1}BQ,A^{-1}Q$. Its adjacent overlaps are $b,1/2,b,1/2$, so every corner is right. For $t\ge2$, orienting the two negative overlaps acutely preserves the positive return.
-
-The second family takes odd $t\ge3$, $Q=(1,3,t,1)$, $N=t^2+11$, and
+Represent the ray of each real unit spinor $q_i$ by $P_i=q_iq_i^{\mathsf T}$. Expanding the ordered matrix product gives
 
 $$
-B=(L,R),\qquad L=\frac{-1-i+j-k}{2},\qquad R=\frac{-1+i+j+k}{2},
-\qquad D=\frac{1-i-j-k}{2}.
+\operatorname{tr}(P_{i_0}\cdots P_{i_m})
+=\left(\prod_{k=0}^{m-1}\langle q_{i_k},q_{i_{k+1}}\rangle\right)
+\langle q_{i_m},q_{i_0}\rangle.
 $$
 
-The endpoints $BQ=(-3,-1,t,1)$ and $B^{-1}Q=(1,-1,t,-3)$ both have overlap $b=(t^2-5)/(t^2+11)$ with $Q$. At $Q$, the tangent toward $BQ$ is perpendicular to either left $A^{\pm1}$ tangent. The tangent toward $B^{-1}Q$ is perpendicular to either left $D^{\pm1}$ tangent. These follow from $A^{-1}Q=(-1-t,5+t,t-3,t-3)/2$ and $2\operatorname{Im}(D)Q=(t+4,t-2,-3,2-t)$. Use the relative moves $B,D,B^{-1},A$, with the $j$th vertex obtained by applying the product of the first $j$ terms to $Q$. At that vertex the inverse product carries the incoming and outgoing directions back to the inverse of the preceding move and the next move at $Q$. All four turns are right, and $LDL^{-1}A=1$ gives positive return.
+Each vertex sign occurs twice, so the trace is unchanged by flipping any spinor. Choose the lift with positive edges along a calibrated tree of nonzero overlaps. The choice at the root leaves one overall sign. If the apparatus reads the ordered cycle trace, dividing by the calibrated path product gives the signed closing chord in this lift. A zero overlap on the path removes its ability to distinguish the chord sign.
 
-If $-d$ is a nonzero square modulo $p$, with $d=2$ or $11$, lift a root of $t^2+d$ modulo $p^h$ and avoid its unique lift modulo $p^{h+1}$. This gives an arithmetic progression with arbitrarily large $t$, and in the second family we can also take $t$ odd. A fixed coordinate makes $Q$ primitive and $\nu_p(N)=h$. Cycles on any such shell alternate the two types of leg. The adjustable overlap in either family tends to $1$, so the infimum of the mean clock per leg over preparations is $(\log2)/2$.
+With exact path overlaps and trace error at most $\varepsilon$, division amplifies the error to $\varepsilon/A$, where $A$ is the product of absolute path overlaps. When every available path has the same trace error bound, the path maximizing $A$ is a shortest path with edge costs $-\log|\langle q_i,q_j\rangle|$. A reported trace of absolute value greater than $\varepsilon$ confines the true trace to one sign.
 
-### Ordered clocks and the return sign
+For two acute legs of lengths $a,b$ in the positive lift, the feasible signed direct overlaps fill $[\cos(a+b),\cos(a-b)]$. A positive absolute overlap $r$ admits both signs exactly when $r\le-\cos(a+b)$. If the direct projective clock agrees with the segmented clock, then $r=\cos a\cos b$. The signs give tangent inner products $0$ and $2\cot a\cot b$, with the second feasible exactly when $2\cot a\cot b\le1$. For equal legs the critical angle is $\arccos(1/\sqrt3)$.
 
-In the first family, repeat the relative moves $(B,A)$ six times. Since $B^{-1}=B$, the same right-turn relation applies at each join. The product is $(jA,-i)^6=(1,-1)$. The six negative overlaps have positive sign product, so acute orientation still returns $-Q$. Three repetitions of the positive four-leg cycle have the same preparation, ordered twelve overlaps, total clock and projective endpoint, and return $+Q$. Every Hopf-axis readout at the final endpoint agrees on the two cycles.
-
-With the critical line as conditional spectral input, set $c_\gamma=1-2/(4\gamma^2+1)$. The adjustable overlap equals $c_\gamma$ at the real parameter $\sqrt8\,\gamma$ or $\sqrt{32\gamma^2-3}$, respectively. The nearest admissible integer differs by at most $p^{h+1}$. For fixed $p,h$ and sufficiently large $\gamma$, both the resulting overlap error and the logarithmic clock error are $O(p^{h+1}\gamma^{-3})$. The half-overlap clock is $\log2$, and the cosine product identity remains exact at every corner. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+For example, take both legs of length $\pi/3$. Two routes can give signed direct overlaps $+1/4$ and $-1/4$. The segmented clock and direct projective clock agree on both routes, and the three-projector traces are $+1/16$ and $-1/16$. With trace error strictly below $1/16$ in the same units, the two report intervals are disjoint and the right-angled route can be identified.
 
 ## Divisor tests under a finite height limit {#ou-hurwitz-height-cap-proof}
 
@@ -163,6 +152,35 @@ $$
 Below $1/\delta$ the integrand is at most $e/v$. Above it, substitute $y=\delta v$ and split at $T/2$. The two parts are $O(e^{T/2}\log T)$ and $O(e^T/T)$. Consequently the prime sum is $O(\log\ell+\sqrt{\ell}/\log\ell)=o(\ell/Q)$. Now $\delta\ell=Q+\ell/Q$ and $1/q=O(e^{-Q})$, giving $W_b(X)/X=K_b+O_b(e^{-Q})$. Positivity of $K_b$ and $d_b(X)=2/W_b(X)$ give the same rate for $Xd_b(X)$ about $2/K_b$. The optimal error and the existence of a fixed-power saving for this width remain open. [Derivation of the convergence rate](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331646880)
 
 The strict edge of the band is visible with $b=5$ and $q=20$. Its smooth products are $1,13,17,221$. At $X=4419.5$ the lower sum, the upper sum and the full width are all $852$. At $X=4420$ the condition $X/q<s$ removes $s=221$ from the block $m=1$. The lower sum falls to $848$, while the upper sum and the full width are still $852$.
+
+## Which prime shells admit a native right return? {#ou-native-unequal-prime-shell-cycles}
+
+Write $c_1,c_2>0$ for the neighboring inner products of acute unit lifts. At a right turn the overlap across the two legs is $c_1c_2$, so the folded path's overlap clock $-\log c_1-\log c_2$ equals the direct arc's overlap clock. For the bilateral gates, each overlap is measured on the short arc between the endpoints of its gate word. [Bilateral Hurwitz gates](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
+
+`ARGUED` Fix a prime $p\equiv11\pmod{12}$ and an integer $h\ge1$. Allow the preparation to vary and require its integer quaternion vertices to be primitive at $p$, with at least one coordinate a $p$-adic unit, and to have common squared norm $N$ with $\nu_p(N)=h$. Each leg may use any finite native word for its endpoint action. An acute right corner exists exactly when at least one of $-2,-11$ is a nonzero square modulo $p$. The same condition characterizes the existence of a positive four-leg return.
+
+Modulo $p$, the quaternion norm becomes a two-by-two determinant. A primitive shell vertex $uv^{\mathsf T}$ has rank one. The gate $(L,R):Q\mapsto LQ\bar R$ sends it to $(Lu)(R^{-\mathsf T}v)^{\mathsf T}$. Polarizing the determinant gives twice the inner product, which factors as $(u\wedge Lu)(v\wedge R^{-\mathsf T}v)$. The noncentral axis units and half-units have discriminant square classes $-1,-3$ respectively, both nonsplit at these primes. An acute leg with one central factor therefore has overlap $1/2$, and a leg with two noncentral factors has overlap of valuation $-h$. Two adjacent overlaps of valuation $-h$ would put the gap-two overlap at valuation $-2h$, below the shell bound $-h$. Two half-overlaps would require the scalar part of a rational unit quaternion to be $1/4$. If a rational unit quaternion has an even denominator, clear the minimal power $2^k$. Reduction modulo four forces all four integer coordinates to be odd, and reduction modulo eight gives $k=1$. A right corner must therefore mix the two types of leg.
+
+Reverse or conjugate the path to put the half-overlap first, given by left multiplication by $A=1/2+a$. Set $(L,R)$ for the second leg. Cancel the common nonzero row wedge in the equality between the gap-two overlap and half the second overlap. The identity $u-\tfrac12 Au=-aAu$ gives a fixed column line $[Au]$ for $a^{-1}L$. This matrix has determinant $4/3$ and trace $(8/3)a\cdot\operatorname{Im}L$. Its discriminant is $-32/9$ for an axis unit. For a half-unit the absolute dot product is $3/4$ or $1/4$, giving discriminants $-4/3,-44/9$ respectively. The square classes $-2,-11$ can therefore provide the required line. The degenerate prime $p=11$ is already covered by $-2\equiv9$.
+
+Two integer families realize the two square conditions. Fix $A=(1-i-j+k)/2$. The first family has $Q=(t+1,-1,1,t-1)$, $B=(j,-i)$, and $N=2(t^2+2)$. The normalized signed overlaps along $A^{-1}Q,Q,BQ$ are $1/2,b$, with $b=(2-t^2)/(t^2+2)$, and the gap-two overlap is $b/2$. The opposite tangents of $A$ and $A^{-1}$ at $Q$ give $b/2$ for both diagonals of $Q,BQ,A^{-1}BQ,A^{-1}Q$. Its adjacent overlaps are $b,1/2,b,1/2$, so every corner is right. For $t\ge2$, orienting the two negative overlaps acutely preserves the positive return.
+
+The second family takes odd $t\ge3$, $Q=(1,3,t,1)$, $N=t^2+11$, and
+
+$$
+B=(L,R),\qquad L=\frac{-1-i+j-k}{2},\qquad R=\frac{-1+i+j+k}{2},
+\qquad D=\frac{1-i-j-k}{2}.
+$$
+
+The endpoints $BQ=(-3,-1,t,1)$ and $B^{-1}Q=(1,-1,t,-3)$ both have overlap $b=(t^2-5)/(t^2+11)$ with $Q$. At $Q$, the tangent toward $BQ$ is perpendicular to either left $A^{\pm1}$ tangent. The tangent toward $B^{-1}Q$ is perpendicular to either left $D^{\pm1}$ tangent. These follow from $A^{-1}Q=(-1-t,5+t,t-3,t-3)/2$ and $2\operatorname{Im}(D)Q=(t+4,t-2,-3,2-t)$. Use the relative moves $B,D,B^{-1},A$, with the $j$th vertex obtained by applying the product of the first $j$ terms to $Q$. At that vertex the inverse product carries the incoming and outgoing directions back to the inverse of the preceding move and the next move at $Q$. All four turns are right, and $LDL^{-1}A=1$ gives positive return.
+
+If $-d$ is a nonzero square modulo $p$, with $d=2$ or $11$, lift a root of $t^2+d$ modulo $p^h$ and avoid its unique lift modulo $p^{h+1}$. This gives an arithmetic progression with arbitrarily large $t$, and in the second family we can also take $t$ odd. A fixed coordinate makes $Q$ primitive and $\nu_p(N)=h$. Cycles on any such shell alternate the two types of leg. The adjustable overlap in either family tends to $1$, so the infimum of the mean clock per leg over preparations is $(\log2)/2$.
+
+### Ordered clocks and the return sign
+
+In the first family, repeat the relative moves $(B,A)$ six times. Since $B^{-1}=B$, the same right-turn relation applies at each join. The product is $(jA,-i)^6=(1,-1)$. The six negative overlaps have positive sign product, so acute orientation still returns $-Q$. Three repetitions of the positive four-leg cycle have the same preparation, ordered twelve overlaps, total clock and projective endpoint, and return $+Q$. Every Hopf-axis readout at the final endpoint agrees on the two cycles.
+
+With the critical line as conditional spectral input, set $c_\gamma=1-2/(4\gamma^2+1)$. The adjustable overlap equals $c_\gamma$ at the real parameter $\sqrt8\,\gamma$ or $\sqrt{32\gamma^2-3}$, respectively. The nearest admissible integer differs by at most $p^{h+1}$. For fixed $p,h$ and sufficiently large $\gamma$, both the resulting overlap error and the logarithmic clock error are $O(p^{h+1}\gamma^{-3})$. The half-overlap clock is $\log2$, and the cosine product identity remains exact at every corner. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ## The cube-root residue and the obstruction at one quarter {#ou-hurwitz-height-heat-proof}
 
