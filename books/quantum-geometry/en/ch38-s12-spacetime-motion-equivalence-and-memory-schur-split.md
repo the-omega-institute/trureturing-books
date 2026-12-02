@@ -404,6 +404,35 @@ For a target $\gamma$ choose $r=G^{-1}(\gamma)$. The bounds $\sqrt r/12\le G(r)\
 
 The upper bound applies to the actual RH catalogue. Its covering radius in a band of length $T$ is at least of order $1/\log T$ by the zero count $O(T\log T)$. The continuous-band estimate here is $O(T^{-1/2})$ for $B\ge96T$, so the covering-radius comparison alone gives a zero lower bound asymptotically. The sharp continuous-band exponent and a positive quantified lower bound on actual ordinates remain open.
 
+### Linear cosine stability for the three-word test {#sec-ch38-12-memory-native-three-word-cosine}
+
+**Finite projection model (`MODEL`).** For the three words $(u,u),(v,u),(w,v)$ above, transport the ten-pair comparisons from $(u,u)$ by $x\mapsto cx\bar d$ with factor pairs $(c,d)=(1,1),(i,1),(i+j,i)$. These rational similarities carry the original eigenspaces to the respective eigenspaces and leave the length ratios $1,3,2,6$ unchanged. The thirty comparisons have exact zero set $\{I,-I\}$ by the ten-pair test and common commutant.
+
+**Tangent criterion (`ARGUED`).** On each word take the two comparisons $e_1+q$ against $e_1-q$ using the transported $q=e_4,e_3+e_4$. Their signed reference values are $-2/7,-1/3$, respectively. For a skew tangent $X$ of the carrier at identity, the derivative of the difference of absolute readings is
+
+$$
+\frac{6\langle q,Xe_1\rangle}{\|e_1\|^2+\|q\|^2}.
+$$
+
+Indeed, the symmetric part varies by $[M,X]$, and the eigenvalue difference between the two planes is $3/2$. The two readings are negative near the reference carrier, giving the sign of the derivative.
+
+**Finite replay (`CERT`).** In coordinates $X_{01},X_{02},X_{03},X_{12},X_{13},X_{23}$, the six unweighted forms given by $q=e_3,e_4$ in the three bases have matrix
+
+$$
+\begin{pmatrix}
+-1&1&0&0&0&0\\
+-1&-1&2&0&0&0\\
+-1&0&0&0&1&0\\
+-1&0&0&-2&-1&0\\
+0&-2&0&0&0&2\\
+-2&0&-4&0&2&0
+\end{pmatrix}.
+$$
+
+Its determinant is $32$. The normalized comparison derivative has determinant $-512/343$. The inverse function theorem bounds the carrier displacement near identity linearly by the maximum cosine discrepancy in these six pairs. Invariance under the overall sign gives the same near $-I$. Compactness and the exact zero set of the thirty comparisons extend the estimate to all of $O(4)$. Each comparison discrepancy is itself bounded linearly by the distance to the two scalar signs.
+
+The six local comparisons also vanish at the reflection that fixes $1,i,k$ and reverses $j$. It fixes the three transported first rays $[1],[i],[1+k]$, which are positive eigenrays of their respective words. Each chosen complementary direction remains orthogonal to that fixed first ray after reflection, so its two mirror readings still agree.
+
 ## 38.12.3 Solving the Mystery of the Minkowski Minus Sign: Transposing the Positive Pythagorean Budget and Rotating Memory Slices {#sec-ch38-12-3}
 
 This Schur classification immediately demystifies one of the oldest formal puzzles in physics: **why are Euclidean geometry and Hilbert-space norms governed entirely by plus signs `+`, whereas the Einstein–Minkowski spacetime interval $d\tau^2 = dt^2 - dx^2$ ($c = 1$) suddenly introduces a minus sign `-`?**
