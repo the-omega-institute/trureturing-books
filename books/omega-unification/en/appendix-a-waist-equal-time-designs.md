@@ -302,7 +302,7 @@ The square root is the one with positive real part. To obtain the coefficient, c
 
 The leading coefficient is nonzero, so $\lim |D_n|^{1/n}=e^{-s_0}$. For an explicit family take constant $g>0$, set $A=b_{\rm root}+g\cosh(s_0+\kappa(u-u_0)^2)$ with $\kappa>0$, and choose $\chi=m d_a$ on a neighborhood of $u_0$, extended smoothly outside it. This locks the phase on one route near the minimum and leaves the other route with a nonzero phase derivative.
 
-When both combined phases have nonzero derivatives at the interior minimum, real route integration can improve the exponential decay itself. Keep $C<0$ and $g>0$ on the compact split interval. Assume $A,g,\chi$ are real analytic near the unique minimum $u_0$ of $s(u)$, strictly inside one split leg. Write $s_0=s(u_0)$ and $\psi_\pm=\pm m d_a-\chi$. If both $\psi_\pm'(u_0)\ne0$, there is an $\epsilon>0$ such that
+When both combined phases have nonzero derivatives at the interior minimum, real route integration can improve the exponential decay itself. Keep the preceding smooth model on the entire compact split interval, with $C<0$ and $g>0$. Assume $A,g,\chi$ are real analytic near the unique minimum $u_0$ of $s(u)$, strictly inside one split leg. Write $s_0=s(u_0)$ and $\psi_\pm=\pm m d_a-\chi$. If both $\psi_\pm'(u_0)\ne0$, there is an $\epsilon>0$ such that
 $$
 |D_n|=O\!\left(n^{-3/2}e^{-n(s_0+\epsilon)}\right).
 $$
