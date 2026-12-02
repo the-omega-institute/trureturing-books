@@ -101,6 +101,20 @@ $$
 
 在 $M=1$ 时，实际直角迫使折返点两侧的角速度大小都为一，故两腿的 Clairaut 常数大小均为 $f(u(y))/\sqrt2$。角速度上限要求 $y$ 两侧都有 $f(u(x))\ge f(u(y))$。正则弧体取 $f(u)=(\sqrt2\cos(\sqrt2u)-1)/2$，只有一个严格极大值且无局部极小值。因此在这个上限下，两条具有正宽度的前向测地线腿无法正交相接。[测地线构造](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7349248557)
 
+### 接近单位角速时，实际测地线的可用跨度 {#ou-induced-geodesic-angular-cap-scale}
+
+`ARGUED` 记 $F(x)=f(u(x))$，并取 $1<M\le2$。对前述等腰角向三角形，令两腰角长为 $r$、顶角为 $\pi-2\alpha$，其中 $\alpha=\tfrac14\arccos(M^{-2})$。小半径时，底角 $\theta<2\alpha$，所以目标角速 $s=(\cos\theta)^{-1/2}\le M^{1/4}$。这一不等式来自 $\cos(2\alpha)=\sqrt{(1+M^{-2})/2}\ge M^{-1/2}$。在实际测地线腿上，
+
+$$
+(\log m_p)'=-(1+m_p^2)(\log F)'.
+$$
+
+以 $s$ 出发，在正交连接时按 $m_+=1/(m_-\cos\theta)$ 选出腿速率，相对于 $s$ 的对数偏差在该点反号。跨过三条腿时，偏差至多累积为常数倍 $\int|(\log F)'|\,dx$。具体地，先在 $1/2\le m_p\le3$ 内估计，角向周长至多 $4r$，对应横宽至多 $8r$。若这段邻域内的总对数半径变化至多为足够小常数倍 $\log M$，漂移估计就将全部角速限制在 $[1/2,M]$ 的内部，故可实现三条指定的角弧长。折返对照在正交点有单位角速，适用同一漂移界。离腰起点可取 $r$ 为充分小常数倍 $M-1$。腰部的 $(\log F)'$ 为零，漂移为 $O(r^2)$，可取 $r$ 为充分小常数倍 $\sqrt{M-1}$。
+
+这两个尺度在该三角形族内也是必要的。正交条件与角速上限迫使接点处两条腿的角速都至少为 $1/M$。同一腿的 $p/F=m/\sqrt{1+m^2}$ 守恒关系给出半径比限制。若 $F$ 单调递增，从入腿起点到接点的半径比至多为 $M$。若 $F$ 单调递减，从接点到出腿终点的半径比至多为 $M$。在离腰的固定单调邻域内，$|(\log F)'|$ 有正下界，受约束腿的横宽因而为 $O(\log M)$。递增时可用首腿，递减时可用末腿，两者的角长均为 $r$，横宽至少 $r/M$。在腰部出发时，$-(\log F)'(x)\asymp x$，首个连接点到出发点至少有 $r/M$ 的横距，接着底边腿的横宽也与 $r$ 同阶。该腿上的对数下降至少为常数倍 $r^2$，所以 $r^2=O(\log M)$。
+
+测量的仍是面积与 $r^2\sqrt{M-1}$ 同阶的角向三角形。若曲率密度的 Lipschitz 常数为 $L$，读数差的误差至多为 $\delta$，在离腰的 $\delta\lesssim L(M-1)^{7/2}$ 和腰部的 $\delta\lesssim L(M-1)^2$ 范围内，可选用平衡半径并保持一次读数误差为 $O(L^{2/3}(\delta/\sqrt{M-1})^{1/3})$。[充分跨度与漂移](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351037063) · [跨度必要性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7351119775)
+
 ### 同一到达读数下的沿途时钟速率 {#ou-induced-geodesic-endpoint-rate}
 
 `MODEL / ARGUED` 在上一节的实际测地线构造中，记三角路线与对照路线的角速大小为 $m_\triangle(x)$、$m_{\rm ref}(x)$。缩小三角形时，两者分别一致趋于 $s_0>1$ 和 $1$，所以足够短的构造在同一 $x$ 上有 $m_\triangle>m_{\rm ref}$。两路的因果坐标 $U=(1+\sqrt2\sin(\sqrt2u))/2$ 有同一端点增量 $\int dU=U(u(x_0+D))-U(u(x_0))$，但每单位实际弧长的速率为
