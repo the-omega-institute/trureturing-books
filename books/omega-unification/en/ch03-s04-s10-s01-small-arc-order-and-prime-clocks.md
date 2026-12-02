@@ -123,6 +123,29 @@ D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
 $$
 Since $U,V\ge n/2$, the cosine factor is at least $\cos(4/n)$. The exact endpoint-gap criteria for unrestricted and finite references, together with convexity of $G$ and $G(0)=0$, place the fixed ray's minimax error between the unrestricted value and that value times $\sec(4/n)=1+O(n^{-2})$. The bound includes saturation at the envelope radius. To recover the slope to $o(E_n)$, the required accuracy is $\delta=o(n^{-3/2}\log^2 n)$. [Exact spread thresholds in Omega Math](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
 
+### Can rational references calibrate a common unknown gain and offset? {#ou-native-rh-gram-gain-offset}
+
+`MODEL / ARGUED`. Keep the slope envelope $[n-E,n+E]$ with $0<E\le n/2$ and $n\ge2$. Put $A=\arctan u$. A reference at angle $\theta$ reports $y_\theta=B+g\sin^2(A-\theta)$ with fixed unknown $B\in\mathbb R$ and $g\ge g_*>0$. Each reading has absolute error at most $\delta$. Three fixed rational references give minimax slope error of order
+$$
+\min\{E,n^2\delta/g_*\}.
+$$
+Two references can leave an error of order $E$ even with exact readings and adaptive choice of the second reference.
+
+Use the rational rays $(1,0)$, $(0,1)$ and $(1,1)$ at angles $0,\pi/2,\pi/4$. The two linear combinations
+$$
+X=y_{\pi/2}-y_0=g\cos(2A),\qquad
+Y=y_0+y_{\pi/2}-2y_{\pi/4}=g\sin(2A)
+$$
+eliminate the common offset. The two coordinate errors are at most $2\delta$ and $4\delta$. For exact data $g=\sqrt{X^2+Y^2}$ and $u=(g-X)/Y$. With noisy data, write $z$ for the measured pair and $p(u)=(\cos(2\arctan u),\sin(2\arctan u))$. Choose a slope $v$ that maximizes $z\cdot p(v)$ over the allowed interval. It also minimizes the distance from $p(v)$ to $z/g$, so the triangle inequality gives $|p(u)-p(v)|\le 2\sqrt{20}\delta/g_*$. This chord equals $2|u-v|/\sqrt{(1+u^2)(1+v^2)}$, giving an error of at most $\sqrt{20}(1+(n+E)^2)\delta/g_*$. The midpoint of the slope envelope is also an estimate of worst-case error $E$. These two bounds give the claimed upper estimate, including larger noise. For the lower bound under any number of readings, fix $B$ and $g=g_*$. For every reference, differentiation in $u$ gives an absolute derivative at most $4g_*/n^2$. Choose two slopes separated by a sufficiently small multiple of $\min\{E,n^2\delta/g_*\}$. At every reference their midpoint report fits both slopes, including when the references are chosen from earlier reports.
+
+For two exact readings, choose the common first report to be zero. This fixes the second reference even under a deterministic adaptive rule. Write $d_j(u)=\sin^2(\arctan u-\theta_j)$. If the two references are the same projective ray, both reports can be zero at every slope by selecting $B=-g d_1(u)$. Otherwise
+$$
+d_2(u)-d_1(u)=\sin(\theta_1-\theta_2)\sin(2\arctan u-\theta_1-\theta_2).
+$$
+The angular interval for $2\arctan u$ has length less than $\pi$. Hence the difference has at most one zero there. There is a subinterval of slope length at least $E$ on whose interior it has fixed nonzero sign. Choose two slopes in that interior with separation at least $E/2$. Select a common second report with this sign and magnitude at least $g_*$ times the larger of their absolute differences. For each slope separately, choose $g$ as this second report divided by $d_2(u)-d_1(u)$ and set $B=-g d_1(u)$. Both pairs of readings agree exactly, and both gains satisfy the prior.
+
+For the arithmetic envelope $E=E_n$ supplied by the critical-line input, the three calibrated rational references recover the slope to $o(E_n)$ once $\delta/g_*=o(n^{-3/2}\log^2 n)$. The calculation uses the squared Gram reading of the projective rays.
+
 ## How large is the set of exceptionally well approximated targets? {#ou-native-coalescing-input-dimension}
 
 `ARGUED` Fix $\sigma\ge0$ in the coordinate frame above. Measure Hausdorff dimension in the ordinary rotation-angle metric. At each candidate's own height $h$, take the two inputs at opening $h^{-\sigma}$ and require the maximum two-input chord error $<h^{-\tau}$ infinitely often, with $\tau>0$. Put $v=\max(0,\tau-\sigma)$. The Hausdorff dimension of the target set is $\min(3,4/v,1+(4-v)/\tau)$, with $4/0=+\infty$, for both native and unrestricted rational candidates. Locally the first-axis reading supplies two coordinates of width $h^{-\tau}$; the residual rotation phase supplies the third coordinate, with width of power $h^{-v}$. [Dimension and rectangular mass transference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)

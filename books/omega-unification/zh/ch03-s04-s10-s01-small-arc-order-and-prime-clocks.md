@@ -123,6 +123,29 @@ D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
 $$
 由于 $U,V\ge n/2$，余弦因子至少为 $\cos(4/n)$。对不受限参考和有限参考分别应用精确的端点差判据，再用 $G$ 的凸性与 $G(0)=0$，可知固定射线的极小极大误差介于不受限误差与其 $\sec(4/n)=1+O(n^{-2})$ 倍之间。此界包括误差达到包络半径的情况。要把斜率恢复到 $o(E_n)$，需要 $\delta=o(n^{-3/2}\log^2 n)$。 [《OMEGA MATH》的精确散度界](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
 
+### 有理参考能否校准共同的未知增益与偏置？ {#ou-native-rh-gram-gain-offset}
+
+`MODEL / ARGUED`。沿用 $n\ge2$ 及 $0<E\le n/2$ 时的斜率包络 $[n-E,n+E]$，令 $A=\arctan u$。方位为 $\theta$ 的参考给出 $y_\theta=B+g\sin^2(A-\theta)$，其中固定的 $B\in\mathbb R$ 和 $g\ge g_*>0$ 均未知。每个读数的绝对误差至多为 $\delta$。三个固定有理参考给出斜率极小极大误差，其量级为
+$$
+\min\{E,n^2\delta/g_*\}.
+$$
+即使数据精确并可自适应选择第二个参考，两个参考也可能留下 $E$ 量级的误差。
+
+取方位为 $0,\pi/2,\pi/4$ 的有理射线 $(1,0)$、$(0,1)$、$(1,1)$。两个线性组合
+$$
+X=y_{\pi/2}-y_0=g\cos(2A),\qquad
+Y=y_0+y_{\pi/2}-2y_{\pi/4}=g\sin(2A)
+$$
+消去共同偏置。两个坐标的误差分别至多为 $2\delta$ 与 $4\delta$。精确数据下，$g=\sqrt{X^2+Y^2}$、$u=(g-X)/Y$。有噪声时，记实测二向量为 $z$，并令 $p(u)=(\cos(2\arctan u),\sin(2\arctan u))$。在允许区间内选择使 $z\cdot p(v)$ 最大的斜率 $v$。它也使 $p(v)$ 到 $z/g$ 的距离最小，故三角不等式给出 $|p(u)-p(v)|\le2\sqrt{20}\delta/g_*$。该弦长等于 $2|u-v|/\sqrt{(1+u^2)(1+v^2)}$，斜率误差遂至多为 $\sqrt{20}(1+(n+E)^2)\delta/g_*$。另可用包络中点给出最坏误差 $E$。两界一起覆盖较大噪声。为证任意读数数目的下界，固定 $B$ 及 $g=g_*$。对任一参考，关于 $u$ 的导数绝对值至多为 $4g_*/n^2$。取相距为 $\min\{E,n^2\delta/g_*\}$ 的充分小固定倍数的两个斜率。每次参考均可用中点读数同时拟合二者，包括根据前读数选择参考的情形。
+
+对两次精确读数，先令共用的首读数为零。即便采用确定性自适应规则，此值也会固定第二个参考。写 $d_j(u)=\sin^2(\arctan u-\theta_j)$。若两个参考是同一条射影射线，对任意斜率取 $B=-g d_1(u)$，两次读数都可为零。其余情形有
+$$
+d_2(u)-d_1(u)=\sin(\theta_1-\theta_2)\sin(2\arctan u-\theta_1-\theta_2).
+$$
+$2\arctan u$ 的角区间长度小于 $\pi$，所以该差至多有一个零点。斜率区间有一个长度至少为 $E$ 的子区间，其内部差值非零且同号。在该内部取相距至少为 $E/2$ 的两个斜率。取同号的共用第二读数，模至少为二者差值模的较大者乘 $g_*$。各斜率的增益取该第二读数除以 $d_2(u)-d_1(u)$，再设 $B=-g d_1(u)$。所得两组读数完全相同，且两增益都满足先验。
+
+对临界线输入所给的算术包络 $E=E_n$，若 $\delta/g_*=o(n^{-3/2}\log^2 n)$，三个经此校准的有理参考可将斜率恢复到 $o(E_n)$。这里使用射影射线的平方 Gram 读数。
+
 ## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
 
 `ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
