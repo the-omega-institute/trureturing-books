@@ -43,7 +43,7 @@ $$
 
 上式按原谱的单位总质量计算。截断损失的质量为 $O(t)$，恢复条件归一化只改变高阶余项。 同样的尾部估计还可用于转角处的时钟投影。
 
-**转角投影的算例（模型内算例，ARGUED）。** 取门 $143$ 的直达路线 $1\to-j$ 与连续两次门 $210$ 的折路 $1\to k\to-j$，沿用等到达事件、等固有时的速度安排。另带一台与旋量运动独立的相干钟，假定其相位与固有时成正比。由经典 RH，取每个正零点高度 $\gamma\le\Gamma$ 的正负两侧模，各赋权 $m_\gamma/(2Z_\Gamma\gamma^2)$，其中 $m_\gamma$ 为解析重数，$Z_\Gamma=\sum_{0<\gamma\le\Gamma}m_\gamma/\gamma^2$。直达路线在终点投影到初态所在的直线，折路在转角和终点各做一次同样的投影，且投影不改变预定运动。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [门与速度安排](ch03-s04-poisson-preparations-and-clock-readouts.md)
+**转角投影的算例（模型内算例，ARGUED）。** 取门 $143$ 的直达路线 $1\to-j$ 与连续两次门 $210$ 的折路 $1\to k\to-j$，沿用等到达事件、等固有时的速度安排。另带一台与旋量运动独立的相干钟，假定其相位与固有时成正比。由冻结的经典黎曼猜想定理 [@thm-ou-ch03-imported-rh]，非平凡零点的实部为 $1/2$。本实验对每个正零点高度 $\gamma\le\Gamma$ 的正负两侧模各赋权 $m_\gamma/(2Z_\Gamma\gamma^2)$，其中 $m_\gamma$ 为解析重数，$Z_\Gamma=\sum_{0<\gamma\le\Gamma}m_\gamma/\gamma^2$。直达路线在终点投影到初态所在的直线，折路在转角和终点各做一次同样的投影，且投影不改变预定运动。[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [门与速度安排](ch03-s04-poisson-preparations-and-clock-readouts.md)
 
 记 $F_\Gamma(t)=Z_\Gamma^{-1}\sum_{0<\gamma\le\Gamma}m_\gamma\cos(\gamma t)/\gamma^2$，其中 $t$ 为总相位时间。折路每段用一半固有时，两种未归一化返回振幅分别为 $F_\Gamma(t)$ 和 $F_\Gamma(t/2)^2$。若制备仅保留一对共轭零点，并以 $14.134724\le\gamma\le14.134726$ 为输入，则在 $t=0.01$ 时直达减折路的振幅差为 $-\sin^2(\gamma t/2)$，介于 $-0.0050$ 与 $-0.0049$ 之间。任意固定非空截断在充分短时也给出负差。
 
@@ -57,7 +57,7 @@ $$
 
 回到 $a_1=1$、$a_2=4/5$ 和 $R=12/5$，保留整个频带的谱投影仍能辨路。记 $b(q)=q\log(1/q)/(2Z)$。当 $q$ 充分小时，即使两个时延各偏离至多 $q/20$，且每个平方重叠读数各有至多 $b(q)/100$ 的绝对误差，直达路的报告缺差仍比折路大 $b(q)/16$ 以上。事实上，在归一化时延 $a$ 的这个闭区间上，零点计数渐近式给整带缺差 $b(q)\,2J(a)/\pi+O(q)$，余项一致。由于 $J'(a)=\operatorname{Si}(aR)>0$，噪声前的最差首项差由 $a=19/20,17/20$ 取得，其系数在 $(0.10641304,0.10641306)$ 内。取 $q$ 充分小可把两项余差之和控制在 $b(q)/100$ 内，再扣除两次报告误差便得上述界。两路仍有相同的终点旋量、到达事件和总固有时。[数值系数的区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320470020) · [联合带宽、误差界与独立复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7307680602)
 
-`ARGUED` 有限谱也可以重新配重以保留指定读数。取经典 RH 给出的实纵坐标，按重数用 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 归一化成概率律 $\mu$，其中 $\varepsilon=1/64$、$\operatorname{sinc} u=\sin(u)/u$，并合并共轭纵坐标。令 $\ell_x=\log 4-\varepsilon/2+x\varepsilon/4$，取 $f_x(\gamma)=\sin(\gamma/2)\sin((\ell_x-1/2)\gamma)$，$x=0,1$。这两个载波的均值各由时延 $\ell_x-1$ 与 $\ell_x$ 的余弦读数给出。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [配对谐波读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
+`ARGUED` 有限谱也可以重新配重以保留指定读数。冻结的经典 RH 定理给出每个非平凡零点的实部为 $1/2$。其纵坐标 $\gamma=\operatorname{Im}\rho$ 按重数计，用 $H(\gamma)=(3\varepsilon/4)\operatorname{sinc}^4(\varepsilon\gamma/4)$ 归一化成概率律 $\mu$，其中 $\varepsilon=1/64$、$\operatorname{sinc} u=\sin(u)/u$，并合并共轭纵坐标。令 $\ell_x=\log 4-\varepsilon/2+x\varepsilon/4$，取 $f_x(\gamma)=\sin(\gamma/2)\sin((\ell_x-1/2)\gamma)$，$x=0,1$。这两个载波的均值各由时延 $\ell_x-1$ 与 $\ell_x$ 的余弦读数给出。 [经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [配对谐波读数](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#readout-ou-native-paired-harmonic-memory)
 
 用 $S(u)=\sum_\gamma H(\gamma)\cos(u\gamma)$ 表示全谱的余弦读数，则 $\mathbb E f_x=[S(\ell_x-1)-S(\ell_x)]/[2S(0)]$。对这两个均值和总质量作区间线性求解。以数值核对的前四个正纵坐标区间为输入，第 1、2、4 个零点给出正权约 $0.792,0.026,0.182$，第 1、3、4 个给出正权约 $0.734,0.079,0.187$。这三条约束的一个三列行列式非零，故解集是一条仿射直线。两个候选端点各有一个不同的坐标为零，沿直线从任一端点向外延伸，该坐标即为负。因此前四个正零点上的可行概率律恰为两端点之间的线段。线段上每个制备都给出相同的归一化仿射读数 $\mathbb E(c_0+c_1f_0+c_2f_1)$。
 

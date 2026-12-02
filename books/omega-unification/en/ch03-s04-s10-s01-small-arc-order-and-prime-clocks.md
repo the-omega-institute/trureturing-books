@@ -267,6 +267,32 @@ give halting times of one, two and three executed ticks on the classes $Q_8$, $Q
 
 With a hidden positive integer scale $\ell$ independent of $(d,u)$ and of probability $\ell^{-w}/\zeta(w)$ for unknown $w>1$, the time is $L=v_2(\ell)+C$, where $C$ is the undilated class time. The program first strips the powers of two. For $q=2^{-w}$ the remaining tail is geometric. The population law of $\min(L,4)$ gives $q=\Pr(L\ge4)/\Pr(L\ge3)$ and then $\Pr(C=k)=(a_k-qa_{k-1})/(1-q)$ for $a_k=\Pr(L=k)$, $a_0=0$, $1\le k\le3$. Censoring at three permits two populations at the very same height and camera reading to give probabilities $1/4,1/4,1/2$ for the three recorded outcomes, at $w=2$ and $w=3$. [Scale law, inversion and counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327984974)
 
+## Which single native instructions admit a two-instruction replacement? {#ou-native-primitive-guard-depth}
+
+`MODEL / ARGUED` Use the 64 addresses of §38.18. An instruction has the form $A\mapsto L A\bar R$, with $L$ and $R$ drawn from the eight Hurwitz units $(1\pm i\pm j\pm k)/2$. Its first column is $L\bar R$, with real part $1-m/2$ for trigram Hamming distance $m$. It is a signed coordinate unit for even $m$ and a half-unit for odd $m$. The other columns are its products on the left by $L i\bar L,L j\bar L,L k\bar L$, which are signed imaginary coordinate units. Thus an even-distance instruction is a signed coordinate permutation, and an odd-distance matrix has all entries $\pm1/2$. An odd-distance instruction has integer output exactly when the coordinate sum of $A$ is even. An input with two odd coordinates has squared norm two modulo four. Every integer output has the same norm and therefore has two odd coordinates as well.
+
+First test that a native instruction has integer output, then divide the output by the positive greatest common divisor of its four coordinates. A primitive input with exactly two odd coordinates admits all instructions throughout. For the other inputs choose the norm-odd Hurwitz lift $\widehat A=A$ for odd coordinate sum and $\widehat A=A/2$ for four odd coordinates. No odd prime can appear in the common divisor of an integer output, since the inverse instruction has denominator at most two. An all-even output from a four-odd input has greatest common divisor two by its squared norm modulo eight. Thus each legal step carries the lift by the same signed bilateral action.
+
+The Hurwitz order maps to $\mathbb F_4$ by $1,i,j\mapsto1$, $h=(1+i+j+k)/2\mapsto\omega$, where $\omega^2+\omega+1=0$. These images respect the products in the integral basis $1,i,j,h$ and send conjugation to squaring. Write $\phi(\widehat A)=\omega^r$. The odd-sum lift has $r=0$. A four-odd lift has $r=1$ or $2$ according to the parity of the number of coordinates congruent to three modulo four. A gate with $\phi(L\bar R)=\omega^d$ shifts $r$ by $d$ when legal. It is legal for every $r$ if $d=0$, and for $r\ne0$ if $d\ne0$. Repeating one fixed gate with $d\ne0$ gives, respectively, $0,1,2,\infty$ successes before failure from the classes $0,-d,d$ and the two-odd class. Three binary divisibility observations suffice and are necessary. A first even gate separates no classes, and a first odd gate leaves three classes on its success branch.
+
+For independent uniform addresses with the address labels erased, let $L$ be the number of successes before the first failure. Its tail for $n$ attempts is $2^{-n}$ from odd sum, $2(3/4)^n-2^{-n}$ from either four-odd class, and $1$ from two odd coordinates. From a four-odd class, 32 addresses leave the class unchanged, 16 move to the other four-odd class, and 16 enter the odd-sum class. Summing over the first entry into odd sum gives the stated tail.
+
+**Exact instruction count.** Write $C_c$ for the coset of Hurwitz units with image $\omega^c$, and $S_c\subset C_c$ for the four native factors with real part $1/2$, $c=1,2$. The multiplication rules are $S_cS_{-c}=Q_8\setminus\{-1\}$ and $S_cS_c=C_{-c}$. For mixed products $x\bar y$, equality gives $1$ and unequal trigrams differ at two signs, giving the six imaginary units by inversion and cyclic permutation. For equal classes the products $x^2=-\bar x$ give the four negative-real factors. Products of distinct factors have real part $1/2$ and conjugation by $Q_8$ gives the four positive-real factors.
+
+For a two-step target with nonzero left and right cosets $c,e$, each step must have shift $e-c$. A four-odd seed of class $r$ therefore blocks the entire target pair $c-e=r$ by entering odd sum after the first step. The pair contains 32 signed actions and 16 projective actions. Exactly 16 literal single instructions occupy those 16 projective actions, and none admit a two-step projective replacement. If just one target coset is zero, take the first gate with equal left and right cosets. The mixed product on the zero side and the complete other coset give all such target pairs after identifying simultaneous signs of the two factors. If both target cosets are zero, the mixed products omit only the central sign reversal $A\mapsto-A$ after the same identification. The remaining nonzero pairs are given by the same-class products. Appending an even gate with both factor cosets equal to a nonzero side of the target reduces the preceding two-step target to one with a zero coset. For a target with both cosets zero choose any common nonzero coset for the final gate. Three steps cover the full accessible signed action group.
+
+| Preparation | Signed actions in exactly two steps | Projective actions in exactly two steps | Signed actions in exactly three steps |
+| --- | ---: | ---: | ---: |
+| Odd sum | 95 | 48 | 96 |
+| Four odd coordinates | 255 | 128 | 288 |
+| Two odd coordinates | 287 | 144 | 288 |
+
+Allowing up to two steps restores all 144 projective actions from a four-odd seed because the missing projective actions have a one-step representative. The table counts actions. The primitive four-odd examples $(11,3,5,7)$ and $(11,3,5,9)$ have trivial signed stabilizers, so the exact-length obstruction occurs also at actual endpoint rays. Elapsed arc times depend on the specified paths and clock.
+
+For either four-odd class, twelve of the sixteen single gates without replacements have Hamming distance one. Each has overlap $1/2$ at $1$. For a unit seed $q$ with $\|q-1\|<1/4$, the overlap remains positive by $|\langle q,gq\rangle-\langle1,g1\rangle|\le2\|q-1\|$. For $A=(M,3,5,7)$ with odd $M>4\sqrt{83}$, the normalized seed meets this bound, and the two residues of $M$ modulo four give both classes. Its signed stabilizer is trivial. An action moving $1$ has $\|g1-1\|\ge1$, while the change of the other coordinates has norm at most $2\sqrt{83}$. An action fixing $1$ acts on the three imaginary coordinates by a signed permutation. Only the identity fixes their distinct, nonzero absolute values. These twelve acute spherical arcs have angle tending to $\pi/3$ as $M$ increases and retain the exact two-step endpoint obstruction.
+
+**Conditional spectral input.** Take RH as an input, fix $n$, and use $6n$ distinct fixed primes to select $n$ native addresses from each positive zero ordinate $\gamma$ up to $T$, counted with multiplicity. Hard bits $\operatorname{sgn}\cos(\gamma\log p)$ converge in empirical law to uniform independent bits by the fixed-frequency Landau formula and Weyl's criterion. Alternatively, draw conditionally independent bits of means $\cos(\gamma\log p)$, with values in $\{-1,1\}$. For any event determined by the execution-class path and its first failed divisibility check through $n$ attempts, its averaged probability differs from the uniform-address law by $O(T^{-1})$ with the primes fixed. Expand the event in Walsh characters of the $2n$ trigram sign products. A nonconstant character gives frequencies $\log x=\sum_p\pm\log p$ with at least three distinct primes. Neither $x$ nor $1/x$ is a prime power, so every such Landau main term vanishes. RH then gives $O_x(\log T)$ for each unweighted zero sum and the zero count is of order $T\log T$. The constant Walsh coefficient gives the uniform-address probability. [Landau contours and zero windows](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+
 ## Which integer heights occur on a fixed rational arc? {#ou-native-rational-arc-height-set}
 
 `MODEL / ARGUED` For total half-angle $\arctan(b/a)$ with any fixed rational total slope $b/a>0$ in lowest terms, put $K=a^2+b^2$ and take a primitive first slope $0<n/m<b/a$. Its complementary leg has coordinates $(am+bn,bm-an)/g$, where $g$ is their numerator gcd. The products in either order have squared norm $Kd^2$ with integer radial height $d=(m^2+n^2)/g$. Write $\mathcal S$ for the positive integers supported on primes $1\bmod4$. The possible heights belong to $\mathcal S$ for even $K$ and to $\mathcal S\cup2\mathcal S$ for odd $K$. Through $X$, at most $O_{a,b}(X/(\log X)^{3/4})$ members of the respective set are missed. In particular the distinct-height count has the same leading constant as at slope one for even $K$ and one and a half times that constant for odd $K$. The proof chooses a primitive Gaussian first leg with $g=1$, fixes its prime factors above $K$, and uses the free Gaussian orientations to enter the prescribed sector. The squared magnitudes of the angular Fourier coefficients reduce to multiplicative products of $\cos^2(4\ell e_p\theta_p)$. `CERT` At total slope $1/2$ the height $13$ is missed, and through $10^4$ the count is $1018$ among $1630$ admissible heights greater than one. The bound has a constant depending on the fixed arc. [Sector proof and exact enumeration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327331940) · [Exact radial enumeration](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/rational-arc-height-support.py)
@@ -458,6 +484,101 @@ The remainder is uniform in $0\le t\le1$, since all five derivatives in $L$ are 
 For the specified inverse-square zero law, the Fourier series of $m^2-1/30$, the fourth Bernoulli polynomial, has cosine coefficients $-3/(\pi^4 n^4)$. At $k=\pi A/\gamma$ the conditional folded clock gives mean $k^2/(k^2+4\pi^2 n^2)$ to $\cos(2\pi nt)$. Averaging the complementary fractions therefore gives $\mathbb E[m^2]=3\sum_{n\ge1} H(A^2/(4n^2))/(\pi^4 n^4 H(0))$. The finite prime-power calculation above gives $-0.03307019642<D_4<-0.03307019625$. [Prime-power interval and rational identities](https://github.com/the-omega-institute/trureturing-experiments/blob/4eb9dacd0a6cd77889e96440fc2716927784996f/experiments/ch39-omega-research/replay/native-axis-order/prime-small-arc-quartic.py)
 
 A second native reference $U'=(1-i-j+k)/2$ has contrast $\Delta_{U'}=(w-\sin L)z/2$, where both contrasts compare direct and fair-order probabilities with the same split law. Since $w-z=\cos L$, the combination $\Delta_U+\Delta_{U'}-\cot L\,(\Delta_U-\Delta_{U'})$ equals $z^2$ pointwise. Divide its mean by $L^4$ to measure $\mathbb E[m^2]$ with a downward bias of at most $L^2/48$. Indeed $0\le m-z/L^2\le m(1-2m)L^2/6$ follows from $0\le x-\sin x\le x^3/6$ on the leg range. An absolute measurement error in the difference of contrasts enters this combination with factor $|\cot L|$. [Derivation and readout protocol](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322853739)
+
+## Sharp clock errors for five and six equal short legs {#ou-short-orthogonal-clock-minimax}
+
+Take $m=5$ or $6$ selected round legs of common angle $\alpha$ on the unit $S^3$, with exact right turns and successive acute lifts $q_0,\ldots,q_m$. Let $\delta_m(\alpha)$ be the least possible maximum absolute difference between the absolute endpoint overlap of a contiguous subpath and the product of its adjacent overlaps. Put $h=2\sin(\alpha/2)$. The sharp short-angle laws are
+$$
+\delta_m(\alpha)=C_m h^2+O(h^4),\qquad
+C_5=\sqrt[3]3-1,\qquad 0.536994844<C_6<0.536994845.
+$$
+The value $C_6$ is the unique root in the displayed interval of
+$$
+p(e)=e^6+6e^5-e^4-22e^3-11e^2+10e+1.
+$$
+At the same order, a scalar clock $-\kappa\log$ with $\kappa>0$ multiplies each coefficient by $\kappa$. If classical RH is taken as the input and the same positive zero ordinate $\gamma$ sets the Cayley angle $\alpha=2\arctan(1/(2\gamma))$ on every leg, then $h^2=4/(4\gamma^2+1)$. The optimized overlap error is $C_m/\gamma^2+O(\gamma^{-4})$ along the corresponding short angles. The minimization is over the selected spherical arcs. [Four-leg orthogonal Gram equations](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+### Reduction to unit tangent increments
+
+Write $u_i=(q_i-q_{i-1})/h$ for the unit chords. The exact right-corner relation gives $u_i\cdot u_{i+1}=-h^2/4$. Each radial component $u_i\cdot q_0$ is $O(h)$, since $u_i\cdot q_{i-1}=-h/2$ and $\|q_{i-1}-q_0\|\le(i-1)h$. The projections onto $q_0^\perp$ have squared lengths $1+O(h^2)$ and consecutive inner products $O(h^2)$. Normalize the first and successively remove the component along the preceding normalized direction before normalizing the next. The resulting unit tangent chain $v_i$ has consecutive inner products zero and differs from the projections by $O(h^2)$ uniformly over the routes. The radial sum contributes only its square when comparing the squared norms of chord sums with those of tangent sums.
+
+Conversely prescribe any consecutive-orthogonal chain of unit vectors $v_i\in q_0^\perp$. At each leg use its prescribed direction transported along the preceding legs. The arriving previous direction is the parallel transport of the preceding prescribed vector. Hence these arcs meet at exact right angles. Transport from $q$ to $q'$ changes a tangent vector $v$ by $-(v\cdot q')(q+q')/(1+q\cdot q')$. Here $v\cdot q'=O(h)$ and the projection of $q+q'$ onto $q_0^\perp$ is $O(h)$. Thus each transported direction changes its initial-plane projection by $O(h^2)$. The projected unit chord differs from that direction by another $O(h^2)$, using $u_i=-\sin(\alpha/2)q_{i-1}+\cos(\alpha/2)v$.
+
+For $m\alpha<\pi/2$ every endpoint overlap is positive. The exact identity $q_i\cdot q_j=1-\tfrac12h^2\|\sum_{k=i+1}^j u_k\|^2$ and the product $(\cos\alpha)^{j-i}=1-(j-i)h^2/2+O(h^4)$ give
+$$
+C_m=\min_{\substack{v_i\in S^2\\ v_i\cdot v_{i+1}=0}}\qquad
+\max_{1\le i\le j\le m}
+\left|\sum_{i\le r<s\le j}v_r\cdot v_s\right|.
+$$
+The estimates in both directions are uniform because $m$ is fixed. Applying $-\kappa\log$ changes an overlap discrepancy by the factor $\kappa(1+O(h^2))$ uniformly.
+
+### The five-increment minimum
+
+With $v_1,v_2$ orthonormal, parameterize the chain by $v_{i+2}=a_i v_i+b_i(v_i\times v_{i+1})$ and $a_i^2+b_i^2=1$. The pairings at gaps two, three and four are, respectively,
+$$
+a_i,\qquad b_i b_{i+1},\qquad a_i a_{i+2}-b_i a_{i+1}b_{i+2}.
+$$
+For six steps the gap-five pairing is $a_4 b_1b_2+b_4(a_3a_2 b_1+b_3a_1)$. These identities follow from the cross product of consecutive vectors.
+
+If the objective is at most $e\le1/\sqrt5$, then $|a_i|\le e$. Suppose two consecutive gap-three pairings change sign. Reversing if necessary, consider a positive pairing followed by a negative one. Write $x,y,z$ for the associated three $a_i$, and $s=\sqrt{1-e^2}$. The two four-increment sums require
+$$
+x+y+\sqrt{(1-x^2)(1-y^2)}\le e,\qquad
+y+z-\sqrt{(1-y^2)(1-z^2)}\ge-e.
+$$
+The first expression increases in $x$ and the second increases in $z$ on $[-e,e]$. Using $x=-e,z=e$ gives $s\sqrt{1-y^2}+|y|\le2e$. Its left side increases with $|y|$ on the interval. A flip therefore requires $e\ge1/\sqrt5$.
+
+For two gap-three pairings of the same sign, a five-increment block equals
+$$
+x+y+z\ \pm\ s_y(s_x+s_z)+xz-y s_xs_z,\qquad s_x=\sqrt{1-x^2}
+$$
+with analogous $s_y,s_z$. In the positive case changing $x,z$ to nonpositive values can only lower the sum, since their sign-dependent linear terms are $x(1+z)$ and $z(1+x)$. On that negative quadrant both derivatives are positive, as $s_y-y s_z>0$ and $s_y-y s_x>0$. The minimum has $x=z=-e$, and the remaining concave function of $y$ has its lesser endpoint at $-e$. The minimum is $2-2e-e^2-e^3>e$ on the stated range. In the negative case change both $x,z$ to nonnegative values when maximizing. Both derivatives are then positive because $s_y+y s_z>0$ and $s_y+y s_x>0$. The maximum has $x=z=e$, and the remaining convex function has its greater endpoint at $y=e$. The maximum is $2e+3e^2+e^3-2$. Reaching $-e$ requires $(1+e)^3\ge3$.
+
+The value $e=\sqrt[3]3-1$ is less than $1/\sqrt5$. Take all three $a_i=e$, with the signs of the three $b_i$ alternating. The three-increment sums are $e$, the four-increment sums are $2e+e^2-1\in[-e,e]$, and the five-increment sum is $-e$. Together the bounds and the construction give $C_5$.
+
+### The six-increment minimum
+
+Use the parameter vector $(a_i)=(e,e,x,-e)$ with the signs of $(b_i)$ equal to $(+,-,+,+)$. Put $B=\sqrt{1-e^2}$ and $X=\sqrt{1-x^2}$. The first five-increment sum $F$ is $2e-B^2+(1+e)(x-BX)$. The six-increment sum $G$ is $2e-1-e^3+(1+e)(2-e^2)x$. The equalities $F=-e$ and $G=e$ give
+$$
+x=\frac{1-e+e^3}{(1+e)(2-e^2)},\qquad
+BX=x+g,\qquad g=\frac{e^2+3e-1}{1+e}.
+$$
+Squaring the last condition gives $p(e)=0$ after clearing the positive denominator. On the given bracket $p$ is strictly decreasing with opposite signs at the endpoints. Both $x$ and $x+g$ are positive there, so the root solves the unsquared equations. The remaining nontrivial sums are the three four-increment values $e^2+2e-1,e-g,2x-e+g$ and the other five-increment value $x(2-e^2)-e^2$. Rational substitution on the bracket shows that all four are strictly between $-e$ and $e$, and $0<x<e$. The root, denoted $e_*$, is attainable.
+
+To certify the global minimum, use closed integer interval endpoints at scale $10^{12}$ for $(a_1,a_2,a_3,a_4)$. Given $e\le0.536994845$, all four coordinates lie in $[-0.536994845,0.536994845]$. The first $b_i$ sign can be chosen positive since simultaneous reversal of all $b_i$ preserves every sum. For each of the eight sign cases, subdivide the widest interval and discard a box only when one complete block-sum interval misses $[-0.536994845,0.536994845]$. Products and square roots are rounded outward. In 26,294 boxes this confines all feasible chains, up to reversal, to the signs $(+,-,+,+)$ and the box
+$$
+a_1,a_2\in[0.536,0.538],\qquad a_3\in[0.234,0.236],\qquad a_4\in[-0.538,-0.536].
+$$
+The same replay excludes $e\le0.536994844$ in 99,856 boxes. In the surviving box, interval differentiation of the block sums with $d b_i/d a_i=-a_i/b_i$ certifies
+$$
+F_{a_1},F_{a_2},F_{a_3},G_{a_3},G_{a_4}>0,\qquad
+G_{a_i}F_{a_3}-G_{a_3}F_{a_i}<0\quad(i=1,2).
+$$
+The integer interval calculation and the derivative enclosures replay with Python 3 using the source file books/omega-unification/replay/short-orthogonal-clock-minimax.py.
+
+Any competitor with objective at most $e_*$ lies in that box. Lower $a_4$ to $-e_*$, decreasing $G$ while leaving $F$ fixed. At the given first two coordinates the value of $F$ at $a_3=x_*$ is at most $-e_*$, where $x_*$ is the displayed root coordinate. The starting $F$ is at least $-e_*$. Thus lowering $a_3$ reaches $F=-e_*$ within the box and decreases $G$. Raise $a_1,a_2$ to $e_*$ along this level. At every increase, $F$ at the current $a_3$ is at least $-e_*$ and $F$ at $x_*$ is at most $-e_*$. Strict increase in $a_3$ fixes the next coordinate between $x_*$ and its current value. The constrained derivatives decrease $G$ during both increases. At the final point $(e_*,e_*,x_*,-e_*)$ one has $G=e_*$. The competitor therefore has $G\ge e_*$. Strictness of the derivative bounds also determines the minimizing coefficients up to reversal and simultaneous reversal of the $b_i$.
+
+## How long can every contiguous absolute clock match? {#ou-projective-contiguous-five-leg-bound}
+
+`ARGUED` Take an acute route $q_0,\ldots,q_m$ on $S^3$ in its successive acute lifts. Write $a_i=q_{i-1}\cdot q_i$ and require $0<a_i<1$. Suppose every local turn is right, and the absolute endpoint overlap of each contiguous subpath equals its product of adjacent overlaps. The longest such route has five legs. This is the absolute-overlap version of the [signed contiguous product comparison](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram).
+
+Set $T_i=\prod_{k=1}^i a_k$, $x_i=T_i^2$, and $v_i=T_iq_i$. The empty product is one. For $i<j$ the scaled overlap is a signed $x_j$. With a positive first three-leg sign, the first four vectors have Gram matrix $M_{ij}=x_{\max(i,j)}$. Their differences $v_i-v_{i+1}$ for $i=0,1,2$, together with $v_3$, are orthogonal. For each $j>3$ let $s^{(j)}$ be its four overlap signs with this basis. The norm condition is $x_j^{-1}=(s^{(j)})^\top M^{-1}s^{(j)}$. Positive overlap between $q_j,q_k$ for $j<k$ requires $(s^{(j)})^\top M^{-1}s^{(k)}=x_j^{-1}$.
+
+In the difference basis the latter pairing is the positive-weight dot product of the three sign differences and the last sign. Each nonzero difference and the last sign must stay the same to attain the self-pairing. The strict decrease of $x_j$ requires at least one additional difference. The last two signs for $q_4$ are positive. A fully positive vector gives $x_4=x_3$. Of the other three vectors, $(-,+,+,+)$ can extend only to $(-,+,-,+)$, $(+,-,+,+)$ has no extension, and $(-,-,+,+)$ can extend only to $(+,-,+,+)$. Neither extension can be followed by another strict addition. The first choice gives an actual five-leg route for arbitrary first three acute overlaps. Choose each $x_j$ by its norm condition and reconstruct $v_j$ from its overlaps with the basis.
+
+A six-leg route would therefore have negative signs on its initial and final three-leg windows. For the negative initial sign, set $w_i=v_i-v_{i+1}$, $i=0,1,2$, and $w_3=v_3$. Write $d_i=x_i-x_{i+1}$. The only nonzero cross terms are $w_0\cdot w_2=2x_3$ and $w_0\cdot w_3=-2x_3$. Removing the two projections from $w_0$ leaves squared length $h=d_0-4x_3^2/d_2-4x_3$.
+
+Write $\delta_i(s)=s_i-s_{i+1}$, $\ell(s)=s_3$, and $W(s)=\delta_0(s)-2x_3\delta_2(s)/d_2+2\ell(s)$. If $h>0$, the inverse pairing is
+
+$$
+s^\top M^{-1}t=\frac{\delta_1(s)\delta_1(t)}{d_1}+\frac{\delta_2(s)\delta_2(t)}{d_2}
++\frac{\ell(s)\ell(t)}{x_3}+\frac{W(s)W(t)}{h}.
+$$
+
+For $s=s^{(4)}$ and $t=s^{(6)}$, the last two signs of $s$ are positive and the last sign of $t$ is negative. Thus $\delta_2(s)=0$, $W(s)\ge0$, and $W(t)\le0$. The pairing is strictly below the self-pairing, since the last-sign contribution is negative. This contradicts the required positive overlap $q_4\cdot q_6$ across a local right turn.
+
+Consequently $h=0$, and any later sign vector must satisfy $W(s)=0$. The last two plus signs force $s^{(4)}=(-,+,+,+)$, so $q_1\cdot q_4>0$. By reversal, $q_2\cdot q_5>0$ and $q_2\cdot q_6<0$. The positive three-leg basis beginning at $q_1$ gives $q_5$ the sign vector $(-,+,+,+)$ there. Its only extension gives $q_6$ the vector $(-,+,-,+)$, which instead forces $q_2\cdot q_6>0$. This excludes six and proves the bound.
+
+A rational five-leg trace uses the unit quaternions $(72,60,20,15)/97$, $(0,12,4,3)/13$, $(0,0,4,3)/5$, $(0,0,0,1)$, $(-5,0,0,12)/13$, and $(-5,6,-18,12)/23$. Their adjacent overlaps are $(65/97,5/13,3/5,12/13,13/23)$. The fifteen exact inner products verify every contiguous comparison, with positive signs through two legs. Clearing denominators by $145015$ puts the six vertices on one integer shell. Left and right multiplication by $P=(116012,1,41375,-29110)$ and $R=(-3,0,0,-2)$ also gives six primitive integral vertices with two odd coordinates and common squared norm $208234869310$. The normalized Gram entries are preserved. An exact check of all 320 direct native address comparisons gives zero realizations of these adjacent ray pairs, which use selected round arcs. This bound also applies to the subcatalogue obtained by assuming classical RH and using calibrated zero ordinates.
 
 ## What can a single reference recover by varying the arc length? {#ou-pure-axis-angle-scan}
 

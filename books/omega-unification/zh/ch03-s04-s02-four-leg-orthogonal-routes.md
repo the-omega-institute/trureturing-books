@@ -691,9 +691,7 @@ $$
 `ARGUED` 恒速探测器能从一次精确直角替换中读出什么？固定起始与终端旋子提升 $p,r$，两者之间的锐角距离为 $c>0$。设经过 $q$ 的直角路线两腿长度均为锐角，满足 $0<a,b<\pi/2$，总长度为 $L$。如果两条路线均以同一个已知速率 $v>0$ 行进且无等待，则到达时刻之差为 $(L-c)/v$，而对数钟时代价相同。在连续旋子模型中，全部计时窗口与反演公式为
 
 $$
-c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad
-\{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad
-D=\arccos(2\cos c-\cos L).
+c<L\leq L_* =2\arccos\sqrt{\cos c},\qquad \{a,b\}=\left\{\tfrac12(L-D),\tfrac12(L+D)\right\},\qquad D=\arccos(2\cos c-\cos L).
 $$
 
 事实上，$\cos a\cos b=\cos c$，由积化和差即得 $\cos(a-b)=2\cos c-\cos L$。固定 $c$，将对数代价在两条腿之间连续分配。由于对数代价的反函数严格凹，两腿总长度在等分时最大，其中一条腿收缩时总长度趋于 $c$。在上端点，反演具有平方根灵敏度。若 $L=L_*-h$ 且 $h\downarrow0$，则 $D\sim\sqrt{2\sin(L_*)h}$。故由计时可以求得不计次序的两腿长度，接近等分时的分辨精度会降低。
@@ -767,6 +765,12 @@ M(1/a)=\tfrac12\left(1-\frac{a Z'_a}{Z_a}\right).
 $$
 
 事实上，两个二次分母倒数的和分别为 $Z_a/a$ 与 $Z_b/b$。同宽度时对上式求导取极限，就得到第二个表达式。中心制备与随机增益是这里为仪器指定的模型；该公式可以计算其完整谱信号而无需选取有限零点表。
+
+`ARGUED` 若两条路线可以各自换钟，仍可用同一正交投影屏上的两个同步坐标区分它们。在单位球面上取 $P=(0,\sin a,\cos a)$、$O=(0,0,1)$、$Q=(\sin b,0,\cos b)$，其中 $0<a,b<\pi/2$。比较从 $P$ 到 $Q$ 的短测地弧与经过 $O$ 的两段短弧。连续、保序且走完整条路线的换钟保留投影像。
+
+设 $E$ 是过原点的屏平面，$C$ 是包含直达弧的大圆。球面上具有同一屏坐标的两点至多互为关于 $E$ 的镜像，因为屏坐标确定后，法向坐标的平方也随之确定。因此，若两个投影像相同，两段折线路径都落在 $C$ 与其镜像大圆的并集中。不同大圆至多交于两个点，所以每段非零弧所在的大圆必为这两个大圆之一。两腿所在的大圆彼此不同，且都与 $C$ 不同，因为 $P,O,Q$ 线性无关。两腿于是都只能落在同一个镜像大圆上，矛盾。
+
+固定腿长 $a,b$ 时，两条路线的投影像是不同的紧集，故其豪斯多夫距离为正。投影矩阵随单位法向连续变化，且投影像在豪斯多夫距离下的变化量至多为投影矩阵之差的算子范数。单位法向遍历紧球面，所以该距离在所有屏取向上的最小值也为正。任意两个独立的线性读数都可视为先投影到共同核的正交补，再作可逆的平面坐标变换，故也有区分能力。此推导独立于经典 RH。[球面路径的同步双坐标证明](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7300490214)
 
 ## 开放与闭合路径的线性读出 {#ou-linear-right-observers}
 
@@ -848,8 +852,7 @@ $$
 若保留的纵标高度与分块数按相同尺度增长，衰减指数本身就能反映截止高度。对同一个中心制备，设 $H/k\to h$，其中 $0<h\leq\infty$，则
 
 $$
-\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k}
-=\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
+\lim_{k\to\infty}\frac{-\log |F_H(S/k)|^k}{\log k} =\frac{A_{\rm P}}{\pi}\int_0^h\frac{1-\cos(Sy)}{y^2}\,dy .
 $$
 
 对有限的 $h$，指数随 $h$ 严格增加。当 $h\to\infty$ 时，积分趋于 $\pi S/2$，恢复完整谱指数 $A_{\rm P}S/2$。当 $h\downarrow0$ 时，积分渐近于 $S^2h/2$，与截断二阶矩给出的系数一致。
@@ -982,16 +985,8 @@ $$
 
 ## 重复试次中的小相位辨识 {#ou-native-phase-trials}
 
-`MODEL` 要将缩小的非零霍普夫相位与直达原路返回区分开，所需的实验记录数依赖于何时抽取纵标。对每次制备的路线相位 $J$，记 $\tau=2\lambda|\sin(J/2)|$，规定一个二元探测器在纵标 $g$ 下以条件概率 $p_g(\tau)=\sin^2(g\tau/2)$ 点击。直达原路返回时点击概率为零。在另一路径下以第一次点击作为检出，预先指定漏检概率 $0<\varepsilon<1$。
-
-若每条记录都独立重抽完整泊松律的零点纵标，并独立进行探测试次，则由小延迟展开，单次平均点击概率为 $[1-\Re F(\tau)]/2\sim(A/4)\tau\log(1/\tau)$。达到目标所需的最少记录数满足 $N_\varepsilon\sim4\log(1/\varepsilon)/(A\tau\log(1/\tau))$。若整次实验共用一个纵标 $\Gamma$，则规定探测试次**给定该纵标后条件独立**。当 $N\tau^2\to c>0$，由有界收敛定理，漏检概率 $\mathbb E(1-p_\Gamma(\tau))^N$ 趋于 $\mathbb E e^{-c\Gamma^2/4}$。带符号零点纵标在零处无质量，所以后者连续地由一严格减至零。因此 $N_\varepsilon\sim c_\varepsilon/\tau^2$，其中 $c_\varepsilon$ 是 $\mathbb E e^{-c_\varepsilon\Gamma^2/4}=\varepsilon$ 的唯一解。
-
-沿用上文完整带符号泊松谱律 $\mu$，在同一 $\tau$ 下做两次探测。设仪器能根据第一次的纵标 $g$，以概率 $w(g)$ 从 $2w\,d\mu$ 独立重抽第二次的纵标，否则保留 $g$。给定两个纵标后，探测试次条件独立。取 $B>0$ 使 $\rho=\mu(|g|>B)<1/4$。令 $w_0$ 在 $|g|\le B$ 时等于 $1/[2(1-\rho)]$，在谱尾等于零，再比较 $w_0$、常数 $1/2$ 和 $1-w_0$。三种方案的平均重抽概率都是 $1/2$，每条记录的边缘谱律都是 $\mu$。记单次点击率为 $m$，上文共用纵标时两次均点击的概率为 $M$，并置 $V=M-m^2$。若校准所得的 $m,V$ 满足 $8m^2+B^4\tau^4/16<V$，则以 $P_{00}$ 表示两次均未点击的概率，归一化漏检降幅 $(1-2m+M-P_{00})/V$ 在三种方案中分别落在 $[0,1/8)$、$\{1/2\}$ 和 $(7/8,1]$。
-
-对于满足 $\tau\sim\lambda(1+\sqrt5)a^2/4$ 的两门相位，上述两种记录数的量级分别为 $1/[a^2\log(1/a)]$ 与 $a^{-4}$。两种方案使用相同的单次谱律，以及上述无背景点击的理想二元探测器，并把几何相位作为额外的时钟输入。
-
 ### 首次点击与观测时长 {#ou-first-click-refreshed-zero}
 
-在单探测器模型中，试验之间重抽纵坐标的概率与时延的平方成正比。[单探测器的重抽规则与生存概率估计](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
+<a id="ou-first-click-log-horizon"></a>
 
-<a id="ou-first-click-log-horizon"></a>观测时长达到对数尺度时，高处零点可能改变首次点击的速率。[单探测器的对数时长推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon) · [同一路程上两个不同增益的探测器](ch03-s04-s17-paired-first-click-detectors.md#ou-paired-gain-rates) · [回到恒速计时与平行输运实验。](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[阅读重复试次的小相位辨识](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details)。

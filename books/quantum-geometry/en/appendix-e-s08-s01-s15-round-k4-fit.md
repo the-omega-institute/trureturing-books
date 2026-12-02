@@ -1,4 +1,4 @@
-# E.8.1.15 Round reconstruction on four vertices with and without an exact edge {#sec-appe-round-k4-sharp-sectors}
+# E.8.1.16 Round Quaternion Reconstruction on Four Vertices with and without an Exact Edge {#sec-appe-round-k4-sharp-sectors}
 
 **Manual derivation.** On four vertices there are six edge comparisons and four triangle holonomies. Their principal angles measure curvature, while a fit must use the same local frame at a vertex in all three comparisons involving that vertex. In the round metric on the physical group $S^3\cong\mathrm{SU}(2)$, requiring even one edge to be fitted exactly changes the sharp constant. For the cyclic quarter turn both minimum radii can be computed exactly.
 
@@ -23,7 +23,7 @@ $$
 
 The sharp unrestricted coefficient is $C_{\mathrm{SU}(2)}(K_4)=c_*=2\arccos(1/\sqrt3)/\pi$. For any prescribed exact edge $f$, the sharp coefficient for $R_f/e$ is $\alpha=2\arccos((\sqrt{17}-1)/8)/\pi$. At positive defect each bound has equality precisely for the cyclic quarter turn up to gauge. The proofs in this section are written derivations. Lean verification applies to the frozen statements cited in the text.
 
-## E.8.1.15.1 Commuting curvature and the two possible lift sectors
+## E.8.1.16.1 Commuting curvature and the two possible lift sectors {#e81151-commuting-curvature-and-the-two-possible-lift-sectors}
 
 Suppose $A,B,C$ commute. They lie in a common circle of the unit quaternions, which can be written $\exp(I\theta)$ for a fixed imaginary unit $I$. Orient the four faces as $(132),(023),(031),(012)$ and let $f_i\in[-\pi,\pi]$ be their signed principal angles. We have $\max_i|f_i|=e$ and $\sum_i f_i\in2\pi\mathbb Z$. If the sum is $\pm4\pi$, all faces are antipodal. Changing two endpoint signs makes the sum zero. Simultaneously reversing the angles by common conjugation reduces the nonzero remaining case to $\sum_i f_i=2\pi$.
 
@@ -62,7 +62,7 @@ with strict inequality if $s>0$. If $s=0$, the four $f_i\le\pi/2$ sum to $2\pi$,
 
 At the quarter turn one can also describe all minimizers. Let $H$ have zero diagonal and off-diagonal $Q_{ij}$ in the complex representation. Multiplication gives $H^2=3\mathbf 1_4$. For the Gram matrix $X$ of any four unit spinors, the average of the six residual cosines is $\operatorname{Tr}(HX)/12\le t_*$, because $X\succeq0$ and $\operatorname{Tr}X=4$. Equality forces the range of $X$ into the $+\sqrt3$ eigenspace. The matrix $V$ of the displayed columns satisfies $V^*V=\mathbf1_4+t_*H$ and spans this eigenspace by its row space. Hence $X=V^*MV$ for a positive semidefinite Hermitian $2\times2$ matrix $M$. The hub diagonal gives $M_{11}=1$, the average of the other three gives $M_{22}=1$, and the three individual equations give $\operatorname{Re}(M_{12}\zeta^j)=0$, hence $M_{12}=0$. Therefore $X=V^*V$. All physical factorizations differ by a common unitary in two complex dimensions. Fixing the hub potential at $1$ leaves exactly the family with the three rim spinors $(t_*,\sqrt{1-t_*^2}\,\exp(I\phi)\zeta^j)$, with arbitrary common phase $\phi$.
 
-## E.8.1.15.2 Prescribing one exact edge
+## E.8.1.16.2 Prescribing one exact edge {#e81152-prescribing-one-exact-edge}
 
 Relabel the prescribed edge as $01$ and normalize at $0$. Common left multiplication lets us fix $x_0=x_1=1$. Set
 
@@ -188,7 +188,7 @@ These are all pinned minimizing pairs, by equality in the preceding chord estima
 
 The quarter turn is a hand-checkable distinction between the two problems. With all frames free, its six optimal cosines are $1/\sqrt3$. With edge $01$ exact, its other five optimal cosines are $(\sqrt{17}-1)/8$, obtained from $4q^2+q=1$. Hence requiring a perfect transport on one edge costs a strictly larger worst-edge radius, even though every triangle has the same defect $\pi/2$.
 
-## E.8.1.15.3 The sharp bound in the acute defect range
+## E.8.1.16.3 The sharp bound in the acute defect range {#e81153-the-sharp-bound-in-the-acute-defect-range}
 
 The freedom of the four frames also gives a variational constraint. Gauge a minimizing potential to the constant $1$, put $r=R>0$, $c=\cos r$, $s_0=\sin r$, and write its active gains (those at error $r$) as $c+s_0 u_{ij}$ with $u_{ij}$ unit imaginary and $u_{ji}=-u_{ij}$. We first consider $r\le r_*$. Perturbing the potentials to $\exp(\tau v_i)$ for imaginary $v_i$ gives first derivative $s_0 u_{ij}\cdot(v_j-v_i)$ of the active cosines. If some variation increased every active cosine, the minimum cosine would improve. Separating the convex hull of the active gradients from zero therefore gives nonnegative weights $w_{ij}=w_{ji}$, summing to one over undirected edges, vanishing on inactive edges, such that $\sum_j w_{ij}u_{ij}=0$ at every vertex.
 
@@ -240,7 +240,7 @@ Every hub-normalized assignment with $e\le\pi/2$ is a limit of strictly acute as
 
 In fact there exists $\eta_0>0$ such that the same assertion holds for $e\le\pi/2+\eta_0$. If violations or additional positive-defect equality cases existed with defects decreasing to $\pi/2$, compactness of the normalized triples would give a limiting equality assignment at $\pi/2$. The equality classification makes it a cyclic quarter turn, and the strict local result [@thm-appe-round-quaternion-local-sharpness] excludes such nearby distinct assignments.
 
-## E.8.1.15.4 An absolute fit bound and the high-defect range
+## E.8.1.16.4 An absolute fit bound and the high-defect range {#e81154-an-absolute-fit-bound-and-the-high-defect-range}
 
 Normalize at $0$ as before and take $x_2=yB^{-1}$, $x_3=z$. Then edge $23$ compares $y,z$.
 
@@ -260,15 +260,15 @@ $$
 
 For the inequality the denominator is at least $3(9/10)$ and the numerator at most $1/4$. Hence $R<c_*e$ throughout this closed high-defect range.
 
-The endpoint test uses Machin’s formula to enclose $\pi$ and alternating Taylor sums to bound both cosines in the polynomial at $5\pi/8$. The same program checks the face-stress inequality in Section E.8.1.15.5 on 32 closed $\nu$ intervals at each of two $t$ endpoints. Both computations use rational arithmetic. [Arithmetic certificate](../replay/quaternion-k4-fit-certificate.py)
+The endpoint test uses Machin’s formula to enclose $\pi$ and alternating Taylor sums to bound both cosines in the polynomial at $5\pi/8$. The same program checks the face-stress inequality in Section E.8.1.16.5 on 32 closed $\nu$ intervals at each of two $t$ endpoints. Both computations use rational arithmetic. [Arithmetic certificate](../replay/quaternion-k4-fit-certificate.py)
 
     python3 books/quantum-geometry/replay/quaternion-k4-fit-certificate.py
 
-## E.8.1.15.5 Face stresses at a local maximum
+## E.8.1.16.5 Face stresses at a local maximum {#e81155-face-stresses-at-a-local-maximum}
 
 **Stress on one face.** Suppose $\pi/2<e<5\pi/8$ and $r=R\ge c_*e$. Write $t=\cos r$ and $s=\sin r$. Then $r>r_*$ gives $t<1/\sqrt3<7/12$. The absolute bound above gives $t\ge u(e)>11/30$. Indeed $\cos e>\cos(5\pi/8)=-\sqrt{2-\sqrt2}/2>-2/5$, and the polynomial defining $u(e)$ at $11/30$ equals $(-86-209\cos e)/900<0$.
 
-Fix any optimal potential and gauge it to the constant $1$. A normalized stress assigns nonnegative weights summing to one to its tight edges and annihilates their potential derivatives. Such a stress exists by first-order separation. By the dual representation in Section E.8.1.15.3 the weights are distances between pairs of four dual points. The total weight $W_f$ on a face $f$ is the sum $A$ of the three distances from its dual point divided by the sum $A+B$ of all six distances, where $B$ is the opposite triangle perimeter. We claim $W_f<3/5$ for every such stress and every face.
+Fix any optimal potential and gauge it to the constant $1$. A normalized stress assigns nonnegative weights summing to one to its tight edges and annihilates their potential derivatives. Such a stress exists by first-order separation. By the dual representation in Section E.8.1.16.3 the weights are distances between pairs of four dual points. The total weight $W_f$ on a face $f$ is the sum $A$ of the three distances from its dual point divided by the sum $A+B$ of all six distances, where $B$ is the opposite triangle perimeter. We claim $W_f<3/5$ for every such stress and every face.
 
 The dual vectors also record the quaternion directions. For an optimal potential $x$ pass to $\tilde g_{ij}=x_i g_{ij}x_j^{-1}$. A face product is conjugated by its starting $x_i$, which preserves its real part. On a tight edge, $\tilde g_{ij}=t+s\,v_{ij}$ with $s=\sin R>0$ and $v_{ji}=-v_{ij}$. Varying the constant potential by $\exp(\tau h_i)$ gives the cosine derivative $s\,v_{ij}\cdot(h_j-h_i)$. Thus the vector flow $F_{ij}=w_{ij}v_{ij}$ is divergence free, with $F_{ij}=0$ on edges of zero weight. Orient the four faces by the boundary of $[0123]$. The face boundaries span the cycle space on these edges. Write the three coordinates of $F$ in this span, and collect the coefficients at a face into $p_f\in\mathbb R^3$. On an edge traversed by $f$ as $ij$ and by $h$ as $ji$ this gives $F_{ij}=p_f-p_h$. Hence along the three consecutive edges of $f$ that have positive weight the actual quaternion axes are $(p_f-p_h)/\|p_f-p_h\|$. All point toward the same $p_f$. These axes and dual points use one common imaginary-quaternion coordinate frame for the gauged gains. If a weight vanishes then $p_f=p_h$, and the perimeter argument below treats that case before normalizing any spoke. For axes $v_1,v_2,v_3$ around the face, expanding the product gives real part $t^3-ts^2\sum_{i<j}v_i\cdot v_j-s^3\det(v_1,v_2,v_3)$. This identifies the dot products and bounds the determinant for either orientation.
 
@@ -309,7 +309,7 @@ Otherwise separation of the affine space $(A_a\xi+b_a)_a$ from the open box $(-\
 
 Return from $g_h$ to $g$, changing $y_h$ by $h\xi$ in one local potential chart at $y$. On an edge tight in the limit, the error changes by $h(A_a\xi+b_a)+o(h)$ by continuity of its derivative. The other edges retain strict gaps. The resulting fit gives $R(g)\le R(g_h)+(3/5)h+o(h)$. Local maximality gives $R(g_h)\le k e(g_h)=R(g)-kh+o(h)$, contradicting $k>3/5$. Thus all four face angles are equal at $g$, allowing any multiplicity of optimal potentials.
 
-## E.8.1.15.6 Equal face defects and the sharp unrestricted coefficient
+## E.8.1.16.6 Equal face defects and the sharp unrestricted coefficient {#e81156-equal-face-defects-and-the-sharp-unrestricted-coefficient}
 
 **Four equal face defects.** Suppose that all four face angles equal $e$, with $\pi/2<e\le5\pi/8$. Put $k=\cos e=-\delta$. We construct four unit quaternion potentials satisfying
 
@@ -382,11 +382,11 @@ $$
 
 Finally $e=\pi/2+\arcsin\delta$ and $c_*e<\pi/2$ since $c_*<2/3$. The tangent bound for cosine at $r_*=c_*\pi/2$ gives $\cos(c_*e)\le1/\sqrt3-c_*\sqrt{2/3}\,\delta$. Since $c_*>3/5$ and $6/25>24/125$, the constructed edge cosines strictly exceed $\cos(c_*e)$ for $\delta>0$. Undoing the gauge supplies the four potentials for the given assignment.
 
-**The global maximum.** The cyclic quarter turn $Q$ has $e=\pi/2$ and $R=r_*$. Its ratio is $c_*$. On the compact set of normalized rim triples with $\pi/2\le e\le5\pi/8$, the ratio $R/e$ is continuous. Its maximum is at least $c_*$ because this set contains $Q$. The acute bound in Section E.8.1.15.3 and the strict high-defect bound in Section E.8.1.15.4 show that this maximum is the unrestricted supremum.
+**The global maximum.** The cyclic quarter turn $Q$ has $e=\pi/2$ and $R=r_*$. Its ratio is $c_*$. On the compact set of normalized rim triples with $\pi/2\le e\le5\pi/8$, the ratio $R/e$ is continuous. Its maximum is at least $c_*$ because this set contains $Q$. The acute bound in Section E.8.1.16.3 and the strict high-defect bound in Section E.8.1.16.4 show that this maximum is the unrestricted supremum.
 
-If the maximum exceeded $c_*$, or if it equaled $c_*$ at a positive-defect assignment outside the gauge class of $Q$, the preceding bounds and their equality cases would give a global maximizer outside that class with $\pi/2<e<5\pi/8$. As a local maximizer it would have four equal face defects by Section E.8.1.15.5. The proper frame constructed above gives $R<c_*e$ at every such assignment, a contradiction. Thus $C_{\mathrm{SU}(2)}(K_4)=c_*$. Section E.8.1.15.2 gives the larger coefficient $\alpha$ even when the exact edge may be selected after the gains are known. Both coefficients are attained at positive defect exactly on the cyclic quarter-turn gauge class.
+If the maximum exceeded $c_*$, or if it equaled $c_*$ at a positive-defect assignment outside the gauge class of $Q$, the preceding bounds and their equality cases would give a global maximizer outside that class with $\pi/2<e<5\pi/8$. As a local maximizer it would have four equal face defects by Section E.8.1.16.5. The proper frame constructed above gives $R<c_*e$ at every such assignment, a contradiction. Thus $C_{\mathrm{SU}(2)}(K_4)=c_*$. Section E.8.1.16.2 gives the larger coefficient $\alpha$ even when the exact edge may be selected after the gains are known. Both coefficients are attained at positive defect exactly on the cyclic quarter-turn gauge class.
 
-## E.8.1.15.7 Tetrahedra sharing one edge {#sec-appe-round-k4-edge-books}
+## E.8.1.16.7 Tetrahedra sharing one edge {#sec-appe-round-k4-edge-books}
 
 Form $B_m$ from $m$ copies of $K_4$ by identifying the edge $01$ in all of them and keeping their other vertices distinct. Each triangle lies in a single copy, called a page. Let $C_m$ be the supremum of $R/e$ over its positive-defect gain assignments, for the same round metric, maximum triangle defect $e$, and unrestricted vertex potentials. With $q=(\sqrt{17}-1)/8$, $r_p=\arccos q$, and $\alpha=2r_p/\pi$, one has
 
@@ -397,7 +397,7 @@ $$
 
 For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix the common endpoint potentials $x_0=x_1=1$. The single-page pinned bound gives a fit of radius at most $\alpha e$ on each page. Their private potentials combine to give the same bound on $B_m$. Duplicating a page preserves the defect and radius of an assignment, so $C_m$ is nondecreasing.
 
-**Exact fit at a fixed shared potential.** Fix $x_0=1$ and $W=x_1$, and let $u=\cos r\in(0,1)$. The shared edge requires $\operatorname{Re}W\ge u$. With $p,q_1,t$ as in Section E.8.1.15.2, choose any unit quaternion $S$ as a common right factor and set $P=pS$, $Q=q_1S$, $T=tS$. The private points $y=x_2P$, $z=x_3S$ have center pairs $(P,WQ)$ and $(S,WT)$, respectively. The fifth private cosine is $y\cdot z$. With $W$ fixed, each page can be tested independently for whether these five cosines all reach $u$.
+**Exact fit at a fixed shared potential.** Fix $x_0=1$ and $W=x_1$, and let $u=\cos r\in(0,1)$. The shared edge requires $\operatorname{Re}W\ge u$. With $p,q_1,t$ as in Section E.8.1.16.2, choose any unit quaternion $S$ as a common right factor and set $P=pS$, $Q=q_1S$, $T=tS$. The private points $y=x_2P$, $z=x_3S$ have center pairs $(P,WQ)$ and $(S,WT)$, respectively. The fifth private cosine is $y\cdot z$. With $W$ fixed, each page can be tested independently for whether these five cosines all reach $u$.
 
 For arbitrary unit centers $A,B,C,D$ in $\mathbb R^4$, seek one pair of unit vectors $y,z$ satisfying
 
@@ -410,7 +410,7 @@ Take $M=\theta A+(1-\theta)B$ and $N=\phi C+(1-\phi)D$ along the two center segm
 $$
  E=\begin{cases}
  ab, & d\ge uab,\\
- ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d<uab .
+ ud+\sqrt{1-u^2}\sqrt{a^2b^2-d^2}, & d < uab .
  \end{cases}
 $$
 
@@ -429,7 +429,7 @@ $$
  +2\sqrt{1-k^2}\sqrt{\|m\|^2\|n\|^2-(m\cdot n)^2}.
 $$
 
-At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d<uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
+At $k=1$ the maximum is $\|m+n\|$, so the same formula applies. The term to maximize for $u\le k\le1$ is now $kd+\sqrt{1-k^2}\sqrt{a^2b^2-d^2}$. It vanishes if $ab=0$. If $ab>0$ and $d\ge uab$, Cauchy–Schwarz gives the maximum $ab$ at $k=d/(ab)$. If $d < uab$, differentiation shows that the expression decreases on $u\le k<1$, so the maximum is at $k=u$. Thus
 
 $$
  H(t)^2=t^2a^2+(1-t)^2b^2+2t(1-t)E .
@@ -466,11 +466,11 @@ A strict fit gives $H(t)>u$ for every $t$, so the endpoints give $a,b>u$ and the
 
 For example, if $A=B=-C=-D$, then $a=b=1$ and $E=-u$. The criterion reduces to $1-u-u^2\ge u^2$, or $u\le1/2$. At equality, choose any unit $J\perp A$ and take $y=A/2+\sqrt{3}\,J/2$, $z=-A/2+\sqrt{3}\,J/2$. All five cosines equal $1/2$. If $A=-B$, the choice $\theta=1/2$ excludes every positive height.
 
-**Two pages and the sharp small-defect radius.** For every $m\ge2$ and each fixed $0<e\le\pi/4$, the largest fitting radius on the book is exactly $2e/3$. For the upper bound, pin $01$ on every page. In this interval the collapsed quadrilateral gives the larger term $2e/3$ in the sharp pinned formula of Section E.8.1.15.2. A page of smaller defect satisfies the same bound with its own defect.
+**Two pages and the sharp small-defect radius.** For every $m\ge2$ and each fixed $0<e\le\pi/4$, the largest fitting radius on the book is exactly $2e/3$. For the upper bound, pin $01$ on every page. In this interval the collapsed quadrilateral gives the larger term $2e/3$ in the sharp pinned formula of Section E.8.1.16.2. A page of smaller defect satisfies the same bound with its own defect.
 
 For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count.
 
-**Two square pages attain the pinned maximum near the crossover.** Let $e_0$ be the crossover in Section E.8.1.15.2 and put $k_0=21/500$. For $e_0\le e\le \arccos(21/500)$ and every $m\ge2$, the maximum free radius on $m$ pages is $r_\square(e)$. Two pages suffice throughout, and a single page has coefficient $c_*<2/3$. Write $k=\cos e$, $c=\sqrt{k}$ and $b=\sqrt{(1-k)/2}$. The two-square assignment below has optimum radius $R=2\arccos h$ throughout $k_0\le k\le49/1000$, where $0.86<h<0.90$ and
+**Two square pages attain the pinned maximum near the crossover.** Let $e_0$ be the crossover in Section E.8.1.16.2 and put $k_0=21/500$. For $e_0\le e\le \arccos(21/500)$ and every $m\ge2$, the maximum free radius on $m$ pages is $r_\square(e)$. Two pages suffice throughout, and a single page has coefficient $c_*<2/3$. Write $k=\cos e$, $c=\sqrt{k}$ and $b=\sqrt{(1-k)/2}$. The two-square assignment below has optimum radius $R=2\arccos h$ throughout $k_0\le k\le49/1000$, where $0.86<h<0.90$ and
 
 $$
  2h^2-1=ch+b\sqrt{1-h^2}.
@@ -549,15 +549,15 @@ At $k=21/500$ the alternating cosine series through degrees $14$ and $16$ gives 
 
 The example needs noncommuting gains. For gains in one common circle and $e<\pi/2$, pin $01$ and lift each page's cyclic centers $(p,q,t,1)$ to real angles. The four successive principal differences sum to a multiple of $2\pi$ of magnitude at most $4e<2\pi$, so the lifts close. Adjacent angles are within $e$ and diagonally opposite angles within $2e$. The intervals of points within $2e/3$ of both angles in each adjacent pair are nonempty. Their separation is at most $2e-4e/3=2e/3$, since all cross-pair differences are at most $2e$. Taking a closest point in each interval gives a circle fit on the page. All pages use the same pinned edge. The exact unrestricted two-page coefficient remains open.
 
-**Page counts at a fixed acute defect.** Let $M_m(e)$ be the maximum free fit radius over assignments of defect exactly $e$ on $B_m$. Write $e_0$ for the crossover between the collapsed quadrilateral and the square in Section E.8.1.15.2. For $0<e<e_0$ pinning the common edge gives $M_m(e)\le 2e/3$ for every $m$. For $\pi/4<e<e_0$ one has
+**Page counts at a fixed acute defect.** Let $M_m(e)$ be the maximum free fit radius over assignments of defect exactly $e$ on $B_m$. Write $e_0$ for the crossover between the collapsed quadrilateral and the square in Section E.8.1.16.2. For $0<e<e_0$ pinning the common edge gives $M_m(e)\le 2e/3$ for every $m$. For $\pi/4<e<e_0$ one has
 
 $$
  M_2(e)<2e/3,\qquad M_3(e)<2e/3 .
 $$
 
-First consider a page that attains the pinned bound $r=2e/3$. Its defect is $e$, since a smaller defect gives a smaller upper bound. In the quadrilateral $(p,q_1,t,s)$ of Section E.8.1.15.2 the two diagonals have lengths in $[0,2e]$. If one diagonal has length in $(0,2e)$, take its endpoints as the first opposite pair in the model comparison of that section. Swapping $p,q_1$ and $t,s$ simultaneously interchanges the diagonals while preserving which points constrain $y$ and $z$. Set $k=\cos e$ and let $c$ be the cosine of half the chosen diagonal length. The model parameters $c,a=k/c$ both lie strictly between $k$ and $1$.
+First consider a page that attains the pinned bound $r=2e/3$. Its defect is $e$, since a smaller defect gives a smaller upper bound. In the quadrilateral $(p,q_1,t,s)$ of Section E.8.1.16.2 the two diagonals have lengths in $[0,2e]$. If one diagonal has length in $(0,2e)$, take its endpoints as the first opposite pair in the model comparison of that section. Swapping $p,q_1$ and $t,s$ simultaneously interchanges the diagonals while preserving which points constrain $y$ and $z$. Set $k=\cos e$ and let $c$ be the cosine of half the chosen diagonal length. The model parameters $c,a=k/c$ both lie strictly between $k$ and $1$.
 
-In the notation of that section the model fits whenever $f(c)+f(a)\le J^2$. At the square this test has strict slack since $e<e_0$ and $r_\square<r$. At the collapsed endpoint it gives equality. By symmetry take $c\ge a$. Where $f(c)>0$ the displayed sum of two fractions in $a+c$ is strictly convex, since $k<1$ and $(u+H)^2>0$. Where $f(c)=0$, the sum is $f(a)$. It vanishes while $f(a)=0$ and increases strictly with $c$ once $f(a)>0$, since $a=k/c$ decreases. This last interval has positive length, with $f(k)>0$ at $c=1$. Convexity on the first interval and monotonicity on the second therefore give strict slack at every interior model. By continuity the same model passes the test at a slightly smaller radius. The comparison in Section E.8.1.15.2 transfers that fit to the page.
+In the notation of that section the model fits whenever $f(c)+f(a)\le J^2$. At the square this test has strict slack since $e<e_0$ and $r_\square<r$. At the collapsed endpoint it gives equality. By symmetry take $c\ge a$. Where $f(c)>0$ the displayed sum of two fractions in $a+c$ is strictly convex, since $k<1$ and $(u+H)^2>0$. Where $f(c)=0$, the sum is $f(a)$. It vanishes while $f(a)=0$ and increases strictly with $c$ once $f(a)>0$, since $a=k/c$ decreases. This last interval has positive length, with $f(k)>0$ at $c=1$. Convexity on the first interval and monotonicity on the second therefore give strict slack at every interior model. By continuity the same model passes the test at a slightly smaller radius. The comparison in Section E.8.1.16.2 transfers that fit to the page.
 
 Thus a page attaining $r$ must have each diagonal length in $\{0,2e\}$. If both vanish, $p=t$ and $q_1=s$, and their common pair midpoint fits at radius at most $e/2$. If a diagonal has length $2e<\pi$, the other two points, each within $e$ of both ends, must coincide at its unique geodesic midpoint. With the spokes normalized, the resulting page has the following form after possibly exchanging its private vertices $2,3$.
 
@@ -589,7 +589,7 @@ $$
 
 Thus a collection of quarter-turn pages attains radius $r_*$ exactly when their axes lie in a common plane through the origin. Any two axes do. Three independent axes give $R>r_*$ by attainment of the minimum on the compact potential space. All these assignments have $e=\pi/2$.
 
-**Which obtuse defects admit finite attainment?** For $\pi/2\le e<\pi$, put $k=\cos e$, $K=\cos(e/2)$, $H=\sin(e/2)$, and let $r=\arccos u$ where $1-2(u/K)^2=u$. This is the sharp pinned radius in Section E.8.1.15.2. The supremum of the free radii over all finite books of defect $e$ is also $r$. A finite book attains it precisely when $e\ge e_b$, where
+**Which obtuse defects admit finite attainment?** For $\pi/2\le e<\pi$, put $k=\cos e$, $K=\cos(e/2)$, $H=\sin(e/2)$, and let $r=\arccos u$ where $1-2(u/K)^2=u$. This is the sharp pinned radius in Section E.8.1.16.2. The supremum of the free radii over all finite books of defect $e$ is also $r$. A finite book attains it precisely when $e\ge e_b$, where
 
 $$
 \frac{1+3\cos e_b}{1-\cos e_b}=-u(e_b),\qquad e_b=118.8143\ldots^\circ .
@@ -597,7 +597,7 @@ $$
 
 Indeed the left side decreases strictly from $1$ to $-1$ and $u$ decreases from $q$ to zero. At the crossing, $u_b$ is the unique root of $2u_b^3-5u_b^2-2u_b+1=0$ in $(0,q)$ and $\cos^2(e_b/2)=(1-u_b)/(3-u_b)$.
 
-Write $j=u/K=\sin(r/2)$ and $h=\cos(r/2)$. A page active at the pinned optimum must itself have defect $e$. The sharp bounds of Section E.8.1.15.2 increase strictly with the defect in this obtuse range, and smaller acute defects have pinned radius at most $\alpha e'<r_p$. Equality in the common-perpendicular bound forces the pair means to be antipodal with norm $K$. Right multiplication by one quaternion therefore writes the cyclic centers as
+Write $j=u/K=\sin(r/2)$ and $h=\cos(r/2)$. A page active at the pinned optimum must itself have defect $e$. The sharp bounds of Section E.8.1.16.2 increase strictly with the defect in this obtuse range, and smaller acute defects have pinned radius at most $\alpha e'<r_p$. Equality in the common-perpendicular bound forces the pair means to be antipodal with norm $K$. Right multiplication by one quaternion therefore writes the cyclic centers as
 
 $$
  P=K+HU,\quad Q=K-HU,\quad T=-K-HV,\quad S=-K+HV
@@ -672,7 +672,7 @@ For an inner layer choose an offset length $s_0$, set $a=K-\xi s_0$, $W_0=\exp(-
 
 Let $N(e)$ be the least page count attaining the pinned radius $r(e)$ at exact defect $e$. It is constant on a sufficiently small punctured right neighborhood of $e_b$, with value $N_+$. To see this, use $k=\cos e$ as parameter. For a fixed $m$, all page constraints are polynomial conditions on real quaternion coordinates. Exact defect means all face cosines are at least $k$ and one equals $k$. Quantifying over page gains, the common endpoint and private unit points describes the optimal cosine $\cos M_m(e)$ by a semialgebraic graph. The positive root $u(k)$ is algebraic. By real quantifier elimination the equality set for each $m$ is a finite union of intervals and points in $k$. The uniform eight-page bound below leaves only finitely many $m$ to consider, giving a constant least count on a punctured right neighborhood. A convergent subsequence of optimal books as $e\downarrow e_b$ attains the pinned radius at $e_b$.
 
-On the left the same graph gives more than two logarithmic bounds for each fixed sufficiently large $m$. The positive gap in cosine tends to zero by the inner-shell construction. A positive semialgebraic function of one real variable tending to zero has a leading Puiseux term. Since $\sin e_b>0$ and $\sin r(e_b)>0$, changing from $k-\cos e_b$ to $\delta$ and from cosine to radius preserves the exponent. Thus $r(e)-M_m(e)\sim a_m\delta^{p_m}$ for some $a_m>0$ and rational $p_m>0$. The uniform page-count bounds imply $p_m\asymp m$ for sufficiently large $m$ by taking $\delta\downarrow0$ at fixed $m$ in the underlying gap bounds. The individual exponents and coefficients remain open.
+On the left the same graph gives a leading power law for each fixed sufficiently large $m$. The positive gap in cosine tends to zero by the inner-shell construction. A positive semialgebraic function of one real variable tending to zero has a leading Puiseux term. Since $\sin e_b>0$ and $\sin r(e_b)>0$, changing from $k-\cos e_b$ to $\delta$ and from cosine to radius preserves the exponent. Thus $r(e)-M_m(e)\sim a_m\delta^{p_m}$ for some $a_m>0$ and rational $p_m>0$. The uniform page-count bounds imply $p_m\asymp m$ for sufficiently large $m$ by taking $\delta\downarrow0$ at fixed $m$ in the underlying gap bounds. The nine-page exponent is determined below.
 
 **How many pages suffice at the transition?** Eight quaternion pages attain the pinned radius at the critical angle and throughout a sufficiently small right neighborhood. A shifted eight-page book comes within cubic error of the pinned radius for $\delta=e_b-e>0$ sufficiently small. Together with the four-page obstruction these results give
 $$
@@ -873,9 +873,9 @@ which exceeds $u$ by a positive multiple of $s$.
 
 On the unshifted orbit the direction $t=e_0$ has $|c|=216/|A_1|>0$ for every page. For $c>0$ use the $F_+$ branch. There $(hE-jD)(hE+jD)=(d_{\min}+u)/2$, and the derivative of $d_{\min}+u$ in $e$ at the crossing is strictly negative. Indeed $d_{\min}$ increases strictly in $k$ with derivative $4/(1-k)^2$, $u$ increases in $K$ by the pinned-height derivative, and both $k,K$ decrease with $e$. Thus $\lambda_+$ is bounded below by a positive multiple of $\delta$ on the left. For $c<0$ use $F_-$, whose gain is linear in $v=s/20$. In both cases the $O(s^2)$ remainders are smaller than the gain, and each page has height at least $u+c_1\delta s$ for some $c_1>0$. The shared cosine $\cos(s/20)$ also exceeds $u+c_1\delta s$ for small $\delta$, since $u_b<1$. Combining the private pairs at this same $W$ gives $\cos R_{\rm sh}(e)\ge u+c_2\delta^3$ with $c_2>0$. Hence $r(e)-R_{\rm sh}(e)=\Omega(\delta^3)$ for the displayed shifted family.
 
-The exact order of the optimized gap $r(e)-M_8(e)$ remains open. At and just above $e_b$, attainment with five, six or seven pages and the equality $N(e_b)=N_+$ also remain open.
+For each fixed page count $m$, the optimized deficit below the critical defect $e_b$ obeys $r(e)-M_m(e)\ge c_m\delta^{\lceil m/2\rceil}$ for sufficiently small $\delta=e_b-e>0$. The lower bound is cubic for seven pages and quartic for nine. The shifted eight-page construction, the quantitative upper bound for eight pages and the nine-page construction together give $3\le p_8\le11/3$ and $p_9=4$. The exact eight-page exponent and the leading coefficients for eight and nine pages remain open. So do attainment with five, six or seven pages at or just above $e_b$ and the equality $N(e_b)=N_+$. [The optimized eight- and nine-page deficits](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent) [The quantitative bound for eight pages](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
 
-**The largest triangle defect.** Put $\Delta=\pi-e$. Near $e=\pi$ the number $N(e)$ of pages needed to attain the sharp pinned radius of Section E.8.1.15.2 obeys
+**The largest triangle defect.** Put $\Delta=\pi-e$. Near $e=\pi$ the number $N(e)$ of pages needed to attain the sharp pinned radius of Section E.8.1.16.2 obeys
 
 $$
  N(\pi-\Delta)=\Theta(\Delta^{-3})\qquad(\Delta\downarrow0).
@@ -883,7 +883,7 @@ $$
 
 At $\Delta=0$, every finite book admits a fit strictly below $\pi/2$, and $\pi/2-M_m(\pi)=\Theta(m^{-1/3})$.
 
-First, every $m$-page book has a fit of radius at most $\pi/2-a m^{-1/3}$ for a universal $a>0$. For each page exclude balls of radius $\eta$ about the two values $W=-pQ^{-1},-sT^{-1}$ on the unit three-sphere, using the center pairs $(p,WQ),(s,WT)$. Each ball has volume at most $C\eta^3$. Choosing $\eta=c_0m^{-1/3}$ with small fixed $c_0$ leaves a common potential $W$ in the ball $d(1,W)<\pi/4$. The two center-pair distances on each page are at most $\pi-\eta$, so both half-sum norms are at least $K'=\sin(\eta/2)$. The common-perpendicular construction of Section E.8.1.15.2 gives all five private cosines at least $K'/2$, since $1-2(1/2)^2\ge K'/2$. The shared edge also satisfies this bound. Conversely, take an angular $\eta$-net of the closed hemisphere $d(1,W)\le\pi/2$, including $1$. An $\eta$-net of size $O(\eta^{-3})$ exists by disjoint-ball packing in the three-sphere. For each net point $W'$ use $p=s=T=1$, $Q=-(W')^{-1}$. The page at $W'=1$ has defect $\pi$. For any common endpoint in the hemisphere, some first center pair is at distance at least $\pi-\eta$, forcing radius at least $(\pi-\eta)/2$. Outside the hemisphere the common edge already costs more. This proves the endpoint assertion.
+First, every $m$-page book has a fit of radius at most $\pi/2-a m^{-1/3}$ for a universal $a>0$. For each page exclude balls of radius $\eta$ about the two values $W=-pQ^{-1},-sT^{-1}$ on the unit three-sphere, using the center pairs $(p,WQ),(s,WT)$. Each ball has volume at most $C\eta^3$. Choosing $\eta=c_0m^{-1/3}$ with small fixed $c_0$ leaves a common potential $W$ in the ball $d(1,W)<\pi/4$. The two center-pair distances on each page are at most $\pi-\eta$, so both half-sum norms are at least $K'=\sin(\eta/2)$. The common-perpendicular construction of Section E.8.1.16.2 gives all five private cosines at least $K'/2$, since $1-2(1/2)^2\ge K'/2$. The shared edge also satisfies this bound. Conversely, take an angular $\eta$-net of the closed hemisphere $d(1,W)\le\pi/2$, including $1$. An $\eta$-net of size $O(\eta^{-3})$ exists by disjoint-ball packing in the three-sphere. For each net point $W'$ use $p=s=T=1$, $Q=-(W')^{-1}$. The page at $W'=1$ has defect $\pi$. For any common endpoint in the hemisphere, some first center pair is at distance at least $\pi-\eta$, forcing radius at least $(\pi-\eta)/2$. Outside the hemisphere the common edge already costs more. This proves the endpoint assertion.
 
 For positive $\Delta$ let $K=\cos(e/2)=\sin(\Delta/2)$, $H=\sin(e/2)$, and $r=\arccos u$ with $1-2(u/K)^2=u$. Then $u/\Delta\to1/(2\sqrt2)$ and $\pi/2-r\sim\Delta/(2\sqrt2)$. Combining this with the universal finite-page bound shows $N(e)\ge c\Delta^{-3}$.
 
