@@ -226,6 +226,121 @@ $$
 
 At $|d|=1$, define $\mathcal I=1$ using the single-group experiment. Throughout the quarter-turn model, $\mathcal I=1$ exactly when $G=1$, and $\mathcal I=0$ exactly when $K=0$. In general the one-call gain is $G=k_1$, while the local coefficient for repeated weak-bias experiments is $\mathcal I$; their respective exact experiments determine these quantities.
 
+## Complete Information Ordering at Fixed One-Call Gain {#ou-tft-rotation-fixed-gain-order}
+
+`MODEL / ARGUED` In the quarter-turn model above, with known axes and fresh hidden masks, two geometries with the same optimal one-call contrast can carry different complete statistical information. Fix the input bias $\mu$ and write
+
+$$
+G=k_1,\qquad k=|k_2|,\qquad 0\le k\le G\le1.
+$$
+
+Here $G$ is the one-call geometric gain; the actual optimal one-call contrast is $\mu G$. If $d<0$, then $k_2=-k$: exchanging the two preceding tag groups puts both their weights and gains into the form for $d=Gk$, without changing the within-group sign $t$. Thus $(G,k)$ suffices to compare the complete experiments. For $G<1$, they take the form
+
+$$
+w_\pm=\frac{1\pm Gk}{2},\qquad
+m_\pm=\frac{G\pm k}{1\pm Gk},\qquad
+P_{h,G,k}(J,t)=\frac{w_J}{2}(1+h\mu m_Jt).
+$$
+
+The denominators are positive and $0\le m_-\le m_+\le1$; the upper bounds for $m_-$ and $m_+$ follow from $(1-G)(1+k)\ge0$ and $(1-G)(1-k)\ge0$, respectively. Direct multiplication gives $w_+m_+=(G+k)/2$ and $w_-m_-=(G-k)/2$, hence $\mathbb E m_J=G$. The one-call total variation is $\mu\mathbb E m_J=\mu G$, while the complete record also retains a reliability tag for each sign.
+
+**At fixed $G$, a larger $k$ dominates a smaller $k$.** Fix $0<G<1$ and $k'>k$, using primes for the weights and gains at $k'$. Since
+
+$$
+\frac{\partial m_+}{\partial k}=\frac{1-G^2}{(1+Gk)^2}>0,\qquad
+\frac{\partial m_-}{\partial k}=-\frac{1-G^2}{(1-Gk)^2}<0,
+$$
+
+the new interval $[m'_-,m'_+]$ strictly contains the old one. First construct an auxiliary coupling from the old tag:
+
+$$
+Q(+\mid J):=\Pr(J'=+\mid J)
+=\frac{m_J-m'_-}{m'_+-m'_-},\qquad Q(-\mid J)=1-Q(+\mid J).
+$$
+
+These probabilities belong to $[0,1]$ and satisfy $\mathbb E[m'_{J'}\mid J]=m_J$. The gain mean under the resulting $J'$ marginal is $G$. Total mass one and this mean uniquely determine the probabilities on its two distinct endpoints, so that marginal is exactly $w'_{J'}$. All weights are positive, and Bayes' reverse kernel
+
+$$
+H(J\mid J')=\frac{w_JQ(J'\mid J)}{w'_{J'}}
+$$
+
+is therefore stochastic. Given the stronger record $(J',t)$, redraw the tag with $H$ and retain the sign. Then
+
+$$
+\begin{aligned}
+\sum_{J'}H(J\mid J')\frac{w'_{J'}}2(1+h\mu m'_{J'}t)
+&=\frac{w_J}{2}\sum_{J'}Q(J'\mid J)(1+h\mu m'_{J'}t)\\
+&=\frac{w_J}{2}(1+h\mu m_Jt).
+\end{aligned}
+$$
+
+This kernel is independent of both $h$ and $\mu$. For $k'=k$, use the identity kernel; at $k=0$, retain the two formal tags with identical gains, and the construction still applies. This directly proves Blackwell domination: hypothesis-independent random post-processing of the stronger experiment produces the weaker one. For this comparison concept, see David Blackwell, *Equivalent Comparisons of Experiments*, *The Annals of Mathematical Statistics* **24** (1953), 265–272, [DOI:10.1214/aoms/1177729032](https://doi.org/10.1214/aoms/1177729032). The kernel here is explicit; this section also determines its realizable range and risk endpoints for TFT axis geometries.
+
+For any common prior, decision problem, and finite call budget, the stronger experiment can simulate the weaker experiment's decisions, so optimal risk cannot increase. In particular, $R_n^*(G,k')\le R_n^*(G,k)$ for every $n$. This includes the preceding adaptive quantum protocols: extract each stronger letter by a Bell measurement, apply the kernel, then simulate one old channel using the old letter and its known frame corrections. Replacing each call this way preserves ancillary systems and intermediate operations. Thus $k=0$ is the weakest experiment at fixed $G$, and $k=G$ is the strongest.
+
+**Two calls strictly separate the interior geometries.** Conditional on two tags, let $u_1,u_2$ be their nonnegative gains. Relative to two independent uniform signs, the difference of the two hypothesis densities is
+
+$$
+(1+\mu u_1t_1)(1+\mu u_2t_2)
+-(1-\mu u_1t_1)(1-\mu u_2t_2)
+=2\mu(u_1t_1+u_2t_2).
+$$
+
+The average of $|u_1t_1+u_2t_2|$ over the four sign combinations is $\max(u_1,u_2)$, so total variation is exactly $\mu\mathbb E\max(m_{J_1},m_{J_2})$. Using $\max(x,y)=(x+y+|x-y|)/2$ gives
+
+$$
+\begin{aligned}
+\mathbb E\max(m_{J_1},m_{J_2})
+&=G+w_+w_-(m_+-m_-)\\
+&=G+\frac{k(1-G^2)}2,\\
+R_2^*(G,k)&=\frac{1-\mu[G+k(1-G^2)/2]}2.
+\end{aligned}
+$$
+
+For $0<G<1$ and $\mu>0$, taking $k'>k$ strictly lowers the equal-prior two-call risk. A reverse simulation is therefore impossible, since it would also prevent any risk reduction for the two-call product experiments. The exact two-call error difference between the weakest and strongest experiments is
+
+$$
+R_2^*(G,0)-R_2^*(G,G)=\frac{\mu G(1-G^2)}4.
+$$
+
+This gap also explains why a direct readout optimal for one call need not be optimal for repeated use. Choose a transverse top right singular vector $v\perp c$ and corresponding analyzer $m\perp a$. The quarter-turn even part $d\,ac^{\mathsf T}$ contributes zero to this readout. After a known orientation relabeling, the direct reading is exactly a binary sign of mean $h\mu G$. Repeating it gives the $k=0$ experiment: its two identical-gain tags can be independently added or discarded. Thus when $0<G<1$, $k>0$, and $\mu>0$, full Bell extraction has the same optimal one-call contrast as this direct readout and strictly smaller two-call risk.
+
+**Unit axes realize every parameter pair and both endpoints.** Take orthogonal unit vectors $b,e$ and put
+
+$$
+a=Gb+\sqrt{1-G^2}\,e,\qquad
+c=kb+\sqrt{1-k^2}\,e.
+$$
+
+Then $r=G$, $s=k$, and $z=Gk+\sqrt{(1-G^2)(1-k^2)}$, so $d=Gk$ and
+
+$$
+L=1+d^2-(z-d)^2=G^2+k^2.
+$$
+
+The roots of the preceding squared-singular-value equation are therefore exactly $G^2,k^2$, in the required order because $G\ge k$. This proves that the triangle $0\le k\le G\le1$ is the exact realizable domain. At $k=G<1$, the stronger tag has weight $(1+G^2)/2$ and gain $2G/(1+G^2)$; the other has weight $(1-G^2)/2$ and gain $0$. At $k=0$, both gains equal $G$.
+
+For $G<1$, the same parametrization gives sharp bounds for the zero-bias Fisher coefficient:
+
+$$
+\begin{aligned}
+\mathcal I(G,k)&=G^2+\frac{k^2(1-G^2)^2}{1-G^2k^2},\\
+\frac{\partial\mathcal I}{\partial(k^2)}
+&=\frac{(1-G^2)^2}{(1-G^2k^2)^2}>0\quad(0<G<1),\\
+G^2&\le\mathcal I(G,k)\le\frac{2G^2}{1+G^2}.
+\end{aligned}
+$$
+
+For interior $G$, equality holds exactly at $k=0$ and $k=G$, respectively. Here $\mathcal I$ always denotes the coefficient for signed bias $\theta=h\mu$ at $\theta=0$. Applying the next section's local limit, fix $0<G\le1$ and $\delta\in(0,1/2)$, and write $q_\delta=\Phi^{-1}(1-\delta)$. The minimum call budgets at the two endpoints satisfy
+
+$$
+n_\delta(\mu;G,0)\sim\frac{q_\delta^2}{\mu^2G^2},\qquad
+n_\delta(\mu;G,G)\sim\frac{q_\delta^2(1+G^2)}{2\mu^2G^2}
+\quad(\mu\downarrow0).
+$$
+
+Read the boundaries through their actual experiments: $G=0$ forces $k=0$, yielding no information about $h$ and $\mathcal I=0$; at $G=1$, every positive-weight tag has unit gain, and all $k$ give exact equivalence to the original parity sign, with $\mathcal I=1$, including the zero-weight tag at $k=1$; at $\mu=0$, every geometry is uninformative about $h$. The two-call risk formula remains valid on these boundaries. Domination holds at every finite budget, strict two-call improvement uses a common equal prior, and the budget prefactors concern the weak-bias limit at fixed axes.
+
 ## Local Weak-Bias Limit and the Exact Budget Constant {#ou-tft-rotation-local-risk}
 
 Fix the axes with $\mathcal I>0$ and let $\mu\downarrow0$. For integer budgets satisfying $n\mu^2\mathcal I\to s^2<\infty$, with $s\ge0$,
