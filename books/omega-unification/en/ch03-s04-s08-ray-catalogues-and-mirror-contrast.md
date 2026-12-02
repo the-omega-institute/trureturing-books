@@ -930,6 +930,14 @@ $$
 
 The third is at least $b$. Thus the minimum half-distance among the four label combinations is $\min(1,\sqrt{10}|\sin t|)/3$. An error ball of strictly smaller Euclidean radius permits recovery of both labels. At equality the midpoint of a closest pair can arise from either member. Gate handedness alone has a constant half-distance of $1/3$ even with the zero label unknown. At $\sin t=0$ the two zero labels of a given gate preparation give identical readings. At this resonance an error of Euclidean norm strictly below $1/3$ still permits recovery of gate handedness.
 
+<a id="mirror-arc-area-midpoint-tolerance"></a>
+
+**How far may the intermediate direction depart from orthogonality while the endpoint-plane area still separates the routes?** `MODEL` In the [signed area experiment in the endpoint plane](#mirror-arc-orthogonal-area-uniform-detour), keep the orthogonal unit vectors $p,q$ and allow a general unit waypoint direction $m$. Require $|\langle p,m\rangle|,|\langle q,m\rangle|\le d$, retaining the short great-circle arc on each leg. The tolerance $d$ is measured in dot products. Subtracting the detour reading from the direct reading gives the signed projected area of the closed route $Rp\to Rq\to Rm\to Rp$.
+
+`ARGUED` If $m$ lies outside the endpoint plane, the three directions determine a spherical triangle with interior on the round sphere in $\operatorname{span}(p,q,m)$. Let $h$ be the unit direction of the component of $m$ perpendicular to the endpoint plane. Orient this three-space by $(p,q,h)$, so $\langle m,h\rangle>0$. The convex triangle bounded by the three short arcs consists of normalized nonnegative combinations of $p,q,m$ on that sphere. The order $p,q,m$ gives the outward orientation since $\det(p,q,m)>0$. Throughout the interior the outward unit normal $n=x/R$ has $\langle n,h\rangle>0$. Stokes' formula gives the signed projected area as $\int\langle n,h\rangle\,dA$ over the triangle, which is strictly positive.
+
+For $0\le d<1/\sqrt2$, the inequality $|\langle p,m\rangle|^2+|\langle q,m\rangle|^2\le2d^2<1$ puts every admitted waypoint outside the endpoint plane. The short arcs depend continuously on their endpoints, and the admitted set is compact. The gap therefore has a strictly positive minimum depending on $d$. At $d=1/\sqrt2$, choose $m=(p+q)/\sqrt2$. The two short legs then divide the direct arc in half, giving zero gap. Thus $1/\sqrt2$ is the exact threshold for loss of worst-case distinguishability under this dot-product tolerance. The spatial curves coincide in the boundary example. A further measurement of dwell time would require a clock protocol at the midpoint.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

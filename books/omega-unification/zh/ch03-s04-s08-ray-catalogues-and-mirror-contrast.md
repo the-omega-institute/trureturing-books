@@ -930,6 +930,14 @@ $$
 
 第三项至少为 $b$。因此总误差以欧氏范数计时，四个标签组合的最小半间距为 $\min(1,\sqrt{10}|\sin t|)/3$。误差球半径严格小于这个数时可恢复两个标签；达到该数时最近一对的中点可由任一方产生。即使零点标签未知，单独辨认门方向仍有恒定的 $1/3$ 半间距。若 $\sin t=0$，同一门制备的两个零点标签给出完全相同的读数。在这个共振刻度，欧氏误差严格小于 $1/3$ 时仍能辨认门方向。
 
+<a id="mirror-arc-area-midpoint-tolerance"></a>
+
+**折线路线的转接点只近似正交时，端点平面的面积判别能容忍多大偏差？** `MODEL` 在[端点平面的有向面积实验](#mirror-arc-orthogonal-area-uniform-detour)中，$p,q$ 是正交单位向量，绕行的转接方向改为一般单位向量 $m$。约束 $|\langle p,m\rangle|,|\langle q,m\rangle|\le d$，并保持两段都是短大圆弧。误差参数 $d$ 以点积计。直达读数减绕行读数等于投影闭路 $Rp\to Rq\to Rm\to Rp$ 的有向面积。
+
+`ARGUED` 若 $m$ 在端点平面以外，三点在 $\operatorname{span}(p,q,m)$ 的圆球面上围成一个具有内点的球面三角形。取 $h$ 为 $m$ 的垂直于端点平面的单位分量方向。把三维空间定向为 $(p,q,h)$，于是 $\langle m,h\rangle>0$。三条短弧围出的凸三角形由 $p,q,m$ 的非负线性组合归一化得到。边界顺序 $p,q,m$ 给出球面的外向定向，因为 $\det(p,q,m)>0$。三角形内点的外法向 $n=x/R$ 均满足 $\langle n,h\rangle>0$。由 Stokes 公式，闭路的有向投影面积等于三角形上的积分 $\int\langle n,h\rangle\,dA$，严格为正。
+
+若 $0\le d<1/\sqrt2$，则 $|\langle p,m\rangle|^2+|\langle q,m\rangle|^2\le2d^2<1$，所有许可中间点都在端点平面以外。短弧随端点连续变化，许可集合紧致，故读数差有依赖 $d$ 的严格正下界。到 $d=1/\sqrt2$，取 $m=(p+q)/\sqrt2$，两段短弧恰好把直达弧平分，读数差为零。于是在这一点积容差下，$1/\sqrt2$ 是最坏情形失去可辨性的精确边界。在边界例中，沿途空间曲线也重合；若额外测量停留时间，仍须规定中间点的时钟协议。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
