@@ -148,7 +148,7 @@ This proves the lower bound proportional to $K$ at the physical cut of the palin
 
 Every block $R^{K+1}(X)$ contains $R^K(C)$ because each $R(X)$ contains $C$. In $W=D_{K+1}R^{K+1}(W)$, the initial word has length at most $(13/12)13^{K+1}$ and each subsequent block has length at most $13^{K+1}$. Every bond interval of length $4\cdot13^{K+1}$ therefore contains a whole block $R^{K+1}(X)$. After the initial word, it has room for the remainder of its first block and one complete next block. In an $N$-site chain, the sites from $\lceil N/3\rceil$ to $\lfloor 2N/3\rfloor$ contain at least $N/3-2$ bonds. Choose the largest $K$ for which $4\cdot13^{K+1}$ fits in those bonds. Then $K=\log_{13}N+O(1)$, and the cut from the contained palindrome lies in the middle third. Also, for any sufficiently large even $N$, taking the largest $K$ with $13^K+1\le N$ yields $K=\log_{13}N+O(1)$. The occurrences of $R^K(C)$ arbitrarily far to the right allow an extension by $(N-N_K)/2$ sites on each end, giving a midpoint witness at some start for that length.
 
-At each prescribed start the next argument also gives an infinite sequence of half-lengths with bounded midpoint entropy. The prescribed prefixes of Appendix O.2.3 are treated in [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]. The even substitution levels have the coefficient computed in [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]. Lower bounds for other prescribed moving cuts and the coefficient at typical half-lengths remain open. See [@prob-ch39-p2e-fractal-horizon].
+At each prescribed start the next argument also gives an infinite sequence of half-lengths with bounded midpoint entropy. The prescribed prefixes of Appendix O.2.3 are treated in [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity]. The even substitution levels have the coefficient computed in [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]. The coefficient at typical half-lengths is determined in [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]. Lower bounds for other prescribed moving cuts remain open. See [@prob-ch39-p2e-fractal-horizon].
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-centered-palindrome-entropy title="The Logarithmic Entropy Coefficient of Centered Tribonacci C Palindromes"}
@@ -230,7 +230,7 @@ At a full-chain energy $\lambda$, the integral below $t_K$ has multiplier of mag
 
 The palindromic prefixes in O.2.7 satisfy $p_{4K-1}=D_{K-1}R^K(C)\operatorname{rev}(D_{K-1})$. The isolated chain has $|R^K(C)|+1$ sites. Trimming $s$ sites from each end of the prefix chain keeps the same central tile for $0\le s\le |D_{K-1}|$, with $|p_{4K-1}|+1-2s$ sites. The letter length weights $(1,\beta-1,\beta^{-1})$ scale by $\Lambda$ under $R$, so $\beta^{-1}\Lambda^K\le |R^K(X)|\le\beta\Lambda^K$. Both families have $\Theta(\Lambda^K)$ sites with constants uniform in the permitted trims. At each fixed start $s$ the trims are available for all sufficiently large $K$, with midpoint coefficient $\log 2/\log\Lambda$. [@rem-ch39-p2e-tribonacci-log-entropy-lower]
 
-In $W=D_jR^j(W)$, the prefix has length $|D_j|<3\Lambda^j$ and the subsequent tiles have length at most $\beta\Lambda^j$. Any interval of at least $7\Lambda^j$ bonds has room to pass the prefix or first partial tile and include one complete level-$j$ tile. Take the largest integer $K$ with $7\Lambda^{K+1}\le N/3-2$. The middle third of every sufficiently long chain then contains a complete level-$(K+1)$ tile, which contains $R^K(C)$. Since $K=\log N/\log\Lambda+O(1)$ and $N=O(\Lambda^K)$, its central cut has entropy $(\log 2/\log\Lambda)\log N+O_\rho(1)$ uniformly over starts. This is a lower bound with the same coefficient for the maximum over cuts. The specified even $B$ prefix midpoints have a strictly smaller coefficient. Their binary entropy average has $b>0$, and binary entropy attains $\log 2$ only at argument $1/2$. These midpoints eventually fail to maximize. A matching upper coefficient for maximal cuts and the midpoint coefficient at typical half-lengths remain open. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
+In $W=D_jR^j(W)$, the prefix has length $|D_j|<3\Lambda^j$ and the subsequent tiles have length at most $\beta\Lambda^j$. Any interval of at least $7\Lambda^j$ bonds has room to pass the prefix or first partial tile and include one complete level-$j$ tile. Take the largest integer $K$ with $7\Lambda^{K+1}\le N/3-2$. The middle third of every sufficiently long chain then contains a complete level-$(K+1)$ tile, which contains $R^K(C)$. Since $K=\log N/\log\Lambda+O(1)$ and $N=O(\Lambda^K)$, its central cut has entropy $(\log 2/\log\Lambda)\log N+O_\rho(1)$ uniformly over starts. This is a lower bound with the same coefficient for the maximum over cuts. The specified even $B$ prefix midpoints have a strictly smaller coefficient. Their binary entropy average has $b>0$, and binary entropy attains $\log 2$ only at argument $1/2$. These midpoints eventually fail to maximize. Appendix O.2.8 gives the matching upper coefficient with an additive error bounded in terms of the hopping ratio. [@rem-ch39-p2e-tribonacci-maximal-entropy-coefficient] The typical midpoint coefficient is determined in [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-bounded-midpoints title="Bounded Midpoint Entropy on a Subsequence at Every Start"}
@@ -286,6 +286,10 @@ $$
 Here the eigenvalue inequality used in the trace estimate bounds the normalized arctangent filter. Combining the ranges in the sign formula gives $\|Q\operatorname{sgn}H(1-Q)\|_1=O_\rho(1)$. The even chain is invertible, and $P_-=(1-\operatorname{sgn}H)/2$, so the entropy inequality $S\le2\|QP_-(1-Q)\|_1$ gives the claimed bound. For the finitely many smaller $K$, the uniform length upper bound and $S\le n\log2$ suffice.
 
 For each $s$ the union of the selected half-lengths has natural density zero. The count up to $x$ is at most the sum of $2^K$ over $K\le \log x/\log\Lambda+O(1)$, which is $O(x^{\log 2/\log\Lambda})$ with $\Lambda>2$. These lengths refute divergence through all even lengths at every start. The density-one divergence in Appendix O.2.6 still holds, and the logarithmic midpoint lower subsequence above gives unbounded entropy at the same start. The logarithmic order at typical half-lengths is established below. [@rem-ch39-p2e-tribonacci-typical-midpoint-order]
+
+As the hoppings approach equality, even the bounded-entropy subsequences have a growing lower edge. [Midpoint entropy near the homogeneous chain](ch39-s05-s08-s07-s03-weak-modulation-entropy.md)
+
+At Rényi order comparable to the reciprocal half-length, even very small occupation weights affect the entropy density. [Midpoint entropy density at vanishing Rényi order](ch39-s05-s08-s07-s04-vanishing-renyi-entropy.md)
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-midpoint-parity title="Midpoint Entropy Alternates with the Substitution Index on the Prescribed Even Prefixes"}
@@ -464,7 +468,7 @@ $$
 \sup_{s\ge0}\#\{\,1\le n\le x:E_s(n)<c_\rho\log n\,\}=O_\rho(x^{1-\eta}).
 $$
 
-At each start, the logarithmic order thus holds on a set of natural density one, and the exceptional fraction tends to zero uniformly over starts. In the tiles used to construct the bounded subsequences, the addresses that choose $A$ child $4$ or $8$ at every level contain no such hits. The bounded subsequences persist at every start. Whether $E_s(n)/\log n$ has a definite leading value on a density-one set, and what that value is, remain open. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+At each start, the logarithmic order thus holds on a set of natural density one, and the exceptional fraction tends to zero uniformly over starts. In the tiles used to construct the bounded subsequences, the addresses that choose $A$ child $4$ or $8$ at every level contain no such hits. The bounded subsequences persist at every start. For each fixed hopping ratio, $E_s(n)/\log n$ converges in density to a single constant, uniformly in the starting site. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@rem-ch39-p2e-tribonacci-bounded-midpoints]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-prefix-entropy-coefficient title="The Logarithmic Midpoint Entropy Coefficient of the Prescribed Tribonacci Prefixes"}
@@ -623,7 +627,7 @@ To identify the spectral variable, put $B_R=Q^\perp\operatorname{sgn}(H)Q^\perp$
 
 Finally $1+2b\cos\theta=((1+d)/2)|1+\xi e^{i\theta}|^2$ for $\xi=2b/(1+d)<1$. The logarithm series gives mean $\log((1+d)/2)$ and first cosine moment $\xi$ for the logarithm of the left side. By translating the angle by $\pi$, the two terms in the binary entropy have equal means. Hence the mean entropy equals $\log 2-\log((1+d)/2)-2b\xi=\log(4/(1+d))-1+d$.
 
-For $r=1,3$, the bounded entropy gives $S_j/\log N_j\to0$. The subsequential limits of the unscaled entropy in both odd classes are computed below. [@rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits] Whether the logarithmic midpoint entropy has a definite leading coefficient at typical half-lengths remains open. [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
+For $r=1,3$, the bounded entropy gives $S_j/\log N_j\to0$. The subsequential limits of the unscaled entropy in both odd classes are computed below. [@rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits] Stationary moments determine the leading logarithmic coefficient at typical half-lengths. [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient] [@rem-ch39-p2e-tribonacci-prefix-midpoint-parity] [@prob-ch39-p2e-fractal-horizon]
 :::
 
 ::: {.remark #rem-ch39-p2e-tribonacci-odd-prefix-entropy-limits title="Two Midpoint Entropy Limits for Prescribed Even Prefixes at Odd Substitution Levels"}
@@ -753,5 +757,149 @@ $$
 S_{\rm loc}(\rho)=\sum_i\phi(s_i(X_{\rm loc}^{(r)})),
 $$
 
-and the entropy of the terminal singular values tends to zero along even $K$ and to $\log 2$ along odd $K$. Each prefix class thus has two distinct subsequential limits. The local term is expressed by the limiting projection. Its evaluation in closed form and the leading logarithmic entropy coefficient at typical half-lengths remain open here. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@rem-ch39-p2e-tribonacci-typical-midpoint-order] [@prob-ch39-p2e-fractal-horizon]
+and the entropy of the terminal singular values tends to zero along even $K$ and to $\log 2$ along odd $K$. Each prefix class thus has two distinct subsequential limits. The local term is expressed by the limiting projection. Its evaluation in closed form remains open. The typical midpoint coefficient is determined in [@rem-ch39-p2e-tribonacci-typical-entropy-coefficient]. [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient] [@rem-ch39-p2e-tribonacci-typical-midpoint-order] [@prob-ch39-p2e-fractal-horizon]
+:::
+
+::: {.remark #rem-ch39-p2e-tribonacci-typical-entropy-coefficient title="The Half-Filled Midpoint Entropy Coefficient at Typical Half-Lengths"}
+**Manual derivation.** Fix $0<\rho<1$ and use the actual $2n$-site open chain, integer start $s\ge0$, and physical midpoint entropy $E_s(n)$ defined above. There is a coefficient $c(\rho)>0$ depending only on $\rho$. For a fixed tolerance $\varepsilon>0$, let $D_s(I)$ count the integer half-lengths $n\ge2$ in $I$ with $|E_s(n)/\log n-c(\rho)|>\varepsilon$. For some $\eta=\eta(\rho,\varepsilon)\in(0,1)$,
+
+$$
+\sup_{s\ge0}D_s([M,2M))=O_{\rho,\varepsilon}(M^{1-\eta}),\qquad
+\sup_{s\ge0}D_s([2,x])=O_{\rho,\varepsilon}(x^{1-\eta}).
+$$
+
+For $0<\varepsilon<c(\rho)$, every sufficiently large integer $M$ and every start also give at least a constant times $M^{\log 2/\log\Lambda}$ half-lengths on the low side of this deviation. Stationary polynomial moments of finite cylinder functions determine $c(\rho)$ implicitly. [@rem-ch39-p2e-tribonacci-typical-midpoint-order] [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]
+
+**A buffer within the actual chain.** Set $\Lambda=\beta^4$, $\gamma=1+2\rho^2$, $q=\gamma^{-1/2}$, and $\alpha=\rho q$. Use the odd substitution images $R(A)=ABACABABACABA$, $R(B)=ABACABACABA$, and $R(C)=ABACABA$. Write $\ell_j(X)=|R^j(X)|$. For large $M$ let $K=\lfloor\log_\Lambda((M-1)/16)\rfloor$. The bounds $W=D_K R^K(W)$, $D_K=R(C)\cdots R^K(C)$, $|D_K|<3\Lambda^K$, and $\ell_K(X)<2\Lambda^K$ put the midpoint bond $b=s+n-1$ in a regular level-$K$ tile with complete neighbors on both sides. For the first regular tile, its predecessor is the final tile $R^K(C)$ of $D_K$. In either direction from the midpoint the union of these three tiles extends by at most $4\Lambda^K$ bonds beyond the cut bond. The actual chain has $n-1$ bonds on each side. Eliminate within this three-tile interval, retaining its two endpoints and every exterior site and hopping.
+
+At level $k<K$ the coarse bonds are the spans $R^k(X)$. Let $p$ be the coarse bond containing the cut, with sites $p,p+1$. Its enclosing $R$ image has complete preceding and following images in the buffer. The $C$ indices of the three images are $(3,9),(3,7),(3)$, so consecutive $C$ bonds have spacings $4,6,7$. Bracket $p$ by the nearest $C$ bonds $i\le p-2$ and $j\ge p+2$, and delete both $A$ attachments of each $C$ dimer in $[i,j]$. The dimers and attachment endpoints are interior to the buffer. Indeed, with the enclosing image at $[0,d)$, the preceding image has its last $C$ at $-4$ and the following image has its first $C$ at $d+3$, with sites beyond each. Between detached dimers, the remaining paths are $B$, $BAB$, and $BAAB$ for the respective spacings $4,6,7$. Keep the components containing $p$ or $p+1$, counting a shared component once. For a cut on a deleted attachment, this keeps the dimer and the adjacent residual path. The selected set has at most seven sites, each within eight coarse grid steps of the cut endpoints.
+
+**Sign matrices on broad frequency bands.** Let $H$ be the actual hopping matrix, $Q$ the projection onto physical sites $x\le b$, and $Q^\perp=1-Q$. Use the normalized zero-energy lift $V_k=L_k(L_k^*L_k)^{-1/2}$ and the coarse hopping exponents
+
+$$
+c_k=2k^2+4k,\qquad b_k=c_k+2k+1,\qquad a_k=b_k+1 .
+$$
+
+Write $h_k(X)$ for the squared mass of the lift from either end of $R^k(X)$ on the interior sites of that span. The raw squared norm at an interior seed is $g_k(U,V)=1+h_k(U)+h_k(V)$, with minimum and maximum $m_k,M_k$. The preceding mass recursion and block inverse proof apply to the union of complete tiles, since each step eliminates the interiors of odd spans and all exterior sites are retained. In particular,
+
+$$
+\gamma^k\le m_k\le M_k\le B_\rho\gamma^k,\quad
+M_k/m_k=1+O_\rho(\rho^{4k+2}),\quad
+\|D_{\rm el}^{-1}\|=O_\rho(m_k\rho^{-b_{k-1}}).
+$$
+
+Let $T$ be the normalized Schur matrix and $t_k=\rho^{c_k-k}/m_k$. On $\mathcal I_k=[t_{k+1},t_k]$, the norm of the difference between the physical resolvent and $V_k(T-it)^{-1}V_k^*$, multiplied by $t$, is $O_\rho(t\|D_{\rm el}^{-1}\|)=O_\rho(\rho^{k+3})$ for $k\ge k_0(\rho)$ sufficiently large. Here $c_k-k-b_{k-1}=k+3$. Each bracketed $C$ dimer has normalized hopping magnitude $f\asymp_\rho\rho^{c_k}/m_k$ and attachment matrix norm $d_A=O_\rho(\rho^{a_k}/m_k)$. The preceding block inverse estimate bounds the resolvent error from detaching each dimer, multiplied by $t$, by
+
+$$
+d_A^2/(ft)+2d_A/f+(d_A/f)^2=O_\rho(\rho^{k-1}),
+$$
+
+since $2a_k-c_k-(c_{k+1}-(k+1))=k-1$ and $m_{k+1}/m_k$ is bounded. There are boundedly many bracketed dimers. Each successive detachment leaves a self-adjoint complementary matrix. The disjoint lift columns extend only into incident spans, so only the columns at $p,p+1$ can straddle the cut. The selected components therefore supply the entire detached real cross resolvent, including the lift tails of both components at a deleted attachment. Denote the actual selected normalized lift columns by $W_k$ and their component hopping matrix by $J_k$. The physical complex cross resolvent has rank at most one, its real part has cross rank at most two, and $QW_k\operatorname{Re}(J_k-it)^{-1}W_k^*Q^\perp$ has rank at most seven. The integrated cross-block trace-norm error is consequently $O_\rho((k+1)\rho^{k-1})$, using $\log(t_k/t_{k+1})=O_\rho(k+1)$.
+
+Use the gauge $(-1)^{\lfloor x/2\rfloor}$ at every physical site and its seed coordinate. The lift coefficients become nonnegative. An odd span of length $\ell$ starting at $x$ has original effective hopping sign $(-1)^{(\ell-1)/2}$ and gauged sign $(-1)^x$. Thus the hopping signs within each coarse component alternate, starting with the physical parity sign of its first seed. Divide the $C$ dimer by $\rho^{c_k}/m_k$ and the other components by $\rho^{b_k}/m_k$. The normalized magnitudes tend to $1$ and to $(t_A,t_B)=(\rho,1)$, respectively, with error $O_\rho(\rho^{4k+2})$. After removing the common first-bond sign, the limiting even-row, odd-column hopping blocks of $C,B,BAB,BAAB$ are respectively
+
+$$
+[1],\quad [1],\quad
+\begin{pmatrix}1&0\\-\rho&1\end{pmatrix},\quad
+\begin{pmatrix}1&0\\-\rho&\rho\\0&-1\end{pmatrix}.
+$$
+
+Each block $F$ has full column rank. The corresponding sign block is $F(F^*F)^{-1/2}$, with adjoint in the other off-diagonal block, zero diagonal blocks, and sign zero on the kernel. The nonzero singular values of the actual rescaled blocks are uniformly bounded away from zero. The sign blocks therefore have error $O_\rho(\rho^{4k+2})$ by the inverse square-root resolvent integral on a fixed positive spectral interval. Restore each first-bond sign and take the direct sum over the selected components to define $U_k$. The real resolvent is zero on zero modes. Every nonzero energy magnitude lies between constant multiples of $\rho^{b_k}/m_k$ and $\rho^{c_k}/m_k$. Integrating the two tails to extend the band integral to the full positive axis thus costs at most
+
+$$
+O_\rho\!\left(t_{k+1}m_k/\rho^{b_k}+\rho^{c_k}/(m_kt_k)\right)
+=O_\rho(\rho^{k+4}+\rho^k)
+$$
+
+in trace norm.
+
+Keep the bands $k_0\le k\le K-2$. Above $t_{k_0}$ the cross rank bound of two and the norm bound $2/t^2$ give a uniform finite cost. Below $t_{K-1}$ put $J=\lfloor(K-1)\log\Lambda\rfloor$. The critical coefficient of Appendix O.2.6 is $a_\rho=2\log(1/\rho)/(\log\Lambda)^2$. We have $t_{K-1}\le\rho^{2(K-1)^2}\le T_J=e^{-a_\rho J^2}$. On the full actual chain with $2n=O(\Lambda^K)$, the absolute arctangent multiplier $(2/\pi)\arctan(t_{K-1}/|\lambda|)$ is bounded by $T_J/\sqrt{\lambda^2+T_J^2}$, whose trace is $O_\rho(1+2ne^{-J})=O_\rho(1)$ by O.2.6. This uses the critical quadratic coefficient $a_\rho$. The exponent in $t_{K-1}$ is $2(K-1)^2+3(K-1)$ and the denominator is $m_{K-1}\ge1$. The summable estimates give
+
+$$
+Z=Q\operatorname{sgn}(H)Q^\perp,\qquad
+Y=\sum_{k=k_0}^{K-2} QW_k U_k W_k^*Q^\perp,
+\qquad \|Z-Y\|_1=O_\rho(1).
+$$
+
+The physical matrices here use the same gauge and $\operatorname{sgn}(H)=(2/\pi)\int_0^\infty\operatorname{Re}(H-it)^{-1}dt$. The comparison is uniform over all these actual midpoints and exteriors. The rank of $Y$ is at most $7K$. [@rem-ch39-p2e-tribonacci-log-interval-entropy] [@rem-ch39-p2e-tribonacci-prefix-entropy-coefficient]
+
+**Mixed moments and local lifts.** Write $L=[QW_k]_k$, $R_0=[Q^\perp W_k]_k$, $A=L^*L$, $B=R_0^*R_0$, and $U=\bigoplus_k U_k$. Polar decomposition and cyclicity give, for every integer $m\ge1$,
+
+$$
+\operatorname{Tr}[(Y^*Y)^m]=\operatorname{Tr}[(UAUB)^m].
+$$
+
+This retains mixed terms between scales. For $k\le l$ put $H_{kl}=W_k^*W_l$ and $D_k=W_k^*QW_k$, with $D_k$ diagonal. The full-grid lifts are nested and their same-level supports are disjoint, so $A_{kl}=D_kH_{kl}$ and $B_{kl}=(1-D_k)H_{kl}$. Use the adjoints for reverse blocks. To compute overlaps across levels, follow seeds on the full finer grids and then restrict to selected sites. In an odd span each finer seed belongs to just one coarser seed, with a junction belonging to itself. An overlap entry is a single path product of raw refinement coefficients times the square root of the raw squared norm ratio for its initial and final seeds. The raw coefficients have magnitude at most one, so $|(H_{kl})_{uv}|\le C_\rho q^{l-k}$. The block row sums give a common operator norm bound $C$ for both Grams. Removing blocks at distances $|k-l|>d$ costs $O_\rho(q^d)$ in operator norm. Telescoping the product, with total dimension at most $7K$ and bounded norms of the remaining factors, gives an error $O_{\rho,m}(q^d)$ in the normalized $m$th moment. The truncated matrices enter only polynomial traces.
+
+At finer level $j$, the first bond pair from either end of an $R$ image is $AB$ and the next is $AC$. The zero-energy ratios give raw refinement coefficients $1,\rho,\rho$ at offsets $0,\pm2$ from each coarse seed in the finer grid. The other nonzero coefficients have magnitudes at most $\rho^{2j+3}$, with at most ten such terms. The preceding mass recursion gives
+
+$$
+g_{j+1}(U,V)=g_j(A,A)+2\rho^2g_j(A,B)+r_j(U,V),
+\quad 0\le r_j\le 10\rho^{4j+6}M_j.
+$$
+
+Together with the mass spread bound, this yields $g_{j+1}(U,V)/g_j(U',V')=\gamma+O_\rho(\rho^{4j+2})$ for any interior types. The normalized refinement entries therefore tend to $\alpha,q,\alpha$ at offsets $-2,0,2$ and to zero elsewhere. Each finer slot belongs to at most one column. Multiply full-grid refinements to compute any fixed-lag limiting overlap. To approximate $D_k$, descend $h$ levels and replace the left mass of each finer column by the indicator that its seed lies on the left. The exact same-level left mass matrix is diagonal. The replacement affects at most the two finer seeds at the crossed span, whose squared coefficients in any selected coarse column are at most $C_\rho q^{2h}$ by the single ancestry path and endpoint norm ratio. The error in $D_k$ is thus $O_\rho(q^{2h})$. At a cut immediately after a seed, the same rule assigns that seed to the left, since its physical coordinate is at most $b$.
+
+**Definition of the finite cylinder function.** Fix $m,d,h,r\ge1$. Index the trace center by level $0$, put $a=2md$, take the upper ancestor at level $T=a+r$, and clip at the bottom level $F=-a-h$. The input is an indexed child address from $T$ through $F$, each step specifying an index $i$ in $R(X)$ and its type $X'$. From the ancestor type $X$ expand the grids $R^{T-j}(X)$ at levels $F\le j\le T$. The crossed bond index $o_j$ comes from the first $T-j$ steps. At step $t$ add the lengths $\ell_{T-j-t}$ of all children preceding the selected one. Each grid has one more site than bonds. If $o_a<20$ or $o_a\ge\ell_r(X)-20$, set the cylinder score to zero and the bad-boundary indicator to $I=1$. Otherwise set $I=0$. At a good boundary the highest used level $a$ has twenty spare coarse spans on either side, and every finer used level has at least as many. This margin contains the bracketing dimers, the selected seeds, and their incident spans. Refining the selected columns further keeps their support within those incident spans, so every needed descendant lies inside the ancestor. The actual refinement coefficients within this window use interior masses.
+
+For each used level $-a\le j\le a$, detach the $C$ attachments and select components as above. The sign of a bond starting at relative grid index $x$ is $(-1)^{e+x}$, where $e$ is the physical parity of the ancestor's first site. Every coarse span has odd physical length. Form $U_j$ from the limiting signs above. Between adjacent levels form the full-grid matrix $S_j$ with rows at the finer level $j$ and columns at $j+1$. Embed each coarse seed in the finer grid and insert coefficients $\alpha,q,\alpha$ at offsets $-2,0,2$. All other entries are zero. Omit slots beyond the ancestor grid. The margin keeps every used column and its finer support clear of this endpoint treatment. Start with $P_F(x)=1_{\{x\le o_F\}}$ and compute
+
+$$
+P_{j+1}(v)=\sum_x |S_j(x,v)|^2 P_j(x),\qquad
+H^{\rm loc}_{jl}=S_jS_{j+1}\cdots S_{l-1}\quad(j<l),
+$$
+
+with the identity at equal levels. Compute $A^{\rm loc}_{jl}=\operatorname{diag}(P_j)H^{\rm loc}_{jl}$ and $B^{\rm loc}_{jl}=\operatorname{diag}(1-P_j)H^{\rm loc}_{jl}$ on the full grid and restrict the rows and columns to the selected sites. Use adjoints below the diagonal and set blocks beyond lag $d$ to zero. Define the score at level zero by
+
+$$
+f_{m,d,h,r}=\operatorname{tr}\big[((U A^{\rm loc} U B^{\rm loc})^m)_{00}\big].
+$$
+
+The bad-boundary score is the zero specified above. A closed product has $2m$ Gram factors, so with the lag cutoff a term rooted at level zero uses only levels in $[-a,a]$. Each limiting refinement coefficient has magnitude at most $q$ and each overlap has one path, giving an overlap bound of $q^{|j-l|}$. Geometric block row sums bound both truncated Gram norms. Thus $|f_{m,d,h,r}|$ and the absolute block traces of the actual truncated product are bounded by $C_{\rho,m}$ independently of $d,h,r$.
+
+Center this construction at level $k$ of the actual model. At fixed $m,d,h,r$, incomplete windows and the finitely many excluded bottom levels cost $o(1)$ in the normalized average. For complete windows with $k-a-h$ large, the finitely many levels of actual refinement coefficients converge uniformly to the specified limiting ones. The average of the coefficient errors tends to zero by discarding a fixed bottom segment and then taking that segment sufficiently large. At a good boundary the clipping error and the block row bounds give a score error of $O_{\rho,m,d}(q^{2h})$ plus this vanishing average error. At a bad boundary use the uniform score bound times $I$. If $\mathcal F_K$ and $\mathcal I_K$ are the sums of the cylinder scores and bad-boundary indicators over complete windows, divided by $K$, then uniformly
+
+$$
+\left|K^{-1}\operatorname{Tr}[(Y^*Y)^m]-\mathcal F_K\right|
+\le C_{\rho,m}q^d+C_{\rho,m,d}q^{2h}+C_{\rho,m}\mathcal I_K+o(1).
+$$
+
+**The physical address law and stationary expectations.** Let $J_R$ be the child-count matrix and set
+
+$$
+J_R=\begin{pmatrix}7&4&2\\6&3&2\\4&2&1\end{pmatrix},
+\quad w=(1,\beta-1,\beta^{-1})^{\mathsf T},\quad v=(1,\beta^{-1},\beta^{-2}).
+$$
+
+The identity $\beta^3=\beta^2+\beta+1$ gives $J_Rw=\Lambda w$ and $vJ_R=\Lambda v$. From parent type $X$, choose each indexed child of type $X'$ with probability $w_{X'}/(\Lambda w_X)$. Include the first site's physical parity $e$ in the state, so child $i$ updates it to $e+i\bmod 2$. Every image starts with $ABAC$. From any $(X,e)$ the two-step indices $(0,0),(1,0),(1,1),(0,1),(1,3),(0,3)$ reach $(A,e),(A,1-e),(B,e),(B,1-e),(C,e),(C,1-e)$, respectively. The six-state transition matrix thus has a positive square. Direct summation gives its unique stationary law $\pi(X,e)=v_X w_X/(2vw)$. To compute a stationary cylinder expectation $\mathbb E_\pi$, sum over its initial state with this law and then over the successive indexed choices with the stated probabilities. This preserves the relative parity signs across scales. Flipping the ancestor parity reverses all sign blocks together and leaves the closed moments invariant.
+
+A complete $K$-step address ending at $Y'$ has probability $w_{Y'}/(\Lambda^K w_X)$ from its fixed root state, while uniform physical bond sampling assigns it probability $1/\ell_K(X)$. Since $w\le\boldsymbol 1\le\beta w$ and $J_R^Kw=\Lambda^K w$, the physical-to-Markov likelihood ratio lies in $[\beta^{-1},\beta]$. This bound applies to full path events, even though the terminal physical type has its own distribution.
+
+**Exponential concentration for fixed windows.** Let $P$ be the six-state transition matrix. All rows of $P^2$ share positive mass, so $\operatorname{osc}(P^j g)\le\theta^{\lfloor j/2\rfloor}\operatorname{osc}(g)$ for some $\theta<1$, where the oscillation is the maximum minus the minimum. Let $f$ read the starting state and the next $u$ indexed child choices, with $|f|\le B$. Write $T_K$ for the sum of the scores of all complete windows in a depth-$K$ path. If $g$ is the conditional mean of $f$ given the window's starting state, then the expected score of the window starting after $j$ steps is $P^jg$ at the root. Summing over $j$ and accounting for the $u-1$ missing terms gives $|\mathbb E T_K-K\mathbb E_\pi f|\le (u-1)B+4B/(1-\theta)$ uniformly over root states.
+
+Reveal the indexed choices in order and take successive conditional expectations of $T_K$. Compare two choices for the next edge following the same prefix. At most $u$ windows contain that edge, each with conditional means differing by at most $2B$. For a window starting $j$ steps after the newly revealed state, the difference is at most $2B\theta^{\lfloor j/2\rfloor}$. Earlier completed windows are fixed. Each martingale increment is therefore bounded in absolute value by $2Bu+4B/(1-\theta)$. The Azuma–Hoeffding inequality gives $\mathbb P(|T_K/K-\mathbb E_\pi f|>t)\le C e^{-\kappa K}$ for each fixed $t>0$, with $\kappa>0$ depending on the window, score and tolerance. Omitting a fixed number of extra end levels changes the average by $O(1/K)$. The same estimate applies to the bad-boundary indicator. Given the ancestor type, at most forty depth-$r$ paths give a bad boundary, each with probability at most $\beta\Lambda^{-r}$. Hence $\mathbb E_\pi I\le40\beta\Lambda^{-r}$.
+
+The bounded likelihood ratio transfers this probability bound to uniform physical bonds in each complete level-$K$ tile. For every start $s$, the midpoints for $M\le n<2M$ form an interval of $M$ consecutive bonds. Charge every intersected tile at full length. Their total length is at most $M+2\max_X\ell_K(X)\le2M$. Thus for a fixed cylinder score and boundary indicator, each with a fixed positive tolerance, the exceptional count is at most $CM e^{-\kappa K}$ uniformly over starts. The entropy comparison uses the actual ends of each chain.
+
+**Order of limits.** For fixed $m,d,h,r$ first let $M\to\infty$. The normalized moment differs from $\mu_{m,d,h,r}=\mathbb E_\pi f_{m,d,h,r}$ by at most
+
+$$
+C_{\rho,m}q^d+C_{\rho,m,d}q^{2h}+40\beta C_{\rho,m}\Lambda^{-r}
+$$
+
+in the following sense. For any positive extra tolerance, the exceptional fraction beyond this error plus the tolerance tends to zero uniformly over starts. Compare two cylinder means to the same actual normalized moment. Their good events eventually intersect even at $s=0$, so their difference is bounded by the sum of the two errors. For fixed $d$, compare to the same actual lag-truncated moment, which removes the first error term $C_{\rho,m}q^d$. The joint limit $\mu_{m,d}$ as $h,r\to\infty$ therefore exists. Comparing to the untruncated moment gives $|\mu_{m,d}-\mu_{m,d'}|\le C_{\rho,m}(q^d+q^{d'})$. This defines a unique $\mu_m=\lim_{d\to\infty}\mu_{m,d}$. Every choice of windows along which all three error terms vanish gives the same limit. For any desired moment tolerance, choose finite $d$, then $h,r$, then take $M\to\infty$. This proves convergence of $K^{-1}\operatorname{Tr}[(Y^*Y)^m]$ to $\mu_m$ in density uniformly over starts.
+
+Write $h_{\rm bin}$ for the binary entropy with natural logarithms. Use $\varphi(z)=h_{\rm bin}((1+\sqrt{1-z^2})/2)$ on $0\le z\le1$, extended constantly above one. The actual even chain is invertible and $P_-=(1-\operatorname{sgn}H)/2$, so the occupied cross block is $-Z/2$ and the compressed occupancy $C_Q=QP_-Q$ has $C_Q(1-C_Q)=ZZ^*/4$. Thus $E_s(n)=\sum_i\varphi(\sigma_i(Z))$. The 1-Lipschitz bound for $\varphi$ and trace-norm variation of singular values give an $O_\rho(1)$ error on replacing this sum by $\sum_i\varphi(\sigma_i(Y))$. The spectral variable of the moments above is the **squared singular value of the sign cross block**. Occupied-cross moments acquire a factor $4^{-m}$.
+
+The mass recursion permits $B_\rho=\exp[10\rho^6/(\gamma(1-\rho^4))]$, which bounds $\prod_{j\ge0}(1+10\rho^{4j+6}/\gamma)$. Each overlap entry is bounded by $\sqrt{B_\rho}q^{|k-l|}$, so the block row sums place the spectrum of $Y^*Y$ in $[0,B_*]$ with $B_*=[7\sqrt{B_\rho}(1+q)/(1-q)]^2$. Choose polynomials $P_\nu(y)=\sum_{m\ge1}p_{\nu m}y^m$ converging uniformly to $y\mapsto\varphi(\sqrt y)$ on $[0,B_*]$, with errors $\delta_\nu\to0$. Subtracting the value at zero from ordinary uniform approximants gives the required zero constant term. Since $\operatorname{rank}Y\le7K$, the normalized trace error is at most $7\delta_\nu$ and zero eigenvalues contribute nothing. Comparing two polynomial traces on the same actual model and taking their density limits shows that $\sum_m p_{\nu m}\mu_m$ is Cauchy with limit independent of the approximants. The coefficient is
+
+$$
+c(\rho)=\frac1{\log\Lambda}\lim_{\nu\to\infty}\sum_{m\ge1}p_{\nu m}\mu_m.
+$$
+
+Fix $\rho,\varepsilon$ and choose the polynomial so that the normalized trace error and the coefficient approximation error in units of $K$ are each less than $\varepsilon\log\Lambda/8$. For the finitely many nonzero coefficients $p_{\nu m}$, choose $d$, then $h,r$, then positive score and indicator tolerances so that the total moment error weighted by $|p_{\nu m}|$ sums to less than $\varepsilon\log\Lambda/4$. The deterministic comparison and the successive limits of the cylinder means allow these choices. All windows are now fixed. For large $M$ the uniform $o(1)$ comparison error, the $O_\rho(1)/K$ physical-to-model error and the error from changing the denominator using $\log n=K\log\Lambda+O(1)$ fit within the remaining tolerance. Take the union of the exceptional sets for these finitely many scores and indicators and the smallest of their exponents $\kappa$. Since $K=\log_\Lambda M+O(1)$, one may take $\eta=\min\{1/2,\kappa/\log\Lambda\}$. This gives the first counting bound. The preceding typical logarithmic lower bound gives $c(\rho)>0$. For the second bound, sum over $[2^j,2^{j+1})$, charging the last window at full length. As $\eta<1$, the geometric sum is $O_{\rho,\varepsilon}(x^{1-\eta})$. The same upper bound holds on restricting to either half-length parity. For each fixed start a diagonal choice of decreasing tolerances on sufficiently late windows also gives a set of half-lengths of natural density one along which the normalized entropy converges to $c(\rho)$.
+
+**Lower-tail witnesses in every length window.** Use the same $K$. The midpoint bond interval $[s+M-1,s+2M-2]$ begins beyond the initial prefix of length less than $3\Lambda^K$. Skip any tile cut by the left endpoint. The next two complete tiles include an $R^K(A)$ since every non-$A$ letter of $W$ is immediately followed by $A$. The three tiles together have length less than $6\Lambda^K<M$. In the $A$ tile, independently taking child $4$ or $8$ at every level gives $2^K$ distinct midpoint bonds. Each midpoint has $n-1\ge M-1$ physical bonds on either side, so the entire tile of length less than $2\Lambda^K$ fits in the chain. Also $2n=O(\Lambda^K)$. The level-by-level decoupling and the full-chain low-frequency trace estimate of the bounded-midpoint proof therefore give the same bound $E_s(n)\le C_\rho$ on every selected address. For $0<\varepsilon<c(\rho)$ and sufficiently large $M$, each has $E_s(n)/\log n<c(\rho)-\varepsilon$. The lower bound follows from $2^K\asymp M^{\log 2/\log\Lambda}$. [@rem-ch39-p2e-tribonacci-bounded-midpoints]
+
+For thresholds between the typical coefficient and either extreme, a constrained entropy rate determines the counting exponent in each length window. For an integer half-length chosen uniformly from $[M,2M)$, the fluctuations around $c(\rho)\log n$ have scale $\sqrt{\log n}$ and a Gaussian limit of positive variance, uniformly in the chain start. [@rem-ch39-p2e-tribonacci-midpoint-clt] The scalar integral in [Appendix O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md) evaluates the typical coefficient with a geometric truncation bound. A finite elementary expression remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::
