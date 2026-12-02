@@ -1,0 +1,155 @@
+# Recovery and Sampling of Nyman Multiplicity Weights {#sec-appm-nyman-multiplicity-sampling}
+
+Use the notation for the cutoff and Poisson energy in [Appendix M](appendix-m.md). Here the Poisson scale is fixed, and the coefficient across continuous weights is used to recover multiplicity information.
+
+**Continuous weights and recovery by multiplicity.** Vary the weight continuously between the two endpoints. For $k\in[0,1]$ put $\beta=1-k$ and consider the squared error of $x^{-\beta\epsilon}f_{2\epsilon}+\chi$. The critical-line Mellin transform of the finite synthesis uses $s_0-\beta\epsilon$, and for $(1+k)\epsilon<1/2$ its Möbius sum converges to $1/\zeta(s_0+(2-\beta)\epsilon)$. [The Riesz cutoff rate for continuous weights](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight) gives one constant $K_{\epsilon,b}$ for each fixed $0<b<\epsilon\le1/4$. After multiplication by $x^{k\epsilon}$, the finite Riesz synthesis and the infinite synthesis both belong to $L^2(dx)$ on the positive half-line. Their squared distance is at most $K_{\epsilon,b}X^{-2b}$ for every $k\in[0,1]$ and $X>0$. The multiplier is at most one on $0<x\le1$. On $x>1$, the Riesz loss at term $n$ is $\min(1,n/X)$, which accounts for the bias on retained terms and for the omitted tail. The bound $(n/X)^b$ controls both contributions. [The Mellin limit theorem](lean:D5/S3/Weil/Analytic/NymanMellinArithmetic.actual_mellin_limit) applies for $0<\epsilon\le1/4$ and every $k\in[0,1]$. The same Riesz cutoffs converge strongly on the half-line and give a pointwise limit on the frequency side when $(1+k)\epsilon<1/2$. An almost-everywhere convergent subsequence identifies that pointwise limit with the Fourier transform after logarithmic half-density transport, evaluated at $-t/(2\pi)$. At $(\epsilon,k)=(1/4,1)$ the strong limit in the weight parameter identifies the quotient away from the single pole frequency $t=0$, which has measure zero. Adding $\chi$ gives the symbol
+
+$$
+\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
+{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
+$$
+
+The completed zeta ratio is $\overline{B_\epsilon(t+ik\epsilon)}$. Apply the completion-factor estimate above at $s_-=s_0-(1-k)\epsilon$ and $s_+=s_0+(1+k)\epsilon$. For $0\le\epsilon\le1/8$, the same $K$ bounds the norm correction by $K\epsilon$ for all $k\in[0,1]$. [The squared-norm identity](lean:D5/S3/Weil/Analytic/NymanMellinArithmetic.arithmetic_residual_norm_sq) integrates the squared modulus of this symbol against $dt/(2\pi)$. In the comparison with the completed quotient, the factor $|s_0|^{-2}$ converts this measure to the Cauchy density of scale $a=1/2$. For any fixed $a>0$, let $S_1=\sum_\gamma m_\gamma P_a(\gamma)$. The first term of the Poisson identity is $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$ uniformly in $k$.
+
+The factor at $\gamma$ in the squared-modulus product is
+$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$.
+Set $t=\gamma+(1+k)\epsilon u$ and put
+
+$$
+r=\frac{4k}{(1+k)^2},\qquad
+F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
+G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du .
+$$
+
+[The Poisson energy identity at general height](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy) applies to a nonnegative shift $\epsilon$ and height $y$ with $h=y+\epsilon>0$, at a fixed nonnegative Cauchy scale $a$. At each signed ordinate $\gamma$, the squared-modulus product has factor $((t-\gamma)^2+(y-\epsilon)^2)/((t-\gamma)^2+h^2)$ raised to the analytic multiplicity. Here $y=k\epsilon$ and $h=(1+k)\epsilon$, so the ratio $\lambda=y/h=k/(1+k)$ gives depth $4\lambda(1-\lambda)=4k/(1+k)^2$.
+
+[The uniform first-order energy of the actual shifted quotient](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order) gives the limit of the Poisson energy $E_a(h,\lambda)$ divided by $h$ as $h\to0^+$, uniformly in $\lambda\in[0,1]$. At each fixed $a>0$ the limit is $4\pi(1-\lambda)S_1-G(4\lambda(1-\lambda))$. At $a=0$ the measure is Dirac at zero and the uniform limit is zero. Since $h/\epsilon=1+k$ lies between one and two, normalization by $\epsilon$ preserves uniformity in $k\in[0,1]$. At $a=1/2$, [the half-line coefficient theorem](lean:D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.weighted_nyman_halfline_first_order) transfers this limit to the actual arithmetic residual. [The energy difference estimate](lean:D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.halfline_poisson_gap_uniform_little_o) gives $o(\epsilon^{3/2})$ uniformly in $k$ for the difference of the squared half-line norm and the shifted $\xi$ energy. The comparison uses $0<\epsilon\le1/8$ and the centered Cauchy measure at $a=1/2$. Away from the zero ordinates, the completed residual divided by $\sqrt\epsilon$ tends to zero. Its bounded $L^2$ norm and the fixed $L^2$ majorant for the normalized completion correction control the cross term. With $S_1$ and $G$ at this scale, the half-line limit reads
+
+$$
+\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
+=\epsilon C(k)+o(\epsilon),\qquad
+C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
+$$
+
+The value $C(0)$ gives $S_1$. The map $k\mapsto r$ is a strictly increasing bijection on $[0,1]$, so the full curve gives $G$. Substituting $y=r/(1+u^2)$ on the positive half-axis gives the Abel integral
+
+$$
+\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
+\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
+=\pi\int_0^z F(y)y^{-3/2}\,dy .
+$$
+
+The first identity holds for $0<r\leq1$. In the second, take $0<z\leq1$ and write $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$. The weights are nonnegative and have finite first moment $\sum_{m\ge1}mW_m=S_1$. The bound $0\le F(y)\le S_1y$ controls the weighted input by $S_1y^{-1/2}$. The two integrations can then be interchanged, and the middle integral is $\mathrm B(1/2,1/2)=\pi$. [Abel composition for the multiplicity profile](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition) Differentiation recovers $F(z)$ for $0<z<1$, and continuity gives $F(1)$. For $0<q<1$, the generating series is $F(1)-F(1-q)=\sum_{m\ge1}W_mq^m$. To compare two sequences, cancel the lower terms already known to agree, divide by the lowest remaining power, and let $q\to0^+$. The finite first moments ensure that the higher-order tail goes to zero after division. Thus any two nonnegative weight sequences with finite first moments that give the same $C(k)$ for every $k\in[0,1]$ agree at every multiplicity. At a fixed positive Poisson scale $a$, this determines the corresponding weights $W_m$. [Uniqueness from the complete coefficient curve](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq)
+
+**Exact sampling with a known multiplicity bound.** Fix $M\ge1$ and let the real weights be supported on $1,\ldots,M$. Then $F(y)=\sum_{j=1}^M f_jy^j$ with $f_1=S_1$. Integrating the terms over the real line gives the polynomial $G(r)/r=\sum_{j=1}^M f_j I_j r^{j-1}$, where $I_j=\int_{\mathbb R}(1+u^2)^{-j}\,du>0$. Its constant term is $\pi S_1$, determined by $C(0)$. Any $M-1$ distinct parameters in $(0,1]$ supply values at $M-1$ distinct positive depths. Interpolation determines all $f_j$, and the positive-degree coefficients of $F(1)-F(1-q)$ are the original weights. When $M=1$, the reading at zero suffices. [Uniqueness from samples including zero](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.anchored_samples_identify)
+
+For any fixed set of fewer than $M$ samples, the linear map from weights to readings has a nonzero kernel vector. Its positive and negative parts give distinct nonnegative weights with identical readings. The lower bound allows the total mass to vary. [Collision with too few samples](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) These statements use exact readings. Error bounds for noisy readings depend on the sample locations.
+
+**Noise when the positive depths shrink toward the anchor.** Fix $M\ge2$ and distinct $z_1,\ldots,z_{M-1}\in(0,1]$. With the anchor at $k_0=0$, choose the positive sample locations by $r_i=t z_i$, $0<t\le1$, and let $L(t)$ map the real weight vector to the $M$ original readings. Write $\beta_i=(z_i^2\prod_{h\ne i}(z_i-z_h))^{-1}$, with the product over other positive nodes. As $t\downarrow0$, the scaled inverse $t^M L(t)^{-1}$ converges to the rank-one map
+
+$$
+R(a)_m=\frac{(-1)^{m+1}\binom{M}{m}}{I_M}
+\sum_{i=1}^{M-1}\beta_i(a_0-a_i),\qquad 1\le m\le M.
+$$
+
+The proof interpolates $\sum_{j=1}^M I_jt^jf_j X^{j-1}$ at $0,z_1,\ldots,z_{M-1}$. The anchor gives the value $t a_0/4$ and the positive nodes give $(a_0-a_i)/((1+k_i)z_i)$. After scaling the recovered weights by $t^M$, the terms from the lower profile coefficients tend to zero, leaving the divided difference of highest order. [Scaled inverse limit](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.scaled_inverse_tendsto) · [Rank of the limit](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.limitingMatrix_rank)
+
+With maximum norms in the reading and weight spaces, the worst-case amplification of arbitrary signed reading errors satisfies
+
+$$
+\lim_{t\downarrow0}t^M\|L(t)^{-1}\|_{\infty\to\infty}
+=\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}
+\left(\left|\sum_i\beta_i\right|+\sum_i|\beta_i|\right)>0.
+$$
+
+The first term in parentheses measures the anchor's contribution. For $M=2$, substituting $I_2=\pi/2$ and $\beta_1=1/z_1^2$ gives $8/(\pi z_1^2)$. The bound $M$ and the depth ratios are fixed, and the errors are measured on the original coefficient readings. [Exact amplification constant](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
+
+**Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
+
+Order the sample locations and keep their readings in the same order. Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is
+
+$$
+\frac{C(k)}{(1+k)r^2}=\pi f_1 H(r)-\sum_{j=2}^M f_j I_j r^{j-2},\qquad H(r)=\frac{(1+\sqrt{1-r})^2}{r^2}.
+$$
+
+For known $M$, the coefficients on the right determine the weights and vice versa. At $M=1$ only the positive function $H$ remains. For $M\ge2$, the fixed design identifies all weights exactly when the coefficient of $r^{M-1}$ in the Lagrange interpolant of $H$ is nonzero. A vanishing coefficient leaves an interpolant of degree at most $M-2$, which gives a linear dependence of the columns. [Rank criterion for positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_injective_iff) · [Divided differences in the DLMF](https://dlmf.nist.gov/3.3.E35)
+
+For even $M$, its derivative of order $M-1$ is strictly negative on $(0,1)$. Repeated Rolle steps prevent a polynomial of degree at most $M-2$ from matching $H$ at $M$ distinct depths. The first step needs continuity at the endpoints, which allows $k=1$. For odd $M\ge3$, the derivative of that order is positive near depth zero and negative near depth one. Interpolate linearly between two strictly increasing tuples of positive depths, one in each region. Every intermediate tuple remains strictly increasing. The coefficient of degree $M-1$ in the interpolant changes sign, so it vanishes at some tuple of distinct depths. At that design there is a nonzero kernel vector. Its positive and negative parts give the two nonnegative weight vectors.
+
+**When three samples suffice.** For a multiplicity bound of three, let $a<b<c$ be the images of the three distinct parameters $k\in[0,1]$ under $t=k/(1+k)$. Dividing each reading by the positive factor $1-t$ and applying invertible column operations gives the matrix rows $(1,t^2,t^3(1-t))$. The determinant of this evaluation matrix factors as
+
+$$
+(b-a)(c-a)(c-b)\bigl[ab+ac+bc-(a+b)(a+c)(b+c)\bigr].
+$$
+
+The three exact readings distinguish all nonnegative weights precisely when the bracket is nonzero. At $k=26/79,13/22,52/53$, the rescaled triple is $(a,b,c)=(26,39,52)/105$, and both expressions in the bracket equal $4394/11025$. The positive and negative parts of a nonzero kernel vector then give distinct nonnegative weights with the same three readings and unrestricted total mass. [Criterion for three samples](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
+
+**Translating an odd sampling grid.** Let $M\ge3$ be odd and fix offsets $0=u_0<\cdots<u_{M-1}<1$. Write $b=1-u_{M-1}$. For $0<t\le b$ the depths are $r_i=t+u_i$ and the positive sampling parameters are $k_i=(1-\sqrt{1-r_i})/(1+\sqrt{1-r_i})$. Let $D(t)$ be the coefficient of $r^{M-1}$ in the Lagrange interpolant of $H(r)=(1+\sqrt{1-r})^2/r^2$ at these depths. The $M$ exact readings determine every real weight vector supported on $\{1,\ldots,M\}$ precisely when $D(t)\ne0$. At a zero, the positive and negative parts of a nonzero kernel vector give a collision with unrestricted total mass. [Classification of translated grids](lean:D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient.translated_sampling_classification)
+
+All denominators $\prod_{j\ne i}(r_i-r_j)$ in the divided difference stay fixed under translation. Its derivative is the divided difference of $H'$ and is bounded above by $-2M$ through the order-$M$ derivative of $H$. Continuity extends the resulting secant bound to $t=b$. As $t\to0^+$ the first node produces a positive pole, while the other terms stay finite. Thus $D(b)>0$ gives no singular translate, $D(b)=0$ gives a unique singular translate at $b$, and $D(b)<0$ gives a unique singular translate in $(0,b)$. If $c$ is that translate, then $|D(t)|\ge2M|t-c|$ throughout $(0,b]$. Converting this coefficient estimate into a bound for noisy weight recovery requires control of the full inverse sampling map. [Divided differences and derivatives](https://dlmf.nist.gov/3.3.E36)
+
+Finite inversion here uses a known multiplicity bound and exact readings. For the actual zeros, the frozen classical Riemann Hypothesis theorem gives their critical-line location. Applying any finite-design criterion requires that the multiplicities lie within the chosen bound. [Critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+**Sharp amplification rates for fixed finite grids.** Take any $M\ge2$ and offsets $0=u_0<\cdots<u_{M-1}<1$. Define $b$, $r_i$, $k_i$ and $D(t)$ as above. Keep the offsets fixed and write $A_t w=(C_w(k_i))_i$ for the map from the $M$ real multiplicity weights to the $M$ readings. Give both spaces the maximum norm. At a regular translate, $\|A_t^{-1}\|_{\infty\to\infty}$ is the largest weight error per unit reading error when the reading error may have either sign.
+
+Let $K_t$ interpolate $H$ and let $N_{t,y}$ interpolate the normalized values $y_i/((1+k_i)r_i^2)$, both at the translated depths. Write $L_t(y)=[r^{M-1}]N_{t,y}$. Let $T$ send the original weights to the coefficients of the polynomial $G(r)/r$ defined above. The scaled inverse satisfies
+$$
+D(t)\,T(A_t^{-1}y)
+=L_t(y)(1+rK_t(r))-D(t)rN_{t,y}(r).
+$$
+Here we write $T(A_t^{-1}y)$ as its polynomial. The coefficient of degree $M$ cancels. If $D(c)=0$, taking the limit along regular admissible translates gives the rank-one map $y\mapsto L_c(y) T^{-1}(1+rK_c(r))$ in operator norm. The direction is nonzero because its polynomial has constant coefficient one. The functional is nonzero because the readings $y_i=(1+k_i)r_i^2 r_i^{M-1}$ give $L_c(y)=1$ at $c$. This limit and the two-sided inverse formula apply to each fixed array with $M\ge 2$ and a singular admissible translate. [Rank-one limit of the scaled sampling inverse](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_scaled_inverse_limit)
+
+For an odd grid and $0<c<b$, $|t-c|\,\|A_t^{-1}\|_{\infty\to\infty}$ tends to a finite positive constant from both sides. The constant is the norm of the rank-one map divided by $|D'(c)|$. If $D(b)=0$, the largest depth equals one at $b$. Set $s=\sqrt{b-t}$. At the last node $H(1-s^2)=(1-s)^{-2}$, whose derivative at $s=0$ is two. The other depths change by $s^2$ and contribute zero to this derivative. Consequently
+$$
+\lim_{t\uparrow b}\frac{D(t)-D(b)}{\sqrt{b-t}}
+=\frac{2}{\prod_{j<M-1}(u_{M-1}-u_j)}>0.
+$$
+Thus $\sqrt{b-t}\,\|A_t^{-1}\|_{\infty\to\infty}$ tends to a finite positive constant from the left, given by the norm of the rank-one map divided by this coefficient. The constants are local to the fixed support and offsets. Applying these rates to readings from the actual zeta zeros requires an independently established multiplicity bound. [Interior rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_interior_inverse_norm) · [Square-root coefficient](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_sqrt_slope) · [Endpoint rate](lean:D5/S3/Analytic/ShiftedXiPoisson/NymanEndpointSamplingStability.translated_endpoint_inverse_norm)
+
+**Error amplification in the inverse.** Apply the observation law to nonnegative multiplicity weights. For an integer $n\ge2$, set $\lambda=2/n$ and give both distributions a common mass $1-\lambda$ at $m=1$. Place the remaining mass $\lambda$ at $m=1+J$, where $J$ is binomial with parameters $(n,1/2)$. The first distribution conditions on odd $J$ and the second on even $J$. The binomial identities give $\mathbb E J=n/2$ under each condition, so both distributions have total mass one and first moment two. Their parity parts have disjoint support, giving first-moment weighted distance $2+4/n$. In the generating functions with $z=1-y$, the difference comes from $z(1-z)^n$, so $F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n$.
+
+Write $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$. Substituting $y=r/(1+u^2)$ gives the $G$ difference $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$. The beta integral gives $I_{n+1}/I_n=1-1/(2n)$. For $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$, the unweighted endpoint is exactly
+
+$$
+\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
+\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
+$$
+
+Set $x=n(1-r)$. Using $1+k=2/(1+\sqrt{1-r})$, for $x\in[0,n]$ we get
+
+$$
+\frac{\Delta_n(k)}{\Delta_n(1)}
+=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
+\le (1+2x)e^{-x}\le 2/\sqrt e.
+$$
+
+At $x=1/2$ the left side tends to $2/\sqrt e$. Thus the uniform distance of the curves is asymptotic to $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$. These two abstract weights show that the inverse for general multiplicity weights lacks uniform continuity in the first-moment weighted distance even with total mass and first moment fixed. [Manual derivation and review](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)
+
+A higher moment bound still permits two weight sequences with exponentially close readings. Fix an integer $q\ge2$. Take $n\ge2$ and $\lambda=(2n)^{-q}$, and assign the common mass $1-\lambda$ to multiplicity one. Assign the remaining mass to $n+J$ under the two conditional laws of $J\sim\mathrm{Bin}(n,1/2)$, given even and odd parity of $J$. Both conditional laws have mass one and $\mathbb E J=n/2$. The mixtures therefore have equal first moments, and each has $q$-th moment at most $1-\lambda+\lambda(2n)^q=2-\lambda$. The tails occupy disjoint multiplicities, so the first-moment weighted distance is exactly $3n\lambda$.
+
+The difference of the two conditional generating functions is $2^{1-n}z^n(1-z)^n$. Substituting $z=1-y$ gives the absolute profile difference $\lambda 2^{1-n}[y(1-y)]^n$. The bounds $y(1-y)\le 1/4$ and $y(1-y)\le y$ give a profile gap of at most $\lambda 8^{1-n}y$. In the full-line integral, $y=r/(1+u^2)$ with $0\le r\le1$, so the gap between the integrals is at most $\pi\lambda 8^{1-n}$. Equal first moments cancel the constant term. Multiplying by $1+k\le2$ gives $\|C_w-C_v\|_\infty\le2\pi\lambda 8^{1-n}$. [Frozen witness theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability)
+
+For an error tolerance $\delta$, choose $n$ proportional to $\log(1/\delta)$. The examples give a lower inverse modulus at least of order $(\log(1/\delta))^{1-q}$ and rule out a uniform Hölder inverse of any positive exponent on this class. The first moments agree within each pair, and their common value can vary with $n$. This result concerns abstract multiplicity weights. An application to actual zeros also requires a realization of the multiplicity distributions.
+
+**Logarithmic stability under a joint moment cap.** Fix an integer $q\ge1$. Let $w,v$ be nonnegative weights on the positive multiplicities, with summable $q$-th moments whose sum is at most four. There is a constant $A_q>0$ depending only on $q$ such that, for any $0<\delta<1$, the uniform curve error $\|C_w-C_v\|_\infty\le\delta$ implies
+$$
+\sum_{m\ge1}m|w_m-v_m|\le \min\{4,A_q[\log(1/\delta)]^{1-q}\}.
+$$
+The two masses and first moments may differ. For $q=1$ the estimate is a constant bound. For $q\ge2$ it tends to zero as the tolerance decreases. On the smaller class of probability weights with each moment at most two, the parity construction and this upper bound give the same logarithmic order. [Frozen logarithmic stability theorem](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentStability.bounded_moment_coefficient_stability)
+
+Write $f=F_w-F_v$ and $g=G_w-G_v$. The reading at $k=0$ gives $4\pi$ times the difference of first moments. Subtracting this contribution from the curve difference bounds $|g(r)|$ by $2\delta$ at every depth. The first moments sum to at most four, and $0\le F_w(y)\le yS_1(w)$ gives the second bound $|g(r)|\le 4\pi r$. Take the geometric mean of the two bounds and apply Abel composition. Its denominator $r\sqrt{z-r}$ cancels the factor $\sqrt r$ in the geometric mean, leaving the kernel $1/\sqrt{r(z-r)}$ of integral $\pi$. Thus for $0<z\le1$,
+$$
+\left|\int_0^z f(y)y^{-3/2}\,dy\right|\le\sqrt{8\pi\delta}.
+$$
+
+For $z\in[3/4,1]$, average to the left over an interval of length $h$, with $0<h\le1/2$. The sum of the first moments bounds the variation of $f$, so the values on that interval differ from $f(z)$ by at most $4h$. The weight $y^{-3/2}$ is at least one on the interval. The difference of the two primitive values then gives $|f(z)|\le 2\sqrt{8\pi\delta}/h+4h$. For small tolerances, taking $h=\delta^{1/4}$ controls the profile uniformly, including at $z=1$.
+
+The profile difference gives $\sum_{m\ge1}(w_m-v_m)t^m=f(1)-f(1-t)$. The uniform profile bound applies at both points. Truncate after $2N$ terms. On $0\le t\le1/100$ the discarded terms have combined absolute value at most $4(1/100)^{2N+1}$. After an affine change to $[-1,1]$, the Chebyshev endpoint derivative bound controls the coefficients at the original origin. For the first $N$ terms the contribution of truncation remains exponentially small. For small tolerances, choosing $N$ proportional to $\log(1/\delta)$ controls the contribution of the observation error to those terms. The higher moments bound the remaining first-moment weighted distance by $4/(N+1)^{q-1}$. At larger tolerances the first moments bound the full weighted distance by four.
+
+The estimate uses the full observation interval, including $k=0$. Applying the upper bound to actual zeros requires checking the higher moment bound for the chosen weights. Transferring the lower bound also requires a realization of its witness weights.
+
+**Prescribing the first moment.** For an integer $q\ge2$, take probability weights on the positive integer multiplicities with $q$-th moment at most two. The feasible first moments $s$ form the interval $[1,1+(2^q-1)^{-1}]$. For every positive integer $m$, the secant inequality $m^q\ge1+(2^q-1)(m-1)$ holds and is strict for $m\ge3$. Summing against the weights gives the upper endpoint. Masses $2-s$ and $s-1$ on multiplicities one and two realize every value in the interval. At the lower endpoint all mass lies at multiplicity one. At the upper endpoint the secant inequality must be an equality, so the two-point law is unique there as well. [Feasible interval](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_mean_iff) · [Endpoint uniqueness](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_endpoint_unique)
+
+Fix an interior $s$ and put $t=(2^q-1)(s-1)$ and $\tau=\min(t,1-t)/2$. For each integer $n\ge2$, use the parity witnesses above and write $u=(2^q-1)(s_n-1)\in[0,1]$ for their normalized first moment. Keep a fraction $\tau$ of each witness and fill the remaining mass with a common two-point law of normalized first moment $(t-\tau u)/(1-\tau)$. This value lies in $[0,1]$. The mixtures have first moment exactly $s$, are supported on $m\le2n$, and each has $q$-th moment at most $2-(1-t)/2-\tau/(2n)^q$. The common part cancels in the difference of the weights. Their first-moment weighted distance is exactly $3n\tau/(2n)^q$ and their full-curve discrepancy is at most $2\pi\tau/((2n)^q8^{n-1})$. [Instability at a prescribed first moment](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability)
+
+For fixed $q,s$ the fraction $\tau$ is positive and independent of $n$, so the upper and lower bounds still give the order $(\log(1/\delta))^{1-q}$ at each interior mean. The inverse modulus is zero within either endpoint class because that class contains a single weight sequence. The result concerns abstract probability weights. Whether actual zeros can realize the witness weights remains open.

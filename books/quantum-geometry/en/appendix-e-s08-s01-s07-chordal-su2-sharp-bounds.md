@@ -194,7 +194,7 @@ At each insertion there are at most $4$ candidates. Their affine span has dimens
 
 ## E.8.1.7.5 Current Bounds and Estimates Awaiting Formalization
 
-For chordal graphs made of tetrahedra sharing one edge, the sharp coefficients for finite page counts approach the prescribed-edge coefficient from below. See [Appendix E.8.1.15.7](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books).
+For chordal graphs made of tetrahedra sharing one edge, the sharp coefficients for finite page counts approach the prescribed-edge coefficient from below. See [Appendix E.8.1.16.7](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books).
 
 The optimal uniform coefficient remains open. Estimates beyond the results in this section include the universal upper coefficient $3.44569$ and the finite-curvature lower coefficient on the fourth power of a path $P_{2000}^4$, namely $1.241>\sqrt{3/2}$. For clique sizes at most $5$ and $6$, respectively, the upper coefficients are $\pi/\arccos(1/3)$ and $2\arccos(-1/4)/\arccos(1/6)$. These bounds and the tangent lower bound for the width-$4$ path-power family are proved in [Appendix E.8.1.9](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md#sec-appe-hilbert-reversal-circle-su2).
 
