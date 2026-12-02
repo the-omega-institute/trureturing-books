@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "947c989078688061417e391c92ef802ddd968d2b",
-  "pinned_at": "2026-12-02T21:12:51Z",
+  "commit": "a8466f5366a9955e26d34cf911d55e9c644ce3c8",
+  "pinned_at": "2026-12-02T22:32:24Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1560,6 +1560,45 @@
       "line": 413,
       "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)"
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_endpoint_unique": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityFixedMean.admissible_endpoint_unique",
+      "kind": "theorem",
+      "statement_id": "sha256:1446041b49c7dcb3873b4f263f8168d683d94632ea07f23f2704969168c1e5cf",
+      "line": 264,
+      "signature": "theorem admissible_endpoint_unique (q : ℕ) (hq : 2 ≤ q) (s : ℝ) (hs : s = 1 ∨ s = 1 + ((2 : ℝ) ^ q - 1)⁻¹) : ∃! w, admissibleAtMean q s w",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.admissible_mean_iff": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityFixedMean.admissible_mean_iff",
+      "kind": "theorem",
+      "statement_id": "sha256:1446041b49c7dcb3873b4f263f8168d683d94632ea07f23f2704969168c1e5cf",
+      "line": 219,
+      "signature": "theorem admissible_mean_iff (q : ℕ) (hq : 2 ≤ q) (s : ℝ) : (∃ w, admissibleAtMean q s w) ↔ s ∈ Set.Icc 1 (1 + ((2 : ℝ) ^ q - 1)⁻¹)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean.fixed_mean_coefficient_instability": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityFixedMean",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityFixedMean.fixed_mean_coefficient_instability",
+      "kind": "theorem",
+      "statement_id": "sha256:1446041b49c7dcb3873b4f263f8168d683d94632ea07f23f2704969168c1e5cf",
+      "line": 337,
+      "signature": "theorem fixed_mean_coefficient_instability (q : ℕ) (hq : 2 ≤ q) (s : ℝ) (hs₀ : 1 < s) (hs₁ : s < 1 + ((2 : ℝ) ^ q - 1)⁻¹) : ∃ τ : ℝ, 0 < τ ∧ τ < 1 ∧ τ = min (((2 : ℝ) ^ q - 1) * (s - 1)) (1 - ((2 : ℝ) ^ q - 1) * (s - 1)) / 2 ∧ ∀ n : ℕ, 2 ≤ n → ∃ w v : ℕ → ℝ, admissibleAtMean q s w ∧ admissibleAtMean q s v ∧ (∑' i : ℕ, (i + 1 : ℝ) ^ q * w i) ≤ 2 - (1 - ((2 : ℝ) ^ q - 1) * (s - 1)) / 2 - τ / ((2 * n : ℕ) : ℝ) ^ q ∧ (∑' i : ℕ, (i + 1 : ℝ) ^ q * v i) ≤ 2 - (1 - ((2 : ℝ) ^ q - 1) * (s - 1)) / 2 - τ / ((2 * n : ℕ) : ℝ) ^ q ∧ (∀ i, 2 * n ≤ i → w i = 0 ∧ v i = 0) ∧ (∑' i : ℕ, (i + 1 : ℝ) * |w i - v i|",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityInversion.weights_eq_of_coefficient_eq",
@@ -1721,7 +1760,7 @@
       "module": "D5/S3/Analytic/ShiftedXiPoisson/TranslatedSamplingCoefficient",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.TranslatedSamplingCoefficient.translated_sampling_classification",
       "kind": "theorem",
-      "statement_id": "sha256:102b8cb9d4406ba554bf2822c32214403e0d07911396495a92330f64aeb1f4de",
+      "statement_id": "sha256:e29f157f0bf104c3d96691b60ce74a518a73682da3780548b83c5d669af19cea",
       "line": 294,
       "signature": "theorem translated_sampling_classification (n : ℕ) (hn : Even (n + 1)) (u : Fin (n + 2) → ℝ) (hmono : StrictMono u) (hzero : u 0 = 0) (hmax : u (Fin.last (n + 1)) < 1) : let b"
     },
@@ -32106,7 +32145,7 @@
       "module": "D5/S3/Weil/Mertens/IntegratedExplicit/CompleteMangoldtAtOne",
       "name": "D5.S3.Weil.Mertens.IntegratedExplicit.CompleteMangoldtAtOne.completed_disk_cauchy",
       "kind": "theorem",
-      "statement_id": "sha256:e7c0b03e103d2e39753158108dde5c0308827597cc17266242089e0009c9e37d",
+      "statement_id": "sha256:1d2a4ecc8dc4b3c9c835ef233135c41bd3f10014b73a4d00f8420ea1433d4dc4",
       "line": 127,
       "signature": "theorem completed_disk_cauchy : let F"
     },
