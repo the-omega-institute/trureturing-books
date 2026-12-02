@@ -335,6 +335,29 @@ $$
 
 若改用实际零点制备，就从有限高度窗按解析重数抽取一枚纵标，按两种假设分别读深度一或二的六素数门词，并在两个输入上重用同一门词。以经典 RH 为输入，[有限窗门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)给出这两种门词分布与其均匀模型的总变差 $O(1/H+1/\log T)$，其中 $H$ 是窗的带宽。读出与同一个容许噪声核都压缩总变差，所以最优等先验成功率及其在误差预算内的最坏值，与均匀模型相差至多同阶。
 
+## 周期水平直角回路何时容许非恒定相位？ {#ou-cyclic-right-phase-rigidity}
+
+取单位四元数圆球上的回路，固定 Hopf 映射 $q\mapsto qKq^{-1}$。各段为急角水平弧，角长为 $\alpha_i$，各接点均正交，包括闭合处。使用带符号延拓 $q_{i+n}=\eta q_i$、$\eta\in\{1,-1\}$。记 $U_i$ 为第 $i$ 段的单位纯虚水平方向，令 $U_{i-1}\times U_i=\sigma_iK$、$\lambda_i=\tan\alpha_{i-1}\tan\alpha_i$。体坐标方向直线在 $K^\perp$ 的两条垂直直线间交替，所以 $n$ 为偶数。用实周期相位 $\theta_{i+n}=\theta_i$ 改变提升为 $p_i=q_i e^{\theta_iK}$。Hopf 读出和回返符号保持，相邻新提升间的最短圆球弧可以偏离水平分布。
+
+当相位差绝对值均小于 $\pi/2$ 时，记 $X_i=\tan(\theta_{i+1}-\theta_i)$。相邻测量重叠为 $\cos\alpha_i\cos(\theta_{i+1}-\theta_i)$。理想的相邻两增量之积的实部为 $\cos\alpha_{i-1}\cos\alpha_i$，沿 $K$ 的分量为 $\sigma_i\sin\alpha_{i-1}\sin\alpha_i$。令扰动后的跨两边重叠等于两个相邻重叠的乘积，得到
+
+$$
+X_{i-1}X_i+\sigma_i\lambda_i(X_{i-1}+X_i)=0.
+$$
+
+若有一个 $X_i$ 为零，则零值沿回路传播，得到公共相位。其余情形令 $Y_i=1/X_i$，则 $Y_{i-1}+Y_i=-\sigma_i/\lambda_i$。定义 $a_0=0$，并令 $a_i-a_{i-1}=-(-1)^i\sigma_i/\lambda_i$、$1\le i<n$。于是 $Y_i=(-1)^i(T+a_i)$，闭合处要求 $\sum_{i=0}^{n-1}(-1)^i\sigma_i/\lambda_i=0$。
+
+各主值反正切相位增量之和须为零。取该和的两倍，乘复单位 $\mathrm i$ 后作指数变换，得到
+
+$$
+\prod_i\bigl(T+a_i+\mathrm i(-1)^i\bigr)
+=\prod_i\bigl(T+a_i-\mathrm i(-1)^i\bigr).
+$$
+
+比较虚部为 $+1$ 的根可知，两个乘积作为多项式恒等，当且仅当偶位与奇位的偏移多重集相同。两者相同时，在充分大的 $|T|$ 下反正切增量成对抵消，给出任意小的非恒定周期相位。两个多项式不同时，等式只容许有限个实数 $T$。趋近公共相位则要求 $|T|\to\infty$，所以这种相位族不存在。闭合式与多重集条件合在一起即为判据。若各 $\lambda$ 相同，则 $\lambda a_i$ 的每步为 $\pm1$，所以 $\lambda a_i\equiv i\pmod2$。等角水平直角回路因此在公共相位意义下局部刚性。这也适用于以经典 RH 为输入 [@thm-ou-ch03-imported-rh]、具有同一 Cayley 角长的这类回路。
+
+非等角情形有一个精确圆球例子。令 $K=\mathbf k$，取六个轴 $(\mathbf i,\mathbf j,-\mathbf i,\mathbf j,\mathbf i,-\mathbf j)$，正切依次为 $(t,(2t)^{-1},2t,(2t)^{-1},t,t^{-1})$。偏移为 $(0,2,1,0,2,1)$，且闭合式成立。记 $W$ 为未归一化因子 $1+U_i\tan\alpha_i$ 的乘积。$t=1/8$ 和 $t=1/2$ 时实部均正，$4(\Re W)^2-|W|^2$ 分别为 $-659434929/65536$ 和 $267/2$。连续性给出中间某个参数使 $\Re W/|W|=1/2$。将归一化的六段重复三次，得到十八段负提升回返。全回路的偏移多重集相同，因此非恒定相位族保持所有圆球直角接点。双侧门能否精确实现此例仍为开放问题。
+
 ## 七段正交路径的最小竖向分量 {#ou-seven-leg-sharp-clock}
 
 在圆度量的单位四元数球面上取七段等长急弧，写成 $g_i=\cos\alpha+\sin\alpha\,u_i$，其中 $u_i$ 为单位纯虚四元数。所有循环接点都正交，即 $u_i\cdot u_{i+1}=0$。在左坐标中固定 Hopf 轴 $\mathbf k$。令 $H=\max_i|u_i\cdot\mathbf k|$、$s=\sin(\pi/14)$、$a=\sqrt{s/(1+s)}$ 及 $\phi=\arcsin\sqrt{s}$。射影闭合允许 $g_0\cdots g_6=\pm1$。锐界为 $H\ge a$。在下列三个角上，射影闭合路径恰能取等。
