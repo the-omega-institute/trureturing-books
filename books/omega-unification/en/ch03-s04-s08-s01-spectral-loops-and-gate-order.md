@@ -854,3 +854,5 @@ p_j=\frac{1+2\operatorname{Re}(A\overline{v_j})}{3},
 $$
 
 The design maximizes the smallest amplitude response $|\Delta A|/\|\Delta p\|_2$ over real zero-sum perturbations. To bound this response, subtract their mean $\bar v$ from the three phase columns. The two squared singular values of the resulting real map on the zero-sum plane sum to $\sum_j|v_j-\bar v|^2=3-|\sum_jv_j|^2/3\le3$. The smaller squared value is at most $3/2$. The equilateral setting attains $3/2$ in both directions, giving the stated conversion. Equality requires the three unit phases to have zero sum, so they form an equilateral triangle. All optimal settings therefore satisfy $\theta/5\equiv\pm2\pi/3\pmod{2\pi}$. This criterion concerns errors in calibrated complex amplitude. With finite quadrature counts their sampling variances must be propagated separately.
+
+For the corresponding three-station measurements, see [clock calibration and spectral drift](ch03-s04-s08-s02-clock-cycles-and-reunion.md#mirror-reunion-study-station-spectrum).
