@@ -807,6 +807,18 @@ $$
 $$
 If the lag stays within that range and its error is independent of the origin, the probability of a double hit on $C$ is at least $0.04$. In $74$ independent, identically prepared paired records, the probability of missing every double hit on $C$ is at most $0.96^{74}<0.05$. The threshold bit requires calibrated discrepancy readings, and both times must refer to the same rate history.
 
+<a id="jump-clock-pair-law-triple-witness"></a>
+
+**If all two-time readings have the same law at every lag, is the order of the path segments determined?** `MODEL` Divide one master period into twelve cells indexed modulo $12$. Activate the cells $A=\{0,1,4,6\}$ on one path and $B=\{0,1,3,7\}$ on the other. An active cell runs at arc rates $4/5$ and $3/5$ in successive halves. Every other cell holds the mean reference rate $7/10$. The accumulated discrepancy $F(u)=\int_0^u(v-7/10)$ returns to zero at every cell endpoint and reaches $1/240$ inside an active cell. The schedules use a classical pair of homometric sets in a cyclic group. [Mandereau et al., Figure 1](https://doi.org/10.1080/17459737.2011.608819)
+
+`ARGUED` For each directed cell difference $d$, both schedules have $4$ active starting cells with an active partner at $d=0$, $2$ at $d=6$, and $1$ at every other difference. Their cyclic gap multisets are $\{1,2,3,6\}$ and $\{1,2,4,5\}$, which rules out translation and reflection. Take any real lag $\ell$. Write the uniform origin as $U=(j+z)/12$ with independent uniform cell index $j$ and uniform within-cell position $z$. Conditional on $z$, the second index is shifted by $\lfloor z+12\ell\rfloor$ cells. The difference counts and the common total of four active cells give all four joint probabilities for the two occupancy bits. Thus the entire joint law of $(F(U),F(U+\ell))$ agrees between the two schedules. Any two-time port measurement obtained from these values with the same calibration also agrees at every gain.
+
+All copies and their references have already been phase-aligned at a common cell boundary. The recording clock picks an observation origin on the running preparation without resetting the phases. Use three times from that same anonymous origin, at offsets $0,1/12,4/12$. Exactly one initial cell gives three active cells in $A$, and none does in $B$. Compare each registered copy with its mean-rate reference using independent ideal interferometric detections. Take calibrated gain $\theta=240\pi$, giving conditional dark-port probability $\sin^2(\theta F/2)$. When all three cells are active, they have the same discrepancy, uniformly distributed on $[0,1/240]$ over the cell phase. The clicks are independent given the origin, hence the probabilities of three dark clicks are
+$$
+P_A=\frac1{12}\frac{2}{\pi}\int_0^{\pi/2}\sin^6 z\,dz=\frac5{192},\qquad P_B=0 .
+$$
+For schedule $A$, the probability of observing no triple click in $114$ independent, identically prepared three-time records is below $5\%$. The three-time readout retains the relative timing of the copies. [Coherent port for accumulated discrepancy](#jump-clock-cut-ordinate-maximal-drift)
+
 ### Identifying an ordered rate pair from duration splits {#jump-clock-identify-ordered-pair}
 
 Vary the relative leg durations while keeping the marginal rate law fixed. The resulting reading can distinguish features of the joint preparation.
