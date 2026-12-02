@@ -1,6 +1,6 @@
 # A.3 分章核心复算脚本与证书总索引
 
-下表从 `replay/` 的 1,668 支脚本中精选 34 支最具代表性的核心证书，按全书五卷十五章的逻辑顺序排列。表中每条链接均指向快照提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 下的真实源码，并与 §A.1 中对应专题档案的推导节一一锚定。[模七镜像壳层的十二个法向](appendix-a-complementary-calibration-design.md#ou-seven-chair-shadow-integer-replay) 可在标定附录中用整数复算。 [64 个 Hurwitz 门地址与 36 组有理距离复算](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-distance.py)和[35 对正交射线的秩证书](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-weights.py)均可用 Python 3 标准库独立运行。
+下表从 `replay/` 的 1,668 支脚本中精选 34 支最具代表性的核心证书，按全书五卷十五章的逻辑顺序排列。表中每条链接均指向快照提交 `ba0ac9539cdb641744054bf3a0398494f4cba1c8` 下的真实源码，并与 §A.1 中对应专题档案的推导节一一锚定。[模七镜像壳层的十二个法向](appendix-a-complementary-calibration-design.md#ou-seven-chair-shadow-integer-replay) 可在标定附录中用整数复算。 [64 个 Hurwitz 门地址与 36 组有理距离复算](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-distance.py)和[35 对正交射线的秩证书](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-weights.py)均可用 Python 3 标准库独立运行。 [隐藏切面上的五探针反例](appendix-a-complementary-calibration-design.md#ou-registered-and-hidden-native-cut-probes)给出 792 种选择的整数复算。
 
 | 对应章节 | 脚本文件（永久快照链接） | 计算引擎 | 核验的核心数学结论或边界证书 |
 | :---: | :--- | :---: | :--- |
