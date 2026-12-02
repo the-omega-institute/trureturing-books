@@ -133,7 +133,9 @@ F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
 G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du .
 $$
 
-The individual limits are uniform in $k$ because the loss in the scaled coordinate is bounded by $m_\gamma/(1+u^2)$. The overlaps for a finite set of distinct zeros remain $O(\epsilon^3)$. With $h=(1+k)\epsilon$ and $r=4k/(1+k)^2$, the convolution first bounds the remaining loss integral divided by $\epsilon$ by $4\pi k/(1+k)$ times $\sum_{\rm tail}m_\gamma P_{a+h}(\gamma)$. The uniform bound then gives $4\pi k(1+h/a)/(1+k)$ times $\sum_{\rm tail}m_\gamma P_a(\gamma)$. For $2\epsilon\le a$ this controls the tail uniformly in $k$. Since $h/\epsilon=1+k\in[1,2]$, the uniform first-order limit of the infinite deficit product simultaneously controls the depths $r=4k/(1+k)^2$. Combining this with the written derivation of the shifted quotient and Mellin comparison gives, at $a=1/2$, uniformly over $k\in[0,1]$,
+[The Poisson energy identity at general height](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy) applies to a nonnegative shift $\epsilon$ and height $y$ with $h=y+\epsilon>0$, at a fixed nonnegative Cauchy scale $a$. At each signed ordinate $\gamma$, the squared-modulus product has factor $((t-\gamma)^2+(y-\epsilon)^2)/((t-\gamma)^2+h^2)$ raised to the analytic multiplicity. Here $y=k\epsilon$ and $h=(1+k)\epsilon$, so the ratio $\lambda=y/h=k/(1+k)$ gives depth $4\lambda(1-\lambda)=4k/(1+k)^2$.
+
+[The uniform first-order energy of the actual shifted quotient](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order) gives the limit of the Poisson energy $E_a(h,\lambda)$ divided by $h$ as $h\to0^+$, uniformly in $\lambda\in[0,1]$. At each fixed $a>0$ the limit is $4\pi(1-\lambda)S_1-G(4\lambda(1-\lambda))$. At $a=0$ the measure is Dirac at zero and the uniform limit is zero. Since $h/\epsilon=1+k$ lies between one and two, normalization by $\epsilon$ preserves uniformity in $k\in[0,1]$. At $a=1/2$, the written Mellin norm comparison transfers this coefficient to the arithmetic error and gives
 
 $$
 \|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
