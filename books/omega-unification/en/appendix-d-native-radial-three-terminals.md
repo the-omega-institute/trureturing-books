@@ -116,6 +116,34 @@ For strictness at the upper end, assign $A,B$ distinct labels in the first coset
 
 Allowing direct mixtures of coset and component patterns attains the bound. With probabilities $1/25,3/10,33/50$, choose all terminals in one coset and one component, in one coset and three components, or in three different cosets, respectively. Choose the cosets symmetrically and the labels independently and uniformly per component. Each pair has equal-ray probability $1/25+(3/10)/4=23/200$ and same-coset probability $17/50$, reproducing all three full tables. The resulting orthogonality probability is $(3/10)(3/8)=9/80$. This is a probability relaxation of the component law.
 
+**Which component mixtures can a graph realize?** `ARGUED` Every finite graph with the prescribed tables satisfies
+
+$$
+\frac1{60}<q\le\frac{167}{3600}.
+$$
+
+Average the laws obtained from the six terminal permutations. Each comes from a graph in the same class with the same tables and the same $q$. The inequalities applied to each graph below are linear in its terminal law. Let $a,b,t$ be the probabilities that all three terminals share a coset and occupy one, two, or three $T$ components, respectively, so $q=3t/8$. Write $p_1,\ldots,p_6$ for the masses of the six classes in the order of the triangle count above. Independent ray choices per component and the two prescribed pair marginals give
+
+$$
+\begin{aligned}
+p_1&=a+b/4+t/16,&p_2&=3b/4+9t/16,&p_4&=q,\\
+p_3&=69/200-3p_1-p_2,&p_5&=27/40-2p_2-3q,&p_6&=1-\sum_{i=1}^5p_i .
+\end{aligned}
+$$
+
+Within each class the probability of an ordered triple is its class mass divided by its count. First add an edge with weights $(1,0,0)$ to require that the first two terminals agree, then sum out the second terminal. The per-ray weights on the remaining pair are $X=p_1/12,\ Y=p_3/288,\ Z=p_2/108$, up to common normalization. Two-terminal closure gives $Y-Z\ge0$ and $X+Z-2Y\ge0$.
+
+Return to the original graph and fix the two active cosets in the two-terminal proof. Split the sum according to whether the second terminal lies in the third coset. The proof first fixes the set of all vertices in the third coset and their labels, so the termwise inequality $Y-Z\ge0$ holds in each part. When the second terminal lies in the third coset, each summand for a different-coset pair belongs to class six, and each for distinct rays in one coset belongs to class five. There are four labels to sum in either case. This part contributes $d=4(p_6/384-p_5/864)$ to the difference. The prescribed pair table fixes the total difference, giving $0\le d\le1/1600$. In order, the four inequalities become
+
+$$
+\begin{aligned}
+69-600a-700b-1200q&\ge0,&-69+3000a+1100b+1200q&\ge0,\\
+-12+75a+100b+300q&\ge0,&57-300a-400b-1200q&\ge0 .
+\end{aligned}
+$$
+
+Add seven times the lower left inequality to the upper left, and ten times the lower right to the upper right. This gives $q\ge1/60+a/12$ and $q\le167/3600-29b/108$. Each pair has $T$-connection probability $1/25$, so all three terminals belong to one component of the subgraph of edges with $x-z>0$. Give every vertex the same ray, select the equality term on every such edge, and select the same-coset term of weight $z=x>0$ on every remaining edge. This expansion term has positive weight, so $a>0$, giving the strict lower bound. [Derivation of the four linear constraints](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351862019)
+
 ::: {.problem #prob-ou-native-radial-three-terminal-extrema title="Sharp Bounds over All Graphs with Three Prescribed Pair Tables"}
 What are the infimum and supremum of $q$ over finite field-free radial-cone graphs with these three joint tables? In particular, can a four-vertex graph with three nonconstant hidden arms and three terminal edges lower the triangle reading?
 :::
