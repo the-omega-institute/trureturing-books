@@ -421,7 +421,7 @@ $$
 m_3=-wvq(1/2-d),\qquad m_4=C+2wv(q^2-1/30).
 $$
 
-在 $d=wv$ 与 $d=1-wv$ 处，偏度分别约为 $-0.2560645$ 与 $+0.2560645$。这两个矩足以确定该族中的每个偏移。取非负平方根 $q=\sqrt{(m_4-C)/(2wv)+1/30}$。若 $q=0$ 则偏移模一为零，否则 $d=1/2+m_3/(wvq)$。公式使用精确总体矩，在有限谱截高下按同一定义扣除均值后也成立。
+在 $d=wv$ 与 $d=1-wv$ 处，偏度分别约为 $-0.2560645$ 与 $+0.2560645$。这两个矩足以确定该族中的每个偏移。取非负平方根 $q=\sqrt{(m_4-C)/(2wv)+1/30}$。若 $q=0$ 则偏移模一为零，否则 $d=1/2+m_3/(wvq)$。公式使用精确总体矩。对有限截高 $H\ge20{,}000$，沿用前文的有效中心舍入模型，从 $R/A$ 中扣除该截高的总体均值 $b_H$。全谱下 $b_\infty=0$。
 
 为核对公式，令 $B_1(x)=x-1/2$、$B_2(x)=x^2-x+1/6$、$B_3(x)=x(x-1/2)(x-1)$、$B_4(x)=x^2(1-x)^2-1/30$。在跳点处分开单位区间积分，有 $\int_0^1B_1(y)B_1(\{y+s\})\,dy=B_2(\{s\})/2$。用 $B_3'=3B_2$ 分部积分得 $\mathbb E[U_2U_4U_3]=B_3(d)/6$。两次分部积分得 $\int_0^1B_2(x)B_2(\{x+d\})\,dx=-B_4(d)/6$。由 $B_1^2=B_2+1/12$，在含三个坐标的四阶混合矩中，平方 $U_2$ 或 $U_4$ 时均得 $-B_4(d)/12$。已知 $\{X+Y\}=s$ 后，圆上的反射给出 $\mathbb E[U_2U_4\mid s]=-B_2(s)/2$，故平方 $U_3$ 时得到 $B_4(d)/12$。展开 $S$ 的三次和四次幂即得上述两式。[矩的推导与有限谱负号概率的精确公式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7354644064)
 
@@ -433,7 +433,7 @@ $$
 
 即使在三阶矩为零的相位，这个下界也成立。
 
-固定一个偏移做 $N$ 次独立扫描，设 $b_H,A,w,v$ 已知，以 $S^3,S^4$ 的样本均值估计总体矩，记为 $\widehat m_3,\widehat m_4$。取 $0<\delta<1$ 与 $L=\log(4/\delta)$。由 $-1\le S^3\le1$、$0\le S^4\le1$，应用 Hoeffding 不等式，以至少 $1-\delta$ 的概率，两项估计误差同时至多为 $\eta_3=\sqrt{2L/N}$ 与 $\eta_4=\sqrt{L/(2N)}$。代入 $Z$ 得到的误差至多为 $\epsilon=\sqrt{(\pi^4\eta_4/6)^2+(2\pi^3\eta_3/3)^2}/(wv)$。选择使 $Z(\widehat d)$ 离这个复观测值最近的偏移 $\widehat d$。三角不等式给出 $|Z(\widehat d)-Z(d)|\le 2\epsilon$。圆周距离 $r\le1/2$ 对应的弦长为 $2\sin(\pi r)\ge4r$，因此在同一事件上，圆周误差至多为 $\min(1/2,\epsilon/[2(2-\pi^2/6)])$。[全局稳定性与有限次扫描误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355194494)
+固定一个偏移做 $N$ 次独立扫描，设 $b_H,A,w,v$ 已知，以 $S^3,S^4$ 的样本均值估计总体矩，记为 $\widehat m_3,\widehat m_4$。取 $0<\delta<1$ 与 $L=\log(4/\delta)$。由 $-1\le S^3\le1$、$0\le S^4\le1$，应用 Hoeffding 不等式，以至少 $1-\delta$ 的概率，两项估计误差同时至多为 $\eta_3=\sqrt{2L/N}$ 与 $\eta_4=\sqrt{L/(2N)}$。构造复观测值 $\widehat Z=-\pi^4(\widehat m_4-C)/(6wv)-i\,2\pi^3\widehat m_3/(3wv)$。在同一事件上，$|\widehat Z-Z(d)|\le\epsilon$，其中 $\epsilon=\sqrt{(\pi^4\eta_4/6)^2+(2\pi^3\eta_3/3)^2}/(wv)$。选择使 $|Z(\widehat d)-\widehat Z|$ 最小的偏移 $\widehat d$。三角不等式给出 $|Z(\widehat d)-Z(d)|\le 2\epsilon$。圆周距离 $r\le1/2$ 对应的弦长为 $2\sin(\pi r)\ge4r$，因此在同一事件上，圆周误差至多为 $\min(1/2,\epsilon/[2(2-\pi^2/6)])$。[全局稳定性与有限次扫描误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355194494)
 
 <a id="prime-local-observer-clock-mixture"></a>
 
