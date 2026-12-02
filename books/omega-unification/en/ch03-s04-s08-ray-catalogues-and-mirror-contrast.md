@@ -981,6 +981,16 @@ $$
 $$
 In the full-spectrum explicit formula the first positive prime corners of these readings occur at $(\log2)/4$ and $(\log2)/8$, respectively. Drawing the two zeros independently would give mean product $\overline M^2=0$. Seeing the second corner thus depends on sharing a clock across the two observations.
 
+<a id="mirror-hexagram-heat-endpoint-positive-time"></a>
+
+**Starting at the same unit rotor, how soon can an endpoint distinguish the [finite gate paths](#mirror-hexagram-discrete-haar-endpoint-test) from continuous diffusion?** `MODEL` In the continuous experiment use Brownian paths on the unit $S^3$ starting at $q=(1,0,0,0)$, with generator $\Delta_{S^3}/2$, and read the unrestricted endpoint at heat time $t$. This specifies a Euclidean-time path measure. In the discrete experiment read the same endpoint observable $A(q)=q_2^2(q_0^2-q_1^2)^2$. Every allowed gate path gives zero.
+
+`ARGUED` Let $L$ be the Euclidean Laplacian in the four ambient coordinates. For a homogeneous polynomial $P$ of degree $d$, restriction to the unit sphere gives $\Delta_{S^3}P=LP-d(d+2)P$. Direct differentiation gives $LA=2(q_0^2-q_1^2)^2+8q_2^2(q_0^2+q_1^2)$, $L^2A=32(q_0^2+q_1^2+q_2^2)$ and $L^3A=192$. Set $b_j(t)=\mathbb E[(L^j A)(q_t)]$, with initial values $(0,2,32,192)$. Solving the heat equation in ascending degree gives $b_1=1+\tfrac12e^{-4t}+\tfrac12e^{-12t}$ and
+$$
+b_0(t)=\frac1{48}+\frac{e^{-4t}}{80}+\frac{e^{-12t}}{48}-\frac{13e^{-24t}}{240}.
+$$
+Since $b_0'+24b_0=b_1/2>0$ and $b_0(0)=0$, the integrating factor gives $b_0(t)>0$ for every $t>0$. Its initial slope is one and its long-time limit is the uniform endpoint value $1/48$. In these fixed endpoint coordinates, arbitrarily long gate words, reweighting and selection by gate history therefore cannot give weak convergence to the heat-kernel law at any fixed positive time. The bounded continuous observable $A$ separates the distributions.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
