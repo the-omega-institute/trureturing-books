@@ -991,6 +991,12 @@ $$
 
 `ARGUED` 设 $u$ 为第一个接点，$P_u$ 为北极到 $u$ 的平行输运。首段使 $P_uu=-p$，故把脉冲拉回输入参考系得到 $P_u^{-1}(I-2pp^\mathsf T)P_u=I-2uu^\mathsf T$。在末端除去两路共有的已知输运 $H_w$，剩下的正是这一操作。取初态 $x=(i+k)/\sqrt2$：若先到 $i$，得到 $(-i+k)/\sqrt2$；若先到 $j$，得到 $(i+k)/\sqrt2$。两态正交，故一次理想读出便足以区分这对次序。这里新加入的可观测量来自在首次穿越点实施的脉冲。 这个脉冲在实切空间中的行列式为负一。若改用绕极方向的空间半转，算子相差一个总负号，两种末态射线仍正交。
 
+<a id="mirror-hexagram-first-hit-rh-order-clock"></a>
+
+**两路总固有时完全相同，把[首次赤道脉冲](#mirror-hexagram-first-hit-pulse-reads-order)接到零点钟上还能辨认接点的次序吗？** `MODEL` 比较先 $i$ 后 $j$ 与先 $j$ 后 $i$ 两条路。取 $\delta=g\gamma$，依[采用冻结经典 RH 的零点钟](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)抽取带符号纵坐标，其归一特征函数为 $F_\eta$。在首次穿越赤道时，把沿极方向的指针分量乘以 $e^{i\delta}$。两路长度、行速、总固有时及末端校准均相同。输入取 $x=(i+k)/\sqrt2$，在校准输出中探测 $y=(-i+k)/\sqrt2$。
+
+`ARGUED` 若先到 $i$，校准后的输出为 $(e^{i\delta}i+k)/\sqrt2$；若先到 $j$，输出恒为 $x$。配对谱使 $F_\eta(g)$ 为实数。对隐藏的 $\gamma$ 平均，前一条路的密度矩阵在 $x,y$ 基底上有权重 $(1+F_\eta(g))/2,(1-F_\eta(g))/2$。因此 $y$ 端口从不将先 $j$ 误报为先 $i$，在先 $i$ 时以 $[1-F_\eta(g)]/2$ 检出。这也是该输入下的最佳零误报检出率，因为任何零误报效应都须消去 $x$。若两种次序等概率并要求每次给出猜测，最优正确率为 $(3-F_\eta(g))/4$。在全谱读出的第一个正素数折点 $g=\log2$，$y$ 端口概率右导数减左导数为 $-\eta\log2/(2Z\sqrt2)$。产生差异的是脉冲作用的位置，原路径之间的总钟差为零。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
