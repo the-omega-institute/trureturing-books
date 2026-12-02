@@ -72,6 +72,44 @@ $$
 
 `ARGUED` 对 $N=430$ 的任一合格四端点路线，重选有限制备字仍留在该路线的可达类内。由模七证书，所有实际读到的 $s$ 都与 $7$ 互素，且 $7\nmid430$。因此每拍重叠 $s/430$ 在 $7$ 处的赋值为零，任意有限积的赋值也为零。直达重叠 $7/430$ 的赋值为一，所以两个重叠积不同，取负对数仍不同。 [模七证书与赋值论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344136987)
 
+`MODEL` 固定上文 $N=430$ 的四个检查点 $Q_0,\ldots,Q_3$，每条腿均可重选制备字，允许全部由 64 枚原生门组成、连接该腿指定端点且逐拍输出为整数的有限词。保留四个检查点，在任意一拍之后可加读。将整体反号视为同一射线，收缩相邻同射线读数并保留检查点标签。观测由有序射线序列及每条腿的区间数确定。每对相邻观测态 $p,q$ 贡献因子 $|p\cdot q|/430$，只比较总积为 $7/430$ 的观测。 [抽样范围、分腿标签与收缩规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344639256)
+
+`CERT` 对固定的四个检查点，逐拍整除的门从 $Q_0$ 可达 $144$ 条射线，且每条允许路径上的状态都在其中。有限枚举给出 $47$ 种观测，分腿区间数 $(1,1,1)$、$(1,1,3)$、$(1,2,2)$ 分别有 $1$、$38$、$8$ 种。四个检查点之间的最短门字长为 $(2,2,1)$，上文五拍门字达到下界。 [轨道和序列枚举，`spectra`、`factorizations`、`realizations`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344639256) · [最短门字，`distances` 与 `count_costs`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343816061)
+
+`ARGUED` 若保留 $k\ge3$ 个观测区间，重叠分子 $s_i=|p\cdot q|$ 满足 $\prod_i s_i=7\cdot430^{k-1}$。上述固定轨道的 `spectra` 证书给出如下整数分子范围。只含素因子 $2,5,7,43$ 的正分子至多含一个因子 $5$，而具有这种素因子范围的单拍分子均不被 $5$ 整除。因此恰有 $k-1$ 个区间的分子被 $5$ 整除，这些区间各至少省一次中间读数。恢复等时总积的任何抽样至少省两次读数。五拍门字只读四个检查点，恰省两次。 [`spectra` 的精确整数分子表及赋值论证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344639256)
+
+`MODEL` 仪器准确记录分腿标签，并读取每对相邻采样态的保真度 $(p\cdot q)^2/430^2$。每次采样还读取当前态对四个检查点各自的保真度。[四参考报告](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`CERT` 对上述 $47$ 个序列，四参考仪器给出 $44$ 种报告。其中 $41$ 种各辨认一个序列，三种各对应一对。每对仅有一个采样态不同，每次都是 $x=(1,-2,8,-19)$ 与 $y=(2,1,-19,-8)$ 互换。[报告分类及共同盲对，`hidden`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`ARGUED` 两态满足 $x\cdot y=0$。将上文检查点的代表同时反号后，两态与四个检查点的内积依次为 $(-300,0,215,215)$ 和 $(-300,0,-215,-215)$，平方后符号差消失。按 Hamilton 乘法有 $y=x\mathbf i$。沿单位纯虚轴 $u$ 的 Hopf 读数记作 $H_u(q)=qu\bar q/430$。以 $\mathbf i$ 共轭固定 $\mathbf i$，并把 $\mathbf j$ 变为其相反向量，所以两态在 $\mathbf i$ 轴上的像相同，在 $\mathbf j$ 轴上的像相反。读取 $\mathbf j$ 轴的有向像就能区分两态。另取参考射线 $r$，平方内积之差可分解为 $(r\cdot(x-y))(r\cdot(x+y))$。额外的保真度可以辨认两态，当且仅当该乘积非零。[《量子计算的几何直觉》中的射影 Hopf 读数](https://github.com/the-omega-institute/trureturing-books/blob/c25f4fb06d610ca156842385924a70da05b2eb0a/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md?plain=1#L321) · [内积和符号判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`CERT` 在同轨的 $144$ 条射线中，两个例外超平面各含九条，交集有两条。在四个检查点参考之外增设第五参考，有 $128$ 种选法可区分所有 $47$ 个序列。[超平面计数，`hidden`](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345219089)
+
+`MODEL` 现在仪器只保留准确的分腿标签、相邻保真度，以及每次采样对同一条同轨参考 $r$ 的保真度。每个数值通道仍使用上述平方保真度，彼此独立地允许至多 $\varepsilon$ 的绝对误差。[单参考仪器和误差模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345004085)
+
+`CERT` 对参考 $r$，在每一对分腿标签相同的不同序列中，取两份报告各通道绝对差的最大值，再在这些序列对中取最小值。对于上述 $47$ 个序列，$144$ 条参考射线中有 $57$ 条的最小间距为正。唯一使最小间距最大的射线由 $(8,-1,-2,19)$ 表示，其最小间距为 $3240/430^2$。[单参考间距，`compare`，以及一对最近报告](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345004085)
+
+`ARGUED` 对任意两份标签相同的报告，当且仅当每个数值通道的差至多为 $2\varepsilon$，两者的闭误差盒相交。此时两份报告的中点是共同的可能读数。所以，对上述四个检查点、$47$ 个序列和最优参考，保证在全部容许误差下唯一识别的充要条件是 $\varepsilon<81/9245$。[闭误差阈值和中点见证](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345004085)
+
+`MODEL` 四个端点若读出相同，变化的参考还能分开两态吗？沿用本节刚列出的平方范数 $430$ 的等时路线，按所列顺序取四个检查点 $Q_0,\ldots,Q_3$。用它们作参考，比较同壳的 $x=(1,-2,8,-19)$ 与 $y=(2,1,-19,-8)$ 的射影保真度。再从 $Q_0$ 的可达类选初始参考射线 $r$，并选一枚在这次读出中保持固定的双侧门 $g(q)=h_a q\bar h_b/4$，按前面的整除规则反复执行。第 $n$ 拍把 $g^n r$ 分别与 $x,y$ 作平方内积，有差异便记 $f_n=1$，否则记零。 [四端点与参考射线制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)
+
+`ARGUED` 写 $h_a=1+u$，其中 $u$ 是虚部且 $u^2=-3$，则 $(1+u)^3=-8$，所以 $(h_a/2)^3=-1$。双侧的负号相消，故 $g^3=I$，$f_{n+3}=f_n$。 [双侧门的三拍恒等式](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#spinor-ou-order-erased-spinor-gap)
+
+`CERT` 将所列整数代表代入点积，两态分别给出 $(300,0,-215,-215)$ 与 $(300,0,215,215)$。平方再除以 $430^2$，四个检查点的射影保真度逐一相同。逐一计算 $Q_0$ 所在可达类的 $144$ 条射线与 $64$ 枚门的组合，所得 $f_0f_1f_2$ 恰为全部七个非零三比特字。 [四个代表与两态坐标见评论首段，门的枚举见 `replay()` 及 `counts` 断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)
+
+`MODEL` 给定已知实数截高 $X>2$。对正整数拍 $1\le n<X$ 取三角权 $w_n=\Lambda(n)(1-n/X)$，其中 $\Lambda$ 为冯·曼戈尔特函数，$D=\sum w_n>0$。仪器报告一个标量，其理想值为所有拍的加权平均 $R_f(X)=\sum_{1\le n<X}w_n f_{n\bmod3}/D$。用这份报告恢复三拍字，所有字共用同一截高，允许的加性误差为 $|e|\le\varepsilon$。 [三角权与单读数模型](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345572929)
+
+`ARGUED` 记 $V=\sum_{3\mid n}w_n$、$C=\sum\chi_3(n)w_n$，其中 $\chi_3$ 是模三非主特征，在余数 $0,1,2$ 上依次取 $0,1,-1$。按余数分解可得 $R_{011}=1-V/D$、$R_{010}=(D+C-V)/(2D)$。对模一平凡特征和模三原始奇特征分别使用 Dudek、Grenié 和 Molteni 的积分显式公式，再除以 $X$。按钉版的经典 RH 与模三狄利克雷零点位置，非平凡零点项是 $-X^\rho/[\rho(\rho+1)]$ 的和。固定模数的零点计数为 $O(T\log T)$，这些系数的绝对值之和有限，余项为 $O(1+\log X/X)$。所以当 $X\to\infty$ 时，$D=X/2+O(\sqrt X)$、$C=O(\sqrt X)$。由于 $V$ 只含三的幂，有限几何级数给出 $V=\log X+O(1)$。因此 $011$ 漏读三的幂，份额为 $2\log X/X+O(1/X)$。$010$ 的读数为 $1/2+O(X^{-1/2})$，此式给出偏离 $1/2$ 的上界。钉版零点位置见 [@thm-ou-ch03-imported-rh]。 [积分显式公式，引理 2.1、式 (2.3)](https://arxiv.org/pdf/1606.08616v2#page=3) · [三角平滑与临界线推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345506914)
+
+`CERT` 在 $X=5$，只有第 $2,3,4$ 拍获得正权。七种读数恰为 $\log k/\log144$，其中 $k=2,8,9,16,18,72,144$，相邻 $k$ 的最小比值为 $9/8$。 [截高五的 `values` 与精确比值断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345572929)
+
+`ARGUED` 令 $r(X)$ 为七个三拍字的最小成对读数距离之半。各字的闭误差区间两两不交，恰当 $\varepsilon<r(X)$。在 $2<X\le4$ 时，第 $4$ 拍尚无正权，$100$ 与 $110$ 的读数相同。首个可区分七个字的整数截高为 $5$，此时容差的充要条件是 $\varepsilon<\log(9/8)/(2\log144)$。等号处，$k=8,9$ 的两种读数可共报中点。 [首个整数截高与锐闭盒半径](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345572929)
+
+`CERT` 对这七个字和同一三角权，严格区间比较覆盖 $5\le X\le511$ 的 $507$ 个整数截高，每处比较 $21$ 对字，最大半间距在 $16$ 处，落在 $(0.052546090,0.052546091)$。实数证书将 $[4,16]\cup[17,512]$ 分为 $509$ 个闭区间，每段选出一对半间距在两端均小于 $0.053$ 的字。在 $[16,17]$ 内，两对半间距的交点 $X_*\in(16.2687675729977,16.2687675729978)$，交点的最小半间距落在 $(0.05420321935758,0.05420321935761)$。 [整数证书 `certificates()` 与极值断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345988966) · [实数证书 `exclude()` 与交点断言](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7346214507)
+
+`ARGUED` 余下的截高用解析界处理。当 $X\ge512$ 时，比较仅第零位不同的 $001$ 与 $101$，得 $r(X)\le V/(2D)$。取 $m=\lfloor X/4\rfloor$，由中央二项式系数的逐素数赋值和最大项界，得 $D\ge m\log2-\tfrac12\log(2m+1)$。再用 $V\le\log X$，按 $2^k\le X<2^{k+1}$ 分段得 $r(X)\le10/246$。在相邻整数之间，各对字的带符号半间距是分母为正的一次分式，绝对值的最大值在端点取得。在 $[16,17]$ 内，字对 $110,001$ 的半间距严格增加，字对 $001,010$ 的半间距严格减少。$r(X)$ 处处不超过两条曲线的较小值，该上界仅在交点 $X_*$ 取最大值，证书保证 $r(X_*)$ 达到该上界。合并上述证书和全域论证，$r(X)$ 在整数截高上唯一最大于 $16$，约为 $0.052546091$，在全体实截高上唯一最大于 $X_*$。两个最优设置中，互补字 $001,110$ 都达到最小间距。因此在闭误差半径恰等于 $r(X)$ 时，两字均可报告 $1/2$。 [整数最优值与无限尾部](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345988966) · [实数交点的精确表达式与全域证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7346214507)
+
 `CERT` 回到自由选点，平方范数 $450$ 的四个端点给出另一条负直达内积的等时路线。直接代入
 
 $$
