@@ -141,6 +141,36 @@ Fermat's right-triangle theorem excludes the rational triangle and hence an exac
 
 For an example that can be checked with fractions throughout, take three legs whose half-angle tangents are $(1/18,1/21,11/24)$, with the outer legs on the same side. Match them with two legs whose half-angle tangents are $(1/3,3/14)$. Both paths have total half-angle tangent $23/39$ and endpoint inner product $748/1025$. Start both with the unit pointer $j$ in the $i,j,k$ coordinates above. The two mirror choices for the one-turn join give squared chord distances $17056900/1895470369$ and $1764/48841$ from the pointer carried along three legs. Either choice gives a detectable difference in exact readings. [Rational vertices and leg-by-leg transport](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314121004) · [Independent check by the enclosed spherical area](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7314184348)
 
+How much of a two-turn route can we reconstruct from its terminal pointer? Fix the positive angular lengths $P,Q$ of the one-turn reference, their sum $L=P+Q<\pi$, and the endpoint cosine $H=\cos P\cos Q$. With a common initial pointer, observe the smaller mirror gap $\delta=E_1-E_2$, where $E_1=2\arctan(\tan(P/2)\tan(Q/2))$. Put $c=\cos(L/2)$, $f=\sqrt{(1+H)/2}$, $x=f\cos((E_1-\delta)/2)$ and $y=f\sin((E_1-\delta)/2)$. Write $A,B,C$ for the three angular lengths and $\sigma=+1$ for outer legs on the same side, $\sigma=-1$ for opposite sides. Their spin product gives $\cos(B-L/2)=c+2g$, with $g=y$ on the same side and $g=x-c$ on opposite sides. For each sign there are at most two roots $0<B<L$. Compute $d=2\arccos(x/\cos(B/2))$ for the same-side roots and $d=2\arcsin(y/\sin(B/2))$ for the opposite-side roots. Keep real values with $0\le d<L-B$. The two outer lengths are $(L-B\pm d)/2$, in either order. Substitution in the spin coordinates realizes each retained solution. [Four branches and their feasibility conditions](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317908150)
+
+For $\tan(P/2)=1/3$, $\tan(Q/2)=1/8$ and $\delta=E_1/500$, the increasing middle lengths are $B=0.24791204,0.24874327,0.64346783,0.64429906$ radians to eight decimal places, with signs $+,-,-,+$. An additional latitude resolves the ambiguity. Place the four angular itineraries on the same regular latitude with slope $0<t=f'(u)<1/\sqrt2$. Register the angular and meridian frames, using waist transport $U(0)$ as the reference for $U(0)^{-1}U(t)$. In the quaternion lift continuous from the identity, record the scalar part $W$ and the magnitude $Z$ of the vector component along the starting meridian. Multiplying the leg rotations gives $W=\cos(tB/2)\cos(t(A-\sigma C)/2)$ and $Z=\sin(tB/2)|\sin(t(A+\sigma C)/2)|$. Whenever the four roots are distinct and $0<\delta<E_1$, they satisfy $W_4>W_1>W_2=W_3$ and $Z_3>Z_2$. At $t=1/2$ in this example the three strict gaps are about $4.8182,2.8720,4.7816$ times $10^{-7}$, respectively. The readings determine the middle length while preserving the exchange of the two outer lengths and the mirror choice. [Comparison for all regular slopes in this range](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318134443) · [Spatial rotation matrix check](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318636254)
+
+At the endpoint $\delta=E_1$, the two-turn route has the same waist transport as the direct minor great-circle arc. To calibrate the reference by zero height, take a positive zero ordinate $\gamma$ from [@thm-ou-ch03-imported-rh], take primes $p,q$, set $a=\log p$, $b=\log q$, $P=2\arctan(a/\gamma)$ and $Q=2\arctan(b/\gamma)$, and require $\gamma^2>ab$. The outer legs must then be equal and on opposite sides. The middle-length equation $f=\cos(B/2)\cos((L-B)/2)$ has a solution exactly when $2\sqrt2\,|a-b|(\gamma-ab/\gamma)+(a-b)^2-4ab\ge0$. Strict inequality gives complementary roots $B$ and $L-B$. They have the same $W$ and both have $Z=0$. Measuring the acute bearing of the relative rotation axis from the direct arc's rotation axis gives distinct readings. At the 256th positive zero for $(p,q)=(2,3)$ and $t=1/2$, the bearing gap is about $1.7865754\times10^{-7}$ radians. [Prime-calibrated zero-spin criterion](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7317995071) · [Strict comparison of endpoint bearings](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7318239629)
+
+On the round waist, choose the same outer-leg angular length in the two routes. For a prime $p\ge5$, take $A=2\arctan(1/p)$ and $B=\arcsin(\tan A)$. Compare the single right turn with legs $(A,A+B)$ to two opposite right turns with legs $(A,B,A)$. The half-angle tangent of $A$ is rational, and $B$ is calibrated by the real relation $\sin B=\tan A$. The two start-to-end central angles have the same cosine. With the starting point fixed, rotate one whole route about its radial axis to align the two endpoints. This also moves its short arc. Both angular itineraries total $2A+B$, so the same constant speed gives equal travel times. With equal outer legs, the two-turn route has the direct arc's waist transport. The one-turn route carries the pointer through an additional angle $E_p=2\arctan[\tan(A/2)\tan((A+B)/2)]=4p^{-2}+O(p^{-4})$.
+
+Represent an arriving tangent pointer by a unit pure quaternion $u$ and use 64 equally weighted bilateral gates to read $F_{ab}(u)=\operatorname{Re}(A_a u\overline{B_b})^2$, where $A_a=(1+a_1 i+a_2j+a_3k)/2$, and likewise for $B_b$, with each sign equal to $\pm1$. Without the address, either route gives success probability $1/4$ on a single binary click. Keeping the label permits a comparison of the two conditional success probabilities at each gate. Put $M=uu^{\mathsf T}-vv^{\mathsf T}$. The gate-averaged squared difference is $K=(\|M\|_F^2+\sum_i M_{ii}^2)/16$, so $\sin^2(E_p)/8\le K\le\sin^2(E_p)/4$. Choose a tangent plane spanned by two gate-coordinate axes and measure both pointer angles $\theta,\theta+E_p$ from the first axis toward the second. Then $K_p=\sin^2(E_p)[1+\sin^2(2\theta+E_p)]/8$. With the same registered angle at every prime, partial summation using the prime number theorem $\sum_{p\le x}\log p=x+o(x)$ gives $X^3\sum_{X<p\le2X}(\log p)K_p\to7(1+\sin^2(2\theta))/12$. Estimating this squared difference requires repeated clicks for the address-conditioned probabilities. [Waist transport, the 64-gate identity and the prime window](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7320436559)
+
+If a single gate address can be retained, how large must the largest probability difference be? Write $x,y,z$ for the diagonal entries of a real symmetric trace-free matrix $M$, and $a=M_{12},b=M_{13},c=M_{23}$ for its remaining independent entries. The addresses define eight different linear forms in the entries of $M$. Their values can coincide for a given $M$. The forms are $0,x,y,z$ and $(a+b+c)/2,(a-b-c)/2,(-a+b-c)/2,(-a-b+c)/2$. Each row occurs at eight addresses. Let $P$ be the greatest absolute reading, $K$ the mean of the eight squared readings, $D=x^2+y^2+z^2$, and $H=\lVert M\rVert_F^2$.
+
+::: {.theorem #thm-ou-eight-waist-readout-peak title="Energy and peak of the eight readouts" lean="D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame.readout_energy_peak D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame.block_extremizer"}
+For each such $M$, $K=(H+D)/16$ and $H\le10P^2$. Equality in the latter bound holds exactly when the diagonal entries are a permutation of $(P,0,-P)$ and $(|a|,|b|,|c|)$ is a permutation of $(2P,0,0)$. For any real $t$, the matrix with upper-left block $\bigl(\begin{smallmatrix}t&2t\\2t&-t\end{smallmatrix}\bigr)$ and all other entries zero has $H=10t^2$ and $P=|t|$. Every real symmetric trace-free matrix of energy $10t^2$ has $P\ge|t|$.
+:::
+
+::: proof
+Adding the squares of the four signed sums cancels the mixed terms. The diagonal entries sum to zero, which gives $D\le2P^2$. The four signed readings give $|a|+|b|+|c|\le2P$, hence $H=D+2(a^2+b^2+c^2)\le10P^2$. Equality in both steps gives the stated permutations. Substitution in the displayed block attains the bound. The full proof is checked by the Lean kernel.
+:::
+
+With an unknown mounting, let eight addresses each return one exact signed real reading of the same probe and pointer. Together they recover the two vectors up to simultaneous sign. Let $n,P$ be unit pure quaternions and put $M=nP^\mathsf T$. Label the eight unit gate rotors $(1\pm i\pm j\pm k)/2$ from $0$ to $7$ in the sign order $(+,+,+),(+,+,-),\ldots,(-,-,-)$. Address $(a,b)$ reports $\langle n,h_aP\bar h_b\rangle$. [Physical preparation for the joint reading](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7325631799)
+
+::: {.theorem #thm-ou-hopf-joint-unknown-probe title="Eight joint readings for an unknown probe and pointer" lean="D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law"}
+Use addresses $(0,3),(2,7),(5,0),(5,2),(6,1),(6,6),(7,5),(7,6)$. Two unit-vector pairs give identical readings exactly when their outer products agree, equivalently when the pairs coincide up to simultaneous sign. On real $3\times3$ matrices the joint kernel is spanned by the matrix with rows $(-1,1,1),(1,1,-1),(1,0,1)$ and determinant $-4$. More generally, any $m$ real bilinear scalar readings separate all unit outer products exactly when the kernel of the corresponding linear map on matrices contains only one singular matrix, zero. For $m<8$, two distinct unit outer products always give the same readings.
+:::
+
+::: proof
+Equal readings place the difference of the outer products in the kernel. The difference of two rank-one matrices has rank at most two, whereas every nonzero matrix in this kernel is invertible. Equality of the outer products leaves a common sign choice for their unit factors. The converse criterion uses the fact that each nonzero singular real three-by-three matrix is proportional to a difference of two unit outer products. With fewer than eight readings the kernel contains a two-dimensional plane. On its unit circle the determinant has opposite values at antipodal points, so it vanishes at a nonzero matrix. The full proof is checked by the Lean kernel.
+:::
+
 The clock that sums the three leg readings gives a smaller signal. Put $P=c^2\cos(5b)$. Its excess over the endpoint clock is $\log(H/P)=\log(1+\sigma\tan^2 b/\cos(5b))=\sigma b^2+O(b^4)$. Thus the scalar from the carried tangent retains a unit separation even as the clock discrepancy tends to zero. [Route construction and finite-height calibration](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7311543372)
 
 **Rounding the routes on one sampling grid.** Sample the two paths every $h$ units of angular length. Replace each right corner by a small-circle arc tangent to the incoming and outgoing great circles, trimming an angular distance $d$ along each leg at the two corners of the double-turn path. Choose the single-turn cutoff to keep the two total lengths equal. It is $2d+O(d^3)$. A continuous clock still gives the same time at the same speed. A discrete clock sums $-\log(n\cdot m)$ for consecutive sampled directions $n,m$. Both grids start at the common initial point and include the terminal point. Their straight-arc baselines cancel, including a possible last fractional step. As $d$ tends to zero with $\lambda=h/d>0$ fixed, the double-minus-single reading divided by $h^2$ depends only on the phases of the three corner centers in the grid.
@@ -173,6 +203,106 @@ Consequently both routes share the endpoint normal clock, their coordinate time 
 
 The endpoint normal overlap along the constructed three-leg family decreases from one with a strictly negative quadratic term. The smooth expansion gives a strictly decreasing overlap for sufficiently small positive scale. Choosing the prescribed Cayley overlap $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$ at a sufficiently high positive zero makes the scale of order $\gamma^{-1}$ and the transport separation of order $\gamma^{-2}$. [Frozen classical RH statement](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
+### Reading actual equal-time transport through the TFT cubic channel {#ou-body-holonomy-ternary-readout}
+
+`MODEL / ARGUED` The equal-time family above supplies the actual geometry, and [Chapter 15's cubic prime bias](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) supplies the arithmetic input. Conjugating the third slot by registered actual transport lets known preparation and analyzer axes read any prescribed matrix coefficient of that unknown transport. The interface assumption is access on the left qubit to a registered spin lift $S$ of a fixed unknown $G\in SO(3)$ and to its inverse. Here $G$ acts at the common starting tangent space and is independent of the zero and offset draws in the three slots. Register the oriented actual tangent frame with the left Pauli frame. Using the [Choi encoding's $U(q)$](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout), set $\sigma_1=iU(i)$, $\sigma_2=iU(j)$ and $\sigma_3=iU(k)$, where the prefactor $i$ is the complex unit. Write $\sigma(v)=\sum_jv_j\sigma_j$. Then
+
+$$
+\sigma(u)\sigma(v)=(u\cdot v)I_2+i\sigma(u\times v),\qquad
+S\sigma(v)S^\dagger=\sigma(Gv).
+$$
+
+The lift's overall sign cancels in conjugation. A general $G$ moves the third slot's native $A_4$ support into a conjugate subgroup, so the formulas below are computed on two-qubit operator space. The probability law on the native $144$ labels retains its original scope.
+
+**A uniform cubic channel formula.** Use the cited section's independent sampling, frozen classical RH input and fixed-frequency Landau estimate. Take a cutoff $T$ retaining at least one positive zero, let $N(T)$ count multiplicity, and put
+
+$$
+a_T=\frac{T}{2\pi N(T)},\qquad e_T=\frac{\log^2(3T)}{N(T)},\qquad
+\ell_p=-\frac{2\log p}{\pi\sqrt p},\qquad \mathcal P_L=(2,3,5),\quad \mathcal P_R=(7,11,13).
+$$
+
+Each slot independently draws one zero occurrence uniformly from $0<\gamma\le T$ and independent circle offsets of density $1+\cos(2\pi u_p)$ for the six primes. Its signs are $s_p=\operatorname{sgn}_+\cos(\gamma\log p+2\pi u_p+\phi_p)$, with ties positive and one shared $\gamma$ within the slot. Prescribe the left vectors $x,y,z$ in the three slots, with each coordinate satisfying $|c_p|\le|\ell_p|$. Known phases $\phi_p=\arccos(c_p/\ell_p)$ realize these coefficients, and all three right phases are $\pi/2$. The cited fixed-frequency estimate gives
+
+$$
+\Pr_T(s)=2^{-6}\left(1+a_T\sum_{p\in\mathcal P_L}c_p s_p\right)+R_T(s),\qquad
+\sum_s|R_T(s)|\le C e_T.
+$$
+
+Write $\mathcal D(A)=\operatorname{Tr}(A)I_2/2$ and define the linear map $\mathcal K_v(I_2)=0$, $\mathcal K_v(\sigma(r))=\sigma(v\times r)/2$. The native left rotation is $\rho_s r=-r/2+s(s\cdot r)/2+(s\times r)/2$. Averaging over the eight signs gives zero, and weighting by $(v\cdot s)/8$ gives $[v]_\times/2$. The uniform right average is also $\mathcal D$, so the slot means are
+
+$$
+\overline\Phi_X=\mathcal D\otimes\mathcal D+a_T\mathcal K_x\otimes\mathcal D+O(e_T),\qquad
+\overline\Phi_{Y^{-1}}=\mathcal D\otimes\mathcal D+a_T\mathcal K_y^\dagger\otimes\mathcal D+O(e_T).
+$$
+
+Here $\dagger$ is the Hilbert–Schmidt adjoint, whose middle Bloch block is $[y]_\times^{\mathsf T}/2$, with $[v]_\times r=v\times r$. Put $\mathcal C_S(A)=SAS^\dagger$. Replace the third slot by $(\mathcal C_S\otimes\operatorname{id}_R)\circ\Phi_Z\circ(\mathcal C_{S^{-1}}\otimes\operatorname{id}_R)$, conjugating on the left subsystem. Since this conjugation preserves $\mathcal D$, it sends $\mathcal K_z$ to $\mathcal K_{Gz}$. Compose the channels in the multiplication order $XY^{-1}Z$, so the rightmost slot acts first. Independence makes their mean equal the composition of their means. The identities $\mathcal D\mathcal K_v=\mathcal K_v\mathcal D=0$ cancel the linear and quadratic terms, giving
+
+$$
+\begin{aligned}
+\overline\Phi_{T,G}&=\mathcal D\otimes\mathcal D
++a_T^3(\mathscr L_{R_G}\otimes\mathcal D)+\mathcal E_{T,G},\\
+R_G&=\frac{[x]_\times[y]_\times^{\mathsf T}[Gz]_\times}{8},\qquad
+\mathscr L_R(I_2)=0,\quad\mathscr L_R(\sigma(r))=\sigma(Rr),\\
+\| (\mathcal E_{T,G}\otimes\operatorname{id}_A)(\omega)\|_1&\le C e_T.
+\end{aligned}
+$$
+
+The last bound is uniform over every $G$, every finite-dimensional ancilla $A$ and every input state $\omega$. Each slot remainder is a finite signed sum of unitary channels with total absolute weight $O(e_T)$. Conjugation preserves this bound. Replacing the slots one at a time and using the bounded norms of the remaining finite signed sums gives the stated estimate, with a constant independent of $G$ and ancillary dimension. The Haar-phase baseline in every slot is exactly $\mathcal D\otimes\mathcal D$, which remains unchanged after conjugation and composition.
+
+**One matrix coefficient and a two-setting skew analyzer.** Given known unit vectors $v,w$, choose a known unit $x_0\perp w$ and put $m=x_0\times w$. Fix $0<\lambda\le\min_{p\in\mathcal P_L}|\ell_p|$ and program
+
+$$
+x=\lambda x_0,\qquad y=\lambda w,\qquad z=\lambda v.
+$$
+
+Prepare $(I_2+\sigma(m))/2$ on the left, any state on the right, and measure $\sigma(w)\otimes I_2$. Let $M_{v,w}(G)$ be its expectation relative to its zero Haar-phase baseline. Since $x_0\cdot w=0$, we have $R_G=-\lambda^3w(x_0\times Gv)^{\mathsf T}/8$ and $(x_0\times Gv)\cdot(x_0\times w)=\langle w,Gv\rangle$. Thus
+
+$$
+M_{v,w}(G)=-\frac{\lambda^3}{8}a_T^3\langle w,Gv\rangle+O(e_T),\qquad
+-\frac{8M_{v,w}(G)}{\lambda^3a_T^3}
+=\langle w,Gv\rangle+O(e_T/a_T^3).
+$$
+
+Choosing $v,w$ among the registered coordinate axes reads a prescribed matrix entry. Exchange $v,w$ and choose a known $x_0$ perpendicular to the new analyzer axis for the second setting. The half difference of the two readings is
+
+$$
+\begin{aligned}
+S_{v,w}(G)&=\frac{M_{v,w}(G)-M_{w,v}(G)}2
+=-\frac{\lambda^3}{8}a_T^3 A_{v,w}(G)+O(e_T),\\
+A_{v,w}(G)&=\left\langle w,\frac{G-G^{\mathsf T}}2v\right\rangle.
+\end{aligned}
+$$
+
+For orthogonal unit $v,w$, $A_{v,w}$ is the signed axial component of skew transport along $n=v\times w$. Reversing the loop replaces $G$ by $G^{\mathsf T}$ and reverses this component's sign. All phases, preparations and analyzer axes depend on known registration and $v,w$, without requiring the unknown entries of $G$.
+
+**Application to actual one- and two-join routes.** Use scale $\eta=\epsilon$ in the preceding family, with $X=1$ and $M=Y=1/10$. From the common starting point $A$ to the common endpoint $D$, write $P_1,P_2$ for actual tangent parallel transport along the two routes and $P_0$ for transport along the common short direct geodesic. Set $G_j=P_0^{-1}P_j$. Register the starting frame by radial parallel transport of the waist frame. Each loop follows its route outward and the direct geodesic back. The two routes have common actual length $\ell(\eta)$, with $\ell(\eta)/\eta\to6/5$, and full normal clock $-\log(N_A\cdot N_D)$. In the ultrastatic product $-c^2dt^2+g_B$, traverse them at a common constant actual speed $0<V<c$, with ideal instantaneous joins. Their times are exactly equal:
+
+$$
+\Delta t=\ell(\eta)/V,\qquad
+\Delta\tau=\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}.
+$$
+
+The common return adds the same coordinate and proper times. To compare total elapsed readout times, the interface must also supply equal registered durations for corresponding spin calls and arithmetic operations in the two route alternatives. With the known curvature operator $L$ and $d=(M,-X,Y)$ above, we have $L=\operatorname{diag}(K_a,K_m,K_m)$ in the oriented orthonormal waist frame. Choose $n=L^{-1}d/\|L^{-1}d\|$ and known orthogonal unit $v,w$ with $v\times w=n$. The preceding oriented-area expansion then gives
+
+$$
+A_{v,w}(G_1)=o(\eta^2),\qquad
+|A_{v,w}(G_2)|=\frac{XMY}{2\|L^{-1}d\|}\eta^2+o(\eta^2).
+$$
+
+This uses the magnitude established by the geometric derivation, with the sign set by the loop orientation convention. Let the three-slot arithmetic cutoff $T\to\infty$ while $\eta\downarrow0$, subject to $e_T=o(a_T^3\eta^2)$. It follows that
+
+$$
+|S_{v,w}(G_2)-S_{v,w}(G_1)|
+=\frac{\lambda^3XMY}{16\|L^{-1}d\|}a_T^3\eta^2
++o(a_T^3\eta^2).
+$$
+
+Zero counting gives $e_T/a_T^3\asymp(\log T)^4/T$, so it suffices that $T\eta^2/(\log T)^4\to\infty$. If the preceding Cayley overlap sets $\eta=\Theta(\gamma_\ast^{-1})$ at a geometric zero $\gamma_\ast$, then $T=\gamma_\ast^{2+\nu}$ works for every fixed $\nu>0$. The geometric zero is separate from the independently drawn zeros and offsets in the three slots. For sufficiently small scales, the two-setting population readings therefore distinguish the actual equal-clock routes. The conclusion transfers the existing curvature signal into the RH-driven TFT cubic channel. Registered spin access and a common arithmetic timing interface for the complete readout schedule are model premises. Physical realization and resource costs remain to be determined.
+
+### How many fresh calls distinguish the equal-time routes? {#ou-body-holonomy-fresh-call-budget}
+
+Independently redraw the already constructed three-slot composite under the same hidden route. The population separation condition above suffices for an exact adaptive discrimination lower bound. With the two alternatives calibrated, the minimum fixed-confidence budget has order $a_T^{-6}\eta^{-4}$ and an exact asymptotic constant. The fixed geometric analyzer attains the same order. [Theorem and complete proof](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-call-theorem)
+
 ### How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-clairaut-speed-noise}
 
 [Read the derivation](appendix-a-clock-rate-inversion.md#ou-lapse-speed-noise)
@@ -192,6 +322,30 @@ The endpoint normal overlap along the constructed three-leg family decreases fro
 ### How much of the order along a route can a fixed number of arrival readings resolve? {#ou-clairaut-finite-budget-order}
 
 [Read the derivation](appendix-a-clock-rate-inversion.md#ou-lapse-finite-budget-order)
+
+## Calibrating normal-clock thresholds from a rational height certificate {#ou-certified-cayley-clock-thresholds}
+
+`MODEL / ARGUED` The [actual-zero calibration](appendix-a-arc-body-transport.md#ou-equal-clock-route-frame-details) uses the Cayley half-angle for the normal angle spacing. If the instrument has only a rational height interval $[A,B]$ with $0<A\le B$, the frozen classical RH [@thm-ou-ch03-imported-rh] gives $h(\gamma)=\arctan(1/(2\gamma))$. Let $e\ge0$ bound the discrepancy between readings of $G$, and let $p\ge0$ be an integer. Multiply a normalized discrepancy by the common $\nu T$ first. Then $p=\lfloor 2e/h(\gamma)\rfloor$ holds at every compatible height precisely when
+$$
+\frac{p h(A)}2\le e<\frac{(p+1)h(B)}2 .
+$$
+Since $h$ decreases, the lower constraint is strongest at $A$ and the upper constraint at $B$. Thus a common tolerance exists exactly when $p[h(A)-h(B)]<h(B)$.
+
+Put $x_A=1/(2A)$ and $x_B=1/(2B)$. Integrating $1-t^2\le(1+t^2)^{-1}\le1$ gives $x-x^3/3\le\arctan x\le x$. A sufficient interval with rational endpoints is therefore
+$$
+\frac{p x_A}{2}\le e<\frac{p+1}{2}\left(x_B-\frac{x_B^3}{3}\right).
+$$
+For fixed $p>0$ and bounded $B-A$, its width is $1/(4A)+O(A^{-2})$. Rounding the lower endpoint upwards on a sufficiently fine binary grid gives an admissible tolerance. Any positive $m/2^d$ in the exact interval satisfies $2^{-d}\le e=O(A^{-1})$. The minimum number of denominator bits is therefore $\log_2 A+O(1)$. For $p=0$, one may take $e=0$.
+
+Use the first positive zero enclosure $[14.134724,14.134726]$ and $p=2$. Rational inequalities place $3/64$ inside the sufficient interval. Also $x_A-x_A^3/3>1/32$ and $3x_B/2<1/16$, so the exact interval lies between $1/32$ and $1/16$. A denominator dividing $32$ yields no admissible value. [The positive-zero certificate](appendix-a-transfer-spectrum.md#sec-ou-appa-blind-plane-gram)
+
+For a rational reference angular speed $\nu>0$, set $t_0(z)=0$ and $t_{k+1}(z)=(t_k(z)+z)/(1-z t_k(z))$. For a nonnegative integer $k$ with $k h(A)<\pi/2$, tangent addition gives $t_k(z)=\tan(k\arctan z)$. The model's $k$-th speed threshold $\nu\tan(kh(\gamma))$ therefore lies between the rational values $\nu t_k(x_B)$ and $\nu t_k(x_A)$. The rational condition $k x_A<1$ suffices to keep the recurrence denominators positive.
+
+`ARGUED` How much can uncertainty in a shared angular threshold change the cumulative discrepancy when duration and endpoint overlap agree? Let the routes each have $n\ge2$ positive acute leg angles, with equal sums and equal cosine products. Put $F=G_B-G_A$. Away from the leg angles, $F'$ is the number of entries of $B$ above the threshold minus the number for $A$. Equal sums exclude a difference of $n$. A difference of $n-1$ requires counts $(n,1)$ or $(n-1,0)$. In the first case all but the largest angle of $A$ lie below every angle of $B$, so every proper prefix sum in decreasing order is larger for $A$. In the second case the largest $n-1$ angles of $B$ exceed every angle of $A$, so the proper prefix sums are larger for $B$. Either case contradicts the equal cosine products by strict concavity of $\log\cos t$ at fixed sum. Swapping the routes handles negative slopes. Thus $F$ is $(n-2)$-Lipschitz. For $n=2$, $F$ is identically zero.
+
+The slope is attainable for every $n\ge3$. Take positive $\theta,\eta$ and sufficiently small $0<\epsilon<\theta$, and put $\mu=\theta+\eta$. The first list has $n-2$ copies of $\theta-\epsilon$ and two of $\theta+[n\eta+(n-2)\epsilon]/2$. The second has $n-1$ copies of $\mu-u$ and one $\mu+(n-1)u$, with $0\le u\le\eta$. Both means are $\mu$. The first sum of squared deviations from the mean is $n(n-2)(\eta+\epsilon)^2/2$. The second increases from zero to the strictly larger $n(n-1)\eta^2$. Scale all angles by a small positive $s$. Since $\log\cos(sx)=-s^2x^2/2+O(s^4)$, the two sums of log cosines have opposite order at $u=0,\eta$. Continuity gives an interior $u$ with equal cosine products. Near the threshold $s\theta$, exactly two angles of the first list and all angles of the second lie above it. The prefix-product construction aligns the endpoints in a common regular inverse Gauss chart.
+
+With height confined to $[A,B]$, moving the shared $k$-th angular threshold from $kh(B)$ to $kh(A)$ changes the cumulative discrepancy by at most $(n-2)k[h(A)-h(B)]$. This estimate compares the two routes at the same threshold.
 
 ## Inverting and calibrating four anchored normal clocks {#ou-four-anchor-normal-clock-calibration}
 

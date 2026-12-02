@@ -767,6 +767,8 @@ $$
 
 This determines the optimal asymptotic leading coefficient, with finite-$T$ deviation controlled by $O(e_T)$. The call queries an already constructed $H$, whose construction still uses three independently sampled slots and the label synthesis or inverse access specified above. The calibrated vectors describe probability bias in a registered frame. Relating them to actual arc tangents and physical clocks requires a path and elapsed-time model.
 
+[Appendix G.12's equal-time transport readout](appendix-a-actual-normal-frame-dynamics.md#ou-body-holonomy-ternary-readout) applies this cubic channel to actual equal-time geodesic routes with one and two orthogonal joins under registered spin access.
+
 **Sharp budget for repeated ordinary calls.** `ARGUED` Fix a positive admissible $\lambda$ as above. The unknown setting $h\in\{0,1\}$ stays the same across calls. Each ordinary call draws a fresh independent $H$, with independent sampling in its three slots. The budget $n$ counts ordinary calls to already constructed composites under the ideal access and construction assumptions above. Allow arbitrary ancillas, entanglement across calls, adaptive operations and stopping rules using at most $n$ calls. Let $p_n(T)$ be the optimal equal-prior success probability and put
 
 $$

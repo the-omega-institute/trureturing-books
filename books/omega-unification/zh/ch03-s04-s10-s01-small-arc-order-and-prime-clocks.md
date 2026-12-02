@@ -111,6 +111,44 @@ $$\frac{C_{\mathbf k}(s)}{A(s)}=L^{-s}\zeta(s)\prod_{p\mid30030}(1-p^{-s}),\qqua
 
 用公平硬币选择首段或其互补段，可以保留 $d$ 并让各高度的两种奇偶类型等概率。在独立制备的正反序实验中，记第一次反序成功概率为 $R_1$、连续两次正序成功概率为 $F_2$，则 $2F_2/R_1-1=2^{-u}$。设总体至多含 $s$ 种高度，$u$ 未知时，要从正反序各自的精确总体读数恢复指数和高度分布，最坏情形恰须观察到第 $\max(2,2s-1)$ 步。校准后，反序概率给出 $d^{-u}$ 的前 $2s-1$ 阶矩。范德蒙德矩阵反演给出恢复，在 $2s$ 个可取高度上的交错权重给出下界。若只有一种高度且 $u$ 已知，要在等先验下把区分 $d=5^i$ 与 $5d$ 的出错率控制在 $1/4$，独立反序运行次数仍须达到 $d^u$ 的量级。[最少观察步数与抽样代价](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7325963334)
 
+## 所有原始分割共同接受哪些输入？ {#ou-native-common-undo-lattice}
+
+`MODEL / ARGUED` 给定非零整数 Hamilton 四元数 $B_1,\ldots,B_k$，依次执行右指令 $\bar B_i/N(B_i)$。程序从整数输入 $x$ 到达整数终点 $q$ 的充要条件为 $x=qB_k\cdots B_1$。从终点反向乘回去即可重建每个实际中间状态。有限词及其单步形式作为两个严格 Omega 根，在空内核中重放了 251 个传递声明，公理数为零。由此可得，成功输入组成格 $\Lambda B_k\cdots B_1$，其中 $\Lambda=\mathbb Z^4$。$B_i$ 的右乘在四个实坐标中是尺度为 $\sqrt{N(B_i)}$ 的相似变换，行列式绝对值为 $N(B_i)^2$。由此输入格在不断扩大的整点盒子中的密度为 $\prod_iN(B_i)^{-2}$。[整数指令词、严格重放与共同输入密度](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326402597)
+
+在总半角为 $\pi/4$ 的原生弧上，首段斜率 $n/m$ 的阈值为 $d=(m^2+n^2)/\gcd(m+n,m-n)$。固定同一个分割，两种次序同时成功的输入格在 $m,n$ 奇偶不同时为 $d^2\Lambda(1+j)$，两者均奇时为 $d^2\Lambda(1+i)$。各格均有八个最短非零向量，平方范数为 $2d^4$。每个可达高度 $d>1$ 都含两类分割。若同一输入必须在此高度的所有原始分割上完成两种次序，恰须 $x/d^2$ 的四个坐标都是整数且奇偶相同。这个共同输入格就是 $2d^2\mathcal H$，其中 $\mathcal H=\mathbb Z^4\cup(\mathbb Z+\tfrac12)^4$ 为 Hurwitz 整数环。其最短壳的平方范数为 $4d^4$，由放大 $2d^2$ 倍的 24 个 Hurwitz 单位组成。[奇偶条件、格指数与共同的 24 点壳](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326230389) · [严格 Omega 等价式](https://github.com/the-omega-institute/trureturing-experiments/blob/dfc6b77db3a81127393546244040300d322ce354/experiments/ch39-omega-research/replay/native-axis-order/OmegaUndoWord.lean) · [独立重放](https://github.com/the-omega-institute/trureturing-experiments/blob/dfc6b77db3a81127393546244040300d322ce354/experiments/ch39-omega-research/replay/native-axis-order/ReplayUndoWord.lean) · [整数格核验](https://github.com/the-omega-institute/trureturing-experiments/blob/dfc6b77db3a81127393546244040300d322ce354/experiments/ch39-omega-research/replay/native-axis-order/undo-word-overlap.py)
+
+用两个互补首段即可检验共同输入格。若 $P_\epsilon=(a,b,c,\epsilon e)$，互补分割的乘积为 $P'_\eta=(a,c,b,\eta e)$，其中 $a-e=d$、$bc=ae$。两个制备各自任意选择次序。$P_\epsilon\overline{P'_\eta}$ 的标量坐标为奇数，并且模 $d$ 的每个奇素因子都等于 $(3+\epsilon\eta)e^2$，故与 $2d^2$ 互素。两条指令词的共同输入格含有 $2d^2\mathcal H$，其指数也恰为 $8d^8$。因此，两次互补制备能确认同一输入在该高度的所有原始角与次序都被接受。反过来，若要从所选输入识别隐藏指令词，限制输入平方范数至多为 $2d^2$，则有 $M=2^{\omega(d)+1}$ 种带次序的假设。不同假设的八个左单位倍构成互不相交的轨道，因此最短非零壳上每次查询至多命中一个假设。识别分割与次序所需的最坏确定性查询数为 $M-1$，只识别次序时为 $M/2$。[两次互补检验与最少查询数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326594555)
+
+## 每个可达高度只计一次，得到怎样的谱？ {#ou-native-distinct-height-boundary}
+
+`MODEL / ARGUED` 同一高度 $d$ 的全部原生分割共同接受的 24 个最短输入，其欧氏长度都是 $2d^2$。每个可达 $d>1$ 的素因子都满足 $p\equiv1\bmod4$。每种高度计一票得到 $G(s)-1$，其中 $G(s)=\prod_{p\equiv1\bmod4}(1-p^{-s})^{-1}$。逐一计数原始首段斜率则得到 $F(s)-1$，其中 $F(s)=\zeta(s)L(s,\chi_{-4})/[(1+2^{-s})\zeta(2s)]$。比较欧拉因子可得 $G(s)^2=F(s)G(2s)$。`CERT` 整数筛在 $(1,10^6]$ 计得 87,881 种高度。`ARGUED` 截至 $X$ 的种数渐近为 $\sqrt{G(2)}X/(\pi\sqrt{\log X})$。[几何表示、陶伯推导与筛法](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326563952)
+
+采用书中锁定的 RH 和狄利克雷 GRH，按不同高度计数的级数以虚轴为自然边界。倍角恒等式把对数导数 $J=G'/G$ 延拓为正实部半平面上的 $\tfrac12\sum_{k\ge0}F'(2^ks)/F(2^ks)$。设 $\rho=1/2+i\gamma$ 是两个一次 $L$ 函数中至少一个的非实零点，二者在该点的重数分别为 $m_\chi,m_\zeta$。对于 $j\ge1$，$J$ 在 $\rho/2^j$ 的留数为 $(m_\chi-m_\zeta)/2^{j+1}$。导子四与导子一的正纵坐标零点数之差为 $T\log(4)/(2\pi)+O(\log T)$。因此对于任意 $\tau>0$ 和充分大的 $j$，从 $2^j\tau$ 到 $2^j\tau+\sqrt{2^j\tau}$ 的区间内都有一个狄利克雷特征的零点，其重数超过黎曼零点在该处的重数。对应的 $J$ 的极点趋近 $i\tau$。复共轭给出负半轴，原点可用一条经过认证的零点序列处理。通过虚轴任一点的亚纯延拓，都会迫使对数导数在极点聚点处亚纯。[留数、零点数差与六条经过认证的零点序列](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326563952) · [整筛与区间核验](https://github.com/the-omega-institute/trureturing-experiments/blob/1cf10f70d48731bcb15bd26a493eac2fa3e191c0/experiments/ch39-omega-research/replay/native-axis-order/distinct-height-branches.py)
+
+对每个有限高度上限，不同高度的指示函数 $g(n)$ 和原始斜率的计数 $a(n)$ 均可精确互算。约定高度一的系数为一，则 $g(n)=1_{a(n)>0}$，而 $G(s)^2=F(s)G(2s)$ 给出 $a(n)=\sum_{uv=n}g(u)g(v)-\sum_{b^2\mid n,\,b\ge2}g(b)a(n/b^2)$。采用锁定的 RH 和狄利克雷 GRH，任何 $0\le\lambda<1$ 的混合权重 $\lambda a+(1-\lambda)g$ 都保留虚轴自然边界，因为可从级数中减去亚纯的 $\lambda F$。若对高度上限 $H$ 内的不同高度等权抽样，分母取 $30030$ 因子的全部带标签次序检验都无法分辨的比例趋近 $(1-1/5)(1-1/13)=48/65$。若对原始斜率等权抽样，这个比例为 $4/7$。[有限重建与六素数观测](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326594555)
+
+## 多少条指令词能认证共同输入格，多少次测试能识别隐藏指令词？ {#ou-native-word-family-index}
+
+`MODEL / ARGUED` 在同一原始高度 $d$，任取一个非空的两步原生指令词族，其重建乘积为 $P_i$，平方范数均为 $n=2d^2$。相对于其中任意一个基准 $P_0$，令 $D$ 为各 $P_0P_i^{-1}$ 约分后分母的最小公倍数。共同输入格在 Lipschitz 整数格中的指数恰为 $n^2D^2/\gcd(2,D)$。对 $d$ 的每个奇素因子，先把矩阵的一行限制在基准词接受的格上，其余词就在一个剩余坐标上施加相互包含的整除条件。素数二只区分混合奇偶与双奇两种格。因而可保留基准词，并为每个素数选一个达到最强条件的词来检验整个交集。在具有 $k$ 个不同素因子的所有高度及给定词族中，最少所需词数的最坏值在 $k=1,2$ 时为二，$k\ge3$ 时为 $k+1$。在 $d=123437$，首段斜率为 $43/495$、$131/326$、$109/334$、$61/346$ 的四个正序词构成一个缺一不可的词族。[共同输入格指数与 920 组联合 Smith 核验](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7326889976) · [最少词数、例子与证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327053166)
+
+识别隐藏指令词也有可计算的代价。将可选输入的平方范数限制为至多 $2d^2$，则固定高度的最坏识别查询数为 $Q(d)=2^{\omega(d)+1}-1$。对不超过 $H$ 的不同高度等权抽样时，其均值渐近于 $2\sqrt{\log H}/\sqrt{G(2)}$，而 $\log(Q+1)/\log\log H$ 依概率收敛到 $(\log 2)/2$。对原始首段斜率等权抽样时，高度按 $2^{\omega(d)}$ 加权，均值达到 $\log H$ 量级，依概率极限为 $\log 2$。在 $H=10^6$ 时，两种抽样的精确均值分别为 $548675/87881$ 和 $1368649/159139$。[高度分布与识别代价](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327053166) · [整矩阵 Smith 标准形核验](https://github.com/the-omega-institute/trureturing-experiments/blob/b095973581e6dbfee54da7cc80223336884a4eed/experiments/ch39-omega-research/replay/native-axis-order/native-word-family-index.py)
+
+## 哪一条 Hopf 相机轴能从共同最短壳上判定全部后续指令？ {#ou-native-hopf-common-shell}
+
+`MODEL / ARGUED` 取总半角 $\pi/4$，固定已知原始高度 $d$。在 24 个最短共同输入 $x=2d^2u$ 上，按所有整数右指令词的成功与首次失败记录区分，恰有三个执行等价类，对应于 Hurwitz 单位 $u$ 的三个左 $Q_8$ 轨道。固定非零虚轴 $v$，有向图像 $H_v(x)=xv\bar x/N(x)$ 或其无向直线能决定等价类，当且仅当相机轴避开四条体对角线。$Q_8$ 外的单位绕某条体对角线旋转 $120^\circ$ 或 $240^\circ$。在 $d=5$，输入 $50$ 和 $25(1+i+j+k)$ 对 $v=i+j+k$ 给出相同有向图像。对 $A=2+i$ 和 $B=3+j$，它们都能以任一次序走完两次撤销。随后追加同一条 $(1-j)/2$，只有第一个输入能继续。`CERT` 对这个高度五算例，严格 Omega 后端 `3c2b408` 在空内核中重放 `Omega.HurwitzCamera.camera_equal`、`orderBA`、`orderAB`。这三个根的依赖闭包含 191 个传递声明，公理数为零。算例导入带标签的整数门、四元数运算与严格整数基础。[严格重放后端](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaChecks/InitPort/StrictReplay.lean) · [导入的整数门](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/OmegaLabelledGuard.lean)。`ARGUED` 在标准相机 $v=i$ 下，三条无向坐标轴恰好标出三个执行类。在单位相机轴中，达到最佳值的恰为三个坐标轴及其反向。它们使最小跨类距离达到最大值 $\sqrt2$，其中无向读数取两种符号下较小的距离。因此单位代表元上范数小于 $1/\sqrt2$ 的加性欧氏误差仍容许唯一辨别。[相机分类与严格反例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327395759) · [相机分离的锐界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853) · [严格整数步](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/OmegaHurwitzCamera.lean) · [三个重放根](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/ReplayHurwitzCamera.lean)
+
+若高度隐藏，且 $u$ 独立于高度均匀抽取，则对不同高度等权抽样与对原始斜率等权抽样，任意多台归一化相机的联合读数都同分布。整数门 $1/5$ 恰在 $5\mid d$ 时通过，两种制备的极限通过率分别为 $1/5$ 和 $1/3$。 这是因为 $H_v(2d^2u)=uv\bar u$，而标量整数门读出坐标的整除性。[高度与相机观测律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853)
+
+## 一条 Hopf 像的无向直线能恢复未知的有序分割吗？ {#ou-native-hopf-word-shell}
+
+固定总半角 $\pi/4$。取原始首段角 $0<\alpha<\pi/4$，互补的第二段角为 $\beta=\pi/4-\alpha$。
+
+`MODEL / ARGUED` 若输入来自**单条指令词自己的最短壳**，则即使高度未知，标准 Hopf 图像的无向直线也能恢复原始分割和执行次序。令 $t=\cos(2\beta)$、$w=\sin(2\beta)$，其中 $\beta$ 为第二段半角。正序的三个坐标绝对值为 $(t,tw,w^2)$，反序则为 $(t,0,w)$。第一个坐标的绝对值确定 $\beta$，随后便得到 $n/m$。中间坐标恰在反序时为零。在 $A=2+i$、$B=3+j$ 的例子中，两组绝对值分别为 $(4/5,12/25,9/25)$ 与 $(4/5,0,3/5)$。若仅知 $d\le H$，两种次序的投影读数之间最小弦距渐近于 $\sqrt{2/H}$。[隐藏高度、固定整数门与单词重建](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327587853)
+
+## 在固定有理弧上，哪些整数高度可以达到？ {#ou-native-rational-arc-height-set}
+
+`MODEL / ARGUED` 将总斜率固定为任意既约正有理数 $b/a$，令总半角为 $\arctan(b/a)$，记 $K=a^2+b^2$，取原始首段斜率 $0<n/m<b/a$。其互补段的坐标为 $(am+bn,bm-an)/g$，其中 $g$ 是两个分子的最大公因数。两种乘法次序的平方范数均为 $Kd^2$，整数径向高度为 $d=(m^2+n^2)/g$。记 $\mathcal S$ 为仅含 $1\bmod4$ 素因子的正整数集合。$K$ 为偶数时高度属于 $\mathcal S$，$K$ 为奇数时属于 $\mathcal S\cup2\mathcal S$。截至 $X$，对应集合中至多漏掉 $O_{a,b}(X/(\log X)^{3/4})$ 项。因此 $K$ 为偶数时，不同高度的首项常数与总斜率一相同，$K$ 为奇数时则是其一点五倍。证明选取满足 $g=1$ 的原始高斯整数首段，固定 $K$ 的素因子对应的方向，利用其余素因子的共轭选择进入规定角区。角傅里叶系数的模平方化为 $\cos^2(4\ell e_p\theta_p)$ 的乘积。`CERT` 在总斜率 $1/2$ 处，高度 13 无法达到。截至 $10^4$，大于一的 1630 个允许高度中恰有 1018 个能够达到。误差常数依赖所固定的圆弧。[角区证明与精确枚举](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7327331940) · [径向高度精确枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/acc066d1a34d71e2d0a8c5f3e49550c358ffb6d2/experiments/ch39-omega-research/replay/native-axis-order/rational-arc-height-support.py)
+
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
 `ARGUED / CERT` [正交双段与直达单弧](#ou-small-arc-order-comparison)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
@@ -176,3 +214,58 @@ $$
 为证下界，均匀抽一条极大链，记 $y_t=z(C_t)$。给定 $C_s=S$，$C_t$ 在包含 $S$ 的 $t$ 元集中均匀分布。记 $B_s(y)=\sum_{t=s}^k(-1)^{t-s}\binom{k-s}{t-s}y_t$、$L(y)=\sum_{s=0}^k\binom{k}{s}|B_s(y)|$。布尔格 Möbius 反演给出 $m(S)=\mathbb E[B_s(y)\mid C_s=S]$。先取绝对值再按秩求和，得 $\|m\|_1\le\mathbb E L(y)$。在每条固定链上，分别对 $y$ 的正部和负部取超过给定阈值的集合。每个集合是若干连续区间之并，每个区间各有一次进入和离开。按相邻阈值的增量加权后，区间系数绝对值之和恰为链上变差的一半，至多为 $D$。[Richard P. Stanley，《Enumerative Combinatorics》第一卷第二版，例 3.8.3，第 306 页](https://math.mit.edu/~rstan/ec/ec1.pdf)
 
 对层区间 $[a,b]$，将指标写成两道层阈值之差。$b<k$ 时，两道阈值在第 $k$ 层的末项相消。$b=k$ 时，剩下的一个末项的绝对值为 $c_k=1$。由二项式交错部分和，$L(1_{[a,b]})$ 的上界为 $c_{a-1}+c_b$。其中 $c_k=1$，$c_0,\ldots,c_{k-1}$ 是 $F_k(x)=((1+2x)^k-x^k)/(1+x)$ 的系数，展开可得 $c_i=\sum_{s\le i}\binom{k}{s}\binom{k-s-1}{i-s}$。这些系数单峰。$k=1,2,3$ 时依次为 $(1),(1,3),(1,5,7)$。在系数列外补零并取一阶差分 $d_i$，乘 $1+2x$ 后差分为 $d_i+2d_{i-1}$。在原来的符号转折以前两项均非负，以后均非正，至多一对异号，因而仍单峰。在 $F_k=(1+2x)F_{k-1}+x^{k-1}$ 中，$k\ge4$ 时修正后的末项 $2^k-1$ 仍小于倒数第二项 $(k-2)2^{k-1}+1$。末尾添上 $c_k=1$ 也保持单峰。因此不同位置的两项之和至多是最大的相邻和，而 $c_{r-1}+c_r=2^r\binom{k}{r}$。由此 $\|m\|_1\le M_kD$，得到所述下界。[完整推导与奇偶算例对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328060975)
+
+## 反复复位同一向量，能多准确地区分所选素数个数的奇偶？ {#ou-hurwitz-reset-budget}
+
+`MODEL / ARGUED` 回到含 $k\ge1$ 个可选素数的奇偶制备。隐藏子集 $S$ 在指定类中均匀抽取，分类依据是所选素数个数 $|S|$ 的奇偶性。最短公共壳向量为 $x_S=2d_S^2u$，其中 $d_S=b\prod_{i\in S}p_i$，互异素数 $b,p_1,\ldots,p_k$ 全都模 $4$ 余 $1$。Hurwitz 单位 $u$ 固定，或按两类共有的分布独立于 $S$ 抽取。观察者最多可作 $m\ge0$ 次有限运行，每次都从同一个 $x_S$ 开始，连单位也一并恢复。观察者保留此前的记录，读取归一化 Hopf 图像，自适应选取带标号、受整数守卫约束的非零有理四元数右乘指令。一次失败结束当前运行，也可主动停止。观察者的随机种子独立于制备。两类完整记录的最大总变差距离为
+
+$$
+D_{k,m}=2^{1-k}\sum_{j=0}^{\min(m,k)-1}\binom{k-1}{j}.
+$$
+
+取空和得到 $D_{k,0}=0$。六个可选素数时，一至六次运行的距离依次为 $1/32,3/16,1/2,13/16,31/32,1$。两种奇偶等先验时，最优判断的正确概率为 $(1+D_{k,m})/2$。[奇偶制备与整数守卫](#ou-hurwitz-stopped-height-parity)
+
+二项和来自失败次数。固定单位与观察者的随机种子。沿着指令均成功的路径，归一化读数与高度无关。每个前缀或者在所有高度上都失败，或者要求某个集合 $T$ 的素数全部出现。模拟器可以逐个揭示成员位，重建观察者的记录。若 $T$ 含有已知缺失的素数，就立即报告失败。否则跳过已知出现的素数，按固定顺序检查 $T$ 中尚未查看的位，遇到第一个零或查完整个集合就停止。恒不可能的前缀无需查看任何位。因此一次指令即使成组测试，每个新查出的零也会结束一次运行。
+
+等权混合两种奇偶，$k$ 个成员位便是独立的公平硬币。模拟器停止时，若还有未查的位，翻转其中一位就在两种奇偶之间给出等后验质量的配对。若查完全部位，奇偶就已确定。因此模拟器记录的总变差等于查完全部 $k$ 位的概率，由它重建的观察者记录至多达到这个距离。停止后将未查下标按递增顺序附到末尾，补全查看次序。给定此前记录，每个新位仍是公平硬币，所以即使次序自适应，排在前面的 $k-1$ 位也独立而公平。要查到此顺序中的末位，前 $k-1$ 位的零必须少于 $m$ 个。该事件的二项概率给出上界，对共同的单位与种子分布取平均仍保留此界。[复位曲线的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328570517)
+
+取定顺序逐个除以 $p_i$ 即可达到上界。因为 $2u$ 的坐标最大公因数为一或二，且各素数互异而为奇数，每次除法都读出一个成员位。每遇到一次除法失败，就恢复 $x_S$ 并从下一个下标继续。扫描恰在前 $k-1$ 位的零少于 $m$ 个时读到末位。这些记录给出奇偶，其余每条记录都有未查位，可以把两种奇偶一一配对。有限复算程序在 $1\le k\le4$、$0\le m\le k$ 时遍历自适应测试链求最优值，并在 $1\le k\le12$、$0\le m\le k+1$ 时枚举标量扫描的记录。[Loning，trureturing-experiments 中 `hurwitz-reset-budget.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/471e717342ec698d67a737e9a6d8c1e630a62ec9/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-reset-budget.py)
+
+从同一奇偶分布依次作 $N\ge1$ 次独立的完整制备。每个向量最多运行 $m$ 次，结束该向量的观测后才换下一个，后续策略可以使用此前的全部记录。最优距离是 $1-(1-D_{k,m})^N$。先固定共用的观察者种子。给定此前记录已匹配，最大耦合能以至少 $1-D_{k,m}$ 的概率匹配下一对记录。对每个制备重复标量扫描取到等号。只要有一次扫描查完所有位，就确定了共同的奇偶。若始终没有查完，这些记录在两类中质量相同。
+
+完整制备之间的独立性也包括单位。取 $k=2$、$b=5$、$p_1=13$、$p_2=17$，从指定奇偶类独立抽取两个子集。写 $h=(1+\mathbf i+\mathbf j+\mathbf k)/2$。第一个单位从 $\{1,h\}$ 均匀抽取，独立于两个子集。若第一个子集含下标 1，第二个单位便取 $h$，否则取 $1$。在任一奇偶类下，第二个单位都均匀分布，又独立于它自己的子集。对第一个向量除以 $17$，就读出第一个子集的第二位。因为 $h\mathbf j\bar h=\mathbf k$，第二个向量的归一化 $\mathbf j$ 轴图像在单位为 $h$ 时给出 $\mathbf k$，在单位为 $1$ 时给出 $\mathbf j$，从而读出第一个子集的另一位并确定奇偶。这里每个向量各运行一次即可使距离达到 $1$，两次完整制备相互独立时同一预算的距离为 $3/4$。[制备间单位相关的构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328563931)
+
+## 制备高度有上限时，一次运行能把支撑不交的两种分布区分到什么程度？ {#ou-hurwitz-height-cap}
+
+`MODEL / ARGUED` 前面的单次运行实验可以自由选取一组素数，其全体乘积再乘基准素数也是一个允许高度。现在给制备设置高度上限 $H$。固定素数 $b\equiv1\pmod4$，取高度 $bn\le H$，其中 $n$ 无平方因子，各素因子均模 $4$ 余 $1$，且异于 $b$，也取 $n=1$。总半角为 $\pi/4$ 时，在最短公共壳上使用向量 $2(bn)^2u$。Hurwitz 单位固定，或由同一分布独立于 $n$ 抽取。观察者按两类共用的策略自适应地选择带标号的非零有理四元数右乘，读取整数守卫结果与归一化 Hopf 图像，首次失败时停止，也可提前结束。其私有随机种子独立于制备。对每一对支撑不交的高度分布，先在这些策略中取记录总变差距离的最大值，再在这样的分布对中取最小值，记为 $d_b(X)$，其中 $X=H/b$，并要求上限内至少有一个可变素数。[单次运行的链变差公式](#ou-hurwitz-stopped-height-chain)
+
+记 $p_*$ 为允许选取的最小可变素数，$A_b(X)=\sum_{n\le X}2^{\omega(n)}$ 只对允许的乘积求和，$\omega(n)$ 是其素因子个数。当 $X\ge p_*$ 且区间 $(X/p_*,X]$ 含允许的乘积时，
+
+$$
+\frac{2}{A_b(X)-1}\ \le\ d_b(X)\ \le\ \frac{2}{A_b(X)-A_b(X/p_*)}.
+$$
+
+用标量除法可以测试给定乘积是否整除隐藏的乘积。约数反演把这些测试合在一起，给出下界。要取得上界，按权重 $2^{\omega(n)}$ 从顶端区间抽取乘积，再按所属的奇偶类从其素因子中均匀抽一个偶子集或奇子集。这个区间里没有两个不同的允许乘积相互整除，一次运行至多触及一个能区分两类的要求。因为 $A_b(X)\sim C_bX$ 且 $C_b>0$，固定 $b$ 时最坏距离的阶为 $b/H$。若上限 $L$ 限制初始向量的长度，则 $2(bn)^2\le L$，距离的阶变为 $b/\sqrt L$。[高度计数与有限算例](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329437538)
+
+精确答案取决于整除关系。在任意有限且向下封闭的素数支撑族 $D$ 中，赋予 $S$ 权重 $2^{|S|}$。若一组支撑中任意两个都互不包含，就称它为反链。记 $W(D)$ 为反链总权重的最大值。只要 $D$ 至少包含两个支撑，最小的单次运行距离就等于 $2/W(D)$。空支撑对应可实际制备的基准高度 $b$。若删去这个制备，反演测度在底点还须有零质量，优化问题随之改变。
+
+取 $b=5$、$X=1000$，此时没有可行的三素数乘积。以每个允许素数为顶点，每个允许素数对为边，所有边及孤立点就构成最大权反链。事实上，若反链选取了一些非孤立顶点，以所有相邻边替换这些顶点，因每条边只有两个端点，所获权重至少等于原有权重。此例有 11 条边和 71 个孤立点，故 $W=4\cdot11+2\cdot71=186$，$d_5(1000)=1/93$。只要高度上限容得下至少一个可变素数而容不下任何三素数乘积，同一图公式都适用。
+
+对数值高度族 $D_X$，归一化宽度 $W(D_X)/(C_bX)$ 存在正极限 $\kappa_b$。因此 $X d_b(X)\to2/(C_b\kappa_b)$。对 $b=5$，单独处理小于 97 的九个允许素数，得到
+
+$$
+\frac{88731700}{95812041}\ \le\ \kappa_5\ \le\ \frac{9833118193676}{10617727404375}.
+$$
+
+以左端点为基数，右端点比它高约百万分之 2.2511。若用 $L$、$U$ 分别表示上述下端点与上端点，则 $2/(C_5U)\le\lim_{X\to\infty} Xd_5(X)\le2/(C_5L)$。[精确宽度、高度极限与整数计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330586350) · [约去配对与最大权反链的证明](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-cap-proof)
+
+## 对高度计数作指数平滑后，还能读出哪些项？ {#ou-hurwitz-height-heat}
+
+`MODEL / ARGUED` 继续取基准素数 5。允许的 $n$ 无平方因子，各素因子均模 $4$ 余 $1$ 且异于 5，权重为 $a(n)=2^{\omega(n)}$，包括 $a(1)=1$，其余正整数的权重为零。把高度 $5n$ 的硬截断 $5n\le5X$ 换成指数衰减权重 $e^{-n/X}$。记 $C_5$ 为硬截断计数的主项系数，则对每个 $\varepsilon>0$，平滑和满足
+
+$$
+S(X)=\sum_{n\ge1}a(n)e^{-n/X}
+=C_5X+B_5X^{1/3}+O_\varepsilon(X^{1/4+\varepsilon}),\qquad C_5>0,\quad B_5<0.
+$$
+
+要在不知道 $C_5$ 时读出较小的一项，可取 $E(X)=S(2X)-2S(X)$。此时 $E(X)/X^{1/3}$ 趋于正常数 $(2^{1/3}-2)B_5$，而 $E(2X)/E(X)$ 趋于 $2^{1/3}$。减去所列两项后，误差不能是 $O(X^{1/4})$。每个非实 zeta 零点 $\rho$ 都使 Mellin 变换在 $\rho/2$ 处具有至少二阶的极点。这些结论适用于指数加权的高度计数。最优首败辨别距离的相应修正项仍待解决。[硬截断的高度计数](#ou-hurwitz-height-cap) · [Euler 因子、留数与四次根误差的障碍](appendix-a-rational-arc-clock-classification.md#ou-hurwitz-height-heat-proof)
