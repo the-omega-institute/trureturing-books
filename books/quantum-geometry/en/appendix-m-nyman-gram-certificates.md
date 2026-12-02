@@ -1,6 +1,6 @@
 # M.5 Nyman projection balancing and rational certificates {#sec-appm-nyman-gram-certificates}
 
-This section expands the complete projection, rate, and finite-certificate argument of [@rem-appm-nyman-balanced-rank-one]. Retain its real Hilbert space, tail vector $t$, projections $P_N$, and quantities $u_N,\alpha_N,\mu_N$. Every comparison below is a **manual derivation, not separately checked in Lean**; neither RH nor simplicity is assumed.
+This section expands the complete projection, rate, and finite-certificate argument of [@rem-appm-nyman-balanced-rank-one]. Retain its real Hilbert space, tail vector $t$, projections $P_N$, and quantities $u_N,\alpha_N,\mu_N$. The manual projection, rate, and rational-certificate arguments require neither RH nor simplicity of the zeros. The complete jump-energy results state their own hypotheses below.
 
 This correction acts on the actual function space, independently of uniqueness of coefficient representations. It is also computable from the Gram matrix already introduced. Let $a_N=(1,1/2,\ldots,1/N)^{\top}$, $c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$, and let $G_N^+$ be the Moore–Penrose inverse of the actual real Gram matrix. The projection formula in item 3 of [@prop-ch34-nyman-beurling-frozen-facts] gives $P_N=T_NG_N^+T_N^*$ for the finite synthesis operator $T_Nz=\sum_kz_k\rho_k$. Consequently
 
@@ -64,7 +64,7 @@ $$
 =\liminf_jd_{N_j}^2\log N_j.
 $$
 
-If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument does not invoke external RH.
+If the right side is infinite, use $\widetilde d_N\ge d_N$. If it is finite, first take a subsequence realizing that finite lower limit. Then $d_{N_j}\to0$, and monotonicity of $d_N$ forces $d_N\to0$ along the full sequence. The asymptotic factor above now bounds the two lower limits by the same value. This argument is independent of the frozen theorem [@conj-riemann-hypothesis].
 
 **Balancing a given trial in a smaller space (Manual derivation).** The correction needs neither $p_N=P_N\chi$ nor all $N$ directions. For $1\le K\le N$ and $v=\sum_{k\le N}c_k\rho_k\in V_N$, define
 
@@ -101,7 +101,7 @@ R(B_{N,K}v)\le\frac{\alpha_\infty}{\alpha_K}R(v),
 \qquad \frac{\alpha_\infty}{\alpha_K}\longrightarrow1\quad(K\to\infty).
 $$
 
-Let $N_j\ge2$, $v_j\in V_{N_j}$, $1\le K_j\le N_j$, and $K_j\to\infty$. If $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing that lower limit, hence $\chi\in\mathcal V$, without external RH. Thus $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$. Neither monotonicity of $K_j$ nor comparability of $\log K_j$ and $\log N_j$ is required; for example, $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ suffices. This preserves attainable upper bounds, rather than an identity of arbitrary trial lower limits: $B_{N,K}(v+a u_K)=B_{N,K}v$. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's scaled-error lower limit to that constant; the original sharp upper bound remains a hypothesis.
+Let $N_j\ge2$, $v_j\in V_{N_j}$, $1\le K_j\le N_j$, and $K_j\to\infty$. If $L=\liminf_jR(v_j)\log N_j<\infty$, then $v_j\to\chi$ along a subsequence realizing that lower limit, hence $\chi\in\mathcal V$, independently of the frozen theorem [@conj-riemann-hypothesis]. Thus $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$. Neither monotonicity of $K_j$ nor comparability of $\log K_j$ and $\log N_j$ is required; for example, $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ suffices. This preserves attainable upper bounds, rather than an identity of arbitrary trial lower limits: $B_{N,K}(v+a u_K)=B_{N,K}v$. If the original upper bound attains $C_{\mathrm{Li}}$, the Burnol lower bound below separately pins the balanced sequence's scaled-error lower limit to that constant; the original sharp upper bound remains a hypothesis.
 
 **Approximate directions and exact rational balancing.** The smaller-space direction $u_K=P_Kt$ can also be approximated by $\widehat u_K\in V_K$. Suppose $0\le\varepsilon_K<\sqrt{\alpha_K}$ and $\|\widehat u_K-u_K\|_2\le\varepsilon_K$, and define
 
@@ -334,10 +334,10 @@ $$
 \|T_Kd\|_2^2=d^\top H_0d=\frac{d^\top(H_0r-\tau a)}s .
 $$
 
-Write $e=H_0r-\tau a$. Weighted Cauchy–Schwarz gives $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$. Apply the Gram bound and, if $\|T_Kd\|_2>0$, cancel one factor of the synthesis norm and square. The error bound also holds when the synthesis norm is zero. The entrywise enclosure $|H_0-\widehat H_0|\le E$ then gives the rational budget
+Write $e=H_0r-\tau a$. Both $r/s$ and $b_*$ have tail moment $1$, so the [zero-tail Gram bound](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_weighted_gram_lower) gives $4$ in place of $(3+\sqrt{2})^2$ for the real difference $d$. Weighted Cauchy–Schwarz gives $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$. Apply this sharper bound and, if $\|T_Kd\|_2>0$, cancel one factor of the synthesis norm and square. The error bound also holds when the synthesis norm is zero. The entrywise enclosure $|H_0-\widehat H_0|\le E$ then gives the rational budget
 
 $$
-\mathcal D_K^{\mathrm{wt}}=\frac{20H_K^2}{s^2}
+\mathcal D_K^{\mathrm{wt}}=\frac{4H_K^2}{s^2}
 \sum_{k=1}^K k^2
 \bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
 \qquad
@@ -354,7 +354,7 @@ $$
   \frac{\Re(\overline{c_i}c_j)}{\operatorname{lcm}(i,j)^2}.
 $$
 
-In the expansion of the squared jump, the pair $(i,j)$ contributes exactly when both indices divide $m$. Writing $m=\operatorname{lcm}(i,j)u$ gives a convergent inverse-square sum of $\pi^2/(6\operatorname{lcm}(i,j)^2)$ for each pair. For example, with $c=(1,-1)$ the even jumps cancel and the odd jumps equal $1/m$, giving energy $\pi^2/8$. Set $b_i=c_i/i$ and let $G_{ij}=\gcd(i,j)^2/(ij)$ be the entries of the normalized Gram matrix. The complete jump energy is $(\pi^2/6)b^*Gb$. A spectral lower bound for the half-line synthesis also requires a lower eigenvalue bound for $G$ and an upper bound on the jump energy in terms of the squared synthesis norm.
+In the expansion of the squared jump, the pair $(i,j)$ contributes exactly when both indices divide $m$. Writing $m=\operatorname{lcm}(i,j)u$ gives a convergent inverse-square sum of $\pi^2/(6\operatorname{lcm}(i,j)^2)$ for each pair. For example, with $c=(1,-1)$ the even jumps cancel and the odd jumps equal $1/m$, giving energy $\pi^2/8$. Set $b_i=c_i/i$ and let $G_{ij}=\gcd(i,j)^2/(ij)$ be the entries of the normalized Gram matrix. The complete jump energy is $(\pi^2/6)b^*Gb$. For coefficients of zero tail moment, the [complete jump-energy bound](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_jump_energy) gives $\sum_{m\ge1}|J_m(c)|^2\le4\|T_Kc\|_2^2$. The single choice $c=(1,-2)$ rules out every $C\le2$ unconditionally. Its tail moment is zero, its squared synthesis norm is at most $47/60$, and its first thirteen jumps already contribute more than $47/30$ to the energy. If the unit-interval indicator belongs to the half-line $L^2$ closure of the complex linear span of the positive-integer dilates, then for each real $C<4$ there are a cutoff $K$ and complex coefficients $c$ of zero tail moment with $\sum_{m\ge1}|J_m(c)|^2>C\|T_Kc\|_2^2$. [Jump-energy lower bound](lean:D5/S3/Observer/Hilbert/NymanZeroTailJumpSharpness.zero_tail_jump_energy_optimal) Put the values $(-1)^j$ on the reciprocal cells with $M\le j<2M$. The block has squared norm $1/(2M)$ and its interior jumps alone give an energy ratio of at least $4-8/(M+1)$. The closure premise lets a single balanced synthesis approximate the block, and continuity of the finite jump readouts preserves the strict inequality. Applying [Báez-Duarte's Theorem 1.1](https://arxiv.org/abs/math/0202141v2) with [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives the required closure. The sharpness concerns the complete jump energy. The preceding residual certificate also uses weighted coefficient recovery. A lower bound for the smallest eigenvalue of $G$ then gives a spectral lower bound for half-line synthesis.
 
 **A lower bound on powers of one prime.** Fix a prime $p$ and suppose that every nonzero $c_i$ is indexed by a power of $p$. Set $y_a=J_{p^a}(c)$ and $y_{-1}=0$. Subtracting the adjacent divisor masks gives $c_{p^a}/p^a=y_a-y_{a-1}/p$. Take a finite sample through the last exponent in the support. Shifting that sample by one place and padding with zero gives a vector of at most the original norm. Thus
 

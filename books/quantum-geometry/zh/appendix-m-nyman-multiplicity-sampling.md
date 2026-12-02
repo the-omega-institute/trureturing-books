@@ -1,0 +1,73 @@
+# Nyman 重数权重的恢复与取样 {#sec-appm-nyman-multiplicity-sampling}
+
+沿用[附录 M 的截断与 Poisson 能量记号](appendix-m.md)。这里固定 Poisson 尺度，研究连续权重所得系数中保留了哪些重数信息。
+
+**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，在 $(1+k)\epsilon<1/2$ 时，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。[连续权重下的 Riesz 截断速率](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight)对每个固定 $0<b<\epsilon\le1/4$ 给出同一个常数 $K_{\epsilon,b}$。将有限 Riesz 合成与无穷合成同乘 $x^{k\epsilon}$ 后，二者都在正半轴的 $L^2(dx)$ 中，且平方距离至多为 $K_{\epsilon,b}X^{-2b}$，适用于所有 $k\in[0,1]$ 与 $X>0$。在 $0<x\le1$，乘子至多为一。在 $x>1$，第 $n$ 项的 Riesz 亏损为 $\min(1,n/X)$，包括截断留下的权重偏差和截去的尾项，两部分由 $(n/X)^b$ 一并控制。[Mellin 极限定理](lean:D5/S3/Weil/Analytic/NymanMellinArithmetic.actual_mellin_limit)适用于 $0<\epsilon\le1/4$ 的全部 $k\in[0,1]$。同一列 Riesz 截断在半轴上强收敛，并在 $(1+k)\epsilon<1/2$ 时给出频域的逐点极限。借助几乎处处收敛的子列，可将该逐点极限与对数半密度变换后的 Fourier 值识别，频率取 $-t/(2\pi)$。在 $(\epsilon,k)=(1/4,1)$ 处，权重趋于一时的强极限给出除极点频率 $t=0$ 外的商。该频率的测度为零。加上 $\chi$ 后的符号为
+
+$$
+\frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
+{(s_0-\beta\epsilon)\zeta(s_0+(2-\beta)\epsilon)}.
+$$
+
+完备化以后，ζ 比值中的完备函数之商为 $\overline{B_\epsilon(t+ik\epsilon)}$。将上面的完备化因子误差界应用于 $s_-=s_0-(1-k)\epsilon$、$s_+=s_0+(1+k)\epsilon$，在 $0\le\epsilon\le1/8$ 时，同一个 $K$ 对全部 $k\in[0,1]$ 给出 $K\epsilon$ 的范数修正。[平方范数恒等式](lean:D5/S3/Weil/Analytic/NymanMellinArithmetic.arithmetic_residual_norm_sq)把该符号的模平方按 $dt/(2\pi)$ 积分。与完备化商比较时，因子 $|s_0|^{-2}$ 将该测度转换为尺度 $a=1/2$ 的柯西密度。对每个固定 $a>0$，记 $S_1=\sum_\gamma m_\gamma P_a(\gamma)$。Poisson 恒等式的第一项是 $2(1-\Re B_\epsilon(i(a+k\epsilon)))=4\pi S_1\epsilon+O(\epsilon^2)$，其中余项对 $k$ 一致。
+
+模平方亏损中，第 $\gamma$ 个因子为
+$\bigl[1-4k\epsilon^2/((t-\gamma)^2+(1+k)^2\epsilon^2)\bigr]^{m_\gamma}$。
+令 $t=\gamma+(1+k)\epsilon u$，并置
+
+$$
+r=\frac{4k}{(1+k)^2},\qquad
+F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
+G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du.
+$$
+
+[一般高度的 Poisson 能量恒等式](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy)适用于非负位移和高度 $\epsilon,y$，要求 $h=y+\epsilon>0$ 和固定非负 Cauchy 尺度 $a$。位移商的模平方乘积在每个带符号纵坐标 $\gamma$ 处取因子 $((t-\gamma)^2+(y-\epsilon)^2)/((t-\gamma)^2+h^2)$，指数为解析重数。在这里取 $y=k\epsilon$、$h=(1+k)\epsilon$，再令 $\lambda=y/h=k/(1+k)$，给出深度 $4\lambda(1-\lambda)=4k/(1+k)^2$。
+
+[实际移位商能量的一致首项](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order)给出实际移位商的 Poisson 能量 $E_a(h,\lambda)/h$ 在 $h\to0^+$ 时对 $\lambda\in[0,1]$ 的一致极限。对每个固定 $a>0$，极限为 $4\pi(1-\lambda)S_1-G(4\lambda(1-\lambda))$。当 $a=0$ 时，测度是在零处的 Dirac 测度，一致极限为零。由于 $h/\epsilon=1+k$ 介于一与二之间，改用 $\epsilon$ 归一化后仍对 $k\in[0,1]$ 一致。取 $a=1/2$，[半轴能量首项定理](lean:D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.weighted_nyman_halfline_first_order) 将该极限传递到实际的算术残差。[能量差估计](lean:D5/S3/Weil/Analytic/NymanHalflinePoissonTransfer.halfline_poisson_gap_uniform_little_o) 给出半轴平方范数与移位 $\xi$ 能量之差对全部 $k$ 一致为 $o(\epsilon^{3/2})$。比较使用 $0<\epsilon\le1/8$ 和尺度 $a=1/2$ 的中心柯西测度。除去零点纵坐标后，完备化残差除以 $\sqrt\epsilon$ 逐点趋零。它的 $L^2$ 范数一致有界，归一化的完备化修正有固定的 $L^2$ 控制函数，二者共同控制交叉项。以下的 $S_1$ 与 $G$ 均取这一尺度
+
+$$
+\|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2
+=\epsilon C(k)+o(\epsilon),\qquad
+C(k)=4\pi S_1-(1+k)G\!\left(\frac{4k}{(1+k)^2}\right).
+$$
+
+$C(0)$ 给出 $S_1$，而 $k\mapsto r$ 是 $[0,1]$ 上的严格递增双射，故整条曲线给出 $G$。在积分的半轴上换元 $y=r/(1+u^2)$，得到 Abel 积分
+
+$$
+\frac{G(r)}r=\int_0^r \frac{F(y)y^{-3/2}}{\sqrt{r-y}}\,dy,\qquad
+\int_0^z\frac{G(r)}{r\sqrt{z-r}}\,dr
+=\pi\int_0^z F(y)y^{-3/2}\,dy .
+$$
+
+第一个恒等式适用于 $0<r\leq1$。第二个取 $0<z\leq1$，记 $W_m=\sum_{\gamma:m_\gamma=m}P_a(\gamma)$。这些权重非负，且一阶矩 $\sum_{m\ge1}mW_m=S_1$ 有限。由 $0\le F(y)\le S_1y$，加权输入由 $S_1y^{-1/2}$ 控制。交换两层积分后，中间积分为 $\mathrm B(1/2,1/2)=\pi$。[重数剖面的 Abel 合成](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition) 微分恢复 $0<z<1$ 的 $F(z)$，连续性给出 $F(1)$。对 $0<q<1$，生成级数为 $F(1)-F(1-q)=\sum_{m\ge1}W_mq^m$。比较两组权重时，消去已知相等的低阶项，除以余下的最低次幂，再让 $q\to0^+$，便得到该项权重。一阶矩有限保证除法后的高阶余项趋于零。由此，两组非负且一阶矩有限的权重若在整个 $k\in[0,1]$ 上给出相同的 $C(k)$，则各重数组的权重相等。对于任一固定的正 Poisson 尺度 $a$，此结论确定相应的 $W_m$。[整条曲线确定重数权重](lean:D5/S3/Analytic/ShiftedXiPoisson/MultiplicityInversion.weights_eq_of_coefficient_eq)
+
+**已知重数上界时的精确取样。** 给定 $M\ge1$，设实权重只支撑在 $1,\ldots,M$。此时 $F(y)=\sum_{j=1}^M f_jy^j$，且 $f_1=S_1$。把每一项代入实轴上的积分，得到多项式 $G(r)/r=\sum_{j=1}^M f_j I_j r^{j-1}$，其中 $I_j=\int_{\mathbb R}(1+u^2)^{-j}\,du>0$。其常数项是 $\pi S_1$，由 $C(0)$ 确定。再任取 $(0,1]$ 内 $M-1$ 个不同的 $k$，读数便给出其余 $M-1$ 个互异深度处的值。插值确定全部 $f_j$，而 $F(1)-F(1-q)$ 的正次幂系数就是原权重。$M=1$ 时零端点一个读数已足够。[带零端点的取样唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.anchored_samples_identify)
+
+对任意固定的少于 $M$ 个取样点，读数关于权重的线性映射有非零核向量。它的正部和负部是两组不同的非负权重，且所有读数相同，下界允许总质量变化。[取样不足时的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) 此处使用精确读数，有噪声时的误差取决于取样位置。
+
+**三个取样点何时足够。** 当重数上界为三，令 $a<b<c$ 为三个不同参数 $k\in[0,1]$ 经 $t=k/(1+k)$ 得到的数。除以正因子 $1-t$ 并作可逆列变换后，取样矩阵每行可写成 $(1,t^2,t^3(1-t))$。行列式分解为
+$
+(b-a)(c-a)(c-b)\bigl[ab+ac+bc-(a+b)(a+c)(b+c)\bigr].
+$
+因此，方括号内非零恰是全部非负权重可由三个精确读数区分的条件。取原参数 $26/79,13/22,52/53$，则 $(a,b,c)=(26,39,52)/105$，方括号中的两个三元式同为 $4394/11025$。此时非零核向量的正部和负部给出两组不同的非负权重，三个读数相同，允许总质量变化。[三个取样点的判据](lean:D5/S3/Analytic/ShiftedXiPoisson/ThreeMultiplicitySamples.three_samples_distinguish_iff)
+
+这里的有限反演要求已知重数上界和精确读数。对实际零点，临界线位置由已冻结的经典黎曼猜想定理给出，应用重数三的判据还需要重数上界。[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+**反演的误差放大。** 把同一读数用于非负重数权重。对整数 $n\ge2$ 取 $\lambda=2/n$，两组均在 $m=1$ 放置公共质量 $1-\lambda$。将余量 $\lambda$ 放在 $m=1+J$，其中 $J$ 是参数 $(n,1/2)$ 的二项随机变量。第一组以 $J$ 为奇数作条件，第二组以 $J$ 为偶数作条件。二项式恒等式给出两条件下 $\mathbb E J=n/2$，所以两组总质量均为一，一阶矩均为二。奇偶部分彼此不相交，一阶矩加权距离为 $2+4/n$。令 $z=1-y$，两生成函数的差由 $z(1-z)^n$ 给出，于是 $F^{(1)}(y)-F^{(2)}(y)=\lambda\,2^{1-n}(1-y)y^n$。
+
+写 $I_n=\int_{\mathbb R}(1+u^2)^{-n}\,du$。把 $y=r/(1+u^2)$ 代入，$G$ 差等于 $\lambda\,2^{1-n}r^n(I_n-rI_{n+1})$。Beta 积分给出 $I_{n+1}/I_n=1-1/(2n)$。若 $\Delta_n(k)=|C^{(1)}(k)-C^{(2)}(k)|$，去权端点的差精确为
+
+$$
+\Delta_n(1)=\frac{8}{n}\,2^{-n}\mathrm B(3/2,n-1/2)
+\sim4\sqrt\pi\,2^{-n}n^{-5/2}.
+$$
+
+令 $x=n(1-r)$。用 $1+k=2/(1+\sqrt{1-r})$，对 $x\in[0,n]$ 有
+
+$$
+\frac{\Delta_n(k)}{\Delta_n(1)}
+=\frac{(1-x/n)^n[1+(2-1/n)x]}{1+\sqrt{x/n}}
+\le (1+2x)e^{-x}\le 2/\sqrt e.
+$$
+
+在 $x=1/2$，左边趋近 $2/\sqrt e$。故全曲线的一致差渐近于 $8\sqrt{\pi/e}\,2^{-n}n^{-5/2}$。这两组抽象权重表明，即使总质量和一阶矩已知，一般重数权重的反演在一阶矩加权距离下也缺乏统一连续性。 [书面推导与复核](https://github.com/the-omega-institute/trureturing-books/issues/4677#issuecomment-7292936519)

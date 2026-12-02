@@ -1,4 +1,4 @@
-# CM Weil 局部化与短窗障碍
+# I.4 CM Weil 局部化与短窗障碍
 
 短支撑的强制性只控制局部测试。下面接续[完整 CM Weil 形式及其 Gamma 能量](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-weil-tests)，推导滑动窗口的精确交互项，再检验局部裕量能否覆盖该项。全部分析仍属手工推导（`ARGUED`）。
 
@@ -172,7 +172,7 @@ $$
  \le\mathcal A(f)\qquad\bigl(f\in C_c^\infty(\mathbb R)\bigr).
 $$
 
-若四个因子的零点都在中线上，则左侧谱配对为 $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$。反向的经典 Weil 分离判据要求整个测试类；对四个完成函数的乘积应用它，零点重数为各因子重数之和，没有相互抵消。只验证有限几个测试、只控制[短支撑类](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，或把所求零点定位当作正性证明的前提，均未提供这项任意支撑输入。偏离临界线的反射对 $\varrho,1-\bar\varrho$ 的贡献是 $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$，并非模平方。类角色的三阶算术信息仍保留在 $\mathcal P_5$ 中的 $S_3$ 幂迹内；外部 Dirichlet GRH 没有估计这整个二次型。[theta 提升的范数恒等式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)也没有把它识别为一个非负范数。即使得到正性，重数仍只是正权重，零点单重性与独立的人类证明路线仍需各自的论证。
+若四个因子的零点都在中线上，则左侧谱配对为 $\tfrac14\sum m_\lambda(\varrho)|F(\varrho)|^2\ge0$。反向的经典 Weil 分离判据要求整个测试类；对四个完成函数的乘积应用它，零点重数为各因子重数之和，没有相互抵消。只验证有限几个测试、只控制[短支撑类](appendix-b-cm-arithmetic-tests.md#sec-ou-appb-cm-short-support)，或把所求零点定位当作正性证明的前提，均未提供这项任意支撑输入。偏离临界线的反射对 $\varrho,1-\bar\varrho$ 的贡献是 $2m\operatorname{Re}(F(\varrho)\overline{F(1-\bar\varrho)})$，并非模平方。类角色的三阶算术信息仍保留在 $\mathcal P_5$ 中的 $S_3$ 幂迹内；狄利克雷 GRH 定理 没有估计这整个二次型。[theta 提升的范数恒等式](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)也没有把它识别为一个非负范数。即使得到正性，重数仍只是正权重，零点单重性与独立的人类证明路线仍需各自的论证。
 
 ## 正裕量为何必须收缩 {#sec-ou-appb-cm-vanishing-margin}
 

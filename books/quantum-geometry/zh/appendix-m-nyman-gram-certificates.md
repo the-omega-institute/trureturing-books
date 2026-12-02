@@ -1,6 +1,6 @@
 # M.5 Nyman 投影配平与有理证书 {#sec-appm-nyman-gram-certificates}
 
-本节展开 [@rem-appm-nyman-balanced-rank-one] 的完整投影、速率与有限证书论证。沿用该注记的实 Hilbert 空间、尾向量 $t$、投影 $P_N$ 及 $u_N,\alpha_N,\mu_N$。以下比较均为**手工推导，未另经 Lean 核验**，不预设 RH 或单零点性。
+本节展开 [@rem-appm-nyman-balanced-rank-one] 的完整投影、速率与有限证书论证。沿用该注记的实 Hilbert 空间、尾向量 $t$、投影 $P_N$ 及 $u_N,\alpha_N,\mu_N$。投影、速率与有理证书的手工推导无需假定 RH 或零点均为单零点。完整跳跃能量的结论在对应段落列出各自的前提。
 
 这条修正作用于实际函数空间，不依赖某组系数是否唯一。它也可直接用已出现的 Gram 矩阵计算。令 $a_N=(1,1/2,\ldots,1/N)^{\top}$，$c_N=(\langle\rho_k,\chi\rangle)_{k\le N}$，$G_N^+$ 为实际实 Gram 矩阵的 Moore–Penrose 逆。由 [@prop-ch34-nyman-beurling-frozen-facts] 第 3 款中的投影公式，有限合成算子 $T_Nz=\sum_kz_k\rho_k$ 满足 $P_N=T_NG_N^+T_N^*$。于是
 
@@ -64,7 +64,7 @@ $$
 =\liminf_jd_{N_j}^2\log N_j.
 $$
 
-若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这不以外部 RH 为前提。
+若右侧无穷，由 $\widetilde d_N\ge d_N$ 即得；若右侧有限，先取实现有限下极限的子序列，则 $d_{N_j}\to0$，而 $d_N$ 的单调性使全序列 $d_N\to0$。再用上面的渐近因子夹逼，即得两侧下极限相等。这一步独立于冻结定理 [@conj-riemann-hypothesis]。
 
 **用较小空间配平给定试探（手工推导）。** 修正不必计算 $p_N=P_N\chi$，也不必使用全部 $N$ 个方向。取 $1\le K\le N$ 与 $v=\sum_{k\le N}c_k\rho_k\in V_N$，定义
 
@@ -101,7 +101,7 @@ R(B_{N,K}v)\le\frac{\alpha_\infty}{\alpha_K}R(v),
 \qquad \frac{\alpha_\infty}{\alpha_K}\longrightarrow1\quad(K\to\infty).
 $$
 
-设 $N_j\ge2$、$v_j\in V_{N_j}$、$1\le K_j\le N_j$ 且 $K_j\to\infty$。若 $L=\liminf_jR(v_j)\log N_j<\infty$，沿实现下极限的子序列有 $v_j\to\chi$，故 $\chi\in\mathcal V$，无须外部 RH。于是 $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$。不要求 $K_j$ 单调，也不要求 $\log K_j$ 与 $\log N_j$ 可比；例如 $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ 即可。该比较保留可达上界，而非任意试探下极限的恒等式：$B_{N,K}(v+a u_K)=B_{N,K}v$。若原上界达到 $C_{\mathrm{Li}}$，下文的 Burnol 下界才另行将平衡序列的缩放误差下极限夹定在该常数；原始尖锐上界仍是条件。
+设 $N_j\ge2$、$v_j\in V_{N_j}$、$1\le K_j\le N_j$ 且 $K_j\to\infty$。若 $L=\liminf_jR(v_j)\log N_j<\infty$，沿实现下极限的子序列有 $v_j\to\chi$，故 $\chi\in\mathcal V$，无须调用冻结定理 [@conj-riemann-hypothesis]。于是 $\liminf_jR(B_{N_j,K_j}v_j)\log N_j\le L$。不要求 $K_j$ 单调，也不要求 $\log K_j$ 与 $\log N_j$ 可比；例如 $K_j=\max\{1,\lfloor\log\log N_j\rfloor\}$ 即可。该比较保留可达上界，而非任意试探下极限的恒等式：$B_{N,K}(v+a u_K)=B_{N,K}v$。若原上界达到 $C_{\mathrm{Li}}$，下文的 Burnol 下界才另行将平衡序列的缩放误差下极限夹定在该常数；原始尖锐上界仍是条件。
 
 **近似方向与精确有理配平。** 较小空间中的 $u_K=P_Kt$ 也可用 $\widehat u_K\in V_K$ 逼近。设 $0\le\varepsilon_K<\sqrt{\alpha_K}$ 且 $\|\widehat u_K-u_K\|_2\le\varepsilon_K$，定义
 
@@ -334,10 +334,10 @@ $$
 \|T_Kd\|_2^2=d^\top H_0d=\frac{d^\top(H_0r-\tau a)}s .
 $$
 
-令 $e=H_0r-\tau a$。加权柯西–施瓦茨给出 $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$。代入 Gram 下界，在 $\|T_Kd\|_2>0$ 时约去一份合成范数后平方。合成范数为零时误差界直接成立。由逐项包络 $|H_0-\widehat H_0|\le E$，可取全有理预算
+令 $e=H_0r-\tau a$。由于 $r/s$ 和 $b_*$ 的尾矩均为 $1$，对实系数差 $d$ 可用[零尾矩 Gram 下界](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_weighted_gram_lower)，将上式的 $(3+\sqrt{2})^2$ 换为 $4$。加权柯西–施瓦茨给出 $|d^\top e|\le\|(d_k/k)_k\|_2\|(ke_k)_k\|_2$。代入这一较紧的界，在 $\|T_Kd\|_2>0$ 时约去一份合成范数后平方。合成范数为零时误差界直接成立。由逐项包络 $|H_0-\widehat H_0|\le E$，可取全有理预算
 
 $$
-\mathcal D_K^{\mathrm{wt}}=\frac{20H_K^2}{s^2}
+\mathcal D_K^{\mathrm{wt}}=\frac{4H_K^2}{s^2}
 \sum_{k=1}^K k^2
 \bigl(|(\widehat H_0r)_k-\tau/k|+(E|r|)_k\bigr)^2,
 \qquad
@@ -354,7 +354,7 @@ $$
   \frac{\Re(\overline{c_i}c_j)}{\operatorname{lcm}(i,j)^2}.
 $$
 
-展开跳跃模平方后，系数对 $(i,j)$ 恰在 $i,j$ 同时整除 $m$ 时出现。写 $m=\operatorname{lcm}(i,j)u$，每个系数对的逆平方级数都收敛，且等于 $\pi^2/(6\operatorname{lcm}(i,j)^2)$。例如 $c=(1,-1)$ 时，偶数处的跳跃抵消，奇数处保留 $1/m$，所以能量为 $\pi^2/8$。令 $b_i=c_i/i$，并令归一化 Gram 矩阵的元素为 $G_{ij}=\gcd(i,j)^2/(ij)$。完整跳跃能量为 $(\pi^2/6)b^*Gb$。要得到半直线合成的谱下界，还需要 $G$ 的最小特征值下界，以及用合成范数平方控制跳跃能量的上界。
+展开跳跃模平方后，系数对 $(i,j)$ 恰在 $i,j$ 同时整除 $m$ 时出现。写 $m=\operatorname{lcm}(i,j)u$，每个系数对的逆平方级数都收敛，且等于 $\pi^2/(6\operatorname{lcm}(i,j)^2)$。例如 $c=(1,-1)$ 时，偶数处的跳跃抵消，奇数处保留 $1/m$，所以能量为 $\pi^2/8$。令 $b_i=c_i/i$，并令归一化 Gram 矩阵的元素为 $G_{ij}=\gcd(i,j)^2/(ij)$。完整跳跃能量为 $(\pi^2/6)b^*Gb$。对零尾矩系数，[完整跳跃能量界](lean:D5/S3/Observer/Hilbert/NymanZeroTailJump.zero_tail_jump_energy)给出 $\sum_{m\ge1}|J_m(c)|^2\le4\|T_Kc\|_2^2$。无须任何闭包前提，取 $c=(1,-2)$ 就能排除每个 $C\le2$。其尾矩为零，平方合成范数至多为 $47/60$，前十三项跳跃能量之和已严格大于 $47/30$。若单位区间的指示函数属于正整数伸缩函数族的复线性张成在半直线 $L^2$ 中的闭包，则对每个实数 $C<4$，[跳跃能量下界](lean:D5/S3/Observer/Hilbert/NymanZeroTailJumpSharpness.zero_tail_jump_energy_optimal)给出某个截断 $K$ 上的一组有限零尾矩复系数 $c$，满足 $\sum_{m\ge1}|J_m(c)|^2>C\|T_Kc\|_2^2$。在倒数坐标中，令指标 $M\le j<2M$ 的阶梯值为 $(-1)^j$。这段阶梯的平方范数为 $1/(2M)$，内部跳跃的能量比至少为 $4-8/(M+1)$。闭包前提让同一个零尾矩合成逼近整段阶梯，有限跳跃读数的连续性保留严格不等式。将 [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis) 代入 [Báez-Duarte 定理 1.1](https://arxiv.org/abs/math/0202141v2)，即得所用的闭包性质。这里的尖锐性针对完整跳跃能量，上一段的残差证书还涉及带权系数恢复。结合 $G$ 的最小特征值下界，可以把跳跃能量界转化为半直线合成的谱下界。
 
 **单个素数幂支撑上的下界。** 固定素数 $p$，并设每个非零 $c_i$ 的指标 $i$ 都是 $p$ 的幂。令 $y_a=J_{p^a}(c)$，其中 $y_{-1}=0$。相邻两个整除掩码作差得到 $c_{p^a}/p^a=y_a-y_{a-1}/p$。取到最后一个支撑指数的有限样本，此前移一位补零的向量范数至多为原样本的范数。因而
 

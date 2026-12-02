@@ -5,7 +5,8 @@
 // After it come the checks of this page: one for every control, and one for each property the page claims, against
 // independent mathematics written below (never by calling the page's own functions): its own enumeration of the shell,
 // a full 38 × 38 Jacobi diagonalisation and inverse iteration for the spectra and their characters, L'Huilier's
-// formula for solid angles, a linear solve for the multipliers of the seventh-time certificate, and its own chord graph.
+// formula for solid angles, a linear solve for the multipliers of the seventh-time certificate, its own chord graph, and
+// for the whole shells x² + y² + z² = 3u² a triple loop, chords as 2(R − a·b) and big-integer fractions.
 // The page is read through its read-only probe window.BUL_DEBUG (fractions are [numerator, denominator] strings).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,12 +19,13 @@ const G1 = 14.134725141734694,
   G3 = 25.010857580145689;
 const CARDS = {
   'shell-clocks': { scene: 'shell', still: G1 },
+  'closest-pair': { scene: 'pairs', still: 38 },
   'three-gen-gap': { scene: 'gap', still: G3 },
   'clock-bands': { scene: 'bands', still: 8 },
   'winding-ladder': { scene: 'ladder', still: 91 },
   'memory-rank': { scene: 'memory', still: 1600 }
 };
-const [SHELL, GAP, BANDS, LADDER, MEMORY] = Object.keys(CARDS);
+const [SHELL, PAIRS, GAP, BANDS, LADDER, MEMORY] = Object.keys(CARDS);
 const GIDS = ['D5/S3/Quantum/AURICOmega/OmegaBargmannHaarHecke.detGram3_nonneg', 'D5/S3/QuantumContext/ThreeAnchorGram.three_anchor_gram_det_formula'];
 /** The Chinese chapters this suite reads: the six that cite the page (@citations) and ch02, ch11 that cite the GIDs. */
 const ZH_READS = [
@@ -349,6 +351,51 @@ const RANK_TABLE = [
   [1600, 19, 19]
 ];
 
+/* the whole shells x² + y² + z² = 3u²: points by a triple loop (or a table of squares for the scan), the squared chord
+   as 2(R − a·b) (the page sums squared differences), the least one over R reduced in big integers */
+function closestOf(u, Rs, pts) {
+  const all = [];
+  let least = Infinity;
+  for (let i = 0; i < pts.length; i++)
+    for (let j = i + 1; j < pts.length; j++) {
+      const d = 2 * (Rs - dotI(pts[i], pts[j]));
+      all.push(d);
+      if (d < least) least = d;
+    }
+  if (pts.length < 2) return { u, R: Rs, pts, all, least: null, near: [], min: null };
+  const near = [];
+  for (let i = 0, k = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++, k++) if (all[k] === least) near.push([pts[i], pts[j]]);
+  const g = gcdB(BigInt(least), BigInt(Rs));
+  return { u, R: Rs, pts, all, least, near, min: [BigInt(least) / g, BigInt(Rs) / g] };
+}
+function wholeByLoop(u) {
+  const Rs = 3 * u * u,
+    top = Math.ceil(Math.sqrt(Rs)),
+    pts = [];
+  for (let x = 0; x <= top; x++) for (let y = 0; y <= top; y++) for (let z = 0; z <= top; z++) if (x * x + y * y + z * z === Rs) pts.push([x, y, z]);
+  return closestOf(u, Rs, pts);
+}
+function wholeBySquares(u) {
+  const Rs = 3 * u * u,
+    root = new Map(),
+    pts = [];
+  for (let k = 0; k * k <= Rs; k++) root.set(k * k, k);
+  for (let x = 0; x * x <= Rs; x++)
+    for (let y = 0; x * x + y * y <= Rs; y++) {
+      const z = root.get(Rs - x * x - y * y);
+      if (z !== undefined) pts.push([x, y, z]);
+    }
+  return closestOf(u, Rs, pts);
+}
+const lessQ = (a, b) => a[0] * b[1] < b[0] * a[1],
+  sameQ = (a, b) => a[0] * b[1] === b[0] * a[1];
+/** The open window of the certificate the chapter cites. */
+const WLO = [8n, 675n],
+  WHI = [24n, 1681n];
+const SHELLS3 = [15, 17, 41].map(wholeByLoop);
+/** Pairs of a shell within the squared-chord cutoff n/10⁶ of the page: d²·10⁶ ≤ n·R, in big integers. */
+const litTest = (sh, n) => sh.all.filter((d) => BigInt(d) * 1000000n <= BigInt(n) * BigInt(sh.R)).length;
+
 /* ---------- the quality gate ---------- */
 const T = await session();
 const { check } = T;
@@ -415,7 +462,7 @@ let s = await state();
 check('page carries its id', (await page.evaluate(() => document.body.dataset.vizId)) === ID);
 check('opens on the shell card, parked at its still γ₁', s.preset === SHELL && s.scene === 'shell' && Math.abs(s.t - G1) < 1e-9 && !s.playing, JSON.stringify([s.preset, s.t, s.playing]));
 const declared = await page.evaluate(() => [...document.querySelectorAll('[data-preset]')].map((b) => [b.dataset.preset, Number(b.dataset.still)]));
-check('five cards, each declares its still', JSON.stringify(declared.map(([c]) => c)) === JSON.stringify(Object.keys(CARDS)) && declared.every(([c, v]) => Math.abs(v - CARDS[c].still) < 1e-9), JSON.stringify(declared));
+check('six cards, each declares its still', JSON.stringify(declared.map(([c]) => c)) === JSON.stringify(Object.keys(CARDS)) && declared.every(([c, v]) => Math.abs(v - CARDS[c].still) < 1e-9), JSON.stringify(declared));
 const green = await page.$$eval('#basis .lean:not(.num):not(.model):not(.argued):not(.open):not(.frozen) a[data-lean-gid]', (as) => as.map((a) => a.dataset.leanGid));
 check('two green boxes, one for each frozen theorem of the registry', JSON.stringify(green) === JSON.stringify(GIDS), green.join(' | '));
 {
@@ -428,6 +475,7 @@ check('two green boxes, one for each frozen theorem of the registry', JSON.strin
   check('each green GID is a theorem of the lock and is cited by a theorem environment of a Chinese chapter', GIDS.every((g) => lock[g] && lock[g].kind === 'theorem' && new RegExp(`\\{\\.(theorem|lemma|proposition|corollary)[^}]*lean="[^"]*${g.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}`).test(zh)));
   const cited = [...zh.matchAll(/\{\.viz src="behrend-unification-lab" preset="([^"]+)"/g)].map((m) => m[1]);
   check('every card a chapter cites exists on the page', cited.length >= 5 && cited.every((c) => c in CARDS), cited.join(' '));
+  check('chapter 1 states the open window and the least chord of the original shell that the closest-pair card draws', /\(8\/675,\s*24\/1681\)/.test(zh) && /12\/867\s*=\s*4\/289/.test(zh));
   check('registry summaries separate the live numbers from the bundled replay certificates', !/页面上的数都由脚本现算/.test(entry.summary) && !/every number of the page is computed/.test(entry.summary_en) && /复算证书（NUM）/.test(entry.summary) && /replay certificates from trureturing-experiments \(NUM\)/.test(entry.summary_en) && !/证书[^。]*ARGUED/.test(entry.summary) && !/certificates[^.]*ARGUED/.test(entry.summary_en));
 }
 /* the six tiers: live script numbers and bundled replay certificates are both NUM, never ARGUED */
@@ -444,6 +492,14 @@ check('two green boxes, one for each frozen theorem of the registry', JSON.strin
   const pct = (t) => (t.match(/\d+\.\d+%/g) || []).join(' ');
   check('held-out J (zh = en): actual three-window zero supports, 8, 11 and 23 zeros, the same percentages', /在实际三窗零点支撑上，留出的平均 J 亏额为 6\.0833%（八点），指定第六项时间与平均 \|Vcb\|² 后为 6\.1691%–6\.4132%（十一点）与 5\.5700%–9\.3435%（二十三点）/.test(cert.zh) && /On actual three-window zero supports the held-out deficit of the mean J is 6\.0833% \(eight zeros\), and with the sixth time and mean \|Vcb\|² fixed 6\.1691%–6\.4132% \(eleven zeros\) and 5\.5700%–9\.3435% \(twenty-three zeros\)/.test(cert.en) && pct(cert.zh) === pct(cert.en), `${pct(cert.zh)} | ${pct(cert.en)}`);
   check('ShellProjection.lean: the 9-point shell of squared radius 17', /平方半径 17（r² = 17）的九点壳/.test(cert.zh) && /9-point shell of squared radius 17 \(r² = 17\)/.test(cert.en) && !/R = 17/.test(cert.zh + cert.en));
+  check(
+    'the verdict over all candidate shells is a bundled certificate (zh and en): diagonal point, two or more sites, the open window, powers of 2, ends attained by other shells, examples only on the page; not in ARGUED',
+    /含正对角点且至少有两个站点的候选壳/.test(cert.zh) && cert.zh.includes('(8/675, 24/1681)') && /乘以 2 的幂/.test(cert.zh) && /两个端点分别由其他壳达到/.test(cert.zh) && /不检验全部候选壳/.test(cert.zh) &&
+      /contain a positive diagonal point and at least two sites/.test(cert.en) && cert.en.includes('(8/675, 24/1681)') && /multiplied by a power of 2/.test(cert.en) && /each endpoint is attained by another shell/.test(cert.en) && /does not check every candidate shell/.test(cert.en) &&
+      !argued.zh.includes('8/675') && !argued.en.includes('8/675')
+  );
+  const open = boxes.find((b) => b.kinds === 'open');
+  check('OPEN keeps how the matter action would select the closest-pair observation', /物质作用如何选定这项观测/.test(open.zh) && /how the matter action would select the extra global observation of the closest pair on the whole shell/.test(open.en));
   const lede = await page.$$eval('#drawer .lede:not(.refs)', (ps) => ps.map((p) => p.textContent).join('\n'));
   check('drawer ledes identify the live NUM box and the bundled Tier-4 certificate box', !/页面上的数由脚本现算|页面上的数都由脚本现算/.test(lede) && !/numbers of the page are computed by its script/.test(lede) && /由脚本在打开页面时现算（第一个 NUM 框）/.test(lede) && /第四层复算证书（第二个 NUM 框）/.test(lede) && /computed live by the script when the page opens \(the first NUM box\)/.test(lede) && /bundled Tier-4 replay certificates from trureturing-experiments \(the second NUM box\)/.test(lede));
   const ids = await page.evaluate(() => ['basisLive', 'basisCert'].map((id) => document.querySelectorAll(`[id="${id}"]`).length));
@@ -517,6 +573,89 @@ check('the rail takes the clocks back to γ·(θ₇₂₄ − θ₂₄₄, θ₈
 }
 s = await press('#stageAct');
 check('the stage button steps the triad', s.scene === 'shell' && s.ledger.tri.tr.length === 3);
+
+/* ---------- 1½. the closest pairs on whole shells ---------- */
+s = await pick(PAIRS);
+{
+  const PP = await page.evaluate(() => window.BUL_DEBUG.pairs()),
+    L = s.ledger,
+    pairKey = (pr) => pr.map(key).sort().join('|');
+  check(
+    'x² + y² + z² = 3u² for u = 15, 17, 41: 28, 19, 43 nonnegative points by a triple loop, each with its diagonal point; the page has the same points',
+    SHELLS3.map((x) => x.pts.length).join() === '28,19,43' &&
+      SHELLS3.every((x) => x.pts.some((p) => key(p) === key([x.u, x.u, x.u]))) &&
+      PP.shells.every((ps, k) => ps.u === SHELLS3[k].u && ps.R === SHELLS3[k].R && ps.sites.length === SHELLS3[k].pts.length && ps.sites.every((p) => SHELLS3[k].pts.some((q) => key(q) === key(p)))),
+    PP.shells.map((x) => x.sites.length).join()
+  );
+  check(
+    'least squared chords 2(R − a·b) = 8, 12, 72; d²/R = 8/675, 4/289, 24/1681 reduced; the page agrees',
+    SHELLS3.map((x) => x.least).join() === '8,12,72' && SHELLS3.map((x) => x.min.join('/')).join() === '8/675,4/289,24/1681' && PP.shells.every((ps, k) => ps.least === SHELLS3[k].least && eqF(ps.min, ...SHELLS3[k].min) && reduced(ps.min)),
+    PP.shells.map((x) => x.min.join('/')).join(' ')
+  );
+  check(
+    '3, 3, 6 closest pairs on the whole shells, the same pairs as the page',
+    SHELLS3.map((x) => x.near.length).join() === '3,3,6' && PP.shells.every((ps, k) => ps.closest.length === SHELLS3[k].near.length && ps.closest.every((pr) => SHELLS3[k].near.some((q) => pairKey(q) === pairKey(pr)))),
+    PP.shells.map((x) => x.closest.length).join()
+  );
+  const [m15, m17, m41] = SHELLS3.map((x) => x.min);
+  check(
+    'exactly 8/675 < 4/289 < 24/1681: u = 15 and u = 41 are the ends of the open window, u = 17 lies strictly inside',
+    lessQ(m15, m17) && lessQ(m17, m41) && sameQ(m15, WLO) && sameQ(m41, WHI) && PP.ordered && PP.shells.map((x) => x.place).join() === 'left,inside,right' && eqF(PP.window[0], ...WLO) && eqF(PP.window[1], ...WHI),
+    PP.shells.map((x) => x.place).join()
+  );
+  const s34 = wholeByLoop(34),
+    doubled = new Set(SHELLS3[1].pts.map((p) => key(p.map((v) => 2 * v))));
+  check(
+    'u = 34: 19 points, each twice a point of u = 17, and d²/R = 4/289 again',
+    s34.pts.length === 19 && s34.pts.every((p) => doubled.has(key(p))) && sameQ(s34.min, m17) && PP.scaled.sites === 19 && PP.scaled.doubled && PP.scaled.same && eqF(PP.scaled.min, 4n, 289n),
+    JSON.stringify(PP.scaled)
+  );
+  // a finite scan with the test's own enumeration (the page states the verdict over every candidate shell as a bundled
+  // certificate and does not check it): with the diagonal point and two or more points, only u = 17 and 34 fall inside
+  const inside = [];
+  for (let u = 1; u <= 64; u++) {
+    const x = wholeBySquares(u);
+    if (x.pts.length >= 2 && lessQ(WLO, x.min) && lessQ(x.min, WHI)) inside.push(u);
+  }
+  check('finite scan u = 1 … 64: d²/R lies in the open window only for u = 17 and 34 (agrees with the certificate, not a proof of it)', inside.join() === '17,34', inside.join());
+  check(
+    'closest-pair still: u = 17, τ = 0.0148, the certified window, every closest pair lit (3, 3, 6)',
+    s.preset === PAIRS && s.scene === 'pairs' && s.shellU === 17 && s.win === 'cert' && Math.abs(s.t - 38) < 1e-9 && L.tauNum === 14800 && L.shells.map((x) => x.lit).join() === SHELLS3.map((x) => litTest(x, 14800)).join() && L.shells.map((x) => x.lit).join() === '3,3,6' && L.shells.every((x) => x.on),
+    JSON.stringify([s.t, L.tauNum, L.shells.map((x) => x.lit)])
+  );
+  check('the key readout is d²/R of the current shell (4/289)', (await page.textContent('#roKey')) === '4/289', await page.textContent('#roKey'));
+}
+{
+  // the rail is τ = (11000 + 100 t)/10⁶; the shells light up as τ passes 8/675, 4/289 and 24/1681
+  const WANT = { 0: '0,0,0', 8: '0,0,0', 9: '3,0,0', 28: '3,0,0', 29: '3,3,0', 32: '3,3,0', 33: '3,3,6', 40: '3,3,6' };
+  let worst = '';
+  for (const [t, want] of Object.entries(WANT)) {
+    const st = await rail(Number(t)),
+      n = 11000 + 100 * Number(t),
+      lits = st.ledger.shells.map((x) => x.lit).join();
+    if (st.ledger.tauNum !== n || lits !== SHELLS3.map((x) => litTest(x, n)).join() || lits !== want) worst ||= `t = ${t}: ${lits} vs ${want}`;
+  }
+  check('the rail sweeps τ from 0.011 to 0.015: the closest pairs of u = 15, 17, 41 light up at 8/675, 4/289, 24/1681', !worst, worst);
+}
+s = await press('[data-shell="41"]');
+check('the shell chip u = 41: the current shell, d²/R = 24/1681', s.preset === null && s.shellU === 41 && s.ledger.u === 41 && (await page.textContent('#roKey')) === '24/1681');
+s = await press('[data-window="examples"]');
+check('the compare chip: the three examples without the certified window', s.win === 'examples' && s.scene === 'pairs');
+s = await press('[data-window="cert"]');
+s = await press('#stageAct');
+check('the stage button steps the shell (41 → 15)', s.shellU === 15 && s.ledger.u === 15);
+{
+  const at = await page.evaluate(() => window.BUL_DEBUG.discTarget(17));
+  await page.mouse.click(at.x, at.y);
+  s = await state();
+  check('clicking a disc makes its shell the current one', s.shellU === 17 && s.ledger.u === 17, JSON.stringify(at));
+}
+{
+  const from = await page.evaluate(() => window.BUL_DEBUG.handleTarget()),
+    to = await page.evaluate(() => window.BUL_DEBUG.chartTarget(0.0125, 0.42));
+  s = await dragFromTo(from, to);
+  check('dragging the amber squared-chord cutoff moves τ (to ≈ 0.0125: only u = 15 lit)', !from.hidden && Math.abs(s.ledger.tau - 0.0125) < 0.0002 && s.ledger.shells.map((x) => x.lit).join() === '3,0,0', `τ = ${s.ledger.tau}`);
+}
 
 /* ---------- 2. the five-charge gap ---------- */
 s = await pick(GAP);
@@ -686,6 +825,8 @@ check('Space pauses', !(await state()).playing);
 await page.locator('[data-speed="2"]').evaluate((b) => b.click());
 check('a card plays from its start', await playsAfter(page, () => page.click(`[data-preset="${MEMORY}"]`), () => window.BUL_DEBUG.state));
 check('… and parks on its still', await until(page, () => { const d = window.BUL_DEBUG.state; return !d.playing && d.t === 1600 && d.preset === 'memory-rank'; }));
+check('the closest-pair card plays its sweep of τ from the start', await playsAfter(page, () => page.click(`[data-preset="${PAIRS}"]`), () => window.BUL_DEBUG.state));
+check('… and parks on τ = 0.0148 with every closest pair lit', await until(page, () => { const d = window.BUL_DEBUG.state; return !d.playing && d.t === 38 && d.preset === 'closest-pair' && d.ledger.shells.map((x) => x.lit).join() === '3,3,6'; }));
 await page.locator('[data-speed="1"]').evaluate((b) => b.click());
 s = await pick(SHELL);
 check('no stage labels on top of each other on the ball', (await labelOverlaps(page, '.stage .tag')).length === 0);
@@ -824,6 +965,7 @@ await checkWindingCopy(page, 'zh');
 /* ---------- the stills a chapter prints ---------- */
 const CAPTIONS = {
   [SHELL]: (d) => d.scene === 'shell' && Math.abs(d.t - G1) < 1e-9 && d.ledger.tri.tr.includes(POLE) && d.hl === 'clocks',
+  [PAIRS]: (d) => d.scene === 'pairs' && Math.abs(d.t - 38) < 1e-9 && d.shellU === 17 && d.win === 'cert' && d.ledger.shells.map((x) => x.lit).join() === '3,3,6' && d.ledger.shells.map((x) => x.place).join() === 'left,inside,right',
   [GAP]: (d) => d.scene === 'gap' && Math.abs(d.t - G3) < 1e-9 && d.ledger.below.join() === '3,3,3,3,3' && d.ledger.belowT.join() === '3,3,3,4,3' && d.lambda === 9,
   [BANDS]: (d) => d.ledger.bits === 44 && d.ledger.cLo === '32071996606' && d.ledger.cHi === '32071996606' && d.ledger.ref === '32071992476',
   [LADDER]: (d) => d.ledger.m === 105 && d.ledger.level === 6,

@@ -22,7 +22,7 @@ import zipfile
 
 # This constructor is dependency-free and shared with the actual video unit.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tbook import buildcache, film_inputs, page_lines, template as template_metadata
+from tbook import buildcache, film_inputs, page_lines, site_pages, template as template_metadata
 from ci import viz_budget, testing, trusted_cache
 from tbook.github import read_json
 
@@ -356,6 +356,16 @@ def film_lock_inputs(tree, film):
     return lock["repo"], lock["commit"], {gid: lock["declarations"].get(gid) for gid in gids}
 
 
+def _harness_maintenance(path):
+    return path.startswith(".chrono-harness/") or path in {
+        ".config/mise/conf.d/.gitignore", ".config/mise/conf.d/books.toml", ".config/mise/conf.d/chrono-harness.toml",
+        ".config/mise/conf.d/selected-chrono-harness.toml", ".config/mise/conf.d/template-bootstrap.toml",
+        ".github/dependabot.yml", ".github/roadmap.cjs", ".github/workflows/check.yml",
+        ".github/workflows/dependabot-auto-merge.yml", ".github/workflows/issue-roadmap.yml",
+        ".github/workflows/stable-dependencies.yml",
+    }
+
+
 def _template_version_only(current, previous):
     """Prove release metadata or collaboration ownership changes without output readers.
 
@@ -374,14 +384,15 @@ def _template_version_only(current, previous):
                 return False
             data = tomllib.loads(text)
             versions.append(data["template"].pop("version"))
-            # These paths describe collaboration metadata, never publication inputs.
+            # These entries describe ownership without changing build inputs.
             # Keep every other ownership change conservative, and still propagate
             # explicitly declared consumers before this classification.
             metadata_paths = {"CONTRIBUTING.md", ".github/ISSUE_TEMPLATE/", ".github/pull_request_template.md"}
             metadata_excludes = {".github/ISSUE_TEMPLATE/local-"}
             managed = data.get("managed", {})
-            ownership.append((managed.get("paths", []), managed.get("exclude", [])))
-            for key, metadata in (("paths", metadata_paths), ("exclude", metadata_excludes)):
+            metadata_paths.update(p for p in managed.get("paths", []) if _harness_maintenance(p))
+            ownership.append((managed.get("paths", []), managed.get("exclude", []), managed.get("owned", [])))
+            for key, metadata in (("paths", metadata_paths), ("exclude", metadata_excludes), ("owned", {"static/"})):
                 if key in managed:
                     managed[key] = [p for p in managed[key] if p not in metadata]
                     if not managed[key]:
@@ -410,7 +421,7 @@ def blob_id(tree, name):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
-def adopt_unchanged_summaries(current, previous, now, old):
+def adopt_unchanged_summaries(current, previous, now, old, layer_changes):
     """A corrected complete summary describes both trees when ALL its inputs are equal."""
     if previous is None:
         return
@@ -419,7 +430,11 @@ def adopt_unchanged_summaries(current, previous, now, old):
         if not prior:
             continue
         for suite, deps in book["deps"].items():
-            if prior["deps"].get(suite) == deps or suite not in prior["suites"]:
+            prior_deps = prior["deps"].get(suite)
+            if prior_deps == deps or suite not in prior["suites"]:
+                continue
+            # A changed layer input can still have a declared reader in the base.
+            if any(fnmatch.fnmatchcase(path, pattern) for path in layer_changes for pattern in prior_deps or ()):
                 continue
             view = dict(prior, deps={**prior["deps"], suite: deps})
             relations = []
@@ -497,9 +512,43 @@ def book_viz_test_reads(tree, slug, *, deck=None):
     return False
 
 
-def impact(current, previous, paths, *, full=False, template=False):
+def site_page_inputs(tree):
+    """Return declared assembler-only settings, their inputs, and the remaining site settings."""
+    raw = tree.toml("site.toml") if tree else {}
+    options = raw.get("site", {})
+    pages = site_pages.parse(options)
+    other = {key: value for key, value in options.items() if key not in ("homepage", "stylesheet", "mounts")}
+    return pages, pages.sources(), (other, {key: value for key, value in raw.items() if key != "site"})
+
+
+def source_layer_manifests(current, previous, paths, repo, *, full):
+    """Select the source manifests affected by their declared metadata or payload."""
+    layers = {name for path in current.files if (name := template_metadata.layer_metadata_name(path))}
+    if not layers:
+        return []
+    if repo is None:
+        repo = template_metadata._origin_repo(current.root)
+    selected = []
+    for layer in sorted(layers):
+        config, manifest = template_metadata.layer_metadata_paths(layer)
+        view = current if config in current.files else previous
+        if view is None or config not in view.files:
+            continue
+        cfg = template_metadata.TemplateConfig.from_bytes(view.read(config).encode(), config)
+        if cfg.repo.lower() != repo.lower():
+            continue
+        if full or config in paths or manifest in paths or any(cfg.manages(path) for path in paths):
+            selected.append(layer)
+    return selected
+
+
+def impact(current, previous, paths, *, full=False, template=False, repo=None):
     now, old = inventory(current), inventory(previous) if previous else {}
-    adopt_unchanged_summaries(current, previous, now, old)
+    pages, page_sources, other_site = site_page_inputs(current)
+    old_pages, old_page_sources, old_other_site = site_page_inputs(previous)
+    page_sources |= old_page_sources
+    layer_metadata = {p: name for p in paths if (name := template_metadata.layer_metadata_name(p))}
+    adopt_unchanged_summaries(current, previous, now, old, layer_metadata)
     all_suites = {s for b in now.values() for s in b["suites"]}
     all_films = {f for b in now.values() for f in b["films"]}
     all_slides = {s for b in now.values() for s in b["slides"]}
@@ -510,6 +559,7 @@ def impact(current, previous, paths, *, full=False, template=False):
     reasons, path_reasons = set(), {}
     site = False
     all_tests = full
+    layer_manifests = source_layer_manifests(current, previous, paths, repo, full=full)
 
     def path_reason(prefix, path, suffix=""):
         key = (prefix, suffix)
@@ -593,6 +643,25 @@ def impact(current, previous, paths, *, full=False, template=False):
             path_reason("", p, f" -> suite {suite}")
         for film in matched_films:
             path_reason("", p, f" -> film {film}")
+        if p == "static" or p.startswith("static/"):
+            site = True
+            path_reason("static site input: ", p)
+            continue
+        declared_page = any(scope_contains(p, source) or source.startswith(p + "/") for source in page_sources)
+        if declared_page:
+            site = True
+            path_reason("configured site input: ", p)
+        if p in layer_metadata:
+            path_reason("template layer metadata: ", p)
+            continue
+        if p == "site.toml" and pages != old_pages and other_site == old_other_site:
+            site = True
+            path_reason("site page configuration: ", p)
+            continue
+        if p == "tools/tbook/site_pages.py":
+            site = True
+            path_reason("site page configuration parser: ", p)
+            continue
         if p.startswith(("docs/", "skills/", ".claude/")) or ("/" not in p and p.endswith(".md")) or p in ("LICENSE", "template-manifest.json"):
             continue
         if p.startswith(("tools/ci/", "tools/tests/", "tools/container/")) or p in (
@@ -609,7 +678,7 @@ def impact(current, previous, paths, *, full=False, template=False):
         if p.startswith(BUILD_CACHE_ACTION) or p in SCOPED_WORKFLOW_TESTS:
             reasons.add(f"workflow regression tests: {p}")
             continue
-        if p.startswith(".github/ISSUE_TEMPLATE/") or p in (
+        if _harness_maintenance(p) or p.startswith(".github/ISSUE_TEMPLATE/") or p in (
                 ".github/pull_request_template.md", ".github/workflows/pr-conventions.yml",
                 ".github/workflows/template-sync.yml", ".github/workflows/trureturing-bump.yml"):
             # Collaboration and PR producers have no publication output. Any
@@ -753,7 +822,7 @@ def impact(current, previous, paths, *, full=False, template=False):
         if p.startswith(("tools/", "theme/", "templates/", ".github/", "i18n/")) or p in (
                 "site.toml", "trureturing.lock.json", "package.json", "package-lock.json", "requirements.txt", "template.toml", "tbook"):
             everything("shared input: ", p)
-        else:
+        elif not declared_page:
             everything("unknown impact: ", p)
     # Any dependency-selected consumer also needs its book's structural/static checks and site publication.
     for item in suites | films | slides:
@@ -777,7 +846,7 @@ def impact(current, previous, paths, *, full=False, template=False):
     checks["unit"] = bool(test_selection["unit_tests"])
     checks["browser"] = bool(test_selection["browser_tests"])
     return dict(**test_selection, checks=checks, books=sorted(selected_books), suites=sorted(suites), films=sorted(films),
-                slides=sorted(slides), exports=exports, site=site, reasons=sorted(reasons))
+                slides=sorted(slides), exports=exports, layer_manifests=layer_manifests, site=site, reasons=sorted(reasons))
 
 
 def published_still_cards(tree, slug):
@@ -997,8 +1066,10 @@ def plan(root, *, event, payload, repo, branch, ref, workflow="ci", own=True, sl
     # The tested merge parent and push "before" are independent of caches and coverage.
     before = payload.get("before") if workflow == "ci" and event == "push" else None
     created = before == "0" * 40
-    first_branch_push = created and ref.startswith("refs/heads/") and not base
     comparison = base or pr_base or (before if not created else None)
+    # An empty live SHA from the Pages scheduler confirms that no site has been deployed.
+    from_empty_tree = not comparison and (
+        (created and ref.startswith("refs/heads/")) or (workflow == "pages" and pages_live_sha == ""))
     # Always enforce source budgets before coverage reuse, setup or network access.
     # PRs compare the actual merge's first parent; pushes compare the event interval.
     line_changes = changed_paths(root, comparison, current.sha) if comparison and mode != "full" else None
@@ -1017,7 +1088,7 @@ def plan(root, *, event, payload, repo, branch, ref, workflow="ci", own=True, sl
     stills = []
     for profile in profiles:
         record = None
-        if not comparison and not first_branch_push and mode != "full":
+        if not comparison and not from_empty_tree and mode != "full":
             for producer in (("ci", "pages") if profile == "films" else (workflow,)):
                 candidate = lookup(producer, profile)
                 if candidate and (not record or ancestor(root, record["sha"], candidate["sha"])):
@@ -1031,7 +1102,7 @@ def plan(root, *, event, payload, repo, branch, ref, workflow="ci", own=True, sl
         except subprocess.SubprocessError:
             previous, record, paths = None, None, []
             reasons.append(f"{profile}: incomplete Git coverage history; determine changed scope")
-        if first_branch_push:
+        if from_empty_tree:
             paths = sorted(current.files)
         elif previous is None and mode != "full":
             revision = comparison
@@ -1057,7 +1128,7 @@ def plan(root, *, event, payload, repo, branch, ref, workflow="ci", own=True, sl
             reasons.append(f"{profile}: Git diff from {previous.sha}; no inherited coverage")
         if profile == "pages" and pages_branch_head:
             paths = sorted(set(paths) | {"trureturing.lock.json"})
-        selected = impact(current, previous, paths, full=mode == "full", template=template)
+        selected = impact(current, previous, paths, full=mode == "full", template=template, repo=repo)
         if profile == "normal":
             stills = image_shards(current, selected["exports"], previous=previous, paths=paths, full=mode == "full")
         if profile == "pages" and (event == "push" or pages_branch_head or not (record or deployed_sha)
@@ -1103,7 +1174,8 @@ def plan(root, *, event, payload, repo, branch, ref, workflow="ci", own=True, sl
         coverage["films"] = dict(coverage["pages"], profile="films", inherited=None)
     film_items = (selections['pages']['films'] if workflow == 'pages' and selections['pages']['site']
                   else [] if deferred_films else normal.get("films", []))
-    tasks = dict(validate=bool(normal and any(normal["checks"].values())), build=bool(normal.get("exports")),
+    tasks = dict(validate=bool(normal and (any(normal["checks"].values()) or normal["layer_manifests"])),
+                 build=bool(normal.get("exports")),
                  browser=bool(normal.get('browser_tests')),
                  stills=bool(stills),
                  viz=bool(normal.get("suites")), **{"viz-slow": bool(selections.get("slow", {}).get("suites"))},

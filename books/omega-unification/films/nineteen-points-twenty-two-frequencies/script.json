@@ -14,6 +14,7 @@
   "scenes": [
     {
       "id": "hook",
+      "chapter": {"zh": "球壳的点与边", "en": "Points and edges"},
       "name": "NINETEEN POINTS",
       "lead": 1.3,
       "tail": 0.5,
@@ -117,7 +118,56 @@
       ]
     },
     {
+      "id": "shortest",
+      "chapter": {"zh": "全壳最近点对", "en": "Closest pairs on the whole shell"},
+      "name": "SHORTEST CHORD",
+      "lead": 0.5,
+      "tail": 1.0,
+      "music": [
+        0.9,
+        0.6,
+        0.6,
+        0.2,
+        0.3
+      ],
+      "lines": [
+        [
+          "Now search the whole shell for its closest pair. Read its squared chord length on the unit sphere.",
+          "接着在整颗球壳上搜索最近点对，按单位球面量它的平方弦长。"
+        ],
+        [
+          "Ours reads 4 over 289; with fifteen or forty-one in place of seventeen, the reading is 8 over 675 or 24 over 1681.",
+          "原壳读数 4/289；把 17 换成 15 或 41，读数变为 8/675 或 24/1681。"
+        ],
+        [
+          "The published integer certificate covers whole shells of nonnegative lattice points with a positive diagonal point and at least two sites.",
+          "已发布的整数证书覆盖含正对角点、且至少有两个站点的完整非负整点壳。"
+        ],
+        [
+          "Any reading strictly between the other two picks out ours, up to scaling by a power of two.",
+          "读数只要严格落在另两个读数之间，就能认出原壳，至多差坐标整体乘以 2 的若干次幂。"
+        ],
+        [
+          "The whole-shell search is an extra global observation; how matter would select it is open.",
+          "全壳搜索是一项额外的全局观测；物质作用如何选定它，仍是开放问题。"
+        ]
+      ],
+      "cues": [
+        {
+          "line": 0,
+          "at": 3.5,
+          "kind": "chime"
+        },
+        {
+          "line": 4,
+          "at": 0.3,
+          "kind": "glitch"
+        }
+      ]
+    },
+    {
       "id": "arcs",
+      "chapter": {"zh": "从弦角到独立频率", "en": "From chord angles to independent frequencies"},
       "name": "23 LENGTHS",
       "lead": 0.5,
       "tail": 0.6,
