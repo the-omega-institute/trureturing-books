@@ -82,8 +82,16 @@ function enumerate(D, n) {
                 const rows = shores.filter(s => shoreSum(profile, s) === K);
                 if (rankWithOnes(rows) === labels) {
                     ++fullProfiles;
-                    assert.equal(D, 37 * n);
-                    assert.deepEqual(profile, [0,0,0,0,1,1,1,2,3,3,3].map(b => b * n));
+                    const weightNumerators = profile.map(b => (3 * D + n) / 14 - b);
+                    if (D === 37 * n) {
+                        assert.deepEqual(profile, [0,0,0,0,1,1,1,2,3,3,3].map(b => b*n));
+                    } else {
+                        assert.equal(D, 23*n);
+                        const patterns = [[10,10,10,10,10,8,8,8,6,6,6],
+                                          [10,10,10,10,8,8,8,8,8,6,6],
+                                          [10,10,10,9,9,8,8,7,7,7,7]];
+                        assert.ok(patterns.some(ws => ws.every((x,i) => 2*D*x === 92 * weightNumerators[i])));
+                    }
                 }
             }
             return;
@@ -115,12 +123,12 @@ function enumerate(D, n) {
 
 let tested = 0;
 for (let D = 1; D <= 500; ++D) {
-    for (let n = 1; 284 * n <= 9 * D; ++n) {
+    for (let n = 1; 16 * n < D; ++n) {
         if ((D + 5 * n) % 14 === 0) tested += enumerate(D, n);
     }
 }
-assert.equal(tested, 2428106);
-assert.equal(fullProfiles, 9);
+assert.equal(tested, 47293768);
+assert.equal(fullProfiles, 42);
 
 // At the endpoint the weights have common denominator 74. The ten listed
 // shores each have weight 37/74. Their indicators and the constant row are independent.
@@ -136,7 +144,7 @@ assert.equal(rankWithOnes(witness), labels);
 
 // Fraction-free Gauss-Jordan elimination on [A | I], with rows (1, s_i) in A.
 // The final right block is d A^{-1}. Used pivot columns can be discarded.
-function inverseColumns(selected) {
+function inverseColumns(selected, weights, denominator) {
     const size = labels;
     const rows = Array.from({length: size}, (_, i) => [
         1n, ...selected.map(shore => shore.includes(i) ? 1n : -1n),
@@ -161,8 +169,8 @@ function inverseColumns(selected) {
     }
     const factor = previous < 0n ? -1n : 1n;
     const den = previous * factor;
-    const cols = numerators.map((weight, i) => {
-        assert.equal(rows[0][size + i] * factor * 74n, den * BigInt(weight));
+    const cols = weights.map((weight, i) => {
+        assert.equal(rows[0][size + i] * factor * denominator, den * BigInt(weight));
         return rows.slice(1).map(row => row[size + i] * factor);
     });
     // Verify the solved system against every original row and right-hand side.
@@ -177,50 +185,59 @@ function inverseColumns(selected) {
     return {den, cols};
 }
 
-const endpointShores = shores.filter(s => shoreSum(numerators, s) === 37);
-const forced = endpointShores.filter(s => s.some(i => numerators[i] === 5));
-const optional = endpointShores.filter(s => !forced.includes(s));
-assert.equal(forced.length, 3);
-assert.equal(optional.length, 18);
-let subsets = 0;
-let bases = 0;
-const abs = x => x < 0n ? -x : x;
-const norm = v => v.reduce((a, x) => a + abs(x), 0n);
-function checkBasis(selected) {
-    ++subsets;
-    const inverse = inverseColumns(selected);
-    if (!inverse) return;
-    ++bases;
-    const {den, cols} = inverse;
-    const norms = cols.map(norm);
-    const maxNorm = norms.reduce((a, b) => a > b ? a : b);
-    // ||z_i|| / min alpha <= 36 gives ||y_j - z_j|| <= 36 epsilon.
-    assert.ok(74n * maxNorm <= 36n * 5n * den);
-    // R = 33/37 - epsilon. At epsilon < 2/1295, every saturated
-    // column must have norm < 33/37 + 35*(2/1295), and every pair
-    // of saturated columns must be closer than 1 + 72*(2/1295).
-    const gapDen = 1295n;
-    for (let j = 0; j < 4; ++j) {
-        if (37n * gapDen * norms[j] >= (33n * gapDen + 37n * 70n) * den) return;
-        for (let k = 0; k < j; ++k) {
-            const dist = norm(cols[j].map((x, i) => x - cols[k][i]));
-            if (gapDen * dist >= (gapDen + 144n) * den) return;
+// A positive radius R is feasible only if the inverse columns at maximal
+// labels are close enough to actual contact points of norm R and diameter one.
+function checkContactBases(weights, denominator, referenceNum, referenceDen, gapNum, gapDen,
+                           forcedWeight, forcedCount, optionalCount, expectedSubsets, expectedBases) {
+    const legal = shores.filter(s => 2 * shoreSum(weights, s) === denominator);
+    const forced = legal.filter(s => s.some(i => weights[i] === forcedWeight));
+    const optional = legal.filter(s => !forced.includes(s));
+    assert.equal(forced.length, forcedCount);
+    assert.equal(optional.length, optionalCount);
+    const abs = x => x < 0n ? -x : x;
+    const norm = v => v.reduce((a, x) => a + abs(x), 0n);
+    const total = BigInt(denominator);
+    const minWeight = BigInt(Math.min(...weights));
+    let subsets = 0;
+    let bases = 0;
+    function check(selected) {
+        ++subsets;
+        const inverse = inverseColumns(selected, weights, total);
+        if (!inverse) return;
+        ++bases;
+        const {den, cols} = inverse;
+        const norms = cols.map(norm);
+        const maxNorm = norms.reduce((a, b) => a > b ? a : b);
+        // C = max ||z_i|| / min alpha. If the radius differs from its weight
+        // cap by less than g, the norm and pair bounds are cap + (C-1)g and 1+2Cg.
+        const costNum = total * maxNorm;
+        const costDen = minWeight * den;
+        assert.ok(costNum > costDen);
+        for (let j = 0; j < weights.length && weights[j] === weights[0]; ++j) {
+            const limitNum = referenceNum * costDen * gapDen +
+                             referenceDen * (costNum - costDen) * gapNum;
+            if (norms[j] * referenceDen * costDen * gapDen >= limitNum * den) return;
+            for (let k = 0; k < j; ++k) {
+                const distance = norm(cols[j].map((x, i) => x - cols[k][i]));
+                if (distance * costDen * gapDen >= den * (costDen * gapDen + 2n * costNum * gapNum)) return;
+            }
+        }
+        assert.fail('a full-rank basis survived all norm and distance tests');
+    }
+    function chooseOptional(start, selected) {
+        if (selected.length === 10) {
+            check(selected);
+            return;
+        }
+        const needed = 10 - selected.length;
+        for (let i = start; i <= optional.length - needed; ++i) {
+            chooseOptional(i + 1, [...selected, optional[i]]);
         }
     }
-    assert.fail('endpoint basis survived the distance tests');
+    chooseOptional(0, forced);
+    assert.equal(subsets, expectedSubsets);
+    assert.equal(bases, expectedBases);
 }
-function chooseOptional(start, selected) {
-    if (selected.length === 10) {
-        checkBasis(selected);
-        return;
-    }
-    const needed = 10 - selected.length;
-    for (let i = start; i <= optional.length - needed; ++i) {
-        chooseOptional(i + 1, [...selected, optional[i]]);
-    }
-}
-chooseOptional(0, forced);
-assert.equal(subsets, 31824);
-assert.equal(bases, 11784);
-console.log(tested, 'weight profiles,', fullProfiles, 'scaled copies of one full-rank profile,',
-            bases, 'endpoint bases checked');
+checkContactBases(numerators, 74, 33n,37n, 2n,1295n, 5, 3, 18, 31824, 11784);
+checkContactBases([10,10,10,9,9,8,8,7,7,7,7], 92, 41n,46n, 1n,1472n, null, 0, 15, 3003, 384);
+console.log(tested, 'integer profiles in the open range, both inverse-matrix checks verified');

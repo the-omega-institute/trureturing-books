@@ -110,6 +110,8 @@ $$
 
 Indeed $3(4/5)^2+3(4/5)-4=8/25$. The reading therefore increases strictly from its triangle value at $r=1$. Equality holds exactly when some arm is constant. For arms that distinguish different cosets from distinct rays within a coset, the general finite-strength question remains open. [Elimination and the fixed-marginal derivative](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7356321136)
 
+**Three identical arms on the cone boundary.** `ARGUED` When an arm also penalizes distinct rays in the same coset, the direction can still be determined along $(1+t,1,1-t)$ for $0\le t\le1$. Sum out the hidden ray and divide by $12-6t$. The six class factors are $S=(1+3c+2b,1+c,1+c+b,1+b,1,1)$, where $c=t^2/3$ and $b=t^3/[3(2-t)]$. Set $f_k=S'_k/S_k$, $U=f_0-3f_1$, $V=3f_2-f_0$, $W=f_2-f_1$ and $T=f_3$. In the projected determinant for the fixed-marginal derivative, the nine nonzero products of minors have coefficients that are positive multiples of $U+2T,V+T,W+T,3W+2T,T$. For $0<t\le1$, the inequality $(3-t)(1+c)\ge2t(2-t)$ gives $U\ge0$. Also $S_0\ge S_2$ and $S'_0\le3S'_2$ give $V\ge0$. Since $b/(1+c)$ increases, $W\ge0$, and $T>0$. Thus the positive fit has a strictly increasing reading, including wherever terminal edges in the cone realize that fit. [Class factors and all minor coefficients](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357499941)
+
 ## Strict bounds for all finite graphs {#ou-native-radial-three-terminal-bound}
 
 `ARGUED` Split each edge into three nonnegative terms and let $T$ record the edges on which the final term is chosen.
@@ -160,6 +162,15 @@ $$
 $$
 
 Add seven times the lower left inequality to the upper left, and ten times the lower right to the upper right. This gives $q\ge1/60+a/12$ and $q\le167/3600-29b/108$. [Derivation of the four linear constraints](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351862019)
+
+The three direct terminal edges constrain which graphs can approach either endpoint. Combine parallel edges, fill missing edges with constants, and put $h_e=(x_e-z_e)/z_e$. Full support of the tables gives $z_e>0$. Let $e_1,e_2,e_3$ be the elementary symmetric functions of the three $h_e$. In a term counted by $t$, the three terminals share a coset and occupy three different components, so each direct edge contributes $z_e$. Switch one edge to its equal-ray term. Two components merge and the number of ray assignments falls by a factor of four. Switching two or three edges reduces that count by a factor of sixteen. The resulting term records which edges were switched, and switching them back recovers the original term. Thus $b\ge te_1/4$ and $a\ge t(e_2+e_3)/16$. Substituting $t=8q/3$ gives
+
+$$
+\left(1-\frac{e_2+e_3}{72}\right)q\ge\frac1{60},\qquad
+\left(1+\frac{29e_1}{162}\right)q\le\frac{167}{3600}.
+$$
+
+Approaching the upper endpoint requires all three direct-edge contrasts $h_e$ to tend to zero. Approaching the lower endpoint requires the second largest to tend to zero. These restrictions allow arbitrarily many hidden vertices. [Termwise direct-edge comparison](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357499941)
 
 The number $N$ of vertices gives an explicit gap above the lower endpoint. Divide each edge by $x_e>0$ and draw an independent uniform number on $[0,1]$ for each edge. Given the ray assignment, include an edge in $T$ exactly when its endpoints agree and its number is less than $1-z_e/x_e$. This samples the conditional law in the expansion above. Assigning every vertex the same ray and reusing the numbers retains every edge selected under the original assignment. Under this constant assignment, the probabilities of connecting $A$ to $B$ and $B$ to $C$ are therefore each at least $1/25$. Both events are increasing in the independent edge indicators, so their intersection has probability at least $1/625$. Positive correlation follows by induction on the edges. Conditioning on an edge of inclusion probability $p$ gives a covariance of conditional means equal to $p(1-p)(f_1-f_0)(g_1-g_0)\ge0$. Every normalized assignment has weight at most one, and the twelve constant assignments each have weight one. Thus $a\ge12^{1-N}/625$, giving
 $$
