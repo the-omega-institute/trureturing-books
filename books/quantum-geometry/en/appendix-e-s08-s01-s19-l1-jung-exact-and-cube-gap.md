@@ -1,6 +1,6 @@
 # E.8.1.19 Exact $\ell_1$ Jung Constants and Cubic Chordal Gaps {#sec-appe-l1-jung-exact-cube-gap}
 
-How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten it lies in $[7/8,25/28]$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
+How large a ball is needed to enclose a cloud of diameter at most $1$ in real $\ell_1^d$? In dimensions eight and nine the exact Jung constant is $7/8$. In dimension ten the frozen upper bound is $25/28$. The contact weights and distance constraints give a written upper bound of $887/998$. In dimension $2h$ with odd $h\ge7$, the sign partitions of the contact points give a cubic improvement. The radius estimates can then control the edge residuals left by triangle defects on a chordal graph. [Hull radii and chordal reconstruction](appendix-e-s08-s01-s15-universal-lp-hull-proj-gap.md#sec-appe-universal-lp-hull-proj-gap)
 
 The real coordinate space $\ell_1^d$ has norm $\|x\|_1=\sum_{k=1}^d |x_k|$. Write $F_d(r)$ for the assertion that every nonempty finite cloud $S\subset\ell_1^d$ of diameter at most $1$ has a center $c\in\ell_1^d$ with $\|y-c\|_1\le r$ for every $y\in S$. Allowing any nonempty cloud of diameter at most $1$ gives the assertion $A_d(r)$. Set $J(\ell_1^d)=\inf\{r:A_d(r)\}$. Positive diameters can be rescaled to $1$, and a cloud of diameter zero is covered by a ball centered at its sole site.
 
@@ -170,12 +170,66 @@ Use [@thm-appe-l1-jung-even] for $\kappa=1/10$ and [@thm-appe-l1-jung-even-sharp
 
 ## E.8.1.19.5 The open problem in dimension ten
 
+A diameter bound constrains how much weight a contact point can carry. Put a minimum enclosing center at the origin. Choose contact points $y_i$ of norm $R$, norming signs $s_i\in\{\pm1\}^{10}$ and positive weights $\alpha_i$ with $\sum_i\alpha_i=1$ and $\sum_i\alpha_i s_i=0$. For each $j$ this gives $R=\sum_i\alpha_i s_i\cdot(y_i-y_j)\le1-\alpha_j$. Thus a gap in the possible values of the largest weight can exclude an entire range of candidate radii.
+
+Consider a minimal certificate with eleven labels. Suppose that the smaller sign class in each coordinate contains five labels and that these ten classes, called shores, cover all eleven labels. Each shore has weight $1/2$. Its indicator is one row of an integer matrix $B$ whose first row consists of ones. Minimality makes $B$ invertible, since an affine dependence of the signs would allow one weight to be reduced to zero while preserving balance. In this setting the first possible maximum weight above $3/28$ is $4/37$.
+
+To see the size of the finite calculation, write $D=|\det B|$. Subtract $5/11$ of the first row from each shore row. Each centered row has squared norm $30/11$, so Hadamard's inequality gives $D\le\sqrt{11}(30/11)^5<501$. By Cramer's rule $a_i=2D\alpha_i$ is an integer. Set $n=14\max_i a_i-3D$, $b_i=\max_j a_j-a_i$ and $K=(D+5n)/14$. The $b_i$ sum to $K$ on every shore and to $5K-n$ overall. Coverage gives $0\le b_i\le K$, and some $b_i$ is zero. A maximum weight strictly between the two endpoints requires $0<37n<D$.
+
+There is a second volume test before the rank calculation. For $S=11\sum_i b_i^2-(5K-n)^2$, the squared projection of each centered row onto the direction of the centered $b$ is $h=D^2/(11S)$. Indeed its scalar product with the centered $b$ is $K-5(5K-n)/11=-D/11$. The ten projections have total squared length $10h$. In the other nine orthogonal directions the total is $10(30/11-h)$. Applying Hadamard's inequality to the columns in this basis and bounding the product of the nine squared norms by their mean to the ninth power gives
+
+$$
+D^2\le 110h\left[\frac{10}{9}\left(\frac{30}{11}-h\right)\right]^9.
+$$
+
+If $R>8/9$, the maximum weight satisfies $m<1/9$. On the branch $m>3/28$, the range to check is $0<9n<D$. The sum and volume tests leave $1{,}369{,}732{,}001$ nondecreasing integer profiles. For each one, take all five-element subsets of sum $K$ and adjoin the all-ones row to their indicators. Reduction modulo $503$ detects full rank because every nonzero determinant formed with the all-ones row has magnitude at most $500$. There are $96$ full-rank profiles. After normalization the possible maximum weights are $4/37,5/46,7/64,9/82,11/100,13/118$, with $9,33,28,14,6,6$ profiles respectively. For example, the nine profiles at $4/37$ give the same weights $(8,8,8,8,7,7,7,6,5,5,5)/74$. Each of the three lightest labels occurs in just one possible shore, so these three shores are forced. Choosing seven of the eighteen others gives $31{,}824$ sets, of which $11{,}784$ have full rank. [Exact tables for two of the lower-weight profiles](../assets/jung-five-shore-weights.json)
+
+Which of these bases could support a cloud with radius close to $1-m$? For a given basis let $A$ have rows $(1,s_i)$ and write column $i$ of its inverse as $(\alpha_i,z_i)$. Fix a heaviest label $j$. Set $v_j=0$ and $v_i=1-s_i\cdot(y_i-y_j)\ge0$ for $i\ne j$. The identity $A(1-R,y_j)^T=e_j+v$ gives
+
+$$
+\sum_i\alpha_i v_i=\delta=1-m-R,\qquad y_j=z_j+\sum_i v_i z_i .
+$$
+
+Put $C=\max_i\|z_i\|_1/\min_i\alpha_i$. Every heaviest label satisfies $\|z_j\|_1\le1-m+(C-1)\delta$, and any two satisfy $\|z_j-z_k\|_1\le1+2C\delta$. The tables group bases by the largest such norm and distance and the value of $C$. Each row gives the number of bases and one representative set of ten shores. Shores are numbered lexicographically from one, and fractions are numerator-denominator pairs. If these bounds still admit $\delta<1/9-m$, take $t$ to be the coordinatewise sign of $z_j$ or $z_j-z_k$, with sign zero at zero. Since $v_j=0$, the projection $t\cdot(y_j-z_j)$ lies between $\delta\min_{i\ne j}(t\cdot z_i)/\alpha_i$ and the corresponding maximum. For the profile at $4/37$, the norm and distance bounds leave $72$ bases. The projection bound on all $72$ is $\delta\ge6/629>1/333=1/9-4/37$.
+
+At maximum weight $5/46$, the three sorted weight vectors have numerators $(5,5,5,5,5,4,4,4,3,3,3)$, $(5,5,5,5,4,4,4,4,4,3,3)$ and $(10,10,10,9,9,8,8,7,7,7,7)$, with denominators $46,46,92$, respectively. The third profile has only fifteen legal shores. Choosing ten gives $3{,}003$ sets, of which $384$ have full rank. The projection bound gives $\delta\ge2/299>1/414=1/9-5/46$.
+
+The first two profiles have a geometric obstruction. Write $d=41/46-R$. Group the heaviest contacts together and the lightest contacts together. In each coordinate, take the mean on each sign class in each group. The triangle inequality then compares the total cross-group distance with the opposite-sign distance within the heavy group. For the second profile, each nonconstant split of the four heavy labels has three on one side and one on the other. Both light labels lie on the minority side. Summing the eight cross-group distances and charging the directed errors gives $d\ge3/46$. For the first profile, either one or two of the five heavy labels lie on the negative shore. Round their same-sign coordinates to the value closest to zero. Write $H$ for the sum of the widths in columns with a single negative heavy label. The cross-group comparison gives $3H\le115d$. Each of the three light labels requires such a singleton column, so at least one of the ten negative pairs is missing. For that pair, express the rounded distances as sums of the widths of separating columns. Eliminating the other widths gives $H\ge1/4-7d/(2m)$. Combining the bounds yields $d\ge15/4232$, again excluding the proposed radius. [Coordinatewise comparison and cut-width calculation](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7357622658)
+
+For the seven profiles with $m\ge7/64$, comparing a lighter contact $a$ with several heavy contacts at once rules out the last configurations. Assign some coordinates to heavy labels $j$ with the same sign as $a$ in that coordinate. Let $t_j$ take the sign of $s_a$ on the coordinates assigned to $j$ and zero elsewhere. Use each coordinate at most once. Write $v_a^{(j)}=1-s_a\cdot(y_a-y_j)$. On coordinates assigned to $j$, the positive excess of $s_{a,k}y_{j,k}$ over $s_{a,k}y_{a,k}$ sums to at most $v_a^{(j)}/2$, since the distance minus the signed inner product includes twice each positive excess. Hence
+
+$$
+R\ge\sum_j t_j\cdot z_j+
+\delta\sum_{j:t_j\ne0}\min_{i\ne j}
+\frac{t_j\cdot z_i-\mathbf 1_{i=a}/2}{\alpha_i}.
+$$
+
+For example, at weights $(9,9,9,8,8,7,7,7,6,6,6)/82$, eighteen of the $5{,}184$ full-rank bases pass the heavy-label projection tests. They are equivalent under permutations of equal-weight labels. Numbering the legal shores lexicographically from one, a representative uses shores $(1,2,4,6,7,8,10,11,13,16)$. Take $a=7$. Use coordinates $5,7$ with positive sign and $10$ with negative sign for the first heavy label. Give the second and third heavy labels coordinates $9$ and $8$, respectively, both with negative sign. Substitution gives $R\ge44/41-13\delta$. As $R=73/82-\delta$, this forces $\delta\ge5/328>1/738=1/9-m$.
+
+These tests exclude $R>8/9$ for all seven profiles. At weights $(7,7,7,7,6,6,6,5,5,4,4)/64$, the lightest labels force two shores. Choosing eight of the other thirty gives $5{,}852{,}925$ sets. All $1{,}903{,}968$ full-rank bases violate a heavy-label norm or distance bound. To choose the coordinate assignments for the lighter-label test, maximize $s_{a,k}z_{j,k}$ over same-sign heavy labels and leave the coordinate unused if the maximum is nonpositive. Running the downloadable enumeration with Node.js and the argument `--eight-ninths` checks all $96$ full-rank profiles and the nine weight types requiring basis tests. [Counts and distance bounds for the seven profiles](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7358905771) · [Integer enumeration](../assets/jung-five-shore-weights.mjs)
+
+For $m\le3/28$, both the ten-label and omitted-label cases give $R\le125/142$. For a minimum six-shore cover put $e=25/28-R$. The cross-group distance bounds require $30\ge383/8-(1295/4)e$ or $28\ge191/6-(728/3)e$. If $R>8/9$, then $0\le e<1/252$, which contradicts both inequalities. In a five-shore cover, applying the same comparison to six saturated labels and five light labels gives $30\ge135/4-63(25/28-R)$. Four saturated labels and three lightest labels give $12\ge18-56(25/28-R)$. This excludes the proposed radius in every case. Compactness of closed balls transfers the written cap to bounded clouds. The frozen bound in [@thm-appe-l1-jung-bounded-ten] is $25/28$. [Cover types and saturated weights](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7356574880) · [Proof of the written bound in dimension ten](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7359298604)
+
+How far below $8/9$ can we place the enclosing radius? Divide each side of a coordinate axis into layers according to distance from zero. For instance, if the nonnegative values are $0,a,b$ with $0<a<b$, a layer of width $a$ contains the last two labels, and a layer of width $b-a$ contains only the last. Each layer adds its width to the norm of every point in it and to the distance of every pair it separates. Its label set $U$ is a nonempty subset of a five-element shore or its complement.
+
+Give each label an integer $u_i$ and each unordered pair a nonnegative integer $v_{ij}$. Suppose every allowed layer satisfies
+
+$$
+\sum_{i\in U}u_i+\sum_{|U\cap\{i,j\}|=1}v_{ij}\ge0.
+$$
+
+Multiply by the layer width and sum over all layers in all coordinates. Each contact has norm $R$, and pairwise distances are at most one. If $\sum_i u_i<0$, the result is $R\le\sum_{i<j}v_{ij}/(-\sum_i u_i)$. The interval $3/28<m<1/9$ has the eleven weight types above. At $m=1/9$, put $D=9n$. The same volume and rank tests leave $227$ full-rank profiles among $377{,}012{,}039$ candidates, giving eighteen normalized types.
+
+One type uses the dimension explicitly. For weights $(2^7,1^4)/18$, each positive shore contains four heavy labels and one light label. Some light label $a$ occurs in at most two of the ten positive shores. Each of these shores leaves three heavy labels on the negative side, so their negative sides together contain at most six heavy labels. We can therefore choose a heavy label $j$ that belongs to every positive shore containing $a$. Group the labels as $\{j\}$, the six other heavy labels, $\{a\}$ and the three other light labels. Use $u=(-28,-28,-14,-14)$ on these groups. The pair coefficients $v$ in the table satisfy the inequality on all $1{,}097$ allowed layers. Summing the label and pair coefficients gives $-252$ and $222$, respectively, hence $R\le37/42$. The certificates for all twenty-nine types cover $18{,}788$ layers in total. The largest of their radius bounds is $479/540$. [Integer cut certificates](../assets/jung-five-shore-weights.json)
+
+If $m>1/9$, write $m=a/(2D)$ and put $k=9a-2D$, a positive integer. For $k\ge2$ we have $m-1/9=k/(18D)\ge2/9000$. For $k=1$, the congruence $D\equiv4\pmod9$ gives $D\le499$, so $m-1/9\ge1/8982$. Thus $m\ge111/998$ and $R\le887/998$. For $m\le3/28$, substituting $R=887/998$ into the four cover inequalities above makes the right sides exceed the left sides by $132169/7984,8513/2994,1743/499,2880/499$, respectively. Increasing $R$ increases all four differences. The ten-label and omitted-label cases already have $R\le125/142<887/998$. The finite intersection argument for closed balls extends the bound to bounded clouds. [Certificates by weight type and full written argument](https://github.com/the-omega-institute/trureturing-books/issues/6020#issuecomment-7359644071)
+
 ::: {.problem #prob-appe-l1-jung-ten-exact title="Determine the Jung constant of $\ell_1^{10}$"}
 What is the exact value of $J(\ell_1^{10})$? The known interval satisfies
 
 $$
-\frac78\le J(\ell_1^{10})\le\frac{25}{28}<\frac{17}{19}<\frac9{10}.
+\frac78\le J(\ell_1^{10})\le\frac{887}{998}<\frac{25}{28}.
 $$
 
-The Sylvester cloud witnesses the lower endpoint, and [@thm-appe-l1-jung-bounded-ten] gives the upper bound. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual caps are $7$ in dimensions eight and nine, $25/3$ in dimension ten, and $Q_{h,\kappa}/(1-Q_{h,\kappa})$ for the corresponding even dimensions.
+The Sylvester cloud witnesses the lower endpoint. The weight and distance estimates above give the upper endpoint of this interval. The exact values in dimensions eight and nine are both $7/8$, and the even-dimensional caps for odd half-dimension are $Q_{h,\kappa}$. The chordal residual cap is $7$ in dimensions eight and nine. In dimension ten the frozen cap is $25/3$, and substituting the written radius bound into $r/(1-r)$ gives $887/111$. The corresponding even-dimensional cap is $Q_{h,\kappa}/(1-Q_{h,\kappa})$.
 :::

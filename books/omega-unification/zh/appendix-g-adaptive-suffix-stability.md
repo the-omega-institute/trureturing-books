@@ -22,4 +22,4 @@ $$
 
 若要求反演界对所有允许的三元组选择同时成立，统一反演常数至少随带宽指数增长。令 $\delta_0>0$ 为四个末词旋转的最小角距，$\rho=\cos^2(\delta_0/4)<1$。对 $F_L(X)=((1+\operatorname{tr}X)/4)^L$，四个平移的峰心彼此至少相距 $\delta_0$。任一标架上，至少三个读数在 $[0,\rho^L]$，选它们就有 $Q_i\le2\rho^{2L}$。由单位四元数的 Haar 坐标矩，$F_L$ 的去均值平方范数为 $\mathrm{Cat}_{2L}/4^{2L}-(\mathrm{Cat}_L/4^L)^2\asymp L^{-3/2}$。因此统一反演常数至少是常数倍的 $L^{-3/4}\rho^{-L}$，这个例子允许四种末词全部可用。本文的有理闭路给出 $\rho=29927/31250$。
 
-在经典 RH 的有限高度词律中，若全词总变差为 $\delta$，少于三种末词可用的前缀公平质量至多为 $2\delta$。每个被排除的前缀至少缺两种末词，总缺失质量可由总变差控制。以保留的公平前缀作均匀采样时，$V_{2L}$ 上的 Gram 误差至多为 $s_n\sqrt{(d_{4L}-1)d_{2L}}+2\delta d_{2L}$，其中 $s_n$ 是深度 $n$ 的公平平均收缩率。误差小于一时，可取 $a$ 为一减该上界。[随机前缀的带限校准](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-random-prefix-calibration)
+在使用[经典 RH 的冻结定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)导出的有限高度词律中，若全词总变差为 $\delta$，少于三种末词可用的前缀公平质量至多为 $2\delta$。每个被排除的前缀至少缺两种末词，总缺失质量可由总变差控制。以保留的公平前缀作均匀采样时，$V_{2L}$ 上的 Gram 误差至多为 $s_n\sqrt{(d_{4L}-1)d_{2L}}+2\delta d_{2L}$，其中 $s_n$ 是深度 $n$ 的公平平均收缩率。误差小于一时，可取 $a$ 为一减该上界。[随机前缀的带限校准](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-random-prefix-calibration)

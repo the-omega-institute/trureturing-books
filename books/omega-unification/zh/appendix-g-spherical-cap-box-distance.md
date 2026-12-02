@@ -53,7 +53,7 @@ $$
 
 若 $n=e_1,l=e_2$ 且 $0<s<|c|/\sqrt2$，完整系数为 $|c|(\sqrt{\rho^2+4\rho+2}-\rho)/2$，从恰对径时的 $|c|/\sqrt2$ 连续增长至 $|c|$，平面系数始终为 $s$。一般恰对径时，平面盒距在充分小的 $\nu>0$ 下等于完整盒距，当且仅当 $s\ge\|n\|_1/\sqrt3$。可用三坐标盒角的位移检查可行的球面中点高度。先让 $\nu$ 趋零，再让 $s$ 趋零，完整与平面盒距的一次系数之比可任意大。 [对径球冠的分段系数与等值阈值](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295354220)
 
-`MODEL` 以经典 RH 为临界线输入，固定正零点纵坐标 $x$，取另一正零点纵坐标 $y$ 趋于无穷。按点对选尺度 $\lambda/2=\sqrt{xy}$，两名义霍普夫方向的夹角为 $\pi-4\arctan\sqrt{x/y}$。对固定 $\rho>0$，取 $\nu=4\arctan\sqrt{x/y}/\rho$，分别按前述两角预算制备候选，就能进入同一双参数极限。 [高度到霍普夫角的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
+`MODEL` 由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，非平凡零点的实部为 $1/2$。固定正零点纵坐标 $x$，取另一正零点纵坐标 $y$ 趋于无穷。按点对选尺度 $\lambda/2=\sqrt{xy}$，两名义霍普夫方向的夹角为 $\pi-4\arctan\sqrt{x/y}$。对固定 $\rho>0$，取 $\nu=4\arctan\sqrt{x/y}/\rho$，分别按前述两角预算制备候选，就能进入同一双参数极限。 [高度到霍普夫角的标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7294142701)
 
 ## 对径球冠何时满足精确的正弦距离律？ {#ou-fiber-antipodal-exact-box}
 
@@ -150,7 +150,7 @@ $$
 
 ### 同钟太极路径的最优探针倾角 {#ou-fiber-taiji-optimal-probe-tilt}
 
-`MODEL` 《量子几何》§38.18 中，内 S 弧与外半圆等长，同速时钟量相同。以经典 RH 提供凯莱单位模，并取该节的霍普夫联络，两个终点旋子相差右乘 $-i$。按序右乘 $\bar g_1,\bar g_2$ 即实现，因为 $g_2g_1=i$。读出 $i$ 方向时两端同报，读出 $j$ 方向时两端对径。令 $n=H_j(q)$、$l=H_i(q)$。同一探针从 $j$ 朝 $i$ 转过 $\lambda\nu/2$，得到两个名义方向 $\pm n\cos(\lambda\nu/2)+l\sin(\lambda\nu/2)$。保持两个制备半径 $\alpha-\nu/2,\pi-\alpha-\nu/2$ 不变，其中 $0\le\lambda<1$。 [两路径与两门实现](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
+`MODEL` 《量子几何》§38.18 中，内 S 弧与外半圆等长，同速时钟量相同。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，凯莱因子的模为一。取该节的霍普夫联络，两个终点旋子相差右乘 $-i$。按序右乘 $\bar g_1,\bar g_2$ 即实现，因为 $g_2g_1=i$。读出 $i$ 方向时两端同报，读出 $j$ 方向时两端对径。令 $n=H_j(q)$、$l=H_i(q)$。同一探针从 $j$ 朝 $i$ 转过 $\lambda\nu/2$，得到两个名义方向 $\pm n\cos(\lambda\nu/2)+l\sin(\lambda\nu/2)$。保持两个制备半径 $\alpha-\nu/2,\pi-\alpha-\nu/2$ 不变，其中 $0\le\lambda<1$。 [两路径与两门实现](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7264712398)
 
 在 $C=\{p_0\in S^2:n\cdot p_0=\cos\alpha\}$ 中取极限接触点，令 $H(p_0)=\max\{n\cdot w:p_0\cdot w=0,\|w\|_\infty\le1\}$。完整盒距的一次系数为
 
