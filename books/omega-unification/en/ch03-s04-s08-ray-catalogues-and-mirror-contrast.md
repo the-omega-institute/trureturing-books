@@ -1004,6 +1004,16 @@ z(\omega)=2p_+(0,\omega)-1+i[1-2p_+(\pi/2,\omega)]=q e^{i\omega\delta}.
 $$
 If the memory overlap stays constant and nonzero, then $z(\omega_2)/z(\omega_1)=e^{i(\omega_2-\omega_1)\delta}$. Two distinct frequencies determine the unknown delay modulo $2\pi/|\omega_2-\omega_1|$. A prior interval narrower than that period identifies it uniquely. A frequency-dependent memory phase enters the same ratio as a clock delay. This two-history model specifies a measurable record, a basis for reading the memory and the port probabilities associated with each observation.
 
+<a id="mirror-clock-stations-invisible-speed-orders"></a>
+
+**Can an observer recover travel order by cutting the same arc repeatedly and recording coordinate and proper time at each station?** `MODEL` Use the [arclength integral for the clock deficit](#mirror-arc-rational-travelling-clock-range). Divide a fixed oriented arc into $N$ intervals. Independently choose the speeds of their first and second halves to be $3/5$ followed by $4/5$, or the reverse order. Stations read both clocks upon first arrival. Spatial transport follows the same oriented arc throughout.
+
+`ARGUED` In either order, an interval of length $L$ takes coordinate time $(5/3+5/4)L/2=35L/24$ and proper time $(4/3+3/4)L/2=25L/24$. All $2^N$ orders therefore give identical readings at the original stations. Coupling the same zero ordinate $\gamma$ to the phase $\gamma\tau$ at those stations also gives identical readings at each frequency. Insert a new station at arclength $x$ from the interval entrance. Between the two orders, the first-arrival coordinate time and the accumulated proper time now differ by
+$$
+\frac5{12}\min(x,L-x),\qquad \frac7{12}\min(x,L-x),
+$$
+respectively. Both separations peak at the midpoint. One interior station in each interval recovers every speed order. In this family of independent binary choices, flipping the order in any interval with no added station preserves every other reading. Even with adaptive station placement and exact observations, recovery in the worst case requires sampling every interval.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
