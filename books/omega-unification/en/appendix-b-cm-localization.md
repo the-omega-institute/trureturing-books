@@ -542,6 +542,66 @@ $$
 
 Consequently, every nonzero $h\in C_c^\infty((0,10);\mathbb C)$ with zero integral on each of these $524288$ cells satisfies $\mathcal W_{\rho,5}(h)>\|h\|_2^2/2$. This is a complement bound for the complete form; the continuous proof remains a manual derivation (`ARGUED`), and the rational calculation assembles or certifies no huge finite matrix. The finite block and all its coupling to the complement still require control, so positivity on the entire length-ten test class and on arbitrary support has not followed. The fixed truncated operator used in the [cell Schur comparison](appendix-b-cm-schur-inverses.md) requires its own positivity test.
 
+**Complete Gamma coupling without a carrier-count loss.** The cell-average bound above retains the complete Gamma energy; its compression to aligned carriers also admits a uniform comparison with the scalar energy. The following is a manual derivation (`ARGUED`). In $\mathcal H_{10}=L^2((0,10);\mathbb C)$, put $N=256$, $m=524288$, $\Delta=10/N$, $T=m\pi/5$, and let $\mathcal P$ be any finite set of positive integers. Define
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipTx},
+\qquad p\in\mathcal P,\quad0\le j<N.
+$$
+
+Each fine cell contains exactly $p$ periods, and each envelope cell exactly $2048p$. These functions are therefore orthonormal, with synthesis image contained in $Q_m\mathcal H_{10}$; each carrier's $N$ complex coefficients can be chosen independently. For every finite linear combination, the squared translation increment is $O(v)$ near zero. Multiplication by $K(v)=1/(2\sinh(v/2))$ is integrable there, while the kernel decays exponentially at infinity. Thus these functions with jumps still belong to the complete Gamma form domain.
+
+Change the integration interval of $K_\alpha$ to $(0,10)$. Write $G_{\mathcal P}$ for the matrix of the complete Gamma form $\mathfrak g(f)=\sum_{\ell\ge0}\langle f,(2\alpha_\ell^{-1}I-K_{\alpha_\ell})f\rangle$ in this orthonormal basis, and define
+
+$$
+\begin{aligned}
+E&=G_{\mathcal P}-\operatorname{diag}_{p\in\mathcal P}(\tau_0(pT)I_N),\\
+\alpha_\ell&=\ell+1/2,\qquad u_\alpha=1-e^{-\alpha\Delta},\qquad
+z_{pq}(\alpha)=\frac1{(\alpha-ipT)(\alpha-iqT)}.
+\end{aligned}
+$$
+
+Carrier phases are $1$ at every cell endpoint. Integrating over the two same-cell triangles and the different-cell rectangles gives the exact block coefficients indexed by cell distance
+
+$$
+E_0^{pq}=\frac2\Delta\operatorname{Re}\sum_{\ell\ge0}u_\alpha z_{pq}(\alpha),\qquad
+E_d^{pq}=-\frac1\Delta\sum_{\ell\ge0}e^{-\alpha(d-1)\Delta}u_\alpha^2z_{pq}(\alpha),\qquad
+E_{-d}^{pq}=\overline{E_d^{qp}}\quad(1\le d<N).
+$$
+
+The same-carrier scalar part is exactly $\tau_0(pT)I_N$, while the plane-wave integral between distinct carriers vanishes. Retain the finite interval's endpoints and sum the geometric series in both cell-distance directions. Since $\sum_{d\ge1}e^{-\alpha(d-1)\Delta}u_\alpha^2=u_\alpha\le1$, the carrier block norm satisfies
+
+$$
+\|E^{pq}\|\le\frac4\Delta\sum_{\ell\ge0}
+\frac1{\sqrt{(\alpha_\ell^2+p^2T^2)(\alpha_\ell^2+q^2T^2)}}
+\le\frac4\Delta\left(\frac1{T^2pq}
+ +\frac{2+|\log(p/q)|}{T\max(p,q)}\right).
+$$
+
+For the last step, the summand decreases with $\alpha\ge0$, so its half-integer sum is at most its value at zero plus its integral from zero to infinity. Split that integral at $a=T\min(p,q)$ and $b=T\max(p,q)$: the three pieces are at most $1/b$, $\log(b/a)/b$, and $1/b$. In particular, replacing the joint decay by a separate $p^{-1/2}q^{-1/2}$ bound before summing would lose this estimate.
+
+Use Schur weights $w_p=p^{-1/2}$ on the carrier indices. The weighted row sums of the logarithmic part satisfy
+
+$$
+\begin{aligned}
+\frac1{\sqrt p}\sum_{q\le p}\frac{2+\log(p/q)}{\sqrt q}
+ &\le\frac1{\sqrt p}\int_0^p\frac{2+\log(p/x)}{\sqrt x}\,dx=8,\\
+\sqrt p\sum_{q>p}\frac{2+\log(q/p)}{q^{3/2}}
+ &\le\sqrt p\int_p^\infty\frac{2+\log(x/p)}{x^{3/2}}\,dx=8.
+\end{aligned}
+$$
+
+Both comparison integrands decrease; the first has an integrable singularity at zero. The discrete correction has weighted row sum $T^{-2}p^{-1/2}\sum_{q\ge1}q^{-3/2}<3/T^2$. For any $\mathcal P$, enlarging the nonnegative sums to all positive integers only increases the bound; symmetry of the block norms supplies the same column estimate. The weighted Schur test therefore proves
+
+$$
+\|E\|\le\frac{64}{\Delta T}+\frac{12}{\Delta T^2}
+ <\frac1{200}+\frac3{1048576000}<\frac1{128}.
+$$
+
+The numerical comparison uses only $\pi>25/8$, giving $\Delta T=4096\pi>12800$ and $T>327680$. This is stronger than $64/(\Delta T)+24/(\Delta T^{3/2})$, since $T>1/4$; that looser bound is also below $1/200+3/819200<1/128$. Every Gamma term and carrier coupling remains. The uniform finite-compression estimate extends the error matrix to a bounded self-adjoint operator on the coefficient $\ell^2$ space; it does not give finite Gamma energy to every infinite coefficient sequence.
+
+This estimate controls the complete Gamma compression error on the aligned-carrier family. The complete mixed form still requires bounds on the signed arithmetic blocks and on coupling to unrepresented directions. The mixed floor on the entire continuous tail and the $17/2$ gap with its finite-rank Schur correction remain unproved. This belongs to the [CM positivity route beyond the compact Dirichlet GRH proof](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge); it proves neither general Hecke, Dedekind or Artin GRH nor zero simplicity.
+
 Returning to length nine, we now complete the exact block decomposition of one bounded truncated operator. The complete-tail estimate above does not automatically provide a complement bound for that truncation.
 
 **The Exact Schur Remainder of One Truncated Operator.** Let $Ux=\sum_{j=-3}^3x_jp_j$, so $U^*U=B$ and the orthogonal projection is $P=UB^{-1}U^*$. For $0\le\lambda\le9/100000$, take $J=2048$ and define

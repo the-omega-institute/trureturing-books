@@ -542,6 +542,66 @@ $$
 
 因此每个非零 $h\in C_c^\infty((0,10);\mathbb C)$，只要在这 $524288$ 个格上的积分均为零，就满足 $\mathcal W_{\rho,5}(h)>\|h\|_2^2/2$。这是完整型的补空间下界，连续论证仍属手工推导（`ARGUED`）；有理核算没有组装或认证巨大的有限矩阵。有限块及其与补空间的全部耦合尚待控制，整个长度十测试类和任意支撑的正性仍未由此得到。[格 Schur 比较](appendix-b-cm-schur-inverses.md) 所用固定截断算子的正性必须单独检验。
 
+**完整 Gamma 耦合的界不随载波数量增长。** 上述格均值界保留完整 Gamma 能量；对齐载波上的压缩还可与其标量能量作一致比较。以下是手工推导（`ARGUED`）。在 $\mathcal H_{10}=L^2((0,10);\mathbb C)$ 中取 $N=256$、$m=524288$、$\Delta=10/N$、$T=m\pi/5$，并令 $\mathcal P$ 为任意有限正整数集。定义
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipTx},
+\qquad p\in\mathcal P,\quad0\le j<N.
+$$
+
+每个细格含整 $p$ 个周期，每个包络格含整 $2048p$ 个周期。因此这些函数正交归一，其合成像属于 $Q_m\mathcal H_{10}$；各载波的 $N$ 个复系数可独立选择。对任意有限线性组合，平方平移增量在零点附近为 $O(v)$；与 $K(v)=1/(2\sinh(v/2))$ 相乘可积，而无穷远的核指数衰减。因此这些有跳跃的函数仍属于完整 Gamma 型的定义域。
+
+把 $K_\alpha$ 的积分区间改为 $(0,10)$。记 $G_{\mathcal P}$ 为完整 Gamma 型 $\mathfrak g(f)=\sum_{\ell\ge0}\langle f,(2\alpha_\ell^{-1}I-K_{\alpha_\ell})f\rangle$ 在这组正交基上的矩阵，并定义
+
+$$
+\begin{aligned}
+E&=G_{\mathcal P}-\operatorname{diag}_{p\in\mathcal P}(\tau_0(pT)I_N),\\
+\alpha_\ell&=\ell+1/2,\qquad u_\alpha=1-e^{-\alpha\Delta},\qquad
+z_{pq}(\alpha)=\frac1{(\alpha-ipT)(\alpha-iqT)}.
+\end{aligned}
+$$
+
+所有格端点的载波相位均为 $1$。分别在同格的两个三角形与异格矩形上积分，得到按格距离排列的精确块系数
+
+$$
+E_0^{pq}=\frac2\Delta\operatorname{Re}\sum_{\ell\ge0}u_\alpha z_{pq}(\alpha),\qquad
+E_d^{pq}=-\frac1\Delta\sum_{\ell\ge0}e^{-\alpha(d-1)\Delta}u_\alpha^2z_{pq}(\alpha),\qquad
+E_{-d}^{pq}=\overline{E_d^{qp}}\quad(1\le d<N).
+$$
+
+这里同载波的标量部分恰为 $\tau_0(pT)I_N$，异载波的平面波积分为零。保留有限区间端点，对两个格距离方向使用几何级数，利用 $\sum_{d\ge1}e^{-\alpha(d-1)\Delta}u_\alpha^2=u_\alpha\le1$，可得载波块的范数界
+
+$$
+\|E^{pq}\|\le\frac4\Delta\sum_{\ell\ge0}
+\frac1{\sqrt{(\alpha_\ell^2+p^2T^2)(\alpha_\ell^2+q^2T^2)}}
+\le\frac4\Delta\left(\frac1{T^2pq}
+ +\frac{2+|\log(p/q)|}{T\max(p,q)}\right).
+$$
+
+最后一步的被加函数随 $\alpha\ge0$ 递减，所以半整数和不超过其在零点的值加上从零到无穷的积分。把积分在 $a=T\min(p,q)$、$b=T\max(p,q)$ 分开，三段依次不超过 $1/b$、$\log(b/a)/b$、$1/b$。特别地，不能先把联合衰减换成单独的 $p^{-1/2}q^{-1/2}$ 界再求和。
+
+对载波指标取 Schur 权 $w_p=p^{-1/2}$。对数部分的加权行和满足
+
+$$
+\begin{aligned}
+\frac1{\sqrt p}\sum_{q\le p}\frac{2+\log(p/q)}{\sqrt q}
+ &\le\frac1{\sqrt p}\int_0^p\frac{2+\log(p/x)}{\sqrt x}\,dx=8,\\
+\sqrt p\sum_{q>p}\frac{2+\log(q/p)}{q^{3/2}}
+ &\le\sqrt p\int_p^\infty\frac{2+\log(x/p)}{x^{3/2}}\,dx=8.
+\end{aligned}
+$$
+
+两个积分比较的被积函数均递减；第一式允许零点的可积奇性。离散修正的加权行和为 $T^{-2}p^{-1/2}\sum_{q\ge1}q^{-3/2}<3/T^2$。对任意 $\mathcal P$，把非负求和扩大到全部正整数只会增大上界；块范数的对称性给出相同的列界。加权 Schur 检验于是证明
+
+$$
+\|E\|\le\frac{64}{\Delta T}+\frac{12}{\Delta T^2}
+ <\frac1{200}+\frac3{1048576000}<\frac1{128}.
+$$
+
+数值比较仅用 $\pi>25/8$，因而 $\Delta T=4096\pi>12800$、$T>327680$。这比 $64/(\Delta T)+24/(\Delta T^{3/2})$ 更强，因为 $T>1/4$；较松的界也小于 $1/200+3/819200<1/128$。所有 Gamma 项及载波间耦合均保留；一致的有限压缩界使误差矩阵延拓为系数 $\ell^2$ 空间上的有界自伴算子，但不表示任意无穷系数列均有有限 Gamma 能量。
+
+这个估计控制了整个对齐载波族的 Gamma 压缩误差。完整混合型还须控制有符号算术块，以及该载波空间与未表示方向的耦合；整个连续尾空间的混合下界和带有限秩舒尔修正的 $17/2$ 间隙仍未证明。它属于[紧凑狄利克雷 GRH 证明之外的 CM 正性路线](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，不证明一般 Hecke、戴德金、Artin GRH 或零点单重性。
+
 回到长度九，下面对同一个有界截断算子完成精确分块；上述完整尾项估计不自动成为该截断算子的补空间界。
 
 **同一截断算子的精确舒尔余项。** 令 $Ux=\sum_{j=-3}^3x_jp_j$，则 $U^*U=B$，正交投影为 $P=UB^{-1}U^*$。对 $0\le\lambda\le9/100000$，取 $J=2048$ 并定义
