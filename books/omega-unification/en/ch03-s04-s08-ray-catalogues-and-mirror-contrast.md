@@ -691,6 +691,20 @@ Write $D=L(w_A)$ and let $w_*$ be the unique solution of $L(w_*)=D/2$ in $(0,w_A
 
 At total time $T\ge n\sqrt b$, the minimum clock loss for $n$ legs is $nL(w)$ with $t(w)=T/n$. The maximum is $nD$. Increasing $w$ continuously to $w_A$ and spending the saved time at rest realizes all intermediate losses. The two-leg minimum decreases strictly from $2D$ to zero and first meets the single-leg interval at $D$. At the threshold the single leg takes maximum loss with waiting, and the two legs use identical minimum-loss cruises. At later times both routes may add the same wait.
 
+<a id="mirror-quarter-signed-midpoint-and-two-probes"></a>
+
+**Can the continuation locate an unknown waypoint on the two equal-clock routes?** `MODEL` In the [two-route clock calibration](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes), replace the waypoint $j$ by $m=bj+ck$, with $b^2+c^2=1$. Set the departure pointer to $+i$. From the reunion at $i$ follow each carried pointer through a quadrant. The direct path ends at $-1$ and the broken path at $-m$. Indeed $i$ stays fixed on $1\to m$ and turns from the starting tangent $i$ into $-m$ on $m\to i$. An oriented endpoint reading on the broken route recovers both signed coordinates.
+
+`ARGUED` For an instrument reading only the dot product of the two terminal positions, let $n=i\times m=bk-cj$ and let $a$ be the initial unit pointer. The relative transport is a quarter-turn around $n$, so a continuation through angle $\theta$ gives
+$$
+D_a=\cos^2\theta+\sin^2\theta\,(a\cdot n)^2 .
+$$
+Every such reading agrees for $m$ and $-m$. In a registered $j,k$ plane, two planar probes suffice to recover the unoriented line. Write $n=j\cos\phi+k\sin\phi$. For $\sin\theta\ne0$ set $u_a=2(D_a-\cos^2\theta)/\sin^2\theta-1$. The probes $a=j$ and $q=(3j+4k)/5$ give
+$$
+\cos(2\phi)=u_j,\qquad \sin(2\phi)=(25u_q+7u_j)/24 .
+$$
+A single probe has a reflection ambiguity. A second perpendicular probe only changes the sign of the same doubled-angle cosine. The rational oblique probe measures the missing independent component.
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [Three-station clock calibration and spectral drift](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [Static clock rates and tidal shear along a route](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [Orthogonal apertures, returns and transported directions](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
