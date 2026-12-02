@@ -45,6 +45,7 @@
 - [Chapter 14 The 624 Internal Channels, Local Memory Rank, and Inverse-Identifiability Limits](ch14-624-channels-and-memory-rank.md)
 - [Chapter 15 The Four-Question Balance Sheet, Five Structural Tensions, and the Open Roadmap](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
+    - [Using One Zero to Prepare the Seed and Gate Address](ch15-s05-s01-one-zero-gate-and-seed.md)
 
 # Coda and Appendices
 
@@ -84,8 +85,10 @@
   - [Mirror contrast for finite gate programs and integer hubs](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 Integer Squares and Spinor Reconstruction](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 Spinor Clocks and Native Gate Readouts](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
+    - [When does a zero window preserve the gate-depth test?](ch03-s04-s10-s01-gate-depth-fourier-transfer.md)
     - [Small-Arc Order and Prime Clock Readouts](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
   - [D.8 Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
+    - [Exact cycle laws by conditioning the zero sample](ch03-s04-s16-s01-exact-cycle-preparation.md)
     - [D.8.1 Inferring Height Reuse from Agreement Records](appendix-d-agreement-counts-and-height-reuse.md)
     - [D.8.2 Radial Graphs and Three-Terminal Orthogonality on the Twelve Native Rays](appendix-d-native-radial-three-terminals.md)
     - [D.8.3 Gate Depth and First Return in Finite Zero Samples](appendix-d-finite-gate-depth-and-return.md)
@@ -99,6 +102,7 @@
   - [F.7 Smooth Exposure and Mixed Vacuum and Newton Readings](appendix-f-smooth-exposure-and-mixed-readings.md)
 - [Appendix G Spinor Parallel Transport, Hopf-Fiber Geometric Phase, and Relativistic Proper-Time Kinematics](appendix-g.md)
   - [G.1 Endpoints and Hopf Observations of Isotropic Arc Pairs](ch03-s04-s01-isotropic-arc-pair-observations.md)
+    - [Separation Loss with Fixed Shutters](appendix-g-fixed-clock-shutters.md)
   - [G.2 Geometry and Timing of Four-Leg Orthogonal Routes](ch03-s04-s02-four-leg-orthogonal-routes.md)
     - [G.2.1 Gain ratios of two first-click detectors](ch03-s04-s17-paired-first-click-detectors.md)
   - [G.3 Native Directions and Loop Calibration](ch03-s04-s03-native-directions-and-loop-calibration.md)
@@ -120,6 +124,7 @@
     - [G.8.3 Calibrating Native Clock Gain and Weights from Population Records](appendix-g-native-population-clock-calibration.md)
     - [G.8.4 Intermediate Native Phases and Finite-Catalogue Readouts](appendix-g-native-phase-readouts.md)
     - [Spherical-Cap Separation in a Coordinate Box](appendix-g-spherical-cap-box-distance.md)
+    - [Resolution of native transverse probes](appendix-a-native-transverse-probe-resolution.md)
   - [G.9 Actual Arc-Body Registration and Tangent Transport](appendix-a-actual-body-transport.md)
   - [G.10 Boundary Transport and Clocks on the Minimal Arc Body](appendix-a-arc-body-transport.md)
     - [Taiji Subarc Transport and Clocks](appendix-a-arc-body-taiji-subarc-clocks.md)

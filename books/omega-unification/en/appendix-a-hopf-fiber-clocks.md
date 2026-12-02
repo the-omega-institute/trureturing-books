@@ -107,6 +107,8 @@ See [intermediate native phases and finite-catalogue readouts](appendix-g-native
 - <a id="ou-fiber-quarter-turn-reduction"></a> [Reducing the planar box distance](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
 - <a id="ou-fiber-quarter-turn-loss"></a> [The first loss of the geodesic bound](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
 
+At $\alpha=t=\pi/4$ the first ball is the identity, $\beta=1/2$, $h=0$, and $m=1$. The balance root satisfies $2a_+=1/2-a_+^2$. Substituting it gives the exact aligned-frame box distance $(2+\sqrt2)(\sqrt3-1)/2$. As $t$ decreases from $\pi/4$, the second ball still contains the minimizing witness from this gap and the first ball still contains the identity. This gives the same upper bound for that frame. [An alternative singleton calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298479126)
+
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
 For the derivation and calibration bounds, see [Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).

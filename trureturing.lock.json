@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f6f0beb1b0de8950b47af44c9a172afcff280a07",
-  "pinned_at": "2026-12-02T17:34:44Z",
+  "commit": "e90ac1db2c054b0ebd3c5787bc116536de892b2d",
+  "pinned_at": "2026-12-02T18:52:29Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14467,6 +14467,19 @@
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
     },
+    "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation.adaptive_readings_not_injective": {
+      "module": "D5/S3/Geometry/ProbabilityTransport/ThreeClockObservation",
+      "name": "D5.S3.Geometry.ProbabilityTransport.ThreeClockObservation.adaptive_readings_not_injective",
+      "kind": "theorem",
+      "statement_id": "sha256:6e765b8821c95ad47951f58fbee777a22ee52c977271fd845ef02bd91ae3f9ce",
+      "line": 86,
+      "signature": "theorem adaptive_readings_not_injective (step : List ℝ → ClockTable) (n : ℕ) (hn : n ≤ 53) (p : ClockTable) (hp : Legal p) (hpositive : ∀ x, 0 < p x) (ε : ℝ) (hε : 0 < ε) : ∃ q : ClockTable, Legal q ∧ p ≠ q ∧ (∀ x, 0 < q x ∧ |q x - p x| < ε) ∧ transcript step p n = transcript step q n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap": {
       "module": "D5/S3/Geometry/ProjectionRange/EqualShareContinuation",
       "name": "D5.S3.Geometry.ProjectionRange.EqualShareContinuation.equal_share_gap",
@@ -15345,6 +15358,19 @@
       "statement_id": "sha256:a8b112ecf1b3166ecf187a4a1d2a54f86cb357bb5fe4dbf98ec4475741d1d76e",
       "line": 59,
       "signature": "theorem word_parity (M N : ℕ → ℝ) (r : ℝ) (b : Bool) (w : List Bool) (hm : ∀ i≤w.length, M i=N i) : word M r b w-word N r b w = r^w.length*parity (b::w)*(M (w.length+1)-N (w.length+1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Observer/Conditioning/BinaryRefreshExactImage.attainable_interval": {
+      "module": "D5/S3/Observer/Conditioning/BinaryRefreshExactImage",
+      "name": "D5.S3.Observer.Conditioning.BinaryRefreshExactImage.attainable_interval",
+      "kind": "theorem",
+      "statement_id": "sha256:9575424a995292db71f94d3cc8fbacf3a66eeaafc97a9eba4301f1bca9b075d4",
+      "line": 73,
+      "signature": "theorem attainable_interval (a b r y : ℝ) (ha : 0<a) (hb : 0≤b) (hu : b≤a) (hr : 0<r) : ((∃ z w, domain z w ∧ posterior a b r z w=y) ↔ 2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ∧ ((2*vertex a b r ≤ y ∧ y ≤ (b+r)/(a+r)) ↔ ∃! z, z ∈ Set.Icc (vertex a b r) 1 ∧ posterior a b r z (z^2)=y)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

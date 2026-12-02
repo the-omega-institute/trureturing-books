@@ -90,6 +90,53 @@ Anchored at the three orthogonal pure-imaginary basis ternions $\mathbf{e}_1 = (
 **Extremal Octant Gram Volume (`detGram3 = 1`), Quarter-Turn Spherical Excess, and `+90°` Parallel-Transport Holonomy (`octant-extremality-holonomy-and-triality`).** Bounded by three cyan $90^\circ$ great-circle arcs between $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$, the violet octant atom $\mathcal{E}_{1/8}$ carries a magenta parallel-transported tangent vector from the ink dashed reference vector $\mathbf{e}_2$ at $\mathbf{e}_1$ through $-\mathbf{e}_1$ back to $\mathbf{e}_1$ as $+\mathbf{e}_3$, revealing the $+90^\circ$ holonomy rotation alongside the violet `[0:1:1:1]` triality orbit; use the bottom tour bar and timeline scrubber to replay all three transport legs (blue `LEAN ✓ · Axiom-free` badges anchor [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) and [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)).
 :::
 
+### Recovering the cuts from spherical areas {#sec-ch30-octant-area-inverse}
+
+The experiment gives the area of the positive octant formed by three orthogonal cuts. Can the cell areas recover the cuts when the planes are tilted? Take any three oriented unit normals $n_1,n_2,n_3$ to planes through the centre. Label a point $x$ by the signs $\sigma_i=\pm1$ of $n_i\cdot x$. Let $A_\sigma$ be the area of the sign cell on the unit sphere divided by $4\pi$. Boundaries have zero area, as do empty cells. The antipodal map gives $A_\sigma=A_{-\sigma}$.
+
+Merge the four cells where signs $i$ and $j$ differ. The third cut drops out, leaving two opposite spherical lunes. Each opens by the angle $\theta_{ij}$ between the two normals and occupies $\theta_{ij}/(2\pi)$ of the sphere. The same ratio holds at the endpoints, when the two great circles coincide. Thus
+
+$$
+D_{ij}=\sum_{\sigma_i\ne\sigma_j} A_\sigma,\qquad
+\theta_{ij}=\pi D_{ij},\qquad
+g_{ij}=n_i\cdot n_j=\cos(\pi D_{ij}).
+$$
+
+The diagonal entries are $1$, so the labeled areas give the entire Gram matrix. Equal Gram matrices make the correspondence between the normals an isometry of their spans, which extends to a common $\mathrm{O}(3)$ transformation. Common rotations and reflections preserve the areas, so a full-rank triple and its mirror image give the same readings.
+
+The Gram matrix also gives each area directly. Let $S_i=\operatorname{sgn}(n_i\cdot X)$ for a uniformly sampled point $X$ on the sphere. The indicator of cell $\sigma$ is $\prod_i(1+\sigma_i S_i)/8$. Antipodal symmetry cancels the odd terms. The mean of $S_i S_j$ is $1-2D_{ij}=(2/\pi)\arcsin g_{ij}$, giving
+
+$$
+A_\sigma=\frac18+\frac{1}{4\pi}\sum_{i<j}\sigma_i\sigma_j\arcsin g_{ij}.
+$$
+
+All eight shares equal $1/8$ exactly when the normals are pairwise orthogonal. If $\delta=\max_\sigma |A_\sigma-1/8|$, each $D_{ij}$ sums four entries, so $|\theta_{ij}-\pi/2|\le 4\pi\delta$. Equality is attained by tilting just one pair away from a right angle while keeping the third normal perpendicular to both.
+
+Which area data can occur? Write $q_0=A_{+++}$ and let $q_i$ be the share of the cell with just sign $i$ negative. Each antipodal partner has the same share, so $\sum_k q_k=1/2$. The recovered angles are $\theta_{ij}=2\pi(q_i+q_j)$. Factoring the Gram determinant as $(1-g_{12}^2)(1-g_{13}^2)-(g_{23}-g_{12}g_{13})^2$ and using the cosine difference identity gives
+
+$$
+ \det G=4\sin h\prod_{i<j}\sin(h-\theta_{ij})
+       =4\prod_{k=0}^3\sin(2\pi q_k),\qquad
+ h=(\theta_{12}+\theta_{13}+\theta_{23})/2.
+$$
+
+Conversely, any four positive $q_k$ with sum $1/2$ give angles strictly between $0$ and $\pi$ and a positive determinant. The unit-diagonal Gram matrix is then positive definite. Three independent unit normals realize it, and the cell formula recovers the prescribed shares.
+
+Suppose only the four antipodal pair areas are given, with the pairs written as $[\sigma]=\{\sigma,-\sigma\}$. Sign flips send $[+++]$ to any pair. Coordinate permutations fix $[+++]$ and freely permute the other three pairs, represented by the sign strings with one minus. Thus the $2^3\cdot3!$ signed permutations realize all $24$ permutations of the four pairs. The kernel consists of the identity and simultaneous reversal of all three signs. Equal area multisets can therefore be aligned by a signed permutation and then inverted as labeled data. The unlabeled areas determine the cuts up to a common orthogonal transformation, reordering the cuts, and reversing their normals.
+
+Normalize $(2,0,-1),(0,1,1),(0,0,1)$ to obtain the three normals. In the order $12,13,23$, their inner products are $-1/\sqrt{10},-1/\sqrt5,1/\sqrt2$, with arcsines $-a,-b,\pi/4$, where $a=\arctan(1/3)$ and $b=\arctan(1/2)$. The tangent addition rule gives $\tan(a+b)=1$ with $a+b\in(0,\pi/2)$, so $a+b=\pi/4$. Substitution gives
+
+$$
+(A_{+++},A_{-++},A_{+-+},A_{++-})
+=\left(\frac18,\frac14,\frac18-\frac{b}{2\pi},\frac18-\frac{a}{2\pi}\right).
+$$
+
+Exactly $+++$ and $---$ have share $1/8$. The three angular corrections cancel for this pair even though every inner product between distinct normals is nonzero.
+
+For linearly independent normals, each cell is a spherical triangle whose excess in turns is $\widehat E_\sigma=2A_\sigma$, as in the experiment. With the sphere oriented by its outward normal, positive boundary traversal gives a parallel-transport angle of $+4\pi A_\sigma\bmod 2\pi$. Reversing the traversal changes the sign. If the vertices are ordered by the cut opposite each one, their directions are the dual basis vectors multiplied by $\sigma_i$, so the traversal has orientation sign $\sigma_1\sigma_2\sigma_3\,\operatorname{sgn}\det[n_1,n_2,n_3]$. The areas thus give each excess, with the handedness of the triple fixing the sign for the indexed traversal. With all eight boundaries traversed positively, the signed excesses sum to $4\pi$, or zero modulo $2\pi$.
+
+The same formula applies to the first midpoint subdivision below, using the inward wall normals of each child. The central cell has the three coordinate permutations of $(-1,1,1)/\sqrt3$ as inward normals, with all three inner products equal to $-1/3$. The corner cell at $\mathbf e_1$ has inward normals $\mathbf e_2,\mathbf e_3,(1,-1,-1)/\sqrt3$, with inner products $0,-1/\sqrt3,-1/\sqrt3$. Their shared wall has opposite inward normals in the two cells. See the quantitative audit below [@ex-ch30-octant-extremality-and-dyadic-midpoint-audit].
+
 ---
 
 ## 30.7.2 Three-Axis Isotropy (I₃), r = [1:1:1:1] Triality, and the Three-Dimensional Isotropic Taiji Sphere (4 + 4 = 8) {#sec-ch30-7-2}

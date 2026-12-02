@@ -957,7 +957,11 @@ In cosine coordinates, put masses $1/(3+R)$, $(1+r_A)/(3+R)$, and $(1+r_B)/(3+R)
 
 ### Equal-weight samples in the side-$2/3$ square {#sec-ou-appc-first-band-samples}
 
-[Proof and stability estimates for equal-weight sampling](appendix-c-band-stability-and-flux.md#appc-equal-weight-square-samples)
+For the centered open square of side $2/3$, boundary points are excluded. At zero first-band Fourier error, an equal-weight sample of size $N$ can attain mass $1/12$ if and only if $N$ is divisible by twelve and repeated points are allowed. Equality in the bilinear bound forces every sample point into the torus preimages of $(1,1),(-1,-1),(-1/2,1),(1,-1/2)$ in cosine coordinates. These four cosine pairs give only six distinct points, so a distinct sample cannot attain $1/12$. The twelve-point extremizer uses one origin, three copies of $(1/2,1/2)$, and two copies of each of the four axis points with nonzero coordinate $\pm1/3$.
+
+For $4\le N\le11$ the least hit count is one when repeats are allowed. Requiring distinct points raises it to two for $N=11$. The parameter table, the complete eleven-point equality family and its stability are given in [the detailed calculation](appendix-c-band-stability-and-flux.md#first-band-small-samples-calculations).
+
+**All sample sizes and stability.** Zero first-band error is possible exactly for $N\ge4$. The repeated minimum is $\lceil N/12\rceil$, and the distinct minimum is $\lceil N/12\rceil+\mathbf1_{N\bmod12\in\{0,11\}}$. In particular two distinct hits suffice through $N=22$ and three are necessary at $N=23$. At $N=12k-1$ with zero Fourier error, the three corner inequalities force every $k$-hit sample to repeat the corner. Rational interval certificates supply the final two-hit seeds, and an invertible Fourier Jacobian lets these seeds absorb arbitrarily small distinct perturbations of the extremal blocks. For $N=12k$ with exactly $k$ hits and normalized first-band error at most $\delta$, the angular bottleneck distance to the unique extremal multiset is $O_N(\sqrt\delta)$. Splitting two corner copies in opposite directions shows the exponent $1/2$ is sharp. [#3747](https://github.com/the-omega-institute/trureturing-books/issues/3747#issuecomment-7258450369)
 
 ## C.5 Threshold switches for the nineteen-zero window {#sec-ou-appc-harmonic-switches}
 
