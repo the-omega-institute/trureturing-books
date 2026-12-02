@@ -262,6 +262,26 @@ $$
 
 归一化后，非零模式等于 $-\Lambda(X)/(2\pi Z\sqrt X)$ 加上一致余项，其绝对值在截断立方内之和为 $o(1/\log T)$。这里 $e^{-a/(2A)}\le(\log T)^{-24}$，且无穷处误差归一化前为 $O(T^{-1/2}\log T)$。只有单素数轴上的主项非零，且其几何级数绝对可和。因此上文的平方费耶平滑与闭条带耦合适用于这个 $H$。对已标定门模型中的固定单位输入，误差界适用于仅由门字决定的均值，包括制备侧保留时钟等价的比例。同时使用所保留的纵坐标与门字时，需要联合分布的估计。 稳定门词的不同纵坐标可以在同一个泊松宽度内选取。 [一个泊松宽度内的稳定门词](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)
 
+### 尖截断陆道估计的显式常数 {#ou-appc-landau-sharp-cutoff-proof}
+
+上面的原生门词抽样用到了[附录 C.1 的尖截断陆道和](appendix-c.md#尖截断的陆道和)。沿用该式的记号，以下逐项估计给出常数 $10^6$。
+
+令 $\lambda=\log x$、$\sigma=1+1/\log(3x)$、$s=\sigma+it$。完备化 zeta 函数的 Hadamard 乘积给出
+
+$$
+\sum_{\rho}\frac{\sigma-\beta}{(\sigma-\beta)^2+(t-\gamma)^2}
+=\Re\left(\frac1s+\frac1{s-1}-\frac{\log\pi}{2}
+ +\frac12\psi(s/2)+\frac{\zeta'}{\zeta}(s)\right).
+$$
+
+乘以 $e^{i\lambda t}$，在 $[0,T]$ 上积分，再乘 $x^\sigma/\pi$。左边每个核的全线 Fourier 积分为 $\pi e^{-(\sigma-\beta)\lambda}e^{i\lambda\gamma}$。对区间内零点，以全线积分替代有限积分。对其余零点，以零替代有限积分。由显式总零点计数界，任一以 $u$ 为中心的单位区间中，含正负高度的零点数至多 $50\log(3+|u|)$。对 $|\gamma|\le2T$，Poisson 核的尾积分给出单点误差至多 $8/(1+|\gamma|)+8/(1+|\gamma-T|)$，也覆盖 $\gamma=T$。按到两个端点的整数距离分组，合计至多 $1600\log(8T)(1+\log(4T))$。对 $R<|\gamma|\le2R$、$R=2^{j+1}T$，单点误差至多 $8T/R^2$，点数至多 $200R\log(4R)$。再求和得至多 $1600(\log(8T)+\log2)$。在乘 $x^\sigma/\pi$ 之前，两项之和小于 $10^5\log^2(2T)$。[显式总计数，推论 1.2](https://doi.org/10.1016/j.jnt.2021.06.032)
+
+右边的两个极点项实部在 $t\ge0$ 单调递减。$\psi$ 项的实部单调递增。由 $\Re\psi(u+iv)-\psi(u)=\sum_{m\ge0}v^2/((m+u)((m+u)^2+v^2))$，在 $1/2\le u\le1$、$0\le v\le T/2$ 时，把和式在 $\lceil T\rceil$ 处分开，可把变差界在 $5+\log(2T)$ 内，且 $|\psi(u)|<3$。分部积分把这些项和常数项的积分界在 $30(\log(3x)+\log(2T))/\lambda$ 内。
+
+展开 $\Re(\zeta'/\zeta)$ 后，对每个整数 $n\ge2$，得到系数为 $-\Lambda(n)(x/n)^\sigma/(2\pi)$ 的 $J_T(\lambda\pm\log n)$。所有加号项及 $n\notin[x/2,2x]$ 的减号项用 $|J_T(v)|\le2/|v|$ 控制，再用 $\sum_{n\ge2}\log n/n^\sigma\le(\sigma-1)^{-2}+(\log2)/(\sigma-1)$ 求和。后一界可逐个区间 $[n-1,n]$ 积分 $\log(t+1)t^{-\sigma}$ 得到。
+
+在 $[x/2,2x]$ 内保留最近的素数幂 $q$。其余素数幂中，第 $j$ 近的距 $x$ 至少 $j/2$。由 $|\log(x/n)|\ge|x-n|/(2x)$ 和 $(x/n)^\sigma\le4$，这些项合计至多 $32x\log(2x)(1+\log(2x+1))$。由 $|(x/q)^\sigma-1|\le8|\log(x/q)|$，把保留项的系数替换为 $-\Lambda(q)/(2\pi)$ 至多再花费 $16\log(2x)$。最后用 $x^\sigma\le ex$ 合并各项即得尖截断估计。文献式 (1.6) 给出带大 O 余项的统一公式。上面的数值常数来自本节的逐项估计。[Ford、Soundararajan 与 Zaharescu，第 4 页式 (1.6)](https://arxiv.org/pdf/0805.2745#page=4)
+
 ## 分辨逐渐缩小的弧需要多少次零点谱读数？ {#ou-exposure-shrinking-arc-counts}
 
 `ARGUED` 取[有符号纵坐标的三角窗制备](#ou-exposure-signed-window)，窗宽 $\eta=1/20$，总质量为 $Z$，特征函数为 $F$。本书引用的临界线定理给出每个非平凡零点的表示 $1/2+i\gamma$，其中 $\gamma$ 是该零点的纵坐标。当 $s\downarrow0$ 时，全谱满足

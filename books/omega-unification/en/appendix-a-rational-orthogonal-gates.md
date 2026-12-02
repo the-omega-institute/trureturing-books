@@ -638,6 +638,19 @@ Exact comparisons through $k=104$ give successive record frequencies $1,6,7,104$
 
 [Two comparisons at a common clock time](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-spin-certificate)
 
+`ARGUED` **Spin-two comparison.** Suppose the rotations have common angle cosine $0<c<1$ and the absolute inner product of their axes is $m<1$. The symmetric translation average includes both directions, so choose the signs of the axes to give inner product $m$. In bisector coordinates write $u=(a,b,0)$ and $v=(a,-b,0)$, with $a^2=(1+m)/2$ and $b^2=(1-m)/2$. Put $k=1-c$ and $s^2=1-c^2$. The largest spin-one eigenvalue is $\lambda_1=c+ka^2$.
+
+Spin two acts on real symmetric trace-free tensors. The coordinate-axis half-turns permute the two rotations and their inverses, so the symmetric translation average commutes with the half-turns. The diagonal plane and the three off-diagonal coordinates have distinct sign patterns under those turns, giving one two-dimensional block and three one-dimensional blocks. Use Rodrigues' formula in the action $Q\mapsto RQR^{\mathsf T}$. With $p=c+ka^2$ and $q=c+kb^2$, the three off-diagonal eigenvalues are $c+2k^2a^2b^2,\qquad pc-s^2b^2,\qquad qc-s^2a^2$.
+
+The first is at most $c+k^2/2<c+k/2\le\lambda_1$, and the other two are at most $c<\lambda_1$. The diagonal block is the entrywise square of any of the rotation matrices. It is symmetric and doubly stochastic. The weights joining the third coordinate to the first two are $s^2b^2,s^2a^2$, respectively, so its Laplacian form on a zero-sum vector $x$ is at least
+
+$$
+s^2b^2\big((x_1-x_3)^2+(x_2-x_3)^2\big)
+=s^2b^2(\|x\|^2+3x_3^2).
+$$
+
+Since $s^2b^2=(1+c)(1-\lambda_1)>1-\lambda_1$, the diagonal block on the zero-sum space also has eigenvalues strictly below $\lambda_1$. For the specified rational loop pair, the same inequality therefore holds after subtracting the Haar mean of any readout of bandwidth at most two, with sharp constant $125/(42\sqrt3)$. The linear readout above still attains equality.
+
 `ARGUED` For the same rational loop pair, the largest spin-one eigenvalue is $\lambda_1=14302/15625$. Let $S_\ell$ be the spin-$\ell$ average of $d,d^{-1},e,e^{-1}$, and put $n=2\ell$ and $m=n+1$. Represent a quaternion $q=(w,x,y,z)$ by
 
 $$

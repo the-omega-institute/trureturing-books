@@ -666,67 +666,13 @@ On this angle range $f_a$ has a uniform positive lower bound, and $f_a,f_a'$ are
 
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
-The prefixes, loop clock and frame distribution come from [equal-clock native prefix calibration](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-prefix-calibration). [Two-step mixing](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-holonomy-mixing) specifies the rational loop pair $g,h$, their averaging operator $P$, the two-step norm $q$, and the covering exponent $\beta$. The [finite common-frame test](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-native-finite-common-frame) gives the moment conditions for the band-limited space.
+`ARGUED` Equal-clock loops at a common prefix depth give the selected preparations the same endpoint and clock reading. For $L\ge1$, if the native frames at depth $n$ cover the rotation group densely enough, positive weights on at most $d_{2L}=\dim V_{2L}$ frames integrate all readouts of spin at most $2L$ exactly. Rational rotation entries allow rational weights. These weights also give the exact Haar root mean square of each pairwise suffix difference when the suffixes share a prefix. For $L=0$, any available frame suffices.
 
-`ARGUED` For $L\ge1$, sufficiently dense prefix coverage lets us choose new weights so that native frames of exact word length $n$ integrate $V_{2L}$ exactly. Here $V_{2L}$ is the real space of spin at most $2L$, of dimension $d=d_{2L}=\sum_{\ell=0}^{2L}(2\ell+1)^2$. Start with Euler-angle cubature of bandwidth $2L$, which integrates the square of every readout in this space. Write $X_i,p_i$ for its nodes and positive normalized weights. Replace each node by a reachable frame $X_i'$ at distance at most $r$. The weighted derivative estimate gives
-
-$$
-\left(\sum_i p_i|G(X_i')-G(X_i)|^2\right)^{1/2}
-\le\kappa\|G\|_2,\qquad
-\kappa=e^{r\sqrt{(2L)(2L+1)}}-1 .
-$$
-
-Point evaluation has norm $\sqrt{d-1}$ on the mean-zero subspace. Indeed, the sum of the squared values of any orthonormal basis of that subspace is translation invariant, and its Haar average is $d-1$. Take any nonzero mean-zero readout $G\in V_{2L}$. If all $G(X_i')\ge0$, then $G(X_i')^2\le \sqrt{d-1}\|G\|_2G(X_i')$. The weighted root mean square at the original nodes is $\|G\|_2$ and their weighted mean is zero. The perturbation bound therefore gives
-
-$$
-\frac{(1-\kappa)^2}{\sqrt{d-1}}\|G\|_2
-\le \sum_i p_iG(X_i')
-\le\kappa\|G\|_2 .
-$$
-
-For $\kappa\le1/(4\sqrt{d-1})$, we have $\kappa\le1/4$ and $(1-\kappa)^2\ge9/16>1/4$, so the bounds contradict each other. Applying the same argument to $-G$ shows that every nonzero mean-zero readout takes both signs at the moved nodes.
-
-Choose a basis of monomials in the rotation entries that includes the constant $1$. Map each reachable frame to the vector of its remaining basis values. If the Haar moment vector lay on the boundary or outside the convex hull of these vectors, a hyperplane through it would place all nodes in one closed half-space. The affine functional defining that hyperplane would give a nonzero mean-zero band-limited readout, contradicting the sign condition. The Haar moment vector is therefore in the interior of the convex hull. Carathéodory's theorem gives at most $d$ nodes. A smallest subset whose convex hull still contains the Haar moment vector is affinely independent with strictly positive barycentric weights. In coordinates based at the reference frame, rational native rotation entries give rational weights, since the Haar moments are rational and the barycentric equations have a unique solution. For the fixed physical rounded loops, the weights likewise belong to the real algebraic field of the rotation entries.
-
-A sufficient radius threshold is
-
-$$
-r_*=\frac{\log(1+1/(4\sqrt{d-1}))}{\sqrt{(2L)(2L+1)}}\asymp L^{-5/2}.
-$$
-
-Depth $n=(15/(2\beta))\log L+O(1)$ therefore suffices to obtain the required native prefix coverage. For prefixes selected by zeros, $\log T$ at least a sufficiently large constant times $L^{(15/2)(1+\log 2/\beta)}$ also suffices for this radius. All three suffixes at each frame reuse that frame's prefix. Both squared pair differences belong to $V_{2L}$, so the new weights give their exact Haar root-mean-square values.
-
-Exact quadrature is also possible when every frame must be prepared by rational loops at the same depth. For $L\ge1$, write $D=d_{2L}-1$, $E=d_{4L}-1$ and use $s_n=q^{\lfloor n/2\rfloor}$ from the two-step mixing bound. Let $S$ consist of the frames of all length-$n$ words, or of the frames actually reached by the zero-ordinate words through height $T$. Set $\varepsilon=0$ in the first case and use the word-law total variation bound derived using the critical-line theorem [@thm-ou-ch03-imported-rh], $\varepsilon=\varepsilon_{n,T}$ in the second. If
-$$
-\bigl(D+\sqrt{E(D-1)}\bigr)s_n+2D\varepsilon<1,
-$$
-then at most $d_{2L}$ frames from $S$ with positive rational weights suffice for exact quadrature. The common preparation depth gives the selected paths the same endpoint and clock reading. For $L=0$, any available frame suffices.
-
-To test whether the Haar moment vector is interior to the convex hull of these frames, take any real $f\in V_{2L}$ of Haar mean zero and unit $L^2$ norm. The sum of squares of an orthonormal basis of the mean-zero subspace is invariant under left translation and integrates to $D$. Therefore $|f|\le\sqrt D$. In the same way, the point-evaluation norm on the mean-zero part of $V_{4L}$ is $\sqrt E$. Let $\nu_n$ be the frame distribution of fair length-$n$ words. For any mean-zero function $H$ in either space, $\int H\,d\nu_n=(P^nH)(I)$, with $P$ the fair right average above. The spectral gap therefore gives $\left|\int f\,d\nu_n\right|\le\sqrt D\,s_n$. Also $f^2-1$ belongs to the mean-zero part of $V_{4L}$ and $\|f^2-1\|_2^2=\int f^4\,d\mu-1\le D-1$, so
-$$
-\int(f^2-\sqrt D\,f)\,d\nu_n\ge 1-\bigl(D+\sqrt{E(D-1)}\bigr)s_n.
-$$
-If $f$ is nonnegative throughout $S$, then $f^2-\sqrt D\,f$ is at most zero on $S$ and at most $2D$ on the whole group. Since $\nu_n(S^c)\le\varepsilon$, the integral is at most $2D\varepsilon$, contradicting the threshold. Applying this to $-f$ as well gives both signs of every nonzero linear direction on $S$. The separating hyperplane theorem gives the required convex-hull interior. The rational moment equations above then give at most $d_{2L}$ nodes with positive rational weights. In the full-word case one can increase $n$ until the threshold holds. At any fixed sufficiently large depth, the RH word-law error tends to zero as $T$ increases.
-
-Both $D$ and $E$ grow cubically with $L$. An even depth $n=(3/\beta)\log L+O(1)$ with a sufficiently large additive constant makes the spectral-gap term at most $1/2$. It then suffices to have $\varepsilon<1/(4D)$. By the zero-word estimate above, taking $\log T$ to be a sufficiently large constant times $L^{3(1+\log 2/\beta)}$ gives this bound.
-
-To compute a depth bound, only the two-step operators on spins $1,\ldots,4L$ are needed. With $\rho_\ell$ the spin-$\ell$ representation, put $A_\ell=((\rho_\ell(g)+\rho_\ell(h))/2)^2$. Use the two-dimensional complex matrices of the unit quaternions acting on the symmetric power of degree $2\ell$. In the monomial basis the Gram matrix is $G_\ell=\operatorname{diag}_{0\le j\le2\ell}\binom{2\ell}{j}^{-1}$. All operator entries belong to $\mathbb Q(i)$, so positive definiteness of $q_*^2G_\ell-A_\ell^*G_\ell A_\ell$ can be checked by exact principal minors. Once every check passes, the condition can use $s_n=q_*^{\lfloor n/2\rfloor}$. For $L=1$, the rational loops pass all four spin tests with $q_*=97/100$. With $D=34$ and $E=164$, depth $n=354$ gives $(D+\sqrt{E(D-1)})(97/100)^{177}<1/2$. Thus at this depth the full word set supplies exact quadrature, and $\varepsilon<1/136$ suffices for the RH sample.
+For rational loops, finite-spin mixing and word-law error give another criterion for exact cubature. At $L=1$, depth $354$ suffices with the full word set. For zero-ordinate words, the RH word-law estimate must bound the total variation error below $1/136$ for this certificate to apply. [Covering radius, moment criterion, and finite-spin certificate](appendix-a-native-haar-moment-denominators.md#ou-native-haar-clock-cubature)
 
 ### Exact Equal-Weight Cubature at One Native Clock Time {#ou-s3-native-equal-weight-existence-derivation}
 
-`ARGUED` For the unrounded rational loop pair and the fixed algebraic rounded pair, put $B=2L$ with $L\ge1$. Existing positive rational cubature integrates $V_B$ exactly at one prefix depth $n=O(\log(L+1))$. The rational pair uses a construction over $\mathbb Q$. The rounded construction uses all eight embeddings of its totally real degree-eight field and three Galois convolution steps to obtain rational weights. Here $n$ is the final prefix depth. Let $K$ be the corresponding number field, and fix a positive integer $D$ such that multiplying either generator matrix by $D$ makes its entries algebraic integers.
-
-Take a basis of monomials in the rotation entries that includes the constant $1$. Expand the nonconstant evaluations in a fixed integral basis of $K$ to obtain rational moment equations, keeping a normalization row of ones. Eliminate support points by moving the weights along rational affine dependencies until a weight reaches zero. The remaining support is affinely independent and has size $s\le 1+k(d_B-1)$, where $k=[K:\mathbb Q]$ and $d_B=\dim V_B$. Thus $s=O(L^3)$. Select $s$ independent rows including normalization. Multiply each nonconstant row of degree $b_i\ge1$ by $D^{nb_i}$ to obtain an integer matrix $A$. Every native word is a rotation under every embedding. Thus the integer coordinates in that row have absolute value at most $C_K D^{nb_i}$, where $C_K$ depends only on the fixed integral basis and embedding matrix.
-
-The least common denominator of Haar moments of integer-coefficient polynomials in the rotation entries of degree at most $j\ge1$ is $H_j=\operatorname{lcm}(1,\ldots,j+1)/2$. Put $H_B^{(D)}=\prod_{p\nmid D}p^{v_p(H_B)}$. The integral-basis coordinates of a rational Haar moment are that rational number times the integer coordinates of $1$. Since $v_p(H_{b_i})\le\lfloor\log_p(b_i+1)\rfloor\le b_i$, the scaling factor $D^{nb_i}$ clears the entire denominator at each $p\mid D$ when $n\ge1$. The remaining denominator divides $H_B^{(D)}$, and the normalization row has right-hand side $1$. By Cramer’s rule, $N=H_B^{(D)}|\det A|$ makes every positive weight times $N$ a positive integer. Repeating each node that many times gives exactly $N$ list entries. Hadamard’s inequality yields
-
-$$
-N\le H_B^{(D)}s^{s/2}C_K^{s-1}D^{n\sum_{i=1}^{s-1}b_i}.
-$$
-
-Thus both loop pairs admit exact equal-weight cubature of $V_{2L}$ at one clock time with $\log N=O(L^4\log(L+1))$. The localized common denominator $H_{2L}^{(D)}$ must divide $N$. For the two specified models the integer-valued binomials give stronger asymptotic lower bounds on $\log N$, namely $2L\log L-O(L)$ for the rational loops and $\tfrac{1}{4} L\log L-O_{K,D}(L)$ for the fixed rounded loops. Here $N$ counts all prefixes with repetition. [Denominator tests on the same prefix list](appendix-a-rational-orthogonal-gates.md#ou-s3-native-padic-binomial)
-
-A zero ordinate can select each complete route in the equal-weight list. Let $w$ be a length-$n$ prefix from the list. For either same-clock loop pair, the three routes $wgg,wgh,whg$ share this prefix and have complete length $d=n+2$. The condition $\log T\ge C2^{n+2}$ suffices to find a representative ordinate through height $T$ for every such binary word. Applying the whole-word total variation bound to a single word gave the sufficient condition $\log T\ge C_0 4^{n+2}$. The improvement comes from the first-prime binary selector. The equal duration of the two loops follows from their geometric construction. [Zero heights for individual native words](appendix-a-rational-orthogonal-gates.md#ou-s3-native-single-word-zero-height) · [Positive rational cubature for rounded loops](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-positive-rational-cubature)
+`ARGUED` For the unrounded rational pair and the fixed algebraic rounded pair, positive rational weights give repetition counts for prefixes at one clock time. The resulting equal-weight list integrates $V_{2L}$ exactly with $\log N=O(L^4\log(L+1))$. The part of the common Haar moment denominator coprime to the denominator-clearing factor $D$ must divide the list length $N$. [Equal-weight construction, length lower bounds, and zero heights for individual words](appendix-a-native-haar-moment-denominators.md#ou-native-haar-equal-weight-clock-cubature)
 
 ## Sampling proper time with bounded acceleration {#ou-two-axis-proper-time-acceleration}
 
@@ -838,6 +784,42 @@ $$
 The first two identities follow from the curvature formula and the third from the bracket of the left-invariant fields. If a second smooth connection $\nabla^g$ gives the same operator on this one plane at every point, then all three directional derivatives of $f-g$ vanish. Hence $g=f+c$ for a constant $c$. The common in-plane component $K=4f(1-f)$ yields $c(1-2f-c)=0$. Thus these data uniquely determine every nonconstant $f$. A constant coefficient has precisely the ambiguity between $f$ and $1-f$, with the two coinciding at $f=1/2$.
 
 There is an explicit recovery step. Wherever $Xf$ or $Yf$ is nonzero, choose that direction $D$. Then $f=(1-(DK)/(4Df))/2$. Starting from such a point, the three recovered derivatives determine the value elsewhere by integration. If $Xf=Yf=0$ everywhere, the bracket makes $f$ constant. This identification uses oriented frame readings and their variation with basepoint. Measuring only unsigned frame angles loses the signs used to obtain the directional derivatives.
+
+## Native geometry of the critical-line preparation
+
+### Height-dependent resolution of a native arc {#ou-native-arc-height-resolution}
+
+`MODEL` Take a positive zero ordinate $\gamma$ under classical RH. In the unit quaternion convention $q=a-jb$ for the Cayley pair $(a,b)\propto(\rho,\rho-1)$, put $t=1/(2\gamma)$ and prepare the signed spinor $p_t=(t,1,t,1)/\sqrt{2(1+t^2)}$. Choose a native address and compare signed shortest arcs between successive outputs. The arc clock measures their positive overlap. Physical use requires the signed preparation, gate and clock to be realized together.
+
+`ARGUED` On $p_t$ the addresses $110,42$ yield $q_\pm=A(t\pm i)/\sqrt{1+t^2}$ with $A=(i+k)/\sqrt2$. The signed endpoint chord is $2/\sqrt{1+t^2}$. Both endpoints have the same $i$-axis Hopf value and the same positive overlap $t/(1+t^2)$ with the seed. For common coefficients $a,b\ge0$ along the short arcs, the Hopf chord between their normalized points $ap_t+bq_\pm$ is
+
+$$
+\frac{4abt}{(1+t^2)(a^2+b^2)+2abt}.
+$$
+
+Its maximum is $2t/(1+t+t^2)$ at $a=b$. For any equally clocked endpoints $q,q'$ that share the $i$-axis report, the corresponding maximum is the midpoint chord $\|h_i(p)-h_i(q)\|\|q-q'\|/(\|p+q\|\|p+q'\|)$. This follows by writing $q'=qc$ for a unit right phase and expanding the two-dimensional complex determinant. Thus the resolution of the complete optical trace decays as $1/\gamma$ in this example as the signed endpoint chord tends to $2$.
+
+`CERT` For $0<t\le1/28$, comparing integer coefficients of the overlap numerator and the three Hopf numerators gives $20$ positive-report classes among $48$ addresses. A nonzero difference of two such quadratics has integer coefficients of magnitude at most $8$. Its leading term controls the sign because $8t+8t^2<1$. After identifying coincident signed outputs, $12$ classes have two outputs. The smallest maximum Hopf chord among the pairs with signed separation at least $1$ is exactly $2t/(1+t+t^2)$, achieved by $110,42$. The smallest over all distinct outputs is $2t^2/(2+t^2)$, achieved by $11,105$ at signed separation $2t/\sqrt{1+t^2}$.
+
+`CERT` With the $k$-axis report there are $16$ projected classes with two distinct signed outputs each. A log-time reading distinguishes the two values in every class. The sharp simultaneous decoding bounds are vector error less than $\sqrt2t/(1+t^2)$ and log-time error less than $(K/2)\log[(1+t)/(1-t)]$, with ambient vector reports and fixed $K>0$. The equal-clock addresses $2,110$ attain the first boundary and the equal-report addresses $1,770$ attain the second. In the native orbit of $p_t$, the unique coordinate axis that the known signed starting spinor sends to a coordinate axis under conjugation is the corresponding probe. Native factors permute the signed axes. Thus the recovery applies along a word when each recorded positive-overlap arc corresponds to one gate. [Exact classification, proof and replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
+### Right corners on the native orbit of a critical-line preparation {#ou-native-height-right-corners}
+
+`CERT` Fix the signed Cayley preparation $P=(t,1,t,1)$ with $0<t=1/(2\gamma)\le1/28$ and normalize it to the unit sphere. Use one acute shortest arc between successive recorded vertices, each given by some native word. An inverse native action can send the middle vertex back to $P$ and preserves the available orbit. Let $V=P\cdot P$ and let $Q,R$ be two distinct moving neighbors with $B_Q=P\cdot Q,B_R=P\cdot R>0$. The signed radial overlap defect is $F/V^2$ for $F=V(Q\cdot R)-B_QB_R$.
+
+The doubled Hurwitz multiplication gives $144$ signed orbit points. At the fixed middle there are $66$ positive-overlap moving neighbors, with $2145$ unordered pairs. Checking the integer polynomials by their first nonzero term on $0<t\le1/28$ gives $|F|\ge4t^4$. The unit-tangent cosine has absolute value at least $t^4/(1+t^2+t^4)$. If $Q\cdot R>0$, the discrepancy between the direct log time and the two-arc total is at least $-K\log(1-t^4)$. Consequently every nonzero two-leg corner in this orbit falls outside exact right replacement. These conclusions include one or two consecutive right-corner tests.
+
+The neighbors $2,110$ attain the overlap and tangent bounds with $B_Q=B_R=2t$ and $Q\cdot R=2t^2$. The neighbors $11,105$ attain the overlap and log-time bounds with $B_Q=B_R=2$ and $Q\cdot R=2-2t^2$. The bound and examples concern the measured shortest arcs. A zero spectrum supplies the prescribed input when the signed lift is realized under classical RH. [Polynomial enumeration and exact bounds](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
+`ARGUED` Short arcs of length below $\pi/4$ stay within the six vertices over the same $t=0$ point. Distinct points at $t=0$ are separated by at least $\pi/3$, and each vertex moves by $\arctan t$. At $A=(i+k)/\sqrt2$, the stabilizing Hurwitz pairs give the six points $A(1+tv)/\sqrt{1+t^2}$ for $v=\pm i,\pm j,\pm k$. Their positive leg times are $T_s=K\log(1+t^2)$ for transverse directions and $T_r=K\log[(1+t^2)/(1-t^2)]$ for opposite directions. Thus $T_r-2T_s=-K\log(1-t^4)$. In this short-arc cluster the minimum unit-tangent cosine magnitude is $t^2/(2+t^2)$, attained by two opposite transverse neighbors. Comparing two paths with fewer than $t^{-2}-1$ nonzero arcs each, exact equality of total times forces the same number of each leg type. The difference is an integer multiple of $T_s$ plus an integer multiple of $T_r-2T_s$, and the latter contribution is strictly smaller than $T_s$ in magnitude.
+
+### Phase selection restores right corners on the same Hopf input {#ou-native-height-phase-corners}
+
+`ARGUED` Normalize $P(t)(1+si)$ to a spinor $p$ with $0<s,t\le1/28$. The added right phase leaves the $i$-axis Hopf input unchanged. Use the native words $(26,1430)$ and $(35,1365)$, which implement $G(q)=i q\bar k$ and $H(q)=k q\bar i$. These are commuting involutions. Put $u=(1-s^2)/(1+s^2)$ and $v=(1-t^2)/(1+t^2)$. Direct expansion gives $p\cdot Gp=u$, $p\cdot Hp=v$ and $Gp\cdot Hp=uv$.
+
+The route $Gp,p,Hp,HGp$ has two successive right corners. In order its vertices use $(t,-s),(t,s),(-t,s),(-t,-s)$ in the normalized preparation. The actual start thus shares the initial Hopf projection of $P(t)$. Its positive consecutive overlaps are $u,v,u$, and the direct overlap is $v$. A replacement at the first right corner preserves the clock on those two arcs. The full route's log time exceeds its direct time by $-2K\log u$. At unit angular speed the full route also exceeds the direct duration by $2\arccos u=4\arctan s$. When $s=0$ the outer legs have zero length.
+
+`CERT` A phase can also give one exact right corner whose adjacent vertices are each a single native letter from the middle. For addresses $11,105$, set $A=1-t^2-t^4$ and $B=2-2t+t^2+2t^3-t^4$. The raw overlap defect is $-4(t^4-Bs^2-As^4)$, which vanishes at $s=t^2\sqrt{2/(B+\sqrt{B^2+4At^4})}$. The two leg overlaps are positive and below one on the chosen band. [Native words, phase calculation and exact replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
 
 ## Calibration on real spinor rays
 

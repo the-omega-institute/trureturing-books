@@ -122,6 +122,34 @@ For the derivation and calibration bounds, see [Height intervals with imperfect 
 
 For the derivation and calibration bounds, see [When the two reference rays rotate together](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
 
+## Horizontal transport and curvature for four-leg routes {#ou-four-leg-hopf-phase-derivation}
+
+[The native preparation in G.2](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-native-gates) gives a direct arc, a two-gate route, and a four-gate route with common endpoints. Integrating along these arcs gives the Hopf phases. Varying the connection then shows which curvature values the routes can measure.
+
+`ARGUED` A path-sensitive Hopf observer can distinguish all three native routes even with a spatially uniform clock. Specify the circle connection $\alpha_q(v)=\langle v,qi\rangle$ on $q\mapsto qi\bar q$. Follow a broken route and return along the reverse direct arc, forming a closed spinor polygon. Put $J=\oint\alpha$. The horizontal lift of its projected loop, with the same initial spinor, ends at the initial spinor multiplied on the right by $e^{-iJ}$. Indeed multiplying the reference lift by $e^{i\theta}$ adds $d\theta$ to its connection reading. Thus the exponential is fixed by the oriented projected path and is independent of the reference fiber coordinates along that path.
+
+For an oriented short arc from $x$ to $y$ of length $L$, the connection integral equals $L\,(\operatorname{Im}(\bar x y))_i/\sin L$. This follows from the constant body velocity along the chosen great circle. In the native preparation take $A>B$. Denote by $J_2,J_4$ the loop integrals for two and four gates relative to the direct one. As $a\to0$,
+
+$$
+J_2/a^2\longrightarrow(1+\sqrt5)/4,\qquad J_4/a^2\longrightarrow(\sqrt5-7)/4.
+$$
+
+To see the coefficient, write each vertex as $w+v$ with common real part $w$ and imaginary part $v$. Before multiplying by $L/\sin L$ the segment contributes $[w(v_{\rm end}-v_{\rm start})-v_{\rm start}\times v_{\rm end}]_i$. The linear terms telescope around the polygon and their length-factor correction is $O(a^3)$. Summing the cross products of the listed vertices gives the two limits. The direct return has zero relative phase. For sufficiently short positive legs the two broken routes have small nonzero relative phases of opposite signs. This separates the three paths with the specified connection and continuous path readout, including the pair whose endpoints and logarithmic times agree.
+
+Which part of this phase separation survives a change of connection? Allow a smooth principal circle connection $\alpha'=\alpha+n^*\beta$, where $\beta$ is a real one-form on the base sphere. Orient its area form $\omega$ at $i$ by the ordered pair $(j,k)$. The reference connection has base curvature $-\omega/2$. Indeed on tangent vectors $j,k$ at the identity its exterior derivative is $-2$, while the Hopf differential sends $j,k$ to $-2k,2j$, spanning oriented area $4$. Left quaternion rotations extend the computation over the sphere. Write the base curvature of $\alpha'$ as $-\kappa(n)\omega/2$.
+
+A shrinking native loop near the identity bounds a projected disk with signed area of order $a^2$. Stokes' formula and smoothness give $J'_m=\kappa(i)J_m+O(a^3)$ for the integrals with $m=2,4$. In particular one signed two-gate loop measures $\kappa(i)$ to leading order. Repeating it with cyclically permuted gate axes gives three different leading areas; their three readouts all measure this same scalar for a fixed Hopf axis and basepoint. As a check, choose $\beta=\lambda n_j\,dn_k$. At $i$ this makes $\kappa(i)=1-2\lambda$. Setting $\lambda=1/2$ removes the quadratic term of both native phases there while retaining a smooth connection on the Hopf bundle. Globally $\int_{S^2}d\beta=0$, so the curvature integral stays $-2\pi$. Local phase equality through quadratic order neither fixes the global curvature nor determines its physical connection.
+
+How many base directions can these shrinking experiments reach by changes of frame that preserve the entire single-instruction alphabet? Allow fixed left and right frame translations $q\mapsto S q T^{-1}$ and require a single native instruction for each original instruction on every input. Then $S$ and $T$ must separately conjugate the trigram set to itself. Its imaginary points are the eight vertices of a cube, so the induced rotations are precisely the $24$ proper signed coordinate permutations. Their quaternion lifts form a group. The reference family shrinks to $1$, hence its translated family shrinks to $S T^{-1}$, whose Hopf image is one of the six signed coordinate axes on the base sphere. All six occur. This count concerns the indicated global frame translations of this family.
+
+For this finite set of centers, smoothness and the global curvature integral allow a connection that loses the phase test in every available frame. For example the curvature multiplier
+
+$$
+\kappa(n)=\tfrac52\bigl(1-n_i^4-n_j^4-n_k^4\bigr)
+$$
+
+has spherical mean one since each coordinate fourth moment is $1/5$. It vanishes quadratically at every signed axis and is positive away from them. Its difference from the reference curvature has integral zero, so it is an exact two-form on $S^2$. Adding a base potential for that difference gives a smooth principal connection. Every translated native loop above now has $J'_m=O(a^4)$ as $a\to0$. One can obtain exact equality for sufficiently small loops by choosing instead a smooth nonnegative multiplier supported outside neighborhoods of the six axes and normalizing its spherical mean to one. The curvature then vanishes on the projected spanning disks. These connections illustrate how restricting preparations to this collection of frames limits what can be inferred from local phase equality, even though the total Hopf curvature is fixed.
+
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
 `CERT` Start at $x=(-109,25,63,-13)/\sqrt{16644}$, apply gates $30030,14$ to obtain $y,z$, and use gate $910$ to reach $z$ directly from $x$. The short round great-circle arcs form an exact right triangle. Also prepare the three conjugate vertices for a mirror experiment. [Integer calculation of the right angle](appendix-a-rational-orthogonal-gates.md). At $H(x)$ the unnormalized horizontal body coordinates of the first and direct tangents are $(5548,-9728)$ and $(5256,-8436)$, with determinant $4327440$. The other four projected arcs miss $H(x)$ because each real plane spanned by its endpoints intersects $\operatorname{span}_{\mathbb R}(x,xi)$ only at zero. Local base coordinates $(s,t)$ can thus put the two projected arcs on the coordinate axes, parametrized by their original round arc lengths.
