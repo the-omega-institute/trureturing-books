@@ -104,6 +104,7 @@
   - [G.11 两种直角构型下的切平面时钟](appendix-a-two-shape-tangent-clocks.md)
     - [三维钟的子午截面与正交路径读数](appendix-a-meridian-clock-tomography.md)
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
+    - [G.12.1 腰面自旋的素数壳标定与原生门读数](appendix-g-waist-spin-calibration.md)
     - [等时路线输运读数的新鲜调用数](appendix-a-holonomy-fresh-calls.md)
     - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
     - [由重逢阈值的二阶响应恢复慢路钟速](appendix-a-clock-threshold-second-response.md)
