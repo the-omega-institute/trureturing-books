@@ -243,4 +243,93 @@ $$
 
 取 $B_I=\sum_{n\ge2}\Lambda(n)(\log n)n^{-a}<\infty$。在 $I$ 内取有限网格，使任一权重到最近网格点的距离小于 $A_I/(2B_I)$。导数的模至多为 $B_I$，故对于每种相位选择，至少一个网格点处的乘子模大于或等于 $A_I/2$。取实际的相位 $z_p=e^{i\xi\log p}$，即得对全部频率统一有效的有限观测。上一段的两个有理权重额外给出了可复算的数值下界。
 
+## 整条延迟曲线、短区间与有限采样 {#prime-local-what-delay-data-identify}
+
+<a id="prime-local-all-delay-clock-law"></a>
+
+**若不事先列出可能的钟率，一条完整的延迟曲线能读出什么？** `MODEL` 每次制备独立抽取一个在 $[0,1]$ 上的钟率 $X$，在该次实验中保持恒定，并与抽取的零点独立。以[中心泊松谱](ch03-s04-s09-s01-prime-jump-calibration.md#jump-observer-clock-mixture)为标尺，记 $Y(t)=\sum_{\gamma>0}2\cos(\gamma t)/(1+\gamma^2)$，正纵标按重数计。冻结的临界线输入给出这项谱读数的零点解释。实验给出各个延迟的精确均值 $G(t)=\mathbb E Y(Xt)$。例如半数停钟、半数按 $1/4$ 走时，直接得到 $G(t)=[Y(0)+Y(t/4)]/2$。
+
+`ARGUED` 对 $0<a<1$ 定义 $I_a(H)=\int_0^\infty [Y(0)-H(t)]t^{-1-a}\,dt$。核 $K_a=\int_0^\infty(1-\cos u)u^{-1-a}\,du$ 为正且有限，因分子在零点附近至多为 $u^2/2$，在远处至多为二。对每个非负被积项换元，再用 Tonelli 定理求和与取期望，可得
+$$
+I_a(Y)=K_a\sum_{\gamma>0}\frac{2\gamma^a}{1+\gamma^2},\qquad
+\frac{I_a(G)}{I_a(Y)}=\mathbb E X^a .
+$$
+经典零点计数界 $N(T)=O(T\log T)$ 保证第一式收敛：在 $2^k\le\gamma<2^{k+1}$ 内，该和为 $O((1+k)2^{-k(1-a)})$。停钟样本对分子贡献为零。上例取 $a=1/2$ 时，积分比值为 $1/4$。[由特征函数求分数阶绝对矩](https://arxiv.org/abs/1809.07460)
+
+令 $M(z)=\int_{(0,1]}x^z\,d\mu(x)$，其中 $\mu$ 是钟率的概率分布。它在 $\operatorname{Re}z>0$ 上全纯，因为每个闭的正实部下界 $b>0$ 上，$x^b|\log x|^k$ 对任意固定 $k$ 均有界。两个给出同一条完整延迟曲线的分布，其 $M$ 在 $0<a<1$ 上相等，故在整个半平面相等。特别地，所有正整数阶矩吻合，同为概率测度又给出相同零阶矩。以多项式一致逼近 $[0,1]$ 上的连续函数，即得两分布相同。停钟占比也可直接写为 $1-\lim_{a\downarrow0}M(a)$。这一唯一性结论采用全部延迟的精确均值。
+
+<a id="prime-local-finite-window-stopped-fraction"></a>
+
+**只观察到主钟时刻 $T$，怎样估计真正停止的钟占多少？** `MODEL` 沿用[完整延迟曲线](#prime-local-all-delay-clock-law)的独立抽样。以 $p_0=\Pr(X=0)$ 记停钟占比。将正谱权重 $2/(1+\gamma^2)$ 除以 $Y(0)$ 归一化，把 $\gamma$ 看成从该谱抽出的随机纵标，$F(t)=G(t)/Y(0)=\mathbb E\cos(\gamma Xt)$。用三角时间窗平均，并令 $\operatorname{sinc}(u)=\sin(u)/u$ 在零点取一。对余弦积分得到
+$$
+A_T=\frac2T\int_0^T(1-t/T)F(t)\,dt
+=\mathbb E\operatorname{sinc}^2(\gamma XT/2).
+$$
+`ARGUED` 停钟的每条记录贡献一，运行钟的贡献非负且在 $T\to\infty$ 时趋于零。有界收敛给出 $A_T\ge p_0$ 及 $A_T\to p_0$。若每只运行钟的速率都有共同下界 $\eta>0$，记最小正纵标为 $\gamma_1$，则有可用的有限窗界
+$$
+0\le A_T-p_0\le(1-p_0)\min\left(1,\frac{4}{\gamma_1^2\eta^2T^2}\right).
+$$
+若全窗口的归一均值误差至多为 $\epsilon$，因三角权重非负且积分为一，所算 $A_T$ 的读出误差至多也是 $\epsilon$。
+
+若允许任意缓慢的钟，同一有限窗口内会出现实质性的歧义。比较全部停钟与全部按小速率 $x>0$ 运行的两种制备，它们的停钟占比分别为一和零。对任意谱截止 $H>0$，两条归一均值曲线的最大距离满足
+$$
+\sup_{0\le t\le T}|1-\mathbb E\cos(\gamma xt)|
+\le \tfrac12 (xTH)^2+2\Pr(\gamma>H).
+$$
+先取 $H$ 控制谱尾，再减小 $x$，便能使整个观测区间的差小于任何给定正误差。于是对固定 $T$ 和任意正误差容限，存在一条带误差的曲线与上述两类制备都相容，停钟占比的最坏绝对估计误差至少为 $1/2$。
+
+<a id="prime-local-clock-law-local-logarithm"></a>
+
+**在第一个素数幂跳跃之前，精确的短延迟曲线已经包含多少钟率信息？** `MODEL` 仍取[独立抽取的钟率](#prime-local-all-delay-clock-law) $X\in[0,1]$。在 $0<s<\log2$，[配对零点显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出
+$$
+Y''(s)-Y(s)=-2\cosh(s/2)+\frac{e^{-s/2}}{1-e^{-2s}}.
+$$
+右边在零点的奇项为 $1/(2s)$，减去它便在零点解析。对 $\sinh(s)\log s$ 作同样的二阶运算，得到 $2\cosh(s)/s-\sinh(s)/s^2=1/s+O(s)$，余项也解析。减去一半这个对数解后，所得线性常微分方程右端在零点解析，解是解析特解与齐次解的和。因此在零点右邻域
+$$
+Y(s)=H(s)+\tfrac12\sinh(s)\log s,\qquad H(0)=Y(0),
+$$
+其中 $H$ 在零点解析。
+
+`ARGUED` 将 $s=Xt$ 代入再取期望，得到 $G(t)=A(t)+\tfrac12\log t\,\mathbb E\sinh(Xt)$。函数 $A$ 在零点解析，因为 $H(Xt)$ 的幂级数在小圆盘上一致收敛，$\sinh(Xt)\log X$ 的级数可由有界的 $X|\log X|$ 控制。对 $X=0$ 取连续极限。于是 $t^{2k+1}\log t$ 的系数恰为
+$$
+\frac{\mathbb E X^{2k+1}}{2(2k+1)!},\qquad k=0,1,2,\ldots .
+$$
+例如 $t\log t$ 的系数是平均钟率的一半。两个解析函数在零点的展开中，若一个非零解析系数函数从第 $n$ 阶开始，乘以 $\log t$ 后第 $n$ 阶导数无界。因此解析部分和对数部分的分解唯一。在整个 $0<t<\log2$ 内，$H(s)=Y(s)-\sinh(s)\log(s)/2$ 由同一常微分方程实解析延拓；在任意内部紧区间，$0\le X\le1$ 使均值也实解析。该区间内任一非空开子区间上的精确读数均确定零点邻域的对数系数。
+
+这些奇数阶矩足以决定钟率分布。把测度 $x\,d\mu(x)$ 经 $x\mapsto x^2$ 推到 $[0,1]$，所得测度的第 $k$ 阶矩就是 $\mathbb E X^{2k+1}$。紧区间上的多项式逼近给出该测度的唯一性。由它可恢复任意远离零的区间上的 $\mu$，再由概率归一化确定零点的质量。这个推论使用一整个开区间上无限精度的均值。[有限窗与读数误差](#prime-local-finite-window-stopped-fraction)
+
+<a id="prime-local-clock-finite-exact-alias"></a>
+
+**在任意有限个预先选定的延迟上，把精度提高到精确均值，能确定停钟占比吗？** `MODEL` 钟率 $x$ 可取 $[0,1]$ 中的任意有理数，且与所抽零点独立。给定延迟 $t_1,\ldots,t_m$，记 $\phi(t)=Y(t)/Y(0)$，定义单个钟率的读数向量 $v(x)=(1,\phi(t_1x),\ldots,\phi(t_mx))$。谱权重之和有限，故 $v$ 在零点连续。第一坐标用于保留总概率。
+
+`ARGUED` 选取有限个正有理钟率 $x_1,\ldots,x_d$，使其读数向量构成所有正有理钟率读数所张成空间的一组基。这个有限维空间闭合，故也含 $v(0)$。取正有理数 $u<\min_j x_j$，写
+$$
+v(0)-v(u)=\sum_j a_j(u)v(x_j).
+$$
+在固定基下左边趋于零，所有 $a_j(u)$ 随 $u\downarrow0$ 趋于零，由第一坐标可知它们的和为零。带符号测度 $\delta_0-\delta_u-\sum_j a_j(u)\delta_{x_j}$ 在每项给定读数上的积分为零。由于支撑点各异，它的正部和负部各有质量 $W=1+\tfrac12\sum_j|a_j(u)|$。分别除以 $W$，得到在所有指定延迟上**精确同读**的两组钟率分布。它们的停钟占比分别为 $1/W$ 和零，可任意接近相差一。
+
+任一只使用这组精确均值的估计量，在两种制备下都收到同一输入，其最坏绝对误差至少是两种占比差的一半。令 $u\downarrow0$ 得下界 $1/2$，恒报 $1/2$ 达到该界。这是对所有允许的分布取最坏情况。与[连续短延迟曲线](#prime-local-clock-law-local-logarithm)相比，关键的实验差别是可取得的延迟集合。
+
+## 带零点标签的钟率读数 {#prime-local-clock-rate-spectral-tags}
+
+<a id="prime-local-correlated-clock-spectral-label"></a>
+
+**若观察者的钟率随所抽零点改变，所有延迟的读数还能唯一确定钟率吗？** `MODEL` 沿用[归一化正谱](#prime-local-all-delay-clock-law)，但允许同一记录的钟率 $X$ 与纵标 $\gamma$ 相关。取两个不同的正纵标 $g<h$，令 $r=g/h$。从这两处的谱概率中各取一份相同的质量 $\lambda>0$，剩余概率质量全部配上停钟 $X=0$。
+
+| 被选择的纵标 | 第一种制备的钟率 | 第二种制备的钟率 |
+|---|---:|---:|
+| $g$ | $1$ | $r$ |
+| $h$ | $r^2$ | $r$ |
+
+`ARGUED` 第一种制备的两项频率 $\gamma X$ 依次为 $g,gr$，第二种依次为 $gr,g$。由此两条完整的 $\mathbb E\cos(\gamma Xt)$ 曲线逐点相等，两次使用的零点频率分布也相同。它们都有停钟占比 $1-2\lambda$，而第一种的平均钟率高出 $\lambda(1-r)^2>0$。若在抽取时保留纵标标签，改读 $\mathbb E[\mathbf1_{\{\gamma=g\}}\cos(\gamma Xt)]$，两种制备相差 $\lambda[\cos(gt)-\cos(grt)]$。取 $t=\pi/g$，因 $0<r<1$，差值严格为负。一次设定的带标签均值已能在这两个模型之间作出区分。该构造保持每处的谱概率，并改变钟率与纵标在同一记录中的配对。
+
+<a id="prime-local-two-ordinate-clock-values"></a>
+
+**前两个正零点给出的带标签差值有多大？** `CERT` 取[两种相关制备](#prime-local-correlated-clock-spectral-label)中的 $g=14.134725142$、$h=21.022039639$，各表值按 $3\cdot10^{-9}$ 的半宽包围。由 $Y(0)<0.047$，两处的单个正纵标概率均至少为 $2/[(1+h^2)\,0.047]>0.05$，因此可从每处选择全体记录的 $5\%$，其余 $90\%$ 全用停钟。将两个纵标区间代入公式，得到
+$$
+0.00536685<0.05(1-g/h)^2<0.00536687,\qquad
+0.02422732<0.05[1+\cos(\pi g/h)]<0.02422734.
+$$
+第一项是两组的平均钟率差。第二项是在校准延迟 $t=\pi/g\simeq0.22226061$ 时，读数 $\mathbf1_{\{\gamma=g\}}\cos(\gamma Xt)$ 的全体平均值之差的绝对值。若只对标签为 $g$ 的记录作条件平均，需要再除以该标签的总概率。[Odlyzko 正零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 返回[素数幂校准实验](ch03-s04-s09-s01-prime-jump-calibration.md#jump-local-prime-power-recovery)。
