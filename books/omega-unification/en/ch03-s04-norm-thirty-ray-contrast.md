@@ -395,3 +395,162 @@ $$
  \mu-1=(\bar w-1)S+(h-1)p_I.
 $$
 The full-spectrum intervals from the four-setting experiment enclose the determinant of these two rows, in the indicated order, between $-0.155$ and $-0.124$. This recovers every fraction from four probabilities at two unordered splits. For unknown visibility the five-setting construction already uses just the three splits represented by $s/L=1/128,4/128,16/128$. [Four-setting spectral bounds](#hub-word-native-fixed-budget-sharing) · [Fifth visibility setting](#hub-word-native-fixed-budget-visibility)
+
+## Distinguishing finite spectral cutoffs {#hub-finite-spectral-cutoff-tests}
+
+<a id="hub-probe-native-cutoff-mixture-collision"></a>
+
+**Can the four fixed-budget probabilities distinguish a change in spectral cutoff from a change in sharing?** `CERT` Use unit visibility and the four delay splits $s=kL/128$ with $L=\log2$ and $k=1,127,4,16$. On retaining the first $n$ signed zero pairs, normalize their weights anew and denote the three cosine means at $s,L-s,L$ by $x,y,z$. Let $B_n$ have a first row of five ones and four contrast rows $(1,z^2,y^2,x^2,zxy)$. For the seven- and eight-pair cutoffs, both matrices have full rank. Nevertheless the seven-pair preparation $p=(1,1,1,1,1)^\top/5$ and the eight-pair preparation $p'=B_8^{-1}B_7p$ give exactly the same four probabilities. In the order (all, $01$, $02$, $12$, independent), the entries of $p'$ lie respectively within $0.00002$ of $0.17775,0.27632,0.24903,0.24903,0.04787$. They are all positive, and the first row gives their exact sum of one. [Fixed-budget partition contrasts](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-fixed-budget-sharing)
+
+To reproduce the certificate, give each of the first eight tabulated heights radius $3\cdot10^{-9}$ and weight $2/(1+\gamma^2)$. At each delay divide the weighted cosine sum by the matching partial weight sum. Interval determinant expansion gives $-0.0059570<\det B_7<-0.0059568$ and $-0.010345<\det B_8<-0.010344$. Replacing column $j$ of $B_8$ by $B_7p$ and dividing its determinant by $\det B_8$ encloses each entry of $p'$. For an instrument known to use one of these two cutoffs, add one pure $01$ reference preparation at either original split. Its return probability $(1+z^2)/2$ lies between $0.66381$ and $0.66382$ for seven pairs, and between $0.64608$ and $0.64609$ for eight. A threshold of $0.655$ identifies the cutoff with probability-estimation error at most $0.008$ and lets one select the corresponding inverse. Four-dimensional rank controls recovery after calibration. The exact collision concerns this particular four-reading design. [Tabulated positive ordinates and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="hub-probe-native-cutoff-swap-calibration"></a>
+
+**Which asymmetry survives an unknown cutoff and unknown visibility?** `MODEL` Keep the same nonempty signed-height prefix, or the full spectrum, and the same positive visibility $V$ across both preparations. Put $s=(\log2)/128$, $t=127s$. From the measured contrasts $2P-1$ form the difference $D$ between the settings $(s,t)$ and $(t,s)$. On the unknown mixture it equals $Vd_n a$, where $a=p_{02}-p_{12}$ and $d_n=M_n(t)^2-M_n(s)^2$. On a second preparation known to share only $02$, the corresponding difference is $D_{\rm ref}=Vd_n$. Thus $D/D_{\rm ref}=a$. The same two clock settings and four probabilities suffice for this directional fraction difference, even when the height prefix and the common visibility are both hidden. [Fixed-budget swap law](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-fixed-budget-sharing)
+
+`CERT` The first signed pair gives $-0.079310<d_1<-0.079308$. All prefixes of two or more pairs, and the full spectrum, give $-0.747<d_n<-0.419$. To check the range, enclose each of the first $10142$ tabulated positive ordinates within $3\cdot10^{-9}$. Accumulate both weighted cosine numerators and the common denominator after each pair. The smallest lower endpoint and greatest upper endpoint for $2\le n\le10142$ exceed $-0.746326$ and fall below $-0.419875$, respectively. For every longer prefix use the same omitted-weight allowance $0.04614-\inf Z_{10142}$ in both numerators and a denominator between $\inf Z_{10142}$ and $0.04614$. This encloses $d_n$ between $-0.502$ and $-0.466$. The sign of $D$ therefore already determines the opposite sign of $a$ at every allowed cutoff. [Full-spectrum and tail calibration](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
+
+If every probability estimate has absolute error at most $\eta$, each contrast difference has error at most $4\eta$. For $V|d_n|>4\eta$ the ratio of the measured differences then has absolute error at most $8\eta/(V|d_n|-4\eta)$, using $|a|\le1$. One can use the observed $|\widehat D_{\rm ref}|$ directly as the denominator in the error bound $8\eta/|\widehat D_{\rm ref}|$ whenever it is nonzero. This last certificate uses only the observed reference and the stated probability error.
+
+<a id="hub-probe-native-adjacent-cutoff-resolution"></a>
+
+**How expensive is it to resolve two adjacent high cutoffs?** `MODEL` Keep the partition probabilities $p_\pi$ fixed. Compare the first $n$ signed height pairs with the first $n+1$, writing $\tau=w_{n+1}/Z_{n+1}$ for the weight of the added pair in the longer prefix. Suppose its ordinate is new. Under a partition $\pi$ with $b_\pi$ independent blocks, the longer-prefix law on triplets having only old heights is exactly $(1-\tau)^{b_\pi}$ times the shorter-prefix law for that partition. The longer law on the old support is therefore pointwise dominated by the shorter law, also after mixing. Its missing mass equals the probability of seeing a new height. The total variation distance of the entire signed triplets is exactly
+$$
+ \delta=\sum_\pi p_\pi\bigl(1-(1-\tau)^{b_\pi}\bigr),\qquad
+ b_A=1,\quad b_{01}=b_{02}=b_{12}=2,\quad b_I=3.
+$$
+Every fixed-budget phase readout of these triplets changes its click probability by at most $\delta\le 1-(1-\tau)^3$. The bound also follows by coupling without any distinct-height assumption. As $\gamma_{n+1}$ grows, $\tau\to0$, so no fixed positive probability tolerance separates every pair of adjacent cutoffs, even with the partition law known. [Calibration with a bounded choice of cutoffs](#hub-probe-native-cutoff-mixture-collision)
+
+`CERT` For $m$ independent trials and equal prior probabilities for the two cutoffs, the optimal error with access to the signed triplets is $(1-\delta)^m/2$. Indeed the product longer law is dominated on all-old records, and seeing any new ordinate identifies the longer prefix. Postprocessing into phase readings preserves this lower bound on error. Compare $n=10141$ and $n+1=10142$. Enclosing each tabulated height to $3\cdot10^{-9}$ and normalizing the pair weights $2/(1+\gamma^2)$ gives $4.36120743\cdot10^{-7}<\tau<4.36120744\cdot10^{-7}$. Three independent labels maximize $\delta$. In that case the minimum number of complete triplets for a mean error of at most $5\%$ is $\lceil\log(0.1)/(3\log(1-\tau))\rceil=1{,}759{,}899$. Every three-label phase experiment in this sampling model needs at least this many independent trials for these two cutoffs. [Tabulated heights and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="hub-probe-native-randomized-cutoff-drift"></a>
+
+**Can a drifting detector distinguish the seven- and eight-pair cutoffs?** `MODEL` Prepare only the partition $12$ and keep $s+t=L=\log2$ in each trial. Its ideal contrast is $M_n(s)^2$ for cutoff $n$. Choose between settings $s_+=483L/512$ and $s_-=100L/512$ by an independent fair sign $B$ on each trial. Allow either realized first delay to differ from its nominal setting by up to $0.0002$, with the second delay completing the same total. On these two bands the contrast difference $d_n=M_n(s_++e_+)^2-M_n(s_-+e_-)^2$ is bounded by
+$$
+ -0.04012<d_7<-0.03010,\qquad 0.03008<d_8<0.03952 .
+$$
+For verification give each of the first eight tabulated positive heights radius $3\cdot10^{-9}$. Split each delay band into 64 equal closed intervals, evaluate the weighted cosine mean on each with normalized weights $2/(1+\gamma^2)$ for the chosen prefix, square, and take the interval hull before subtracting the two band enclosures. The two errors $e_\pm$ may vary independently within their bands. [Seven- and eight-pair calibration](#hub-probe-native-cutoff-mixture-collision) · [Zero-table precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+Let a click be $X\in\{0,1\}$. Conditional on the past, allow a common additive contrast offset $b_j$ and common positive visibility $V_j$ to drift between trials. Both must be chosen before the fair setting, and the two conditional click probabilities must lie in $[0,1]$. Thus the conditional contrast at the realized setting is $b_j+V_j M_n(s)^2$. Score $Y_j=B_j(2X_j-1)$. Conditional averaging over the two possible settings cancels $b_j$ and yields a mean at most $-0.015V_j$ for seven pairs and at least $0.015V_j$ for eight. Random jitter within the stated bands obeys the same inequalities. A baseline allowed to follow the chosen address could cancel its entire contrast by setting $b_{j,B}=-V_jM_n(s)^2$ at zero jitter, producing a fair click at either cutoff.
+
+`ARGUED` For a fixed $N$ use the sign of $\sum_jY_j$, with positive sign indicating eight pairs. If $\sum_{j\le N}V_j\ge vN$ almost surely for known $v>0$, the wrong-decision probability under either cutoff is at most $\exp(-N(0.015v)^2/2)$, including a tie in the error bound. Indeed a $[-1,1]$ score centered by its conditional mean satisfies the conditional Hoeffding exponential-moment bound $\exp(\lambda^2/2)$. Iteration and exponential Markov with $\lambda=0.015v$ give the stated one-sided probability. At $v=0.8$, $41{,}608$ trials suffice for a $5\%$ error bound under either cutoff.
+
+<a id="hub-probe-native-sequential-cutoff-stopping"></a>
+
+**When can the randomized cutoff test stop early?** `ARGUED` Suppose now that each trial has visibility $V_j\ge v>0$, with the same predictable-offset and delay-error conditions. Write $a=0.015v$, $r=(1+a)/(1-a)$ and $S_k=\sum_{j=1}^kY_j$. Start at zero and stop upon reaching either $+A$ (eight pairs) or $-A$ (seven pairs), for a positive integer $A$. Under either cutoff the mean stopping time is at most $A/a$, and the probability of choosing the wrong cutoff is at most $1/(1+r^A)$. [Randomized settings and score](#hub-probe-native-randomized-cutoff-drift)
+
+To see this, take the signed score $W_k=S_k$ under eight pairs and $W_k=-S_k$ under seven. Each increment equals $+1$ or $-1$ and its conditional mean is at least $a$. If $\tau$ is the stopping time, summing the conditional drift through $\tau\wedge k$ gives $a\,\mathbb E(\tau\wedge k)\le\mathbb E W_{\tau\wedge k}\le A$. Passing to the limit proves the mean bound and almost sure termination. The conditional probability of a $+1$ step of $W$ is at least $(1+a)/2$, so $r^{-W_k}$ is a supermartingale. Its stopped values are bounded by $r^A$. If $q$ denotes the wrong-exit probability, taking the limit gives $qr^A+(1-q)r^{-A}\le1$, as claimed.
+
+With $v=0.8$ one has $a=3/250$ and $r=253/247$. Choosing $A=123$ bounds the error by $0.049636$ and the expected number of trials by $10{,}250$. The trial count is random. These guarantees use the visibility floor at every trial so that measurements taken before stopping have the required conditional drift.
+
+## Prime harmonics of a rotor flag {#hub-choi-prime-harmonics}
+
+<a id="hub-probe-native-choi-prime-harmonics"></a>
+
+**Where do the prime powers enter a three-use rotor flag?** `MODEL` Draw one signed zero ordinate $\gamma$ from the centered width-one Poisson law, with total pair weight $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ counting multiplicities. At a calibrated unit imaginary axis $u$ use the same rotor $q=\cos(s\gamma/2)+u\sin(s\gamma/2)$ in all three Choi probes in a trial. With $M(t)=Z^{-1}\sum_{\gamma>0}2\cos(t\gamma)/(1+\gamma^2)$, the mean flag probabilities on a coordinate axis and on a body diagonal satisfy
+$$
+ P_i(s)=\frac{1-M(2s)}4,\qquad
+ P_{(i+j+k)/\sqrt3}(s)=\frac{1-M(3s)}9.
+$$
+Indeed substitute the squared rotor coordinates in $F=5\sum q_j^4-4\sum q_j^6-1$. At angle $\theta=s\gamma$ this gives $(\sin^2\theta)/2$ on $i$ and $(1-\cos3\theta)/9$ on the body diagonal. The latter is the axis of the native factor $(1+i+j+k)/2$. The delay sweep assumes a source with a continuously adjustable angle about that calibrated axis. [Three-use Hurwitz flag](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-three-uses-hurwitz-membership)
+
+`ARGUED` For $k=2,3$ the corresponding curve is $(1-M(ks))/k^2$. The full-spectrum explicit formula gives a right-minus-left jump of $\Lambda(n)/(Z\sqrt n)$ in $M'$ at $\log n$ for each prime power $n$. Thus at $s=(\log n)/k$ the first derivative of the measured probability jumps **downward** by magnitude $\Lambda(n)/(kZ\sqrt n)$. Away from these points at positive delays the curve is smooth. In particular the first prime appears at $(\log2)/2$ on the coordinate axis and at $(\log2)/3$ on the body diagonal. Any finite catalogue gives a finite trigonometric polynomial with continuous derivative. The jump describes the full-spectrum population mean. [Explicit formula and derivative convention](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+<a id="hub-probe-native-choi-selecting-harmonics"></a>
+
+**Which harmonics can an axis suppress, and how can one read the fundamental?** `ARGUED` With $r_j=u_j^2$ the three squared components of the rotation axis, put $E=r_1r_2+r_2r_3+r_3r_1$ and $D=r_1r_2r_3$. In the three-use flag, substitution of the four squared rotor coordinates $(1-t,tr_1,tr_2,tr_3)$ with $t=(1-\cos(s\gamma))/2$ gives
+$$
+ P_u(s)=\sum_{k=1}^3 a_k(1-M(ks)),\qquad
+ (a_1,a_2,a_3)=\left(\frac{5(E-9D)}8,\frac{1-4E+9D}{4},\frac{3(E-D)}8\right).
+$$
+All three weights are nonnegative. For positive $r_j$, $E/D=\sum_j1/r_j\ge9$, and the boundary follows directly. The numerator $1-4E+9D$ equals $\sum_j r_j(r_j-r_\ell)(r_j-r_m)$ where $\ell,m$ are the other indices. For $r_1\ge r_2\ge r_3$, the first two terms sum to $(r_1-r_2)^2(r_1+r_2-r_3)$ and the last is nonnegative. Finally $3(E-D)=1-\sum_jr_j^3$. Thus overlapping prime-power jumps add with the same downward sign. A pure second harmonic requires a coordinate axis, since only there does $a_3$ vanish. A pure third harmonic requires a body diagonal, since $a_1$ vanishes only at coordinate axes or equal $r_j$. No single axis or fixed probabilistic mixture of axes yields the fundamental alone. [Coordinate and body-diagonal responses](#hub-probe-native-choi-prime-harmonics)
+
+With access to the calibrated face diagonal $f=(i+j)/\sqrt2$ and the body diagonal $b=(i+j+k)/\sqrt3$, two separately measured probabilities give a signed estimate. On $f$ the weights are $(5/32,0,3/32)$, and on $b$ only $a_3=1/9$ survives. At the same delay and with the same spectral law they give
+$$
+ \frac{32P_f(s)-27P_b(s)}5=1-M(s).
+$$
+Its right-minus-left slope jump at $s=\log n$ is $-\Lambda(n)/(Z\sqrt n)$. A probability-estimation error of at most $\varepsilon$ on each axis gives absolute error at most $59\varepsilon/5$ in the combined reading. The signed combination is calculated after the two flag probabilities have been measured.
+
+<a id="hub-probe-native-choi-fixed-delay-optimum"></a>
+
+**What is the smallest worst-case error for a linear recovery at the same delay?** `ARGUED` Recover $1-M(s)$ for all delays by a finite fixed real linear combination $\sum_j c_jP_{u_j}(s)$ of axis flags. In the error model allowing a separate additive perturbation in $[-\varepsilon,\varepsilon]$ for each axis, the amplification is $\sum_j|c_j|$. Its minimum is $59/5$. For the full Poisson law the three functions $1-M(ks)$, $k=1,2,3$, are linearly independent. In a vanishing combination the first prime jump at $(\log2)/3$ forces the third coefficient to vanish. The jumps at $(\log2)/2$ and then $\log2$ force the other two coefficients to vanish in turn. Hence recovery requires the net harmonic weights to be $(1,0,0)$. [Single-axis weights and two-axis recovery](#hub-probe-native-choi-selecting-harmonics)
+
+The individual weights satisfy $a_1\le5/32$, $a_3\ge3a_1/5$ and $a_3\le1/9$. For the first bound maximize $E-9D$ on the triangle of axis squares. On its edges the maximum is $1/4$. At an interior stationary point the difference of the $i,j$ partial derivatives is $(r_j-r_i)(1-9r_k)$, so at least two coordinates coincide. On $(t,t,1-2t)$ the expression is $2t(1-3t)^2$, whose maximum on $[0,1/2]$ is $1/4$ (the interior critical points are $1/9$ and $1/3$). The second bound follows from $5a_3-3a_1=15D$. The third follows from $\sum r_j^3\ge1/9$.
+
+The positive coefficients must total at least $32/5$ to supply one unit of the fundamental. They contribute at least $3/5$ to the third harmonic, so the absolute sum of the negative coefficients must be at least $27/5$ to cancel it. The face- and body-diagonal combination attains both bounds. If the instrument can change the delay, the coordinate-axis reading $4P_i(s/2)$ also recovers $1-M(s)$ and incurs error at most $4\varepsilon$ with the delay calibrated exactly.
+
+## Reading a shared frame with three probes {#hub-common-frame-three-probes}
+
+<a id="hub-probe-native-complete-common-frame"></a>
+
+**Can both hands use one observation frame when a record contains half-turns and third-turns?** `MODEL` Write each projective unit rotor in real and imaginary components. Squared overlap $z=(\operatorname{Re}q)^2=1$ gives identity. The remaining native candidates are half-turns at $z=0$ and third-turns at $z=1/4$. Put their unoriented axis lines into $C,D$, respectively, merging coincident lines within each type. The three coordinate axes are unlabeled.
+
+`ARGUED` The whole record fits one Hurwitz frame under the following conditions. Distinct lines in $C$ are perpendicular. The collection $D$ passes the [pair and triple body-diagonal test](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-body-axis-shared-frame). Each mixed pair $a\in C,\ b\in D$ satisfies $(a\cdot b)^2=1/3$ for unit representatives. A cube gives these necessary conditions directly.
+
+Two coordinate axes fix their common perpendicular as the third. Each $b\in D$ has squared components $1/3$ along the first two and hence along the third. If two distinct body diagonals are available, orient representatives $b,c$ to have $b\cdot c=-1/3$. Take $u,v$ along the normalized sum and difference $b+c,b-c$, respectively, and put $w=u\times v$. Since $b=u/\sqrt3+\sqrt{2/3}\,v$ and $c=u/\sqrt3-\sqrt{2/3}\,v$, a unit line $a$ obeying both mixed constraints has $(a\cdot u)(a\cdot v)=0$. Substitution gives exactly the three lines
+$$
+u,\qquad (v+w)/\sqrt2,\qquad(v-w)/\sqrt2 .
+$$
+These are the coordinate axes of the cube fixed by those two diagonals. The triple test already puts all of $D$ into one tetrahedron, giving compatibility with the other diagonals. Finally, for just one mixed pair, project $b$ into $a^\perp$ and normalize the projection to $v$. The other two coordinate axes are $(v\pm a\times v)/\sqrt2$. With only one line, rotating the frame about it preserves the data. Thus any compatible pair of distinct lines already determines the full unlabeled coordinate triad.
+
+For bilateral transport $LqR^{-1}$, separate left and right calibrations permit applying the criterion independently to each list. When the apparatus uses one spatial change of frame for both hands, apply it to the union. For example, let the left half-turn have axis $i$ and the right half-turn have axis $(i+j)/\sqrt2$. Each hand separately admits a native frame. Their two half-turn axes have squared dot product $1/2$, excluding a shared native frame.
+
+<a id="hub-probe-native-acute-triple-frame-distance"></a>
+
+**How far must the three pairwise compatible axes move to fit one native frame?** `MODEL` Put the unit representatives with all three pairwise dot products $+1/3$ from the [three-axis test](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-body-axis-shared-frame) into the columns of $N$. Fit three unoriented body diagonals of a single rotated cube. Multiple axes may fit the same diagonal. Measure root mean square chord distance, minimizing over the sign of each representative. The minimum is
+$$
+\delta=\sqrt{2-\frac{2}{9}\left(2\sqrt2+\sqrt{21+4\sqrt{10}}\right)}
+       \simeq0.287049 .
+$$
+This threshold uses chord distances between unit direction vectors.
+
+`ARGUED` Fix the target columns and their signs in a matrix $D$. Expanding the squared distances reduces optimal alignment to maximizing the sum of three dot products. A singular value decomposition gives the orthogonal maximum $\|ND^{\mathsf T}\|_*$, the sum of its singular values. If the transformation reverses orientation, negating all three target representatives gives a proper rotation with the same score. Write $A=N^{\mathsf T}N=(2I+J)/3$ and $G=D^{\mathsf T}D$. The eigenvalues of $AG$ give the squared singular values.
+
+For three distinct target lines, the three dot products are either all negative or have exactly one negative entry. With all signs negative the two Gram matrices share eigenvectors, giving singular-value sum $(\sqrt5+4\sqrt2)/3$. With one negative pair, the difference of its two index vectors gives eigenvalue $8/9$. The other two eigenvalues have sum $7/3$ and product $40/81$, since $\operatorname{tr}(AG)=29/9,\ \det A=20/27,\ \det G=16/27$. The singular-value sum is $S=(2\sqrt2+\sqrt{21+4\sqrt{10}})/3>2.876$. With exactly two coincident target lines the rank is at most two and $\operatorname{tr}(AG)\le37/9$, so the sum is at most $\sqrt{74}/3<2.868$. If all three coincide the sum is at most $\sqrt5$. Maximizing over these cases gives $\delta^2=2-2S/3$. If the instrument's RMS chord error is strictly below $\delta/2$, the error neighborhoods of this triple and of the entire common-native-frame family are disjoint.
+
+<a id="hub-probe-native-cyclic-test-three-path-frames"></a>
+
+**Can an observer read the obstruction to a shared frame without an absolute direction reference?** `MODEL` Compare the [two triples with squared pair overlaps $1/9$](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-body-axis-shared-frame). The native triple has dot-product cycle $B=-1/27$ and the other has $B=+1/27$. In each trial apply the same uniformly random spatial rotation to all three axes. Choose each path's sense of rotation independently and fairly. Hold the frame and senses fixed within the trial and redraw them in the next trial. Each path acts on a spin through a third-turn.
+
+`ARGUED` Access to two paths gives the same joint channel law in both models. The two unoriented axes have the same angle, so a proper rotation can map one pair of lines to the other. The uniform frame absorbs that rotation and the independent senses absorb any sign changes of the representatives. Thus even repeated measurements of the two chosen paths have identical outcome laws when every classical branch visits at most two distinct labels in a trial. The argument uses the refreshed frame protocol.
+
+Use each path once on one of three maximally entangled spin pairs to produce three Choi states. In the scalar and imaginary quaternion basis state $j$ is $\frac12|0\rangle\pm\frac{\sqrt3}{2}|n_j\rangle$. Project each state onto the imaginary subspace. All three pass with probability $27/64$. The remaining product of pure axis states is insensitive to the separate representative signs. Let $V$ cyclically permute the three surviving qutrits and measure the projection $(I+V+V^{-1})/3$ onto its fixed subspace. Since $\langle V\rangle=B$, the joint probability of passing the filters and clicking in the fixed subspace is
+$$
+\frac{27}{64}\frac{1+2B}{3}=
+\begin{cases}
+25/192,& B=-1/27,\\
+29/192,& B=+1/27 .
+\end{cases}
+$$
+Only a known permutation of the three outputs is required for this readout. Independent repetitions distinguish the two proposed preparations through a click-rate gap of $1/48$. Keeping the frame fixed for calibration across trials would change what could be learned by observing two paths at a time.
+
+<a id="hub-probe-three-axis-helstrom"></a>
+
+**With the three probes fixed, which joint readout best distinguishes the signs of the axis cycle in three calls?** `MODEL` Keep the [cyclic-permutation experiment](#hub-probe-native-cyclic-test-three-path-frames). Both preparations have axes $a,b,c$ with pairwise absolute dots $1/3$. The cycles $B=(a\cdot b)(b\cdot c)(c\cdot a)=\pm1/27$ have equal priors. All three paths use one Haar-random spatial frame per trial, with an independent fair choice of rotation sense on each path. Each path acts once on a separately prepared maximally entangled spin pair. Averaging the senses removes the off-diagonal terms between the scalar and imaginary parts. All three Choi outputs pass their imaginary-subspace filters with probability $27/64$. Every other block contains at most two axes and has the same state under both hypotheses.
+
+`ARGUED` On three passes, measure total angular momentum $J$ of the three spin-one axis states and their symmetry under permutations of the slots. Choose axis representatives so that all three dots equal $\operatorname{sgn}(B)/3$. Every slot permutation now corresponds to an orthogonal frame transformation, with a simultaneous axis reversal if its determinant is negative. Both averaged states therefore commute with $SO(3)$ rotations and $S_3$ permutations. Coupling three spin-one representations gives multiplicities $1,3,2,1$ at $J=0,1,2,3$. Symmetric cubic tensors contain $J=3$ and one $J=1$, and alternating tensors give $J=0$. Each remaining $J$ carries one two-dimensional standard representation of the permutations. Each of the five joint sectors occurs once, so each averaged state is scalar on each sector.
+
+| Permutation symmetry | $J$ | Dimension | Sector probability given three passes |
+|---|---:|---:|---|
+| Symmetric | 3 | 7 | $1/5-B/15$ |
+| Symmetric | 1 | 3 | $1/45+2B/5$ |
+| Alternating | 0 | 1 | $1/9+B/3$ |
+| Mixed | 1 | 6 | $1/9-B$ |
+| Mixed | 2 | 10 | $5/9+B/3$ |
+
+The symmetric and alternating averages of the six permutation expectations give the total weights $(1+1/3+2B)/6$ and $(1-1/3+2B)/6$. To separate the $J=1$ sectors write $v_1=(b\cdot c)a,\ v_2=(c\cdot a)b,\ v_3=(a\cdot b)c$. Pairing a vector with the metric tensor $\delta$ in the three possible slots gives three embeddings into $J=1$. Their Gram matrix on the slot index has diagonal entries three and off-diagonal entries one. Projection with its inverse $I/2-\mathbf1\mathbf1^\mathsf T/10$ gives total weight $\sum_i\|v_i\|^2/2-\|\sum_i v_i\|^2/10$, of which the symmetric part is $\|\sum_i v_i\|^2/15$. Substituting $\|\sum_i v_i\|^2=1/3+6B$ gives the table.
+
+`CERT` The optimal click for $B>0$ requires all three passes and one of symmetric $J=1$, alternating $J=0$, or mixed $J=2$. These are exactly the sectors with larger weight under the positive-cycle hypothesis. A tie on an uninformative output can always be decided in favor of the negative cycle. The unconditional click rates for $B<0,B>0$ are $263/960,295/960$, giving equal-prior success **$31/60$**. The best decision from the previous cyclic projection gives $49/96$, a difference of $1/160$. Selecting the larger likelihood on each sector attains the Helstrom bound on these three fixed Choi outputs. A numerical check integrated over $7\times4\times7$ Euler rotation nodes and diagonalized the difference of the two $27$-dimensional axis states directly. In table order the eigenvalues were $-2/2835,4/405,2/81,-1/81,1/405$, with the displayed sector dimensions as multiplicities.
+
+<a id="hub-probe-native-redrawn-frame-three-path-law"></a>
+
+**Can a three-path readout identify the intrinsic axis cycle if the paths sometimes use different observation frames?** `MODEL` Randomly partition the three labels of the [cyclic experiment](#hub-probe-native-cyclic-test-three-path-frames). Draw independent uniform spatial rotations for the blocks and apply the same rotation to all paths within each block. The three rotation senses are independent and fair, and trials use fresh preparations. Before any frame changes the pairwise squared axis overlaps are $1/9$ and the intrinsic cycle is $b_0=\pm1/27$. Write $a$ for the probability of a single block, $r_{ij}$ for the probability that $i,j$ share a block, and $R=\sum_{i<j}r_{ij}$.
+
+`ARGUED` Let $P_i$ project onto the rotated axis line. The pair overlap is $1/9$ in a shared frame and averages $1/3$ in independent frames, giving mean $1/3-2r_{ij}/9$. For a single block, exactly one shared pair, and three separate blocks, the conditional means entering $B=\mathbb E\operatorname{tr}(P_1P_2P_3)$ are $b_0,1/27,1/9$, respectively, since an independently uniform axis has $\mathbb E P_i=I/3$. The three weights are $a,R-3a,1-R+2a$. Thus
+$$
+27B-3+2R=(3+27b_0)a .
+$$
+
+An exact ambiguity follows. Take a native triple with $b_0=-1/27$ and put half the mass on a single block and half on three separate blocks. For the triple with $b_0=+1/27$, give the single block and each of the three partitions with one shared pair weight $1/4$. Both laws give $r_{ij}=1/2$ and $B=1/27$. In fact they agree on all joint data from one ordinary use per slot. Independent senses remove the scalar-to-imaginary cross terms from each Choi state. Blocks of the averaged joint Choi state then contain only fixed factors and the corresponding subset moments $\mathbb E\bigotimes_{i\in S}P_i$. Each moment is rotationally invariant and has an even number of real coordinate indices, making it reflection invariant too. Orthogonally invariant tensors are spanned by pairings of indices. For at most three projectors, contracting any pairing gives a constant, a pair overlap or a three-axis cycle, since each projector has two indices. The two moment tensors agree against every such pairing, hence the blocks coincide. [Orthogonal integration and pairings, Collins and Śniady](https://arxiv.org/abs/math-ph/0402073)
+
+If the same partition law can be applied to a known native reference triple, it supplies $a=(27B_{\rm ref}-3+2R)/2$. For $a>0$ the sample gives $b_0=((27B-3+2R)/a-3)/27$. This calibration requires independent justification that the partition protocol transfers to the reference. Equal pair marginals alone leave $a$ undetermined. For $a=0$ every frame contains at most two of the three axes, and the full joint data of both reference and sample are independent of the intrinsic cycle.
