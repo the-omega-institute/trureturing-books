@@ -934,6 +934,20 @@ When endpoint axis labels are retained, the broken route conditioned on $u=i$ tu
 
 Suppose instead that each trip uses a fresh single spin, with only classical memory between trips, and a direct route must never raise a false alarm. The greatest probability of flagging a broken protocol is then $1-(2/3)^k$. For a pure input with Bloch vector $r$ and disclosed endpoint axis $a$, projection onto the state orthogonal to the direct output detects the broken route with probability $(1+r_a^2)/4$. The fresh endpoint average is $1/3$. Every measurement effect with zero probability on the direct output is bounded by this projection. Applying this bound at every history still possible under the direct protocol leaves a miss probability of at least $(2/3)^k$. Repeating the projection attains equality.
 
+<a id="mirror-arc-native-unread-two-step-signs"></a>
+
+**How well can an observer recover the signed endpoint when some intermediate readings are missing?** `MODEL` Draw each step independently and uniformly from the [twelve positive representatives](#mirror-native-subdivide-one-law), multiply on the right in travel order and start at $1$. A frame measurement identifies $g$ and $-g$. If every intermediate frame is saved, consecutive readings $a,b$ give the quotient increment $a^{-1}b$. Its prescribed positive representative is unique, so multiplying these representatives recovers the full sign.
+
+`ARGUED` Now omit one frame between two steps, retaining the boundary frames of the pair. Given the quotient product $h$, there are $12$ equally probable increment pairs. Let $c_h$ count the pairs multiplying to the positive representative of $h$. Quaternion multiplication gives the following multiplicities:
+$$
+\begin{array}{c|rrrr}c_h&5&7&9&11\\\hline
+\#\{h\}&1&6&4&1
+\end{array}
+$$
+All $h$ are equally probable. The optimal sign guess therefore succeeds with probability $\sum_h\max(c_h,12-c_h)/144=2/3$. A missing midpoint already leaves the terminal sign ambiguous on individual trials.
+
+Suppose $k$ disjoint two-step blocks each lose their midpoint and every other boundary is recorded. Given the quotient increments $h_j$, the block signs are conditionally independent. Relative to the product of the selected positive representatives, the conditional mean of the final sign is $\prod_{j=1}^{k}\frac{2c_{h_j}-12}{12}$. The table gives a mean absolute conditional bias of $1/3$ for one block, and quotient increments on disjoint blocks are independent. The optimal endpoint sign guess thus succeeds with probability exactly $(1+3^{-k})/2$. The sampling rule is known. The loss quantified here comes solely from the deleted midpoint records.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
