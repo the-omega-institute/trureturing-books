@@ -177,8 +177,8 @@ def native_probe_ranks(gates):
     assert 181 * (SPIN_A[0]*SPIN_B[1] - SPIN_A[1]*SPIN_B[0]) == -19 * 575761
 
 
-def invisible_pairing():
-    """Check identical signed scans for every input spin, with disjoint reversed laws."""
+def invisible_pairing_masses():
+    """Verify the balanced, zero-skew table and return its positive cell masses."""
     if not __debug__:
         raise RuntimeError("Certificate checks require standard Python execution.")
     ctx.prec = 192
@@ -213,6 +213,12 @@ def invisible_pairing():
     weights = address_weights_660()
     masses = [sum(arb(reduced[k, count+i]) * weights[i] for i in range(64)) for k in range(count)]
     assert min(masses) > arb('0.0000000384')
+    return masses
+
+
+def invisible_pairing():
+    """Original calibrated contrast of the all-spin invisible reversal witness."""
+    masses = invisible_pairing_masses()
     left, right = outputs(SPIN_A), outputs(SPIN_B)
     contrast = sum(mass * sum(a*b for a, b in zip(left[i], right[j]))
                    for mass, (i, j) in zip(masses, INVISIBLE_SUPPORT)) / COST_DEN
