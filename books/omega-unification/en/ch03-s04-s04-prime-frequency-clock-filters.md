@@ -186,6 +186,69 @@ The ternary transport and rational fidelity kernel in *Omega Math* §1.3 have th
 Can both localization windows and the counting window have half-bandwidth strictly below $\log13$ while certifying the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$? In that bandwidth the prime sum can use at most $2,3,4,5,7,8,9,11$.
 :::
 
+::: {.example #ex-ou-two-zero-window-prime-certificate title="Distinguishing a double zero from two simple zeros with prime powers"}
+The preceding example uses windows of compact Fourier support to locate two zeros separately. A count of two in a single window can come from two simple zeros or one double zero. At the centroid, a double zero puts both contributions at the peak of the Poisson kernel. A split pair lowers both contributions.
+
+`ARGUED` Let $W=[a,b]$ and suppose the positively oriented rectangle $R=[1/4,3/4]\times iW$ has no zeros on its boundary. Take $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$, set $z=(s-1/2)/i$, and define
+
+$$
+P_j=\frac{1}{2\pi i}\oint_{\partial R}z^j\frac{\xi'(s)}{\xi(s)}\,ds .
+$$
+
+The analytic extension of $\xi/\zeta$ is holomorphic and nonvanishing on the rectangle, so the integral can use $\zeta'/\zeta$. The frozen classical RH places the nontrivial zeros on the critical line [@thm-ou-ch03-imported-rh]. Each residue counts analytic multiplicity. If $P_0=2$, list the ordinates as $\gamma_1\le\gamma_2$ with repetitions, so that $P_j=\gamma_1^j+\gamma_2^j$. Write $m=P_1/2$ for the centroid and obtain the centered moment $M_2(c)$ by replacing $z^2$ with $(z-c)^2$. The two-by-two moment determinant is the squared gap.
+
+$$
+\begin{aligned}
+D&=2P_2-P_1^2=(\gamma_2-\gamma_1)^2,\\
+D&=2M_2(c)-4(m-c)^2 .
+\end{aligned}
+$$
+
+For $h>1/2$, set $s=1/2+h+ic$ and $K_h(x)=h/(h^2+x^2)$. The points $s$ and $1-\bar s$ are both zero-free for $\xi$. Subtract their normalized logarithmic derivatives to cancel the constant. The functional equation and conjugation make the left side $2\operatorname{Re}(\xi'/\xi)(s)$, and each critical-line zero contributes $2K_h(c-\gamma)$ per copy. Put $Q(c)=\operatorname{Re}(\xi'/\xi)(s)$ and let $B(c)$ be the sum of the kernels at zeros outside the window. Then $U(c)=Q(c)-B(c)$ consists of the two in-window terms. [Frozen normalized resolvent with its nonvanishing hypothesis](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+At the centroid, $U(m)=2h/(h^2+D/4)$. Write $E_h(c)=2/h-U(c)$ for the deficit. Then $D=4h^2E_h(m)/U(m)\ge 2h^3E_h(m)$. The offsets are symmetric at the centroid, so $U'(m)=0$, and $|K_h''|\le 2/h^3$. Moving the probe to $c$ costs at most $2|c-m|^2/h^3$ in the lower bound for the deficit. The count, a centroid bracket, an upper bound on the total reading, and a lower bound on the exterior contribution thus suffice to test for a positive gap.
+
+A second reading uses the stationary point $t_*$ between the zeros. The function $f(t)=\xi(1/2+it)$ is real on the real axis. The same resolvent gives $(\log|f|)''=-\sum_\gamma m_\gamma/(t-\gamma)^2<0$ between zeros, where $m_\gamma$ is analytic multiplicity. Between the two distinct zeros the derivative of $\log|f|$ falls from positive infinity to negative infinity, so $f'$ vanishes exactly once there. For a double zero take $t_*$ to be that zero, which also satisfies $f'(t_*)=0$. The deficit $E_h(t_*)$ is the sum of the two terms $|\gamma_j-t_*|^2/[h(h^2+|\gamma_j-t_*|^2)]$, positive for a split pair and zero for a double zero. The bracket for $t_*$ costs at most $2\sup|K_h'|$ times its radius.
+
+`CERT` Take $W=[111.02,111.88]$. Along the bottom, right, top and left edges, the net signed crossings of the positive real ray by $\zeta$ are $(0,1,0,1)$. Each of the open subwindows $(111.029,111.030)$ and $(111.874,111.875)$ has count one, so both zeros are simple and
+
+$$
+\frac{44521}{62500}<D<\frac{178929}{250000},
+\qquad |m-111.45|<\frac{1}{400}.
+$$
+
+The exterior window $[114,115]$ has count one. To bracket $t_*$, evaluate $(\log|f|)'$ at $111.372723$ and $111.372724$, where it is positive and negative respectively. Both test points lie between the two subwindows. Substituting the brackets for the roots and the stationary point directly gives $0.642<E_{3/4}(t_*)<0.645$. The same contour method gives count two in the comparison window $[14,22]$, with one zero each in $(14.134,14.135)$ and $(21.022,21.023)$.
+
+At $h=3/4$ one has $\operatorname{Re}(s)=5/4$, where the logarithmic derivative of the Euler product converges absolutely. With $\psi=\Gamma'/\Gamma$, the prime-power calculation is
+
+$$
+\begin{aligned}
+Q(c)&=A(c)-\sum_{p^k\ge 2}(\log p)\,p^{-5k/4}\cos(ck\log p),\\
+A(c)&=\operatorname{Re}\left(\frac1s+\frac1{s-1}
+                 -\frac{\log\pi}{2}+\frac{\psi(s/2)}2\right).
+\end{aligned}
+$$
+
+A sieve gives $23150$ genuine prime powers through $X=2^{18}$. At $c=111.45,111.375$, the partial sums lie in $(-0.867193,-0.867192)$ and $(-0.863730,-0.863729)$ respectively, and $A(c)<1.438$ at both centers. Use $\sum_{n<j\le 2n}\Lambda(j)\le\log\binom{2n}{n}\le2n\log 2$ on successive dyadic intervals to bound the absolute tail by $2(\log 2)X^{-1/4}/(1-2^{-1/4})<0.385071$.
+
+- **Centroid reading.** At $c=111.45$ we get $Q(c)<2691/1000$. The exterior zero gives $B(c)\ge K_h(115-c)=150/2633$, with every other exterior term nonnegative. Subtracting $1/33750$ for the centroid offset gives $D>11590063/421280000$. This step uses the in-window count, the centroid bracket and one exterior zero as spectral inputs.
+- **Stationary-point reading.** At $c=111.375$ we get $Q(c)<336/125$ and $B(c)\ge48/877$, with $|c-t_*|<1/200$. Since $2\sup|K_{3/4}'|=4/\sqrt3<7/3$, we obtain $E_{3/4}(t_*)>8/3-336/125+48/877-7/600=19059/877000>1/50$.
+
+The replay uses $38$-digit interval arithmetic. The contours use Euler–Maclaurin with $N=128$ and $16$ correction terms, with periodic Bernoulli remainder less than $10^{-19}$. Cauchy's estimate on disks of radius $1/8$ bounds the derivative remainder at the stationary-point probes. Bisect each edge until the image of each segment under $\zeta$ lies in an open half-plane excluding zero. Check the endpoint imaginary signs on segments that may cross the positive real ray. Compute $\psi$ from the differentiated Stirling expansion with its periodic Bernoulli remainder after shifting right by $32$, then use the recurrence to shift back. [Replay program](../assets/two-zero-window-certificate.py) · [mpmath 1.3.0](https://pypi.org/project/mpmath/1.3.0/)
+
+`ARGUED` For any rational window whose boundary is already known to be zero-free, a finite Dirichlet sum plus the pole term gives refinable enclosures for $\zeta$ and $\zeta'$ in $\operatorname{Re}(s)>0$. Comparing term by term with $\int_N^\infty x^{-s}dx$ bounds the remainder for $\zeta$ by $|s|N^{-\sigma}/\sigma$, where $\sigma=\operatorname{Re}(s)$. Differentiation uses $x^{-\sigma-1}(1+|s|\log x)$ in the remainder integral. Subdivision on the compact contour bounds the denominator away from zero and allows the moment integrals to be refined. Whenever $D>0$, the enclosures eventually give a positive rational lower bound.
+
+Finite-tolerance local readings have a quantitative limitation. The even quartics $((t-2)^2-r^2)((t+2)^2-r^2)$ have count two in $W_0=[7/4,9/4]$, a zero-free boundary and centroid $2$ for all $0\le r\le1/8$, with $D=4r^2$. The centered second difference bounds the change in the two-term Poisson sum from $r=0$ by $2r^2/h^3$, uniformly in $c$. For $h=3/4$ and $r=1/128$, this gives $D=1/4096$ and a reading difference of at most $1/3456$. Smaller positive $r$ allow a split pair and a double zero to agree within any fixed positive tolerance in this model. The actual $\zeta$ spectrum must also satisfy its full prime-power identity.
+
+On the real projective line, $\operatorname{spread}([h:\sqrt D/2],[1:0])=hE_h(m)/2$. The exact separation of AXIOM-Ω Law II applies on a carrier equipped with the specified symmetric rational fidelity. If $\sqrt D/(2h)$ could be certified to be rational with reduced denominator at most $H$, every nonzero gap would satisfy $D\ge4h^2/H^2$. [OMEGA MATH on Law II and rational fidelity](https://github.com/the-omega-institute/trureturing-books/blob/f01ebf6407a2948f4020e2b08c726403648d2dc1/books/omega-math/en/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega)
+
+`MODEL` Use the preceding example's Cayley angle, fixed orthogonal axes and directed unit projection. Replacing the ordinates by the subwindow midpoints changes the projection by less than $8.1\times10^{-8}$. For each angle divide the half-width $0.0005$ by the square of the lower endpoint plus $1/4$, then replace the rotation factors one at a time. This bound covers ordinate substitution. Shared and independent draws require specified probabilities and joint preparations. The S-arc clock, Hopf projection and bilateral gates each use their own transport and calibration conditions. The directed distinction in the half-turn example concerns its specified readout.
+:::
+
+::: {.problem #prob-ou-two-zero-window-gap-promise title="A positive gap promise for actual two-count windows"}
+Given any rational window $W$ certified to have a zero-free boundary and count two with multiplicity, can the arithmetic of the actual $\zeta$ function certify a rational $\eta(W)>0$ in finite time with $D=0$ or $D\ge\eta(W)$, including when $D=0$? A verifiable rational denominator bound for the normalized half-gap of the actual ordinates remains open.
+:::
+
 A linear transport equation can retain information that a sum of tangent increments loses. On each accepted ordinate of the label-erased gate, set $\theta=\omega\gamma/2$. Take two unit quaternions $U=\cos\theta+\mathbf n\sin\theta$ and $V=\cos\theta+\mathbf k\sin\theta$ with fixed unit imaginary axes. Their separate traces in the defining complex representation depend only on $\theta$. Their ordered product $K=UVU^{-1}V^{-1}$ also probes $c=\mathbf n\cdot\mathbf k$. Quaternion multiplication gives $1-\operatorname{Re}K=2(1-c^2)\sin^4\theta$. Treating the four tangent increments as an ordinary sum gives zero for every choice of axes. Multiplication on the left by a fixed quaternion, however, is a linear map on four real coordinates, and ordered composition reproduces the exact result.
 
 Writing $m_j=\mathbb E[e^{ij\omega\gamma}\mid\mathrm{accepted}]$, the mean loop deficit is $(1-c^2)(3-4\operatorname{Re}m_1+\operatorname{Re}m_2)/4$. Parallel axes give zero. For orthogonal axes the mean lies between $0.74799$ and $0.74801$. The prime $2$ contributes between $-0.00201$ and $-0.00199$ to that mean through the second harmonic. This `CERT` bound uses the full zero spectrum filtered by the four-factor gate. The two transport axes and the loop observable are additional `MODEL` choices. The separate clock spectra leave their relative orientation undetermined.
@@ -865,77 +928,12 @@ Restoring the length scale $L$, the largest required phase gradient on the catal
 
 ## Prime-power crossings in experiments with two delays {#prime-filter-two-delay-crossing}
 
-<a id="filter-two-delay-inverse-leg-prime-diagonals"></a>
-
-**Which prime powers are visible when two arc delays share one signed zero?** `MODEL` Fix the angle $\beta$ between the oriented axes and put $K=\sin^2\beta$. Each trial uses the same signed ordinate $\gamma$ on angles $s\gamma,t\gamma$ with the centered width-one Poisson law, $M(v)=\mathbb E\cos(v\gamma)$ and $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ counting multiplicities. For the signed order overlap $r=\operatorname{tr}((AB)^\dagger BA)/2$, the quaternion product gives $1-r=2K\sin^2(s\gamma/2)\sin^2(t\gamma/2)$. Hence
-$$
- R(s,t)=1-\mathbb E r=\frac K4\{2-2M(s)-2M(t)+M(s+t)+M(s-t)\}.
-$$
-This population quantity can be calibrated using only endpoint probabilities if inverse access and a parallel-axis reference are available. In each of the two preparations measure both Bell returns for $AB$ and $AB^{-1}$. Subtract the sum for angle $\beta$ from the sum for parallel axes. The term $\mathbb E[\cos(s\gamma)\cos(t\gamma)]$ cancels since the joint spectral law and delays match, and the parallel order overlap is one. [Inverse leg and the signed overlap](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-inverse-leg-calibrates-order)
-
-`ARGUED` Put $u=s+t$, $v=s-t$ and $D_hf(z)=f(z+h)-2f(z)+f(z-h)$. At four corners form $B_h=\sum_{i,j=\pm1}ijR(s+ih/2,t+jh/2)$. Exactly
-$$
- B_h=\frac K4\{D_hM(u)-D_hM(v)\}.
-$$
-For $s,t>0$ and $v\ne0$, the limit of $4B_h/(Kh)$ at $K>0$ is $J(u)-J(v)$, where $J(z)=\Lambda(n)/(Z\sqrt n)$ at $|z|=\log n$ for a prime power $n$ and $J(z)=0$ at other nonzero arguments. Reflection gives the same right-minus-left derivative jump at negative arguments. Thus the two diagonal families have opposite signs in the mixed reading. At the crossing $u=\log4$, $v=\log2$ the result is $(1/2-1/\sqrt2)\log2/Z<0$. At $u=\log3$, $v=\log2$ it is positive since $\log3/\sqrt3>\log2/\sqrt2$. Only atoms in the two diagonal arguments survive this limit. The smooth pole and archimedean terms give zero after division by $h$ away from zero delay. At equal positive delays, $v=0$ and $D_hM(0)/h=Z^{-1}\log h+O(1)$. The shared-spectrum normalized reading then diverges to $+\infty$. For parallel axes $R$ vanishes. [Width-one explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-<a id="filter-two-delay-two-delay-shifted-prime-crossing"></a>
-
-**Can the two diagonal contributions be measured separately at their crossing?** `ARGUED` Use the calibrated square $B_h(s,t)$ and $K>0$ from the [two-delay experiment](#filter-two-delay-inverse-leg-prime-diagonals). Start at interior delays $s,t>0$ with $u=s+t$, $v=s-t\ne0$. Center the first square at $(s+h,t-h)$, retaining $u$ and moving $v$ to $v+2h$. The window for the competing argument now lies on the single side $[v+h,v+3h]$. For small $h$ it contains no atom and the one-sided second derivative stays bounded there. Thus $4B_h(s+h,t-h)/(Kh)\to J(u)$. Centering the other square at $(s+h,t+h)$ instead moves $u$ to $u+2h$ while retaining $v$, giving $4B_h(s+h,t+h)/(Kh)\to-J(v)$. These two settings isolate both strengths when both original lines contain a prime power. For a mixture in which a fixed fraction $\lambda$ of trials share the ordinate and the rest draw the two ordinates independently from the same law, these limits acquire a factor $\lambda$. The independent response is $K(1-M(s))(1-M(t))/2$. Its four-corner product of first differences is $O(h^2)$ since $M$ is locally Lipschitz at positive $s,t$, also at a prime-power corner. Calibration uses the same mixture in the reference.
-
-There is a different behavior at $s=t>0$. The full width-one spectrum gives $D_hM(0)/h=Z^{-1}\log h+O(1)$ as $h\downarrow0$, from $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$. For the shared preparation the unshifted normalized square therefore diverges to $+\infty$. To read the finite jump at $u=2s$, use the center $(s+\sqrt h,t-\sqrt h)$, which is interior for small $h$. Now $v=2\sqrt h$ and the local explicit formula gives $M''(v)=O(1/v)$ on the positive side near zero. Consequently $|D_hM(2\sqrt h)|/h=O(\sqrt h)$ and the measured limit is $J(2s)$. If either physical delay is exactly zero then $R(s,0)=R(0,t)=0$. An interior four-corner protocol requires positive delays so both signs of the offsets are available. These limits are population statements. [Local logarithmic term](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
-
-<a id="filter-two-delay-two-delay-prime-noncancellation"></a>
-
-**Can the unshifted response cancel exactly at an interior prime-power crossing?** `ARGUED` For the shared, width-one law and nonparallel axes let $u=\log n$, $|v|=\log m$ in the [mixed square](#filter-two-delay-inverse-leg-prime-diagonals), with $n=p^a$ and $m=q^b$ prime powers. Positive $s,t$ imply $u>|v|$, hence $n>m$. The two atom strengths are distinct. For $p=q$ this follows from the strict decrease of $\log p/\sqrt{p^a}$ in $a$. For distinct primes, equality would give $\alpha=\log p/\log q=\sqrt{p^a/q^b}$. The logarithm ratio is irrational by unique prime factorization. The square root would make it algebraic, so the Gelfond–Schneider theorem would make $q^\alpha$ transcendental, whereas $q^\alpha=p$. Thus the signed population limit $J(u)-J(v)$ is nonzero at every such crossing. [Schneider, *Transzendenz von Potenzen*](https://doi.org/10.1515/crll.1935.172.65)
-
-There is no positive uniform gap for this exact distinction. With $n=2^{a+1}$ and $m=2^a$ the limit equals $(1/\sqrt2-1)\log2/(Z\sqrt{2^a})$, which tends to zero. With a bounded catalogue of possible prime powers, evaluating the finite list of differences by refining logarithm and square-root intervals terminates with a positive separation for each pair. In addition to that population separation, the four-corner measurement has a finite-step and a probability-estimation error.
-
-<a id="filter-two-delay-two-delay-neighbor-prime-resolution"></a>
-
-**How close can two known prime-power locations be when only a finite zero catalogue is measured?** `ARGUED` Use the four-corner reading $B_h$ with $K=\sin^2\beta>0$, a common signed zero on both legs, and width-one pair weights $2/(1+\gamma^2)$. Keep a fixed prefix ending at height $H$, having mass $Z_H$ and normalized cosine mean $M_H$. Calibrate both $Z_H$ and the center difference $M_H(u)-M_H(v)$ from the same catalogue. Let $u=s+t$, $v=s-t>h>0$ and $u-v>h$, so that all four physical delays stay positive. Define
-$$
- W_h(y)=\sinh\big((h-|y|)_+\big),\qquad
- I_h(x)=\int_{-h}^h W_h(y)\left(2\cosh((x+y)/2)-\frac{e^{-(x+y)/2}}{1-e^{-2(x+y)}}\right)\,dy.
-$$
-The corrected reading is
-$$
- T_H(u,v)=
- \frac{Z_H\{4B_h/K-2(\cosh h-1)(M_H(u)-M_H(v))\}+I_h(u)-I_h(v)}{\sinh h}.
-$$
-The [frozen critical-line theorem](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) places every nontrivial zeta zero on the critical line. Including all signed ordinates with multiplicity, integrating the explicit formula against $W_h$ gives $T_\infty=\sum_{m\ge2}a_m[W_h(\log m-u)-W_h(\log m-v)]/\sinh h$ with $a_m=\Lambda(m)/\sqrt m$. Thus the archimedean background is removed at finite width. A bound $U_H\ge Z-Z_H$ on the unobserved mass gives
-$$
- |T_H-T_\infty|\le\frac{4(1+\cosh h)U_H}{\sinh h}.
-$$
-Indeed each unnormalized omitted cosine sum is bounded by $U_H$, and the weights $1,-2\cosh h,1$ occur at each of the two diagonal centers. Using unnormalized sums avoids any assumption about the average phase of missing ordinates. [Calibrated mixed square](#filter-two-delay-inverse-leg-prime-diagonals) · [Finite-width explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
-
-Choose the reference band $[v-h,v+h]$ free of prime powers in log coordinates. Center two measurements at $x_1=\log n_1$, $x_2=\log n_2$, distance $d>0$ apart, and require the union of their bands to contain only those two candidate locations. Their full responses are $a_1+\rho a_2,\rho a_1+a_2$, where $a_i=a_{n_i}$ and $\rho=W_h(d)/\sinh h$. The inverse has maximum row sum $1/(1-\rho)$. If each raw Bell probability has absolute error at most $\epsilon$, four probabilities per corner and four corners give an additional error at most $64Z_H\epsilon/(K\sinh h)$ per corrected reading. Hence each inferred strength has error at most
-$$
- E=\frac{4(1+\cosh h)U_H+64Z_H\epsilon/K}{\sinh h\,(1-\rho)}
-$$
-with exactly calibrated delays, center differences and background integrals. Add any independently bounded errors in the two corrected readings before applying the inverse row sum. To distinguish zero from a strength at least $a_{\min}$ at a known site, $2E<a_{\min}$ suffices. When $0<d<h$, the denominator is $\sinh h-\sinh(h-d)$, asymptotic to $d\cosh h$ as $d\downarrow0$ at fixed $h$. This quantifies the loss of precision for overlapping bands.
-
-<a id="filter-two-delay-two-delay-primes-thirty-one-thirty-two"></a>
-
-**Can the finite catalogue distinguish the adjacent signals from $31$ and $32=2^5$?** `CERT` Use the [two-window estimator](#filter-two-delay-two-delay-neighbor-prime-resolution) with perpendicular axes, reference $v=0.5$, half-width $h=0.05$, measurement centers $x_1=\log31$, $x_2=\log32$, and absolute error at most $10^{-5}$ in each raw Bell probability. The windows overlap because $\log(32/31)<h$. The neighboring prime powers outside their union are $29$ and $37$, and the reference band is empty. Here $0.36489<\rho<0.36490$, so each window includes over one third of the other atom's strength. The [frozen critical-line theorem](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) identifies the full signed-ordinate spectrum in the explicit-formula and tail comparison. The two full-spectrum strengths are respectively $\log31/\sqrt{31}>0.61676$ and $\log2/\sqrt{32}>0.12253$.
-
-| Retained positive ordinates, with their conjugates | Upper bound on omitted mass | Bound $E$ per inferred strength |
-|---:|---:|---:|
-| $10142$ | $0.000270596$ | $0.06911$ |
-| $100000$ | $0.000048200$ | $0.01308$ |
-
-Use the tabulated heights with radius $3\cdot10^{-9}$, sum their pair weights with outward rounding, and take $U_H=0.04614-\inf Z_H$. The last positive heights are approximately $9998.85$ and $74920.83$. To check the direct finite-catalogue prediction, put $C_H(x)=2\sum_{\gamma>0}^{H}w_\gamma(\cos(h\gamma)-\cosh h)\cos(x\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. At each center evaluate $(C_H(x)-C_H(v)+I_h(x)-I_h(v))/\sinh h$ and invert the two-by-two matrix. Bound each background integral by dividing $[-h,h]$ into 512 equal closed cells, enclosing its integrand on each and summing the cell widths times these enclosures. For the $100000$-pair prefix the resulting zero-noise strengths lie in $(0.61462,0.61868)$ and $(0.12051,0.12459)$. For measured $B_i$ use the matrix $A$ with diagonal entries one and off-diagonal entries $\rho$. Calibrate its inverted additive offset by taking the midpoint of each component of $A^{-1}(I_h(x_i)-I_h(v)-2(\cosh h-1)(F_i-F_v))_i/\sinh h$, where $F_i=\sum_{0<\gamma\le H}w_\gamma\cos(x_i\gamma)$ and $F_v$ uses $v$. The same 512-cell interval calculation gives radius below $0.002034$ per component. For the measured part use the midpoint of $Z_H$ in $4Z_H A^{-1}(B_i)_i/\sinh h$. Its resulting calibration error is below $4.4\cdot10^{-9}$, since $|B_i|\le4+16\epsilon$. Together with $E$, total uncertainty is below $0.0152$. Within this calibrated two-site response model, a threshold of $0.061$ separates an empty site from either stated strength. [Odlyzko's zero table and accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Complete Poisson mass bound](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-native-paired-heights-at-log-four)
-
-<a id="filter-two-delay-two-delay-common-reference-height"></a>
-
-**Can a shared reference lower the required cutoff?** `ARGUED` Both [overlapping windows](#filter-two-delay-two-delay-neighbor-prime-resolution) subtract the same reference $v$. Write the omitted spectral contributions at the two centers and at $v$ as $e_1,e_2,e_v$, each of magnitude at most $C=2(1+\cosh h)U_H/\sinh h$. The first reconstructed strength has tail error $(e_1-\rho e_2-(1-\rho)e_v)/(1-\rho^2)$, and the other interchanges the two centers. The sum of the three absolute numerator coefficients is two. Keeping the original allowance for the separately measured raw probabilities gives the sharper per-strength bound
-$$
- E_{\rm ref}=\frac{4(1+\cosh h)U_H}{\sinh h(1-\rho^2)}
-             +\frac{64Z_H\epsilon}{K\sinh h(1-\rho)}.
-$$
-The tail term gains a factor $1/(1+\rho)$ compared with treating both reference subtractions as separately variable.
-
-`CERT` With the [settings for $31$ and $32$](#filter-two-delay-two-delay-primes-thirty-one-thirty-two), take $U_H=0.04614-Z_H$. The displayed bound decreases strictly with $Z_H$. Substitution gives an affine function with negative slope. Using radius $3\cdot10^{-9}$ for each listed height, the bounds for the first $7877$ and $7878$ pairs lie respectively in $(0.06126878,0.06126880)$ and $(0.06126307,0.06126309)$. Half the smaller strength is $\log2/(2\sqrt{32})\in(0.06126613,0.06126614)$. Thus $7878$ pairs, ending at height approximately $8041.48509$, are the first prefix to satisfy this particular sufficient inequality with exact background and center calibration. The margin there is about $0.000003$. At $10142$ pairs the bound is below $0.050880$, allowing a further $0.01038$ of per-strength calibration error while staying below half the smaller strength. The underlying zero locations and the two mixed-square windows are identical in these comparisons.
+- <a id="filter-two-delay-inverse-leg-prime-diagonals"></a> [Which prime powers are visible when two arc delays share one signed zero?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-inverse-leg-prime-diagonals)
+- <a id="filter-two-delay-two-delay-shifted-prime-crossing"></a> [Can the two diagonal contributions be measured separately at their crossing?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-shifted-prime-crossing)
+- <a id="filter-two-delay-two-delay-prime-noncancellation"></a> [Can the unshifted response cancel exactly at an interior prime-power crossing?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-prime-noncancellation)
+- <a id="filter-two-delay-two-delay-neighbor-prime-resolution"></a> [How close can two known prime-power locations be when only a finite zero catalogue is measured?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-neighbor-prime-resolution)
+- <a id="filter-two-delay-two-delay-primes-thirty-one-thirty-two"></a> [Can the finite catalogue distinguish the adjacent signals from $31$ and $32=2^5$?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-primes-thirty-one-thirty-two)
+- <a id="filter-two-delay-two-delay-common-reference-height"></a> [Can a shared reference lower the required cutoff?](ch03-s04-s09-s01-prime-jump-calibration.md#jump-measured-two-delay-common-reference-height)
 
 ## Locating two unknown prime-power responses {#prime-filter-locate-unknown-crossings}
 
