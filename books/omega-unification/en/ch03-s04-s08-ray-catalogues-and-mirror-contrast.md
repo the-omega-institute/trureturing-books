@@ -1094,6 +1094,18 @@ Any finite collection of rational timings has a common blind frequency. Taking $
 
 Let $m$ be a nearest integer to $k\alpha$, and let $\alpha'=(-1-\sqrt5)/2$ be its algebraic conjugate. Then $|(k\alpha-m)(k\alpha'-m)|=|m^2+km-k^2|\ge1$ and $|k\alpha'-m|\le\sqrt5 k+1/2<3k$. Hence $\|k\alpha\|\ge1/(3k)$, where $\|\cdot\|$ is distance to the nearest integer. Consecutive Fibonacci numbers satisfy $|\alpha-p/q|<1/q^2$, since for $q=F_n$ one has $|F_n\alpha-F_{n-1}|=\alpha^n<1/F_n$. For $k\le K$ it follows that $\|kp/q\|\ge1/(3k)-k/q^2>1/(4k)$. Using $|\sin(\pi x)|\ge2\|x\|$ gives $G_k\ge H/(\pi k^3)$. The laboratory timings are rational fractions of a half-run. Detectability near the top of the band still depends on the instrument's sensitivity at this gain.
 
+<a id="mirror-arc-complement-recovers-missing-phase-bin"></a>
+
+**When can a missing route record be recovered with its full terminal phase?** `MODEL` The [missing-arc question in §30.6](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch30-s06-information-generability-and-missing-arc-gaps.md) has a test in the [finite-bin common-endpoint experiment](#mirror-arc-finite-grid-three-turn-reconstruction). Pair every allowed first-axis time set $S$ with its complement $S^c=[0,T]\setminus S$. Both routes turn at the same times and spend half the run on each axis, with the two axes interchanged. Write the circle-valued dial reading as $z_S=e^{ib}\exp(i\lambda\int_0^T(2\mathbf1_S-1)d(t)\,dt)$, with the same history $d$ on each repetition. Here $b$ is a common unknown phase origin and $\lambda$ includes the speed factor and the dial orientation.
+
+`ARGUED` Complementing the time set reverses the sign of the integrand pointwise, so every pair satisfies $z_Sz_{S^c}=e^{2ib}$. If another complete pair $z_P,z_{P^c}$ and the missing route's partner $z_{S^c}$ survive, then
+
+$$
+z_S=z_Pz_{P^c}\,\overline{z_{S^c}} .
+$$
+
+This recovers the missing value directly on the circle even when phase wraps by a full turn. If each surviving record has angular error at most $\eta$, the triangle inequality for circle distance bounds the reconstructed error by $3\eta$. Measure each finite-bin setting and its complement. All original settings can then be recovered whenever at least one member of every pair and both members of at least one pair survive. Starting with the 64 settings of the 64-bin design gives at most 126 distinct settings because the first and last sliding half-windows already form a complementary pair. This reconstruction uses redundant observations with a single history and calibration. Removing a physical arc changes the evolution and requires checking the product identity for that new evolution.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
