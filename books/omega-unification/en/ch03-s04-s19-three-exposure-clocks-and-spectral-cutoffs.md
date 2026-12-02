@@ -115,6 +115,24 @@ In a hand derivation (`ARGUED`), how does the rank-five Ω comparison $(1+\Re q)
 
 A two-slot correlation can test whether a four-slot phase contrast comes from sharing draws within blocks. In a finite preparation example, let each phase factor $Z_j=e^{it\Gamma_j}$ at a fixed lag $t$ have law $\nu$, assigning probabilities $(33,3,2,1)/39$ to $(1,i,-1,-i)$, respectively. Write $Y_j=Z_j-\mathbb E_\nu Z$, $R=\Re\mathbb E[Y_1\overline{Y_2}]$, and $D=\Re\mathbb E[Y_1Y_3\overline{Y_2Y_4}-Y_1Y_2\overline{Y_3Y_4}]$. If the preparation first chooses a random partition and then shares one draw from $\nu$ within each block, with independent draws across blocks, enumerating the four-slot partitions gives $D\le\kappa R$ with $\kappa=492/1807$. Now take the joint law $\nu^{\otimes4}+(396/39^4)(\delta_i-\delta_1)^{\otimes2}\otimes(\delta_{-1}-\delta_1)^{\otimes2}$, where $\delta_z$ is the point mass at $z$. Summing over any slot removes the correction, so every three slots are mutually independent and $R=0$, yet $D=d=3168/39^4$. If the marginal mean is calibrated exactly and each uncentered complex phase mean used in the expansion has absolute error at most $d/100$, a threshold of $d/2$ separates the preparations. A measured $D-\kappa R$ above the threshold rules out sharing within blocks. A value at or below it rules out the specified coupling.
 
+### How often do two channels draw different zero magnitudes? {#ou-random-gain-magnitude-mismatch}
+
+`ARGUED` In the equal-gain order experiment, let $X=|\Gamma_1|$ and $Y=|\Gamma_2|$ have any fixed joint law on strictly positive magnitudes. To recover the mismatch probability $p=\Pr(X\ne Y)$, draw the common gain $h$ independently of the pair with density $2(1-h/H)/H$ on $[0,H]$, where $H>0$. The calibrated population deficit gives $M_H=2\mathbb E_h\Delta(h)=\mathbb E[(\cos(hX)-\cos(hY))^2]$. The paired scan uses gains up to $H$. If single-channel readings supply the calibration, the terms $D_j(2h)$ require effective gains up to $2H$. Integrating $\cos(hz)$ against the gain density gives $F_H(z)=(\sin(Hz/2)/(Hz/2))^2$, with $F_H(0)=1$. Expanding the square, the gain average for a given pair is
+
+$$
+k_H(x,y)=1+\tfrac12 F_H(2x)+\tfrac12 F_H(2y)-F_H(x-y)-F_H(x+y).
+$$
+
+Equal magnitudes give zero at every bandwidth. For distinct positive magnitudes, all four arguments of $F_H$ are nonzero, so $k_H(x,y)\to1$ as $H\to\infty$. Since the squared difference is at most four, dominated convergence gives $M_H\to p$. This reading counts unequal heights even when the two signs are unobserved. Occurrences at a repeated height have the same magnitude. [Calibrated equal-gain experiment](appendix-a-cayley-label-information.md#ou-cayley-joint-magnitude-scan)
+
+`ARGUED` For a finite bandwidth, use the book's critical-line input and the full centered signed Poisson marginal of half-width $1/2$ in each channel. Let $g_i$ denote the indexed positive heights in increasing order through $g_{513}$, let $s$ be their least adjacent spacing, and write $\tau=\Pr(X>g_{512})=\Pr(Y>g_{512})$. Every unequal pair with at least one retained height has $|x-y|\ge s$, including pairs across the cutoff. Put $a=(Hg_1)^{-2}$ and $d=1-4/(Hs)^2-a$. The bound $0\le F_H(z)\le4/(Hz)^2$ for $z\ne0$ gives $k_H\le1+a$ on all unequal pairs and $k_H\ge d$ on those with a retained height. Both heights exceed the cutoff with probability at most $\tau$. Thus a population reading enclosed in $[L,U]$, including measurement and calibration errors, gives for $d>0$
+
+$$
+\max\{0,L/(1+a)\}\le p\le\min\{1,\tau+U/d\}.
+$$
+
+`CERT` At $H=20$, the smallest of the 512 adjacent gaps is between heights 453 and 454, with $0.31043070452<s<0.31043070454$. This gives $d>0.8962177$. With $\tau<0.04896728$, a certified population reading $M_{20}\le0.01$ implies $p<0.06013$. [Gain average and spacing calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342051020) · [Full-law tail calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py)
+
 ## Can three exposures cancel a phase origin that drifts with time? {#ou-exposure-affine-phase-calibration}
 
 `MODEL` Prepare the same two-leg orthogonal route three times, taking the first-leg directions $+i,-i,+i$ with the same angle $h$ and keeping the second-leg angle fixed. Write $\theta=(1-2\lambda)h$. At exposure times $0,rT,T$, where $0<r<1$, the ideal unit phasors $z_0,z_1,z_2$ have geometric phases $\theta,-\theta,\theta$, each shifted by the instrument origin $\chi(t)$. First take $\chi(t)=\alpha+vt$ with unknown intercept and slope, both fitted for each candidate connection.
@@ -353,5 +371,17 @@ p_{12}+p_{13}+p_{23}-p_{14}-p_{24}-p_{34}\le1.
 $$
 
 If the first three labels have one, two, or three distinct values, they have zero, two, or three unequal pairs. The fourth label must differ from at least zero, one, or two of them respectively. Subtract and average. Now prescribe probability one for the three pairs among the first three channels, and $1/2$ for each pair with the fourth. Every triple is realizable with the full Poisson marginals. Use three distinct draws from the partition construction for the first triple. In each other triple let the fourth coincide, with equal probability, with either of its two distinct partners. The six requirements together give $3/2$ on the left. With simultaneously valid population intervals, sum the three lower endpoints for the first three pairs and subtract the three upper endpoints for the other pairs to test the same inequality.
+
+### How often must two signed heights agree? {#ou-signed-channel-collision-bound}
+
+`ARGUED` Use the complete signed Poisson marginal above in each of $n$ channels, allowing any joint preparation. A collision occurs if at least one pair reports the same signed height. Let $M_k$ be the total marginal mass of the $k$ heaviest signed values, with $M_0=0$. The greatest attainable probability that all readings differ is
+
+$$
+s=\min_{0\le k<n}\frac{n(1-M_k)}{n-k}.
+$$
+
+On an all-distinct draw at least $n-k$ channels fall outside any fixed $k$ values. The expected count outside the heaviest $k$ is $n(1-M_k)$, giving the upper bound. At a minimizing cut $k$, comparison with the adjacent cuts gives mass at least $s/n$ for each of the first $k$ atoms and at most $s/n$ for each remaining atom. At $k=n-1$ the entire remaining mass equals $s/n$. Take $s/n$ from each heavy atom and the full mass of the others. This submeasure has mass $s$. Its normalization has maximal atom at most $1/n$. The quantile construction above, with a common uniform shift of $n$ equally spaced points, realizes it on a tuple of distinct values. With the remaining probability $1-s$, give every channel the same draw from the normalized residual measure. When $s=1$ only the first component is needed. Every channel then has the original marginal and the collision probability is exactly $1-s$. [Coupling proof](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345818217)
+
+`CERT` For the centered half-width $1/2$ law, 144-bit Arb intervals separate the first 2,049 indexed positive heights. The entire omitted mass of either sign beyond the 2,048th height is below $0.009416$, bounding any single omitted value with multiplicity. The replay checks every cut selected for $2\le n\le48$. The minimum collision probability is zero through nine channels. At 10, 24 and 32 channels it is approximately $0.02055831$, $0.17807500$ and $0.24130000$, respectively. At 48 channels the minimum lies in $(0.33449181,0.33449182)$. The twelve heaviest signed values each have marginal mass strictly above $s/48$. In the all-distinct submeasure each contributes exactly $s/48$, so each occurs once on almost every all-distinct draw of an optimal coupling. [Interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/f621c1e0b4fa88f7dd34a87ef0de8467692c75b3/experiments/ch39-omega-research/replay/native-axis-order/signed-channel-collision.py)
 
 [Return to the Poisson clock preparation.](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp)
