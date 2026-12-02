@@ -899,3 +899,71 @@ Fix $\rho,\varepsilon$ and choose the polynomial so that the normalized trace er
 
 For thresholds between the typical coefficient and either extreme, a constrained entropy rate determines the counting exponent in each length window. For an integer half-length chosen uniformly from $[M,2M)$, the fluctuations around $c(\rho)\log n$ have scale $\sqrt{\log n}$ and a Gaussian limit of positive variance, uniformly in the chain start. [@rem-ch39-p2e-tribonacci-midpoint-clt] The scalar integral in [Appendix O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md) evaluates the typical coefficient with a geometric truncation bound. A finite elementary expression remains open. [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::
+
+::: {.remark #rem-ch39-p2e-weak-modulation-midpoint-edge title="A Sharp Uniform Entropy Lower Bound near the Homogeneous Chain"}
+**Manual derivation.** Consider an actual half-filled open path of $2n$ sites, zero on-site terms and nearest-neighbor hopping magnitudes in $[\rho^2,1]$. A diagonal gauge makes every hopping positive. Let $E_\alpha(n)$ be the Rényi entropy of the first $n$ sites in nats, with $\alpha=1$ denoting von Neumann entropy. As $n\to\infty$ and $\rho\uparrow1$, with arbitrary relative speeds, put $L=\min(n,(1-\rho)^{-1})$. Uniformly over the hopping words,
+
+$$
+ \liminf\frac{E_\alpha(n)}{\log L}\ \ge\ \frac{1+1/\alpha}{12}\qquad (0<\alpha\le\infty),
+$$
+
+with $1/\infty=0$. For each fixed order the coefficient is attained along joint limits even for the Tribonacci words of this section. In particular their macroscopic von Neumann lower edge satisfies $\liminf_{\rho\uparrow1}\bigl(\liminf_{n\to\infty}\inf_s E_s(n)\bigr)/\log(1/(1-\rho))\ge1/6$. Subtracting the bounded parity term preserves both bounds. The leading coefficient in the iterated limit remains open.
+
+**A clean block within the physical cut.** Let $H_0$ be the homogeneous path, $H$ the given path, $N=2n+1$, and $\epsilon=2(1-\rho^2)$. Row sums give $\|H-H_0\|\le\epsilon$. Write $S=\operatorname{sgn}H$, $S_0=\operatorname{sgn}H_0$. For small $\epsilon>0$ every coordinate vector satisfies
+
+$$
+ \|(S-S_0)e_i\|\le C(N^{-1/2}+\sqrt\epsilon).
+$$
+
+Indeed the clean eigenvalues are $2\cos(\pi k/N)$ and the squared coordinate weights are at most $2/N$. Their absolute energies are at least $4|k-N/2|/N$. Thus for $R_0(t)=(H_0-it)^{-1}$,
+
+$$
+ t^2\|R_0(t)e_i\|^2\le \frac4N\sum_{a=0}^{n-1}
+ \frac{t^2}{t^2+[4(a+1/2)/N]^2}\le C(N^{-1}+t).
+$$
+
+The second bound follows by comparison with the integral of the decreasing summand. In the integral $S=(2/\pi)\int_0^\infty\operatorname{Re}(H-it)^{-1}\,dt$ the part below $\epsilon$ has multiplier of absolute value at most $\epsilon/\sqrt{\lambda^2+\epsilon^2}$, since $(2/\pi)\arcsin x\le x$. The resolvent identity at $t=\epsilon$ bounds the perturbed column norm there by twice the clean one. Above $\epsilon$ the column difference is bounded by $(\epsilon/t)\|R_0(t)e_i\|$, also for the conjugate resolvents. Integration over $[\epsilon,1]$ uses the displayed bound, and over $[1,\infty)$ it uses $\|R_0(t)\|\le1/t$. This proves the column estimate.
+
+Use $r=2\lfloor\min(n,\epsilon^{-1})/4\rfloor$ sites on either side of the cut. On this rectangle the sign difference has Hilbert–Schmidt norm $O(1)$, since $r/N+r\epsilon=O(1)$. Write the distances of the row and column from their respective boundary sites as $p,q=0,\ldots,r-1$, so $i=n-p$ and $j=n+1+q$. Summing the clean sine eigenvectors gives
+
+$$
+ (S_0)_{ij}=\frac1N\left[
+ \frac{\sin(\pi(i-j)/2)}{\sin(\pi(i-j)/(2N))}
+ -
+ \frac{\sin(\pi(i+j)/2)}{\sin(\pi(i+j)/(2N))}\right].
+$$
+
+Even on the full $n$ by $n$ cut this differs entrywise from $2\sin(\pi(i-j)/2)/(\pi(i-j))$ by $O(1/N)$. The function $\csc z-1/z$ stays bounded for $|z|\le\pi/2$, and $|\sin(\pi(i+j)/(2N))|\ge1/2$. Thus replacing the physical rectangle by this last kernel costs $O(1)$ in Hilbert–Schmidt norm. After diagonal sign changes its two nonzero parity blocks, with $m=r/2$, are
+
+$$
+ \left[\frac1{\pi(a+b+\nu)}\right]_{0\le a,b<m},\qquad
+ \nu=\tfrac12,\ \tfrac32 .
+$$
+
+**Moments of the cross singular values.** Embed either block as a step kernel on unit cells in $[1,m+1]$. It differs from the integral kernel $1/[\pi(x+y)]$ by at most $C/(1+a+b)^2$ on cell $(a,b)$, so their Hilbert–Schmidt distance is bounded. The unitary change $x=e^s$ sends this integral operator to convolution by $k(t)=1/[2\pi\cosh(t/2)]$ restricted to $[0,\ell]$, $\ell=\log(m+1)$. Its norm is at most one by $\int k=1$. Its Hilbert–Schmidt norm is $O(\sqrt\ell)$, as is that of the step kernels. The physical cross rectangle is a contraction. For two such bounded operators at Hilbert–Schmidt distance $O(1)$, the traces of $(X^*X)^a$, $a\ge1$ integral, differ by $O_a(\sqrt\ell)$. Indeed $\|X^*X-Y^*Y\|_1\le(\|X\|_2+\|Y\|_2)\|X-Y\|_2$, and the higher powers telescope.
+
+For the restricted convolution the trace of the $2a$th power divided by $\ell$ tends to $k^{*2a}(0)$. In the cyclic integral fix the $2a-1$ relative positions and integrate the common translation. Its allowed length divided by $\ell$ tends to one and is bounded by one. The product of kernels is integrable since $k$ is bounded and integrable. Its Fourier transform is $\widehat k(t)=\operatorname{sech}(\pi t)$, by $\int_0^\infty x^{-1/2-it}/(1+x)\,dx=\pi/\cosh(\pi t)$. Thus for any polynomial $P$ with $P(0)=0$, the two parity blocks give
+
+$$
+ \lim \frac{\operatorname{Tr}P(Z_r^*Z_r)}{\log L}
+ =\frac1\pi\int_{\mathbb R}P(\operatorname{sech}^2(\pi t))\,dt ,
+$$
+
+where $Z_r$ is the actual cross rectangle. Here $\ell=\log L+O(1)$.
+
+A cross singular value $z$ contributes $\varphi_\alpha(z)=h_\alpha((1-\sqrt{1-z^2})/2)$, where $h_\alpha(p)=\log(p^\alpha+(1-p)^\alpha)/(1-\alpha)$ with the continuous limits at one and infinity. This follows by diagonalizing the reduced Slater correlation matrix, since $C(I-C)=ZZ^*/4$ for the full sign cross block $Z$. Compressing $Z$ decreases each singular value, and $\varphi_\alpha$ is increasing. To approximate from below, truncate $\varphi_\alpha(\sqrt x)/x$ at height $B$ and extend the truncated function continuously to zero. Approximate it uniformly from below by polynomials, then multiply by $x$. Apply the moment limit and send the approximation error to zero and $B$ to infinity. The limiting lower coefficient is
+
+$$
+ \frac1\pi\int_{\mathbb R}\varphi_\alpha(\operatorname{sech}(\pi t))\,dt
+ =\frac1{\pi^2}\int_0^\infty h_\alpha\bigl((1+e^v)^{-1}\bigr)\,dv
+ =\frac{1+1/\alpha}{12}.
+$$
+
+For $\alpha\ne1,\infty$ the last integrand is $[\log(1+e^{-\alpha v})-\alpha\log(1+e^{-v})]/(1-\alpha)$, and $\int_0^\infty\log(1+e^{-v})\,dv=\pi^2/12$ by its alternating series. At $\alpha=1$ the integrand is $\log(1+e^{-v})+v/(1+e^v)$, whose two terms each integrate to $\pi^2/12$. At $\alpha=\infty$ only the first term remains.
+
+**Attainment in the joint limit.** Use the full clean rectangle along even $n$. For every $p>0$ its singular values obey $\sum_i s_i^p=O_p(\log n)$. To see this for a leading parity block, divide its rows into $D=O(\log n)$ dyadic ranges $2^d\le a+1<2^{d+1}$. Expand $1/(a+b+\nu)$ in the row displacement about the midpoint of the range of $a$. The ratio of the displacement to the midpoint plus $b+\nu$ is bounded by a fixed $\theta<1$ for $\nu=1/2,3/2$ (one-row ranges are exact). Truncation after $k$ terms has rank at most $kD$ and the absolute entry error is at most $\theta^k$ times the positive original matrix. Hence the operator error is $O(\theta^k)$ by its uniform operator bound. The same estimate holds for the other parity block.
+
+The two trigonometric remainders in the full rectangle have approximations of rank $O(k)$ and operator error $O(\theta_1^k)$ for a fixed $\theta_1<1$. The functions $\csc(\pi z/2)-2/(\pi z)$ at $z=(i-j)/N$ and $\sec(\pi z/2)$ at $z=(i+j-N)/N$ have Taylor radii $2$ and $1$, respectively. The arguments have absolute values at most $1$ and $1/2$, respectively. A degree-$k$ polynomial in either argument has rank at most $k+1$ by collecting powers of $i$. The sine numerators are sums of two separated phases. Multiplication by $1/N$ turns the uniform geometric entry estimate into a geometric operator estimate. Thus the singular value after $O(k\log n)$ terms decays geometrically in $k$. Summation gives the asserted bound for every $p>0$.
+
+The same moment calculation for the full rectangle uses $\ell=\log n+O(1)$. Choose $0<p<\min(2,2\alpha)$, so $\varphi_\alpha(z)=o(z^p)$ at zero, including the logarithm at order one. For any $\eta>0$ the truncated-ratio approximation above gives a polynomial $P(0)=0$ satisfying $|\varphi_\alpha(z)-P(z^2)|\le\eta z^p$ on $[0,1]$. Indeed the truncation can affect only arbitrarily small $z$ as $B$ grows, and approximating the truncated ratio contributes at most a uniform error times $z^2$. The singular-value bound controls the trace error by $O_p(\eta\log n)$, and $\operatorname{sech}^p(\pi t)$ is integrable on the limiting side. This proves convergence to the stated coefficient in the homogeneous chain. At each fixed even $n$ the sign and its entropy are continuous in the hoppings at the invertible clean matrix. There are finitely many words of that length, so choose $0<1-\rho_n\le n^{-2}$ small enough that every such entropy is within $1/n$ of its clean value. Then $L=n$ and the same coefficient is attained on actual Tribonacci chains. [Cross singular values and midpoint entropy](ch39-s05-s08-s07-s02-midpoint-clt.md)
+:::

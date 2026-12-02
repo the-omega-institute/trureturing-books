@@ -897,3 +897,71 @@ $$
 
 在典型系数与两个极值之间，逐窗例外计数的对数指数有受约束的熵率变分表达。从整数窗 $[M,2M)$ 均匀抽取半链长时，围绕 $c(\rho)\log n$ 的波动以 $\sqrt{\log n}$ 为尺度，具有正方差的高斯极限，且对链起点一致。 [@rem-ch39-p2e-tribonacci-midpoint-clt] [附录 O.2.7.1](ch39-s05-s08-s07-s01-midpoint-coefficient.md) 给出典型系数的标量积分和几何截断误差界。有限初等表达式仍有待确定。 [@rem-ch39-p2e-tribonacci-midpoint-tail-exponents]
 :::
+
+::: {.remark #rem-ch39-p2e-weak-modulation-midpoint-edge title="趋近均匀链时的中点熵一致锐下界"}
+**手工推导。** 取 $2n$ 个格点的实际半填充开放链，在位项为零，最近邻跃迁幅值位于 $[\rho^2,1]$。对角规范变换可使所有跃迁为正。记前 $n$ 个格点的 Rényi 熵为 $E_\alpha(n)$，以自然对数计，$\alpha=1$ 对应 von Neumann 熵。让 $n\to\infty$、$\rho\uparrow1$，两者的相对速度任意。置 $L=\min(n,(1-\rho)^{-1})$。对全部跃迁词一致有
+
+$$
+ \liminf\frac{E_\alpha(n)}{\log L}\ \ge\ \frac{1+1/\alpha}{12}\qquad (0<\alpha\le\infty),
+$$
+
+其中 $1/\infty=0$。每个固定阶数的系数在本节的 Tribonacci 词上也能沿联合极限达到。特别地，其 von Neumann 熵的宏观下沿满足 $\liminf_{\rho\uparrow1}\bigl(\liminf_{n\to\infty}\inf_s E_s(n)\bigr)/\log(1/(1-\rho))\ge1/6$。扣除有界的奇偶项仍保留两式。先取长链极限时的首项系数仍然开放。
+
+**物理切口中的均匀链子块。** 记均匀链为 $H_0$，给定链为 $H$，取 $N=2n+1$、$\epsilon=2(1-\rho^2)$。由行和界 $\|H-H_0\|\le\epsilon$。写 $S=\operatorname{sgn}H$、$S_0=\operatorname{sgn}H_0$。小 $\epsilon>0$ 时每个坐标向量都满足
+
+$$
+ \|(S-S_0)e_i\|\le C(N^{-1/2}+\sqrt\epsilon).
+$$
+
+均匀链的本征值为 $2\cos(\pi k/N)$，每个坐标上的权重至多为 $2/N$，相应能量绝对值至少为 $4|k-N/2|/N$。故 $R_0(t)=(H_0-it)^{-1}$ 满足
+
+$$
+ t^2\|R_0(t)e_i\|^2\le \frac4N\sum_{a=0}^{n-1}
+ \frac{t^2}{t^2+[4(a+1/2)/N]^2}\le C(N^{-1}+t).
+$$
+
+末项由递减函数的积分比较给出。在 $S=(2/\pi)\int_0^\infty\operatorname{Re}(H-it)^{-1}\,dt$ 中，$\epsilon$ 以下的谱乘子绝对值至多为 $\epsilon/\sqrt{\lambda^2+\epsilon^2}$，因为 $(2/\pi)\arcsin x\le x$。由 $t=\epsilon$ 处的预解式恒等式，扰动链的预解式列范数至多为均匀链的两倍。在 $\epsilon$ 以上，预解式的列差至多为 $(\epsilon/t)\|R_0(t)e_i\|$，共轭预解式同样成立。在 $[\epsilon,1]$ 对上式积分，在 $[1,\infty)$ 用 $\|R_0(t)\|\le1/t$，便得列估计。
+
+在切口两侧各保留 $r=2\lfloor\min(n,\epsilon^{-1})/4\rfloor$ 个格点。因 $r/N+r\epsilon=O(1)$，该矩形内的符号矩阵之差的 Hilbert–Schmidt 范数为 $O(1)$。令 $p,q=0,\ldots,r-1$ 分别为行、列距本侧端点格点的距离，于是 $i=n-p$、$j=n+1+q$。对均匀链的正弦本征向量求和得
+
+$$
+ (S_0)_{ij}=\frac1N\left[
+ \frac{\sin(\pi(i-j)/2)}{\sin(\pi(i-j)/(2N))}
+ -
+ \frac{\sin(\pi(i+j)/2)}{\sin(\pi(i+j)/(2N))}\right].
+$$
+
+即使取完整 $n$ 行 $n$ 列，它与 $2\sin(\pi(i-j)/2)/(\pi(i-j))$ 的逐项差也为 $O(1/N)$。这是因为 $\csc z-1/z$ 在 $|z|\le\pi/2$ 内有界，且 $|\sin(\pi(i+j)/(2N))|\ge1/2$。用后一核替换实际矩形的 Hilbert–Schmidt 代价因此为 $O(1)$。对角符号变换后，其两个非零奇偶块为
+
+$$
+ \left[\frac1{\pi(a+b+\nu)}\right]_{0\le a,b<m},\qquad
+ \nu=\tfrac12,\ \tfrac32,\qquad m=r/2 .
+$$
+
+**跨切口奇异值的矩。** 在 $[1,m+1]$ 的单位区间上将任一块嵌入成分段常值核。它在格 $(a,b)$ 内与积分核 $1/[\pi(x+y)]$ 的差至多为 $C/(1+a+b)^2$，故两者的 Hilbert–Schmidt 距离有界。置 $x=e^s$ 并对 $L^2$ 范数作酉归一化，此积分算子变为卷积核 $k(t)=1/[2\pi\cosh(t/2)]$ 在 $[0,\ell]$ 上的限制，其中 $\ell=\log(m+1)$。由 $\int k=1$，算子范数至多为一，Hilbert–Schmidt 范数为 $O(\sqrt\ell)$。分段常值核也满足后一个界。实际跨切口矩形的算子范数至多为一。对于上述算子范数一致有界、Hilbert–Schmidt 距离为 $O(1)$ 的两个算子，正整数 $a$ 阶迹 $\operatorname{Tr}(X^*X)^a$ 之差为 $O_a(\sqrt\ell)$。事实上 $\|X^*X-Y^*Y\|_1\le(\|X\|_2+\|Y\|_2)\|X-Y\|_2$，高次幂的差逐项展开即可。
+
+限制卷积算子的 $2a$ 次幂迹除以 $\ell$ 后趋于 $k^{*2a}(0)$。在循环积分中固定 $2a-1$ 个相对位置，再对共同平移量积分，允许的平移区间长度除以 $\ell$ 至多为一且趋于一。因 $k$ 有界且可积，核乘积可积。由 $\int_0^\infty x^{-1/2-it}/(1+x)\,dx=\pi/\cosh(\pi t)$，其傅里叶变换为 $\widehat k(t)=\operatorname{sech}(\pi t)$。于是对于满足 $P(0)=0$ 的任意多项式，两个奇偶块给出
+
+$$
+ \lim \frac{\operatorname{Tr}P(Z_r^*Z_r)}{\log L}
+ =\frac1\pi\int_{\mathbb R}P(\operatorname{sech}^2(\pi t))\,dt ,
+$$
+
+其中 $Z_r$ 为实际跨切口矩形，且 $\ell=\log L+O(1)$。
+
+每个跨切口奇异值 $z$ 的熵贡献为 $\varphi_\alpha(z)=h_\alpha((1-\sqrt{1-z^2})/2)$，其中 $h_\alpha(p)=\log(p^\alpha+(1-p)^\alpha)/(1-\alpha)$，在一阶与无穷阶取连续极限。对角化约化 Slater 关联矩阵即得此式，因为完整跨切口符号块 $Z$ 满足 $C(I-C)=ZZ^*/4$。压缩 $Z$ 使每个奇异值不增，且 $\varphi_\alpha$ 单调递增。将 $\varphi_\alpha(\sqrt x)/x$ 截在高度 $B$ 并连续延拓至零，用多项式从下方一致逼近，再乘以 $x$。应用矩极限，先令逼近误差趋零，再令 $B\to\infty$，所得下界系数为
+
+$$
+ \frac1\pi\int_{\mathbb R}\varphi_\alpha(\operatorname{sech}(\pi t))\,dt
+ =\frac1{\pi^2}\int_0^\infty h_\alpha\bigl((1+e^v)^{-1}\bigr)\,dv
+ =\frac{1+1/\alpha}{12}.
+$$
+
+对 $\alpha\ne1,\infty$，末项被积函数为 $[\log(1+e^{-\alpha v})-\alpha\log(1+e^{-v})]/(1-\alpha)$，而交错级数给出 $\int_0^\infty\log(1+e^{-v})\,dv=\pi^2/12$。当 $\alpha=1$ 时，被积函数为 $\log(1+e^{-v})+v/(1+e^v)$，两项各自的积分都是 $\pi^2/12$。当 $\alpha=\infty$ 时只剩第一项。
+
+**联合极限中的取等。** 沿偶数 $n$ 取均匀链的完整跨切口矩形。对每个 $p>0$，其奇异值满足 $\sum_i s_i^p=O_p(\log n)$。先将一个奇偶主块的行分成 $D=O(\log n)$ 段，每段满足 $2^d\le a+1<2^{d+1}$。围绕该段行指标 $a$ 的中点，按行位移展开 $1/(a+b+\nu)$。位移绝对值与中点加 $b+\nu$ 的比值有固定上界 $\theta<1$，对 $\nu=1/2,3/2$ 都成立，单行段可取精确值。截取 $k$ 项所得矩阵的秩至多为 $kD$，逐项误差绝对值至多为原正矩阵的 $\theta^k$ 倍。由其算子范数的一致界，算子误差为 $O(\theta^k)$。另一奇偶块同理。
+
+完整矩形的两个三角函数余项也有秩 $O(k)$ 的逼近，算子误差为 $O(\theta_1^k)$，其中 $\theta_1<1$ 固定。在 $z=(i-j)/N$ 处用 $\csc(\pi z/2)-2/(\pi z)$，在 $z=(i+j-N)/N$ 处用 $\sec(\pi z/2)$。两函数在零点的 Taylor 级数半径分别为 $2$ 与 $1$，相应自变量的绝对值分别至多为 $1$ 与 $1/2$。按 $i$ 的幂收集，每个自变量的 $k$ 次多项式所对应矩阵秩至多为 $k+1$。分子中的正弦均为两项可分离相位之和。乘 $1/N$ 将几何衰减的一致逐项误差变为相应算子误差。故第 $O(k\log n)$ 项之后的奇异值随 $k$ 几何衰减，求和即得各个 $p>0$ 的界。
+
+对完整矩形重复矩计算，此时 $\ell=\log n+O(1)$。取 $0<p<\min(2,2\alpha)$，则零点附近 $\varphi_\alpha(z)=o(z^p)$，一阶熵的对数因子也满足此式。任意给定 $\eta>0$，上文截断比值的逼近给出 $P(0)=0$ 的多项式，使 $[0,1]$ 上 $|\varphi_\alpha(z)-P(z^2)|\le\eta z^p$。事实上，增大 $B$ 即可使截断只影响任意小的 $z$，而对截断比值的一致逼近误差还要乘以 $z^2$。各阶奇异值和将迹误差控制在 $O_p(\eta\log n)$ 以内，积分一边的 $\operatorname{sech}^p(\pi t)$ 也可积。故均匀链的极限系数即为所写值。固定偶数 $n$ 时，均匀矩阵可逆，符号矩阵和熵在它附近随跃迁连续。该长度的键词有限，可取充分小的 $0<1-\rho_n\le n^{-2}$，使每个词的熵与均匀链相差不超过 $1/n$。这时 $L=n$，实际 Tribonacci 链也实现同一联合极限系数。[跨切口奇异值与中点熵](ch39-s05-s08-s07-s02-midpoint-clt.md)
+:::
