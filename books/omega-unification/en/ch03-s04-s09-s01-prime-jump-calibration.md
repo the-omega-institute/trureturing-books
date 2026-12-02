@@ -888,6 +888,17 @@ Errors in mean readings have a different effect. Move all mass from an interior 
 
 `CERT` Give the legs durations $t/3,2t/3$. The effective rate becomes $s_k=2/3+k/54$ with $k=i+2j$. The coefficient of $z^6$ in $H(z,z^2)$ is $-3$, so the probability difference at $s_6=7/9$ is $-1/2$. At $t_*=9\log2/7$ only this rate reaches the first prime, giving a slope jump difference of $-7\log2/(18\sqrt2)$, first minus second. Take a three-point window of half-width $0.005$. The nearest other kink lies more than $0.020$ away, and all physical delays lie in $[0.5,1]$. With absolute errors at most $10^{-5}$ per raw mean, the jump error is at most $0.028$ for each population, leaving an observed difference of magnitude greater than $0.13$. [Three-point jump error](#jump-clock-prime-parity)
 
+<a id="jump-native-clock-jitter-flat-window"></a>
+
+**Can two-leg clock switching be distinguished with an uncertain delay origin?** `MODEL` In the [three Dazhuang clock couplings](#jump-native-two-gate-clock-coupling), the slope kink lies at $t_*=5\log2/4$, with jump height $A$. The actual scan center is $t_c=t_*+\eta$, with one unknown offset $|\eta|\le\delta$ for all four settings. Let $G$ denote the unnormalized full-spectrum mean and form
+$$
+B=\frac{G(t_c+2\delta)+G(t_c-2\delta)-G(t_c+\delta)-G(t_c-\delta)}{\delta}.
+$$
+
+`ARGUED` A curvature contribution at distance $|v|$ from the center has weight $[(2\delta-|v|)_+-(\delta-|v|)_+]/\delta$. The weight is one on $|v|\le\delta$ and then decreases linearly to zero, with total area $3\delta$. The isolated kink therefore contributes exactly $A$ for every allowed offset. If the settings use a common offset distribution, independent of the clocks and supported in the allowed interval, the estimate can be averaged over that distribution. Unconstrained setting-dependent errors require their own bound.
+
+Take $\delta=0.003$ and allow an offset as large as the half-width. The enlarged window contains only the target kink. All accumulated lags passed to $Y$ lie in $[0.5,1]$, where the absolute smooth curvature is at most four. With absolute errors at most $\epsilon=10^{-6}$ in the four raw means, $|B-A|\le12\delta+4\epsilon/\delta<0.038$. Neighboring jump heights for shared, independently redrawn and always-switched clocks differ by $(\log2)/(5\sqrt2)>0.098$, so their error intervals are disjoint even with the uncertain origin.
+
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
