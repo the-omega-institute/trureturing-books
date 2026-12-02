@@ -129,6 +129,7 @@
     - [由原生横向探针恢复轴向预算](appendix-a-native-calibration-inversion.md)
   - [G.9 实际圆弧体注册与切标架输运](appendix-a-actual-body-transport.md)
   - [G.10 极小圆弧体上的边界输运与时钟](appendix-a-arc-body-transport.md)
+    - [圆弧体上的有向直角对角线](appendix-g-oriented-right-angle-diagonals.md)
     - [太极子弧的输运与时钟](appendix-a-arc-body-taiji-subarc-clocks.md)
     - [有理弧体状态与等钟输运](appendix-a-rational-arc-clock-classification.md)
     - [实际测地线的直角接合与等钟](appendix-a-induced-geodesic-orthogonal-clocks.md)
