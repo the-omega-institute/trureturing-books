@@ -88,6 +88,18 @@ $$
 
 若互矩报告 $Y$ 的弗罗贝尼乌斯误差至多为 $\eta<k/\sqrt2$，取 $YY^{\mathsf T}$ 的最小特征线。设它与真线夹角为 $\alpha$，在两线张成的平面中以估计线及其垂轴为左基底。真互矩的这两行平行，长度为 $k\sin\alpha,k\cos\alpha$。报告的两行正交，长度 $a\le b$。由柯西不等式，两行误差平方和至少为 $k^2+a^2+b^2-2k\sqrt{a^2\sin^2\alpha+b^2\cos^2\alpha}$。利用 $a\le b$ 后配方，得 $\eta^2\ge k^2\min(\sin^2\alpha,1/2)$。因此误差至多为 $\arcsin(\eta/k)$，两条相隔该角两倍的真线可在右对齐后共报互矩中点，所以该界可达。达到闭球阈值 $\eta=k/\sqrt2$ 时，$Y=k\,\operatorname{diag}(1,1/2,1/2)$ 与后两坐标所张平面内的每条真线都相容。只需取 $R=I$，该平面内的矩阵差有两个特征值 $\pm k/2$。任何估计线都垂直于其中至少一条候选，故最坏角误差跃至 $\pi/2$。
 
+固定原路线的端点和折行的有序腿角 $0<a,b<c<\pi/2$，其中 $\cos c=\cos a\cos b$。令 $p$ 为从共同终点 $v$ 指向原起点的单位切向。由转点的直角条件，折行的回指切向恰为 $t=\alpha p+\beta u$，其中 $\alpha=\cos a\sin b/\sin c$、$\beta=\sin a/\sin c$，$u$ 在 $v^\perp\cap p^\perp$ 的单位圆上。每个 $u$ 都对应折点 $\cos b\,v+\sin b\,t$。直达与折行共有端点与对数钟终值。保持第一道快门的标架校准，两个矩所恢复的入射线用 $p\cdot t=\alpha>0$ 选定朝向，进而确定折点。
+
+设两方位的半弦长平方为 $q=\|u-u'\|^2/4$。因 $t\cdot t'=1-2\beta^2q$，右标架商上的互矩距离为
+
+$$
+2k\sqrt{\min\{\beta^2q,1-\beta^2q\}}.
+$$
+
+所以相对于方位弦距，锐正向增益介于 $k\min(\alpha,\beta)$ 与 $k\beta$，像上的逆增益是这两个量的倒数所夹的区间。直达与任一折行的互矩距离为 $k\sqrt{2(1-\alpha)}$。若每个候选都可独自转动第一道快门，全部折行方位可对齐。
+
+当 $\alpha<\beta$ 时，沿用上面的任意加性矩误差预算，令 $r=\eta/k$。若 $r<\alpha$，把最小特征线的单位向量 $h$ 取为 $p\cdot h=\lambda\ge0$，再把它投到 $p^\perp$ 并归一化。相容的真切向满足 $|h\cdot t|\ge\sqrt{1-r^2}>\beta$，而 $h\cdot t\ge-\beta$。若投影方位与真方位相差 $\Delta$，则 $\cos\Delta>0$，且 $h\cdot t=\alpha\lambda+\beta\sqrt{1-\lambda^2}\cos\Delta\le\sqrt{1-\beta^2\sin^2\Delta}$。故方位最坏误差至多 $\arcsin(r/\beta)$。取两方位相距此角的两倍，右对齐后它们的矩中点可同时解释两者，故误差界为锐。到 $r=\alpha$ 时，相反方位的矩中点首次允许共报。此时若 $\lambda>0$，上述有号估计仍成立。若 $\lambda=0$，相容方位只可能是 $\pm h$，取它们的共同垂向。因此闭球阈值上的锐误差为 $\pi/2$，大于左极限 $\arcsin(\alpha/\beta)$。
+
 可以用[经典 RH 的临界线结论](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)标记这套角度。给定一枚正纵坐标为 $\gamma\ge 2$ 的非平凡零点 $\rho$，仪器选 $d=\arg((\rho-1)/\rho)=2\arctan(1/(2\gamma))$，并按盲角条件设定 $e$。此时 $s^2=16\gamma^2/(4\gamma^2+1)^2$，故原始位置二阶矩的最优反演增益随 $\gamma^2$ 增长。高零点标签对应更短的续弧，也要求更精细的矩读数。
 
 第一对续弧后，失明的是整张二阶矩阵。固定共同起点 $v$，沿入射切线取单位向量 $t$，并把末点投到 $v^\perp$，记投影为 $X$。第一段的方向 $E$ 在垂直于 $t$ 的单位圆上均匀分布。绕第一段转动位置和切向时，它们始终张成 $\operatorname{span}(v,E)$，所以第二段的方向 $J$ 在 $v^\perp$ 中垂直于 $E$ 的单位圆上均匀分布。于是 $X=A E+B J$，其中 $A=\sin d\cos e$、$B=\sin e$。取 $P_t=tt^{\mathsf T}$，由两次圆周平均得到

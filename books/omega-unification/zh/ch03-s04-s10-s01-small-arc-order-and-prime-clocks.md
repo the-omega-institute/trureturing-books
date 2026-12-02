@@ -223,6 +223,16 @@ $$
 
 `ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则按 $SO(3)$ 上的 Haar 概率抽取目标，只在这一个壳上选取最佳旋转。对每个固定分位概率 $u\in(0,1)$，两条读数的最大弦误差的 $u$ 分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，对归一化的壳 Hecke 算子使用 Parzanchevski–Sarnak 的 Ramanujan 估计，结合双读数球的体积即可控制角覆盖。[Hecke 算子的归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057)所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
 
+## 模七特征怎样改变镜像壳层的平面读数？ {#ou-mod-seven-mirror-shell-projections}
+
+`MODEL` 前面先选定素数旋子壳，再比较两轴读数的角精度。现在取附录中两套七格铺砌在平方范数五处的镜像壳层 $A=\{\pm(2,-1,0),\pm(0,2,-1),\pm(-1,0,2)\}$ 与 $B$，交换 $A$ 的前两轴就得到 $B$。令 $\chi$ 为模七二次特征，在 $1,2,4$ 上取 $+1$，在 $3,5,6$ 上取 $-1$，在七的倍数上取零。对 $X\ge2$，从全部素数幂 $p^k\le X$（$p\ne7,\ k\ge1$）中按 $\log p$ 的相对权重抽取一次。按 $\chi(p^k)=\chi(p)^k$ 的符号选壳，再从该壳均匀抽取一点。第一种制备正号取 $A$、负号取 $B$，第二种制备对调两壳。仪器只报告该点在共同标定的过原点平面 $P=n^\perp$ 上的精确正交投影。[镜像壳层](appendix-a-complementary-calibration-design.md#ou-bilateral-registered-chair-observer) · [素数幂制备规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358807476) · [共标定投影仪器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357846853)
+
+`ARGUED` 令 $T=\sum_{m\le X,\,7\nmid m}\Lambda(m)$，$D=\sum_{m\le X}\Lambda(m)\chi(m)$。$\Lambda$ 是冯·曼戈尔特函数。素数幂 $2$ 保证 $T\ge\log 2>0$。正负事件的未归一化权重分别是 $(T+D)/2$ 和 $(T-D)/2$。记 $U_A,U_B$ 为两个均匀壳层的投影分布。按 $T$ 归一化后，两份混合分布之差为 $(D/T)(U_A-U_B)$，所以总变差恰为 $v(P)|D|/T$，其中 $v(P)=d_{\rm TV}(U_A,U_B)$。两壳不相交，跨壳两点的投影重合当且仅当它们的差平行于法向。因此 $36$ 个跨壳差已给出全部可能重合的方向，其余方向两份投影分布的支撑集不相交，故 $v(P)=1$。若两壳投影到各点的计数分别为 $c_A(u),c_B(u)$，则 $v(P)=1-\frac16\sum_u\min\{c_A(u),c_B(u)\}$。[投影重合判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357846853) · [交换制备与总变差推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358807476)
+
+`CERT` 输入为上述两个六点整数壳层。遍历 $36$ 个跨壳差，将平行向量视为同一法向，共得十二个方向。对每个法向 $n$，以 $a\times n$ 作投影的等值检验，逐值取两壳计数较小者并求和。$(1,-1,0)$ 的排列给出三个方向，重合份数均为六，故 $v(P)=0$。$(1,1,0),(4,-1,-1),(1,1,-1)$ 的排列给出九个方向，重合份数均为二，故 $v(P)=2/3$。计数适用于这对六点壳层在共标定平面上的精确正交投影。[十二个无向法向的整数复算](appendix-a-complementary-calibration-design.md#ou-seven-chair-shadow-integer-replay)
+
+`ARGUED` [@thm-ou-ch03-imported-rh] 中的冻结定理给出模七的 Dirichlet GRH 与模一的经典 RH。Ernvall-Hytönen 与 Palojärvi 的定理 3 按 $\log p$ 计入每个素数幂，对模七的六个既约类分别给出主项 $X/6$ 和误差 $O(\sqrt X\log^2 X)$。相加得 $T=X+O(\sqrt X\log^2 X)$，按 $\chi$ 加权则六个主项相消，得 $D=O(\sqrt X\log^2 X)$。故该制备与仪器下两份读数的总变差在 $X\to\infty$ 时为 $O(v(P)\log^2 X/\sqrt X)$。[Ernvall-Hytönen 与 Palojärvi，定理 3](https://arxiv.org/pdf/2003.01925v4#page=2)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)

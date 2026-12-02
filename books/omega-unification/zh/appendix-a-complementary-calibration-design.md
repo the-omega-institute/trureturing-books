@@ -191,6 +191,20 @@ $$
 
 `ARGUED` 在 $24$ 个 Hurwitz 单位确定的 $12$ 条实射线中，这个选择使三输入符号同步法所用的 Gram 最小特征值达到最大。这里要求初态内积非零的边将三个顶点连通。任意两条不同的原生射线，其绝对内积只能为 $0$ 或 $1/2$，可由坐标基与半整数符号向量直接核对。连通三元组至少有一对绝对内积为 $1/2$，那一对的二阶 Gram 子矩阵最小特征值为 $1/2$。把这两个坐标上的最小特征向量补零，在三阶矩阵中代入瑞利商，就得 $\lambda_{\min}\le1/2$。上述三元组达到上界。该最优性针对这一个 Gram 误差估计；双侧标架的实际测量容差还受各回路结构影响。
 
+### 何时两次保真度读数足以确定范数的二次特征？ {#ou-rational-gram-character-probes}
+
+`MODEL` 前面的格拉姆矩阵用于分析实射线标定。这里固定同一个非零有理四元态 $q$，每条探针射线以非零有理向量 $a$ 为代表，报告精确有理数 $\kappa_a=(a\cdot q)^2/(N(a)N(q))$，其中 $N(q)=q\cdot q$。对奇素数 $\ell$，以 $c_\ell(r)$ 记非零有理数 $r$ 的单位部分 $\ell^{-v_\ell(r)}r$ 模 $\ell$ 的二次特征。目标 $c_\ell(N(q))$ 对非零有理缩放不变。若有整代表的平方范数为 $p^k$，其中 $p\ne\ell$ 为素数且 $k\ge1$，目标便是 $\chi_\ell(p)^k$。
+
+`ARGUED` 任一非零报告即给出 $c_\ell(N(q))=c_\ell(N(a))c_\ell(\kappa_a)$。坐标探针可能遇到零报告。模七时，任取三轴足够，三报皆零时落在剩余坐标轴上，平方范数是有理平方。若只取两轴，未测坐标上的 $(1,1)$ 和 $(1,2)$ 同报双零，平方范数 $2$ 和 $5$ 的 $c_7$ 值相反。由单位四元数左乘和右乘定义的 64 个双侧门都保持平方范数，故在门字前后读到相同的符号。[坐标读数与范数守恒](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358930381)
+
+`ARGUED` 两个固定且线性独立的有理探针对全部非零有理输入都能判定符号，恰当于其格拉姆行列式 $g=N(a)N(b)-(a\cdot b)^2$ 满足 $v_\ell(g)$ 为奇数且 $c_\ell(g)=1$。双零读数把未知态限制在公共正交补。在那里选有理正交基，范数化为 $As^2+Bt^2$。令 $M$ 的列为两根探针及这两根核基向量，则其格拉姆矩阵分块，给出 $gAB=\det(M)^2$。若两个系数的赋值同奇偶，按 $\ell$ 的整数次幂重标定一根基向量使赋值相同，再除去共同的 $\ell$ 幂，得到单位系数 $A_0,B_0$。对任意非零目标 $h$，在 $\mathbf F_\ell$ 中，$A_0\{x^2\}$ 与 $h-B_0\{y^2\}$ 各有 $(\ell+1)/2$ 个元素，必相交。取整数代表即可在双零核上实现两种符号。若赋值异奇偶，则赋值最小的非零项决定符号，两根基向量又分别实现 $c_\ell(A)$ 与 $c_\ell(B)$。因此在赋值异奇偶时，双零读数可以判定符号恰当于 $c_\ell(A)=c_\ell(B)$，此时用任一基向量预先算出答案。由 $gAB$ 为有理平方即得格拉姆判据。单根探针或两根共线探针的三维核总有两个同奇偶系数，因此在全体非零有理态上，零读数不能区分两种符号。[逐素数格拉姆判据](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359104591)
+
+`ARGUED` 模七时可取相互正交的 $(0,2,-1,0)$ 和 $(0,3,6,-5)$。双零核上的范数为 $s^2+14t^2$，非零态的单位符号恒正；因此两根探针已经达到下界。这里假定可以选用指定射线并读取精确值。[有理正交标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359008898)
+
+`CERT` 在十二条 Hurwitz 单位射线中，66 对不同探针给出 18 个 $g=1$ 和 48 个 $g=3/4$。[全部配对的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359104591)
+
+`ARGUED` 因为 $1$ 的赋值总为偶数，而 $3/4$ 仅在 $\ell=3$ 时赋值为奇数且 $c_3(3/4)=+1$，原生字典中恰有这 48 个非正交配对在模三时充分。
+
 ### 恢复同一截面后，双侧门能交换两个镜像报告吗？ {#ou-bilateral-registered-chair-observer}
 
 `MODEL` 前面的标定比较实旋子射线。这次在纯虚三维截面 $V=\mathrm{span}(i,j,k)$ 中比较两种铺砌。取 Chair44 的未刻面七格骨架，由一个 $2\times2\times2$ 立方体去掉正角单元得到。每套铺砌用同一朝向的平移副本，平移格分别取 $L_+=\ker(x+2y+4z\bmod7)$ 与 $L_-=\ker(x+4y+2z\bmod7)$。用瓷片的三条面法向线作坐标轴，选取在缺角对角线 $d=i+j+k$ 上投影为正的方向，并固定空间取向。轴名因此可循环换用。取任一瓷片的包围盒中心作原点，在闭球内逐点记录其他包围盒中心的完整位移，同时保留原点。半径以小立方体边长为单位。[七格骨架与面板接合](https://github.com/the-omega-institute/trureturing-books/blob/9cb52c0a96d77a929470ed3131a4190ed0b996d0/books/quantum-geometry/zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3) · [两个格的中心采样](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357482199)
@@ -208,6 +222,19 @@ $$
 `ARGUED` 换一种采样方式，结论也会改变。$S$ 是保距双射，所以在任意半径内只记录距离和重数会得到相同报告。去掉标架后，两格的中心对称性使保向旋转 $-S$ 也互换两格。若把闭球内的中心位移正交投影到 $y=z$ 平面，投影 $P$ 满足 $PS=P$，所以任意相同半径下的投影点及其重数都相同。[径向读数的保距配对](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7357482199)
 
 [续读在一个初态上重合的门作用。](appendix-a-rational-orthogonal-gates.md#sec-ou-gate-coincidences)
+
+#### 六点镜像壳层的精确投影计数 {#ou-seven-chair-shadow-integer-replay}
+
+`CERT` 取上节 $L_+,L_-$ 中平方范数恰为 $5$ 的整数点，分别记为 $A,B$，每壳六点。对全部 $36$ 个 $a-b$（$a\in A,\ b\in B$），除以坐标绝对值的最大公约数，并选取首个非零坐标为正的代表 $n$。每个法向下，以整数向量 $K_n(a)=(n\cdot n)a-(a\cdot n)n$ 作为壳点 $a$ 的计数键。对每个键取两壳计数的较小值，再把这些最小值相加。下表给出跨壳差产生的全部法向和各自的共享份数，适用于这对固定壳层的共标定精确正交投影。
+
+| 法向代表 | 每个方向的共享份数 |
+| --- | ---: |
+| $(1,-1,0),(1,0,-1),(0,1,-1)$ | 6 |
+| $(1,1,0),(1,0,1),(0,1,1)$ | 2 |
+| $(4,-1,-1),(1,-4,1),(1,1,-4)$ | 2 |
+| $(1,1,-1),(1,-1,1),(1,-1,-1)$ | 2 |
+
+[原始叉积复算代码](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7358807476) · [模七素数幂制备与总变差](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-mod-seven-mirror-shell-projections)
 
 ## 探测器的共同增益与偏差 {#ou-native-complementary-affine-detector}
 
