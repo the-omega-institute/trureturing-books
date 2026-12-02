@@ -710,7 +710,7 @@ K_L(u)&=zd=\frac{\sin(2Lu)-2\cos L\sin(Lu)}4.
 \end{aligned}
 $$
 
-固定正序时，$D$ 的符号指出哪条有标记的腿更长，等分和两端的 $D$ 都为零。改变乘积顺序也会翻转这个符号。任一整数代表乘非零整数，包括整体取负，三枚参考的保真读数均不变。这里用单位元作法则 I 的三元迁移中点。外槽交换使第四坐标翻号，具体体现了法则 III 的次序敏感。保真采用法则 II 的射影读数实例。 [《OMEGA MATH》§1.3](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/omega-math/zh/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
+固定正序时，$D$ 的符号指出哪条有标记的腿更长，等分和两端的 $D$ 都为零。改变乘积顺序也会翻转这个符号。任一整数代表乘非零整数，包括整体取负，三枚参考的保真读数均不变。这里用单位元作法则 I 的三元迁移中点。外槽交换使第四坐标翻号，具体体现了法则 III 的次序敏感。有理射线的保真度采用法则 II 的有理值读数。对实数弧长，同一个归一化平方重叠公式取实数值。例如取 $t=1/2$、$L=\pi/4$，两个有号参考的保真度都等于 $\sin^4(\pi/8)/3=1/8-\sqrt2/12$。 [《OMEGA MATH》§1.3](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/omega-math/zh/ch01-axiom-omega-and-cic.md#sec-ch01-mother-laws)
 
 在六素数门编码下，地址 $N$ 以 $2,3,5,7,11,13$ 的整除位依次指定左右三元组的符号，整除取正。给定整数输入 $X$，把两枚 Hurwitz 半单位加倍成整数旋子 $S,T$，门输出为 $SX\bar T/4$。同取 $X=(0,-1,1,1)$，地址 $30030$ 给出 $P_+$，地址 $14$ 给出 $-P_-$。地址 $10$ 在输入 $1$ 上给出 $k$。取 $t=1/3$、$L=3\arctan(1/4)$，用整数腿 $(4,1,0,0)$ 与 $(15,0,8,0)$ 相乘得 $Q_+$ 的代表 $(60,15,32,8)$。两门参考的保真度依次为 $27/4913$、$625/14739$，故 $D=-8/289$，纯 $k$ 命中率为 $64/4913$。换成 $t=2/3$ 或单独换序时，$D=8/289$，纯 $k$ 读数相同。门址在这里用来制备参考射线，角扫描的信号端点由两段实数圆弧指定。 [《量子几何》§38.18.4](https://github.com/the-omega-institute/trureturing-books/blob/4f2ed78f3d8de0b57b69f7fc4128123a9871e3cb/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
