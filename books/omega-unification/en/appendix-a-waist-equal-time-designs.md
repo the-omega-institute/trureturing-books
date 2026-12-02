@@ -184,6 +184,19 @@ c_{2m}(u)=\frac{g(u)^2}{6\pi}
 $$
 The first integration uses $\sin(2t)=2\sin t\cos t$, and the second uses $(\sin^3t)'=3\sin^2t\cos t$. Thus $c_{2m}$ has the sign of $C$ wherever $g\ne0$ and vanishes exactly where $g=0$. If a constant $k>0$ satisfies $|F''(x)|\ge k$ for every $u\in[-a,b(a)]$ and every $x\in[A(u)-|g(u)|,A(u)+|g(u)|]$, then $|c_{2m}(u)|\ge k g(u)^2/8$.
 
+The coefficient also gives a local calibration of the squared amplitude. Fix $u$, hold $A$ constant for this calculation, and let $C_2(g)$ be the real coefficient above. Replacing $g$ by $-g$ preserves $C_2$, so use $g\ge0$. Suppose $k\le|F''|\le K$ on the angular range covering the amplitudes being compared. For $0\le g_1\le g_2$ one has
+$$
+\frac{k}{8}(g_2^2-g_1^2)
+\le\operatorname{sgn}(C)[C_2(g_2)-C_2(g_1)]
+\le\frac{K}{8}(g_2^2-g_1^2).
+$$
+Indeed, write $B(g,z)=[F(A+gz)+F(A-gz)]/2$. For $0\le z\le1$, the two terms of $\partial_z\partial_g B$ are
+$$
+\frac{F'(A+gz)-F'(A-gz)}2+
+\frac{gz}{2}\,[F''(A+gz)+F''(A-gz)] .
+$$
+After multiplying by $\operatorname{sgn}(C)$, their sum lies between $2kgz$ and $2Kgz$. For $V=\cos^2 t$ with uniform $t$, the coefficient is $\mathbb E[B(g,\sqrt V)(2V-1)]$. The signed $g$-derivative of $B(g,\sqrt V)$, as a function of $V$, has slopes between $kg$ and $Kg$. For any increasing function of $V$, its covariance with $2V-1$ is nonnegative by comparing two independent copies. Subtract the two linear bounds in turn and use $\mathbb E[V(2V-1)]=1/4$. This places the signed derivative $C_2'(g)$ between $kg/4$ and $Kg/4$. Integrating gives the displayed estimate. With known $A$, the doubled mode therefore gives a stable conversion from its amplitude to $g^2$. Both signs of $g$ give the same doubled reading.
+
 Rotate the original pair on the chosen circle and take the $2m$-th coefficient of the arrival difference at speed $w$. The route azimuths $I\pm d_a(u)$ on the split portion give a common phase $2i e^{2imI}$ times
 $$
 \int_{-a}^{b(a)}\rho_a(u)\sin(2m d_a(u))c_{2m}(u)\,du.

@@ -307,3 +307,5 @@ $$
 此时 $z=e_z$，两个早组矩阵相同，且最小奇异值为 $\Theta(\nu)$。唯一趋于零的中组投影为 $-4\nu/\sqrt{1+16\nu^2}$。两个极限三元组都有严格正的秩二关系，任意两条实际中组轴都张成平面 $y=0$，所以末组余量取零，轴取 $\pm e_x$ 或 $\pm e_z$，均满足上述轴与余量条件。这里 $e_x,e_z$ 为坐标单位向量。这个例子只指定轴与余量。能否在真实四元数拟合中实现指数 $11/3$，或实现任何严格大于 $3$ 的指数，仍是开放问题。[精确缺陷优化与八页三次构造](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
 
 即使两组极限轴都构成正三角回路，全局达到临界半径的极限书图也可能在整个邻域内有三次亏损下界。一个显式书图恰有三个取等的共同端点，六张页的平移给出匹配的三次上界。[双三角书图的精确邻域指数](appendix-e-s08-s01-s18-s07-double-triangle.md#sec-appe-round-k4-double-triangle)
+
+一族精确缺陷八页书图在固定端点周围的闭帽上达到三分之十一阶。帽外一个有限转角给出全局高度差的正下界。[闭帽上的构造](appendix-e-s08-s01-s18-s08-local-eight-exponent.md#local-eight-page-exponent)

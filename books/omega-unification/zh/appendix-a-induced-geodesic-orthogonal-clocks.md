@@ -213,6 +213,23 @@ $$
 
 对齐所需的局部 lapse 振幅因此随共同横跨度的平方缩小，系数由两条路线的速度差和凸起的沿程暴露量决定。[有限跨度界与缩放推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7350431817)
 
+## 三段两处直角的端点余量与计时范围 {#ou-two-local-right-turn-clock}
+
+`ARGUED` 设三段短弧的角长均满足 $0<a_j<\pi/2$，并且两处相邻转角均为直角。记 $s_j=\cos a_j$，并令 $u=q_0-s_1q_1$、$w=q_3-s_3q_2$。两处直角分别给出 $q_0\cdot q_2=s_1s_2$ 与 $q_1\cdot q_3=s_2s_3$。因此 $u,w$ 都在 $\operatorname{span}(q_1,q_2)^\perp$ 中，且整条路径的端点余量为
+
+$$
+q_0\cdot q_3-s_1s_2s_3=u\cdot w.
+$$
+
+在 $q_2$ 处，把前两段换成直接弧后，指向 $q_0$ 和 $q_3$ 的两条未归一化切向量的内积也等于 $u\cdot w$。所以替换后的单转角仍为直角，恰当且仅当 $u\perp w$。当 $q_0\cdot q_3>0$，以 $T(x)=-K\log\cos x$、$K>0$ 计时，三段时之和减直接弧时为
+
+$$
+K\log(1+\eta\cos\theta),\qquad
+\eta=\frac{\tan a_1\tan a_3}{\cos a_2},
+$$
+
+其中 $\theta$ 是 $u,w$ 的夹角，弧时相等对应 $\cos\theta=0$。固定三段角长后，中间两点的正交补为二维，故可任取 $\theta$ 并实现相应读数。若 $\eta<1$，时差的精确范围是 $[K\log(1-\eta),K\log(1+\eta)]$。若 $\eta\ge1$，端点内积仍为正时，时差的精确范围是 $(-\infty,K\log(1+\eta)]$。[原生旋子相位见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7300944226)
+
 ## 弧长反射下相等的终点固有时 {#ou-induced-geodesic-reflected-lapse}
 
 `ARGUED` 在腰部正规坐标构造中取 $X=1$、$M=Y=1/10$。记一次直角接合的路线为 $\Gamma_1=A\to K\to D$，两次直角接合的路线为 $\Gamma_2=A\to B\to C\to D$。在每个充分小的尺度上，两路端点相同，诱导总长同为 $L$，各腿正重合度的乘积都等于 $N_A\cdot N_D$，其中 $N$ 是 Gauss 法线。每一腿都是强凸邻域内空间度量 $g_B$ 的最短测地段。[内在测地线上的等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)

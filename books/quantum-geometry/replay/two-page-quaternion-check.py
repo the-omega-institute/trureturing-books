@@ -510,7 +510,7 @@ def triangle_direction(a, b, c):
 
 
 def endpoint_centers(c, p, q, d, e, h, j, K, H):
-    """Centers on one active page at v=r, in the symmetric frame."""
+    """Centers in the symmetric frame for half-angle cosine h and sine j."""
     m1 = (h*K-j*H*(d*c-e*p), j*H*e*q, -j*H*d*q, j*H*(e*c+d*p))
     m2 = (-h*K+j*H*(d*c+e*p), j*H*e*q, j*H*d*q, j*H*(e*c-d*p))
     l1 = (0, h*H*d+j*K*c, h*H*e-j*K*p, -j*K*q)
@@ -1169,9 +1169,14 @@ def certify_sharper_cubic_family(u):
     print(f"Balanced cubic coefficient enclosure: [{balanced.lo}, {balanced.hi}]/{SCALE}.")
 
 
-def certify_cubic_coefficient():
+def tight_critical_height_bracket():
     lower, upper = Fraction("0.30089628493153"), Fraction("0.30089628493154")
     assert critical_height_polynomial(lower) > 0 > critical_height_polynomial(upper)
+    return lower, upper
+
+
+def certify_cubic_coefficient():
+    lower, upper = tight_critical_height_bracket()
     check_critical_outer_threshold(lower, upper)
     u = Interval.rational(lower, upper)
     certify_restricted_cubic_family(u)
@@ -1348,6 +1353,93 @@ def certify_double_triangle():
     print(f"Double-triangle inner minimum margin: {min(margin for _, margin in charts)}/{SCALE}.")
 
 
+def certify_local_eight_exponent():
+    u = Interval.rational(*tight_critical_height_bracket())
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    K, H = u/j, (u/j)/j
+    kappa = (1-u.square())/(5-u.square())
+    assert kappa.lo > 0 and 5*kappa.hi < SCALE
+
+    early = (
+        (21895, 97574), (-99975, 2253), (-1909, -99982),
+    )
+    middle = ((1, 0), (48559, 87418), (-55466, -83208))
+    plane_seed, terminal = (57790, 81610), (53573, -84439)
+    rolls = (
+        (27118, -96253), (-99359, 11306), (8164, 99666),
+        (67366, 73904), (-73636, -67658), (-62500, -78063),
+        (-65023, -75974), (66388, 74784),
+    )
+    for triple in (early, middle):
+        for (c, s), (c_next, s_next) in zip(triple, triple[1:]+triple[:1]):
+            assert c*s_next - s*c_next > 0
+    plane_c, plane_s = interval_unit(plane_seed)
+    assert plane_s.lo > 0
+
+    angles = early + middle + (terminal, tuple(-x for x in terminal))
+    frames = []
+    zero, one = Interval.rational(0), Interval.rational(1)
+    for index, (angle, roll) in enumerate(zip(angles, rolls)):
+        ct, st = interval_unit(angle)
+        cr, sr = interval_unit(roll)
+        cp, sp = (one, zero) if index < 3 else (plane_c, plane_s)
+        axis = (ct, st*cp, st*sp)
+        tangent = (-st, ct*cp, ct*sp)
+        normal = (zero, -sp, cp)
+        b = tuple(cr*x+sr*y for x, y in zip(tangent, normal))
+        cross = tuple(-sr*x+cr*y for x, y in zip(tangent, normal))
+        frames.append((axis, b, cross))
+    roll_gap = frames[3][1][2].square() - frames[3][2][2].square()
+    assert roll_gap.lo > 0
+
+    # The middle triangle is normalized here to have all three cap bounds 1.
+    middle_axes = tuple(map(interval_unit, middle))
+    terminal_axis = interval_unit(terminal)
+    supports = []
+    for a, a_next in combinations(middle_axes, 2):
+        supports.append(dot(terminal_axis, tuple(x+y for x, y in zip(a, a_next)))
+                        / (1+dot(a, a_next)))
+    support_lower = max(max(0, value.lo, -value.hi) for value in supports)
+    support_upper = max(max(-value.lo, value.hi) for value in supports)
+    assert 0 < support_lower <= support_upper
+    print(f"Middle triangle support: [{support_lower}, {support_upper}]/{SCALE}.",
+          flush=True)
+
+    # The same endpoint and its symmetric half-angle rotation serve all pages.
+    direction = interval_unit((9971078, -742432, -162503))
+    w = Interval.rational(Fraction(7330666, 10000000))
+    cos_half = 1/(1+w.square()).sqrt()
+    sin_half = w*cos_half
+    edge_surplus = (1-w.square())/(1+w.square())-u
+    assert edge_surplus.lo > SCALE//80000
+    private_surplus = Fraction(39, 100000)
+    pairs = (
+        ((43843824, 63858529, -62689676, 8355357), (1913137, 52089430, 16172944, 83794195)),
+        ((92822030, -357477, 487639, -37198188), (-5279920, -358425, -1019930, -99854663)),
+        ((-8123338, 60703645, -35285782, 70738904), (-52064769, 60542863, 57834350, 16703576)),
+        ((394333, -7559500, 10312020, 99178429), (-394232, -7559511, -10312034, 99178427)),
+        ((52966008, 25530104, 39685814, 70482991), (-8845332, 65658942, 73570827, -14071133)),
+        ((43384321, -56874009, 29407705, -63390336), (-55117719, -54409668, -31555041, -54826130)),
+        ((394209, -58039303, 79172220, -19053702), (-55876126, -3476805, 51576809, 64850622)),
+        ((73700556, -3662490, 10795620, -66620333), (-22559926, 1733949, -56400105, -79417072)),
+    )
+    for (axis, b, cross), pair in zip(frames, pairs):
+        c, p, q = dot(axis, direction), dot(b, direction), -dot(cross, direction)
+        centers = endpoint_centers(c, p, q, h, j, cos_half, sin_half, K, H)
+        assert certifies_private_pair(pair, centers, u+private_surplus, 0)
+    print(f"Finite turn: shared surplus > 1/80000, "
+          f"all private score surpluses > {private_surplus}, "
+          f"roll gap >= {roll_gap.lo}/{SCALE}.", flush=True)
+
+    # No sign symmetry is assumed for these eight frames.
+    charts = [eight_page_cover(frames, h, j, face, sign, outer=False, full_chart=True)
+              for face in range(3) for sign in (-1, 1)]
+    counts, margins = zip(*charts)
+    assert min(margins) > 0
+    print(f"Local eight-page inner cover: {sum(counts)} boxes ({counts}).")
+    print(f"Local eight-page margin numerators: {margins}, scale {SCALE}.")
+
+
 def main():
     left, right = Fraction(87401, 100000), Fraction(87402, 100000)
     assert crossover(left) > 0 > crossover(right)
@@ -1380,6 +1472,8 @@ if __name__ == "__main__":
                               help="run only the eight-page cubic coefficient certificate")
     certificates.add_argument("--double-triangle", action="store_true",
                               help="run only the double-triangle eight-page certificate")
+    certificates.add_argument("--local-eight-exponent", action="store_true",
+                              help="run only the local eight-page cap and finite-turn checks")
     args = parser.parse_args()
     if args.quartic_obstruction:
         certify_quartic_obstruction()
@@ -1389,6 +1483,8 @@ if __name__ == "__main__":
         certify_cubic_coefficient()
     elif args.double_triangle:
         certify_double_triangle()
+    elif args.local_eight_exponent:
+        certify_local_eight_exponent()
     else:
         main()
         certify_critical_book()

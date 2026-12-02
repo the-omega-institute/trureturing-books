@@ -138,6 +138,7 @@
     - [G.12.1 Prime-Shell Calibration and Native Readings of Waist Spins](appendix-g-waist-spin-calibration.md)
     - [Fresh Calls for Equal-Time Holonomy Readout](appendix-a-holonomy-fresh-calls.md)
     - [First Visible Order and Optimal Native Slot Readout](appendix-a-ordered-mark-native-optimum.md)
+    - [TFT Rotation Axes, Parity Retention, and Complete-Call Risk](appendix-g-tft-rotation-parity.md)
     - [Recovering Clock Rates from Arrival Proper Time](appendix-a-clock-rate-inversion.md)
     - [Recovering the Slow-Route Lapse from Threshold Curvature](appendix-a-clock-threshold-second-response.md)
     - [Equal-Time Waist Designs](appendix-a-waist-equal-time-designs.md)

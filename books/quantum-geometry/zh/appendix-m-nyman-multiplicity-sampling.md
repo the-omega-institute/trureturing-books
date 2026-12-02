@@ -45,6 +45,25 @@ $$
 
 对任意固定的少于 $M$ 个取样点，读数关于权重的线性映射有非零核向量。它的正部和负部是两组不同的非负权重，且所有读数相同，下界允许总质量变化。[取样不足时的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) 此处使用精确读数，有噪声时的误差取决于取样位置。
 
+**正深度向锚点收缩时的噪声放大。** 固定 $M\ge2$ 和两两不同的 $z_1,\ldots,z_{M-1}\in(0,1]$。取锚点 $k_0=0$，其余采样位置由 $r_i=t z_i$ 确定，其中 $0<t\le1$。记 $L(t)$ 为从实权重向量到 $M$ 个原始读数的线性映射。令 $\beta_i=(z_i^2\prod_{h\ne i}(z_i-z_h))^{-1}$，乘积遍及其他正节点。当 $t\downarrow0$ 时，缩放逆算子 $t^M L(t)^{-1}$ 收敛到秩一映射
+
+$$
+R(a)_m=\frac{(-1)^{m+1}\binom{M}{m}}{I_M}
+\sum_{i=1}^{M-1}\beta_i(a_0-a_i),\qquad 1\le m\le M.
+$$
+
+证明在 $0,z_1,\ldots,z_{M-1}$ 处插值多项式 $\sum_{j=1}^M I_jt^jf_j X^{j-1}$。锚点的值是 $t a_0/4$，正节点处的值是 $(a_0-a_i)/((1+k_i)z_i)$。将恢复的权重乘以 $t^M$ 后，较低阶的轮廓系数贡献趋于零，只留下最高阶差商。[缩放逆算子的极限](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.scaled_inverse_tendsto) · [极限的秩](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.limitingMatrix_rank)
+
+读数和权重空间均取最大范数时，任意带符号读数误差的最坏放大率满足
+
+$$
+\lim_{t\downarrow0}t^M\|L(t)^{-1}\|_{\infty\to\infty}
+=\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}
+\left(\left|\sum_i\beta_i\right|+\sum_i|\beta_i|\right)>0.
+$$
+
+括号内第一项来自锚点的读数误差。$M=2$ 时，代入 $I_2=\pi/2$ 与 $\beta_1=1/z_1^2$，该常数等于 $8/(\pi z_1^2)$。这里固定重数上界 $M$ 与深度比例，并在原始系数读数上衡量误差。[误差放大的精确常数](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
+
 **只取正样本时的奇偶差异。** 若 $M=1$ 或 $M$ 为偶数，$(0,1]$ 内任意 $M$ 个不同的取样参数都能确定全部实权重。若 $M\ge3$ 为奇数，则存在 $(0,1)$ 内的 $M$ 个不同参数，使两组不同的非负权重在所有这些点读数相同。后一结论允许总质量变化。[正样本唯一性](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [奇数重数上界下的碰撞](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 先按取样位置排序，读数随之同序排列。设 $r=4k/(1+k)^2$。用 $1+k=2/(1+\sqrt{1-r})$，可把正读数写成
