@@ -1031,6 +1031,18 @@ $$
 
 纯类时例子可取 $T=10L/3,\ w=12/13$。绕行全程用 $3/5$，直达先等 $9L/4$，再用 $12/13$ 走完，两钟读数都为 $8L/3$。若另按空间圆度规平行输运一个初始指向 $i$ 的单位矢量，则直达后指向 $-1$，经 $j$ 后指向 $-j$。两终端指针的欧氏距离为 $\sqrt2$，初始指向 $k$ 的指针则在两路均保持 $k$。这样就能在相同起讫事件和相同固有时下，逐一指定能区分路线的观测方向。
 
+<a id="mirror-arc-orthogonal-projected-maurer-cartan-phase"></a>
+
+**对[同钟面的正交弧](#mirror-arc-orthogonal-octant-clock-matching)，能否给出一种两路完全相同的输运，又给出另一个可分辨方位的相位读数？** `MODEL` 在 $S^3=SU(2)$ 上固定左不变标架，写 $\omega=x^{-1}dx$。矩阵指针按 $dU=-\omega U$ 输运；另一个可标定的标量相位探针只积分选定方向 $a$ 的实一形式 $\alpha_a=\langle a,\omega\rangle$。对所有从 $p=1$ 到 $q=i$ 的路线，第一种输运都是 $q^{-1}p=-i$，由直接微分 $x^{-1}p$ 可得。
+
+`ARGUED` 一条大圆弧 $x=x_0\exp(un)$ 有 $\omega=n\,du$。直达路的生成方向是 $i$，经 $m=j\cos\phi+k\sin\phi$ 绕行的两段生成方向是 $m$ 和 $-mi$，各段参数长均为 $\pi/2$。先走绕行再反走直达，分量积分组成的矢量为
+$$
+V=\oint\omega=\frac{\pi}{2}\bigl[-i+(\cos\phi-\sin\phi)j+(\sin\phi+\cos\phi)k\bigr].
+$$
+沿 $i$ 的积分恒为 $-\pi/2$。分别沿 $j,k$ 读取标量探针的相位 $e^{i\lambda V_j}$、$e^{i\lambda V_k}$，在 $0<\lambda<\sqrt2$ 时两个主辐角都能唯一解包。由 $\cos\phi=(V_j+V_k)/\pi$ 和 $\sin\phi=(V_k-V_j)/\pi$ 即可恢复中点方位。
+
+这里完整联络服从 $d\omega+\omega\wedge\omega=0$。对两个左不变向量场 $X,Y$，标量分量却有 $d\alpha_a(X,Y)=-\langle a,[X,Y]\rangle$，取括号在固定标架中的分量。选定标架并读取一种标量联络，是明确另加的测量操作。它与先完成矩阵输运再看终点指针，给出两种可分别检验的预言。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
