@@ -219,7 +219,7 @@ $$
 
 这个参考方向使最靠近上端点、读数仍可落入同一误差区间的那对斜率取得最大的角向割线差。当 $\delta$ 趋于零时，$h_*/2\sim(1+U^2)\delta$。参考角改动 $\epsilon$ 时，任意斜率的散度改动至多为 $|\epsilon|$，故有理参考射线可任意逼近最优值。取 $L=2,\ U=4,\ \delta=13/170$，便有 $V=19/8$、$\tan\theta=1/2$，用有理射线精确达到最坏误差 $13/16$。
 
-以经典 RH 为输入时，算术斜率包络取 $U=n+E_n$、$L=n-E_n$，其中 $E_n=(7/8)\sqrt n\log^2n+2$。充分大的 $n$ 使 $1\le L<U$。斜率误差尺度为 $\min\{E_n,n^2\delta\}$，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
+对 $n\ge5000$，将[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)代入 [Schoenfeld 的切比雪夫估计](lean:D5/S3/Weil/Mertens/Cryptids/Schoenfeld.abs_psi_sub_self_le_seven_eighths_of_five_thousand_le)，再计入有理斜率与 $\psi(n)$ 之间不足 $2$ 的误差，得到算术斜率包络 $[L,U]$，其中 $U=n+E_n$、$L=n-E_n$，$E_n=(7/8)\sqrt n\log^2n+2$。充分大的 $n$ 使 $1\le L<U$。斜率误差尺度为 $\min\{E_n,n^2\delta\}$，上述精确界适用于把区间内斜率视为未知的测量模型。[《OMEGA 统一》的算术投影](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/zh/ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1)
 
 ### 参考射线限于有限集合时，误差界怎样变化？ {#ou-projective-spread-finite-reference-library}
 
