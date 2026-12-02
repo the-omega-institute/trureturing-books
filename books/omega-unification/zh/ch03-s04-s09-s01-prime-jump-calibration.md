@@ -865,6 +865,17 @@ $$
 $$
 若 $x/d=p/q$ 为最简分数，就需 $q\mid 2k$。存在奇数解当且仅当 $4\nmid q$，此时最小的 $k$ 为 $q/\gcd(q,2)$。无理比值不能在有限设置上达到这种确定性读出。对于 $x=3/5,y=4/5$，$x/d=3$，取 $\theta=10\pi$ 就足够。对 $x=1/10,y=1/2$，$x/d=1/4$。任何奇数 $k$ 的候选设置都使三个余弦均为零，两个端口各占一半。若让参考臂实际积累同一带符号纵标驱动的相位 $\pm\theta x$，则读到 $\cos[\theta(z-x)]$，所有两速组都能在 $k=1$ 判别。这一可行性条件取决于观察者保留和补偿了哪一个相位参考。
 
+<a id="jump-clock-reference-marginal-error"></a>
+
+**参考钟的制备稍有偏差，会影响“两段同速”的判断多少？** `MODEL` 两段各占一半主时，钟率在 $[0,1]$ 内。令 $R$ 等概率取两段之一的钟率，$S=(X_1+X_2)/2$。直接路径另按分布 $P$ 抽取 $X$，实测其与 $R$ 的分布 $Q$ 之间的一阶 Wasserstein 距离至多为 $\epsilon\le1$。即能把两个分布配对，使平均绝对钟率差至多为 $\epsilon$。沿途保留同一独立的带符号纵标。取 $t=1/10$，实际比较 $D=\mathbb E[Y(tX)-Y(tS)]$，理想的随机段参考给 $J=\mathbb E[Y(tR)-Y(tS)]$。[短延迟零点谱的曲率及单调性](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+
+`ARGUED` 记 $\omega_t(u)=Y(0)-Y(tu)$。在 $[0,t]$ 上 $Y$ 递减且凸。长度为 $tu$ 的降幅以从零开始时最大，故 $|Y(tx)-Y(ty)|\le\omega_t(|x-y|)$。$\omega_t$ 递增且凹，取上述配对再用詹森不等式即得 $|D-J|\le\omega_t(\epsilon)$。取 $P=\delta_0,\ Q=\delta_\epsilon$ 可达此误差。如果还测得两路均值 $\widehat D$ 的差值误差至多为 $e$，曲率界 $Y''\ge m=2.942$ 给出
+$$
+\mathbb E (X_1-X_2)^2\le\frac8{mt^2}\,[\widehat D+e+\omega_t(\epsilon)] .
+$$
+
+短延迟展开给 $\omega_t(\epsilon)=(t\epsilon/2)\log(1/\epsilon)+O_t(\epsilon)$。即使参考与随机段的均值相同，也可有这一误差量级。取 $P=(\delta_0+\delta_1)/2$，$Q=(\delta_\epsilon+\delta_{1-\epsilon})/2$，其中 $0<\epsilon<1/2$。有序配对给 $W_1=\epsilon$，两者均值均为 $1/2$。零附近那半份读数贡献 $(t\epsilon/4)\log(1/\epsilon)+O_t(\epsilon)$，靠近单位速率的另一半贡献 $O_t(\epsilon)$。若两种制备的钟率都有共同正下界 $a$，则 $Y'$ 在 $[ta,t]$ 有界，读数偏差至多为 $t\sup_{[ta,t]}|Y'|\,\epsilon$。[零延迟附近的对数项](#jump-clock-law-local-logarithm)
+
 ## C.9.7.8 从素数幂读数恢复路径时，反演在哪个权重下稳定？ {#jump-mangoldt-probe-stability}
 
 `ARGUED` 前述消去探针的论证给出精确读数的唯一性。有噪声时还需要知道除以探针乘子会把误差放大多少。对 $\beta>1$ 保留原始权重 $\mu_\beta$，其傅里叶乘子是 $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$。全频段上最小的乘子模为

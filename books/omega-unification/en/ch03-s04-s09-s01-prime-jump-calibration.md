@@ -867,6 +867,17 @@ $$
 $$
 If $x/d=p/q$ in lowest terms, the divisibility condition is $q\mid 2k$. An odd solution exists precisely when $4\nmid q$, in which case the smallest $k$ is $q/\gcd(q,2)$. An irrational ratio never attains a deterministic reading at any finite setting. For $x=3/5,y=4/5$ the ratio is $3$ and $\theta=10\pi$ suffices. For $x=1/10,y=1/2$, the ratio is $1/4$. Every candidate setting with odd $k$ makes all three cosines zero, giving equal probabilities at both ports. A reference arm that physically accumulates phase $\pm\theta x$ from the same signed ordinate reads $\cos[\theta(z-x)]$, restoring discrimination at $k=1$ for every two-rate pair. The condition therefore specifies which phase reference an observer needs for this readout.
 
+<a id="jump-clock-reference-marginal-error"></a>
+
+**How much can a change in reference preparation affect the test for equal leg rates?** `MODEL` Each leg takes half the master duration and has a rate in $[0,1]$. Let $R$ select the rate of one leg uniformly and put $S=(X_1+X_2)/2$. The direct route draws $X$ from a separate law $P$. Suppose calibration bounds the first Wasserstein distance between $P$ and the law $Q$ of $R$ by $\epsilon\le1$. Thus the laws can be coupled with mean absolute rate difference at most $\epsilon$. Each record retains one independent signed ordinate throughout. Fix $t=1/10$. The measured comparison is $D=\mathbb E[Y(tX)-Y(tS)]$, and the ideal random-leg reference would give $J=\mathbb E[Y(tR)-Y(tS)]$. [Short-delay curvature and monotonicity of the spectral readout](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+
+`ARGUED` Write $\omega_t(u)=Y(0)-Y(tu)$. On $[0,t]$ the function $Y$ decreases and is convex. Its largest drop across an interval of length $tu$ starts at zero, so $|Y(tx)-Y(ty)|\le\omega_t(|x-y|)$. Since $\omega_t$ increases and is concave, apply Jensen's inequality to the chosen coupling to obtain $|D-J|\le\omega_t(\epsilon)$. The pair $P=\delta_0,\ Q=\delta_\epsilon$ attains this error. If the estimate $\widehat D$ of the difference has absolute error at most $e$, the curvature bound $Y''\ge m=2.942$ gives
+$$
+\mathbb E (X_1-X_2)^2\le\frac8{mt^2}\,[\widehat D+e+\omega_t(\epsilon)] .
+$$
+
+The short-delay expansion gives $\omega_t(\epsilon)=(t\epsilon/2)\log(1/\epsilon)+O_t(\epsilon)$. Even matching the two mean rates allows an error of this order. Take $P=(\delta_0+\delta_1)/2$ and $Q=(\delta_\epsilon+\delta_{1-\epsilon})/2$ with $0<\epsilon<1/2$. The increasing coupling gives $W_1=\epsilon$ and both means equal $1/2$. The half of the mass near zero contributes $(t\epsilon/4)\log(1/\epsilon)+O_t(\epsilon)$ to the readout discrepancy. The half near unit rate contributes $O_t(\epsilon)$. If both preparations have a common positive rate floor $a$, then $Y'$ is bounded on $[ta,t]$ and the readout error is at most $t\sup_{[ta,t]}|Y'|\,\epsilon$. [Logarithmic term at zero delay](#jump-clock-law-local-logarithm)
+
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
