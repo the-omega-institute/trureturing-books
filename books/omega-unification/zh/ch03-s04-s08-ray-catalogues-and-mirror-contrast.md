@@ -789,15 +789,7 @@ $$
 - <a id="mirror-arc-clock-schedule-hexagram-parity"></a> [各站的两只钟都给出相同读数时，如何记录速率的先后？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-schedule-hexagram-parity)
 - <a id="mirror-arc-clock-schedule-spin-lift"></a> [双侧门指针记录快慢次序的奇偶时，还能推测自旋提升的正负吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-clock-schedule-spin-lift)
 
-<a id="mirror-arc-shell-static-clocks-radar"></a>
-
-**若把极小圆弧体的有理钟速律直接规定为引力红移，如何检验它对应哪种空间几何？** `MODEL` 取 $c=1$ 与单位尺度，在 $0\le r<1$ 上用面积 $4\pi r^2$ 标定各同心壳的半径。设静态球对称线元为 $ds^2=-N(r)^2dt^2+A(r)dr^2+r^2d\Omega^2$，中心钟以 $t$ 计时。规定 $N(r)=\sqrt{1-r^2}$。若 $r=2\nu/(1+\nu^2)$，则壳上相对于中心静止的钟恰有 $\dot\tau=N=(1-\nu^2)/(1+\nu^2)$，取 $0\le\nu<1$。
-
-`ARGUED` 取 $A_0(r)=1$ 或 $A_1(r)=1/(1-r^2)$。两者在每个已标定半径给出同一静止钟速与相同的壳面积，但由中心到壳的径向固有距离分别是 $r$ 与 $\arcsin r$。后一种取 $r=\sin\chi$，空间线元为 $d\chi^2+\sin^2\chi\,d\Omega^2$，前一种的空间切片平坦。令壳即时反射径向光脉冲，在中心用同一只钟测往返时长 $E(r)$。由径向零线元，
-$$
-E(r)=2\int_0^r\frac{\sqrt{A(u)}}{N(u)}\,du .
-$$
-在 $\nu=1/2$、即 $r=4/5$ 处，两壳钟速都是 $3/5$，两种回波时长分别为 $2\arcsin(4/5)$ 和 $\log9$。若测得整个回波函数并已知静止钟速律，则 $A(r)=[N(r)E'(r)/2]^2$。壳上钟速给出度规的时间分量，径向光回波另行测出其径向空间分量。本实验指定运动学度规，物质源与引力场方程属于额外的物理问题。
+- <a id="mirror-arc-shell-static-clocks-radar"></a> [若把极小圆弧体的有理钟速律直接规定为引力红移，如何检验它对应哪种空间几何？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-static-clocks-radar)
 
 <a id="mirror-arc-clock-cuts-first-prime-ratio"></a>
 
@@ -809,47 +801,10 @@ g_X=\frac{\log2}{d_X},\qquad J_X=-\frac{d_X\log2}{2Z\sqrt2}.
 $$
 故 $g_t/g_\tau=J_\tau/J_t=7/5$，且两个通道都满足 $g_XJ_X=-(\log2)^2/(2Z\sqrt2)$。固有时通道给出 $m=12\log2/(7g_\tau)$，两个镜像站位 $x,L-x$ 仍给出相同读数。若仪器只在开区间 $0<g<G$ 记录尖点，须有 $m>12\log2/(7G)$ 才能检出这个素数折点。弧长中点最早可检出，条件为 $G>24\log2/(7L)$。有限零点截断给出的光滑曲线需要另行规定有限精度下的检测程序。
 
-<a id="mirror-shell-finite-echo-volume-blindness"></a>
-
-**若在有限多个已知半径测量[壳上钟速与径向光回波](#mirror-arc-shell-static-clocks-radar)，两个观测站之间的空间还能怎样变化？** `MODEL` 保持面积半径 $r$ 和静止钟速 $N(r)=\sqrt{1-r^2}$。令 $q(r)=\sqrt{A(r)}/N(r)>0$，中心的往返回波时长为 $E(r)=2\int_0^r q(u)\,du$。在 $0<r<\sqrt{2/3}$ 内取一个没有观测站的开区间 $I$，在其中放入非负、非零且支撑紧含于 $I$ 的光滑函数 $b$。
-
-`ARGUED` 取充分小的 $\eta>0$，把 $q$ 换为 $q_\eta=q+\eta b'$，并令 $A_\eta=(Nq_\eta)^2$。新密度仍为正。回波时间的改动恰为 $2\eta b(r)$，所以所有原有站点的回波均相同，每个半径的静止钟速也相同。若零点相位钟只按这些站点的回波时长取相位，则全谱上逐个零点的相位也一致。可是区间 $I$ 的径向固有厚度和空间体积发生了方向相反的变化：
-$$
-\Delta\ell=-\eta\int_I N'b\,dr>0,\qquad
-\Delta V=-4\pi\eta\int_I (r^2N)'b\,dr<0 .
-$$
-第一式用到 $N'=-r/N$，第二式用到 $(r^2N)'=r(2-3r^2)/N$。两个式子都来自一次分部积分，边界项为零。相同壳面积、钟速和有限次回波，允许中间的壳层变厚而总体积减少。
-
-<a id="mirror-shell-radial-angular-sector-holonomy"></a>
-
-**取相同的两个端点，先沿半径再走圆弧，与先走圆弧再沿半径，能否得到同一指针方向？** `MODEL` 在球对称静态空间切片的赤道面取 $0<a<b$。以面积半径 $r$ 和方位角 $\phi$ 为坐标，线元为 $A(r)dr^2+r^2d\phi^2$。从 $(a,0)$ 到 $(b,\theta)$ 的两条路线各转一次直角。观察者在两端都用有向正交标架 $e_r=A^{-1/2}\partial_r,\ e_\phi=r^{-1}\partial_\phi$ 读指针，沿途使用空间 Levi-Civita 平行输运。
-
-`ARGUED` 写 $C(r)=1/\sqrt{A(r)}$。沿径向标架平行，沿圆弧有 $\nabla_{\partial_\phi} e_r=C(r)e_\phi$。因此平行指针相对于该标架的角度沿圆弧改变 $-C(r)\,d\phi$。先走半径的读数减去先走圆弧的读数，所得有向角模 $2\pi$ 为
-$$
-\sigma(\theta)=\theta [C(a)-C(b)] \pmod {2\pi}.
-$$
-取 $a=3/5,\ b=4/5,\ \theta=\pi/2$。[相同静止钟速的两种度规](#mirror-arc-shell-static-clocks-radar)中，平坦空间切片给出零，$A=(1-r^2)^{-1}$ 给出 $\pi/10$。
-
-若[度规扰动](#mirror-shell-finite-echo-volume-blindness)完全支撑在原有观测站之间，则各站上的 $C$ 相同。在这两种度规下，用径向腿和沿观测壳的圆弧拼成任何有限路线，其总指针转角都相同。因为每一段圆弧只读出所在壳的 $C$，径向腿在这个标架中不累积转角。壳间仍可有不同的径向厚度和体积。
-
-<a id="mirror-shell-echo-distance-volume-region"></a>
-
-**固定[回波时长](#mirror-shell-finite-echo-volume-blindness)，再测得壳层的径向厚度，能给体积多紧的界？** `MODEL` 在 $0\le a<b<1$ 的两球壳间，记回波时长差的一半为 $M=\int_a^b q(r)\,dr$。定义无量纲读数 $u=\ell/M$、$w=V/(4\pi M)$。在概率测度 $q(r)\,dr/M$ 下，由 $\sqrt A=Nq$ 与 $r^2=1-N^2$ 得
-$$
-u=\mathbb E N,\qquad w=\mathbb E f(N),\qquad f(z)=z-z^3 .
-$$
-
-`ARGUED` 设 $\alpha=N(b)$，$\beta=N(a)$，用 $H$ 表示连接 $(\alpha,f(\alpha))$ 与 $(\beta,f(\beta))$ 的直线。可达读数的闭包精确为 $\alpha\le u\le\beta$、$H(u)\le w\le f(u)$。上界来自 $f$ 的严格凹性，下界来自其图像高于端点弦。集中于 $N=u$ 的点质量取到上边界，只在两端分配且有相同均值的质量取到下边界。两种测度的凸组合填满其间的竖线段。这些理想测度都能用总质量固定的光滑正密度逼近，实际处处正的密度满足严格不等式。
-
-例如 $a=0,\ b=4/5$ 时，若 $u=4/5$，则 $24/125\le w\le36/125$ 给出极限范围。为在逼近边界时精确保留这个内点均值，可在均值两侧各取相邻的光滑近似，再以正系数调节到指定均值。即使已取得径向厚度，体积还有一段可以量化的余量。
-
-<a id="mirror-shell-quarter-and-rational-oblique-sector"></a>
-
-**把[正交扇区](#mirror-shell-radial-angular-sector-holonomy)从四分之一圈加到两次四分之一圈，能读出全部输运系数吗？** `MODEL` 两壳之间有未知实数 $D=C(a)-C(b)$。把孔径角为 $\theta$ 的有向指针差读成单位复数 $z_\theta=\exp(i\theta D)$。四分之一圈与半圈给出的两个端口读数在 $D\mapsto D+4k$ 下同时保持不变，$k\in\mathbb Z$。
-
-`ARGUED` 再选有理单位方向 $(\cos\theta,\sin\theta)=(3/5,4/5)$。若 $\theta/\pi$ 有理，则 $e^{i\theta}$ 是单位根，而 $2\cos\theta=e^{i\theta}+e^{-i\theta}$ 应是有理代数整数，即整数，与 $6/5$ 矛盾。若两组参数给出相同的四分之一圈读数，差必为 $4k$；偏角读数也相同则 $4k\theta\in2\pi\mathbb Z$，故 $k=0$。两种精确孔径读数合起来就能唯一确定实数 $D$。
-
-若四分之一圈读数精确，先验又限定任意两个候选相差 $4k$ 且 $|k|\le K$，$K\ge1$，偏角复读数的候选间距至少为 $2\min_{1\le k\le K}|\sin(2k\theta)|>0$。绝对误差严格小于该下界的一半即可判别。随候选范围无界扩大，整数倍 $2k\theta/\pi$ 可任意接近整数，故没有统一的正间距。选择观测方向能解除精确值的模糊；实际分辨能力还取决于仪器误差与参数范围。
+- <a id="mirror-shell-finite-echo-volume-blindness"></a> [若在有限多个已知半径测量壳上钟速与径向光回波，两个观测站之间的空间还能怎样变化？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-finite-echo-volume-blindness)
+- <a id="mirror-shell-radial-angular-sector-holonomy"></a> [取相同的两个端点，先沿半径再走圆弧，与先走圆弧再沿半径，能否得到同一指针方向？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-radial-angular-sector-holonomy)
+- <a id="mirror-shell-echo-distance-volume-region"></a> [固定回波时长，再测得壳层的径向厚度，能给体积多紧的界？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-echo-distance-volume-region)
+- <a id="mirror-shell-quarter-and-rational-oblique-sector"></a> [把正交扇区从四分之一圈加到两次四分之一圈，能读出全部输运系数吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-quarter-and-rational-oblique-sector)
 
 <a id="mirror-round-shell-one-two-orthogonal-same-clocks"></a>
 
