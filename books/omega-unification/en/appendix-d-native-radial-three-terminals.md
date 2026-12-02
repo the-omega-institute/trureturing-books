@@ -67,6 +67,18 @@ Run the program from this edition with Python 3 to enumerate the $12^3$ triples,
 
 On each edge divide by its weight for different cosets. Take the logs of the equal-ray and distinct-ray same-coset weights as the two parameters. The gradient of the log partition sum gives the means of the two indicators per edge. Its Hessian is the strictly positive definite covariance matrix of the six indicators. With the terminals in three different cosets all six indicators vanish. For each terminal pair, placing that pair in one coset and the third terminal in another makes it possible to set either indicator of that pair to one with the rest zero. Thus every nonzero linear combination has positive variance, and distinct parameter vectors have distinct gradients. The three tables uniquely fix the normalized edge weights. Hence this elimination gives the same three-terminal law as the equal-weight triangle. For example, it applies to one hidden vertex with three arms whenever one arm has positive constant weight.
 
+For any three given hidden arms with positive different-coset weights, the six terminal-edge parameters admit a unique fit among positive weights. Indeed, the weight $s_\tau$ left by the hidden vertex is positive for every terminal triple $\tau$. If the terminals occupy at most two cosets, put the hidden vertex in an unused coset. If they occupy all three, give it the same ray as the first terminal. Both choices work even when an arm gives zero weight to distinct rays in the same coset.
+
+Let $T(\tau)$ collect the six indicators above and let $m$ be their target mean. The positive triangle law expresses $m$ as a strictly positive weighted average over all $T(\tau)$. For each unit vector $e$, the maximum of $\langle e,T(\tau)-m\rangle$ over triples is positive, since the support contains zero and all six unit vectors. By compactness of the unit sphere this maximum has a uniform lower bound $\eta>0$. Thus $f(\lambda)=\log\sum_\tau s_\tau e^{\langle\lambda,T(\tau)-m\rangle}$ is at least $\log\min_\tau s_\tau+\eta\|\lambda\|$ and attains a finite minimum. The positive definite Hessian makes the minimizer unique, and its vanishing gradient gives the three target tables. To decide whether the given arms admit a graph in the prescribed class, it remains to check $x\ge1\ge z>0$ and $x+z\ge2$ for each fitted terminal edge $(x,1,z)$. [Positive fits and the radial cone condition](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351468775)
+
+The cone condition excludes some strong arms. Divide each terminal edge by its equal-ray weight. The product of the terminal factors is then one when all three rays agree and at most one on every other assignment. Adding the terminal edges can only increase the probability of complete agreement or leave it unchanged. In the bare star the terminals are independent given the hidden ray. Its arms must therefore satisfy the following necessary condition for a fit in the cone.
+
+$$
+\frac{\prod_a x_a+8\prod_a y_a+3\prod_a z_a}{\prod_a(x_a+8y_a+3z_a)}<\frac{23}{200}.
+$$
+
+The numerator counts the three possible relations of the common terminal ray to the hidden ray. The strict upper bound follows because the prescribed $\Pr(A=B)=23/200$ also counts $A=B\ne C$, which has positive probability. For example, three arms of weight $(11,1,1)$ give $61/484>23/200$ on the left. No choice of terminal edges in the cone can fit the prescribed tables for this star.
+
 **Which way do three weak hidden arms move the reading?** `ARGUED` Add one hidden vertex to the triangle and normalize its three arm weights to $(1+u_a,1,1-v_a)$ with $0\le v_a\le u_a$. There is an $\epsilon>0$ such that whenever all three $u_a$ lie in $(0,\epsilon)$, the six normalized terminal-edge parameters can be fitted uniquely to preserve the three tables exactly, and $q>q_\triangle$. The arms may approach constant weights at different rates.
 
 For fixed arms the Jacobian from terminal log weights to the six pair probabilities is again the covariance matrix above. Its invertibility at constant arms gives an analytic fit by the implicit function theorem. The initial triangle weights lie in the interior of the cone, so the fitted weights stay in the cone for small perturbations. Strict convexity for positive weights gives uniqueness. Under the triangle law let $R$ be the residual after projecting the orthogonality indicator $O$ onto the constant and six pair indicators by least squares. For a log-weight perturbation $f$, refitting removes its projection onto the pair statistics to first order, giving a response $\mathbb E[Rf]$ at fixed marginals. Permuting the terminals preserves the triangle law and $O$, so projecting onto $1,i,j$ suffices to compute $R$.
@@ -103,6 +115,50 @@ Both inequalities are strict even for graphs with zero weights. Positivity of th
 For strictness at the upper end, assign $A,B$ distinct labels in the first coset, put $C$ in the second, and give every other vertex the same label in the third. Use the positive $y$ term across cosets, the positive $z$ term on any $A,B$ edge, and a positive term from $z$ and $x-z$ between hidden vertices. This term has positive weight. Here $A,B$ share a coset and occupy different $T$ components, while $C$ lies in a different coset. The bound counting only $A,B$ therefore counts an extra event of positive probability.
 
 Allowing direct mixtures of coset and component patterns attains the bound. With probabilities $1/25,3/10,33/50$, choose all terminals in one coset and one component, in one coset and three components, or in three different cosets, respectively. Choose the cosets symmetrically and the labels independently and uniformly per component. Each pair has equal-ray probability $1/25+(3/10)/4=23/200$ and same-coset probability $17/50$, reproducing all three full tables. The resulting orthogonality probability is $(3/10)(3/8)=9/80$. This is a probability relaxation of the component law.
+
+**Which component mixtures can a graph realize?** `ARGUED` Every finite graph with the prescribed tables satisfies
+
+$$
+\frac1{60}<q<\frac{167}{3600}.
+$$
+
+Average the laws obtained from the six terminal permutations. Each comes from a graph in the same class with the same tables and the same $q$. The inequalities applied to each graph below are linear in its terminal law. Let $a,b,t$ be the probabilities that all three terminals share a coset and occupy one, two, or three $T$ components, respectively, so $q=3t/8$. Write $p_1,\ldots,p_6$ for the masses of the six classes in the order of the triangle count above. Independent ray choices per component and the two prescribed pair marginals give
+
+$$
+\begin{aligned}
+p_1&=a+b/4+t/16,&p_2&=3b/4+9t/16,&p_4&=q,\\
+p_3&=69/200-3p_1-p_2,&p_5&=27/40-2p_2-3q,&p_6&=1-\sum_{i=1}^5p_i .
+\end{aligned}
+$$
+
+Within each class the probability of an ordered triple is its class mass divided by its count. First add an edge with weights $(1,0,0)$ to require that the first two terminals agree, then sum out the second terminal. The per-ray weights on the remaining pair are $X=p_1/12,\ Y=p_3/288,\ Z=p_2/108$, up to common normalization. Two-terminal closure gives $Y-Z\ge0$ and $X+Z-2Y\ge0$.
+
+Return to the original graph and fix the two active cosets in the two-terminal proof. Split the sum according to whether the second terminal lies in the third coset. The proof first fixes the set of all vertices in the third coset and their labels, so the termwise inequality $Y-Z\ge0$ holds in each part. When the second terminal lies in the third coset, each summand for a different-coset pair belongs to class six, and each for distinct rays in one coset belongs to class five. There are four labels to sum in either case. This part contributes $d=4(p_6/384-p_5/864)$ to the difference. The prescribed pair table fixes the total difference, giving $0\le d\le1/1600$. In order, the four inequalities become
+
+$$
+\begin{aligned}
+69-600a-700b-1200q&\ge0,&-69+3000a+1100b+1200q&\ge0,\\
+-12+75a+100b+300q&\ge0,&57-300a-400b-1200q&\ge0 .
+\end{aligned}
+$$
+
+Add seven times the lower left inequality to the upper left, and ten times the lower right to the upper right. This gives $q\ge1/60+a/12$ and $q\le167/3600-29b/108$. [Derivation of the four linear constraints](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351862019)
+
+The number $N$ of vertices gives an explicit gap above the lower endpoint. Divide each edge by $x_e>0$ and draw an independent uniform number on $[0,1]$ for each edge. Given the ray assignment, include an edge in $T$ exactly when its endpoints agree and its number is less than $1-z_e/x_e$. This samples the conditional law in the expansion above. Assigning every vertex the same ray and reusing the numbers retains every edge selected under the original assignment. Under this constant assignment, the probabilities of connecting $A$ to $B$ and $B$ to $C$ are therefore each at least $1/25$. Both events are increasing in the independent edge indicators, so their intersection has probability at least $1/625$. Positive correlation follows by induction on the edges. Conditioning on an edge of inclusion probability $p$ gives a covariance of conditional means equal to $p(1-p)(f_1-f_0)(g_1-g_0)\ge0$. Every normalized assignment has weight at most one, and the twelve constant assignments each have weight one. Thus $a\ge12^{1-N}/625$, giving
+$$
+q\ge\frac1{60}+\frac{1}{625\cdot12^N}.
+$$
+Any sequence of graphs approaching $1/60$ must have its vertex count tend to infinity.
+
+Equality at the upper endpoint requires $b=0$. Contract edges with $y=0$ and discard loops and constant edges. Every remaining edge has $x>z$ and $y>0$. Call an edge with $z=0$ hard. The tables exclude hard edges directly between terminals. Suppose a path between two terminals avoids the third terminal and all its hard neighbors. Give the path and the third terminal one ray and all other vertices a ray of another coset. Select equality on the path and the positive $z$ term on edges from the third terminal to the path. This gives positive weight to exactly two connected terminals in one coset. If $b=0$, the shortest path between any two terminals thus has length $d\ge2$, and an interior vertex must have a hard edge to the third terminal. Hence $d\le1+\lfloor d/2\rfloor$, forcing $d=2$. Applying the path argument to each route through the midpoint $s$ to the third terminal forces all three terminals to have hard edges to $s$.
+
+Delete one such arm and let $X,Y,Z$ be the effective weights between its endpoints. Restoring the arm gives equal-ray probability $xX/(xX+8yY)\ge1/5$ since $x\ge2y$ and $X\ge Y$. Condition on one terminal agreeing with $s$, contract them, and apply the same estimate at a second terminal. When both agree with $s$, the hard arms connect them in $T$. Their connection probability is exactly $1/25$, so both estimates are equalities. Rotating the terminal order gives $x=2y$ on every arm and $X=Y$ after each deletion. Two-terminal closure then gives $X=Y=Z$. A uniform table has zero $T$-connection probability, whereas any alternate path could be selected with positive weight by giving every vertex the same ray. Thus all three arms are bridges. The remaining branches sum to constants, leaving three $(2,1,0)$ arms. Given the central ray, each terminal chooses the three cosets with probabilities $1/5,2/5,2/5$. Two terminals share a coset with probability $9/25$, contradicting the prescribed $17/50$. Hence $b>0$. [Excluding the upper endpoint](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7353890847)
+
+The same split also excludes weaker hidden arms. When the second terminal lies in the third coset, $X+Z-2Y\ge0$ gives $p_3/288+p_5/864-2p_6/384\ge0$, or $3-30a-25b-60q\ge0$. Let $c$ be the probability that exactly two terminals share a coset and that this pair is connected. Counting the three possible connections gives $3a+b+c=3/25$. The probability of complete ray agreement therefore satisfies
+$$
+p_1=a+b/4+q/6\le 9/200-b/8-11c/36\le9/200.
+$$
+A bare star with three $(6,1,1)$ arms already has $p_1=227/4913>9/200$. Terminal edges can only maintain or increase this probability, so these arms cannot fit the tables either. [Vertex count and the exclusion of strong arms](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352876909)
 
 ::: {.problem #prob-ou-native-radial-three-terminal-extrema title="Sharp Bounds over All Graphs with Three Prescribed Pair Tables"}
 What are the infimum and supremum of $q$ over finite field-free radial-cone graphs with these three joint tables? In particular, can a four-vertex graph with three nonconstant hidden arms and three terminal edges lower the triangle reading?

@@ -2,6 +2,8 @@
 
 When native instructions complete after their own actual durations, does stationary source return retain the logarithmic leading term of [epoch returns and Abel averages](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)? It does. On one fixed complete orbit the coefficient is the same; the original Palm preparation multiplies it by the ratio of shortest to mean duration. The proof retains native triangles within each duration layer, controls matrix products at the completion count determined by the actual durations, and then squeezes the full persistent-mark prior uniformly across the layer thresholds. This covers lattice clocks and the length bias at a stationary cut.
 
+For the whole original rational-height or real Haar preparation, return always converges to its exact equilibrium baseline, whereas the sharp logarithmic term needs cross-orbit control. A [logarithmic delay moment of the actual weights](#ou-native-geometric-return-control) suffices to recover it. Yet [one globally legal Borel weight](#ou-native-geometric-return-counterexample) makes the normalized return limsup infinite under all three original preparations, showing that finite global mean holding time alone is insufficient. The argument proceeds from the local pointwise proof to exact whole-preparation normalization and limit-passage conditions, then constructs native slow modes and proves their rate obstruction.
+
 The following is an `ARGUED` written deduction within the specified `MODEL`. The proved frozen classical RH input is [@thm-ou-ch03-imported-rh], with declaration [D5.S3.Zeros.GRH.riemannHypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis). It supplies the critical-line zero positions. The clock, conditional sampling and preparation below remain model contracts; the new deductions carry no Lean verification claim.
 
 ## Fixed orbit, exact cut, and pointwise conclusion {#ou-native-pointwise-return-law}
@@ -317,6 +319,312 @@ R_p(t)-\frac1{288}
 $$
 
 The Palm coefficient additionally has the multiplier $\log(18/17)/\bar m_O$. No 96-state integral-prefix count is used here.
+
+## Baselines and ordinary limits for the whole geometric preparation {#ou-native-geometric-return-baselines}
+
+Passing from one orbit to the original carrier raises a new question: can the orbitwise leading term pass through the geometric integral? The ordinary limit always can; division by $h(t)$ requires further control. From this section onward the observable is the published source ray $X(t)=[q_{N(t)}]$, $O$ is its complete ray component, and $d(O)=|O|\le144$. When the same preparation is indexed by signed orbits, use half their size for this $d$. Signed-state return is a different observable.
+
+Let $\eta$ be, separately, the [original rational-height law or the specified real Haar law](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations), and let $\nu$ be its pushforward to complete ray components. Retain every native duration, address multiplicity, and the full $p_\lambda$, and write
+
+$$
+\begin{aligned}
+m_{O,\lambda}&=m_O(\kappa\lambda),&
+\bar m(O)&=\sum_\lambda p_\lambda m_{O,\lambda},\\
+B_\eta(z)&=\int m_O(z)\,d\nu,&
+M_\eta&=\int\bar m(O)\,d\nu,\\
+\delta(O)&=\min T_O,&L(O)&=\max T_O,\\
+D_\eta&=\int\delta(O)\,d\nu.&
+\end{aligned}
+$$
+
+The bounds $0<\delta\le m_{O,\lambda}\le L<\infty$ hold on each orbit. The original geometric mean bounds give $B_\eta(z)\ge b_\eta>0$ and $M_\eta<\infty$, with the choices
+
+$$
+b_\mu=\frac{24\log2}{Z},\qquad
+b_{\rm Haar}=\frac12\log\frac{256}{253}.
+$$
+
+Here $Z$ remains the normalization of the original height law on **signed points**. The three stationary preparations have exactly the following time probabilities on invariant labels $(O,\lambda)$ and equilibrium baselines:
+
+$$
+\begin{aligned}
+d\alpha_{\rm comp}&=p_\lambda\,d\nu,&
+E_{\rm comp}&=\int\frac1{d(O)}\,d\nu,\\
+d\alpha_{\rm Palm}&=\frac{p_\lambda m_{O,\lambda}}{M_\eta}\,d\nu,&
+E_{\rm Palm}&=\frac1{M_\eta}\int\frac{\bar m(O)}{d(O)}\,d\nu,\\
+d\alpha_{\rm mark}&=\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)}\,d\nu,&
+E_{\rm mark}&=\int\sum_\lambda
+\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)d(O)}\,d\nu.
+\end{aligned}
+$$
+
+Within each label retain the exact stationary cut above. The law $\alpha_{\rm Palm}$ suspends the **original product epoch law**: its orbit marginal is $\bar m\,d\nu/M_\eta$, and only after conditioning on the orbit is its mark law $p_\lambda m_{O,\lambda}/\bar m$. Averaging the local Palm result directly against $\nu$ changes the preparation. The law $\alpha_{\rm mark}$ divides separately by $B_\eta(\kappa\lambda)$ for each mark and is a third preparation. The component preparation remains a stationary probability even when its global event intensity is infinite.
+
+The height law assigns mass $\nu(O)=2d(O)h(O)^{-6}/Z$ to a complete ray component. Hence $E_{\rm comp}=(2/Z)\sum_O h(O)^{-6}$; the other two formulas retain their displayed duration biases. These baselines concern return within the same invariant component, rather than collision of two independently drawn global source points.
+
+For Haar geometry the faithful effective projective group $\bar G$ has order $144$. Each nonidentity element has its ray fixed locus contained in the $+1$ or $-1$ eigenspaces of its orthogonal representative in four dimensions. These are finitely many proper linear sections of Haar measure zero. Thus $d(O)=144$ almost everywhere. All three time probabilities are absolutely continuous relative to $\nu\times p$, so all three Haar baselines equal $1/144$.
+
+**Unconditional ordinary convergence.** For every legal common positive finite Borel weight $w$, both geometries and all three preparations satisfy
+
+$$
+R_\alpha(t):=\int r_{O,\kappa\lambda}(t)\,d\alpha(O,\lambda)
+\longrightarrow E_\alpha\qquad(t\to\infty,\ t\in\mathbb R).
+$$
+
+Indeed, at fixed $O,\lambda$, taking all duration layers in the [stopped-product estimate](#ou-native-stopped-duration-product) gives $r_{O,\kappa\lambda}(t)\to1/d(O)$. The integrand lies in $[0,1]$ and each $\alpha$ is a fixed probability, so bounded convergence applies. This works along every real sequence tending to infinity and therefore proves the full real-time limit.
+
+No measurable selection is implicit here. All orbit functions can be evaluated on the original sphere and integrated against $\eta$. The finite group action, analytic overlaps, strict guards, Borel weights, and positive finite row normalizations are Borel; component sizes and finite layer-graph connectivity are Borel finite relations as well. At fixed $t$, partitioning into the countably many Borel sets specified by $\lceil t/\delta(O)\rceil$ expresses return by a cut integral and finitely many native path probabilities. This proves measurability of return. Full countable mark sums preserve measurability.
+
+## Cross-orbit control for the sharp leading term {#ou-native-geometric-return-control}
+
+On each complete ray component let $C(O)$ be the [fixed-orbit coefficient](#ou-native-pointwise-return-law), with every $n_j,\Delta_j$ also computed on that ray graph. Addresses with overlap at least $1/2$ already connect the graph, so every $j\ge2$ with $\Delta_j>0$ has $v_j\ge1/2$. Consequently
+
+$$
+0\le C(O)\le A\kappa\log2,\qquad
+0<\delta(O)\le\log2,\qquad A=\frac a{\pi Z_a(u)}.
+$$
+
+Since $m_O(z)\to\delta(O)$ and $m_O(z)\le L(O)$, the original integrable geometric bound gives $B_\eta(z)\to D_\eta$. The bound $B_\eta(z)\ge b_\eta$ also gives $D_\eta\ge b_\eta>0$. Thus the following candidate coefficients are finite for every legal weight:
+
+$$
+K_{\rm comp}=\int C\,d\nu,\qquad
+K_{\rm Palm}=\frac1{M_\eta}\int\delta C\,d\nu,\qquad
+K_{\rm mark}=\frac1{D_\eta}\int\delta C\,d\nu.
+$$
+
+Integrability of the coefficient does not imply integrability of the normalized remainder. To identify the latter issue precisely, put
+
+$$
+\begin{aligned}
+F_O(t)&=\sum_\lambda p_\lambda(r_{O,\kappa\lambda}(t)-1/d(O)),\\
+V_O(t)&=\sum_\lambda p_\lambda m_{O,\lambda}(r_{O,\kappa\lambda}(t)-1/d(O)),\\
+U_O(t)&=\sum_\lambda\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)}
+(r_{O,\kappa\lambda}(t)-1/d(O)).
+\end{aligned}
+$$
+
+Orbitwise, $F_O/h\to C$ and $V_O/h\to\delta C$. The third limit needs its own check: at fixed $O$, the ratio $m_{O,\lambda}/B_\eta(\kappa\lambda)$ tends to $\delta(O)/D_\eta$ and is at most $L(O)/b_\eta$. Therefore
+
+$$
+\sum_{\lambda>T}\frac{p_\lambda m_{O,\lambda}}{B_\eta(\kappa\lambda)}
+\sim\frac{\delta(O)}{D_\eta}q(T).
+$$
+
+Insert this finite measure's tail into the [full-prior threshold squeeze](#ou-native-pointwise-full-prior): multiply the error outside the bands by its finite total mass and bound each band by its tail difference. This gives $U_O/h\to\delta C/D_\eta$. This step still holds on one fixed orbit and makes no exchange with a geometric limit.
+
+If one of these normalized families is uniformly integrable under $\nu$ for all sufficiently large real times, its corresponding pointwise limit passes in $L^1(\nu)$. To see this, clip at absolute value $K$ and use bounded convergence; uniform integrability makes the discarded integrals uniformly small, and Fatou controls the limiting function's tail. Apply this to any real-time sequence. This is a sufficient condition for passage in $L^1$; a signed scalar integral may converge through cancellation, so uniform integrability is not asserted necessary for that scalar convergence.
+
+Here is an explicit sufficient condition computed from the **actual common weight**, without a uniform spectral-gap assumption. Define
+
+$$
+\begin{aligned}
+\rho(O)&=\frac{\min\{w(v):v\text{ legal and }v\ge1/2\}}
+{\max\{w(v):v\text{ legal}\}}\in(0,1],\\
+c_0&=\frac1{32\cdot288\cdot287},\\
+T(O)&=\max\left\{e,6L(O),\frac{8L(O)}{c_0\rho(O)}\right\},
+\qquad G(O)=1+\log T(O).
+\end{aligned}
+$$
+
+The strong-edge set is nonempty and connected, and every orbit has finitely many overlaps, so these quantities are finite on each orbit. If
+
+$$
+\int G\,d\nu<\infty,
+$$
+
+then $R_{\rm comp}(t)-E_{\rm comp}=K_{\rm comp}h(t)+o(h(t))$. If
+
+$$
+\int\bar m(O)G(O)\,d\nu<\infty,
+$$
+
+then the original product-epoch Palm and the separate mark preparation satisfy, respectively,
+
+$$
+\begin{aligned}
+R_{\rm Palm}(t)-E_{\rm Palm}&=K_{\rm Palm}h(t)+o(h(t)),\\
+R_{\rm mark}(t)-E_{\rm mark}&=K_{\rm mark}h(t)+o(h(t)).
+\end{aligned}
+$$
+
+**Envelope proof with actual durations.** The original row sum is at most $64\max w$, whereas every address with $v\ge1/2$ has probability at least $\rho\,2^{-z}/64$. Choose a spanning tree in the connected strong-edge graph and apply Cauchy along tree paths. The [existing tree-energy bound](appendix-a-actual-body-transport.md#ou-boundary-native-acute-spectral-gap) then gives
+
+$$
+\operatorname{gap}(I-P_z)\ge c_0\rho(O)2^{-z}.
+$$
+
+The constant conservatively uses at most $288$ signed points and also applies to rays. The duration-layer inequality $I-M_i^2\ge(I-M_i)/2$ turns this into squared-product contraction. By $t\ge6L$ at least $t/(2L)$ independent complete duration labels have finished. Taking the square root of the Hilbert--Schmidt second-moment estimate and then the normalized trace gives
+
+$$
+\left|r_{O,z}(t)-\frac1{d(O)}\right|
+\le\exp\left[-\frac{c_0\rho(O)t}{8L(O)}2^{-z}\right]
+\le\exp[-(t/T(O))2^{-z}],\qquad t\ge T(O).
+$$
+
+The first pending edge still has its original length bias; its matrix is a contraction factor in the proof. This uses a deterministic lower bound on completions, rather than treating the actual stopping index as independent.
+
+Let $H(s)=\sum_\lambda p_\lambda e^{-s2^{-\kappa\lambda}}$. For sufficiently large $s$, split the full prior at $\lambda=\log s/(2\kappa\log2)$ to obtain
+
+$$
+H(s)\le e^{-\sqrt s}
++q\left(\frac{\log s}{2\kappa\log2}\right)\le C h(s).
+$$
+
+The constant depends only on the fixed prior and $\kappa$. For sufficiently large universal $t$, if $\log t\le2\log T(O)$, use the probability bound and $1/h(t)\le\log t$. Otherwise $t/T>\sqrt t$ and $h(t/T)\le2h(t)$. It follows that
+
+$$
+\frac{\sum_\lambda p_\lambda|r_{O,\kappa\lambda}(t)-1/d(O)|}{h(t)}
+\le C G(O).
+$$
+
+The weighted version can retain $\bar m$ rather than replace it by $L$. Differentiating the finite sum gives $m'_O(z)=-\operatorname{Var}_{O,z}(\tau)\le0$, whereas $e^{-s2^{-\kappa\lambda}}$ increases with $\lambda$. For decreasing $a$ and increasing $b$, one has $\sum p ab\le(\sum p a)(\sum p b)$: write their difference as $\tfrac12\sum_{i,j}p_ip_j(a_i-a_j)(b_i-b_j)\le0$. The functions here are bounded on the fixed orbit. Hence, for $t\ge T$,
+
+$$
+\sum_\lambda p_\lambda m_{O,\lambda}e^{-(t/T)2^{-\kappa\lambda}}
+\le\bar m(O)H(t/T).
+$$
+
+For smaller $t$ use the total mass $\bar m$. The same two-region argument gives
+
+$$
+\frac{|V_O(t)|}{h(t)}\le C\bar m(O)G(O),\qquad
+\frac{|U_O(t)|}{h(t)}\le\frac C{b_\eta}\bar m(O)G(O).
+$$
+
+Together with the three proved orbitwise limits, measurability, and the specified integrable envelopes, dominated convergence gives exactly the three coefficients, dividing by $M_\eta$ at the end for Palm.
+
+The geometric terms already have sufficient moments. For the height law, $L\le\log(4h^2)$, so for every fixed $r\ge0$,
+
+$$
+\int L^r\,d\nu\le\frac{288}{Z}
+\sum_{h\ge1}(2h+1)^4h^{-6}\log^r(4h^2)<\infty.
+$$
+
+For Haar, the single-address density $2/3$ and a union bound give $\Pr(L>s)\le(128/3)e^{-s}$, so all fixed positive moments are finite as well. In particular $L\log^+L$ is integrable. Since $\log T\le C+\log^+L+\log(1/\rho)$, a convenient sufficient condition for all three preparations is
+
+$$
+\int(1+L(O))\log(1/\rho(O))\,d\nu<\infty.
+$$
+
+These are sufficient conditions, rather than a classification of necessity. The weight $w=1$ satisfies them for both original geometries without a global duration floor. Unbounded weight ratios are allowed when the corresponding logarithmic moments are finite.
+
+## Native slow modes from one common legal weight {#ou-native-geometric-return-counterexample}
+
+The original contract alone does not imply $R_\alpha(t)-E_\alpha=O(h(t))$. The single function
+
+$$
+w(v)=\begin{cases}
+1,&0<v\le3/4,\\
+\exp((1-v)^{-8}),&3/4<v<1
+\end{cases}
+$$
+
+already gives, for both original geometries and all three preparations,
+
+$$
+\limsup_{t\to\infty}\frac{R_\alpha(t)-E_\alpha}{h(t)}=+\infty.
+$$
+
+It is strictly positive and finite at every legal $v$, and Borel on the whole domain. Every repeated overlap receives the same value at every address on every orbit. The proof retains all $64$ addresses, the strict guard, and the original mark probabilities.
+
+Near $1$ write $q=\cos r+\omega\sin r$, with $0<r\ll1$ and $\omega$ in a fixed small closed cone about $(i+2j+4k)/\sqrt{21}$. Choose the cone to avoid every nontrivial rotation axis of the tetrahedral rotation group. At $q=1$, grouping original addresses by the number of signs in which $\alpha,\beta$ differ gives $8,24,24,8$ overlaps equal to $1,1/2,0,-1/2$, respectively. For the eight equal-factor addresses the three-dimensional conjugation rotation gives directly
+
+$$
+1-u_{\alpha,\alpha}(q)
+=\frac32\sin^2r\left[1-
+\left(\omega\cdot\frac\alpha{\sqrt3}\right)^2\right].
+$$
+
+The compact cone has positive angular distance from the four diagonal axes, so there are $c,C>0$ such that all eight values satisfy $c r^2\le1-u_{\alpha,\alpha}\le C r^2$. They are strictly legal and have actual durations between $c r^2$ and $C r^2$. By continuity every other address has overlap below $3/4$ in a sufficiently small neighborhood; among these retain exactly those with $0<u<1$. In particular every legal duration is at least $c r^2$, and hence $m_O(z)\ge c r^2$. No uniform bound on the longest weak duration in this neighborhood is needed.
+
+In the effective projective group the stabilizer of $[1]$ is the diagonal subgroup $K$ of order $12$. The finitely many elements not fixing $[1]$ have no fixed points in a sufficiently small neighborhood. The stabilizer in $K$ of a direction in the chosen cone is trivial. Thus these ray orbits are free, with $d=144$. The eight equal-factor addresses lie in $K$ and generate it: ratios of distinct half-units with the same order-three quotient label give coordinate quaternion units; their conjugates generate $Q_8$, and adding a half-unit generates $H$. Taking the common-sign quotient gives $K$.
+
+At a vertex $[gq]$, conjugating the original address back to $q$ only permutes the original $64$ letters and preserves overlap. Thus the eight strong moves act on group labels by $g\mapsto gk$, $k\in K$, preserving the twelve labels $[g1]$. The free orbit splits into twelve strong blocks, each with twelve rays. This partition comes from the original action.
+
+Fix any finite positive-mass mark $\lambda_0$ from the full prior and set $z_0=\kappa\lambda_0$. For sufficiently small $r$ the eight strong factors have $u^{z_0}\ge1/2$ and weights at least $\exp(a_0r^{-16})$, with fixed $a_0>0$. Every other legal address has weight one and $u^{z_0}\le1$. The total epoch probability of weak addresses at every vertex therefore satisfies
+
+$$
+\varepsilon_O\le C e^{-a_0r^{-16}}.
+$$
+
+Take a nonzero mean-zero function of the twelve labels, normalized to have orbit $L^2$ norm one. Strong edges contribute no energy. The symmetric weak subkernel has row sum $\varepsilon_O$ and operator norm at most $\varepsilon_O$, so its Laplacian has norm at most $2\varepsilon_O$. The Rayleigh quotient gives the first positive gap of the complete original ray chain:
+
+$$
+0<\nu_2(O,z_0)\le2\varepsilon_O\le C e^{-a_0r^{-16}}.
+$$
+
+Strict positivity still follows from connectivity of the full legal graph. This slow mode belongs to the actual $144$-ray chain; no edges or native durations have been changed.
+
+## A pointwise rate obstruction from the exact native transform {#ou-native-geometric-return-abel-obstruction}
+
+Instantaneous return excess can be negative, so one cannot add a slow orbit's positive contribution while discarding the others. Use the [exact source-held transform](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return) to obtain a nonnegative comparison with an explicit uniform error. Fix $O,z$ and put
+
+$$
+\begin{aligned}
+a_{O,z}(s)&=s\int_0^\infty e^{-st}(r_{O,z}(t)-1/d(O))\,dt,\\
+J_{O,z}(s)&=\frac1{d(O)}\sum_{\ell=2}^{d(O)}
+\frac{s m_O(z)}{s m_O(z)+\nu_\ell(O,z)}\ge0.
+\end{aligned}
+$$
+
+For every $s>0$ the crucial explicit cross-orbit bound is
+
+$$
+|a_{O,z}(s)-J_{O,z}(s)|\le2sL(O).
+$$
+
+To verify the constant, let $\mathcal L=I-P_z$ and $A_s=I-B_z(s)$, where $B_z(s)$ and $g_z(s)$ are the matrix and scalar in the cited exact transform, distinct from the geometric mean $B_\eta$. Write $x=sL$. The original quadratic-form bounds are
+
+$$
+e^{-x}(s m_O(z)I+\mathcal L)\le A_s
+\le s m_O(z)I+\mathcal L,\qquad e^{-x}\le g_z(s)\le1.
+$$
+
+On the orthogonal complement of constants put $Q=d^{-1}\operatorname{tr}[\mathcal L(s m_O(z)I+\mathcal L)^{-1}]\le1$. Inversion reverses order, and conjugating by $\mathcal L^{1/2}$ before taking the trace preserves order. Hence $g_zd^{-1}\operatorname{tr}(\mathcal L A_s^{-1})$ lies between $e^{-x}Q$ and $e^xQ$. The exact identity $s\widehat F=I-g_z\mathcal L A_s^{-1}$ gives $a=(d-1)/d-g_zd^{-1}\operatorname{tr}(\mathcal L A_s^{-1})$, whereas $J=(d-1)/d-Q$. For $x\le1$ the difference is at most $e^x-1\le2x$. For $x>1$, the probability bounds $|a|\le1$ and $0\le J\le1$ give the same claimed bound. No commutation is required.
+
+For all three preparations $\int L\,d\alpha$ is finite, bounded respectively by $\int L\,d\nu$, $\int L^2\,d\nu/M_\eta$, and $\int L^2\,d\nu/b_\eta$. Bounded probabilities permit Fubini, so the centered Abel transform of the whole preparation is
+
+$$
+\mathcal A_\alpha(s):=s\int_0^\infty e^{-st}(R_\alpha(t)-E_\alpha)\,dt
+=\int J_{O,\kappa\lambda}(s)\,d\alpha+O\left(s\int L\,d\alpha\right).
+$$
+
+This controls every other orbit and every negative instantaneous excess. The comparison is nonnegative, allowing a lower bound from the one original prior atom $\lambda_0$.
+
+**Original rational-height mass.** Use the explicit rational unit seeds
+
+$$
+q_n=\frac{n^2-21+2n(i+2j+4k)}{n^2+21},\qquad
+r_n=2\arctan(\sqrt{21}/n)\asymp n^{-1}.
+$$
+
+For sufficiently large $n$ they lie in the free cone above. Their minimum orbit heights are at most $n^2+21$, so the original $\nu$ assigns at least $c n^{-12}$ mass to each such ray orbit. This is the original height mass, rather than a newly chosen orbit distribution. Set $s_n=\exp[-a_0r_n^{-16}/2]$. Since $m_O(z_0)\ge c r_n^2$, one has $\nu_2/(s_nm_O(z_0))\to0$ and hence $J_{O_n,z_0}(s_n)\ge1/(2d)=1/288$. At this fixed mark the component preparation has mass at least $c n^{-12}$, while the original Palm and mark preparations each have mass at least $c n^{-14}$. The latter use $m_O(z_0)\ge c n^{-2}$ and their fixed finite positive denominators. Therefore
+
+$$
+\mathcal A_{\rm comp}(s_n)\ge c n^{-12}-O(s_n),\qquad
+\mathcal A_{\rm Palm}(s_n),\ \mathcal A_{\rm mark}(s_n)
+\ge c n^{-14}-O(s_n).
+$$
+
+Positive constants may differ between occurrences. Since $h(1/s_n)\asymp n^{-16}\log n$, all three Abel ratios diverge to positive infinity.
+
+**Original real Haar mass.** In the same angular cone take the shell $R\le r\le2R$. The spherical volume element is a constant multiple of $\sin^2r\,dr\,d\omega$, so its mass is at least $cR^3$. The gap bound throughout the shell is at most $C\exp(-a_1R^{-16})$, with $a_1=a_0/2^{16}$. Put $s_R=\exp[-a_1R^{-16}/2]$. Since $m_O(z_0)\ge cR^2$, the comparison is at least $1/288$ throughout the small shell. Component mass gives $cR^3$, while the exact time biases for Palm and mark give $cR^5$. Hence
+
+$$
+\mathcal A_{\rm comp}(s_R)\ge cR^3-O(s_R),\qquad
+\mathcal A_{\rm Palm}(s_R),\ \mathcal A_{\rm mark}(s_R)
+\ge cR^5-O(s_R).
+$$
+
+Here $h(1/s_R)\asymp R^{16}\log(1/R)$. This uses a shell of positive original Haar volume, without assigning mass to an exceptional single orbit.
+
+Finally use only an **Abelian necessary implication**. If the bounded function $e(t)=R_\alpha(t)-E_\alpha$ eventually satisfies $e(t)\le K h(t)$, its centered Abel transform is at most $O(h(1/s))$. Split the integral at $t=s^{-1/2},s^{-2}$: boundedness makes the first part $O(\sqrt s)$; on the middle interval $h(t)\le C h(1/s)$ because $h$ is eventually decreasing and $h(s^{-1/2})/h(1/s)\to2$; the bounded far-tail contribution is $O(e^{-1/s})$. Any fixed initial interval contributes $O(s)$. All three positive lower bounds for each geometry contradict this implication. Thus there is no eventual finite upper bound $K$: each of the six returns has normalized limsup $+\infty$. This uses no Tauberian inference of a pointwise asymptotic from an Abel asymptotic, and assumes no sign for instantaneous excess.
+
+All global means remain finite and positive, because the original geometric duration bounds are independent of weights. Each fixed orbit still has finitely many finite positive weights and finite positive durations and satisfies the earlier pointwise leading term. What fails is passage of the normalized remainder across orbits. At the boundary $r=0$ the eight overlaps equal one and are deleted; the counterexample uses strictly legal neighbors with $r>0$ throughout.
+
+Under the stated sufficient controls, any whole-source coefficient vanishes exactly when the top-overlap graph is connected almost everywhere, since $C\ge0$, $\delta>0$, and all denominators are positive. The resulting global conclusion is $o(h)$ and does not supply a uniform exponential rate. Lattice phases, constant-duration exceptions, and possibly negative finite-time excesses remain included. Positive gain $\kappa>0$ and the full prior are the contract for this sharp term; orbitwise exponential bounds at zero gain or for finite mark sets do not replace cross-orbit control.
+
+These new deductions remain `ARGUED` within the `MODEL`. The source-ray baseline and leading term retain component-size and layer-merger information under the preparation bias. They do not recover address words, residual age, or the persistent-mark posterior, and do not select physical weights or an absolute clock. The comparison of different external clocks below must preserve this distinction.
 
 ## A shared slow leading term with a different prime outer clock {#ou-native-prime-pointwise-comparison}
 
