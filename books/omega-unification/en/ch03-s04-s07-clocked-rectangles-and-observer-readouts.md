@@ -541,6 +541,20 @@ When a fresh zero ordinate is drawn on each trial under the [independent-prepara
 
 Every fixed binary function of the route strictly loses discrimination in two trials. Choose one route from each of $P,D,U$. Two must have the same tag. For a click followed by a nonclick, reversing the order of those two routes preserves the compressed record. If one is sensitive and the other insensitive, the two orderings have likelihood ratios on opposite sides of one, since a click and a nonclick favor opposite hypotheses on the sensitive route. If the two routes belong to $P,D$, exchanging them inverts a likelihood ratio different from one. Both orderings have positive probability, so merging them strictly contracts total variation. Three is therefore the smallest fixed tag alphabet retaining full-route optimal two-trial discrimination for this small-gain binary detector.
 
+**Can the routes still be distinguished if a label error depends on the readings in that trial?** In a separate experiment, compare paths with one and two right-angle turns on the [actual boundary in §G.10](appendix-a-arc-body-transport.md#ou-waist-one-two-right-joins). Fix a common oriented frame at each endpoint, the same identified missing reading, and a code that both routes can produce at the quantized detector. Keep two binary readings $C,T$ and the instrument's low- or high-regime label $\widehat B$, where $1$ denotes a positive reading. For an arithmetic negative reference, [@thm-ou-ch03-imported-rh] puts $2^{\rho-1/2}$ on the unit circle. Pairing the zero at the first positive ordinate $\gamma_1$ with its conjugate gives $\cos(\gamma_1\log2)<-0.927$, a sign that can be checked from the [first-zero interval in Appendix A](appendix-a-transfer-spectrum.md). The instrument must be calibrated separately for the true signs of the reference and target.
+
+`MODEL` Routes $X,Y$ share a known negative reference, with negative and positive targets, respectively. Given a false-positive rate $a$ and a false-negative rate $b$, the positive marginals of $(C,T)$ are $(a,a)$ and $(a,1-b)$, respectively. In the low regime $L$, allow mixtures over $0\le a,b\le r,\ |a-b|\le1/4$. Fix $(3/4,3/4)$ in the high regime $H$. In each case allow any joint law with the given marginals. The average label error is the same $e\le\eta$ on both routes and in every regime with positive mass. The probability of a label error in a particular cell may depend on the route and on $(C,T)$.
+
+`ARGUED` For $1/4\le r\le1/2$, the minimum total variation distance between the full three-bit reports is exactly
+
+$$
+\min\operatorname{TV}=\max\{0,\,1-2r-(3-4r)\eta\}.
+$$
+
+For example, at $r=3/8$, an average label error of $1/12$ leaves a minimum distance of $1/8$. Identical reports first become possible at the closed budget $1/6$.
+
+Set $\delta=1-2r$, $d=3/4-r$, and $c=1-1/(2d)$. Score the true regime $B$ by $\mathbf 1_{\{B=L,T=0\}\cup\{B=H,T=1\}}+cT$. In either regime the lowest mean score for $X$ exceeds the highest for $Y$ by at least $1-1/(4d)$. A label error changes the score by one, so the difference of means can fall by at most $2\eta$. Dividing by the score range $1-c$ gives the lower bound. To attain it, put $J(u,v,z)=(1-u-v+z,v-z,u-z,z)$ in cell order $00,01,10,11$. For $X$, use $J(r,r,0),J(3/4,3/4,1/2)$ in the low and high regimes. For $Y$, use $J(r,1-r,\delta/2),J(3/4,1/4,1/4)$. Set $e=\min\{\eta,\delta/(1+2\delta)\}$ and assign the low regime weight $1-2e$ on each route. For $X$, take the two cells at $T=0$ in the low regime and the two at $T=1$ in the high regime. From each cell move conditional mass $e/2$ to the opposite reported regime. For $Y$, use the opposite values of $T$. The four differences for a reported high label vanish. For a reported low label their vector is $\bigl(\delta-(1+2\delta)e\bigr)(1,-1,1,-1)/2$, which attains the bound. The Gram criterion in *OMEGA MATH* gives the same test for identical reports. The Gram determinant of the two probability columns vanishes exactly when the columns, each with sum one, coincide. [Derivation and rational verification](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7342318778)
+
 ### Does the total angle distinguish torsion when every gate step shrinks? {#clock-ou-small-native-latitude-trace}
 
 `ARGUED` The five-step example above has legs of length $\pi/3$. For the same family of connections, an equilateral loop with vertices on one latitude of $S^3$ gives exactly equal total angles at complementary parameters, for any number of legs. A common latitude means that all unit vertices have the same inner product with some unit four-vector $p$. Move $p$ to $1$ by an orientation-preserving round isometry. The vertices become $q_u=a+ru$ for pure imaginary unit quaternions $u$, with $a^2+r^2=1$. Take $r>0$ and common short-geodesic length $0<h<\pi$. Neighbors satisfy $u\cdot v=d=(\cos h-a^2)/r^2$. In the left frames at its ends the leg transport has rotor
@@ -939,43 +953,9 @@ Continue with [closed gate words at fixed elapsed time](ch03-s04-s03-native-dire
 
 ## Perpendicular boosts, ordered velocity triangles and marked frames {#clock-reunion-boost-comparisons}
 
-<a id="clock-reunion-orthogonal-boost-clock-and-frame"></a>
-
-**Do two perpendicular transformations agree with one direct transformation at a common final velocity?** `MODEL` Give the [rational arc clock rate](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget) its flat $2+1$ dimensional spacetime interpretation with light speed one. Set $\nu=\tanh(\eta/2)$. The velocity is $2\nu/(1+\nu^2)=\tanh\eta$, and the clock rate is $q=(1-\nu^2)/(1+\nu^2)=1/\cosh\eta$. Apply active positive boosts along calibrated laboratory axes $x,y$, with rapidities $\alpha,\beta$ in that order. Compare $L=B_y(\beta)B_x(\alpha)$ with the single standard rotation-free boost $C$ from rest to the same final four-velocity. The endpoint here belongs to velocity space.
-
-`ARGUED` Acting on the rest four-velocity $e_0=(1,0,0)$ gives $Le_0=(g,X,Y)=(\cosh\alpha\cosh\beta,\sinh\alpha,\cosh\alpha\sinh\beta)$. During an equal laboratory interval of subsequent inertial motion the clock rate is $1/g=q_1q_2$ for both preparations. Now mark an oriented axis on the initial rest frame and compare its transport. Write $u=(X,Y)^\mathsf T$. The standard boost has off-diagonal blocks $u^\mathsf T,u$ and spatial block $I+uu^\mathsf T/(1+g)$. Removing the common final velocity gives $C^{-1}L$, which fixes $e_0$. Matrix multiplication gives its spatial action as
-
-$$
-\frac{1}{1+p^2}
-\begin{pmatrix}1-p^2&-2p\\2p&1-p^2\end{pmatrix},
-\qquad p=\tanh(\alpha/2)\tanh(\beta/2).
-$$
-
-For $\nu_1=1/2,\nu_2=1/3$ the elementary rates are $3/5,4/5$. The final four-velocity is $(25/12,4/3,5/4)$ and the common rate is $12/25$. In the final rest frame the marked axes have inner product $35/37$ and oriented sine $12/37$. Both the endpoint clock rate and frame transport can therefore be tested on the same observation slice. Comparing proper times accumulated during acceleration or specifying a spacetime reunion requires locations and durations for the boosts. The [bilateral rotor gates of §38.18](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner) provide a separate realization of orthogonal transformations. This example uses the Lorentz group.
-
-<a id="clock-reunion-reunion-ordered-velocity-triangle"></a>
-
-**Can order leave a trace when both clocks actually reunite and their entire elapsed proper times are counted?** `MODEL` Set the speed of light to one. Two clocks start from rest at one event in a flat laboratory. The first moves along $x$ at speed $4/5$ for laboratory duration $h>0$, then along $y$ at speed $3/5$ for another $h$, and stops. The second takes the legs in the opposite order. Velocity changes instantaneously at departure, the corner and arrival, with continuous position. Both clocks reunite at event $(2h,4h/5,3h/5)$ and return to rest. The legs contribute proper times $3h/5,4h/5$. Both clocks read $7h/5$.
-
-`ARGUED` Put an initially $x$-pointing mark on each clock and specify its transport at the turns. For consecutive future unit four-velocities $u,v$, use the boost $H(u,v)$ in their plane that sends $u$ to $v$ and fixes their Lorentz-orthogonal complement. With metric $(+,-,-)$ write $S_w z=z-2\langle w,z\rangle w/\langle w,w\rangle$. Since $\langle u+v,u+v\rangle=2(1+\langle u,v\rangle)$, direct substitution gives $H(u,v)=S_{u+v}S_u$ and $H(v,u)=H(u,v)^{-1}$. Keep the mark fixed during each inertial leg. Put $T=(1,0,0),\ U=(5/3,4/3,0),\ V=(5/4,0,3/4)$. Multiplying the three factors along $T\to U\to V\to T$ sends the initial mark $(0,1,0)$ to $(0,35/37,-12/37)$. Reversing the legs traverses the velocity triangle backwards, giving $(0,35/37,12/37)$ in the common final laboratory frame.
-
-At reunion the two unit marks have angle cosine $1081/1369$ and oriented sine $840/1369$ from the first mark to the second. Departure and arrival events, total proper time, final velocity and the marked directions can all be compared. The first three comparisons agree, and the marks still distinguish the concatenation order. The numerical result uses the stipulated instantaneous boosts and frame transport.
-
-<a id="clock-reunion-orthogonal-boost-inverse"></a>
-
-**Can the endpoint clock and a marked axis recover the rates of the two perpendicular boosts?** In the [common-velocity Lorentz model](#clock-reunion-orthogonal-boost-clock-and-frame) let $q_i=1/\cosh\eta_i$ be the elementary rates of the two finite boosts and $q=q_1q_2$ the final rate. The marked axis gives the magnitude $|\Omega|$ of the residual rotation. Put $p=|\tan(\Omega/2)|$. Allow continuous rapidities in this model.
-
-`ARGUED` Set $S=q_1+q_2$. Using $\tanh^2(\eta_i/2)=(1-q_i)/(1+q_i)$ gives
-
-$$
-p^2=\frac{1+q-S}{1+q+S},\qquad
-S=(1+q)\cos\Omega,\qquad
-q_1,q_2=\frac{S\pm\sqrt{S^2-4q}}{2}.
-$$
-
-The two final readings thus give the unordered elementary rates. At fixed $0<q<1$, let $q_1$ run through $[q,1]$ and $q_2=q/q_1$. Their sum ranges over $[2\sqrt q,1+q]$, and every $p$ from zero to $(1-\sqrt q)/(1+\sqrt q)$ is attained. The endpoint $p=0$ allows a zero rapidity. The largest rotation occurs only at equal elementary rates. For example $q=12/25,\cos\Omega=35/37$ imply $S=7/5$, giving rates $3/5,4/5$.
-
-The extremal angle also sets a precision limit. At fixed $q$, raise $\cos\Omega$ by a feasible amount $\varepsilon$ above its minimum $2\sqrt q/(1+q)$. The two elementary rates then differ by exactly $\sqrt{4(1+q)\sqrt q\,\varepsilon+(1+q)^2\varepsilon^2}$. Near equal rates a linear change in the measured cosine can correspond to a square-root change in this separation. Assigning the rates to an ordered pair additionally requires directional labels.
+- <a id="clock-reunion-orthogonal-boost-clock-and-frame"></a> [Do two perpendicular transformations agree with one direct transformation at a common final velocity?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-clock-and-frame)
+- <a id="clock-reunion-reunion-ordered-velocity-triangle"></a> [Can order leave a trace when both clocks actually reunite and their entire elapsed proper times are counted?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-reunion-ordered-velocity-triangle)
+- <a id="clock-reunion-orthogonal-boost-inverse"></a> [Can the endpoint clock and a marked axis recover the rates of the two perpendicular boosts?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-inverse)
 
 <a id="clock-reunion-two-boost-angle-from-reversal"></a>
 
