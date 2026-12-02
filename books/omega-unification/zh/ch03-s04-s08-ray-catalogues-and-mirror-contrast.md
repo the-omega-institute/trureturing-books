@@ -670,6 +670,19 @@ $$
 
 若让两路等振幅入射，并与归一化标记态 $m_1,m_2$ 关联，记 $d=\langle m_1|m_2\rangle$，相对相位 $\Delta$ 包含可调参考相位。平衡合束器给两个端口的概率 $(1\pm\operatorname{Re}(d e^{i\Delta}))/2$。标记正交时，忽略标记的读者在两个端口各读到一半；标记相同时可扫出完整条纹。移去末端合束器，两个探测器分别读各臂的探测概率，平衡入射时也各为一半。观察者选择读出基底、记录哪一臂、以及在经典规则表中选择首个可执行门，是三种可独立规定的操作。[惠勒延迟选择的实验实现](https://arxiv.org/abs/quant-ph/0610241)
 
+<a id="mirror-s-arc-stationary-meridian-pin"></a>
+
+**相同到时与驻作用能否一起选出唯一经线？** `MODEL` 取单位球、给定运行时间 $T>0$ 和转动惯量 $I>0$，作用量为 $S[n]=(I/2)\int_0^T|\dot n|^2dt$。从北极到南极，令 $a=m\pi/T$，其中 $m$ 为正奇数。每个方位 $\phi$ 的大圆轨迹 $n_\phi(t)=(\sin(at)\cos\phi,\sin(at)\sin\phi,\cos(at))$ 都满足 $\ddot n_\phi=-a^2n_\phi$，故对于固定端点的切向变分，作用量的一阶变分为零。其作用为 $S_m=I m^2\pi^2/(2T)$。同一 $m$ 的所有方位等作用，而同一到时也容许作用为最短弧九倍的 $m=3$ 驻径。
+
+`ARGUED` 令 $e_\phi=(-\sin\phi,\cos\phi,0)$，对 $f(0)=f(T)=0$ 作球面横向扰动 $n_\epsilon=\cos(\epsilon f)n_\phi+\sin(\epsilon f)e_\phi$。直接计算给出 $|\dot n_\epsilon|^2=a^2\cos^2(\epsilon f)+\epsilon^2\dot f^2$。二阶变分与正弦模 $f_k(t)=\sin(k\pi t/T)$ 的本征值为
+$$
+S''(0)=I\int_0^T(\dot f^2-a^2f^2)\,dt,\qquad
+\lambda_k=I\pi^2(k^2-m^2)/T^2,\quad k=1,2,\ldots .
+$$
+在最短弧 $m=1$ 上，改变方位产生非零 Jacobi 场 $\partial_\phi n_\phi=\sin(\pi t/T)e_\phi$，其本征值为零。所有经线在 $T/2$ 都穿过赤道，因而只记录是否过赤道会保留这项简并。若要求在 $T/2$ 经过赤道上一个指定的点，则 $f(T/2)=0$。把时间区间分成两半分别用 Dirichlet 正弦展开，最低横向本征值升为 $3I\pi^2/T^2$。对 $m=3$，模 $k=2$ 仍满足这一中点约束，本征值为 $-5I\pi^2/T^2$，故该驻径可在保留这三个事件时降低作用量。[测地线能量的二阶变分，§3.5](https://loeh.app.uni-regensburg.de/teaching/diffgeo_ws2021/lecture_notes.pdf)
+
+对驻径作相干求和还需指定方位上的积分测度、各路振幅和探测方式。若另行输运与布洛赫球方向对齐的自旋本征态，两经线所围月牙还可产生几何相位，其读数来自所选的自旋输运。[经线月牙、Berry 相位和合束读数](#mirror-s-arc-observer-window-lune)
+
 <a id="mirror-s-arc-unread-cut"></a>
 
 **终点只读一次，中途多作一次正交标记，什么条件能保证两种读数等价？** `MODEL` 在[记忆窗实验](#mirror-s-arc-observer-window-lune)的二维切片里，终点探测器投向单位方向 $(3/5,4/5)$。分别输入 $(1,1)/\sqrt2$ 和 $(1,-1)/\sqrt2$，终点点击概率是 $49/50$ 和 $1/50$。若在中途把两个坐标方向记入相互正交的标记态，终点实验对标记的所有结果求和。两种输入于是都给出 $(9/25+16/25)/2=1/2$。在每个坐标方向内重复同一标记时，按该方向分出的两组仍保有原来的权重。
