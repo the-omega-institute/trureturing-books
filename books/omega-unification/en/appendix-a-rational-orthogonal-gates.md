@@ -150,6 +150,28 @@ In the order direct, two-leg, relative, a $1$ marks the existence of a rational 
 
 The endpoint inner product $K=2R-1$ for the same unit tangent probe transported along the two routes cannot distinguish all lift patterns. Take $(s,t)=(1/4,1/4)$ and $(1/2,1/8)$. Both have $st=1/16$, giving $R=256/257$ and $K=255/257$. Substitution gives $(D,F)=(257/289,256/289)$ and $(257/325,256/325)$, respectively. The latter two fractions are reduced and their denominator $325$ is nonsquare, so the second sample has pattern `000`. [Proof of the equal-leg classification and equal-reading counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
 
+### Recovering orthogonality from four endpoint overlaps {#ou-four-overlap-tangent-comparison}
+
+Take short geodesic legs on the unit sphere $S^3$. Write $\alpha_i\in(0,\pi/2)$ for the $i$th length, $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, and $F_{pq}=\langle q_{p-1},q_q\rangle$ for the signed real endpoint overlap across legs $p$ through $q$. An empty interval has overlap one. The incoming tangent $v_p=(c_pq_p-q_{p-1})/s_p$ and the outgoing tangent $w_q=(q_q-c_qq_{q-1})/s_q$ are compared in the common ambient $\mathbb R^4$.
+
+**Calculation.** Expanding the inner product of these tangents gives
+
+$$
+-s_ps_q\langle v_p,w_q\rangle=F_{pq}-c_pF_{p+1,q}-c_qF_{p,q-1}+c_pc_qF_{p+1,q-1}.
+$$
+
+The cosine products give zero in the same four-term expression. Substituting in order of increasing interval length shows that every endpoint overlap equals its product of leg cosines exactly when all these tangent readings vanish for $p<q$. If the total route is shorter than $\pi/2$, the direct overlaps are positive. The condition then gives equality of the direct and segmented unit logarithmic clock $T(P)=-\log P$ on each interval.
+
+For adjacent legs the formula reduces to $F_{p,p+1}-c_pc_{p+1}=-s_ps_{p+1}\langle v_p,w_{p+1}\rangle$, the right-angle test at one join. If both local turns of a three-leg route are right, $\langle v_1,w_3\rangle$ remains to be tested. Write $u_i$ for the directions transported back along the prefix to the same initial frame. The second leg's rotation fixes $u_3$, so the third defect is exactly $-s_1s_3\,u_1\cdot u_3$. For two legs each of length $\pi/3$, tangent products $0$ and $2/3$ give signed direct overlaps $+1/4$ and $-1/4$. The routes have the same absolute overlap and projective clock. Distinguishing the tangent products requires a sign reference.
+
+These formulas quantify the precision of the test. Suppose the leg lengths are calibrated and each endpoint overlap used in a reading may independently err by up to $\delta$. If all four entries carry error, the worst error of the recovered tangent product is
+
+$$
+\frac{(1+c_p)(1+c_q)}{s_ps_q}\,\delta .
+$$
+
+The bound is attained by aligning the signs of the errors with the four coefficients. Drop the contributions of calibrated adjacent overlaps and empty intervals. Two legs give the factor $1/(s_ps_q)$, three give $(1+c_p+c_q)/(s_ps_q)$, and four or more give the displayed factor. When classical RH is the input for actual zeros and height $\gamma_i>0$ supplies the Cayley leg angle $\alpha_i=2\arctan(1/(2\gamma_i))$, the three factors are asymptotic to $1$, $3$, and $4$ times $\gamma_p\gamma_q$, respectively, as both endpoint heights grow. If the perturbed overlaps must themselves come from a second route, its Gram matrix imposes further constraints on the feasible errors.
+
 ## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
 
 Use the [two native right-corner loops](appendix-a-native-gate-calibration-and-clocks.md#ou-native-right-corner-order) based at the same point. Each of $A,B$ takes time $4\tau$.
@@ -298,57 +320,7 @@ $$
 
 With independent repetitions, $m\ge\log(1/\varepsilon)/p(\lambda\delta_N)$ yields missed-detection probability at most $\varepsilon$ for any nonorthogonal join in this model. The ideal orthogonal join always produces zero. The integer geometric gap itself is independent of the distribution of zero labels.
 
-**Approximating a half-step on an integral orbit.** `ARGUED` For a native word that passes the mod-$4$ test at every step, its integer initial and final states $X,Y$ have the same squared norm $N$. Each gate has two unit factors after normalization, and [quaternion squared norms multiply](lean:D5/S3/Quantum/AURICOmega/OmegaTernionHeap.normSq_mul). Writing $D=X\cdot Y$ gives
-
-$$
-\left|\kappa(X,Y)-\frac12\right|=\frac{|2D^2-N^2|}{2N^2}\ \ge\ \frac1{2N^2}.
-$$
-
-The numerator is a nonzero integer since $N>0$ and $\sqrt2$ is irrational. This bound holds for every word length from a fixed integer seed.
-
-The lower bound is attained for infinitely many squared norms. Reuse the word $(1,26)$ above, which acts by $(w,x,y,z)\mapsto(x,w,z,y)$ and preserves the integer lattice at each step. For positive integers $p,q$ satisfying $p^2-2q^2=1$, let $X=(p,q,q,0)$. Then $Y=(q,p,0,q)$, $N=p^2+2q^2$ and $D=2pq$. The identity
-
-$$
-N^2-2D^2=(p^2-2q^2)^2=1
-$$
-
-gives error exactly $1/(2N^2)$. Starting at $(p,q)=(3,2)$, the update $(p,q)\mapsto(3p+4q,2p+3q)$ preserves the Pell equation and primitivity while $N$ grows without bound. Each seed uses the same two instructions.
-
-A two-coordinate seed $X=a+bj$ gives a word with integral prefixes that approaches a half-step. Use the two gates with matching left and right trigrams $(+,-,-)$ and $(+,-,+)$, in that order, with addresses $14,910$. Direct quaternion multiplication gives $a+bj\mapsto a+bk\mapsto a-bj$. Both mod-$4$ tests pass. Here $N=a^2+b^2$ and $D=a^2-b^2$. The gap numerator factors as $|(D-2ab)(D+2ab)|$. Both factors are nonzero integers, and the larger absolute value is $|D|+2|ab|\ge N$, so the error in this seed family is at least $1/(2N)$.
-
-Starting at $(a,b)=(2,1)$, iterate $(a,b)\mapsto(2a+b,a)$. Coprimality is preserved, and $D-2ab$ changes sign while its absolute value stays one. Since $D^2+4a^2b^2=N^2$,
-
-$$
-N\left|\kappa(X,Y)-\frac12\right|\ \longrightarrow\ \frac1{\sqrt2}.
-$$
-
-On any sequence in this seed family with $\kappa\to1/2$, both $|D|/N$ and $2|ab|/N$ tend to $1/\sqrt2$. The smaller factor has absolute value at least one, so the limiting constant is optimal. The optimal $N^{-1}$ order is for this fixed word and two-coordinate family. At the intermediate state the two segment fidelities are both $a^4/N^2$, while the cosine of the angle between the two tangents at the join is $-b^2/(2a^2+b^2)$. The two-segment path thus has its own geometric readings as the endpoint comparison approaches a half-step.
-
-**Hopf readouts of the half-step error.** `ARGUED` For the attaining family with word $(1,26)$, express both outputs in the common initial frame. The actual relative rotor is $r=\bar X Y/N=(D+i+Dk)/N$. For an oriented unit imaginary probe $e$, report the vector $H_e(r)=re\bar r$. Given a second unit rotor $u$, write $\bar u r=a+b$ with imaginary part $b$. Conjugation preserves the norm, so $\|H_e(r)-H_e(u)\|^2=4(\|b\|^2-(b\cdot e)^2)$. With a calibrated ideal axis $k$, take $u=(1+k)/\sqrt2$. Then $b=(i-j)/(\sqrt2 N)$, giving chords $\sqrt2/N,\sqrt2/N,2/N$ for $i,j,k$ and joint Euclidean chord $\sqrt6/N$ for $(i,k)$. Recording only $H_e(r)\cdot e$ gives deviations from the ideal of $1/N^2,-1/N^2,-2/N^2$ on the three axes.
-
-If the ideal is specified only by fidelity $1/2$, its single-probe image is exactly the hemisphere $e\cdot z\ge0$. Write $u=w+v$ with imaginary part $v$. Then $H_e(u)\cdot e=2w^2-1+2(v\cdot e)^2$. Along the fiber of a report $z$, right rotation about $e$ varies the scalar component sinusoidally with amplitude $\sqrt{(1+e\cdot z)/2}$. Thus every direction in the hemisphere is attained with $w^2=1/2$. The actual reports on $i$ and $k$ each lie in the hemisphere. Axis $j$ gives an optimal single-probe separation because it minimizes $H_e(r)\cdot e$ at $-N^{-2}$. Its nearest point in the hemisphere is the normalized equatorial projection, at chord distance
-
-$$
-L_N=\sqrt{2\bigl(1-\sqrt{1-N^{-4}}\bigr)}\sim N^{-2}.
-$$
-
-With $(i,k)$ and one shared ideal rotor, the minimum joint chord also equals $L_N$. Its square is $4(\|b\|^2+b_j^2)$. Writing $r=w+v$, the absolute overlap with an ideal rotor is at most $(w+\|v\|)/\sqrt2$, attained by $u=(1+v/\|v\|)/\sqrt2$. Here $b$ is parallel to $v$ and $b_j=0$, attaining the bound. If each report may move within a closed ball in the ambient Euclidean space, guaranteed discrimination holds exactly when twice the error radius is strictly below the corresponding minimum chord. At equality the midpoint of the nearest reports is common to both candidates.
-
-**Axis calibration and probe choice.** `ARGUED` With only the $k$ probe, suppose the ideal half-step axis $n$ makes an angle at most $\phi\in[0,\pi/2]$ with $k$. Its reports fill the spherical cap of polar radius $\beta=\arccos(\cos^2\phi)$. Indeed $u=(1+n)/\sqrt2$ gives $H_k(u)=n(n\cdot k)+n\times k$, with polar cosine $(n\cdot k)^2$. Rotating $n$ about $k$ at a fixed tilt sweeps the corresponding latitude. The actual report has polar angle $\alpha=2\arcsin(1/N)$. The shortest chord to the cap stays on its meridian and has length
-
-$$
-2\sin\!\left(\frac{\max(0,\alpha-\beta)}2\right).
-$$
-
-The first noiseless collision occurs at $\phi=\arcsin(\sqrt2/N)$. For $\phi=\gamma/N$ with fixed $\gamma\ge0$, the chord times $N$ tends to $\max(0,2-\sqrt2\gamma)$.
-
-If the ideal axis is unknown and the two real orthogonal probes may be chosen for the specified actual endpoint, the largest minimum joint chord is $\sqrt2 L_N$. Write $r=w+v$, $s=\|v\|$, and $m=v/s$. For any probe pair with common unit normal $\ell$, the coaxial ideal rotor $(1+m)/\sqrt2$ makes the squared joint chord at most $8\|b\|^2=2L_N^2$. To attain this bound, choose $\ell=m$. For any ideal axis $n$, put $t=n\cdot m$. The expressions $a=(w+st)/\sqrt2$ and $b\cdot m=(s-wt)/\sqrt2$ give one quarter of the squared joint chord as
-
-$$
-1+\frac{s^2-w^2}{2}(1-t^2)-2ws t.
-$$
-
-Since $s>w>0$, the minimum occurs at $t=1$. One attaining pair is $j$ and $(Di-k)/\sqrt{1+D^2}$. These probes are chosen for the seed. For closed Euclidean error balls, the collision radius again equals half the corresponding minimum chord.
+`ARGUED` For a fixed integer seed of squared norm $N$, every word that passes the mod-$4$ test at each step satisfies $|\kappa-1/2|\ge 1/(2N^2)$. The two-gate word $(1,26)$ attains equality on infinitely many Pell seeds. Detectability at the endpoint also depends on probe direction and axis calibration. [The Pell construction and Hopf probe resolution](appendix-a-rational-arc-clock-classification.md#ou-native-half-step-pell-and-hopf-details)
 
 ## The minimum nonzero transport loss on a native Pell shell {#ou-native-pell-gram-minimum}
 
@@ -905,6 +877,14 @@ Polarize $E_F$. The tensor square of the standard representation splits into a s
 The adjoint of the spin-two right map sends a symmetric traceless matrix $Y$ to the symmetric matrix $B_d^{\mathsf T}YB_d+B_e^{\mathsf T}YB_e$. If the sum vanishes, both summands have range in the shared line $\mathbb R\nu$ of the two planes perpendicular to the axes and equal $\pm t\nu\nu^{\mathsf T}$. On the plane perpendicular to its axis, $B_r$ is invertible and $\nu^{\mathsf T}B_r^{-1}\nu=1/2$. Evaluating $\nu^{\mathsf T}Y\nu$ using both planes gives $t/4=-t/4$. The quadratic form of $Y$ therefore vanishes on both planes and is a multiple of $(u\cdot x)(v\cdot x)$. For the unrounded rational pair, the unit axes satisfy $u\cdot v=662/1187$. For the fixed rounded pair, the two relative skew-axis vectors reduce to $(599,215,304)$ and $(201,428,598)$ modulo $1009$ under the specialization $\sqrt3\mapsto149$, $\sqrt{14}\mapsto425$, $\sqrt{1+s^2}\mapsto229$. The denominators in the fillet and geodesic formulas are invertible at this specialization. The dot product reduces to $701$, so the rounded axes also have nonzero dot product. In either case the trace of the quadratic form forces the multiple to vanish. All twenty-five spin-two moments are visible. Together with the constant and the six spin-one moments, they give thirty-two visible dimensions, leaving three first moments in the right direction $\nu$.
 
 Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` from the repository root to reconstruct the rounded axes.
+
+### Independent highest-weight replay and moment stability {#ou-s3-native-top-weight-exactness}
+
+`ARGUED` An independent check of the proof above verifies the two extremal left-weight spaces for both loop pairs at every integer $2\le L\le504$. The input top-row degrees $(2L,2L)$ and $(2L,2L-2)$ give output degrees $4L$ and $4L-2$. Work modulo $1009$, with imaginary unit $469$. For output degree $k\le1008$, use $k+1$ distinct evaluation points. For higher degrees, take values at all field elements and a formal derivative at the first $k+1-1009$ points. Vanishing on these coordinates would force $k+1$ roots counted with their specified multiplicities, so the evaluation map is invertible. All $2012$ matrices for the two models have full rank. [Evaluation and Hermite replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282200854)
+
+For each fixed $L\ge2$, the rotation pairs for which the summed energy determines all moments form a nonempty Zariski-open set. The coefficient matrix is polynomial in the unit quaternions $g,h$. At $g=1$ with $h$ of infinite order, the two comparisons coincide and the single-energy argument gives full rank. The corresponding maximal minor is a nonzero function on $S^3\times S^3$, whose zero set has Haar measure zero. Taking the countable intersection over integer bandwidths and passing through the double cover to $SO(3)^2$ gives the property at every integer $L\ge2$ for almost every rotation pair. [Almost-everywhere argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280711793)
+
+For the two fixed pairs in this appendix, let $\nu$ be a candidate probability measure minus Haar probability. If $|\nu(Q(f,f))|\le\epsilon\|f\|_2^2$ for all real $f\in V_L$, then $|\nu(F)|\le C(L+1)^{3/2}\epsilon\|F\|_2$ for $F\in V_{2L}$. The constant $C$ depends only on the loop pair. In the symmetric tensor norm, construct right inverses for graph isolation and antisymmetric contraction. A Bézout right inverse for the fixed coprime factors extends to higher degrees by symmetric tensor multiplication with bounded norm. For the highest weight, division by the common quadratic costs $O(\sqrt L)$. The tensor nuclear norm and Haar normalization supply a compensating $O(L^{-1/2})$ factor. At the next weight, using input weights that differ by one or two keeps the phase denominators fixed and nonzero. This gives top-row functional norm $O(\epsilon)$ in each spin. Left translation and Schur orthogonality give the bound $O((2J+1)\epsilon)$ on the Haar-normalized spin-$J$ moments. Applying Cauchy–Schwarz to these blocks gives the stated polynomial bound. [Norm estimates and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282505760)
 
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 

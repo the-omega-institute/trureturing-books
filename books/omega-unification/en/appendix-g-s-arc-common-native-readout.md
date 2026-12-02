@@ -61,6 +61,22 @@ Put $K_0=\sqrt3/2$ and $K_c=\sqrt{\beta^{-2}-1/4}$. Both functions are continuou
 
 If other winding branches are allowed, the necessary and sufficient condition at fixed $w$ with stationary endpoints is that some $m\in\mathbb Z$ satisfy $L(K)<|1-4m|k<U(K)$. On branch $m$, $2\langle x_O-x_S\rangle=(1-4m)k$. Reversing both speeds changes the sign of this difference and preserves the squared-speed difference and the speed cap. For example, at $\beta=3/5$ and $k=1/13$ the shortest branch is infeasible with a strictly timelike cap, whereas $m=-3$ gives $13k=1$ in the open interval at $w=\beta$. [Derivation for the shortest relative phase adjustment](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7328003667)
 
+## Recovering a radial clock from S-arc split times {#ou-split-scan-radial-clock-inversion}
+
+`ARGUED` At the Cayley radius $R=1$ supplied by the critical-line theorem [@thm-ou-ch03-imported-rh], keep the centre and diameter fixed and scan the split fraction $p$ to test the radial length density. Let the length element be $w(|z|^2)|dz|$, with $w>0$ continuous, and let both horizontal lifts traverse their base paths at the same constant physical speed $0<v<1$. In a static product spacetime the outer coordinate time is $\pi w(1)/v$, and its proper time is the coordinate time multiplied by $\sqrt{1-v^2}$. Set $x=(1-2p)^2$. The inner coordinate time multiplied by $v/\pi$ is
+
+$$
+H(x)=\frac1\pi\int_x^1\frac{w(y)}{\sqrt{(y-x)(1-y)}}\,dy .
+$$
+
+On the two inner semicircles the squared radii have the forms $p^2+(1-p)^2\pm2p(1-p)\cos\theta$. Integrating over a half revolution gives the same value for both signs and yields this formula. The kernel integrates to one, with $H(1)=w(1)$ by continuity. Equality of both endpoint clocks requires exactly $H(x)=w(1)$. This holds for every split precisely when $w$ is constant. Indeed, exchange the two integrals and use $\int_x^y dt/\sqrt{(t-x)(y-t)}=\pi$ to obtain
+
+$$
+\int_x^1\frac{H(t)}{\sqrt{t-x}}\,dt=\int_x^1\frac{w(y)}{\sqrt{1-y}}\,dy .
+$$
+
+Differentiation of the right-hand side uniquely determines $w$. A single symmetric split can miss a nonconstant clock. For $w(y)=3/4+5y/4-y^2$, we have $H(0)=H(1)=1$ but $H(1/4)=137/128$. If the difference of two candidate densities has Lipschitz constant at most $M$ and the normalized timing curves differ by at most $\epsilon$ in the supremum norm, then $\|w_1-w_2\|_\infty\le Mh+4\epsilon/\sqrt h$ for $0<h\le1$. Subtract the displayed identity at points separated by $h$ and divide by the integrated weight on that interval. The resulting weighted mean has error at most $4\epsilon/\sqrt h$ and differs by at most $Mh$ from the true value at any point in the interval. For fixed $M>0$ the error order $\epsilon^{2/3}$ is optimal. The density $1+M(1-y)^n/n$ shares the constant clock’s outer time. Its maximum density difference is $M/n$ and its maximum timing-curve difference is $M\binom{2n}{n}/(n4^n)$.
+
 ## Distinguishing the equal-clock S-arc and semicircle by their base tracks {#s-arc-ordered-base-tracks}
 
 The preceding section asks when the outer route can match the terminal proper time and fiber phase. Now let the instrument report oriented positions throughout the trip on the Hopf base sphere. Use the symmetric S-arc and upper outer semicircle of §38.18.2 of *Geometric Intuition of Quantum Computing*. The two inner semicircles each have radius $1/2$. The outer semicircle has radius $1$, and both routes have planar arclength $s\in[0,\pi]$. The Cayley calibration gives this same radius. For a nontrivial zero $\rho$, [@thm-ou-ch03-imported-rh] gives $\Re\rho=1/2$, so $|\rho-1|^2-|\rho|^2=1-2\Re\rho=0$ and $R=|(\rho-1)/\rho|=1$. The track calculation uses this radius alone and discards the zero ordinate, multiplicity, and spectral weight.
