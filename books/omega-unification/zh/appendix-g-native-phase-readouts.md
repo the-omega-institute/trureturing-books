@@ -65,6 +65,25 @@ $$
 
 平面最近对由第一球冠的短弧边界点与第二球冠的投影弦取得。对数导数由 $-\cot(\nu/2-\epsilon)$ 项支配，故平面最优倾角恰为零。 [有限倾角和精确平面式](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7297148119)
 
+## 怎样核定有限次自适应曝光的闭误差阈值？ {#ou-fiber-finite-adaptive-threshold}
+
+固定两个候选高度和制备尺度，用四种经符号校正的原生单门设置分别读出矩阵 $uW(h)^{\mathsf T}$ 的各项。这里 $u$ 是单位相位向量，$W(h)$ 使用[四项读数的临界线坐标](appendix-a-hopf-fiber-clocks.md#ou-four-exposure-box-height)。每个候选至多有 $r$ 个隐藏重置，区段内保持单位右相位。实际临界线零点的制备采用经典 RH。有限曝光上限记为 $n$，逐项闭误差半径记为 $\epsilon$。
+
+一份报告前缀对某个候选是否可行，可以枚举重置位置并检验单位相位与报告误差不等式。若还剩 $m$ 次曝光，把前缀称为失败状态的充要条件是，每种下一设置都能续出一份进入失败状态的报告。剩余次数为零时，失败恰为前缀对两个候选均兼容。对固定设置，续报的绝对值至多 $1+\epsilon$。相位集合紧致，重置切分有限，闭误差约束也保留于极限，所以每层失败状态都是闭集。空前缀的失败预算是闭射线 $[E_n,\infty)$，确定辨别要求 $\epsilon<E_n$。当列坐标为实代数数时，报告与单位相位约束为多项式关系，可由实闭域量词消元求得代数端点 $E_n$。若给定有界角位移，这一步还能纳入精确代数的余弦约束。 [有限次失败状态和闭端点](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292591359)
+
+如果校准改变每个候选的列增益至多 $\eta$，锐半径改变至多 $\eta$。给定相位与重置安排，清洁报告逐项改变至多 $\eta$，扩大误差预算可保留同一份报告。相同前缀也使自适应策略沿用同一设置。如果各非重置间隙的二倍角上界从 $\delta_i'$ 收紧到 $\delta_i$，可把每一步相位沿最短弧投影到可达范围。累积角差至多 $A=\sum_i(\delta_i'-\delta_i)_+$，而逐项读数偏差至多 $2M\sin(\min(A/2,\pi/2))$，其中 $M$ 是最大列幅值。交换校准给出反向界。 [增益与角位移的稳定性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292599806)
+
+区段内相位固定时，有限相位集合可以在无需量词消元的情形下夹住 $E_n$。把圆周等分为 $N$ 个闭弧。若每个区段的相位只能取各弧中点，得到阈值 $E_n^{\rm pt}$。若固定一个闭弧，且每次报告都可在该弧的相应坐标区间独立取值，则得到阈值 $E_n^{\rm arc}$。每种设置的有限续报按区间端点与开区间划分。以弧中点代替弧内相位，每项偏差至多 $2M\sin(\pi/(2N))$，故
+
+$$
+E_n^{\rm arc}\le E_n\le E_n^{\rm pt}
+\le E_n^{\rm arc}+2M\sin\frac{\pi}{2N}.
+$$
+
+例如两列等幅 $b=1/\sqrt2$ 时，用整数端点递归和 Arb 包围圆弧坐标，可以在一次隐藏重置、五次曝光下核定 $0.185<E_5/b<0.212501$。下界使用向外包围的 160 个相位圆弧，上界使用相位 $2\pi j/128$（$0\le j<128$），将坐标舍入到分母 $10^{12}$ 并以 Arb 核验舍入误差。点网格在归一化误差 $0.2125$ 时已无法辨别。 [相位点与圆弧的有限递归](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292805895)
+
+对互反高度，若两列幅值为 $a\ge b>0$ 并令 $\rho=b/a$，必要时整体反转某一候选的相位向量，把两候选的反号置于小列。把报告按各列幅值归一化后，大列的误差半径是 $\rho\epsilon/b$，小列是 $\epsilon/b$。因此归一化锐阈值 $E_n/b$ 随 $\rho$ 非增，并连续延伸至大列相位报告精确的 $\rho=0$。归一化误差约束对两参数连续，失败预算闭集的极限保留了 $\rho=0$ 的临界端点。在精确大列、一次隐藏重置的条件下，五次曝光能保证辨别任意归一化预算 $\epsilon/b<1/\sqrt{10}$。先查询大列确定一行的幅值。若该行幅值较大，在同一行查询两列。幅值偏小则转到另一行。闭误差的强弱分支让每次仍兼容两候选的读数变化都消耗可追踪的重置次数。 [增益比的单调性](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292947956) · [五次策略](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7292948670)
+
 ## 多个中途相位边界保留什么？ {#ou-fiber-checkpoint-report-equivalence}
 
 把各中途相位搬回制备坐标，令 $P$ 为所有允许扰动因子的有序乘积集合，$A=\{e^{i\alpha}\}$ 为初相子群。撤去已知门因子后，高度 $h$ 的完整旋子集合为 $q_hAP$。记 $\tau(u)=\tfrac12d_{S^2}(i,ui\bar u)$，即单位旋子到 $A$ 的测地距离。两个候选的比较化为相对旋子到 $APP^{-1}A$ 的距离。$PP^{-1}$ 连通且含恒等元，其横向角 $\tau$ 取遍从零到 $\Gamma=\max_{p,p'\in P}\tau(p\bar p')$ 的区间。两侧初相在同一横向角上补齐两个复坐标的相位。因此，若名义霍普夫方向的半夹角为 $\gamma$，完整旋子的清洁弦距恰为 $2\sin(\max\{0,\gamma-\Gamma\}/2)$。各门轴与相位界的余弦为实代数数时，可在紧半代数参数域上最大化差乘积的两个横坐标平方和，先求 $\sin^2\Gamma$。 [有限边界的旋子间距](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7293995859)

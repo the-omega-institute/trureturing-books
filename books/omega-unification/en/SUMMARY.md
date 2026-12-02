@@ -110,6 +110,7 @@
     - [Choosing complementary calibration settings](appendix-a-complementary-calibration-design.md)
     - [Reading two CKM probabilities with two or three clock harmonics](appendix-a-native-ckm-clock-harmonics.md)
     - [Rotation Cost of Closed Gate Errors](appendix-g-closed-gate-errors.md)
+    - [Half-Turn Tori and Proper Time from Hopf Readings](appendix-g-timed-hopf-proper-time.md)
   - [G.8 Timing the Hopf Fiber with Native Gates](appendix-a-hopf-fiber-clocks.md)
     - [G.8.1 Equal-Cost Native Readouts of the S Arc and Semicircle](appendix-g-s-arc-common-native-readout.md)
     - [G.8.2 Stability of native population calibration](appendix-a-native-population-stability.md)

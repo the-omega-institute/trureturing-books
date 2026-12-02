@@ -521,7 +521,7 @@ $$
 \begin{pmatrix}w+5x&y+5z\\-y+5z&w-5x\end{pmatrix}
 $$
 
-把 $\mathcal H_{\mathbb Z}/13\mathcal H_{\mathbb Z}$ 识别为 $M_2(\mathbb F_{13})$。这里 $i\mapsto\operatorname{diag}(5,-5)$、$j\mapsto\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$、$k=ij$。两个基矩阵的平方均为 $-I$ 且彼此反交换，所以 $\rho$ 保持乘法。四个基像线性独立，且 $\det\rho(q)=N(q)\pmod {13}$。所以 $u$、每个 $C_s$、每个 $P_k$ 和 $25$ 在这个商中都可逆。两个右因子的秩一分解为
+把 $\mathcal H_{\mathbb Z}/13\mathcal H_{\mathbb Z}$ 识别为 $M_2(\mathbb F_{13})$。这里 $i\mapsto\operatorname{diag}(5,-5)$、$j\mapsto\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$、$k=ij$。两个基矩阵的平方均为 $-I$ 且彼此反交换，所以 $\rho$ 保持乘法。四个基像线性独立，且 $\det\rho(q)=N(q)\pmod {13}$。所以 $u$、每个 $C_s$、每个 $P_k$ 和 $25$ 在这个商中都可逆。两个右因子的秩一分解为
 
 $$
 \rho(X_A)=(0,1)^{\mathsf T}(0,6),\qquad
@@ -568,6 +568,129 @@ $$
 
 冻结经典 RH 继续为 (OM24) 的素数相位均值与 Landau 尺度提供独立的算术校准。(OM25)–(OM29) 的确定性酉迹只用有理门乘法和沿路标签，不使用零点抽样。两者在同一实际路径族上保留不同的可观测接口，门控制、存储与读出的物理代价仍由各自模型规定。
 
+
+### 两槽边缘相同的 TFT 三元奇偶读出 {#ou-ordered-tft-parity}
+
+`MODEL / ARGUED` 三个原始槽中，任意两个都可以完全不含奇偶信息，而固定前向积 $XY^{-1}Z$ 的一次有向 $j$ 轴测量精确恢复三符号之积。下面给出三个相连的结论：这一读出可由固定六条双侧整除规则精确实现；八种输入的径向范数日志相同；在明确的素数相位随机制备下，完整调用的最佳有限风险等于一个有偏符号实验，其固定误差调用数为 $\Theta(\log^2 T)$。这里沿用球面探针和精确算术模型，所有坐标均在共同登记的定向标架中比较。
+
+**源槽与有向读出。** 固定潜在奇偶 $t\in\{\pm1\}$，独立抽取公平掩码 $\epsilon_1,\epsilon_2$，再置 $\epsilon_3=t\epsilon_1\epsilon_2$。三个原始标号槽为
+
+$$
+X=\frac{1+\epsilon_1 i}{\sqrt2},\qquad
+Y=\frac{1+\epsilon_2 j}{\sqrt2},\qquad
+Z=\frac{1+\epsilon_3 k}{\sqrt2},\qquad
+\mathcal T=XY^{-1}Z.
+$$
+
+条件于任意 $t$，每个二槽符号对的四种取值各有概率 $1/4$，因为其中任意两个符号唯一决定第三个。因而至多两个原始标号槽的任意子集均匀，且其分布不依赖 $t$。允许事先固定槽，或在一份新鲜三元组上根据已见符号和独立私有随机数，经典自适应选择至多两个不同槽。首个符号公平；条件于其值，任何不同的第二槽符号仍公平。因此整个选择与读出记录也不依赖 $t$。这里允许直接看到所选符号及其旋转器，但完整源输入、未读槽和控制记录隐藏，不能读取编码它们的整数原始状态。
+
+用 $q:v\mapsto qv\bar q$ 作用于单位虚四元数。最右因子先作用，实际时序为 $Z,Y^{-1},X$，于是
+
+$$
+j\ \xrightarrow{\ Z\ }\ -\epsilon_3 i
+\ \xrightarrow{\ Y^{-1}\ }\ -\epsilon_2\epsilon_3 k
+\ \xrightarrow{\ X\ }\ t j,\qquad
+\langle j,\mathcal Tj\overline{\mathcal T}\rangle=t.
+$$
+
+这就是所需的一轴读出。必须保留有向 Hopf 向量的正负：若只报告无向直线 $\mathbb Rj$，两种输出就重合。在单位 $S^2$ 上，这三段短大圆弧各长 $\pi/2$；两个接点的入射与出射切向分别沿不同坐标轴，故各有一个正交转向。相干二能级版本制备 $+j$ 本征态并测量 $j$，输出的两个本征态正交，仍逐次确定性地给出 $t$。
+
+**固定六条整除规则。** 将前一小节的双侧 $\Omega$-FRACTRAN 逐坐标整除约定和模 $13$ 表示直接用于有符号轴字母表 $\mathcal A=\{\pm i,\pm j,\pm k\}$。固定规则表为 $[R_i,R_{-i},R_j,R_{-j},R_k,R_{-k}]$，对每个 $v\in\mathcal A$ 取
+
+$$
+C_v=1+v,\qquad K_v=3+2v,\qquad
+N(C_v)=2,\quad N(K_v)=13,\qquad
+R_v(Q)=\frac{C_vQ\overline{K_v}}{13}.
+$$
+
+完整分子的四个整数坐标全被 $13$ 整除时且仅此时启用 $R_v$，测试前不约分。对任意满足 $v_{r+1}\ne-v_r$ 的有限时序字 $v_1\cdots v_L$，固定种子为 $1$，定义
+
+$$
+P_k=C_{v_k}\cdots C_{v_1},\qquad
+S_k=K_{v_L}\cdots K_{v_{k+1}},\qquad
+Q_k=P_kS_k\quad(0\le k\le L),
+$$
+
+空积为 $1$，完整输入为 $Q_0=S_0$。匹配字母 $v=v_{k+1}$ 时，$S_k=S_{k+1}K_v$，且 $K_v\overline{K_v}=13$，故 $C_vQ_k\overline{K_v}=13P_{k+1}S_{k+1}$，精确得到 $Q_{k+1}$。
+
+还须排除全部错误规则。前述 $\rho$ 把每个 $K_v$ 化为非零秩一矩阵，把每个 $C_v$ 及 $P_k$ 化为可逆矩阵。对有符号坐标轴，$v\cdot w\in\{-1,0,1\}$，而 $K_vK_w$ 的实部为 $9-4v\cdot w$；它模 $13$ 为零当且仅当 $w=-v$，此时完整乘积正好是 $K_vK_{-v}=13$。因此 $K_vK_w\equiv0\pmod {13}$ 当且仅当 $w=-v$。又因 $\operatorname{adj}\rho(K_w)=\rho(K_{-w})$，秩一伴随阵判据说明 $K_v,K_w$ 的右核相同当且仅当 $v=w$。无相邻逆字母保证每个相邻秩一收缩非零，逐项相乘便知每个非空 $S_k$ 都是非零秩一矩阵，右核等于其最右字母 $K_{v_{k+1}}$ 的右核。左侧可逆累积不改变零检验，故
+
+$$
+C_vQ_k\overline{K_v}\equiv0\pmod {13}
+\quad\Longleftrightarrow\quad v=v_{k+1}\qquad(k<L).
+$$
+
+在 $k=L$ 时，$Q_L=P_L$ 模 $13$ 可逆，而每个 $\overline{K_v}$ 非零，所以六条规则全部拒绝。$L=0$ 也如此。程序恰好跃迁 $L$ 次后停机，其归一化输出为 $Q_L/\sqrt{2^L}$。这沿用前一小节已说明来源的秩一方法，并将核分离具体应用到六个有符号轴。
+
+本实验的时序标签为 $(v_1,v_2,v_3)=(\epsilon_3k,-\epsilon_2j,\epsilon_1i)$，相邻轴不同，因而满足上述条件。由范数乘法性 $N(Q_k)=N(P_k)N(S_k)$，终点和共同径向日志为
+
+$$
+\frac{Q_3}{\sqrt8}=\mathcal T,\qquad
+\frac{Q_3j\overline{Q_3}}8=tj,\qquad
+N(Q_k)=2^k13^{3-k},\qquad
+\log N(Q_k)=k\log2+(3-k)\log13.
+$$
+
+八种符号三元组在每个算术拍 $k=0,1,2,3$ 都有同一范数和日志。整数中间态含完整编码的未读后缀；它的原始方向不是只含已读前缀的探针方向。解码后的终点才给出上述有向测量。
+
+**素数校准与最佳有限风险。** 固定素数 $p$、高度 $T$，令 $N(T)>0$ 计数 $0<\xi\le T$ 的正非平凡零点纵坐标，含解析重数。隐藏假设 $h\in\{\pm1\}$ 在所有试验中保持不变。每次独立重抽一个等权纵坐标 $\xi$，规定条件制备
+
+$$
+\Pr(t=+1\mid\xi,h)=\frac{1+h\cos(\xi\log p)}2,
+\qquad \epsilon_1,\epsilon_2\ \text{为独立公平掩码},\qquad
+\epsilon_3=t\epsilon_1\epsilon_2.
+$$
+
+掩码还独立于 $\xi,h,t$。这一 Bernoulli 制备是模型的输入资源；假设改变的是奇偶制备，固定乘积与探针不变。条件于每个隐藏纵坐标及任意假设，二槽源律仍均匀。完整调用隐藏纵坐标、符号标签和控制记录，每次只给出新鲜完整旋转器 $\mathcal T$ 的普通操作，不提供槽间访问。定义原始余弦平均
+
+$$
+c_p(T)=\frac1{N(T)}\sum_{0<\xi\le T}\cos(\xi\log p),\qquad
+\mathbb E[t\mid h]=h c_p(T),\qquad
+m_p(T)=\frac2\pi c_p(T).
+$$
+
+最后一个量是前文一阶谐波圆偏移模型中的符号均值；本制备直接使用原始余弦，故这里的信号是 $c_p$。冻结经典 RH [@thm-ou-ch03-imported-rh] 提供 $\rho=1/2+i\xi$，从而 $p^{\rho-1/2}=e^{i\xi\log p}$。[附录 C.1 的尖截断陆道和](appendix-c.md#尖截断的陆道和)取 $x=p$、$J_T(0)=T$、$\Lambda(p)=\log p$，除以 $\sqrt p\,N(T)$ 再取实部，得到带负号的有限校准
+
+$$
+c_p(T)=-\frac{T}{2\pi N(T)}\frac{\log p}{\sqrt p}
++O_p\!\left(\frac{\log^2(3T)}{N(T)}\right),\qquad
+|c_p(T)|\sim\frac{\log p}{\sqrt p\log T}.
+$$
+
+渐近式使用同一[零点计数归一化](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)，其中 $N(T)\sim T\log T/(2\pi)$；固定 $p$ 时余项相对主项趋零。RH 在这里提供临界线相位，所引解析估计提供平均的尺度；随机制备及其访问合同另作了明确规定。
+
+任意至多二槽的源观测在两假设下完全同律，包括跨新鲜三元组的经典自适应策略。对完整调用，给定 $t$ 后，重新抽两个公平掩码就可重建完整带根旋转器的条件律，且这一步不依赖 $h$。因此一枚均值为 $h c_p(T)$ 的奇偶位能模拟任意输入和辅助系统上的完整普通调用。反向则由 $j$ 探针一次提取该位。逐次替换至多 $n$ 次新鲜完整调用，并用未用的位补满预算，证明含任意辅助系统、已知中间操作和自适应策略的最佳等先验风险，精确等于 $n$ 枚独立奇偶位的风险。
+
+写 $\mu=|c_p(T)|$，当 $c_p(T)\ne0$ 时按其已知符号重标记输出，令 $b=(1+\mu)/2$、$a=(1-\mu)/2$。两假设的正号概率依次为 $b,a$。对 $0<\mu<1$，二项似然给出
+
+$$
+R_n^*=\frac12\sum_{r=0}^n\binom nr
+\min\{b^ra^{n-r},a^rb^{n-r}\},\qquad R_0^*=\frac12.
+$$
+
+单个位的亲和度为 $A=2\sqrt{ab}=\sqrt{1-\mu^2}$，$n$ 位为 $A^n$。为写全所需界，对两种乘积概率质量函数 $P,Q$，有 $\sum\min(P,Q)\le\sum\sqrt{PQ}=A^n$，且 Cauchy–Schwarz 给出
+
+$$
+\begin{aligned}
+\operatorname{TV}(P,Q)
+&=\frac12\sum|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)\\
+&\le\frac12\sqrt{(2-2A^n)(2+2A^n)}
+=\sqrt{1-A^{2n}},\\
+\frac{1-\sqrt{1-(1-\mu^2)^n}}2
+&\le R_n^*\le\frac12(1-\mu^2)^{n/2}.
+\end{aligned}
+$$
+
+所以对固定 $0<\delta<1/2$，风险不超过 $\delta$ 的必要预算与充分预算分别为
+
+$$
+n\ge\frac{\log(1/[4\delta(1-\delta)])}{-\log(1-\mu^2)},\qquad
+n\ge\frac{2\log(1/(2\delta))}{-\log(1-\mu^2)}.
+$$
+
+充分预算向上取整。因 $-\log(1-\mu^2)\sim\mu^2$，最少调用数为 $\Theta(\mu^{-2})=\Theta(\log^2 T)$，后一个等号针对固定素数和 $T\to\infty$。有限高度必须使用实际 $c_p(T)$：$\mu=0$ 时任意预算风险均为 $1/2$；$\mu=1$ 时一次调用完美；零调用始终风险 $1/2$。当 $0<\mu<1$ 时有限预算不可能零误差，因为两种位串律都有全支撑；目标误差至少 $1/2$ 则无需调用。
+
+前文 (OM9)–(OM14) 的独立槽实验以及[第 15.5 节的独立 TFT 三槽三阶偏置](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias)仍适用于各自的独立制备接口。这里的联合制备把相位偏置放入三符号奇偶相关，同时保持全部二槽边缘均匀；直接证明的乘积读出和条件模拟器给出其有限风险。模拟与提取正是 [Wilde–Berta–Hirche–Kaur 第 VII.2 节式 (239)–(240) 与定义 36](https://arxiv.org/html/1808.01498#S7.SS2)所述的环境参数化与可提取环境结构：本例的经典环境就是奇偶位，$j$ 探针提取它。具体三元乘积与六规则编码的证明已在本节给出。六条规则使用带符号轴旋转器和含未读字的输入编码；球面探针、共同标架、精确制备、隐藏控制及每次完整调用都是本模型的资源。这一构造的证据等级为 `MODEL / ARGUED`。
 
 ### 忘掉切点的标记律何时首次不同
 
