@@ -18,6 +18,18 @@ On the chart $w=1$ before normalization, its zero branches are $y=xz$ and $y=-xz
 
 `ARGUED` The three ordered overlaps recover the four squared unit coordinates, since $(1-u)/2=x^2+y^2$, $(1-v)/2=y^2+z^2$ and $(1-d)/2=x^2+z^2$. With all coordinates nonzero, the projective orbit under $G,H$ is further determined by the sign of $wxyz$. When one coordinate vanishes the squared coordinates already determine the orbit. At fixed squares let $a=|xz|$ and $b=|wy|$. The absolute $k$-component of the $i$-axis Hopf report in the left frame is $2|a-b|$ or $2(a+b)$ according to the sign. Therefore exact scalar overlaps and an error below $2\min(a,b)$ in this one component recover the projective orbit when $ab>0$. The midpoint report attains the ambiguity threshold. [Algebra, distance calculation and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301169749)
 
+## Changing the clock at a fixed route length
+
+Return to the [shared-axis comparison of octant routes](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-right-route-variance). On a static round sphere of radius $R$, give the broken octant route coordinate duration $T$ and constant speed $v_0=\pi R/T<c_{\rm light}$. Change its fractional clock to $t+\epsilon\eta(t)$, where the smooth function $\eta$ vanishes at the endpoints and the turn. For $\beta=v_0/c_{\rm light}$ the total proper-time loss is
+
+$$
+ \tau_0-\tau_\epsilon
+ =\frac{T\beta^2}{2(1-\beta^2)^{3/2}}\,
+   \epsilon^2\int_0^1|\eta'(t)|^2\,dt+O_\eta(|\epsilon|^3).
+$$
+
+The speed is $v_0(1+\epsilon\eta')$. In the proper-time integral the first variation vanishes because $\int_0^1\eta'=0$. With the direct route's fractional clock fixed, the two reflected minimizers of the full position record can respond at first order. A bump equal to one near $t=0.2834364\ldots$ and supported away from the other contact times lowers one minimum by $0.6414260\ldots\,\epsilon+O(\epsilon^2)$ and leaves the other minimum at its original value. For a fixed perturbation shape with a nonzero first variation, the resulting difference between the minima therefore scales as the square root of the proper-time loss. [Clock perturbation, contact derivatives, and the sharp energy bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
+
 ## Proper time from a timed Hopf projection {#ou-native-timed-projection-proper-time}
 
 `MODEL` In the static product spacetime with metric $-dT^2+ds_{S^3}^2$, use the unit sphere and take a constant speed cap $v\in(0,1)$. Put $p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$ with $A=(i+k)/\sqrt2$, and take $a,b\in(0,\arctan(1/28)]$. The two successive right corners join $(a,-b)$, $(a,b)$, $(-a,b)$ and $(-a,-b)$. The direct arc keeps $\beta=-b$. Traverse every moving arc at speed $v$ and give the direct route waits of $2b/v$ at both endpoints. Both routes then have the same signed endpoints and laboratory duration $(2a+4b)/v$. Their $i$-axis Hopf readings agree at every time because the projection depends only on $\alpha$.
@@ -55,3 +67,29 @@ $$
 The first term bounds the change in horizontal speed. The unit Hopf connection has curvature of magnitude one half of the area form. Normalized straight interpolation between the two sphere curves gives a spanning area whose curvature integral bounds the change of required phase by $\epsilon vL/(1-\epsilon^2/4)$. To compare feasible phase velocities, clip an optimizer to the second curve's capacity and adjust its integral to the second required phase. The remaining cost is bounded by twice the integral of the absolute capacity change. Integration by parts gives $\int|\dot h_1-\dot h_2|^2\le\epsilon B$, and the square-root capacity law bounds that capacity change by $\sqrt{LvJ}$.
 
 The rate $\epsilon^{1/4}$ is sharp for a fixed variation bound. In one unit of laboratory time, use the same great circle. Alternate the first horizontal speed between $v$ and $v-2\delta$ in $n$ equal periods, with $\delta=v/(4n)$, and use constant speed $v-\delta$ for the second route. Then hold both projections fixed for one further unit. Their horizontal endpoints coincide and the maximum projected difference is of order $\delta^2$. A common signed terminal phase can require the first route's full capacity. The second has extra phase capacity of order $\sqrt{\delta}$ during motion and can use less phase speed during the last unit, increasing its proper time by that order. [Endpoint phase estimate, sharp example and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721)
+
+## Stability of proper time under a speed margin {#ou-native-proper-time-speed-margin}
+
+For compatible signed endpoints, use the [proper-time maximization problem](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301280756) and the [general variation estimate](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301536721). The two absolutely continuous timed Hopf curves have duration $L$, uniform chord difference at most $\epsilon<2$ and derivative variation sum at most $B$.
+
+`ARGUED` Keep the same signed endpoints and the variation bound $B$. In addition, assume both horizontal speeds stay below $v_*<v$. Write $s_v=\sqrt{1-v^2}$. Then the largest proper times satisfy
+
+$$
+|V_1-V_2|
+\le \frac{v^3\epsilon B}{8s_v(v^2-v_*^2)^{3/2}}
++\frac{\epsilon v^2L}{s_v(1-\epsilon^2/4)}.
+$$
+
+For $z=\dot h$, put $R=\sqrt{1-|z|^2/4}$ and $W=\sqrt{v^2-|z|^2/4}$. The value is the infimum of $\int\Phi_\mu(z)\,dT-\mu D$ over $0\le\mu\le v/s_v$, with $\Phi_\mu=\max_{0\le u\le W}[\sqrt{R^2-u^2}+\mu u]$ and $D$ the least absolute net phase. The integral constraint is attained by assigning the multiplier to the prescribed phase. The two branches of $\Phi_\mu$ are $R\sqrt{1+\mu^2}$ and $s_v+\mu W$. Their gradients match at $\mu=W/s_v$, and their Hessian norms are bounded by $v^3/[4s_v(v^2-v_*^2)^{3/2}]$ on $|z|\le2v_*$. The same variation integration by parts and curvature estimate now give the linear bound. [Dual formula and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301642579)
+
+The exponent $3/2$ of the inverse margin is necessary for a uniform linear bound. In the alternating-speed construction use $v_*$, $v_*-2\delta$ and their mean $v_*-\delta$ while moving, with $\delta=v_*/(4n)$. The two signed terminal phases are prescribed identically and the variation budget is at most $8v^2+6v$. At fixed $v_*$ the midpoint capacity gain is asymptotic to $v^2\delta^2/[2(v^2-v_*^2)^{3/2}]$. Dividing the resulting proper-time gain by the maximum projected chord gives a limit $v_*v^3/[8s_v(v^2-v_*^2)^{3/2}]$. This determines the order of divergence as $v_*$ approaches $v$. [Saturation and sharp order](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301871846)
+
+The sharp quarter-power example at the cap can also use fixed signed endpoint data across all period counts. Choose $0<a<b<v<1/2$ and $W(c)=\sqrt{v^2-c^2}$. Follow the first moving unit of the alternating-speed example by two common units of horizontal speeds $a+\xi,b+\delta-\xi$ and a stationary unit. Choose $\xi$ to solve $W(a+\xi)+W(b+\delta-\xi)+\sqrt{v\delta-\delta^2}=W(a)+W(b)$. The implicit function theorem applies in $\sqrt\delta$ because $W'(a)-W'(b)>0$. Thus the total travel stays $v+a+b$ and the required phase stays $v+W(a)+W(b)$. The first route saturates the phase budget, while the second saves phase speed of order $\sqrt\delta$ in the final unit. The maximum projected chord remains of order $\delta^2$, giving the same quarter-power lower bound with both signed endpoints fixed. [Fixed-endpoint construction and review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301987204)
+
+With laboratory duration two and a fixed derivative variation budget at least $8v^2+6v$, both regimes have a common sharp order. For a horizontal speed bound $b\in[v/2,v]$, set $\eta=v^2-b^2$. Uniformly in $b$ and sufficiently small chord tolerance $\epsilon$, the largest possible difference between the two maximal proper times is of order
+
+$$
+\frac{\epsilon}{(\eta+\sqrt{\epsilon})^{3/2}}.
+$$
+
+The two preceding upper bounds give the smaller of the linear and quarter-power estimates. For the lower bound in the alternating-speed construction use $b,b-2\delta$ and their mean $b-\delta$, with $\delta=b/(4n)$. The capacity gain is at least $v^2\delta^2/[2(\eta+4v\delta)^{3/2}]$ by the symmetric second difference of $W$. The chord difference is $2\sin(\delta/(2n))$, of order $\delta^2$. Consecutive choices of $n$ change the tolerance by a bounded ratio, so the lower bound applies to every sufficiently small tolerance. [Uniform sharp order and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302153812)
