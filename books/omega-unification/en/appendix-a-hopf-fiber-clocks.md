@@ -103,71 +103,11 @@ See [intermediate native phases and finite-catalogue readouts](appendix-g-native
 
 See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-checkpoints-details).
 
-## The exact finite-gap threshold at the two quarter-turn allocations {#ou-fiber-quarter-turn-threshold}
+- <a id="ou-fiber-quarter-turn-threshold"></a> [The exact finite-gap threshold at the two quarter-turn allocations](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
+- <a id="ou-fiber-quarter-turn-reduction"></a> [Reducing the planar box distance](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
+- <a id="ou-fiber-quarter-turn-loss"></a> [The first loss of the geodesic bound](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
 
-`ARGUED` Compare the rotation-angle balls of radii $\alpha-t$ and $\pi-\alpha-t$ around the identity and the half-turn about $i$. Each candidate rotor reports $Rp,Rq$ for two transverse unit probes in a common orthogonal laboratory frame. For $\alpha=\pi/4$ or $\alpha=3\pi/4$, the best clean box distance equals the geodesic bound $2\sin t$ exactly when $0<t\le t_*$. The threshold is the unique solution on $(0,\pi/4)$ of
-
-$$
-\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1,\qquad t_*=0.5400195394\ldots.
-$$
-
-The two axial geodesic pairs give the upper bound. A design attaining it must saturate a laboratory coordinate at each contact. For two nonparallel probes, a contact with only one saturated coordinate admits a transverse perturbation that lowers the distance. For parallel probes the meridians of the single reported direction supply a displacement avoiding all coordinate axes. Thus only two orthogonal probes whose contact tangents both align with laboratory axes can attain the bound. At $\alpha=\pi/4$ this is the frame given by $j,k$ as probes and the laboratory axes obtained by turning the transverse plane by $\pi/4$ about $i$. The two balls can be exchanged by left multiplication by the half-turn, giving the conclusion at $3\pi/4$. [Saturated coordinates and the transverse perturbation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
-
-### Reducing the planar box distance {#ou-fiber-quarter-turn-reduction}
-
-Write a lift as $a+bi+xj+yk$ and use $w=a+\mathrm{i}b$, $v=x+\mathrm{i}y$ for its two complex coordinates. The planar rotation block is $z\mapsto w^2z+v^2\bar z$. Put $\ell=\alpha-t$, $A=\cos(\ell/2)$, $B=\sin((\alpha+t)/2)$, $\beta=B^2$, and $m=\sqrt2\sin t$. Choose lifts with $a_1\ge A$, $b_2\ge B$. A common half-turn about $j$ conjugates the two rotors, swaps the two laboratory plane axes up to sign, and allows $a_2\ge0$ after changing the sign of the second lift.
-
-Let $P_r=\operatorname{Re}w_r^2$, $Q_r=\operatorname{Im}w_r^2$, $S_r=|v_r|^2$ and set $p=P_1-P_2$, $q=|Q_2-Q_1|$, $s=|S_2-S_1|$. Grouping the four planar entries by the two diagonals gives maxima $|\operatorname{Re} c|+|\operatorname{Re} d|$ and $|\operatorname{Im} c|+|\operatorname{Im} d|$, where $c,d$ are the rotated differences of $w^2,v^2$. The average of these maxima gives a lower bound of $\max(p,q)+s/\sqrt2$ on the planar box norm multiplied by $\sqrt2$. Also
-
-$$
-p=m+S_1+S_2+2(a_1^2-A^2+b_2^2-\beta).
-$$
-
-The largest entry from the $w^2$ difference alone is $(p+q)/\sqrt2$. A pair strictly below $2\sin t$ must therefore satisfy $q<m\le p$. At fixed $w_1,w_2$, varying the transverse phases lets the $v^2$ difference have arbitrary direction with smallest radius $s$. For $p\ge q$, the minimum scaled planar norm is $p+g(s,q)$, where
-
-$$
-g(s,q)=
-\begin{cases}
-q,&s\le\sqrt2q,\\
-\sqrt{s^2-q^2},&s\ge\sqrt2q .
-\end{cases}
-$$
-
-If the radius fits in the slack of the smaller component maximum, assign it to that component. Otherwise balance the two maxima using the circle of radius $s$. The resulting value is nondecreasing in $s$.
-
-Put $h=\sin\ell=1-2\beta$, $K=\cos\ell=h+m$, and $k=1+1/\sqrt2$. For $Y=b_2^2\ge\beta$ write $S_Y(a)=1-Y-a^2$. Define $a_+(Y)$ by the positive-side balance equation
-
-$$
-2\sqrt Y\,a_+(Y)-h=\frac{S_Y(a_+(Y))}{\sqrt2}.
-$$
-
-At $Y=\beta$ this root lies in $(0,\sqrt{1-\beta})$. The geodesic pair and this balance point give two scaled planar values $2m$ and $m+k S_\beta(a_+(\beta))$. Write $L$ for their minimum.
-
-Suppose a pair strictly undercuts $L$. The averaging bound gives $kS_2+2(Y-\beta) < k S_\beta(a_+(\beta))$, so
-
-$$
-a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).
-$$
-
-Since $a_+(\beta)/B\ge h/(2\beta)\ge\tan(\ell/2)$ and $\sqrt2-1\ge\tan(\ell/2)$, this gives $a_2/\sqrt Y\ge\tan(\ell/2)$. Replace the first lift by the axial geodesic lift of angle $\ell$ and increase $a_2$ at fixed $Y$ to keep $Q_2-Q_1$ fixed. The new $Q_2$ is at most $h+q<K-2(Y-\beta)$ by $p+q<L\le2m$. It is feasible because $2\sqrt{Y(1-Y)}+2Y$ is concave on $[\beta,1]$ and both endpoint values are at least $K+2\beta=1+m$.
-
-When $\ell>0$, the increase in $Q_1$ is at least $S_1\cot(\ell/2)$ by the square-root difference at fixed $A$. Thus $a_2^2$ increases by at least $S_1$, making both $p$ and $s$ weakly decrease. When $\ell=0$, the first ball already consists of the identity. In both cases a strict planar undercut of $L$ would persist with the first lift on the geodesic.
-
-### The first loss of the geodesic bound {#ou-fiber-quarter-turn-loss}
-
-With the first lift fixed, the scaled planar objective for a possible strict undercut is $K+2Y-1+S_Y(a)+g(S_Y(a),|2\sqrt Y\,a-h|)$. If $Y\ge A^2$, the first term $K+2Y-1$ is at least $2K\ge2m$. On $[\beta,A^2]$, the balanced region in $a\in[0,\sqrt{1-Y}]$ is an interval. The objective there is concave by the geometric mean of the two nonnegative concave functions $S_Y(a)\pm(2\sqrt Y\,a-h)$. Each exterior branch is also concave. It suffices to compare the two endpoints in $a$ and the balance points.
-
-At $a=0$ the objective is at least $K+2Y-1+k(1-Y)$, increasing in $Y$ and larger than $L$ at $\beta$. At $a=\sqrt{1-Y}$ the objective is $K+2Y-1+2\sqrt{Y(1-Y)}-h$, which is concave in $Y$ with both endpoint values at least $2m$. Among balance points, the largest root $a_+(Y)$ has the least $S_Y$. The balance equation makes $a_+(Y)$ decreasing in $Y$, so the derivative of $S_Y(a_+(Y))$ is at least $-1$ in the interior. Consequently the balance value $K+2Y-1+kS_Y(a_+(Y))$ increases in $Y$ and takes its minimum at $\beta$. This proves that the minimum planar distance in the aligned frame is $L/\sqrt2$.
-
-Put $\gamma=1/k=2-\sqrt2$, $C^2=1-\beta$, and $a_+=a_+(\beta)$. When $C^2>\gamma m$, testing the balance equation at $a=\sqrt{C^2-\gamma m}$ shows that $S_\beta(a_+)<\gamma m$ exactly when
-
-$$
-2B\sqrt{C^2-\gamma m}<K-\gamma m .
-$$
-
-Squaring and using $K=h+m$ gives $4\beta-2K+\gamma m>0$, equivalent to $\sqrt2\cos t-(\sqrt2-1)\sin t<1$. When $C^2\le\gamma m$, the strict inequality for $S_\beta(a_+)$ follows from $a_+>0$. The trigonometric expression decreases strictly and crosses one between $\pi/6$ and $\arctan(2/3)$. In particular $C^2>\gamma m$ for all $t\le t_*$, so on that interval the planar minimum equals $2\sin t$.
-
-For $t>t_*$, the planar distance cannot decrease with $t$ because the balls are nested, so it is at least $2\sin t_*>1$. The balance pair uses the first rotor on the geodesic and the second with $a=a_+$, $b=B$, and $v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$. Its axial differences are at most one. Thus the full aligned-frame distance equals $L/\sqrt2$ for every gap. Above $t_*$ this frame falls strictly below the geodesic bound. Continuity in the design on the compact space of probe pairs and orthogonal frames makes the optimum strictly smaller as well.
+At $\alpha=t=\pi/4$ the first ball is the identity, $\beta=1/2$, $h=0$, and $m=1$. The balance root satisfies $2a_+=1/2-a_+^2$. Substituting it gives the exact aligned-frame box distance $(2+\sqrt2)(\sqrt3-1)/2$. As $t$ decreases from $\pi/4$, the second ball still contains the minimizing witness from this gap and the first ball still contains the identity. This gives the same upper bound for that frame. [An alternative singleton calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298479126)
 
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
@@ -448,46 +388,8 @@ The preceding observations concern persistent spectral marks and their common ca
 
 <a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
 
-## How do three native right-corner phases determine one Hopf axis? {#ou-fiber-three-scale-corner-axis}
-
-`MODEL` Use the same oriented unit axis $n$ in three independently prepared trials, with common quaternion coordinates $i,j,k$ fixed by left translation and a consistent phase sign. Give both legs of the right corner length $h$, $2h$ and $3h$ in the three respective trials. Start each trial at $q_t=(1+ti+tj+t^2k)/(1+t^2)$, where $t$ is the tangent of half that trial's leg length. The word endpoints of $W_i=(1,33)$ and $W_j=(1,65)$ specify the two short arcs. Close them with the reverse of the direct arc specified by $W_k=(1,14)$. Take the connection $\langle q^{-1}dq,n\rangle$. At leg length $s$ the signed phase integral is $J_n(s)=V(s)\cdot n$, where
-$$
-V(s)=(f-s\cos s,\ f\cos s-s,\ s\sin s),\qquad
-f=\frac{\arccos(\cos^2 s)}{\sqrt{1+\cos^2 s}} .
-$$
-Even if the detector records only the complex phase $e^{-iJ_n}$, all three integrals lie in $(-\pi,\pi)$ for sufficiently small $h$, uniformly over unit axes. The principal argument then recovers the signed value with the specified convention. [Loop, connection and edge calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
-
-`ARGUED` Form the matrix $A_h$ with rows $V(mh)^\mathsf{T}$ for $m=1,2,3$. The three readings are $A_h n$. Write $v_r=(1,2^r,3^r)^\mathsf{T}$. In the orthonormal basis $k,(2i-j)/\sqrt5,(i+2j)/\sqrt5$, the edge formula above gives the three columns
-$$
-h^2v_2+O(h^4),\qquad
-\frac{\sqrt5}{3}h^3v_3+O(h^5),\qquad
--\frac{1}{5\sqrt5}h^5v_5+O(h^7).
-$$
-Since $v_2\times v_3=(36,-18,4)$ and $(v_2\times v_3)\cdot v_5=432$, the determinant satisfies $|\det A_h|\sim144h^{10}/5$. The cross product of the first two columns has order five, and both other column pairs have higher orders. The operator norm of the second exterior power, the product of the two largest singular values, is therefore asymptotic to $(\sqrt5/3)\|v_2\times v_3\|h^5$. Dividing the absolute determinant by that product gives
-$$
-\sigma_{\min}(A_h)\sim\frac{216}{5\sqrt{2045}}\,h^5 .
-$$
-
-Thus the three readings determine $n$ uniquely for every sufficiently small positive $h$. If the three phase integrals have a joint Euclidean error of at most $\varepsilon$, linear inversion has axis error at most $\varepsilon/\sigma_{\min}(A_h)$. Knowing that the axis has unit length still gives the same worst-case error order. Choose a right singular vector $v$ for the smallest singular value and a unit vector $w$ perpendicular to it. The two unit axes $\sqrt{1-r^2}\,w\pm rv$ have readings exactly $2r\sigma_{\min}(A_h)$ apart. At $r=\min(1,\varepsilon/\sigma_{\min}(A_h))$ both allow the same noisy record, giving every estimator a worst-case error of at least $r$. Uniform recovery as $h\to0$ therefore requires and is ensured by $\varepsilon=o(h^5)$. If only two scales $ah,bh$ are retained, their row cross product has leading term $(\sqrt5/3)a^2b^2(b-a)h^5(i+2j)/\sqrt5$. Thus they are independent for sufficiently small positive $h$. The two unit axes along $V(ah)\times V(bh)$ both give two zero readings. This line tends to the line through $i+2j$ as $h\to0$.
-
-`MODEL` If the base scale has rational $t=\tan(h/2)$ with $0<t<2-\sqrt3$, the three preparations use $t$, $2t/(1-t^2)$ and $(3t-t^3)/(1-3t^2)$, all rational and in $(0,1)$. For example, $t=1/20$ gives $40/399$ and $1199/7940$ for the other two settings. This constructs the three initial states, gate endpoints and their inner products exactly. Each initial state is supplied by the preparation. The phase values come from the chosen connection and the signed readout along the arcs.
-
-### Can squared phases from twelve native loops at one scale determine the axis line? {#ou-fiber-tetrahedral-squared-phase-axis}
-
-`MODEL` Keep the detector axis $n$ fixed and prepare twelve conjugates of the preceding right corner with the same leg length $h$. Address $30030$ cycles $i,j,k$. The words $W_i=(1,33)$ and $W_j=(1,65)$ give half-turns about the corresponding axes and generate the even coordinate sign changes. Write $P$ for one of the twelve resulting rotations. For the chosen native conjugation $q\mapsto u q\bar u$, prepare the conjugated initial state and word endpoints and traverse the conjugated short arcs. Conjugation is an isometry, so it preserves leg lengths, endpoint overlaps and logarithmic times. It sends $q^{-1}dq$ to $u(q^{-1}dq)\bar u$, so the loop integral vector becomes $PV(h)$. Rational initial coordinates give rational conjugated endpoints. The experiment rotates each loop with the detector calibration held fixed across trials. Rotating the detector axis along with the loop would preserve every inner product. [Native conjugations and edge convention](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
-
-Suppose the detector reports the square of the real phase integral, $y_P=(n\cdot PV)^2$, where $V=(a,b,c)=V(h)$. A calibrated cosine detector also yields this reading at small phase. With $x=J^2$, the response $2(1-\cos J)=2(1-\cos\sqrt{x})=x+O(x^2)$ has a smooth inverse near zero. These readings require the specified detector response. [Frame readout with seven fixed rays](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)
-
-`ARGUED` Give symmetric matrices the Frobenius norm and the twelve raw readings the Euclidean norm. Set $(\mathcal L_h D)_P=(PV)^\mathsf T D(PV)$. For each cyclic permutation, averaging over its four even sign changes applies one cyclic permutation of $(a^2,b^2,c^2)$ to the diagonal of $D$. If $C$ has these three rows, the map from the diagonal to all twelve readings has the singular values of $2C$. Since $a\sim2h^3/3$, $b\sim-h^3/3$ and $c\sim h^2$, the matrix $C/h^4$ tends to a permutation matrix. All three singular values of the diagonal map are therefore asymptotic to $2h^4$.
-
-Across each group of four readings, the sign functions of the three cross terms are orthogonal to each other and to the constant. Write $E_{ij}$ for a matrix unit. Each off-diagonal basis direction $(E_{ij}+E_{ji})/\sqrt2$ has coefficient $\sqrt2(PV)_i(PV)_j$. Summing its square over the twelve readings gives each of the three off-diagonal columns the same length
-$$
-\lambda_h=\sqrt{8(a^2b^2+b^2c^2+c^2a^2)}
-\sim \frac{2\sqrt{10}}{3}\,h^5 .
-$$
-These three columns are mutually orthogonal and orthogonal to all diagonal columns. For every sufficiently small $h>0$, the least singular value is therefore exactly $\lambda_h$. The twelve readings determine $nn^\mathsf T$. Its two signed unit representatives give identical data.
-
-Actual axis lines attain this weakest gain. The lines through $(i+j)/\sqrt2$ and $(i-j)/\sqrt2$ have a purely off-diagonal projector difference of Frobenius length $\sqrt2$. Their readings are exactly $\sqrt2\lambda_h$ apart. More generally, the lines through $\cos\beta\,i\pm\sin\beta\,j$ have projector distance $\sqrt2|\sin(2\beta)|$ and reading distance exactly $\lambda_h$ times this value. At total measurement error at most $\varepsilon$, linear inversion estimates the projector with error at most $\varepsilon/\lambda_h$. Any two lines with reading distance at most $2\varepsilon$ allow the same midpoint record. Uniform recovery of the axis line as $h\to0$ is therefore possible precisely when $\varepsilon=o(h^5)$. This bound concerns absolute squared-phase errors on the twelve shrinking loops.
+- <a id="ou-fiber-three-scale-corner-axis"></a> [How do three native right-corner phases determine one Hopf axis?](appendix-a-complementary-calibration-design.md#calibration-three-scale-corner-axis)
+- <a id="ou-fiber-tetrahedral-squared-phase-axis"></a> [Can squared phases from twelve native loops at one scale determine the axis line?](appendix-a-complementary-calibration-design.md#calibration-tetrahedral-squared-phase-axis)
 
 ## How much uncertainty does one Hopf direction leave in a signed comparison? {#ou-fiber-clock-signed-score-interval}
 
@@ -764,6 +666,21 @@ Across the $64$ gates, continuation requires $H_v(X)=u_a$. Given one solution $X
 A meeting specifies the images of two nonparallel signed axes. Those axes and their cross product determine a proper rotation uniquely from their images, so distinct circles meet in at most one projective point. For each dot product $+1/3$ or $-1/3$ there are $8\cdot3=24$ ordered pairs of signed diagonals. The $3!\,2^2=24$ proper signed coordinate permutations of the cube act freely on each set, since a rotation fixing a pair is the identity. The action is therefore transitive. Every compatible pair of axis correspondences is realized by exactly one cube rotation.
 
 Conversely, each cube rotation selects one target for each of the four source axes, so four circles pass through it. Conjugation sends $X$ and $-X$ to the same rotation, and these are its two lifts. The $24$ projective nodes thus lift to $48$ signed seeds on $S^3$. Transitivity on the eight signed diagonals gives $24/8=3$ projective nodes (six signed points) per circle. Each node contributes three other circles, all distinct across the three nodes. Each circle meets nine others, giving $32\cdot9/2=144$ intersecting pairs. A seed off the circles, on just one circle, or at a node admits $0,2,8$ same-oriented gate labels, respectively.
+
+**Continuation with a finite turn tolerance.** Allow a turn at most $\theta$ and put $r=\theta/2$. A seed then qualifies for a gate when its projective distance to the corresponding continuation circle is at most $r$. One tube has Haar probability $\sin^2r$. If $0\le\theta<\arcsin(1/3)$, tubes for incompatible pairs remain disjoint. All overlaps lie in disjoint neighborhoods of the $24$ cube rotations. In each neighborhood count the nearest of its four incident directions once and subtract the remaining multiplicity. The nearest body-diagonal line is selected by the signs of the three imaginary coordinates at the node. In round Hopf coordinates the volume element is $\rho\,d\rho\,dt\,da$. Integrating one tube outside its two nearest octants, then summing the four directions, gives the exact probability
+$$
+P(\theta)=32\sin^2r-\frac{24}{\pi^2}E(r),\qquad
+E(r)=24\int_0^{\sin r}\rho\,d\rho
+ \int_{-\pi/3}^{\pi/3}
+ \arcsin\!\left(\frac{\sqrt2\,\rho\cos a}{\sqrt{1-\rho^2}}\right) da.
+$$
+In particular, $P(\theta)=32\sin^2(\theta/2)-(24\sqrt6/\pi^2)\theta^3+O(\theta^5)$. The cubic correction measures how often the same seed qualifies near a node for more than one continuation circle. [Tube geometry and volume calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
+**Preparing the seed from actual zeros.** Assume classical RH. Draw three independent positive zero ordinates $\gamma\le T$ uniformly with multiplicity and set $U=\{\gamma\log6/(2\pi)\}$ for each. The uniform Landau formula at the non-prime powers $6^j$ and the Erdős–Turán inequality give interval discrepancy $D_T=O(1/\log T)$. Use the three draws as the squared plane radius and two phases of the Hopf chart. Premultiply by a fixed unit quaternion $A$ with $Ai\bar A=(i+j+k)/\sqrt3$. Both pole fibers are then separated from every continuation circle. For each of the three coordinates, the angle inequalities with the other two fixed give only a bounded number of interval pieces. The set of the other two coordinates with a nonempty section lies within $O(r)$ of finitely many projected curves. Replacing the three marginal laws in turn therefore gives
+$$
+|P_T(\theta)-P(\theta)|=O\bigl(D_T(r+D_T)\bigr).
+$$
+For $\theta\to0$ with $\theta^2\log T\to\infty$, the actual-zero preparation retains the Haar cubic correction. The estimate uses independent draws and this specific seed map. [Proof of the zero-sampling transfer](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
 
 `ARGUED` Fix a known seed $X$ and write $R=\operatorname{Ad}_X$. Allow a turn of at most $\delta$ between the oriented round arcs at $P$. A gate label $(a,b)$ then passes exactly when $\angle(Rv,u_a)\le\delta$, with $v=-u_b$. Suppose $0\le\delta<\delta_0=\arcsin(1/3)$ and put $\gamma=\arccos(1/3)=\pi/2-\delta_0$. Distinct signed targets are separated by at least $\gamma$. Since $2\delta<2\delta_0=\pi-2\gamma<\gamma$, each signed source can pass for at most one target. Reversing source and target together preserves the turn, so passing labels come in pairs.
 

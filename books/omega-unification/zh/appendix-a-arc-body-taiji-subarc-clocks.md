@@ -41,6 +41,31 @@ $$
 
 即使补足等待时间，真实移动也会改变相位差律。令 $Z$ 按五站权重抽取，使 $E Z=E Z^2=0$。以 $H(t)=E|Z+tb|$ 表示平均距离，则 $H'(0)=0$，$H''(t)\ge1/[2(1+t)^3]$，因为 $E[\Im(Z\bar b)^2]=1/2$。于是 $\Re(E F(Z)\bar b)=H'(\tau)>0$。含半数同行事件的一阶傅里叶系数从 $1/2$ 增至 $(1+|E F(Z)|^2)/2$。若对整个装置共同转动坐标，相位差及这个系数都保持。[五站方位、两臂行时与相位读数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337479723)
 
+### 由相位和弧长差恢复 Cayley 尺度 {#ou-taiji-cayley-phase-length-inverse}
+
+`ARGUED` 在太极上半弧取 $z=R(e^{i\theta}-1)/2$，其中 $R>0$。圆方程 $|z|^2+R\operatorname{Re}z=0$ 经逆立体投影变成 $N_i+R N_k=1$，这里 $N_i=(1-|z|^2)/(1+|z|^2)$、$N_k=-2\operatorname{Re}z/(1+|z|^2)$。因此余纬满足 $\tan b=R$。圆球半径为 $r$ 时，圆球弧长对参数的导数是 $d\ell_B/d\theta=2rR/[2+R^2(1-\cos\theta)]$。相对于 $R=1$ 的平面参考弧长微元 $d\theta/4$，倍率是 $8rR/[2+R^2(1-\cos\theta)]$。从接合点起算的经度是 $2\arctan(\sqrt{1+R^2}\tan(\theta/2))$，连续延拓到终点取 $\pi$。
+
+取经度半跨 $0<d<\pi/2$ 的子弧，读取正向相位 $\Phi$ 与弧长差 $\Delta$。记 $c=\cos b$、$s=\sin b$、$u=\sin d$、$w=\cos d$、$A=\sqrt{1-s^2u^2}$。子弧公式给出
+
+$$
+\Phi_b=s(d-uw/A^2),\quad \Phi_d=cs^2u^2/A^2,\quad
+\Delta_b=2rc(d-u/A),\quad \Delta_d=2rs(1-w/A).
+$$
+
+用 $A^2-w^2=c^2u^2$ 化简得
+
+$$
+\det D_{b,d}(\Phi,\Delta)=2rs^2(1-w/A)(u-dw)/A>0.
+$$
+
+其中 $A>w$。又因 $(\sin d-d\cos d)'=d\sin d$，有 $u-dw>0$。固定 $\Delta>0$ 后，可行余纬满足 $E(b)>\Delta$，其中 $E(b)=2r((\pi/2)\sin b-b)$。严格凹性使可行集为区间。沿该区间的相位导数为 $s(u-dw)/A>0$。因此 $R=\tan b$ 与 $d$ 都由读数唯一确定。绕轴转动保持这两个读数，允许子弧沿小圆移位。
+
+$E$ 在 $\arccos(2/\pi)$ 处最大。低于最大值时，记 $b_-<b_+$ 为 $E(b)=\Delta$ 的两根。固定该弧长差的相位取值区间以 $(\pi/2)(1-\cos b_\pm)$ 为开端点，对应 $d$ 趋于 $\pi/2$。这给出开子弧反演的精确存在条件。
+
+小弧反演的分辨率降低。固定弧长差有 $b_\Phi=A/[s(u-dw)]$，固定相位有 $b_\Delta=-(A+w)/[2rc(u-dw)]$，在内部余纬均为 $d^{-3}$ 阶。若两项绝对误差各至多 $\xi$，且 $\xi$ 至多为 $\Delta$ 的固定小倍数，则内部紧余纬区间上的锐尺度误差为 $\xi/d^3$ 阶。固定弧长差时相位导数与 $\Delta$ 同阶，固定余纬时相位对 $\Delta$ 的导数有界。先比较共同弧长差，再比较共同余纬，即得上界。保持弧长差、变动余纬可使两相位相差至多 $2\xi$，同时尺度相隔 $\xi/d^3$ 阶。共同中点报告给出下界。直接使用弧长之比还有 $d^2$ 阶有限跨度偏差，具体为 $\Phi/\Delta=(R/r)(1-3c^2d^2/20+O(d^4))$。
+
+对已知高度 $\gamma>0$ 的 $\rho=\sigma+i\gamma$，Cayley 尺度满足 $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$。它在 $\sigma\in[0,1]$ 上严格递减，经典 RH 输入给出 $R=1$。固定高度扰动图册尺度时，反演在 $R=1$ 处的导数为 $-(\gamma^2+1/4)$。故在临界带中央附近恢复实部，局部误差增益为 $(\gamma^2+1/4)d^{-3}$ 阶。 [钉版 Cayley 范数判据](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
+
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
@@ -166,6 +191,28 @@ $$
 因此 $|cA-B|\le(1+c)\epsilon$。五站的任一非单位短窗中心都要求 $\epsilon\ge\epsilon_*$，其中 $\epsilon_*\simeq0.00524548403$ 弧度。取实现最小失配的一对中心，令 $f(t)=vt$，$v=(A+B)/(1+c)$，便达到这项下界。窗口内变速也须满足同一积分关系。更小的误差迫使短窗靠近单位相位，仍允许指针在窗内微幅振荡。[角误差与取等速率](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334675107)
 
 若已知指针的角速率绝对值至多 $\pi/T$，两种窗只需在有限多个预先安排的起点读取。每个窗口以报告到所选站心的角距离，加上仪器经校准的角误差上界，两者之和至多 $0.004$ 弧度才算通过。该总和约束真实增量到该站心的偏差。从 $t=7/10$ 起，若 $t<c$ 则取短窗并令 $t\gets t+1$，否则取起于 $t-c$ 的正向长窗并令 $t\gets t-c$。共作 $169$ 步。每种时长的相邻起点足够接近，限速使所选中心保持一致。沿同一条记录加上 $99$ 个短窗增量、减去 $70$ 个长窗增量，末点与起点仅相距 $|99-70c|T$。按限速和单窗误差折算，得到 $|cA-B|<0.010111$。非单位短窗中心所需的失配至少为 $0.0126637$，因此只要每个窗口都通过这项总误差检验，全部短窗只能读到单位相位附近。[有限个起点的取法与误差核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
+
+### 水平直达弧何时能保住端点或钟读数 {#ou-hopf-right-join-one-horizontal-leg}
+
+`ARGUED` 在 $q\mapsto qK\bar q$ 的水平分布内取两条角长为 $\alpha_1,\alpha_2$ 的急角圆弧，以直角相接。从 $1$ 出发，取体坐标轴 $I,J$ 使 $IJ=\epsilon K$，其中 $\epsilon=\pm1$。记 $c_i=\cos\alpha_i$、$s_i=\sin\alpha_i$、$m=c_1c_2$、$V=s_1s_2$，以及 $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$。依序相乘得
+
+$$
+p=(c_1+s_1 I)(c_2+s_2 J)=m+c_2s_1 I+c_1s_2J+\epsilon V K.
+$$
+
+选定的圆球直达弧角长为 $\arccos m$，其负对数钟 $-\kappa\log m$ 等于逐腿读数之和。它的初始单位切向有竖直分量 $\epsilon V/\sqrt{1-m^2}$。从 $1$ 出发的所有圆球水平弧都在 $\operatorname{span}(1,I,J)$ 内。投影到该空间表明，水平弧在总空间能达到的最小端点误差是 $\arcsin V$。若水平弧还保持同一钟读数，其端点标量为 $m$，四元数的水平分量长度为 $\sqrt{1-m^2}$。令水平分量与 $p$ 的对应分量同向，得到锐总空间端点距离 $\arccos(m^2+H\sqrt{1-m^2})$。
+
+若保持 Hopf 端点，则施加右侧纤维旋转。同一纤维上唯一急角水平端点是 $p_{\rm hor}=p\exp(-\epsilon K\phi)$，其中 $\phi=\arctan(V/m)=\arctan(\tan\alpha_1\tan\alpha_2)$。它的竖直分量为零，标量为 $\sqrt{m^2+V^2}$。它的钟比 $-\kappa\log m$ 短
+
+$$
+\Delta=\frac{\kappa}{2}\log\!\left(1+\tan^2\alpha_1\tan^2\alpha_2\right).
+$$
+
+AXIOM-Ω 的带号比较核 $\kappa_\Omega(x,y)=(1+\langle x,y\rangle)/2$ 给出 $\kappa_\Omega(p,p_{\rm hor})=(1+\cos\phi)/2$。共同的 Hopf 端点固定底空间读数。核亏损为 $\sin^2(\phi/2)$，首项为 $\phi^2/4$，纤维修正的两个方向给出同样的亏损。
+
+取半径 $1/2$ 的圆球 Hopf 底空间，目标点离初始底点的距离是 $\beta_{\rm hor}=\arccos\sqrt{m^2+V^2}$。标量为 $m'$ 的水平端点布满距离为 $\arccos m'$ 的底空间纬圈。钟容差 $\delta\in[0,\Delta]$ 允许标量至多为 $m e^{\delta/\kappa}$。三角不等式给出锐底空间端点误差 $\arccos(m e^{\delta/\kappa})-\beta_{\rm hor}$，在目标方位取该标量时达到。若 $\delta\ge\Delta$，误差为零。误差对 $\delta$ 的初始导数绝对值为 $m/(\kappa\sqrt{1-m^2})$，短角极限按 $1/(\kappa\sqrt{\alpha_1^2+\alpha_2^2})$ 增大。
+
+经典 RH 给出正零点在临界线的条件，由高度 $\gamma_i$ 取 $\alpha_i=2\arctan(1/(2\gamma_i))$。两高度均趋大时，$\phi\sim1/(\gamma_1\gamma_2)$，$\Delta\sim\kappa/(2\gamma_1^2\gamma_2^2)$。这里的钟使用选定的重叠读数。太极 S 弧的恒速计时使用其指定弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ### 等钟的补偿转角与连续路线的腿数上界 {#ou-horizontal-clock-compensation-and-length}
 

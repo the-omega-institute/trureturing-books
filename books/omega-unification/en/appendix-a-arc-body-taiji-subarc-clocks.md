@@ -41,6 +41,31 @@ Now physically move the detector an angular distance $\delta$ from the south pol
 
 Even after the earlier arm waits, moving the detector changes the phase-difference law. Draw $Z$ with the five station weights, so that $E Z=E Z^2=0$. The mean distance $H(t)=E|Z+tb|$ has $H'(0)=0$ and $H''(t)\ge1/[2(1+t)^3]$, since $E[\Im(Z\bar b)^2]=1/2$. Thus $\Re(E F(Z)\bar b)=H'(\tau)>0$. For the law that sends both arms together half the time, the first Fourier coefficient rises from $1/2$ to $(1+|E F(Z)|^2)/2$. A common rotation of coordinates for the whole apparatus preserves both the phase differences and this coefficient. [Five-station bearings, travel times and relative phase](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337479723)
 
+### Recovering the Cayley scale from phase and excess length {#ou-taiji-cayley-phase-length-inverse}
+
+`ARGUED` Set $z=R(e^{i\theta}-1)/2$ with $R>0$ on the upper Taiji arm. The circle equation $|z|^2+R\operatorname{Re}z=0$ becomes $N_i+R N_k=1$ under inverse stereographic projection, using $N_i=(1-|z|^2)/(1+|z|^2)$ and $N_k=-2\operatorname{Re}z/(1+|z|^2)$. Thus the colatitude satisfies $\tan b=R$. At round radius $r$, spherical arclength satisfies $d\ell_B/d\theta=2rR/[2+R^2(1-\cos\theta)]$. Its ratio to the planar reference element $d\theta/4$ at $R=1$ is $8rR/[2+R^2(1-\cos\theta)]$. The longitude from the join is $2\arctan(\sqrt{1+R^2}\tan(\theta/2))$, with its continuous endpoint value $\pi$.
+
+Take the positively oriented phase $\Phi$ and excess length $\Delta$ of a subarc whose longitude half-span is $0<d<\pi/2$. Set $c=\cos b$, $s=\sin b$, $u=\sin d$, $w=\cos d$, and $A=\sqrt{1-s^2u^2}$. The subarc formulas give
+
+$$
+\Phi_b=s(d-uw/A^2),\quad \Phi_d=cs^2u^2/A^2,\quad
+\Delta_b=2rc(d-u/A),\quad \Delta_d=2rs(1-w/A).
+$$
+
+Using $A^2-w^2=c^2u^2$ in the determinant yields
+
+$$
+\det D_{b,d}(\Phi,\Delta)=2rs^2(1-w/A)(u-dw)/A>0.
+$$
+
+Here $A>w$ and $u-dw>0$, since $(\sin d-d\cos d)'=d\sin d$. At fixed $\Delta>0$, the feasible latitudes satisfy $E(b)>\Delta$, where $E(b)=2r((\pi/2)\sin b-b)$. This is an interval by strict concavity. Along that interval the phase derivative is $s(u-dw)/A>0$. Hence both $R=\tan b$ and $d$ are uniquely determined. Axial rotations preserve the reports and allow the subarc to move along the small circle.
+
+More precisely, the maximum of $E$ occurs at $\arccos(2/\pi)$. Below that maximum let $b_-<b_+$ solve $E(b)=\Delta$. The range of $\Phi$ at that excess is the open interval with endpoints $(\pi/2)(1-\cos b_\pm)$, reached as $d$ tends to $\pi/2$. This characterizes which positive reports admit the inverse for an open subarc.
+
+The inverse loses resolution on small arcs. Its latitude sensitivities are $b_\Phi=A/[s(u-dw)]$ at fixed excess and $b_\Delta=-(A+w)/[2rc(u-dw)]$ at fixed phase, both of order $d^{-3}$ for interior latitudes. For absolute errors bounded by $\xi$ in each report and $\xi$ at most a fixed small multiple of $\Delta$, the sharp scale-error order on compact interior latitude intervals is $\xi/d^3$. Indeed the fixed-excess phase derivative is comparable to $\Delta$, and the phase derivative with respect to $\Delta$ at fixed latitude is bounded. Comparing at the same excess and then at the same latitude gives the upper bound. Varying latitude at fixed excess places phases within $2\xi$ while separating scales by order $\xi/d^3$. A midpoint report then gives the lower bound. The geometric ratio alone has a finite-span bias of order $d^2$, with $\Phi/\Delta=(R/r)(1-3c^2d^2/20+O(d^4))$.
+
+For $\rho=\sigma+i\gamma$ at known $\gamma>0$, the Cayley scale satisfies $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$. It decreases strictly in $\sigma\in[0,1]$ and the classical RH input gives $R=1$. In a perturbation of the chart scale at fixed height, the derivative of the inverse at $R=1$ is $-(\gamma^2+1/4)$. Thus recovering the real part near the centre of the strip incurs local measurement gain of order $(\gamma^2+1/4)d^{-3}$. [Pinned Cayley norm criterion](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
+
 ### Equal arrival with the planar and round clocks {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` Parameterize the upper S-divider arm by $(u,w)=(1+\cos\theta,\sin\theta)/4$ for $0\le\theta\le\pi$. The chart $z=(e^{i\theta}-1)/2$ gives planar length $d\ell_P=d\theta/4$. In the round base of radius $r$, stereographic projection gives $d\ell_B=2r|dz|/(1+|z|^2)$. The exact conversion and increasing longitude on the small circle are
@@ -166,6 +191,28 @@ $$
 Consequently $|cA-B|\le(1+c)\epsilon$. Any nonidentity short-window centre in the five-station experiment requires $\epsilon\ge\epsilon_*$, where $\epsilon_*\simeq0.00524548403$ radians. For a pair of centres attaining the minimum mismatch, the constant-speed path $f(t)=vt$ with $v=(A+B)/(1+c)$ attains the bound. A varying speed within a window must satisfy the same integral identity. A smaller tolerance forces the short-window increment near the identity and still allows small oscillations within the window. [Angular tolerance and a speed attaining it](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334675107)
 
 If the pointer's absolute angular speed is at most $\pi/T$, finitely many preassigned starts suffice. A window passes if the angular distance of its report from the chosen centre plus the calibrated bound on instrumental angular error is at most $0.004$ radians. This bounds the total deviation of the true increment from that centre. Start at $t=7/10$. If $t<c$, record a short window and set $t\gets t+1$. Otherwise record the forward long window starting at $t-c$ and set $t\gets t-c$. Take $169$ steps in all. Adjacent starts for each duration are close enough for the speed bound to keep the selected centre fixed. Adding the increments of the $99$ short windows and subtracting those of the $70$ long windows on this single record leaves endpoints only $|99-70c|T$ apart. Accounting for the speed and readout bounds gives $|cA-B|<0.010111$. A nonidentity short-window centre requires a mismatch of at least $0.0126637$, so if every window passes this total-error test, all the short windows must read near the identity. [Finite sampling times and the error calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
+
+### When a direct horizontal arc keeps the endpoint or the clock {#ou-hopf-right-join-one-horizontal-leg}
+
+`ARGUED` Consider two acute round legs of lengths $\alpha_1,\alpha_2$ in the horizontal distribution of $q\mapsto qK\bar q$, with a right join. Start at $1$ and use body axes $I,J$ with $IJ=\epsilon K$, $\epsilon=\pm1$. Write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $m=c_1c_2$, $V=s_1s_2$, and $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$. Ordered multiplication gives
+
+$$
+p=(c_1+s_1 I)(c_2+s_2 J)=m+c_2s_1 I+c_1s_2J+\epsilon V K.
+$$
+
+The selected direct round arc has angle $\arccos m$ and gives the same negative-log clock $-\kappa\log m$ as the sum of the legs. Its initial unit tangent has vertical component $\epsilon V/\sqrt{1-m^2}$. Every horizontal round arc from $1$ stays in $\operatorname{span}(1,I,J)$. Projection onto this plane shows that the least total-space endpoint error of a horizontal arc is $\arcsin V$. If the horizontal arc also keeps the clock fixed, its scalar is $m$ and its horizontal length in the quaternion coordinates is $\sqrt{1-m^2}$. Aligning its horizontal part with that of $p$ gives the sharp total-space endpoint distance $\arccos(m^2+H\sqrt{1-m^2})$.
+
+To keep the Hopf endpoint instead, rotate by the right fiber action. The unique acute horizontal endpoint in the same fiber is $p_{\rm hor}=p\exp(-\epsilon K\phi)$, where $\phi=\arctan(V/m)=\arctan(\tan\alpha_1\tan\alpha_2)$. This makes its vertical component zero and its scalar $\sqrt{m^2+V^2}$. Its clock therefore falls short of $-\kappa\log m$ by
+
+$$
+\Delta=\frac{\kappa}{2}\log\!\left(1+\tan^2\alpha_1\tan^2\alpha_2\right).
+$$
+
+The signed AXIOM-Ω kernel $\kappa_\Omega(x,y)=(1+\langle x,y\rangle)/2$ gives $\kappa_\Omega(p,p_{\rm hor})=(1+\cos\phi)/2$. The common Hopf endpoint fixes the base reading. The kernel deficit is $\sin^2(\phi/2)$, with leading term $\phi^2/4$, and reversing the join orientation changes the sign of the fiber correction and gives the same deficit.
+
+With the round Hopf base of radius $1/2$, the target lies at distance $\beta_{\rm hor}=\arccos\sqrt{m^2+V^2}$ from the initial base point. Horizontal endpoints of scalar $m'$ fill the base latitude at distance $\arccos m'$. A clock tolerance $\delta\in[0,\Delta]$ allows scalar at most $m e^{\delta/\kappa}$. The triangle inequality gives the sharp base endpoint error $\arccos(m e^{\delta/\kappa})-\beta_{\rm hor}$, attained at the target azimuth with that scalar. For $\delta\ge\Delta$ the error is zero. The magnitude of the initial derivative in $\delta$ is $m/(\kappa\sqrt{1-m^2})$, which grows like $1/(\kappa\sqrt{\alpha_1^2+\alpha_2^2})$ in the short-angle limit.
+
+Classical RH supplies the critical-line condition for $\alpha_i=2\arctan(1/(2\gamma_i))$ from positive zero heights. As both heights grow, $\phi\sim1/(\gamma_1\gamma_2)$ and $\Delta\sim\kappa/(2\gamma_1^2\gamma_2^2)$. The clock here is the selected overlap reading. The constant-speed Taiji S-arc uses its specified arclength. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ### The compensating turn and how many legs can share an additive clock {#ou-horizontal-clock-compensation-and-length}
 
