@@ -1,6 +1,6 @@
 # M.7 Shared Nyman kernel positivity and exact error energy {#sec-appm-nyman-kernel-positivity}
 
-The [spatial certificate](appendix-m-nyman-spatial-certificates.md) bounds shared error by an interval polytope or a panel trace. Keeping the same anchor midpoint, this section asks whether its worst energy can be computed exactly. We compare the inverse-Gram kernels for $K=4,5,6,7$. The first three cases cover every Gram cutoff; the seven-function case treats only the first cutoff. The six-function case shows that entrywise coefficient positivity is only sufficient, while the seven-function case restores positive coefficients.
+The [spatial certificate](appendix-m-nyman-spatial-certificates.md) bounds shared error by an interval polytope or a panel trace. Keeping the same anchor midpoint, this section asks whether its worst energy can be computed exactly. We compare the inverse-Gram kernels for $K=4,5,6,7$. All four cases cover every Gram cutoff. The six-function case shows that entrywise coefficient positivity is only sufficient; the seven-function case restores positive coefficients at the first cutoff, then uses Bernstein enclosures for every cutoff.
 
 Retain the spatial certificate's nonnegative polynomial width $D=(B^+-B^-)/2$, residue polynomial $V$ and Gram inverse $\mathsf J_M$ at $J=1$. Write $P_p(x)=1+x+\cdots+x^{p-1}$. This section contains **manual derivations, not separately checked in Lean**. It uses neither RH nor Dirichlet GRH nor zero simplicity.
 
@@ -420,17 +420,17 @@ $$
 
 The new exact maximum is approximately $0.74325071$, rounded to eight decimal places. Once $b_D^{(6)}$ is prepared, each Gram update needs one rational quadratic form; increasing Laplace precision still requires recomputing the midpoint and solve energy. This is the maximum over the enclosing set, of which the actual error is one member; it does not supply an independent RH proof. The three-dimensional $31$- and $38$-comparison tables retain their $K=4$ scope.
 
-## M.7.4 Canceling the period-420 factor at the six-dimensional first cutoff {#sec-appm-nyman-k7-kernel}
+## M.7.4 Canceling the period-420 factor at every six-dimensional cutoff {#sec-appm-nyman-k7-kernel}
 
-Adding the seventh function raises the residue period from $60$ to $420$, but the shared error does not require a kernel of degree above four hundred. Cancel the positive factor common to every component first: the remaining kernel has degree sixteen in each variable. All its monomial coefficients are positive, so increasing dimension need not make the coefficient test harder. This subsection remains a **manual derivation, not separately checked in Lean**, restricted to $K=M=7$.
+Adding the seventh function raises the residue period from $60$ to $420$, but the shared error does not require a kernel of degree above four hundred. Cancel the positive factor common to every component first: the remaining kernel has degree sixteen in each variable. Its monomial coefficients are positive at the first cutoff. Finite endpoints and a Gram-tail bound then control every $M\ge7$ and the limiting inverse. This subsection remains a **manual derivation, not separately checked in Lean**.
 
-Define the six-dimensional residue vector, first Gram matrix and its inverse:
+Define the six-dimensional residue vector, Gram matrix and its inverse:
 
 $$
 \begin{aligned}
 v_j^{(7)}&=\left(\frac{j\bmod k}{k}\right)_{k=2}^7,&
-A_7^{(7)}&=\sum_{j=1}^{6}\frac{v_j^{(7)}(v_j^{(7)})^{\top}}{j(j+1)},&
-\mathsf J_7^{(7)}&=(A_7^{(7)})^{-1},\\
+A_M^{(7)}&=\sum_{j=1}^{M-1}\frac{v_j^{(7)}(v_j^{(7)})^{\top}}{j(j+1)},&
+\mathsf J_M^{(7)}&=(A_M^{(7)})^{-1}\quad(M\ge7),\\
 V_7(x)&=\sum_{j=1}^{420}v_j^{(7)}x^{j-1}.
 \end{aligned}
 $$
@@ -488,6 +488,65 @@ $$
 
 Equality in the first line holds exactly at $x=y=0$. The constant $2$ is the sharp lower bound for the normalized kernel; no such uniform bound is asserted here for the original kernel.
 
+**From the first cutoff to every cutoff.** For the degree-sixteen Bernstein basis, write
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{16}{i}x^i(1-x)^{16-i},&
+R_{ki}&=\begin{cases}\binom{i}{k}/\binom{16}{k},&k\le i,\\0,&k>i,\end{cases}\\
+a_{16}(x)&=R\beta(x),& Z_7&=U_7R,\\
+H_M&=Z_7^{\top}\mathsf J_M^{(7)}Z_7,&
+Q_7(x)^{\top}\mathsf J_M^{(7)}Q_7(y)&=\beta(x)^{\top}H_M\beta(y).
+\end{aligned}
+$$
+
+The identity $x^k=\sum_{i=k}^{16}\binom{i}{k}\beta_i(x)/\binom{16}{k}$ follows from the binomial theorem. Each $\beta_i\ge0$, and they sum to one. Here $H_M$ always refers to the seven-function case. Put
+
+$$
+\begin{aligned}
+A_\infty^{(7)}&=\sum_{j=1}^{\infty}\frac{v_j^{(7)}(v_j^{(7)})^{\top}}{j(j+1)},&
+\mathsf J_\infty^{(7)}&=(A_\infty^{(7)})^{-1},\\
+B_7&=\sum_{k=2}^7\left(\frac{k-1}{k}\right)^2=\frac{586721}{176400},&
+L_{192}&=\left(A_{192}^{(7)}+\frac{B_7}{192}I_6\right)^{-1}.
+\end{aligned}
+$$
+
+The bound $\lVert v_j^{(7)}\rVert_2^2\le B_7$, Cauchy--Schwarz and the telescoping sum give, for every real vector $z$,
+
+$$
+0\le z^{\top}(A_\infty^{(7)}-A_T^{(7)})z
+ \le\lVert z\rVert_2^2B_7\sum_{j=T}^{\infty}\frac1{j(j+1)}
+ =\frac{B_7}{T}\lVert z\rVert_2^2.
+$$
+
+These Gram matrices and their limit all dominate the positive-definite $A_7^{(7)}$, so they are invertible. In particular, for $M\ge192$,
+
+$$
+L_{192}\preceq\mathsf J_\infty^{(7)}
+ \preceq\mathsf J_M^{(7)}\preceq\mathsf J_{192}^{(7)}.
+$$
+
+Inverse order on the finite intervals and this tail bound give the enclosures below. Retain $d_i=Y_{ii}-X_{ii}$, $\alpha(X,Y)$ and $\delta(X,Y)$ from the preceding subsection. If $X\preceq H_M\preceq Y$, the two-by-two principal minors of the positive semidefinite matrix $Y-H_M$ give $(H_M)_{ij}\ge Y_{ij}-\sqrt{d_id_j}$. Check $\alpha>0$ before using the squared comparison $\delta>0$.
+
+| Cutoffs covered | Lower endpoint $X$ | Upper endpoint $Y$ | $\alpha\ge$ | $\delta>$ |
+| --- | --- | --- | --- | --- |
+| $7\le M\le16$ | $H_{16}$ | $H_7$ | $1/2$ | $1/5$ |
+| $16\le M\le192$ | $H_{192}$ | $H_{16}$ | $7/20$ | $3/25$ |
+| $192\le M\le\infty$ | $Z_7^{\top}L_{192}Z_7$ | $H_{192}$ | $3/10$ | $1/100$ |
+
+Each row checks $289$ rational coefficient pairs. All inputs are uniquely determined by the definitions of $U_7$, $A_7^{(7)},A_{16}^{(7)},A_{192}^{(7)}$ and the tail inverse above; direct rational arithmetic gives the last two columns. The three minimum $\delta$ values are approximately $0.22924746,0.12422302,0.01393527$; the proof uses the rational lower bounds in the table. Thus, for every integer $M\ge7$ and for $M=\infty$,
+
+$$
+\begin{aligned}
+(H_M)_{ij}&>\frac32\quad(0\le i,j\le16),\\
+Q_7(x)^{\top}\mathsf J_M^{(7)}Q_7(y)&>\frac32,\\
+\kappa_M(x,y):=V_7(x)^{\top}\mathsf J_M^{(7)}V_7(y)
+ &>\frac32g_7(x)g_7(y)>0\quad(0\le x,y\le1).
+\end{aligned}
+$$
+
+The last line retains both positive factors of the original kernel. The constant $3/2$ is not claimed sharp. The last enclosure includes the limit directly, without inferring a strict limiting bound from a sequence of strict inequalities.
+
 **One common sign function gives the exact maximum over the shared set.** Let $D:[0,1]\to[0,\infty)$ be integrable, and let $\xi$ be real and measurable with $|\xi|\le1$ almost everywhere. Write
 
 $$
@@ -500,20 +559,30 @@ b_D^{(7)}&=\int_0^1DV_7\,dx,\\
 \end{aligned}
 $$
 
-Polynomials are bounded on the compact interval, so all these integrals are finite. For any $e\in\mathcal C_D^{(7)}$, one has $e=U_7\mu$, $b_D^{(7)}=U_7\tau$ and $|\mu_i|\le\tau_i$. Each $\tau_i\tau_j-\mu_i\mu_j\ge0$, so subtracting term by term gives
+Polynomials are bounded on the compact interval, so all these integrals are finite. For any $e\in\mathcal C_D^{(7)}$, one has $e=U_7\mu$, $b_D^{(7)}=U_7\tau$ and $|\mu_i|\le\tau_i$. For every $M\ge7$ and for $M=\infty$, the bounded kernel and integrability of $D$ justify Fubini, giving
 
 $$
 \begin{aligned}
-(b_D^{(7)})^{\top}\mathsf J_7^{(7)}b_D^{(7)}
- -e^{\top}\mathsf J_7^{(7)}e
- &=\sum_{i,j=0}^{16}(C_7)_{ij}(\tau_i\tau_j-\mu_i\mu_j)\\
- &\ge2(\tau_0^2-\mu_0^2)\ge0,\\
-\max_{e\in\mathcal C_D^{(7)}}e^{\top}\mathsf J_7^{(7)}e
- &=(b_D^{(7)})^{\top}\mathsf J_7^{(7)}b_D^{(7)}.
+(b_D^{(7)})^{\top}\mathsf J_M^{(7)}b_D^{(7)}
+ -e^{\top}\mathsf J_M^{(7)}e
+ &=\int_0^1\!\int_0^1D(x)D(y)\kappa_M(x,y)
+       [1-\xi(x)\xi(y)]\,dx\,dy\\
+ &\ge\frac32(\tau_0^2-\mu_0^2)\ge0,\\
+\mathcal K_{D,M}^{(7)}
+ &:=\max_{e\in\mathcal C_D^{(7)}}e^{\top}\mathsf J_M^{(7)}e
+ =(b_D^{(7)})^{\top}\mathsf J_M^{(7)}b_D^{(7)}.
 \end{aligned}
 $$
 
-Taking $\xi\equiv\pm1$ attains the maximum. If $D$ is not zero almost everywhere, then $\tau_0>0$, and equality forces $|\mu_0|=\tau_0$. Apply the zero-integral criterion to the nonnegative function $Dg_7(1-\xi)$ or $Dg_7(1+\xi)$: the function $\xi$ must have one constant sign almost everywhere for the measure $D(x)\,dx$. Each $V_{7,k}$ has a positive constant term and nonnegative coefficients, so every coordinate of $b_D^{(7)}$ is positive. The maximizing vectors are exactly the two distinct vectors $\pm b_D^{(7)}$. If $D=0$ almost everywhere, the shared set consists only of zero. The proof uses one common $\xi$ throughout; it never treats the moment signs as independently attainable.
+At $M=7$ the stronger termwise estimate remains: each $\tau_i\tau_j-\mu_i\mu_j\ge0$, so the energy gap is $\sum_{i,j}(C_7)_{ij}(\tau_i\tau_j-\mu_i\mu_j)\ge2(\tau_0^2-\mu_0^2)$. Taking $\xi\equiv\pm1$ attains the maximum at every cutoff and in the limit. If $D$ is not zero almost everywhere, then $\tau_0>0$, and equality forces $|\mu_0|=\tau_0$. Apply the zero-integral criterion to the nonnegative function $Dg_7(1-\xi)$ or $Dg_7(1+\xi)$: the function $\xi$ must have one constant sign almost everywhere for the measure $D(x)\,dx$. Each $V_{7,k}$ has a positive constant term and nonnegative coefficients, so every coordinate of $b_D^{(7)}$ is positive. The maximizing vectors are exactly the two distinct vectors $\pm b_D^{(7)}$. If $D=0$ almost everywhere, the shared set consists only of zero. The proof uses one common $\xi$ throughout; it never treats the moment signs as independently attainable.
+
+The Gram matrices increase to a positive-definite limit, so their inverses converge continuously and decrease. The same two explicit maximizing vectors therefore give
+
+$$
+\mathcal K_{D,M}^{(7)}\downarrow
+ (b_D^{(7)})^{\top}\mathsf J_\infty^{(7)}b_D^{(7)}
+ =\max_{e\in\mathcal C_D^{(7)}}e^{\top}\mathsf J_\infty^{(7)}e.
+$$
 
 **A positive kernel need not give a small error.** The coarsest Laplace width for period $420$ and its constant-sign vector are
 
@@ -528,6 +597,16 @@ b_{D_0^{(7)}}^{(7)}&=\frac1{1680}\sum_{j=1}^{420}v_j^{(7)}
 \end{aligned}
 $$
 
-The width is nonnegative because $2x+\sum_{r=2}^{419}x^r\le420$ for $0\le x\le1$. Direct termwise integration gives the displayed rational value, whose energy rounds to $2.77988679$ at eight decimal places and exceeds $1$. This is the worst energy of the whole coarse enclosure, not the actual anchor error or residual distance, and it supplies no independent RH proof. Different periods and widths cannot support a claim of an improved budget.
+The width is nonnegative because $2x+\sum_{r=2}^{419}x^r\le420$ for $0\le x\le1$. Direct termwise integration gives the displayed rational value, whose first-cutoff energy rounds to $2.77988679$ at eight decimal places. The same tail inverse also gives an obstruction at every cutoff. Abbreviate $b_0=b_{D_0^{(7)}}^{(7)}$; direct rational arithmetic gives
 
-This subsection proves no kernel positivity for $M>7$ or the limiting inverse. Positive semidefinite inverse order does not preserve off-diagonal coefficient signs. An extension from the first cutoff to every cutoff still needs a separate finite-endpoint and Gram-tail certificate, or a genuine kernel counterexample.
+$$
+\begin{aligned}
+\frac{83}{40}&<b_0^{\top}L_{192}b_0<\frac{519}{250},\\
+\mathcal K_{D_0^{(7)},M}^{(7)}
+ &\ge\mathcal K_{D_0^{(7)},\infty}^{(7)}
+ \ge b_0^{\top}L_{192}b_0>\frac{83}{40}>2
+ \quad(M\ge7).
+\end{aligned}
+$$
+
+This uses $\mathsf J_M^{(7)}\succeq\mathsf J_\infty^{(7)}\succeq L_{192}$ for every $M\ge7$. The lower-bound quadratic form is approximately $2.07597915$; $519/250$ bounds only that form, not the limiting maximum energy. Thus increasing the Gram cutoff alone cannot reduce this coarse width's certified budget below $1$. This controls the worst energy of the whole enclosure, supplies no lower bound on the unknown actual anchor error, and does not refute the Nyman route. Refining the Laplace enclosure changes the width and midpoint and requires recomputing the anchor solve energy; no independent RH proof is supplied here.
