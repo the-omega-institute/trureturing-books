@@ -898,6 +898,20 @@ $$
 
 越过或达到阈值后，最佳最坏漏报概率精确为 $\operatorname{sech}^2(N\operatorname{arcosh}(1/c))$。阈值以下，由于可制备权重集紧致且交错解唯一，最佳漏报概率严格大于这个数。对固定的非退化转角区间，所需调用数增加后，误差的指数衰减率因此也有了确定值。
 
+<a id="mirror-native-narrow-angle-confidence"></a>
+
+**当最小可分辨转角和容许漏报率一起下降时，短弧比较要放大多少倍？** `MODEL` 用[角带比较器](#mirror-native-angle-band-chebyshev-threshold)覆盖全部相对半角 $\theta\in[\theta_0,\pi/2]$，等门时零误报。设 $c=\cos\theta_0\in(0,1)$，$\eta=\operatorname{arcosh}(1/c)$，$N_{\min}$ 是使最坏漏报率不超过 $\delta\in(0,1)$ 的最少单侧并行调用数。第一类切比雪夫极值界给出 $N_{\min}\eta\ge\operatorname{arcosh}(\delta^{-1/2})$。
+
+`ARGUED` 每个 $N$ 都能制备的另一组权重对应振幅 $U_N(x/c)/U_N(1/c)$，因为第二类多项式在伸缩变量后仍有非负角色系数。在 $0\le x\le c$ 上，$|U_N(x/c)|$ 的最大值为 $N+1$，由 $x=c$ 达到。因而这组制备的最坏漏报率为
+$$
+\left(\frac{(N+1)\sinh\eta}{\sinh((N+1)\eta)}\right)^2 .
+$$
+令 $L=\log(1/\sqrt\delta)$、$y=(N+1)\eta$。当 $\eta\le1,\ y\ge1$ 时，返回振幅至多为 $6y e^{-y}$。对充分大的 $L$，取 $y\ge L+2\log L+4$ 并向上取整调用数，就能使它至多为 $e^{-L}$。结合下界及 $\eta/\theta_0\to1$，得到沿任何 $\theta_0\downarrow0,\ \delta\downarrow0$ 的联合极限
+$$
+N_{\min}\sim\frac{\log(1/\sqrt\delta)}{\theta_0}.
+$$
+例如两腿各走小空间转角 $t$，且轴夹角与 $0,\pi$ 的距离至少为固定的 $\beta_{\min}\in(0,\pi/2]$。为交换顺序的试验选取通用仪器时，可用半角下限 $\theta_0=2\arcsin(\sin^2(t/2)\sin\beta_{\min})$。覆盖从此下限到 $\pi/2$ 的整台仪器所需的单侧次数渐近为 $\log(1/\delta)/(t^2\sin\beta_{\min})$。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
