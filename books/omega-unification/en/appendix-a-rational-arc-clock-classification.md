@@ -24,6 +24,20 @@ The square root of such a factor $r$ has projective vector $t=\operatorname{Im}(
 
 For example, for $G=15$ take a coordinate axis $a$, let $x=9/(25m)$ with $m$ coprime to $15$, and use the rational unit lift $(1+xa)/(1-xa)$. It gives $+1$ modulo $9$ and $-1$ modulo $25$, so both choices of global sign fail one of the two tests for $K_{15}$. The rotation belongs to $H_{15}$ and tends to identity as $m$ grows. It can be realized separately in an arbitrarily thin collar, yet it and the identity cannot share the same ordered clock under these normal congruences.
 
+## Which positive scalar inputs admit both quarter-turn orders? {#ou-registered-quarter-turn-integer-words}
+
+`MODEL` In the tangent frame of the rational right corner $t=m/n$, take primitive Gaussian legs $U=1+i$, $V=1+j$, $X=n+mi$, $Y=n+mj$, with $0<m<n$ coprime and $S=n^2+m^2$. A forward letter multiplies the integer quaternion state on the right. An inverse letter multiplies by the conjugate and divides by the squared norm, checking divisibility in all four coordinates. For a current state $\psi$, integer numerator $G$, positive denominator $p$ and next integer state $z$, one step means $\psi G=pz$. [The original integer right-step relation](https://github.com/the-omega-institute/trureturing/blob/3c2b40898227cb21e1bb59aaa3060dec83c488d8/src/OmegaMath/Computability/QuaternionFractran.lean#L25)
+
+`ARGUED` In execution order the words are $A=U^{-1}VU$ and $B=Y^{-1}X^{-1}UVU^{-1}XY$. Their rational multipliers are $1-k$ and $1+v_B$. Indeed $UVU^{-1}=1+k$. Write $a=(n^2-m^2)/S$ and $b=2mn/S$. Under conjugation by $Y^{-1}X^{-1}$, the inverse $i$-axis turn sends $k$ to $b\,j+a\,k$ and the inverse $j$-axis turn sends this to $v_B=-ab\,i+b\,j+a^2k$. These right multipliers represent positive quarter turns about $v_A=-k$ and $v_B$ in the [registered tangent frame](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-signed-ordinate-quarter-turns). A nonzero spin representative $Q$ acts on a pure quaternion $u$ by $u\mapsto QuQ^{-1}$.
+
+From a positive scalar state $D$, all prefixes in both $AB$ and $BA$ are integral exactly when $\operatorname{lcm}(2,S^2)$ divides $D$. The first prefix of $A$ has denominator two. The second prefix of $B$ has primitive numerator $(n^2,-mn,-mn,-m^2)$ and denominator $S^2$. Coprimality of $m,n$ gives $\gcd(n^2,m^2)=1$, so these prefixes force both divisibilities. Conversely suppose that $\operatorname{lcm}(2,S^2)\mid D$. All coordinates of the initial state are even, so $A$ executes from $D$. Since $S^2\mid D$, the first two letters of $B$ execute. The middle $UVU^{-1}$ has integral forward prefixes and full product $1+k$, and both remaining letters are integral. For $AB$, the final multiplier $1-k$ of $A$ gives an integer left factor on every subsequent prefix. For $BA$, the endpoint of $B$ on $D$ is
+
+$$
+\frac{D}{S^2}\bigl(S^2,-2mn(n^2-m^2),2mnS,(n^2-m^2)^2\bigr).
+$$
+
+When $S$ is odd, $D$ is even and $D/S^2$ is even. When $S$ is even both $m,n$ are odd and all four components inside the parentheses are even. Thus the first inverse in $A$ succeeds in both cases. For all these slopes, quaternion multiplication gives $D(AB-BA)=2Db(i+aj)$. Both endpoints have scalar part $D(1+a^2)>0$ and squared norm $4D^2$. Since $b>0$, their rays differ. At $t=1/2$ the minimum is $50$ and the endpoints of $AB,BA$ are $(68,16,64,-32)$ and $(68,-64,16,-32)$. Their squared norms are both $10{,}000$ and their rays differ. This minimum is for the two written words on scalar inputs. [Derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7343998917) · [Integer replay on all 1,259 reduced slopes with denominator at most 64](https://github.com/the-omega-institute/trureturing-experiments/blob/5867565c1a1bb6768ff9ca7882c54875d938d82a/experiments/ch39-omega-research/replay/native-axis-order/registered-quarter-turn-guards.py) Run `python3 registered-quarter-turn-guards.py --max-denominator 64` from the program’s directory to check all 1,259 slopes.
+
 ## Recovering relative signed spin with one axial reading per pair {#ou-axial-paired-signed-spin}
 
 `MODEL` Use a common registered waist tangent frame, with unit meridian $e$. Let $E$ project quaternions to the real plane $\operatorname{span}(1,e)$. Two repeatable routes give signed unit lifts $g_A,g_B$. Prepare $X=g_A m$ and $Y=g_B m$ on each paired trial with the same right phase $m=\exp(\kappa\tau\gamma e)$ for the zero $\rho=1/2+i\gamma$. The frozen critical-line input supplies this form of $\rho$ and the mark $m$ is unit. This preparation requires a common exposure and a signed coherent reference. Its law may depend on the preceding history. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [Coherent prime-power calibration](appendix-a-arc-body-transport.md#ou-short-orthogonal-signed-spin-clock)
@@ -47,6 +61,24 @@ $$
 $$
 
 In the axial RH preparation, $a$ can be fixed as $h$ decreases, giving $O(h^{-2}\varepsilon^{-2}\log(1/\delta))$ trials for signed-spin error $\varepsilon$. If the arms receive different axial phases $m_A,m_B$, write $z=Eg_B$. Then the pointwise denominator is $g_B\bar z$ and the numerator is $g_A m_A\bar m_B\bar z$. With the same retained weights in the two means, the exact mean ratio is $g_A\mathbb E[m_A\bar m_B]\bar g_B$. The bias in quaternion norm is $|\mathbb E[m_A\bar m_B]-1|$. Its vanishing requires equality of the signed phases almost surely under the retained weighting, because $1-\Re(m_A\bar m_B)$ is nonnegative and vanishes only at phase agreement. This includes agreement modulo the period of a retained ordinate.
+
+### Reading an endpoint sign from a cycle of projectors {#ou-projector-cycle-signed-clock}
+
+Represent the ray of each real unit spinor $q_i$ by $P_i=q_iq_i^{\mathsf T}$. Expanding the ordered matrix product gives
+
+$$
+\operatorname{tr}(P_{i_0}\cdots P_{i_m})
+=\left(\prod_{k=0}^{m-1}\langle q_{i_k},q_{i_{k+1}}\rangle\right)
+\langle q_{i_m},q_{i_0}\rangle.
+$$
+
+Each vertex sign occurs twice, so the trace is unchanged by flipping any spinor. Choose the lift with positive edges along a calibrated tree of nonzero overlaps. The choice at the root leaves one overall sign. If the apparatus reads the ordered cycle trace, dividing by the calibrated path product gives the signed closing chord in this lift. A zero overlap on the path removes its ability to distinguish the chord sign.
+
+With exact path overlaps and trace error at most $\varepsilon$, division amplifies the error to $\varepsilon/A$, where $A$ is the product of absolute path overlaps. When every available path has the same trace error bound, the path maximizing $A$ is a shortest path with edge costs $-\log|\langle q_i,q_j\rangle|$. A reported trace of absolute value greater than $\varepsilon$ confines the true trace to one sign.
+
+For two acute legs of lengths $a,b$ in the positive lift, the feasible signed direct overlaps fill $[\cos(a+b),\cos(a-b)]$. A positive absolute overlap $r$ admits both signs exactly when $r\le-\cos(a+b)$. If the direct projective clock agrees with the segmented clock, then $r=\cos a\cos b$. The signs give tangent inner products $0$ and $2\cot a\cot b$, with the second feasible exactly when $2\cot a\cot b\le1$. For equal legs the critical angle is $\arccos(1/\sqrt3)$.
+
+For example, take both legs of length $\pi/3$. Two routes can give signed direct overlaps $+1/4$ and $-1/4$. The segmented clock and direct projective clock agree on both routes, and the three-projector traces are $+1/16$ and $-1/16$. With trace error strictly below $1/16$ in the same units, the two report intervals are disjoint and the right-angled route can be identified.
 
 ## Divisor tests under a finite height limit {#ou-hurwitz-height-cap-proof}
 
@@ -165,3 +197,23 @@ The numerator equals $j\int_0^\infty h(t)t^{-j-1}\,dt>0$ by partial summation. B
 For the sharp obstruction, the coefficient of $z^4$ in $G_p$ is $-3$ at retained split primes and $+1$ at inert primes. Extracting $\zeta(4s)^{-1}\beta(4s)^{-2}$ cancels these coefficients, leaving an Euler product whose generic factors are $1+O(p^{-5s})$, locally absolutely convergent for $\Re s>1/5$. Fix a nonreal zeta zero $\rho$ and put $s_0=\rho/2$, so $\Re s_0=1/4$. The zeta and beta factors at $s_0$ and $3s_0$ are nonzero by the open-strip zero-location statements, and those at $4s_0$ are nonzero on the nonreal part of $\Re s=1$. The remaining finite and generic local factors are nonzero at $s_0$. In particular $1+2p^{-s_0}=0$ would force $p^{1/4}=2$, or $p=16$. The absolutely convergent product is therefore nonzero there. The zero of $\zeta(2s)$ yields a pole of order at least two in $\Gamma(s)D(s)$ at $s_0$.
 
 For $\Re s>1$, the Mellin transform $\int_0^\infty S(X)X^{-s-1}\,dX$ equals $\Gamma(s)D(s)$. The part with $X<1$ is entire by exponential decay. Over $X\ge1$ the two explicit power terms continue to rational functions regular at $s_0$. If the remaining integrand came from an error bounded by $O(X^{1/4})$, its transform at $s=s_0+\delta$ would grow at most as $O(1/\delta)$ for real $\delta\downarrow0$. This contradicts the pole of order at least two. [Full argument and Euler factors](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329942427)
+
+## Signed cycle traces under removal of right joins {#ou-projector-cycle-right-join-coarsening}
+
+Let an ordered cycle of unit rays have projectors $P_j=q_jq_j^{\mathsf T}$ and at least three vertices. The trace is the cyclic product of adjacent lift overlaps, including the wrap. Assume all of them are nonzero. Write $\tau=\operatorname{tr}(P_0\cdots P_{n-1})$ and $\tau_{\setminus i}$ for the trace after deleting $P_i$. For the second equality assume both incident leg angles lie in $(0,\pi/2)$. Cancelling the unaffected factors gives
+
+$$
+\frac{\tau_{\setminus i}}{\tau}
+=\frac{q_{i-1}\cdot q_{i+1}}{(q_{i-1}\cdot q_i)(q_i\cdot q_{i+1})}
+=1-\tan\alpha_i\,\tan\beta_i\,t_i .
+$$
+
+In the last expression the two neighboring lifts have acute overlap angles $\alpha_i,\beta_i$ with $q_i$, and $t_i$ is the dot product of the forward arrival and departure unit tangents. Write $q_{i-1}=\cos\alpha_i\,q_i-\sin\alpha_i\,u$ and $q_{i+1}=\cos\beta_i\,q_i+\sin\beta_i\,v$. The endpoint dot product is $\cos\alpha_i\cos\beta_i-\sin\alpha_i\sin\beta_i\,u\cdot v$. With both angles positive, erasure preserves the signed trace exactly when the join is right. If either angle is zero, erasure still preserves the trace and that leg has no unit tangent.
+
+For several mutually nonconsecutive deletions, the overall factor is the product of the local factors. All right joins preserve it. Nonzero defects can compensate in the aggregate. For example, take $q_0\cdot q_2=1/2$. Choose $q_1$ with both overlaps $\sqrt{2/5}$ with $q_0,q_2$, and $q_3$ with both overlaps $\sqrt{5/8}$ with them. Both choices fit the unit sphere because each squared overlap is less than the squared bisector reading $3/4$. The factors after deleting $q_1,q_3$ are $5/4$ and $4/5$. The cycle traces coincide and neither erased join is right.
+
+An exact eight-leg negative return on the norm-eleven native orbit alternates overlaps $1/2$ and $7/11$. Its gap-two overlaps are the product $7/22$ in the coherent lift. The signed trace of the fine cycle and of either four-vertex alternate-endpoint cycle is $-(7/22)^4=-2401/234256$. The signed integer lifts on squared norm $44$ run through $(2,2,6,0)$, $(5,-3,3,-1)$, $(1,-3,3,-5)$, $(0,-6,-2,-2)$, $(0,-6,2,2)$, $(1,-3,-3,5)$, $(5,-3,-3,1)$, $(2,2,-6,0)$ and $(-2,-2,-6,0)$. The two-address words in execution order are $(1,15015),(3,66),(3,30030),(1,33),(6,10010),(1,55),(2,5005),(2,110)$. The addresses use the six-prime convention of [Quantum Geometry §38.18](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates).
+
+For a calibrated single deletion, ratio error $\delta$ implies $t_i$ error at most $\delta/(\tan\alpha_i\tan\beta_i)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) writes a zero at positive height as $1/2+i\gamma$. If both angles use the Cayley calibration of that same zero, the inverse factor is asymptotic to $\gamma^2$. A cycle of $O(\gamma)$ legs at that angle has $|\tau|=(\cos\alpha_i)^n\to1$. Local recovery can therefore be ill-conditioned even with an order-one signed trace.
+
+To infer several local defects, put $\lambda_i=\tan\alpha_i\tan\beta_i\in(0,1)$ at each marked join and assume the marked three-vertex blocks are pairwise vertex-disjoint. Taking the real log of a positive ratio for a deletion subset $S$ gives $\sum_{i\in S}\log(1-\lambda_i t_i)$. For fixed subsets the resulting real linear system has the zero-one incidence matrix of the subsets. When the prescribed angles are below $\pi/4$, the local defects can vary independently. At each marked join use the same reference center, choose the two tangents freely, and attach the two neighboring points at their prescribed angles. Successive three-point blocks can be connected by acute edges because their endpoints lie within $\pi/4$ of the reference center. On this family, identifying all defects from the ratios alone is equivalent to full column rank. Singleton reports attain the resulting minimum of one report per marked join.

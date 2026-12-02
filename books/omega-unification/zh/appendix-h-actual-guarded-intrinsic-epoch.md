@@ -102,7 +102,7 @@ $$
 
 `ARGUED` 对网格 $X$ 使用 $Xe^t$，再对所得的钟指数作正权平均。这相当于叠加各个网格的跳跃速率，保留每个速率的非负性。若 $t$ 由有界区间内的分布给出，并按 $e^{t/2}$ 重新加权，则某一临界线频率 $\gamma$ 的误差项按原分布的特征函数 $\chi(\gamma)$ 缩减。令 $t$ 为若干独立公平二点位移之和，第 $j$ 个位移取 $0$ 或 $\pi/\gamma_j$，便可精确消去指定的有限组频率。对 $\operatorname{Re}z>1/2$，每个乘子 $1+e^{(z-1/2)\pi/\gamma_j}$ 仍非零。因此这种有限消频保留前节的单模态 RH 判据。
 
-固定的有界尺度区间容纳不了所有频率。设区间长度为 $L$，把它平移到零的两侧。$\chi$ 是整函数，满足 $\chi(0)=1$ 及 $\log|\chi(z)|\le L|\operatorname{Im}z|/2$。若消去了高度 $R$ 以下的 $D(R)$ 个不同正频率，Jensen 公式在半径 $eR$ 的圆上给出 $2D(R)\le LeR/\pi$。RH 下的零点计数余项 $O(\log R/\log\log R)$ 限制了各个零点的重数，联合主项 $R\log R/(2\pi)$ 得到 $D(R)\gg R\log\log R$。因此固定 $L$ 至少留下一个非零的前导 Fourier 系数。这个系数排除了固定正能量上全序列的 $o(N^{-1/2})$ 误差。 [Carneiro、Chandee 与 Milinovich，*A note on the zeros of zeta and $L$-functions*，定理 1](https://arxiv.org/pdf/1503.00955)
+固定的有界尺度区间容纳不了所有频率。设区间长度为 $L$，把它平移到零的两侧。$\chi$ 是整函数，满足 $\chi(0)=1$ 及 $\log|\chi(z)|\le L|\operatorname{Im}z|/2$。若消去了高度 $R$ 以下的 $D(R)$ 个不同正频率，Jensen 公式在半径 $eR$ 的圆上给出 $2D(R)\le LeR/\pi$。将[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)用于文末所引的计数估计，所得余项 $O(\log R/\log\log R)$ 限制了各个零点的重数，联合主项 $R\log R/(2\pi)$ 得到 $D(R)\gg R\log\log R$。因此固定 $L$ 至少留下一个非零的前导 Fourier 系数。这个系数排除了固定正能量上全序列的 $o(N^{-1/2})$ 误差。 [Carneiro、Chandee 与 Milinovich，*A note on the zeros of zeta and $L$-functions*，定理 1](https://arxiv.org/pdf/1503.00955)
 
 采用第 3 章的正偶 Jacobi θ 密度可在无界尺度区间中实现全频消除。令 $K$ 为归一化前的偶核，取其 Mellin 表示为 $\int_{\mathbb R}K(t)e^{(z-1/2)t}dt=\xi(z)$。具体写法是 $K=Q''-Q/4$，其中 $Q(t)=e^{t/2}\sum_{n\ge1}e^{-\pi n^2e^{2t}}$。θ 倒换使 $K$ 为偶函数。在 $t\ge0$，$K$ 的逐项系数为 $4b^2-6b$，其中 $b=\pi n^2e^{2t}\ge\pi$，所以核为正且两端双指数衰减。对 $\operatorname{Re}z>1$ 做两次分部积分并令 $x=e^{2t}$ 直接得到 $\xi(z)$，再延拓到全平面。 [第 3 章的正 θ 位移](ch03-s04-s11-composable-smoothing-windows.md#ou-fejer-exponential-clock-stability) · [已冻结的 Fourier 恒等式](lean:D5/S3/Analytic/Fourier/XiThetaTransform.source_theta_fourier_eq_xi)
 
@@ -434,6 +434,276 @@ $$
 ~~~sh
 python3 books/omega-unification/replay/rational-spin-resonant-clock.py
 ~~~
+
+## 同一原生生成元上的有向字簇与素数钟 {#ou-original-prime-directed-clusters}
+
+素数钟能否作用于原来的 64 地址过程，同时保留每条实际指令？可以：一次外钟事件记录一整个有向指令字，连空字与闭路也保留。其状态转移恰为原生成元的从属转移；统一缩放全部素数率后，原微事件强度与完整 Palm 字律也精确匹配。代价是外钟中多个指令同时发生，恢复原生时间还要改变切口制备。下面给出这一构造及校准后的共振系数。
+
+以下是所声明 `MODEL` 内的 `ARGUED` 推导。沿用[原生伴随模型](appendix-h-native-uniform-reflection-certificate.md#ou-native-marked-companion)的已知完整有限射线轨道 $O$、全部合法地址、正的有限重叠权重和有限增益。记 $d=|O|$、$\pi(x)=1/d$，原生时长满足 $0<\delta\le\tau_b(x)=-\log u_b(x)\le L$。每个有符号零点重数副本为一个独立标签 $\xi\in\Xi$，其原概率为
+
+$$
+\rho_\xi=\frac{a_0}{Z_{a_0}(u_0)[a_0^2+(u_0-\gamma_\xi)^2]},
+\qquad \sum_\xi\rho_\xi=1.
+$$
+
+一次抽取的 $\xi$ 贯穿整条记录。保留原 $K_\xi=K_{\kappa|\gamma_\xi|}$、平稳双侧寻址骨架 $Q_\xi$ 与平均时长 $m_\xi=\mathbb E_{Q_\xi}\tau_0\in[\delta,L]$。令 $P_\xi(x,y)=\sum_{b:g_bx=y}K_\xi(x,b)$，仍用同一 Hamiltonian
+
+$$
+r_\xi=m_\xi^{-1},\qquad H_\xi=r_\xi(I-P_\xi),
+\qquad 0\le H_\xi\le E_*I,\quad E_*=2/\delta.
+$$
+
+逆地址平衡使 $P_\xi$ 自伴，Markov 压缩给出谱界。原合法图连通，故每个 $H_\xi$ 的核恰为常数。试验频率另记为固定 $\theta>0$，独立于所有 $\gamma_\xi$。已证的[经典 RH 声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)提供算术估计的临界线输入；它不选择以下概率模型的钟。
+
+### 原子概率、空簇与原生成元 {#ou-original-prime-cluster-law}
+
+固定 $N\ge2$、$m>0$、$0<\varepsilon<1$，用上文的正素数率
+
+$$
+v_N(s)=\frac{\Lambda(n)e^{-m^2s}s^{-3/2}}{2\sqrt\pi N}
+[1+\varepsilon\cos(\theta\log s)],\quad s=n/N,\quad 2\le n\le N^2,
+$$
+
+并写
+
+$$
+V_N=\sum_s v_N(s)>0,\quad
+\psi_N(E)=\sum_s v_N(s)(1-e^{-sE}),\quad
+a_N=\sum_s s v_N(s)>0.
+$$
+
+条件于 $\xi$，外簇先按率 $V_N$ 的平稳双侧 Poisson 点集到达。每次选 $s$ 的概率为 $v_N(s)/V_N$，再独立选 $k\sim\operatorname{Poisson}(r_\xi s)$，从当前射线顺次走 $k$ 次原 $K_\xi$ 指令。记录为 $(s,k,w)$，其中
+
+$$
+w=(x_0,b_1,x_1,\tau_1,\ldots,b_k,x_k,\tau_k),
+\qquad x_j=g_{b_j}x_{j-1},\quad \tau_j=\tau_{b_j}(x_{j-1}).
+$$
+
+$k=0$ 时 $w=(x_0)$ 也是可见簇；$x_k=x_0$ 的非空返回也照录。给定起点，原子 $(s,k,w)$ 的概率为
+
+$$
+\frac{v_N(s)}{V_N}e^{-r_\xi s}\frac{(r_\xi s)^k}{k!}
+\prod_{j=1}^k K_\xi(x_{j-1},b_j).
+$$
+
+先对合法字求和，乘积和为一；再对 $k$ 求和得一，最后对 $s$ 求和仍为一。因此这是实际概率构造。均匀起点 $\pi$、独立字长与平稳 Markov 拼接定义了平稳双侧簇律 $\mathcal P_{N,\xi}$，混合为 $\mathcal P_N=\sum_\xi\rho_\xi\mathcal P_{N,\xi}$。它观测每个中间射线、字面地址、地址重数、原生时长与簇的外时刻；$s$ 是外钟的操作时间跳幅。簇内操作偏移没有记录，不能由有序字推定。
+
+对所有 $k\ge0$ 置
+
+$$
+\alpha_{\xi,k}=\sum_s v_N(s)e^{-r_\xi s}\frac{(r_\xi s)^k}{k!},
+\qquad c_\xi=\sum_{k\ge1}\alpha_{\xi,k}=\psi_N(r_\xi)>0.
+$$
+
+空簇率为 $\alpha_{\xi,0}=V_N-c_\xi$。对字求和后，状态生成元为
+
+$$
+\begin{aligned}
+\sum_{k\ge0}\alpha_{\xi,k}(P_\xi^k-I)
+&=\sum_s v_N(s)\{e^{-r_\xi s}e^{r_\xi sP_\xi}-I\}\\
+&=-\psi_N(H_\xi).
+\end{aligned}
+$$
+
+这把可见字与指定生成元直接连接起来。仅状态端点相同的簇仍有可见记录。保守转移满足 $e^{-t\psi_N(H_\xi)}1=1$；原有质量项则满足 $e^{-t(m+\psi_N(H_\xi))}1=e^{-tm}$，是独立标量杀灭。后者不能当作归一化路径概率。后续只讨论前者的概率，并可在读出时另乘共同质量因子。
+
+### 有向闭路与整个带标记未来的反射 {#ou-original-prime-cluster-rp}
+
+普通反射把外时刻 $t$ 变成 $-t$，用左极限反转状态，并把整个字变成
+
+$$
+w^\dagger=(x_k,b_k^\dagger,x_{k-1},\tau_k,\ldots,
+b_1^\dagger,x_0,\tau_1).
+$$
+
+它固定 $s,k,\xi$，包括零点符号与重数副本。$b=(\alpha,\beta)$ 的逆为 $b^\dagger=(-\alpha,-\beta)$。时间较后因子左乘时，有序门积 $g_{b_k}\cdots g_{b_1}$ 在反射下取逆。
+
+只记端点或整个字的无向对会丢掉真实信息。取任一合法 $(x,b)$。因为 $g_b$ 正交且 $g_b^3=I$，$x\to g_bx\to g_b^2x\to x$ 三步有相同严格急性重叠；$bbb$ 与反向字 $b^\dagger b^\dagger b^\dagger$ 都合法、时长相同、端点相同，却是不同的字面记录。无向对 $\{w,w^\dagger\}$ 把两者合并，有向字则保留其顺序。两者门积在此都为恒等，故连完整门积也不能代替字。这里的门积是原生作用；识别实际圆弧体联络仍需另给映射。
+
+令 $\mathscr F_+$ 为静态 $\xi$、$t\ge0$ 状态，以及 $(0,\infty)$ 内所有簇的外时刻和完整 $(s,k,w)$ 所生成的 $\sigma$-代数。它含任意有界窗内簇数、内部地址及其联合函数，再闭合到整个未来。跨切口间隔、过去年龄、待执行字或待执行边寄存器不额外加入。确定切口几乎处处不在簇时刻。
+
+逆地址平衡逐边相乘给出
+
+$$
+\pi(x_0)\prod_{j=1}^kK_\xi(x_{j-1},b_j)
+=\pi(x_k)\prod_{j=k}^1K_\xi(x_j,b_j^\dagger).
+$$
+
+这里右边按 $j=k,k-1,\ldots,1$ 连乘。乘上同一 $v_N(s)e^{-r_\xi s}(r_\xi s)^k/k!$ 后仍相等，空字也满足。有限窗的 Poisson 密度是 $e^{-V_Nt}$ 乘各簇率；反射保留它，因此完整标记路径可逆。条件于边界 $B=(\xi,Z(0))$，两个 Poisson 半轴独立，寻址 Markov 骨架两半也独立；上述平衡把反射后的负半轴条件律认同为正半轴条件律。对未来 $L^2$ 函数 $F,G$，因此
+
+$$
+\mathbb E_{\mathcal P_N}[\overline{F\circ\Theta_N}G]
+=\sum_\xi\rho_\xi\sum_x\pi(x)
+\overline{\mathbb E[F\mid B=(\xi,x)]}\mathbb E[G\mid B=(\xi,x)].
+$$
+
+先在有限标记柱函数上证明此式，再用逐增有限窗和读数的条件期望作 $L^2$ 逼近；条件期望是压缩，故等式延伸至全未来。取 $F=G$ 得完整带标记普通 OS 正性，零空间恰为边界条件均值为零。所有簇率同时作正标量缩放后，证明原样成立。这使用的是同一原生伴随模型的[Poisson 化与标记平衡](appendix-h-native-uniform-reflection-certificate.md#ou-native-marked-companion-rp)，并未由状态谱正性替代带标记证明。
+
+### 三种强度、Palm 定律与共同率校准 {#ou-original-prime-cluster-palm}
+
+在时间切口，$(\xi,Z(0))$ 的律仍为 $\rho_\xi\pi(x)$。三种计数必须区分：所有簇、非空簇，以及按内部次序和重数逐个计的微事件。未校准强度分别为
+
+$$
+V_N,\qquad C_N=\sum_\xi\rho_\xi c_\xi,\qquad
+I_N=a_NJ,\quad J=\sum_\xi\rho_\xi r_\xi\in[1/L,1/\delta].
+$$
+
+因为 $\sum_{k\ge1}k\alpha_{\xi,k}=r_\xi a_N$，在一次簇上按 $k$ 作大小偏置，再在其 $k$ 个微事件中均匀选秩，正好得到微事件 Palm 律。所有簇的 Palm 标签律为 $\rho_\xi$；非空簇的为 $\rho_\xi c_\xi/C_N$；微事件的为
+
+$$
+\widehat\rho_\xi=\frac{\rho_\xi r_\xi}{J},\qquad
+\Pr_\xi^{\rm micro}(k,j)=\frac{\alpha_{\xi,k}}{r_\xi a_N},
+\quad k\ge1,\quad 1\le j\le k.
+$$
+
+后式对 $(k,j)$ 求和为一；若另读 $s$，以其在 $\alpha$ 中的对应项替代分子。在选定秩切开并展平双侧所有字，所得完整寻址骨架恰为 $Q_\xi$：簇大小与 $s$ 的选取独立于骨架，$\pi$ 经任意步数 $P_\xi$ 保持，而 $Q_\xi$ 对任意整数移位不变。因此选秩的独立随机移位不会改变任意有限双侧字的概率；柱集合的单调类延伸到整个骨架。此论证保留平行地址及所有时长，远强于一边缘匹配。
+
+现在选定**纯素数率的共同标量校准**：将所有 $v_N(s)$ 除以同一个 $a_N$。外跳幅与相对素数率不变，$H_\xi$、$K_\xi$ 和时长注记不变。三种强度成为 $V_N/a_N$、$C_N/a_N$、$J$，三种归一化 Palm 律不变，状态 Hamiltonian 成为 $\psi_N(H_\xi)/a_N$。这精确匹配原 $P_O^{\mathrm{comp}}$ 的绝对微事件强度和完整归一化微 Palm 字律。若候选只允许所有率乘同一 $q>0$，微强度为 $qa_NJ$，匹配 $J$ 当且仅当 $q=1/a_N$；唯一性限于这个标量类。
+
+有限 $N$ 时 $V_N<\infty$，且 $c_\xi\le r_\xi a_N\le a_N/\delta$。故全先验下没有簇爆炸或微事件无限期望；条件微事件在双侧均无穷多个，因为 $c_\xi\ge\psi_N(1/L)>0$。这些界不需要纵坐标矩、截断或统一正谱隙。
+
+### 用可见独立相位精确恢复原生源律 {#ou-original-prime-cluster-recovery}
+
+以 $\mathcal P_N^{\rm cal}$ 表示已校准律。增加独立静态 $U_*\sim\operatorname{Unif}(0,1)$，普通反射固定该种子；边界改为 $(\xi,Z(0),U_*)$，前述条件平方仍成立。展平切口两侧的字，令 $e_0$ 为切口后第一个微事件、$x_0=Z(0)$，以 $e_n=(x_n,b_n,x_{n+1},\tau_n)$ 编号，得到 $Q_\xi$。切口跨过的外等待间隔没有成为新的原生事件。改变制备为
+
+$$
+d\nu_N=W\,d\mathcal P_N^{\rm cal}\,du,
+\qquad W=\frac{\tau_0}{m_\xi},\qquad
+\delta/L\le W\le L/\delta,\quad \mathbb E[W\mid\xi]=1.
+$$
+
+每个源点的条件平均时长都是 $m_\xi$，故此概率归一化，保持 $\rho_\xi\pi(x)$。原生 epochs 定义为
+
+$$
+S_0=-U_*\tau_0,\qquad S_{n+1}-S_n=\tau_n\quad(n\in\mathbb Z).
+$$
+
+解码 $\mathcal R_N$ 在 $[S_n,S_{n+1})$ 保持 $x_n$，在右端报告完整 $b_n,\tau_n$。$\tau_n\ge\delta$ 使 epoch 和在两个方向发散；逐次取唯一所在区间是可测操作，故整个双侧记录定义良好。对任意有界可测完整记录函数 $G$，独立相位与换元 $a=u\tau_0$ 给出
+
+$$
+\begin{aligned}
+\mathbb E_{\nu_N}[G\circ\mathcal R_N]
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\left[\tau_0\int_0^1G(\Phi_{u\tau_0}\omega)\,du\right]\\
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\int_0^{\tau_0}G(\Phi_a\omega)\,da
+=P_O^{\mathrm{comp}}(G).
+\end{aligned}
+$$
+
+这就是[原占据公式](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)，因此是全源律恒等式。非负函数用 Tonelli；有界 $G$ 用有界密度、$\delta\le m_\xi\le L$ 与 $\sum\rho_\xi=1$ 支配，即可逐个保留所有有符号重数副本。$W=1$ 几乎处处当且仅当所有合法时长相等：每个合法地址在每个有限标签都有正概率。
+
+种子、$x_0$ 与正半轴的完整有向字足以恢复全部原生未来。有限原生窗口 $[0,t]$ 至多需要 $\lfloor t/\delta\rfloor+2$ 个未来微事件，可由这么多个非空簇覆盖。每个标签的非空簇率为 $c_\xi/a_N>0$，所需外等待时间有限但无确定上界。将读出限制于外窗 $[0,H]$，$H\to\infty$ 时遗漏概率趋零；有界 $W$ 给出有界柱函数的 $L^2$ 逼近，再以条件期望扩展至全部未来 $L^2$。所以这是整个未来代数的包含，而非固定窗口的对应。
+
+恢复律使用 $\nu_N$，带标记正性证明使用 $\mathcal P_N^{\rm cal}du$。反射后下一微事件是前一事件的逆，故 $W\circ\Theta_N=\tau_{-1}/m_\xi$。在 $\Theta\mathcal R_N$ 下第一个原生剩余时长是 $U_*\tau_0$，在 $\mathcal R_N\Theta_N$ 下则是 $(1-U_*)\tau_{-1}$。给定边后，二者只在一个种子值相等，因此几乎必然不等，连常时长 $\tau_n=\ell$、$W=1$ 时也如此。改用种子反射 $U_*\mapsto1-U_*$ 会使可见静态未来函数 $U_*-1/2$ 的反射配对成为 $-1/12$，破坏全代数正性。
+
+每个 $s>0,r_\xi>0$ 都使 $k\ge2$ 的概率为正。这些微事件在同一外时刻出现，却要映到不同原生 epochs；严格递增时间同胚不可能逐事件实现这一映射。没有簇内操作偏移记录，也就没有选定的操作路径恢复或同原点钟余循环。所构造的是字记录与概率的精确恢复，外钟、制备和反射合同已分别写明。
+
+### 强度校准后的共振及零能边界 {#ou-original-prime-cluster-resonance}
+
+固定 $\theta,m,\varepsilon$，定义连续正测度及其矩
+
+$$
+v(ds)=\frac{e^{-m^2s}s^{-3/2}}{2\sqrt\pi}
+[1+\varepsilon\cos(\theta\log s)]\,ds,\qquad
+\psi(E)=\int(1-e^{-Es})v(ds),\quad a=\int s\,v(ds),\quad b=\int s^2v(ds).
+$$
+
+$0<a,b<\infty$，且 $a\in[(1-\varepsilon)/(2m),(1+\varepsilon)/(2m)]$。记实际零点重数为 $M_\theta$，非零点频率取零，并置
+
+$$
+A_\theta=\frac{\varepsilon M_\theta}{2\sqrt\pi},\qquad
+u_N=\frac{\log N}{\sqrt N}\cos(\theta\log N),\qquad
+G(E)=aE-\psi(E),\quad G_N(E)=Ea_N-\psi_N(E).
+$$
+
+上文 Mellin 留数论证在固定 $[0,E_*]$ 上给出 $\psi_N(E)=\psi(E)-A_\theta Eu_N+O(EN^{-1/2})$。为求 $a_N$，直接对第一矩核 $e^{-m^2s}s^{-1/2}$ 做同一计算，其 Mellin 变换为
+
+$$
+D(z)=\Gamma(z-1/2)(m^2)^{1/2-z}.
+$$
+
+$D$ 在 $1/2$ 的留数为一。调制后的共轭极点各给二阶系数 $-\varepsilon M_\theta/(4\sqrt\pi)$，合并得到
+
+$$
+a_N=a-A_\theta u_N+O(N^{-1/2}).
+$$
+
+这里没有对未受控的大 $O$ 求导。余项估计沿用[原 Mellin 轮廓](#ou-actual-prime-power-critical-line-error)：移至 $\Re z=1/4$，其余零点留数由 Gamma 的指数衰减和零点计数绝对求和，竖直积分为 $O(N^{-3/4})$，截断尾由 $m>0$ 指数控制。固定频率处的常数可以依赖该频率。
+
+要使校准后的估计一直保持到 $E=0$，不能分别相减两个无权余项。用恒等式
+
+$$
+Es-1+e^{-Es}=E^2s^2\int_0^1(1-u)e^{-uEs}\,du.
+$$
+
+$G_N$ 的未调制核为 $e^{-m^2s}(Es-1+e^{-Es})s^{-3/2}$，其 Mellin 变换是
+
+$$
+ED(z)-F_E(z)
+=E^2\Gamma(z+1/2)\int_0^1(1-u)(m^2+uE)^{-z-1/2}\,du.
+$$
+
+它在 $1/2$ 及调制后的 $1/2\pm i\theta$ 均无核极点；因而乘 $-\zeta'/\zeta$ 只留下简单零点极点，不再出现共振二阶项。此显示式在 $E\in[0,E_*]$ 上由 $E^2$ 乘统一的 Gamma 衰减界控制。按同一轮廓求和，连续主项是 $G(E)$，其余留数为 $O(E^2N^{-1/2})$，新竖线为 $O(E^2N^{-3/4})$，截断尾同样含 $E^2$。故
+
+$$
+G_N(E)=G(E)+O(E^2N^{-1/2})\qquad(0\le E\le E_*).
+$$
+
+因 $a_N\to a>0$，充分大 $N$ 时可一致展开其倒数。用 $\psi_N/a_N=E-G_N/a_N$，以及 $u_N^2=O(N^{-1/2})$，得到
+
+$$
+\frac{\psi_N(E)}{a_N}
+=\frac{\psi(E)}a-\frac{A_\theta G(E)}{a^2}u_N
++O(E^2N^{-1/2}).
+$$
+
+固定 $t\ge0$ 后，指数 Taylor 余项由紧能带与 $G(E)=O(E^2)$ 控制。相应两个读数为
+
+$$
+\begin{aligned}
+e^{-t\psi_N(E)}
+&=e^{-t\psi(E)}+tA_\theta E e^{-t\psi(E)}u_N+O(EN^{-1/2}),\\
+U_N(t,E):=e^{-t\psi_N(E)/a_N}
+&=e^{-t\psi(E)/a}+k(t,E)u_N+O(E^2N^{-1/2}),\\
+k(t,E)&=\frac{tA_\theta G(E)}{a^2}e^{-t\psi(E)/a}.
+\end{aligned}
+$$
+
+这说明强度校准改变了系数。$E=0$ 时两读数对每个 $N$ 都精确等于一。$G(E)>0$ 当且仅当 $E>0$，因为 $Es-1+e^{-Es}>0$ 对 $Es>0$ 成立，$v$ 正；并且
+
+$$
+G(E)=\tfrac12 bE^2+O(E^3),\qquad
+\frac{E^2}{2}\int s^2e^{-E_*s}v(ds)\le G(E)\le\frac{bE^2}{2}.
+$$
+
+第三矩有限使 Taylor 余项成立。实际零点、$t>0$ 时，$k(t,E)$ 因此在整个紧带与 $E^2$ 可比；零点重数或 $t$ 为零时系数为零。
+
+令 $N_j$ 为最接近 $e^{2\pi j/\theta}$ 的整数。取差并乘 $\sqrt{N_j}/\log N_j$，得到
+
+$$
+\frac{\sqrt{N_j}}{\log N_j}
+[U_{N_j}(t,E)-U_{2N_j}(t,E)]
+=B_\theta k(t,E)+O(E^2/\log N_j),\qquad
+B_\theta=1-2^{-1/2}\cos(\theta\log2)>0.
+$$
+
+整数舍入改变相位为 $O(1/N_j)$；$\log(2N_j)=\log N_j+\log2$ 给出所示误差。未校准读数有相同 $B_\theta$，但系数为 $tA_\theta E e^{-t\psi(E)}$。这里没有套用上文未校准的交叉或扫频校准公式；每个不同相位都需要自己的第一矩归一化。
+
+所有界只依赖固定的 $m,\theta,\varepsilon,t,E_*$，不依赖 $\xi$、纵坐标或正权重。对自伴 $H_\xi$ 用有限维谱演算，算子误差范数由全能带上界控制；取 $\bigoplus_\xi\ell^2(O,\rho_\xi\pi)$ 时仍是同一上界。对概率读数以 $\rho$ 求和用支配收敛，对非负量用 Tonelli，故所有有符号重数副本都保留。实际零点、$t>0$ 时，系数算子的核恰为逐分量常数，包含所有静态 $\xi$ 函数。若条件谱隙趋零，就没有所有对比方向上的统一检测下界，也没有统一有界逆校准。
+
+### 强度匹配为何尚未选定物理钟 {#ou-original-prime-cluster-clock-choice}
+
+共同标量类外还有另一种均值为一的约定。$a_N\to a$ 保证 $\sup_{N\ge2}a_N<\infty$。取固定 $0<\eta<1/\sup_Na_N$，加入正操作漂移 $d_N=1-\eta a_N$，则保守指数为
+
+$$
+f_N^{\rm drift}(E)=d_NE+\eta\psi_N(E)=E-\eta G_N(E),
+\qquad (f_N^{\rm drift})'(0)=1.
+$$
+
+漂移贡献率 $d_Nr_\xi$ 的单指令，簇贡献微强度 $\eta a_Nr_\xi$；合计仍为 $r_\xi$，Palm 骨架仍为 $Q_\xi$。然而 $G_N=G+O(E^2N^{-1/2})$，故此钟的 $\log N/\sqrt N$ 增强共振完全抵消。强度匹配本身不能选出唯一钟或唯一共振系数。所选纯素数共同缩放保留原算术跳幅和相对率约定，在该约定下给出定量共振。
+
+于是，同一原生 $H_\xi$ 上已有完整有向字记录、普通带标记正性、精确微 Palm 校准与全源律恢复；原生时间的恢复使用了不同制备，种子反射与同时微事件又明确改变了反射和钟合同。物理上为何选这个钟、权重与增益，以及怎样把原生门作用映到实际圆弧体联络，仍是统一目标中的具体缺口。后面的有限扫频与实际闭路比较保持其各自已声明的图、相位与校准。
 
 ## 用有限正时钟扫频定位临界线零点 {#ou-actual-rh-resonance-scan}
 

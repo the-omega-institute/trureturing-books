@@ -381,6 +381,84 @@ $$
 
 The two half-width families belong to the retained logarithms and the periodic tail, respectively, and use separate indices. Every segment now follows a residue direction: after merging parallel segments, all directions belong to $d_2,\ldots,d_{11}$ in the old table, with zero coefficient for $d_1$. The common kernel correlates the actual coefficients; this remains an enclosure, without asserting independent variation.
 
+**Coupling residue errors through the same kernel (manual derivation).** The interval enclosure permits each residue coefficient to vary separately. At $J=1$, all twelve coefficients instead share one unknown function, so their errors can be coupled without changing the midpoint. Put
+
+$$
+\begin{aligned}
+B^-&=\mathcal L_NH_{12,L}^-,&
+B^+&=\mathcal U_NH_{12,L}^+,\\
+B^0&=\frac{B^-+B^+}{2},&
+D&=\frac{B^+-B^-}{2},\\
+V(x)&=\sum_{r=0}^{11}v_{1+r}x^r,&
+q&=\int_0^1V(x)\frac{K(x)}{P_{12}(x)}\,dx,\\
+\widehat q^{\mathrm{Lap}}&=\int_0^1V(x)B^0(x)\,dx.
+\end{aligned}
+$$
+
+The polynomial $D$ is nonnegative. For a partition $\mathcal P$ of $[0,1]$ into intervals $I_1,\ldots,I_m$ with rational endpoints, choose positive rational allocations $t_i$ with $\sum_i t_i=1$ and define
+
+$$
+\begin{aligned}
+\alpha_i&=\int_{I_i}D(x)\,dx,&
+C_i&=\alpha_i\int_{I_i}D(x)V(x)V(x)^{\top}\,dx,\\
+C_{\mathcal P}&=\sum_{i=1}^m\frac{C_i}{t_i},&
+e&=q-\widehat q^{\mathrm{Lap}},\\
+ee^{\top}&\preceq C_{\mathcal P}.
+\end{aligned}
+$$
+
+To prove the matrix inequality, write $K/P_{12}-B^0=D\xi$ with $|\xi|\le1$, choosing $\xi=0$ wherever $D=0$, and set $e_i=\int_{I_i}VD\xi$. For any real vector $y$, weighted Cauchy gives
+
+$$
+\begin{aligned}
+(y^{\top}e_i)^2&\le\alpha_i\int_{I_i}D(x)(y^{\top}V(x))^2\,dx
+                     =y^{\top}C_iy,\\
+(y^{\top}e)^2&\le\sum_i\frac{(y^{\top}e_i)^2}{t_i}
+                     \le y^{\top}C_{\mathcal P}y.
+\end{aligned}
+$$
+
+Thus the same shared error is bounded in every direction. Every $C_i$ and $C_{\mathcal P}$ is rational and positive semidefinite; the integrals are polynomial moments. A panel with zero error width causes no difficulty. For every rational positive semidefinite matrix $W$, taking the trace gives $e^{\top}We\le\operatorname{tr}(WC_{\mathcal P})$. In particular,
+
+$$
+\mathcal H_M:=\operatorname{tr}(\mathsf J_MC_{\mathcal P}),\qquad
+ e^{\top}\mathsf J_Me\le\mathcal H_M.
+$$
+
+After preparing the six distinct entries of $C_{\mathcal P}$, this alternative budget needs one matrix trace for each Gram update. It is an upper bound, not the exact maximum over the shared-error set. Neither a single panel nor arbitrary allocations must improve the interval certificate; retain the smaller certified bound.
+
+A concrete comparison uses $N=L=0$ and the actual $\mathsf J_4$ displayed in [@ex-appm-nyman-spatial-four-generators]. Here
+
+$$
+D(x)=\frac{12-2x-x^2-\cdots-x^{11}}{48}.
+$$
+
+Split the integral into four panels. The following rational square-root majorants satisfy $\operatorname{tr}(\mathsf J_4C_i)<s_i^2$, as direct polynomial integration shows:
+
+| $i$ | $I_i$ | $s_i$ |
+| --- | --- | --- |
+| $1$ | $[0,1/4]$ | $90/1000$ |
+| $2$ | $[1/4,1/2]$ | $107/1000$ |
+| $3$ | $[1/2,3/4]$ | $157/1000$ |
+| $4$ | $[3/4,1]$ | $187/1000$ |
+
+Freeze $t_i=s_i/(\sum_j s_j)$, namely $(t_1,t_2,t_3,t_4)=(90,107,157,187)/541$. The interval certificate and the shared-kernel certificate then satisfy
+
+$$
+\begin{aligned}
+\mathcal H_4
+ &<\left(\frac{541}{1000}\right)^2
+   =\frac{292681}{1000000}<\frac3{10}\\
+ &<\frac{3365097145805036581}{10805126043814502400}
+   =\mathcal E_4^{\mathrm{Lap}}.
+\end{aligned}
+$$
+
+The interval maximum is attained at the vertex exposed by $n=(1,3,-3)$. Both budgets use exactly the same $\widehat q^{\mathrm{Lap}}$ and Gram inverse. The shared-kernel trace itself is approximately $0.29061547$, rounded to eight decimal places. The single-panel trace exceeds $2/5$, and allocating $t_i=1/4$ also gives a larger value than $\mathcal E_4^{\mathrm{Lap}}$: the improvement depends on preserving the local correlations and choosing the allocations. None of these values is the actual anchor error.
+
+
+The [exact shared-kernel maximization](appendix-m-nyman-kernel-positivity.md) retains the correlations of the function error: coefficient positivity suffices for $K=4,5$, while $K=6$ requires proving positivity of the kernel itself. The vertex table below still concerns the three-dimensional interval enclosure.
+
 **One fewer normal plane leaves thirty-one energy comparisons.** Delete $d_1^\perp$ from the old arrangement. The other planes restrict to seven distinct lines in that plane: their last two normal coordinates follow $(1,0),(0,1),(4,3),(8,3),(4,9),(2,3),(8,9)$. Seven central lines have $14$ regions. Adding a plane creates as many regions as its restriction arrangement has, so deletion leaves $76-14=62$ regions, or $31$ antipodal pairs. A direct count gives the same result: the new arrangement has $18$ intersection axes, of which $9,6,3$ belong to $2,3,4$ planes, respectively, hence $2+2[9+2\cdot6+3\cdot3]=62$ regions. Apply the next section's normal construction to $d_2,\ldots,d_{11}$ alone to obtain at most $31$ energy values; vanishing coefficients remain allowed. The old $38$-entry table also remains valid, with extra candidates.
 
 ## M.6.2 Enumerating every vertex through normal planes
@@ -562,6 +640,41 @@ $$
 $$
 
 For any fixed positive rational tolerance $\eta$, increase $N,L$ until the right side is strictly below $\eta^2$. This supplies a positive margin at $M_0=4$; then fix that anchor and use the existing Gram-cutoff budget to ensure finite stopping. Anchor precision now converges at a fixed cell cutoff. Comparing this scheme with centering changes both the midpoint and the error set, so the old solve energy cannot be reused, and enclosure energy is not the actual error.
+
+For the shared-kernel alternative at $J=1$, also freeze the rational partition and positive allocations. Since $C_{\mathcal P}\succeq0$ is fixed, inverse order makes $\mathcal H_M$ nonincreasing, and it converges to $\operatorname{tr}(A^{-1}C_{\mathcal P})$. Define
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{shared}}
+ &:=\min\{\mathcal E_M^{\mathrm{Lap}},\mathcal H_M\},&
+\mathcal S_M^{\mathrm{shared}}
+ &:=\mathcal E_M^{\mathrm{shared}}+\vartheta_M\mathcal F_M,\\
+\mathcal E_M^{\mathrm{shared}}
+ &\downarrow\min\{\mathcal E_\infty^{\mathrm{Lap}},
+                    \operatorname{tr}(A^{-1}C_{\mathcal P})\},&
+\mathcal S_M^{\mathrm{shared}}
+ &\downarrow\mathcal E_\infty^{\mathrm{shared}}.
+\end{aligned}
+$$
+
+Here $\mathcal E_\infty^{\mathrm{shared}}$ denotes the minimum in the preceding line. Both energy bounds control the same actual anchor error, so the energy splitting and finite-stopping argument apply with $\mathcal E_M^{\mathrm{shared}}$ in place of $\mathcal E_M^{\mathrm{sp}}$. Use the same formula for the Gram cutoff with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{shared}}>0$. The limiting value is a certified upper bound, not necessarily the actual energy or the exact shared-error maximum. The original precision guarantee still applies because the minimum cannot exceed $\mathcal E_M^{\mathrm{Lap}}$. Altering $N,L$ changes the midpoint and requires recomputing $\mathcal F_M$; changing the partition or allocations also requires fixing the new data before invoking monotonicity.
+
+
+For the same fixed $D$, the [exact positive-kernel maximum](appendix-m-nyman-kernel-positivity.md#sec-appm-nyman-k4-kernel) $\mathcal K_{D,M}$ is no greater than either previous budget: the interval enclosure contains $\mathcal C_D$, and the panel matrix bound applies to every member of $\mathcal C_D$. Replace the fixed first-cutoff cap by the current maximum and define
+
+$$
+\begin{aligned}
+\mathcal E_M^{\mathrm{pos}}
+ &:=\mathcal K_{D,M},&
+\mathcal S_M^{\mathrm{pos}}
+ &:=\mathcal E_M^{\mathrm{pos}}+\vartheta_M\mathcal F_M,\\
+\mathcal S_M^{\mathrm{pos}}
+ &\downarrow b_D^{\top}A^{-1}b_D.
+\end{aligned}
+$$
+
+With the anchor fixed, inverse order makes $\mathcal K_{D,M}$ nonincreasing, and $A_M\to A$ gives its stated limit. Use the same finite-stopping formula with $\Delta_0=\eta^2-\mathcal E_{M_0}^{\mathrm{pos}}>0$. The limiting anchor term is the exact maximum over $\mathcal C_D$ in the $A^{-1}$ energy; it need not be the actual error. As $N,L\to\infty$, $\int_0^1D\,dx\to0$, so the five nonnegative moments and $\mathcal K_D$ tend to zero, eventually providing a positive anchor margin for every positive tolerance. After changing precision, recompute the midpoint and $\mathcal F_M$, then fix the data before using the stopping formula.
+
 
 ::: {.example #ex-appm-nyman-spatial-four-generators title="Tail enclosures for the same Gram matrix (Manual derivation)"}
 Take $J=2$, $m_1=49/72$, and $h_1=1/72$. The positive logarithm series gives $2/3\le\log2\le25/36$, validating these parameters. Only the three tail coordinate segments and one logarithm segment are nonzero, giving exactly $14$ geometric vertices, or $7$ antipodal pairs. The actual matrix and maximum are
