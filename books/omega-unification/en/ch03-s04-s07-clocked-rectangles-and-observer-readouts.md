@@ -30,6 +30,32 @@ $$
 
 Take a smooth test function $\varphi$ compactly supported inside the positive half-line and substitute $h(z)=\int\varphi(s)e^{izs}\,ds$. The differential operator first cancels the Poisson denominator. The pole terms give $2\cosh(s/2)$, the digamma integral gives $-e^{-s/2}/(1-e^{-2s})$, and the angular-frequency convention places one atom at $\log m$ for every positive prime power. Terms supported at the origin vanish on these tests. [Carneiro & Milinovich, Lemma 2.2](https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2023/files_CTF-2023/05-Carneiro-Milinovich.pdf)
 
+Summability of the Poisson weights makes $F_\eta$ continuous. Integrating locally across a prime-power position $s_0=\log m$ gives $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$. The response is smooth between adjacent atoms. An ideal continuous aspect-ratio scan reaches exactly the interior prime powers with $0<\log m<L$. For the derivative with respect to $r$, each jump acquires the factor $2L(1-r^2)/(1+r^2)^2$. When $L\leq\log2$ there is no interior prime-power jump. The resolution of a continuous scan and the noise of repeated measurements require separate observational specifications.
+
+`ARGUED` The available scan range at finite lap count can also be calibrated. Use $q_+$ and put $h=T/(2KN)>0$. The constraint is $\cos a\cos b=e^{-h}$ and the cumulative integral has magnitude $2Na\sin b$. As $a$ runs from zero to $\arccos(e^{-h})$, $b$ decreases to zero. The objective vanishes at both endpoints and has a unique interior maximum satisfying
+
+$$
+\tan^2 b=a\tan a,\qquad
+a=\sqrt h\,(1+O(h^2)),\quad
+b=\sqrt h\,(1-h/6+O(h^2)).
+$$
+
+Differentiating the constraint gives $\tan a\,da+\tan b\,db=0$. In the stationarity equation the left side $e^{2h}\cos^2 a-1$ strictly decreases and the right side $a\tan a$ strictly increases, giving a unique crossing. Also $\tan a>a$, so the maximizing shape has $a>b$. Expansion of the stationarity equation and $-\log(\cos a\cos b)=h$ at zero gives the displayed coefficients. For $q_-$ exchange the sides. The optimum aspect ratio at finite lap count tends to one as $h$ shrinks.
+
+The greatest positive lag is therefore $L_N=L[1-h/3+O(h^2)]$, strictly less than $L$. From the degenerate rectangle to the stationary point the continuous scan covers $(0,L_N]$. Every fixed prime power with $\log m<L$ eventually admits interior measurements with finitely many laps. A prime power exactly at the limiting boundary cannot be bracketed on both sides by interior samples to measure its slope jump.
+
+`ARGUED` Three samples inside the available finite-lap range can test the slope jump. Take $0<s-d<s+d<L_N$ and put $W_d(x)=\sinh(\eta(d-|x|))/\eta$ for $|x|\leq d$, extending it by zero. Write $B(y)=2\cosh(y/2)-e^{-y/2}/(1-e^{-2y})$. Local integration of the explicit formula against this window gives
+
+$$
+\frac Z\eta\big[F_\eta(s+d)+F_\eta(s-d)-2\cosh(\eta d)F_\eta(s)\big]
++\int_{-d}^{d} W_d(x)B(s+x)\,dx
+=\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,W_d(\log m-s).
+$$
+
+On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh(\eta d),1$, which yield exactly the three samples. When the window contains no prime-power position the background-corrected statistic vanishes. When the center $s=\log m$ isolates one prime power, it is $(\Lambda(m)/\sqrt m)\sinh(\eta d)/\eta$.
+
+Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
+
 <a id="ou-native-rh-area-cosine-inversion"></a>
 
 **Can a zero-weighted cosine recover the legs of a right triangle?** `MODEL` On the unit Bloch sphere take two short arcs of lengths $0<a,b<\pi/2$ meeting at right angles. Compare the endpoint rays by the §38.18 rule and set $q=2\kappa_{\rm ray}-1=\cos a\cos b$. This is the ray comparison used by the 64-gate readout, with gate addresses $11$ and $2$ furnishing calibrated coordinate references. Let $E$ be the unsigned spherical excess, so the magnitude of the Hopf fiber phase around the closed triangle is $\theta=E/2$. The instrument converts the principal angle $\theta$ to a real delay $s=g\theta$ at known gain $g>0$, then probes it with the selected zeta ordinates. This gain is a separate instrument calibration. For a single positive ordinate $\gamma$, the reading $\cos(\gamma s)$ decreases strictly on $[0,\pi/\gamma]$ and the principal arccosine recovers $s$ there. For nonnegative weights on a finite band $0<\gamma\le H$, each active cosine decreases on $[0,\pi/H]$, so their normalized mean does as well. [Native ray comparison and gate addresses](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#square-ou-four-clock-branches-native-readouts)
@@ -63,35 +89,9 @@ Register $42=2\cdot3\cdot7$ is $(++-\mid+--)$. Three repetitions visit the spino
 
 If $p$ is obtained by normalizing a nonzero rational quaternion, all gate words preserve this property and their Hopf directions are rational unit vectors. Write such a direction $(x,y,z)/d$ in least common denominator form. An even $d$ would force all three numerators even by reducing $x^2+y^2+z^2=d^2$ modulo four. Every pairwise dot product thus has odd reduced denominator, excluding $q=1/4$ from each such preparation. Across variable inputs this exclusion has zero uniform separation. From $p=(1+ri)/\sqrt{1+r^2}$ the gate $(+++\mid+++)$ gives a direction with dot product $(1-r^2)/(1+r^2)$ against the original. Rational $r$ tending to $\sqrt{3/5}$ approach the target, and the irrational ratio itself attains $1/4$. This construction realizes the endpoint reading alone.
 
-Summability of the Poisson weights makes $F_\eta$ continuous. Integrating locally across a prime-power position $s_0=\log m$ gives $F_\eta'(s_0+)-F_\eta'(s_0-)=(\eta/Z)\Lambda(m)/\sqrt m$. The response is smooth between adjacent atoms. An ideal continuous aspect-ratio scan reaches exactly the interior prime powers with $0<\log m<L$. For the derivative with respect to $r$, each jump acquires the factor $2L(1-r^2)/(1+r^2)^2$. When $L\leq\log2$ there is no interior prime-power jump. The resolution of a continuous scan and the noise of repeated measurements require separate observational specifications.
-
-`ARGUED` The available scan range at finite lap count can also be calibrated. Use $q_+$ and put $h=T/(2KN)>0$. The constraint is $\cos a\cos b=e^{-h}$ and the cumulative integral has magnitude $2Na\sin b$. As $a$ runs from zero to $\arccos(e^{-h})$, $b$ decreases to zero. The objective vanishes at both endpoints and has a unique interior maximum satisfying
-
-$$
-\tan^2 b=a\tan a,\qquad
-a=\sqrt h\,(1+O(h^2)),\quad
-b=\sqrt h\,(1-h/6+O(h^2)).
-$$
-
-Differentiating the constraint gives $\tan a\,da+\tan b\,db=0$. In the stationarity equation the left side $e^{2h}\cos^2 a-1$ strictly decreases and the right side $a\tan a$ strictly increases, giving a unique crossing. Also $\tan a>a$, so the maximizing shape has $a>b$. Expansion of the stationarity equation and $-\log(\cos a\cos b)=h$ at zero gives the displayed coefficients. For $q_-$ exchange the sides. The optimum aspect ratio at finite lap count tends to one as $h$ shrinks.
-
-The greatest positive lag is therefore $L_N=L[1-h/3+O(h^2)]$, strictly less than $L$. From the degenerate rectangle to the stationary point the continuous scan covers $(0,L_N]$. Every fixed prime power with $\log m<L$ eventually admits interior measurements with finitely many laps. A prime power exactly at the limiting boundary cannot be bracketed on both sides by interior samples to measure its slope jump.
-
-`ARGUED` Three samples inside the available finite-lap range can test the slope jump. Take $0<s-d<s+d<L_N$ and put $W_d(x)=\sinh(\eta(d-|x|))/\eta$ for $|x|\leq d$, extending it by zero. Write $B(y)=2\cosh(y/2)-e^{-y/2}/(1-e^{-2y})$. Local integration of the explicit formula against this window gives
-
-$$
-\frac Z\eta\big[F_\eta(s+d)+F_\eta(s-d)-2\cosh(\eta d)F_\eta(s)\big]
-+\int_{-d}^{d} W_d(x)B(s+x)\,dx
-=\sum_{m\ge2}\frac{\Lambda(m)}{\sqrt m}\,W_d(\log m-s).
-$$
-
-On integration by parts the jumps of the window slope at $-d,0,d$ are $1,-2\cosh(\eta d),1$, which yield exactly the three samples. When the window contains no prime-power position the background-corrected statistic vanishes. When the center $s=\log m$ isolates one prime power, it is $(\Lambda(m)/\sqrt m)\sinh(\eta d)/\eta$.
-
-Suppose each real sample has absolute error at most $\delta$, with calibrated gain, $Z$, and background integral. The statistic's error is bounded by $(2Z/\eta)[1+\cosh(\eta d)]\delta$. The error intervals for an empty window and a centered single atom are strictly separated when $\delta<\Lambda(m)\tanh(\eta d/2)/(4Z\sqrt m)$. This is the threshold for this statistic when the three errors may independently take either sign. A finite experiment also requires realizing the prescribed lags for the three samples.
-
 **Moving the window centers to cancel the leading zero-cutoff bias (written argument, `ARGUED`).** If both neighboring prime-power addresses $\log8=a$ and $\log9=b$ are accessible, the frequency windows can move with the height cutoff. Put $B=b-a$ and take $m=2,4$. The profiles are $F_2(z)=1-|z|$ for $|z|\le1$, $F_4(z)=1-6z^2+6|z|^3$ for $|z|\le1/2$, and $F_4(z)=2(1-|z|)^3$ for $1/2\le|z|\le1$, vanishing outside their support. They are the densities of averages of $m$ independent uniform variables on $[-1,1]$, divided by their peak values $p_m(0)$, with $p_2(0)=1,\ p_4(0)=4/3$. Their real even zero tests are $h_{m,c}(t)=B\operatorname{sinc}^m(Bt/m)\cos(ct)/(\pi p_m(0))$, with $\operatorname{sinc}(x)=\sin(x)/x$ extended continuously at zero. In the angular-frequency convention the Fourier transform is $F_m((u-c)/B)+F_m((u+c)/B)$.
 
-Retain classical RH and a right-closed height cutoff, counting multiplicities. Write $\mathcal B(u)=2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$. The same explicit formula gives the background-calibrated reading
+By the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), every nontrivial zero of $\zeta$ has real part $1/2$. Include all positive ordinates up to and including the cutoff height, with multiplicity. Write $\mathcal B(u)=2\cosh(u/2)-e^{-u/2}/(1-e^{-2u})$. The same explicit formula gives the background-calibrated reading
 
 $$
 Y_{m,H}(c)=\int F_m((u-c)/B)\mathcal B(u)\,du

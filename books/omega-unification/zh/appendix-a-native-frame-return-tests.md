@@ -326,6 +326,55 @@ $$
 
 在六素数调度中，先按地址分别估计原表的 64 项，再把六个补测门派到第二次曝光的六个不同地址。两次曝光若都具备上面的深度一频率覆盖，则充分高的截断下每个所需地址均出现。每个地址单独取平均就保留上式的误差界。冻结的经典 RH 与书中的平滑、余项估计提供地址覆盖，原生门的测量数下界和稳定性来自标定后的有限输运模型。
 
+### 带符号端点的标定误差 {#ou-native-squared-trace-endpoint-error}
+
+在同一标定标架中，记录带符号的单位端点 $q,q'$，令 $W(x)=\overline{q'}xq$。实际输运 $T(x)=ax\bar b$ 的端点残差 $\|Tq-q'\|$ 恰等于 $\|b-Wa\|$，因为 $Tq-q'=q'(Wa-b)\bar b$。精确端点给出 $b=Wa$。如果两种旋子射线对具有相同的原始平方迹表，左投影差 $X=aa^{\mathsf T}-cc^{\mathsf T}$ 及右投影差 $WXW^{\mathsf T}$ 都是对角矩阵。若 $X\ne0$，无迹与秩至多为二迫使 $X=\lambda(E_{ii}-E_{jj})$，其中 $E_{ii}=e_i e_i^{\mathsf T}$。右矩阵中两个不同非零特征值的特征线就是 $We_i,We_j$，故两者都须是坐标轴。
+
+记 $\gamma_W=\min_{i<j}\|\operatorname{off}(W(E_{ii}-E_{jj})W^{\mathsf T})\|_F$。当 $W$ 把至多一条输入轴送到坐标轴时，$\gamma_W>0$，精确端点与原表便确定带符号输运。一般地，若有 $r$ 条这样的轴，最坏需要 $\max(0,r-1)$ 项原生补测。所有 $r$ 个坐标轴候选共享一张初表，每次原生补测至多挑出其中一个，而逐个检验左轴可排除到只剩一个。对恰有两个非零坐标的射线，初表至多留下交换坐标平方的两个候选，且出现歧义须有两条映到坐标轴的支撑轴。一个左轴读数即可区分它们，右侧选用原表中一个正边际作归一化。
+
+对两个候选 $T(x)=ax\bar b$ 与 $S(x)=cx\bar d$，把两个端点残差相加记为 $\rho=\|Tq-q'\|+\|Sq-q'\|$。记 $s=\|\operatorname{off}(aa^{\mathsf T}-cc^{\mathsf T})\|_F$，$t=\|\operatorname{off}(bb^{\mathsf T}-dd^{\mathsf T})\|_F$，两者可由初表的边际差得到。单位向量投影的差满足 $\|uu^{\mathsf T}-vv^{\mathsf T}\|_F\le\sqrt2\|u-v\|$，故 $\|\operatorname{off}(WXW^{\mathsf T})\|_F\le t+\sqrt2\rho$。当 $\gamma_W>0$ 时，
+$$
+\|X\|_F\le\sqrt3\,s+\frac{\sqrt2}{\gamma_W}(t+\sqrt3\,s+\sqrt2\rho),
+\qquad
+\|T-S\|_F\le2\|X\|_F+2\rho .
+$$
+取 $X$ 中绝对值最大的两个对角项，保留它们的半差，写成 $D_0=(X_{ii}-X_{jj})(E_{ii}-E_{jj})/2$。在 $X$ 的核中取两个正交单位向量，对角矩阵在这两个方向上的平方和至多为 $s^2$，而其下界为最小的两个对角项的平方和。因此无迹条件给出 $\|X-D_0\|_F\le\sqrt3s$，把 $D_0$ 送入 $W$ 后使用 $\gamma_W$ 即得第一式。第二式把两张输运各自与右旋子为 $Wa,Wc$ 的输运比较。两次替换的误差之和为 $2\rho$，替换后的输运距离由双侧迹公式恰给出 $2\|X\|_F$。
+
+若候选初表的逐项差至多为 $\epsilon$，半行和、半列和的差至多为 $4\epsilon$，Walsh 正交性给出 $s,t\le8\sqrt2\,\epsilon$。在精确端点下，取达到 $\gamma_W$ 的坐标轴对，有 $s=0,t=\gamma_W$，输运距离为 $2\sqrt2$，而两张归一化平方迹表的逐项差的均方根为 $\gamma_W/(8\sqrt2)$。所以标定接近 $\gamma_W=0$ 时，逆向误差放大可达 $32/\gamma_W$。对于同一对旋子射线的两个输运符号，两个端点残差的平方和为 $4$。每个候选的端点残差上限小于 $\sqrt2$ 时，至多一个符号可行，垂直端点给出等号情形。上述估计属于同一标架中的有限模型，冻结的经典 RH 及平滑与余项估计用于六素数地址覆盖。
+
+### 六素数频率的一阶校正 {#ou-native-prime-frequency-calibration}
+
+当仪器为每个地址保留加权矩时，可以用素数项校正原表的频率偏差。取 $0<\gamma\le H$ 的正零点纵坐标，按解析重数均匀取样，令 $N(H)$ 为总重数。采用 [D.8 的独立相位偏移](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-repeated-arc-parity)。对每个 $p\in\{2,3,5,7,11,13\}$，在 $\gamma\log p/(2\pi)$ 上加一个独立偏移，偏移的圆周密度为 $1+\cos(2\pi v)$，再取余弦符号。给定 $\gamma$ 时，地址 $\omega=(\omega_p)_p$ 的概率恰为
+$$
+2^{-6}\prod_p\left(1+\frac{2}{\pi}\omega_p\cos(\gamma\log p)\right).
+$$
+这是把密度沿两个半圆积分后相乘的结果。展开乘积，频率由素数指数 $m_p\in\{-1,0,1\}$ 编码。单个非零指数给出 $\pm\log p$。多个非零指数给出的有理数频率既非零也不对应素数幂，因为素因子分解唯一。冻结的经典 RH 将 [尖截断 Landau 和式](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) 转成纯相位平均。记 $L_H=H/(2\pi N(H))$，则 $\cos(\gamma\log p)$ 的平均为 $-L_H\log p/\sqrt p$ 加一个 $O(\log^2(3H)/N(H))$ 余项。所有混合项都只有同阶余项。于是地址概率 $P_H$ 满足
+$$
+64P_H(\omega)=w_\omega+O\!\left(\frac{\log^2(3H)}{N(H)}\right),\qquad
+w_\omega=1-\sum_p\omega_p\beta_p,\qquad
+\beta_p=\frac{2L_H}{\pi}\frac{\log p}{\sqrt p}.
+$$
+余项对全部地址一致。充分大的 $H$ 下，$w_\omega\ge1/2$。若记录 $Y_\omega$ 是加权矩 $64P_H(\omega)K_\omega$ 的观测值，逐项误差至多为 $\eta$，令 $R_H=\max_\omega|64P_H(\omega)-w_\omega|$。由于 $0\le K_\omega\le1$，逐项除以 $w_\omega$ 后，与真实平方迹的误差至多为 $2(\eta+R_H)$。任何两张同样符合这个校正误差预算的候选表相差至多 $4(\eta+R_H)$。将这个量作为上一节的 $\epsilon$，就把算术截断余项和记录误差一并传给端点恢复界。若逐地址的频数与条件平均值都单独记录，条件平均直接读出该地址的平方迹。
+
+恒等输运的平方迹恒为 $1/16$。直接把无测量误差的加权矩作半行和，其关于左侧素数符号 $\omega_p$ 的 Walsh 系数为 $-\beta_p/4+O(R_H)$。右侧的半列和同理。这给出未校正读数的 $1/\log H$ 阶偏差。校正后的算术项为 $O(\log^2(3H)/N(H))$，与同一标定标架中的有限四元数误差界相接。
+
+### 互补地址的有限样本界 {#ou-native-paired-sample-bound}
+
+每次独立抽取一个零点及其六个偏移，得到地址 $A$，然后对同一标定输运分别制备 $A,-A$。记 $Q_\omega=P_H(\omega)+P_H(-\omega)$ 为每次试验访问地址 $\omega$ 的概率。等权互补把每个 Walsh 字符乘以 $(1+(-1)^{|S|})/2$，消去上一节的全部单素数首项。因此
+$$
+B_H=\max_\omega|32Q_\omega-1|=O\!\left(\frac{\log^2(3H)}{N(H)}\right).
+$$
+这里的算术输入沿用冻结的经典 RH 与尖截断 Landau 余项。令 $Q_*=\min_\omega Q_\omega$，当 $B_H<1$ 时有 $Q_*\ge(1-B_H)/32$。
+
+设各试验在给定地址时独立产生取值于 $[0,1]$ 的读数，条件均值为相应的归一化平方迹 $K_\omega$。同一次试验的两个读数可相关。做 $n$ 次试验后，对每个地址分别取条件样本平均 $\widehat K_\omega$。访问次数 $M_\omega$ 服从 $\operatorname{Bin}(n,Q_\omega)$，给定地址序列后，访问该地址的读数仍跨试验独立。计入地址未访问的情形，Hoeffding 不等式与二项式矩公式给出
+$$
+\Pr\bigl(\text{有地址缺失或逐项误差超过 }\varepsilon\bigr)
+\le128\left[1-Q_*(1-e^{-2\varepsilon^2})\right]^n .
+$$
+具体地，条件失败概率至多为 $2e^{-2M_\omega\varepsilon^2}$，包括 $M_\omega=0$ 时，再把该式按 $M_\omega$ 取平均并对 64 个地址求和。因此 $n\ge\log(128/\alpha)/[Q_*(1-e^{-2\varepsilon^2})]$ 足以把总失败概率压到 $\alpha$。每次试验消耗两次制备。频率偏差进入访问次数，条件平均值的期望由 $K_\omega$ 给定。两张均符合逐项误差 $\varepsilon$ 的候选表相差至多 $2\varepsilon$，可用上一节的端点界控制输运误差。
+
+若每个地址返回独立的伯努利读数，试验次数对小标定间隔的依赖可达 $\gamma_W^{-2}$。取精确端点标定 $W$ 趋于恒等，沿用使 $\gamma_W>0$ 取最小值的坐标轴对。两种输运相距 $2\sqrt2$，其表差满足 $\sum_\omega(K_\omega-K'_\omega)^2=\gamma_W^2/2$。充分接近恒等时两张表的各项均在 $[1/32,1/8]$，因而逐地址的伯努利相对熵至多为 $(256/7)(K_\omega-K'_\omega)^2$，由 $\log x\le x-1$ 得到。对已记录地址及两项读数使用相对熵链式法则，每次试验的相对熵至多为 $4(1+B_H)\gamma_W^2/7$。要在两种输运下均以至少 $3/4$ 的概率分辨它们，两个 $n$ 试验分布的全变差距离须至少为 $1/2$。由 Pinsker 不等式，$n\ge7/[8(1+B_H)\gamma_W^2]$。在固定置信度和有正下界的地址覆盖下，取逐项精度为 $\gamma_W$ 的固定小倍数，上界也给出同样的平方反比量级。
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
