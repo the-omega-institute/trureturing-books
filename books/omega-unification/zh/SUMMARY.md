@@ -45,6 +45,7 @@
 - [第十四章 六百二十四内部通道、局部记忆秩与反演辨识极限](ch14-624-channels-and-memory-rank.md)
 - [第十五章 四问全景总账、五重结构张力与第一性原理未解路线](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
+    - [同一个零点制备种子和门址](ch15-s05-s01-one-zero-gate-and-seed.md)
 
 # 终章与附录
 
