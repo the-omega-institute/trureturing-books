@@ -190,7 +190,17 @@ $$
 
 在 $v_j<U$ 时，分量过程本身也在 $(U/v_j)^s$ 尺度上按 Skorokhod $J_1$ 拓扑收敛。采用右卷积坐标，令 $K$ 为严格较强地址生成的子群。较强步在各陪集内游走，以至少常数倍 $(C/U)^s$ 的速率混匀，其中 $C$ 是最小的较强重叠。这来自生成树与谱下界 $-1/2$。临界增量在独立 Bernoulli 时刻出现，每步概率渐近于 $(v_j/U)^s$ 的某个正倍数。较弱步在任何有界缩放步数区间内消失。将每个临界增量在当前陪集的均匀律上平均，得到生成元为 $-L_j|_{K_{j-1}}/m_U$ 的连续时间极限，此处限制表示压缩。几何等待时间趋于对应的泊松到达时间。在有界缩放区间，混匀误差的概率由临界速率除以较强混匀速率控制。固定非自由起点的稳定子通过共轭保持较强子群及临界权，生成元故可下降到实际轨道的分量图，各分量按所含状态数加权。
 
-固定正标定 $s=\kappa\gamma$，沿无界的正零点纵坐标取纯幂模型时，重叠层 $v_j$ 的缩放地址时间为 $\exp[\kappa\gamma\log(U/v_j)]$。`D5.S3.Zeros.GRH` 中的冻结定理 `riemannHypothesis` 给出零点的临界线位置。[临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+固定正标定 $s=\kappa\gamma$，沿无界的正零点纵坐标取纯幂模型时，重叠层 $v_j$ 的缩放地址时间为 $\exp[\kappa\gamma\log(U/v_j)]$。`D5.S3.Zeros.GRH` 中的冻结定理 `riemannHypothesis` 给出零点的临界线位置。[临界线冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 反足接通阈值给出精确的回返曲线。[三个谱带的比较](appendix-h-native-reflection-and-elapsed-time.md#ou-boundary-native-acute-three-bands)
+
+在同一固定轨道上，完整 Poisson 持久标记混合将这些指数分层变成可测的慢松弛。取 Poisson 宽度 $a>0$、中心 $u$ 和固定正增益 $\kappa$，保留固定有限正权 $w$，令 $d=n_0$、$b_j=\log(U/v_j)$。原历元准备的隐藏标记回返超额 $E_n$ 满足
+
+$$
+E_n=C_O\frac{\log\log n}{\log n}
++o\!\left(\frac{\log\log n}{\log n}\right),\qquad
+C_O=\frac{a\kappa}{\pi Z_a(u)d}\sum_j(n_{j-1}-n_j)b_j.
+$$
+
+这是 `ARGUED` 推导：$C_O>0$ 恰在顶层图不连通时成立；顶层连通则历元回返一致指数衰减。[完整尾部、混合极限与原生实例的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation)保留原 Poisson 归一化与所有地址。在[同一源保持钟的 Abel 回返](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-held-abel-return)中，分量准备保留 $C_O$，原 Palm 准备乘 $\tau_{\min}/\bar m_O$，其中 $\tau_{\min}=-\log U$，$\bar m_O$ 是原 Poisson 标记律下的平均单步时长；该时间平均结论不宣称逐点锐速率。
 
 ### 边界注册与原生平稳观测 {#ou-boundary-native-observation}
 
@@ -437,6 +447,8 @@ $$
 两事件均由紧邻的完整射线恢复，无需地址标签；片段本身确定所用轨道及 $t_*$。假如射线序列为 $m$ 阶 Markov，给定任一长至少 $m$ 个状态的片段后，下一射线与更早过去应条件独立，令上式为零，矛盾。取单个当前射线时 $\pi_h=p$，已否定一阶闭合。因此“每个历元射线与标记独立，故将先验平均核逐步相乘就得到原持久路径律”这一推论为假；先验平均只给出平稳单时刻条件转移。
 
 在有理高度律上，每个非例外射线及合法有限片段都有正质量，所以这是原准备的实际失败。在实 Haar 乘积律上，同一分解对几乎每个当前射线及其条件合法片段成立，有限例外集为零测。全部无限标记和由 $0\le r_z\le1$ 控制。$\mathcal E$ 上条件核完全相同，盲集上的射线过程确为 Markov。此非 Markov 结论使用指定平稳可逆乘积准备；已知固定标记，或标记本来由可见不变轨道确定的其他准备，均有不同条件，不能由此排除。
+
+上述路径记忆还可由两个短跳跃窗定量读出。在下面的平稳源保持准备中，固定轨道并取 $0<h<\tau_{\min}$，完整射线给 $J_h(t)=\mathbf1\{X(t+h)\ne X(t)\}$；其长期 Cesàro 协方差恰为 $h^2\operatorname{Var}_\alpha(1/m_{\kappa\lambda})$。[有限窗观测的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-window-memory)分别采用此处规定的分量时间标记律与原 Palm 时间标记律。源状态回返的松弛与这种持久路径记忆因此可以同时成立。
 
 ### 原始钟的平稳准备与历元 Palm 律 {#ou-native-raw-clock-preparations}
 
@@ -894,20 +906,7 @@ $$
 
 偶数 $k\ge6$ 时，有理配对实验可逼近该下确界。将半圆以有理中间方向和精确对跖终点划分为 $k/2$ 段趋于 $2\pi/k$ 的圆弧，再分别采用第二半圆的两个方向。两条路径始终保持相反的符号读数且时钟逼近上式下界。继续有理细分时，累计对数钟可趋于零，相干符号差与真实长度 $2\pi f_0$ 始终固定。事实上沿原弧细分、最大角长为 $\epsilon\le1/2$ 时有 $\tau\le\epsilon\sum_j\theta_j$。有限边列表是此对数时钟协议的一部分，每段仍满足独立给定的弧长速率律。若要在细分后的路径上定义连续时间符号观测，需要控制采样的时间律，例如水平扩散构造中的二次变差时间。
 
-## 普通有理法线标架上的加强整数间隙 {#ou-registered-normal-integer-gap}
-
-`ARGUED` 在三个普通有理标架注册中使用公共正分母 $D$。每个整数法线为 $a=(Y-X,b)$，其中 $X,Y$ 为正整数，$X^2+Y^2=D^2$，二维或三维横向坐标满足 $b\cdot b=(X+Y)^2$。该法线模平方为 $N=2D^2$。对互异且两两锐角的法线顶点 $a,b_0,c$，令 $U=a\cdot b_0$、$V=b_0\cdot c$、$W=a\cdot c$、$P=UV$、$R=NW$。折行减直达的法线钟差精确为 $\log(R/P)$。三个整数重叠均介于 1 与 $N-1$ 之间。
-
-一般整数壳上的形式化混合 Gram 间隙允许极值构型 $U=V=N-1,W=N-2$。普通圆弧体标架排除此构型。所有注册法线的第一坐标与 $D$ 同奇偶。若极值构型成立，则 $a-b_0$ 与 $c-b_0$ 的模平方均为二，互点积为零。由奇偶性，两者第一坐标为零。至多三维横向空间中，两个各有两个 $\pm1$ 分量的正交向量必有相同支撑。经有符号坐标置换可写为 $(1,1,0),(1,-1,0)$。等模长条件迫使 $b_0$ 的相应两个横向坐标为 $(-1,0)$。其剩余横向坐标若为 $z$，则整数横向长度 $m=X+Y$ 满足 $m^2-z^2=1$。因式分解迫使 $m=1$，与 $m>D$ 矛盾。
-
-令 $t=\lceil2\sqrt{N-1}\rceil$、$Q=\lfloor(2N-t)^2/4\rfloor$。若 $|P-R|=1$，令 $i=N-U$、$j=N-V$，则 $ij\equiv\pm1\pmod N$。$ij=1$ 唯一对应上述排除的极值构型。因此 $ij\ge N-1$ 且 $i+j\ge t$。由算术平均界有 $4P\le(2N-i-j)^2\le(2N-t)^2$，故 $P\le Q$。若 $|P-R|\ge2$，写 $N=2h$、$h\ge4$，则 $t\le h+2$ 给出 $(2N-t)^2-2(N-1)^2\ge h(h-4)+2\ge2$。整数平方模 4 为 0 或 1，所以 $2Q>(N-1)^2\ge P$。两种情况下 $P\ne R$ 均给出精确证书
-
-$$
-Q|P-R|\ge\min(P,R),\qquad
-|\log(R/P)|\ge\log(1+1/Q).
-$$
-
-这里 $Q\le(N-\sqrt{N-1})^2$，加强了一般整数壳下界。$D=5$ 时由法线 $a=(1,2,3,6)$、$b_0=(1,0,0,7)$、$c=(1,-3,2,6)$ 达到等号，此时 $N=50,U=V=43,W=37$ 且 $R/P=1850/1849$。每个法线以 $X=3,Y=4$ 及长度为七的整数横向向量注册。更一般地，若 $m^2=2D^2-1$ 且 $2m-1=r^2+s^2$ 有整数解，则注册例可取 $b_0=(1,0,0,m)$、$a=(1,r,s,m-1)$、$c=(1,-s,r,m-1)$，其中 $X=(m-1)/2,Y=(m+1)/2$。此时 $P=(N-m)^2$、$R=P+1$，达到整数下界。$D=5,29,169,985$ 壳均有这样的例。该证书使用普通有理归一标架数据。有理投影的腰部例可能具有无理的归一旋量坐标，需使用相应的分母约定。
+<a id="ou-registered-normal-integer-gap"></a>[普通有理法线标架上的加强整数间隙](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#ou-orthogonal-normal-chart-integer-gap)。
 
 ## Gram 行列式度量直达与折行切标架输运之差 {#ou-s3-transport-gram-deficit}
 

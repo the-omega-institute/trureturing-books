@@ -392,14 +392,86 @@ Form $B_m$ from $m$ copies of $K_4$ by identifying the edge $01$ in all of them 
 
 $$
  C_1=c_*,\qquad C_m<\alpha\quad(m<\infty),\qquad
- C_m\ge 2/3>c_*\quad(m\ge2),\qquad \alpha-C_m=\Theta(m^{-1}).
+ C_m>2/3+1/600>c_*\quad(m\ge2),\qquad \alpha-C_m=\Theta(m^{-1}).
 $$
 
 For the upper bound, gauge every edge out of $0$ to the unit quaternion, and fix the common endpoint potentials $x_0=x_1=1$. The single-page pinned bound gives a fit of radius at most $\alpha e$ on each page. Their private potentials combine to give the same bound on $B_m$. Duplicating a page preserves the defect and radius of an assignment, so $C_m$ is nondecreasing.
 
 **Two pages and the sharp small-defect radius.** For every $m\ge2$ and each fixed $0<e\le\pi/4$, the largest fitting radius on the book is exactly $2e/3$. For the upper bound, pin $01$ on every page. In this interval the collapsed quadrilateral gives the larger term $2e/3$ in the sharp pinned formula of Section E.8.1.15.2. A page of smaller defect satisfies the same bound with its own defect.
 
-For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count. In particular $C_2\ge2/3>c_*$. The sharp two-page coefficient over all defects remains open.
+For attainment, take unit spokes and $A=\exp(Ie)$, $B=C=\exp(-Ie)$ on the first page. Reverse all three angles on the second. Each page has maximum face defect $e$. The two three-edge paths from $0$ through the respective private vertices $2,3$ to $1$ have gain products $\exp(-2Ie)$ and $\exp(2Ie)$. Following the first path out and the second back gives a six-cycle of principal angle $4e\le\pi$. By bi-invariance and the triangle inequality, a fit with edge errors at most $r$ must satisfy $6r\ge4e$. Duplicating a page gives any larger page count.
+
+**Two square pages attain the pinned maximum near the crossover.** Let $e_0$ be the crossover in Section E.8.1.15.2 and put $a=546/625$. For $e_0\le e\le 3\arccos a$ and every $m\ge2$, the maximum free radius on $m$ pages is $r_\square(e)$. Two pages suffice throughout, and a single page has coefficient $c_*<2/3$. Write $k=\cos e$, $k_0=4a^3-3a$, $c=\sqrt{k}$ and $b=\sqrt{(1-k)/2}$. The two-square assignment below has optimum radius $R=2\arccos h$ throughout $k_0\le k\le49/1000$, where $0.86<h<0.90$ and
+
+$$
+ 2h^2-1=ch+b\sqrt{1-h^2}.
+$$
+
+The left side minus the right side has derivative greater than $4h-c>0$ there. Write $j=\sqrt{1-h^2}$, $r=2\arccos h$, $u=\cos r=2h^2-1$ and $s=\sin r=2hj$. Thus $0<e<\pi/2$ and $0<r<\pi/3$. Every optimal fit realizes the common edge exactly. At $k=k_0$ one has $0.87297987<h<0.87297989$ and $R/e\approx0.668336235$.
+
+For standard imaginary units $I,J,K$ with $IJ=K$, take the cyclic square
+$$
+ P=c+bI-bJ,\quad Q=c+bI+bJ,\quad T=c-bI+bJ,\quad S=c-bI-bJ .
+$$
+Set $(p,q,t)=(PS^{-1},QS^{-1},TS^{-1})$. On the first page give all spokes from $0$ unit gain and give the directed edges $12,23,31$ gains $A=qp^{-1},B=p,C=t^{-1}$ respectively. The imaginary parts of $A,B$ are $2cbJ+2b^2K,2cbI+2b^2K$, so these gains do not commute. On the second page conjugate every gain by $(I+K)/\sqrt2$. This preserves the common edge and sends $(I,J,K)$ to $(K,-J,I)$. On each page the scalar parts of $A,B,C,ABC$ are the four successive side dot products of the square, all equal to $k$.
+
+Fix $x_0=1$. A fit at radius $r$ must have a single $W=x_1$ with $\operatorname{Re}W\ge u$. Its square root with positive real part is $\ell=\gamma+XI+FJ+YK$, where $\gamma\ge h$ and $\gamma^2+X^2+F^2+Y^2=1$. On the first page $y=x_2B$ must be within $r$ of $p,Wq$, and $z=x_3$ within $r$ of $1,Wt$, with $d(y,z)\le r$. Right multiplication by $S$ followed by left multiplication by $\ell^{-1}$ turns the center pairs into $(\ell^{-1}P,\ell Q)$ and $(\ell^{-1}S,\ell T)$. Their means are $H_\pm=\gamma(c\pm bI)+b(XK-F-YI)$. With $m_\pm=|H_\pm|$ we obtain
+$$
+ M=b^2+k\gamma^2-2cb\gamma F,\qquad B_0=2b^2\gamma,\qquad
+ m_\pm^2=M\mp B_0Y,\qquad L=H_+\cdot H_-=M-2b^2\gamma^2 .
+$$
+
+Set $W=1$ so the shared edge has zero error. In the transformed coordinates choose private points $h+jI,h-jI$. Each has dot product $ch+bj=u$ with both of its centers, and their mutual dot product is also $u$. Conjugation gives a fit on the other page. Thus $R\le r$.
+
+The averaged constraints give $m_\pm\ge u$. Each private potential is within $\beta_\pm=\arccos(u/m_\pm)$ of its corresponding mean direction. Put $V_\pm=\sqrt{m_\pm^2-u^2}$, $Z=V_++V_-$, $\Pi=V_+V_-$ and $D=M-u^2$. Since $r+\beta_++\beta_-\le3r<\pi$, the triangle inequality between the mean directions and expansion of its cosine give
+$$
+ \Pi+sZ\ge u^2-L/u,\qquad Z^2=2(D+\Pi),\qquad
+ \Pi^2=D^2-B_0^2Y^2 .
+$$
+In the second page's axes the same square root has coordinates $(\gamma,Y,-F,X)$. Thus the two pages constrain $Y^2,X^2$ with $M=b^2+k\gamma^2\mp2bc\gamma F$, respectively.
+
+A tangent bound eliminates both square roots. Put $x=\gamma^2$, $D_0=b^2+kx-u^2$ and $t=2bc\gamma|F|$. For any $v>0$, the inequality $(Z-v)^2\ge0$ gives $Z\le v/2+(D+\Pi)/v$. Hence, with
+$$
+ A=\frac{1/u+s/v}{1+s/v},\qquad B=\frac{2b^2}{u(1+s/v)},\qquad
+ p_v=u^2-\frac{sv}{2(1+s/v)}-A(b^2+kx)+Bx ,
+$$
+the smaller-$M$ page requires $D_0-t\ge\Pi\ge p_v+At$, and the other requires $\Pi\ge p_v-At$. In particular $0\le t\le T=(D_0-p_v)/(1+A)$. Adding the two identities for $\Pi^2$, using $X^2+Y^2=1-x-F^2$ and $B_0^2F^2=(b^2/k)t^2$, gives a necessary condition
+$$
+ Q_x(t)=4b^4x(1-x)-(b^2/k+2)t^2-2D_0^2
+       +[p_v+At]_+^2+[p_v-At]_+^2\le0,\qquad [z]_+=\max(z,0).
+$$
+
+Take $v=4/5$ on $h^2\le x\le21/25$. On $21/25\le x\le1$ take $v=2(bh-cj)$, the value of $Z$ when the shared edge is fitted exactly. Both intervals have $b^2/k+2>2A^2$ and $p_v>0$. The derivative of $Q_x$ is continuous and decreasing on each piece, so the minimum occurs at $0$ or $T$. At those endpoints the values are
+
+$$
+\begin{aligned}
+Q_x(0)&=4b^4x(1-x)-2D_0^2+2p_v^2,\\
+Q_x(T)&=4b^4x(1-x)-(b^2/k)T^2-(D_0+T)^2+[p_v-AT]_+^2 .
+\end{aligned}
+$$
+
+On the first interval $D_0$ is positive and increasing, and $x(1-x)$ decreases. At $x=21/25$, $4b^4x(1-x)-2D_0^2>0$. Dropping the last square in $Q_x(T)$ leaves a concave quadratic positive at both $381/500<h^2$ and $21/25$. This excludes the first interval.
+
+On the second interval the tangent is exact at $x=1$. The two mean directions there make angles $\pm\theta$ in the $1,I$ plane, where $\theta=\arctan(b/c)>r/2$. Both cap radii are $\theta-r/2$ and both $V_\pm=bh-cj$. Hence $p_v(1)=D_0(1)=d$. Put $\delta=1-x$, $q_0=B-Ak$ and $\lambda=(q_0-k)/(1+A)$. Then $p_v=d-q_0\delta$, $D_0=d-k\delta$ and $T=\lambda\delta$. On this interval $p_v-AT>0$. Each endpoint quadratic has a factor $\delta$. Both affine quotients have constant term $4b^4-4d(q_0-k)$, and their respective slopes are
+
+$$
+ 2(q_0^2-k^2)-4b^4,\qquad
+ (q_0+A\lambda)^2-(k-\lambda)^2-(b^2/k)\lambda^2-4b^4 .
+$$
+
+Both quotients are positive at $\delta=0,4/25$. Thus any radius-$r$ fit has $x=1$, hence $W=1$. There the mean directions are separated by exactly $r$ plus the two cap radii. Decreasing the fitting radius strictly decreases all three summands, so $R=r$. The interval comparisons use the [rational certificate](../replay/two-page-quaternion-check.py).
+
+At $k=k_0$ the bounds $j<2439/5000$ and $e=\pi/2-\arcsin k<11/7-k$ give
+
+$$
+ \frac{R-2e/3}{e}
+ =\frac{2}{e}\int_h^a\frac{dw}{\sqrt{1-w^2}}
+ >\frac{2(a-0.87297989)}{(2439/5000)(11/7-k)}>\frac1{600}.
+$$
+
+The certificate divides $[k_0,49/1000]$ into 256 equal closed intervals. On each it encloses $h$ by opposite signs in its defining equation and checks the endpoint inequalities above. Substitution in the crossover polynomial brackets $\cos(e_0/3)$ between $0.87401$ and $0.87402$, putting $\cos e_0$ in the certified range. On $[e_0,3\arccos a]$ the square gives the pinned maximum, an upper bound for every book. The two squares attain it with free endpoints, and repeating either page preserves the optimum.
+
+The example needs noncommuting gains. For gains in one common circle and $e<\pi/2$, pin $01$ and lift each page's cyclic centers $(p,q,t,1)$ to real angles. The four successive principal differences sum to a multiple of $2\pi$ of magnitude at most $4e<2\pi$, so the lifts close. Adjacent angles are within $e$ and diagonally opposite angles within $2e$. The intervals of points within $2e/3$ of both angles in each adjacent pair are nonempty. Their separation is at most $2e-4e/3=2e/3$, since all cross-pair differences are at most $2e$. Taking a closest point in each interval gives a circle fit on the page. All pages use the same pinned edge. The exact unrestricted two-page coefficient remains open.
 
 **Page counts at a fixed acute defect.** Let $M_m(e)$ be the maximum free fit radius over assignments of defect exactly $e$ on $B_m$. Write $e_0$ for the crossover between the collapsed quadrilateral and the square in Section E.8.1.15.2. For $0<e<e_0$ pinning the common edge gives $M_m(e)\le 2e/3$ for every $m$. For $\pi/4<e<e_0$ one has
 

@@ -291,6 +291,26 @@ $$
 
 达到，精确极小极大误差为 $\tfrac12[p_* /(1-A)-A/(1-p_*)]$。固定差 $p-a$ 后，轴点积差随 $a$ 递减。取 $a=A$ 后，只需在允许区间内比较单变量驻点及端点。 [交换歧义及中点见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
 
+## 双侧卦门平方迹能恢复什么？ {#ou-native-bilateral-squared-trace}
+
+`MODEL / ARGUED` 两条路线即使共享端点与总钟时，仍可比较它们在同一定向标架中的输运算子。把算子写成 $T(x)=a x\bar b$，其中 $a,b$ 是单位四元数。用《量子几何》`38.18 的双侧门 $G_{\sigma,\tau}(x)=u_\sigma x\bar u_\tau$，其中 $u_\sigma=(1,\sigma_1,\sigma_2,\sigma_3)/2$。在四元基上展开迹，只有两侧均为标量的项有贡献，故 $\operatorname{tr}(G_{\sigma,\tau}T)=4\operatorname{Re}(u_\sigma a)\operatorname{Re}(u_\tau b)$。
+
+记 $K_{\sigma,\tau}=(\operatorname{tr}(G_{\sigma,\tau}T)/4)^2$，$v_\sigma=\bar u_\sigma$。因为 $\sum_\sigma v_\sigma v_\sigma^{\mathsf T}=2I$，行和与列和各除以二，就分别得到两侧八个读数 $f_\sigma(a)=(v_\sigma\cdot a)^2$。在单侧，六个 Walsh 系数给出六组坐标乘积。若有至少三个非零坐标，由 $a_i^2=(a_i a_j)(a_i a_k)/(a_j a_k)$ 恢复射线。若只有两个非零坐标，其位置和带符号乘积已定，而两个平方值可以互换。若只有一个非零坐标，四条坐标轴的全部读数相同。因而恒等映射和 $x\mapsto i x\bar i$ 都固定 $1$，且给出同一张平方迹表。
+
+再用同一个已知门追加一次曝光。取两侧旋子都为 $u=(1,1,1,1)/2$，两侧于是各乘同一个正交矩阵 $H=L_u$，其矩阵项的绝对值均为 $1/2$。比较一侧的候选 $a,a'$，写 $X=aa^{\mathsf T}-a'a'^{\mathsf T}$。记 $E$ 为两次曝光的边际读数均方差之和。由六个 Walsh 特征标的正交性，
+$$
+8E=\|\operatorname{off}X\|_F^2+\|\operatorname{off}(HXH^{\mathsf T})\|_F^2 .
+$$
+这里 $\operatorname{off}$ 只取非对角项。设 $D$ 为无迹对角矩阵空间。因 $H_{ij}^2=1/4$，$D$ 与 $H^{\mathsf T}DH$ 正交。两次删除的对角投影能量之和至多为 $\|X\|_F^2$，故
+$$
+\|X\|_F^2\le8E\le2\|X\|_F^2 .
+$$
+取 $a=1,a'=i$ 达到下界。取 $a=(1,1,1,1)/2$、$a'=(1,1,-1,-1)/2$ 达到上界，因为两组在乘 $H$ 前后各坐标平方都相同。
+
+两次曝光恢复左右旋子各自的射线，因而把算子确定到整体符号。若已登记带符号的端点 $Tq=q'$，其中 $q\ne0$，这条关系确定符号。也可在第一张表中选一个绝对迹最大的地址，再保留一次带符号读数。所有地址的原始带符号迹均方为一，故该地址的两个符号候选相差至少二。恒等映射达到这个统一下界。
+
+若由实际正零点调度六个素数的地址位，沿用 [深度一的门词频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words)。该估计使用已冻结的经典 RH、素数相位平滑及截断余项控制。到高度 $T$，按解析重数计的标记地址频率 $P_T$ 满足 $|64P_T-1|\le\varepsilon_T=O(1/\log T)$。充分大时，每个地址都出现，故可按标记恢复原来的行列边际。若按调度频率对同样的两次边际读数差平方取平均，因每项非负，新能量 $E_T$ 满足 $(1-\varepsilon_T)E\le E_T\le(1+\varepsilon_T)E$。四元数反演使用共同标架，零点频率提供算术调度。
+
 ## 四个独立相位差足以辨别十二种标架 {#frame-ou-native-character-visibility}
 
 `MODEL` 考虑加上门偏移前的相位向量 $\theta$，依次取左侧素数 $p=(2,3,5)$ 和右侧素数 $q=(7,11,13)$ 的时钟相位。每个素数 $\ell$ 的相位为 $\gamma\log\ell\bmod 2\pi$。从 $0<\gamma\le T$ 的正零点纵坐标中均匀取样，按解析重数计入每个零点。由临界线定理 [@thm-ou-ch03-imported-rh]、兰道公式与 Weyl 判据，$T\to\infty$ 时相位分布趋于六维环面上的 Haar 概率测度。[六素数相位的等分布论证](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
@@ -370,6 +390,22 @@ $$
 `ARGUED` 固定第一轴 $a=(x,y,t)$，只放开第二轴。目标乘第一拍的逆所得单位旋子实部为 $(1+t)/2$。虚部非零时，第二轴对准其方向使转角误差最小，有理轴可逼近这个方向。若 $t=1$，补偿旋子为单位元，任一第二轴的误差均为 $\pi/2$。合起来，角误差下确界为 $d_*(t)=\lvert2\arccos((1+t)/2)-\pi/2\rvert$。若第一轴高度至多 $H$，将 $t=p/m$ 约分，利用 $(p+m)^2-2m^2$ 的非零整数下界，得 $d_*(t)\ge[(2+\sqrt2)H^2]^{-1}$ 弧度。若两轴均可变，还能保持与目标同轴来逼近。取 $0<t<1$，使这个有理单位轴的竖直分量 $t$ 趋向 $\sqrt2-1$，置 $C=(1-t^2)/(1+t^2)$、$S=2t/(1+t^2)$，取 $b=(-Cx+Sy,-Sx-Cy,t)$。乘积 $(1,b)(1,a)/2=(C,Sk)$，空间转角 $4\arctan t$ 趋向 $\pi/2$，轴向探针 $k$ 始终固定。 [同轴构造与下界推导](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663)
 
 `CERT` 固定 $a=(16,21,12)/29$ 时，改用无量纲算子误差 $\Delta=\lVert R_bR_a-T\rVert_{\mathrm{op}}=2\sin(\delta/2)$。其下确界满足 $\Delta_*^2=2-41\sqrt{1683}/841$。使 $\Delta\le2\Delta_*$ 的第二轴最小高度为 $1477$，在该高度唯一达标的是 $(181,-1332,612)/1477$。复算由 $g=(5,-37,17)$ 给出 $\Delta^2=4-(41+g\cdot b)^2/1682$，使用有理区间把达标轴限制在距 $g/\sqrt{1683}$ 小于 $1/400$ 的球冠，再逐分母检验整平方与误差门槛。这里固定第一轴并使用算子范数。空间角换算成历时还须指定钟律。 [公开的定向筛法、整数门槛与见证](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301577583)
+
+### 用有理连接字精确制备长壁 {#ou-native-exact-long-wall-word}
+
+`ARGUED` 把带符号的单位旋量写成 $(w,x,y,z)$，称这里的 $x+z=0$ 为长壁。采用允许 Hurwitz 单位及 $g_i^2$ 作为单侧因子作用的有理扩充，其中 $g_i=(3+4i)/5$。所得有理单位字可逼近近恒等的实长壁点，同时精确满足壁方程。[有理连接门扩充](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+令 $\tau(w,x,y,z)=(w,-z,y,-x)$。在虚部上，这是先做四元数共轭，再绕 $(i+k)/\sqrt2$ 旋转 $\pi$。因此 $\tau$ 反转乘法且自身为逆。它置换 Hurwitz 单位，并把 $g_i^2$ 送到 $g_k^2$ 的逆，后者可经原生循环共轭取得。近恒等长壁旋量的正平方根保有虚方向。用单侧因子字 $h$ 以弦误差 $\delta$ 逼近该根，对字母逐个施加 $\tau$ 再倒序，得到 $\tau(h)$。于是 $\tau(h\tau(h))=h\tau(h)$，且 $h\tau(h)$ 的单位四元数弦误差至多为 $2\delta$。代数生成元的谱隙给出 $O(\log(1/\delta))$ 字长。[Bourgain–Gamburd 定理 1](https://arxiv.org/pdf/1108.6264v1)
+
+取这样制备的 $q$，只反转中间虚坐标，得 $q'=\sigma(q)$。该反射也逆转乘法并保持单侧因子群，所以 $q'$ 也能在同一长壁上有理制备。它把字面地址的实际端点 $a q\bar b$ 送至 $\overline{\sigma(b)}q'\sigma(a)$。这个地址双射保持重叠、实际端点重合关系及严格锐角守卫 $0<u<1$，故对每个标记都保持两步回返量，包括不同地址落在同一端点时的贡献。采用本章的临界线输入，在正零点纵标上取 $s=\kappa\gamma$ 时，该等式仍然成立。[黎曼零点与临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+令两个起点到恒等元的弦距离均小于 $1/2$，且三个虚坐标均非零。两者的轨道都避开坍缩尖点。对实部非零的 Hurwitz 单位，起点与它的内积相对恒等元的内积变化小于 $1/2$。对纯虚 Hurwitz 单位，内积是带符号的坐标。若 Hurwitz 单位 $L,R$ 满足 $Lq\bar R=q'$，则 $L\bar R$ 到恒等元的距离小于 $1$，所以 $L=R$。这种共轭只作偶数个坐标换号和循环置换，保持 $xyz$。反射使这个非零乘积反号，因此登记后两个起点属于不同原生类。[原生轨道登记](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
+
+`CERT` 取 $h=(g_i^2)^{61}(g_j^2)^{61}$，其中 $g_j=(3+4j)/5$。精确复算核对两个长壁起点、全部 64 个实际端点和全部 576 个 Hurwitz 因子对。从仓库根目录运行下列命令。
+
+```sh
+python3 books/omega-unification/replay/native-long-wall-word-certificate.py
+```
 
 ### 保留全部卦门对称，有限次检验还能决定全局平坦性吗？ {#ou-app-native-finite-frame-symmetry}
 
