@@ -126,6 +126,16 @@ $$
 
 在此区间，令 $H=\sqrt{3/4-\ell^2}$、$V=\phi_{\rm low}^{-1}(\phi(\ell)+2D_*)$。因 $w\le H$、$x_i\ge\ell$、$v\le V$，零和给出 $v\ge3\ell-H$，所以 $G(\ell)=\phi(3\ell-H)-\phi(\ell)\le2D_*$。把三个 $x_i$ 超出 $\ell$ 的总量放到一项上，可得 $5/4\le F(\ell)=(H+V-2\ell)^2+2\ell^2+V^2+H^2$。在 $100$ 个等长闭区间上计算导数，分别给出 $G'>1.63$、$F'>0.47$。令 $s=\sqrt{3/[4(1+t^2)]}$，此时 $H=ts$、$V=(3-t)s$，有 $G(s)=2D_*$、$F(s)=5/4$。前一界排除 $\ell>s$，后一界排除 $\ell<s$。当 $\ell=s$，约束迫使 $v=V,w=H,x_1=x_2=x_3=s$，恰为上述安装。这里两台仪器可以分别选择测线，原生门的两条行则由同一地址联动。[单形平方读数的锐界](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339402707) · [四次响应的最优安装与锐半径](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339656033)
 
+把这两台仪器放到其他维数时，甚至可能完全同读。设单形有 $N=d+1$ 个单位顶点，其有向分量 $v_i$ 满足 $\sum v_i=0,\ \sum v_i^2=N/(N-1)$。奇维 $d$ 可让一半分量为 $1/\sqrt d$、一半为 $-1/\sqrt d$。偶维中恰有 $d=2,26$ 能完全同读。因为四次概率 $f(z)=8(1+3z-4z^2)/15$ 对不同平方幅度 $x>y$ 相等时必有 $x+y=3/4$。当 $N=3$，取 $(0,1,-1)\sqrt{3/4}$。奇数 $N\ge5$ 时，固定平方和只容许一个高幅度。其余分量须以偶整数倍的低幅度抵消它，所以
+$$ r^2=x/y=3N-19+\frac{60}{N+3},\qquad r\in 2\mathbb N. $$
+这要求 $N+3$ 整除 60，检查候选只得 $N=27,r=8$。此时把一个 $8$、九个 $1$ 与十七个 $-1$ 同乘 $\sqrt{3/260}$，每次报告 $34952/63375$。[维数分类、构造与整数核查](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7339859560)
+
+其余高偶维的间距并不平滑地随维数减小。令 $G_N$ 为两台仪器所有安装间最小的最大坐标概率差，$T_N=\sqrt{3N-19+60/(N+3)}$。当奇数 $N$ 趋大，
+$$ G_N=\frac4{5N^2}\operatorname{dist}(T_N,2\mathbb Z)\,[1+O(N^{-1})]. $$
+近乎共报时，低平方都接近同一个 $y$，而唯一高平方接近 $3/4-y$。低分量正负号的数量差必为偶数，零和迫使它接近高、低幅度之比 $T_N$。取最近偶数 $r$，平移这两组低幅度并保持平方和，便得到上述间距的显式上界。反向在低平方均值处展开平方根，其带符号的偏差和受低平方全距控制，给出同阶且同常数的下界。若两台都允许各坐标有界误差，首次共报的半径为 $G_N/2$。[真实安装与锐下极限](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341483170)
+
+在维数间，$N^2G_N$ 按奇数 $N$ 的自然密度均匀分布在 $[0,4/5]$。这是因为 $T_N=\sqrt{3N}+O(N^{-1/2})$，对每个长二的周期分别数其各段内的奇整数，再取到最近偶数的距离即可。特别接近偶数的维数有更小的间隔，$\liminf N^{5/2}G_N=4/(5\sqrt3)$。取 $r\equiv2,4\pmod6$、$N=(r^2+17)/3$ 即渐近达到这个常数。下界用到 $3N-19$ 是模三余二的偶数，与任一偶平方至少相差二。[各个维数的相对界与极限分布](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7341588442)
+
 ## 只保留无向直线读数，还能恢复多少信息？ {#ou-waist-unoriented-winding}
 
 相对旋子 $s=(180-19i)/181$ 所给的转角 $\theta\in[0,\pi]$ 满足 $h=\sin^2(\theta/2)=361/32761$。若仪器看不出指针的正反，可用无向直线 $[n]$，记录损失 $1-\langle Rgn,Sgn\rangle^2$。这里 $R,S$ 是两路在共同坐标中的运输，$g$ 遍历十二个正四面体安装。先问只存均值能否恢复两路的相对角。[实际路线与相对角](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327938251)
