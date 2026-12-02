@@ -998,6 +998,14 @@ T''+(2\ell+\kappa)T'+\tfrac43\ell\kappa T=0,\qquad T(0)=1,\quad T'(0)=-4\ell/3 .
 $$
 At $\kappa=0$ this gives $T(t)=(1+2e^{-2\ell t})/3$. As $\kappa\to\infty$ one characteristic root tends to $-4\ell/3$ and the other to minus infinity. The initial conditions make the coefficient of the fast term tend to zero, so $T(t)\to e^{-4\ell t/3}$ at fixed $t$. At $t=1$ this recovers the retention probability for fully distinguishing marks after every step.
 
+<a id="mirror-arc-zero-clock-scale-for-weak-marks"></a>
+
+**How should a paired-zero clock triggering [weak observations](#mirror-arc-native-clock-continuous-monitor-strength) be calibrated as the tick is subdivided?** `MODEL` At each segment independently draw a signed zero ordinate $\gamma$ from the full paired spectrum with fixed-width Poisson weights, using the book's [frozen classical RH input](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18), or from a normalized finite paired table. Trigger an orthogonal coset record with probability $\sin^2(g\gamma/2)$ and ignore the record. The trigger is independent of the program. The mean operation on the program is $(1-p)\mathrm{Id}+p\mathcal D$, where $p=[1-F(g)]/2$ and $F(g)=\mathbb E\cos(g\gamma)$.
+
+`ARGUED` Divide the tick into $n$ pieces. When $np_n\to\kappa<\infty$, the successful gate and marking operation have the first-order expansion yielding continuous monitoring at rate $\kappa$. The full spectrum has $1-F(g)\sim c|g|\log(1/|g|)$ with $c>0$. For a fixed finite table, $1-F(g)=Vg^2/2+O(g^4)$ with $V=\mathbb E\gamma^2>0$. [Full-spectrum cusp and finite-table error fractions](#mirror-hexagram-rejected-fraction-small-gain)
+
+Fix $b>0$. At $g_n=b/(n\log n)$ the full spectrum gives $np_n\to cb/2$ and the finite table gives $np_n\to0$. At $g_n=b/\sqrt n$ the finite table instead gives $np_n\to Vb^2/4$, while the full spectrum gives a diverging mean number of triggers $np_n$. These are counts of independently prepared trigger signals. Counting records within the successful gate subensemble additionally involves its retention probability.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
