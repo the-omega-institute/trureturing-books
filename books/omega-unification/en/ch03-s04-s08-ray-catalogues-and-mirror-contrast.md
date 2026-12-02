@@ -562,13 +562,7 @@ With total length at most 63, two distinct controls attaining the extreme $k_i$ 
 
 - <a id="mirror-native-subdivide-one-law"></a> [If a turn and a pair of turns use the same sampling rule, which observed distributions agree?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-subdivide-one-law)
 
-<a id="mirror-arc-equal-clock-spin-two-circuits"></a>
-
-**Can one and two circuits of the same equator give equal clock readings and different interference at reunion?** `MODEL` At $r=3/2$ in the [shell equator experiment](#mirror-arc-shell-return-order-125), let $L$ be the circumference and set $c=1$. The first arm waits at rest for $9L/4$ and then travels one circuit at speed $12/13$. The second travels two circuits at speed $3/5$. Both return at laboratory time $10L/3$ and record proper time $8L/3$. Allow ideal instantaneous speed changes when starting or stopping. Bring both arms to rest in the same laboratory frame and match their terminal momenta. If the actual free spin transport in arm $j$ is $F_j$ and the target continuous lift of spatial parallel transport is $H_j$, a controller referenced to the stationary frames applies $H_j F_j^{-1}$. For each repetition count use a matched reference with known relative spin action to set zero bias. Include in $\phi$ the accumulated relative scalar phases of guides, waits, impulses, compensation and any successful heralds. The accepted arms have equal amplitudes and a common terminal record state. Along the accelerated circular path a freely carried gyroscope would require a separate calibration for motion-induced rotation.
-
-`ARGUED` Write $\beta=3\pi/125$ and use the flat reference to fix the lift sign. Repeat the complete histories $N$ times and recombine equal-amplitude arms with matched spatial modes and calibrated guide phases. Let $s\in[-1,1]$ be the initial polarization along the rotation axis. Choose its orientation to write the relative spin amplitude as $C_N=\cos(N\beta)+i s\sin(N\beta)$. With external phase $\phi$ the output probability is $P_+(\phi)=[1+\operatorname{Re}(e^{i\phi}C_N)]/2$. At zero bias the reading is independent of polarization. At $N=125$ the two vector frames first agree again and the relative spin action is $-1$, making the initially bright port completely dark. At $N=250$ the original port is restored.
-
-The unpolarized fringe visibility is $|\cos(3\pi N/125)|$. The odd denominator prevents an exact zero at integer counts. The minimum is $\sin(\pi/250)$ and first occurs at $N=21$, since $3\cdot21=63$ is one of the nearest integers to $125/2$. The laboratory and proper times agree at every reunion. The central sign is observable using the specified spin transport and coherent reference.
+- <a id="mirror-arc-equal-clock-spin-two-circuits"></a> [Can one and two circuits of the same equator give equal clock readings and different interference at reunion?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-equal-clock-spin-two-circuits)
 
 - <a id="mirror-native-subdivision-coherent-signed-register"></a> [When does cutting an evolution in two preserve its path amplitudes?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-subdivision-coherent-signed-register)
 
@@ -870,44 +864,11 @@ Thus the absolute error is at most $M_2\eta^2/10$ for all real $a,\eta$. At $a=0
 
 [Timing errors in volume and local-ruler recovery](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 
-<a id="mirror-arc-relative-detour-finite-order-trigram"></a>
+- <a id="mirror-arc-relative-detour-finite-order-trigram"></a> [If two detours have identical speed histories, which rational midpoint alignments make their relative parallel transport return after finitely many repeats?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-relative-detour-finite-order-trigram)
 
-**If two detours have identical speed histories, which rational midpoint alignments make their relative parallel transport return after finitely many repeats?** `MODEL` In the [round orthogonal-arc experiment](#mirror-arc-orthogonal-octant-clock-matching), fix $p=1,q=i$ and choose unit intermediate points $m,n$ in $\operatorname{span}(j,k)$. Traverse each two-leg detour along its short great-circle arcs with the same speed schedule. Distance, laboratory time, proper time and every integrated speed-only reading agree. Denote spatial Levi–Civita transport via $m$ by $P_m$ and transport on the direct short arc by $D$, both from $T_pS^3$ to $T_qS^3$. Compare $P_n^{-1}P_m$ in the oriented basis $(i,j,k)$.
+- <a id="mirror-arc-one-clock-complete-range-threshold"></a> [When does a single adjustable rate detector suffice to identify the detour at fixed duration and speed cap?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-one-clock-complete-range-threshold)
 
-`ARGUED` The tangent to a great circle is transported along the arc, while constant vectors orthogonal to its plane stay fixed. Thus $D^{-1}P_m$ sends $i$ to $-m$, sends $m$ to $i$, and fixes their common perpendicular. This is a positive quarter turn about $a_m=m\times i$. Choose its spin lift $h_m=(1+a_m)/\sqrt2$. The scalar part of the relative lift $\bar h_n h_m$ is $(1+m\cdot n)/2$. If $m\cdot n$ is rational and the relative transport has finite order, $1+m\cdot n$ is the sum of a root of unity and its inverse. It is then a rational algebraic integer in $[0,2]$, hence one of $0,1,2$. Conversely, all three possibilities occur. For $m\cdot n=-1,0,1$ the vector transport has order $2,3,1$ respectively, and the chosen lift has order $4,6,1$. Every other rational dot product gives infinite order.
-
-For $m=j,n=k$ the lift is $\bar h_k h_j=(1-j)(1-k)/2=(1+i-j-k)/2$, a trigram rotor of §38.18. Its conjugation action is the native bilateral gate with identical left and right factors. The vector frame returns after three repeats. The cube of this signed lift is $-1$ and its sixth power is $1$. The calculation uses the round spatial connection. Repeats use the same reference frame and loop orientation. [Native gates of §38.18](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
-
-<a id="mirror-arc-one-clock-complete-range-threshold"></a>
-
-**When does a single adjustable rate detector suffice to identify the detour at fixed duration and speed cap?** `MODEL` Keep the [orthogonal-arc routes](#mirror-arc-orthogonal-octant-clock-matching) of lengths $L,2L$ and their common laboratory duration $T$. Let $0<w<1$ be the speed cap and $r=L/(Tw)\in(0,1/2]$. Fix one gain $0<\lambda\le1$ and measure the time average $A=\langle\sqrt{1-\lambda v^2}\rangle$. At $\lambda=1$ this gives the ratio of proper time to laboratory duration.
-
-`ARGUED` Write $F(v)=1-\sqrt{1-\lambda v^2}$. This function is strictly convex on $[0,w]$ with $F(0)=0$. For a route with mean speed $b$, the full range of the loss $1-A$ is $[F(b),(b/w)F(w)]$. Constant speed attains the lower endpoint, while waiting and traveling at the cap attain the upper one. Mixing the two speed distributions preserves mean speed $b$. Hence the two sets of readings are disjoint exactly when $F(2rw)>rF(w)$. Put $u=1-\sqrt{1-\lambda w^2}$. Squaring with $1-ru>0$ and simplifying gives
-$$
-r>\frac{2}{5+3\sqrt{1-\lambda w^2}}.
-$$
-The strict inequality gives a positive gap $F(2rw)-rF(w)$ between the nearest readings. At equality the two closed intervals touch.
-
-The threshold increases strictly with $\lambda$ and tends to $1/4$ as $\lambda\downarrow0$. Thus a single preselected gain can distinguish all admissible schedules exactly when $L/(Tw)>1/4$. For example, at $w=12/13,\ T=10L/3$ we have $r=13/40$, and the proper-time intervals meet at one endpoint. Every $0<\lambda<1$ gives disjoint intervals. This conclusion covers the entire class of speed schedules on the guides with the specified common spatial endpoints.
-
-<a id="mirror-arc-finite-gain-speed-reconstruction-bound"></a>
-
-**At fixed duration, how can one choose finitely many gains and convert their reading errors into an arc-length error?** `MODEL` Let $\mu$ be the laboratory speed distribution with $0\le v\le w<1$ and $w>0$. At rational settings $\lambda=jh,\ j=1,\ldots,N$, read the normalized loss $D(\lambda)=1-\int\sqrt{1-\lambda v^2}\,d\mu(v)$. The value $D(0)=0$ is known. Take $h>0$ and $Nh\le1$. Write $1-\sqrt{1-x}=\sum_{k\ge1}b_kx^k$, where $b_k>0$ and $\sum b_k=1$. Estimate $\int v^{2i}d\mu$ by the forward difference $\Delta_h^iD(0)/(i!\,b_i h^i)$ for $1\le i\le N$.
-
-`ARGUED` Define $T_k(\cos\theta)=\cos(k\theta)$ and truncate the Chebyshev expansion of $|y|$ at
-$$
-P_N(y)=\frac2\pi+\frac4\pi\sum_{k=1}^N\frac{(-1)^{k+1}T_{2k}(y)}{4k^2-1}=\sum_{i=0}^N a_i y^{2i}.
-$$
-The coefficients are the cosine series of $|\cos\theta|$. Using $|T_{2k}|\le1$ and summing the telescoping tail gives $||y|-P_N(y)|\le 2/[\pi(2N+1)]$ for $|y|\le1$. Substitute the estimated moments into $w\int P_N(v/w)d\mu(v)$ to obtain a mean speed estimate $\widehat m$. If each measured loss has absolute error at most $\epsilon$, then
-$$
-|\widehat m-\textstyle\int v\,d\mu|\le
-\frac{2w}{\pi(2N+1)}+
-\sum_{i=1}^N \frac{|a_i|\,w^{1-2i}2^i}{i!b_i h^i}
-\left[(ihw^2)^{i+1}+\epsilon\right].
-$$
-At nodes $jh$ with $j\le i$ the tail of the degree-$i$ Taylor polynomial for the loss is bounded by $(ihw^2)^{i+1}$. The difference coefficients have absolute sum $2^i$, annihilate powers below $i$, and send $\lambda^i$ to $i!h^i$.
-
-At known duration $T$, the arc-length estimate $T\widehat m$ has absolute error bounded by $T$ times the displayed right-hand side. For lengths $L$ and $2L$, choose $N$, a sufficiently small rational $h$, and a readout tolerance $\epsilon$ in that order so the mean-speed error bound is below $L/(2T)$, equivalently the arc-length error bound is below $L/2$. The mean speed threshold $3L/(2T)$ then classifies the routes. Increasing $N$ reduces the first term. At fixed $N$, the difference truncation error tends to zero linearly in $h$, while high-order noise factors grow as $h^{-i}$. These parameters determine the required measurement precision.
+- <a id="mirror-arc-finite-gain-speed-reconstruction-bound"></a> [At fixed duration, how can one choose finitely many gains and convert their reading errors into an arc-length error?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-finite-gain-speed-reconstruction-bound)
 
 <a id="mirror-arc-clock-optimal-single-gain-gap"></a>
 
