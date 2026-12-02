@@ -871,9 +871,9 @@ $$
 \end{aligned}
 $$
 
-The nonzero integer Fourier modes form an orthonormal basis of each fine cell's zero-mean space; the finite Fourier transform in $k$ is unitary. Taking all $0\le s<M$ therefore exhausts $Q_m\mathcal H_{10}$. The preceding closure is exactly $s=0$. We now include $s=1$, with independent complex envelopes and all coupling. Their closed span is $\mathcal S_{01}$.
+The nonzero integer Fourier modes form an orthonormal basis of each fine cell's zero-mean space; the finite Fourier transform in $k$ is unitary. Taking all $0\le s<M$ therefore exhausts $Q_m\mathcal H_{10}$. The preceding closure is exactly $s=0$. Take either $S=\{0,1\}$ or the balanced set $S=\{-1,0,1\}$, with independent complex envelopes and all coupling. Write $\mathcal S_S$ for its closed span, also denoted $\mathcal S_{01}$ and $\mathcal S_{\rm bal}$, respectively. Negative sector indices are interpreted modulo $M$.
 
-**The complete signed matching-carrier blocks.** Let $\mathsf S_d$ shift the fine-cell coordinates without wraparound, put $F=(F_0,F_1)$ and $B_d=F^*\mathsf S_dF$, with blocks $B_d^{st}=F_s^*\mathsf S_dF_t$. For $d=aM+b$, $0\le b<M$, direct finite summation gives
+**The complete signed matching-carrier blocks.** Let $\mathsf S_d$ shift the fine-cell coordinates without wraparound, put $F=(F_s)_{s\in S}$ and $B_d=F^*\mathsf S_dF$, with blocks $B_d^{st}=F_s^*\mathsf S_dF_t$. For $d=aM+b$, $0\le b<M$, direct finite summation gives
 
 $$
 B_d^{st}=\frac{w_t^b}{M}\left[
@@ -891,24 +891,37 @@ $$
 \end{cases}
 $$
 
-Matching-carrier coupling between the two sectors stays in the complete $1024$-dimensional Hermitian block $V^{pp}$. Its [integer program and all signed-carrier receipts](https://gist.github.com/AlyciaBHZ/2909a08b3efd0c48b7e1ef2b78a8ee1f/d0155d062bec659d6b572799ae333cf108e395e5) retain every signed term and primitive correction and certify, for every $1\le|p|\le8192$, the bound $\|V^{pp}\|\le7797869/524288<31/2$. Both signs are checked: conjugation alone also changes the phase sector. The proof rounds phases and complex weights with denominator $W=2^{25}$ and coefficients with $D=2^{20}$. Each complex summand's error is at most $200/W+2/D$, giving total operator error $8\cdot322(200/W+2/D)=5313/262144<1/40$.
+Matching-carrier coupling stays in the complete Hermitian block $V^{pp}$. The [two-sector integer certificate](https://gist.github.com/AlyciaBHZ/2909a08b3efd0c48b7e1ef2b78a8ee1f/d0155d062bec659d6b572799ae333cf108e395e5) proves, for every $1\le|p|\le8192$, that the $1024$-dimensional block norm is at most $7797869/524288<31/2$, checking both carrier signs separately. The [balanced three-sector integer certificate](https://gist.github.com/AlyciaBHZ/b1eee8a4e55582649fbbd1434b9496c3/f194b84caf07801f1c779ce415e784ddacbe6291) retains all sector coupling, arithmetic signs and primitive corrections and proves, for every $1\le p\le8192$, that the $1536$-dimensional block norm is at most $8419263/524288<82/5$. Complex conjugation sends $(s,p)$ to $(-s,-p)$; the balanced set is closed under this map, so its positive-carrier certificates also cover negative carriers. Both programs round phases and complex weights with $W=2^{25}$ and coefficients with $D=2^{20}$. Each complex summand's error is at most $200/W+2/D$; each row involves at most two lags per term, $|S|$ target sectors and Hermitian reflection. The two-sector total operator error is at most $5313/262144<1/40$; the three-sector error is at most $12\cdot322(200/W+2/D)=15939/524288<1/25$.
 
-Order the two sector coordinates together in each envelope cell. For the rounded block coefficients $q_{-d}=q_d^*$ and $Q_{ij}=q_{j-i}$, integer convolution gives the first row of $Q^2$. All other entries use the exact noncommutative recurrence
+Order the sector coordinates together in each envelope cell. For the rounded block coefficients $q_{-d}=q_d^*$ and $Q_{ij}=q_{j-i}$, integer convolution gives the first row of $Q^2$. All other entries use the exact noncommutative recurrence
 
 $$
 (Q^2)_{i+1,j+1}-(Q^2)_{ij}
  =q_{-(i+1)}q_{j+1}-q_{N-1-i}q_{-(N-1-j)}.
 $$
 
-The order of the $2\times2$ products and both endpoint terms remain. For an entry $a+ib$, twice its modulus is bounded by $2\max(|a|,|b|)+\min(|a|,|b|)$. Full scalar row sums and upward integer square roots certify the norm. Before arithmetic, $|q_d|$ component bounds below $50D$ give $32N^2(50D)^2<2^{100}$ for all intermediates in signed $128$-bit arithmetic. Independent arbitrary-precision direct multiplication checks interior and endpoint entries for $p=1,-1,3890,-8192$. No numerical eigenvalue or infinite Toeplitz symbol enters acceptance.
-
-**One boundary estimate controls both complete cross budgets.** Let $E_b$ inject an envelope vector at the last fine cell of each envelope cell. The exact identity $\mathsf S_1F_t=w_tF_t+M^{-1/2}E_b(\mathsf S_1-I)$ retains the last outer boundary. In the rightmost shift, $\mathsf S_1$ acts on envelope cells. Since each surviving column of $\mathsf S_dE_b$ has one fixed fine-cell residue, $\|F^*\mathsf S_dE_b\|\le\sqrt{2/M}$. Consequently
+The order of the $2\times2$ or $3\times3$ products and both endpoint terms remain. The two-sector certificate bounds the modulus of an entry $a+ib$ by $\max(|a|,|b|)+\min(|a|,|b|)/2$. For three sectors, put $x=\max(|a|,|b|)$ and $y=\min(|a|,|b|)$ and use the tighter rational bound
 
 $$
-\kappa:=\sup_d\|B_d-B_{d+1}\|
- \le2\sin(\pi/M)+4/M<9/896,
-\qquad
-\|V_{\mathrm{off}\ p}\|\le A\kappa<873/896.
+|a+ib|\le U(x,y):=\begin{cases}
+x+y/5,&12y\le5x,\\
+7x/8+y/2,&5x<12y,\ 4y\le3x,\\
+(53x+46y)/70,&3x<4y.
+\end{cases}
+$$
+
+These are chord bounds for the convex function $\sqrt{1+t^2}$ at $t=0,5/12,3/4,1$, with the final endpoint enclosed above by $99/70>\sqrt2$. Upward-rounded full scalar row sums and integer square roots certify the norm. Before arithmetic, $|q_d|$ component bounds below $50D$ give $128N^2(50D)^2<2^{100}$ for all intermediates in signed $128$-bit arithmetic. Arbitrary-precision direct multiplication independently checks interior and endpoint entries in both certificates; for three sectors it checks $p=1,3890,8192$. No numerical eigenvalue or infinite Toeplitz symbol enters acceptance.
+
+**One boundary estimate controls both complete cross budgets.** Let $E_b$ inject an envelope vector at the last fine cell of each envelope cell. The exact identity $\mathsf S_1F_t=w_tF_t+M^{-1/2}E_b(\mathsf S_1-I)$ retains the last outer boundary. In the rightmost shift, $\mathsf S_1$ acts on envelope cells. Since each surviving column of $\mathsf S_dE_b$ has one fixed fine-cell residue, $\|F^*\mathsf S_dE_b\|\le\sqrt{|S|/M}$; the sector-summing row has norm $\sqrt{|S|}$. Consequently
+
+$$
+\begin{aligned}
+\kappa_S:=\sup_d\|B_d-B_{d+1}\|
+ &\le2\sin(\pi/M)+2|S|/M,\\
+\kappa_{01}&<9/896,\qquad \kappa_{\rm bal}<43/3584,\\
+\|V_{\mathrm{off}\ p}\|&\le A\kappa_S<\eta_S,
+\qquad \eta_{01}=873/896,\quad\eta_{\rm bal}=4171/3584.
+\end{aligned}
 $$
 
 The arithmetic estimate follows from the full-integer Hilbert commutator above and includes opposite signs. It applies only to different carriers; matching-carrier sector coupling has already been certified inside $V^{pp}$.
@@ -921,32 +934,34 @@ R_\rho&=(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}
  =\sum_{d=0}^{m-1}\rho^d(\mathsf S_d-\mathsf S_{d+1}),\\
 E_\alpha^{pq}&=\frac{u_\alpha}{h}
  \left[Z_-F^*R_\rho F+\overline{Z_-}F^*R_\rho^*F\right],
-\qquad \|F^*R_\rho F\|\le\kappa/u_\alpha.
+\qquad \|F^*R_\rho F\|\le\kappa_S/u_\alpha.
 \end{aligned}
 $$
 
 Here $\mathsf S_m=0$. Exact fine-cell triangular integration gives diagonal error $u_\alpha(Z_-+\overline{Z_-})/h$ and positive-distance error $-u_\alpha^2\rho^{d-1}Z_-/h$; these are precisely the displayed resolvent coefficients before compression. Thus no Gamma term or boundary is dropped. The same absolute-frequency comparison and signed Schur weights as above give, uniformly for every partial Gamma form and its corresponding partial diagonal $D_J$,
 
 $$
-\|G_J-D_J\|\le\kappa\left(\frac{64}{hT}+\frac{12}{hT^2}\right)
- <\frac9{896}\left(\frac{256}{25}+\frac3{512000}\right)
- =\frac{47185947}{458752000}<\frac18.
+\|G_J-D_J\|\le\kappa_S\left(\frac{64}{hT}+\frac{12}{hT^2}\right)
+ <\varepsilon_S<\frac18,
+\qquad \varepsilon_{01}=\frac{47185947}{458752000},\quad
+\varepsilon_{\rm bal}=\frac{225443969}{1835008000}.
 $$
 
-This compares finite partial forms with finite partial diagonals. The preceding monotone argument identifies the exact form domain in $\mathcal S_{01}$ as $\sum_{s=0}^1\sum_{p\ne0}\tau_0(|p|T)\|c_{s,p}\|^2<\infty$ and makes finite carrier sums a form core.
+This compares finite partial forms with finite partial diagonals. The preceding monotone argument identifies the exact form domain in $\mathcal S_S$ as $\sum_{s\in S}\sum_{p\ne0}\tau_0(|p|T)\|c_{s,p}\|^2<\infty$ and makes finite carrier sums a form core.
 
-For $|p|\ge8193$, use the lower endpoint $8193\cdot327680$. The first $64$ positive Gamma terms and the complete logarithmic tail give $\tau_0(|p|T)>473/10$; the positive twelve-term logarithm series certifies this rational comparison. Combining all budgets proves the manual bound
+For $|p|\ge8193$, use the lower endpoint $8193\cdot327680$. The first $64$ positive Gamma terms and the complete logarithmic tail give $\tau_0(|p|T)>473/10$; the positive twelve-term logarithm series certifies this rational comparison. Put $c_{01}=31/2$ and $c_{\rm bal}=82/5$. Combining all budgets gives the manual bound for $0\ne f\in\mathcal S_S\cap\operatorname{Dom}\mathfrak g$:
 
 $$
 \frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
- >\min\left\{\frac{2933}{200}-\frac{31}{2},
+ >\min\left\{\frac{2933}{200}-c_S,
               \frac{473}{20}-\frac{1269}{50}\right\}
- -\frac1{16}-\frac{873}{896}
- =-\frac{61977}{22400}>-\frac{121}{40}
- \quad(0\ne f\in\mathcal S_{01}\cap\operatorname{Dom}\mathfrak g).
+ -\frac1{16}-\eta_S
+ =\begin{cases}-61977/22400,&S=\{0,1\},\\
+                -265331/89600,&S=\{-1,0,1\}\end{cases}
+ >-\frac{121}{40}.
 $$
 
-The remaining $1022$ phase sectors contain actual continuous tail directions; a basis vector with $s=2$ is orthogonal to $\mathcal S_{01}$. Their energies and every coupling remain necessary for the full continuous mixed floor. Complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction also remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
+The $1021$ phase sectors outside the balanced triple contain actual continuous tail directions; a basis vector with $s=2$ is orthogonal to $\mathcal S_{\rm bal}$. Their energies and every coupling remain necessary for the full continuous mixed floor. Complete residual Gram acceptance and the $17/2$ gap retaining its finite-rank Schur correction also remain unresolved. The [scope of compact Dirichlet GRH and the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge) is unchanged; general Dedekind, Hecke and Artin GRH and zero simplicity retain their separate open status.
 
 ### A Suitable Target for Support Exhaustion
 
