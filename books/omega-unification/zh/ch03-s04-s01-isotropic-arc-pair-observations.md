@@ -42,7 +42,7 @@ $$
 
 在圆球模型中，固定起点 $x$、终点 $v$ 与共同标架。每次重新制备原路线后，再正交续弧一次，走同一个已知张角 $0<d<\pi/2$ 到达 $w$。设 $k=x\cdot v=\cos c$、$s=\sin c$、$p=(x-kv)/s$。续弧位移 $Z=w-\cos d\,v$ 的均值为零。若 $n$ 是从 $v$ 指向上一点的单位切向，则 $Z/\sin d$ 在 $v^\perp$ 内垂直于 $n$ 的单位圆上均匀。圆内两个坐标的二阶矩各为 $1/2$，所以重复制备得到的总体协方差为 $C=\sigma(I-nn^{\mathsf T})$，其中 $I$ 作用在 $v^\perp$ 上，$\sigma=\sin^2d/2$。
 
-直达路线取 $n=p$。对首段张角为 $a$ 的正交折行，$x$ 在续弧平面上的投影长为 $\sin a$，所以 $r^2=1-(p\cdot n)^2=\sin^2a/s^2$。原始位移读数 $Y=x\cdot Z$ 的均方为 $\sigma\sin^2a$。在 $a=b=d=\epsilon$ 时，它渐近于 $\epsilon^4/2$，改读 $(p\cdot Z)^2$ 的均值则为 $\sin^2\epsilon/[2(1+\cos^2\epsilon)]\sim\epsilon^2/4$。
+直达路线取 $n=p$。对首段张角为 $a$ 的正交折行，$x$ 在续弧平面上的投影长为 $\sin a$，所以 $r^2=1-(p\cdot n)^2=\sin^2a/s^2$。原始位移读数 $Y=x\cdot Z$ 的均方为 $\sigma\sin^2a$。在 $a=b=d=\epsilon$ 时，它渐近于 $\epsilon^4/2$，改读 $(p\cdot Z)^2$ 的均值则为 $\sin^2\epsilon/[2(1+\cos^2\epsilon)]\sim\epsilon^2/4$。 若能复现同一条同钟到达历史，还可比较逐次的完整位置，不取总体均值（`MODEL / ARGUED`）。两份续接各用同一角长 $d$，要求真实单位方向 $E_1,E_2$ 的无向夹角至少为 $\alpha\in(0,\pi/2]$，且对本路入射线 $[n]$ 满足 $|E_j\cdot n|\le b_0=\sin\beta$。设两候选入射线的锐夹角为 $\theta$，$A=\sin(\alpha/2)$、$h=\theta/2$、$\phi=\arcsin\min(1,b_0/A)$。每份带号位置允许环境欧氏误差时，锐共报半径为 $\sin d\,A\sin\max(0,h-\phi)$。一个续点可沿两续向平面的交线而完全同读。两点的证明是从各方向去掉交线分量并拼成直和向量。由两列 Gram 最大特征值至多 $1+\cos\alpha$，拼合范数至少为 $\sqrt2 A$，沿本路入射线的拼合分量至多 $\sqrt2 b_0$。两理想子空间的最小夹角为 $\theta$，两实际拼合向量相隔至少 $\max(0,\theta-2\phi)$，故较大方向弦距至少 $2A\sin\max(0,h-\phi)$。两侧把各自的横轴向共同平分方向旋近 $\min(h,\phi)$，再在共同交线取坐标 $\cos(\alpha/2)$、在旋后横轴取 $\pm A$，便逐点取等。对应位置取欧氏中点达到共报半径。若 $b_0\ge A\sin h$，两份真位置已可共报。位置投影反演的增益为 $1/\sin d$。
 
 在 $0<a,b<c<\pi/2$ 的确定折行中，直角条件给 $k=(x\cdot u)(u\cdot v)$，因此 $kv+s(p-Cp/\sigma)=(x\cdot u)u$。把左边单位化便恢复折点 $u$（手工推导）。分子的 $v$ 分量恒为 $k$，故即使将 $Cp$ 换成带误差的读数，折点弦距误差也至多为该向量误差的 $s/(k\sigma)$ 倍。
 

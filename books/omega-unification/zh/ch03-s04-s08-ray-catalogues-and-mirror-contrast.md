@@ -335,6 +335,298 @@ $$
 
 在矩形星形例 $h=q_+$ 及其镜像上，$xy=wz$ 给出一种制备的单次概率为 $p=\sin^2a\sin^2b$，另一种为零。$M$ 次原始点击的全变差距离恰为 $1-(1-p)^M$：除全零记录外的每个记录都只可能来自第一种制备。如果要求另一种制备下绝不误报，“至少一次点击”便使漏检概率达到可取的最小值 $(1-p)^M$。因此当 $a=b$ 趋零，固定漏检水平的样本量按 $a^{-4}$ 增长。前段中泊松谱给出的对数因子对应能直接控制连续滞后的仪器；它的增益和该控制精度是额外的物理输入。
 
+<a id="mirror-octahedral-phase-readout"></a>
+
+**配对零点能分辨几种八面体闭路？** `MODEL / ARGUED` 取 §38.18 从 $1$ 可达的六条带符号坐标轴作为顶点。用短大圆弧连接相邻正交顶点，并沿每条弧水平输运。所得八面体球面上的每条整系数闭边链都界定一个整系数面链，两种填充相差整个球面的整数倍。每个有向面的面积为 $\pm\pi/2$，故面积模 $4\pi$ 的类给出恰好八个霍普夫相位 $e^{ik\pi/4}$，$0\le k<8$。取使一个面贡献正相位的绕向，重复寄存器 $42$ 所给的顶点回路即可达到各类。覆盖八个面的有向整球面在相位中回到 $1$。这套输运使用六十四门制备的顶点和另行实施的水平提升。[六轴可达轨道与寄存器 42](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-hurwitz-orbit)
+
+`CERT` 设仪器将返回相位 $e^{i\phi}$ 的主角大小 $d(\phi)=\arccos(\cos\phi)$ 转为实延迟 $gd(\phi)$，读取对称零点分布的余弦均值。无论采用多少个无偏置增益，$k$ 与 $-k$ 的读数始终相同。取实际第一对零点 $\pm\gamma_1$，标定 $g=1/\gamma_1$ 后单次均值只取 $1,1/\sqrt2,0,-1/\sqrt2,-1$。如需恢复八个方向类，在第二次制备中先接上同向两次面回路，再取主角并测均值。两种制备给出 $(\cos\phi,-\sin\phi)$。枚举正八边形的八个坐标对，最大范数下最小间隔为 $1/\sqrt2$，故每坐标的绝对误差严格小于 $1/(2\sqrt2)$ 即可唯一定类，等号时最近两点的中点可同时相容。若用表值 $\widehat\gamma_1=14.134725142$ 的倒数标定，每坐标额外误差至多为 $\pi(3\times10^{-9})/\widehat\gamma_1<6.7\times10^{-10}$。冻结的临界线声明给出实部，纵标精度取自零点表。[冻结的临界线声明](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1) · [Odlyzko 零点表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+对宽度一的全谱中心泊松权，可用同一个几何参考，取 $g=0.1/\pi$。设 $d_k=\min(k\bmod8,(-k)\bmod8)$。两次延迟为 $(d_k,d_{k+2})/40$。八种整数对依次为 $(0,2),(1,3),(2,4),(3,3),(4,2),(3,1),(2,0),(1,1)$。每对不同类至少有一个坐标相差 $1/40$，且每个延迟都在 $[0,0.10]$ 内。由该区间的斜率界，两个归一均值组成的最大范数间隔大于 $1.34/40$，每坐标绝对误差小于 $1.34/80$ 足够。[全谱斜率的有限零点与谱尾证书](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+
+<a id="mirror-s-arc-octant-clock-grid"></a>
+
+**恒速 S 弧能否精确给出一个八分体的返回相位？** `MODEL / ARGUED` 把 §38.18 的平面截面置于以外圆圆心为原点的复坐标中。外半圆半径为 $R$，内侧 S 弧的两段半径为 $pR,(1-p)R$。在同一平面弧速 $v$ 下，两条路径均用时 $\pi R/v$，首段占 S 弧时长的比例为 $p$。现在测量 S 弧的水平提升相对于外弧的纤维相位，取其主角大小。这个测量需要选定霍普夫联络及坐标尺度。对于等分 $p=1/2$，已有通量公式给出 $\Phi_R=\pi R^2/(1+R^2)$。故单位直径截面按原尺度 $R=1/2$ 给出 $\pi/5$，将坐标半径标定为 $1/\sqrt3$ 后精确给出一个八分体的 $\pi/4$。这两种标定下，S 弧与各自的外弧均同时到达。[S 弧的相对通量](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-s-arc-calibration) · [一个八分体的水平提升](#mirror-octahedral-phase-readout)
+
+若改用本章的 Cayley 标定 $R=|(\rho-1)/\rho|=1$，该等式由冻结的临界线声明给出。令 $x=2p-1$，相对角为 $\Phi_1(p)=(\pi/2)(1-\sqrt2\,x/\sqrt{1+x^2})$。在 $0<p<1$ 上严格递减，因此精确匹配 $\pi/4$ 的换向时刻唯一，$p_*=(1+1/\sqrt7)/2$。这匹配的是两个实验的纤维相位幅角，平面恒速是 S 弧实验的时钟约定。[冻结的临界线声明](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1)
+
+`ARGUED` 若控制器在 $N$ 个等时间隔中只能在第 $m$ 拍换向，相应设置两段半径使 $p=m/N$，两路总用时仍相等。设 $e_N=\min_{1\le m<N}|\Phi_1(m/N)-\pi/4|$。每个有限 $N\ge2$ 都有 $e_N>0$，且 $\liminf_{N\to\infty}N^2e_N=7\pi/32$。为见此，令 $j=2m-N$。$N,j$ 同奇偶。两者皆奇时 $N^2-7j^2\equiv2\pmod8$，皆偶时其差被 $4$ 整除，并且无理性排除零。对满足 $m/N\to p_*$ 的序列，
+$$
+N^2|m/N-p_*|=\frac{|N^2-7j^2|}{2\sqrt7\,|1+\sqrt7 j/N|},\qquad |\Phi'_1(p_*)|=\frac{7\sqrt7\pi}{16}.
+$$
+任何 $N^2 e_N$ 有界的子序列都要求最优分点趋于 $p_*$，故由分子至少为 $2$ 得下界。取 $N+j\sqrt7=(3+\sqrt7)(8+3\sqrt7)^k$，其范数恒为 $2$，两分量皆奇且 $j/N\to1/\sqrt7$，从而达到极限下界。`CERT` 第 $31$ 拍换向、共 $45$ 拍时，残差约为 $0.000339485$ 弧度。这个二次阶是特定拍数子序列的最优尺度。
+
+<a id="mirror-s-arc-fixed-clock-field"></a>
+
+**同一对端点的全部 S 弧能测出空间钟速吗？** `MODEL` 取圆盘直径 $[-R,R]$ 为 $x$ 轴，以规定的平面速度 $v$ 沿 §38.18 的弧行进。被动时钟积累 $T=v^{-1}\int L(x,y)\,d\ell$，其中 $L>0$ 为静态场。固定圆心与半径，左、右内弧半径为 $pR,(1-p)R$。记 $\sigma=+1$ 表示左臂与外弧均向上弯，右臂向下，$\sigma=-1$ 为其镜像。可在别处移动圆心并缩小半径的实验还提供空间导数。[移动中心时的钟场判据](appendix-a-two-shape-tangent-clocks.md#ou-s-arc-clock-calibration)
+
+`ARGUED` 设 $L=a+bx+cy+dx^2+exy+fy^2$，测得 $D_\sigma(p)=v(T_{\mathrm{outer},\sigma}-T_{\mathrm{S},\sigma})$。则
+$$
+D_\sigma(p)=\frac{\pi R^3}{2}p(1-p)(d+3f)+\sigma\big[4R^2(1-p)c+2R^3p(1-p)e\big].
+$$
+代入半圆参数 $x=x_0+r\cos\theta,\ y=\sigma r\sin\theta,\ d\ell=r\,d\theta$ 即可逐项核算。上下镜像的平均给出 $d+3f$，半差除以 $1-p$ 给出关于 $p$ 的仿射函数，从两个不同分点可分别读出 $c,e$。故每一换向位置均等时的充要条件是 $c=e=d+3f=0$。即使保留每条整路的绝对时长，仍恰有两个线性独立的不可见方向 $x$ 与 $3x^2-y^2-R^2$。这是因为外弧两侧时间的均值乘以 $v/(\pi R)$ 等于 $a+R^2(d+f)/2$。再以同圆的垂直直径做同样实验，可读出 $b,f+3d$，从而确定全部六个系数。
+
+一般光滑场的不可见扰动构成无限维空间，即使另读出每段内弧的绝对时长。为构造这样的场，在开上半圆盘置 $u=x+R,\ t=R-x$，以下两数分别为过该点的左、右端点半圆的半径，
+$$
+r=\frac{u^2+y^2}{2u},\qquad s=\frac{t^2+y^2}{2t}.
+$$
+它们将上半盘映到 $0<r,s<R,\ r+s>R$，逆式为 $u=2R(R-s)/(2R-r-s),\ y=\sqrt{2ru-u^2}$。记 $J=|\partial(r,s)/\partial(x,y)|$。固定 $r$ 的弧长元为 $|\nabla r|\,ds/J$，固定 $s$ 时交换两字母。由于 $|\nabla r|=r/u,\ |\nabla s|=s/t$ 且 $u(R-r)=t(R-s)$，两族弧长元分别为 $r(R-r)w\,ds$ 和 $s(R-s)w\,dr$，其中 $w=1/[Ju(R-r)]>0$。任取紧支撑于该三角形内部的光滑函数 $\psi$，令 $h=(\partial_r\partial_s\psi)/w$，并在上半盘以外延为零。沿任一族弧对 $h$ 积分都是紧支撑导数的积分，故为零。用不相交的小矩形作支撑可产生任意多个独立扰动。只要 $|\epsilon|$ 足够小，正钟场 $1+\epsilon h$ 与恒定场 $1$ 在每条外弧和每条内臂上给出完全相同的时长。
+
+<a id="mirror-s-arc-translated-clock-field"></a>
+
+**分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？** `MODEL` 取[固定端点的钟场实验](#mirror-s-arc-fixed-clock-field)，设半径 $R>0$，分点 $p=1/2$，外半圆向上，S 弧左臂向上、右臂向下。将整个装置平移到平面上各个中心 $a$，保持参考弧速 $v$。设钟速为常数背景 $L_0$ 加局部扰动 $q\in L^2(\mathbb R^2)$。记 $\mu$ 为外弧的弧长测度减去 S 弧的弧长测度，$M q(a)$ 为两路钟差乘以 $v$。于是
+$$
+M q(a)=\int q(a+x)\,d\mu(x).
+$$
+常数背景因两路等长而抵消。对平方可积扰动，上式对几乎处处的中心有定义。
+
+`ARGUED` 知道所有中心的精确钟差，就唯一确定 $q$（按几乎处处相等计）。紧支撑使 $\widehat\mu$ 为实解析的复值函数。外半圆的高度一阶矩 $\int y\,d\ell=2R^2$，S 弧两段的高度矩正好抵消。因此 $\partial_{\xi_y}\widehat\mu(0)=-2iR^2$，这里傅里叶核取 $e^{-i\xi\cdot x}$。非零实解析函数的零集为零测集。由 $\widehat{Mq}(\xi)=\widehat\mu(-\xi)\widehat q(\xi)$，相同钟差意味着两个扰动的傅里叶变换几乎处处相同。
+
+即使能扫描整个平面，仍没有对全部扰动统一有效的 $L^2$ 逆误差界。取非零实光滑紧支撑函数 $\chi$ 和 $q_k(x)=\chi(x)\cos(kx_1)$。有 $\|q_k\|_2\to\|\chi\|_2/\sqrt2$，同时 $\|Mq_k\|_2\to0$。对固定 $\xi$，每段半圆上加权测度 $e^{-i\xi\cdot x}d\ell$ 在横轴的投影有可积密度，端点的平方根奇异性可积。黎曼–勒贝格引理给出 $\widehat\mu(\xi\pm k e_1)\to0$。将此式用于调制后的 $\widehat\chi$，由有界收敛估计与普朗歇雷尔等式即得钟差的极限。取 $L_0>\|\chi\|_\infty$ 可使所有示例都为正钟速场。这个结论针对按规定速度沿弧移动的钟和可平移的平面模型。
+
+<a id="mirror-s-arc-translated-orthogonal-response"></a>
+
+**平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？** `ARGUED` 对[平移实验](#mirror-s-arc-translated-clock-field)的均分截面，记水平朝向的钟差测度为 $\mu$。考察空间波数 $(k,0)$，则
+$$
+\widehat\mu(k,0)=\pi R[J_0(Rk)-\cos(Rk/2)J_0(Rk/2)]
+=-\pi R^3 k^2/16+O(R^5 k^4).
+$$
+这里 $J_0(s)=\pi^{-1}\int_0^\pi\cos(s\cos t)\,dt$。外弧给出第一项，两内臂的中心位移 $\pm R/2$ 合成余弦因子。沿直径变化的长波钟速只有二阶响应。一旦将装置转过 $\pi/2$，同一波向的读数便有一阶项，因为原装置的高度一阶矩为 $2R^2$。
+
+设 $\mu_\perp$ 为转过直角后的钟差测度。任意波矢 $\xi$ 上，将两个复乘子的一阶项合并，所得向量的范数为 $2R^2|\xi|$。每个分量余项的绝对值至多 $\pi R^3|\xi|^2$，因为 $|e^{-it}-1+it|\le t^2/2$，测度的总变差至多 $2\pi R$ 且支撑在半径 $R$ 内。若钟速扰动的频谱位于 $k_{\min}\le|\xi|\le1/(\sqrt2\pi R)$，其中 $k_{\min}>0$，则普朗歇雷尔等式给出
+$$
+R^2 k_{\min}\|q\|_2\le \left(\|M q\|_2^2+\|M_\perp q\|_2^2\right)^{1/2}.
+$$
+在这个已知频带上，两次平面扫描给出了全方向均适用的误差控制。对未标定的常数背景，两种朝向的差分读数仍为零。
+
+<a id="mirror-s-arc-reunion-gyroscope"></a>
+
+**两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？** `MODEL` 在平直闵可夫斯基时空的同一惯性实验室里，以恒定速率 $0<v<c$ 走[外半圆与内侧 S 弧](#mirror-s-arc-octant-clock-grid)。从左向右外弧向上，内弧先向上、再向下。外弧随后沿下半圆从右回到左。S 弧的返程走去程关于竖直中线的镜像，从右向左。两条回路均长 $2\pi R$，出发和重逢时两只钟的速度都竖直向上，故在同一事件有同一瞬时静止系，可以直接比较两支初始对齐的无力矩陀螺。取 $\gamma=(1-v^2/c^2)^{-1/2}$，两只钟积累的固有时相同，均为 $2\pi R/(\gamma v)$。
+
+`ARGUED` 用实验室坐标轴经无转动洛伦兹推动所确定的瞬时静止标架，描述费米–沃克输运的陀螺。在匀速平面运动中，若速度方向转过有符号角 $d\theta$，陀螺在该标架中转过 $-(\gamma-1)d\theta$。外圆的速度方向共转 $-2\pi$，四段内弧则依次转 $-\pi,+\pi,+\pi,-\pi$。因此在共同的最终静止系中，外路陀螺相对内路转过 $2\pi(\gamma-1)$，向量方向按 $2\pi$ 取模。取 $v=3c/5$，则 $\gamma=5/4$，两路输运的相对转动是绕平面法线转过 $\pi/2$。若两支陀螺的自旋轴起初在平面内且对齐，重逢时两轴恰相差 $\pi/2$。若初始自旋轴均沿法线，重逢时仍然对齐。此处采用平面物理陀螺的输运律。[托马斯转动与静止标架](https://www.nature.com/articles/s41598-022-20942-w)
+
+实验缩小时还要计入推动钟的代价。在半径为 $r$ 的各段，固有加速度为 $\gamma^2v^2/r$。若大小至多为 $a_{\max}>0$，分点比例为 $p$，则 $(\gamma^2-1)c^2\le a_{\max}R\min(p,1-p)$。因此优化所有分点之后，未按 $2\pi$ 折回的相对转角至多为
+$$
+2\pi\left(\sqrt{1+\frac{a_{\max}R}{2c^2}}-1\right).
+$$
+在等分截面上取达到加速度上界的速率即可取等。这里允许拼接处加速度改变方向或大小，速度连续，两个钟在重逢时继续运动。要得到上述直角至少需 $R=9c^2/(8a_{\max})$，在固定加速度预算下缩小至零时可达转角也趋零。
+
+<a id="mirror-s-arc-proper-speed-budget"></a>
+
+**速度方差能将太极回路的固有时亏量夹得多紧？** 在[等速重逢实验](#mirror-s-arc-reunion-gyroscope)中固定实验室总时长 $T$、路程 $\ell=2\pi R$、平均速率 $m=\ell/T$ 与速率上限 $m<V<c$。对 $0\le v(t)\le V$ 的可测调度，[限速时钟区间](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)已经给出两个端点。记 $f(w)=\sqrt{1-w^2/c^2}$，$\tau=\int_0^T f(v(t))\,dt$。若时间平均的速率方差为正，固定平均速率的最优界为
+$$
+Q_m(0)\le\frac{f(m)-\tau/T}{\operatorname{Var}(v)}\le Q_m(V),\qquad
+Q_m(x)=\int_0^1(1-s)\frac{ds}{c^2 f(m+s(x-m))^3}.
+$$
+
+`ARGUED` 泰勒公式给出 $f(m)+f'(m)(x-m)-f(x)=(x-m)^2 Q_m(x)$。对时间取平均，一阶项消失，所求比值就是按 $(v-m)^2$ 加权的 $Q_m(v)$ 平均值。定义 $Q_m$ 的被积函数随 $x$ 增大，故两端给出最小值与最大值。要逼近任一端，用时间占比 $p$ 取速率 $x=0$ 或 $x=V$，其余时间取 $(m-px)/(1-p)$。当 $p$ 足够小时两种调度都可行，平均速率均为 $m$，后一段对速率方差的贡献仅为 $O(p^2)$。令 $p\downarrow0$，两个极限比分别达到界中的常数。两钟走相同路程且在同一事件抵达时，各自调度的速率方差因而约束了相对于匀速读数的亏量。这里的调度只受速率上限约束。
+
+<a id="mirror-s-arc-reunion-clock-field"></a>
+
+**只读重逢时的钟，沿途的哪一项区域差异会消失？** `MODEL` 按[等速重逢](#mirror-s-arc-reunion-gyroscope)的两条平面回路，改读[被动钟场](#mirror-s-arc-fixed-clock-field)的累积量 $T=v^{-1}\int L\,d\ell$。固定端点与半径 $R$，沿横轴向右为 $x$ 正向，竖直向上为 $y$ 正向。设
+$L=a+bx+cy+dx^2+exy+fy^2$ 在整个圆盘上为正。内侧去程的左上臂半径为 $pR$，右下臂半径为 $(1-p)R$，返程取竖直中线的镜像。外侧去程取上半圆，回程取下半圆。
+
+`ARGUED` 对所有 $0<p<1$，整圈钟差为
+$$
+v(T_{\rm out}-T_{\rm in})=\pi R^3 p(1-p)(d+3f)+4R^2(1-2p)c.
+$$
+两条内路彼此为 $x\mapsto-x$ 的镜像，故所有关于 $x$ 为奇的项都相消。外圆的一阶高度矩为零。内路在半径 $pR$ 的上弧上走两次，在半径 $(1-p)R$ 的下弧上也走两次，故总高度矩为 $4R^2(2p-1)$。二次偶项在上下镜像时不变，其差是单程的两倍。取 $p=1/2$ 可读出 $d+3f$，再取任一非等分分点即可读出 $c$。全部分点都等时，当且仅当 $c=0$ 且 $d+3f=0$。
+
+例如取 $L=1+\epsilon xy/R^2$，$0<|\epsilon|<2$。所有分点的整圈读数都与均匀钟场相同。若在中途两路第一次相遇时也保存读数，去程的外路减内路为 $2\epsilon R p(1-p)/v$，返程则为其相反数。这个同一钟场给出了可测的中途差异，以及重逢计时对这项差异的精确抵消。
+
+<a id="mirror-s-arc-rindler-reunion"></a>
+
+**加速实验室中的两只钟何时给出不同的读数？** `MODEL` 在平直时空的林德勒坐标中取度规 $ds^2=-c^2(1+ay/c^2)^2dt^2+dx^2+dy^2$，其中 $a$ 为 $y=0$ 处实验室沿 $y$ 轴的有符号固有加速度，$t$ 是该处静止钟的时间。沿既定导轨保持坐标速率 $d\ell/dt=v$。位于 $y$ 的静止观察者只需把当地速率调为 $v/(1+ay/c^2)$。设 $\epsilon=aR/c^2,\ \beta=v/c,\ \gamma=(1-\beta^2)^{-1/2}$，取 $0<\beta<1$ 且 $|\epsilon|<1-\beta$，整条导轨都满足类时条件。内路取等分 S 弧，向上弯的左臂和向下弯的右臂各有半径 $R/2$，回程沿其关于竖直中线的镜像。外路沿半径 $R$ 的上半圆去、下半圆回。两只钟分别在 $t=\pi R/v$ 的远端和 $t=2\pi R/v$ 的起点相遇。[闭路几何与速度](#mirror-s-arc-reunion-gyroscope) · [林德勒坐标与静止观察者](https://pup-assets.imgix.net/onix/images/9780691207391/9780691207391.pdf#page=42)
+
+`ARGUED` 令 $F(z)=\sqrt{(1+z)^2-\beta^2}$，$G(z)=[F(z)+F(-z)]/2$。运动钟沿导轨积累的固有时间为 $d\tau=F(ay/c^2)d\ell/v$。远端相遇时，外路钟减内路钟的读数为 $(R/v)\int_0^\pi[F(\epsilon\sin\theta)-G(\epsilon\sin\theta/2)]\,d\theta$，在固定 $\beta$ 下等于 $(R/v)[2\gamma\epsilon+O(\epsilon^2)]$。回到起点时两钟的差为
+$$
+\Delta\tau=\frac{2R}{v}\int_0^\pi[G(\epsilon\sin\theta)-G(\epsilon\sin\theta/2)]\,d\theta
+=-\frac{R}{v}\left[\frac{3\pi}{8}\beta^2\gamma^3\epsilon^2+O(\epsilon^4)\right].
+$$
+因此回程消除了加速度的一阶项。对于任一允许的非零 $\epsilon$，外路钟在最后相遇时积累的固有时间严格较少。事实上 $F''(z)=-\beta^2/F(z)^3$，所以 $G'(0)=0$ 且 $G$ 在正半轴的允许区间严格递减。令 $u=|\epsilon|$，在 $[-u,u]$ 上以端值界住 $-F''$，积分两次再用 $\int_0^\pi\sin^2\theta\,d\theta=\pi/2$，可得有限场强下的读数范围
+$$
+\frac{3\pi R\beta^2 u^2}{8vF(u)^3}\ \le\ -\Delta\tau\ \le\ \frac{3\pi R\beta^2 u^2}{8vF(-u)^3}.
+$$
+导轨施力并控制速率，沿途的运动钟直接记录上述时差。这里的曲率恒为零，整个效应可在加速实验室内产生。
+
+<a id="mirror-s-arc-local-speed-reunion"></a>
+
+**沿途只维持当地静止观察者测得的恒速，怎样在同一事件对钟？** `MODEL / ARGUED` 沿用等分太极 S 弧与外圆的回程导轨。令 $n(y)=1+ay/c^2$，$0<\eta=|a|R/c^2<1$，两条闭路各长 $\ell=2\pi R$。若当地静止钟与量尺测得的速率固定为 $w=\beta c$，则 $dt=d\ell/(wn)$，而运动钟在该段积累 $d\tau=\sqrt{1-\beta^2}\,d\ell/w$。因此同速预跑时，两只运动钟各自过线时的累积读数相等，而起点 $y=0$ 的同一只站钟将两次过线记在不同时刻 $\ell A/w,\ell B/w$。这里外、内路对 $1/n$ 的弧长均值分别为
+$$
+A=(1-\eta^2)^{-1/2},\qquad B=(1-\eta^2/4)^{-1/2}.
+$$
+两式来自整圈平均 $(2\pi)^{-1}\int_0^{2\pi}(1+z\sin\theta)^{-1}\,d\theta=1/\sqrt{1-z^2}$。内路的上下半圆合起来给出竖直振幅 $R/2$。记 $k=A/B>1$，同一站钟的两次出发至过线时长之比即可标定 $k$。[林德勒度规与导轨](#mirror-s-arc-rindler-reunion)
+
+保持外路当地速率为 $w$。可让内钟也按 $w$ 行进，先回到起点后停在站钟旁，等到外钟回返。采用理想瞬时停靠，等候段的固有时等于站钟经过的时间。也可令内路全程以当地恒速 $w/k$ 行进，恰好在外钟过线时到达。两方案最终重逢于同一事件 $t=\ell A/w$，内钟比外钟多走的固有时依次为
+$$
+\Delta\tau_{\rm wait}=\frac{\ell}{w}(A-B),\qquad
+\Delta\tau_{\rm slow}=\frac{\ell}{w}\left[\sqrt{k^2-\beta^2}-\sqrt{1-\beta^2}\right].
+$$
+两式均严格为正。第二式中括号内的差随 $\beta$ 从 $0$ 到 $1$ 严格递增，其两端极限分别为 $k-1,\sqrt{k^2-1}$。第一式括号为 $B(k-1)>k-1$，故仅当 $B^2(k-1)<k+1$ 时，两方案的时差排序才会随速度反转。`CERT` 取 $\eta=1/2$，此时 $k=\sqrt5/2,\ B=4/\sqrt{15}$，交叉速度满足
+$$
+\beta_*^2=1-\frac14\left[(k+1)/B-B(k-1)\right]^2,\qquad \beta_*\simeq0.26431536.
+$$
+低于此速时，等候的内钟记录较多，高于此速时，匀速慢行的内钟记录较多。比较只需在最终重逢时读取随行钟。
+
+<a id="mirror-s-arc-two-speed-curvature"></a>
+
+**同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？** `MODEL` 将[加速实验室中的等分太极回路](#mirror-s-arc-rindler-reunion)置于静态度量 $ds^2=-c^2N(y)^2dt^2+dx^2+dy^2$ 中，设正函数 $N$ 四次连续可微，中心处 $N(0)=1$。写 $g=N'(0),\ k=N''(0)$。每次实验取固定坐标弧速 $v$，静止观察者测得的局部速率为 $v/N(y)$。令 $\beta=v/c,\ \gamma=(1-\beta^2)^{-1/2}$，选取 $N>\beta$ 的圆盘。两路在同一事件重逢，外路固有时减内路固有时记作 $\Delta\tau_v$。
+
+`ARGUED` 令 $F_v(y)=\sqrt{N(y)^2-\beta^2}$，$G_v(y)=(F_v(y)+F_v(-y))/2$。上下半圆的精确钟差为 $(2R/v)\int_0^\pi [G_v(R\sin\theta)-G_v(R\sin\theta/2)]\,d\theta$。取归一化读数 $D_v(R)=8v\Delta\tau_v/(3\pi\gamma R^3)$，则
+$$
+\left|D_v(R)-\big[k-(\gamma^2-1)g^2\big]\right|
+\le \frac{5R^2}{64\gamma}\max_{|y|\le R}|F_v^{(4)}(y)|.
+$$
+二阶系数来自 $F_v''(0)=\gamma k-\beta^2\gamma^3 g^2$。对偶函数 $G_v$ 取三阶泰勒展开。对 $u\ge0$，积分余项在 $u$ 和 $u/2$ 的核之差非负，因而余项之差至多为 $\max|F_v^{(4)}|(u^4-(u/2)^4)/24$（按绝对值）。代入 $u=R\sin\theta$ 并用 $\int_0^\pi\sin^4\theta\,d\theta=3\pi/8$ 即得上界。
+
+令两次实验的 $\lambda_i=\gamma_i^2-1$ 满足 $\lambda_2>\lambda_1$，对应的小半径极限为 $d_i$。两次读数给出
+$$
+g^2=\frac{d_1-d_2}{\lambda_2-\lambda_1},\qquad
+k=\frac{\lambda_2 d_1-\lambda_1 d_2}{\lambda_2-\lambda_1}.
+$$
+实验室中心的固有加速度大小为 $c^2|g|$。取 $R^\rho{}_{\sigma\mu\nu}$ 的导数项为 $\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}$，直接计算中心处的正交标架分量 $R_{\hat0\hat y\hat0\hat y}=N''(0)/N(0)=k$。例如线性 $N$ 可以给出非零钟差而 $k=0$。在有限半径，将测量误差和上式的四阶余项一并带入两条线性公式。这一判据依赖指定的静态度量与速率协议。
+
+<a id="mirror-s-arc-planar-tidal-clock"></a>
+
+**只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？** `MODEL` 在[双速实验](#mirror-s-arc-two-speed-curvature)中允许光滑静态钟速 $N(x,y)$ 依赖两个平面坐标，空间度量仍为欧氏度量。固定坐标速率 $0<v<c$，于中心归一化 $N(0)=1$。记 $\boldsymbol g=\nabla N(0),\ H=\nabla^2N(0)$，以及 $K=H-(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$。设等分太极弧的直径方向为单位向量 $t$，逆时针转过直角为 $n$，外弧去程朝 $n$ 弯。对于不同半径的实验，各自在对端首次相遇和最后重逢时记录外钟读数减内钟读数。定义相应极限
+$$
+B_t=\lim_{R\downarrow0}\frac{v\Delta\tau_{\rm far}}{2\gamma R^2},\qquad
+D_t=\lim_{R\downarrow0}\frac{8v\Delta\tau_{\rm loop}}{\pi\gamma R^3}.
+$$
+
+`ARGUED` 去程弧长测度之差的一阶矩为 $2R^2 n$。整圈则是外圆减去两个半径 $R/2$、圆心为 $\pm Rt/2$ 的圆，其奇数阶矩全部为零。在 $(t,n)$ 基底，二阶矩矩阵是 $\pi R^3\operatorname{diag}(1,3)/4$。对沿途积累率 $\sqrt{N^2-\beta^2}$ 展开，其中心梯度为 $\gamma\boldsymbol g$，黑塞矩阵为 $\gamma K$。于是
+$$
+B_t=\boldsymbol g\cdot n,\qquad D_t=3\operatorname{tr}K-2t^\mathsf T Kt.
+$$
+取 $t=e_1,e_2,(e_1+e_2)/\sqrt2$，依次将整圈读数记为 $D_1,D_2,D_{45}$。令 $S=(D_1+D_2)/4$，则
+$$
+\boldsymbol g=(-B_{e_2},B_{e_1}),\qquad
+K_{11}=(3S-D_1)/2,\quad K_{22}=(3S-D_2)/2,\quad K_{12}=S-D_{45}/2 .
+$$
+加回 $(\gamma^2-1)\boldsymbol g\boldsymbol g^\mathsf T$ 就得到平面内全部三个潮汐分量 $R_{\hat0 i\hat0 j}=H_{ij}$，曲率符号约定同双速实验。若只测两个坐标轴方向，纯混合曲率 $H_{12}$ 可以改变而不影响这两个整圈极限。固定速率时，四次连续可微的 $N$ 使已归一化的中途和整圈读数分别有 $O(R)$ 和 $O(R^2)$ 的截断误差。[用钟测量引力场的更一般方案](https://doi.org/10.1103/PhysRevD.98.024032)
+
+<a id="mirror-s-arc-two-speed-all-radii"></a>
+
+**如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？** `MODEL` 沿用[两种坐标弧速的实验](#mirror-s-arc-two-speed-curvature)。现在只须 $N(y)$ 连续、$N(0)=1$，并在 $[-R,R]$ 上满足 $N>\beta_2>\beta_1>0$。对每个 $r=R,R/2,R/4,\ldots$，分别以 $v_i=c\beta_i$ 走完外圆和等分的内侧太极回路。
+
+`ARGUED` 若每个半径在两个速率下的重逢钟差均为零，则整个 $[-R,R]$ 上都有 $N(y)=1$。取 $\Theta$ 在 $[0,2\pi]$ 均匀，令 $A_i(r)=\mathbb E\sqrt{N(r\sin\Theta)^2-\beta_i^2}$。因内圈的高度分布与半径 $r/2$ 的圆相同，钟差恰为 $(2\pi r/v_i)[A_i(r)-A_i(r/2)]$。逐次减半并用连续性得 $A_i(R)=A_i(0)=\sqrt{1-\beta_i^2}$。
+
+在外圆上记 $Y=\sqrt{N(R\sin\Theta)^2-\beta_1^2}$ 和 $f(z)=\sqrt{z^2-(\beta_2^2-\beta_1^2)}$。两个已知平均值满足 $\mathbb E f(Y)=f(\mathbb E Y)$。函数 $f$ 在所用区间严格凹，等号要求 $Y$ 几乎处处为常数。$R\sin\Theta$ 的支撑为整个高度区间，连续性遂把 $N=1$ 推广到其每一点。
+
+单一速率在全部半径上都等时，仍容许真正的潮汐曲率。固定 $\beta_1$，取非零且充分小的 $h$，令 $a=\sqrt{1-\beta_1^2}$ 以及 $N(y)=\sqrt{\beta_1^2+(a+hy)^2}$，在整个截面保持 $a+hy>0$。积累率便是 $a+hy$，对每一圆周的平均都为 $a$；然而 $N''(0)=\beta_1^2h^2>0$。第二种速率检验的正是第一种速率的这些相同读数所未决定的空间变化。
+
+<a id="mirror-s-arc-finite-radii-rms"></a>
+
+**只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？** `MODEL` 在[双速逐级缩弧](#mirror-s-arc-two-speed-all-radii)的截面上，另知 $L\le N\le U$，其中 $L>\beta_2>\beta_1$，并有 $|F_i''|\le H_i$，$F_i(y)=\sqrt{N(y)^2-\beta_i^2}$。对 $r_j=R/2^j$，只测 $j=0,\ldots,m-1$。设各次真实钟差的绝对值至多为 $\eta_i$ 秒；可将仪器误差加到所观测的绝对钟差上取得这个上界。
+
+`ARGUED` 令 $\Theta$ 为均匀角，$A_i(r)=\mathbb E F_i(r\sin\Theta)$。把每次两钟的钟差换算为 $A_i(r_j)-A_i(r_{j+1})$ 后相加，尾端的线性项由对称性抵消，得到
+$$
+|A_i(R)-F_i(0)|\le e_i,\qquad
+e_i=\frac{v_i\eta_i}{2\pi R}(2^m-1)+\frac{H_i(R/2^m)^2}{4}.
+$$
+第一项说明钟面分辨率固定时，缩得更小的每一步都会放大归一化误差。第二项则随末端半径缩小而下降。
+
+写 $\delta=\beta_2^2-\beta_1^2$，$M=\sqrt{(L^2-\beta_1^2)/(L^2-\beta_2^2)}$，$\kappa=\delta/(U^2-\beta_2^2)^{3/2}$。以 $Y=F_1(R\sin\Theta)$ 和 $f(z)=\sqrt{z^2-\delta}$ 表示两个速率的联系，$f'\le M$ 且 $-f''\ge\kappa$。于是
+$$
+\mathbb E\!\left[(N(R\sin\Theta)-1)^2\right]
+\le \operatorname{Var}(Y)+e_1^2
+\le \frac{2(Me_1+e_2)}{\kappa}+e_1^2 .
+$$
+第一步用到从 $Y$ 回到 $N=\sqrt{Y^2+\beta_1^2}$ 的导数至多为一。第二步由强凹性得到 $\kappa\operatorname{Var}(Y)/2\le f(\mathbb E Y)-\mathbb E f(Y)$，再以两个平均值的误差估计右端。该式约束的是沿外圆均匀取角时的均方钟速差。如果 $\eta_i=O(\eta)$，其余尺度及正的导数上界固定，平衡两项使末端半径取到与 $\eta^{1/3}$ 同阶的二分尺度，可给出 $O(\eta^{1/3})$ 的均方根误差上界。
+
+<a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
+
+**在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？** `ARGUED` 只记录[两路重逢钟差](#mirror-s-arc-two-speed-all-radii)时，可以构造一个光滑非恒定的 $N$ 通过所有这些测试。令 $M_s d=\mathbb E d(s\sin\Theta)$，其中 $\Theta$ 为均匀角。把每个测试半径 $r$ 和 $r/2$ 合并去重，按 $s_1>\cdots>s_m>0$ 排列，另设 $s_{m+1}=0$。
+
+先造光滑非负偶函数 $d$，在中心附近为零，同时让所有 $M_{s_i}d=1$。取偶函数 $\chi$，在中心的一个小邻域内为零、稍远处为一，$0\le\chi\le1$。在每层 $s_{j+1}<|y|<s_j$ 内各放一个非零的非负光滑偶凸起 $u_j$，其支撑紧含于该层。矩阵 $M_{s_i}u_j$ 为上三角且对角元为正。缩小 $\chi$ 的过渡邻域时，所有 $M_{s_i}\chi^2\to1$，故用这个矩阵求得的校正系数 $\alpha_j\to0$。取 $d=\chi^2+\sum_j\alpha_j u_j$。校正只发生在 $\chi=1$ 的区域，系数足够小时 $d$ 在校正处仍为正，且 $\sqrt d$ 光滑。
+
+令 $a=\sqrt{1-\beta_1^2}$，$f(z)=\sqrt{z^2-(\beta_2^2-\beta_1^2)}$，并定义 $q(t)=f(a)-[f(a+t)+f(a-t)]/2$。严格凹性与解析性使 $q(t)=t^2 h(t^2)$，其中 $h(0)>0$ 且 $h$ 在零附近解析。因此 $q$ 在非负小区间有逆，$q^{-1}(z)$ 在该处是 $\sqrt z$ 乘以一个光滑函数。对足够小的 $\lambda>0$ 取
+$$
+H(y)=\operatorname{sgn}(y)q^{-1}(\lambda d(y)),\qquad
+N(y)=\sqrt{\beta_1^2+(a+H(y))^2}.
+$$
+$H$ 在中心邻域为零，是光滑奇函数，$N(0)=1$，且可使 $N>\beta_2$。第一种速率下，所有给定圆的平均积累率都是 $a$。第二种速率的偶部为 $f(a)-\lambda d(y)$，故这些圆的平均值都为 $f(a)-\lambda$。每一个测试只读取两个平均值之差，所以两种速率的全部钟差都为零。第二种速率的绝对平均值却比中心标定值少 $\lambda$，这指出了本例中会显露空间变化的另一项读数。
+
+<a id="mirror-s-arc-absolute-ring-lapse"></a>
+
+**如果保留两个绝对钟面读数，是否还需要一系列半径？** `MODEL` 在[两种坐标弧速的截面](#mirror-s-arc-two-speed-curvature)上，用半径 $R$ 的同一个外圆，分别以 $0<\beta_1<\beta_2$ 对应的速率 $v_i=c\beta_i$ 走一圈，保存各自的固有时 $\tau_i$。假设静态钟速 $N(y)$ 连续，并在截面上满足 $\beta_2<L\le N\le U$，其中 $L<U$。置 $A_i=v_i\tau_i/(2\pi R)$，这是 $F_i(y)=\sqrt{N(y)^2-\beta_i^2}$ 沿圆周的平均值。
+
+`ARGUED` 令 $\delta=\beta_2^2-\beta_1^2$、$f(z)=\sqrt{z^2-\delta}$ 和 $Y=F_1(R\sin\Theta)$，其中 $\Theta$ 为均匀角。由严格凹性，
+$$
+G=f(A_1)-A_2\ge0,\qquad
+\frac{2G}{M}\le\operatorname{Var}(Y)\le\frac{2G}{\kappa},\qquad
+M=\frac{\delta}{(L^2-\beta_2^2)^{3/2}},\quad
+\kappa=\frac{\delta}{(U^2-\beta_2^2)^{3/2}} .
+$$
+这是因为 $A_1=\mathbb E Y$、$A_2=\mathbb E f(Y)$，且 $\kappa\le-f''\le M$；在平均值处用泰勒公式并取期望即得。一个半径上 $G=0$ 就能断定整个高度区间的 $N$ 恒定，因为圆周所扫过的高度以整个区间为支撑。若 $G>0$，两次绝对计时给出的数值还界定了一种速率下沿圆周所见的钟速方差。
+
+对有误差的读数，将 $A_i$ 的各自区间 $[a_i,b_i]$ 先与该速率的物理范围相交。若相交后均非空，则真实的 $G$ 在 $[f(a_1)-b_2,f(b_1)-a_2]$ 与 $[0,\infty)$ 的交集中。下端点为正时，即使考虑读数误差也能排除均匀钟场。[有限组相对钟差的反例](#mirror-s-arc-finite-radii-hidden-lapse)
+
+<a id="mirror-s-arc-null-speed"></a>
+
+**能否在一个固定半径上找出让两路恰好等时的速度？** `MODEL` 采用[对单一速率隐藏曲率的截面](#mirror-s-arc-two-speed-all-radii)，$N(y)^2=\beta_*^2+(a+hy)^2$，其中 $0<\beta_*<1$，$a=\sqrt{1-\beta_*^2}$，$h\ne0$。选定满足 $a+hy>0$ 的导轨半径 $R$，并让实验速率 $\beta c$ 保持类时。
+
+`ARGUED` 积累率和二阶导数为
+$$
+F_\beta(y)=\sqrt{(a+hy)^2+\beta_*^2-\beta^2},\qquad
+F_\beta''(y)=\frac{h^2(\beta_*^2-\beta^2)}{F_\beta(y)^3}.
+$$
+因此，$\beta<\beta_*$ 时 $F_\beta$ 严格凸，其偶部在正半轴严格递增；$\beta>\beta_*$ 时结论反向。整圈读数只比较偶部在 $R\sin\theta$ 和 $R\sin\theta/2$ 的值，故对每一个 允许的半径，外钟减内钟的符号都是 $\operatorname{sgn}(\beta_*^2-\beta^2)$。在 $\beta=\beta_*$ 时，$F_\beta(y)=a+hy$，两条完整路线等时，而首次相遇时外钟领先的有符号量满足 $v_*\Delta\tau_{\rm far}=2hR^2$。在该参数族内，连续调速找到零钟差便给出 $\beta_*$，中途读数给出带符号的 $h$，从而测出中心潮汐分量 $N''(0)=\beta_*^2 h^2$。
+
+有限速度扫描的灵敏度也可给出界。在截面上记 $F_{\min},F_{\max}$ 为当前速率对应的最小、最大积累率。对二阶导数界积分两次并沿圆周平均，得到
+$$
+\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\max}^3}
+\le|\Delta\tau_v|\le
+\frac{3\pi R^3 h^2|\beta_*^2-\beta^2|}{8vF_{\min}^3}.
+$$
+在两个实测速率处钟差可靠地异号，就把 $\beta_*$ 夹在两者之间。
+
+<a id="mirror-s-arc-rational-equatorial-budget"></a>
+
+**极小圆弧体的有理时间—空间分配，何时能由随行钟实际读出？** `MODEL` 取 $\nu\in\mathbb Q\cap[0,1]$，定义 $q=(1-\nu^2)/(1+\nu^2)$、$r=2\nu/(1+\nu^2)$。有理恒等式 $q^2+r^2=1$ 给出单位圆第一象限的一种参数化。若 $r$ 是以最大半径为单位的圆盘半径，$r^2$ 就是截面积的比例。赋予这两个数时钟意义，需要一个运动协议。取平直时空的惯性实验室，两次同地事件之间的实验室时间为 $T$。要求运动钟在 $T/2$ 时到达横向距离 $d=rcT/2$，在 $T$ 时返回起点。这里把中途位移与参考光程之比规定为 $r$。
+
+`ARGUED` 任一满足条件的因果轨迹，其固有时都满足
+$$
+\frac{\tau}{T}=\frac1T\int_0^T\sqrt{1-|\boldsymbol v(t)|^2/c^2}\,dt
+\ \le\ \sqrt{1-r^2}=q.
+$$
+每半段的平均速度矢量由两端位移固定，大小均为 $rc$。在每半段分别对凹函数 $\sqrt{1-|\boldsymbol v|^2/c^2}$ 用詹森不等式，即得上界。对 $r<1$，两段各以恒定速度矢量直行才能取等，允许在中途理想折返。在 $r=1$ 的边界，两半段都必须沿光线行进，固有时为零。转动出程的方位能改变路径而保持等号及同一个全局节拍。
+
+以 $\nu=1/3$ 为例，$r=3/5,\ q=4/5$。改沿直径为 $d$ 的圆以恒速走完一周，在相同三个时刻经过起点、对径点、起点，实际速率变为 $\pi r c/2$。该路线有 $\tau/T=\sqrt{1-9\pi^2/100}\simeq0.33427$。取 $\nu=1/2$ 时，有理上界为 $3/5$，但相同时间内走完该圆已要求速率 $2\pi c/5>c$。所以把等式读成每条路径自己的钟速，需要进一步指定路线及其速度；仅给定赤道截面和抵达时刻，能推出的是这个尖锐上界。[等长太极回路的重逢时钟](#mirror-s-arc-reunion-gyroscope)
+
+<a id="mirror-s-arc-observer-window-lune"></a>
+
+**转动记忆窗、反转球面月牙和记录路径，会分别改变哪个读数？** `MODEL` 取[有理预算](#mirror-s-arc-rational-equatorial-budget)在 $\nu=1/2$ 的单位向量 $u=(3/5,4/5)$。以单位向量 $m$ 张成的直线作为欧氏记忆窗，记录平方投影 $|\langle u,m\rangle|^2$ 和正交残差。取 $m=(1,0)$ 得 $(9/25,16/25)$，改取 $m=(4/5,3/5)$ 得 $(576/625,49/625)$。两组之和均为一；同一条世界线的固有时在这个只改动读出方向的操作下保持原值。把投影标定为时钟仍需指定上节的物理协议。
+
+`ARGUED` 在另一项角度实验中，取单位布洛赫球北极 $p$、赤道点 $a=(1,0,0)$ 与 $b=(\cos\phi,\sin\phi,0)$。对 $-\pi<\phi<\pi$，实格拉姆行列式为 $\sin^2\phi$，而对 $P_s=(I+s\cdot\sigma)/2$ 的有序巴格曼量 $\operatorname{tr}(P_pP_aP_b)=(1+\cos\phi+i\sin\phi)/4$，其辐角为 $\phi/2$。从北极沿经过 $a$ 的经线走到南极，经 $b$ 返回北极，则两经线月牙的有向立体角为 $2\phi$；按正本征自旋沿场方向绝热输运的约定，贝里相位为 $-\phi$ 模 $2\pi$。当 $\phi=\pm\pi/2$ 时，实格拉姆行列式同为一，而定向的月牙相位相反。前一个巴格曼量含三个投影，后一个闭路由两条经过不同赤道点的经线构成。[贝里原文](https://doi.org/10.1098/rspa.1984.0023)
+
+若让两路等振幅入射，并与归一化标记态 $m_1,m_2$ 关联，记 $d=\langle m_1|m_2\rangle$，相对相位 $\Delta$ 包含可调参考相位。平衡合束器给两个端口的概率 $(1\pm\operatorname{Re}(d e^{i\Delta}))/2$。标记正交时，忽略标记的读者在两个端口各读到一半；标记相同时可扫出完整条纹。移去末端合束器，两个探测器分别读各臂的探测概率，平衡入射时也各为一半。观察者选择读出基底、记录哪一臂、以及在经典规则表中选择首个可执行门，是三种可独立规定的操作。[惠勒延迟选择的实验实现](https://arxiv.org/abs/quant-ph/0610241)
+
+<a id="mirror-s-arc-reunion-spin-fringe"></a>
+
+**等固有时的两条路线会产生多深的干涉条纹？** `MODEL` 在[太极弧重逢实验](#mirror-s-arc-reunion-gyroscope)另加一套理想的双路相干控制。制备等权路径振幅，约定分束、推动及合束装置的附加相位已校准。质量相同，作用量中的自由质点项 $-mc^2\tau$ 在两路相同。令垂直于平面的方向为 $z$，假定惟一依赖路径的内态演化是费米–沃克转动在自旋 $1/2$ 上从恒等元连续选取的提升。相对算符为 $U=\exp(-i\Delta\sigma_z/2)$，其中 $\Delta=2\pi(\gamma-1)$ 是未折回的相对转角。
+
+`ARGUED` 对自旋密度矩阵 $\rho=(I+\boldsymbol r\cdot\boldsymbol\sigma)/2$，扫外加参考相位 $\varphi$，一个输出端的概率是 $(1+\operatorname{Re}(e^{i\varphi}C))/2$，其中
+$$
+C=\operatorname{tr}(\rho U)=\cos(\Delta/2)-i r_z\sin(\Delta/2).
+$$
+条纹可见度为 $|C|$。在 $\gamma=5/4$，可见度随自旋制备从 $1/\sqrt2$ 变到 $1$。在 $\gamma=3/2$，取 $r_z=0$ 就使条纹完全消失，两路固有时依然相同。在 $\gamma=2$，两支向量陀螺方向再次重合，自旋提升为 $-I$；所有自旋制备都恢复满可见度，条纹相对校准参考平移 $\pi$。
+
+将 $z$ 轴与单位四元数轴 $\mathbf i$ 对齐，使 $\mathbf i$ 表示 $-i\sigma_z$。从 $1$ 出发，要用 §38.18 的门字复现上述三个**终点**，目标分别为 $\exp(\mathbf i\pi/4),\mathbf i,-1$。[64 卦门的带符号轨道](#mirror-octant-native-endpoint-length)表明，第一个目标无法精确达到，后两者最少各需一条和两条指令。连续路径提供相对转角，门字在指定输入上比较终点，干涉读数还要求两路保持相干。
+
+<a id="mirror-s-arc-reunion-spin-reference"></a>
+
+**合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
+
+`ARGUED` 比值 $C_-/C_+=e^{i\Delta}$ 消去共同因子，确定向量转角模 $2\pi$。变换 $(\Delta,A)\mapsto(\Delta+2\pi,-A)$ 保留上述所有读数，故即使三种制备都可用，仍有两个可能的旋子符号。加入一次对照，使两臂自旋演化相同，并实际保持同一装置因子 $A$；该次读数为 $C_0=A$。这时 $C_-/C_0=e^{i\Delta/2}$ 将转角确定到模 $4\pi$，可区分门字的 $+1$ 与 $-1$ 终点。
+
+若每个极化读数的复平面绝对误差至多 $\epsilon<\eta$，从 $C_-/C_+$ 估出的转角在模 $2\pi$ 圆上的误差至多 $2\arcsin(\epsilon/\eta)$。因为从原点到半径 $\epsilon$、中心模长 $\eta$ 的误差圆画切线，其张角的一半正是 $\arcsin(\epsilon/\eta)$；两读数沿相反切线偏移时取等。若对照读数有独立误差 $\epsilon_0<\eta$，由 $C_-/C_0$ 恢复的转角在模 $4\pi$ 圆上的误差至多 $2[\arcsin(\epsilon/\eta)+\arcsin(\epsilon_0/\eta)]$。若此界小于 $\pi$，在两个相距 $2\pi$ 的候选提升中可保证选出正确的一个。两次扫描间的相位漂移须计入这些误差，或另行测定。
+
+<a id="mirror-octant-native-endpoint-length"></a>
+
+**八分体闭路的水平输运端点，需要几条原生门指令才能复现？** 从旋量 $1$ 出发，按给定方向绕[八分体三角形](#mirror-octahedral-phase-readout) $m$ 圈。记该方向的返回旋量为 $\exp(im\pi/4)$，反向则取共轭。比较整条指令对这个输入的有符号旋量输出。由 §38.18 的六十四门轨道，在基点 $i$ 上方可达的旋量恰为 $\{1,i,-1,-i\}$。因此 $m$ 为奇数时无法用任意原生门字精确得到目标。$m$ 模八为零时最少需要零条，为二或六时需要一条，为四时需要两条。一条指令从 $1$ 可达的 23 个有符号单位包含 $\pm i$ 且缺少 $-1$；用两条则可到达 $-1$。
+
+`ARGUED` 即使整圈端点可以复现，单条边上的提升也受到距离限制。取正向短弧 $i\to j$，其从 $1$ 出发的水平终点为 $r=(1+k)/\sqrt2$。路径 $\exp(k\theta/2)$ 将 $i$ 共轭转到 $\cos\theta\,i+\sin\theta\,j$，且生成方向与霍普夫纤维垂直。对 24 个可达单位 $p$，其实四维内积为 $\langle p,r\rangle=(p_0+p_3)/\sqrt2\le1/\sqrt2$。坐标单位与半整数单位均满足此界，$p=(1+i+j+k)/2$ 取等且确实投影到 $j$。于是任何原生门字在这一个指定顶点处逼近规定水平旋量，最小球面角误差均为 $\pi/4$，最小弦距为 $\sqrt{2-\sqrt2}$。只记录基底方向 $j$ 时，这项误差完全消失。
+
 ## D.5.14 有符号旋量比较的原生参照 {#mirror-ou-native-signed-spinor-reference}
 
 `ARGUED` 若能另外制备一个参照旋量，最灵敏的有符号比较可用两条原生指令达到。记两个有序补角为 $U,V$，$p=\sin a\sin b>0$。对任一单位参照 $E$，两次 $\kappa_\Omega$ 读数之差的模至多为 $|U-V|/2=p$。取 $E$ 平行于 $U-V$ 即可取等。用实际第四角 $C$ 作参照时差为 $p^2$，因而选择参照能改变短边实验中的首项阶数。

@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "93394d06a301dd998426a4ae852714d756ead3f8",
-  "pinned_at": "2026-12-01T22:13:58Z",
+  "commit": "16e7c342b89d321134d741b131168ac1dbf2b96b",
+  "pinned_at": "2026-12-02T02:06:45Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1426,6 +1426,32 @@
       "statement_id": "sha256:1d7f8cb7ed56db6dceac748033587dd1452f778f0fa71b815ae1035406d4659a",
       "line": 250,
       "signature": "theorem shifted_xi_scattering_norm_lt_one (ε : ℝ) (z : ℂ) (he : 0 < ε) (hz : 0 < z.im) : ‖shiftedXiScattering (ε : ℂ) z‖ < 1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order",
+      "kind": "theorem",
+      "statement_id": "sha256:d9606ae50e51d21514deaf44b924b84566fa8891c91caf0b59b4facdd69373a3",
+      "line": 303,
+      "signature": "theorem shifted_xi_interior_energy_dirac_fourth_order : Tendsto (fun ε : ℝ => (ε ^ 4)⁻¹ * ‖1 - shiftedXiScattering (ε : ℂ) (ε * I)‖ ^ 2) (𝓝[≠] 0) (𝓝 (16 * (∑' n : ℕ, if 0 < (actualData.gamma n).re then (actualData.multiplicity n : ℝ) / (actualData.gamma n).re ^ 2 else 0) ^ 2))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order",
+      "kind": "theorem",
+      "statement_id": "sha256:d9606ae50e51d21514deaf44b924b84566fa8891c91caf0b59b4facdd69373a3",
+      "line": 357,
+      "signature": "theorem shifted_xi_interior_energy_first_order (a : ℝ≥0) : Tendsto (fun ε : ℝ => ε⁻¹ * (∫ t : ℝ, ‖1 - shiftedXiScattering (ε : ℂ) ((t : ℂ) + ε * I)‖ ^ 2 ∂cauchyMeasure 0 a)) (𝓝[>] 0) (𝓝 (4 * Real.pi * ∑' n : ℕ, (actualData.multiplicity n : ℝ) * (1 - b (actualData.multiplicity n)) * cauchyPDFReal 0 a (actualData.gamma n).re))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -6292,6 +6318,19 @@
       "statement_id": "sha256:b2e924babce804f3f9719fddb2c12d62480ce61f40ffe4665704dff036f55050",
       "line": 333,
       "signature": "theorem octave_selector_variable_moments {m : ℝ} (hm : m ∈ Ioo 0 1) (q z : ℝ) : (∃ t : Selector, Admissible t ∧ moment 0 t=m/2 ∧ moment 2 t=7/24*q ∧ moment 4 t=31/160*z) ↔ MomentRegion m q z",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Estimation/ThreeApertureDeterminant.determinant_calibration": {
+      "module": "D5/S3/Estimation/ThreeApertureDeterminant",
+      "name": "D5.S3.Estimation.ThreeApertureDeterminant.determinant_calibration",
+      "kind": "theorem",
+      "statement_id": "sha256:d2959d3f0516024da62db581f47b97c442ac8622f478c7aa4ea4c6ecd3a27f55",
+      "line": 49,
+      "signature": "theorem determinant_calibration (w y : Fin n → ℝ) (a d : ℝ) (hw : ∀ i,0≤w i) (hy : ∀ i,0≤y i) (mass : ∑ i,w i=1) (ha : 0<a) (hd : 0<d) : determinant w y a d = (1-marginal w y a)*d^2/2* (∑ i,∑ j,(w i*factor (y i) a d)*(w j*factor (y j) a d)*(y i-y j)^2) ∧ (0<determinant w y a d ↔ ∃ i j,0<w i ∧ 0<w j ∧ 0<y i ∧ 0<y j ∧ y i≠y j)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14119,6 +14158,19 @@
       "line": 120,
       "signature": "theorem unit_perpendicular_pair (a b : Space) : ∃ n : Space, ‖n‖ = 1 ∧ ⟪a, n⟫_ℝ = 0 ∧ ⟪b, n⟫_ℝ = 0"
     },
+    "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight.joint_readout_law": {
+      "module": "D5/S3/Geometry/UnitQuaternions/HopfBilinearEight",
+      "name": "D5.S3.Geometry.UnitQuaternions.HopfBilinearEight.joint_readout_law",
+      "kind": "theorem",
+      "statement_id": "sha256:e50fedff70b25f3a51247ce8f7a3cab7e8e464cf6e428bd12a3e87c83b4a3084",
+      "line": 305,
+      "signature": "theorem joint_readout_law (u v : State) : JointLaw u v (profile v)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment.native_coincidence_iff": {
       "module": "D5/S3/Geometry/UnitQuaternions/HurwitzEndpointMoment",
       "name": "D5.S3.Geometry.UnitQuaternions.HurwitzEndpointMoment.native_coincidence_iff",
@@ -14152,6 +14204,32 @@
       "statement_id": "sha256:5e41ae46a9e548db85c0f00ced7ebd87fb9e5e40233b21ec82c75861aef62b0d",
       "line": 56,
       "signature": "theorem shared_leg_criterion (a b c : ℚ) (same : Bool) (ha : 0<a) (ha' : a≤1) (hb : 0<b) (hc : c≠0) : outerEndpoint a b c-twoEndpoint a b c same = -cayleySin c*(cayleyCos a*cayleySin b+(if same then 1 else -1)*cayleySin a) ∧ middleEndpoint a b c-twoEndpoint a b c same = -(cayleyCos b+(if same then 1 else -1))*cayleySin a*cayleySin c ∧ middleEndpoint a b c ≠ twoEndpoint a b c same ∧ (outerEndpoint a b c=twoEndpoint a b c same ↔ same=false ∧ cayleySin a=cayleyCos a*cayleySin b) ∧ (outerEndpoint a b c=twoEndpoint a b c same → AreaOneTriangle)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame.block_extremizer": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame",
+      "name": "D5.S3.Geometry.WrappedGyroscope.EightRowWaistFrame.block_extremizer",
+      "kind": "theorem",
+      "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
+      "line": 161,
+      "signature": "theorem block_extremizer (t : ℝ) : energy (block t)=10*t^2 ∧ peak (block t)=|t| ∧ (∀ m : Frame, energy m=10*t^2 → |t|≤peak m)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame.readout_energy_peak": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/EightRowWaistFrame",
+      "name": "D5.S3.Geometry.WrappedGyroscope.EightRowWaistFrame.readout_energy_peak",
+      "kind": "theorem",
+      "statement_id": "sha256:cbcb5c0a4f4cb943e2ae91822e894c409fdbb422071ea7d7d265209ab2363e11",
+      "line": 104,
+      "signature": "theorem readout_energy_peak (m : Frame) : meanSquare m=(energy m+diagonalEnergy m)/16 ∧ energy m≤10*(peak m)^2 ∧ (energy m=10*(peak m)^2 ↔ twoAt m.x m.y (third m) (peak m) ∧ oneAt m.a m.b m.c (2*peak m))",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -30563,6 +30641,32 @@
       "statement_id": "sha256:316ec3ac435da21df18698f855f172bc09f933cc12369b0db97336c840f16737",
       "line": 67,
       "signature": "theorem signed_gain_iff_columns (L : J → I → ℝ) {C : ℝ} (hC : 0 ≤ C) : (∀ e : I → ℝ, (∑ i, e i) = 0 → totalVariation (decode L e) 0 ≤ C * errorSize e) ↔ ∀ a b : I, totalVariation (fun j => L j a) (fun j => L j b) ≤ C",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeterogeneousCountIdentifiability.count_identifiability": {
+      "module": "D5/S3/TotalVariation/HeterogeneousCountIdentifiability",
+      "name": "D5.S3.TotalVariation.HeterogeneousCountIdentifiability.count_identifiability",
+      "kind": "theorem",
+      "statement_id": "sha256:a73c13c73033b60a7ff379009bb4eb301097f84347519ec097053e4be8eacc78",
+      "line": 233,
+      "signature": "theorem count_identifiability (δ : I → ℝ) (f : ℕ → ℝ) : Identifiable δ f ↔ if ∃ i, δ i=0 then ∀ k, k≤Fintype.card I → f k=f 0 else if ∀ i j,δ i=δ j then True else ∀ k, k<Fintype.card I → f k=f 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/TotalVariation/HeterogeneousCountIdentifiability.observed_parity": {
+      "module": "D5/S3/TotalVariation/HeterogeneousCountIdentifiability",
+      "name": "D5.S3.TotalVariation.HeterogeneousCountIdentifiability.observed_parity",
+      "kind": "theorem",
+      "statement_id": "sha256:a73c13c73033b60a7ff379009bb4eb301097f84347519ec097053e4be8eacc78",
+      "line": 147,
+      "signature": "theorem observed_parity (δ : I → ℝ) (w : Finset I → ℝ) : observed δ w (-1)=w univ * ∏ i,(-2*δ i)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
