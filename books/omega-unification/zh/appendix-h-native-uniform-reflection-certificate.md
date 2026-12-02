@@ -2,7 +2,7 @@
 
 [普通用时反射的短时仿射证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-source-holding-reflection-detail)已经说明：每个指定的平稳分量混合都有两时刻负配对。[实际注册体的证明](appendix-h-native-reflection-and-elapsed-time.md#ou-native-registered-body-reflection-detail)又将存在性推进到体坐标多项式，但时间、系数与次数可以依赖准备。本节在一条已知完整有限轨道上，将同一个有限检验固定在增益和权重选定之前。选择一个可辨认状态，按轨道最短时长安排四次读取，再用最长时长校准系数，就得到严格正的、可由几何计算的负裕量。
 
-以下是既有 `MODEL` 内的 `ARGUED` 书面数学。经典 RH 由 [@thm-ou-ch03-imported-rh] 的已证冻结声明提供实际零点的临界线身份。本节复用上述仿射证明、任意混合存在性与 Hurwitz 见证；新增内容是同一固定轨道上的统一常数、精确有限插值及其误差、统计与对应映射后果。物理准备、仪器标定、数据和独立重复实验并未给出。
+以下是既有 `MODEL` 内的 `ARGUED` 书面数学。经典 RH 由 [@thm-ou-ch03-imported-rh] 的已证冻结声明提供实际零点的临界线身份。本节复用上述仿射证明、任意混合存在性与 Hurwitz 见证；新增内容是同一固定轨道上的统一常数、精确有限插值及其误差、统计与对应映射后果。最后构造保留完整原地址事件律的正伴随过程，并精确恢复指定原时间律，说明这种记录对应为何仍不满足完整未来代数的交织要求。物理准备、仪器标定、数据和独立重复实验并未给出。
 
 ## 已知轨道与指定的平稳准备 {#ou-native-uniform-preparation}
 
@@ -303,3 +303,225 @@ $$
 所以 $2c\varepsilon+\varepsilon^2<\Gamma$ 已足够；若概率、原始钟或反射也近似，须另证它们对同一配对的误差并加入总预算。不能只给坐标接近而忽略这些合同。
 
 不含该见证的更粗观测代数、其他准备、零年龄起始、其他钟、几何 $F$ 或空间扭转反射，以及不要求 OS 正性的目标，提出的是不同对应问题。AXIOM-$\Omega$ 的等时 Gram 正性也不是这个用时反射条件。这里定量排除一个明确的统一路线；尚需构造并检验保留哪些可观测结构的可行目标对应。[随机化 Hopf 的正反射读数](appendix-h-randomized-hopf-readout.md)与[内在体上的正转移](appendix-h-actual-guarded-intrinsic-epoch.md)提供不同准备和动力学的比较；它们不替换本节未改动的原始过程。完整物理统一仍未由这个有限证书实现。
+
+## 保留原事件律的正伴随过程与精确恢复 {#ou-native-marked-companion}
+
+事件记录能否完整保留，而辅助连续时间过程具有普通反射正性？在上述已知有限轨道上，答案是肯定的：使用同一个原地址核，以指数等待时间取代实际保持时长，可匹配原事件强度和完整归一 Palm 字律；再改变时间切口的准备，并使用一个随机钟，可恢复整个 $P_O^{\mathrm{comp}}$。下面给出概率、反射、解码器和钟的具体定义。恢复原记录与同时保持概率、原始钟、普通反射及完整未来代数，是两个不同的合同。
+
+仍保留上述有限正权重与有限增益。为避免绝对纵坐标记号隐藏符号或重数，将原先验展开为全部带符号零点出现的可数集合 $\Xi$。每个重数副本分别编号，纵坐标为 $\gamma_\xi$，原概率为
+
+$$
+\rho_\xi=\frac{a_0}{Z_{a_0}(u_0)}
+\frac1{a_0^2+(u_0-\gamma_\xi)^2},\qquad
+\sum_{\xi\in\Xi}\rho_\xi=1.
+$$
+
+汇总 $|\gamma_\xi|=\lambda$ 恰得前面的 $p_\lambda$。每条路径只抽一次 $\xi$ 并一直保留它。下文将 $P_O^{\mathrm{comp}}$ 扩充为保留这个静态出现记录的律；对不读 $\xi$ 的函数，汇总恒等式使它恰为前述原律。简记 $K_\xi=K_{\kappa|\gamma_\xi|}$、$Q_\xi=Q_{O,|\gamma_\xi|}$、$m_\xi=m_{\kappa|\gamma_\xi|}$，不改原核。经典 RH 的[冻结声明](lean:D5/S3/Zeros/GRH.riemannHypothesis)给出这些实际零点的临界线身份；先验归一沿用第 3 章的零点计数论证。以下伴随概率和切口选择是另行声明的 `MODEL`，全部新推导为 `ARGUED`，没有新增 Lean 结论。
+
+### 无损事件坐标与实际概率 {#ou-native-marked-companion-law}
+
+对原字面地址 $b=(\alpha,\beta)$，令 $b^\dagger=(-\alpha,-\beta)$，则 $g_{b^\dagger}=g_b^{-1}$。合法定向事件及其逆事件为
+
+$$
+e=(x,b,y,\tau_b(x)),\qquad
+e^\dagger=(y,b^\dagger,x,\tau_b(x)),\qquad y=g_bx.
+$$
+
+逆边有相同的带符号正重叠，故时长与权重相同。将无序对 $c(e)=\{e,e^\dagger\}$ 作为事件标记，同时保留完整射线状态路径。由于每条合法边满足 $x\ne y$，跳跃两端的有序状态唯一选择该对中的一个成员。因此能逐次恢复原字面地址、实际时长及全部平行地址重数；没有对地址求平均。这里用的是完整边对，不要求把多个同端点地址合并成一种标记。
+
+条件于 $\xi$，取双侧平稳地址骨架 $Q_\xi$，以及独立的双侧平稳 Poisson 事件集，速率为
+
+$$
+r_\xi=\frac1{m_\xi},\qquad \frac1L\le r_\xi\le\frac1\delta.
+$$
+
+按顺序把骨架与事件集配对，令 $T_0<0<T_1$，在 $[T_n,T_{n+1})$ 保持 $Z(s)=x_n$，在 $T_{n+1}$ 报告 $c(e_n)$。状态路径右连续且有左极限，是跳跃路径。这给出平稳概率 $\widetilde P_\xi$；再置 $\widetilde P=\sum_\xi\rho_\xi\widetilde P_\xi$。切口的源／标记律为 $\pi(x)\rho_\xi$，其中 $\pi(x)=1/d$。指数间隔是辅助等待时间，事件中的 $\tau_b(x)$ 始终是原 $-\log u_b$ 数据，两者分别保留。
+
+令 $\mathsf P_\xi(x,y)=\sum_{b:g_bx=y}K_\xi(x,b)$。状态生成元为 $r_\xi(\mathsf P_\xi-I)$，正 Hamilton 算子和转移为
+
+$$
+\mathcal H_\xi=\frac{I-\mathsf P_\xi}{m_\xi},\qquad
+0\le\mathcal H_\xi\le\frac2\delta I,\qquad
+\widetilde T_\xi(s)=e^{-s\mathcal H_\xi}.
+$$
+
+自伴性来自逆地址平衡，Markov 压缩性给出谱界。速率一致有界保证非爆炸及按完整先验直和后的范数连续性，无需纵坐标矩。原锐角可达性使图连通；对非恒定 $f$，
+
+$$
+\langle f,\mathcal H_\xi f\rangle_\pi
+=\frac1{2dm_\xi}\sum_{x,b\ {\rm legal}}
+K_\xi(x,b)|f(g_bx)-f(x)|^2>0.
+$$
+
+故伴随过程确有非平凡状态动力学。指数钟与生成元的构造采用 Kyle Siegrist 的 [*Chains Subordinate to the Poisson Process*，构造及生成元部分](https://www.randomservices.org/random/markov/Poisson.html#int3)；它本身是标准 Poisson 化。这里还须证明完整标记正性及指定原律恢复，不能从状态生成元公式直接推出它们。
+
+### 完整标记未来代数的普通反射正性 {#ou-native-marked-companion-rp}
+
+定义普通反射 $\widetilde\Theta$：$Z(s)\mapsto Z((-s)-)$，每个事件时刻 $s\mapsto-s$，固定 $c(e)$、$\xi$ 及其符号和出现编号。不插入空间 $F$，也不将 $\xi$ 换成共轭零点；中心 $u_0\ne0$ 时后一置换可能改变原先验。在解码后的定向坐标中，这个反射恰为
+
+$$
+(s,x,b,y,\tau,\xi)\longmapsto
+(-s,y,b^\dagger,x,\tau,\xi).
+$$
+
+字序反转且每个地址取逆。固定数值定向地址的反射是另一合同：由 $L_\alpha^3=R_\beta^3=-1$ 得 $g_b^3=I$，若它也将 $y$ 送回 $x$，则其射影作用固定 $x$，与合法边改变射线矛盾。因此固定 $b$ 不能替代上述逆地址反射。
+
+令 $\widetilde{\mathscr F}_+$ 为静态 $\xi$、$s\ge0$ 的状态读数，以及事件标记测度在 $(0,\infty)$ 内各有界窗口上的限制生成的 $\sigma$-代数。所准入的未来代数为 $\mathscr A_+=L^\infty(\widetilde{\mathscr F}_+)$，包括联合地址／时长事件函数和任意事件计数的有界函数。切口处没有事件，概率为一。跨切口的完整指数间隔、过去年龄、作为保持寄存器的上一地址或待执行边，都没有额外加入 $\mathscr A_+$。
+
+逐地址平衡给出
+
+$$
+\pi(x)r_\xi K_\xi(x,b)
+=\pi(y)r_\xi K_\xi(y,b^\dagger).
+$$
+
+长度为 $t$ 的有限窗口内，一条含 $k$ 个事件的标记路线，其密度为起点质量乘以 $e^{-r_\xi t}r_\xi^k$ 和各 $K_\xi$ 的乘积。逆行时指数因子不变，上式逐边望远镜相消，得到完整标记路线的反演不变性。这是状态详细平衡的标记版本；状态可逆判据亦见 Siegrist 的 [*Time Reversal in Continuous-Time Chains*，可逆链部分](https://www.randomservices.org/random/markov/TimeReversal2.html#rev1)。
+
+更关键的是，给定边界 $B=(\xi,Z(0))$，两侧 Poisson 半线独立，地址 Markov 骨架的过去与未来也条件独立；逆地址平衡使反射后的负半边条件律等于正半边条件律。因而对 $F,G\in\mathscr A_+$，记 $M_F(\xi,x)=\mathbb E_{\widetilde P}[F\mid B=(\xi,x)]$，就有
+
+$$
+\mathbb E_{\widetilde P}[\overline{F\circ\widetilde\Theta}\,G]
+=\sum_\xi\rho_\xi\sum_x\pi(x)
+\overline{M_F(\xi,x)}M_G(\xi,x).
+$$
+
+取 $G=F$ 即为完整标记未来的普通 OS 正性。条件独立论证包括所有有限标记柱函数；对增加的窗口和有限读数取条件期望，$L^2$ 收敛及条件期望的压缩性将恒等式延伸至整个未来 $L^2$ 空间。反射零空间精确为 $M_F=0$ 几乎处处。隐藏 $\xi$ 或在同一半边内作可测后处理只限制代数，仍保持正性；这不授权加入跨切口寄存器。
+
+### 原事件强度与完整 Palm 字律的精确匹配 {#ou-native-marked-companion-palm}
+
+沿用[已有的分量／Palm 占据公式](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)。原律 $P_O^{\mathrm{comp}}$ 条件于 $\xi$ 的事件强度为 $1/m_\xi$，伴随过程则为 $r_\xi=1/m_\xi$。所以两者都有
+
+$$
+J=\sum_\xi\frac{\rho_\xi}{m_\xi}=\beta\in[1/L,1/\delta],\qquad
+\widehat\rho_\xi=\frac{\rho_\xi}{m_\xi J}.
+$$
+
+在事件处归一的 Palm 出现律是 $\widehat\rho$，时间切口出现律才是 $\rho$。条件于出现 $\xi$，两者的全部双侧地址骨架均为 $Q_\xi$。因此原状态、字面地址、重数和原时长标注的完整归一事件 Palm 字律相等，而非只匹配一条边的边际。辅助事件之间的指数时间差没有被说成原事件的时间差。
+
+在“给定 $\xi$ 后速率恒定且等待独立于地址”的指数伴随族内，若用一般速率 $r_\xi>0$，其 Palm 出现权重正比于 $\rho_\xi r_\xi$。匹配上述归一 Palm 律迫使 $r_\xi=c/m_\xi$，再匹配总强度 $J$ 迫使 $c=1$。这是所选记录校准合同内的唯一速率，不是物理时间推导。若改为指定历元 Palm 先验恰为 $\rho$，原悬挂的时间权重则须正比于 $\rho_\xi m_\xi$；它是前述 $P^{\mathrm{Palm}}$ 的另一准备。
+
+### 有界切口变换恢复整个原律 {#ou-native-marked-companion-recovery}
+
+在 $\widetilde P_\xi$ 的平稳切口，令
+
+$$
+A=-T_0,\qquad R=T_1,\qquad D_0=A+R,\qquad U=A/D_0.
+$$
+
+$A,R$ 独立且均服从 $\operatorname{Exp}(r_\xi)$，并独立于以 $x_0=Z(0)$ 为根的双侧地址骨架。由 $(A,R)=(uD,(1-u)D)$ 的 Jacobian $D$，联合密度变为
+
+$$
+r_\xi^2D e^{-r_\xi D}\,dD\,du,
+\qquad D>0,\quad 0<u<1.
+$$
+
+故 $U$ 均匀且独立于骨架、$D_0$ 及 $\xi$；$D_0$ 条件于 $\xi$ 是形状参数二的 Gamma 律。令当前原出边为 $e_0$，改变准备为
+
+$$
+d\nu=W\,d\widetilde P,\qquad
+W=\frac{\tau_0}{m_\xi},\qquad
+\frac\delta L\le W\le\frac L\delta,\qquad
+\mathbb E_{\widetilde P}[W\mid\xi]=1.
+$$
+
+这是实际归一的概率变换，逐个保留原出现权重 $\rho_\xi$，没有重抽标记。每个源点的条件平均时长相同，故 $\nu$ 的切口源／标记边际也仍为 $\pi\rho$，但当前出边作了长度偏置。
+
+定义原历元 $S_0=-U\tau_0$，并对所有整数 $n$ 递推 $S_{n+1}-S_n=\tau_n$。解码器 $\mathcal R$ 在 $[S_n,S_{n+1})$ 保持 $x_n$，在 $S_{n+1}$ 报告原 $b_n,\tau_n$，同时保留 $\xi$。由 $\tau_n\ge\delta$，两方向的历元和都发散，故这是全实轴上的记录。对任意有界可测完整原记录函数 $G$，均匀相位给出
+
+$$
+\begin{aligned}
+\mathbb E_\nu[G\circ\mathcal R]
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\left[\tau_0\int_0^1
+G(\Phi_{u\tau_0}\omega)\,du\right]\\
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\int_0^{\tau_0}G(\Phi_a\omega)\,da
+=P_O^{\mathrm{comp}}(G).
+\end{aligned}
+$$
+
+因此 $\mathcal R_*\nu=P_O^{\mathrm{comp}}$ 是全记录律恒等式。它使用已有悬挂的长度偏置和均匀相位，同时精确保留出现身份及全部地址；既不是零年龄起始，也没有换成指定全局 Palm 先验的准备。$W=1$ 几乎处处当且仅当 $T_O$ 只有一个时长，因为每条合法地址在每个有限标记下都有正概率。一般情形下，正性证明针对 $\widetilde P$，不针对改变后的 $\nu$。
+
+### 同一起点的随机时钟与未来信息 {#ou-native-marked-companion-clock}
+
+记 $D_n=T_{n+1}-T_n$。在每个辅助区间上定义
+
+$$
+C_\omega(s)=S_n+\frac{\tau_n}{D_n}(s-T_n),
+\qquad T_n\le s\le T_{n+1}.
+$$
+
+它在接点连续、斜率严格正且有限，并满足 $C_\omega(0)=0$。Poisson 历元与原历元都双向发散，所以 $C_\omega:\mathbb R\to\mathbb R$ 是递增同胚，且 $\mathcal R\omega(C_\omega(s))=Z(s)$，事件也逐个对应。以 $\sigma_s\omega(t)=\omega(s+t)$ 表示时间平移、记录随之重新编号，则
+
+$$
+C_{\sigma_s\omega}(t)=C_\omega(s+t)-C_\omega(s),\qquad
+\mathcal R(\sigma_s\omega)
+=\sigma_{C_\omega(s)}\mathcal R(\omega).
+$$
+
+重新定根后的切口相位恰为 $(s-T_n)/D_n$，代入定义即证明这两个路径恒等式。这是同一起点的随机钟余循环；斜率要读取完整辅助间隔和相应出边，并非适应于辅助过去的物理钟，也不是恒定比例的时间交织。
+
+切口钟速 $V=C_\omega'(0)=\tau_0/D_0$ 有时无界，但可积。上述 Gamma 密度给出 $\mathbb E[D_0^{-1}\mid\xi]=r_\xi$，因而 $\mathbb E[V\mid\xi]=r_\xi m_\xi=1$。$\mathcal R$ 只用骨架和 $U$，不使用 $D_0$，所以
+
+$$
+\mathbb E_{\widetilde P}[V\,G\circ\mathcal R]
+=\mathbb E_{\widetilde P}[W\,G\circ\mathcal R].
+$$
+
+有界密度 $W$ 正是将无关辅助间隔积分后的准备；不需要把无界钟速当作额外寄存器。
+
+这个特定解码器连完整辅助未来的可测性也不保持。固定 $0<2h<\delta$，取实际原未来柱函数
+
+$$
+F(X)=\mathbf1_{\{X(h)\ne X(2h)\}},\qquad
+F\circ\mathcal R=\mathbf1_{\{h<R_{\rm raw}\le2h\}},\qquad
+R_{\rm raw}=\frac{\tau_0R}{A+R}.
+$$
+
+因为 $2h<\delta$，该原窗口至多跨一条改变射线的指令。给定整个辅助未来及 $\xi$，$R,\tau_0$ 已知，$A$ 仍独立服从 $\operatorname{Exp}(r_\xi)$；在 $\nu$ 下也如此，因为 $W$ 仅依赖该未来出边和 $\xi$。于是
+
+$$
+\Pr_\nu(F\circ\mathcal R=1\mid\widetilde{\mathscr F}_+)
+=e^{-r_\xi R(\tau_0/(2h)-1)}
+-e^{-r_\xi R(\tau_0/h-1)}\in(0,1).
+$$
+
+两阈值有限且严格有序，故条件概率既非零也非一，证明此原两时刻柱函数的拉回不是辅助未来可测函数。恒时长时这个失败仍成立。
+
+### 反射、恒时长边界与另一相位准备 {#ou-native-marked-companion-contracts}
+
+普通辅助反射交换 $A,R$，所以 $U\mapsto1-U$；当前状态的下一原出边则变为上一边的逆边。因此 $\mathcal R\widetilde\Theta$ 的首个原残余时长是 $U\tau_{-1}$，而 $\Theta\mathcal R$ 的是 $U\tau_0$，且
+
+$$
+W\circ\widetilde\Theta=\frac{\tau_{-1}}{m_\xi}.
+$$
+
+若 $T_O$ 含两个时长，给定 $\xi$ 时的时长是原来的非退化独立同分布律：每步条件时长直方图都相同，逐步条件化即可得乘积律。因此相邻时长不同有正概率，$\nu$ 与 $\widetilde P$ 等价，反射交织和密度的反射不变性都失败。若 $T_O=\{\ell\}$，则 $m_\xi=\ell$、$r_\xi=1/\ell$、$W=1$，上述解码器确与普通反射交换，包括逆地址事件；其未来可测性失败及随机钟差异仍保留。
+
+即使已匹配事件强度，也能直接辨认原始钟不同。对 $0<t<\delta$，原过程无完成事件的概率和伴随概率分别为
+
+$$
+\Pr_{P_O^{\mathrm{comp}}}(N(0,t]=0)=1-Jt,\qquad
+\Pr_{\widetilde P}(\widetilde N(0,t]=0)
+=\sum_\xi\rho_\xi e^{-t/m_\xi}>1-Jt.
+$$
+
+原公式来自占据积分中每条边的剩余长度 $\tau_0-t$；后式由 $e^{-v}>1-v$ 得到严格性。$\nu$ 下的辅助无事件概率仍为后式，因为给定持久出现 $\xi$ 时，$W$ 与辅助等待独立，且条件均值归一化 $\mathbb E_{\widetilde P}[W\mid\xi]=1$ 保持混合权重 $\rho_\xi$。有限原时长与指数等待不能识别成同一个钟，恒时长也不例外。
+
+**独立可见相位是有效的另一解码器。** 在 $\widetilde P$ 上另加独立、沿路径静止的 $U_*\sim\operatorname{Unif}(0,1)$，反射固定它。边界改为 $(\xi,Z(0),U_*)$，上述条件平方范数证明照样成立。仍用 $W$ 改变准备，只将 $S_0$ 改为 $-U_*\tau_0$，得到 $\mathcal R^{\rm seed}$；同一相位积分证明 $(\mathcal R^{\rm seed})_*(W\widetilde P\,du)=P_O^{\mathrm{comp}}$。
+
+此时原未来拉回包含在完整辅助未来 $\sigma$-代数中：$U_*$、$x_0$ 和正向事件序列足以解码。原有限窗口至多需 $\lfloor t/\delta\rfloor+2$ 个未来事件，但相应辅助等待窗口随机且无界。限制到辅助窗口 $[0,H]$ 后令 $H\to\infty$，Poisson 等待尾概率趋零，且 $W$ 有界，给出有限窗口函数的 $L^2$ 逼近。因此这是完整未来代数的包含，不是固定窗口间的对应；不能将前一个解码器的未来失败推广给所有解码器。
+
+这个替代的反射和钟合同不同。$\Theta\mathcal R^{\rm seed}$ 的首个残余是 $U_*\tau_0$，$\mathcal R^{\rm seed}\widetilde\Theta$ 的是 $(1-U_*)\tau_{-1}$；给定边后仅一个 $U_*$ 值使它们相等，故以概率一不相等，恒时长也如此。若在反射中改用 $U_*\mapsto1-U_*$，静态未来函数 $f(U_*)=U_*-1/2$ 的配对变为 $-1/12$，失去完整可见相位代数的正性。可将 $T_n$ 映到替代的 $S_n$，在穿过零的区间分别于 $[T_0,0]$ 和 $[0,T_1]$ 仿射插值，保持零到零，得到路径同胚；静态 $U_*$ 在平移后不更新为当前间隔分数，所以它不是上述同一起点钟余循环。
+
+### 全先验、现有正模型与统一问题的边界 {#ou-native-marked-companion-boundaries}
+
+所有求和都保留完整带符号出现先验。非负量用 Tonelli 定理；有界记录函数由 $\sum\rho_\xi=1$、$\delta\le m_\xi\le L$ 和有界 $W$ 控制，有限出现截断的极限用支配收敛。因此没有纵坐标截断、谱矩假设、逐步重抽标记或统一正谱隙。隐藏出现寄存器仍有正的子代数及正确恢复的边际，但仅依赖 $|\gamma_\xi|$ 的状态核不能辨认被隐藏的符号和等纵坐标重数副本。
+
+OS 零空间已由边界条件均值精确给出。给定 $\xi$ 时，状态能量为零恰为连通轨道上的常数；在完整直和中，这些常数可以依赖静态 $\xi$。单标记、$\kappa=0$ 和正权重下的有限增益极限沿用同一构造。零权重删边、无限倾斜或改变守卫必须重新指定过程。$U=0,1$、$U_*=0,1$ 和确定时刻恰遇事件都是零概率边界，半开区间及左极限反射解决其约定。
+
+更广的原轨道混合只可按[既有可测轨道分解与归一条件](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations)逐分量使用这些公式。须有可测核、可测 $m_i$ 及 $0<m_i<\infty$；比较归一的全局 Palm 律还须 $0<J_\alpha=\int m_i^{-1}\alpha(di)<\infty$。不能从单轨道的 $\delta,L$ 推出跨轨道速率界、全局有界密度或有限强度，也不将 Haar 零测的选定轨道事后作为普通条件事件。
+
+本构造复用分量／Palm 悬挂和标准 Poisson 理论，增加的是原 64 地址的无损标记正性、强度与完整字律匹配、指定原律的精确切口恢复，以及具体映射失败。[正谱与两步分块](appendix-h-native-reflection-and-elapsed-time.md)、[内在 Friedrichs 与正 θ 钟](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-guarded-friedrichs-limit)、[等钟四顶点有符号比较](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-theta-minimal-spin-carrier)、[正 RH 共振钟](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-positive-rh-resonance)和[法线标架刷新／路径 Gram](appendix-a-actual-normal-frame-dynamics.md#ou-marked-normal-frame-rh)各保留其图、动力学、准备和钟合同。[端点钟刻画](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock)讨论所有局部正交折行的可加标量读数，也没有选择这里的辅助指数等待。
+
+前述统一负证书仍排除同时保持指定概率、原始钟、普通反射并覆盖其未来见证的正目标对应。这里的双侧解码器用有界切口变换和随机钟恢复原律，但不保持未来包含；独立相位解码器保持完整未来包含，却不交织普通反射。事件／Palm 记录保留与精确原律恢复已在这个 `MODEL` 内实现；物理钟、权重和增益的选择，以及与实际圆弧体联络动力学的完整对应，仍需独立论证。
