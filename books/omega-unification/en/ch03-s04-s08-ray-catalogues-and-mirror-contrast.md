@@ -1113,6 +1113,19 @@ A_s(\alpha)=
 $$
 For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the nearest multiple of $2\pi$, and the others are farther away. The specified observer memory is an orthogonal register entangled with the winding label. Each probability refers to the same final projection.
 
+<a id="mirror-arc-high-energy-clock-transport-resolution"></a>
+
+**How much of the [high-energy clock resolution limit](#mirror-arc-free-clock-histogram-precision) persists if distribution error measures the cost of moving lapse values?** `MODEL` Keep the two smooth profiles and the fixed parameters $a,b,\eta,E_0$ of the preceding example. Compare the distributions of $q=N^2$ under uniform radar length using the first Wasserstein distance $W_1$. This is the least possible mean displacement in squared lapse when transporting one distribution to the other. On the real line it equals the integrated absolute difference of their cumulative distribution functions.
+
+`ARGUED` At $u=a+b\cos\theta$ with $0\le\theta\le\pi$, integrating over angles giving values at most $u$ yields $F_+(u)-F_-(u)=-2\eta\sin(m\theta)/(\pi m)$. Thus
+$$
+W_1=\frac{2\eta b}{\pi m}\int_0^\pi\sin\theta\,|\sin(m\theta)|\,d\theta
+\sim\frac{8\eta b}{\pi^2m}.
+$$
+For the asymptotic, partition the integral into $m$ half waves of length $\pi/m$. On each half wave $|\sin(m\theta)|$ has mean $2/\pi$. Replacing $\sin\theta$ by its value at the left endpoint of each half wave incurs a total error tending to zero.
+
+For $E\ge E_0$, both normalized clock curves $T/L$ and $EU/L$ differ by at most $\delta_m=2z_0^{m-1}/(1-z_0)$, with $z_0=E_0^{-2}<1$. A uniform inverse modulus $\omega$ for these data must satisfy $\omega(\delta_m)\ge W_1$. Thus no fixed positive power $\delta^\alpha$ gives a uniform Hölder stability bound. The spatial profiles themselves have a common slope bound $|N_\pm'|\le\pi b/[L(1-\eta)\sqrt{a-b}]$. The limitation on recoverable differences in squared lapse therefore persists within a class with bounded spatial slopes.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
