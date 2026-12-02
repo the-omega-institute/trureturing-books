@@ -921,6 +921,21 @@ At depth four we can find the exact minimum. Here $13\cdot5^4=8125$. The positiv
 
 A single endpoint bit on successful trials recovers the parameter from its probability. Light the bit when the spinor label lies in $\{+i,-k\}$. Its conditional probability is $(31+86\eta)/128$. These two labels are precisely the positive entries of $b_q^2-n_q$, so the difference $43/64$ between full dephasing and full coherence attains the total variation of the complete conditional endpoint distributions. With all trials in the denominator, the event of both success and a lit bit gives a difference of $43/8192$. Visibility here depends on which endpoint bit is retained and how successful trials are normalized. The equality of the total click rates is an exact arithmetic property of these 128 rows.
 
+<a id="mirror-arc-smooth-gate-prime-square-bias"></a>
+
+**Can the explicit formula predict a bias in spinor returns when the trigram signs are sampled smoothly?** `MODEL` Apply addresses $(L,R)$ and $(R,L)$ in that order. At ordinate $\gamma$, draw a sign $\pm1$ for prime $p$ with conditional mean $c_p=\cos(\gamma\log p)$, so its probability of a plus sign is $(1+c_p)/2$. This specifies a tunable randomized readout. Let $d_1,d_2,d_3$ be the three products of corresponding left and right signs. The endpoint returns to $+1$ exactly when all three products agree, since the imaginary vectors of the two rotors must be parallel. Its indicator is $(1+d_1d_2+d_1d_3+d_2d_3)/4$. The cosine readout is equal at conjugate ordinates. Write $N(T)$ for the count of positive ordinates through height $T$ with analytic multiplicity. Average the conditional return probabilities with equal weight per row.
+
+`ARGUED` First assign $2,3,5$ to the left signs and $7,11,13$ to the right signs, making the six draws independent conditional on $\gamma$. Each nonconstant expectation term is a product of cosines at four distinct primes. Its exponential expansion uses frequencies $\lambda=\sum_{j=1}^4\pm\log p_j$. By unique factorization $\lambda\ne0$ and $x=\exp|\lambda|$ is not a prime power. Apply the [frozen classical RH result](lean:D5/S3/Zeros/GRH.riemannHypothesis) to divide the [Landau sum of Appendix C.1](appendix-c.md) by $\sqrt x$. At each fixed nonresonant $x$ the nearest prime power gives a bounded oscillatory integral and the remainder is $O_x(\log^2 T)$. Since $N(T)\sim T\log T/(2\pi)$, the mean return probability with six distinct primes is $1/4+O(\log T/T)$.
+
+Changing the sign draws can expose a prime-square contribution. Let the first pair share its actual sign, giving $d_1=1$. For the second pair make two independent draws from the same prime phase with $p=2$. For the third use distinct primes $q=3,r=5$. These draws are independent conditional on $\gamma$. The conditional return probability becomes $(1+c_p^2)(1+c_qc_r)/4$. As $c_p^2=(1+\cos(2\gamma\log p))/2$, the only nonconstant prime-power resonance is $x=p^2$, with coefficient $1/8$. The average return probability in the second preparation is therefore
+
+$$
+\frac38-\frac{\log p}{16\pi p}\frac{T}{N(T)}
+   +O\!\left(\frac{\log T}{T}\right).
+$$
+
+For $p=2$, 128-bit interval arithmetic on the first 128 positive ordinates puts the two mean conditional return probabilities in $(0.246910,0.246912)$ and $(0.368944,0.368946)$ respectively. The sample size counts zero rows. Randomness in the sign draws has already been averaged within each row.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
