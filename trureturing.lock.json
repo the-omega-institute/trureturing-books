@@ -14418,6 +14418,32 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.balanced_obstruction": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedApertureElimination.balanced_obstruction",
+      "kind": "theorem",
+      "statement_id": "sha256:314bff44e16ff031b63f334553f7bd73ad28c4ed0c614bed8e6010045e8f46c0",
+      "line": 128,
+      "signature": "theorem balanced_obstruction : (∀ a b : ℝ, let q : Spin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination.cross_recovery": {
+      "module": "D5/S3/Geometry/UnitQuaternions/PairedApertureElimination",
+      "name": "D5.S3.Geometry.UnitQuaternions.PairedApertureElimination.cross_recovery",
+      "kind": "theorem",
+      "statement_id": "sha256:314bff44e16ff031b63f334553f7bd73ad28c4ed0c614bed8e6010045e8f46c0",
+      "line": 86,
+      "signature": "theorem cross_recovery (q : Spin) : (axial q≠transverse q → eliminate (axial q) (transverse q) (q.re^2) (q.imI^2) (exposure side q) (exposure plus q) (exposure minus q)=y q) ∧ ∀ p : Spin, records q=records p → ((h q=h p ∧ y q=y p) ∨ (h q=y p ∧ y q=h p)) ∧ (q.imI^2<q.re^2 → adaptive q=adaptive p → y q=y p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse.plane_block_law": {
       "module": "D5/S3/Geometry/UnitQuaternions/PairedComplexSquareInverse",
       "name": "D5.S3.Geometry.UnitQuaternions.PairedComplexSquareInverse.plane_block_law",
@@ -15063,6 +15089,19 @@
       "statement_id": "sha256:aa98f3d97aefae1bd76833f5e8f63d71879209a9a35f8af5d9afd5f31ebb96f7",
       "line": 30,
       "signature": "theorem finite_record_pinching_idempotent {n kappa : Type*} [Fintype n] [DecidableEq n] [Fintype kappa] (P : kappa -> Matrix n n ℂ) (hP : IsRecordMeasurement P) : Function.comp (unreadState P) (unreadState P) = unreadState P"
+    },
+    "D5/S3/Observer/Conditioning/LaggedRetentionInverse.lagged_inverse": {
+      "module": "D5/S3/Observer/Conditioning/LaggedRetentionInverse",
+      "name": "D5.S3.Observer.Conditioning.LaggedRetentionInverse.lagged_inverse",
+      "kind": "theorem",
+      "statement_id": "sha256:948fc6eb0182c7c02b258d1d929e2105bbb3fec89e2b7569651985f121235d2b",
+      "line": 93,
+      "signature": "theorem lagged_inverse (a b X Y h₀ h₁ h₂ : ℝ) (ha : 0<a) (hb : 0<b) : ((∃ p : Rates, physical p ∧ lag a b p 1 = X ∧ lag a b p 2 = Y) ↔ feasible a b X Y) ∧ (∀ p : Rates, physical p → lag a b p 1 = X → lag a b p 2 = Y → fit a b X Y = p) ∧ (feasible a b X Y → let p",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     },
     "D5/S3/Observer/Conditioning/RankOneBornPairingWeight.rank_one_born_pairing_weight": {
       "module": "D5/S3/Observer/Conditioning/RankOneBornPairingWeight",

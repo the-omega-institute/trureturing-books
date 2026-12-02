@@ -1,6 +1,6 @@
 # I.6 CM 多层消元与带符号 Gamma 比较
 
-[格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较，再用更细的试探排除这个固定分解的全部标量 Gamma 充分证书。随后保留带符号逆响应，只对试解的完整残差使用 Gamma 界，给出另一条连续提升的充分条件。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
+[格 Schur 归约](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)表明，有限格正性与连续 Weil 正性之间还隔着一个逆算子代价。扩大有限空间时，必须同时更新剩余算子。本页给出两层消元的完整恒等式，在 $2048$ 格探测中认证修正后的 $5/8$ Gamma 比较，再用更细的试探排除这个固定分解的全部标量 Gamma 充分证书。随后保留带符号逆响应，只对试解的完整残差使用 Gamma 界，并用细格投影加显式误差矩阵认证实际试解的完整残差上界；连续谱隙仍待证明。以下连续论证均为手工推导（`ARGUED`），有限计算不是 Lean 验证。
 
 这里研究长度十的 CM 形式，始终保留完整 Gamma 核、全部 $322$ 个带符号算术项及 $25,625,15625$ 三处原始修正，不假设 RH 或 CM 零点位置。其地位与第 3 章所述、以约 $76\,000$ 行紧凑版及 Brox、Rubinstein 简化为基线的 [RH 与 Dirichlet GRH 验证](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)不同：有限支撑上的新证书并不扩展到一般 Hecke、Dedekind 或 Artin GRH，也不证明零点单重性。
 
@@ -280,7 +280,7 @@ $$
 
 两条界不相容，排除了这个固定分解的全部正标量 Gamma 充分证书，包括 $\theta=5/8$。有限 $2048$ 格的 $5/8$ 比较仍然有效；新障碍使用了它没有测试的 $4096$ 格方向。它既不证明任一条件单独不可能成立，也不提供完整 Weil 形式的负方向。
 
-### 完整 4096 格压缩的最小特征值 {#sec-ou-appb-cm-4096-toeplitz}
+### 完整二分格压缩的最小特征值 {#sec-ou-appb-cm-4096-toeplitz}
 
 完整带符号矩阵 $\mathsf T_{4096}$ 严格正定，其最小特征值小于 $1024$ 格上的已证下界。在正交归一格基底中，有
 
@@ -305,6 +305,14 @@ $$
 扩展后末项的作用量恰为 $s_m$。反序与每个首要 Toeplitz 子块 $T_{m+1}$ 换位，因此上一阶的最大坐标误差界 $e$ 在舍入前至多乘以 $1+|k_m|/Q$。从 $e=0$ 出发，每阶更新为 $\lceil(1+|k_m|/Q)e\rceil+\lceil(|d_0|+2\sum_{j>0}|d_j|)/2\rceil+1$。第二项覆盖 $p_m$ 各项的舍入，最后一项覆盖作用量各项的舍入。这逐阶把 $T_{m+1}p_m$ 包在 $r_m$ 的误差区间内。
 
 用 $Jp_m/Q$ 补零作为上三角基底的第 $m$ 列，基底的对角线为一。Gram 非对角元可用较早列的绝对和乘以较晚列作用于较早坐标的误差界来控制。验收保留完整带符号矩阵。在原始系数单位下，Gram 每个对角元大于 $0.4589$，每行非对角绝对和小于 $0.001291$。严格对角占优给出正定性。上界则用只从中点扣除 $3080/10^9$ 的矩阵，沿用同一舍入递推，在 $r_m$ 首项非正的第 $4095$ 阶停止。把得到的整数向量直接代入原始系数区间，Rayleigh 商落在 $3.0796736\cdot10^{-6}$ 与 $3.0796739\cdot10^{-6}$ 之间。同一下界也适用于细节子空间 $P_{4096}-P_{256}$。下文的带符号残差判据因此可以用 $H_{4096}\succ0$ 作为有限输入。
+
+将每格二分，完整矩阵仍为 Toeplitz 矩阵，且最小特征值满足
+
+$$
+\frac{2118}{10^9}<\lambda_{\min}(\mathsf T_{8192})<\frac{2119}{10^9}.
+$$
+
+在 $\Delta=10/8192$ 下重新包围完整 Gamma 核的格积分，再逐项加入全部 $322$ 个带符号算术项，其中三项是原始修正。以 $Q=2^{96}$ 使用同一舍入递推并扣除 $2118/10^9$ 及系数误差后，Gram 对角元大于 $0.3676$，非对角绝对行和小于 $5.31\cdot10^{-7}$。上界递推只扣除 $2119/10^9$，在第 $8191$ 阶停止。把整数向量代入原系数区间，Rayleigh 商严格介于 $2.1182959\cdot10^{-6}$ 和 $2.1182961\cdot10^{-6}$。因此 $H_{8192}\succ0$，且 $4096$ 格的下界已经无法沿用。连续补空间的正性及其逆代价仍需各自检验。 [8192 格有理证书](https://github.com/the-omega-institute/trureturing-books/issues/5860)
 
 这个标量障碍针对将整个逆代价替换为 $\theta^{-1}\mathsf C$ 的充分条件。若先求带符号算子的试解，再只控制它留下的误差，便能保留不同粗格方向的真实响应。下面给出这一替代条件及其完整残差。
 
@@ -428,5 +436,110 @@ $$
 
 可以直接把有理阶梯候选定义为 $Z$，无需再证明它接近某个理想试解；恒等式对任意这样的 $Z$ 都成立。但 $H_N^{-1}C_N$ 与 $H_N^{-1}F_N^*Z$ 的求解及核积分误差仍须包络。由于 $\mathcal L$ 无界，仅控制 $V_Z$ 的 $L^2$ 误差不够：同一阶梯空间中的误差应由完整作用 Gram $(\mathcal L\iota_m)^*(\mathcal L\iota_m)$ 控制，再加上核近似误差。
 
-这给出了保留全部 $P_{2048}-P_{256}$ 带符号细节、用 $P_{4096}-P_{2048}$ 试解时的精确验收条件；完整连续残差 Gram 上包络、所需连续谱隙及更强的连续 $5/8$ 比较仍未在这里建立。长度十完整 Weil 正性、任意支撑的 CM 零点局部化，以及独立于现有 Dirichlet GRH 证明的完整人工证明，仍需各自的论证。
+**把有理候选的有限残差直接计入。** 不必分别包围两次理想线性求解。固定 $N=2048$、$m=4096$，选有理格坐标矩阵 $X_0$，令 $V_0=\iota_mX_0$ 满足 $P_{256}V_0=\iota$，并置
+
+$$
+\begin{aligned}
+r&=J_N^*\mathcal L V_0,& Z&=-T_NV_0,\\
+V_Z&=V_0-J_NH_N^{-1}r,& K_0&=V_0^*\mathcal L V_0,\\
+e_0&=T_N\mathcal L V_0.
+\end{aligned}
+$$
+
+把 $V_0=\iota+J_Nv-Z$ 代入，得到 $r=C_N+H_Nv-F_N^*Z$，所以这里的 $V_Z$ 正是前述带有限秩修正的试解。展开二次型给出
+
+$$
+\begin{aligned}
+S_N-\mathsf J_Z&=K_0-r^*H_N^{-1}r,\\
+\mathcal E_Z&=e_0-F_NH_N^{-1}r.
+\end{aligned}
+$$
+
+若认证 $H_N\succeq4I$，则第一行至少为 $K_0-\|r\|^2I/4$。已有的[完整尾作用界](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur)还给出 $\|\mathcal L\iota_{2048}\|<64$：取 Gamma 截尾参数 $J=2048$，有限部分范数小于 $22$；令 $b=2048-1/2$、$\Delta_N=10/2048$，有 $b\Delta_N>9$，尾作用范数的平方小于 $584/405<4$。再加上 $|a_0|<3$、$\|V\|<26$ 即可。因此
+
+$$
+\|\mathcal E_Z-e_0\|\le16\|r\|.
+$$
+
+这使用的是固定格空间的完整作用界，没有给无界算子 $\mathcal L$ 假设全空间范数。
+
+**从细格投影得到完整 Gram 上界。** 令 $\Delta=10/m$、$n=qm$，其中 $q\ge2$ 为偶数，$h=\Delta/q$，$D=\nabla_mX_0$ 包含零延拓的两个端点跳跃。设 $H(t)=\log\coth(t/4)$、$B=H(\Delta/2)$，并定义
+
+$$
+\begin{aligned}
+\omega_0&=\omega_m=\tfrac12,&\omega_j&=1\quad(0<j<m),\\
+\ell_j&=[B-H(j\Delta)]_++[B-H(10-j\Delta)]_+,\\
+\mathsf N_q&=\frac2q\left(1+\frac{1-2/q}{\pi^2}\right)
+                 D^*\operatorname{diag}(\omega_j)D,\\
+\mathsf F_q&=\frac{2+2B}{\pi^2q^2}
+                 D^*\operatorname{diag}(\ell_j)D.
+\end{aligned}
+$$
+
+这里 $[x]_+=\max(x,0)$，$H(0)=+\infty$ 时相应正部取零。对任意 $\eta>0$，完整 Gamma 投影误差满足
+
+$$
+\bigl((I-P_n)\mathcal GV_0\bigr)^*
+ \bigl((I-P_n)\mathcal GV_0\bigr)
+ \preceq(1+\eta)\mathsf N_q+(1+\eta^{-1})\mathsf F_q.
+$$
+
+证明先把每个 $\Phi$ 在距跳跃点 $\Delta/2$ 处拆成近、远两部分。截点都是细格边界，近部的支撑互不相交。在紧邻奇点的一格，$|H'(t)|\le1/t$ 与成对差的方差恒等式，把投影误差平方界为 $h$，因为 $\log t$ 在 $(0,1)$ 上的方差为 $1$。其余近部格用逐格 Poincaré 不等式，单侧总贡献不超过 $h(1-2/q)/\pi^2$；区间端点只有一侧。这给出 $\mathsf N_q$。
+
+远部在每格内的导数由 $w(t)=\mathbf1_{|t|>\Delta/2}/(2\sinh(|t|/2))$ 控制。$w_0(t)=1/(2\sinh(t/2))$ 满足 $w_0''=w_0/4+2w_0^3>0$，故对平移格点求和并作积分比较，有
+
+$$
+\operatorname*{ess\,sup}_u\sum_{j\in\mathbb Z}w(u-j\Delta)
+ \le\frac{2+2B}{\Delta},\qquad
+\int_0^{10}w(u-j\Delta)\,du=\ell_j.
+$$
+
+加权 Cauchy 不等式及逐格 Poincaré 不等式于是给出 $\mathsf F_q$；最后用 Young 不等式合并近、远两部。奇点格的常数项被均值投影消掉，误差没有额外的 $\log q$ 因子。这个证明一直使用完整 $\Phi$，没有截去 Gamma 能量。
+
+算术误差也可按细格位置分组。写 $V=\sum_s\beta_sT_{r_s}$，保留全部 $322$ 项的正、负平移；$T_r$ 使用零延拓，$\beta_s$ 带原符号。置
+
+$$
+\begin{aligned}
+k_s&=\lfloor r_s/h\rfloor,&\theta_s&=r_s/h-k_s,\\
+b_s&=|\beta_s|\sqrt{\theta_s(1-\theta_s)},&
+c_g&=\sum_{s:\,k_s\equiv g\pmod q}b_s,\\
+w_j&=\frac1q\sum_s
+ \mathbf1_{\{0\le qj+k_s<n\}}c_{k_s\bmod q}b_s,&
+\mathsf A_q&=D^*\operatorname{diag}(w_j)D.
+\end{aligned}
+$$
+
+一个移位跳跃在细格内留下中心化阶跃，其单位格范数平方为 $\theta_s(1-\theta_s)$。不同余数类占据互相正交的细格集合；类内用加权 Cauchy 不等式，便有 $\|(I-P_n)VV_0x\|^2\le x^*\mathsf A_qx$。绝对值只用于这个误差上界，有限作用及其 Gram 仍保留全部算术符号和三处本原修正。
+
+令
+
+$$
+\mathsf G_n=
+ \bigl((P_n-P_N)\mathcal LV_0\bigr)^*
+ \bigl((P_n-P_N)\mathcal LV_0\bigr).
+$$
+
+由于 $P_nV_0=V_0$，标量项在未投影误差中消失。两层正交投影与上述界给出完整、连续的上界
+
+$$
+\begin{aligned}
+e_0^*e_0\preceq\mathsf G_n
+ &+(1+\xi)\bigl((1+\eta)\mathsf N_q
+                         +(1+\eta^{-1})\mathsf F_q\bigr)\\
+ &+(1+\xi^{-1})\mathsf A_q\qquad(\xi>0).
+\end{aligned}
+$$
+
+因此有限投影 Gram 的下界方向没有被倒置：显式正误差矩阵补齐了投影之外的全部残差。
+
+**长度十的条件性验收。** [有理候选、完整程序与验收收据](https://github.com/the-omega-institute/trureturing-books/issues/5836)取 $q=16$、$n=65536$、$\eta=\xi=1$。$X_0$ 的分母为 $2^{40}$，每组 $16$ 行的和精确等于对应粗格坐标的 $4$ 倍。程序认证 $H_{2048}\succeq4I$、$\|r\|<1/250000000$，并用 $B<81/10$、$\pi>25/8$ 及有理区间包围全部误差权重。
+
+Gamma 格系数通过奇异对数的解析积分及光滑余项的 $23$ 次多项式包围重算。全部 $322$ 个有号算术项及 $25,625,15625$ 处的修正重新枚举。卷积使用带有理单位根包围的二进制变换，在 IEEE 二进制双精度就近舍入假设下计入显式前向误差；数值特征值不参与验收。对最终候选矩阵，三角因子及候选逆的残差证明：因子下界大于 $11/10^8$，因子残差小于 $1/(5\cdot10^{10})$，全部核、投影、矩阵运算与有限求解修正的误差小于 $1/(2\cdot10^7)$。前者严格大于后两者之和。因此有完整上包络 $\widehat\Gamma\succeq\mathcal E_Z^*\mathcal E_Z$，满足
+
+$$
+S_{2048}-\mathsf J_Z-\frac{32}{335}\widehat\Gamma
+ \succeq\frac1{2000000}I.
+$$
+
+这一残差验收及连续误差证明仍为手工推导（`ARGUED`），不是 Lean 验证。它补齐了固定试解的完整 Gram 上界与有限求解误差；连续谱隙 $E_{2048}\succeq(335/32)I$ 及更强的连续 $5/8$ 比较仍未证明。长度十完整 Weil 正性、任意支撑的 CM 零点局部化，以及独立于现有 Dirichlet GRH 证明的完整人工证明，仍需各自的论证。
 

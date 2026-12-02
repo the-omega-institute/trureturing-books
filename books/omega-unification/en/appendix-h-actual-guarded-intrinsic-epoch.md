@@ -589,7 +589,21 @@ n(x)=\frac{(1-|x|^2/4)m_0+\sum_j x_jm_j}{1+|x|^2/4}.
 $$
 For the three-leg path take vertices with coordinates $0,\varepsilon(1,0,0),\varepsilon(1,1,0),\varepsilon(1,1,4)$. For the two-leg path take $0,\varepsilon(2,-1,2),\varepsilon(1,1,4)$. The signed chord projection matches the leading component above since the two-leg oriented area is perpendicular to the chord. Probe the swapped difference with the unit input $(1,-1,0)/\sqrt2$ and analyzer $(2,2,-1)/3$. After multiplying the scalar reading by $\sqrt2/\varepsilon^2$, the limit is $4/3$. Exact rational rotor evaluations at $\varepsilon=1/20,1/40,1/80,1/160$ verify belt admissibility and place each scaled reading within $10\varepsilon$ of $4/3$.
 
-The two forward approximants can also share both arrival times with speed schedules approaching the same constant. Fix $v_0$ strictly subluminal and common coordinate time $T=L_0/v_0$, where $L_0$ is their original common continuum length. Put $v_s=L_s/T$ and $v_l=L_l/T$ for the shorter and longer approximants. Drive the longer at constant $v_l$ and the shorter at $v_s+a\cos(2\pi t/T)$. The latter has total length $L_s$ for every amplitude. For $f(v)=\sqrt{1-v^2/c^2}$ its average proper-time ratio decreases strictly for $a>0$ by concavity, and has expansion $f(v_s)+a^2 f''(v_s)/4+O(a^4)$. Since $v_l-v_s=O(\varepsilon^2)$, an amplitude $a=O(\varepsilon)$ matches the proper time exactly. The acceleration due to the scalar speed schedule is $O(1)$ and both spatial transports are those of the original approximants.
+Adjusting the speeds on the two forward approximants can match both coordinate time and proper time. Fix $0<v_0<c$ and use the common coordinate time $T=L_0/v_0$, where $L_0$ is the original common continuum length. Write $v_s=L_s/T$ and $v_l=L_l/T$ for the mean speeds, and travel at constant $v_l$ on the longer route. Give the shorter route a symmetric speed interval $[v_s-a,v_s+a]\subset(0,c)$ and keep its mean speed at $v_s$. Put $f(v)=\sqrt{1-v^2/c^2}$. With piecewise constant speeds, the attainable proper time divided by $T$ fills exactly the interval
+
+$$
+\left[\frac{f(v_s-a)+f(v_s+a)}{2},\,f(v_s)\right].
+$$
+
+The chord of the concave function $f$ gives the lower bound, attained by spending half the time at each endpoint speed. Constant speed attains the upper bound. Decreasing the two deviations from the mean continuously sweeps the interval. For $v_l>v_s$ sufficiently close to $v_s$, the lower endpoint decreases strictly with $a$. Equating it to $f(v_l)$ gives the minimum amplitude
+
+$$
+a_{\min}^2=\frac{(c^2-v_l^2)(v_l^2-v_s^2)}{c^2-v_l^2+v_s^2}.
+$$
+
+Squaring the equation $f(v_s-a)+f(v_s+a)=2f(v_l)$ twice gives this expression. Equal mean speeds permit constant speed on both routes. For smooth speed profiles, $a_{\min}$ is the infimum. At any slightly larger admissible amplitude a smooth, mean-preserving approximation of the two constant segments puts the average proper-time rate below the target. Continuously reducing the amplitude then reaches the exact target.
+
+Here $v_l-v_s=O(\varepsilon^2)$, so $a_{\min}=O(\varepsilon)$. For instance, the profile $v_s+a\cos(2\pi t/T)$ has average proper-time rate $f(v_s)+a^2 f''(v_s)/4+O(a^4)$. It also needs an amplitude of order at most $\varepsilon$, with ratio to $a_{\min}$ tending to $\sqrt2$ as the positive speed gap goes to zero. The tangential acceleration of this smooth profile is $O(1)$. Spatial transport follows the geometry of each route.
 
 The rational arc readouts can be reproduced by the following replay.
 
