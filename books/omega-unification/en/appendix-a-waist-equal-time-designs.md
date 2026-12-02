@@ -302,6 +302,21 @@ The square root is the one with positive real part. To obtain the coefficient, c
 
 The leading coefficient is nonzero, so $\lim |D_n|^{1/n}=e^{-s_0}$. For an explicit family take constant $g>0$, set $A=b_{\rm root}+g\cosh(s_0+\kappa(u-u_0)^2)$ with $\kappa>0$, and choose $\chi=m d_a$ on a neighborhood of $u_0$, extended smoothly outside it. This locks the phase on one route near the minimum and leaves the other route with a nonzero phase derivative.
 
+When both combined phases have nonzero derivatives at the interior minimum, real route integration can improve the exponential decay itself. Keep $C<0$ and $g>0$ on the compact split interval. Assume $A,g,\chi$ are real analytic near the unique minimum $u_0$ of $s(u)$, strictly inside one split leg. Write $s_0=s(u_0)$ and $\psi_\pm=\pm m d_a-\chi$. If both $\psi_\pm'(u_0)\ne0$, there is an $\epsilon>0$ such that
+$$
+|D_n|=O\!\left(n^{-3/2}e^{-n(s_0+\epsilon)}\right).
+$$
+This applies in particular to constant $\chi$, because the angular velocity on either leg is nonzero.
+
+Take a small real interval about $u_0$ within its leg. On a complex rectangle about that interval the real-root factors $r=e^{-s},q$ extend holomorphically, with $|r|<1$ and $|q/r|$ uniformly less than one after shrinking the rectangle. The binomial split used above gives $|p_j|\le K_0|r|^j(1+j)^{-3/2}$ there. The Laurent formula $\sqrt{\lambda}\,g/(2\sqrt{rq})\sum_{\ell\ge0}p_{n+\ell}p_\ell$ gives a holomorphic continuation of $c_n$ with bound $K_1 n^{-3/2}e^{-n\operatorname{Re}s}$. The prefactor uses the branch fixed on the real interval.
+
+In each of the two complex phase integrals, shift the contour vertically in the direction of the sign of $\psi_\pm'$ on the interval. At the real line
+$$
+\left.\partial_y\operatorname{Re}[s(x+iy)-i\psi_\pm(x+iy)]\right|_{y=0}
+=\psi_\pm'(x).
+$$
+This derivative has a fixed sign and a positive lower bound in absolute value on the real interval, and remains so on a sufficiently small rectangle. A fixed nonzero shift therefore raises the real decay exponent uniformly above $s_0$. At the vertical ends the strict real gap above $s_0$ persists over the shift. The remaining real portions of the split have a uniform positive gap by uniqueness of the minimum. Integrating the coefficient bound on these contours gives the stated estimate.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
