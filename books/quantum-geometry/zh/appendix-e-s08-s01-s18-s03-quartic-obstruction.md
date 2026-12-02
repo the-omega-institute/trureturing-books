@@ -286,4 +286,4 @@ $$
 
 ## 为何九页是最少页数
 
-两种余量分配中，共轴四页的余量都是 $o(\tau^2)$。有限角度的端点给出 $G\ge c\tau^2$，与 $G\sim g\tau^4$ 矛盾。半代数选取保证，若最优指数为四，就有一条达到这个指数的物理弧。因此八页的指数严格小于四。重复一张页保持自由半径和缺陷，所以更少的页也达不到四次阶。九页构造给出所需的上界。八页能否超过三次阶及其最优首项系数仍然开放。 [九页的四次阶构造](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+两种余量分配中，共轴四页的余量都是 $o(\tau^2)$。有限角度的端点给出 $G\ge c\tau^2$，与 $G\sim g\tau^4$ 矛盾。半代数选取保证，若最优指数为四，就有一条达到这个指数的物理弧。因此八页的指数严格小于四。重复一张页保持自由半径和缺陷，所以更少的页也达不到四次阶。九页构造给出所需的上界。八页能否超过三次阶及其最优首项系数仍然开放。 [九页的四次阶构造](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent) 对更低阶的余量，早组三轴的约束进一步给出 $p_8\le11/3$。 [八页指数的定量上界](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
