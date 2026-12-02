@@ -282,7 +282,7 @@ $$
 \Delta\tau=\frac{\ell(\eta)}V\sqrt{1-V^2/c^2}.
 $$
 
-The common return is counted once alongside three stationary native operations, preparation and readout in the [full forward timing formula](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-full-forward-time). With the known curvature operator $L$ and $d=(M,-X,Y)$ above, we have $L=\operatorname{diag}(K_a,K_m,K_m)$ in the oriented orthonormal waist frame. Choose $n=L^{-1}d/\|L^{-1}d\|$ and known orthogonal unit $v,w$ with $v\times w=n$. The preceding oriented-area expansion then gives
+The common return is counted once alongside three stationary native operations, preparation and readout in the [full forward timing formula](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-full-forward-time). The [Fermi–Walker realization with smooth stops](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-stopped-fermi-walker) preserves exactly the same classical $G_j$ and equal complete times under finite speed and proper-acceleration caps; quantum channel reuse additionally requires the stated coherent spin interface. With the known curvature operator $L$ and $d=(M,-X,Y)$ above, we have $L=\operatorname{diag}(K_a,K_m,K_m)$ in the oriented orthonormal waist frame. Choose $n=L^{-1}d/\|L^{-1}d\|$ and known orthogonal unit $v,w$ with $v\times w=n$. The preceding oriented-area expansion then gives
 
 $$
 A_{v,w}(G_1)=o(\eta^2),\qquad

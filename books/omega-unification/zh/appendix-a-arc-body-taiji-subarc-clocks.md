@@ -93,6 +93,12 @@ $$
 
 这里 $D=T[g(\mu)-\mathbb E g(V)]$。在 $\mu$ 处使用带积分余项的泰勒公式，以 $-g''$ 在 $[m,M]$ 的最小值和最大值夹住凹性损失。有限区间 $[\theta_a,\theta_b]$ 上的二阶矩可由 $\bigl(\sin\theta/(3-\cos\theta)\bigr)'=8/(3-\cos\theta)^2-3/(3-\cos\theta)$ 求得。上半弧内部的两项贡献均为正。
 
+两路走完整条 S 分界弧或外上半圆时，都可以用同一平面弧长钟到达共同端点。在上文的单位图册中，从同一初态作标准水平提升，S 弧两半段的联络积分彼此抵消，外弧的积分为 $-\pi/2$。若外弧与 S 弧的端态分别为 $q_O,q_S$，则 $q_O^{-1}q_S=-i$。现在固定同一个定向终点标架，只在 S 路端点施加一次右乘 $r_n=(1+n)/\sqrt2$ 的四分之一转，单位虚轴 $n$ 可任意选择。这个端点操作单独计时。
+
+`ARGUED` 令 $m$ 为固定有向探针，取 $H_m(q)=qm\bar q$，以外弧读数为参照定义旗标成功率 $P_m=(1+H_m(q_O)\cdot H_m(q_Sr_n))/2$。若 $v$ 是相对旋子 $q_O^{-1}q_Sr_n$ 的虚部，则 $1-P_m=\|v\|^2-(m\cdot v)^2$。乘开 $(-i)r_n$ 得 $v=(-i+n_kj-n_jk)/\sqrt2$。因此固定 $i$ 轴时最小概率差为零，而固定 $j$ 轴时概率差为 $(1+n_j^2)/2$，最小值恰为 $1/2$。取 $n=i$ 即可达到两项下界。两份概率报告各有独立绝对误差时，$j$ 轴能保证分辨的锐条件是每份误差严格小于 $1/4$。
+
+任取固定探针，令 $\theta=\arccos|m\cdot i|$。绕 $i$ 换坐标后，两倍概率差写成 $(\sin\theta-\cos\theta\,x)^2+y^2$，其中 $(x,y)$ 遍历单位圆盘。把 $x$ 取为最接近 $\tan\theta$ 的圆盘横坐标，再取 $y=0$，得锐最小差 $\sin^2(\max\{\theta-\pi/4,0\})$。在 $\theta=\pi/2$ 直接代入也得到 $1/2$。完整端架的重合要求 $v=0$，而一次转角后的 $i$ 分量固定为 $-1/\sqrt2$。两次绕 $i$ 的四分之一转合为 $i$，恰好补偿相位。这里的端点转角属于给定的霍普夫模型。若要在实际弧体上执行，需校准诱导联络、转角走时与门的作用。 [相位条件与端点概率复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7328026397)
+
 ### 原生门词与平面钟 {#ou-taiji-gate-planar-clock-details}
 
 `ARGUED` 取有向霍普夫商 $\pi_i(q)=qi\bar q$ 与 64 个双侧门 $H(q)=aq\bar b$，左右旋子各自取八个卦旋子之一。固定门词仍有同样形式，$a,b$ 为相应的有序乘积。霍普夫商的输出为 $\operatorname{Ad}_a(q\bar b i b\bar q)$。它在每条右纤维 $qS^1_i$ 上为常数，当且仅当 $\bar b i b=\epsilon i$，其中 $\epsilon=\pm1$。下降后的映射为 $G(N)=\epsilon\operatorname{Ad}_a N$，保持圆球弧长。对联络 $A_i=\langle i,q^{-1}dq\rangle$，有 $H^*A_i=\epsilon A_i$，故输运后的水平闭环相位乘以 $\epsilon$，按 $2\pi$ 取模。 [原生双侧卦门 §38.18.3](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3)
