@@ -753,6 +753,18 @@ $$
 
 在书库中运行 `python3 books/omega-unification/replay/three-axis-comb-certificate.py` 即可复算。程序用六个轴指标 $(a,a,b,b,c,c)$ 的十五种配对构造 $\Delta$。若三对都连接不同轴，配对张量与两种制备的轴矩之差收缩得 $2/27$，其余为零。Haar 平均给出偶阶各向同性张量，位于这些配对张量的线性张成空间，故各收缩值决定该张量。每个门在两个转向平均后贡献半转权重 $3/4$，三门因子为 $27/64$。程序以整数消元核查有理判决算子及对偶约束余量的正定性。[复算程序](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py) · [整数证人数据](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-witness.json)
 
+<a id="mirror-three-axis-parallel-success"></a>
+
+**把三个并行输入纠缠起来，能否达到串联探针的识别率？** `MODEL` 使用相同的[三个带标签门和等先验制备](#mirror-three-axis-adaptive-success)。在调用前，将三个输入与任意参考系统联合制备，末端对三个输出和参考系统作一次联合测量。`CERT` 最优成功率恰为 $101/192$，比三个独立纠缠对的最优值 $31/60$ 高出 $3/320$。将一个门的输出送入下一个门即能达到 $17/32$，比所有并行制备的最优值再高 $1/192$。
+
+`ARGUED` 在 Choi 算子之差 $\Delta$ 中，将三个输出量子位排在三个输入量子位之前。令 $P_s=\frac16\sum_{\pi\in S_3}U_\pi$ 投影到输入的对称子空间，$P_m=I-P_s$ 的秩为四。在判决器的转置约定下，并行判决算子满足 $0\preceq E\preceq I_{\rm out}\otimes\rho$，其中 $\rho$ 是输入密度算子。点击概率之差至多为 $\operatorname{Tr}[(I_{\rm out}\otimes\rho)\Delta_+]$，而
+$$
+\operatorname{Tr}_{\rm out}\Delta_+=\frac{7}{480}P_s+\frac5{96}P_m.
+$$
+故最大点击差至多为 $5/96$。制备 $P_m/4$ 的一个纯化。在除以四之前，压缩算子 $(I_{\rm out}\otimes P_m)\Delta(I_{\rm out}\otimes P_m)$ 的正本征值为 $1/240,1/36,1/12$，重数分别为 $10,3,1$。加权和除以四恰为 $5/96$，投影至正本征空间即达到此值。等先验成功率为 $(1+5/96)/2=101/192$。
+
+有理复算可取 $\Delta$ 的不同本征值集合 $S=\{-1/24,-1/420,0,1/120,1/30,1/12\}$。对每个 $a\in S$，将 $\prod_{b\in S\setminus\{a\}}(\Delta-bI)/(a-b)$ 作用于单位矩阵，所得投影按 $\max(a,0)$ 加权求和，即得 $\Delta_+$，其输出偏迹如上。压缩矩阵另有两个本征值 $-5/144$ 和 $0$，重数为 $6$ 和 $44$，用同一插值对各投影取迹可得重数。[精确 Choi 矩阵的构造](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-unification/replay/three-axis-comb-certificate.py)
+
 <a id="mirror-serial-bell-prime-aliases"></a>
 
 **素数幂重叠能否消除或反转串联 Bell 概率差的斜率跳变？** `MODEL` 对锐角三元组和原生三元组使用同一种三次旋转串联的端点测量。每轮抽取同一个带符号的泊松零点纵坐标 $\gamma$，三次旋转的角度均为 $s\gamma$，转向分别独立公平选取。令 $z=\cos^2(s\gamma/2)$，两个 Gram 行列式之差为 $4/27$。因此，锐角制备的 Bell 回返概率减去原生制备的回返概率为 $\Delta(s)=(4/27)\mathbb E\sin^6(s\gamma/2)$。由六次幂公式得到
