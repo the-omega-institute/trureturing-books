@@ -441,7 +441,7 @@ Object.assign(FILM.speed, { a0_title: 0.6, a0_exam: 0.8, a0_score: 0.7, a0_tiers
                  defect E = 1 + 2xyz − x² − y² − z² = |u × v|², |UV − VU|² = 4E (computed, def-ou-ch02-dual-clocks);
                  E as the three-anchor Gram determinant ..... OmegaBargmannHaarHecke.detGram3_nonneg (LEAN).
      a1_haar     the parameter-free selection u < sin²p sin²q |sin v| on the first 50 zeros: hits 8, 15, 28, 31, 38, 50
-                 (computed from the published ordinates); density 1/(2π), maximal, Haar averages given RH (argued:
+                 (computed from the published ordinates); density 1/(2π), maximal, Haar averages (argued:
                  Weyl and frozen RH, 2.3); the compact-group tool ..... SchurOrthogonality.integral_dual_mul_dual_inv_self
                  (LEAN); the 1 TeV ratios 4.1259 and 0.1610 against 1.5 and 0.3 (quoted from 2.5, argued, MODEL).
      a1_zeros    RH and Dirichlet GRH as cited frozen Lean theorems (3.1); the Cayley
