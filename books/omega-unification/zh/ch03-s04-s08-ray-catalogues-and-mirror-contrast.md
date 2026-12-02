@@ -913,6 +913,17 @@ $$
 
 平行指针沿经线相对极坐标正交标架的转角为零，沿一条纬线则为 $-\cos\chi\,d\phi$。甲减乙的累计转角为 $\theta(\cos c-\cos b)=2\pi$，故有向量标架的整个末端输运相同。此 $S^2$ 在 $S^3$ 内的单位法向沿两路也平行。在覆盖这两路的同一极坐标片上连续提升到自旋标架，一圈的差给出相对符号 $-1$。相干支路参考可测这个符号。这里规定了圆弧、共同速率、接点不额外旋转指针和自旋读出；所得等价精确到指定的观测量。
 
+<a id="mirror-round-shell-equal-route-aperture-cut"></a>
+
+**[一次和两次直角转弯的等时算例](#mirror-round-shell-one-two-orthogonal-same-clocks)可以把纬线圆弧扫过的角度缩到半圈以内吗？** `MODEL` 沿用同一走法，让两纬线的余纬 $c,b$ 满足 $0<c<b<\pi$、$c+b<\pi$，所以 $\sin b>\sin c$。两路从余纬 $a\in(c,b)$ 出发，纬线正向扫角为 $\theta$。`ARGUED` 等长与末端有向量输运相等分别要求
+$$
+2(a-c)=\theta(\sin b-\sin c),\qquad
+\theta(\cos c-\cos b)=2\pi k .
+$$
+因为 $\theta>0$ 且 $\cos c>\cos b$，$k$ 必为正整数。两个等式确定 $\theta_k=2\pi k/(\cos c-\cos b)$ 与 $a_k=c+\pi k\cot((b+c)/2)$。因此恰好在 $k<(b-c)\tan((b+c)/2)/\pi$ 时存在这种非退化路线，选用同一速率即同钟。连续自旋提升的相对符号为 $(-1)^k$。
+
+若纬线扫角小于一整圈，另须 $k<\cos c-\cos b<2$，所以只能取 $k=1$，且两纬线须跨越赤道。若把扫角再限为 $\theta\le\pi$，任何容许的余纬都满足 $\theta(\cos c-\cos b)<2\pi$，于是这族路线无法同时满足等长与末端输运相同。允许任意多圈时，可保持 $b-c$ 固定而使 $b+c$ 从下方趋近 $\pi$，这时可实现的整数 $k$ 数目无界。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
