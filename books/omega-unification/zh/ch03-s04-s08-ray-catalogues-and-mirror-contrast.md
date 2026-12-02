@@ -792,6 +792,21 @@ $$
 
 `ARGUED` 对[同一条曲线容许的四组权重](#mirror-three-clock-intensity-inverse)，依次取分子 $(1,5,6),(6,5,1),(3,7,2),(2,7,3)$，分母均为 $12$。它们的钟读数方差都等于 $59/3600$，平均累计读数却分别为 $53/60,43/60,47/60,49/60$。给参照设置 $\theta=5\pi/2$，三臂的正弦读数依次为 $-1,0,1$，所以相干振幅的虚部直接读出 $D=c-a$。选择亮端口概率为 $P_Y=(1+\operatorname{Im}A)/2$ 的正交相位约定，就有 $\mu=(4+D)/5=(3+2P_Y)/5$。若还已从回返强度求出 $K=ac$，则 $a+c=\sqrt{D^2+4K}$，再用 $D=c-a$ 和总概率一即可唯一恢复所有权重，在有的路径权重为零时也成立。把这些模型钟读数解释为物理固有时，需要说明随行钟与弧的耦合。
 
+<a id="mirror-three-clock-cycle-inverse"></a>
+
+**观察者若只拿到演化后的状态，能在终点恢复三只钟的权重吗？** `MODEL` 沿用[三弧回返实验](#mirror-three-rational-clock-fringes)的已知钟率 $q=(3/5,4/5,1)$，写路径权重为 $(a,b,c)$。在同一个路径基底中分别制备三份纯态 $|\psi_0\rangle,|\psi_s\rangle,|\psi_{2s}\rangle$，其第 $j$ 臂相对于初态获得相位 $tq_j$。测量三个副本上的有向循环置换 $V:|u,v,w\rangle\mapsto|v,w,u\rangle$。按其三个本征值记录结果，均值得到复数
+
+$$
+B(s)=\langle\psi_0|\psi_s\rangle\langle\psi_s|\psi_{2s}\rangle\langle\psi_{2s}|\psi_0\rangle
+=A(s)^2\overline{A(2s)} .
+$$
+
+此操作只调用各时长的通常演化和一次联合读出。给任何一个状态整体乘上相位，三个内积中的相位因子都相消。
+
+`ARGUED` 令 $z=e^{is/5}$，$F(z)=a+bz+cz^2$，则 $B=F(z)^2 F(z^{-2})$。这个 Laurent 多项式的指数从 $-4$ 到 $4$，两端系数为 $h_4=c^2a,\ h_{-4}=a^2c$。分别测 $s_j=10\pi j/9$，$j=1,2,3,4$。由 $B(0)=1$ 与 $B(s_{9-j})=\overline{B(s_j)}$ 补齐九次单位根上的取值，离散傅里叶反演给出两个系数。若 $ac>0$，取 $K=(h_4 h_{-4})^{1/3}=ac$ 即得 $a=h_{-4}/K,\ c=h_4/K,\ b=1-a-c$。于是即便[完整的两态回返强度](#mirror-three-clock-intensity-inverse)尚有多解，三态的相对相位也足以读回路径权重。
+
+端点权重可以消失时，循环读数有一项可直接核查的歧义。将分布 $(r,1-r,0)$ 移成 $(0,r,1-r)$，所有占据的钟率同时提高 $1/5$，振幅多出因子 $e^{is/5}$。两态回返和上述全部三态循环读数都保持相同，平均钟率却提高了 $1/5$。分辨这一整体平移还需一个有标号的路径读数或独立的绝对相位标尺。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
