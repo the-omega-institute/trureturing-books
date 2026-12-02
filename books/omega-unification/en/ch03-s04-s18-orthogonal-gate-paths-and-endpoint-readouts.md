@@ -148,6 +148,46 @@ $$
 
 Thus $\varepsilon_2$ is the minimum error radius that permits complete erasure of the leading contrast. As $t\downarrow0$, the two thresholds are asymptotic to $t$ and $\sqrt2\,t$, respectively. These precision bounds use the stated error model for the Hopf lines. The uniform address remainder still comes from frozen classical RH and the sharp-cutoff Landau estimate.
 
+**Exact minimum inside the intermediate error interval.** For $\varepsilon_1\le\varepsilon<\varepsilon_2$, the four lines at a fixed endpoint and midpoint parity form a square in which only adjacent corners can share a report. For any common error channel, assign each report to an edge containing its support. A singleton can be assigned to either incident edge. Merging reports can only decrease the squared conditional mean, and each edge's arc bisector is admissible within the error bound. Thus the minimum depends only on the square's adjacency and is constant over this interval of $\varepsilon$ and $t$.
+
+Within one class let $D_i$ be the four leading contrasts, each with baseline mass $1/64$, and $\sum_iD_i=0$. When two positive corners and two negative corners alternate, match positive and negative signed mass along edges. Every resulting posterior mean is zero. When the two positive corners are adjacent, merge the endpoints of each of the two opposite-sign edges. Write $\Delta$ for the sum of the two contrasts on one such edge. The two means are $\pm\Delta/2$, giving contribution $\Delta^2/64$. For the lower bound use a test value $\phi$ equal to the mean on each opposite-sign edge. On the same-sign edges use $\pm|\Delta|/2$ with the sign of that edge, and on singletons use their opposite-sign edge's mean. For each corner, $2\phi D_i-\phi^2$ on any admissible edge is at least its value on the opposite-sign edge. Completing the square gives a lower bound equal to the pairing construction.
+
+The remaining squares have one corner of a strict sign opposite to the other nonzero corners. Reverse all signs if needed to make it positive. If the zero corner lies opposite it, matching along its two incident edges cancels the contrast. If the zero is adjacent and the opposite magnitude is $a>0$, pair the zero with that opposite corner and pair the remaining two corners. Their means are $\pm a/2$, giving $a^2/64$. Reports reachable from the opposite corner carry absolute signed mass at least $a/64$. Their complement carries equal and opposite signed mass, and the two sets have combined baseline mass $4/64$. Cauchy–Schwarz gives the matching lower bound. Both identity-endpoint classes have no zero corner. For exceptional contrast $p=a+b+c$, opposite contrast $-a$, and neighbors $-b,-c$ with $b,c\ge a/3$, keep the opposite corner separate. Send $p$ to its two incident edges in fractions $(b+a/3)/(p-a/3)$ and $(c+a/3)/(p-a/3)$. The resulting edge means are both $a/3$. Test with $-a$ on reports reachable from the opposite corner and $a/3$ elsewhere to obtain the matching lower bound $a^2/48$.
+
+Group $D=(c+d)^\top m+(d+R_m^\top c)^\top b$ by $g=[u_m\bar u_b]$ and midpoint parity into 16 classes. The opposite corner is given by right multiplication by $[i]$. Of the six half-turn classes, only the negative-parity class about $j$ and the positive-parity class about $k$ contribute, with $c_3^2/4$ and $c_2^2/4$, respectively. Of the eight third-turn classes, five have nonzero opposite contrasts of magnitude $2|\ell_j|$, where
+
+$$
+\begin{aligned}
+\ell_1&=c_1+c_3+d_1-d_2,&\ell_2&=-c_2+c_3-d_1-d_2,\\
+\ell_3&=-c_2+c_3+d_1+d_3,&\ell_4&=-c_1-c_2-d_1+d_3,\\
+\ell_5&=c_2-c_3+d_1-d_3 .
+\end{aligned}
+$$
+
+The classification can be replayed by substituting all 64 addresses and checking the signs with rational brackets. At the identity endpoint put $w=c+d$. The two opposite magnitudes are $2(w_1+w_2-w_3)$ and $2(w_1-w_2+w_3)$. The exact minimum of the sum is
+
+$$
+I_*=\frac{(w_1+w_2-w_3)^2+(w_1-w_2+w_3)^2}{12}
+     +\frac{c_2^2+c_3^2}{4}+\frac1{16}\sum_{j=1}^5\ell_j^2 .
+$$
+
+For the six registered primes, 90 terms of the logarithm series, its geometric tail bound, and square-root brackets of width $10^{-10}$ give $0.9220014521<I_*<0.9220014524$. This is the least leading information over the admissible common bounded-error channels. The classification uses the finite unit-seed quaternion model, and the arithmetic remainder uses frozen classical RH and the sharp-cutoff Landau estimate.
+
+**Trial counts for a calibrated instrument.** Fix the intermediate error interval and prepare independent addresses through the same known report channel $K$. Write $P_{L,H}$ and $P_{R,H}$ for the two orders' report laws, and let $Q_K$ be the report law under uniform addresses. If $s_L,s_R$ are the full-label leading scores and $\mu_L,\mu_R$ their conditional means given the report, the densities relative to $Q_K$ are $1-\lambda_H\mu_L+O(R_H)$ and $1-\lambda_H\mu_R+O(R_H)$. The error bounds are uniform over the allowed channels because conditional averaging preserves the uniform full-label error bound. The information coefficient is $I(K)=\mathbb E_{Q_K}[(\mu_L-\mu_R)^2]$.
+
+Expand the single-trial log likelihood ratio $\log(dP_{L,H}/dP_{R,H})$. Its means under the two orders are respectively $\pm\lambda_H^2 I(K)/2+o(\lambda_H^2)$, and both variances are $\lambda_H^2 I(K)+o(\lambda_H^2)$. Normalization cancels the leading linear term in the means. The log ratios are uniformly $O(\lambda_H)$. Since $I(K)\ge I_*>0$, their standardized third absolute moments are uniformly bounded. For trial counts satisfying $n\lambda_H^2\to a>0$, the normal approximation to the independent sum is uniform in $K$. A likelihood ratio test at threshold zero succeeds under either order with probability $\Phi(\sqrt{a I(K)}/2)+o(1)$, where $\Phi$ is the standard normal distribution function. This threshold also maximizes average success under equal prior weights.
+
+Let $n_{75}(H,K)$ be the least number of trials giving at least $75\%$ success under each order. Over the allowed randomized instruments the worst-case count satisfies
+
+$$
+\lambda_H^2\sup_K n_{75}(H,K)\ \longrightarrow\
+\frac{4\bigl(\Phi^{-1}(3/4)\bigr)^2}{I_*}.
+$$
+
+The channel attaining $I_*$ and optimality under equal prior weights give the lower bound. The zero-threshold test for each known channel attains the upper bound uniformly. The fraction lies in $(1.9736907004,1.9736907014)$. For deterministic reports a minimum on each square is attained by one of its two perfect matchings. Each matching's two edge score sums are negatives of one another, giving the square of either sum divided by 64 as its contribution. Minimizing per square gives $1.6228475201<I_{\rm det}<1.6228475205$. Substituting $I_{\rm det}$ in the same fraction gives a trial coefficient in $(1.1213288182,1.1213288188)$. The intervals can be replayed with the alternating series for the integral of the normal density and rational brackets for $\pi$.
+
+For $\varepsilon\ge\varepsilon_2$, merge each parity class into its coordinate-axis report. The relative report densities then differ by only $O(R_H)$ under their common reference law, and the single-trial Hellinger affinity is $1-O(R_H^2)$. If $n R_H^2\to0$, total variation between the product laws tends to zero. Worst-case testing at $75\%$ therefore requires $\Omega(R_H^{-2})$ trials. This lower bound uses the height-window remainder supplied by frozen classical RH and the specified parity channel. The intermediate trial coefficient combines the full finite quaternion readout with the same arithmetic remainder.
+
 ## Integer execution and the order of clock pulses {#orthogonal-integer-execution}
 
 Does compiling two spinor instructions into one preserve the inputs on which the computation can run? In §16.2 of *Omega Math*, a right-multiplication gate on an integer spinor is enabled by coordinatewise divisibility. As a bilateral version of this test, allow a hexagram rotation to act on $v\in\mathbb Z^4$ only when its output has integer coordinates. Keep the scale of the input fixed throughout the word. Every gate or pair considered here has either integral matrix entries or entries that are all odd halves. In the second case its exact domain is $D_4=\{v:\sum_jv_j\equiv0\pmod2\}$. Every gate preserves $D_4$, because an integral output has the same squared norm and the parity of a sum of squares is the parity of the coordinate sum.

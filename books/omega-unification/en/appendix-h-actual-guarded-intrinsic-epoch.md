@@ -51,3 +51,49 @@ $$
 It converges uniformly to $s$ on every fixed bounded energy range. A continuous cutoff and strong resolvent convergence control the bounded-energy part of each fixed vector. The contraction or unitary norm bound controls the complementary tail, whose norm can be made arbitrarily small using the spectral projections of the limit. Zero modes of $P_h$ are quotiented in the reflection Hilbert space, and for a common-space unitary comparison they may be given the identity. Their difference energy is $1/\tau_h$. Thus the Euclidean powers and reconstructed real-time groups converge strongly to $\exp(t\Delta_F)$ and $\exp(it\Delta_F)$, respectively.
 
 At either end, the radial measure is $R^2\,dr$ up to an overall constant. In angular degree $\ell$, multiplication by $R$ turns the radial operator into $-\partial_r^2+R''/R+\ell(\ell+1)/R^2$, with inverse-square coefficient $2\ell(\ell+1)$. For $\ell\ge1$ the endpoint is limit point. For $\ell=0$ the two zero-energy radial solutions are a constant and $\int dr/R^2$. Both are locally square-integrable in the original radial measure, but the second has infinite Dirichlet energy. The Friedrichs form picks the branch $Rf\to0$ at both ends. The two short-arc epochs therefore select the tip condition through their form limit.
+
+## Accuracy of the prime-power clock on one positive mode {#ou-actual-positive-prime-power-clock}
+
+`ARGUED` Use the intrinsic Friedrichs operator $H=-\Delta_F$ above and fix a mass $m>0$. Give the heat transfers $e^{-sH}$ a random duration with positive arithmetic rates. At integer mesh $N\ge2$, the jump $n/N$ for $2\le n\le N^2$ has rate
+
+$$
+\nu_N(n/N)=\frac{\Lambda(n)e^{-m^2n/N}(n/N)^{-3/2}}{2\sqrt{\pi}\,N}.
+$$
+
+The von Mangoldt weight $\Lambda(n)$ is positive only at prime powers. With the mass factor $e^{-tm}$, the finite compound Poisson clock gives the exponent
+
+$$
+\Phi_N(\lambda)=m+\sum_n\nu_N(n/N)(1-e^{-\lambda n/N})
+$$
+
+at energy $\lambda$. Thus $e^{-t\Phi_N(H)}$ is a positive average of heat transfers multiplied by the mass factor. Replacing the arithmetic measure by Lebesgue measure gives $\sqrt{m^2+\lambda}$. Indeed, for $f_\lambda(s)=e^{-m^2s}(1-e^{-\lambda s})s^{-3/2}$ the integral $\int_0^\infty f_\lambda(s)\,ds$ is $2\sqrt\pi(\sqrt{m^2+\lambda}-m)$. Differentiate in $\lambda$ and integrate back from zero.
+
+### The error given by the critical line {#ou-actual-prime-power-critical-line-error}
+
+Put $F_\lambda(z)=\int_0^\infty f_\lambda(s)s^{z-1}\,ds$. For $\operatorname{Re}z>1/2$,
+
+$$
+F_\lambda(z)=\Gamma(z-3/2)\big((m^2)^{3/2-z}-(m^2+\lambda)^{3/2-z}\big).
+$$
+
+Integrate the two terms separately for $\operatorname{Re}z>3/2$ and extend analytically. The singularity at $3/2$ is removable and the residue at $1/2$ is $\lambda$, from $f_\lambda(s)\sim\lambda s^{-1/2}$. Invert on $\operatorname{Re}z>1$ using the Dirichlet series for $-\zeta'/\zeta$. The infinite prime sum in the clock equals the inverse Mellin integral of $-F_\lambda(z)(\zeta'/\zeta)(z)N^{z-1}$ divided by $2\sqrt\pi$. Omitting $n>N^2$ makes an exponentially small error in $N$.
+
+Alpöge's classical RH places each nontrivial zero at $\rho=1/2+i\gamma$. Shift the contour to any fixed $0<a<1/2$. The pole at $z=1$ gives the continuum limit. The pole at $1/2$ gives $-\lambda(\zeta'/\zeta)(1/2)$ and the zeros give terms $-F_\lambda(\rho)e^{i\gamma\log N}$, both multiplied by $N^{-1/2}/(2\sqrt\pi)$. Stirling's formula gives exponential decay of $F_\lambda$ in the vertical strip. Choose horizontal edges at heights a negative power of $\log |\operatorname{Im}z|$ away from the zeros and apply the local partial fraction bound for $\zeta'/\zeta$. The remaining vertical integral is $O(N^{a-1})$ and the zero sum converges absolutely with multiplicities. The error is $O(N^{-1/2})$ uniformly on bounded energy intervals, with a bounded oscillatory coefficient in $\log N$. This measures the clock's energy reading along the same spatial eigenmode. [Alpöge's classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+### A converse from one mode {#ou-actual-prime-power-one-mode-converse}
+
+Fix any $\lambda>0$, for example the first positive radial eigenvalue of the arc body. If along integer meshes the error $\Phi_N(\lambda)-\sqrt{m^2+\lambda}$ is $O_\varepsilon(N^{-1/2+\varepsilon})$ for every $\varepsilon>0$, RH follows. For a real mesh use the infinite sum
+
+$$
+A(X)=X^{-1}\sum_{n\ge2}\Lambda(n)f_\lambda(n/X).
+$$
+
+Termwise differentiation gives the bracket $f_\lambda(s)+sf_\lambda'(s)$ multiplied by $-X^{-2}\Lambda(n)$. Use $\Lambda(n)\le\log n$, the $O(s^{-1/2})$ bound for $n\le X$, and exponential decay for $n>X$ to get $A'(X)=O(\log(2X)/X)$. The integer-mesh estimate thus extends to $A(X)-F_\lambda(1)$ on real meshes.
+
+For $\operatorname{Re}z>1$, interchange the absolutely converging sum and integral and substitute $s=n/X$ to obtain
+
+$$
+\int_0^\infty A(X)X^{-z}\,dX=-F_\lambda(z)\frac{\zeta'(z)}{\zeta(z)}.
+$$
+
+The integral near zero is entire in $z$. Above $X=1$, subtract $F_\lambda(1)$ inside the integral. The assumed rate makes the remaining integral holomorphic for $\operatorname{Re}z>1/2$. Restoring $F_\lambda(1)/(z-1)$ gives the original expression, with a possible pole only at $z=1$ in this half-plane. At a nontrivial zero $\rho$ to the right of the critical line the two powers in $F_\lambda(\rho)$ have different moduli and the Gamma factor is nonzero. The right-hand side would have a pole there. The functional equation excludes zeros on the other side of the critical line. At any fixed positive observation time, the mode reading $e^{-t\Phi_N(\lambda)}$ gives the same criterion, since $-\log(y)/t$ has a bounded derivative near its positive limiting value.
