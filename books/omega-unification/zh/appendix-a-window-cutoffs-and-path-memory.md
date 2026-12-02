@@ -12,7 +12,7 @@
 
 `ARGUED / CERT` 令 $\mu$ 在每个 $\pm\log n$ 处赋质量 $\Lambda(n)/\sqrt n$（$n\ge2$），取固定半宽 $w=1/16$、峰高为一的核 $K(u)=(1-u^2/w^2)_+^6$。设 $M=\sum_\gamma(1/4+\gamma^2)^{-1}$，按带号零点纵标和重数求和。把两制备各自的位移律与 $\mu$、$K$ 卷积，再除以 $M$，得到完整合报。写 $zf(s)=f(s-h)$，有向质量差对应的移位算子为 $z^{-3}(z+1)(z-1)^5/60$。因此在 $s\in[1/2,17/8]$，合报的最大绝对差至多为 $78336(h/w)^5/M$。在 $s=\log 2+w/2$ 只有素数二有贡献，核的五阶导数非零，故该差确为五阶。逐档报告则在同一点保留非零的一阶差。对这一缩小档距的制备族，从合报反求位移律的 Lipschitz 常数至少按 $h^{-4}$ 增长。
 
-按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 用于[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的实频表示。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
+按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 定理给出 $\operatorname{Re}\rho=1/2$。[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)中的频率是纵坐标 $\gamma=\operatorname{Im}\rho$。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
 
 ## 跨射影接缝的算术得分标定
 
@@ -809,6 +809,21 @@ $$
 `CERT` 若再给这四个位置加一个参考位置，仍在每一位置读同样两个素数信号，权重的选择就会改变可见的制备。此时有 $52$ 种共享分划，解码得到 $3^5=243$ 个有序标签序列的概率。三个高度的权重依次取 $(1,1,1)/3$、$(1,1,2)/4$、$(1,2,3)/6$，三张概率表的列秩依次为 $41,51,52$。例如在中间这组配重下，按块大小型 $5,41,32,311,221,2111,11111$，给每个有标号分划赋系数 $-3,3,1,-4,-2,8,-32$（$311$ 表示一个三元块和两个单元块）。正系数和与负系数绝对值之和各为 $105$。分别除以 $105$，便得到两种不同的混合制备，却给出相同的 $243$ 个序列概率。这可以逐词检验：每个块内若有不同标签，该分划对这个词的概率为零，否则每块乘一次其标签权重。这个例子说明，四位置实验中的非均匀标定可能在增加参考位置后丢失一个可辨方向。[五位置系数与秩的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296293276)
 
 `CERT` 若仪器按已经读到的符号舍弃一部分序列，应从逐拍能解码的观测量出发。另取第一、第二、第四个正零点纵坐标；在第 $j$ 拍，对每个所选素数 $\ell$ 记录确定的符号 $\operatorname{sgn}\cos(2^{j-1}\gamma\log\ell)$。从 $2,3,5,7,11,13$ 中选素数，前四拍每拍均能分清这三个高度的唯一两素数组合为 $\{5,13\}$；到第五拍最少需三个，$\{3,5,11\}$ 或 $\{3,5,13\}$ 均可。现在只保留前两拍解码高度相同的记录。五拍剩下 $81$ 种标签串，若以每次发起的制备为分母计其概率，三种高度全等权重、恰有两项权重相等、三项互异时，所得矩阵的秩依次为 $14,29,30$。例如取 $(1,1,3)/5$，筛选前可恢复全部 $52$ 种分划权重，筛选后有 $23$ 个不可辨方向。为何再给总通过率也无法找回它们？记前两拍原本属于同一块的概率为 $\alpha$，高度权重为 $p_i$。首拍为 $i$ 且通过的原始概率是 $p_i[\alpha+(1-\alpha)p_i]$。若只知通过后的首拍频率，以 $p_i$ 相除后对 $p_i$ 拟合直线，其截距加斜率恰为总通过率的倒数；两项不同权重已足以定出这条线。[素数符号解码、筛选秩与通过率](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296790797)
+
+<a id="ou-two-clock-jensen-cutoff"></a>
+
+**两段等时、钟速总在零与一之间交换时，要保留多高的零点才能读出差值的符号？** `MODEL` 两臂权重相等，第一段的钟速以相同概率取 $0$ 或 $1$，第二段取另一速率。固定谱宽 $\eta>0$ 和无量纲延迟 $t>0$，沿用成对零点的原始余弦读数 $Y_H(s)=2\sum_{0<\gamma\le H}\cos(s\gamma)/(\eta^2+\gamma^2)$，正高度按重数计。一段速率的混合读数与两段平均速率的读数之差为 $\Delta_H(t)=(Y_H(0)+Y_H(t))/2-Y_H(t/2)$。若仪器以保留谱的总质量归一化，两个读数须同除以 $Y_H(0)>0$。
+
+`ARGUED` 令 $L=\log(1/t)$，精确取 $H=\kappa L/t$，其中 $\kappa>0$ 固定。当 $t\downarrow0$ 时，
+$$
+\frac{\Delta_H(t)}{t}=\frac{\log 2}{4}-\frac{1}{2\pi\kappa}
+-\frac{\log L}{2\pi\kappa L}+O_{\eta,\kappa}(L^{-1}).
+$$
+因此在 $\kappa>2/(\pi\log 2)$ 时最终为正，在 $0<\kappa\le 2/(\pi\log 2)$ 时最终为负。等号处的符号使用了给定的精确截高。若只知 $Ht/L\to\kappa$，仍有上述前两项给出的极限。
+
+先看全谱 $Y=Y_\infty$。[宽度一的零延迟展开](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)给出 $Y(s)=Y(0)+s\log(s)/2+B s+O(s^2)$。改变固定宽度只使每个系数改变 $O_\eta(\gamma^{-4})$，改变量的二阶导数级数绝对一致收敛，故此展开仍成立。代入 $t,t/2$，线性项相消，得到 $\Delta_\infty(t)=t\log(2)/4+O_\eta(t^2)$。
+
+记 $R_H(s)=Y(s)-Y_H(s)$。将计重公式 $N(x)=x(\log(x/(2\pi))-1)/(2\pi)+O(\log x)$ 用于 $(H,\infty)$，得到 $R_H(0)=(\log(H/(2\pi))+1)/(\pi H)+O_\eta(\log H/H^2)$。在 $s=t$ 和 $s=t/2$ 两处都可使用[本附录的截尾估计](#ou-app-window-tail)。对光滑主密度的余弦积分分部一次，得 $O(\log H/(sH^2))$。对计数余项作斯蒂尔切斯分部，边界项与权重导数共为 $O_\eta(\log H/H^2+s\log H/H)$。所以两个振荡尾项各为 $O_{\eta,\kappa}(t/L)$。将 $(R_H(0)+R_H(t))/2-R_H(t/2)$ 从全谱差中扣去，并用 $\log H=L+\log L+\log\kappa$，即得该式。这个阈值可检验上述制备与谱读数的组合，将读数解释为固有时还需另行标定。
 
 ## 三时刻记忆与独立记录数 {#ou-app-window-memory}
 

@@ -237,4 +237,63 @@ Even exact adaptive readings have a lower bound of order $RN^{-s/2}$. A determin
 
 For the iid design the empirical noise has the same order of obstruction as continuum data. Use both signs of one harmonic at the Sobolev balance, with true $L^2$ cap-data norm at most $\delta/2$. By Markov's inequality, on at least three quarters of the sample grids the empirical norm is at most $\delta$. Both signed inputs can then yield the same zero measurements with admissible errors. This bounds worst-case expected error below by a constant times $R^{3/(2s+3)}\delta^{2s/(2s+3)}$ for $\delta\le R$, with the bound capped at $R$ for $\delta\ge R$.
 
+### How do noiseless random axes attain the optimal sample rate? {#ou-forward-clock-multilevel}
+
+`ARGUED` Let $g=Tk$ denote exact observations at a stable cap height, with $\|k\|_{H^s}\le R$ for $s>0$. Normalize the sphere measure to probability. For $j\ge0$, put $L_j=2^j$ and let $V_j$ be the mean-zero spherical harmonics through degree $L_j$, with dimension $d_j=(L_j+1)^2-1$ and orthogonal projection $\Pi_j$. Start with $\widehat g_{-1}=0$. At level $j$ draw $m_j=\lceil c_s d_j\rceil$ fresh independent uniform axes. Use a real orthonormal basis of $V_j$ to estimate the coefficients of the residual $r_j=g-\widehat g_{j-1}$ empirically. Add the resulting function to the previous approximation to obtain $\widehat g_j$.
+
+Write $X_{ji}$ for the axes at level $j$, and $Y_\nu$ for that level's basis functions. The update is
+
+$$
+\widehat g_j(y)=\widehat g_{j-1}(y)+\frac{1}{m_j}\sum_{i=1}^{m_j}r_j(X_{ji})\sum_{\nu=1}^{d_j}Y_\nu(X_{ji})Y_\nu(y).
+$$
+
+Conditionally on the earlier levels, the empirical coefficient vector has mean $\Pi_jr_j$. The spherical harmonic addition formula gives a squared feature norm $d_j$ at every point. The total variance of the empirical coefficients is
+
+$$
+\frac{d_j\|r_j\|_2^2-\|\Pi_jr_j\|_2^2}{m_j}.
+$$
+
+The in-band estimation error and the omitted tail are orthogonal. Writing $a_j=\mathbb E\|g-\widehat g_j\|_2^2$, we obtain
+
+$$
+a_j\le\|(I-\Pi_j)g\|_2^2+\frac{d_j}{m_j}a_{j-1}
+\lesssim R^2 L_j^{-2s-3}+\frac{d_j}{m_j}a_{j-1}.
+$$
+
+Choose $c_s\ge 2^{2s+4}$. Multiplying each level's error by $L_j^{2s+3}$ makes the coefficient of the previous level at most $1/2$, so $a_J\lesssim_s R^2 L_J^{-2s-3}$. The initial bound $a_{-1}\lesssim R^2$ suffices.
+
+Divide the coefficients of $\widehat g_J$ by the cap multipliers to estimate curvature. This amplifies the squared in-band error by at most a constant times $L_J^3$. The squared curvature tail is $O(R^2L_J^{-2s})$. Use the largest level affordable with budget $N$. Its cumulative count is comparable to $L_J^2$, and successive cumulative budgets have a bounded ratio. Thus the root-mean-square $L^2$ curvature error is $O_s(RN^{-s/2})$. Returning zero below the first-level budget fits the same bound after changing the constant. This noiseless random-axis rate matches the lower bound for arbitrary exact adaptive axes.
+
+## How much angular curvature do the native-gate Hopf axes measure? {#ou-forward-clock-native-cap-axes}
+
+`MODEL / ARGUED` Start at $q=1$ and use the 64 native bilateral letters $q\mapsto u q\bar v$ to select cap axes $n=qi\bar q$. Each factor $u$ or $v$ is one of the eight trigram units $(1\pm i\pm j\pm k)/2$. Every native word stays among the 24 Hurwitz units, so the only oriented axes are $\pm i,\pm j,\pm k$. For literal one-step addresses, examples in that order are $(+++,+++),(+++,+--),(++-,+--),(++-,+++),(+++,++-),(+++,+-+)$. With the strict clock guard $0<\langle q,q'\rangle<1$, the first step gives only $\pm j,\pm k$. Starting at $1$, take $(+++,++-)$ and then either $(++-,+--)$ or $(++-,-+-)$ to reach the $+i$ or $-i$ Hopf axis. Each traversed leg has overlap $1/2$. The spinor identification $q\sim-q$ preserves all six oriented axes.
+
+At a stable cap height the nonzero harmonic multipliers preserve the sampling rank. For mean-zero real angular curvature through degree $L$, the rank on the six axes is $0,3,5,5,6$ for $L=0,1,2,3,\ge4$. The three linear coordinates fill the odd readings. Trace-free diagonal quadratics contribute two even readings, and mixed quadratic terms vanish on the axes. Cubics remain in the odd space. The harmonic quartic $x^4+y^4+z^4-(3/5)(x^2+y^2+z^2)^2$ is $2/5$ on all six axes, filling the last even dimension. If the instrument averages the two readings on each antipodal pair, the ranks become $0,0,2,2,3$.
+
+At the level of normalized gate actions, the existing extra rational letter with dense closure can approximate any finite axis grid. Let the ideal Gauss–Legendre grid have total weight $4\pi$. Suppose each implemented axis is within angular distance $\epsilon$ of its target. The addition formula and Laplace eigenvalues give
+
+$$
+\|\nabla g\|_\infty\le
+\sqrt{\frac{L(L+1)^2(L+2)}{8\pi}}\|g\|_2
+$$
+
+for bandlimited cap data $g$ through degree $L$. Integrating along the short angular arcs bounds the perturbation of the weighted sampling operator by $\epsilon\sqrt{L(L+1)^2(L+2)/2}$. If this is at most $1/2$, the singular values of the actual sample map remain in $[1/2,3/2]$. Weighted least squares on the known realized axes, followed by inversion of the stable multipliers, then retain curvature error $O(\delta L^{3/2})$ for weighted data noise of norm at most $\delta$. The density of the normalized gate actions supplies finite words at these angular tolerances. [Density from a rational gate](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+### Changing the known starting spinor {#ou-forward-clock-rotated-native-axes}
+
+Allow a known unit starting spinor $q$. The existing single-sided constructions generate all Hurwitz pairs from the native letters. Let $R$ denote conjugation by $q$ and $G$ the order-12 tetrahedral rotation group. The Hopf axes are $\{g(\pm R e_a):g\in G,\ 1\le a\le3\}$. For almost every $R$ there are 72 oriented axes. The generic ranks for mean-zero angular curvature of maximum permitted degree $1$ through $9$ are $3,8,15,24,35,48,60,69,72$, and remain 72 thereafter. This uses the full native word actions.
+
+The antipodally odd and even readings each carry three regular representations of $G$. For the real irreducibles of dimensions $1,2,3$, the sampling multiplicities are $(3,3,9)$. Summing $\chi_\ell(\vartheta)=1+2\sum_{m=1}^\ell\cos(m\vartheta)$, odd harmonics through degree $7$ have character $(36,-4,0)$ on the identity, half-turns and one-third-turns, giving multiplicities $(2,2,10)$. The odd rank is at most $33$. The even space through degree $7$ has dimension $27$, and the even sample space caps the degree-$8$ rank at $36$. The resulting total upper bounds are $60,69$ in degrees $7,8$. The row and column counts give the other upper bounds.
+
+At $q=(1,2,3,4)/\sqrt{30}$ the 72 axes have rational coordinates. Homogeneous harmonic polynomials of degree $\ell$ are determined by their value and normal derivative at $z=0$. For each $\epsilon$, take all monomials $F(x,y)$ of degree $\ell-\epsilon$. The recursion $\partial_z^2=-\partial_x^2-\partial_y^2$ gives the columns
+
+$$
+H_{\ell,\epsilon,F}(x,y,z)=
+\sum_{k\ge0}\frac{(-1)^k z^{2k+\epsilon}}{(2k+\epsilon)!}
+(\partial_x^2+\partial_y^2)^k F(x,y),
+\qquad \epsilon\in\{0,1\}.
+$$
+
+All denominators are units modulo the prime $1\,000\,003$. The modular ranks give the matching real lower bounds at this anchor. A selected nonzero minor is polynomial in the entries of $R$ and remains nonzero away from its proper zero set. The finitely many collision tests are also polynomial. Thus the bounds are attained on an open dense set of full measure.
+
 [Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)

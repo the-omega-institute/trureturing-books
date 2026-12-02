@@ -570,3 +570,29 @@ $$
 ~~~sh
 python3 books/omega-unification/replay/rational-six-tangent-traces.py
 ~~~
+
+## 有理标记闭路的精确总钟 {#ou-actual-rational-swapped-closure}
+
+`ARGUED` 在实际诱导测地路径对中，令 $\varepsilon$ 为小尺度，$U_1,U_2$ 为共同标架的输运。相对矩阵为 $U_1^{-1}U_2=I+\varepsilon^2A+O(\varepsilon^3)$，对匹配形状 $(1,1,4)$ 有 $A\ne0$。在法线坐标中，三边折线的一阶正交弦为 $u,v,z$，长度取该形状。闭合有向面积向量为 $(u\times v+u\times z+v\times z)/2$，沿共同弦 $u+v+z$ 的投影为 $ABC/(2\sqrt{A^2+B^2+C^2})=\sqrt2/3$。两边闭合路径的面积垂直共同弦。Gauss 法线连接与环境切向投影一致，因此这些面积向量给出二阶输运生成元。[匹配的诱导测地路径](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-induced-geodesic-matched-orthogonal-clocks)
+
+沿每条光滑物理腿按不超过 $\delta=\varepsilon^2$ 的弧长步采样，保留全部接合点。将每段换成其端点法线短弧的逆 Gauss 路径。在正则邻域中，由平行输运方程，每段输运差为 $O(\delta^2)$。每段长度差也是 $O(\delta^2)$。在正则坐标下，两曲线端点相同，Christoffel 符号和 Gauss 映射导数有界，给出单位参数区间的一阶导数差 $O(\delta^2)$。将样本顶点扰动 $O(\eta)$ 到有理注册清分母法线，其中 $\eta=\varepsilon^4$，两条路径的端点使用共同有理选择。锐角旋量公式和归一化弦曲线对端点法线一致 Lipschitz，其一阶参数导数也如此。因此每段长度与输运的附加误差为 $O(\eta)$。共同端点注册可沿相同短法线连接延伸到有理法线。共 $O(\varepsilon/\delta)$ 段，长度与输运误差均为 $O(\varepsilon^3)$。
+
+记新路径的空间输运为 $V_1,V_2$，长度为 $L_1,L_2$。可先正走路径 2 再反走路径 1，也可先正走路径 1 再反走路径 2。两种顺序的精确长度均为 $L_1+L_2$。共同恒定亚光速下，坐标时长与固有时长均相等。因反向保留重叠，且两闭路使用同一个边多重集，正法线重叠的总乘积也相等。两种输运为 $W=V_1^{-1}V_2$ 与 $W^{-1}$，故
+$$
+W-W^{-1}=2\varepsilon^2A+O(\varepsilon^3).
+$$
+逐步重叠序列按两个块的顺序记录。这一构造用有理标记路径实现了两条诱导测地线的相对信息。切矩阵为有理数，相干有符号升举可保留精确的代数半角因子。
+
+共同弦投影还有一个显式有理核验。沿用四顶点图的清分母法线基，取立体投影法线
+$$
+n(x)=\frac{(1-|x|^2/4)m_0+\sum_j x_jm_j}{1+|x|^2/4}.
+$$
+三边路径的坐标顶点为 $0,\varepsilon(1,0,0),\varepsilon(1,1,0),\varepsilon(1,1,4)$。两边路径取 $0,\varepsilon(2,-1,2),\varepsilon(1,1,4)$。因两边有向面积垂直共同弦，有符号弦投影匹配上述首项。用单位输入 $(1,-1,0)/\sqrt2$ 与分析方向 $(2,2,-1)/3$ 读取交叉闭路之差。将标量读数乘以 $\sqrt2/\varepsilon^2$，极限为 $4/3$。在 $\varepsilon=1/20,1/40,1/80,1/160$ 的精确有理旋量计算核验了正则带条件，各归一化读数均与 $4/3$ 相差小于 $10\varepsilon$。
+
+两条正向逼近路径也可以用趋于同一恒定速率的速度曲线精确匹配到达时间。固定亚光速 $v_0$，取共同坐标时间 $T=L_0/v_0$，其中 $L_0$ 是原路径的共同连续长度。较短、较长逼近路径的均速分别置为 $v_s=L_s/T$ 与 $v_l=L_l/T$。较长者恒速 $v_l$，较短者取 $v_s+a\cos(2\pi t/T)$，对每个幅值其总长都是 $L_s$。令 $f(v)=\sqrt{1-v^2/c^2}$。由凹性，较短路径的平均固有时率对 $a>0$ 严格递减，展开为 $f(v_s)+a^2 f''(v_s)/4+O(a^4)$。因 $v_l-v_s=O(\varepsilon^2)$，取某个 $a=O(\varepsilon)$ 即可精确匹配固有时。标量速度曲线的加速度为 $O(1)$，两个空间输运沿用逼近路径的原值。
+
+下列命令可复算这些有理弧读数。
+
+~~~sh
+python3 books/omega-unification/replay/rational-swapped-arc-replay.py
+~~~

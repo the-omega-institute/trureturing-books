@@ -1,4 +1,4 @@
-# E.8.1.16 Local stability of the shared edge {#sec-appe-round-k4-local-stability}
+# E.8.1.17 Local stability of the shared edge {#sec-appe-round-k4-local-stability}
 
 **Manual derivation.** Normalize the shared-edge gain to $g_{01}=1$, fix $x_0=1$, and write $W=x_1$ for the potential at the other end of the shared edge. On page $i$, maximize the minimum of the five private edge cosines over the two private points and call the result $F_i(W)$. The book's best height at $W$ is therefore $B(W)=\min(\operatorname{Re}W,F_1(W),\ldots,F_m(W))$. Let $r=r(e)$ be the sharp pinned radius at defect $e$, and put $u=\cos r$. A page is active if $F_i(1)=u$. Consider finite books with $B(1)=u$. The pinned endpoint is a strict local optimum if $B(W)<u$ at every other $W$ in some neighborhood of $1$. In terms of error, the best fitting radius strictly increases at each such $W$. [The sharp pinned bound and the global page count](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 
