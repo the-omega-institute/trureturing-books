@@ -935,6 +935,17 @@ A sweep shorter than one full turn additionally requires $k<\cos c-\cos b<2$. On
 
 For a coherent signed spin reference, continuously shrink the middle arc to $v=u$. The broken route then coincides with the direct route through $w=u$. The vector transports agree throughout the deformation, so the relative spin sign stays $+1$. The direct reference through $-w$ gives relative sign $-1$. To check this in the unit-quaternion left translation frame, take $p=1$. Along $\exp(tw)$ the relative tangent rotation about $w$ has angle $-t$. The semicircle's spin factor is $\exp(-\pi w/2)$, whose sign reverses on replacing $w$ by $-w$. For example $u=i$ and $v=(7i+24j)/25$ have rational positive bisector $w=(4i+3j)/5$. These pointer comparisons coexist with a broken path exceeding the direct semicircle in length by the middle equatorial arc.
 
+<a id="mirror-pole-clock-spin-circle-of-routes"></a>
+
+**Do the [terminal pole-to-pole transport](#mirror-antipodes-right-joins-bisector-spin) and a zero clock recover both equatorial waypoints?** `MODEL` First read the terminal vector frame to determine the bisector axis $\{\pm w\}$. Choose one end $w_0$ for the direct reference semicircle. Let $\sigma=+1$ if the true oriented bisector is $w_0$, and $\sigma=-1$ for the other end. At common speed $3/5$ in the ultrastatic product, the broken route adds the middle arc length $\beta\in(0,\pi)$, giving a proper-time difference $D=4\beta/3$ at first arrival. Coherently store the two readings, compensate the arrival lag and recombine the signed spin and phase branches. Each trial uses one shared ordinate $\gamma$, drawn from the signed zeros with multiplicity and weights $1/[Z(1+\gamma^2)]$. Put $F(t)=\mathbb E\cos(\gamma t)$. [Upstream frozen classical RH declaration](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+`ARGUED` The dark port gives $P(g)=[1-\sigma F(gD)]/2$. Its zero-gain reading determines $\sigma$ and thus the oriented $w$. The [first prime corner of the explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) puts the first positive-gain corner of the full spectrum at $g_*=3\log2/(4\beta)$, with slope jump $-\sigma\,2\beta\log2/(3Z\sqrt2)$. This location determines $\beta$. The ordered waypoint pairs giving all these terminal readings are precisely
+$$
+u=\cos(\beta/2)w+\sin(\beta/2)h,\qquad
+v=\cos(\beta/2)w-\sin(\beta/2)h,\qquad h\in p^\perp\cap w^\perp,\quad \|h\|=1 .
+$$
+The unit circle in this plane is the remaining freedom. Measuring the components of $u$ along two calibrated orthogonal directions in the plane recovers $h$. Measuring one component generally leaves two reflected routes. A finite zero table smooths the corner used by this inversion.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
