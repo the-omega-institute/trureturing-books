@@ -506,165 +506,21 @@ With total length at most 63, two distinct controls attaining the extreme $k_i$ 
 - <a id="mirror-three-clock-affine-spectral-sign"></a> [Three equally spaced stationary clocks have rates in arithmetic progression. Do their readings from a probe tuned to zeta-zero ordinates also form an arithmetic progression?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-clock-affine-spectral-sign)
 - <a id="mirror-four-ray-random-hop-test"></a> [Can a return measurement against the starting ray distinguish four native rays from the full quaternion sphere?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-ray-random-hop-test)
 
-<a id="mirror-right-turn-midpoint-vector"></a>
+- <a id="mirror-right-turn-midpoint-vector"></a> [Can one direction marker reveal which midpoint a path visited?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-right-turn-midpoint-vector)
+- <a id="mirror-coherent-midpoint-fourier-modes"></a> [Which phases can be read when paths through different midpoints recombine coherently?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-coherent-midpoint-fourier-modes)
+- <a id="mirror-midpoint-winding-one-shot"></a> [How many trials does it take to read the winding of a coherent midpoint preparation?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-winding-one-shot)
 
-**Can one direction marker reveal which midpoint a path visited?** `MODEL` On the round unit quaternion sphere use signed endpoints $p=1$ and $u=i$. The direct arc is a great-circle quadrant. A route through $m$ consisting of two quadrants has $m\perp p,u$. Its midpoints range over the circle $m=j\cos\theta+k\sin\theta$, and the legs meet orthogonally. Parallel transport the same initial unit tangent vector $u$ along each route using the round Levi-Civita connection.
+- <a id="mirror-midpoint-rh-parity-clock"></a> [How can a binary measurement couple a zero clock to the coherent right-turn experiment?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-rh-parity-clock)
+- <a id="mirror-midpoint-aperture-winding-overlap"></a> [How much winding information survives if the observer accepts a fixed fraction of midpoint paths?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-aperture-winding-overlap)
+- <a id="mirror-rh-midpoint-mode-tail"></a> [What fraction of a full-spectrum zero-clock preparation escapes a finite window of angular modes?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rh-midpoint-mode-tail)
+- <a id="mirror-midpoint-parity-prime-abel"></a> [What becomes of a prime-power signal after averaging over the midpoint circle, and what does a scan recover?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-parity-prime-abel)
 
-`ARGUED` The direct arc is $p\cos t+u\sin t$. Its unit tangent starts at $u$ and ends at $-p$. The first leg through $m$ lies in $\operatorname{span}(p,m)$, so the constant vector $u$ is perpendicular to its plane and reaches $m$ unchanged. The second leg is $m\cos t+u\sin t$. Its initial tangent $u$ ends at $-m$. Calling the final transported vector $V$, the direct arc gives $|\langle V,p\rangle|^2=1$ and every path through a midpoint gives zero. The vector gap is always $\sqrt2$. Recording the full oriented vector recovers the midpoint as $m=-V$. An instrument that records only the unoriented line recovers the midpoint ray. The endpoint position agrees across the entire family. The directional comparison requires carrying a reference along the route.
-
-<a id="mirror-coherent-midpoint-fourier-modes"></a>
-
-**Which phases can be read when paths through different midpoints recombine coherently?** `MODEL` Fix the [endpoints and transported marker of the right-turn paths](#mirror-right-turn-midpoint-vector). Give the midpoint circle the normalized measure $d\theta/(2\pi)$. Add a coherently controlled midpoint label. Its joint wave function with the direction marker is $\Psi_d(\theta)=-e^{\mathrm i d\theta}(j\cos\theta+k\sin\theta)$, where $d$ is a prescribed integer. Here $\mathrm i$ is the complex phase unit and $j,k$ are orthogonal unit vectors in the marker space. The joint state has norm one. Fix a common oriented $j,k$ frame and use integer $\ell$. Reading the label in the orthonormal modes $e^{\mathrm i\ell\theta}$ gives the unnormalized marker amplitude
-
-$$
-V_\ell=\int_0^{2\pi}e^{-\mathrm i\ell\theta}\Psi_d(\theta)\frac{d\theta}{2\pi}.
-$$
-
-`ARGUED` Expanding each sine and cosine into two exponentials gives $V_{d+1}=-(j-\mathrm i k)/2$ and $V_{d-1}=-(j+\mathrm i k)/2$, with all other amplitudes zero. The unconditional probability is $\|V_\ell\|^2$, giving one half for each mode. Reading the marker alone gives a reduced state with equal weight on $j$ and $k$, independent of $d$. The joint readout therefore detects a winding number hidden from the marker. If the midpoints are restricted to the four calibrated signed directions at $\theta=0,\pi/2,\pi,3\pi/2$, replacing the normalized integral by the four-sample mean $\tfrac14\sum$ gives a discrete Fourier readout retaining just the residue classes $d\pm1$ modulo four, each with probability one half. Adding four to $d$ preserves every amplitude in the four-point preparation and moves each mode of the continuous preparation by four. Four-point mode probabilities alone also coincide for $d$ and $d+2$. Each broken path has spatial length $\pi$. A comparison of proper times further requires a spacetime metric and specified motion. This path sum depends on the specified measure, phase and readout.
-
-<a id="mirror-midpoint-winding-one-shot"></a>
-
-**How many trials does it take to read the winding of a coherent midpoint preparation?** `MODEL` In the [coherent midpoint circle](#mirror-coherent-midpoint-fourier-modes) measure both the label's Fourier mode $\ell$ and the marker in its two circular polarizations $h_\pm=(j\mp\mathrm i k)/\sqrt2$. The two marker states are orthogonal in the complex inner product. Let the prepared winding be an integer $d$.
-
-`ARGUED` The only joint outcomes are $(d+1,h_+)$ and $(d-1,h_-)$, each with probability one half. Subtracting one from $\ell$ for the positive polarization and adding one for the negative polarization recovers $d$ in one trial. On four equally spaced midpoints, the same rule gives $d\bmod4$. The preparation and polarization measurement supply the phase reference.
-
-After discarding the direction marker, the continuous label is an equal mixture of the two modes adjacent to $d$. If $d$ and $d+2$ are equally likely alternatives, the common mode $d+1$ occurs with probability one half and only the other half of trials identifies the candidate. The optimal single-trial success probability is $3/4$. Both reduced states are diagonal in the mode basis, so the bound applies to every measurement on the label alone. On four midpoints the two candidates have identical pairs of modes and the label reveals only the parity of the winding. The four-point joint readout still distinguishes these two candidates exactly.
-
-<a id="mirror-midpoint-rh-parity-clock"></a>
-
-**How can a binary measurement couple a zero clock to the coherent right-turn experiment?** `MODEL` Fix an integer winding $d$ in the [joint midpoint preparation](#mirror-coherent-midpoint-fourier-modes). In each trial draw one signed zero ordinate $\gamma$ and use it for all coherent midpoint components. Program a delay $T+a\cos\theta$ at angle $\theta$, with $T\ge a>0$. The common phase $e^{\mathrm i\gamma T}$ drops out of the probabilities. If the observed mode is $\ell$ and the circular polarization sign is $\sigma=\pm1$, put $n=\ell-d-\sigma$. Removing the known shift leaves the squared Fourier coefficients of the unit phase function $e^{\mathrm i a\gamma\cos\theta}$ as the conditional law of $n$. These are the weights $J_n(a\gamma)^2$ from the [circular autocorrelation](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-hopf-observer), where $J_n$ is the Bessel function of the first kind.
-
-`ARGUED` A half-turn translation multiplies mode $n$ by $(-1)^n$. Taking the inner product of the translated phase function with itself at the original angle gives an odd-mode probability that can be counted directly. Writing $M(t)=\mathbb E\cos(\gamma t)$ gives
-
-$$
-P_{\rm odd}(a)=\frac12\left(1-\frac1{2\pi}\int_0^{2\pi}M(2a\cos\theta)\,d\theta\right).
-$$
-
-Each fixed nonempty finite zero table gives $P_{\rm odd}(a)=a^2\mathbb E(\gamma^2)/2+O(a^4)$. For the width-one full spectrum using the book's classical RH input, let $Z$ be the total normalizing mass. The [expansion at zero](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) gives $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$. Averaging $|\cos\theta|$, whose mean is $2/\pi$, gives $P_{\rm odd}(a)=a\log(1/a)/(\pi Z)+O(a)$. At a single frequency, Parseval's identity for the angular derivative gives $\mathbb E(n^2\mid\gamma)=a^2\gamma^2/2$. With pair weights proportional to $2/(1+\gamma^2)$ the full spectrum has $\mathbb E(n^2)=\infty$ at every $a>0$, while the parity probability remains defined.
-
-<a id="mirror-midpoint-aperture-winding-overlap"></a>
-
-**How much winding information survives if the observer accepts a fixed fraction of midpoint paths?** `MODEL` On the [coherent midpoint circle](#mirror-coherent-midpoint-fourier-modes) compare integer windings $d$ and $d+k$, with $k\ne0$. Let a window transmit each path coherently with real amplitude $\sqrt{w(\theta)}$, $0\le w\le1$. Record that the path passed and leave its position unresolved. Both preparations pass with probability $\alpha=\int w(\theta)\,d\theta/(2\pi)>0$. Since the direction marker has unit norm at every midpoint, the transmitted joint states have overlap
-
-$$
-F_k=\frac{1}{2\pi\alpha}\int_0^{2\pi}w(\theta)e^{\mathrm i k\theta}\,d\theta,\qquad
-0\le |F_k|\le\frac{\sin(\pi\alpha)}{\pi\alpha}.
-$$
-
-`ARGUED` Rotate the complex plane to the direction of $F_k$. The objective is then the integral of $\cos(k\theta-\beta)$ at fixed total weight. Moving weight from a lower cosine value to a higher one increases the integral. Set $w=1$ where $\cos(k\theta-\beta)\ge\cos(\pi\alpha)$ and zero elsewhere. For any nonzero integer $k$ the phase covers the circle uniformly, giving the stated sine factor. The constant window $w=\alpha$ gives zero overlap. Convex combinations of these two windows realize every intermediate magnitude. For equal prior probabilities the optimal success probability conditional on passage is $(1+\sqrt{1-|F_k|^2})/2$.
-
-Four equally spaced midpoints give an extreme example. Set $k=2$ and transmit two of the four midpoints. Adjacent points have opposite values of $e^{2\mathrm i\theta}$, so the normalized overlap is zero and discrimination is perfect. Opposite points have the same phase factor, giving unit overlap and optimal success probability $1/2$. Both windows transmit half the paths. The choice of directions accounts for the difference.
-
-<a id="mirror-rh-midpoint-mode-tail"></a>
-
-**What fraction of a full-spectrum zero-clock preparation escapes a finite window of angular modes?** `MODEL` Fix $0<2a<\log2$ in the [midpoint phase readout](#mirror-midpoint-rh-parity-clock). Write $p_n=\mathbb E J_n(a\gamma)^2$ for the mode probabilities of the width-one full paired spectrum. By [circular autocorrelation](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-hopf-observer), $p_n$ is the $n$th Fourier coefficient of $H(\phi)=\mathbb E_\theta M(a x\cos\theta)$, where $x=2|\sin(\phi/2)|$ and $\theta$ is uniform.
-
-`ARGUED` Let $Z$ be total spectral mass. The [analytic decomposition of the explicit formula at zero](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm) gives the first logarithmic term $[a/(\pi Z)]x\log x$ in $H$. Its coefficient uses $\mathbb E|\cos\theta|=2/\pi$. After this term is subtracted the first derivative has bounded variation. Indeed, near zero one can expand the analytic part in $x$ and average $\sinh(a x|\cos\theta|)\log(a x|\cos\theta|)$. The next logarithmic term is $O(x^3\log x)$ and a linear term contributes only a finite corner at zero. At the other angles all delays are below the first prime and the profile is smooth. The remainder therefore has Fourier coefficients $O(n^{-2})$. For $n\ge1$ the coefficient of $x^\alpha$ near $\alpha=1$ is
-
-$$
--\frac{\Gamma(\alpha+1)\sin(\pi\alpha/2)}{\pi}\,
-\frac{\Gamma(n-\alpha/2)}{\Gamma(n+1+\alpha/2)} .
-$$
-
-This follows from the beta integral for the cosine coefficient. Differentiating in $\alpha$ and using the gamma-ratio asymptotic gives $(\log n+O(1))/(\pi n^2)$ for the coefficient of $x\log x$. Thus, at fixed $a$ as the integer window size $B$ grows,
-
-$$
-p_n=\frac{a}{\pi^2Z}\frac{\log|n|}{n^2}+O(n^{-2}),\qquad
-\Pr(|n|>B)\sim\frac{2a}{\pi^2Z}\frac{\log B}{B}.
-$$
-
-Summing over the two sides also gives $\mathbb E[|n|\mathbf1_{|n|\le B}]\sim a(\log B)^2/(\pi^2 Z)$. The positive absolute moment $\mathbb E|n|^r$ is finite precisely for $0<r<1$. These are full-spectrum asymptotics in the stated amplitude range.
-
-<a id="mirror-midpoint-parity-prime-abel"></a>
-
-**What becomes of a prime-power signal after averaging over the midpoint circle, and what does a scan recover?** `MODEL` Set $R=2a$ and use the [odd-mode population probability](#mirror-midpoint-rh-parity-clock) to define $G(R)=1-2P_{\rm odd}(R/2)$. Since $M$ is even, changing the angular cosine variable to the delay $t$ gives
-
-$$
-G(R)=\frac{2}{\pi}\int_0^R\frac{M(t)}{\sqrt{R^2-t^2}}\,dt,\qquad
-\int_0^s\frac{R\,G(R)}{\sqrt{s^2-R^2}}\,dR=\int_0^s M(t)\,dt .
-$$
-
-`ARGUED` After exchanging the integrals, the inner integral is $\int_t^s R\,dR/\sqrt{(s^2-R^2)(R^2-t^2)}=\pi/2$, by substituting $R^2=t^2+(s^2-t^2)y$. Absolute integrability follows from $|M|\le1$. An exact continuous scan therefore recovers $M(s)$ after one differentiation. If the uniform error in $G$ is at most $\delta$, the recovered **integrated reading** $\int_0^s M$ has error at most $s\delta$. This bound applies before differentiation.
-
-At $b=\log(p^k)>0$ the [full-spectrum explicit formula](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) gives a derivative jump $J=\log(p)/(Z\sqrt{p^k})$ in $M$. After subtracting a smooth background, its new right-hand term begins with $J(t-b)$. Put $R=b+h$ and substitute $t=b+hy$. Since $\int_0^1 y/\sqrt{1-y}\,dy=4/3$, the new term in $G$ is
-
-$$
-\frac{8J}{3\pi\sqrt{2b}}\,h_+^{3/2}+O(h_+^{5/2}),\qquad h_+=\max(h,0).
-$$
-
-The contribution of delays bounded away below $b$ is smooth at $b$, including the integrable origin logarithm. The first derivative of $G$ stays continuous at the prime-power location. Its centered second difference divided by $h^{3/2}$ converges to the displayed coefficient. The first prime occurs at instrumental amplitude $a=(\log2)/2$.
-
-<a id="mirror-finite-aperture-right-turn-continuation"></a>
-
-**Can one more turn distinguish paths that display the same projected direction inside the observer's window?** `MODEL` Use the [finite-aperture midpoint experiment](#mirror-quarter-hop-finite-aperture). The two-hop path goes from $p$ through $v$ to $w$ and passes when $|t|\le\varepsilon$, where $t=p\cdot w$ and $0<\varepsilon\le1$. The instrument displays the normalized projection of $w$ into $p^\perp$ while the traveler remains at $w$. Continue from the actual endpoint by a great-circle quadrant whose initial tangent is perpendicular to the incoming tangent. Draw its endpoint $z$ uniformly on the unit circle in $v^\perp\cap w^\perp$. The direct path has predecessor $p$, so the same continuation rule gives $p\cdot z=0$.
-
-`ARGUED` On the two-hop path $p\perp v$. Its projection into the continuation plane has length $\sqrt{1-t^2}$. With $\phi$ uniform on the circle, the conditional law of $p\cdot z$ at fixed $t$ is therefore $\sqrt{1-t^2}\cos\phi$. In the accepted population $t$ is uniform on $[-\varepsilon,\varepsilon]$, giving
-
-$$
-\mathbb E\!\left[(p\cdot z)^2\,\middle|\,|t|\le\varepsilon\right]
-=\frac12\left(1-\frac{\varepsilon^2}{3}\right).
-$$
-
-The fully open window gives $1/3$. As the aperture shrinks to zero the acceptance probability tends to zero and the conditional reading tends to $1/2$. Thus the same projected direction law at every aperture can coexist with a detectable memory of the route after one common continuation. The actual endpoint and incoming path specify the plane for that continuation.
-
-<a id="mirror-rh-midpoint-fifty-two-trials"></a>
-
-**How many independent trials suffice to distinguish the first zero pair from the full spectrum by mode parity?** `MODEL` Set $a=1/40$ in the [midpoint zero-clock measurement](#mirror-midpoint-rh-parity-clock). In each independently prepared trial read one mode parity. Assume calibrated measurements and the two promised preparations, the first zero pair and the width-one full paired spectrum. For an ordinate $\gamma$ the odd-mode probability is $[1-J_0(\gamma/20)]/2$.
-
-`ARGUED` The first pair has odd-mode probability below $0.06052$. The full-spectrum probability exceeds $0.21792$. For verification use the first 32 pairs from the [tabulated ordinates and total mass bound](#mirror-reunion-four-strip-zero-sign-test). Enclose each positive ordinate within $3\cdot10^{-9}$ of its tabulated value. Put $y=\gamma/20$ and sum $J_0(y)=\sum_{k\ge0}(-1)^k(y/2)^{2k}/(k!)^2$ through $k=40$ using interval arithmetic. These ordinates have $0<y<7$, so the absolute remainder is bounded by the magnitude of the term at $k=41$. Weight each odd probability by $2/(1+\gamma^2)$, sum and divide by the upper total mass bound $0.04614$. The resulting lower endpoint exceeds $0.2179254$. Every omitted pair makes a nonnegative contribution.
-
-Run 52 trials. Classify the preparation as the full spectrum if at least seven outcomes are odd, and as the first pair otherwise. Under the first pair, the error probability is bounded by the upper tail $\Pr(X\ge7)<0.03639$ of $\operatorname{Bin}(52,0.06052)$. Under the full spectrum it is bounded by the lower tail $\Pr(X\le6)<0.04535$ of $\operatorname{Bin}(52,0.21792)$. Both bounds use finite binomial sums and their monotonicity in the success probability. They quantify sampling error under the specified independent preparation.
-
-<a id="mirror-midpoint-prime-three-sample-noise"></a>
-
-**Can three measurements at finite precision detect a prescribed prime-power response?** `MODEL` Use the [angular average](#mirror-midpoint-parity-prime-abel) $G=1-2P_{\rm odd}$ and measure at $b-h,b,b+h$, where $b=\log(p^k)$, $0<h<b$ and the window contains no other prime-power location. Compare two calibrated instrument models, one retaining the response of amplitude $J=\log(p)/(Z\sqrt{p^k})$ and one subtracting that known response. The local differential operator in the explicit formula is $\partial_t^2-1$, so a unit derivative jump contributes $\sinh(t-b)$ starting at $b$. Only the last of the three readings acquires the increment $JL_b(h)$, where
-
-$$
-L_b(h)=\frac2\pi\int_b^{b+h}\frac{\sinh(t-b)}{\sqrt{(b+h)^2-t^2}}\,dt
-\ \ge\ \frac{8h^{3/2}}{3\pi\sqrt{2(b+h)}}.
-$$
-
-The lower bound uses $\sinh(t-b)\ge t-b$ and $b+h+t\le2(b+h)$. Each model can fit its own background $B$ with unknown offset and slope and an independently calibrated bound $|B''|\le K$. If each $G$ reading has absolute error at most $\epsilon$, uniform discrimination over this additive background and error model is possible exactly when
-
-$$
-J L_b(h)>2Kh^2+8\epsilon .
-$$
-
-`ARGUED` The second difference removes offset and slope. The background difference ranges over $[-Kh^2,Kh^2]$, all attained by quadratics. The errors contribute every value in $[-4\epsilon,4\epsilon]$. The sets of possible second differences are thus two such intervals displaced by the signal increment. If they overlap, take a common second difference. The two triples then differ by an affine function, which the backgrounds can absorb. Equality also permits a common record. For $p^k=2$ and $h=(\log3-\log2)/4$, the bound $Z<0.04614$ gives $JL_b(h)>0.230848$. With a calibrated $K\le10$ and absolute error at most $0.00316$ per $G$ reading, the three samples distinguish the models. For the raw odd-mode probabilities the corresponding sufficient error bound is $0.00158$ per reading.
-
-<a id="mirror-four-midpoint-prime-corners"></a>
-
-**How do prime corners appear when the midpoint circle is replaced by four directions?** `MODEL` In the [zero-clock parity measurement](#mirror-midpoint-rh-parity-clock), prepare four signed angles $\theta_j=\delta+j\pi/2$, $j=0,1,2,3$, in a uniform coherent superposition. Calibrate their delays $T+a\cos\theta_j$. Measure the four-point Fourier mode and circular polarization, then remove the known winding and polarization shifts. A residue modulo four determines the remaining mode's parity. Put $R=2a$, $c=\cos\delta,\ s=\sin\delta$ with $0\le\delta\le\pi/4$. A half-turn exchanges the two pairs of opposite labels, so
-
-$$
-G_{4,\delta}(R)=1-2P_{\rm odd}(R/2)=\tfrac12\bigl(M(cR)+M(sR)\bigr).
-$$
-
-`ARGUED` At orientation $\delta=0$ one has $M(R)=2G_{4,0}(R)-1$. At $\delta=\pi/4$ the reading is directly $M(R/\sqrt2)$. For $c>s>0$ the first prime corner is at $R=(\log2)/c$. Its right-minus-left derivative jump is $cJ_2/2$, with $J_2=\log2/(Z\sqrt2)$. The second location is the earlier of $(\log2)/s$ and $(\log3)/c$, with jumps added if they coincide. For instance, $c=4/5,\ s=3/5$ give the first two locations $5\log2/4$ and $5\log2/3$, both due to the prime two. The second jump is three quarters of the first. For equal rates the entire first jump is $cJ_2$. With the same zero input, the continuous circle gives a [three-halves power onset](#mirror-midpoint-parity-prime-abel) and the four directions retain a first-derivative jump. Changing the midpoint preparation tests the difference.
-
-<a id="mirror-four-angle-clock-inverse"></a>
-
-**Can a continuous scan at one fixed four-direction orientation untangle the two delays?** `MODEL` In the [four-midpoint preparation](#mirror-four-midpoint-prime-corners) take $0<s<c$, set $q=s/c$ and rescale the axis to $D(t)=G_{4,\delta}(t/c)=[M(t)+M(qt)]/2$. For $M$ continuous at zero with $M(0)=1$, repeated substitution gives
-
-$$
-M(t)-1=2\sum_{j=0}^{m-1}(-1)^j[D(q^jt)-1]+(-1)^m[M(q^mt)-1].
-$$
-
-`ARGUED` The remainder vanishes as $m\to\infty$, proving uniqueness from exact data. If $D$ has absolute error at most $\epsilon$ and a calibrated bound $|M(u)-1|\le\omega(u)$ is available, truncation at $m$ gives error at most $2m\epsilon+\omega(q^mt)$.
-
-General positive spectra exhibit a concrete instability. Take $q=1/3$. In one preparation use the frequencies $3^j$ with even indices among $j=0,\ldots,2m-1$, and in the other use the odd indices. Give the $m$ frequencies equal weights in each preparation and sample either sign equally. The difference of means is $\Delta M(t)=m^{-1}\sum_j(-1)^j\cos(3^jt)$. At $t=\pi/4$ the cosines alternate between $\sqrt2/2$ and $-\sqrt2/2$, giving $\Delta M(\pi/4)=\sqrt2$. In the mixed reading the interior frequencies cancel, leaving $\Delta D(t)=[\cos(t/3)-\cos(3^{2m-1}t)]/(2m)$, bounded by $1/m$ on the entire axis. Thus over unrestricted finite even spectra, positivity alone supplies no frequency-independent stability modulus for this inverse. For the book's specified RH spectrum its origin expansion supplies additional information about $\omega$.
-
-<a id="mirror-midpoint-rotated-grid-mode-error"></a>
-
-**How closely does a finite grid with a fresh random orientation reproduce the continuous midpoint circle?** `MODEL` For the [midpoint zero clock](#mirror-midpoint-rh-parity-clock), use $N\ge3$ angles $\delta+2\pi j/N$, $0\le j<N$, in each trial. Draw the offset $\delta$ uniformly on $[0,2\pi/N)$ and independently of the trial frequency $\gamma$. Prepare and measure coherently on the selected grid with the discrete Fourier readout. Use the polarization reading to remove the shifts from winding and the direction marker. Let $b_k(\gamma)$ be the Fourier coefficients of the continuous phase $e^{\mathrm i a\gamma\cos\theta}$.
-
-`ARGUED` At fixed $\gamma,\delta$ the probability of residue $r$ is $\big|\sum_j b_{r+jN}(\gamma)e^{\mathrm i(r+jN)\delta}\big|^2$, summed over integer $j$. This follows from orthogonality of exponentials on the finite grid. At fixed $\gamma$ the series converges absolutely. Averaging over $\delta$ removes every cross term between distinct $j$. Averaging the resulting nonnegative terms over frequency gives
-
-$$
-Q_r=\sum_{j\in\mathbb Z}p_{r+jN},\qquad p_k=\mathbb E|b_k(\gamma)|^2.
-$$
-
-For $N=2B+1$ report each residue as its representative in $[-B,B]$. Inside the window the reported mass at each point is at least $p_r$, and outside the window it is zero. Its total variation distance from the full mode law is therefore exactly $\sum_{|k|>B}p_k$. By the [full paired-spectrum window tail](#mirror-rh-midpoint-mode-tail), at fixed $0<2a<\log2$ this is asymptotic to $2a\log B/(\pi^2 ZB)$. This distance compares the distributions of the two measurements. Keeping the same grid orientation across trials retains coherent cross terms.
+- <a id="mirror-finite-aperture-right-turn-continuation"></a> [Can one more turn distinguish paths that display the same projected direction inside the observer's window?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-finite-aperture-right-turn-continuation)
+- <a id="mirror-rh-midpoint-fifty-two-trials"></a> [How many independent trials suffice to distinguish the first zero pair from the full spectrum by mode parity?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rh-midpoint-fifty-two-trials)
+- <a id="mirror-midpoint-prime-three-sample-noise"></a> [Can three measurements at finite precision detect a prescribed prime-power response?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-prime-three-sample-noise)
+- <a id="mirror-four-midpoint-prime-corners"></a> [How do prime corners appear when the midpoint circle is replaced by four directions?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-midpoint-prime-corners)
+- <a id="mirror-four-angle-clock-inverse"></a> [Can a continuous scan at one fixed four-direction orientation untangle the two delays?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-angle-clock-inverse)
+- <a id="mirror-midpoint-rotated-grid-mode-error"></a> [How closely does a finite grid with a fresh random orientation reproduce the continuous midpoint circle?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-rotated-grid-mode-error)
 
 <a id="mirror-native-fixed-endpoint-midpoint-circle"></a>
 
