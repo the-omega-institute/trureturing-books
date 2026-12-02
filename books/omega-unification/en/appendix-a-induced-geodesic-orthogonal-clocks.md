@@ -14,6 +14,43 @@ The dot product of the joining physical velocities, each divided by $t$, is anal
 
 In a common waist chart both Christoffel symbol arrays vanish at the base and are $O(t)$ on the short legs. The normal and physical geodesics with fixed endpoints have coordinate speeds $O(t)$ on a unit parameter interval. Thus their coordinate difference and its first derivative are $O(t^3)$, from integrating the $O(t^3)$ second derivatives. The physical right condition for the old pair has error $O(t^2)$ after scaling velocities by $1/t$. Transversality shifts the joining normal by $O(t^3)$. The mounting angle shifts by $O(t^2)$, since the normalized length difference changes by this order. The resulting short closed routes, each closed along its own common endpoint chord, admit a comparison homotopy of swept area $O(t^4)$. Parallel identification along the basepoint track and the curvature variation formula then give an $O(t^4)$ difference of their signed lifts. Therefore the relative signed lift still has distance of order $t^2$ from the central signs. Each closed lift $q=1+O(t^2)$ has normalized rotation trace $1-(4/3)|\Im q|^2$, so the trace gap retains its leading term $(ABC(A+B+C)/6)t^4$ with an $O(t^6)$ error.
 
+## Equal arrival readings with reflected lapse profiles {#ou-induced-geodesic-reflected-lapse}
+
+`ARGUED` Take $X=1$, $M=Y=1/10$ in the normal-coordinate construction. Write $\Gamma_1=A\to K\to D$ for the route with one right join and $\Gamma_2=A\to B\to C\to D$ for the route with two. At every sufficiently small scale they share endpoints and total induced length $L$. On each route the product of the positive leg overlaps equals $N_A\cdot N_D$, where $N$ is the Gauss normal. Each leg minimizes the spatial metric $g_B$ in a strongly convex neighborhood. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
+
+In the rescaled waist coordinates (meridian, $X$-axis, $Y$-axis), the limiting forward leg vectors of $\Gamma_2$ are $(0,-1,0)$, $(M,0,0)$ and $(0,0,Y)$. Their sum is the total chord $d=(M,-1,Y)$. The leg vectors of $\Gamma_1$ are $d-(0,q)$ and $(0,q)$, where $q=(q_X,q_Y)$ is angular and $x=|q|$. The first leg has meridian component $M$, so the departure tangents are noncollinear. Orthogonality gives $|q|^2=(-1,Y)\cdot q$. Choose the branch through $q=(0,Y)$ at $x=Y$. It extends across the interval below since the line $(-1,Y)\cdot q=x^2$ cuts the circle $|q|=x$ transversely for $0<x<|(-1,Y)|$. The limiting length match requires
+$$
+x+\sqrt{1.02-x^2}=6/5,\qquad x=|q|\in[1/10,1/2].
+$$
+Squaring gives $(x-3/5)^2=15/100$, with the unique root $x=(6-\sqrt{15})/10$ in this interval. A nonzero $q$ parallel to the $Y$-axis would have $q_Y=Y=1/10$, whereas $x>1/10$. The exact matches on this branch approach that root, since every limit point of their length parameters solves the same equation. Thus the arrival tangents are noncollinear in the limit as well.
+
+On each limiting polygon the forward leg vectors are mutually orthogonal. Every such vector $b$ therefore has $d\cdot b=|b|^2>0$. Parametrize each short geodesic at constant speed on $[0,1]$. Smooth dependence on its endpoints gives uniform convergence of its rescaled coordinate velocity to $b$. For sufficiently small scale the endpoint tangent lines remain distinct on the two routes, and projection onto $d$ increases strictly along every leg. In particular each route visits $A$ and $D$ only once.
+
+Fix one such pair and parametrize both routes by arclength $s$ from $A$. In normal coordinates at $A$ the two departing geodesics follow distinct rays. The two incoming branches traced back from $D$ likewise follow distinct rays there. At either end the remaining legs are compact and miss that endpoint. Hence for all sufficiently small $s_0\in(0,L/2)$, $P=\Gamma_1(s_0)$ lies inside leg $AK$ and $Q=\Gamma_2(L-s_0)$ inside leg $CD$. Each center misses the opposite route and the other legs of its own route. Choose equal-radius closed normal balls about $P,Q$. Take $r<L/2-s_0$ and smaller than each center’s distance to the excluded compact sets, its injectivity radius, half the center separation and its arclength distances to both ends of its leg. The balls are disjoint, and each meets just the interior of its selected leg.
+
+`MODEL` Prescribe the static metric $g=-c^2n^2dt^2+g_B$ and guide the clocks along these spatial legs with instantaneous turns. Set $\beta(u)=\exp[-u/(1-u)]$ for $0\le u<1$ and $\beta(u)=0$ for $u\ge1$. It has $\beta(0)=1$ and is flat at $1$. With $d_B$ the induced distance, put
+$$
+b_P(z)=\beta\!\left(d_B(z,P)^2/r^2\right),\qquad
+b_Q(z)=\beta\!\left(d_B(z,Q)^2/r^2\right),\qquad
+n=1+\varepsilon(b_P+b_Q),\quad \varepsilon>0.
+$$
+Squared distance is smooth in each normal ball, and flatness gives a smooth extension by zero for each bump. [Static lapse and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
+`ARGUED` Each subarc of a minimizing leg realizes the distance between its ends. Thus the distance to its bump center along the leg is exactly the absolute arclength difference. For $n_i=n\circ\Gamma_i$ the ball exclusions give, on the whole interval,
+$$
+n_1(s)=1+\varepsilon\beta\!\left((s-s_0)^2/r^2\right),\qquad n_2(s)=n_1(L-s).
+$$
+Start both clocks at zero at $(0,A)$. For a shared integrable slowness $p=dt/ds>0$ with $n_i p>1/c$ along both routes, their common arrival event and carried readings are
+$$
+(T,D),\qquad T=\int_0^L p(s)\,ds,\qquad
+\tau_i(s)=\int_0^s\sqrt{n_i(u)^2p(u)^2-c^{-2}}\,du.
+$$
+If $p(s)=p(L-s)$, substitution $u\mapsto L-u$ gives $\tau_1(L)=\tau_2(L)$. This includes every common constant coordinate speed $v=ds/dt\in(0,c)$, with $p=1/v$ and $T=L/v$. Near $s_0$ the first clock ticks faster at the shared coordinate speed, since $d\tau_i/dt=\sqrt{n_i^2-(1/(cp))^2}$ increases with $n_i$. Only the first clock encounters a bump before $L/2$, so $\tau_1(L/2)>\tau_2(L/2)$ at the common coordinate time $T/2$.
+
+The fixed-start normal clock has its own endpoint identity. We have $N_A\cdot N(z)>0$ along both short routes by continuity near the waist basepoint. With $\Phi_A(z)=-\log(N_A\cdot N(z))$, both signed integrals $\int_{\Gamma_i}d\Phi_A$ equal $-\log(N_A\cdot N_D)$ for every traversal schedule. The causal coordinate likewise gives the signed increment $\int_{\Gamma_i}dU=U(D)-U(A)$. [Causal coordinate](appendix-a-arc-body-transport.md#ou-arc-body-path-integral-clock) · [Fixed-start clock on the positive-overlap region](appendix-a-arc-body-transport.md#ou-body-normal-right-join-transport)
+
+`MODEL / ARGUED` If the schedule allows stops and instantaneous speed changes, insert a stationary wait of coordinate duration $w>0$ at arclength $s_0$ on each route, then resume the same symmetric moving schedule. The moving contributions still agree. During the wait $d\tau_i=n_i(s_0)\,dt$, with $n_1(s_0)=1+\varepsilon$ and $n_2(s_0)=1$. At their common arrival $(T+w,D)$ the first clock leads by exactly $\varepsilon w$.
+
 ## Common arcs and the information in a short first leg {#ou-induced-geodesic-short-leg-clock}
 
 A nonconstant acute normal arc and its inverse-Gauss image are geodesics of both metrics only for a waist arc or a pure meridian. For an oblique normal arc at normal unit speed, angular momentum $c=\cos^2\lambda\,\varphi'$ is constant. With $u=\cos\lambda$, the squared physical Clairaut constant would be

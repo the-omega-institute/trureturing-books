@@ -29,6 +29,74 @@ $$
 
 同一到达时刻下，所有这样的小幅共同调速都给出相同固有时，当且仅当两条剖面沿弧长逐点相同。每次调速下，两条路线的 $\int dU$ 都等于 $U(B)-U(A)$。若两条路线全程位于起点法线正重合域，它们的 $\int d\Phi_A$ 也都等于 $\Phi_A(B)-\Phi_A(A)$。[固定起点法线势与随身钟](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
 
+## 在同一坐标时刻抵达，四种共用的调速方案能使固有时相差多少？ {#ou-lapse-four-schedule-gap}
+
+`ARGUED` 给定两条不同的钟速剖面，让两路共用三种调速方案，每次都在同一坐标时刻抵达，就能区分这两条剖面。要估计到站固有时之差，可以在两条剖面相差最大的地方多花一点时间，再换一种慢度，在原处多花同样的时间。两次都在同一段路上补回这段时间。比较两次调速的效果时，补偿段的贡献相消，无需知道该处的钟速。
+
+设两条路线的弧长同为 $L$，用 $s\in[0,L]$ 标记沿途位置，两条钟速剖面 $N_1,N_2$ 满足 $0<m\le N_i\le M$。固定 $m<M$ 和慢度闭区间 $[p_-,p_+]$，使 $mp_->1/c$，且 $p_0=T/L\in(p_-,p_+)$。每个方案在两路上指定同一个 Lipschitz 慢度函数 $p=dt/ds$，要求 $p_-\le p\le p_+$、$\int_0^L p\,ds=T$，且 $|p'|\le A p^3$ 几乎处处成立，其中 $A>0$ 固定。到站读数和两条剖面的最大差分别为
+
+$$
+\tau_N(p)=\int_0^L F(N(s),p(s))\,ds,\qquad
+F(n,p)=\sqrt{n^2p^2-c^{-2}},\qquad
+\Delta=\|N_1-N_2\|_\infty .
+$$
+
+设 $\Delta>0$。必要时交换两条剖面，并将弧长坐标反向为 $s\mapsto L-s$，使 $g=N_1-N_2$ 在某个 $x\in[0,L/2]$ 处取值 $\Delta$。在反向坐标中选定慢度后，作同一反射即可换回原坐标。从 $x$ 出发，至少有一个方向可以走 $L/4$ 而仍留在前半程。若 $\operatorname{Lip}(N_i)\le K$，其中 $K>0$ 固定，就沿该方向截取长 $r=\min\{L/8,\Delta/(4K)\}$ 的区间 $I$。在 $I$ 上有 $g\ge\Delta-2Kr\ge\Delta/2$。
+
+若两条剖面的导数满足 $\operatorname{Lip}(N_i')\le S$，其中 $S>0$ 固定，令 $H=2S$、$R=\min\{L/4,\sqrt{\Delta/H}\}$。以 $t$ 表示从 $x$ 沿所选方向走过的距离，记该处的 $g$ 值为 $f(t)$。连接 $f(0)=\Delta$ 与 $f(R)\ge-\Delta$ 的弦线 $\ell$ 满足 $\ell(t)\ge\Delta-2\Delta t/R$。由于 $f(t)+Ht^2/2$ 为凸函数，而 $f(t)-Ht^2/2$ 为凹函数，故 $|f(t)-\ell(t)|\le Ht(R-t)/2$。当 $0\le t\le R/8$ 时，弦线的下降量至多为 $\Delta/4$，曲线偏离弦线至多 $\Delta/16$。因此取开头长 $r=R/8$ 的一段为 $I$，便有 $g\ge\Delta/2$。最大值落在路线端点时，此估计仍成立。
+
+取分段线性函数 $b$，使折线的顶点 $(s/L,b(s))$ 依次为
+
+$$
+(0,1),\quad (1/2,1),\quad (5/8,0),\quad (3/4,0),\quad (1,-9/2).
+$$
+
+按弧长积分，曲线在横轴上下两侧围出的面积各为 $9L/16$，且 $\operatorname{Lip}(b)=18/L$。在 $[5L/8,3L/4]$ 中取长为 $r$ 的补偿段 $J$。对 $E=I,J$，取帐篷函数 $u_E$，在 $E$ 外为零，在 $E$ 内先以斜率 $1$ 上升至 $r/2$，再以斜率 $-1$ 降至零。两个帐篷的面积均为 $r^2/4$。令
+
+$$
+d=\kappa(u_I-u_J),\qquad
+p_{ij}=p_0+i h b+j d,\qquad i,j\in\{0,1\}.
+$$
+
+两项扰动的积分都为零，故四种方案的坐标历时同为 $T$。记 $\rho=\min\{p_0-p_-,p_+-p_0\}$，固定充分小的 $h,\kappa>0$，使
+
+$$
+\frac{9h}{2}+\frac{\kappa L}{16}\le\rho,\qquad
+\frac{18h}{L}+\kappa\le A p_-^3 .
+$$
+
+由于 $r\le L/8$ 且两个帐篷的支撑不交，无论 $I$ 取在何处，四种方案都满足慢度界和加速度界。
+
+记 $D_{ij}=\tau_{N_1}(p_{ij})-\tau_{N_2}(p_{ij})$，取混合差分 $Q=D_{11}-D_{10}-D_{01}+D_{00}$。在 $I\cup J$ 外，$d=0$，故 $Q$ 的被积函数为零。在 $J$ 上则有 $b=0$，对每条剖面，两种基准慢度在这里重合，施加 $d$ 引起的读数变化也就相消。在 $I$ 上，两次慢度增量分别为 $h$ 和 $\kappa u_I(s)$。在紧矩形 $[m,M]\times[p_-,p_+]$ 上，导数
+
+$$
+F_{npp}(n,p)=
+\frac{c^{-2}n(n^2p^2+2c^{-2})}{(n^2p^2-c^{-2})^{5/2}}
+$$
+
+有严格为正的最小值 $\mu$。对钟速区间和两个慢度增量积分，得到
+
+$$
+\begin{aligned}
+Q&=\int_I\int_0^h\int_0^{\kappa u_I(s)}\int_{N_2(s)}^{N_1(s)}
+ F_{npp}(n,p_0+y+z)\,dn\,dz\,dy\,ds\\
+ &\ge \mu h\kappa\,\frac{\Delta}{2}\int_I u_I(s)\,ds
+ =\frac{\mu h\kappa\Delta r^2}{8},\\
+\max_{i,j}|D_{ij}|&\ge \frac{Q}{4}\ge\frac{\mu h\kappa\Delta r^2}{32}.
+\end{aligned}
+$$
+
+当 $\Delta$ 充分小时，若固定剖面的 Lipschitz 界，至少有一种方案使读数差的绝对值达到 $\Delta^3$ 的一个固定正倍数。若固定导数的 Lipschitz 界，相应下界为 $\Delta^2$ 的一个固定正倍数。探测段 $I$ 的位置依给定的两条剖面选取，参数 $h,\kappa$ 只取决于固定的控制参数和路长 $L$。
+
+平移一个光滑凸起即可看出这两个幂次都是尖锐的。固定 $n_*\in(m,M)$，取支撑在 $(0,1)$ 中的光滑函数 $\beta$，使 $0\le\beta\le1$ 且 $\max\beta=1$。令 $z(s)=\delta\beta((s-a)/w)$，其中 $[a,a+2w]\subset(0,L)$。对充分小的 $\delta>0$，剖面 $N_1(s)=n_*+z(s)$ 和 $N_2(s)=n_*+z(s-w)$ 均取值于 $[m,M]$。把凸起平移一个宽度，按弧长计的钟速分布保持不变，而每条剖面的峰值都落在另一条剖面的常值段上，故 $\Delta=\delta$。记 $G(z,p)=F(n_*+z,p)-F(n_*,p)$。公共背景的贡献相消，将第二个凸起的积分变量平移后得到
+
+$$
+\tau_{N_1}(p)-\tau_{N_2}(p)
+=\int_a^{a+w}\bigl[G(z(s),p(s))-G(z(s),p(s+w))\bigr]\,ds .
+$$
+
+当 $0\le z\le\delta$ 时，对 $n$ 积分得 $|G_p(z,p)|\le\delta\max|F_{np}|$，其中最大值取遍上述紧矩形。每个容许方案都满足 $|p(s+w)-p(s)|\le A p_+^3 w$，故读数差的绝对值至多为 $A p_+^3\max|F_{np}|\,\delta w^2$。取 $w=\delta\|\beta'\|_\infty/K$ 即有 $\operatorname{Lip}(N_i)\le K$，读数差为 $O(\delta^3)$。取 $w=(\delta\|\beta''\|_\infty/S)^{1/2}$ 即有 $\operatorname{Lip}(N_i')\le S$，读数差为 $O(\delta^2)$。在这两类剖面中，平移凸起所得的上界均与四种方案给出的下界同阶，而且对每个容许方案都成立。
+
 ## 速度扫描有测量误差时，两种钟速分布能相差多远？ {#ou-lapse-speed-noise}
 
 `ARGUED` 固定 G.10 中两条等长的 Clairaut 路线 $\Gamma_1,\Gamma_2$，以 $s$ 表示实际空间度规 $g_B$ 下的弧长，$L$ 表示共同路长。在静态度规 $g=-c^2n^2dt^2+g_B$ 中，$c$ 为光速，$n$ 是两路共用的光滑静止钟速场。固定钟速界 $0<m<M$，要求 $m\le n\le M$。沿第 $i$ 条路线，$\mu_i=(n\circ\Gamma_i)_*ds$ 给出钟速分布，即 $\mu_i(E)$ 是钟速落在 $E$ 中的路段总长。每次以恒定坐标速度 $v=ds/dt$ 行进，记 $\tau_i(v)$ 为随行钟到达终点时累计的固有时。由 $dt=ds/v$ 得到扫描读数
