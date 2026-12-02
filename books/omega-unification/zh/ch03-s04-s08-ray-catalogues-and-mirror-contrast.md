@@ -468,6 +468,26 @@ $$
 $$
 故两两共享率相同的制备用公平标签产生完全相同的三标签记录。引入偏置即可得到所缺的三阶矩。[固定两两共享率时的单次读出歧义](#mirror-native-three-mode-prime-visibility)
 
+<a id="mirror-native-paired-heights-at-log-four"></a>
+
+**在素数幂延迟上，至少保留几对零点才能辨认共享分组？** `MODEL` 采用[同轮探针](#mirror-native-three-mode-joint-phase)，取单位可见度，分组之间独立抽取。把宽度为一的带符号泊松谱限制到前 $H$ 个正纵坐标及其共轭并重新归一化，按重数计。令 $H=\infty$ 表示完整零谱。记 $a=M_H(s)$、$b=M_H(2s)$、$U=\cos(s\Gamma)$。给待测的一对模式施加**相同**的延迟 $s$。在这两条历史之间，共享同次抽取的相位相消，因此对比为 $a^2+(1-a^2)c_{ij}$。固定两两共享率时，两探针设置中全共享比例的系数为 $A_H$。有
+$$
+ B_H=1-a^2=S_H+V_H,\qquad A_H=(1-b)(1+b-2a^2)=4S_HV_H,\qquad
+ S_H=\mathbb E(1-U^2),\quad V_H=\operatorname{Var}(U).
+$$
+若 $H=1$，纵坐标的符号公平，而 $U$ 为常数。即使读取全部三个带符号纵坐标，也只会得到由三个两两共享率决定的[公平标签分布](#mirror-native-three-mode-dictionary-tags)。用同一组数值再增加探针仍然保有歧义。
+
+`CERT` 对**每个** $2\le H\le\infty$ 和 $|s-\log4|\le0.001$，都有 $B_H>0.90$、$A_H>0.80$。因此在同一实际延迟下，先前两种具有 $c_{ij}=1/4$、全共享比例各为 $1/4,0$ 的制备，其联合投影概率之差为 $A_H/8>0.10$。这里允许共同的延迟标定误差。如果两种制备具有各自独立的延迟误差，则须另外比较。
+
+复算时将规定的延迟区间等分成八段。取前 $256$ 个正纵坐标 $\gamma_j$，给每个表值加上半宽 $3\times10^{-9}$ 的误差。令 $w_j=2/(1+\gamma_j^2)$、$u_j=\cos(s\gamma_j)$，依次累加 $Z_n=\sum w_j$、$F_n=\sum w_ju_j$、$G_n=\sum w_ju_j^2$。将区间向外舍入，代入 $a=F_n/Z_n$、$S_n=1-G_n/Z_n$、$V_n=G_n/Z_n-a^2$，得到对 $2\le n\le256$ 均有 $B_n>0.9057$、$A_n>0.8024$。任何更高截断赋予这 $256$ 对零点的质量比例至少为 $r=Z_{256}/0.04614$。由非负性和全方差公式，$S_H\ge rS_{256}$、$V_H\ge rV_{256}$。在八段延迟区间上均有 $rB_{256}>0.9209$、$r^2A_{256}>0.8286$。[零点表与精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [完整零谱质量界](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#ou-native-rh-area-cosine-inversion)
+
+`ARGUED / CERT` 在 $s_0=\log4$ 处，完整谱曲线还具有斜率跳跃。令 $a=M_\infty(s_0)$、$b=M_\infty(2s_0)$、$Z=Z_\infty$、$J=\log2/(2Z)$。素数幂 $4,16$ 分别使 $M_\infty(s)$ 与 $M_\infty(2s)$ 关于 $s$ 的斜率右限减左限恰好同为 $J$。这里倍增的自变量贡献了因子二。因此
+$$
+ [B'_\infty]=-2aJ\in(0.60,0.79),\qquad
+ [A'_\infty]=J\bigl(-4a(1-b)+2(a^2-b)\bigr)\in(1.03,1.62).
+$$
+取前 $10142$ 对零点，求其权重分别乘两个余弦的和，给每个分子加上 $\pm(0.04614-Z_{10142})$ 的尾项区间，再除以 $Z\in[Z_{10142},0.04614]$，即可得到 $-0.05208<a<-0.04003$、$-0.000038<b<0.01177$。有限高度的余弦和均为解析函数。若遗漏的质量比例为 $t$，由条件分布有 $\sup_s|M_H(s)-M_\infty(s)|\le2t$，由以上多项式有 $\sup_s|A_H(s)-A_\infty(s)|\le24t$。因此在任何给定的正幅值容差下，足够高的有限截断都能拟合全谱曲线，尽管有限截断的精确斜率跳跃为零。[配对零点显式公式在素数幂处的跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
 <a id="mirror-native-tetra-record-phase-threshold"></a>
 
 **同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？** `MODEL` 四条等时路径分别在同一二能级环境留下 $e_1=(1,0)$ 以及 $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$，$k=0,1,2$。记 $G_{ij}=e_i^*e_j$。把这次制备与完全去相干的记录混合，得到 $C(p)=pG+(1-p)I$，其中 $0\le p\le1$。实验用同一相位参考测量成对复内积，并假定对角已归一。四面体记录在相位阻尼中的几何见 [Kayser、Luoma 与 Strunz](https://doi.org/10.1103/PhysRevA.92.052117)。
