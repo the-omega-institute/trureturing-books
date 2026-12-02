@@ -275,6 +275,16 @@ def verify_native_references():
                             for r in library)
             assert numerator > 0 and Fraction(numerator**2, 5000*k*k) == expected
 
+    # A balanced tangent at a least favorable midpoint has rational projective endpoints.
+    endpoints = ((3, 2, 1, 0), (2, 3, -1, 0))
+    assert all(sum(x*x for x in point) == 14 for point in endpoints)
+    readings = [min(sum(x*y for x, y in zip(reference, point)) for point in endpoints)
+                for reference in complete]
+    best = max(readings)
+    assert best > 0 and Fraction(best*best, 4*14) == Fraction(2, 7)
+    assert readings.count(best) == 6
+    print("Global equality witness: six references attain squared margin 2/7")
+
     scale = arb(5000)
     neighbors = ((15649, 15661), (153623, 153641), (1507211, 1507229), (14786221, 14786227))
     for turn in (0, 1):
@@ -303,6 +313,36 @@ def verify_native_references():
         print("Worst-sample native margin", margin.str(15), "at", witness)
 
 
+def verify_block_clock():
+    """Compare emitted-symbol counts for a quarter partition with skipped ticks."""
+    first = arb(1)/2 - beta  # record (0,1) emits MM
+    second = beta - arb(1)/4  # record (0,2) emits S
+    mean_length = 2*first + second
+    fraction = 2*first/mean_length
+    assert arb("0.74240291") < fraction < arb("0.74240292")
+
+    scale = 5000
+    cuts = [floor_certified(arb(scale)*(phase*period).exp())
+            for phase in (arb(0), first, arb(1)/4)]
+    assert cuts == [5000, 9810, 15660]
+    samples = prime_power_sample(scale)
+    masses = [sum((arb(p).log()/n for n, p in samples if left < n <= right), arb(0))
+              for left, right in zip(cuts, cuts[1:])]
+    observed = 2*masses[0]/(2*masses[0]+masses[1])
+    assert arb("0.74314597") < observed < arb("0.74314598")
+    print("Mystic-label fraction by emitted counts:", fraction.str(16))
+    print("Measured prime-power-weighted fraction at 5000:", observed.str(16))
+
+    large_scale = arb(10**12)
+    error_rate = constant * large_scale.log()**2 / large_scale.sqrt()
+    first_error, second_error = [error_rate*(2/period+cell) for cell in (first, second)]
+    lower_length = mean_length - 2*first_error - second_error
+    assert lower_length > 0
+    error_bound = (2*(1-fraction)*first_error + fraction*second_error)/lower_length
+    assert arb("0.00118431") < error_bound < arb("0.00118432")
+    print("Certified error bound at 10^12:", error_bound.str(16))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to check the interval certificates.")
@@ -312,9 +352,13 @@ if __name__ == "__main__":
                        help="check finite gate outputs and prime-power bisector margins")
     modes.add_argument("--two-turns", action="store_true",
                         help="check sheet classification and signed-reference margins on two turns")
+    modes.add_argument("--block-clock", action="store_true",
+                       help="check variable output lengths on the octant clock")
     args = parser.parse_args()
     if args.native_references:
         verify_native_references()
+    elif args.block_clock:
+        verify_block_clock()
     elif args.two_turns:
         verify_two_turns()
     else:
