@@ -137,5 +137,45 @@ $$
 $$
 For $\alpha n$ sufficiently small, $D_\rho>0$ gives the two-sided deficit estimate. For larger $\alpha n$ use monotonicity of Rényi entropy and the bound $n\log2$. Conversely $h_\alpha(\nu)\ge\log(1+e^{-2\alpha x})$ for $0<\alpha<1$. Bounded $\alpha n$ therefore gives a positive lower bound on $E_\alpha/n$.
 
-To bound the density at larger orders let $0<\alpha\le1/2$, $L\ge1$ and $g=e^{-L}$. There are $O_\rho(n/L)$ eigenvalues with $|\lambda|<g$ by perfect matching. Apply the rational sign approximation of this section with artificial gap $g$ and truncation index $j$. On $|\lambda|\ge g$ it has error $C(3/5)^j$; in the exceptional eigenspaces correct the error exactly at a rank cost equal to their total dimension. The cross rank of the rational expression is at most $Cj(1+L)$ regardless of those small eigenvalues. Thus after the first $O_\rho(n/L)$ singular values of $Z$, successive groups of $C(1+L)$ have bounds $C(3/5)^j$. The entropy function satisfies $\varphi_\alpha(z)\le2z^{2\alpha}$ throughout this order range. Summing yields $E_\alpha\le C_\rho[n/L+(1+L)/\alpha]$. Taking $L=\sqrt{n\alpha}$ when $n\alpha\ge1$ gives $E_\alpha/n\le C_\rho/\sqrt{n\alpha}$; monotonicity at $1/2$ covers larger orders. The limiting entropy density for $\alpha n\to a$ at fixed $0<a<\infty$ remains open.
+To bound the density at larger orders let $0<\alpha\le1/2$, $L\ge1$ and $g=e^{-L}$. There are $O_\rho(n/L)$ eigenvalues with $|\lambda|<g$ by perfect matching. Apply the rational sign approximation of this section with artificial gap $g$ and truncation index $j$. On $|\lambda|\ge g$ it has error $C(3/5)^j$; in the exceptional eigenspaces correct the error exactly at a rank cost equal to their total dimension. The cross rank of the rational expression is at most $Cj(1+L)$ regardless of those small eigenvalues. Thus after the first $O_\rho(n/L)$ singular values of $Z$, successive groups of $C(1+L)$ have bounds $C(3/5)^j$. The entropy function satisfies $\varphi_\alpha(z)\le2z^{2\alpha}$ throughout this order range. Summing yields $E_\alpha\le C_\rho[n/L+(1+L)/\alpha]$. Taking $L=\sqrt{n\alpha}$ when $n\alpha\ge1$ gives $E_\alpha/n\le C_\rho/\sqrt{n\alpha}$; monotonicity at $1/2$ covers larger orders.
+
+**The entropy density throughout the transition.** If $\alpha_n n\to a\in(0,\infty)$ and the Tribonacci hopping ratio tends to any $0<\rho\le1$, the density tends to a function $\mathcal H_\rho(a)$ uniformly in the start. At $\rho=1$ the result holds for arbitrary words whose hopping lower bound tends to one. Write $\omega_\rho$ for the probability distribution of all energies in the infinite-volume limit, so its positive half, normalized to mass one, is $\mu_\rho$. For probability measures $\nu$ dominated by $2\omega_\rho$ define
+$$
+ F_\rho(b)=\max_{0\le\nu\le2\omega_\rho,\ \int d\nu=1}
+ \left\{\iint\log|x-y|\,d\nu(x)d\nu(y)+b\nu([-2,0])\right\}-\bar\ell_\rho .
+$$
+Its distributional second derivative is a probability measure of compact support. The intermediate density is
+$$
+ \mathcal H_\rho(a)=\int\log(1+e^{-a|x|})\,dF_\rho''(x).
+$$
+It decreases strictly from $\log2$ to zero. Its right derivative at zero is $-D_\rho$.
+
+The ingredient controlling very close energy levels is the identity
+$$
+ \iint\log|x-y|\,d\omega_\rho(x)d\omega_\rho(y)=\bar\ell_\rho .
+$$
+For the uniform chain $\omega_1$ is the distribution of $2\cos\theta$ with $\theta$ uniform on $[0,\pi]$. Its logarithmic potential vanishes on $[-2,2]$ by the cosine difference formula and the zero mean of $\log|2\sin(t/2)|$ over a period. For $0<\rho<1$ we give the argument using the Jacobi transfer matrices of the two-sided Tribonacci shift. The shift is linearly recurrent. Indeed choose the least substitution depth at which all tiles have length at least $L$. Their maximum length is $O(L)$, and every length-$L$ factor occurs in two adjacent such tiles. Every legal adjacent pair occurs in each tile of one fixed substitution depth by primitivity and recurrence. Thus every interval of length $CL$ contains each length-$L$ factor. Cylinder frequencies are consequently bounded below by $c/L$, the Boshernitzan condition. The transfer matrix normalized by the bond coordinates is a locally constant determinant-one cocycle. The uniform cocycle theorem and spectral characterization give, at each energy $E$ in the common spectrum, $\sup_s \log\|T_m(E,s)\|=o(m)$. The density of states is supported there because it averages the first-site spectral measures of the two-sided operators over the shift. [S. Beckus and F. Pogorzelski, Lemmas 4.1, 4.7 and Theorem 6.5](https://doi.org/10.1007/s11040-013-9131-4)
+
+Fix such $E$ and $\varepsilon>0$. Choose $m$ with $\sup_s\|T_m(E,s)\|\le e^{\varepsilon m}$. By continuity for the finitely many words of length $m$ (including endpoint bonds), the bound is at most $e^{2\varepsilon m}$ at $E+iy$ for all sufficiently small $y>0$. Concatenation bounds the length-$N$ transfer by $C_m e^{2\varepsilon N}$. The Dirichlet recurrence writes the monic characteristic polynomial $p_N(E+iy)$ as the product of $N$ hoppings times a transfer entry, up to bounded endpoint factors. At fixed $y>0$ its normalized log modulus tends by weak convergence to $\int\log|E+iy-x|\,d\omega_\rho(x)$. The hopping logs have uniform mean $\bar\ell_\rho$. Sending $y\downarrow0$ and $\varepsilon\downarrow0$ proves that the real potential is at most $\bar\ell_\rho$ on the spectrum.
+
+For the reverse inequality put $N=2n$, let $\lambda_i$ be the finite energies and $w_i>0$ their spectral weights at the first site. If $U$ is the full orthogonal eigenvector matrix and $U_{L,I}$ takes the first $n$ sites and any set $I$ of $n$ energies, polynomial evaluation gives
+$$
+ |\det U_{L,I}|^2=\frac{\prod_{i\in I}w_i\prod_{i<j,\ i,j\in I}|\lambda_i-\lambda_j|^2}
+ {\prod_{k=1}^{n-1}t_k^{2(n-k)}}.
+$$
+Taking all $N$ rows and energies in the corresponding formula gives
+$$
+ N^{-2}\sum_{i\ne j}\log|\lambda_i-\lambda_j|
+ =2N^{-2}\sum_{k=1}^{N-1}(N-k)\log t_k-N^{-2}\sum_i\log w_i .
+$$
+The lower limit is at least $\bar\ell_\rho$, since $w_i\le1$ and weighted word averages converge uniformly. For the upper limit truncate the logarithm below at $-T$, take the weak limit, and then send $T\to\infty$. The finite diagonal costs $O(T/N)$ for fixed $T$. The resulting energy of $\omega_\rho$ is at most $\bar\ell_\rho$ by the real potential bound. Hence equality holds throughout. In particular the limiting measure has no atoms, $N^{-2}\sum_i(-\log w_i)\to0$, and the lower logarithmic tails of the off-diagonal pairs are uniformly negligible after the length limit. These conclusions still hold for hopping ratios tending to $\rho$, since norm comparison gives the same weak limit and the same limiting weighted hopping mean. At the uniform endpoint the same comparison works for every allowed word.
+
+A selection of $n$ nodes inherits both tail estimates since it takes subsets of nonnegative errors and $N/n=2$. Its empirical measure has subsequential limits dominated by $2\omega_\rho$. Conversely each probability measure with this bound is realized by selections: on a fixed finite partition allocate its desired counts up to the available numbers, distributing the $o(n)$ rounding and capacity discrepancy among bins with room. Refine the partitions by a diagonal choice. Their endpoints have zero limiting mass. Truncation and the inherited tail bound show that each selected normalized Vandermonde energy converges to the log energy of its weak limit. By Cauchy–Binet,
+$$
+ \det[I+(e^{nb}-1)P_{LL}]
+ =\sum_{|I|=n} e^{nb\,\#\{i\in I:\lambda_i<0\}}|\det U_{L,I}|^2 .
+$$
+The at most $2^{2n}$ terms have the same normalized logarithmic limit as their largest term at speed $n^2$. The denominator in each minor contributes $-\bar\ell_\rho$ at this speed. Hence the limit is $F_\rho(b)$.
+
+Finally put $x_j=n^{-1}\log((1-\nu_j)/\nu_j)$ for the restricted occupation eigenvalues. The interpolation estimate places them in a common compact interval. Each logarithmic determinant factor divided by $n$ differs from $(b-x_j)_+-(-x_j)_+$ by at most $2\log2/n$. Every subsequential empirical limit therefore has this transform equal to $F_\rho$. Differentiating twice in distributions identifies it uniquely as $F_\rho''$. The single-mode formula gives the asserted $\mathcal H_\rho(a)$ and convergence uniform on compact $a$ intervals. The upper bound $C_\rho/\sqrt a$ rules out an atom at zero and gives the large-$a$ limit. Differentiating the integral at zero gives $-\tfrac12\int |x|\,dF_\rho''(x)=-D_\rho$ by the finite determinant derivative. Evaluating the constrained energy explicitly at a general positive $a$ remains open.
 :::
