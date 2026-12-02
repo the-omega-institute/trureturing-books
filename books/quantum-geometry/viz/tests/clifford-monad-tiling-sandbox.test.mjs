@@ -302,7 +302,8 @@ if (!PHASE1) {
     await p.context().close();
   }
   // Keep reader-facing review artifacts for inspection; these are deliberately not deleted by the suite.
-  const shots = path.join(ROOT, 'shots'); fs.mkdirSync(shots, { recursive: true });
+  const shots = path.join(ROOT, 'build', 'viz-shots', BOOK, ID);
+  fs.mkdirSync(shots, { recursive: true });
   for (const [name, viewport, query] of [
     ['desk', { width: 1440, height: 900 }, '?lang=zh'],
     ['embed', { width: 740, height: 620 }, '?embed=1&lang=zh'],
