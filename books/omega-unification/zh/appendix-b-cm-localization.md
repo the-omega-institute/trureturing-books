@@ -774,7 +774,15 @@ $$
  =\frac{5143}{3200}>\frac85.
 $$
 
-这是指定载波空间上所有复线性组合的下界，包含全部交叉项。它仍未穷尽 $Q_m$：包络仅在 $512$ 格上变化，载波也只取上述正整数。全连续混合尾下界、实际完整残差 Gram 的验收及保留有限秩 Schur 修正的 $17/2$ 谱隙仍未解决。这条独立 CM 正性路线没有扩展[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，也没有证明一般 Hecke、Dedekind 或 Artin GRH，或零点单重性。
+较粗的 $256$ 格包络空间还保留更强的下界。[完整整数证书](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) 对同样的 $1\le p\le4096$ 给出 $\|V^{pp}\|\le98823/8192<121/10$。将格宽加倍，前述完整 Gamma 误差与算术交叉界分别降至 $1/128$ 与 $1/10$ 以下。因此该 $1048576$ 维空间上每个非零 $h$ 满足
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-\frac{121}{10}-\frac1{256}-\frac1{10}
+ =\frac{15751}{6400}>2.
+$$
+
+这些都是指定载波空间上所有复线性组合的下界，包含全部交叉项。它们仍未穷尽 $Q_m$：包络仅在有限个粗格上变化，载波也只取上述正整数。全连续混合尾下界、实际完整残差 Gram 的验收及保留有限秩 Schur 修正的 $17/2$ 谱隙仍未解决。这条独立 CM 正性路线没有扩展[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，也没有证明一般 Hecke、Dedekind 或 Artin GRH，或零点单重性。
 
 ### 正负整数载波的闭包与仍缺失的方向 {#sec-ou-appb-cm-positive-carrier-closure}
 

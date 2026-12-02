@@ -774,7 +774,15 @@ $$
  =\frac{5143}{3200}>\frac85.
 $$
 
-This bounds every complex linear combination in the specified carrier space, including all cross terms. It still does not exhaust $Q_m$: envelopes vary only on $512$ cells and carriers are restricted to the listed positive integers. The full continuous mixed tail floor, actual complete residual Gram acceptance, and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. This independent CM positivity route does not extend the [scope of the compact Dirichlet GRH proof or the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), or prove general Hecke, Dedekind or Artin GRH, or zero simplicity.
+The coarser $256$-cell envelope space retains a stronger floor. Its [complete integer certificate](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) gives $\|V^{pp}\|\le98823/8192<121/10$ for the same $1\le p\le4096$. Doubling the cell width reduces the preceding complete Gamma error and arithmetic crossing bounds below $1/128$ and $1/10$, respectively. Thus every nonzero $h$ in this $1048576$-dimensional space satisfies
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-\frac{121}{10}-\frac1{256}-\frac1{10}
+ =\frac{15751}{6400}>2.
+$$
+
+These bounds cover every complex linear combination in the specified carrier spaces, including all cross terms. They still do not exhaust $Q_m$: envelopes vary only on finitely many coarse cells and carriers are restricted to the listed positive integers. The full continuous mixed tail floor, actual complete residual Gram acceptance, and the $17/2$ gap retaining its finite-rank Schur correction remain unresolved. This independent CM positivity route does not extend the [scope of the compact Dirichlet GRH proof or the Brox and Rubinstein simplifications](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge), or prove general Hecke, Dedekind or Artin GRH, or zero simplicity.
 
 ### The Signed Integer Carrier Closure and Its Missing Directions {#sec-ou-appb-cm-positive-carrier-closure}
 
