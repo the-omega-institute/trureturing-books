@@ -42,7 +42,7 @@ $$
 
 在圆球模型中，固定起点 $x$、终点 $v$ 与共同标架。每次重新制备原路线后，再正交续弧一次，走同一个已知张角 $0<d<\pi/2$ 到达 $w$。设 $k=x\cdot v=\cos c$、$s=\sin c$、$p=(x-kv)/s$。续弧位移 $Z=w-\cos d\,v$ 的均值为零。若 $n$ 是从 $v$ 指向上一点的单位切向，则 $Z/\sin d$ 在 $v^\perp$ 内垂直于 $n$ 的单位圆上均匀。圆内两个坐标的二阶矩各为 $1/2$，所以重复制备得到的总体协方差为 $C=\sigma(I-nn^{\mathsf T})$，其中 $I$ 作用在 $v^\perp$ 上，$\sigma=\sin^2d/2$。
 
-直达路线取 $n=p$。对首段张角为 $a$ 的正交折行，$x$ 在续弧平面上的投影长为 $\sin a$，所以 $r^2=1-(p\cdot n)^2=\sin^2a/s^2$。原始位移读数 $Y=x\cdot Z$ 的均方为 $\sigma\sin^2a$。在 $a=b=d=\epsilon$ 时，它渐近于 $\epsilon^4/2$，改读 $(p\cdot Z)^2$ 的均值则为 $\sin^2\epsilon/[2(1+\cos^2\epsilon)]\sim\epsilon^2/4$。
+直达路线取 $n=p$。对首段张角为 $a$ 的正交折行，$x$ 在续弧平面上的投影长为 $\sin a$，所以 $r^2=1-(p\cdot n)^2=\sin^2a/s^2$。原始位移读数 $Y=x\cdot Z$ 的均方为 $\sigma\sin^2a$。在 $a=b=d=\epsilon$ 时，它渐近于 $\epsilon^4/2$，改读 $(p\cdot Z)^2$ 的均值则为 $\sin^2\epsilon/[2(1+\cos^2\epsilon)]\sim\epsilon^2/4$。 若能复现同一条同钟到达历史，还可比较逐次的完整位置，不取总体均值（`MODEL / ARGUED`）。两份续接各用同一角长 $d$，要求真实单位方向 $E_1,E_2$ 的无向夹角至少为 $\alpha\in(0,\pi/2]$，且对本路入射线 $[n]$ 满足 $|E_j\cdot n|\le b_0=\sin\beta$。设两候选入射线的锐夹角为 $\theta$，$A=\sin(\alpha/2)$、$h=\theta/2$、$\phi=\arcsin\min(1,b_0/A)$。每份带号位置允许环境欧氏误差时，锐共报半径为 $\sin d\,A\sin\max(0,h-\phi)$。一个续点可沿两续向平面的交线而完全同读。两点的证明是从各方向去掉交线分量并拼成直和向量。由两列 Gram 最大特征值至多 $1+\cos\alpha$，拼合范数至少为 $\sqrt2 A$，沿本路入射线的拼合分量至多 $\sqrt2 b_0$。两理想子空间的最小夹角为 $\theta$，两实际拼合向量相隔至少 $\max(0,\theta-2\phi)$，故较大方向弦距至少 $2A\sin\max(0,h-\phi)$。两侧把各自的横轴向共同平分方向旋近 $\min(h,\phi)$，再在共同交线取坐标 $\cos(\alpha/2)$、在旋后横轴取 $\pm A$，便逐点取等。对应位置取欧氏中点达到共报半径。若 $b_0\ge A\sin h$，两份真位置已可共报。位置投影反演的增益为 $1/\sin d$。
 
 在 $0<a,b<c<\pi/2$ 的确定折行中，直角条件给 $k=(x\cdot u)(u\cdot v)$，因此 $kv+s(p-Cp/\sigma)=(x\cdot u)u$。把左边单位化便恢复折点 $u$（手工推导）。分子的 $v$ 分量恒为 $k$，故即使将 $Cp$ 换成带误差的读数，折点弦距误差也至多为该向量误差的 $s/(k\sigma)$ 倍。
 
@@ -838,7 +838,7 @@ T_A&\longmapsto -s^2 T_B+c\sqrt{1+s^2}\,U,\\
 V&\longmapsto c\sqrt{1+s^2}\,T_B+s^2U.
 \end{aligned}
 $$
-在截短后的测地段上，单位端点 $x,y$ 之间的输运把 $w$ 送到 $w-(w\cdot y)(x+y)/(1+x\cdot y)$。用同一公式沿公共短弧把圆角旋转放回原底点标架。 若两路的指针比较限于同一有向平面，记 $\eta$ 为两路切向总转角之差。在恒定洛伦兹因子增量 $g=\Gamma-1$ 下，设两路指针的角差为 $\delta-g\eta$（模 $2\pi$），两个设置共用同一偏角 $\delta$。令 $d$ 为 $h\eta$ 到零的短弧距离。在 $g$ 与 $g+h$ 两个设置中，至少有一个的角差到零的距离不小于 $d/2$。取遍偏角时，只须令零点落在这两次读数之间的短弧中点即可取等号。若 $h=2$ 且 $2\eta$ 为 $\pi$ 的奇数倍，两读数对跖，保证值为 $\pi/2$。要使两设置都是洛伦兹因子增量，须取 $g,g+h\ge0$。固定的路线对有其自身的 $\delta$。[冻结的双速最小最大值](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax) · [冻结的对跖情形](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes)
+在截短后的测地段上，单位端点 $x,y$ 之间的输运把 $w$ 送到 $w-(w\cdot y)(x+y)/(1+x\cdot y)$。用同一公式沿公共短弧把圆角旋转放回原底点标架。 若两路的指针比较限于同一有向平面，记 $\eta$ 为两路切向总转角之差。在恒定洛伦兹因子增量 $g=\Gamma-1$ 下，设两路指针的角差为 $\delta-g\eta$（模 $2\pi$），两个设置共用同一偏角 $\delta$。令 $d$ 为 $h\eta$ 到零的短弧距离。在 $g$ 与 $g+h$ 两个设置中，至少有一个的角差到零的距离不小于 $d/2$。取遍偏角时，只须令零点落在这两次读数之间的短弧中点即可取等号。若 $h=2$ 且 $2\eta$ 为 $\pi$ 的奇数倍，两读数对跖，保证值为 $\pi/2$。要使两设置都是洛伦兹因子增量，须取 $g,g+h\ge0$。固定的路线对有其自身的 $\delta$。[冻结的双速最小最大值](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.two_speed_minimax) · [冻结的对跖情形](lean:D5/S3/Geometry/WrappedGyroscope/TwoSpeedSeparation.odd_quarter_turn_antipodes)。另见[自定平面读数律下的三地址标定算例](appendix-a-two-shape-tangent-clocks.md#ou-three-ordered-planar-pointers)。
 
 取 $t_m=35^m/(1+35^{2m})$、$s_m=2t_m/(1+t_m^2)$、$c_m=(1-t_m^2)/(1+t_m^2)$。精确矩阵属于 $F(\sqrt{1+s_m^2})$，其中 $F=\mathbb Q(\sqrt3,\sqrt{14})$ 来自两种边重叠 $1/2,11/25$。有理数在 $F$ 内有平方根时，它的有理平方类只能是 $1,3,14,42$。$1+s_m^2$ 模 $5$ 等于一，排除类 $3$。它的 $7$ 进赋值为零，排除类 $14,42$。若有有理正数 $d$ 满足 $d^2=1+s_m^2$，则 $(d-c_m,d+c_m,2)$ 给出面积为 $s_m^2$ 的有理直角三角形。把边长除以 $s_m$ 将得到面积等于一的有理直角三角形，与费马的直角三角形定理矛盾。因此新增平方根生成 $F$ 的二次扩张。
 

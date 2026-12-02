@@ -441,6 +441,12 @@ The three frame permutations have the same parity. On the divider, even permutat
 
 `MODEL` Let both paths use the same external duration $T$, each at its own constant spherical speed. Write $t$ for elapsed time as a fraction of $T$. If the direct arc leaves the divider, the absolute reading difference is $\sin(\pi t)$. If the first or second leg leaves it, the difference is $\lvert\sin(2\pi t)\rvert$ in the corresponding half and zero in the other. Covering both legs requires one fixed sample in each half. Write the times as $a,1-b$ with $0<a,b<1/2$ and put $m=\max(a,b)$. When the direct arc leaves the divider, the larger difference across the two readings is $\sin(\pi m)$. When the corresponding leg of the broken path leaves it, the larger difference is $\sin(2\pi m)$. The smaller of these two values is at most $\sqrt3/2$. With $a=b=1/3$ all three cases attain that separation. If each absolute reading error is smaller than $\sqrt3/4$, a single record cannot fit both depths. The orthogonal endpoints also rule out the empty word, so for a record from the broken path, the shortest compatible word with these two extra readings has two gates. This comparison uses the shared sampling clock and calibrated endpoints. Using the [common-speed comparison for the Taiji S-arc](https://github.com/the-omega-institute/trureturing-books/blob/1357e4337b773c773a3f351a39ec8ed116b47f60/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#L75) at the same positive speed gives a $1:2$ ratio of total durations.
 
+**One directed reading at the midpoint.** `ARGUED` An instrument that reads the full vector $H_n(q)=qn\bar q$ needs only one exposure at $T/2$ on the common external clock. Choose the unit imaginary quaternion $n$ before the trial. The direct arc has midpoint $w=(x\pm z)/\sqrt2$, with the sign set by its gate. The broken path reaches $y$ at that time. Since all three frames have the same unsigned permutation, $\bar yx$ and $\bar yz$ lie on distinct signed coordinate axes. Thus $v=\bar yw$ is a unit diagonal in one of the coordinate planes. Conjugation by $v$ is a half-turn about that axis, so the squared chord distance between the readings is $4(1-(v\cdot n)^2)$.
+
+All six unoriented diagonals occur with one preparation. `CERT` Take $x=(1,-1,-1,-1)/2$. In execution order, the two-gate words $(91,1)$, $(143,1)$, and $(143,143)$ have their positive and negative endpoint lifts supplied by direct gate pairs $(55,6)$, $(21,10)$, and $(15,26)$, respectively. The corresponding axes of $v$ are $i\pm k$, $j\pm k$, and $i\pm j$. For example, $(91,1)$ gives $y=(-1,1,-1,-1)/2$ and $z=(-1,-1,-1,1)/2$, so $\bar yx=k$ and $\bar yz=i$.
+
+Sort the absolute coordinates of $n$ as $a\ge b\ge c$. The largest $|v\cdot n|$ over the six diagonals is $(a+b)/\sqrt2$, so the minimum squared chord distance over the class is exactly $4-2(a+b)^2$. Since $(a+b)^2-1=2ab-c^2\ge b^2$, the coordinate axes alone maximize this minimum, giving distance $\sqrt2$. The six diagonals are precisely the axes that permit exact coincidence. Assume exact preparation, terminal two-axis readings, and shutter timing, with arbitrary additive Euclidean error in the three-vector report. The closed error balls around the two ideal readings first meet at half their chord distance. A coordinate axis therefore gives the sharp radius $1/\sqrt2$. Below this radius a report from the broken path rules out every direct gate with the same terminal reading. Orthogonality of the endpoints also rules out the empty word, so the shortest compatible word has two gates.
+
 `CERT` Take $x=(1,1,1,1)/2$. In execution order, the words $(143,1)$, $(91,91)$, and $(91,1)$ leave the divider on the first leg, the second leg, and the direct arc, respectively. Use direct gates $14,14,10$ in those cases. The signed cross terms $(x^{\mathsf T}Jy,y^{\mathsf T}Jz,x^{\mathsf T}Jz)$ are $(1,0,0)$, $(0,-1,0)$, and $(0,0,1)$. The first two words share their initial state and terminal quotient orbit. A single fixed sample always misses one of their excursions.
 
 `ARGUED` The small-angle identification also has an error margin. Take any sequence of nondegenerate exact right turns with equal leg angle $a\to0$ in the real spinor sphere. For a native candidate $H\ne GF$, measure the ordinary Euclidean chord error $e=\|GFq-Hq\|$ on the full unit spinor. Then
@@ -860,54 +866,7 @@ Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` 
 
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 
-`ARGUED` Let $\mu$ be normalized Haar measure on $SO(3)$. The least common denominator of the Haar integrals of integer-coefficient polynomials of degree at most $B\ge1$ in the rotation entries is
-
-$$
-H_B=\frac{\operatorname{lcm}(1,2,\ldots,B+1)}{2}.
-$$
-
-For constants, $H_0=1$.
-
-The rotation entries are quadratic polynomials with integer coefficients in the coordinates of a unit quaternion. Sphere integration kills terms with an odd exponent. For $m=\sum_{i=0}^3 a_i\le B$, the remaining quaternion moments are
-
-$$
-\int_{S^3}\prod_{i=0}^3 q_i^{2a_i}\,d\sigma(q)
-=\frac{\prod_{i=0}^3(2a_i-1)!!}{2^m(m+1)!},
-$$
-
-where $\sigma$ is normalized sphere measure and $(-1)!!=1$. For an odd prime power $q=p^r$, put $r_i=a_i\bmod q$. Rewriting the double factorials as $(2a_i)!/(2^{a_i}a_i!)$ and using Legendre's formula gives the contribution at $q$ to the denominator valuation
-
-$$
-\left\lfloor\frac{1+\sum_i r_i}{q}\right\rfloor
--\#\{i:r_i\ge(q+1)/2\}.
-$$
-
-If $t$ residues meet the threshold, then $1+\sum_i r_i\le1+(4+t)(q-1)/2<(t+2)q$, so the contribution is at most one. For $q>m+1$, the original denominator factorial contributes nothing and the net contribution is at most zero. The denominator exponent at an odd prime $p$ is therefore at most $\lfloor\log_p(B+1)\rfloor$. Under Haar measure $R_{33}$ is uniform on $[-1,1]$, so $\int R_{33}^{2j}\,d\mu=1/(2j+1)$. Taking $2j+1=p^r\le B+1$ attains each required odd prime power.
-
-At the prime two, take $\omega^2+\omega+1=0$ and let $W$ have columns $(1,\omega,\omega^2)^{\mathsf T}$, $(1,\omega^2,\omega)^{\mathsf T}$, and $(1,1,1)^{\mathsf T}$. Then $W^{\mathsf T}W=3J$, where $J$ swaps the first two coordinates. Thus $W,W^{-1}$ have entries in $\mathbb Z[\omega,1/3]$. After dividing $W$ by $\sqrt3$, the basis has the same complex bilinear Gram matrix as the standard weight basis $(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2,e_3$. A complex orthogonal transformation relates the two. Reversing its overall sign if necessary gives determinant one and the same conjugation action. Zariski density of the real rotations extends conjugation invariance of Haar polynomial moments to this transformation. This lets us compute moments of $W^{-1}RW$ in the standard weight basis and return to the original entries with coefficients integral at two.
-
-In the standard weight basis, the middle Euler rotation has matrix
-
-$$
-\begin{pmatrix}
-x&x-1&s\\
-x-1&x&s\\
--s&-s&2x-1
-\end{pmatrix},
-\qquad x=(1+\cos\theta)/2,\qquad s=\sqrt{2x(1-x)}.
-$$
-
-Averaging the two outer angles retains monomials whose total row weight and total column weight are both zero. A surviving monomial contains an even number of factors $s$, because the row and column counts of nonzero weights are each even. If any factors $s$ occur, the resulting polynomial has a factor $2$. With no factors $s$, the two weight constraints force even exponents for both $x$ and $x-1$, while $2x-1\equiv1\pmod2$. Thus the averaged polynomial has degree at most $B$, with even coefficients at odd powers. Integrating uniform $x\in[0,1]$ cancels at least one factor $2$ from each even denominator. Returning to the original matrix entries gives a denominator exponent at two of at most $\max(0,\lfloor\log_2(B+1)\rfloor-1)$.
-
-If $r=\lfloor\log_2(B+1)\rfloor\ge2$, take $k=2^r-1$ and $a=(k-1)/2$. Take $a$ factors from each of the two charged diagonal entries and one from the zero-weight diagonal. Its Haar moment is
-
-$$
-\int_0^1x^{2a}(2x-1)\,dx=\frac{k-1}{k(k+1)}.
-$$
-
-The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear combination of the original monomial moments with coefficients integral at two, at least one of those monomials attains that exponent.
-
-Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
+[Haar moment denominators for equal-weight native gates](appendix-a-native-haar-moment-denominators.md).
 
 ### Binomial moments and the equal-weight preparation count {#ou-s3-native-padic-binomial}
 

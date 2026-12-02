@@ -80,57 +80,109 @@ For $\delta\le\pi/5$, the spherical Jung bound for at most $3$ candidates gives 
 
 ## An explicit uniform improvement for clique size four {#sec-appe-chordal-four-strict-gap}
 
-For every finite chordal graph of clique size at most four, round $\mathrm{SU}(2)$ gains with triangle defects at most $E$ admit a fit of radius at most $CE$, where $C=9999/5000$. The finite path-power witness in [Appendix E.8.1.9.4](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md) gives a lower bound greater than $3308/2849$ on the optimal coefficient. The Lean theorem above gives $2E$. In the following written proof, the difficult insertions are near $E=\pi/4$, where three candidate centers can nearly surround the origin. We use the freedom to rotate the new potential so that the next triangle retains a quantitative margin.
+For every finite chordal graph of clique size at most four, round $\mathrm{SU}(2)$ gains with triangle defects at most $E$ admit a fit of radius at most $CE$, where $C=1249/625$. A finite path-power witness gives the lower bound. [Appendix E.8.1.9.4](appendix-e-s08-s01-s09-hilbert-reversal-circle-su2.md)
 
-**The spectral inequality.** Insert vertices in reverse perfect elimination order. At a vertex $a$ with three predecessors label them cyclically and set $c_i=x_i g_{ia}$, $h_{ij}=x_i g_{ij}x_j^{-1}$ and $h_i=h_{i,i+1}=\rho_i+v_i$, with $v_i$ imaginary. The face cosines give $c_i\cdot(h_ic_{i+1})\ge k=\cos E$ and $f=\operatorname{Re}(h_0h_1h_2)\ge k$ in the ranges below where $E<\pi$. Write the nearest point of the center hull to zero as $p=\sum_i w_i c_i$, $w_i\ge0$, $\sum_i w_i=1$, and put $t=|p|$, $s=\sum_i w_i^2$. Projection gives $p\cdot c_i\ge t^2$, with equality on every positive weight. When $t>0$, $p/t$ therefore fits the new edges with cosines at least $t$.
+With all vertex potentials free, the optimal uniform coefficient $C_*$ satisfies
+$$
+ \frac{32028155}{27496138}<C_*\le\frac{1249}{625}.
+$$
+Its exact value remains open. The upper bound has the following written proof.
 
-With $h_{ii}=1$, form the quaternionic Hermitian matrix $H_{ij}=\sqrt{w_iw_j}h_{ij}$. The real traces of its first three powers are $1,1,1-6w_0w_1w_2(1-f)$, because repeated-index products in the cubic trace are $1$ and each distinct-index product has real part $f$. Quaternionic unitary diagonalization and Newton's identities give the cubic $z^3-z^2+2w_0w_1w_2(1-f)$. A positive constant term forces exactly one negative eigenvalue, by the trace and product. With zero constant the roots are $1,0,0$. Thus for the ordered eigenvalues $\lambda_1,\lambda_2,-a$, we have
-$$
- a^2(1+a)\le2(1-k)/27,\qquad \lambda_1+\lambda_2=1+a,\qquad
- \lambda_1-\lambda_2=\sqrt{1-2a-3a^2}\le1-a .
-$$
-The columns $X_i=\sqrt{w_i}$ and $Y_i=\sqrt{w_i}c_i$ have norm one, and $XX^*+YY^*$ has eigenvalues $1+t,1-t,0$ by its two-column Gram matrix. Its real trace pairing with $H$ is at most $(1+t)\lambda_1+(1-t)\lambda_2$. Indeed, in the respective eigenbases the squared moduli of the change-of-basis entries form a doubly stochastic matrix, so rearrangement gives this upper bound. Expanding the same trace in the original coordinates and using the face cosines yields
-$$
- k+(2-k)s+2\sum_i w_iw_{i+1}\rho_i\ \le\ 1+a+(1-a)t . \tag{1}
-$$
+**Spectral inequality.** Insert vertices in reverse perfect elimination order. Suppose a new vertex $a$ has three predecessors. Number them cyclically, put $c_i=x_i g_{ia}$ and $h_{ij}=x_i g_{ij}x_j^{-1}$, and write $h_i=h_{i,i+1}=\rho_i+v_i$ with $v_i$ imaginary. For $E<\pi$, the face bounds give $c_i\cdot(h_ic_{i+1})\ge k=\cos E$ and $f=\operatorname{Re}(h_0h_1h_2)\ge k$. Let $p=\sum_i w_i c_i$ be the closest point to zero in the convex hull of the centers, where $w_i\ge0$ and $\sum_i w_i=1$. Set $t=|p|$ and $s=\sum_i w_i^2$. Projection gives $p\cdot c_i\ge t^2$, with equality at every positive weight. For $t>0$, the direction $p/t$ gives cosines of at least $t$ on all new edges.
 
-**Keeping all three faces usable.** Put $b=\pi/4$, $k_0=1/\sqrt2$, $a_0=(\sqrt2-1)/3$, $\epsilon=1/6000$, $\tau=1/1000$, $m_0=1/100$ and $\eta=1/24$. Near $b$ we maintain nonnegative edge cosines. On every fitted face we also maintain
+Set $h_{ii}=1$ and form the quaternionic Hermitian matrix $H_{ij}=\sqrt{w_iw_j}h_{ij}$. The real traces of its first three powers are $1,1,1-6w_0w_1w_2(1-f)$. Quaternionic unitary diagonalization and Newton's identities give the spectral polynomial $z^3-z^2+2w_0w_1w_2(1-f)$. When the constant term is positive, the sum of the eigenvalues is positive and their product negative, so exactly one is negative. When the constant term vanishes the roots are $1,0,0$. Write the eigenvalues as $\lambda_1\ge\lambda_2\ge0\ge -a$. Then
 $$
- \max_i\rho_i\ge m_0 \quad\text{or}\quad |B-6|\ge\eta,\qquad
- B=\left|\sum_i v_i\right|^2 .
- \tag{2}
+ G(a)=a^2(1+a)\le2(1-k)/27,\qquad \lambda_1+\lambda_2=1+a,\qquad
+ D(a)=\lambda_1-\lambda_2=\sqrt{1-2a-3a^2}.
 $$
-Cyclic relabelling preserves $B$, and reversal negates the sum after a permutation. A common left translation conjugates all residuals and preserves $B$.
+The Gram matrix of the unit columns $X_i=\sqrt{w_i}$, $Y_i=\sqrt{w_i}c_i$ gives eigenvalues $1+t,1-t,0$ for $XX^*+YY^*$. Rearrangement bounds its real trace pairing with $H$ above by $(1+t)\lambda_1+(1-t)\lambda_2$. Expanding the same trace in the original coordinates and applying the face bounds gives
+$$
+ k+(2-k)s+2\sum_i w_iw_{i+1}\rho_i\ \le\ 1+a+D(a)t. \tag{1}
+$$
+Set $b=\pi/4$, $k_0=1/\sqrt2$ and $a_0=(2k_0-1)/3$. Then $G(a_0)=2(1-k_0)/27$, $G'(a_0)=1/3$ and $k_0+(2-k_0)/3=1+a_0$. The tangent lower bound for $G$ gives $a\le A=a_0+2\epsilon/9$ whenever $k\ge k_0-\epsilon$, including negative $\epsilon$.
 
-Suppose $E\le b+\epsilon$. For $G(a)=a^2(1+a)$ we have $G(a_0)=2(1-k_0)/27$ and $G'(a_0)=1/3$. Since $k\ge k_0-\epsilon$, convexity gives $a\le a_0+2\epsilon/9$. Using $k_0+(2-k_0)/3=1+a_0$ in (1) gives
+**Triangle separators near the critical defect.** Fix one set of parameters from the tables below. Maintain edge cosines of at least $m$ and, on every fitted triangle, maintain
 $$
- (2-k_0)(s-1/3)+2\sum_i w_iw_{i+1}\rho_i\le t+\epsilon . \tag{3}
+ \max_i\rho_i\ge M\quad\text{or}\quad B=\left|\sum_i v_i\right|^2\le B_0. \tag{2}
 $$
-If $t\le m_0$, all weights are positive because $\sum(w_i-1/3)^2=s-1/3<1/9$. If $t\le\tau$, (3) gives $3/10\le w_i\le11/30$ and $\sum\rho_i\le(50/9)(\tau+\epsilon)=7/1080<m_0$. Here $2-k_0>6/5$ and $(5/6)(\tau+\epsilon)<1/900$.
+Cyclic permutation preserves the imaginary sum and reversal changes its sign. Multiplying all potentials on the left by the same unit quaternion conjugates every residual and preserves $B$.
 
-Write $q=\sqrt{1-t^2}$ and $d_i=(c_i-p)/q$. They are unit vectors orthogonal to $p$ with $\sum_i w_i d_i=0$. Their pairwise inner products are negative, since $2w_iw_j d_i\cdot d_j=w_\ell^2-w_i^2-w_j^2<0$ by the weight bounds. They span a real plane. Right translate by $\bar d_0$ to make it a circle plane through $1$. In the cyclic order consecutive angle gaps $\theta_i$ are in $(\pi/2,\pi)$ and sum to $2\pi$, since zero is inside the triangle. Orient its imaginary unit $I$ so that $d_i\bar d_{i+1}=\cos\theta_i-I\sin\theta_i$. The products are invariant under the translation. From
+For $t\le M$, the bounds $0<A<.14$, $.8<D(A)<.817$ and $1-(1+3A)M/.8>0$ make the right side of (1) increasing in $a$ on $[0,A]$. The coefficient of $k$ on the left is $1-s\ge0$, so lower $k$ to $k_0-\epsilon$. Substitute $a=A$ on the right and use $2\sum_i w_iw_{i+1}=1-s$ to obtain
 $$
- c_i\bar c_j-d_i\bar d_j=(d_i-d_j)(q\bar c_j-\bar d_j),\qquad |q c_j-d_j|=t,
+ (2-k_0+\epsilon-m)(s-1/3)+2\sum_i w_iw_{i+1}(\rho_i-m)
+ \le F(t)=.817t+8\epsilon/9-2m/3 . \tag{3}
 $$
-we obtain $h_i\cdot(d_i\bar d_{i+1})\ge k_0-\epsilon-2t$. As $\rho_i\cos\theta_i\le0$, convexity of $\csc$ gives $-\sum_i v_i\cdot I\ge(k_0-\epsilon-2t)\sum_i\csc\theta_i\ge2\sqrt3(k_0-\epsilon-2t)$. In particular $B\ge12(k_0-\epsilon-2t)^2>6-\eta$, since $12\sqrt2<17$ and $17(\epsilon+2\tau)<\eta$.
+Both terms on the left are nonnegative and the first coefficient exceeds $1.29$. Feasibility requires $F(t)\ge0$. Put $S(t)=1/3+F(t)/1.29$. Since $(w_i-1/3)^2\le 2(s-1/3)/3$ and $s\le S(t)$, for $t\le M$ every weight is less than $W_M<1/2$, so all are positive. For $t\le T$ every weight is also less than $W_T$. The identity $w_iw_j=1/2-w_\ell+w_\ell^2-s/2$, with $\ell$ the third index, yields $w_iw_j>P_*$. Since $2(M-m)P_*>F(T)$, (3) forces every $\rho_i<M$.
 
-For the reverse bound let $V$ have columns $v_i$. In a domain basis starting with $(1,1,1)/\sqrt3$ the first image has squared norm $B/3$ and the sum of all three squared norms is at most three. Hadamard's inequality gives $|\det V|\le F(B)=\sqrt{B/3}(9-B)/6$. At $B=6$ this equals $k_0$, and for $B\ge6$ its derivative $(3-B)/(4\sqrt{3B})\le-1/(4\sqrt2)$. Expanding the real part of $h_0h_1h_2$ gives $k_0-\epsilon\le f\le|\det V|+\sum_i\rho_i$, using $|\operatorname{Re}(h_1h_2)|\le1$ and $|v_i\cdot v_j|\le1$. Hence $B<6+\eta$ since $6(\epsilon+7/1080)<\eta$. We have contradicted both alternatives in (2). Any predecessor triangle satisfying (2) has $t>\tau$.
-
-If $t\ge m_0$, choose $z=p/t$, so every new triangle has a new edge of cosine at least $m_0$. Otherwise take a unit $n$ perpendicular to all three centers. Along $z=(p/t)\cos\theta+n\sin\theta$ with $|\theta|\le\pi/3$, all new edge cosines equal $t\cos\theta\ge t/2$ by positivity of the weights. The three residuals on the face over $i,i+1$ are $(h_i,c_{i+1}\bar z,z\bar c_i)$. Their imaginary parts sum to $v_i+(c_{i+1}-c_i)\bar z$, since the two center projections coincide. Its squared norm has the form $\beta_i+A_i\cos(\theta-\phi_i)$, with $A_i\ge0$ and $\beta_i=|v_i|^2+|c_{i+1}-c_i|^2<9/2$. In fact $d(c_i,c_{i+1})\le E+\pi/2$ by the new face and old edge, giving $\beta_i\le3+2k_0+2\epsilon$.
-
-Put $y=6-\beta_i>3/2$. The subset of the whole circle on which $|A_i\cos(\theta-\phi_i)-y|\le\eta$ has length at most $2\arccos((y-\eta)/(y+\eta))$. This follows from the lower cosine threshold for $A_i\le y+\eta$, with an empty set if $A_i<y-\eta$. For $A_i>y+\eta$ define $0<\alpha<\beta<\pi/2$ by $A_i\cos\alpha=y+\eta$, $A_i\cos\beta=y-\eta$. Then $\cos\beta\le\cos\alpha\cos(\beta-\alpha)$, giving the same bound. Each length is at most $2\arccos(35/37)<2\pi/9$, since $x=35/37>\sqrt3/2$ and $4x^3-3x>1/2$. All three forbidden sets therefore leave a direction in the trial interval of length $2\pi/3$. Every child satisfies (2) and every new edge has cosine at least $\tau/2$. For two predecessors the midpoint gives cosines at least $\cos(3\pi/8+\epsilon/2)>m_0$, and for at most one predecessor transport exactly or choose freely. Induction from the empty graph gives radius at most $\pi/2-\tau/2$ for $E\le b+\epsilon$.
-
-**From the critical band to all defects.** Write $\gamma=1/5000$, so $C=2-\gamma$. On $[b-\epsilon,b+\epsilon]$ the bound just proved is below $C(b-\epsilon)$ by $2\epsilon+(4/5)\gamma<\tau/2$ and $b<4/5$. For $E\ge b+\epsilon$ a unit vector perpendicular to all predecessor centers gives radius $\pi/2\le C(b+\epsilon)$ since $2\epsilon>\gamma$ and $b+\epsilon<1$. At $E=0$ exact fitting follows from the frozen theorem.
-
-For $0<E\le b-\epsilon$ inductively fit the old edges with cosines at least $m=\cos(CE)$. Put $u=\cos(2E)$ and $\alpha=2-\sqrt2=1/(1+k_0)=1-3a_0$. For three predecessors the left side of (1) is at least $(2+2m+2k)/3$ since $s\ge1/3$. If $t\le m$, the right side is at most $1+a+(1-a)m$. Three times their required lower-minus-upper difference is
+For $t\le M$ put $q=\sqrt{1-t^2}$ and $d_i=(c_i-p)/q$. These are unit vectors orthogonal to $p$ with $\sum_i w_i d_i=0$. Now
 $$
- \alpha[2(k-k_0)(1-k)-(m-u)]+3(a_0-a)(1-m).
+ 2w_iw_j(d_i\cdot d_j)=w_\ell^2-w_i^2-w_j^2
+ \le N=W_M^2-(1-W_M)^2/2<0.
 $$
-Here $a\le a_0$ and $a_0-a\ge2(k-k_0)/9$, by $G'(a)\le1/3$ on $[0,a_0]$. For $E\le3/4$ one has $k-k_0\ge23/32-71/100>1/200$ and $1-k\ge(2/5)E^2$, using $\sin x\ge0.9x$ for $0\le x\le1/2$. Integrating sine gives $m-u\le2\gamma E^2<2(k-k_0)(1-k)$. For $3/4\le E\le b-\epsilon$, elementary Taylor bounds at $3/4$ give $\sin E>2/3$, $1-k>1/4$. Also $m<1/8$ from $3C/4>59/40$ and the quartic cosine upper bound there. Now $\alpha<3/5$ and $k-k_0\ge\epsilon\sin E$, so
+Since $2w_iw_j\le1/2$, we have $d_i\cdot d_j\le2N$ and $c_i\cdot c_j\le M^2+(1-M^2)2N<0$. The three $d_i$ span a real plane $P$. Common right multiplication by $\bar d_0$ sends it to $\operatorname{span}(1,I)$ and preserves all products $d_i\bar d_j$. Choose the orientation of the imaginary unit $I$ so the successive angles $\theta_i\in(\pi/2,\pi)$ sum to $2\pi$ and $d_i\bar d_{i+1}=\cos\theta_i-I\sin\theta_i$. The positive weights put the origin strictly inside the triangle, making each successive angle less than $\pi$. In the translated coordinates, $P^\perp$ is the imaginary plane perpendicular to $I$. For $t>0$ take $u=p/t$, using the translated $p$. For $t=0$ take any unit $u$ in $P^\perp$.
+
+For $j=i+1$ we have $c_i\bar c_j=t^2+q^2d_i\bar d_j+qt(d_i-d_j)\bar u$, with the last product in the imaginary plane $I^\perp$. Write $d=|d_i-d_j|$ and $y=1+\cos\theta_i>0$, and let $v_\perp$ be the projection of $v_i$ onto that plane. The face cosine is $h_i\cdot(c_i\bar c_j)$, whose real contribution $\rho_i(c_i\cdot c_j)$ is nonpositive. Thus
 $$
- \bigl(2(1-k)+2(1-m)/(3\alpha)\bigr)(k-k_0)>(53/54)\epsilon>(4/5)\gamma>m-u .
+ q^2\sin\theta_i(-v_i\cdot I)\ge k-qt d\,|v_\perp|.
 $$
-Both ranges make the difference positive. Thus $t>m$, and $p/t$ fits the new edges. For two predecessors the midpoint costs at most $(C+1)E/2\le CE$, and at most one predecessor again fits exactly. The same induction applies in every component.
+Using $d\,|v_\perp|\le2$ gives $-v_i\cdot I\ge K_1/\sin\theta_i$ with $K_1=k_0-\epsilon-2M>0$. Then $d^2=2(2-y)$, $\sin^2\theta_i=y(2-y)$ and $|v_i|\le1$ give
+$$
+ d^2|v_\perp|^2\le2(2-y-K_1^2/y)\le4(1-K_1)<J^2.
+$$
+Substitution gives $-v_i\cdot I\ge(k_0-\epsilon-Jt)/\sin\theta_i$, with positive numerator. Convexity of $\csc$ on $(0,\pi)$ gives $\sum_i\csc\theta_i\ge2\sqrt3$. If $t\le T$, then $B\ge12(k_0-\epsilon-JT)^2>B_0$ and every $\rho_i<M$, in contradiction with (2). This also excludes $t=0$.
+
+When $t\ge M$, choose $z=p/t$. Every new face has a new edge of cosine at least $M$. When $T<t<M$, take a unit $n\in P^\perp$ orthogonal to $u$. On the trial interval $|\psi|\le\arccos(m/t)$, the direction $z=u\cos\psi+n\sin\psi$ gives the same cosine $t\cos\psi\ge m$ on all new edges. The child face above old edge $ij$ has residuals $(h_i,c_j\bar z,z\bar c_i)$. The imaginary parts of the last two terms sum to $(c_j-c_i)\bar z$. The map $z\mapsto(d_j-d_i)\bar z$ sends $u,n$ to two orthogonal vectors of length $d$ in the imaginary plane $I^\perp$. Therefore
+$$
+ B_{\rm child}=\beta+A_i\cos(\psi-\phi_i),\qquad
+ \beta=|v_i|^2+q^2d^2\le5-2y,\qquad A_i=2qd\,|v_\perp|.
+$$
+Use the row $[l,r]$ containing $t$ and set $K=k_0-\epsilon-Jr>0$. The axial component bound gives $A_i^2\le8(2-y-K^2/y)$. The inequalities $A_i\le1+A_i^2/4$ and arithmetic–geometric mean give
+$$
+ \beta+cA_i\le5+5c-4K\sqrt{c(1+c)}<B_0.
+$$
+On the full circle each child's bad set $B_{\rm child}>B_0$ thus has length at most $2\arccos c$, and is empty when $A_i=0$. The row conditions $c>\sqrt3/2$ and $4c^3-3c>m/l$ imply $3\arccos c<\arccos(m/t)$. The three bad sets have total length less than the trial interval, so one direction preserves (2) on all three child faces.
+
+With two predecessors, the centers are at distance at most $E+\arccos m<.8+\pi/2$. Their spherical midpoint gives cosines of at least $1-(.8+11/7)^2/8>M$ on the new edges. With at most one predecessor, choose freely or transport exactly. Each triangle is tested when its last vertex is inserted, so induction gives a fit of radius at most $\arccos m$.
+
+**Coverage of the full defect range.** If the old edge radius is at most $R_0$, then $d(c_i,c_j)\le d(c_i,h_i c_j)+d(h_i c_j,c_j)\le E+R_0$. At $E=0$, exact old edges and zero face defects make the candidate centers agree, so the fit extends exactly. Put $H=.65$. For $0<E\le H$, use the target radius $CE$ in the induction. The three candidate centers have pairwise distances at most $(C+1)E<\pi$. Using $s\ge1/3$ gives
+$$
+ t^2\ge1-\tfrac43\sin^2((C+1)E/2).
+$$
+The ratio $\sin(CE)/\sin((C+1)E/2)$ decreases in this interval because $x\cot x$ decreases on $(0,\pi)$ and $C>1$. At $H$ the ratio exceeds $2/\sqrt3$. Since $CE<\pi/2$ throughout the interval, it follows that $t>\cos(CE)>0$.
+
+For $H\le E\le U=.784824$, put $m_E=\cos(CE)$ and $A(E)=a_0+2(k_0-\cos E)/9$. The certificate gives $0<A(E)<.14$, $.8<D(A(E))<.86$ and $0<m_E<.3$. If $t\le m_E$, the right side of (1) is bounded above by setting $a=A(E)$ and $t=m_E$, since $1-(1+3a)t/D(a)>0$. Using $\rho_i\ge m_E$ and $2-k-m_E>0$, the left side is bounded below by $2(1+k+m_E)/3$. Thus we would have
+$$
+ \Delta(E)=1+A(E)+(D(A(E))-2/3)m_E-2(1+\cos E)/3\ \ge0.
+$$
+The terms in $\Delta'$ containing $A'$ give $A'(1+D'(A)m_E)>0$. The other terms sum to more than $(2/3)(.6)-2(.86-2/3)>0$, using $\sin E>.6$, $C<2$ and $D(A)>2/3$. The certificate gives $\Delta(U)<0$, so $t>m_E$ throughout. In both positive-defect ranges the midpoint for two predecessors has radius at most $(C+1)E/2\le CE$. With at most one predecessor the fit extends exactly.
+
+Take $V=.7851$. All terminating decimals in the tables are exact rationals.
+
+| Parameter | $U\le E\le V$ | $V\le E\le b+.00063$ |
+|---|---:|---:|
+| $\epsilon$ | $-.00021$ | $.00063$ |
+| $m$ | $.002405$ | $.00186$ |
+| $T$ | $.0048$ | $.0042$ |
+| $M$ | $.0132$ | $.016$ |
+| $B_0$ | $5.911$ | $5.9$ |
+| $J$ | $1.130$ | $1.142$ |
+| $W_T$ | $.367$ | $.372$ |
+| $W_M$ | $.402$ | $.414$ |
+| $P_*$ | $.1001$ | $.0985$ |
+
+| Defect range | $l$ | $r$ | $c$ |
+|---|---:|---:|---:|
+| $[U,V]$ | $.0048$ | $.0052$ | $.93983$ |
+| $[U,V]$ | $.0052$ | $.0068$ | $.93472$ |
+| $[U,V]$ | $.0068$ | $.0118$ | $.91985$ |
+| $[U,V]$ | $.0118$ | $.0132$ | $.89819$ |
+| $[V,b+.00063]$ | $.0042$ | $.0051$ | $.93209$ |
+| $[V,b+.00063]$ | $.0051$ | $.0087$ | $.92139$ |
+| $[V,b+.00063]$ | $.0087$ | $.016$ | $.89968$ |
+
+In the first range $\cos V>k_0+.00021$ gives $k\ge k_0-\epsilon$. In the second range the same condition follows from the unit Lipschitz bound for cosine. At the left endpoints, $\cos(CU)<.002405$ and $\cos(CV)<.00186$, respectively. If $CE\le\pi/2$, monotonicity of the cosine gives $\arccos m\le CE$ throughout each range. For $CE>\pi/2$ this follows from $m>0$. For $E\ge b+.00063$, choose a unit vector perpendicular to the at most three candidate centers at each insertion, obtaining radius at most $\pi/2$. The final join follows from $C(.00063)>(2-C)(22/7)/4>(2-C)b$.
+
+The finite numerical conditions for both separator tables can be replayed with Python 3, including the Taylor bounds, defect-range joins, zero-projection exclusion and seven rotation rows. Each decision uses exact fractions, with decimal margins printed for readability. [Replay script](../replay/chordal-separator-bound.py)
 
 ::: {.theorem #thm-appe-chordal-su2-clique-five title="Closed-Hemisphere Reconstruction for Cliques of Size at Most Five" lean="D5/S3/Combinatorics/Graph/Chordal/Reconstruction/ChordalSU2SharpBounds.SimpleGraph.IsChordal.exists_cliqueFive_su2_gain_potential_half_pi"}
 Let $V$ be a finite type, $G$ a simple chordal graph on $V$, and $g:V\times V\to U$ skew on $G$. If every finite set of vertices forming a clique in $G$ has at most $5$ elements, then there is a potential $p:V\to U$ that fits $g$ on $G$ with error at most $\pi/2$.

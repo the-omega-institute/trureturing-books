@@ -206,7 +206,7 @@ $$
 
 这些类在复化经典方程与分部积分的完整商中仍独立。取零联络、单个中性 Higgs 共轭 Klein–Gordon 模和在壳 Weyl 波。十二个普通轻子分量取独立的常数 Grassmann 标签，故 $m$ 个微分槽只能由额外的轻子波承担。其极化张成射流空间，任意非零缩并都能选出非零系数和两枚左旋量独立的反上夸克。调节这两枚未微分夸克的点旋量可把总动量置零，原系数随之保留。运动方程项在所选波上消失，总散度在总动量零处消失。[重数提取与商中的独立性](https://github.com/the-omega-institute/trureturing-books/issues/1660#issuecomment-7237022767)
 
-**负轻子数的高档公式（`ARGUED`）。** 当 $n\ge31$ 为奇数时，零档容量仍为 $30$。正缺额 $p$ 的三族分别是中性 $L^\dagger$ 的 $p+1$ 阶、带电 $L^\dagger$ 的 $p$ 阶与 $e^c$ 的 $p-1$ 阶空间射流，故容量与前面的 $c_p^{\mathrm{EOM}}$ 相同。写 $n=30+\sum_{p=1}^{k-1}c_p^{\mathrm{EOM}}+s$，其中 $1\le s\le c_k^{\mathrm{EOM}}$，则最低维数为
+**负轻子数的高档公式（`PROVED`）。** 当 $n\ge31$ 为奇数时，零档容量仍为 $30$。正缺额 $p$ 的三族分别是中性 $L^\dagger$ 的 $p+1$ 阶、带电 $L^\dagger$ 的 $p$ 阶与 $e^c$ 的 $p-1$ 阶空间射流，故容量与前面的 $c_p^{\mathrm{EOM}}$ 相同。写 $n=30+\sum_{p=1}^{k-1}c_p^{\mathrm{EOM}}+s$，其中 $1\le s\le c_k^{\mathrm{EOM}}$，则最低维数为
 $$
 \begin{aligned}
 d_{\min}(-n)&=\frac{7n-21}{2}
@@ -218,6 +218,8 @@ $$
 
 取 $H=0$ 和平坦联络，保留 $H^\dagger,u^c,e^c,L^\dagger$。$L^\dagger$ 的 Yukawa 特解只含 $e^c$ 的系数。取自由 $L^\dagger$ 的全次数保留上述非零系数，再用两个无导数的反上夸克平衡总动量。于是此最小维数在全场方程及分部积分商中取得。在这个 $\Delta B=-3$ 扇区中，对于同样大小的正轻子数，$n\ge31$ 的最低维数比负轻子扇区高九。[负轻子高档的配对与奇偶](https://github.com/the-omega-institute/trureturing-books/issues/1660#issuecomment-7232292405)
 
+对未配对的分量，选取使 $S_\mu$ 非零且为空间型的共轭希格斯射流。用 $S^\mu S^\nu$ 缩并高阶射流多出的两个导数指标，所得映射满射到低阶 Weyl 射流，因为转置是在两组动量旋量上乘以非零多项式。把一项跨阶配对与已占满的低档分量作外积，即可传递未配对的协向量并保持非零协向量。抽取自由 $L^\dagger$ 标签的全次数可去掉全部 Yukawa 源项，再取两个线性独立的无点反上夸克旋量并调节其有点伙伴即可使总动量为零。这在完整经典商（本征工程维数相伴分次代数）中证明了每个奇数 $n\ge31$ 的下界均可达到。在 $n=31$、$d=100$ 时，平移复形的特征标交替和给出 $1{,}235{,}763$ 个类，相应的正轻子构造使最低维数高出 $9$。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
+
 **精确重数与取等空间的味分解。** 在 $(\Delta B,\Delta L,d)=(-3,-29,93)$，复化经典运动方程与分部积分商有 $32{,}293{,}323$ 个标量类。平移复形的前三项维数为 $32{,}659{,}317$、$366{,}309$ 和 $315$。末项给出散度之间的线性关系。证明按场次数过滤，并利用自由动量复形的正次数正合性，其中总动量的四个分量构成正则序列。
 
 记 $Q_1=(1,1)\oplus(1,4)\oplus(2,2)\oplus(4,1)$，$Q_3=(0,0)\oplus(0,3)\oplus(1,1)\oplus(2,2)\oplus(3,0)\oplus(3,3)$。在运动学最低维空间上（固定 Yukawa 矩阵可破缺这些味对称性），在 $d=30$，联合味表示为 $Q_1\boxtimes(1,1)\oplus Q_3\boxtimes(0,0)$，其中有一个联合单态。在 $d=42$，联合味表示为 $Q_1\boxtimes(1,1)\oplus Q_3\boxtimes(0,3)$，夸克味单态子空间为十维，联合单态子空间为零。这里轻子味基本表示作用于 $L$，其对偶表示作用于 $L^\dagger$。 [#3747](https://github.com/the-omega-institute/trureturing-books/issues/3747#issuecomment-7258450369)
@@ -227,3 +229,5 @@ $$
 **$\Delta B=-6$ 的精确占据律（PROVED）。** 在 $\Delta B=-6$ 时，轻子数为偶数。令局域微分代数取 $q=4$、全场方程及分部积分商取 $q=3$，零缺额容量为 $C_0(q)=12+6q$（分别为 $36$ 或 $30$），正缺额 $p\ge1$ 的容量为 $c_p(q)=6[\binom{p+q}{q-1}+\binom{p+q-1}{q-1}+\binom{p+q-2}{q-1}]$。定义 $0\le N\le C_0(q)$ 时 $P_q(N)=0$，而当 $N=C_0(q)+\sum_{p=1}^{k-1}c_p(q)+s$（$1\le s\le c_k(q)$）时 $P_q(N)=\sum_{p=1}^{k-1}p c_p(q)+ks$。若 $0\le\ell\le12$ 或 $0\le n=-\Delta L\le18$，最低维数为 $3(18+|\Delta L|)/2$；超过各自端点后，正轻子侧为 $3+7\ell/2+P_q(\ell)$，负轻子侧为 $7n/2-15+\max(6,P_q(n))$。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
 
 正侧荷界取等时在零缺额饱和区间 $12\le\ell\le C_0(q)$ 内强制出现十八反下夸克的行列式，首次见于 $\ell=12$。负侧由额外的超荷界在 $18\le n\le C_0(q)+6$ 内强制出现十八反上夸克的行列式，首次见于 $n=18$。这两个行列式种子配合非退化的投影射流对填满各个偶数占据，用两个未微分的夸克波平衡总动量，即可在全场方程与分部积分商中达到最低维数。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
+
+在完整经典商（本征工程维数相伴分次代数）中，超出无导数平台后的首两个荷点 $(\Delta B,\Delta L,d)=(-6,+14,52)$ 与 $(\Delta B,\Delta L,d)=(-6,-20,61)$ 的重数分别为 $6$ 与 $549$。正轻子点的运动学 $SU(3)_L$ 味表示为 $(2,0)$；负轻子点含四、五、六个无导数带电单态轻子的三种场组成依次贡献 $486$、$57$、$6$，两点处的夸克行列式均为运动学味单态。荷与占据限制已经排除了两点处更低维数的流。在 $\Delta B=-9$ 扇区，分段占据律（详列于追踪补充材料）覆盖所有奇数轻子荷：无导数夸克双重态达到负侧尾部下界，九个反夸克一阶射流在正负两侧的充分大荷区间达到下界。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
