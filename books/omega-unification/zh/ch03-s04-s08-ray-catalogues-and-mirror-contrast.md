@@ -578,6 +578,21 @@ $$
 
 `ARGUED` 对 $0<\varepsilon\le1$，观察窗 $|t|\le\varepsilon$ 恰接受 $\varepsilon$ 比例的试次。只要记录通过者的 $n$，便在任何正开口下准确重现一次正交步的终点分布。若同时记录原始纵向分量，其条件平方均值为 $\varepsilon^2/3$，一次正交步则恒为零。给定一般终点 $w$，中点 $v$ 仍均匀分布在 $p^\perp\cap w^\perp$ 的单位圆上，因为固定 $p,w$ 的旋转保持整个制备，且在该圆上可迁。规定这条圆上的条件测度也给出了零宽切片的几何解释。这里按正概率相加；若要计算量子相干路径和，还需为各条路径指定振幅与相位。
 
+<a id="mirror-three-clock-affine-spectral-sign"></a>
+
+**三个等距站的静止钟率成等差数列。用黎曼零点作频率时，读数也成等差数列吗？** `MODEL` 取正钟率 $A-d,A,A+d$，其中 $0<d<A$。每个站各自用本地静止钟计时，对同一坐标时长 $s$ 读取已标定的余弦均值 $M$。比较 $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$。零点钟是规定的探测器制备，三处均值可以分次读取。若以非空有限表的正权配对零点为频谱，则余弦展开给出 $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$。
+
+`ARGUED` 采用书中经典 RH 输入，宽度一的完整配对谱有[局部显式公式](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。正延迟时，$ZM(t)=H(t)+\tfrac12\sinh(t)\log t$，$H$ 在原点解析，$Z$ 为总谱质量。在三站的差中，常数、线性项和 $s\log s$ 项都消去，于是
+
+$$
+\lim_{s\downarrow0}\frac{2Z C(s)}{s}
+=(A-d)\log(A-d)+(A+d)\log(A+d)-2A\log A>0 .
+$$
+
+严格正号来自 $x\log x$ 的严格凸性。在足够短的正延迟下，每一张固定有限表都给出负号，完整谱给出正号。首个正折点位于 $s=(\log2)/(A+d)$。只有最快的站钟触及素数二，其右导数减左导数等于 $(A+d)\log2/(Z\sqrt2)$。
+
+这一差异也可在给定延迟上复算。取 $A=1,\ d=1/2,\ s=2/25$。对纵坐标 $\gamma$，单次谱贡献为 $2\cos(s\gamma)(\cos(s\gamma/2)-1)$。第一对零点给 $-0.1326<C<-0.1325$。取[列出的前 10142 个正纵坐标及总质量界](#mirror-reunion-four-strip-zero-sign-test)，各纵坐标误差至多 $3\cdot10^{-9}$，以权重 $2/(1+\gamma^2)$ 作向外舍入求和。遗漏分子的绝对值至多是余下谱质量的四倍。完整谱给 $0.1423<C<0.1906$。三处均值各有至多 $0.03$ 的绝对误差时，钟差组合的误差至多为 $0.12$，仍可用符号区分第一对零点与完整谱。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
