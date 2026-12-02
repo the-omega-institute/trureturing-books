@@ -939,6 +939,14 @@ $$
 
 而只读 $L_0,\ldots,L_{s-1}$ 时，对 $s\ge1$ 可取分点 $t_j=[1-\cos(j\pi/(s+1))]/2$，在各段上交替使用正负号。令 $t=(1-\cos\theta)/2$，符号函数即 $\operatorname{sgn}\sin((s+1)\theta)$。对 $k<s$，$(1-\cos\theta)^k\sin\theta$ 只含频率不高于 $s$ 的正弦项，均与上述符号函数在 $[0,\pi]$ 上正交。故这套调度和它的反号调度在前 $s$ 个矩上全给零。两个瞬时速率均可取有理值，锐性例的换速时刻容许无理数。
 
+<a id="mirror-arc-static-lapse-radar-through-clocks"></a>
+
+**所有匀速穿越钟都在终点对时，能据此确定不同区域的时间流速吗？** `MODEL` 在 $1+1$ 维静态带 $0\le x\le L$ 内取光速为一，度规为 $ds^2=N(x)^2(-dt^2+dx^2)$，两端 $N(0)=N(L)=1$。原点的静止钟记录 $t$，向静止反射镜发光再收回，以往返时间的一半测得其位置 $x$。因为光线满足 $dx/dt=\pm1$，各镜的雷达读数与 $N$ 的内部分布无关。另让一只钟沿导轨以恒定雷达速率 $0<v<1$ 穿过全带，其固有时为 $\sqrt{1-v^2}\int_0^L N(x)\,dx/v$。
+
+`ARGUED` 对照平直带 $N=1$ 与 $N_\epsilon=1+\epsilon u(1-u)(2u-1)$，其中 $u=x/L,\ 0<|\epsilon|<1$。扰动的原函数为 $-u^2(1-u)^2/2$，所以每个 $v$ 的全程穿越钟与每面镜的雷达读数在两带都相同。在 $x=L/2$ 读取穿越钟，曲带减平带的钟差为 $-\epsilon L\sqrt{1-v^2}/(32v)$。在 $x=L/4$ 固定一只钟，它的速率是 $d\tau/dt=1-3\epsilon/32$。两带确有几何差异。取标量曲率约定 $R=-2N^{-2}\partial_x^2\log N$，中点曲率分别为 $0$ 与 $\epsilon^2/(2L^2)$。
+
+若在同一速率下记录到每个雷达位置的累计钟面 $\tau_v(x)$，则 $N(x)=v\,\partial_x\tau_v(x)/\sqrt{1-v^2}$。在这个实验中，端点钟给出空间平均，沿途校准的钟给出局部速率。把[极小圆弧体的走钟率](#mirror-s-arc-rational-equatorial-budget)解释为某一区域中静止钟的性质，便有了可独立检验的观测量。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

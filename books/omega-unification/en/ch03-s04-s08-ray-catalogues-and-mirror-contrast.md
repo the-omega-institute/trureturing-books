@@ -939,6 +939,14 @@ A different instrument assigns a time $w_g$ to each address independently of the
 
 For $s\ge1$, retaining only $L_0,\ldots,L_{s-1}$ permits a pair with identical readings. Use switch times $t_j=[1-\cos(j\pi/(s+1))]/2$ and alternate signs between them. Under $t=(1-\cos\theta)/2$ the signal becomes $\operatorname{sgn}\sin((s+1)\theta)$. For $k<s$ the function $(1-\cos\theta)^k\sin\theta$ contains only sine frequencies at most $s$, orthogonal to this sign function on $[0,\pi]$. Thus the schedule and its sign reversal give zero for the first $s$ moments. The instantaneous speed settings may be rational while this sharpness construction allows irrational switch times.
 
+<a id="mirror-arc-static-lapse-radar-through-clocks"></a>
+
+**If guided clocks at every constant speed agree at the far endpoint, do they determine the rate of a stationary clock inside?** `MODEL` Take a static strip $0\le x\le L$ in $1+1$ dimensions with unit light speed and metric $ds^2=N(x)^2(-dt^2+dx^2)$, normalized by $N(0)=N(L)=1$. A stationary clock at the origin reads $t$. Half the round-trip light time to a stationary mirror gives its radar coordinate $x$. Null rays have $dx/dt=\pm1$, so these readings are insensitive to the interior profile of $N$. A clock guided across the strip at constant radar speed $0<v<1$ accumulates proper time $\sqrt{1-v^2}\int_0^L N(x)\,dx/v$.
+
+`ARGUED` Compare the flat strip $N=1$ with $N_\epsilon=1+\epsilon u(1-u)(2u-1)$, where $u=x/L$ and $0<|\epsilon|<1$. The perturbing polynomial has antiderivative $-u^2(1-u)^2/2$. Every full crossing at every such $v$ and every radar distance therefore agrees between the two strips. At $x=L/2$ the curved strip's accumulated crossing time differs from the flat value by $-\epsilon L\sqrt{1-v^2}/(32v)$. A clock held at $x=L/4$ has rate $d\tau/dt=1-3\epsilon/32$. The geometries differ intrinsically. With the curvature convention $R=-2N^{-2}\partial_x^2\log N$, their scalar curvatures at the midpoint are $0$ and $\epsilon^2/(2L^2)$, respectively.
+
+Recording the accumulated time $\tau_v(x)$ up to every radar coordinate at one fixed speed gives $N(x)=v\,\partial_x\tau_v(x)/\sqrt{1-v^2}$. The endpoint clocks measure a spatial average, while calibrated intermediate readings recover the local rate. This gives an independent observable for interpreting the [minimal-arc clock rate](#mirror-s-arc-rational-equatorial-budget) as the rate of a stationary clock in a region.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
