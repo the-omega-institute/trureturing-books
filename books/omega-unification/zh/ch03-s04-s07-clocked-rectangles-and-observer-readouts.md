@@ -976,23 +976,3 @@ $$
 在上述等级时钟模型中，两项选择的计时代价不同。对带符号投影，按分量绝对值从大到小排列并选轴向使分量为正。链 $-e_1,-e_2,e_3,e_2$ 有三条边，首末两点又彼此相邻，因此在整数等级下这条捷径至少跨三级。依投影递增次序取等级 $-2,-1,0,0,1,2$，即可达到 $D=3$。对投影平方，将每对对顶点置于同一等级。一个三角形迫使某条边至少跨两级，而三对顶点各占一级即可达到 $D=2$。在最小等级增量为一时，对应每级坐标时长的下确界分别为 $5b/3$ 与 $5b/4$。静态等级的选择及其计时解释都是 `MODEL` 输入。
 
 接续阅读[固定耗时下的闭合门字](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops)。
-
-## 正交推动、速度三角形的次序与有标记的标架 {#clock-reunion-boost-comparisons}
-
-- <a id="clock-reunion-orthogonal-boost-clock-and-frame"></a> [同一末态速度能否把两次正交变换等同于一次直达变换？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-clock-and-frame)
-- <a id="clock-reunion-reunion-ordered-velocity-triangle"></a> [若要求在同一事件真正重逢，并把途中走过的钟时也算进去，能否留下次序的痕迹？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-reunion-ordered-velocity-triangle)
-- <a id="clock-reunion-orthogonal-boost-inverse"></a> [一只末态钟与一根标记轴能反推出两次正交助推各自的钟率吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-inverse)
-
-<a id="clock-reunion-two-boost-angle-from-reversal"></a>
-
-**若不知道两根助推轴是否正交，能否把轴角与两段钟率分别测出来？** `MODEL` 保留[末态标准标架](#clock-reunion-orthogonal-boost-clock-and-frame)。第一段沿 $x$ 轴，两次实验使用同一对有限正快度 $\alpha,\beta$ 和同一非共线的有向轴角 $\phi$。第二次只把第二段反走。两次实验各自消去到其末态四速度的标准助推，测得标记轴的有向转角 $\Omega_+,\Omega_-$；另测正走时末态钟率 $1/g_+$。写 $\nu_1=\tanh(\alpha/2),\nu_2=\tanh(\beta/2)$，令 $d+ie=\nu_1\nu_2 e^{i\phi}$。
-
-`ARGUED` 在平面洛伦兹群的圆盘表示中，方向为 $\theta$、半快度参数为 $\nu$ 的助推矩阵在对角线上取 $1/\sqrt{1-\nu^2}$，左上行的另一项为 $\nu e^{i\theta}/\sqrt{1-\nu^2}$，左下项为其共轭。两段相乘后左上元为 $(1+d+ie)/\sqrt{(1-\nu_1^2)(1-\nu_2^2)}$。任一标准助推乘以一个旋转时，左上元相位等于该旋转的半角；其模平方等于 $(g_++1)/2$。反走第二段使 $d,e$ 同时反号。因此令 $t_\pm=\tan(\Omega_\pm/2)$，则 $t_+=e/(1+d),\ t_-=-e/(1-d)$。由此得到
-
-$$
-d=\frac{t_++t_-}{t_--t_+},\qquad
-e=\frac{-2t_+t_-}{t_+-t_-},\qquad
-R=\frac{2((1+d)^2+e^2)}{g_++1}.
-$$
-
-这里 $R=(1-\nu_1^2)(1-\nu_2^2)$，$P=d^2+e^2=\nu_1^2\nu_2^2$。所以 $\nu_1^2,\nu_2^2$ 恰是 $z^2-(1+P-R)z+P$ 的两根，$\phi$ 由 $d+ie$ 的辐角给出。所得两段钟率无序。举例取 $\nu_1=1/2,\nu_2=1/3$ 和 $(\cos\phi,\sin\phi)=(3/5,4/5)$，三项仪器读数为 $t_+=4/33,\ t_-=-4/27,\ g_+=161/60$。若两轴共线，两次转角都为零，正走的唯一钟率只约束两段带符号快度的合成值。

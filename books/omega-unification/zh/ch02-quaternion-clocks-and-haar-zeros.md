@@ -661,7 +661,7 @@ $$
 
    此推导按全条带正纵坐标计重数，由 [@thm-ou-ch03-imported-rh] 得到临界线上的谱读数。实际跨门间隙和乘以 $\log X/X$ 后是否收敛仍需零点与门边界的联合统计。给定固定配对，两端高度的最大误差若为 $\eta$，归一化间隙和的误差至多为 $2m\eta/X$（$m$ 为配对数）。重配或标签变动需要另外控制。
 
-   **固定短窗中第三枚零点的计数阈值（手工推导，`ARGUED`）。** 上述两点律对起始高度取平均。现在固定一个右闭窗 $(T,U]$，比较同一门的计数与全窗余项预算。取[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)为算术输入，按解析重数计正纵坐标。把全谱计数的平滑主项记作 $M(t)=t(\log(t/(2\pi))-1)/(2\pi)$，用 $y=M(t)-M(T)$ 作质量坐标，设 $T>2\pi$，$B=M(U)-M(T)$。给定全窗计数 $D$，若 $N-M$ 的振幅至多为 $V$，将相对余项放入宽 $V$ 的带 $[l,l+V]$，首末状态是 $0,D-B$。在第 $i$ 次单位跳的两侧，余项为 $i-1-y_i,i-y_i$，故 $i-l-V\le y_i\le i-1-l$。重合跳的中间状态仍夹在真实两侧状态之间。跳间余项递减，因此只需检查首末和跳的两侧。[《OMEGA 数学》的链端点恒等式](https://github.com/the-omega-institute/trureturing-books/blob/ce9c776c49bddb029d9844d670503639d60821c4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L86-L93)
+   **固定短窗中第三枚零点的计数阈值（手工推导，`ARGUED`）。** 上述两点律对起始高度取平均。现在固定一个右闭窗 $(T,U]$，比较同一门的计数与全窗余项预算。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，正高度的非平凡零点都在临界线上。按解析重数计这些正纵坐标。把全谱计数的平滑主项记作 $M(t)=t(\log(t/(2\pi))-1)/(2\pi)$，用 $y=M(t)-M(T)$ 作质量坐标，设 $T>2\pi$，$B=M(U)-M(T)$。给定全窗计数 $D$，若 $N-M$ 的振幅至多为 $V$，将相对余项放入宽 $V$ 的带 $[l,l+V]$，首末状态是 $0,D-B$。在第 $i$ 次单位跳的两侧，余项为 $i-1-y_i,i-y_i$，故 $i-l-V\le y_i\le i-1-l$。重合跳的中间状态仍夹在真实两侧状态之间。跳间余项递减，因此只需检查首末和跳的两侧。[《OMEGA 数学》的链端点恒等式](https://github.com/the-omega-institute/trureturing-books/blob/ce9c776c49bddb029d9844d670503639d60821c4/books/omega-math/zh/ch09-telescoping-stokes-and-arc-manifold.md#L86-L93)
 
    在 $(103,118]$，用本节四角严格门，接受集是 $[s,r)\cup[q,118]$，其中 $s=8/d$、$q=9/d$、$d=\theta_{200}/(2\pi)$，$r$ 是两接缝之间的关门根。弦角公式与区间计算给出 $104.85586415639<r<104.85586415640$。三个端点的质量坐标记为 $S,R_1,Q$。按顺序，$(S,R_1,Q,B)$ 约为 $(0.282168265,0.828751187,6.184921952,6.842953343)$。以下结论在端点分别落入 $(0.28,0.29),(0.82,0.84),(6.18,6.19),(6.84,6.85)$ 的整个范围内成立，门保持 $[S,R_1)\cup[Q,B]$ 的端点归属。
 
@@ -873,7 +873,7 @@ $$
 
 对固定原点的门，仍可在给定高度逐个检验窗条件，再用全谱计数控制未检验的尾部。第十二章用这一方法给出起始高度 $H=100$ 时逆平方加权的共同钟读数的上下界，并从窗口计数余项推出按对数高度平均的一阶偏差（[@rem-ou-ch12-windowed-rate]、[@prob-ou-ch12-windowed-haar-rate]）。
 
-对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$。由 [@thm-ou-ch03-imported-rh] 给出的临界线结论，同样的夹逼取更大带宽即得 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章的四维环面上，令 $E_K^\pm$ 为各原坐标的傅里叶次数至多为 $K$ 时逐点上、下夹逼的最优平均误差。[附录 C.2](appendix-c.md#带限夹逼和求和常数) 证明两侧均有 $\liminf_{K\to\infty}K E_K^\pm\ge C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73005$。四个坐标同时限制带宽时，该节留下了能否达到 $C_W$ 的问题。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
+对第四相位取原点的筛选门，令 $A_0(T)$ 计高度 $T$ 以内通过原点窗的正纵坐标零点数（计重数）。将四维平方 Fejér 夹逼的二阶导数局部化，结合一致兰道估计与零点密度界，得到 $A_0(T)=N(T)/(2\pi)+O(T\log\log T)$。应用[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)后，可在同一夹逼中取更大带宽，得到 $A_0(T)=N(T)/(2\pi)+O(T)$。在本章的四维环面上，令 $E_K^\pm$ 为各原坐标的傅里叶次数至多为 $K$ 时逐点上、下夹逼的最优平均误差。[附录 C.2](appendix-c.md#带限夹逼和求和常数) 证明两侧均有 $\liminf_{K\to\infty}K E_K^\pm\ge C_W$，其中 $C_W=\frac12(1+\int_{\mathbb T^3}\max(1,|F_x|,|F_y|,|F_z|)\,da)>1.73005$。四个坐标同时限制带宽时，该节留下了能否达到 $C_W$ 的问题。 [#3869](https://github.com/the-omega-institute/trureturing-books/issues/3869#issuecomment-7338600623)
 
 ## 2.4 最短原弧的无穷分裂素数细分与二维面积律密度坍缩 {#sec-ou-2-4}
 

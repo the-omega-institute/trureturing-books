@@ -17,15 +17,87 @@ $$
 
 ## D.5.2 射线目录缺少哪些符号？ {#mirror-ou-ray-gram-cycle-signs}
 
-[射线目录缺少哪些符号？](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-gram-cycle-signs)
+若两个带标签镜像目录属于不同的保定向类，[一次与两次运算的判据](#mirror-ou-ray-ternary-depth-classification)决定取得正分离量所需的最少运算数。[有限程序的同余障碍](#mirror-ou-ray-congruence-obstruction)检验分离量能否达到一。
+
+`ARGUED` 若只记录射影重叠 $P_{ab}=G_{ab}^2$，上面的有符号 Gram 矩阵需要另外恢复。把有非零重叠的指标连边。改变某个旋量代表元的符号，会翻转其所有关联边的符号，任一闭路上边符号的乘积却保持不变。选一棵生成森林，沿树选取代表元，使所有树边的内积为正。此时每条非树边的符号正是它与树形成的基本闭路的符号。因此两两绝对值与这些闭路符号一起，精确确定目录至整体正交坐标变换和各代表元的符号。对秩至多为四的实际目录，这给出一组充分的附加读数。[Chien & Waldron](https://arxiv.org/abs/1312.5393)
+
+两两射影读数本身有时确实少一个符号。取三个旋量，使三个不同的两两内积绝对值均为 $1/4$。闭路符号取正或负时，Gram 行列式分别为 $1-3/16+2/64$ 与 $1-3/16-2/64$。两者都正定，可在实三维子空间中实现，且三项射影重叠完全相同。
+
+若已恢复的目录张成实四维，还可判断它和其镜像是否等价至保定向变换。固定每条带标签射线的正交映射只能把其代表元乘以符号。由内积不变，符号在非零重叠图的每个连通分量上恒定。各分量的张成空间彼此正交，反转其中一个分量的符号会使四维定向乘以 $(-1)^{r}$，其中 $r$ 为该分量的秩。因此有奇秩分量时镜像可由保定向变换识别；全为偶秩时，同一正交等价类分成两个保定向等价类。若总秩不足四，在张成空间的正交补中翻转一个方向就可调整定向。
+
+`ARGUED` 在四个线性无关的输入上，重新排列带标签的操作数有时就能恢复定向。设 $x=G_{12}G_{34},y=G_{13}G_{24},z=G_{14}G_{23}$。前面公式中的 $S$ 在排列后可取 $x+y-z,x+z-y,y+z-x$。这三数同时为零恰在 $x=y=z=0$。因此对于已指定的互为镜像的两个目录，存在一次三元操作、再与目录内一条射线作射影比较即可分辨它们，当且仅当能找到四个线性无关的输入，分成两对，每对内积都非零。任意重复的标签给出 $D=0$，故不能用这种方法辨别镜像。
+
+取 §38.18 的五条原生射线，由 $1,i,j,k,H$ 表示，其中 $H=(1+i+j+k)/2$。非零重叠图由中心 $H$ 连向四条相互正交的射线。该图连通，张成空间为四维，故取四元数共轭所得的带标签镜像与原目录属于两个保定向等价类。任选四条标签都无法分成两对非零内积，所有一次三元操作后的目录内比较均看不到差别。
+
+若允许两次三元合成，可先取 $U=[H,1,i]$，再取 $V=[U,H,1]=Hi\bar H$，与 $j$ 作一次射影比较。$H$ 的共轭使 $i,j,k$ 循环轮换，所以原目录给出 $V=j$，读数为一。在镜像目录上，相同带标签程序给出 $\bar H(-i)H=-k$，与镜像的 $-j$ 比较读数为零。每个步骤在输入独立变号时仍给出同一射线。因此对这个目录，在只允许从目录取初始制备、按给定堆运算合成并与原有射线比较的模型中，最少两次三元运算即可区分两种定向。
+
+`ARGUED` 把中心射线改为任一单位旋量 $h=w+xi+yj+zk$，仍保留带标签的 $1,i,j,k$。两两射影读数现在给出 $w^2,x^2,y^2,z^2$。若四者都非零，任意具有相同数据的制备，固定四条坐标射线后，只能在坐标中分别选择符号。四个变号的乘积决定该变换的定向，改变 $h$ 的整体符号不改变此乘积。因此两个保定向等价类只差 $wxyz$ 的符号。若有一个坐标为零，可把对应轴翻转而保持整个目录，此时镜像属于同一个保定向类。
+
+沿用两次合成 $hi\bar h$ 与 $j$ 的射影比较，在原目录与共轭镜像上分别得到
+
+$$
+P_+=4(xy+wz)^2,\quad P_-=4(xy-wz)^2,\quad
+P_+-P_-=16wxyz .
+$$
+
+这是因为 $hi\bar h$ 的 $j$ 分量为 $2(xy+wz)$，逆旋转的对应分量为 $2(xy-wz)$。将已知坐标平方代入，两种预测的平均为 $4(x^2y^2+w^2z^2)$。故一次终点读数相对这个平均的偏差可确定定向。在四个坐标全非零时，两次三元操作均必要且充分；在任何一个为零时，这个目录没有待区分的镜像类。由算术几何平均不等式，满幅间隔 $|16wxyz|=1$ 恰在四个坐标的绝对值都为 $1/2$ 时取得。
+
+以正交矩形的输入 $h=q_\pm$ 替代中心射线，间隔模为 $\sin^2a\sin^2b$。在两边都很短时它以 $a^2b^2$ 为首项。若其余校准精确，绝对误差严格小于 $8|wxyz|$ 可用上述单次读数区分两个已知镜像；达到该值时，中点读数便可能同时符合二者。
+
+`ARGUED` 星形目录中的标签也属于观察者数据。设四条正交叶射线为 $e_i$，中心在各轴上的非零坐标为 $h_i$，可从射影重叠读取权重 $h_i^2$。给定两种互为镜像的制备，若部分叶标签被抹去，允许交换的叶子必须权重相同且保留的标签也相同。固定整个目录与中心射线的正交映射 $T$ 因此是一个带符号的置换，满足
+
+$$
+Te_i=\epsilon_i e_{\sigma(i)},\qquad
+\epsilon_i=\delta\,h_{\sigma(i)}/h_i,\qquad
+\det T=\operatorname{sgn}(\sigma).
+$$
+
+这里 $Th=\delta h$，$\delta=\pm1$。各 $\epsilon_i$ 的乘积为一，因为四个坐标比值的乘积为一。反之每个允许的置换都可用此公式选取符号而实现。故镜像在剩余数据下仍属两个保定向类，当且仅当每个允许互换的等权类都只有一项。只出现三条叶子时，把正交补取作固定的第四条坐标线，同一论证成立。
+
+对一组原先无法区别的 $m$ 个等权叶子，逐个补上独有标签时，至少并且只需为其中 $m-1$ 个命名。留有两个未命名的同权叶子就允许一次换位，足以反转定向。在 $H=(1+i+j+k)/2$ 的四叶例中，四个权重都为 $1/4$，必须能识别至少三条叶子，才能保留本节两次三元运算所检验的镜像差。若四个权重两两不同，权重本身即可标识叶子。
+
+`MODEL` 前面的两次三元运算将实际制备的中心射线作为操作数。如果改用外部已编定向的 §38.18 门地址，可以直接说明完成的是哪个实验。固定同一实验室标架，把两个候选输入取为 $h=w+xi+yj+zk$ 和 $\bar h$。对两者都施加相同的门 $p\mapsto Lp\bar R$，再与实验室的标量射线比较。其射影读数为 $\langle v,p\rangle^2$，其中 $v=\bar L R$。若 $v$ 是坐标射线，两种候选的读数相同。若 $v=(1,\epsilon_x,\epsilon_y,\epsilon_z)/2$，两种候选的读数之差为 $w(\epsilon_x x+\epsilon_y y+\epsilon_z z)$。
+
+`CERT` 遍历 $64$ 枚门，全部八条半整数射线各作 $4$ 次参照，四条坐标射线各作 $8$ 次参照。因而对这个已校准的标量读出，最优绝对差为 $|w|(|x|+|y|+|z|)$。例如中心为上面的 $H$ 时，地址 $30$ 施加 $p\mapsto HpH$，原候选给出 $H^3=-1$，镜像候选给出 $H\bar H H=H$。两次射影读数为一和 $1/4$，相差 $3/4$。这个单地址实验使用两种制备共享的外部旋子和标量参照。内生实验则由实际输入组装 $hi\bar h$。
+
+`ARGUED` “一次已足够”的分类对精确正交敏感，所需读数精度可以连续追踪。在五射线例中保持 $1,i,k,H$ 固定，把供比较的叶射线 $j$ 换成 $j_\theta=j\cos\theta+i\sin\theta$，取 $0<\theta<\pi/4$。新边只出现在 $i$ 与 $j_\theta$ 之间。要用一次运算看见镜像，匹配必须由这条边与 $H$ 到 $1$ 或 $k$ 的边组成。这样的四元组满足 $|S|=\sin\theta/2$，$|D|=\cos\theta/2$，因为其余两个配对乘积等于零，而行列式只有 $j$ 分量贡献。因此所有一次运算的最大射影间隔为 $\sin\theta\cos\theta$。
+
+沿用两次合成 $Hi\bar H$ 与 $j_\theta$ 比较，原目录给出 $\cos^2\theta$，共轭镜像给出零。若每个概率读数有任意符号的绝对误差至多 $\delta$，则在
+
+$$
+\tfrac12\sin\theta\cos\theta\leq\delta<\tfrac12\cos^2\theta
+$$
+
+内，两个已知镜像可由这次嵌套检验分辨；任意只做一次运算的目录内比较，其误差区间均有交集。随着 $\theta$ 趋零，单次检验最优间隔与这个两次检验间隔之比为 $\tan\theta$。所以判断原生正交的可观测等价性时，允许多少次合成与仪器的绝对分辨率须一并给定。
 
 ## D.5.3 多一次三元运算能提高多少分辨率？ {#mirror-ou-ray-three-step-optimum}
 
-[多一次三元运算能提高多少分辨率？](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-three-step-optimum)
+`MODEL` 取星形目录的有理射线 $h=(1+2i+3j+4k)/\sqrt{30}$ 与四条坐标射线。一次操作可取任意三个可重复制备的现有操作数，允许重复选同一射线，最后与一个原目录射线比较。比较的两种输入为原目录及其四元数共轭。这里统计三元操作的总次数，每次已经制备的中间射线可在后续步骤中复用。
+
+`CERT` 在至多两次操作下，射影读数的最大绝对间隔为 $32/75$；至多三次时增至 $27008/28125$。第三次的一个最优程序为
+
+$$
+U=[1,h,j],\qquad V=[k,h,U],\qquad W=[V,h,V],
+$$
+
+最后与 $h$ 比较。即使两次运算已使镜像可分，第三次仍可把这个例子的读数间隔从约 $0.427$ 提高到约 $0.960$。
+
+为核对最优性，每个可用状态记录为一对射线，分别是同一程序在两个镜像上的输出。非零整四元数可代表射线，消去坐标公因子并统一整体符号即可精确去重。一次运算在原有五对之外产生 $26$ 个新状态对。枚举可以在前两步中同时制备的两个新状态，消去存放顺序得到 $1051$ 种组合。每个组合均与原目录合用，遍历第三次的三个操作数和最后的比较对象。至多两次和至多三次可达的不同输出对分别有 $200$ 与 $3364$ 个。这种计数保留了两个中间结果能否在同一程序预算中制备的信息。
 
 ## D.5.4 两个镜像上的联合可达闭包 {#mirror-ou-mirror-joint-reachability}
 
-[两个镜像上的联合可达闭包](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-mirror-joint-reachability)
+`ARGUED` 在允许重复使用精确制备并取任意有限个三元操作的模型中，还可以求出两个镜像输出的联合闭包。以标量射线为基点，旋量射线构成旋转群 $SO(3)$，乘法和取逆分别由 $[X,1,Y]$ 和 $[1,X,1]$ 实现。把中心 $h=\cos\theta+n\sin\theta$ 看作绕单位轴 $n$ 的空间旋转 $R$，转角为 $2\theta$。设 $n$ 的三个坐标都非零，且 $\theta/\pi$ 无理。一个程序在两个镜像上的成对输出所生成的群，其闭包是整个 $SO(3)\times SO(3)$。
+
+事实上，种子包括镜像上相同的坐标半周旋转对和中心对 $(R,R^{-1})$。后者的整数次幂在一参数子群中稠密，其闭包李代数包含反对角方向。按三维旋转生成元与向量的通常对应，有
+
+$$
+(n,-n),\qquad
+[(u,-u),(v,-v)]=(u\times v,u\times v)
+$$
+
+其中第二式说明反对角方向的括号变为对角方向。先用坐标半周同时共轭第一对，就能把 $n$ 的任意两个坐标同时翻转。由于三个坐标非零，这些向量张成全部三维空间。故得到完整的反对角子空间，其李括号再张成对角李代数。两者张成乘积群的六维李代数，而乘积群连通，所求闭包即为全群。这个论证采用闭子群定理。 [MIT 18.755](https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf)
+
+在 $h=(1+2i+3j+4k)/\sqrt{30}$ 上，$2\cos(2\theta)=-28/15$。若 $\theta/\pi$ 有理，它就会是一个有理代数整数，须为整数，因此这个例子满足无理性条件。给定任意正容差，都有一个有限程序使两个输出分别接近标量射线与 $i$ 射线，使相对标量参照的射影间隔接近一。达到这种精度所需的操作次数及是否存在精确满幅程序，还须另行分析。
 
 ## D.5.5 只能逼近满幅的有理射线例子 {#mirror-ou-ray-congruence-obstruction}
 
@@ -81,11 +153,27 @@ $$
 
 ## D.5.11 原生四面体中心的精确满幅读数 {#mirror-ou-ray-native-joint-subgroup}
 
-[原生四面体中心的精确满幅读数](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-native-joint-subgroup)
+`ARGUED` 对原生中心 $H=(1+i+j+k)/2$ 还可精确描述全部成对输出。在射线群中令 $K=\{1,i,j,k\}$，整体符号按同一射线识别，则 $K$ 是克莱因四元群。四面体旋转群是 $G=K\rtimes\langle H\rangle$，商 $G/K$ 为三阶循环群。每个种子对在两个商分量中互逆，因此成对输出落在
+
+$$
+\{(g_1,g_2)\in G^2:\ g_1K=(g_2K)^{-1}\}.
+$$
+
+反过来，种子包含对角的 $(v,v)$，其中 $v\in K$。以 $(H,H^{-1})$ 共轭得到 $(\sigma v,\sigma^{-1}v)$，其中 $\sigma$ 循环置换三个非平凡元。后面这组与对角子群只在单位元相交，因为 $\sigma v=\sigma^{-1}v$ 要求 $\sigma^2v=v$。两组都在交换群 $K\times K$ 中，故一起生成全部 $16$ 对。再乘以中心对的三个幂即得上式所有 $48$ 对。两个镜像各有 $12$ 个单独可达的输出，商条件精确规定哪些可以在同一程序中共同到达。
+
+`CERT` 从同一个输入 $1$ 出发，§38.18 的地址 $(1,6,15,10,42)$ 分别单独制备出 $1,i,j,k,H$ 的射线。以这些带标签的射线及其镜像为种子，精确四元数遍历给出上述 $48$ 对。特别地，$K\times K$ 的每一对都精确可达，可在标量读数上得到一与零的完全分离。
 
 ## D.5.12 哪些四维射线目录确实需要第二次合成？ {#mirror-ou-ray-ternary-depth-classification}
 
-[哪些四维射线目录确实需要第二次合成？](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-ternary-depth-classification)
+`ARGUED` 固定有限个带标签的射线，并将重复射线合为一个顶点。比较这个目录与其指定的镜像，允许对已有制备执行三元运算并与原目录中的射线比较。若张成空间为四维且镜像属于不同的保定向等价类，那么一次运算足够，唯一的例外形状是**一条中心射线连向三条或四条彼此正交的叶射线**。在例外形状中恰需两次。这里的“连向”指实内积非零。
+
+先看不连通的图。镜像可分要求所有分量的秩均为偶数；因此只能有两个秩二分量。各从中选取一对有边相连的不同射线，两对分属正交子空间，合起来给出有匹配的基，一次运算足够。再看满秩连通图。对每条边取其端点张成的二维平面。若有两个平面只有零交点，它们的端点也给出有匹配的基。否则所有这些平面两两相交于非零向量。
+
+取两个不同平面，它们交于一条直线 $L$，共同张成三维空间 $E$。边平面的并张成四维，故还有一个不含于 $E$ 的边平面。它与上述两个平面的交线必相同，否则会被这两条交线张成并落入 $E$。因此它与 $E$ 相交恰为 $L$。同理，每个不含于 $E$ 的边平面都含 $L$；每个含于 $E$ 的边平面为了与外面的边平面相交，也必含 $L$。
+
+将 $L$ 以外的射线按它们与 $L$ 张成的平面分组。不同组之间的射线必正交，否则它们的边平面必须包含 $L$，两组便重合。由满秩可知至少有两个组，连通性遂要求 $L$ 本身是目录中的射线。若某组有两条不同射线，它们就张成包含 $L$ 的整个平面，其他组都将垂直于 $L$，与连通性矛盾。因此每组只含一条叶射线，且都与 $L$ 非正交。四维满秩要求有三条或四条这样的叶射线。把任三条叶射线用保定向变换送到 $1,i,j$，中心在这三个方向上的分量非零，其第四分量由满秩或第四条叶射线的非零重叠保证。上文的两次共轭合成遂给出严格正的分离量。保定向的四维坐标变换均可写成左右单位旋子作用，因而保三元运算和射影读数。
+
+`CERT` 作为有限复算，取全部 $12$ 条 Hurwitz 单位射线，四条来自坐标轴，八条来自模整体符号的半整数单位。逐一检查所有子集，满秩子集中有 $3410$ 个只需一次，$120$ 个恰需两次，另有 $3$ 个与其镜像保定向等价。
 
 ## D.5.13 成对零点的算术投影能否读出镜像符号？ {#mirror-ou-ray-rh-biased-comparison}
 
@@ -126,549 +214,436 @@ N^2|m/N-p_*|=\frac{|N^2-7j^2|}{2\sqrt7\,|1+\sqrt7 j/N|},\qquad |\Phi'_1(p_*)|=\f
 $$
 任何 $N^2 e_N$ 有界的子序列都要求最优分点趋于 $p_*$，故由分子至少为 $2$ 得下界。取 $N+j\sqrt7=(3+\sqrt7)(8+3\sqrt7)^k$，其范数恒为 $2$，两分量皆奇且 $j/N\to1/\sqrt7$，从而达到极限下界。`CERT` 第 $31$ 拍换向、共 $45$ 拍时，残差约为 $0.000339485$ 弧度。这个二次阶是特定拍数子序列的最优尺度。
 
-- <a id="mirror-s-arc-rational-clock-split"></a>[同一圆弧展度、端点与实验室总时能给出哪些随行钟读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
-- <a id="mirror-s-arc-fixed-clock-field"></a>[同一对端点的全部 S 弧能测出空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-fixed-clock-field)
-- <a id="mirror-s-arc-translated-clock-field"></a>[分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
-- <a id="mirror-s-arc-translated-orthogonal-response"></a>[平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
-- <a id="mirror-s-arc-reunion-gyroscope"></a>[两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
-- <a id="mirror-s-arc-proper-speed-budget"></a>[速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
-- <a id="mirror-s-arc-reunion-clock-field"></a>[只读重逢时的钟，沿途的哪一项区域差异会消失？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
-- <a id="mirror-s-arc-rindler-reunion"></a>[加速实验室中的两只钟何时给出不同的读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
-- <a id="mirror-s-arc-local-speed-reunion"></a>[沿途只维持当地静止观察者测得的恒速，怎样在同一事件对钟？](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
-- <a id="mirror-s-arc-two-speed-curvature"></a>[同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
-- <a id="mirror-s-arc-planar-tidal-clock"></a>[只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
-- <a id="mirror-s-arc-two-speed-all-radii"></a>[如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
-- <a id="mirror-s-arc-finite-radii-rms"></a>[只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
-- <a id="mirror-s-arc-finite-radii-hidden-lapse"></a>[在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
-- <a id="mirror-s-arc-absolute-ring-lapse"></a>[如果保留两个绝对钟面读数，是否还需要一系列半径？](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
-- <a id="mirror-s-arc-null-speed"></a>[能否在一个固定半径上找出让两路恰好等时的速度？](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
-- <a id="mirror-s-arc-rational-equatorial-budget"></a>[极小圆弧体的有理时间—空间分配，何时能由随行钟实际读出？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
-- <a id="mirror-s-arc-unmatched-clock-laws"></a>[丢掉逐条配对后，圆弧展度与走钟率还能检验同一组路线吗？](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
-- <a id="mirror-s-arc-sharp-velocity-dispersion"></a>[一条已配对的钟记录至少需要多少速度变化？](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
-- <a id="mirror-s-arc-unpaired-clock-confidence"></a>[计时有误差、两批样本数不等时，能以多大置信度检出不相容？](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
-- <a id="mirror-s-arc-three-preparation-measures"></a>[相同到达时刻能否确定观察者读到的钟率分布？](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
-- <a id="mirror-s-arc-preparation-threshold-spacing"></a>[两道不同的钟率阈值是否总能区分三种制备，间距又影响哪种误差？](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
-- <a id="mirror-s-arc-observer-window-lune"></a>[转动记忆窗、反转球面月牙和记录路径，会分别改变哪个读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-observer-window-lune)
-- <a id="mirror-s-arc-lune-gram-width"></a>[知道实 Gram 行列式和手性，还能否把窄月牙误判成宽月牙？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-lune-gram-width)
-- <a id="ou-memory-lune-assisted-fringes"></a>[只读记忆窗内的标记，还能测到月牙的相位吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-memory-lune-assisted-fringes)
-- <a id="mirror-s-arc-stationary-meridian-pin"></a>[相同到时与驻作用能否一起选出唯一经线？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-stationary-meridian-pin)
-- <a id="mirror-s-arc-unread-cut"></a>[终点只读一次，中途多作一次正交标记，什么条件能保证两种读数等价？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-unread-cut)
-- <a id="mirror-s-arc-ordered-luders-cuts"></a>[沿两条读出轴各切一次，互换次序能在终点看出来吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-ordered-luders-cuts)
-- <a id="mirror-s-arc-retained-clock-angle"></a>[观察者若把两次选择都记下来，能从记录中标定圆弧展度吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-retained-clock-angle)
-- <a id="mirror-s-arc-two-cut-transport"></a>[若两次切割之间存在未知输运，记录保留到哪一步才能区分旋转方向？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-transport)
-- <a id="mirror-s-arc-two-cut-affine-transport"></a>[中间装置也能重置状态时，怎样分清它传递的信息与自身偏置？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-two-cut-affine-transport)
-- <a id="mirror-s-arc-fractran-click-memory"></a>[整除门能生成给定的点击频率，连续两次点击会有怎样的关联？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-fractran-click-memory)
-- <a id="mirror-s-arc-hexagram-click-memory"></a>[只用六十四卦门改变旋子，一个九次点击的二十五拍周期需要多少记忆？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-hexagram-click-memory)
-- <a id="mirror-s-arc-rotor-finite-click-test"></a>[观察多少拍，能排除旋子只凭当前状态生成这条记录？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-rotor-finite-click-test)
-- <a id="mirror-s-arc-click-bit-errors"></a>[如果观察者会记错一位，排除无辅助记忆的门表还需要读多久？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-click-bit-errors)
-- <a id="mirror-s-arc-reunion-spin-fringe"></a>[等固有时的两条路线会产生多深的干涉条纹？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-reunion-spin-fringe)
-- <a id="mirror-s-arc-speed-permutation-spin"></a>[在同一条 S 导轨对调快段的位置，两只钟和矢量陀螺都能相同吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-s-arc-speed-permutation-spin)
-- <a id="mirror-native-cyclic-spin-clock"></a>[读数从门字的哪一拍开始，会改变干涉仪对输运次序的判断吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-spin-clock)
-- <a id="mirror-native-three-axis-clock-semigroup"></a>[若把一次与两次的等价要求放在不同长度的弧上，可以得到哪些连续的三轴读数？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-three-axis-clock-semigroup)
-- <a id="mirror-native-cyclic-corner-time"></a>[两种门词对所有输入的末端作用都相同，其较长路线的中点也能成为有限钟时的直角吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-cyclic-corner-time)
-- <a id="mirror-native-correlated-step-directions"></a>[两步共用一次方向选择时，什么条件能让同一观察者把它们读作一步？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-correlated-step-directions)
-- <a id="mirror-native-one-two-random-frames"></a>[只记录一个端点时重合的一步门和两步门，可以用一根坐标轴分辨吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-random-frames)
-- <a id="mirror-native-one-two-chiral-readout"></a>[同一个双侧输运若由一门或两门实现，哪一种相位测量还能看出差别？](ch03-s04-mirror-clock-resolution.md#clock-cut-native-one-two-chiral-readout)
-- <a id="mirror-native-three-axis-coherent-cut"></a>[两段正交弧与直达弧等时，在接缝读取一次路径标号，会改变末端概率吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-coherent-cut)
-- <a id="mirror-native-three-mode-prime-visibility"></a>[素数回声能区分谱相位平均和中点记录吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-prime-visibility)
-- <a id="mirror-native-three-mode-joint-phase"></a>[同一轮内的两枚探针能确定剩余的三者全共享比例吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-joint-phase)
-- <a id="mirror-native-three-mode-partition-visibility"></a>[若每种分组的可见度都未知，要用几枚探针才能确定共享比例？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-partition-visibility)
-- <a id="mirror-native-three-mode-dictionary-tags"></a>[若不同抽取可以相关，观测到相同纵坐标就能确认它们共用一次抽取吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-mode-dictionary-tags)
-- <a id="mirror-native-paired-heights-at-log-four"></a>[在素数幂延迟上，至少保留几对零点才能辨认共享分组？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-paired-heights-at-log-four)
-- <a id="mirror-native-prime-four-independent-drift"></a>[两间实验室各自选择截断高度，还能用同一个概率阈值吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-prime-four-independent-drift)
-- <a id="mirror-native-two-delay-prime-four"></a>[同一组设置上的两个素数幂回声，能用不同观测切片分开吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-two-delay-prime-four)
-- <a id="mirror-native-prime-four-square-readout"></a>[有限组延迟设置能检出分离出来的回声吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-prime-four-square-readout)
-- <a id="mirror-native-fixed-budget-sharing"></a>[固定总延迟时能读出哪些标号共享关系？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-fixed-budget-sharing)
-- <a id="mirror-native-fixed-budget-visibility"></a>[同一总延迟能否校准未知可见度？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-fixed-budget-visibility)
-- <a id="mirror-native-unordered-delay-splits"></a>[若可按任意顺序寻址源标号，至少要调几种钟时拆分？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-unordered-delay-splits)
-- <a id="mirror-native-cutoff-mixture-collision"></a>[固定总预算的四个概率能否分清谱截断变化与共享概率变化？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-cutoff-mixture-collision)
-- <a id="mirror-native-cutoff-swap-calibration"></a>[截断高度和可见度都未知时，还能辨认哪种不对称性？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-cutoff-swap-calibration)
-- <a id="mirror-native-adjacent-cutoff-resolution"></a>[分辨高处两个相邻截断要付出多少采样代价？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-adjacent-cutoff-resolution)
-- <a id="mirror-native-randomized-cutoff-drift"></a>[探测器有漂移时能否区分七对与八对截断？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-randomized-cutoff-drift)
-- <a id="mirror-native-sequential-cutoff-stopping"></a>[随机截断检验何时可以提前停止？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-sequential-cutoff-stopping)
-- <a id="mirror-native-tetra-record-phase-threshold"></a>[同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-tetra-record-phase-threshold)
-- <a id="mirror-native-three-record-phase-mixtures"></a>[即使读到了三条路径的全部记录内积，仅凭一次接缝前后的路径测量，能断定是哪种机制产生了它们吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-record-phase-mixtures)
-- <a id="mirror-equator-acceleration-limited-clock"></a>[一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-equator-acceleration-limited-clock)
-- <a id="mirror-equator-bounded-clock-range"></a>[在同样的加速度与赤道预算内，旅钟能读出哪些固有时？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-equator-bounded-clock-range)
-- <a id="mirror-right-rail-equal-clock-threshold"></a>[同一时刻抵达，直达钟与直角折线钟要等多久才可能同读？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-right-rail-equal-clock-threshold)
-- <a id="mirror-right-rail-midtime-clock-rate"></a>[在直达钟和折线钟首次能同读时，另读一次中途的钟能分清路线吗？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-right-rail-midtime-clock-rate)
-### D.5.13.1 四面体路径记录及其判别 {#mirror-tetrahedral-path-discrimination}
+<a id="mirror-s-arc-rational-clock-split"></a>
 
-从[四路见证](#mirror-native-four-path-phase-witness)出发，[三相位可见度阈值](#mirror-tetra-three-phase-threshold)和[可行混合](#mirror-tetra-native-mask-weights)刻画哪些标量相位制备可以重现这些记录。要在实验中区分制备，可把[单次通过](#mirror-tetra-single-use-distance)与[重复二元读出](#mirror-tetra-repeated-binary-readout)相比较。
+[同一圆弧展度、端点与实验室总时能给出哪些随行钟读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-clock-split)
 
-[两个原生方向首次进入同一窗口](#mirror-native-first-overlapping-slices)给出观察窗的宽度。固定窗口后，可比较[每拍都作切口](#mirror-native-sixfold-projection-transport)与[保留全部试次并丢弃中途记录](#mirror-native-sixbeat-unread-all-trials)的读数。
+<a id="mirror-s-arc-fixed-clock-field"></a>
 
-- <a id="mirror-native-four-path-phase-witness"></a>[增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-four-path-phase-witness)
-- <a id="mirror-native-three-axis-record-tomography"></a>[两段演化结束后，若返回原端口的概率为 $11/27$，能据此判定观察者在中点保存了路径标号吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-axis-record-tomography)
-- <a id="mirror-tetra-three-phase-threshold"></a>[如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-three-phase-threshold)
-- <a id="mirror-tetra-single-use-distance"></a>[只让四条路径经过一次接缝，能以多大把握认出四面体记录？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-single-use-distance)
-- <a id="mirror-tetra-native-mask-weights"></a>[四条等时路径的相位读数达到标量上界时，还剩多少种解释？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-native-mask-weights)
-- <a id="mirror-native-first-overlapping-slices"></a>[记忆窗容许多大的正交残差，才会把两种原生方向都收进来？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-first-overlapping-slices)
-- <a id="mirror-tetra-repeated-binary-readout"></a>[一次合束的判别优势很小，重复试验要几次才能把平均误判率压到百分之一？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-tetra-repeated-binary-readout)
-- <a id="mirror-native-fiber-slice-phase-threshold"></a>[从同一组旋子沿不同虚轴切出相位圆，哪一刀能复现更高的四路径可见度？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-fiber-slice-phase-threshold)
-- <a id="mirror-native-sixfold-projection-transport"></a>[同一串卦门回到恒等时，途中每拍都用记忆窗切一次，末端也会回到原方向吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-sixfold-projection-transport)
-- <a id="mirror-native-sixbeat-unread-all-trials"></a>[中途确实测量，但保留所有试次、忽略所有中途结果，末端还能看出切割时机吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-sixbeat-unread-all-trials)
-- <a id="mirror-native-one-two-cut-transport"></a>[在闭合卦门字途中切一次或两次，怎样判定两种切法是否等价？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-one-two-cut-transport)
-- <a id="mirror-sixbeat-one-bit-memory"></a>[若观察者到最后一段开始时只能留下一个比特，应该记住什么？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-sixbeat-one-bit-memory)
-- <a id="mirror-native-luders-gate-process-test"></a>[原生门的随机组合能模拟未读的记忆切割吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-luders-gate-process-test)
-- <a id="mirror-sixbeat-infer-hidden-cuts"></a>[如果中途两次测量有时没有启用，末端统计能恢复开关的联合分布吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-sixbeat-infer-hidden-cuts)
-- <a id="mirror-native-cut-most-sensitive-axis"></a>[观察者把记忆轴转到哪里，三个出口最容易分清切割与随机门词？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-native-cut-most-sensitive-axis)
-- <a id="mirror-sixbeat-optimal-final-port"></a>[在同一六拍实验中，换一台更复杂的末端仪器，还能提高区分两种切割时序的把握吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-sixbeat-optimal-final-port)
-- <a id="mirror-minimal-arc-clock-transverse-excursion"></a>[只读重逢时的钟，能否限制去程在每个时刻偏离直线多远？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-minimal-arc-clock-transverse-excursion)
-- <a id="mirror-sixbeat-minimal-quantum-memory"></a>[把一位中途记忆换成可取任意方向的量子比特，能提高六拍时序的辨认率吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-sixbeat-minimal-quantum-memory)
-- <a id="mirror-sixbeat-loss-reveals-qubit-advantage"></a>[若末端装置常常漏掉窗外信号，经典一位与量子比特还会同样有效吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-sixbeat-loss-reveals-qubit-advantage)
-- <a id="mirror-minimal-arc-composable-camera-slices"></a>[两张各自符合端点钟的照片，能否来自同一条路线？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-composable-camera-slices)
-- <a id="mirror-minimal-arc-simultaneous-peak-radii"></a>[一条路线能在两个时标上同时达到各自的最大绕行半径吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-simultaneous-peak-radii)
-- <a id="mirror-minimal-arc-camera-quarter-power"></a>[相机的微小位置误差会把推算的钟时上界改变多少？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-camera-quarter-power)
-- <a id="mirror-minimal-arc-clock-compatibility-overlap"></a>[一对方向共用同一钟预算，就能把它们的相干重叠记作一吗？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-clock-compatibility-overlap)
-- <a id="mirror-minimal-arc-sampled-right-turn-defect"></a>[把两段正交位移直连成一步，会怎样改变重逢钟的允许范围？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-sampled-right-turn-defect)
-- <a id="mirror-minimal-arc-camera-radius-exclusion"></a>[相机位置要有多准，两张照片与端点钟的冲突才仍可判定？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-camera-radius-exclusion)
-- <a id="mirror-minimal-arc-four-marker-loop-phase"></a>[四次相邻方向的条纹测量，能给闭环相位设下界吗？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-four-marker-loop-phase)
-- <a id="mirror-minimal-arc-rh-spectral-marker-loop"></a>[给四个方向接上同一套零点频谱，改动观测延迟能否翻转闭环相位？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-rh-spectral-marker-loop)
-- <a id="mirror-minimal-arc-rh-spectral-loop-errors"></a>[若四个延迟各有误差，零点谱中还混入少量不对称频率，两种闭环仍能区分吗？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-rh-spectral-loop-errors)
-- <a id="mirror-minimal-arc-sharp-spectral-staircase"></a>[四方向都已标定时，任意调节共同频谱，能把闭环实部翻到多大？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-sharp-spectral-staircase)
-- <a id="mirror-minimal-arc-closed-lag-moment-disk"></a>[再测一个三角闭环，能否判断几个延迟读数是否来自同一套频谱？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-closed-lag-moment-disk)
-- <a id="mirror-minimal-arc-rh-clock-rank-resolution"></a>[一个采样间距能同时显出闭环翻号和四个线性独立的钟态吗？](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-comparison-minimal-arc-rh-clock-rank-resolution)
-- <a id="mirror-native-one-two-random-channel"></a>[随机抽一次卦门和独立抽两次，哪些观测能分清？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-one-two-random-channel)
-- <a id="mirror-native-one-two-fixed-word-two-probes"></a>[若同一隐藏门字能用两次，还能辨别它由几条指令组成吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-one-two-fixed-word-two-probes)
-- <a id="mirror-native-optimal-two-query-word-length"></a>[能否给两个探针联合选择输入，提取隐藏字长留下的全部信息？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-optimal-two-query-word-length)
-- <a id="mirror-native-three-uses-projective-rotation"></a>[若要读出隐藏门字实施的整个射影旋转，最少需要几次调用？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-three-uses-projective-rotation)
-- <a id="mirror-native-estimate-word-reuse"></a>[装置偶尔重新抽门时，能把复用频率和字长混合分开量出吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-estimate-word-reuse)
-- <a id="mirror-native-singlet-redraw-comparison"></a>[两次抽门可以任意相关时，能以多大把握检出旋转已经改变？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-singlet-redraw-comparison)
-- <a id="mirror-native-indistinguishable-redraw-populations"></a>[若把每个槽能做的一次读出都用上，实际改变率的区间还能缩小多少？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-indistinguishable-redraw-populations)
-- <a id="mirror-native-unbiased-equal-rotation-rate"></a>[能否不用预设抽门分布，直接估计两旋转相等的比例？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-unbiased-equal-rotation-rate)
-- <a id="mirror-native-six-uses-certain-equality"></a>[要在本次试验中确证两条门字实现同一旋转，最少要调用几次？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-six-uses-certain-equality)
-- <a id="mirror-native-rh-spectral-gate-score"></a>[两次零点谐波读数能否检验一条相位路径是否仍符合原生旋子的离散重叠值？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-rh-spectral-gate-score)
-- <a id="mirror-native-four-uses-overlap-alphabet"></a>[怎样判定一组未知相位路径是否全都符合三个原生重叠值？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-four-uses-overlap-alphabet)
-- <a id="mirror-native-body-axis-shared-frame"></a>[几条只差观测方向的三分之一转路径，何时可以用同一套原生门解释？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-body-axis-shared-frame)
-- <a id="mirror-native-three-uses-hurwitz-membership"></a>[在已经标定的旋子坐标系内，怎样检验未知输运是否落在原生门集合中？](ch03-s04-norm-thirty-ray-contrast.md#hub-word-native-three-uses-hurwitz-membership)
-- <a id="mirror-native-choi-prime-harmonics"></a>[三次旋子调用的告警概率在哪里读到素数幂？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-choi-prime-harmonics)
-- <a id="mirror-native-choi-selecting-harmonics"></a>[一根轴能消去哪几次谐波，怎样读出一次谐波？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-choi-selecting-harmonics)
-- <a id="mirror-native-choi-fixed-delay-optimum"></a>[在同一延迟用线性组合恢复基频，最坏误差最小是多少？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-choi-fixed-delay-optimum)
-- <a id="mirror-native-complete-common-frame"></a>[半转与三分之一转混在同一份记录时，如何为两手选择一个共同的观测架？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-complete-common-frame)
-- <a id="mirror-native-acute-triple-frame-distance"></a>[要把逐对相容的三根轴放进同一个原生坐标架，至少要改动多少观测值？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-acute-triple-frame-distance)
-- <a id="mirror-native-cyclic-test-three-path-frames"></a>[观察者能否在没有绝对方向参考时读出三条路径共用坐标架的障碍？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-cyclic-test-three-path-frames)
-- <a id="mirror-three-axis-helstrom"></a>[固定原有三个探针时，怎样用三次调用最准确地判别轴的循环积？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-three-axis-helstrom)
-- <a id="mirror-native-redrawn-frame-three-path-law"></a>[三条路径没有始终共用同一个观测架时，三个联合读数还能认出内在的三轴关系吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-probe-native-redrawn-frame-three-path-law)
-- <a id="mirror-three-axis-serial-bell-return"></a>[让同一个自旋走完三条路径，终点能读出三轴的共同坐标架吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-serial-bell-return)
-- <a id="mirror-three-axis-adaptive-success"></a>[在三次调用之间控制探针，能把串联自旋读出的成功率提高多少？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-adaptive-success)
-- <a id="mirror-three-axis-parallel-success"></a>[把三个并行输入纠缠起来，能否达到串联探针的识别率？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-parallel-success)
-- <a id="mirror-three-axis-two-stages"></a>[若只在两批门之间控制一次，应把两个并行门放在前还是放在后？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-two-stages)
-- <a id="mirror-serial-bell-prime-aliases"></a>[素数幂重叠能否消除或反转串联 Bell 概率差的斜率跳变？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-prime-aliases)
-- <a id="mirror-serial-bell-spectrum-inversion"></a>[串联 Bell 概率差能否确定原来的零点余弦均值？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-spectrum-inversion)
-- <a id="mirror-serial-bell-three-prime-readings"></a>[有限延迟的测量能否区分向上跳变、向下跳变和零跳变？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-serial-bell-three-prime-readings)
-- <a id="mirror-three-axis-four-call-frame-calibration"></a>[能否用样品自身判定三条路径有多少次共用坐标架？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-four-call-frame-calibration)
-- <a id="mirror-three-axis-rare-frame-sample-cost"></a>[三路共架的比例很小时，判定内在三轴关系要观察多少轮？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-rare-frame-sample-cost)
-- <a id="mirror-three-axis-fixed-trial-frame-sign"></a>[若实验必须在预定轮数内结束，三种探针该各做多少次？](ch03-s04-norm-thirty-ray-contrast.md#hub-protocol-three-axis-fixed-trial-frame-sign)
-- <a id="mirror-native-parallel-angle-comparator"></a>[两段短弧的先后次序只产生很小的相对转角时，观察者能否确定地分辨它们？](ch03-s04-norm-thirty-ray-contrast.md#hub-sequence-native-parallel-angle-comparator)
-- <a id="mirror-singlet-fejer-harmonic-difference"></a>[同一延迟下，相邻的单态自旋阶数能恢复哪一项零点谐波？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-fejer-harmonic-difference)
-- <a id="mirror-singlet-positive-law-minimax"></a>[相位概率律的正性或非线性处理，能否改善同一延迟的最坏误差？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-positive-law-minimax)
-- <a id="mirror-singlet-fejer-prime-scaling"></a>[提高自旋阶数并缩短每次调用的延迟，素数幂折点怎样变化？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-singlet-fejer-prime-scaling)
+[同一对端点的全部 S 弧能测出空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-fixed-clock-field)
 
-<a id="mirror-singlet-first-zero-resonance"></a>
+<a id="mirror-s-arc-translated-clock-field"></a>
 
-**高阶单态能否在不限定纵坐标之比的条件下分辨零点共振？** `ARGUED` 令 $d=N+1$。围绕固定非零延迟 $s_*$ 取 $s=s_*+x/d$。每个纵坐标的回返概率为 $\{\sin(d s\gamma/2)/(d\sin(s\gamma/2))\}^2$，可去奇点处取连续值。若 $s_*\gamma\notin2\pi\mathbb Z$，其极限为零。若 $s_*\gamma\in2\pi\mathbb Z$，其极限为 $\operatorname{sinc}^2(x\gamma/2)$，其中 $\operatorname{sinc}(t)=\sin(t)/t$、$\operatorname{sinc}(0)=1$。概率由一控制，故总体极限等于在全部共振纵坐标上对后一曲线积分。取 $s_*=2\pi/\gamma_1$ 时，中心 $x=0$ 至少保留第一对带符号零点的质量。在 $x=s_*$ 处，每个共振纵坐标都是 $\gamma_1$ 的非零整数倍，因此回返极限全为零。尾部即使有额外共振高度，这个比较仍然成立。[单态回返与谱权重](#mirror-singlet-fejer-harmonic-difference)
+[分点、半径和朝向都固定，只平移圆弧体，能辨认空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-clock-field)
 
-`CERT` 有限阶的两种设置可直接用表值 $\widehat\gamma_1=14.134725142$。取 $N=4095$、$s_0=2\pi/\widehat\gamma_1$、$s_1=(1+1/4096)s_0$。对全泊松零点律，中心回返概率大于 $0.21587$，第二处回返概率小于 $0.00592$。这两个总体概率界使用所给的延迟值。复算时，对表列前 $10142$ 个正纵坐标各取半径 $3\cdot10^{-9}$ 的区间，并用 $\inf Z_{10142}\le Z<0.04614$。在中心只计第一对，令 $y=\pi(\gamma_1/\widehat\gamma_1-1)$，由小自变量的正弦界，其条件回返概率至少为 $(1-(dy)^2/6)^2$。在第二处，其回返概率恰为 $\{\sin((d+1)y)/(d\sin(\pi/d+(1+1/d)y))\}^2$。对其余表列零点对，取上界 $\min\{1,1/(d^2\sin^2(s_1\gamma/2))\}$，分母区间含零时取一。按权重求和，加上遗漏分子的上界 $0.04614-\inf Z_{10142}$，再除以 $\inf Z_{10142}$。有限阶的这个比较已将表值标定误差计入。[纵坐标表](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [全谱质量界](#mirror-native-paired-heights-at-log-four)
+<a id="mirror-s-arc-translated-orthogonal-response"></a>
 
-<a id="mirror-native-third-turn-order-reference"></a>
+[平移同一圆弧体时，再把装置转一个直角能改善哪些钟场读数？](ch03-s04-mirror-clock-resolution.md#clock-field-translated-orthogonal-response)
 
-[同一对原生门先后对调，终点何时能读出拼接次序？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-native-third-turn-order-reference)
+<a id="mirror-s-arc-reunion-gyroscope"></a>
 
-<a id="mirror-native-order-class-bit-reference"></a>
+[两只钟走不同的太极弧，能否以相同速度重逢、读数相同，而携带的陀螺相差一个直角？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-gyroscope)
 
-[若观察者多记一比特，能把反序检出率提高多少？](ch03-s04-norm-thirty-ray-contrast.md#hub-test-native-order-class-bit-reference)
+<a id="mirror-s-arc-proper-speed-budget"></a>
 
-<a id="mirror-inverse-leg-calibrates-order"></a>
+[速度方差能将太极回路的固有时亏量夹得多紧？](ch03-s04-mirror-clock-resolution.md#clock-field-proper-speed-budget)
 
-### 两条轴都藏起来，怎样标定交换次序的差异？
+<a id="mirror-s-arc-reunion-clock-field"></a>
 
-[推导与观测步骤](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-inverse-leg-calibrates-order)
+[只读重逢时的钟，沿途的哪一项区域差异会消失？](ch03-s04-mirror-clock-resolution.md#clock-field-reunion-clock-field)
 
-<a id="mirror-inverse-leg-prime-diagonals"></a>
+<a id="mirror-s-arc-rindler-reunion"></a>
 
-[两段弧的延迟共享一个带符号零点时，哪些素数幂可以读出？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-inverse-leg-prime-diagonals)
+[加速实验室中的两只钟何时给出不同的读数？](ch03-s04-mirror-clock-resolution.md#clock-field-rindler-reunion)
 
-<a id="mirror-two-delay-shifted-prime-crossing"></a>
+<a id="mirror-s-arc-local-speed-reunion"></a>
 
-[两族斜线相交时，能否分开测出两个跳变？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-shifted-prime-crossing)
+[沿途只维持当地静止观察者测得的恒速，怎样在同一事件对钟？](ch03-s04-mirror-clock-resolution.md#clock-field-local-speed-reunion)
 
-<a id="mirror-two-delay-prime-noncancellation"></a>
+<a id="mirror-s-arc-two-speed-curvature"></a>
 
-[在内部素数幂交点，未平移的两个贡献能否严格抵消？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-prime-noncancellation)
+[同一套圆弧导轨用两个速率各走一遍，怎样区分实验室加速度与潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-curvature)
 
-<a id="mirror-two-delay-neighbor-prime-resolution"></a>
+<a id="mirror-s-arc-planar-tidal-clock"></a>
 
-[只测有限零点目录时，两个已知素数幂位置可以靠多近？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-neighbor-prime-resolution)
+[只有一个速率时，旋转导轨和保留中途读数能否辨认潮汐曲率？](ch03-s04-mirror-clock-resolution.md#clock-field-planar-tidal-clock)
 
-<a id="mirror-two-delay-primes-thirty-one-thirty-two"></a>
+<a id="mirror-s-arc-two-speed-all-radii"></a>
 
-[有限零点目录能否分开相邻的 $31$ 与 $32=2^5$？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-primes-thirty-one-thirty-two)
+[如果一缩再缩，每次两路都等时，何时能断定整个截面的钟速相同？](ch03-s04-mirror-clock-resolution.md#clock-field-two-speed-all-radii)
 
-<a id="mirror-two-delay-common-reference-height"></a>
+<a id="mirror-s-arc-finite-radii-rms"></a>
 
-[两窗共用同一参考，所需的截断高度可以降低多少？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-two-delay-two-delay-common-reference-height)
+[只做有限次缩弧，而且每次读钟都有误差，还能约束空间钟速吗？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-rms)
 
-<a id="mirror-two-delay-unknown-prime-brackets"></a>
+<a id="mirror-s-arc-finite-radii-hidden-lapse"></a>
 
-[窗口中心偏离素数幂时，要在哪里再读两次？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-locate-two-delay-unknown-prime-brackets)
+[在任意有限组半径上，两种速率都精确等时，能否排除光滑的非恒定钟场？](ch03-s04-mirror-clock-resolution.md#clock-field-finite-radii-hidden-lapse)
 
-<a id="mirror-two-delay-unknown-prime-grid"></a>
+<a id="mirror-s-arc-absolute-ring-lapse"></a>
 
-[事先不知道两个位置之间的间隔在哪里，怎样从一列窗口中找到它们？](ch03-s04-s04-prime-frequency-clock-filters.md#filter-locate-two-delay-unknown-prime-grid)
+[如果保留两个绝对钟面读数，是否还需要一系列半径？](ch03-s04-mirror-clock-resolution.md#clock-field-absolute-ring-lapse)
 
-<a id="mirror-two-delay-single-arithmetic-window"></a>
+<a id="mirror-s-arc-null-speed"></a>
 
-**如果素数幂的强度已标定，一处窗口能辨认哪个子集产生了响应吗？** `ARGUED` 取有限候选表，每个 $n=p^k$ 至多出现一次。开启时强度取 $\log p/\sqrt n$，其余已知项从净信号中扣除。对这份候选表，假定仪器可用的扫描范围容许某个中心 $c<\min\log n$、半宽 $h>0$ 和整数 $L>\max n^2$ 满足 $e^{2(c+h)}=L+\sqrt[3]{2}=:D$。整个信号窗口和每个所需的空参考带都须在可测范围内，并满足[时序条件](#mirror-two-delay-neighbor-prime-resolution)。于是每个候选均有 $c<\log n<c+h$。把一处校正读数乘以已知因子 $2e^{c+h}\sinh h$，得到
+[能否在一个固定半径上找出让两路恰好等时的速度？](ch03-s04-mirror-clock-resolution.md#clock-field-null-speed)
+
+<a id="mirror-s-arc-rational-equatorial-budget"></a>
+
+[极小圆弧体的有理时间—空间分配，何时能由随行钟实际读出？](ch03-s04-mirror-clock-resolution.md#clock-field-rational-equatorial-budget)
+
+<a id="mirror-s-arc-unmatched-clock-laws"></a>
+
+[丢掉逐条配对后，圆弧展度与走钟率还能检验同一组路线吗？](ch03-s04-mirror-clock-resolution.md#clock-field-unmatched-clock-laws)
+
+<a id="mirror-s-arc-sharp-velocity-dispersion"></a>
+
+[一条已配对的钟记录至少需要多少速度变化？](ch03-s04-mirror-clock-resolution.md#clock-field-sharp-velocity-dispersion)
+
+<a id="mirror-s-arc-unpaired-clock-confidence"></a>
+
+[计时有误差、两批样本数不等时，能以多大置信度检出不相容？](ch03-s04-mirror-clock-resolution.md#clock-field-unpaired-clock-confidence)
+
+<a id="mirror-s-arc-three-preparation-measures"></a>
+
+[相同到达时刻能否确定观察者读到的钟率分布？](ch03-s04-mirror-clock-resolution.md#clock-field-three-preparation-measures)
+
+<a id="mirror-s-arc-preparation-threshold-spacing"></a>
+
+[两道不同的钟率阈值是否总能区分三种制备，间距又影响哪种误差？](ch03-s04-mirror-clock-resolution.md#clock-field-preparation-threshold-spacing)
+
+<a id="mirror-s-arc-observer-window-lune"></a>
+
+**转动记忆窗、反转球面月牙和记录路径，会分别改变哪个读数？** `MODEL` 取[有理预算](#mirror-s-arc-rational-equatorial-budget)在 $\nu=1/2$ 的单位向量 $u=(3/5,4/5)$。以单位向量 $m$ 张成的直线作为欧氏记忆窗，记录平方投影 $|\langle u,m\rangle|^2$ 和正交残差。取 $m=(1,0)$ 得 $(9/25,16/25)$，改取 $m=(4/5,3/5)$ 得 $(576/625,49/625)$。两组之和均为一；同一条世界线的固有时在这个只改动读出方向的操作下保持原值。把投影标定为时钟仍需指定上节的物理协议。
+
+`ARGUED` 在另一项角度实验中，取单位布洛赫球北极 $p$、赤道点 $a=(1,0,0)$ 与 $b=(\cos\phi,\sin\phi,0)$。对 $-\pi<\phi<\pi$，实格拉姆行列式为 $\sin^2\phi$，而对 $P_s=(I+s\cdot\sigma)/2$ 的有序巴格曼量 $\operatorname{tr}(P_pP_aP_b)=(1+\cos\phi+i\sin\phi)/4$，其辐角为 $\phi/2$。从北极沿经过 $a$ 的经线走到南极，经 $b$ 返回北极，则两经线月牙的有向立体角为 $2\phi$；按正本征自旋沿场方向绝热输运的约定，贝里相位为 $-\phi$ 模 $2\pi$。当 $\phi=\pm\pi/2$ 时，实格拉姆行列式同为一，而定向的月牙相位相反。前一个巴格曼量含三个投影，后一个闭路由两条经过不同赤道点的经线构成。[贝里原文](https://doi.org/10.1098/rspa.1984.0023)
+
+<a id="mirror-s-arc-lune-gram-width"></a>
+
+**知道实 Gram 行列式和手性，还能否把窄月牙误判成宽月牙？** `MODEL / ARGUED` 在[两经线月牙](#mirror-s-arc-observer-window-lune)中，取北极 $p=(0,0,1)$、第一条经线的赤道点 $a=(1,0,0)$ 和第二条的赤道点 $b=(\cos\phi,\sin\phi,0)$。三向量的实 Gram 行列式为 $g=\sin^2\phi$。即使知道手性 $\chi=\operatorname{sgn}[p\cdot(a\times b)]$，在 $0<g<1$ 时仍有两个宽度。再取实 Gram 矩阵的有符号元素 $c=a\cdot b$，主值便为 $\phi=\operatorname{atan2}(\chi\sqrt g,c)$，有向立体角为 $2\phi$。对 $P_s=(I+s\cdot\sigma)/2$，按 $p,a,-p,b$ 顺序的四点 Bargmann 积为 $\operatorname{tr}(P_pP_aP_{-p}P_b)=(\cos\phi+i\sin\phi)/4$。包含南北两极的三点迹因 $P_pP_{-p}=0$ 与迹的循环性而为零。此四点积的辐角为 $+\phi$，沿上述定向绝热输运正本征态的 Berry 相位为 $-\phi\bmod 2\pi$。[Berry 的绝热几何相位](https://doi.org/10.1098/rspa.1984.0023)
+
+`CERT` 取 $b_\pm=(\pm3/5,4/5,0)$。两者均有 $g=16/25$ 且手性为正，宽度却为 $\arctan(4/3)$ 与 $\pi-\arctan(4/3)$。若能制备赤道标记的纯态 $P_{b_\pm}$，沿 $a$ 的一个二值测量设置给出 $P_a$ 点击概率 $4/5$ 或 $1/5$。若对概率的确定误差有上界 $e$，则 $e<3/10$ 能对全部容许误差区分二者，在 $e=3/10$ 时读数 $1/2$ 对两者均可出现。
+
+若未知标记态以相等先验概率选定一次，并给出它的 $N$ 个相同纯态副本，则可求出将平均误判率控制在 $1\%$ 以内的最少副本数。两态重叠平方为 $\operatorname{tr}(P_{b_+}P_{b_-})=16/25$。允许任意测量时，在两个乘积态张成的平面上对角化等先验的密度矩阵差，得到最小错误概率 $[1-\sqrt{1-(16/25)^N}]/2$。它在 $N=7$ 时约为 $0.011119$，在 $N=8$ 时约为 $0.007087$。若每个副本均沿固定 $a$ 轴测量，用多数票并在平票时等概率决定，错误率为误读概率 $1/5$ 的二项上尾，另加平票概率的一半。它在 $N=11,12$ 时约为 $0.011654$，到 $N=13$ 首次小于 $0.01$。这些预算描述赤道标记态的识别。[Acín 等，多副本纯态判别](https://doi.org/10.1103/PhysRevA.71.032338)
+
+若让两路等振幅入射，并与归一化标记态 $m_1,m_2$ 关联，记 $d=\langle m_1|m_2\rangle$，相对相位 $\Delta$ 包含可调参考相位。平衡合束器给两个端口的概率 $(1\pm\operatorname{Re}(d e^{i\Delta}))/2$。标记正交时，忽略标记的读者在两个端口各读到一半；标记相同时可扫出完整条纹。移去末端合束器，两个探测器分别读各臂的探测概率，平衡入射时也各为一半。观察者选择读出基底、记录哪一臂、以及在经典规则表中选择首个可执行门，是三种可独立规定的操作。[惠勒延迟选择的实验实现](https://arxiv.org/abs/quant-ph/0610241)
+
+<a id="ou-memory-lune-assisted-fringes"></a>
+
+**只读记忆窗内的标记，还能测到月牙的相位吗？** `MODEL` 沿用[月牙干涉实验](#mirror-s-arc-observer-window-lune)，使两臂有相等的钟时预算和相等的振幅。在路径 $j=0,1$ 上分别制备归一化纯标记 $\psi_j$，标记分为可测记忆 $M$ 和遗漏的环境 $E$，两者均取有限维。直接扫描参考相位时，条纹可见度是 $V_0=|\langle\psi_0|\psi_1\rangle|$。若改用完整标记猜路，等先验下最优单份成功率为 $(1+\sqrt{1-V_0^2})/2$，可由两标记投影之差的正、负谱空间测得。[纯标记重叠与可分辨度的冻结恒等式](lean:D5/S3/Quantum/PureState/RecordCoherenceComplementarity.pure_record_distinguishability_coherence_complementarity) · [Watrous，第 3 章](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+`ARGUED` 先取分别归一化的局部态 $m_j,e_j$ 和乘积标记 $\psi_j=m_j\otimes e_j$。在 $M$ 上测量，对每个结果分别校准参考相位，再汇合全部计数。可恢复的最大可见度为 $|\langle e_0|e_1\rangle|$。对任一测量效应 $F_k$，该结果的概率乘以其可见度等于 $|\langle e_0|e_1\rangle|\,|\langle m_0|F_k|m_1\rangle|$。柯西–施瓦茨不等式和 $\sum_kF_k=I$ 给出第二因子的和至多为一。在两个记忆标记张成的二维空间内，取其投影之差的正交本征基 $u,v$，再用 $(u\pm v)/\sqrt2$ 测量。两条路径在每个结果上的概率相同，故取到上界。若两记忆标记共线，直接扫描已取到上界。
+
+取 $m_0,m_1$ 正交，$e_0=(1,0)$、$e_1=(3/5,4/5)$。不读记忆时两个端口各占一半。绝热输运自旋正本征态，补偿两臂动力学相位和仪器相位之差，平衡地相干合束。两个方向共用同一套按记忆结果校准的相位修正。将参考相位设为 $\pi/2$，让两臂相对相位为 $\pi/2-\phi$。月牙方向 $\phi=+\pi/2$ 和 $-\pi/2$ 在理想正端口的概率分别为 $4/5$ 和 $1/5$。若遗漏标记正交，处理 $M$ 的任何结果都无法恢复对比度。
+
+对于纠缠标记，令 $X=\operatorname{Tr}_E|\psi_1\rangle\langle\psi_0|$、$\rho_j^E=\operatorname{Tr}_M|\psi_j\rangle\langle\psi_j|$。同一实验的最优平均可见度是 $\|X\|_1=\|\sqrt{\rho_0^E}\sqrt{\rho_1^E}\|_1$，右端为未平方的保真度。给每个结果选择相位 $|z_k|=1$ 后，$\sum_k z_k F_k$ 的算子范数至多为一，这由测量效应的柯西–施瓦茨不等式得到。因此校准后的总对比度至多为 $\|X\|_1$。取使 $|\operatorname{tr}(UX)|=\|X\|_1$ 的酉算子 $U$，测量其谱投影便取等。乌尔曼定理将这个最优酉重叠写成遗漏标记的保真度。[Miatto 等，式 (3)–(6)](https://doi.org/10.1103/PhysRevA.92.062331) · [Watrous，定理 3.22](https://cs.uwaterloo.ca/~watrous/TQI/)
+
+<a id="mirror-s-arc-stationary-meridian-pin"></a>
+
+**相同到时与驻作用能否一起选出唯一经线？** `MODEL` 取单位球、给定运行时间 $T>0$ 和转动惯量 $I>0$，作用量为 $S[n]=(I/2)\int_0^T|\dot n|^2dt$。从北极到南极，令 $a=m\pi/T$，其中 $m$ 为正奇数。每个方位 $\phi$ 的大圆轨迹 $n_\phi(t)=(\sin(at)\cos\phi,\sin(at)\sin\phi,\cos(at))$ 都满足 $\ddot n_\phi=-a^2n_\phi$，故对于固定端点的切向变分，作用量的一阶变分为零。其作用为 $S_m=I m^2\pi^2/(2T)$。同一 $m$ 的所有方位等作用，而同一到时也容许作用为最短弧九倍的 $m=3$ 驻径。
+
+`ARGUED` 令 $e_\phi=(-\sin\phi,\cos\phi,0)$，对 $f(0)=f(T)=0$ 作球面横向扰动 $n_\epsilon=\cos(\epsilon f)n_\phi+\sin(\epsilon f)e_\phi$。直接计算给出 $|\dot n_\epsilon|^2=a^2\cos^2(\epsilon f)+\epsilon^2\dot f^2$。二阶变分与正弦模 $f_k(t)=\sin(k\pi t/T)$ 的本征值为
 $$
- \sum_{n=p^k\ {\rm on}} \log p\, (D n^{-3/2}-n^{1/2}).
+S''(0)=I\int_0^T(\dot f^2-a^2f^2)\,dt,\qquad
+\lambda_k=I\pi^2(k^2-m^2)/T^2,\quad k=1,2,\ldots .
 $$
-不同素数的实对数在有理数上线性无关，由贝克定理，它们在代数数上也线性无关。因此若两张开启表读数相同，每个素数都给出 $D\sum_k s_k p^{-3k/2}=\sum_k s_k p^{k/2}$，差系数 $s_k\in\{-1,0,1\}$。两边的和（乘 $D$ 之前）都属于 $\mathbb Q(\sqrt p)$，三次代数数 $D$ 不在其中，故两个和都须为零。在右侧按奇偶指数分开，$1,\sqrt p$ 有理线性无关。每一组的非零最高 $p$ 次幂都大于所有低次幂之和，因此所有 $s_k=0$。这给出有限候选表上一次窗口设置的精确辨认。每次设置包含构成净读数所需的各个原始概率。[贝克《代数数对数的线性形式 II》](https://www.cambridge.org/core/journals/mathematika/article/abs/linear-forms-in-the-logarithms-of-algebraic-numbers-ii/123780AC339E1DAD5460D936F2C863CE)
+在最短弧 $m=1$ 上，改变方位产生非零 Jacobi 场 $\partial_\phi n_\phi=\sin(\pi t/T)e_\phi$，其本征值为零。所有经线在 $T/2$ 都穿过赤道，因而只记录是否过赤道会保留这项简并。若要求在 $T/2$ 经过赤道上一个指定的点，则 $f(T/2)=0$。把时间区间分成两半分别用 Dirichlet 正弦展开，最低横向本征值升为 $3I\pi^2/T^2$。对 $m=3$，模 $k=2$ 仍满足这一中点约束，本征值为 $-5I\pi^2/T^2$，故该驻径可在保留这三个事件时降低作用量。[测地线能量的二阶变分，§3.5](https://loeh.app.uni-regensburg.de/teaching/diffgeo_ws2021/lecture_notes.pdf)
 
-`CERT` 取 $c=\log28$，$D=1400+\sqrt[3]2$，$h=\tfrac12\log D-c$，参考 $v=0.36$。假定 $29,31,32,37$ 中恰有两项开启。把六个预测净读数从小到大排列，使用各项 $\log p\,(D/n-n)/(\sqrt n\,(D/28-28))$，最小间距落在 $(0.04205024,0.04205026)$。净读数绝对误差小于 $0.02102512$ 时，取最近预测即可辨认两项。这个误差余量属于此候选表和这个窗口。未知的逐项增益会引入[外侧扫查的二义性](#mirror-two-delay-unknown-prime-brackets)。
+对驻径作相干求和还需指定方位上的积分测度、各路振幅和探测方式。若另行输运与布洛赫球方向对齐的自旋本征态，两经线所围月牙还可产生几何相位，其读数来自所选的自旋输运。[经线月牙、Berry 相位和合束读数](#mirror-s-arc-observer-window-lune)
 
-<a id="mirror-unknown-axis-short-order-budget"></a>
+<a id="mirror-s-arc-unread-cut"></a>
 
-### 两段越来越短时，至少观察多少次才能分辨次序？
+**终点只读一次，中途多作一次正交标记，什么条件能保证两种读数等价？** `MODEL` 在[记忆窗实验](#mirror-s-arc-observer-window-lune)的二维切片里，终点探测器投向单位方向 $(3/5,4/5)$。分别输入 $(1,1)/\sqrt2$ 和 $(1,-1)/\sqrt2$，终点点击概率是 $49/50$ 和 $1/50$。若在中途把两个坐标方向记入相互正交的标记态，终点实验对标记的所有结果求和。两种输入于是都给出 $(9/25+16/25)/2=1/2$。在每个坐标方向内重复同一标记时，按该方向分出的两组仍保有原来的权重。
 
-[推导与观测步骤](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-unknown-axis-short-order-budget)
-
-<a id="mirror-short-order-calibration-noise"></a>
-
-[用端点读数预测微小换序差，直接相加要付出多少精度？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-short-order-calibration-noise)
-
-<a id="mirror-native-unknown-angle-minimax"></a>
-
-[如果只校准了相对转角的范围，观察者该怎样分配不同自旋的权重？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-unknown-angle-minimax)
-
-<a id="mirror-native-angle-band-chebyshev-threshold"></a>
-
-[转角落在连续区间时，多项式的最佳误差界何时真能由自旋制备达到？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-angle-band-chebyshev-threshold)
-
-<a id="mirror-native-narrow-angle-confidence"></a>
-
-[当最小可分辨转角和容许漏报率一起下降时，短弧比较要放大多少倍？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-native-narrow-angle-confidence)
-
-<a id="mirror-three-rational-clock-fringes"></a>
-
-[一条完整的干涉曲线能告诉观察者，各条等预算路径占多少权重吗？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-fringes)
-
-<a id="mirror-three-rational-clock-phase-inversion"></a>
-
-[只选一个相位设置，怎样同时读出三条路径的权重？](ch03-s04-norm-thirty-ray-contrast.md#hub-arc-three-rational-clock-phase-inversion)
-
-<a id="mirror-three-clock-intensity-inverse"></a>
-
-[只测回返强度，究竟剩下哪些路径分布？](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-intensity-inverse)
-
-<a id="mirror-three-clock-mean-and-fringe"></a>
-
-[从汇合时的干涉曲线，可以读到平均走了多久吗？](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-mean-and-fringe)
-
-<a id="mirror-three-clock-cycle-inverse"></a>
-
-[观察者若只拿到演化后的状态，能在终点恢复三只钟的权重吗？](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-cycle-inverse)
-
-<a id="mirror-three-clock-spectral-cycle"></a>
-
-[让三份弧态共用一个零点钟，能从汇合处读出什么？](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-spectral-cycle)
-
-<a id="mirror-orthogonal-boost-clock-and-frame"></a>
-
-[同一末态速度能否把两次正交变换等同于一次直达变换？](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-orthogonal-boost-clock-and-frame)
-
-<a id="mirror-reunion-ordered-velocity-triangle"></a>
-
-[若要求在同一事件真正重逢，并把途中走过的钟时也算进去，能否留下次序的痕迹？](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-reunion-ordered-velocity-triangle)
-
-<a id="mirror-orthogonal-boost-inverse"></a>
-
-[一只末态钟与一根标记轴能反推出两次正交助推各自的钟率吗？](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-orthogonal-boost-inverse)
-
-<a id="mirror-two-boost-angle-from-reversal"></a>
-
-[若不知道两根助推轴是否正交，能否把轴角与两段钟率分别测出来？](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-reunion-two-boost-angle-from-reversal)
-
-<a id="mirror-three-clock-two-cycle-settings"></a>
-
-[只允许交换两份态和循环三份态时，至少要几种延迟设置才能读全路径权重？](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-two-cycle-settings)
-
-<a id="mirror-smooth-reunion-velocity-triangle"></a>
-
-**用有限推力转弯，两只钟仍能在同一事件重逢、钟面相同而陀螺方向不同吗？** `MODEL` 取[速度三角形](#mirror-reunion-ordered-velocity-triangle)的三个单位未来四速度 $T,U,V$。给定固有加速度上限 $A>0$。把每次从 $u$ 到 $v$ 的切换改成一段固有时长 $d$ 的平滑加速。在单位速度双曲面上令 $\eta=\operatorname{arcosh}\langle u,v\rangle$，取光滑递增的 $f:[0,1]\to[0,1]$，$f(0)=0,\ f(1)=1$，所有正阶导数在两端均为零。例如把 $\exp[-1/(z(1-z))]$ 在 $(0,1)$ 上积分并归一化。以 $\sigma=f(\tau/d)$ 指定四速度
-
+`ARGUED` 在有限维复内积空间中，记中间两路的正交投影为 $P$ 和 $F=I-P$。把从中点到终点的共同演化计入探测算子 $0\le E\le I$，使中点制备 $\rho$ 的直接点击概率为 $\operatorname{tr}(\rho E)$。现在把两路分别关联到单位标记态 $a,b$，即 $V\psi=P\psi\otimes a+F\psi\otimes b$，令 $d=\langle a|b\rangle$。此后探测器只作用在系统上。忽略标记时，有效探测算子为
 $$
-w(\tau)=\frac{\sinh((1-\sigma)\eta)\,u+\sinh(\sigma\eta)\,v}{\sinh\eta}.
+E_d=V^*(E\otimes I)V=PEP+FEF+dPEF+\bar d FEP.
 $$
+两种实验在所有制备上最大的点击概率差满足
+$$
+\max_{\rho}\big|\operatorname{tr}\rho(E-E_d)\big|=|1-d|\,\|PEF\|_{\rm op}.
+$$
+左边是自伴差算子的算子范数。相对于两路分块，该差的对角块均为零，右上块为 $C=(1-d)PEF$，左下块为 $C^*$。平方的两个对角块是 $CC^*$ 与 $C^*C$，取范数即得上式。若 $d=0$，忽略记录对应系统态更新 $\rho\mapsto P\rho P+F\rho F$。于是对 $d\ne1$，两种实验对每个输入等价，当且仅当 $PE=EP$。前例的 $\|PEF\|_{\rm op}=12/25$。取 $b=-a$ 时标记态属于同一射线，耦合引入相对负号。扫描输入的相对相位时，条纹可见度仍为 $24/25$，同一相位设置下的端口概率差最大也为 $24/25$。这个判据检验给定的标记耦合与终点读出。要把它用于 Ω-FRACTRAN 的首个可执行门，需要另行指定门与标记的物理耦合。[吕德斯的测量状态更新](https://arxiv.org/abs/quant-ph/0403007)
 
-`ARGUED` 这条双曲面测地线的固有加速度大小是 $\eta|f'(\tau/d)|/d$。取 $d\ge\|f'\|_\infty\max\eta/A$ 就能在三段加速中都满足上限。第一只钟按 $T,U,V,T$ 的次序运动，并在 $U,V$ 匀速段分别走固有时 $3h/5,4h/5$。总固有时为 $P=3d+7h/5$。给第二只钟规定四速度 $w_2(\tau)=w_1(P-\tau)$。四速度值本身仍指向未来，两只钟都从静止出发又回到静止。换元给出 $\int_0^P w_2\,d\tau=\int_0^P w_1\,d\tau$，故两钟在同一个时空事件重逢，且都读 $P$。加速段的位移已包含在这个共同端点中。
+<a id="mirror-s-arc-ordered-luders-cuts"></a>
 
-沿每条速度测地线，费米–沃克输运恰由[两速度平面内的助推](#mirror-reunion-ordered-velocity-triangle)给出。取与 $w$ 正交的标记 $E$，在号差 $(+,-,-)$ 下满足 $\dot E=-\langle\dot w,E\rangle w$。在该平面内取随快度变化的单位切向标记，直接求导即满足此式；垂直于整个平面的标记保持恒定，也满足此式。因此改变加速段的历时或速率曲线，并不改变它的末端标记。两条速度三角形的遍历方向相反，重逢时两根陀螺轴之间的余弦仍为 $1081/1369$，有向正弦仍为 $840/1369$。这里相同的钟时与端点依靠的是四速度历程的逆序；方向读数依靠的是逐段输运的拼接。
+**沿两条读出轴各切一次，互换次序能在终点看出来吗？** `MODEL` 对单个量子比特沿单位布洛赫轴 $n$ 作理想二元投影测量，随后忽略标记。若输入的布洛赫向量为 $r$，这次操作只保留轴向分量 $D_n(r)=(r\cdot n)n$。用新标记再沿 $m$ 操作一次，比较两种顺序时使用同一输入与同一终点二元探测器，两次测量之间取恒等演化。设 $c=n\cdot m$。先 $n$ 后 $m$ 给出 $c(r\cdot n)m$，反向给出 $c(r\cdot m)n$。[单次标记与探测器的关系](#mirror-s-arc-unread-cut)
 
-<a id="mirror-reunion-steering-time-infimum"></a>
+`ARGUED` 若两个输出布洛赫向量相差 $v$，沿 $v$ 的方向测量可使点击概率相差 $|v|/2$，这在所有二元读出中最大。两种次序的输出差为 $c(n\times m)\times r$。选纯输入使 $r$ 垂直于 $n\times m$，便得到次序互换的最大端口差 $|c|\sqrt{1-c^2}/2$。若比较的是只沿 $n$ 切一次和先 $n$ 后 $m$，输出差变为 $(r\cdot n)(n-cm)$，最大端口差为 $\sqrt{1-c^2}/2$。两轴垂直时，换序前后都给出完全混合态，而省去第二次切割最多能改变 $1/2$ 的点击概率。取 $n=(1,0,0)$、$m=(3/5,4/5,0)$，两项最大值分别是 $6/25$ 和 $2/5$。前者可用输入 $r=n$ 和沿第二坐标的终点读出达到。
 
-**若每次转弯都有推力上限，完成这次等钟重逢至少要多少固有时？** `MODEL` 在[有限加速度重逢实验](#mirror-smooth-reunion-velocity-triangle)中，两只钟须以相反次序依次访问 $U,V$，始末均静止。在 $U,V$ 上规定的匀速固有时分别为 $3h/5,4h/5$，$h>0$。给定固有加速度上限 $A>0$，允许重逢事件的位置和实验室时刻随所选方案而定。此时两只钟共同读数的锐下界为
+若实验只以 §38.18 从 $1$ 可达的有符号单位 $h$ 来定向读出轴，具体取 $h\mathbf i\bar h$，则 $24$ 个单位只给出三条无向坐标轴。共轭保持实部和 Hurwitz 单位，纯虚单位恰是 $\pm\mathbf i,\pm\mathbf j,\pm\mathbf k$，六者在此轨道中均可达。在这些制备的基底内换序，端口差恒为零；用上例额外标定的有理斜轴便可检出次序。若在两次测量之间加入同一个绕第三轴正转 $90^\circ$ 的操作，取 $n$ 为第一轴、$m$ 为第二轴、输入 $r=n$，先 $n$ 后 $m$ 会留下 $m$，反向则留下零向量。沿 $m$ 的端口此时读出 $1$ 与 $1/2$。因此两次读出之间的演化同样需要标定。[原生门有符号轨道](#mirror-octant-native-endpoint-length)
+
+<a id="mirror-s-arc-retained-clock-angle"></a>
+
+**观察者若把两次选择都记下来，能从记录中标定圆弧展度吗？** `MODEL` 在[两轴读出实验](#mirror-s-arc-ordered-luders-cuts)中保留每次理想投影测量的正负标签，两次之间取恒等演化，两个读出器的正向已标定。这次用[圆弧参数](#mirror-s-arc-rational-equatorial-budget)来规定两条布洛赫轴的夹角，取 $q=n\cdot m=(1-\nu^2)/(1+\nu^2)$ 和 $r=|n\times m|=2\nu/(1+\nu^2)$，其中 $0\le\nu\le1$。
+
+`ARGUED` 设初态布洛赫向量为 $u$。第一标记为 $s\in\{-1,+1\}$ 的概率是 $(1+s\,n\cdot u)/2$，此时条件态的向量为 $sn$。第二标记为 $t$ 的条件概率是 $(1+stq)/2$。两者相乘，对 $s\ne t$ 求和，得到与初态无关的分歧概率
+$$
+p=\Pr(s\ne t)=\frac{1-q}{2}=\frac{\nu^2}{1+\nu^2}.
+$$
+同一有向轴重复读出给出 $p=0$。若 $\nu=1/3$，则 $p=1/10$。独立复位 $N$ 次，每次保留两个标签，以首次分歧作为检出准则，漏检概率为 $(9/10)^N$。只记 $28$ 对时仍约为 $0.05233$，记到 $29$ 对降为 $0.04710$。这些概率假定标签准确。
+
+分歧率还预言上节未读标记时的端口差。由 $q=1-2p$、$r=2\sqrt{p(1-p)}$，省去第二次标记时的最大概率差为 $\sqrt{p(1-p)}$，交换两次次序时为 $(1-2p)\sqrt{p(1-p)}$。这些数可以由分别保留标签与只读终点的两组制备交叉检验。这里 $q$ 的直接标尺是轴夹角的余弦。要用钟标定它，仍需指定运动路线和速度。
+
+<a id="mirror-s-arc-two-cut-transport"></a>
+
+**若两次切割之间存在未知输运，记录保留到哪一步才能区分旋转方向？** `MODEL` 在[有符号标签实验](#mirror-s-arc-retained-clock-angle)的两次理想测量之间加入同一个未知单比特酉演化，其布洛赫旋转为 $R\in\mathrm{SO}(3)$。在已标定正向的三条坐标轴中，第一台仪器选择 $e_i$，第二台选择 $e_j$。两台仪器分别记录 $s,t\in\{-1,1\}$。第一读数为 $s$ 后，中间态沿 $se_i$，抵达第二台时沿 $sRe_i$。由此
+$$
+\mathbb E[st]=e_j\cdot R e_i=R_{ji}.
+$$
+这个相关量与第一台仪器的输入无关。以第一、第二坐标轴各作一次起始设置，并分别用三条轴作终点设置，可读出前两列 $a,b$ 的全部六个分量。有向正交标架的第三列就是 $a\times b$。若各相关量的绝对误差至多为 $\epsilon$，两个估计列各自的欧氏偏差至多为 $\sqrt3\epsilon$；直接展开叉乘，第三列的偏差至多为 $2\sqrt3\epsilon+3\epsilon^2$。这项误差界适用于直接计算的列向量。
+
+`ARGUED` 若中途和末次的两枚标签都忽略，只比较[互换两次切割](#mirror-s-arc-ordered-luders-cuts)后另一个终点探测器能给出的最大点击差，实验会损失方向信息。对 $i\ne j$，两种次序留下的布洛赫向量分别为 $R_{ji}r_i e_j$ 与 $R_{ij}r_j e_i$，其中 $r$ 是输入。沿差向量测量，并在 $|r|\le1$ 上取最大，得到 $\max(|R_{ji}|,|R_{ij}|)/2$。全部这类最大差在 $R$ 换为 $R^{\mathsf T}$ 时都相同。绕第三轴正转与反转 $90^\circ$ 时，第一、第二轴的最大差都是 $1/2$，但保留标签并依次沿第一、第二轴测量，乘积 $st$ 分别恒为 $+1$ 与 $-1$。在理想装置中，一对标签就能区分这两个指定的输运。
+
+<a id="mirror-s-arc-two-cut-affine-transport"></a>
+
+**中间装置也能重置状态时，怎样分清它传递的信息与自身偏置？** `MODEL` 将[两次读出之间的旋转](#mirror-s-arc-two-cut-transport)推广为固定的单比特量子信道。设它把布洛赫向量 $v$ 变为 $Av+b$，第一台仪器的标签只通过制备的条件态影响该信道。仍按轴 $n,m$ 理想测量并保留 $s,t\in\{-1,1\}$。令 $h=n\cdot u$ 为已知初始偏振，$a=m\cdot An$ 是输运分量，$d=m\cdot b$ 是该探测方向上的偏置。给定实际出现的 $s$，有 $\mathbb E[t\mid s]=sa+d$，而 $\mathbb E[s]=h$。于是终点均值 $M=\mathbb E[t]$ 与双标记相关量 $C=\mathbb E[st]$ 满足
+$$
+M=ha+d,\qquad C=a+hd.
+$$
+`ARGUED` 若 $|h|<1$，可由两读数恢复 $a=(C-hM)/(1-h^2)$ 和 $d=(M-hC)/(1-h^2)$。两项输入读数各有至多 $\epsilon$ 的绝对误差、$h$ 已准确标定时，两个恢复值各自的误差至多为 $\epsilon/(1-|h|)$。采用完全混合初态令 $h=0$，可直接读出 $C=a$、$M=d$。在三条有向坐标轴上取九个有序轴对，就能读出 $A$ 的全部九项以及偏置 $b$ 的三项。
+
+完全偏振的制备会留下混淆。取输入为正第三轴，先沿此轴测量。恒等传输与每次都重置为正第三轴的装置给出完全相同的末态，在所有终点方向上都无法由这次制备辨别。若改以完全混合态起始、两台均沿第三轴读出，恒等传输给 $(C,M)=(1,0)$，重置装置给 $(0,1)$。这里改变的是供两条路径比较的制备方式。
+
+<a id="mirror-s-arc-fractran-click-memory"></a>
+
+**整除门能生成给定的点击频率，连续两次点击会有怎样的关联？** `MODEL` 取有理单位向量 $(3/5,4/5)$，将第一坐标的平方 $9/25$ 指定为目标点击频率。让一个只存余数的标量控制器每拍加 $9$，达到 $25$ 时减去 $25$ 并记录一次点击。无论从哪个余数开始，恰好 $25$ 拍都记录九次。每次点击留下的余数至多为 $8$，下一拍最多升至 $17$，所以相邻两拍从不同时点击。
+
+`ARGUED` 取既约分数 $p=m/q$，其中 $0<m<q$。为每个余数 $j=0,\ldots,q-1$ 分配不同的素数 $s_j$，另取记录点击次数的素数 $o$。从 $N=s_j$ 开始，为每个余数列出一条标量 FRACTRAN 分式
+$$
+f_j=\frac{o^{b_j}s_{(j+m)\bmod q}}{s_j},\qquad b_j=\left\lfloor\frac{j+m}{q}\right\rfloor .
+$$
+在整数 $o^c s_j$ 上恰有 $f_j$ 可执行，因为分子中的状态素数与分母不同。每次越过 $q$ 的倍数写入一个 $o$。经过 $n$ 拍，$o$ 的指数是 $C_n=\lfloor(j+nm)/q\rfloor$，给出 $|C_n-np|<1$。若初始余数均匀，每拍的点击概率均为 $p$。相隔 $q$ 拍的两位却完全相同，两次均点击的概率为 $p$，独立制备时则为 $p^2$。以 $9/25$ 为例，这两种联合概率的差为 $144/625$。[康威的分式程序定义](https://doi.org/10.1007/978-1-4612-4808-8_2)
+
+若确定性的有限控制器每拍输出一位，且只写的计数器不反馈给控制器，每条无限运行最终进入长度为 $L$ 的循环。若该运行的长期点击频率为 $m/q$，每周期的点击数是整数 $Lm/q$，故 $q$ 整除 $L$。这个余数构造以 $q$ 个控制状态达到下界。它为比较路径记录提供了可复现的经典序列。把它映入 §38.18 固定的 64 个双侧旋子门，还需要给出这些分式的门分解。
+
+<a id="mirror-s-arc-hexagram-click-memory"></a>
+
+**只用六十四卦门改变旋子，一个九次点击的二十五拍周期需要多少记忆？** `MODEL` 从有符号旋子 $x=1$ 出发。每拍，控制器按当前旋子和辅助记忆选择一个 §38.18 的门 $x\mapsto Lx\bar R$，发出一位读数，并更新辅助记忆。规则逐拍相同，写出的读数不反馈；门选择表可以读取当前完整状态。上节的[标量分式程序](#mirror-s-arc-fractran-click-memory)指定了要复现的点击记录。
+
+两个卦限旋量 $L,R$ 各取八个实部为 $1/2$ 的 Hurwitz 单位之一。记全部 $24$ 个带符号单位为 $H$。从 $1$ 一步可到除 $-1$ 外的 $23$ 个单位。对任意 $x\in H$，共轭 $R\mapsto xR\bar x$ 保持 $H$ 及实部，因而置换这八个门因子。将 $Lx\bar R$ 右乘 $\bar x$ 即得 $L\overline{xR\bar x}$。故从 $x$ 出发的下一状态恰为 $H\setminus\{-x\}$，其中包括 $x$ 本身。[有符号单位的门轨道](#mirror-octant-native-endpoint-length)
+
+`ARGUED` 点击频率 $9/25$ 已经约成最简分数。任何逐拍执行相同规则的有限确定性控制器，若在一次无限运行中实现此频率，最终的周期长度便是 $25$ 的倍数。单靠 $24$ 个旋子状态无法容纳这个周期。**一位辅助记忆就够。** 取十二对相反单位的代表 $h_1=1,h_2,\ldots,h_{12}$。当辅助位为零时，依次走过 $h_1,\ldots,h_{12},-h_1,\ldots,-h_{12}$；然后跳到 $(h_1,1)$，再选 $L=R$ 使旋子 $1$ 保持原值，同时将辅助位写回零，返回 $(h_1,0)$。相邻旋子都可用一条原生门连接。把第 $n$ 个联合状态的输出规定为 $\lfloor9(n+1)/25\rfloor-\lfloor9n/25\rfloor$，其中 $n=0,\ldots,24$ 是状态表的行号。这条闭路访问 $25$ 个不同联合状态，每拍只查当前一行。
+
+若观察者只保留射线 $\{x,-x\}$，并以射线和辅助符号选择下一步，则每个符号只有十二个可区分的位置。相同的周期至少需要三个符号。任意射线可一步到任意射线，因为每个目标都有两个旋子提升，至多一个与出发旋子相反。因此可以给前两个符号各安排十二条射线，第三个符号只占一条，依次连接这 $25$ 个联合状态并循环。这里所计的是能逐拍改写的辅助记忆；门表同时规定了输出与记忆更新。
+
+<a id="mirror-s-arc-rotor-finite-click-test"></a>
+
+**观察多少拍，能排除旋子只凭当前状态生成这条记录？** `MODEL` 逐位记录[二十五拍计数器](#mirror-s-arc-hexagram-click-memory)的精确输出。初始余数 $j$ 可以未知，第 $n$ 位是 $w_n(j)=\lfloor(j+9(n+1))/25\rfloor-\lfloor(j+9n)/25\rfloor$，从 $n=0$ 起算。待检验的控制器每拍依据当前状态执行同一条确定规则，只有 $S$ 个状态。
+
+`ARGUED` 一条无限输出先经过 $t$ 个暂态，随后以 $p$ 为周期，其中 $t+p\le S$。若前 $L$ 位与计数器相同，则去掉暂态后的共同后缀同时具有周期 $25$ 和 $p$。令 $g=\gcd(25,p)$。Fine–Wilf 周期定理给出，只要后缀长度至少为 $25+p-g$，它就具有周期 $g$。取 $S<25$ 和 $L=S+24$ 时满足这个条件，后缀也至少含 $25$ 位。从中取连续 $25$ 位，它们重复长度 $g$ 的块，故其中的点击总数是 $25/g$ 的倍数。计数器在这 $25$ 位中恰有九次点击；而 $g<25$ 且 $9$ 与 $25$ 互素，得到矛盾。[Fine 和 Wilf 的周期定理](https://doi.org/10.1090/S0002-9939-1965-0174934-9)
+
+两个观测精度下都能手算最坏情况。保存有符号旋子时 $S=24$，**48 拍足以排除**。取 $j=17$，模拟者先照录 $13$ 位，再循环接下来的 $11$ 位，前 $47$ 位相符。可让[上节](#mirror-s-arc-hexagram-click-memory)的 $24$ 个旋子依次输出前 $24$ 位，再从 $-h_{12}$ 跳回 $-h_2$，这条门边可达。只看射线时 $S=12$，**36 拍足以排除**。取 $j=0$，先照录一位，再循环接下来的 $11$ 位，前 $35$ 位相符；十二条射线的全连通门图允许这条路线。用上述两个 $j$ 代入 $w_n$ 即可复算第一个不符的读数。这两个最短观测长度都针对初相位未知、逐位无误读的记录。
+
+<a id="mirror-s-arc-click-bit-errors"></a>
+
+**如果观察者会记错一位，排除无辅助记忆的门表还需要读多久？** `MODEL` 延续[二十五拍实验](#mirror-s-arc-rotor-finite-click-test)。每拍的位置已知，在任一候选机制下，长度 $L$ 的整段记录都允许至多 $e$ 位被翻转。要保证判别成功，任意两种来自不同机制的无误记录，其汉明距离都必须大于 $2e$。若距离至多 $2e$，把不符的位置分为两组，每组至多 $e$ 个，便能得到两种机制都允许的读数。
+
+`ARGUED` 对有 $S$ 个状态的确定性控制器，固定最终周期 $p\le S$ 后，可以令前 $t=S-p$ 位自由填写。更早进入周期的记录也在这个候选集内。对目标初相位 $j$，将此后的拍数按 $(n-t)\bmod p$ 分组。记第 $k$ 组中零和一的数目为 $z_k$ 和 $u_k$。把模拟器的该周期位取为多数值，给出的最少不符位数是 $\sum_k\min(z_k,u_k)$。遍历 $25$ 种初相位和全部 $p$，便得到目标与这些有限状态输出的最小距离。最小距离随记录长度单调不减，因为较长的候选记录截短后仍是候选。
+
+| 整段允许翻转的位数 $e$ | 只保留十二条射线的最短记录 | 保留二十四个有符号旋子的最短记录 |
+|---:|---:|---:|
+| 0 | 36 | 48 |
+| 1 | 47 | 62 |
+| 2 | 58 | 76 |
+| 3 | 69 | 87 |
+
+`CERT` 将上节的 $w_n(j)$ 代入各组计数，在表列长度处最小距离均为 $2e+1$，少读一拍则为 $2e$。这一下界可由原生门表达到。射线表在 $e=0,1,2,3$ 时分别用初始余数 $0,0,0,1$，取 $t=1,p=11$。有符号旋子表总取 $j=17$，在 $e=0$ 时用 $t=13,p=11$，其余三行用 $t=10,p=14$。按上节的有符号次序走过 $24$ 个旋子，末态分别跳回 $-h_2$ 或 $h_{11}$；两次跳转均可执行。为每个循环位置写入该组的多数位即可复算反例。若每方都容许一次误读，射线实验因而需要在原有 $36$ 拍上多读 $11$ 拍，有符号实验需要在 $48$ 拍上多读 $14$ 拍。
+
+<a id="mirror-s-arc-reunion-spin-fringe"></a>
+
+**等固有时的两条路线会产生多深的干涉条纹？** `MODEL` 在[太极弧重逢实验](#mirror-s-arc-reunion-gyroscope)另加一套理想的双路相干控制。制备等权路径振幅，约定分束、推动及合束装置的附加相位已校准。质量相同，作用量中的自由质点项 $-mc^2\tau$ 在两路相同。令垂直于平面的方向为 $z$，假定惟一依赖路径的内态演化是费米–沃克转动在自旋 $1/2$ 上从恒等元连续选取的提升。相对算符为 $U=\exp(-i\Delta\sigma_z/2)$，其中 $\Delta=2\pi(\gamma-1)$ 是未折回的相对转角。
+
+`ARGUED` 对自旋密度矩阵 $\rho=(I+\boldsymbol r\cdot\boldsymbol\sigma)/2$，扫外加参考相位 $\varphi$，一个输出端的概率是 $(1+\operatorname{Re}(e^{i\varphi}C))/2$，其中
+$$
+C=\operatorname{tr}(\rho U)=\cos(\Delta/2)-i r_z\sin(\Delta/2).
+$$
+条纹可见度为 $|C|$。在 $\gamma=5/4$，可见度随自旋制备从 $1/\sqrt2$ 变到 $1$。在 $\gamma=3/2$，取 $r_z=0$ 就使条纹完全消失，两路固有时依然相同。在 $\gamma=2$，两支向量陀螺方向再次重合，自旋提升为 $-I$；所有自旋制备都恢复满可见度，条纹相对校准参考平移 $\pi$。
+
+将 $z$ 轴与单位四元数轴 $\mathbf i$ 对齐，使 $\mathbf i$ 表示 $-i\sigma_z$。从 $1$ 出发，要用 §38.18 的门字复现上述三个**终点**，目标分别为 $\exp(\mathbf i\pi/4),\mathbf i,-1$。[64 卦门的带符号轨道](#mirror-octant-native-endpoint-length)表明，第一个目标无法精确达到，后两者最少各需一条和两条指令。连续路径提供相对转角，门字在指定输入上比较终点，干涉读数还要求两路保持相干。
+
+<a id="mirror-s-arc-speed-permutation-spin"></a>
+
+**在同一条 S 导轨对调快段的位置，两只钟和矢量陀螺都能相同吗？** `MODEL` 沿用[太极弧闭路实验](#mirror-s-arc-reunion-gyroscope)的平直时空、等分 S 导轨和反射归程。将闭路分成八条长度均为 $d=\pi R/4$ 的弧。对外圆，每段速度方向都转 $-\pi/4$。对 S 导轨，各段按行进次序转角为 $(\pi/2)(-1,-1,+1,+1,+1,+1,-1,-1)$。比较以同一慢速出发、以同一慢速重逢的两次制备。设陀螺作无力矩的 Fermi–Walker 输运，用实验室轴经标准无旋推动后得到的瞬时静止轴测其方位。允许在切向连续的接缝施加理想纵向速度脉冲。
+
+`ARGUED` 写 $\beta_j=v_j/c$、$\gamma_j=(1-\beta_j^2)^{-1/2}$，第 $j$ 段转角为 $\Delta\theta_j$。实验室时长 $T$、固有时 $\tau$ 与连续跟踪的陀螺角 $\Psi$ 满足
+$$
+\frac{cT}{d}=\sum_{j=1}^8\frac1{\beta_j},\qquad
+\frac{c\tau}{d}=\sum_{j=1}^8\frac1{\gamma_j\beta_j},\qquad
+\Psi=-\sum_{j=1}^8(\gamma_j-1)\Delta\theta_j.
+$$
+后式在各恒速弧上积分 Thomas–Wigner 进动律。纵向脉冲两侧的推动共线，所增加的转角为零。于是两只钟只取决于八个速率各用了几次，陀螺角还取决于快段落在哪个弯。
+
+`CERT` 七段以 $5c/13$ 行进，一段以 $35c/37$ 行进。对应的 $\gamma$ 为 $13/12,37/12$。两种安排分别把快段放在第 2、第 3 段。两次均有 $cT/d=674/35$、$c\tau/d=120/7$，故 $\tau/T=300/337$。第二种安排到达第 2 段末的中心点时晚 $54d/(35c)$，累计固有时多 $72d/(35c)$。到第 3 段结束，两种安排的累计时长与钟读数均已相等。在 S 导轨上，慢速走遍全程的有向转角相消，而两种安排的陀螺角分别为 $+\pi,-\pi$。它们给出相同的矢量旋转。把这两次输运作为相干控制的两臂，采用相同初始自旋标架，并将平面法向取作 $z$ 轴，连续的自旋 $1/2$ 提升为 $\exp(-i\Psi\sigma_z/2)$。两臂的相对提升为 $-I$，校准驱动与合束相位后，平衡端口的干涉条纹平移 $\pi$。作为对照，在外圆上交换同两段的速率，两次均有 $\Psi=2\pi/3$，相对提升为 $I$。这里两条导轨均使用时空中的同一 Fermi–Walker 输运律，读出相对符号需要相干参考。[旋子提升和重逢端口的读法](#mirror-s-arc-reunion-spin-fringe)
+
+<a id="mirror-native-cyclic-spin-clock"></a>
+
+**读数从门字的哪一拍开始，会改变干涉仪对输运次序的判断吗？** `MODEL` 取 §38.18 的三个双侧门 $G_u(q)=u q\bar b$，共同右旋子 $b=(1+i+j+k)/2$。三个左旋子为 $a_A=b$、$a_B=(1+i-j-k)/2$、$a_C=(1-i-j+k)/2$，门码依次为 $30030,2002,5005$。每轮各执行一次，各门有固定用时。在周期字中均匀随机选起拍，正向与倒序安排在每一拍都有相同的单门分布，也有相同总用时。倒序安排仍向前执行每个门。
+
+`CERT` 共同右因子为 $\bar b^3=-1$，所以整个三门变换在每个输入上都化为左乘一个有符号单位四元数 $U$。按实际执行顺序书写门字，直接相乘得到
+
+| 执行顺序 | $ABC$ | $BCA$ | $CAB$ | $ACB,\ CBA,\ BAC$ |
+|---|---:|---:|---:|---:|
+| 总输运 $U$ | $-k$ | $-i$ | $+j$ | $-1$ |
+
+例如 $U_{ABC}=-a_Ca_Ba_A=-k$。把第一门挪到最后，复合变换 $M$ 变为 $G_1 M G_1^{-1}$。各起拍因而同属一个共轭类。三拍是这个无起拍方向检验所需的最短字长，因为两拍字的倒序已经是原字的循环平移。
+
+`ARGUED` 以 $(i,j,k)\mapsto-i(\sigma_x,\sigma_y,\sigma_z)$ 实现总左旋子。用有符号的相干控制将其与恒等参考臂比较，校准仪器相位 $\delta$，平衡端口读数为 $p_\delta=(1+\operatorname{Re}[e^{i\delta}\operatorname{tr}(\rho U)])/2$。未极化输入 $\rho=I/2$ 给出归一化迹。取 $\delta=0$，三种正向起拍的点击率都是 $1/2$，三种倒序起拍的点击率都是零。扫描参考相位时，两类的条纹可见度分别为零和一，起拍未知仍可判别方向。此比较要求保留相对于参考臂的输运符号。[自旋干涉的读出约定](#mirror-s-arc-reunion-spin-fringe)
+
+对可重复制备的同一起拍，把输入的布洛赫向量固定在实验室坐标 $(0,3/5,4/5)$，并取 $\delta=-\pi/2$。三个正向起拍的点击率依次为 $9/10,1/2,1/5$。若概率读数的绝对误差小于 $3/20$，即可区分三者。随起拍一起共轭变换探针和输运时，迹 $\operatorname{tr}(\rho U)$ 仍相同。逐次均匀重抽起拍又丢掉记录时，端口只给出相应概率的平均值。
+
+<a id="mirror-native-three-axis-clock-semigroup"></a>
+
+**若把一次与两次的等价要求放在不同长度的弧上，可以得到哪些连续的三轴读数？** `MODEL` 两段短弧在公共点正交，弧角为 $a,b$，直达弧角为 $c$，均小于 $\pi/2$。令 $T(a)=-K\log\cos a$，$K>0$。球面直角关系 $\cos c=\cos a\cos b$ 给出 $T(c)=T(a)+T(b)$。用左旋子共轭读出无向轴，取 $i\to j\to k\to i$ 为正向，把保持、正转一轴、反转一轴记作模三的 $0,1,2$。假定轴的增量在不重叠的时段独立、其分布只依赖经过的钟时，且 $t\downarrow0$ 时保持原轴的概率趋于一。[正交短弧与对数钟](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-right-loop-orientations)
+
+`ARGUED` 令 $p_j(t)$ 为三种净增量的概率，$\omega=e^{2\pi i/3}$，置 $z(t)=\sum_{j=0}^2p_j(t)\omega^j$。拼接给出 $z(t+s)=z(t)z(s)$。若在某时刻为零，反复取半便与零时刻的连续性及 $z(0)=1$ 矛盾。在零附近取连续对数并用可加性，得到 $z(t)=e^{\kappa t}$，其中 $\kappa$ 为复常数，再以拼接延伸到全部非负时刻。傅里叶反演给出 $p_j=(1+2\operatorname{Re}(z\omega^{-j}))/3$。因此三项都在零处右可微。记 $\lambda_+=p_1'(0+)$、$\lambda_-=p_2'(0+)$，两项从零开始且非负，故两率非负，并有
 
 $$
-P_{\inf}=\frac{7h}{5}+\frac1A\log\frac{25+\sqrt{481}}2 .
+z(t)=\exp\!\left(\left[-\frac32(\lambda_++\lambda_-)+i\frac{\sqrt3}{2}(\lambda_+-\lambda_-)\right]t\right).
 $$
 
-[推力受限时固有时的锐界](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md)。
+反过来，按这两个速率独立作正、反向泊松跳跃，取次数差模三，即实现上式的全部分布。这时在直达弧末观察的三轴概率，确实等于在两条正交弧上先后运行、将净转动相加所得的概率。
 
-<a id="mirror-reunion-path-field-gradient"></a>
+这一制备允许时段内没有门事件，其概率为 $e^{-(\lambda_++\lambda_-)t}$。若规定每次缩短的时段都恰执行一个原生门，该步保持原轴的概率为零。假设仍要求两个独立半步给出一个整步的分布，半步正向概率 $r$ 须满足回到原轴的概率 $2r(1-r)=0$。于是每一层的方向确定，逐层平分时方向交替；任意小的正时长都改变轴，不能在零处连续。这里等价的对象是指定观测量的概率分布。要计算相干路径振幅，还要给出相位和合束规则。
 
-[两只钟重逢时，若钟面和陀螺都相同，哪一种局部读数还能区分它们走过的路？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-path-field-gradient)
+<a id="mirror-native-cyclic-corner-time"></a>
 
-<a id="mirror-reunion-gradient-finite-resolution"></a>
+**两种门词对所有输入的末端作用都相同，其较长路线的中点也能成为有限钟时的直角吗？** `MODEL` 取 $C(q)=bq\bar b$，$b=(1+i+j+k)/2$。单步 $C$ 与两次 $C^{-1}$ 在全部输入上相同。让输入为实单位四元数 $q=(w,x,y,z)$，中点为 $m=C^{-1}q$，末点为 $d=Cq$。相邻点用单位三球面的短大圆弧连接。对每条邻端内积为 $u>0$ 的弧，采用弧钟 $-K\log u$，$K>0$。
 
-[若固定出发点和重逢点，把两条路线切得越来越细，还能测出多大的差异？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-gradient-finite-resolution)
+`ARGUED` $C$ 循环置换三个虚坐标。三点格拉姆矩阵的每个非对角元都等于 $u=w^2+xy+yz+zx$。在 $0<u<1$ 时，从 $m$ 指向 $q,d$ 的两个单位切向量分别为 $(q-um)/\sqrt{1-u^2}$ 和 $(d-um)/\sqrt{1-u^2}$。两个切向量的夹角 $\beta$ 满足
 
-<a id="mirror-monotone-path-moment-completeness"></a>
-
-[知道端点和每个方向的总步数，哪些场读数足以识别整条路线？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-monotone-path-moment-completeness)
-
-<a id="mirror-reunion-zero-spectrum-field"></a>
-
-[用零点钟标定探针的空间分布时，等钟路线能分辨完整谱与有限截断吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-zero-spectrum-field)
-
-<a id="mirror-hexagram-path-concatenation-census"></a>
-
-[把正交两段的次序反复对换，六十四卦的输运最终会一致吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hexagram-path-concatenation-census)
-
-<a id="mirror-hexagram-executable-prefixes"></a>
-
-[若每一步都要通过整数整除门，何时能从停机时刻直接认出换序？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hexagram-executable-prefixes)
-
-<a id="mirror-reunion-column-fourier-noise"></a>
-
-[有读数误差时，怎样知道恢复的路线仍然唯一？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-column-fourier-noise)
-
-- <a id="mirror-reunion-four-strip-zero-sign-test"></a> [上述符号差在一个具体延迟和有限读数精度下能测出来吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-four-strip-zero-sign-test)
-- <a id="mirror-reunion-raw-frequency-radius"></a> [若噪声界给在仪器原始端口上，最近的两条路线相差多少？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-raw-frequency-radius)
-
-- <a id="mirror-four-leg-linear-lapse-clock"></a> [若实验室各处的静止钟率不同，原来的四段换序还给出相同固有时吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-leg-linear-lapse-clock)
-- <a id="mirror-three-station-first-prime-inverse"></a> [三处钟率都未知时，全谱的第一个素数尖点能识别哪只钟？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-first-prime-inverse)
-- <a id="mirror-three-station-origin-and-anchor"></a> [原点读数能省去一次尖点扫描吗？还需保留哪个站点的标签？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-origin-and-anchor)
-- <a id="mirror-three-station-common-drift-resolution"></a> [两只或三只驻留钟怎样在三个有限延迟上消去仪器漂移？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-common-drift-resolution)
-- <a id="mirror-three-station-prime-drift-margin"></a> [三个有限延迟能否可靠地给快、慢钟道标号？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-prime-drift-margin)
-- <a id="mirror-three-station-drift-channel-bounds"></a> [三个曝光的误差和各钟道的漂移曲率不同时，如何检验一组候选钟率？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-station-drift-channel-bounds)
-
-<a id="mirror-resonant-clock-inverse-pair-trace"></a>
-
-**等钟共同延续之后，哪些零点探测器读数恰好保留输入的共轭类？** `MODEL` 在四顶点有理图上，给定已配准的单位旋子 $q=w+\boldsymbol v$ 以及延续控制 $C=c+\boldsymbol u$。用首个零点附近的有理调谐和交叉网格 $N=35$，根探测器的原始实读数为 $Y_C=\beta\operatorname{Re}(Cq)$，其中 $0.0798<\beta<0.0799$。这是该图已校准的标量响应。[正向三角及反向路径](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/replay/rational-spin-shared-triangles.py) · [检测器标定与等钟输运](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/zh/appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-equal-clock-trace-basis)
-
-`ARGUED` 以已知概率选择已标定、等钟的延续，只保留原始读数的算术均值。写 $\mathbb EC=\bar c+\bar{\boldsymbol u}$，则总体读数为 $\beta(\bar c w-\bar{\boldsymbol u}\cdot\boldsymbol v)$。对全部单位旋子，此读数在每个输入共轭类上恒定，当且仅当 $\bar{\boldsymbol u}=0$。若平均虚部非零，取沿其正反方向的两个纯单位旋子，同属一个共轭类而读数不同。平均虚部为零时，若还满足 $\bar c\ne0$，一次总体均值就确定整类，因为 $2w$ 是 $\mathrm{SU}(2)$ 迹，$w$ 完全标记共轭类。若平均虚部与平均实部均为零，则总体读数恒为零。这里比较固定在仪器上的延续控制，对输入单独实施共轭。
-
-把根、共享顶点、左尖、右尖依次标为 $0,1,2,3$。走六条边的路线 $0120310$，再测其原路反向 $0130210$。交换 $2,3$ 的反射将前一路线各边依次映到后一路线的对应边，保持实际长度与法线端点重叠。因此以相同实际恒速行进时，逐腿用时也相等。若正向三角的回返为 $L,R$，两种控制给出 $C=R^{-1}L$ 及 $C^{-1}=L^{-1}R$，实部同为 $L\cdot R=2009/2025$。对这两次报告取半和。两读数的半和等于 $\beta(2009/2025)w$；若各原始误差至多为 $\epsilon$，半和误差也至多为 $\epsilon$。在独立取得 $\widehat\beta$ 且 $|\widehat\beta-\beta|\le\eta<0.0798$ 时，按 $\widehat w=(Y_C+Y_{C^{-1}})/(2\widehat\beta\,(2009/2025))$ 估计，有
 $$
- |\widehat w-w|\le\frac{2025\epsilon/2009+\eta}{0.0798-\eta}.
+\epsilon=\cos\beta=\frac{u-u^2}{1-u^2}=\frac{u}{1+u},\qquad
+T_{\rm two}-T_{\rm one}=-K\log u=K\log\frac{1-\epsilon}{\epsilon}.
 $$
-若只辨 $q$ 的中心符号与 $-q$（二者先验已知且 $w\ne0$），正增益无需精确求值。$\epsilon<0.0798(2009/2025)|w|$ 保证读数半和的符号正确。对 $w=0$，$q$ 与 $-q$ 本身共轭，任何仅保留此共轭类的测量都给出同一结果。
 
-<a id="mirror-resonant-clock-order-k-sign"></a>
+这是因为三段候选弧的弧钟都相同。取 $q=(\sqrt u,\sqrt{1-u},0,0)$ 可实现任意 $0<u<1$。沿这族门轨道使中点趋于直角，超出的钟时按上式发散。在 $u=0$（如 $q=i$）三条边的普通弧长均为 $\pi/2$，中点切向量严格垂直，两条路线的对数钟都发散，超出的钟时只在 $u>0$ 时取差并从该侧求极限。$u=1$ 时三点重合，顶角无定义，其单侧极限为 $\pi/3$。这个例子同时给出完整的末端作用等价，以及选择弧钟后独立可测的时间差。
 
-**两条迹相同的实际路径，怎样用同钟控制读出它们相反的旋子分量？** `CERT` 在[四顶点图的正向三角](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/replay/rational-spin-shared-triangles.py)上，取 $L=(403,40,-4,0)/405$，$R=(403,4,-40,0)/405$。右因子先作用。输入 $a=LR$ 和 $b=RL$ 共轭，标定标架下的 $k$ 分量分别为 $-1584/164025$ 与 $+1584/164025$。测试两种延续 $C=L^n R^n$、$D=R^n L^n$，$n$ 为正整数。每条延续都由 $2n$ 个正向三角组成，两种三角的边长及钟序逐腿相等。两读都取[同一调谐和根增益](#mirror-resonant-clock-inverse-pair-trace)，$Y_C=\beta\operatorname{Re}(Cq)$。
+<a id="mirror-native-correlated-step-directions"></a>
 
-令 $\theta=\arccos(403/405)$。两单位轴的叉积是 $-(99/101)\boldsymbol k$。交换两块次序只改变乘积的 $k$ 分量，故对任何 $q$ 都有
+**两步共用一次方向选择时，什么条件能让同一观察者把它们读作一步？** `MODEL` 仍按[一步与独立两步的轴读数](#mirror-native-one-two-random-frames)读取 $(i,j,k)$。两步各自取正向三循环的边缘概率都是 $p$，与单步制备相同。现在记录其联合选择。设 $e$ 为两步方向相反的概率。两个异向次序的概率各为 $e/2$，因为两步的正向边缘相等。两步合成的三轴概率因此为 $(e,1-p-e/2,p-e/2)$。
+
+`ARGUED` 与单步 $(0,p,1-p)$ 比较，把两个非原轴分量的差写为 $e/2\pm(2p-1)$，可得
+
 $$
- \frac{Y_C-Y_D}{2}=\beta\,\kappa_n q_k,
- \qquad \kappa_n=\frac{99}{101}\sin^2(n\theta).
+d_{\rm TV}=\frac e2+\max\left\{\frac e2,|2p-1|\right\}.
 $$
-对命题“输入是 $a$ 或 $b$”，两份有标号的原始报告在两种输入下逐项互换。各报告绝对误差至多为 $\epsilon$ 时，半差的符号能保证识别的充要条件是 $\epsilon<\beta\kappa_n(1584/164025)$。在等号处，取逐项平均即得两种输入都相容的记录。若抹掉两次控制的标签，只保留无序报告对，这两个输入即使在零误差下也无法区分。
 
-取 $n=16$。由 $x_0=403/405,\ x_{j+1}=2x_j^2-1$ 精确算得 $\kappa_{16}=(99/101)(1-x_4^2)\in(0.97980,0.97982)$。已认证的 $\beta>0.0798$ 给出充分原始误差 $\epsilon<0.00075507$。与每种三角各走一圈的同类半差相比，检测余量扩大 $101.46$ 倍以上，每条延续由两个三角增加到三十二个。此读数给出所选标架的 $k$ 分量；两条输入的本征迹仍相同。
+所以三轴分布完全相同，当且仅当方向等概率且两步总选择同一方向。此条件对这个观察切片是充分的；要判定完整门，仍需知道双侧旋子。
 
-<a id="mirror-resonant-clock-shortest-positive-control"></a>
+取 $b=(1+i+j+k)/2$，用 $G_+(q)=bq\bar b$、$G_-(q)=\bar bqb$。由 $b^3=-1$ 可知 $G_+^2=G_-$、$G_-^2=G_+$。均匀选正负号 $S$，单步执行 $G_S$，两步都执行 $G_{-S}$。这样在每次配对实验中，两臂对每个输入四元数都给出相同输出。以 $S=+$ 的输入轴 $i$ 为例，单步为 $i\to j$，两步为 $i\to k\to j$，每一段的相邻坐标轴都垂直。记录中途的 $k$ 即可识别第二条路线。门的复合只给出末端作用，若要同时比较时钟，还需给两臂指定各段的时间律。
 
-**达到指定原始噪声余量，最少需多少个正向三角？** `CERT` 用[次序探针](#mirror-resonant-clock-order-k-sign)的两个候选 $a=LR,b=RL$，设 $d=1584/164025$。每种控制 $C$ 只用正向 $L,R$，每次原始实读数的误差分别至多为 $\epsilon$。同长度的词逐腿物理等钟。两个无噪声读数的距离恰为 $2\beta d|C_k|$，因为 $a,b$ 只在 $k$ 坐标上不同。给定任意一组已标号控制，已知增益时其精确判别阈值为 $\epsilon<\beta d\max_C |C_k|$。在边界及其以上，逐项取两预测的中点就是共同记录。同样的中点可以逐问返回给自适应选择控制的实验。
+<a id="mirror-native-one-two-random-frames"></a>
 
-对每个长度 $0\le n\le32$ 作了有限整数穷举。每个长度的最大 $|C_k|$ 都由两块词 $L^{\lfloor n/2\rfloor}R^{\lceil n/2\rceil}$ 达到。以下规则可复算这个有限证书。取整四元数生成元 $A=(403,40,-4,0),B=(403,4,-40,0)$，递推 $P_0=\{1\},\ P_{j+1}=\{pA,pB:p\in P_j\}$，每项保留四个整数。令 $m=\lfloor n/2\rfloor$，对每个后缀 $q=(w,x,y,z)\in P_{n-m}$ 取 $t=(z,y,-x,w)$，在 $P_m$ 上求最大的 $p\cdot t$。它正是未归一化乘积的 $k$ 坐标。逆序写字会只翻转 $k$ 坐标，因为 $k$ 反射是固定 $A,B$ 的反自同构，故求正的最大值即可。为加速，对前缀集逐次按坐标跨度最大的方向排序并从中间分半。设一簇的各坐标端点为 $l_j,u_j$，则 $\sum_j\max(t_j l_j,t_j u_j)$ 是整数上界。以两块词的绝对值为现有下界，只剪除上界不超过它的簇，其余簇分至八项以内逐点比较。最后除以 $405^n$。算法覆盖每一对前后缀，所有剪枝都用整数比较。
+**只记录一个端点时重合的一步门和两步门，可以用一根坐标轴分辨吗？** `MODEL` §38.18 的原生门为 $T(q)=Lq\bar R$，两侧各有八个旋子 $(1\pm i\pm j\pm k)/2$。一次抽样内 $L,R$ 可相关。一步从任一固定门分布采样，两步从同一分布独立采样两次。观察者有共同标定的 $i,j,k$ 无向轴，能对输入 $1,i$ 读取同一次抽得的门或同一门字。端点之间的相对姿态为 $T(i)\overline{T(1)}=Li\bar L$，复合时用总左旋子。若抽样都取 $R=L$，单看输入 $1$ 的端点，一步和两步必定都停在 $1$。
 
-在 $n\le31$ 内最优值由 $15+16$ 个三角达到，在 $(0.97690995,0.97690996)$ 内。即使用增益上界 $\beta<0.0799$，可耐受的原始误差也小于 $0.00075379$。在 $n=32$，$16+16$ 个三角配上 $\beta>0.0798$ 给出大于 $0.00075507$ 的余量。因此对这个二选一实验，要保证处理所有 $\epsilon<0.00075507$ 的读数，按每次延续的最坏长度计，**32 个正向三角已经最短**。上述两块词的最优性只逐长度核验到 32；更长的预算及其他控制字母需要各自的分析。
+`ARGUED` 左旋子八选一，对三根无向轴的作用只有正向、反向两种三循环。确实，共轭的旋转矩阵每个对角元都是两个坐标平方之和减去另两个平方，得零；列中余下的元素取 $0,\pm1$，单位范数保证恰有一个非零元。因此三轴置换没有不动点，必为三循环。取正向把 $i$ 送到 $j$，记其概率为 $p$。两个三循环按模三相加。按输出轴 $(i,j,k)$ 排列，一步和两步分布为
 
-<a id="mirror-resonant-clock-one-calibrated-control"></a>
-
-**若把两次实验用到的三角相加，32 个还能达到同一误差余量吗？** `CERT` 仍区分 $a=LR$ 与 $b=RL$。已标定探测器零点及增益时，只用一次 $C=L^{16}R^{16}$ 的原始实报告即可。精确四元数乘积给出 $\operatorname{Re}(Ca)\in(-0.199953115,-0.199953114)$、$\operatorname{Re}(Cb)\in(-0.181028980,-0.181028978)$。为确定一个固定的判决门槛，采用主线在网格 $35,70$ 上认证的归一化交叉响应 $B\in(0.13284409178549,0.13284409178551)$，原始增益为 $\beta=B\log(35)/\sqrt{35}$。乘上这个增益区间后，两种报告分别位于 $(-0.015963148,-0.015963146)$ 和 $(-0.014452351,-0.014452348)$。若每个原始报告的绝对误差小于 $0.00075539$，固定阈值 $-0.015207748$ 便能把两者分开。[网格及归一化区间](https://github.com/the-omega-institute/trureturing-books/blob/d6f073486c8b5579a60c1b9c2db3288576d645b9/books/omega-unification/zh/appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rh-resonance-crossed)
-
-因此要达到前述 $0.00075507$ 余量，已标定条件下的最少延续三角总数也是 32。总预算小于 32 时，每条延续都落在[31 个以内的严格下界](#mirror-resonant-clock-shortest-positive-control)中。这里计的是一次配置使用的延续三角数，默认校准已完成，刻度可提供所规定精度的原始读数。每次重新制备输入、统计重复与仪器增益校准需另外记录。若原始实坐标还有任意未知的共同加性零点，一次读数在两个候选下都可由平移拟合。先前的两次相反次序读数用半差消掉该零点，总共用 64 个延续三角。
-
-若每次读数都加上同一未知常数，而记录只包含这些延续报告，则 64 也是达到目标所需的最小总成本。设第 $i$ 个控制的 $k$ 分量为 $k_i$，两候选模板之差是 $\pm2\beta d k_i$，其中符号对所有控制一致。拟合任意公共偏移后，两模板的最大范数距离为 $\beta d(\max k_i-\min k_i)$，正好是模板差极差的一半。两组有界误差可共同承担这个距离，故原始判别余量是 $\beta d(\max k_i-\min k_i)/2$。若控制逐次自适应选择，可先逐问返回两个纯模板的中点。序列结束后，选两个相反的常数偏移使极端误差居中，得到同一记录在两个候选下的实现。
-
-若总长至多 63，达到最大和最小 $k_i$ 的两个不同控制的长度之和也至多 63。复用上节的精确整数搜索直到长度 34。若其中一词长至少 35，另一词长至多 28，极差因此至多 $1+0.94917$。两词均长至多 34 时，逐一比较长度和至多 63 的长度对，其最大可达极差在 $(1.95671784,1.95671785)$，由长度 $31,32$ 且 $k$ 符号相反的两个控制达到。乘 $\beta d/2$ 并用 $\beta<0.0799$，两种情况下的余量都小于 $0.00075491$。总长 64 的镜像次序对达到目标。此下界允许空控制和较短参考，也允许两条路线时长不同，因此也适用于逐腿等钟的配对。
-
-- <a id="mirror-reunion-redshift-acceleration-curvature"></a> [四段重逢在平直加速实验室里也会产生钟差。增加什么读数能检验潮汐曲率？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-reunion-redshift-acceleration-curvature)
-- <a id="mirror-static-hidden-rate-bound"></a> [两端钟和加速度计都与匀加速坐标的预言吻合，中间的钟最多还能偏离多少？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-static-hidden-rate-bound)
-- <a id="mirror-three-column-finite-clock-inverse"></a> [能从两次重逢的钟差算出两侧站钟走多快吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-column-finite-clock-inverse)
-
-- <a id="mirror-octant-route-accelerometers"></a> [球面上走一次直角弧，或转折后走两次，端站钟与沿路传回的加速度计各会读到什么？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-octant-route-accelerometers)
-- <a id="mirror-two-orthogonal-clock-tidal-vector"></a> [直连一次和沿两个正交方向分段比较，在哪些读数上严格等价？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-two-orthogonal-clock-tidal-vector)
-- <a id="mirror-quarter-hop-finite-aperture"></a> [观察窗有有限宽度时，两次正交步有多大比例会落进一次正交步的切片？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-quarter-hop-finite-aperture)
-- <a id="mirror-three-clock-affine-spectral-sign"></a> [三个等距站的静止钟率成等差数列。用黎曼零点作频率时，读数也成等差数列吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-three-clock-affine-spectral-sign)
-- <a id="mirror-four-ray-random-hop-test"></a> [每走一步都用起点作参照测回返概率，能区分四条原生射线和整个四元数球面吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-ray-random-hop-test)
-
-- <a id="mirror-right-turn-midpoint-vector"></a> [只带一个方向标记，抵达后能读出经过的中点吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-right-turn-midpoint-vector)
-- <a id="mirror-coherent-midpoint-fourier-modes"></a> [经过不同中点的路线若相干重合，哪些相位能被读出？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-coherent-midpoint-fourier-modes)
-- <a id="mirror-midpoint-winding-one-shot"></a> [中点的相位绕数需要积累许多次试验才能知道吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-winding-one-shot)
-
-- <a id="mirror-midpoint-rh-parity-clock"></a> [怎样把零点钟接入正交中点实验，并用一个二值读数区分短延迟的响应？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-rh-parity-clock)
-- <a id="mirror-midpoint-aperture-winding-overlap"></a> [观察者放行同样多的中点路径，能保留下多少绕数信息？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-aperture-winding-overlap)
-- <a id="mirror-rh-midpoint-mode-tail"></a> [方向仪只接受有限个角模式，完整零点钟会漏掉多少试次？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rh-midpoint-mode-tail)
-- <a id="mirror-midpoint-parity-prime-abel"></a> [沿中点圆平均会把素数的信号抹去哪一部分？又能从扫描中恢复什么？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-parity-prime-abel)
-
-- <a id="mirror-finite-aperture-right-turn-continuation"></a> [两条路线在观察窗内投影出相同的方向，再走一步还能分辨它们吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-finite-aperture-right-turn-continuation)
-- <a id="mirror-rh-midpoint-fifty-two-trials"></a> [需要多少次独立试验，才看得出角模式的响应来自第一对零点还是完整谱？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rh-midpoint-fifty-two-trials)
-- <a id="mirror-midpoint-prime-three-sample-noise"></a> [三个有限精度的奇偶读数能检出一个给定的素数幂响应吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-prime-three-sample-noise)
-- <a id="mirror-four-midpoint-prime-corners"></a> [把连续中点圆换成四个方向，素数折点会呈现什么形状？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-midpoint-prime-corners)
-- <a id="mirror-four-angle-clock-inverse"></a> [从一个固定的四方向观察角连续扫描，能否解开两种延迟的混合？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-angle-clock-inverse)
-- <a id="mirror-midpoint-rotated-grid-mode-error"></a> [每次把有限采样格转过一个随机角度，能否定量比较它和连续中点圆？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-rotated-grid-mode-error)
-
-- <a id="mirror-native-fixed-endpoint-midpoint-circle"></a> [保持起点和终点固定时，§38.18 的 64 个地址可以把中点窗转到哪些方位？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-native-fixed-endpoint-midpoint-circle)
-- <a id="mirror-hurwitz-hub-midpoint-rationality"></a> [两个端站都是有理单位旋子，就能选到一条经过有理单位中点的双段路线吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-midpoint-rationality)
-- <a id="mirror-midpoint-exchanging-endpoints"></a> [如果仪器允许起点和终点交换，原生门能否把中点 $j$ 送到 $k$？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-exchanging-endpoints)
-- <a id="mirror-hurwitz-hub-midpoint-height"></a> [有理单位中点要用多大的分母，才能把第二段逼近四分之一圆弧？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-midpoint-height)
-
-- <a id="mirror-hurwitz-pell-zero-dark-samples"></a> [用零点钟读 Pell 有理中点时，分母增长会怎样改变样本数？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-zero-dark-samples)
-- <a id="mirror-hurwitz-pell-neighbor-counts"></a> [只比较两个可制备的有理中点，需要多少次暗端读数？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-neighbor-counts)
-- <a id="mirror-hurwitz-pell-full-spectrum-sample-bracket"></a> [平方延迟很小时，如何认证完整谱的样本需求？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-full-spectrum-sample-bracket)
-
-<a id="mirror-native-register-axis-ambiguity"></a>
-
-**把所有地址的六个素数指数分别相加，能否判定三步后回到原来的轴？** `MODEL` 用 §38.18 的平方自由地址 $N\mid30030$ 代表已选的双侧旋子。这里测量的是 $i,j,k$ 的无向轴。右因子对三个轴的置换总是两个相反三循环中的一个。记 $\chi(N)=(N\mid71)$ 为模 71 的勒让德符号。它在地址素数 $2,3,5,7,11,13$ 上依次为 $+,+,+,-,-,-$。若右卦的三个符号为 $\beta_l$，则 $\chi(N)=-\beta_1\beta_2\beta_3$。直接共轭 $i$ 可见，它流向 $j$ 轴当且仅当 $\beta_1\beta_2\beta_3=1$。因此选定三循环的正向后，字中各步的有向步长为 $\chi(N)$ 或统一取其负号，终轴回返恰当这些步长之和模三为零。
-
-`ARGUED` 按时间次序比较两个地址字 $(1,462,1)$ 与 $(14,33,1)$。它们每个地址的左右卦相同，因此带符号起点 $1$ 全程固定。两个字的地址乘积均为 $462$，六个素数寄存器的累计指数完全相同。第一个字的特征为 $(+,+,+)$，直接共轭得到终点 $-i$。第二个为 $(-,-,+)$，共轭得到 $j$。第一个返回 $[i]$，第二个离开它。在固定字长的一步实验中没有回返，二步回返恰当两个特征异号，而这一条件由地址乘积的特征决定。因此三步是相同总账掩盖不同回返的最短字长。结论比较已选择的地址所实施的旋转。运行按优先级选取首个可整除分式的程序还取决于输入寄存器。
-
-- <a id="mirror-rational-quarter-midpoint-criterion"></a> [给定任意两个有理单位端点，怎样判定是否存在精确有理的双段中点？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-midpoint-criterion)
-- <a id="mirror-native-quarter-midpoint-census"></a> [§38.18 的原生端点中，哪些可以通过两段有理四分之一弧相连？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-native-quarter-midpoint-census)
-- <a id="mirror-rational-quarter-path-denominator"></a> [若两个有理端点之间没有精确的有理双段路线，多走几段一定能补上吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-path-denominator)
-- <a id="mirror-hurwitz-hub-station-error"></a> [如果终站方位只标定到一个误差角，两段有理正交弧的障碍还能被检出吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-station-error)
-- <a id="mirror-two-leg-joint-denominator-bound"></a> [允许两段都偏离正交，能否在同样的分母预算下做得更好？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-two-leg-joint-denominator-bound)
-- <a id="mirror-rational-quarter-path-three-classes"></a> [除了判定从 $1$ 能走到哪一侧，还能为每个起点标记所有有理正交步必定保持的量吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-path-three-classes)
-- <a id="mirror-hub-two-paths-same-transport"></a> [两个端站和全部方向输运都已确定，随身钟还可能区分路线吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hub-two-paths-same-transport)
-- <a id="mirror-rational-quarter-components"></a> [同一个标签能保证两个有理测站之间存在有限条正交弧吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-components)
-- <a id="mirror-hub-full-transport-mates"></a> [读出整个标架的输运后，中间测站还剩多少种可能？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hub-full-transport-mates)
-
-- <a id="mirror-quarter-native-bridge-observation"></a> [在相同总时长内，中途记录一次正交连通分支，会改变最后重逢的概率吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-native-bridge-observation)
-- <a id="mirror-quarter-native-zero-clock-three-returns"></a> [同一段钟时能否分辨中途观测与重抽谱纵标？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-native-zero-clock-three-returns)
-- <a id="mirror-quarter-bridge-mixture-two-times"></a> [只看末端分支，怎样估计三种制备各占多少？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-bridge-mixture-two-times)
-- <a id="mirror-native-bridge-signed-revival"></a> [任意多次分支读数都相同，两种传播还能在终点分开吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-native-bridge-signed-revival)
-- <a id="mirror-quarter-zero-clock-frequent-observation"></a> [在固定总时长内越来越频繁地读出分支，两种零点钟是否都会回到出发分支？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-frequent-observation)
-- <a id="mirror-quarter-zero-clock-memory-scale"></a> [记录次数增加时，同一个零点钟要保留多少段，才能在终点看出记忆？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-memory-scale)
-- <a id="mirror-quarter-zero-clock-height-scale"></a> [同样逐段重抽，有限零点表和完整谱为什么会给出不同的返回率？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-height-scale)
-
-- <a id="mirror-quarter-class-finite-resolution"></a> [有理正交路径的三个分支，能用有限精度的方向读数分辨吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-class-finite-resolution)
-- <a id="mirror-quarter-class-two-station-distance"></a> [如果出发与到达的有理测站都可选择，哪两个不同正交分支能靠得最近？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-class-two-station-distance)
-- <a id="mirror-quarter-zero-clock-joint-resolution"></a> [频繁测量时，谱带变窄和同一零点被多次复用，都能增加返回率。怎样区分两者？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-joint-resolution)
-- <a id="mirror-quarter-zero-clock-calibration-corners"></a> [若相干可见度也有误差，哪些素数幂读数能辨认中途发生了什么？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-zero-clock-calibration-corners)
-- <a id="mirror-quarter-class-local-resolution"></a> [只考察某个实方向附近的测站，能改善最难区分的两个分支之间的距离吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-bridge-quarter-class-local-resolution)
-
-<a id="mirror-quarter-class-coherent-query-count"></a>
-
-**若测站以自旋门作用在探针上，要查询多少次才能分出一对已知候选？** `MODEL` 以标准二维酉表示编码两个无噪声单位四元数 $p,q$。已知这两个候选，给出其中一个的黑箱。全局符号不影响对应量子信道，取 $\delta=\arccos|\langle p,q\rangle|\in(0,\pi/2]$。两相对本征相位可取为 $\pm\delta$。允许相干探针、无噪声控制及末端联合测量。
-
-`ARGUED` 最少需要 $N_*=\lceil\pi/(2\delta)\rceil$ 次查询来完美分辨。当 $N<N_*$ 时，等先验最小错误率为 $(1-\sin(N\delta))/2$。对任何单次输入，即使带辅助系统，两输出纯态夹角也至多为 $\delta$，因为相对门的期望是 $e^{i\delta},e^{-i\delta}$ 的凸组合，绝对值至少为 $\cos\delta$。把两种自适应电路逐次替换为对方的门，纯化测量并用射影角的三角不等式，最终夹角至多 $N\delta$。并行使用 $N$ 次时，可在全正与全负两个本征张量上各给一半概率，达到内积 $\cos(N\delta)$。阈值处 $\pi/2\le N_*\delta<\pi$（$\delta=\pi/2$ 时取单次）。两端本征相位的平均实部非正，而中间一对相位的平均实部非负：偶数次时可取零相位，奇数次时取 $\pm\delta$。适当加权可使内积为零。这给出可实施的并行测量。
-
-对于[分母至多为 $B$ 的跨分支候选](#mirror-quarter-class-two-station-distance)，令 $O$ 为上限内最大奇数，$T$ 为上限内最大模四余二数。将任意测站换成对跖点保持分支和分母，故最小射影角为 $\delta_B=\arccos(1-1/(OT))$。于是在所有已校准的跨分支二选一问题中，最难一对的查询数为 $\lceil\pi/(2\delta_B)\rceil\sim\pi B/(2\sqrt2)$。例 $B=14$ 时，$\cos\delta_B=181/182$，15 次相干调用可完美分开。若另行限制每次制备独立的最优单次纯探针，$N$ 个输出的内积为 $(181/182)^N$。即使保留末端联合测量，也需要 151 次才能把等先验错误率降至 $5\%$。这些次数适用于已知两候选的实验。
-
-<a id="mirror-quarter-hopf-axis-parity"></a>
-
-**丢弃旋子的纤维相位，只留下它把 $i$ 送往的方向，还能读出正交分支吗？** `ARGUED` 对有符号有理单位四元数 $q$ 读 $v=q i\bar q$。将纯单位 $v=(A i+B j+C k)/D$ 约到最小正公分母。$D$ 必为奇数，$A,B,C$ 中恰有一个奇数：三个平方模四的和不能在有奇项时为零，而范数一又迫使它们中恰一项为奇。在 $i,j,k$ 三个位置出现奇数，分别对应 $q$ 属于[三个正交分支](#mirror-rational-quarter-components)中的 $K,HK,H^2K$。对于 $q\in K$，模二约化后 $q$ 是四个坐标单位之一，其共轭作用固定 $i\bmod2$。再左乘 $H=(1+i+j+k)/2$ 使输出虚坐标循环 $i\to j\to k\to i$。将方向整体取负保持这一判别。这是对精确有理坐标的读数。
-
-哪些方向确实能由这样的旋子产生？写 $v=x i+y j+z k$。若 $v\ne-i$，令 $g=(1-v i)/2$，则 $g i=v g$，$N(g)=(1+x)/2$。所有非零有理解 $q i=vq$ 恰为 $g c$，其中 $c$ 是交换 $i$ 的非零有理复数。范数一的解存在，当且仅当 $(1+x)/2$ 是两个有理平方的和，因为高斯有理数的范数在取逆下封闭。正有理数满足此条件，当且仅当每个模四余三素数的赋值都是偶数；清分母再用整数的两平方和分类即可。$v=-i$ 时直接取 $q=j$。例如 $v=(i+2j+2k)/3$ 是有理单位方向，但 $(1+x)/2=2/3$ 在素数三处的赋值为奇数，从 $i$ 出发没有有理单位提升。[冻结的两平方和分类](lean:D5/S3/PrimeForms/SumTwoSquaresClassification.eq_sq_add_sq_iff_even_factorization)
-
-<a id="mirror-quarter-hopf-dark-zero-budget"></a>
-
-**要做多少次暗端口试验，才能分辨霍普夫轴的小偏转？** `MODEL` 取参考旋量 $1$ 和另一制备 $q=(D-1+b i+j+k)/D$，其中 $b$ 为正奇数，$D=(b^2+3)/2$。其范数为一。沿 $i$ 测量布洛赫方向为 $v=q i\bar q$ 的量子位，暗端口概率为 $u=(1-v\cdot i)/2=2/D^2$。另一台仪器接受单独标定的延迟输入，参考制备取零，另一制备取 $u$。每轮独立试验都从指定的宽度一泊松零点谱重抽一个有符号纵坐标。以 $F$ 记其余弦均值，暗端口概率为 $P=(1-F(u))/2$。两种实验的理想参考都只会出亮。两种制备等先验时，只要出现一次暗结果，最优判别便选另一制备。若其暗概率为 $p>0$，固定做 $m$ 轮的平均误判率为 $(1-p)^m/2$。[单轴观测](#mirror-quarter-hopf-axis-parity)
-
-`CERT` 下表给出平均误判率至多 $5\%$ 的最少轮数，区间表示该最少轮数的上下界，含两端。目录按前 10,142 对零点自身的总质量归一化。
-
-| 制备 | 直接测轴 | 目录延迟 | 完整谱延迟 |
-|---|---:|---:|---:|
-| $b=5$，$D=14$，$u=1/98$ | 225 | 13 | 12 |
-| $b=49$，$D=1202$，$u=1/722402$ | 1,663,391 | 10,869,425 | 25,263–25,451 |
-
-将每个已列正纵坐标圈在半径 $3\cdot10^{-9}$ 的区间内，令 $w_\gamma=2/(1+\gamma^2)$，对 $w_\gamma\sin^2(\gamma u/2)$ 求和，再除以前缀质量。完整谱使用 $S=1/8$ 的端点标定和已有的正格林核。令 $C=\cosh S$，对其正则源项 $f$ 使用同一组初等不等式，得到
 $$
--1.84<-2\cosh(S/2)+\frac1{4C}-\frac{7SC}{12}
-\le f(x)\le-2+\frac{e^{S/2}}4+\frac{SC}{12}<-1.72 .
+u=(0,p,1-p),\qquad v=(2p(1-p),(1-p)^2,p^2).
 $$
-格林核对 $f$ 的积分因此介于 $-1.84J$ 与 $-1.72J$ 之间，$J$ 为该核对常数一的积分。代入得两行完整谱暗概率依次落在 $(0.1755479,0.1775390)$ 和 $(0.00009047057,0.00009114311)$ 内。用概率区间的原精度计算 $\lceil\log10/[-\log(1-p)]\rceil$，再舍入展示的概率端点。[格林核与端点标定](#mirror-hurwitz-pell-full-spectrum-sample-bracket)
 
-`ARGUED` 固定探测器仅凭一份未知输出量子位，能取得这样的增益吗？令 $E$ 为暗结果的效应算子，$\lvert+i\rangle$ 为亮参考态。参考态的暗概率为零，由正性得 $E\lvert+i\rangle=0$。再由 $0\le E\le I$ 得 $E\le I-\lvert+i\rangle\langle+i\rvert$。故这一量子位上的最大暗概率恰为 $u$，沿轴直接测量即达此界。$D=14$ 时，同一损失 $1/98$ 对应的完整谱暗概率超过 $0.175$。其轮数预算以制备端另行提供延迟为条件。
+两步方向相反才回到 $i$。把总变差定义为 $\tfrac12\sum_a|u_a-v_a|$，由对称性只需看 $p\ge1/2$。设 $p_*=(\sqrt5-1)/2$，在 $[1/2,p_*]$ 上总变差为 $2p(1-p)$，在 $[p_*,1]$ 上为 $p-(1-p)^2$。前者递减，后者递增，故对所有原生门分布都有
 
-<a id="mirror-quarter-hopf-fixed-resolution"></a>
-
-**参考旋子固定为 $1$，只读一根霍普夫轴需要多精细的角度分辨率？** `ARGUED` 比较 $i$ 与 $q i\bar q$ 所在的无向直线，其中 $q=(a+bi+cj+fk)/D$ 属于另外任一正交分支，约分分母 $D\le B$，$B\ge2$。四个分子都是奇数。记两条无向直线的较小夹角为 $\theta\in[0,\pi/2]$，则
 $$
-\sin^2(\theta/2)=\frac{\min(a^2+b^2,c^2+f^2)}{D^2}.
+d_{\rm TV}(u,v)\ge 2(\sqrt5-2).
 $$
-这是因为两条定向单位向量的内积为 $(a^2+b^2-c^2-f^2)/D^2$。最小值的分子可能为二，下一种可能至少为十。
 
-设 $D_*$ 为上限内满足 $D\equiv2\bmod4$ 且 $D^2-2$ 可写成两个整数平方和的最大 $D$。则最小夹角恰为 $2\arcsin(\sqrt2/D_*)$。用 $D^2-2=a^2+b^2$ 的表示并令 $c=f=1$，即有原始解，且共轭给出另一个分支。这一选择优于所有分子至少为十的候选，证明如下。取 $F_t=2(t^2+t+1)$、$t\ge0$ 整数，则 $(F_t-1)^2+(2t+1)^2+2=F_t^2$。若 $T$ 是上限内最大模四余二数，选 $F_t\le T<F_{t+1}$，便有 $T\le F_t+4t\le5F_t/3$。所以 $10/T^2>2/F_t^2$。最优点必取分子二，继而由 $D_*$ 达到。[可达分支与两平方和检验](#mirror-quarter-hopf-axis-parity)
+取 $b=(1+i+j+k)/2$，以概率 $p_*$ 取 $L=R=b$，其余取 $L=R=\bar b$ 即达到该界。一个观测端点始终相同，保留轴输运后的两种预言至少相差约 $0.4721$（总变差）。这个比较针对两步独立抽样和同一标架。给两条路线规定相同的外部总时长，还需分别校准各段用时。[三门次序与自旋输运](#mirror-native-cyclic-spin-clock)
 
-因 $F_{t+1}-F_t=O(\sqrt{F_t})$，这一最小角距为 $\sqrt8/B+O(B^{-3/2})$。作为同一标定的参照，[完整旋子的角距](#mirror-quarter-class-finite-resolution)具有 $B^{-1/2}$ 的尺度。两种读数都能精确指认分支，但只取一根轴会使不同分支在实角度上更接近。
+<a id="mirror-native-one-two-chiral-readout"></a>
 
-<a id="mirror-quarter-hopf-two-station-resolution"></a>
+**同一个双侧输运若由一门或两门实现，哪一种相位测量还能看出差别？** `MODEL` 取原生地址 $30030$ 的左右旋子 $(b,b)$，$b=(1+i+j+k)/2$，地址 $1$ 给出逆对 $(\bar b,\bar b)$。在共同标架内，一臂执行 $30030$ 一次，另一臂执行 $1$ 两次。因 $b^3=-1$，两步的旋子对是 $(-b,-b)$。对任何四元数 $q$，$(-b)q\overline{(-b)}=bq\bar b$，所以保留全部四个实坐标仍给出相同的末端输运。当 $q=i$ 时两臂分别走 $i\to j$、$i\to k\to j$。按相邻坐标轴间的短大圆弧作时间插值，在同一角速度下，总弧长分别为 $\pi/2,\pi$，相同终态容许不同的累计弧时。[原生半周门词中的单侧符号](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
 
-**两端测站都可以移动时，单轴读数会把两个不同分支拉得多近？** `ARGUED` 在[单轴夹角公式](#mirror-quarter-hopf-fixed-resolution)中以相对旋子 $r=\bar p q=(a+bi+cj+fk)/m$ 代替 $q$。若两端分母的奇数部分为 $d,e$，则 $m\mid M=2de$。四个分子均为奇数，故两条无向轴的最短弦长至少为 $\sqrt8/M$。在两端分母均至多为 $B$ 的条件下，$C_0$ 与任一非平凡类间的最小轴夹角为 $(\sqrt8+o(1))/B^2$，两个非平凡类间则为 $(2\sqrt8+o(1))/B^2$。
+`ARGUED` 在 $\operatorname{Spin}(4)=\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R$ 到四维旋转的覆盖中，比较这两个门字得到中心元 $(-1,-1)$。再假定仪器能把**各臂指定的有符号左旋子**相干地作用在同一归一化手征自旋量 $\psi$ 上，并校准两臂间的标量相位。两输出为 $b\psi$ 与 $-b\psi$，零相差合束时亮端口概率为 $\|(b\psi-b\psi)/2\|^2=0$。以相同左提升通过两臂作对照，读数为 $1$。若仪器只实现四元数上的双侧变换，其输入输出仅决定旋转；指定、执行并保留这个提升的相对符号是附加的物理条件。
 
-为达到首项，取 $b^2+3=4de$，则 $r=(M-1+bi+j+k)/M$ 的范数为一，夹角为 $2\arcsin(\sqrt2/M)$。其实部具有全分母 $M$，故[Hurwitz 整环的因子分解构造](#mirror-quarter-class-two-station-distance)可将它分配到指定的两端高度；共轭可交换非平凡的相对分支。两个非平凡类的情形取 $d=n^2+n+1,\ e=n^2-n+1,\ b=2n^2+1$。选最大的 $n$ 使 $2d\le B$，则两端高度均为 $B-O(\sqrt B)$，得到 $M\sim B^2/2$。
+<a id="mirror-native-three-axis-coherent-cut"></a>
 
-在一端分母为奇数的情形，取 $u^2-2v^2=-1$ 的正奇数解，使 $v$ 与 $B^{1/6}$ 同阶。这可从 $(1,1)$ 用递推 $(u,v)\mapsto(3u+4v,2u+3v)$ 完成。因 $u,v$ 互素，$xv-yu=2$ 有奇数解，保持奇性的步幅为 $(2u,2v)$。令
+**两段正交弧与直达弧等时，在接缝读取一次路径标号，会改变末端概率吗？** `MODEL` 使用[三轴的对数弧钟](#mirror-native-three-axis-clock-semigroup)。等长的两段锐角短弧在中点正交，直达弧角满足 $\cos c=\cos^2a$，故 $T(c)=2T(a)$。现在另行制备三个正交模式作为坐标轴标号 $0,1,2$ 的相干载体。令 $S$ 将标号循环前移一位，$S^{-1}=S^2$。只给正反两个移位指派复振幅 $u,v$，则 $uS+vS^{-1}$ 的酉性要求 $u\bar v=0$ 且 $|u|^2+|v|^2=1$。这是因为其伴随乘积中 $I,S,S^2$ 线性无关。要让两个方向在这个三模式空间内相干分支，可以再给保持原标号的振幅。
+
+`ARGUED` 等权模式上的正交投影为 $\Pi=(I+S+S^2)/3$。选定耦合频率 $\omega>0$，令传播算符为 $U(t)=I+(e^{-i\omega t}-1)\Pi$。选 $\cos a=e^{-\pi/(K\omega)}$，每段弧钟 $T(a)=-K\log\cos a=\pi/\omega$。每半程于是施以有理矩阵 $I-2\Pi$，整程为恒等。以模式 $0$ 入射，中点到三个模式的振幅为 $1/3,-2/3,-2/3$。若中点保持相干，回到 $0$ 的三条路线振幅相加为 $1$。若在中点理想测量标号并舍弃读数，第二段的条件返回率与第一段的相应到达率相同，最终返回率为
+
 $$
-d=(x^2+3u^2)/4,\qquad e=(y^2+3v^2)/4,\qquad b=(xy+3uv)/2 .
+\left(\frac19\right)^2+2\left(\frac49\right)^2=\frac{11}{27}.
 $$
-它们满足 $4de-b^2=3$，$d,e$ 均为奇数。沿此等差数列取最大正 $x$，使 $d,2e$ 都不超过 $B$。由 $y=(vx-2)/u$ 及 $u^2=2v^2-1$，两高度的差为 $O(B/v^2+\sqrt B/v+1)$。每次推进两高度的改变量均为 $O(v\sqrt B)$，所以两个高度都为 $B-O(B^{2/3})$。这给 $M\sim B^2$。最后用小角弦长与角度之比趋于一即得两种常数。例如 $p=(6-2j+3k)/7,\ q=(5+i-j+3k)/6$ 给出 $r=(41+9i+j+k)/42$，其定向轴内积已达 $440/441$。
 
-<a id="mirror-quarter-three-label-universal-probe"></a>
+若中点操作为 $\rho\mapsto\lambda\rho+(1-\lambda)\operatorname{diag}\rho$，$0\le\lambda\le1$，返回率为 $(11+16\lambda)/27$。外部钟时、两段传播与初末探针均固定。这个有限路径振幅和采用指定的三模式耦合与中点操作，原生门给出其中的循环标号。
 
-**只知道一个自旋门的分母上限，不预先给出两个候选，怎样读出它属于哪个正交分支？** `MODEL` 黑箱提供同一个无噪声 $SU(2)$ 门，单位四元数分母不超过 $B\ge2$。给定 $B$ 可以枚举有限目录，符号相反的两站同属一类。[不同分支的最小射影角](#mirror-quarter-class-coherent-query-count)记为 $\delta_B$。先估计门的方向，再输出距估计值最近的目录测站的类别。若角误差小于 $r=\delta_B/2$，返回的类别必正确。
+<a id="mirror-native-three-mode-prime-visibility"></a>
 
-`ARGUED` 每轮并行调用 $2m$ 次，使所有整数自旋 $j=0,\ldots,m$ 都可用。在每个自旋空间取一份不可约表示及同维辅助空间，令 $d_j=2j+1$、$\Phi_j$ 为两者上的归一化最大纠缠态。输入各 $\Phi_j$ 的等幅相干叠加。用 Haar 概率测度在 $SU(2)$ 上作协变读出，其种子向量为 $\sum_j d_j\Phi_j$。群平均消去不同自旋之间的交叉项，并在每个自旋与辅助空间之积上给出单位算子，故这是一项归一化测量。由表示特征标，估计值相对于真门的密度为 $|\sum_{j=0}^m\chi_j(\theta)|^2/(m+1)$，其中 $\chi_j(\theta)=\sin((2j+1)\theta)/\sin\theta$。Haar 径向密度为 $2\sin^2\theta/\pi$。折叠到射影角 $\delta=\min(\theta,\pi-\theta)$，利用奇数频率正弦和可得精确密度
+**素数回声能区分谱相位平均和中点记录吗？** `MODEL` 采用上面的等时三模耦合器，三条路径对返回振幅的权重为 $w=(1,4,4)/9$。在中点给模式 $j$ 施加相位 $e^{id_j\Gamma_j}$，带符号纵坐标取自居中、宽度为一的泊松零点谱。记 $M(s)=\mathbb E\cos(s\Gamma)=Y(s)/Z$。每轮随机选定共享分组，同组使用一次抽取，各组独立抽取。记模式 $i,j$ 同组的概率为 $c_{ij}$。另以概率 $1-\lambda$ 独立测量中点模式标签并丢弃结果。取 $(d_0,d_1,d_2)=(0,s,-s)$，固定几何钟时，扫描相位增益。中点操作将第 $i,j$ 个非对角元乘以 $\lambda\mathbb E e^{i(d_i\Gamma_i-d_j\Gamma_j)}$，因此返回概率为
 $$
-\frac{4\sin^4((m+1)\delta)}{\pi(m+1)\sin^2\delta},\qquad 0<\delta<\pi/2 .
+ P(s)=\frac{11}{27}+\frac{\lambda}{81}
+ \left(16M(s)+32\bigl(c_{12}M(2s)+(1-c_{12})M(s)^2\bigr)\right).
 $$
-所以 $\Pr(\delta\ge r)\le4\cot r/[\pi(m+1)]$，对所有未知输入成立。选 $m+1\ge16\cot r/\pi$ 可令每轮误判概率至多 $1/4$。独立重复 $K$ 轮并取多数，误判概率至多 $e^{-K/8}$。固定目标误差 $0<\varepsilon<1/2$，查询数上界随 $B$ 线性增长；允许变化的误差时，上界为 $O(B\log(1/\varepsilon))$。反过来，三类判别必须也能区分目录中最近的跨类已知二选一，自适应查询角界给出固定误差下 $\Omega(B)$ 的下界。这里计数的是门的调用，目录枚举和协变读出的实现属于另一项资源。
+零延迟值 $P(0)=(11+16\lambda)/27$ 标定剩余可见度。若仪器保留每轮实际抽取的纵坐标，在第二段前施加相应逆相位，则所有延迟都恢复这个返回概率。中点标签若被完整测量并丢弃，即使逆转相位，返回概率仍为 $11/27$。[等时耦合器与中点测量](#mirror-native-three-axis-coherent-cut)
 
-<a id="mirror-quarter-hopf-rational-orbits"></a>
+`ARGUED` 在 $s_*=\log(2)/2$ 处，仅共享对所对应的项到达首个素数。斜率右限减左限为 $(64/81)\lambda c_{12}J$，其中 $J=\log(2)/(\sqrt2 Z)$。一般地，给模式 $i,j$ 施加相反延迟，剩余模式的延迟置零，斜率跳跃为 $4\lambda w_iw_j c_{ij}J$。当 $\lambda>0$ 时，轮换三次即可恢复三个两两共享率。共享率描述的是抽取机制，独立抽取时恰好抽中同一纵坐标也已计入独立项。[配对零点显式公式与斜率跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
-**改变仪器的起始方向，哪些有理切片可以由同一个旋子相连？** `ARGUED` 对有理纯单位 $w\ne-i$ 定义 $g_w=(1-wi)/2$、$\sigma(w)=N(g_w)=(1+w_i)/2$；取 $g_{-i}=j$、$\sigma(-i)=1$。这里 $N$ 为四坐标的平方和。用 $L(w)$ 记录 $\sigma(w)$ 在模四余三的素数上赋值为奇数的那些素数。给定起始轴 $n$ 和读出轴 $v$，有理单位 $q$ 使 $q n\bar q=v$ 的充要条件就是 $L(n)=L(v)$。事实上 $g_w i=w g_w$，故所有非零有理输运元都是 $g_v z g_n^{-1}$，其中 $z\in\mathbb Q(i)^\times$。将其范数取为一，等价于 $\sigma(n)/\sigma(v)$ 是高斯有理数的范数。这正是[两平方和判据](#mirror-quarter-hopf-axis-parity)。在输运存在时，两读数的奇坐标位置之差按模三给出 $q$ 的分支。每个素数标签的轨道都含有三种奇坐标位置，因为 $H$ 会循环坐标。
+`CERT` 对模式 $1,2$，取 $d=10^{-3}$，用 $(P(s_*+d)-2P(s_*)+P(s_*-d))/d$ 估计跳跃。只要每个概率的绝对误差至多为 $10^{-4}$，跳幅误差就小于 $0.93$。由 $0.04586<Z<0.04614$ 及显式公式，在 $[0.28,0.73]$ 避开素数回声的位置，有 $|M''|\le(Z+2\cosh(0.365)+(1-e^{-0.56})^{-1})/Z<110$。在 $s_*$ 两旁 $0.01$ 之内取半宽 $0.05$ 的对称割线，由 $|M|\le1$ 得 $|M'|\le20+110(0.05)/2<23$。代入返回概率公式，这个邻域中跳点两侧的 $|P''|<527$。三点跳幅估计的总误差至多为 $527d+4\times10^{-4}/d$。当 $\lambda=1$ 时，$c_{12}=0$ 的跳幅为零，$c_{12}=1$ 的跳幅大于 $8$，阈值 $4$ 可区分这两种制备。[完整零谱的归一化界](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate)
 
-所有由模四余三素数组成的有限集合都能出现。令 $M$ 为所选素数的乘积，由四有理平方和表示取有理四元数 $a$ 满足 $N(a)=M$。则 $w=a i a^{-1}$ 是有理纯单位，且 $g_w^{-1}a$ 交换 $i$，从而 $\sigma(w)$ 和 $M$ 相差一个高斯有理范数因子。例如 $(i+2j+2k)/3$ 和 $(-i+2j+2k)/3$ 均有标签 $\{3\}$，有理单位 $(2+j+2k)/3$ 将前者送至后者。[冻结的四有理平方和表示](lean:D5/S3/Quantum/Entanglement/Marginals/RationalQubitMixedEndpoint.four_rational_squares)
-
-若要同时匹配两对非平行输入与输出 $(n_1,v_1),(n_2,v_2)$，还须检验一个平方条件。先核对两对轴的格拉姆矩阵相同，再解有理线性方程 $a n_r=v_r a$，$r=1,2$。格拉姆条件确定一个保定向的实转动，故有非零实解；两个非平行虚四元数的公共交换元只有实标量，解空间维数为一。有理行消元给出非零有理生成元 $a$。共同单位提升存在，当且仅当 $N(a)$ 是有理平方；存在时为 $\pm a/\sqrt{N(a)}$。取 $i\mapsto i$ 和 $j\mapsto(-3j+4k)/5$，两项各自可制备，格拉姆矩阵及奇位置移位也一致。共同生成元却是 $1+2i$，范数为五，故两次读数不能来自同一个有理单位旋子。
-
-<a id="mirror-quarter-hopf-two-input-risk"></a>
-
-**只有独立制备的自旋态可读时，增加一根正交输入轴能节省多少次重复？** `MODEL` 已知两个跨分支候选 $p,q$，等先验。一次使用把指定输入方向的正自旋态送给未知门，保留输出，可在末端联合测量。设相对旋子 $r=(a+bi+cj+fk)/m$ 已约分。输入 $+i$ 时两纯输出的平方重叠为 $F_i=1-(c^2+f^2)/m^2$。输入 $+j$ 时为 $F_j=1-(b^2+f^2)/m^2$。给定 $N$ 个独立的同样探测单元，若单元平方重叠为 $F$，等先验最优错误率为 $(1-\sqrt{1-F^N})/2$。
-
-`ARGUED` 只输入 $+i$ 时，最难一对在高度上限 $B$ 下需要 $\Theta(B^4)$ 份输出才能达到固定的错误率 $0<\varepsilon<1/2$。这是因为[双端单轴构造](#mirror-quarter-hopf-two-station-resolution)使 $1-F_i$ 达到 $B^{-4}$ 量级，而所有跨分支候选均有 $c^2+f^2\ge2$、$m\le B^2$。改用每轮独立制备 $+i,+j$ 各一份，单元平方重叠为 $F_iF_j$。由于 $|a|\le m-1$，
+对一个三模输入只施加一次这样的对角相位通道，即使遍历全部延迟和末端测量，结果也只依赖两两共享率。当 $\lambda=0$ 时，每种分组混合对应的平均通道都会完全消去模式间的相干性。单凭该通道，三者全共享比例 $q$ 的可行区间是 $[0,1]$。可见度为正时，通道能确定三个两两共享率。固定一组可行的两两共享率后，$q$ 的精确可行区间为
 $$
-1-F_iF_j\ \ge\ \tfrac12[(1-F_i)+(1-F_j)]
-\ \ge\ \frac{b^2+c^2+f^2}{2m^2}
-\ \ge\ \frac{2m-1}{2m^2}.
+\max\!\left(0,\frac{c_{01}+c_{02}+c_{12}-1}{2}\right)\le q\le\min_{i<j}c_{ij}.
 $$
-所以 $O(B^2)$ 轮足够。反向取[完整旋子距离的达界对](#mirror-quarter-class-two-station-distance)，其 $a=m-1$ 且 $m$ 与 $B^2$ 同阶。对这对候选，$1-F_iF_j\le(1-F_i)+(1-F_j)\le2(2m-1)/m^2$。故两轴所需轮数确为 $\Theta(B^2)$，每轮含两次调用。两项结论都保留了指定输入方向上的单次制备限制。
+因为仅一对共享的三个比例为 $c_{ij}-q$，全独立比例为 $1-\sum_{i<j}c_{ij}+2q$。例如，$1/4$ 全共享、$3/4$ 全独立，与三种仅一对共享各占 $1/4$、全独立占 $1/4$，会产生完全相同的通道。这个歧义针对一次相位通道读出。[三台探测器的实验](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-triple-prime-fractions)还测量三台联合点击的概率。
 
-<a id="mirror-quarter-hopf-spectrum-band"></a>
+<a id="mirror-native-three-mode-joint-phase"></a>
 
-**把细小的霍普夫轴读数差编码为延迟后，零点钟需要多宽的谱带才能辨认它？** `MODEL` 固定零假阳性的两种已知制备。对[可动测站的单轴例子](#mirror-quarter-hopf-two-station-resolution)，令 $u$ 为正自旋参考端口的失配概率。直接沿参考轴测量时，暗概率为 $u$。另一个实验在制备端把该损失独立地标定为延迟 $u$，用[中心配对零点钟](#mirror-quarter-zero-clock-frequent-observation)照射平衡干涉端口。相对于零延迟，暗概率为 $p(u)=[1-F(u)]/2$。每轮重抽零点，零延迟端口理想消光。等先验时 $N$ 轮的最优错误率为 $(1-p)^N/2$。
+**同一轮内的两枚探针能确定剩余的三者全共享比例吗？** `MODEL` 将两枚可区分的三模探针制备在 $(|0,1\rangle+|2,2\rangle)/\sqrt2$。对两探针分别施加同一个对角相位变换，模式 $j$ 的相位为 $s\Gamma_j$，在同一轮内两者使用**同一组实际抽取的纵坐标** $(\Gamma_0,\Gamma_1,\Gamma_2)$。联合投影回制备的叠加态，成功概率为 $(1+C)/2$，其中 $C=\mathbb E\cos(s(\Gamma_0+\Gamma_1-2\Gamma_2))$。这里需要相干制备和联合测量。若两条历史的相干项具有固定的已知可见度 $v>0$，则实测对比为 $vC$，零延迟可标定 $v$。
 
-`ARGUED` 完整谱下 $p(u)\sim u\log(1/u)/(4Z)$，其中 $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ 按重数计。固定非空有限目录、且在目录内重新归一，则 $p_H(u)\sim u^2\mathbb E_H\gamma^2/4$。两端可动时可取 $u$ 与 $B^{-4}$ 同阶；在这族制备上，达到固定错误率的轮数在完整谱下为 $\Theta(B^4/\log B)$，在固定目录下为 $\Theta(B^8)$，直接测轴则为 $\Theta(B^4)$。
-
-将截止高度也随 $u\downarrow0$ 增大。若 $Hu\to0$，余弦展开在目录内一致，$\mathbb E_H\gamma^2\sim H\log H/(\pi Z)$ 给出 $p_H(u)/u\sim uH\log H/(4\pi Z)$。故 $uH\log H\to v$ 时比值趋于 $v/(4\pi Z)$。若 $Hu$ 趋于正数或无穷，取 $0<\alpha<\liminf Hu$ 并只计 $\alpha/(2u)<\gamma<\alpha/u$ 的项，令 $\alpha<1$。此区间零点数与 $\log(1/u)/u$ 同阶，每项质量与 $u^2$ 同阶，且 $1-\cos(u\gamma)$ 有正下界。因此 $p_H(u)/u$ 趋于无穷。比较的是两个已规定输入资源的实验：零点钟的延迟必须由制备端提供，直接测轴只接收自旋输出。
-
-<a id="mirror-quarter-hopf-fixed-copy-instrument"></a>
-
-**能否只用自旋输出模拟[零点钟暗端口](#mirror-quarter-hopf-dark-zero-budget)，不另外输入延迟？** `MODEL` 给仪器 $m$ 份相同的纯自旋态，$u$ 是它与亮参考态的平方重叠损失。要求在参考态上零误报，且响应不依赖绕参考轴的方位。若只校准一个已知备择 $u>0$，暗概率的最大值是 $1-(1-u)^m$：暗效应在全亮参考张量上为零，故至多是其正交补投影，而该投影可直接达到上界。对 $0<u<1$，模拟指定概率 $0<p(u)<1$ 的最少份数是 $\lceil\log(1-p(u))/\log(1-u)\rceil$；达到上界后按已标定概率随机保留点击即可。完整零点钟的短时式给出 $m\sim\log(1/u)/(4Z)$。
-
-`ARGUED` 若要求同一仪器对未知 $u$ 工作，对参考轴方位取平均后，任意暗效应在对称子空间的激发数基底上对角化。因此可实现的响应恰是
+`ARGUED` 记 $a=M(s)$、$b=M(2s)$。五种分组按全共享、仅 $01$ 共享、仅 $02$ 共享、仅 $12$ 共享、全独立排列，各自的对比为 $1,b^2,a^2,a^2,a^2b$。代入[两两共享率](#mirror-native-three-mode-prime-visibility)得
 $$
-h(u)=\sum_{k=0}^m e_k{m\choose k}u^k(1-u)^{m-k},\quad
-0\le e_k\le1,\quad e_0=0.
+ C=a^2b+c_{01}(b^2-a^2b)+(c_{02}+c_{12})(a^2-a^2b)+qA,\qquad
+ A=(1-b)(1+b-2a^2).
 $$
-反过来，测量激发数 $k$ 后以概率 $e_k$ 触发暗端口就得到该式。固定 $m$ 的 $h(u)/u$ 在零点附近有界，完整零点钟的 $p(u)/u$ 却随 $\log(1/u)$ 增长。因此任何固定份数都无法在趋零的一串正损失上精确复现该响应。
+由于 $1+b=2\mathbb E\cos^2(s\Gamma)$，该系数等于 $2(1-b)\operatorname{Var}(\cos(s\Gamma))$，由此可以直接判定本探针是否退化。如果为第二枚探针独立重抽整组三个纵坐标，得到的是两份单次通道的乘积，单次读出的歧义依然存在。
 
-对于已知的有限目录 $u_1,\dots,u_r\in(0,1)$，情形不同。假定互异项目的目标值 $p_j$ 都在 $(0,1)$。令 $\Delta$ 为 $\{0,1,u_1,\dots,u_r\}$ 的最小间距，$s=\min_j\min(p_j,1-p_j)$。若 $m\ge(2/\Delta^2)\log(4/s)$，可用同一仪器逐项精确匹配。取互不相交的计数区间 $|k/m-u_j|<\Delta/2$，记 $A_{ij}$ 为真实值 $u_i$ 时落入区间 $j$ 的二项概率。Hoeffding 界给 $1-A_{ii}\le\eta=2e^{-m\Delta^2/2}\le s/2$，故 $\|I-A\|_\infty\le2\eta$。在区间外令暗概率为零，区间内令其为 $c_j$。解 $Ac=p$，则 $\|c-p\|_\infty\le\eta/(1-2\eta)\le s$，所有 $c_j$ 均在 $[0,1]$。这样可同时判读所有目录项并保持参考态零误报。
+`CERT` 在 $s=1/20$ 处，[完整零谱插值](appendix-g-native-population-clock-calibration.md#jump-clock-prime-fractions-rational-certificate)给出 $0.0892<a<0.1021$、$-0.1566<b<-0.1440$。取 $h=1/10$，在 $h/2,h$ 两处代入已有的 $1-M$ 界，并使用相同的 $Z$ 和 $Y(h)$ 标定区间。由端点代入得 $0.94<A<0.98$。两两共享率和谱标定精确时，若 $C$ 的绝对误差至多为 $\eta$，则 $q$ 的误差至多为 $\eta/0.94$。对于 $c_{01}=c_{02}=c_{12}=1/4$、$q$ 各为 $1/4$ 与 $0$ 的两种制备，联合投影概率相差 $vA/8>0.1175v$。将这一组联合读数与三个两两共享率结合，即可确定全部五种分组的比例。
+
+<a id="mirror-native-tetra-record-phase-threshold"></a>
+
+**同等比例削弱所有路径间的相干性，要削弱多少才能把四面体记录解释为标量相位噪声？** `MODEL` 四条等时路径分别在同一二能级环境留下 $e_1=(1,0)$ 以及 $e_{2+k}=(1/\sqrt3,\sqrt{2/3}\,e^{2\pi ik/3})$，$k=0,1,2$。记 $G_{ij}=e_i^*e_j$。把这次制备与完全去相干的记录混合，得到 $C(p)=pG+(1-p)I$，其中 $0\le p\le1$。实验用同一相位参考测量成对复内积，并假定对角已归一。四面体记录在相位阻尼中的几何见 [Kayser、Luoma 与 Strunz](https://doi.org/10.1103/PhysRevA.92.052117)。
+
+`ARGUED` 逐项计算得 $\sum_j e_je_j^*=2I_2$，故 $G^2=2G$，且 $i\ne j$ 时 $|G_{ij}|=1/\sqrt3$。取投影 $P=G/2$，以 $F(C)=\operatorname{tr}(PC)/4$ 作为读数，则 $F(C(p))=(1+p)/2$。遍历单位模长的标量相位向量 $z$，对二能级单位向量 $\psi$ 先对齐四项的相位，可得
+
+$$
+\max_{|z_j|=1}F(zz^*)=\frac18\left(\max_{\|\psi\|=1}\sum_j|e_j^*\psi|\right)^2
+=\frac{2+\sqrt3}{4}.
+$$
+
+为验证第二个等号，设 $x_j=|e_j^*\psi|^2$。四个布洛赫单位向量 $n_j$ 是正四面体顶点，满足 $\sum n_j=0,\ \sum n_j n_j^\top=4I_3/3$。以 $\psi$ 的布洛赫单位向量 $u$ 写 $x_j=(1+n_j\cdot u)/2$，得到 $\sum x_j=2,\ \sum x_j^2=4/3$。若一项为 $0$ 或 $1$，其余三项由这两式强制相等。在 $0<x_j<1$ 的约束极值上，$1/(2\sqrt{x_j})$ 是 $x_j$ 的仿射函数；严格凸性使四项至多取两个不同值。若一值只有一项，两约束会使单项达到边界。余下内点只须比较两两相等的情形，两个取值为 $(1\pm1/\sqrt3)/2$。这时 $\bigl(\sum\sqrt{x_j}\bigr)^2=4+4\sqrt{2/3}$；两种边界的平方分别为 $6$ 和 $4+2\sqrt3$。最大值在 $\psi=e_1$ 达到。
+
+反过来，令 $A=\sqrt3G+(1-\sqrt3)I$。四列的每一项模长都为一。等概率使用这四个相位向量给出 $AA^*/4=C(\sqrt3/2)$。独立公平符号的相关矩阵为 $I$，与它继续混合就覆盖全部 $0\le p\le\sqrt3/2$。故在这族制备中，允许任意相关的随机标量相位恰好能解释 $p\le\sqrt3/2$。若实验给每个非对角复内积的误差模界 $\epsilon$，十二项对 $F$ 的总误差至多为 $\sqrt3\,\epsilon/2$。实测读数减去这一项后仍超过 $(2+\sqrt3)/4$，即可排除整类相位噪声。
+
+<a id="mirror-native-three-record-phase-mixtures"></a>
+
+**即使读到了三条路径的全部记录内积，仅凭一次接缝前后的路径测量，能断定是哪种机制产生了它们吗？** `MODEL` 在[等时三模式接缝](#mirror-native-three-axis-coherent-cut)处，标号 $j$ 保持不变，同时环境进入单位态 $e_j$。实验可任意制备和测量路径，环境在这次使用后被舍弃。若 $G_{jk}=\langle e_j,e_k\rangle$ 对第二变量线性，路径输入矩阵的 $jk$ 元就乘以 $G_{kj}$。对于一组随机的单位复数 $z_j$，逐路施加相位 $z_j$，再对随机选择取平均，也得到这种形式，其中 $G_{jk}=\mathbb E(\bar z_j z_k)$。
+
+`ARGUED` 对三个标号，每一个正半定、对角为一的复相关矩阵都有单位相位的概率混合分解。取书中给出的分解后，随机相位通道在每个矩阵单位 $|j\rangle\langle k|$ 上和环境模型给出相同的系数 $G_{kj}$。这组矩阵单位是整个算子空间的一组基，两种演化因此在任意路径输入上相等。张量恒等通道后仍相等，故带辅助量子系统的实验也有同样的统计。[三阶相位分解](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-omega-phase-correlation)
+
+因此即使探针带辅助量子系统，任意只经过一次接缝的路径实验也能由相应的随机相位模型重现。给定具体的相位噪声分布时，观测到的内积仍可能排除该分布。重复使用同一环境时，跨次相关需要另行测量。[复相关矩阵的极点，Li 与 Tam](https://doi.org/10.1137/S0895479892240683) · [低维退相干通道，Buscemi 等](https://doi.org/10.1103/PhysRevLett.95.090501)
+
+- <a id="mirror-equator-acceleration-limited-clock"></a> [一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
+- <a id="mirror-equator-bounded-clock-range"></a> [在同样的加速度与赤道预算内，旅钟能读出哪些固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
+
+<a id="mirror-native-four-path-phase-witness"></a>
+
+**增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？** `MODEL` 在接缝处制备四个可匹配时序的模式。以共同相位参考测量两两条纹，读取四个单位环境记录的复内积。对第二变量线性的内积记为 $G_{jk}$。第四模式和相位校准是附加的仪器条件。将这组可测内积组合成
+
+$$
+W=\left\|e_3-\frac{e_1+e_2}{\sqrt2}\right\|^2+
+  \left\|e_4-\frac{e_1+i e_2}{\sqrt2}\right\|^2 .
+$$
+
+取 $e_1,e_2$ 为同一二能级环境中的正交单位向量，按式中两种叠加制备 $e_3,e_4$，便有 $W=0$。这是四条路径与二维记录系统的指定耦合。[低维退相干的四态算例，Buscemi 等](https://doi.org/10.1103/PhysRevLett.95.090501)
+
+`ARGUED` 这里 $W$ 等于前文四路线性读数的一半，所以任何相关的随机标量相位混合均有 $W\ge 3-2\sqrt2$，且存在取等的制备。若对角已归一，每个复内积的误差模至多为 $\epsilon$，则展开第一个平方可见 $G_{12},G_{31},G_{32}$ 的实部误差分别最多贡献 $\epsilon,\sqrt2\epsilon,\sqrt2\epsilon$。第二个平方使用 $G_{12}$ 的另一正交分量。合并两项后，该内积的误差系数模为 $\sqrt2$，其余四个内积的误差系数模也各为 $\sqrt2$。因此实测 $\widehat W+5\sqrt2\,\epsilon<3-2\sqrt2$ 时，全部随机标量相位混合都与读数不符。其他类型的噪声需要独立控制。[四路相位界的推导](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-four-path-psd-obstruction)
+
+<a id="mirror-native-three-axis-record-tomography"></a>
+
+**两段演化结束后，若返回原端口的概率为 $11/27$，能据此判定观察者在中点保存了路径标号吗？** `MODEL` 在[等时三模式接缝](#mirror-native-three-axis-coherent-cut)处，让标号 $j$ 留下单位环境记录 $e_j$，装置保持该模式。返回同一端口的三条路径具有正振幅 $w=(1,4,4)/9$。取内积对第二个变量线性，记 $G_{jk}=\langle e_j,e_k\rangle$。正交记录给出返回率 $11/27$。另一种制备取 $e_0=e_1=e$、$e_2=e^{i\phi}e$，$\cos\phi=-1/5$。其返回率也是 $|5+4e^{i\phi}|^2/81=11/27$。后一制备的三种环境态共用一条射线，校正第三路相位便可恢复满幅返回。
+
+`ARGUED` 增加三块标定的相位片，给三个标号分别加相位 $0,t,3t$，逐次制备同一组记录。令 $m=(0,1,3)$，返回率成为
+
+$$
+P(t)=\left\|\sum_{j=0}^2 w_j e^{im_jt}e_j\right\|^2
+=\frac{11}{27}+2\operatorname{Re}\sum_{j<k}w_jw_kG_{jk}e^{i(m_k-m_j)t}.
+$$
+
+三个正差频是 $1,2,3$，各只出现一次。记 $t_r=2\pi r/7$。在 $r=1,\ldots,6$ 六处测量，由 $P(0)=7(11/27)-\sum_{r=1}^6P(t_r)$ 补齐零点。对七个值作离散傅里叶平均，在频率 $m_k-m_j$ 处再除以 $w_jw_k$，便得到复数 $G_{jk}$。若六个实测概率的绝对误差各至多 $\eta$，代入补齐式后各误差系数为 $(e^{-i(m_k-m_j)t_r}-1)/(7w_jw_k)$，故每一项复内积的误差至多 $12\eta/(7w_jw_k)$。
+
+六是这个测量类中辨识任意三记录矩阵的最少预设标量读数。三个复内积有六个实坐标，单位矩阵附近所有充分小的厄米零对角扰动仍为正定相关矩阵。各设置的返回率是这六个坐标的仿射函数，少于六行时沿其公共核作小扰动，便有不同记录矩阵给出相同的全部读数。
 
 <a id="mirror-quarter-equal-clock-onboard-turn"></a>
 
@@ -682,54 +657,6 @@ $$
 再走一个象限，双方分别到 $j$ 和 $-1$，其方向点的内积为零。若由外部标架直接指向同一目标 $j$，两者都到 $j$。指令所用的参照系是这里可检验的差别。
 
 任意单位初始指针 $a i+b j+d k$ 在两条路线后分别为 $-a+bj+dk$ 和 $-b-aj+dk$，二者内积恰为 $d^2$。同样续行后，两末端内积为 $\cos^2\theta+d^2\sin^2\theta$。当 $\sin\theta=0$ 时，一切指针都给出相同位置。其余角度恰有 $+k,-k$ 两个有向指针给出相同位置。沿 $j$ 的指针给出上面的直角结果。这里计算的是圆球的平行输运。两路的几何末端不同时，要复现两个末端，确定性控制器就必须能区分在 $i$ 的两个状态，例如读取随身指针或一位路线记录。固定的原生门字以 $i$ 为输入时，只给出一个带符号的输出。初始指针为 $j$ 且续行一个象限时，直达分支选用原生地址 $65$，折行分支选用地址 $10$，即可分别复现带符号的末端 $j$ 与 $-1$。从 $i$ 出发，原生门字的末端限于 24 个带符号的 Hurwitz 单位。连续圆弧及其计时由几何模型给出。
-
-<a id="mirror-quarter-rest-to-rest-gyro"></a>
-
-**允许每次转弯前停稳，两只等时重逢的真实陀螺还会指向不同方向吗？** `MODEL` 沿用[一段与两段的比较](#mirror-quarter-equal-clock-onboard-turn)，让质点沿无挠矩导轨作纵向加速，弧间换向时速度为零。在静态时空中，$e_0$ 为静止观察者的单位时间向量，$e$ 为按空间弧长归一的大圆切向。以快度 $\eta$ 表示四速度，则
-$$
-U=\cosh\eta\,e_0+\sinh\eta\,e,\qquad
-E=\sinh\eta\,e_0+\cosh\eta\,e.
-$$
-由于 $e$ 沿大圆平行，$\nabla_U U=\dot\eta E$、$\nabla_U E=\dot\eta U$，导数取固有时。垂直于该弧的空间平行轴沿途也为 Fermi–Walker 输运轴。每段起讫均静止时，纵轴 $E$ 在两端都回到相应的空间切向。因此一段的自由陀螺在起讫静止标架之间实现空间平行输运。在静止点换轨且不给陀螺施加冲量矩，可以逐段拼接这个结论。
-
-`ARGUED` 有一个有限推力的等钟时程。对每条单位弧，先以恒定固有加速度 $a$ 加速至快度 $\eta>0$，再以相同大小减速至静止。取 $a=2(\cosh\eta-1)$ 便使路程为一。实验室用时为 $\coth(\eta/2)$，固有时为 $2\eta/a$，两者之差为
-$$
-d(\eta)=\frac{\sinh\eta-\eta}{\cosh\eta-1}.
-$$
-此函数严格递增，因为其导数的符号与 $\eta-2\tanh(\eta/2)>0$ 相同。折线的两段均取 $\eta=\log2$，每段用三个实验室时间单位，$a=1/2$。直接路线选唯一满足 $d(\eta_*)=2d(\log2)$ 的快度。它在 $\log4$ 与 $\log5$ 之间，运动时间小于 $5/3$，其余时间静止等待。两钟在 $T=6$ 时均读出 $8\log2$，沿途固有加速度大小均小于 $16/5$，速度连续。加速度允许分段跳变。初始轴 $j$ 到达 $i$ 时仍分别为 $j$ 与 $-1$，两者可在共同静止标架内直接比较。
-
-<a id="mirror-quarter-equal-clock-thrust-threshold"></a>
-
-**若两条路线遵守同一推力上限，等固有时重逢最早能发生在什么时候？** `MODEL` 在[逐段静止进出的大圆实验](#mirror-quarter-rest-to-rest-gyro)中，限制固有加速度大小至多 $A>0$，每段向前走一单位长度，允许静止等待。令 $b=1+4/A,\ w_A=1/\sqrt b$。以 $0<w\le w_A$ 表示巡航快度的半角双曲正切。先以 $A$ 加速、再巡航、最后以 $A$ 减速的单段时长及钟损失分别为
-$$
-t(w)=\tfrac12(w^{-1}+bw),\qquad L(w)=bw-(b-1)\operatorname{atanh}w.
-$$
-写 $D=L(w_A)$，定义 $w_*$ 为 $(0,w_A)$ 中满足 $L(w_*)=D/2$ 的唯一解。最早的等钟重逢时刻为 $T_*=w_*^{-1}+bw_*$。例如 $A=1/2$ 时，两段都以最快方式走完需时 $6$；要与单段路线上的钟读数一致，至少需时约 $9.52780$。
-
-`ARGUED` 在长一的弧上用弧长 $x$ 参数化。快度 $\eta$ 满足 $|d\cosh\eta/dx|\le A$，两端静止给出 $\cosh\eta(x)\le1+A\min(x,1-x)$。沿此包络行驶使运动时间最短、钟损失最大，所得分别为 $\sqrt b$ 和 $D$。为求给定时长下的最小损失，置 $g=1/v$。运动时长为 $\int g\,dx$，钟损失为 $\int h(g)\,dx$，其中 $h(g)=g-\sqrt{g^2-1}$ 严格凸且递减。给定正乘子 $\lambda$，逐点最小化 $h(g)+\lambda g$，解为包络所需的 $1/v$ 与常值 $1/v_{\rm cruise}$ 两者之大。各段取同一乘子，使全部运动时间用尽，即得全局最小损失。对巡航快度 $\eta$，两加速段总长度为 $2(\cosh\eta-1)/A$，实验室时间为 $2\sinh\eta/A$，固有时为 $2\eta/A$；加上余下的巡航距离得到上式。
-
-给定总时长 $T\ge n\sqrt b$，$n$ 段的最小损失是 $nL(w)$，其中 $t(w)=T/n$。最大值为 $nD$。连续调高 $w$ 至 $w_A$，把节省的时间用于静止，即达到中间所有损失。两段路线的最小损失从 $2D$ 严格降至零，首次与单段损失区间相交时恰为 $D$。在阈值处，单段采用最大损失并等待，两段采用相同的最小损失巡航。此后给两条路线增加相同的等待即可。
-
-<a id="mirror-quarter-signed-midpoint-and-two-probes"></a>
-
-**若中途经过的点未知，能从两条等钟路线的续行位置把它找回来吗？** `MODEL` 在[等钟标定](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-proper-time-spacetime-routes)中，以 $m=bj+ck$ 代替中途点 $j$，其中 $b^2+c^2=1$。初始指针取 $+i$，双方从 $i$ 沿随身指针续行一个象限。直接路线到 $-1$，折线到 $-m$。因为 $i$ 在第一段 $1\to m$ 恒定，在第二段 $m\to i$ 从初始切向 $i$ 转为 $-m$，读取折线的有向末端就恢复了 $b,c$ 的符号。
-
-`ARGUED` 若装置只读两末端的内积，令 $n=i\times m=bk-cj$，取初始单位指针 $a$。相对输运绕 $n$ 旋转一个直角，因此续行角 $\theta$ 给出
-$$
-D_a=\cos^2\theta+\sin^2\theta\,(a\cdot n)^2 .
-$$
-任意次数的这种读数对 $m,-m$ 都相同。已知 $j,k$ 平面的标架时，只需两支平面内的探针即可恢复无向直线。写 $n=j\cos\phi+k\sin\phi$，取 $\sin\theta\ne0$，令 $u_a=2(D_a-\cos^2\theta)/\sin^2\theta-1$。对 $a=j$ 与 $q=(3j+4k)/5$ 有
-$$
-\cos(2\phi)=u_j,\qquad \sin(2\phi)=(25u_q+7u_j)/24 .
-$$
-单支探针有镜面对称歧义；再加一支与它垂直的探针仍只得到同一倍角余弦的相反数。上述有理探针测到了第二个独立分量。
-
-- <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
-- <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
-- <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
-- <a id="mirror-reunion-study-coherent-winding"></a> [中点相干振幅与绕数](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-midpoint-direction-and-winding)
-- <a id="mirror-reunion-study-parity-loss"></a> [谱奇偶、模式漏失与有限次观测](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-midpoint-zero-clock-spectrum)
-- <a id="mirror-reunion-study-prime-responses"></a> [圆周和四个方向上的素数幂信号](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-midpoint-window-and-sampling)
 
 <a id="mirror-quarter-midpoint-three-first-arrivals"></a>
 
@@ -800,9 +727,13 @@ $$
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
-[合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
+**合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
 
-**各次扫描允许有不同相位漂移时，两个候选转角何时还能区分？** 在[采用两次极化扫描和一次对照扫描的旋子条纹模型](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)中，设共同对比因子的模长至少为 $\eta$。两次极化扫描各允许至多 $b$ 弧度的相位漂移和模长至多 $\epsilon$ 的复加性误差。对照扫描的对应界为 $b_0,\epsilon_0$。各次漂移可在界内分别变化。记
+`ARGUED` 比值 $C_-/C_+=e^{i\Delta}$ 消去共同因子，确定向量转角模 $2\pi$。变换 $(\Delta,A)\mapsto(\Delta+2\pi,-A)$ 保留上述所有读数，故即使三种制备都可用，仍有两个可能的旋子符号。加入一次对照，使两臂自旋演化相同，并实际保持同一装置因子 $A$；该次读数为 $C_0=A$。这时 $C_-/C_0=e^{i\Delta/2}$ 将转角确定到模 $4\pi$，可区分门字的 $+1$ 与 $-1$ 终点。
+
+若每个极化读数的复平面绝对误差至多 $\epsilon<\eta$，从 $C_-/C_+$ 估出的转角在模 $2\pi$ 圆上的误差至多 $2\arcsin(\epsilon/\eta)$。因为从原点到半径 $\epsilon$、中心模长 $\eta$ 的误差圆画切线，其张角的一半正是 $\arcsin(\epsilon/\eta)$；两读数沿相反切线偏移时取等。若对照读数有独立误差 $\epsilon_0<\eta$，由 $C_-/C_0$ 恢复的转角在模 $4\pi$ 圆上的误差至多 $2[\arcsin(\epsilon/\eta)+\arcsin(\epsilon_0/\eta)]$。若此界小于 $\pi$，在两个相距 $2\pi$ 的候选提升中可保证选出正确的一个。两次扫描间的相位漂移须计入这些误差，或另行测定。
+
+**各次扫描允许有不同相位漂移时，两个候选转角何时还能区分？** 在上述模型中，设共同对比因子的模长至少为 $\eta$。两次极化扫描各允许至多 $b$ 弧度的相位漂移和模长至多 $\epsilon$ 的复加性误差。对照扫描的对应界为 $b_0,\epsilon_0$。各次漂移可在界内分别变化。记
 $$
 r=\min\{\pi,\,2b+2\arcsin\min(1,\epsilon/\eta)\},\qquad
 r_0=\min\{\pi,\,2b_0+2\arcsin\min(1,\epsilon_0/\eta)\}.

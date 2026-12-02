@@ -40,10 +40,13 @@ A single gate preserves timing within a factor $C$ at every starting point, for 
 
 <a id="ou-fiber-native-all-frame-quarter-turn"></a>[Quarter-turn laboratory frames](appendix-a-native-frame-return-tests.md#ou-fiber-native-all-frame-quarter-turn) · <a id="ou-fiber-native-frame-cover-chart"></a>[reduction of frame space](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-chart) · <a id="ou-fiber-native-frame-cover-outer"></a>[outer interval witnesses](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-outer) · <a id="ou-fiber-native-frame-cover-local"></a>[local derivative bound](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-local)
 
-- <a id="ou-fiber-antipodal-exact-box"></a> [When does antipodal cap separation obey an exact sine law?](appendix-a-complementary-calibration-design.md#frame-test-antipodal-exact-box)
-- <a id="ou-fiber-antipodal-sine-sharp"></a> [Sharp uniform threshold](appendix-a-complementary-calibration-design.md#frame-test-antipodal-sine-sharp)
-- <a id="ou-fiber-antipodal-midpoint-box"></a> [Midpoint test for a finite angular gap](appendix-a-complementary-calibration-design.md#frame-test-antipodal-midpoint-box)
-- <a id="ou-fiber-antipodal-frame-comparison"></a> [Axis and body-diagonal frames](appendix-a-complementary-calibration-design.md#frame-test-antipodal-frame-comparison)
+## When does antipodal cap separation obey an exact sine law? {#ou-fiber-antipodal-exact-box}
+
+[See the full derivation](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
+
+- <a id="ou-fiber-antipodal-sine-sharp"></a>[Sharp uniform threshold](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a>[Midpoint test for a finite angular gap](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a>[Axis and body-diagonal frames](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
 
 ## Shrinking a three-gate circuit {#ou-fiber-clock-shrinking}
 
@@ -100,9 +103,71 @@ See [intermediate native phases and finite-catalogue readouts](appendix-g-native
 
 See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-checkpoints-details).
 
-- <a id="ou-fiber-quarter-turn-threshold"></a> [The exact finite-gap threshold at the two quarter-turn allocations](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
-- <a id="ou-fiber-quarter-turn-reduction"></a> [Reducing the planar box distance](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
-- <a id="ou-fiber-quarter-turn-loss"></a> [The first loss of the geodesic bound](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
+## The exact finite-gap threshold at the two quarter-turn allocations {#ou-fiber-quarter-turn-threshold}
+
+`ARGUED` Compare the rotation-angle balls of radii $\alpha-t$ and $\pi-\alpha-t$ around the identity and the half-turn about $i$. Each candidate rotor reports $Rp,Rq$ for two transverse unit probes in a common orthogonal laboratory frame. For $\alpha=\pi/4$ or $\alpha=3\pi/4$, the best clean box distance equals the geodesic bound $2\sin t$ exactly when $0<t\le t_*$. The threshold is the unique solution on $(0,\pi/4)$ of
+
+$$
+\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1,\qquad t_*=0.5400195394\ldots.
+$$
+
+The two axial geodesic pairs give the upper bound. A design attaining it must saturate a laboratory coordinate at each contact. For two nonparallel probes, a contact with only one saturated coordinate admits a transverse perturbation that lowers the distance. For parallel probes the meridians of the single reported direction supply a displacement avoiding all coordinate axes. Thus only two orthogonal probes whose contact tangents both align with laboratory axes can attain the bound. At $\alpha=\pi/4$ this is the frame given by $j,k$ as probes and the laboratory axes obtained by turning the transverse plane by $\pi/4$ about $i$. The two balls can be exchanged by left multiplication by the half-turn, giving the conclusion at $3\pi/4$. [Saturated coordinates and the transverse perturbation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+### Reducing the planar box distance {#ou-fiber-quarter-turn-reduction}
+
+Write a lift as $a+bi+xj+yk$ and use $w=a+\mathrm{i}b$, $v=x+\mathrm{i}y$ for its two complex coordinates. The planar rotation block is $z\mapsto w^2z+v^2\bar z$. Put $\ell=\alpha-t$, $A=\cos(\ell/2)$, $B=\sin((\alpha+t)/2)$, $\beta=B^2$, and $m=\sqrt2\sin t$. Choose lifts with $a_1\ge A$, $b_2\ge B$. A common half-turn about $j$ conjugates the two rotors, swaps the two laboratory plane axes up to sign, and allows $a_2\ge0$ after changing the sign of the second lift.
+
+Let $P_r=\operatorname{Re}w_r^2$, $Q_r=\operatorname{Im}w_r^2$, $S_r=|v_r|^2$ and set $p=P_1-P_2$, $q=|Q_2-Q_1|$, $s=|S_2-S_1|$. Grouping the four planar entries by the two diagonals gives maxima $|\operatorname{Re} c|+|\operatorname{Re} d|$ and $|\operatorname{Im} c|+|\operatorname{Im} d|$, where $c,d$ are the rotated differences of $w^2,v^2$. The average of these maxima gives a lower bound of $\max(p,q)+s/\sqrt2$ on the planar box norm multiplied by $\sqrt2$. Also
+
+$$
+p=m+S_1+S_2+2(a_1^2-A^2+b_2^2-\beta).
+$$
+
+The largest entry from the $w^2$ difference alone is $(p+q)/\sqrt2$. A pair strictly below $2\sin t$ must therefore satisfy $q<m\le p$. At fixed $w_1,w_2$, varying the transverse phases lets the $v^2$ difference have arbitrary direction with smallest radius $s$. For $p\ge q$, the minimum scaled planar norm is $p+g(s,q)$, where
+
+$$
+g(s,q)=
+\begin{cases}
+q,&s\le\sqrt2q,\\
+\sqrt{s^2-q^2},&s\ge\sqrt2q .
+\end{cases}
+$$
+
+If the radius fits in the slack of the smaller component maximum, assign it to that component. Otherwise balance the two maxima using the circle of radius $s$. The resulting value is nondecreasing in $s$.
+
+Put $h=\sin\ell=1-2\beta$, $K=\cos\ell=h+m$, and $k=1+1/\sqrt2$. For $Y=b_2^2\ge\beta$ write $S_Y(a)=1-Y-a^2$. Define $a_+(Y)$ by the positive-side balance equation
+
+$$
+2\sqrt Y\,a_+(Y)-h=\frac{S_Y(a_+(Y))}{\sqrt2}.
+$$
+
+At $Y=\beta$ this root lies in $(0,\sqrt{1-\beta})$. The geodesic pair and this balance point give two scaled planar values $2m$ and $m+k S_\beta(a_+(\beta))$. Write $L$ for their minimum.
+
+Suppose a pair strictly undercuts $L$. The averaging bound gives $kS_2+2(Y-\beta) < k S_\beta(a_+(\beta))$, so
+
+$$
+a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).
+$$
+
+Since $a_+(\beta)/B\ge h/(2\beta)\ge\tan(\ell/2)$ and $\sqrt2-1\ge\tan(\ell/2)$, this gives $a_2/\sqrt Y\ge\tan(\ell/2)$. Replace the first lift by the axial geodesic lift of angle $\ell$ and increase $a_2$ at fixed $Y$ to keep $Q_2-Q_1$ fixed. The new $Q_2$ is at most $h+q<K-2(Y-\beta)$ by $p+q<L\le2m$. It is feasible because $2\sqrt{Y(1-Y)}+2Y$ is concave on $[\beta,1]$ and both endpoint values are at least $K+2\beta=1+m$.
+
+When $\ell>0$, the increase in $Q_1$ is at least $S_1\cot(\ell/2)$ by the square-root difference at fixed $A$. Thus $a_2^2$ increases by at least $S_1$, making both $p$ and $s$ weakly decrease. When $\ell=0$, the first ball already consists of the identity. In both cases a strict planar undercut of $L$ would persist with the first lift on the geodesic.
+
+### The first loss of the geodesic bound {#ou-fiber-quarter-turn-loss}
+
+With the first lift fixed, the scaled planar objective for a possible strict undercut is $K+2Y-1+S_Y(a)+g(S_Y(a),|2\sqrt Y\,a-h|)$. If $Y\ge A^2$, the first term $K+2Y-1$ is at least $2K\ge2m$. On $[\beta,A^2]$, the balanced region in $a\in[0,\sqrt{1-Y}]$ is an interval. The objective there is concave by the geometric mean of the two nonnegative concave functions $S_Y(a)\pm(2\sqrt Y\,a-h)$. Each exterior branch is also concave. It suffices to compare the two endpoints in $a$ and the balance points.
+
+At $a=0$ the objective is at least $K+2Y-1+k(1-Y)$, increasing in $Y$ and larger than $L$ at $\beta$. At $a=\sqrt{1-Y}$ the objective is $K+2Y-1+2\sqrt{Y(1-Y)}-h$, which is concave in $Y$ with both endpoint values at least $2m$. Among balance points, the largest root $a_+(Y)$ has the least $S_Y$. The balance equation makes $a_+(Y)$ decreasing in $Y$, so the derivative of $S_Y(a_+(Y))$ is at least $-1$ in the interior. Consequently the balance value $K+2Y-1+kS_Y(a_+(Y))$ increases in $Y$ and takes its minimum at $\beta$. This proves that the minimum planar distance in the aligned frame is $L/\sqrt2$.
+
+Put $\gamma=1/k=2-\sqrt2$, $C^2=1-\beta$, and $a_+=a_+(\beta)$. When $C^2>\gamma m$, testing the balance equation at $a=\sqrt{C^2-\gamma m}$ shows that $S_\beta(a_+)<\gamma m$ exactly when
+
+$$
+2B\sqrt{C^2-\gamma m}<K-\gamma m .
+$$
+
+Squaring and using $K=h+m$ gives $4\beta-2K+\gamma m>0$, equivalent to $\sqrt2\cos t-(\sqrt2-1)\sin t<1$. When $C^2\le\gamma m$, the strict inequality for $S_\beta(a_+)$ follows from $a_+>0$. The trigonometric expression decreases strictly and crosses one between $\pi/6$ and $\arctan(2/3)$. In particular $C^2>\gamma m$ for all $t\le t_*$, so on that interval the planar minimum equals $2\sin t$.
+
+For $t>t_*$, the planar distance cannot decrease with $t$ because the balls are nested, so it is at least $2\sin t_*>1$. The balance pair uses the first rotor on the geodesic and the second with $a=a_+$, $b=B$, and $v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$. Its axial differences are at most one. Thus the full aligned-frame distance equals $L/\sqrt2$ for every gap. Above $t_*$ this frame falls strictly below the geodesic bound. Continuity in the design on the compact space of probe pairs and orthogonal frames makes the optimum strictly smaller as well.
 
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
@@ -115,6 +180,8 @@ For the derivation and calibration bounds, see [Height intervals with imperfect 
 ### When the two reference rays rotate together {#ou-fiber-common-reference-rotation}
 
 For the derivation and calibration bounds, see [When the two reference rays rotate together](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
+
+[Resolution with two coordinates](appendix-g-spherical-cap-box-distance.md#ou-fiber-cap-tangency-box)
 
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
@@ -205,26 +272,6 @@ For a fixed nonzero ordinate $\gamma$, $F(t)=e^{i\gamma t}$ has $u/b\to0$. The o
 `ARGUED` For the input-frame average used above, how many different native preparations are necessary? Overall spinor sign does not change its rotation, so combine antipodal inputs from the $24$ Hurwitz units into $12$ rays. Suppose the average of $R_q^T M R_q$ is required to equal $(\operatorname{tr} M)I_3/3$ for every real matrix $M$. Then **every one of the twelve rays must have weight $1/12$**. Each ray acts on coordinates by one of three cyclic permutations with one of four sign patterns of product $1$. The tests on diagonal matrix units require total weight $1/3$ in each permutation. For an off-diagonal matrix unit each permutation contributes to its own entry. Its sign is a product of two signs, equal to the third sign. The tests therefore require three vanishing weighted sign sums in each permutation. Inverting these sums together with the total weight gives four equal probabilities within that permutation.
 
 This calibration has a sharp finite tolerance. If every matrix-unit test is accurate to $\eta$ in each entry, every ray probability differs from $1/12$ by at most $\eta$. Indeed each probability is one quarter of the permutation weight plus its three appropriately signed sums, all four terms enclosed to accuracy $\eta$. Omitting one ray therefore costs at least $1/12$ in some tested entry. The bound is attained by leaving the other three weights in its permutation unchanged and distributing the missing mass equally among the eight rays of the other two permutations. This minimum concerns a single distribution that calibrates the entire conjugation average.
-
-<a id="ou-native-hurwitz-triple-distance"></a>
-
-**When a rotor is reused three times, how much detection probability does its distance from the nearest native ray guarantee?** `MODEL` Let $\mathcal H$ be the twelve Hurwitz rays, represented by the four coordinate units and the eight vectors $(1,\pm1,\pm1,\pm1)/2$. In a calibrated frame use the same unknown unit rotor $q$ to prepare three independent normalized Choi states. Projecting $q^{\otimes3}$ onto the orthogonal complement of the span of $\{h^{\otimes3}:h\in\mathcal H\}$ flags with probability $F(q)=5\sum_i q_i^4-4\sum_i q_i^6-1$. Write $d(q)=1-\max_{h\in\mathcal H}|q\cdot h|^2$ for the squared-overlap deficit from the nearest native ray.
-
-`ARGUED / CERT` Every unit rotor satisfies **$F(q)\ge(5/6)d(q)$**. The constant is sharp. At $(2,1,1,0)/\sqrt6$ the flag probability is $5/18$ and the deficit is $1/3$. Independent coordinate sign changes and permutations of this vector give all nonnative equality cases. In particular, if $d(q)\ge\delta$, the probability of missing the rotor in all $N$ independent three-use tests is at most $(1-5\delta/6)^N$.
-
-The following integer calculation verifies the bound globally. Sort the absolute coordinates and write $q=x/\sqrt S$ with $x_0\ge x_1\ge x_2\ge x_3\ge0$ and $S=\sum_i x_i^2$. The largest absolute overlap is $M/(2\sqrt S)$, where $M=\max(2x_0,\sum_i x_i)$. Regard the expression below as a polynomial in four nonnegative variables $\lambda_j$.
-$$
-24S^3(F-5d/6)=120S\sum_i x_i^4-96\sum_i x_i^6-44S^3+5M^2S^2,\qquad x=\sum_{j=1}^4\lambda_j v_j.
-$$
-Set $A=(1,0,0,0)$, $B=(1,1,0,0)$, $C=(2,1,1,0)$, $D=(3,1,1,1)$, $E=(1,1,1,0)$ and $G=(1,1,1,1)$. In the section $x_0=1$ the sorted region is the tetrahedron $ABEG$. The plane $\sum_{i>0}x_i=1$ passes through $B$ and meets $AE,AG$ on the rays $C,D$, respectively. On the far side the pyramid with apex $B$ has base $CEGD$. Splitting its base along $CG$ gives the last two rows.
-
-| Ordered generators and $M$ | Positive coefficients out of 84 | Least positive coefficient | Four pure sixth-power coefficients | Least of the six $\lambda_i^3\lambda_j^3$ coefficients, $i<j$ |
-|---|---:|---:|---|---:|
-| $A,B,C,D$, $2x_0$ | 78 | 16 | $0,16,0,576$ | 112 |
-| $B,C,E,G$, $\sum_i x_i$ | 78 | 9 | $16,0,9,0$ | 448 |
-| $B,C,D,G$, $\sum_i x_i$ | 78 | 16 | $16,0,576,0$ | 896 |
-
-To reproduce a row, form the four linear polynomials $x_i=\sum_j(v_j)_i\lambda_j$ from its ordered generators. Substitute them above and collect the coefficients of $\lambda_1^{k_1}\cdots\lambda_4^{k_4}$ for $\sum k_j=6$. The remaining six coefficients in each row are zero. When any two $\lambda_j$ are positive, their mixed cubic product is strictly positive. On a single generator the pure sixth-power coefficient vanishes only at $A,C,G$. The rays $A,G$ are native, and $C$ gives the stated nonnative equality direction.
 
 ### Calibration on real spinor rays {#ou-fiber-real-spinor-ray-calibration}
 
@@ -401,8 +448,46 @@ The preceding observations concern persistent spectral marks and their common ca
 
 <a id="ou-four-projective-continuation-readings"></a>[Identifying a gate action from four scalar readings](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings).
 
-- <a id="ou-fiber-three-scale-corner-axis"></a> [How do three native right-corner phases determine one Hopf axis?](appendix-a-complementary-calibration-design.md#calibration-three-scale-corner-axis)
-- <a id="ou-fiber-tetrahedral-squared-phase-axis"></a> [Can squared phases from twelve native loops at one scale determine the axis line?](appendix-a-complementary-calibration-design.md#calibration-tetrahedral-squared-phase-axis)
+## How do three native right-corner phases determine one Hopf axis? {#ou-fiber-three-scale-corner-axis}
+
+`MODEL` Use the same oriented unit axis $n$ in three independently prepared trials, with common quaternion coordinates $i,j,k$ fixed by left translation and a consistent phase sign. Give both legs of the right corner length $h$, $2h$ and $3h$ in the three respective trials. Start each trial at $q_t=(1+ti+tj+t^2k)/(1+t^2)$, where $t$ is the tangent of half that trial's leg length. The word endpoints of $W_i=(1,33)$ and $W_j=(1,65)$ specify the two short arcs. Close them with the reverse of the direct arc specified by $W_k=(1,14)$. Take the connection $\langle q^{-1}dq,n\rangle$. At leg length $s$ the signed phase integral is $J_n(s)=V(s)\cdot n$, where
+$$
+V(s)=(f-s\cos s,\ f\cos s-s,\ s\sin s),\qquad
+f=\frac{\arccos(\cos^2 s)}{\sqrt{1+\cos^2 s}} .
+$$
+Even if the detector records only the complex phase $e^{-iJ_n}$, all three integrals lie in $(-\pi,\pi)$ for sufficiently small $h$, uniformly over unit axes. The principal argument then recovers the signed value with the specified convention. [Loop, connection and edge calculation](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
+
+`ARGUED` Form the matrix $A_h$ with rows $V(mh)^\mathsf{T}$ for $m=1,2,3$. The three readings are $A_h n$. Write $v_r=(1,2^r,3^r)^\mathsf{T}$. In the orthonormal basis $k,(2i-j)/\sqrt5,(i+2j)/\sqrt5$, the edge formula above gives the three columns
+$$
+h^2v_2+O(h^4),\qquad
+\frac{\sqrt5}{3}h^3v_3+O(h^5),\qquad
+-\frac{1}{5\sqrt5}h^5v_5+O(h^7).
+$$
+Since $v_2\times v_3=(36,-18,4)$ and $(v_2\times v_3)\cdot v_5=432$, the determinant satisfies $|\det A_h|\sim144h^{10}/5$. The cross product of the first two columns has order five, and both other column pairs have higher orders. The operator norm of the second exterior power, the product of the two largest singular values, is therefore asymptotic to $(\sqrt5/3)\|v_2\times v_3\|h^5$. Dividing the absolute determinant by that product gives
+$$
+\sigma_{\min}(A_h)\sim\frac{216}{5\sqrt{2045}}\,h^5 .
+$$
+
+Thus the three readings determine $n$ uniquely for every sufficiently small positive $h$. If the three phase integrals have a joint Euclidean error of at most $\varepsilon$, linear inversion has axis error at most $\varepsilon/\sigma_{\min}(A_h)$. Knowing that the axis has unit length still gives the same worst-case error order. Choose a right singular vector $v$ for the smallest singular value and a unit vector $w$ perpendicular to it. The two unit axes $\sqrt{1-r^2}\,w\pm rv$ have readings exactly $2r\sigma_{\min}(A_h)$ apart. At $r=\min(1,\varepsilon/\sigma_{\min}(A_h))$ both allow the same noisy record, giving every estimator a worst-case error of at least $r$. Uniform recovery as $h\to0$ therefore requires and is ensured by $\varepsilon=o(h^5)$. If only two scales $ah,bh$ are retained, their row cross product has leading term $(\sqrt5/3)a^2b^2(b-a)h^5(i+2j)/\sqrt5$. Thus they are independent for sufficiently small positive $h$. The two unit axes along $V(ah)\times V(bh)$ both give two zero readings. This line tends to the line through $i+2j$ as $h\to0$.
+
+`MODEL` If the base scale has rational $t=\tan(h/2)$ with $0<t<2-\sqrt3$, the three preparations use $t$, $2t/(1-t^2)$ and $(3t-t^3)/(1-3t^2)$, all rational and in $(0,1)$. For example, $t=1/20$ gives $40/399$ and $1199/7940$ for the other two settings. This constructs the three initial states, gate endpoints and their inner products exactly. Each initial state is supplied by the preparation. The phase values come from the chosen connection and the signed readout along the arcs.
+
+### Can squared phases from twelve native loops at one scale determine the axis line? {#ou-fiber-tetrahedral-squared-phase-axis}
+
+`MODEL` Keep the detector axis $n$ fixed and prepare twelve conjugates of the preceding right corner with the same leg length $h$. Address $30030$ cycles $i,j,k$. The words $W_i=(1,33)$ and $W_j=(1,65)$ give half-turns about the corresponding axes and generate the even coordinate sign changes. Write $P$ for one of the twelve resulting rotations. For the chosen native conjugation $q\mapsto u q\bar u$, prepare the conjugated initial state and word endpoints and traverse the conjugated short arcs. Conjugation is an isometry, so it preserves leg lengths, endpoint overlaps and logarithmic times. It sends $q^{-1}dq$ to $u(q^{-1}dq)\bar u$, so the loop integral vector becomes $PV(h)$. Rational initial coordinates give rational conjugated endpoints. The experiment rotates each loop with the detector calibration held fixed across trials. Rotating the detector axis along with the loop would preserve every inner product. [Native conjugations and edge convention](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
+
+Suppose the detector reports the square of the real phase integral, $y_P=(n\cdot PV)^2$, where $V=(a,b,c)=V(h)$. A calibrated cosine detector also yields this reading at small phase. With $x=J^2$, the response $2(1-\cos J)=2(1-\cos\sqrt{x})=x+O(x^2)$ has a smooth inverse near zero. These readings require the specified detector response. [Frame readout with seven fixed rays](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)
+
+`ARGUED` Give symmetric matrices the Frobenius norm and the twelve raw readings the Euclidean norm. Set $(\mathcal L_h D)_P=(PV)^\mathsf T D(PV)$. For each cyclic permutation, averaging over its four even sign changes applies one cyclic permutation of $(a^2,b^2,c^2)$ to the diagonal of $D$. If $C$ has these three rows, the map from the diagonal to all twelve readings has the singular values of $2C$. Since $a\sim2h^3/3$, $b\sim-h^3/3$ and $c\sim h^2$, the matrix $C/h^4$ tends to a permutation matrix. All three singular values of the diagonal map are therefore asymptotic to $2h^4$.
+
+Across each group of four readings, the sign functions of the three cross terms are orthogonal to each other and to the constant. Write $E_{ij}$ for a matrix unit. Each off-diagonal basis direction $(E_{ij}+E_{ji})/\sqrt2$ has coefficient $\sqrt2(PV)_i(PV)_j$. Summing its square over the twelve readings gives each of the three off-diagonal columns the same length
+$$
+\lambda_h=\sqrt{8(a^2b^2+b^2c^2+c^2a^2)}
+\sim \frac{2\sqrt{10}}{3}\,h^5 .
+$$
+These three columns are mutually orthogonal and orthogonal to all diagonal columns. For every sufficiently small $h>0$, the least singular value is therefore exactly $\lambda_h$. The twelve readings determine $nn^\mathsf T$. Its two signed unit representatives give identical data.
+
+Actual axis lines attain this weakest gain. The lines through $(i+j)/\sqrt2$ and $(i-j)/\sqrt2$ have a purely off-diagonal projector difference of Frobenius length $\sqrt2$. Their readings are exactly $\sqrt2\lambda_h$ apart. More generally, the lines through $\cos\beta\,i\pm\sin\beta\,j$ have projector distance $\sqrt2|\sin(2\beta)|$ and reading distance exactly $\lambda_h$ times this value. At total measurement error at most $\varepsilon$, linear inversion estimates the projector with error at most $\varepsilon/\lambda_h$. Any two lines with reading distance at most $2\varepsilon$ allow the same midpoint record. Uniform recovery of the axis line as $h\to0$ is therefore possible precisely when $\varepsilon=o(h^5)$. This bound concerns absolute squared-phase errors on the twelve shrinking loops.
 
 ## How much uncertainty does one Hopf direction leave in a signed comparison? {#ou-fiber-clock-signed-score-interval}
 

@@ -40,10 +40,13 @@ $$
 
 <a id="ou-fiber-native-all-frame-quarter-turn"></a>[四分之一转角实验室标架](appendix-a-native-frame-return-tests.md#ou-fiber-native-all-frame-quarter-turn) · <a id="ou-fiber-native-frame-cover-chart"></a>[约化空间](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-chart) · <a id="ou-fiber-native-frame-cover-outer"></a>[外部区间见证](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-outer) · <a id="ou-fiber-native-frame-cover-local"></a>[局部导数界](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-local)
 
-- <a id="ou-fiber-antipodal-exact-box"></a> [对径球冠何时满足精确的正弦距离律？](appendix-a-complementary-calibration-design.md#frame-test-antipodal-exact-box)
-- <a id="ou-fiber-antipodal-sine-sharp"></a> [统一锐阈值](appendix-a-complementary-calibration-design.md#frame-test-antipodal-sine-sharp)
-- <a id="ou-fiber-antipodal-midpoint-box"></a> [有限角隙的中点检验](appendix-a-complementary-calibration-design.md#frame-test-antipodal-midpoint-box)
-- <a id="ou-fiber-antipodal-frame-comparison"></a> [轴向与体对角标架](appendix-a-complementary-calibration-design.md#frame-test-antipodal-frame-comparison)
+## 对径球冠何时满足精确的正弦距离律？ {#ou-fiber-antipodal-exact-box}
+
+[见完整推导](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
+
+- <a id="ou-fiber-antipodal-sine-sharp"></a>[统一锐阈值](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a>[有限角隙的中点检验](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a>[轴向与体对角标架](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
 
 ## 收缩的三门闭路 {#ou-fiber-clock-shrinking}
 
@@ -100,9 +103,71 @@ $$
 
 见[原生门间相位与有限目录读数](appendix-g-native-phase-readouts.md#ou-fiber-intergate-checkpoints-details)。
 
-- <a id="ou-fiber-quarter-turn-threshold"></a> [两个四分之一转角分配的精确有限间隙临界点](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-threshold)
-- <a id="ou-fiber-quarter-turn-reduction"></a> [约化平面盒距](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-reduction)
-- <a id="ou-fiber-quarter-turn-loss"></a> [测地线上界何时开始失效](appendix-a-native-frame-return-tests.md#frame-test-quarter-turn-loss)
+## 两个四分之一转角分配的精确有限间隙临界点 {#ou-fiber-quarter-turn-threshold}
+
+`ARGUED` 比较以恒等与绕 $i$ 半转为球心、半径分别为 $\alpha-t$ 和 $\pi-\alpha-t$ 的两个转角球。每个候选旋子在共同正交实验室标架下报告两条横向单位探针 $Rp,Rq$。当 $\alpha=\pi/4$ 或 $3\pi/4$ 时，最佳清洁盒距恰在 $0<t\le t_*$ 取得测地线上界 $2\sin t$。临界点是下式在 $(0,\pi/4)$ 的唯一解。
+
+$$
+\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1,\qquad t_*=0.5400195394\ldots.
+$$
+
+两对轴向测地线见证给出上界。取等要求每处接触至少有一个饱和的实验室坐标。两条探针不平行时，只有一个坐标饱和的接触允许用横向扰动降低盒距。两条探针平行时，可在单个读数的不同子午线中选取避开各坐标轴的报告差。因此只有两条正交探针的接触切向都对准实验室坐标轴，才可能取等。在 $\alpha=\pi/4$，可取探针 $j,k$，把实验室横向坐标轴绕 $i$ 转 $\pi/4$。左乘半转交换两球，得到 $3\pi/4$ 的结论。[饱和坐标与扰动](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+### 约化平面盒距 {#ou-fiber-quarter-turn-reduction}
+
+把旋子提升写成 $a+bi+xj+yk$，两个复坐标记为 $w=a+\mathrm{i}b$ 与 $v=x+\mathrm{i}y$。旋转的平面块是 $z\mapsto w^2z+v^2\bar z$。令 $\ell=\alpha-t$、$A=\cos(\ell/2)$、$B=\sin((\alpha+t)/2)$、$\beta=B^2$、$m=\sqrt2\sin t$。选择满足 $a_1\ge A$、$b_2\ge B$ 的提升。用绕 $j$ 的半转共同共轭会交换两条实验室平面坐标轴，允许改号。再改第二个提升的符号，即可取 $a_2\ge0$。
+
+令 $P_r=\operatorname{Re}w_r^2$、$Q_r=\operatorname{Im}w_r^2$、$S_r=|v_r|^2$，并记 $p=P_1-P_2$、$q=|Q_2-Q_1|$、$s=|S_2-S_1|$。平面报告差的四个分量按两条对角线分组，得到最大值 $|\operatorname{Re} c|+|\operatorname{Re} d|$ 与 $|\operatorname{Im} c|+|\operatorname{Im} d|$。这里 $c,d$ 是旋转后的 $w^2,v^2$ 差。取这两个最大值的平均可得，平面盒范数乘以 $\sqrt2$ 至少是 $\max(p,q)+s/\sqrt2$。同时有
+
+$$
+p=m+S_1+S_2+2(a_1^2-A^2+b_2^2-\beta).
+$$
+
+仅 $w^2$ 差的最大坐标就有 $(p+q)/\sqrt2$。因此盒距若严格低于 $2\sin t$，必有 $q<m\le p$。固定 $w_1,w_2$，可选横向相位使 $v^2$ 差沿任意方向取最小半径 $s$。当 $p\ge q$ 时，缩放后的平面范数最小值为 $p+g(s,q)$，其中
+
+$$
+g(s,q)=
+\begin{cases}
+q,&s\le\sqrt2q,\\
+\sqrt{s^2-q^2},&s\ge\sqrt2q .
+\end{cases}
+$$
+
+半径落在较小分量最大值的余量内时，把它分给该分量。半径较大时，在半径 $s$ 的圆上平衡两个最大值。所得范数随 $s$ 弱增。
+
+令 $h=\sin\ell=1-2\beta$、$K=\cos\ell=h+m$、$k=1+1/\sqrt2$。对 $Y=b_2^2\ge\beta$，写 $S_Y(a)=1-Y-a^2$，并用下式定义正侧平衡根 $a_+(Y)$。
+
+$$
+2\sqrt Y\,a_+(Y)-h=\frac{S_Y(a_+(Y))}{\sqrt2}.
+$$
+
+当 $Y=\beta$，根在 $(0,\sqrt{1-\beta})$ 内。测地线对和平衡点分别给出缩放后的平面值 $2m$ 和 $m+kS_\beta(a_+(\beta))$，记其较小值为 $L$。
+
+若有一对旋子的值严格低于 $L$，取对角线最大值平均的下界给出 $kS_2+2(Y-\beta)<kS_\beta(a_+(\beta))$，所以
+
+$$
+a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).
+$$
+
+因为 $a_+(\beta)/B\ge h/(2\beta)\ge\tan(\ell/2)$，且 $\sqrt2-1\ge\tan(\ell/2)$，可得 $a_2/\sqrt Y\ge\tan(\ell/2)$。把第一提升换成轴向测地线上转角为 $\ell$ 的提升，在固定 $Y$ 下增大 $a_2$ 以保持 $Q_2-Q_1$。由 $p+q<L\le2m$，新的 $Q_2$ 至多为 $h+q<K-2(Y-\beta)$。这一步可行，因为 $2\sqrt{Y(1-Y)}+2Y$ 在 $[\beta,1]$ 上凹，且两端值都至少为 $K+2\beta=1+m$。
+
+当 $\ell>0$，用固定 $A$ 的平方根差估计，$Q_1$ 至少增加 $S_1\cot(\ell/2)$。因而 $a_2^2$ 至少增加 $S_1$，使 $p$ 与 $s$ 都弱减。当 $\ell=0$，第一球已只含恒等。因此若平面值能严格低于 $L$，第一提升在轴向测地线上时也能做到。
+
+### 测地线上界何时开始失效 {#ou-fiber-quarter-turn-loss}
+
+第一提升固定后，可能低于 $L$ 的缩放平面目标是 $K+2Y-1+S_Y(a)+g(S_Y(a),|2\sqrt Y\,a-h|)$。当 $Y\ge A^2$，首项 $K+2Y-1$ 已至少为 $2K\ge2m$。当 $Y\in[\beta,A^2]$，在 $a\in[0,\sqrt{1-Y}]$ 中的平衡区是区间。由两个非负凹函数 $S_Y(a)\pm(2\sqrt Y\,a-h)$ 的几何平均知，目标在平衡区上凹。区间外各段也凹，因此只需比较 $a$ 的两个端点和平衡点。
+
+当 $a=0$，目标至少为 $K+2Y-1+k(1-Y)$，随 $Y$ 增大且在 $\beta$ 已大于 $L$。当 $a=\sqrt{1-Y}$，目标为 $K+2Y-1+2\sqrt{Y(1-Y)}-h$，对 $Y$ 凹且两端值都至少为 $2m$。各平衡点中，最大根 $a_+(Y)$ 的 $S_Y$ 最小。由平衡方程知 $a_+(Y)$ 随 $Y$ 减小，故 $S_Y(a_+(Y))$ 在内部的导数至少为 $-1$。因而平衡值 $K+2Y-1+kS_Y(a_+(Y))$ 随 $Y$ 增大，在 $\beta$ 取最小值。对准切向的标架中，平面距离最小值即为 $L/\sqrt2$。
+
+令 $\gamma=1/k=2-\sqrt2$、$C^2=1-\beta$、$a_+=a_+(\beta)$。当 $C^2>\gamma m$ 时，在 $a=\sqrt{C^2-\gamma m}$ 比较平衡方程两侧可得，$S_\beta(a_+)<\gamma m$ 等价于
+
+$$
+2B\sqrt{C^2-\gamma m}<K-\gamma m .
+$$
+
+平方后利用 $K=h+m$，化为 $4\beta-2K+\gamma m>0$，即 $\sqrt2\cos t-(\sqrt2-1)\sin t<1$。当 $C^2\le\gamma m$ 时，由 $a_+>0$ 直接得到 $S_\beta(a_+)<\gamma m$。三角式严格下降，并在 $\pi/6$ 与 $\arctan(2/3)$ 之间穿过一。当 $t\le t_*$，有 $C^2>\gamma m$，故平面盒距最小值等于 $2\sin t$。
+
+当 $t>t_*$，由于两个球随 $t$ 增大而缩小，平面距离不会减小，故它至少为 $2\sin t_*>1$。平衡见证的第一旋子在轴向测地线上，第二旋子取 $a=a_+$、$b=B$、$v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$。轴向读数差的绝对值至多为一。因此切向对准标架对每个间隙的完整盒距都是 $L/\sqrt2$。当 $t>t_*$，此标架严格低于测地线上界。盒距关于探针与正交标架连续，设计空间紧，故最佳设计的盒距也严格较小。
 
 ## 用两根原生参考射线标定固定时滞读出 {#ou-fiber-clock-affine-references}
 
@@ -115,6 +180,8 @@ $$
 ### 两根参考射线共同转动时 {#ou-fiber-common-reference-rotation}
 
 推导与校准界见[两根参考射线共同转动时](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
+
+[读取两坐标时的分辨率](appendix-g-spherical-cap-box-distance.md#ou-fiber-cap-tangency-box)
 
 ## 换一条水平联络，哪些纤维计时仍然可见？ {#ou-fiber-clock-connection-alias}
 
@@ -205,26 +272,6 @@ $$
 `ARGUED` 上述输入标架平均至少需要多少种不同的原生制备？旋子整体变号不改变其旋转，因此将 $24$ 个赫尔维茨单位元中的对跖点合并为 $12$ 条射线。若对每个实矩阵 $M$ 都要求 $R_q^T M R_q$ 的平均为 $(\operatorname{tr} M)I_3/3$，则**十二条射线的权重必须全部等于 $1/12$**。每条射线在坐标上施加三种循环置换之一，并附上四种乘积为 $1$ 的符号模式之一。以对角矩阵单位测试，得到每种置换的总权重为 $1/3$。对于一个非对角矩阵单位，各置换分别向不同的矩阵元贡献数值，符号则是两个符号的乘积，等于第三个符号。故每种置换内的三个带符号权重和都必须为零。把它们连同总权重一起反演，得到该置换内的四项等概率。
 
 这项标定还给出锐利的有限误差界。若所有矩阵单位测试的每个矩阵元都准确到 $\eta$，则每条射线的概率与 $1/12$ 之差至多为 $\eta$。这是因为每个概率等于该置换的总权重与三个带相应符号的权重和相加后除以四，四项的误差各不超过 $\eta$。因此，遗漏一条射线必使某个受测矩阵元出现至少 $1/12$ 的误差。在同组其余三条射线上保留原权重，把缺失质量均分给另外两组的八条射线，正好达到这个界。此处的最少制备数针对用同一分布标定整个共轭平均的要求。
-
-<a id="ou-native-hurwitz-triple-distance"></a>
-
-**三次重用同一旋子时，偏离最近原生方向能保证多大的告警概率？** `MODEL` 令 $\mathcal H$ 为十二条赫尔维茨射线，代表元取四个坐标单位向量及八个 $(1,\pm1,\pm1,\pm1)/2$。在标定好的标架内，用同一未知单位旋子 $q$ 制备三个独立的归一化 Choi 态。把 $q^{\otimes3}$ 投到 $\{h^{\otimes3}:h\in\mathcal H\}$ 的张成空间的正交补，告警概率为 $F(q)=5\sum_i q_i^4-4\sum_i q_i^6-1$。到最近原生射线的重叠亏损记为 $d(q)=1-\max_{h\in\mathcal H}|q\cdot h|^2$。
-
-`ARGUED / CERT` 全部单位旋子都满足 **$F(q)\ge(5/6)d(q)$**。系数不能提高。在 $(2,1,1,0)/\sqrt6$ 处，$F=5/18$、$d=1/3$。此向量各坐标独立变号、任意置换所得的方向，给出全部非原生取等情形。特别地，若已知 $d(q)\ge\delta$，在 $N$ 个独立的三次重用实验中始终未告警的概率至多为 $(1-5\delta/6)^N$。
-
-可用如下有限整数计算复核这个全局界。将绝对坐标递减排列，写成 $q=x/\sqrt S$，其中 $x_0\ge x_1\ge x_2\ge x_3\ge0$、$S=\sum_i x_i^2$。最近射线的绝对重叠为 $M/(2\sqrt S)$，其中 $M=\max(2x_0,\sum_i x_i)$。把下式看成四个非负变量 $\lambda_j$ 的多项式：
-$$
-24S^3(F-5d/6)=120S\sum_i x_i^4-96\sum_i x_i^6-44S^3+5M^2S^2,\qquad x=\sum_{j=1}^4\lambda_j v_j.
-$$
-取生成向量 $A=(1,0,0,0)$、$B=(1,1,0,0)$、$C=(2,1,1,0)$、$D=(3,1,1,1)$、$E=(1,1,1,0)$、$G=(1,1,1,1)$。在截面 $x_0=1$ 上，排序区域是四面体 $ABEG$。平面 $\sum_{i>0}x_i=1$ 经过 $B$，在 $AE,AG$ 上分别切出射线 $C,D$。平面的另一侧为以 $B$ 为顶点、底面为 $CEGD$ 的四棱锥，以 $CG$ 切底得到后两行。
-
-| 有序生成向量与 $M$ | 正系数个数（共 84 个） | 最小正系数 | 四个纯六次系数 | 六个 $\lambda_i^3\lambda_j^3$（$i<j$）的最小系数 |
-|---|---:|---:|---|---:|
-| $A,B,C,D$，$2x_0$ | 78 | 16 | $0,16,0,576$ | 112 |
-| $B,C,E,G$，$\sum_i x_i$ | 78 | 9 | $16,0,9,0$ | 448 |
-| $B,C,D,G$，$\sum_i x_i$ | 78 | 16 | $16,0,576,0$ | 896 |
-
-逐行按所列向量形成四个线性式 $x_i=\sum_j(v_j)_i\lambda_j$，代入上式，收集所有 $\lambda_1^{k_1}\cdots\lambda_4^{k_4}$、$\sum k_j=6$ 的系数即可再生表格。每行另外六个系数均为零。任意两个 $\lambda_j$ 同为正时，混合三次乘三次项严格为正；只剩一个正坐标时，纯六次项仅在 $A,C,G$ 上消失。其中 $A,G$ 属于原生射线，$C$ 给出上面的非原生取等方向。
 
 ### 实旋子射线上的标定 {#ou-fiber-real-spinor-ray-calibration}
 
@@ -401,8 +448,46 @@ $$
 
 <a id="ou-four-projective-continuation-readings"></a>[用四项标量读数辨认门作用](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
 
-- <a id="ou-fiber-three-scale-corner-axis"></a> [三个原生直角回路的相位怎样确定同一根 Hopf 轴？](appendix-a-complementary-calibration-design.md#calibration-three-scale-corner-axis)
-- <a id="ou-fiber-tetrahedral-squared-phase-axis"></a> [同一尺度的十二个原生回路能从平方相位恢复轴线吗？](appendix-a-complementary-calibration-design.md#calibration-tetrahedral-squared-phase-axis)
+## 三个原生直角回路的相位怎样确定同一根 Hopf 轴？ {#ou-fiber-three-scale-corner-axis}
+
+`MODEL` 三次独立制备都使用同一根有向单位轴 $n$，以四元数左平移确定共同的 $i,j,k$ 坐标，并使用一致的相位符号。令两直角边的弧长分别在三次试验中取 $h,2h,3h$。每次从 $q_t=(1+ti+tj+t^2k)/(1+t^2)$ 出发，其中 $t$ 为本次弧长的一半的正切。用 $W_i=(1,33)$、$W_j=(1,65)$ 的词端点确定两条短弧，再沿 $W_k=(1,14)$ 确定的直达弧反向闭合。取联络 $\langle q^{-1}dq,n\rangle$。对边长为 $s$ 的试验，有符号相位积分为 $J_n(s)=V(s)\cdot n$，其中
+$$
+V(s)=(f-s\cos s,\ f\cos s-s,\ s\sin s),\qquad
+f=\frac{\arccos(\cos^2 s)}{\sqrt{1+\cos^2 s}} .
+$$
+即使仪器只能记录复相位 $e^{-iJ_n}$，充分小的 $h$ 也使三个积分对所有单位 $n$ 都落入 $(-\pi,\pi)$，因而可以用主辐角还原符号和数值。[回路、联络与逐边计算](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
+
+`ARGUED` 令 $A_h$ 的三行为 $V(mh)^\mathsf{T}$，$m=1,2,3$。于是三读数组成 $A_hn$。记 $v_r=(1,2^r,3^r)^\mathsf{T}$。按 $k,(2i-j)/\sqrt5,(i+2j)/\sqrt5$ 排列三个正交单位方向，前述逐边公式给出矩阵三列
+$$
+h^2v_2+O(h^4),\qquad
+\frac{\sqrt5}{3}h^3v_3+O(h^5),\qquad
+-\frac{1}{5\sqrt5}h^5v_5+O(h^7).
+$$
+由 $v_2\times v_3=(36,-18,4)$ 和 $(v_2\times v_3)\cdot v_5=432$ 得 $|\det A_h|\sim144h^{10}/5$。前两列的叉积为五阶，其余两对列的叉积为更高阶。故二阶外幂的算子范数，即两大奇异值的乘积，等价于 $(\sqrt5/3)\|v_2\times v_3\|h^5$。由行列式除以这个乘积得到
+$$
+\sigma_{\min}(A_h)\sim\frac{216}{5\sqrt{2045}}\,h^5 .
+$$
+
+对所有充分小的正 $h$，三读数因此唯一确定 $n$。若三个相位积分的误差向量的欧氏范数至多为 $\varepsilon$，线性反演给出轴向量误差上界 $\varepsilon/\sigma_{\min}(A_h)$。单位长度先验也无法一致改善此误差阶。取最小奇异值的右奇异向量 $v$ 和与它正交的单位向量 $w$，则两根单位轴 $\sqrt{1-r^2}\,w\pm rv$ 的读数距离恰为 $2r\sigma_{\min}(A_h)$。令 $r=\min(1,\varepsilon/\sigma_{\min}(A_h))$，两根轴就允许同一份带噪记录，任何估计的最坏误差至少为 $r$。于是当 $h\to0$ 时，一致恢复轴方向恰需 $\varepsilon=o(h^5)$。若只留任意两种尺度 $a h,b h$，两行的叉积首项是 $(\sqrt5/3)a^2b^2(b-a)h^5(i+2j)/\sqrt5$，故它们在充分小的正 $h$ 上线性独立。其正交方向为 $V(ah)\times V(bh)$。沿这条线的两根单位轴给出相同的两个零读数。这条线在 $h\to0$ 时趋向 $i+2j$ 所在的直线。
+
+`MODEL` 若基本尺度满足 $t=\tan(h/2)\in\mathbb Q$ 且 $0<t<2-\sqrt3$，则三次有理制备分别使用 $t$、$2t/(1-t^2)$ 和 $(3t-t^3)/(1-3t^2)$，三者均落在 $(0,1)$。例如 $t=1/20$ 给出另两个参数 $40/399$ 和 $1199/7940$。有理性保证三个初态、门端点及它们的内积可以精确构造。三次初态由制备提供，积分值则由所选联络和逐边相位读出确定。
+
+### 同一尺度的十二个原生回路能从平方相位恢复轴线吗？ {#ou-fiber-tetrahedral-squared-phase-axis}
+
+`MODEL` 固定探测轴 $n$，在同一边长 $h$ 下分别制备上述直角回路的十二个共轭。门址 $30030$ 循环置换 $i,j,k$，门词 $W_i=(1,33)$ 和 $W_j=(1,65)$ 绕对应轴转半周，产生偶数个坐标换号。它们的十二种组合写成 $P$。对选定的原生共轭 $q\mapsto u q\bar u$，制备共轭后的初态和各词端点，沿共轭后的短弧行进。共轭是等距变换，保留弧长、端点内积和对数钟时。它把 $q^{-1}dq$ 变为 $u(q^{-1}dq)\bar u$，故回路积分向量变为 $PV(h)$。若原初态坐标有理，这些原生共轭的端点也都有理。十二次试验只转动回路，探测器的坐标标定在各次试验间保持一致。若连探测轴也一起转动，每次内积都会回到原值。[原生共轭与逐边约定](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)
+
+设探测器报告实相位积分的平方 $y_P=(n\cdot PV)^2$，其中 $V=(a,b,c)=V(h)$。具有标定增益的余弦探测器在小相位也可给出这一记录。令 $x=J^2$，则 $2(1-\cos J)=2(1-\cos\sqrt{x})=x+O(x^2)$，在零附近可平滑反演。以上记录要求探测器具有指定的响应。[七条固定射线的标架读出](ch03-s04-s06-periodic-probes-and-rotation-axes.md#periodic-ou-periodic-so3-extension)
+
+`ARGUED` 以 Frobenius 范数比较对称矩阵，以欧氏范数比较十二项原始读数。令 $(\mathcal L_h D)_P=(PV)^\mathsf T D(PV)$。对每个循环置换，按四种偶换号取平均，就得到平方分量 $a^2,b^2,c^2$ 的循环排列对 $D$ 对角元的作用。设这三行为矩阵 $C$，则从对角元到十二项读数的奇异值是 $2C$ 的奇异值。因为 $a\sim2h^3/3$、$b\sim-h^3/3$、$c\sim h^2$，故 $C/h^4$ 趋于一个置换矩阵，三个奇异值都等价于 $2h^4$。
+
+在每组四个读数中，三种交叉项的符号函数两两正交，且与常量正交。对非对角方向 $(E_{ij}+E_{ji})/\sqrt2$，设 $E_{ij}$ 为矩阵单位，其系数为 $\sqrt2(PV)_i(PV)_j$。在十二次读数上平方求和，非对角三列得到相同的长度
+$$
+\lambda_h=\sqrt{8(a^2b^2+b^2c^2+c^2a^2)}
+\sim \frac{2\sqrt{10}}{3}\,h^5 .
+$$
+三列相互正交，也与全部对角列正交。因此对于所有充分小的 $h>0$，最小奇异值恰为 $\lambda_h$。十二个读数确定 $nn^\mathsf T$，其正负两种单位代表给出同一记录。
+
+这个最弱增益可以用真正的轴线达到。沿 $(i+j)/\sqrt2$、$(i-j)/\sqrt2$ 的两根轴线，其投影矩阵之差只有非对角元，Frobenius 长度为 $\sqrt2$，读数距离恰为 $\sqrt2\lambda_h$。更一般地，$\cos\beta\,i\pm\sin\beta\,j$ 的投影矩阵距离为 $\sqrt2|\sin(2\beta)|$，其读数距离恰为该值乘以 $\lambda_h$。若总测量误差至多为 $\varepsilon$，线性反演所得矩阵误差至多为 $\varepsilon/\lambda_h$。对于读数距离至多 $2\varepsilon$ 的一对轴线，二者的读数中点都可能被观测到。因此在 $h\to0$ 时，一致恢复轴线的充要精度是 $\varepsilon=o(h^5)$。这是十二个实际收缩回路在绝对平方相位误差下的界。
 
 ## 一条霍普夫方向给有符号比较留下多大误差？ {#ou-fiber-clock-signed-score-interval}
 

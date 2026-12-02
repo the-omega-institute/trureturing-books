@@ -976,23 +976,3 @@ Which causal rankings can an observer supply on the six signed coordinate vertic
 These choices have different timing costs in the preceding rank-clock model. For signed projection order the components by decreasing magnitude and orient their axes so they are positive. The chain $-e_1,-e_2,e_3,e_2$ has three edges and its first and last vertices are also adjacent. With integer ranks any such shortcut jumps at least three levels. Ranks $-2,-1,0,0,1,2$ in increasing projection order attain $D=3$. For squared projection, put each opposite pair at one rank. A triangle forces a jump of at least two and the three pair ranks attain $D=2$. With the smallest rank jump equal to one, the respective infima of coordinate time per level are $5b/3$ and $5b/4$. The static rank choice and its clock interpretation are `MODEL` inputs.
 
 Continue with [closed gate words at fixed elapsed time](ch03-s04-s03-native-directions-and-loop-calibration.md#calibration-ou-native-clock-loops).
-
-## Perpendicular boosts, ordered velocity triangles and marked frames {#clock-reunion-boost-comparisons}
-
-- <a id="clock-reunion-orthogonal-boost-clock-and-frame"></a> [Do two perpendicular transformations agree with one direct transformation at a common final velocity?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-clock-and-frame)
-- <a id="clock-reunion-reunion-ordered-velocity-triangle"></a> [Can order leave a trace when both clocks actually reunite and their entire elapsed proper times are counted?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-reunion-ordered-velocity-triangle)
-- <a id="clock-reunion-orthogonal-boost-inverse"></a> [Can the endpoint clock and a marked axis recover the rates of the two perpendicular boosts?](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-inverse)
-
-<a id="clock-reunion-two-boost-angle-from-reversal"></a>
-
-**If the axes may be oblique, can the observer separate their angle from the two elementary clock rates?** `MODEL` Keep the [standard final frame](#clock-reunion-orthogonal-boost-clock-and-frame). The first boost is along $x$. Use the same two finite positive rapidities $\alpha,\beta$ and the same noncollinear oriented angle $\phi$ in two experiments. Reverse only the second boost in the second experiment. In each run remove the standard boost to its own final four-velocity and measure the oriented marked-axis angle $\Omega_+,\Omega_-$. Also read the forward final clock rate $1/g_+$. Write $\nu_1=\tanh(\alpha/2),\nu_2=\tanh(\beta/2)$ and set $d+ie=\nu_1\nu_2 e^{i\phi}$.
-
-`ARGUED` In the disk representation of the planar Lorentz group, the boost along direction $\theta$ with half-rapidity parameter $\nu$ has diagonal entries $1/\sqrt{1-\nu^2}$, upper right entry $\nu e^{i\theta}/\sqrt{1-\nu^2}$ and its conjugate below. Multiplying the two boosts gives upper left entry $(1+d+ie)/\sqrt{(1-\nu_1^2)(1-\nu_2^2)}$. When a standard boost is multiplied on the right by a rotation, the argument of the upper left entry is the rotation half-angle and its squared magnitude is $(g_++1)/2$. Reversing the second boost changes both $d,e$ to their negatives. Thus $t_\pm=\tan(\Omega_\pm/2)$ satisfy $t_+=e/(1+d),\ t_-=-e/(1-d)$. Inverting gives
-
-$$
-d=\frac{t_++t_-}{t_--t_+},\qquad
-e=\frac{-2t_+t_-}{t_+-t_-},\qquad
-R=\frac{2((1+d)^2+e^2)}{g_++1}.
-$$
-
-Here $R=(1-\nu_1^2)(1-\nu_2^2)$ and $P=d^2+e^2=\nu_1^2\nu_2^2$. The numbers $\nu_1^2,\nu_2^2$ are the two roots of $z^2-(1+P-R)z+P$, and $\phi$ is the argument of $d+ie$. The elementary clock rates are recovered up to order. For $\nu_1=1/2,\nu_2=1/3$ and $(\cos\phi,\sin\phi)=(3/5,4/5)$, the three instrument readings are $t_+=4/33,\ t_-=-4/27,\ g_+=161/60$. For collinear axes both rotations vanish and the single forward clock constrains only the magnitude of the combined signed rapidity.
