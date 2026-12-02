@@ -355,6 +355,168 @@ If both heights have equal weight and the sign goes unrecorded, the result depen
 
 A phase reference supplies an additional reading. For the phase difference $\kappa d$, insert a known quarter-period bias before pairing the heights, with $S$ multiplying the bias as well. The paired reading becomes $\cos(\kappa d+\pi/2)=-\sin(\kappa d)$. For the reflected fields above, choose $d=M_+-M_-$. If $\mathbf b\cdot w\ne0$, this sine reading is nonzero for sufficiently small $R$ and resolves the two models. Multiplication by $i$ after pairing gives $i\cos(\kappa d)$. The protocol uses the signed zero ordinates, their common sampling rule and the point where the reference enters the measurement.
 
+<a id="ou-native-timelike-double-scale"></a>
+
+**If each leg of a turn lasts twice as long in proper time, does the direct clock also read twice as much?** `MODEL` Set $c=1$ in a Lorentzian spacetime of constant sectional curvature $\kappa$. At an event $B$ choose two future unit timelike vectors $U,V$. Define the bend rapidity by $g(U,V)=-\cosh\eta$ and write $k=\cosh(\eta/2)$. An ideal clock travels from $A_h=\exp_B(-hU)$ to $B$ and on to $C_h=\exp_B(hV)$ in proper time $2h$. A second clock measures the direct timelike geodesic duration $d(h)$ between the same events. Repeat with the same two tangents and proper duration $2h$ per leg. Use a convex normal neighborhood throughout, with positive curvature for de Sitter spacetime. The tangents are four-velocities. A right angle in a spatial guide requires a separate calibration.
+
+Put $R=1/\sqrt{|\kappa|}$, with $S=\sinh$, $C=\cosh$ for positive curvature and $S=\sin$, $C=\cos$ for negative curvature. Taking the ambient inner product of the endpoints on the standard quadric gives $C(d(h)/R)=C(h/R)^2+\operatorname{sgn}(\kappa)\cosh\eta\,S(h/R)^2$. The double-angle identity then gives
+$$
+S\!\left(\frac{d(h)}{2R}\right)=k S(h/R),\qquad d(h)=2kh\quad(\kappa=0).
+$$
+
+`ARGUED` A nonzero bend has $k>1$. At $x=h/R>0$, the second derivative of $\operatorname{arsinh}(k\sinh x)$ is $k(1-k^2)\sinh x/(1+k^2\sinh^2x)^{3/2}<0$. That of $\arcsin(k\sin x)$ is $k(k^2-1)\sin x/(1-k^2\sin^2x)^{3/2}>0$. In the latter case use the local principal branch with $2x<\pi/2$ and $k\sin(2x)<1$. Both functions vanish at zero, so
+$$
+d(2h)-2d(h)
+\begin{cases}<0,&\kappa>0,\\=0,&\kappa=0,\\>0,&\kappa<0.\end{cases}
+$$
+
+For small $h$ the difference is $-2\kappa(k^3-k)h^3+O(h^5)$. Flat spacetime already gives a clock difference $d(h)-2h=2(k-1)h$. Comparing the two scales cancels this contribution from the bend. If $\eta=0$, the routes coincide and the difference between scales vanishes for every curvature. This experiment uses travelling clocks. A regional comparison of stationary rates also requires the two observers' worldlines and a protocol for exchanging signals.
+
+<a id="ou-native-right-turn-observer"></a>
+
+**Which observers see the same bend as a right angle?** At the turn in the [two-scale clock experiment](#ou-native-timelike-double-scale), write the incoming and outgoing future unit four-velocities as $U=(k,s,\mathbf0)$ and $V=(k,-s,\mathbf0)$, with $k=\cosh(\eta/2)$, $s=\sinh(\eta/2)>0$, and at least two spatial dimensions. They determine $\Gamma=-g(U,V)=2k^2-1$. Take an observer of future unit velocity $W=(w_0,w_1,\mathbf w_\perp)$. Put $\gamma_U=-g(U,W)$ and $\gamma_V=-g(V,W)$. The observed spatial directions lie along $U-\gamma_U W$ and $V-\gamma_V W$.
+
+`ARGUED` The inner product of these projected vectors is $\gamma_U\gamma_V-\Gamma$. Substituting $w_0^2=1+w_1^2+|\mathbf w_\perp|^2$ gives the condition for a right angle,
+$$
+w_1^2+k^2|\mathbf w_\perp|^2=s^2 .
+$$
+Exclude the two tips $W=U,V$, where one leg is at rest and has no spatial direction. Observers inside the ellipsoid see an obtuse angle, and those outside see an acute angle. Requiring equal speeds for the two legs gives $\gamma_U=\gamma_V$, hence $w_1=0$ and $|\mathbf w_\perp|=s/k$. Each leg then has squared speed $1-1/\Gamma$. With just one spatial dimension the only solutions are the two excluded tips.
+
+For example, at $k=5/4$ an equal-speed observer measures a right angle and speed $3/\sqrt{17}$ on each leg. In flat spacetime the broken clock records $2h$ and the direct clock $5h/2$. Changing observer changes the spatial angle. The proper times on the two worldlines can be compared at reunion and are invariant under that change.
+
+<a id="ou-native-timelike-sectional-clock"></a>
+
+**If curvature varies across space, what does shrinking a pair of reunion experiments measure?** Keep the [turn event and both unit tangents](#ou-native-timelike-double-scale) fixed in a smooth Lorentzian metric. Let $d(h)$ be the local direct proper time from $\exp_B(-hU)$ to $\exp_B(hV)$. Write $k=\cosh(\eta/2)>1$ and let $K$ be the sectional curvature at $B$ of the timelike plane spanned by $U,V$. Use the convention $\mathcal R(U,V,V,U)=K[g(U,U)g(V,V)-g(U,V)^2]=-K\sinh^2\eta$. In normal coordinates at $B$ the signed squared geodesic interval satisfies
+$$
+-d(h)^2=-4k^2h^2-\tfrac13 h^4\mathcal R(U,V,V,U)+O(h^5).
+$$
+
+The fourth-order term comes from integrating the quadratic curvature term of the metric along the straight coordinate chord. The true geodesic differs from this chord by $O(h^3)$, and the first variation of flat energy at the chord vanishes with endpoints fixed. The fourth-order coefficient therefore agrees. [Geodesic interval expansions in normal coordinates](https://arxiv.org/abs/0903.2087)
+
+`ARGUED` Taking the positive square root and using $\sinh^2\eta=4k^2(k^2-1)$ gives $d(h)=2kh-K(k^3-k)h^3/3+O(h^4)$. The bend rapidity can be estimated from the same two measurements. Put
+$$
+\widehat k=\frac{8d(h)-d(2h)}{12h},\qquad
+\widehat K=-\frac{d(2h)-2d(h)}{2h^3(\widehat k^3-\widehat k)}.
+$$
+
+For a fixed nonzero bend, $\widehat k=k+O(h^3)$ and $\widehat K=K+O(h)$. If each proper-time reading has absolute error at most $\epsilon$, the noise in $\widehat k$ is at most $3\epsilon/(4h)$. Before division by the bend factor, the noise in $[d(2h)-2d(h)]/(2h^3)$ is at most $3\epsilon/(2h^3)$. Taking the bend towards zero also sends $\widehat k^3-\widehat k$ towards zero in the noiseless limit. Shrinking the arcs selects the local curvature of this tangent plane, while fixed clock precision limits the usable scale.
+
+<a id="ou-native-coherent-two-route-clock"></a>
+
+**If the phase at an interference port has zero frequency slope, did either clock record elapsed time?** `MODEL` Recombine two prescribed routes coherently and use an angular frequency $\omega$ to label the proper times $\tau_1,\tau_2$ by phases. Keep the complex arm amplitudes $a,b$ fixed as the frequency is scanned, with $a+b\ne0$. Measure both quadratures against a known phase reference and normalize by the zero-frequency amplitude to obtain
+$$
+A(\omega)=\frac{a e^{i\omega\tau_1}+b e^{i\omega\tau_2}}{a+b}.
+$$
+This experiment adds amplitudes from two selected guides. Applying a Feynman path integral to a broader class of histories also requires their action and a preparation specifying which histories contribute. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
+
+`ARGUED` The zero-frequency phase slope is $\Re[-iA'(0)]=\Re[(a\tau_1+b\tau_2)/(a+b)]$. Interference can place it outside the interval between the clock readings. For example, take $\tau_1=1,\tau_2=2$ in common time units and $a=2/3,b=-1/3$. The normalized amplitude $A=2e^{i\omega}-e^{2i\omega}$ has $A'(0)=0$ while both proper times are positive. The physical port intensity is $|a+b|^2|A|^2$.
+
+To test whether two contributing times are distinguishable, set $C=A A''-(A')^2$. Direct expansion gives
+$$
+C=-\frac{ab}{(a+b)^2}(\tau_1-\tau_2)^2 e^{i\omega(\tau_1+\tau_2)}.
+$$
+For an ideal continuous scan with $ab\ne0$, $C=0$ holds precisely for equal times. If $C\ne0$, evaluate $S=-iC'/C$ and $P=(A''-iS A')/A$ at zero frequency. These are the sum and product of the proper times. Their unordered values are the roots of $z^2-Sz+P=0$. The example gives $C(0)=2,S=3,P=2$. With intensity measurements alone, shifting both times by $\delta$ multiplies $A$ by $e^{i\omega\delta}$ and preserves the entire intensity curve. If an arm has zero amplitude at the port, its time is also inaccessible there.
+
+An intensity scan still gives the gap magnitude. With $I=|A|^2$ and $q=a\bar b/|a+b|^2$, the oscillating part is $2\Re(q e^{i\omega(\tau_1-\tau_2)})$. Wherever $I'\ne0$ the squared gap equals $-I'''/I'$, while at an extremum with $I''\ne0$ it equals $-I''''/I''$. Sampling only at multiples of $\Delta$ aliases gaps differing by $2\pi/\Delta$. To infer absolute times from the complex scan, calibrate the frequency-dependent reference delay, since an instrumental factor $e^{i\omega\delta}$ would add $\delta$ to both inferred times.
+
+<a id="ou-native-two-route-four-frequencies"></a>
+
+**Can four frequency settings replace a continuous phase scan?** Use the common reference of the [coherent two-route clock](#ou-native-coherent-two-route-clock) at equally spaced angular frequencies $j\Delta$. Write $A_j=\alpha z_1^j+\beta z_2^j$ with $\alpha+\beta=1$, $\alpha\beta\ne0$ and $z_\ell=e^{i\Delta\tau_\ell}$. Assume both times lie in the known half-open interval $[0,2\pi/\Delta)$. Each recovered phase root then corresponds to one time.
+
+`ARGUED` Put $H=A_0A_2-A_1^2=\alpha\beta(z_1-z_2)^2$. If $H\ne0$, solving $A_{j+2}=S A_{j+1}-P A_j$ at $j=0,1$ gives
+$$
+S=\frac{A_0A_3-A_1A_2}{H},\qquad P=\frac{A_1A_3-A_2^2}{H}.
+$$
+The roots of $z^2-Sz+P$ recover the unordered times, and $A_0,A_1$ then give the amplitude assigned to each root. When the phases approach each other or an arm fades, the denominator has small magnitude $4|\alpha\beta|\sin^2[\Delta(\tau_1-\tau_2)/2]$. Even exact knowledge of $A_0,A_1,A_2$ can leave a continuum of solutions. Set $z_1=e^{i\theta}$ and $z_2=-e^{-i\theta}$ with $\cos\theta\ne0$, and take $\alpha=-z_2/(z_1-z_2)$ and $\beta=z_1/(z_1-z_2)$. The first three samples are always $(1,0,1)$ and the fourth is $2i\sin\theta$. For example $\theta=\pi/6$ and $\pi/3$ give different pairs of positive times with identical first three complex readings. This construction allows unknown complex amplitudes and measures both quadratures against the same calibrated reference at every setting.
+
+Many three-reading experiments already distinguish the pair. For $m=A_1,n=A_2$ and $H\ne0$, a candidate unit root $z$ requires its partner to be $w=(n-mz)/(m-z)$. Put $c=m-\bar m n$. Expanding $|w|=1$ gives $2\Re(\bar c z)=1-|n|^2$. For $c\ne0$ this line meets the unit circle in at most two points, and each physical distinct pair uses both intersections. For $c=0$ compatible data have $|n|=1$ and the circle constraint leaves a continuum, as in the example. The absolute unnormalized arm amplitudes require the original normalization reading.
+
+<a id="ou-native-redshift-relay-sphere"></a>
+
+**Can direct transmission and a right-angle relay be exactly equivalent while regional clocks run at different rates?** `MODEL` Set $c=1$ and use the metric $g=L(x)^2[-dt^2+R^2 h_{\rm round}]$ on a patch of the unit sphere, where $R>0$ and $L(x)>0$ is smooth and independent of $t$. A stationary clock at $x$ accumulates $L(x)\,dt$ in a coordinate interval $dt$. Place stationary observers at $A,B,C$ so the shorter great-circle arcs $AB,BC$ meet at a right angle at $B$ and each has positive length below one quarter of a great circle. Send one beam directly from $A$ to $C$ and another through an ideal relay at $B$. The relay redirects the signal instantaneously and preserves the carrier frequency measured in its rest frame. Null geodesic paths survive conformal rescaling and the optical metric is round. Each route's coordinate light travel time is therefore $R$ times its total angular length.
+
+`ARGUED` Let $k$ be an affinely parametrized light-ray tangent. If $\xi=L u$ is a conformal Killing field along the observer four-velocity $u$, so $\nabla_{(a}\xi_{b)}=\psi g_{ab}$, then $g(\xi,k)$ is conserved along each null geodesic. With observed frequency proportional to $\nu=-g(u,k)$, the product $L\nu$ is conserved on each leg. In the static spherical experiment $\xi=\partial_t$ is Killing. The direct and relayed **frequency ratios** are respectively
+$$
+\frac{\nu_C}{\nu_A}=\frac{L(A)}{L(C)},\qquad
+\frac{L(A)}{L(B)}\frac{L(B)}{L(C)}=\frac{L(A)}{L(C)} .
+$$
+
+Take $L(A)=1,L(B)=2,L(C)=3/2$. Both transmissions arrive at two thirds of the emitted frequency. In the same coordinate interval the clock at $B$ accumulates twice as much proper time as the one at $A$. If the signals depart simultaneously, the direct beam arrives first. Stationarity permits the frequency ratios to be compared even at these different reception times. The metric and relay rule specify which observable composes along the route and which pair of clocks records a regional difference. [Clock comparisons and the relativistic redshift potential](https://doi.org/10.1103/PhysRevD.95.104037)
+
+<a id="ou-native-nine-null-redshift-probes"></a>
+
+**How many light-ray directions test the endpoint frequency law at a single event?** For the [relayed redshift experiment](#ou-native-redshift-relay-sphere) fix a smooth candidate field $\xi=L u$. In an orthonormal tetrad normalize the affine light tangent to $k=(1,\mathbf n)$ with $|\mathbf n|=1$. The local observable is $F(\mathbf n)=-d(L\nu)/d\lambda=H(k,k)$, where $H_{ab}=\nabla_{(a}\xi_{b)}$ and frequency units give $\nu=-g(u,k)$. Testing for zero in all directions tests the conformal Killing equation $H=\psi g$ at this event.
+
+`ARGUED` In three spatial dimensions first read the six signed coordinate axes. Put $T_i=[F(e_i)+F(-e_i)]/2=H_{00}+H_{ii}$ and $D_i=[F(e_i)-F(-e_i)]/4=H_{0i}$. Then take three body diagonals $\mathbf n=\mathbf s/\sqrt3$ with successive sign vectors $(+,+,+),(+,-,-),(-,+,-)$. For each sign vector compute
+$$
+y(\mathbf s)=\tfrac32\left[F(\mathbf s/\sqrt3)-\tfrac13\sum_iT_i-\tfrac2{\sqrt3}\sum_i s_iD_i\right].
+$$
+The coefficients of the remaining unknowns $H_{12},H_{13},H_{23}$ in these three equations are $(1,1,1),(-1,-1,1),(-1,1,-1)$, a nonsingular matrix. If all nine readings vanish, all off-diagonal components vanish and $H_{ii}=-H_{00}$. The six axes alone miss, for example, $H_{12}$. A symmetric form in four dimensions has ten components. Since every multiple of $g$ disappears on every light ray, at least nine independent scalar readings are required to test this condition for arbitrary local data. One can prescribe any symmetric derivative at a point while keeping $\xi$ timelike on a neighborhood.
+
+If every $F$ reading has magnitude at most $\epsilon$, then $|T_i|\le\epsilon$, $|D_i|\le\epsilon/2$ and $|y|\le\tfrac32(2+\sqrt3)\epsilon$. Adding or subtracting pairs of the three equations bounds each spatial off-diagonal entry by the same bound. These measurements are directional derivatives at the specified event and frequency normalization. An endpoint law across a region requires the local condition along the rays throughout that region.
+
+<a id="ou-native-delayed-redshift-relay"></a>
+
+**Does a relay that waits on its own clock preserve the same frequency ratio?** In the [optical relay experiment](#ou-native-redshift-relay-sphere), allow a time-dependent conformal factor $L(t,x)$. The field $\partial_t$ remains conformal Killing, so $L\nu$ is conserved in free flight. Observer $B$ receives at coordinate time $s$, waits for local proper time $D$, and retransmits at the local frequency recorded on reception. The transmission time $f(D)$ satisfies $\int_s^{f(D)}L(t,B)\,dt=D$. Independently calibrate the emitter $A$ and receiver $C$ at their actual events. Multiplying the two frequency transfers gives
+$$
+M(D)=\frac{\nu_C(D)}{\nu_A}\frac{L(t_C(D),C)}{L(t_A,A)}
+=\frac{L(f(D),B)}{L(s,B)}.
+$$
+
+`ARGUED` If the relay preserves the coordinate frequency $L\nu$ instead, then $M(D)=1$. When it preserves the stored local frequency, $f'(D)=1/L(f(D),B)$ reconstructs the coordinate interval scaled by the initial relay clock rate,
+$$
+L(s,B)[f(D)-s]=\int_0^D \frac{dy}{M(y)} .
+$$
+For example take a spatially uniform $L(t)=L_0 e^{H(t-s)}$. Then $M(D)=1+HD/L_0$ wherever $1+HD/L_0>0$. With fixed coordinate light travel time $\ell$ from relay to receiver, $L(t_C(D),C)=e^{H\ell}L(f(D),B)$. The raw received frequency ratio $\nu_C(D)/\nu_A$ is independent of the dwell even when $M(D)$ has nonzero slope. Resolving this time dependence requires a receiver reference that can supply the separate calibrations at the different reception events.
+
+<a id="ou-native-redshift-return-periods"></a>
+
+**If a direct echo and a right-angle relayed echo have equal frequency, is the source clock rate constant?** `MODEL` In the [spherical optical relay](#ou-native-redshift-relay-sphere), allow a time-dependent conformal factor and let each relay preserve local frequency instantaneously. Emit and receive at the same station $A$. For a round trip of optical coordinate duration $D$ departing at coordinate time $t$, the frequency ratio is $F_D(t)=L(t,A)/L(t+D,A)$. Assume independently labeled departure times and frequency-ratio data for all real $t$. Use only these dimensionless data to infer the continuous positive rate $L(t,A)$.
+
+`ARGUED` Two candidate rates give identical data precisely when their log difference $w$ satisfies $w(t+D)=w(t)$ for every measured duration. If the durations are integer multiples of $D_0$ with coprime multipliers, integer combinations show that the ambiguity consists exactly of $D_0$-periodic functions. If two durations have irrational ratio, their integer combinations are dense in the real line, so continuity forces $w$ to be constant. Exact ratios then identify the source station's rate throughout time up to one overall multiplier.
+
+Take perpendicular legs of angular length $\pi/4$ each. Their endpoints have direct distance $c=\pi/3$ since $\cos c=1/2$. Go out and back from $A$ by the direct arc in one trial and by the right-angle relay in both directions in the other. The durations are $2\pi R/3$ and $\pi R$, so $D_0=\pi R/3$. Rates $1$ and $\exp[\epsilon\sin(6t/R)]$ yield identical frequency ratios on both routes. One further reflector at angular distance $\pi/(3\sqrt2)$ gives round-trip duration $\sqrt2D_0$ and removes this periodic ambiguity with exact data.
+
+At fixed log-frequency precision, different rates can still yield arbitrarily close records. Take $w_n(t)=\sin(2\pi n t/D_0)$. The first two routes are insensitive to it. On the third route the change in log frequency ratio is bounded by $2\pi\|n\sqrt2\|_{\mathbb Z}$, where $\|x\|_{\mathbb Z}$ denotes distance to the nearest integer. Rational approximation makes this bound tend to zero along a subsequence while $w_n$ retains unit amplitude. Stable recovery therefore needs a restriction on how rapidly the rate may vary.
+
+<a id="ou-native-rh-echo-conditioning"></a>
+
+**How much does one further light path improve a clock calibrated at tabulated zero frequencies?** `MODEL` Use the [three optical echo durations](#ou-native-redshift-return-periods) in units with $D_0=1$. Select a finite list of distinct positive ordinates $\gamma_j$ indexed by the book's [classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and prepare $\log L(t)=b_0+\Re\sum_j c_j e^{i\gamma_jt}$. This is an adjustable clock-rate model whose coefficients depend on the preparation. Write $z_D=\log F_D$ and let $y_{jD}$ be the infinite-time mean of $2z_D(t)e^{-i\gamma_jt}$. Orthogonality of distinct frequencies gives $y_{jD}=h_{jD}c_j$, with $h_{jD}=1-e^{i\gamma_jD}$. All measurements cancel the constant $b_0$.
+
+`ARGUED` For $\mathcal D=\{2,3,\sqrt2\}$ put $d_j^2=\sum_{D\in\mathcal D}|h_{jD}|^2$. Then
+$$
+c_j=\frac{\sum_D\overline{h_{jD}}\,y_{jD}}{d_j^2},\qquad
+|\delta c_j|\le\frac{\|\delta y_j\|_2}{d_j}.
+$$
+The irrational ratio of $2$ to $\sqrt2$ makes $d_j$ positive at every positive frequency. The error here is in the extracted complex coefficients. A finite window mixes neighboring frequencies. For a single nonzero frequency difference $\delta$, the magnitude of its mean on a rectangular window of duration $T$ is at most $\min(1,2/(T|\delta|))$.
+
+For the 10142 tabulated ordinates with $0<\gamma_j<10000$, enclose each height within $3\cdot10^{-9}$ and add the interval values of $4\sin^2(\gamma_jD/2)$. With only durations $2,3$, the minimum of $d_j^2$ occurs at ordinate number 9808 and lies between $0.0000043029$ and $0.0000043031$. Adding $\sqrt2$ moves the minimum to ordinate number 5128, between $0.00211017$ and $0.00211018$. At the same norm of extracted coefficient errors, the worst amplification on this finite catalogue drops from about $482$ to below $22$. The bound depends on the chosen catalogue. [Zero data and stated precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
+<a id="ou-native-echo-proper-label"></a>
+
+**What do repeated echoes reveal when the source timestamps them with its own clock?** In the [direct and relayed echo experiment](#ou-native-redshift-return-periods), let the continuous rate $L(t)>0$ generate the source proper time $T(t)=\int_0^t L(r)\,dr$. Assume the clock runs indefinitely in both directions so $T$ maps the real line onto itself. For a known optical round-trip duration $D$ in coordinate time, recording both departure and arrival on the source clock gives the map
+$$
+E_D(s)=T(T^{-1}(s)+D),\qquad E_D'(s)=\frac{L(t+D)}{L(t)},\quad t=T^{-1}(s).
+$$
+With phase-preserving instantaneous relays of unit net turnaround factor, the received-to-emitted frequency ratio is the reciprocal of this derivative. Recording both events in source proper time supplies a different calibration from recording frequencies at given coordinate labels.
+
+`ARGUED` Suppose two candidate clocks $T,\widetilde T$ give identical full return maps in the same proper-time units. Then $h=\widetilde T^{-1}\circ T$ satisfies $h(t+D)=h(t)+D$. If two known durations have irrational ratio, the period group of $h(t)-t$ is dense and the function is constant. Fixing one origin $T(0)=\widetilde T(0)=0$ identifies the clocks uniquely. If all durations are integer multiples of $D_0$, then $T(t)=t$ and $\widetilde T(t)=t+\epsilon D_0\sin(2\pi t/D_0)/(2\pi)$ with $0<|\epsilon|<1$ give the same maps $E_D(s)=s+D$. Complete pairs of timestamps can therefore miss a varying local clock rate.
+
+When the two optical durations have yet to be calibrated, arrival order alone can estimate their ratio. At the same source label $s$ compare the iterated maps and find the integer $n$ for which $E_{D_1}^{\,n}(s)\le E_{D_2}^{\,m}(s)<E_{D_1}^{\,n+1}(s)$. Strict monotonicity gives $n=\lfloor mD_2/D_1\rfloor$. Thus $n/m$ estimates the ratio from below with error less than $1/m$. This comparison assumes immediate reemission on each return and repeatable starting conditions.
+
+<a id="ou-native-finite-rh-echo-frame"></a>
+
+**Can a finite observation window recover the clock oscillations at zeta-zero frequencies stably?** Restrict the [three-route clock](#ou-native-rh-echo-conditioning) to the first 100 positive zero ordinates and form the 200 signed frequencies $\omega_i$ by including their negatives. Write $f(t)=\log L(t)=b_0+\sum_i x_i e^{i\omega_i t}$, with $x_{-\gamma}=\overline{x_\gamma}$ for a real clock. Each trace is $z_D(t)=f(t)-f(t+D)$. On a window of duration $T$, give the three continuous trace errors the joint norm $\big(\sum_D T^{-1}\int|\delta z_D(t)|^2dt\big)^{1/2}$.
+
+`ARGUED` For a centered window the Gram matrix of the exponentials has diagonal entries one and off-diagonal entries $\sin[(\omega_i-\omega_j)T/2]/[(\omega_i-\omega_j)T/2]$. Write $B=\max_i\sum_{j\ne i}1/|\omega_i-\omega_j|$. Each absolute off-diagonal row sum is at most $2B/T$. Applying the Gershgorin bound to each trace and summing the resulting lower bounds gives
+$$
+\sum_D\frac1T\int |z_D(t)|^2dt
+\ \ge\ (1-2B/T)\sum_i d_i^2|x_i|^2,\qquad
+d_i^2=\sum_{D\in\{2,3,\sqrt2\}}|1-e^{i\omega_iD}|^2 .
+$$
+
+Enclose each tabulated height within $3\cdot10^{-9}$. Subtracting $6\cdot10^{-9}$ from each central frequency gap before taking its reciprocal and summing by row gives $B<5.907$. Summing the squared sine terms for these frequencies gives $\min_i d_i^2>0.00514075$. Thus at $T=80$ the smallest singular value of the joint operator exceeds $0.0661$. Least-squares recovery bounds the Euclidean error in the signed coefficient vector by $15.2$ times the stated trace error. The positive-frequency amplitudes in the real-part convention are $c_j=2x_{\gamma_j}$. The bound assumes continuous records on the stated common time window and a preparation restricted to the calibrated frequencies. [Zero data and precision](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
+
 <a id="ou-native-affine-timestamp-transfer"></a>
 
 **Can direct and two-stage clock comparisons agree everywhere when both rates and clock origins vary?** `MODEL` On each edge of the twelve-ray graph convert stationary clock timestamps by $f_{pq}(t)=a_{pq}t+b_{pq}$, with $a_{pq}>0$ and the inverse map on reversal. Assume the readings refer to the same synchronization event or that the signal travel delays have been corrected. On each [genuine triangular face of the twelve-ray graph](#ou-native-face-phase-torsion) compare $f_{pr}$ with $f_{qr}\circ f_{pq}$ at two distinct starting timestamps. Both conversions are affine, so equality at those two samples gives equality everywhere on the face. Testing only at a starting time of zero allows arbitrary inconsistent slopes to pass if all intercepts vanish.

@@ -314,6 +314,120 @@ $$
 
 For instance, suppose the estimates at $b,2b$ have absolute error bounds $D_b,D_{2b}$ and $\widehat G(2b)>D_{2b}$. Substituting the ratio lower bound $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ in the negative logarithm above gives an upper bound on the first positive ordinate. Fine structure high in a spectrum can be much smaller than the measurement precision. In a model spectrum, inserting one pair of ordinates $\pm Y$ changes every raw trace with $b\ge b_0$ by at most $2b_0Y/\sinh(b_0Y)$, which decays exponentially with $Y$. This compares candidate spectra at a specified observational precision. The book uses the imaginary parts of the actual nontrivial zeros of $\zeta$. Their real part is $1/2$ by the [frozen classical RH theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis).
 
+<a id="ou-native-orthogonal-bridge-area-contrast"></a>
+
+**Between the same two endpoints, which path integral changes when the midpoint forms a right angle?** On a planar angular tangent space take a standard Brownian bridge with unit covariance per unit time of diffusion duration $T$ from $0$ to a marked $y\ne0$. Close the path by its direct chord to measure the signed area $\mathcal A=\frac12\int(X_1\circ dX_2-X_2\circ dX_1)$. The chord from $y$ back to zero contributes zero area. Choose the phase orientation $g\gamma>0$. At a calibrated zero frequency $\lambda=|g\gamma|>0$, write $\theta=\lambda T/4$, $a=\theta\coth\theta$ and $F(v)=v/\sinh v$. The [conditional area formula](#ou-native-bridge-free-pinned-cut) with only the endpoints specified gives the mean phase
+
+$$
+D=F(2\theta)\exp\!\left[-\frac{|y|^2}{2T}
+       (2\theta\coth(2\theta)-1)\right].
+$$
+
+Let $J$ rotate the plane through a positive right angle and specify the position $x=(y+Jy)/2$ at $T/2$. The two chords $x$ and $y-x$ are perpendicular and have equal length. This exact midpoint has probability zero. Use the continuous family of endpoint bridges as its regular conditional distribution and normalize the average within that preparation. The legs are independent, and translating the second leg adds $x\wedge y/2=-|y|^2/4$ to its area. Since $|x|^2+|y-x|^2=|y|^2$, the complex mean is
+
+$$
+P=e^{-i\lambda|y|^2/4} F(\theta)^2
+  \exp\!\left[-\frac{|y|^2}{T}(a-1)\right].
+$$
+
+`ARGUED` Both preparations have the same endpoints, diffusion duration and native quadratic-variation time $KT$. Their mean phase magnitudes satisfy
+
+$$
+\log\frac{|P|}{D}
+=\log(\theta\coth\theta)
+ +\frac{|y|^2}{2T}\left(1-\frac{2\theta}{\sinh(2\theta)}\right)>0 .
+$$
+
+Pinning this right-angle midpoint therefore strictly increases the magnitude of the signed area reading. The mirror midpoint $(y-Jy)/2$ conjugates the phase. Equal pairing over positive and negative zero heights returns $\cos(\lambda|y|^2/4)|P|$. At gain $\lambda|y|^2/4=\pi/2$ this paired reading vanishes for both mirrored corners, while the endpoint-only reading $D$ stays positive. A signed sine reading distinguishes the corners. The direct and right-angle descriptions specify recorded positions and chords. Each segment between them uses its corresponding bridge law.
+
+<a id="ou-native-hopf-right-leg-inversion"></a>
+
+**When a direct arc and two orthogonal legs give the same clock reading, can transport recover the two lengths?** `MODEL` Start at the north pole $B$ of the unit sphere and follow two perpendicular meridians through distances $0<a,b<\pi/2$ to $A,C$. Let $c$ be the shorter spherical distance from $A$ to $C$. The endpoint dot product is $q=\cos c=\cos a\cos b$. With the base-sphere clock $L(h)=-K\log\cos h$ for $K>0$, this gives $L(c)=L(a)+L(b)$. Fixing this reading fixes $q$ and leaves a continuous choice of leg lengths. The argument $h$ measures angular distance on the base sphere.
+
+Transport a spinor horizontally around the ordered boundary $B,A,C,B$. Put $u=\tan(a/2)$, $v=\tan(b/2)$ and $p=uv$. Choose the positive real and imaginary meridians in that order. In the [north section](#ou-native-hopf-finite-polygon-phase) the spinors are proportional to $(1,0),(1,u),(1,iv)$. The first and last overlaps are positive real. The middle overlap is proportional to $1+ip$, so multiplying the three horizontal lifts gives the return phase $U=(1-ip)/\sqrt{1+p^2}$. Reversing the boundary conjugates $U$. For the stated orientation a calibrated real quadrature suffices to find $p=\sqrt{(\Re U)^{-2}-1}$.
+
+`ARGUED` The clock and phase recover the lengths by a quadratic equation. For $k=(1-q)/(1+q)$,
+$$
+s=u^2+v^2=k(1+p^2),\qquad
+\{u^2,v^2\}=\{\text{the two roots of }z^2-sz+p^2=0\}.
+$$
+
+At any given $0<q<1$ the exact range is $0<p\le p_*=(1-\sqrt q)/(1+\sqrt q)$. Real roots require $s\ge2p$, or $2p/(1+p^2)\le k$, whose left side increases strictly on $(0,1)$. Conversely, both roots are positive, their product is $p^2<1$, and $(1-u^2)(1-v^2)=(1-k)(1+p^2)>0$, so both roots are below one and give admissible legs. The upper bound is reached precisely for equal legs. Near that point $(u-v)^2=(p_*-p)[2-k(p_*+p)]$, so a phase error can produce a square-root error in the leg difference. For example $u=1/2,v=1/3$ give $q=12/25$ and $U=(6-i)/\sqrt{37}$. Inversion returns the unordered squares $\{1/4,1/9\}$. A clock on one named arm determines which leg is longer.
+
+<a id="ou-native-bargmann-ported-octant"></a>
+
+**Can one calibrated port probability recover the oriented three-ray invariant?** `MODEL` Let the folded path run from $A$ through the right vertex $B$ to $C$, and the direct path from $A$ to $C$. The positive acute legs have lengths $a,b$ and the clock determines $q=\cos a\cos b$. Write $\sigma$ for the sign of $A\cdot(B\times C)$ on the outward unit sphere. For pure qubit projectors the cyclic product $\mathcal B=\operatorname{tr}(P_A P_B P_C)$ has a [frozen Bloch-vector formula](lean:D5/S3/Quantum/Information/GroupInvariantPsi/C129QubitBargmann.triple_bargmann_bloch). Put $p=\sigma\tan(a/2)\tan(b/2)$ and $\phi=\arctan p$. The real and imaginary parts are $(1+q+\cos a+\cos b)/4$ and $\sigma\sin a\sin b/4$. Their ratio and $q$ give
+$$
+\mathcal B=\frac{1+q}{2(1-ip)},\qquad
+U=\frac{\overline{\mathcal B}}{|\mathcal B|}=e^{-i\phi}.
+$$
+Here $U$ denotes the folded horizontal lift relative to the direct lift. The inverse phase in $U$ follows by transporting consecutive spinors with real positive overlaps along each short arc.
+
+`ARGUED` Use equal coherent arms and a balanced recombiner with unit visibility. In folded, direct order the normalized path density matrix is $\frac12\left(\begin{smallmatrix}1&U\\\bar U&1\end{smallmatrix}\right)$, which is positive semidefinite. Any shared continuation acts on both lifts by the same fiber transport, so every such continuation gives the original port probability. Apply a calibrated phase $e^{i\alpha}$ to the **folded arm only**. The symmetric port then has probability $P_\alpha=(1+\operatorname{Re}(e^{i\alpha}U))/2$. An [octant circuit](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes) of oriented solid angle $-\pi/2$ gives $\alpha=\pi/4$. Its three geodesic sides may each be split into two $\pi/4$ arcs with the same transport. The coarse clock assigns $-K\log\cos(\pi/2)=+\infty$ to an unsplit side. The six-segment calibration preserves the holonomy at additive clock cost $3K\log2$. An independently calibrated reference delay matches the arrival times. The experiment also requires coherent splitting, phase-stable recombination and calibration of extra dynamical phase.
+
+Since $|\phi|<\pi/4$, one calibrated probability gives $\phi=\pi/4-\arccos(2P_{\pi/4}-1)$. Together with the clock this fixes $\mathcal B$. For half-angle tangents $1/2,1/3$ the two mirror paths have $q=12/25$, $\mathcal B=(18\pm3i)/25$ and $U=(6\mp i)/\sqrt{37}$. Both give the same $P_0$. Their calibrated probabilities are $(1+7/\sqrt{74})/2$ and $(1+5/\sqrt{74})/2$, a gap of $1/\sqrt{74}$.
+
+For a separate finite phase model take $U=e^{2\pi i j/N}$, $N\ge3$, and allow integer repetitions of the calibrated octant, so $\alpha=k\pi/4$. Distinct labels $j,l$ collide exactly when $j+l+kN/4$ is an integer multiple of $N$. Such a pair exists precisely when $4\mid kN$, since the involution $j\mapsto-kN/4-j$ fixes at most two labels. Thus one setting suffices if $4\nmid N$. For $4\mid N$ each single setting has an ambiguity, and the two settings $0,\pi/2$ read the real and negative imaginary parts of $U$. For $N=1$ the phase is known in advance. For $N=2$ a single setting suffices, with a collision only for $k\equiv2\pmod4$. These counts assume the given finite phase alphabet and count distinct population-probability settings within the calibration family. The acute triangle supplies its own restricted phase interval.
+
+<a id="ou-native-bargmann-noisy-port"></a>
+
+**When do two spatial slices have distinguishable port probabilities?** `MODEL` At each slice keep the [folded-arm phase convention](#ou-native-bargmann-ported-octant) and write the population probability as $P_\alpha(\phi)=(1+V\cos(\alpha+e-\phi))/2$. The local visibility satisfies $v\le V\le1$, with $v>0$, and the phase reference error in radians satisfies $|e|\le\epsilon<\pi/4$. If two mirror runs at phases $\pm\phi$, $0<\phi<\pi/4$, share the same calibration, the $\alpha=\pi/4$ probabilities differ by $V\sin(\pi/4+e)\sin\phi$. Their exact worst-case gap is $v\sin(\pi/4-\epsilon)\sin\phi$.
+
+`ARGUED` When the calibrations can drift independently between slices, a single probability may agree even with exact phase calibration. In the example $q=12/25$, the two centered scores $2P_{\pi/4}-1$ lie in $[7v,7]/\sqrt{74}$ and $[5v,5]/\sqrt{74}$ at $\epsilon=0$. Their probability intervals are disjoint exactly when $v>5/7$. At equality, visibility $5/7$ on the positive orientation gives the same probability as visibility one on its mirror.
+
+Use two one-arm settings $0,\pi/2$, the second obtained by two calibrated octant circuits. At each slice the settings share $V,e$ and have calibrated relative phase $\pi/2$. Allow $V,e$ to vary independently between slices. The centered probability vector $(P_0-1/2,P_{\pi/2}-1/2)$ is $(V/2)(\cos(\phi-e),\sin(\phi-e))$. If $d\in[0,\pi]$ is the shorter circular distance between the candidate phases, the exact distance between their sets of possible probability vectors is
+$$
+D=v\sin\!\left(\frac{(d-2\epsilon)_+}{2}\right),\qquad t_+=\max(t,0).
+$$
+Each set is an annular sector centered at the origin. The closest allowed directions differ by $\Delta=(d-2\epsilon)_+$. At radii $r,s\ge v/2$, the squared distance equals $(r-s)^2+4rs\sin^2(\Delta/2)$ for that angle, with minimum at $r=s=v/2$. If the sectors overlap in angle, choosing the same direction and radius gives identical records. With an additional Euclidean error radius $\tau$ on each probability vector, their possible reported records are disjoint exactly when $D>2\tau$. This compares phase values in locally registered frames. Errors from finite trial counts enter through a confidence radius for the estimated probabilities.
+
+<a id="ou-native-area-splice-observation"></a>
+
+**How can route equivalence be made compatible with subsequent path composition?** For a piecewise smooth planar path starting at the origin, record the displacement $a$ and its signed area relative to its chord, $A=\frac12\int x\wedge dx$, where $x\wedge y=x_1y_2-x_2y_1$. Measure the next segment in coordinates based at its own start, then translate it to the joint. Direct integration gives the composition law
+
+$$
+(a,A)(b,B)=(a+b,A+B+\tfrac12 a\wedge b).
+$$
+
+Bilinearity of the wedge gives the same record for either grouping of three segments. Reversing a route gives $(-a,-A)$. If an instrument keeps only complex phases at nonzero gains $\lambda_j$, two routes of equal displacement are equivalent under every common prefix and suffix precisely when $A-A'$ is an integer multiple of every $2\pi/|\lambda_j|$. A common extension adds the same term to both areas. The empty extension gives necessity.
+
+`ARGUED` Two orthogonal straight segments give a direct test of order. Take displacements $(d,0)$ and $(0,e)$ with $d,e>0$. Reversing their order preserves the total displacement. The summed native arc-clock reading agrees when each leg uses the same calibration in both orders. Comparing elapsed proper times also requires a spacetime metric and a travel schedule. The signed areas are $de/2$ and $-de/2$. Changing every area record to $A+\phi(a)$ adds only the symmetric term $\phi(a+b)-\phi(a)-\phi(b)$ to the composition correction. The area difference $de$ under exchange of order therefore persists.
+
+In the following area-channel model the direct chord sets zero phase and a reference arm removes the common clock phase. Use a positive zero ordinate and a fixed gain to set $\lambda>0$, with $\lambda de=\pi$. The phases of the two orders are $+i,-i$ and their cosines both vanish. If the instrument can append the same closed loop of signed area $\pi/(2\lambda)$ to either path, the two cosines become $-1,+1$. More generally, an empty continuation and this calibrated loop give the cosine and negative sine of the original phase, enough to recover it and test the equivalence above. The protocol requires a repeatable common continuation with a calibrated net phase shift. A physical implementation requires independent measurements of its area coupling and reference phase.
+
+<a id="ou-native-reflected-arc-inverse"></a>
+
+**How can the readings establish that the legs meet at a right angle?** In the [spherical leg preparation](#ou-native-hopf-right-leg-inversion), allow an unknown oriented angle $\theta$ between the two arms leaving $B$. Repeat the experiment with the same first arm and the same second-arm length, reversing the outgoing tangent of the second arm. Record the full spherical distances $c_+,c_-$ between the outer endpoints and the spinor phase $U_+$ around the original triangular loop. Reversing the tangent can produce a distance beyond $\pi/2$, so the endpoint dot products must retain their signs. Their difference is $2\sin a\sin b\cos\theta$. Since both legs have positive length, equality of the dot products detects a right angle exactly.
+
+`ARGUED` These three readings also determine the oriented angle and the unordered lengths. Put $X=uv e^{i\theta}$, $p=|X|$, with $u=\tan(a/2),v=\tan(b/2)$. Spherical dot products and the overlap in the north section give
+$$
+Q=\frac{\cos c_++\cos c_-}{2}=\cos a\cos b,\qquad
+r=\frac{\cos c_+-\cos c_-}{2(1+Q)}=\frac{2\Re X}{1+p^2},\qquad
+U_+=\frac{\overline{1+X}}{|1+X|}.
+$$
+
+Writing $\zeta=\sqrt{1+r}\,\overline{U_+}$ gives $\zeta=(1+X)/L$, where $L=\sqrt{1+p^2}$. Substituting $X=L\zeta-1$ in $|X|^2=L^2-1$ yields a quadratic in $1/L$. Its roots are $1/L$ and $\Re X/L$. Since $p<1$, the larger root gives
+$$
+L=\frac{2}{\Re\zeta+\sqrt{(\Re\zeta)^2-2r}},\qquad X=L\zeta-1.
+$$
+
+Read the oriented angle modulo $2\pi$ from $\arg X$, then insert $Q,p$ in the half-angle quadratic from the orthogonal preparation. Exchanging the lengths assigned to the two marked rays preserves all three readings. A length reading on one named arm resolves this ambiguity for unequal legs. For $u=1/2,v=1/3$ and $e^{i\theta}=(3+4i)/5$, the dot products are $96/125$ and $24/125$, the phase is $(33-4i)/\sqrt{1105}$, and inversion returns $X=(3+4i)/30$. Mirroring the experiment by $\theta\mapsto-\theta$ preserves both dot products and conjugates the spinor phase.
+
+<a id="ou-native-mixed-hopf-trace-inverse"></a>
+
+**Can three frames still detect a right angle when all have lost contrast?** `MODEL` In the [three-frame arc experiment](#ou-native-reflected-arc-inverse) prepare each unit direction $\mathbf n_i$ as a two-level density matrix $\rho_i=(I+t\mathbf n_i\cdot\boldsymbol\sigma)/2$, where $\boldsymbol\sigma$ are the Pauli matrices. The three preparations share one unknown Bloch-vector length $0<t\le1$. Read the pair overlaps $X_{ij}=2\,\mathrm{tr}(\rho_i\rho_j)-1$ and the ordered triple reading $Y=4\Im\mathrm{tr}(\rho_1\rho_2\rho_3)$. Write $x=t^2$. Pauli multiplication gives $X_{ij}=x\,\mathbf n_i\cdot\mathbf n_j$ and $Y=t^3(\mathbf n_1\times\mathbf n_2)\cdot\mathbf n_3$. A mirror reflection reverses the latter reading.
+
+`ARGUED` Put the three observed $X_{ij}$ off the diagonal and $x$ on the diagonal of the Gram matrix of the three Bloch vectors. Its determinant is $Y^2$, so
+$$
+x^3-x(X_{12}^2+X_{23}^2+X_{31}^2)+2X_{12}X_{23}X_{31}-Y^2=0.
+$$
+
+Let $m=\max_{i<j}|X_{ij}|$. The derivative of the left side is positive for $x>m$ and nonnegative at $m$. Hence at most one root belongs to $[m,1]$. Any positive root there is realizable. All principal minors of order one or two are nonnegative, and the determinant is $Y^2$, so the matrix is positive semidefinite. Realize it with three real vectors and reflect them together if needed to match the sign of $Y$. Each spherical dot product is then $X_{ij}/x$. For three distinct, pairwise nonantipodal points, testing $xX_{13}=X_{12}X_{23}$ detects perpendicular tangents at the second frame. If all readings vanish, the only root is $x=0$, and the completely mixed preparation carries no directions.
+
+For unverified data set $a=X_{12}, b=X_{23}, c=X_{31}$ and $f(w)=w^3-w(a^2+b^2+c^2)+2abc$. A common preparation with $0\le t\le1$ exists exactly when $m\le1$ and $Y^2\le f(1)$. Indeed if $a=\pm m$ after relabeling, $f(m)=-m(b\mp c)^2\le0$, so the root exists on the interval. For nonzero contrast, if the two acute arcs are independently known to meet at a right angle, then $c=x(\mathbf n_1\cdot\mathbf n_2)(\mathbf n_2\cdot\mathbf n_3)>0$. The pair readings alone give $x=ab/c$. When the angle itself is in question, the triple reading supplies the independent test.
+
+Additional preparations can test the common contrast assumption. Allow each frame its own length $t_i$ and set $X_{12}=1/8$, $X_{23}=X_{31}=0$, $Y=+\sqrt{15/128}$. Both squared length triples $(t_1^2,t_2^2,t_3^2)=(1/2,1/2,1/2)$ and $(3/4,3/4,3/14)$ give this Gram determinant and positive definite matrices. The real part of the triple trace, $(1+X_{12}+X_{23}+X_{31})/4$, agrees as well. Yet the first two unit directions have dot product $1/4$ in one preparation and $1/6$ in the other. The angle reconstruction therefore depends on the calibration across frames.
+
 How much freedom remains when orthogonal composition is accurate only to a fixed tolerance? Put $x=-\log\cos a$ and write the reading as $f(x)$, with $f(0)=0$ and $f\ge0$. Suppose $|f(x+y)-f(x)-f(y)|\le\varepsilon$ for every $x,y\ge0$. Then a unique $K\ge0$ satisfies $|f(x)-Kx|\le\varepsilon$ everywhere. The successive differences of $2^{-n}f(2^nx)$ are bounded by $\varepsilon/2^{n+1}$. The limit is additive and nonnegative, so it is linear. The example $f(x)=Kx+\varepsilon(1-e^{-x})$ attains the error bound in the limit. [Hyers's stability argument](https://doi.org/10.1073/pnas.27.4.222)
 
 A bounded calibration range has a different sharp constant. If the same defect bound is known only for $x+y\le L$, with $L>0$, then $|f(x)-xf(L)/L|\le2\varepsilon$ on $[0,L]$. Extend by assigning $nf(L)+f(r)$ to $nL+r$ for $0\le r<L$. Addition across a multiple of $L$ uses the original estimate twice, by splitting one remainder at the distance to $L$. The extended nonnegative function therefore has defect at most $2\varepsilon$ and its limiting slope is $f(L)/L$. For $L=\varepsilon=1$ take $f(x)=2\lceil Mx\rceil-1$ for $x>0$, with $f(0)=0$ and positive integer $M$. Its defect is at most one. Just above $1-1/M$, its deviation from the endpoint calibration approaches two as $M$ increases. If the slope can be fitted from the whole band, the sharp uniform error is $\varepsilon$. All these results assume a uniform defect bound over the indicated continuum of leg pairs. [Finite-band fitting](#ou-clock-free-finite-calibration)
@@ -732,106 +846,7 @@ Boundedness of $D$ allows averaging the cusp remainder and the term $|D|\log|D|$
 
 ## Which plane sections determine a clock in three dimensions? {#ou-two-shape-meridian-clock}
 
-`ARGUED` Fix an axis $e$ in a small ball of the three-dimensional tangent space. Suppose that every plane through this axis passes the exact two-shape composition test with both mirrors. The continuous nonnegative reading on each section must be $c_P|v|^2$. All sections contain a common segment of the axis. At any allowed $r>0$, the reading $F(re)/r^2$ gives the common value of all $c_P$. These meridian sections therefore force one quadratic clock throughout the ball. This experiment requires rotations of the tested shapes within each probe plane.
-
-For signed readings, meridian testing leaves additional freedom. Use Cartesian coordinates with common axis $z$. Put $F(x,y,z)=x^3/(x^2+y^2)$ where $x^2+y^2>0$, and set it to zero on the axis. This continuous function is linear on each meridian plane because at azimuth $\phi$ it equals the signed transverse coordinate times $\cos^3\phi$. On the equatorial plane the composition residual for displacements $2e_x,e_y$ is $-2/5$ and remains nonzero when both legs are scaled down together. If the full equatorial plane also passes the test, the common quadratic coefficient and the axial linear term on each meridian are fixed along the axis. The equatorial readings fix the remaining transverse linear term. Thus the complete signed reading has the form $c|v|^2+\ell(v)$ with $\ell$ a real linear functional in three dimensions.
-
-Suppose only $M\ge1$ equally spaced meridian planes can be measured. At a fixed radius assume the normalized reading $H(u)=F(ru)/r^2$ has Lipschitz constant at most $L$ in unit-sphere distance and equals $c$ on these planes. Every direction lies within spherical distance $\pi/(2M)$ of the closest measured great circle, with equality halfway between two planes on the equator. Hence $\|H-c\|_\infty\le L\pi/(2M)$. Taking $H(u)=c+L\,\mathrm{dist}(u,S)$ for the union $S$ of the measured great circles attains the bound.
-
-`ARGUED` If every starting direction gives equal times on average, must individual orthogonal concatenations also agree? In a three-dimensional tangent space take the first leg to be a unit vector $u$ and the second to be $tv$, with $v$ uniform on the unit circle perpendicular to $u$. Choose the positive reversible timing function
-
-$$
-T(x)=|x|^2\bigl[1+P_6(x_3/|x|)/32\bigr],\qquad P_6(s)=(231s^6-315s^4+105s^2-5)/16,\qquad T(0)=0 .
-$$
-
-The direct time minus the sum of the leg times is $D_t=T(u+tv)-T(u)-T(tv)$. Expanding the polynomial around the sampling circle and using $\langle\cos^{2k}\theta\rangle=\binom{2k}{k}/4^k$ and vanishing odd moments gives
-
-$$
-\mathbb E[D_t\mid u]=\frac{P_6(u_3)}{32}\frac{21t^2(4t^2-7)}{16(1+t^2)^2}.
-$$
-
-At $t=\sqrt7/2$ the conditional mean vanishes for every starting direction. For $u=e_1,\ v=e_2\cos\theta+e_3\sin\theta$ put $z=\sin^2\theta$. The individual difference is $441z^2(5-6z)/5632$, with root mean square $3087/90112$. Just $16$ equally spaced directions integrate both moments exactly because the square has trigonometric degree at most $12$. Scaling both legs by $r$ shrinks their timing difference by $r^2$, preserving the difference divided by $r^2$.
-
-The clock is strongly convex away from the origin. Along unit-speed great circles, $P_6(n_3)$ and its first and second derivatives have magnitudes at most $1,6,36$, respectively. Write it as the angular mean over $\phi$ of $(n_3+i(n_1\cos\phi+n_2\sin\phi))^6$. The complex linear projection and its derivative along a great circle each have modulus at most $1$. The Hessian of the degree-two radial extension consists of a scalar term, a radial-tangent cross term and the spherical Hessian. The smallest eigenvalue of the clock Hessian is therefore at least $2-(2+6+36)/32=5/8$. For $e_3,e_1$ the left side of the parallelogram identity minus its right side is $-63/1024$, excluding a quadratic form. The model passes the mean test at every starting direction while an individual orthogonal path reveals a discrepancy.
-
-`ARGUED` Which angular components can an averaged timing test miss when the two legs have equal lengths? Write $T(x)=|x|^2 f(x/|x|)$ with $f$ an even square-integrable function on the unit sphere. Fix the first leg $u$, sample the second leg $v$ uniformly on the perpendicular unit circle, and let $g(u)$ be the conditional mean of $T(u+v)-T(u)-T(v)$. Use the $L^2$ norm and distance for uniform spherical measure. Write $\mathcal Q$ for the restrictions of real symmetric quadratic forms to the unit sphere. Then
-
-$$
-\operatorname{dist}(f,\mathcal Q)\le\frac{4096}{2145}\,\|g\|_2 .
-$$
-
-The constant is attained. In particular, equality of mean times in almost every starting direction characterizes quadratic forms up to equality almost everywhere. A large positive constant angular term makes an attaining clock positive in every direction.
-
-On spherical harmonics of degree $\ell$, averaging over the circle of directions with dot product $c$ against $u$ has multiplier $P_\ell(c)$. This follows by rotational symmetry and evaluation of a zonal harmonic at its pole. The direct direction for equal legs has dot product $1/\sqrt2$ against $u$, and the squared displacement before normalization is $2$. Hence the multiplier for $g$ is $m_\ell=2P_\ell(1/\sqrt2)-1-P_\ell(0)$. It vanishes at degrees $0,2$, which together span $\mathcal Q$. Over even degrees $4\le\ell\le126$, rational evaluation of the Legendre coefficients gives minimum $|m_\ell|=2145/4096$ at $\ell=10$.
-
-For the infinite tail, average $(\cos\theta+i\sin\theta\cos\phi)^\ell$ over $\phi$ to obtain $P_\ell(\cos\theta)$ for $0<\theta<\pi$. Taking absolute values, applying $1-y\le e^{-y}$ and using $\sin\phi\ge2\phi/\pi$ on $0\le\phi\le\pi/2$ bounds $|P_\ell(\cos\theta)|$ by $\sqrt{\pi/2}/(\sqrt{\ell}\sin\theta)$. Thus for $\ell\ge128$ one has $|m_\ell|\ge1-(2\sqrt\pi+\sqrt{\pi/2})/\sqrt{\ell}>2145/4096$. Orthogonality across degrees gives the stability bound, with equality for any nonzero harmonic of degree ten. The mean test identifies the quadratic class. Distinguishing directional clock rates within that class requires directional readings.
-
-`ARGUED` Keeping the timing difference on each equal-leg orthogonal path also tests anisotropy within the quadratic class. Sample the ordered orthonormal frame $(u,v)$ uniformly and put $D=2f((u+v)/\sqrt2)-f(u)-f(v)$. Let $\bar f$ be the angular mean. In the even-function model above the following bound is attained:
-
-$$
-\|f-\bar f\|_2\le\sqrt{\mathbb E D^2/3}.
-$$
-
-Vanishing mean square of the individual residuals forces the rate to be uniform in almost every direction. A nonconstant quadratic form passes the preceding conditional-mean test and has a strictly positive mean square here. For example, $f(n)=1+c(n_3^2-1/3)$ with sufficiently small nonzero $c$ stays positive and attains equality.
-
-Put $w=(u+v)/\sqrt2$. All three unit vectors have uniform marginal distributions, with $u\cdot v=0$ and $u\cdot w=v\cdot w=1/\sqrt2$. Expand $D^2$ and average over frames. The coefficient on the squared norm in spherical harmonic degree $\ell$ is
-
-$$
-h_\ell=6+2P_\ell(0)-8P_\ell(1/\sqrt2).
-$$
-
-The constant term has $h_0=0$. Rational evaluation over even degrees $2\le\ell\le126$ gives the minimum $h_2=3$. For $\ell\ge128$ the preceding circle-integral estimate yields $h_\ell\ge6-(2\sqrt{\pi/2}+8\sqrt\pi)/\sqrt{\ell}>3$. Summation over degrees proves the inequality, and the degree-two harmonic attains the constant. If the root mean square error in the reported timing residuals is at most $\delta$, their reported root mean square plus $\delta$ bounds the true root mean square.
-
-`MODEL` How much directional timing error can a single bit per preparation reveal? Keep the uniform orthogonal frames and the even function $f$ above. Assume a known bound $\operatorname{ess\,sup}f-\operatorname{ess\,inf}f\le W$ with $W>0$. Draw one signed zero ordinate $\Gamma$ from the full centered Poisson preparation and use it on both the direct and the broken route of that trial. Draw an exponential gain $Y$ of mean $1$, with frame, ordinate and gain mutually independent. At effective phase scale $\tau>0$ the ideal detector clicks with conditional probability $[1-\cos(Y\tau\Gamma D)]/2$. If the equal legs have radius $r$, the timing scale $r^2$ is included in $\tau$.
-
-Let $M(x)=\mathbb E[(1+\Gamma^2x^2)^{-1}]$ be the [full-spectrum response to randomized gain](ch03-s04-s02-four-leg-orthogonal-routes.md), and put $\sigma^2=\|f-\bar f\|_2^2$. The overall click probability $q$ per preparation satisfies
-
-$$
-q\ge \frac{3\sigma^2}{8W^2}\,[1-M(2W\tau)] .
-$$
-
-`ARGUED` Integrating over the gain gives conditional click probability $\tau^2\Gamma^2D^2/[2(1+\tau^2\Gamma^2D^2)]$. Since $|D|\le2W$, replacing $D^2$ by $4W^2$ in the denominator gives a lower bound. The frame and the ordinate are independent, and the preceding pathwise estimate gives $\mathbb E D^2\ge3\sigma^2$. The full spectrum has nonzero ordinates, so at every $\tau>0$ the click probability vanishes exactly for clocks that are isotropic almost everywhere.
-
-For example, take a known positive lower bound $\gamma_*\le|\Gamma|$ and set $\tau=(2W\gamma_*)^{-1}$. Then $M(2W\tau)\le1/2$. For clocks with $\sigma\ge W/10$, the click probability is at least $3/1600$. In this ideal detector model the probability of observing no clicks in $2454$ independent preparations is at most $(1-3/1600)^{2454}<1/100$. An isotropic clock has zero click probability. This threshold bounds the miss rate of the proposed experiment. An application requires calibration of gain, dark counts and detection efficiency.
-
-`ARGUED` What else does scanning the effective scale $\tau$ reveal in this ideal one-bit experiment? Put $X=|D|$ and write $q(\tau)$ for the overall click probability above. For $0<s<1$,
-
-$$
-\mathbb E X^s=
-\frac{4\sin(\pi s/2)}{\pi\,\mathbb E|\Gamma|^s}
-\int_0^\infty q(\tau)\,\tau^{-1-s}\,d\tau .
-$$
-
-In the full centered Poisson preparation each ordinate carries weight of order its inverse height squared, and the count of positive ordinates is $O(T\log T)$. Thus the spectral moment is finite and strictly positive in this strip. Substitute the nonnegative conditional click probability, interchange integration and expectation, and change variable to $y=\tau|\Gamma|X$. The constant comes from $\int_0^\infty y^{1-s}/(1+y^2)\,dy=\pi/[2\sin(\pi s/2)]$. The case $X=0$ contributes zero. Independent sampling factors the moment of the product. Since $0\le X\le2W$, its moment is holomorphic in the complex variable $s$ for $\Re s>0$. Exact values on a real open interval determine all positive integer moments. Together with the total mass these determine the distribution of $X$ on its bounded interval. This conclusion uses the entire exact gain curve. Analytic continuation alone gives no stable inversion for noisy data.
-
-The fraction of paths with exactly equal times can also be read at high gain as $\Pr(D=0)=1-2\lim_{\tau\to\infty}q(\tau)$. Each nonzero residual contributes vanishing mean cosine in this limit. Suppose in addition that every nonzero $X$ is at least $h>0$, and $|\Gamma|\ge\gamma_*>0$. At a finite gain put $b=(1+\tau^2\gamma_*^2h^2)^{-1}$ and $m=1-2q(\tau)$. Then $\max\{0,(m-b)/(1-b)\}\le\Pr(D=0)\le m$. This interval follows by bounding the remaining cosine from each nonzero residual in $[0,b]$.
-
-`ARGUED` How accurately can a finite record identify the fraction of paths with exactly equal times? Consider two tangent clocks in the stated model, $T_0(x)=|x|^2$ and $T_\epsilon(x)=|x|^2+\epsilon x_3^2$, with $\epsilon>0$. Both are positive definite, smooth and reversible. On a uniform orthogonal frame $(u,v)$ the first clock has zero residual, and the second has $D=2\epsilon u_3v_3$. This residual is nonzero almost surely, and $|D|\le\epsilon$ since $u_3^2+v_3^2\le1$. The exact-equality fraction changes from $1$ to $0$ under an arbitrarily small perturbation of the clock rate.
-
-Give the ideal one-bit detector at most $N$ independent preparations. Each scale may depend on earlier records, subject to $\tau\le\tau_{\max}$. For $0<s<1$ the total variation distance between the full record laws of these clocks is at most
-
-$$
-\min\!\left\{1,\ \frac{N}{2}(\tau_{\max}\epsilon)^s\mathbb E|\Gamma|^s\right\}.
-$$
-
-Indeed, after averaging the exponential gain, the conditional click probability at $z=\tau|\Gamma D|$ obeys $z^2/[2(1+z^2)]\le z^s/2$. Couple the random choices of both experiments until the first click. The flat clock always gives a blank record. Even with adaptive changes of scale the chance that the records diverge is bounded by the sum of at most $N$ such bounds. Here the record includes the chosen scale, the click and optionally the frame label. Each preparation uses a fresh independent gain and ordinate. Taking $\epsilon$ small makes the record laws arbitrarily close. With equal priors, every test then has mean error at least arbitrarily close to $1/2$. Uniform inference of the exact-equality fraction at fixed sample count and maximum gain requires further control on nonzero residuals, or a timing tolerance can be specified instead.
-
-`ARGUED` For the quadratic clock above, the full zero spectrum gives a sample scale for detection. Fix the effective scale $\tau>0$, write $t=\tau\epsilon$, and use dimensionless phase units. Put $F(z)=\mathbb E\cos(z\Gamma)$ and let $c=\lim_{z\to0}(1-F(z))/(|z|\log(1/|z|))>0$ be the [cusp coefficient of the centered Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). The click probability per preparation satisfies
-
-$$
-q_\epsilon\sim\frac{2c}{3\pi}\,t\log(1/t)\qquad(t\downarrow0).
-$$
-
-Put $B=2|u_3v_3|$, so $q_\epsilon=\mathbb E[1-F(tYB)]/2$. The third row of a uniform frame is uniform on the sphere, and we can write $u_3=\sin\theta\cos\phi,\ v_3=\sin\theta\sin\phi$. Thus $\mathbb E B=\mathbb E\sin^2\theta\,\mathbb E|\sin(2\phi)|=4/(3\pi)$, while $\mathbb E Y=1$. On $Y\le t^{-1/2}$ the relative error in the cusp expansion tends uniformly to zero. The moment $\mathbb E[YB|\log(YB)|]$ is finite, with the integrand defined by continuity at zero. The remaining exponential tail contributes at most $e^{-t^{-1/2}}$ to the click probability. Averaging the cusp gives the displayed coefficient.
-
-For $0<\alpha<1$, distinguish the two specified simple hypotheses by declaring anisotropy at the first click. The minimum number of independent preparations for this rule to attain a miss rate at most $\alpha$ satisfies
-
-$$
-N_\alpha=\left\lceil\frac{\log\alpha}{\log(1-q_\epsilon)}\right\rceil
-\sim\frac{3\pi\log(1/\alpha)}{2c\,t\log(1/t)}.
-$$
-
-This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.
+[Meridian Sections and Orthogonal Path Readings of a Three-Dimensional Clock](appendix-a-meridian-clock-tomography.md).
 
 ## Which moment distinguishes the routes when the height label is erased? {#ou-clock-untagged-octave-even-moments}
 
