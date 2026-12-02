@@ -626,6 +626,18 @@ $$
 
 [相机位置要有多准，两张照片与端点钟的冲突才仍可判定？](ch03-s04-mirror-clock-resolution.md#clock-cut-samples-minimal-arc-camera-radius-exclusion)
 
+<a id="mirror-minimal-arc-four-marker-loop-phase"></a>
+
+**四次相邻方向的条纹测量，能给闭环相位设下界吗？** `MODEL` 在[三方向标记实验](#mirror-minimal-arc-clock-compatibility-overlap)中补入第四个方向。按 $e_1,e_2,-e_1,-e_2$ 排序，给每个方向一个归一化纯标记态 $\psi_j$。两对相反方向各自正交。沿环四个相邻重叠 $g_j=\langle\psi_j,\psi_{j+1}\rangle$ 的模均为 $v>0$，下标模四。四点 Bargmann 积的相位 $\Phi=\arg\prod_jg_j$ 取主值，改变各态的相位约定不会改变这个乘积。
+
+`ARGUED` 可给四个标记重新选取相位，使每个相邻重叠都为 $v e^{i\Phi/4}$。此时 Gram 矩阵为循环矩阵，傅里叶基给出的四个本征值是 $1\pm2v\cos(\Phi/4)$ 和 $1\pm2v\sin(\Phi/4)$。正半定足以实现对应的四个向量，故可行域准确等于
+
+$$
+ v\le\frac{1}{2\cos(|\Phi|/4)},\qquad |\Phi|\le\pi .
+$$
+
+因此测得共同可见度 $v>1/2$ 时，可以仅由四组条纹的对比度推出 $|\Phi|\ge4\arccos(1/(2v))$。零闭环相位允许的最大 $v$ 是 $1/2$，在等号处 Gram 矩阵秩为三。若测得 $v=1/\sqrt2$，相位必须为 $\pi$ 模 $2\pi$。二维标记 $\psi_j=(|0\rangle+i^j|1\rangle)/\sqrt2$ 即可实现，相邻重叠乘积为 $-1/4$。这里的闭环量由四个标记的相干读数组成，使用它需要标定两对相反方向确实正交。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
