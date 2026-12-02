@@ -228,6 +228,32 @@ $$
 
 重建时仍取三个独立半径组成数据矩阵 $Y$。用六个单位长度方程 $Y_{j,:}G Y_{j,:}^\top=1$ 求对称矩阵 $G$。外积张成使解唯一，真实系统中的 $G=V_0^{-1}V_0^{-\top}$ 正定。所有剩余因子均形如 $S=G^{1/2}O$，其中 $O$ 正交。在此正交因子上施加 $Y_{j,:}S n_j=0$。对一般角度零点，前述论证只留下互为相反的两个解，给出互为相反的两个径向和局部向量剖面。
 
+### 噪声如何影响八大圆校准？ {#ou-clairaut-first-harmonic-origin-noise}
+
+`ARGUED`。在线性八大圆设计中，原路线和镜像路线共用各大圆上的固定零点。补偿各共同比较的已知方位，使同一行 $a_j^\top$ 读取各自的径向向量。设带符号读数除以二后的绝对误差至多为 $\eta$。固定三个校准半径，使精确矩阵 $Y=B V_0$ 中的 $V_0$ 可逆。令 $t=\|V_0^{-1}\|_{\mathrm F}$，令 $\sigma$ 为 $B$ 的最小奇异值，令 $\gamma$ 为
+$$
+\mathcal L_Y(S)=(Y_{j,:}S n_j)_{j=1}^8
+$$
+的最小正奇异值，其中矩阵使用 Frobenius 范数。校准秩条件使核为一维，由 Frobenius 范数为一的矩阵 $S_0=V_0^{-1}/t$ 张成。
+
+误差矩阵 $\widehat Y-Y$ 的 Frobenius 范数至多为 $\epsilon=\sqrt{24}\eta$。由于 $n_j$ 为单位向量，有 $\|\mathcal L_{\widehat Y}-\mathcal L_Y\|_{\rm op}\le\epsilon$。选择范数为一且使 $\|\mathcal L_{\widehat Y}(\widehat S)\|$ 最小的 $\widehat S$。与 $S_0$ 比较，得其残差至多为 $\epsilon$，进而 $\|\mathcal L_Y(\widehat S)\|\le2\epsilon$。投影到真实核的正交补后，其范数至多为 $2\epsilon/\gamma$。选定符号后，$\|\widehat S-S_0\|_{\rm F}\le2\sqrt2\epsilon/\gamma$。取
+$$
+\widehat B=\sqrt8\,\frac{\widehat Y\widehat S}{\|\widehat Y\widehat S\|_{\mathrm F}} .
+$$
+在所取符号下，$Y S_0=B/t$ 的 Frobenius 范数为 $\sqrt8/t$。当 $\epsilon$ 充分小时，分母非零。归一化后在同一个全局符号下有
+$$
+\|\widehat B-B\|_{\mathrm F}\le 2t\epsilon\left(1+\frac{2\sqrt2\|Y\|_{\rm op}}{\gamma}\right).
+$$
+
+在半径为 $R$ 的短腰带上，使用固定先验 $\|\mathbf p\|_\infty\le M$、$[\mathbf p]_\beta\le L$，其中 $L>0$、$0<\beta\le1$。两类径向向量的大小均至多为 $C M R^2$。在每个半径，用 $\widehat B$ 对八条带符号方程作最小二乘。若该矩阵的扰动界小于 $\sigma/2$，两类恢复向量的误差均匀有界于
+$$
+E_{\rm vec}=\frac{2}{\sigma}\left[\sqrt8\eta+
+C M R^2\,2t\epsilon\left(1+\frac{2\sqrt2\|Y\|_{\rm op}}{\gamma}\right)\right].
+$$
+校准时所选的符号由两类恢复向量共用。在同一个闭 Hölder 球与一个共用符号上，对两类向量读数与最小二乘估计的上确界残差求最小值。该球在上确界范数下紧，积分算子连续，故最小值存在。与真实剖面比较，可知所得残差至多为 $E_{\rm vec}$。对两个镜像宇称使用前述中心差分估计，在小噪声范围得到至多为 $L^{2/(\beta+2)} E_{\rm vec}^{\beta/(\beta+2)}$ 量级的上确界误差。这里只需短腰带上的 Hölder 先验和两类路线。
+
+即使固定条件良好的零点和校准读数，同一 $\eta$ 指数仍给出下界。取径向向量满张成、范数及 Hölder 先验留有裕量的光滑类时剖面。选择与校准半径错开的一段内部小区间。沿用前述两次微分反演，指定偶扰动的折叠输出为支集落在该区间的 $H h^2\psi((r-r_*)/h)$。扰动的大小与 $H$ 同阶，Hölder 半范数至多为 $C H h^{-\beta}$。沿固定向量方向将它分别加到和减离基准剖面。校准读数完全相同，其他带符号读数相差至多 $C Hh^2$。取 $H$ 为 $Lh^\beta$ 的充分小固定倍数，令 $h$ 与 $(\eta/L)^{1/(\beta+2)}$ 同阶，中点回复即可隐匿 $L^{2/(\beta+2)}\eta^{\beta/(\beta+2)}$ 量级的剖面差。两剖面可任意接近同一个非零基准，因此它们在全局符号等价下的距离也是这一量级。
+
 ### 有噪声的五大圆反演需要多少个半径？ {#ou-clairaut-first-harmonic-radial-budget}
 
 `ARGUED`。沿用非零腰部先验和固定圆锥法向。每个半径在五条大圆上各测两类路线对。允许至多 $N\ge1$ 个半径时，在全局符号等价下的最优最坏上确界误差量级为

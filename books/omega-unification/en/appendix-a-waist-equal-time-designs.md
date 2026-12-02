@@ -229,6 +229,32 @@ For each normal line moved by the rotation, its tangent is forced up to sign to 
 
 To reconstruct, again form the data matrix $Y$ from three independent radii. Solve the six unit-length equations $Y_{j,:}G Y_{j,:}^\top=1$ for the symmetric matrix $G$. The dyad span makes the solution unique, and in the true system $G=V_0^{-1}V_0^{-\top}$ is positive definite. Every remaining factor has the form $S=G^{1/2}O$ with $O$ orthogonal. Impose $Y_{j,:}S n_j=0$ on this orthogonal factor. For generic origins the preceding argument leaves two opposite solutions, which give two opposite radial and local vector profiles.
 
+### How does noise affect the eight-circle calibration? {#ou-clairaut-first-harmonic-origin-noise}
+
+`ARGUED`. In the linear eight-circle design use both the original and reflected pairs with the same fixed origin on each circle. Compensate the known azimuth in each comparison so that the same row $a_j^\top$ reads each radial vector. Every signed sample, after division by two, has absolute error at most $\eta$. Fix three calibration radii whose exact matrix is $Y=B V_0$ with $V_0$ invertible. Put $t=\|V_0^{-1}\|_{\mathrm F}$, let $\sigma$ be the smallest singular value of $B$, and let $\gamma$ be the smallest positive singular value of
+$$
+\mathcal L_Y(S)=(Y_{j,:}S n_j)_{j=1}^8
+$$
+with the Frobenius norm on matrices. The calibration rank condition gives a one-dimensional kernel, spanned by the unit matrix $S_0=V_0^{-1}/t$. Here a unit matrix means unit Frobenius norm.
+
+The error matrix $\widehat Y-Y$ has Frobenius norm at most $\epsilon=\sqrt{24}\eta$. Each $n_j$ is unit, so $\|\mathcal L_{\widehat Y}-\mathcal L_Y\|_{\rm op}\le\epsilon$. Choose a unit matrix $\widehat S$ that minimizes $\|\mathcal L_{\widehat Y}(\widehat S)\|$. Its residual is at most $\epsilon$ by comparison with $S_0$, hence $\|\mathcal L_Y(\widehat S)\|\le2\epsilon$. Orthogonal projection off the true kernel has norm at most $2\epsilon/\gamma$. After choosing a sign, $\|\widehat S-S_0\|_{\rm F}\le2\sqrt2\epsilon/\gamma$. Set
+$$
+\widehat B=\sqrt8\,\frac{\widehat Y\widehat S}{\|\widehat Y\widehat S\|_{\mathrm F}} .
+$$
+In the signed calibration $Y S_0=B/t$, whose Frobenius norm is $\sqrt8/t$. For sufficiently small $\epsilon$ the denominator is nonzero. Normalization therefore gives, with the same global sign,
+$$
+\|\widehat B-B\|_{\mathrm F}\le 2t\epsilon\left(1+\frac{2\sqrt2\|Y\|_{\rm op}}{\gamma}\right).
+$$
+
+Use the fixed prior $\|\mathbf p\|_\infty\le M$ and $[\mathbf p]_\beta\le L$ on a short waist belt of radius $R$, with $L>0$ and $0<\beta\le1$. Both radial vectors have size at most $C M R^2$. Use $\widehat B$ to solve the eight signed equations by least squares at each radius. When its perturbation bound is below $\sigma/2$, the errors of the two recovered vectors are uniformly bounded by
+$$
+E_{\rm vec}=\frac{2}{\sigma}\left[\sqrt8\eta+
+C M R^2\,2t\epsilon\left(1+\frac{2\sqrt2\|Y\|_{\rm op}}{\gamma}\right)\right].
+$$
+The sign used in calibration is shared by both recovered families. Over that same closed Hölder ball and one common sign, minimize the supremum residual of the two vector families against the least-squares estimates. The ball is compact in the supremum norm and the integral operators are continuous, so a minimum exists. Comparison with the true profile bounds its residual by $E_{\rm vec}$. The previous centered-difference estimate for the two reflected parities gives a supremum error of order at most $L^{2/(\beta+2)} E_{\rm vec}^{\beta/(\beta+2)}$ in the small-noise regime. This uses only the short-belt Hölder prior and both route pairs.
+
+The exponent in $\eta$ persists as a lower bound with fixed well-conditioned origins and calibration samples. Start with a smooth timelike profile of full radial span, with slack in the norm and Hölder bounds. Choose a small interior interval of radii disjoint from the calibrating ones. Prescribe an even perturbation with folded output $H h^2\psi((r-r_*)/h)$ supported there, using the earlier twice-differentiated inverse. It has size comparable to $H$ and Hölder seminorm at most $C H h^{-\beta}$. Add and subtract it in a fixed vector direction. The calibration samples stay identical and all other signed samples differ by at most $C H h^2$. For $H$ comparable to $Lh^\beta$ with a sufficiently small multiplier and $h$ comparable to $(\eta/L)^{1/(\beta+2)}$, midpoint replies conceal a profile difference of order $L^{2/(\beta+2)}\eta^{\beta/(\beta+2)}$. The two profiles are arbitrarily close to the same nonzero base, so their distance modulo one sign has that order.
+
 ### How many radii are needed for noisy five-circle recovery? {#ou-clairaut-first-harmonic-radial-budget}
 
 `ARGUED`. Keep the nonzero waist prior and the fixed cone normals. One radius supplies both route pairs on all five circles. With a budget of $N\ge1$ radii, the optimal worst-case supremum error up to a global sign has order
