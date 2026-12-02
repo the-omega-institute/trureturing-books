@@ -1,4 +1,4 @@
-# 所选级别的中心特征与 Hecke 投影
+# I.2.1 所选级别的中心特征与 Hecke 投影
 
 从[正重数类型与分裂 Hecke 分离](appendix-b-hecke-frontier.md#ou-aux-theta-mixed-gram)出发，考察同一构造对所有所选级别中心特征的作用。以下为纸面推导。
 
@@ -25,7 +25,7 @@ $$
 $$
 \pm\operatorname{Im}c_\gamma=\pm\frac{\gamma}{\gamma^2+1/4}.
 $$
-给定正纵坐标时，读数的符号区分两种类型。若类型和纵坐标的符号都未知，同时反转二者会保持读数。分子是所示带符号读数乘以 $\|Lx\|^2$，分母是 $\|Lx\|^2$，故读数无需极化 Gram 矩阵的交叉项。实验需要指定的乘积制备，并能对非零提升态作上述测量。对[位于 $[14,44]$ 的八个已获证书的正零点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)，任一类型的绝对读数至少为 $176/7745$，因为 $\gamma/(\gamma^2+1/4)$ 在 $\gamma>1/2$ 时单调递减。对任意非平凡黎曼 $\zeta$ 零点，[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 保证上述临界线条件。所选处之外的具体分离 Hecke 系数和物理圆弧实现仍需另行解决。
+给定正纵坐标时，读数的符号区分两种类型。若类型和纵坐标的符号都未知，同时反转二者会保持读数。分子是所示带符号读数乘以 $\|Lx\|^2$，分母是 $\|Lx\|^2$，故读数无需极化 Gram 矩阵的交叉项。实验需要指定的乘积制备，并能对非零提升态作上述测量。对[位于 $[14,44]$ 的八个已获证书的正零点](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes)，任一类型的绝对读数至少为 $176/7745$，因为 $\gamma/(\gamma^2+1/4)$ 在 $\gamma>1/2$ 时单调递减。对任意非平凡黎曼 $\zeta$ 零点，[经典 RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 给出上述临界线结论。所选处之外的具体分离 Hecke 系数和物理圆弧实现仍需另行解决。
 
 `MODEL` 第二种实验只选定一个剩余共轭类。取 $g\in H$，并从 $H$ 均匀抽取 $a$。在同一 Cayley 标记的 $|1\rangle$ 支上，把 $V_{aga^{-1}}$ 作用于提升态。令 $X$ 交换两个标记态，在重复制备上测量正交的两项读数 $X,Y$。记纯类型 $\tau$ 的维数为 $d_\tau=\dim\tau$，则归一化并平均后的复读数为
 $$
@@ -80,4 +80,6 @@ $$
 $$
 均值来自 Gram 恒等式，二阶矩用到 $|Z|^2=4$。选择模较大的坐标并将其归一化到单位模。这给出两个单位坐标圆的并集上的最近点，误差至多是原估计误差的两倍。弦误差至多为 $\varepsilon\leq1/2$ 时，类型必然正确。由 Markov 不等式，在固定失败概率下，$D_q^2/(r\varepsilon^2)$ 的量级已足够。
 
-若候选相位在 $\varepsilon$ 尺度上有近邻，则同一量级也是必要的。固定类型，弦距离为 $d$ 的两个相位的条件 Bernoulli 相对熵至多为 $d^2|F_j(x)|^2/[D_q^2(1-a^2)]$。结合链式法则、$\lambda_{\max}(G)$ 的界与 Pinsker 不等式，取大于 $2\varepsilon$ 且与 $\varepsilon$ 同阶的 $d$ 即得 $D_q^2/(r\varepsilon^2)$ 量级的下界。对经典 RH 下全部带符号的黎曼 ζ 函数非平凡零点，取 $[1/(2\varepsilon),3/(4\varepsilon)]$ 内某个纵坐标的两个符号。当 $\varepsilon$ 充分小时，Riemann–von Mangoldt 计数保证该窗口非空。两个 Cayley 相位的弦距离介于 $(32/15)\varepsilon$ 和 $4\varepsilon$。固定有限相位表有正的最小间距，低于该间距的精度要求归为有限判别问题。
+若候选相位在 $\varepsilon$ 尺度上有近邻，则同一量级也是必要的。固定类型，弦距离为 $d$ 的两个相位的条件 Bernoulli 相对熵至多为 $d^2|F_j(x)|^2/[D_q^2(1-a^2)]$。结合链式法则、$\lambda_{\max}(G)$ 的界与 Pinsker 不等式，取大于 $2\varepsilon$ 且与 $\varepsilon$ 同阶的 $d$ 即得 $D_q^2/(r\varepsilon^2)$ 量级的下界。对黎曼 ζ 函数全部非平凡零点的带符号纵坐标，取 $[1/(2\varepsilon),3/(4\varepsilon)]$ 内某个纵坐标的两个符号。当 $\varepsilon$ 充分小时，Riemann–von Mangoldt 计数保证该窗口非空。两个 Cayley 相位的弦距离介于 $(32/15)\varepsilon$ 和 $4\varepsilon$。固定有限相位表有正的最小间距，低于该间距的精度要求归为有限判别问题。
+
+`ARGUED` **四阶矩与多个类型。** 带符号四阶矩按有序对的和计数，两种轨道内的和与混合和的系数依次为 $+1,+1,-2$。当秩为 $r=3$ 且 $q\ge5$ 时，四阶矩最小为 $54$，故正则椭圆类的读数差至少为 $3/D_q$，且每对容许参数 $(q\ge128,r\ge3)$ 的峰值都严格超过其正则均方。将上文的两类型均方误差公式推广到同一标量中心特征下的 $M$ 个标签，当 $r$ 为素数时正则 Gram 矩阵为 $G_M=(rI_M-r^2\beta\mathbf1\mathbf1^{\mathsf T})/(1-\beta)$，同一随机正交分量估计量的均方误差为 $(4D_q^2\mathrm{tr}(G_M^{-1})-1)/n$。若共同相位可任取，单个共轭类上的类型分离由特征值模之差决定，该差可能在所有类上恒为零（例如 $q=131,r=4$）。 [#5745](https://github.com/the-omega-institute/trureturing-books/issues/5745#issuecomment-7342709878)

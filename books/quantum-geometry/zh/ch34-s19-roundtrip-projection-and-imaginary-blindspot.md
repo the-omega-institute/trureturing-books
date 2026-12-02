@@ -338,6 +338,14 @@ $$
 **正交路径标记消除时间双缝干涉起伏（`marked`）。** 三维舞台沿紫色坐标轴绘出正交路径标记（$a = 1, \mu = 0, \varphi = \pi, q = 0$）下的青色第一分支与品红色第二分支，琥珀色标记指示当前选定点。画中 $\sqrt{\mu}$ 加权合成幅归零，而紫色非相干本底 $(1 - \mu)(1 + a^2) > 0$ 仍保持，相对谱强度 $P = 1$。
 :::
 
+**用支路衰减标定可见度（手工推导）。** 一条条纹的对比度同时受两臂强弱与标记重叠影响。例如 $a=2,\ \mu=3/4$ 和 $a=1,\ \mu=3/5$ 都给出可见度 $3/5$。若可对第二臂施加已知的振幅透过率 $0<r\le 1$，保持标记态和能谱包络不变，则在每档去除包络、相对于本档非相干本底归一化后，可见度为 $V_r=2ra\mu/(1+r^2a^2)$。有条纹时，变换后的读数满足
+
+$$
+\frac{r}{V_r}=A+B r^2,\qquad A=\frac{1}{2a\mu},\qquad B=\frac{a}{2\mu}.
+$$
+
+取两个不同透过率，直线的截距和斜率唯一。它们与物理参数相容，当且仅当 $A,B>0$ 且 $AB\ge1/4$，此时 $a=\sqrt{B/A}$、$\mu=1/(2\sqrt{AB})$。第三档可独立检验这条直线。例如前一组参数在 $r=1$ 和 $1/2$ 时给出 $3/5$ 和 $3/4$，由此预言 $r=1/3$ 时为 $9/13$。若在某一正透过率测得精确零可见度，模型要求每一档均为零，且只能断定 $a\mu=0$。这个检验针对固定标记的双通道模型。若衰减器也改变标记态，须另行标定。
+
 ::: {.remark #rem-ch34-temporal-slit-and-weak-dwell-literature title="时间双缝衍射与后选择原子激发时间负弱值的文献索引（文献结果，未在本书形式化）"}
 **文献结果，未在本书形式化。** 四项代表性时域衍射与弱值实验分别为：（1）阿秒光电离时间双缝实验：F. Lindner 等，*"Attosecond Double-Slit Experiment"*，*Phys. Rev. Lett.* **95**, 040401 (2005)，[10.1103/PhysRevLett.95.040401](https://doi.org/10.1103/PhysRevLett.95.040401)；（2）光学频率超快时间双缝衍射：R. Tirole 等，*"Double-slit time diffraction at optical frequencies"*，*Nat. Phys.* (2023)，[10.1038/s41567-023-01993-w](https://doi.org/10.1038/s41567-023-01993-w)（基于氧化铟锡 ITO 薄膜超快调制）；（3）泵浦驱动时变强耦合下的磁子模式时间衍射：*"Time-Varying Strong Coupling and the Induced Time Diffraction of Magnon Modes"* (2025)，[arXiv:2411.06801](https://arxiv.org/abs/2411.06801) 与 [10.1103/jc1c-k3ll](https://doi.org/10.1103/jc1c-k3ll)（系泵浦调控磁子模式实验，并非 2023 年 ITO 光学薄膜的同一装置）；（4）透射光子后选择下原子激发时间的负弱值实验：*"Experimental Observation of Negative Weak Values for the Time Atoms Spend in the Excited State as a Photon Is Transmitted"*，*Phys. Rev. Lett.* **136**, 153601 (2026)，[10.1103/gjfq-k9dv](https://doi.org/10.1103/gjfq-k9dv)（预印本见 [arXiv:2409.03680](https://arxiv.org/abs/2409.03680)，所测负弱值是后选择原子激发时间，而非负粒子过垒时间）。
 :::

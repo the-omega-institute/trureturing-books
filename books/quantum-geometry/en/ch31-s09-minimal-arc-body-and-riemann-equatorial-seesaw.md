@@ -55,7 +55,7 @@ $$
 =-\frac{2\delta}{(1/2+\delta)^2+t^2}.
 $$
 
-At fixed nonzero $\delta$, the magnitude decays as $|t|^{-2}$ as $|t|$ grows. Taking classical RH as an input constrains this axial reading of the zeros to $\delta=0$. The three anchors compare the axial intervals and their reflections. To record the zero heights as well, choose a coordinate chart on the outer circle of each transverse section of the revolved body. For $0<u<1$ and $t\in\mathbb R$, set
+At fixed nonzero $\delta$, the magnitude decays as $|t|^{-2}$ as $|t|$ grows. By [`riemannHypothesis`](lean:D5/S3/Zeros/GRH.riemannHypothesis), every nontrivial zero has $\delta=0$ in this axial coordinate. The three anchors compare the axial intervals and their reflections. To record the zero heights as well, choose a coordinate chart on the outer circle of each transverse section of the revolved body. For $0<u<1$ and $t\in\mathbb R$, set
 
 $$
 q(t)=1-\frac{1}{1/2+it},
@@ -71,7 +71,7 @@ m_n=\sum_\rho\frac{z_\rho^n}{\rho^2(1-\rho)^2},\qquad n\in\mathbb Z.
 $$
 The absolute weight decays as $|t|^{-4}$ with height. The zero count gives absolute convergence at each fixed lag. Reflection $\rho\mapsto1-\rho$ and complex conjugation give $m_{-n}=m_n\in\mathbb R$. Expanding the five terms at each zero gives $m_n=-(\lambda_{n+2}-4\lambda_{n+1}+6\lambda_n-4\lambda_{n-1}+\lambda_{n-2})$ for $n\ge2$, where the derivative-defined Li coefficients are given by the real zero sum $\sum_\rho(1-\operatorname{Re}z_\rho^j)$, with $\lambda_0=0$. The finite sums use a common symmetric cutoff $|\operatorname{Im}\rho|\le T$, counting multiplicities and including both endpoints before taking the limit. [Li coefficients as a zero sum](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Weil/ZeroData/CanonicalLiZeroSum.lean#L472)
 
-Under classical RH the weight is $(t^2+1/4)^{-2}$, so these are moments of a positive measure on the unit circle, $|m_n|\le m_0$, and the absolute truncation error is $O(\log T/T^3)$ uniformly in the lag. For $T\ge5$, use $|\rho^2(1-\rho)^2|^{-1}\le|t|^{-4}$ and the two-sided inverse-fourth-power tail bound with $A=128$ and $L=\log(T+4)$. For an unconditional bound, multiply that tail budget by $(1+1/T)^{|n|}$. Both $z_\rho$ and $z_\rho^{-1}$ have modulus at most $1+1/T$ on the omitted tail. [Inverse-fourth-power tail bound](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Weil/BurnolGram/ExplicitWeilFourthMomentTail.lean#L199) The converse tests the radial information through boundedness. If an off-line zero exists, reflection gives a maximal Cayley modulus $R>1$. Since $z_\rho\to1$, the outermost modulus has only finitely many distinct phases and is separated from the remaining moduli. Divide $m_n$ by $R^n$. Each outer phase determines one zero. Combine its repeated occurrences by multiplying its weight by the analytic multiplicity. The Cesàro mean of the squared modulus of the finite outer sum tends to the positive sum of squared combined weights, and the remaining terms tend to zero. Hence $\limsup |m_n|^{1/n}=R$ and the two-point Toeplitz determinant $m_0^2-|m_n|^2$ is negative at arbitrarily large lags. Nonnegativity of all these determinants is thus equivalent to RH. Using $q(t)$ in the same test would put every radial input on the unit circle in advance.
+By [@conj-riemann-hypothesis], each zero lies on the critical line. The weight is $(t^2+1/4)^{-2}$, so these are moments of a positive measure on the unit circle, $|m_n|\le m_0$, and the absolute truncation error is $O(\log T/T^3)$ uniformly in the lag. For $T\ge5$, use $|\rho^2(1-\rho)^2|^{-1}\le|t|^{-4}$ and the two-sided inverse-fourth-power tail bound with $A=128$ and $L=\log(T+4)$. For an unconditional bound, multiply that tail budget by $(1+1/T)^{|n|}$. Both $z_\rho$ and $z_\rho^{-1}$ have modulus at most $1+1/T$ on the omitted tail. [Inverse-fourth-power tail bound](https://github.com/the-omega-institute/trureturing/blob/de12310548effea808b5e987554faf4e90747a1c/D5/S3/Weil/BurnolGram/ExplicitWeilFourthMomentTail.lean#L199) The converse tests the radial information through boundedness. If an off-line zero exists, reflection gives a maximal Cayley modulus $R>1$. Since $z_\rho\to1$, the outermost modulus has only finitely many distinct phases and is separated from the remaining moduli. Divide $m_n$ by $R^n$. Each outer phase determines one zero. Combine its repeated occurrences by multiplying its weight by the analytic multiplicity. The Cesàro mean of the squared modulus of the finite outer sum tends to the positive sum of squared combined weights, and the remaining terms tend to zero. Hence $\limsup |m_n|^{1/n}=R$ and the two-point Toeplitz determinant $m_0^2-|m_n|^2$ is negative at arbitrarily large lags. Nonnegativity of all these determinants is thus equivalent to RH. Using $q(t)$ in the same test would put every radial input on the unit circle in advance.
 
 **Finite-lag noise test (hand derivation).** Let the observed moments $a_0,\ldots,a_L$ give $T(a)_{ij}=a_{|i-j|}$. Each lag allows a correction of at most $\eta$, shared by all matrix entries on that lag. For $v\in\mathbb R^{L+1}$ put $c_k(v)=\sum_{i=0}^{L-k}v_iv_{i+k}$. A positive semidefinite correction exists exactly when every $v$ satisfies
 $$
@@ -79,7 +79,29 @@ v^{\mathsf T}T(a)v+\eta\left[c_0(v)+2\sum_{k=1}^L |c_k(v)|\right]\ge0 .
 $$
 Separating the error box from the positive semidefinite cone gives the criterion for positive semidefinite test matrices. Real Fejér–Riesz factorization expresses the diagonal sums of such a matrix as the autocorrelation of a real vector, with the same error budget. All two-point tests can pass while the full record excludes a correction. For $(1,3/4,-3/4)$, the vector $(1,-1,1)$ gives a lower bound of $\eta=1/6$. The correction $(1/6,-1/6,1/6)$ attains it. [Exact noise bound for finite moments](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270521528)
 
-At fixed positive budget $\eta$, add a synthetic quartet related by conjugation and reflection to a positive background of bounded mass. Put one point at $1/2-\delta+it$ with fixed $0<\delta<1/2$ and weight each point by $[\rho(1-\rho)]^{-r}$ for a fixed integer $r\ge1$. The first maximum lag for which no correction exists is $(2r/\delta)t^2\log t+O(t^2)$. Below the lower estimate the noise can cancel the entire quartet lag by lag. For the upper estimate, choose two lags about $\pi t/2$ apart. At least one retains an outer contribution that exceeds the combined background and noise budget. The fourth Li difference has $r=2$. Under classical RH, the truncation tail of the actual positive spectrum can be included in the observation budget. [High-height scaling and synthetic checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
+At fixed positive budget $\eta$, add a synthetic quartet related by conjugation and reflection to a positive background of bounded mass. Put one point at $1/2-\delta+it$ with fixed $0<\delta<1/2$ and weight each point by $[\rho(1-\rho)]^{-r}$ for a fixed integer $r\ge1$. The first maximum lag for which no correction exists is $(2r/\delta)t^2\log t+O(t^2)$. Below the lower estimate the noise can cancel the entire quartet lag by lag. For the upper estimate, choose two lags about $\pi t/2$ apart. At least one retains an outer contribution that exceeds the combined background and noise budget. The fourth Li difference has $r=2$. By [@conj-riemann-hypothesis], the truncation tail of the actual positive spectrum can be included in the observation budget. [High-height scaling and synthetic checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7270679587)
+
+**Errors in the original Li coefficients (hand derivation).** If the instrument measures $\lambda_j$ before taking centered differences, let $D_r$ map the original coefficients to the moments. Keep $\lambda_0=0$ exact and fold negative indices back using $\lambda_{-j}=\lambda_j$. For a raw error $\|e\|_\infty\le\eta$, the correction budget for a witness $v$ is $\eta\|D_r^{\mathsf T}d(v)\|_1$, where $d(v)=(c_0(v),2c_1(v),\ldots,2c_L(v))$. Substituting this budget into the inequality above gives the exact positive semidefinite repair criterion. Contributions from overlapping differences are added at each original coordinate before taking its absolute value. For example, with fourth differences and $L=1$, the witness $v=(1,1)$ has original coefficient weights $(2,4,-2)$. The moment record $(5/8,-7/8)$ requires a raw correction radius of exactly $1/16$, attained by the correction $(1,1,-1)/16$.
+
+For the same original readings and a common symmetric cutoff, adjacent orders satisfy
+$$
+T_L(m^{(r+1)})=G^{\mathsf T}T_{L+1}(m^{(r)})G,
+$$
+where the columns of $G$ are $e_j-e_{j+1}$. Thus at the same maximum original coefficient index, with the same admissible raw corrections and cutoffs at both orders, rejection of positive semidefinite repair at the higher order implies rejection at the lower order. Increasing the difference order can reduce the spectral tail while restricting the lower-order matrix test to the range of $G$. [Shared errors, cutoff conditions, and equality checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276428505)
+
+Two synthetic quartets with the same off-line displacement and heights $t,t+b$ can have nearly opposite growing contributions. Fix $\delta$, a positive per-lag error budget, and an upper bound on the background mass. Allow $0\le b\le B$ for fixed $B>0$. With fourth weights, the worst-case first unrepairable lag is
+$$
+\frac{t^2}{\delta}\left(4\log t+\log\log t\right)+O(t^2).
+$$
+Choosing $b\sim\pi\delta/(4\log t)$ puts the two growing terms in opposition at the target lag. At $xt^2$ lags earlier their combined signal is at most $O(xe^{-\delta x/2})+o(1)$, so a sufficiently early prefix can all be repaired within budget. Conversely, searching two short windows separated by order $t^2$ yields a carrier peak that retains at least order $1/\log t$ of the growing amplitude. If $b$ has a fixed positive lower bound, the retained fraction is bounded below by a positive constant, and the additional $\log\log t$ term drops out. [Uniform two-quartet bounds and numerical checks](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7276761775)
+
+For equally spaced heights, encode the multiplicities by a fixed nonzero polynomial $P(z)=\sum_j c_jz^j$, with $c_j$ quartets at height $t+jb$. **Hand derivation.** With the same displacement, error budget and background mass bound, allow $0\le b\le B$ for fixed $B>0$. The worst-case first unrepairable lag is
+$$
+\frac{t^2}{\delta}\left(4\log t+m\log\log t\right)+O(t^2),
+$$
+where $m$ is the largest multiplicity of a root of $P$ on the unit circle. Set $m=0$ if there are no such roots. The remainder is uniform in the allowed spacings and backgrounds.
+
+Let $\Delta$ be the change in the phase of the outer Cayley factor from height $t$ to $t+b$. At the critical scale the growing contribution has a complex amplitude with factor $P(e^{in\Delta})$. For $m>0$, tuning $b$ to hit a root of multiplicity $m$ at the target lag brings the residual within budget throughout a sufficiently early prefix. For $m=0$, boundedness of $P$ on the unit circle suffices for the prefix. If the zero-lag mass must be preserved exactly, replace the cluster by uniform circle measure of the same mass. For the upper bound, very small phase steps keep the amplitude near $P(1)>0$. For the other spacings, one of two short windows separated by order $t^2$ yields a carrier peak away from all the roots and retains at least order $(\log t)^{-m}$ of the amplitude. Thus $1+z+z^2$ has the same single $\log\log t$ term as the two-quartet example, while $(1+z+z^2)^2$ has twice that term. These off-line clusters quantify the cost of finite-lag detection. For the actual zero spectrum, [@conj-riemann-hypothesis] gives the critical-line location used above to obtain the positive circle measure and the tail bound uniform in lag. [Proof of the root-multiplicity formula, prefix repair and uniform upper bound](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7277184702)
 
 The Euclidean chord on a fixed section measures the sensitivity of this readout. Write $D(t)=t^2+1/4$. Putting the two reciprocal terms in the difference of the phases over a common denominator gives
 
@@ -122,7 +144,77 @@ Across the **`0 · 1/2 · 1` three-anchor symmetry spine**, causal cavity geomet
 **`0 · 1/2 · 1` Minimal Circular-Arc Equatorial Waist Ring and Critical-Line Standing-Wave Eigenmodes (`equatorial-waist-standing-wave-modes`).** Along the ink axial baseline joining past pole `0` to future pole `1` ($\xi(0) = \xi(1) = 1/2$), the violet minimal circular-arc spacetime body $\mathcal{B}_\Omega$ and its conjugate arcs $\Gamma_+, \Gamma_-$ inside the mother sphere open smoothly at the self-dual equator `u = 1/2` ($\operatorname{Re}(\rho) = 1/2$) to host the zero-slope waist ($w_+'(1/2) = 0$) and first six cyan critical-line standing-wave modes; drag the amber handle across $\gamma_1 \dots \gamma_6$ to audit unit Cayley norms and loop closure (see [@thm-ch31-arc-rh-omega-axiom-free-anchors], [@thm-ch31-arc-rh-critical-adelic-explicit-anchors]).
 :::
 
+### 31.9.1.1 Can two contrasts identify height when the leg length is unknown? {#sec-ch31-9-unknown-leg-scale}
+
+`ARGUED` Keep the calibration $\ell=2\arctan(1/(2t))$ and allow the comparison point on the regular boundary to be unknown. Fix an angular ray and let $s$ be signed meridional arclength, with $s=0$ at the waist corresponding to $u=1/2$ in the axial projection above. The frozen classical RH theorem fixes the real part of every nontrivial zeta zero at $1/2$. [Frozen statement in §22.4](ch22-s04-critical-line-and-rh.md#conj-riemann-hypothesis) The probe location $s$ and the real part of the zero are separate inputs here. The metric is $ds^2+f(s)^2g_{S^2}$, where $f=(\sqrt2\cos(\sqrt2s)-1)/2>0$. From the comparison vertex draw orthogonal legs of length $\ell$. Let $A_+,A_-$ be the squared intrinsic diagonals for the positive and negative meridional legs paired with the same angular leg. Let $B$ be the squared diagonal for two orthogonal angular legs. Put $J=(A_++A_-)/2-B$ and $D=A_+-A_-$. The past–future reflection preserves $J$ and reverses $D$.
+
+**Derivation.** The meridional and purely angular sectional curvatures are $K_m=2+1/f$ and $K_t=(2+1/f)^2/2$. Write $G=K_t-K_m$. Integration of the Jacobi metric expansion along the normal-coordinate chord between the outer endpoints gives the quartic term $-K\ell^4/3$ of the squared diagonal. The fifth-order term comes from the curvature derivative in the sum direction, giving $-\ell^5K_m'(s)/6$ for the difference of the meridional readings. Angular reflection cancels the odd powers in $J$ and the even powers in $D$. Thus $J=\ell^4[G/3+O_{C^2}(\ell^2)]$ and $D=\ell^5[-K_m'/6+O_{C^2}(\ell^2)]$ on a compact regular band, with the remainder norms taken in $s$.
+
+Fix a sufficiently small even reading $J=j>0$. Scaling by $j^{1/4}$, the implicit function theorem gives the unique short-leg branch $\ell=j^{1/4}[(3/G)^{1/4}+O_{C^2}(\sqrt j)]$. On the positive half of the band the other reading satisfies
+
+$$
+\frac{-D}{j^{5/4}}=6^{1/4}\,\frac{\sqrt{f(1/2-2f-2f^2)}}{(1+2f)^{5/4}}+O_{C^2}(\sqrt j).
+$$
+
+The sign of the logarithmic derivative of the limiting reading with respect to $f$ is the sign of $1-11f-8f^2-4f^3$. This polynomial has one positive root $f_*\approx0.085381$, giving a nondegenerate maximum at $s_*\approx0.421100$. If the fixed regular band contains $s_*$ in its interior, the maximum persists for all sufficiently small positive $j$. Two distinct positive $s$ on its two sides can give exactly the same $J,D$. At fixed $J$, the length $\ell$ decreases strictly on the positive half-band, since $\partial_\ell J>0$ and the even function $J$ has $\partial_s^2J>0$. The two states also have different continuous heights $t=1/[2\tan(\ell/2)]$.
+
+The two heights can also be specified in advance. Fix locations on either side of $s_*$ and extend $\Psi(s,\xi)=J(s,\sqrt{\xi})/\xi^2$ smoothly to $\xi=0$. Both $\Psi$ and $\partial_s\Psi$ have positive lower bounds on a compact positive band containing these locations. For sufficiently small $\ell_1>\ell_2$, let $r=\ell_1/\ell_2$ and $\xi=\ell_2^2$. If $r-1$ is below a fixed threshold, for each $s_1$ moving near the fold there is a unique $s_2>s_1$ with $\Psi(s_2,\xi)=r^4\Psi(s_1,r^2\xi)$. The derivative of the right-hand side with respect to $r$ is positive and uniformly bounded, so $s_2-s_1=O(r-1)$ even for $r$ arbitrarily close to $1$. Along the common $J$ slice, the second normalized reading increases between the two locations on the left of the fold and decreases on the right. Moving $s_1$ between the fixed locations gives equality of $D$ by continuity. The comparison uses the sign of the slice derivative and allows arbitrarily small positive differences in the leg-length ratio.
+
+By the Riemann–von Mangoldt formula, for each fixed $\delta>0$ and sufficiently large $T$ the two disjoint windows $[T,(1+\delta)T]$ and $[(1+2\delta)T,(1+3\delta)T]$ each contain a positive ordinate of a nontrivial zeta zero. Fix one ordinate $\gamma_1,\gamma_2$ in each window first. Concavity of arctangent gives $1<\ell(\gamma_1)/\ell(\gamma_2)\le\gamma_2/\gamma_1\le1+3\delta$. Choose a fixed $\delta$ small enough to meet the ratio condition. With classical RH as input to the critical-line calibration, this gives an exact collision between two distinct actual zero ordinates. The two zeros are fixed while the boundary comparison locations vary.
+
+Keeping the purely angular squared diagonal $B$ removes this ambiguity. The expansion $B=2\ell^2-K_t\ell^4/3+O_{C^2}(\ell^6)$ gives the short-leg branch for each $s$. On that branch at fixed $B$, the ratio is $J/B^2=G/12+O_{C^2}(B)$. Since $G=1/f+1/(2f^2)$ has positive second meridional derivative, this even function increases strictly on the positive half-band. Thus $B,J$ determine $|s|,\ell$, and the calibration then recovers height. The oriented $D$ also determines the meridional sign when it is retained.
+
+For the minimax estimates, the leg length and its calibrated height vary continuously. Fix a compact regular band $|s|\le U$ and restrict the leg length to $\tau\le\ell\le2\tau$. If the reports of $B,J,|D|$ each allow absolute error $\eta$, the minimax error for $|s|$ is of order $\min\{U,\sqrt{\eta/\tau^4},\eta/\tau^5\}$, and that for $t$ is of order $\min\{\tau^{-1},\eta/\tau^3\}$. The constants are independent of sufficiently small $\tau$ and all $\eta\ge0$.
+
+In the $B$ coordinate the short-leg branch extends to $B\in[\tau^2,10\tau^2]$ with $\ell\asymp\tau$. For any two parameter settings compatible with one report, each pair of true readings differs by at most $2\eta$. First compare the two locations at the same $B$. Correcting the change in $B$ introduces at most $O(\tau^2\eta)$ in $J$ and $O(\tau^3\eta)$ in $|D|$. The two secant bounds at fixed $B$ give $\big||s_1|^2-|s_2|^2\big|\lesssim\eta/\tau^4$ and $\big||s_1|-|s_2|\big|\lesssim\eta/\tau^5$. The implicit inverse has $|\partial_B\ell|\lesssim\tau^{-1}$ and $|\partial_s\ell|\lesssim\tau^3|s|$, so the leg lengths differ by at most $O(\eta/\tau)$. The height bound follows from $|dt/d\ell|\asymp\tau^{-2}$. The midpoint of the compatible extremes estimates each target. For the lower bounds, pair the waist with a nearby point sharing $B=B(0,3\tau/2)$ and pair nearby leg lengths at a fixed location. Separation by a sufficiently small constant times the stated bounds lets the two settings share their midpoint report.
+
+### Two reports and the height resolution of one diagonal {#sec-ch31-9-minimal-clock-report}
+
+Let $A_{\max}=\max(A_+,A_-)$. The two reports $B,A_{\max}$ suffice to recover the reflection class and the leg length with the same error orders as the three-report scheme. On the short-leg branch at fixed $B=b$, $A_{\max}-B=J+|D|/2$. Both components increase on the positive half-band. For $0\le s_1\le s_2$ the increment of the combined contrast is therefore comparable to $b^2(s_2^2-s_1^2)+b^{5/2}(s_2-s_1)$. Its derivative with respect to $b$ is $O(b)$, so correcting for a change in $B$ gives the same bounds as for three reports. The same pairs at fixed $B$ near the waist and at fixed location with nearby leg lengths give the lower bounds. The count is of reports. Taking the maximum requires both raw candidates or a prior orientation calibration that selects the longer diagonal. To recover both continuous coordinates from a single real continuous report, take a small circle in the interior of the parameter plane. Some antipodal pair on that circle has the same report.
+
+Suppose the instrument reports $\sqrt B,\sqrt{A_{\max}}$ with absolute length error at most $\varepsilon$ per report. Every true diagonal length in the scale window is comparable to $\tau$. The difference of squared readings equals the length difference times the sum of the two true lengths. Comparing pairs of settings that can share a report thus replaces the squared-reading error scale by $\eta\asymp\tau\varepsilon$ in both bounds. The minimax error for $|s|$ is $\asymp\min\{U,\sqrt{\varepsilon/\tau^3},\varepsilon/\tau^4\}$, and that for spectral height is $\asymp\min\{\tau^{-1},\varepsilon/\tau^2\}$. The two waist error rates cross at $\varepsilon\asymp\tau^5$.
+
+With the fixed label $A_+$, the function $A_+-B=J+D/2$ at fixed $B=b$ is strictly convex. Its derivative is negative at the waist and positive at a fixed point farther into the half-band. The unique minimum is at $s_b=\sqrt b\,K_m''(0)/(2^{5/2}G''(0))+O(b^{3/2})$, obtained by expanding the derivatives of the even $J$ and odd $D$ at the waist. There are equal readings on the two sides of the minimum. At fixed $B$ the leg length increases strictly with $s>0$ because $B_\ell>0$ and $B_s=-K_t'(s)\ell^4/3+O(\ell^6s)<0$. The two locations consequently give different calibrated heights.
+
+With $B=b$ fixed, the largest exact height ambiguity can also be computed. Let $\ell_0=\ell(0,b)$ and $H=K_m''(0)$. As a common reading rises from the minimum to the waist value, the left position decreases and the right position increases. The farthest pair is the waist and its matching point on the other branch. Dividing the change of $J+D/2$ from its waist value by $s$ and expanding gives $s_2=\ell_0 H/(2G''(0))+O(\ell_0^3)$. The implicit branch at fixed $b$ gives $\ell(s,b)-\ell_0=K_t''(0)\ell_0^3s^2/24+O(\ell_0^3s^4+\ell_0^5s^2)$. Since $dt/d\ell=-\ell^{-2}+O(1)$, the largest height difference is $K_t''(0)H^2\ell_0^3/[96G''(0)^2]+O(\ell_0^5)$.
+
+The report $B$ alone can still distinguish prescribed heights that are far enough apart. For the regular band $|s|\le U$ and fixed $\ell$ its range is exactly $[B(U,\ell),B(0,\ell)]$. Fix the greater height $t_2$ and let $t_*$ be the height of the short-leg root of $B(U,\ell(t_*))=B(0,\ell(t_2))$. For $t_1<t_2$ an exact common report is possible precisely when $t_2-t_1\le t_2-t_*$, where
+
+$$
+t_2-t_*=\frac{K_t(U)-K_t(0)}{12t_2}+O(t_2^{-3}).
+$$
+
+Substitution in the equation for $B$ gives $\ell(t_*)-\ell(t_2)=[K_t(U)-K_t(0)]\ell(t_2)^3/12+O(\ell(t_2)^5)$. The derivative $t'(\ell)=-(t^2+1/4)$ gives the height threshold. With absolute error at most $\eta$ in each report, the exact common-report condition is $B(U,\ell(t_1))-B(0,\ell(t_2))\le2\eta$.
+
 ---
+
+### Finite radial witnesses and the least Toeplitz eigenvalue {#sec-ch31-9-cayley-toeplitz-resolution}
+
+`ARGUED` Suppose a Cayley spectrum as above has maximal modulus $R>1$ at $k$ distinct nodes $Re^{i\theta_j}$ with aggregate weights $\alpha_j$. Let the other moduli be at most $r<R$ and their absolute weights sum to at most $M$. The radial gap exists because the nodes tend to $1$ at large height. Put $A^2=\sum_j|\alpha_j|^2$ and, for $k\ge2$, $d=\min_{i\ne j}|1-e^{i(\theta_i-\theta_j)}|$. Take $L=\max(1,\lceil4(k-1)/d\rceil)$, or $L=1$ for a singleton. In every block of $L$ consecutive lags starting at $K\ge0$, some $n$ satisfies
+
+$$
+|m_n|\ge R^n\left(A/\sqrt2-M(r/R)^K\right).
+$$
+
+The averaged Gram matrix of the outer phase exponentials has diagonal one and off-diagonal magnitudes at most $2/(Ld)$ by geometric summation. Its least eigenvalue is at least $1/2$ by the row-sum bound. At least one exponential sum therefore has magnitude at least $A/\sqrt2$. The rest of the spectrum contributes at most $MR^n(r/R)^K$. In particular, if $M(r/R)^K\le A/(2\sqrt2)$ and $R^KA/(2\sqrt2)>|m_0|+4\eta$, then one lag no later than $K+L-1$ certifies failure of the true two-point test for every reported entry error bounded by $\eta$. The observed certificate compares $|\widehat m_n|-\widehat m_0$ to $2\eta$. If the true gap exceeds just $2\eta$, every perturbed two-point inequality still fails, although this observed certificate may need a larger margin.
+
+Take classical RH as input, using the frozen declaration in [@conj-riemann-hypothesis] to write each nontrivial zero as $\rho=1/2+i\gamma$. Let $\mu_n$ be the least eigenvalue of $(m_{j-k})_{0\le j,k<n}$. The node measure has positive weights and infinitely many distinct nodes, so each $\mu_n>0$. The ordinary zero count gives the upper bound
+
+$$
+\log\mu_n\le-2n\log n+2n\log\log n+O(n).
+$$
+
+For the upper bound put $H=\lfloor n/\log n\rfloor$. Annihilate all distinct conjugate pairs through height $H$ with a polynomial $P$ of degree $n-1$, and put its remaining order at $z=1$. The positive-ordinate count with multiplicity guarantees the degree budget. There is no central ordinate, since the positive alternating Dirichlet eta sum at $1/2$ equals $(1-\sqrt2)\zeta(1/2)$. For a conjugate pair at height $\gamma$ the two Cayley distances multiply to at most $1/(\gamma^2+1/4)$ on the tail, and to $4\gamma^2/(\gamma^2+1/4)$ at $z=-1$. Each zero factor at $1$ costs at most $(2H)^{-1}$ in the normalized ratio $|P(z_\rho)/P(-1)|$. Hence the squared ratio is at most $(2H)^{-2(n-1)}\exp(4\sum_{\gamma\le H}\log(H/\gamma))$, summing distinct positive ordinates. The exponent is $O(H\log H)=O(n)$ by partial summation. The total tail weight is $O(\log H/H^3)$ and $|P(-1)|^2\le n\|\operatorname{coeff}(P)\|_2^2$. This gives the upper Rayleigh bound.
+
+For the lower bound use [the band-limited Montgomery formula (1.5)](https://arxiv.org/abs/1406.5462). Its RH asymptotic for the fixed nonnegative test $f(u)=(\sin(\pi u/2)/(\pi u/2))^2$ gives only $O(V\log V)$ ordered pairs of ordinates through $2V$ separated by at most $h=2\pi/\log(2V)$. The test has Fourier support $[-1/2,1/2]$ and is at least $4/\pi^2$ on $[-1,1]$. The Montgomery weight is bounded below on these pairs. Both the pair sum and the zero count retain multiplicity, including pairs of equal ordinates.
+
+Partition $(V,2V]$ into successive bins of width $h$, with a possibly shorter last bin. For bin counts $b_j$, the ordinary zero count gives $\sum_j b_j\asymp V\log V$, while the pair bound gives $\sum_j b_j^2=O(V\log V)$. By Cauchy–Schwarz there are $\gg V\log V$ occupied bins. Keep one ordinate per occupied bin in the more frequent parity class. The selected ordinates are distinct and spaced at least $h$ apart. Taking $V=Cn/\log n$ with sufficiently large fixed $C$ supplies $n$ ordered Cayley nodes with distances at least $c|i-j|\log n/n^2$ and weights at least $cn^{-4}$. The $j$-th Lagrange coefficient norm is at most $2^{n-1}(n^2/(c\log n))^{n-1}/((j-1)!(n-j)!)$, which is bounded by $(C'n/\log n)^{n-1}$. Interpolation gives $\mu_n\ge cn^{-5}(C'n/\log n)^{-2(n-1)}$. Thus
+
+$$
+\log\mu_n=-2n\log n+2n\log\log n+O(n).
+$$
+
+Let $\eta_n$ be the least uniform lag-error budget that permits a real symmetric Toeplitz perturbation to make the block singular or indefinite. Its operator norm is at most $n\eta$, hence $\eta_n\ge\mu_n/n$. For the upper bound use $e_k=-\eta(-1)^k$, which changes the quadratic form of the same trial polynomial by exactly $-\eta|P(-1)|^2$. Dividing the unperturbed quadratic form by $|P(-1)|^2$ and using the earlier tail bound gives the same logarithmic upper estimate as for $\mu_n$. Consequently $\log\eta_n=-2n\log n+2n\log\log n+O(n)$. The lower bound uses a proved restricted-support correlation formula under RH.
 
 ## 31.9.2 Why Pinned at 1/2? Three Seesaw Balances Along the Circular-Arc Chain in the 2026 Formalized Proof Architecture {#sec-ch31-9-2}
 
@@ -135,7 +227,7 @@ Across completed Riemann $\xi$ analysis, Cayley midline geometry, integrated exp
 
 2. **Cayley Unit-Circle Critical-Line Criterion and Finite Power-Sum Toeplitz Circle Lock** ([`cayley_ratio_norm_one_iff_critical_line`](lean:D5/S3/Midline/CayleyCriticalLine.cayley_ratio_norm_one_iff_critical_line), [`toeplitz_posSemidef_iff_norm_eq_one`](lean:D5/S3/Weil/TestFunctions/FinitePowerSumToeplitzCircleCriterion.toeplitz_posSemidef_iff_norm_eq_one)): For every $s \in \mathbb{C}$, $\operatorname{cayleyRatio}(s) = \frac{s - 1}{s}$ (taking value $0$ at $s = 0$ under Lean's total division) satisfies $\lVert\operatorname{cayleyRatio}(s)\rVert = 1 \iff \operatorname{Re}(s) = \frac{1}{2}$; and for any finite nonzero family $u : \operatorname{Fin}\,m \to \mathbb{C}$ invariant under inverse conjugation $u(\sigma(j)) = (\overline{u(j)})^{-1}$ for some permutation $\sigma$ of $\operatorname{Fin}\,m$ and any $N \in \mathbb{N}$ with $\lvert\operatorname{range}(u)\rvert \le N + 1$, the power-sum Toeplitz matrix $[p_{j-k}]_{0 \le j,k \le N}$ ($p_n = \sum_j u_j^n$) is positive semidefinite if and only if $\lVert u(j)\rVert = 1$ for every $j$;
 
-3. **Unconditional Integrated Explicit Formula and Square-Root Threshold Under `RiemannHypothesis`** ([`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula), [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)): Unconditionally for every real $y > 0$, the integrated zero sum $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ over all nontrivial zeros with multiplicity equals $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$; and under Mathlib's `hRH : RiemannHypothesis` (that every zero of `riemannZeta` outside $-2(n+1)$ and $1$ has real part $\frac{1}{2}$), every real $\theta \in \mathbb{R}$ satisfies $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$;
+3. **Unconditional Integrated Explicit Formula and Square-Root Threshold from the Riemann Hypothesis** ([`actual_integrated_explicit_formula`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.actual_integrated_explicit_formula), [`u_div_rpow_tendsto_zero_iff`](lean:D5/S3/Weil/Mertens/IntegratedExplicit/RHPowerThreshold.u_div_rpow_tendsto_zero_iff)): Unconditionally for every real $y > 0$, the integrated zero sum $\operatorname{actualH}(y) = \sum_\rho \frac{e^{y\rho}}{\rho(1 - \rho)}$ over all nontrivial zeros with multiplicity equals $U(e^y) - \ln(2\pi) + \operatorname{trivialT}(y)$; and with Mathlib's `hRH : RiemannHypothesis` supplied by [@conj-riemann-hypothesis] (which states that every zero of `riemannZeta` outside $-2(n+1)$ and $1$ has real part $\frac{1}{2}$), every real $\theta \in \mathbb{R}$ satisfies $\lim_{x \to +\infty} U(x)/x^\theta = 0 \iff \frac{1}{2} < \theta$;
 
 4. **Rational Adelic Finite-Product Formula** ([`rational_padic_product_formula`](lean:D5/S3/Factorization/Embeddings/RationalPadicProductFormula.rational_padic_product_formula)): For every nonzero rational $x \in \mathbb{Q} \setminus \{0\}$, the product of its real absolute value $\lvert x\rvert$ and the finitely supported product $\prod^{\mathrm{fin}}_{p : \mathrm{Nat.Primes}} \operatorname{padicNorm}(p, x)$ over all primes equals $1$;
 
@@ -209,11 +301,66 @@ Seen through minimal circular-arc geometry (`MODEL`), $\sigma = \frac{1}{2}$ rev
 **$m$-Step $\theta$-Lift Chain Seesaw Balance and the $x^{1/2}$ Square-Root Saddle (`theta-lift-m-step-seesaw-sqrt-balance`).** At benchmark scale $X = 64$, the violet spindle $\mathcal{B}_\Omega$ carries two magenta polar entry flares $X/m$, $m$ violet middle rungs, and the cyan total-error chain above the ink seesaw beam carrying $X/m$ and $m$, paired on the right-hand plate with the decaying magenta curve $X/m$, rising violet line $m$, and cyan sum envelope; at the unique square-root saddle $m_* = \sqrt{X} = 8$ (`8 + 8 = 16 = 2√64`) the chain lies flush on the spindle and the beam stands level, while dragging the right-end amber handle away from $m_*$ tilts the beam across under- and over-segmented regimes (see [@thm-ch31-arc-rh-omega-axiom-free-anchors]).
 :::
 
+### Which finite Li readings retain radial displacement? {#sec-ch31-9-li-radial-projection}
+
+For actual nontrivial zeta zeros, take the classical Riemann hypothesis as the input that puts their Cayley rotors $z=1-1/\rho$ on the unit circle. To compare the finite readings of [the Li–sagitta model](ch34-s30-arc-body-calculus-and-finite-stokes.md#prop-ch34-li-sagitta-frozen), use synthetic quartets at phases $\pm\theta_j$ and radial logarithms $\pm\eta_j$. Radial projection sends both radii to one and retains every occurrence. One quartet contributes $4-4\cos(n\theta_j)\cosh(n\eta_j)$ to the $n$th Li sum. Its difference from the projected sum is $-4\cos(n\theta_j)(\cosh(n\eta_j)-1)$.
+
+Take $K$ quartets with $\theta_j=(2j+1)\pi/(2K)$ for $0\le j<K$ and a common radial displacement $\eta>0$. The $2K$ unit phases are the roots of $z^{2K}=-1$. Their $n$th power sum vanishes unless $n=2Km$, where it is $2K(-1)^m$. Consequently the first $2K-1$ Li readings agree exactly with the unit-phase projection. The first differing reading is $2K$, and the first negative reading is $4K$.
+
+The first difference cannot be delayed further for $K$ quartets. The original and projected monic root polynomials have degree $4K$, constant coefficient one and reciprocal coefficients, since the quartets are closed under inversion. Newton identities recover the first $2K$ coefficients from the first $2K$ power sums. Reciprocity supplies the rest. Equality of those Li readings would make the multisets coincide.
+
+**Detecting off-circle rotors with a finite matrix (by hand).** For $K$ quartets counted with multiplicity, set $m_n=(4K)^{-1}\sum_z z^n$. The finite Li readings give $m_n=1-\Lambda_n/(4K)$, with $m_0=1$ and $m_{-n}=m_n\in\mathbb R$. Set $x=(z+z^{-1})/2$ and identify conjugate values of $x$, leaving $r\le K$ classes. Then $T=(m_{j-i})_{0\le i,j\le 2r}$ is positive semidefinite exactly when all rotors lie on the unit circle.
+
+For a real-coefficient polynomial $f(z)=\sum_{j=0}^{2r}c_jz^j$, the matrix gives
+
+$$
+c^{\mathsf T}Tc=\frac1{4K}\sum_z f(z)f(z^{-1}).
+$$
+
+When every rotor lies on the unit circle, this averages squared absolute values. If any $x$ is nonreal, take $f(z)=z^rP(x)$ with $P$ real and of degree at most $r$. Requiring $\operatorname{Re}P(x)=0$ at the $r$ representatives leaves a nonzero solution. If it vanished at all representatives, conjugation would give more than $r$ roots. Thus at least one value of $P(x)$ is nonzero and purely imaginary. Each quartet contributes $\operatorname{Re}(P(x)^2)/K$, and the sum is strictly negative.
+
+If all representatives are real and some $x_*\notin[-1,1]$, take a polynomial $Q$ of degree $r-1$ vanishing at the other representatives and set $f(z)=z^r(z-z^{-1})Q(x)$. Each term is $-4(x^2-1)Q(x)^2$, with a negative contribution at $x_*$ and zero elsewhere. In the remaining case all $x$ lie in $[-1,1]$, so the two roots of $z^2-2xz+1=0$ lie on the unit circle.
+
+The common-displacement example above gives $T_{2K-1}=I$. Adding lag $2K$ makes the quadratic form on the unit vector $(e_0+e_{2K})/\sqrt2$ equal to $1-\cosh(2K\eta)$, attaining the uniform $2K$ bound. In this example matrix positivity fails at lag $2K$, while the first negative scalar Li reading occurs at $4K$.
+
+When the actual phase differs from its calibrated value $\theta_j$ by $\Delta_j$, the same vector gives
+
+$$
+1+m_{2K}=1-\frac1K\sum_j\cos(2K\Delta_j)\cosh(2K\eta_j).
+$$
+
+Suppose the phase errors independently satisfy $|2K\Delta_j|\le q_j\le\pi/2$ and the model admits every preparation in those intervals. The largest quadratic form occurs at the edges of the intervals and replaces each cosine by $\cos q_j$. If the last moment is measured within $\varepsilon$, a recorded form below $-\varepsilon$ certifies negativity. At small offsets the leading term is $2K\sum_j(\Delta_j^2-\eta_j^2)$. Phase drift and radial displacement compete at the same order.
+
+The inverse map is $\rho=1/(1-z)$. For $z=e^\eta e^{i\theta}$ the half-plane offset and height are
+
+$$
+\operatorname{Re}\rho-\tfrac12=-\frac{\sinh\eta}{2(\cosh\eta-\cos\theta)},\qquad
+\operatorname{Im}\rho=\frac{\sin\theta}{2(\cosh\eta-\cos\theta)}.
+$$
+
+The points lie in the open strip if $\cos\theta<e^{-|\eta|}$. Taking $\eta=\alpha(\pi/(2K))^2$ with fixed $0<\alpha<1/2$ gives this condition. At the smallest phase the offset magnitude tends to $\alpha$ and the height is asymptotic to $2K/\pi$. The exact equality of the early finite readings therefore persists at a fixed nonzero limiting offset in this synthetic comparison.
+
+With the same phases calibrated in advance and separate small displacements $\eta_j$, only $K$ specified readings are needed to recover the squared displacements $u_j=\eta_j^2$. Use frequencies $\nu_0=2K$ and $\nu_i=i$ for $1\le i<K$. Let $U$ be the orthogonal cosine matrix with row zero constant $1/\sqrt K$ and entries $\sqrt{2/K}\cos(i\theta_j)$ in the other rows. Since $\cos(2K\theta_j)=-1$, the $2K$th Li residual supplies the constant row. After dividing each residual by $-2\nu_i^2$, applying the row normalization and reversing the sign of the constant row, the data are
+
+$$
+F_i(u)=\sum_j U_{ij}\frac{2(\cosh(\nu_i\sqrt{u_j})-1)}{\nu_i^2}.
+$$
+
+The leading term in $U^{\mathsf T}F(u)$ is $u$. The term of degree $m\ge2$ is $2U^{\mathsf T}\operatorname{diag}(\nu_i^{2m-2})Uu^{\circ m}/(2m)!$. Thus on $0\le u_j\le M$ the Euclidean Lipschitz constant of the remainder $R(u)=U^{\mathsf T}F(u)-u$ is at most $\sinh z/z-1$ for $z=2K\sqrt M$. At $z\le1$ this gives the lower Lipschitz bound $2-\sinh1$ on the normalized data map. For an open-strip comparison, choose the upper bounds of the closed estimation box so that $\cos\theta_j<e^{-\eta_j}$ holds throughout.
+
+If the calibrated unit baseline is known and each raw Li reading has error at most $\varepsilon$, normalization gives a Euclidean error bound
+
+$$
+\varepsilon\left[\frac1{64K^5}+\frac1{2K}\sum_{n=1}^{K-1}\frac1{n^4}\right]^{1/2}.
+$$
+
+For normalized data $y$, iterate $v\mapsto\Pi(U^{\mathsf T}y-R(v))$, where $\Pi$ projects onto the admitted box. Projection is nonexpansive and the map is a contraction. Its squared-displacement error is bounded by the normalized data error divided by $2-\sinh1$. Taking square roots gives coordinatewise radial error bounds. Fewer than $K$ continuous real readings cannot identify arbitrary displacements on an open $K$-dimensional box by invariance of domain. A common radial displacement is exactly invisible to the first $K-1$ selected frequencies, which explains the role of the $2K$th one.
+
 ---
 
 ## 31.9.3 Fourfold Duality Table, Epistemological Boundaries, and Off-Line Tearing Quantitative Audit {#sec-ch31-9-3}
 
-We consolidate the minimal circular-arc equatorial spectral seesaw model, the four-row duality and counterfactual failure table, the external formalization and classical literature boundaries, and the exact rational quantitative audit:
+We consolidate the minimal circular-arc equatorial spectral seesaw model, the four-row duality and counterfactual failure table, the frozen theorems and the scope of the classical literature, and the exact rational quantitative audit:
 
 ::: {.definition #def-ch31-arc-body-riemann-seesaw-duality title="Minimal Circular-Arc Spacetime Body and Riemann Equatorial Spectral Seesaw Model (MODEL)"}
 On the ternion sphere $\mathbb{T}_3 \cong S^3(1)$ and primordial minimal circular-arc spacetime body $\mathcal{B}_\Omega$, define the **Equatorial Self-Dual Spectral Conservation and Seesaw Model** (`MODEL`) $\mathfrak{S}_{\mathrm{ARC\text{-}RH}} = \bigl(\mathcal{B}_\Omega,\; \{0, \frac{1}{2}, 1\},\; k_{\mathrm{ramp}},\; \det\mathbf{G},\; \mathcal{E}_{\mathrm{total}}(m; x)\bigr)$:
@@ -234,8 +381,8 @@ The table below synthesizes $\mathcal{B}_\Omega$ geometry, Riemann critical-line
 | **3. Optimal Step Count & `1/2` Origin** | Jensen convexity minimizes cumulative sagitta of an $m$-arc chain at equal step angles | $m$-step $\theta$-lift seesaw: entry error $\frac{x}{m}$ plus denominator tax $m$ locks $2x^{1/2}$ at $m_* \asymp x^{1/2}$ | Polar tangent blowup ($m \ll \sqrt{x}$) or mid-chain prime-denominator explosion ($m \gg \sqrt{x}$) |
 | **4. Isotropic Spectral Polishing** | Hurwitz / LPS prime rotors (`hurwitz_core_unit`, `lps_hecke_traces`) weave a crease-free spindle | Dirichlet GRH enforces uniform $O(X^{-1/2}\ln(qX))$ square-root cancellation across all coprime residue classes $\pi(X; q, a)/X$ | Directional prime clumping and residual $90^\circ$ flat causal-diamond creases erupt |
 
-::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="External Formalization Credentials, Analytic & Automorphic Literature, and Open Frontiers (Literature / OPEN)"}
-Enforcing our epistemological contract, we partition external formalization facts, classical literature, and open problems explicitly:
+::: {.remark #rem-ch31-alpoge-landau-seesaw-literature title="Frozen RH and Dirichlet GRH, Analytic & Automorphic Literature, and Open Frontiers (Literature / OPEN)"}
+Enforcing our epistemological contract, we partition frozen theorems, classical literature, and open problems explicitly:
 
 1. **Classical Analytic, Determinant, and Automorphic Seesaw Literature (`Literature`, not formalized in our lockfile beyond [@thm-ch31-arc-rh-omega-axiom-free-anchors]–[@thm-ch31-arc-rh-critical-adelic-explicit-anchors])**: The completed $\xi(s)$ functional equation and critical-line conjecture originate in B. Riemann (1859); the one-sided real-axis singularity lemma for Dirichlet series with nonnegative coefficients is due to E. Landau (*Math. Ann.* **61**, 527–550, 1905); the positive-definite Gram determinant norm-product bound is due to J. Hadamard (*Bull. Sci. Math.* **17**, 240–246, 1893); seesaw dual reductive pairs for $\theta$-lifts originate in S. S. Kudla (*Progr. Math.* **46**, 244–268, 1984); and compact quaternion Ramanujan prime-rotor graphs originate in A. Lubotzky, R. Phillips & P. Sarnak (*Combinatorica* **8**, 261–277, 1988).
 
