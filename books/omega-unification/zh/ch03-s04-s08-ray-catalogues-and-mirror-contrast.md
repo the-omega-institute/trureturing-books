@@ -414,6 +414,20 @@ $$
 
 [两间实验室各自选择截断高度，还能用同一个概率阈值吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-prime-four-independent-drift)
 
+<a id="mirror-native-two-delay-prime-four"></a>
+
+**同一组设置上的两个素数幂回声，能用不同观测切片分开吗？** `MODEL` 对历史 $|0,1\rangle$ 与 $|2,2\rangle$ 的等幅叠加，令第一枚探针的延迟为 $s$，第二枚为 $t$。两条历史的相位差为 $s\Gamma_0+t\Gamma_1-(s+t)\Gamma_2$。仍取单位可见度的两种制备，三个两两共享率均为 $1/4$，三者全共享比例分别为 $1/4$ 和零。记联合投影概率为 $P_+,P_0$。对于居中、宽度为一的带符号泊松零点谱，记 $x=M(s)$、$y=M(t)$、$z=M(s+t)$。由不同分组间独立抽取得
+$$
+ A(s,t)=8(P_+-P_0)=1-x^2-y^2-z^2+2xyz.
+$$
+按全共享、仅 $01$ 共享、仅 $02$ 共享、仅 $12$ 共享、全独立排列，五种分组的对比分别为 $1,z^2,y^2,x^2,xyz$。同一表达式也是谱概率空间中 $1,e^{is\Gamma},e^{i(s+t)\Gamma}$ 的 Gram 行列式。[同轮联合投影](#mirror-native-three-mode-joint-phase)
+
+`ARGUED` 取完整零谱，令 $r=\log2$、$a=M(r)$、$b=M(2r)$、$J_2=\log2/(\sqrt2 Z)$、$J_4=\log2/(2Z)$。沿 $(s,t)=(r+u,r+u)$ 与 $(r+u,r-u)$，分别用 $D_+$、$D_-$ 表示 $u=0$ 处斜率的右限减左限。将标量自变量反向后，斜率跳跃的符号相同，故延迟 $r$ 所给的两项在两种切片上相等。总延迟 $s+t$ 在第一种切片上以速度二经过 $\log4$，在第二种切片上保持固定。因此
+$$
+ D_-=-4a(1-b)J_2,\qquad D_+-D_-=4(a^2-b)J_4.
+$$
+在 $r,2r$ 两处对前 $10142$ 对零点作区间求和，按前面的素数幂计算，以 $0.04614-Z_{10142}$ 控制每个延迟处遗漏的分子。得到 $-0.38255<a<-0.36856$、$-0.05208<b<-0.04003$ 和 $5.28<D_+-D_-<6.00$。两条单独延迟均经过首个素数时，两种切片相减仍可分离总延迟产生的回声。[表值与谱尾误差界](#mirror-native-paired-heights-at-log-four)
+
 <a id="mirror-native-three-record-phase-mixtures"></a>
 
 [即使读到了三条路径的全部记录内积，仅凭一次接缝前后的路径测量，能断定是哪种机制产生了它们吗？](ch03-s04-s01-finite-signed-hopf-grid.md#finite-phase-native-three-record-phase-mixtures)
