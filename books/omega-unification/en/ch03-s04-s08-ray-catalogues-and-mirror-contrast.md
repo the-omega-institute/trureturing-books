@@ -819,6 +819,18 @@ For $k=2$, the uniform coordinate units $C=\{e_0,e_1,e_2,e_3\}$ and the uniform 
 
 This explains the negative scores in the [four-call population estimator](#mirror-native-unbiased-equal-rotation-rate). A nonnegative single-trial score unbiased for every population would vanish almost surely on each unequal input and would have to be positive with nonzero probability on two identities. Declaring equality whenever the score is positive would contradict the five-call bound.
 
+<a id="mirror-native-rh-spectral-gate-score"></a>
+
+**Can two harmonic readouts of a paired-zero clock test whether a phase path fits the native rotation overlaps?** `MODEL` Choose finitely many conjugate zero pairs on the critical line supplied by the [frozen classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis), with symmetric probability weights on their signed ordinates $\gamma$. Couple one path clock difference $s$ to the rotation angle $s\gamma$. Take the reference rotation to be identity. The tested rotation has left rotor $\cos(s\gamma/2)+i\sin(s\gamma/2)$ and right rotor identity. Draw the ordinate once per trial. Use the same rotor in two independently prepared singlet comparisons. The coupling and the sampling weights specify the experiment.
+
+`ARGUED` Write $M(s)=\mathbb E\cos(s\gamma)$. At fixed $\gamma$ the singlet return probability is $z=(1+\cos(s\gamma))/2$. The [signed score of two singlet returns](#mirror-native-unbiased-equal-rotation-rate) has conditional mean $P(z)=(4z^2-z)/3$. The double-angle formula gives
+$$
+m(s)=\mathbb E P(z)=\frac{2+3M(s)+M(2s)}6,\qquad P(z)=\frac43(z-1/8)^2-\frac1{48}.
+$$
+The three native Hurwitz overlap values $z=0,1/4,1$ contribute $0,0,1$, respectively. If the population mean is $m<0$, at least a fraction $-48m$ of the trials fall outside those three values. The coefficient is sharp. Use a single pair $\pm\gamma_0$ with $\gamma_0>0$ and set $s=\arccos(-3/4)/\gamma_0$. Every trial gives $z=1/8$ and the mean is $-1/48$. Mixing this setting with trials using a native rotor of overlap $z=0$ realizes equality in the fraction bound for every negative mean in the allowed range. An individual score can already be negative on native data. The test uses the population mean and concerns the compatibility of the specified phase coupling with the native overlap spectrum.
+
+If the second measurement redraws the ordinate independently with the same weights, sharing the draw increases the mean by $\frac43\operatorname{Var}(z)$. Both signs of a single pair give the same $z$, so the two sampling schemes agree in that example. The fraction bound is sharp as the population of rotations varies. Attainability for a fixed catalogue and delay depends on the available overlaps. For instance, $q=1/2+i\sqrt3/2$ lies outside the discrete group and still has $z=1/4$. The two harmonics may also be measured at two separate delay settings with identical weights. The single-pair example defines its ideal delay using the exact ordinate.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
