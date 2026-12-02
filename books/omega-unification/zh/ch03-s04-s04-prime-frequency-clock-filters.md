@@ -353,6 +353,78 @@ $$
 `OPEN` 能否沿用这套居中高斯抽样和带标签的平方读头，用有限原生门字使两种制备的对应臂仍有相同边缘，各自的平方差均值都落在上述误差预算内，且每次试验都具有经认证的同一总钟时？这需要门址抽样、端姿、定向标架和从弧长到读钟的标定。[双轴与同边缘时钟问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
 :::
 
+::: {.example #ex-ou-three-axis-gaussian-counts title="高斯零点窗中的三轴计数"}
+`MODEL` 保持上例的高斯权，改用三只带符号的坐标轴探针。按解析重数 $n_\gamma$ 给每个正纵坐标 $\gamma$ 权重 $n_\gamma e^{-\gamma^2/128}$，归一化后抽取。取 $a=(\log 2)/2$、$b=(\log 3)/2$，在固定右手标架中先主动绕 $x$ 轴转 $a\gamma$，再绕 $y$ 轴转 $b\gamma$。每组分别沿 $e_x,e_y,e_z$ 制备三个探针，各用原入射方向分析。对单位纯虚四元数方向 $n,u$，规定通过概率为 $\kappa(n,u)=(1+n\cdot u)/2$。这组实角读数采用有向的实四元数比较核。经典 RH 提供临界线上的零点位置。[@thm-ou-ch03-imported-rh] · [实四元数比较核](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L72)
+
+在共用制备 $P$ 中，三只探针共用一个纵坐标。在重抽制备 $Q$ 中，每只探针独立从同一纵坐标律抽取一次，并用自己的纵坐标驱动两段旋转。给定所有抽到的高度后，三次点击独立。每组提交三位的通过数 $K$、全通过指示量，或奇数指示量。同一种制备贯穿所有独立组，先验各半。
+
+`CERT` 使最优平均误判率不超过 $5\%$ 的最少组数如下。Haar 栏在每次抽取时以一对独立均匀的圆周相位替代一个纵坐标所给的两角，组内仍按上述规则复用或重抽整对相位。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+
+| 每组保留的报告 | 高斯零点窗 | 双角乘积 Haar |
+| --- | ---: | ---: |
+| 完整计数 $K$ | 17,578 | 169 |
+| 全通过指示量 | 37,562 | 1,336 |
+| 奇偶 | 79,561 | 169 |
+
+高斯窗里，$K=0$ 较支持共用制备，$K=2$ 较支持重抽制备。两格同为偶数，合并它们已经改变单组的最优判定。Haar 栏中，见到奇数或偶数就已确定该格的似然比。
+
+`ARGUED` 写 $x=\cos(a\gamma)$、$y=\cos(b\gamma)$。矩阵 $R_y(b\gamma)R_x(a\gamma)$ 的对角元是 $(y,x,xy)$。第一只探针在第一段保持原轴，第二段留一个余弦因子。第二只探针在第一段留一个余弦因子，第二段保留它在 $e_y$ 上的投影。第三只探针在两段中各留一个余弦因子。故有向点击 $S_i=2B_i-1$ 的条件均值依次为 $y,x,xy$，其中 $B_i$ 为通过位。交换两次旋转保留这三个对角元，角次序和路径须用别的探针读取。在半转例中，端点 $+k,-k$ 在 `RayEquiv` 下合并，以 $e_z$ 分析时的有向比较概率分别为 $1,0$。[半转例的四种端姿](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+
+令 $\phi(t)=\mathbb E\cos(t\gamma)$，$A=\phi(a)$、$B=\phi(b)$、$C=[\phi(a+b)+\phi(a-b)]/2$。两律的有向点击均值之和都是 $s=A+B+C$。设 $u=\sum_{i<j}\mathbb E(S_iS_j)$，$d=\mathbb E(S_1S_2S_3)$。共用时，$u$ 来自 $xy+xy^2+x^2y$，$d$ 来自 $x^2y^2$。积化和差给出
+
+$$
+\begin{aligned}
+u_P &= C+(A+B)/2+
+ [\phi(2a+b)+\phi(2a-b)+\phi(a+2b)+\phi(a-2b)]/4,\\
+d_P &= [1+\phi(2a)+\phi(2b)+(\phi(2(a+b))+\phi(2(a-b)))/2]/4,\\
+u_Q &= AB+(A+B)C,\qquad d_Q=ABC .
+\end{aligned}
+$$
+
+给定高度后乘开三个 Bernoulli 生成因子，再取平均，得到 $8\mathbb E z^K=(1+z)^3+s(z-1)(1+z)^2+u(z-1)^2(1+z)+d(z-1)^3$。因此 $K=0,1,2,3$ 的概率依次为
+
+$$
+\tfrac18(1-s+u-d,\ 3-s-u+3d,\ 3+s-u-3d,\ 1+s+u+d).
+$$
+
+奇数率为 $(1+d)/2$，只读三阶矩。完整计数还用到 $u$，其中包含四个混合频率 $2a\pm b,a\pm 2b$。若纵坐标律集中在一点，两律对每个有标签位串的概率都相同，任意组数的最优平均误判率都是 $1/2$。
+
+在乘积 Haar 下，两种制备的每个单轴和任意两轴的有向矩皆为零，$d_P=1/4$、$d_Q=0$。四格分别为 $(3,15,9,5)/32$ 和 $(4,12,12,4)/32$，似然比在同一奇偶类内相同。奇数率为 $5/8,1/2$，全通过率为 $5/32,1/8$。由实际零点得到这一 Haar 比照时，按重数等权抽取 $0<\gamma\le T$ 后令 $T\to\infty$。唯一分解保证 $ma+nb\ne0$ 对每个非零整数对 $(m,n)$ 成立，固定频率 Landau 和与 Weyl 判据遂给出双角等分布。固定高斯窗则逐频取实际谱的加权均值。[固定频率 Landau 和](appendix-c.md#尖截断的陆道和)
+
+`CERT` 在这个高斯窗中，共用制备 $P$ 的前两轴有向点击协方差为 $C-AB\approx0.0114640582745633$，独立重抽制备 $Q$ 的该协方差为零。下表每格的误差小于 $2\times10^{-18}$。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+
+| 制备 | $K=0$ | $K=1$ | $K=2$ | $K=3$ |
+| --- | ---: | ---: | ---: | ---: |
+| 共用 $P$ | 0.084772031665472205 | 0.319660123176474596 | 0.408753404702090602 | 0.186814440455962597 |
+| 重抽 $Q$ | 0.081117231094508716 | 0.320399290051266640 | 0.418239472665396980 | 0.180244006188827664 |
+
+`ARGUED` 任取一种报告，记两种制备的格概率为 $p_j,q_j$。在 $m$ 组中，每个格分别出现 $n_j$ 次时，选似然较大的一律。误判率是两种观测质量逐项取小再求和，各乘相同先验，故为
+
+$$
+E_m=\tfrac12\sum_{\sum_j n_j=m}\frac{m!}{\prod_j n_j!}
+    \min\left(\prod_j p_j^{n_j},\prod_j q_j^{n_j}\right).
+$$
+
+可以忽略最后一组，故 $E_m$ 随 $m$ 非增。完整计数先固定 $K=0,3$ 的出现数 $i,j$。在 $P$ 下，余下 $m-i-j$ 组中 $K=1$ 的次数服从参数 $p_1/(p_1+p_2)$ 的二项律，$Q$ 下同理。对数似然比关于该次数是线性的，可对两律分别求判错的一侧二项尾。全通过和奇偶各直接用两格求和。若两种制备的单组报告律在总变差内各偏离至多 $\delta$，则乘积耦合和有界损失给出最优风险的偏差至多 $m\delta$。
+
+`CERT` 表中高斯窗的三个最少组数，在前一组及该组的风险中心依次为 $(0.0500042667934,0.0499994411656)$、$(0.0500009605023,0.0499971745943)$、$(0.0500008415630,0.0499993745542)$，每项半宽可取 $10^{-7}$。完整计数保留 $981\le i\le1935$、$2547\le j\le3905$。每条条件二项尾保留在均值的下取整两侧各 $470$ 步内的整数。边缘与条件二项尾的 Hoeffding 界合计给出不足 $2\times10^{-10}$ 的遗漏风险，区间运算同时核对了全部用到的似然分界取整。Haar 的奇偶与全通过两对相邻风险分别为 $(0.050296794389,0.049982730732)$ 和 $(0.050014714399,0.049900402426)$，各取半宽 $10^{-11}$。[区间证书程序](../assets/three-axis-gaussian-count-certificate.py)
+
+`ARGUED / CERT` 复算时用 D.9 的 $Z_0(t)$ 作 $W(t)$，以 $W(t)/W(0)$ 归一化十二个频率。对偶测试 $h_t(u)=e^{-u^2/128}\cos(tu)$，文献的吉南–韦伊公式给出
+
+$$
+\begin{aligned}
+2W(t)&=2e^{1/512}\cosh(t/2)
+ +\frac1\pi\int_0^\infty h_t(u)[\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du\\
+ &\quad-\sum_{n=p^k\ge2}\frac{\log p}{\sqrt n}
+       [L(t-\log n)+L(t+\log n)],\qquad L(z)=\frac{8e^{-32z^2}}{\sqrt{2\pi}} .
+\end{aligned}
+$$
+
+素数幂保留到 $404$。余项有 $\ell=\log n>6$、$|t|<1.8$，故 $32(\ell-|t|)^2>16\ell+450$。用 $\log n\le\sqrt n$ 放大权重，再用 $\sum_{n>404}n^{-16}\le\int_{404}^{\infty}x^{-16}\,dx$，双侧素数尾小于 $10^{-200}$。在 $[0,96]$ 上用步长 $1/64$ 的梯形和。沿用 D.9 的 digamma 条带界，乘入 $\cos(tu)$ 后两侧边界积分之和仍小于 $10^{10}$，无限网格误差至多 $10^{10}/(e^{32\pi}-1)$。实轴余节点及末节点半权由 $(14+u)e^{-u^2/128}$ 的尾积分与首项界定。每项 $W(t)$ 扩大 $10^{-21}$ 足以覆盖这些误差，$W(0)\approx0.250113858767854421352$。冻结的紧支撑显式公式要求两个收敛输入，积分 Mangoldt 接口要求 $y>0$。此处高斯代入使用文献公式。[D.9 的归一化与条带界](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments) · [Carneiro、Chandee 和 Milinovich（2013），引理 5](https://arxiv.org/abs/1309.1526v1) · [紧支撑接口](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138) · [积分 Mangoldt 接口](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280)
+
+用 Python 和 python-flint 0.9.0 运行 `three-axis-gaussian-count-certificate.py`。程序另从光谱端直接展开八个有标签事件。第 $14,15$ 枚正零点夹住 $T=64$，而 $\gamma^2e^{-\gamma^2/128}$ 在 $\gamma\ge64$ 递减。用 $1/\gamma^2$ 求和上界乘 $T^2e^{-T^2/128}$，未归一化的高斯尾权小于 $4.60\times10^{-13}$。这个独立包围覆盖表中每格，较窄的区间来自素数侧。三次点击的联合律和组间独立都是制备条件。原生门的有向平均值标定只约束一阶读数，实现这里的试验还需标定联合点击和同一钟时。[证书程序](../assets/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent、Platt 和 Trudgian，引理 1 与例 1](https://doi.org/10.1090/mcom/3652) · [原生门的一阶标定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+:::
+
 回到上文抹去中心标签的四因子接受律，取有符号零点纵坐标 $X=\gamma$，两臂增益为 $a=b=\omega/2$。无偏移径向探针 $v=n=e_z$ 的共享减独立平方均值差 $S_{00}$ 是 $\cos(\omega X)$ 方差的四分之一，只用到前两阶时钟谐波的实部。代入上文同一接受律的正交回路界，得到 $0.1239949994<S_{00}<0.1240050006$。固定接受归一化，只去掉 $\log 2$ 项，完整读数减去去项后的读数介于 $-0.001005$ 和 $-0.000995$ 之间。附录还给出仅由谐波模长推出的四组探针最大绝对差的下界。 [径向区间与四组读轴](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
 **有限个余弦读数能把短时方差定到多准？** `MODEL` 沿用右手标架、先绕 $x$ 后绕 $y$ 的顺序和两种同边缘制备。两臂都用转角增益 $t$，以 $e_y$ 入射，沿有向轴 $e_x$ 分析。分析轴换号也会使单次投影换号，因此探针保留轴的方向标记。选中的矩阵元为 $\sin(tG_2)\sin(tG_1)$。于是，共用减独立的平均投影差为 $\operatorname{Var}(\sin(tG))$（`ARGUED`）。若 $\mathbb E G^2<\infty$，除以 $t^2$ 后趋于 $\operatorname{Var}(G)$。若另有 $\mathbb E G^4\le M_4$，这个商与方差相差至多 $2M_4t^2/3$。

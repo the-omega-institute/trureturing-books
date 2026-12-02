@@ -81,6 +81,7 @@
     - [小弧次序与素数时钟读数](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
   - [D.8 完整 64 门词的逐词频率](ch03-s04-s16-individual-gate-word-frequencies.md)
     - [D.8.1 从相符记录辨认共用高度](appendix-d-agreement-counts-and-height-reuse.md)
+    - [D.8.2 十二条原生射线的径向图与三端正交](appendix-d-native-radial-three-terminals.md)
   - [原生门词中的带标记素数频率](appendix-d-marked-native-words.md)
   - [D.9 谱截断与三时刻路径记忆](appendix-a-window-cutoffs-and-path-memory.md)
   - [临界谱带宽上的素数幂权重](appendix-a-prime-weights-at-critical-bandwidth.md)

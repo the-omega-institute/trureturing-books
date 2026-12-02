@@ -81,6 +81,7 @@
     - [Small-Arc Order and Prime Clock Readouts](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md)
   - [D.8 Frequencies of Individual 64-Gate Words](ch03-s04-s16-individual-gate-word-frequencies.md)
     - [D.8.1 Inferring Height Reuse from Agreement Records](appendix-d-agreement-counts-and-height-reuse.md)
+    - [D.8.2 Radial Graphs and Three-Terminal Orthogonality on the Twelve Native Rays](appendix-d-native-radial-three-terminals.md)
   - [Marked Prime Frequencies in Native Gate Words](appendix-d-marked-native-words.md)
   - [D.9 Spectral Cutoffs and Three-Time Path Memory](appendix-a-window-cutoffs-and-path-memory.md)
   - [Prime-power weights at critical spectral bandwidth](appendix-a-prime-weights-at-critical-bandwidth.md)

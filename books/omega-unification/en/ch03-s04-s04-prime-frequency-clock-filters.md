@@ -353,6 +353,78 @@ Download both certificate programs into the same directory. With Python and pyth
 `OPEN` With the same centered Gaussian sampling and labeled squared analyzers, can finite native gate words match the arm marginals across preparations, reproduce each preparation's mean contrast within the stated error budget, and realize a certified common total clock duration on every trial? This requires gate-address sampling, endpoint attitudes, an oriented frame, and a calibration from arc length to elapsed time. [Two-axis clock problem with common marginals](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
 :::
 
+::: {.example #ex-ou-three-axis-gaussian-counts title="Counting three directed clicks in a Gaussian zero window"}
+`MODEL` Keep the preceding Gaussian weights and prepare three probes along the coordinate axes. Give each positive ordinate $\gamma$ weight $n_\gamma e^{-\gamma^2/128}$, with analytic multiplicity $n_\gamma$, and normalize before drawing. Set $a=(\log 2)/2$ and $b=(\log 3)/2$. In a fixed right-handed frame, turn first about the $x$ axis by $a\gamma$ and then about the $y$ axis by $b\gamma$, using active rotations. Prepare one probe along each of $e_x,e_y,e_z$ and analyze each along its own initial direction. For unit pure imaginary quaternion directions $n,u$, prescribe a pass probability $\kappa(n,u)=(1+n\cdot u)/2$. The experiment uses this directed real quaternion comparison. Classical RH supplies the critical-line locations. [@thm-ou-ch03-imported-rh] · [Real quaternion comparison kernel](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Quantum/AURICOmega/QuaternionComparisonModel.lean#L72)
+
+In the shared preparation $P$, the three probes use the same ordinate. In the redraw preparation $Q$, each probe draws independently from the same ordinate law and uses its own draw for both turns. Conditional on all the drawn heights, the three clicks are independent. Each group reports the pass count $K$ out of three, the indicator that all three pass, or the indicator that the count is odd. A single preparation applies throughout the independent groups, with equal prior probabilities for the two preparations.
+
+`CERT` The table gives the fewest groups needed to bring the optimal average error to $5\%$ or less. The Haar column replaces the two angles supplied by a draw with two independent uniform circle phases. Sharing and redrawing still apply to whole phase pairs. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
+
+| Report retained per group | Gaussian zero window | Product Haar phases |
+| --- | ---: | ---: |
+| Full count $K$ | 17,578 | 169 |
+| All-pass indicator | 37,562 | 1,336 |
+| Parity | 79,561 | 169 |
+
+In the Gaussian window, $K=0$ favors the shared preparation and $K=2$ favors the redraw. Both counts are even, so merging them already changes the optimal decision for a single group. In the Haar column the likelihood ratio is fixed as soon as the parity is known.
+
+`ARGUED` Write $x=\cos(a\gamma)$ and $y=\cos(b\gamma)$. The diagonal of $R_y(b\gamma)R_x(a\gamma)$ is $(y,x,xy)$. The first probe stays on its axis through the first turn and picks up a cosine in the second. The second probe picks up a cosine in the first turn and keeps its projection on $e_y$ in the second. The third probe picks up a cosine in each turn. Thus the conditional means of the signed clicks $S_i=2B_i-1$ are $y,x,xy$, where $B_i$ is the pass bit. Swapping the turns preserves the three diagonal entries, so determining turn order or path calls for other probes. In the half-turn example, the endpoints $+k,-k$ belong to one `RayEquiv` class, and the directed comparison along $e_z$ gives pass probabilities $1,0$, respectively. [Four endpoints in the half-turn example](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
+
+Let $\phi(t)=\mathbb E\cos(t\gamma)$, $A=\phi(a)$, $B=\phi(b)$ and $C=[\phi(a+b)+\phi(a-b)]/2$. The sum of the signed click means is $s=A+B+C$ under either law. Write $u=\sum_{i<j}\mathbb E(S_iS_j)$ and $d=\mathbb E(S_1S_2S_3)$. When the draw is shared, $u$ comes from $xy+xy^2+x^2y$ and $d$ from $x^2y^2$. The cosine product identities give
+
+$$
+\begin{aligned}
+u_P &= C+(A+B)/2+
+ [\phi(2a+b)+\phi(2a-b)+\phi(a+2b)+\phi(a-2b)]/4,\\
+d_P &= [1+\phi(2a)+\phi(2b)+(\phi(2(a+b))+\phi(2(a-b)))/2]/4,\\
+u_Q &= AB+(A+B)C,\qquad d_Q=ABC .
+\end{aligned}
+$$
+
+Multiply the three Bernoulli generating factors conditional on the heights and average to obtain $8\mathbb E z^K=(1+z)^3+s(z-1)(1+z)^2+u(z-1)^2(1+z)+d(z-1)^3$. The probabilities for $K=0,1,2,3$, in order, are
+
+$$
+\tfrac18(1-s+u-d,\ 3-s-u+3d,\ 3+s-u-3d,\ 1+s+u+d).
+$$
+
+The odd probability $(1+d)/2$ uses only the third moment. The full count also uses $u$, including the four mixed frequencies $2a\pm b,a\pm 2b$. For a law concentrated at a single ordinate, both preparations give the same probability to each labeled bit string, and the optimal average error is $1/2$ for any number of groups.
+
+For product Haar phases, the signed moments for any one or two distinct axes vanish in both preparations, with $d_P=1/4$ and $d_Q=0$. The four cells are $(3,15,9,5)/32$ and $(4,12,12,4)/32$, so the likelihood ratio is constant within each parity class. The odd probabilities are $5/8,1/2$, and the all-pass probabilities are $5/32,1/8$. To obtain the Haar comparison from actual zeros, draw uniformly by multiplicity from $0<\gamma\le T$ and let $T\to\infty$. Unique factorization gives $ma+nb\ne0$ for every nonzero integer pair $(m,n)$, so the fixed-frequency Landau sum and Weyl's criterion give joint equidistribution. The fixed Gaussian window uses the weighted spectral mean at each frequency. [Fixed-frequency Landau sum](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff)
+
+`CERT` In this Gaussian window the signed clicks on the first two axes have covariance $C-AB\approx0.0114640582745633$ under the shared preparation $P$ and zero covariance under the independent redraw preparation $Q$. Each cell below has absolute error less than $2\times10^{-18}$. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
+
+| Preparation | $K=0$ | $K=1$ | $K=2$ | $K=3$ |
+| --- | ---: | ---: | ---: | ---: |
+| Shared $P$ | 0.084772031665472205 | 0.319660123176474596 | 0.408753404702090602 | 0.186814440455962597 |
+| Redraw $Q$ | 0.081117231094508716 | 0.320399290051266640 | 0.418239472665396980 | 0.180244006188827664 |
+
+`ARGUED` For any one of the reports, call its cell probabilities $p_j,q_j$ under the two preparations. If cell $j$ appears $n_j$ times in $m$ groups, pick the preparation with greater likelihood. The smaller of the two observation masses contributes to the error, multiplied by the common prior. Summing gives
+
+$$
+E_m=\tfrac12\sum_{\sum_j n_j=m}\frac{m!}{\prod_j n_j!}
+    \min\left(\prod_j p_j^{n_j},\prod_j q_j^{n_j}\right).
+$$
+
+One can ignore the last group, so $E_m$ is nonincreasing in $m$. For the full count, fix the numbers $i,j$ of $K=0,3$ reports. Of the remaining $m-i-j$ groups, the number reporting $K=1$ is binomial with parameter $p_1/(p_1+p_2)$ under $P$, and with the corresponding parameter under $Q$. The log likelihood ratio is linear in this number, so each law contributes a one-sided binomial tail. All-pass and parity each use a two-cell sum directly. If the one-group report law under each preparation changes by total variation at most $\delta$, coupling the independent groups bounds the change in optimal risk by $m\delta$.
+
+`CERT` At one group below and at each Gaussian minimum, the risk centers in table order are $(0.0500042667934,0.0499994411656)$, $(0.0500009605023,0.0499971745943)$ and $(0.0500008415630,0.0499993745542)$, each with half-width $10^{-7}$. For the full count, retain $981\le i\le1935$ and $2547\le j\le3905$. In each conditional binomial tail, retain the integers within $470$ steps of the floor of its mean. Hoeffding bounds for the marginal and conditional binomials give a combined omitted risk below $2\times10^{-10}$. Interval arithmetic verifies the integer cutoffs of all likelihood boundaries used in the sum. The adjacent Haar risks for parity and all-pass are $(0.050296794389,0.049982730732)$ and $(0.050014714399,0.049900402426)$, each with half-width $10^{-11}$. [Interval certificate program](../assets/three-axis-gaussian-count-certificate.py)
+
+`ARGUED / CERT` To reproduce the calculation, use $W(t)=Z_0(t)$ from D.9 and normalize the twelve frequencies by $\phi(t)=W(t)/W(0)$. For the even test $h_t(u)=e^{-u^2/128}\cos(tu)$, the literature's Guinand–Weil formula gives
+
+$$
+\begin{aligned}
+2W(t)&=2e^{1/512}\cosh(t/2)
+ +\frac1\pi\int_0^\infty h_t(u)[\operatorname{Re}\psi(1/4+iu/2)-\log\pi]\,du\\
+ &\quad-\sum_{n=p^k\ge2}\frac{\log p}{\sqrt n}
+       [L(t-\log n)+L(t+\log n)],\qquad L(z)=\frac{8e^{-32z^2}}{\sqrt{2\pi}} .
+\end{aligned}
+$$
+
+Keep prime powers through $404$. For the remainder, $\ell=\log n>6$ and $|t|<1.8$ give $32(\ell-|t|)^2>16\ell+450$. With $\log n\le\sqrt n$ and $\sum_{n>404}n^{-16}\le\int_{404}^{\infty}x^{-16}\,dx$, the two prime tails together contribute less than $10^{-200}$. Use the trapezoidal sum on $[0,96]$ with step $1/64$. The digamma strip bound from D.9 still gives a sum of the two boundary integrals below $10^{10}$ after inserting $\cos(tu)$, so the infinite-grid quadrature error is at most $10^{10}/(e^{32\pi}-1)$. Bound the remaining real nodes and the final half weight by the tail integral and first term of $(14+u)e^{-u^2/128}$. Enlarging each $W(t)$ by $10^{-21}$ covers these errors, and $W(0)\approx0.250113858767854421352$. The frozen compact-support formula requires two convergence inputs, and the integrated Mangoldt interface requires $y>0$. The Gaussian substitution here uses the literature formula. [Normalization and strip bound in D.9](appendix-a-window-cutoffs-and-path-memory.md#ou-app-cosine-gaussian-moments) · [Carneiro, Chandee and Milinovich (2013), Lemma 5](https://arxiv.org/abs/1309.1526v1) · [Compact-support interface](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/ZetaBridge/ClassicExplicitFormula.lean#L138) · [Integrated Mangoldt interface](https://github.com/the-omega-institute/trureturing/blob/5e6df37e302b2f81b15b018557359a9284e46ae4/D5/S3/Weil/Mertens/IntegratedExplicit/WholeFormula.lean#L280)
+
+Run `three-axis-gaussian-count-certificate.py` with Python and python-flint 0.9.0. The program independently expands all eight labeled events on the spectral side. Positive zero occurrences $14,15$ bracket $T=64$, and $\gamma^2e^{-\gamma^2/128}$ decreases for $\gamma\ge64$. Multiplying the $1/\gamma^2$ sum bound by $T^2e^{-T^2/128}$ gives an unnormalized Gaussian tail below $4.60\times10^{-13}$. This independent enclosure covers every cell in the table. The prime-side calculation gives the narrower intervals. The three-click joint law and independence between groups are preparation conditions. Calibration of a native gate's directed mean constrains first-order readings. Implementing this experiment also requires calibrated joint clicks and a common elapsed clock. [Certificate program](../assets/three-axis-gaussian-count-certificate.py) · [python-flint 0.9.0](https://pypi.org/project/python-flint/0.9.0/) · [Brent, Platt and Trudgian, Lemma 1 and Example 1](https://doi.org/10.1090/mcom/3652) · [Native first-moment calibration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7292589024)
+:::
+
 Return to the four-factor acceptance law with center labels erased. Set $X=\gamma$ with its sign retained and take equal gains $a=b=\omega/2$. For the unshifted radial probe $v=n=e_z$, the shared-minus-independent difference $S_{00}$ in mean squared projections is one quarter of the variance of $\cos(\omega X)$. It depends only on the real parts of the first two clock harmonics. The orthogonal-loop bound above gives $0.1239949994<S_{00}<0.1240050006$. At fixed acceptance normalization, the full value minus the value obtained by omitting just the $\log 2$ term lies between $-0.001005$ and $-0.000995$. The appendix also gives a lower bound on the largest absolute gap among the four preset probes using only the harmonic magnitudes. [Radial interval and four probe settings](appendix-a-transfer-spectrum.md#sec-ou-appa-squared-orthogonal-projections)
 
 **How accurately can finitely many cosine readings recover the short-time variance?** `MODEL` Keep the right-handed frame, the rotation order from $x$ to $y$, and the two preparations with a common marginal. Use angular gain $t$ on both arms, send in $e_y$, and analyze along the directed axis $e_x$. Reversing the analyzer reverses each projection, so the probe retains the orientation of the axis. The selected matrix entry is $\sin(tG_2)\sin(tG_1)$. The shared-minus-independent mean projection is therefore $\operatorname{Var}(\sin(tG))$ (`ARGUED`). Dividing by $t^2$ gives a limit of $\operatorname{Var}(G)$ if $\mathbb E G^2<\infty$. If also $\mathbb E G^4\le M_4$, the quotient differs from the variance by at most $2M_4t^2/3$.
