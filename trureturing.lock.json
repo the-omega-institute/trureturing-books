@@ -3,7 +3,7 @@
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
   "commit": "81ee92b7b475faa2fffc86046e9c4fc0242db1dd",
-  "pinned_at": "2026-12-02T20:43:32Z",
+  "pinned_at": "2026-12-02T21:15:21Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -34047,6 +34047,14 @@
       "statement_id": "sha256:f262dded0bf2fac41a898970a144096a53aeb9f1c2c0a2845ecbb04b29da9a3c",
       "line": 138,
       "signature": "theorem source_theta_gaussian_bound (x : ℝ) : 0 < sourceThetaKernel x ∧ sourceThetaKernel x ≤ (∑' n, thetaMajorant n) * Real.exp (-x ^ 2)"
+    },
+    "D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum": {
+      "module": "D5/S3/Zeros/Resolvent/XiNormalizedResolvent",
+      "name": "D5.S3.Zeros.Resolvent.XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum",
+      "kind": "theorem",
+      "statement_id": "sha256:3e5af304ae715b4617cae7bf8331549aac8549a1961a8d0395d151d078796f32",
+      "line": 311,
+      "signature": "theorem xi_reading_normalized_resolvent_hasSum (Z : D5.S3.Weil.ZeroSum.ZeroData) (s : ℂ) (hs : D5.S3.Zeros.CompletedZeta.xiReading s ≠ 0) : HasSum (fun n : ℕ => (Z.multiplicity n : ℂ) * (1 / (s - Z.zero n) + 1 / Z.zero n)) (logDeriv D5.S3.Zeros.CompletedZeta.xiReading s - logDeriv D5.S3.Zeros.CompletedZeta.xiReading 0)"
     },
     "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization.FixedLineLocalization": {
       "module": "D5/S3/Zeros/SymmetricPolynomial/FullSymmetryNonlocalization",
