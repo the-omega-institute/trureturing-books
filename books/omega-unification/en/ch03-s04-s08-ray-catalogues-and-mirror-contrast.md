@@ -935,6 +935,19 @@ The octant loop first forces integer $t$ congruent to zero or one modulo four. I
 
 For $t\equiv0\pmod4$ the quaternion subgroup $Q_8$ maps to the identity. Then $h$ and $uhu^{-1}$ have the same image for each $u\in Q_8$, while $(uhu^{-1})^t=uh^tu^{-1}$. Thus $h^t$ commutes with $Q_8$ and lies in $\{\pm1\}$. Taking the order-six element $h=(1+i+j+k)/2$ gives $3\mid t$. For $t\equiv1\pmod4$ the homomorphism fixes $Q_8$. Now $h^t$ and $h$ induce the same conjugation on $Q_8$, so $h^{t-1}\in\{\pm1\}$ and $3\mid(t-1)$. Conversely every element order in $G$ divides twelve. The two displayed classes reproduce the transports at $t=0$ or $t=1$ on every native edge. Thus at $t=12$ all native spin loops close trivially even though the continuum connection has nonzero curvature.
 
+<a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
+
+**Between a fresh zero at each cut and [one zero shared for the entire run](#mirror-arc-shared-zero-clock-clustered-cuts), can the effective observation strength be calibrated from the memory length?** `MODEL` Group the $n$ segments into blocks of a fixed size $m$ dividing $n$. Draw an independent full-spectrum zero ordinate for each block. Conditional on its ordinate, the triggers within a block are independent. Use $g_n=b/(n\log n)$ and make the same orthogonal coset mark on every trigger, ignoring its record. Observe the accepted address-projection branch on the three-coset space.
+
+`ARGUED` For $S_m$ a sum of $2m$ fair steps of size $\pm1/2$, the probability of at least one trigger in a block is $p_m=\mathbb E[1-F(g_n S_m)]$. At fixed $m$, the full-spectrum cusp and binomial law give
+$$
+n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
+\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
+$$
+For the second identity use symmetry of the binomial sum, express $j\binom{2m}{m+j}$ as a scaled difference of neighboring binomial coefficients, and telescope. The number of activated blocks in a full tick tends to a Poisson law of mean $\kappa_m=cb\binom{2m}{m}4^{-m}$, even as the mean number of all trigger signals tends to $cb/2$.
+
+Within an activated block, dropping the $O(m/n)$ gate evolution leaves just one dephasing operation $\mathcal D$, since $\mathcal D^2=\mathcal D$. Activation has probability $O(1/n)$, making the resulting error in the mean block operation $O(n^{-2})$ with constants depending on fixed $m$. Unmarked blocks apply the coherent gate for time $m/n$, so the continuous monitoring equation has strength precisely $\kappa_m$. Taking the subdivision limit for each fixed $m$ first, then increasing $m$, gives $\kappa_m\sim cb/\sqrt{\pi m}$. Longer persistence of the clock ordinate makes independently effective marks less frequent.
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)

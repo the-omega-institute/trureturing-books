@@ -935,6 +935,19 @@ $$
 
 若 $t\equiv0\pmod4$，四元子群 $Q_8$ 全映为恒等。于是 $h$ 和 $uhu^{-1}$ 对每个 $u\in Q_8$ 有相同的像，同时普通幂满足 $(uhu^{-1})^t=uh^tu^{-1}$。因此 $h^t$ 与 $Q_8$ 对易，只能是 $\pm1$。取六阶元 $h=(1+i+j+k)/2$ 得 $3\mid t$。若 $t\equiv1\pmod4$，同态在 $Q_8$ 上恒等，故 $h^t$ 与 $h$ 对 $Q_8$ 作相同共轭，得 $h^{t-1}\in\{\pm1\}$，于是 $3\mid(t-1)$。反过来，群中各元的阶都整除十二；上式的两类参数在原生边上逐条重现 $t=0$ 或 $t=1$ 的输运。这解释了为何 $t=12$ 时全部原生自旋闭路都平凡，而连续联络仍有曲率。
 
+<a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
+
+**每次都重新取零点与[整趟共用一个零点](#mirror-arc-shared-zero-clock-clustered-cuts)之间，可以直接按记忆长度标定吗？** `MODEL` 把 $n$ 个小拍分成长度相同的区块，每块有固定的 $m$ 个小拍，$m\mid n$。每块独立抽一次完整谱的零点纵坐标，块内给定它之后，各触发独立。取 $g_n=b/(n\log n)$，每次触发都在同一陪集基底上作正交标记，并忽略记录。观察三陪集空间中全部地址投影成功的分支。
+
+`ARGUED` 若 $S_m$ 是 $2m$ 个公平 $\pm1/2$ 变量之和，则一块至少触发一次的概率是 $p_m=\mathbb E[1-F(g_nS_m)]$。固定 $m$，用完整谱尖点和二项式给出
+$$
+n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
+\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
+$$
+后一式可将二项和按 $S_m$ 正负对称后，把 $j\binom{2m}{m+j}$ 写成两个相邻二项系数之差再求和。整拍中，有触发的区块数趋于均值为 $\kappa_m=cb\binom{2m}{m}4^{-m}$ 的泊松分布，尽管所有触发信号的总均值仍趋于 $cb/2$。
+
+区块内只要存在一次标记，忽略各步 $O(m/n)$ 的门演化后，所有标记合起来都等于一次对角投影 $\mathcal D$，因为 $\mathcal D^2=\mathcal D$。有标记区块的概率是 $O(1/n)$，因此这一近似对单块平均演化的误差为 $O(n^{-2})$，常数可依赖固定的 $m$。未标记区块按长度 $m/n$ 的相干门演化，从而连续观察方程中的强度正好是 $\kappa_m$。先对每个固定 $m$ 作细分极限，再令 $m$ 增加，有 $\kappa_m\sim cb/\sqrt{\pi m}$。同一零点留在观察者时钟中越久，独立起作用的记忆标记就越稀疏。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
