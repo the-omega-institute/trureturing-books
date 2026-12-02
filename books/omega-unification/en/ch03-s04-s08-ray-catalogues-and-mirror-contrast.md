@@ -679,6 +679,18 @@ d(\eta)=\frac{\sinh\eta-\eta}{\cosh\eta-1}.
 $$
 It increases strictly since the sign of its derivative is that of $\eta-2\tanh(\eta/2)>0$. On each of the two broken-route legs use $\eta=\log2$. Each takes three units of laboratory time with $a=1/2$. On the direct route use the unique rapidity satisfying $d(\eta_*)=2d(\log2)$. It lies between $\log4$ and $\log5$, so the moving time is below $5/3$. Spend the remainder at rest. At $T=6$ both clocks read $8\log2$. All proper acceleration magnitudes stay below $16/5$, velocities are continuous, and accelerations can change discontinuously at switches. The initial axis $j$ arrives at $i$ as $j$ and $-1$ respectively, now comparable in the same rest frame.
 
+<a id="mirror-quarter-equal-clock-thrust-threshold"></a>
+
+**How early can equal proper times be achieved if both routes obey the same thrust cap?** `MODEL` In the [rest-to-rest great-circle experiment](#mirror-quarter-rest-to-rest-gyro), bound the proper acceleration magnitude by $A>0$, travel forward a unit distance on each leg and allow waiting. Put $b=1+4/A$ and $w_A=1/\sqrt b$. For $0<w\le w_A$, let $w$ be the hyperbolic tangent of half the cruise rapidity. A unit leg accelerating at $A$, cruising, and braking at $A$ has laboratory duration and clock loss
+$$
+t(w)=\tfrac12(w^{-1}+bw),\qquad L(w)=bw-(b-1)\operatorname{atanh}w.
+$$
+Write $D=L(w_A)$ and let $w_*$ be the unique solution of $L(w_*)=D/2$ in $(0,w_A)$. The earliest equal-clock reunion is $T_*=w_*^{-1}+bw_*$. For example, at $A=1/2$ the fastest two-leg trip takes $6$ laboratory units. Matching the clock on the single leg requires at least approximately $9.52780$.
+
+`ARGUED` Parametrize a unit leg by arclength $x$. The rapidity obeys $|d\cosh\eta/dx|\le A$ and rest at both ends gives $\cosh\eta(x)\le1+A\min(x,1-x)$. Driving at this envelope minimizes moving time and maximizes clock loss, giving $\sqrt b$ and $D$. To minimize loss at prescribed duration set $g=1/v$. Moving time is $\int g\,dx$, and the loss is $\int h(g)\,dx$ with $h(g)=g-\sqrt{g^2-1}$ strictly convex and decreasing. For a positive multiplier $\lambda$, the pointwise minimum of $h(g)+\lambda g$ occurs at the larger of the reciprocal envelope speed and the constant reciprocal cruise speed. Choose the same multiplier for every leg so that motion uses all the allotted time. This achieves the global minimum. At cruise rapidity $\eta$ the ramps cover total length $2(\cosh\eta-1)/A$, taking laboratory time $2\sinh\eta/A$ and proper time $2\eta/A$. Adding the remaining cruise distance gives the displayed formulas.
+
+At total time $T\ge n\sqrt b$, the minimum clock loss for $n$ legs is $nL(w)$ with $t(w)=T/n$. The maximum is $nD$. Increasing $w$ continuously to $w_A$ and spending the saved time at rest realizes all intermediate losses. The two-leg minimum decreases strictly from $2D$ to zero and first meets the single-leg interval at $D$. At the threshold the single leg takes maximum loss with waiting, and the two legs use identical minimum-loss cruises. At later times both routes may add the same wait.
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [Three-station clock calibration and spectral drift](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [Static clock rates and tidal shear along a route](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [Orthogonal apertures, returns and transported directions](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
