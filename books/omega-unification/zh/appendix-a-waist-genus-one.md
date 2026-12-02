@@ -496,3 +496,65 @@ python3 books/omega-unification/replay/waist-four-three-elimination.py
 ~~~sh
 python3 books/omega-unification/replay/waist-four-three-rational-scan.py
 ~~~
+
+## 高度 15 的高斯素数对比 {#ou-waist-gaussian-early-contrast}
+
+采用八种代数同步对在共同早期曝光的两个固定起点钟读数，记 $\delta=C_1-C_2$。对既有的中心化高斯素数观测量
+$
+R_v(c)=-2\sum_{\gamma>0}m_\gamma e^{-v\gamma^2/2}\cos(c\gamma)
+$
+定义 $V_{v,H}(\delta)=R_{v,H}(\delta)-R_{v,H}(0)$，其中 $R_{v,H}$ 只保留 $0<\gamma\le H$。全和 $V_v$ 使用绝对收敛的高斯级数，收敛性由 $O(T\log(T+2))$ 的零点计数保证。共同纵坐标的弦差平方给出
+$
+V_{v,H}(\delta)=\sum_{0<\gamma\le H}m_\gamma e^{-v\gamma^2/2}
+       |e^{i\gamma C_1}-e^{i\gamma C_2}|^2 .
+$
+各项均非负。取 $v=1/64,\ H=15$，只用第一枚标记零点就有 $V_{v,15}(\delta)>e^{-225/128}q_*^2$，其中 $q_*=23395739136/6726183492925$ 是统一的早期弦差下界。对 $x=225/128$，指数级数的有理上界为 $\sum_{j=0}^6 x^j/j!+x^7/(7!(1-x/8))<6$。因此八种情形均有 $V_v(\delta)\ge V_{v,15}(\delta)>q_*^2/6>1/500000$。在同步终点，$\delta=0$，两个对比均为零。
+
+在素数公式中，$V_v(\delta)$ 是同一中心化观测量在有符号钟差与零处的差。也可在共同登记的零点纵坐标上比较两路相位。冻结的 RH 输入提供临界线相位及共轭配对的高斯公式。应用这个对比需要保留共同相位参考，或把内点钟差送入现有观测量。[高斯素数观测量](ch03-s04-s04-prime-frequency-clock-filters.md) · [临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+在整个区间 $0\le d\le1/15$，有限和逐项微分给出 $d>0$ 时 $V_{1/64,15}'(d)>40d$。因 $\gamma d\le1$，保留项的导数均非负。第一项结合 $\sin(\gamma_1d)\ge2\gamma_1d/\pi$、$\gamma_1>14$ 与 $e^{-225/128}>1/6$ 即给出下界。因此
+$
+|V_{1/64,15}(d_1)-V_{1/64,15}(d_2)|\ge20|d_1^2-d_2^2|.
+$
+该对比在这个区间决定钟差的绝对值，在零点具有二次灵敏度下界。八种早期对比的钟差都位于该区间。
+
+相对钟差还具有精确的有限素幂表示。两处早期重叠都是有理数，将 $F_2/F_1=N_+/N_-$ 化成最简分数。于是
+$
+\delta=\log(F_2/F_1)
+ =\sum_p v_p(N_+)\log p-\sum_p v_p(N_-)\log p,\qquad
+e^{i\gamma\delta}=\prod_p e^{i\gamma\log(p^{v_p(N_+)})}
+                        \prod_p e^{-i\gamma\log(p^{v_p(N_-)})},
+$
+两边乘积各取非零赋值。回放核对八种情形的分子与分母分解，每对至多使用九个带符号素幂因子，最大单个素幂为 $701020794319$。这是表示钟差所用的整数因子上界。高斯对比的谱截止高度仍为 $15$。若各单位因子的弦误差至多为 $\varepsilon$，将乘积差逐项展开，可得相对单位相位误差至多为 $9\varepsilon$。
+
+八个比值合计出现 $31$ 个不同素数。可在登记相位表中给每个素数分配 $e^{i\gamma\log p}$ 与 $e^{-i\gamma\log p}$ 两个符号，共用 $62$ 个标签。再加入恒等作用，在 $64$ 个标签中占 $63$ 个。按指数重复相应符号，每个相对相位至多用十个符号即可组成。这个编号以登记符号确实实现对应素数相位为前提。
+
+### 用孤立素数窗读取早期重叠
+
+记 $L=\log2$、$d=\log(9/8)$、$g=d/8$。对 $a>0$，设 $T_a(x)=(1-|x|/a)_+/a$，即 $[-a,a]$ 上的三角概率密度，取 $K=T_d*T_g$。把输入重叠 $F\in[-1,1]$ 校准到窗中心 $\ell(F)=L+d/2+dF/4$。定义
+$
+M(F)=\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}K(\log n-\ell(F)).
+$
+当 $x=\ell(F)-L\in[d/4,3d/4]$ 时，所有 $|y|\le g$ 的 $x-y$ 都落在 $T_d$ 的正半轴线性区。$T_g$ 的均值为零，故 $K(x)=(d-x)/d^2$。当 $F\in[-1,1]$ 时素数窗的并为 $[L-7d/8,L+15d/8]$。由 $2^8 8^7>9^7$ 和 $2^8 9^{15}<3^8 8^{15}$，该并包含于 $(0,\log3)$。唯一素幂项是 $n=2$，于是
+$
+M(F)=\kappa(2-F),\qquad \kappa=\frac{\log2}{4d\sqrt2}.
+$
+逆映射的 Lipschitz 常数为 $1/\kappa$。八种早期对比均有 $|F_1-F_2|\ge2626052352/6726183492925$，从而 $|M(F_1)-M(F_2)|>0.0004061649$。
+
+在谱公式中写 $w_a(t)=\operatorname{sinc}^2(at/2)$、$h_\ell(t)=w_d(t)w_g(t)\cos(\ell t)/\pi$。它的角频率 Fourier 变换为 $K(u-\ell)+K(u+\ell)$。测试函数为偶整函数，在水平带上按四次幂衰减。于是书中的 Guinand–Weil 公式给出 $M(F)=\pi[A(h_\ell)-\sum_\gamma h_\ell(\gamma)]$，其中 $A$ 是规定的极点与 Gamma 背景，纵坐标取双侧。素数一侧只有一项，谱公式用完整零点和。[Fourier 与显式公式归一化](appendix-c.md#ou-overlapping-prime-power-windows)
+
+第一边上重叠 $F(s)$ 对角弧长的导数满足 $|F'(s)|\le1$。两臂各自的曝光偏差至多 $\eta_0=1/4000000$ 时，采样仍在第一个拐点之前，因为反正切的交错展开给出 $1/64-2\arctan(1/128)>\eta_0$。扰动后素数读数差严格大于 $0.0004056447$。在 $F\in[1/2,1]$ 上，用 $\exp(-i\gamma_1\log(2-M/\kappa))$ 还原第一零点单位相位，对 $M$ 的 Lipschitz 常数至多为 $30/\kappa$。这个观测量使用从实际内点重叠到 $\ell(F)$ 的校准。
+
+### 带符号相位可辨识两臂出发方向
+
+对每种钉扎安置，取沿两条指定直角接合线出发的任意返程，要求各首段长度超过 $s_*=2\arctan(1/128)$。在拉回标架写 $w_i=A\times u_i$ 为两条参考方向。于共同曝光位置，四种 $\sigma_0,\sigma_1\in\{-1,1\}$ 给出有理重叠比值
+$
+R_{\sigma_0,\sigma_1}=
+\frac{(E\cdot A)\cos s_*+\sigma_1(E\cdot w_1)\sin s_*}
+     {(E\cdot A)\cos s_*+\sigma_0(E\cdot w_0)\sin s_*}.
+$
+每种安置的四个比值互异，两两相距大于 $1/1250$。在第一零点处，四个相位 $e^{i\gamma_1\log R_{\sigma_0,\sigma_1}}$ 的两两弦距大于 $1/100$。用已经登记的第一零点作相位参考，带符号相对相位的弦误差小于 $1/200$ 时，就能恢复两臂的出发符号。该检验只用到共同曝光之前的路线。
+
+~~~sh
+python3 books/omega-unification/replay/waist-gaussian-early-contrast.py
+~~~
