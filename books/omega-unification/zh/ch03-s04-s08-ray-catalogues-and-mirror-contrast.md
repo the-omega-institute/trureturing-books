@@ -841,6 +841,22 @@ $$
 
 因此重逢时的两根单位标记轴，其夹角余弦为 $1081/1369$，从第一根转向第二根的有向正弦为 $840/1369$。这一次可以同时核对出发和抵达事件、累计固有时、末态速度与方向标记。前三项相等，最后一项仍读得出路径拼接的次序。该数值采用理想瞬时助推和指定的标架输运规则。
 
+<a id="mirror-orthogonal-boost-inverse"></a>
+
+**一只末态钟与一根标记轴能反推出两次正交助推各自的钟率吗？** 沿用[同速端点的洛伦兹模型](#mirror-orthogonal-boost-clock-and-frame)。设两次有限助推的基本钟率为 $q_i=1/\cosh\eta_i$，末态率 $q=q_1q_2$。从标记轴测得残余转角大小 $|\Omega|$，记 $p=|\tan(\Omega/2)|$。在这个模型内允许连续快度。
+
+`ARGUED` 令 $S=q_1+q_2$。由 $\tanh^2(\eta_i/2)=(1-q_i)/(1+q_i)$ 得
+
+$$
+p^2=\frac{1+q-S}{1+q+S},\qquad
+S=(1+q)\cos\Omega,\qquad
+q_1,q_2=\frac{S\pm\sqrt{S^2-4q}}{2}.
+$$
+
+因此两项末态读数确定无序的两段率。固定 $0<q<1$ 时，$q_1$ 可取 $[q,1]$，$q_2=q/q_1$，所以 $S$ 恰好遍历 $[2\sqrt q,1+q]$。相应 $p$ 从零到 $(1-\sqrt q)/(1+\sqrt q)$ 的每个值都可实现。端点 $p=0$ 允许某一段快度为零；最大转角只在两段率相等时达到。例如 $q=12/25,\cos\Omega=35/37$ 给出 $S=7/5$，两段率为 $3/5,4/5$。
+
+转角的极值还标出了反演的精度限制。保持 $q$ 不变，把 $\cos\Omega$ 从可行最小值 $2\sqrt q/(1+q)$ 提高 $\varepsilon$，两率之差恰为 $\sqrt{4(1+q)\sqrt q\,\varepsilon+(1+q)^2\varepsilon^2}$。在平衡点附近，余弦读数的线性小变化可对应平方根量级的两段率差。恢复两段的先后次序还需要方向标签。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
