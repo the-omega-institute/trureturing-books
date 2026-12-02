@@ -617,6 +617,23 @@ $$
 - <a id="mirror-equator-acceleration-limited-clock"></a> [一只真实的钟在赤道刹停再往回走，给定推力能走出多远，又最多能积累多少固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-acceleration-limited-clock)
 - <a id="mirror-equator-bounded-clock-range"></a> [在同样的加速度与赤道预算内，旅钟能读出哪些固有时？](ch03-s04-mirror-clock-resolution.md#clock-field-equator-bounded-clock-range)
 
+<a id="mirror-right-rail-equal-clock-threshold"></a>
+
+**同一时刻抵达，直达钟与直角折线钟要等多久才可能同读？** `MODEL` 在平直时空的惯性实验室内，直达导轨长 $\sqrt2\,\ell$，另一条导轨由两条互相垂直、各长 $\ell>0$ 的直线段组成。两钟在同一事件静止出发，在实验室时刻 $T$ 于同一终点静止会合。两者的固有加速度大小至多为 $a$，每段只朝目的地前进，允许驻留。折线钟必须在拐点静止，到达拐点的时刻可以自由选取。[单段可达钟区间](#mirror-equator-bounded-clock-range)
+
+`ARGUED` 对长度为 $\ell$、历时为 $H$ 的一段，设 $x=a\ell/(2c^2)$、$S=aH/c$，用 $2c/a$ 作时间单位来量度钟损失 $H-\tau$。单段的最大损失为 $F(x)=\sqrt{x(x+2)}-\operatorname{arsinh}\sqrt{x(x+2)}$。为得到最小损失，令 $z$ 为巡航峰值快度一半的双曲正切。把单段的加速、巡航、减速解写成此参数，可得
+$$
+S_x(z)=\frac{x}{z}+(x+2)z,\qquad J_x(z)=(x+2)z-2\operatorname{artanh}z,\qquad
+0<z\le z_0=\sqrt{\frac{x}{x+2}} .
+$$
+这里 $J_x$ 是最小损失。随着可用历时 $S$ 增加，$z$ 递减，$dJ_x/dS=-z^2/(1-z^2)$ 严格递增。因此损失对历时严格凸。由两腿等长，在总时 $T$ 固定时，各分得 $T/2$ 唯一地使折线钟的固有时最大。
+
+记 $S=aT/(2c)$ 且取 $S=S_x(z)$。当 $S\ge S_{\min}=2\sqrt{x(x+2)}$ 时两路均可走通；直达一段的最小可行历时满足 $2\sqrt{\sqrt2 x(\sqrt2 x+2)}<2S_{\min}$。折线钟的损失区间为 $[2J_x(z),2F(x)]$，等分时间已能取遍。直达钟的最大损失为 $F(\sqrt2 x)<2F(x)$，因为 $F'(x)=\sqrt{x/(2+x)}$ 给出 $F(kx)<k^{3/2}F(x)$，$k>1$。在直达路上加入驻留，就能在每个可行历时实现其最大损失。一旦折线损失的下端降至该值或更低，折线钟也能取到该值。故两钟能取到同一读数，当且仅当 $2J_x(z)\le F(\sqrt2 x)$。临界点 $z_*$ 唯一，因为 $J_x$ 从零严格增至 $F(x)$。在 $S_{\min}\le S<S_x(z_*)$ 期间，两钟虽能会合，折线钟的最大读数仍小于直达钟的最小读数。
+
+`CERT` 在 $x=1/4$ 时，$S_{\min}=1.5$，而 $1.64220<S_x(z_*)<1.64221$。校核可在 $0.21638873<z_*<0.21638875$ 代入临界方程。
+
+`ARGUED` 缩短导轨也留下相对时间差。令 $x\downarrow0$，以 $z=yz_0$ 展开，$2J_x(yz_0)/F(x)$ 在 $0\le y\le1$ 上一致趋于 $3y-y^3$，而 $F(\sqrt2 x)/F(x)\to2^{3/4}$。设 $y_*\in(0,1)$ 是 $3y_*-y_*^3=2^{3/4}$ 的唯一解。最早可能同读的时刻 $T_*$ 与折线最早抵达时刻 $T_{\min}$ 之比趋于 $(y_*+1/y_*)/2\simeq1.09171347$。这个比例针对有有限固有加速度上限、拐点必须停下的两条平直导轨。
+
 <a id="mirror-native-four-path-phase-witness"></a>
 
 **增加第四条相干参考路径，能否用一个有误差容限的量排除所有随机标量相位模型？** `MODEL` 在接缝处制备四个可匹配时序的模式。以共同相位参考测量两两条纹，读取四个单位环境记录的复内积。对第二变量线性的内积记为 $G_{jk}$。第四模式和相位校准是附加的仪器条件。将这组可测内积组合成
