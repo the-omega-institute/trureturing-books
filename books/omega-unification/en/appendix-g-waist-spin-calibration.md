@@ -264,6 +264,19 @@ A rational example shows the effect of choosing the preparation from the first o
 
 With preparations chosen from the first outcome, the exact value is $227/800$, exceeding the fixed-preparation error by $23/4000$. The first route can take $t=1/2$ initially, then use $1,1/6,1,5/6$ after the four respective outcomes. The resulting common probability mass is $227/400$. For an upper bound, write the second parameter as $u=a t_2$ after each outcome. A maximum occurs at $u=0,a$ or where some term satisfies $aP(0)(x)+u[P(1)(x)-P(0)(x)]=bQ(x)$. These candidates are affine functions of the initial parameter, and their ordering changes only at $0,1/3,1/2,1$. Between adjacent breakpoints, the overlap at each feasible candidate is affine, and its maximum over the candidates is convex there. It therefore suffices to compare the endpoints. The four worst-case errors are $11/40,17/60,227/800,27/100$, respectively. [Rational recursion and two-exposure example](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345863179)
 
+## Exact inversion gain for affine preparations {#ou-waist-affine-exact-gain}
+
+`ARGUED` Let the preparation parameter $t$ range over a subset of $\mathbb R^d$ with nonempty interior. Suppose the one-shot probability vector is $p(t)=b+At$, with $A$ of full column rank. Hold $t$ fixed for the run and draw $n\ge1$ conditionally independent exposures. Compare two preparations with matching moments of every degree below $n$. Write $\Delta M_n$ for the difference of their highest moment tensors and $\Delta R_n$ for the difference of their full $n$-shot probability tensors. Expansion of the conditional probability product cancels every lower-degree term, leaving
+
+$$
+\Delta R_n=A^{\otimes n}\Delta M_n,\qquad
+\|\Delta M_n\|_F\le\sigma_{\min}(A)^{-n}\|\Delta R_n\|_F .
+$$
+
+Two admissible preparations attain the gain exactly. Choose a unit right singular vector $v$ for the smallest singular value and place $n+1$ equally spaced points $t_j=t_*+jh v$, $0\le j\le n$, inside the preparation region. Give them weights $\binom nj/2^{n-1}$ and allocate them to the two preparations according to the sign of $(-1)^{n-j}$. The weights sum to one in each preparation. The $n$th forward difference cancels all lower moments and yields highest moment difference $(n!h^n/2^{n-1})v^{\otimes n}$, attaining the displayed norm ratio.
+
+`CERT` Take four outcomes, $b=(1,1,1,1)/4$, slope columns $(1,-1,0,0)/8$ and $(0,0,1,-1)/16$, and parameter in $[-1,1]^2$. The exact two-exposure gain is $128$. A bit that reports whether the first outcome occurred depends only on the first parameter. Equal weights on the four corners and equal weights on the two same-sign corners give the same first-parameter law, hence the same bit records at every length. Their mixed second moments are zero and one, respectively. In the full two-exposure record, the probability of the first outcome followed by the third differs by $1/128$. [Finite-difference construction and rational checks](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346619912)
+
 ## Recovering the relative rotation from native readings
 
 Fix the gate address $g$. On each route, apply both operation orders to that route's input and measure the squared chord between their outputs. The two route inputs are $x$ and $sx$, giving the signed difference $D=C_g(sx)-C_g(x)$. For a relative rotor $s=s_0+u$, gate direction $\alpha=\operatorname{Im}(\bar k h)$ and rotated pointer $p$, write $R=\operatorname{Ad}_{\bar s}$. The difference is $D=-2p^\mathsf{T}(R-I)\alpha$. Its reachable half-width is $b_g=4|u\times\alpha|$. The common inputs $1,h_0,\bar h_0$, with $h_0=(1+i+j+k)/2$, turn the address pointer through an orthonormal basis. Their three squared differences therefore sum to $b_g^2$. [Three calibrated inputs](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)
