@@ -268,6 +268,23 @@ c_n=\frac{(-1)^{n-1}D_0}{\sqrt{\pi}n^{3/2}}
 $$
 Here $R=e^{-s_*}$. The equation for $r$ implies $0<\arg r<\pi/2$. The mean square of the cosine in the leading real part tends to $1/2$, by summing the geometric series for its doubled phase. Consequently the leading term may be small at some indices, while the limit superior of $|c_n|^{1/n}$ equals $e^{-s_*}$.
 
+A minimum strip width at the turn gives a sharp Fourier coefficient for the arrival difference itself. Work with one harmonic in the angle $t=m\vartheta$. Fix the route scale $a$, take $C<0$, and assume $A,g$ are smooth and $g>0$ throughout the split interval. Put $s(u)=s_*(u)$ and suppose it has its unique minimum $s_0$ at $u=a$, with $s''(a)>0$. Write
+$$
+Q(u)=\frac{\sqrt{2\lambda b_{\rm root}\,g(u)\sinh s(u)}}{2\sqrt{\pi}},
+\qquad b_{\rm root}=\sqrt{-C/\lambda}.
+$$
+Let $c_n(u)$ be the local coefficient with intrinsic phase zero, and write the arrival coefficient as $2i e^{in(mI-\chi)}J_n$, where $J_n=\int \rho_a c_n\sin(nm d_a)\,du$ on the split. Then
+$$
+J_n=(-1)^n
+\frac{2\rho_a(a)Q(a)}{mH_a(a)}
+\cos(nmI)\,n^{-5/2}e^{-ns_0}
++O(n^{-3}e^{-ns_0}) .
+$$
+
+The preceding real-root coefficient estimate is uniform on the compact split interval, with relative error $O(n^{-1})$. In the binomial convolution the compact interval bounds $q/r$ away from one. For indices $\ell\le n/2$, Stirling's formula gives a relative error $O((1+\ell)/n)$ in the binomial estimate for $n-\ell$. This is summable with the geometric weight. The other half is exponentially small. The Laurent coefficient sum has the same $O(n^{-1})$ relative accuracy since its tail weights are geometric. Integrating that error near the minimum, of Gaussian width $O(n^{-1/2})$, contributes $O(n^{-3}e^{-ns_0})$.
+
+To integrate the main term, use $e^{inm d_a}$ and take its imaginary part. A smooth cutoff near $a$ changes the integral only by an exponentially smaller term. On the two sides the phase derivatives are $+mH_a$ and $-mH_a$. Integration by parts on each side gives the same boundary value $\rho_a(a)Q(a)e^{inmI}e^{-ns_0}/(inmH_a(a))$. A second integration by parts bounds the remaining integral by $O(n^{-3/2}e^{-ns_0})$ before the prefactor $n^{-3/2}$, since the $L^1$ norm of the second derivative of the localized weight times a smooth bounded factor is $O(n^{1/2})$. Taking the imaginary part yields the stated sign and power. The limit superior of $|J_n|^{1/n}$ is $e^{-s_0}$, because $|\cos(nmI)|$ is bounded below on infinitely many indices. A fixed $g>0$ and $A(u)=b_{\rm root}+g\cosh(s_0+\kappa(u-a)^2)$ with $\kappa>0$ realize these hypotheses.
+
 At one fixed scale, a single rotation cannot guarantee this detection over all signed profiles $g$. If the mean harmonic phase is an integer multiple of $\pi$, the two cosine values agree. Otherwise their difference has a fixed nonzero sign throughout the open split. Since $F$ is strictly increasing, a positive bump in $g$ on one interior interval and a negative bump on a disjoint interval contribute opposite signs. Choose the first bump small, then vary the amplitude of the second continuously to cancel the arrival difference while both speeds stay timelike. Thus the two-rotation count for a known phase is sharp in the fixed-scale model.
 
 ### How many rotations are needed at unknown phase near an angularly constant clock? {#ou-clairaut-second-speed-three-rotations}
