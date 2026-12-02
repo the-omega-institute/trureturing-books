@@ -1,5 +1,7 @@
 # Mirror contrast for finite gate programs and integer hubs
 
+<a id="unit-contrast-at-a-hub-of-squared-norm-thirty"></a>
+
 Compare the supremum from the [joint closure of the two mirror outputs](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-ou-mirror-joint-reachability) with the contrast attained by a finite gate program.
 
 ## A rational ray with unattained unit contrast {#hub-ou-ray-congruence-obstruction}

@@ -237,4 +237,31 @@ Even exact adaptive readings have a lower bound of order $RN^{-s/2}$. A determin
 
 For the iid design the empirical noise has the same order of obstruction as continuum data. Use both signs of one harmonic at the Sobolev balance, with true $L^2$ cap-data norm at most $\delta/2$. By Markov's inequality, on at least three quarters of the sample grids the empirical norm is at most $\delta$. Both signed inputs can then yield the same zero measurements with admissible errors. This bounds worst-case expected error below by a constant times $R^{3/(2s+3)}\delta^{2s/(2s+3)}$ for $\delta\le R$, with the bound capped at $R$ for $\delta\ge R$.
 
+### How do noiseless random axes attain the optimal sample rate? {#ou-forward-clock-multilevel}
+
+`ARGUED` Let $g=Tk$ denote exact observations at a stable cap height, with $\|k\|_{H^s}\le R$ for $s>0$. Normalize the sphere measure to probability. For $j\ge0$, put $L_j=2^j$ and let $V_j$ be the mean-zero spherical harmonics through degree $L_j$, with dimension $d_j=(L_j+1)^2-1$ and orthogonal projection $\Pi_j$. Start with $\widehat g_{-1}=0$. At level $j$ draw $m_j=\lceil c_s d_j\rceil$ fresh independent uniform axes. Use a real orthonormal basis of $V_j$ to estimate the coefficients of the residual $r_j=g-\widehat g_{j-1}$ empirically. Add the resulting function to the previous approximation to obtain $\widehat g_j$.
+
+Write $X_{ji}$ for the axes at level $j$, and $Y_\nu$ for that level's basis functions. The update is
+
+$$
+\widehat g_j(y)=\widehat g_{j-1}(y)+\frac{1}{m_j}\sum_{i=1}^{m_j}r_j(X_{ji})\sum_{\nu=1}^{d_j}Y_\nu(X_{ji})Y_\nu(y).
+$$
+
+Conditionally on the earlier levels, the empirical coefficient vector has mean $\Pi_jr_j$. The spherical harmonic addition formula gives a squared feature norm $d_j$ at every point. The total variance of the empirical coefficients is
+
+$$
+\frac{d_j\|r_j\|_2^2-\|\Pi_jr_j\|_2^2}{m_j}.
+$$
+
+The in-band estimation error and the omitted tail are orthogonal. Writing $a_j=\mathbb E\|g-\widehat g_j\|_2^2$, we obtain
+
+$$
+a_j\le\|(I-\Pi_j)g\|_2^2+\frac{d_j}{m_j}a_{j-1}
+\lesssim R^2 L_j^{-2s-3}+\frac{d_j}{m_j}a_{j-1}.
+$$
+
+Choose $c_s\ge 2^{2s+4}$. Multiplying each level's error by $L_j^{2s+3}$ makes the coefficient of the previous level at most $1/2$, so $a_J\lesssim_s R^2 L_J^{-2s-3}$. The initial bound $a_{-1}\lesssim R^2$ suffices.
+
+Divide the coefficients of $\widehat g_J$ by the cap multipliers to estimate curvature. This amplifies the squared in-band error by at most a constant times $L_J^3$. The squared curvature tail is $O(R^2L_J^{-2s})$. Use the largest level affordable with budget $N$. Its cumulative count is comparable to $L_J^2$, and successive cumulative budgets have a bounded ratio. Thus the root-mean-square $L^2$ curvature error is $O_s(RN^{-s/2})$. Returning zero below the first-level budget fits the same bound after changing the constant. This noiseless random-axis rate matches the lower bound for arbitrary exact adaptive axes.
+
 [Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)
