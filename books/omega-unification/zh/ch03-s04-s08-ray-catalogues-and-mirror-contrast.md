@@ -721,6 +721,12 @@ $$
 
 在 $s=t>0$ 上情形不同。宽度为一的全谱给出 $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$，从而 $h\downarrow0$ 时有 $D_hM(0)/h=Z^{-1}\log h+O(1)$。对共享制备，未平移的归一化方窗读数因此趋向 $+\infty$。要读取 $u=2s$ 处的有限跳变，可将中心移至 $(s+\sqrt h,t-\sqrt h)$，在 $h$ 充分小时仍处于内部。此时 $v=2\sqrt h$，局部显式公式在零点右侧给出 $M''(v)=O(1/v)$，因此 $|D_hM(2\sqrt h)|/h=O(\sqrt h)$，所测极限为 $J(2s)$。若一个实际延迟恰为零，则 $R(s,0)=R(0,t)=0$。内部四角测量需要两个延迟均为正，才能实施正负偏移。上述极限均针对总体均值。[零延迟处的局部对数项](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
 
+<a id="mirror-two-delay-prime-noncancellation"></a>
+
+**在内部素数幂交点，未平移的两个贡献能否严格抵消？** `ARGUED` 对共享、宽度为一的谱律和非平行转轴，在[四角混合读数](#mirror-inverse-leg-prime-diagonals)中令 $u=\log n$、$|v|=\log m$，其中 $n=p^a$、$m=q^b$ 都为素数幂。因 $s,t>0$ 有 $u>|v|$，故 $n>m$。两个原子强度必不相等。若 $p=q$，这是因为 $\log p/\sqrt{p^a}$ 随 $a$ 严格递减。若底数是不同的素数，强度相等将给出 $\alpha=\log p/\log q=\sqrt{p^a/q^b}$。由整数唯一分解，对数之比为无理数，而右侧的平方根又将使它成为代数数。由 Gelfond–Schneider 定理，$q^\alpha$ 应为超越数，但按定义 $q^\alpha=p$。因此，在每个这样的交点，有符号总体极限 $J(u)-J(v)$ 均非零。[Schneider，幂的超越性](https://doi.org/10.1515/crll.1935.172.65)
+
+这种严格区分没有统一的正间隔。取 $n=2^{a+1}$、$m=2^a$，极限为 $(1/\sqrt2-1)\log2/(Z\sqrt{2^a})$，随 $a$ 增大而趋于零。若候选素数幂有上界，则可对候选对的有限差值列表逐步细化对数与平方根区间，对每一对都能得到正的分离度。实际四角测量还需将有限步长及概率估计的误差计入。
+
 <a id="mirror-unknown-axis-short-order-budget"></a>
 
 ### 两段越来越短时，至少观察多少次才能分辨次序？
