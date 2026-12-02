@@ -921,6 +921,12 @@ Since $\theta>0$ and $\cos c>\cos b$, the integer $k$ is positive. The equations
 
 A sweep shorter than one full turn additionally requires $k<\cos c-\cos b<2$. Only $k=1$ is possible, and the two latitudes must lie on opposite sides of the equator. With the stronger restriction $\theta\le\pi$ every admissible pair of colatitudes has $\theta(\cos c-\cos b)<2\pi$, so equal lengths and identical vector transport cannot coexist in this family. Allowing arbitrarily many turns and moving $b+c$ up to $\pi$ from below at fixed $b-c$ makes the number of attainable integers $k$ unbounded.
 
+<a id="mirror-antipodes-great-arc-right-join-classification"></a>
+
+**If the past and future poles are antipodes on $S^3$, how does the choice of admissible arcs affect the [one- versus two-turn comparison](#mirror-round-shell-one-two-orthogonal-same-clocks)?** `MODEL` Take poles $p,-p$ and require each leg to be a minor great-circle arc with length strictly between zero and $\pi$. An orthogonal join means perpendicular tangent lines at the joining point. A smooth great semicircle serves separately as a reference route.
+
+`ARGUED` There is no pole-to-pole route $p\to u\to-p$ with one right-angle join. Its two legs lie on the same great circle in the plane spanned by $p,u$, so their tangent lines coincide at $u$. For two right-angle joins write the route as $p\to u\to v\to-p$ and set $x=p\cdot u,\ y=u\cdot v,\ z=p\cdot v$. At $u$, projecting $p,v$ onto the tangent space and imposing perpendicularity gives $z=xy$. At $v$ the other join gives $x=yz$. The nondegenerate middle leg has $|y|<1$, forcing $x=z=0$. Conversely, any two distinct, nonantipodal waypoints $u,v$ on the equator $p^\perp\cap S^3$ give two right angles. The outer legs both have length $\pi/2$, and the full length is $\pi+\arccos(u\cdot v)$. A pole-to-pole comparison therefore depends on the allowed arcs and on whether an orthogonal operation denotes travelling a quadrant or turning at a join.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
