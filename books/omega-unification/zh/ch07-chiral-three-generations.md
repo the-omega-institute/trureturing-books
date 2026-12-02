@@ -416,6 +416,10 @@ $$
 
 增益差只直接改变极点坐标。对轻态作舒尔消元，便只剩这个坐标在候选读出空间正交补上的投影。该投影长度的平方是把极点单位列加入 $A_g$ 后的格拉姆行列式除以 $\det(A_g^*A_g)$，展开新增列即得上式。固定正增益，在简单盲点附近，这个几何因子随到盲点的角距离线性趋零。补回任意一个普通站后，任意两缺站的下界保证普通读数在整个环面上先独立确定轻态，因而只要 $px\ne0$ 就能校准增益（手工推导）。[分块舒尔补极小值](lean:D5/S3/Quantum/Matrix/SchurMinimum.schur_quadratic_is_least)
 
+若故障在放大前给极点叠加复振幅 $f$，并把健康和故障两种解释的输出误差各限在半径 $\varepsilon>0$ 的欧氏球内，增益越大，仍有一项误差不能消掉。令 $A_g=(B;gp)$，在 $B$ 可逆处取 $k=\|pB^{-1}\|_2$。对读数 $(y_o,y_p)$ 作差 $y_p/g-pB^{-1}y_o$，健康轻态恰被消去。单位法向残差等于该差的模除以 $\sqrt{g^{-2}+k^2}$。故障与健康的无噪读数空间相距 $|f|/\sqrt{g^{-2}+k^2}$。两种噪声球可相交的充要条件是此距离至多为 $2\varepsilon$，等号由一对最近读数的中点达到（手工推导）。
+
+因此，保证检出需要 $|f|>2\varepsilon k$，此时恰须 $g>2\varepsilon/\sqrt{|f|^2-4\varepsilon^2k^2}$。在普通站盲点，极点偏差可被盲态吸收。趋向简单盲点时，取单位左、右零向量 $u,v$，钟角位移为 $h$，则 $k=|pv|/|u^*(D_\theta B[h])v|+O(1)$，式中 $p$ 和导数取盲点值。即使允许增益随角度调整，所需的最小偏差也按角距离的倒数增长。
+
 若增益已校准，但钟角要从同一次读数中求出，固定钟角的反演就成了联合反演问题。把已知增益吸收到极点行，写 $A_\theta=(B_\theta;p_\theta)$，普通站在前，极点在末。对一组读数 $y$，每个相容角对都给出唯一的轻态系数。由于 $A_\theta$ 满列秩，相容条件恰为 $f_y(\theta)=\det[A_\theta,y]=0$。把 $y$ 取为普通站全零、极点为一，按末列展开就得 $f_y=\det B_\theta$。每个普通站盲点都能产生这组极点数据，只须把盲输入除以它的极点振幅。
 
 在一个简单盲点，$f_y$ 对两枚钟角的实雅可比可逆。邻近的读数于是能在该处唯一恢复钟角和轻态。不过，整张环面上总还有另一个相容解。若圆外再无零点，环面挖去局部解的小圆盘后，边界绕数应为零，与简单根的单位绕数矛盾。因此上述每种三轨道各缺一站的布局都存在一整个开集的读数，允许局部联合反演，同时具有全环面歧义（手工推导，`ARGUED`）。若两枚钟由同一个实际零点的纵坐标驱动，还须另查这条轨道是否经过同一读数的多个相容角对。 [联合反演与绕数推导](https://github.com/the-omega-institute/trureturing-books/issues/1856#issuecomment-7248502955)
@@ -747,7 +751,9 @@ $$
 
 在这两个固定标尺和原五塔一圈模型下，对于原五循环 $C_5$ 的提升保持联络及行列式的任何光滑自对偶荷三 $SU(2)$ 味联络，三支精确相等都要求 $d=1/2\pmod 1$。半周高度格的区间证书排除了前 7,230,353 枚实际正黎曼零点上的精确交点。这个前缀的三支逆耦合极差统一大于 $1.805\times10^{-15}$。原先较强的 $0.0203$ 下界适用于前 4096 枚。 [精确交点的半周必要条件](https://github.com/the-omega-institute/trureturing-experiments/blob/ab213f6a2ff2aae3d13d4604dbabff40f1ca3252/experiments/ch39-omega-research/replay/ch39-fixed-energy-half-turn-rigidity-all-smooth-phases.md) · [前 4096 枚零点的极差下界](https://github.com/the-omega-institute/trureturing-experiments/blob/ab213f6a2ff2aae3d13d4604dbabff40f1ca3252/experiments/ch39-omega-research/replay/ch39-two-surviving-ordinals-quaternionic-doublet-splitting.md) · [半周高度格的有限零点证书](https://github.com/the-omega-institute/trureturing-experiments/blob/0e1f6fe2b5c7fd98677c213c14331f2c7d5c66f9/experiments/ch39-omega-research/replay/ch39-sparse-half-turn-height-lattice-finite-zero-exclusion.md)
 
-在连续半周精确交点处固定同一个光滑等变自对偶味联络，费米子一圈势沿原 Wilson 线有严格局部极小值，在四个独立平坦超荷和乐角所成环面上，垂直于原线的三维子空间曲率严格为负，故该点是鞍点。这里变分的是连续和乐角。算术取样则由同一实际零点约束首钟与差钟。更高零点能否精确命中、相邻步对如何由动力学选出以及原四问仍待解决。 [固定交点处的 Wilson Hessian](https://github.com/the-omega-institute/trureturing-experiments/blob/c2846db9ef876133ae403d3df9fa9fdcabfc6ab9/experiments/ch39-omega-research/replay/ch39-fixed-crossing-wilson-hessian-on-flat-holonomy-torus.md)
+在连续半周精确交点处固定同一个光滑等变自对偶味联络，费米子一圈势沿原 Wilson 线有严格局部极小值，在四个独立平坦超荷和乐角所成环面上，垂直于原线的三维子空间曲率严格为负，故该点是鞍点。[固定交点处的 Wilson Hessian](https://github.com/the-omega-institute/trureturing-experiments/blob/c2846db9ef876133ae403d3df9fa9fdcabfc6ab9/experiments/ch39-omega-research/replay/ch39-fixed-crossing-wilson-hessian-on-flat-holonomy-torus.md)
+
+沿原相邻步对的稳定 Serre 族取样时，首钟 $u=x$ 和差钟 $d=(x-y)\bmod 1$ 都取自同一枚实际零点。倒对数盒计数以冻结的经典 RH 定理提供的临界线结论为输入。每个充分高的 $(T,2T]$ 内，以 $(u_*,1/2)$ 和 $(u_*,0)$ 为中心、两坐标以弧度计的半宽均为 $C/\log T$（周数坐标中为 $C/(2\pi\log T)$）的半周盒与零角盒，各含至少 $cT/\log T$ 枚按重数计的正零点。在上述固定标尺和五塔一圈模型下，用每枚零点自身的味联络计算，并以同一个连续零角能量函数为基线。半周盒内三支逆耦合的极差为 $O(1/\log T)$，可任意接近，费米子一圈能量却比零角盒内高约 $0.0393\,M_{\rm KK}^4$（归一化差严格落在 $0.0392655$ 与 $0.03934031$ 之间）。零角盒内三支逆耦合的极差为 $4.84560008\ldots+O(1/\log^2 T)$。更高零点能否精确命中、相邻步对如何由动力学选出以及原四问仍待解决。 [冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis) · [实际零点的盒计数与能差证书](https://github.com/the-omega-institute/trureturing-experiments/blob/8574a471d7300829e58d327b41d08ac34ac1ec11/experiments/ch39-omega-research/replay/ch39-actual-zero-wilson-energy-and-gauge-spread-in-dyadic-windows.md)
 
 保持相邻步、自旋、$d=1/2$、$1\,\mathrm{TeV}$ 中心输入和 KK 标尺固定，让每个费米子层的一圈与两圈物质系数共用同一固有时热权重，并只保留纯规范的两圈反馈。这个插值省略汤川反馈与有限匹配项。存在一个稳定相位，其联络同时给出三个正手征零模和三支正逆耦合的交点，交点能量满足 $4.14\times10^{14}<\mu/\mathrm{GeV}<6.19\times10^{14}$，公共逆耦合在 $(38.4,39.1)$ 内。让实际零点的双钟相位在该连续解附近变化，固定交点能量与 KK 标尺。对每个预定容差 $\varepsilon>0$，按重数计都有正下自然密度的实际正零点保留三重手征核，三支逆耦合沿途为正，在交点能量处的极差小于 $\varepsilon$。 [纯规范两圈阈值与交点](https://github.com/the-omega-institute/trureturing-experiments/blob/42e2f45c86e596588a316e8bc464edfd0aa6161c/experiments/ch39-omega-research/replay/ch39-adjacent-fixed-kk-coupled-two-loop-threshold-flow.md)
 

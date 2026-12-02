@@ -94,7 +94,7 @@ $$
 
 At $d=D(h)$ the envelope speed covers exactly $h$. Summing gives the bound $T_m\ge\sum_j D(h_j)$ on total moving time. To approach it with smooth motion flat at every stop, extend $e_d$ by zero. Its zero endpoint values keep the extension $A$-Lipschitz. For $\lambda>1$ put $q(t)=e_d(t/\lambda)/\lambda$. Its integral is still $h$, its speed is bounded by $V/\lambda$ and its Lipschitz constant by $A/\lambda^2$. For $\eta>0$ convolve $q$ with a smooth, even, nonnegative bump of integral one supported on $[-\eta,\eta]$, then shift right by $\eta$. This weighted average of translates preserves nonnegativity, the integral and both bounds. The smooth speed is supported on $[0,\lambda d+2\eta]$ and vanishes with all its derivatives at both ends.
 
-Integrating each speed and joining the segments gives smooth spatial paths through every stop on both routes. Use the same $\lambda,\eta$ and bump on reflected segments. Their equal lengths give identical speed profiles symmetric about their time midpoints, so $s(T_m-t)=L-s(t)$. For the reflected lapse profiles above, the two clocks consequently accumulate equal proper time during motion. There are finitely many segments, hence letting $\lambda\downarrow1$ and $\eta\downarrow0$ shows that the bound is the infimum.
+Integrating each speed and joining the segments gives smooth spatial paths through every stop on both routes. Use the same $\lambda,\eta$ and bump on reflected segments. Their equal lengths give identical speed profiles symmetric about their time midpoints, so $s(T_m-t)=L-s(t)$. For the reflected lapse profiles above, the two clocks consequently accumulate equal proper time during motion. There are finitely many segments, so letting $\lambda\downarrow1$ and $\eta\downarrow0$ shows that the bound is the infimum. Equality on an interval of positive length would force the continuous speed to equal the envelope everywhere. The envelope has a corner at the midpoint or at the ends of its plateau. Every smooth schedule therefore takes strictly more than $\sum_j D(h_j)$. Any prescribed longer duration is attained by stretching a shorter smooth schedule in time.
 
 If the maximum stop spacing is $\ell=\max_j h_j\le V^2/A$, then $\sqrt{h_j}\ge h_j/\sqrt{\ell}$ and $\sum_j h_j=L$ give
 
@@ -115,7 +115,101 @@ $$
 =w\bigl(n_i(s_j)-n_i(s_{\mathrm{ref}})\bigr).
 $$
 
-If each arrival reading has absolute error at most $\epsilon$, subtracting and dividing by $w$ gives the local rate difference with error at most $2\epsilon/w$. Adding a known reference lapse estimates $n_i(s_j)$. If the reference lapse is common and unknown, subtracting the two routes' local rate differences cancels it and gives $n_1(s_j)-n_2(s_j)$.
+If each arrival reading has absolute error at most $\epsilon$, subtracting and dividing by $w$ gives the local rate difference with error at most $2\epsilon/w$. Adding a known reference lapse estimates $n_i(s_j)$. If the reference lapse is common and unknown, subtracting the two routes' local rate differences cancels it and gives $n_1(s_j)-n_2(s_j)$. With absolute error at most $\epsilon$ in each of the four raw readings, this rate difference between routes has error at most $4\epsilon/w$. If the coordinate arrival time is prescribed as $T_*$, a wait of length $w$ is feasible on this stop partition exactly when $T_*-w>\sum_j D(h_j)$.
+
+### Proper acceleration of the guided clocks {#ou-induced-geodesic-proper-acceleration}
+
+`ARGUED` The preceding cap bounds spatial covariant acceleration in coordinate time. An accelerometer carried by a clock measures the proper acceleration $|A_4|_g=\sqrt{g(A_4,A_4)}$ in the static spacetime metric $g=-c^2n^2dt^2+g_B$. On either route, let $X:[0,1]\to B$ be the smooth master traversal, flat at every stop, and stretch it to $x(t)=X(t/T)$. With $v=dx/dt$ and $\lambda=d\tau/dt=\sqrt{n^2-|v|_B^2/c^2}$, the four-velocity is $u=(\partial_t+v)/\lambda$ and the four-acceleration is $A_4=\nabla^g_u u$. Since $\Gamma^i_{tt}=c^2n\,\partial^i n$ and $\Gamma^i_{tj}=0$, its spatial component is
+
+$$
+a_{B4}=\lambda^{-2}\bigl(\nabla^B_t v+c^2n\,\operatorname{grad}_B n\bigr)
+-\dot\lambda\,\lambda^{-3}v.
+$$
+
+Stretching time gives $v=O(T^{-1})$ and $\nabla^B_t v=O(T^{-2})$, including at the smooth joins. Hence $\lambda=n+O(T^{-2})$. Differentiating $\lambda^2$ gives $\lambda\dot\lambda=n\,dn(v)-\langle v,\nabla^B_t v\rangle_B/c^2$, so $\dot\lambda=O(T^{-1})$. Substitution gives $a_{B4}=c^2\operatorname{grad}_B\log n+O(T^{-2})$ uniformly on both compact trajectories.
+
+Orthogonality $g(u,A_4)=0$ gives $c^2n^2 A_4^t=\langle v,a_{B4}\rangle_B$, hence
+
+$$
+|A_4|_g^2=|a_{B4}|_B^2-\frac{\langle v,a_{B4}\rangle_B^2}{c^2n^2}.
+$$
+
+Cauchy–Schwarz gives $(\lambda/n)|a_{B4}|_B\le |A_4|_g\le |a_{B4}|_B$. Since $\lambda/n=1+O(T^{-2})$, the reverse triangle inequality gives $|A_4|_g=c^2|\operatorname{grad}_B\log n|_B+O(T^{-2})$, uniformly even where the gradient vanishes.
+
+With the reflected bumps fixed, the peak proper acceleration over the two stretched traversals therefore tends to $c^2\sup_{\Gamma_1\cup\Gamma_2}|\operatorname{grad}_B\log n|_B$. This limit is positive because $n$ falls from $1+\varepsilon$ to $1$ along the first route. Since $n=1+\varepsilon(b_P+b_Q)\ge1$, we have $|\operatorname{grad}_B\log n|_B\le\varepsilon|\operatorname{grad}_B(b_P+b_Q)|_B$. Given a cap $a_*>0$, first choose $\varepsilon>0$ small enough that the limit is at most $a_*/2$, then take $T$ large enough that both traversals are timelike and satisfy $|A_4|_g\le a_*$ throughout.
+
+Reflection gives $\lambda_2(t)=\lambda_1(T-t)$ and thus $\tau_1(T)=\tau_2(T)$. During a wait of coordinate duration $w>0$ at $s_0$, the first clock rests at the radial bump center $P$ and the second outside both supports. At both sites $\operatorname{grad}_B n=0$, so $A_4=0$ throughout the wait. Flatness at the stop makes the insertion smooth, and time translation preserves the acceleration on the remaining legs. Their respective rates during the wait are $1+\varepsilon$ and $1$, so the first still leads by exactly $\varepsilon w$ at arrival.
+
+### Sharp first-order peak proper acceleration {#ou-induced-geodesic-sharp-acceleration}
+
+`ARGUED` Fix the equal-length routes $\Gamma_1,\Gamma_2$ and the reflected stop partition above. Both clocks must stop at $0,L$, at both center arclengths $s_0,L-s_0$, and at every join of either route and its reflection. Take $r$ small enough that each bump window is separated from all other stops. At either center $s_c$, put $u=(s-s_c)/r$. Restricting the same spatial bumps $b_P,b_Q$ to the selected legs gives the lapse $N=1+\varepsilon b(u)$, with $\varepsilon>0$ and
+
+$$
+b(u)=
+\begin{cases}
+\exp[-u^2/(1-u^2)], & |u|<1,\\
+0, & |u|\ge1.
+\end{cases}
+$$
+
+Throughout this window the companion has lapse $1$. Let $g_*=\inf_{T,s} g_{\mathrm{peak}}$, where $g_{\mathrm{peak}}$ is the maximum proper acceleration magnitude over both clocks and the whole trip. The infimum ranges over common smooth forward timelike guided schedules with the prescribed stops, $s(0)=0$, $s(T)=L$, and $s(T-t)=L-s(t)$, with $T$ free. For this bump and these stops, as $\varepsilon\downarrow0$, uniformly for all sufficiently small $r$,
+
+$$
+\frac{r g_*}{c^2}=\frac{K}{2}\,\varepsilon+O(\varepsilon^2),
+\qquad K=\max_u|b'(u)|=|b'(3^{-1/4})|.
+$$
+
+Orient each leg by increasing $s$. Radiality makes the spatial lapse gradient tangent to the minimizing leg, so the signed longitudinal proper acceleration $\alpha_N$ has magnitude equal to the norm of the four-acceleration. Set $v=\dot s\ge0$, $q=(v/c)^2$, and $\tanh\eta=v/(cN)$. In the static orthonormal frame $e_0=(cN)^{-1}\partial_t$, $e_s=\Gamma_i'(s)$, the four-velocity is $c(\cosh\eta\,e_0+\sinh\eta\,e_s)$. The frame is parallel along $e_s$, and $\nabla_{e_0}e_0=(\log N)'e_s$, $\nabla_{e_0}e_s=(\log N)'e_0$, with primes on $N,q$ denoting arclength derivatives. Thus
+
+$$
+\alpha_N=c\,\frac{d\eta}{d\tau}+c^2\cosh\eta\,(\log N)',
+\qquad \frac{ds}{d\tau}=c\sinh\eta.
+$$
+
+Where $v>0$, differentiate $E_N=N\cosh\eta=N(1-q/N^2)^{-1/2}$ with respect to $s$ to obtain
+
+$$
+\frac{\alpha_N}{c^2}=\frac{E_N'}{N}
+=\left(1-\frac{q}{N^2}\right)^{-3/2}
+\left[\frac{q'}{2N^2}+\left(1-\frac{2q}{N^2}\right)(\log N)'\right].
+$$
+
+For $0<u<1$, $(\log|b'|)'=(1-3u^4)/(u(1-u^2)^2)$. The sign change and evenness of $|b'|$ give its maxima at $|u|=3^{-1/4}$.
+
+For the lower bound put $a=r g_{\mathrm{peak}}/c^2$. If $a>K\varepsilon$ the bound already holds. Otherwise the flat companion has $\gamma=E_1=(1-q)^{-1/2}$ and $\dot\gamma=v\alpha_1/c^2$, also at rest. Integrating from the required center rest in either direction gives $0\le\gamma-1\le a|u|$. Thus $q=O(\varepsilon)$ throughout the window, and the flat acceleration formula gives $|rq'|\le 2a$ wherever $v>0$. At a maximizer of $|b'|$, subtract the two exact accelerations where $v>0$. The coefficients of $rq'$ differ by $O(\varepsilon)$, and $r(\log N)'=\varepsilon b'(u)/(1+\varepsilon b(u))$, so uniformly
+
+$$
+\frac{r}{c^2}(\alpha_N-\alpha_1)=\varepsilon b'(u)+O(\varepsilon^2).
+$$
+
+If $v=0$ there, the smooth nonnegative $v$ has $\dot v=0$, giving $\alpha_1=0$ and $\alpha_N=c^2(\log N)'$ directly. At least one magnitude is half the absolute difference or larger, hence $a\ge K\varepsilon/2-O(\varepsilon^2)$.
+
+For the upper bound prescribe $q=\varepsilon F(u)$ in each window. Take $F=1-b$ for $|u|\ge\delta$, with $\delta>0$ small and fixed. For $0<x=|u|<\delta$ use a smooth cutoff $0\le\chi\le1$ equal to zero on $[0,1/2]$ and one on $[1,\infty)$, and put $F(0)=0$ and
+
+$$
+F(u)=\chi(x/\delta)(1-b(x))
+       +(1-\chi(x/\delta))x^2\log^4(e\delta/x).
+$$
+
+Here $1-b(x)=O(x^2)$ and $b'(x)=O(x)$. Writing $y=x/\delta$, the logarithmic term is $\delta^2 H(y)$, where $H(y)=y^2\log^4(e/y)$ has bounded derivative on $(0,1]$. Thus $|F'(u)|=O(\delta)$ on the inner interval, including the cutoff derivative. Near the center, integrating $dt=ds/(c\sqrt q)$ gives on either side of the stopping time $t_0$
+
+$$
+x=e\delta\exp\!\left(-\frac{r}{c\sqrt{\varepsilon}\,|t-t_0|}\right).
+$$
+
+The clock reaches the center in finite time, and $s(t)-s_c$ vanishes there to every order. Since $F,b$ and their first derivatives are bounded, the exact formula gives uniformly on the window
+
+$$
+\frac{r\alpha_1}{c^2}=\frac{\varepsilon}{2}F'(u)+O(\varepsilon^2),
+\qquad
+\frac{r\alpha_N}{c^2}=\varepsilon\left(\frac{F'(u)}{2}+b'(u)\right)+O(\varepsilon^2).
+$$
+
+For $|u|\ge\delta$ the linear terms are $-\varepsilon b'/2$ and $+\varepsilon b'/2$. For $|u|<\delta$ both are $O(\varepsilon\delta)$, so fix $\delta$ small enough that each has magnitude at most $K\varepsilon/2$. These bounds extend to the stop by continuity.
+
+Outside the windows use $q=\varepsilon$. Around each other stop $s_j$ take disjoint neighborhoods of fixed radius $h$, clear of the windows, using one side at the endpoints. For $0<x=|s-s_j|/h<1$, replace $q/\varepsilon$ by $(1-\chi(x))x^2\log^4(e/x)+\chi(x)$ and set it to zero at the stop. The same time integral makes $s(t)-s_j$ flat at each stop. Thus the legs join smoothly in $\Gamma_i(s(t))$. Both lapses are $1$ here, and the bounded profile derivative gives $|\alpha_1|=O(c^2\varepsilon/h)$ for either clock. With $h$ fixed, this is below $c^2K\varepsilon/(2r)$ for all sufficiently small $r$. The profiles are bounded, hence timelike for small $\varepsilon$. This yields the matching upper bound with an $O(\varepsilon^2)$ error in $r g_*/c^2$ independent of $r$.
+
+The reflected profiles give $q(s)=q(L-s)$, so integrating $dt=ds/(c\sqrt q)$ gives $s(T-t)=L-s(t)$. Equal endpoint waits allow any longer duration. Since $n_2(s)=n_1(L-s)$, the proper-time rates $\sqrt{n_i(s(t))^2-q(s(t))}$ are time reverses and the arrival readings agree. Inserting a single common wait of coordinate duration $w$ at $s_0$ then gives the first clock a lead of exactly $\varepsilon w$. The two local rates during the wait are $1+\varepsilon$ and $1$, and both spatial lapse gradients vanish there, so both proper accelerations are zero.
 
 ## Common arcs and the information in a short first leg {#ou-induced-geodesic-short-leg-clock}
 
@@ -164,3 +258,34 @@ K\delta\log(1/\delta)\int_0^c\frac{1-\cos y}{y^2}\,dy
 $$
 
 when $\delta T\to c>0$. In the latter formula $c=\infty$ gives the full coefficient. The tail count gives the scaled measure $K y^{-2}\,dy$ away from zero. Near zero use $1-\cos y\le y^2/2$ and the truncated second moment $\mathbb E[\Gamma^2;|\Gamma|\le T]\sim K T\log T$, which follows by tail integration with endpoint subtraction. Large $y$ is bounded by the scaled tail. At a fixed cutoff the delay instead gives a deficit of order $t^8$. These readings need the signed marked phase on the same registered exposure. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+## Exact algebraic transport of a short physical leg {#ou-oblique-geodesic-transcendence}
+
+`ARGUED` Work in a sufficiently short convex chart at the regular waist. Take a physical minimizing geodesic with algebraic endpoint normals in algebraic oriented frames. Assume its angular projection is nonconstant. If the leg leaves the waist, its conserved angular momentum $p$ is transcendental. Its full signed transport has algebraic coefficients precisely when the endpoint latitudes satisfy $\lambda_1=-\lambda_0$. The waist and pure meridians have algebraic transport for algebraic endpoints. A qualifying oblique leg departing the waist has a nonalgebraic tangent ray there.
+
+Put $b=1/\sqrt2$, $A=b-1/2$ and $B=b+1/2$. Choose azimuth increasing along the physical leg, with total change $\Phi>0$. The angular section is fixed by reflection and uniqueness. If $p$ were algebraic, $x=\tan(\lambda/2)$ would express the azimuth as an integral on the elliptic curve
+
+$$
+E:\quad y^2=(A-Bx^2)^2-p^2(1+x^2)^2,\qquad
+\omega=i\,d\varphi=\frac{2ibp(1+x^2)\,dx}{(A-Bx^2)y}.
+$$
+
+The physical sheet uses $y=(1+x^2)R(\lambda)b\,d\lambda/ds$, with $s$ physical arclength. The formula extends through a latitude turn because $dx/y$ is regular at a branch point. Since the leg leaves the waist, $0<p<A$. The four roots of the quartic are distinct, with squared values $(A-p)/(B+p)$ and $(A+p)/(B-p)$. At infinity the differential is regular. Its four simple poles form the two sheets over $x=\pm\sqrt{A/B}$, at which $y=\pm ip(1+x^2)$. Substitution in the residue formula gives residues $\pm b/\sqrt{AB}=\pm\sqrt2$. The algebraic endpoint normals make both endpoints on $E$ algebraic and give an algebraic number $e^{i\Phi}$.
+
+Let $D$ be the reduced modulus of these four poles and $J_D$ the generalized Jacobian of $E$ with that modulus. It is an extension of the ordinary elliptic Jacobian by a rank-three torus. The algebraic based Abel map pulls an invariant algebraic differential $\alpha$ on $J_D$ back to $\omega$. In the analytic presentation of $J_D$ as the dual space of forms modulo integration periods, the torus periods are generated by the small loops around the punctures, with one sum relation. Each period is $2\pi i$ times a torus cocharacter, and evaluating $\alpha$ on it gives $2\pi i$ times the corresponding residue. Hence on integral torus cocharacters the values of $\alpha$ are in $\sqrt2\mathbb Z$. The Abel path logarithm $u$ has algebraic exponential and $\alpha(u)=i\Phi$. [Generalized Jacobians and their periods](https://arxiv.org/pdf/1805.10104#page=53)
+
+Apply Wüstholz's analytic subgroup theorem in its logarithm formulation to $(u,i\Phi)$ in the Lie algebra of $J_D\times\mathbb G_m$. This vector has algebraic exponential and lies in the algebraic hyperplane $\alpha(v)-w=0$. A connected algebraic subgroup $H$ contains the vector in its complexified Lie algebra, which lies in that hyperplane. Its projection to the last multiplicative factor is nontrivial because $i\Phi\ne0$. The quotient of $H$ by its torus is an abelian variety, which has no nonconstant map to $\mathbb G_m$. Thus this projection is nontrivial on the torus of $H$. An integral cocharacter of this torus has a nonzero integer last coordinate. The hyperplane condition puts that integer in $\sqrt2\mathbb Z$, a contradiction. This proves transcendence of $p$. At a waist endpoint the physical meridional-to-horizontal slope has magnitude $\sqrt{R(0)^2-p^2}/p$. An algebraic slope would give algebraic $p^2$. [Analytic subgroup theorem](https://arxiv.org/pdf/1805.10104#page=59) · [Original theorem](https://doi.org/10.2307/1971515)
+
+In particular, two mixed legs with algebraic endpoint normals cannot make an actual right join at the waist when their physical lengths and their positive endpoint-normal overlaps match. These two readings determine absolute latitude and angular distance in the short chart, so the two physical slopes have the same magnitude $\sigma$. The dot product of the two normalized horizontal azimuth directions is algebraic. Rightness would make it equal to $\pm\sigma^2$, which is transcendental. For small rational $q>0$ take absolute latitude $2\arctan(q/10)$ and angular distance $2\arctan q$. The resulting $\sigma$ tends to $b/[10R(0)]<1$. Such a prescribed clock admits right joins with real azimuths and excludes them with algebraic azimuths.
+
+The normal-minor leg has algebraic signed transport, from the algebraic minimal rotation between its two endpoint normals. Its angular section has an algebraic perpendicular axis. Let $A_P=\int_P\sin\lambda\,d\varphi$ and $R_j=R(\lambda_j)$. The actual correction relative to the normal-minor leg has signed half-angle given by half their area-integral difference. The two endpoint expressions $\arccos(p/R_j)$ for $A_P$ enter with equal or opposite signs depending on the latitude turns. At a turn $p=R(\lambda)$ and the arccosine term is zero. A turn at either endpoint would contradict transcendence of $p$. If $c=\cos A_P$, squaring the product of the two square roots in the cosine formula gives
+
+$$
+p^2=\frac{(R_0R_1)^2(1-c^2)}{R_0^2+R_1^2-2R_0R_1c}.
+$$
+
+If $R_0\ne R_1$, the positive denominator makes algebraicity of the transport correction impossible. Equal nonzero endpoint latitudes give a latitude turn, so the magnitude of $A_P$ is $2\arccos(p/R_0)>0$ and the same inverse applies. For sufficiently short lengths the latitude stays on its initial side in this last case. The unit-speed equation has the form $\lambda''=-a(s)\lambda$ with $0\le a\le K$ locally. Two zeros would contradict the Dirichlet Poincaré inequality on an interval shorter than $\pi/\sqrt K$. Strict acceleration toward the waist then gives the unique turn. For opposite endpoint latitudes, the isometry $(\lambda,\varphi)\mapsto(-\lambda,\Phi-\varphi)$ exchanges the vertices. Uniqueness gives antisymmetry of latitude in azimuth for both the physical and the normal-minor leg, so both area integrals vanish and their signed transports agree exactly.
+
+Any finite product of algebraic bilateral quaternion gates has algebraic full-frame coefficients in algebraic frames. Its signed lift is algebraic as well, since the spin covering has finite algebraic fibres. Therefore the oblique waist-departure case prevents exact one-leg reproduction by such gates even for double-rational endpoints. A mixed leg arriving at the waist can be followed by one or two algebraic waist geodesics with actual right joins by using successive perpendicular angular directions. Their algebraic factors preserve the obstruction to the full route transport when there is just one nonalgebraic factor. Products of several oblique corrections can have other cancellation conditions.
+
+The cancellation case also gives an exact rational signed family. At opposite latitudes $-\lambda,+\lambda$ with angular separation $\Phi$, the normal-minor signed denominator squared is $2+2\langle N_0,N_1\rangle=4\cos^2\lambda\cos^2(\Phi/2)$. Choose $\lambda=2\arctan a$ and $\Phi=4\arctan q$ for small positive rational $a,q$. Both endpoint normals and their registered body rays are rational, and the positive denominator and the signed step are rational. The actual oblique leg shares this exact signed step even with its transcendental momentum. The earlier Clairaut obstruction separates the two geometric trajectories.

@@ -94,7 +94,7 @@ $$
 
 取 $d=D(h)$ 时，包络速度恰好走完 $h$。逐段求和得总行进时间 $T_m\ge\sum_j D(h_j)$。为用停点处平坦的光滑行程逼近此下界，将 $e_d$ 在区间外延拓为零。因两端值为零，延拓后的 Lipschitz 常数仍为 $A$。取 $\lambda>1$，令 $q(t)=e_d(t/\lambda)/\lambda$。其积分仍为 $h$，速率上界和 Lipschitz 常数分别降至 $V/\lambda$ 和 $A/\lambda^2$。取 $\eta>0$，将 $q$ 与支集为 $[-\eta,\eta]$、积分为一的非负偶光滑隆起函数卷积，再向右平移 $\eta$。卷积是对平移后的 $q$ 取加权平均，故保留非负性、积分及这两个上界。所得速度光滑，支集在 $[0,\lambda d+2\eta]$ 内，在两端连同各阶导数均为零。
 
-逐段积分并拼接，两条空间轨迹便在每个停点光滑接合。对反射分段使用相同的 $\lambda,\eta$ 和卷积核。互为反射的段长相同，所得速度曲线相同且关于各段时间中点对称，故 $s(T_m-t)=L-s(t)$。对上文互为反射的 $n_i$，两钟因此在运动中积累相等的固有时。分段有限，令 $\lambda\downarrow1$、$\eta\downarrow0$ 可知该下界即为下确界。
+逐段积分并拼接，两条空间轨迹便在每个停点光滑接合。对反射分段使用相同的 $\lambda,\eta$ 和卷积核。互为反射的段长相同，所得速度曲线相同且关于各段时间中点对称，故 $s(T_m-t)=L-s(t)$。对上文互为反射的 $n_i$，两钟因此在运动中积累相等的固有时。分段有限，令 $\lambda\downarrow1$、$\eta\downarrow0$ 可知该下界即为下确界。若在正长度的一段恰好取到等号，连续速率必须处处等于包络，而包络在中点或平顶两端有折角。故光滑行程用时严格大于 $\sum_j D(h_j)$。任取较大的用时，都可先作更短的光滑行程，再将整段按时间等比伸长以恰好达到所给用时。
 
 若最大停点间距 $\ell=\max_j h_j\le V^2/A$，则由 $\sqrt{h_j}\ge h_j/\sqrt{\ell}$ 及 $\sum_j h_j=L$ 得
 
@@ -115,7 +115,101 @@ $$
 =w\bigl(n_i(s_j)-n_i(s_{\mathrm{ref}})\bigr).
 $$
 
-若每次终点读数的绝对误差至多为 $\epsilon$，两次读数相减再除以 $w$，所得局部钟速差的误差至多为 $2\epsilon/w$。加上已知的参考值即可估计采样点的 $n_i(s_j)$。若两路共用一个未知参考值，则两路的局部钟速差相减时该参考值抵消，得到 $n_1(s_j)-n_2(s_j)$。
+若每次终点读数的绝对误差至多为 $\epsilon$，两次读数相减再除以 $w$，所得局部钟速差的误差至多为 $2\epsilon/w$。加上已知的参考值即可估计采样点的 $n_i(s_j)$。若两路共用一个未知参考值，则两路的局部钟速差相减时该参考值抵消，得到 $n_1(s_j)-n_2(s_j)$。四次原始读数各有绝对误差至多 $\epsilon$ 时，此两路钟速差的误差至多为 $4\epsilon/w$。若坐标到达时刻预定为 $T_*$，在此停点分划中可以安排长度 $w$ 的等待，当且仅当 $T_*-w>\sum_j D(h_j)$。
+
+### 随行钟的固有加速度 {#ou-induced-geodesic-proper-acceleration}
+
+`ARGUED` 上述加速度上界约束的是以坐标时间计的空间协变加速度。随钟加速度计读出固有加速度的大小 $|A_4|_g=\sqrt{g(A_4,A_4)}$，这里 $g=-c^2n^2dt^2+g_B$ 是给定的静态时空度规。在任一路线上，用 $X:[0,1]\to B$ 表示上述在各停点处平坦的光滑行程，延长用时后得到 $x(t)=X(t/T)$。记 $v=dx/dt$、$\lambda=d\tau/dt=\sqrt{n^2-|v|_B^2/c^2}$，则四速度为 $u=(\partial_t+v)/\lambda$，四加速度为 $A_4=\nabla^g_u u$。由 $\Gamma^i_{tt}=c^2n\,\partial^i n$ 和 $\Gamma^i_{tj}=0$，其空间分量为
+
+$$
+a_{B4}=\lambda^{-2}\bigl(\nabla^B_t v+c^2n\,\operatorname{grad}_B n\bigr)
+-\dot\lambda\,\lambda^{-3}v.
+$$
+
+时间伸缩给出 $v=O(T^{-1})$ 和 $\nabla^B_t v=O(T^{-2})$，在光滑接点处也成立。于是 $\lambda=n+O(T^{-2})$。对 $\lambda^2$ 求导得 $\lambda\dot\lambda=n\,dn(v)-\langle v,\nabla^B_t v\rangle_B/c^2$，故 $\dot\lambda=O(T^{-1})$。代回上式，在两条紧致轨迹上一致有 $a_{B4}=c^2\operatorname{grad}_B\log n+O(T^{-2})$。
+
+由 $g(u,A_4)=0$ 得 $c^2n^2 A_4^t=\langle v,a_{B4}\rangle_B$，故
+
+$$
+|A_4|_g^2=|a_{B4}|_B^2-\frac{\langle v,a_{B4}\rangle_B^2}{c^2n^2}.
+$$
+
+Cauchy–Schwarz 不等式给出 $(\lambda/n)|a_{B4}|_B\le |A_4|_g\le |a_{B4}|_B$。因 $\lambda/n=1+O(T^{-2})$，由反三角不等式得 $|A_4|_g=c^2|\operatorname{grad}_B\log n|_B+O(T^{-2})$，误差在梯度为零处也一致成立。
+
+固定这对反射隆起而仅延长行程时，两路固有加速度的最大值趋于 $c^2\sup_{\Gamma_1\cup\Gamma_2}|\operatorname{grad}_B\log n|_B$。沿第一条路线，$n$ 从 $1+\varepsilon$ 降至 $1$，故该极限为正。因 $n=1+\varepsilon(b_P+b_Q)\ge1$，有 $|\operatorname{grad}_B\log n|_B\le\varepsilon|\operatorname{grad}_B(b_P+b_Q)|_B$。给定 $a_*>0$，先取充分小的 $\varepsilon>0$ 使上述极限至多为 $a_*/2$，再取充分大的 $T$，即可使两条世界线均为类时且全程满足 $|A_4|_g\le a_*$。
+
+由反射对称性，$\lambda_2(t)=\lambda_1(T-t)$，故 $\tau_1(T)=\tau_2(T)$。若把坐标时长为 $w>0$ 的等待放在 $s_0$ 处，第一只钟静止在径向隆起的中心 $P$，第二只钟静止在两个支集之外。两处均有 $\operatorname{grad}_B n=0$，故静止期间 $A_4=0$。行程在停点处平坦，故插入等待后仍光滑，余下各腿的加速度也因时间平移而保持原值。两处钟速分别为 $1+\varepsilon$ 和 $1$，故抵达时第一只钟仍恰好领先 $\varepsilon w$。
+
+### 峰值固有加速度的一阶最优系数 {#ou-induced-geodesic-sharp-acceleration}
+
+`ARGUED` 固定上述等长路线 $\Gamma_1,\Gamma_2$ 及关于中点对称的停点分划。两钟都须在 $0,L$、两个球心对应的弧长 $s_0,L-s_0$、两路的每个接点及其反射点静止。取充分小的 $r$，使每个隆起的弧长区间与其余停点均有正距离。对任一球心弧长 $s_c$，记 $u=(s-s_c)/r$。将原来的径向隆起 $b_P,b_Q$ 限制到各自的测地腿上，得到钟速因子 $N=1+\varepsilon b(u)$，其中 $\varepsilon>0$ 且
+
+$$
+b(u)=
+\begin{cases}
+\exp[-u^2/(1-u^2)], & |u|<1,\\
+0, & |u|\ge1.
+\end{cases}
+$$
+
+在整个区间内，另一路的钟速因子恒为 $1$。令 $g_*=\inf_{T,s} g_{\mathrm{peak}}$，其中 $g_{\mathrm{peak}}$ 为两钟在全程中固有加速度大小的最大值。下确界取遍满足预设停点条件的共同光滑前向类时行程，要求 $s(0)=0$、$s(T)=L$ 及 $s(T-t)=L-s(t)$，总用时 $T$ 可自由选取。对这一隆起及停点分划，当 $\varepsilon\downarrow0$ 时，对所有充分小的 $r$ 一致地有
+
+$$
+\frac{r g_*}{c^2}=\frac{K}{2}\,\varepsilon+O(\varepsilon^2),
+\qquad K=\max_u|b'(u)|=|b'(3^{-1/4})|.
+$$
+
+以弧长 $s$ 增大的方向为各腿正向。由径向性，钟速因子的空间梯度与所选最短测地腿相切，故有符号纵向固有加速度 $\alpha_N$ 的绝对值即为四维加速度的模。令 $v=\dot s\ge0$、$q=(v/c)^2$、$\tanh\eta=v/(cN)$。取静态正交标架中的单位向量 $e_0=(cN)^{-1}\partial_t$、$e_s=\Gamma_i'(s)$，四速度为 $c(\cosh\eta\,e_0+\sinh\eta\,e_s)$。这两个向量沿 $e_s$ 平行，且 $\nabla_{e_0}e_0=(\log N)'e_s$、$\nabla_{e_0}e_s=(\log N)'e_0$，其中 $N,q$ 上的撇号表示对 $s$ 求导。因此
+
+$$
+\alpha_N=c\,\frac{d\eta}{d\tau}+c^2\cosh\eta\,(\log N)',
+\qquad \frac{ds}{d\tau}=c\sinh\eta.
+$$
+
+在 $v>0$ 处，对 $E_N=N\cosh\eta=N(1-q/N^2)^{-1/2}$ 关于 $s$ 求导，得到
+
+$$
+\frac{\alpha_N}{c^2}=\frac{E_N'}{N}
+=\left(1-\frac{q}{N^2}\right)^{-3/2}
+\left[\frac{q'}{2N^2}+\left(1-\frac{2q}{N^2}\right)(\log N)'\right].
+$$
+
+在 $0<u<1$ 上，$(\log|b'|)'=(1-3u^4)/(u(1-u^2)^2)$。由导数的符号变化及 $|b'|$ 的偶性，最大值在 $|u|=3^{-1/4}$ 处取得。
+
+为证下界，记 $a=r g_{\mathrm{peak}}/c^2$。若 $a>K\varepsilon$，下界已成立。否则，在钟速因子恒为一的路线上，$\gamma=E_1=(1-q)^{-1/2}$ 满足 $\dot\gamma=v\alpha_1/c^2$，静止时亦然。两钟在球心弧长处都须静止，从此处向任一侧积分，得 $0\le\gamma-1\le a|u|$。故在整个区间上 $q=O(\varepsilon)$，且在 $v>0$ 处由该钟的加速度公式得 $|rq'|\le 2a$。在 $|b'|$ 的最大值点，若 $v>0$，将两路的精确加速度相减。两式中 $rq'$ 的系数相差 $O(\varepsilon)$，而 $r(\log N)'=\varepsilon b'(u)/(1+\varepsilon b(u))$，故一致地有
+
+$$
+\frac{r}{c^2}(\alpha_N-\alpha_1)=\varepsilon b'(u)+O(\varepsilon^2).
+$$
+
+若该处 $v=0$，则光滑非负函数 $v$ 在此满足 $\dot v=0$，直接得到 $\alpha_1=0$、$\alpha_N=c^2(\log N)'$。两者的绝对值至少有一个达到差值绝对值的一半，故 $a\ge K\varepsilon/2-O(\varepsilon^2)$。
+
+为证上界，在每个隆起区间内取 $q=\varepsilon F(u)$。固定小量 $\delta>0$，在 $|u|\ge\delta$ 时取 $F=1-b$。对于 $0<x=|u|<\delta$，取光滑截断函数 $0\le\chi\le1$，在 $[0,1/2]$ 上为零，在 $[1,\infty)$ 上为一。令 $F(0)=0$，并取
+
+$$
+F(u)=\chi(x/\delta)(1-b(x))
+       +(1-\chi(x/\delta))x^2\log^4(e\delta/x).
+$$
+
+此处 $1-b(x)=O(x^2)$ 且 $b'(x)=O(x)$。令 $y=x/\delta$，则对数项为 $\delta^2 H(y)$，其中 $H(y)=y^2\log^4(e/y)$ 在 $(0,1]$ 上的导数有界。计入截断函数的导数，内区间仍有 $|F'(u)|=O(\delta)$。在球心附近，对 $dt=ds/(c\sqrt q)$ 积分，在停车时刻 $t_0$ 两侧得到
+
+$$
+x=e\delta\exp\!\left(-\frac{r}{c\sqrt{\varepsilon}\,|t-t_0|}\right).
+$$
+
+钟在有限时间内到达球心，且 $s(t)-s_c$ 在此处各阶导数均为零。由 $F,b$ 及其一阶导数有界，精确公式在整个隆起区间上一致地给出
+
+$$
+\frac{r\alpha_1}{c^2}=\frac{\varepsilon}{2}F'(u)+O(\varepsilon^2),
+\qquad
+\frac{r\alpha_N}{c^2}=\varepsilon\left(\frac{F'(u)}{2}+b'(u)\right)+O(\varepsilon^2).
+$$
+
+在 $|u|\ge\delta$ 处，两个一次项分别为 $-\varepsilon b'/2$ 和 $+\varepsilon b'/2$。在 $|u|<\delta$ 处两者均为 $O(\varepsilon\delta)$，故可将 $\delta$ 固定得充分小，使两个一次项的绝对值均不超过 $K\varepsilon/2$。由连续性，这些估计在停点仍成立。
+
+在隆起区间外取 $q=\varepsilon$。在其余各停点 $s_j$ 处取固定半径 $h$ 的邻域，使其互不相交且避开隆起区间，在端点只取单侧。对 $0<x=|s-s_j|/h<1$，将 $q/\varepsilon$ 改为 $(1-\chi(x))x^2\log^4(e/x)+\chi(x)$，在停点取零。相同的时间积分表明 $s(t)-s_j$ 在每个停点平坦，故 $\Gamma_i(s(t))$ 的各腿光滑接合。这里两路的钟速因子均为 $1$，由轮廓函数的导数有界，两钟均满足 $|\alpha_1|=O(c^2\varepsilon/h)$。固定 $h$ 后，对所有充分小的 $r$，此上界低于 $c^2K\varepsilon/(2r)$。各轮廓函数有界，故 $\varepsilon$ 充分小时两条世界线均为类时。由此得到相应的上界，$r g_*/c^2$ 中的 $O(\varepsilon^2)$ 误差对 $r$ 一致。
+
+反射对称性给出 $q(s)=q(L-s)$，故对 $dt=ds/(c\sqrt q)$ 积分即得 $s(T-t)=L-s(t)$。在起点和终点等待相同时间即可实现任意更长的行程用时。由 $n_2(s)=n_1(L-s)$，两钟的固有时率 $\sqrt{n_i(s(t))^2-q(s(t))}$ 互为时间反射，终点读数相等。若再在 $s_0$ 处插入一次坐标时长为 $w$ 的共同等待，第一只钟在终点便恰好多走 $\varepsilon w$。等待时两钟的走时率分别为 $1+\varepsilon$ 和 $1$，两处钟速因子的空间梯度均为零，故两钟的固有加速度均为零。
 
 ## 两种测地线的公共曲线与短首腿读数 {#ou-induced-geodesic-short-leg-clock}
 
@@ -164,3 +258,34 @@ K\delta\log(1/\delta)\int_0^c\frac{1-\cos y}{y^2}\,dy.
 $$
 
 取 $c=\infty$ 得到完整系数。尾部计数在离零点有正距离处给出缩放测度 $K y^{-2}\,dy$。近零处用 $1-\cos y\le y^2/2$ 和截断二阶矩 $\mathbb E[\Gamma^2;|\Gamma|\le T]\sim K T\log T$，后二者由尾积分和端点扣除得到。大 $y$ 部分由缩放尾质量控制。固定截断下该延迟给出 $t^8$ 阶缺损。这些读数需要有符号标记相位与登记曝露保持一致。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+## 短实际测地腿的精确代数输运 {#ou-oblique-geodesic-transcendence}
+
+`ARGUED` 在正则腰部的充分短凸坐标域内，取一条实际最短测地线，端点法线与有向标架为代数坐标。设其角向投影非恒定。离开腰部的情况下，它的守恒角动量 $p$ 为超越数。完整有符号输运具有代数系数，当且仅当端点纬度满足 $\lambda_1=-\lambda_0$。代数端点的腰部弧与纯子午线有代数输运。从腰部出发的上述斜腿在腰部的实际切线也非代数。
+
+记 $b=1/\sqrt2$、$A=b-1/2$、$B=b+1/2$。沿实际腿选择递增方位角，令总变化为 $\Phi>0$。反射与唯一性固定了角向截面。若 $p$ 为代数数，令 $x=\tan(\lambda/2)$，则方位角为椭圆曲线上的积分：
+
+$$
+E:\quad y^2=(A-Bx^2)^2-p^2(1+x^2)^2,\qquad
+\omega=i\,d\varphi=\frac{2ibp(1+x^2)\,dx}{(A-Bx^2)y}.
+$$
+
+以实际弧长 $s$ 参数化，实际曲线采用 $y=(1+x^2)R(\lambda)b\,d\lambda/ds$ 的曲面片。由于 $dx/y$ 在分支点正则，该公式可通过纬度转折点。曲线离开腰部，故 $0<p<A$。四次多项式有四个不同根，根的平方是 $(A-p)/(B+p)$ 及 $(A+p)/(B-p)$。微分在无穷远点正则。其四个单极点是 $x=\pm\sqrt{A/B}$ 的两片，此处 $y=\pm ip(1+x^2)$。代入留数公式得留数 $\pm b/\sqrt{AB}=\pm\sqrt2$。代数端点法线给出 $E$ 上两个代数端点，也给出代数数 $e^{i\Phi}$。
+
+令 $D$ 为这四个极点的约化模，取 $E$ 关于该模的广义 Jacobian $J_D$。它是普通椭圆 Jacobian 由三维环面的扩张。代数的带基点 Abel 映射把 $J_D$ 上的代数不变微分 $\alpha$ 拉回为 $\omega$。在用微分对偶空间模掉积分周期的解析表示中，环面周期由绕各穿孔的小圈生成，只有一个总和关系。每个周期等于 $2\pi i$ 乘一个环面余特征，$\alpha$ 在该周期的值等于 $2\pi i$ 乘相应留数。因此 $\alpha$ 在整数环面余特征上的取值属于 $\sqrt2\mathbb Z$。Abel 路径对数 $u$ 的指数为代数点，且 $\alpha(u)=i\Phi$。[广义 Jacobian 与周期](https://arxiv.org/pdf/1805.10104#page=53)
+
+将 Wüstholz 解析子群定理的对数形式用于 $J_D\times\mathbb G_m$ 李代数中的 $(u,i\Phi)$。它的指数为代数点，并位于代数超平面 $\alpha(v)-w=0$。定理给出连通代数子群 $H$，其复化李代数包含此向量并位于该超平面。因 $i\Phi\ne0$，$H$ 到末端乘法群的投影非平凡。$H$ 模去其环面是阿贝尔簇，到 $\mathbb G_m$ 的映射必为常数。因此该投影在 $H$ 的环面上非平凡。这个环面的某个整数余特征具有非零整数末坐标，而超平面条件使该整数属于 $\sqrt2\mathbb Z$，矛盾。由此 $p$ 为超越数。腰部端点的实际子午对水平斜率绝对值为 $\sqrt{R(0)^2-p^2}/p$。若斜率代数，则 $p^2$ 代数。[解析子群定理](https://arxiv.org/pdf/1805.10104#page=59) · [原始定理](https://doi.org/10.2307/1971515)
+
+特别地，两条代数端点的混合腿若实际长度与正端点法线重合度相同，就不能在腰部形成实际直角。这两项读数在短图中确定绝对纬度与角向距离，故两条实际切线斜率有相同绝对值 $\sigma$。两条单位水平角向的内积代数，直角却要求其等于超越数 $\pm\sigma^2$。取小的正有理数 $q$，令绝对纬度为 $2\arctan(q/10)$、角向距离为 $2\arctan q$，则 $\sigma$ 趋于 $b/[10R(0)]<1$。这个出口钟在实方位中允许直角，代数方位却排除直角。
+
+法线短弧的有符号输运由两个端点法线之间的代数最小旋转给出，其角向截面有代数垂轴。记 $A_P=\int_P\sin\lambda\,d\varphi$、$R_j=R(\lambda_j)$。实际输运相对法线短弧的有符号半角，由两条腿的面积积分差的一半给出。$A_P$ 的两个端点项 $\arccos(p/R_j)$ 依纬度转折取同号或反号。在转折处 $p=R(\lambda)$，反余弦项为零。任一端点转折会与 $p$ 的超越性矛盾。令 $c=\cos A_P$，在余弦公式中平方消去两个平方根的乘积，得
+
+$$
+p^2=\frac{(R_0R_1)^2(1-c^2)}{R_0^2+R_1^2-2R_0R_1c}.
+$$
+
+若 $R_0\ne R_1$，正分母意味着输运修正不能为代数。端点纬度相等且非零时有一次转折，$|A_P|=2\arccos(p/R_0)>0$，同一反解仍适用。后一情形中，充分短的腿保持在同一侧。单位速度方程为 $\lambda''=-a(s)\lambda$，局部有 $0\le a\le K$。若有两个零点，在短于 $\pi/\sqrt K$ 的区间内会与 Dirichlet Poincaré 不等式矛盾。指向腰部的严格加速度给出唯一转折。端点纬度相反时，等距 $(\lambda,\varphi)\mapsto(-\lambda,\Phi-\varphi)$ 交换两端。唯一性使实际腿和法线短弧的纬度对方位角反对称，因此两面积积分均为零，有符号输运严格相同。
+
+有限个代数双侧四元数门的乘积在代数标架中仍有代数全标架系数。旋覆盖的代数纤维有限，有符号提升也为代数。因此上述从腰部出发的斜腿即使端点双有理，也不能由这种门词精确回放。斜腿抵达腰部后，可按连续垂直角方向接一条或两条代数腰部测地线，使路线具有一次或两次实际直角。全程只有一个非代数因子时，额外的代数因子不能移除全程输运的障碍。多条斜腿修正相乘时还可有其他抵消条件。
+
+抵消情形还给出一个精确有理的有符号族。在相反纬度 $-\lambda,+\lambda$、角向距离 $\Phi$ 的端点间，法线短弧的有符号分母平方为 $2+2\langle N_0,N_1\rangle=4\cos^2\lambda\cos^2(\Phi/2)$。取 $\lambda=2\arctan a$、$\Phi=4\arctan q$，其中 $a,q$ 为小的正有理数。两端法线和登记体射线均有理，正分母和有符号一步也有理。实际斜腿虽有超越角动量，仍给出这同一个精确有符号步。前述 Clairaut 障碍区分两条几何轨迹。
