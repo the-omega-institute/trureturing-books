@@ -2,6 +2,58 @@
 
 These inversions use the static lapse model on the minimal arc body.
 
+## At which constant speed do clocks on mirror routes agree when they reunite? {#ou-lapse-single-speed-reunion}
+
+`ARGUED` Set two carried clocks to zero at the same departure event. On the following smooth mirror routes both geometric clocks agree at every arclength, yet the carried clocks record equal arrival proper times at exactly one common constant speed. In the regular meridian–azimuth section of the minimal arc body, put $\lambda=\sqrt2\,u$, where $u$ is signed meridian arclength from the waist. The section has radius $f=\cos\lambda/\sqrt2-1/2$ and induced metric $g_B=\tfrac12\,d\lambda^2+f^2d\varphi^2$. Fix $0<b\le\pi/12$ and guide the clocks from $A=(-b,0)$ to $B=(b,0)$ along
+
+$$
+\varphi_\pm(\lambda)=\pm b(1-\lambda^2/b^2),\qquad -b\le\lambda\le b.
+$$
+
+Both routes have $ds=\rho\,d\lambda$ with $\rho=\sqrt{1/2+4f^2\lambda^2/b^2}$. Thus at matched arclength $s$ they share the latitude $\lambda$ and causal coordinate $U=1/2+\sin\lambda/\sqrt2$. The unit normal $N=(\sin\lambda,\cos\lambda\cos\varphi,\cos\lambda\sin\varphi)$ gives the fixed-start overlap
+
+$$
+q=N_A\cdot N=-\sin b\sin\lambda+\cos b\cos\lambda\cos\varphi
+\ge\cos^3 b-\sin^2 b>0.
+$$
+
+Since $q$ is even in $\varphi$, the fixed-start normal potential $\Phi_A=-\log q$ also agrees pointwise. From $A$ to every $s$, the two routes therefore give identical readings for each of $\int dU$ and $\int d\Phi_A$. [Fixed-start normal potential and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
+
+Use the spatial coordinate $W_y=f\sin\varphi$ to prescribe one static lapse $n=1/h$ near both routes, with $h=1+(U-1/2)(1/2+W_y)$. Along the routes $|W_y|\le f\le f(0)<1/4$, so $|h-1|<R_b=3\sin b/(4\sqrt2)<3/16$. By continuity $h>0$ on a neighborhood. In the metric $g=-c^2n^2dt^2+g_B$, a common constant speed $v=ds/dt>0$ brings both clocks to $B$ at coordinate time $L/v$, where $L$ is their common length. Put $x=(v/c)^2$. Timelikeness requires $xh^2<1$ along both routes, and $v\,d\tau/ds=f_x(h)=\sqrt{1-xh^2}/h$.
+
+For $0<\lambda<b$ write $Y=f\sin\varphi_+$ and $r_\pm=(\sin\lambda/\sqrt2)(1/2\pm Y)$. Since $0<Y<1/4$, we have $0<r_-<r_+<R_b$. Both $Y$ and $\rho$ are even in latitude, so the restrictions $h_\pm$ satisfy $h_\pm(\lambda)=1+r_\pm$ and $h_\pm(-\lambda)=1-r_\pm$. Pairing the two latitudes gives the arrival difference
+
+$$
+\begin{aligned}
+S_x(r)&=f_x(1+r)+f_x(1-r),\\
+D(x)&=v(\tau_+(B)-\tau_-(B))
+=\int_0^b [S_x(r_+)-S_x(r_-)]\,\rho\,d\lambda .
+\end{aligned}
+$$
+
+We have $\partial_x f_x=-Q_x/2$ with $Q_x(h)=h/\sqrt{1-xh^2}$. For $x>0$, strict convexity follows from $Q_x''(h)=3xh/(1-xh^2)^{5/2}>0$, so $Q_x(1+r)+Q_x(1-r)$ strictly increases with $r>0$. Differentiating the smooth integrand on the compact routes gives $D'(x)<0$ throughout the common timelike interval.
+
+Since $f_x'(h)=-1/[h^2\sqrt{1-xh^2}]$, comparing the squares of the two positive denominators shows that for $r>0$, $\partial_r S_x$ has the sign of $T(r)-x$, where
+
+$$
+T(r)=\frac{(1+r)^4-(1-r)^4}{(1+r)^6-(1-r)^6}
+=\frac{2(1+r^2)}{3+10r^2+3r^4}.
+$$
+
+$T$ decreases strictly from $2/3$ since $1/T=\tfrac32(1+r^2)+2r^2/(1+r^2)$ increases strictly. On every $[r_-,r_+]$ with $0<\lambda<b$, $S_x$ thus increases strictly at $x=T(R_b)$ and decreases strictly at $x=2/3$. Hence $D(T(R_b))>0>D(2/3)$. Both test values are timelike since $(2/3)(1+3/16)^2<1$. Continuity and strict monotonicity give exactly one $x_*\in(T(R_b),2/3)$ at which the reunion proper times agree. As $b\to0$, $R_b\to0$ gives $v_*/c=\sqrt{x_*}\to\sqrt{2/3}$.
+
+At every common timelike speed, $h_+<h_-$ for $-b<\lambda<0$ and $h_+>h_-$ for $0<\lambda<b$. Since $f_x'<0$, the accumulated reading difference increases strictly up to the waist and decreases strictly thereafter. At $v_*$ it starts at zero and returns to zero at $B$, so the plus clock leads at every $0<s<L$, with its largest lead at the waist. This calculation assumes the prescribed static lapse and guided motion. A physical realization would require dynamics for the lapse source and the guiding forces.
+
+The equal-time speed and the waist lead have different size dependences. Let $t=|\lambda|/b$, $f_0=1/\sqrt{2}-1/2$ and
+$$
+I_j=\int_0^1t^j(1-t^2)\sqrt{\tfrac12+4f_0^2t^2}\,dt.
+$$
+Uniformly for $0\le t\le1$, $r_+^2-r_-^2=f_0b^3t^2(1-t^2)+O(b^5)$, and $r_+^2+r_-^2=b^2t^2/4+O(b^4)$. The even Taylor expansion of $S_x$ has quadratic coefficient $\partial_h^2 f_x(1)=(2-3x)/(1-x)^{3/2}$ and quartic coefficient $\partial_h^4 f_x(1)/12$. At $x=2/3$ the first coefficient has derivative $-9\sqrt3$ in $x$, and the second is $-7\sqrt3$. The root bracket gives $x_*-2/3=O(b^2)$. Substituting in $D(x_*)=0$ gives
+$$
+x_*=\frac23-\frac{7 I_4}{36 I_2}b^2+O(b^4).
+$$
+On the first half, $h_--h_+=\sqrt2 f_0b^2t(1-t^2)+O(b^4)$. At $x_*$, the derivative $\partial_h f_x(1)=-\sqrt3+O(b^2)$ and the second derivative at $1$ is $O(b^2)$. Thus integrating the first-half rate difference and dividing by $v_*$ gives the waist lead $(3f_0/c)I_1 b^3+O(b^5/c)$. The arrival difference is exactly zero at that speed.
+
 ## Which speed changes distinguish clock rates at the same arrival time? {#ou-lapse-common-schedule-rigidity}
 
 `ARGUED` Match two equal-length routes with common endpoints by arclength $s\in[0,L]$. They can pass through the same clock rates in reverse order, so their total proper times can agree at every common constant speed. Now fix the arrival time and let both clocks follow the same speed schedule at the same arclength. If the local rates differ anywhere, a constant baseline and two small, opposite speed changes there suffice to detect the difference while keeping the arrival time fixed.
