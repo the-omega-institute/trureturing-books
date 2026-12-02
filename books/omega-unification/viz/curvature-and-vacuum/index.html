@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-title-en="OMEGA//CURVATURE · Hinge Curvature and Vacuum Cancellation">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMEGA//CURVATURE 铰链曲率与真空抵消</title>
+<meta name="description" content="第十章：等边四单纯形沿三角面的二面角 θ = arccos(1/4)，绕铰链 q 个单形，角亏 2π − qθ 在 q = 4 时为正（缺口），q = 5 时为负（重叠）。第十一章：四层权重 (−1, 3, −3, 1) 的热迹在 X = 0 恰好抵消，X &gt; 0 时净值 −(1 − e^−X)³ 为负。 Chapter 10: the dihedral angle of the equilateral 4-simplex along a triangle is θ = arccos(1/4); with q simplices round a hinge the deficit 2π − qθ is positive at q = 4 (a gap) and negative at q = 5 (an overlap). Chapter 11: the four layers (−1, 3, −3, 1) cancel at X = 0, and for X &gt; 0 their net heat trace −(1 − e^−X)³ is negative.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="../assets/shell.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body data-viz-id="curvature-and-vacuum">
+<div class="app lab" id="app">
+<header class="top">
+  <div class="brand">
+    <a class="crumb" href="../"><span class="zh">◂ 可视化索引</span><span class="en">◂ Visualizations</span></a>
+    <h1 class="logo" data-text="OMEGA//CURVATURE">OMEGA<span>//</span>CURVATURE</h1>
+    <div class="tagline"><span class="zh">铰链角亏与真空抵消 · <em>四个单形围不满一圈，五个就叠出来；四层热迹在 X = 0 恰好抵消，X &gt; 0 时只剩负的余量。</em></span><span class="en">Hinge deficit and vacuum cancellation · <em>four simplices fall short of a full turn and five overlap; four heat layers cancel at X = 0 and leave a negative remainder for every X &gt; 0.</em></span></div>
+  </div>
+  <div class="status"><span class="pill" id="pillA">—</span><span class="pill" id="pillB">—</span><div class="langs" role="group" aria-label="语言 Language"><button data-lang-set="zh" aria-pressed="true">中</button><button data-lang-set="en" aria-pressed="false">EN</button></div></div>
+</header>
+
+<aside class="col deck" id="rail" aria-label="实验控制" data-aria-en="Experiment controls">
+  <section class="panel sec">
+    <h2><span class="zh">实验卡带</span><span class="en">Experiments</span><span class="aside">4</span></h2>
+    <div class="presets cards" id="presets">
+      <button class="preset" data-preset="hinge-gap" aria-pressed="false"><span class="code">q = 4 · GAP</span><span class="cn zh">四个单形：留下 +57.91° 的缺口</span><span class="cn en">Four simplices leave a +57.91° gap</span></button>
+      <button class="preset" data-preset="hinge-deficit" aria-pressed="false"><span class="code">q = 4 → 5</span><span class="cn zh">第五个单形补满缺口，再重叠 17.61°</span><span class="cn en">The fifth fills the gap and overlaps 17.61°</span></button>
+      <button class="preset" data-preset="vacuum-cancel" aria-pressed="false"><span class="code">X = 0 · (−1, 3, −3, 1)</span><span class="cn zh">四层热迹恰好抵消</span><span class="cn en">The four layers cancel exactly</span></button>
+      <button class="preset" data-preset="vacuum-stencil" aria-pressed="false"><span class="code">X = 0 → 1</span><span class="cn zh">各层衰减，净热迹落到负值</span><span class="cn en">The layers decay, the net trace turns negative</span></button>
+    </div>
+    <p class="note" id="presetNote"></p>
+  </section>
+  <section class="panel sec">
+    <h2><span class="zh">怎么玩</span><span class="en">How to play</span></h2>
+    <p class="note"><span class="zh">铰链卡：拖动琥珀圆环（正在放的楔的前沿）绕铰链转，松手停在最近的整数价数；时间轴是价数 q。热迹卡：上下拖动琥珀圆环（第二层柱顶），或在右图里横向拖动；时间轴是无量纲固有时 X。右栏可以直接选 q 或调 X。</span><span class="en">Hinge cards: drag the amber ring (the leading edge of the wedge being placed) round the hinge; on release it settles on the nearest whole valence; the rail is the valence q. Heat cards: drag the amber ring (the top of the second layer) up or down, or drag across the right-hand chart; the rail is the dimensionless proper time X. The right column sets q or X directly.</span></p>
+  </section>
+</aside>
+
+<main class="center">
+  <div class="stage" id="stage" data-thumb aria-label="铰链的法平面截面：一个个二面角楔绕铰链排开，留下缺口或叠出重叠；或四层带号热迹、它们的累加与净值" data-aria-en="The normal section of a hinge: dihedral wedges laid round it, leaving a gap or running into an overlap; or four signed heat layers, their running sum and the net">
+    <canvas class="fill" id="cv"></canvas><div class="scan"></div><div class="vig"></div>
+    <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
+    <div class="hud-tl" id="hudTl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
+    <button type="button" class="handle" id="stageHandle" aria-label="拖动或用方向键移动琥珀圆环" data-aria-en="Drag or use the arrow keys to move the amber ring" hidden></button>
+    <div class="hud-bl" id="legend"></div>
+  </div>
+  <div class="tour" id="tour"><button class="tbtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button><div class="what"></div><button class="tbtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button></div>
+  <div class="strip">
+    <section class="panel"><div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div><canvas id="plot" aria-label="条带小图：沿时间轴什么在变" data-aria-en="Strip plot: what changes along the rail"></canvas></section>
+  </div>
+</main>
+
+<aside class="col side" id="evidence" aria-label="参数、读数与依据" data-aria-en="Parameters, readouts and evidence">
+  <button class="chip" id="infoBtn" type="button"><span class="zh">理论接口 · 这不是证明</span><span class="en">Theory interface · not a proof</span></button>
+  <section class="panel sec" id="ctlPanel">
+    <h2><span class="zh">本卡的旋钮</span><span class="en">Dials of the card</span><span class="aside" id="ctlAside">—</span></h2>
+    <div class="grp" data-scene="hinge">
+      <div class="ctl"><span class="lab"><span class="zh">价数 q：绕这个铰链的四单纯形个数</span><span class="en">Valence q: four-simplices round this hinge</span></span><div class="chips" id="qChips" role="group" aria-label="价数 q" data-aria-en="Valence q"><button class="chip" data-q="3" aria-pressed="false">q = 3</button><button class="chip" data-q="4" aria-pressed="false">q = 4</button><button class="chip" data-q="5" aria-pressed="false">q = 5</button><button class="chip" data-q="6" aria-pressed="false">q = 6</button><button class="chip" data-q="7" aria-pressed="false">q = 7</button></div></div>
+    </div>
+    <div class="grp" data-scene="vacuum" hidden>
+      <div class="field"><label for="xIn"><span class="zh">无量纲固有时 X = a t</span><span class="en">Dimensionless proper time X = a t</span></label><output id="xOut" for="xIn">—</output><input id="xIn" type="range" min="0" max="3" step="0.01" value="1"></div>
+    </div>
+  </section>
+  <section class="panel sec" id="readouts" aria-live="polite">
+    <h2><span class="zh">读数</span><span class="en">Readouts</span><span class="aside">NUM</span></h2>
+    <dl class="ro">
+      <div class="key"><dt id="roKeyL">—</dt><dd><b><output id="roKey">—</output></b><span id="roKeySub"></span></dd></div>
+      <div class="v wide" id="roRow1"><dt id="roL1">—</dt><dd><output id="roV1">—</output></dd></div>
+      <div class="wide" id="roRow2"><dt id="roL2">—</dt><dd><output id="roV2">—</output></dd></div>
+      <div class="v wide" id="roRow3"><dt id="roL3">—</dt><dd><output id="roV3">—</output></dd></div>
+      <div class="c wide" id="roRow4"><dt id="roL4">—</dt><dd><output id="roV4">—</output></dd></div>
+      <div class="m wide" id="roRow5"><dt id="roL5">—</dt><dd><output id="roV5">—</output></dd></div>
+    </dl>
+    <p class="note" id="roNote"></p>
+  </section>
+  <section class="panel sec" id="basis">
+    <h2><span class="zh">依据</span><span class="en">Evidence</span><span class="aside">NUM · ARGUED · MODEL</span></h2>
+    <div class="lean num" id="basisNum"><span class="ok">NUM</span><span><span class="zh">—</span><span class="en">—</span></span></div>
+    <div class="lean argued"><span class="ok">ARGUED</span><span><span class="zh">手工推导：把正四单纯形的五个顶点放在 ℝ⁵ 的五个基向量上，任意两个四面体面的外法向夹角余弦为 −1/4，所以沿它们公共三角面的二面角 θ = π − arccos(−1/4) = arccos(1/4)。绕一个铰链的 q 个单形合计 qθ，角亏 2π − qθ 在 q = 4 时为正、q = 5 时为负。文献结果，未在本书形式化：余弦为有理数的 π 的有理倍角，其余弦只能是 0、±1/2、±1（Niven 定理，I. Niven,《Irrational Numbers》, 1956），所以 θ/π 是无理数，没有整数 q 使 2π − qθ = 0。<br>手工推导：令 y = e<sup>−X</sup>，−1 + 3y − 3y² + y³ = −(1 − y)³，这就是四层的净热迹 H(X)。权重 (−1, 3, −3, 1) 放在 k = 0, 1, 2, 3 处时 Σ g<sub>k</sub>kⁿ 在 n = 0, 1, 2 为零、n = 3 为 6，所以 H(X) = −X³ + O(X⁴)；又因 0 ≤ 1 − e<sup>−X</sup> ≤ min(X, 1)，得 −min(X³, 1) ≤ H(X) ≤ 0，X &gt; 0 时 H(X) &lt; 0。第十一章定义 ρ = −Q⁴/(32π²)·Σ g<sub>k</sub>E₃(z<sub>k</sub>/x)，即 −32π²ρ/M<sub>P</sub>⁴ = ∫ H(t) t⁻³ dt；热迹处处为负时右边为负，前导负号使 ρ &gt; 0。</span><span class="en">Derived by hand: place the five vertices of the regular 4-simplex on the five basis vectors of ℝ⁵; the outward normals of any two tetrahedral facets meet at an angle of cosine −1/4, so the dihedral angle along their common triangle is θ = π − arccos(−1/4) = arccos(1/4). The q simplices round a hinge fill qθ, and the deficit 2π − qθ is positive at q = 4 and negative at q = 5. Literature result, not formalized in this book: a rational multiple of π whose cosine is rational has cosine 0, ±1/2 or ±1 (the theorem of Niven: I. Niven, Irrational Numbers, 1956), so θ/π is irrational and no whole q makes 2π − qθ = 0.<br>Derived by hand: with y = e<sup>−X</sup>, −1 + 3y − 3y² + y³ = −(1 − y)³, the net heat trace H(X) of the four layers. With the weights (−1, 3, −3, 1) at k = 0, 1, 2, 3, Σ g<sub>k</sub>kⁿ vanishes for n = 0, 1, 2 and equals 6 for n = 3, so H(X) = −X³ + O(X⁴); and since 0 ≤ 1 − e<sup>−X</sup> ≤ min(X, 1), −min(X³, 1) ≤ H(X) ≤ 0, with H(X) &lt; 0 for X &gt; 0. Chapter 11 defines ρ = −Q⁴/(32π²)·Σ g<sub>k</sub>E₃(z<sub>k</sub>/x), that is −32π²ρ/M<sub>P</sub>⁴ = ∫ H(t) t⁻³ dt; with a heat trace negative throughout, the right side is negative and the leading minus makes ρ &gt; 0.</span></span></div>
+    <div class="lean model"><span class="ok">MODEL</span><span><span class="zh">画法：铰链（一个三角面）垂直于纸面，只画它的法平面截面。每个四单纯形在截面上是一个 θ 宽的楔，从水平向右的射线起逆时针依次排开；越过 360° 的部分画在外圈第二层，表示它压在已有的楔上（重叠），没有楔覆盖的扇形是缺口。时间轴让 q 在整数之间连续变化，只为画出下一个楔正被放进去的过程，真实铰链的价数只取整数。第十一章两张卡取单位重数 D = 1，横轴 X = a t 是无量纲固有时，只画四层模板本身的热迹，不是完整谱；页面不由此推出任何物理参数。</span><span class="en">Drawing conventions: the hinge (a triangle) stands perpendicular to the page and only its normal section is drawn. Each four-simplex is a wedge of width θ in that section, laid anticlockwise from the ray pointing right; the part past 360° is drawn on a second, outer layer, lying on top of wedges already there (an overlap), and a sector no wedge covers is a gap. The rail lets q run between whole numbers only to draw the next wedge on its way in; a real hinge has a whole valence. The two chapter-11 cards take unit multiplicity D = 1 and the dimensionless proper time X = a t, and draw the heat trace of the four-layer stencil alone, not a full spectrum; the page derives no physical parameter from it.</span></span></div>
+  </section>
+</aside>
+
+<footer class="rail"><div class="transport"><button class="tbtn" id="rew" aria-label="回到起点" data-aria-en="Back to the start">⏮</button><button class="tbtn" id="play" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▶</button><span class="chips" id="speedChips" role="group" aria-label="播放速度" data-aria-en="Playback speed"><button class="chip" data-speed="0.5" aria-pressed="false">0.5×</button><button class="chip" data-speed="1" aria-pressed="true">1×</button><button class="chip" data-speed="2" aria-pressed="false">2×</button></span></div><div class="clock"><span class="tau" id="tau"></span><input type="range" id="now" min="0" max="4" step="any" value="2" aria-label="时间轴：铰链卡上是价数 q，热迹卡上是 X" data-aria-en="Rail: the valence q on the hinge cards, X on the heat cards"></div><div class="keys"><kbd>Space</kbd> <span class="zh">播放</span><span class="en">play</span> · <kbd>←</kbd><kbd>→</kbd> <span class="zh">q 每次 1，X 每次 0.25</span><span class="en">q by 1, X by 0.25</span></div></footer>
+</div>
+
+<div class="drawer" id="drawer" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="row"><h2 id="drawerTitle"><span class="zh">理论接口 · 铰链角亏与四层热迹</span><span class="en">Theory interface · hinge deficit and the four-layer heat trace</span></h2><button class="chip" id="drawerClose"><span class="zh">关闭 Esc</span><span class="en">Close Esc</span></button></div>
+  <div class="zh">
+    <p class="lede">这是数值演示，不是证明。页面画两样东西：第十章里一个铰链的法平面截面，绕它的 q 个等边四单纯形各占二面角 θ = arccos(1/4)；第十一章里四层权重 (−1, 3, −3, 1) 的带号热迹。读者拖动的是价数 q 或无量纲固有时 X；不变的是 θ、权重本身与它们的 0 至 2 阶矩为零。页面上的数由脚本按双精度现算（NUM），推导与文献结果标 ARGUED，画法标 MODEL，本页不引用 Lean 定理。</p>
+    <ol>
+      <li><b>铰链角亏。</b>q 个楔合计 qθ，2π − qθ 在 q = 3, 4 时为正（缺口），q = 5, 6, 7 时为负（重叠），只在 4 与 5 之间的 2π/θ ≈ 4.767 处变号，没有整数取到它。书中：<a href="../../zh/ch10-regge-gravity-and-spin2.html#def-ou-ch10-regge-action" target="_top">第十章 四维等边单纯形雷吉作用</a></li>
+      <li><b>四层热迹。</b>平方质量 0、μ²、2μ²、3μ² 上的四层 −1、3e<sup>−X</sup>、−3e<sup>−2X</sup>、e<sup>−3X</sup> 在 X = 0 恰好抵消；X &gt; 0 时净值 −(1 − e<sup>−X</sup>)³ 为负，起点处像 −X³。书中：<a href="../../zh/ch11-induced-gravity-and-dark-energy.html#def-ou-ch11-four-layer-vacuum" target="_top">第十一章 四层正真空差分</a></li>
+      <li><b>依据。</b>下面附上依据栏的全部依据框。</li>
+    </ol>
+  </div>
+  <div class="en">
+    <p class="lede">This is a numerical illustration, not a proof. The page draws two things: from chapter 10, the normal section of one hinge, where each of the q equilateral four-simplices round it takes the dihedral angle θ = arccos(1/4); from chapter 11, the signed heat trace of the four layers with weights (−1, 3, −3, 1). The reader moves the valence q or the dimensionless proper time X; what does not move is θ, the weights, and the vanishing of their 0th to 2nd moments. The numbers of the page are computed by the script in double precision (NUM), derivations and literature results are marked ARGUED, drawing conventions MODEL; the page cites no Lean theorem.</p>
+    <ol>
+      <li><b>Hinge deficit.</b> q wedges fill qθ, and 2π − qθ is positive for q = 3, 4 (a gap) and negative for q = 5, 6, 7 (an overlap); it changes sign only at 2π/θ ≈ 4.767, between 4 and 5, which no whole number reaches. In the book: <a href="../../en/ch10-regge-gravity-and-spin2.html#def-ou-ch10-regge-action" target="_top">Chapter 10, the four-dimensional equilateral simplicial Regge action</a></li>
+      <li><b>Four-layer heat trace.</b> The layers −1, 3e<sup>−X</sup>, −3e<sup>−2X</sup>, e<sup>−3X</sup> at the squared masses 0, μ², 2μ², 3μ² cancel exactly at X = 0; for X &gt; 0 the net −(1 − e<sup>−X</sup>)³ is negative and starts like −X³. In the book: <a href="../../en/ch11-induced-gravity-and-dark-energy.html#def-ou-ch11-four-layer-vacuum" target="_top">Chapter 11, the four-layer positive vacuum stencil</a></li>
+      <li><b>Evidence.</b> All evidence boxes of the panel follow below.</li>
+    </ol>
+  </div>
+  <div class="drawer-evidence" id="drawerEvidence"></div>
+</div></div>
+<script src="main.js"></script>
+</body>
+</html>
