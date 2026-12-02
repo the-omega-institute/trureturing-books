@@ -542,6 +542,50 @@ $$
 
 因此每个非零 $h\in C_c^\infty((0,10);\mathbb C)$，只要在这 $524288$ 个格上的积分均为零，就满足 $\mathcal W_{\rho,5}(h)>\|h\|_2^2/2$。这是完整型的补空间下界，连续论证仍属手工推导（`ARGUED`）；有理核算没有组装或认证巨大的有限矩阵。有限块及其与补空间的全部耦合尚待控制，整个长度十测试类和任意支撑的正性仍未由此得到。[格 Schur 比较](appendix-b-cm-schur-inverses.md) 所用固定截断算子的正性必须单独检验。
 
+**载波间算术耦合的界不随载波数增长。** 逐块取绝对值再相加会带来调和级数损失；保留端点相位则给出统一界。以下是手工推导（`ARGUED`），只控制不同载波之间的算术块。在 $\mathcal H_{10}=L^2((0,10);\mathbb C)$ 中，继续用 $Q_m$ 表示上述细格均值补空间投影。令 $N=256$、$m=524288$、$\Delta=10/N$、$t_1=m\pi/5$，任取有限集合 $\mathcal P\subset\mathbb Z_{>0}$，并定义
+
+$$
+\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipt_1x},
+\qquad p\in\mathcal P,\quad0\le j<N.
+$$
+
+每个细格恰含 $p$ 个周期，每个包络格恰含 $2048p$ 个周期。因此这些函数正交归一，其合成映射 $U$ 是到 $Q_m\mathcal H_{10}$ 的等距嵌入；每个载波的 $N$ 个复系数可独立选择。对 $0<r<10$，取原区间内的有向平移 $T_rf(x)=f(x+r)$，区间外延零。写 $r=(d+\theta)\Delta$，其中 $0\le d<N$、$0\le\theta<1$，并令 $(\mathsf S_dx)_j=x_{j+d}$，越界分量为零，$\mathsf S_N=0$。定义
+
+$$
+\begin{aligned}
+\mathsf H_{pq}&=\begin{cases}(p-q)^{-1},&p\ne q,\\0,&p=q,\end{cases}&
+\mathsf Z_r&=\operatorname{diag}_{p\in\mathcal P}(e^{ipt_1r}),\\
+\mathsf D_r&=\mathsf S_d-\mathsf S_{d+1},&
+\|\mathsf D_r\|&\le2.
+\end{aligned}
+$$
+
+对 $p\ne q$，直接积分两个格的交集，利用所有格端点的载波相位均为 $1$，得到
+
+$$
+\langle\psi_{p,i},T_r\psi_{q,j}\rangle
+ =\frac{e^{ipt_1r}-e^{iqt_1r}}{i(q-p)\Delta t_1}
+   \bigl(\mathbf1_{j=i+d}-\mathbf1_{j=i+d+1}\bigr).
+$$
+
+两种交集分别为 $\theta$ 错开的两个部分，其积分端点相位之差符号相反。越过区间右端的格仍取零，没有周期回绕。故从 $U^*T_rU$ 去掉同载波块后，所得算子恰为
+
+$$
+\mathsf C_r=\frac{i}{\Delta t_1}
+  (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)\otimes\mathsf D_r.
+$$
+
+离散 Hilbert 矩阵满足 $\|\mathsf H\|\le\pi$，与 $\mathcal P$ 的大小及其间隙无关：在圆周 Fourier 表示中，乘子 $i(\pi-u)$（$0<u<2\pi$）的第 $k\ne0$ 个 Fourier 系数为 $1/k$，常数项为零。把有限系数序列在整数轴上补零，再用 Parseval 恒等式和 $|i(\pi-u)|\le\pi$，即得这个压缩矩阵的范数界。$\mathsf Z_r$ 是酉矩阵，故交换子的范数至多为 $2\pi$，从而 $\|\mathsf C_r\|\le4\pi/(\Delta t_1)$。
+
+现在对 $V_{10}=\frac12\sum_n a_n(T_{r_n}+T_{r_n}^*)$ 求和，其中 $r_n=\log n$，保留全部 $322$ 个带符号项及 $25,625,15625$ 处的本原修正。记 $V_{\rm cross}$ 为 $U^*V_{10}U$ 的异载波部分。[完整有理系数枚举](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d)给出 $A=\sum_n|a_n|<97$，因此
+
+$$
+\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta t_1}
+ =\frac A{1024}<\frac{97}{1024}<\frac1{10}.
+$$
+
+此界适用于任意有限正整数载波集合，并由连续延拓适用于全部正整数载波的闭线性包；绝对值只用于这项误差估计。它没有控制同载波算术块或完整 Gamma 耦合，也没有穷尽 $Q_m$。连续混合尾下界、完整残差 Gram 验收及含有限秩 Schur 修正的 [$17/2$ 谱隙](appendix-b-cm-multilevel-schur.md#sec-ou-appb-cm-signed-residual-certificate)仍须各自证明。
+
 回到长度九，下面对同一个有界截断算子完成精确分块；上述完整尾项估计不自动成为该截断算子的补空间界。
 
 **同一截断算子的精确舒尔余项。** 令 $Ux=\sum_{j=-3}^3x_jp_j$，则 $U^*U=B$，正交投影为 $P=UB^{-1}U^*$。对 $0\le\lambda\le9/100000$，取 $J=2048$ 并定义

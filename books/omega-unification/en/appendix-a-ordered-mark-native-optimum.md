@@ -521,7 +521,7 @@ $$
 \begin{pmatrix}w+5x&y+5z\\-y+5z&w-5x\end{pmatrix},
 $$
 
-where $i\mapsto\operatorname{diag}(5,-5)$, $j\mapsto\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$ and $k=ij$. These two basis matrices square to $-I$ and anticommute, so $\rho$ preserves multiplication. The four basis images are independent and $\det\rho(q)=N(q)$ modulo $13$. In particular, $u$, every $C_s$, every $P_k$ and $25$ are invertible in this quotient. The two right factors split as
+where $i\mapsto\operatorname{diag}(5,-5)$, $j\mapsto\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and $k=ij$. These two basis matrices square to $-I$ and anticommute, so $\rho$ preserves multiplication. The four basis images are independent and $\det\rho(q)=N(q)$ modulo $13$. In particular, $u$, every $C_s$, every $P_k$ and $25$ are invertible in this quotient. The two right factors split as
 
 $$
 \rho(X_A)=(0,1)^{\mathsf T}(0,6),\qquad
@@ -568,6 +568,288 @@ The arithmetic state carries the complete word with its unread suffix on the rig
 
 Frozen classical RH continues to supply the separate arithmetic calibration of the prime-phase mean and Landau scale in (OM24). The deterministic unitary trace (OM25)–(OM29) uses rational gate products and route labels, without sampling zeros. These are distinct observable interfaces on the same actual-body route family. Each model separately specifies the physical costs of gate control, storage and readout.
 
+
+### TFT ternary parity with identical two-slot marginals {#ou-ordered-tft-parity}
+
+`MODEL / ARGUED` Any two of three original slots can carry no parity information, while one directed $j$-axis measurement of the fixed forward product $XY^{-1}Z$ recovers the product of all three signs exactly. Three conclusions connect this readout to arithmetic: six fixed bilateral divisibility rules realize it exactly; all eight inputs have the same radial norm log; and under a specified randomized prime-phase preparation, the optimal finite risk of complete calls equals that of a biased-sign experiment, with $\Theta(\log^2 T)$ calls at fixed error. We use the spherical probe and exact arithmetic models, comparing all coordinates in one registered oriented frame.
+
+**Source slots and directed readout.** Fix a latent parity $t\in\{\pm1\}$, draw independent fair masks $\epsilon_1,\epsilon_2$, and set $\epsilon_3=t\epsilon_1\epsilon_2$. The three original labelled slots are
+
+$$
+X=\frac{1+\epsilon_1 i}{\sqrt2},\qquad
+Y=\frac{1+\epsilon_2 j}{\sqrt2},\qquad
+Z=\frac{1+\epsilon_3 k}{\sqrt2},\qquad
+\mathcal T=XY^{-1}Z.
+$$
+
+Conditional on either $t$, each two-slot sign pair takes its four values with probability $1/4$: any two signs determine the third uniquely. Thus every subset of at most two original labelled slots is uniform, independently of $t$. Access may select slots in advance or choose at most two distinct slots of a fresh triple by a classical adaptive rule using observed signs and independent private randomness. The first sign is fair; conditional on its value, the sign in any distinct second slot remains fair. The entire selection and observation transcript is therefore independent of $t$. This access may reveal the selected signs and their rotors directly, while hiding the complete source input, unread slot and control record; it cannot inspect the raw integer encoding of that input.
+
+Act on unit imaginary quaternions by $q:v\mapsto qv\bar q$. The rightmost factor acts first, so the actual chronology is $Z,Y^{-1},X$, giving
+
+$$
+j\ \xrightarrow{\ Z\ }\ -\epsilon_3 i
+\ \xrightarrow{\ Y^{-1}\ }\ -\epsilon_2\epsilon_3 k
+\ \xrightarrow{\ X\ }\ t j,\qquad
+\langle j,\mathcal Tj\overline{\mathcal T}\rangle=t.
+$$
+
+This is the required one-axis readout. The sign of the directed Hopf vector must be retained: reporting only the unoriented line $\mathbb Rj$ identifies the two outputs. On the unit $S^2$, the three minor great-circle arcs each have length $\pi/2$; at both joins the incoming and outgoing tangents lie on distinct coordinate axes, giving two orthogonal turns. The coherent two-level version prepares the $+j$ eigenstate and measures $j$. Its two output eigenstates are orthogonal, so each readout again gives $t$ deterministically.
+
+**Six fixed divisibility rules.** Apply the preceding subsection's bilateral $\Omega$-FRACTRAN coordinatewise convention and mod-$13$ representation to the signed axis alphabet $\mathcal A=\{\pm i,\pm j,\pm k\}$. Fix the list $[R_i,R_{-i},R_j,R_{-j},R_k,R_{-k}]$ and, for each $v\in\mathcal A$, put
+
+$$
+C_v=1+v,\qquad K_v=3+2v,\qquad
+N(C_v)=2,\quad N(K_v)=13,\qquad
+R_v(Q)=\frac{C_vQ\overline{K_v}}{13}.
+$$
+
+Rule $R_v$ fires exactly when all four integer coordinates of the complete numerator are divisible by $13$, with no cancellation before the test. For any finite chronological word $v_1\cdots v_L$ satisfying $v_{r+1}\ne-v_r$, fix seed $1$ and define
+
+$$
+P_k=C_{v_k}\cdots C_{v_1},\qquad
+S_k=K_{v_L}\cdots K_{v_{k+1}},\qquad
+Q_k=P_kS_k\quad(0\le k\le L),
+$$
+
+with empty products equal to $1$ and complete input $Q_0=S_0$. For the matching letter $v=v_{k+1}$, we have $S_k=S_{k+1}K_v$ and $K_v\overline{K_v}=13$. Thus $C_vQ_k\overline{K_v}=13P_{k+1}S_{k+1}$, giving exactly $Q_{k+1}$.
+
+Every wrong rule must also fail. The representation $\rho$ above sends each $K_v$ to a nonzero rank-one matrix and each $C_v,P_k$ to an invertible matrix. For signed coordinate axes, $v\cdot w\in\{-1,0,1\}$, and the scalar part of $K_vK_w$ is $9-4v\cdot w$. It vanishes modulo $13$ exactly when $w=-v$, in which case the full product is $K_vK_{-v}=13$. Hence $K_vK_w\equiv0\pmod {13}$ exactly when $w=-v$. Since $\operatorname{adj}\rho(K_w)=\rho(K_{-w})$, the rank-one adjugate criterion shows that $K_v,K_w$ have the same right kernel exactly when $v=w$. The absence of adjacent inverse letters makes every adjacent rank-one contraction nonzero. Multiplying these contractions shows that every nonempty $S_k$ is nonzero rank one, with the right kernel of its rightmost letter $K_{v_{k+1}}$. Invertible left accumulation preserves the zero test, so
+
+$$
+C_vQ_k\overline{K_v}\equiv0\pmod {13}
+\quad\Longleftrightarrow\quad v=v_{k+1}\qquad(k<L).
+$$
+
+At $k=L$, the state $Q_L=P_L$ is invertible modulo $13$ and every $\overline{K_v}$ is nonzero, so all six rules reject. This includes $L=0$. The program fires exactly $L$ times and halts, with normalized output $Q_L/\sqrt{2^L}$. This uses the rank-one method attributed in the preceding subsection and establishes kernel separation for the six signed axes.
+
+The chronological labels in this experiment are $(v_1,v_2,v_3)=(\epsilon_3k,-\epsilon_2j,\epsilon_1i)$. Adjacent axes differ, satisfying the condition above. Norm multiplicativity gives $N(Q_k)=N(P_k)N(S_k)$, so the endpoint and common radial log are
+
+$$
+\frac{Q_3}{\sqrt8}=\mathcal T,\qquad
+\frac{Q_3j\overline{Q_3}}8=tj,\qquad
+N(Q_k)=2^k13^{3-k},\qquad
+\log N(Q_k)=k\log2+(3-k)\log13.
+$$
+
+All eight sign triples have the same norm and log at each arithmetic beat $k=0,1,2,3$. The integer intermediate state contains the complete encoded unread suffix; its raw direction is not the probe direction of the consumed prefix alone. Decoding the endpoint gives the directed measurement above.
+
+**Prime calibration and optimal finite risk.** Fix a prime $p$ and height $T$, with $N(T)>0$ counting positive nontrivial zero ordinates $0<\xi\le T$ with analytic multiplicity. The hidden hypothesis $h\in\{\pm1\}$ stays fixed across trials. Independently redraw an equally weighted ordinate $\xi$ on each trial and prescribe the conditional preparation
+
+$$
+\Pr(t=+1\mid\xi,h)=\frac{1+h\cos(\xi\log p)}2,
+\qquad \epsilon_1,\epsilon_2\ \text{are independent fair masks},\qquad
+\epsilon_3=t\epsilon_1\epsilon_2.
+$$
+
+The masks are also independent of $\xi,h,t$. This Bernoulli preparation is an input resource of the model: the hypothesis changes the parity preparation, with product and probe fixed. The two-slot source law stays uniform conditional on every hidden ordinate and either hypothesis. Complete calls hide the ordinate, sign labels and control record. Each provides only the ordinary operation of a fresh complete rotor $\mathcal T$, with no access between its slots. Define the raw cosine average
+
+$$
+c_p(T)=\frac1{N(T)}\sum_{0<\xi\le T}\cos(\xi\log p),\qquad
+\mathbb E[t\mid h]=h c_p(T),\qquad
+m_p(T)=\frac2\pi c_p(T).
+$$
+
+The last quantity is the sign mean in the earlier first-harmonic circular-offset model; this preparation uses the raw cosine directly, so its signal is $c_p$. Frozen classical RH [@thm-ou-ch03-imported-rh] supplies $\rho=1/2+i\xi$ and hence $p^{\rho-1/2}=e^{i\xi\log p}$. In the [sharp-cutoff Landau sum of Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), set $x=p$, $J_T(0)=T$ and $\Lambda(p)=\log p$. Divide by $\sqrt p\,N(T)$ and take real parts to obtain the signed finite calibration
+
+$$
+c_p(T)=-\frac{T}{2\pi N(T)}\frac{\log p}{\sqrt p}
++O_p\!\left(\frac{\log^2(3T)}{N(T)}\right),\qquad
+|c_p(T)|\sim\frac{\log p}{\sqrt p\log T}.
+$$
+
+The asymptotic uses the same [zero-counting normalization](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias), namely $N(T)\sim T\log T/(2\pi)$; for fixed $p$ the remainder is negligible relative to the main term. RH supplies the critical-line phase here, and the cited analytic estimate supplies the scale of its mean. The randomized preparation and its access contract have been specified separately.
+
+Every source observation of at most two slots has the same law under both hypotheses, including classical adaptive strategies across fresh triples. For complete calls, conditional on $t$, drawing two fresh fair masks reconstructs the full rooted rotor law independently of $h$. A parity bit of mean $h c_p(T)$ therefore simulates a complete ordinary call on arbitrary inputs and auxiliary systems. Conversely, the $j$ probe extracts that bit in one call. Sequential replacement of at most $n$ fresh complete calls, padding with unused bits, proves that the optimal equal-prior risk over arbitrary ancillas, known intermediate operations and adaptive strategies equals exactly the risk from $n$ independent parity bits.
+
+Write $\mu=|c_p(T)|$, relabel the output by the known sign of $c_p(T)$ when nonzero, and put $b=(1+\mu)/2$, $a=(1-\mu)/2$. The two hypotheses have positive-sign probabilities $b,a$. For $0<\mu<1$, the binomial likelihood gives
+
+$$
+R_n^*=\frac12\sum_{r=0}^n\binom nr
+\min\{b^ra^{n-r},a^rb^{n-r}\},\qquad R_0^*=\frac12.
+$$
+
+The single-bit affinity is $A=2\sqrt{ab}=\sqrt{1-\mu^2}$, and the $n$-bit affinity is $A^n$. To give the bounds in full, let $P,Q$ be the two product probability mass functions. Then $\sum\min(P,Q)\le\sum\sqrt{PQ}=A^n$, while Cauchy–Schwarz gives
+
+$$
+\begin{aligned}
+\operatorname{TV}(P,Q)
+&=\frac12\sum|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)\\
+&\le\frac12\sqrt{(2-2A^n)(2+2A^n)}
+=\sqrt{1-A^{2n}},\\
+\frac{1-\sqrt{1-(1-\mu^2)^n}}2
+&\le R_n^*\le\frac12(1-\mu^2)^{n/2}.
+\end{aligned}
+$$
+
+For fixed $0<\delta<1/2$, necessary and sufficient budgets for risk at most $\delta$ are, respectively,
+
+$$
+n\ge\frac{\log(1/[4\delta(1-\delta)])}{-\log(1-\mu^2)},\qquad
+n\ge\frac{2\log(1/(2\delta))}{-\log(1-\mu^2)}.
+$$
+
+Round the sufficient budget up. Since $-\log(1-\mu^2)\sim\mu^2$, the minimum call count is $\Theta(\mu^{-2})=\Theta(\log^2 T)$, the latter equality for fixed prime and $T\to\infty$. At finite height use the actual $c_p(T)$: when $\mu=0$ every budget has risk $1/2$; when $\mu=1$ one call is perfect; zero calls always have risk $1/2$. For $0<\mu<1$, no finite budget has zero error because both bit-string laws have full support. A target error at least $1/2$ needs no calls.
+
+The independent-slot experiment (OM9)–(OM14) and [Chapter 15.5's cubic bias for independent TFT slots](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) retain their independently prepared interfaces. Here the joint preparation places the phase bias in the three-sign parity correlation while keeping every two-slot marginal uniform; the product readout and conditional simulator proved above determine its finite risk. Simulation and extraction instantiate the environment-parametrized and environment-seizable structure of [Wilde–Berta–Hirche–Kaur, Section VII.2, (239)–(240) and Definition 36](https://arxiv.org/html/1808.01498#S7.SS2): the classical environment here is the parity bit, extracted by the $j$ probe. The specific ternary product and six-rule encoding were proved in this subsection. The six rules use signed axis rotors and inputs encoding unread words. The spherical probe, common frame, exact preparation, hidden control and complete-call access are resources of this model. This construction has evidence level `MODEL / ARGUED`.
+
+### Growing prime sets and sharp parity calibration {#ou-ordered-growing-prime-calibration}
+
+`MODEL / ARGUED` In the preceding interface of complete independent products, allowing the controlled prime set to grow with zero height raises the fixed-prime bias $1/\log T$ to $\sqrt{2/\pi}\,\log\log T/\log T$. We prove this coefficient optimal in a specified Fourier class of bounded functions with zero Haar mean, and give a direct preparation attaining the same asymptotic coefficient. The argument extends the smoothing used for [six-prime narrowing windows](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words) and [Fejér shutters that narrow with height](appendix-a-window-cutoffs-and-path-memory.md#ou-app-height-dependent-fejer-shutters), controlling both the growing dimension and the growing band.
+
+**Admissible class and result.** All logarithms are natural, and $T$ is sufficiently large. Put
+
+$$
+H=\lfloor\log\log T\rfloor,\qquad
+Y=\left\lfloor\frac{\log T}{20H}\right\rfloor,\qquad
+\mathcal P=\{p\text{ prime}:p\le Y\},\qquad d=|\mathcal P|.
+$$
+
+Use normalized angular Haar measure $d\theta$ on $(\mathbb R/2\pi\mathbb Z)^d$. Let $\mathcal C_T$ consist of real trigonometric polynomials satisfying $\|f\|_\infty\le1$, $\int f\,d\theta=0$, and Fourier support in the box $|m_p|<H$ for every coordinate. Define
+
+$$
+\mu_T(f)=\frac1{N(T)}\sum_{0<\gamma\le T}
+ f((\gamma\log p)_{p\in\mathcal P}),\qquad
+A_T=\max_{f\in\mathcal C_T}|\mu_T(f)|,
+$$
+
+counting positive ordinates with analytic multiplicity. This finite-dimensional class is closed and bounded, hence compact; the continuous linear functional $\mu_T$ therefore attains its maximum absolute value. Frozen classical RH [@thm-ou-ch03-imported-rh] and the uniform estimate below give
+
+$$
+\begin{aligned}
+A_T&=\frac{\sqrt{2/\pi}\,\log Y+O(1)}{\log T}
+\sim\sqrt{\frac2\pi}\frac{\log\log T}{\log T},\\
+\log Y&=\log\log T-\log\log\log T-\log20+o(1).
+\end{aligned}
+$$
+
+Thus the additive precision also determines the coefficient of $\log\log\log T/\log T$ as $-\sqrt{2/\pi}$. Optimality is within $\mathcal C_T$ and the preceding preparation, hidden-record and complete-call interface.
+
+On each trial independently redraw $0<\gamma\le T$. For the fixed hypothesis $h\in\{\pm1\}$, prepare a sign $\tau$ with
+
+$$
+\mathbb E[\tau\mid\gamma,h]=h f((\gamma\log p)_p).
+$$
+
+Draw two independent fair masks, independent also of $\gamma,h,\tau$ and the offsets, set $\epsilon_3=\tau\epsilon_1\epsilon_2$, and execute the same $XY^{-1}Z$ as above. Thus any two-slot joint law remains uniform conditional on the height and hypothesis. The preparation height, offsets, sign labels and control record remain hidden; the readout is the same directed $j$ probe. Let $n_\delta(T)$ be the minimum number of complete calls needed for equal-prior error at most a fixed $\delta\in(0,1/2)$, allowing a classical adaptive choice of $f\in\mathcal C_T$ from past observations at each call. Then
+
+$$
+n_\delta(T)\sim\frac\pi2[\Phi^{-1}(1-\delta)]^2
+ \left(\frac{\log T}{\log\log T}\right)^2,
+$$
+
+where $\Phi$ is the standard normal distribution function. We prove the uniform arithmetic calibration, matching preparation and call constant in that order.
+
+**A uniform Landau estimate on the growing band.** Put
+
+$$
+M=\exp\!\left((H-1)\sum_{p\le Y}\log p\right),\qquad
+D=(2H-1)^d.
+$$
+
+The standard Chebyshev bound $\sum_{p\le Y}\log p\le2Y$ for sufficiently large $Y$ gives $M\le T^{1/10}$. Since $d\le Y$, we have $\log D\le Y\log(2H-1)=o(\log T)$, so $D=T^{o(1)}$. For any nonzero mode, conjugate if necessary to write its frequency as $x=\prod p^{m_p}=A/B>1$, with coprime $A,B\le M$. Unique factorization ensures $x\ne1$.
+
+Choose the nearest prime power $q$ to $x$. For $x\ge2$, consecutive powers of $2$ supply a candidate at distance at most $x/2$; for $1<x<2$, take $q=2$. Thus the nearest $q$ always lies in $[x/2,2x]$. If $x\ne q$, the integer difference gives
+
+$$
+|x-q|\ge B^{-1},\qquad
+|\log(x/q)|\ge\frac{|x-q|}{2x}\ge\frac1{2A},\qquad
+\log x\ge\frac1A.
+$$
+
+Apply the [sharp-cutoff formula in C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff), using RH to write $x^\rho=\sqrt x\,e^{i\gamma\log x}$. After division by $\sqrt x$, its two remainder terms are controlled by $\sqrt x\le\sqrt{AB}$ and $1/(\sqrt x\log x)\le\sqrt{AB}$. Off resonance, bound the retained near-frequency term using $|J_T(v)|\le2/|v|$ and $\Lambda(q)\le\log(2x)$. Uniformly throughout the band this yields
+
+$$
+\sum_{0<\gamma\le T}e^{i\gamma\log x}
+=-\frac{T}{2\pi}\frac{\Lambda(x)}{\sqrt x}
+ +O\!\left(\sqrt{AB}\log^2(3T)\right),
+$$
+
+where $\Lambda(x)=0$ unless $x$ itself is an integer prime power. At resonance $q=x$ and $J_T(0)=T$, with the same remainder bound. The primary reference is [Ford–Soundararajan–Zaharescu, (1.6), p. 4](https://arxiv.org/pdf/0805.2745#page=4); C.1 gives the uniform form used here. Unique factorization makes the resonant modes exactly $\pm k e_p$, where $e_p$ is the coordinate vector for $p$ and $1\le k<H$.
+
+Every Fourier coefficient has absolute value at most $1$. Summing at most $D$ modes and dividing by $N(T)\asymp T\log T$ leaves $O(DM\log^2(3T)/N(T))=O(T^{-1/2})$ for sufficiently large $T$, uniformly over $f\in\mathcal C_T$. With real pairing $\langle f,g\rangle=\int fg\,d\theta$, we obtain
+
+$$
+\begin{aligned}
+\mu_T(f)&=-\frac{T}{2\pi N(T)}\langle f,G_Y\rangle+O(T^{-1/2}),\\
+G_Y(\theta)&=2\sum_{p\le Y}\log p\sum_{k\ge1}p^{-k/2}\cos(k\theta_p),\\
+F_Y(\theta)&=2\sum_{p\le Y}\frac{\log p}{\sqrt p}\cos\theta_p.
+\end{aligned}
+$$
+
+The terms with $k\ge H$ in $G_Y$ are orthogonal to $f$. Orthogonality across prime coordinates and harmonics gives
+
+$$
+\|G_Y-F_Y\|_2^2
+=2\sum_{p\le Y}\frac{(\log p)^2}{p(p-1)}=O(1).
+$$
+
+The corresponding infinite series converges. Hence $|\langle f,G_Y\rangle|\le\int|F_Y|\,d\theta+O(1)$, with a constant independent of the growing dimension.
+
+**Absolute moment and a matching Fejér preparation.** Under Haar measure the $\Theta_p$ are independent uniform angles. The independent centered summands $X_p=2(\log p)/\sqrt p\cos\Theta_p$ have total variance
+
+$$
+\sigma_Y^2=2\sum_{p\le Y}\frac{(\log p)^2}{p},\qquad
+\sum_p\mathbb E|X_p|^3<\infty.
+$$
+
+The third-moment convergence follows by comparison with $\sum_{r\ge2}(\log r)^3/r^{3/2}<\infty$. To obtain an additive error, replace the $X_p$ one at a time by independent centered Gaussians $Z_p$ with matching variances. Their third absolute moments also have finite sum. The function $g(s)=\sqrt{1+s^2}$ has uniformly bounded third derivative and $0\le g(s)-|s|\le1$. At each replacement, condition on the remaining independent sum and expand to second order. The mean and variance terms cancel; the remainder is at most $\|g'''\|_\infty(\mathbb E|X_p|^3+\mathbb E|Z_p|^3)/6$. Summing gives $O(1)$ error. The absolute moment of the Gaussian sum therefore yields
+
+$$
+\int|F_Y|\,d\theta=\sqrt{\frac2\pi}\,\sigma_Y+O(1).
+$$
+
+The required Mertens sum follows from an elementary identity. Write $\psi(n)=\sum_{r\le n}\Lambda(r)=O(n)$. Divide $\sum_{r\le n}\Lambda(r)\lfloor n/r\rfloor=\log(n!)$ by $n$, use the Chebyshev bound for the rounding error and Stirling's formula to get $\sum_{r\le n}\Lambda(r)/r=\log n+O(1)$. Prime powers of exponent at least two contribute a bounded sum, giving $S(y)=\sum_{p\le y}\log p/p=\log y+O(1)$. Partial summation gives
+
+$$
+\begin{aligned}
+\sigma_Y^2
+&=2\log Y\,S(Y)-2\int_2^Y\frac{S(u)}u\,du
+=(\log Y)^2+O(\log Y),\\
+\sigma_Y&=\log Y+O(1),\qquad
+\int|F_Y|\,d\theta=\sqrt{\frac2\pi}\log Y+O(1).
+\end{aligned}
+$$
+
+Take the angularly normalized Fejér kernel and its product
+
+$$
+K_H(u)=\frac1H\left|\sum_{r=0}^{H-1}e^{iru}\right|^2,\qquad
+\mathcal K_H(\theta)=\prod_{p\le Y}K_H(\theta_p),\qquad
+f_* =\mathcal K_H*\operatorname{sgn}(F_Y),
+$$
+
+with $\operatorname{sgn}(0)=0$. The kernel is nonnegative with Haar integral one, so $\|f_*\|_\infty\le1$ and its Fourier support satisfies $|m_p|<H$. Adding $\pi$ to every coordinate reverses $F_Y$, so its sign and the convolution have zero Haar mean: $f_*\in\mathcal C_T$. The even kernel has multiplier $1-1/H$ on every first harmonic, whence
+
+$$
+\langle f_*,F_Y\rangle
+=\left(1-\frac1H\right)\int|F_Y|\,d\theta.
+$$
+
+Since $\log Y=O(H)$, the smoothing loss is $O(1)$. Together with $\|G_Y-F_Y\|_2=O(1)$ and the upper bound, this proves $\max_{f\in\mathcal C_T}|\langle f,G_Y\rangle|=\sqrt{2/\pi}\log Y+O(1)$, with $f_*$ attaining the same additive precision. The standard positive-zero count
+
+$$
+N(T)=\frac{T}{2\pi}\left(\log\frac{T}{2\pi}-1\right)+O(\log T)
+$$
+
+gives $T/(2\pi N(T))=1/\log T+O(1/\log^2T)$. Substitution in the uniform formula proves the asserted $A_T$, absorbing $O(T^{-1/2})$ into $O(1)/\log T$.
+
+Direct sampling requires no enumeration of the $D$ Fourier coefficients. Given the hidden height $\gamma$, independently draw offsets $U_p$ with density $K_H(u)\,du/(2\pi)$, take the sign of $F_Y((\gamma\log p+U_p)_p)$, and multiply by $h$ to obtain $\tau$. Use an independent fair sign at a tie. Its conditional mean is exactly $h f_*((\gamma\log p)_p)$; two fresh fair masks then complete the preceding three-slot preparation.
+
+**Finite adaptive risk and its normal limit.** For each selected $f$, the preceding conditional simulator remains exact: a sign of mean $h\mu_T(f)$ and two fair masks simulate the complete product's ordinary action on arbitrary inputs and auxiliary systems; the $j$ probe extracts the sign in the reverse direction. If $A_T>0$, take a strongest sign $B$ with $\mathbb E[B\mid h]=hA_T$. Conditional on the past transcript and selected $f$, draw a sign $C$ by an $h$-independent rule, conditionally independently of the fresh $B$, with $\mathbb E[C\mid f,\text{past transcript}]=\mu_T(f)/A_T$. Then $BC$ has the required conditional mean. Fresh $B,C$ and masks at each step simulate the entire sequence of classically adaptive calls.
+
+Consequently the optimal risk for at most $n$ calls is exactly the preceding $R_n^*$ with $\mu=A_T$. In one direction, the strongest independent signs simulate every strategy; in the other, a maximizing function supplied by compactness, negated if necessary, and the $j$ probe extract those signs. The explicit $f_*$ gives the same sharp asymptotic call constant without requiring an exact finite-height maximizer. If $A_T=0$, all admissible calls have zero signal; if $A_T=1$, one call is perfect. For $0<A_T<1$, every finite budget has strictly positive error.
+
+More explicitly, write $a=A_T\to0$. Under the positive hypothesis the extracted positive-sign count is $K\sim\operatorname{Bin}(n,(1+a)/2)$. The log-likelihood ratio changes sign at $K=n/2$, with a fair decision at a tie. Thus
+
+$$
+R_n^*=\Pr_+(K<n/2)+\tfrac12\Pr_+(K=n/2),\qquad
+\frac{n/2-n(1+a)/2}{\sqrt{n(1-a^2)/4}}
+=-\frac{\sqrt n\,a}{\sqrt{1-a^2}}.
+$$
+
+When $n\to\infty$ and $na^2\to s^2$ with $s\ge0$, the centered Bernoulli triangular array has bounded summands and diverging total variance, so it satisfies Lindeberg's condition. The central limit theorem gives a standard normal limit for the standardized count, with threshold tending to $-s$; squeezing by the continuous limiting distribution also makes the tie mass vanish. Hence $R_n^*\to\Phi(-s)$. For bounded $n$ and $a\to0$ the risk directly tends to $1/2$. Set $z=\Phi^{-1}(1-\delta)>0$. Choose integer budgets approaching $(z-\varepsilon)^2/a^2$ and $(z+\varepsilon)^2/a^2$ for $0<\varepsilon<z$, use monotonicity of risk in $n$ to squeeze the minimum integer budget, and let $\varepsilon\downarrow0$. This gives $n_\delta(T)\sim z^2/A_T^2$ and the stated constant.
+
+Each sample here is one independently prepared complete product. Each explicit $f_*$ preparation uses $d$ prime-phase evaluations, $d$ independent Fejér offsets, one sign score, two fair masks and the specified three-gate product. The quantity $n_\delta$ counts complete calls; total preparation cost must also include these operations that grow with $T$, zero sampling, required precision and hidden control. The evidence level is `MODEL / ARGUED`, and the proved optimal coefficient belongs to this Fourier class and call interface.
 
 ### The first difference in the mark law after forgetting the cut
 
