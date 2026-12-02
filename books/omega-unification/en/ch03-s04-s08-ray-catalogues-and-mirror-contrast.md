@@ -1014,6 +1014,23 @@ $$
 
 `ARGUED` For any symmetric phase sampling, $1-\cos(2x)=2(1-\cos x)(1+\cos x)$ implies $0\le r<4$. The upper bound is strict when $D(g)>0$ since every sample contributing positive weight has $\cos x<1$. For a fixed finite table with positive second moment $V$, $D(g)=Vg^2/2+O(g^4)$, so the rejection share tends to $3/4$ as the gain vanishes. The full Poisson-weighted paired spectrum has the small-gain cusp $D(g)\sim c_\eta |g|\log(1/|g|)$, giving $r\to2$ and a rejection share of $2/3$. The total error probabilities vanish in both cases while their internal proportions retain the effect of truncation.
 
+<a id="mirror-arc-rational-clock-dispersion"></a>
+
+**The [rational minimal-arc allocation](#mirror-s-arc-rational-equatorial-budget) has squared norm one at every instant. When do the two readings averaged over a whole route satisfy the same identity?** `MODEL` Use the book's moving-clock calibration and set light speed to one. Take spatial speed along the guide to be $r=2\nu/(1+\nu^2)$ and clock rate to be $q=(1-\nu^2)/(1+\nu^2)$, with $0\le\nu\le1$. Sample uniformly in laboratory time $T$. The accumulated proper time and arclength give $M=(Q,R)=(\tau/T,\ell/T)=\mathbb E(q,r)$.
+
+`ARGUED` Read parameters $u,v$ at two independent uniform times. Substitution of the rational coordinates gives
+$$
+\Delta=1-Q^2-R^2
+=2\,\mathbb E\frac{(u-v)^2}{(1+u^2)(1+v^2)}.
+$$
+This is half the mean squared chord length between the two unit-circle readings. The mean lies on the circle precisely for an almost everywhere constant allocation. Also $\operatorname{Var}(\nu)\le\Delta\le4\operatorname{Var}(\nu)$ since the denominator lies between one and four and the mean squared difference of independent draws is twice the variance. Two distinct rational levels localized near one or zero approach the respective limiting factors.
+
+Concatenate two segments of duration fractions $p,1-p$, with means $M_j$ and deficits $\Delta_j$. The result has
+$$
+\Delta=p\Delta_1+(1-p)\Delta_2+p(1-p)\|M_1-M_2\|^2 .
+$$
+The last term is accessible from the two segment clocks and arclengths. It quantifies the effect of replacing the two segment means by a single allocation.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
