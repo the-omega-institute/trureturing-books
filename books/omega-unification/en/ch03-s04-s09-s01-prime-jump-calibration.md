@@ -832,6 +832,23 @@ The slope also has an interpretation by sampling ordered rate pairs. With the we
 
 One finite setting admits a certified sign. Put $s_H=H+1/2$ and $U(H)=1/s_H+1/(s_H-1)+\tfrac12\log(s_H/(2\pi))$. Each unnormalized mean has tail error at most $2U(H)/H$, so the difference has error at most $4U(H)/H$. At $H=10^4$ and $t=1/10$ this is below $0.001475$. For the alternating clocks above the explicit formula gives $Y''>2.942$ on $(0,1/10]$, hence $\Delta(t)>2.942t^2/8>0.003677$. The finite catalogue therefore gives $\Delta_H(t)>0.00220$. When sampling only retained ordinates, multiply the conditional cosine mean by the retained total weight before applying this estimate. [Spectral tail estimate](#jump-observer-clock-spectral-sampling)
 
+<a id="jump-clock-integrated-memory-partitions"></a>
+
+**How much drift en route can a finite memory window miss when every path arrives on schedule?** `MODEL` Let $v(u)\in[0,1]$ be the rate on a random path at normalized master time $u\in[0,1]$, jointly measurable in path and time. Write $Q(a)=\int_0^a v(u)\,du$ and $S=Q(1)$. A reference experiment draws a path from the same population, reads the mean rate of the memory window containing an independent uniform time $U$, and holds that rate for the entire run. Denote this window average on the level-$n$ dyadic grid obtained by successively halving every cell by $V_n$, and the instantaneous reading by $V=v(U)$. The moving clock instead accumulates the integrated rate $S$. Both experiments draw an ordinate from the centered width-one spectral law independently of the path and hold it fixed within a record. [Two-leg timing experiment](#jump-native-two-gate-clock-coupling)
+
+`ARGUED` Fix $t=1/10$. Put $D_n=\mathbb E[Y(tV_n)-Y(tS)]$ and $D_\infty=\mathbb E[Y(tV)-Y(tS)]$. The explicit formula gives $Y''\ge m=2.942$ on $(0,t]$ for the unnormalized readout. The average in a parent window is the midpoint of its two child averages, hence $0=D_0\le D_1\le\cdots$. Along almost every path the dyadic averages converge to the instantaneous rate at almost every time. Boundedness and continuity of $Y$ give $D_n\uparrow D_\infty$. Applying Jensen's inequality within each window to the convex function $Y(s)-ms^2/2$ yields
+$$
+D_\infty-D_n\ge\frac{mt^2}{2}\,\mathbb E(V-V_n)^2.
+$$
+Consequently $D_\infty=0$ precisely when almost every path keeps its own constant rate almost everywhere in time. At any fixed resolution a path can use rate $0$ on the first half of each cell and $1$ on the second. Then $D_n=0$, and the next refinement detects the variation.
+
+The accumulated clock obeys
+$$
+|Q(a)-aS|^2\le a(1-a)\int_0^1(v(u)-S)^2\,du,\qquad
+\mathbb E\sup_{0\le a\le1}|Q(a)-aS|^2\le\frac{D_\infty}{2mt^2}.
+$$
+For the first inequality apply Cauchy–Schwarz to $\mathbf1_{[0,a]}-a$ and $v-S$. Rates $0,1$ on successive half intervals attain equality at $a=1/2$. The second bound uses $a(1-a)\le1/4$ and the window variance bound at $n=0$. Let $b=2^{-n}$ be the cell width and $Q_n$ the linear interpolant at its endpoints. At relative cell position $z$, the difference $Q-Q_n$ equals $bz(1-z)$ times the difference between the mean rates in the two subintervals. Thus $|Q-Q_n|\le b/4$. Applying the preceding bound to the cell averages and using the triangle inequality gives $(\mathbb E\sup_a|Q(a)-aS|^2)^{1/2}\le\sqrt{D_n/(2mt^2)}+b/4$. The zero-to-one switch in every cell attains the $b/4$ term when $D_n=0$. [Explicit formula before the first prime](#jump-clock-law-local-logarithm)
+
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
