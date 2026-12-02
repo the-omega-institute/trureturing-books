@@ -264,7 +264,7 @@ The nonzero modes after normalization thus equal $-\Lambda(X)/(2\pi Z\sqrt X)$ p
 
 ### The explicit constant in the sharp-cutoff Landau estimate {#ou-appc-landau-sharp-cutoff-proof}
 
-The gate-word sampling argument above uses the [sharp-cutoff Landau sum of Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). The following estimates give the constant $10^6$ in the notation of that formula.
+`ARGUED` The gate-word sampling argument above uses the [sharp-cutoff Landau sum of Appendix C.1](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff). The following estimates give the constant $10^6$ in the notation of that formula.
 
 Set $\lambda=\log x$, $\sigma=1+1/\log(3x)$ and $s=\sigma+it$. The Hadamard product of the completed zeta function gives
 

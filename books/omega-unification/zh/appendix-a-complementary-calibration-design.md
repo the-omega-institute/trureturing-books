@@ -118,7 +118,7 @@ c++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off \
 
 局部参数及两分支的相等条件见[原生跃迁曲线](appendix-a-native-frame-return-tests.md#ou-frame-quarter-turn-native-transition)。
 
-在交接邻域，对所有标架取最优也得到同一个双分支公式。对正向平衡见证，写 $F=(M+\kappa S_+)/\sqrt2$、$S=S_+$，令实验室坐标中的横向平方量为正实数。平面报告差矩阵为 $\left(\begin{smallmatrix}2S-F&-F\\ F&-F\end{smallmatrix}\right)$。轴向行为 $(z_p,z_q)$，欧氏范数是 $2\sqrt{S(1-S)}>0$。轴向行与左上项都有严格余量。
+`ARGUED` 固定两条原生探针 $j,k$。在 $(\alpha,t)=(\pi/4,t_*)$ 的充分小邻域内，对所有实验室标架取最优也得到同一个双分支公式。对正向平衡见证，写 $F=(M+\kappa S_+)/\sqrt2$、$S=S_+$，令实验室坐标中的横向平方量为正实数。平面报告差矩阵为 $\left(\begin{smallmatrix}2S-F&-F\\ F&-F\end{smallmatrix}\right)$。轴向行为 $(z_p,z_q)$，欧氏范数是 $2\sqrt{S(1-S)}>0$。轴向行与左上项都有严格余量。
 
 固定 $b_2=B$ 时，两个取等的非对角项的绝对值对 $a_2$ 的导数是 $L'=\sqrt2(B-a_+)>0$。取等对角项的绝对值的导数是 $H'=-\sqrt2(B+a_+)-2a_+<0$。改变横向平方的相位时，两个非对角项的绝对值以速率 $S$ 朝相反方向变化，对角项的一阶变化为零。因此使三个取等项相等的两个方程，对 $a_2$ 与相位的导数可逆。由隐函数定理，邻近标架存在可行的三项平衡见证，其余项仍有余量。
 

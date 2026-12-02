@@ -264,7 +264,7 @@ $$
 
 ### 尖截断陆道估计的显式常数 {#ou-appc-landau-sharp-cutoff-proof}
 
-上面的原生门词抽样用到了[附录 C.1 的尖截断陆道和](appendix-c.md#尖截断的陆道和)。沿用该式的记号，以下逐项估计给出常数 $10^6$。
+`ARGUED` 上面的原生门词抽样用到了[附录 C.1 的尖截断陆道和](appendix-c.md#尖截断的陆道和)。沿用该式的记号，以下逐项估计给出常数 $10^6$。
 
 令 $\lambda=\log x$、$\sigma=1+1/\log(3x)$、$s=\sigma+it$。完备化 zeta 函数的 Hadamard 乘积给出
 

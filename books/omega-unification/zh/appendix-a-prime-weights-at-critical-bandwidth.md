@@ -108,11 +108,11 @@ $$
 
 ## 相位孔径下两次谱抽样的联合读数 {#ou-app-prime-fresnel-pairing}
 
-采用[直角处的相位输运和快门标定](ch03-s04-s04-prime-frequency-clock-filters.md#filter-phase-at-right-junction)，在同一孔径设置上比较两次谱抽样。
+在同一孔径设置下比较两次谱抽样。取理想点端，并沿用中点切口的一维自由传播核与高斯孔径。[中点切口与孔径标定](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-fresnel-midcut)
 
 <a id="filter-fresnel-prime-tag"></a>
 
-**素数幂相位能检验中间切口是否沿用同一零点吗？** `MODEL` 取原生直角切口和随机正负相位梯度，匹配孔宽 $\sigma^2=a$。在上一实验的标定单位中取 $M=L=\hbar=K=g=1$，于是 $a=\operatorname{artanh}(t^2)$，$d=\sqrt2\,t/(1+t^2)$。给定正纵坐标 $\gamma$，在孔径中心 $d,0$ 分别以相位关闭时本处的强度作除数，然后将两处归一强度相减，得到
+**素数幂相位能区分共用绝对纵坐标与独立重抽吗？** `MODEL` 取原生直角切口和随机正负相位梯度，匹配孔宽 $\sigma^2=a$。在该切口实验的标定单位中取 $M=L=\hbar=K=g=1$，于是 $a=\operatorname{artanh}(t^2)$，$d=\sqrt2\,t/(1+t^2)$。给定正纵坐标 $\gamma$，在孔径中心 $d,0$ 分别以相位关闭时本处的强度作除数，然后将两处归一强度相减，得到
 $$
  W_t(\gamma)=e^{-a\gamma^2/2}\bigl(\cosh(d\gamma)-1\bigr).
 $$
@@ -131,7 +131,7 @@ $$
 | $2$ | $(-0.234440,-0.234439)$ | $(-0.3825,-0.3686)$ |
 | $6$ | $(0.040865,0.040866)$ | $(0.2843,0.2977)$ |
 
-共用时取 $H=1024$ 以下的 $668$ 个正纵坐标，独立时取 $H=10000$ 以下的 $10142$ 个。对各纵坐标加减 $3\cdot10^{-9}$ 作区间运算。以本页已有的 $\sum_{\gamma>H}\gamma^{-2}\le L_H$ 为界，独立时未归一的分母尾项在 $[0,2L_H]$，分子尾项绝对值不超过 $2L_H$。共用时上述两界再乘 $e^{-aH^2/2+dH}$，因为 $H>d/a$ 后该包络递减。上述尾界作用于未归一的和。从有限目录的条件均值出发时，须先乘回其保留权重。对扩大后的正分母和带符号分子作区间除法，就把未列出的全部零点纳入表中。[Odlyzko 零点表与精度说明](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [正纵坐标尾项估计](https://doi.org/10.1090/mcom/3652)
+共用时保留 $0<\gamma\le H=1024$ 的 $668$ 项，独立时保留 $0<\gamma\le H=10000$ 的 $10142$ 项。对各纵坐标加减 $3\cdot10^{-9}$ 作区间运算。对 $H\ge2\pi e$，以按重数求和的尾界 $\sum_{\gamma>H}\gamma^{-2}\le L_H$ 为界，其中 $L_H$ 由局部恢复中的 $L_T$ 取 $T=H$ 得到。独立时未归一的分母尾项在 $[0,2L_H]$，分子尾项绝对值不超过 $2L_H$。共用时上述两界再乘 $e^{-aH^2/2+dH}$，因为 $H>d/a$ 后该包络递减。上述尾界作用于未归一的和。从有限目录的条件均值出发时，须先乘回其保留权重。对扩大后的正分母和带符号分子作区间除法，就把未列出的全部零点纳入表中。[Odlyzko 零点表与精度说明](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [正纵坐标尾项估计](https://doi.org/10.1090/mcom/3652) · [局部恢复中的尾界公式](ch03-s04-s09-prime-power-local-recovery.md#prime-local-native-lap-finite-zero-certificate)
 
 <a id="filter-fresnel-finite-mark-couplings"></a>
 

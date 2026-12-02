@@ -966,9 +966,9 @@ The gap between the model means has order $t^4$. For the empirical mean of $Y$ t
 
 To reproduce the bounds, normalize the positive pair weights proportional to $(1/4+\gamma^2)^{-1}$ and enclose each listed ordinate within $3\cdot10^{-9}$. Average over $2048$ midpoint panels in the angular time of one leg and multiply by $T/W$, since reversing the second leg preserves its delay profile. For $u_\gamma=1-\cos(\gamma h(v))$ use $|u_\gamma|\le2$, $|u_\gamma'|\le\gamma|h'|$ and $|u_\gamma''|\le\gamma^2|h'|^2+\gamma|h''|$. With the two interpolation derivative bounds in the preceding finite example, the product rule and the midpoint error bound $\sup|f''|/(24\cdot2048^2)$ enclose all four integrals. [Odlyzko's ordinate intervals](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-<a id="filter-fresnel-prime-tag"></a> A prime-power phase changes the aperture intensity when the two draws keep the same zero. [Phase signal](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-prime-tag)
+<a id="filter-fresnel-prime-tag"></a> The population mean of the clock cosine, weighted by the aperture contrast, can distinguish a shared absolute ordinate from an independent redraw. [Phase signal](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-prime-tag)
 
-<a id="filter-fresnel-finite-mark-couplings"></a> The available marks determine which joint sampling laws can be distinguished. [Finite marks](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
+<a id="filter-fresnel-finite-mark-couplings"></a> On a finite catalogue with known common marginals, the rank of the constant row and the clock cosine rows gives the criterion for identifying the joint sampling law. [Finite marks](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
 
 <a id="filter-fresnel-nine-readout-errors"></a> Nine readings allow the finite-catalogue coupling to be reconstructed. [Reconstruction error](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
 

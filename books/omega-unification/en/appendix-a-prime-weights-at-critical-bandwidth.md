@@ -108,11 +108,11 @@ The biases reverse order by size between $H=512$ and $1024$.
 
 ## Reading two spectral draws through a phase aperture {#ou-app-prime-fresnel-pairing}
 
-Use the [right-angle phase transport and shutter calibration](ch03-s04-s04-prime-frequency-clock-filters.md#filter-phase-at-right-junction) to compare two spectral draws at the same aperture settings.
+Compare two spectral draws at the same aperture settings. Use ideal point endpoints, the one-dimensional free propagator at the midpoint cut, and the Gaussian aperture. [Midpoint cut and aperture calibration](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-fresnel-midcut)
 
 <a id="filter-fresnel-prime-tag"></a>
 
-**Can a prime-power phase reveal whether the midpoint cut keeps the same zero?** `MODEL` Use the native right corner with a randomized sign for the phase gradient and the matched aperture width $\sigma^2=a$. In the preceding calibration choose units and settings $M=L=\hbar=K=g=1$, giving $a=\operatorname{artanh}(t^2)$ and $d=\sqrt2\,t/(1+t^2)$. At a given positive ordinate $\gamma$, divide the intensities at the two aperture centers $d,0$ by their respective mask-off intensities, then take the difference. This gives
+**Can a prime-power phase distinguish a shared absolute ordinate from an independent redraw?** `MODEL` Use the native right corner with a randomized sign for the phase gradient and the matched aperture width $\sigma^2=a$. In the midpoint-cut calibration choose units and settings $M=L=\hbar=K=g=1$, giving $a=\operatorname{artanh}(t^2)$ and $d=\sqrt2\,t/(1+t^2)$. At a given positive ordinate $\gamma$, divide the intensities at the two aperture centers $d,0$ by their respective mask-off intensities, then take the difference. This gives
 $$
  W_t(\gamma)=e^{-a\gamma^2/2}\bigl(\cosh(d\gamma)-1\bigr).
 $$
@@ -131,7 +131,7 @@ Write both numerator and denominator as unnormalized sums over positive heights.
 | $2$ | $(-0.234440,-0.234439)$ | $(-0.3825,-0.3686)$ |
 | $6$ | $(0.040865,0.040866)$ | $(0.2843,0.2977)$ |
 
-Use the $668$ positive ordinates below $H=1024$ for the common draw and the $10142$ below $H=10000$ for the redraw. Enclose each tabulated height within $3\cdot10^{-9}$. By the bound $\sum_{\gamma>H}\gamma^{-2}\le L_H$ above, the unnormalized denominator tail for the redraw lies in $[0,2L_H]$ and the signed numerator tail has magnitude at most $2L_H$. For the common draw multiply both bounds by $e^{-aH^2/2+dH}$ since this envelope decreases beyond $H>d/a$. The tail bounds apply to unnormalized sums. A mean conditional on catalogue retention must first be multiplied by its retained weight. Interval division with the enlarged positive denominator and signed numerator includes all omitted zeros in the table. [Odlyzko's zero tables and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Tail bound for positive ordinates](https://doi.org/10.1090/mcom/3652)
+Retain the $668$ terms with $0<\gamma\le H=1024$ for the common draw and the $10142$ terms with $0<\gamma\le H=10000$ for the redraw. Enclose each tabulated height within $3\cdot10^{-9}$. For $H\ge2\pi e$, the tail bound counting multiplicities is $\sum_{\gamma>H}\gamma^{-2}\le L_H$. Use the local recovery formula for $L_T$ at $T=H$. Thus the unnormalized denominator tail for the redraw lies in $[0,2L_H]$ and the signed numerator tail has magnitude at most $2L_H$. For the common draw multiply both bounds by $e^{-aH^2/2+dH}$ since this envelope decreases beyond $H>d/a$. The tail bounds apply to unnormalized sums. A mean conditional on catalogue retention must first be multiplied by its retained weight. Interval division with the enlarged positive denominator and signed numerator includes all omitted zeros in the table. [Odlyzko's zero tables and stated accuracy](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) · [Tail bound for positive ordinates](https://doi.org/10.1090/mcom/3652) · [Tail bound in the local recovery calculation](ch03-s04-s09-prime-power-local-recovery.md#prime-local-native-lap-finite-zero-certificate)
 
 <a id="filter-fresnel-finite-mark-couplings"></a>
 

@@ -966,9 +966,9 @@ $$
 
 复算时，正配对权取 $(1/4+\gamma^2)^{-1}$ 后归一化，每个表列纵坐标的误差半径取 $3\cdot10^{-9}$。在第一腿的匀角时间上取 $2048$ 个中点小区间并乘 $T/W$，第二腿的延迟轮廓是第一腿的时间反转。令 $u_\gamma=1-\cos(\gamma h(v))$，有 $|u_\gamma|\le2$、$|u_\gamma'|\le\gamma|h'|$、$|u_\gamma''|\le\gamma^2|h'|^2+\gamma|h''|$。用上文有限算例的大圆插值导数界、乘积法则及中点积分余项 $\sup|f''|/(24\cdot2048^2)$，即可给四个积分逐一包围。[Odlyzko 纵坐标精度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
-<a id="filter-fresnel-prime-tag"></a> 素数幂相位在孔径强度中留下的信号可用来检验两次是否抽到同一个零点。 [相位信号](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-prime-tag)
+<a id="filter-fresnel-prime-tag"></a> 以孔径强度差加权的时钟余弦总体均值，可以区分共用绝对纵坐标与独立重抽。 [相位信号](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-prime-tag)
 
-<a id="filter-fresnel-finite-mark-couplings"></a> 标记的数目决定还能排除哪些联合抽样。 [有限标记的判别条件](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
+<a id="filter-fresnel-finite-mark-couplings"></a> 在边缘分布相同且已知的有限目录上，常数行与时钟余弦行的秩给出联合抽样律的可辨条件。 [有限标记的判别条件](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-finite-mark-couplings)
 
 <a id="filter-fresnel-nine-readout-errors"></a> 用九个读数可反演有限目录上的抽样耦合； [反演误差界](appendix-a-prime-weights-at-critical-bandwidth.md#filter-fresnel-nine-readout-errors)
 

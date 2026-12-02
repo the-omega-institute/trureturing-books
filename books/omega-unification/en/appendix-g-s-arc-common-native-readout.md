@@ -63,9 +63,9 @@ If other winding branches are allowed, the necessary and sufficient condition at
 
 ## Split fraction, bending energy, and endpoint phase {#ou-s-arc-area-and-endpoint-phase}
 
-In a disk of radius $R$, split the horizontal diameter in the proportions $p,1-p$ with $0<p<1$. Draw a semicircle above the first segment and below the second. Compare the resulting S-arc with the entire upper semicircle, traversing both at the same planar speed.
+`MODEL` In a disk of radius $R$, split the horizontal diameter in the proportions $p,1-p$ with $0<p<1$. Draw one semicircle above the first segment and another below the second. Compare the resulting S-arc with the entire upper semicircle, traversing both at the same planar speed.
 
-Area and curvature distinguish the splits. The upper region occupies half the disk less the first semicircular area plus the second, a fraction $1-p$ of the disk. The lower region occupies the fraction $p$. Equal areas therefore select $p=1/2$ uniquely. An alternative reading is the bending energy $E=\int\kappa_g^2\,ds$. On a semicircle its value is $\pi$ divided by the radius. Relative to the outer semicircle, the total for the two portions has ratio
+`ARGUED` Area and curvature distinguish the splits. The upper region occupies half the disk less the first semicircular area plus the second, a fraction $1-p$ of the disk. The lower region occupies the fraction $p$. Equal areas therefore select $p=1/2$ uniquely. An alternative reading is the bending energy $E=\int\kappa_g^2\,ds$. On a semicircle its value is $\pi$ divided by the radius. Relative to the outer semicircle, the total for the two portions has ratio
 
 $$
 \frac{E_{\rm S}}{E_{\rm outer}}=\frac1p+\frac1{1-p}=\frac1{p(1-p)}\ge4.
