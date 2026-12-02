@@ -759,6 +759,18 @@ $$
 
 `ARGUED` 在 $\delta=0$ 方位，$M(R)=2G_{4,0}(R)-1$；在 $\delta=\pi/4$ 方位，读数直接为 $M(R/\sqrt2)$。若 $c>s>0$，第一个素数折点位于 $R=(\log2)/c$，对应的右导数减左导数为 $cJ_2/2$，其中 $J_2=\log2/(Z\sqrt2)$。第二处是 $(\log2)/s$ 与 $(\log3)/c$ 中较早的一处；若重合则两项跃幅相加。例取 $c=4/5,\ s=3/5$，前两处依次为 $5\log2/4$ 和 $5\log2/3$，均来自素数二，第二处跃幅是第一处的 $3/4$。当两速率相等时，首处的完整跃幅为 $cJ_2$。相同的零点输入，连续圆给[二分之三次幂的起始项](#mirror-midpoint-parity-prime-abel)，四个方向给一阶导数跃变。差别可以通过改变同一实验的中点制备来检验。
 
+<a id="mirror-four-angle-clock-inverse"></a>
+
+**从一个固定的四方向观察角连续扫描，能否解开两种延迟的混合？** `MODEL` 在[四中点制备](#mirror-four-midpoint-prime-corners)中取 $0<s<c$，设 $q=s/c$，重新标定横轴得 $D(t)=G_{4,\delta}(t/c)=[M(t)+M(qt)]/2$。若 $M$ 在原点连续且 $M(0)=1$，逐次代入可得
+
+$$
+M(t)-1=2\sum_{j=0}^{m-1}(-1)^j[D(q^jt)-1]+(-1)^m[M(q^mt)-1].
+$$
+
+`ARGUED` 令 $m\to\infty$，余项消失，因而精确的扫描唯一确定 $M$。若 $D$ 的绝对误差至多 $\epsilon$，又已标定 $|M(u)-1|\le\omega(u)$，截断到 $m$ 次给出误差界 $2m\epsilon+\omega(q^mt)$。
+
+一般正权频谱给出反演放大的明确例子。取 $q=1/3$，两套制备分别从 $3^j$ 中的偶数号和奇数号 $j=0,\ldots,2m-1$ 等概率抽频率，并各自等概率配上正负号。两均值之差是 $\Delta M(t)=m^{-1}\sum_j(-1)^j\cos(3^jt)$。在 $t=\pi/4$，余弦按 $\sqrt2/2,-\sqrt2/2$ 交替，故 $\Delta M(\pi/4)=\sqrt2$。而在混合读数中所有内部频率都抵消，$\Delta D(t)=[\cos(t/3)-\cos(3^{2m-1}t)]/(2m)$，全轴上模至多 $1/m$。由此可见，若允许任意有限偶对称频谱，单凭正权性无法给出与频率范围无关的反演误差保证。若选定书中的 RH 谱，则其原点展开另行提供 $\omega$。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
