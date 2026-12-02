@@ -14,6 +14,18 @@ Take two perpendicular legs of angle $\pi/4$. The direct arc is $c=\pi/3$. For $
 
 Equal legs alone give only $f(2x)=2f(x)$. Even an increasing continuous reading can obey this law and fail unequal-leg additivity, as shown by $f(x)=x[1+0.01\sin(2\pi\log_2x)]$ for $x>0$, with $f(0)=0$. Under the stronger unequal-leg condition the nonzero reading has $T(a)\sim Ka^2/2$ near zero and diverges as $a$ approaches $\pi/2$. Subdividing a fixed geodesic arc into $N$ collinear equal parts gives $NT(a/N)\to0$. The unique reading therefore assigns an additive value to orthogonal composition. Ordinary elapsed time under arbitrary subdivision needs another physical rule.
 
+<a id="ou-correlated-turn-clock-bounds"></a>
+
+`ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. Here $s=\cos^2 a>1/2$ with $a>0$, $k=(1-s)/s$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
+
+$$
+\frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
+$$
+
+The two bounds are attained by turn laws supported on $\{-v,1\}$ and $\{-1,v\}$, respectively, with the probabilities fixed by the zero mean. To obtain the lower bound, match a quadratic to $f$ and its derivative at $-v$ and to $f$ at $1$. The interpolation error has the sign of $f'''(z)(z+v)^2(z-1)$ with the third derivative evaluated at an intermediate point. It is nonnegative. Contact at $v$ and $-1$ gives the upper bound. Strict convexity of $f$ makes zero mean excess possible only if every pair turns exactly at a right angle almost surely. No independence between pairs is required here.
+
+`MODEL` Correlations do change the spectral signal. Take sufficiently large even $N$ at fixed $t>0$ and put $s=e^{-t/N}$, and prescribe opposite turn cosines $+z,-z$ in each consecutive pair of pairs, with $0<z\le1$. Their order may be chosen by a fair coin. Then $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$ on every record. The short-delay expansion for the same shared four-center clock gives mean phase deficit asymptotic to $(At^2z^2/4)(\log N)/N$. The independent-turn experiment can have the same single-turn distribution. Its decay rate and the definition of $A$ are given in the [shared-clock derivation](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-shared-phase).
+
 `ARGUED` The total orthogonal reading and a transported tangent together determine how the reading splits across two legs. On the unit round sphere take a right triangle with leg angles $0<a,b<\pi/2$. Use $x=-K\log\cos a$, $y=-K\log\cos b$, with $K>0$ calibrated, and read $U=x+y$ on the direct arc. Let $\Phi$ be the magnitude of the Levi-Civita rotation around the two legs and the reversed direct arc, measured in their great sphere. Its spherical excess obeys $\tan(\Phi/2)=\tan(a/2)\tan(b/2)$. Substituting the readings gives
 
 $$

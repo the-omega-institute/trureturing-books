@@ -987,15 +987,7 @@ The polynomial deficit bounds squared displacements at the three fixed entries a
 
 ## C.5 Threshold switches for the nineteen-zero window {#sec-ou-appc-harmonic-switches}
 
-**A calibration switch in the axial readings (`ARGUED / CERT`).** Use [@thm-ou-ch03-imported-rh] for the critical-line input and index the positive zeros with multiplicity. Allow arbitrary probability weights on the full positive spectrum. Compare preparations assigning at least nine tenths of their mass to $W=\{11422,\ldots,11440\}$ with preparations assigning at most one tenth there. Each preparation uses one calibration $k=(a,b,c,d)$ throughout. The calibration is hidden, with known tolerance $\|k-k_0\|_\infty\le\delta$, where
-
-$$
-k_0=(11081.085141983567,\ 11081.812452040923,\ 11097.331188462889,\ 11098.140979749441).
-$$
-
-Set $\alpha=(b-a)/(c-a)$ and $r=\sqrt{\alpha(d-c)/(d-b)}$. At height $\gamma$, put $m=r(\gamma-b)$ and $n=\alpha(\gamma-c)$. The axial coordinate is $X=(U-V)/(U+V)$, with $U=(1+r)(m-n)^2$ and $V=(1-r)(m+n)^2$. The report gives the spectral averages of the Chebyshev polynomials $T_1,T_2,T_3,T_5$ evaluated at $X$, each with absolute error at most $\epsilon$.
-
-Let $R$ be the first error at which the two classes share a report, and let $A$ be the first error at which a single affine cutoff fails. At $\delta=1.59\times10^{-12}$, the low-window-mass preparation attaining $R$ puts weight on two zeros inside the window and on zeros $11402$ and $11441$ outside it. At $\delta=1.61\times10^{-12}$, zero $11421$ takes the place of $11441$. The midpoint of the two extremal readings gives a common report at error $R$. The switch occurs at $\delta\in(1.5998,1.6004)\times10^{-12}$, where $R-A$ attains its maximum on $0\le\delta\le1.62\times10^{-12}$, between $4.66\times10^{-14}$ and $4.68\times10^{-14}$. An affine cutoff must also separate the convex hulls of the two report classes. Convex combinations of reports from different calibrations can make those hulls intersect sooner. [Derivation and interval certificate for window-mass discrimination](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7265458528)
+The axial readings also distinguish how much mass lies in this nineteen-zero window. Calibration uncertainty can change which preparations first share a report. [Axial calibration and window mass](appendix-a-transfer-spectrum.md#ou-axial-nineteen-window-switch)
 
 The same window can also be studied with the Fejér readings of [Section 3.4](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-4). Use the full reading $I_\eta$ and the reading $J_\eta$ that retains the midpoint pair.
 
