@@ -977,6 +977,19 @@ $$
 
 若两遍独立制备，则 $W_{ab}=p_aq_b$。每个非对角格相等且为正，迫使两个边缘都均匀，格权重变为 $1/9$，与所需的 $1/8$ 矛盾。这给出此并行读法所需的跨遍关联约束。
 
+<a id="mirror-hexagram-neighbor-rejection-region"></a>
+
+**在[两次共轭脉冲](#mirror-hexagram-two-quarter-pulse-rh-noise)的实验中，只测一个增益就能核对哪些噪声模型？** `MODEL` 容许任意对称校准相位 $\delta$。记 $N$ 为两个邻类的总概率，$R$ 为拒收概率，另置 $X=1-\cos\delta\in[0,2]$。由端口公式，
+$$
+\mathbb E X=4N,\qquad \mathbb E X^2=4(3N-R).
+$$
+
+`ARGUED` 由 $(\mathbb EX)^2\le\mathbb EX^2\le2\mathbb EX$ 得全部可行读数落在
+$$
+0\le N\le\tfrac12,\qquad N\le R\le3N-4N^2 .
+$$
+每个边界都可实现。下界令相位只取零和 $\pi$，取 $\pi$ 的概率为 $2N$。上界令余弦固定为 $1-4N$，相位对称取相反两值。以同一个 $N$ 混合这两个分布可填满上下界之间的每一点。故端口直接读出余弦亏量的方差 $4(3N-R-4N^2)$，而同一对内部概率允许多个不同的相位分布。配对零点钟在每个增益都须满足这项可行性检验。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
