@@ -837,6 +837,20 @@ The three native Hurwitz overlap values $z=0,1/4,1$ contribute $0,0,1$, respecti
 
 If the second measurement redraws the ordinate independently with the same weights, sharing the draw increases the mean by $\frac43\operatorname{Var}(z)$. Both signs of a single pair give the same $z$, so the two sampling schemes agree in that example. The fraction bound is sharp as the population of rotations varies. Attainability for a fixed catalogue and delay depends on the available overlaps. For instance, $q=1/2+i\sqrt3/2$ lies outside the discrete group and still has $z=1/4$. The two harmonics may also be measured at two separate delay settings with identical weights. The single-pair example defines its ideal delay using the exact ordinate.
 
+<a id="mirror-native-four-uses-overlap-alphabet"></a>
+
+**How can one decide whether an unknown population of phase paths uses only the three native overlap values?** `MODEL` Use identity as a known reference, keep the tested rotor fixed within a trial, and let $z\in[0,1]$ be its squared real part. The scalar alphabet of Hurwitz units is $A=\{0,1/4,1\}$. The target is the support of $z$ with unknown rotation axes. Independently prepare four [singlet comparisons with the same rotor](#mirror-native-rh-spectral-gate-score). Their return bits $X_1,\ldots,X_4$ each have probability $z$ conditional on that rotor.
+
+`ARGUED` The population mean of $X_1(1-X_2)(X_3-1/4)(X_4-1/4)$ is
+$$
+G=\mathbb E\!\left[z(1-z)(z-1/4)^2\right].
+$$
+The integrand is nonnegative on $[0,1]$ and vanishes precisely on $A$. Thus the exact population mean is zero if and only if $z$ belongs to $A$ almost surely. A finite sample estimates this mean, and an individual score can be negative.
+
+Two finite populations show what three calls can resolve. The first assigns weights $(21,56,1)/78$ to $0,1/4,1$, respectively. The second assigns weights $(64,14)/78$ to $1/8,1/2$. Substitution gives identical moments through degree three. The first population's fourth moment exceeds the second's by $7/1664$. Their respective values of $G$ are therefore $0$ and $7/1664$.
+
+Even with reference systems and adaptive controls, the two populations can give identical data through three calls. Conditional on $z$, draw the rotor $q=\sqrt z\pm i\sqrt{1-z}$ with a fair sign and hold it fixed throughout the trial. The probability of a classical record with $k$ calls is homogeneous of degree $2k$ in the real rotor coordinates: its amplitude and conjugate amplitude each contain $k$ rotor factors. Averaging the sign removes terms of odd imaginary degree. Every surviving term is proportional to $z^{k-j}(1-z)^j$. When $k\le3$ the two populations consequently agree on every record probability. The lower bound concerns the scalar overlap alphabet. Identifying specific gate axes also requires directional information. Each call here applies the same unknown rotor once at the prescribed setting. The known identity reference costs no unknown call. Changing the delay of a phase clock supplies a different setting.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
