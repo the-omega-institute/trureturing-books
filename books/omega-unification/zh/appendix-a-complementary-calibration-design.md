@@ -191,6 +191,20 @@ $$
 
 `ARGUED` 在 $24$ 个 Hurwitz 单位确定的 $12$ 条实射线中，这个选择使三输入符号同步法所用的 Gram 最小特征值达到最大。这里要求初态内积非零的边将三个顶点连通。任意两条不同的原生射线，其绝对内积只能为 $0$ 或 $1/2$，可由坐标基与半整数符号向量直接核对。连通三元组至少有一对绝对内积为 $1/2$，那一对的二阶 Gram 子矩阵最小特征值为 $1/2$。把这两个坐标上的最小特征向量补零，在三阶矩阵中代入瑞利商，就得 $\lambda_{\min}\le1/2$。上述三元组达到上界。该最优性针对这一个 Gram 误差估计；双侧标架的实际测量容差还受各回路结构影响。
 
+### 如何给十二条原生射线分配观测权重？ {#ou-twelve-hurwitz-probe-weights}
+
+`MODEL` 在同一个已标定的实四维标架中，从标量种子制备探针射线 $s$。每次指定一个有序地址 $(a,b)$，施加一步 $G_{a,b}(q)=h_aq\bar h_b/4$，其中左右各有八种 $h=(1,\pm1,\pm1,\pm1)$。对可重复准备的单位输入 $u$ 读保真度 $\kappa_s(u)=(s\cdot u)^2$，其中 $s$ 取单位代表。在四条坐标射线 $e_0,\dots,e_3$ 和八条半整射线 $(1,\pm1,\pm1,\pm1)/2$ 上分配权重 $w_s\ge0$，总和为一。比较两个输入的理想读数时，用加权均方差 $L_w(u,v)=\sum_s w_s(\kappa_s(u)-\kappa_s(v))^2$，其平方根是均方根读数差。下文取遍所有实正交单位输入对，求 $L_w$ 的最小值。[探针与一步制备](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359328706)
+
+`ARGUED` 由已有的等权距离公式，在每条射线占 $1/12$ 时，$L_w(u,v)=[1-(u\cdot v)^2]/6$。因此每个正交对的均方差都是 $1/6$，均方根差为 $1/\sqrt6$。任意权重的最坏分离量也至多是 $1/6$。以 $1/3$ 的概率均匀抽取六个无序坐标轴对中的一对，以 $2/3$ 的概率取 $(e_0+e_1)/\sqrt2$ 与 $(e_0-e_1)/\sqrt2$。在两类测试中，坐标探针的平均平方差分别为 $1/2$ 与 $0$，半整探针的平均平方差分别为 $0$ 与 $1/4$，所以混合后每个探针的平均平方差都是 $1/6$。任何归一权重下，这个平均值都给最小值一个上界。[十二参考的等权距离公式](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-twelve-native-rh-readout) · [两类正交测试](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077)
+
+`CERT` 为判定等号，取 $35$ 对有有理代表的正交射线作行，十二条固定探针作列。矩阵 $M$ 的元素是将输入代表单位化后所得的保真度差的平方。四组输入依次为六个轴对、一个 $e_0\mathbin{\pm}e_1$ 对、$24$ 个 $5e_i\mathbin{\pm}(3e_j+4\epsilon e_k)$ 对（$i,j,k$ 互异，$j<k$，$\epsilon=\pm1$），以及四个 $(1,a,1,b),(1,a,-1,-b)$ 对（$a,b=\pm1$）。各组总概率依次为 $1/3,2/9,2/9,2/9$，组内均分。精确有理复算得到列秩 $12$，各行概率严格为正，各列的加权均值均为 $1/6$。[第二条评论的 Python 代码块，见四组输入、列均值断言与秩循环（正文第 21–56 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077) [固定版本复算源码](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-weights.py)
+
+`ARGUED` 若某个权重使所有实正交单位输入对的分离量至少为 $1/6$，上述 $35$ 行也都至少为 $1/6$。由于行概率全为正且加权平均恰为 $1/6$，每一行都必须取等。列满秩使方程 $Mw=\mathbf 1/6$ 至多有一个解，故等射线权重是这十二探针下的唯一最优解。[从有限见证判定等号](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077)
+
+`CERT` 沿用门步数检验的原样整数种子 $(2,0,0,0)$。对上述 $64$ 个显式地址只执行一道门，$64$ 次都通过模四整除。按门后射线汇总，四条坐标射线各有八个地址，八条半整射线各有四个地址。[书内的整数制备](ch03-s04-s18-orthogonal-gate-paths-and-endpoint-readouts.md#orthogonal-gate-identification) · [第一条评论的 Python 代码块，见模四断言与地址计数（正文第 26–34 行）](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359328706) [固定版本复算源码](https://github.com/the-omega-institute/trureturing-books/blob/01c83d5c7bf2c07d619aaa9166ed01c2af5d49e4/books/omega-unification/replay/native-hurwitz-probe-distance.py)
+
+`ARGUED` 同一射线上的地址给出相同的保真度，故最优地址权重恰是使这 $64$ 个可显式指定的一步地址在每条射线上的总权重为 $1/12$ 的分配。若在每条射线内均分，坐标射线的每个地址权重为 $1/96$，半整射线的每个地址权重为 $1/48$。[按输出射线汇总](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359478077) · [已有的均分配权](appendix-a-native-haar-moment-denominators.md#ou-native-projective-sixth-moment)
+
 ### 何时两次保真度读数足以确定范数的二次特征？ {#ou-rational-gram-character-probes}
 
 `MODEL` 前面的格拉姆矩阵用于分析实射线标定。这里固定同一个非零有理四元态 $q$，每条探针射线以非零有理向量 $a$ 为代表，报告精确有理数 $\kappa_a=(a\cdot q)^2/(N(a)N(q))$，其中 $N(q)=q\cdot q$。对奇素数 $\ell$，以 $c_\ell(r)$ 记非零有理数 $r$ 的单位部分 $\ell^{-v_\ell(r)}r$ 模 $\ell$ 的二次特征。目标 $c_\ell(N(q))$ 对非零有理缩放不变。若有整代表的平方范数为 $p^k$，其中 $p\ne\ell$ 为素数且 $k\ge1$，目标便是 $\chi_\ell(p)^k$。

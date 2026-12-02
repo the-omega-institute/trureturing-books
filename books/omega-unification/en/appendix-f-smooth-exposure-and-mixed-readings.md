@@ -459,6 +459,19 @@ $$
 
 For any total weight in this interval, a single atom can realize the required response by continuity of $\kappa_m$, and the raw error box realizes all of $[-G_n\varepsilon,G_n\varepsilon]$. For example, in the vacuum channel take one positive layer at $z=1/4$, the cutoff band $[1,3/2]$, and nodes $1,4/3,5/3,2$. The endpoint responses are about $0.691149$ and $0.574965$. With scalar report $1/2$, zero error, and $M=2$, the compatible total weight runs from about $0.723434$ to $0.869618$. For mixed signs use the absolute bias bound. If $S_j=0$, the logarithmic term vanishes in this channel, so one needs a nonzero spectral moment at another order or another channel.
 
+**How far apart should two Newton readings be? (Hand derivation, ARGUED.)** Use a constant background, $p=0$, and Newton weights $(0,-1),(z,1)$ with $z>0$. Keep the cutoff measure positive with total weight at most $M>0$. For readings at $u\le s<w\le v$, put $k_y(t)=(1-e^{-zyt})/(yt^2)$, $A_{s,w}=\int_s^w k_a(t)\,dt$, and $B_{s,w}=\int_s^w k_b(t)\,dt$. Subtracting the raw readings removes the background and leaves $\int\int_s^w k_y(t)\,dt\,d\nu(y)$. Since $k_y(t)=t^{-1}\int_0^z e^{-ryt}\,dr$ decreases with $y$, the difference ranges over exactly $[m B_{s,w},m A_{s,w}]$ at fixed total weight $m$.
+
+With absolute error at most $\varepsilon$ per reading, a reported difference $d$ gives the compatible interval $[0,M]\cap[(d-2\varepsilon)/A_{s,w},(d+2\varepsilon)/B_{s,w}]$. Its midpoint estimates total weight with worst-case absolute error
+
+$$
+\frac{M}{2}\left(1-\frac{(B_{s,w}-4\varepsilon/M)_+}{A_{s,w}}\right),
+\qquad x_+=\max(x,0).
+$$
+
+To attain this ambiguity diameter, compare a single atom at $b$ of weight $M$ with a single atom at $a$ of weight $(M B_{s,w}-4\varepsilon)_+/A_{s,w}$. Each model can choose its constant background so that the two pairs of raw readings fit the same error box.
+
+For $a<b$, the ratio $r(t)=k_b(t)/k_a(t)$ decreases strictly because $x/(e^x-1)$ does. Put $\eta=4\varepsilon/M$. Whenever an error below $M/2$ is attainable, moving the left reading to $u$ increases $(B_{s,w}-\eta)/A_{s,w}$ by adding an earlier interval with a larger kernel ratio. Write $A(w)=A_{u,w}$ and $B(w)=B_{u,w}$. The derivative with respect to the right endpoint has the sign of $\eta-[B(w)-r(w)A(w)]$. The bracket increases strictly from zero, with derivative $-r'(w)A(w)>0$. Thus for $0<\eta<B(v)-r(v)A(v)$ the unique optimal right endpoint solves $B(w)-r(w)A(w)=\eta$. For $B(v)-r(v)A(v)\le\eta<B(v)$, take $w=v$. For $\eta\ge B(v)$, the worst-case error saturates at $M/2$. At zero noise, letting $w$ decrease to $u$ approaches the infimum $M(1-r(u))/2$. For $a=u=z=M=1$, $b=2$, $v=4$, and $\varepsilon=0.002$, the optimal $w$ lies in $(1.476739,1.476741)$. The worst-case error is about $0.192905$, about $8.54\%$ below the $0.210913$ obtained using the full span.
+
 With an independent calibration of the total weight, the same rescaling curve can identify a positive-order cutoff moment. Take a nondegenerate cutoff band $0<a<b$ and a nonnegative integer background degree bound $p$. Write $M_r=\int y^r\,d\nu$ and fix $M_0=m_0$ with $0<m_0\le M$. Compare pairs of positive measures whose moments $M_0,\ldots,M_{k-1}$ agree. Each candidate may choose its own real polynomial background of degree at most $p$. Take an integer $k>p$ and assume $S_{j+k}\ne0$. Let $D_k(\varepsilon)$ be the supremum of their absolute differences in $M_k$ when their raw curves differ by at most $\varepsilon$ on $[u,v]$. For sufficiently small $\varepsilon>0$, put $L=\log(1/\varepsilon)$. There are fixed constants $0<c_1\le c_2$ such that
 
 $$

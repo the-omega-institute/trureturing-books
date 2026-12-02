@@ -233,6 +233,16 @@ $$
 
 `ARGUED` [@thm-ou-ch03-imported-rh] 中的冻结定理给出模七的 Dirichlet GRH 与模一的经典 RH。Ernvall-Hytönen 与 Palojärvi 的定理 3 按 $\log p$ 计入每个素数幂，对模七的六个既约类分别给出主项 $X/6$ 和误差 $O(\sqrt X\log^2 X)$。相加得 $T=X+O(\sqrt X\log^2 X)$，按 $\chi$ 加权则六个主项相消，得 $D=O(\sqrt X\log^2 X)$。故该制备与仪器下两份读数的总变差在 $X\to\infty$ 时为 $O(v(P)\log^2 X/\sqrt X)$。[Ernvall-Hytönen 与 Palojärvi，定理 3](https://arxiv.org/pdf/2003.01925v4#page=2)
 
+### 有界读数误差下，素数钟的两类权重差还剩多少？ {#ou-complementary-prime-clock-transport}
+
+`MODEL` 固定非空有限奇素数集 $S$ 与相反的二次特征表 $\sigma,-\sigma$。令 $Q=\prod_{\ell\in S}\ell$，取与 $Q$ 互素且特征表为这两者之一的素数幂 $n=p^k\le X$，每项按 $\log p$ 加权。两类总权为 $T_+,T_-$，在分母为正时记 $b=|T_+-T_-|/(T_++T_-)$。选两条欧氏高度至多为 $H$ 的本原整射线，使各自平方范数在除尽每个 $\ell$ 的幂后具有这两种符号表。一份制备按抽得的符号表选射线，另一份交换两条编码射线。两份制备共用九条探针，每个 Hurwitz 正交基取三条。两份读数的距离取九项均方根差。仪器可在理想报告的闭半径 $\epsilon$ 球内任意输出，同一编码射线在两份制备中使用同一输出分布。[制备与观测约定](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360064009)
+
+`ARGUED` 若两份理想报告相距 $d$，两种制备的输出律之间，最小平均运输距离 $W_1$ 恰为 $b\max(d-2\epsilon,0)$。误差球不交时，沿两球心连线比较报告的均值，差的绝对值至少为此数。将两份报告各向对方移 $\epsilon$，只需搬运质量 $b$，正好达到下界。两球相交后可共用中点。[运输距离的推导](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360064009)
+
+`ARGUED` 所指定的相反符号表之间，最小理想报告距离 $\Delta(H)$ 满足 $H^2\Delta(H)\to1/3$。若两条整射线的二阶子式平方和至少为二，九探针的角距界给出 $1/(3H^2)$ 的下界。若该和为一，输入同在坐标平面中，直接计算给出相同下界。在含缺失坐标轴的平面内，$(m+1,m)$ 与 $(m,m-1)$ 渐近达到它，两平方范数的乘积为 $4m^4+1$。逐个素数选定 $m$ 的同余条件并用中国剩余定理拼合，就能按指定次序得到相反符号。因此在所有容许编码和共同仪器上，最小运输距离为 $b\max(\Delta(H)-2\epsilon,0)$。[九探针角距界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359875399) · [整数子式与逐素数构造](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7359949403)
+
+`ARGUED` 固定 $S$ 时，[引入的零点定位定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) 给出 $Q$ 及其各因子模下的 GRH，包括模一的经典输入。由 Ernvall-Hytönen 与 Palojärvi 定理 3 的既约类估计，每种符号表的质量都是 $X/2^{|S|}+O_S(\sqrt X\log^2 X)$，因为恰有 $\varphi(Q)/2^{|S|}$ 个既约类给出指定符号表。因此 $b=O_S(\log^2 X/\sqrt X)$。这项算术界控制总体权重，$\Delta(H)$ 则取决于编码高度。[既约类估计](https://arxiv.org/pdf/2003.01925v4#page=2) · [符号表权重恒等式](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7360064009)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)
