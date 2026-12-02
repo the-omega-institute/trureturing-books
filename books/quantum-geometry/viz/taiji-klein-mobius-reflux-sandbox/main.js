@@ -1132,10 +1132,11 @@
     sewing: [['双莫比乌斯缝合 · 𝒦', 'TWIN-MÖBIUS SEWING · 𝒦'], ['阴阳缝 · 没有内外', 'YIN–YANG SEAM · NO INSIDE']],
     reflux: [['喉道回流 · 𝒥 反射', 'THROAT REFLUX · 𝒥 REFLECTION'], ['虫洞喉部 · 里外翻转', 'WORMHOLE THROAT · INSIDE OUT']],
     octant: [['对径八分体 · 旋子路径', 'ANTIPODAL OCTANT · ROTOR PATH'], ['自旋 720° · 双覆叠', 'SPIN 720° · DOUBLE COVER']],
-    lift: [['第四坐标 w · 抬升', 'FOURTH COORDINATE w · LIFT'], ['ℝ³ 影子 · ℝ⁴ 嵌入', 'ℝ³ SHADOW · ℝ⁴ EMBEDDING']]
+    lift: [['第四坐标 w · 抬升', 'FOURTH COORDINATE w · LIFT'], ['ℝ³ 影子 · ℝ⁴ 抬升', 'ℝ³ SHADOW · ℝ⁴ LIFT']]
   };
   const IMM_NAME = { bottle: ['瓶形浸入', 'bottle immersion'], figure8: ['8 字克莱因环面', 'figure-8 Klein torus'] };
   const pathName = (key) => PATHS[key].name;
+  const sampledMin = (quantity) => L(`采样最小 ${quantity}`, `sampled min ${quantity}`);
   const degText = (x) => `${fix(x, abs(x - Math.round(x)) < 0.05 ? 0 : 1)}°`;
   /** The walker angle as text: exact at a whole station, rounded otherwise. */
   const phiText = (g) => (g.st != null ? `φ = ${Math.round(g.phi)}°` : `φ ≈ ${degText(g.phi)}`);
@@ -1169,7 +1170,7 @@
       }
       default: {
         const g = m.lift;
-        return `Δx = 0 · Δw ${approx(DC.dwMin, 2)} · ${lamText(g, 4)}`;
+        return `Δx = 0 · ${sampledMin('Δw')} ${approx(DC.dwMin, 2)} · ${lamText(g, 4)}`;
       }
     }
   }
@@ -1216,10 +1217,10 @@
       return L(`${pw} = ${qstr(st.num)} ~ ${st.proj}${st.full ? `，旋量读 ${st.sign > 0 ? '+1' : '−1'}` : ''}。`, `${pw} = ${qstr(st.num)} ~ ${st.proj}${st.full ? `; the spinor reads ${st.sign > 0 ? '+1' : '−1'}` : ''}.`);
     }
     const g = m.lift;
-    if (g.st == null) return L(`${lamText(g, 4)}：两叶沿 w 轴分开 λ·Δw ${approx(g.lam * DC.dwMin, 3)} 以上。`, `${lamText(g, 4)}: the two sheets are at least λ·Δw ${approx(g.lam * DC.dwMin, 3)} apart along the w axis.`);
-    if (tiny) return `${lamText(g, 4)} · Δx = 0 · Δw ${approx(DC.dwMin, 3)}`;
-    if (lens) return L('ℝ⁴ 嵌入（MODEL 画法）：克莱因瓶在 ℝ³ 与 S³ 里只能自交；加上第四个坐标，瓶颈与瓶壁就不再相碰。', 'ℝ⁴ embedding (drawn as a MODEL): in ℝ³ and S³ a Klein bottle must cross itself; with a fourth coordinate the neck and the wall no longer meet.');
-    return L(`${lamText(g, 4)}：ℝ³ 里 Δx = 0；w = sin 2u 给出 Δw ∈ [${fix(DC.dwMin, 3)}, ${fix(DC.dwMax, 3)}]。`, `${lamText(g, 4)}: Δx = 0 in ℝ³; w = sin 2u gives Δw ∈ [${fix(DC.dwMin, 3)}, ${fix(DC.dwMax, 3)}].`);
+    if (g.st == null) return `${lamText(g, 4)} · ${sampledMin('λ·Δw')} ${approx(g.lam * DC.dwMin, 3)}`;
+    if (tiny) return `${lamText(g, 4)} · Δx = 0 · ${sampledMin('Δw')} ${approx(DC.dwMin, 3)}`;
+    if (lens) return L('放大镜中，随 λ 增大，第四坐标 λ·w = λ sin 2u 把所画的瓶颈与瓶壁分开（MODEL）。', 'As λ increases, the fourth coordinate λ·w = λ sin 2u pulls the two sheets apart in the magnifier (MODEL).');
+    return L(`${lamText(g, 4)}。追踪的交线上，ℝ³ 中 Δx = 0，Δw 的采样范围约为 [${fix(DC.dwMin, 3)}, ${fix(DC.dwMax, 3)}]。`, `${lamText(g, 4)}. Along the traced crossing, Δx = 0 in ℝ³ and the sampled Δw ranges from about ${fix(DC.dwMin, 3)} to ${fix(DC.dwMax, 3)}.`);
   }
   /** The legend entry of the current point: the amber handle on a live stage, the ink ring that replaces it on a still. */
   const HANDLE_ITEM = () => (TRV.still ? ['ik', L('墨色圆环 · 当前', 'ink ring · active')] : ['am', L('琥珀手柄 · 当前', 'amber handle · current')]);
@@ -1265,7 +1266,7 @@
           ['vi', L('瓶形浸入 · ℝ³ 影子', 'bottle immersion · ℝ³ shadow')],
           ['cy', L('瓶壁一叶 w > 0', 'wall sheet w > 0')],
           ['mg', L('瓶颈一叶 w < 0', 'neck sheet w < 0')],
-          ['ik', L('自交曲线 · w 轴 · Δw', 'double curve · w axis · Δw')],
+          ['ik', L('追踪的交线 · w 轴 · Δw', 'traced crossing · w axis · Δw')],
           HANDLE_ITEM()
         ];
     }
@@ -1406,12 +1407,12 @@
       };
     if (g.st === 0)
       return {
-        long: two('λ = 0：紫色瓶形浸入的瓶颈从瓶壁穿过，墨色小圈是自交曲线，两叶在 ℝ³ 里重合，Δx = 0。放大镜里青色瓶壁与品红瓶颈正相交。', 'λ = 0: the neck of the violet bottle immersion passes through the wall; the small ink ring is the double curve, where the two sheets coincide in ℝ³, Δx = 0. In the magnifier the cyan wall and the magenta neck cross.'),
+        long: two('λ = 0：紫色瓶形浸入的瓶颈从瓶壁穿过，墨色小圈是追踪的交线，两叶在 ℝ³ 里重合，Δx = 0。放大镜里青色瓶壁与品红瓶颈正相交。', 'λ = 0: the neck of the violet bottle immersion passes through the wall; the small ink ring traces the crossing where the two sheets coincide in ℝ³, Δx = 0. In the magnifier the cyan wall and the magenta neck cross.'),
         fig: two('λ = 0：瓶颈穿墙，Δx = 0。', 'λ = 0: the neck pierces the wall, Δx = 0.')
       };
     return {
-      long: two(`${lamText(g, 4)}：放大镜里按第四坐标 w = sin 2u 把两叶沿墨色 w 轴抬开，青色瓶壁的 w ≈ ${fix(wOf(DC_TOP.u1), 2)}，品红瓶颈的 w ≈ ${fix(wOf(DC_TOP.u2), 2)}；墨色虚线的长度是 λ·Δw，Δw 沿整条自交曲线不小于 ${fix(DC.dwMin, 3)}。`, `${lamText(g, 4)}: in the magnifier the fourth coordinate w = sin 2u lifts the two sheets apart along the ink w axis, the cyan wall at w ≈ ${fix(wOf(DC_TOP.u1), 2)} and the magenta neck at w ≈ ${fix(wOf(DC_TOP.u2), 2)}; the dashed ink lines are λ·Δw long, and Δw is at least ${fix(DC.dwMin, 3)} along the whole double curve.`),
-      fig: two(`${lamText(g, 4)}：两叶沿 w 轴分开，Δw ≥ ${fix(DC.dwMin, 3)}。`, `${lamText(g, 4)}: the sheets apart along the w axis, Δw ≥ ${fix(DC.dwMin, 3)}.`)
+      long: two(`${lamText(g, 4)}：放大镜里用 λ·w（w = sin 2u）把两叶沿墨色 w 轴抬开。青色瓶壁的 w ≈ ${fix(wOf(DC_TOP.u1), 2)}，品红瓶颈的 w ≈ ${fix(wOf(DC_TOP.u2), 2)}。墨色虚线标出 λ·Δw。追踪交线的采样最小 Δw 约为 ${fix(DC.dwMin, 3)}。`, `${lamText(g, 4)}: the magnifier shows the two sheets displaced along the ink w axis by λ·w, with w = sin 2u. The cyan wall has w ≈ ${fix(wOf(DC_TOP.u1), 2)} and the magenta neck has w ≈ ${fix(wOf(DC_TOP.u2), 2)}. Dashed ink lines mark λ·Δw. The smallest sampled Δw on the traced crossing is about ${fix(DC.dwMin, 3)}.`),
+      fig: two(`${lamText(g, 4)} · 两叶沿 w 轴分开，采样最小 Δw ${approx(DC.dwMin, 3)}`, `${lamText(g, 4)} · Sheets separated along w, sampled min Δw ${approx(DC.dwMin, 3)}`)
     };
   }
 
@@ -1821,8 +1822,8 @@
       });
     } else {
       const g0 = m.lift;
-      $('plotTitle').innerHTML = L('沿自交曲线一圈：ℝ³ 里两叶重合（Δx = 0），第四坐标处处分开它们（Δw ≥ 1.69）', 'Once round the double curve: the two sheets coincide in ℝ³ (Δx = 0) while the fourth coordinate keeps them apart everywhere (Δw ≥ 1.69)');
-      $('plotMeta').innerHTML = kept(`${lamText(g0, 4)} · λ·Δw ${approx(g0.lam * DC.dwMin, 3)}`);
+      $('plotTitle').innerHTML = L('追踪交线上的采样 · 两叶在 ℝ³ 重合（Δx = 0）', 'Samples along the traced crossing · The sheets coincide in ℝ³ (Δx = 0)');
+      $('plotMeta').innerHTML = kept(`${lamText(g0, 4)} · ${sampledMin('λ·Δw')} ${approx(g0.lam * DC.dwMin, 3)}`);
       strip(cv, [[P.cyan, 'Δw'], [P.magenta, 'Δx'], [P.ink, 'λ·Δw', 'dash'], NOW], [0, 360], 0, 2, { xTicks: [[0, '0°'], [90, '90°'], [180, '180°'], [270, '270°'], [360, '360°']], yTicks: [[0, '0'], [1, '1'], [2, '2']] }, (g) => {
         g.line(DC.pts.map((p) => [p.v2 / DEG, p.dw]), P.cyan, { width: 2 });
         g.line([[0, 0], [360, 0]], P.magenta, { width: 2.4 });
@@ -1844,7 +1845,7 @@
       case 'octant':
         return L(`八分体的 x、y 两条棱上的四分之一转子 1 + i、1 + j 与 1 组成的三元组 detGram3 = ${fstr(GRAM_ORTHO)}。q 与 −q 给出同一个转动 x ↦ q x q̄；转一整圈 360° 时 κ<sub>spin</sub>(1, q) = 0，720° 时为 1。`, `The triad of 1 with the quarter-turn rotors 1 + i and 1 + j about the x and y edges of the octant has detGram3 = ${fstr(GRAM_ORTHO)}. q and −q give the same turn x ↦ q x q̄; after a full 360° κ<sub>spin</sub>(1, q) = 0, after 720° it is 1.`);
       default:
-        return L(`沿自交曲线 96 个点，牛顿残差 ≤ ${sciText(DC.res)}；瓶壁 w ∈ [${fix(DC.wWall[0], 3)}, ${fix(DC.wWall[1], 3)}]，瓶颈 w ∈ [${fix(DC.wNeck[0], 3)}, ${fix(DC.wNeck[1], 3)}]。${PAIRS.grid} 网格上距离小于 ${PAIRS.h} 的非粘合点对：ℝ³ 中 ${PAIRS.three} 对，加上 w 后 ${PAIRS.four} 对。`, `At 96 points of the double curve the Newton residual is at most ${sciText(DC.res)}; the wall has w ∈ [${fix(DC.wWall[0], 3)}, ${fix(DC.wWall[1], 3)}] and the neck w ∈ [${fix(DC.wNeck[0], 3)}, ${fix(DC.wNeck[1], 3)}]. Pairs of unglued grid points closer than ${PAIRS.h} on a ${PAIRS.grid} grid: ${PAIRS.three} in ℝ³, ${PAIRS.four} once w is added.`);
+        return L(`以 ${DC.pts.length - 1} 个等分步长追踪一圈，首尾都取样。牛顿残差的最大值约为 ${sciText(DC.res)}。样本中瓶壁 w 的范围约为 [${fix(DC.wWall[0], 3)}, ${fix(DC.wWall[1], 3)}]，瓶颈约为 [${fix(DC.wNeck[0], 3)}, ${fix(DC.wNeck[1], 3)}]。在 ${PAIRS.grid} 参数网格上，按像坐标分别在 ℝ³ 和 ℝ⁴ 中分桶。只计入同一边长为 ${PAIRS.h} 的桶内、按接缝粘合计算的参数距离 ≥ 0.3、欧氏距离 &lt; ${PAIRS.h} 的点对。ℝ³ 有 ${PAIRS.three} 对，λ = 1 的 ℝ⁴ 有 ${PAIRS.four} 对。`, `One circuit is sampled in ${DC.pts.length - 1} equal angular steps, including both endpoints. The largest Newton residual is about ${sciText(DC.res)}. The sampled w ranges are about [${fix(DC.wWall[0], 3)}, ${fix(DC.wWall[1], 3)}] for the wall and [${fix(DC.wNeck[0], 3)}, ${fix(DC.wNeck[1], 3)}] for the neck. On the ${PAIRS.grid} parameter grid, the image points are bucketed separately in ℝ³ and ℝ⁴. A pair counts if both points fall in the same bucket of side ${PAIRS.h}, their parameter distance accounting for the seam is ≥ 0.3, and their Euclidean distance is &lt; ${PAIRS.h}. The counts are ${PAIRS.three} in ℝ³ and ${PAIRS.four} in ℝ⁴ at λ = 1.`);
     }
   }
   /** A small positive number in scientific notation with a true superscript exponent; 0 stays 0. */
@@ -1866,7 +1867,7 @@
       sewing: `χ(𝒦) = 0 + 0 − 0 = ${EULER.sum}`,
       reflux: `κ([1:${c.kv}], [1:1]) = κ([${c.kv}:1], [1:1]) = ${fstr(c.fl.closed)}`,
       octant: d.st ? `${d.st.proj}${d.st.full ? ` · ${d.st.sign > 0 ? '+1' : '−1'}` : ''}` : `cos(θ/2) ${approx(d.q0, 4)}`,
-      lift: `Δx = 0 · Δw ≥ ${fix(DC.dwMin, 3)}`
+      lift: `Δx = 0 · ${sampledMin('Δw')} ${approx(DC.dwMin, 3)}`
     }[s];
     put('roKey', key);
     put('roKeySub', ` · ${L(...SCENE_NAME[s][state.lens])}`);
@@ -1874,7 +1875,7 @@
     put('roSew', `${lamText(b, 2)} · ${phiText(b)} · ${EULER.plus.chi} + ${EULER.minus.chi} − ${EULER.seam} = ${EULER.sum}` + (b.st === 4 ? ' · n · n₀ = −1' : b.st === 6 ? ' · n · n₀ = +1' : ''));
     put('roFlow', `${lamText(c, 4)} · k = ${c.kv} · ${fstr(c.fl.kin)} = ${fstr(c.fl.kout)} · A = ${fstr(c.fl.A)} = ${fstr(c.fl.Ainv)}`);
     put('roOctant', `${pathName(d.path)} · ` + (d.st ? `θ = ${d.st.deg}° · ${qstr(d.st.num)} ~ ${d.st.proj} · κ<sub>spin</sub> = ${r2str(d.st.kspin)}` : `θ ≈ ${degText(d.theta)} · cos(θ/2) ${approx(d.q0, 3)}`));
-    put('roLift', `${lamText(e, 4)} · Δx = 0 · Δw ≥ ${fix(DC.dwMin, 3)} · ${PAIRS.three} → ${PAIRS.four}`);
+    put('roLift', `${lamText(e, 4)} · Δx = 0 · ${sampledMin('Δw')} ${approx(DC.dwMin, 3)} · ${PAIRS.three} → ${PAIRS.four}`);
     put('roNote', readNote());
     put('scenePill', `${L(...LENS_NAME[state.lens])} <strong>${L(...SCENE_NAME[s][state.lens])}</strong>`);
     const pillKey = {
@@ -1882,16 +1883,16 @@
       sewing: ['χ(𝒦)', '0'],
       reflux: ['κ', fstr(c.fl.closed)],
       octant: [d.st && d.st.full ? L('旋量', 'spinor') : 'cos(θ/2)', d.st && d.st.full ? (d.st.sign > 0 ? '+1' : '−1') : fix(d.q0, 3)],
-      lift: ['Δw', fix(DC.dwMin, 3)]
+      lift: [sampledMin('Δw'), fix(DC.dwMin, 3)]
     }[s];
-    put('keyPill', `${pillKey[0]} <strong>${(s === 'lift' ? '≥ ' : s === 'octant' && !(d.st && d.st.full) ? '≈ ' : '') + pillKey[1]}</strong>`);
+    put('keyPill', `${pillKey[0]} <strong>${(s === 'lift' || (s === 'octant' && !(d.st && d.st.full)) ? '≈ ' : '') + pillKey[1]}</strong>`);
     $('hint').textContent = L('拖琥珀手柄改本卡的量 · 拖空白处转视角 · 空格播放', 'drag the amber handle to change the card · drag empty space to orbit · Space plays');
     $('formula').innerHTML = {
       shadows: 'f(x, y, z) = (yz, xz, xy) = f(−x, −y, −z) · κ(q, −q) = 1 · κ(kp, kq) = κ(p, q)',
       sewing: '𝒦 = ℳ₊ ∪<sub>S¹</sub> ℳ₋ · χ(𝒦) = χ(ℳ₊) + χ(ℳ₋) − χ(S¹) = 0',
       reflux: '𝒥(q) = q̄ i = (x, w, −z, y) · κ([1:k], [1:1]) = (1 + k)²/(2(1 + k²))',
       octant: 'q(θ) = cos(θ/2) + n̂ sin(θ/2) · (1 + i)⁴ = −4 · (1 + i)⁸ = 16',
-      lift: 'w = sin 2u · Δx = 0 · Δw = w<sub>wall</sub> − w<sub>neck</sub> &gt; 0'
+      lift: 'w = sin 2u · (B, λ·w) · Δw = w<sub>wall</sub> − w<sub>neck</sub>'
     }[s];
     for (const id of ['lens', 'lensMirror']) $(id).setAttribute('aria-pressed', String(state.lens === 1));
     shadowChips.set(a.st != null ? String(a.st) : null, true);
@@ -2309,7 +2310,7 @@
     jet: () => tuple(THROAT_JET),
     powers: () => `i² = ${BENCH.spin.i2}, i⁴ = ${BENCH.spin.i4}, (1 + i)⁴ = ${BENCH.spin.u4}, (1 + i)⁸ = ${BENCH.spin.u8}`,
     spin: () => `κ<sub>spin</sub>(1, g³) = ${BENCH.spin.g3}, κ<sub>spin</sub>(1, g⁶) = ${BENCH.spin.g6}`,
-    lift: () => `[${fix(DC.dwMin, 4)}, ${fix(DC.dwMax, 4)}]`,
+    lift: () => `≈ [${fix(DC.dwMin, 4)}, ${fix(DC.dwMax, 4)}]`,
     pairs: () => `${PAIRS.three} → ${PAIRS.four}`
   };
   /** The text of the NUM box. */
@@ -2318,8 +2319,8 @@
       E = EULER,
       sides = SPHERE.split.sides;
     return say(
-      `打开页面时由脚本用整数与分数现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：五个有理点 p = (a, b, c)/d 的斯坦纳像满足 f(p) = f(−p) ${BENCH.steiner}/5；q = (1, 2, 2, 4) 有 κ(q, −q) = ${fstr(POINT.kap)}、带符号读数 ${fstr(POINT.signed)}；[3:0] 的 κ = ${fstr(CLOSURE.kappa)}、spread = ${fstr(CLOSURE.spread)}、凯莱像 (${fstr(CLOSURE.x)}, ${fstr(CLOSURE.y)})；八面体 V − E + F = ${SPHERE.chi}，赤道圈分出 ${sides.map((x) => x.faces).join(' + ')} 块、各 V − E + F = ${list(sides.map((x) => x.chi))}；半八面体 ${RP2.V} − ${RP2.E} + ${RP2.F} = ${RP2.chi}，同一条圈只留下 ${RP2.split.count} 块，定向上链 ${RP2_ORIENT.flips} 处翻转，可定向：${yes(RP2_ORIENT.orientable, say)}；κ(k·1, k·2) 在 k = 1、2、3、4 依次为 ${list(SCALES.map((x) => fstr(x.kap)))}。卡 2：8 × 6 网格上 χ(𝒦) = ${E.klein.V} − ${E.klein.E} + ${E.klein.F} = ${E.klein.chi}，χ(ℳ₊) = ${E.plus.chi}、χ(ℳ₋) = ${E.minus.chi}，公共边界 ${E.plus.boundaryEdges} 条边、${E.plus.loops} 条圈、χ = ${E.seam}，环面网格 χ = ${E.torus.chi}；定向上链沿中心行之和：ℳ₊ ${E.orient.sum}、ℳ₋ ${E.orientMinus.sum}、环面 ${E.torusOrient.sum}（mod 2），可定向：克莱因 ${yes(E.orient.orientable, say)}、环面 ${yes(E.torusOrient.orientable, say)}；240 × 240 网格上 |∂/∂u| 的最小值：瓶形 ${fix(FIELD.bottle, 3)}、8 字 ${fix(FIELD.figure8, 3)}（浮点）；绕一圈、两圈回到起点时 n · n₀：瓶形 ${list(RETURN.bottle.map((r) => fix(r.dot, 6)))}，8 字 ${list(RETURN.figure8.map((r) => fix(r.dot, 6)))}。卡 3：k = 1、2、3、4、8 时 κ([1:k], [1:1]) = κ([k:1], [1:1]) = ${list(FLOW.map((x) => fstr(x.closed)))}，与闭式相符 ${FLOW.filter((x) => x.ok).length}/5，𝒥 把 [1:k] 送到 [k:1] ${FLOW.filter((x) => x.J).length}/5；det 𝒥 = ${String(J_DET).replace('-', '−')}，在 ${J_KEEP.all} 对整数四元数上保持 κ ${J_KEEP.ok}/${J_KEEP.all}；取 M = 2，A(k) = A(1/k) 且 A ≥ 2M ${FLOW.filter((x) => x.areal).length}/5、ψ(ι r)⁴ ι′(r)² = ψ(r)⁴ ${FLOW.filter((x) => x.isoOk).length}/5，k = 1 时 A = 2M；kappaJetAt(1) = ${tuple(JET1)}，喉部射流 ${tuple(THROAT_JET)}。卡 4：i² = ${BENCH.spin.i2}、i⁴ = ${BENCH.spin.i4}，(1 + i)⁴ = ${BENCH.spin.u4}、(1 + i)⁸ = ${BENCH.spin.u8}，(1 + i + j + k)³ = ${qstr(OCT.g120[3].num)}、(1 + i + j + k)⁶ = ${qstr(OCT.g120[6].num)}；κ<sub>spin</sub>(1, g³) = ${BENCH.spin.g3}、κ<sub>spin</sub>(1, g⁶) = ${BENCH.spin.g6}；ℚ(√2) 中 normSq(u₉₀) = 1：${yes(SPIN_CHECK.u90unit, say)}，u₉₀⁸ = 1：${yes(SPIN_CHECK.u90eight, say)}；q 与 −q 给出同一个转动，在三条路径的 ${PATH_KEYS.reduce((s, k) => s + OCT[k].filter((x) => x.same).length, 0)}/${PATH_KEYS.reduce((s, k) => s + OCT[k].length, 0)} 站成立；detGram3(1, 1 + i, 1 + j) = ${fstr(GRAM_ORTHO)}。卡 5：自交曲线 ${DC.pts.length - 1} 个点的牛顿残差 ≤ ${sciText(DC.res)}，Δw = sin 2u₁ − sin 2u₂ ∈ [${fix(DC.dwMin, 4)}, ${fix(DC.dwMax, 4)}]；${PAIRS.grid} 网格上距离小于 ${PAIRS.h} 的非粘合点对：ℝ³ 中 ${PAIRS.three} 对，加上 w 后 ${PAIRS.four} 对（浮点）。数值演示，不是证明。`,
-      `Computed in integers and fractions by the script when the page opens, single instances of the theorems and literature results above; it does not check their hypotheses. Card 1: the Steiner images of five rational points p = (a, b, c)/d satisfy f(p) = f(−p) at ${BENCH.steiner}/5; q = (1, 2, 2, 4) has κ(q, −q) = ${fstr(POINT.kap)} and signed reading ${fstr(POINT.signed)}; [3:0] has κ = ${fstr(CLOSURE.kappa)}, spread = ${fstr(CLOSURE.spread)} and Cayley image (${fstr(CLOSURE.x)}, ${fstr(CLOSURE.y)}); the octahedron has V − E + F = ${SPHERE.chi} and its equator leaves ${sides.map((x) => x.faces).join(' + ')} faces with V − E + F = ${list(sides.map((x) => x.chi))}; the hemi-octahedron has ${RP2.V} − ${RP2.E} + ${RP2.F} = ${RP2.chi}, the same cycle leaves ${RP2.split.count} region, the orientation cochain has ${RP2_ORIENT.flips} flip${RP2_ORIENT.flips === 1 ? '' : 's'} and orientable: ${yes(RP2_ORIENT.orientable, say)}; κ(k·1, k·2) at k = 1, 2, 3 and 4 is ${list(SCALES.map((x) => fstr(x.kap)))}. Card 2: on the 8 × 6 grid χ(𝒦) = ${E.klein.V} − ${E.klein.E} + ${E.klein.F} = ${E.klein.chi}, χ(ℳ₊) = ${E.plus.chi} and χ(ℳ₋) = ${E.minus.chi}, the common boundary has ${E.plus.boundaryEdges} edges, ${E.plus.loops} circle and χ = ${E.seam}, the torus grid χ = ${E.torus.chi}; the orientation cochain summed along the core row is ${E.orient.sum} on ℳ₊, ${E.orientMinus.sum} on ℳ₋ and ${E.torusOrient.sum} on the torus (mod 2), orientable: Klein ${yes(E.orient.orientable, say)}, torus ${yes(E.torusOrient.orientable, say)}; the least |∂/∂u| on a 240 × 240 grid is ${fix(FIELD.bottle, 3)} for the bottle and ${fix(FIELD.figure8, 3)} for the figure-8 (floating point); n · n₀ on return after one and two laps is ${list(RETURN.bottle.map((r) => fix(r.dot, 6)))} for the bottle and ${list(RETURN.figure8.map((r) => fix(r.dot, 6)))} for the figure-8. Card 3: at k = 1, 2, 3, 4 and 8, κ([1:k], [1:1]) = κ([k:1], [1:1]) = ${list(FLOW.map((x) => fstr(x.closed)))}, matching the closed form at ${FLOW.filter((x) => x.ok).length}/5, and 𝒥 sends [1:k] to [k:1] at ${FLOW.filter((x) => x.J).length}/5; det 𝒥 = ${String(J_DET).replace('-', '−')} and it keeps κ on ${J_KEEP.ok}/${J_KEEP.all} pairs of integer quaternions; with M = 2, A(k) = A(1/k) with A ≥ 2M at ${FLOW.filter((x) => x.areal).length}/5 and ψ(ι r)⁴ ι′(r)² = ψ(r)⁴ at ${FLOW.filter((x) => x.isoOk).length}/5, with A = 2M at k = 1; kappaJetAt(1) = ${tuple(JET1)} and the jet at the throat is ${tuple(THROAT_JET)}. Card 4: i² = ${BENCH.spin.i2} and i⁴ = ${BENCH.spin.i4}, (1 + i)⁴ = ${BENCH.spin.u4} and (1 + i)⁸ = ${BENCH.spin.u8}, (1 + i + j + k)³ = ${qstr(OCT.g120[3].num)} and (1 + i + j + k)⁶ = ${qstr(OCT.g120[6].num)}; κ<sub>spin</sub>(1, g³) = ${BENCH.spin.g3} and κ<sub>spin</sub>(1, g⁶) = ${BENCH.spin.g6}; in ℚ(√2), normSq(u₉₀) = 1: ${yes(SPIN_CHECK.u90unit, say)}, u₉₀⁸ = 1: ${yes(SPIN_CHECK.u90eight, say)}; q and −q give the same turn at ${PATH_KEYS.reduce((s, k) => s + OCT[k].filter((x) => x.same).length, 0)}/${PATH_KEYS.reduce((s, k) => s + OCT[k].length, 0)} stations of the three paths; detGram3(1, 1 + i, 1 + j) = ${fstr(GRAM_ORTHO)}. Card 5: the Newton residual at ${DC.pts.length - 1} points of the double curve is at most ${sciText(DC.res)} and Δw = sin 2u₁ − sin 2u₂ ∈ [${fix(DC.dwMin, 4)}, ${fix(DC.dwMax, 4)}]; pairs of unglued points closer than ${PAIRS.h} on a ${PAIRS.grid} grid: ${PAIRS.three} in ℝ³ and ${PAIRS.four} once w is added (floating point). A numerical illustration, not a proof.`
+      `打开页面时由脚本用整数与分数现算，是上面各条定理与文献结果的个别实例，不检验定理的前提。卡 1：五个有理点 p = (a, b, c)/d 的斯坦纳像满足 f(p) = f(−p) ${BENCH.steiner}/5；q = (1, 2, 2, 4) 有 κ(q, −q) = ${fstr(POINT.kap)}、带符号读数 ${fstr(POINT.signed)}；[3:0] 的 κ = ${fstr(CLOSURE.kappa)}、spread = ${fstr(CLOSURE.spread)}、凯莱像 (${fstr(CLOSURE.x)}, ${fstr(CLOSURE.y)})；八面体 V − E + F = ${SPHERE.chi}，赤道圈分出 ${sides.map((x) => x.faces).join(' + ')} 块、各 V − E + F = ${list(sides.map((x) => x.chi))}；半八面体 ${RP2.V} − ${RP2.E} + ${RP2.F} = ${RP2.chi}，同一条圈只留下 ${RP2.split.count} 块，定向上链 ${RP2_ORIENT.flips} 处翻转，可定向：${yes(RP2_ORIENT.orientable, say)}；κ(k·1, k·2) 在 k = 1、2、3、4 依次为 ${list(SCALES.map((x) => fstr(x.kap)))}。卡 2：8 × 6 网格上 χ(𝒦) = ${E.klein.V} − ${E.klein.E} + ${E.klein.F} = ${E.klein.chi}，χ(ℳ₊) = ${E.plus.chi}、χ(ℳ₋) = ${E.minus.chi}，公共边界 ${E.plus.boundaryEdges} 条边、${E.plus.loops} 条圈、χ = ${E.seam}，环面网格 χ = ${E.torus.chi}；定向上链沿中心行之和：ℳ₊ ${E.orient.sum}、ℳ₋ ${E.orientMinus.sum}、环面 ${E.torusOrient.sum}（mod 2），可定向：克莱因 ${yes(E.orient.orientable, say)}、环面 ${yes(E.torusOrient.orientable, say)}；240 × 240 网格上 |∂/∂u| 的最小值：瓶形 ${fix(FIELD.bottle, 3)}、8 字 ${fix(FIELD.figure8, 3)}（浮点）；绕一圈、两圈回到起点时 n · n₀：瓶形 ${list(RETURN.bottle.map((r) => fix(r.dot, 6)))}，8 字 ${list(RETURN.figure8.map((r) => fix(r.dot, 6)))}。卡 3：k = 1、2、3、4、8 时 κ([1:k], [1:1]) = κ([k:1], [1:1]) = ${list(FLOW.map((x) => fstr(x.closed)))}，与闭式相符 ${FLOW.filter((x) => x.ok).length}/5，𝒥 把 [1:k] 送到 [k:1] ${FLOW.filter((x) => x.J).length}/5；det 𝒥 = ${String(J_DET).replace('-', '−')}，在 ${J_KEEP.all} 对整数四元数上保持 κ ${J_KEEP.ok}/${J_KEEP.all}；取 M = 2，A(k) = A(1/k) 且 A ≥ 2M ${FLOW.filter((x) => x.areal).length}/5、ψ(ι r)⁴ ι′(r)² = ψ(r)⁴ ${FLOW.filter((x) => x.isoOk).length}/5，k = 1 时 A = 2M；kappaJetAt(1) = ${tuple(JET1)}，喉部射流 ${tuple(THROAT_JET)}。卡 4：i² = ${BENCH.spin.i2}、i⁴ = ${BENCH.spin.i4}，(1 + i)⁴ = ${BENCH.spin.u4}、(1 + i)⁸ = ${BENCH.spin.u8}，(1 + i + j + k)³ = ${qstr(OCT.g120[3].num)}、(1 + i + j + k)⁶ = ${qstr(OCT.g120[6].num)}；κ<sub>spin</sub>(1, g³) = ${BENCH.spin.g3}、κ<sub>spin</sub>(1, g⁶) = ${BENCH.spin.g6}；ℚ(√2) 中 normSq(u₉₀) = 1：${yes(SPIN_CHECK.u90unit, say)}，u₉₀⁸ = 1：${yes(SPIN_CHECK.u90eight, say)}；q 与 −q 给出同一个转动，在三条路径的 ${PATH_KEYS.reduce((s, k) => s + OCT[k].filter((x) => x.same).length, 0)}/${PATH_KEYS.reduce((s, k) => s + OCT[k].length, 0)} 站成立；detGram3(1, 1 + i, 1 + j) = ${fstr(GRAM_ORTHO)}。卡 5 沿追踪的交线等分 ${DC.pts.length - 1} 步，包含首尾两个样本。牛顿残差的最大值约为 ${sciText(DC.res)}。采样的 Δw = sin 2u₁ − sin 2u₂ 的范围约为 [${fix(DC.dwMin, 4)}, ${fix(DC.dwMax, 4)}]。在 ${PAIRS.grid} 参数网格上，按像坐标分别在 ℝ³ 和 ℝ⁴ 中分桶。只计入同一边长为 ${PAIRS.h} 的桶内、按接缝粘合计算的参数距离 ≥ 0.3、欧氏距离 &lt; ${PAIRS.h} 的点对。ℝ³ 有 ${PAIRS.three} 对，λ = 1 的 ℝ⁴ 有 ${PAIRS.four} 对。数值演示，不是证明。`,
+      `Computed in integers and fractions by the script when the page opens, single instances of the theorems and literature results above; it does not check their hypotheses. Card 1: the Steiner images of five rational points p = (a, b, c)/d satisfy f(p) = f(−p) at ${BENCH.steiner}/5; q = (1, 2, 2, 4) has κ(q, −q) = ${fstr(POINT.kap)} and signed reading ${fstr(POINT.signed)}; [3:0] has κ = ${fstr(CLOSURE.kappa)}, spread = ${fstr(CLOSURE.spread)} and Cayley image (${fstr(CLOSURE.x)}, ${fstr(CLOSURE.y)}); the octahedron has V − E + F = ${SPHERE.chi} and its equator leaves ${sides.map((x) => x.faces).join(' + ')} faces with V − E + F = ${list(sides.map((x) => x.chi))}; the hemi-octahedron has ${RP2.V} − ${RP2.E} + ${RP2.F} = ${RP2.chi}, the same cycle leaves ${RP2.split.count} region, the orientation cochain has ${RP2_ORIENT.flips} flip${RP2_ORIENT.flips === 1 ? '' : 's'} and orientable: ${yes(RP2_ORIENT.orientable, say)}; κ(k·1, k·2) at k = 1, 2, 3 and 4 is ${list(SCALES.map((x) => fstr(x.kap)))}. Card 2: on the 8 × 6 grid χ(𝒦) = ${E.klein.V} − ${E.klein.E} + ${E.klein.F} = ${E.klein.chi}, χ(ℳ₊) = ${E.plus.chi} and χ(ℳ₋) = ${E.minus.chi}, the common boundary has ${E.plus.boundaryEdges} edges, ${E.plus.loops} circle and χ = ${E.seam}, the torus grid χ = ${E.torus.chi}; the orientation cochain summed along the core row is ${E.orient.sum} on ℳ₊, ${E.orientMinus.sum} on ℳ₋ and ${E.torusOrient.sum} on the torus (mod 2), orientable: Klein ${yes(E.orient.orientable, say)}, torus ${yes(E.torusOrient.orientable, say)}; the least |∂/∂u| on a 240 × 240 grid is ${fix(FIELD.bottle, 3)} for the bottle and ${fix(FIELD.figure8, 3)} for the figure-8 (floating point); n · n₀ on return after one and two laps is ${list(RETURN.bottle.map((r) => fix(r.dot, 6)))} for the bottle and ${list(RETURN.figure8.map((r) => fix(r.dot, 6)))} for the figure-8. Card 3: at k = 1, 2, 3, 4 and 8, κ([1:k], [1:1]) = κ([k:1], [1:1]) = ${list(FLOW.map((x) => fstr(x.closed)))}, matching the closed form at ${FLOW.filter((x) => x.ok).length}/5, and 𝒥 sends [1:k] to [k:1] at ${FLOW.filter((x) => x.J).length}/5; det 𝒥 = ${String(J_DET).replace('-', '−')} and it keeps κ on ${J_KEEP.ok}/${J_KEEP.all} pairs of integer quaternions; with M = 2, A(k) = A(1/k) with A ≥ 2M at ${FLOW.filter((x) => x.areal).length}/5 and ψ(ι r)⁴ ι′(r)² = ψ(r)⁴ at ${FLOW.filter((x) => x.isoOk).length}/5, with A = 2M at k = 1; kappaJetAt(1) = ${tuple(JET1)} and the jet at the throat is ${tuple(THROAT_JET)}. Card 4: i² = ${BENCH.spin.i2} and i⁴ = ${BENCH.spin.i4}, (1 + i)⁴ = ${BENCH.spin.u4} and (1 + i)⁸ = ${BENCH.spin.u8}, (1 + i + j + k)³ = ${qstr(OCT.g120[3].num)} and (1 + i + j + k)⁶ = ${qstr(OCT.g120[6].num)}; κ<sub>spin</sub>(1, g³) = ${BENCH.spin.g3} and κ<sub>spin</sub>(1, g⁶) = ${BENCH.spin.g6}; in ℚ(√2), normSq(u₉₀) = 1: ${yes(SPIN_CHECK.u90unit, say)}, u₉₀⁸ = 1: ${yes(SPIN_CHECK.u90eight, say)}; q and −q give the same turn at ${PATH_KEYS.reduce((s, k) => s + OCT[k].filter((x) => x.same).length, 0)}/${PATH_KEYS.reduce((s, k) => s + OCT[k].length, 0)} stations of the three paths; detGram3(1, 1 + i, 1 + j) = ${fstr(GRAM_ORTHO)}. Card 5 samples the traced crossing in ${DC.pts.length - 1} equal angular steps, including both endpoints. The largest Newton residual is about ${sciText(DC.res)}. The sampled range of Δw = sin 2u₁ − sin 2u₂ is about [${fix(DC.dwMin, 4)}, ${fix(DC.dwMax, 4)}]. On the ${PAIRS.grid} parameter grid, the image points are bucketed separately in ℝ³ and ℝ⁴. A pair counts if both points fall in the same bucket of side ${PAIRS.h}, their parameter distance accounting for the seam is ≥ 0.3, and their Euclidean distance is &lt; ${PAIRS.h}. The counts are ${PAIRS.three} in ℝ³ and ${PAIRS.four} in ℝ⁴ at λ = 1. A numerical illustration, not a proof.`
     );
   }
   for (const [lang, say] of [

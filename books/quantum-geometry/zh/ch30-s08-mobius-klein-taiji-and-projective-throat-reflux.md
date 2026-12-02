@@ -115,7 +115,7 @@ $$
    \mathbb{RP}^2 \setminus \operatorname{int}(D^2) \;\cong\; \mathcal{M}, \qquad \mathcal{K}_{\mathrm{Klein}} \;\cong\; \mathcal{M}_+ \;\sqcup_{S^1}\; \mathcal{M}_- \;\cong\; \mathbb{RP}^2 \,\#\, \mathbb{RP}^2, \qquad \partial\mathcal{K}_{\mathrm{Klein}} \;=\; \emptyset.
    $$
 
-   在每一半带 $\mathcal{M}_\pm$ 内部，鱼眼核心环 $C_\pm \cong S^1$ 正是莫比乌斯带的中心**灵魂圆（soul circle）**：横向法矢沿 $C_\pm$ 走一圈（$360^\circ$）即反转符号 $+1 \mapsto -1$（同构于 [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) 与 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) 的双覆叠换叶），而它的单根边界圆 $\partial\mathcal{M}_\pm \cong S^1$ 绕灵魂圆整整缠绕**两周**（$720^\circ$）才首尾闭合；当 $\mathcal{M}_+$ 与 $\mathcal{M}_-$ 在三维球面中携带相反空间半扭转（opposite spatial writhe）沿公共 `1/2` 腰圆 $S^1$ 咬合时，两道单圈边界定向成对相消（离散上边缘对应 [`d1_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0) 与 [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)），实现 $\partial\mathcal{K}_{\mathrm{Klein}} = \emptyset$！
+   在每一半带 $\mathcal{M}_\pm$ 内部，鱼眼核心环 $C_\pm \cong S^1$ 正是莫比乌斯带的中心**灵魂圆（soul circle）**：横向法矢沿 $C_\pm$ 走一圈（$360^\circ$）即反转符号 $+1 \mapsto -1$（同构于 [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) 与 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) 的双覆叠换叶），而它的单根边界圆 $\partial\mathcal{M}_\pm \cong S^1$ 绕灵魂圆整整缠绕**两周**（$720^\circ$）才首尾闭合；当 $\mathcal{M}_+$ 与 $\mathcal{M}_-$ 沿公共 `1/2` 腰圆 $S^1$ 作内蕴边界粘合时，两侧边界的半邻域合成完整邻域，每条公共边界在模二边界计数中出现两次，故 $\partial\mathcal{K}_{\mathrm{Klein}}=\emptyset$。
 
 2. **零欧拉示性数 $\chi = 0$ 彻底逃离中空球面 $\chi(S^2) = 2$ 的毛球死结**：因 $\mathcal{M}_+$、$\mathcal{M}_-$ 各自形变收缩至灵魂圆 $S^1$，故 $\chi(\mathcal{M}_+) = \chi(\mathcal{M}_-) = \chi(S^1) = 0$，由欧拉示性数粘合可加性一步算得（`手工推导` + `文献结果`）：
 
@@ -141,10 +141,72 @@ $$
 
 直接核验覆盖群生成元 $T_1, T_2$：因 $\cos(-y) = \cos y$ 且 $\sin(-y)e^{i(x+\pi)} = \sin y\,e^{ix}$，$\tau_{2,1}$ 与 $\Phi_\varepsilon$ 均光滑降落到克莱因瓶商流形 $\mathcal{K}_{\mathrm{Klein}} = \mathbb{R}^2 / \langle T_1, T_2\rangle$ 上。在 $\varepsilon = 0$ 的单连通 $S^3$ 壳层上，$y = 0$ 与 $y = \pi$ 沿大圆 $\{z_2 = 0\}$ 横截相遇；而一旦开启任意 $0 < \varepsilon < 1$，四维欧氏范数 $\lVert\Phi_\varepsilon(x, y)\rVert_{\mathbb{R}^4} = 1 + \varepsilon\cos y$ 立刻将 $y = 0$（外环半径 $1 + \varepsilon$）与 $y = \pi$（内环半径 $1 - \varepsilon$）在第四维彻底分开，令整张 $\mathcal{K}_{\mathrm{Klein}}$ 在 $\mathbb{R}^4$ 中实现**零自交光滑嵌入**！
 
+**实验瓶形的第四坐标嵌入（手工推导）。** 劳森的圆球模型 $\tau_{2,1}=(e^{2ix}\cos y,e^{ix}\sin y)$ 在 $\sin y\ne0$ 时可用扭转生成元令两原像的正弦相同，再由第二复坐标恢复 $x$、第一复坐标恢复 $\cos y$，因此商流形中的原像唯一。它的全部双点是大圆 $z_2=0$，两支原像为 $(x,0)$ 与 $(x+\pi/2,\pi)$，沿 $y$ 的切向分别为 $(0,e^{ix})$ 与 $(0,-ie^{ix})$。其径向抬升利用两支的不同范数。实验卡另用三维瓶形公式 $B(u,v)$（沙盘 main.js 的 bottle 函数），在同一个抽象克莱因瓶上作第四坐标图像
+
+$$
+\widehat B_\lambda(u,v)=(B(u,v),\lambda\sin 2u).
+$$
+
+**该映射为光滑嵌入的充要条件是 $\lambda\ne0$。**
+
+取基本域 $0\le u<\pi$、$v\bmod 2\pi$，记 $a=\sin u,\ c=\cos u,\ d=ac,\ q=3+5d,\ f=a^3(1-16c^4)$。展开源码得
+
+$$
+\begin{aligned}
+P&=(4da^4(1+2c^2),4a^2),&
+H&=-\tfrac q{15}(2c,f),&
+R&=\tfrac{2q}{15},\\
+B(u,v)&=(P+H\cos v,R\sin v).
+\end{aligned}
+$$
+
+每个 $u$ 截面都是正则椭圆，因为 $q\ge1/2$ 且 $(2c,f)\ne0$。在扭转缝 $u\mapsto u+\pi$ 上，$P,R,d$ 不变而 $H$ 反号，所以 $B(u+\pi,v)=B(u,\pi-v)$，第四坐标也相同。这些光滑恒等式保证接缝两侧的导数按商图卡匹配。两个不同截面若相交，令 $C=\cos v,\ C'=\cos v'$，它们的重合点由
+
+$$
+P+HC=P'+H'C',\qquad R^2(1-C^2)=R'^2(1-C'^2),\qquad |C|,|C'|\le1
+$$
+
+确定，取相同的第三坐标符号即可还原角度。由此描述全部重合点对，无需假定数值追踪得到的瓶颈交线是唯一分支。
+
+当 $\lambda\ne0$ 时，若四维像相等，必有 $d=d'$。$d=0$ 的两个截面 $u=0,\pi/2$ 的第二坐标分别为 $0$ 与 $[19/5,21/5]$，互不相交。否则记 $b=|c|,\ r=ab$，共同的 $d$ 决定 $c$ 的符号以及无序对 $\{a,b\}$（因 $a^2+b^2=1$）。不同截面只能交换 $a,b$，且 $a\ne b$。第三坐标相等且 $R=R'$，故 $C'=\pm C$。令 $f(a,b)=a^3(1-16b^4)$，利用
+
+$$
+\begin{aligned}
+a^4(1+2b^2)-b^4(1+2a^2)&=(a^2-b^2)(1+2r^2),\\
+f(a,b)-f(b,a)&=(a-b)(1+r+16r^3),\\
+f(a,b)+f(b,a)&=(a+b)(1-r-16r^3),
+\end{aligned}
+$$
+
+将第一坐标的等式代入第二坐标的等式，两种符号分别要求
+
+$$
+4=-2r(1+2r^2)(1+r+16r^3),\qquad
+4=2r(1+2r^2)(1-r-16r^3).
+$$
+
+前式右边为负，后式右边至多 $3/2$（$0<r\le1/2$），均矛盾。同一截面上的椭圆已经是单射，因此抬升分开每一对三维像重合的不同原像。
+
+还需核验正则性。令 $h=(2c,f),\ N=(-f,2c),\ z=c^2,\ M=|h|^2=4z+(1-z)^3(1-16z^2)^2$。直接求导有 $P_u=4aN$、$h_u\cdot N=2a^2J(z)$，其中 $J(z)=1+2z+48z^2-96z^3$。在 $0<u<\pi$，
+
+$$
+(B_u)_{xy}\cdot N=4aM-\tfrac{2q}{15}a^2J(z)\cos v>0.
+$$
+
+这里 $30M>qa|J|$ 可用四段估计核验。$z\le1/16$ 时 $M\ge(15/16)^5,\ |J|\le21/16$。在 $[1/16,1/4]$ 与 $[1/4,1/2]$ 上，差 $30M-qa|J|$ 分别以下列凹二次式为下界，端点均为正：
+
+$$
+109z-264z^2-\tfrac{11}2,\qquad109z-132z^2-\tfrac{11}2.
+$$
+
+最后 $z\ge1/2$ 时 $|J|\le48z^2$，而 $z\sqrt{1-z}\le2/(3\sqrt3)<5/11$，仍得所需严格不等式。$B_v$ 非零且其水平分量垂直于 $N$，故两列导数独立。在 $u=0$ 的接缝，$B_u,B_v$ 的第一、三坐标构成的行列式为 $-4/15$，扭转恒等式也保证 $u=\pi$ 的秩为二。于是 $B$ 处处为浸入，抬升亦然。紧致商流形上的单射浸入是嵌入。$\lambda=0$ 时上述三维不可嵌入定理排除了嵌入。
+
+全体不同原像的重合点对组成非空紧集 $D_B$。局部单射性使其无法在对角线上积聚。故连续函数 $|\sin 2u-\sin 2u'|$ 在 $D_B$ 上有正的最小值 $\eta$，每个 $\lambda\ne0$ 的同像两叶第四坐标间隔至少为 $|\lambda|\eta$。实验的 96 个等分角度（另含闭合端点）经牛顿法跟踪一条交线，采样最小高度差约为 $1.698$。$360\times180$ 网格的近碰计数只比较同一量化格桶内、通过参数距离筛选的点对。例如网格索引 $(58,3)$ 与 $(293,22)$ 的三维距离约 $0.01063<0.012$，且通过参数筛选，却因落入相邻格桶而不计入。这两项都是数值读数，尚未给出 $\eta$ 的具体数值下界或全部交线的分支数。画面以三维放大镜示意第四坐标位移。
+
 更值得细辨非单连通三维流形的嵌入判据（Bredon & Wood 1969，`文献结果`）：因 $\mathbb{RP}^3 \cong L(2, 1)$ 可平行化（$w_1 = w_2 = 0$），惠特尼和强制其内无自交闭不可定向曲面满足 $\chi(\Sigma) \equiv 1 \pmod 2$，故单枚莫比乌斯半带 $\mathcal{M}_\pm \cong \mathbb{RP}^2 \setminus \operatorname{int}(D^2)$ 与 $\mathbb{RP}^2$ 在 $\mathbb{RP}^3$ 内无自交光滑嵌入，而偶示性数闭克莱因瓶 $\mathcal{K}_{\mathrm{Klein}}$（$\chi = 0$）则在四阶透镜空间 $L(4n, 2n\pm 1)$（如 $L(4, 1) = S^3/\mathbb{Z}_4$）、$S^2 \times S^1$ 及四维抬升中实现**零自交光滑嵌入**！
 
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="lawson-s3-lift-zero-self-intersection" height="540"}
-**克莱因瓶三维自交阴影与四维第四坐标 $w$ 零碰撞抬升实验卡（`lawson-s3-lift-zero-self-intersection`）。** 在平直 $\mathbb{R}^3$ 投影阴影下（$\lambda = 0$），瓶形浸入的瓶颈与瓶壁沿自交圆表观重合（$\Delta x = 0$）；沿底部播放栏推进四维抬升参数至 $\lambda = 1$ 引入第四坐标 $w = \sin 2u$，青色瓶壁环与品红色瓶颈环沿墨色 $w$ 标尺轴被平滑拉开 $\Delta w > 1.69$，四维近碰对归零（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 锚定 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 及 [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)）。
+**瓶形浸入的自交与第四坐标嵌入实验卡（`lawson-s3-lift-zero-self-intersection`）。** $\lambda=0$ 时，瓶颈与瓶壁在三维交线上有重合点。沿播放栏将 $\lambda$ 推至 $1$，放大镜以三维位移示意第四坐标 $w=\sin 2u$ 分开两支。追踪交线的采样最小高度差约为 $1.698$，网格同桶近碰计数归零。正文的手工推导给出所有 $\lambda\ne0$ 时的光滑嵌入。
 :::
 
 ---

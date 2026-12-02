@@ -115,7 +115,7 @@ Let us dissect step by step why returning the two *Taiji* halves to projective t
    \mathbb{RP}^2 \setminus \operatorname{int}(D^2) \;\cong\; \mathcal{M}, \qquad \mathcal{K}_{\mathrm{Klein}} \;\cong\; \mathcal{M}_+ \;\sqcup_{S^1}\; \mathcal{M}_- \;\cong\; \mathbb{RP}^2 \,\#\, \mathbb{RP}^2, \qquad \partial\mathcal{K}_{\mathrm{Klein}} \;=\; \emptyset.
    $$
 
-   Inside each half-band $\mathcal{M}_\pm$, the fish-eye core ring $C_\pm \cong S^1$ is the central **soul circle** of the Möbius strip: transporting a transverse normal once around $C_\pm$ ($360^\circ$) reverses its sign $+1 \mapsto -1$ (isomorphic to the double-cover sheet flip of [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) and [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)), whereas its single boundary circle $\partial\mathcal{M}_\pm \cong S^1$ wraps **twice** ($720^\circ$) around $C_\pm$ before closing; when $\mathcal{M}_+$ and $\mathcal{M}_-$ meet with opposite spatial writhe along their common `1/2` waist circle $S^1$, their boundary orientations cancel pairwise (discrete coboundary counterpart [`d1_d0`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d1_d0) and [`d2_d1`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_d1)), sealing $\partial\mathcal{K}_{\mathrm{Klein}} = \emptyset$!
+   Inside each half-band $\mathcal{M}_\pm$, the fish-eye core ring $C_\pm \cong S^1$ is the central **soul circle** of the Möbius strip: transporting a transverse normal once around $C_\pm$ ($360^\circ$) reverses its sign $+1 \mapsto -1$ (isomorphic to the double-cover sheet flip of [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section) and [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift)), whereas its single boundary circle $\partial\mathcal{M}_\pm \cong S^1$ wraps **twice** ($720^\circ$) around $C_\pm$ before closing; when $\mathcal{M}_+$ and $\mathcal{M}_-$ are intrinsically glued along their common `1/2` waist circle $S^1$, their boundary half-neighborhoods join into full neighborhoods. Each shared boundary occurs twice in mod-two boundary incidence, giving $\partial\mathcal{K}_{\mathrm{Klein}}=\emptyset$.
 
 2. **Vanishing Euler characteristic $\chi = 0$ escapes the $\chi(S^2) = 2$ hairy-ball singularity**: Since $\mathcal{M}_+$ and $\mathcal{M}_-$ each deformation-retract onto $S^1$, one has $\chi(\mathcal{M}_+) = \chi(\mathcal{M}_-) = \chi(S^1) = 0$, so cellular Euler additivity gives (`manual derivation` + `Literature`):
 
@@ -141,10 +141,72 @@ $$
 
 Checking the Klein-bottle deck generators $T_1, T_2$ directly, $\cos(-y) = \cos y$ and $\sin(-y)e^{i(x+\pi)} = \sin y\,e^{ix}$ ensure that both $\tau_{2,1}$ and $\Phi_\varepsilon$ descend smoothly to $\mathcal{K}_{\mathrm{Klein}} = \mathbb{R}^2 / \langle T_1, T_2\rangle$. On the simply connected $S^3$ shell ($\varepsilon = 0$), the circles $y = 0$ and $y = \pi$ cross transversely along $\{z_2 = 0\}$; turning on any $0 < \varepsilon < 1$ separates $y = 0$ (outer norm $1 + \varepsilon$) from $y = \pi$ (inner norm $1 - \varepsilon$) via $\lVert\Phi_\varepsilon(x, y)\rVert_{\mathbb{R}^4} = 1 + \varepsilon\cos y$, yielding a **smooth embedding of $\mathcal{K}_{\mathrm{Klein}}$ in $\mathbb{R}^4$ with zero self-intersections**!
 
+**A fourth-coordinate embedding for the laboratory bottle (manual derivation).** For Lawson's round model $\tau_{2,1}=(e^{2ix}\cos y,e^{ix}\sin y)$, when $\sin y\ne0$ the twisted deck generator can bring the sines of two candidate preimages into agreement. The second complex coordinate then fixes $x$, and the first fixes $\cos y$, so the point of the quotient is unique. Its entire double locus is the great circle $z_2=0$, with preimages $(x,0)$ and $(x+\pi/2,\pi)$ and transverse $y$-tangents $(0,e^{ix})$ and $(0,-ie^{ix})$. The radial lift separates these sheets by their norms. The interactive card uses a three-dimensional bottle formula $B(u,v)$ (the bottle function in the laboratory's main.js) and takes the following fourth-coordinate graph on the same abstract Klein bottle:
+
+$$
+\widehat B_\lambda(u,v)=(B(u,v),\lambda\sin 2u).
+$$
+
+**This map is a smooth embedding if and only if $\lambda\ne0$.**
+
+Use representatives $0\le u<\pi$ and $v\bmod 2\pi$. Write $a=\sin u,\ c=\cos u,\ d=ac,\ q=3+5d,\ f=a^3(1-16c^4)$. Expanding the source formula gives
+
+$$
+\begin{aligned}
+P&=(4da^4(1+2c^2),4a^2),&
+H&=-\tfrac q{15}(2c,f),&
+R&=\tfrac{2q}{15},\\
+B(u,v)&=(P+H\cos v,R\sin v).
+\end{aligned}
+$$
+
+Each fixed-$u$ section is a regular ellipse because $q\ge1/2$ and $(2c,f)\ne0$. Under the twisted seam $u\mapsto u+\pi$, $P,R,d$ stay fixed and $H$ changes sign. Thus $B(u+\pi,v)=B(u,\pi-v)$, and the fourth coordinate agrees as well. These smooth identities match derivatives across the quotient charts. If two distinct sections intersect, put $C=\cos v,\ C'=\cos v'$. Their common points are determined by
+
+$$
+P+HC=P'+H'C',\qquad R^2(1-C^2)=R'^2(1-C'^2),\qquad |C|,|C'|\le1.
+$$
+
+Recover the angles using the same sign of the third coordinate. These equations describe all coincident pairs, irrespective of how many branches the numerically traced neck crossing has.
+
+For $\lambda\ne0$, equality of lifted images requires $d=d'$. The two sections with $d=0$, at $u=0,\pi/2$, have second coordinates $0$ and $[19/5,21/5]$, respectively. Otherwise put $b=|c|,\ r=ab$. The common $d$ determines the sign of $c$ and the unordered pair $\{a,b\}$ because $a^2+b^2=1$. The only possible distinct section swaps $a,b$ with $a\ne b$. Equality of the third coordinate and $R=R'$ give $C'=\pm C$. With $f(a,b)=a^3(1-16b^4)$, the identities
+
+$$
+\begin{aligned}
+a^4(1+2b^2)-b^4(1+2a^2)&=(a^2-b^2)(1+2r^2),\\
+f(a,b)-f(b,a)&=(a-b)(1+r+16r^3),\\
+f(a,b)+f(b,a)&=(a+b)(1-r-16r^3)
+\end{aligned}
+$$
+
+allow substitution of the first-coordinate equality into the second. The two signs require, respectively,
+
+$$
+4=-2r(1+2r^2)(1+r+16r^3),\qquad
+4=2r(1+2r^2)(1-r-16r^3).
+$$
+
+The first right-hand side is negative, and the second is at most $3/2$ since $0<r\le1/2$. Both are impossible. Each individual ellipse is already injective, so the lift separates every pair of distinct preimages with a common three-dimensional image.
+
+Regularity also needs checking. Put $h=(2c,f),\ N=(-f,2c),\ z=c^2,\ M=|h|^2=4z+(1-z)^3(1-16z^2)^2$. Differentiation gives $P_u=4aN$ and $h_u\cdot N=2a^2J(z)$, where $J(z)=1+2z+48z^2-96z^3$. For $0<u<\pi$,
+
+$$
+(B_u)_{xy}\cdot N=4aM-\tfrac{2q}{15}a^2J(z)\cos v>0.
+$$
+
+To check $30M>qa|J|$, split the range into four intervals. For $z\le1/16$ use $M\ge(15/16)^5$ and $|J|\le21/16$. On $[1/16,1/4]$ and $[1/4,1/2]$, respectively, the following concave quadratics bound $30M-qa|J|$ from below and are positive at both endpoints:
+
+$$
+109z-264z^2-\tfrac{11}2,\qquad109z-132z^2-\tfrac{11}2.
+$$
+
+Finally, for $z\ge1/2$ use $|J|\le48z^2$ and $z\sqrt{1-z}\le2/(3\sqrt3)<5/11$. Since $B_v$ is nonzero and its horizontal component is orthogonal to $N$, the two derivatives are independent. At the seam $u=0$ their first and third coordinates give determinant $-4/15$, and the twisted identity carries rank two to $u=\pi$. Hence $B$ and its lift are immersions everywhere. An injective immersion of the compact quotient is an embedding. At $\lambda=0$, the three-dimensional non-embedding result above rules out an embedding.
+
+The nonempty set $D_B$ of distinct coincident preimage pairs is compact, since local injectivity prevents accumulation on the diagonal. The continuous function $|\sin 2u-\sin 2u'|$ therefore has a positive minimum $\eta$ on $D_B$, giving a fourth-coordinate separation of at least $|\lambda|\eta$ at every crossing. The experiment tracks one crossing branch by Newton iteration at 96 equally spaced angles plus the closing endpoint, obtaining a sampled minimum height difference near $1.698$. The $360\times180$ near-pair grid compares only pairs in the same quantization bucket that pass its parameter-distance filter. For example, the grid indices $(58,3)$ and $(293,22)$ pass the parameter filter and have 3D distance about $0.01063<0.012$, yet occupy neighboring buckets and are skipped. These numerical readings leave the value of $\eta$ and the number of crossing branches undetermined. The magnifier illustrates displacement in the fourth coordinate using a three-dimensional view.
+
 Notice also the exact non-simply-connected 3-manifold embedding criterion (Bredon & Wood 1969, `Literature`): because $\mathbb{RP}^3 \cong L(2, 1)$ is parallelizable ($w_1 = w_2 = 0$), Whitney sum forces $\chi(\Sigma) \equiv 1 \pmod 2$ for every closed non-orientable surface embedded in $\mathbb{RP}^3$, so each individual Möbius half $\mathcal{M}_\pm \cong \mathbb{RP}^2 \setminus \operatorname{int}(D^2)$ and $\mathbb{RP}^2$ embed without self-intersection inside $\mathbb{RP}^3$, whereas the even-Euler-characteristic closed Klein bottle $\mathcal{K}_{\mathrm{Klein}}$ ($\chi = 0$) **embeds smoothly without self-intersection inside fourfold lens spaces $L(4n, 2n\pm 1)$ (such as $L(4, 1) = S^3/\mathbb{Z}_4$), $S^2 \times S^1$, and its 4D lift**!
 
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="lawson-s3-lift-zero-self-intersection" height="540"}
-**Three-Dimensional Self-Intersection Shadow Versus Four-Dimensional Fourth-Coordinate $w$ Zero-Collision Lift (`lawson-s3-lift-zero-self-intersection`).** Under flat $\mathbb{R}^3$ projection ($\lambda = 0$), the 3D bottle immersion's neck and wall coincide along the apparent double circle ($\Delta x = 0$); advancing the 4D-lift parameter along the bottom timeline rail to $\lambda = 1$ activates the fourth coordinate $w = \sin 2u$, parting the cyan wall ring from the magenta neck ring along the ink $w$-scale axis by $\Delta w > 1.69$ with zero 4D collisions (blue `LEAN ✓ · Axiom-free` and green `LEAN ✓` badges anchor [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) and [`projectiveModel_featureRank_ten`](lean:D5/S3/Quantum/AURICOmega/ProjectiveQuaternionModel.projectiveModel_featureRank_ten)).
+**Bottle Immersion Crossings and Fourth-Coordinate Embedding (`lawson-s3-lift-zero-self-intersection`).** At $\lambda=0$ the neck and wall have coincident points along a three-dimensional crossing. Advancing $\lambda$ to $1$ illustrates the fourth-coordinate displacement $w=\sin 2u$ in the magnifier's three-dimensional view. The sampled minimum gap along the traced crossing is about $1.698$, and the same-bucket grid near-pair count falls to zero. The manual derivation in the text establishes the smooth embedding for every $\lambda\ne0$.
 :::
 
 ---

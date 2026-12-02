@@ -272,7 +272,7 @@ for (const station of [0, 2, 4]) {
     residual < 1e-10 && minGap > 1.69 && close(lift.dwMin, minGap, 1e-9) && close(lift.dwMax, maxGap, 1e-9)
     && close(lift.gap, lambda * minGap, 1e-9) && lift.lambda === lambda
     && pairs.three >= lift.pairs3 && lift.pairs3 > 0 && pairs.four === 0 && lift.pairs4 === pairs.four
-    && (await readout('roLift')).includes(`Δw ≥ ${minGap.toFixed(3)} · ${lift.pairs3} → 0`),
+    && (await readout('roLift')).includes(`sampled min Δw ≈ ${minGap.toFixed(3)} · ${lift.pairs3} → 0`),
     JSON.stringify({ lift, minGap, maxGap, residual, pairs }));
 }
 await lab.context().close();
