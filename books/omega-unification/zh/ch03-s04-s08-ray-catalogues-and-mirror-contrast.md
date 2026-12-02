@@ -969,6 +969,20 @@ $$
 
 对[全部 $528$ 项两步比较](#mirror-arc-minimum-native-clock-comparison-bank)各做 $n$ 次独立试验。若所有端口全暗，而实际至少有一项 $\bar p>b$，发生这一结果的概率至多为 $(1-b)^n$：只看该项的 $n$ 次已给出此界。因此预先指定该全暗认证规则，便能控制错误认证的概率。在通过时用上式作为每项钟差容差 $\epsilon$，同端 $m$ 步路线之间的全局界为 $4m\epsilon$。
 
+<a id="mirror-arc-static-lapse-clock-cell-reconstruction"></a>
+
+**只能在终点读钟，怎样找出[静态时空带](#mirror-arc-static-lapse-radar-through-clocks)里究竟哪一段走钟较慢？** `MODEL` 把雷达长度 $L$ 分成 $k\ge1$ 个等长区间。记 $I_j=\int_{\text{第 }j\text{ 段}}N(x)\,dx$，$J=\sum_j I_j$。第 $j$ 次穿越时，仅在第 $j$ 段以雷达速率 $3/5$ 走，其余各段均取 $4/5$，允许段界处作理想换速。把这些穿越看作从同一事件出发的多只钟。它们抵达同一终点事件，雷达时长都是 $5L/4+5L/(12k)$。
+
+`ARGUED` 对给定雷达速率 $v$，每单位雷达距离的固有时是 $N(x)\sqrt{1-v^2}/v$。两个速率对应的系数分别为 $4/3$ 与 $3/4$。于是各钟的终点读数满足
+$$
+\tau_j=\tfrac34 J+\tfrac7{12}I_j,\qquad
+J=\frac{\sum_j\tau_j}{3k/4+7/12},\qquad
+I_j=\tfrac{12}{7}(\tau_j-\tfrac34J).
+$$
+所求各段平均钟速为 $kI_j/L$。当 $k=2$ 时，上一实验的三次扰动给出 $\tau_1-\tau_2=-7\epsilon L/192$，符号指出把慢速段安排在哪一半会多积累固有时。
+
+在未预先获知 $J$ 的条件下，若各次速率函数均事先指定，少于 $k$ 个标量终点钟读数无法在所有正的光滑 $N$ 上恢复这 $k$ 个平均值。每个区间内部可独立加一个积分非零的光滑小凸起。每个终点读数对这 $k$ 个振幅给出一个线性式，少于 $k$ 式就有非零核向量。将它缩小可保持 $N>0$ 和端点归一化，同时改变至少一个区间平均值。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

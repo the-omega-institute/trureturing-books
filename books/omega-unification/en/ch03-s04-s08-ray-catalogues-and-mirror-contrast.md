@@ -969,6 +969,20 @@ An upper bound $b<19/240$ for this average therefore implies $|D|\le\sqrt{240b/1
 
 Run $n$ independent trials on each of the [528 two-step comparisons](#mirror-arc-minimum-native-clock-comparison-bank). If at least one true port probability exceeds $b$, the probability that every port stays dark is at most $(1-b)^n$, already bounded by the $n$ observations on that one comparison. The prespecified all-dark certification rule thus controls the probability of a false certificate. When it passes, use the displayed delay bound as the per-comparison tolerance $\epsilon$. It gives the global bound $4m\epsilon$ for any two $m$-step paths with common endpoints.
 
+<a id="mirror-arc-static-lapse-clock-cell-reconstruction"></a>
+
+**When clocks are read only at the far endpoint, how can the experiment locate the slower regions of the [static strip](#mirror-arc-static-lapse-radar-through-clocks)?** `MODEL` Divide its radar length $L$ into $k\ge1$ equal cells. Write $I_j=\int_{\text{cell }j}N(x)\,dx$ and $J=\sum_j I_j$. During crossing $j$ set the radar speed to $3/5$ in cell $j$ and $4/5$ in every other cell, allowing ideal speed changes at cell boundaries. The guided clocks leave at the same event and meet at the same far-end event. Each takes radar time $5L/4+5L/(12k)$.
+
+`ARGUED` At prescribed radar speed $v$, proper time per unit radar distance is $N(x)\sqrt{1-v^2}/v$. The two speeds give factors $4/3$ and $3/4$, respectively. The final readings therefore satisfy
+$$
+\tau_j=\tfrac34 J+\tfrac7{12}I_j,\qquad
+J=\frac{\sum_j\tau_j}{3k/4+7/12},\qquad
+I_j=\tfrac{12}{7}(\tau_j-\tfrac34J).
+$$
+The cell-average lapse values are $kI_j/L$. With $k=2$ the cubic perturbation of the preceding experiment gives $\tau_1-\tau_2=-7\epsilon L/192$. Its sign determines which assignment of the slower travel speed yields greater proper time.
+
+If $J$ is unknown and every speed profile is prescribed in advance, fewer than $k$ scalar endpoint readings cannot recover these $k$ averages for all smooth positive profiles. Independently add a smooth bump of nonzero integral supported inside each cell. Each final reading supplies one linear functional of the $k$ amplitudes. Fewer than $k$ functionals have a nonzero joint null vector. Scaling it down preserves positivity and endpoint normalization while changing at least one cell average.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
