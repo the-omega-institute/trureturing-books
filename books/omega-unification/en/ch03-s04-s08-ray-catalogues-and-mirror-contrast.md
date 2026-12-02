@@ -859,6 +859,12 @@ $$
 
 `ARGUED` Let $D_r+X_r\sqrt2=(3+2\sqrt2)^r$ for $r\ge1$. The Pell identity $D_r^2-2X_r^2=1$ makes $m_r=(X_ri-X_rj+k)/D_r$ a unit spinor. Its $k$ numerator is one, so the representation is reduced. Every term has $\langle m_r,H\rangle=1/(2D_r)$, with denominators beginning $3,17,99$ and increasing without bound. The midpoints converge to $(i-j)/\sqrt2$. The order $1/D$ is therefore optimal, with constant $1/2$ attained at infinitely many denominators. An instrument reading squared overlap instead has lower bound $1/(4D^2)$.
 
+<a id="mirror-native-register-axis-ambiguity"></a>
+
+**Does adding the exponents of each of the six address primes determine whether its axis returns after three steps?** `MODEL` Use the §38.18 squarefree address $N\mid30030$ for each selected bilateral rotor. Read the three unoriented axes of $i,j,k$. The right factor induces one of two opposite three-cycles on these axes. Write $\chi(N)=(N\mid71)$ for the Legendre symbol modulo 71. Its values on the address primes $2,3,5,7,11,13$ are $+,+,+,-,-,-$, respectively. For right-trigram signs $\beta_l$ this gives $\chi(N)=-\beta_1\beta_2\beta_3$. Direct conjugation of $i$ takes it to the $j$ axis precisely when $\beta_1\beta_2\beta_3=1$. After choosing which three-cycle to call positive, the steps are thus $\chi(N)$ up to a common sign. The final axis returns exactly when their sum vanishes modulo three.
+
+`ARGUED` Compare the addresses in chronological order $(1,462,1)$ and $(14,33,1)$. Each address has the same left and right trigram, so the signed starting station $1$ stays fixed throughout. Both address products are $462$, giving identical aggregate exponents in all six prime registers. The first word has characters $(+,+,+)$ and conjugation takes $i$ to $-i$. The second has characters $(-,-,+)$ and takes $i$ to $j$. Only the first returns to $[i]$. There is no return at depth one. At depth two the axis returns precisely for opposite characters, which the character of the address product determines. Therefore three is the smallest fixed depth at which equal aggregate ledgers can mask different returns. This comparison uses the rotor actions of selected addresses. Running a first-divisible-fraction priority program additionally depends on the input registers.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
