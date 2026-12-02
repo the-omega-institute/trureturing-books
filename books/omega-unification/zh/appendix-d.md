@@ -603,6 +603,90 @@ $$
 
 布居全正且 Fourier 读数均匀时，纯态存在恰当 $|(a-c)(b-d_0)|\le4\sqrt{abcd_0}$。此时 $x=y=\beta=0$。两块秩一时，$z$ 到 $(\operatorname{Re}X_{11},\operatorname{Im}X_{22})$ 的实线性映射有单位核向量，当且仅当 $\operatorname{Re}(P_{12}\bar Q_{12})=0$。这个实部等于 $(a-c)(b-d_0)/4+\operatorname{Im}u\,\operatorname{Im}v$。设 $r=\operatorname{Re}u=-\operatorname{Re}v$。随 $r$ 从 $0$ 增至 $\min(\sqrt{ac},\sqrt{bd_0})$，虚部乘积的绝对值从 $\sqrt{abcd_0}$ 连续降至零，两种符号都可取。例如 $(9,9,1,1)$ 超出纯态界。取 $u=v=3i$ 并将偶至奇块置零就得到均匀读数的秩二见证。以上是有限模型的手工推导。
 
+### D.3.6 完整凯莱律的未知独立因子 {#ou-cayley-finite-unknown-factors}
+
+`ARGUED` [完整凯莱律](ch03-s04-s09-zero-readouts-and-prime-smoothing.md#ou-cayley-independent-factor-obstruction) 不能是两个独立涨落相位的和。然而，每个有限谐波前缀都能这样实现，甚至可要求两个因子都对称。若另给两个因子展宽的定量下界，结论就会改变：某个有限前缀能把所有允许的独立模型与目标分开。这里讨论的是模 $2\pi$ 的标量加法。
+
+对圆周上的概率测度记 $\widehat\sigma(n)=\int e^{in\phi}\,d\sigma(\phi)$。目标为链接段落所定义、按李系数加权的对称分布 $\mu$，矩为 $t_n=\widehat\mu(n)$，$t_0=1$。冻结声明 [D5/S3/Zeros/GRH.riemannHypothesis](lean:D5/S3/Zeros/GRH.riemannHypothesis) 把零点置于临界线，从而使其凯莱相位落在此圆周上。其支撑无限，唯一聚点为 $0$。本节后续推论均为书面论证。
+
+**精确的有限可行性。** 对 $H\ge1$，令 $a_0=b_0=1$、$a_{-n}=\bar a_n$、$b_{-n}=\bar b_n$，并记 $T_H(a)=(a_{k-j})_{j,k=0}^H$。复数前缀 $c_1,\ldots,c_H$ 是两个独立圆周相位之和的矩前缀，当且仅当存在 $a,b$ 满足
+
+$$
+T_H(a)\succeq0,\qquad T_H(b)\succeq0,\qquad
+ a_nb_n=c_n\quad(1\le n\le H).
+$$
+
+必要性来自多项式模平方的积分与两个特征函数相乘。反之，[有限 Toeplitz 实现](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-finite-clock-resolution) 为每个零阶矩为一的半正定矩阵给出概率测度；取两测度的乘积便施加了独立性。也可使用 [Yang 与 Xie，arXiv:1605.02431v3，定理 1](https://arxiv.org/pdf/1605.02431v3) 所述经典整圆 Vandermonde 分解：半正定 Toeplitz 矩阵有原子表示测度，矩阵秩亏时表示唯一。其 $a(f)a(f)^*$ 约定对应这里的角度 $-2\pi f$；对角元一使质量归一。不使用区间支撑约束，也不声称满秩时唯一。若要求因子对称，就令 $a_n,b_n$ 为实数；将表示测度对称化会保留这些矩。此判据包含保留矩的一切推论，包括已有的 Fejér 窗口读数，而不强加未观测的高阶矩。若只观测余弦，则改用 $\Re(a_nb_n)=c_n$。即使所有报告的 $c_n$ 都是实数，任意非对称因子的矩仍可能为复数。
+
+因子非单点，当且仅当 $|a_1|<1$：在 $|\int e^{i\phi}d\sigma|\le1$ 中取等迫使 $e^{i\phi}$ 几乎处处恒定。因此，加入 $|a_1|,|b_1|<1$ 两个严格不等式，就得到两个涨落因子的精确有限可行性判据。仅要求半正定也容许确定因子。
+
+**为何每个有限目标前缀都有歧义。** 矩阵 $T_H(t)$ 正定。其二次型为 $\int|\sum_{j=0}^H v_j e^{ij\phi}|^2d\mu$；非零多项式只有有限多个根，不可能在 $\mu$ 的无限支撑上消失。选充分小的 $0<\varepsilon<\pi/(2H)$，置
+
+$$
+\nu_\varepsilon=\tfrac12(\delta_\varepsilon+\delta_{-\varepsilon}),
+\qquad a_n=\cos(n\varepsilon),\qquad
+b_n=\frac{t_n}{\cos(n\varepsilon)}\quad(0\le n\le H).
+$$
+
+随 $\varepsilon\downarrow0$，$T_H(b)\to T_H(t)$，故 $T_H(b)$ 仍正定。其实矩有对称表示律 $\eta_\varepsilon$。两个因子都非单点：$\nu_\varepsilon$ 有两个不同原子，而二阶主子块正定给出 $|b_1|<1$。两者卷积精确匹配全部保留的复矩。因子随 $H$ 改变，并不存在一对固定非单点因子匹配所有阶数。在此构造中，第一个因子的展宽趋于零；下一步正是排除这一边界。
+
+**旋转不变的标定。** 定义 $s(\sigma)=1-|\widehat\sigma(1)|\in[0,1]$。旋转改变矩的相位，但不改变 $s$；$s=0$ 恰对应确定相位。假设独立标定保证 $s(\nu),s(\eta)\ge\kappa$，其中指定 $0<\kappa\le1$。令
+
+$$
+ d_H(\kappa)=\min_{\substack{\nu,\eta\text{ 为概率测度}\\
+ s(\nu),s(\eta)\ge\kappa}}
+ \max_{1\le n\le H}|\widehat\nu(n)\widehat\eta(n)-t_n|.
+$$
+
+在 $T_H(a),T_H(b)\succeq0$、$a_0=b_0=1$ 与 $|a_1|,|b_1|\le1-\kappa$ 下最小化 $\max_{1\le n\le H}|a_nb_n-t_n|$，所得最小值相同。可行集紧：各坐标的模至多为一，不等式闭，Toeplitz 实现又给出实际因子。最小值能达到，且 $d_H$ 随 $H$ 单调不减。
+
+某个有限 $H$ 必有 $d_H(\kappa)>0$。否则，对 $H\to\infty$ 选取精确前缀因子。紧圆周上概率测度的弱紧性给出两因子同时收敛的子列，极限记为 $\nu,\eta$。Fourier 矩与展宽下界都传到极限。$\nu*\eta$ 的每个矩都等于 $\mu$ 的矩；圆周 Fourier 系数的唯一性给出 $\nu*\eta=\mu$。链接段落的支撑论证迫使一个因子确定，与正展宽下界矛盾。若每种假说各允许至多 $e$ 的复矩误差，则 $2e<d_H(\kappa)$ 时报告集不相交。取等时，最小化矩向量对的中点可同时落入两边的闭误差球。
+
+只测余弦时，将绝对差改为 $|\Re(\widehat\nu(n)\widehat\eta(n))-t_n|$，定义 $d_H^{\rm cos}$。它满足 $d_H^{\rm cos}\le d_H$，且也在某个有限阶数为正。否则，极限卷积 $\rho=\nu*\eta$ 会满足 $(\rho+\rho^-)/2=\mu$，其中 $\rho^-$ 为关于零角的反射。由正性，$\operatorname{supp}\rho\subseteq\operatorname{supp}\mu$。其对称化有无限支撑，故自身也有无限支撑，唯一聚点为 $0$。同一支撑和论证迫使一个因子确定。这既不使两个有限检验阶数相同，也不确定缺失的正弦矩。若因子对称，两判据才相同。[双参照读出](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-finite-heading-law-confidence) 按其标定与小分母代价提供复谐波区间。
+
+在 $\kappa=0$ 时，$(\delta_0,\mu)$ 匹配每一阶，故每个 $d_H(0)=0$。若只要求非单点而没有固定正下界，显式有限前缀构造仍使距离下确界为零。大于一的下界不可能成立。对每个固定 $H$，构造出的两个因子都有正展宽，所以 $\kappa$ 不超过两展宽的较小者时，$d_H(\kappa)=0$。没有一个固定阶数能够分开所有正下界。
+
+**单谐波的精确边界。** 令 $r=1-\kappa$。两个首矩各充满 $|z|\le r$，其乘积充满圆盘 $|z|\le r^2$。由于 $0<t_1<1$，
+
+$$
+ d_1(\kappa)=d_1^{\rm cos}(\kappa)
+ =\max\{0,t_1-r^2\},\qquad
+ \kappa_*=1-\sqrt{t_1}.
+$$
+
+若 $t_1\le r^2$，可令两个首矩均为 $\sqrt{t_1}$，各由 $\pm\arccos\sqrt{t_1}$ 处等质量实现。若 $t_1>r^2$，首矩 $r,r$ 达到最近点 $r^2$。这些例子都对称。因此首谐波恰在 $\kappa>\kappa_*$ 时分离，取等仍可行。在 $\kappa=1$ 时，两首矩均为零，距离为 $t_1$。
+
+有理数示例只需已引用的 $\gamma_1>14$。每个目标角都满足
+
+$$
+\cos\theta_\gamma=1-\frac{2}{1+4\gamma^2}>\frac{783}{785},
+\qquad
+ d_1(1/500)>\frac{783}{785}-\left(\frac{499}{500}\right)^2
+ =\frac{56843}{39250000}>\frac{14}{10000}.
+$$
+
+所以，每种假说的首复矩，乃至仅其余弦，各有至多 $7/10000$ 的误差时，报告仍不相交。有理间隔约为 $0.00144823$。标定须在计入自身不确定性后，仍保证两个实际边际的展宽下界。这是算术噪声示例，并非已测量的仪器标定。
+
+**怎样使有限噪声证书有效可求？** 紧性不给数值 $H$ 或噪声半径。对任一指定有理数 $\kappa>0$，任意精确的有证矩包围则给出会终止的有限搜索。在精度 $\delta=2^{-j}$ 下，设有理数 $q_n$ 满足 $|q_n-t_n|\le\delta$，$n\le H$。检验有限 Toeplitz 与展宽约束能否满足
+
+$$
+ |a_nb_n-q_n|\le3\delta\quad(1\le n\le H).
+$$
+
+不可行就证明真实目标前缀与可行集距离大于 $2\delta$，故每种假说各有至多 $\delta$ 误差时，报告集仍不相交。这是有限实多项式可行性：把复坐标拆成实部、虚部，对模平方，以全部主子式表达半正定性，无需新的矩松弛。初等证书搜索可用有理盒覆盖有界坐标立方体。仅当区间界违反乘积约束、展宽上界，或某个实部、虚部均有理的向量上的 Toeplitz 二次型时，才丢弃该盒。若闭可行集为空，每点必严格违反其中某条件，紧性给出由可丢弃盒组成的有限覆盖。枚举盒与向量最终能找到它。将各 $(H,j)$ 的搜索交错推进；在 $d_H>0$ 的阶数取 $\delta<d_H/4$，就保证不可行。对可计算的正无理下界，任一有证、更小的正有理下界已足够。余弦版本用实部乘积，论证相同。
+
+算术输入可显式控制。令 $N(U)$ 按解析重数计数正零点，$\lambda_->0$ 为 $\lambda_1$ 的有证下界。若给定显式 $C,T_0$ 使 $N(U)\le CU\log(eU)$ 在 $U\ge T_0$ 成立，那么截至 $T\ge T_0$ 的完整有限零点包围给出一致矩尾界
+
+$$
+\left|t_n-\frac1{\lambda_1}\sum_{0<\gamma\le T}
+ \frac{m_\gamma\cos(n\theta_\gamma)}{\gamma^2+1/4}\right|
+ \le\frac{2C}{\lambda_-}\frac{\log(eT)+1}{T}.
+$$
+
+事实上，分部求和并丢去非正端点项，把 $\sum_{\gamma>T}m_\gamma/\gamma^2$ 控制于 $2\int_T^\infty N(U)U^{-3}dU$，计数界保证无穷远端 $N(U)/U^2\to0$；对 $\log(eU)/U^2$ 积分得到 $(\log(eT)+1)/T$。有限项、重数与归一化也须包围。使用 $z_\gamma=(\rho-1)/\rho$ 及 $\cos(n\theta_\gamma)=\Re z_\gamma^n$，便无角度分支歧义。恒等式 $\lambda_1=1+\gamma_{\rm E}/2-\log(4\pi)/2$ 给出可计算的归一化：在 $s=1$ 对 $\log\xi(s)$ 求导，使用 $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$、$\zeta(s)=(s-1)^{-1}+\gamma_{\rm E}+O(s-1)$ 与 $\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\rm E}-2\log2$ 即得。显式计数常数可取自 [Trudgian，arXiv:1208.5846v2，推论 1](https://arxiv.org/pdf/1208.5846v2)：在 $U\ge T_0\ge e$ 时，计数与 $U\log(U/(2\pi e))/(2\pi)+7/8$ 的差的绝对值至多为 $0.111\log U+0.275\log\log U+2.450+0.2/T_0$。从上方取高度极限即可计入端点零点的全部重数。例如，由此可得 $N(U)\le U\log(eU)$ 在 $U\ge10$ 成立：用 $2\pi>6$、$\log\log U\le\log U$ 及 $7/8+2.450+0.2/10<4$，计数至多为 $(U/6+0.386)\log U+4$，小于 $U\log(eU)$。
+
+这样，在量化标定、完整有限零点有证包围和显式算术误差界之下，可有效取得有限证书。冻结 RH 声明本身与未指定常数的 $O(U\log U)$ 并不构成数值证书。除单谐波示例外，这里尚未计算任意标定所需的阶数与噪声裕量。[指定对称 Lévy 钟的检验](ch03-s04-s11-composable-smoothing-windows.md#ou-window-finite-harmonics) 保留其各自的跳跃支撑前提。这里的标量卷积不等同于原生双侧自旋子复合，也不把标定转移到物理仪器。
+
 ## D.4 十四点与十五点支撑 {#sec-ou-appd-fourteen-fifteen}
 
 十四点的最小循环维数为 $183$。$\mathbb Z_{183}$ 中的支撑 $\{0,1,8,24,37,41,59,107,119,128,134,139,153,181\}$ 实现全部 $14\cdot13$ 个所需有向差。对十五点，Gordon 的仿射回溯分类给出的可行循环维数恰为 $\{255\}\cup\{v:v\ge267\}$。在最小维数 $\mathbb Z_{255}$ 中，支撑 $\{0,13,22,38,45,59,87,142,143,154,162,214,220,224,250\}$ 有 $210$ 个互异有向差。下文记录该范围内若干选定模数的独立局部检验。 [Gordon，第三节](https://arxiv.org/abs/2408.16721v3) · [#3611](https://github.com/the-omega-institute/trureturing-books/issues/3611#issuecomment-7255525434)
