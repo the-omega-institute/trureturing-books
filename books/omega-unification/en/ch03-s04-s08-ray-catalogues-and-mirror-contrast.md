@@ -979,6 +979,21 @@ As the intervals shrink the left side tends to zero, so for sufficiently short i
 
 A nonconstant continuous $d$ ranges over an interval with nonempty interior. Consequently $g'(x+k)=g'(x)$ throughout its interior. Here $g'(x)=-s^2[(a-s^2x)^{-1/2}+(a+s^2x)^{-1/2}]/2$ is strictly decreasing as a function of $|x|$. Equality $|x+k|=|x|$ on an interval forces $k=0$. For constant $d$ the anisotropic transport contributions cancel between the two half runs. The clock depends on $\sqrt{a-s^2d}+\sqrt{a+s^2d}$, strictly decreasing with $|d|$. In this case the complete joint data allow $d$ and $-d$ and no other history. Identification requires varying the route and obtaining all the indicated exact readings. The interval-exchange argument includes phase wrapping in the angular readout.
 
+<a id="mirror-arc-clifford-two-turn-algebraic-witness"></a>
+
+**What are the calibrated clock and phase gaps for one and two right-angle turns?** `MODEL` Use the [pair of routes on the same Clifford torus](#mirror-arc-clifford-one-two-turns-clock-and-transport) and choose laboratory units with $T=4$ and reference speed $s=1/2$. The differing time windows are $I=[1,2]$ and $J=[3,4]$. On $J$, ramp $d$ from $1/2$ up to $3/4$, down to $1/4$, and back to $1/2$, using slopes of magnitude one. Its occupation density on $[1/4,3/4]$ is therefore two. Define $g(v)=(\sqrt{3-v}-\sqrt{3+v})/2$.
+
+`ARGUED` Integrating on $J$ gives the mean clock-rate difference
+
+$$
+m=2\int_{1/4}^{3/4}g(v)\,dv
+=\frac{11\sqrt{11}+13\sqrt{13}-27-15\sqrt{15}}{12}.
+$$
+
+Setting $d=1/2$ on $I$ gives zero difference of the metric-connection integrals and a first-minus-second clock difference $g(1/2)-m$. Setting $d=x_*=-2m\sqrt{3-m^2}$ there gives $g(x_*)=m$, exactly matching the clocks, and a connection-integral difference of $(x_*-1/2)/\sqrt2$ radians. In both preparations, linear ramps on $[0,1]$ and $[2,3]$ can make the metric history continuous with equal endpoint values. Those connecting portions contribute nothing to either difference between the routes.
+
+`CERT` Evaluating the displayed radicals with 128-bit interval arithmetic gives $0.00013097<g(1/2)-m<0.00013099$, $0.50044893<x_*<0.50044896$, and $0.00031744<(x_*-1/2)/\sqrt2<0.00031747$. To classify the candidate routes in the first preparation, one calibrated absolute clock reading with error below half the clock gap suffices. In the second preparation a horizontal phase reading with a reference has the corresponding threshold of half the phase gap.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
