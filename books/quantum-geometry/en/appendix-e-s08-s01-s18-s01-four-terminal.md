@@ -511,3 +511,152 @@ Then all these requirements can be met. Write $\beta=\sqrt{1-(I_i\cdot I_T)^2}$.
 If $\beta\ge4\lambda$, the part of the $I_i$ equator with $|I_T\cdot t|\ge2\lambda$ has length bounded below by a positive constant, and $I_i\cdot t=0$ there. Directions remain after removing the other critical strips. If $\beta<4\lambda$, work on the $I_T$ equator instead. The arc length on which $|I_i\cdot t|\le q$ is at least $4\min(1,q/(4\lambda))$, with the entire circle available when the two axes are collinear. The ratio hypothesis ensures that this length exceeds the total length removed by the other strips.
 
 In both cases the surviving directions are symmetric under $t\mapsto-t$, so choose the sign to make the reference derivative of the selected branch on page $j$ nonnegative. The linear loss on page $i$ is at most $\eta|\alpha_i|s_i$. With sufficiently small $\eta$ and $v^2=o(s_i),o(s_j)$, both pages retain strict margins. In the second case, tilt toward $I_T$ by $O(\rho)$ and normalize to clear the target by the strong trial. If a noncritical terminal is present, a further $O(\rho)$ perturbation can give its absolute projection a sufficient lower bound, using the gradient of the spherical projection when that projection is small. First fix the constant for this perturbation, then take the constant in the tilt toward $T$ large enough that its strong gain survives. Since $\rho=o(\lambda)$ and $\lambda\le\Lambda$, all the weak projection margins survive as well. The height cost $O(v\rho)=O(\mathcal E)$ of the perturbations is $o(s_\ell)$ on both current pages, and the whole book exceeds its optimum. Under the stated scale conditions, optimality therefore precludes divergence of the ratio.
+
+## Can breaking the page symmetries beat cubic order? {#stable-cubic-neighborhoods}
+
+Put $\delta=e_b-e>0$ and let $R$ be the individual book's optimal free radius, so $\cos R=u+G$. Fix a limiting book with all pages pinned-active and critical, and denote its oriented reference axes by $I_i^*$. Let $k\ge1$ be an integer. Suppose there are no $k$ mutually disjoint nonempty sets of page labels such that the convex hull of the axes in each set contains zero. Then some open neighborhood $\mathcal U$ of the ordered normalized centers of this book and constants $c,\varepsilon>0$ satisfy
+
+$$
+ r(e)-R\ge c\delta^k
+ \qquad(0<\delta<\varepsilon,\ \mathcal C\in\mathcal U)
+$$
+
+for every physical book of exact defect $e$ with this page count and normalized centers $\mathcal C$.
+
+There is also a bound over the full class of eight-page books. Write $s_{(1)}\le\cdots\le s_{(8)}$ for the ordered actual pinned slacks. For every fixed finite $L\ge0$, there are $c_L,\varepsilon_L>0$ such that every physical eight-page book of exact defect $e$ satisfies
+
+$$
+ s_{(4)}\le LG,\quad 0<\delta<\varepsilon_L
+ \quad\Longrightarrow\quad r(e)-R\ge c_L\delta^3 .
+$$
+
+Both bounds follow from the same passage to an arc. If the neighborhood bound fails, for each positive integer $n$ take a book with $\mathcal C$ within $1/n$ of the prescribed centers, $0<\delta<1/n$ and $(r(e)-R)/\delta^k<1/n$. If the second bound fails for a fixed $L$, use $k=3$ and choose books with those radius ratios tending to zero, $\delta\downarrow0$ and $s_{(4)}\le LG$. In this case compactness gives a convergent subsequence of normalized centers, and a further subsequence fixes four labels with $s_i\le LG$.
+
+On either sequence the radius deficit tends to zero, so $G\to0$. Now $\tau\sim\sin(e_b)\delta$ and the derivative of $\arccos$ at $u_b$ give
+
+$$
+ \frac{r(e)-R}{\delta^k}
+ \sim\frac{\sin^k(e_b)}{\sqrt{1-u_b^2}}\frac{G}{\tau^k}
+ \longrightarrow0 .
+$$
+
+The graph of $(\tau,\mathcal C,G/\tau^k)$ on exact-defect books is semialgebraic by the polynomial center constraints and optimization over unit quaternions. In the second case restrict it by the four fixed slack inequalities, which are semialgebraic as well. Curve selection at the limiting tuple with last coordinate zero gives an arc with the same limiting centers and $G/\tau^k\to0$, preserving the imposed inequalities. Use the eventually monotone positive coordinate $\tau$ as parameter. Strict subcritical improvement gives $G>0$, so $G\sim g\tau^p$ with $g>0$ and $p>k$. [E.8.1.18, Maximizing books and orders of slack, and the sequence argument in Necessary limits for an eight-page deficit smaller than cubic order](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+Choose $k-1$ disjoint open unit windows $(x,x+1)\subset(1,p)$ with endpoints avoiding the finitely many finite slack orders. There is room for these windows since $p>k$. Their groups of critical pages, together with the critical pages of the terminal group $a_i\ge p$, are disjoint. The scale argument in E.8.1.18 shows that each group has no common positive open hemisphere. Otherwise one turn strictly improves every private fit and the shared score above $u+G$. By strict separation of a finite convex hull from zero, each group is nonempty and its limiting axes have zero in their convex hull. This contradicts the neighborhood hypothesis. In the second case the four imposed inequalities ensure at least four terminal pages, including identically zero slacks. The two disjoint windows require at least four further pages. Thus there are exactly four terminal pages, and the preceding four-terminal proof gives $p\le3$, a contradiction. [E.8.1.18, Each scale requires at least two critical pages](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+For a pinned-active all-critical eight-page limit with no opposite pair of axes, take $k=3$. Every set with zero in its convex hull then contains at least three pages, so three disjoint such sets would need nine. The cubic construction above uses the four even coordinate sign changes of each of the two axis seeds
+
+$$
+ \begin{aligned}
+ A_1&=(-216,-905,366),\\
+ A_2&=(-480,-134,867),\\
+ I&=-A/|A|.
+ \end{aligned}
+$$
+
+The conclusion can be made uniform in the axes themselves. For every fixed $\rho>0$, all eight-page books with defined current axes satisfying $|I_i+I_j|\ge\rho$ for $i\ne j$ admit common constants $c_\rho,\varepsilon_\rho>0$ in the cubic lower bound. Otherwise take a sequence violating the bound and pass to convergent normalized centers. Every page at that limit is active and critical, by the exclusion of seven critical limits. The reference axes are continuous there because the defining differences $U_i-V_i$ have nonzero limits. The separation passes to the limit, where the count of three disjoint groups above rules out a deficit smaller than cubic order. [Criticality of all eight limiting pages](#sec-appe-round-k4-seven-critical-exclusion)
+
+For the displayed seeds, the least unnormalized dot products among distinct mask images within the first orbit, within the second and across the two are $-906325,-964133,-334912$, respectively. These are the minima over the four relative sign masks, omitting the identity within each orbit. The squared norms are $999637$ and $1000045$, so all distinct normalized nominal axes $J_i,J_j$ satisfy $J_i\cdot J_j>-97/100$ and $|J_i+J_j|>6/25$. If each actual axis moves by a chordal distance $|I_i-J_i|\le1/10$, then $|I_i+I_j|>1/25$. Thus the same $c_{1/25}$ works throughout these independent displacements, for arbitrary rolls and pinned slacks. [The exact eight-page frames](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
+
+The full-class bound also covers two four-page conjugacy orbits at every defect. Simultaneous quaternion conjugation of the four centers preserves $F_i(1)$ by conjugating both private points. Each orbit has one pinned slack, and evaluating the whole book at $W=1$ gives
+
+$$
+ s_{(4)}=s_{(1)}=B(1)-u\le G .
+$$
+
+Thus $L=1$ works even when both prototypes and all conjugating frames vary with $e$. The full-class bound allows arbitrary symmetry breaking as long as the actual four smallest slacks satisfy the displayed hypothesis for a fixed $L$.
+
+### The scale of the fourth-smallest slack
+
+**Manual derivation.** There are uniform constants $c_4,C_4>0$ such that every family of exact-defect eight-page books with $G=o(\tau^3)$ eventually satisfies
+
+$$
+ c_4\tau^3\le s_{(4)}\le C_4G/\tau .
+$$
+
+In fact, $\max(G,s_{(4)})\ge c_4\tau^3$ uniformly over all exact-defect eight-page books of sufficiently small positive $\tau$. Otherwise take a sequence with $\widehat G=\max(G,s_{(4)})$ satisfying $\widehat G/\tau^3\to0$. Pass to convergent normalized centers and apply curve selection as above to the semialgebraic graph with last coordinate $\widehat G/\tau^3$. The resulting arc has $\widehat G\sim h_0\tau^\nu$ with $h_0>0$ and $\nu>3$. Since $G\le \widehat G$, all eight limits are critical and their axes positively span three-space. Every shared endpoint has height at most $u+\widehat G$.
+
+Choose disjoint open unit windows starting just above $1$ and $2$, with right endpoints below $\nu$ and all endpoints off the slack orders. For each window $(x,x+1)$, the strong trial acts on pages in the window, the Lipschitz bound protects those with $a_i<x$, and the weak trial away from the limiting equators gives gains much larger than $\widehat G$ for $a_i>x+1$, since $x>1$ and $x+1<\nu$. Hence the window axes have no common positive open hemisphere. Taking $x$ between the largest order below $\nu$ and $\nu$ gives the same conclusion for the group of order at least $\nu$, using the strong trial and the Lipschitz bound. Each group needs at least two pages, and $s_{(4)}\le \widehat G$ puts at least four in the last group. Thus the windows are opposite pairs with orders in $(1,2]$ and $(2,3]$.
+
+If a pair's line does not occur later, choose a direction on its limiting equator off the later limiting equators, then project onto the first page's current equator. Sign it for a nonnegative reference derivative on the second page. At the window's turn angle $v=\tau^x$ the two pages lose $o(s_i)$ and have $\widehat G=o(s_i)$. The weak trial clears $u+\widehat G$ on later pages and the Lipschitz bound protects earlier pages. Thus the pair lines transfer forward and both occur in the last group. The finite-angle exclusion of five aligned critical axes separates the two lines. If the first pair's line occurred on two or more pages of the last group, positive spanning would require exactly two on that line, one on the second pair's line and one independent axis. A direction perpendicular to the two lines, signed positive on the independent axis, gives every limiting page a strict equatorial quadratic gain or a positive linear gain. A sufficiently small fixed turn then contradicts $\widehat G\to0$.
+
+There is therefore a unique page $T$ of the last group on the first pair's line. Let $a_*>2$ be the smaller order of the second pair and take
+
+$$
+ 1<x<\min(a_*-1,\nu/2),\qquad v=\tau^x .
+$$
+
+On the first pair's limiting equator, choose a direction near a roll normal of $T$ and off every other later limiting equator. Project it onto the first page's current equator, normalize and choose the sign protecting the second page. Both early pages lose at most $O(v\sqrt{s_i}+v^2)=o(s_i)$. Page $T$ has a quadratic margin near either roll normal since $s_T=O(\widehat G)=o(v^2)$. Every other later page has a weak gain of order $\tau v$, which dominates its slack, $v^2$ and $\widehat G$. The shared edge and every private fit therefore exceed $u+\widehat G$. This proves the full-class bound and hence $s_{(4)}\ge c_4\tau^3$ in the supercubic regime. [Scale windows and line transfer](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+For the upper bound write $I_i$ for the current oriented reference axis and put $P_i=v I_i\cdot t$ at $W=\exp(vt)$. Write the selected pinned branch, weak trial and positive-side strong trial as lower bounds on the surplus of page $i$.
+
+$$
+\begin{aligned}
+ &s_i+\gamma_i P_i-C(v\sqrt{s_i}+v^2),\\
+ &c\tau |P_i|-C(s_i+v^2),\\
+ &c P_i-C(s_i+v^2)\qquad(P_i\ge0).
+\end{aligned}
+$$
+
+Here $\gamma_i$ is the signed reference slope of the selected branch. At a critical limit the strong slope is strictly positive and the weak slope vanishes. These estimates hold with common $0<c\le1$ and $C\ge1$ in a neighborhood of the compact set of pinned-active critical centers. Every supercubic family eventually enters any such neighborhood by the necessary limits above and compactness. All turn angles below tend to zero, so the shared score satisfies $\cos v>u+G$. [Critical-page trials and their slopes](appendix-e-s08-s01-s17-critical-exponent.md#sec-appe-round-k4-critical-exponent)
+
+The pin gives $s_{(1)}\le G$. If $s_{(2)}>0$, take $v=s_{(2)}/4$ along the first page's current strong axis. Its strong trial gives surplus at least $cv/2-CG$ once $Cv\le c/2$. Each other page retains at least $3v$. If $G<cv/[2(1+C)]$, this endpoint exceeds the optimum. Thus, including $s_{(2)}=0$,
+
+$$
+ s_{(2)}\le L_2G,\qquad L_2=8(1+C)/c .
+$$
+
+For $0<\xi\le1$, one can choose a unit direction with all eight absolute projections at least $\kappa\xi$, where $\kappa=1/1024$. Up to two specified axes can also be required to have positive projections, provided their sum has length at least $\xi$ when there are two. Take $t_0$ to be the normalized sum, the single specified axis, or any unit direction if none is specified. Parametrize a disk of radius $r_d=\xi/8$ in $t_0^\perp$ by $t=(t_0+y)/|t_0+y|$. The specified projections start at least $\xi/2$ and stay at least $\xi/8$. An axis with tangential projection of norm at least $1/2$ excludes a strip $|I_i\cdot(t_0+y)|<r_d/64$ of width at most $r_d/16$ and area at most $r_d^2/8$. An axis with smaller tangential projection misses this strip throughout the disk because its absolute projection at $t_0$ exceeds $\sqrt3/2$. The eight strips together have area smaller than the disk, and normalization gives the required absolute projections at any point outside them.
+
+Put $Q=C^2+C$, so $Cv\sqrt{s}\le s/4+C^2v^2$, and choose
+
+$$
+ N=\max\{L_2,4(Q+1)\},\qquad
+ \theta=\frac{c\kappa}{4C(N+1)},\qquad
+ d_*=\frac{c\kappa}{4(CN+1)},\qquad
+ v=\min\{s_{(4)}/4,\theta\tau\}.
+$$
+
+Use $\xi=1$ with no prescribed positive projections and sign the direction so the third page's selected linear term is nonnegative. If $s_{(3)}\ge N(G+v^2)$, that page retains at least $3s_{(3)}/4-Qv^2>G$. Otherwise it uses the weak trial. Each of the first three pages using the weak trial has surplus at least $c\kappa\tau v-CNG-C(N+1)v^2$. This exceeds $G$ if $G<d_*\tau v$, and the five other pages each retain at least $3v>G$. Thus
+
+$$
+ G\ge d_*\tau\min\{s_{(4)}/4,\theta\tau\}.
+$$
+
+Since $G=o(\tau^3)$, the minimum is eventually $s_{(4)}/4$, giving $C_4=4/d_*$. In particular, $s_{(4)}=o(\tau^2)$ and $s_{(4)}^2=o(G)$ since $s_{(4)}^2/G\le C_4^2G/\tau^2$. On a supercubic semialgebraic arc with $G\sim g\tau^p$, $g>0$, the two bounds give $s_{(4)}/G=\Theta(\tau^{-b})$ with $p-3\le b\le1$.
+
+### How close must the axes come to opposition?
+
+Use the minimum truncated chordal distance from opposition for the current axes,
+
+$$
+ \rho=\min\{1,\min_{i<j}|I_i+I_j|\}.
+$$
+
+Here $|I_i+I_j|=2\sin((\pi-\angle(I_i,I_j))/2)$. There is a uniform $c_0>0$ such that every supercubic family eventually satisfies $G\ge c_0\tau^3\rho^4$. If $s_{(3)}\le LG$ for a fixed $L$, the stronger bound is $G\ge c_3(L)\tau^3\rho^3$.
+
+Set $b_0=c/(16C)$. In a smaller critical neighborhood every selected reference slope satisfies $\gamma_i\ge-b_0$. If $P_i>0$ and $Qv^2\le b_0P_i$, the page has surplus at least $b_0P_i$. Indeed, for $s_i\ge4b_0P_i$ the selected branch gives $3s_i/4-b_0P_i-Qv^2\ge s_i/4$. For $s_i<4b_0P_i$ the strong trial gives at least $(c-4Cb_0-b_0)P_i\ge b_0P_i$.
+
+The bounds hold directly for $\rho=0$. For $\rho>0$ choose a uniform $d>0$ with $d\le1/4$, $Qd\le b_0\kappa$, $(2C+1)d\le c\kappa$ and $d\le b_0\kappa$. Use the angles
+
+$$
+ v_1=d\tau\rho,\qquad v_2=d\tau\rho v_1/4,\qquad v_3=d\tau\rho v_2/4 .
+$$
+
+At scale $j=1,2$ put in $J_j$ the pages with $d\tau\rho v_j<s_i<2v_j$. Pages at or above the upper boundary retain at least $v_j$. Pages at or below the lower boundary use the weak trial with projections of magnitude at least $\kappa\rho$, giving at least $(c\kappa-2Cd)\tau\rho v_j\ge d\tau\rho v_j$. If $J_j$ has at most two pages, use the disk estimate to give them positive projections while keeping all absolute projections at least $\kappa\rho$. The positive-side estimate then gives each of these pages at least $b_0\kappa\rho v_j$. At the third scale put $J_3=\{i:s_i<2v_3\}$. If it has at most two pages, give them positive projections in the same way. Each remaining page retains at least $v_3$.
+
+The three page sets are disjoint because $2v_{j+1}=d\tau\rho v_j/2$. Among eight pages one set has at most two members. If $G<d\rho v_3$, its corresponding endpoint takes every page above $u+G$, since $d\tau\rho v_2=4v_3$ and the earlier margins are at least as large. This gives $c_0=d^4/16$. If $s_{(3)}\le LG$ and $G<d\tau\rho v_2/\max(1,L)$, the first three slacks are below both bands $J_1,J_2$. Thus the two disjoint bands use at most five pages, and one has at most two. This again gives an improving endpoint, proving the bound with $c_3(L)=d^3/[4\max(1,L)]$. An arc of exponent $p$ therefore has $\rho=O(\tau^{(p-3)/4})$, improved to $\rho=O(\tau^{(p-3)/3})$ with three terminal pages.
+
+### The current pair in the two-terminal case
+
+If a supercubic semialgebraic arc has two terminal pages, these are the two least-slack pages $T_1,T_2$ on a sufficiently short arc, and $s_{(3)}/G\to+\infty$. Their limiting axes are opposite. Fix $L\ge1$ bounding both terminal slacks by $LG$ and write $\rho_T=|I_{T_1}+I_{T_2}|$. When $\rho_T>0$, the normalized current sum has projection $\rho_T/2$ on each terminal axis. At $v=s_{(3)}/4$, the other six pages retain at least $3v>G$. The two terminal strong trials each give at least $cv\rho_T/2-C(LG+v^2)$. Since $v^2=o(G)$, optimality gives
+
+$$
+ \rho_T\le \frac{8[1+C(L+1)]}{c}\frac{G}{s_{(3)}} .
+$$
+
+This also holds at exact opposition. The displayed constant depends on the terminal slack bound $L$. Taking $L=L_2$ from the second-slack estimate makes it uniform. The separation here concerns the actual terminal pair.
+
+At $p=11/3$, the three middle slacks all have order $8/3$, so the third-smallest slack satisfies $s_{(3)}=\Theta(\tau^{8/3})$. The two-terminal estimate therefore gives $|I_1+I_2|=O(\tau)$ for the axes of the two least-slack pages. [The three middle slack orders](appendix-e-s08-s01-s18-s06-eight-page-upper-gap.md#sec-appe-round-k4-eight-page-upper-gap)
+
+This bound is uniform for books satisfying $G\le K\tau^{11/3}$ with fixed $K>0$. If uniformity failed, take a sequence with $\tau/\bigl(\tau+|I_1+I_2|\bigr)\to0$. Pass to a subsequence with fixed labels for the two least-slack pages. Semialgebraic curve selection preserves these labels and the inequality $G^3\le K^3\tau^{11}$, and gives an arc with the same vanishing ratio. Its height-gap exponent is at least $11/3$ by the inequality and at most $11/3$ by the eight-page exponent bound. The preceding estimate at equality contradicts the vanishing ratio.

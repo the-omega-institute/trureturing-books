@@ -104,6 +104,21 @@ If $D_n$ has absolute error at most $\delta$ and an exact sign bit is retained, 
 
 Substituting $E_n$, an inversion error of order $o(E_n)$ requires a squared reading error of $o(n^{-3}\log^4 n)$ or a signed-sine error of $o(n^{-3/2}\log^2 n)$, according to the measurement used. The lower bounds concern measurement of an unknown slope within that envelope. The arithmetic sequence $u_n$ is defined by the rational least-common-multiple approximation. [Gram projection precision derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
 
+### How much precision does the fixed rational reference $(1,1)$ retain? {#ou-native-rh-separated-gram}
+
+`ARGUED`. Keep classical RH as the input for the arithmetic slope envelope. Write $L=n-E_n$ and $U=n+E_n$. For sufficiently large $n$, $L\ge n/2\ge\sqrt3$. Relative to the fixed rational ray $(1,1)$ the squared Gram reading is
+$$
+D(u)=\frac{(u-1)^2}{2(1+u^2)},\qquad
+D'(u)=\frac{u^2-1}{(1+u^2)^2}.
+$$
+The derivative is positive and comparable to $n^{-2}$ on the envelope. With absolute error at most $\delta$, clipping to attainable readings and inverting gives worst-case error of order at most $\min\{E_n,n^2\delta\}$. For any reference angle $\theta$, the derivative magnitude of $\sin^2(\arctan u-\theta)$ is at most $(1+u^2)^{-1}\le4/n^2$. Two slopes at separation of order $\min\{E_n,n^2\delta\}$ can therefore receive the same midpoint replies under every reference, including when later choices depend on earlier readings. This gives a matching lower bound for the unknown-slope model.
+
+The fixed ray is also close to optimal at finite noise. For a slope gap $h$ put $V=U-h$, $A(u)=\arctan u$, and $G(h)=\sin(A(U)-A(V))$. The unrestricted endpoint gap is $G(h)$. The gap for the fixed ray is
+$$
+D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
+$$
+Since $U,V\ge n/2$, the cosine factor is at least $\cos(4/n)$. The exact endpoint-gap criteria for unrestricted and finite references, together with convexity of $G$ and $G(0)=0$, place the fixed ray's minimax error between the unrestricted value and that value times $\sec(4/n)=1+O(n^{-2})$. The bound includes saturation at the envelope radius. To recover the slope to $o(E_n)$, the required accuracy is $\delta=o(n^{-3/2}\log^2 n)$. [Exact spread thresholds in Omega Math](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/en/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
+
 ## How large is the set of exceptionally well approximated targets? {#ou-native-coalescing-input-dimension}
 
 `ARGUED` Fix $\sigma\ge0$ in the coordinate frame above. Measure Hausdorff dimension in the ordinary rotation-angle metric. At each candidate's own height $h$, take the two inputs at opening $h^{-\sigma}$ and require the maximum two-input chord error $<h^{-\tau}$ infinitely often, with $\tau>0$. Put $v=\max(0,\tau-\sigma)$. The Hausdorff dimension of the target set is $\min(3,4/v,1+(4-v)/\tau)$, with $4/0=+\infty$, for both native and unrestricted rational candidates. Locally the first-axis reading supplies two coordinates of width $h^{-\tau}$; the residual rotation phase supplies the third coordinate, with width of power $h^{-v}$. [Dimension and rectangular mass transference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)

@@ -104,6 +104,21 @@ $$
 
 代入 $E_n$，使最坏反演误差比黎曼猜想给出的斜率包络低一个渐近阶，平方读数绝对误差须为 $o(n^{-3}\log^4 n)$，有符号正弦误差须为 $o(n^{-3/2}\log^2 n)$。这里的误差下界适用于包络内的未知斜率测量。算术序列 $u_n$ 由最小公倍数的有理近似定义。[Gram 投影精度的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
 
+### 固定有理参考 $(1,1)$ 能保留多少精度？ {#ou-native-rh-separated-gram}
+
+`ARGUED`。仍以经典 RH 作为算术斜率包络的输入。记 $L=n-E_n$、$U=n+E_n$。当 $n$ 充分大时，$L\ge n/2\ge\sqrt3$。相对固定有理射线 $(1,1)$，平方 Gram 读数为
+$$
+D(u)=\frac{(u-1)^2}{2(1+u^2)},\qquad
+D'(u)=\frac{u^2-1}{(1+u^2)^2}.
+$$
+导数在包络内为正且与 $n^{-2}$ 同阶。绝对误差至多为 $\delta$ 时，把读数裁剪到可行区间再求逆，最坏误差至多为 $\min\{E_n,n^2\delta\}$ 的常数倍。任意参考角 $\theta$ 的读数 $\sin^2(\arctan u-\theta)$ 导数的绝对值至多为 $(1+u^2)^{-1}\le4/n^2$。因此可选两个间距与 $\min\{E_n,n^2\delta\}$ 同阶的斜率，使每条参考都能回复两个真实值的同一中点。即使后续参考取决于先前读数也一样。这给出未知斜率模型中的同阶下界。
+
+有限噪声下，这条固定射线也接近最优。给定斜率间距 $h$，令 $V=U-h$、$A(u)=\arctan u$、$G(h)=\sin(A(U)-A(V))$。不限制参考时最大端点读数差为 $G(h)$。固定射线的读数差为
+$$
+D(U)-D(V)=G(h)\cos(\arctan(1/V)+\arctan(1/U)).
+$$
+由于 $U,V\ge n/2$，余弦因子至少为 $\cos(4/n)$。对不受限参考和有限参考分别应用精确的端点差判据，再用 $G$ 的凸性与 $G(0)=0$，可知固定射线的极小极大误差介于不受限误差与其 $\sec(4/n)=1+O(n^{-2})$ 倍之间。此界包括误差达到包络半径的情况。要把斜率恢复到 $o(E_n)$，需要 $\delta=o(n^{-3/2}\log^2 n)$。 [《OMEGA MATH》的精确散度界](https://github.com/the-omega-institute/trureturing-books/blob/main/books/omega-math/zh/ch06-bargmann-gram-spherical-trigonometry.md#ou-projective-spread-finite-reference-library)
+
 ## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
 
 `ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)

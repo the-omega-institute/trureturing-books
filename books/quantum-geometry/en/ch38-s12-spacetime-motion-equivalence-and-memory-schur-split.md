@@ -91,6 +91,31 @@ In one sentence: **time is change written inward into memory; space is change th
 
 ---
 
+### Rational preparation under the native bilateral letters {#sec-ch38-12-memory-native-overlap}
+
+**Finite gate and projection model (`MODEL`).** For a nonzero rational quaternion $v$, let $s_G(v)=\langle v,Gv\rangle/\langle v,v\rangle$ be the signed overlap with its image under a native gate. The angle between the unoriented lines has cosine $c=|s_G(v)|$. Take the conjugation $G(v)=ava^*$ with $a=(1+i+j+k)/2$ from [§38.18.3](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-3). It fixes the plane with orthogonal basis $1,i+j+k$ of squared lengths $1,3$. On the plane with orthogonal basis $i-j,i+j-2k$ of squared lengths $2,6$, the symmetric part of $G$ is $-I/2$. Indeed the rotation on this plane has period three and no fixed vector.
+
+Write the coefficients in the two bases as $(u_1,u_2)$ and $(w_1,w_2)$. Then the signed overlap is $(U-W)/(U+2W)$ for $U=u_1^2+3u_2^2$ and $W=w_1^2+3w_2^2$. For $-1/2<s<1$ the exact criterion is that $s$ be rational and that
+
+$$
+\frac{1-s}{1+2s}\in N_{\mathbb Q(\sqrt{-3})/\mathbb Q}\bigl(\mathbb Q(\sqrt{-3})^\times\bigr).
+$$
+
+The ratio is $W/U$, the norm of a quotient in the quadratic field. Conversely choose $U=1$ and use an element of the required norm for $W$. The norm condition is equivalent to even valuation at every prime $p\equiv2\pmod3$. Such primes are inert and give even exponents. The ramified prime $3$ has a generator of norm $3$. The Euclidean Eisenstein ring supplies a generator of norm $p$ over every split prime $p\equiv1\pmod3$. Products and reciprocals give sufficiency. The two endpoint overlaps follow by using either plane alone.
+
+All 64 letters have this criterion. Rational left and right quaternion multiplication give similarities that preserve normalized overlaps while conjugating the two factors independently. If rational pure parts $A,B$ have equal squared length, $t=A+B$ satisfies $tB=At$ when $A+B\ne0$. For $A+B=0$, a nonzero rational pure $t$ orthogonal to $A$ satisfies the same identity. Thus the factor of any letter can be carried to $a$ on each side.
+
+Across the full word group of [§38.18.4](ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4), a high acute overlap $\sqrt3/2<c<1$ is attainable exactly when $c$ is rational and at least one of the following holds.
+
+$$
+\frac{1-c}{1+c}\in N_{\mathbb Q(i)/\mathbb Q}\bigl(\mathbb Q(i)^\times\bigr),\qquad
+\frac{1-c}{1+2c}\in N_{\mathbb Q(\sqrt{-3})/\mathbb Q}\bigl(\mathbb Q(\sqrt{-3})^\times\bigr).
+$$
+
+For factor angles $\alpha,\beta$, align both imaginary axes with $i$. In coordinates $z_1+z_2j$ the rotation angles are $\alpha-\beta$ and $\alpha+\beta$. The signed overlap lies between their cosines. Scalar factors give constant magnitudes. A pure factor and a half-scalar factor give cosine magnitudes $\sqrt3/2$. Two half-scalar factors give the Eisenstein criterion after choosing the sign of the signed overlap. Two pure factors reduce by rational similarities to conjugation by $i$. Its fixed and negated planes each have norm form $x^2+y^2$, so the ratio of their squared norms is $(1-c)/(1+c)$. The Gaussian norm condition is even valuation at every prime $p\equiv3\pmod4$. The overlap $c=1$ is attained by the identity.
+
+At $c=15/16$ the two ratios are $1/31$ and $1/46$. The inert primes $31$ and $2$ obstruct the respective norms. For the critical-line Cayley overlap $c=2\gamma/\sqrt{1+4\gamma^2}$, this is the model input $\gamma=15/(2\sqrt{31})$. The rational overlap criterion applies conditionally to actual zero ordinates. It needs rational $c$, which implies $\gamma^2\in\mathbb Q$, together with the stated norm valuations.
+
 ### One orthogonal memory window and two successive windows {#sec-ch38-12-memory-window-composition}
 
 `ARGUED` On a real finite inner-product space, let $P,Q$ be orthogonal projections onto two memory windows. For a single-window orthogonal projection $R=R^\top=R^2$, compare its retained energy $\|Rx\|^2$ with $\|QPx\|^2$ on the same unit input. Equality for every input holds exactly when $R=PQP$. Here $T=PQP$ satisfies $T-T^2=[(I-P)QP]^\top[(I-P)QP]$, so $T$ is a projection exactly when $PQ=QP$. In that case $R=PQ$ projects onto the intersection and the two vector reports agree too.

@@ -39,6 +39,18 @@ $$
 python3 books/omega-unification/replay/native-inverse-two-step-clock-certificate.py
 ~~~
 
+### 用定常哈密顿量计量原生正交三态的耗时 {#ou-native-autonomous-orthogonal-clock}
+
+`MODEL` 在复化的四元数态空间上选定经标定的定常厄米哈密顿量，以 $W>0$ 为其最大与最小能量之差的上限。$U(t)=e^{-itH/\hbar}$ 中的 $t$ 是实验室时间。对上文的三阶原生门，选择使 $q,Gq,G^2q$ 两两正交的输入。下文各最短时间均在同一谱宽上限下优化。每个任务分别选择定常生成元。允许切换时，每一段都可以单独选择。若给定生成元以 $q$ 为本征态，演化会保持它的射线。原生正交三态的一个例子取 $q=1$、$u_a=(1+i+j+k)/2$、$u_b=(1-i-j+k)/2$，连续作用所得的带号状态是 $1,j,-i,1$。只指定端点转移时，要求为 $q\mapsto G^2q$。指定逆门还约束它对其他输入的作用。
+
+`ARGUED` 一次正交转移需要 $t\ge\pi\hbar/W$。以所占能级区间的中点为能量零点。若 $Wt/\hbar<\pi$，各谱相位的实部均为正，其加权和无法为零。在 $q,G^2q$ 张成的平面内取哈密顿量 $i(W/2)(|G^2q\rangle\langle q|-|q\rangle\langle G^2q|)$ 即可达界，并得到指定符号的终态。若同一哈密顿量在 $0,t,2t$ 产生两两正交的三态，则有更强的精确下界 $t\ge4\pi\hbar/(3W)$。按输入态的谱权重抽取平移后的能量，再乘以 $t/\hbar$ 得 $x$。正交性给出 $\mathbb E e^{-ix}=\mathbb E e^{-2ix}=0$，从而 $\mathbb E\cos x=0$ 且 $\mathbb E\cos^2x=1/2$。若 $Wt/\hbar\le4\pi/3$，记 $a=\cos(Wt/(2\hbar))$。由 $a\le\cos x\le1$ 得
+$$
+0\le\mathbb E[(\cos x-a)(1-\cos x)]=-1/2-a .
+$$
+故 $a\le-1/2$。等号迫使平移后所占相位取 $0,\pm2\pi/3$，第一复矩又迫使三者的总权重各为 $1/3$。反过来，这三个权重使两个复矩同时消失。取等条件也适用于有简并的能量本征空间。两次相邻正交检验测到的是同一个第一复矩。检验起点与终点的内积，才能同时检查第二复矩。
+
+在此输入的三维循环子空间上实现整个逆门至少需 $4\pi\hbar/(3W)$，因为将同一演化再运行一次，就会逆序走过这个正交三态。循环移位及其逆的特征值均为 $1,e^{2\pi i/3},e^{-2\pi i/3}$。对相位 $1$、$e^{2\pi i/3}$、$e^{-2\pi i/3}$ 依次赋予能量 $0,-W/2,W/2$，剩余的固定方向也取零能量。所得哈密顿量的指数恰在下界时刻实现整个门。重复同一正门两步到达共同终点的最短总时间为 $8\pi\hbar/(3W)$。因此，以 $\pi\hbar/W$ 作单位，只转移指定端点、实现整个逆门、重复两次正门的最短时间依次为 $1,4/3,8/3$。若允许在中间态切换控制，两段正交转移都可分别达到单段下界，总耗时为 $2\pi\hbar/W$。这些最短时间约束门的作用与采样时刻的状态。对受导物体，还须指定采样之间的空间轨迹，并将驱动与该路线的坐标时同步。随行钟沿所得世界线累积固有时。[测地线时钟与速度安排](#ou-native-inverse-two-step-arrival) · [N. Margolus 与 L. B. Levitin，*The maximum speed of dynamical evolution*（1998），§2.2 式（13），固定平均能量下的正交循环](https://arxiv.org/abs/quant-ph/9710043) · [推导与定标来源](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7355749443)
+
 ### 限制速率变化时的共同首次抵达 {#ou-native-inverse-two-step-speed-change}
 
 `ARGUED / CERT` 保留圆短弧的长度 $\ell,2\ell$ 和平直静态乘积模型的固有时速率 $\sqrt{1-v^2}$，其中 $\ell>0$。对两路要求 $0\le v\le V$ 且 $0<V<1$，并设 $|v(t)-v(t')|\le A|t-t'|$，其中 $A>0$。此界约束标量坐标速率。写 $d(v)=1-\sqrt{1-v^2}$、$I(s)=\int_0^s d(v)\,dv$ 和 $s=\min(V,\sqrt{2A\ell})$。若端点速率可自由取值，共同首次抵达且累计固有时相等的锐时间门槛为

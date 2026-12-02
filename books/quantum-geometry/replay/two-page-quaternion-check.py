@@ -1295,6 +1295,33 @@ def certify_double_triangle_constants(u, h, j, K, H):
     assert (weak*4096).hi < Fraction("1567.09")*SCALE
     print(f"Double-triangle height coefficient for A=8192: [{(weak*4096).lo}, {(weak*4096).hi}]/{SCALE}.")
 
+    # The existing derivatives are in k. Convert to delta = e_b - e.
+    sin_e = 2*K*H
+    mean_slope = sin_e*mean_derivative
+    weak_slope = sin_e*weak
+    radial_slope = u*K*h
+    assert radial_slope.lo > 0
+    polar_amplitude = mean_slope.square()/radial_slope
+    assert 0 < polar_amplitude.lo and polar_amplitude.hi < 6*SCALE
+    height_gain = weak_slope*polar_amplitude/2
+    radius_coefficient = height_gain/(2*(1-u.square()).sqrt())
+
+    # The w=0 cover uses Q < -L/32 on the page with positive L.
+    weak_upper = Fraction("0.34")
+    beta_lower, beta_upper = Fraction("0.16"), Fraction("0.17")
+    strong_lower = Fraction("0.33")
+    cutoff, transverse_amplitude = 70, 5200
+    assert 0 < weak_slope.lo and weak_slope.hi < weak_upper*SCALE
+    assert beta_lower*SCALE < beta.lo and beta.hi < beta_upper*SCALE
+    assert lam.lo > strong_lower*SCALE
+    assert beta_lower*cutoff/32 > weak_upper
+    assert strong_lower*transverse_amplitude/2 > weak_upper*cutoff+beta_upper*cutoff**2
+
+    assert Fraction("0.47228542")*SCALE <= radius_coefficient.lo
+    assert radius_coefficient.hi <= Fraction("0.47228543")*SCALE
+    print(f"Double-triangle balanced radius coefficient in delta^3: "
+          f"[{radius_coefficient.lo}, {radius_coefficient.hi}]/{SCALE}.")
+
 
 def certify_double_triangle():
     lower, upper = critical_height_bracket()

@@ -40,6 +40,18 @@ The polynomial is strictly decreasing on $[0,1]$. The derivative of $(s-2)s^4$ i
 
 `CERT` Substituting the rational endpoints in $P$ with outward bounds on $k$ encloses the root by $0.46822469<s_*<0.46822470$. Evaluating $C$ on this interval gives $0.00209484<C(s_*,(1-s_*)^2)<0.00209486$. The replay uses integer square roots with denominator $2^{100}$ for the outward bounds.
 
+### Can independently mounted instruments match both mirrors? {#ou-waist-mirror-radial-principal-angles}
+
+`MODEL / ARGUED` Take $X=1$ and $M=Y=1/10$. Close both one-join mirrors and the two-join route along the same short geodesic. Measuring only their principal loop angles $\theta_+,\theta_-,\theta_2$ allows a separate mounting for each instrument. Add $\tau(u)V\times W$ to the metric connection, where $u$ is signed meridian arc length. Install one smooth odd radial material $\tau(u)=tu+bu^3+cu^5+O(u^7)$ throughout. Reflection in the meridian plane through the angular projections of the endpoints preserves length and both orthogonality conditions and exchanges the two local one-join solutions. Reflection reverses the cross product, giving $\theta_-(\tau)=\theta_+(-\tau)$. The two mirrors with the same installed material therefore require separate measurements.
+
+Put $S=X^2+Y^2$, $L=X+M+Y$ and $x=(L-\sqrt{2(S+M^2)-L^2})/2$. Write $a=r_0^{-2}$ and $k=\sqrt2/r_0$ for the latitudinal and meridional sectional curvatures at the waist. On the limiting oriented area, the material adds a skew term about the meridian to the curvature operator. At geometric scale $\eta$, the constant term of the squared-angle difference $(\theta_\pm^2-\theta_2^2)/\eta^4$ is $M^2(S-x^2)(t_0^2-t^2)/4$, where
+$$
+t_0^2=\frac{a^2\{x^2(S-x^2)-X^2Y^2\}}{M^2(S-x^2)}-k^2.
+$$
+Both roots $t=\pm t_0$ are simple, with $t_0=43.00026331\ldots$. Fix either mirror and allow the slope of the linear material to vary with scale. The implicit function theorem gives a local branch on which its principal angle matches the two-join angle exactly.
+
+For one fixed material to match all three angles at every sufficiently small scale, the sixth-order squared-angle terms force the cubic coefficients $b=2367.276915\ldots$ and $b=-1804.571736\ldots$ at the positive and negative roots, respectively. With these coefficients the mirror difference $(\theta_+^2-\theta_-^2)/\eta^8$ has nonzero limits in $(-.036369,-.036368)$ and $(.033873,.033875)$, respectively. In the segment-by-segment expansion of transport, the fifth-order material term cancels from the mirror difference. Higher coefficients cannot alter either limit. Two small equal-area rectangles give another check independent of mounting. The principal angles per unit area tend to $a$ in the waist and $\sqrt{k^2+t^2}$ in a meridian section, a difference of $20.22535513\ldots$ at either matching root. The actual zeros placed on the critical line by the [frozen classical RH](lean:D5/S3/Zeros/GRH.riemannHypothesis) give a sequence of these shrinking scales via Cayley calibration. The fixed-material constraint and the second measurement both come from the stated probe model. [Expansion coefficients, shared return and geodesic replay](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347424802)
+
 ### A waist-equator construction with tilted outer legs {#ou-body-tilted-intrinsic-equal-time}
 
 `ARGUED` The middle leg can lie on the waist equator. Take its endpoints $N_B,N_C$ on an equatorial great circle of the normal sphere and choose a unit imaginary vector $e$ perpendicular to their two-plane. Let $e_0$ be the unit real direction and choose orthogonal residuals
