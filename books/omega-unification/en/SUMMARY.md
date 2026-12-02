@@ -45,6 +45,7 @@
 - [Chapter 14 The 624 Internal Channels, Local Memory Rank, and Inverse-Identifiability Limits](ch14-624-channels-and-memory-rank.md)
 - [Chapter 15 The Four-Question Balance Sheet, Five Structural Tensions, and the Open Roadmap](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 Cross-Ledger Projection Bridge, Orthogonal Spacetime Law, Mod-4 Divisibility Gates for the 64 Hexagrams, and Three Unclosed Red Lines](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
+    - [Using One Zero to Prepare the Seed and Gate Address](ch15-s05-s01-one-zero-gate-and-seed.md)
 
 # Coda and Appendices
 
