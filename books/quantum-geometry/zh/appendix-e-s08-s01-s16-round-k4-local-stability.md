@@ -1,4 +1,4 @@
-# E.8.1.16 公共边的局部稳定性 {#sec-appe-round-k4-local-stability}
+# E.8.1.17 公共边的局部稳定性 {#sec-appe-round-k4-local-stability}
 
 **手工推导。** 将公共边的增益归一为 $g_{01}=1$，固定 $x_0=1$，记另一端的势为 $W=x_1$。第 $i$ 页的私有高度 $F_i(W)$ 是在两私有点上最大化五条私有边余弦的最小值。因此整本书在 $W$ 的最优高度是 $B(W)=\min(\operatorname{Re}W,F_1(W),\ldots,F_m(W))$。设 $r=r(e)$ 是缺陷 $e$ 的固定边锐半径，$u=\cos r$。若 $F_i(1)=u$，称第 $i$ 页为活跃页。以下考察 $B(1)=u$ 的有限书页图。公共边在 $W=1$ 处的严格局部最优，指对某个邻域内所有 $W\ne1$ 都有 $B(W)<u$，即局部的最优拟合半径严格增大。[固定边锐界与全局页数](appendix-e-s08-s01-s15-round-k4-fit.md#sec-appe-round-k4-edge-books)
 

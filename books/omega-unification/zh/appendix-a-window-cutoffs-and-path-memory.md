@@ -12,7 +12,7 @@
 
 `ARGUED / CERT` 令 $\mu$ 在每个 $\pm\log n$ 处赋质量 $\Lambda(n)/\sqrt n$（$n\ge2$），取固定半宽 $w=1/16$、峰高为一的核 $K(u)=(1-u^2/w^2)_+^6$。设 $M=\sum_\gamma(1/4+\gamma^2)^{-1}$，按带号零点纵标和重数求和。把两制备各自的位移律与 $\mu$、$K$ 卷积，再除以 $M$，得到完整合报。写 $zf(s)=f(s-h)$，有向质量差对应的移位算子为 $z^{-3}(z+1)(z-1)^5/60$。因此在 $s\in[1/2,17/8]$，合报的最大绝对差至多为 $78336(h/w)^5/M$。在 $s=\log 2+w/2$ 只有素数二有贡献，核的五阶导数非零，故该差确为五阶。逐档报告则在同一点保留非零的一阶差。对这一缩小档距的制备族，从合报反求位移律的 Lipschitz 常数至少按 $h^{-4}$ 增长。
 
-按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 用于[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的实频表示。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
+按斯捷潘诺夫方法构造高重零的步骤，先使低阶矩消失，再验首个非零项。冻结的经典 RH 定理给出 $\operatorname{Re}\rho=1/2$。[正时延显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)中的频率是纵坐标 $\gamma=\operatorname{Im}\rho$。对两制备取差后，截到 $|\gamma|\le T$（$T\ge2$）的零点尾在乘 $M$ 的单位下为 $O_w(h^5\log(2+T)/T)$，因核的频谱按 $|\gamma|^{-7}$ 衰减，移位因子至多为 $h^5|\gamma|^5/30$。将实际正交路径的有向钟偏移识别为这两个制备律，需要独立标定。[斯捷潘诺夫的构造](https://github.com/the-omega-institute/riemann-hypothesis-book/blob/7fe3e8cd6906a12c5dc4158d5c8e7842cc2cda0c/books/riemann-hypothesis/zh/ch03-differentiating-integers.md#sec-ch03-stepanov) · [精确差分、首项与复算](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7289641772)
 
 ## 跨射影接缝的算术得分标定
 
@@ -527,8 +527,23 @@ $$
 
 `CERT` 取书中八个半宽 $10^{-6}$ 的纵标区间。把区间中心以 $10^{-6}$ 为单位写成整数向量 $c$，则 $10^6|\sum_i k_i\gamma_i|\ge|k\cdot c|-\|k\|_1$。对所有 $\|k\|_1\le17$ 且系数和不被 $4$ 整除的向量，这一整数下界最小为 $14$，共排除 $50{,}170{,}384$ 个向量。复算时把 $k$ 拆成两个四元组，将右组按范数及系数和模 $4$ 分桶，按与 $c$ 对应部分的点积排序。对每个左组，在每个容许桶中数入全桶，并以二分查找取最接近负左点积的值。若把范数上限增到 $18$，向量 $(-3,-2,-1,4,1,2,-4,1)$ 的区间为 $[-12,24]\times10^{-6}$，仍含零。全谱条件需要超出这个有限表的证据。[八个输入包围区间](https://github.com/the-omega-institute/trureturing-books/blob/6c7e8b2d7555bc553d444a4fb603d6e35acbc50a/books/omega-unification/zh/appendix-a-transfer-spectrum.md#L321)
 
+**有噪报告能分辨多少尾部方差？** `ARGUED` 记 $R(N,H,\eta)$ 为在 $0<h\le H$ 中选择步长、用前 $N$ 项余弦报告估计方差时的极小极大绝对误差。设 $g=\gamma_1$ 是第一正纵标，$0<\eta<1$。从 $\delta_g$ 移走质量 $\eta$，把它放在不超过 $X_\eta=(g^4+(M_4-g^4)/\eta)^{1/4}$ 的最大正纵标 $b_\eta$ 上。这样四阶矩至多为 $M_4$。黎曼–冯·芒戈尔特计数公式给出 $b_\eta/X_\eta\to1$，因为对每个固定 $0<\varepsilon<1$，对所有充分大的 $X$，区间 $((1-\varepsilon)X,X]$ 都含有纵标。移动后的二阶矩为 $g^2+O(\sqrt\eta)$，故对充分小的 $\eta$ 也满足 $M_2=247>g^2$ 的上界。任一余弦的期望最多改变 $2\eta$，两组读数的中点与两种分布都相容。它们的方差相差 $\eta(1-\eta)(b_\eta-g)^2$，所以一致于 $N,H$ 有
+
+$$
+R(N,H,\eta)\ \ge\ \left(\tfrac12\sqrt{M_4-g^4}-o(1)\right)\sqrt\eta
+\qquad (\eta\downarrow0).
+$$
+
+取 $h=\eta^{1/4}\le H$，$a=14$，$k=\lceil\log_2(1/\eta)\rceil$。当 $N\ge2k/(ah)$ 时，[折叠均值估计](#ou-app-cosine-support-gap)的截断误差至多为 $4\cdot2^{-k}/(\pi Nh)$，对充分小的 $\eta$，折叠偏差至多为 $M_4/(\pi/h-a)^3$。逐项报告误差给该均值另加至多 $\pi\eta/(2h)$，因为奇数平方倒数之和为 $\pi^2/8$。把均值截到 $[0,\sqrt{M_2}]$ 后平方，误差至多放大 $2\sqrt{M_2}$ 倍。二阶矩估计的误差至多为 $M_4h^2/12+2\eta/h^2$。在这个步长和测点预算下，两项合计给出 $R(N,H,\eta)=\Theta(\sqrt\eta)$。
+
+**固定有限个精确读数。** `ARGUED` 对每个固定整数 $N\ge1$ 和 $0<H<\infty$，有 $R(N,H,0)>0$。为同时处理趋于零的步长，置 $x_h(\gamma)=2(1-\cos(h\gamma))/h^2$，并以 $x_0(\gamma)=\gamma^2$ 作连续延拓。正步长下，由切比雪夫恒等式，$1,x_h,\ldots,x_h^N$ 与常数及前 $N$ 项余弦张成同一空间。
+
+取下节的固定高斯律 $p$，均值记为 $m>0$。它在每个实际正纵标上有正质量，二、四阶矩相对于 $M_2,M_4$ 都有严格余量。记 $F(\gamma)=\gamma^2-2m\gamma$。对每个 $h>0$，[相位支撑论证](#ou-app-li-two-axis-rank)给出无限多个相位，因而 $x_h$ 也取无限多个值。它的前 $N$ 次幂连同常数线性无关，且均有界，而 $F$ 在纵标上无界。对 $h=0$，偶次幂与 $F$ 也线性无关，因为 $F$ 的一次项系数为 $-2m$，而在无限多个纵标上相等的两个多项式恒等。
+
+固定 $h_0\in[0,H]$。由上述线性无关性，可取 $N+2$ 个纵标，使以 $1,x_h,\ldots,x_h^N,F$ 各为一行的取值矩阵在 $h_0$ 行列式非零。将末行的代数余子式组成向量 $q(h)$，并归一化到 $\sum_i|q_i(h)|=1$。在 $h_0$ 的一个邻域内，该向量连续，消去前 $N+1$ 行，且 $|q(h)\cdot F|\ge c>0$。在所选纵标之外令扰动为零。记最大所选纵标为 $B$，最小所选点质量为 $p_*$，两项矩余量为 $s_r=M_r-\mathbb E_p G^r$（$r=2,4$）。取 $0<\varepsilon<\min(p_*,s_2/B^2,s_4/B^4)$，则整个邻域内 $p\pm\varepsilon q(h)$ 均为合规概率律。两者在正步长上的报告完全相同，方差之差的绝对值却为 $2\varepsilon|q(h)\cdot F|$。因此该邻域的最坏误差至少是 $\varepsilon c$。用有限个这样的邻域覆盖 $[0,H]$ 并取最小下界即可。
+
 ::: {.problem #prob-ou-cosine-variance-budget title="实际正纵标上的有限时间与有限精度反演"}
-给定 $0<h\le H$ 且每项余弦报告的绝对误差至多 $\eta$，在两条原始矩上界下，实际正纵标可变权的最优最坏方差误差如何依赖 $N,H,\eta$？若全谱满足模 $4$ 条件，允许任意大步长时，两项精确读数的最坏误差对步长取下确界为零。 [双正交轴与同边缘制备的研究问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
+给定 $0<h\le H$ 且每项余弦报告的绝对误差至多 $\eta$，在两条原始矩上界下，实际正纵标可变权的最优最坏方差误差在上述测点预算之外如何依赖 $N,H,\eta$？在达到平方根误差阶的情形，首项锐常数是多少？若全谱满足模 $4$ 条件，允许任意大步长时，两项精确读数的最坏误差对步长取下确界为零。 [双正交轴与同边缘制备的研究问题](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7290611564)
 :::
 
 ### 固定高斯窗的矩上界 {#ou-app-cosine-gaussian-moments}
@@ -809,6 +824,21 @@ $$
 `CERT` 若再给这四个位置加一个参考位置，仍在每一位置读同样两个素数信号，权重的选择就会改变可见的制备。此时有 $52$ 种共享分划，解码得到 $3^5=243$ 个有序标签序列的概率。三个高度的权重依次取 $(1,1,1)/3$、$(1,1,2)/4$、$(1,2,3)/6$，三张概率表的列秩依次为 $41,51,52$。例如在中间这组配重下，按块大小型 $5,41,32,311,221,2111,11111$，给每个有标号分划赋系数 $-3,3,1,-4,-2,8,-32$（$311$ 表示一个三元块和两个单元块）。正系数和与负系数绝对值之和各为 $105$。分别除以 $105$，便得到两种不同的混合制备，却给出相同的 $243$ 个序列概率。这可以逐词检验：每个块内若有不同标签，该分划对这个词的概率为零，否则每块乘一次其标签权重。这个例子说明，四位置实验中的非均匀标定可能在增加参考位置后丢失一个可辨方向。[五位置系数与秩的推导](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296293276)
 
 `CERT` 若仪器按已经读到的符号舍弃一部分序列，应从逐拍能解码的观测量出发。另取第一、第二、第四个正零点纵坐标；在第 $j$ 拍，对每个所选素数 $\ell$ 记录确定的符号 $\operatorname{sgn}\cos(2^{j-1}\gamma\log\ell)$。从 $2,3,5,7,11,13$ 中选素数，前四拍每拍均能分清这三个高度的唯一两素数组合为 $\{5,13\}$；到第五拍最少需三个，$\{3,5,11\}$ 或 $\{3,5,13\}$ 均可。现在只保留前两拍解码高度相同的记录。五拍剩下 $81$ 种标签串，若以每次发起的制备为分母计其概率，三种高度全等权重、恰有两项权重相等、三项互异时，所得矩阵的秩依次为 $14,29,30$。例如取 $(1,1,3)/5$，筛选前可恢复全部 $52$ 种分划权重，筛选后有 $23$ 个不可辨方向。为何再给总通过率也无法找回它们？记前两拍原本属于同一块的概率为 $\alpha$，高度权重为 $p_i$。首拍为 $i$ 且通过的原始概率是 $p_i[\alpha+(1-\alpha)p_i]$。若只知通过后的首拍频率，以 $p_i$ 相除后对 $p_i$ 拟合直线，其截距加斜率恰为总通过率的倒数；两项不同权重已足以定出这条线。[素数符号解码、筛选秩与通过率](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7296790797)
+
+<a id="ou-two-clock-jensen-cutoff"></a>
+
+**两段等时、钟速总在零与一之间交换时，要保留多高的零点才能读出差值的符号？** `MODEL` 两臂权重相等，第一段的钟速以相同概率取 $0$ 或 $1$，第二段取另一速率。固定谱宽 $\eta>0$ 和无量纲延迟 $t>0$，沿用成对零点的原始余弦读数 $Y_H(s)=2\sum_{0<\gamma\le H}\cos(s\gamma)/(\eta^2+\gamma^2)$，正高度按重数计。一段速率的混合读数与两段平均速率的读数之差为 $\Delta_H(t)=(Y_H(0)+Y_H(t))/2-Y_H(t/2)$。若仪器以保留谱的总质量归一化，两个读数须同除以 $Y_H(0)>0$。
+
+`ARGUED` 令 $L=\log(1/t)$，精确取 $H=\kappa L/t$，其中 $\kappa>0$ 固定。当 $t\downarrow0$ 时，
+$$
+\frac{\Delta_H(t)}{t}=\frac{\log 2}{4}-\frac{1}{2\pi\kappa}
+-\frac{\log L}{2\pi\kappa L}+O_{\eta,\kappa}(L^{-1}).
+$$
+因此在 $\kappa>2/(\pi\log 2)$ 时最终为正，在 $0<\kappa\le 2/(\pi\log 2)$ 时最终为负。等号处的符号使用了给定的精确截高。若只知 $Ht/L\to\kappa$，仍有上述前两项给出的极限。
+
+先看全谱 $Y=Y_\infty$。[宽度一的零延迟展开](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)给出 $Y(s)=Y(0)+s\log(s)/2+B s+O(s^2)$。改变固定宽度只使每个系数改变 $O_\eta(\gamma^{-4})$，改变量的二阶导数级数绝对一致收敛，故此展开仍成立。代入 $t,t/2$，线性项相消，得到 $\Delta_\infty(t)=t\log(2)/4+O_\eta(t^2)$。
+
+记 $R_H(s)=Y(s)-Y_H(s)$。将计重公式 $N(x)=x(\log(x/(2\pi))-1)/(2\pi)+O(\log x)$ 用于 $(H,\infty)$，得到 $R_H(0)=(\log(H/(2\pi))+1)/(\pi H)+O_\eta(\log H/H^2)$。在 $s=t$ 和 $s=t/2$ 两处都可使用[本附录的截尾估计](#ou-app-window-tail)。对光滑主密度的余弦积分分部一次，得 $O(\log H/(sH^2))$。对计数余项作斯蒂尔切斯分部，边界项与权重导数共为 $O_\eta(\log H/H^2+s\log H/H)$。所以两个振荡尾项各为 $O_{\eta,\kappa}(t/L)$。将 $(R_H(0)+R_H(t))/2-R_H(t/2)$ 从全谱差中扣去，并用 $\log H=L+\log L+\log\kappa$，即得该式。这个阈值可检验上述制备与谱读数的组合，将读数解释为固有时还需另行标定。
 
 ## 三时刻记忆与独立记录数 {#ou-app-window-memory}
 
