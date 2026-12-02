@@ -266,6 +266,40 @@ $$
 
 `MODEL / ARGUED` 设目标误差半径 $\psi(h)$ 单调不增且趋于零。若禁用的奇素数在有限个例外以外构成固定模数的一组既约剩余类，占全部既约类的比例为 $\delta<1$，则判据为 $\sum_{h\ge2}h^3\psi(h)^3/(\log h)^\delta$。级数发散时，无穷多次命中的目标占全部 Haar 测度，收敛时其测度为零。原生群对应 $\delta=1/2$，所有有理旋转对应 $\delta=0$。每个二进高度壳内的中心数与 $H^4/(\log H)^\delta$ 同阶。对两个高度同时作上界筛，可控制造成观测球重叠的中心对数。与壳计数及旋转平移不变性相结合，这给出级数发散时的结论，并允许半径跳降。对 $0<s<3$，把判据中的 $\psi(h)^3$ 换成 $\psi(h)^s$，则发散和收敛分别对应每个非空球内的 Hausdorff $s$ 维测度为无穷和零。上述判据描述随高度增长反复逼近的目标。要在指定的有限高度控制所有目标的最大误差，另需覆盖估计。 [原生旋转对估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331501357) · [单调逼近定理](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331505749) · [素数剩余类对照](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331510180)
 
+## 保留一条有向坐标轴还能判定有理旋转的原生成员资格吗？ {#ou-native-coordinate-hopf-membership}
+
+`MODEL / ARGUED` 相机只保留一个有理标架的第一条有向轴，仍能判定原生门的素数限制。把单位方向约为 $(A,B,C)/d$，取 $d>0$。当且仅当 $d$ 没有 $3\bmod4$ 素因子，给出这个读数的所有有理旋转都属于原生群。该方向的最小整数旋子平方高度在 $A$ 为奇数时等于 $d$，在 $A$ 为偶数时等于 $2d$。在高斯整数上将射影旋子对 $[u:v]$ 约至互素，其余整数提升都是把两项同时乘一个高斯整数 $z$。原始整旋子要求 $z$ 的实、虚部互素，故其范数不含惰性素因子。最小提升的 Hopf 坐标在约分时至多约去一个 2。这使读数的最简分母足以判定整条有理纤维是否原生。例如最简分母为三的方向没有原生提升，而 $(3,4,0)/5$ 的每个有理提升都属于原生群。 [高斯整数提升与分母](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
+## 限定旋子高度后，有多少个不同的有向坐标轴读数？ {#ou-native-coordinate-hopf-height-count}
+
+`MODEL / ARGUED` 每个满足条件的奇分母 $d$ 恰有 $6\varphi(d)$ 个不同有向读数。其中 $2\varphi(d)$ 个的最小平方高度为 $d$，另有 $4\varphi(d)$ 个为 $2d$。旋子高度不超过 100 时，原生群有 $42\,246\,832$ 个旋转，这台相机能读出 $14\,879\,526$ 个方向。相机将相差一个绕输入轴的有理相位的旋转识别为同一方向。[纤维判据与计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331753427)
+
+`CERT` 在旋子高度十以内直接枚举整数四元数，逐壳核对两个计数、各提升的原生成员资格和各读数的最小平方高度。Jacobi 四平方公式与 Euler 函数复算得到高度一百的总数。[精确枚举与算术计数](https://github.com/the-omega-institute/trureturing-experiments/blob/ca78365b07de9a28ce13d97036d61cb53b629b1c/experiments/ch39-omega-research/replay/native-axis-order/native-coordinate-hopf-count.py)
+
+## 典型有向球面方向会反复达到怎样的收缩误差？ {#ou-native-coordinate-camera-log-precision}
+
+`MODEL / ARGUED` 对单条有向 Hopf 读数，记 $H$ 为实现候选方向所需的最小原始旋子高度。对球面均匀抽取的目标，几乎必然有无穷多个不同原生方向达到角误差 $<H^{-2}(\log H)^{-a}$ 的充要条件是 $a\le 1/4$。允许全部有理旋转时，临界条件变为 $a\le 1/2$。更一般地，对单调不增且趋于零的正半径 $\psi$，判据为 $\sum_{h\ge2} h^3\psi(h)^2/\sqrt{\log h}$。级数发散时无穷次命中的目标占全部球面面积，收敛时其面积为零。允许全部有理旋转的判据去掉对数分母。在高斯射影坐标中，两个邻近中心 $x/m,y/n$ 给出很小的非零行列式 $xn-my$。固定该行列式，用高斯整数上的 Kloosterman 和估计同时筛选两个范数，便能控制观测球重叠的对数目。 [高斯整数筛与收缩目标](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331914999)
+
+## 在同一固定高度预算下，最佳角误差相差多少？ {#ou-native-coordinate-camera-fixed-budget}
+
+`MODEL / ARGUED` 也可以在同一给定预算下比较两组门。高度不超过 $H$ 时，原生方向到球面目标的最小角误差，其任一介于零与一之间的固定分位数都与 $H^{-2}(\log H)^{1/4}$ 同阶。允许全部有理旋转时相应尺度为 $H^{-2}$。对同一个均匀抽取的目标方向，记两种最佳误差分别为 $D_{\rm n},D_{\rm q}$，则 $\log(D_{\rm n}/D_{\rm q})/\log\log H$ 依概率趋于 $1/4$。这个比值比较同一预算下各自的最佳近似。无穷次命中的判据允许每个目标在各自不同的高度达到给定精度。[逼近级数与固定预算估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331914999)
+
+## 一条轴的读数何时能判定成员资格或识别旋转？ {#ou-native-line-membership-and-injectivity}
+
+`MODEL / ARGUED` 当相机输入是一条无向直线，判定门的归属与识别具体旋转各有自己的条件。设 $J$ 为保持输入读数的有理旋转所成的群，$G$ 为原生群。共享同一读数的全部有理旋转构成陪集 $RJ$，其中 $R$ 为给出该读数的一个旋转，因此读数能判定未知有理旋转是否原生的充要条件是 $J\subseteq G$。已知旋转原生时，能从读数唯一识别它的充要条件是 $J\cap G=\{1\}$。对 $(1,\sqrt2,0)$ 所在直线，唯一的非平凡有理稳定子元素是绕第三轴的原生半转。因此读数能判定原生归属，却会将两个原生旋转识别为同一个读数。对 $(1,\sqrt2,-1-\sqrt2)$ 所在直线，绕 $(1,1,1)$ 的半转平方范数为三，属于原生门禁止的情形。这个读数能区分全部原生旋转，而恒等旋转与该非原生半转给出同一条直线。 [相机稳定子证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331938992)
+
+## 哪些有理轴可以保留原生成员资格？ {#ou-native-rational-membership-axes}
+
+`MODEL / ARGUED` 当输入轴由原始整向量 $w$ 张成时，有向读数和无向读数能判定原生归属的充要条件相同，即 $|w|$ 是整数且没有 $3\bmod4$ 的素因子。这些轴恰是坐标轴的原生轨道。在所有长度不超过 $X$ 的原始整向量中，它们所占比例的量级为 $1/(X\sqrt{\log X})$。[相机稳定子、两组实例与轴计数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331938992)
+
+## 固定高度时完整标架能达到什么精度？ {#ou-native-full-frame-budget}
+
+`MODEL / ARGUED` 给定高度预算，可以在全部可用的门中取最佳误差。对完整旋转，设禁用的素数剩余类占比为 $\delta<1$，记高度不超过 $H$ 的最佳误差为 $D_H$，并令 $s_H=H^{-4/3}(\log H)^{\delta/3}$。均匀抽取目标旋转时，在 $1\le x\le H^{1/4}$ 上有 $\Pr(D_H\le s_H/x)\ll x^{-3}$ 和 $\Pr(D_H>x s_H)\ll x^{-3/2}$。因此固定同一高度和同一个 Haar 目标，原生群与全有理旋转群的最佳误差之比取对数，再除以 $\log\log H$，所得值依概率趋于 $1/6$。对几乎所有目标，每个充分大的预算给出的最佳误差都有幂次 $H^{-4/3+o(1)}$。在高度 $T$ 的一个二进壳内，以各壳上旋转为中心，取旋转角半径 $s_T=T^{-4/3}(\log T)^{\delta/3}$ 的球，其并集的 Haar 测度有一个正常数下界。用素数范数旋子平移这些球，度数为 $p+1$ 的四元数 Hecke 算子方差估计给出例外集测度的上界。[完整旋转的分位数与逐预算估计](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057)
+
+## 范数只允许有限多个素数时还能达到什么精度？ {#ou-native-finite-prime-budget}
+
+`MODEL / ARGUED` 若旋子的平方范数只允许含 2 和固定非空有限集合中的奇素数，完整旋转的误差幂次也会改变。对几乎所有目标，每个充分大的高度预算下，最佳误差为 $H^{-2/3+o(1)}$。只允许奇素数五就能达到这一幂次。给定 $\tau>0$，无穷多次达到误差 $<H^{-\tau}$ 的目标集具有 Hausdorff 维数 $\min(3,2/\tau)$。对 $k$ 个允许的奇素数，旋转数目的量级为 $H^2(1+\log H)^{k-1}$。这些解析结论用到 Jacobi 壳计数与 Ramanujan 谱界。[有限素数集合](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331964020)
+
 ## 固定有理平面与旋转轴上的原生方向怎样分布？ {#ou-native-fixed-plane-counts}
 
 `MODEL / ARGUED` 固定原始整数法向 $w$。绕 $w$ 的原生旋转与垂直平面 $w^\perp$ 中的原生半周转轴，两类计数都取决于 $|w|$ 的算术性质。若 $|w|=m$ 为整数，任一类在高度 $T$ 以内的数目均渐近于 $\pi T^2/(2m\zeta(2))\prod_{p\mid m,\ p\equiv3(4)}p/(p+1)$。若 $|w|$ 非整数，各类计数均渐近于 $K_L T^2/\sqrt{\log T}$，每个格子都有正的主项常数。绕轴旋转的高度取原始四坐标旋子的欧氏长度，半周转的高度取原始三坐标轴向量的长度，相反符号表示同一轴。两种算术情形下，固定弧段所占的份额均趋于其弧长在相应射影旋子圆或无向轴圆上的比例。旋转的物理转角等于射影旋子角的两倍。在非平方情形，平方长度可写为虚二次域 $\mathbb Q(\sqrt{-w\cdot w})$ 的范数乘以一个固定系数。在有限多个素数以外，一个有理素数须在该域与 $\mathbb Q(i)$ 内同时分裂，原始理想才可选取其上的一个素理想。有限射线类编码其余同余条件，角度 Hecke 特征给出各弧的份额。逐点固定 $(1,1,0)$ 轴的旋转，其常数为 $\sqrt{\pi\log(1+\sqrt2)}/(4\zeta(2))$。[固定格与角度分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7330793764)

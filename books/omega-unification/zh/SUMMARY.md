@@ -106,6 +106,7 @@
   - [G.12 实际法线时间与相干标架动力学](appendix-a-actual-normal-frame-dynamics.md)
     - [等时路线输运读数的新鲜调用数](appendix-a-holonomy-fresh-calls.md)
     - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
+    - [由重逢阈值的二阶响应恢复慢路钟速](appendix-a-clock-threshold-second-response.md)
     - [腰部等时设计](appendix-a-waist-equal-time-designs.md)
 - [附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性](appendix-h.md)
   - [H.1 雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
