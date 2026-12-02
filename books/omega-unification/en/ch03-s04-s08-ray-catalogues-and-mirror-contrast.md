@@ -825,6 +825,14 @@ For $N=2B+1$ report each residue as its representative in $[-B,B]$. Inside the w
 
 Legal addresses realize all these actions. Left multiplication by $u_{+++}$ sends $u_{+-+},u_{++-},u_{-++}$ to $i,j,k$, respectively. Choosing the same two factors on both sides implements each conjugation. A factor and its inverse implement the identity in two steps. A single address fixing $[1]$ must have equal factors because both real parts are positive. Conjugation by any such factor takes the $i$ axis to a different coordinate axis. Thus no single address preserves both labeled endpoint rays. Even with arbitrarily many steps, a word fixing the endpoints cannot move the midpoint $j$ onto $[k]$. An additional rotation of the observation window requires a calibrated operation that implements it.
 
+<a id="mirror-hurwitz-hub-midpoint-rationality"></a>
+
+**If both stations are rational unit spinors, can two great-circle quadrants always meet at a rational unit midpoint?** `MODEL` Take $p=1$ and the [native hub](#mirror-ou-ray-native-joint-subgroup) $H=(1+i+j+k)/2$. Requiring both legs to be quadrants forces the unit midpoint $m$ to be perpendicular to both $p$ and $H$. On the real sphere the solutions form a circle, including $(i-j)/\sqrt2$. The constraint here specifies the central angle of each leg. Since $p\cdot H=1/2$, the incoming and outgoing tangents have inner product $-1/2$ at the midpoint.
+
+`ARGUED` Write a putative rational unit solution as $(Xi+Yj+Zk)/D$, with $D>0$ and no common integer factor. Its conditions give $X+Y+Z=0$ and $X^2+Y^2+Z^2=D^2$, hence $D^2=2(X^2+XY+Y^2)$. Thus $D$ is even and $X^2+XY+Y^2$ is even. Checking the two residues of each variable shows that $X,Y$ must both be even, and $Z=-X-Y$ is then even too, a contradiction. The rational ray $[i-j]$ requires a factor of $\sqrt2$ for unit normalization. An instrument that reads projective directions and one that requires rational unit preparations therefore have different feasibility conditions.
+
+A native word preserving both signed endpoints acts by conjugation with a Hurwitz unit commuting with $H$. There are six such units, $\pm1,\pm H,\pm H^2$, since their imaginary parts must be parallel to $i+j+k$. Their action gives three rotations of the midpoint circle. Either nonidentity rotation is realized by a single legal address using equal left and right factors $H$ or $\bar H$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
