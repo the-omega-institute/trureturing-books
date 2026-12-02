@@ -318,3 +318,169 @@ $$
 $$
 
 `ARGUED` 两步后单份制备的回返概率均为 $1/3$。若同一次抽到的终点制备成两份乘积态，分别投影到 $p$，两次都成功的概率为 $\mathbb E Q_2^2$。连续球面上，第二步的 $p\cdot w_2$ 在 $[-1,1]$ 均匀，故其四次矩为 $1/5$。离散射线只给 $Q_2=0,1$，故二次矩为 $1/3$。共享一个终点时，两种制备的双成功率相差 $2/15$。两次独立重抽终点会让双成功率在两者中都变成 $1/9$。这个差异可以用同一仪器检验，改变的是两份样本如何制备。
+
+## D.5.17.10 中点方向、相干振幅与绕数 {#reunion-midpoint-direction-and-winding}
+
+<a id="reunion-route-right-turn-midpoint-vector"></a>
+
+**只带一个方向标记，抵达后能读出经过的中点吗？** `MODEL` 在圆度规的单位四元数球面上取带符号的起点 $p=1$ 与终点 $u=i$。直连沿四分之一大圆。经 $m$ 的两段路线若每段均为四分之一大圆，则 $m\perp p,u$，所以中点遍历圆 $m=j\cos\theta+k\sin\theta$，两段在中点正交。沿每条路线将起点处的同一单位切向量 $u$ 用圆球的 Levi-Civita 联络平行输运。
+
+`ARGUED` 直接弧可写为 $p\cos t+u\sin t$。它的单位切向量从 $u$ 变为 $-p$。折线路线的首段在 $\operatorname{span}(p,m)$ 中，常向量 $u$ 垂直于该平面，故输运至 $m$ 仍为 $u$。第二段写成 $m\cos t+u\sin t$，它把初始切向量 $u$ 带至 $-m$。于是到站后把输运向量记为 $V$，直连给 $|\langle V,p\rangle|^2=1$，所有经中点的路线均给零，两种向量的距离恒为 $\sqrt2$。再读取带方向的完整 $V$，即可由 $m=-V$ 恢复所经中点。若仪器只记录一条无定向直线，则恢复的是中点射线。终点位置在整族路线中完全相同；比较方向需要一个沿路输运的参照。
+
+<a id="reunion-route-coherent-midpoint-fourier-modes"></a>
+
+**经过不同中点的路线若相干重合，哪些相位能被读出？** `MODEL` 固定[正交路线的两端与输运标记](#reunion-route-right-turn-midpoint-vector)。给中点圆用归一化测度 $d\theta/(2\pi)$。额外制备一个可相干控制的中点标签；它和方向标记的联合态在角度 $\theta$ 的波函数为 $\Psi_d(\theta)=-e^{\mathrm i d\theta}(j\cos\theta+k\sin\theta)$，其中 $d$ 是设定的整数。这里 $\mathrm i$ 是复相位单位，$j,k$ 是方向空间中两个正交单位向量。联合态的范数为一。在共同标定的 $j,k$ 定向标架下，对整数 $\ell$ 沿圆的正交模式 $e^{\mathrm i\ell\theta}$ 读出标签时，方向标记的未归一化振幅为
+
+$$
+V_\ell=\int_0^{2\pi}e^{-\mathrm i\ell\theta}\Psi_d(\theta)\frac{d\theta}{2\pi}.
+$$
+
+`ARGUED` 将正弦与余弦各展开为两个指数，得 $V_{d+1}=-(j-\mathrm i k)/2$，$V_{d-1}=-(j+\mathrm i k)/2$，其余均为零。模式的无条件概率为 $\|V_\ell\|^2$，两个模式各占一半。若只读出方向标记，其约化态是在 $j,k$ 两方向各占一半的混合态，与 $d$ 无关。因此相位绕行数是联合读数能测到的信息。若把中点限制到 $\theta=0,\pi/2,\pi,3\pi/2$ 四个已标定的带符号方向，以四个采样值的平均 $\tfrac14\sum$ 代替上式的归一化积分，四点离散傅里叶读数只保留 $d\pm1$ 的模四剩余类，各占一半。将 $d$ 加四会保留四点制备的全部振幅，连续圆上的两条模式各平移四格。若只保留四点的模式概率，$d$ 与 $d+2$ 也重合。每条折线的空间弧长都等于 $\pi$，若要比较沿途固有时，还需指定时空度规和运动。此处可计算的路径和来自指定的测度、相位与读出操作。
+
+<a id="reunion-route-midpoint-winding-one-shot"></a>
+
+**中点的相位绕数需要积累许多次试验才能知道吗？** `MODEL` 在[中点圆的相干制备](#reunion-route-coherent-midpoint-fourier-modes)中，同时测量路径标签的傅里叶模式 $\ell$ 和标记的两个圆偏振方向 $h_\pm=(j\mp\mathrm i k)/\sqrt2$。这两个标记态在复内积下正交。设制备绕数为整数 $d$。
+
+`ARGUED` 联合读数只会是 $(d+1,h_+)$ 或 $(d-1,h_-)$，两种概率各为一半。一次试验即可从 $\ell$ 按偏振标签分别减一或加一，求出 $d$。若只有四个等距中点，完全相同的规则给出 $d\bmod4$。读数所需的相位基准已包括在制备与偏振测量中。
+
+丢弃方向标记后，连续圆上的路径标签是两个相邻于 $d$ 的正交模式的等权混合。若只允许 $d$ 与 $d+2$ 两个等先验候选，共用的模式 $d+1$ 占一半概率，只在另外一半试验中能确定候选；最优单次成功率是 $3/4$。因两种约化态在模式基底都对角化，其他仅作用于标签的测量也满足这个界。在四点制备中，这两个候选的两个模式完全重合，标签只给出绕数的奇偶性。保留方向后，四点联合读数仍能准确区分它们。
+
+## D.5.17.11 中点处的零点钟与素数响应 {#reunion-midpoint-zero-clock-spectrum}
+
+<a id="reunion-route-midpoint-rh-parity-clock"></a>
+
+**怎样把零点钟接入正交中点实验，并用一个二值读数区分短延迟的响应？** `MODEL` 在[中点圆的联合制备](#reunion-route-coherent-midpoint-fourier-modes)上固定整数绕数 $d$。一次试验抽取一个带符号零点纵坐标 $\gamma$，让这一频率作用于所有中点的相干分量。给角度 $\theta$ 的分量设定延迟 $T+a\cos\theta$，其中 $T\ge a>0$。共同相位 $e^{\mathrm i\gamma T}$ 不影响概率。若读到傅里叶模式 $\ell$ 和圆偏振符号 $\sigma=\pm1$，记 $n=\ell-d-\sigma$。去掉已知的模式平移后，$n$ 的条件分布是单位相位函数 $e^{\mathrm i a\gamma\cos\theta}$ 的傅里叶系数模方，即[圆周自相关](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-hopf-observer)中的 $J_n(a\gamma)^2$。这里 $J_n$ 为第一类贝塞尔函数。
+
+`ARGUED` 半周平移使模式 $n$ 取得因子 $(-1)^n$。对相位函数作这一平移，再与原函数取内积，得到一个能直接计数的奇模式概率。记 $M(t)=\mathbb E\cos(\gamma t)$，则
+
+$$
+P_{\rm odd}(a)=\frac12\left(1-\frac1{2\pi}\int_0^{2\pi}M(2a\cos\theta)\,d\theta\right).
+$$
+
+固定非空有限零点表给出 $P_{\rm odd}(a)=a^2\mathbb E(\gamma^2)/2+O(a^4)$。对采用书中经典 RH 的宽度一完整谱，归一化总质量为 $Z$。[原点展开](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)为 $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$。用 $|\cos\theta|$ 的均值 $2/\pi$ 得 $P_{\rm odd}(a)=a\log(1/a)/(\pi Z)+O(a)$。对单个频率，相位函数的角导数经 Parseval 恒等式给 $\mathbb E(n^2\mid\gamma)=a^2\gamma^2/2$。完整谱中每对零点的权重正比于 $2/(1+\gamma^2)$，故任意 $a>0$ 都有 $\mathbb E(n^2)=\infty$，上述奇偶概率仍有定义。
+
+<a id="reunion-route-midpoint-aperture-winding-overlap"></a>
+
+**观察者放行同样多的中点路径，能保留下多少绕数信息？** `MODEL` 在[相干中点圆](#reunion-route-coherent-midpoint-fourier-modes)上，比较两个整数绕数 $d$ 与 $d+k$，其中 $k\ne0$。观察窗以实振幅 $\sqrt{w(\theta)}$ 相干透过路径，$0\le w\le1$。只记录通过，不记录通过的位置。对两种制备，通过概率均为 $\alpha=\int w(\theta)\,d\theta/(2\pi)>0$。方向标记在每个中点处归一化，所以通过后两联合态的内积为
+
+$$
+F_k=\frac{1}{2\pi\alpha}\int_0^{2\pi}w(\theta)e^{\mathrm i k\theta}\,d\theta,\qquad
+0\le |F_k|\le\frac{\sin(\pi\alpha)}{\pi\alpha}.
+$$
+
+`ARGUED` 将复平面旋转到 $F_k$ 的方向后，只需在总权重固定时最大化 $\cos(k\theta-\beta)$ 的加权积分。把权重从余弦较低的点移到较高的点会增大积分。取 $w=1$ 恰在 $\cos(k\theta-\beta)\ge\cos(\pi\alpha)$ 处，其余取零，即得上界。因整数 $k\ne0$，相位在圆周上均匀，积分给出同一个正弦因子。常量窗 $w=\alpha$ 给内积零；在两种窗之间作凸组合可实现中间的所有模长。两种制备等先验时，通过一次后的最优辨认概率为 $(1+\sqrt{1-|F_k|^2})/2$。
+
+四个等距中点给出一个极端例子。取 $k=2$，只通过四个中点中的两个。相邻两点的相位因子 $e^{2\mathrm i\theta}$ 异号，归一化内积为零，可以完全区分。对径两点的相位因子相同，内积模为一，最优成功率为 $1/2$。两扇窗的通过率均为一半，差别只在放行了哪些方向。
+
+<a id="reunion-route-rh-midpoint-mode-tail"></a>
+
+**方向仪只接受有限个角模式，完整零点钟会漏掉多少试次？** `MODEL` 在[中点相位读数](#reunion-route-midpoint-rh-parity-clock)中固定 $0<2a<\log2$。完整宽度一配对谱的角模式概率记作 $p_n=\mathbb E J_n(a\gamma)^2$。由[圆周自相关](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-hopf-observer)，$p_n$ 是 $H(\phi)=\mathbb E_\theta M(a x\cos\theta)$ 的第 $n$ 个傅里叶系数，其中 $x=2|\sin(\phi/2)|$，$\theta$ 均匀。
+
+`ARGUED` 取总谱质量 $Z$。[显式公式在零处的解析分解](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)给 $H(\phi)$ 的首个对数项 $[a/(\pi Z)]x\log x$。系数来自 $\mathbb E|\cos\theta|=2/\pi$。减去这一项，余项的一阶导数具有有界变差。具体地，在原点邻域，先把解析部分按 $x$ 展开，再平均 $\sinh(a x|\cos\theta|)\log(a x|\cos\theta|)$，下一对数项为 $O(x^3\log x)$；线性项在原点只带一个有限的折角。其余角度上，延迟均低于首个素数，函数光滑。因此余项的傅里叶系数为 $O(n^{-2})$。对 $n\ge1$，圆周幂 $x^\alpha$ 在 $\alpha=1$ 附近的系数为
+
+$$
+-\frac{\Gamma(\alpha+1)\sin(\pi\alpha/2)}{\pi}\,
+\frac{\Gamma(n-\alpha/2)}{\Gamma(n+1+\alpha/2)} .
+$$
+
+它由余弦积分的贝塔公式得到。对 $\alpha$ 求导并用伽马函数比值的渐近式，$x\log x$ 的系数为 $(\log n+O(1))/(\pi n^2)$。所以，对固定的 $a$ 和趋于无穷的整数 $B$，
+
+$$
+p_n=\frac{a}{\pi^2Z}\frac{\log|n|}{n^2}+O(n^{-2}),\qquad
+\Pr(|n|>B)\sim\frac{2a}{\pi^2Z}\frac{\log B}{B}.
+$$
+
+取两侧角模式求和还给出 $\mathbb E[|n|\mathbf1_{|n|\le B}]\sim a(\log B)^2/(\pi^2 Z)$。正阶绝对矩 $\mathbb E|n|^r$ 恰在 $0<r<1$ 时有限。这些是完整谱在指定角度范围内的解析结论。
+
+<a id="reunion-route-midpoint-parity-prime-abel"></a>
+
+**沿中点圆平均会把素数的信号抹去哪一部分？又能从扫描中恢复什么？** `MODEL` 令 $R=2a$，用[奇模式的总体概率](#reunion-route-midpoint-rh-parity-clock)定义 $G(R)=1-2P_{\rm odd}(R/2)$。因 $M$ 为偶函数，将圆周上的余弦变量换为延迟 $t$ 得
+
+$$
+G(R)=\frac{2}{\pi}\int_0^R\frac{M(t)}{\sqrt{R^2-t^2}}\,dt,\qquad
+\int_0^s\frac{R\,G(R)}{\sqrt{s^2-R^2}}\,dR=\int_0^s M(t)\,dt .
+$$
+
+`ARGUED` 交换两次积分后，内层积分为 $\int_t^s R\,dR/\sqrt{(s^2-R^2)(R^2-t^2)}=\pi/2$，可令 $R^2=t^2+(s^2-t^2)y$ 验证。因 $|M|\le1$，绝对可积。故连续精确扫描经一次求导便能恢复 $M(s)$。若 $G$ 的一致误差至多 $\delta$，恢复的**累积读数** $\int_0^s M$ 的误差至多 $s\delta$。这个积分界适用于求导前的量。
+
+设 $b=\log(p^k)>0$，完整谱的[显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)在 $b$ 给出 $M$ 的导数跃幅 $J=\log(p)/(Z\sqrt{p^k})$。把 $M$ 的光滑背景扣除后，向右的新增项以 $J(t-b)$ 起始。令 $R=b+h$，在积分中代入 $t=b+hy$。因 $\int_0^1y/\sqrt{1-y}\,dy=4/3$，得到奇偶读数 $G$ 的新增项为
+
+$$
+\frac{8J}{3\pi\sqrt{2b}}\,h_+^{3/2}+O(h_+^{5/2}),\qquad h_+=\max(h,0).
+$$
+
+来自远低于 $b$ 的延迟项在此处光滑，原点的对数也可积。因此 $G$ 的一阶导数在 $b$ 连续，而以 $b$ 为中心的二阶差分除以 $h^{3/2}$ 收敛到上述系数。仪器参数 $a$ 的首个素数位置为 $(\log2)/2$。
+
+## D.5.17.12 用有限孔径或格点采样读取信号 {#reunion-midpoint-window-and-sampling}
+
+<a id="reunion-route-finite-aperture-right-turn-continuation"></a>
+
+**两条路线在观察窗内投影出相同的方向，再走一步还能分辨它们吗？** `MODEL` 沿用[有限开口的中点路径实验](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-quarter-hop-finite-aperture)。两步路线从 $p$ 经 $v$ 到 $w$，通过条件为 $|t|\le\varepsilon$，其中 $t=p\cdot w$，$0<\varepsilon\le1$。仪器显示 $w$ 在 $p^\perp$ 内的归一化投影，旅者实际仍在 $w$。从实际终点再走一段四分之一大圆，要求转向与来路切线正交。新终点 $z$ 均匀取自 $v^\perp\cap w^\perp$ 的单位圆。一条直接路线的前站是 $p$，用同一续接规则得到 $p\cdot z=0$。
+
+`ARGUED` 对两步路线，$p\perp v$，故 $p$ 在续接平面内的投影长为 $\sqrt{1-t^2}$。设 $\phi$ 为均匀圆周角，则 $p\cdot z$ 条件于 $t$ 的分布是 $\sqrt{1-t^2}\cos\phi$。在通过者中 $t$ 均匀分布于 $[-\varepsilon,\varepsilon]$，所以
+
+$$
+\mathbb E\!\left[(p\cdot z)^2\,\middle|\,|t|\le\varepsilon\right]
+=\frac12\left(1-\frac{\varepsilon^2}{3}\right).
+$$
+
+完全放开观察窗时该读数为 $1/3$。把开口收窄到零时，通过率趋于零，条件读数趋于 $1/2$。因此即使投影方向在任意开口下都与直接路线同分布，一次共同续接仍能测出路线记忆。这里必须保留旅者的实际终点和来路，才能规定下一步所用的平面。
+
+<a id="reunion-route-rh-midpoint-fifty-two-trials"></a>
+
+**需要多少次独立试验，才看得出角模式的响应来自第一对零点还是完整谱？** `MODEL` 在[中点零点钟](#reunion-route-midpoint-rh-parity-clock)上令 $a=1/40$。每轮独立制备，读出一个模式的奇偶性。假定仪器已正确标定，候选是第一对零点或完整的宽度一配对谱。以 $\gamma$ 为频率时，奇模式概率为 $[1-J_0(\gamma/20)]/2$。
+
+`ARGUED` 第一对的奇模式概率小于 $0.06052$。完整谱的概率大于 $0.21792$，只需用[已列纵坐标与总谱质量界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-reunion-four-strip-zero-sign-test)的前 32 对即可核对。每个正纵坐标取表值两侧 $3\cdot10^{-9}$ 的闭区间。置 $y=\gamma/20$，以区间算术对 $J_0(y)=\sum_{k\ge0}(-1)^k(y/2)^{2k}/(k!)^2$ 求和至 $k=40$。此段表中 $0<y<7$，余项的绝对值至多为第 41 项的绝对值。把各奇概率以 $2/(1+\gamma^2)$ 加权求和，再除以总质量上界 $0.04614$，所得区间的下端大于 $0.2179254$。遗漏谱对的贡献均非负。
+
+做 52 轮。若至少 7 轮出现奇模式，判为完整谱，否则判为第一对。在第一对制备下，误判概率至多是二项分布 $\operatorname{Bin}(52,0.06052)$ 的上尾 $\Pr(X\ge7)<0.03639$。在完整谱下，误判概率至多是 $\operatorname{Bin}(52,0.21792)$ 的下尾 $\Pr(X\le6)<0.04535$。两界均用有限二项和及其对成功率的单调性得到。它们量化的是独立制备的抽样误差。
+
+<a id="reunion-route-midpoint-prime-three-sample-noise"></a>
+
+**三个有限精度的奇偶读数能检出一个给定的素数幂响应吗？** `MODEL` 使用[角平均](#reunion-route-midpoint-parity-prime-abel)后的量 $G=1-2P_{\rm odd}$，在 $b-h,b,b+h$ 三处采样，其中 $b=\log(p^k)$，$0<h<b$，窗口内没有其他素数幂位置。比较两个标定好的仪器模型，其中一个含有幅度 $J=\log(p)/(Z\sqrt{p^k})$ 的响应，另一个将这一已知响应扣除。显式公式的局部算子为 $\partial_t^2-1$，故单位导数跃变对应从 $b$ 开始的 $\sinh(t-b)$。三个位置只有最后一个得到新增读数 $JL_b(h)$，其中
+
+$$
+L_b(h)=\frac2\pi\int_b^{b+h}\frac{\sinh(t-b)}{\sqrt{(b+h)^2-t^2}}\,dt
+\ \ge\ \frac{8h^{3/2}}{3\pi\sqrt{2(b+h)}}.
+$$
+
+下界使用 $\sinh(t-b)\ge t-b$ 和 $b+h+t\le2(b+h)$。每个模型允许独立拟合一个背景 $B$，其常数项和线性项未知，外部标定给出 $|B''|\le K$。若每个 $G$ 读数的绝对误差至多为 $\epsilon$，在这个加性误差模型下，对所有允许的背景和误差保证区分的充要条件是
+
+$$
+J L_b(h)>2Kh^2+8\epsilon .
+$$
+
+`ARGUED` 三点二阶差分消去常数与线性项。背景差分落在 $[-Kh^2,Kh^2]$，用二次函数即可取遍。读数误差在差分上落在 $[-4\epsilon,4\epsilon]$，也能取遍。因此两个模型的全部差分区间恰相隔上述平移量。若区间相交，任取共同差分，两组三点数组余下的差是仿射函数，可由背景吸收。等号处也有共同记录。以 $p^k=2,\ h=(\log3-\log2)/4$ 为例，用 $Z<0.04614$ 得 $JL_b(h)>0.230848$。若已标定 $K\le10$ 且每个 $G$ 读数误差至多 $0.00316$，则三点足以区分。换成原始奇模式概率，每处误差至多 $0.00158$ 即可。
+
+<a id="reunion-route-four-midpoint-prime-corners"></a>
+
+**把连续中点圆换成四个方向，素数折点会呈现什么形状？** `MODEL` 在[零点钟的奇偶读数](#reunion-route-midpoint-rh-parity-clock)中，均匀相干制备四个带符号的中点角 $\theta_j=\delta+j\pi/2$，$j=0,1,2,3$。标定各点的延迟 $T+a\cos\theta_j$，测量四点傅里叶模式与圆偏振，再去掉已知的绕数和偏振模式平移。模四读数仍能判定余下模式的奇偶性。记 $R=2a$，$c=\cos\delta,\ s=\sin\delta$，取 $0\le\delta\le\pi/4$。半周平移交换两对相对中点，故
+
+$$
+G_{4,\delta}(R)=1-2P_{\rm odd}(R/2)=\tfrac12\bigl(M(cR)+M(sR)\bigr).
+$$
+
+`ARGUED` 在 $\delta=0$ 方位，$M(R)=2G_{4,0}(R)-1$；在 $\delta=\pi/4$ 方位，读数直接为 $M(R/\sqrt2)$。若 $c>s>0$，第一个素数折点位于 $R=(\log2)/c$，对应的右导数减左导数为 $cJ_2/2$，其中 $J_2=\log2/(Z\sqrt2)$。第二处是 $(\log2)/s$ 与 $(\log3)/c$ 中较早的一处；若重合则两项跃幅相加。例取 $c=4/5,\ s=3/5$，前两处依次为 $5\log2/4$ 和 $5\log2/3$，均来自素数二，第二处跃幅是第一处的 $3/4$。当两速率相等时，首处的完整跃幅为 $cJ_2$。相同的零点输入，连续圆给[二分之三次幂的起始项](#reunion-route-midpoint-parity-prime-abel)，四个方向给一阶导数跃变。差别可以通过改变同一实验的中点制备来检验。
+
+<a id="reunion-route-four-angle-clock-inverse"></a>
+
+**从一个固定的四方向观察角连续扫描，能否解开两种延迟的混合？** `MODEL` 在[四中点制备](#reunion-route-four-midpoint-prime-corners)中取 $0<s<c$，设 $q=s/c$，重新标定横轴得 $D(t)=G_{4,\delta}(t/c)=[M(t)+M(qt)]/2$。若 $M$ 在原点连续且 $M(0)=1$，逐次代入可得
+
+$$
+M(t)-1=2\sum_{j=0}^{m-1}(-1)^j[D(q^jt)-1]+(-1)^m[M(q^mt)-1].
+$$
+
+`ARGUED` 令 $m\to\infty$，余项消失，因而精确的扫描唯一确定 $M$。若 $D$ 的绝对误差至多 $\epsilon$，又已标定 $|M(u)-1|\le\omega(u)$，截断到 $m$ 次给出误差界 $2m\epsilon+\omega(q^mt)$。
+
+一般正权频谱给出反演放大的明确例子。取 $q=1/3$，两套制备分别从 $3^j$ 中的偶数号和奇数号 $j=0,\ldots,2m-1$ 等概率抽频率，并各自等概率配上正负号。两均值之差是 $\Delta M(t)=m^{-1}\sum_j(-1)^j\cos(3^jt)$。在 $t=\pi/4$，余弦按 $\sqrt2/2,-\sqrt2/2$ 交替，故 $\Delta M(\pi/4)=\sqrt2$。而在混合读数中所有内部频率都抵消，$\Delta D(t)=[\cos(t/3)-\cos(3^{2m-1}t)]/(2m)$，全轴上模至多 $1/m$。由此可见，若允许任意有限偶对称频谱，单凭正权性无法给出与频率范围无关的反演误差保证。若选定书中的 RH 谱，则其原点展开另行提供 $\omega$。
+
+<a id="reunion-route-midpoint-rotated-grid-mode-error"></a>
+
+**每次把有限采样格转过一个随机角度，能否定量比较它和连续中点圆？** `MODEL` 在[中点零点钟](#reunion-route-midpoint-rh-parity-clock)中，每次选择 $N\ge3$ 个角 $\delta+2\pi j/N$，$0\le j<N$。偏移量 $\delta$ 在 $[0,2\pi/N)$ 均匀，与本轮频率 $\gamma$ 独立。每次仍在所选的 $N$ 个中点间作相干制备和离散傅里叶测量。按偏振读数去除绕数和方向标记带来的模式平移。设 $b_k(\gamma)$ 是连续相位 $e^{\mathrm i a\gamma\cos\theta}$ 的傅里叶系数。
+
+`ARGUED` 在给定的 $\gamma,\delta$ 下，余数 $r$ 的概率为 $\big|\sum_j b_{r+jN}(\gamma)e^{\mathrm i(r+jN)\delta}\big|^2$，其中 $j$ 遍历整数。这由有限格上的指数正交性得到，各项对固定 $\gamma$ 绝对收敛。对 $\delta$ 平均，所有不同 $j$ 间的交叉项为零。对频率再平均，用各项非负性求和，便有
+
+$$
+Q_r=\sum_{j\in\mathbb Z}p_{r+jN},\qquad p_k=\mathbb E|b_k(\gamma)|^2.
+$$
+
+令 $N=2B+1$，把余数报告成 $[-B,B]$ 内的代表元。所报分布在窗口内每处均至少为 $p_r$，在窗外为零。因此它与完整角模式分布的总变差距离恰为 $\sum_{|k|>B}p_k$。据[完整配对谱的窗口尾部](#reunion-route-rh-midpoint-mode-tail)，当 $0<2a<\log2$ 固定时，此距离渐近为 $2a\log B/(\pi^2 ZB)$。同一公式量化两个测量的总体分布差。若每次固定同一采样方位，则相干交叉项会保留。
