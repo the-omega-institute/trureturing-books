@@ -1,6 +1,6 @@
 # M.7 Shared Nyman kernel positivity and exact error energy {#sec-appm-nyman-kernel-positivity}
 
-The [spatial certificate](appendix-m-nyman-spatial-certificates.md) bounds shared error by an interval polytope or a panel trace. Keeping the same anchor midpoint, this section asks whether its worst energy can be computed exactly. The complete inverse-Gram kernel comparison covers $K=4,5,6$; the six-function case shows that entrywise coefficient positivity is only a sufficient condition.
+The [spatial certificate](appendix-m-nyman-spatial-certificates.md) bounds shared error by an interval polytope or a panel trace. Keeping the same anchor midpoint, this section asks whether its worst energy can be computed exactly. We compare the inverse-Gram kernels for $K=4,5,6,7$. The first three cases cover every Gram cutoff; the seven-function case treats only the first cutoff. The six-function case shows that entrywise coefficient positivity is only sufficient, while the seven-function case restores positive coefficients.
 
 Retain the spatial certificate's nonnegative polynomial width $D=(B^+-B^-)/2$, residue polynomial $V$ and Gram inverse $\mathsf J_M$ at $J=1$. Write $P_p(x)=1+x+\cdots+x^{p-1}$. This section contains **manual derivations, not separately checked in Lean**. It uses neither RH nor Dirichlet GRH nor zero simplicity.
 
@@ -419,3 +419,115 @@ $$
 $$
 
 The new exact maximum is approximately $0.74325071$, rounded to eight decimal places. Once $b_D^{(6)}$ is prepared, each Gram update needs one rational quadratic form; increasing Laplace precision still requires recomputing the midpoint and solve energy. This is the maximum over the enclosing set, of which the actual error is one member; it does not supply an independent RH proof. The three-dimensional $31$- and $38$-comparison tables retain their $K=4$ scope.
+
+## M.7.4 Canceling the period-420 factor at the six-dimensional first cutoff {#sec-appm-nyman-k7-kernel}
+
+Adding the seventh function raises the residue period from $60$ to $420$, but the shared error does not require a kernel of degree above four hundred. Cancel the positive factor common to every component first: the remaining kernel has degree sixteen in each variable. All its monomial coefficients are positive, so increasing dimension need not make the coefficient test harder. This subsection remains a **manual derivation, not separately checked in Lean**, restricted to $K=M=7$.
+
+Define the six-dimensional residue vector, first Gram matrix and its inverse:
+
+$$
+\begin{aligned}
+v_j^{(7)}&=\left(\frac{j\bmod k}{k}\right)_{k=2}^7,&
+A_7^{(7)}&=\sum_{j=1}^{6}\frac{v_j^{(7)}(v_j^{(7)})^{\top}}{j(j+1)},&
+\mathsf J_7^{(7)}&=(A_7^{(7)})^{-1},\\
+V_7(x)&=\sum_{j=1}^{420}v_j^{(7)}x^{j-1}.
+\end{aligned}
+$$
+
+The vectors $v_1^{(7)},\ldots,v_6^{(7)}$ are linearly independent. Indeed, if their linear combination with coefficients $c_j$ vanishes, the $k=7$ coordinate first gives $\sum_{j=1}^6jc_j=0$. Subtracting each remaining coordinate equation multiplied by $k$ yields $\sum_j\lfloor j/k\rfloor c_j=0$. Taking $k=6,5,\ldots,2$ successively gives $c_6=\cdots=c_2=0$, and finally $c_1=0$. Thus $A_7^{(7)}$ is positive definite.
+
+Retain $P_k(x)=\sum_{r=0}^{k-1}x^r$ and put
+
+$$
+\begin{aligned}
+R_k(x)&=\sum_{r=1}^{k-1}\frac r k x^{r-1},&
+S_7(x)&=P_3(x)P_4(x)P_5(x)(1-x+x^2)P_7(x),\\
+g_7(x)&=\frac{P_{420}(x)}{S_7(x)},&
+Q_{7,k}(x)&=R_k(x)\frac{S_7(x)}{P_k(x)}\quad(2\le k\le7),\\
+Q_7(x)&=U_7a_{16}(x),&
+a_{16}(x)&=(1,x,\ldots,x^{16})^{\top}.
+\end{aligned}
+$$
+
+The polynomial $S_7$ is the monic least common multiple of $P_2,\ldots,P_7$: $P_2$ divides $P_4$, $P_6=P_3P_2(1-x+x^2)$, and the five displayed factors of $S_7$ are pairwise coprime. Each divides $P_{420}$, so $g_7$ is a polynomial of degree $402$. Every $P_k$ is positive on $[0,1]$, and $1-x+x^2\ge3/4$, hence $g_7>0$. For each $k$, summing one residue period of length $k$ and multiplying by $1+x^k+\cdots+x^{420-k}$ gives the exact identity
+
+$$
+V_{7,k}(x)=R_k(x)\frac{P_{420}(x)}{P_k(x)}
+          =g_7(x)Q_{7,k}(x).
+$$
+
+Each $Q_{7,k}$ has degree $16$, so these definitions uniquely determine the rational matrix $U_7$ with six rows and seventeen columns. Multiplication by the six-term Gram sum verifies the inverse below. Expanding the coefficients of $Q_{7,k}=R_kS_7/P_k$ then gives the kernel's row minima:
+
+$$
+\begin{aligned}
+50\mathsf J_7^{(7)}&=\begin{pmatrix}
+700&-100&-500&200&-400&245\\
+-100&1000&-400&100&-800&210\\
+-500&-400&2000&-1100&800&-910\\
+200&100&-1100&2600&-1700&35\\
+-400&-800&800&-1700&4600&-2520\\
+245&210&-910&35&-2520&3381
+\end{pmatrix},\\
+C_7&=U_7^{\top}\mathsf J_7^{(7)}U_7,&
+\left(\min_{0\le j\le16}(C_7)_{ij}\right)_{i=0}^{16}
+ &=\frac1{10}(1,39,80,120,160,180,193,179,171,129,93,50,27,11,9,1,7)^{\top}.
+\end{aligned}
+$$
+
+This is a rational certificate for all $289$ coefficients: each is at least $1/10$, while $(C_7)_{00}=2$ and $(C_7)_{10}=(C_7)_{01}=4$. Consequently
+
+$$
+\begin{aligned}
+Q_7(x)^{\top}\mathsf J_7^{(7)}Q_7(y)
+ &=\sum_{i,j=0}^{16}(C_7)_{ij}x^iy^j\ge2,\\
+V_7(x)^{\top}\mathsf J_7^{(7)}V_7(y)
+ &\ge2g_7(x)g_7(y)>0\quad(0\le x,y\le1).
+\end{aligned}
+$$
+
+Equality in the first line holds exactly at $x=y=0$. The constant $2$ is the sharp lower bound for the normalized kernel; no such uniform bound is asserted here for the original kernel.
+
+**One common sign function gives the exact maximum over the shared set.** Let $D:[0,1]\to[0,\infty)$ be integrable, and let $\xi$ be real and measurable with $|\xi|\le1$ almost everywhere. Write
+
+$$
+\begin{aligned}
+\mathcal C_D^{(7)}&=\left\{\int_0^1DV_7\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\},&
+b_D^{(7)}&=\int_0^1DV_7\,dx,\\
+\mu_i&=\int_0^1Dg_7x^i\xi\,dx,&
+\tau_i&=\int_0^1Dg_7x^i\,dx\quad(0\le i\le16).
+\end{aligned}
+$$
+
+Polynomials are bounded on the compact interval, so all these integrals are finite. For any $e\in\mathcal C_D^{(7)}$, one has $e=U_7\mu$, $b_D^{(7)}=U_7\tau$ and $|\mu_i|\le\tau_i$. Each $\tau_i\tau_j-\mu_i\mu_j\ge0$, so subtracting term by term gives
+
+$$
+\begin{aligned}
+(b_D^{(7)})^{\top}\mathsf J_7^{(7)}b_D^{(7)}
+ -e^{\top}\mathsf J_7^{(7)}e
+ &=\sum_{i,j=0}^{16}(C_7)_{ij}(\tau_i\tau_j-\mu_i\mu_j)\\
+ &\ge2(\tau_0^2-\mu_0^2)\ge0,\\
+\max_{e\in\mathcal C_D^{(7)}}e^{\top}\mathsf J_7^{(7)}e
+ &=(b_D^{(7)})^{\top}\mathsf J_7^{(7)}b_D^{(7)}.
+\end{aligned}
+$$
+
+Taking $\xi\equiv\pm1$ attains the maximum. If $D$ is not zero almost everywhere, then $\tau_0>0$, and equality forces $|\mu_0|=\tau_0$. Apply the zero-integral criterion to the nonnegative function $Dg_7(1-\xi)$ or $Dg_7(1+\xi)$: the function $\xi$ must have one constant sign almost everywhere for the measure $D(x)\,dx$. Each $V_{7,k}$ has a positive constant term and nonnegative coefficients, so every coordinate of $b_D^{(7)}$ is positive. The maximizing vectors are exactly the two distinct vectors $\pm b_D^{(7)}$. If $D=0$ almost everywhere, the shared set consists only of zero. The proof uses one common $\xi$ throughout; it never treats the moment signs as independently attainable.
+
+**A positive kernel need not give a small error.** The coarsest Laplace width for period $420$ and its constant-sign vector are
+
+$$
+\begin{aligned}
+D_0^{(7)}(x)&=\frac{420-2x-\sum_{r=2}^{419}x^r}{1680},\\
+b_{D_0^{(7)}}^{(7)}&=\frac1{1680}\sum_{j=1}^{420}v_j^{(7)}
+ \left(\frac{420}{j}-\frac2{j+1}-\sum_{r=2}^{419}\frac1{j+r}\right),\\
+\frac{27798}{10000}
+ &<(b_{D_0^{(7)}}^{(7)})^{\top}\mathsf J_7^{(7)}b_{D_0^{(7)}}^{(7)}
+ <\frac{27799}{10000}.
+\end{aligned}
+$$
+
+The width is nonnegative because $2x+\sum_{r=2}^{419}x^r\le420$ for $0\le x\le1$. Direct termwise integration gives the displayed rational value, whose energy rounds to $2.77988679$ at eight decimal places and exceeds $1$. This is the worst energy of the whole coarse enclosure, not the actual anchor error or residual distance, and it supplies no independent RH proof. Different periods and widths cannot support a claim of an improved budget.
+
+This subsection proves no kernel positivity for $M>7$ or the limiting inverse. Positive semidefinite inverse order does not preserve off-diagonal coefficient signs. An extension from the first cutoff to every cutoff still needs a separate finite-endpoint and Gram-tail certificate, or a genuine kernel counterexample.
