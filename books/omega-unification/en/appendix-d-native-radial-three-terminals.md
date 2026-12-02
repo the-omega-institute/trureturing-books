@@ -142,7 +142,19 @@ $$
 \end{aligned}
 $$
 
-Add seven times the lower left inequality to the upper left, and ten times the lower right to the upper right. This gives $q\ge1/60+a/12$ and $q\le167/3600-29b/108$. Each pair has $T$-connection probability $1/25$, so all three terminals belong to one component of the subgraph of edges with $x-z>0$. Give every vertex the same ray, select the equality term on every such edge, and select the same-coset term of weight $z=x>0$ on every remaining edge. This expansion term has positive weight, so $a>0$, giving the strict lower bound. [Derivation of the four linear constraints](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351862019)
+Add seven times the lower left inequality to the upper left, and ten times the lower right to the upper right. This gives $q\ge1/60+a/12$ and $q\le167/3600-29b/108$. [Derivation of the four linear constraints](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7351862019)
+
+The number $N$ of vertices gives an explicit gap above the lower endpoint. Divide each edge by $x_e>0$ and draw an independent uniform number on $[0,1]$ for each edge. Given the ray assignment, include an edge in $T$ exactly when its endpoints agree and its number is less than $1-z_e/x_e$. This samples the conditional law in the expansion above. Assigning every vertex the same ray and reusing the numbers retains every edge selected under the original assignment. Under this constant assignment, the probabilities of connecting $A$ to $B$ and $B$ to $C$ are therefore each at least $1/25$. Both events are increasing in the independent edge indicators, so their intersection has probability at least $1/625$. Positive correlation follows by induction on the edges. Conditioning on an edge of inclusion probability $p$ gives a covariance of conditional means equal to $p(1-p)(f_1-f_0)(g_1-g_0)\ge0$. Every normalized assignment has weight at most one, and the twelve constant assignments each have weight one. Thus $a\ge12^{1-N}/625$, giving
+$$
+q\ge\frac1{60}+\frac{1}{625\cdot12^N}.
+$$
+Any sequence of graphs approaching $1/60$ must have its vertex count tend to infinity.
+
+The same split also excludes weaker hidden arms. When the second terminal lies in the third coset, $X+Z-2Y\ge0$ gives $p_3/288+p_5/864-2p_6/384\ge0$, or $3-30a-25b-60q\ge0$. Let $c$ be the probability that exactly two terminals share a coset and that this pair is connected. Counting the three possible connections gives $3a+b+c=3/25$. The probability of complete ray agreement therefore satisfies
+$$
+p_1=a+b/4+q/6\le 9/200-b/8-11c/36\le9/200.
+$$
+A bare star with three $(6,1,1)$ arms already has $p_1=227/4913>9/200$. Terminal edges can only maintain or increase this probability, so these arms cannot fit the tables either. [Vertex count and the exclusion of strong arms](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7352876909)
 
 ::: {.problem #prob-ou-native-radial-three-terminal-extrema title="Sharp Bounds over All Graphs with Three Prescribed Pair Tables"}
 What are the infimum and supremum of $q$ over finite field-free radial-cone graphs with these three joint tables? In particular, can a four-vertex graph with three nonconstant hidden arms and three terminal edges lower the triangle reading?
