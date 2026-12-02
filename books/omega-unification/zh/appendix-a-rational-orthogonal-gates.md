@@ -497,6 +497,19 @@ $$
 
 每个原生门是旋子球面的等距映射，故制备误差在末态仍给出半径 $\alpha$ 的球冠。把末态绕垂直于针的轴转动，旋子角位移 $\alpha$ 可在任一指定大圆方向产生针的 $2\alpha$ 角位移。连续改变转角给出整个球冠，再用针的标定误差和读数误差沿同一大圆延伸。因此每门可报告的记录集合恰为以标称方向为中心、半径 $\min(\pi,2\alpha+\beta+\eta)$ 的球冠。在所给阈值处，最近两门的大圆中点同时可达。这一解码实验假设输入作用来自已知的单门字典。由一个末方向辨识该地址之后，中间路径与计时仍需要自己的观测。
 
+<a id="native-pulse-allocation-quadratures"></a>
+
+**标量总相位相同，能否测出大壮门的两段分别加了多少相位？** `MODEL` 取原生门 $G(q)=a q\bar b$，地址为 $210$，其中 $b=(1+i-j-k)/2$。在任意单位旋子 $q$ 上，$G^2(q)$ 等于地址 $143$ 的单门输出。把右乘钟脉冲写为 $E(s)=\exp(is)$，$s$ 为四元数指数中的角。固定同一条记录的总相位 $\Theta$，在第一门后施加 $\alpha$、第二门后施加 $\Theta-\alpha$。成对制备参考臂，沿用同一输入与同一总相位，分别施加 $s,\Theta-s$，允许校准的有符号脉冲。每种设定用重复制备估计有符号旋子比较 $\kappa=(1+p\cdot q')/2$。仅累加标量相位的探测器总读到 $\exp(i\Theta)$。
+
+`ARGUED` 令 $n=bi\bar b=-j$。以 $G^2(q)$ 提出共同左因子后，待测输出与参考输出分别为 $U(\alpha)$ 与 $U(s)$，其中
+$$
+U(z)=\exp(nz)\exp(i(\Theta-z)),\qquad
+U(\alpha)\cdot U(s)=\cos^2(\alpha-s).
+$$
+这是因为 $1,i,n,ni$ 两两正交且范数均为一，两因子各贡献一个余弦。全部在末端施加、均分于两门之后、全部在两门之间施加，对应 $s=0,\Theta/2,\Theta$。前后两种的内积为 $\cos^2\Theta$，它们各自与均分方式的内积为 $\cos^2(\Theta/2)$。
+
+因此，以 $s=0$ 和 $s=\pi/4$ 各测一次参考比较，有 $4\kappa_0-3=\cos(2\alpha)$ 与 $4\kappa_{\pi/4}-3=\sin(2\alpha)$。这两个分量恢复 $\alpha\bmod\pi$，再由总和确定第二段相位的同余类。把 $\alpha$ 加上 $\pi$ 并把第二段减去 $\pi$ 会使两个指数因子同时变号，故连完整有符号输出也保留这一歧义。`CERT` 取 $\Theta=\pi$、$\alpha=\pi/6$ 或 $5\pi/6$。两者对末端参考的内积都是 $3/4$，而第二个参考的 $4\kappa_{\pi/4}-3$ 分别为 $+\sqrt3/2$ 与 $-\sqrt3/2$。若每条记录先抽取 $\alpha$，这两种设定的平均读数只给出 $\mathbb E e^{2i\alpha}$ 的实、虚部。若 $\alpha=g\gamma t$ 并等权抽取正负纵标，正弦平均为零。固定符号的参考相位可在逐条标记或锁定纵标的记录上分辨上述方向。
+
 两条路线到达同一射影端点时，一次途中测量仍可能辨出转角。[快门误差与各探针轴的弦距](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe)。
 
 <a id="sec-ou-four-projective-gate-readings"></a>[利用四项标量读数辨认门作用](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-four-projective-continuation-readings)。
