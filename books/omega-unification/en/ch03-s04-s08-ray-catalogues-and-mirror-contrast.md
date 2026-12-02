@@ -917,6 +917,23 @@ $$
 $$
 are normalized and nonnegative since $2\sum_k|b_k|\le4\varepsilon(3N^2+2)\le1$. Cosine orthogonality gives their moments $\pm b_k$. Summing the second differences against the triangular weights recovers $D_j$, so their return probabilities differ from the uniform law by exactly $\pm d_j$ at every order. The uniform readings fit both, whereas their $N$th moments are $\pm(2N^2+1)\varepsilon$. This lower bound concerns uncertainty over arbitrary even phase laws. For a specified zero catalogue its moment can also be calculated from its weights.
 
+<a id="mirror-singlet-fejer-prime-scaling"></a>
+
+**What happens to the prime-power corners when the per-call delay shrinks as the spin order grows?** `ARGUED` First keep the order $N\ge1$ fixed. Use the [frozen critical-line theorem](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18) and the centered width-one signed spectrum $M=F_1$, with total pair weight $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ counted with multiplicity. The right-minus-left slope jump of the singlet return at $s=(a/b)\log p$, with $p$ prime and $a,b$ coprime positive integers, is
+$$
+ J_N(s)=\frac{2b\log p}{(N+1)^2Z}
+ \sum_{\ell=1}^{\lfloor N/b\rfloor}\ell(N+1-b\ell)p^{-a\ell/2}.
+$$
+Indeed only harmonic orders $k=b\ell$ meet prime powers there. Every term is positive and this list exhausts the positive-delay jumps. The first is at $s=(\log2)/N$ with height $2N\log2/((N+1)^2 Z\sqrt2)$. [Singlet spectral weights](#mirror-singlet-fejer-harmonic-difference) · [Full-spectrum prime jumps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+Now hold $x=(N+1)s>0$ fixed as $N$ grows. Continuity of $M$ lets the normalized Fejér weights converge as a Riemann sum, giving
+$$
+ H(x)=\lim_{N\to\infty}P_N(x/(N+1))
+ =2\int_0^1(1-u)M(xu)\,du
+ =\frac{2}{x^2}\int_0^x(x-t)M(t)\,dt.
+$$
+Thus $(x^2H)''=2M$ and $H$ has two continuous derivatives on positive delays. At $x=\log n$ for a prime power $n$, the one-sided third derivatives of $H$ differ by $2\Lambda(n)/(Z\sqrt n\,(\log n)^2)$, right minus left. This follows by differentiating $x^2H$ on each open side and using continuity of the lower derivatives. The finite-order first corner occurs at $x=(1+1/N)\log2$ and its first-derivative jump in the $x$ coordinate is $2N\log2/((N+1)^3 Z\sqrt2)$. The limiting third-derivative reading follows from the integrated formula. For a finite zero catalogue the same integral is smooth on $x>0$.
+
 <a id="mirror-native-third-turn-order-reference"></a>
 
 **When does the endpoint reveal that two native gates were concatenated in reverse order?** `MODEL` Choose two distinct body-diagonal lines on one hand and a third-turn about each. Denote the unit rotors by $A,B$ and compare the algebraic products $AB,BA$ on this one-qubit factor. Applying $B$ before $A$ gives $AB$. In a fixed Pauli basis the normalized Choi overlap equals the real inner product of the two quaternion representatives, with sign convention irrelevant to its absolute value.
