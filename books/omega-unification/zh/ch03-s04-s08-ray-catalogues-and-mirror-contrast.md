@@ -774,14 +774,7 @@ $$
 - <a id="mirror-hexagram-controlled-spin-lifts-common-reversal"></a> [两遍指针测量已经识别十二类，如何进一步辨认两个接点同时反向的两条路线？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-controlled-spin-lifts-common-reversal)
 - <a id="mirror-hexagram-only-rejection-recovers-zero-clock"></a> [两遍读头若只登记“拒收”，还能查出零点钟的谱吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-only-rejection-recovers-zero-clock)
 
-<a id="mirror-hexagram-rejected-fraction-small-gain"></a>
-
-**[双遍端点读头](#mirror-hexagram-two-quarter-pulse-rh-noise)在小增益下很少出错。只看出错的尝试，全谱零点钟和有限零点表给出的拒收比例相同吗？** `MODEL` 令 $N$ 为报出任一邻类的概率，$R$ 为拒收概率，记 $D(g)=1-F(g)$。由四个读出口的概率有 $N=D(g)/4$ 和 $R=[2D(g)+D(2g)]/8$。在 $D(g)>0$ 时，出错样本中被拒收的份额为
-$$
-\frac{R}{R+N}=\frac{2+r}{4+r},\qquad r=\frac{D(2g)}{D(g)} .
-$$
-
-`ARGUED` 对任何对称的相位抽样，$1-\cos(2x)=2(1-\cos x)(1+\cos x)$ 给出 $0\le r<4$。严格上界来自 $D(g)>0$：在有正贡献的样本上 $\cos x<1$。对于固定的有限零点表，二阶矩 $V>0$，故 $D(g)=Vg^2/2+O(g^4)$，增益趋零时拒收份额趋于 $3/4$。对于完整泊松配对谱，小增益尖点给出 $D(g)\sim c_\eta |g|\log(1/|g|)$，故 $r\to2$，同一拒收份额趋于 $2/3$。两类钟的总错误率都趋于零，但从错误样本内部仍可读出截断与全谱的差别。
+- <a id="mirror-hexagram-rejected-fraction-small-gain"></a> [双遍端点读头在小增益下很少出错。只看出错的尝试，全谱零点钟和有限零点表给出的拒收比例相同吗？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-rejected-fraction-small-gain)
 
 - <a id="mirror-arc-rational-clock-dispersion"></a> [有理极小圆弧分配在每个时刻都满足平方和一。走完整条路后，两项平均读数在什么条件下仍满足同一个等式？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-rational-clock-dispersion)
 - <a id="mirror-arc-four-rates-endpoint-clock-match"></a> [同一条导轨、同一实验室总时长、同一终点固有时，能由两套完全不同的有理速率实现吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-four-rates-endpoint-clock-match)
@@ -795,19 +788,7 @@ $$
 - <a id="mirror-arc-finite-gain-flat-clock-alias"></a> [对两步计时的差值 $D$，在若干个增益上都几乎观测不到暗端口，能给 $|D|$ 一个绝对上界吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-finite-gain-flat-clock-alias)
 - <a id="mirror-arc-minimum-native-clock-comparison-bank"></a> [六十四门的同拍等时条件给出了所有边的形式。究竟需要测多少个两步钟差？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-minimum-native-clock-comparison-bank)
 
-<a id="mirror-hexagram-moving-zero-cutoff-crossover"></a>
-
-**[有限表和全谱的拒收比例](#mirror-hexagram-rejected-fraction-small-gain)之间，若逐步增高零点表，能否得到一个可计算的过渡？** `MODEL` 正负纵坐标保留到高度 $H$ 并以总质量 $Z_H$ 归一化，固定泊松宽度 $\eta>0$。令 $g\downarrow0$，同时 $gH\to a$，其中 $0<a<\infty$。比较 $g$ 与 $2g$ 时使用同一张表。定义
-$$
-J(a)=\int_0^a\frac{1-\cos u}{u^2}\,du .
-$$
-
-`ARGUED` 配对后，$D_H(g)=1-F_{\eta,H}(g)$ 为 $2\eta/Z_H$ 乘上正纵坐标的和 $\sum_{\gamma\le H}(1-\cos(g\gamma))/(\eta^2+\gamma^2)$。黎曼–冯·曼戈尔特计数的主项是 $T\log T/(2\pi)$。把 $u=g\gamma$ 限在 $[\epsilon,a]$ 内，缩放后的计数测度 $g\,dN(u/g)/\log(1/g)$ 弱趋于 $du/(2\pi)$。靠近原点的剩余项由 $1-\cos(g\gamma)\le g^2\gamma^2/2$ 控制，对 $g\log(1/g)$ 归一后其上极限为 $O(\epsilon)$。先令 $g$ 趋零，再令 $\epsilon$ 趋零，并用 $Z_H\to Z$，得
-$$
-\frac{D_H(g)}{g\log(1/g)}\ \longrightarrow\ \frac{\eta}{\pi Z}J(a),\qquad
-\frac{D_H(2g)}{D_H(g)}\ \longrightarrow\ r(a)=\frac{2J(2a)}{J(a)} .
-$$
-于是错读中被拒收的份额趋于 $(2+r(a))/(4+r(a))$。当 $a\downarrow0$，有 $J(a)\sim a/2$，份额趋于 $3/4$；当 $a\to\infty$，因 $J(\infty)=\pi/2$，份额趋于 $2/3$。每个有限 $a>0$ 都给出严格介于两者之间的份额。
+- <a id="mirror-hexagram-moving-zero-cutoff-crossover"></a> [有限表和全谱的拒收比例之间，若逐步增高零点表，能否得到一个可计算的过渡？](ch03-s04-s08-s03-joint-probes-and-first-equator-pulses.md#joint-probe-moving-zero-cutoff-crossover)
 
 - <a id="mirror-arc-native-address-clock-ranks"></a> [端点钟的 $528$ 项比较把走同一条边的不同门地址合在一起。若每个地址自带一只钟，需要多少比较？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-native-address-clock-ranks)
 - <a id="mirror-arc-bounded-switch-clock-moments"></a> [若事先知道一拍最多换速 $s$ 次，有限个矩能否辨认路径上的全部变速时刻？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-bounded-switch-clock-moments)
@@ -941,6 +922,18 @@ $$
 `ARGUED` 将中途测量保留在辅助寄存器中，末端再读。经过 $k$ 次后振幅的方位傅里叶次数至多为 $k$，输出密度矩阵至多为 $2k$。当 $k<r$ 时，两种方位平均对这些谐波全都相同。在 $k=r$ 时，分辨信息只来自正负 $2r$ 阶，分别由振幅中全取升算符或全取降算符的极端历史配对产生。把这两条历史各自的公共系数 $(-i)^r2^{-r/2}$ 提出，剩余向量记为 $u_+,u_-$。它们的模方分别至多为第一次输入处两种相反极化的概率，因为后续算符与控制均不增加范数。于是输出差为 $2^{-r}(|u_+\rangle\langle u_-|+|u_-\rangle\langle u_+|)$，迹距离至多为 $2^{-r-1}$。
 
 以 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 开始，相邻两次输运之间翻转比特。这样两条极端历史的模都为 $1/\sqrt2$，末端正交，达到上界。等先验最佳正确率是 $1/2+2^{-r-2}$。对四个赫维茨中点，两次输运加一次中途翻转就有 $9/16$ 的正确率，可与两枚并行指针的结果直接比较。
+
+<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
+
+[三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+
+<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
+
+[由掠射回波直接测量整个壳层的体积](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+
+<a id="mirror-arc-shell-volume-and-local-noise"></a>
+
+[计时误差对体积和局部尺规的影响](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 

@@ -982,4 +982,4 @@ With an unknown preparation phase, whether a known gate preserves the clock equi
 
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns}
 
-[Read the correlated-turn timing derivation](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details).
+On the short-arc branch $0<a<\pi/4$, a zero-mean turn cosine with positive variance forces strictly positive mean excess per pair. Its second moment gives sharp lower and upper bounds. [Read the correlated-turn timing derivation](appendix-a-two-shape-tangent-clocks.md#ou-isotropic-correlated-turns-details).
