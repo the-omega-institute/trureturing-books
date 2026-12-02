@@ -137,3 +137,172 @@ A shared admissible continuation multiplies the signed open transports by the sa
 ~~~sh
 python3 books/omega-unification/replay/waist-pinned-clock-fibre.py
 ~~~
+
+## Route-dependent right turns can restore signed transport {#ou-waist-right-loop-correction}
+
+The pinned waist routes admit continuations chosen separately for their arrival directions. Both continuations can consist entirely of acute arcs with right joins, return to the common endpoint, add equal physical lengths, and bring the signed transports into agreement. The fixed-start terminal clock still has its common value. At $z=11/24$ there are exact rational continuations for both mountings. The construction imposes a right join at the original arrival and at every new internal vertex. [Equal-length registered correction](appendix-a-waist-rational-closure.md#ou-waist-rational-equal-length-closure)
+
+Use the unit-direction sphere of the round waist. In an oriented orthonormal frame at the endpoint $D=e_0$, choose two acute angles $a,b$ and set
+
+$$
+Y=\cos a\,D+\sin a\,e_1,\quad T=-\sin a\,D+\cos a\,e_1,\quad
+Z=\cos b\,Y+\sin b\,e_2,\quad W=\cos c\,Z-\sin c\,T,\quad
+\tan c=\frac{\tan a}{\cos b}.
+$$
+
+The loop $D\to Y\to Z\to W\to D$ has right joins at $Y,Z,W$. At $Y$ the continuation is along $e_2$, perpendicular to the arrival tangent $T$. At $Z$, $T$ is perpendicular to the plane of $Y,e_2$. At $W$ the right join follows from $D\cdot Z=(D\cdot W)(Z\cdot W)$. Put $R=D\cdot W=\sqrt{\cos^2b+\sin^2a\sin^2b}$. Its fourth side length is $\arcsin(\cos a\sin b)$. The interior angle at $D$ is $\pi/2+E$, with
+
+$$
+\tan E=\sin a\tan b,\qquad \cos E=\frac{\cos b}{R},
+\qquad \sin E=\frac{\sin a\sin b}{R}.
+$$
+
+Indeed the projection of $W$ onto the tangent plane has coordinates proportional to $(-\sin a\sin b,\cos b)$. The quadrilateral is simple and convex. In the gnomonic projection at $D$, $Y$ is on the positive horizontal axis, $Z$ lies directly above $Y$, and $W$ lies strictly to their left with negative horizontal and positive vertical coordinates. The area on the unit sphere equals $E$ by the angle excess. Its signed spin phase is $E/2$. Reflection in the plane of $D,e_1$ reverses this phase while preserving every side length. [Signed waist transport](#ou-waist-pinned-spin-gap)
+
+Choose $e_1$ for each route perpendicular to that route's arrival tangent. The two loops can use the same side angles and opposite orientations. If the original signed phase difference is $\psi$, use $m$ rounds of loops, with $E=|\psi|/m$ and the correcting signs. In the based frame at $D$ the loops and the relative spin act about the same waist axis, so the new phase difference is exactly zero. Taking $a=b$ realizes arbitrarily small prescribed $E$ because $\sin a\tan a$ increases from zero to infinity. For each new round rotate its first direction to make a right join with the previous arrival. A sufficiently large $m$ keeps every loop inside an arbitrarily small geodesic cap around $D$. A cap contained in $A\cdot U>0$ keeps the fixed-start clock defined. Both suffixes have the same total physical length and end at $D$.
+
+At the pinned point $z=11/24$, compare the three-leg phase of tangent $74/3101$ to the one-turn mounting of tangent $-1/14$. Their relative phase has tangent $21/220$. Use one loop per route, with
+
+$$
+(\cos a,\sin a)=(323,36)/325,\quad
+(\cos b,\sin b)=(528,455)/697,\quad
+(\cos c,\sin c)=(836,123)/845 .
+$$
+
+The two opposite loop phases have tangents $\pm1/21$. The four successive side cosines are $323/325,528/697,836/845,156/205$. All arrival directions at the pinned point have rational unit coordinates, so the frames $(D,e_1,D\times e_1)$ and both mounted loops are rational. Every loop point stays within the cap of cosine $\cos a\cos b=10032/13325$. Since $H=748/1025$ and $H^2+(\cos a\cos b)^2-1=705663/7102225>0$, this cap lies within the clock domain. Add the negative loop phase to the three-leg path and the positive one to the one-turn path. The resulting common signed phase has tangent $-7/295$. Each original phase and correction has absolute value below $\pi/4$, so equality of these final tangents gives equality of the signed lifts. Each added arc stays on the actual waist and each added join is right.
+
+For a rational quadrilateral of this construction, $\cos E=\cos b/(D\cdot W)$ and the signed $\sin E=\det[D,Y,Z]/(D\cdot W)$ are rational. At both pinned mountings the unit complex relative phase has denominator divisible by $13$ exactly once, with primitive numerators. The two denominators are $43537$ for tangent $-2065/43488$ and $221$ for tangent $21/220$. Above $13=(3+2i)(3-2i)$ the Gaussian valuations of either phase are $+1$ and $-1$ in some order, since the numerator norm contains $13^2$ and the two primes cannot both divide a primitive numerator. Thus neither phase is an $m$-th power in $\mathbb Q(i)$ for $m\ge2$. Repeating identical congruent rational loop pairs gives such a power.
+
+The same-side case is equivalent to positive rational rank of a specific elliptic curve. Put $v=2065/43488$. The angle equations for a rational Lambert loop are $s^2+c^2=1$ and $r^2=s^2+v^2$, with $s,c,r\in\mathbb Q_{>0}$. Here $s=\sin a$, $c=\cos a$, and the second side has sine $v/r$ and cosine $s/r$. The incoming rational unit direction and the right initial join make the first local unit axes rational, so these equations are necessary for any rational single loop of the stated form. Set $x=v^2/s^2$. Then $x,x+1,x-v^2$ are all rational squares and $x>v^2$. Conversely these square conditions recover $s=v/\sqrt{x}$, $c=\sqrt{x-v^2}/\sqrt{x}$ and $r=s\sqrt{x+1}$. For
+
+$$
+\mathcal E_v:\qquad y^2=x(x+1)(x-v^2),
+$$
+
+the three-square condition says the point is twice a rational point. One direction follows by evaluating $f(X)-L(X)^2=(X-u)^2(X-x)$ at the three roots of $f$, where $L$ is the tangent at the point being doubled. For the converse put $r_i^2=x-e_i$ for the three roots $e_i$ and choose the signs with $r_1r_2r_3=-y$. Set $u=x+\sum_{i<j}r_ir_j$ and $L(X)=-y-(\sum_i r_i)(X-x)$. Evaluation at the three roots proves the same cubic identity and gives the rational half $(u,L(u))$.
+
+The integral model has roots $0,-43488^2,2065^2$. It has good reduction and respectively $16,24$ points over $\mathbb F_{11},\mathbb F_{23}$. Reduction bounds the rational torsion order by eight. The point $(v^2,0)$ has a rational half because $v^2$ and $1+v^2$ are squares, so the torsion group is $\mathbb Z/2\times\mathbb Z/4$. Its doubles are the identity and $(v^2,0)$. If the rank were positive, the doubles of a nontorsion point would be dense in the real identity circle. They would meet the open arc with $s$ close to $1/2$ and $x>v^2$. The cap condition holds there, since at $s=1/2$ its squared cosine is $(3/16)/(1/4+v^2)$ and adding $H^2$ gives more than one.
+
+In fact the rational rank is zero. Put $m=2065$, $n=43488$, $h=43537$, $A=n^2-m^2$, $B=-n^2m^2$. The companion of the integral model $y^2=x(x^2+Ax+B)$ has coefficients $A'=-2A$, $B'=A^2-4B=h^4$. In the two-isogeny descent the square class of $x$ in either curve must be represented by a signed squarefree $d$ dividing the corresponding constant coefficient. For primes outside that coefficient this follows from the parity of the valuation in the cubic. On the companion $x\ge0$ because its quadratic factor has negative discriminant. A nonzero $x$ in class $d$ gives coprime integers $U,V$ and an integer $J$ with
+
+$$
+J^2=dU^4+AU^2V^2+(B/d)V^4
+$$
+
+using the respective coefficients. This follows by substituting $x=d(U/V)^2$ and dividing the curve equation by $(dU/V^3)^2$. The exceptional points at infinity and at $x=0$ give the identity and the class of the constant coefficient, respectively.
+
+The replay checks the quartic modulo $3^5,13^3,17^3,151^2,197^2$ on the original curve and modulo $2^8,5^3,7^3$ on the companion. For each modulus a primitive pair uses one of the charts $V=1$, or $U=1$ with $V$ divisible by the prime. Rescaling by a unit multiplies the right-hand side by a fourth power, so the charts cover all primitive pairs. The only classes left are $\{-4130,-1,1,4130\}$ on the original curve and $\{1\}$ on the companion. The original classes are attained because $(-n^2,0)$ supplies $-1$ and $(m(m+h),mh(m+h))$ supplies $4130$ via $m(m+h)=4130\cdot151^2$. The descent maps are homomorphisms with kernels the incoming isogeny images. The trivial companion image implies that the outgoing isogeny is surjective on rational points, so the incoming image is $2\mathcal E_v(\mathbb Q)$. Therefore the quotient by doubles has order four, equal to the size of the rational two-torsion group, and the rank is zero. This excludes a nondegenerate same-side correction by a single congruent rational Lambert pair.
+
+The same-side mounting admits a correction with two different loop shapes on each arm. Keep the first loop with area tangent $21/220$ and add a second loop with
+
+$$
+(\cos a,\sin a)=(48807,16576)/51545,\qquad
+(\cos b,\sin b)=(1776,793)/1945.
+$$
+
+Its area tangent is $28/195$, so its spin phase has tangent $1/14$. The remaining side cosines are $146421/156221$ and $116624/126425$. They follow from the same formula for $c,R$, since $\sqrt{1+(28/195)^2}=197/195$. The cap cosine here is $86681232/100255025$ and again $H^2+(\cos a\cos b)^2>1$. Both loop shapes can be mounted successively in rational frames. The final edge sine of every loop is $\cos a\sin b$, hence rational, and its rational unit arrival tangent determines the next perpendicular direction. Give the first and second loops signs $-,+$ on the three-leg route and $+,-$ on the positive one-turn route. The final signed phase tangent is $1/21$ on both. Indeed
+
+$$
+\frac{43488-2065i}{43537}
+=\frac{220+21i}{221}\frac{195-28i}{197}
+$$
+
+splits the original relative phase into the first loop's area and the negative of the second's. All joins, cap bounds and final signed phase identities are checked on the actual rational coordinates by the replay.
+
+The same two shapes synchronize the entire five-path fibre at this pinned point. Use signs $+,+$ for the negative one-turn mountings, while keeping $-,+$ on the three-leg path and $+,-$ on the positive one-turn mountings. Write $\theta=\arctan(1/21)$ and $\xi=\arctan(1/14)$. The three starting phases are $2\theta-\xi,\xi,-\xi$. The table of signs sends all three to $\theta$. The replay uses both leg orders for each mounting. Each path receives the same two shape lengths in the same order, and every final signed spin and terminal clock agrees. Within a protocol that uses one common ordered list of loop shapes and chooses their orientations separately on each route, two loops are minimal. One shape would offer only two signed phase increments for three distinct starting phases.
+
+### The reset clock can also be matched by real right turns
+
+Use the unit-gain reset increment $-\log\cos\ell$ on each acute leg of angle $\ell$. For the quadrilateral above the product of the four side cosines is $(\cos a\cos b)^2$, because $\cos c\,\cos d=\cos a\cos b$ for fourth leg $d$. A pair of congruent loops with opposite orientations has identity signed transport, since both phases are about the same axis at $D$. Its reset increment is $-4\log(\cos a\cos b)$. The second loop can be mounted in a new frame with its first direction perpendicular to the first loop's arrival. Rotating that frame leaves all its side lengths and its oriented area the same.
+
+Fix a sufficiently small angular perimeter $P$ for each quadrilateral and vary its aspect ratio $k=b/a$ in $[1,3]$. The perimeter function has expansion
+
+$$
+a+b+\arctan(\tan a/\cos b)+\arcsin(\cos a\sin b)
+=2(1+k)a+O(a^3).
+$$
+
+Its derivative in $a$ at zero is uniformly positive in $k$, so there is a continuous family of shapes of perimeter $P$ with $a=P/[2(1+k)]+O(P^3)$. Their pairs of opposite loops have reset increments
+
+$$
+\mathcal R_k(P)=\frac{1+k^2}{2(1+k)^2}P^2+O(P^4).
+$$
+
+In particular $\mathcal R_3(P)-\mathcal R_1(P)=P^2/16+O(P^4)>0$. All members fit within an arbitrarily small cap as $P\to0$, uniformly in $k$.
+
+After first matching the signed transports, let the remaining reset difference be $G\ge0$ with the routes named accordingly. For this $P$, choose an integer $m$ with $m(\mathcal R_3-\mathcal R_1)\ge G$. Give the route with the larger reset $m$ pairs at $k=1$. Continuity gives a $k\in[1,3]$ whose $m$ pairs add precisely $\mathcal R_1m+G$ to the other route. Both add the same physical length $2m r_0P$ and return to $D$ with identity signed corrections. This keeps the matched signed transports and fixed-start terminal clocks equal and also matches the reset clocks. The same argument applies to all five pinned paths by choosing $m$ for the largest deficit and a separate aspect ratio for each path. The construction uses real side-angle controls.
+
+For rational four-edge loops with all three internal joins right, the reset overlap is always a rational square. In fact the diagonal joining the base to the opposite vertex has cosine equal to the product of the first two side cosines, and also to the product of the last two. At $z=11/24$, the ratio of the one-turn original reset overlap to the three-leg original reset overlap is
+
+$$
+\frac{H}{\cos\alpha\cos\beta\cos\gamma}
+=\frac{3757}{3325}=\frac{13\cdot17^2}{5^2\cdot7\cdot19}.
+$$
+
+Every finite concatenation of rational four-edge right-join loops multiplies each reset overlap by a rational square. The ratio above has odd valuation at $13$, so it cannot be made one by corrections from this class. The obstruction does not depend on the appended lengths, orientations or signed transports.
+
+A rational five-edge loop can change this valuation. Use the first two vertices $Y,Z$ of the construction above with half-angle tangents $1/6,1/7$, and set $U=\cos c\,Z-\sin c\,T$ with half-angle tangent $5/14$. The next right direction is $F=\sin b\,Y-\cos b\,e_2$. The projections of $D$ on $U,F$ are $168/185,49/185$, whose norm is $35/37$. Normalize this projection to obtain $V$. Then $D\to Y\to Z\to U\to V\to D$ has all four internal joins right. The join at $V$ follows from $D\cdot U=(D\cdot V)(U\cdot V)$. Its reset overlap is $4826304/7563725$ with valuation $-1$ at $13$. The vertices stay in the cap of cosine $168/185$, which is inside the pinned clock domain. Exact rational synchronization of length, signed transport and reset with return to $D$ remains open beyond the four-edge class.
+
+### Rational synchronization at a shared reflected endpoint
+
+Consider two equal-length paths $P_1,P_3$ from $A$ to $D$ on the waist. Let $v_1,v_3$ be their unit arrival tangents and $Jv=D\times v$. Take the orthogonal reflection $R$ fixing $D$ whose tangent action sends $v_3$ to $Jv_1$ or $-Jv_1$. Since the tangent reflection is symmetric, $v_3\cdot Rv_1=v_1\cdot Rv_3=0$. Append $R$ applied to the reverse of $P_3$ to $P_1$, and append $R$ applied to the reverse of $P_1$ to $P_3$. Both new joins are right, and every old right join in the reversed path is preserved. The common new endpoint is $R(A)$. The two paths have precisely the same multiset of side lengths, so they have equal total physical lengths and reset clocks. The added lengths also agree by the original equal-length premise.
+
+For the signed spin comparison, write $q_1,q_3$ for the shortest-arc products carrying $A$ to $D$. Let $s$ be either spin lift of the proper rotation $-R$. Reflection of an oriented minor arc conjugates its signed rotor by $s$, since the cross-product vector in the rotor is transformed by $-R$. Reversal inverts the signed rotor. The new products are therefore $s q_3^{-1}s^{-1}q_1$ and $s q_1^{-1}s^{-1}q_3$. The unit spin $q_1q_3^{-1}$ fixes $D$. Since $-R$ sends $D$ to $-D$, conjugation by $s$ inverts this relative spin. It follows directly that the new products are equal as signed unit quaternions.
+
+If $D,v_1,v_3$ are rational then so is $R$, using input frame $(D,v_3,Jv_3)$ and output frame $(D,\pm Jv_1,\pm v_1)$ with the same sign in the last two entries. At $z=11/24$ the arrival vectors are rational for both leg orders and both mountings. The exact replay chooses a sign of $R$ for each pair and checks that every appended vertex has overlap with $A$ above $1/2$. Positive minor-arc interpolation then keeps the fixed-start clock defined along the entire continuation. The resulting terminal value agrees because the endpoint agrees. The replay also compares the quaternion numerators directly, with identical edge-norm products on the two paths. Thus every one-turn mounting at the pinned point has a rational pairing with the three-leg route that matches physical length, signed transport, fixed-start terminal clock and reset clock at the shared reflected endpoint.
+
+The reflection is rational for every equal-length rational acute right-join pair with total angle $0<L<\pi$. To see why, let $d$ be the squared sine of the last edge angle for one path. Orthogonal rational projections give rational ratios of adjacent sines, so every $\tan(\theta_j/2)$ lies in $\sqrt d\,\mathbb Q$. The product $\prod_j(1+i\tan(\theta_j/2))$ has real part $r\in\mathbb Q$ and imaginary coefficient $\sqrt d\,f$ with $f\in\mathbb Q$. Both are nonzero because its phase is $L/2\in(0,\pi/2)$. Thus $\tan^2(L/2)=d(f/r)^2$. Equal $L$ gives the same square class for the squared arrival lengths of the two paths. In the tangent matrix $R|_{D^\perp}=\pm[(Jv_1)v_3^{\mathsf T}+v_1(Jv_3)^{\mathsf T}]$, the product of the two normalization denominators is rational. The entire matrix is therefore rational. An interval replay on $|z-11/24|\le 10^{-3}$ verifies that the same choice of reflection signs keeps every appended vertex above overlap $1/2$ in both orders and mountings. In particular the rational points accumulating at $11/24$ give infinitely many exact reflected-endpoint synchronizations. [Adjacent sine ratios and the angle sum](appendix-a-waist-rational-closure.md#ou-waist-rational-equal-length-closure)
+
+For the short-first negative mounting with $1-10^{-3}\le z<1$, both tangent reflection signs leave the clock domain. With the sign sending $v_3$ to $-Jv_1$, the replay bounds $A\cdot R(A)$ below $-0.20$. With the other sign it bounds $A\cdot R(X)$ below $-0.07$. These two signs exhaust the tangent-plane reflections that give the right seam. This interval contains infinitely many acute rational matches. Indeed the pinned real matching branch with fixed signs of its two square roots extends from $11/24$ to $1$, since $0<M<1$ along that interval and both square-root radicands are positive. Near $1$ the two comparison legs remain acute. The rational translates of the even multiples of the published infinite-order point are dense in that component.
+
+On the large branch with negative mounting, the exact admissibility criterion is $H\cot q>a\sin\beta$, where $q$ is the last comparison leg and $a=\cos\alpha$. In fact $A\cdot Jv_3=a\sin\beta$, $A\cdot Jv_1=-\sin p$. For the sign $R v_3=Jv_1$ one has
+
+$$
+A\cdot R(X)=H\cos q-a\sin\beta\sin q,\qquad
+A\cdot R(C)=H\cos\gamma+\sin\gamma\sin p.
+$$
+
+The large-branch inequality $\gamma-\omega>\max(p,q)$ above and $p>\beta$ give positivity at the other vertices. For the latter, $\cos\beta\cos(L-\beta)<H$ and $\beta<L/2$, while $\cos t\cos(L-t)$ increases for $t<L/2$. Now $B=\cos\beta\,C+\sin\beta\,Jv_3$ gives $A\cdot R(B)>0$, using $\sin\gamma>\sin q$ and $\sin(p-\beta)>0$. Also
+
+$$
+A\cdot R(A)=H^2+H\tan(\gamma-\omega)\sin p
+-a\sin\beta\cos p\sin q>0,
+$$
+
+since $H\tan(\gamma-\omega)>H\tan q=\cos p\sin q$ and $\sin p>a\sin\beta$. If the criterion fails, this sign loses positivity at $X$. With the opposite sign, $A\cdot R(C)=H\cos\gamma-\sin p\sin\gamma<0$ because $H\cot\gamma<H\cot q\le a\sin\beta<\sin p$. Hence neither reflection is admissible. For the short-first order $q=(L+\arccos M)/2$ increases strictly and $H$ decreases strictly throughout the large branch. The criterion changes sign exactly once, at a value of $z$ in $(0.829820,0.829821)$ certified by the replay, and permits precisely the points below that cutoff on the large branch.
+
+Every other mounting admits the reflected reverse. On the large branch the long-first negative mounting has $q<\pi/4$. For $z\le4/5$ this follows from $\tan(L/2)\le (39/377+4/5)/(1-(39/377)(4/5))<1$. For $z\ge4/5$ one has $M(z)\le M(4/5)<1/\sqrt2$, so $q=(L-\arccos M)/2<S/2+\pi/8<\pi/4$. Together with $H\ge\sin\alpha>a\sin\beta$ this gives the criterion. For the positive mounting on the large branch take the sign $Rv_3=-Jv_1$. The formulas for $C,B,A$ then have the positive terms $+\sin\gamma\sin p$, $+\cos\beta\sin\gamma\sin p+\sin\beta\cos p\sin q$, and $+H\tan(\gamma-\omega)\sin p+a\sin\beta\cos p\sin q$, respectively. At $X$ the overlap is $H\cos q+a\sin\beta\sin q>0$.
+
+On the small branch the same sign $Rv_3=-Jv_1$ works for both mountings. At $C$, $H\cos\gamma-\sin\gamma>0$ already bounds the overlap below, since $H\ge ab$ and $\gamma<\alpha-\beta$. The formula for $B$ adds the positive term $\sin\beta\cos p\sin q$. At $X$ the overlap is $H\cos q+a\sin\beta\sin q$. At $A$ the negative mounting gives $H^2-H\tan(\gamma-\omega)\sin p+a\sin\beta\cos p\sin q>0$ because $\gamma<\omega$. The positive mounting gives at least $H^2-H\tan\omega>0$, since $\tan\omega=\sin\alpha/(ab)<ab\le H$. This completes the clock-domain classification for the two reflected-reverse choices on the pinned positive-sign family.
+
+If prescribed marked curves on the full body are admitted, the same synchronized pair can return to the original $D$. Put $E=R(A)$ and use the common sequence meridian, fixed latitude, meridian. In the actual metric $ds^2+r(s)^2g_{S^2}$, choose the latitude $s=b\lambda$ with $b=1/\sqrt2$ and $(\sin\lambda,\cos\lambda)=(5,12)/13$. Leave the waist at $E$ along its meridian, follow the short direction-sphere arc from $E$ to $D$ at that latitude, then return along the meridian through $D$. The first join is orthogonal to both waist arrivals, and both latitude joins are orthogonal in the actual metric. Since $E\cdot D=A\cdot D>0$, the fixed-latitude direction arc uses positive interpolation. Its overlap with the starting waist normal stays positive, and on either meridian this overlap is scaled by the positive factor $\cos\lambda$. The marked unit normals are rational, and the off-waist body-ray coordinate is $(17/7)$ times the corresponding rational direction. All appended length, signed parallel transport and reset increments agree because the suffix is common. It ends at $D$ and so restores the original common fixed-start terminal value. The middle piece is a marked latitude arc. The version requiring the entire return suffix to consist of acute intrinsic geodesics remains open. [Actual sectional metric](appendix-a-actual-normal-frame-dynamics.md) · [Rational body rays](appendix-a-rational-arc-clock-classification.md)
+
+### A common intrinsic return needs more than a meridian and one geodesic
+
+At the pinned reflected endpoint $E$, the two arrivals span the waist tangent plane, since the original departure lines at $A$ are distinct. A common right continuation must start along the meridian. If its second leg is an intrinsic geodesic, it leaves the meridian purely in a direction-sphere tangent. Write $r(s)=b\cos(s/b)-1/2$, $r_0=r(0)$, and $p=r(s_0)$ for its launch latitude $s_0\ne0$. By the Clairaut first integral, its direction-sphere angle from launch to its first return to the waist is
+
+$$
+\Phi(p)=bp\int_p^{r_0}\frac{dr}{r\sqrt{(r^2-p^2)(r_0-r)(r+r_0+1)}}.
+$$
+
+Use $r^2=p^2+(r_0^2-p^2)\sin^2 t$. Then
+
+$$
+\Phi(p)=b\int_0^{\pi/2}\frac{p}{r^2}
+\sqrt{\frac{r+r_0}{r+r_0+1}}\,dt .
+$$
+
+Here $\int_0^{\pi/2}p/r^2\,dt=\pi/(2r_0)$, by the tangent substitution. The square-root factor lies between its values at $r=0$ and $r=r_0$. Since $r_0(1+r_0)=1/4$ and $2r_0+1=2b$, the bounds imply
+
+$$
+\frac{\pi}{\sqrt2}<\Phi(p)\le\frac{\pi}{2}\sqrt{\frac b{r_0}}<\pi.
+$$
+
+The required angle from $E$ to $D$ is $\arccos H<\pi/2$. The first waist return therefore cannot hit $D$. Later waist returns along this same direction great circle require an angular advance of at least $3\Phi(p)>\pi$. The set where a fixed initial normal has positive overlap with that moving direction is contained in an open semicircle, so such travel would leave the clock domain. This also excludes replacing the marked middle latitude by one intrinsic geodesic between two meridians. Its next purely angular arrival is at the opposite turning latitude, after angular advance $2\Phi(p)>\pi$. [Clairaut dynamics on the actual metric](appendix-a-actual-normal-frame-dynamics.md)
+
+Three real intrinsic legs do suffice. Let $\delta=\arccos H$. Choose a small convex normal ball around $D$ within the clock domain. First leave $E$ along the meridian to a small nonzero latitude $s_0$. Launch an intrinsic geodesic purely in the direction of the angular minor arc from $E$ through $D$. By the bound on $\Phi$, this geodesic reaches angular parameters $\delta-\epsilon$ and $\delta+\epsilon$ before returning to the waist, for every sufficiently small fixed $\epsilon>0$. Its latitude stays between zero and $s_0$ there. Choose $\epsilon$ so this whole short portion is in the convex normal ball for all sufficiently small $s_0$, and the angular path from $E$ to $\delta+\epsilon$ stays in the positive clock domain. At angular parameter $\delta$, the distance to $D$ is at most $|s_0|$ along the meridian. At $\delta\pm\epsilon$ these distances have strictly positive limits as $s_0\to0$, namely the distances from the corresponding distinct waist points to $D$. Thus the minimum distance from $D$ along the short portion occurs in its interior for small $s_0$. Join this minimizing point to $D$ by the unique short intrinsic geodesic in the convex ball. First variation makes its initial tangent perpendicular to the preceding geodesic. The first join is right by the pure angular launch. This produces an acute three-leg common suffix and preserves all synchronized terminal quantities. Rationality of the marked turning points in this intrinsic construction remains open.
+
+~~~sh
+python3 books/omega-unification/replay/waist-right-loop-correction.py
+python3 books/omega-unification/replay/waist-reflected-clock-band.py
+~~~
