@@ -185,21 +185,6 @@ The full $C$ is invariant under interchanging the outer stations. Retain a first
 
 Even absolute, labeled rates at all three stations leave freedom in the field between them. In static spatial arclength coordinates $x=-h,0,h$, the positive lapse functions $1+z/4$ and $1+z/4+z^2(1-z^2)/8$ with $z=x/h$ agree at the three stations. For the metric $-N^2dt^2+dx^2$, their central scalar curvatures are respectively zero and $-1/(2h^2)$, yet every spectral dwell mean and every corner here agrees. These data test the rates at the stations. Proper time along a route also depends on the intervening metric and the worldline. [Three stationary clocks and curvature](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-static-three-clock-curvature)
 
-<a id="reunion-route-three-clock-affine-spectral-sign"></a>
-
-**Three equally spaced stationary clocks have rates in arithmetic progression. Do their readings from a probe tuned to zeta-zero ordinates also form an arithmetic progression?** `MODEL` Take positive rates $A-d,A,A+d$ with $0<d<A$. At each station use the local stationary clock to set the delay for a calibrated cosine mean $M$ over the same coordinate duration $s$. Compare $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$. The zero ordinates specify the detector preparation. The three means can be measured in separate trials. For each nonempty fixed finite table of paired zeros with positive weights, the cosine expansion gives $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$.
-
-`ARGUED` With the book's classical RH input, the width-one full paired spectrum has a [local explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). At positive delays, $ZM(t)=H(t)+\tfrac12\sinh(t)\log t$, where $H$ is analytic at zero and $Z$ is total spectral mass. The three-station contrast cancels the constant, linear and $s\log s$ terms, giving
-
-$$
-\lim_{s\downarrow0}\frac{2Z C(s)}{s}
-=(A-d)\log(A-d)+(A+d)\log(A+d)-2A\log A>0 .
-$$
-
-The strict sign follows from strict convexity of $x\log x$. At sufficiently short positive delays each fixed finite table gives a negative reading, while the full spectrum gives a positive one. The first positive corner occurs at $s=(\log2)/(A+d)$. Only the fastest clock reaches the prime two there. Its right-minus-left derivative jump is $(A+d)\log2/(Z\sqrt2)$.
-
-`CERT` A fixed delay also allows a numerical comparison. Take $A=1,\ d=1/2,\ s=2/25$. Each ordinate $\gamma$ contributes $2\cos(s\gamma)(\cos(s\gamma/2)-1)$. The first pair gives $-0.1326<C<-0.1325$. Use the [first 10142 positive ordinates and total mass bound](#reunion-route-reunion-four-strip-zero-sign-test), enclosing each ordinate within $3\cdot10^{-9}$ of its tabulated value. Sum with weights $2/(1+\gamma^2)$ and outward rounding. The prefix mass exceeds $0.04586940$. Since the total mass is below $0.04614$, the omitted mass is less than $0.00027060$. The omitted numerator has magnitude at most four times that mass. The full spectrum gives $0.1423<C<0.1906$. Absolute errors up to $0.03$ in each measured mean change the contrast by at most $0.12$, so its sign still distinguishes the first pair from the full spectrum.
-
 <a id="reunion-route-three-station-common-drift-resolution"></a>
 
 **How can two or three dwell clocks remove instrument drift at three finite delays?** `MODEL` Sample every labeled channel $i$ synchronously at $s_j=u+jh$ for $j=-1,0,1$ and $u>h>0$. The raw record is $y_{ij}=M(N_i s_j)+d(s_j)+a_i+b_i s_j+e_{ij}$. The additive drift $d$ is common to all channels. Each channel has its own unknown offset and linear trend $a_i,b_i$, with raw errors $|e_{ij}|\le\epsilon$. Use the common gain calibration of the [three-station spectral means](#reunion-route-three-station-first-prime-inverse). Let $K_i=y_{i,-1}-2y_{i,0}+y_{i,1}$. Then $K_i-K_l$ cancels both the common drift and the channel-specific affine terms, with error at most $8\epsilon$. A smooth common drift can take arbitrary values at the three exposures by quadratic interpolation. If channel $i$ also has a remainder with second derivative bounded in magnitude by $L_i$, adding $(L_i+L_l)h^2$ to the difference error gives a sufficient bound.
@@ -272,18 +257,6 @@ $$
 
 Strict concavity gives $B\le f(A)$, so the denominator is at least $v^2$. For example, take $v=3/5,\ N_c=1$. Readings $\Delta_0/T=1/4,\ \Delta_v/T=7/20$ give $A=7/8,\ B=5/8,\ d=1/8$. The outer rates are $3/4$ and $1$. This example requires a nonaffine lapse on the equally spaced stations, since $N_c$ differs from the endpoint mean. Exchanging the outer stations preserves both readings. One labeled endpoint comparison fixes their order. Infinitely many rate profiles between stations still give these data.
 
-<a id="reunion-route-two-orthogonal-clock-tidal-vector"></a>
-
-**Which readings agree for a direct comparison and for two comparisons along perpendicular legs?** `MODEL` Extend the [radial station experiment](#reunion-route-reunion-redshift-acceleration-curvature) to a static metric with Euclidean spatial rulers, $ds^2=N(x,y)^2dt^2-dx^2-dy^2$, where $N$ is positive and twice continuously differentiable. Use units with light speed one. Each station records its stationary acceleration $\mathbf g=\nabla\log N$ in the same parallel spatial frame. From $p$ to $q$ measure the stationary clock-rate ratio $r_{pq}=N(q)/N(p)$. For light emitted at the starting station, the ratio of received to emitted frequency is $1/r_{pq}$. Multiply the final accelerometer reading by the stationary clock-rate ratio $r_{pq}$ and subtract the initial one, calling the difference $\mathbf T_{pq}$. For every piecewise smooth route $\Gamma$,
-
-$$
-\mathbf T_{pq}=r_{pq}\mathbf g(q)-\mathbf g(p)
-=\frac{\nabla N(q)-\nabla N(p)}{N(p)}
-=\frac{1}{N(p)}\int_{\Gamma}(\operatorname{Hess}N)\,d\mathbf x .
-$$
-
-`ARGUED` The two readings compose as $r_{pu}=r_{pq}r_{qu}$ and $\mathbf T_{pu}=\mathbf T_{pq}+r_{pq}\mathbf T_{qu}$. The weight converts the second comparison to the starting clock's scale. A direct route and two perpendicular legs give the same endpoint readings. In a square of side $h$ take $p=(0,0),\ q=(h,0),\ u=(h,h)$ and choose $N=1+\lambda xy$ positive throughout the square. The first acceleration difference is $(0,\lambda h)$ and the second is $(\lambda h,0)$, with $r_{pq}=1$. Their sum is exactly the direct reading $(\lambda h,\lambda h)$. Moving the station in the $x$ direction changes its $y$ component, revealing the mixed second derivative. With the convention $\operatorname{Hess}N/N$ for the tidal tensor, both diagonal entries vanish and the off-diagonal entry is $\lambda/N$. For freely falling particles initially at rest in the local stationary frame, an infinitesimal separation $\xi^x$ along $x$ gives the geodesic-deviation component $(D^2\xi/d\tau^2)^y=-(\lambda/N)\xi^x$. Any nonzero $\lambda$ gives agreement of endpoint comparisons in the presence of local tidal shear. The composition rule concerns calibrated stationary readings. The proper time accumulated by a traveling clock requires integrating along its worldline.
-
 ## D.5.17.9 Accelerometers, apertures and clock comparisons at reunion {#reunion-field-accelerometers-and-aperture}
 
 <a id="reunion-route-octant-route-accelerometers"></a>
@@ -300,6 +273,18 @@ $$
 
 The routes specify the order of the rotations. Comparing only stationary endpoint rates makes the itineraries equivalent. Calibrating a direction along each route gives a measurable difference at the same stations. This calculation uses a static metric and the specified spatial parallel transport. Timing a traveler also requires the speed history.
 
+<a id="reunion-route-two-orthogonal-clock-tidal-vector"></a>
+
+**Which readings agree for a direct comparison and for two comparisons along perpendicular legs?** `MODEL` Extend the [radial station experiment](#reunion-route-reunion-redshift-acceleration-curvature) to a static metric with Euclidean spatial rulers, $ds^2=N(x,y)^2dt^2-dx^2-dy^2$, where $N$ is positive and twice continuously differentiable. Use units with light speed one. Each station records its stationary acceleration $\mathbf g=\nabla\log N$ in the same parallel spatial frame. From $p$ to $q$ measure the stationary clock-rate ratio $r_{pq}=N(q)/N(p)$. For light emitted at the starting station, the ratio of received to emitted frequency is $1/r_{pq}$. Multiply the final accelerometer reading by the stationary clock-rate ratio $r_{pq}$ and subtract the initial one, calling the difference $\mathbf T_{pq}$. For every piecewise smooth route $\Gamma$,
+
+$$
+\mathbf T_{pq}=r_{pq}\mathbf g(q)-\mathbf g(p)
+=\frac{\nabla N(q)-\nabla N(p)}{N(p)}
+=\frac{1}{N(p)}\int_{\Gamma}(\operatorname{Hess}N)\,d\mathbf x .
+$$
+
+`ARGUED` The two readings compose as $r_{pu}=r_{pq}r_{qu}$ and $\mathbf T_{pu}=\mathbf T_{pq}+r_{pq}\mathbf T_{qu}$. The weight converts the second comparison to the starting clock's scale. A direct route and two perpendicular legs give the same endpoint readings. In a square of side $h$ take $p=(0,0),\ q=(h,0),\ u=(h,h)$ and choose $N=1+\lambda xy$ positive throughout the square. The first acceleration difference is $(0,\lambda h)$ and the second is $(\lambda h,0)$, with $r_{pq}=1$. Their sum is exactly the direct reading $(\lambda h,\lambda h)$. Moving the station in the $x$ direction changes its $y$ component, revealing the mixed second derivative. With the convention $\operatorname{Hess}N/N$ for the tidal tensor, both diagonal entries vanish and the off-diagonal entry is $\lambda/N$. With this convention a pair of momentarily comoving free particles separated along $x$ has relative acceleration along $y$ equal to $-\lambda/N$ times its separation. Any nonzero $\lambda$ gives agreement of endpoint comparisons in the presence of local tidal shear. The composition rule concerns calibrated stationary readings. The proper time accumulated by a traveling clock requires integrating along its worldline.
+
 <a id="reunion-route-quarter-hop-finite-aperture"></a>
 
 **What fraction of two orthogonal hops enters a finite window about the one-hop equator?** `MODEL` Fix a start $p$ on the unit quaternion sphere $S^3$. Choose a midpoint $v$ uniformly on the unit two-sphere in $p^\perp$, then choose the endpoint $w$ uniformly on the unit two-sphere in $v^\perp$. Each leg is a great-circle quadrant. The rule makes adjacent stations orthogonal. Requiring the tangents of the arcs to meet at a right angle additionally gives the book's [right-turn preparation](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-isotropic-continuations).
@@ -307,6 +292,21 @@ The routes specify the order of the rotations. Comparing only stationary endpoin
 Put $t=p\cdot w$ and normalize the projection onto the starting equator as $n=(w-tp)/\sqrt{1-t^2}$. Since $p\perp v$, conditional on $v$ the value $t$ is the coordinate along a unit axis of a point uniform on a two-sphere. It is uniform on $[-1,1]$. At fixed $t$ the rotations fixing $p$ still act transitively on its equator, so $n$ is uniform there and independent of $t$. The exceptional values $t=\pm1$ have probability zero.
 
 `ARGUED` A window $|t|\le\varepsilon$, with $0<\varepsilon\le1$, accepts exactly a fraction $\varepsilon$ of trials. Recording just the projected direction $n$ among accepted trials reproduces the one-hop endpoint distribution at every positive aperture. Recording the original longitudinal component as well gives a conditional mean square of $\varepsilon^2/3$, compared with zero after one hop. At a generic fixed endpoint $w$, the midpoint $v$ remains uniform on the unit circle in $p^\perp\cap w^\perp$. Rotations fixing $p,w$ preserve the preparation and act transitively on that circle. Its conditional measure also gives a geometric interpretation of the zero-width slice. These paths carry positive probabilities. A coherent quantum path sum requires amplitudes and phases for the individual paths.
+
+<a id="reunion-route-three-clock-affine-spectral-sign"></a>
+
+**Three equally spaced stationary clocks have rates in arithmetic progression. Do their readings from a probe tuned to zeta-zero ordinates also form an arithmetic progression?** `MODEL` Take positive rates $A-d,A,A+d$ with $0<d<A$. At each station use the local stationary clock to set the delay for a calibrated cosine mean $M$ over the same coordinate duration $s$. Compare $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$. The zero ordinates specify the detector preparation. The three means can be measured in separate trials. For each nonempty fixed finite table of paired zeros with positive weights, the cosine expansion gives $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$.
+
+`ARGUED` With the book's classical RH input, the width-one full paired spectrum has a [local explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). At positive delays, $ZM(t)=H(t)+\tfrac12\sinh(t)\log t$, where $H$ is analytic at zero and $Z$ is total spectral mass. The three-station contrast cancels the constant, linear and $s\log s$ terms, giving
+
+$$
+\lim_{s\downarrow0}\frac{2Z C(s)}{s}
+=(A-d)\log(A-d)+(A+d)\log(A+d)-2A\log A>0 .
+$$
+
+The strict sign follows from strict convexity of $x\log x$. At sufficiently short positive delays each fixed finite table gives a negative reading, while the full spectrum gives a positive one. The first positive corner occurs at $s=(\log2)/(A+d)$. Only the fastest clock reaches the prime two there. Its right-minus-left derivative jump is $(A+d)\log2/(Z\sqrt2)$.
+
+A fixed delay also allows a numerical comparison. Take $A=1,\ d=1/2,\ s=2/25$. Each ordinate $\gamma$ contributes $2\cos(s\gamma)(\cos(s\gamma/2)-1)$. The first pair gives $-0.1326<C<-0.1325$. Use the [first 10142 positive ordinates and total mass bound](#reunion-route-reunion-four-strip-zero-sign-test), enclosing each ordinate within $3\cdot10^{-9}$ of its tabulated value. Sum with weights $2/(1+\gamma^2)$ and outward rounding. The omitted numerator has magnitude at most four times the remaining mass. The full spectrum gives $0.1423<C<0.1906$. Absolute errors up to $0.03$ in each measured mean change the contrast by at most $0.12$, so its sign still distinguishes the first pair from the full spectrum.
 
 <a id="reunion-route-four-ray-random-hop-test"></a>
 
