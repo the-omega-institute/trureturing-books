@@ -645,6 +645,18 @@ $$
 
 六是这个测量类中辨识任意三记录矩阵的最少预设标量读数。三个复内积有六个实坐标，单位矩阵附近所有充分小的厄米零对角扰动仍为正定相关矩阵。各设置的返回率是这六个坐标的仿射函数，少于六行时沿其公共核作小扰动，便有不同记录矩阵给出相同的全部读数。
 
+<a id="mirror-tetra-three-phase-threshold"></a>
+
+**如果开关只能选三个等分相位，四条路径在什么可见度下仍能复现四面体记录？** `MODEL` 在[四面体记录的坐标系](#mirror-native-tetra-record-phase-threshold)中，将每条路径的标量相位限制为 $1,\omega,\omega^2$，其中 $\omega=e^{2\pi i/3}$。三相开关是此实验外加的标定。令 $C_{jk}=\mathbb E(\bar z_jz_k)$，去掉共同相位后设 $z_1=1$。目标 $C(p)=(1-p)I+pG$ 要求第一行三个非对角元都等于 $t=p/\sqrt3$，而有向循环 $23,34,42$ 的三个相关都等于 $it$。定义每轮的两个平均值
+
+$$
+X=(z_2+z_3+z_4)/3,\qquad D=(\bar z_2z_3+\bar z_3z_4+\bar z_4z_2)/3.
+$$
+
+`ARGUED` 每种三相制备都满足 $L=2\operatorname{Re}X+\operatorname{Im}D/\sqrt3-\operatorname{Re}D\le1$。后三条路径相位全相等时，$D=1$ 且 $\operatorname{Re}X\le1$。恰有两个相等时，$D=0$ 且 $\operatorname{Re}X\le1/2$。三者全异时，$X=0$ 且 $D=\omega$ 或 $\omega^2$。逐种代入便得上界。取期望后在目标矩阵上得到 $(2+1/\sqrt3)t\le1$，即 $p\le p_3=3/(1+2\sqrt3)$。
+
+这个界可以达到。设 $b=1/(1+2\sqrt3)$。以概率 $b$ 取 $(z_2,z_3,z_4)=(1,1,1)$；以概率 $1-3b$ 等权取 $(1,1,\omega)$ 及其共轭的全部循环移位；以概率 $2b$ 等权取 $(1,\omega,\omega^2)$ 的三个循环移位。循环对称性使每个首行相关等于 $\mathbb E X=(1-b)/2$，每个有向边相关等于 $\mathbb E D=b+2b\omega=i\sqrt3 b$。因 $(1-b)/2=\sqrt3 b$，得到完整的目标矩阵。与独立均匀三相产生的 $I$ 再混合便可取遍 $[0,p_3]$。数值上 $p_3\simeq0.67203$。若六项复相关的误差模各至多为 $\epsilon$，则 $\mathbb E L$ 的误差至多为 $(2+2/\sqrt3)\epsilon$；实测值减去该界仍大于一即可排除此三相制备。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？** `MODEL` 在[等时重逢的双路干涉](#mirror-s-arc-reunion-spin-fringe)中，设两次制备间保持相同的复振幅因子 $A=\eta e^{i\varphi_0}$，$0<\eta\le1$。用同一相位基准扫描条纹，分别把自旋沿回路法线制备为正、负极化。测得的两个复条纹系数为 $C_+=A e^{-i\Delta/2}$ 与 $C_-=A e^{i\Delta/2}$。横向极化给出 $(C_++C_-)/2$。
