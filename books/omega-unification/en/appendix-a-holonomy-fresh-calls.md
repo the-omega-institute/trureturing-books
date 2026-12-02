@@ -625,12 +625,11 @@ $$
 
 Total parity is fair for every input, and discarding it gives $\mathcal D_4$. The joint law of the three times is independent of the path. The returns and complete clock profiles agree separately by (PO1)–(PO3), and (FP2) also makes native labels uniform conditional on the marks. The register's total proper and reference times are both $t_{\rm p}+mD+3\delta_{\rm nat}+t_{\rm r}$, and the carrier's proper time is $t_{\rm p}+\int_0^{mD}\sqrt{1-v(t)^2/c^2}\,dt+3\delta_{\rm nat}+t_{\rm r}$. These times are independent of marks and native labels. The model places private sensing, buffering and setting within this common schedule, and supplies the observer with total parity and the final output. Equal predetermined call counts preserve equal total times.
 
-**An exactly accessible ternary experiment.** Choose unit axes $a,b$ with $e\times a=b$, and let the known channel $Q$ rotate Bloch vectors through $\pi/2$ about $e$. On the left register the $f=+1$ conditional channel is $Q\circ\Psi_d$, where $\Psi_d$ has Bloch matrix $\operatorname{diag}(d,d,0)$ in $(a,b,e)$. This is the Pauli mixture with probabilities $1/4+d/2,1/4-d/2,1/4,1/4$ for $I,\sigma(e),\sigma(a),\sigma(b)$, respectively. For $f=-1$ add output conjugation by $\sigma(e)$. Thus drawing
+**An exactly accessible ternary experiment.** Choose unit axes $a,b$ with $e\times a=b$, and let the known channel $Q$ rotate Bloch vectors through $\pi/2$ about $e$. On the left register the $f=+1$ conditional channel is $Q\circ\Psi_d$, where $\Psi_d$ has Bloch matrix $\operatorname{diag}(d,d,0)$ in $(a,b,e)$. This is the Pauli mixture with probabilities $1/4+d/2,1/4-d/2,1/4,1/4$ for $I,\sigma(e),\sigma(a),\sigma(b)$, respectively. For $f=-1$ add output conjugation by $\sigma(e)$. Thus drawing a sign from the distribution (PF5)
 
 $$
 P_d(+)=\frac14+\frac d2,\qquad
 P_d(-)=\frac14-\frac d2,\qquad P_d(0)=\frac12
-\tag{PF5}
 $$
 
 exactly simulates (PF4) by path-independent processing. The signs $+,-$ select the first two Pauli operations, and $0$ selects fairly between the other two. Generate a fair flag, apply its conjugation and then $Q$, and depolarize the right subsystem. Here $0\le d\le3/(16\pi^3)<1/2$, since $|m_p(T)|\le2/\pi$, so every probability is valid. Conversely, prepare a Bell state of the left register and an auxiliary qubit on each call, undo the flag conjugation and $Q$, measure in the Bell basis, and merge the two outcomes for $\sigma(a),\sigma(b)$ into $0$. This extracts (PF5) exactly. The right register may start in $I_2/2$. This preparation and readout make the ternary variable accessible.
