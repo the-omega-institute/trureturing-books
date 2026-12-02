@@ -1012,6 +1012,18 @@ $$
 
 `ARGUED` 各列固有时速率 $\sqrt{1-v^2}$ 依次为 $1,84/85,3/5,8/17$。按实验室时长加权相加，两条路线的固有时均为 $529$，而路程 $\int v\,dt$ 分别为 $60$ 与 $120$。两条路线还有相同的 $\int v^2dt=48$。设辅助读数 $C(\lambda)=\int\sqrt{1-\lambda v^2}\,dt$，即有 $C(0)=559,\ C'(0)=-24,\ C(1)=529$ 三项完全相合。第四次速度矩 $\int v^4dt$ 在直达与绕行路线分别为 $768/25$ 与 $664032/24565$。因 $C''(0)=-\int v^4dt/4$，两份读数之差在零附近具有非零的二阶项。因此在足够小的正增益上可以用同一设置区分两条路线。所有速度都严格小于光速，全部数值来自有限有理运算。
 
+<a id="mirror-arc-length-double-evades-finite-clock-gains"></a>
+
+**预先选定有限种速率读数，能否保证区分一次与两次正交的弧长？** `MODEL` 在[球面正交弧实验](#mirror-arc-orthogonal-octant-clock-matching)中保持共同的实验室起止时刻。直达路线长 $L$，绕行两腿各长 $L$。允许等待和分段匀速前进，速限为 $0<w<1$。取有限个互异设置 $0<\lambda_1,\ldots,\lambda_m\le1$，$m\ge1$。每个仪器都沿整条路积累 $C_\lambda=\int_0^T\sqrt{1-\lambda v(t)^2}\,dt$。$\lambda=1$ 是这个度规的固有时。其他设置是另行定义的速率探测器。
+
+`ARGUED` 对任何这样的有限设置，都存在共同的 $T$ 和两份速度表，使所有仪器同时读得相等。令 $F_i(v)=1-\sqrt{1-\lambda_i v^2}$。这些函数在 $(0,w)$ 线性独立，因为比较泰勒级数中 $v^2,\ldots,v^{2m}$ 的系数，得到非零对角因子乘以可逆的范德蒙德矩阵。因此可以在 $(0,w)$ 内选定 $m$ 个速度 $r_j$ 使矩阵 $M_{ij}=F_i(r_j)$ 可逆。取很小的 $\varepsilon>0$，小于所有 $r_j$，解 $Mc=-F(\varepsilon)$。所有 $c_j=O(\varepsilon^2)$。构造带符号的实验室时间分布
+$$
+\sigma=\delta_\varepsilon-\delta_0+\sum_{j=1}^m c_j(\delta_{r_j}-\delta_0).
+$$
+总质量为零，且每个 $\int F_i\,d\sigma=0$。正负部分分别有相同总质量 $s$，其速度一阶矩记为 $P,N$。速度 $\varepsilon$ 处有一个完整的正单位原子，所以 $P\ge\varepsilon$。负部分在非零速度处的权重为 $O(\varepsilon^2)$，故 $N=O(\varepsilon^2)$。取 $\varepsilon$ 足够小使 $P>2N$。
+
+给正负两部分各加入公共原子 $z\delta_{r_1}$，其中 $z=(P-2N)/r_1$，再分别除以 $s+z$。两份概率分布仍有完全相同的全部速率读数，平均速度变成 $\bar v_+=2\bar v_->0$。令 $T=L/\bar v_-$，把各原子的权重乘以 $T$ 作为在相应速度所花的时间，就得到直达与绕行的速度表。绕行经过中点时可以切开一个匀速段。这个构造允许实验时长随所选仪器改变。
+
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 
 [三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
