@@ -65,8 +65,6 @@ $$
 
 Four copies also attain the minimum copy count for this error goal. The two pure states have squared overlap $16/25$. Diagonalizing the equal-prior density-matrix difference on the span of the two product states gives minimum average error $(1-\sqrt{1-(16/25)^n})/2$ for arbitrary joint measurements. For three copies it exceeds $0.05$. The bound applies to the specified pure-qubit outputs. The tilted probes require calibration in a common frame, and the experimental clock supplies the copy index. [Acín et al. on adaptive individual measurements](https://doi.org/10.1103/PhysRevA.71.032338) · [Two-state collective bound in the text](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
 
-<a id="ou-fiber-two-clock-phase-law"></a>
-
 ## The fixed orbit, raw clock and finite queries {#ou-native-finite-channel-contract}
 
 The classification and proofs below are `ARGUED` written deductions within the existing `MODEL`. Classical RH is the proved frozen input [@thm-ou-ch03-imported-rh], supplying the critical-line identity of the actual zeros; the probability arguments added here have no new Lean verification. Fix the [known complete finite native ray orbit and preparation of the uniform negative certificate](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-preparation), writing $O$ and $d=|O|$. Complete rays identify only $q$ and $-q$. Knowing the orbit means knowing all states, literal addresses and legal overlaps, rather than a finite observed path segment.

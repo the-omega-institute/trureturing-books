@@ -192,7 +192,9 @@ $$
 
 把 $\sigma_h$ 的正负部分推回延迟坐标，记为 $\tau_h^+,\tau_h^-$。令 $m_h=M-2\eta\|\sigma_h\|_{\mathrm{TV}}$，两谱取 $m_hP+2\eta\tau_h^+$ 和 $m_hQ+2\eta\tau_h^-$。充分小的 $h$ 下，$m_h=M-O(h)>0$，两谱各自满足总权上限，且所有无噪读数坐标之差恰为 $2\eta$。报告取中点时，两种制备都符合误差限，目标半差是 $h^2(MC/16+\kappa G)+O(h^3)$。取 $a=1,b=2,T=M=1,\lambda=1/2,\kappa=1/20$，联合首项系数约为 $0.267464$。
 
-**保留两支热迹能把整数端点辨到多粗的格距？（模型内推导，`ARGUED`）** 固定待测截止 $T_0$ 和相位基准，扣除共同旧谱。令 $x=\gamma-T_0$，以非负整数点谱 $\mu$ 表示重数，端点重数为 $J$，右侧各份按重数排序为 $x_j\ge j\delta$，其中 $\delta>0$。在 $t=h,2h,\ldots$ 读取带标签的两项 $Z_r(t)=\int_{[0,t]}e^{-r(t-x)}\cos(\lambda x)\,\mathrm d\mu(x)$，$r=a,b$。同一个右闭门在 $t=x$ 时给两支都加上 $\cos(\lambda x)$，相减才会抹去这项。临界线上，旋回后的右闭兰道跳量就是 $J$。在固定 $0<a<b$、$\lambda>0$ 的条件下，只要 $\delta$ 充分小，这两支读数能一致辨认 $J$ 的充要条件是 $h<5\delta$。 [右闭截断](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
+**保留两支热迹能把整数端点辨到多粗的格距？（模型内推导，`ARGUED`）** `MODEL` 固定待测截止 $T_0$ 和相位基准，扣除共同旧谱。令 $x=\gamma-T_0$，以非负整数点谱 $\mu$ 表示重数，端点重数为 $J$，右侧各份按重数排序为 $x_j\ge j\delta$，其中 $\delta>0$。在 $t=h,2h,\ldots$ 读取带标签的两项 $Z_r(t)=\int_{[0,t]}e^{-r(t-x)}\cos(\lambda x)\,\mathrm d\mu(x)$，$r=a,b$。同一个右闭门在 $t=x$ 时给两支都加上 $\cos(\lambda x)$，相减才会抹去这项。临界线上，旋回后的右闭兰道跳量就是 $J$。
+
+`ARGUED` 在固定 $0<a<b$、$\lambda>0$ 的条件下，只要 $\delta$ 充分小，这两支读数能一致辨认 $J$ 的充要条件是 $h<5\delta$。 [右闭截断](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-2)
 
 若 $h<5\delta$，首拍至多纳入四份右谱。写 $q_j=x_j/\delta$，$M_p=\sum_j q_j^p$，$N$ 为含端点的总份数。比较两谱时先把每支乘 $e^{rh}$，再按 $\delta$ 展开。常数项是 $N$，一次项是 $r\delta M_1$，二次项是 $(r^2-\lambda^2)\delta^2M_2/2$。首拍相差足够小便迫使两谱 $N$ 相同。扣除共同整数项后，两项各除以对应的衰减率再相减，二阶差前的系数为 $(b-a)(1+\lambda^2/(ab))/2>0$。因此首拍若只差很小常数倍的 $\delta^2$，一阶矩之差为 $O(\delta)$，二阶矩之差也必须很小。
 
@@ -200,7 +202,7 @@ $$
 
 在 $h=5\delta$，缩放谱 $(1,2,3,5,5)$ 可以与 $(0,m-\sqrt v,m-\sqrt v,m+\sqrt v,m+\sqrt v)$ 逐拍同读。将后一个谱的归一读数减去前一个谱的归一读数，所得两率差记为 $E_r$。用 $E_a/(a\delta)$ 和 $(E_b/b-E_a/a)/\delta^2$ 配平，它们在 $\delta=0$ 延拓为一阶矩差与正倍二阶矩差。在 $(m,v)=(4,0)$ 两项都为零，且关于 $(m,v)$ 的雅可比非奇异。三阶矩差为 $-30$，由隐函数微分得 $m'(0)=0$、$v'(0)=5(a+b)/(2(1+\lambda^2/(ab)))>0$。于是小正 $\delta$ 下两对在第四格附近分开，排序预算仍满足。对每个 $h\ge5\delta$，两谱在首拍均已入窗，两个指数矩配平便给出整个网格同读。等号处两份位于 $5\delta$ 的谱由右闭门计入。[两率消元与边界见证](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7351462156)
 
-**等距读数的临界格距（模型内推导，`ARGUED`）。** 如果目标是右闭截止处的整数重数，延迟采样还需要分辨第一批入窗原子。由 [@thm-ou-ch03-imported-rh]，将频率 $\lambda>0$ 的硬和在截止 $T$ 的跳量乘以 $e^{-i\lambda T}$，得到重数 $J$。令 $x=\gamma-T$，扣去 $T$ 前已校准的响应。以 $T$ 为共同相位原点，只在 $t=kh$（$k=1,2,\ldots$）读取 $F(t)=\int K(t-x)\cos(\lambda x)\,\mathrm d\mu(x)$。这里 $K$ 沿用上面的两率差核。比较谱 $\mu$ 在 $[0,\infty)$ 局部有限，重数为非负整数，且 $\mu((0,x])\le x/\delta$ 对每个 $x>0$ 成立。依重数排序后，第 $j$ 份右侧谱最早在 $j\delta$ 入窗。
+**等距读数的临界格距（模型内推导，`ARGUED`）。** `MODEL` 如果目标是右闭截止处的整数重数，延迟采样还需要分辨第一批入窗原子。由 [@thm-ou-ch03-imported-rh]，将频率 $\lambda>0$ 的硬和在截止 $T$ 的跳量乘以 $e^{-i\lambda T}$，得到重数 $J$。令 $x=\gamma-T$，扣去 $T$ 前已校准的响应。以 $T$ 为共同相位原点，只在 $t=kh$（$k=1,2,\ldots$）读取 $F(t)=\int K(t-x)\cos(\lambda x)\,\mathrm d\mu(x)$。这里 $K$ 沿用上面的两率差核。比较谱 $\mu$ 在 $[0,\infty)$ 局部有限，重数为非负整数，且 $\mu((0,x])\le x/\delta$ 对每个 $x>0$ 成立。依重数排序后，第 $j$ 份右侧谱最早在 $j\delta$ 入窗。
 
 固定两率和频率，取充分小的 $\delta>0$。令 $B_r=e^{r\delta}\cos(\lambda\delta)+e^{2r\delta}\cos(2\lambda\delta)-1$。整个等距记录能唯一确定 $J$ 的充要条件为
 
@@ -215,7 +217,7 @@ $$
 
 当 $59\delta/20\le h<h_*$，同一对谱仍从第二拍起同读，第一拍恰相差 $g(h)$。因此全记录的一致误差半径 $g(h)/2$ 为锐值。允许误差达到此值时，两份记录逐拍取中点就能给出同一报告。`CERT` 数值复算取 $a=1,b=2,\lambda=1,\delta=10^{-4}$，可得 $h_*\approx0.000299940024$。在 $h=h_*-\delta^2/2$ 时，$g(h)\approx5.0000001\times10^{-9}$。锐界的证人是合成整数谱。用于实际零点的首拍判定时，只须核对该有限右窗的累计预算。用于规范动能时还须给出延迟与平方质量比的物理关系。 [临界格距、误差取等及数值复算](https://github.com/the-omega-institute/trureturing-books/issues/1927#issuecomment-7351460135)
 
-**连续双热迹怎样分辨右闭端点（模型内推导，`ARGUED`）。** 现在固定相位原点 $T>2$，连续移动读头的截止 $T+u$，其中 $-1\le u\le1$。采用经典 RH（[@thm-ou-ch03-imported-rh]），正零点 $\rho=1/2+i\gamma$ 的相对纵标是 $x=\gamma-T$。频率 $\lambda=\log(3/2)$ 在 $T$ 处复位后，每份重数的实部权为 $\cos(\lambda x)$。取两个逆截止参数 $a=\log 2$ 与 $2a$，令入场后的非负钟龄 $u-x$ 进入两支热核。于是 $K(v)=e^{-av}-e^{-2av}$ 对 $v\ge0$ 成立，在 $v<0$ 时取零，读数为 $F_\mu(u)=\int K(u-x)\cos(\lambda x)\,\mathrm d\mu(x)$。比较谱 $\mu$ 是 $(-T,1]$ 内有限的非负整数重数谱。给定 $0<\delta<1/2$，要求 $(-\delta,0)$ 为空，且 $\mu((0,v])\le v/\delta$ 对 $0<v\le1$ 成立。中心重数 $J=\mu(\{0\})$ 单计，旧谱允许任意有限重数。
+**连续双热迹怎样分辨右闭端点（模型内推导，`ARGUED`）。** `MODEL` 现在固定相位原点 $T>2$，连续移动读头的截止 $T+u$，其中 $-1\le u\le1$。采用经典 RH（[@thm-ou-ch03-imported-rh]），正零点 $\rho=1/2+i\gamma$ 的相对纵标是 $x=\gamma-T$。频率 $\lambda=\log(3/2)$ 在 $T$ 处复位后，每份重数的实部权为 $\cos(\lambda x)$。取两个逆截止参数 $a=\log 2$ 与 $2a$，令入场后的非负钟龄 $u-x$ 进入两支热核。于是 $K(v)=e^{-av}-e^{-2av}$ 对 $v\ge0$ 成立，在 $v<0$ 时取零，读数为 $F_\mu(u)=\int K(u-x)\cos(\lambda x)\,\mathrm d\mu(x)$。比较谱 $\mu$ 是 $(-T,1]$ 内有限的非负整数重数谱。给定 $0<\delta<1/2$，要求 $(-\delta,0)$ 为空，且 $\mu((0,v])\le v/\delta$ 对 $0<v\le1$ 成立。中心重数 $J=\mu(\{0\})$ 单计，旧谱允许任意有限重数。
 
 记 $D_\delta$ 为异 $J$ 的两份读数在 $L^2([-1,1],\mathrm du)$ 中的距离下确界。则
 

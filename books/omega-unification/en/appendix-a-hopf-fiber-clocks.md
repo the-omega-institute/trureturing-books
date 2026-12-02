@@ -600,6 +600,8 @@ The circle producing phase $d$ thus has accumulated clock readings tending to ze
 
 `MODEL` For two endpoint preparations with the same Hopf direction, pooling all 64 addresses uniformly gives a mean click probability of $1/2$ for each preparation. Address labels let the observer compare individual port responses. For the direct arc and the right-angle detour above, the number of independent preparations also depends on the available probes and the measurement history retained by the observer. [Labelled probabilities, repeated measurements, and one-bit memory](appendix-h-randomized-hopf-readout.md#ou-labelled-native-port-discrimination)
 
+<a id="ou-fiber-two-clock-phase-law"></a>
+
 **Can two reference clocks determine a full phase distribution when each measurement uses a fresh preparation?** `MODEL` Fix a terminal direction $h$ with known [fiber radius](#ou-fiber-right-corner-two-lifts) $R>0$. The fiber angle $\theta$ has a fixed probability law $\mu$ on the whole circle. Referencing the endpoint to $P e^{i\beta}$ and dividing the inner product by $R$ gives $X_\beta=\cos(\theta-\beta)$. Repeat each setting on independent preparations and retain the signed value. An arc-clock implementation can use opposite references, recording which overlap is positive and recovering its magnitude from that clock. Record zero overlaps separately. All trials count in the probabilities. The two settings supply population laws.
 
 `ARGUED` Set $C_n=\int\cos(n\theta)\,d\mu$, $S_n=\int\sin(n\theta)\,d\mu$, and use the Chebyshev polynomial $T_n(\cos u)=\cos(nu)$. At reference angles $0,\alpha$ the clocks yield

@@ -65,8 +65,6 @@ $$
 
 四份也达到这个误差目标的副本数下界。两纯态重叠平方为 $16/25$。在两个乘积态的张成平面上，对角化等先验密度矩阵之差，任意联合测量的最低平均误判率为 $(1-\sqrt{1-(16/25)^n})/2$，三份时超过 $0.05$。这个下界适用于指定的纯比特输出。探针的斜轴是相对于共同标架标定的，副本序号由实验时钟提供。[两纯态的自适应逐份判别，Acín 等](https://doi.org/10.1103/PhysRevA.71.032338) · [书中的两态联合测量下界](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
 
-<a id="ou-fiber-two-clock-phase-law"></a>
-
 ## 固定轨道、原始时钟与有限查询 {#ou-native-finite-channel-contract}
 
 以下分类及证明为既有 `MODEL` 内的 `ARGUED` 书面推导。经典 RH 是已证明的冻结输入 [@thm-ou-ch03-imported-rh]，提供实际零点的临界线身份；此处新增的概率论证没有新的 Lean 验证。固定[统一负证书中的已知完整有限原生射线轨道及其制备](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-preparation)，记为 $O$，$d=|O|$。完整射线只识别 $q$ 与 $-q$；已知轨道包含全部状态、字面地址及合法重叠，不是一次有限观测得到的轨迹片段。

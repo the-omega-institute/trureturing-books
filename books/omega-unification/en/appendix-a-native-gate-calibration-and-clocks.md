@@ -680,7 +680,7 @@ On this angle range $f_a$ has a uniform positive lower bound, and $f_a,f_a'$ are
 
 ## Rational cubature at one native clock time {#ou-app-exact-native-prefix-cubature}
 
-`ARGUED` Equal-clock loops at a common prefix depth give the selected preparations the same endpoint and clock reading. For $L\ge1$, if the native frames at depth $n$ cover the rotation group densely enough, positive weights on at most $d_{2L}=\dim V_{2L}$ frames integrate all readouts of spin at most $2L$ exactly. Rational rotation entries allow rational weights. These weights also give the exact Haar root mean square of each pairwise suffix difference when the suffixes share a prefix. For $L=0$, any available frame suffices.
+`ARGUED` Equal-clock loops at a common prefix depth give the selected preparations the same endpoint and clock reading. For $L\ge1$, if the native frames at depth $n$ cover the rotation group densely enough, positive weights on at most $d_{2L}=\dim V_{2L}$ frames integrate all readouts of spin at most $2L$ exactly. Rational rotation entries allow rational weights. For $F\in V_L$, these weights also give the exact Haar root mean square of each pairwise suffix difference when the suffixes share a prefix. For $L=0$, any available frame suffices.
 
 For rational loops, finite-spin mixing and word-law error give another criterion for exact cubature. At $L=1$, depth $354$ suffices with the full word set. For zero-ordinate words, the RH word-law estimate must bound the total variation error below $1/136$ for this certificate to apply. [Covering radius, moment criterion, and finite-spin certificate](appendix-a-native-haar-moment-denominators.md#ou-native-haar-clock-cubature)
 

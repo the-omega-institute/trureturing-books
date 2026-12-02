@@ -600,6 +600,8 @@ $$
 
 `MODEL` 对同一 Hopf 方向的两种端点制备，将 64 个门地址等权合并，两者的平均点击概率都恰为 $1/2$。保留地址标签就可以比较各个端口的响应。对于上述直达弧与直角折路，所需的独立制备次数还取决于可选的探针以及观察者保留的测量历史。[带地址的概率、重复测量与单比特记忆](appendix-h-randomized-hopf-readout.md#ou-labelled-native-port-discrimination)
 
+<a id="ou-fiber-two-clock-phase-law"></a>
+
 **同一纤维上的末态每次都重新制备，两只参考钟能恢复整个相位分布吗？** `MODEL` 固定末方向 $h$，令[纤维半径](#ou-fiber-right-corner-two-lifts) $R>0$ 已知。相位 $\theta$ 在完整圆周上服从固定概率律 $\mu$。把已标定的起点换成 $P e^{i\beta}$，端点内积除以 $R$ 得 $X_\beta=\cos(\theta-\beta)$。每个设置独立重复制备，读取带符号的 $X_\beta$。用弧钟实现时，可用互为相反数的两个参考，记录哪一侧为正，并从该侧钟时恢复内积绝对值；零读数单列。所有记录均计入概率。两设置之间只比较总体分布。
 
 `ARGUED` 记 $C_n=\int\cos(n\theta)\,d\mu$、$S_n=\int\sin(n\theta)\,d\mu$，并用切比雪夫多项式 $T_n(\cos u)=\cos(nu)$。在参考角 $0,\alpha$，两台钟分别给出
