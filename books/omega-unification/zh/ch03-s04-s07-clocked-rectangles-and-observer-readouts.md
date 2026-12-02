@@ -979,43 +979,9 @@ $$
 
 ## 正交推动、速度三角形的次序与有标记的标架 {#clock-reunion-boost-comparisons}
 
-<a id="clock-reunion-orthogonal-boost-clock-and-frame"></a>
-
-**同一末态速度能否把两次正交变换等同于一次直达变换？** `MODEL` 给[圆弧的有理钟率](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-rational-equatorial-budget)选定平直 $2+1$ 维时空的解释，取光速一。令 $\nu=\tanh(\eta/2)$，则空间速度为 $2\nu/(1+\nu^2)=\tanh\eta$，走钟率为 $q=(1-\nu^2)/(1+\nu^2)=1/\cosh\eta$。在已标定的实验室轴上，依次作快度为 $\alpha,\beta$ 的正向 $x,y$ 主动助推。令 $L=B_y(\beta)B_x(\alpha)$；与之比较的单次操作 $C$ 是由静止态到同一个末态四速度的标准无旋转助推。此处比较的是速度空间中的端点。
-
-`ARGUED` 对静止四速度 $e_0=(1,0,0)$ 作矩阵乘法得 $Le_0=(g,X,Y)=(\cosh\alpha\cosh\beta,\sinh\alpha,\cosh\alpha\sinh\beta)$。因此在末态匀速飞行的同一段实验室时长内，两种制备给出相同钟率 $1/g=q_1q_2$。再给静止标架画一根有向轴，比较两种制备对它的输运。写 $u=(X,Y)^\mathsf T$，标准助推的两个非对角块为 $u^\mathsf T,u$，空间块为 $I+uu^\mathsf T/(1+g)$。以 $C^{-1}$ 消去共同末态速度，乘积 $C^{-1}L$ 固定 $e_0$；它在空间平面上的作用为
-
-$$
-\frac{1}{1+p^2}
-\begin{pmatrix}1-p^2&-2p\\2p&1-p^2\end{pmatrix},
-\qquad p=\tanh(\alpha/2)\tanh(\beta/2).
-$$
-
-例如两段取 $\nu_1=1/2,\nu_2=1/3$，其基本钟率为 $3/5,4/5$，末态四速度为 $(25/12,4/3,5/4)$，共同走钟率为 $12/25$。返回末态静止系比较两根标记轴，内积为 $35/37$，有向正弦为 $12/37$。所以同一观测切片上，末态钟与标记轴分别给出了精确可比的量。若还要比较整个加速过程的累计固有时与重逢事件，须指定助推在何处、经历多久。[§38.18 的双侧旋子门](ch03-s04-s03-native-directions-and-loop-calibration.md#ou-native-halfturn-spinor-corner)给出另一种正交变换的实现；本例的变换属于洛伦兹群。
-
-<a id="clock-reunion-reunion-ordered-velocity-triangle"></a>
-
-**若要求在同一事件真正重逢，并把途中走过的钟时也算进去，能否留下次序的痕迹？** `MODEL` 令光速为一。两只钟从平直实验室的同一事件静止出发。第一只沿 $x$ 方向以 $4/5$ 速率走实验室时长 $h>0$，再沿 $y$ 方向以 $3/5$ 速率走同样的 $h$，随后停下。第二只交换两段的先后。转速在起点、拐点和终点瞬时改变，位置连续。两只钟同时在事件 $(2h,4h/5,3h/5)$ 重逢并恢复静止。两段的固有时分别为 $3h/5,4h/5$，两只钟面都读出 $7h/5$。
-
-`ARGUED` 给两只钟各带一根起初指向 $x$ 的标记轴，并指定转弯时怎样传送。对相邻未来单位四速度 $u,v$，取在两者所张平面内将 $u$ 送到 $v$、在其洛伦兹正交补上为恒等的助推 $H(u,v)$。在度规 $(+,-,-)$ 下，写 $S_w z=z-2\langle w,z\rangle w/\langle w,w\rangle$。由 $\langle u+v,u+v\rangle=2(1+\langle u,v\rangle)$ 可直接核对 $H(u,v)=S_{u+v}S_u$；故 $H(v,u)=H(u,v)^{-1}$。匀速段保持标记。令 $T=(1,0,0),\ U=(5/3,4/3,0),\ V=(5/4,0,3/4)$。沿 $T\to U\to V\to T$ 用三次上述乘法，初始标记 $(0,1,0)$ 变为 $(0,35/37,-12/37)$。交换次序使速度三角形反向遍历，在共同的末态实验室中读得 $(0,35/37,12/37)$。
-
-因此重逢时的两根单位标记轴，其夹角余弦为 $1081/1369$，从第一根转向第二根的有向正弦为 $840/1369$。这一次可以同时核对出发和抵达事件、累计固有时、末态速度与方向标记。前三项相等，最后一项仍读得出路径拼接的次序。该数值采用理想瞬时助推和指定的标架输运规则。
-
-<a id="clock-reunion-orthogonal-boost-inverse"></a>
-
-**一只末态钟与一根标记轴能反推出两次正交助推各自的钟率吗？** 沿用[同速端点的洛伦兹模型](#clock-reunion-orthogonal-boost-clock-and-frame)。设两次有限助推的基本钟率为 $q_i=1/\cosh\eta_i$，末态率 $q=q_1q_2$。从标记轴测得残余转角大小 $|\Omega|$，记 $p=|\tan(\Omega/2)|$。在这个模型内允许连续快度。
-
-`ARGUED` 令 $S=q_1+q_2$。由 $\tanh^2(\eta_i/2)=(1-q_i)/(1+q_i)$ 得
-
-$$
-p^2=\frac{1+q-S}{1+q+S},\qquad
-S=(1+q)\cos\Omega,\qquad
-q_1,q_2=\frac{S\pm\sqrt{S^2-4q}}{2}.
-$$
-
-因此两项末态读数确定无序的两段率。固定 $0<q<1$ 时，$q_1$ 可取 $[q,1]$，$q_2=q/q_1$，所以 $S$ 恰好遍历 $[2\sqrt q,1+q]$。相应 $p$ 从零到 $(1-\sqrt q)/(1+\sqrt q)$ 的每个值都可实现。端点 $p=0$ 允许某一段快度为零；最大转角只在两段率相等时达到。例如 $q=12/25,\cos\Omega=35/37$ 给出 $S=7/5$，两段率为 $3/5,4/5$。
-
-转角的极值还标出了反演的精度限制。保持 $q$ 不变，把 $\cos\Omega$ 从可行最小值 $2\sqrt q/(1+q)$ 提高 $\varepsilon$，两率之差恰为 $\sqrt{4(1+q)\sqrt q\,\varepsilon+(1+q)^2\varepsilon^2}$。在平衡点附近，余弦读数的线性小变化可对应平方根量级的两段率差。恢复两段的先后次序还需要方向标签。
+- <a id="clock-reunion-orthogonal-boost-clock-and-frame"></a> [同一末态速度能否把两次正交变换等同于一次直达变换？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-clock-and-frame)
+- <a id="clock-reunion-reunion-ordered-velocity-triangle"></a> [若要求在同一事件真正重逢，并把途中走过的钟时也算进去，能否留下次序的痕迹？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-reunion-ordered-velocity-triangle)
+- <a id="clock-reunion-orthogonal-boost-inverse"></a> [一只末态钟与一根标记轴能反推出两次正交助推各自的钟率吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-boost-orthogonal-boost-inverse)
 
 <a id="clock-reunion-two-boost-angle-from-reversal"></a>
 
