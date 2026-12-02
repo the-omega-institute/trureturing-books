@@ -72,6 +72,28 @@ $$
 
 两端静止的锐时长为 $2\ell/C_*+C_*/A$，其中 $D_{2\ell}(C_*)=K$。在最大可行平台速度以下，$D_L$ 的导数为正的 $(Cd'(C)-d(C))(L/C^2-1/A)$，且速度趋零时亏损趋零。在长路的最短可行时间，亏损等于长度 $2\ell$ 可达的最大值，大于 $K$。若长路还要求在接合处停止，两条腿各长 $\ell$。最小亏损对时长严格凸，其导数 $d(C)-Cd'(C)$ 随时间递增，故两腿的最优时间分配相等。此时锐门槛为 $2(\ell/C_*+C_*/A)$，其中 $D_\ell(C_*)=K/2$。
 
+### 由首达双钟反演弧长与变速率 {#ou-native-slew-two-clock-inverse}
+
+`ARGUED` 在上节自由端速比较中，记录最早的共同等时首达时刻 $T$，以及在整个运行区间上固有时之差的绝对最大值 $G$。速率上限 $V$ 固定时，两读数确定弧长 $\ell$ 和标量变速率上限 $A$。记 $x=A\ell$、$s=\min(V,\sqrt{2x})$、$u=2\ell/T$ 与 $J(u)=ud(u)-I(u)$。在门槛处，严格 Jensen 不等式确定长路速率恒定。短路的一次交叉比较若取等，则速率分布必须由起始等待、跨越 $[0,s]$ 的完整斜坡和可能的限速平台组成。一次完整跨越已用尽斜坡所需的占据时间，并达到 Lipschitz 上限。反向斜坡会留下末段等待，故首达条件选定上升方向。
+
+固有时之差从零增至短路速率达到 $u$ 的时刻，随后降回零。其最大值恰为 $G=d(u)(T-\ell/s-s/(2A))+J(u)/A$。读数比 $R=G/T$ 仅依赖 $x$。在 $s=\sqrt{2x}$ 时，令 $m=I(s)/s^2$，则 $u=2m/(1+m^2)$，$R=d(u)(1-u/s)+uJ(u)/s^2$。由 $d(v)/v^2$ 的正项幂级数，$I(s)/s^3\le I(1)=1-\pi/4<1/4$，故 $u<s/2$。又因 $sd(s)>2I(s)$，$m$ 严格增加。$R$ 对 $s$ 的偏导为 $u[d(u)-2J(u)/s]/s^2>0$。设 $r=u/s$，由 $d(u)\le ud'(u)$，$R$ 对 $u$ 的偏导至少为 $d'(u)(1-r)^2+J(u)/s^2>0$。故未触及速率上限时 $R$ 严格增加。
+
+在 $s=V$ 时，令 $e=d(V)/V$、$E=(V/2)d(V)-I(V)$。门槛满足 $2d(u)/u=e-E/x$，且
+
+$$
+ R=d(u)(1-u/(2V))+\frac{uF(u)}{2x},\qquad F(u)=J(u)-(V/2)d(u).
+$$
+
+由 $u\le4e/(4+e^2)$ 与 $V=2e/(1+e^2)$ 得 $u/V<4/5$。利用 $d(u)\le ud'(u)/2$ 及 $2x\ge V^2$ 可得 $R_u\ge(2/5)d'(u)$。令 $r=u/V$，系数下界为 $1-3r/4+u(u-3V/4)/(2x)$。当 $r\le3/4$ 时它至少为 $1-3r/2+r^2$，当 $r\ge3/4$ 时至少为 $1-3r/4$。在 $v\le u$ 上，对数斜率 $v d'(v)/d(v)$ 至多为 $8/3$，故 $I(u)\ge3u d(u)/11$，从而 $F(u)\le(9/110)Vd(u)$。结合 $d(u)/d(V)\le(u/V)^2$ 与 $E\ge Vd(V)/6$，得 $F(u)<2E/5$。对门槛等式求导即有
+
+$$
+ \frac{dR}{dx}=\frac{u}{2x^2}\left[\frac{EuR_u}{ud'(u)-d(u)}-F(u)\right]>0.
+$$
+
+两式在 $x=V^2/2$ 一致。故整个可达读数范围内均可由 $R$ 反求 $x$。由门槛公式确定 $\kappa=k/\ell$，再得 $\ell=2\kappa T/(4+\kappa^2)$、$A=x/\ell$。
+
+当 $x\downarrow0$ 时，代入 $I(s)\sim s^3/6$ 与 $u\sim s/3$ 得 $T\sim3\sqrt{2\ell/A}$ 和 $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$。乘积 $TG\sim(40/27)\ell^2$ 在首项消去未知变速率。以经典黎曼猜想为条件，另将路线标定为正纵坐标 $\gamma$ 对应的 $\ell=\arctan(1/(2\gamma))$，则 $TG\sim(10/27)\gamma^{-2}$。沿固定正 $A$ 的高纵坐标族，联合反演对时间差分误差和整段钟差误差的放大分别为 $\gamma^{3/2}$ 与 $\gamma^{5/2}$ 阶。按首项幂次分解后对解析展开求导，可得 $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$，且 $d\log\gamma/d\log\ell\to-1$。
+
 ### 固定到达时刻的调速上限 {#ou-induced-geodesic-symmetric-speed-band}
 
 §H.2.3 的[两条有理逼近路径](appendix-h-actual-guarded-intrinsic-epoch.md#ou-actual-rational-swapped-closure)可在共同坐标时间 $T$ 内通过调速取得相同固有时。`ARGUED` 在同一超静态模型中，记长路恒速为 $v_l$，短路均速为 $v_s$，且 $0<v_s\le v_l<c$。短路速率保持在 $[v_s-a,v_s+a]\subset(0,c)$，其中 $a>0$。若端点速率自由且短路速率对坐标时间的 Lipschitz 常数至多为 $A>0$，令 $b=\min(a,AT/2)$ 及 $f(v)=\sqrt{1-v^2/c^2}$。短路的平均固有时率最小值为
@@ -604,6 +626,20 @@ $$
 python3 books/omega-unification/replay/prime-power-waist-turns.py
 ~~~
 
+## 子午线三元比较下的反射等价类 {#ou-actual-body-meridian-heap-classes}
+
+`ARGUED` 固定正则子午线 $q(\theta)=e^{i\theta}$，用 Omega 三元比较 $[x,y,z]=xy^{-1}z$。以腰部为角度原点，记三个输入为 $u,v,w$，并令 $|u|+|v|+|w|<\pi/4$，使各个输出都在正则子午线上。输出坐标为 $u-v+w$，同时反射三项输入使输出取反。三个各自的反射类恰在 $u,v,w$ 至多有一项非零时确定唯一输出类。若 $(s_1u-s_2v+s_3w)^2$ 对八种符号恒定，则三个不同的乘积符号的系数 $-2uv,2uw,-2vw$ 必须全为零。
+
+同时反射下不变的平方与两两乘积给出输出
+$$
+(u-v+w)^2=u^2+v^2+w^2-2uv+2uw-2vw.
+$$
+固定的有限频率高度空间可由圆盘观测恢复奇霍普夫高度的两两乘积。因高度 $Z$ 与角度满足 $u=-\arcsin Z/2$，只须将恢复的 $Z_iZ_j/4$ 乘上 $\arcsin(Z_i)/Z_i$ 和 $\arcsin(Z_j)/Z_j$ 两个偶因子，并取其零点处的极限值。在紧正则带上，这两个因子关于对应高度平方是 Lipschitz 的。因此相关核的线性误差给出三元输出平方的线性误差，而腰部的角度绝对值恢复为平方根阶。[子午线反射与相关量](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
+对正输入幅值 $a,b,c$，四个候选输出幅值为 $a+b+c$、$|a+b-c|$、$|a-b+c|$ 和 $|-a+b+c|$。后三项的平方两两相差 $4a(b-c)$、$4b(a-c)$ 和 $4c(a-b)$。三幅值互异时有四个类，恰两项相等时有三个，全相等时有两个。最小平方间隔还要与到最大项的三个差 $4a(b+c)$、$4b(a+c)$、$4c(a+b)$ 比较。误差小于最小间隔的一半即可按最近候选定类。[类别计数与间隔](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7307074622)
+
+共同反射公式用到了同一子午线。对整个虚部空间上的弧体推广，普通射线 $2+i$、$1+i$、$1+j$ 的三元输出为 $3-i+3j-k$，其反射正比于 $11-3i+9j-3k$。若先反射三个输入，则输出为 $3+i+3j+k$。两种输出的有向虚方向不同，因此即使在反射商中仍然不同。[有理数重放](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306998908)
+
 ## 腰球面在锐几何容差处的精确有理修正 {#ou-rational-waist-sharp-equalization}
 
 `ARGUED` 在实际圆腰球面上取两个有理顶点路径，端点相同且总角长同为 $S<\pi$。各腿为锐角，内接点均为直角。用同一条有理短闭合弧登记有符号基点回返。设带正实部的相对旋量为 $W=\cos\theta+u\sin\theta$，其中 $0\le\theta<\pi/2$。要用两条有理修正回路使有符号输出相等，两条修正的最大主旋角所能达到的最小值恰为 $\theta$。两条修正可有完全相同的物理长度及相邻重叠钟。 [实际腰球面与直角转弯](appendix-a-actual-normal-frame-dynamics.md#ou-waist-turn-count-by-transport)
@@ -679,3 +715,45 @@ python3 books/omega-unification/replay/waist-modular-generator-sieve.py
 ~~~
 
 预先指定的有限检验也可加入 $t$ 和 $2t^2-t+1$ 的 $2$-进范数条件。选择 $Q_0$ 时再加入足够深的 $2$-进对数子群，使 $t(P_0+Z)/\log_2 Z\equiv1\bmod4$ 且 $v_2(t)>2$。调整各奇素数处的赋值奇偶后，再乘一个与 $\mathcal S$ 互素的奇整数，使 $\log_2 Q$ 的奇单位为 $1\bmod4$。中国剩余定理允许选择这个模四剩余类。在实等差轨道中取 $K=4\prod_{p\in\mathcal S}p$。这样 $t$ 的奇单位保持 $1\bmod4$，且 $2t^2-t+1\equiv1\bmod4$，两者均是 $\mathbb Q_2(i)$ 的范数。此前的单位计算给出 $2$-进范数判据的必要性。每个 $1\bmod4$ 的单位也能写成两个 $2$-进平方之和。对于 $1\bmod8$ 的单位可直接开平方，对于 $5\bmod8$ 的单位先减去 $4$ 再开平方。
+
+## 同一实际边界上的一次与两次正交接合 {#ou-body-two-right-joins}
+
+`ARGUED` 对沿途四个单位法向 $N_A,N_B,N_C,N_D$，令 $a,b,c$ 为三个相邻锐角重叠。若两个局部法向接合都正交，则 $N_A\cdot N_C=ab$、$N_B\cdot N_D=bc$。写 $N_A=aN_B+\sqrt{1-a^2}P$ 和 $N_D=cN_C+\sqrt{1-c^2}Q$。局部等式使单位向量 $P,Q$ 都垂直于中间平面 $\operatorname{span}\{N_B,N_C\}$。因此
+$$
+N_A\cdot N_D=abc+\sqrt{(1-a^2)(1-c^2)}\,P\cdot Q.
+$$
+三腿全程的法向对数钟可加当且仅当 $P\perp Q$。三维边界的法向球中，中间平面的正交补为二维。在二维经纬截面中，正交补只有一维，因此腿角非零时两个局部接合无法满足全程等式。
+
+每组满足完整乘法律的 $0<a,b,c<1$ 都可在实际正则弧体上实现。令 $\beta=\arccos b$，取中间经向法向弧从纬度 $-\beta/2$ 到 $\beta/2$，虚部方向固定为 $i$。取 $P=j$、$Q=k$。另两腿在 $B,C$ 处是纬向的，由 Gauss 尺度可知实际接合也都正交。它们的第一坐标绝对值至多为 $\sin(\beta/2)<1/\sqrt2$。三条腿和锐角捷径都留在正则带内。跨越腰部的捷径两端第一坐标反号，每条锐角弧的两个正弦插值系数都在 $[0,1]$ 中。[正则法向带与实际直角接合判据](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
+
+以 $A$ 到 $C$ 的逆 Gauss 捷径替代前两腿。末腿切向为纬向，两个法向切向又垂直，因此实际度量下 $C$ 处仍为直角。两条路线有同一对实际端点，分别有一次与两次正交接合，共同端点钟为 $\tau=-\log(abc)$。相对切向保真度损失为
+$$
+\delta_1=\frac{(1-a)(1-b)}{2(1+ab)}.
+$$
+两条路线共用 $C$ 到 $D$ 的末段输运，故相对比较归结为第一个直角三角形。[圆旋子路线的余弦乘积与有序标架](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+再把两次折线路线与 $A$ 到 $D$ 的直达弧比较。在 $C$ 点的同一切标架中，闭环等于两个三角环 $C\to A\to B\to C$ 与 $C\to D\to A\to C$ 的乘积。它们的轴是环境四空间中对应两个三角形平面的单位法向。第一轴为 $\pm Q$。第二轴垂直于 $Q$，因为其平面由 $N_D=cN_C+\sqrt{1-c^2}Q$ 含有 $Q$。因此两个单位旋子乘积的实部等于各自实部的乘积。Gram 公式给出保真度
+$$
+1-\delta_3=\frac{(1+a)(1+b)(1+c)}{4(1+abc)}.
+$$
+
+固定钟读数后，$x\mapsto\log(1+e^{-x})$ 的严格凸性保证分子在 $a=b=c=e^{-\tau/3}$ 时最小。因此锐损失为 $1-\cosh^3(\tau/6)/\cosh(\tau/2)=\tau^2/12+O(\tau^4)$。对乘积为 $w=abc$ 的一次接合，两个重叠之和取最小时的锐损失为 $(1-\sqrt w)^2/[2(1+w)]=\tau^2/16+O(\tau^4)$。采用 Cayley 标定 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$，二者的首项分别为 $1/(768\gamma^4)$ 与 $1/(1024\gamma^4)$。在三腿平衡分段处直接比较匹配的一次与两次接合路线，所得损失为 $\delta_1=1/(2304\gamma^4)+O(\gamma^{-6})$。
+
+### 以同一恒定速率匹配实际弧长 {#ou-body-equal-speed-one-two-joins}
+
+`ARGUED` 一次和两次正交接合也能有相同的实际弧长。令腰宽为 $r_0=(\sqrt2-1)/2$。在上述三腿构造中取法向腿角 $\epsilon/r_0,\sqrt2\epsilon/10,\epsilon/(10r_0)$。实际各腿长除以 $\epsilon$ 后分别趋向 $1,1/10,1/10$。腰部附近的逆 Gauss 度量为 $d\lambda^2/2+r(\lambda)^2d\omega^2$，其中 $r(\lambda)=(\sqrt2\cos\lambda-1)/2$，$d\omega^2$ 为角向单位球面的度量。在经向和纬向法向切向上计算其微分，即得三条极限。
+
+固定端点 $N_A,N_D$，构造在中间法向 $N_K$ 处末腿为纬向的一次接合路线。令 $w=N_A\cdot N_D$，以 $M_D$ 表示 $N_D$ 处法向球上朝纬度增加方向的单位经向，再令 $f=\sqrt{1-N_{D,0}^2}$、$\ell=N_{D,0}/f$。对 $N_D$ 处的单位纬向切向 $E$，记 $p=N_A\cdot E$、$C_*=w-\ell N_A\cdot M_D$。小角区域内有 $C_*>0$。当 $p>0$ 时取
+$$
+z=\frac{p}{\sqrt{C_*^2+\ell^2p^2}},\qquad
+\theta=\arctan z,\qquad
+V=\ell zM_D+\sqrt{1-\ell^2z^2}\,E,\qquad
+N_K=\cos\theta\,N_D+\sin\theta\,V.
+$$
+于是 $N_{K,0}\cos\theta=N_{D,0}$，且 $N_A\cdot V=w\tan\theta$。第一式使 $K$ 处朝 $D$ 的切向为纬向。第二式给出 $(N_A\cdot N_K)(N_K\cdot N_D)=w$。故法向接合和实际接合都为直角，且端点钟与三腿路线相同。
+
+令 $M=1/10$ 为实际经向位移除以 $\epsilon$ 的首阶值，$U=\sqrt{101}/10$ 为其纬向对应值。在 $N_D$ 处纬向平面连续选择方向 $E$，使其在 $N_A$ 的纬向部分上的投影为最大投影的 $x/U$ 倍，其中 $1/10\le x\le1/2$。则直角路线两腿的实际长度除以 $\epsilon$ 后趋向 $x$ 和 $\sqrt{M^2+U^2-x^2}$。这是因为 $\theta=p+O(\epsilon^2)$，腰部逆 Gauss 微分把该纬向位移换算为实际长度 $x\epsilon+O(\epsilon^2)$。另一腿包含剩余的正交纬向分量及经向分量。展开在此 $x$ 闭区间上一致。$x=1/10$ 时极限总长为 $(1+\sqrt{101})/10<6/5$，而 $x=1/2$ 时为 $(5+\sqrt{77})/10>6/5$。当 $\epsilon>0$ 足够小时，精确长度保留这些严格不等式。由 $x$ 的连续性，存在一条单接合路线的实际长度恰等于三腿总长。
+
+在光速归一为一的静态乘积时空中，以相同恒定实际弧长速率 $0<v_0<1$ 遍历两条路线。由于弧长相等，两条路线的坐标时长和固有时长都相同，法向端点钟也相同。圆法向球的反对称横向分析器可用于两条路线共用的环境切标架。它在一次接合路线上为零，在三腿路线上的幅度为 $|\det(N_A,N_B,N_C,N_D)|/(2\sin d)>0$，其中 $d=\arccos w$。三个剩余法向方向使其行列式非零。钟及遍历时间等价仍留下可测的实际输运差。[三角与三腿路线的横向分析器](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+若经典 RH 正零点的虚部为 $\gamma$，则当 $\gamma$ 足够大时可精确指定 Cayley 重叠 $w_\gamma$。三条腿的余弦乘积在小正区间从一连续严格递减。令 $w=w_\gamma$ 所得唯一 $\epsilon$ 为 $\gamma^{-1}$ 阶，横向分析器为 $\gamma^{-2}$ 阶。零点虚部在这里作为指定标定的输入。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
