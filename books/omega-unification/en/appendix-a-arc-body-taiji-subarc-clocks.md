@@ -167,6 +167,28 @@ Consequently $|cA-B|\le(1+c)\epsilon$. Any nonidentity short-window centre in th
 
 If the pointer's absolute angular speed is at most $\pi/T$, finitely many preassigned starts suffice. A window passes if the angular distance of its report from the chosen centre plus the calibrated bound on instrumental angular error is at most $0.004$ radians. This bounds the total deviation of the true increment from that centre. Start at $t=7/10$. If $t<c$, record a short window and set $t\gets t+1$. Otherwise record the forward long window starting at $t-c$ and set $t\gets t-c$. Take $169$ steps in all. Adjacent starts for each duration are close enough for the speed bound to keep the selected centre fixed. Adding the increments of the $99$ short windows and subtracting those of the $70$ long windows on this single record leaves endpoints only $|99-70c|T$ apart. Accounting for the speed and readout bounds gives $|cA-B|<0.010111$. A nonidentity short-window centre requires a mismatch of at least $0.0126637$, so if every window passes this total-error test, all the short windows must read near the identity. [Finite sampling times and the error calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
 
+### When a direct horizontal arc keeps the endpoint or the clock {#ou-hopf-right-join-one-horizontal-leg}
+
+`ARGUED` Consider two acute round legs of lengths $\alpha_1,\alpha_2$ in the horizontal distribution of $q\mapsto qK\bar q$, with a right join. Start at $1$ and use body axes $I,J$ with $IJ=\epsilon K$, $\epsilon=\pm1$. Write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $m=c_1c_2$, $V=s_1s_2$, and $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$. Ordered multiplication gives
+
+$$
+p=(c_1+s_1 I)(c_2+s_2 J)=m+c_2s_1 I+c_1s_2J+\epsilon V K.
+$$
+
+The selected direct round arc has angle $\arccos m$ and gives the same negative-log clock $-\kappa\log m$ as the sum of the legs. Its initial unit tangent has vertical component $\epsilon V/\sqrt{1-m^2}$. Every horizontal round arc from $1$ stays in $\operatorname{span}(1,I,J)$. Projection onto this plane shows that the least total-space endpoint error of a horizontal arc is $\arcsin V$. If the horizontal arc also keeps the clock fixed, its scalar is $m$ and its horizontal length in the quaternion coordinates is $\sqrt{1-m^2}$. Aligning its horizontal part with that of $p$ gives the sharp total-space endpoint distance $\arccos(m^2+H\sqrt{1-m^2})$.
+
+To keep the Hopf endpoint instead, rotate by the right fiber action. The unique acute horizontal endpoint in the same fiber is $p_{\rm hor}=p\exp(-\epsilon K\phi)$, where $\phi=\arctan(V/m)=\arctan(\tan\alpha_1\tan\alpha_2)$. This makes its vertical component zero and its scalar $\sqrt{m^2+V^2}$. Its clock therefore falls short of $-\kappa\log m$ by
+
+$$
+\Delta=\frac{\kappa}{2}\log\!\left(1+\tan^2\alpha_1\tan^2\alpha_2\right).
+$$
+
+The signed AXIOM-Ω kernel $\kappa_\Omega(x,y)=(1+\langle x,y\rangle)/2$ gives $\kappa_\Omega(p,p_{\rm hor})=(1+\cos\phi)/2$. The common Hopf endpoint fixes the base reading. The kernel deficit is $\sin^2(\phi/2)$, with leading term $\phi^2/4$, and reversing the join orientation changes the sign of the fiber correction and gives the same deficit.
+
+With the round Hopf base of radius $1/2$, the target lies at distance $\beta_{\rm hor}=\arccos\sqrt{m^2+V^2}$ from the initial base point. Horizontal endpoints of scalar $m'$ fill the base latitude at distance $\arccos m'$. A clock tolerance $\delta\in[0,\Delta]$ allows scalar at most $m e^{\delta/\kappa}$. The triangle inequality gives the sharp base endpoint error $\arccos(m e^{\delta/\kappa})-\beta_{\rm hor}$, attained at the target azimuth with that scalar. For $\delta\ge\Delta$ the error is zero. The magnitude of the initial derivative in $\delta$ is $m/(\kappa\sqrt{1-m^2})$, which grows like $1/(\kappa\sqrt{\alpha_1^2+\alpha_2^2})$ in the short-angle limit.
+
+Classical RH supplies the critical-line condition for $\alpha_i=2\arctan(1/(2\gamma_i))$ from positive zero heights. As both heights grow, $\phi\sim1/(\gamma_1\gamma_2)$ and $\Delta\sim\kappa/(2\gamma_1^2\gamma_2^2)$. The clock here is the selected overlap reading. The constant-speed Taiji S-arc uses its specified arclength. [Critical-line input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ### The compensating turn and how many legs can share an additive clock {#ou-horizontal-clock-compensation-and-length}
 
 `ARGUED` For two acute horizontal round legs on the unit $S^3$, write $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, $C=c_1c_2$, and $u=s_1s_2/C$. Let $t$ be the inner product of the two forward body directions, with $t=0$ for a right join. The product of the two unit quaternion factors has scalar $C-s_1s_2t$ and vertical magnitude $s_1s_2\sqrt{1-t^2}$. The horizontal representative of their terminal Hopf fiber therefore has nonnegative scalar $M$ satisfying

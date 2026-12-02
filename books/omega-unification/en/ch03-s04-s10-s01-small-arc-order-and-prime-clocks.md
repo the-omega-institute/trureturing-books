@@ -510,6 +510,29 @@ For the specified inverse-square zero law, the Fourier series of $m^2-1/30$, the
 
 A second native reference $U'=(1-i-j+k)/2$ has contrast $\Delta_{U'}=(w-\sin L)z/2$, where both contrasts compare direct and fair-order probabilities with the same split law. Since $w-z=\cos L$, the combination $\Delta_U+\Delta_{U'}-\cot L\,(\Delta_U-\Delta_{U'})$ equals $z^2$ pointwise. Divide its mean by $L^4$ to measure $\mathbb E[m^2]$ with a downward bias of at most $L^2/48$. Indeed $0\le m-z/L^2\le m(1-2m)L^2/6$ follows from $0\le x-\sin x\le x^3/6$ on the leg range. An absolute measurement error in the difference of contrasts enters this combination with factor $|\cot L|$. [Derivation and readout protocol](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7322853739)
 
+## Two readings separate one right turn from two {#ou-one-two-right-turn-separation}
+
+`ARGUED` On the signed unit rotor sphere, compare each three-leg route with two local right turns to a two-leg route with one right turn and the same endpoints. Let $g>0$ be the endpoint overlap for each pair. Read the normalized logarithmic time difference $X=\log(g/\prod_i\cos a_i)$, where $a_i$ are the leg angles, and the transverse exchange transport $\chi$ around the route closed by the direct short return arc. Both readings vanish for the two-leg route. The cosine product gives $X=0$, and the loop lies in a three-dimensional linear subspace, so its normal is parallel along the loop and $\chi=0$. Such a route exists for every $0<g<1$. Choose its corner in the span of the endpoint bisector and a unit normal to the endpoint plane, with overlap $\sqrt g$ with each endpoint.
+
+For three equal legs take $0<a\le\pi/6$ and write $s=\cos a$, $t=\sin a$, $\lambda=t^2/s^3$, and $\rho=(1+s+s^2)/(1+s)$. Let $\theta$ be the oriented angle between the endpoint residuals in the common orthogonal complement of the middle vertices, with $x=\cos\theta$ and $y=\sin\theta$. Endpoint overlap and transport give
+
+$$
+X=\log(1+\lambda x),\qquad \chi=t^2 f_a(x)y,\qquad
+f_a(x)=\frac{1+[(1-s)/(1+s)]x}{2\sqrt{(\rho-x)(1+s^3+t^2x)}}.
+$$
+
+The least maximum coordinate gap is $-\log(1-\lambda n_*)$, where $n_*\in(0,1/3)$ is the unique solution of $-\log(1-\lambda n)/t^2=f_a(-n)\sqrt{1-n^2}$. On the negative-residual side the time magnitude strictly increases and the transport magnitude strictly decreases, giving the minimum at their crossing. At $n=1/3$ the normalized time difference is at least $1/3$, while $f_a(-1/3)\le f_a(0)\le4/\sqrt{143}$ gives a transport magnitude below $1/3$ after multiplication by $\sqrt{8/9}$. A point on the positive side that matches the time magnitude at $n\le n_*$ must have $p=n/(1-\lambda n)$. Since $\lambda<2/5$, we have $p<2/5$ and $p-n\le(p+n)/14$. The bounds $(\log f_a)'\ge6/55$ and $|[\log\sqrt{1-z^2}]'|\le10/21$ for $0\le z\le2/5$ give a log ratio of transport magnitudes at least $6(p+n)/55-10(p-n)/21$. This is positive at a matching $p>0$. The zero-residual reading also exceeds the negative-side minimum. Exactly the two mirror orientations attain the least separation. [Three-leg transport formula and replay](https://github.com/the-omega-institute/trureturing-books/pull/4957)
+
+With absolute error $\epsilon$ allowed in each coordinate of each route, guaranteed separation requires $2\epsilon$ strictly below that minimum separation. At equality the two closed error boxes intersect. Dividing the reading pair by $a^2$ gives $(x,y/[2\sqrt{3-2x}])+O(a^2)$ uniformly. The sharp equal-leg error radius is therefore $ma^2/2+O(a^4)$, where the unique positive root of $8m^3+13m^2=1$ is $m\approx0.257672247842$.
+
+With total angle $\sigma$ fixed, optimize the leg lengths. Write $a_i=\sigma u_i$, $\sum_i u_i=1$, $w=u_1u_3$, and $S=\sum_i u_i^2$. The quadratic reading is $\sigma^2 w(x,u_2y/[2\sqrt{S-2wx}])$. The least separation occurs on the negative half of the circle where $x=-z$. At fixed $u_2$ both coordinate magnitudes increase with $w$ in the interior, so the best quadratic allocation has equal outer legs. Write $R$ for the ratio of the middle leg to the first leg. Balancing the readings gives $R=2\sqrt{2}\,z\sqrt{(1+z)/(1-5z^2)}$. The unique maximum of $z/(2+R)^2$ on $0<z<1/\sqrt5$ satisfies
+
+$$
+R\left(1+\frac{z}{1+z}+\frac{10z^2}{1-5z^2}\right)=2.
+$$
+
+On the negative half of the circle $S-2wx\ge1/3$, so the remainder is uniform over all leg proportions. At the fixed optimal proportions the squared denominator is bounded below on the whole circle. Thus the best worst-case separation over all proportions is $0.0286601581155\,\sigma^2+O(\sigma^4)$. The proportions attaining its leading term are approximately $(0.3389070083,0.3221859834,0.3389070083)$, with sharp error radius equal to half the separation.
+
 ## Sharp clock errors for five and six equal short legs {#ou-short-orthogonal-clock-minimax}
 
 Take $m=5$ or $6$ selected round legs of common angle $\alpha$ on the unit $S^3$, with exact right turns and successive acute lifts $q_0,\ldots,q_m$. Let $\delta_m(\alpha)$ be the least possible maximum absolute difference between the absolute endpoint overlap of a contiguous subpath and the product of its adjacent overlaps. Put $h=2\sin(\alpha/2)$. The sharp short-angle laws are
