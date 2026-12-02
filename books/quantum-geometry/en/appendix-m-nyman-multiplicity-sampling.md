@@ -45,6 +45,25 @@ The first identity holds for $0<r\leq1$. In the second, take $0<z\leq1$ and writ
 
 For any fixed set of fewer than $M$ samples, the linear map from weights to readings has a nonzero kernel vector. Its positive and negative parts give distinct nonnegative weights with identical readings. The lower bound allows the total mass to vary. [Collision with too few samples](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredMultiplicitySamples.fewer_samples_collision) These statements use exact readings. Error bounds for noisy readings depend on the sample locations.
 
+**Noise when the positive depths shrink toward the anchor.** Fix $M\ge2$ and distinct $z_1,\ldots,z_{M-1}\in(0,1]$. With the anchor at $k_0=0$, choose the positive sample locations by $r_i=t z_i$, $0<t\le1$, and let $L(t)$ map the real weight vector to the $M$ original readings. Write $\beta_i=(z_i^2\prod_{h\ne i}(z_i-z_h))^{-1}$, with the product over other positive nodes. As $t\downarrow0$, the scaled inverse $t^M L(t)^{-1}$ converges to the rank-one map
+
+$$
+R(a)_m=\frac{(-1)^{m+1}\binom{M}{m}}{I_M}
+\sum_{i=1}^{M-1}\beta_i(a_0-a_i),\qquad 1\le m\le M.
+$$
+
+The proof interpolates $\sum_{j=1}^M I_jt^jf_j X^{j-1}$ at $0,z_1,\ldots,z_{M-1}$. The anchor gives the value $t a_0/4$ and the positive nodes give $(a_0-a_i)/((1+k_i)z_i)$. After scaling the recovered weights by $t^M$, the terms from the lower profile coefficients tend to zero, leaving the divided difference of highest order. [Scaled inverse limit](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.scaled_inverse_tendsto) · [Rank of the limit](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.limitingMatrix_rank)
+
+With maximum norms in the reading and weight spaces, the worst-case amplification of arbitrary signed reading errors satisfies
+
+$$
+\lim_{t\downarrow0}t^M\|L(t)^{-1}\|_{\infty\to\infty}
+=\frac{\binom{M}{\lfloor M/2\rfloor}}{I_M}
+\left(\left|\sum_i\beta_i\right|+\sum_i|\beta_i|\right)>0.
+$$
+
+The first term in parentheses measures the anchor's contribution. For $M=2$, substituting $I_2=\pi/2$ and $\beta_1=1/z_1^2$ gives $8/(\pi z_1^2)$. The bound $M$ and the depth ratios are fixed, and the errors are measured on the original coefficient readings. [Exact amplification constant](lean:D5/S3/Analytic/ShiftedXiPoisson/AnchoredSamplingStability.inverse_norm_tendsto)
+
 **Sampling only at positive parameters.** If $M=1$ or $M$ is even, any $M$ distinct parameters in $(0,1]$ determine all real weights. For each odd $M\ge3$, there is a set of $M$ distinct parameters in $(0,1)$ at which two different nonnegative weight vectors give the same readings. The collision allows the total mass to vary. [Uniqueness from positive samples](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_identify_of_even_or_one) · [Collision for odd multiplicity bounds](lean:D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd)
 
 Order the sample locations and keep their readings in the same order. Set $r=4k/(1+k)^2$. Using $1+k=2/(1+\sqrt{1-r})$, the rescaled positive reading is

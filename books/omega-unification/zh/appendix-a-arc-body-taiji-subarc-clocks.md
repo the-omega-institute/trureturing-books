@@ -167,6 +167,28 @@ $$
 
 若已知指针的角速率绝对值至多 $\pi/T$，两种窗只需在有限多个预先安排的起点读取。每个窗口以报告到所选站心的角距离，加上仪器经校准的角误差上界，两者之和至多 $0.004$ 弧度才算通过。该总和约束真实增量到该站心的偏差。从 $t=7/10$ 起，若 $t<c$ 则取短窗并令 $t\gets t+1$，否则取起于 $t-c$ 的正向长窗并令 $t\gets t-c$。共作 $169$ 步。每种时长的相邻起点足够接近，限速使所选中心保持一致。沿同一条记录加上 $99$ 个短窗增量、减去 $70$ 个长窗增量，末点与起点仅相距 $|99-70c|T$。按限速和单窗误差折算，得到 $|cA-B|<0.010111$。非单位短窗中心所需的失配至少为 $0.0126637$，因此只要每个窗口都通过这项总误差检验，全部短窗只能读到单位相位附近。[有限个起点的取法与误差核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334635918)
 
+### 水平直达弧何时能保住端点或钟读数 {#ou-hopf-right-join-one-horizontal-leg}
+
+`ARGUED` 在 $q\mapsto qK\bar q$ 的水平分布内取两条角长为 $\alpha_1,\alpha_2$ 的急角圆弧，以直角相接。从 $1$ 出发，取体坐标轴 $I,J$ 使 $IJ=\epsilon K$，其中 $\epsilon=\pm1$。记 $c_i=\cos\alpha_i$、$s_i=\sin\alpha_i$、$m=c_1c_2$、$V=s_1s_2$，以及 $H=\sqrt{c_2^2s_1^2+c_1^2s_2^2}$。依序相乘得
+
+$$
+p=(c_1+s_1 I)(c_2+s_2 J)=m+c_2s_1 I+c_1s_2J+\epsilon V K.
+$$
+
+选定的圆球直达弧角长为 $\arccos m$，其负对数钟 $-\kappa\log m$ 等于逐腿读数之和。它的初始单位切向有竖直分量 $\epsilon V/\sqrt{1-m^2}$。从 $1$ 出发的所有圆球水平弧都在 $\operatorname{span}(1,I,J)$ 内。投影到该空间表明，水平弧在总空间能达到的最小端点误差是 $\arcsin V$。若水平弧还保持同一钟读数，其端点标量为 $m$，四元数的水平分量长度为 $\sqrt{1-m^2}$。令水平分量与 $p$ 的对应分量同向，得到锐总空间端点距离 $\arccos(m^2+H\sqrt{1-m^2})$。
+
+若保持 Hopf 端点，则施加右侧纤维旋转。同一纤维上唯一急角水平端点是 $p_{\rm hor}=p\exp(-\epsilon K\phi)$，其中 $\phi=\arctan(V/m)=\arctan(\tan\alpha_1\tan\alpha_2)$。它的竖直分量为零，标量为 $\sqrt{m^2+V^2}$。它的钟比 $-\kappa\log m$ 短
+
+$$
+\Delta=\frac{\kappa}{2}\log\!\left(1+\tan^2\alpha_1\tan^2\alpha_2\right).
+$$
+
+AXIOM-Ω 的带号比较核 $\kappa_\Omega(x,y)=(1+\langle x,y\rangle)/2$ 给出 $\kappa_\Omega(p,p_{\rm hor})=(1+\cos\phi)/2$。共同的 Hopf 端点固定底空间读数。核亏损为 $\sin^2(\phi/2)$，首项为 $\phi^2/4$，纤维修正的两个方向给出同样的亏损。
+
+取半径 $1/2$ 的圆球 Hopf 底空间，目标点离初始底点的距离是 $\beta_{\rm hor}=\arccos\sqrt{m^2+V^2}$。标量为 $m'$ 的水平端点布满距离为 $\arccos m'$ 的底空间纬圈。钟容差 $\delta\in[0,\Delta]$ 允许标量至多为 $m e^{\delta/\kappa}$。三角不等式给出锐底空间端点误差 $\arccos(m e^{\delta/\kappa})-\beta_{\rm hor}$，在目标方位取该标量时达到。若 $\delta\ge\Delta$，误差为零。误差对 $\delta$ 的初始导数绝对值为 $m/(\kappa\sqrt{1-m^2})$，短角极限按 $1/(\kappa\sqrt{\alpha_1^2+\alpha_2^2})$ 增大。
+
+经典 RH 给出正零点在临界线的条件，由高度 $\gamma_i$ 取 $\alpha_i=2\arctan(1/(2\gamma_i))$。两高度均趋大时，$\phi\sim1/(\gamma_1\gamma_2)$，$\Delta\sim\kappa/(2\gamma_1^2\gamma_2^2)$。这里的钟使用选定的重叠读数。太极 S 弧的恒速计时使用其指定弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
 ### 等钟的补偿转角与连续路线的腿数上界 {#ou-horizontal-clock-compensation-and-length}
 
 `ARGUED` 在单位 $S^3$ 上取两条急角水平圆弧。记 $c_i=\cos\alpha_i$、$s_i=\sin\alpha_i$、$C=c_1c_2$、$u=s_1s_2/C$。令 $t$ 是两个沿前进方向的体坐标切向内积，直角时 $t=0$。两单位四元数因子的乘积标量为 $C-s_1s_2t$，竖直分量幅度为 $s_1s_2\sqrt{1-t^2}$。因此终端 Hopf 纤维的水平代表有非负标量 $M$，满足
