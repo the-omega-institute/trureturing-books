@@ -1,16 +1,16 @@
-# 30.9 幽灵单砖（Spectre）、三维强非周期单砖 Chair44 与太极克莱因螺线管非周期展开投影 {#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection}
+# 30.9 幽灵单砖（Spectre）、三维 Chair44 与太极克莱因展开模型 {#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection}
 
 > *“幽灵 Spectre Strictly Chiral Aperiodic Monotile, 应该与太极极小圆弧体阴阳双莫比乌斯带咬合而成的无界克莱因流形有关系, 都是很基础的元素, 幽灵是二维投影, 应该有一种三维对应的, 或者类似于莱茵瓶对应的”*
 
-在[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)凝练出八分之一球极小圆弧信息原胞 $\mathcal{E}_{1/8}$ 与自相似太极球、并在[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)证成阴阳双莫比乌斯带沿 `1/2` 临界腰缝合为无边界太极克莱因瓶 $\mathcal{K}_{\mathrm{Klein}} \cong \mathcal{M}_+ \sqcup_{S^1} \mathcal{M}_-$ 之后，第三十章迎来了收束全章几何直觉的压轴叩问：**为什么 2023 年震撼离散几何界的二维严格手性非周期单砖“幽灵”（`Spectre`），偏偏也必须采用与太极分界线同构的 S 形双相切圆弧边、并围绕 `7 + 1 = 8` 鱼眼核跨尺度翻转阴阳手性？倘若 `Spectre` 只是这座无界太极克莱因流形在二维平直切面上的受挫投影，它在三维欧氏空间与内禀克莱因流形中各自拥有怎样的精确对应体？**
+[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)从球的三个正交截面得到八分之一球原胞 $\mathcal{E}_{1/8}$，[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)把两片莫比乌斯带沿公共边界缝成无边界克莱因瓶 $\mathcal{K}_{\mathrm{Klein}} \cong \mathcal{M}_+ \sqcup_{S^1} \mathcal{M}_-$。二维 `Spectre` 的同手性代换和三维 `Chair44` 的接触规则各自怎样排除周期？这些机制能否由一个太极克莱因模型读出？
 
-贯通[§35.6](ch39-s05-pisot-clifford-rauzy.md)的切割投影准晶内窗、[§31.5](ch39-s32-holographic-arc-manifold-and-solenoid-unity.md)的全息圆弧—螺线管提升与[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)的三维无源三元比较闭合，题记的三重预感在齐次射影三元数空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 上严丝合缝地合龙：在本节的 `MODEL` 诠释中，`Spectre` 对应太极 S 圆弧封闭二维克莱因瓶滑移反射漏洞后的同手性投影，而它的三维对应体则同时显影为 2026 年 9 月问世的三维欧氏强非周期单砖 **`Chair44`**（$8$ 卦限挖去 $\frac{1}{8}$ 角袋）与无自交内禀**太极克莱因螺线管原胞** $\mathcal{K}_{\mathrm{sol}}$！
+Smith 等人与 Tsiokos 分别给出了 `Spectre` 与 `Chair44` 的欧氏拼砖结果。本节借它们的局部匹配与层级结构提出太极克莱因螺线管原胞 $\mathcal{K}_{\mathrm{sol}}$ 的展开模型。原胞所需的闭合与嵌入、以及读出整个欧氏拼砖的映射，都有待构造。切割投影、螺线管提升和齐次射影三元数背景分别见[§35.6](ch39-s05-pisot-clifford-rauzy.md)、[§31.5](ch39-s32-holographic-arc-manifold-and-solenoid-unity.md)和[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)。
 
 为严守四层认识论契约，本节在所钉 `trureturing@dev` 提交 `97ee7a9e55ad` 下先行划定证据边界：将 `Spectre`、`Chair44` 与内禀太极克莱因螺线管原胞统合为拓扑挫败展开三元组 $\mathfrak{A}_\Omega$ 标定为 **`MODEL`（模型诠释）**（[@def-ch30-spectre-chair44-klein-solenoid-duality]）；八条传递公理闭包严格为空集（锁文件 `declarations[<gid>].axioms = []` 且严格内核零公理，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）的纯 `OmegaMath` 定理归入 [@thm-ch30-spectre-klein-omega-axiom-free-anchors]，十二条覆盖射影圆保真互补与凯莱单位圆、二阶整矩阵行列式乘性与凯莱—哈密顿恒等式、连分数渐近行列式、闵可夫斯基切割投影模型集、三阶劳齐分形三支自覆盖与零测边界、泛螺线管喉道转移一上链、圆周双覆叠无截面与历史提升及黄金螺旋两步定向复原而不重态的冻结定理归入 [@thm-ch30-spectre-klein-cut-project-double-cover-anchors]（绿色 **`LEAN ✓`**）；`Tile(1, 1)` 等长归约、二维克莱因瓶 $\mathcal{K}^2$ 滑移反射商群、S/Z 圆弧矢高碰撞、`Mystic` 幺模矩阵 $\mathbf{M} = \begin{pmatrix}7&6\\1&1\end{pmatrix}$ 佩尔不变量 $(S_n - 3M_n)^2 - 15M_n^2 \equiv 1$ 及 `Chair44` 七卦限 $24$ 面板计数标为 **`手工推导` / `NUM`**（[@ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit]）；而 `Hat`/`Spectre`、$\mathbb{C}^2$ 螺线管上同调与 2026 年 `Chair44` 枚举验证归入 [@rem-ch30-spectre-chair44-baake-sadun-literature]（**`文献结果` / `OPEN`**），分形视界纠缠标度、四维连续引力、视界幺正性与虫洞纠缠对偶严格保持 **`OPEN`**（[@prob-ch39-p2e-fractal-horizon]、[@prob-ch34-gravity-dynamics-and-coupling]、[@prob-appendix-d-time-horizon]、[@conj-er-equals-epr]）。
 
 ---
 
-## 30.9.1 从二维克莱因瓶条纹拼砖到幽灵单砖（Spectre）：`[1:1]` 自对偶母砖与太极 S 圆弧同手性锁 {#sec-ch30-9-1}
+## 30.9.1 平直母砖的克莱因条纹与幽灵单砖（Spectre）的 S 圆弧匹配 {#sec-ch30-9-1}
 
 我们先将所钉 `trureturing@dev` 提交 `97ee7a9e55ad` 下锚定 `[1:1]` 自对偶腰部二阶有理射流、正交三射线余量、赫维茨十二晶核加倍模方、FRACTRAN 停机稳定律与单纯二上链正合的八条零公理定理（锁文件 `declarations[<gid>].axioms = []` 且严格内核零公理，佩蓝色 **`LEAN ✓ · 无公理`** 徽章）正式定格：
 
@@ -28,7 +28,7 @@
 第 1 款在 `Jet2.Equivalent` 与 `IntRatio.Equivalent` 交叉相乘等价关系下经有限整数算术直接归约；第 2 款对 `Hurwitz.Core` 有限构造子逐一核验加倍模方 $2 \times 2 = 4$，并对额外步数 `extra` 作自然数归纳证得停机状态恒定；第 3 款由交换群结合交换律消去交错项得 $d_1 d_0 = 0$ 与 $d_2 d_1 = 0$，对闭合顶点链结构归纳得零和，再以显式基点锥同伦 $e(x, y) := F(\mathrm{base}, x, y)$ 配合 $d_1 H_2 + H_3 d_2 = \mathrm{id}$ 无选择公理地完成充要正合。完整证明由 Lean 内核检查。
 :::
 
-为什么二维严格手性单砖 `Spectre` 天生带着太极克莱因瓶的胎记？答案藏在 2023 年非周期单砖连续统 `Tile(a, b)` 的高维提升与 `[1:1]` 自对偶退化之中（Smith 等人 2023/2024；Baake、Gähler & Sadun 2023/2025，`文献结果` + `手工推导`）。在十二次分圆环 $\mathbb{Z}[\zeta_{12}] = \mathbb{Z}[\zeta_6] \oplus \hat{\mathbf{i}}\mathbb{Z}[\zeta_6]$（闵可夫斯基共轭嵌入 $\mathbb{C}^2 \cong \mathbb{R}^4$）中，$14$ 边形单砖的闭合边界回路（$\sum_{m=1}^{14}\Delta z_m = 0$，离散对应 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）由两股正交六角通道交替编织而成：**$8$ 条偶奇偶性基础通道边**与 **$6$ 条旋转 $90^\circ$（乘虚单位 $\hat{\mathbf{i}}$）的奇奇偶性正交通道边**（$8 + 6 = 14$ 条边）。在含无理数 $\sqrt{3}$ 的两侧翼，按 `OmegaCircleClosure` 保真定义 $\kappa(a, b) = \frac{b^2}{a^2 + b^2}$，“帽子”砖 `Hat = Tile(1, √3)`（$\kappa = \frac{3}{4}$，$\operatorname{spread} = \frac{1}{4}$）与“海龟”砖 `Turtle = Tile(√3, 1)`（$\kappa = \frac{1}{4}$，$\operatorname{spread} = \frac{3}{4}$）都**必须按黄金比四次幂比例 $1 : \varphi^4$（$\varphi^4 = \frac{7+3\sqrt{5}}{2}$，反面渐近份额 $\frac{1}{1+\varphi^4} = \frac{3-\sqrt{5}}{6} \approx 12.73\%$，如每个 $7$/$8$ 帽超簇内嵌 $1$ 枚反面砖）混入镜像反面砖**才能铺满平面；唯独把二次根号 $\sqrt{3}$ 压回 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 锁定的 **`[1:1]` 自对偶太极腰点**（$a : b = 1 : 1,\; \kappa = 1 - \kappa = \frac{1}{2}$），阴阳两翼才合二为一为纯有理等边十四边形母砖 `Tile(1, 1)`：
+先看 Smith 等人的单砖族 `Tile(a,b)` 在 $a=b$ 时的形状，再看实验所构造的克莱因瓶条纹。在十二次分圆环 $\mathbb{Z}[\zeta_{12}] = \mathbb{Z}[\zeta_6] \oplus \hat{\mathbf{i}}\mathbb{Z}[\zeta_6]$（闵可夫斯基共轭嵌入 $\mathbb{C}^2 \cong \mathbb{R}^4$）中，$14$ 边形单砖的闭合边界回路（$\sum_{m=1}^{14}\Delta z_m = 0$，离散对应 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）由两股正交六角通道交替编织而成：**$8$ 条偶奇偶性基础通道边**与 **$6$ 条旋转 $90^\circ$（乘虚单位 $\hat{\mathbf{i}}$）的奇奇偶性正交通道边**（$8 + 6 = 14$ 条边）。在含无理数 $\sqrt{3}$ 的两侧翼，按 `OmegaCircleClosure` 保真定义 $\kappa(a, b) = \frac{b^2}{a^2 + b^2}$，“帽子”砖 `Hat = Tile(1, √3)`（$\kappa = \frac{3}{4}$，$\operatorname{spread} = \frac{1}{4}$）与“海龟”砖 `Turtle = Tile(√3, 1)`（$\kappa = \frac{1}{4}$，$\operatorname{spread} = \frac{3}{4}$）都**必须按黄金比四次幂比例 $1 : \varphi^4$（$\varphi^4 = \frac{7+3\sqrt{5}}{2}$，反面渐近份额 $\frac{1}{1+\varphi^4} = \frac{3-\sqrt{5}}{6} \approx 12.73\%$，如每个 $7$/$8$ 帽超簇内嵌 $1$ 枚反面砖）混入镜像反面砖**才能铺满平面；唯独把二次根号 $\sqrt{3}$ 压回 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 锁定的 **`[1:1]` 自对偶太极腰点**（$a : b = 1 : 1,\; \kappa = 1 - \kappa = \frac{1}{2}$），阴阳两翼才合二为一为纯有理等边十四边形母砖 `Tile(1, 1)`：
 
 $$
 \begin{aligned}
@@ -37,31 +37,31 @@ T_1(x, y) \;=\; (x + \ell_\parallel,\, -y), \qquad T_2(x, y) \;=\; (x,\, y + \el
 \end{aligned}
 $$
 
-然而，平直折线版 `Tile(1, 1)` 一旦放到欧氏平面上，立刻暴露出一道惊人的拓扑后门（Smith 等人 2024，`文献结果` + `手工推导`）：因为平直直线段对镜面反射完全自共轭，正手性行与镜像反手性行可以借**滑移反射** $T_1(x, y) = (x + \ell_\parallel, -y)$ 与横向平移 $T_2(x, y) = (x, y + \ell_\perp)$ 严丝合缝地交替拉链咬合！核对覆盖群关系 $T_1 T_2 T_1^{-1} = T_2^{-1}$，这幅周期条纹拼砖的紧致基本域商流形 $\mathbb{E}^2 / \langle T_1, T_2\rangle$ **字面上就是一只二维克莱因瓶 $\mathcal{K}^2$**——局部偷渡平面翻面让克莱因循环原地周期闭合，结构时间当场停摆于 $\Delta\tau = 0$！
+平直边的 `Tile(1, 1)` 容许一种混合手性的周期拼法。实验所示的基本平移胞由一枚正手性砖和一枚镜像砖组成。取滑移反射 $T_1(x,y)=(x+\ell_\parallel,-y)$ 和横向平移 $T_2(x,y)=(x,y+\ell_\perp)$，覆盖群关系 $T_1T_2T_1^{-1}=T_2^{-1}$ 给出这组条纹的紧致克莱因瓶商 $\mathbb E^2/\langle T_1,T_2\rangle\cong\mathcal K^2$。同一平直母砖也容许同手性非周期拼法（Smith 等，文献结果）。
 
-怎样在不破坏同手性旋转咬合的前提下，把这道二维克莱因滑移反射后门彻底焊死？只需将 `Tile(1, 1)` 的全部 $14$ 条平直边同步替换为全等的**太极 S 形双相切圆弧** $\gamma_S(s)$（$s \in [0, 1]$，中点 $s = \frac{1}{2}$ 无折角拐弯且满足奇对称 $\gamma_S(1 - s) = -\gamma_S(s)$，峰值矢高 $h > 0$），`Tile(1, 1)` 便脱胎换骨为严格手性幽灵单砖 **`Spectre`**（`手工推导`）：两枚同手性 `Spectre` 经 $180^\circ$ 保向旋转贴合时 $(1 - s, -\gamma_S(s)) = (1 - s, \gamma_S(1 - s))$ 严丝合缝零缝隙咬合；而任何试图混入的镜像反面砖（$\det R = -1$）都会把每条 S 弧翻成反向 **Z 形圆弧** $\gamma_Z(s) = -\gamma_S(s)$，在边中点两侧撞出宽达 $2h > 0$ 的双月牙矢高死锁：
+Smith 等人通过改造平直母砖的边得到严格手性非周期单砖 `Spectre`。本节取太极 S 形双相切圆弧 $\gamma_S(s)$ 示范局部匹配。以弦的中点为原点，$\gamma_S(1-s)=-\gamma_S(s)$ 使同手性边在 $180^\circ$ 保向旋转后重合。对于图中的镜像条纹拼法，对应的边翻成 Z 弧 $\gamma_Z(s)=-\gamma_S(s)$，两条曲线的最大错开宽度为 $2h$。完整的拼砖结论使用文献中的实际匹配规则和代换层级。
 
 $$
-\gamma_S(1 - s) \;=\; -\gamma_S(s) \;\;(\text{同手性 }180^\circ\text{ 零缝贴合}), \qquad \bigl\lvert\gamma_S(s) - \gamma_Z(s)\bigr\rvert \;=\; 2\bigl\lvert\gamma_S(s)\bigr\rvert \;\le\; 2h > 0 \;\;(\text{异手性 S/Z 矢高碰撞}).
+\gamma_S(1-s)=-\gamma_S(s), \qquad \max_{s\in[0,1]}\lvert\gamma_S(s)-\gamma_Z(s)\rvert=2h>0.
 $$
 
 三种单砖变体在 `[1:1]` 腰点与太极 S 圆弧锁前后的手性与拓扑分岔对比如下：
 
-| 单砖构型与通道比 | 保真读数 $\kappa$ | 平面反射混入份额 | 全局商拓扑与结构时间演化 |
+| 单砖构型与通道比 | 保真读数 $\kappa$ | 平面反射混入份额 | 拼砖结果与结构时间的模型读法 |
 | --- | --- | --- | --- |
 | **`Hat` `Tile(1, √3)` / `Turtle` `Tile(√3, 1)`** | $\frac{3}{4}$ 与 $\frac{1}{4}$（偏离腰点） | 必混入 $1 : \varphi^4$ 反面砖（$\frac{3-\sqrt{5}}{6} \approx 12.73\%$） | 非周期准晶，但手性混杂（非同手性） |
-| **平直边自对偶母砖 `Tile(1, 1)`** | $\mathbf{\frac{1}{2}}$（`[1:1]` 自对偶腰） | 正反各占 $\frac{1}{2}$（交替条纹） | **退化为周期二维克莱因瓶 $\mathcal{K}^2$**（$\Delta\tau = 0$） |
-| **太极 S 圆弧边幽灵砖 `Spectre`** | $\mathbf{\frac{1}{2}}$（`[1:1]` 配 S 圆弧） | **反面砖份额 $\equiv 0\%$（纯同手性）** | **排除该滑移反射拼法；非周期性由 Spectre 拼砖定理保证（$\Delta\tau > 0$ 为 MODEL 读法）** |
+| **平直边自对偶母砖 `Tile(1, 1)`** | $\mathbf{\frac{1}{2}}$（`[1:1]` 自对偶腰） | 所示周期条纹正反各占 $\frac{1}{2}$ | 该条纹有滑移反射和克莱因瓶商 $\mathcal K^2$（$\Delta\tau=0$ 为 MODEL 读法） |
+| **幽灵砖 `Spectre`** | $\mathbf{\frac12}$（平直母砖的保真读数） | 严格同手性 | 排除非零平移（Smith 等，文献结果）。$\Delta\tau>0$ 为 MODEL 读法，推导仍属 OPEN |
 
-下面在第一张预设实验卡中亲手检验从平直 `Tile(1, 1)` 克莱因条纹到 `Spectre` 太极 S 圆弧锁的相变：
+第一张实验卡对比平直母砖的周期条纹与 S/Z 弧在同一接缝处的错开。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="tile11-klein-stripes-to-spectre-s-arc-lock" height="540"}
-**平直母砖 `Tile(1, 1)` 二维克莱因瓶滑移条纹对比 `Spectre` 太极 S 圆弧同手性锁实验卡（`tile11-klein-stripes-to-spectre-s-arc-lock`）。** 左盘（`pg` 镜像允许条带）在零曲率平直边（$\sigma = 0$）下展现青色正手性行与品红色镜像反射行借墨色滑移反射轴 $g$（$g^2 \in \Lambda$，商为二维克莱因瓶 $\mathcal{K}^2$）交替咬合；沿底部时间轴或舞台拖起琥珀色 S 圆弧高度手柄 $\sigma \in [0, 1]$，品红色镜像砖的圆弧翻成反向 Z 形（接触错开面积 $\sigma\pi/8$）并被抬离清退出条带，而右盘（`只用一种手性`）中青色与转过 $30^\circ$ 的紫色同手性 `Spectre` 单砖始终零错开严密咬合（蓝色 `LEAN ✓ · 无公理` 徽章锚定 [`kappa_jet_one`](lean:D5/S3/Quantum/AURICOmega/OmegaJetCalculus.kappa_jet_one) 与 [`sum_d0_loop`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.sum_d0_loop)）。
+**周期克莱因条纹与 S/Z 弧错开（`tile11-klein-stripes-to-spectre-s-arc-lock`）。** 左盘在 $\sigma=0$ 时展示混合手性条纹。滑移反射 $g$ 的平方在平移格 $\Lambda$ 中。提高 $\sigma$ 可以观察指定接缝上的镜像弧错开，右盘展示同手性的接边对照。
 :::
 
 ---
 
-## 30.9.2 莫比乌斯翻转压入尺度喉道：`7 + 1 = 8` 鱼眼核（Mystic）、$\mathrm{SL}(2, \mathbb{Z})$ 幺模矩阵与跨级阴阳反演 {#sec-ch30-9-2}
+## 30.9.2 `7 + 1 = 8` 鱼眼核（Mystic）的计数矩阵与逐级定向符号 {#sec-ch30-9-2}
 
 我们将所钉 `trureturing@dev` 提交 `97ee7a9e55ad` 下支撑射影圆闭合、二阶整矩阵幺模代数、切割投影与劳齐分形内窗、泛螺线管喉道一上链、圆周双覆叠换叶以及两步螺旋定向复原的十二条通用冻结定理（佩绿色 **`LEAN ✓`** 徽章）汇总如下：
 
@@ -83,31 +83,31 @@ $$
 第 3、4 款由黄金整数共轭单射、禁 `111` 前缀分解与自相似面积守恒 $|z|^2 + |z|^4 + |z|^6 = 1$、泛螺线管纤维减法唯一性、实轴连通性提升以及 `orientation` 对合配投影分量 `GoldenHelixState.level`（`level + 2 ≠ level`，并伴 `scaleLift + 4 log φ`）严格递进分别证出。完整证明由 Lean 内核检查。
 :::
 
-据此，我们将题记所揭示的二维 `Spectre`、三维 `Chair44` 与太极克莱因流形之间的深层血脉提炼为精确的跨维统一模型：
+太极—克莱因模型用以下三项比较二维 `Spectre`、三维 `Chair44` 与拟议的螺线管原胞。
 
 ::: {.definition #def-ch30-spectre-chair44-klein-solenoid-duality title="Spectre—Chair44—太极克莱因螺线管拓扑挫败非周期展开三元组（MODEL）"}
-在齐次射影三元数空间 $\mathbb{T}_3(\mathbb{Q}) \cong \mathbb{QP}^3$ 及其四重透镜空间与泛螺线管提升上，**跨维非周期展开三元组** $\mathfrak{A}_\Omega = \bigl(\mathrm{Spectre}_{2\mathrm{D}},\, \mathrm{Chair44}_{3\mathrm{D}},\, \mathcal{K}_{\mathrm{sol}}\bigr)$（标为 **`MODEL`**）由以下三条对应法则构成：
+**跨维非周期展开三元组** $\mathfrak A_\Omega=(\mathrm{Spectre}_{2\mathrm D},\,\mathrm{Chair44}_{3\mathrm D},\,\mathcal K_{\mathrm{sol}})$ 是本节提出的 **`MODEL`**。齐次射影三元数空间 $\mathbb T_3(\mathbb Q)\cong\mathbb{QP}^3$ 提供有理射影坐标。下文的透镜空间 $L(4,1)=S^3/\mathbb Z_4$ 是实三维流形，螺线管则是另行指定的提升空间。
 
-1. **二维同手性投影（`Spectre` 与 `7 + 1 = 8` 鱼眼核跨级反演）**：在 `[1:1]` 母砖 `Tile(1, 1)` 上施加太极 S 圆弧锁封死平面反射后，克莱因瓶的莫比乌斯反定向翻转被迫压入纵向自相似尺度喉道，化作 `7` 枚单砖 $S$ 环抱 `1` 枚双砖鱼眼核 `Mystic`（$M$）的幺模手性反对角算子：
-
-   $$
-   \mathbf{M} \;:=\; \begin{pmatrix}7 & 6 \\ 1 & 1\end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z}), \qquad \boldsymbol{\Sigma}_{\mathrm{Klein}} \;:=\; \begin{pmatrix}\mathbf{0} & \mathbf{M} \\ \mathbf{M} & \mathbf{0}\end{pmatrix};
-   $$
-
-2. **三维平直欧氏投影对应体（`Chair44` 七卦限椅与 $24$ 面板同手性锁）**：在 $\mathbb{E}^3$ 中由 $2\times 2\times 2$ 立方体挖去 $\frac{1}{8}$ 鱼眼角袋所得七立方体椅 $C_3 = [0, 2]^3 \setminus (1, 2]^3$（暴露 $24$ 块单位方面板），借非对称棱锥浮雕将合法接触筛至 $44$ 种，锁定 `7` 枚经 $\mathrm{SO}(3)$ 旋转的外卦限砖环抱 `1` 枚平移中心凹袋砖 $[1, 3]^3 \setminus (2, 3]^3$ 的 `7 + 1 = 8` 同手性超椅膨胀；
-
-3. **内禀克莱因流形对应体（太极克莱因螺线管原胞 $\mathcal{K}_{\mathrm{sol}}$ 与拓扑挫败展开）**：四重透镜空间 $L(4,1)$、四维提升与螺线管为本节提供内禀闭合的模型背景。记 $\pi_\parallel^\chi$ 为拟议的保手性投影。本节提出**保手性、可识别且内球半径无界的投影层级假设**（MODEL），要求该投影在 $\mathbb E^d$（$d\in\{2,3\}$）上给出带标记的拼砖，其各级分割由内部互不相交的有界超砖组成，可由拼砖识别、与平移可交换，并存在包含任意大开球的超砖。下文将证明此假设足以推出
+1. **二维代换与尺度喉道（MODEL）。** 下式左侧记录 `Spectre` 代换中单砖 $S$ 与双砖复合体 $M$ 的计数。右侧在每个父子步骤都反转相对定向时记录有号计数。模型把这项离散反转类比为穿越克莱因尺度喉道。
 
    $$
-   \pi_\parallel^\chi(\mathcal K_{\mathrm{sol}})=\mathcal T
+   \mathbf{M} \;:=\; \begin{pmatrix}7 & 6 \\ 1 & 1\end{pmatrix} \in \mathrm{SL}(2, \mathbb{Z}), \qquad \boldsymbol{\Sigma}_{\mathrm{Klein}} \;:=\; \begin{pmatrix}\mathbf{0} & \mathbf{M} \\ \mathbf{M} & \mathbf{0}\end{pmatrix}.
+   $$
+
+2. **三维椅形对照。** `Chair44` 的无修饰骨架 $C_3=[0,2]^3\setminus(1,2]^3$ 有七个单位立方体和 $24$ 块单位方面板。放大两倍后，七把外围子椅的向内凹口由一把平移的中心子椅填补。带浮雕的 `Chair44` 另有文献给出的接触规则和标架锁定结果。
+
+3. **克莱因原胞的展开读出（MODEL / OPEN）。** 假设能从拟议的原胞 $\mathcal K_{\mathrm{sol}}$ 构造一个延展配置 $X$，并定义保手性读出 $\pi_\parallel^\chi$，以 $X$ 为输入，输出覆盖整个 $\mathbb E^d$（$d\in\{2,3\}$）的带标记拼砖 $\mathcal T$。紧致原胞在 $\mathbb E^d$ 中的连续像仍然紧致，所以整个拼砖的读出需要额外的展开结构。本节的**投影层级假设**要求 $\mathcal T$ 唯一确定其各级超砖分割，分割与平移可交换，同级超砖有界且内部互不相交，并存在包含任意大开球的超砖。下文证明
+
+   $$
+   \mathcal T=\pi_\parallel^\chi(X)\text{ 满足投影层级假设}
    \quad\Longrightarrow\quad
    (\mathcal T+p=\mathcal T\ \Longrightarrow\ p=0).
    $$
 
-   克莱因瓶的不可定向性 $w_1(\mathcal K)\ne0$ 启发拓扑挫败诠释。实际投影的构造、与 `Spectre`、`Chair44` 的对应及结构时间 $\Delta\tau>0$ 的推导仍属 OPEN。
+   若要把结论用于去标记的拼砖，须使其每个平移周期也保持标记。从底层拼砖按平移协变的方式恢复标记是一个充分条件。克莱因瓶的不可定向性 $w_1(\mathcal K)\ne0$ 启发这个模型。原胞在拟议提升空间中的闭合与嵌入、展开和读出、与两种真实拼砖的识别，以及结构时间 $\Delta\tau>0$ 的推导均属 OPEN。
 :::
 
-在太极—克莱因模型中，我们将平面滑移反射与超砖层级的反定向对应起来，把后者诠释为自相似重整化的“尺度喉道”（MODEL）。 在 `Spectre` 的唯一同手性超砖膨胀律中（Smith 等人 2024；Baake、Gähler & Sadun 2024，`文献结果` + `手工推导`），单枚 `Spectre`（记作 $S$）无法独自放大，必须由 **$7$ 枚单砖 $S$** 环绕咬合 **$1$ 枚由两块同手性 `Spectre` 错转 $30^\circ$ 嵌成的双砖复合体 `Mystic`**（记作 $M$，恰似太极半叶怀抱的异极鱼眼核，合组 `7 + 1 = 8` 八元超团簇），遵循替换法则 $S \mapsto 7S + 1M,\; M \mapsto 6S + 1M$：
+在 Smith 等人与 Baake、Gähler、Sadun 所述的 `Spectre` 层级中，双砖复合体 `Mystic`（$M$）由两枚相对旋转 $30^\circ$ 的同手性幽灵砖组成。将其余类型合记为单砖 $S$，按列计数得到 $S\mapsto7S+1M$ 与 $M\mapsto6S+1M$。首条规则的八个子单元中有一个双砖复合体，故共有九枚底层砖。矩阵满足
 
 $$
 \begin{aligned}
@@ -116,7 +116,7 @@ $$
 \end{aligned}
 $$
 
-请品味这组纯整数特征量的四重几何回响：第一，矩阵迹 $\operatorname{Tr}(\mathbf{M}) = 7 + 1 = 8$ 与[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)太极球八卦限剖分严丝合缝；第二，行列式 $\det(\mathbf{M}) = +1$（对应 [`mat2_det_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul) 与 [`cayley_hamilton`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton)）保证计数增长特征根 $\mu_+ = 4 + \sqrt{15} \approx 7.872983$ 与另一特征根 $\mu_- = 4 - \sqrt{15} = \mu_+^{-1} \approx 0.127017$ 乘积恒为 $1$；第三，虽然底层每一片微观 `Spectre` 单砖 $100\%$ 保持同一手性，但**每做一拍超砖尺度放大（穿尺度喉道 $360^\circ$），手性算子 $\boldsymbol{\Sigma}_{\mathrm{Klein}}$ 都将超团簇的环绕旋向从阳手性 $\mathbf{v}_+$ 翻转为阴手性 $\mathbf{v}_-$**，唯有连走**两拍尺度放大（$720^\circ$，本征值 $\mu_+^2 = 31 + 8\sqrt{15} \approx 61.983867$）**超团簇手性才重返原位，同时层级状态严格推进而不循环——这正是 [`golden_helix_two_step_orientation_complete_state_distinct`](lean:D5/S3/CompletionDynamics/GoldenMobius/GoldenHelixParityReadout.golden_helix_two_step_orientation_complete_state_distinct) 与 [`circle_double_cover_history_lift`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverHistoryLift.circle_double_cover_history_lift) 在二维准晶重整化流上的活生生显影！
+迹 $7+1=8$ 与 [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 的八卦限计数形成对照。行列式 $\det(\mathbf M)=1$ 使两个特征根 $\mu_+=4+\sqrt{15}\approx7.872983$ 与 $\mu_-=4-\sqrt{15}\approx0.127017$ 的乘积为 $1$。$\boldsymbol{\Sigma}_{\mathrm{Klein}}$ 每步交换相对定向符号，两步后符号复原而层级已变，计数的主增长因子为 $\mu_+^2=31+8\sqrt{15}$。把两步分别比作 $360^\circ$ 与 $720^\circ$ 是 MODEL 读法。连续圆周提升和离散螺旋状态各有自己的定理（[@thm-ch30-spectre-klein-cut-project-double-cover-anchors]）。
 
 **有号替换与空间非周期性的区别（手工推导）。** 克莱因覆盖群中 $T_1T_2T_1^{-1}=T_2^{-1}$，同时 $T_1^2$ 与 $T_2$ 都是非零平移。可见反定向本身容许周期。甚至保留实验的全部九种有序子砖词及真实的逐级反定向标架，也能构造有平移周期的平面拼砖。
 
@@ -144,51 +144,51 @@ $$
 (S_n,M_n)^\mathsf{T}=\mathbf M^n(1,0)^\mathsf{T},\qquad T_n=S_n+2M_n.
 $$
 
-每个父类的子类均取相反标架符号，所以有号计数恰由 $\boldsymbol\Sigma_{\mathrm{Klein}}$ 演化，两级复原。尽管所有层级都可由拼砖本身识别，每级拼砖及其标架仍有共同的非零平移周期 $(0,1)$。若还要求平面上存在滑移反射，可将第 $j$ 行改为首行在 $g^j$ 下的像，其中 $g(x,y)=(-x,y+1)$，并同时搬运标架及读词方向。此时 $g$ 真正反定向，而 $g^2$ 是周期 $(0,2)$。矩形几何实现保留了九类词与有号账本，真实的幽灵砖还具有特定形状与接边约束。
+每个父类的子类均取相反标架符号，所以有号计数恰由 $\boldsymbol\Sigma_{\mathrm{Klein}}$ 演化，两级后符号复原。上述同向复制保留底层的统一手性，各级带标记拼砖共享非零平移周期 $(0,1)$。另一个变体把第 $j$ 行取为首行在 $g^j$ 下的像，其中 $g(x,y)=(-x,y+1)$。搬运时类名随砖保留，标架与读词箭头由 $Dg^j$ 变换，故奇数行沿世界坐标的 $-x$ 方向读词，底层手性也与偶数行相反。沿每行搬运后的箭头按末尾 $\Gamma$ 识别父词，分割与 $g$ 可交换。相对父子符号仍为 $-1$，因为两个标架同受 $Dg^j$ 作用。$g$ 是这幅带标记拼砖的反定向对称，$g^2$ 给出平移周期 $(0,2)$。两种矩形实现都保留九类词与有号计数，真实的幽灵砖另有特定形状与接边约束。
 
 **排除平移周期的几何条件（手工推导）。** 设带标记的拼砖 $\mathcal T$ 唯一确定各级有界超砖分割 $\mathcal P_n(\mathcal T)$，同级超砖内部互不相交，且对每个平移向量 $p$ 有 $\mathcal P_n(\mathcal T+p)=\mathcal P_n(\mathcal T)+p$。再假设任意 $R>0$ 均有某一级的某个超砖 $C$ 包含半径大于 $R$ 的开球。若 $p\ne0$ 为周期，取 $R=|p|/2$。$C$ 与 $C+p$ 中的两个球内部相交，故这两个同级超砖必须相同。迭代 $C+p=C$ 与 $C$ 有界矛盾。于是 $\mathcal T$ 没有非零平移周期。上述矩形反例的超砖直径趋于无穷，内切圆半径却始终不超过 $1/2$。
 
-幽灵砖的文献证明依赖实际边界匹配及可唯一合成的超砖层级（Smith 等，arXiv:2305.17743v2，定理 5.1）。Chair44 的证明依赖格点注册与可平移协变的父砖分割，逐次归一化将周期 $p\in\mathbb Z^3$ 除以 $2$，故 $p/2^n\in\mathbb Z^3$ 对所有 $n$ 成立只能有 $p=0$（Tsiokos，arXiv:2609.19214v1，§7）。本节的**保手性、可识别且内球半径无界的投影层级假设**（MODEL）要求太极克莱因原胞的平直投影实际给出满足上述几何条件的拼砖。该假设成立即可排除非零平移，但从拓扑挫败构造这样的投影、证明其与两种真实单砖的对应以及推出结构时间 $\Delta\tau>0$，仍属 OPEN。
+Smith 等人的 `Spectre` 论证依赖实际边界匹配及可唯一合成的超砖层级（arXiv:2305.17743v2，定理 5.1）。Tsiokos 的 `Chair44` 论证使用整数格配准与平移协变的父砖分割。逐级归一化将周期 $p\in\mathbb Z^3$ 除以 $2$，故 $p/2^n\in\mathbb Z^3$ 对所有 $n$ 成立只能有 $p=0$（arXiv:2609.19214v1，§7）。拟议的克莱因展开读出若满足投影层级假设，便可另用内球条件排除非零平移周期。
 
-下面在第二张预设实验卡中逐级追踪 `7 + 1 = 8` 鱼眼核包络与跨级阴阳手性反演：
+第二张实验卡展示代换层级和局部标架的符号。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="mystic-seven-plus-one-chiral-scale-flip" height="540"}
-**`7` 枚幽灵单砖环抱 `1` 枚 `Mystic` 鱼眼核（`7 + 1 = 8`）与跨尺度阴阳手性翻转实验卡（`mystic-seven-plus-one-chiral-scale-flip`）。** 舞台中央紫色双砖神秘核 `Mystic`（$M$）外围紧密咬合七枚青色单砖 `Spectre`（$S$），组成八元超砖簇；沿底部时间轴或舞台步进代换层数 $L \in \{0, 1, 2, 3\}$，奇数层（$L = 1, 3$，手性 $-1$）将宏观超砖外轮廓翻作品红色阴相，偶数层（$L = 0, 2$，手性 $+1$，$\boldsymbol{\Sigma}_{\mathrm{Klein}}^2$）复原青色阳相而微观单砖全程零镜像翻转（绿色 `LEAN ✓` 徽章锚定 [`cayley_hamilton`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.cayley_hamilton) 与 [`golden_helix_two_step_orientation_complete_state_distinct`](lean:D5/S3/CompletionDynamics/GoldenMobius/GoldenHelixParityReadout.golden_helix_two_step_orientation_complete_state_distinct)）。
+**`Mystic` 代换与逐级定向符号（`mystic-seven-plus-one-chiral-scale-flip`）。** 推动层级手柄 $L\in\{0,1,2,3\}$，局部标架的行列式符号在奇数级为 $-1$、偶数级为 $+1$。世界标架也按同一奇偶律变换，所以画面中的底层砖保持同一手性。依据面板链接了矩阵恒等式与两步定向复原的独立冻结结果。
 :::
 
 ---
 
-## 30.9.3 双重三维对应体：欧氏强非周期单砖 Chair44（2026）与太极克莱因螺线管拓扑挫败展开 {#sec-ch30-9-3}
+## 30.9.3 三维 Chair44 的接触锁定与太极克莱因展开模型 {#sec-ch30-9-3}
 
-题记下半句追问：“幽灵是二维投影，应该有一种三维对应的，或者类似于克莱因瓶对应的。”站在现代离散几何最前沿与射影三元数拓扑的交汇处，这道追问恰有**一外显、一内禀**两座精确互补的三维答案：
+题记问：“幽灵是二维投影, 应该有一种三维对应的, 或者类似于莱茵瓶对应的”。这一设问引出两个方向。三维欧氏空间中的 `Chair44` 提供一个独立的非周期拼砖结果。太极克莱因展开模型提出一种可能的几何联系。
 
-1. **三维平直欧氏投影对应体——强非周期严格手性单砖 `Chair44`（2026 年 9 月，`文献结果` + `手工推导`）**：三维欧氏空间曾长期受困于“螺旋周期漏洞”——1988 年发现的施密特—康威—丹泽（`SCD`）凸双棱柱虽排除了纯平移周期，却仍容许绕轴旋转配平移的**螺旋周期堆叠**。直至 2026 年 9 月（Tsiokos 2026；Flicker 2026；Goodman-Strauss 2026；Kamenetsky 2026，`文献结果`），人类历史上首枚真正封死一切平移与螺旋周期、且严格同手性的三维强非周期单砖 **`Chair44`** 终于水落石出！审视它的多立方体骨架 $C_3$，简直与[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)的八分卦限太极几何一脉同源——在 $2\times 2\times 2$ 八卦限大立方体中**精准挖去 $\frac{1}{8}$ 顶角鱼眼袋 $(1, 2]^3$**，留下 $8 - 1 = \mathbf{7}$ 枚单位立方体（占 $\frac{7}{8}$ 体积），外露 $6\times 4 - 3 + 3 = \mathbf{24}$ 块单位正方方面板（恰好对应正八面体旋转群的 $24$ 种克利福德标架姿态及 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit) 双倍晶核）：
+1. **三维欧氏单砖 `Chair44`（文献结果）。** Schmitt、Conway 与 Danzer 的凸双棱柱排除了纯平移周期，但容许螺旋运动下的周期堆叠。Tsiokos 的 `Chair44` 构造给出严格同手性的三维强非周期单砖，排除包括平移和螺旋在内的无限阶欧氏等距对称。其骨架 $C_3$ 与 [§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 的八卦限剖分共享八去一的计数。顶角 $(1,2]^3$ 被挖去后，体积减少一个单位立方体，三个消失的外方面板恰好由三个新露出的内方面板补足。
 
    $$
    \begin{aligned}
    C_3 &\;:=\; [0, 2]^3 \setminus (1, 2]^3, \qquad \operatorname{Vol}(C_3) \;=\; 2^3 - 1^3 \;=\; \mathbf{7}\;\Bigl(\tfrac{7}{8}\;\text{卦限份额}\Bigr), \qquad F_\square(C_3) \;=\; 24 - 3 + 3 \;=\; \mathbf{24}, \\
-   2{,}388\;\text{原始贴面} &\;\longrightarrow\; \mathbf{44}\;\text{合法浮雕接触} \;\longrightarrow\; \mathbf{30}\;\text{全局实现}, \qquad \frac{1}{3^7} \;=\; \frac{1}{\mathbf{2{,}187}} \;\Longrightarrow\; 7\,\mathrm{Chair44}_{\mathrm{outer}} + 1\,\mathrm{Chair44}_{\mathrm{pocket}} \;=\; \mathbf{8} \mapsto 8^L.
+   \text{文献枚举}\qquad 2{,}388\;\text{原始贴面} &\;\longrightarrow\; \mathbf{44}\;\text{合法局部接触} \;\longrightarrow\; \mathbf{30}\;\text{全局实现}, \qquad 3^7=2{,}187\;\text{种标架指派中仅一解}.
    \end{aligned}
    $$
 
-   在 $C_3$ 的 $24$ 块方面板上雕刻非对称四棱锥凹凸浮雕与棱口榫槽后，$2{,}388$ 种原始贴面组合被精确筛减至 **$44$ 种合法局部接触**（无限全局拼砖中实际涌现 $30$ 种）：一旦混入任何一枚镜像反手性砖 $\overline{\mathrm{Chair44}}$，拼砖在第二配位壳层便触发几何死锁，从而强制 $100\%$ 同手性；而在二倍超椅 `Superchair44`（$[0, 4]^3 \setminus (2, 4]^3$）中，中心凹袋子椅 $[1, 3]^3 \setminus (2, 3]^3$ 保持纯平移嵌入，$7$ 个外围卦限子椅经 $\mathrm{SO}(3)$ 旋转向内环抱，在相对于中心子椅的 $3^7 = 2{,}187$ 种外围 $\mathbb{Z}_3$ 同手性旋转标架指派中**全局唯一仅存 $1$ 种合法构型**（`7 + 1 = 8` 迭代生成 $8^L$ 树），彻底焊死了 `SCD` 双棱柱的螺旋周期后门！
+   `Superchair44` 的骨架是 $[0,4]^3\setminus(2,4]^3$。平移中心子椅 $[1,3]^3\setminus(2,3]^3$ 的七个单位立方体逐一填入外围七把子椅的向内凹口，母椅挖去的 $(2,4]^3$ 仍空着。Tsiokos 枚举的是带浮雕的接触规则。文献报告混入镜像砖会在第二配位壳层导致矛盾，并在相对于中心子椅的 $3^7$ 种外围同手性标架指派中确定唯一合法构型。迭代八子椅代换得到 $8^L$ 个底层单元。
 
-2. **内禀无界流形对应体——太极克莱因螺线管原胞 $\mathcal{K}_{\mathrm{sol}}$ 与拓扑挫败展开（MODEL / OPEN）**：四重透镜空间、四维提升与螺线管给出母体闭合的模型背景。由不可定向障碍与圆周双覆叠换叶启发，我们将保手性投影的逐级展开诠释为拓扑挫败。喉道上闭链采用转移关系
+2. **太极克莱因螺线管原胞（MODEL / OPEN）。** 双莫比乌斯带缝成的是紧致克莱因瓶。实验用它在 $\mathbb R^3$ 中的八字形浸入来追踪法向。闭克莱因瓶可嵌入 $\mathbb R^4$，而其不可定向性排除了在 $\mathbb R^3$ 中的光滑嵌入。拟议 $\mathcal K_{\mathrm{sol}}$ 的构造及其在 $L(4,1)$ 或某个螺线管提升中的嵌入另有待证明。泛螺线管的冻结转移上链满足下式（[@thm-ch30-spectre-klein-cut-project-double-cover-anchors]）。
 
    $$
    k_{\alpha\gamma}(u)=k_{\alpha\beta}(u)+k_{\beta\gamma}(u)\in\ker\pi_{\mathrm{sol}}.
    $$
 
-   依据 §30.9.2 的保手性、可识别且内球半径无界的投影层级假设，若投影实现满足条件的拼砖，就能排除非零平移周期。具体投影与喉道动力学仍待构造。
+   若有延展配置和读出满足 §30.9.2 的层级假设，所得拼砖便没有非零平移周期。喉道转移关系是独立的拓扑恒等式，展开读出与喉道动力学仍待构造。
 
-下面在第三张预设实验卡中拆解三维 `Chair44` 的 $\frac{7}{8}$ 卦限凹袋、$24$ 面板载体与 `7 + 1 = 8` 超椅组装：
+第三张实验卡逐格核对 `Chair44` 的无修饰骨架与二倍超椅。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="chair44-seven-eighths-octant-superchair" height="540"}
-**三维强非周期单砖 `Chair44` 七卦限椅（$8 - 1 = 7$）、$24$ 面板载体与 `7 + 1 = 8` 超椅嵌套实验卡（`chair44-seven-eighths-octant-superchair`）。** 舞台呈现外围七把青色七立方体椅 $C_3 = [0, 2]^3 \setminus (1, 2]^3$（外露 $24$ 块单位方面板并佩墨色三轴手性角标）围绕 $\frac{1}{8}$ 缺口内的紫色中心平移第八把椅组装；沿底部时间轴推动琥珀色组装手柄 $\lambda \in [0, 1]$，七把青色外椅按 $2{,}187$ 选 $1$ 的唯一同手性标架滑入锁死 $[0, 4]^3 \setminus (2, 4]^3$（$8\times 7 = 56$ 单位立方，完整沙盘切换“镜像缺陷”模式则展现品红色镜像外椅在 $\mathrm{hold} = 0.42$ 处卡死失配；蓝色 `LEAN ✓ · 无公理` 徽章锚定 [`orthogonal_triad_excess_quarter`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.orthogonal_triad_excess_quarter) 与 [`hurwitz_core_unit`](lean:D5/S3/Quantum/AURICOmega/OmegaMatrixAndFractran.hurwitz_core_unit)）。
+**七卦限椅的 `7 + 1 = 8` 组装（`chair44-seven-eighths-octant-superchair`）。** 推动 $\lambda\in[0,1]$ 可观察七把外椅的凹口让给紫色中心子椅，八把椅恰覆盖二倍超椅的 $56$ 个单位立方体。墨色标架旗和镜像失配动画是模型标记。$2{,}388\to44\to30$ 的接触筛选与 $2{,}187$ 选 $1$ 的标架锁定见 Tsiokos 的文献枚举。
 :::
 
 ::: {.example #ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit title="定量核验：Spectre—Mystic 五阶渐近比与佩尔不变量恒等式及 Chair44 跨维组合账本"}
-我们用纯整数矩阵算术与多立方体组合计数逐项核验二维 `Spectre` 与三维 `Chair44` 的精确指标（`手工推导` / `NUM`）：
+以下用整数矩阵核验 `Spectre` 的聚合代换计数，并用单位立方体及其高维对应物核对无修饰椅形骨架（`手工推导` / `NUM`）。
 
 1. **`(Spectre, Mystic)` 幺模递推的精确佩尔（Pell）不变量 $(S_n - 3M_n)^2 - 15M_n^2 \equiv 1$**：自单枚种子 $(S_0, M_0) = (1, 0)$ 起，由 $S_{n+1} = 7S_n + 6M_n,\; M_{n+1} = S_n + M_n$ 引入平移变量 $X_n := S_n - 3M_n$，一步消元即得二阶佩尔自守矩阵（行列式 $4^2 - 15\cdot 1^2 = +1$，呼应 [`mat2_det_mul`](lean:D5/S3/Quantum/AURICOmega/OmegaComposeAndWitnesses.mat2_det_mul) 与 [`cf_convergent_determinant`](lean:D5/S3/Quantum/AURICOmega/OmegaArithmeticHorizon.cf_convergent_determinant)）：
 
@@ -199,55 +199,56 @@ $$
    \end{aligned}
    $$
 
-2. **五阶超砖团簇比 $(S_n : M_n)$、底层单砖总数 $T_n$、手性奇偶与佩尔恒等式逐阶对账表（$n = 0 \dots 4$）**：
+2. **前五级的代换计数、相对定向与佩尔不变量（$n=0,\ldots,4$）。**
 
-| 重整阶数 $n$ | 超砖计数 $(S_n : M_n)$ | 底层单砖总数 $T_n = S_n + 2M_n$ | 有理比值 $S_n / M_n$（六位小数） | 超团簇手性相位 | 佩尔不变量 $(S_n - 3M_n)^2 - 15M_n^2$ |
+| 重整阶数 $n$ | 超砖计数 $(S_n : M_n)$ | 底层单砖总数 $T_n = S_n + 2M_n$ | 有理比值 $S_n / M_n$（六位小数） | 相对定向符号 | 佩尔不变量 $(S_n - 3M_n)^2 - 15M_n^2$ |
 | --- | --- | --- | --- | --- | --- |
-| $n = 0$ | $(1 : 0)$ | $\mathbf{1}$ | $\infty$（单枚基准 `Spectre`） | $+$（阳初态） | $1^2 - 15\cdot 0^2 = 1 - 0 = \mathbf{1}$ |
-| $n = 1$ | $(7 : 1)$ | $\mathbf{9}$ | $7.000000$（首阶 `7 + 1 = 8`） | $-$（$360^\circ$ 翻阴） | $4^2 - 15\cdot 1^2 = 16 - 15 = \mathbf{1}$ |
-| $n = 2$ | $(55 : 8)$ | $\mathbf{71}$ | $6.875000$（二阶双拍合拢） | $+$（$720^\circ$ 复阳） | $31^2 - 15\cdot 8^2 = 961 - 960 = \mathbf{1}$ |
-| $n = 3$ | $(433 : 63)$ | $\mathbf{559}$ | $6.873016$（三阶反演态） | $-$（三拍翻阴） | $244^2 - 15\cdot 63^2 = 59{,}536 - 59{,}535 = \mathbf{1}$ |
-| $n = 4$ | $(3409 : 496)$ | $\mathbf{4{,}401}$ | $6.872984 \to 3 + \sqrt{15}$ | $+$（四拍复阳） | $1921^2 - 15\cdot 496^2 = 3{,}690{,}241 - 3{,}690{,}240 = \mathbf{1}$ |
+| $n = 0$ | $(1 : 0)$ | $\mathbf{1}$ | 未定义（$M_0=0$） | $+$ | $1^2 - 15\cdot 0^2 = 1 - 0 = \mathbf{1}$ |
+| $n = 1$ | $(7 : 1)$ | $\mathbf{9}$ | $7.000000$（首阶 `7 + 1 = 8`） | $-$ | $4^2 - 15\cdot 1^2 = 16 - 15 = \mathbf{1}$ |
+| $n = 2$ | $(55 : 8)$ | $\mathbf{71}$ | $6.875000$ | $+$ | $31^2 - 15\cdot 8^2 = 961 - 960 = \mathbf{1}$ |
+| $n = 3$ | $(433 : 63)$ | $\mathbf{559}$ | $6.873016$ | $-$ | $244^2 - 15\cdot 63^2 = 59{,}536 - 59{,}535 = \mathbf{1}$ |
+| $n = 4$ | $(3409 : 496)$ | $\mathbf{4{,}401}$ | $6.872984$ | $+$ | $1921^2 - 15\cdot 496^2 = 3{,}690{,}241 - 3{,}690{,}240 = \mathbf{1}$ |
 
-3. **跨维 $N$ 维椅形骨架 $[0, 2]^N \setminus (1, 2]^N$ 的体积、边界面板与同手性单砖闭合对比账本（$N = 1, 2, 3, 4$）**：
+3. **挖角椅 $[0,2]^N\setminus(1,2]^N$ 的体积、边界面板和代换（$N=1,2,3,4$）。**
 
-| 空间维数 $N$ | 挖角椅体积 $2^N - 1$ | $(N-1)$ 维单位面板数 | 鱼眼凹袋嵌套与同手性非周期单砖状态 |
+| 空间维数 $N$ | 挖角椅体积 $2^N - 1$ | $(N-1)$ 维单位面板数 | 几何代换与接触约束 |
 | --- | --- | --- | --- |
 | $N = 1$（直线） | $2^1 - 1 = \mathbf{1}$ | $2$ 端点 | 一维单砖拼铺必退化为周期等距链（无手性自由度） |
-| $N = 2$（`Spectre`） | $2^2 - 1 = 3$（L 形三方格） | $8$ 单位边（多风筝升为 $14$ 弧） | $\mathrm{SO}(2)$ 交换，需双砖鱼眼核 `Mystic` 协力达成 `7 + 1 = 8` 跨级反演 |
-| **$N = 3$（`Chair44`）** | **$2^3 - 1 = \mathbf{7}$（占 $\frac{7}{8}$）** | **$24 - 3 + 3 = \mathbf{24}$ 单位方面板** | **$2{,}388 \to 44 \to 30$ 接触，$2{,}187$ 选 $1$ 唯一同手性锁成 `7 + 1 = 8` 超椅** |
+| $N=2$ | $2^2-1=3$（L 形三方格） | $8$ 单位边 | 同一种无修饰 L 椅有 $3+1=4$ 的精确代换，`Spectre` 的 `Mystic` 来自另一套接边规则 |
+| $N=3$ | $2^3-1=\mathbf7$（占 $\frac78$） | $24-3+3=\mathbf{24}$ 单位方面板 | 无修饰骨架有 $7+1=8$ 的精确代换。带浮雕的 `Chair44` 标架锁定为文献结果 |
 | $N = 4$（四维超椅） | $2^4 - 1 = \mathbf{15}$（配 $1$ 袋 $= 16$） | $8\times 8 - 4 + 4 = \mathbf{64}$ 立方胞面 | 无修饰几何代换 $15 + 1 = 16$ 成立；已测对称锁标族粗粒化受阻，一般四维锁标仍开放（`文献结果` / `OPEN`） |
 :::
 
-第四张预设实验卡以有限的螺壳与方格对照示意太极克莱因螺线管的投影层级假设。
+第四张实验卡对照克莱因浸入、有限螺壳与方格。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="klein-solenoid-frustration-aperiodic-projection" height="540"}
-**内禀太极克莱因螺线管原胞 $\mathcal{K}_{\mathrm{sol}}$ 向平直切面保手性投影触发拓扑挫败展开实验卡（`klein-solenoid-frustration-aperiodic-projection`）。** 舞台上方呈现三维 $8$ 字形克莱因瓶浸入（青色 $\mathcal{M}_+$ 与品红色 $\mathcal{M}_-$ 半叶配紫色喉道环与紫色双覆叠提升螺旋，墨色行者携法向量 `n` 沿底部时间轴走过 $\theta \in [0^\circ, 720^\circ]$：在 $360^\circ$ 翻为 $-1$、$720^\circ$ 复原 $+1$），下方地面圆盘按模型选定的沃格尔坐标逐层绘制 `1 → 8 → 63 → 496`（共 $568$ 点）青色偶壳与品红色奇壳交替的有限沃格尔手性螺壳（完整沙盘切换“不扭的环面”则对比周期方格；绿色 `LEAN ✓` 徽章锚定 [`minkowski_model_set_spec`](lean:D5/S1/Scale/MinkowskiModelSet.minkowski_model_set_spec)、[`rauzyFractal_prefix_cover`](lean:D5/S3/Geometry/Rauzy/TribonacciRegularClosure.rauzyFractal_prefix_cover) 与 [`three_lift_difference_cocycle`](lean:D5/S1/Solenoid/ThroatTransitionCocycle.three_lift_difference_cocycle)）。
+**克莱因瓶浸入的法向与有限螺壳示意（`klein-solenoid-frustration-aperiodic-projection`）。** 八字形浸入满足 $F(u+2\pi,v)=F(u,-v)$。在实验沿 $v=0$ 的路径上，法向与初始法向的点积在一圈后为 $-1$、两圈后为 $+1$。这里追踪的是浸入的连续法向，和物理自旋-$\frac12$ 的对应属于模型类比。下方从计数 $S_L+M_L$ 取得 $1,8,63,496$ 共 $568$ 个标记，按指定沃格尔坐标、壳层奇偶和高度绘制，可切换到方格对照。
 :::
 
-为什么偏偏在三维空间 $N = 3$ 中，`Chair44` 无需借道双砖复合体就能用**纯单砖自身**填满鱼眼袋，而四维对称锁标扩张却遭遇粗粒化阻碍？将 [@ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit] 第 3 款放回[§39.1](ch39-s24-axiom-omega-origin-free-ternary-comparison-closure.md)的无源母公理维数筛（`MODEL` + `文献结果`），几何脉络清晰分明：$N = 2$ 时平面旋转群 $\mathrm{SO}(2)$ 阿贝尔交换，单砖无法在平面内扭身嵌入自身凹口，故须借双砖 `Mystic` 把翻转压入尺度矩阵 $\boldsymbol{\Sigma}_{\mathrm{Klein}}$；升至 $N = 3$ 时，非交换 $\mathrm{SO}(3)$ 恰好使 $7$ 把外围同手性 `Chair44` 经旋转围绕平移中心第 $8$ 把椅唯一锁死（$3^7 = 2{,}187$ 选 $1$）；而到 $N = 4$ 时，尽管**无修饰**四维挖角椅 $C_4 = [0, 2]^4 \setminus (1, 2]^4$ 精确满足 $15 + 1 = 16$ 几何代换（铺满 $240$ 枚超立方），已检验的对称手性锁标族却无法在粗粒化超椅边界上自洽闭合（Kamenetsky 2026，无对称限制的一般四维锁标单砖仍属开放前沿；半单李代数劈裂 $\mathfrak{so}(4) \cong \mathfrak{su}(2)_L \oplus \mathfrak{su}(2)_R$ 在此提供跨维 `MODEL` 结构对照而非封闭不可能性证明）。
+无修饰 L 椅能用四枚同形子椅拼成二倍椅，即使平面旋转群 $\mathrm{SO}(2)$ 是交换群。具体到 `Spectre`，接边规则和超砖合成决定了 `Mystic` 的角色。具体到 `Chair44`，带浮雕的接触约束决定了哪个 $\mathrm{SO}(3)$ 标架指派可以实现。旋转群的差别提供 MODEL 对照。四维无修饰椅 $C_4=[0,2]^4\setminus(1,2]^4$ 也有 $15+1=16$ 的精确代换，共覆盖 $240$ 个单位超立方体。Kamenetsky 报告的粗粒化障碍限于所检验的对称锁标族，一般四维锁标仍属 OPEN。半单分解 $\mathfrak{so}(4)\cong\mathfrak{su}(2)_L\oplus\mathfrak{su}(2)_R$ 是另一项结构对照。
 
-下面在第五张预设实验卡中并排核对二维、三维、四维挖角椅几何代换与三维同手性锁：
+第五张实验卡逐格比较二维、三维与四维挖角椅的几何代换。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="dimension-three-homochiral-lock-vs-4d-obstruction" height="540"}
-**二维、三维、四维挖角椅代换并排对账与三维同手性锁实验卡（`dimension-three-homochiral-lock-vs-4d-obstruction`）。** 舞台三座基座并排展示 $d = 2$（`Spectre` 与三方格 L 椅，$3 + 1 = 4$）、高亮激活的 $d = 3$（青色七立方椅配紫色缺口线框，$7 + 1 = 8$，$24$ 块方面板，非对称浮雕在 $2{,}187$ 种标架中唯一锁定同手性超椅）以及 $d = 4$（十五超立方椅拆为 $w = 0$ 八枚青色立方与 $w = 1$ 七枚紫色立方并以紫色连杆桥接，$15 + 1 = 16$，$64$ 块立方胞面），可沿底部时间轴或右栏切换维数 $d \in \{2, 3, 4\}$ 并在依据面板核对四维锁标前沿（蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章锚定 [`d2_eq_zero_iff`](lean:D5/S3/Quantum/AURICOmega/OmegaSimplicialExactness.d2_eq_zero_iff) 及 [`no_continuous_global_section`](lean:D5/S3/ConceptDynamics/Topology/CircleDoubleCoverNoSection.no_continuous_global_section)）。
+**跨维挖角椅代换（`dimension-three-homochiral-lock-vs-4d-obstruction`）。** 切换 $d\in\{2,3,4\}$ 可分别核对 $4$、$8$、$16$ 把同形无修饰子椅恰铺满二倍椅。三维锁标枚举和四维对称锁标障碍由依据面板介绍，沙盘逐格检验的是无修饰几何。
 :::
 
 ---
 
-## 30.9.4 跨维三联对照总表、四层认识论审计与第三十章向第三十一章黎曼谱宇宙的大收官交棒 {#sec-ch30-9-4}
+## 30.9.4 拼砖结论、模型边界与素数圆弧 {#sec-ch30-9-4}
 
-我们将二维 `Spectre`、三维 `Chair44`（2026）与内禀太极克莱因螺线管原胞 $\mathcal{K}_{\mathrm{sol}}$ 的七重结构对应浓缩为如下三栏总表：
+下表并列两种真实单砖的拼砖结论，以及拟议的太极克莱因展开。
 
-| **二维严格手性单砖 `Spectre`** | **三维强非周期单砖 `Chair44`（2026）** | **内禀太极克莱因螺线管原胞 $\mathcal{K}_{\mathrm{sol}}$** |
+| **二维严格手性单砖 `Spectre`** | **三维强非周期单砖 `Chair44`（2026）** | **拟议太极克莱因螺线管原胞 $\mathcal{K}_{\mathrm{sol}}$** |
 | --- | --- | --- |
-| **投影载体**：二维欧氏切面 $\mathbb{E}^2$（源自 $\mathbb{Z}[\zeta_{12}] \subset \mathbb{C}^2 \cong \mathbb{R}^4$） | **投影载体**：三维欧氏空间 $\mathbb{E}^3$ 多立方体晶格 | **本体载体**：四重透镜空间 $L(4,1)$、四维提升与 $\mathbb{QP}^3$ 泛螺线管 |
-| **原胞解剖**：`[1:1]` 母砖 `Tile(1, 1)`（$\kappa = \frac{1}{2}$，$8 + 6 = 14$ 等长弧） | **原胞解剖**：挖去 $\frac{1}{8}$ 角袋的七卦限椅 $C_3$（$8 - 1 = 7$ 胞，$24$ 面板） | **原胞解剖**：阴阳双莫比乌斯带沿 `1/2` 腰缝合（$\partial = \emptyset,\; \chi = 0$） |
-| **解锁时周期漏洞**：平直边退化为滑移反射二维克莱因瓶 $\mathcal{K}^2$ 条纹 | **解锁时周期漏洞**：无浮雕退化为周期立方格，`SCD` 双棱柱留螺旋周期漏洞 | **解锁时周期漏洞**：无外部背景冗余，单胞在 $L(4,1)$ 与泛螺线管提升内零自交闭合 |
-| **同手性几何锁**：$14$ 条太极 S 圆弧边（镜像 Z 弧触发 $2h > 0$ 矢高碰撞） | **同手性几何锁**：$24$ 面板非对称棱锥浮雕（$2{,}388 \to 44$ 接触，二壳层拒镜像） | **同手性几何锁**：不可定向第一施蒂费尔—惠特尼类 $w_1 \neq 0$ 配双覆叠无截面 |
-| **`7 + 1 = 8` 鱼眼核**：$7$ 枚 $S$ 环抱 $1$ 枚双砖 `Mystic`（$\mathbf{M} = \binom{7\ 6}{1\ 1} \in \mathrm{SL}(2,\mathbb{Z})$） | **`7 + 1 = 8` 鱼眼核**：$2{,}187$ 选 $1$ 外旋转标架环抱 $\frac{1}{8}$ 袋内 $1$ 枚平移中心砖成超椅 | **`7 + 1 = 8` 鱼眼核**：喉道反演 $[1:k] \leftrightarrow [k:1]$ 与螺线管上闭链 $k_{\alpha\gamma} = k_{\alpha\beta} + k_{\beta\gamma}$ |
-| **手性/旋量节律**：$\boldsymbol{\Sigma}_{\mathrm{Klein}}$ 单阶翻阴阳、双阶复原（$\mu_\pm = 4 \pm \sqrt{15}$） | **手性/旋量节律**：全尺度保 $\mathrm{SO}(3)$ 同手性；已测对称 $N = 4$ 锁标受阻（一般四维开放） | **手性/旋量节律**：穿对跖视界 $360^\circ$ 换叶反号、双圈 $720^\circ$ 旋量复原 |
-| **结构时间与等级**：$\Delta\tau > 0$（`LEAN ✓` + `文献结果` + `手工推导` / `NUM`） | **结构时间与等级**：$\Delta\tau > 0$（`LEAN ✓` + `文献结果` + `手工推导` / `NUM`） | **结构时间与等级**：拓扑挫败展开母源 $\mathfrak{A}_\Omega$（`MODEL` + `LEAN ✓`） |
+| **几何载体**　欧氏平面 $\mathbb E^2$，另有分圆格在 $\mathbb C^2$ 中的提升 | **几何载体**　欧氏空间 $\mathbb E^3$ 中的多立方体骨架 | **拟议环境**　透镜空间 $L(4,1)$ 与螺线管提升（MODEL） |
+| **母砖**　`Tile(1, 1)` 的 $14$ 条等长边，$\kappa=\frac12$ | **骨架**　七卦限椅 $C_3$，有 $24$ 块单位方面板 | **拓扑起点**　双莫比乌斯带缝成闭克莱因瓶，$\chi=0$ |
+| **周期对照**　平直母砖容许混合手性的周期条纹，其滑移反射商是 $\mathcal K^2$ | **周期对照**　无修饰椅容许周期拼法，`SCD` 容许螺旋堆叠 | **闭合与嵌入**　$\mathcal K_{\mathrm{sol}}$ 的闭合、嵌入及展开读出（OPEN） |
+| **匹配**　S/Z 弧示范局部错开，实际匹配规则来自 `Spectre` 定理 | **匹配**　非对称浮雕的 $2{,}388\to44\to30$ 接触筛选（文献结果） | **拓扑对照**　克莱因瓶 $w_1\ne0$ 与圆周双覆叠无截面 |
+| **层级**　$7S+1M$，其中 $M$ 是双砖复合体，$\mathbf M=\begin{pmatrix}7&6\\1&1\end{pmatrix}$ | **层级**　中心子椅填外围七椅的向内凹口，浮雕标架 $2{,}187$ 选 $1$（文献结果） | **模型对照**　腰部反演 $[1:k]\leftrightarrow[k:1]$ 与独立的螺线管上链关系 $k_{\alpha\gamma}=k_{\alpha\beta}+k_{\beta\gamma}$ |
+| **定向**　$\boldsymbol{\Sigma}_{\mathrm{Klein}}$ 交换相对定向符号，两步复原 | **定向**　`Chair44` 以保向运动同手性拼铺 | **实验法向**　浸入中一圈反向，两圈复原。$360^\circ$ 与 $720^\circ$ 的自旋类比属 MODEL |
+| **空间非周期性**　欧氏平面无非零平移周期（Smith 等，文献结果） | **空间非周期性**　欧氏三维空间无无限阶等距对称（Tsiokos，文献结果） | **空间非周期性**　满足投影层级假设即可排除非零平移，构造仍属 OPEN |
+| **结构时间**　$\Delta\tau>0$ 为 MODEL 读法，推导仍属 OPEN | **结构时间**　$\Delta\tau>0$ 为 MODEL 读法，推导仍属 OPEN | **结构时间**　$\Delta\tau>0$ 为 MODEL 假设，动力学仍属 OPEN |
 
 最后，我们将本节全部内核声明、非周期单砖与螺线管文献脉络以及开放边界封入四层认识论审计框：
 
@@ -265,18 +266,20 @@ $$
 5. **统一模型诠释与开放前沿边界（`MODEL` / `OPEN`）**：跨维拓扑挫败展开三元组 $\mathfrak{A}_\Omega$（[@def-ch30-spectre-chair44-klein-solenoid-duality]）及四维半单劈裂对照属跨领域 **`MODEL`**；高阶皮索/劳齐分形视界上的纠缠熵标度律（[@prob-ch39-p2e-fractal-horizon]）、连续统四维自旋-$2$ 爱因斯坦引力动力学涌现（[@prob-ch34-gravity-dynamics-and-coupling]）、黑洞视界量子信息幺正性（[@prob-appendix-d-time-horizon]）及全息虫洞与量子纠缠等价猜想 $\mathrm{ER}=\mathrm{EPR}$（[@conj-er-equals-epr]）均严格保持 **`OPEN`**。
 :::
 
-回望整整九节的第三十章壮阔航程——从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)的极小圆弧体内割弦瞬子隧穿、阿秒时间双缝自干涉、以旋代差矢高微积分与有限精度斯托克斯正合，到[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)无折角原初极小圆弧时空体 $\mathcal{B}_\Omega$、无超越数有理路径积分与体积—时钟反比律、[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)信息不可生成四禁戒与 $p = 5$ 素旋子铺满，再到[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)八分之一球信息原胞 $\mathcal{E}_{1/8}$、[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)双莫比乌斯太极克莱因瓶喉道回流，直至本节 `Spectre` 与 `Chair44` 的拓扑挫败非周期展开——“用极小圆弧体重塑微积分与时空几何”的宏伟蓝图已彻底闭合成环！
+第三十章从[§30.1](ch34-s26-chord-tunneling-and-pivot-renormalization.md)的极小圆弧体内割弦瞬子隧穿、阿秒时间双缝自干涉、以旋代差矢高微积分与有限精度斯托克斯正合，到[§30.4](ch30-s04-dual-arc-time-and-causal-diamond-envelope.md)无折角原初极小圆弧时空体 $\mathcal{B}_\Omega$、无超越数有理路径积分与体积—时钟反比律、[§30.6](ch30-s06-information-generability-and-missing-arc-gaps.md)信息不可生成四禁戒与 $p = 5$ 素旋子铺满，再到[§30.7](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md)八分之一球信息原胞 $\mathcal{E}_{1/8}$、[§30.8](ch30-s08-mobius-klein-taiji-and-projective-throat-reflux.md)双莫比乌斯太极克莱因瓶喉道回流。本节的无界内球判据说明层级在什么条件下能排除非零平移，矩形反例则给出了仍容许周期的相对定向反转。
 
-本节将自对偶腰、保手性投影与非周期层级的关系作为模型假设。下一章把几何圆弧原胞换成每个素数 $p\in\mathbb P$ 的不可约**素数极小圆弧体 $\Delta\mathcal T_p$**，继续探索赤道腰环与黎曼零点的关系。以下是两章的模型对应；黎曼临界线结论仍属 OPEN。
+下一章用素数极小圆弧体 $\Delta\mathcal T_p$ 探索赤道腰环与零点的几何联系。谱锁的 MODEL / OPEN 问题是能否定义从这些素数原胞读出 $\xi$ 零点的构造，并由该构造解释凯莱比的单位模。函数方程给出零点配对 $\rho\leftrightarrow1-\rho$。例如 $(s-\tfrac14)(s-\tfrac34)$ 同样关于 $s\mapsto1-s$ 对称，两个零点都偏离临界线。本书所引的冻结临界线定理独立给出黎曼非平凡零点的定位（[@conj-riemann-hypothesis]），其凯莱等价式见 [@thm-cayley-critical-line-criterion]。
 
 $$
 \begin{aligned}
-\text{第三十章（几何腔体与准晶展开）} &: \quad \mathcal{B}_\Omega \;\xrightarrow{\;\kappa \,=\, 1 - \kappa \,=\, \frac{1}{2}\;}\; \mathcal{K}_{\mathrm{Klein}} / \mathcal{K}_{\mathrm{sol}} \;\xrightarrow{\;\text{MODEL：拟议对应}\;}\; \mathrm{Spectre}_{2\mathrm{D}} \;\oplus\; \mathrm{Chair44}_{3\mathrm{D}}, \\
-\text{第三十一章（素数圆弧与黎曼谱锁）} &: \quad \prod_{p \in \mathbb{P}}\Delta\mathcal{T}_p \;\xrightarrow{\;\xi(s) \,=\, \xi(1 - s)\;}\; \left\lVert\frac{\rho - 1}{\rho}\right\rVert = 1 \;\Longleftrightarrow\; \operatorname{Re}(\rho) \;=\; \frac{1}{2}.
+\text{第三十章的 MODEL} &\quad \mathcal B_\Omega,\ \kappa=\tfrac12,\ \mathcal K_{\mathrm{sol}}\quad \text{拟议读出：}\mathrm{Spectre}_{2\mathrm D},\ \mathrm{Chair44}_{3\mathrm D}, \\
+\text{第三十一章的 MODEL / OPEN} &\quad \prod_{p\in\mathbb P}\Delta\mathcal T_p \quad \text{拟议几何谱锁}, \\
+\text{函数方程} &\quad \xi(s)=\xi(1-s), \\
+\text{凯莱等价式（}\rho\ne0\text{）} &\quad \left\lVert\frac{\rho-1}{\rho}\right\rVert=1 \ \Longleftrightarrow\ \operatorname{Re}(\rho)=\frac12.
 \end{aligned}
 $$
 
-现在，让我们带着这枚无折角、无内外、自对偶的太极极小圆弧体印信，正式迈入[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)（自[§31.1](ch34-s28-riemann-path-integral-and-prime-arcs.md)素数圆弧路径积分一路攀登至[§31.9](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)赤道自对偶拉锯谱守恒律）！启程之前，请先在下方完整三栏交互实验室中尽情探索 `Spectre`、`Chair44` 与太极克莱因螺线管的跨维交响：
+下方实验室汇集接缝、代换、超椅组装和螺壳示意。[第三十一章](ch31-arc-calculus-and-riemann-hypothesis.md)继续讨论[素数圆弧路径积分](ch34-s28-riemann-path-integral-and-prime-arcs.md)与[赤道腰环和黎曼谱](ch31-s09-minimal-arc-body-and-riemann-equatorial-seesaw.md)。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" height="620"}
 **幽灵单砖 `Spectre`、三维强非周期单砖 `Chair44` 与太极克莱因螺线管非周期展开完整交互实验室（`spectre-chair44-taiji-klein-sandbox`）。** 完整三栏暗色实验室（`OMEGA//SPECTRE-KLEIN`）集成双视角认识论透镜切换、中央二维/三维几何舞台、底部接触错开面积、佩尔收敛残差与跨维体积连续对照小图条（`.strip`）、右栏实时参数控制与精确读数面板以及形式化依据框与理论抽屉，支持一键巡览全部五张递进实验卡并联动调节 S 圆弧高度 $\sigma \in [0, 1]$、`7 + 1 = 8` `Mystic` 超砖代换层数 $L \in \{0, 1, 2, 3\}$、`Chair44` 超椅组装进度 $\lambda \in [0, 1]$ 与同手性/镜像缺陷模式、克莱因螺线管喉环相位 $\theta \in [0^\circ, 720^\circ]$ 与扭转克莱因/不扭环面模式以及维数档位 $d \in \{2, 3, 4\}$（紫色渲染转过 $30^\circ$ 的同手性单砖、`Mystic` 双砖神秘核 $M$、`Chair44` 中心平移第八把椅与缺口线框、克莱因喉环与双覆叠提升螺旋及四维椅 $w = 1$ 七立方层，青色标示正相 `Spectre` 单砖、偶层复原超砖、外围七把 `Chair44`、$\mathcal{M}_+$ 半叶、偶次手性螺壳及四维椅 $w = 0$ 八立方层，品红色标示 Z 弧镜像砖、奇层翻转超砖、镜像缺陷失配椅、$\mathcal{M}_-$ 半叶及奇次手性螺壳，墨色绘制滑移反射轴 $g$、三轴手性角标与喉环行者 `n`，琥珀色严格专用于当前激活控件、时间轴与舞台交互手柄，红色严格专用于依据面板内的三枚 `OPEN` 开放问题徽章，蓝色 `LEAN ✓ · 无公理` 与绿色 `LEAN ✓` 徽章分别锚定八条零公理定理与十二条通用冻结定理）。
