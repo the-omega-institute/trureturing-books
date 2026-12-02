@@ -150,12 +150,12 @@ for (const [station, fraction] of ['0', '1/4', '1/2', '3/4', '1'].entries()) {
     && close(bench.mismatch.numeric, Math.PI / 8, quadratureTolerance)
     && bent.sigma === sigma && same(bent.exact, { station, sigma: fraction })
     && (bent.eject.lift > 0) === (sigma > 0) && (bent.eject.tilt > 0) === (sigma > 0)
-    && read.includes(sigma === 0 ? 'mirror miss = 0' : `mirror miss ≈ ${mismatch.toFixed(3)}`), read);
+    && read.includes(sigma === 0 ? 'ideal mirror profile area = 0' : `ideal mirror profile area ≈ ${mismatch.toFixed(3)}`), read);
 }
 const locked = await click('#lens');
-check('the unfolding lens shows that the mirrors lift out while the Spectres interlock',
-  locked.lens === 'unfolding' && locked.hud.sub.includes('mirror tiles are pushed out')
-  && locked.hud.sub.includes('Spectres of one hand still interlock'), locked.hud.sub);
+check('the unfolding lens distinguishes ideal same-hand matching from the spaced drawing',
+  locked.lens === 'unfolding' && locked.hud.sub.includes('the ideal mirror profiles differ and the ideal same-hand profiles match')
+  && locked.hud.sub.includes('The drawing lifts the mirror tiles and spaces the tiles apart.'), locked.hud.sub);
 await click('#lens');
 
 const matrix = [[7, 6], [1, 1]];
@@ -189,6 +189,39 @@ for (const [level, [spectres, mystics]] of counts.slice(0, 4).entries()) {
     && hud.sub.includes(hand === -1 ? 'the magenta outline marks a level with negative root-relative frame' : 'the cyan outline marks a level with positive root-relative frame')
     && reading === `L = ${level} · (${spectres}, ${mystics}) · ${spectres + mystics} · ${pell[level]}`,
     JSON.stringify({ reading, hud: hud.sub, level: bench.levels[level] }));
+}
+
+// At fractional rail positions the old boundary remains while the next patch is drawn.
+for (const lang of ['zh', 'en']) {
+  await click(`[data-lang-set="${lang}"]`);
+  for (const v of [0, 0.25, 0.5, 1, 1.25, 1.5, 1.75, 2, 2.5, 3]) {
+    await lab.locator('#now').evaluate((rail, value) => {
+      rail.value = String(value);
+      rail.dispatchEvent(new Event('input', { bubbles: true }));
+    }, v);
+    await settle(lab);
+    const { mystic, lang: actualLang } = await state(lab);
+    const k = Math.floor(v);
+    const next = Math.ceil(v);
+    const [spectres, mystics] = counts[next];
+    const col = lang === 'zh' ? (k % 2 ? '品红' : '青色') : (k % 2 ? 'magenta' : 'cyan');
+    const sign = k % 2 ? '−1' : '+1';
+    const note = await readout('presetNote');
+    const fig = await lab.evaluate((t) => window.SPECTRE_KLEIN_DEBUG.noteAt(t).fig, v);
+    const stage = await lab.locator('#stage').textContent();
+    const expectedLevel = next === k ? `L = ${k}` : lang === 'zh' ? `组装第 ${next} 层` : `Assembling level ${next}`;
+    const expectedCounts = `${spectres} ${lang === 'zh' ? '块幽灵' : 'Spectres'}`;
+    const expectedPairs = `${mystics} ${lang === 'zh' ? '对神秘砖' : 'Mystic pairs'}`;
+    check(`Mystic ${lang} at L = ${v} shows the completed outline and actual patch counts`,
+      actualLang === lang && mystic.k === k && mystic.level === next
+      && mystic.outline === [14, 46, 182, 758][k]
+      && mystic.tiles === spectres + 2 * mystics && same(mystic.counts, [spectres, mystics].map(String))
+      && note.includes(col) && note.includes(sign) && stage.includes(lang === 'zh' ? `相对根标架 · ${sign}` : `Relative to root frame · ${sign}`)
+      && fig[lang].includes(col) && fig[lang].includes(sign) && fig[lang].includes(expectedCounts) && fig[lang].includes(expectedPairs)
+      && (next === k || (note.includes(lang === 'zh' ? `第 ${next} 层` : `Level ${next} is assembling`) && note.includes(expectedCounts)))
+      && (await readout('roInfl')).startsWith(`${expectedLevel} · (${spectres}, ${mystics}) · ${spectres + mystics} · ${pell[next]}`),
+      JSON.stringify({ v, note, fig, level: mystic.level, outline: mystic.outline, counts: mystic.counts }));
+  }
 }
 
 function grid(dimension, width) {

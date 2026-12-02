@@ -43,7 +43,7 @@
   </section>
 </aside>
 <main class="center">
-  <div class="stage" id="stage" data-thumb aria-label="同一枚砖的五个画面：青色是一种手性的 Tile(1, 1) 与幽灵砖、外椅、克莱因瓶的阳半与偶数层螺壳，品红是镜像砖、奇数层轮廓、镜像椅、阴半与奇数层螺壳，紫色是转过 30° 的砖、神秘核、中心椅、喉环与提升螺线，墨色是滑移轴、手性旗、喉环上的行者、法向与辅助线，琥珀是手柄" data-aria-en="Five pictures of one tile: cyan for Tile(1, 1) and the Spectres of one hand, the outer chairs, the yang half of the Klein bottle and the even shells; magenta for the mirror tiles, the odd-level outlines, the mirror chair, the yin half and the odd shells; violet for the tiles turned by 30°, the Mystic core, the central chair, the throat ring and the lift helix; ink for the glide axis, the hand flags, the walker on the throat ring, the normal and the guide line; amber for the handle">
+  <div class="stage" id="stage" data-thumb aria-label="同一枚砖的五个画面：青色是一种手性的 Tile(1, 1) 与幽灵砖、外椅、克莱因瓶的阳半与偶数层螺壳，品红是镜像砖、奇数层轮廓、镜像椅、阴半与奇数层螺壳，紫色是转过 30° 的砖、神秘核、中心椅、喉环与提升螺线，墨色是平直参考滑移轴、手性旗、喉环上的行者、法向与辅助线，琥珀是手柄" data-aria-en="Five pictures of one tile: cyan for Tile(1, 1) and the Spectres of one hand, the outer chairs, the yang half of the Klein bottle and the even shells; magenta for the mirror tiles, the odd-level outlines, the mirror chair, the yin half and the odd shells; violet for the tiles turned by 30°, the Mystic core, the central chair, the throat ring and the lift helix; ink for the flat-reference glide axis, the hand flags, the walker on the throat ring, the normal and the guide line; amber for the handle">
     <canvas class="fill" id="cv"></canvas><div class="scan"></div><div class="vig"></div>
     <span class="bracket tl"></span><span class="bracket tr"></span><span class="bracket bl"></span><span class="bracket br"></span>
     <div class="hud-tl" id="hudTl"><span class="big" id="hudBig"></span><span class="sub" id="hudSub"></span></div>
@@ -53,7 +53,7 @@
   </div>
   <div class="tour" id="tour"><span class="tour-l"><button class="tbtn" id="prevBtn" data-tour="prev" aria-label="上一个实验" data-aria-en="Previous experiment">◀</button><button class="tbtn tour-clock" id="rewindBtn" aria-label="回到起点" data-aria-en="Back to the start">⏮</button><button class="tbtn tour-clock" id="playBtn" aria-label="播放或暂停" data-aria-en="Play or pause" aria-pressed="false">▷</button><button class="chip tour-lens" id="lensMirror" type="button" aria-pressed="false" aria-label="切换双透镜" data-aria-en="Switch lens"><span class="zh">透镜</span><span class="en">Lens</span></button></span><div class="what" id="tourBody"></div><button class="tbtn" id="nextBtn" data-tour="next" aria-label="下一个实验" data-aria-en="Next experiment">▶</button></div>
   <div class="strip">
-    <section class="panel" id="stripPanel"><div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div><canvas id="plot" aria-label="条带小图：随卡片换成理想弦剖面在镜像与同手性接缝处的错开面积、渐近分数 S_L/M_L 与极限 3 + √15、椅块体积与同手性参考组装两端的外露面板、沿喉环两圈的法向 n · n₀，或幽灵砖、三维椅、四维超椅的代换单元与边界单元数" data-aria-en="Strip plot: by card the area between ideal chord profiles at mirror and same-hand seams, the convergents S_L/M_L and their limit 3 + √15, chair volume and the exposed panels at the two homochiral reference endpoints, the normal n · n₀ over two laps of the throat ring, or the substitution and boundary counts for the Spectre, 3D chair and 4D hyperchair"></canvas></section>
+    <section class="panel" id="stripPanel"><div class="head"><h2 id="plotTitle"></h2><span id="plotMeta"></span></div><canvas id="plot" aria-label="条带小图：随卡片换成理想弦剖面在镜像与同手性接缝处的错开面积、渐近分数 S_L/M_L 与极限 3 + √15、椅块体积、同手性参考组装两端（192、96）及镜像终点（114）的外露面板、沿喉环两圈的法向 n · n₀，或幽灵砖、三维椅、四维超椅的代换单元与边界单元数" data-aria-en="Strip plot: by card the area between ideal chord profiles at mirror and same-hand seams, the convergents S_L/M_L and their limit 3 + √15, chair volume and the exposed panels at the homochiral reference endpoints (192, 96) and the mirror endpoint (114), the normal n · n₀ over two laps of the throat ring, or the substitution and boundary counts for the Spectre, 3D chair and 4D hyperchair"></canvas></section>
   </div>
 </main>
 <aside class="col side" id="evidence" aria-label="参数、读数与依据" data-aria-en="Parameters, readouts and evidence">
@@ -116,24 +116,24 @@
   <div class="zh">
     <p class="lede">这是数值沙盘，不是证明。绿色框只写冻结的 Lean 定理自己的前提与结论，其中前八条在锁文件里不依赖任何公理（标“无公理”）；页面上的数由脚本用整数、分数与浮点现算（NUM），是这些定理与文献结果的个别实例，页面不检验定理的前提；卡 1 的周期铺砌与卡 2 的代换由脚本当场构造并核对；太极 S 弧、克莱因条带、超幽灵、Chair44 超椅与克莱因螺线管都是本书的读法（MODEL），本章转述的 Chair44 计数页面不重算。下面附上依据栏的全部依据框。</p>
     <ol>
-      <li><b>Tile(1, 1)。</b>边与面积：<span data-bench="tile">—</span>；周期条带：<span data-bench="pg">—</span>；镜像接触错开的面积：<span data-bench="arc">—</span>。</li>
+      <li><b>Tile(1, 1)。</b>边与面积：<span data-bench="tile">—</span>；平直参考（σ = 0）的周期条带：<span data-bench="pg">—</span>；指定镜像接缝的理想弦剖面错开面积：<span data-bench="arc">—</span>。</li>
       <li><b>七加一代换。</b>(S, M)：<span data-bench="inflation">—</span>；佩尔不变量与 det Mᴸ：<span data-bench="pell">—</span>；脚本数出的各层：<span data-bench="levels">—</span>。</li>
       <li><b>超椅。</b>方块、边界单元、代换块数：<span data-bench="chair">—</span>。</li>
       <li><b>克莱因瓶喉环与有限螺壳。</b><span data-bench="solenoid">—</span>。</li>
       <li><b>双透镜。</b>同一组状态，两套名字：OmegaMath 透镜写 κ([1:1]) = 1/2、det M = 1、渐近分数与计数，有限螺壳透镜（MODEL）写克莱因条带、超幽灵、Chair44 超椅与太极克莱因有限螺壳模型。</li>
     </ol>
-    <p class="lede refs">书中：<a href="../../zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection" target="_top">§30.9 幽灵单砖（Spectre）、三维 Chair44 与太极克莱因有限螺壳模型</a></p>
+    <p class="lede refs">书中：<a href="../../zh/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection" target="_top">§30.9 幽灵单砖（Spectre）、三维 Chair44 与太极克莱因展开模型</a></p>
   </div>
   <div class="en">
     <p class="lede">This is a numerical sandbox, not a proof. A green box states the hypotheses and the conclusion of a frozen Lean theorem and nothing else; the first eight use no axiom at all in the lock file (marked Axiom-free). The numbers of the page are computed by its script in integers, fractions and floating point (NUM); they are single instances of the theorems and of literature results, and the page does not check their hypotheses; the periodic tiling of card 1 and the substitution of card 2 are built and checked by the script on the spot; the Taiji S-arc, the Klein stripes, the Super-Spectre, the Chair44 superchair and the Klein solenoid are readings of this book (MODEL), and the Chair44 counts reported in the chapter are not recomputed. All evidence boxes of the panel follow below.</p>
     <ol>
-      <li><b>Tile(1, 1).</b> Edges and area: <span data-bench="tile">—</span>; periodic stripes: <span data-bench="pg">—</span>; the area by which a mirror contact misses: <span data-bench="arc">—</span>.</li>
+      <li><b>Tile(1, 1).</b> Edges and area: <span data-bench="tile">—</span>; periodic stripes in the flat reference (σ = 0): <span data-bench="pg">—</span>; area between ideal profiles at the selected mirror seam: <span data-bench="arc">—</span>.</li>
       <li><b>The seven-plus-one substitution.</b> (S, M): <span data-bench="inflation">—</span>; the Pell invariant and det Mᴸ: <span data-bench="pell">—</span>; the levels counted by the script: <span data-bench="levels">—</span>.</li>
       <li><b>The superchair.</b> Cubes, boundary cells and pieces: <span data-bench="chair">—</span>.</li>
       <li><b>Klein-bottle throat loop and finite shells.</b> <span data-bench="solenoid">—</span>.</li>
       <li><b>Two lenses.</b> One state, two sets of names: the OmegaMath lens writes κ([1:1]) = 1/2, det M = 1, convergents and counts; the finite-shell lens (MODEL) writes the Klein stripes, the Super-Spectre, the Chair44 superchair and the Taiji–Klein finite shell model.</li>
     </ol>
-    <p class="lede refs">In the book: <a href="../../en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection" target="_top">§30.9 The Spectre, the 3D Chair44, and the Taiji–Klein Finite Shell Model</a></p>
+    <p class="lede refs">In the book: <a href="../../en/ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.html#sec-ch30-spectre-chair44-and-taiji-klein-aperiodic-projection" target="_top">§30.9 The Spectre, the 3D Chair44, and the Taiji–Klein Unfolding Model</a></p>
   </div>
   <div class="drawer-evidence" id="drawerEvidence"></div>
 </div></div>

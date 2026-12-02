@@ -186,7 +186,7 @@ Smith 等人的 `Spectre` 论证依赖实际边界匹配及可唯一合成的超
 第三张实验卡逐格核对 `Chair44` 的无修饰骨架与二倍超椅。
 
 ::: {.viz src="spectre-chair44-taiji-klein-sandbox" preset="chair44-seven-eighths-octant-superchair" height="540"}
-**七卦限椅的 `7 + 1 = 8` 组装（`chair44-seven-eighths-octant-superchair`）。** 推动 $\lambda\in[0,1]$ 可观察七把外椅的凹口让给紫色中心子椅，八把椅恰覆盖二倍超椅的 $56$ 个单位立方体。墨色标架旗和镜像失配动画是模型标记。$2{,}388\to44\to30$ 的接触筛选与 $2{,}187$ 选 $1$ 的标架锁定见 Tsiokos 的文献枚举。
+**七卦限椅的 `7 + 1 = 8` 组装（`chair44-seven-eighths-octant-superchair`）。** 推动 $\lambda\in[0,1]$ 可观察七把外椅的凹口让给紫色中心子椅，在 $0\le\lambda<1$ 时八把椅均未就位。同手性模式在 $\lambda=1$ 时八把椅恰覆盖二倍超椅的 $56$ 个单位立方体；镜像模式在 $\lambda=1$ 时有六把外椅和中心椅就位，另一把外椅仍在座位外。小图当前圆环标在镜像终点的 $114$ 块外露面板，$96$ 保留为同手性参考。移开该外椅断开九处共面邻接，外露面板增至 $96+2\cdot9=114$。标架旗与位移是模型标记。$2{,}388\to44\to30$ 的接触筛选与 $2{,}187$ 选 $1$ 的标架锁定见 Tsiokos 的文献枚举。
 :::
 
 ::: {.example #ex-ch30-spectre-mystic-matrix-and-chair44-octant-audit title="定量核验：Spectre—Mystic 五阶渐近比与佩尔不变量恒等式及 Chair44 跨维组合账本"}
