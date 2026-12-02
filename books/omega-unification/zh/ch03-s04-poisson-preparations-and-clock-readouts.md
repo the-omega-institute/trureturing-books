@@ -191,6 +191,19 @@ $$
 
 `ARGUED` 在[带符号旋子的全局光路](#ou-native-hopf-optical-fiber-return)上取 $N=1$ 和光滑的 $\beta=2\xi R^2\eta$，仍取 $L>2c|\xi|R^2$。每次在完整旋子空间中从同一标记点出发并返回。令 $p$ 投到北极，取 $\Omega=\exp(\lambda X)$，其中 $X$ 为单位底球的第一个坐标，$\lambda\in\mathbb R$。位于 $A$ 上方的静止钟 $q$，相对于起点钟的速率在度量 $g$ 中为 $1$，在 $g'$ 中为 $\exp(\lambda\sin a)$。令两地各停相同的坐标时长 $D$，新增固有时的差为 $D[\exp(\lambda\sin a)-1]$。把它除以 $aD$，在极小弧极限便读出 $\lambda$。也可让 $q$ 处的一只独立标定的钟每隔一个固有周期发出一束光。定常传播使相邻光束的坐标传播时长相同，故 $p$ 接收频率与 $q$ 发射频率之比为 $N'(q)/N'(p)$。这两项测量都引入了沿途的钟。单站往返光时只依赖上述光学组合沿闭合导路的积分；要把路径等价提升为区域钟速的预测，须另行给定可测的钟律或确定 $\Omega$ 的动力学。
 
+<a id="ou-native-optical-einstein-clock"></a>
+
+**真空场方程允许哪些静止钟速？** `MODEL` 将[源点回光实验](#ou-native-conformal-clock-degeneracy)限制在连通坐标域内，取 $x^0=ct$、$\eta=\operatorname{diag}(-1,1,1,1)$ 和 $g'=\Omega(\mathbf x)^2\eta$。正的 $C^2$ 因子在源点满足 $\Omega(0)=1$。记 $F=1/\Omega$。按[三钟实验的曲率约定](#ou-static-three-clock-curvature)，共形度量的 Ricci 张量为
+$$
+\operatorname{Ric}'_{\mu\nu}=\frac{2\partial_\mu\partial_\nu F}{F}
++\eta_{\mu\nu}\left(\frac{\Delta F}{F}-\frac{3|\nabla F|^2}{F^2}\right),
+$$
+其中 $\Delta$ 和 $\nabla$ 都是欧氏空间坐标上的算子。$\operatorname{Ric}'=\Lambda g'$ 的时间分量给出括号内的量等于 $\Lambda/F^2$，再代入空间分量便得 $\partial_i\partial_jF=0$。因此全域上 $F=1+\mathbf b\cdot\mathbf x$。代回即得 $\Lambda=-3|\mathbf b|^2$，也验证每个这样的 $F$ 在其正值域内都给出解。在这个定常类中，$\Lambda=0$ 将各处相对于源点的静止钟速都定为一。[Kühnel 与 Rademacher，*Conformally Einstein product spaces*](https://arxiv.org/abs/1607.03332)
+
+`ARGUED` 取 $k>0$，固定 $\Lambda=-3k^2$。在 $|kx|<1$ 内，$\Omega_\pm=(1\pm kx)^{-1}$ 都满足同一场方程。在有标记的 $x=1/(2k)$ 处，两解相对于源点的静止钟速分别为 $2/3$ 和 $2$。从源点直达标记再折返，两解给出的源钟用时都是 $1/(kc)$。沿任何指定的零驻留理想光路都有 $dt=|d\mathbf x|/c$，故源点记下的全部回光用时相同。反射 $x\mapsto-x$ 把两个度量互换，并将正侧标记送到负侧。用钟速区分两解需要保留标记。
+
+单独要求标量曲率 $R'=4\Lambda$ 会容许更多钟速分布。这里 $R'=-6\Omega^{-3}\Delta\Omega$。取 $\Omega''=2k^2\Omega^3$ 满足 $\Omega(0)=1$、$\Omega'(0)=0$ 的局部正解，整个区间上都有 $R'=-12k^2$。源点的 $\operatorname{Ric}'_{00}=2k^2$，而张量方程要求 $\Lambda g'_{00}=3k^2$。
+
 <a id="ou-native-hopf-winding-heat-sum"></a>
 
 **同一切口允许多条返回路线时，相加后还看得见每条路的时差吗？** 在上述霍普夫底圈上记 $\delta=nE/2$。闭合提升的纤维积分取值 $\phi_m=\delta+2\pi m$。沿用[旋子光探针](#ou-native-hopf-optical-fiber-return)的 $\beta=2\xi R^2\eta$、$L>2c|\xi|R^2$，出发钟读到的时差为 $4\xi R^2\phi_m$。每次先抽一个绕数，再沿该类的最短平均时长导路发光。`MODEL` 取 $u>0$，按 $\exp(-\phi_m^2/(4u))$ 归一化抽样。这是用方差 $2u$ 的实高斯变量按模 $2\pi$ 值 $\delta$ 作条件化所得的权重，也可由圆周热核取得。路径的选择规则在这里是可调的实验制备。
@@ -204,6 +217,143 @@ $$
 `ARGUED` 第二式来自移位高斯的泊松求和。逐个绕数的权重严格为正，故 $|F(b)|=1$ 恰在 $b\in\mathbb Z$ 时成立，此时 $F(b)=e^{ib\delta}$。当 $\delta=\pi$、$b=1/2$ 时，每条导路的相位都是 $+i$ 或 $-i$。取负号把所有 $\phi_m$ 两两配对，伙伴权重相等，故任意 $u>0$ 都给 $F=0$。单测等权正负零点的余弦时，单条导路也已读零；保留有符号高度的正弦读数才能区分这两种实验。
 
 这个切口角可以精确制备。取任何整数 $n\ge5$ 并令 $a=2\arctan\sqrt{\tan(\pi/n)}$。于是 $nE/2=\pi$，随着 $n$ 增大，$a\sim2\sqrt{\pi/n}$。因 $0<E/2<\pi/4$，五圈是达到这项切口角的最少圈数。按每圈指定的三个底弧段计时，$4nT(a)\to8\pi K$，这是底圈的原生预算。每一类实际导路的光学平均时长为 $\sqrt{(n\ell)^2+L^2\phi_m^2}/c$。固定 $u$ 时 $\mathbb E\phi_m^2$ 有限且不随 $n$ 变，由 $\sqrt{x^2+y^2}\le x+y^2/(2x)$，制备的平均时长渐近于 $n\ell/c\sim2R(2+\sqrt2)\sqrt{\pi n}/c$。这里按正权重抽取导路、再平均相位。费曼实时路径积分给各条历史赋予含作用量的振幅；要把这项制备变成量子传播实验，还须指定这些振幅及其相干合束方式。[费曼的路径振幅](https://doi.org/10.1103/RevModPhys.20.367)
+
+<a id="ou-native-radar-moving-clock-inverse"></a>
+
+**在光路上添一只可带回来的钟，能恢复沿途的钟速吗？** `MODEL` 从 $p$ 沿一条固定的无自交导路布置一族可即时反光的终点。每次比较同一条路线从 $p$ 到 $q$ 的一段。一次反光事件的去程发射和回程接收都由起点钟记时，读数为 $\tau_e,\tau_r$。定义雷达距离 $r=c(\tau_r-\tau_e)/2$ 和雷达时间 $s=(\tau_r+\tau_e)/2$。沿路积分未来光段公式，并统一起点钟的零时刻，得到
+$$
+r=N(p)\int_p^q\frac{ds_h}{N},\qquad
+s=N(p)\left(t-\int_p^q\beta\right).
+$$
+反向时 $\beta$ 变号，因此在这条导路张成的二维时空上，度量化为 $f(r)^2(-c^2ds^2+dr^2)$，其中 $f(r)=N(q)/N(p)$。
+
+`ARGUED` 把一只理想随行钟以固定雷达速度 $|dr/ds|=v$ 送到距离 $r$ 后原路送回，$0<v<c$。假定转向所用的时间可忽略。设它从出发到返回的读数增量为 $C(r)$。由固有时沿世界线积分，
+$$
+C(r)=A\int_0^r f(x)\,dx,\qquad A=\frac{2}{v}\sqrt{1-v^2/c^2},\qquad f(r)=C'(r)/A .
+$$
+例如 $v=3c/5$ 且 $f(r)=1+kr>0$ 时，$C(r)=8(r+kr^2/2)/(3c)$。各趟雷达回波都给出相同的往返光时 $2r/c$，随行钟读数中的二次项则测出 $k$。
+
+当每趟 $C$ 的绝对读数误差至多为 $\epsilon$，且 $f$ 对雷达距离的利普希茨常数至多为 $H$，在能取到 $r\pm h$ 的内点，用两趟读数作差可得
+$$
+\left|\frac{C_{\rm obs}(r+h)-C_{\rm obs}(r-h)}{2hA}-f(r)\right|
+\le \frac{\epsilon}{Ah}+\frac{Hh}{2}.
+$$
+后一项是区间内 $H|x-r|$ 的平均值。若 $H,\epsilon>0$ 且可达到所需间距，取 $h=\sqrt{2\epsilon/(AH)}$ 给出误差上界 $\sqrt{2\epsilon H/A}$。恢复的是这条导路上相对于起点钟的静止钟速。所需额外观测为随行钟在不同折返点的实际累计读数。
+
+<a id="ou-native-radar-optimal-clock-error"></a>
+
+**在更多距离处折返，能进一步缩小某一点的钟速误差吗？** 沿用[往返随行钟](#ou-native-radar-moving-clock-inverse)的读数 $C(r)=A\int_0^r f(x)\,dx$。在这条导路上 $f(0)=1$、$f>0$，钟速比 $f$ 的利普希茨常数至多为 $H>0$。允许每次读数有绝对值至多为 $\epsilon>0$ 的未知误差，误差之间可以相关。设 $\delta=\epsilon/A$、$h=\sqrt{2\delta/H}$、$b=Hh<1$。考虑内点 $r_0$，其左侧有长于 $(1+\sqrt2)h$ 的可测导路，右侧有长于 $h$ 的可测导路。上例在 $r_0-h$ 和 $r_0+h$ 折返两次，已经能把 $f(r_0)$ 的误差限制在 $b$ 以内。
+
+`ARGUED` 即使每个折返点都测一次，这个最坏误差仍能达到。在 $r_0$ 放一个高 $b$、两边斜率绝对值为 $H$ 的三角形脉冲。在它左边紧邻放一个朝下的三角形脉冲，高度绝对值为 $b/\sqrt2$，斜率绝对值相同。在其余位置取零，所得函数记为 $w$。从左往右，两块有向面积分别是 $-\delta$ 和 $2\delta$，故 $\left|\int_0^r w(x)\,dx\right|\le\delta$ 对每个 $r$ 成立。两个候选钟速 $f_\pm=1\pm w$ 均为正，满足起点标定及同一斜率界。整份观测记录 $Y(r)=Ar$ 与两个候选都相容，但它们在 $r_0$ 的值相差 $2b$。任何估计至少对其中一个产生 $b$ 的误差。于是两趟读数的最坏误差 $\sqrt{2\epsilon H/A}$ 已经最小。若要求光滑钟速，用支撑足够小的非负光滑核平滑 $w$，原函数的绝对值界与斜率界仍成立，可使两值的差任意接近 $2b$。
+
+若 $\epsilon=0$，所有半径的精确累计读数由求导给出 $f$。但有限次精确读数仍可遗漏指定点的钟速。在 $r_0$ 附近取光滑函数 $B(x)=(x-r_0)\psi(x)$，其中 $\psi$ 在 $r_0$ 附近等于一，支撑避开起点和其余已测半径。即使测过 $r_0$，各个已测点的 $B$ 也全为零。把常数钟速改为 $1+\lambda B'$，只要非零的 $|\lambda|$ 充分小，各项标定仍成立，所有已测累计读数相同，$r_0$ 的钟速却改变了 $\lambda$。
+
+<a id="ou-native-einstein-directional-radar"></a>
+
+**已知真空场方程后，要沿几个方向折返才能恢复钟速？** 在[定常共形爱因斯坦模型](#ou-native-optical-einstein-clock)中，取 $F(\mathbf x)=1+\mathbf b\cdot\mathbf x$、$\Omega=1/F$，源点为 $\mathbf0$。给定 $\Lambda=-3k^2<0$，故 $|\mathbf b|=k$。在半径 $R$ 满足 $kR<1$ 的标记光学球内，沿单位方向 $e$ 把[随行钟](#ou-native-radar-moving-clock-inverse)送到 $R$ 再原路折返，雷达速率固定为 $v$。每趟只读取终点返回的累计固有时。用共轭旋子 $u=(1+i+j+k)/2$ 标记正交轴时，§38.18 的双侧门 $q\mapsto u q\bar u$ 将 $i,j,k$ 循环置换。把这三轴与实验室三根导路对准是制备的一部分。
+
+`ARGUED` 雷达距离就是这套坐标中的欧氏径向距离。置 $A=2\sqrt{1-v^2/c^2}/v$、$z=R\,\mathbf b\cdot e$。随行钟读数为
+
+$$
+C_e=AR\,G(z),\qquad G(z)=\int_0^1\frac{du}{1+uz}
+=\frac{\log(1+z)}{z},\qquad G(0)=1 .
+$$
+
+在 $z>-1$ 上，$G'(z)=-\int_0^1 u(1+uz)^{-2}du<0$，故一次精确折返即可唯一恢复 $\mathbf b$ 在该方向的分量。沿三根线性无关的轴测量即可确定 $\mathbf b$。即使第二个方向可由第一次的结果选定，两个方向也无法对所有 $\mathbf b$ 保证识别。设第一次读到 $AR$，照此选第二个方向，取同时垂直于两个方向的单位向量 $n$。两个允许的场 $\mathbf b=\pm k n$ 在两趟都给出 $AR$，在标记点 $Rn$ 的钟速却不同。这里计数的每次实验只允许一个指定方向、一个折返点和一个累计读数。
+
+若导路正交且每趟绝对误差至多为 $\epsilon$，先把归一化读数截到 $G([-kR,kR])$ 中再反演。因 $-G'(z)\ge1/[2(1+kR)^2]$，三分量的合成欧氏误差至多为 $2\sqrt3(1+kR)^2\epsilon/(AR^2)$。这个界随距离缩小而增大，决定它的是随行钟的计时精度和三条导路的长度。
+
+<a id="ou-native-einstein-right-turn-clock-slice"></a>
+
+**一次直行与两段正交折行的读数相等，能识别钟速场的哪个方向？** 在[定常真空钟速族](#ou-native-optical-einstein-clock)中，$F(\mathbf x)=1+\mathbf b\cdot\mathbf x$、$\Omega=1/F$。从原点到达 $R(e_1+e_2)$，其中 $e_1,e_2$ 为标记的正交单位向量。从同一事件同时发出两只钟，经过相同的坐标时长 $T$ 重逢。直行钟以 $\sqrt2 R/T$ 匀速前进。折行钟先沿 $e_1$ 再沿 $e_2$ 各走 $R$，每段速率都是 $2R/T<c$。令 $\rho=\sqrt2 R|\mathbf b|<1$。为比较两路所经过的钟速场，各自把固有时除以已标定的运动因子和时长，记 $M=\tau/(T\sqrt{1-v^2/c^2})$。
+
+`ARGUED` 写 $u=t/T$、$b_j=\mathbf b\cdot e_j$，以 $D,B$ 分别代表直达和折行。由于 $M=\int_0^1du/F(\mathbf x(u))$，而两路同一时刻的 $F$ 之差为 $F_B-F_D=R(b_1-b_2)\min(u,1-u)$，得到
+
+$$
+M_D-M_B=R(b_1-b_2)\int_0^1\frac{\min(u,1-u)}{F_D F_B}\,du .
+$$
+
+积分严格为正，故两路的校正读数相等恰在 $b_1=b_2$ 时成立。交换两根轴的折行次序会反转差值的符号。沿路各有 $1-\rho\le F\le1+\rho$，且 $\int_0^1\min(u,1-u)du=1/4$。这给出下、上界 $R|b_1-b_2|/[4(1+\rho)^2]$ 和 $R|b_1-b_2|/[4(1-\rho)^2]$。固定 $\mathbf b$ 并缩小导路时，$(M_D-M_B)/R$ 趋于 $(b_1-b_2)/4$。
+
+若在三根正交坐标轴上逐对检验，三组等式只要求 $b_1=b_2=b_3$。例如取 $\mathbf b=k(1,1,1)/\sqrt3$，所有这些直角检验都精确等价，钟速仍沿体对角线变化。这里相等的是校正读数。原始固有时还包含两只钟各自的运动因子，读出哪一种量可以在同一重逢事件核对。
+
+<a id="ou-native-einstein-three-right-turn-axes"></a>
+
+**哪三组有标记的直角转弯能探测钟速场的每个方向？** `MODEL` 在相同的 $R,T$ 下用三组标架重复[直达与折线路径的钟速比较](#ou-native-einstein-right-turn-clock-slice)。以有向轴对 $(i,j)$ 为起点。§38.18 地址 $30030$ 与 $910$ 的共轭旋子分别为 $(1+i+j+k)/2$、$(1+i-j+k)/2$，将 $(i,j)$ 分别送到 $(j,k)$、$(k,-i)$。这两个门给出导轨的取向，实验还需另行指定导轨所走的时空路径和随行的钟。[原生门的轴向循环](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-gradient)
+
+`ARGUED` 将每组有序轴对的 $e-f$ 排成矩阵 $H$ 的一行。这里三行依次为 $(1,-1,0),(0,1,-1),(1,0,1)$。取 $s=(1,-1,1)^{\mathsf T}$，Gram 矩阵 $HH^{\mathsf T}=I+ss^{\mathsf T}$ 的特征值为 $1,1,4$。在所有等权的三组有向坐标轴直角实验中，最小奇异值 $1$ 已达最优。每行恰有两项非零，绝对值均为一。两行非零位置不同便恰好共用一个坐标，内积为 $\pm1$。三行若占用同样两个坐标，就全在一个平面内。因此总有两行内积 $d$ 满足 $|d|\ge1$。这两行的二阶 Gram 矩阵有较小特征值 $2-|d|$，它给出整个 Gram 矩阵最小特征值的上界。
+
+记各组校正后的钟差为 $\delta_\ell=M_D-M_B$，并取 $\rho=\sqrt2 R|\mathbf b|<1$。由各组的正积分因子，$|\delta_\ell|\ge R|(H\mathbf b)_\ell|/(4(1+\rho)^2)$。于是
+$$
+\|\delta\|_2\ge\frac{R|\mathbf b|}{4(1+\rho)^2},\qquad
+\max_\ell|\delta_\ell|\ge\frac{R|\mathbf b|}{2\sqrt{11}(1+\rho)^2}.
+$$
+第二个界用到 $(HH^{\mathsf T})^{-1}=I-ss^{\mathsf T}/4$。凸函数 $\|H^{-1}y\|_2^2$ 在单位立方体的某个顶点取到最大值。顶点上的值为 $3-(s^{\mathsf T}y)^2/4$，最大值为 $11/4$。对这组三轴，固定 $\mathbf b$ 并令 $R\to0$，最大单项钟差下界的首项系数可达。方向 $(3,1,-1)/\sqrt{11}$ 在三行上的投影都等于 $2/\sqrt{11}$，而各积分因子都趋于 $1/4$。若每项校正钟差的绝对误差至多为 $\epsilon$，最大单项的下界超过 $2\epsilon$ 就足以把这个场的全部可能记录与恒钟速场的全部可能记录区分开。
+
+<a id="ou-native-mirror-clock-einstein-hessian"></a>
+
+**把两段正交弧的顺序对换，两份读数的和还能测出什么？** `MODEL` 考虑更广的定常时空 $g=\Omega(\mathbf x)^2\eta$，其中 $\eta$ 为闵可夫斯基度量，$\Omega>0$ 有三阶连续导数。保持同一套标记的光学直角坐标，在出发点 $p$ 用该点静止钟标定，令 $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$。沿用[直角钟实验](#ou-native-einstein-right-turn-clock-slice)的时间表，$R$ 在固定光学坐标中计量。将各路固有时除以 $\Omega(p)T\sqrt{1-v^2/c^2}$，读数为沿路平均 $M=\int_0^1 f(\mathbf x(u))du$。这里 $u=t/T$。取正交单位向量 $e,j$，直达路为 $\mathbf x_D=p+Ru(e+j)$。两条折行路分别先走 $e$、先走 $j$。置 $w=e-j$ 和 $m(u)=\min(u,1-u)$，两路坐标便是 $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$。
+
+`ARGUED` 用三只相遇的钟构成半差 $O=(M_+-M_-)/2$ 和平均折行相对直行的差 $E=(M_++M_-)/2-M_D$。沿 $w$ 在直达路两侧作泰勒展开，$\int_0^1m\,du=1/4$，$\int_0^1m^2\,du=1/12$，故
+
+$$
+O=\tfrac R4\,df_p(w)+O(R^2),\qquad E=\tfrac{R^2}{24}\,\nabla^2 f_p(w,w)+O(R^3).
+$$
+
+在固定标架下 $\nabla^2$ 表示普通空间二阶导数。由于 $f(p)=1$，测量组合
+
+$$
+Q(w)=\lim_{R\to0}\frac{24}{R^2}\left(E-\tfrac43 O^2\right)
+=-\nabla^2(1/f)_p(w,w)
+$$
+
+直接检验倒钟速的二阶变化。取 $w=e_i+e_j$ 与 $e_i-e_j$（$i<j$），正号通过反转第二条轴实现。六个 $Q$ 确定整个对称矩阵。两符号读数之差给出四倍的相应非对角元，半和给出两个对角元之和，三对这样的和确定三个对角元。
+
+单点通过全部六项检验只确定该点的二阶导数。例如在原点附近取 $\Omega=1+\lambda x_1^3>0$，$\lambda\ne0$，六项在原点都为零。在连通开区域内逐点测量，因 $1/f=\Omega(p)/\Omega$，所有读数为零恰当且仅当 $1/\Omega$ 在固定坐标中为仿射函数。这就恢复了[定常共形真空族](#ou-native-optical-einstein-clock)的形式。若宇宙常数已预先指定，还须用一阶钟速读数核对仿射斜率的模。实际有限弧段只给出上述极限的近似。
+
+<a id="ou-native-mirror-clock-resolution"></a>
+
+**有读数噪声时，怎样选极小弧，才能测到钟速的二阶变化？** 对[三路重逢实验](#ou-native-mirror-clock-einstein-hessian)，再把两根导路的方向同时反转，得到同一起点两侧的六份归一化钟读数。沿原方向测得的半差、平均折行减直行之差记为 $O_R,E_R$，反转后记为 $O_{-R},E_{-R}$。取 $v=(O_R-O_{-R})/2$、$u=(E_R+E_{-R})/2$。在包含六条路线的球内，设 $|\nabla f|\le G$，三阶、四阶导数的算子范数分别至多为 $D_3,D_4$。
+
+`ARGUED` 将 $f(p+\mathbf x)$ 与 $f(p-\mathbf x)$ 取半差和半和。半差的一阶泰勒余项至多为 $D_3|\mathbf x|^3/6$，半和的二阶泰勒余项至多为 $D_4|\mathbf x|^4/24$。用 $|\mathbf x|\le\sqrt2 R$ 和 $w=e-j$ 得
+
+$$
+\left|v-\tfrac R4 df_p(w)\right|\le \tfrac{\sqrt2}{3}D_3R^3,\qquad
+\left|u-\tfrac{R^2}{24}\nabla^2 f_p(w,w)\right|\le \tfrac13 D_4 R^4 .
+$$
+
+同时 $|v|$ 和 $|Rdf_p(w)/4|$ 都至多为 $\sqrt2 GR/4$。若每份归一化读数的绝对误差至多为 $\sigma$，则 $u,v$ 的误差至多分别为 $2\sigma,\sigma$。用实测值形成 $\widehat Q=24(u_{\rm obs}-4v_{\rm obs}^2/3)/R^2$。由平方差公式，对上文的 $Q(w)$ 有
+
+$$
+|\widehat Q-Q(w)|\le BR^2+\frac{48\sigma+32\sigma^2}{R^2}+
+\frac{16\sqrt2 G\sigma}{R},\qquad B=8D_4+\tfrac{32}{3}G D_3 .
+$$
+
+若 $B>0$，可选 $R=((48\sigma+32\sigma^2)/B)^{1/4}$，前提是导路空间允许。在导数界固定时，所得误差为 $O(\sqrt\sigma)$。这里的 $\sigma$ 是每份时长经运动因子与时长标尺归一化后的误差。
+
+这个误差阶有对应的不可分辨实验。取 $a=w/\sqrt2$，$D_4>0$、$0<\sigma<1$、$\ell=(\sigma/(2D_4))^{1/4}$，并令
+
+$$
+f_\pm(p+\mathbf x)=1\pm\tfrac{\sigma}{2}
+\bigl(1-\cos(\mathbf x\cdot a/\ell)\bigr).
+$$
+
+两钟速为正，在 $p$ 处均等于一，一阶导数都为零。四阶导数范数至多为 $D_4$，对任意给定正界 $G,D_3$，只要 $\sigma$ 充分小也满足这两项界。任意导路上的归一化平均与一相差至多 $\sigma$，故整份常数观测记录与两模型都相容。它们的 $Q(w)$ 却分别为 $\pm\sqrt{2D_4\sigma}$。容许读数误差相关时，再增加同类路线也无法改善最坏误差的阶。
+
+<a id="ou-native-signed-zero-mirror-clock"></a>
+
+**如果钟只保存黎曼零点相位，还能检验倒钟速的二阶变化吗？** 对[镜像直角的三份校正读数](#ou-native-mirror-clock-einstein-hessian) $M_+,M_-,M_D$，从本书冻结的经典 RH 输入中选一对纵坐标 $\pm\gamma$，$\gamma>0$。先保留正高度的标记，设标定增益给出非零的 $\kappa=g\gamma$。三路保存 $U_j=\exp(i\phi+i\kappa M_j)$，同一趟实验的参考相位 $\phi$ 可以未知。取两个相位乘积的虚部
+
+$$
+o=\frac{\Im(U_+\bar U_-)}{2\kappa},\qquad
+e=\frac{\Im(U_+U_-\bar U_D^{\,2})}{2\kappa}.
+$$
+
+`ARGUED` 共同参考相位逐项消去。令 $O=(M_+-M_-)/2$、$E=(M_++M_-)/2-M_D$。两份读数恰为 $\sin(2\kappa O)/(2\kappa)$ 和 $\sin(2\kappa E)/(2\kappa)$。在固定增益下 $O=O(R)$、$E=O(R^2)$，故由 $|\sin x-x|\le |x|^3/6$ 得 $o-O=O(R^3)$、$e-E=O(R^6)$。用 $24(e-4o^2/3)/R^2$ 取极限，即可恢复上文的 $Q(w)$，整个过程直接使用相位乘积。
+
+若两种高度等权且其符号不保存在记录中，情况取决于仪器还保存什么。取 $f_1=(1+\mathbf b\cdot\mathbf x)^{-1}$、$f_2=2-f_1$，在使两者为正的小球内实验，以原点标定。每条校正路线都有 $M_j^{(2)}=2-M_j^{(1)}$。若每次共同抽取一个等权符号 $S=\pm1$，只读各路之间的相位 $e^{iS\kappa(M_j-M_l)}$，两模型给出完全相同的联合分布；对换 $S$ 就逐条配对这一趟的记录。重复实验时，若整组符号的分布在同时取反下保持不变，这个配对也适用于全套记录。例如每趟独立等概率抽取符号即满足条件。第一模型在原点有 $Q_1(w)=0$，第二个却给 $Q_2(w)=-4[df_1(w)]^2$。在 $\mathbf b\cdot w\ne0$ 的方向，这些观测无法辨别两种二阶钟律。
+
+相位参考提供一个可实施的额外读数。对要比较的相位差 $\kappa d$，在正负高度配对之前加入同样随 $S$ 变号的已知偏置 $\pi/2$，配对读数为 $\cos(\kappa d+\pi/2)=-\sin(\kappa d)$。在上述反射例中，取 $d=M_+-M_-$，只要 $\mathbf b\cdot w\ne0$ 且 $R$ 充分小，这份正弦读数就非零，能分辨两模型。若只对已配对的读数乘以 $i$，所得是 $i\cos(\kappa d)$。这里用到了零点的有符号纵坐标、共同抽样规则和参考相位的施加位置。
 
 <a id="ou-native-affine-timestamp-transfer"></a>
 

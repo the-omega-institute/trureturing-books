@@ -29,6 +29,130 @@ The contributions outside $I$ cancel, and those inside are strictly positive whe
 
 Equality of proper time under every such small shared speed change at the same arrival time holds exactly when the lapses agree pointwise in arclength. Under every schedule, $\int dU$ gives $U(B)-U(A)$ on both routes. When both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise gives $\Phi_A(B)-\Phi_A(A)$ on both routes. [Fixed-start normal potential and carried clocks](appendix-a-arc-body-transport.md#ou-clairaut-static-lapse-proper-time)
 
+## How large a gap can four common schedules produce at the same arrival time? {#ou-lapse-four-schedule-gap}
+
+`ARGUED` Three common schedules suffice to distinguish a given pair of distinct clock-rate profiles at the same coordinate arrival time. To bound the gap in proper time, introduce a short delay where the profiles differ most. Repeat that delay at a second slowness, making up the time on the same stretch in both runs. Comparing the two responses cancels the contribution from that stretch for any lapse there.
+
+Let $N_1,N_2$ be the lapse profiles along two routes of common length $L$, with arclength $s\in[0,L]$ and $0<m\le N_i\le M$. Fix $m<M$, a compact slowness interval $[p_-,p_+]$ with $mp_->1/c$, and $p_0=T/L\in(p_-,p_+)$. A common schedule prescribes the same Lipschitz slowness $p=dt/ds$ on both routes. Require $p_-\le p\le p_+$, $\int_0^L p\,ds=T$ and $|p'|\le A p^3$ almost everywhere, with fixed $A>0$. The arrival reading and the profile gap are
+
+$$
+\tau_N(p)=\int_0^L F(N(s),p(s))\,ds,\qquad
+F(n,p)=\sqrt{n^2p^2-c^{-2}},\qquad
+\Delta=\|N_1-N_2\|_\infty .
+$$
+
+Take $\Delta>0$. Interchange the profiles and reflect $s\mapsto L-s$ as needed so that $g=N_1-N_2$ takes the value $\Delta$ at some $x\in[0,L/2]$. A schedule constructed in the reflected coordinate pulls back by the same reflection. Within the first half of the route, at least one direction from $x$ has length $L/4$ available. If $\operatorname{Lip}(N_i)\le K$ for fixed $K>0$, take $I$ from $x$ in that direction for a distance $r=\min\{L/8,\Delta/(4K)\}$. Then $g\ge\Delta-2Kr\ge\Delta/2$ on $I$.
+
+If instead $\operatorname{Lip}(N_i')\le S$ for fixed $S>0$, put $H=2S$ and $R=\min\{L/4,\sqrt{\Delta/H}\}$. Measure $t$ from $x$ in the chosen direction and write $f(t)$ for $g$ there. The chord $\ell$ joining $f(0)=\Delta$ to $f(R)\ge-\Delta$ satisfies $\ell(t)\ge\Delta-2\Delta t/R$. Since $f(t)\pm Ht^2/2$ are respectively convex and concave, $|f(t)-\ell(t)|\le Ht(R-t)/2$. For $0\le t\le R/8$ the two losses are at most $\Delta/4$ and $\Delta/16$. Thus the initial segment $I$ of length $r=R/8$ has $g\ge\Delta/2$, even when the maximum occurs at a route endpoint.
+
+Take $b$ piecewise linear, with vertices $(s/L,b(s))$ given by
+
+$$
+(0,1),\quad (1/2,1),\quad (5/8,0),\quad (3/4,0),\quad (1,-9/2).
+$$
+
+Its positive and negative areas both have magnitude $9L/16$, and $\operatorname{Lip}(b)=18/L$. Choose a compensation interval $J$ of length $r$ in $[5L/8,3L/4]$. For $E=I,J$, let $u_E$ be the tent that vanishes off $E$, rises with slope $1$ to height $r/2$ and falls with slope $-1$. Each tent has area $r^2/4$. Set
+
+$$
+d=\kappa(u_I-u_J),\qquad
+p_{ij}=p_0+i h b+j d,\qquad i,j\in\{0,1\}.
+$$
+
+Both perturbations have zero integral, so all four runs have coordinate duration $T$. With $\rho=\min\{p_0-p_-,p_+-p_0\}$, fix $h,\kappa>0$ small enough that
+
+$$
+\frac{9h}{2}+\frac{\kappa L}{16}\le\rho,\qquad
+\frac{18h}{L}+\kappa\le A p_-^3 .
+$$
+
+Since $r\le L/8$ and the tents have disjoint supports, these inequalities give the slowness and acceleration bounds for every placement.
+
+Write $D_{ij}=\tau_{N_1}(p_{ij})-\tau_{N_2}(p_{ij})$ and $Q=D_{11}-D_{10}-D_{01}+D_{00}$. Outside $I\cup J$ the integrand of $Q$ vanishes because $d=0$. On $J$ it vanishes because $b=0$, so each profile contributes the same response to $d$ at both baselines. On $I$ the two slowness increments are $h$ and $\kappa u_I(s)$. On the compact rectangle $[m,M]\times[p_-,p_+]$ the derivative
+
+$$
+F_{npp}(n,p)=
+\frac{c^{-2}n(n^2p^2+2c^{-2})}{(n^2p^2-c^{-2})^{5/2}}
+$$
+
+has a strictly positive minimum $\mu$. Integrating this derivative over the lapse interval and both slowness increments gives
+
+$$
+\begin{aligned}
+Q&=\int_I\int_0^h\int_0^{\kappa u_I(s)}\int_{N_2(s)}^{N_1(s)}
+ F_{npp}(n,p_0+y+z)\,dn\,dz\,dy\,ds\\
+ &\ge \mu h\kappa\,\frac{\Delta}{2}\int_I u_I(s)\,ds
+ =\frac{\mu h\kappa\Delta r^2}{8},\\
+\max_{i,j}|D_{ij}|&\ge \frac{Q}{4}\ge\frac{\mu h\kappa\Delta r^2}{32}.
+\end{aligned}
+$$
+
+For small $\Delta$ this guarantees a gap of at least a fixed multiple of $\Delta^3$ under the Lipschitz bound, or $\Delta^2$ under the Lipschitz derivative bound. The placement of $I$ uses the given pair. The parameters $h,\kappa$ depend only on the fixed control bounds and $L$.
+
+To see why both powers are sharp, fix $n_*\in(m,M)$ and a smooth bump $\beta$ supported in $(0,1)$ with $0\le\beta\le1$ and $\max\beta=1$. Put $z(s)=\delta\beta((s-a)/w)$ with $[a,a+2w]\subset(0,L)$. For small $\delta>0$ the profiles $N_1(s)=n_*+z(s)$ and $N_2(s)=n_*+z(s-w)$ lie in $[m,M]$. Moving the bump by one width preserves the arclength distribution and puts its peak on the other profile's constant part, so $\Delta=\delta$. Write $G(z,p)=F(n_*+z,p)-F(n_*,p)$. The common background cancels. Translating the second bump integral back by $w$ gives
+
+$$
+\tau_{N_1}(p)-\tau_{N_2}(p)
+=\int_a^{a+w}\bigl[G(z(s),p(s))-G(z(s),p(s+w))\bigr]\,ds .
+$$
+
+For $0\le z\le\delta$, integration in $n$ gives $|G_p(z,p)|\le\delta\max|F_{np}|$ on the fixed rectangle. Every admissible schedule has $|p(s+w)-p(s)|\le A p_+^3 w$, so the absolute reading gap is at most $A p_+^3\max|F_{np}|\,\delta w^2$. Taking $w=\delta\|\beta'\|_\infty/K$ enforces $\operatorname{Lip}(N_i)\le K$ and gives $O(\delta^3)$. Taking $w=(\delta\|\beta''\|_\infty/S)^{1/2}$ enforces $\operatorname{Lip}(N_i')\le S$ and gives $O(\delta^2)$. Thus each class contains pairs for which every common schedule obeys the matching upper bound.
+
+## Which clock rates do speed changes symmetric about the midpoint determine? {#ou-lapse-symmetric-pair-inverse}
+
+`ARGUED` The preceding schedules could probe one short stretch on its own. Now write $R(s)=L-s$ and require the same slowness at $s$ and $R(s)$ on each run. Let $N_i:[0,L]\to[m,M]$ be continuous, with $0<m<M$. Keep the compact timelike band $[p_-,p_+]$ with $mp_->1/c$, the baseline $p_0=T/L\in(p_-,p_+)$ and the longitudinal acceleration cap $A>0$. A smooth common schedule $p$ takes values in the band and satisfies $p=p\circ R$, $\int_0^L p\,ds=T$ and $|p'|\le A p^3$. The arrival proper times $\tau_{N_i}(p)=\int_0^L F(N_i(s),p(s))\,ds$ agree for all such schedules sufficiently close to $p_0$ in $C^1$ if and only if the paired rates at every $s\in[0,L]$ satisfy the multiset identity
+
+$$
+\{N_1(s),N_1(R(s))\}=\{N_2(s),N_2(R(s))\}.
+$$
+
+For sufficiency, fold the integral at the midpoint. Each pair of positions contributes two terms of $F(n,p)=\sqrt{n^2p^2-c^{-2}}$ at the same slowness, so exchanging the two rates just exchanges the summands.
+
+Conversely, suppose all these readings agree. In any open interval $I$ inside $(0,L/2)$ take two smooth bumps of equal area with disjoint compact supports in $I$. Let $\eta$ be their difference, extended by zero, and put $p_\varepsilon=p_0+\varepsilon(\eta+\eta\circ R)$. The perturbation is symmetric with integral zero. For each fixed $\eta$, shrinking $|\varepsilon|$ keeps the slowness in the band and gives $\|p_\varepsilon'\|_\infty\le A p_-^3$. The interval can be arbitrarily small. On each half the delay is made up within the same interval as the bumps, so the test requires no stretch of known lapse.
+
+Write $q_k(n)=\partial_p^k F(n,p_0)$ and $d_k(s)=q_k(N_1(s))-q_k(N_2(s))$. The first four slowness derivatives of $F$ are continuous and bounded on the compact timelike rectangle, so we may differentiate the reading gap under the integral. Taking its second and fourth derivatives at $\varepsilon=0$ and pairing the two halves gives
+
+$$
+0=\int_0^{L/2}\bigl[d_k(s)+d_k(R(s))\bigr]\eta(s)^k\,ds,
+\qquad k=2,4.
+$$
+
+If the continuous bracket were nonzero anywhere in the open first half, we could choose $I$ where it has strict sign. Both powers are even, so $\eta^k$ is nonnegative and positive on an open subinterval, contradicting the zero integral. Both brackets vanish on $(0,L/2)$. Continuity includes $0$ and $L/2$, and reflection covers the rest of $[0,L]$.
+
+How do these two derivative sums determine a pair of rates? Set $a=c^{-2}$ and $D=n^2p_0^2-a$, so $t=\sqrt{a/D}>0$ decreases strictly with $n$. Write $x(t)=t+t^3$ and $y(t)=4t+13t^3+14t^5+5t^7$. Differentiating the square root and substituting $D=a/t^2$ gives
+
+$$
+\begin{aligned}
+-F_{pp}(n,p_0)&=\frac{an^2}{D^{3/2}}=\frac{\sqrt a}{p_0^2}\,x(t),\\
+-F_{pppp}(n,p_0)&=\frac{3an^4(4n^2p_0^2+a)}{D^{7/2}}
+=\frac{3\sqrt a}{p_0^4}\,y(t).
+\end{aligned}
+$$
+
+Since $x'(t)>0$, write $H(x(t))=y(t)$. With $z=t^2$, the slope and its derivative with respect to $z$ are
+
+$$
+\begin{aligned}
+H'(x(t))=\frac{y'(t)}{x'(t)}&=\frac{4+39z+70z^2+35z^3}{1+3z},\\
+\frac{d}{dz}\left(\frac{4+39z+70z^2+35z^3}{1+3z}\right)
+&=\frac{27+140z+315z^2+210z^3}{(1+3z)^2}>0.
+\end{aligned}
+$$
+
+Both $z$ and $x$ increase strictly with $t$, so $H$ is strictly convex. The second derivative identity fixes the sum $S$ of the two $x$ values at a reflected pair. The fourth fixes $H(u)+H(S-u)$, where $u\ge S/2$ is the larger value. On the allowed interval the derivative is $H'(u)-H'(S-u)>0$ for $u>S/2$, so this sum is strictly increasing for $u\ge S/2$ and determines $u$ even when the rates coincide. Strict monotonicity of $n\mapsto x(t(n))$ recovers the unordered rates. The calculation applies throughout any such timelike band.
+
+Reflecting the whole profile exchanges the rates at every pair of positions. Swaps can also be made locally. Take nonnegative smooth bumps $b_1,b_2$ of height $1$ with disjoint compact supports in $(0,L/2)$. Write $b_j^R=b_j\circ R$ and $h=(M-m)/5$, and take
+
+$$
+\begin{aligned}
+N_1&=m+h(b_1+2b_1^R+3b_2+4b_2^R),\\
+N_2&=m+h(2b_1+b_1^R+3b_2+4b_2^R).
+\end{aligned}
+$$
+
+Either bump pair can be swapped independently while preserving every multiset. Here the first swap changes the profile. The second pair still rises $3h$ above background at the peak of $b_2$, where reflecting the whole profile would give $4h$.
+
+On the domain of $U$, the integral $\int dU$ depends only on the endpoints and equals $U(B)-U(A)$ on both routes. If both routes stay in the positive-overlap domain of the starting normal, $\int d\Phi_A$ likewise equals $\Phi_A(B)-\Phi_A(A)$. The identification uses exact readings for the whole family of symmetric perturbations. For constant-speed sweeps, we next ask how measurement error limits recovery of the clock-rate distribution.
+
 ## How far apart can clock-rate distributions be when the speed sweep has measurement error? {#ou-lapse-speed-noise}
 
 `ARGUED` Fix the two equal-length Clairaut routes $\Gamma_1,\Gamma_2$ of G.10. Let $s$ denote arclength in the actual spatial metric $g_B$ and $L$ their common length. In the static metric $g=-c^2n^2dt^2+g_B$, $c$ is the speed of light and $n$ is a smooth lapse shared by the routes. Fix clock-rate bounds $0<m<M$ and require $m\le n\le M$. Along route $i$, the measure $\mu_i=(n\circ\Gamma_i)_*ds$ assigns to each set $E$ of clock rates the length of the route on which the rate lies in $E$. On each run, hold the coordinate speed $v=ds/dt$ constant and let $\tau_i(v)$ be the total proper time on the carried clock at arrival. Substituting $dt=ds/v$ gives the scan reading

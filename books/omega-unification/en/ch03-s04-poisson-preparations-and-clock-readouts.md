@@ -191,6 +191,19 @@ The source clock advances by $N(p)$ per unit $dt$ in both metrics. Every return 
 
 `ARGUED` On the [global spinor guide](#ou-native-hopf-optical-fiber-return) use $N=1$, the smooth shift $\beta=2\xi R^2\eta$, and $L>2c|\xi|R^2$. Each itinerary starts and ends at the same marked point of the full spinor space. Take $p$ over the north pole, and choose $\Omega=\exp(\lambda X)$ with $X$ the first coordinate on the unit base sphere and $\lambda\in\mathbb R$. The rate of a stationary clock $q$ over $A$ relative to the source is $1$ in $g$ and $\exp(\lambda\sin a)$ in $g'$. Equal coordinate dwells of duration $D$ at the two sites now add a proper-time difference $D[\exp(\lambda\sin a)-1]$. Dividing by $aD$ recovers $\lambda$ in the shrinking-arc limit. Alternatively, let an independently calibrated clock at $q$ send one pulse per proper period. Stationarity gives successive pulses the same coordinate travel time, so the frequency received at $p$ divided by the local emission frequency at $q$ is $N'(q)/N'(p)$. Both measurements introduce a clock along the route. With the source clock fixed, single-source round-trip light times depend only on the integrals of the optical terms above along closed guides. A prediction of regional clock rates from path equivalence needs an additional measurable clock law or dynamics fixing $\Omega$.
 
+<a id="ou-native-optical-einstein-clock"></a>
+
+**Which stationary clock rates survive the vacuum field equation?** `MODEL` Specialize the [source return experiment](#ou-native-conformal-clock-degeneracy) to a connected patch with $x^0=ct$, $\eta=\operatorname{diag}(-1,1,1,1)$ and $g'=\Omega(\mathbf x)^2\eta$. Normalize the positive $C^2$ factor by $\Omega(0)=1$. Put $F=1/\Omega$. Using the [three-clock curvature convention](#ou-static-three-clock-curvature), the conformal Ricci tensor is
+$$
+\operatorname{Ric}'_{\mu\nu}=\frac{2\partial_\mu\partial_\nu F}{F}
++\eta_{\mu\nu}\left(\frac{\Delta F}{F}-\frac{3|\nabla F|^2}{F^2}\right),
+$$
+where the derivatives in $\Delta$ and $\nabla$ are Euclidean spatial derivatives. The time component of $\operatorname{Ric}'=\Lambda g'$ sets the parenthesis equal to $\Lambda/F^2$. The spatial components then give $\partial_i\partial_jF=0$. Hence $F=1+\mathbf b\cdot\mathbf x$ throughout the patch. Substitution gives $\Lambda=-3|\mathbf b|^2$ and verifies the converse wherever $F>0$. In this stationary class, $\Lambda=0$ fixes every normalized clock rate to one. [Kühnel and Rademacher, *Conformally Einstein product spaces*](https://arxiv.org/abs/1607.03332)
+
+`ARGUED` Fix $\Lambda=-3k^2$ with $k>0$. On $|kx|<1$, both $\Omega_\pm=(1\pm kx)^{-1}$ satisfy the same field equation. At the labelled point $x=1/(2k)$ the stationary clock rates relative to the source are $2/3$ and $2$, respectively. Both give a source time of $1/(kc)$ for the straight round trip to that point. Indeed, $dt=|d\mathbf x|/c$ along every prescribed ideal light guide of zero dwell, so all source return records agree. Reflection $x\mapsto-x$ interchanges the two metrics and takes the positive marker to the negative side. The rate test requires retaining the marker.
+
+The scalar equation $R'=4\Lambda$ alone admits more clock profiles. Here $R'=-6\Omega^{-3}\Delta\Omega$. The local positive solution of $\Omega''=2k^2\Omega^3$ with $\Omega(0)=1$ and $\Omega'(0)=0$ has $R'=-12k^2$ throughout its interval. At the source $\operatorname{Ric}'_{00}=2k^2$, while the tensor equation requires $\Lambda g'_{00}=3k^2$.
+
 <a id="ou-native-hopf-winding-heat-sum"></a>
 
 **If several return routes meet at one cut, which time differences survive their sum?** On the Hopf base loop above, set $\delta=nE/2$. The closed lifts have fibre integrals $\phi_m=\delta+2\pi m$. Use the [spinor optical probe](#ou-native-hopf-optical-fiber-return) with $\beta=2\xi R^2\eta$ and $L>2c|\xi|R^2$, so the source-clock gap is $4\xi R^2\phi_m$. Draw one winding in each trial, then send light along its guide of least mean return time. `MODEL` For $u>0$, give winding $m$ normalized weight proportional to $\exp(-\phi_m^2/(4u))$. These are the conditional weights of a real Gaussian of variance $2u$ given its value $\delta$ modulo $2\pi$, as in the heat kernel on a circle. The route-selection rule is an adjustable part of the preparation.
@@ -204,6 +217,143 @@ $$
 `ARGUED` The second expression follows by Poisson summation of the shifted Gaussian. Every winding has positive weight, so $|F(b)|=1$ precisely for $b\in\mathbb Z$, when $F(b)=e^{ib\delta}$. At $\delta=\pi$ and $b=1/2$, every individual guide gives $+i$ or $-i$. Negation pairs all $\phi_m$ at equal weights, giving $F=0$ for every $u>0$. A balanced cosine readout over both zero heights already vanishes on each guide. The sine quadrature at a signed height distinguishes an individual guide from the full mixture.
 
 The cut angle admits an exact preparation. For any integer $n\ge5$ take $a=2\arctan\sqrt{\tan(\pi/n)}$. Then $nE/2=\pi$ and $a\sim2\sqrt{\pi/n}$ as $n$ increases. Since $0<E/2<\pi/4$, five is the minimum number of laps attaining this cut angle. Keeping the three specified base segments per lap gives native clock cost $4nT(a)\to8\pi K$. This budget counts the base laps. The optical mean time of the actual guide in class $m$ is $\sqrt{(n\ell)^2+L^2\phi_m^2}/c$. At fixed $u$, the finite moment $\mathbb E\phi_m^2$ is independent of $n$. Applying $\sqrt{x^2+y^2}\le x+y^2/(2x)$ shows that the ensemble mean time is asymptotic to $n\ell/c\sim2R(2+\sqrt2)\sqrt{\pi n}/c$. This preparation selects a guide with a positive probability and then averages its phase. Feynman's real-time path integral assigns action-dependent amplitudes to histories. Using it to model such an experiment requires a choice of those amplitudes and a coherent recombination protocol. [Feynman's path amplitudes](https://doi.org/10.1103/RevModPhys.20.367)
+
+<a id="ou-native-radar-moving-clock-inverse"></a>
+
+**Can a clock that travels out and returns recover the clock rates along a light guide?** `MODEL` Place instant reflectors at a family of endpoints along one prescribed, non-self-intersecting stationary guide from $p$. Each experiment uses the segment from $p$ to its endpoint $q$. For a reflection event let $\tau_e$ and $\tau_r$ be emission and reception times on the source clock. Define radar distance $r=c(\tau_r-\tau_e)/2$ and radar time $s=(\tau_r+\tau_e)/2$. Integrate the future light-segment formula in both directions, choosing a common zero for the source clock, to obtain
+$$
+r=N(p)\int_p^q\frac{ds_h}{N},\qquad
+s=N(p)\left(t-\int_p^q\beta\right).
+$$
+The shift reverses sign on the return leg. On the two-dimensional spacetime swept out by this guide the metric is $f(r)^2(-c^2ds^2+dr^2)$, with $f(r)=N(q)/N(p)$.
+
+`ARGUED` Transport an ideal clock to radar distance $r$ and back along the same guide at fixed radar speed $|dr/ds|=v$, with $0<v<c$ and negligible turnaround time. Write $C(r)$ for the elapsed time it records. Integrating proper time along its worldline gives
+$$
+C(r)=A\int_0^r f(x)\,dx,\qquad A=\frac{2}{v}\sqrt{1-v^2/c^2},\qquad f(r)=C'(r)/A .
+$$
+For example, at $v=3c/5$ with $f(r)=1+kr>0$ the reading is $C(r)=8(r+kr^2/2)/(3c)$. Every radar echo gives the same round-trip light time $2r/c$ at that distance. The quadratic term of the travelling clock's reading measures $k$.
+
+Suppose each reading of $C$ has absolute error at most $\epsilon$, and $f$ is $H$-Lipschitz in radar distance. When both $r\pm h$ are accessible, differencing the two recorded trips gives
+$$
+\left|\frac{C_{\rm obs}(r+h)-C_{\rm obs}(r-h)}{2hA}-f(r)\right|
+\le \frac{\epsilon}{Ah}+\frac{Hh}{2}.
+$$
+The second term is the average of $H|x-r|$ over the interval. For $H,\epsilon>0$ and an accessible spacing, choosing $h=\sqrt{2\epsilon/(AH)}$ gives the bound $\sqrt{2\epsilon H/A}$. This recovers the stationary clock rate relative to the source along the specified guide. The extra data are the elapsed times on the travelling clock for trips to different turning points.
+
+<a id="ou-native-radar-optimal-clock-error"></a>
+
+**Can additional turning points improve the worst-case clock-rate estimate at one position?** Use the [travelling clock](#ou-native-radar-moving-clock-inverse) with reading $C(r)=A\int_0^r f(x)\,dx$. On the guide $f(0)=1$, $f>0$, and the rate ratio $f$ has Lipschitz constant at most $H>0$. Each reading has an unknown error of absolute value at most $\epsilon>0$, and errors may be correlated. Set $\delta=\epsilon/A$, $h=\sqrt{2\delta/H}$ and $b=Hh<1$. At the interior point $r_0$, suppose the accessible guide extends more than $(1+\sqrt2)h$ to the left and more than $h$ to the right. The two trips turning at $r_0-h$ and $r_0+h$ already estimate $f(r_0)$ to within $b$.
+
+`ARGUED` Even a reading at every turning point allows this worst-case error. Centre a triangular pulse of height $b$ at $r_0$, with slopes of magnitude $H$. Immediately to its left place a negative triangular pulse of depth $b/\sqrt2$ with the same slope magnitude. Write $w$ for this function, extended by zero elsewhere. In order from left to right, the signed areas are $-\delta$ and $2\delta$. Thus $\left|\int_0^r w(x)\,dx\right|\le\delta$ at every $r$. The two candidate rates $f_\pm=1\pm w$ are positive and satisfy both the source calibration and the slope bound. The entire record $Y(r)=Ar$ is consistent with either candidate, while their values at $r_0$ differ by $2b$. Every estimate incurs an error of at least $b$ for one candidate. The two-trip worst-case error $\sqrt{2\epsilon H/A}$ is therefore optimal. If smooth rates are required, convolving $w$ with a nonnegative smooth unit-mass kernel of sufficiently small support preserves the primitive and slope bounds and yields separations arbitrarily close to $2b$.
+
+At $\epsilon=0$, exact cumulative readings at every radius recover $f$ by differentiation. Finitely many exact readings can still miss the rate at a specified point. Take $B(x)=(x-r_0)\psi(x)$, where $\psi$ is smooth, equals one near $r_0$, and has support missing the source and every other sampled radius. Even a measurement at $r_0$ has $B(r_0)=0$. Replacing the constant rate by $1+\lambda B'$ with sufficiently small nonzero $|\lambda|$ preserves the calibration, gives identical cumulative readings at every sampled radius, and changes the rate at $r_0$ by $\lambda$.
+
+<a id="ou-native-einstein-directional-radar"></a>
+
+**With the vacuum field equation fixed, how many directions must a travelling clock probe?** In the [stationary conformal Einstein model](#ou-native-optical-einstein-clock), take $F(\mathbf x)=1+\mathbf b\cdot\mathbf x$, $\Omega=1/F$, and source $\mathbf0$. Fix $\Lambda=-3k^2<0$, so $|\mathbf b|=k$. In a marked optical ball of radius $R$ with $kR<1$, send the [travelling clock](#ou-native-radar-moving-clock-inverse) to radius $R$ along unit direction $e$ and back on the same guide at fixed radar speed $v$. Each trip gives one elapsed proper time at the return. The §38.18 bilateral gate $q\mapsto u q\bar u$ with $u=(1+i+j+k)/2$ cyclically permutes the orthogonal axes $i,j,k$. Aligning these axes with three laboratory guides is part of the preparation.
+
+`ARGUED` In these coordinates radar distance is Euclidean radial distance. Write $A=2\sqrt{1-v^2/c^2}/v$ and $z=R\,\mathbf b\cdot e$. The clock reads
+
+$$
+C_e=AR\,G(z),\qquad G(z)=\int_0^1\frac{du}{1+uz}
+=\frac{\log(1+z)}{z},\qquad G(0)=1 .
+$$
+
+For $z>-1$, $G'(z)=-\int_0^1 u(1+uz)^{-2}du<0$. One exact trip therefore recovers the component of $\mathbf b$ along its guide. Three linearly independent directions determine $\mathbf b$. Two directions cannot guarantee identification for every field, even if the first result determines the second direction. Supply the first reading $AR$, choose the second direction by that rule, and take a unit vector $n$ perpendicular to both directions. The two admissible fields $\mathbf b=\pm k n$ both give $AR$ on both trips and have different rates at the marked point $Rn$. Each counted trial permits one directed guide, one turning point and one accumulated reading.
+
+For orthonormal guides with an absolute timing error at most $\epsilon$ per trip, clip each normalized reading to $G([-kR,kR])$ before inversion. Since $-G'(z)\ge1/[2(1+kR)^2]$, the Euclidean error over all three recovered components is at most $2\sqrt3(1+kR)^2\epsilon/(AR^2)$. The bound increases as the guides shrink. It depends on the timing precision of the travelling clock and on the distance travelled along each guide.
+
+<a id="ou-native-einstein-right-turn-clock-slice"></a>
+
+**Which direction of a rate field does agreement between a direct route and a two-leg right turn test?** In the [stationary vacuum rate family](#ou-native-optical-einstein-clock), $F(\mathbf x)=1+\mathbf b\cdot\mathbf x$ and $\Omega=1/F$. Travel from the origin to $R(e_1+e_2)$, where $e_1,e_2$ are marked orthogonal unit vectors. Two clocks leave at the same event and meet again after coordinate time $T$. The direct clock moves uniformly at $\sqrt2 R/T$. The folded route travels distance $R$ along $e_1$ and then $R$ along $e_2$, at speed $2R/T<c$ on each leg. Assume $\rho=\sqrt2 R|\mathbf b|<1$. To compare the rate profiles sampled by the two routes, divide each proper time by its calibrated speed factor and the duration, writing $M=\tau/(T\sqrt{1-v^2/c^2})$.
+
+`ARGUED` Write $u=t/T$ and $b_j=\mathbf b\cdot e_j$. Use $D$ for the direct route and $B$ for the folded route. We have $M=\int_0^1du/F(\mathbf x(u))$. At each common coordinate time the difference between the two factors is $F_B-F_D=R(b_1-b_2)\min(u,1-u)$, giving
+
+$$
+M_D-M_B=R(b_1-b_2)\int_0^1\frac{\min(u,1-u)}{F_D F_B}\,du .
+$$
+
+The integral is strictly positive. The corrected readings agree exactly when $b_1=b_2$. Exchanging the order of the two axes on the folded route reverses the sign of the difference. Along both routes $1-\rho\le F\le1+\rho$, and $\int_0^1\min(u,1-u)du=1/4$. The magnitude lies between $R|b_1-b_2|/[4(1+\rho)^2]$ and $R|b_1-b_2|/[4(1-\rho)^2]$. With $\mathbf b$ fixed and the guides shrinking, $(M_D-M_B)/R$ tends to $(b_1-b_2)/4$.
+
+Testing all pairs from three orthonormal axes gives three equalities precisely when $b_1=b_2=b_3$. For example, $\mathbf b=k(1,1,1)/\sqrt3$ gives exact equality on every one of these right-turn tests while the stationary rate varies along the body diagonal. The equality concerns the corrected readings. Each raw proper time also includes its own speed factor, and both readings can be compared at the same reunion event.
+
+<a id="ou-native-einstein-three-right-turn-axes"></a>
+
+**Which three marked right turns detect every direction of the rate field?** `MODEL` Repeat the [direct and folded clock comparison](#ou-native-einstein-right-turn-clock-slice) at the same $R,T$ for three settings. Start with the marked ordered axes $(i,j)$. The §38.18 conjugations at addresses $30030$ and $910$ have rotors $(1+i+j+k)/2$ and $(1+i-j+k)/2$. They send $(i,j)$ to $(j,k)$ and $(k,-i)$ respectively. The gates select orientations of the guides. The experiment separately prescribes their spacetime paths and moving clocks. [Native axis cycles](appendix-a-hopf-fiber-clocks.md#ou-fiber-clock-gradient)
+
+`ARGUED` Let $H$ have one row $e-f$ per ordered setting. Here the rows are $(1,-1,0),(0,1,-1),(1,0,1)$. For $s=(1,-1,1)^{\mathsf T}$, the Gram matrix $HH^{\mathsf T}=I+ss^{\mathsf T}$ has eigenvalues $1,1,4$. The smallest singular value $1$ is optimal among all three-setting designs with equally weighted signed coordinate axes and perpendicular legs. Each row has two nonzero entries of magnitude one. Rows with different supports share one coordinate and have inner product $\pm1$. Three rows on the same support lie in a plane. Thus some two rows have inner product $d$ with $|d|\ge1$. The smaller eigenvalue of their $2$-by-$2$ Gram matrix is $2-|d|$, bounding the full smallest eigenvalue from above.
+
+Write $\delta_\ell=M_D-M_B$ for each corrected reading and $\rho=\sqrt2 R|\mathbf b|<1$. Its positive integral factor gives $|\delta_\ell|\ge R|(H\mathbf b)_\ell|/(4(1+\rho)^2)$. Hence
+$$
+\|\delta\|_2\ge\frac{R|\mathbf b|}{4(1+\rho)^2},\qquad
+\max_\ell|\delta_\ell|\ge\frac{R|\mathbf b|}{2\sqrt{11}(1+\rho)^2}.
+$$
+For the second bound, $(HH^{\mathsf T})^{-1}=I-ss^{\mathsf T}/4$. The convex function $\|H^{-1}y\|_2^2$ reaches a maximum on the unit cube at a vertex. There it equals $3-(s^{\mathsf T}y)^2/4$, with maximum $11/4$. The largest-channel bound has a sharp leading coefficient for this design as $R\to0$ with $\mathbf b$ fixed. Along $(3,1,-1)/\sqrt{11}$ all three row projections equal $2/\sqrt{11}$, and each integral factor tends to $1/4$. If each corrected contrast has absolute error at most $\epsilon$, a lower bound greater than $2\epsilon$ separates every possible record of this field from every possible record of the constant-rate field.
+
+<a id="ou-native-mirror-clock-einstein-hessian"></a>
+
+**What does the sum of the two opposite orders of a right turn measure?** `MODEL` Consider the wider family of stationary spacetimes $g=\Omega(\mathbf x)^2\eta$, where $\eta$ is Minkowski and $\Omega>0$ is three times continuously differentiable. Use one marked optical Cartesian chart. Calibrate at the starting point $p$ by its stationary clock and set $f(\mathbf x)=\Omega(\mathbf x)/\Omega(p)$. Use the schedules of the [right-turn comparison](#ou-native-einstein-right-turn-clock-slice), with $R$ measured in the fixed optical chart. Divide each elapsed proper time by $\Omega(p)T\sqrt{1-v^2/c^2}$ to obtain the route average $M=\int_0^1 f(\mathbf x(u))du$, with $u=t/T$. For orthogonal unit vectors $e,j$, the direct route is $\mathbf x_D=p+Ru(e+j)$. The folded routes start along $e$ and $j$, respectively. With $w=e-j$ and $m(u)=\min(u,1-u)$ their coordinates are $\mathbf x_\pm=\mathbf x_D\pm R m(u)w$.
+
+`ARGUED` From the three reunion clocks form the half-difference $O=(M_+-M_-)/2$ and the mean folded reading minus the direct reading $E=(M_++M_-)/2-M_D$. Expand on either side of the direct route in direction $w$. Since $\int_0^1m\,du=1/4$ and $\int_0^1m^2\,du=1/12$, this gives
+
+$$
+O=\tfrac R4\,df_p(w)+O(R^2),\qquad E=\tfrac{R^2}{24}\,\nabla^2 f_p(w,w)+O(R^3).
+$$
+
+Here $\nabla^2$ denotes ordinary spatial second derivatives in the fixed chart. Since $f(p)=1$, the clock combination
+
+$$
+Q(w)=\lim_{R\to0}\frac{24}{R^2}\left(E-\tfrac43 O^2\right)
+=-\nabla^2(1/f)_p(w,w)
+$$
+
+tests the second derivative of the reciprocal rate. Take $w=e_i+e_j$ and $e_i-e_j$ for $i<j$, reversing the second guide to obtain the plus sign. The six readings determine the entire symmetric matrix. The difference between signs gives four times the corresponding off-diagonal entry. Their half-sum gives a sum of two diagonal entries, and the three such sums determine all three diagonal entries.
+
+Passing all six tests at one point determines the second derivatives there. For example, $\Omega=1+\lambda x_1^3>0$ near the origin with $\lambda\ne0$ passes all six there. Repeating the measurements throughout a connected open region uses $1/f=\Omega(p)/\Omega$. All readings vanish everywhere exactly when $1/\Omega$ is affine in the fixed coordinates. This recovers the form of the [stationary conformal vacuum family](#ou-native-optical-einstein-clock). A prescribed cosmological constant further requires the affine slope to have the correct magnitude, which can be checked by first-order clock measurements. Finite arcs approximate the limits above.
+
+<a id="ou-native-mirror-clock-resolution"></a>
+
+**At what arc size can a noisy clock resolve second-order changes in its rate?** Repeat the [three reunion routes](#ou-native-mirror-clock-einstein-hessian) after reversing both guide directions. This gives six normalized clock readings on opposite sides of the same source. Write $O_R,E_R$ for the half-difference and mean folded reading minus the direct reading in the original orientation, and $O_{-R},E_{-R}$ after reversal. Form $v=(O_R-O_{-R})/2$ and $u=(E_R+E_{-R})/2$. On a ball containing the six routes assume $|\nabla f|\le G$ and operator-norm bounds $D_3,D_4$ on its third and fourth derivatives.
+
+`ARGUED` Take the half-difference and half-sum of $f(p+\mathbf x)$ and $f(p-\mathbf x)$. The remainder after the linear term of the half-difference is at most $D_3|\mathbf x|^3/6$. The remainder after the quadratic expansion of the half-sum is at most $D_4|\mathbf x|^4/24$. Since $|\mathbf x|\le\sqrt2 R$ and $w=e-j$,
+
+$$
+\left|v-\tfrac R4 df_p(w)\right|\le \tfrac{\sqrt2}{3}D_3R^3,\qquad
+\left|u-\tfrac{R^2}{24}\nabla^2 f_p(w,w)\right|\le \tfrac13 D_4 R^4 .
+$$
+
+Both $|v|$ and $|Rdf_p(w)/4|$ are at most $\sqrt2 GR/4$. If each normalized reading has absolute error at most $\sigma$, the errors in $u,v$ are at most $2\sigma,\sigma$, respectively. Compute $\widehat Q=24(u_{\rm obs}-4v_{\rm obs}^2/3)/R^2$ from the measurements. Factoring the difference of squares gives the bound for $Q(w)$ above
+
+$$
+|\widehat Q-Q(w)|\le BR^2+\frac{48\sigma+32\sigma^2}{R^2}+
+\frac{16\sqrt2 G\sigma}{R},\qquad B=8D_4+\tfrac{32}{3}G D_3 .
+$$
+
+For $B>0$ one may take $R=((48\sigma+32\sigma^2)/B)^{1/4}$ if the guide region allows it. With fixed derivative bounds the resulting error is $O(\sqrt\sigma)$. Here $\sigma$ bounds each elapsed time after normalization by its speed factor and time scale.
+
+Two indistinguishable preparations give a matching order. Let $a=w/\sqrt2$, $D_4>0$, $0<\sigma<1$, $\ell=(\sigma/(2D_4))^{1/4}$, and take
+
+$$
+f_\pm(p+\mathbf x)=1\pm\tfrac{\sigma}{2}
+\bigl(1-\cos(\mathbf x\cdot a/\ell)\bigr).
+$$
+
+Both positive rates equal one at $p$ and have vanishing gradient there. Their fourth-derivative norms are at most $D_4$. They satisfy any fixed positive bounds $G,D_3$ for sufficiently small $\sigma$. The normalized average on every guide lies within $\sigma$ of one, so the entire constant record is consistent with either model. Yet the two $Q(w)$ values are $\pm\sqrt{2D_4\sigma}$. When the reading errors may be correlated, adding more routes with the same kind of readout cannot improve the worst-case error order.
+
+<a id="ou-native-signed-zero-mirror-clock"></a>
+
+**Can clocks storing only Riemann-zero phases test the second derivative of the reciprocal rate?** For the [three corrected readings of the mirrored turn](#ou-native-mirror-clock-einstein-hessian) $M_+,M_-,M_D$, choose a pair of ordinates $\pm\gamma$, $\gamma>0$, from the book's frozen classical RH input. First retain the positive-height label and choose a calibrated gain giving $\kappa=g\gamma\ne0$. Store $U_j=\exp(i\phi+i\kappa M_j)$ on each route. The shared reference phase $\phi$ in a trial may be unknown. Take the imaginary parts of two products
+
+$$
+o=\frac{\Im(U_+\bar U_-)}{2\kappa},\qquad
+e=\frac{\Im(U_+U_-\bar U_D^{\,2})}{2\kappa}.
+$$
+
+`ARGUED` The common reference phase cancels in each product. Put $O=(M_+-M_-)/2$ and $E=(M_++M_-)/2-M_D$. The two readings equal $\sin(2\kappa O)/(2\kappa)$ and $\sin(2\kappa E)/(2\kappa)$. At fixed gain, $O=O(R)$ and $E=O(R^2)$. The bound $|\sin x-x|\le |x|^3/6$ gives $o-O=O(R^3)$ and $e-E=O(R^6)$. The limit of $24(e-4o^2/3)/R^2$ thus recovers $Q(w)$ above, using phase products throughout.
+
+If both heights have equal weight and the sign goes unrecorded, the result depends on what else the instrument retains. Take $f_1=(1+\mathbf b\cdot\mathbf x)^{-1}$ and $f_2=2-f_1$ on a ball where both are positive, calibrated at the origin. Every corrected route gives $M_j^{(2)}=2-M_j^{(1)}$. Suppose one common sign $S=\pm1$ is equally likely in each trial and the instrument reads only the inter-route phases $e^{iS\kappa(M_j-M_l)}$. Their full joint distribution is identical in the two models, with sign reversal pairing every record of that trial. For repeated observations the same argument applies if the full sequence of signs has a law invariant under simultaneous reversal. Independent fair signs on successive trials satisfy this condition. At the origin the first model gives $Q_1(w)=0$, while the second gives $Q_2(w)=-4[df_1(w)]^2$. The observations therefore leave the two second-order clock laws indistinguishable whenever $\mathbf b\cdot w\ne0$.
+
+A phase reference supplies an additional reading. For the phase difference $\kappa d$, insert a known quarter-period bias before pairing the heights, with $S$ multiplying the bias as well. The paired reading becomes $\cos(\kappa d+\pi/2)=-\sin(\kappa d)$. For the reflected fields above, choose $d=M_+-M_-$. If $\mathbf b\cdot w\ne0$, this sine reading is nonzero for sufficiently small $R$ and resolves the two models. Multiplication by $i$ after pairing gives $i\cos(\kappa d)$. The protocol uses the signed zero ordinates, their common sampling rule and the point where the reference enters the measurement.
 
 <a id="ou-native-affine-timestamp-transfer"></a>
 

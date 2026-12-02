@@ -87,7 +87,233 @@ $$
 
 对具有角度二次变差的路径，对数钟存在有限的连续极限。对一系列划分，令 $\delta$ 为最大步进张角，并设 $\delta\to0$ 时 $\sum_j a_j^2\to Q$。在 $[0,\delta]$ 上，$-\log\cos a$ 的二阶导数介于 $1$ 与 $\sec^2\delta$ 之间，由此得到 $a^2/2\le-\log\cos a\le a^2\sec^2\delta/2$。累积读数因而收敛到 $KQ/2$。长度有界的路径按张角细分时有 $Q=0$。若取 $N$ 个张角为 $1/\sqrt N$ 的等步长，则 $Q=1$，读数趋于 $K/2$。这些结论均针对指定的细分方式。
 
+<a id="ou-native-brownian-bridge-area"></a>
+
+**随机闭路的端点和原生钟时相同，面积相位还能读出什么？** `MODEL` 在平坦的二维角切平面上，令 $B$ 为时长 $T>0$、两端固定在原点的标准布朗桥，两坐标独立，单坐标协方差为 $\min(s,t)-st/T$。取常数半正定扩散矩阵 $\Sigma$，置 $X=\Sigma^{1/2}B$。沿等分二进网格以 $a_j=\|\Delta X_j\|$ 作步角，取原生对数钟 $-K\sum_j\log\cos a_j$，$K>0$。轨迹连续，故细分到足够深时所有步角均小于 $\pi/2$。这里对闭路采用布朗桥概率律。
+
+`ARGUED` 二进角二次变差几乎必然为 $T\operatorname{tr}\Sigma$。事实上，标准桥可表示为 $W_s-sW_T/T$，线性修正具有有限变差，布朗运动沿二进网格的二次协变差矩阵为 $TI_2$。上述对数钟估计于是给出极限 $C=KT\operatorname{tr}\Sigma/2$。若迹为正，则 $\sum_j a_j\ge\sum_j a_j^2/\max_j a_j\to\infty$，光学折线行程已发散。
+
+给有向面积取 Stratonovich 约定 $A=\tfrac12\int(X_1\circ dX_2-X_2\circ dX_1)$。选定一个实际正零点纵坐标 $\gamma$ 及非零的面积相位增益 $g$，测量重复制备下的平均相位。线性变换把面积乘以 $\sqrt{\det\Sigma}$。Lévy 对闭合平面布朗曲线求得的条件特征函数，在原文时长 $2\pi$ 下为 $\pi u/\sinh(\pi u)$。将桥用布朗尺度变换到时长 $T$，面积随时长成比例，所得读数为
+$$
+ F=\mathbb E e^{i\gamma g A}=\frac{z}{\sinh z},\qquad
+ z=\frac{|\gamma g|\,T\sqrt{\det\Sigma}}{2},\qquad F(0)=1 .
+$$
+[Lévy（1951），§§1.2–1.3，式 (1.3.3)–(1.3.4)](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf#page=3)
+
+$z/\sinh z$ 在 $z>0$ 上严减，因为 $z\cosh z-\sinh z$ 的导数为 $z\sinh z>0$。因此在 $K,T,\gamma,g$ 已标定时，一个总体平均相位给出 $\det\Sigma$，钟时 $C$ 给出 $\operatorname{tr}\Sigma$。两个扩散特征值是 $x^2-(\operatorname{tr}\Sigma)x+\det\Sigma$ 的两根。旋转扩散本征标架保持两个读数。
+
+`CERT` 令 $T=1$，取 $\Sigma_1=\operatorname{diag}(2r^2,0)$ 与 $\Sigma_2=r^2I_2$，$r>0$。两钟均读 $Kr^2$。以首个正纵坐标 $\gamma_1$ 设 $g=2/(\gamma_1 r^2)$，则两桥的平均相位分别为 $1$ 与 $1/\sinh(1)\in(0.85091,0.85093)$。若在 $r\downarrow0$ 时固定增益，间隔为 $(\gamma_1g)^2 r^4/24+O(r^8)$。只读取四等分的顶点 $p_j=X(jT/4)$ 时也有独立检验。闭合四边形面积为 $A_4=\det(p_2,p_3-p_1)/2$。两条对角向量由桥的协方差可知独立且均服从 $N(0,T\Sigma/4)$。先固定第一条标准高斯向量对第二条求期望，再用第一条长度平方的 $\chi^2_2$ 分布，得到 $\mathbb E e^{i\gamma g A_4}=1/(1+z^2/16)$。在上述标定下，四顶点的平均相位分别为 $1$ 与 $16/17$。
+
+<a id="ou-native-hopf-stereographic-bridge"></a>
+
+**平面桥的面积相位能在球面上用霍普夫纤维直接读出吗？** `MODEL` 取[时长 $T$ 的标准二维布朗桥](#ou-native-brownian-bridge-area) $B=(X,Y)$，令 $r^2=X^2+Y^2$，把 $z=\rho(X+iY)$ 作为单位布洛赫球 $S^2$ 的球极投影复坐标，$\rho>0$。球面闭路取平面桥在此映射下的像，以此规定采样律。霍普夫丛 $S^3\to\mathbb CP^1$ 的截面 $u=(1,z)/\sqrt{1+|z|^2}$ 给出联络 $\operatorname{Im}(u^\dagger du)$。水平提升 $e^{i\theta}u$ 满足 $d\theta=-\operatorname{Im}(u^\dagger\circ du)$，故观察到的返回纤维值为 $e^{-iH_\rho}$，其中
+$$
+ H_\rho=\rho^2\int_0^T\frac{X\circ dY-Y\circ dX}{1+\rho^2r^2}.
+$$
+
+`ARGUED` 置 $A_\rho=H_\rho/(2\rho^2)$，令 $A$ 为同一平面桥的有向面积。桥的漂移沿径向，与切向量 $(-Y,X)$ 正交。径向权重乘以该切向量所得向量场散度为零，所以转为 Itô 积分也没有修正项。写 $v_t=t(T-t)/T$，利用 $\mathbb E r^6=48v_t^3$ 和 Itô 等距式，得到
+$$
+ \mathbb E|A_\rho-A|^2
+ =\frac{\rho^4}{4}\int_0^T\mathbb E\frac{r^6}{(1+\rho^2r^2)^2}\,dt
+ \le\frac{3}{35}\rho^4T^4 .
+$$
+沿用已标定的零点频率 $\lambda=|g\gamma|>0$。选正整数 $m$，取 $\rho^2=\lambda/(2m)$，直接把所测纤维值升至 $m$ 次幂。由单位圆相位的 Lipschitz 界与上式，与平面总体均值 $F(z)=z/\sinh z$ 的误差满足
+$$
+ \left|\mathbb E e^{-imH_\rho}-F(\lambda T/2)\right|
+ \le \sqrt{3/35}\,\frac{\lambda^2T^2}{2m}.
+$$
+整周数无需估计。球面原生钟采用球面基底上的角距离。由单位球度量 $4|dz|^2/(1+|z|^2)^2$ 的二次变差，二进细分的极限为 $C_\rho=4K\rho^2\int_0^T(1+\rho^2r^2)^{-2}\,dt$。用 $0\le1-(1+x)^{-2}\le2x$ 及 $\mathbb E r^2=2v_t$，得到 $0\le T-\mathbb E[C_\rho/(4K\rho^2)]\le2\rho^2T^2/3$。`CERT` 在 $\lambda T=2$、$m=64$ 时，平均纤维谐波与 $1/\sinh(1)$ 相差小于 $0.00915$，归一钟时期望的相对缺额至多为 $1/96$。
+
 在随机方向 `MODEL` 中，还可精确检验终点。每步在球面当前位置取条件均值为零的单位切向方向，所有步进使用同一张角 $a$。下一位置的条件均值为当前位置乘以 $\cos a$。经过 $N$ 步，终点在起点方向上的平均投影是 $(\cos a)^N$。于是对 $K>0$ 取 $\cos a=\exp[-t/(KN)]$，对每个 $N$ 都得到精确的累积时钟读数 $t$ 与平均终点投影 $\exp(-t/K)$。切向方向的条件均值为零是可以单独检验的物理假设。
+
+<a id="ou-native-bridge-free-pinned-cut"></a>
+
+**把一条随机闭路从中间切开，与要求它在中点经过某处，会有相同的路径积分吗？** 沿用[切平面的布朗桥及其面积读数](#ou-native-brownian-bridge-area)。设总扩散时长为 $T$，$h=T/2$，$X=\Sigma^{1/2}B$，其中 $B$ 是从原点回到原点的标准二维布朗桥，这里取 $\Sigma$ 正定。选择零点纵坐标 $\gamma>0$ 和非零增益 $g$，读取有向面积 $\mathcal A=\frac12\int(X_1\circ dX_2-X_2\circ dX_1)$ 的相位 $e^{ig\gamma\mathcal A}$。令 $u=|g\gamma| h\sqrt{\det\Sigma}/2$、$F(u)=u/\sinh u$、$a=u\coth u>1$。
+
+`ARGUED` 给定中点 $X_h=x$，置 $y=\Sigma^{-1/2}x$。两半路成为独立的端点桥。由莱维的条件面积公式，第一半的平均相位是 $F(u)\exp[-|y|^2(a-1)/(2h)]$。第二半可由同类端点桥倒走，有向面积反号，平均相位为同一实数。两半相乘，再对中点取平均，即得到原闭路的读数。确切地说，$B_h$ 的协方差是 $(h/2)I$，故 $V=|B_h|^2/h$ 服从均值为一的指数分布。由此
+
+$$
+\mathbb E e^{ig\gamma\mathcal A}
+=F(u)^2\int_0^\infty e^{-(a-1)v}e^{-v}dv
+=F(u)^2/a=F(2u).
+$$
+
+若另要求中点回到原点，条件读数变为 $F(u)^2$。这一零概率点的条件值取自连续的端点桥族。实验也可用有限孔径，只接纳 $V\le s$（$s>0$）的路径。接纳率为 $1-e^{-s}$，相位的条件均值为
+
+$$
+F(2u)\frac{1-e^{-as}}{1-e^{-s}}.
+$$
+
+例如 $u=\log2$ 时，积分遍历全部中点给 $16\log2/15$，固定中点则给 $16(\log2)^2/9$。两种制备的起点、终点和按二次变差计量的原生钟时均相同。读数差异来自中点筛选改变了面积分布。这里按指定的布朗桥概率取相位平均；扩散时长与光在导路上的传播时长分别计量。[莱维的条件面积公式，§1.3](https://digicoll.lib.berkeley.edu/record/112755/files/math_s2_article-14.pdf)
+
+<a id="ou-native-pinned-midpoint-diffusion-axes"></a>
+
+**在哪两个方向标记中点能恢复扩散主轴？** `MODEL` 在[平面随机桥实验](#ou-native-bridge-free-pinned-cut)中，取已标定的扩散时长和增益。原生钟与无条件面积相位给出 $\operatorname{tr}\Sigma$ 和 $d=\det\Sigma$。记 $S=\Sigma^{-1}$、$\tau=\operatorname{tr}S=(\operatorname{tr}\Sigma)/d$，并令 $Q(x)=x^{\mathsf T}Sx$。在物理位置 $x$ 固定中点时，相位的总体均值为正，等于 $C(x)=F(u)^2\exp(-(a-1)Q(x)/h)$，其中 $a=u\coth u>1$。所以 $Q(x)=-h\log(C(x)/F(u)^2)/(a-1)$。
+
+`ARGUED` 在同一物理半径 $L>0$ 处标记 $x=L(\cos\theta,\sin\theta)$。写 $S_{11}=\tau/2+p$、$S_{22}=\tau/2-p$、$S_{12}=q$，就有 $Q(x)/L^2-\tau/2=p\cos(2\theta)+q\sin(2\theta)$。两组等权读数若相隔角 $\beta$，其观测矩阵的奇异值为 $\sqrt{1\pm|\cos(2\beta)|}$。平面等腿直角模板的一条边与直达对角线给出条件数为一的最优方向 $0,\pi/4$，在两条导轨上各取距原点 $L$ 的位置即可。对有限球面原生直角，若两边的端点内积同为 $s\in(0,1)$，直达对角线的端点内积为 $s^2$，则起点处边与对角线的单位切向量内积为 $(s-s^3)/(\sqrt{1-s^2}\sqrt{1-s^4})=s/\sqrt{1+s^2}$。将这两个方位用于切平面实验，实际夹角为 $\beta=\arctan(1/s)$，条件数为 $1/s$，两腿缩短时趋于一。记 $y_\theta=Q(x)/L^2-\tau/2$。平面最优设置直接给出 $p=y_0$、$q=y_{\pi/4}$。取有限球面方位时，$p=y_0$、$q=(y_\beta-y_0\cos(2\beta))/\sin(2\beta)$。两种反演都确定 $\Sigma=d(\tau I-S)$，当本征值不同时也确定主轴。单一方向的读数及已有谱在关于该方向的镜像反射下相同。与之正交的方向只给出原有去迹读数的相反数。例如 $S_{11}=S_{22}=2$、$S_{12}=\pm1$ 的两种矩阵沿任一坐标轴都给出 $Q/L^2=2$，沿正向对角线则分别给出 $3,1$。
+
+若筛选的接受概率为正，只依赖中点位置，并且只接受 $|r-x|\le\delta$ 内的记录，对接受后的总体均值作同样的对数反演，记所得为 $\widehat Q$。它介于圆盘内 $Q(r)$ 的最大值和最小值之间，故 $|\widehat Q-Q(x)|\le\|S\|(2L\delta+\delta^2)$，其中 $\|S\|$ 是最大本征值。完整接受以 $x$ 为圆心的圆孔，则总体偏差满足更强的界
+$$
+-\frac{2(a+1)|Sx|^2}{h}\,\delta^2
+\ \le\ \widehat Q-Q(x)\ \le\ \|S\|\delta^2 .
+$$
+中点密度正比于 $\exp(-Q(r)/h)$。在圆孔中将 $v=r-x$ 与 $-v$ 配对，记 $D=v^{\mathsf T}Sv$、$B=2v^{\mathsf T}Sx$ 及 $J(t)=\int_{|v|\le\delta}e^{-tD/h}\cosh(tB/h)\,dv$。偏差恰为 $-h\log(J(a)/J(1))/(a-1)$。以正的被积函数为权，$J$ 的对数导数是 $-D/h+(B/h)\tanh(tB/h)$ 的加权平均。对 $1\le t\le a$，它介于 $-\|S\|\delta^2/h$ 与 $4t|Sx|^2\delta^2/h^2$ 之间，积分即得上式。主轴未知时可取 $|Sx|\le\|S\|L$。若迹与行列式精确，两处二次型读数的绝对误差都至多为 $E$，则在最优方向上有 $\|\widehat\Sigma-\Sigma\|\le d\sqrt2 E/L^2$。相位总体均值的有限样本估计还会引入抽样误差。
+
+<a id="ou-native-bridge-polygon-area-spectrum"></a>
+
+**只保存有限个路径切片，从第几帧起能看到有向面积？** 对[布朗桥的面积相位](#ou-native-brownian-bridge-area)，在 $n$ 个等长时段的端点保留位置，将相邻位置用直线连接。$n$ 段闭路有 $n-1$ 个内部观测时刻。把协方差白化为单位矩阵，有向面积的频率变为 $\lambda=|g\gamma|\sqrt{\det\Sigma}$。写 $z=\lambda T/2$、$h=T/n$。这份多边形记录的平均相位为
+
+$$
+F_n(z)=\frac{2z}{(1+z/n)^n-(1-z/n)^n},\qquad F_n(0)=1 .
+$$
+
+`ARGUED` 对平面点 $x,y$ 记 $x\wedge y=x_1y_2-x_2y_1$。将时长 $h$ 的二维高斯转移密度乘以该边的相位 $\exp(i\lambda x\wedge y/2)$。对中间位置逐一积分，$m$ 段得到的核具有形式 $C_m\exp[-p_m|x-y|^2/(2h)+i\lambda x\wedge y/2]$。初值 $p_1=1$、$C_1=(2\pi h)^{-1}$。再积一个二维高斯并配方，置 $t=z/n$，得到 $p_{m+1}=(p_m+t^2)/(1+p_m)$、$C_{m+1}=C_m/(1+p_m)$。取 $D_m=(1+t)^m-(1-t)^m$，则 $p_m=t[(1+t)^m+(1-t)^m]/D_m$，且 $1+p_m=D_{m+1}/D_m$。因此在起终点均为零时，将 $C_n$ 除以无相位的返回密度 $(2\pi n h)^{-1}$ 就得到上式；$t=0$ 取连续值。
+
+展开分母可见 $1/F_n$ 在 $z^{j-1}$ 的系数为 $\binom nj/n^j$，其中 $j$ 为正奇数且 $j\le n$。当 $j\ge3$，系数在出现后随 $n$ 严格增加。于是 $F_1=F_2=1$，只有一个内部时刻时两段必在同一直线上折返。两个内部时刻已给 $F_3=1/(1+z^2/27)$，四段则给 $F_4=1/(1+z^2/16)$。对固定 $z>0$，从两段起每增加一段，所制备多边形的平均相位严格降低，极限为 $F(z)=z/\sinh z$。展开 $n\log(1\pm z/n)$ 进一步得 $F_n/F=1+z^2/(2n)+O(n^{-2})$。因此有限切片的偏差有方向，也有可计算的收敛速率。
+
+<a id="ou-native-bridge-weil-prime-trace"></a>
+
+**同一条闭路的面积相位在黎曼零点侧与素数侧怎样比较？** 在[平面闭桥](#ou-native-brownian-bridge-area)中，每个有符号零点纵坐标 $\gamma$ 的平均相位为 $h_b(\gamma)$，其中 $h_b(t)=bt/\sinh(bt)$、$h_b(0)=1$，且 $b=|g|T\sqrt{\det\Sigma}/2$。采用本书的[经典 RH 冻结声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，将所有非平凡零点按重数写成 $1/2+i\gamma$。令 $Z_b=\sum_\gamma h_b(\gamma)$，正负纵坐标都计入。每个正 $b$ 下此和绝对收敛，因为 $h_b$ 指数衰减而零点计数为 $O(Y\log Y)$。它是把每个模式的期望直接相加得到的谱迹。
+
+`ARGUED` 取 $0<b<2\pi$。用傅里叶变换 $\widehat h(x)=\int_{\mathbb R}h(t)e^{-ixt}dt$，有 $\widehat h_b(x)=(\pi^2/2b)\operatorname{sech}^2(\pi x/(2b))$。这是闭桥有向面积的密度变换，也可由双曲正割平方的傅里叶积分核对。最近的极点距实轴 $\pi/b>1/2$。把此函数代入吉南–韦伊显式公式，并用 $h_b(i/2)+h_b(-i/2)=b/\sin(b/2)$，得到
+
+$$
+Z_b=\frac{b}{\sin(b/2)}
++\frac1{2\pi}\int_{\mathbb R} h_b(t)
+  \bigl[\Re\psi(1/4+it/2)-\log\pi\bigr]dt
+-\frac{\pi}{2b}\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}
+ \operatorname{sech}^2\!\left(\frac{\pi\log n}{2b}\right).
+$$
+
+这里 $\psi=\Gamma'/\Gamma$，$\Lambda(p^k)=\log p$，其余整数处为零。最后一项绝对收敛，因为 $\pi/b>1/2$。于是同一面积读数在素数侧给每个素数幂分配一个明确的正平滑权重。[显式公式及傅里叶约定](https://arxiv.org/pdf/1309.1526)
+
+取 $b=\pi/4$，被减去的素数项化为 $8\sum_{n\ge2}\Lambda(n)n^{7/2}/(1+n^4)^2$。对于整数截点 $X\ge2$，用 $\Lambda(n)\le\log n$ 并作积分比较，可得遗漏量介于零与 $8X^{-7/2}(2\log X/7+4/49)$ 之间。取 $X=10000$，共有 $1280$ 个素数幂被计入，素数截尾小于 $2.18\times10^{-13}$。作为数值核对，显式公式右侧截到此处约为 $0.0006748367059953$，左侧取前 $25$ 对零点约为 $0.0006748367059726$。给出的解析误差界只针对素数尾；两边所列小数为数值计算。
+
+<a id="ou-native-hopf-finite-polygon-phase"></a>
+
+**有限帧的球面图像能恢复闭路的旋子相位吗？** 在[布朗桥的立体投影](#ou-native-hopf-stereographic-bridge)中取标准二维桥，等分扩散时长 $T$ 为 $n\ge2$ 段，只保存复坐标 $B_j$，其中 $B_0=B_n=0$。用底球面上的最短测地线连接相邻图像。北截面的单位旋子为 $s_j=(1,\rho B_j)/\sqrt{1+\rho^2|B_j|^2}$。让每条边的水平提升与起始旋子有正实内积，即可固定到达下一帧的纤维相位。相邻两帧投到对跖点的概率为零。沿整圈相乘，回到原底点的旋子多出相位
+
+$$
+P_{\rho,n}=\prod_{j=0}^{n-1}
+\frac{\overline{1+u_j}}{|1+u_j|},\qquad u_j=\rho^2\overline{B_j}B_{j+1}.
+$$
+
+这个乘积可以直接用有限帧求得。整圈乘积也消去了中间各帧选取截面时的相位约定。令 $m\ge1$ 为整数，固定标定频率 $\lambda=|g\gamma|>0$，取 $\rho^2=\lambda/(2m)$。观测 $P_{\rho,n}^m$，不需要给每次绕圈编号。[平面多边形面积](#ou-native-bridge-polygon-area-spectrum)的对应平均读数为 $F_n(z)$，其中 $z=\lambda T/2$。
+
+`ARGUED` 若所有帧满足 $|B_j|\le1/(\sqrt2\rho)$，则 $|u_j|\le1/2$，对数级数给出 $|\arg(1+u_j)-\Im u_j|\le |u_j|^2$。而 $m\sum_j\Im u_j$ 等于平面多边形有向面积的 $\lambda$ 倍。各内部帧的两个坐标方差均至多 $T/4$，故违反上述界的概率至多 $(n-1)\exp[-1/(\rho^2 T)]$。每帧的 $\mathbb E|B_j|^4\le T^2/2$，再用柯西不等式估计相邻帧的乘积，并注意首尾两边的 $u_j$ 均为零，便有
+
+$$
+\left|\mathbb E P_{\rho,n}^m-F_n(z)\right|
+\le \frac{(n-2)\lambda^2T^2}{8m}
++2(n-1)e^{-2m/(\lambda T)}.
+$$
+
+在固定 $\lambda,T$ 的实验中，取 $n=\max(2,\lfloor\sqrt m\rfloor)$，由平面多边形的 $O(1/n)$ 偏差，球面整数谐波的平均值以 $O(m^{-1/2})$ 逼近 $z/\sinh z$。这里提升的是连接观测帧的指定球面导路。
+
+<a id="ou-native-hopf-polygon-martingale"></a>
+
+**提高帧率时，各条边的相位误差会一路同号累加吗？** 在[有限帧的霍普夫提升](#ou-native-hopf-finite-polygon-phase)中，设 $h=T/n$。给定第 $j$ 帧 $B_j$，把实轴旋到 $B_j$ 的方向，记 $r=|B_j|$。布朗桥的下一帧在这个标架中是 $br+s(U+iV)$，其中 $b=(n-j-1)/(n-j)$、$s^2=hb$，$U,V$ 为独立标准实高斯变量。取局部误差
+$d_j=\mathbf1_{\{|u_j|\le1/2\}}(\arg(1+u_j)-\Im u_j)$。切向分量 $V$ 取反会使 $d_j$ 取反，过去各帧与截断条件均保持。这使每步误差的条件均值为零，故总误差的二阶矩等于各步二阶矩之和。
+
+`ARGUED` 当 $|u|\le1/2$ 时，利用 $|\Im(u^k)|\le k|u|^{k-1}|\Im u|$ 对对数级数求和，得到 $|\arg(1+u)-\Im u|\le2|u|\,|\Im u|$。写 $v_j=\overline B_jB_{j+1}$，上述条件高斯律给出
+
+$$
+\mathbb E\!\left[|v_j|^2(\Im v_j)^2\mid B_j\right]
+=r^4s^2(b^2r^2+4s^2).
+$$
+
+每帧有 $\mathbb E r^6\le3T^3/4$、$\mathbb E r^4\le T^2/2$，且 $s^2\le h$。对 $n\ge2$ 段求和，右端的期望和至多为 $3T^4/4+2nh^2T^2\le7T^4/4$。由 $u_j=\rho^2v_j$ 得 $\|\sum_j d_j\|_2\le\sqrt7\,\rho^4T^2$，这个界对所有帧数都成立。
+
+遗漏任何一条截断外的边，都要求连续桥在某处满足 $|B_t|>1/(\sqrt2\rho)$。一维实桥越过正高度 $x$ 的概率为 $\exp(-2x^2/T)$，由越过点后的反射把终点零对应到终点 $2x$ 的高斯密度即可得到。对两个坐标的两侧分别取 $x=1/(2\rho)$ 并相加。因此，当 $\rho^2=\lambda/(2m)$ 时，
+
+$$
+\left|\mathbb E P_{\rho,n}^{\,m}-F_n(\lambda T/2)\right|
+\le\frac{\sqrt7\,\lambda^2T^2}{4m}
+     +8e^{-m/(\lambda T)} .
+$$
+
+出界时用两个单位相位之差至多为二。固定 $\lambda,T$，让帧数 $n=m\ge2$，加入平面多边形的有限帧偏差后，总误差为 $O(1/m)$。沿单条记录仍可出现同向偏移；这里用的是指定布朗桥在每帧下的条件反射对称性。
+
+<a id="ou-native-hopf-full-poisson-spectrum"></a>
+
+**同一套球面导路能否逼近全部零点纵坐标上的平均相位？** `MODEL` 固定桥时长 $T>0$、已标定增益 $g\ne0$ 和泊松宽度 $w>0$。独立于随机桥抽取带符号的零点纵坐标 $\Gamma=\gamma$，每个纵坐标的归一化权重正比于 $(w^2+\gamma^2)^{-1}$，两种符号及重数均计入。由[书中冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，$\zeta$ 的每个非平凡零点的实部都等于 $1/2$。制备按上述权重抽取这些零点的虚部。对所有标签使用相同的球极投影尺度 $\rho$ 与 $n$ 个时间段。记 $\delta=2\rho^2$，将 $|g\gamma|/\delta$ 舍入最近整数 $m_\gamma$，等距时采用固定规则。读出纤维回返 $P_{\rho,n}$ 的 $\operatorname{sgn}(g\gamma)m_\gamma$ 次幂。目标是总体均值 $\mathbb E_\Gamma F(T|g\Gamma|/2)$，其中 $F(z)=z/\sinh z$、$F(0)=1$。
+
+`ARGUED` 对每个标签，[逐边相位误差界](#ou-native-hopf-polygon-martingale)将读数均值与平面多边形均值 $F_n(Tm_\gamma\delta/2)$ 的差控制在 $\sqrt7\,m_\gamma\rho^4T^2+8e^{-1/(\delta T)}$ 内。随机桥的反射对称使两个符号对应的均值均为实数，零次幂精确等于一。频率舍入的代价至多为 $\delta\,\mathbb E|A_n|/2$，其中 $A_n$ 是多边形面积。给定节点，各小段的平均有向面积等于其弦段的有向面积。小段扣除线性插值后的桥波动均值为零，反射又使波动自身的面积变号。因此，对连续面积 $A$ 有 $A_n=\mathbb E(A\mid\text{节点})$。把[两个面积特征函数](#ou-native-bridge-polygon-area-spectrum)在零点展开，取其方差之差得
+$$
+\mathbb E(A-A_n)^2=\frac{T^2}{12}\left(\frac3n-\frac2{n^2}\right),\qquad
+\mathbb E|A_n|\le T/\sqrt{12}.
+$$
+
+对总体均值可以给出频率一致的界。设 $n\ge4$、$0<z\le\sqrt n$，记 $x=z/n$。由多边形公式，$F_n/F=(1-x^2)^{-n/2}\sinh(z)/\sinh(n\operatorname{artanh}x)\le\exp(2z^2/(3n))$。凸性给出 $0\le y\le1$ 时 $e^{2y/3}-1\le y$，又有 $z^2 F(z)\le6$，故在这一区间 $0\le F_n-F\le6/n$。若 $z\ge\sqrt n$，由关于 $n$ 的单调性，$F_n\le F_3=(1+z^2/27)^{-1}\le27/n$。至此覆盖全部频率。
+
+记 $\epsilon=\delta T$。取 $0<\epsilon<1$，固定 $g,T$，对于 $|\gamma|\le Y$ 的标签，逐边估计中依赖频率的项至多为常数乘 $\epsilon(1+|\gamma|)$。其余标签的相位误差至多为二。用泊松权重对 $N(Y)=O(Y\log Y)$ 分部求和，截断一阶绝对矩为 $O(1+\log^2Y)$，尾部权重为 $O((1+\log Y)/Y)$。取 $Y=1/\epsilon$，两个全谱总体均值的绝对差满足
+$$
+O_{T,g,w}\left(\epsilon(1+\log^2(1/\epsilon))+\frac1n\right).
+$$
+谐波量程有限的仪器可以只保留 $|\gamma|\le Y$，所需幂次的绝对值至多为 $\lceil|g|Y/\delta\rceil$，并计入舍弃的尾部权重。覆盖任意高纵坐标需要无上界的谐波阶数。每次取幂作用于已经测得的纤维相位，实现导路本身另有门数代价。[泊松尾部与截断矩](appendix-a-cayley-label-information.md#ou-native-right-paired-ordinate-sign-tag)
+
+<a id="ou-native-bridge-weil-critical-band"></a>
+
+**面积探针调到 $b=2\pi$，素数公式中的极点会使读数发散吗？** 上述[零点谱迹](#ou-native-bridge-weil-prime-trace) $Z_b$ 对每个 $b>0$ 都绝对收敛。原先的素数和在 $b=2\pi$ 遇到收敛边界。设 $r=\pi/b$、$s_j=1/2+jr$、$L(s)=-\zeta'(s)/\zeta(s)$，将上式中的伽马积分记为 $A_b$。原先被减去的素数核为 $2r\,n^{-s_1}(1+n^{-r})^{-2}$，每一项再乘 $\Lambda(n)$。
+
+`ARGUED` 给定整数 $M\ge0$，令 $c_j=(-1)^{j-1}j$、$S_M(x)=((M+1)+Mx)/(1+x)^2$。把 $(1+x)^{-2}$ 的前 $M$ 个幂分离，余项精确为 $(-1)^Mx^MS_M(x)$。在 $b<2\pi$，逐个幂的绝对收敛欧拉和给出 $L(s_j)$。由此得到在 $0<b<2\pi(M+1)$ 有效的公式
+
+$$
+Z_b=A_b+\frac b{\sin(b/2)}-2r\sum_{j=1}^M c_jL(s_j)
++(-1)^{M+1}2r\sum_{n\ge2}
+\frac{\Lambda(n)S_M(n^{-r})}{n^{1/2+(M+1)r}} .
+$$
+
+延拓的理由如下。剩余的素数和在该范围内局部一致绝对收敛；在任一正实参数附近可取足够小的复邻域，维持收敛指数的实部大于一。零点和、伽马积分也由指数衰减在这样的邻域解析。在实轴 $s>1/2$ 上，$L(s)$ 只在 $s=1$ 有极点，$0<s<1$ 的 $\zeta(s)$ 非零可从交错狄利克雷级数看出。在 $b=2\pi j$（$1\le j\le M$），把 $b/\sin(b/2)$ 与 $-2rc_jL(s_j)$ 一起取极限。由 $L(s)=1/(s-1)-\gamma_{\rm E}+O(s-1)$，两项之和趋于 $(-1)^{j-1}(\gamma_{\rm E}-2)$。去掉这些可去奇点后，解析恒等性给出整个区间的等式。
+
+例如 $M=1$，在首个边界直接得到
+
+$$
+Z_{2\pi}=A_{2\pi}+\gamma_{\rm E}-2+
+\sum_{n\ge2}\frac{\Lambda(n)}n
+\left[1-(1+n^{-1/2})^{-2}\right].
+$$
+
+括号内的量在零与 $2n^{-1/2}$ 之间，对整数 $X\ge2$ 的截尾至多为 $4(\log X+2)/\sqrt X$。对任意给定 $b>0$，取 $M=\lfloor b/(2\pi)\rfloor$ 即足够。在上述按幂分离的方法中，少取一项会使剩余核在无穷远与非零常数乘 $n^{-p}$ 等价，其中 $p\le1$；由素数定理，这时带 $\Lambda(n)$ 的剩余和不绝对收敛。由此可按增益选择适用的素数平滑公式。
+
+<a id="ou-native-bridge-trace-spectrum-recovery"></a>
+
+**面积读数的完整增益曲线保留了哪些零点信息？** 设 $Z_b$ 是[闭桥面积的零点谱迹](#ou-native-bridge-weil-prime-trace)，按重数计入正负两种高度。每个所需增益 $kb$ 都可使用[全增益素数公式](#ou-native-bridge-weil-critical-band)，取 $M=\lfloor kb/(2\pi)\rfloor$ 个欧拉项和相应的收敛余项。对 $b>0$，令 $H(b)=Z_b/(4b)$、$G(b)=\sum_{\gamma>0}\gamma e^{-b\gamma}$。将 $1/\sinh(b\gamma)$ 展为奇数倍指数的级数，得
+
+$$
+H(b)=\sum_{k\ge1,\ k\ {\rm odd}}G(kb),\qquad
+G(b)=\sum_{k\ge1,\ k\ {\rm odd}}\mu(k)H(kb).
+$$
+
+`ARGUED` 第一式右侧各项为正。第二式取普通算术莫比乌斯函数 $\mu$，对每个奇数倍的系数使用 $\sum_{d\mid n}\mu(d)=\mathbf1_{n=1}$。绝对收敛来自首个正纵坐标 $\gamma_1>0$ 及指数衰减。更具体地说，若已知 $0<a\le\gamma_1$、$b\ge b_0>0$，那么 $H(kb)\le H(b_0)e^{-a(kb-b_0)}$。只取 $k=1,3,\ldots,2J-1$ 所遗漏的绝对值至多为
+
+$$
+H(b_0)\frac{\exp[-a((2J+1)b-b_0)]}{1-e^{-2ab}}.
+$$
+
+由所有增益的精确谱迹得到 $G$ 后，首个正高度及其重数 $m_1$ 分别为
+
+$$
+\gamma_1=-\lim_{b\to\infty}\frac{\log G(b)}b,\qquad
+m_1=\lim_{b\to\infty}\frac{e^{b\gamma_1}G(b)}{\gamma_1}.
+$$
+
+这是因为乘 $e^{b\gamma_1}$ 后，第一组贡献恰为 $m_1\gamma_1$，更高的零点贡献由收敛的指数和控制并趋零。扣除 $m_1\gamma_1e^{-b\gamma_1}$，同样的两步恢复下一个不同的高度和重数。对有限 $b$，$G(2b)/G(b)$ 是 $e^{-b\gamma}$ 的正权平均，故 $-\log(G(2b)/G(b))/b$ 给出 $\gamma_1$ 的上界。逐个恢复使用了全部增益的精确函数；两条截断曲线的有限精度符合，只能按实测误差与截尾界比较。
+
+<a id="ou-native-bridge-inversion-conditioning"></a>
+
+**实际测量只能给出有限精度的谱迹，截断到哪个增益才划算？** 在[奇数倍增益反演](#ou-native-bridge-trace-spectrum-recovery)中固定 $b\ge b_0>0$，并已知首个正纵坐标至少为 $a>0$。设各个**原始谱迹** $Z_{kb}$ 的误差至多为同一个 $\epsilon$。把莫比乌斯和截在奇数 $K$，用观测值算出 $\widehat G_K(b)$。有确定界
+
+$$
+|\widehat G_K(b)-G(b)|
+\le\frac{\epsilon}{4b}\!
+\sum_{\substack{k\le K\\ k\ {\rm odd}}}\frac{|\mu(k)|}{k}
++\frac{H(b_0)e^{-a((K+2)b-b_0)}}{1-e^{-2ab}} .
+$$
+
+`ARGUED` 第一项来自 $H(kb)=Z_{kb}/(4kb)$。若仪器反而给每个已归一化的 $H(kb)$ 相同误差 $\epsilon_H$，这一项须换成 $\epsilon_H\sum|\mu(k)|$。后一有限和就是奇数无平方因子整数的个数。用 $|\mu(k)|=\sum_{d^2\mid k}\mu(d)$ 计数，主项为 $(K/2)\prod_{p>2}(1-p^{-2})=4K/\pi^2$，取整与级数截尾共给 $O(\sqrt K)$。分部求和随后给出带 $1/k$ 的和为 $(4/\pi^2)\log K+O(1)$。固定 $b$ 时，按固定读数单位令 $\epsilon\to0$，将奇数截点选在 $\log(1/\epsilon)/(ab)$ 附近，原始谱迹误差贡献和截尾之和为 $O(\epsilon\log\log(1/\epsilon))$。该界容许不同增益的测量误差相关。
+
+例如已在 $b,2b$ 得到带有绝对误差界 $D_b,D_{2b}$ 的两份 $G$ 估计，且 $\widehat G(2b)>D_{2b}$。把真实比值用下界 $(\widehat G(2b)-D_{2b})/(\widehat G(b)+D_b)$ 代入前述负对数表达式，即得到首个正纵坐标的上界。更高处的谱细节可以远小于仪器精度。在模型谱中增加一对纵坐标 $\pm Y$，所有 $b\ge b_0$ 的原始迹改变量都不超过 $2b_0Y/\sinh(b_0Y)$，它随 $Y$ 增大指数衰减。这是在给定观测精度下比较候选谱的方法。书中采用 $\zeta$ 的实际非平凡零点的虚部。由[冻结的经典 RH 定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，这些零点的实部等于 $1/2$。
 
 正交拼接只在固定容差内成立时，读数还有多少自由度？取 $x=-\log\cos a$，将读数记为 $f(x)$，要求 $f(0)=0$ 且 $f\ge0$。若对所有 $x,y\ge0$ 均有 $|f(x+y)-f(x)-f(y)|\le\varepsilon$，则存在唯一的 $K\ge0$，使 $|f(x)-Kx|\le\varepsilon$ 处处成立。数列 $2^{-n}f(2^nx)$ 的相邻差由 $\varepsilon/2^{n+1}$ 包络，其极限可加且非负，因而为线性函数。取 $f(x)=Kx+\varepsilon(1-e^{-x})$，其误差在极限达到这一界。[Hyers 的稳定性论证](https://doi.org/10.1073/pnas.27.4.222)
 

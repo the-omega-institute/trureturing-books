@@ -82,3 +82,34 @@ $G_b$ 的系数 $g(d)$ 在 $\sigma>1/2$ 时满足 $\sum_d |g(d)|d^{-\sigma}<\inf
 在 $d_5=2/M$ 中取倒数，质量范数的上界系数进入距离的下界。四素数分块已经使首个允许三素数乘积处的有限上下界重合，给出 $M(6409)=1230$；在 $X=9061$ 则得到 $1728\le M(9061)\le1732$。[四素数枚举与有限上下界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329584537) · [Loning，trureturing-experiments 中 `hurwitz-four-prime-cap.py` 的模块入口 `__main__`](https://github.com/the-omega-institute/trureturing-experiments/blob/9a475b187a6425b73788c081c4d9b3ecbf91ba0b/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-four-prime-cap.py)
 
 在带标号的五个坐标上，另一次有限枚举比较了局部反演范数与不加区间限制的最大反链权重。在含空下集的全部 7,581 个下集上二者相等，坐标置换下的 210 个代表覆盖了这 7,581 个下集。区间限制会改变这个有限问题的值。取 $t=11713$ 时，不限区间的反链权重和局部范数均为 40，而带区间限制的权重为 36。任意维数上的等式，以及距离的极限常数，仍待解决。[五素数证明与精确系数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329705241) · [Loning，trureturing-experiments 中 C++17 程序 `hurwitz-five-prime-cap.cpp` 的 `main` 入口](https://github.com/the-omega-institute/trureturing-experiments/blob/94609f50a9e496341fed76c5ae51edc64d875634/experiments/ch39-omega-research/replay/native-axis-order/hurwitz-five-prime-cap.cpp)
+
+## 立方根项的留数与四次根误差的障碍 {#ou-hurwitz-height-heat-proof}
+
+`MODEL / ARGUED` 对指数加权的高度计数，记 $\chi=\chi_{-4}$、$\beta(s)=L(s,\chi)$。本书引用的零点定位结论将 zeta 的非平凡零点及 Dirichlet $L$ 函数在开临界带内的零点置于直线 $\Re s=1/2$ 上，并给出 $\Re s>1/2$ 时的非消失性，其中主特征在 $s=1$ 处例外。这些输入在官方 Mathlib 后端的冻结登记列出 `Classical.choice`、`Quot.sound` 和 `propext`。下述分解与估计均为书面推导。[第 3.1 节的形式化输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [带量词的声明](https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/D5/S3/Zeros/GRH/Statements.lean#L20) · [官方冻结登记](https://github.com/the-omega-institute/trureturing/blob/93394d06a301dd998426a4ae852714d756ead3f8/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+在 $\Re s>1$ 时，权重的 Dirichlet 级数为 $D(s)=\prod_{p\equiv1\ (4),\ p\ne5}(1+2p^{-s})$。写 $z=p^{-s}$，对这些素数取 $d_p(z)=1+2z$，其余素数取 $d_p(z)=1$。逐个比对 Euler 因子，得到
+
+$$
+D(s)=\frac{\zeta(s)\beta(s)\zeta(3s)\beta(3s)}{\zeta(2s)^2\beta(2s)}G(s),\qquad
+G_p(s)=d_p(z)\frac{(1-z)(1-\chi(p)z)(1-z^3)(1-\chi(p)z^3)}{(1-z^2)^2(1-\chi(p)z^2)}.
+$$
+
+每个保留的分裂素数处有 $G_p=1+O(z^4)$，惰性素数处有 $G_p=(1-z^6)/(1-z^4)$，所列局部公式也包括 2 和 5。因此 $G=\prod_pG_p$ 在 $\Re s>1/4$ 内局部绝对收敛，在实数 $s>1/4$ 处为正。分母在此半平面没有零点。其 zeta 因子在 $s=1/2$ 处的极点使商为零。$D$ 在该半平面内的两个简单极点为 $1$ 和 $1/3$。用核 $e^{-x}$ 作 Mellin 反演，分别将它们的留数乘以 $\Gamma(1)=1$ 和 $\Gamma(1/3)$。首个留数是高度计数的 $C_5$，另一个系数为
+
+$$
+B_5=\frac{\Gamma(1/3)\zeta(1/3)\beta(1/3)\beta(1)G(1/3)}{3\zeta(2/3)^2\beta(2/3)}<0 .
+$$
+
+beta 的交错级数在这里的正实参数处给出正值，交错 eta 级数给出 $\zeta(1/3)<0$。分母中的 3 来自 $\zeta(3s)$ 的极点。将反演积分从 $\Re s>1$ 移至 $1/4<\sigma<1/3$ 的直线。在 $1/2$ 右侧的每个固定闭竖带上，当 $|t|$ 足够大时，zeta 和 beta 的倒数至多按多项式增长。以 $2+it$ 为圆心，在无零半平面内部的圆盘上取解析对数，由绝对收敛的 Euler 乘积确定中心值。多项式增长给出其实部的上界 $O(\log(2+|t|))$。在覆盖所需直线的较小同心圆盘上，Borel–Carathéodory 不等式给出解析对数的模的同阶上界，更靠右的部分直接用绝对收敛。由 $\Gamma$ 沿竖直方向的指数衰减，移线后积分为 $O_\sigma(X^\sigma)$。取 $\sigma$ 充分靠近 $1/4$ 即得余项估计。[平滑计数与双尺度预测](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#ou-hurwitz-height-heat)
+
+若要排除保留的分裂素数中的一个有限集合 $P$，先在 $G_p$ 的局部公式中对每个 $p\in P$ 置 $d_p(z)=1$，然后再移线。这样就在乘积中约去了被移除的 Euler 因子 $1+2p^{-s}$，包括它们的复零点。有限个改动后的因子都在 $\Re s>1/4$ 上全纯，因此同一移线估计适用于反演质量的有限分块上下界。写 $V_h(Y)=\sum_m a(m)h(Y/m)$，其中 $m$ 的素因子避开 $P$，$h$ 是高度证明里两个非零非负阶梯函数之一。在 $X^{-1}\int_0^\infty e^{-Y/X}V_h(Y)\,dY$ 中，对每个 $m$，函数在 $v$ 处的跳跃量 $\Delta h(v)$ 会在乘以 $a(m)$ 前贡献 $\Delta h(v)e^{-mv/X}$。因此在两个极点 $j\in\{1,1/3\}$ 处，完整计数的相应系数都要乘以
+
+$$
+\frac{\sum_v\Delta h(v)v^{-j}}{\prod_{p\in P}(1+2p^{-j})}.
+$$
+
+由分部求和，分子等于 $j\int_0^\infty h(t)t^{-j-1}\,dt>0$。两个五素数估计的指数平均都有负立方根项。两者的一次项系数不同，真最优值的次主项系数仍未确定。[有限分块估计](#ou-hurwitz-height-cap-proof)
+
+要看四次根指数的障碍，先展开 $G_p$。在保留的分裂素数处，$z^4$ 的系数为 $-3$，惰性素数处则为 $+1$。提取 $\zeta(4s)^{-1}\beta(4s)^{-2}$ 后，这些四次项消去，除有限个素数外，剩余因子为 $1+O(p^{-5s})$，乘积在 $\Re s>1/5$ 内局部绝对收敛。固定非实 zeta 零点 $\rho$，取 $s_0=\rho/2$，于是 $\Re s_0=1/4$。由开临界带的零点定位，$s_0$ 和 $3s_0$ 处的 zeta、beta 因子都非零。$4s_0$ 位于 $\Re s=1$ 的非实部分，该处的因子也非零。其余有限与一般局部因子在 $s_0$ 处同样非零，特别是 $1+2p^{-s_0}=0$ 将要求 $p^{1/4}=2$，即 $p=16$。因而绝对收敛的剩余乘积在此处非零。$\zeta(2s)$ 的零点使 $\Gamma(s)D(s)$ 在 $s_0$ 处有至少二阶的极点。
+
+当 $\Re s>1$ 时，Mellin 变换 $\int_0^\infty S(X)X^{-s-1}\,dX$ 等于 $\Gamma(s)D(s)$。由于指数衰减，$X<1$ 的积分为整函数。对 $X\ge1$，两个显式幂项的积分延拓为在 $s_0$ 处正则的有理函数。若剩余误差的上界为 $O(X^{1/4})$，将 $s=s_0+\delta$ 代入它的变换并令实数 $\delta\downarrow0$，增长至多为 $O(1/\delta)$。这与至少二阶的极点矛盾。[完整推导与 Euler 因子](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329942427)

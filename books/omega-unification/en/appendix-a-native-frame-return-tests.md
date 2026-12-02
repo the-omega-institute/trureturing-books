@@ -291,6 +291,41 @@ $$
 
 giving exact minimax error $\tfrac12[p_* /(1-A)-A/(1-p_*)]$. Holding $p-a$ fixed makes the overlap gap decrease with $a$. At $a=A$, a one-variable stationary point and the interval endpoints determine the largest gap. [Interchange ambiguity and midpoint witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7288254371)
 
+## What can squared traces of bilateral gates recover? {#ou-native-bilateral-squared-trace}
+
+`MODEL / ARGUED` Two routes can share endpoints and clock duration while carrying different transports in the same oriented frame. Write the calibrated map as $T(x)=a x\bar b$ for unit quaternions $a,b$. Use the bilateral gates of *Quantum Geometry* `38.18, $G_{\sigma,\tau}(x)=u_\sigma x\bar u_\tau$, where $u_\sigma=(1,\sigma_1,\sigma_2,\sigma_3)/2$. Expansion on the quaternion basis shows that only the scalar term on each side contributes to the trace, so $\operatorname{tr}(G_{\sigma,\tau}T)=4\operatorname{Re}(u_\sigma a)\operatorname{Re}(u_\tau b)$.
+
+Put $K_{\sigma,\tau}=(\operatorname{tr}(G_{\sigma,\tau}T)/4)^2$ and $v_\sigma=\bar u_\sigma$. Since $\sum_\sigma v_\sigma v_\sigma^{\mathsf T}=2I$, halving the row and column sums gives the eight readings $f_\sigma(a)=(v_\sigma\cdot a)^2$ on each side. On one side six Walsh coefficients give the six pairwise coordinate products. With at least three nonzero coordinates, $a_i^2=(a_i a_j)(a_i a_k)/(a_j a_k)$ recovers the ray. With exactly two, their locations and signed product are fixed and their squares can be exchanged. With one, all four coordinate axes give the same readings. In particular, the identity and $x\mapsto i x\bar i$ both fix $1$ and give identical squared-trace tables.
+
+Take a second exposure after appending one known gate. Use the same factor $u=(1,1,1,1)/2$ on both sides, so each side is multiplied by the orthogonal matrix $H=L_u$, whose entries all have magnitude $1/2$. To compare one pair of candidates $a,a'$, put $X=aa^{\mathsf T}-a'a'^{\mathsf T}$. Let $E$ be the sum of the mean squared marginal discrepancies in the two exposures. Orthogonality of the six Walsh characters gives
+$$
+8E=\|\operatorname{off}X\|_F^2+\|\operatorname{off}(HXH^{\mathsf T})\|_F^2 .
+$$
+Here $\operatorname{off}$ retains only off-diagonal entries. Let $D$ be the traceless diagonal subspace. Since $H_{ij}^2=1/4$, $D$ and $H^{\mathsf T}DH$ are orthogonal. The two removed diagonal projections thus account for at most $\|X\|_F^2$, giving
+$$
+\|X\|_F^2\le8E\le2\|X\|_F^2 .
+$$
+The pair $a=1,a'=i$ attains the lower bound. The pair $a=(1,1,1,1)/2$, $a'=(1,1,-1,-1)/2$ attains the upper bound because their squared coordinates agree both before and after multiplication by $H$.
+
+Two exposures recover both factor rays and determine the map up to its overall sign. A registered signed endpoint $Tq=q'$ with $q\ne0$ determines that sign. Alternatively, retain one signed reading at an address maximizing the absolute trace in the first table. The mean square of the raw signed traces over all addresses is one, so the two sign candidates at that address differ by at least two. The identity map attains this uniform lower bound.
+
+For a schedule in which actual positive zeros choose the six prime address bits, use the [depth-one gate frequencies](ch03-s04-s16-individual-gate-word-frequencies.md#ou-six-prime-individual-gate-words). That estimate uses the frozen classical RH, prime phase smoothing and cutoff remainder control. At height $T$, the labeled frequencies $P_T$ counted with analytic multiplicity satisfy $|64P_T-1|\le\varepsilon_T=O(1/\log T)$. At sufficiently large heights every address occurs, so the labels give the original row and column marginals. If the same squared marginal discrepancies in the two exposures are averaged with the schedule frequencies, each summand is nonnegative. The resulting energy obeys $(1-\varepsilon_T)E\le E_T\le(1+\varepsilon_T)E$. Quaternion recovery uses the common frame, and the zero frequencies supply the arithmetic schedule.
+
+### A sharp bound of six adaptive supplemental readings {#ou-native-six-adaptive-squared-traces}
+
+Six more native bilateral squared traces suffice to complete the original table of 64. Choose a largest right marginal $m_b=(v_\tau\cdot b)^2\ge1/4$. Hold that probe fixed on the right and use three distinct coordinate axes on the left. Each new reading is $m_b a_i^2$. Dividing by $m_b$ gives three coordinate squares, and the unit norm gives the fourth. Use a largest left marginal to make the three corresponding measurements on the right. The original off-diagonal entries and the recovered diagonals give both ray projectors. The axes and the original probes are Hurwitz units obtainable by composing native trigrams.
+
+Even with adaptive choices, six is the minimum in the worst case when the probe choices and ray reconstruction use the initial table and earlier squared traces alone. Take a coordinate ray on each side. All sixteen pairs share the same initial table. On the four-by-four table of candidates, a probe using an axis tests a row, a column or one cell, and a pair of flat probes gives a constant. Follow a zero-response branch whenever it exists. If all surviving candidates give the same nonzero response, keep them all. After removing $r$ rows, $c$ columns and $k$ individual cells, with $r,c\le3$, at least $(4-r)(4-c)-k\ge7-r-c-k$ candidates survive. After five measurements at least two remain. A known signed endpoint or an additional signed reading still determines the overall sign.
+
+Suppose the absolute error of every normalized squared trace is at most $\eta<1/16$. A half-row or half-column sum from the initial table has error at most $4\eta$, so the largest measured marginal satisfies $\widehat m\ge1/4-4\eta$. Write $\widehat k$ for the new axis reading. Since $k=ma_i^2$ and $a_i^2\le1$, each directly recovered coordinate square satisfies
+$$
+\left|\frac{\widehat k}{\widehat m}-a_i^2\right|\le
+\frac{5\eta}{1/4-4\eta}.
+$$
+The same bound holds on the right, and the fourth square inferred from unit norm has at most three times this error.
+
+For the six-prime schedule, estimate the original 64 readings separately by address, then assign the six supplemental gates to six distinct addresses in a second exposure. When both exposures have the depth-one frequency coverage above, every required address occurs at a sufficiently large cutoff. Averaging within each address preserves the displayed error bound. The frozen classical RH and the book's smoothing and remainder estimates supply address coverage. The measurement count and stability bound follow from the finite calibrated transport model.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
@@ -370,6 +405,22 @@ Enumerating primitive integer sphere points with $d\le41$ gives $2{,}886$ orient
 `ARGUED` Fix the first axis $a=(x,y,t)$ and let the second vary. The unit spinor for the target composed with the inverse of the first turn has scalar part $(1+t)/2$. When the vector part is nonzero, aligning the second axis with it minimizes angular error, and rational axes can approach this direction. At $t=1$ the compensating spinor is the identity and every second axis gives an error of $\pi/2$. In both cases the angular infimum is $d_*(t)=\lvert2\arccos((1+t)/2)-\pi/2\rvert$. If the first height is at most $H$, write $t=p/m$ in lowest terms. The nonzero integer $(p+m)^2-2m^2$ gives $d_*(t)\ge[(2+\sqrt2)H^2]^{-1}$ radians. With both axes free, the approximation can hold the target axis fixed. Take rational unit axes with $0<t<1$ and let their vertical component $t$ approach $\sqrt2-1$ on the rational unit sphere, put $C=(1-t^2)/(1+t^2)$ and $S=2t/(1+t^2)$, and choose $b=(-Cx+Sy,-Sx-Cy,t)$. Then $(1,b)(1,a)/2=(C,Sk)$, the spatial angle $4\arctan t$ tends to $\pi/2$, and the axial probe $k$ stays fixed. [Coaxial construction and lower bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301604663)
 
 `CERT` Fix $a=(16,21,12)/29$ and use the dimensionless operator error $\Delta=\lVert R_bR_a-T\rVert_{\mathrm{op}}=2\sin(\delta/2)$. Its infimum satisfies $\Delta_*^2=2-41\sqrt{1683}/841$. The least second-axis height with $\Delta\le2\Delta_*$ is $1477$. The unique qualifying axis at that height is $(181,-1332,612)/1477$. To replay the search, set $g=(5,-37,17)$ and use $\Delta^2=4-(41+g\cdot b)^2/1682$. Rational bounds place every qualifying axis in the cap around $g/\sqrt{1683}$ at distance less than $1/400$. This leaves an integer square test and an error comparison at each denominator. This calculation fixes the first axis and measures operator error. Converting spatial angles to elapsed time requires a clock law. [Published cap search, integer threshold, and witness](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301577583)
+
+### Exact long-wall preparation with rational connector words {#ou-native-exact-long-wall-word}
+
+`ARGUED` Write a signed unit spinor as $(w,x,y,z)$ and call $x+z=0$ the long wall considered here. Use the rational extension in which the Hurwitz units and $g_i^2$, with $g_i=(3+4i)/5$, can act as pure factors. This gives rational unit words that approximate a real wall point near the identity while satisfying the wall equation exactly. [Rational extension](appendix-a-arc-body-transport.md#ou-body-single-dense-bilateral-gate)
+
+Set $\tau(w,x,y,z)=(w,-z,y,-x)$. On imaginary coordinates this is quaternion conjugation followed by rotation by $\pi$ about $(i+k)/\sqrt2$. Thus $\tau$ reverses multiplication and is its own inverse. It permutes the Hurwitz units and takes $g_i^2$ to the inverse of $g_k^2$, obtainable by native cyclic conjugation. The positive square root of a near-identity wall spinor has the same imaginary direction. Approximate that root to chord error $\delta$ by a pure-factor word $h$. Apply $\tau$ to each letter and reverse the order to obtain $\tau(h)$. Then $\tau(h\tau(h))=h\tau(h)$ and the unit-quaternion chord error of $h\tau(h)$ is at most $2\delta$. The algebraic-generator spectral gap yields words of length $O(\log(1/\delta))$. [Bourgain–Gamburd, Theorem 1](https://arxiv.org/pdf/1108.6264v1)
+
+Now take an exactly prepared $q$ and reflect its middle imaginary coordinate to obtain $q'=\sigma(q)$. The reflection also reverses multiplication and preserves the pure-factor group, so $q'$ has a rational preparation on the same wall. It carries the literal endpoint $a q\bar b$ to $\overline{\sigma(b)}q'\sigma(a)$. This bijection of addresses preserves overlaps, actual endpoint coincidences and the strict acute guard $0<u<1$. It therefore preserves the two-step return for every mark, including when distinct addresses contribute to the same endpoint. This includes marks of the form $s=\kappa\gamma$ at positive zero ordinates, using the chapter's critical-line input. [Riemann zeros and the critical-line theorem](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+
+Take both seeds within chord distance $1/2$ of the identity, with all three imaginary coordinates nonzero. Each seed avoids the collapsed tip orbit. The inner product with a Hurwitz unit having nonzero real part changes by less than $1/2$ from its value at $1$, and the inner product with a purely imaginary Hurwitz unit is a signed coordinate. If $Lq\bar R=q'$ for Hurwitz units $L,R$, the unit $L\bar R$ has distance less than $1$ from $1$, so $L=R$. Such conjugations use even sign changes and cyclic coordinate permutations and preserve $xyz$. The reflection negates this nonzero product, putting the two preparations in distinct native classes after registration. [Native orbit registration](appendix-a-actual-body-transport.md#ou-boundary-full-acute-orbits)
+
+`CERT` Take $h=(g_i^2)^{61}(g_j^2)^{61}$ with $g_j=(3+4j)/5$. The exact replay checks the two wall seeds, all 64 actual endpoints and all 576 Hurwitz factor pairs. Run from the repository root.
+
+```sh
+python3 books/omega-unification/replay/native-long-wall-word-certificate.py
+```
 
 ### Does finite testing determine flatness under all native gate symmetries? {#ou-app-native-finite-frame-symmetry}
 
