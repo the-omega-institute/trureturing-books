@@ -695,7 +695,9 @@ The [first overlap of two native directions](#mirror-native-first-overlapping-sl
 
 <a id="mirror-inverse-leg-calibrates-order"></a>
 
-[Calibrating the effect of order with both axes hidden](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-inverse-leg-calibrates-order)
+### Calibrating the effect of order with both axes hidden
+
+[Derivation and measurement procedure](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-inverse-leg-calibrates-order)
 
 <a id="mirror-inverse-leg-prime-diagonals"></a>
 
@@ -731,7 +733,9 @@ The [first overlap of two native directions](#mirror-native-first-overlapping-sl
 
 <a id="mirror-unknown-axis-short-order-budget"></a>
 
-[How many observations resolve the order of two short arcs?](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-unknown-axis-short-order-budget)
+### How many observations resolve the order of two short arcs?
+
+[Derivation and measurement procedure](ch03-s04-s10-s01-small-arc-order-and-prime-clocks.md#short-order-unknown-axis-short-order-budget)
 
 <a id="mirror-short-order-calibration-noise"></a>
 
