@@ -188,11 +188,16 @@ def crossover(x):
 
 
 def critical_page_excludes(c, q2, w, beta):
-    """Positive center weights and the two-column singular-value bound."""
+    """Use the unit-direction relation for the cyclic-coordinate cover."""
     p2 = 1 - c.square() - q2
     if p2.hi < 0:
         return True
     p2 = Interval(max(0, p2.lo), p2.hi)
+    return all(bound.lo > 0 for bound in critical_weighted_margins(c, p2, q2, w, beta))
+
+
+def critical_weighted_margins(c, p2, q2, w, beta):
+    """Margins in the weighted two-column bound, including at w = 0."""
     inverse = 1 / (beta + w*c)
     f = 2*beta + inverse
     ell = -2*beta*p2 + q2*inverse
@@ -216,7 +221,7 @@ def critical_page_excludes(c, q2, w, beta):
     )
     margin = 2*c*(r+u) + w*(r.square()-u.square()-other_components)
     norm_gap = (1+w*b).square() - w2*a_norm2
-    return (c+w*r).lo > 0 and margin.lo > 0 and norm_gap.lo > 0
+    return c+w*r, margin, norm_gap
 
 
 def critical_book_cover(beta, reversed_order):
@@ -255,6 +260,91 @@ def critical_book_cover(beta, reversed_order):
 
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b))
+
+
+def eight_critical_frames():
+    seeds = (
+        ((-216, -905, 366), (820, -372, -435)),
+        ((-480, -134, 867), (776, -526, 348)),
+    )
+    rotations = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+    for a, seed in seeds:
+        aa, ab = dot(a, a), dot(a, seed)
+        b = tuple(aa*y-ab*x for x, y in zip(a, seed))
+        ax, ay, az = a
+        bx, by, bz = seed
+        cross = (ay*bz-az*by, az*bx-ax*bz, ax*by-ay*bx)
+        frame = []
+        for axis in (a, b, cross):
+            norm = Interval.rational(dot(axis, axis)).sqrt()
+            frame.append(tuple(Interval.rational(x)/norm for x in axis))
+        for signs in rotations:
+            yield tuple(tuple(x*s for x, s in zip(axis, signs)) for axis in frame)
+
+
+def eight_page_cover(frames, h, j, face, sign, outer):
+    """Cover one closed chart, accepting only boxes excluded by a single page."""
+    side = 2**16
+    beta = h/j
+    w_max = Interval.rational(Fraction(1, 8)).sqrt()
+    dimensions = 2 if outer else 3
+    stack = [((0, side),)*dimensions]
+    visited = 0
+    smallest_margin = None
+    while stack:
+        box = stack.pop()
+        visited += 1
+        coordinates = [Interval.rational(Fraction(lo, side), Fraction(hi, side))
+                       for lo, hi in box]
+        x, y = coordinates[:2]
+        direction = [x, sign*y] if face < 2 else [x, y]
+        direction.insert(face, Interval.rational(sign if face == 2 else 1))
+        norm = sum(x.square() for x in direction).sqrt()
+        if not outer:
+            w = coordinates[2]*w_max
+        best = 0
+        for a, b, normal in frames:
+            c = dot(a, direction)/norm
+            if not outer and c.lo <= 0:
+                continue
+            p = dot(b, direction)/norm
+            if outer:
+                abs_p = Interval(max(0, p.lo, -p.hi), max(abs(p.lo), abs(p.hi)))
+                margin = (h*c+j*abs_p-h).lo
+            else:
+                q = dot(normal, direction)/norm
+                bounds = critical_weighted_margins(c, p.square(), q.square(), w, beta)
+                margin = min(c.lo, *(bound.lo for bound in bounds))
+            best = max(best, margin)
+        if best > 0:
+            smallest_margin = best if smallest_margin is None else min(smallest_margin, best)
+            continue
+        axis = max(range(dimensions), key=lambda i: (box[i][1]-box[i][0])*(2 if i < 2 else 1))
+        lo, hi = box[axis]
+        mid = (lo+hi)//2
+        assert lo < mid < hi, ("unresolved eight-page box", face, sign, outer, box)
+        for half in ((mid, hi), (lo, mid)):
+            stack.append(box[:axis]+(half,)+box[axis+1:])
+    assert smallest_margin is not None
+    return visited, smallest_margin
+
+
+def certify_eight_critical_pages(u):
+    h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
+    frames = tuple(eight_critical_frames())
+    chart_counts = []
+    margins = [SCALE, SCALE]
+    for face in range(3):
+        for sign in (1, -1):
+            counts = []
+            for i, outer in enumerate((True, False)):
+                visited, margin = eight_page_cover(frames, h, j, face, sign, outer)
+                counts.append(visited)
+                margins[i] = min(margins[i], margin)
+            chart_counts.append(tuple(counts))
+    total = sum(sum(counts) for counts in chart_counts)
+    print(f"Eight critical pages cover all six charts ({total} boxes, outer/inner: {chart_counts}).")
+    print(f"Eight-page minimum certified margins (outer/inner): {margins}/{SCALE}.")
 
 
 def unit_vector(vector):
@@ -328,27 +418,31 @@ def certifies_private_pair(pair, centers, height, drift):
 
 
 def certify_critical_private_fits(u):
-    """Cover each face wherever the endpoint response is at most 753/1000."""
-    cap = Fraction(753, 1000)
-    # Bound the solid angle of one hull triangle by pi/4.
-    assert Fraction(1733, 1000)**2 > 3 and (1+Fraction(4142, 10000))**2 < 2
-    assert 3*Fraction(1733, 1000)*cap*(1-cap**2) < Fraction(4142, 10000)*(9*cap**2-1)
+    """Cover each face wherever the endpoint response is at most 159/200."""
+    cap = Fraction(159, 200)
+    # Bound the solid angle of one hull triangle by pi/5.
+    sqrt_three_upper = Fraction(1733, 1000)
+    half_angle_tangent = Fraction(3245, 10000)
+    assert sqrt_three_upper**2 > 3
+    assert 3*sqrt_three_upper*cap*(1-cap**2) < half_angle_tangent*(9*cap**2-1)
+    assert half_angle_tangent < 1 and 5*(1-half_angle_tangent**2)**2 > 4
+
     h, j = ((1+u)/2).sqrt(), ((1-u)/2).sqrt()
     K = u/j
     H = K/j
-    sqrt_two = Interval.rational(2).sqrt()
-    center_s, center_face = Fraction(6, 5), Fraction(17, 20)
-    response_s, response_face = Fraction(7, 5), Fraction(10, 7)
-    assert (H*h/j - center_s).hi < 0
-    assert (j*sqrt_two - center_face).hi < 0
-    assert (h/j - response_s).hi < 0
-    assert (sqrt_two - response_face).hi < 0
+    h_squared_per_thousand = 651
+    axis_weight_per_hundred = 87
+    direction_weight_per_hundred = 60
+    assert h.square().hi*1000 < SCALE*h_squared_per_thousand
+    assert H.hi*100 < SCALE*axis_weight_per_hundred
+    assert j.hi*100 < SCALE*direction_weight_per_hundred
 
     u_float = (u.lo+u.hi)/(2*SCALE)
     h_float, j_float = sqrt((1+u_float)/2), sqrt((1-u_float)/2)
     K_float = u_float/j_float
     H_float = K_float/j_float
     grid = 2**24
+    grid_squared = grid**2
     face_counts = []
     for face, sign in ((0, -1), (0, 1), (1, 1), (2, 1)):
         # Coordinates are ordered c,p,q. Only c can be negative.
@@ -359,10 +453,18 @@ def certify_critical_private_fits(u):
             box = stack.pop()
             visited += 1
             widths = [hi-lo for lo, hi in box]
-            face_half_width = Fraction(max(widths[:2]), 2*grid)
-            s_half_width = Fraction(widths[2], 2*grid)
-            fit_drift = center_s*s_half_width + center_face*face_half_width
-            response_drift = response_s*s_half_width + response_face*face_half_width
+            # Round the direction and axis drifts upwards in units of 1/(2*grid).
+            nearest = [max(lo, -hi, 0) for lo, hi in box[:2]]
+            direction_denominator = grid_squared + sum(x**2 for x in nearest)
+            direction_numerator = (widths[0]**2 + widths[1]**2)*grid_squared
+            direction_units = isqrt(direction_numerator//direction_denominator) + 1
+            s_upper = box[2][1]
+            axis_denominator = 1000*grid_squared - h_squared_per_thousand*s_upper**2
+            axis_numerator = widths[2]**2*h_squared_per_thousand*grid_squared
+            axis_units = isqrt(axis_numerator//axis_denominator) + 1
+            fit_drift = Fraction(axis_weight_per_hundred*axis_units
+                                 + direction_weight_per_hundred*direction_units, 200*grid)
+            response_drift = Fraction(axis_units + direction_units, 2*grid)
             x, y, s = (Fraction(lo+hi, 2*grid) for lo, hi in box)
             direction = [x, y]
             direction.insert(face, sign)
@@ -372,7 +474,7 @@ def certify_critical_private_fits(u):
             response = d*c+e*p
             try_discard = response-float(response_drift) > float(cap)+1e-6
             pair = None
-            if float(fit_drift) < 0.20:
+            if not try_discard and float(fit_drift) < 0.20:
                 centers = endpoint_centers(c, p, q, d, e, h_float, j_float, K_float, H_float)
                 pair = propose_private_pair(centers, u_float, float(fit_drift))
             if try_discard or pair is not None:
@@ -417,7 +519,15 @@ def certify_critical_book():
     assert numerator > 0 and numerator**2 < 32*(1-k_min**2)*Fraction(8064, 10000)**2
     counts = [critical_book_cover(beta, reverse) for reverse in (False, True)]
     print(f"Nine critical pages cover both cyclic coordinate orders ({counts[0]} and {counts[1]} boxes).")
-    certify_critical_private_fits(u)
+    for _ in range(34):
+        mid = (lower+upper)/2
+        if cubic(mid) > 0:
+            lower = mid
+        else:
+            upper = mid
+    critical_root = Interval.rational(lower, upper)
+    certify_critical_private_fits(critical_root)
+    certify_eight_critical_pages(critical_root)
 
 
 def main():

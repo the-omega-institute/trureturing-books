@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4398dc83da4ed8b17245ce1906d4159337f86d0f",
-  "pinned_at": "2026-12-02T06:59:30Z",
+  "commit": "5e6df37e302b2f81b15b018557359a9284e46ae4",
+  "pinned_at": "2026-12-02T09:38:48Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -1491,6 +1491,19 @@
       "statement_id": "sha256:e15b8b4c5b31b029d337a032683c9ca127275c7355af12460b47a3b39de7741e",
       "line": 310,
       "signature": "theorem cauchy_poisson_energy (a : NNReal) (ha : 0 < a) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f {z : ℂ | 0 < z.im}) (hc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hbound : ∀ z : ℂ, 0 ≤ z.im → ‖f z‖ ≤ 1) : (∫ t : ℝ, ‖1 - f (t : ℂ)‖ ^ 2 ∂cauchyMeasure 0 a) = 2 * (1 - (f (I * (a : ℝ))).re) - (∫ t : ℝ, (1 - ‖f (t : ℂ)‖ ^ 2) ∂cauchyMeasure 0 a)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition.profile_integral_abel_composition": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityAbelComposition",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityAbelComposition.profile_integral_abel_composition",
+      "kind": "theorem",
+      "statement_id": "sha256:5bbe67fb2afda4532ed899bf52ae6cdf54c1d406180534831dbee08fa3acad24",
+      "line": 413,
+      "signature": "theorem profile_integral_abel_composition (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) (hs : Summable (fun n : ℕ => (n + 1 : ℝ) * w n)) {z : ℝ} (hz : 0 < z) (hz₁ : z ≤ 1) : (∫ r in Ioo 0 z, ((∫ u : ℝ, multiplicityProfile w (r / (1 + u ^ 2))) / r) / Real.sqrt (z - r)) = Real.pi * ∫ y in Ioo 0 z, multiplicityProfile w y * y ^ (-3 / 2 : ℝ)",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -14146,6 +14159,19 @@
       "line": 35,
       "signature": "theorem result (m : ℕ) (L : Fin m → ℝ) (hL : ∀ i, 0 ≤ L i) (hbal : ∀ i, 2 * L i ≤ ∑ j, L j) : ∃ v : Fin m → ℂ, (∀ i, ‖v i‖ = L i) ∧ ∑ i, v i = 0"
     },
+    "D5/S3/Geometry/ProjectionRange/EqualShareContinuation.equal_share_gap": {
+      "module": "D5/S3/Geometry/ProjectionRange/EqualShareContinuation",
+      "name": "D5.S3.Geometry.ProjectionRange.EqualShareContinuation.equal_share_gap",
+      "kind": "theorem",
+      "statement_id": "sha256:e913b8631b24f6bc394435428509f6453524d95ca83a4438061b69f117a62892",
+      "line": 138,
+      "signature": "theorem equal_share_gap (t : Tilt) (p : EqualPair) : Separation t p (gap t p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/ProjectionRange/TwoVectorWidth.two_vector_width": {
       "module": "D5/S3/Geometry/ProjectionRange/TwoVectorWidth",
       "name": "D5.S3.Geometry.ProjectionRange.TwoVectorWidth.two_vector_width",
@@ -14418,6 +14444,19 @@
         "propext"
       ]
     },
+    "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision.aligned_collision": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/MatchedRowCollision",
+      "name": "D5.S3.Geometry.WrappedGyroscope.MatchedRowCollision.aligned_collision",
+      "kind": "theorem",
+      "statement_id": "sha256:dbf113224caaa0b9e61d2c152fec07626b4453a549ce51f2f5b26fbdbc09dfb8",
+      "line": 22,
+      "signature": "theorem aligned_collision (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (m : ℕ) (a b : E) (A B : Fin m → E) (hab : ‖a‖ = ‖b‖) (hdim : m < finrank ℝ E) : ∃ (R : E ≃ₗᵢ[ℝ] E) (K : Submodule ℝ E), R a = b ∧ finrank ℝ E ≤ finrank ℝ K + m ∧ (∃ x ∈ K, ‖x‖ = 1) ∧ ∀ x ∈ K, inner ℝ a x = inner ℝ b (R x) ∧ ∀ i, inner ℝ (A i) x = inner ℝ (B i) (R x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell.inverse_discontinuous": {
       "module": "D5/S3/Geometry/WrappedGyroscope/SingleCalibrationShell",
       "name": "D5.S3.Geometry.WrappedGyroscope.SingleCalibrationShell.inverse_discontinuous",
@@ -14438,6 +14477,32 @@
       "statement_id": "sha256:b018e35012d6c1a35501421f3161b5b441612348bcb8c4d908098c33342636c0",
       "line": 98,
       "signature": "theorem mirror_sequence (N a b : ℚ) (hN : 0 < N) (hab : a^2+b^2=N) : horizontal N a b ≠ 0 ∧ ∃ A B : ℕ → ℚ, (∀ k, (A k)^2 + (B k)^2=N) ∧ Tendsto (fun k => (measured N (A k) (B k):ℝ)) atTop (𝓝 (measured N a b:ℝ)) ∧ Tendsto (fun k => (horizontal N (A k) (B k):ℝ)) atTop (𝓝 (-(horizontal N a b:ℝ)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.inverse_order": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SphericalClockInverse.inverse_order",
+      "kind": "theorem",
+      "statement_id": "sha256:7fe7bc504458265b11a9ca8adc8528e474c4770b902c6c484e3ceda143bf0c01",
+      "line": 60,
+      "signature": "theorem inverse_order (x : Legs) (hx : admissible x) : recover (clock x) (angle x)=x ∧ ∀ y : Legs, admissible y → below x y → (x.1≤y.1 ∧ y.2≤x.2) ∧ ((clock x<clock y ∨ angle x<angle y) → x.1<y.1 ∧ y.2<x.2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse.sharp_box": {
+      "module": "D5/S3/Geometry/WrappedGyroscope/SphericalClockInverse",
+      "name": "D5.S3.Geometry.WrappedGyroscope.SphericalClockInverse.sharp_box",
+      "kind": "theorem",
+      "statement_id": "sha256:7fe7bc504458265b11a9ca8adc8528e474c4770b902c6c484e3ceda143bf0c01",
+      "line": 210,
+      "signature": "theorem sharp_box (l u : Legs) (hl : admissible l) (hu : admissible u) (ord : below l u) : inBox l u l ∧ inBox l u u ∧ (∀ x : Legs, inBox l u x → l.1≤x.1 ∧ x.1≤u.1 ∧ u.2≤x.2 ∧ x.2≤l.2) ∧ (∀ x : Legs, inBox l u x → error (center l u) x ≤ radius l u) ∧ (∀ r : ℝ, (∃ e : Legs, ∀ x : Legs, inBox l u x → error e x ≤ r) ↔ radius l u ≤ r) ∧ (∀ L η : ℝ, clock l ≤ L → L ≤ clock u → angle l ≤ η → η ≤ angle u → ∃! x : Legs, admissible x ∧ clock x = L ∧ angle x = η) ∧ radius l u = (u.1-l.1)/2 ∧ (∀ e : Legs, (∀ x : Legs, inBox l u x → error e x ≤ radius l u) ↔ e.1 = (center l u).1 ∧ l.2-radius l u ≤ e.2 ∧ e",
       "axioms": [
         "Classical.choice",
         "Quot.sound",
