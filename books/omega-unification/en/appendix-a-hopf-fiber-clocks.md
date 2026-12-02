@@ -340,57 +340,7 @@ In the first branch use $V,U$ above. The unit-circle identity gives $(V^2+U^2)c=
 
 `ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
 
-**A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
-
-**An exact conditional population law identifies the effective mark.** On a nonexceptional orbit choose distinct durations $t_1,t_2$ and put $b_j=c_O(t_j)w(e^{-t_j})$. If the exact conditional duration probabilities $f_j=f_{O,z}(t_j)$ for one fixed mark are known, then
-
-$$
-z=\frac{\log(f_1b_2/(f_2b_1))}{t_2-t_1}.
-$$
-
-This inverts the probability ratio of the original finite exponential family. For individual address probabilities omit $c_O$; for successor-ray probabilities use their address multiplicities. Known $\kappa$ then gives $\lambda$ by division. A population row already mixed over hidden marks of different paths is not the conditional row of an individual path and does not assign that path's realized mark. On $\mathcal E$ every future law is mark-independent, so even exact population knowledge cannot distinguish the marks.
-
-**Infinite raw clocks identify the mark almost surely.** On one fixed nonexceptional orbit put
-
-$$
-m_O(z)=\sum_{t\in T_O}t f_{O,z}(t)=-\frac{d}{dz}\log D_O(z).
-$$
-
-Direct differentiation of the finite sum gives $m_O'(z)=-\operatorname{Var}_{O,z}(\tau)<0$. Thus $m_O$ is continuous and strictly decreasing. The conjugation symmetry already proved says that the next duration has the same $f_{O,z}$ law given the entire past and mark. Iterating conditional probabilities proves conditional IID sampling for every initial point, without irreducibility or recurrence to a state.
-
-To justify the limiting passage explicitly, take bounded independent centered variables $Z_j=\tau_j-m_O(z)$. Independence and zero means give
-
-$$
-\mathbb E\left(\sum_{j=1}^n Z_j\right)^4
-=n\mathbb EZ_1^4+3n(n-1)(\mathbb EZ_1^2)^2=O(n^2).
-$$
-
-For each fixed $\varepsilon>0$, the fourth-moment Markov inequality makes $\sum_n\Pr(|S_n/n-m_O(z)|>\varepsilon)<\infty$. The probability that any of these events occurs after $N$ is bounded by the corresponding tail sum. Sending $N\to\infty$ excludes infinitely many occurrences. Taking all positive rational $\varepsilon$ simultaneously yields
-
-$$
-S_n/n\longrightarrow m_O(z)\quad\text{almost surely}.
-$$
-
-Strict monotonicity recovers the unique $z$ and, with known gain, the same persistent $\lambda$. The proof applies separately to every finite supported mark; summing under the original countable prior retains probability one. Infinite history laws for different marks are mutually singular through their different limiting means, although all finite history laws have common support. This is not a claim for every legal infinite word. For example, choose a legal edge on a nonexceptional orbit and alternate its gate and inverse forever. Every finite prefix has positive likelihood at every mark, but the infinite word has probability zero at each mark. Each selected address has probability below one, so probabilities of the repeated prefixes tend to zero; its constant duration does not represent a typical sample.
-
-The original preparation's exception survives the limiting passage. The Hurwitz orbit has 24 rational unit points and minimum height one, hence original mass $24/Z$. On this event every history, however long, is independent of the mark and the posterior stays $p$. Thus unconditional almost-sure recovery under the full rational height preparation is false; the complement on which the almost-sure identification conclusion applies has mass $1-24/Z$. Under the separately specified real Haar preparation the finite set $\mathcal E$ is null, giving the corresponding almost-sure recovery. On each fixed orbit $\min T_O>0$, so infinitely many instructions consume unbounded accumulated raw time. No infinite observation in finite physical time follows.
-
-**Scope of finite-time and stability guarantees.** Let $t_*=\min T_O$, let $\Delta>0$ be the gap to the next duration, and put
-
-$$
-B_t=c_O(t)w(e^{-t}),\qquad C_O=\frac{\sum_{t>t_*}B_t}{B_{t_*}}.
-$$
-
-The original normalizer gives $\epsilon_z:=\Pr_z(\tau>t_*)\le C_Oe^{-z\Delta}$. Conditional on choosing a minimum-duration address at any state, all such addresses have equal weight, so their selection is uniform and independent of $z$. Couple the original path step by step to this limiting choice. The total-variation distance between the full addressed/ray path laws of length $n$ is at most $n\epsilon_z$. Two marks therefore have path laws at distance at most $n(\epsilon_z+\epsilon_{z'})$. The complete actual zero support is unbounded. For every fixed $n$, two distinct sufficiently high marks consequently have arbitrarily close laws, and optimal equal-prior binary testing success $(1+\mathrm{TV})/2$ approaches $1/2$. No fixed finite sample size gives a uniform nonzero testing advantage over all marks. A fixed raw-clock budget $T$ records at most $\lfloor T/t_*\rfloor+1$ completed or budget-crossing instructions. A budget-stopped record is a function of that finite prefix, so the same obstruction excludes a uniform finite raw-clock budget across the spectrum. The limiting choice serves as a comparison and does not replace the original process at any finite mark.
-
-On a declared compact parameter interval $I\subset(0,\infty)$, continuous positive variance gives $c_I=\min_{z\in I}\operatorname{Var}_{O,z}(\tau)>0$. Put $R=\max T_O-\min T_O$. Taking expectations in $(\tau-\min T_O)(\max T_O-\tau)\ge0$ gives $\operatorname{Var}(\tau)\le(m_O(z)-\min T_O)(\max T_O-m_O(z))\le R^2/4$. Conditional independence then yields, for every $\varepsilon>0$,
-
-$$
-\Pr_z\big(|S_n/n-m_O(z)|\ge\varepsilon\big)
-\le\frac{R^2}{4n\varepsilon^2}.
-$$
-
-If one additionally assumes error at most $\delta$ in each reported duration, the sample-mean error increases to at most $\varepsilon+\delta$. Project the reported mean onto $m_O(I)$ and invert. The mean value theorem bounds the $z$ error by $(\varepsilon+\delta)/c_I$, and the $\lambda$ error by this quantity divided by known $\kappa$. These bounds require true $z\in I$, calibrated relative weights and the declared duration-error contract. They do not control noisy ray reconstruction near guard boundaries. Variance tends to zero as $z\to\infty$, so this inverse bound has no uniform positive variance floor across the full spectrum.
+[Finite records, infinite histories and stability](appendix-g-native-population-clock-calibration.md#ou-population-mark-clock-histories).
 
 <a id="ou-native-censored-epoch-filter"></a>
 
