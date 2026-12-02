@@ -842,6 +842,14 @@ $$
 $$
 两个单位区间的上界分别为 $2393/2560$、$227/256$，均小于一。由连续性，可在每个区间分别选一个 $0<\lambda<1$ 使单程时间恰为一。拼接的 $N,A$ 光滑。三座站都测得 $N=1$，源站到 $r=2,3$ 的往返时间仍为 $2,4$。但区间内某处有 $N>1$，体积也因 $A>1$ 大于平直壳层。这里的边界径向标尺与平直值不同。这个构造只对密度与径向压强给出了能量不等式。
 
+<a id="mirror-arc-shell-rh-rotation-period"></a>
+
+**用零点钟读出赤道输运时，会不会把某个非零转角误认成精确复原？** `MODEL` 对[壳内赤道指针](#mirror-arc-shell-return-order-125)，令 $m_k$ 为 $3k$ 模 $125$ 的最小非负余数。整圈数为 $k$ 时，测得的无符号主转角为 $\theta_k=(2\pi/125)\min(m_k,125-m_k)$。按书中的[经典临界线定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)读取有符号零点纵坐标。同一次制备的两臂使用同一抽样值 $\Gamma$。按重数，以 $(1+\gamma^2)^{-1}/Z$ 为每个条目的概率，$Z=\sum_\gamma(1+\gamma^2)^{-1}$。装置把已测转角乘以增益 $g$ 来编码相对相位，暗端概率是 $D_k(g)=[1-F(g\theta_k)]/2$，其中 $F(x)=\mathbb E\cos(\Gamma x)$。
+
+`ARGUED` 若 $F(u)=1$，因每一项的权重严格为正，所有 $\gamma u$ 都必须是 $2\pi$ 的整数倍，故 $F(x+u)=F(x)$。然而原点处有 $1-F(x)\sim |x|\log(1/|x|)/(2Z)$。对每个正的 $x$，[显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)在其邻域只给出光滑背景和有限个素数幂导数跳跃，故 $F$ 在该邻域为 Lipschitz 函数。偶性给出负半轴上的同一性质。非零周期会把原点的无界差商移到这样的点，产生矛盾。因此，只要 $g\ne0$，精确暗端概率为零当且仅当 $125\mid k$。这一推导使用完整零点谱及显式公式。
+
+若 $\theta_k>0$ 且扫描 $g>0$，第一个素数幂折点出现在 $g=\log 2/\theta_k$，其斜率右极限减左极限为 $-\theta_k\log 2/(2Z\sqrt2)$。这个位置可还原无符号主转角；$k$ 与 $-k$ 有相同读数。有限次未见暗端事件仍允许正的小概率，有限零点表的余弦和也没有这个导数跳跃。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
