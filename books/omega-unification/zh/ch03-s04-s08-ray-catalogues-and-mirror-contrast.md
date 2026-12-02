@@ -878,6 +878,18 @@ $$
 
 例如 $m=j,n=k$ 时，$\bar h_k h_j=(1-j)(1-k)/2=(1+i-j-k)/2$，恰为 §38.18 的一个三爻旋子。对它的共轭作用可以直接取六十四卦表中左右因子相同的门。向量框架三次复原，这一有号自旋提升的三次幂为 $-1$，六次幂为 $1$。此处取的是圆球的空间联络。比较重复实验时使用同一参考架与同一回路方向。[§38.18 原生门](https://github.com/the-omega-institute/trureturing-books/blob/f35c157f78cd78f87ef03b67d056f117cff63ec6/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
 
+<a id="mirror-arc-one-clock-complete-range-threshold"></a>
+
+**在给定时长和速限下，一只可调速率仪什么时候就足以辨认绕行？** `MODEL` 保持[正交弧实验](#mirror-arc-orthogonal-octant-clock-matching)的长度 $L,2L$ 和共同实验室时长 $T$。设 $0<w<1$ 为速限，$r=L/(Tw)\in(0,1/2]$。选定增益 $0<\lambda\le1$，仪器读取时间平均 $A=\langle\sqrt{1-\lambda v^2}\rangle$。$\lambda=1$ 给出固有时与实验室时长之比。
+
+`ARGUED` 令 $F(v)=1-\sqrt{1-\lambda v^2}$。这是 $[0,w]$ 上严格凸的函数，$F(0)=0$。若路线平均速度为 $b$，损失 $1-A$ 的完整区间是 $[F(b),(b/w)F(w)]$。匀速给出下端点，在静止与速限之间分时给出上端点，两种速度分布的任意混合都保持平均速度 $b$。因此两条路线的所有可能读数彼此分离，当且仅当 $F(2rw)>rF(w)$。写 $u=1-\sqrt{1-\lambda w^2}$，平方时 $1-ru>0$，化简后条件为
+$$
+r>\frac{2}{5+3\sqrt{1-\lambda w^2}}.
+$$
+严格不等式给出邻近读数之间的正余量 $F(2rw)-rF(w)$，取等时两个闭区间恰好接触。
+
+右端随 $\lambda$ 严格递增，$\lambda\downarrow0$ 时趋于 $1/4$，故存在一只可预先校准、对所有允许速度表都有效的探测器，当且仅当 $L/(Tw)>1/4$。例如 $w=12/13,\ T=10L/3$ 时 $r=13/40$，固有时读数的两个区间在一端恰好相等。任意 $0<\lambda<1$ 则使区间严格分离。这个结论涉及整类速度表，且允许每条路线按自己的速度表通过同一几何终点。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
