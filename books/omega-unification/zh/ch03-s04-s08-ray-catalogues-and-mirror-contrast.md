@@ -914,6 +914,23 @@ $$
 $$
 均已归一化，且由 $2\sum_k|b_k|\le4\varepsilon(3N^2+2)\le1$ 知它们处处非负。由余弦正交性，二者的余弦矩分别为 $\pm b_k$。用三角形权重对二阶差分求和即恢复 $D_j$，故两种相位律在所有阶数的回返概率与均匀律之差恰为 $\pm d_j$。均匀律的整组读数与两者同时相容，而二者的第 $N$ 个余弦矩分别为 $\pm(2N^2+1)\varepsilon$。该下界针对允许任意偶相位律的未知制备。零点目录确定时，其余弦矩也可直接按目录权重计算。
 
+<a id="mirror-singlet-fejer-prime-scaling"></a>
+
+**提高自旋阶数并缩短每次调用的延迟，素数幂折点怎样变化？** `ARGUED` 先固定阶数 $N\ge1$。使用[冻结的临界线定理](https://github.com/the-omega-institute/trureturing/blob/ff409e59b8acf5f6afc39e42e69426c07693a0bf/D5/S3/Zeros/GRH.lean#L18)，取居中、宽度为一的带符号全谱 $M=F_1$，其中 $Z=\sum_{\gamma>0}2/(1+\gamma^2)$ 为按重数计的总配对权重。在 $s=(a/b)\log p$ 处，单态回返概率的斜率右极限减左极限为
+$$
+ J_N(s)=\frac{2b\log p}{(N+1)^2Z}
+ \sum_{\ell=1}^{\lfloor N/b\rfloor}\ell(N+1-b\ell)p^{-a\ell/2},
+$$
+其中 $p$ 为素数，$a,b$ 为互素正整数。只有次数 $k=b\ell$ 的谐波在这里遇到素数幂，各项均为正，该式列尽正延迟上的所有跳变。首个折点在 $s=(\log2)/N$，斜率跳变为 $2N\log2/((N+1)^2 Z\sqrt2)$。[单态谱权重](#mirror-singlet-fejer-harmonic-difference) · [全谱素数幂跳变](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+
+现在固定 $x=(N+1)s>0$ 并令 $N$ 增大。由 $M$ 的连续性，归一化的 Fejér 加权和是收敛的黎曼和，得到
+$$
+ H(x)=\lim_{N\to\infty}P_N(x/(N+1))
+ =2\int_0^1(1-u)M(xu)\,du
+ =\frac{2}{x^2}\int_0^x(x-t)M(t)\,dt.
+$$
+因此 $(x^2H)''=2M$，$H$ 在正延迟上有连续的二阶导数。对于素数幂 $n$，$H$ 在 $x=\log n$ 处的三阶导数右极限减左极限为 $2\Lambda(n)/(Z\sqrt n\,(\log n)^2)$。在两侧的开区间分别对 $x^2H$ 求导，再用低阶导数的连续性，即得该式。有限阶的首个折点在 $x=(1+1/N)\log2$，转换为 $x$ 坐标后，其一阶导数跳变为 $2N\log2/((N+1)^3 Z\sqrt2)$。极限中的三阶导数读数由积分公式给出。若仅使用有限零点目录，同一积分在 $x>0$ 光滑。
+
 <a id="mirror-native-third-turn-order-reference"></a>
 
 **同一对原生门先后对调，终点何时能读出拼接次序？** `MODEL` 固定同一手的两条不同体对角线，绕各线走一个三分之一转。记两个单位旋子为 $A,B$，比较编译所得的代数乘积 $AB,BA$，先走 $B$ 再走 $A$ 得到 $AB$。这里读出单量子比特因子。通道的归一化 Choi 内积在固定泡利基中等于两个单位四元数的实内积，换代表的符号不影响其绝对值。
