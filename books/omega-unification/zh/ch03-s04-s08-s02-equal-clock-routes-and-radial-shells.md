@@ -567,3 +567,230 @@ $$
 g_*=\frac{3\log2}{8|\xi|},\qquad P'(g_*+)-P'(g_*-)=\frac{4|\xi|\log2}{3Z\sqrt2}.
 $$
 故只在开区间 $0<g<G$ 找折点时，$|\xi|\le3\log2/(8G)$ 内的偏离均不出现首个素数跳变。这个界针对全谱模型的折点观测。在有限精度实验中，还要计算截断误差与增益分辨率。
+
+## D.5.18.12 极点间等钟路线的中点记录 {#route-shell-midpoint-transport-and-memory}
+
+<a id="route-shell-poles-equal-clock-midpoint-transport"></a>
+
+**两路若从同一极点出发，在赤道相遇后又在对极相遇，两次相遇时所有固有时相位都相同，中途还能测出什么？** `MODEL` 在单位 $S^3$ 与时间的超静态直积内，令 $p=1,\ u=i,\ v=j,\ w=(i+j)/\sqrt2$。折行路 $p\to u\to v\to-p$ 以 $3/5$ 的恒速走三段四分之一大圆弧，中间有两个直角接点。直达路走经 $w$ 的平滑大圆半圈，以 $4/5$ 的速率移动，并在距起点弧长 $\pi/4$ 和 $3\pi/4$ 处各停留 $5\pi/8$。光速取一，指针在移动时作空间平行输运，停留和转角都不另加旋转。
+
+`ARGUED` 折行路的赤道中段以 $w$ 为中点。两钟都在 $t=5\pi/4$ 首次到达 $w$，其固有时都是 $\pi$：折行钟按 $4/5$ 的钟速积累，直达钟的前半程累计 $3\pi/8+5\pi/8$。随后两钟在 $t=5\pi/2$ 首次到达 $-p$，固有时同为 $2\pi$。每个只与固有时耦合的零点钟，因而在这两次共同事件上逐频相等。末端任意有向指针与带相干参考的自旋也相同，因为 $w$ 是[正向平分点](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-antipodes-right-joins-bisector-spin)。
+
+但在共同赤道事件 $w$，直达前半程的参考与折行前半程围成球面三角形 $p,u,w$。它的三个内角为 $\pi/4,\pi/2,\pi/2$，所以单位球上的平行输运转角相差 $\pi/4$。在该三角形的切平面内放一根指针，就能在两钟完全一致的时刻分出走法。后半程的反向转角使这项差异在终点抵消。
+
+<a id="route-shell-pole-midpoint-clock-speed-threshold"></a>
+
+**在[赤道与对极都对表](#route-shell-poles-equal-clock-midpoint-transport)的实验中，加上速限后还能容许多大的赤道绕行？** `MODEL` 令折行路长 $L=\pi+\beta$，$0<\beta<\pi$，折行速率恒为 $3/5$。直达半圈长 $\pi$，允许向前行进并停留，最高速率为 $V<1$。对折行钟，坐标时长与固有时之差为 $L/3$。设 $q(v)=v/(1+\sqrt{1-v^2})$，则直达路上相应的钟差为 $\int q(v)\,d\ell$，至多 $\pi q(V)$。
+
+`ARGUED` 必要条件 $q(V)\ge L/(3\pi)$ 也足够让两钟在中点 $w$ 和终点都同时首次到达，并在两处各有相等的固有时。取 $x=L/\pi,\ q=x/3$，令直达钟移动时速率恒为 $v_q=2q/(1+q^2)$。折行路的总坐标时长为 $5L/3$，让直达钟在四分之一及四分之三弧长处均分以下等待时间：
+$$
+W=\frac{5L}{3}-\frac{\pi}{v_q}=\frac{3\pi}{2}(x-x^{-1}) .
+$$
+每半程的抵达时刻由对称性相等，钟差都是 $L/6$，故两处的固有时也对齐。最小速限恰为 $v_q$。若取 $V=4/5$，容许的绕行条件正是 $\beta\le\pi/2$，等号由上述安排达到。若要覆盖全部 $0<\beta<\pi$，则须 $V\ge12/13$。这些界来自折行钟的指定速率和允许等待的直达钟。
+
+<a id="route-shell-pole-midpoint-pointer-reconstructs-waypoints"></a>
+
+**在[赤道相遇后又在终点同钟的实验](#route-shell-poles-equal-clock-midpoint-transport)里，一个中途读数能恢复多少路线？** `MODEL` 在单位三维球面上令 $\alpha=\beta/2\in(0,\pi/2)$，取相互正交的单位向量 $w,h\in p^\perp$。两个赤道接点为 $u=\cos\alpha\,w+\sin\alpha\,h$ 与 $v=\cos\alpha\,w-\sin\alpha\,h$。折行路线从 $p$ 经 $u$ 到中段的中点 $w$，然后再经 $v$ 到 $-p$。把沿 $p\to u\to w$ 的空间平行输运记作 $B$，沿直达大圆弧 $p\to w$ 的输运记作 $D$。用已知直达参考将中途读数还原到出发标架，即测 $R=D^{-1}B$。
+
+`ARGUED` 指向 $u$ 的初始向量沿第一象限变到 $-p$，再沿赤道保持 $-p$，故 $Bu=-p=Dw$。$R$ 固定垂直于 $w,h$ 的那条法线并保持定向，所以在有序平面 $(w,h)$ 中恰好旋转 $-\alpha$。若出发时只布置一根朝 $w$ 的有向指针，则它的校准读数正好是第二个接点：
+$$
+y=Rw=\cos\alpha\,w-\sin\alpha\,h=v,\qquad
+u=2(w\cdot y)w-y,\qquad \beta=2\arccos(w\cdot y).
+$$
+读者可以把 $\beta$ 当作未知量。这个完整三分量的中途读数确定整对有序接点；在对极才对两套标架作同样的比较，则会失去中间赤道方向。这项推导采用可读取方向的普通指针和已标定的有向平分点 $w$。
+
+<a id="route-shell-pole-midpoint-pointer-angular-resolution"></a>
+
+**给[中途指针](#route-shell-pole-midpoint-pointer-reconstructs-waypoints)一个有限精度，两个路点会被放大多少误差？** `MODEL` 标定 $w$，先固定 $\alpha=\beta/2\in(0,\pi/2)$。准备指向 $w$ 的单位向量，容许校准读数 $y$ 有至多 $\epsilon$ 的环境欧氏误差，仪器的三分量报告值可偏离单位球。第二接点直接估计为报告值，第一接点估计为 $2(w\cdot y)w-y$。后者是正交线性变换，所以两路点的误差都至多为 $\epsilon$。
+
+`ARGUED` 若要求恢复的是单位横向方向 $h$，方位夹角 $\delta\in[0,\pi]$ 的两条路线在指针上的弦距为 $2\sin\alpha\sin(\delta/2)$。两个半径 $\epsilon$ 的闭误差球相交当且仅当此弦距至多为 $2\epsilon$。因此可能给出同一报告的最大方位差为 $2\arcsin(\min\{1,\epsilon/\sin\alpha\})$。当绕行角趋向零时，接点自身仍能按原精度估计，横向单位方向却会逐渐难以辨认。
+
+还可在出发前比较不同的指针制备。对于同一未预告方向的两种相反顺序 $h,-h$，任意单位初态 $r$ 的中途读数相距 $2\sin\alpha\sqrt{(r\cdot w)^2+(r\cdot h)^2}$。在 $w^\perp$ 的横向平面里可选 $h$ 垂直于 $r$ 的横向投影，故最小间距为 $2\sin\alpha|r\cdot w|$。仅 $r=\pm w$ 使这一保证达到 $2\sin\alpha$。
+
+<a id="route-shell-pole-midpoint-spin-two-passes"></a>
+
+**把[有向中途指针](#route-shell-pole-midpoint-pointer-reconstructs-waypoints)换成一颗自旋，单次测量辨认相反接点顺序的概率有多大？** `MODEL` 两种等先验制备分别选 $h$ 和 $-h$，以标号 $h$ 定义两种答案。测量时可用这一标号，出发时只须知道 $w$。两种相对于直达参考校准后的中途输运互逆，在平面 $(w,h)$ 中各转 $\mp\alpha$，$\alpha=\beta/2$。
+
+`ARGUED` 制备布洛赫向量为 $w$ 的纯自旋。到达后的两个纯态的布洛赫夹角为 $2\alpha$，故态内积的模为 $\cos\alpha$，最优等先验判别率为 $(1+\sin\alpha)/2$。相对幺正的两个本征值为 $e^{\pm i\alpha}$。对任意输入及保留的辅助量子系统，纯化后两输出态的内积是这两个本征值的凸组合，其模至少为 $\cos\alpha$。因此辅助系统不能提高这里的单次上界。
+
+以 $\beta=\pi/2$ 为例，$\alpha=\pi/4$，单次最优正确率为 $(2+\sqrt2)/4$。若同一条行程的有向选择在两次调用间保持固定，把校准后的自旋相干送回原输入标架，再施加第二次相同的中途输运，即在 $(w,h)$ 中连续转过 $\mp2\alpha$。此时两个输出布洛赫向量是相反的 $h$ 和 $-h$，可由一次末端测量完全辨认。两次调用共用路径标号和可复用的标架校准。
+
+<a id="route-shell-pole-tilted-spin-four-way-record"></a>
+
+**若把[四方向的相位记忆](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-pole-circle-four-coherent-memory-copies)直接交给空间输运制备，四份读数的正确率会变多少？** `MODEL` 取 $w=i$ 和 $h=(\cos\phi)j+(\sin\phi)k$。仍比较四个等概率的方位角与整体转过 $\theta$ 的四个方位角，其中 $(\cos\theta,\sin\theta)=(3/5,4/5)$。每次路径制备只抽取一次 $\phi$。每颗自旋都从布洛赫向量 $w$ 出发，经同一中途输运并以直达标架校准。若 $\alpha=\beta/2$，则各自的输出布洛赫向量为 $\cos\alpha\,w-\sin\alpha\,h$。在 $w$ 本征基底中可写纯态 $\cos(\alpha/2)|0\rangle-e^{i\phi}\sin(\alpha/2)|1\rangle$。
+
+`ARGUED` 四向平均仍只留下激发数之差为四的倍数的矩阵元。三颗及以下自旋给出相同的平均态。四颗时，只有 $|0000\rangle\langle1111|$ 及其共轭项发生变化，每个差系数的模为 $(\sin\alpha)^4|1-e^{4i\theta}|/16$。允许联合读取这四颗自旋，等先验最优正确率为
+$$
+P_4=\tfrac12+\frac{(\sin\alpha)^4|1-e^{4i\theta}|}{32}
+=\tfrac12+\tfrac3{50}\sin^4\alpha .
+$$
+例如 $\beta=\pi/2$ 时得到 $103/200$。固定不同的行程绕角会改变自旋布洛赫圆的横向半径，从而改变这项四阶观测的对比度。这个正确率针对规定的 $w$ 向输入与共享方向抽样。
+
+<a id="route-shell-pole-midpoint-whichway-visibility"></a>
+
+**如果观察者在[两钟相遇的赤道事件](#route-shell-poles-equal-clock-midpoint-transport)给自旋留下一份记忆，再让两路相干抵达对极，终点会看到什么？** `MODEL` 以直达路线校准中点标架，直达和折行的中途自旋输运分别为 $I,R$，在布洛赫平面 $(w,h)$ 中相对旋转 $-\alpha$。两路的完整带符号输运原本相同。准备 $w$ 向纯自旋，在中点给两路施加同一个标记作用 $M|\pm w\rangle=|\pm w\rangle|m_\pm\rangle$。两份归一化记忆的内积标定为实数 $\kappa\in[0,1]$。两路径等幅，补偿其他相位并使末端模式重合。
+
+`ARGUED` 扣除共同的完整输运后，两臂的联合态由 $M$ 和 $(R^\dagger\otimes I)MR$ 分别作用于 $|+w\rangle$ 得到。令 $p=(1-\cos\alpha)/2$。直达路只留下 $m_+$；在折行路上单独读取记忆，得到权重 $1-p,p$ 的 $m_+,m_-$ 混合。两份记忆态的迹距离为 $D_{\rm mem}=p\sqrt{1-\kappa^2}$。两臂纯联合态的内积则为 $V=1-p(1-\kappa)$：投到初始自旋与 $m_+$ 的联合方向上，折行的两个投影贡献 $1-p$ 和 $p\kappa$。校准暗端口的概率为 $P_{\rm dark}=(1-V)/2$，所以
+$$
+\left(1-\frac{2P_{\rm dark}}{p}\right)^2+\left(\frac{D_{\rm mem}}{p}\right)^2=1 .
+$$
+在 $\alpha=\pi/4$ 且两份记忆正交时，$P_{\rm dark}=(1-1/\sqrt2)/4$。这项终点变化来自中途记录，两臂的钟时和无标记时的末端输运已分别对齐。
+
+<a id="route-shell-pole-midpoint-detector-axis-knowledge"></a>
+
+**保持[终点干涉](#route-shell-pole-midpoint-whichway-visibility)相同，观察者能否通过改变记忆窗方向，读到更多的路径信息？** `MODEL` 仍以 $w$ 向纯自旋出发。直达与折行在中点给出的布洛赫向量为 $w$ 与 $v=\cos\alpha\,w-\sin\alpha\,h$。让两份记忆记录自旋沿单位方向 $n$ 的正负本征态，记录内积为固定的 $\kappa\in[0,1)$。两路的记忆混合只有权重不同，因此迹距离为
+$$
+D_n=\tfrac12 |n\cdot(w-v)|\sqrt{1-\kappa^2}.
+$$
+
+`ARGUED` 若已标定 $h$，取 $n$ 平行于 $w-v$，便达到最大值 $\sin(\alpha/2)\sqrt{1-\kappa^2}$。若须在 $h$ 未告知时选定单一固定轴，记 $n_\parallel=n\cdot w$、$n_\perp=n-n_\parallel w$。让 $h$ 遍历横向平面，$|n\cdot(w-v)|$ 的最小值为 $\max\{0,(1-\cos\alpha)|n_\parallel|-\sin\alpha\|n_\perp\|\}$。故只有 $n=\pm w$ 把最坏情形的迹距离提高到 $\sin^2(\alpha/2)\sqrt{1-\kappa^2}$。
+
+在给定 $h$ 的同一实验内，上述两种轴都位于 $(w,h)$ 平面。把标记写成记忆和态乘 $I$ 加记忆差态乘泡利矩阵 $\sigma_n$，两个记忆分量因 $\kappa$ 实而正交。两臂的联合态重叠为 $\big[(1+\kappa)+(1-\kappa)\cos\alpha\big]/2$，因为 $n$ 与逆旋转后的轴相差 $\alpha$，两轴的叉积垂直于初始布洛赫向量 $w$。因此这两种轴给出相同的终点条纹，同时能在记忆中留下不同数量的可辨路径信息。例如 $\cos\alpha=3/5,\ \sin\alpha=4/5,\ \kappa=3/5$ 时，事先知道方位与预先固定纵轴的迹距离分别为 $4/(5\sqrt5)$ 与 $4/25$，两者的可见度同为 $23/25$。
+
+<a id="route-shell-pole-marked-clock-two-calibrations"></a>
+
+**若[中途的记忆标记](#route-shell-pole-midpoint-whichway-visibility)与钟差同时影响亮度，怎样分开测量？** `MODEL` 固定已知绕角 $\alpha$，让记忆只标记 $w$ 向自旋。令 $p=(1-\cos\alpha)/2$，则两臂的标记重叠给出可见度 $V=1-p(1-\kappa)>0$。再引入与自旋及记忆独立的标量相位延迟 $d$，在同一事件合束，匹配存储状态并校准其余相位。例如在赤道绕角为 $\pi/2$ 的等钟方案中，保持前半程与标记不变。直达钟后半程以 $v$ 走 $\pi/2$，另停留 $5\pi/4-\pi/(2v)$。首次到达仍对齐，直达减折行的固有时差为 $d=\pi/4-(\pi/2)q(v)$，其中 $q(v)=v/(1+\sqrt{1-v^2})$。速率 $3/5,4/5,12/13$ 分别给出 $+\pi/12,0,-\pi/12$。两路共享一次临界线零点抽样，用完整的正负零点谱、重数和 $1/[Z(1+\gamma^2)]$ 权重，记 $F(t)=\mathbb E\cos(\gamma t)$。可控增益 $g$ 下，暗端口读数为 $P(g)=[1-VF(gd)]/2$。[上游冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
+
+`ARGUED` 先测零增益，就有 $V=1-2P(0)$、$\kappa=1-2P(0)/p$。当 $d\ne0$ 时，[显式公式的第一个素数折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)给出 $g_*=\log2/|d|$ 与导数跃量 $J=-V|d|\log2/(2Z\sqrt2)$。两次测量合在一起满足
+$$
+\frac{g_*J}{1-2P(0)}=-\frac{(\log2)^2}{2Z\sqrt2}.
+$$
+这分别读出了标记重叠与延迟大小。对称的零点谱使 $d$ 与 $-d$ 等读。若只在 $0<g<G$ 找尖点，首跳须满足 $|d|>\log2/G$；$d=0$ 时曲线为常量。零增益亮度上的绝对误差 $\epsilon$ 给 $\kappa$ 带来至多 $2\epsilon/p$ 的绝对误差，故短小绕角会降低标记重叠的反演精度。若能在零增益附近精确读取连续曲线，还可用短延迟式 $ZF(t)=Z+(|t|/2)\log|t|+O(|t|)$，直接得到 $\lim_{g\downarrow0}[P(g)-P(0)]/[g\log(1/g)]=V|d|/(4Z)$。这解释了只找素数尖点与测量整个曲线拥有不同的分辨能力。有限零点表的平滑响应还需单独校准。[短延迟推导](https://github.com/the-omega-institute/trureturing-books/blob/eb0754d540818334186b8b7bf522c16d4735b32f/books/omega-unification/zh/ch03-s04-s09-prime-power-local-recovery.md#prime-local-clock-law-local-logarithm)
+
+<a id="route-shell-pole-marker-random-axis-disclosure"></a>
+
+**[中点自旋的测量轴](#route-shell-pole-midpoint-detector-axis-knowledge)能随机选择并记入日志时，何时应把测量方向放在横向平面？** `MODEL` 未知行程方向 $h$ 先固定，测量者随后独立抽取轴 $n$ 并保留轴标号。制备记忆后，解码者获知 $h$，再判别等先验的直达与折行。令 $A=1-\cos\alpha,\ B=\sin\alpha$。给定 $h$，带轴标号的记忆态迹距离是 $\sqrt{1-\kappa^2}\,\mathbb E_n|n\cdot(Aw+Bh)|/2$。
+
+`ARGUED` 将轴的选择绕 $w$ 随机旋转可使各 $h$ 的性能一致，达到原策略对所有方位的平均值。只需在固定极角 $\delta\in[0,\pi/2]$ 上取均匀方位，再选最佳极角。写 $a=A\cos\delta,\ b=B\sin\delta$，待最大化的是 $|a+b\cos\phi|$ 对均匀 $\phi$ 的均值。$a\ge b$ 时该均值为 $a$。$0\le t=a/b\le1$ 时，积分为
+$$
+\frac{2AB}{\pi}\frac{\sqrt{1-t^2}+t\arcsin t}{\sqrt{A^2+B^2t^2}} .
+$$
+导数的符号由 $A^2\arcsin t-B^2t\sqrt{1-t^2}$ 给出。令 $x=\arcsin t$，则 $t\sqrt{1-t^2}/\arcsin t=\sin(2x)/(2x)$ 严格递减，内部临界点只可能为极小值。比较纵轴与横向平面两个端点，最优的最坏情形迹距离是 $\sqrt{1-\kappa^2}\max\{A/2,B/\pi\}$。分界为 $\tan(\alpha/2)=2/\pi$，小绕角时选横向随机轴。
+
+若解码者始终收不到 $h$，以均匀方位作先验便给最坏情形判别率一个上界。此时横向分量平均为零，任意已记入日志的轴分布都有迹距离至多 $\sqrt{1-\kappa^2}\,A/2$；选 $n=w$ 对每个 $h$ 都能取到。路径标签何时进入记忆，决定了随机选轴能否带来增益。
+
+<a id="route-shell-pole-complex-marker-phase-disk"></a>
+
+**若两种中点记忆只相差一个相位，单看记忆辨不出路径，终点条纹还会变化吗？** `MODEL` 沿用[等钟路线的中点自旋标记](#route-shell-pole-midpoint-whichway-visibility)，现在允许等距标记作用中的 $\kappa=\langle m_+|m_-\rangle$ 为复数，$|\kappa|\le1$。相对的受控相位属于装置的标定。只给出两条记忆射线还不足以固定这个相位。令 $p=(1-\cos\alpha)/2$，其中 $0<\alpha<\pi/2$。
+
+`ARGUED` 两臂联合态重叠为 $\zeta=1-p+p\kappa$，记忆单独可见的迹距离为 $D_{\rm mem}=p\sqrt{1-|\kappa|^2}$。两者满足
+$$
+D_{\rm mem}^2+|\zeta-(1-p)|^2=p^2 .
+$$
+在二维记忆中任意容许的 $\kappa$ 都可实现，故 $\zeta$ 填满以 $1-p$ 为圆心、$p$ 为半径的圆盘，且 $|\zeta|\ge\cos\alpha>0$。例如 $\kappa=-1$ 时两份记忆为同一射线，$D_{\rm mem}=0$，而 $\zeta=\cos\alpha$，零参考相位下的暗端口概率为 $p$。标记作用在两个自旋分量间留下的相位可以在终点测得。
+
+若同时有[独立的零点相位延迟](#route-shell-pole-marked-clock-two-calibrations)，调节参考相位 $\vartheta$ 可测 $P_\vartheta(g)=[1-\mathrm{Re}(e^{i\vartheta}\zeta)F(gd)]/2$。于是 $(1-2P_0(g))+i(2P_{\pi/2}(g)-1)=\zeta F(gd)$。取零增益即可读出 $\zeta$ 的两个分量；再将各增益的复读数除以零增益读数，就得到与标记相位无关的 $F(gd)$。
+
+<a id="route-shell-pole-marker-optimal-finite-axis-catalogue"></a>
+
+**[随机横向轴](#route-shell-pole-marker-random-axis-disclosure)若只能从 $K$ 种仪器设置中挑选，最坏情形会损失多少分辨率？** `MODEL` 仍在标记后公开 $h$。用概率 $p_j$ 抽取横向平面中无向单位轴 $n_j$，并把轴标号写入日志。允许自行选择方向和概率，设置数至多 $K\ge2$。带日志的最坏情形迹距离是 $\sin\alpha\sqrt{1-\kappa^2}/2$ 乘以 $\min_{\|h\|=1}\sum_j p_j|n_j\cdot h|$，其中 $h$ 在横向平面中。
+
+`ARGUED` 后一个因子是平面线段和 $Z=\sum_j p_j[-n_j,n_j]$ 以原点为心的内切圆半径。轴共线时它为零。其余情形 $Z$ 的周长为 $4\sum_jp_j=4$，边数 $m\le2K$，因为每条生成线段沿边界各正反走一遍。若它包含半径 $r$ 的圆，将各边的支撑线平移到与圆相切，所得多边形包含在原图形内。相邻外法线的夹角 $\delta_j$ 之和为 $2\pi$，新周长为 $2r\sum_j\tan(\delta_j/2)\ge2mr\tan(\pi/m)$。$m\tan(\pi/m)$ 随 $m\ge3$ 递减，故
+$$
+r\le \frac1K\cot\!\left(\frac{\pi}{2K}\right).
+$$
+等角间隔的 $K$ 条无向轴配等概率，给出正 $2K$ 边形并取等号。两条正交轴时，最坏迹距离是 $\sin\alpha\sqrt{1-\kappa^2}/4$；设置数趋于无穷时，它趋于 $\sin\alpha\sqrt{1-\kappa^2}/\pi$。
+
+<a id="route-shell-pole-marking-hexagram-hours"></a>
+
+**若用六十四卦门为中点自旋选择观测轴，一拍与两拍会给出相同的路径信息吗？** `MODEL` 取 $w=i,\ q_0=1$。每拍独立均匀选取左右卦旋子 $l,r\in\{(1\pm i\pm j\pm k)/2\}$，更新 $q\mapsto l q r^{-1}$，以 $n=q i q^{-1}$ 为有向标记轴。解码者保留轴标号，并在标记后获知 $h=h_jj+h_kk$。[《量子几何》§38.18 的双侧门](https://github.com/the-omega-institute/trureturing-books/blob/main/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+`ARGUED` 首拍的六十四种组合在 $+i,-i$ 各有 16 种，在 $+j,-j,+k,-k$ 各有 8 种。忽略正负后，每枚卦旋子把三条坐标轴线循环移一位，正向和反向各有四枚。左右指数之差在三元循环群的非平凡特征标上均值为 $1/4$。因此独立更新 $m$ 拍后的轴线概率为 $P_i=(1+2\cdot4^{-m})/3$、$P_j=P_k=(1-4^{-m})/3$。对 $m\ge1$，每条线上正负等概率：每类四枚旋转的坐标符号模式遍历保持定向的四种对角符号变换，与独立旋转相乘仍在相应类内均匀。
+
+令 $A=1-\cos\alpha,\ B=\sin\alpha$。由[带轴标号的记忆读数](#route-shell-pole-marker-random-axis-disclosure)，固定 $h$ 的迹距离为 $\sqrt{1-\kappa^2}[A P_i+B P_j(|h_j|+|h_k|)]/2$。最坏方位使括号中的绝对值之和为一。增加拍数会在 $B>2A$ 时提高最坏迹距离，在 $B<2A$ 时降低它。恰好 $\tan(\alpha/2)=1/2$ 时，$(\cos\alpha,\sin\alpha)=(3/5,4/5)$，每一拍数的最坏迹距离都等于 $\sqrt{1-\kappa^2}/5$。若有向轴标号全部丢弃且仪器保持原来的正负记忆标号，任意 $m\ge1$ 时，正负对称使两路径给出相同的记忆混合。
+
+<a id="route-shell-pole-hexagram-minimum-axis-labels"></a>
+
+**[六十四卦产生的观测轴](#route-shell-pole-marking-hexagram-hours)有六个带符号的结果，能否把日志压缩成更少的标号？** `MODEL` 取至少一拍，每个 $n\in\{\pm i,\pm j,\pm k\}$ 的概率 $\mu_n$ 均为正。限定为经典日志的确定性压缩，只改变轴标号，不改变已制备的记忆。设 $0\le\kappa<1$，$0<\alpha<\pi/2$，$A=1-\cos\alpha,\ B=\sin\alpha$。若把若干轴归进同一个日志类 $b$，则给定 $h$ 时，可取得的记忆迹距离是
+$$
+\frac{\sqrt{1-\kappa^2}}2\sum_b\left|\sum_{n\in b}\mu_n\,n\cdot(Ai+Bh)\right|.
+$$
+
+`ARGUED` 要在事先未知的每个 $h$ 上保留六种标号的全部分辨力，须在每个类中都使绝对值的三角不等式取等。六个带符号项分别正比于 $\pm A,\ \pm B h_j,\ \pm B h_k$。任取其中两种不同标号，总能找到某个单位方位 $h$ 使它们严格异号。因此只要合并任意两种标号，某个方位的分辨力便会损失。全方位保真所需的最少日志类数是六。
+
+若在压缩前已获知本次 $h$，只需保存一位：按 $n\cdot(Ai+Bh)$ 的正负归类，零项任意分配，即可在这个 $h$ 上取等。若一个轴标号也不保留，两种记忆混合由正负对称完全一致。六个标号与一位日志对应两种不同的披露时序。
+
+## D.5.18.13 六十四门上一拍与两拍的相干程序 {#route-shell-hexagram-coherent-programs}
+
+<a id="route-shell-hexagram-coherent-path-sum"></a>
+
+**若把[六十四卦门的标号](#route-shell-pole-marking-hexagram-hours)保持相干，到末端再擦除，一拍和两拍会给出怎样的端点？** `MODEL` 用十二个赫维茨旋子射影类作正交程序基底，组成四面体群 $A_4$。从单位类出发。每一拍令新控制寄存器在左、右卦的六十四个标号上等幅叠加，受控施行 $q\mapsto lqr^{-1}$，随后将该寄存器投影回初始等幅态。只在每次投影都成功的子样本上读取程序。单拍未归一化算子为 $K=(1/64)\sum_{l,r}U_{l,r}$。
+
+`ARGUED` 设 $H$ 为 $A_4$ 的四元克莱因子群。八枚卦旋子的射影类均匀填充 $A_4/H$ 的两个非单位陪集。对 $m\ge1$，设 $t=4^{-m}$。三陪集的振幅之和分别为 $\pi_0=(1+2t)/3$、$\pi_1=\pi_2=(1-t)/3$。这是因为振幅按有序门词直接求和，每拍的商群增量在两个非平凡特征标上的均值都是 $1/4$，且每个陪集内四个程序标签等权。每个实际标签的振幅是 $\pi_j/4$。故全部控制擦除成功的概率为
+$$
+S_m=\frac14\sum_j\pi_j^2=\frac{1+2\cdot16^{-m}}{12}.
+$$
+在成功的子样本上，三条霍普夫坐标轴线的概率是 $\pi_j^2/\sum_k\pi_k^2$。一拍时 $S_1=3/32$，三线概率为 $(2/3,1/6,1/6)$；两拍时 $S_2=43/512$，三线概率为 $(18/43,25/86,25/86)$。若直接舍去门标号而不作相干投影，则各拍的标号组合按概率混合，线概率为 $\pi_j$。此处的有限路径和由明确的门权和控制读出定义。
+
+<a id="route-shell-hexagram-one-two-same-program-ray"></a>
+
+**在[六十四门的有限路径和](#route-shell-hexagram-coherent-path-sum)中，能否让一次更新与两次更新给出完全相同的程序射线？** `MODEL` 在受控门标号上施加一个已标定相位。若左、右卦在 $A_4/H$ 中相同，施加负号；若不同，施加正号。每次仍从均匀标号制备并投影回该态。从单位程序出发，一拍的三陪集带符号振幅之和为 $(-1/2,1/4,1/4)$。
+
+`ARGUED` 这一卷积核的常量本征值是零，两个非平凡特征标上的本征值都是 $-3/4$。所以 $m\ge1$ 时，三陪集的振幅之和构成向量
+$$
+\frac{(-3/4)^m}{3}(2,-1,-1).
+$$
+每个陪集内的四个程序标签再均分该振幅。每一拍都选中均匀控制读出的概率为 $S_m=(9/16)^m/6$。在这组成功记录中，整个归一化程序仅随拍数改变一个总符号，三条线的概率恒为 $(2/3,1/6,1/6)$。于是只读成功子样本中的程序时，一拍与两拍完全等价；登记全部试次的成功旗标时，则能读到 $S_2/S_1=9/16$。若再相干比较两种拍数，并对齐各自的参考支路、计时和其他相位，还能测出额外一拍引入的相对负号。
+
+<a id="route-shell-hexagram-signed-lift-parity"></a>
+
+**若把旋子 $q$ 与 $-q$ 存入两个可相干比较的标签，[一拍与两拍的重合](#route-shell-hexagram-one-two-same-program-ray)还留下什么？** `MODEL` 取二十四个赫维茨单位旋子为正交程序基底，从 $|+1\rangle$ 出发。每拍仍用六十四个双侧门，商群增量零给负号，其余给正号，各控制投影回均匀态。可读出中心翻转 $J|q\rangle=|-q\rangle$ 的奇偶性。
+
+`ARGUED` 读者可直接用四元数乘法复算。记八枚卦为 $T$，门号的符号为 $\epsilon_{lr}$。一拍对任意振幅表的作用是 $(Kf)(q)=\sum_{l,r\in T}\epsilon_{lr} f(l^{-1}qr)/64$。令 $f=K|+1\rangle$，将它分成 $e=(f+Jf)/2$ 与 $o=(f-Jf)/2$。依 $\operatorname{Re}q=-1,-1/2,0,1/2,1$ 的顺序，每个标签的 $64e$ 读作 $(-4,2,-4,2,-4)$，$64o$ 读作 $(4,-1,0,1,-4)$。再对这两行代入同一求和式，得 $Ke=-3e/4$、$Ko=-3o/16$。故第 $m\ge1$ 拍的成功率与成功后测到奇分量的概率分别为
+$$
+S_m=\frac{(9/16)^m}{12}(1+4\,16^{-m}),\qquad
+P_m(J=-1\mid\text{成功})=\frac{4\,16^{-m}}{1+4\,16^{-m}}.
+$$
+奇分量读数从一拍的 $1/5$ 降到两拍的 $1/65$。初态若改为 $(|+1\rangle+|-1\rangle)/\sqrt2$，程序全程在偶子空间，复现原有十二标签程序。一开始保留哪种符号信息，因而足以改变可观测的拍数差异。
+
+<a id="route-shell-hexagram-one-two-rh-swap-prime"></a>
+
+**在[一拍与两拍程序射线重合](#route-shell-hexagram-one-two-same-program-ray)的设置上，若零点钟给负号引入相位差，怎样读出偏离？** `MODEL` 两个各自从单位标签出发的程序，一边走一拍，另一边走两拍。每拍对商群增量零施加 $-e^{i\delta}$，另两个增量取正号。两边的控制寄存器独立制备，整对试次共享同一个 $\delta$。所有控制擦除都成功后，测两程序的交换算子。记 $Q$ 为每对尝试中同时擦除成功并读到反对称结果的概率。
+
+`ARGUED` 三个傅里叶系数依次为 $x=(1-e^{i\delta})/2$ 和重复两次的 $y=-(1+2e^{i\delta})/4$。令 $a=|x|^2=\sin^2(\delta/2)$、$b=|y|^2=(9-8a)/16$。每个陪集的四个标签等振幅，将逆傅里叶变换及这四个标签的归一化计入后，一拍和两拍的成功率为 $(a+2b)/12$ 与 $(a^2+2b^2)/12$。两路未归一化态的格拉姆行列式等于 $2ab|x-y|^2/12^2$。反对称投影取其一半；由 $x-y=3/4$ 得
+$$
+Q(\delta)=\frac{ab}{256}=\frac{3-\cos\delta-2\cos(2\delta)}{8192}.
+$$
+精确负号对应 $\delta=0$，此时成功程序给出零反对称事件。按书中[经典 RH 零点钟与显式公式](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)的归一泊松权抽取一个带符号纵坐标 $\gamma$，令 $\delta=g\gamma$。全部试次的平均读数为 $[3-F_\eta(g)-2F_\eta(2g)]/8192$。首个正素数折点在 $g=(\log2)/2$，只有倍频项在此遇到素数二；读数右导数减左导数为 $-\eta\log2/(2048Z\sqrt2)$。这一折点属于全谱曲线；有限张零点表给出光滑的余弦和。
+
+<a id="route-shell-hexagram-all-equal-one-two-phase-masks"></a>
+
+**给[六十四门的均匀控制](#route-shell-hexagram-one-two-same-program-ray)加相位，哪些设置能让走一拍和两拍的程序态相同？** `MODEL` 从单位标签出发，仍只读所有控制擦除都成功的程序。相位只依赖门在三元循环商群中产生的增量 $r=0,1,2$，每一拍使用同一设置。令 $a_r$ 为三个增量的复振幅，其模按顺序为 $1/2,1/4,1/4$。这里比较十二个射影程序标签上的整条射线。
+
+`ARGUED` 令 $\omega=e^{2\pi i/3}$，定义 $\lambda_k=\sum_{r=0}^2 a_r\omega^{-kr}$。各陪集内部均匀，因此一拍和两拍的射线相同，当且仅当有同一个非零 $c$ 使每个 $\lambda_k^2=c\lambda_k$。每个非零频率系数于是都等于 $c$。若只有一个系数非零，傅里叶反演给出三个等模振幅；若三个都非零，反演给出 $a_1=a_2=0$。两种情形都与门权矛盾。故恰有一个系数消失。记其下标为 $j$，反演即得
+$$
+a_0=2c/3,\qquad a_r=-c\omega^{jr}/3\quad(r=1,2),\qquad |c|=3/4.
+$$
+反过来，每个 $j=0,1,2$ 都给出所需的射线。除去共同相位，恰有这三种设置。在每种设置下，追加一拍都把成功分支的振幅乘以 $c$，所以两拍与一拍的成功概率之比都是 $9/16$。若逐次保留成败记录，便能分辨拍数。
+
+<a id="route-shell-hexagram-signed-phase-fidelity-bound"></a>
+
+**在[二十四标签程序](#route-shell-hexagram-signed-lift-parity)里，能否重新调整三类门相位，把一拍与两拍的差异消掉？** `MODEL` 初态取 $|+1\rangle$，门相位可以任取，但只依赖三元商群增量，且各拍使用相同设置。令 $F_{\rm s},F_{\rm p}$ 分别是双方都成功时，带符号程序与十二标签射影程序各自的一拍、两拍纯态保真度，取归一化内积的模平方。
+
+`ARGUED` 八枚卦分属两个四元素共轭类。其类平均在商群特征标 $\chi_j$ 上分别为 $\omega^{\pm j}$，在自然二维旋子表示及其扭曲 $\rho\otimes\chi_j$ 上分别为 $\omega^{\pm j}/2$。因每枚卦的实部为 $1/2$，二维迹为一；在三维旋转表示中的迹为零。这三个一维、三个二维、一个三维表示给出二元四面体群的全部不可约表示，其维数平方和为二十四。每步含左类平均与右逆类平均各一个，因此若一维步长系数为 $\lambda_j$，对应的二维系数恰为 $\lambda_j/4$，三维系数为零。
+
+从单位标签出发，每个表示对范数的权重为维数平方除以群阶。故相对于射影程序，第 $m$ 拍未归一化的范数平方多出因子 $(1+4/16^m)/2$；一拍与两拍的未归一化内积多出因子 $(1+4/64)/2$。两态归一化后，
+$$
+F_{\rm s}=\frac{289}{325}\,F_{\rm p}\ \le\ \frac{289}{325}.
+$$
+[三种射影相位设置](#route-shell-hexagram-all-equal-one-two-phase-masks)各自达到上界。即便采用最优设置，保留旋子符号的两个纯态之间仍有 $6/\sqrt{325}$ 的迹距离。这是在规定的门权、初态和成功读出下，对所有三类相位的锐界。
+
+<a id="route-shell-hexagram-discrete-haar-endpoint-test"></a>
+
+**重复[六十四门的路径求和](#route-shell-hexagram-coherent-path-sum)，怎样检验端点能否替代连续旋子平均？** `MODEL` 从 $+1$ 出发，写单位四元数 $q=(q_0,q_1,q_2,q_3)$。指定连续对照为圆球 $S^3$ 上归一化的 Haar 测度。每次先读程序端点的标签，再计算同一个函数
+$$
+A(q)=q_2^2(q_0^2-q_1^2)^2.
+$$
+双侧门对赫维茨单位群封闭。它的二十四个点是八个带符号的坐标轴端点和十六个各坐标为 $\pm1/2$ 的点。前一类要么 $q_2=0$，要么 $q_0=q_1=0$；后一类有 $q_0^2=q_1^2$。所以每个端点的读数都是零，无论走几拍、怎样加权或如何在门标号上后选择。读数在 $q\mapsto-q$ 下不变，射影标签也能完成这个实验。
+
+`ARGUED` 对圆球均匀测度，不同坐标的矩满足 $\mathbb E(q_0^4q_2^2)=3/192$ 与 $\mathbb E(q_0^2q_1^2q_2^2)=1/192$，展开得 $\mathbb E A=1/48$。六次是一个端点多项式能在全体门端点上消失、而连续平均非零的最低次数。事实上，离散均匀分布在变号下对称，任一含奇数次坐标的单项式平均都为零；二次与四次只须核对 $\mathbb E q_i^2=1/4$、$\mathbb E q_i^4=1/8$、$\mathbb E q_i^2q_j^2=1/24$（$i\ne j$），都与圆球相同。这项比较给出了所指定连续端点测度的可检验差别。整条路径的积分还需指定路径权重与读出。
+
+<a id="route-shell-hexagram-input-odd-weight-optimum"></a>
+
+**怎样制备起点的两个符号，使[一拍与两拍](#route-shell-hexagram-signed-lift-parity)最容易分辨？** `MODEL` 用商群零增量给负号的设置。将起点的两个标签制备成偶态 $(|+1\rangle+|-1\rangle)/\sqrt2$ 与奇态 $(|+1\rangle-|-1\rangle)/\sqrt2$ 的相干叠加，偶态概率为 $E$。两种拍数共用制备相位，仅在各自成功的程序上比较读数。
+
+`ARGUED` 一拍滤波在偶、奇两部分保留的非零本征值分别是 $-3/4,-3/16$。由[两行有理振幅](#route-shell-hexagram-signed-lift-parity)，两种纯宇称输入投到各自非零本征空间的概率为 $1/6,2/3$。置 $\rho=4(1-E)/E$。走 $m$ 拍成功后，奇态与偶态的概率比为 $\rho/16^m$。两部分内的射线固定，故一拍与两拍的纯态迹距离为
+$$
+D=\frac{12\sqrt{\rho}}{\sqrt{(\rho+16)(\rho+256)}}.
+$$
+对 $D^2$ 求导可得最大值在 $\rho=64$，即 $E=1/17$。这时两种拍数成功后的奇态概率分别为 $4/5$ 与 $1/5$。只测宇称便达到最大的区分度 $D=3/5$。若只制备一个宇称，两种拍数各自成功后的射线重合。比较的是成功样本中的分辨能力，所需试次数仍随擦除成功率改变。
