@@ -218,7 +218,7 @@ $$
 $$
 (\log b)\left(\frac{b-a}{\sqrt a}+\log\frac{\log b}{\log 2}\right).
 $$
-取 $X=10^{12}$，扣除后上述 1908 个区间各自的素数权重 $\sum_{a<p\le b}\log p$ 仍超过 $267496534$，因此每种记录都有素数起点。在有限筛查中，两种起点已经可以辨别。取 $X=5000$，首次出现“有高次素数幂而无素数”的记录长度为 457，区间内的整数为 6230 至 6245，唯一的素数幂是 $79^2$。取 $X=10000$，这种区别首次出现于长度 335，区间内的整数为 12166 至 12196，唯一的素数幂是 $23^3$。[素数与高次幂分别复算](https://github.com/the-omega-institute/trureturing-books/blob/6d1b55b858d950e7f8be07f59dc741ebfb0d2bf5/books/omega-unification/replay/prime-octant-log-clock.py)
+取 $X=10^{12}$，扣除后上述 1908 个区间各自的素数权重 $\sum_{a<p\le b}\log p$ 仍超过 $267496534$，因此每种记录都有素数起点。长度增至 478 时，其中 1911 个区间仍通过这个素数判据。剩余区间含有整数 $1960285590217$，试除至其平方根可验证它是素数。由此全部 1912 种记录都有素数起点。在有限筛查中，两种起点已经可以辨别。取 $X=5000$，首次出现“有高次素数幂而无素数”的记录长度为 457，区间内的整数为 6230 至 6245，唯一的素数幂是 $79^2$。取 $X=10000$，这种区别首次出现于长度 335，区间内的整数为 12166 至 12196，唯一的素数幂是 $23^3$。[素数与高次幂分别复算](https://github.com/the-omega-institute/trureturing-books/blob/a4737ddafe1a14fa7c632b26b9c39a61a9ba271f/books/omega-unification/replay/prime-octant-log-clock.py)
 
 ## 15.5.3 三维真太极克利福德—霍普夫流形与 64 卦双侧旋子模 4 整除门分裂 {#sec-ou-ch15-5-3}
 
