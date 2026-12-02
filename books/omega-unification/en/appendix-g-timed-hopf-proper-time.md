@@ -18,6 +18,18 @@ On the chart $w=1$ before normalization, its zero branches are $y=xz$ and $y=-xz
 
 `ARGUED` The three ordered overlaps recover the four squared unit coordinates, since $(1-u)/2=x^2+y^2$, $(1-v)/2=y^2+z^2$ and $(1-d)/2=x^2+z^2$. With all coordinates nonzero, the projective orbit under $G,H$ is further determined by the sign of $wxyz$. When one coordinate vanishes the squared coordinates already determine the orbit. At fixed squares let $a=|xz|$ and $b=|wy|$. The absolute $k$-component of the $i$-axis Hopf report in the left frame is $2|a-b|$ or $2(a+b)$ according to the sign. Therefore exact scalar overlaps and an error below $2\min(a,b)$ in this one component recover the projective orbit when $ab>0$. The midpoint report attains the ambiguity threshold. [Algebra, distance calculation and independent review](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7301169749)
 
+## Changing the clock at a fixed route length
+
+Return to the [shared-axis comparison of octant routes](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-right-route-variance). On a static round sphere of radius $R$, give the broken octant route coordinate duration $T$ and constant speed $v_0=\pi R/T<c_{\rm light}$. Change its fractional clock to $t+\epsilon\eta(t)$, where the smooth function $\eta$ vanishes at the endpoints and the turn. For $\beta=v_0/c_{\rm light}$ the total proper-time loss is
+
+$$
+ \tau_0-\tau_\epsilon
+ =\frac{T\beta^2}{2(1-\beta^2)^{3/2}}\,
+   \epsilon^2\int_0^1|\eta'(t)|^2\,dt+O_\eta(|\epsilon|^3).
+$$
+
+The speed is $v_0(1+\epsilon\eta')$. In the proper-time integral the first variation vanishes because $\int_0^1\eta'=0$. With the direct route's fractional clock fixed, the two reflected minimizers of the full position record can respond at first order. A bump equal to one near $t=0.2834364\ldots$ and supported away from the other contact times lowers one minimum by $0.6414260\ldots\,\epsilon+O(\epsilon^2)$ and leaves the other minimum at its original value. For a fixed perturbation shape with a nonzero first variation, the resulting difference between the minima therefore scales as the square root of the proper-time loss. [Clock perturbation, contact derivatives, and the sharp energy bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7295828284)
+
 ## Proper time from a timed Hopf projection {#ou-native-timed-projection-proper-time}
 
 `MODEL` In the static product spacetime with metric $-dT^2+ds_{S^3}^2$, use the unit sphere and take a constant speed cap $v\in(0,1)$. Put $p(\alpha,\beta)=A e^{-k\alpha}e^{i\beta}$ with $A=(i+k)/\sqrt2$, and take $a,b\in(0,\arctan(1/28)]$. The two successive right corners join $(a,-b)$, $(a,b)$, $(-a,b)$ and $(-a,-b)$. The direct arc keeps $\beta=-b$. Traverse every moving arc at speed $v$ and give the direct route waits of $2b/v$ at both endpoints. Both routes then have the same signed endpoints and laboratory duration $(2a+4b)/v$. Their $i$-axis Hopf readings agree at every time because the projection depends only on $\alpha$.
