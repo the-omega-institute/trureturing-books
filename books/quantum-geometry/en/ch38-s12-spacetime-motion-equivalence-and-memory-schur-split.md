@@ -175,6 +175,35 @@ The two memory readouts are identical for these comparison inputs on the first-q
 
 The native bilateral letter with $a=b=(1+i+j+k)/2$ fixes $1$ and sends $i$ to $j$ by quaternion conjugation. With a separately prepared real unit input $v_\gamma=\sqrt c+\sqrt{1-c}\,i$ for $c=\cos(\tfrac12\arg((\rho-1)/\rho))$, the inner product of the input and its image is exactly $c$. The two lines therefore realize the required half-angle. This construction uses a height-dependent preparation, one orthogonal copy per input occurrence, and the ability to project onto the two lines. With rational projective preparation, the overlap of a line with its native image must be rational. Exact realization in that setting requires $\gamma^2\in\mathbb Q$. A procedure that supplies the height-dependent preparations and all memory readouts from the native gates alone remains `OPEN`.
 
+### Measuring the radial information absent from the phase {#sec-ch38-12-reciprocal-cayley-radii}
+
+**Finite radial readout (`MODEL`).** Put $z=(\rho-1)/\rho=Re^{i\alpha}$ and $r=\log R$. The reflection $\rho\mapsto1-\bar\rho$ sends $z$ to $1/\bar z$, preserving $\alpha$ and changing $r$ to $-r$. The zeta functional equation and conjugation give this symmetry with multiplicity in a complete finite height band. Under classical RH the log-radius list is identically zero. The line comparisons above use $\alpha$. A separate radial readout must retain $R$ through the preparation for the normalized rotor.
+
+Suppose the instrument reports $y_i=g+r_i+e_i$ with one unknown common gain $g$ in log units and $|e_i|\le\eta$. For a nonempty symmetric clean list let $a=\max_i|r_i|$. If $M=\max_i y_i$ and $m=\min_i y_i$, then
+
+$$
+\left|\frac{M+m}{2}-g\right|\le\eta,\qquad
+\left|\frac{M-m}{2}-a\right|\le\eta.
+$$
+
+The two clean extremes are $g+a$ and $g-a$, each of which moves by at most $\eta$. The gain bound is attained in the minimax sense by two gains differing by $2\eta$ and the same template. For amplitude use the same gain and symmetric templates with amplitudes $a$ and $a+2\eta$. In each case the midpoint observations fit both inputs. The amplitude witness uses the continuous model class.
+
+For testing a specified symmetric template against the zero list with unknown gain, the exact threshold for uniform discrimination is $a>2\eta$. The null can produce a report exactly when its range is at most $2\eta$. A template with $a>2\eta$ always produces a greater range, while for $a\le2\eta$ the reports $g+r_i/2$ are admissible under both hypotheses. This uses only the unordered multiset. For an independently matched pair, the two readings also give the signed contrast $(y_1-y_2)/2$ up to error $\eta$ and cancel any gain that is common to that pair.
+
+For $\rho=1/2+u+i\gamma$,
+
+$$
+r=-\operatorname{artanh}\!\left(\frac{u}{\gamma^2+u^2+1/4}\right).
+$$
+
+The magnitude increases with $|u|$ and decreases with $\gamma$ in the positive-height strip. For $T\ge1$ and $0<\delta<1/2$, the smallest amplitude of a reflected comparison pair in $[T,2T]$ with $|u|\ge\delta$ is
+
+$$
+a_*(T,\delta)=\operatorname{artanh}\!\left(\frac{\delta}{4T^2+\delta^2+1/4}\right).
+$$
+
+The pair at height $2T$ and offsets $\pm\delta$ attains this value. Thus the radial tolerance for the continuous comparison family is $\eta<a_*(T,\delta)/2$, whose upper endpoint is asymptotic to $\delta/(8T^2)$ at fixed $\delta$. A specified zero catalogue uses its actual amplitude $a$ in the exact test. Realizing the continuous extremizer with a zeta zero catalogue remains open.
+
 ### Exact height recovery on a band and on its zero catalogue {#sec-ch38-12-memory-rh-zero-catalogue}
 
 **Conditional finite projection model (`MODEL`).** Under classical RH, use either of the scalar readings $f=d$ or $f=s$ above. If the true height belongs to a nonempty compact set $X\subseteq[T,2T]$ and the reading has absolute error at most $\varepsilon$, the deterministic minimax height error is
