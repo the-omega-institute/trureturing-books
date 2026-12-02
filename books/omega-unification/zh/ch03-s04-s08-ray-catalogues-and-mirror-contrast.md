@@ -79,6 +79,16 @@ $$
 
 若先以 $O(\log p)$ 次可复用的三元操作执行上述乘方测试，则 $\Delta\to1$，全带宽点击概率趋于 $(1-F_\eta(g))/2>0$。此时足够的独立读出次数对 $p$ 有一致上界。有界谱满足 $F_B(g)<1$ 时也有这个结论。这里假设仪器能实现给定的增益和依赖预测值的偏置；所计数的是独立读出，物理时长还取决于制备、标定及每次读出的耗时。
 
+### 粗刻度能保留高度阈值吗？ {#ou-gate-spread-rounded-grid}
+
+`MODEL / ARGUED` 为了从射线读数恢复个别零点的高度，在六素数高斯射线实验中按重数等权抽取一个正 ζ 零点纵坐标，在整数截止 $n$ 处记 $U=\gamma/n$，只读取格号 $\lfloor(S_b(\gamma)-D_n)/h_n\rfloor$。在截高 $n$，风险是根据格号预测 $U$ 的最小期望平方误差。估计者知道截高、按重数加权的目录、格宽及该实验的偏移律；在记录实际偏移量的实验中，估计者也能读取它。格宽 $h_n$ 趋于零，且 $nh_n$ 趋于无穷。已知原点 $D_n=0$ 时，遍取这种刻度，恢复 $U$ 的最优均方风险所能达到的最小极限为 $1/12-24025/829952$，最大为 $1/12$。两种刻度都可取 $h_n\sim1/(5\sqrt n)$。 [高斯展开度与六素数门字频率](ch03-s04-s16-individual-gate-word-frequencies.md#ou-gate-selected-projective-spread)
+
+`ARGUED` 在每个固定高区间 $U\ge\varepsilon>0$，中、高两组都满足 $S_g=\ell_g-a_g/(nU)+O_\varepsilon(n^{-2})$，其中 $(\ell_m,a_m)=(4/125,22/125)$，$(\ell_h,a_h)=(1/5,2/5)$。对于渐近均匀的组内高度，位于 $\ell_g-d/n$ 的格线在 $d>a_g$ 时给出阈值 $r_g=a_g/d$。每组在这个高区间至多占相邻两格，其余格线在 $1/n$ 尺度上远离读数。阈值 $r$ 使组内方差下降 $r(1-r)/4$。取零原点时，若中、高两组都出现切分，由 $25\ell_m=4\ell_h$ 与 $nh_n\to\infty$ 必有 $r_m=11r_h/4$。按 $26/64,6/64$ 的组权重最大化方差降幅，得到 $r_h=310/1621$。偶数组的展开度 $1/(1+4\gamma^2)$ 在高区间落入零号格。舍去的低区间质量趋于 $\varepsilon$，最后可令它趋于零。[取到上下界的刻度与有限目录风险](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344638181)
+
+`ARGUED` 允许共同原点移动。取 $K_n=25\lfloor\sqrt n/25\rfloor$，在充分大的 $n$ 上用上述最优 $r_h$ 令 $h_n=(\ell_h-a_h/(nr_h))/K_n$。将原点从零移至 $1/n^2$，中、高两组的极限阈值保持，偶数组又在 $U\to1/2$ 处切分，多得的方差降幅为 $1/32$。这给出了所有已知确定性原点和粗格宽上的最小风险极限。事实上，偶数组若保留一个切分，则沿所取子列，离零最近的格线位于 $c/n^2+o(n^{-2})$，$c>1/4$。当另外两组也切分时，这个位移保持它们的极限阈值比。只有两组切分时，总降幅至多 $58/(64\cdot16)$，三组同时切分可以超过此值。若改在任意给定中心周围独立均匀抽取半宽为 $a_n$ 的原点偏移，且 $na_n\to\infty$，即使同时记录了实际偏移量，风险仍趋于 $1/12$。在高区间，格线落在展开度与其极限原子之间的概率为 $O_\varepsilon((nh_n)^{-1}+(na_n)^{-1})$。[移动原点的锐误差与 $1/n$ 尺度的极限律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7344889876)
+
+`MODEL / ARGUED` 相同的格号频率可以伴随不同的高度联合分布。保持上述调好的格宽，将原点移至 $v/n$ 并隐去 $v$。用上述最优 $r_h$ 记 $v(r)=a_h/r_h-a_h/r$。一种模型固定取 $v(1/2)$，另一种依已知的等权二点分布，在 $v(1/3)$ 与 $v(2/3)$ 之间独立于所抽零点地选取位移。两者的高组在极限下都等概率占两格，另两组各自集中在两种模型共有的一个格号。两个整数格号分布的总变差距离趋于零，其高度恢复风险却分别趋于 $119/1536$ 与 $17/216$。在第二种模型中，一并记录偏移量可把极限风险降至 $5/64$。[给定格号的条件均值与记录偏移量的收益](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7345237780)
+
 ## D.5.11 原生四面体中心的精确满幅读数 {#mirror-ou-ray-native-joint-subgroup}
 
 [原生四面体中心的精确满幅读数](ch03-s04-s01-finite-signed-hopf-grid.md#hopf-ray-ou-ray-native-joint-subgroup)
@@ -396,27 +406,9 @@ $$
 
 [只允许交换两份态和循环三份态时，至少要几种延迟设置才能读全路径权重？](ch03-s04-mirror-clock-resolution.md#reunion-phase-three-clock-two-cycle-settings)
 
-<a id="mirror-smooth-reunion-velocity-triangle"></a>
+- <a id="mirror-smooth-reunion-velocity-triangle"></a> [用有限推力转弯，两只钟仍能在同一事件重逢、钟面相同而陀螺方向不同吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-smooth-reunion-velocity-triangle)
 
-**用有限推力转弯，两只钟仍能在同一事件重逢、钟面相同而陀螺方向不同吗？** `MODEL` 取[速度三角形](#mirror-reunion-ordered-velocity-triangle)的三个单位未来四速度 $T,U,V$。给定固有加速度上限 $A>0$。把每次从 $u$ 到 $v$ 的切换改成一段固有时长 $d$ 的平滑加速。在单位速度双曲面上令 $\eta=\operatorname{arcosh}\langle u,v\rangle$，取光滑递增的 $f:[0,1]\to[0,1]$，$f(0)=0,\ f(1)=1$，所有正阶导数在两端均为零。例如把 $\exp[-1/(z(1-z))]$ 在 $(0,1)$ 上积分并归一化。以 $\sigma=f(\tau/d)$ 指定四速度
-
-$$
-w(\tau)=\frac{\sinh((1-\sigma)\eta)\,u+\sinh(\sigma\eta)\,v}{\sinh\eta}.
-$$
-
-`ARGUED` 这条双曲面测地线的固有加速度大小是 $\eta|f'(\tau/d)|/d$。取 $d\ge\|f'\|_\infty\max\eta/A$ 就能在三段加速中都满足上限。第一只钟按 $T,U,V,T$ 的次序运动，并在 $U,V$ 匀速段分别走固有时 $3h/5,4h/5$。总固有时为 $P=3d+7h/5$。给第二只钟规定四速度 $w_2(\tau)=w_1(P-\tau)$。四速度值本身仍指向未来，两只钟都从静止出发又回到静止。换元给出 $\int_0^P w_2\,d\tau=\int_0^P w_1\,d\tau$，故两钟在同一个时空事件重逢，且都读 $P$。加速段的位移已包含在这个共同端点中。
-
-沿每条速度测地线，费米–沃克输运恰由[两速度平面内的助推](#mirror-reunion-ordered-velocity-triangle)给出。取与 $w$ 正交的标记 $E$，在号差 $(+,-,-)$ 下满足 $\dot E=-\langle\dot w,E\rangle w$。在该平面内取随快度变化的单位切向标记，直接求导即满足此式；垂直于整个平面的标记保持恒定，也满足此式。因此改变加速段的历时或速率曲线，并不改变它的末端标记。两条速度三角形的遍历方向相反，重逢时两根陀螺轴之间的余弦仍为 $1081/1369$，有向正弦仍为 $840/1369$。这里相同的钟时与端点依靠的是四速度历程的逆序；方向读数依靠的是逐段输运的拼接。
-
-<a id="mirror-reunion-steering-time-infimum"></a>
-
-**若每次转弯都有推力上限，完成这次等钟重逢至少要多少固有时？** `MODEL` 在[有限加速度重逢实验](#mirror-smooth-reunion-velocity-triangle)中，两只钟须以相反次序依次访问 $U,V$，始末均静止。在 $U,V$ 上规定的匀速固有时分别为 $3h/5,4h/5$，$h>0$。给定固有加速度上限 $A>0$，允许重逢事件的位置和实验室时刻随所选方案而定。此时两只钟共同读数的锐下界为
-
-$$
-P_{\inf}=\frac{7h}{5}+\frac1A\log\frac{25+\sqrt{481}}2 .
-$$
-
-[推力受限时固有时的锐界](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md)。
+- <a id="mirror-reunion-steering-time-infimum"></a> [若每次转弯都有推力上限，完成这次等钟重逢至少要多少固有时？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-reunion-steering-time-infimum)
 
 <a id="mirror-reunion-path-field-gradient"></a>
 
@@ -776,24 +768,7 @@ $$
 
 - <a id="mirror-arc-rh-biased-window-signed-clock"></a> [首个素数拐点只依赖延迟绝对值。能否用一次相位扫描同时读出钟差的符号？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-rh-biased-window-signed-clock)
 
-<a id="mirror-arc-antipodal-winding-observer-memory"></a>
-
-**观察者只记住绕数除以 $d$ 的余数，[对径绕行实验](#mirror-arc-antipodal-winding-dark-readout)的半通量暗点还能保留多少？** `MODEL` 写 $p_k=h_k/\sum_l h_l$。把 $k\bmod d$ 可逆地写入 $d$ 个正交记忆态，施加 $\alpha=\pi$ 的相位，把绕数寄存器投回初态，最后忽略记忆。此时各余数类内的振幅相加，不同余数类的概率相加。
-
-`ARGUED` 对每个余数类求和，再用有限傅里叶正交性，得到投回概率
-$$
-P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
-=\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
-$$
-所以 $P_1=0$，而只记录奇偶性时，在任意热时间 $s$ 都有 $P_2=1/2$。对任何偶数 $d$，和式含有一个模 $2\pi$ 为零的角，其模方为一，故 $P_d\ge1/d$。当 $s\downarrow0$ 时，两个最短提升 $k=0,-1$ 各占一半，任意 $d\ge2$ 的投回概率均趋于 $1/2$。
-
-当 $s\to\infty$，偶数 $d$ 的极限为 $1/d$，对固定奇数 $d\ge3$ 则有 $P_d\sim(2/d)e^{-s/(2d^2)}$。这是因为高斯泊松求和给出
-$$
-A_s(\alpha)=
-\frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
-{\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
-$$
-奇数 $d\ge3$ 的采样角中恰有两个距最近的 $2\pi$ 倍数为 $\pi/d$，其余距之更远。这里的“观察者记忆”就是与绕数纠缠的正交寄存器，各概率都对应同一个明确指定的最终投影。
+- <a id="mirror-arc-antipodal-winding-observer-memory"></a> [观察者只记住绕数除以 $d$ 的余数，对径绕行实验的半通量暗点还能保留多少？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-antipodal-winding-observer-memory)
 
 - <a id="mirror-arc-high-energy-clock-transport-resolution"></a> [若按搬移钟速值的代价来衡量误差，高能钟的分辨率限制还有多大？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-high-energy-clock-transport-resolution)
 
@@ -827,18 +802,7 @@ $$
 
 - <a id="mirror-arc-all-hurwitz-holonomy-alias-classes"></a> [对同一族自旋联络，把所有原生路径都查一遍，能认证连续空间的平坦性吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-all-hurwitz-holonomy-alias-classes)
 
-<a id="mirror-arc-zero-clock-finite-memory-blocks"></a>
-
-**每次都重新取零点与[整趟共用一个零点](#mirror-arc-shared-zero-clock-clustered-cuts)之间，可以直接按记忆长度标定吗？** `MODEL` 把 $n$ 个小拍分成长度相同的区块，每块有固定的 $m$ 个小拍，$m\mid n$。每块独立抽一次完整谱的零点纵坐标，块内给定它之后，各触发独立。取 $g_n=b/(n\log n)$，每次触发都在同一陪集基底上作正交标记，并忽略记录。观察三陪集空间中全部地址投影成功的分支。
-
-`ARGUED` 若 $S_m$ 是 $2m$ 个公平 $\pm1/2$ 变量之和，则一块至少触发一次的概率是 $p_m=\mathbb E[1-F(g_nS_m)]$。固定 $m$，用完整谱尖点和二项式给出
-$$
-n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
-\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
-$$
-后一式可将二项和按 $S_m$ 正负对称后，把 $j\binom{2m}{m+j}$ 写成两个相邻二项系数之差再求和。整拍中，有触发的区块数趋于均值为 $\kappa_m=cb\binom{2m}{m}4^{-m}$ 的泊松分布，尽管所有触发信号的总均值仍趋于 $cb/2$。
-
-区块内只要存在一次标记，忽略各步 $O(m/n)$ 的门演化后，所有标记合起来都等于一次对角投影 $\mathcal D$，因为 $\mathcal D^2=\mathcal D$。有标记区块的概率是 $O(1/n)$，因此这一近似对单块平均演化的误差为 $O(n^{-2})$，常数可依赖固定的 $m$。未标记区块按长度 $m/n$ 的相干门演化，从而连续观察方程中的强度正好是 $\kappa_m$。先对每个固定 $m$ 作细分极限，再令 $m$ 增加，有 $\kappa_m\sim cb/\sqrt{\pi m}$。同一零点留在观察者时钟中越久，独立起作用的记忆标记就越稀疏。
+- <a id="mirror-arc-zero-clock-finite-memory-blocks"></a> [每次都重新取零点与整趟共用一个零点之间，可以直接按记忆长度标定吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-zero-clock-finite-memory-blocks)
 
 - <a id="mirror-arc-shared-unknown-reference-two-detours"></a> [若原生四方位的零方向没有对准实验室，重复自旋输运中还能读到格点吗？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-shared-unknown-reference-two-detours)
 
@@ -886,51 +850,13 @@ $$
 $$
 因此任意实数 $a,\eta$ 均有绝对误差上界 $M_2\eta^2/10$。在 $a=0$ 处用支配收敛可得该差除以 $\eta^2$ 趋于 $M_2/10$，给出全域常数的锐性。若装置只取一次 $S(a+\eta)$，一般仍有 $S'(a)\eta$ 这一项。同样的扫描可选在 $a=\log2$，但此处上界已经覆盖全部谱贡献。双侧方案使用相对目标大小相等、方向相反的半增益偏移，使两次读数的一阶项相消。在 $a=0$ 处，偶性给出 $S(-\eta)=S(\eta)$，只取其中一次也足够。
 
-<a id="mirror-arc-native-prime-tag-controller"></a>
+- <a id="mirror-arc-native-prime-tag-controller"></a> [同一部确定性的整数机器怎样在半拍显示同一旋子，却接着走不同的门？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-native-prime-tag-controller)
 
-**同一部确定性的整数机器怎样在半拍显示同一旋子，却接着走不同的门？** `MODEL` 取 $G_{l,r}(q)=lq\bar r$，$a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$，记 $U=G_{a,b}, V=G_{a,c}$。从负载 $q=2$ 出发，$U(2)=(1,1,1,-1)$，$V(2)=(0,0,2,0)$。为执行次序增加素数标签 $p$，编码单一整数四元数 $\Psi=pq$。一条标记为 $p\to r$、负载门为 $G$ 的指令，尝试输出 $(r/p)G(\Psi)$，四个坐标均为整数时可执行。把两行一共八条指令放进同一张固定的优先表。
+- <a id="mirror-arc-rational-clock-and-speed-square-match"></a> [走两倍长的正交弧，能否同时匹配固有时和低增益下的首个计时响应？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-rational-clock-and-speed-square-match)
 
-| 初始标签及后续标签 | 按执行顺序作用的负载门 |
-| --- | --- |
-| $3\to5\to7\to11\to29$ | $V,V^{-1},U,U^{-1}$ |
-| $13\to17\to19\to23\to29$ | $U,U^{-1},V,V^{-1}$ |
+- <a id="mirror-arc-length-double-evades-finite-clock-gains"></a> [预先选定有限种速率读数，能否保证区分一次与两次正交的弧长？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-length-double-evades-finite-clock-gains)
 
-`ARGUED` 在每个可达阶段负载的平方范数都是 $4$，指定的门和它的逆都给出整数负载。对一条错误指令，设其分母标签为 $s$。当前标签与 $s$ 是不同奇素数，故 $\Psi$ 模 $s$ 非零。双侧门 $G$ 的矩阵系数以四为公分母，$G$ 在模 $s$ 下可逆，因为其逆门也只有二的幂作分母。该指令自身的分子标签亦与 $s$ 互素。因此错误指令至少留下一个不能被 $s$ 整除的坐标。正确指令恰好唯一，终止标签 $29$ 处无指令可用。
-
-两种输入在半拍均显示负载 $2$，完整寄存器分别为 $14$ 和 $38$，最后都到达 $58$ 并停机。若半拍的完整状态也相等，确定性更新会给出相同的后续负载，但这两条路线的第三步读数不同。因此半拍至少需要两个可区分的控制状态，即一个二元选择。表中在同一程序阶段恰好用了两个标签。比较预算约定为每条成功指令一单位。素数比负责控制，负载部分使用原生双侧门。
-
-<a id="mirror-arc-rational-clock-and-speed-square-match"></a>
-
-**走两倍长的正交弧，能否同时匹配固有时和低增益下的首个计时响应？** `MODEL` 在[同起止事件的球面导轨](#mirror-arc-orthogonal-octant-clock-matching)中取光速为一，选择长度单位使每条正交短弧长 $60$。两条路线均用实验室时间 $T=559$，在下列非负速度上停留表中的时长。绕行在经过中间正交点时沿第二腿继续行进，允许理想转向。
-
-| 实验室速度 $v$ | $0$ | $13/85$ | $4/5$ | $15/17$ |
-| --- | ---: | ---: | ---: | ---: |
-| 直达一条弧 | $484$ | $0$ | $75$ | $0$ |
-| 绕行两条弧 | $0$ | $510$ | $15$ | $34$ |
-
-`ARGUED` 各列固有时速率 $\sqrt{1-v^2}$ 依次为 $1,84/85,3/5,8/17$。按实验室时长加权相加，两条路线的固有时均为 $529$，而路程 $\int v\,dt$ 分别为 $60$ 与 $120$。两条路线还有相同的 $\int v^2dt=48$。设辅助读数 $C(\lambda)=\int\sqrt{1-\lambda v^2}\,dt$，即有 $C(0)=559,\ C'(0)=-24,\ C(1)=529$ 三项完全相合。第四次速度矩 $\int v^4dt$ 在直达与绕行路线分别为 $768/25$ 与 $664032/24565$。因 $C''(0)=-\int v^4dt/4$，两份读数之差在零附近具有非零的二阶项。因此在足够小的正增益上可以用同一设置区分两条路线。所有速度都严格小于光速，全部数值来自有限有理运算。
-
-<a id="mirror-arc-length-double-evades-finite-clock-gains"></a>
-
-**预先选定有限种速率读数，能否保证区分一次与两次正交的弧长？** `MODEL` 在[球面正交弧实验](#mirror-arc-orthogonal-octant-clock-matching)中保持共同的实验室起止时刻。直达路线长 $L$，绕行两腿各长 $L$。允许等待和分段匀速前进，速限为 $0<w<1$。取有限个互异设置 $0<\lambda_1,\ldots,\lambda_m\le1$，$m\ge1$。每个仪器都沿整条路积累 $C_\lambda=\int_0^T\sqrt{1-\lambda v(t)^2}\,dt$。$\lambda=1$ 是这个度规的固有时。其他设置是另行定义的速率探测器。
-
-`ARGUED` 对任何这样的有限设置，都存在共同的 $T$ 和两份速度表，使所有仪器同时读得相等。令 $F_i(v)=1-\sqrt{1-\lambda_i v^2}$。这些函数在 $(0,w)$ 线性独立，因为比较泰勒级数中 $v^2,\ldots,v^{2m}$ 的系数，得到非零对角因子乘以可逆的范德蒙德矩阵。因此可以在 $(0,w)$ 内选定 $m$ 个速度 $r_j$ 使矩阵 $M_{ij}=F_i(r_j)$ 可逆。取很小的 $\varepsilon>0$，小于所有 $r_j$，解 $Mc=-F(\varepsilon)$。所有 $c_j=O(\varepsilon^2)$。构造带符号的实验室时间分布
-$$
-\sigma=\delta_\varepsilon-\delta_0+\sum_{j=1}^m c_j(\delta_{r_j}-\delta_0).
-$$
-总质量为零，且每个 $\int F_i\,d\sigma=0$。正负部分分别有相同总质量 $s$，其速度一阶矩记为 $P,N$。速度 $\varepsilon$ 处有一个完整的正单位原子，所以 $P\ge\varepsilon$。负部分在非零速度处的权重为 $O(\varepsilon^2)$，故 $N=O(\varepsilon^2)$。取 $\varepsilon$ 足够小使 $P>2N$。
-
-给正负两部分各加入公共原子 $z\delta_{r_1}$，其中 $z=(P-2N)/r_1$，再分别除以 $s+z$。两份概率分布仍有完全相同的全部速率读数，平均速度变成 $\bar v_+=2\bar v_->0$。令 $T=L/\bar v_-$，把各原子的权重乘以 $T$ 作为在相应速度所花的时间，就得到直达与绕行的速度表。绕行经过中点时可以切开一个匀速段。这个构造允许实验时长随所选仪器改变。
-
-<a id="mirror-arc-fixed-duration-finite-separator"></a>
-
-**实验时长在选仪器之前已经固定，一组有限读数能否分清单弧与双弧？** `MODEL` 固定[正交弧实验](#mirror-arc-orthogonal-octant-clock-matching)的长度单位 $L>0$、共同实验室时长 $T$ 和速限 $0<w<1$，使 $2L/T\le w$。记 $m=L/T$。令 $\mu$ 为在各非负速度上所花实验室时间的概率分布，等待对应速度零。探测器返回归一化读数 $A_\mu(\lambda)=\int_0^w\sqrt{1-\lambda v^2}\,d\mu(v)$，取 $0<\lambda\le1$。直接走单弧要求平均速度 $m$，沿两条等长弧绕行要求平均速度 $2m$。
-
-`ARGUED` 若两份曲线在一列向零聚集的正设置上相同，解析性使它们在零附近恒等。逐阶求导得到全部偶次速度矩相同，因为 $\sqrt{1-x}$ 的每个正阶泰勒系数均非零。$v^2$ 的分布支撑在紧区间 $[0,w^2]$ 上，多项式一致逼近任意连续函数，故两份分布对 $\sqrt{x}$ 的积分相同，即平均速度相同。
-
-平均速度分别为 $m,2m$ 的两类概率测度在弱收敛拓扑下各自紧致。对它们的任意一对，刚才的论证保证至少一个有理设置 $\lambda\in(0,1]$ 的读数不同。由于每个被积函数有界连续，该设置也能区分这对测度的一个开邻域。对两类测度的乘积取有限子覆盖，即可预先选定有限个有理设置 $\lambda_j$。连续函数 $\max_j|A_\mu(\lambda_j)-A_\nu(\lambda_j)|$ 在这个紧乘积上有正的最小值 $\delta$。若各读数绝对误差均严格小于 $\delta/2$，两种弧长的可能读数仍分离。
-
-这里先给定 $L/T$ 再选仪器。对于[先给定有限仪器再选时长的实验](#mirror-arc-length-double-evades-finite-clock-gains)，时长可以随仪器增长，使每单位实验室时间的弧长差变小。紧致性给出了固定时长下的存在性，具体设置数和噪声余量仍取决于实验参数。
+- <a id="mirror-arc-fixed-duration-finite-separator"></a> [实验时长在选仪器之前已经固定，一组有限读数能否分清单弧与双弧？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-arc-fixed-duration-finite-separator)
 
 <a id="mirror-arc-regional-clocks-radar-and-volume"></a>
 

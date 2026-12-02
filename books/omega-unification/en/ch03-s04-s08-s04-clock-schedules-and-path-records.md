@@ -718,3 +718,107 @@ $$
 \sum_\gamma h(\gamma)=h(i/2)+h(-i/2)+\frac1{2\pi}\int_{\mathbb R}h(t)\bigl[\Re\psi(1/4+it/2)-\log\pi\bigr]\,dt+\frac{\log2}{10\pi\sqrt2},
 $$
 where $\psi=\Gamma'/\Gamma$. The test $h$ is entire and decays as $O((1+|t|)^{-2})$ in every fixed horizontal strip, giving absolute convergence of the zero sum and the integral. The left side is the unnormalized nonnegative spectral reading. The last term is the entire prime-power contribution at this bandwidth. The full reading also contains the pole and gamma terms.
+
+## D.5.20.18 Winding records, zero-clock memory and hidden control {#schedule-winding-and-clock-memory}
+
+<a id="schedule-arc-antipodal-winding-observer-memory"></a>
+
+**If the observer remembers only the winding number modulo $d$, how much of the [antipodal half-flux dark port](#schedule-antipodal-winding-dark-readout) survives?** `MODEL` Write $p_k=h_k/\sum_l h_l$. Reversibly copy $k\bmod d$ to $d$ orthogonal memory states, imprint the phase at $\alpha=\pi$, project the winding register back onto its prepared state, and ignore the memory. Amplitudes add within a residue class, and probabilities add across classes.
+
+`ARGUED` Summing within each class and applying finite Fourier orthogonality gives the return probability
+$$
+P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
+=\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
+$$
+Thus $P_1=0$, while recording parity gives $P_2=1/2$ at every heat time $s$. For any even $d$ the sum contains one angle equal to zero modulo $2\pi$, with squared amplitude one, so $P_d\ge1/d$. As $s\downarrow0$ the two shortest lifts $k=0,-1$ have limiting weights one half each. For every $d\ge2$ the return probability then tends to $1/2$.
+
+As $s\to\infty$, even $d$ gives the limit $1/d$, while for fixed odd $d\ge3$, $P_d\sim(2/d)e^{-s/(2d^2)}$. Indeed, Gaussian Poisson summation gives
+$$
+A_s(\alpha)=
+\frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
+{\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
+$$
+For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the nearest multiple of $2\pi$, and the others are farther away. The specified observer memory is an orthogonal register entangled with the winding label. Each probability refers to the same final projection.
+
+<a id="schedule-arc-zero-clock-finite-memory-blocks"></a>
+
+**Between a fresh zero at each cut and [one zero shared for the entire run](#schedule-shared-zero-clock-clustered-cuts), can the effective observation strength be calibrated from the memory length?** `MODEL` Group the $n$ segments into blocks of a fixed size $m$ dividing $n$. Draw an independent full-spectrum zero ordinate for each block. Conditional on its ordinate, the triggers within a block are independent. Use $g_n=b/(n\log n)$ and make the same orthogonal coset mark on every trigger, ignoring its record. Observe the accepted address-projection branch on the three-coset space.
+
+`ARGUED` For $S_m$ a sum of $2m$ fair steps of size $\pm1/2$, the probability of at least one trigger in a block is $p_m=\mathbb E[1-F(g_n S_m)]$. At fixed $m$, the full-spectrum cusp and binomial law give
+$$
+n p_m\longrightarrow cb\,\mathbb E|S_m|,\qquad
+\mathbb E|S_m|=m\binom{2m}{m}4^{-m}.
+$$
+For the second identity use symmetry of the binomial sum, express $j\binom{2m}{m+j}$ as a scaled difference of neighboring binomial coefficients, and telescope. The number of activated blocks in a full tick tends to a Poisson law of mean $\kappa_m=cb\binom{2m}{m}4^{-m}$, even as the mean number of all trigger signals tends to $cb/2$.
+
+Within an activated block, dropping the $O(m/n)$ gate evolution leaves just one dephasing operation $\mathcal D$, since $\mathcal D^2=\mathcal D$. Activation has probability $O(1/n)$, making the resulting error in the mean block operation $O(n^{-2})$ with constants depending on fixed $m$. Unmarked blocks apply the coherent gate for time $m/n$, so the continuous monitoring equation has strength precisely $\kappa_m$. Taking the subdivision limit for each fixed $m$ first, then increasing $m$, gives $\kappa_m\sim cb/\sqrt{\pi m}$. Longer persistence of the clock ordinate makes independently effective marks less frequent.
+
+<a id="schedule-arc-native-prime-tag-controller"></a>
+
+**How can one deterministic integer machine display the same rotor at the midpoint and still follow two different gate orders?** `MODEL` Use $G_{l,r}(q)=lq\bar r$ with $a=(1+i+j+k)/2,\ b=(1-i+j+k)/2,\ c=(1-i-j+k)/2$, and write $U=G_{a,b}, V=G_{a,c}$. From payload $q=2$ the outgoing states are $U(2)=(1,1,1,-1)$ and $V(2)=(0,0,2,0)$. Add a prime control tag $p$ and encode the single integer quaternion $\Psi=pq$. An instruction with tag transition $p\to r$ and payload gate $G$ proposes $(r/p)G(\Psi)$ and fires when all four output coordinates are integral. Place the eight instructions of both rows in one fixed priority list.
+
+| Initial and subsequent tags | Payload gates in chronological order |
+| --- | --- |
+| $3\to5\to7\to11\to29$ | $V,V^{-1},U,U^{-1}$ |
+| $13\to17\to19\to23\to29$ | $U,U^{-1},V,V^{-1}$ |
+
+`ARGUED` Every reachable payload has squared norm $4$, and each designated gate or inverse yields an integer payload. For any wrong instruction let $s$ be its denominator tag. The current tag and $s$ are distinct odd primes, so $\Psi$ is nonzero modulo $s$. The bilateral matrix $G$ has common denominator four and is invertible modulo $s$ because its inverse also has a power-of-two denominator. The wrong instruction's numerator tag is coprime to $s$. Hence at least one coordinate fails divisibility by $s$. Each nonterminal stage has exactly one enabled instruction, and tag $29$ enables none.
+
+Both inputs display payload $2$ at the midpoint. Their full registers there are $14$ and $38$, respectively. Both halt at $58$. If the complete midpoint states agreed, deterministic updates would give identical later payloads, yet the third-step readings differ for the two orders. At that stage the controller therefore needs at least two distinguishable states, or one binary choice. The table uses exactly two tags at that stage. The comparison budget assigns one unit per successful instruction. Prime ratios implement control and the payload uses the native bilateral gates.
+
+## D.5.20.19 Matching proper time and speed budgets with finite clock readings {#schedule-matching-clock-rates-and-speeds}
+
+<a id="schedule-smooth-reunion-velocity-triangle"></a>
+
+**Can two clocks still reunite with equal readings and different gyroscope directions under bounded acceleration?** `MODEL` Use the three future unit four-velocities $T,U,V$ of the [velocity triangle](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-reunion-ordered-velocity-triangle). Fix a proper-acceleration cap $A>0$. Replace each change from $u$ to $v$ by a smooth interval of proper duration $d$. On the unit velocity hyperboloid put $\eta=\operatorname{arcosh}\langle u,v\rangle$. Choose a smooth increasing $f:[0,1]\to[0,1]$ with $f(0)=0,\ f(1)=1$ and all positive-order derivatives zero at the endpoints. Integrating $\exp[-1/(z(1-z))]$ on $(0,1)$ and normalizing gives one example. Set $\sigma=f(\tau/d)$ and prescribe the four-velocity
+
+$$
+w(\tau)=\frac{\sinh((1-\sigma)\eta)\,u+\sinh(\sigma\eta)\,v}{\sinh\eta}.
+$$
+
+`ARGUED` Along this velocity geodesic the proper acceleration magnitude is $\eta|f'(\tau/d)|/d$. Taking $d\ge\|f'\|_\infty\max\eta/A$ enforces the cap on all three ramps. The first clock visits $T,U,V,T$ with inertial dwells of proper durations $3h/5,4h/5$ at $U,V$. Its total proper time is $P=3d+7h/5$. Prescribe $w_2(\tau)=w_1(P-\tau)$ for the second clock. All velocities remain future directed, and both clocks start and finish at rest. Substitution gives $\int_0^P w_2\,d\tau=\int_0^P w_1\,d\tau$. The clocks reunite at one spacetime event and both read $P$. The common endpoint includes the displacement during the ramps.
+
+Along each velocity geodesic Fermi–Walker transport is exactly the [boost in the plane of the two velocities](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-reunion-ordered-velocity-triangle). A rest mark $E$ orthogonal to $w$ satisfies $\dot E=-\langle\dot w,E\rangle w$ in signature $(+,-,-)$. The unit tangent mark in the boost plane satisfies this equation by differentiation in rapidity. A mark normal to the entire plane stays fixed and also satisfies it. Thus changing the ramp duration or speed profile preserves the endpoint action on the marks. The velocity triangles have opposite orientations. At reunion the gyroscopes still have angle cosine $1081/1369$ and oriented sine $840/1369$. Reversing the velocity schedule gives equal elapsed times and the common endpoint. Composing the segment transports gives the direction reading.
+
+<a id="schedule-reunion-steering-time-infimum"></a>
+
+**With a thrust bound on every turn, how much proper time does the equal-clock reunion require?** `MODEL` In the [bounded-acceleration reunion](#schedule-smooth-reunion-velocity-triangle), the two clocks must visit $U,V$ in opposite orders, starting and ending at rest. At $U,V$ impose inertial dwells of proper durations $3h/5,4h/5$, with $h>0$. Fix a proper-acceleration cap $A>0$ and allow the location and laboratory time of reunion to depend on the schedule. The sharp lower bound for the common clock reading is
+
+$$
+P_{\inf}=\frac{7h}{5}+\frac1A\log\frac{25+\sqrt{481}}2 .
+$$
+
+[Sharp proper-time bound at bounded thrust](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md).
+
+<a id="schedule-arc-rational-clock-and-speed-square-match"></a>
+
+**Can a route twice as long match both the proper time and the first clock response at weak gain?** `MODEL` Use the [spherical guides with common endpoint events](#schedule-orthogonal-octant-clock-matching) with light speed one. Choose length units so that each orthogonal short arc has length $60$. Both schedules have laboratory duration $T=559$. The entries below give the laboratory time spent at each nonnegative speed. At the intermediate orthogonal vertex the detour continues along its second leg, allowing an ideal turn.
+
+| Laboratory speed $v$ | $0$ | $13/85$ | $4/5$ | $15/17$ |
+| --- | ---: | ---: | ---: | ---: |
+| Direct, one arc | $484$ | $0$ | $75$ | $0$ |
+| Detour, two arcs | $0$ | $510$ | $15$ | $34$ |
+
+`ARGUED` The proper-time rates $\sqrt{1-v^2}$ in these columns are $1,84/85,3/5,8/17$. Weighting by laboratory duration gives proper time $529$ on both routes, while their travel distances $\int v\,dt$ are $60$ and $120$. They also share $\int v^2dt=48$. For the auxiliary reading $C(\lambda)=\int\sqrt{1-\lambda v^2}\,dt$ this gives the exact matches $C(0)=559,\ C'(0)=-24,\ C(1)=529$. The fourth speed moments $\int v^4dt$ for the direct and detour routes are $768/25$ and $664032/24565$, respectively. Since $C''(0)=-\int v^4dt/4$, their difference has a nonzero second-order term near zero. A common sufficiently small positive gain therefore separates these particular routes. All segments are strictly timelike and the table is verified by finite rational arithmetic.
+
+<a id="schedule-arc-length-double-evades-finite-clock-gains"></a>
+
+**Can a predetermined finite collection of rate readings always distinguish the lengths of one and two orthogonal arcs?** `MODEL` Use the [spherical orthogonal-arc experiment](#schedule-orthogonal-octant-clock-matching) with common laboratory start and end times. The direct route has length $L$ and the detour has two legs of length $L$ each. Allow waits and piecewise constant forward speeds under the cap $0<w<1$. Choose finitely many distinct settings $0<\lambda_1,\ldots,\lambda_m\le1$, $m\ge1$. Each instrument integrates $C_\lambda=\int_0^T\sqrt{1-\lambda v(t)^2}\,dt$ over the route. The setting $\lambda=1$ measures proper time in this metric. The other settings define auxiliary speed-sensitive readings.
+
+`ARGUED` For any such settings there exist a common duration $T$ and two speed schedules that match all the readings. Put $F_i(v)=1-\sqrt{1-\lambda_i v^2}$. These functions are linearly independent on $(0,w)$. Comparing the Taylor coefficients of $v^2,\ldots,v^{2m}$ gives a Vandermonde system with nonzero diagonal factors. Thus there are $m$ fixed speeds $r_j$ in $(0,w)$ making $M_{ij}=F_i(r_j)$ invertible. Take a small $\varepsilon>0$ below all the $r_j$ and solve $Mc=-F(\varepsilon)$. Every $c_j=O(\varepsilon^2)$. Form the signed distribution of laboratory time
+$$
+\sigma=\delta_\varepsilon-\delta_0+\sum_{j=1}^m c_j(\delta_{r_j}-\delta_0).
+$$
+It has total mass zero and $\int F_i\,d\sigma=0$ for every setting. Its positive and negative parts have the same mass $s$. Denote their unnormalized first speed moments by $P,N$, respectively. The full unit atom at $\varepsilon$ gives $P\ge\varepsilon$. All negative-part masses away from zero are $O(\varepsilon^2)$, so $N=O(\varepsilon^2)$. Take $\varepsilon$ small enough that $P>2N$.
+
+Add the same atom $z\delta_{r_1}$ to each part with $z=(P-2N)/r_1$ and divide each by $s+z$. The two probability distributions still agree on every rate reading, and their mean speeds satisfy $\bar v_+=2\bar v_->0$. Set $T=L/\bar v_-$ and spend the indicated fraction of $T$ at each speed. This realizes the direct and detour schedules. A constant-speed segment can be split where the detour passes its intermediate vertex. The construction allows the laboratory duration to depend on the chosen instruments.
+
+<a id="schedule-arc-fixed-duration-finite-separator"></a>
+
+**If the duration is fixed before the instruments are chosen, can finitely many readings distinguish one arc from two?** `MODEL` Fix the [orthogonal-arc experiment](#schedule-orthogonal-octant-clock-matching) with $L>0$, common laboratory duration $T$ and cap $0<w<1$, assuming $2L/T\le w$. Put $m=L/T$. Let $\mu$ be the probability distribution of laboratory time over nonnegative speeds, with waiting represented by speed zero. At $0<\lambda\le1$ the instrument returns the normalized reading $A_\mu(\lambda)=\int_0^w\sqrt{1-\lambda v^2}\,d\mu(v)$. The direct route requires mean speed $m$, while the two-leg detour requires $2m$.
+
+`ARGUED` If two curves agree on a sequence of positive settings accumulating at zero, analyticity makes them identical near zero. Successive derivatives give all even speed moments because every positive-order Taylor coefficient of $\sqrt{1-x}$ is nonzero. The law of $v^2$ is supported on the compact interval $[0,w^2]$, where polynomials approximate continuous functions uniformly. Thus the two laws give the same integral of $\sqrt{x}$ and the same mean speed.
+
+The classes of probability measures with means $m$ and $2m$ are each compact for weak convergence. For every pair from the two classes the preceding argument gives a rational setting $\lambda\in(0,1]$ with different readings. Each integrand is bounded and continuous, so the same setting distinguishes the pair throughout an open neighborhood. A finite subcover of the product supplies finitely many rational settings $\lambda_j$ that can be chosen in advance. The continuous function $\max_j|A_\mu(\lambda_j)-A_\nu(\lambda_j)|$ has a positive minimum $\delta$ on that compact product. Absolute errors strictly below $\delta/2$ per reading leave the two possible sets of readings disjoint.
+
+Here $L/T$ is specified before the instruments. In the [experiment prescribing the instruments first](#schedule-arc-length-double-evades-finite-clock-gains), the duration may grow with that choice and the length difference per unit laboratory time may shrink. Compactness gives existence at fixed duration. The settings and noise margin depend on the experimental parameters.
