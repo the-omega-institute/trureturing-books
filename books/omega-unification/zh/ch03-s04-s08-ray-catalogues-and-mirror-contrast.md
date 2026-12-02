@@ -1015,6 +1015,17 @@ $$
 
 令 $A=1-\cos\alpha,\ B=\sin\alpha$。由[带轴标号的记忆读数](#mirror-pole-marker-random-axis-disclosure)，固定 $h$ 的迹距离为 $\sqrt{1-\kappa^2}[A P_i+B P_j(|h_j|+|h_k|)]/2$。最坏方位使括号中的绝对值之和为一。增加拍数会在 $B>2A$ 时提高最坏迹距离，在 $B<2A$ 时降低它。恰好 $\tan(\alpha/2)=1/2$ 时，$(\cos\alpha,\sin\alpha)=(3/5,4/5)$，每一拍数的最坏迹距离都等于 $\sqrt{1-\kappa^2}/5$。若有向轴标号全部丢弃且仪器保持原来的正负记忆标号，任意 $m\ge1$ 时，正负对称使两路径给出相同的记忆混合。
 
+<a id="mirror-pole-hexagram-minimum-axis-labels"></a>
+
+**[六十四卦产生的观测轴](#mirror-pole-marking-hexagram-hours)有六个带符号的结果，能否把日志压缩成更少的标号？** `MODEL` 取至少一拍，每个 $n\in\{\pm i,\pm j,\pm k\}$ 的概率 $\mu_n$ 均为正。限定为经典日志的确定性压缩，只改变轴标号，不改变已制备的记忆。设 $0\le\kappa<1$，$0<\alpha<\pi/2$，$A=1-\cos\alpha,\ B=\sin\alpha$。若把若干轴归进同一个日志类 $b$，则给定 $h$ 时，可取得的记忆迹距离是
+$$
+\frac{\sqrt{1-\kappa^2}}2\sum_b\left|\sum_{n\in b}\mu_n\,n\cdot(Ai+Bh)\right|.
+$$
+
+`ARGUED` 要在事先未知的每个 $h$ 上保留六种标号的全部分辨力，须在每个类中都使绝对值的三角不等式取等。六个带符号项分别正比于 $\pm A,\ \pm B h_j,\ \pm B h_k$。任取其中两种不同标号，总能找到某个单位方位 $h$ 使它们严格异号。因此只要合并任意两种标号，某个方位的分辨力便会损失。全方位保真所需的最少日志类数是六。
+
+若在压缩前已获知本次 $h$，只需保存一位：按 $n\cdot(Ai+Bh)$ 的正负归类，零项任意分配，即可在这个 $h$ 上取等。若一个轴标号也不保留，两种记忆混合由正负对称完全一致。六个标号与一位日志对应两种不同的披露时序。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
