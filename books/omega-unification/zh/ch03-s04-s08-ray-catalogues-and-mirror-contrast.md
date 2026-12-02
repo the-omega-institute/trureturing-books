@@ -878,6 +878,18 @@ $$
 
 比较两界可用 $g(y)=\operatorname{sinc}^2(\sqrt y)=2\int_0^1(1-v)\cos(2v\sqrt y)\,dv$。在 $0\le y\le(\pi K/n)^2$ 上，余弦项关于 $y$ 的二阶导数在内点与 $\sin z-z\cos z$ 同号，其中 $z=2v\sqrt y\in[0,\pi]$，该量从零开始且导数为 $z\sin z\ge0$。故 $g$ 凸，其值在端点连线下方。取 $y=(\pi k/n)^2$ 并对全部频率平均，得到 $\sum s_k^2/n\le1-(1-q)(K+1)/(3K)\le(2+q)/3<2q$；最后一步用 $q>4/\pi^2>2/5$。因此改变多列或增大整数差均不能缩短距离。原始读数误差小于 $d_1/2$ 时真实路线唯一，在等号处取最近两条路线的中点就产生歧义。
 
+<a id="mirror-four-leg-linear-lapse-clock"></a>
+
+**若实验室各处的静止钟率不同，原来的四段换序还给出相同固有时吗？** `MODEL` 在[四段重逢实验](#mirror-reunion-path-field-gradient)上用静态度规 $d\tau^2=N(x)^2dt^2-dx^2-dy^2$，取 $c=1$，并令 $N(x)=1+gx>0$ 于整个装置。固定每种移动的坐标速度曲线和坐标历时，使每一段均为类时。$XYYX$ 与 $YXXY$ 仍在同一个时空事件重逢，并各横穿两个水平列区间一次。水平贡献因时空度规与 $y,t$ 无关而逐列相等。两条竖直步的放置不同，第一条路线的两步都在 $x=a$，第二条分别在 $x=0,2a$。
+
+`ARGUED` 令一段竖直运动的坐标速度为 $v(t)$，历时 $h$，写 $W(N)=\int_0^h\sqrt{N^2-v(t)^2}\,dt$。第一只钟减第二只钟的读数为 $\Delta\tau=2W(1+ga)-W(1)-W(1+2ga)$。若竖直段实际发生位移且 $ga\ne0$，则 $W''(N)=-\int_0^h v(t)^2/(N^2-v(t)^2)^{3/2}\,dt<0$，所以 $\Delta\tau>0$。在零梯度附近展开得到
+
+$$
+\Delta\tau=(ga)^2\int_0^h\frac{v(t)^2}{(1-v(t)^2)^{3/2}}\,dt+O((ga)^3).
+$$
+
+例如在理想瞬时启停而途中 $v=3/5$ 的方案中，二次项系数为 $45h/64$。这里的一阶项相消依靠两条路线的竖直段平均位置相同。即使时空平直，也能实现此计时实验：当 $g\ne0$ 时取惯性坐标 $T=(x+1/g)\sinh(gt),\ \xi=(x+1/g)\cosh(gt)-1/g$，原度规就化为 $dT^2-d\xi^2-dy^2$。实验改变了静止观察者及其控制的世界线。单凭这项重逢钟差不能确定时空曲率。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
