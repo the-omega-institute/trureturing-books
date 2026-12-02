@@ -79,6 +79,22 @@ $$
 $$
 The area of the triangular window gives the curvature term $h$. The sum of the magnitudes of the three sample coefficients gives $4\epsilon$. Each address comes from one state triple, so these probabilities give the joint table of the preparation. The bound uses readings from the same preparation across all windows and includes background subtraction in $\epsilon$.
 
+<a id="jump-clock-three-leg-minimal-mean-readouts"></a>
+
+**How many population means are needed when the margins are known?** `MODEL` Keep the durations in the ratio $2:4:13$ and use the first-prime response above. All three margins of the same joint preparation are known to be uniform. The legs share one ordinate independent of the preparation, and each population mean has its background subtracted.
+
+`ARGUED` At least 54 means are needed, even when each setting can depend on earlier exact readings. Follow a deterministic protocol using at most 53 readings on the uniform joint table. Its linear observations along this path, together with total mass and nine independent marginal constraints, give at most 63 equations. Choose a nonzero direction in their joint kernel and scale it down before adding it to the uniform table. The second table is still legal. When the two tables have the same previous readings, the protocol chooses the same next time, so all readings and any deterministic stopping decision coincide. [Exact adaptive observation statement](https://github.com/the-omega-institute/trureturing/issues/38545)
+
+There are 54 fixed settings with a uniform error bound. Order the jump times $t_i=L/s_i$ increasingly and set $d=1/9000$ and $t_{65}=t_{64}+d$. The minimum rate gap $1/9728$ gives an adjacent jump gap greater than $d$. The rates lie in $(37/50,19/25)$ and span at most $12/1024$, so $L<t_1<t_{65}<1<\log3$ and $t_{65}-t_1<1/50$. Use $t_2,\ldots,t_{65}$ as the full candidate set, with $F(t_1)=0$ known.
+
+Write $B$ for the linear map giving these 64 means. Let $P$ take the right secant slope at each $t_i$ minus the left secant slope, then divide by $Js_i$. Use the known zero left slope at $t_1$. For the linear hinges $s_k(t-t_k)_+$ this recovers each cell probability exactly. The difference between the actual kernel and its hinge is twice continuously differentiable, with curvature at most $(19/25)^2/49<1/50$, since $\sinh x\le xe^x\le x/(1-x)$ for $0\le x\le1/50$. The mean value theorem bounds the absolute row sums of $PB-I$ by $64(1/50)^2/(37/50)<1/20$.
+
+Let $V$ be the space of perturbations preserving the margins. Choose a base cell. The nine other cells on the three coordinate axes are determined by the nonbase margin constraints. Total mass determines the base cell, leaving $\dim V=54$. The restriction $B|_V$ is injective. In any basis of $V$, select the 54 rows with the largest absolute determinant. Every omitted row is a linear combination of these rows with coefficients of absolute value at most one, since replacing a selected row by an omitted row otherwise increases the absolute determinant. If each selected mean has error at most $\epsilon$, solve the square system in the affine space of tables with the prescribed margins. Each cell of the result is within
+$$
+\frac{20}{19}\frac{4\cdot54}{J(37/50)d}\epsilon\le10^7\epsilon
+$$
+of the true probability. The count of 54 refers to population-mean settings. The affine decoder may return signed entries. The maximum-determinant criterion defines the settings, while the computational cost of choosing them and the number of trials needed to estimate the means remain separate questions. [Maximum-volume row selection](https://doi.org/10.1016/s0024-3795(96)00301-1) · [Written proof and error calculation](https://github.com/the-omega-institute/trureturing-books/issues/6059#issuecomment-7353116294)
+
 <a id="jump-native-clock-crossing-bound"></a>
 
 **When the prime responses of the single gate and the two-step gate nearly agree, how often can a fast clock switch to a slow one at the junction?** `MODEL` Use the [passive clock on the Dazhuang gate](#jump-native-two-gate-clock-coupling). Allow any joint law for two rates in $[0,1]$, with both marginals equal to the single-gate law. Share a zero independent of the full pair and use the unnormalized width-one trace. Measure the calibrated prime-$2$ contributions at $L<t<\log3$, where $L=\log2$. Let $d$ be the single-gate contribution minus the two-step contribution, divided by $J=L/\sqrt2$, and put $q=L/t$. For a pair of rates $(x,y)$ the difference is
