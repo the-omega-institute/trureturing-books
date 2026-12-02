@@ -58,7 +58,7 @@ $$
 
 The full-spectrum click probability per record is asymptotic to $16A\log H/H^4$. In a fixed band the quadratic cosine term gives $Vd_H^2/4$. For single-record probability $p$, the chance of missing every click in $M$ records is $(1-p)^M$. Resolving these routes depends on the spectrum the observer can prepare and the number of independent records.
 
-`MODEL` The Pell-family calculation uses an independent preparation for each record. In a different equal-leg experiment on the octant, a block of $d$ trials shares one preparation, and the detector counts clicks. Compare the direct arc $i\to k$ with the broken route $i\to j\to k$ using one fixed unit direction for both the input and detector axes. At each trial draw a fresh right rotation $B$ and relative gate $Q$ independently of the height and the other trials. Take $B$ uniform on the twelve tetrahedral rotations and independently choose $Q$ as a half-turn about $y$ or $z$ with probabilities $2/3$ and $1/3$. The left rotation is $BQ$. Set $h=\log(65/64)$. Under [the classical RH input](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh), draw a signed nontrivial zero ordinate with probability proportional to its analytic multiplicity times $2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. The block shares $V=(1-\cos(\gamma\log 3))/2$. Set $s=2V-1$ and use the co-mounted detector model with conditional mean operators $M_D=\operatorname{diag}(-1,s,-s)$ and $M_B=\operatorname{diag}(s,-1,-s)$. For a fixed common unit axis $w$, the click probability is one half plus half the reading $w^{\mathsf T}BQM B^{\mathsf T}w$. Uniform tetrahedral conjugation averages the reading to $\operatorname{tr}(QM)/3$. Averaging over $Q$ then gives the conditional direct and broken click probabilities $p_\pm(V)=(5\pm2V)/9$. An integer preparation also draws once per block, sampling an integer point $x^2+y^2=R^2$ with arbitrary fixed probability weights on one positive integer radius. Set $V=y^2/R^2$ and use the same Bernoulli response functions. [Common detector axis and gate distribution](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
+`MODEL` The Pell-family calculation uses an independent preparation for each record. In a different equal-leg experiment on the octant, a block of $d$ trials shares one preparation, and the detector counts clicks. Compare the direct arc $i\to k$ with the broken route $i\to j\to k$ using one fixed unit direction for both the input and detector axes. At each trial draw a fresh right rotation $B$ and relative gate $Q$ independently of the height and the other trials. Take $B$ uniform on the twelve tetrahedral rotations and independently choose $Q$ as a half-turn about $y$ or $z$ with probabilities $2/3$ and $1/3$. The left rotation is $BQ$. Set $h=\log(65/64)$. The [critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis) gives each nontrivial zero the form $1/2+i\gamma$. Draw a signed ordinate with probability proportional to its analytic multiplicity times $2(\cosh h-\cos(h\gamma))/(1+\gamma^2)$. The block shares $V=(1-\cos(\gamma\log 3))/2$. Set $s=2V-1$ and use the co-mounted detector model with conditional mean operators $M_D=\operatorname{diag}(-1,s,-s)$ and $M_B=\operatorname{diag}(s,-1,-s)$. For a fixed common unit axis $w$, the click probability is one half plus half the reading $w^{\mathsf T}BQM B^{\mathsf T}w$. Uniform tetrahedral conjugation averages the reading to $\operatorname{tr}(QM)/3$. Averaging over $Q$ then gives the conditional direct and broken click probabilities $p_\pm(V)=(5\pm2V)/9$. An integer preparation also draws once per block, sampling an integer point $x^2+y^2=R^2$ with arbitrary fixed probability weights on one positive integer radius. Set $V=y^2/R^2$ and use the same Bernoulli response functions. [Common detector axis and gate distribution](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7291281377)
 
 `ARGUED` Write $C$ for the number of clicks in the $d$ trials and $(n)_k=n(n-1)\cdots(n-k+1)$. Conditional independence gives $\mathbb E[(C)_k]/(d)_k=\mathbb E[p_\pm(V)^k]$ for $1\le k\le d$. The factorial moments determine a count law supported on $0,\ldots,d$, and both affine click functions have nonzero slope. An integer preparation weighted for this fixed population therefore matches all count probabilities on one route exactly when the two laws of $V$ agree through degree $d$. The same weights then work on the other route.
 
@@ -149,6 +149,28 @@ In the order direct, two-leg, relative, a $1$ marks the existence of a rational 
 `ARGUED` If the product of the half-angle tangents is a rational square, write $st=(a/b)^2$ with coprime positive integers $a,b$. A rational unit lift of the relative rotation would make $Q=1/R$ a rational square, so $b^4Q=a^4+b^4$ would have a rational square root. A rational square root of an integer is an integer, which contradicts Fermat's theorem on sums of two fourth powers. For equal legs, $s=t$, so the folded rotation has $F=(1+s^2)^{-2}$, a rational square, while $R$ is nonsquare. Since $F=DR$, $D$ is also nonsquare. Thus every strictly acute equal-leg sample with rational half-angle tangent has a rational unit lift only for the folded rotation, giving pattern `010`.
 
 The endpoint inner product $K=2R-1$ for the same unit tangent probe transported along the two routes cannot distinguish all lift patterns. Take $(s,t)=(1/4,1/4)$ and $(1/2,1/8)$. Both have $st=1/16$, giving $R=256/257$ and $K=255/257$. Substitution gives $(D,F)=(257/289,256/289)$ and $(257/325,256/325)$, respectively. The latter two fractions are reduced and their denominator $325$ is nonsquare, so the second sample has pattern `000`. [Proof of the equal-leg classification and equal-reading counterexample](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7312482137)
+
+### Recovering orthogonality from four endpoint overlaps {#ou-four-overlap-tangent-comparison}
+
+Take short geodesic legs on the unit sphere $S^3$. Write $\alpha_i\in(0,\pi/2)$ for the $i$th length, $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$, and $F_{pq}=\langle q_{p-1},q_q\rangle$ for the signed real endpoint overlap across legs $p$ through $q$. An empty interval has overlap one. The incoming tangent $v_p=(c_pq_p-q_{p-1})/s_p$ and the outgoing tangent $w_q=(q_q-c_qq_{q-1})/s_q$ are compared in the common ambient $\mathbb R^4$.
+
+**Calculation.** Expanding the inner product of these tangents gives
+
+$$
+-s_ps_q\langle v_p,w_q\rangle=F_{pq}-c_pF_{p+1,q}-c_qF_{p,q-1}+c_pc_qF_{p+1,q-1}.
+$$
+
+The cosine products give zero in the same four-term expression. Substituting in order of increasing interval length shows that every endpoint overlap equals its product of leg cosines exactly when all these tangent readings vanish for $p<q$. If the total route is shorter than $\pi/2$, the direct overlaps are positive. The condition then gives equality of the direct and segmented unit logarithmic clock $T(P)=-\log P$ on each interval.
+
+For adjacent legs the formula reduces to $F_{p,p+1}-c_pc_{p+1}=-s_ps_{p+1}\langle v_p,w_{p+1}\rangle$, the right-angle test at one join. If both local turns of a three-leg route are right, $\langle v_1,w_3\rangle$ remains to be tested. Write $u_i$ for the directions transported back along the prefix to the same initial frame. The second leg's rotation fixes $u_3$, so the third defect is exactly $-s_1s_3\,u_1\cdot u_3$. For two legs each of length $\pi/3$, tangent products $0$ and $2/3$ give signed direct overlaps $+1/4$ and $-1/4$. The routes have the same absolute overlap and projective clock. Distinguishing the tangent products requires a sign reference.
+
+These formulas quantify the precision of the test. Suppose the leg lengths are calibrated and each endpoint overlap used in a reading may independently err by up to $\delta$. If all four entries carry error, the worst error of the recovered tangent product is
+
+$$
+\frac{(1+c_p)(1+c_q)}{s_ps_q}\,\delta .
+$$
+
+The bound is attained by aligning the signs of the errors with the four coefficients. Drop the contributions of calibrated adjacent overlaps and empty intervals. Two legs give the factor $1/(s_ps_q)$, three give $(1+c_p+c_q)/(s_ps_q)$, and four or more give the displayed factor. When classical RH is the input for actual zeros and height $\gamma_i>0$ supplies the Cayley leg angle $\alpha_i=2\arctan(1/(2\gamma_i))$, the three factors are asymptotic to $1$, $3$, and $4$ times $\gamma_p\gamma_q$, respectively, as both endpoint heights grow. If the perturbed overlaps must themselves come from a second route, its Gram matrix imposes further constraints on the feasible errors.
 
 ## Repeating and reordering loops at fixed elapsed time {#ou-native-repeated-corner-orders}
 
@@ -496,6 +518,19 @@ $$
 $$
 
 Every native gate is an isometry of the spinor sphere, so the preparation cap reaches an endpoint cap of radius $\alpha$. Rotating the endpoint about an axis perpendicular to the needle can turn the needle by $2\alpha$ along any chosen great circle for a spinor displacement of $\alpha$ within the range up to the antipode. Varying the displacement fills the cap. Analyzer and readout errors can extend it along the same great circle. The possible records for each gate thus fill the cap of radius $\min(\pi,2\alpha+\beta+\eta)$ around its nominal direction. At the stated threshold the great-circle midpoint of a closest pair is attainable for both. This decoding experiment assumes an input action from the specified single-gate dictionary. The intermediate path and its timing require their own observations even after the address has been identified.
+
+<a id="native-pulse-allocation-quadratures"></a>
+
+**Can the Dazhuang gate reveal the phase applied on each leg when the scalar total is the same?** `MODEL` Take the native gate $G(q)=a q\bar b$ at address $210$, with $b=(1+i-j-k)/2$. On every unit spinor $q$, $G^2(q)$ agrees with the single gate at address $143$. Write a right clock pulse as $E(s)=\exp(is)$, where $s$ is the quaternion exponent angle. Keep the total phase $\Theta$ fixed within a record, applying $\alpha$ after the first gate and $\Theta-\alpha$ after the second. Prepare a reference arm at the same input and total, applying $s,\Theta-s$ respectively with calibrated signed pulses. For each setting, repeated preparations estimate the signed spinor comparison $\kappa=(1+p\cdot q')/2$. A detector accumulating only scalar phases reads $\exp(i\Theta)$ for every allocation.
+
+`ARGUED` Set $n=bi\bar b=-j$. Removing the common left factor $G^2(q)$ gives the test and reference outputs $U(\alpha)$ and $U(s)$, where
+$$
+U(z)=\exp(nz)\exp(i(\Theta-z)),\qquad
+U(\alpha)\cdot U(s)=\cos^2(\alpha-s).
+$$
+The four unit quaternions $1,i,n,ni$ are mutually orthogonal, so the two factors each contribute a cosine. All phase after the last gate, equal pulses after each gate, and all phase between the gates correspond to $s=0,\Theta/2,\Theta$. The first and last allocations have inner product $\cos^2\Theta$, and each has inner product $\cos^2(\Theta/2)$ with the equal split.
+
+The two reference settings $s=0$ and $s=\pi/4$ yield $4\kappa_0-3=\cos(2\alpha)$ and $4\kappa_{\pi/4}-3=\sin(2\alpha)$. These determine $\alpha\bmod\pi$ and hence the corresponding class of the second pulse from the known total. Adding $\pi$ to $\alpha$ and subtracting it from the second pulse changes the sign of both exponential factors, preserving even the full signed spinor. `CERT` At $\Theta=\pi$, the splits $\alpha=\pi/6$ and $5\pi/6$ both have inner product $3/4$ with the endpoint-only reference. The second reference gives $4\kappa_{\pi/4}-3=+\sqrt3/2$ and $-\sqrt3/2$ respectively. When $\alpha$ is drawn anew per record, the two averaged settings yield the real and imaginary parts of $\mathbb E e^{2i\alpha}$. If $\alpha=g\gamma t$ and both signs of the ordinate have equal weight, the sine mean vanishes. A reference pulse of fixed sign distinguishes the two directions on records conditioned on the ordinate or prepared at a fixed ordinate.
 
 When both routes reach the same projective endpoint, a reading taken in transit can still reveal the turn. [Shutter error and the chord for each probe axis](appendix-a-native-gate-calibration-and-clocks.md#ou-native-path-shutter-corner-probe).
 
@@ -851,56 +886,17 @@ The adjoint of the spin-two right map sends a symmetric traceless matrix $Y$ to 
 
 Run `python3 books/omega-unification/replay/native-rounded-axis-certificate.py` from the repository root to reconstruct the rounded axes.
 
+### Independent highest-weight replay and moment stability {#ou-s3-native-top-weight-exactness}
+
+`ARGUED` An independent check of the proof above verifies the two extremal left-weight spaces for both loop pairs at every integer $2\le L\le504$. The input top-row degrees $(2L,2L)$ and $(2L,2L-2)$ give output degrees $4L$ and $4L-2$. Work modulo $1009$, with imaginary unit $469$. For output degree $k\le1008$, use $k+1$ distinct evaluation points. For higher degrees, take values at all field elements and a formal derivative at the first $k+1-1009$ points. Vanishing on these coordinates would force $k+1$ roots counted with their specified multiplicities, so the evaluation map is invertible. All $2012$ matrices for the two models have full rank. [Evaluation and Hermite replay](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282200854)
+
+For each fixed $L\ge2$, the rotation pairs for which the summed energy determines all moments form a nonempty Zariski-open set. The coefficient matrix is polynomial in the unit quaternions $g,h$. At $g=1$ with $h$ of infinite order, the two comparisons coincide and the single-energy argument gives full rank. The corresponding maximal minor is a nonzero function on $S^3\times S^3$, whose zero set has Haar measure zero. Taking the countable intersection over integer bandwidths and passing through the double cover to $SO(3)^2$ gives the property at every integer $L\ge2$ for almost every rotation pair. [Almost-everywhere argument](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7280711793)
+
+For the two fixed pairs in this appendix, let $\nu$ be a candidate probability measure minus Haar probability. If $|\nu(Q(f,f))|\le\epsilon\|f\|_2^2$ for all real $f\in V_L$, then $|\nu(F)|\le C(L+1)^{3/2}\epsilon\|F\|_2$ for $F\in V_{2L}$. The constant $C$ depends only on the loop pair. In the symmetric tensor norm, construct right inverses for graph isolation and antisymmetric contraction. A Bézout right inverse for the fixed coprime factors extends to higher degrees by symmetric tensor multiplication with bounded norm. For the highest weight, division by the common quadratic costs $O(\sqrt L)$. The tensor nuclear norm and Haar normalization supply a compensating $O(L^{-1/2})$ factor. At the next weight, using input weights that differ by one or two keeps the phase denominators fixed and nonzero. This gives top-row functional norm $O(\epsilon)$ in each spin. Left translation and Schur orthogonality give the bound $O((2J+1)\epsilon)$ on the Haar-normalized spin-$J$ moments. Applying Cauchy–Schwarz to these blocks gives the stated polynomial bound. [Norm estimates and reconstruction](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7282505760)
+
 ## Haar Moment Denominators and Localization {#ou-s3-native-haar-moment-denominators}
 
-`ARGUED` Let $\mu$ be normalized Haar measure on $SO(3)$. The least common denominator of the Haar integrals of integer-coefficient polynomials of degree at most $B\ge1$ in the rotation entries is
-
-$$
-H_B=\frac{\operatorname{lcm}(1,2,\ldots,B+1)}{2}.
-$$
-
-For constants, $H_0=1$.
-
-The rotation entries are quadratic polynomials with integer coefficients in the coordinates of a unit quaternion. Sphere integration kills terms with an odd exponent. For $m=\sum_{i=0}^3 a_i\le B$, the remaining quaternion moments are
-
-$$
-\int_{S^3}\prod_{i=0}^3 q_i^{2a_i}\,d\sigma(q)
-=\frac{\prod_{i=0}^3(2a_i-1)!!}{2^m(m+1)!},
-$$
-
-where $\sigma$ is normalized sphere measure and $(-1)!!=1$. For an odd prime power $q=p^r$, put $r_i=a_i\bmod q$. Rewriting the double factorials as $(2a_i)!/(2^{a_i}a_i!)$ and using Legendre's formula gives the contribution at $q$ to the denominator valuation
-
-$$
-\left\lfloor\frac{1+\sum_i r_i}{q}\right\rfloor
--\#\{i:r_i\ge(q+1)/2\}.
-$$
-
-If $t$ residues meet the threshold, then $1+\sum_i r_i\le1+(4+t)(q-1)/2<(t+2)q$, so the contribution is at most one. For $q>m+1$, the original denominator factorial contributes nothing and the net contribution is at most zero. The denominator exponent at an odd prime $p$ is therefore at most $\lfloor\log_p(B+1)\rfloor$. Under Haar measure $R_{33}$ is uniform on $[-1,1]$, so $\int R_{33}^{2j}\,d\mu=1/(2j+1)$. Taking $2j+1=p^r\le B+1$ attains each required odd prime power.
-
-At the prime two, take $\omega^2+\omega+1=0$ and let $W$ have columns $(1,\omega,\omega^2)^{\mathsf T}$, $(1,\omega^2,\omega)^{\mathsf T}$, and $(1,1,1)^{\mathsf T}$. Then $W^{\mathsf T}W=3J$, where $J$ swaps the first two coordinates. Thus $W,W^{-1}$ have entries in $\mathbb Z[\omega,1/3]$. After dividing $W$ by $\sqrt3$, the basis has the same complex bilinear Gram matrix as the standard weight basis $(e_1+i e_2)/\sqrt2,(e_1-i e_2)/\sqrt2,e_3$. A complex orthogonal transformation relates the two. Reversing its overall sign if necessary gives determinant one and the same conjugation action. Zariski density of the real rotations extends conjugation invariance of Haar polynomial moments to this transformation. This lets us compute moments of $W^{-1}RW$ in the standard weight basis and return to the original entries with coefficients integral at two.
-
-In the standard weight basis, the middle Euler rotation has matrix
-
-$$
-\begin{pmatrix}
-x&x-1&s\\
-x-1&x&s\\
--s&-s&2x-1
-\end{pmatrix},
-\qquad x=(1+\cos\theta)/2,\qquad s=\sqrt{2x(1-x)}.
-$$
-
-Averaging the two outer angles retains monomials whose total row weight and total column weight are both zero. A surviving monomial contains an even number of factors $s$, because the row and column counts of nonzero weights are each even. If any factors $s$ occur, the resulting polynomial has a factor $2$. With no factors $s$, the two weight constraints force even exponents for both $x$ and $x-1$, while $2x-1\equiv1\pmod2$. Thus the averaged polynomial has degree at most $B$, with even coefficients at odd powers. Integrating uniform $x\in[0,1]$ cancels at least one factor $2$ from each even denominator. Returning to the original matrix entries gives a denominator exponent at two of at most $\max(0,\lfloor\log_2(B+1)\rfloor-1)$.
-
-If $r=\lfloor\log_2(B+1)\rfloor\ge2$, take $k=2^r-1$ and $a=(k-1)/2$. Take $a$ factors from each of the two charged diagonal entries and one from the zero-weight diagonal. Its Haar moment is
-
-$$
-\int_0^1x^{2a}(2x-1)\,dx=\frac{k-1}{k(k+1)}.
-$$
-
-The reduced denominator has $2$-part $2^{r-1}$. Since this moment is a linear combination of the original monomial moments with coefficients integral at two, at least one of those monomials attains that exponent.
-
-Suppose an equal-weight list of $N$ entries integrates these polynomials exactly and its node matrices have entries in $\mathcal O_K[1/D]$ for a fixed number field $K$. Multiplying each Haar moment by $N$ gives an element of $\mathcal O_K[1/D]\cap\mathbb Q=\mathbb Z[1/D]$, since clearing powers of $D$ leaves a rational algebraic integer, which is an integer. Hence $\prod_{p\nmid D}p^{v_p(H_B)}$ divides $N$. The count $N$ includes repetitions. For the unrounded rational native loops, take $D=5$.
+[Haar moment denominators for equal-weight native gates](appendix-a-native-haar-moment-denominators.md).
 
 ### Binomial moments and the equal-weight preparation count {#ou-s3-native-padic-binomial}
 

@@ -40,6 +40,14 @@ A single gate preserves timing within a factor $C$ at every starting point, for 
 
 <a id="ou-fiber-native-all-frame-quarter-turn"></a>[Quarter-turn laboratory frames](appendix-a-native-frame-return-tests.md#ou-fiber-native-all-frame-quarter-turn) · <a id="ou-fiber-native-frame-cover-chart"></a>[reduction of frame space](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-chart) · <a id="ou-fiber-native-frame-cover-outer"></a>[outer interval witnesses](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-outer) · <a id="ou-fiber-native-frame-cover-local"></a>[local derivative bound](appendix-a-native-frame-return-tests.md#ou-fiber-native-frame-cover-local)
 
+## When does antipodal cap separation obey an exact sine law? {#ou-fiber-antipodal-exact-box}
+
+[See the full derivation](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-exact-box)
+
+- <a id="ou-fiber-antipodal-sine-sharp"></a>[Sharp uniform threshold](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-sine-sharp)
+- <a id="ou-fiber-antipodal-midpoint-box"></a>[Midpoint test for a finite angular gap](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-midpoint-box)
+- <a id="ou-fiber-antipodal-frame-comparison"></a>[Axis and body-diagonal frames](appendix-g-spherical-cap-box-distance.md#ou-fiber-antipodal-frame-comparison)
+
 ## Shrinking a three-gate circuit {#ou-fiber-clock-shrinking}
 
 `ARGUED` Can a shrinking closed route resolve the fiber timing scale? Start at $q_0=w+ri$ with $w=\sqrt{1-r^2}$, $0<r<1$, and apply address $30030$ three times. Its vertices are $w+ri,w+rj,w+rk$ and back to the start. Join them by the prescribed short round great-circle arcs. The body angle of each leg is $\alpha=\arccos(1-r^2)$. Its body axis is the normalized imaginary part of $\bar q_{\rm start}q_{\rm end}$. The squared vertical components of these axes in order are $u,h,u$, where $u=(1-r^2)/(2-r^2)$ and $h=r^2/(2-r^2)$.
@@ -83,6 +91,86 @@ At a generic allocation angle the loss in resolution is quadratic when both tran
 
 Three circuits with separate leg timings supply the six directional readings needed to recover the local timing metric. [Calculation and conditioning](appendix-a-two-shape-tangent-clocks.md#ou-three-circuit-metric-recovery)
 
+## What does phase error between two gates leave in the report? {#ou-fiber-intergate-phase-drift}
+
+See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-phase-drift-details).
+
+### Do the full direction and the full spinor distinguish the same heights? {#ou-fiber-intergate-full-reports}
+
+See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-full-reports-details).
+
+### At which gate boundaries can the phase be reset? {#ou-fiber-intergate-checkpoints}
+
+See [intermediate native phases and finite-catalogue readouts](appendix-g-native-phase-readouts.md#ou-fiber-intergate-checkpoints-details).
+
+## The exact finite-gap threshold at the two quarter-turn allocations {#ou-fiber-quarter-turn-threshold}
+
+`ARGUED` Compare the rotation-angle balls of radii $\alpha-t$ and $\pi-\alpha-t$ around the identity and the half-turn about $i$. Each candidate rotor reports $Rp,Rq$ for two transverse unit probes in a common orthogonal laboratory frame. For $\alpha=\pi/4$ or $\alpha=3\pi/4$, the best clean box distance equals the geodesic bound $2\sin t$ exactly when $0<t\le t_*$. The threshold is the unique solution on $(0,\pi/4)$ of
+
+$$
+\sqrt2\cos t_*-(\sqrt2-1)\sin t_*=1,\qquad t_*=0.5400195394\ldots.
+$$
+
+The two axial geodesic pairs give the upper bound. A design attaining it must saturate a laboratory coordinate at each contact. For two nonparallel probes, a contact with only one saturated coordinate admits a transverse perturbation that lowers the distance. For parallel probes the meridians of the single reported direction supply a displacement avoiding all coordinate axes. Thus only two orthogonal probes whose contact tangents both align with laboratory axes can attain the bound. At $\alpha=\pi/4$ this is the frame given by $j,k$ as probes and the laboratory axes obtained by turning the transverse plane by $\pi/4$ about $i$. The two balls can be exchanged by left multiplication by the half-turn, giving the conclusion at $3\pi/4$. [Saturated coordinates and the transverse perturbation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298071457)
+
+### Reducing the planar box distance {#ou-fiber-quarter-turn-reduction}
+
+Write a lift as $a+bi+xj+yk$ and use $w=a+\mathrm{i}b$, $v=x+\mathrm{i}y$ for its two complex coordinates. The planar rotation block is $z\mapsto w^2z+v^2\bar z$. Put $\ell=\alpha-t$, $A=\cos(\ell/2)$, $B=\sin((\alpha+t)/2)$, $\beta=B^2$, and $m=\sqrt2\sin t$. Choose lifts with $a_1\ge A$, $b_2\ge B$. A common half-turn about $j$ conjugates the two rotors, swaps the two laboratory plane axes up to sign, and allows $a_2\ge0$ after changing the sign of the second lift.
+
+Let $P_r=\operatorname{Re}w_r^2$, $Q_r=\operatorname{Im}w_r^2$, $S_r=|v_r|^2$ and set $p=P_1-P_2$, $q=|Q_2-Q_1|$, $s=|S_2-S_1|$. Grouping the four planar entries by the two diagonals gives maxima $|\operatorname{Re} c|+|\operatorname{Re} d|$ and $|\operatorname{Im} c|+|\operatorname{Im} d|$, where $c,d$ are the rotated differences of $w^2,v^2$. The average of these maxima gives a lower bound of $\max(p,q)+s/\sqrt2$ on the planar box norm multiplied by $\sqrt2$. Also
+
+$$
+p=m+S_1+S_2+2(a_1^2-A^2+b_2^2-\beta).
+$$
+
+The largest entry from the $w^2$ difference alone is $(p+q)/\sqrt2$. A pair strictly below $2\sin t$ must therefore satisfy $q<m\le p$. At fixed $w_1,w_2$, varying the transverse phases lets the $v^2$ difference have arbitrary direction with smallest radius $s$. For $p\ge q$, the minimum scaled planar norm is $p+g(s,q)$, where
+
+$$
+g(s,q)=
+\begin{cases}
+q,&s\le\sqrt2q,\\
+\sqrt{s^2-q^2},&s\ge\sqrt2q .
+\end{cases}
+$$
+
+If the radius fits in the slack of the smaller component maximum, assign it to that component. Otherwise balance the two maxima using the circle of radius $s$. The resulting value is nondecreasing in $s$.
+
+Put $h=\sin\ell=1-2\beta$, $K=\cos\ell=h+m$, and $k=1+1/\sqrt2$. For $Y=b_2^2\ge\beta$ write $S_Y(a)=1-Y-a^2$. Define $a_+(Y)$ by the positive-side balance equation
+
+$$
+2\sqrt Y\,a_+(Y)-h=\frac{S_Y(a_+(Y))}{\sqrt2}.
+$$
+
+At $Y=\beta$ this root lies in $(0,\sqrt{1-\beta})$. The geodesic pair and this balance point give two scaled planar values $2m$ and $m+k S_\beta(a_+(\beta))$. Write $L$ for their minimum.
+
+Suppose a pair strictly undercuts $L$. The averaging bound gives $kS_2+2(Y-\beta) < k S_\beta(a_+(\beta))$, so
+
+$$
+a_2^2>a_+(\beta)^2+(3-2\sqrt2)(Y-\beta).
+$$
+
+Since $a_+(\beta)/B\ge h/(2\beta)\ge\tan(\ell/2)$ and $\sqrt2-1\ge\tan(\ell/2)$, this gives $a_2/\sqrt Y\ge\tan(\ell/2)$. Replace the first lift by the axial geodesic lift of angle $\ell$ and increase $a_2$ at fixed $Y$ to keep $Q_2-Q_1$ fixed. The new $Q_2$ is at most $h+q<K-2(Y-\beta)$ by $p+q<L\le2m$. It is feasible because $2\sqrt{Y(1-Y)}+2Y$ is concave on $[\beta,1]$ and both endpoint values are at least $K+2\beta=1+m$.
+
+When $\ell>0$, the increase in $Q_1$ is at least $S_1\cot(\ell/2)$ by the square-root difference at fixed $A$. Thus $a_2^2$ increases by at least $S_1$, making both $p$ and $s$ weakly decrease. When $\ell=0$, the first ball already consists of the identity. In both cases a strict planar undercut of $L$ would persist with the first lift on the geodesic.
+
+### The first loss of the geodesic bound {#ou-fiber-quarter-turn-loss}
+
+With the first lift fixed, the scaled planar objective for a possible strict undercut is $K+2Y-1+S_Y(a)+g(S_Y(a),|2\sqrt Y\,a-h|)$. If $Y\ge A^2$, the first term $K+2Y-1$ is at least $2K\ge2m$. On $[\beta,A^2]$, the balanced region in $a\in[0,\sqrt{1-Y}]$ is an interval. The objective there is concave by the geometric mean of the two nonnegative concave functions $S_Y(a)\pm(2\sqrt Y\,a-h)$. Each exterior branch is also concave. It suffices to compare the two endpoints in $a$ and the balance points.
+
+At $a=0$ the objective is at least $K+2Y-1+k(1-Y)$, increasing in $Y$ and larger than $L$ at $\beta$. At $a=\sqrt{1-Y}$ the objective is $K+2Y-1+2\sqrt{Y(1-Y)}-h$, which is concave in $Y$ with both endpoint values at least $2m$. Among balance points, the largest root $a_+(Y)$ has the least $S_Y$. The balance equation makes $a_+(Y)$ decreasing in $Y$, so the derivative of $S_Y(a_+(Y))$ is at least $-1$ in the interior. Consequently the balance value $K+2Y-1+kS_Y(a_+(Y))$ increases in $Y$ and takes its minimum at $\beta$. This proves that the minimum planar distance in the aligned frame is $L/\sqrt2$.
+
+Put $\gamma=1/k=2-\sqrt2$, $C^2=1-\beta$, and $a_+=a_+(\beta)$. When $C^2>\gamma m$, testing the balance equation at $a=\sqrt{C^2-\gamma m}$ shows that $S_\beta(a_+)<\gamma m$ exactly when
+
+$$
+2B\sqrt{C^2-\gamma m}<K-\gamma m .
+$$
+
+Squaring and using $K=h+m$ gives $4\beta-2K+\gamma m>0$, equivalent to $\sqrt2\cos t-(\sqrt2-1)\sin t<1$. When $C^2\le\gamma m$, the strict inequality for $S_\beta(a_+)$ follows from $a_+>0$. The trigonometric expression decreases strictly and crosses one between $\pi/6$ and $\arctan(2/3)$. In particular $C^2>\gamma m$ for all $t\le t_*$, so on that interval the planar minimum equals $2\sin t$.
+
+For $t>t_*$, the planar distance cannot decrease with $t$ because the balls are nested, so it is at least $2\sin t_*>1$. The balance pair uses the first rotor on the geodesic and the second with $a=a_+$, $b=B$, and $v=\sqrt{S_\beta(a_+)}e^{\mathrm{i}\pi/8}$. Its axial differences are at most one. Thus the full aligned-frame distance equals $L/\sqrt2$ for every gap. Above $t_*$ this frame falls strictly below the geodesic bound. Continuity in the design on the compact space of probe pairs and orthogonal frames makes the optimum strictly smaller as well.
+
+At $\alpha=t=\pi/4$ the first ball is the identity, $\beta=1/2$, $h=0$, and $m=1$. The balance root satisfies $2a_+=1/2-a_+^2$. Substituting it gives the exact aligned-frame box distance $(2+\sqrt2)(\sqrt3-1)/2$. As $t$ decreases from $\pi/4$, the second ball still contains the minimizing witness from this gap and the first ball still contains the identity. This gives the same upper bound for that frame. [An alternative singleton calculation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7298479126)
+
 ## Calibrating the fixed-lag comparison with two native rays {#ou-fiber-clock-affine-references}
 
 For the derivation and calibration bounds, see [Calibrating the fixed-lag comparison with two native rays](appendix-a-native-frame-return-tests.md#ou-fixed-lag-two-ray-calibration).
@@ -94,6 +182,8 @@ For the derivation and calibration bounds, see [Height intervals with imperfect 
 ### When the two reference rays rotate together {#ou-fiber-common-reference-rotation}
 
 For the derivation and calibration bounds, see [When the two reference rays rotate together](appendix-a-native-frame-return-tests.md#ou-fixed-lag-common-rotation).
+
+[Resolution with two coordinates](appendix-g-spherical-cap-box-distance.md#ou-fiber-cap-tangency-box)
 
 ## Which fiber timings survive a change of horizontal connection? {#ou-fiber-clock-connection-alias}
 
@@ -340,57 +430,7 @@ In the first branch use $V,U$ above. The unit-circle identity gives $(V^2+U^2)c=
 
 `ARGUED` Under the observation contract for the [persistent native kernel and posterior](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), a finite record, an exact population law and an infinite history have different identifying power. Use the same $G$-orbit $O$, finite duration set $T_O$, original address multiplicities $c_O(t)$, positive weights and fixed effective mark $z=\kappa\lambda$. Record complete rays and individual raw clocks, without preparing the same geometric point afresh or resampling the mark. The [complete classification and invariance](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-native-mark-erasure) of $\mathcal E$ determine every strictness condition below.
 
-**A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
-
-**An exact conditional population law identifies the effective mark.** On a nonexceptional orbit choose distinct durations $t_1,t_2$ and put $b_j=c_O(t_j)w(e^{-t_j})$. If the exact conditional duration probabilities $f_j=f_{O,z}(t_j)$ for one fixed mark are known, then
-
-$$
-z=\frac{\log(f_1b_2/(f_2b_1))}{t_2-t_1}.
-$$
-
-This inverts the probability ratio of the original finite exponential family. For individual address probabilities omit $c_O$; for successor-ray probabilities use their address multiplicities. Known $\kappa$ then gives $\lambda$ by division. A population row already mixed over hidden marks of different paths is not the conditional row of an individual path and does not assign that path's realized mark. On $\mathcal E$ every future law is mark-independent, so even exact population knowledge cannot distinguish the marks.
-
-**Infinite raw clocks identify the mark almost surely.** On one fixed nonexceptional orbit put
-
-$$
-m_O(z)=\sum_{t\in T_O}t f_{O,z}(t)=-\frac{d}{dz}\log D_O(z).
-$$
-
-Direct differentiation of the finite sum gives $m_O'(z)=-\operatorname{Var}_{O,z}(\tau)<0$. Thus $m_O$ is continuous and strictly decreasing. The conjugation symmetry already proved says that the next duration has the same $f_{O,z}$ law given the entire past and mark. Iterating conditional probabilities proves conditional IID sampling for every initial point, without irreducibility or recurrence to a state.
-
-To justify the limiting passage explicitly, take bounded independent centered variables $Z_j=\tau_j-m_O(z)$. Independence and zero means give
-
-$$
-\mathbb E\left(\sum_{j=1}^n Z_j\right)^4
-=n\mathbb EZ_1^4+3n(n-1)(\mathbb EZ_1^2)^2=O(n^2).
-$$
-
-For each fixed $\varepsilon>0$, the fourth-moment Markov inequality makes $\sum_n\Pr(|S_n/n-m_O(z)|>\varepsilon)<\infty$. The probability that any of these events occurs after $N$ is bounded by the corresponding tail sum. Sending $N\to\infty$ excludes infinitely many occurrences. Taking all positive rational $\varepsilon$ simultaneously yields
-
-$$
-S_n/n\longrightarrow m_O(z)\quad\text{almost surely}.
-$$
-
-Strict monotonicity recovers the unique $z$ and, with known gain, the same persistent $\lambda$. The proof applies separately to every finite supported mark; summing under the original countable prior retains probability one. Infinite history laws for different marks are mutually singular through their different limiting means, although all finite history laws have common support. This is not a claim for every legal infinite word. For example, choose a legal edge on a nonexceptional orbit and alternate its gate and inverse forever. Every finite prefix has positive likelihood at every mark, but the infinite word has probability zero at each mark. Each selected address has probability below one, so probabilities of the repeated prefixes tend to zero; its constant duration does not represent a typical sample.
-
-The original preparation's exception survives the limiting passage. The Hurwitz orbit has 24 rational unit points and minimum height one, hence original mass $24/Z$. On this event every history, however long, is independent of the mark and the posterior stays $p$. Thus unconditional almost-sure recovery under the full rational height preparation is false; the complement on which the almost-sure identification conclusion applies has mass $1-24/Z$. Under the separately specified real Haar preparation the finite set $\mathcal E$ is null, giving the corresponding almost-sure recovery. On each fixed orbit $\min T_O>0$, so infinitely many instructions consume unbounded accumulated raw time. No infinite observation in finite physical time follows.
-
-**Scope of finite-time and stability guarantees.** Let $t_*=\min T_O$, let $\Delta>0$ be the gap to the next duration, and put
-
-$$
-B_t=c_O(t)w(e^{-t}),\qquad C_O=\frac{\sum_{t>t_*}B_t}{B_{t_*}}.
-$$
-
-The original normalizer gives $\epsilon_z:=\Pr_z(\tau>t_*)\le C_Oe^{-z\Delta}$. Conditional on choosing a minimum-duration address at any state, all such addresses have equal weight, so their selection is uniform and independent of $z$. Couple the original path step by step to this limiting choice. The total-variation distance between the full addressed/ray path laws of length $n$ is at most $n\epsilon_z$. Two marks therefore have path laws at distance at most $n(\epsilon_z+\epsilon_{z'})$. The complete actual zero support is unbounded. For every fixed $n$, two distinct sufficiently high marks consequently have arbitrarily close laws, and optimal equal-prior binary testing success $(1+\mathrm{TV})/2$ approaches $1/2$. No fixed finite sample size gives a uniform nonzero testing advantage over all marks. A fixed raw-clock budget $T$ records at most $\lfloor T/t_*\rfloor+1$ completed or budget-crossing instructions. A budget-stopped record is a function of that finite prefix, so the same obstruction excludes a uniform finite raw-clock budget across the spectrum. The limiting choice serves as a comparison and does not replace the original process at any finite mark.
-
-On a declared compact parameter interval $I\subset(0,\infty)$, continuous positive variance gives $c_I=\min_{z\in I}\operatorname{Var}_{O,z}(\tau)>0$. Put $R=\max T_O-\min T_O$. Taking expectations in $(\tau-\min T_O)(\max T_O-\tau)\ge0$ gives $\operatorname{Var}(\tau)\le(m_O(z)-\min T_O)(\max T_O-m_O(z))\le R^2/4$. Conditional independence then yields, for every $\varepsilon>0$,
-
-$$
-\Pr_z\big(|S_n/n-m_O(z)|\ge\varepsilon\big)
-\le\frac{R^2}{4n\varepsilon^2}.
-$$
-
-If one additionally assumes error at most $\delta$ in each reported duration, the sample-mean error increases to at most $\varepsilon+\delta$. Project the reported mean onto $m_O(I)$ and invert. The mean value theorem bounds the $z$ error by $(\varepsilon+\delta)/c_I$, and the $\lambda$ error by this quantity divided by known $\kappa$. These bounds require true $z\in I$, calibrated relative weights and the declared duration-error contract. They do not control noisy ray reconstruction near guard boundaries. Variance tends to zero as $z\to\infty$, so this inverse bound has no uniform positive variance floor across the full spectrum.
+[Finite records, infinite histories and stability](appendix-g-native-population-clock-calibration.md#ou-population-mark-clock-histories).
 
 <a id="ou-native-censored-epoch-filter"></a>
 
@@ -402,100 +442,7 @@ hidden stationary age, finite records and unbounded elapsed time.
 
 `ARGUED` If both the common gain $\kappa>0$ and the relative weights $w$ are unknown, a single path leaves an ambiguity between its effective mark and a tilt of the weights. A known common prior lets the population law of independent paths remove that ambiguity. On one known, fixed, nonexceptional complete finite native orbit with $m\ge2$ distinct durations, retain the first $N=2m-2$ original instruction completions of each independently prepared path. Their exact joint population law determines $\kappa$ and every weight ratio at overlaps attained on the orbit. Two parameter pairs give the same law exactly when their gains agree and those weights differ by one common positive factor. The finite bound concerns the length of each path; an exact population law is still distinct from data supplied by finitely many random realizations.
 
-**Preparation, kernel and readings.** `MODEL` Fix the complete $G$-orbit $O$ above. Start each independent path at an instruction epoch from a known ray, with the initial ray chosen independently of the mark. Use a unit lift $q$ of the current ray and the original bilateral gate $g_\alpha$. Keep all 64 addresses and the strict guard $0<u_\alpha(q)=q\cdot g_\alpha q<1$; the original duration of a legal address is $\tau_\alpha(q)=-\log u_\alpha(q)$. Require $0<w(u)<\infty$ at each attained overlap. Each path draws its hidden mark $\Lambda$ once and retains it thereafter. The fixed, known Poisson width $a>0$ and center $u_0\in\mathbb R$ give
-
-$$
-p_\lambda=\Pr(\Lambda=\lambda)
-=\frac{a m_\lambda}{Z_a(u_0)}
-\left[\frac1{a^2+(u_0-\lambda)^2}+\frac1{a^2+(u_0+\lambda)^2}\right].
-$$
-
-Here $\lambda$ runs over all distinct positive zero ordinates, $m_\lambda$ is their multiplicity, and $Z_a(u_0)$ is the normalizer of the [original full signed preparation](ch03-s04-poisson-preparations-and-clock-readouts.md). Both signs and every multiplicity are aggregated, $\sum_\lambda p_\lambda=1$, and infinitely many distinct finite positive marks have positive mass. The frozen classical RH theorem [@thm-ou-ch03-imported-rh] supplies these zeros' critical-line positions. The probability argument below uses the specified full common law $p$; it does not derive sampling or clock calibration from RH.
-
-Write $T_O=\{t_1<\cdots<t_m\}$ and let $c_j=c_O(t_j)$ count the original legal addresses. Put
-
-$$
-b_j=c_jw(e^{-t_j})\quad(1\le j\le m),\qquad
-r_j=b_j/b_1,\quad d_j=t_j-t_1\quad(2\le j\le m).
-$$
-
-Conjugation $\alpha\mapsto h\alpha h^{-1}$ preserves the original alphabet and transports the overlap histogram at $q$ to that at $hq$. Hence $c_j$ is independent of the current point on the orbit. Retain the original kernel
-
-$$
-K_z(q,\alpha)=\frac{w(u_\alpha(q))e^{-z\tau_\alpha(q)}}{D_O(z)},\qquad
-D_O(z)=\sum_{j=1}^m b_je^{-zt_j},\qquad z=\kappa\lambda.
-$$
-
-Given the mark and the entire past, the next duration always has probability $f_z(t_j)=b_je^{-zt_j}/D_O(z)$. Iterating conditional probabilities proves conditional IID sampling; the rays themselves need not be independent. This is the [histogram argument for the persistent kernel](appendix-h-native-reflection-and-elapsed-time.md#ou-native-persistent-posterior-detail), with no change of dynamics or mark refresh.
-
-Record every completion's exact raw duration and stop at completion $N$. Retain every path, address class and completion, without selection by its observed value. Accumulated raw time is at most $Nt_m$. Under the [complete-ray source-holding contract](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction), every legal instruction changes the ray, so complete successor rays and each jump's exact time also supply these durations. Endpoint snapshots, hidden intermediate jumps, an unknown clock scale, or stationary/Palm starts at random times do not meet this contract.
-
-**Exact equivalence from finitely many moments.** The protocol's population duration law is
-
-$$
-Q_N(j_1,\ldots,j_N)
-=\sum_\lambda p_\lambda\prod_{h=1}^N f_{\kappa\lambda}(t_{j_h}).
-$$
-
-For any two admissible pairs $(\kappa,w)$ and $(\kappa',w')$, we prove
-
-$$
-Q_N=Q_N'\quad\Longleftrightarrow\quad
-\kappa'=\kappa,\qquad
-w'(e^{-t_j})=Cw(e^{-t_j})\ (1\le j\le m),\quad C>0.
-$$
-
-The same equivalence therefore holds for richer records retaining addresses or complete rays. Arbitrary changes of weights at overlaps outside this orbit are invisible.
-
-Let the conditional probability of the shortest duration be
-
-$$
-x(\lambda)=f_{\kappa\lambda}(t_1)
-=\left(1+\sum_{j=2}^m r_je^{-\kappa d_j\lambda}\right)^{-1}.
-$$
-
-Since $r_j,d_j,\kappa>0$, $x'(\lambda)=\kappa x(\lambda)^2\sum_{j=2}^m r_jd_je^{-\kappa d_j\lambda}>0$. Thus $x$ is strictly increasing on the real line and takes values in $(0,1)$. Marginals of $Q_N$ give
-
-$$
-M_h=\Pr(\tau_1=\cdots=\tau_h=t_1)
-=\sum_\lambda p_\lambda x(\lambda)^h,\qquad 1\le h\le N.
-$$
-
-Persistence produces powers of the same $x(\lambda)$; redrawing the mark at each step would give a different formula. Every integrand lies in $[0,1]$, so the full mixtures converge absolutely without $\mathbb E\Lambda$ or any positive spectral moment. The [original Poisson tail estimate](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation) gives a divergent first moment, which does not affect this argument.
-
-**A zero bound for exponential sums.** Use primes for the second pair's corresponding weight ratios, write $y(\lambda)$ for its shortest-duration probability, and set
-
-$$
-H(\lambda)=\sum_{j=2}^m r_je^{-\kappa d_j\lambda}
--\sum_{j=2}^m r'_je^{-\kappa'd_j\lambda}.
-$$
-
-Combine equal exponents and remove zero coefficients. If $H$ is not identically zero, it has $L\le2m-2$ distinct real exponential terms and at most $L-1$ distinct real zeros. Induct on $L$: one nonzero exponential has no zeros. Dividing by one everywhere positive exponential introduces a nonzero constant term; differentiation leaves exactly $L-1$ distinct exponential terms. If the original function had $L$ distinct zeros, Rolle's theorem would give at least $L-1$ derivative zeros, contradicting the inductive bound $L-2$. This also excludes infinitely many distinct zeros.
-
-**A bounded polynomial separator.** Suppose $H$ is not identically zero. List the zeros $\ell_1<\cdots<\ell_k$ in $\lambda>0$ at which $x-y$ changes sign. Since $x-y=-xyH$, there are $k\le2m-3$ such zeros; omit tangencies without a sign change. Put $s_i=x(\ell_i)=y(\ell_i)$. Strict increase of both functions gives $s_1<\cdots<s_k$. Choose a polynomial $P$ with
-
-$$
-P'(s)=\varepsilon\prod_{i=1}^k(s-s_i),\qquad \varepsilon\in\{1,-1\},
-\qquad \deg P=k+1\le N.
-$$
-
-For $k=0$ the empty product is one. Between consecutive crossings, both $x(\lambda)$ and $y(\lambda)$ lie in the corresponding interval $(s_i,s_{i+1})$; the analogous one-sided inequalities hold before the first and after the last crossing. Thus the interval joining $x(\lambda)$ and $y(\lambda)$ contains no $s_i$ in its interior, and $P'$ has constant sign there. The identity $P(x)-P(y)=\int_y^xP'(s)\,ds$ makes its sign the product of the sign of $x-y$ and that of $P'$ on this interval. At each sign-changing crossing both signs reverse; at a tangency neither reverses. One choice of the overall sign $\varepsilon$ therefore gives $P(x(\lambda))-P(y(\lambda))\ge0$ for every positive $\lambda$, strictly positive whenever $x(\lambda)\ne y(\lambda)$.
-
-If $Q_N=Q_N'$, then $M_h=M_h'$ for $1\le h\le N$. Both constant moments are one, so the degree bound on $P$ yields
-
-$$
-\sum_\lambda p_\lambda\bigl[P(x(\lambda))-P(y(\lambda))\bigr]=0.
-$$
-
-A polynomial is bounded on $[0,1]$, justifying the exchange of the finite linear combination and the infinite mixture. If $H$ were nonzero, its finitely many zeros could not contain the entire infinite support with positive masses. At least one term would be strictly positive and all others nonnegative, contradicting the zero sum. Hence $H\equiv0$. Infinite support and the same known $p$ for both pairs are essential premises of this proof; neither has been replaced by a finite spectral truncation.
-
-**Recovering the parameters and checking the converse.** Distinct real exponential functions are linearly independent: order their exponents, divide an identity by its slowest-decaying term, and send $\lambda\to\infty$ to make that coefficient zero, then repeat. Since the original coefficients on each side are strictly positive, $H\equiv0$ forces equality of the exponent sets $\{\kappa d_j:j\ge2\}$ and $\{\kappa'd_j:j\ge2\}$. Their smallest elements give $\kappa d_2=\kappa'd_2$, hence $\kappa=\kappa'$. Linear independence now gives every $r_j=r_j'$. Thus $b_j'=Cb_j$, and the known nonzero address counts $c_j$ give the stated weight ratios. Conversely, a common weight factor at the same gain cancels between numerator and denominator of every original kernel. The complete addressed path law is unchanged at each mark, so every mixed record law of every length is unchanged. This proves both directions of the equivalence, beyond separation of selected parameter pairs by the shortest-duration statistic.
-
-The [eight overlaps and original address counts](appendix-h-native-reflection-and-elapsed-time.md#ou-native-poisson-return-relaxation) on the complete Pell orbit of $q=(1+2j+2k)/3$ give $m=8$, so the first 14 completions per path suffice. Minimality of this bound is not proved.
-
-**Boundaries and the meaning of data.** On a constant-duration exceptional orbit, $m=1$ and all legal addresses have equal weight, making gain invisible. At $\kappa=0$ the kernel is also mark independent, although its population row $b_j/\sum_i b_i$ still determines the orbit's weight ratios; the result requires strictly positive gain. Zero weights remove support, and nonfinite weights can prevent the kernel from being defined; both are excluded. An unknown or changed prior, selective retention, or starts with hidden age do not satisfy the common mixture formula above. The original zero's sign and occurrence labels within one absolute ordinate remain unidentifiable.
-
-Any finite dataset of realized paths has strictly positive likelihood under every admissible parameter pair. Parameter-independent, nonanticipating stopping that is almost surely finite selects finite prefixes from this same common support. The finite data laws under two pairs are therefore mutually absolutely continuous, excluding an exact parameter certificate with zero error for every pair. Identifiability from exact $Q_N$ supplies neither exact recognition from finite samples nor uniform inverse stability, noise bounds or an effective accuracy certificate on the unrestricted parameter domain. The preceding saturation bound at large effective marks still applies. Preparation, visibility of every completion and raw-duration units remain separate `MODEL` premises; this written deduction establishes neither physical calibration nor full unification.
+[The population calibration proof](appendix-g-native-population-clock-calibration.md) derives the finite moment test and explains the exceptional orbits.
 
 The preceding observations concern persistent spectral marks and their common calibration. The next experiment uses fresh copies of one calibrated input and known continuations to identify an unknown gate action.
 
@@ -553,6 +500,185 @@ $$
 $$
 
 For a single estimate under absolute error, the interval midpoint $1/2$ attains the smallest worst-case error $\cos(\beta/2)/2$. Opposite base directions determine the score $1/2$. Identical directions allow every score from zero to one. If a separate calibration establishes $\langle p,q\rangle\ge m\ge0$, put $M=\cos(\beta/2)\ge m$. The endpoints then become $(1+m)/2,(1+M)/2$ and the smallest worst-case error falls to $(M-m)/4$. For nearby preparations this identifies the additional information needed to obtain a correspondingly small error from one direction: proximity of the signed lifts must also be established.
+
+<a id="ou-fiber-right-corner-two-lifts"></a>
+
+**Can a direct arc and a right-angle detour agree on both the clock and the full final Hopf direction?** `MODEL` Fix the signed unit input $P$. Each short arc $X\to Y$ of acute angular length takes time $-K_0\log(X\cdot Y)$, with $K_0>0$. The instrument reads total time $T$ and the full endpoint direction $h=H_i(Q)$. A direct arc gives $P\cdot Q=c=e^{-T/K_0}$. On a broken route whose tangents at the junction $M$ are perpendicular, the spherical identity $P\cdot Q=(P\cdot M)(M\cdot Q)$ gives the same relation.
+
+`ARGUED` Put $R^2=(1+H_i(P)\cdot h)/2$. As $Q$ runs through the specified fiber, the real and $i$ components of $\bar P Q$ trace a circle of radius $R$, since right multiplication by $e^{i\theta}$ rotates the two components together. There is no compatible endpoint when $c>R$, exactly one when $c=R>0$, and exactly two when $0<c<R$. For the two candidates the additional signed reading $(Pi)\cdot Q$ is $\pm\sqrt{R^2-c^2}$. The word $(1,330)$ prepares the reference $Pi$. An absolute error strictly below $\sqrt{R^2-c^2}$ in this reading separates the two candidates. Repeating the original $T,h$ readings alone leaves both possibilities. [Native word for a fiber phase](appendix-a-rational-orthogonal-gates.md#sec-ou-native-fiber-approximation)
+
+`CERT` Use coordinates $(1,i,j,k)$. Divide all four of the following vectors by $\sqrt5$ to obtain unit spinors.
+
+$$
+P=(0,1,0,2),\qquad M=(-3,3,1,1)/2,\qquad
+D=(3,-1,3,1)/2,\qquad E=(-3,-1,-3,1)/2.
+$$
+
+From $P$, address $273$ prepares $D$. Starting again at $P$, addresses $1,2310$ in order prepare $M$, and address $14$ then prepares $E$. Traverse the short arcs $PD$ on one route and $PM,ME$ on the other, timing each arc between its specified endpoints. The two instructions preparing $M$ jointly specify the endpoint of the first leg. The overlaps are $P\cdot M=1/2$, $M\cdot E=1/5$, and $P\cdot D=P\cdot E=1/10$. The corner at $M$ is exactly right and each route takes $K_0\log10$. Both report $H_i(D)=H_i(E)=-k$, while their signed endpoints differ by the fiber phase $\bar D E=(-4-3i)/5$.
+
+One common gate and a fixed analyzer axis distinguish the two preparations when the instrument retains the full spinor until it applies the bilateral gate. If the instrument stores only the original qubit ray, its two input density matrices are identical and every measurement on that stored state has the same statistics. Apply address $1$ to each endpoint. The new Hopf directions are $(4i-3k)/5$ and $(4i+3k)/5$, respectively. A spin port along $+k$ has click probabilities $1/5$ and $4/5$. An absolute probability error below $3/10$ distinguishes them. At $3/10$ the midpoint reading $1/2$ fits both. A majority vote over seven independent ideal trials misclassifies either route with probability $521/15625$. This measurement compares geometric arcs between the specified native preparations. Physical time per instruction requires separate calibration.
+
+<a id="ou-fiber-right-corner-closed-phase"></a>
+
+**Do three base vertices determine the interference phase when the two equal-clock paths are closed?** `MODEL` Horizontally transport from $P$ along the Hopf projections of the spinor arcs in the [preceding example](#ou-fiber-right-corner-two-lifts), using the connection $\alpha=\langle\bar q\,dq,i\rangle$. Follow the projected detour and return along the projected direct arc in reverse. The two routes have the same final base direction. Their relative phase $W$ is also the ratio of the two closed-loop phases obtained by appending any common return arm on the base. Transport on that arm cancels in the ratio.
+
+`ARGUED` On a short spinor arc $X\to Y$ put $\bar X Y=c+xi+yj+zk$ and $I_{XY}=\int_{XY}\alpha$. The arc traversed at unit speed has the form $X\exp(su)$, with constant $i$ component $x/\sqrt{1-c^2}$ in the body axis $u$. Thus $I_{XY}=x\arccos(c)/\sqrt{1-c^2}$. To obtain the horizontal lift, right-multiply the endpoint of each route by its $e^{-i\int\alpha}$. In this example,
+$$
+W=\bar D E\, e^{i(I_{PD}-I_{PM}-I_{ME})}=-e^{i\eta},\qquad
+\eta=\arctan(3/4)+\frac{\arccos(1/10)}{\sqrt{11}}
+-\frac{\arccos(1/2)}{\sqrt3}-\frac{\arccos(1/5)}{\sqrt6}.
+$$
+Rephasing a representative lift by $q\mapsto qe^{i\chi}$ adds $\chi_{\rm end}-\chi_{\rm start}$ to its integral. At a common initial phase, the change in $\bar D E$ cancels the change in the difference of integrals. The two factors depend on the gauge and their product $W$ is invariant.
+
+`CERT` Now retain only the base vertices $(-3i+4k)/5,(4i+3k)/5,-k$ and join them cyclically by shortest great-circle arcs on the base. They traverse one entire great circle. Their successive pairwise dots are $0,-3/5,-4/5$ and their scalar triple product is zero. The three spin projectors have product trace $(1-3/5-4/5)/4=-1/10$, giving the normalized phase $-1$. For transport along the original projected spinor arcs, $-0.076759<\eta<-0.076757$ and $0.0766828<\operatorname{Im}W<0.0766830$. These bounds follow from $\arccos c=\pi/2-\arctan(c/\sqrt{1-c^2})$ and the alternating arctangent series. With coherent arms, unit contrast and dynamical phases removed, calibrate the reference phase to read $p=(1+\operatorname{Im}W)/2$. The two interpolations give port probabilities of approximately $0.53834146$ and $1/2$. The sharp absolute probability error for guaranteed separation is strictly below $\operatorname{Im}W/4\simeq0.01917073$. Changing the arcs between the stored vertices changes this loop reading.
+
+<a id="ou-fiber-hidden-loop-clock-budget"></a>
+
+**How long must an unrecorded loop be to erase the phase difference between the two interpolations?** `MODEL` The preceding interpolations have closed phases at circular distance $d=|\eta|\simeq0.07675827$. Reserve a time window at a recorded base vertex. A continuously steered arm may leave that vertex along a piecewise smooth curve and return to it, with the rest of the path fixed. Write $\ell$ for the added loop length on the unit base sphere. An orientation-preserving change of timing or extra samples on the same curve preserve the geometric phase. An additional return path shared by both arms also cancels from their relative phase.
+
+`ARGUED` For the standard Hopf connection, a loop producing principal phase magnitude $\theta\in[0,\pi]$ has length at least $L(\theta)=2\sqrt{\theta(2\pi-\theta)}$. This follows from the isoholonomic bound for a pure state, since unit Bloch-sphere length is twice Fubini–Study length. Take a small circle through the insertion point with polar radius $r$ chosen so that half its cap area is $\pi(1-\cos r)=\theta$. Its circumference $2\pi\sin r$ attains $L(\theta)$, and reversal selects the opposite phase. [Minimum length for a pure-state geometric phase](https://doi.org/10.1088/1402-4896/acf8a2)
+
+If only one interpolation admits an extra loop and the other is an exact reference, the first possible phase coincidence costs $L(d)\simeq1.38042688$. If each candidate independently admits an unknown loop of length at most $\ell$, both can reach the phase midpoint by moving through $d/2$. The critical budget is then $L(d/2)\simeq0.97912258$ per candidate. The triangle inequality on the phase circle gives the matching lower bound. For $\ell<L(d/2)$ the remaining separation is at least $d-2[\pi-\sqrt{\pi^2-\ell^2/4}]>0$. If base speed is at most $v$ and each candidate has a spare interval $\Delta t$ at the vertex, $v\Delta t<L(d/2)$ guarantees a positive separation. Attainment assumes steering that can execute the indicated circle.
+
+The logarithmic clock accumulated over cuts gives a different reading. The horizontal spinor lift of a base loop of length $\ell$ has length $\ell/2$. Mark $N$ equal arclength intervals on this same smooth lift, with endpoints $q_j$. Consecutive spinors have spherical distance at most $\ell/(2N)$. For $\ell/(2N)<\pi/2$ this gives
+$$
+0\le -K_0\sum_{j=0}^{N-1}\log(q_j\cdot q_{j+1})
+\le -N K_0\log\cos\!\left(\frac{\ell}{2N}\right)
+=\frac{K_0\ell^2}{8N}+O(N^{-3}).
+$$
+The circle producing phase $d$ thus has accumulated clock readings tending to zero under finer cuts. Using the time window to rule out this loop requires an independently calibrated speed bound. At each sampling resolution the interferometer transports along the original curve.
+
+<a id="ou-fiber-four-address-contrast"></a>
+
+**Can pooling native addresses hide a difference between equal-clock routes?** In the arithmetic proof of classical RH, the one-sided criterion selects a quadratic twist whose $L$-functions are nonzero throughout the rectangle containing a putative zero. This prevents the twisted terms from cancelling the log-derivative pole under examination. A related experimental choice is to retain a label on a probe whose response can change sign. The following calculation uses the bilateral gate model and a spin port along $+k$. [One-sided criterion, twist selection](https://github.com/the-omega-institute/trureturing/blob/16e7c342b89d321134d741b131168ac1dbf2b96b/D5/S3/Zeros/GRH/New/Endgame/OneSidedCriterion.lean#L43)
+
+`MODEL` Prepare repeatable unit spinors $Q,Q'=Qe^{i\theta}$ sharing the Hopf direction $h=Qi\bar Q$. Apply address $(L,R)$ before measuring the port, retaining the spinor until this gate. Write $O_Qv=Qv\bar Q$. The click probability is $p=(1+n\cdot O_Qv)/2$ with $n=\bar L kL$ and $v=\bar R iR$. Across the 64 addresses these two effective axes range independently and uniformly over $\{\pm i,\pm j\}$ and $\{\pm j,\pm k\}$. Their unlabelled mean click probability is exactly $1/2$ for each preparation. The four addresses $1,11,2,22$ give the positive axis pairs $(i,j),(i,k),(j,j),(j,k)$ in that order. For the [direct arc and right-angle detour](#ou-fiber-right-corner-two-lifts) of time $K_0\log10$, their four probabilities are $(1/5,9/10,9/10,4/5)$ and $(4/5,9/10,9/10,1/5)$.
+
+`ARGUED` Let $\Delta p$ be the difference of the two probabilities at a labelled address. Its mean square on the four settings equals that on all 64 and satisfies
+$$
+\operatorname{mean}\bigl((\Delta p)^2\bigr)=\frac{\sin^2\theta}{4}\bigl(1+(k\cdot h)^2\bigr).
+$$
+Indeed, on $i^\perp$ the difference $O_{Q'}-O_Q$ is $2|\sin\theta|$ times an isometry onto $h^\perp$ when $\sin\theta\ne0$. Projection of that plane onto $k^\perp$ has singular values $1,|k\cdot h|$. The four probability contrasts are half the entries of this projected difference. At least one has magnitude $\ge|\sin\theta|/2$. At $\theta\in\pi\mathbb Z$ all four vanish. In the stated route pair the mean square is $9/50$.
+
+Four is the minimum fixed list when the spin port is fixed, the addresses are applied one at a time, and the common Hopf direction and spinor can vary freely. If an axis pair $(u,v)$ is missing even up to sign, choose $O_Q$ sending $v$ to $u$ and the other transverse coordinate axis to $k$, with the third image determined by orientation. Set $\theta=\pi/2$. Among the four matrix entries, only the omitted entry changes. Thus any three fixed addresses admit a blind pair of spinors. This minimum concerns the continuous input model. In the displayed native route pair the single known address $1$ already separates the endpoints.
+
+<a id="ou-fiber-twin-coordinate-decisions"></a>
+
+**How many copies distinguish the two routes if the observer can change native gates and coordinate probes after each reading?** `MODEL` Choose $Q=D$ or $E$ once with equal priors in the [direct-arc and right-corner experiment](#ou-fiber-right-corner-two-lifts). Each independent preparation repeats that same route, and each copy gives one port reading. Previous outcomes may select any native word $T(q)=Lq\bar R$, followed by measurement of $H_i(T(Q))$ along a signed coordinate axis. The click probability is always $(1+n\cdot Qm\bar Q)/2$ for signed coordinate axes $n,m$. Conjugation by a native rotor permutes these axes, so both word factors can be absorbed into the probe choices.
+
+`ARGUED` In the ordered basis $i,j,k$, the three columns of each conjugation $v\mapsto Qv\bar Q$ are
+
+$$
+R_D=\frac15\begin{pmatrix}0&-3&4\\0&4&3\\-5&0&0\end{pmatrix},\qquad
+R_E=\frac15\begin{pmatrix}0&3&4\\0&4&-3\\-5&0&0\end{pmatrix}.
+$$
+
+Corresponding entries are equal or have opposite signs with magnitude $3/5$. Each setting therefore produces a route-independent bit or the bit from a probe clicking with probabilities $1/5,4/5$, up to reversing the labels. Independent randomness simulates the first type, and a fresh outcome from the fixed probe supplies the second. Applying that simulation successively to the settings specified by each history reproduces any adaptive coordinate-probe experiment using the same number of fixed-probe copies. Address $1$ and the fixed $+k$ detector attain these probabilities.
+
+The equal-prior decision uses a majority vote with random tie breaking. Six copies give conditional error $181/3125$ on either route. Seven give $521/15625$. Extra copies may always be discarded, so seven is the minimum in this measurement class for error at most $5\%$ on both routes.
+
+<a id="ou-fiber-twin-rational-feedback"></a>
+
+**How many preparations distinguish the equal-clock routes if the observer stores just the previous bit?** `MODEL` Apply the same address $1$ to the endpoints of the [two equal-clock arcs](#ou-fiber-right-corner-two-lifts) and extract ideal pure qubits. Choose one route with equal priors and prepare copies independently conditional on that choice. Label the broken route $+$ and the direct route $-$. Their Bloch vectors are $(a,0,\pm b)$ with $a=4/5,\ b=3/5$. Calibrate projective detectors along the following rational directions. Measure the first copy along $+k$ and store its outcome $s=\pm1$. Measure the second along $(3s/5,0,4/5)$ and each of the third and fourth along $(4s/5,0,3/5)$. Overwrite $s$ after every measurement and report its final sign.
+
+`ARGUED` Let $q$ be the current probability of a wrong decision. With probe $(sd,0,e)$, the next error probability conditional on a correct preceding decision is $(1-ad-be)/2$. A wrong preceding decision increases it by $ad$. Symmetry gives the same recursion $q'=(1-ad-be)/2+adq$ on either true route. After one copy $q_1=1/5$, and after two $q_2=29/250$. On each of the last two copies a correct decision is retained with certainty, while an error persists with probability $16/25$. Thus
+
+$$
+q_4=\frac{29}{250}\left(\frac{16}{25}\right)^2
+=\frac{3712}{78125}<0.05 .
+$$
+
+Four copies also attain the minimum copy count for this error goal. The two pure states have squared overlap $16/25$. Diagonalizing the equal-prior density-matrix difference on the span of the two product states gives minimum average error $(1-\sqrt{1-(16/25)^n})/2$ for arbitrary joint measurements. For three copies it exceeds $0.05$. The bound applies to the specified pure-qubit outputs. The tilted probes require calibration in a common frame, and the experimental clock supplies the copy index. [Acín et al. on adaptive individual measurements](https://doi.org/10.1103/PhysRevA.71.032338) · [Two-state collective bound in the text](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-s-arc-lune-gram-width)
+
+<a id="ou-fiber-two-clock-phase-law"></a>
+
+**Can two reference clocks determine a full phase distribution when each measurement uses a fresh preparation?** `MODEL` Fix a terminal direction $h$ with known [fiber radius](#ou-fiber-right-corner-two-lifts) $R>0$. The fiber angle $\theta$ has a fixed probability law $\mu$ on the whole circle. Referencing the endpoint to $P e^{i\beta}$ and dividing the inner product by $R$ gives $X_\beta=\cos(\theta-\beta)$. Repeat each setting on independent preparations and retain the signed value. An arc-clock implementation can use opposite references, recording which overlap is positive and recovering its magnitude from that clock. Record zero overlaps separately. All trials count in the probabilities. The two settings supply population laws.
+
+`ARGUED` Set $C_n=\int\cos(n\theta)\,d\mu$, $S_n=\int\sin(n\theta)\,d\mu$, and use the Chebyshev polynomial $T_n(\cos u)=\cos(nu)$. At reference angles $0,\alpha$ the clocks yield
+
+$$
+\mathbb E T_n(X_0)=C_n,\qquad
+\mathbb E T_n(X_\alpha)=C_n\cos(n\alpha)+S_n\sin(n\alpha).
+$$
+
+If $\alpha/\pi$ is irrational, this determines every $S_n$. Trigonometric polynomials are dense in continuous functions on the circle, so these moments uniquely determine $\mu$, including atoms. The external reference rotor $(3+4i)/5$ has such an angle. A rational multiple of $\pi$ would give a root of unity, making its sum with its conjugate, $6/5$, a rational algebraic integer.
+
+For the converse, use densities $1\pm\eta\sin(n\theta)$ relative to the uniform circle law, where $0<\eta\le1$. The two preparations have total variation distance $2\eta/\pi$. Their first-clock laws coincide. At the second clock the output densities relative to the arcsine law are $1\pm\eta\sin(n\alpha)T_n(x)$, so the output distance is $(2\eta/\pi)|\sin(n\alpha)|$. For rational $\alpha/\pi$ some $n$ makes this zero. For irrational $\alpha/\pi$ these values still get arbitrarily close to zero. Thus exact identification by two references coexists with arbitrarily poor sensitivity to high-order phase differences. [Circular heading reconstruction in Chapter 2](ch02-quaternion-clocks-and-haar-zeros.md#ou-norm17-three-lap-heading-tomography) · [Gröchenig and Jaming on projections of quadratic surfaces](https://arxiv.org/abs/1608.06738)
+
+<a id="ou-fiber-finite-band-clock-design"></a>
+
+**If only the first $N$ phase moments are needed, how far apart should the reference clocks be?** `MODEL` Let $N\ge1$ and use [two reference angles](#ou-fiber-two-clock-phase-law). Allow error $\delta$ on each measured Chebyshev moment at each setting. Recovering $S_n$ entails division by $\sin(n\alpha)$. The largest attainable worst-order denominator is
+
+$$
+\max_\alpha\ \min_{1\le n\le N}|\sin(n\alpha)|
+=\sin\frac{\pi}{N+1},\qquad \alpha_*=\frac{\pi}{N+1}.
+$$
+
+`ARGUED` Place $0,\alpha,\ldots,N\alpha$ on a circle of circumference $\pi$. A repeated point gives a zero denominator. Otherwise some neighboring pair has spacing at most $\pi/(N+1)$. The difference of its indices is at most $N$, giving the upper bound on the absolute sine. The points are equally spaced at $\alpha_*$. Errors in the two input moments give error at most $\delta(1+|\cos(n\alpha)|)/|\sin(n\alpha)|$ at order $n$. This coefficient is $\cot(d/2)$, where $d$ is the angular distance from $n\alpha$ to $\pi\mathbb Z$. Thus $\alpha_*$ also minimizes the worst coefficient across the specified orders, giving $\cot(\pi/[2(N+1)])$.
+
+Suppose the first reference is exact and the angle of the second differs from $\alpha_*$ by at most $b$ radians. Its order-$n$ expectation moves by at most $nb$. Take $m$ independent preparations at each setting and compute all $N$ Chebyshev observables, each in $[-1,1]$, from each reading. With $\delta=\sqrt{2\log(4N/\varepsilon)/m}$, Hoeffding's inequality and a union bound ensure, with probability at least $1-\varepsilon$, that every $S_n$ error is at most
+
+$$
+\delta\cot\frac{\pi}{2(N+1)}+\frac{Nb}{\sin(\pi/(N+1))}.
+$$
+
+This design optimizes the specified moment-by-moment inversion. Its rational multiple of $\pi$ suffices for the requested bandwidth and has its first zero denominator at order $N+1$.
+
+<a id="ou-fiber-haar-clock-branches"></a>
+
+**When a clock and a Hopf direction admit two endpoint rotors, what sets the probabilities of the branches?** `MODEL` Fix a signed start $P$ and reference $i$. Draw $Q$ from uniform Haar measure on the unit three-sphere and keep acute endpoints $c=P\cdot Q>0$. Write $h=H_i(Q)$, $R^2=(1+H_i(P)\cdot h)/2$, and define $\theta$ by $c=R\cos\theta$ and $(Pi)\cdot Q=R\sin\theta$. The case $R=0$ has measure zero. Right multiplication by $e^{i\varphi}$ preserves $h$, so Haar invariance gives a uniform angle conditional on the fiber. The acute condition keeps half of every such fiber. The direction $h$ remains uniform on the base sphere, $R^2$ is uniform on $[0,1]$, and $\theta$ is independently uniform on $(-\pi/2,\pi/2)$. [Two lifts at one clock time](#ou-fiber-right-corner-two-lifts)
+
+`ARGUED` Given $h$ and $0<c<R$, the two signs of the fiber angle are equally likely in this preparation. Changing variables to the arc clock $T=-K_0\log c$ gives the conditional and marginal time densities
+
+$$
+f_{T\mid h}(t)=\frac{2c}{\pi K_0\sqrt{R^2-c^2}}
+\quad(t>-K_0\log R),\qquad
+f_T(t)=\frac{4c\sqrt{1-c^2}}{\pi K_0}
+\quad(t>0),\qquad c=e^{-t/K_0}.
+$$
+
+Each is zero off its stated support. The factor two in the conditional density counts the branches. Integrating over $R^2$ from $c^2$ to $1$ gives the marginal. To test the role of the preparation, multiply the acute Haar density by $1+\eta\sin\theta$, $|\eta|\le1$. The two density factors still sum to two, so the entire joint law of $(T,h)$ is preserved, while the positive-branch probability becomes
+
+$$
+\Pr_\eta(\theta>0\mid c,h)=\tfrac12\left(1+\eta\sqrt{1-c^2/R^2}\right).
+$$
+
+Recording the sign of $(Pi)\cdot Q$ on each endpoint gives population mean $2\eta/\pi$ and detects the bias. This calculation specifies a probability law for endpoint preparations. Assigning coherent amplitudes to complete paths additionally requires a path measure and an action phase.
+
+<a id="ou-fiber-winding-paired-clocks"></a>
+
+**When the Hopf direction remains fixed, how can the observer tell which way the path winds and how many turns it makes?** `MODEL` Fix a fiber with $R>0$ and a common reference frame. During one period of the external clock let $\theta(t)=U+2\pi Mt$, where the starting angle $U$ is uniform on the circle and independent of the integer winding $M$. Each path returns to its initial rotor at $t=1$. For fixed $|M|$, opposite orientations traverse the same length at the same speed. Let $X(t)=\cos\theta(t)$ and $Y(t)=\sin\theta(t)$ be normalized signed geometric readouts. Pair two readings on the same path, or on copies registered to the same initial phase and winding.
+
+`ARGUED` Retaining only $X$ makes the replacement $(U,M)\mapsto(-U,-M)$ invisible at every instant. Even a record of the whole period then hides the antisymmetric part of the winding law. Paired readings give
+
+$$
+\Phi(t)=2\,\mathbb E\!\left[X(0)(X(t)+iY(t))\right]
+       =\mathbb E\,e^{2\pi iMt}.
+$$
+
+Expanding $\cos U$ removes the term containing $e^{2iU}$ upon averaging. Integrating $\Phi(t)e^{-2\pi i m t}$ on $[0,1]$ gives $\Pr(M=m)$. At the grid times $t=j/n$, $j=0,\ldots,n-1$, the analogous discrete average gives $\Pr(M\equiv m\bmod n)$, the exact ambiguity of the finite grid. Independently redrawing the initial phase at the two times would instead give zero correlation.
+
+If $M=\pm1$ is known, a single pair $X(0),Y(1/4)$ suffices because $Y(1/4)=MX(0)$. Exact readings determine the orientation except on a null set. If both absolute reading errors are at most $0\le\delta<1$, the product of their signs still gives the true orientation whenever $|\cos U|>\delta$. Even if all other records are misclassified, the error probability is at most $2\arcsin(\delta)/\pi$.
+
+<a id="ou-fiber-winding-orthogonal-references"></a>
+
+**If the starting phase favors some windings, can two orthogonal clock references still read oriented transport?** `MODEL` Let a path start at phase $U$ and reach $U+D$ after time $t$, allowing any joint law of $U,D$. Draw one reference angle $\beta$ for each pair of readings, independently of the path, and write $X_\beta(t)=\cos(\theta(t)-\beta)$. Use one group of paired records for $X_\beta(0)X_\beta(t)$ and an identically prepared group for $X_\beta(0)X_{\beta+\pi/2}(t)$. Combine their two population means as real and imaginary parts and multiply by two to obtain $V$. [Winding readout for uniform starts](#ou-fiber-winding-paired-clocks)
+
+`ARGUED` Expanding the cosine on each path and putting $m_2=\mathbb E e^{-2i\beta}$ gives
+
+$$
+V=\mathbb E e^{iD}+m_2\,\mathbb E e^{i(2U+D)}.
+$$
+
+The estimator thus gives $\mathbb E e^{iD}$ for every joint start and transport law exactly when $m_2=0$. The residual has magnitude at most $|m_2|$, attained by deterministic $U,D$. With two distinct reference settings, a weighted mean of their two unit complex numbers vanishes only if they are antipodal and have equal weights. In the original angle this means equiprobable settings $0,\pi/2$, with separation taken modulo $\pi$ and an arbitrary common offset, corresponding to references $P,Pi$. This choice permits arbitrary dependence between starting phase and winding.
+
+If the first setting has actual probability $p$ and their separation is $\pi/2+e$, and the terminal quadrature offset from each actual base setting is independently calibrated to $\pi/2$, the worst absolute population bias is exactly
+
+$$
+|m_2|=\sqrt{(2p-1)^2+4p(1-p)\sin^2e}.
+$$
+
+For an integer winding $M$ set $D=2\pi Mt$. If residue $r$ has probability $\pi_r$, Fourier orthogonality on $n$ equally spaced times gives bias $m_2\mathbb E[e^{2iU}\mathbf 1_{M\equiv r\pmod n}]$ in that bin, of magnitude at most $|m_2|\pi_r$. Orthogonality here concerns the two clock references. This estimator uses one base reference per pair and reads both ends of the same path. Drawing independent base references changes the correlation and requires its own calibration.
 
 ### Reading a radius from one Hopf direction {#ou-hopf-radius-camera}
 
@@ -640,6 +766,21 @@ Across the $64$ gates, continuation requires $H_v(X)=u_a$. Given one solution $X
 A meeting specifies the images of two nonparallel signed axes. Those axes and their cross product determine a proper rotation uniquely from their images, so distinct circles meet in at most one projective point. For each dot product $+1/3$ or $-1/3$ there are $8\cdot3=24$ ordered pairs of signed diagonals. The $3!\,2^2=24$ proper signed coordinate permutations of the cube act freely on each set, since a rotation fixing a pair is the identity. The action is therefore transitive. Every compatible pair of axis correspondences is realized by exactly one cube rotation.
 
 Conversely, each cube rotation selects one target for each of the four source axes, so four circles pass through it. Conjugation sends $X$ and $-X$ to the same rotation, and these are its two lifts. The $24$ projective nodes thus lift to $48$ signed seeds on $S^3$. Transitivity on the eight signed diagonals gives $24/8=3$ projective nodes (six signed points) per circle. Each node contributes three other circles, all distinct across the three nodes. Each circle meets nine others, giving $32\cdot9/2=144$ intersecting pairs. A seed off the circles, on just one circle, or at a node admits $0,2,8$ same-oriented gate labels, respectively.
+
+**Continuation with a finite turn tolerance.** Allow a turn at most $\theta$ and put $r=\theta/2$. A seed then qualifies for a gate when its projective distance to the corresponding continuation circle is at most $r$. One tube has Haar probability $\sin^2r$. If $0\le\theta<\arcsin(1/3)$, tubes for incompatible pairs remain disjoint. All overlaps lie in disjoint neighborhoods of the $24$ cube rotations. In each neighborhood count the nearest of its four incident directions once and subtract the remaining multiplicity. The nearest body-diagonal line is selected by the signs of the three imaginary coordinates at the node. In round Hopf coordinates the volume element is $\rho\,d\rho\,dt\,da$. Integrating one tube outside its two nearest octants, then summing the four directions, gives the exact probability
+$$
+P(\theta)=32\sin^2r-\frac{24}{\pi^2}E(r),\qquad
+E(r)=24\int_0^{\sin r}\rho\,d\rho
+ \int_{-\pi/3}^{\pi/3}
+ \arcsin\!\left(\frac{\sqrt2\,\rho\cos a}{\sqrt{1-\rho^2}}\right) da.
+$$
+In particular, $P(\theta)=32\sin^2(\theta/2)-(24\sqrt6/\pi^2)\theta^3+O(\theta^5)$. The cubic correction measures how often the same seed qualifies near a node for more than one continuation circle. [Tube geometry and volume calculation](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
+
+**Preparing the seed from actual zeros.** Assume classical RH. Draw three independent positive zero ordinates $\gamma\le T$ uniformly with multiplicity and set $U=\{\gamma\log6/(2\pi)\}$ for each. The uniform Landau formula at the non-prime powers $6^j$ and the Erdős–Turán inequality give interval discrepancy $D_T=O(1/\log T)$. Use the three draws as the squared plane radius and two phases of the Hopf chart. Premultiply by a fixed unit quaternion $A$ with $Ai\bar A=(i+j+k)/\sqrt3$. Both pole fibers are then separated from every continuation circle. For each of the three coordinates, the angle inequalities with the other two fixed give only a bounded number of interval pieces. The set of the other two coordinates with a nonempty section lies within $O(r)$ of finitely many projected curves. Replacing the three marginal laws in turn therefore gives
+$$
+|P_T(\theta)-P(\theta)|=O\bigl(D_T(r+D_T)\bigr).
+$$
+For $\theta\to0$ with $\theta^2\log T\to\infty$, the actual-zero preparation retains the Haar cubic correction. The estimate uses independent draws and this specific seed map. [Proof of the zero-sampling transfer](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7299380882)
 
 `ARGUED` Fix a known seed $X$ and write $R=\operatorname{Ad}_X$. Allow a turn of at most $\delta$ between the oriented round arcs at $P$. A gate label $(a,b)$ then passes exactly when $\angle(Rv,u_a)\le\delta$, with $v=-u_b$. Suppose $0\le\delta<\delta_0=\arcsin(1/3)$ and put $\gamma=\arccos(1/3)=\pi/2-\delta_0$. Distinct signed targets are separated by at least $\gamma$. Since $2\delta<2\delta_0=\pi-2\gamma<\gamma$, each signed source can pass for at most one target. Reversing source and target together preserves the turn, so passing labels come in pairs.
 
@@ -759,178 +900,47 @@ O_S=(T,\tau(T),q_0^{-1}q(T)),
 $$
 where $H_i(q)=qi\bar q$ and $\tau(T)=\int_0^T\sqrt{1-\lVert\dot q\rVert_{g_{a,b}}^2}\,dt$. The common left action $q\mapsto gq$ is an isometry. When base coordinates are conjugated by the same $g$, $O_H$ is only transported in that common coordinate frame, while the relative spinor in $O_S$ is unchanged. The level set of the endpoint map $H_i$ is the whole fiber $qU(1)_i$. At fixed initial state $q_0$, coordinate time $T$ and proper time $\tau$, the possible endpoints for $O_H$ form the intersection of this fiber with the reachable set for that triple. Right multiplication transports the initial state together with the path. The signed relative spinor in $O_S$ recovers the endpoint from $q_0$. A projective reading identifies $q$ with $-q$ whenever both are reachable. Write a bilateral gate as $q\mapsto Lq\bar R$. Requiring its action on every input to equal right multiplication by $-i$ leaves only $(L,R)=(1,i)$ and $(-1,-i)$, which are the same action. A single fixed input has a larger stabilizer family. Thus uniqueness refers to the full-input operator class. The comparison below uses the same $T$, the same calibrated endpoint fiber, the same $\tau(T)$, and the signed terminal spinor. Base position and $\tau(t)$ along the route are finer observations.
 
+### Which signed phases recover a bilateral gate address? {#ou-native-triangle-phase-address}
+
+`ARGUED / CERT` Use a single native letter $G(q)=u q\bar v$ from the bilateral gate encoding, with $u=(1+b_L)/2$, $v=(1+b_R)/2$ and $b_L,b_R\in\{-1,1\}^3$ in the imaginary quaternion coordinates. The triple $q_0=q,q_1=Gq,q_2=G^2q$ has a common signed overlap $c$ because $G$ is orthogonal and $G^3=I$. One inverse letter and two forward letters end at $q_2$. Take the minor round arc directly or the two successive minor arcs through $q_1$. Work in the range $0\le c<1$, and write $\ell=\arccos c$. Here each arc has length $\ell$. The planar zero–$\pi$ S-arc comparison motivates keeping the arc calibration separate from the carried comparison. [Bilateral letters and the S-arc (§38.18)](https://github.com/the-omega-institute/trureturing-books/blob/8921a429ca1c47c0f619bc11e22e331286f67668/books/quantum-geometry/en/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md)
+
+For a unit imaginary Hopf axis $n$, use $H_n(q)=qn\bar q$. On a round minor arc from $x$ to $y$ the tangent connection coefficient is constant, with value $n\cdot\operatorname{Im}(\bar xy)/\sin\ell$. Indeed the arc is $x\cos s+(y-cx)\sin s/\sin\ell$ and its left-trivialized tangent is constant. Canceling the vertical phase along each leg and comparing the two endpoint lifts gives, in a fixed order of subtraction,
+
+$$
+\Delta(n)=\frac{\ell}{\sin\ell}\,n\cdot A,\qquad A=\operatorname{Im}(\bar q_0q_1+\bar q_1q_2-\bar q_0q_2).
+$$
+
+Left translate by $\bar q$ and put $d=\bar q b_L q$ and $U=(1+d)/2$. The translated vertices are $1,U\bar v,\bar U v$. The first and last terms in $A$ have imaginary difference $(d-b_R)/2$. The middle product is $v\bar U^2v=-vUv$, with imaginary part $-d/2-(1-d\cdot b_R)b_R/4$. Since $c=(1+d\cdot b_R)/4$, we obtain $A=-(1-c)b_R$ and $\Delta(n)=-a\,n\cdot b_R$, where $a=\ell\tan(\ell/2)$.
+
+The endpoint horizontal lifts and their induced rotation frames agree exactly when $n\cdot b_R=0$. In this range the phase has magnitude at most $\sqrt3\pi/2<\pi$. The right address sets its direction even when the seed and arc length vary.
+
+For real signed phase representatives with calibrated branch, let $M$ have $m$ unit axes as rows. Reversing the fixed subtraction sign gives clean vector $aMb_R$. A nearest-angle decoder uses the direction alone. For code vectors $p=Mb$, $q=Mb'$ with angle $\theta$, their equal-angle plane has distances $\|p\|\sin(\theta/2)$ and $\|q\|\sin(\theta/2)$ from the two vectors. The smaller distance is at most $\|p-q\|/2$, with equality only when the lengths match. If the words differ in one coordinate this latter number is the corresponding column norm. The shortest column bound is $\sqrt{m/3}$ because the three squared column norms sum to $m$.
+
+For $m\ge3$, a tight frame $M^{\mathsf T}M=(m/3)I$ attains that bound. All code lengths are $\sqrt m$ and the squared sine of the half-angle for Hamming distance $h$ is $h/3$. At the optimum every one-coordinate flip must join equal length vectors. This makes $\|Mb\|^2$ constant on the sign cube, and its $b_i b_j$ coefficients force the off-diagonal entries of $M^{\mathsf T}M$ to vanish. Unit tight frames exist for all $m\ge3$ by taking equally spaced rows on the latitude of height $1/\sqrt3$. Hence the exact Euclidean radius is $a\sqrt{m/3}$. A shortest-edge midpoint gives the same upper bound for any decoder given the amplitude. When noise is intrinsically circular, $k$ copies of the three coordinate axes attain $a\sqrt{k}$ for $m=3k$. Reports of different words at amplitudes $a,a'\le\pi/2$ are at least $\sqrt{k}(a+a')$ apart, so the open balls at the respective radii do not intersect.
+
+Two axes suffice for the right word alone. For $n_\pm=(9,\pm5,\pm8)/\sqrt{170}$, taking the sum and difference divided by $\sqrt2$ gives $(9b_1,5b_2+8b_3)/\sqrt{85}$ per unit amplitude. Set $\beta=\arctan(1/3)$. The four directions in one half-plane are $-3\beta,-\beta,\beta,3\beta$. The three successive gaps are $2\beta$ and the closing gap before the opposite half is $\pi-6\beta$. The smallest bisector distance is $3/\sqrt{85}$. Thus these two axes tolerate Euclidean error below $3a/\sqrt{85}$. Optimizing over all two-axis designs remains open.
+
+The full bilateral letter also needs just two signed readings if one measures each connection. Conjugating all triangle vertices exchanges $u$ and $v$, so a right phase on the conjugated triangle reads $b_L$ with the same $a$. Use axes parallel to $(4,7,21)$ for $b_L$ and $(7,9,20)$ for $b_R$. The absolute dot products are $2\{5,9,12,16\}/\sqrt{506}$ and $2\{2,9,11,18\}/\sqrt{530}$. The sixteen positive ratios are distinct. With both signs, the 64 possible letters give distinct oriented rays. The replay checks all 2,016 pairs and certifies nearest-angle identification for errors below $19a/1000$. When the report consists of one signed phase from a fixed side and the common overlap $c$, and the seed may vary, the opposite address remains ambiguous. Each letter admits a real unit seed at that same $c$, since conjugating $b_L$ sweeps the sphere of radius $\sqrt3$.
+
+Use classical RH explicitly to prescribe the Cayley half-angle $\ell=\arctan(1/(2\gamma))$ at a positive zero ordinate $\gamma$. Then $a=1/(8\gamma^2)+O(\gamma^{-4})$. The round arcs have size of order $\gamma^{-1}$, while their address-sensitive phase tolerances have size of order $\gamma^{-2}$. Exact rational preparations at the prescribed ordinate remain subject to the separate arithmetic constraints.
+
 ## A common-clock interval with finite fiber slew {#ou-fiber-clock-finite-slew}
 
-**MODEL falsifiable claim.** Fix the zero-$\pi$ S arc of §38.18.2 at the $R=1$ calibration. Parameterize both paths by common planar arclength $s\in[0,L]$ with $L=\pi$. The outer path has $|z|=1$, the inner path has $|z|=|\cos s|$, both use the same planar speed $v$, the S path stays horizontal, and the outer path adds right phase $\chi$ relative to its horizontal lift and uses $x(s)=-bv\,\chi'(s)\ge0$ to supply net fiber phase $-\pi/2$. Put $\beta=av\in(0,1)$, $A=\sqrt{1-\beta^2/4}$, $\mu=\beta(b/a)/2$, and
-$$
-m=\frac1L\int_0^L\sqrt{1-\frac{\beta^2}{(1+\cos^2s)^2}}\,ds .
-$$
-Require $x$ to vanish at both endpoints and take values in $[0,U]$ with $U<A$. Nonnegativity makes the compensating phase monotone. The speed profile $x$ is $\lambda$-Lipschitz. In the range
-$$
-0<\mu<\frac{\lambda L}{4},\qquad
-p_-:=\sqrt{\lambda L\mu}\le U,\qquad
-p_+:=\frac{\lambda L-\sqrt{(\lambda L)^2-4\lambda L\mu}}2\le U,
-$$
-let $f(x)=\sqrt{A^2-x^2}$ and
-$$
-F(x)=\frac12\left(xf(x)+A^2\arcsin\frac{x}{A}\right).
-$$
-Then the dimensionless terminal clock ratio $\tau(T)/T=L^{-1}\int_0^L f(x(s))\,ds$ of all admissible outer paths fills exactly the closed interval $[m_-,m_+]$, where
-$$
-m_+=\frac{2F(p_+)/\lambda+(L-2p_+/\lambda)f(p_+)}L,\qquad
-m_- =\frac{2F(p_-)/\lambda+(L-2p_-/\lambda)A}L .
-$$
-The two paths can therefore have the same terminal clock reading exactly when $m\in[m_-,m_+]$. If the speed cap $U$ and mean $\mu$ are retained but the slope and endpoint constraints are removed, measurable profiles fill $[A+(\mu/U)(f(U)-A),f(\mu)]$. The chord of $f$ between $0$ and $U$ gives the lower bound, attained by spending a fraction $\mu/U$ at $U$ and the rest at zero. The constant profile attains the upper bound by concavity. Interpolating these two profiles preserves their mean and attains every value in between.
-
-**Proof.** Write $\int_0^Lx=L\mu$. Under the endpoint and slope constraints, the flattest admissible profile is
-$x_+(s)=\min(p_+,\lambda s,\lambda(L-s))$, whose area is $p_+L-p_+^2/\lambda=L\mu$. The most concentrated admissible profile is
-$x_-(s)=\max(0,p_--\lambda|s-L/2|)$, whose area is $p_-^2/\lambda=L\mu$. Strict concavity of $f$ and layer-cake rearrangement, or successive two-level exchanges, place every admissible profile between these two profiles in convex order. Hence $x_-$ gives the lower integral bound and $x_+$ the upper bound. Direct integration gives $\int f=F/\lambda$ on each ramp and yields the displayed formulas. Convex combinations of the two profiles preserve the endpoints, mean, range, and Lipschitz bound. Their integrals vary continuously, so every intermediate value is attained. The action class here is the fixed monotone $U(1)_i$ compensation class. Allowing reverse fiber motion or changing endpoint speeds requires a new interval calculation.
-
-**Independent replay.** Take $\beta=3/5$ and $b/a=1$, hence $\mu=3/10$, and choose $U=3/4$, $\lambda=1/2$. With $z=\tan(s/2)$ the integrand for $m$ becomes a decreasing rationally weighted integral on $[0,1]$. Four thousand ninety-six equal rational rectangles with outward-rounded square roots give
-$$
-0.897787532716<m<0.898099287069 .
-$$
-Here $A=0.953939201417$, $p_+=0.403807575162$, and $p_-=0.686468424648$, while the formula gives
-$$
-[m_-,m_+]=[0.874977035601,0.895297569688].
-$$
-Thus finite slew with zero endpoint fiber speed cannot match the clocks. With the same cap $U=3/4$ and measurable compensation, the baseline endpoints are approximately $0.808160043301$ and $0.905538513814$. The bound on $m$ lies strictly inside this interval. The half-sum of the two extremal speed profiles has exact mean $3/10$. Sampling its clock integrand at $s_k=(k+1/2)L/65536$, $0\le k<65536$, gives a midpoint average of approximately $0.887926308955$. RH enters only through the frozen Chapter 3 declaration D5/S3/Zeros/GRH.riemannHypothesis, which supplies $\rho=1/2+i\gamma$ and therefore $|(\rho-1)/\rho|=1$. It retains the Cayley radius and discards height, multiplicity, and spectral weights. No prime count, smoothing, or zero-side error term is used.
+[A common-clock interval with finite fiber slew](appendix-g-s-arc-common-native-readout.md#s-arc-clock-finite-slew)
 
 ### Phase adjustment on both routes with stationary fiber endpoints {#ou-fiber-clock-rest-cap}
 
-`MODEL` Both the outer arc and the S-arc can use continuous fiber speeds. Require both routes to start at a common signed spinor and end at a common signed spinor, with their travelling clocks agreeing at every instant. Choose the shortest signed relative phase adjustment. If both fiber speeds vanish at departure and arrival, what is the infimum of their shared speed caps? Keep the common planar arclength $s\in[0,\pi]$ and time $t=s/v$. The outer arc is $z_O=-e^{-is}$, and the two halves of the S-arc are $z_S=-(1+e^{-2is})/2$ and $(1+e^{2is})/2$, joined at $s=\pi/2$. The chosen unit chart comes from the radius calibration $R=|(\rho-1)/\rho|$. Since $R^2-1=(1-2\operatorname{Re}\rho)/|\rho|^2$, [classical RH](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) gives $R=1$.
-
-`ARGUED` For horizontal lifts from the same signed spinor, the horizontal squared speeds divided by $(av)^2$ are $1/4$ and $(1+\cos^2s)^{-2}$. The horizontal S-arc endpoint is the outer endpoint multiplied on the right by $-i$. Lift the two right phases continuously to real values with $\chi_O(0)=\chi_S(0)=0$. Equal signed endpoints require $\chi_O(\pi)-\chi_S(\pi)=-\pi/2+2\pi m$ for some $m\in\mathbb Z$. We use the shortest branch $m=0$. Put $\beta=av\in(0,1)$, $k=b/a$, and $x_R=-k\chi_R'$ for $R=O,S$, with both $x_R$ continuous. Equality of accumulated proper time at every instant requires precisely
-
-$$
-x_O^2-x_S^2=D(s),\qquad D(s)=(1+\cos^2s)^{-2}-1/4 .
-$$
-
-A common spatial speed cap $w<1$ must satisfy $w\ge\beta$ because the horizontal speed reaches $\beta$ at the seam. Write $K=\sqrt{(w/\beta)^2-1/4}$, $Y=\sqrt{K^2-D}$, and use angle brackets for arclength averages. In the open interval $D>0$, continuity and the shortest branch's net phase condition $\langle x_O-x_S\rangle=k/2>0$ select $x_O>0$. Since $|x_S|\le Y$, the difference $\sqrt{D+x_S^2}-x_S$ lies between $K-Y$ and $K+Y$. With free endpoint speeds, choose $x_S=\lambda Y$ and $x_O=\sqrt{D+x_S^2}$ as $\lambda$ runs through $[-1,1]$. The feasible scale ratios on this branch fill the closed interval
-
-$$
-L(K)=2(K-\langle Y\rangle)\le k\le U(K)=2(K+\langle Y\rangle).
-$$
-
-Adding $x_O(0)=x_S(0)=x_O(\pi)=x_S(\pi)=0$ excludes both boundaries. Equality would force $x_O=K$ throughout the interior, violating continuity at the endpoints. Conversely, multiply the above $x_S$ by $\min(1,s/\epsilon,(\pi-s)/\epsilon)$ with $0<\epsilon<\pi/2$ and take the positive square root for $x_O$ using the squared-speed difference. Both speeds are continuous and vanish at the endpoints. As $\epsilon\downarrow0$, the net phases of the two extremal profiles approach the original boundaries. Varying $\lambda$ continuously attains every interior value of $k$. Thus on the shortest branch with stationary fiber endpoints, the feasible interval at fixed $w$ is exactly $(L(K),U(K))$.
-
-Put $K_0=\sqrt3/2$ and $K_c=\sqrt{\beta^{-2}-1/4}$. Both functions are continuous, and $L$ strictly decreases while $U$ strictly increases. On the shortest branch the strictly timelike domain is $L(K_c)<k<U(K_c)$ for both free and stationary fiber endpoints. In both cases the infimum of feasible caps is $\beta$ for $k\in[L(K_0),U(K_0)]$. At other feasible ratios, invert $L(K)=k$ or $U(K)=k$ to obtain $\beta\sqrt{K^2+1/4}$. With free endpoints the infimum is attained. With stationary fiber endpoints it is attained only for $L(K_0)<k<U(K_0)$. At the remaining feasible ratios any cap strictly between the infimum and one suffices. At $\beta=3/5$, the closed interval for free endpoints at $w=\beta$ has endpoints approximately $0.45385$ and $3.01025$. With stationary fiber endpoints, $k=1$ still allows matching clocks. Either boundary ratio of the closed interval precludes a match at $w=\beta$. Stationarity here applies to the fiber component, with fiber acceleration unrestricted. The two routes give the same clock curves and signed terminal spinor. Their intermediate base positions still differ.
-
-If other winding branches are allowed, the necessary and sufficient condition at fixed $w$ with stationary endpoints is that some $m\in\mathbb Z$ satisfy $L(K)<|1-4m|k<U(K)$. On branch $m$, $2\langle x_O-x_S\rangle=(1-4m)k$. Reversing both speeds changes the sign of this difference and preserves the squared-speed difference and the speed cap. For example, at $\beta=3/5$ and $k=1/13$ the shortest branch is infeasible with a strictly timelike cap, whereas $m=-3$ gives $13k=1$ in the open interval at $w=\beta$. [Derivation for the shortest relative phase adjustment](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7328003667)
+[Phase adjustment on both routes with stationary fiber endpoints](appendix-g-s-arc-common-native-readout.md#s-arc-clock-rest-cap)
 
 ## Distinguishing the equal-clock S-arc and semicircle by their base tracks {#ou-s-arc-ordered-hopf-tracks}
 
-The preceding section asks when the outer route can match the terminal proper time and fiber phase. Now let the instrument report oriented positions throughout the trip on the Hopf base sphere. Use the symmetric S-arc and upper outer semicircle of §38.18.2 of *Geometric Intuition of Quantum Computing*. The two inner semicircles each have radius $1/2$. The outer semicircle has radius $1$, and both routes have planar arclength $s\in[0,\pi]$. The Cayley calibration gives this same radius. For a nontrivial zero $\rho$, [@thm-ou-ch03-imported-rh] gives $\Re\rho=1/2$, so $|\rho-1|^2-|\rho|^2=1-2\Re\rho=0$ and $R=|(\rho-1)/\rho|=1$. The track calculation uses this radius alone and discards the zero ordinate, multiplicity, and spectral weight.
-
-`MODEL` Use the Berger metric $g_{a,b}$ above, the standard connection $\alpha_q(\dot q)=\langle\dot q,qi\rangle$, and the spacetime metric $-dt^2+g_{a,b}$ with the speed of light set to one. Both routes leave the same signed spinor at the same constant planar speed $v>0$. The endpoint record includes coordinate time $t=s/v$, the proper-time history $\tau(t)$, the oriented base endpoints, and the phase relative to a common terminal fiber reference. The signed phase is read modulo $2\pi$ and the projective phase modulo $\pi$. The full record also includes $H(q(t))=qi\bar q$.
-
-Here $\mathrm{Sp}(1)$ carries the heap $[x,y,z]=xy^{-1}z$ and the comparison $\kappa(x,y)=(1+\langle x,y\rangle)/2$. Unit multiplication on either side preserves the inner product. The Gram quadratic form for real coefficients $c_j$ is $((\sum_j c_j)^2+\|\sum_j c_j q_j\|^2)/2$. The comparison is one on equal spinors and zero at antipodes. Rational unit spinors give rational comparisons, while the continuous metric, connection, and time unit are model inputs. The heap preserves multiplication order, for example $[i,1,j]=k$ and $[j,1,i]=-k$.
-
-A common change of frame $q\mapsto gq\bar u$ with $g\in\mathrm{Sp}(1)$ and $u\in U(1)_i$ preserves the metric and connection and induces one $\mathrm{SO}(3)$ rotation on the base. A bilateral gate $q\mapsto Lq\bar R$ preserves the oriented fiber axis if and only if $\bar R i R=i$. If the probe axis is carried along by the right spinor, the base readings still undergo just the common left rotation. Once the start and finish are aligned at $-e_x$ and $e_x$, the remaining calibration is a single rotation about the $x$ axis. A right fiber phase can vary along the route without affecting the recorded position, since $H(qe^{i\chi})=H(q)$.
-
-**Constructing lifts with matching clocks (derivation within the model).** The section $q=(1+jz)/\sqrt{1+|z|^2}$ gives the connection form $\operatorname{Im}(\bar z\,dz)/(1+|z|^2)$. Its integrals cancel on the two halves of the S-arc. The outer semicircle's polar angle decreases from $\pi$ to $0$, giving integral $-\pi/2$. With horizontal lifts from a common start, the S endpoint is therefore the outer endpoint multiplied on the right by $-i$. The spinors of §38.18.4 satisfy $g_2g_1=i$, so right multiplication by $\bar g_1$ and then $\bar g_2$ realizes this terminal correction.
-
-To match proper time throughout the trip, put $\beta=av\in(0,1)$ and keep the S lift horizontal. The horizontal line element $a|dz|/(1+|z|^2)$ gives it a speed of $\beta/(1+\cos^2s)$, and the outer lift has horizontal speed $\beta/2$. Add a right phase $\chi(0)=0$ to the outer lift with
-
-$$
-h(s)=\sqrt{(1+\cos^2s)^{-2}-1/4},\qquad
-\chi'(s)=-\frac ab h(s),\qquad
-\frac ba=\frac2\pi\int_0^\pi h(s)\,ds .
-$$
-
-The magnitude of the outer vertical speed is $bv|\chi'|=\beta h(s)$. The squared spatial speeds agree pointwise and are below one. Integrating $d\tau=\sqrt{1-\|\dot q\|_{g_{a,b}}^2}\,dt$ gives the same proper-time history, while integrating $\chi'$ gives $\chi(\pi)=-\pi/2$, so the signed endpoints also agree. This construction sets the ratio $b/a$ and uses continuous fiber control.
-
-**Sharp gap for order-preserving matching (`ARGUED`).** Measure Euclidean chords on the unit base sphere. For each permitted rotation and matching, take the largest chord between matched positions, then minimize that maximum. Keeping the clock pairs equal values of $s$. Keeping only the order of positions allows any continuous, strictly increasing map $\theta(s)$ fixing the endpoints of the interval. The latter minimum also bounds the equal-clock comparison from below. The lower bound holds for arbitrary pairings of points, so allowing weakly monotone matchings gives the same optimum.
-
-In base coordinates $(-k,-j,i)$, direct quaternion conjugation gives $H(q)=N(z)=(2\Re z,2\Im z,1-|z|^2)/(1+|z|^2)$. The outer chart curve is $z_O(s)=-\cos s+i\sin s$, whose projection is a great semicircle. After alignment it is $C_w(\theta)=-\cos\theta\,e_x+\sin\theta\,w$ with unit $w=(0,w_y,w_z)$ and $\theta\in[0,\pi]$. On the first half of the S-arc take $z_S(s)=-\cos^2s+i\sin s\cos s$. The other half follows from $z_S(\pi-s)=-z_S(s)$. Setting $u=\cos^2s$ gives the base point
-
-$$
-P(s)=(X,Y,Z)=\frac{(\mp 2u,\ \pm 2\sqrt{u(1-u)},\ 1-u)}{1+u},
-$$
-
-where the upper signs are before the join and the lower signs after it. At the join $u=0$ gives $(0,0,1)$. At the two sites with $u=1/3$ the points are $(\mp1/2,\pm1/\sqrt2,1/2)$.
-
-Write the unit normal to the plane of the outer route as $n=(0,n_y,n_z)$. With $\eta=|n_z|$, the largest absolute normal component among these three points is
-
-$$
-\max\left\{\eta,\frac{\sqrt{1-\eta^2}}{\sqrt2}+\frac{\eta}{2}\right\}.
-$$
-
-For $\eta>1/\sqrt2$ the first term exceeds $1/\sqrt2$. On $[0,1/\sqrt2]$ the second term is concave and has endpoint values $1/\sqrt2$ and $1/2+1/(2\sqrt2)$, so it reaches the lower bound $1/\sqrt2$ only at $\eta=0$. For a probe point $P$ attaining the largest normal component, every $\theta$ gives $P\cdot C_w(\theta)\le\sqrt{1-(P\cdot n)^2}\le1/\sqrt2$. Even with independent choices of the three outer times, at least one pair has chord distance at least $d_*=\sqrt{2-\sqrt2}$.
-
-Take $w=e_z$. Orthogonally projecting $P(s)$ onto the $xz$ plane and normalizing gives the nearest outer point because $Z\ge0$. The projection has length at least $1/\sqrt2$, since
-
-$$
-\frac12-Y^2=\frac{(1-3u)^2}{2(1+u)^2}\ge0 .
-$$
-
-On the first half $X/Z=-2u/(1-u)$ increases from $-\infty$ to zero, and on the second half $X/Z=2u/(1-u)$ increases from zero to $+\infty$. The nearest-point parameter $\theta$ therefore increases continuously and strictly from $0$ to $\pi$. The largest chord is $d_*$ at $u=1/3$. Strictness of the normal bound forces the optimal plane to be the $xz$ plane. For $w=-e_z$ the nearest outer point to the join is at distance $\sqrt2$, so the optimal oriented semicircle is unique. This uniqueness concerns the base alignment. Quaternion lifts still have a sign and right fiber freedom. A small order-preserving perturbation of the matching away from the maximum error sites can also be optimal. If the left frame may vary along the route, set $\theta(s)=\arccos(-X(s))$ and then rotate about the endpoint axis separately at each point to align the transverse directions. This makes the positions coincide point by point.
-
-**Keeping the common clock (`ARGUED`).** Set $\theta=s$. Pair the comparisons at $s$ and $\pi-s$ and put $Y_+=2\sqrt{u(1-u)}/(1+u)$. The smaller dot product is $2u^{3/2}/(1+u)+\sqrt{1-u}(w_z Z-|w_y|Y_+)$. Since $Z\ge0$, $w=e_z$ maximizes this expression for every pair at once. The smallest possible maximum chord is thus $d_{\rm clock}=\sqrt{2-2F(u_*)}$, where
-
-$$
-F(u)=\frac{2u^{3/2}+(1-u)^{3/2}}{1+u},\qquad
-F'(u)=\frac{2\sqrt u(3+u)-\sqrt{1-u}(5+u)}{2(1+u)^2}.
-$$
-
-For $0<u<1$ the two terms of the difference in the numerator are positive. Comparing their squares gives the sign of $F'$ as the sign of $5u^3+33u^2+51u-25$. This polynomial is strictly increasing on $[0,1]$ and has opposite signs at the endpoints, so its unique interior root $u_*$ minimizes $F$. At $u_*$ one has $Z>0$, so every $w\ne e_z$ strictly lowers the smaller dot product for that pair. The optimal semicircle is unique here too. Already at $u=1/3$, one finds $F(1/3)=(1+\sqrt2)/(2\sqrt3)<1/\sqrt2$, proving $d_{\rm clock}>d_*$. To reproduce the numbers, bisect from rational endpoints $0,1$ until the sign-changing interval has width $2^{-64}$. This gives $u_*\approx0.387391098136$. Substitution in $F$ gives $d_{\rm clock}\approx0.783348633509$, while $d_*\approx0.765366864730$. For a direct check, set $s=\arccos\sqrt{u_*}$, calculate $qi\bar q$, and measure its chord to $C_{e_z}(s)$.
-
-**Independent replay (`NUM`).** Use standard-library Python component quaternion multiplication to evaluate $qi\bar q$ from $q=(1+jz)/\sqrt{1+|z|^2}$. At the two symmetric sites with $u=1/3$, the three coordinate squares are $1/4,1/2,1/4$. Checking the nearest point on each semicircle for 1441 directions gives the minimum over that direction grid $0.765366864730$. Direct nearest-point checks on $2049+2$ ordered positions give the same value. Sixty-four rational bisection steps for the cubic root give $u_*=0.387391098136$ and the synchronized value $0.783348633509$. Adding any right-fiber phase leaves every base position unchanged and the nearest-point parameter strictly increasing. The numerical grids cross-check the values. The global arguments above establish sharpness.
-
-**Position errors and the join (`ARGUED`).** Keep the oriented endpoint axis and base-sphere unit exactly calibrated. If each position report on either route can differ from its ideal value by at most $\epsilon$ in ambient $\mathbb R^3$, each pairwise chord changes by at most $2\epsilon$. Taking a maximum and then minimizing over alignments preserves this bound. For free matching, the three ordered probes already separate the two report classes when $\epsilon<d_*/2$. The threshold for the full synchronized position record is $d_{\rm clock}/2$. At equality the Euclidean midpoints of matched positions in an optimal alignment give a shared report. These midpoints may lie off the sphere.
-
-The normal component and the orthogonal planar projection have operator norm one. On the optimal plane the projected length is at least $1/\sqrt2$, so the derivative of normalization at these projected points has norm at most $\sqrt2$. For error measured directly between signed unit quaternions, expand $H(q)-H(p)=(q-p)i\bar q+pi(\bar q-\bar p)$ to bound the forward gain by two. With $p=1$ and $q=e^{j\theta}$ the chord ratio tends to two as $\theta\to0$. An entire right fiber shares one reading, so the full quaternion distance has no corresponding inverse bound.
-
-At the join put $\delta=s-\pi/2$. The coordinate formula gives $X=2\operatorname{sgn}(\delta)\delta^2+O(\delta^4)$, $Y=-2\delta+O(\delta^3)$, and $Z=1-2\delta^2+O(\delta^4)$. The common nonzero tangent $(0,-2,0)$ gives a $C^1$ curve. The one-sided accelerations are $(-4,0,-4)$ and $(4,0,-4)$, with difference $8e_x$. Projecting acceleration onto the sphere's tangent plane and dividing by the squared speed $4$ gives one-sided geodesic curvature vectors $-e_x$ and $e_x$. The outer great semicircle has zero geodesic curvature. Regular orientation-preserving reparametrizations and fixed base isometries preserve this distinction.
-
-The same normal projection applies to a [direct arc and two orthogonal geodesic legs](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-right-phase-transport). If the legs meet at a right angle and have lengths $\alpha,\beta\in(0,\pi/2)$ on the unit sphere, resolve the endpoints along the pivot and the two orthogonal tangents there. The absolute scalar triple product is $\sin\alpha\sin\beta$, while the endpoint dot product is $\cos\alpha\cos\beta$. Dividing by the norm of the endpoint cross product gives the pivot's absolute normal component to the plane of the direct arc, $\sin\alpha\sin\beta/\sqrt{1-\cos^2\alpha\cos^2\beta}>0$. The S-arc has a common tangent at its join and is distinguished by its curvature jump.
-
-`MODEL` The comparisons use a specified spacetime metric, connection, and position and phase scales. Implementing the Cayley radius and both clocks as physical measurements, calibrating the endpoint axis and errors, and realizing the allowed frame changes require independent instrument evidence.
+[Distinguishing the equal-clock S-arc and semicircle by their base tracks](appendix-g-s-arc-common-native-readout.md#s-arc-ordered-base-tracks)
 
 ### Planar timing, body proper time and native reachability {#ou-s-arc-actual-spindle-metric}
 
-`ARGUED` Transfer the same stereographic report tracks to the selected actual spindle with the perpendicular Hopf chart. A plane point $z=\rho e^{i\phi}$ gives $\theta=\arctan\rho$, up to a common azimuth rotation. The body metric is $d\theta^2/2+r(\theta)^2d\phi^2$, where $r=(\cos\theta+\sin\theta-1)/2$. Let $s$ denote the common planar arclength. On the waist semicircle $\rho=1$ and $|\phi'|=1$, so the body speed per unit $s$ is $r_0=(\sqrt2-1)/2$. On the S-arc halves $\rho=|\cos s|$ and $|\phi'|=1$ almost everywhere. Their common join $\rho=0$ is the registered past tip. In these coordinates the squared body speed per unit $s$ is
+[Planar timing, body proper time and native reachability](appendix-g-s-arc-common-native-readout.md#s-arc-actual-spindle-metric)
 
-$$
-U(\rho)^2=\frac{1-\rho^2}{2(1+\rho^2)^2}
-+\frac14\left(\frac{1+\rho}{\sqrt{1+\rho^2}}-1\right)^2.
-$$
-
-Rationalizing the angular radius deficit gives $r_0-r=(1-\rho)^2/[2(1+\rho^2)(\sqrt2+(1+\rho)/\sqrt{1+\rho^2})]$. Since $r_0+r<1$, the angular squared deficit is strictly below $(1-\rho)^2/[2(1+\rho^2)]$ for $\rho<1$. The radial term is at least this number since $1+\rho\ge(1-\rho)(1+\rho^2)$. Thus $U^2>r_0^2$ off the endpoints. At a common subluminal planar speed the two paths keep the same laboratory duration, but the actual S path has smaller static-product proper time. Both halves extend with bounded metric speed to the tip. Reflecting an entire body path preserves its metric speed and proper time. [Actual-metric proof](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306047373)
-
-If timing is adjustable, the clock comparison has an exact threshold. Let $\ell_{\mathrm S}>\ell_{\mathrm o}$ be the two body lengths, let $T$ be the common duration, and allow body speed in $[0,c]$ with a fixed cap $0<c<1$. For length $\ell\le cT$, the attainable proper-time interval is $[T-\mu\ell,\sqrt{T^2-\ell^2}]$, with $\mu=c/(1+\sqrt{1-c^2})$. The chord and tangent bounds of the concave lapse give the two endpoints by capped motion with rest and by constant speed. Interpolating the speed controls attains the intervening times. The two clocks can agree exactly when
-
-$$
-T\ge\frac{\ell_{\mathrm S}^2+\mu^2\ell_{\mathrm o}^2}
-{2\mu\ell_{\mathrm o}}.
-$$
-
-This is the condition $T-\mu\ell_{\mathrm o}\le\sqrt{T^2-\ell_{\mathrm S}^2}$. The threshold strictly exceeds $\ell_{\mathrm S}/c$, so both paths are feasible there. [Scheduling proof](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306156183)
-
-If the scalar body speed also begins and ends at zero and is Lipschitz with constant $A>0$, use the convex deficit rate $F(u)=1-\sqrt{1-u^2}$. For a feasible length $\ell$, the smallest total deficit is
-
-$$
-D_{\min}=(T-2a/A)F(a)+\frac2A\int_0^a F(w)\,dw,\qquad
-aT-a^2/A=\ell,\quad 0<a\le\min(c,AT/2).
-$$
-
-The optimizer is $\min(a,At,A(T-t))$. At clipped times every feasible speed is below this envelope, so the supporting line of slope $F'(a)$ gives the same integrated lower bound as on the central plateau.
-
-For the largest deficit, let $h_*=\min(c,\sqrt{A\ell})$ and set
-
-$$
-B_\ell(h)=\frac{F(h)}h(\ell-h^2/A)+\frac2A\int_0^h F(w)\,dw .
-$$
-
-The maximum is $D_{\max}=B_\ell(h_*)$, attained by one saturated ramp to $h_*$, a plateau for the remaining distance and a saturated ramp back to zero. For a candidate with maximum $h$, the nonnegative function $F(h)w/h-F(w)$ must contribute at least twice its integral over $[0,h]$ divided by $A$, because the speed traverses the whole range up and down. This gives the bound $B_\ell(h)$, which increases for $h\le h_*$. The two paths have a common clock once $D_{\min}$ for the longer path falls to $D_{\max}$ for the shorter. The threshold is unique since the former decreases strictly with duration and the latter is fixed. This imposes a bound on scalar speed change along the given paths. [Scalar speed-slew proof](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306473205)
-
-The finite-slew threshold approaches the unrestricted one from above with a positive correction of order $A^{-1}$. At small $A$, the threshold is $(\ell_{\mathrm S}/y+y)/\sqrt A+O(\sqrt A)$, where $y$ is the unique root in $(0,\sqrt{\ell_{\mathrm S}})$ of $3\ell_{\mathrm S}y-y^3=2\ell_{\mathrm o}^{3/2}$. The root follows by expanding $F(w)=w^2/2+O(w^4)$ in the two deficit formulas. [Limits of the speed-slew threshold](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306571612)
-
-At the past tip the limiting registered ambient derivatives are $(-1,-v_-)/2$ and $(1,-v_-)/2$, where $v_-$ is the incoming azimuth. Their dot product is zero. A continuous ambient velocity on this registered S path therefore requires a zero-speed reset at the tip. With that additional reset and scalar slew, the two S halves have equal body length. The smallest total deficit is $2D_{\min}(\ell_{\mathrm S}/2;T/2)$ by convexity of the minimum deficit in duration. The largest is $2D_{\max}(\ell_{\mathrm S}/2)$. The common-clock threshold is strictly later than the one allowing through motion. At large $A$ the leading ramp correction doubles for the S path. [Tip geometry and reset threshold](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306682934)
-
-For symmetric S samples near the tip the azimuths differ by $\pi$ and the common body radial distance is $u=\arctan(\sin t)/\sqrt2$. Their shortest report-sphere distances add through the pole. In the actual body, the tip expansion $r(\sqrt2u)=u/\sqrt2+O(u^2)$ gives cone angle separation $\pi/\sqrt2$. The cone chord and local metric comparison give direct distance $2u\sin(\pi/(2\sqrt2))+O(u^2)$, whereas the folded radial legs have length $2u$. The sampled S halves also have folded length $2u+O(u^3)$. At fixed duration $T$, the direct route gains proper time $(2/T)\cos^2(\pi/(2\sqrt2))u^2+O_T(u^3)$ when each route uses its own constant body speed. [Near-tip distance comparison](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306768517)
-
-Exact rational samples expose a separate feasibility condition for the fixed native gates. The inverse registered ray of the rational stereographic point $z$ is $[1-(\Im z)i+(\Re z)j]$. Both paths start at $1-j$, of squared norm $2$. The S point $z=(-4+2i)/5$ gives ray $5-2i-4j$ of squared norm $45$, a different rational square class. The outer point $z=(-3+4i)/5$ gives ray with norm-$2$ representatives $\pm(1-4i/5-3j/5)$. Every native word preserves the norm and the dyadic coordinate ring of the start. The two stated samples are therefore unreachable by any word in the literal 64-letter alphabet. A rational state-dependent left factor $p\bar q/N(q)$ sends one designated rational representative $q$ to another $p$, with squared norm $N(p)/N(q)$. This makes the arithmetic resources needed for a rational edge explicit. [Exact rational checks](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7306246063)
+[Confined acute S-arc words, their minimum clocks and their spectrum](appendix-g-s-arc-common-native-readout.md#ou-s-arc-confined-acute-words).
 
 ## How accurately do four readings recover height? {#ou-four-exposure-box-height}
 
@@ -949,6 +959,8 @@ On the band $[H,2H]$ fix a target separation $Hd$ with $0<d\le1$, and put $t=d/(
 At that scale, the critical-line $k$-coordinate secant bound gives $\|D\|_\infty\ge2t$ for every qualifying pair. It also gives $A\ge2t$. The sum has $\|S\|_\infty\ge B/\sqrt2\ge4/3$ by $A\le2/3$. All three terms of the distance formula reach the needed lower bound, and the top pair attains it. For a gap larger than $Hd$, the $k$-secant bound is strict by monotonicity. Thus the box distance is strictly larger as well. [Secant bound](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7285122865)
 
 For $0<\epsilon\le2/9$, let $t_\epsilon=\sqrt{(1-\sqrt{1-8\epsilon^2})/2}$ and $d_\epsilon=4t_\epsilon/(1+t_\epsilon)$. The top pair at separation $Hd_\epsilon$ can share a report at any scale because its best distance equals $2\epsilon$. Choosing the optimal scale for $d_\epsilon$ excludes any larger separation within the compact set of heights compatible with each report. Its extreme midpoint attains worst-case error $Hd_\epsilon/2$. At zero noise the height is identified exactly. When $\epsilon\ge2/9$, the two band endpoints can share a report at every scale, and returning the band center attains error $H/2$. [Continuous-height derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7289894566)
+
+See also [four exposures over arbitrary height bands](appendix-g-native-phase-readouts.md#ou-four-exposure-wide-band) and [right-phase resets between preparations](appendix-g-native-phase-readouts.md#ou-fiber-clock-exposure-resets).
 
 [Actual arc-body registration and tangent transport](appendix-a-actual-body-transport.md#ou-revolved-projective-reflection) continues the geometric construction and its exact normal clock.
 
