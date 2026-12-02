@@ -186,6 +186,69 @@ The ternary transport and rational fidelity kernel in *Omega Math* §1.3 have th
 Can both localization windows and the counting window have half-bandwidth strictly below $\log13$ while certifying the same two open boxes and exactly two zeros with multiplicity in $(0,21.1]$? In that bandwidth the prime sum can use at most $2,3,4,5,7,8,9,11$.
 :::
 
+::: {.example #ex-ou-two-zero-window-prime-certificate title="Distinguishing a double zero from two simple zeros with prime powers"}
+The preceding example uses windows of compact Fourier support to locate two zeros separately. A count of two in a single window can come from two simple zeros or one double zero. At the centroid, a double zero puts both contributions at the peak of the Poisson kernel. A split pair lowers both contributions.
+
+`ARGUED` Let $W=[a,b]$ and suppose the positively oriented rectangle $R=[1/4,3/4]\times iW$ has no zeros on its boundary. Take $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$, set $z=(s-1/2)/i$, and define
+
+$$
+P_j=\frac{1}{2\pi i}\oint_{\partial R}z^j\frac{\xi'(s)}{\xi(s)}\,ds .
+$$
+
+The analytic extension of $\xi/\zeta$ is holomorphic and nonvanishing on the rectangle, so the integral can use $\zeta'/\zeta$. The frozen classical RH places the nontrivial zeros on the critical line [@thm-ou-ch03-imported-rh]. Each residue counts analytic multiplicity. If $P_0=2$, list the ordinates as $\gamma_1\le\gamma_2$ with repetitions, so that $P_j=\gamma_1^j+\gamma_2^j$. Write $m=P_1/2$ for the centroid and obtain the centered moment $M_2(c)$ by replacing $z^2$ with $(z-c)^2$. The two-by-two moment determinant is the squared gap.
+
+$$
+\begin{aligned}
+D&=2P_2-P_1^2=(\gamma_2-\gamma_1)^2,\\
+D&=2M_2(c)-4(m-c)^2 .
+\end{aligned}
+$$
+
+For $h>1/2$, set $s=1/2+h+ic$ and $K_h(x)=h/(h^2+x^2)$. The points $s$ and $1-\bar s$ are both zero-free for $\xi$. Subtract their normalized logarithmic derivatives to cancel the constant. The functional equation and conjugation make the left side $2\operatorname{Re}(\xi'/\xi)(s)$, and each critical-line zero contributes $2K_h(c-\gamma)$ per copy. Put $Q(c)=\operatorname{Re}(\xi'/\xi)(s)$ and let $B(c)$ be the sum of the kernels at zeros outside the window. Then $U(c)=Q(c)-B(c)$ consists of the two in-window terms. [Frozen normalized resolvent with its nonvanishing hypothesis](lean:D5/S3/Zeros/Resolvent/XiNormalizedResolvent.xi_reading_normalized_resolvent_hasSum)
+
+At the centroid, $U(m)=2h/(h^2+D/4)$. Write $E_h(c)=2/h-U(c)$ for the deficit. Then $D=4h^2E_h(m)/U(m)\ge 2h^3E_h(m)$. The offsets are symmetric at the centroid, so $U'(m)=0$, and $|K_h''|\le 2/h^3$. Moving the probe to $c$ costs at most $2|c-m|^2/h^3$ in the lower bound for the deficit. The count, a centroid bracket, an upper bound on the total reading, and a lower bound on the exterior contribution thus suffice to test for a positive gap.
+
+A second reading uses the stationary point $t_*$ between the zeros. The function $f(t)=\xi(1/2+it)$ is real on the real axis. The same resolvent gives $(\log|f|)''=-\sum_\gamma m_\gamma/(t-\gamma)^2<0$ between zeros, where $m_\gamma$ is analytic multiplicity. Between the two distinct zeros the derivative of $\log|f|$ falls from positive infinity to negative infinity, so $f'$ vanishes exactly once there. For a double zero take $t_*$ to be that zero, which also satisfies $f'(t_*)=0$. The deficit $E_h(t_*)$ is the sum of the two terms $|\gamma_j-t_*|^2/[h(h^2+|\gamma_j-t_*|^2)]$, positive for a split pair and zero for a double zero. The bracket for $t_*$ costs at most $2\sup|K_h'|$ times its radius.
+
+`CERT` Take $W=[111.02,111.88]$. Along the bottom, right, top and left edges, the net signed crossings of the positive real ray by $\zeta$ are $(0,1,0,1)$. Each of the open subwindows $(111.029,111.030)$ and $(111.874,111.875)$ has count one, so both zeros are simple and
+
+$$
+\frac{44521}{62500}<D<\frac{178929}{250000},
+\qquad |m-111.45|<\frac{1}{400}.
+$$
+
+The exterior window $[114,115]$ has count one. To bracket $t_*$, evaluate $(\log|f|)'$ at $111.372723$ and $111.372724$, where it is positive and negative respectively. Both test points lie between the two subwindows. Substituting the brackets for the roots and the stationary point directly gives $0.642<E_{3/4}(t_*)<0.645$. The same contour method gives count two in the comparison window $[14,22]$, with one zero each in $(14.134,14.135)$ and $(21.022,21.023)$.
+
+At $h=3/4$ one has $\operatorname{Re}(s)=5/4$, where the logarithmic derivative of the Euler product converges absolutely. With $\psi=\Gamma'/\Gamma$, the prime-power calculation is
+
+$$
+\begin{aligned}
+Q(c)&=A(c)-\sum_{p^k\ge 2}(\log p)\,p^{-5k/4}\cos(ck\log p),\\
+A(c)&=\operatorname{Re}\left(\frac1s+\frac1{s-1}
+                 -\frac{\log\pi}{2}+\frac{\psi(s/2)}2\right).
+\end{aligned}
+$$
+
+A sieve gives $23150$ genuine prime powers through $X=2^{18}$. At $c=111.45,111.375$, the partial sums lie in $(-0.867193,-0.867192)$ and $(-0.863730,-0.863729)$ respectively, and $A(c)<1.438$ at both centers. Use $\sum_{n<j\le 2n}\Lambda(j)\le\log\binom{2n}{n}\le2n\log 2$ on successive dyadic intervals to bound the absolute tail by $2(\log 2)X^{-1/4}/(1-2^{-1/4})<0.385071$.
+
+- **Centroid reading.** At $c=111.45$ we get $Q(c)<2691/1000$. The exterior zero gives $B(c)\ge K_h(115-c)=150/2633$, with every other exterior term nonnegative. Subtracting $1/33750$ for the centroid offset gives $D>11590063/421280000$. This step uses the in-window count, the centroid bracket and one exterior zero as spectral inputs.
+- **Stationary-point reading.** At $c=111.375$ we get $Q(c)<336/125$ and $B(c)\ge48/877$, with $|c-t_*|<1/200$. Since $2\sup|K_{3/4}'|=4/\sqrt3<7/3$, we obtain $E_{3/4}(t_*)>8/3-336/125+48/877-7/600=19059/877000>1/50$.
+
+The replay uses $38$-digit interval arithmetic. The contours use Euler–Maclaurin with $N=128$ and $16$ correction terms, with periodic Bernoulli remainder less than $10^{-19}$. Cauchy's estimate on disks of radius $1/8$ bounds the derivative remainder at the stationary-point probes. Bisect each edge until the image of each segment under $\zeta$ lies in an open half-plane excluding zero. Check the endpoint imaginary signs on segments that may cross the positive real ray. Compute $\psi$ from the differentiated Stirling expansion with its periodic Bernoulli remainder after shifting right by $32$, then use the recurrence to shift back. [Replay program](../assets/two-zero-window-certificate.py) · [mpmath 1.3.0](https://pypi.org/project/mpmath/1.3.0/)
+
+`ARGUED` For any rational window whose boundary is already known to be zero-free, a finite Dirichlet sum plus the pole term gives refinable enclosures for $\zeta$ and $\zeta'$ in $\operatorname{Re}(s)>0$. Comparing term by term with $\int_N^\infty x^{-s}dx$ bounds the remainder for $\zeta$ by $|s|N^{-\sigma}/\sigma$, where $\sigma=\operatorname{Re}(s)$. Differentiation uses $x^{-\sigma-1}(1+|s|\log x)$ in the remainder integral. Subdivision on the compact contour bounds the denominator away from zero and allows the moment integrals to be refined. Whenever $D>0$, the enclosures eventually give a positive rational lower bound.
+
+Finite-tolerance local readings have a quantitative limitation. The even quartics $((t-2)^2-r^2)((t+2)^2-r^2)$ have count two in $W_0=[7/4,9/4]$, a zero-free boundary and centroid $2$ for all $0\le r\le1/8$, with $D=4r^2$. The centered second difference bounds the change in the two-term Poisson sum from $r=0$ by $2r^2/h^3$, uniformly in $c$. For $h=3/4$ and $r=1/128$, this gives $D=1/4096$ and a reading difference of at most $1/3456$. Smaller positive $r$ allow a split pair and a double zero to agree within any fixed positive tolerance in this model. The actual $\zeta$ spectrum must also satisfy its full prime-power identity.
+
+On the real projective line, $\operatorname{spread}([h:\sqrt D/2],[1:0])=hE_h(m)/2$. The exact separation of AXIOM-Ω Law II applies on a carrier equipped with the specified symmetric rational fidelity. If $\sqrt D/(2h)$ could be certified to be rational with reduced denominator at most $H$, every nonzero gap would satisfy $D\ge4h^2/H^2$. [OMEGA MATH on Law II and rational fidelity](https://github.com/the-omega-institute/trureturing-books/blob/f01ebf6407a2948f4020e2b08c726403648d2dc1/books/omega-math/en/ch01-axiom-omega-and-cic.md#def-ch01-axiom-omega)
+
+`MODEL` Use the preceding example's Cayley angle, fixed orthogonal axes and directed unit projection. Replacing the ordinates by the subwindow midpoints changes the projection by less than $8.1\times10^{-8}$. For each angle divide the half-width $0.0005$ by the square of the lower endpoint plus $1/4$, then replace the rotation factors one at a time. This bound covers ordinate substitution. Shared and independent draws require specified probabilities and joint preparations. The S-arc clock, Hopf projection and bilateral gates each use their own transport and calibration conditions. The directed distinction in the half-turn example concerns its specified readout.
+:::
+
+::: {.problem #prob-ou-two-zero-window-gap-promise title="A positive gap promise for actual two-count windows"}
+Given any rational window $W$ certified to have a zero-free boundary and count two with multiplicity, can the arithmetic of the actual $\zeta$ function certify a rational $\eta(W)>0$ in finite time with $D=0$ or $D\ge\eta(W)$, including when $D=0$? A verifiable rational denominator bound for the normalized half-gap of the actual ordinates remains open.
+:::
+
 A linear transport equation can retain information that a sum of tangent increments loses. On each accepted ordinate of the label-erased gate, set $\theta=\omega\gamma/2$. Take two unit quaternions $U=\cos\theta+\mathbf n\sin\theta$ and $V=\cos\theta+\mathbf k\sin\theta$ with fixed unit imaginary axes. Their separate traces in the defining complex representation depend only on $\theta$. Their ordered product $K=UVU^{-1}V^{-1}$ also probes $c=\mathbf n\cdot\mathbf k$. Quaternion multiplication gives $1-\operatorname{Re}K=2(1-c^2)\sin^4\theta$. Treating the four tangent increments as an ordinary sum gives zero for every choice of axes. Multiplication on the left by a fixed quaternion, however, is a linear map on four real coordinates, and ordered composition reproduces the exact result.
 
 Writing $m_j=\mathbb E[e^{ij\omega\gamma}\mid\mathrm{accepted}]$, the mean loop deficit is $(1-c^2)(3-4\operatorname{Re}m_1+\operatorname{Re}m_2)/4$. Parallel axes give zero. For orthogonal axes the mean lies between $0.74799$ and $0.74801$. The prime $2$ contributes between $-0.00201$ and $-0.00199$ to that mean through the second harmonic. This `CERT` bound uses the full zero spectrum filtered by the four-factor gate. The two transport axes and the loop observable are additional `MODEL` choices. The separate clock spectra leave their relative orientation undetermined.
@@ -752,6 +815,32 @@ After subtracting the losses the reading decreases strictly on the negative half
 `CERT` Outward rounding of the endpoint integral and the enclosed sixth ordinate gives $0.5677<P_*<0.5680$. At both endpoints, substitution of the first eight tabulated ordinates gives $-C_j<0.068$ except for pair six at the positive endpoint. The ninth positive ordinate exceeds $48$, so every later pair including the ninth satisfies $|C_j|\le160/48^2<0.070$. At the negative endpoint the full reading is at most $S_8(d)$ and any admissible allocation can raise it by at most $0.070P$. At the positive endpoint the unique largest coefficient is $-C_6>0.07353$, so the largest increase is exactly $-P C_6$. This allocation attains the threshold. [Odlyzko’s zero table](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)
 
 Continue with [orthogonal arcs and the transported frame](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-octant-orthogonal-routes).
+
+## Phase transport at a right junction {#filter-phase-at-right-junction}
+
+`ARGUED` Which phase transports preserve every local right replacement? Take smooth unitary parallel transport in a complex line bundle over the projective spinor space, using the unique short geodesic on each leg. The transport from start to finish composes at intermediate vertices, and geometric subdivision and immediate retracing already hold for parallel transport. Agreement of the two-leg transport with the direct transport on every sufficiently small right triangle is equivalent to zero curvature. In a local unitary frame the holonomy around the triangle is the exponential of the integral of the imaginary-valued curvature over a filling disk. If all these holonomies are the identity, the integrals vanish for sufficiently small triangles by continuity. Divide by their areas and shrink right triangles in each tangent two-plane to recover every curvature component. Conversely zero curvature gives trivial holonomy on contractible triangles, so every acute right replacement within a common lifted hemisphere preserves the transport.
+
+For such a flat clock phase the holonomy of a closed route is therefore a character of the two based homotopy classes. Its value on the negative lift is a number $h$ of absolute value one satisfying $h^2=1$, so it is $+1$ or $-1$. Both occur. Take the product connection over the covering spinor sphere and identify $(q,z)$ with $(-q,hz)$. It descends to the desired flat line bundle. At input $q=1$, when $h=-1$, the closed route repeating gate $2$ three times has holonomy $+1$ and the route repeating gate $30$ three times has holonomy $-1$. The two routes built from $L$ and $J$ at the [rational preparation for native right replacements](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-native-right-moves) both lift to the antipode, so both have holonomy $h$. On a globally trivial line bundle a flat connection has a global closed connection form. Twice a generator is contractible, so twice the period of this form is zero as a real or imaginary number. Its period vanishes, and only $h=+1$ is then possible. The sign detector thus requires an observer sensitive to the global identification of the phase fiber.
+
+Now compare the two-leg route through a local junction with the direct leg, using an ordinate drawn from the zero spectrum. Choose lifts so that the two leg overlaps adjacent to $q$ are positive. Let their lengths be $a,b>0$, let $e$ be the cosine between the directions from $q$ to its two neighbors, and assume the direct overlap is also positive. The two-leg clock time is $t=-K\log(\cos a\cos b)$ and the direct clock time is $t-\delta$ with
+
+$$
+\delta=K\log(1+\tan a\tan b\,e).
+$$
+
+Here $K>0$. The critical-line theorem [@thm-ou-ch03-imported-rh] fixes the real parts of the nontrivial zeros. Draw a signed ordinate $\Gamma$ from the [full Poisson mixture](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). Its cusp coefficient is $A=\sum_j p_j a_{\mathrm P}/Z_j$, where $a_{\mathrm P}$ is the common Poisson width. Write $F(s)=\mathbb E e^{is\Gamma}$. If one trial compares the two route phases using the **same** $\Gamma$, its mean cosine loss is $1-\Re F(\delta)$. The comparison cancels exactly at a right junction, even before averaging. For fixed $a,b$ and $e\to0$, the short-delay cusp from the paired zeros gives
+
+$$
+1-\Re F(\delta)\sim \tfrac A2 K\tan a\tan b\,|e|\log(1/|e|).
+$$
+
+The factor $\tan a\tan b$ ties the arithmetic sensitivity to the actual geometry of the two legs. If the apparatus independently redraws the ordinate for the direct route, at the same right junction its loss is $1-|F(t)|^2$, strictly positive for $t>0$. Indeed $|F(t)|=1$ would put all positive-mass ordinates on one shifted lattice of spacing $2\pi/t$, so all terms $e^{it\gamma}$ would have the same phase. Yet their [fixed-frequency average](ch02-quaternion-clocks-and-haar-zeros.md#sec-ou-2-3), counting multiplicity, tends to zero for $t>0$. For fixed $X=e^t>1$, Landau’s formula bounds the sum by $O_t(T)$, while $N(T)\sim T\log T/(2\pi)$. For shrinking positive right legs $1-|F(t)|^2\sim A t\log(1/t)$, since $\Im F(t)=O(t)$ in this preparation. The two protocols have identical marginal ordinate distributions. Their different right-junction baselines determine whether the measurement can be interpreted as the loss of a geometric equivalence. A finite ordinate approximation with finite variance instead has shuffled loss $\operatorname{Var}(\Gamma)t^2+o(t^2)$.
+
+The same ensemble also permits a comparison of signed clocks using two cosine expectations. Let $a,b$ be the durations of two positive arcs at the common speed, with $S=a+b$ and $d=|a-b|$. Given the hidden preparation, the first spin measurement is unbiased and the two signs disagree with probability $\beta$. The direct reading takes $\pm S$ with equal probabilities, and on opposite signs the broken route takes $\pm d$ with equal probabilities. A spectral reading $H$ strictly decreasing on $[0,B]$ gives a criterion for every preparation with $S\le B$. The expected broken-minus-direct difference is $\mathbb E[\beta(H(d)-H(S))]$, which vanishes exactly when the signs agree almost surely. Using only the first positive ordinate $g=\gamma_1$ and $H(x)=\cos(gx)$ gives a maximum budget $\pi/g\approx0.222261$.
+
+How far can adding the fourth ordinate extend that range? Retain the single reading $H(x)=(1-w)\cos(gx)+w\cos(rgx)$, with $r=\gamma_4/g\approx2.15249$ and probability $w$ of drawing the fourth ordinate. Put $y=gx$ and $k=rw/(1-w)$. For $H$ to decrease we need $\sin y+k\sin(ry)\ge0$. On $\pi/r<y<2\pi/r$, the second term limits $k$ to at most the minimum of $-\sin y/\sin(ry)$ on that interval. After $\pi$ the two sines exchange signs until $3\pi/r$, and the same ratio increases from zero to infinity, determining the endpoint. The optimal probability of the fourth ordinate is about $0.258721$, yielding a maximum budget $B\approx0.273889$. Among all nonnegative mixtures of these two ordinates this reaches $1.23229$ times the single-ordinate budget. Any longer interval contains some $d<S$ on opposite sides of the first minimum that give equal readings. Even at the optimal setting, an interior stationary point near $d=0.170630$ reduces sensitivity. With $d$ at this point and $S=d+\delta$, the reading difference starts at order $\delta^3$. [Monotonicity interval, optimal weight and interval calculation](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7285483141)
+
+Allowing arbitrary nonnegative weights on the first seven positive ordinates leaves the first and fourth as the unique optimal pair. Write $y_*,y_e$ for the interior stationary point and endpoint of the optimal reading above in dimensionless coordinates, and put $\lambda=-\sin y_e/\sin y_*>0$. Monotonicity requires a nonnegative weighted sum of the derivative factors at these two points. Its coefficients vanish for the first and fourth settings and are strictly negative for each of the other five, forcing their optimal weights to vanish. The eighth ordinate is the first addition that extends the interval. For the first eight ordinates the unique optimum assigns probabilities of approximately $0.699857,\ 0.275039,\ 0.025104$ to the first, fourth and eighth, respectively, with zero mass elsewhere. The maximum budget becomes $0.274588$. The new interior stationary point is near $0.162531$ in clock units. The same two-point test and derivative bounds on the whole interval certify the optimum. [Weights for the actual ordinates and interval certificate](https://github.com/the-omega-institute/trureturing-books/issues/1671#issuecomment-7285742909)
 
 ## Does averaging the corner reading before the spectral measurement change the required zero height? {#filter-shutter-prime-bandwidth}
 

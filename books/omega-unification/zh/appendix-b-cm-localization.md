@@ -774,99 +774,179 @@ $$
  =\frac{5143}{3200}>\frac85.
 $$
 
-这是指定载波空间上所有复线性组合的下界，包含全部交叉项。它仍未穷尽 $Q_m$：包络仅在 $512$ 格上变化，载波也只取上述正整数。全连续混合尾下界、实际完整残差 Gram 的验收及保留有限秩 Schur 修正的 $17/2$ 谱隙仍未解决。这条独立 CM 正性路线没有扩展[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，也没有证明一般 Hecke、Dedekind 或 Artin GRH，或零点单重性。
-
-### 正整数载波闭包的混合下界 {#sec-ou-appb-cm-positive-carrier-closure}
-
-固定支撑内增加载波数，与穷尽整个连续补空间是两个问题。前者可以不再设载波上限：完整 Gamma 能量的增长控制高载波，有限的带符号证书控制低载波。以下为手工推导（`ARGUED`），不新增 Lean 验证。
-
-在 $\mathcal H_{10}=L^2((0,10);\mathbb C)$ 中，取 $N=512$、$m=524288$、$\Delta=10/N$、$T=m\pi/5$，定义
+较粗的 $256$ 格包络空间还保留更强的下界。[完整整数证书](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d) 对同样的 $1\le p\le4096$ 给出 $\|V^{pp}\|\le98823/8192<121/10$。将格宽加倍，前述完整 Gamma 误差与算术交叉界分别降至 $1/128$ 与 $1/10$ 以下。因此该 $1048576$ 维空间上每个非零 $h$ 满足
 
 $$
-\psi_{p,j}(x)=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)e^{ipTx},
-\qquad p\ge1,\quad0\le j<N.
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\frac{2933}{200}-\frac{121}{10}-\frac1{256}-\frac1{10}
+ =\frac{15751}{6400}>2.
 $$
 
-这些函数正交归一，且每个细格的积分为零，因为细格恰含 $p$ 个周期，包络格恰含 $1024p$ 个周期。记其闭线性包为 $\mathcal S_+$，等距合成映射为 $U:\ell^2(\mathbb Z_{>0};\mathbb C^N)\to\mathcal S_+\subset Q_m\mathcal H_{10}$。各载波的复包络独立选择。令 $\mathfrak g$ 为完整 Gamma 型，$V_{10}$ 保留全部 $322$ 个带符号算术项及 $25,625,15625$ 处的本原修正。则对每个非零 $h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g$，有
+这些都是指定载波空间上所有复线性组合的下界，包含全部交叉项。它们仍未穷尽 $Q_m$：包络仅在有限个粗格上变化，载波也只取上述正整数。全连续混合尾下界、实际完整残差 Gram 的验收及保留有限秩 Schur 修正的 $17/2$ 谱隙仍未解决。这条独立 CM 正性路线没有扩展[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)，也没有证明一般 Hecke、Dedekind 或 Artin GRH，或零点单重性。
+
+### 正负整数载波的闭包与仍缺失的方向 {#sec-ou-appb-cm-positive-carrier-closure}
+
+加入负载波后，不能只把正载波结论复共轭：两个符号之间仍有完整 Gamma 耦合。以下手工推导（`ARGUED`）直接控制该耦合，再让载波数趋于无穷。沿用上节的 $N=512$、$m=524288$、$\Delta=10/N$、$T=m\pi/5$ 与 $\psi_{p,j}$，但令 $p\in\mathbb Z\setminus\{0\}$。这些函数仍正交归一，且每个细格的均值为零。记其等距合成算子为 $U$，闭张成空间为 $\mathcal S_{\pm}\subset Q_m\mathcal H_{10}$；每个载波独立携带任意 $512$ 格复包络。
+
+**异号 Gamma 块。** 上节的完整三角形与矩形积分公式对所有非零有号 $p,q$ 仍成立。特别地，$p\ne q$ 时，同格两三角形给 $K_\alpha$ 的贡献为 $-2\operatorname{Re}(u_\alpha z_{pq}(\alpha))/\Delta$；$q=-p$ 不例外。其绝对值估计只用
 
 $$
-\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|_2^2}
- >-\frac{8393}{3200}>-\frac{21}{8}>-\frac{121}{40}.
+|z_{pq}(\alpha)|=
+ \frac1{\sqrt{(\alpha^2+p^2T^2)(\alpha^2+q^2T^2)}}.
 $$
 
-**完整耦合的统一预算。** 先取有限载波组合。写 $\alpha_\ell=\ell+1/2$，并把完整 Gamma 压缩写为 $D+E$，其中 $D=\operatorname{diag}_p(\tau_0(pT)I_N)$。对任意有限 Gamma 部分和，格端点相位均为一；逐格积分再对格距离求几何级数，给出其误差块
+因此前述块界以 $|p|,|q|$ 代替 $p,q$ 即可。采用 Schur 权 $|p|^{-1/2}$ 时，每个绝对频率恰出现两次，行预算加倍。对任意有限有号载波集及每个 Gamma 部分和，都有
 
 $$
-\|E_J^{pq}\|\le\frac4\Delta\sum_{\ell<J}
- \frac1{\sqrt{(\alpha_\ell^2+p^2T^2)(\alpha_\ell^2+q^2T^2)}}
-\le\frac4\Delta\left(\frac1{T^2pq}
- +\frac{2+|\log(p/q)|}{T\max(p,q)}\right).
+\|E\|\le\varepsilon_{\pm}
+ :=\frac{128}{\Delta T}+\frac{24}{\Delta T^2}
+ <\frac1{50}+\frac3{262144000}<\frac1{32},
+\qquad
+G=\operatorname{diag}_{p\ne0}(\tau_0(|p|T)I_N)+E.
 $$
 
-第二步把递减函数的半整数和上界为零点值加积分，再在 $T\min(p,q)$ 与 $T\max(p,q)$ 处分段。用 Schur 权 $p^{-1/2}$，对数项在 $q\le p$ 与 $q>p$ 的加权行和分别至多为 $8/T$；这是积分 $\int_0^1(2-\log x)x^{-1/2}\,dx=8$ 与 $\int_1^\infty(2+\log x)x^{-3/2}\,dx=8$。离散修正用 $\sum_{q\ge1}q^{-3/2}<3$。所以对每个 $J$ 及载波集合，连同完整极限，均有
+最后的数值比较只用 $\pi>25/8$。对部分和，右侧对角元也取对应部分和，而误差常数不变。
+
+**算术预算不加倍。** 将前述 $\mathsf H$ 视为全整数离散 Hilbert 变换在 $\mathbb Z\setminus\{0\}$ 上的压缩，仍有 $\|\mathsf H\|\le\pi$。相同的端点相位交换子公式给出 $\|V_{\rm cross}\|<97/512<1/5$，包括异号交叉项。因为 $V_{10}$ 是实算子，$V^{-p,-p}=\overline{V^{pp}}$，所以 $1\le|p|\le4096$ 时仍有 $\|V^{pp}\|<257/20$；较高载波则用完整算子界 $\|V_{10}\|<1269/50$。全部 $322$ 个有号项与 $25,625,15625$ 处的本原修正均保留。
+
+**高载波的完整 Gamma 增长。** 当 $|p|\ge4097$ 时，$|p|T>s_0=4097\cdot327680=1342504960$。保留前 $64$ 项，并对完整余尾作积分下界，得到
 
 $$
-\|E_J\|,\ \|E\|\le\varepsilon_\Gamma
- :=\frac{64}{\Delta T}+\frac{12}{\Delta T^2}
- <\frac1{100}+\frac3{524288000}<\frac1{64}.
-$$
-
-算术交叉项也须保留。对有向平移 $T_rf(x)=f(x+r)$，区间外延零，写 $r=(d+\theta)\Delta$，令 $(\mathsf S_dx)_j=x_{j+d}$，越界项取零。异载波部分恰为
-
-$$
-\mathsf C_r=\frac{i}{\Delta T}
- (\mathsf Z_r\mathsf H-\mathsf H\mathsf Z_r)
- \otimes(\mathsf S_d-\mathsf S_{d+1}),\qquad
-\mathsf Z_r=\operatorname{diag}_p(e^{ipTr}),\quad
-\mathsf H_{pq}=\begin{cases}(p-q)^{-1},&p\ne q,\\0,&p=q.\end{cases}
-$$
-
-两个交集子格的端点相位差符号相反，直接积分即得此式，没有周期回绕。圆周 Fourier 乘子 $i(\pi-u)$ 给出 $\|\mathsf H\|\le\pi$，而移位差的范数至多为二。[完整系数枚举](https://gist.github.com/AlyciaBHZ/128e57101be7943fa13a4d341780ece6/5051fd231da40e25f0b2450f50f87ebb727f338d)给出 $A=\sum_n|a_n|<97$，故
-
-$$
-\|V_{\rm cross}\|\le\frac{4\pi A}{\Delta T}
- =\frac A{512}<\frac{97}{512}<\frac15.
-$$
-
-绝对值只用于误差预算。同载波块 $V^{pp}$ 仍使用原符号；[有理整数证书](https://gist.github.com/AlyciaBHZ/e0f05523842220e3f37ff61b1115532e/8e5a7f2a88bf428c9e65cb4d8f881f8ef4213711)保留有限 Toeplitz 平方的端点修正，给出 $\|V^{pp}\|\le1682489/131072<257/20$（$1\le p\le4096$）及 $\tau_0(T)>2933/100$。对其余载波，直接使用上文完整算子的 $\|V^{pp}\|\le\|V_{10}\|<1269/50$。
-
-**高载波由完整 Gamma 增长控制。** $\tau_0(t)$ 在 $t>0$ 上递增。由 $\pi>25/8$，对 $p\ge4097$ 有 $pT>s_0=4097\cdot327680=1342504960$。保留前 $64$ 项，并用完整余尾的对数下界，得到
-
-$$
-\tau_0(pT)>\sum_{\ell=0}^{63}
- \frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
+\tau_0(|p|T)>
+ \sum_{\ell=0}^{63}\frac{2s_0^2}{\alpha_\ell(\alpha_\ell^2+s_0^2)}
  +\log\left(1+\frac{4s_0^2}{129^2}\right)
  >\frac{3061}{250}+\frac{16851}{500}
  =\frac{22973}{500}>\frac{4593}{100}.
 $$
 
-这里两个有理下界可直接复算。设 $x=1+4s_0^2/129^2$、$y=x/2^{48}$，则 $1<y<2$。正项级数 $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$ 满足 $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$；前一个有限有理和则大于 $3061/250$。没有舍弃 Gamma 尾。
+这两个有理下界可直接复算：置 $x=1+4s_0^2/129^2$、$y=x/2^{48}\in(1,2)$ 及 $\ell_{12}(w)=2\sum_{k=0}^{11}w^{2k+1}/(2k+1)$。前面的有限有理和大于 $3061/250$，而正项对数级数给出 $\log x>48\ell_{12}(1/3)+\ell_{12}((y-1)/(y+1))>16851/500$。
 
-**闭包中的准确型定义域。** 有限组合的跳跃只产生 $O(v)$ 的平方平移增量，因此属于完整 Gamma 型定义域。仅有 $L^2$ 收敛还不足以延伸能量。令 $\mathfrak g_J$ 为前 $J$ 项的非负 Gamma 型，并置
-
-$$
-d_J(p)=2\sum_{\ell<J}\frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
-$$
-
-对固定 $J$，型与对角算子都有界。故先由有限序列的稠密性，对任意 $z\in\ell^2(\mathbb Z_{>0};\mathbb C^N)$ 延伸为
+**闭包中的准确形式域。** 令 $\mathfrak g_J$ 保留前 $J$ 个非负 Gamma 项，置
 
 $$
-\left|\mathfrak g_J(Uz)-\sum_{p\ge1}d_J(p)\|z_p\|^2\right|
- \le\varepsilon_\Gamma\|z\|^2.
+d_J(p)=2\sum_{\ell<J}
+ \frac{(pT)^2}{\alpha_\ell(\alpha_\ell^2+(pT)^2)}.
 $$
 
-两侧非负能量分别单调收敛，故 $Uz\in\operatorname{Dom}\mathfrak g$ 当且仅当 $\sum_{p\ge1}\tau_0(pT)\|z_p\|^2<\infty$。对这个定义域，载波截断余项的 Gamma 能量至多为其加权尾和加 $\varepsilon_\Gamma$ 倍的平方范数，趋于零。因此有限组合是该受限型的型核，全部交叉项的有界预算也延伸到此定义域。
-
-最后，对每个非零 $z_p$，同载波对角能量在 $p\le4096$ 时严格大于 $(2933/200-257/20)\|z_p\|^2$，在 $p\ge4097$ 时严格大于 $(4593/200-1269/50)\|z_p\|^2$。扣除全部交叉预算后，统一下界为
+固定 $J$ 时，形式与对角算子均有界，故有限序列的稠密性把同一误差界推广至每个 $c\in\ell^2(\mathbb Z\setminus\{0\};\mathbb C^N)$：
 
 $$
-\min\left\{\frac{2933}{200}-\frac{257}{20},
-             \frac{4593}{200}-\frac{1269}{50}\right\}
- -\frac1{128}-\frac15=-\frac{8393}{3200}.
+\left|\mathfrak g_J(Uc)-\sum_{p\ne0}d_J(p)\|c_p\|^2\right|
+ \le\varepsilon_{\pm}\|c\|^2,
+\qquad
+Uc\in\operatorname{Dom}\mathfrak g
+ \iff\sum_{p\ne0}\tau_0(|p|T)\|c_p\|^2<\infty.
 $$
 
-载波数已无限，空间却未穷尽：$\Delta^{-1/2}\mathbf1_{(0,\Delta)}e^{-iTx}$ 是单位向量，属于 $Q_m\mathcal H_{10}\cap\operatorname{Dom}\mathfrak g$，且正交于 $\mathcal S_+$。其余方向及全部耦合、整个连续尾的混合下界、完整残差 Gram 验收与含有限秩 Schur 修正的 $17/2$ 谱隙仍待证明。此结果属于独立 CM 正性路线；[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)、一般 Dedekind、Hecke、Artin GRH 和零点单重性的边界不变。
+后一个等价关系由两侧非负能量的单调收敛得到。载波截断余项的 Gamma 能量至多为相应加权尾和加上 $\varepsilon_{\pm}$ 倍的平方范数，二者都趋于零。因此有限载波组合在此限制形式的形式范数下稠密，而不是仅凭 $L^2$ 收敛延拓无界能量。
 
+低载波沿用 $\tau_0(T)>2933/100$；高载波用刚证明的增长界。减去完整 Gamma 与算术交叉预算后，对每个非零 $h\in\mathcal S_{\pm}\cap\operatorname{Dom}\mathfrak g$ 有
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >\min\left\{\frac{2933}{200}-\frac{257}{20},
+              \frac{4593}{200}-\frac{1269}{50}\right\}
+  -\frac1{64}-\frac15
+ =-\frac{4209}{1600}>-\frac{53}{20}>-\frac{121}{40}.
+$$
+
+限制到正载波时，Schur 行预算减半，完整 Gamma 误差回到 $64/(\Delta T)+12/(\Delta T^2)<1/64$。相同的形式域论证因而保留更强的正载波下界
+
+$$
+\frac{\mathfrak g(h)/2+\langle h,V_{10}h\rangle}{\|h\|^2}
+ >-\frac{8393}{3200}>-\frac{21}{8}
+ \qquad(0\ne h\in\mathcal S_+\cap\operatorname{Dom}\mathfrak g),
+$$
+
+其中 $\mathcal S_+$ 是仅取 $p>0$ 的闭张成空间。
+
+**先分辨细格相位，再取闭包。** 缺失方向有一个精确的坐标系。令 $M=1024$、$h=10/m$、$w_s=e^{2\pi is/M}$，写成 $x=(jM+k)h+u$，其中 $0\le k<M$、$0<u<h$。定义
+
+$$
+\begin{aligned}
+\psi_{s,p,j}(x)&=\Delta^{-1/2}\mathbf1_{(j\Delta,(j+1)\Delta)}(x)
+ w_s^ke^{ipTx},\\
+(F_sz)_{jM+k}&=M^{-1/2}w_s^kz_j,
+\qquad p\in\mathbb Z\setminus\{0\}.
+\end{aligned}
+$$
+
+每个细格上，非零整数傅里叶模构成零均值子空间的正交归一基；对 $k$ 的有限傅里叶变换是酉的。因此取遍 $0\le s<M$ 才穷尽 $Q_m\mathcal H_{10}$。前述闭包恰为 $s=0$。现在加入 $s=1$，保留独立复包络和全部耦合，记其闭张成空间为 $\mathcal S_{01}$。
+
+**完整的同载波有号块。** 令 $\mathsf S_d$ 为无周期回绕的细格移位，记 $F=(F_0,F_1)$、$B_d=F^*\mathsf S_dF$，其块为 $B_d^{st}=F_s^*\mathsf S_dF_t$。当 $d=aM+b$、$0\le b<M$ 时，直接有限求和给出
+
+$$
+B_d^{st}=\frac{w_t^b}{M}\left[
+ \sum_{k=0}^{M-b-1}(w_t/w_s)^k\mathsf S_a
+ +\sum_{k=M-b}^{M-1}(w_t/w_s)^k\mathsf S_{a+1}\right],
+$$
+
+右侧移位作用于 $N$ 个包络格，区间外补零。当 $r=(d+\theta)h$、$0\le\theta<1$ 时，精确积分给出有向平移块
+
+$$
+(T_r)_{s,p;t,q}=\begin{cases}
+ e^{ipTr}[(1-\theta)B_d^{st}+\theta B_{d+1}^{st}],&p=q,\\
+ \displaystyle\frac{i(e^{ipTr}-e^{iqTr})}{2\pi(p-q)}
+ (B_d^{st}-B_{d+1}^{st}),&p\ne q.
+\end{cases}
+$$
+
+两个扇区的同载波耦合保留在完整的 $1024$ 维 Hermitian 块 $V^{pp}$ 中。[整数程序及全部有号载波收据](https://gist.github.com/AlyciaBHZ/2909a08b3efd0c48b7e1ef2b78a8ee1f/d0155d062bec659d6b572799ae333cf108e395e5) 保留每个算术符号与本原修正，并对每个 $1\le|p|\le8192$ 证明 $\|V^{pp}\|\le7797869/524288<31/2$。两个符号分别验算，因为单独复共轭也会改变相位扇区。程序以分母 $W=2^{25}$ 舍入相位与复权重，再以 $D=2^{20}$ 舍入系数。每个复数加项的误差至多为 $200/W+2/D$，总算子误差不超过 $8\cdot322(200/W+2/D)=5313/262144<1/40$。
+
+把每个包络格的两个扇区坐标排在一起。对舍入后的块系数 $q_{-d}=q_d^*$ 与 $Q_{ij}=q_{j-i}$，整数卷积给出 $Q^2$ 的第一行。其余各项使用精确的非交换递推
+
+$$
+(Q^2)_{i+1,j+1}-(Q^2)_{ij}
+ =q_{-(i+1)}q_{j+1}-q_{N-1-i}q_{-(N-1-j)}.
+$$
+
+$2\times2$ 乘积的次序和两个端点项都不省略。对元素 $a+ib$，其模的两倍以上界 $2\max(|a|,|b|)+\min(|a|,|b|)$ 支付。完整标量行和及向上取整的整数平方根给出范数证书。计算前，$|q_d|$ 的各分量均小于 $50D$，从而 $32N^2(50D)^2<2^{100}$ 控制有号 $128$ 位整数运算中的全部中间量。独立的任意精度直接乘法核对 $p=1,-1,3890,-8192$ 的内部与端点元素。验收不使用数值特征值或无限 Toeplitz 符号。
+
+**同一边界估计控制两种完整交叉预算。** 令 $E_b$ 把包络向量注入每个包络格的最后一个细格。精确恒等式 $\mathsf S_1F_t=w_tF_t+M^{-1/2}E_b(\mathsf S_1-I)$ 保留最外侧端点；最右边的 $\mathsf S_1$ 作用于包络格。由于 $\mathsf S_dE_b$ 的每个存活列都处于同一个细格剩余类，$\|F^*\mathsf S_dE_b\|\le\sqrt{2/M}$。因此
+
+$$
+\kappa:=\sup_d\|B_d-B_{d+1}\|
+ \le2\sin(\pi/M)+4/M<9/896,
+\qquad
+\|V_{\mathrm{off}\ p}\|\le A\kappa<873/896.
+$$
+
+算术估计由前述全整数 Hilbert 交换子推出，包含异号载波。它只适用于不同载波；同载波的扇区耦合已经在 $V^{pp}$ 内验收。
+
+对完整 Gamma 型，令 $\rho=e^{-\alpha h}$、$u_\alpha=1-\rho$、$Z_-=((\alpha-ipT)(\alpha-iqT))^{-1}$，并记
+
+$$
+\begin{aligned}
+R_\rho&=(I-\mathsf S_1)(I-\rho\mathsf S_1)^{-1}
+ =\sum_{d=0}^{m-1}\rho^d(\mathsf S_d-\mathsf S_{d+1}),\\
+E_\alpha^{pq}&=\frac{u_\alpha}{h}
+ \left[Z_-F^*R_\rho F+\overline{Z_-}F^*R_\rho^*F\right],
+\qquad \|F^*R_\rho F\|\le\kappa/u_\alpha.
+\end{aligned}
+$$
+
+这里 $\mathsf S_m=0$。细格三角形上的精确积分给出对角误差 $u_\alpha(Z_-+\overline{Z_-})/h$ 和正距离误差 $-u_\alpha^2\rho^{d-1}Z_-/h$，恰是上述预解式压缩前的系数，未舍弃任何 Gamma 项或边界。使用与上文相同的绝对频率比较及有号 Schur 权，对每个 Gamma 部分型和对应的部分对角 $D_J$，一致有
+
+$$
+\|G_J-D_J\|\le\kappa\left(\frac{64}{hT}+\frac{12}{hT^2}\right)
+ <\frac9{896}\left(\frac{256}{25}+\frac3{512000}\right)
+ =\frac{47185947}{458752000}<\frac18.
+$$
+
+此处比较的是有限部分型与有限部分对角。前述单调收敛论证说明，$\mathcal S_{01}$ 中的精确型定义域是 $\sum_{s=0}^1\sum_{p\ne0}\tau_0(|p|T)\|c_{s,p}\|^2<\infty$，有限载波和构成型核。
+
+当 $|p|\ge8193$ 时，以 $8193\cdot327680$ 为下端，前 $64$ 个正 Gamma 项加上完整对数尾给出 $\tau_0(|p|T)>473/10$；正项十二项对数级数验收这个有理比较。合并全部预算，得到手工推导的下界
+
+$$
+\frac{\mathfrak g(f)/2+\langle f,V_{10}f\rangle}{\|f\|^2}
+ >\min\left\{\frac{2933}{200}-\frac{31}{2},
+              \frac{473}{20}-\frac{1269}{50}\right\}
+ -\frac1{16}-\frac{873}{896}
+ =-\frac{61977}{22400}>-\frac{121}{40}
+ \quad(0\ne f\in\mathcal S_{01}\cap\operatorname{Dom}\mathfrak g).
+$$
+
+其余 $1022$ 个相位扇区仍含有真实的连续尾方向；$s=2$ 的一个基向量就与 $\mathcal S_{01}$ 正交。要覆盖全连续混合尾，仍须控制这些方向的能量及全部耦合。完整残差 Gram 的验收和保留有限秩 Schur 修正的 $17/2$ 谱隙也仍未解决。[紧凑 Dirichlet GRH 证明及 Brox、Rubinstein 简化的覆盖范围](ch03-riemann-zeros-fejer-and-landau.md#sec-ou-3-1-1-rallis-bridge)不变；一般 Dedekind、Hecke、Artin GRH 与零点单重性仍分别开放。
 
 ### 适合支撑穷尽的目标
 

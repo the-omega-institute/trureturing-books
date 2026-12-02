@@ -41,6 +41,31 @@ $$
 
 即使补足等待时间，真实移动也会改变相位差律。令 $Z$ 按五站权重抽取，使 $E Z=E Z^2=0$。以 $H(t)=E|Z+tb|$ 表示平均距离，则 $H'(0)=0$，$H''(t)\ge1/[2(1+t)^3]$，因为 $E[\Im(Z\bar b)^2]=1/2$。于是 $\Re(E F(Z)\bar b)=H'(\tau)>0$。含半数同行事件的一阶傅里叶系数从 $1/2$ 增至 $(1+|E F(Z)|^2)/2$。若对整个装置共同转动坐标，相位差及这个系数都保持。[五站方位、两臂行时与相位读数](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7337479723)
 
+### 由相位和弧长差恢复 Cayley 尺度 {#ou-taiji-cayley-phase-length-inverse}
+
+`ARGUED` 在太极上半弧取 $z=R(e^{i\theta}-1)/2$，其中 $R>0$。圆方程 $|z|^2+R\operatorname{Re}z=0$ 经逆立体投影变成 $N_i+R N_k=1$，这里 $N_i=(1-|z|^2)/(1+|z|^2)$、$N_k=-2\operatorname{Re}z/(1+|z|^2)$。因此余纬满足 $\tan b=R$。圆球半径为 $r$ 时，圆球弧长对参数的导数是 $d\ell_B/d\theta=2rR/[2+R^2(1-\cos\theta)]$。相对于 $R=1$ 的平面参考弧长微元 $d\theta/4$，倍率是 $8rR/[2+R^2(1-\cos\theta)]$。从接合点起算的经度是 $2\arctan(\sqrt{1+R^2}\tan(\theta/2))$，连续延拓到终点取 $\pi$。
+
+取经度半跨 $0<d<\pi/2$ 的子弧，读取正向相位 $\Phi$ 与弧长差 $\Delta$。记 $c=\cos b$、$s=\sin b$、$u=\sin d$、$w=\cos d$、$A=\sqrt{1-s^2u^2}$。子弧公式给出
+
+$$
+\Phi_b=s(d-uw/A^2),\quad \Phi_d=cs^2u^2/A^2,\quad
+\Delta_b=2rc(d-u/A),\quad \Delta_d=2rs(1-w/A).
+$$
+
+用 $A^2-w^2=c^2u^2$ 化简得
+
+$$
+\det D_{b,d}(\Phi,\Delta)=2rs^2(1-w/A)(u-dw)/A>0.
+$$
+
+其中 $A>w$。又因 $(\sin d-d\cos d)'=d\sin d$，有 $u-dw>0$。固定 $\Delta>0$ 后，可行余纬满足 $E(b)>\Delta$，其中 $E(b)=2r((\pi/2)\sin b-b)$。严格凹性使可行集为区间。沿该区间的相位导数为 $s(u-dw)/A>0$。因此 $R=\tan b$ 与 $d$ 都由读数唯一确定。绕轴转动保持这两个读数，允许子弧沿小圆移位。
+
+$E$ 在 $\arccos(2/\pi)$ 处最大。低于最大值时，记 $b_-<b_+$ 为 $E(b)=\Delta$ 的两根。固定该弧长差的相位取值区间以 $(\pi/2)(1-\cos b_\pm)$ 为开端点，对应 $d$ 趋于 $\pi/2$。这给出开子弧反演的精确存在条件。
+
+小弧反演的分辨率降低。固定弧长差有 $b_\Phi=A/[s(u-dw)]$，固定相位有 $b_\Delta=-(A+w)/[2rc(u-dw)]$，在内部余纬均为 $d^{-3}$ 阶。若两项绝对误差各至多 $\xi$，且 $\xi$ 至多为 $\Delta$ 的固定小倍数，则内部紧余纬区间上的锐尺度误差为 $\xi/d^3$ 阶。固定弧长差时相位导数与 $\Delta$ 同阶，固定余纬时相位对 $\Delta$ 的导数有界。先比较共同弧长差，再比较共同余纬，即得上界。保持弧长差、变动余纬可使两相位相差至多 $2\xi$，同时尺度相隔 $\xi/d^3$ 阶。共同中点报告给出下界。直接使用弧长之比还有 $d^2$ 阶有限跨度偏差，具体为 $\Phi/\Delta=(R/r)(1-3c^2d^2/20+O(d^4))$。
+
+对已知高度 $\gamma>0$ 的 $\rho=\sigma+i\gamma$，Cayley 尺度满足 $R^2-1=(1-2\sigma)/(\sigma^2+\gamma^2)$。它在 $\sigma\in[0,1]$ 上严格递减，经典 RH 输入给出 $R=1$。固定高度扰动图册尺度时，反演在 $R=1$ 处的导数为 $-(\gamma^2+1/4)$。故在临界带中央附近恢复实部，局部误差增益为 $(\gamma^2+1/4)d^{-3}$ 阶。 [钉版 Cayley 范数判据](https://github.com/the-omega-institute/trureturing/blob/ec34dca18974c7ccc035a1a2d59d6051dbe6948b/D5/S3/Midline/CayleyCriticalLine.lean)
+
 ### 平面钟与圆球钟的同到达比较 {#ou-taiji-planar-round-clock-details}
 
 `ARGUED` 以 $(u,w)=(1+\cos\theta,\sin\theta)/4$ 参数化 S 分界弧的上半段，其中 $0\le\theta\le\pi$。在图册 $z=(e^{i\theta}-1)/2$ 中，平面弧长微元为 $d\ell_P=d\theta/4$。在半径 $r$ 的圆球底空间，立体投影给出 $d\ell_B=2r|dz|/(1+|z|^2)$。精确换算与小圆上递增的经度分别为
@@ -204,7 +229,7 @@ $$
                  \frac{1+u^2-e^{-2\delta/\kappa}}{2u}\right].
 $$
 
-在等钟点，恢复的余弦对 $D$ 的导数为 $-1/(\kappa u)$。以经典 RH 为条件，使用指定的临界线 Cayley 角 $\alpha_i=2\arctan(1/(2\gamma_i))$。两个正高度均趋大时，补偿余弦渐近于 $1/(2\gamma_1\gamma_2)$，绝对误差因子渐近于 $\gamma_1\gamma_2/\kappa$。这里的钟使用重叠读数。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+在等钟点，恢复的余弦对 $D$ 的导数为 $-1/(\kappa u)$。经典 RH 定理给出零点的临界线位置。使用指定的 Cayley 角 $\alpha_i=2\arctan(1/(2\gamma_i))$。两个正高度均趋大时，补偿余弦渐近于 $1/(2\gamma_1\gamma_2)$，绝对误差因子渐近于 $\gamma_1\gamma_2/\kappa$。这里的钟使用重叠读数。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 现在要求水平路线的每个连接都为直角，并在每个连续子段比较逐腿重叠积与端点绝对重叠。体轴在两个正交方向之间交替，符号记为 $\sigma_i$。两腿读数总相等。三腿子段的带号重叠为 $c_{i+1}(c_ic_{i+2}-\sigma_i\sigma_{i+2}s_is_{i+2})$。其绝对值与逐腿积相等，当且仅当重复轴同号且 $\tan\alpha_i\tan\alpha_{i+2}=2$。故取 $\tan\alpha_1=\tan\alpha_3=\sqrt2$ 及任一急角中腿可得三腿。若有四腿，两项三腿条件会令两个正切积都等于二，四腿带号重叠除以逐腿积为 $1-2-2-4=-7$，其中四轴交替积的标量为负。四腿因而不可实现。
 
@@ -309,6 +334,34 @@ $$
 
 半间隔 $\phi+d$ 不会进一步减小最小值，因为 $\sin^2(\phi+d)-\sin^2(\phi-d)=\sin(2\phi)\sin(2d)>0$。最小距离的一半给出锐确定误差阈值。达到该误差时，测地中点同时属于两个误差球。若角分配已知，两个次序的距离是 $\arcsin(2HV)$。等角时两种角分配表示同一件事，而两种次序仍有这个距离。
 
+### 五步或六步的圆球直角精确插值 {#ou-round-right-waypoint-optimal}
+
+**书面推导。** 在圆球总空间 $S^3$ 中固定急角腿长 $\alpha$。记 $c=\cos\alpha$、$s=\sin\alpha$、$\beta=\arccos(c^2)$。给定起点 $q$、任意入射单位切向及相距至多 $2\beta$ 的目标 $r$，每个指定步数 $m\ge6$ 都能精确到达，且包括初始入射在内的每一处接点都成直角。若 $c\le2^{-1/4}$，最小通用步数为五。若 $c>2^{-1/4}$，最小通用步数为六。位置取自连续圆球载体。固定 Hopf 水平分布及特定 64 门轨道另有可达约束。[研究案 #4090](https://github.com/the-omega-institute/trureturing-books/issues/4090)
+
+**四步推进。** 设 $d=d(q,r)>0$，写 $r=\cos d\,q+\sin d\,w$。取粗中点 $z=c^2q+\sin\beta(Dw+Be)$，其中 $D=\cot\beta\tan(d/2)$、$B=\sqrt{1-D^2}$，而 $e$ 垂直于 $w$ 和入射切向 $b$。两段粗弧的角长均为 $\beta$。对任一粗弧的前进首末切向 $w_{\rm out},w_{\rm in}$，两段细弧的首末切向可写为 $kw_{\rm out}+\ell n$、$kw_{\rm in}-\ell n$，其中 $k=c/\sqrt{1+c^2}$、$\ell=1/\sqrt{1+c^2}$，$n$ 是粗弧平面的单位法向。在 $z$ 处第二个粗切向为 $\cos\delta\,w^-+\sin\delta\,e_\times$，其中 $w^-$ 是第一个粗末切向，$e_\times=Bw-De$，$\cos\delta=(c^4-\cos d)/(1-c^4)$，取 $\sin\delta\ge0$。第一个细首切向要满足 $b\cdot n=-c\,b\cdot(Dw+Be)$。第二次细推进可接入当且仅当 $\left|c\cos\delta-(n\cdot e_\times)\sin\delta\right|\le1$。
+
+必要时在正交条件中反转 $b$ 的符号，使 $\mu=b\cdot w\ge0$。在法向圆上，$b\cdot n=\mu BN+\sqrt{1-\mu^2}M$，其中 $N=n\cdot e_\times$，$N^2+M^2=1$。若 $d\le\arccos(c^4)$，则 $\cos\delta\le0$ 且 $D\le c^2/\sqrt{1+c^4}\le\ell$。半圆 $N\le0$ 上该内积最小为 $-\sqrt{1-\mu^2D^2}$，在 $N=0$ 可取非负值，故其中能取到 $-c\mu D$。第二个接点的表达式位于 $[-c,1]$。若 $b\perp r$，则四步可覆盖整个 $d\le2\beta$ 的球面邻域。对 $d<2\beta$，从 $n=\pm e_\times$ 选使第二个接点表达式绝对值较小的一号。对 $d=2\beta$，两个粗切向相同，粗平面法向可选为与 $b$ 垂直。两端重合时可用四步直角回返。
+
+**两步准备。** 取 $u\in T_qS^3$ 垂直于 $b,w$，从 $u$ 出发，再以单位方向 $v\perp q,u$ 离开第一点。两步后的端点为 $y=c^2q+csu+sv$，抵达切向为 $b_y=-csq-s^2u+cv$。若 $|s\cot d|\le1$，取 $v\cdot w=s\cot d$，即得 $y\cdot r=\cos d$ 和 $b_y\perp r$，可接四步推进。
+
+若 $0<d<\arctan s$，取 $v=w$，则 $y\cdot r=c^2\cos d+s\sin d\ge c^2$。当 $d=0$ 同式成立，$w$ 可任取。若 $d>\pi-\arctan s$，仍取 $v=w$。该内积在这一段随 $d$ 递减，故最小值在 $2\beta$。记 $a=c^2$，该值为 $a[2a^2-1+2(1-a)\sqrt{1+a}]\ge a^2$。因为这段要求 $a<\cos(3\pi/8)<\sqrt3/2$，有 $2\sqrt{1+a}\ge1+2a$。这两段都落到四步可达的第一个球面邻域。六步构造因而覆盖全部目标。
+
+**五步门槛。** 首腿以 $u\perp b,w$ 出发。记 $C=\cos d$，其终点 $x=cq+su$ 与 $r$ 的内积为 $cC$，抵达切向与 $r$ 的内积为 $-sC$。当 $c\le2^{-1/4}$ 时，$cC\ge2c^4-1$，所以 $d(x,r)\le2\beta$。只有当 $c=2^{-1/4},C=0$ 才取等，此时抵达方向垂直于 $r$。若 $cC\ge c^4$，可用第一种四步方案。其余情况有 $\cos\delta>0$。只要 $c\mu D\le\sqrt{1-\mu^2}$，半圆 $N\ge0$ 就能取到所需的 $-c\mu D$，而第二个接点的表达式位于 $[-1,c]$。
+
+代入 $\mu=s|C|/\sqrt{1-c^2C^2}$，所需条件变为 $c^6C^2(1-cC)\le(1+c^2)(1+cC)(1-C^2)$。若 $0\le C<c^3$，左边至多为 $1/8$，右边大于 $1/2$。若 $C<0$，记 $t=-C\le1-2c^4$。由 $1-t^2\ge4c^4(1-c^4)$，两边之比至多为 $c^2t^2(1+ct)/[4(1+c^2)(1-ct)(1-c^4)]$。当 $c\le3/5$ 时，上界至多 $225/544$。其余情况用 $t<3/4$、$c<6/7$、$c^2<3/4$、$1-c^4\ge1/2$，得到上界 $15525/21760$。故首腿后总能接四步。
+
+下界用位于入射切向前方 $2\beta$ 的目标。若用四腿，两段粗推进必须在三角不等式取等。首细切向便与入射切向有正内积。三腿至多推进 $\alpha+\beta<2\beta$。若用五腿，合法首腿的终点 $x$ 满足 $x\cdot r=c\cos(2\beta)$。当 $c>2^{-1/4}$，该内积小于 $\cos(2\beta)$，目标超出余下四腿的最远距离。
+
+**可指定更多步数。** 另有三步准备把目标送进 $d(z,r)\le\arccos(c^4)$ 的四步邻域。仍用相同首腿，令第二腿出发单位方向 $v$ 满足 $v\cdot r=W$。第三腿沿 $r$ 在 $x,v$ 的垂直平面内的投影出发。其终点与目标的内积是
+
+$$
+c^3 C+s\left[cW+\sqrt{1-c^2C^2-W^2}\right].
+$$
+
+最优 $W$ 为 $\min\{\sqrt{1-C^2},\,c\sqrt{1-c^2C^2}/\sqrt{1+c^2}\}$。未遇边界时，内积为 $\cos(\arccos(cC)-\beta)>c^4$。这里用 $C\ge2c^4-1$ 和 $c^6-c(2c^4-1)<(1-c^4)\sqrt{1+c^4}$，得到 $\alpha\le\arccos(cC)<\beta+\arccos(c^4)$。若 $W$ 在正侧边界取等，内积是 $C$ 的凹函数，其区间两端均至少为 $c^4$。若在负侧边界取等，则 $C<-7/8$、$c^2<1/4$，单是 $(c^3-s^2)C$ 已超过 $c^4$。三步准备再接四腿或六腿，分别得到七步和九步。八步也足够。先在两个粗推进之间选第一细末切向 $kw^-+\ell n$，使 $n\perp w^-,w^+$，它在第二粗方向上的投影绝对值至多 $k<\ell$。再用一次初始四步回返接到首细切向。上述基础路线前面可接任意次四步回返，故能覆盖每个 $m\ge6$。
+
+固定 $m,\alpha$ 时，逐腿相加的重叠钟为 $m(-\log c)$。使用另一个允许的 $m$ 时，指定端点的有符号 Ω 比较相同。零 π S 弧的物理速率则还需弧长与速度的标定。
+
 ### 太极子弧的相位能测出哪里的曲率？ {#ou-taiji-chord-curvature}
 
 `ARGUED` 假设只知道 Hopf 丛和圆底度量，用相干参考测量沿上臂前进、沿较短大圆返回的有向相位。先将起点固定在上臂一端，以该点为极点，用角距离 $u$ 和从上臂初始切向朝内量起的方位 $a$ 标记各点。余纬 $b=\pi/4$ 的上臂交径线于 $u=R(a)=2\arctan(\sin a)$。把曲率写为 $F=f\sin u\,du\wedge da$。闭路所围的扇区随端点方位增大，每次新添一薄条。取正向边界和水平相位 $e^{-i\int F}$，连续展开的相角对 $a$ 的导数就是 $-\int_0^{R(a)}f(u,a)\sin u\,du$。
@@ -355,7 +408,39 @@ $$
 
 在有向双读中，把两个向量合为六维记录。允许报告取 $\mathbb{R}^6$ 中距理想记录至多 $\eta$ 的任一原始向量。按两个等先验取平均成功率，再在这些误差中求最坏值。此制备的最坏最优成功率在 $\eta<\sqrt{17/125}$ 时为 $7/8$，在 $\sqrt{17/125}\le\eta<1$ 时为 $3/4$，在 $\eta\ge1$ 时为 $1/2$。第一个阈值是两理想判决集合间最小距离的一半，第二个来自同向和反向记录的距离 $2$。在第一个阈值，将两步独有的反向记录按 $j,k$ 轴型互换，与一步支持中的循环置换记录配对，并匹配两处共有的非零符号。首向量内积为 $108/125$，拼接平方距离为 $68/125$。用 4096 作公共分母的整数容量匹配能够抵消全部 1024 单位新增反向质量。半径达到一时，再把余下净正质量与全部同向记录配对。每对送到欧氏中点，同一噪声核即可在两个阈值实现较低的成功率。 [误差界与配对复算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7292798002)
 
-若改用实际零点制备，就从有限高度窗按解析重数抽取一枚纵标，按两种假设分别读深度一或二的六素数门词，并在两个输入上重用同一门词。以经典 RH 为输入，[有限窗门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)给出这两种门词分布与其均匀模型的总变差 $O(1/H+1/\log T)$，其中 $H$ 是窗的带宽。读出与同一个容许噪声核都压缩总变差，所以最优等先验成功率及其在误差预算内的最坏值，与均匀模型相差至多同阶。
+若改用实际零点制备，就从有限高度窗按解析重数抽取一枚纵标，按两种假设分别读深度一或二的六素数门词，并在两个输入上重用同一门词。应用经典 RH 定理，[有限窗门词律](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-stable-words-in-finite-window)给出这两种门词分布与其均匀模型的总变差 $O(1/H+1/\log T)$，其中 $H$ 是窗的带宽。读出与同一个容许噪声核都压缩总变差，所以最优等先验成功率及其在误差预算内的最坏值，与均匀模型相差至多同阶。
+
+## 六段水平直角折线与端点钟 {#ou-hopf-six-horizontal-clock}
+
+`ARGUED` 在单位 $S^3$ 的固定轴 Hopf 水平分布内，连续走六条等角圆弧，角长为 $0<\alpha<\pi/12$。在每个折点，到达与出发的切线正交。记 $a=\cos\alpha$、$s=\sin\alpha$、$t=s^2$。由三角不等式，任意连续 $n$ 腿的端点重叠 $O$ 为正，逐腿重叠乘积为 $P=a^n$。用 $\kappa|\log(O/P)|$ 量直达与逐腿时间之差，其中 $\kappa>0$ 是钟的比例常数。对所有连续子段取最大值，再在路线中取最小值，得到
+
+$$
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}|O-P|=at(2-3t),\qquad
+\min_{\mathrm{routes}}\max_{\mathrm{blocks}}\kappa|\log(O/P)|
+=\kappa\log\left(1+\frac{t(2-3t)}{(1-t)^2}\right).
+$$
+
+把 Hopf 观测写成 $qK\bar q$，其中 $K$ 是固定的单位纯虚四元数。第 $i$ 条水平腿以 $a+sA_i$ 作右乘，$A_i$ 是垂直于 $K$ 的单位纯虚四元数。到达 $q_i$ 时，指向起点的切向量是 $-q_iA_i$，所以相邻两腿的体坐标轴在同一个二维平面内正交。选取垂直轴 $I,J$，体坐标轴在 $\sigma_iI$ 和 $\sigma_iJ$ 之间交替，取轴的朝向使 $\sigma_1=\sigma_2=+1$。每个子段的端点重叠是依序相乘后四元数的实部。
+
+令 $d_i=\sigma_i\sigma_{i+2}$，其中 $1\le i\le4$。四腿子段的实部展开给出
+
+$$
+O-P=-a^2t(d_i+d_{i+1})-t^2d_id_{i+1}.
+$$
+
+$s$ 的二阶项来自两对同轴腿，四阶项用到 $IJIJ=-1$。若相邻两个 $d_i$ 同号，该子段误差至少为 $t(2-3t)$。两个 $d$ 交替的情形对应归一化符号词 $+++-++$ 与 $++-+++$，它们可经路线反向互换。在第一种情形中，四个三腿差为 $(-at,at,-at,at)$，三个四腿差都是 $t^2$。两个五腿差为 $-at(2-3t)$ 和 $3at^2$，六腿差为 $-a^2t(2-3t)$。由 $t<1/6$ 可得第一个最小值及其两个归一化取等词。
+
+对对数钟记 $R=t(2-3t)/(1-t)^2$。每个 $d$ 交替的路线都有五腿相对误差 $-R$。若 $d$ 出现连续 $++$，则有四腿相对误差小于 $-R$。因为 $0<R<1$，两种情况的钟差都大于 $\kappa\log(1+R)$。其余词含连续 $--$，对应相对误差 $+R$。取 $d=(-1,-1,-1,-1)$，归一化符号词为 $++--++$。三到六腿的差依次为 $at$、$t(2-3t)$、$at(2-5t)$ 和 $a^2t(2-5t)$。除以 $P$ 后都在 $[0,R]$ 内，达到第二个最小值。在余下的其他 $d$ 词里，总有三项 $+--$ 或 $--+$。该五腿子段的同轴二阶项合为 $2a^3t$，三项四阶乘积合为 $at^2$。相对误差 $t(2-t)/(1-t)^2$ 严格大于 $R$。故 $++--++$ 是对数钟唯一的归一化取等词。
+
+重叠误差最小值为 $2\alpha^2-\frac{14}{3}\alpha^4+O(\alpha^6)$。钟差最小值除以 $\kappa$ 为 $2\alpha^2-\frac53\alpha^4+O(\alpha^6)$。以经典黎曼猜想为输入，对临界线正零点高度 $\gamma$ 取 $\alpha=2\arctan(1/(2\gamma))$，两种归一化误差的首项都是 $2/\gamma^2$。这里读的是水平升举在总空间中的重叠。太极 S 弧的恒速计时依照其指定的弧长。[临界线输入](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [太极 S 弧](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-2)
+
+### 原生门词的短角障碍 {#ou-native-short-horizontal-affine}
+
+从 $q_0=1$ 出发依次右乘前四个因子，把 $q_i-q_0$（$1\le i\le4$）在 $1,I,J,IJ$ 中的坐标排成行列式。代入 $s^2=1-a^2$ 后，$\sigma_3=\sigma_4=+1$ 时为 $-2(1-a)^3(1+a)^3$，两号相反时为 $2a(1-a)^3(1+a)^2$，两号均负时为 $2(1-a)^4(1+a)^2$。对于正急角，这三式均不为零。因此五个端点仿射张成 $\mathbb R^4$。
+
+原生门位于 24 个赫维茨单位的双侧作用群中。在单位四元数上的作用核是两个同步中心符号，所以该群有 $288$ 个作用。同一个原生轨道内的端点都能写为 $q_i=h_iq_0$，其中 $h_i$ 属于这个群，两种射影符号均可取。记 $d=2\sin(\alpha/2)$。每个 $h_i$ 及其逆使 $q_0$ 移动的弦长至多为 $4d$。它们生成的子群中的任何元素最多使用 $287$ 个这样的因子，因而使 $q_0$ 移动至多 $1148d$。因子数的上界来自子群 Cayley 图中不重复顶点的最短路径。
+
+若 $1148d<\sqrt2$，轨道上的每个像与 $q_0$ 的内积都为正。它们的平均是非零不动向量。五个端点与该向量的内积必须相同，这与仿射张成矛盾。在以 RH 为条件的 Cayley 准备中，$d=2/\sqrt{4\gamma^2+1}<1/\gamma$。所以 $\gamma>1148/\sqrt2$ 时，两种六腿最优构形的前四腿端点都无法置于同一个原生轨道，相邻端点之间允许多枚门时也如此。最优的角度阈值仍待确定。[64 个双侧原生门](https://github.com/the-omega-institute/trureturing-books/blob/5dece6a073cb842917b01ebe3283a73e0125280c/books/quantum-geometry/zh/ch38-s18-taiji-clifford-hopf-and-sixty-four-hexagram-fractran-gates.md#sec-ch38-18-4)
 
 ## 七段正交路径的最小竖向分量 {#ou-seven-leg-sharp-clock}
 
