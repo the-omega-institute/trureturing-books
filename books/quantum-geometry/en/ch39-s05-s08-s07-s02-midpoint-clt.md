@@ -226,6 +226,37 @@ V_2=\frac{2b_0}{m\log\Lambda}
 \mathbb E\!\left[U\left(J_T-\frac{\mathbb E J_T}{m}T\right)\right].
 $$
 
+**The signs of the quadratic corrections.** The same return reward $J_T$ determines the quadratic term in the mean. Write $c_L=\mathbb E G_T/(m\log\Lambda)$ for the known logarithmic coefficient. In the order of limits above,
+$$
+ c(\rho)=c(0^+)+c_L L+c_2\rho^2+o(\rho^2),\qquad
+ 0.01877420<c_2<0.01877422,\qquad
+ -0.11120827<V_2<-0.11120822 .
+$$
+Thus the quadratic term increases the mean and decreases the variance after their respective logarithmic terms have been removed.
+
+To evaluate both coefficients, give each $B,C$ child weight $a=e^t$ and each $A$ child weight one. Let $\lambda$ be the Perron root of $P(\lambda,a)=0$ above. The tilted return law relative to the original law has density $e^{tK_T}(\Lambda/\lambda)^T$, by cancellation of the Perron factors at successive steps. Put $j(t)=\mathbb E_t J_T/\mathbb E_t T$. For $t$ near zero the return lengths have a uniform exponential tail, while $J_T$ grows at most polynomially in $T$. Differentiating the normalization gives $\lambda'(0)/\Lambda=\mathbb E K_T/m$. Differentiating the quotient for $j$ then gives exactly the centered covariance in the displayed formula for $V_2$. The $L^2$ word expansion also gives its mean, so
+$$
+ c_2=j(0)/\log\Lambda,\qquad V_2=2b_0j'(0)/\log\Lambda .
+$$
+
+Normalize the left and right Perron vectors by $v_A=w_A=1$, and put $S=\sum v_i$, $p=1/\lambda$, $m_A=p/(v\cdot w)$ and $b=2m_A S$. A specified edge from $i$ to $k$ has stationary mass $m_A v_i a^{[k\ne A]}w_k$. As in O.2.7.1, the incoming type for an extreme-index query has law $v/S$. Under the reverse transition each of the two history-dependent maps on $y=1-Z(x)$ keeps this mixture and has mass $p$. The maps are $\phi_0(y)=xy/(x+y)$ and $\phi_4(y)=x/(x+y)$. The remaining indices reset to $1,4x/(1+4x),0$ with respective masses
+$$
+ r_0=p(4+4v_B+2v_C)/S,\quad r_M=p/S,\quad
+ r_1=pa(6+5v_B+3v_C)/S .
+$$
+Indeed $F_2$ and the whole-component resets give the first mass, the two-site $BAB$ slice gives the second, and all $B,C$ child indices give the third. Reflection preserves these weights. The probability of the leading bit $\eta=1$ is $q=r_1/(1-p)$, since $\phi_0$ preserves the zero function and $\phi_4$ sends it to one. The two nonzero seeds therefore have masses $r_0+pq$ and $r_M$.
+
+For either nonzero seed $i=0,M$, sum the integral of $\log[(x+1)/(x+y)]$ over $x>0$ and over the $2^d$ words of length $d$ in the two maps. Denote this sum by $I_{i,d}$. The stationary weights of the two pair indices, the two singleton indices and the middle $BAB$ bond are $b,ba w_B,m_A$. The zero function gives $\eta=1$ and zero integral correction to the pair. Inserting the other histories into $J_{\rm pair}$ yields
+$$
+ j=b(1-q)(1+\log4)/2 +m_A(1+\log16)/8-ba w_Bq
+    -\frac12\sum_{d\ge0}p^d(W_0 I_{0,d}+W_M I_{M,d}),
+ \quad W_0=b(r_0+pq),\quad W_M=br_M .
+$$
+
+Each integral reduces to a finite matrix trace. Represent $y/x=g^*(xI+BB^*)^{-1}g$ with $g$ a coordinate vector. The seed $y=1$ starts with one row and no columns, and the middle seed starts with $B=[1/2]$. Appending the column $g$ gives $\phi_0$ at the same coordinate by the rank-one inverse formula. Transposing the augmented matrix and querying the new coordinate gives $\phi_4$ by the Schur complement (permute the new row to the first position, whose Schur complement is $x+y$). For $H=BB^*$ the determinant lemma gives $x+y=x\det(xI+H+gg^*)/\det(xI+H)$. Integration of the eigenvalue logarithms gives the integral as $\operatorname{Tr} f(H+gg^*)-\operatorname{Tr} f(H)$, with $f(s)=s\log s$ and $f(0)=0$. The terms at infinity cancel since the trace increment is one.
+
+For $s=g^*Hg$, convexity of the reciprocal gives $y\ge x/(x+s)$. Thus the integral lies between zero and $f(s+1)-f(s)\le1+\log(1+s)$. At each update $s$ becomes $s+1$ or $1$. Under uniform choices its mean stays at most two, hence $I_{i,d}\le 2^d(1+\log3)$. This majorant justifies termwise differentiation near zero. The [integer interval certificate](../replay/tribonacci-midpoint-quadratic.py) sums $d<9$ and bounds the two tails using the geometric series in $2p$ and its derivative. For the finite traces it bisects eigenvalues of the integer-scaled bipartite matrix product $4H$ by counting negative pivots of its Schur complement. Appending a column or transposing adds one leaf to the bipartite tree, so leaf elimination uses only integer products. The thresholds are nonintegral rationals and the corresponding integer Gram submatrices have no such eigenvalues. After division by four, each center misses its eigenvalue by at most $2^{-47}$. The bound $|f'(s)|\le36$ on $[2^{-47},16]$ and $|f(s)|\le36\cdot2^{-47}$ below that interval enclose both positive and zero centers.
+
 ### Numerical intervals for the midpoint coefficients
 
 With natural logarithms, the physical coefficients satisfy
