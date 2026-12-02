@@ -807,6 +807,23 @@ $$
 $$
 At this one delay, the exact means agree if and only if both legs have the same rate almost surely. At $t=1/10$, the coefficient of the mean square exceeds $0.0036777$. If each measured mean has absolute error at most $10^{-6}$ and both readings coincide, the root-mean-square rate difference is below $0.02332$. This precision refers to the two calibrated population means. A proper-time interpretation requires a physical calibration between the clock and the worldline. [Explicit formula before the first prime signal](#jump-clock-law-local-logarithm)
 
+<a id="jump-clock-local-entropy-of-legs"></a>
+
+**How much rate mismatch is visible in the slope at zero delay?** `MODEL` In the passive clock experiment with two equal durations, the direct rate $X$ has the same law as each leg rate $X_1,X_2\in[0,1]$. A record draws one signed ordinate from the centered width-one spectral law independently of the entire rate pair and keeps that ordinate throughout. Write $S=(X_1+X_2)/2$ and compare the unnormalized full-spectrum means by $\Delta(t)=\mathbb E[Y(tX)-Y(tS)]$. Let $h(x)=x\log x$ with $h(0)=0$. Since $\mathbb E X=\mathbb E S$, the common $t\log t$ terms and the linear terms from the analytic part cancel. The remaining right slope is
+$$
+\Gamma=\lim_{t\downarrow0}\frac{\Delta(t)}t
+=\frac12\mathbb E\!\left[\frac{h(X_1)+h(X_2)}2-h(S)\right].
+$$
+For $0<t\le1/2$, the second derivative of $Y(s)-h(s)/2$ is bounded in magnitude by $3$ on $(0,t]$. Bounding its midpoint difference by the quadratic remainder gives $|\Delta(t)/t-\Gamma|\le 3t\,\mathbb E(X_1-X_2)^2/8$, including stopped clocks. [Short-delay logarithmic expansion](#jump-clock-law-local-logarithm) · [Curvature bound](#jump-mean-clock-three-samples)
+
+`ARGUED` Put $\mu=\mathbb E S>0$, $d=\mathbb E|X_1-X_2|$ and $f(u)=[(1+u)\log(1+u)+(1-u)\log(1-u)]/2$, taking continuous endpoint values. Set $u=|X_1-X_2|/(2S)$ for $S>0$ and zero otherwise. Substitution for each pair gives $2\Gamma=\mathbb E[Sf(u)]$. Weighting the pairs by $S/\mu$ gives $u$ mean $d/(2\mu)$. Convexity and $f''(u)=1/(1-u^2)\ge1$ yield
+$$
+\Gamma\ge\frac{\mu}{2}f\!\left(\frac d{2\mu}\right)\ge\frac{d^2}{16\mu}.
+$$
+Every feasible $d$ satisfies $d\le2\min(\mu,1-\mu)$. Swapping the two fixed rates $\mu\pm d/2$ with equal probabilities attains the first bound throughout that range when only $\mu$ and $d$ are fixed. If $\mu=0$, both rates vanish.
+
+The slope also has an interpretation by sampling ordered rate pairs. With the weighted pair law above, label the first leg with probability $X_1/(2S)$ and the second otherwise. Each label has marginal probability $1/2$. Given the ordered pair, the relative entropy of the label distribution with respect to the uniform law is $f(u)$. The mutual information between the ordered pair and the label is therefore $2\Gamma/\mu$ in nats. The label belongs to this auxiliary randomized sampling rule. Measuring the information requires implementing the rule and recording its output.
+
 ## C.9.7.8 At which weights is recovery from the prime-power reading stable? {#jump-mangoldt-probe-stability}
 
 `ARGUED` Probe cancellation gives uniqueness for exact readings. With noise, the error also depends on division by the probe multiplier. For $\beta>1$ retain the unnormalized $\mu_\beta$, whose Fourier multiplier is $P_\beta(\xi)=-\zeta'(\beta-i\xi)/\zeta(\beta-i\xi)$. Its smallest modulus over the full frequency axis is
