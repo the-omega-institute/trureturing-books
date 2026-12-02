@@ -30,6 +30,8 @@
     {"path": "books/quantum-geometry/assets/jung-five-shore-weights.json", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {"path": "books/quantum-geometry/assets/jung-five-shore-weights.mjs", "owner": "publication", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}]},
     {"path": "books/omega-unification/replay/three-axis-comb-certificate.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
-    {"path": "books/omega-unification/replay/three-axis-comb-witness.json","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}}
+    {"path": "books/omega-unification/replay/three-axis-comb-witness.json","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/three-axis-two-stage-certificate.py","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}},
+    {"path": "books/omega-unification/replay/three-axis-two-stage-witness.json","owner": "publication","surface": "product","cost": "unmeasured","edges": [{"kind": "test-execution","to": "test:tbook"}],"verification": {"role": "data","roots": []}}
   ]
 }
