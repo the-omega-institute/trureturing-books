@@ -409,7 +409,7 @@ $$
 C(s)=1-s+s\sum_{k=0}^{d-1}(-1)^{k+1}p_k\prod_{\ell=0}^{k}(1-s-\ell).
 $$
 
-Using $\partial_t^j=t^{-j}\prod_{\ell=0}^{j-1}(t\partial_t-\ell)$ and $t\partial_t[t(DK)(1/t)]=t[(1-D)DK](1/t)$ yields $-\int(h-P)\,d\sigma=2\pi C(D)K(1)$. If $K(1)$ and its first $N$ logarithmic derivatives differ from the target $(1,0,\ldots,0)$ by at most $\varepsilon$ per entry, the budget bound remains valid after multiplication by $\max(0,1-\varepsilon\sum_j|[s^j]C|)$. The sum of absolute coefficients is the exact gain of this linear projection for the maximum norm of derivative errors.
+Using $\partial_t^j=t^{-j}\prod_{\ell=0}^{j-1}(t\partial_t-\ell)$ and $t\partial_t[t(DK)(1/t)]=t\bigl((1-D)DK\bigr)(1/t)$ yields $-\int(h-P)\,d\sigma=2\pi C(D)K(1)$. If $K(1)$ and its first $N$ logarithmic derivatives differ from the target $(1,0,\ldots,0)$ by at most $\varepsilon$ per entry, the budget bound remains valid after multiplication by $\max(0,1-\varepsilon\sum_j|[s^j]C|)$. The sum of absolute coefficients is the exact gain of this linear projection for the maximum norm of derivative errors.
 
 For example, take two minimally coupled real scalars with $(z,\alpha_z)=(0,1/6),(1,1/6)$ and $[a,X]=[1/8,1/2]$, so $q=1/3$. The necessary budgets for $N=2,4$ are about $278.56,7521.14$, compared with about $113.10,188.50$ from the half-plane modulus bound and Fejér kernel alone. Solving the four normalization and second-order Newton stationarity equations at $1/8,3/16,3/8,1/2$ gives weights with total variation about $27203.49$. These bounds use the Newton moments alone. Simultaneous vacuum balance may demand more cancellation. Physical applicability depends on the signed cutoff prescription and the external mass calibration.
 
