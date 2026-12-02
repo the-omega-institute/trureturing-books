@@ -961,6 +961,17 @@ $$
 $$
 Equality requires almost everywhere constant speed. Using a transverse radius $R(\nu)$ in a unit-circle identity for the clock rate requires a physical law relating that radius to speed relative to the chosen observer. Coupling phase to proper time further requires a coupling constant and an interference readout.
 
+<a id="mirror-arc-omitted-midpoints-prime-corner"></a>
+
+**Can the first prime-power corner measure the sign bias after intermediate observations are lost?** `MODEL` In the [missing-midpoint experiment](#mirror-arc-native-unread-two-step-signs), fix the boundary increments of $k\ge1$ blocks. Relative to the known ordered product of positive representatives, let $B$ be the mean of the actual endpoint sign. Its negative probability is $(1-B)/2$. On each trial use a retained signed register to select zero delay for a positive result and a calibrated delay $d>0$ for a negative one. Read the delay with an independent zero ordinate shared by the two arms. Use the book's [classical critical-line result](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) and weight each signed ordinate $\gamma$, with multiplicity, by $1/[Z(1+\gamma^2)]$. Put $F(u)=\mathbb E\cos(\Gamma u)$. At gain $t$ the balanced combiner has dark probability
+$$
+D(t)=\tfrac14(1-B)[1-F(dt)] .
+$$
+
+`ARGUED` The [prime-power derivative jump](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes) places the first positive corner at $t=\log2/d$. Write $\beta=d\log2/(2Z\sqrt2)$. The right-minus-left slope jump is $J=-\beta(1-B)/2$. The corner position calibrates the delay, and its height gives $B=1+2J/\beta$. This bias is relative to the specified oriented reference. The signed register controls the delay selection.
+
+The conditional mean for one block belongs to $\{-1/6,1/6,3/6,5/6\}$, and $B$ is a product of $k$ such numbers. Distinct biases have distinct odd integer numerators over $6^k$, hence differ by at least $2/6^k$. The biases $\pm1/6^k$ attain the bound. To identify every possible conditional bias uniformly from a single noisy estimate of the jump height, its absolute error bound must be strictly smaller than $\beta/(2\cdot6^k)$. At equality, the error intervals for two adjacent heights contain a common midpoint.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
