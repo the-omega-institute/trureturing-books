@@ -79,6 +79,19 @@ $$
 $$
 for Haar-almost every target. Fixed orthogonal inputs retain full-frame precision, of power $4/3$. An opening $H^{-1}$ gives power $5/3$. Once the opening is $H^{-2}$ or smaller, the power reaches the single-axis value $2$. For any fixed angle $\beta>0$ between the inputs, the factor comparing their maximum chord error to the full-frame operator chord is bounded below sharply by $\sin(\beta/2)$, taking $0<\beta\le\pi/2$. The proof for changing openings counts pairs of nearby integer spins through one complex determinant and one real determinant, then uses norm-prime rotations to bound the missed Haar measure. [Power law](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332411438) · [Angular volume and distortion](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332247965)
 
+## What angular precision resolves the slope envelope under RH? {#ou-native-rh-gram-precision}
+
+`MODEL / ARGUED` Use the [arithmetic rays of Section 15.5.1](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#sec-ou-ch15-5-1). Take classical RH as input. The Chebyshev bound and rational approximation error give $|u_n-n|\le E_n=(7/8)\sqrt n\log^2 n+2$ for $n\ge5000$, with $E_n\le n/2$ for sufficiently large $n$. First consider a measurement model in which $n\ge2$ is known and an unknown slope $u$ satisfies $|u-n|\le E$ and $0<E\le n/2$. The signed sine between the two rays and their squared Gram reading are
+$$
+S_n(u)=\frac{u-n}{\sqrt{(1+n^2)(1+u^2)}},\qquad D_n(u)=S_n(u)^2.
+$$
+
+On this interval $S_n'(u)=(1+nu)/[\sqrt{1+n^2}(1+u^2)^{3/2}]\asymp n^{-2}$ with constants independent of $n,E$. If $S_n$ has absolute measurement error at most $\eta$, clipping to attainable readings and inverting gives worst-case slope error of order $\min(E,n^2\eta)$. For a matching lower bound, take two slopes separated by a sufficiently small constant times $\min(E,n^2\eta)$. Their noisy readings can agree.
+
+If $D_n$ has absolute error at most $\delta$ and an exact sign bit is retained, clipping, taking a square root and inverting gives worst-case error of order $\min(E,n^2\sqrt\delta)$. For the lower bound take two positive-side slopes $u=n+d,n+2d$, with $d$ a sufficiently small constant times this quantity. Their squared readings differ by at most $O(d^2/n^4)$ and can produce the same observation. If the sign is erased, two slopes in the interval can give opposite signed sines of equal magnitude and be separated by order $E$. Their exact squared readings agree.
+
+Substituting $E_n$, an inversion error of order $o(E_n)$ requires a squared reading error of $o(n^{-3}\log^4 n)$ or a signed-sine error of $o(n^{-3/2}\log^2 n)$, according to the measurement used. The lower bounds concern measurement of an unknown slope within that envelope. The arithmetic sequence $u_n$ is defined by the rational least-common-multiple approximation. [Gram projection precision derivation](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7352077149)
+
 ## How large is the set of exceptionally well approximated targets? {#ou-native-coalescing-input-dimension}
 
 `ARGUED` Fix $\sigma\ge0$ in the coordinate frame above. Measure Hausdorff dimension in the ordinary rotation-angle metric. At each candidate's own height $h$, take the two inputs at opening $h^{-\sigma}$ and require the maximum two-input chord error $<h^{-\tau}$ infinitely often, with $\tau>0$. Put $v=\max(0,\tau-\sigma)$. The Hausdorff dimension of the target set is $\min(3,4/v,1+(4-v)/\tau)$, with $4/0=+\infty$, for both native and unrestricted rational candidates. Locally the first-axis reading supplies two coordinates of width $h^{-\tau}$; the residual rotation phase supplies the third coordinate, with width of power $h^{-v}$. [Dimension and rectangular mass transference](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)

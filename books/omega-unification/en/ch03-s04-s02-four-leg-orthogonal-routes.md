@@ -963,8 +963,10 @@ With inputs fixed in advance and signs read in parallel, the difference can be c
 
 ## Resolving a small phase in repeated trials {#ou-native-phase-trials}
 
+At fixed spectral law the small-phase detection time has different scales for independently redrawn and run-long retained ordinates. [Small-phase detection in repeated trials](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details)
+
 ### First clicks and observation length {#ou-first-click-refreshed-zero}
 
-<a id="ou-first-click-log-horizon"></a>
+When the between-trial redraw probability is of order the squared delay, the probability of seeing no clicks can be estimated directly. [Single-detector survival estimate](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
 
-[Read the small-phase detection analysis](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details).
+<a id="ou-first-click-log-horizon"></a>High ordinates can change the decay rate of first-click survival when the observation horizon grows logarithmically. [Derivation at the logarithmic horizon](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon)

@@ -963,8 +963,10 @@ $$
 
 ## 重复试次中的小相位辨识 {#ou-native-phase-trials}
 
+固定谱律下，独立重抽和整段保留纵标给出两种不同的小相位检出时间尺度。[阅读重复试次的小相位辨识](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details)
+
 ### 首次点击与观测时长 {#ou-first-click-refreshed-zero}
 
-<a id="ou-first-click-log-horizon"></a>
+试验之间按时延平方的量级重抽纵标时，可以直接估计尚无点击的概率。[单探测器生存概率](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-survival-estimates)
 
-[阅读重复试次的小相位辨识](ch03-s04-s17-paired-first-click-detectors.md#ou-native-phase-trials-details)。
+<a id="ou-first-click-log-horizon"></a>观测时长增至对数尺度时，高处零点可能改变首次点击的生存概率衰减率。[对数时长的推导](ch03-s04-s17-paired-first-click-detectors.md#ou-single-detector-logarithmic-horizon)

@@ -212,6 +212,20 @@ Take the uniform flavor phase as the reference law $H$ on the circle, with the s
 
 For the entropy lower bound, use the exponential variational inequality with positive multipliers for the upper $ub$ probability and lower CP mean. An explicit exponential density satisfies all four open windows and gives the upper bound. For the acceptance upper bound, integrate the positive part of a linear combination of the two constraints against $H$. Under a product Haar limit for flavor and the six prime phases, averaging any joint gate over the prime phases preserves its acceptance rate and all four conditional flavor means. The entropy bound also follows for the joint law by data processing. These estimates concern the calibrated phase model. [Variational bounds, witness and interval replay](https://github.com/the-omega-institute/trureturing-experiments/blob/d30c2d39da8042cc153b0a20a1d40d47fd6faed7/experiments/ch39-omega-research/replay/ch39-four-flavor-entropy.md)
 
+### Correlated reporting errors in the four-window native counter {#ou-app-correlated-native-counter}
+
+`MODEL` In the six-triangle experiment, one positive zero ordinate supplies the common phase for all $N=1689$ exposures in a trial. On the positive reference Yukawa branch use the limiting law $d\phi/(2\pi)$. Choose the six physical triangles equiprobably at each exposure. Conditional on $\phi$, the ideal outcomes are independent with constructive probability $p=(1+C\cos\phi)/2$, $C=816/\sqrt{667443}<1$. An error mask, independent of both $\phi$ and all ideal outcomes, flips recorded signs. Its positions may be arbitrarily correlated, with marginal flip probability at each position at most $\epsilon$. Retain trials reporting exactly $r=10$ destructive outputs. On the retained trials the four open windows concern the up, charm and strange RMS transition moduli and the signed CP mean. [Fixed counter and independent-error calibration](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259)
+
+`ARGUED` Fix any mask of size $k$. If $t$ of the reported destructive outcomes lie in the mask, the ideal destructive count is $q=k+r-2t$. At fixed $p$ the probability of retention is
+
+$$
+ A_k=\sum_{t=\max(0,r-N+k)}^{\min(k,r)}\binom{k}{t}\binom{N-k}{r-t}p^{N-q}(1-p)^q .
+$$
+
+It depends only on $k$ and is positive. For an observable $F$ and an endpoint, take $g=F-\ell$ at a lower endpoint or $g=h-F$ at an upper endpoint. For each RMS window, use the squared modulus and squared endpoints. The unnormalized margin $M_g(k)=\mathbb E_\phi[A_kg]$ has the same sign as the conditional margin since $\mathbb E_\phi A_k>0$. Let $B$ be the maximum of $(M_g(0)-M_g(k))/(kM_g(0))$ over all eight endpoints and $1\le k\le N$. For a random mask of size $K$, independence and conditioning give $\mathbb E M_g(K)/M_g(0)\ge1-B\mathbb E K\ge1-BN\epsilon$.
+
+`CERT` With no flips, all eight margins $M_g(0)$ are strictly positive, so all four windows hold in the retained population. The unique maximizing pair is $k=9$ and the signed CP lower endpoint $0.00003079$. The sharp budget is $\epsilon_*=1/(NB)$, enclosed between $1.3211774409543889709\times10^{-7}$ and $1.3211774409543889712\times10^{-7}$. Every admissible mask preserves all four windows for $0\le\epsilon<\epsilon_*$. With probability $1/(9B)\simeq2.47940966419\times10^{-5}$, flip a uniformly chosen nine-set, and otherwise flip nothing. Each position then flips with probability $1/(NB)$, and the signed CP mean conditional on retention equals the excluded lower endpoint. This same mask is admissible for every larger budget. [Finite interval maximization](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306037053)
+
 ### Four flavor windows on finite prefixes of actual zeros {#ou-finite-four-flavor}
 
 Keep the six-face Yukawa calibration fixed and order the positive zeta zeros by height. The earliest prefix on which any measure attains all four flavor windows ends at zero **164**. Give zeros 37, 162 and 164 weights 0.21892, 0.01678 and 0.76430. Every one of the first 163 obeys $J-j_- -1.4(U-u_+)<-6.7\times10^{-7}$, which also excludes every mixture on that prefix. With at most two support points the earliest prefix ends at **238**, using weights 0.0237 and 0.9763 on zeros 97 and 238. For every earlier pair the four permitted mixing-weight intervals have empty intersection with $[0,1]$. Even on the continuous phase circle a single phase attaining the $ub$ window has $J>0.0000311597$, above the CP ceiling.
@@ -504,6 +518,28 @@ $$
 The first term comes from the crossings between angular bands and still uses the highest quarter of the heights. Within either axis band, equal report quantiles pair normalized heights $h$ and $C(h)=(1+3h)/4$ to leading order. The radius from that pairing has leading coefficient $(h-1)/(4h(1+3h))$, maximized at $h_0=1+2/\sqrt3$. When the window excludes $h_0$, the crossing term is larger. The leading coefficient therefore becomes constant beyond $r_0=9+16/\sqrt3$. [Derivation and wider-window replay](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7287595897)
 
 The next term of the zero count resolves the crossover on a logarithmic scale. Put $\ell=\log(T/(2\pi))$ and $f(h)=h\log h-h+1$. The count between $T$ and $hT$, multiplied by $2\pi/T$, is $(h-1)\ell+f(h)+O_r(\log T/T)$. The height at three quarters of this cumulative rank is $C(h)+(3f(h)/4-f(C(h)))/\ell+O_r(\ell^{-2})$. Hence, with $A(h)=(3f(h)/4-f(C(h)))/(4C(h)^2)$, the two radius candidates near $r_0$, multiplied by $T$, are $1/(1+3r)-A(r)/\ell$ and $(7-4\sqrt3)/4-A(h_0)/\ell$, each up to $O_r(\ell^{-2})$. At $r=r_0+\beta/\ell$, the crossing term dominates for fixed $\beta<\beta_*$ and the within-band term dominates for $\beta>\beta_*$, where $\beta_*=(A(h_0)-A(r_0))(1+3r_0)^2/3\simeq1.64422887$. [Rank expansion and numerical check](https://github.com/the-omega-institute/trureturing-books/issues/4500#issuecomment-7289710118)
+
+### Correlated cyclic positions and adjacent gate depths {#ou-hopf-correlated-gate-depth}
+
+At each step draw the two trigram cycle positions $L,R\in\{1,-1\}\subset C_3$ with cell probabilities $(1+rLR)/4$, where $-1\le r\le1$. Conditional on the positions, draw the two $V_4$ factors independently and uniformly. Steps are independent. The $64$ native gates are uniform at $r=0$. Restricting to the $32$ gates with equal left and right cyclic positions gives $r=1$. Prepare $q=(1+2i+2j+4k)/5$ and read the directed $i$-Hopf vector in a common frame. Its three possible absolute-coordinate multisets distinguish the right axis type, since conjugation by $q$ sends $i,j,k$ to $(-15,16,12)/25$, $(0,-15,20)/25$, and $(20,12,9)/25$. The cyclic position within each multiset gives the left class. Thus the measured vector recovers the two total cycle positions. Given those positions, the remaining factors have the same conditional law at every positive depth.
+
+For equal priors on one and two gates, a one-step cell of mass $p$ has two-step mass $p^2$. To arrive in a nonzero position, a coordinate must take the same sign on both steps, and the one-step law is invariant under simultaneous sign reversal. Hence the common mass is $(1+r^2)/4$ and the best success is $(7-r^2)/8$.
+
+For general adjacent depths $d,d+1$, the real nonconstant Fourier coefficients of the one-step law are $u=-1/2$, $a=(1-3r)/4$, and $b=(1+3r)/4$. The four marginal modes have coefficient $u$, the two sum modes coefficient $a$, and the two difference modes coefficient $b$. Put $X=(1-u)u^d$, $Y=(1-a)a^d$, and $Z=(1-b)b^d$. Inverting on $C_3^2$ gives the exact single-word total variation
+
+$$
+\frac{|4X+2Y+2Z|+4|X-Y-Z|+2|-2X-Y+2Z|+2|-2X+2Y-Z|}{18}.
+$$
+
+For a shared random depth $D$, the same Fourier coefficients identify $\mathbb E u^D,\mathbb E a^D,\mathbb E b^D$. At $r=0$ the last two coincide. At $r=\pm1/3$ one coefficient vanishes and the other is $1/2$. At $r=\pm1$ one is identically one and the other equals $u$. [Nine-cell formula and exact convolution replay](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293820671)
+
+To compare trial counts uniformly as $|r|$ approaches one, put $v=(1+3|r|)/4$. For $d\ge4$, the single-word squared Hellinger distance is bounded above and below by absolute constant multiples of
+
+$$
+4^{-d}+\frac{(1-v)^2v^{2d}}{1-v^d},
+$$
+
+with the fraction assigned zero at $v=1$. To see the two contributions, orient the signs so that $r\ge0$. The three diagonal probabilities stay bounded below, and the six off-diagonal probabilities have order $1-v^d$. For the latter, the difference of the fast modes is $O(2^{-d}\min(1,d(1-v)))$, by the mean-value bound on the two bases of magnitude at most $1/2$. The slow mode changes by $(1-v)v^d$. Substituting the probability differences in the squared Hellinger formula gives the upper bound. The marginal cycle position and the off-diagonal indicator give the two lower bounds. The Hellinger affinity multiplies across independent words, so the reciprocal gives the order of the number of trials for any fixed success strictly between $1/2$ and one. For fixed $|r|<1$ this is order $\max(1/2,v)^{-2d}$. At $|r|=1$ it is order $4^d$. If the experiment can tune $r$ to the candidate depth, $1-v$ of order $1/d$ attains the optimal order $d^2$. The slow term is at most $(1-v)v^{d+1}/d=O(d^{-2})$, since $1-v^d\ge d(1-v)v^{d-1}$. At $v=1-1/d$ it has order $d^{-2}$. [Uniform endpoint derivation and exact checks](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7293876448)
 
 ## Static Source Calibration in the Nineteen-Site Quartic Action {#sec-ou-appa-quartic-static-exchange}
 
