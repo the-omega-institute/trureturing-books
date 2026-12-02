@@ -588,9 +588,9 @@ For a known finite list of distinct $u_1,\dots,u_r\in(0,1)$ with targets $p_j\in
 - <a id="mirror-quarter-receiver-first-prime"></a> [How can a measurable route difference after equal-clock reunion be coupled to the prime spectrum?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-receiver-first-prime)
 - <a id="mirror-arc-same-path-memory-different-clocks"></a> [Do the same equatorial displacement, path records and fringes fix the elapsed time on a moving clock?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-same-path-memory-different-clocks)
 
-- <a id="mirror-arc-regional-clocks-radar-and-volume"></a> [If stationary clocks and radar echoes agree at three spherical stations, do the enclosed shells have equal proper volumes?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-regional-clocks-radar-and-volume)
-- <a id="mirror-arc-shell-volume-from-grazing-returns"></a> [Can stations confined to the outer sphere measure the difference in shell volumes?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-volume-from-grazing-returns)
-- <a id="mirror-arc-shell-volume-and-local-noise"></a> [How does the same timing error affect shell volume and the local radial ruler?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-volume-and-local-noise)
+- <a id="mirror-arc-regional-clocks-radar-and-volume"></a> [If stationary clocks and radar echoes agree at three spherical stations, do the enclosed shells have equal proper volumes?](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+- <a id="mirror-arc-shell-volume-from-grazing-returns"></a> [Can stations confined to the outer sphere measure the difference in shell volumes?](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+- <a id="mirror-arc-shell-volume-and-local-noise"></a> [How does the same timing error affect shell volume and the local radial ruler?](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 - <a id="mirror-arc-shell-finite-ray-volume"></a> [Do any finitely many grazing rays added to the radial stations determine shell volume exactly?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-finite-ray-volume)
 - <a id="mirror-arc-shell-positive-energy"></a> [Which boundary data determine the interior of the equal-clock shell when gravitational field equations are imposed?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-positive-energy)
 - <a id="mirror-arc-shell-return-order-125"></a> [If stationary clocks and radial echoes agree at three stations, can one circuit of an interior equator distinguish the two geometries?](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-return-order-125)
@@ -855,18 +855,22 @@ For $m-1$ interior sites the worst case takes $(m-1)+\lfloor(m-1)/2\rfloor$ chan
 **If the observer remembers only the winding number modulo $d$, how much of the [antipodal half-flux dark port](#mirror-arc-antipodal-winding-dark-readout) survives?** `MODEL` Write $p_k=h_k/\sum_l h_l$. Reversibly copy $k\bmod d$ to $d$ orthogonal memory states, imprint the phase at $\alpha=\pi$, project the winding register back onto its prepared state, and ignore the memory. Amplitudes add within a residue class, and probabilities add across classes.
 
 `ARGUED` Summing within each class and applying finite Fourier orthogonality gives the return probability
+
 $$
 P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
 =\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
 $$
+
 Thus $P_1=0$, while recording parity gives $P_2=1/2$ at every heat time $s$. For any even $d$ the sum contains one angle equal to zero modulo $2\pi$, with squared amplitude one, so $P_d\ge1/d$. As $s\downarrow0$ the two shortest lifts $k=0,-1$ have limiting weights one half each. For every $d\ge2$ the return probability then tends to $1/2$.
 
 As $s\to\infty$, even $d$ gives the limit $1/d$, while for fixed odd $d\ge3$, $P_d\sim(2/d)e^{-s/(2d^2)}$. Indeed, Gaussian Poisson summation gives
+
 $$
 A_s(\alpha)=
 \frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
 {\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
 $$
+
 For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the nearest multiple of $2\pi$, and the others are farther away. The specified observer memory is an orthogonal register entangled with the winding label. Each probability refers to the same final projection.
 
 - <a id="mirror-arc-high-energy-clock-transport-resolution"></a> [How much of the high-energy clock resolution limit persists if distribution error measures the cost of moving lapse values?](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-high-energy-clock-transport-resolution)
@@ -878,18 +882,6 @@ For odd $d\ge3$ exactly two sampled angles lie at distance $\pi/d$ from the near
 `ARGUED` At any input the output $l x r^{-1}$ is uniform within a given endpoint coset. Fix the left and right cosets and one right rotor. Varying the left rotor over its four labels sweeps out that endpoint coset. The quotient increments have probabilities $s_t,(1-s_t)/2,(1-s_t)/2$. Thus the three quotient Fourier multipliers of the transition matrix $K_t$ are $1,4^{-t},4^{-t}$, and all within-coset zero-sum components are erased. For positive tick lengths this gives $K_tK_u=K_{t+u}$ exactly. At a full tick $s_1=1/2$ recovers the uniform gate, while two half ticks with $s_{1/2}=2/3$ give exactly its endpoint transition matrix.
 
 On the three observable cosets the transitions tend to the identity as $t\downarrow0$. Their continuous-time generator has off-diagonal entries $(\log4)/3$ and diagonal entries $-2(\log4)/3$. On the twelve labels any positive subdivision immediately averages within the starting coset in the zero-time limit. The right limit is the coset-averaging projection. A continuous homogeneous finite-state Markov semigroup starting from the twelve-dimensional identity gives an invertible matrix exponential at every finite time, whereas the full-tick matrix has rank three. The half tick here is specified by its address probabilities. Relating it to a spatial right turn requires a turn protocol.
-
-<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
-
-[Clocks, radar echoes, and volume at three shell stations](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
-
-<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
-
-[Measuring the whole shell volume from grazing returns](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
-
-<a id="mirror-arc-shell-volume-and-local-noise"></a>
-
-[Timing errors in volume and local-ruler recovery](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 

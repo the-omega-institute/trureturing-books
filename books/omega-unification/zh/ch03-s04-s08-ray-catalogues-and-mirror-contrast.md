@@ -588,9 +588,9 @@ $$
 - <a id="mirror-quarter-receiver-first-prime"></a> [两只钟同读之后，怎样把一个可测的路线差接到素数谱上？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-quarter-receiver-first-prime)
 - <a id="mirror-arc-same-path-memory-different-clocks"></a> [同一赤道展度、同一记忆标记、同一条纹，是否固定了运动钟走过的时间？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-same-path-memory-different-clocks)
 
-- <a id="mirror-arc-regional-clocks-radar-and-volume"></a> [三座球壳站的静止钟与往返光时都吻合，壳内的空间体积也相同吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-regional-clocks-radar-and-volume)
-- <a id="mirror-arc-shell-volume-from-grazing-returns"></a> [观测站都设在最外球面时，能否测出两座壳层的体积差？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-volume-from-grazing-returns)
-- <a id="mirror-arc-shell-volume-and-local-noise"></a> [同一束光线的计时误差，对体积和局部径向标尺有相同的影响吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-volume-and-local-noise)
+- <a id="mirror-arc-regional-clocks-radar-and-volume"></a> [三座球壳站的静止钟与往返光时都吻合，壳内的空间体积也相同吗？](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
+- <a id="mirror-arc-shell-volume-from-grazing-returns"></a> [观测站都设在最外球面时，能否测出两座壳层的体积差？](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
+- <a id="mirror-arc-shell-volume-and-local-noise"></a> [同一束光线的计时误差，对体积和局部径向标尺有相同的影响吗？](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 - <a id="mirror-arc-shell-finite-ray-volume"></a> [把任意有限条掠射光线加到三座径向站，能精确确定壳体积吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-finite-ray-volume)
 - <a id="mirror-arc-shell-positive-energy"></a> [对同钟球壳加入引力场方程，哪些边界数据足以确定内部？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-positive-energy)
 - <a id="mirror-arc-shell-return-order-125"></a> [三座站的静止钟和径向光时都吻合时，绕壳内赤道一圈能区分两种几何吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-shell-return-order-125)
@@ -855,18 +855,22 @@ $$
 **观察者只记住绕数除以 $d$ 的余数，[对径绕行实验](#mirror-arc-antipodal-winding-dark-readout)的半通量暗点还能保留多少？** `MODEL` 写 $p_k=h_k/\sum_l h_l$。把 $k\bmod d$ 可逆地写入 $d$ 个正交记忆态，施加 $\alpha=\pi$ 的相位，把绕数寄存器投回初态，最后忽略记忆。此时各余数类内的振幅相加，不同余数类的概率相加。
 
 `ARGUED` 对每个余数类求和，再用有限傅里叶正交性，得到投回概率
+
 $$
 P_d=\sum_{r=0}^{d-1}\left|\sum_{k\equiv r\bmod d}p_k e^{i\pi(k+1/2)}\right|^2
 =\frac1d\sum_{j=0}^{d-1}|A_s(\pi+2\pi j/d)|^2 .
 $$
+
 所以 $P_1=0$，而只记录奇偶性时，在任意热时间 $s$ 都有 $P_2=1/2$。对任何偶数 $d$，和式含有一个模 $2\pi$ 为零的角，其模方为一，故 $P_d\ge1/d$。当 $s\downarrow0$ 时，两个最短提升 $k=0,-1$ 各占一半，任意 $d\ge2$ 的投回概率均趋于 $1/2$。
 
 当 $s\to\infty$，偶数 $d$ 的极限为 $1/d$，对固定奇数 $d\ge3$ 则有 $P_d\sim(2/d)e^{-s/(2d^2)}$。这是因为高斯泊松求和给出
+
 $$
 A_s(\alpha)=
 \frac{\sum_{n\in\mathbb Z}(-1)^n e^{-s(\alpha-2\pi n)^2/(4\pi^2)}}
 {\sum_{n\in\mathbb Z}(-1)^n e^{-sn^2}} .
 $$
+
 奇数 $d\ge3$ 的采样角中恰有两个距最近的 $2\pi$ 倍数为 $\pi/d$，其余距之更远。这里的“观察者记忆”就是与绕数纠缠的正交寄存器，各概率都对应同一个明确指定的最终投影。
 
 - <a id="mirror-arc-high-energy-clock-transport-resolution"></a> [若按搬移钟速值的代价来衡量误差，高能钟的分辨率限制还有多大？](ch03-s04-s08-s04-clock-schedules-and-path-records.md#schedule-high-energy-clock-transport-resolution)
@@ -878,18 +882,6 @@ $$
 `ARGUED` 对每个输入，输出 $l x r^{-1}$ 在给定终点陪集内均匀。固定左右陪集及一个右旋子时，左旋子遍历四个标签就遍历整个终点陪集。商群上的位移概率为 $s_t,(1-s_t)/2,(1-s_t)/2$。因此转移矩阵 $K_t$ 的三个商群傅里叶乘子是 $1,4^{-t},4^{-t}$，每个陪集内的零和分量均被消去。正拍长上精确有 $K_tK_u=K_{t+u}$。特别地，整拍 $s_1=1/2$ 恢复均匀六十四门，两个 $s_{1/2}=2/3$ 的半拍给出完全相同的终点转移矩阵。
 
 在只读三个陪集的层面，$t\downarrow0$ 时转移趋于恒等，连续时间生成元的非对角元为 $(\log 4)/3$，对角元为 $-2(\log 4)/3$。在十二标签层面，正拍长无论多短，都在起点陪集内部均匀化，零时右极限是陪集平均投影。任一从十二维恒等矩阵连续出发的齐次有限状态马尔可夫半群，在有限时刻都是可逆的矩阵指数，而原整拍转移的秩只有三。这里的半拍由地址概率定义；把它与一次空间正交转向对应，仍需指定转向协议。
-
-<a id="mirror-arc-regional-clocks-radar-and-volume"></a>
-
-[三座球壳站的钟、雷达回波与体积](ch03-s04-radar-clock-inversion.md#mirror-arc-regional-clocks-radar-and-volume)
-
-<a id="mirror-arc-shell-volume-from-grazing-returns"></a>
-
-[由掠射回波直接测量整个壳层的体积](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-from-grazing-returns)
-
-<a id="mirror-arc-shell-volume-and-local-noise"></a>
-
-[计时误差对体积和局部尺规的影响](ch03-s04-radar-clock-inversion.md#mirror-arc-shell-volume-and-local-noise)
 
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 

@@ -44,3 +44,11 @@ C_+-C_-=\tfrac{K_m''(0)}{60}\ell^6+O(\ell^8).
 $$
 
 If a radial clock is exactly additive for all sufficiently short equal-leg right joins in this fixed plane, continuous rotation makes the clock constant between the two diagonal lengths. The midpoint of this interval varies continuously with $\ell$ and tends to zero, so the clock is locally constant throughout a short distance interval and hence constant there. Additivity forces that constant to vanish.
+
+## Reflection parity and the projected clock at a waist join {#ou-projected-waist-join-parity}
+
+`ARGUED` On the unit sphere of Hopf reports, let the middle point $B=(p_B,0)$ lie on the waist. The disk reports retain the equatorial components $p_A,p_B,p_C$. Unit length fixes the magnitudes of the two hidden endpoint heights as $a=\sqrt{1-|p_A|^2}>0$ and $c=\sqrt{1-|p_C|^2}>0$. Write $u=p_A\cdot p_B$, $v=p_C\cdot p_B$, and $w_0=p_A\cdot p_C$. The full leg overlaps are always $u,v$, while the full endpoint overlap is $w=w_0\pm ac$, with the sign determined by whether the hidden endpoint heights have the same or opposite signs.
+
+For $u,v>0$, a lift with positive endpoint overlap makes the logarithmic clock $-\log$ additive exactly when $w=uv$. This is also the right-angle condition on the report sphere, since the tangent vectors $A-uB$ and $C-vB$ at $B$ have dot product $w-uv$. If $|uv-w_0|\ne ac$, the disk reports rule out an additive lift. If $|uv-w_0|=ac$, exactly one relative sign makes the clock additive. Reflecting both endpoints preserves that relative sign.
+
+Take $B=(1,0,0)$, $A=(49,10,10)/51$, and $C=(49,-10,10)/51$. Each leg has overlap $49/51$, while $w_0=(49^2-10^2)/51^2$ and $ac=10^2/51^2$. The endpoint overlap is therefore $2401/2601=uv$, and reflecting $C$ alone changes it to $2201/2601$ while preserving all three disk reports. For the reflected lift, the direct clock reading exceeds the sum of the two leg readings by exactly $\log(2401/2201)$. [Reflection parity criterion and rational example](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7305083357)

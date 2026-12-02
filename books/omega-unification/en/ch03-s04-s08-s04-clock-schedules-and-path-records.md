@@ -163,9 +163,11 @@ Recording the accumulated time $\tau_v(x)$ up to every radar coordinate at one f
 **If each of the sixty-four addresses supplies a register-independent unit phase, does equality along common-endpoint routes of equal depth force a common phase on every address?** `MODEL` On the signed Hurwitz group $G$ use the same $z_{lr}$ at all inputs $x$ for the address taking $x$ to $l x r^{-1}$. Compare phases with a calibrated reference. Apply the [two-step transport criterion](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-native-unitary-flat-transport) in one dimension after comparing parallel gate addresses. It gives $z_{lr}=C f(l x r^{-1})/f(x)$ for a unit constant $C$ and a circle-valued function normalized by $f(1)=1$.
 
 `ARGUED` Fix the right trigram and compose the permutation for one left trigram with the inverse for another. This produces pure left multiplication by $l_1 l_2^{-1}$. Since every address has a register-independent multiplier, the ratio of the two $f$ readings under each such left translation is independent of $x$. Trigram quotients cover every group element except $-1$, and hence generate $G$. Thus $f(hx)=f(h)f(x)$ for all $h,x$, so $f$ is a character $\chi$. Conversely every character gives equal phase at fixed depth and endpoints, with
+
 $$
 z_{lr}=C\,\chi(lr^{-1}).
 $$
+
 The commutator subgroup of the binary tetrahedral group is $Q_8$, with cyclic abelianization of order three. Up to a common phase there are exactly three settings. They differ by endpoint phases. If the phases come from one set of real address times and common-endpoint equality holds at two nonzero gains of irrational ratio, every real clock difference must vanish: a nonzero difference cannot be a whole cycle at both gains. The corresponding [real address clocks](#schedule-native-address-clock-ranks) must then take equal time.
 
 <a id="schedule-random-gain-flat-clock-certificate"></a>
@@ -173,9 +175,11 @@ The commutator subgroup of the binary tetrahedral group is $Q_8$, with cyclic ab
 **How can [fixed-gain recurrence](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-finite-gain-flat-clock-alias) be removed so that dark-port counts bound a true time difference?** `MODEL` On every trial draw a gain uniformly on $[0,G]$, independently of the Poisson-weighted zero ordinate. Let $\gamma_1$ be the smallest positive ordinate. Set $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. Averaging the gain gives dark-port probability $\bar p=[1-\mathbb E_\gamma\operatorname{sinc}(G\gamma D)]/2$.
 
 `ARGUED` For $0\le x\le1$ the sine Taylor bound gives $1-\operatorname{sinc}(x)\ge19x^2/120$. The sinc function decreases from one to $\pi$ in its argument, and for $x>\pi$ it is at most $1/\pi$. Together with $|\gamma|\ge\gamma_1$ this gives
+
 $$
 \bar p\ \ge\ \frac{19}{240}\min\{(G\gamma_1D)^2,1\}.
 $$
+
 An upper bound $b<19/240$ for this average therefore implies $|D|\le\sqrt{240b/19}/(G\gamma_1)$ without a prior bound on the delay.
 
 Run $n$ independent trials on each of the [528 two-step comparisons](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-minimum-native-clock-comparison-bank). If at least one true port probability exceeds $b$, the probability that every port stays dark is at most $(1-b)^n$, already bounded by the $n$ observations on that one comparison. The prespecified all-dark certification rule thus controls the probability of a false certificate. When it passes, use the displayed delay bound as the per-comparison tolerance $\epsilon$. It gives the global bound $4m\epsilon$ for any two $m$-step paths with common endpoints.
@@ -185,11 +189,13 @@ Run $n$ independent trials on each of the [528 two-step comparisons](ch03-s04-s0
 **When clocks are read only at the far endpoint, how can the experiment locate the slower regions of the [static strip](#schedule-static-lapse-radar-through-clocks)?** `MODEL` Divide its radar length $L$ into $k\ge1$ equal cells. Write $I_j=\int_{\text{cell }j}N(x)\,dx$ and $J=\sum_j I_j$. During crossing $j$ set the radar speed to $3/5$ in cell $j$ and $4/5$ in every other cell, allowing ideal speed changes at cell boundaries. The guided clocks leave at the same event and meet at the same far-end event. Each takes radar time $5L/4+5L/(12k)$.
 
 `ARGUED` At prescribed radar speed $v$, proper time per unit radar distance is $N(x)\sqrt{1-v^2}/v$. The two speeds give factors $4/3$ and $3/4$, respectively. The final readings therefore satisfy
+
 $$
 \tau_j=\tfrac34 J+\tfrac7{12}I_j,\qquad
 J=\frac{\sum_j\tau_j}{3k/4+7/12},\qquad
 I_j=\tfrac{12}{7}(\tau_j-\tfrac34J).
 $$
+
 The cell-average lapse values are $kI_j/L$. With $k=2$ the cubic perturbation of the preceding experiment gives $\tau_1-\tau_2=-7\epsilon L/192$. Its sign determines which assignment of the slower travel speed yields greater proper time.
 
 If $J$ is unknown and every speed profile is prescribed in advance, fewer than $k$ scalar endpoint readings cannot recover these $k$ averages for all smooth positive profiles. Independently add a smooth bump of nonzero integral supported inside each cell. Each final reading supplies one linear functional of the $k$ amplitudes. Fewer than $k$ functionals have a nonzero joint null vector. Scaling it down preserves positivity and endpoint normalization while changing at least one cell average.
@@ -201,10 +207,12 @@ If $J$ is unknown and every speed profile is prescribed in advance, fewer than $
 **When all equal-depth paths to a given endpoint agree in phase, which measurement can still identify the address phase setting?** `MODEL` Start the [coherent sixty-four-gate sum](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-hexagram-coherent-path-sum) at the identity program and fix the depth $m\ge1$. Select one of the three [address characters](#schedule-native-address-flat-phase-characters) with equal priors, indexed by $k=0,1,2$. Write $\omega=e^{2\pi i/3}$. Project each fresh control back onto the uniform superposition and retain the final program when every projection succeeds. Let $|j\rangle$ be the normalized uniform superposition of the four programs in coset $j$. Set $t=4^{-m}$ and $a=(1+2t,1-t,1-t)/3$. The accumulated character depends only on the endpoint coset. The retained state is $\sum_{j=0}^2 b_j\omega^{kj}|j\rangle$, where $b=a/\|a\|_2$. Counting the programs in the original basis gives the same distribution for all three settings.
 
 `ARGUED` Allow any measurement on a single retained state. Equal priors allow simultaneous cyclic averaging of the measurement and its guess labels without changing mean performance. In this covariant measurement the effect $E_0$ for guessing zero has every diagonal entry equal to $1/3$ on the three-dimensional coset span. Positivity bounds the magnitude of every off-diagonal entry by $1/3$. The success probability is at most $(\sum_j b_j)^2/3$, attained by measurement in the discrete Fourier basis. Thus
+
 $$
 P(\text{correct}\mid\text{all erasures succeed})=\frac1{1+2\cdot16^{-m}},\qquad
 P(\text{all erasures succeed and guess is correct})=\frac1{12}.
 $$
+
 One and two steps give conditional success probabilities $8/9$ and $128/129$. Counting every preparation multiplies this probability by the erasure success rate $(1+2\cdot16^{-m})/12$. A rejected trial gives no identification result under this scoring rule.
 
 <a id="schedule-antipodal-winding-dark-readout"></a>
@@ -212,10 +220,12 @@ One and two steps give conditional success probabilities $8/9$ and $128/129$. Co
 **When do opposite windings from a point on a circle to its antipode give a perfectly dark output?** `MODEL` On the unit circle let the integer $k$ label the lift from $0$ to $(2k+1)\pi$. Choose heat time $s>0$ and assign the orthogonal winding labels weights $h_k=(4\pi s)^{-1/2}\exp[-\pi^2(2k+1)^2/(4s)]$. Prepare the normalized superposition with amplitudes $\sqrt{h_k/\sum_l h_l}$, imprint the phase $e^{i\alpha(k+1/2)}$, and project back onto the prepared state. Adjacent windings acquire a relative phase $e^{i\alpha}$. The heat weights specify the preparation. [Path weights and action phases on a compact circle](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-native-compact-rational-path-integral)
 
 `ARGUED` Put $q=e^{-\pi^2/s}$. The return amplitude and probability are
+
 $$
 A_s(\alpha)=\frac{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}e^{i\alpha(k+1/2)}}{\sum_{k\in\mathbb Z}q^{(k+1/2)^2}}
 =\frac{\vartheta_2(\alpha/2,q)}{\vartheta_2(0,q)},\qquad P_s=|A_s|^2 .
 $$
+
 At $\alpha=\pi$, the labels $k$ and $-k-1$ have equal weights and opposite phases, so each pair cancels. This step holds for any normalizable nonnegative weights with that symmetry. For the specified heat weights, every factor in the Jacobi product apart from $\cos(\alpha/2)$ is strictly positive on the real axis and their product converges to a nonzero value. Thus the dark settings are exactly $\alpha=\pi\bmod 2\pi$, all simple zeros of the amplitude. Increasing $\alpha$ by $2\pi$ reverses the amplitude's sign and preserves the return probability. Even with common endpoints, the measurement depends on the winding preparation, the relative phases and the state used for the final projection. [NIST, Jacobi product for the second theta function](https://dlmf.nist.gov/20.5.E2)
 
 <a id="schedule-static-balanced-observer-clock-isometry"></a>
@@ -223,9 +233,11 @@ At $\alpha=\pi$, the labels $k$ and $-k-1$ have equal weights and opposite phase
 **How does a linear readout change the size of regional clock contrasts?** `MODEL` In the [cell experiment with endpoint clocks](#schedule-static-lapse-clock-cell-reconstruction), use $k=2^p,\ p\ge1$ cells of equal radar length, with integrals $I_j$ and total $J$. Take the $p$-fold tensor power of $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$. Each row $h$ apart from the constant row has equally many plus and minus signs. Travel at $3/5$ in the plus cells and at $4/5$ in the minus cells. A second clock uses the opposite assignment. All schedules take radar time $35L/24$ between the same initial and final events.
 
 `ARGUED` The pair gives $\tau_{\pm h}=25J/24\pm(7/24)\,h\cdot I$. The calibrated difference $Y_h=12(\tau_h-\tau_{-h})/(7\sqrt{k})$ equals $h\cdot I/\sqrt{k}$. Orthogonality of the sign rows gives
+
 $$
 \sum_{h\ \mathrm{nonconstant}}|Y_h|^2=\sum_{j=1}^k|I_j-J/k|^2 .
 $$
+
 For any two regional clock profiles the Euclidean distance between their calibrated contrast readings is exactly the distance between their mean-subtracted cell integrals. A single pair also gives $J=12(\tau_h+\tau_{-h})/25$. For exact recovery one can take one orientation of each nonconstant row and the reverse of one row, for $k$ crossings in total. The isometry concerns the orthogonal linear transform in the specified units. Noise in the original clocks enters through the differencing and calibration factors.
 
 ## D.5.20.6 Regional clock rates from free crossings and returns {#schedule-passive-clock-reconstruction}
@@ -235,10 +247,12 @@ For any two regional clock profiles the Euclidean distance between their calibra
 **If a clock crosses freely, can observers at the endpoints locate slower regions by varying its launch energy?** `MODEL` Use the [static strip in radar coordinates](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-static-lapse-radar-through-clocks), with metric $ds^2=N(x)^2(-dt^2+dx^2)$ and $N=1$ at both ends. Launch a free timelike clock to the right. Its conserved energy is $E=N^2\,dt/d\tau$, calibrated by the stationary observer at launch as $E=(1-v_0^2)^{-1/2}$ from the local speed $v_0$. Consider full crossings with $E>\max_x N(x)$. Synchronize the endpoints in the same static time and record both coordinate travel time $T$ and onboard proper time $U$.
 
 `ARGUED` Substituting the energy into the unit four-velocity condition and integrating along the right-moving branch gives
+
 $$
 T(E)=\int_0^L\frac{E\,dx}{\sqrt{E^2-N(x)^2}},\qquad
 U(E)=\int_0^L\frac{N(x)^2\,dx}{\sqrt{E^2-N(x)^2}} .
 $$
+
 Both entire reading curves are therefore determined by the distribution of $N^2$ under uniform radar length. Conversely, exact $T(E)$ on any known sequence $E\to\infty$ uniquely determines the distribution. At $z=E^{-2}$ near zero, $T/L$ is analytic and the coefficient of $z^n$ equals $\binom{2n}{n}4^{-n}$ times the $n$th moment of $N^2$. Analytic uniqueness gives every moment. Polynomial density on a compact interval then determines the distribution.
 
 Different spatial arrangements can realize that distribution. Take $N_j(x)=1+\epsilon\sin(2\pi jx/L)$ for $j=1,2$, with $0<\epsilon<1$. One profile runs through the same distribution once and the other twice, giving identical crossing data. A stationary clock at radar position $L/4$ has respective rates $1+\epsilon$ and $1$. The free crossings determine how much radar length each range of rates occupies. Locating the rates additionally requires position markers or intervention along the route.
@@ -246,19 +260,23 @@ Different spatial arrangements can realize that distribution. Take $N_j(x)=1+\ep
 <a id="schedule-free-clock-histogram-precision"></a>
 
 **How accurately do two precise [free-clock crossing curves](#schedule-free-through-clock-lapse-histogram) determine the distribution of squared lapse values?** `MODEL` Fix $a>b>0$, $a+b=1$ and $0<\eta<1$. For an integer $m\ge1$ and $0\le\theta\le2\pi$ set
+
 $$
 x_\pm(\theta)=\frac{L}{2\pi}\left(\theta\pm\frac{\eta}{m}\sin(m\theta)\right),
 \qquad N_\pm(x_\pm(\theta))^2=a+b\cos\theta .
 $$
+
 Both radar coordinates increase strictly, giving smooth positive lapse profiles normalized to one at both ends. Let $\rho_\pm$ denote the distributions of $N_\pm^2$ under uniform radar sampling.
 
 `ARGUED` In the $\theta$ coordinate the sampling densities are $(1\pm\eta\cos m\theta)/(2\pi)$. Since $\cos m\theta$ is a polynomial in $\cos\theta$, the density differences at the two preimages of a squared lapse value have the same sign. Their total variation distance, half the integrated absolute density difference, is consequently $2\eta/\pi$ for every $m$. Cosine orthogonality matches all moments of degree less than $m$. The difference at degree $m$ is $\eta\,2^{1-m}b^m$.
 
 Fix a minimum launch energy $E_0>1$ and write $z_0=E_0^{-2}$. Take differences between profiles for all $E\ge E_0$. The series for $(1-N^2/E^2)^{-1/2}$ has coefficients at most one, and $0<N^2\le1$. Summing from the first unmatched moment gives
+
 $$
 |\Delta(T/L)|\le\frac{2z_0^m}{1-z_0},\qquad
 |\Delta(EU/L)|\le\frac{2z_0^{m-1}}{1-z_0}.
 $$
+
 For any positive measurement tolerance, choosing $m$ large puts both curves within that tolerance throughout the high-energy range, while the squared-lapse distributions remain $2\eta/\pi$ apart. The resolution statement uses total variation distance and crossings above a fixed energy threshold.
 
 <a id="schedule-return-clock-abel-location"></a>
@@ -266,9 +284,11 @@ For any positive measurement tolerance, choosing $m$ large puts both curves with
 **The [high-energy crossings](#schedule-free-through-clock-lapse-histogram) measure a lapse distribution. Can free clocks that turn back locate those rates from the endpoints?** `MODEL` On the same static strip write $q=N^2$. Assume $q(0)=q(L)=1$, with a unique peak of height $M>1$ at $x_*$. The derivative is positive on the left slope and negative on the right. For $1<e<M$, launch a clock from the left endpoint at energy $E=\sqrt e$. It reaches the first point $x_L(e)$ with $q(x_L(e))=e$ and returns freely to its starting endpoint. The stationary clock there measures the round-trip time $T_L(e)$.
 
 `ARGUED` Set $H_L(e)=T_L(e)/(2\sqrt e)$. Integrating along the outgoing leg gives $H_L(e)=\int_0^{x_L(e)}[e-q(x)]^{-1/2}\,dx$. For any $1<u<M$ a second integration recovers the position in radar length,
+
 $$
 x_L(u)=\frac1\pi\int_1^u\frac{H_L(e)}{\sqrt{u-e}}\,de .
 $$
+
 After interchanging the integrals, every position with $q(x)<u$ on this slope contributes $\int_{q(x)}^u[(e-q(x))(u-e)]^{-1/2}\,de=\pi$. Launching from the right similarly recovers the distance $L-x_R(u)$ to the right turning point. Varying $u$ through all subpeak values determines both lapse profiles by strict monotonicity. If the calibrated $H_L$ has absolute error at most $\delta$ throughout $(1,u)$, the error in the recovered position at that level is at most $2\delta\sqrt{u-1}/\pi$, and likewise on the right. This is a position error measured in radar length.
 
 <a id="schedule-two-barrier-free-clock-blind-region"></a>
@@ -284,10 +304,12 @@ Now make a [guided crossing with a speed change](ch03-s04-s08-ray-catalogues-and
 **How much of the [high-energy clock resolution limit](#schedule-free-clock-histogram-precision) persists if distribution error measures the cost of moving lapse values?** `MODEL` Keep the two smooth profiles and the fixed parameters $a,b,\eta,E_0$ of the preceding example. Compare the distributions of $q=N^2$ under uniform radar length using the first Wasserstein distance $W_1$. This is the least possible mean displacement in squared lapse when transporting one distribution to the other. On the real line it equals the integrated absolute difference of their cumulative distribution functions.
 
 `ARGUED` At $u=a+b\cos\theta$ with $0\le\theta\le\pi$, integrating over angles giving values at most $u$ yields $F_+(u)-F_-(u)=-2\eta\sin(m\theta)/(\pi m)$. Thus
+
 $$
 W_1=\frac{2\eta b}{\pi m}\int_0^\pi\sin\theta\,|\sin(m\theta)|\,d\theta
 \sim\frac{8\eta b}{\pi^2m}.
 $$
+
 For the asymptotic, partition the integral into $m$ half waves of length $\pi/m$. On each half wave $|\sin(m\theta)|$ has mean $2/\pi$. Replacing $\sin\theta$ by its value at the left endpoint of each half wave incurs a total error tending to zero.
 
 For $E\ge E_0$, both normalized clock curves $T/L$ and $EU/L$ differ by at most $\delta_m=2z_0^{m-1}/(1-z_0)$, with $z_0=E_0^{-2}<1$. A uniform inverse modulus $\omega$ for these data must satisfy $\omega(\delta_m)\ge W_1$. Thus no fixed positive power $\delta^\alpha$ gives a uniform Hölder stability bound. The spatial profiles themselves have a common slope bound $|N_\pm'|\le\pi b/[L(1-\eta)\sqrt{a-b}]$. The limitation on recoverable differences in squared lapse therefore persists within a class with bounded spatial slopes.
@@ -299,9 +321,11 @@ For $E\ge E_0$, both normalized clock curves $T/L$ and $EU/L$ differ by at most 
 **When two final clock readings drive a paired-zero probe, can the first prime corner identify the faster region?** `MODEL` Use the [cell crossings with common endpoint events](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md#mirror-arc-static-lapse-clock-cell-reconstruction). The cell integrals are $I_i$ with total $J$, and clock $i$ gives $\tau_i=3J/4+7I_i/12$. Use the book's verified [classical RH input](https://github.com/the-omega-institute/trureturing/blob/a19094368d5f93838c5f275a589d5846b7818580/D5/S3/Zeros/GRH.lean#L18) and the full width-one distribution on paired zero ordinates. Prepare equal arms, use $\tau_i-\tau_j$ as their relative delay, and read the dark-port probability $[1-F_1(g(\tau_i-\tau_j))]/2$ at positive gain $g$. [Paired zeros and the explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)
 
 `ARGUED` Cosine pairing makes the response even. Its first derivative jump on the positive delay axis occurs at $\log 2$. Thus whenever $I_i\ne I_j$, the first corner at positive gain $g_{ij}$ gives
+
 $$
 d_{ij}=|I_i-I_j|=\frac{12\log 2}{7g_{ij}} .
 $$
+
 Equal integrals give a permanently dark port. Given a known distinct pair $a,b$, choose coordinates $y_a=0,\ y_b=d_{ab}$. Comparing each remaining cell with both references gives $y_j=(d_{aj}^2+d_{ab}^2-d_{bj}^2)/(2d_{ab})$. This uses $2k-3$ pairs of curves for $k\ge2$. The labeled positions are determined up to a common translation and a possible reflection. If $J$ is measured independently, center the coordinates at $J/k$. The resulting two candidates are $I_j$ and $2J/k-I_j$, subject to any known lapse bounds. The independently measured sign of one separated clock difference fixes the orientation. If all readings coincide, $J$ determines every integral as $J/k$.
 
 A gain window $0<g<G$ contains this first corner only for $d_{ij}>12\log 2/(7G)$. This threshold applies to detecting the first corner in the window. The exact near-zero shape still carries information about the delay. A finite zero table gives an analytic finite cosine sum. The corner localization uses the full spectrum and exact curves, establishing identifiability for the specified observation protocol.
@@ -311,7 +335,9 @@ A gain window $0<g<G$ contains this first corner only for $d_{ij}>12\log 2/(7G)$
 **The [first prime corner](#schedule-rh-first-prime-regional-clock-distances) measures an absolute delay. Can one phase scan also recover the sign of a clock difference?** `MODEL` Let the signed clock difference $D$ satisfy the known bound $|D|\le A$. Impose a calibrated reference delay so that the paired-zero probe sees $B+D$, with $B>A$. The instrument scans only the open window $g_0<g<G$, where $0<g_0<G$. Require that the first positive prime corner of the full response lie inside the window for every allowed $D$.
 
 `ARGUED` Set $\lambda=\log 2$. The first corner lies at $g_*=\lambda/(B+D)$. The entire prior range satisfies the window requirement exactly when
+
 $$
 A+\frac{\lambda}{G}<B<\frac{\lambda}{g_0}-A .
 $$
+
 Such a bias exists precisely for $2A<\lambda(1/g_0-1/G)$. Taking $B=(\lambda/G+\lambda/g_0)/2$ leaves equal margins on the two sides in delay coordinates. Under this prior the first corner observed in the window is the global first corner, and one scan gives $D=\lambda/g_*-B$. If the estimate $\widehat g$ and true value $g_*$ both lie inside the window and differ by at most $\delta$, then $|\widehat D-D|\le\lambda\delta/g_0^2$. This window condition concerns decoding from the first corner. The delay bias requires calibration independently of the two original clock readings.

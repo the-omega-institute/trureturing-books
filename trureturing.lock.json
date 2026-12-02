@@ -1573,6 +1573,19 @@
         "propext"
       ]
     },
+    "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability.bounded_moment_coefficient_instability": {
+      "module": "D5/S3/Analytic/ShiftedXiPoisson/MultiplicityMomentInstability",
+      "name": "D5.S3.Analytic.ShiftedXiPoisson.MultiplicityMomentInstability.bounded_moment_coefficient_instability",
+      "kind": "theorem",
+      "statement_id": "sha256:5efad769127f8ace00639dd55a073ea23e070d1d6bba56b16639ce60869189c2",
+      "line": 336,
+      "signature": "theorem bounded_moment_coefficient_instability (n q : ℕ) (hn : 2 ≤ n) : ∃ w v : ℕ → ℝ, (∀ i, 0 ≤ w i ∧ 0 ≤ v i) ∧ (∀ i, 2 * n ≤ i → w i = 0 ∧ v i = 0) ∧ (∑' i, w i) = 1 ∧ (∑' i, v i) = 1 ∧ (∑' i : ℕ, (i + 1 : ℝ) * w i) = (∑' i : ℕ, (i + 1 : ℝ) * v i) ∧ (∑' i : ℕ, w i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, v i * (i + 1 : ℝ)^q) ≤ 2 - (((2 * n : ℕ) : ℝ)^q)⁻¹ ∧ (∑' i : ℕ, (i + 1 : ℝ) * |w i - v i|) = 3 * (n : ℝ) / ((2 * n : ℕ) : ℝ)^q ∧ ∀ k ∈ Icc (0 : ℝ) 1, |multiplicityCoefficient w k - multiplicityCoefficient v k| ≤ 2 * Real.pi / (((2 * n : ℕ) : ℝ)^q * (8 : ℝ)^(n-1))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
     "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples.positive_samples_collision_of_odd": {
       "module": "D5/S3/Analytic/ShiftedXiPoisson/PositiveMultiplicitySamples",
       "name": "D5.S3.Analytic.ShiftedXiPoisson.PositiveMultiplicitySamples.positive_samples_collision_of_odd",
