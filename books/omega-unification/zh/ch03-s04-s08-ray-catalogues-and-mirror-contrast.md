@@ -652,26 +652,8 @@ $$
 - <a id="mirror-orthogonal-spin-repeated-clocks"></a> [用 $k$ 次独立的行程，可以把单次自旋读数改善到什么程度？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-orthogonal-spin-repeated-clocks)
 - <a id="mirror-arc-native-unread-two-step-signs"></a> [若观察者只漏掉一些中途读数，带符号的末端还能恢复多少？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-native-unread-two-step-signs)
 
-<a id="mirror-minimal-arc-time-profile"></a>
-
-**固定一条空间圆弧，同时出发、同时经过弧长中点、同时到达，两只随行钟能差多少？** `MODEL` 在静态直积时空中取 $c=1$，令紧致圆球面上的一段定向圆弧长为 $1$。两只钟共用外部时长 $T=5/3$。钟甲全程以速率 $3/5$ 行走。钟乙在行走时使用速率 $4/5$，在弧长的四分之一和四分之三处各停 $5/24$。两钟都在 $t=5/6$ 经过弧长中点，并在 $t=5/3$ 首次抵达终点，当场对表。
-
-`ARGUED` 按 $d\tau=dt\sqrt{1-v^2}$，甲的读数为 $(5/3)(4/5)=4/3$，乙的读数为 $5/12+(5/4)(3/5)=7/6$。两钟相差 $1/6$。圆弧的像、最大横向半径与三个共同事件都已固定。一般地，固定时长 $T$ 与无折返弧长 $L<T$，由 $v\mapsto\sqrt{1-v^2}$ 的严格凹性，
-$$
-\int_0^T\sqrt{1-v(t)^2}\,dt\ \le\ \sqrt{T^2-L^2}.
-$$
-等号要求速率几乎处处恒定。把横向半径 $R(\nu)$ 与钟速放入同一单位圆恒等式之前，需要给出把半径换算成相对于指定观察者的速率的物理定律。若再令相位与固有时成正比，比例常数和干涉读出同样属于仪器模型。
-
-<a id="mirror-arc-omitted-midpoints-prime-corner"></a>
-
-**能否用首个素数折点测出遗漏中途观测后的符号偏差？** `MODEL` 在[缺失中点的旋子实验](#mirror-arc-native-unread-two-step-signs)中，给定 $k\ge1$ 段边界增量。以已知正代表的有序乘积为参考，记真实符号相对于参考的均值为 $B$。负号概率是 $(1-B)/2$。在每次制备中，用保留的带符号寄存器给正、负两种结果分别施加零延迟与已标定的延迟 $d>0$。用独立抽取、两臂共用的零点纵坐标来读此延迟。按书中[经典临界线声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，给每个带符号纵坐标 $\gamma$ 按重数赋权 $1/[Z(1+\gamma^2)]$，写 $F(u)=\mathbb E\cos(\Gamma u)$。平衡合束器在增益 $t$ 的暗端概率是
-$$
-D(t)=\tfrac14(1-B)[1-F(dt)] .
-$$
-
-`ARGUED` 由[素数幂处的导数跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，首个正折点在 $t=\log2/d$。令 $\beta=d\log2/(2Z\sqrt2)$，则斜率的右极限减左极限为 $J=-\beta(1-B)/2$。折点位置标定延迟，折点幅度给出 $B=1+2J/\beta$。该偏差相对于指定的有向参考；实际带符号寄存器承担了选择延迟的作用。
-
-给定一段边界时，其符号均值可取 $-1/6,1/6,3/6,5/6$。$k$ 段的 $B$ 是这些数的乘积。任意两个不同的 $B$ 都是不同的奇整数除以 $6^k$，因而相距至少 $2/6^k$；取相反符号的 $1/6^k$ 可达到此界。若要仅从一次带误差的折点幅度估计统一辨认所有这些条件均值，绝对误差界须严格小于 $\beta/(2\cdot6^k)$。达到此界时，两种相邻幅度的误差区间已包含同一中点。
+- <a id="mirror-minimal-arc-time-profile"></a> [固定一条空间圆弧，同时出发、同时经过弧长中点、同时到达，两只随行钟能差多少？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-minimal-arc-time-profile)
+- <a id="mirror-arc-omitted-midpoints-prime-corner"></a> [能否用首个素数折点测出遗漏中途观测后的符号偏差？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-arc-omitted-midpoints-prime-corner)
 
 <a id="mirror-arc-literal-pointer-finite-scan"></a>
 
@@ -717,88 +699,14 @@ $$
 - <a id="mirror-shell-echo-distance-volume-region"></a> [固定回波时长，再测得壳层的径向厚度，能给体积多紧的界？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-echo-distance-volume-region)
 - <a id="mirror-shell-quarter-and-rational-oblique-sector"></a> [把正交扇区从四分之一圈加到两次四分之一圈，能读出全部输运系数吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-shell-quarter-and-rational-oblique-sector)
 
-<a id="mirror-round-shell-one-two-orthogonal-same-clocks"></a>
-
-**能否在同一个紧致三维球面上实际画出一次与两次正交转弯，使两路同长、同钟，末端的普通指针也重合？** `MODEL` 在单位 $S^3$ 内取全测地的单位 $S^2$，用余纬 $\chi$ 与经度 $\phi$ 表示。允许走经线和纬线圆弧，接点处连续进行空间平行输运。取
-$$
-c=\arcsin(3/5),\qquad b=\pi-\arcsin(4/5),\qquad a=c+\pi/7,\qquad \theta=10\pi/7 .
-$$
-有 $0<c<a<b<\pi$。两路从 $(a,0)$ 出发，以 $(b,\theta)$ 为终点。甲沿经线走到 $b$，再沿纬线扫过 $\theta$，只转一个直角。乙先反向沿经线走到 $c$，再沿纬线扫过 $\theta$，最后沿经线走到 $b$，共转两个直角。两路的初始速度方向可以区分它们。
-
-`ARGUED` 甲的长度是 $b-a+(4/5)\theta$，乙的长度是 $a-c+(3/5)\theta+b-c$，两式都等于 $L=b-c+\pi$。在时间与圆球空间的超静态直积模型内，两路均以 $3/5$ 的速率行进，光速取一，则两只钟同时在 $T=5L/3$ 抵达，固有时同为 $4L/3$。每个只耦合这项固有时的相同零点相位读数也相等。
-
-平行指针沿经线相对极坐标正交标架的转角为零，沿一条纬线则为 $-\cos\chi\,d\phi$。甲减乙的累计转角为 $\theta(\cos c-\cos b)=2\pi$，故有向量标架的整个末端输运相同。此 $S^2$ 在 $S^3$ 内的单位法向沿两路也平行。在覆盖这两路的同一极坐标片上连续提升到自旋标架，一圈的差给出相对符号 $-1$。相干支路参考可测这个符号。这里规定了圆弧、共同速率、接点不额外旋转指针和自旋读出；所得等价精确到指定的观测量。
-
-<a id="mirror-round-shell-equal-route-aperture-cut"></a>
-
-**[一次和两次直角转弯的等时算例](#mirror-round-shell-one-two-orthogonal-same-clocks)可以把纬线圆弧扫过的角度缩到半圈以内吗？** `MODEL` 沿用同一走法，让两纬线的余纬 $c,b$ 满足 $0<c<b<\pi$、$c+b<\pi$，所以 $\sin b>\sin c$。两路从余纬 $a\in(c,b)$ 出发，纬线正向扫角为 $\theta$。`ARGUED` 等长与末端有向量输运相等分别要求
-$$
-2(a-c)=\theta(\sin b-\sin c),\qquad
-\theta(\cos c-\cos b)=2\pi k .
-$$
-因为 $\theta>0$ 且 $\cos c>\cos b$，$k$ 必为正整数。两个等式确定 $\theta_k=2\pi k/(\cos c-\cos b)$ 与 $a_k=c+\pi k\cot((b+c)/2)$。因此恰好在 $k<(b-c)\tan((b+c)/2)/\pi$ 时存在这种非退化路线，选用同一速率即同钟。连续自旋提升的相对符号为 $(-1)^k$。
-
-若纬线扫角小于一整圈，另须 $k<\cos c-\cos b<2$，所以只能取 $k=1$，且两纬线须跨越赤道。若把扫角再限为 $\theta\le\pi$，任何容许的余纬都满足 $\theta(\cos c-\cos b)<2\pi$，于是这族路线无法同时满足等长与末端输运相同。允许任意多圈时，可保持 $b-c$ 固定而使 $b+c$ 从下方趋近 $\pi$，这时可实现的整数 $k$ 数目无界。
-
-<a id="mirror-antipodes-great-arc-right-join-classification"></a>
-
-**若把过去极点和未来极点指定为 $S^3$ 上的对径点，圆弧的选取怎样改变[一次与两次转弯的比较](#mirror-round-shell-one-two-orthogonal-same-clocks)？** `MODEL` 令两极为 $p,-p$，规定每一段都走长度严格介于 $0$ 与 $\pi$ 的短大圆弧。“正交”指接点处的两条切线正交，另允许用一个平滑的大圆半圈作基准路线。
-
-`ARGUED` 一次直角转弯的路线 $p\to u\to-p$ 不存在。两段同在由 $p,u$ 张成的二维平面与球面的交圆上，到达和离开 $u$ 的切线重合。对于两次直角转弯，写成 $p\to u\to v\to-p$，并令 $x=p\cdot u,\ y=u\cdot v,\ z=p\cdot v$。在 $u$ 处把 $p,v$ 投到球面切空间，两投影正交给出 $z=xy$。同理，在 $v$ 处得到 $x=yz$。中段非退化意味着 $|y|<1$，从而 $x=z=0$。反过来，任选赤道 $p^\perp\cap S^3$ 上两点 $u,v$，只要它们既不重合也不对径，就能给出两个直角。两外段的长度都为 $\pi/2$，全长为 $\pi+\arccos(u\cdot v)$。因此从极点到极点的提问既要指定能走哪些弧，也要区分“走过一个象限”和“在接点转一个直角”。
-
-<a id="mirror-antipodes-right-joins-bisector-spin"></a>
-
-**[赤道上的两个正交接点](#mirror-antipodes-great-arc-right-join-classification)能让末端指针看起来恰好走过了哪一条直达半圈？** `MODEL` 沿用 $p\to u\to v\to-p$，令 $w=(u+v)/\|u+v\|$。在环境四维空间中，两极的切空间都是 $p^\perp$。经赤道点 $w$ 直达的半圈把 $w$ 送到 $-w$，固定与它垂直的切向量，故它的输运写成 $H_w x=x-2(w\cdot x)w$。
-
-`ARGUED` 在折行路线上，初始切向量 $u$ 先变为 $-p$，在中间赤道大圆弧上保持 $-p$，最后变为 $-v$。另取 $y=u\cdot v$，切向量 $(v-yu)/\sqrt{1-y^2}$ 在中段沿切线输运至 $(yv-u)/\sqrt{1-y^2}$，在首尾两段均不变。垂直于 $\operatorname{span}(p,u,v)$ 的向量也全程平行不变。将两极的切空间用同一个环境坐标表示，沿每条路线的输运行列式都是 $-1$，因为两个端点的外法向相反，而内禀输运保持定向。折行路线在 $\operatorname{span}(u,v)$ 上因而是一个把 $u$ 送到 $-v$ 的反射，正是 $H_w$。末端普通标架只把直达半圈限定到 $w,-w$ 两种选择。
-
-若实验有带符号的相干自旋参考，把中段连续缩短到 $v=u$，折行路线与经 $w=u$ 的直达路线重合。沿此连续变形，两种普通标架的输运一直相同，故相对自旋提升恒为 $+1$。换作经 $-w$ 的直达参考，相对符号是 $-1$：在单位四元数对应的左平移标架中，取 $p=1$，沿 $\exp(tw)$ 的切向量输运相对标架绕 $w$ 旋转 $-t$，半圈的自旋因子为 $\exp(-\pi w/2)$；换成 $-w$ 得其负值。例取 $u=i,\ v=(7i+24j)/25$，正向平分点 $w=(4i+3j)/5$ 也有有理坐标。各类指针能读出的区别由此可以逐项计算，折行全长仍比直达半圈多一个赤道弧长。
-
-<a id="mirror-pole-clock-spin-circle-of-routes"></a>
-
-**知道[极点间的末端输运](#mirror-antipodes-right-joins-bisector-spin)，再加入零点钟，能恢复两个赤道接点吗？** `MODEL` 末端普通标架先确定平分轴 $\{\pm w\}$，任选一端 $w_0$ 作直达半圈的参考。记 $\sigma=+1$ 表示真实的有向平分点是 $w_0$，另一端对应 $\sigma=-1$。在超静态直积模型中，两路同速 $3/5$，折行比直达多走中段大圆弧 $\beta\in(0,\pi)$，所以两路首次抵达的固有时差为 $D=4\beta/3$。相干存储两次读数，补偿抵达时差，再使带符号的自旋与相位支路合束。每次两路共用一个零点纵坐标 $\gamma$，在带重数的正负零点上按 $1/[Z(1+\gamma^2)]$ 抽取，令 $F(t)=\mathbb E\cos(\gamma t)$。[上游冻结的经典 RH 声明](https://github.com/the-omega-institute/trureturing/blob/074c85a26518083daac921bba2e56bbcc98d66e4/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json)
-
-`ARGUED` 暗端口曲线为 $P(g)=[1-\sigma F(gD)]/2$。零增益的读数确定 $\sigma$，从而选定 $w$。由[显式公式的首个素数折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，全谱曲线的第一个正增益折点在 $g_*=3\log2/(4\beta)$，导数跃量为 $-\sigma\,2\beta\log2/(3Z\sqrt2)$。折点位置确定 $\beta$。由此，给出全部末端读数的有序接点对恰为
-$$
-u=\cos(\beta/2)w+\sin(\beta/2)h,\qquad
-v=\cos(\beta/2)w-\sin(\beta/2)h,\qquad h\in p^\perp\cap w^\perp,\quad \|h\|=1 .
-$$
-这个平面里的单位圆就是保留下来的自由度。测量 $u$ 在平面内两个已标定正交方向上的分量，就能恢复 $h$。只测一个分量时，一般还剩一对镜像路线。有限零点表会把上面用于反演的尖点平滑掉。
-
-<a id="mirror-pole-circle-four-coherent-memory-copies"></a>
-
-**在[极点间尚未确定的方向圆](#mirror-pole-clock-spin-circle-of-routes)上，观察者需要保留几份方向记忆？** `MODEL` 取 $p=1,\ w=i$，令 $u=(4i+3h)/5,\ v=(4i-3h)/5$，其中 $h=(\cos\phi)j+(\sin\phi)k$。第一种制备等概率选择 $\phi=0,\pi/2,\pi,3\pi/2$，第二种把四个方向都转过 $\theta$，其中 $(\cos\theta,\sin\theta)=(3/5,4/5)$。八个方向互异且坐标有理。两种制备的末端输运、固有时和只耦合固有时的零点钟相同。给已选定的同一经典方向制备 $n$ 份记忆，各为 $|\phi\rangle=(|0\rangle+e^{i\phi}|1\rangle)/\sqrt2$。两种制备先验各半。
-
-`ARGUED` 在计算基底中，$n$ 份记忆的密度矩阵元包含 $e^{i(k-\ell)\phi}$，其中 $k,\ell$ 是两基向量的激发数。四向平均只留下 $4\mid k-\ell$ 的项。$n\le3$ 时便只余 $k=\ell$，两种制备的密度矩阵相同。$n=4$ 时，二者之差只含 $|0000\rangle\langle1111|$ 及其共轭项，单个系数的模为 $|1-e^{4i\theta}|/16$。这个二阶厄米块的本征值正负对称，以最优二元测量读取四份记忆，正确率为
-$$
-\frac12+\frac{|1-e^{4i\theta}|}{32}=\frac{14}{25}.
-$$
-若每制备一份记忆前都独立重抽方向，则两种模型都给出 $(I/2)^{\otimes n}$，任意份数的最佳正确率均为 $1/2$。四份读数的差别来自它们共享同一次路径选择。
-
-<a id="mirror-pole-circle-memory-error-exponent"></a>
-
-**把[同一个中点方向的四份记忆](#mirror-pole-circle-four-coherent-memory-copies)推广到任意 $n$ 份，误判概率会怎样变化？** `MODEL` 仍比较原来的四个等概率方向与整体转过 $\theta$ 的四个方向，共享一次方向抽取并允许对全部记忆作联合测量。依激发数 $k$ 模四分块，记
-$$
-p_r=2^{-n}\sum_{k\equiv r(4)}\binom nk,\qquad
-b_r=2^{-n}\sum_{k\equiv r(4)}\binom nk e^{ik\theta},\qquad 0\le r<4,
-$$
-其中各和取 $0\le k\le n$。`ARGUED` 每块内两种制备各为一个秩至多一的正算子，向量范数平方均为 $p_r$，向量内积为 $b_r$（至多相差复共轭）。它们的差的迹范数为 $2\sqrt{p_r^2-|b_r|^2}$，所以等先验最优正确率为 $P_n=1/2+(1/2)\sum_r\sqrt{p_r^2-|b_r|^2}$。
-
-四次单位根滤波给 $b_r=(1/4)\sum_{\ell=0}^3 i^{-r\ell}[(1+i^\ell e^{i\theta})/2]^n$。四个括号的模平方依次为 $4/5,1/10,1/5,9/10$。唯一最大项给出 $|b_r|\sim(1/4)(9/10)^{n/2}$，且 $p_r\to1/4$。将 $p_r-\sqrt{p_r^2-|b_r|^2}$ 写成 $|b_r|^2/(p_r+\sqrt{p_r^2-|b_r|^2})$ 再求和，便得
-$$
-1-P_n\sim \tfrac14(9/10)^n .
-$$
-这里增长的是对同一条已选行程制备的记忆数。路线的终点和两种钟的读数在两套方向制备下仍然相同。
-
-<a id="mirror-round-one-two-join-detuning-first-prime"></a>
-
-**[一次与两次正交转弯恰好等钟](#mirror-round-shell-one-two-orthogonal-same-clocks)时，零点相位钟能测出多小的偏离？** `MODEL` 固定两条纬线 $c=\arcsin(3/5)$、$b=\pi-\arcsin(4/5)$ 与扫角 $10\pi/7$。因两反正弦互余，有 $b-c=\pi/2$。当出发余纬为 $a_0=c+\pi/7$，两路长度均为 $3\pi/2$；以 $3/5$ 同速行走，共同的抵达时刻为 $5\pi/2$，固有时为 $2\pi$。现把两路的共同起点改到 $a=a_0+\xi$，保留 $c<a<b$。在每次实验内，两路仍共用起终点。
-
-`ARGUED` 甲减乙的弧长变化为 $-2\xi$，因此固有时差为 $-8\xi/3$。纬线及扫角保持原值，所以普通标架输运仍相同，相对自旋符号恒为 $-1$。用相干参考存储首次抵达的读数、补偿抵达时差，在两路共享一个带权正负零点抽样且其余相位已校准的模型中，令 $F(t)=\mathbb E\cos(\gamma t)$、$D=8|\xi|/3$。相对于正号参考的暗端口现在给出 $P(g)=[1+F(gD)]/2$。恰好等钟时它在所有增益上都全亮；当 $\xi\ne0$，由[显式公式的素数二折点](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)得到
-$$
-g_*=\frac{3\log2}{8|\xi|},\qquad P'(g_*+)-P'(g_*-)=\frac{4|\xi|\log2}{3Z\sqrt2}.
-$$
-故只在开区间 $0<g<G$ 找折点时，$|\xi|\le3\log2/(8G)$ 内的偏离均不出现首个素数跳变。这个界针对全谱模型的折点观测。在有限精度实验中，还要计算截断误差与增益分辨率。
+- <a id="mirror-round-shell-one-two-orthogonal-same-clocks"></a> [能否在同一个紧致三维球面上实际画出一次与两次正交转弯，使两路同长、同钟，末端的普通指针也重合？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-round-shell-one-two-orthogonal-same-clocks)
+- <a id="mirror-round-shell-equal-route-aperture-cut"></a> [一次和两次直角转弯的等时算例可以把纬线圆弧扫过的角度缩到半圈以内吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-round-shell-equal-route-aperture-cut)
+- <a id="mirror-antipodes-great-arc-right-join-classification"></a> [若把过去极点和未来极点指定为 $S^3$ 上的对径点，圆弧的选取怎样改变一次与两次转弯的比较？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-antipodes-great-arc-right-join-classification)
+- <a id="mirror-antipodes-right-joins-bisector-spin"></a> [赤道上的两个正交接点能让末端指针看起来恰好走过了哪一条直达半圈？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-antipodes-right-joins-bisector-spin)
+- <a id="mirror-pole-clock-spin-circle-of-routes"></a> [知道极点间的末端输运，再加入零点钟，能恢复两个赤道接点吗？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-clock-spin-circle-of-routes)
+- <a id="mirror-pole-circle-four-coherent-memory-copies"></a> [在极点间尚未确定的方向圆上，观察者需要保留几份方向记忆？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-circle-four-coherent-memory-copies)
+- <a id="mirror-pole-circle-memory-error-exponent"></a> [把同一个中点方向的四份记忆推广到任意 $n$ 份，误判概率会怎样变化？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-pole-circle-memory-error-exponent)
+- <a id="mirror-round-one-two-join-detuning-first-prime"></a> [一次与两次正交转弯恰好等钟时，零点相位钟能测出多小的偏离？](ch03-s04-s08-s02-equal-clock-routes-and-radial-shells.md#route-shell-round-one-two-join-detuning-first-prime)
 
 <a id="mirror-poles-equal-clock-midpoint-transport"></a>
 
