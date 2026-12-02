@@ -325,10 +325,9 @@ Continuity at zero gives $C_*>0$, and the tail bound gives finiteness and a trun
 Put
 $$
  a_1=\frac2\pi\frac{5/e-785/e^{27}}{4\cdot27^3},\qquad
- C_-=\frac{a_1^2\log 2}{200},\qquad
- C_+=\frac{968559859163}{76660156250}.
+ C_-=\frac{a_1^2\log 2}{200}.
 $$
-Then $7.66\cdot10^{-13}<C_-\le C_*\le C_+<12.64$. The bounds hold for the physical window minima and the two long-length lower envelopes above.
+Then $7.66\cdot10^{-13}<C_-\le C_*<1.89314$. The bounds hold for the physical window minima and the two long-length lower envelopes above.
 
 **Mass bounds.** Write $s_0=\rho^2$ and $v_j=\rho^{4j+4}$. In the exact recurrence for $u_j$, the extra pairs beyond $BCB$ in the $A$ row repeat the three common contributions with factor $s_0^2v_j$. The extra pairs in the $B$ row repeat the last two common contributions with factor $s_0v_j$. Hence $m_j/2=u_j(C)\le u_j(X)\le m_j$. The $C$ row gives $2\le m_{j+1}/m_j\le14$ for $\rho^2\ge1/2$. The lower bound uses the first $A$ and $BA$ pair, and the upper bound follows by bounding its four contributions in units of $u_j(C)$ by $2,4,3,4$. In particular, a two-sided junction mass lies in $[m_j,2m_j]$ and a one-sided mass in $[m_j/2,2m_j]$. The letter weights in the tile geometry bound each length between $\Lambda^j/2$ and $2\Lambda^j$, and $|D_j|<3\Lambda^j$ by summing the lengths of $R^i(P_0)=R^{i+1}(C)$.
 
@@ -344,23 +343,71 @@ For a positive bare path with imaginary diagonal $-itG$, the determinant on $N$ 
 
 Both interiors belong to the respective sides of $J_{k+1}\setminus J_k$. Each parent has at least seven children, so the second neighbors lie in the three parent tiles making up $J_{k+1}$. The measured interiors have both incident weights in their shell, and the frozen compression weights there are one. The shells are nested and disjoint as differences, so the squares of these entries add across scales. The two opposite-parity rectangles at each scale contribute at least $2a_1^2/16$ to the squared Hilbert–Schmidt norm. The function $y\mapsto\phi(\sqrt y)$ is concave, since its derivative is $\operatorname{atanh}(\sqrt{1-y})/(2\sqrt{1-y})$. Hence $\phi(z)\ge(\log2)z^2$. This gives $\Psi_L(x,p)\ge (L-3)a_1^2\log 2/8$ for every legal $p$ when $0\le x\le1/25$. Minimize over paths, divide by $L$, pass to the limit, and integrate in $x$ over this interval to get $C_-$. For the physical estimate all the chosen collars fit once $n\ge32\Lambda^{\lfloor1/(25\eta)\rfloor+1}+2$, uniformly in the start. Summing the shell contributions and multiplying by $\eta$ gives the same lower constant in the physical limit.
 
-**Upper bound.** Let $G_t=(H-it)^{-1}$. The physical complex cross block has rank at most one, and $\|G_t-iI/(2t)\|=1/(2t)$ by the spectral theorem. Its entrywise real part has trace norm at most the norm of the complex rank-one block by averaging with its conjugate. Above $t=1$, its trace norm is also bounded by $4/t^2$, using real cross rank at most two and $\|H\|\le2$. By $\phi(z)\le z$, the contribution to the entropy bound from frequencies above one is at most $8/\pi$. Between $t_N$ and $1$, take $N=\lceil B_\star/\eta\rceil$, where $B_\star=13/4$. The rescaled cost has upper limit $(2(B_\star)^2+B_\star\log14)/\pi$, since $\log(t_k/t_{k+1})\le\eta(4k+5)+\log14$.
+The bounds $2718281828/10^9<e<2718281829/10^9$, $\pi<3141593/10^6$, and $\log2>693/1000$, with $785/e^{27}<785/2^{27}$, give $C_->7.66\cdot10^{-13}$.
 
-For the window $[M,(1+\delta)M)$ take $\kappa=\min(1,\delta)/32$ and $K=\lfloor\log_\Lambda(\kappa M)\rfloor$. At every start the window of midpoint bonds lies beyond $D_K$ and contains an entire $R^K(A)$ tile for sufficiently large $M$. The initial fragment and the next two tiles use at most $6\Lambda^K$ bonds, and every non-$A$ in $W$ is followed by $A$. Choose child 4 at each descent, with zero-based indices. The physical chain contains the whole tile and $n\le D_\delta\Lambda^K$ with $D_\delta=(1+\delta)\Lambda/\kappa$.
-
-In the inverse of the removed level-$k$ interiors, a level-$i$ pivot costs at most $6\rho^{-b_i}$ and its disjoint lift columns have squared norm at most $2m_i$. Summing gives $\|D_{\rm int}^{-1}\|\le12m_k\rho^{-b_{k-1}}$, hence $t_k\|D_{\rm int}^{-1}\|\le12\rho^{k+3}$. For $k\ge N$ this is less than $1/2$. The comparison in (1) costs at most $8\|D_{\rm int}^{-1}\|$. In its notation, put $\epsilon=t\|D_{\rm int}^{-1}\|$. The two lift replacements cost at most $(2/t)\epsilon(2+\epsilon)$, the coarse inverse replacement costs at most $2\|D_{\rm int}^{-1}\|$, and the direct removed inverse at most $\|D_{\rm int}^{-1}\|$.
-
-At $N\le k<K$ the crossed child-4 bond is the right attachment of the child-3 $C$ dimer. The normalized dimer hopping is $f\ge\rho^{c_k}/(2m_k)$ and the attachment operator has norm at most $a=\rho^{a_k}/m_k$. Its two entries have distinct sites in the complement. The dimer estimate gives a scaled resolvent error at most $a^2/(ft)+2a/f+(a/f)^2$. The clip of the straddling columns costs at most $\sqrt{10}\rho^{2k+1}$ in lift norm. The first two contributing finer junctions on the left are $0,2$ and on the right $13,11$. Their supports reach at most junction 3 from the left and start at least at junction 10 from the right. At most five other coefficients have magnitude at most $\rho^{2k+1}$. The squared finer masses are at most $2m_{k-1}$ and the squared normalized column denominator is at least $m_k/2$. The two columns have disjoint support. Clipping preserves disjoint column supports and decreases their norms. The clipped lift has zero cross resolvent after detachment, so clipping costs at most $7\rho^{2k}$ in the resolvent after multiplication by $t$.
-
-Integrating the Schur term on $[t_{k+1},t_k]$ gives at most $96\rho^{k+3}$ in the unnormalized trace integral. Integrating $a^2/(ft)$ against $dt/t$ gives at most $28\rho^{k-1}$, since $2a_k-c_k-(c_{k+1}-(k+1))=k-1$. The remaining terms cost at most $(11\rho^{2k}+4\rho^{4k})\log(t_k/t_{k+1})$. These are trace bounds for the actual real cross block by the complex rank-one estimate. Extend the sum to infinity, multiply by $2\eta/\pi$, and let $\eta$ tend to zero. Geometric summation gives the tail bound
+For the actual half-filled open chains, the coefficient in nats satisfies
 $$
- \frac2\pi\left[124e^{-B_\star}+11e^{-2B_\star}(2B_\star+1+\tfrac12\log14)
-              +4e^{-4B_\star}(B_\star+\tfrac14+\tfrac14\log14)\right].
+ C_*\le F(B)\quad(B\ge1),\qquad
+ F(B)=\frac{2\log2}{\pi}\left[B^2+\frac{B\log3}{2}+\frac{1-e^{-4B}}4+\frac{17}{6}e^{-B}+\frac49e^{-3B}+\frac9{10}e^{-5B}+\frac{91}{30}e^{-2B}\left(2B+1+\frac{\log3}{2}+\frac1{50}\right)\right].
 $$
+The estimate is uniform over starts for the fixed proportional-window minima, in the long-chain-first limit and in the joint limit $\eta\log M\to\infty$. It also bounds both long-length lower envelopes.
 
-Below $t_K$, set $g_j=\rho^{b_{j-1}}/(24m_j)$. The eigenvalue count in $[-g_j,g_j]$ is at most $23(1+n/\Lambda^j)$. Indeed a recurrent occurrence of the physical word extends to at most $2+4n/\Lambda^j$ complete tiles. If there are $l$ seeds, zeroing their rows and columns and cutting off the physical chain have combined rank cost at most $2l+4$. The even interiors have gap at least $2g_j$ and the zeroed matrix has $l$ zeros, so two endpoint interlacings give the bound. The filter multiplier is at most $\min(1,t_K/|\lambda|)$. With $h=\lceil K/2\rceil$, the bin $g_{j+1}<|\lambda|\le g_j$ for $h\le j<K$ costs at most $552(1+D_\delta\Lambda^{K-j})e^{-\eta[K+3+2K(K-1-j)]}$. Here $m_{j+1}\le m_K$ and $c_K-K-b_j\ge K+3+2K(K-1-j)$. The sum is bounded by a geometric series of ratio $\Lambda e^{-2\eta K}$. Energies at most $g_K$ cost at most $23(1+D_\delta)$, and energies above $g_h$ cost at most $48D_\delta e^{K\log\Lambda-\eta K^2}$ by $c_K-K-b_{h-1}\ge K^2$. Thus the terminal trace cost is bounded independently of the start for large $K$ at fixed $\eta$, and also when $\eta\log M\to\infty$. It vanishes after rescaling.
+**Physical witness and resolvent comparison.** Use the fixed chapter's $m_j,a_j,b_j,c_j,t_j$. For a fixed window ratio $\delta>0$, set $\kappa=\min(1,\delta)/32$, $K=\lfloor\log_\Lambda(\kappa M)\rfloor$ and $D_\delta=(1+\delta)\Lambda/\kappa$. Each window of midpoint bonds contains a full $R^K(A)$ tile uniformly in the start, since it begins beyond $D_K$ and the initial fragment and the next two tiles cost at most $6\Lambda^K$ bonds. Each non-$A$ root is followed by $A$. Follow child 4 at each descent, with indices starting at zero. The physical ends enclose the full tile, and $n\le D_\delta\Lambda^K$. At level $k$ eliminate only the complete level-$k$ tile interiors inside this root tile. Keep its terminal seeds and every physical exterior site. Use frequencies $\tau_k=2t_k$, with $\tau_0=2$.
 
-For the numerical comparisons use $e^{-13/4}<39/1000$, $\log14<66/25$, and $157/50<\pi$ in the upper bound. The resulting rational sum is $C_+$. For the lower bound use $2718281828/10^9<e<2718281829/10^9$, $\pi<3141593/10^6$ and $\log2>693/1000$. Substitution with the lower bound for $5/e$ and the upper bound $785/2^{27}$ for $785/e^{27}$ proves $C_->7.66\cdot10^{-13}$. For these rational checks, use the exponential Taylor sum through degrees $12,10,14$ at $13/4,66/25,1$ respectively. Its tail at $x$ after degree $m$ is at most $x^{m+1}/[(m+1)!(1-x/(m+2))]$ when $x<m+2$. The bounds for $\pi$ follow by alternating sums in $16\arctan(1/5)-4\arctan(1/239)$. The first four terms of $2\operatorname{atanh}(1/3)$ suffice for $\log2$, and the first two terms of $2\operatorname{atanh}(1/5)$ suffice for $\log(3/2)$.
+Let $H=\left(\begin{smallmatrix} D&E\\E^*&A_0\end{smallmatrix}\right)$ in removed/retained order, $X=\operatorname{diag}(D^{-1},0)$, $G=I+E^*D^{-2}E$, $J=\binom 0I G^{1/2}$, $V=\binom{-D^{-1}E}I G^{-1/2}$, and $T=G^{-1/2}(A_0-E^*D^{-1}E)G^{-1/2}$. Then $HV=JT$, $HX+JV^*=I$ and $V^*V=I$. For $R=(H-it)^{-1}$ and $L=V(T-it)^{-1}V^*$, multiplying by $H-it$ gives
+$$
+ R-L=RHX(I+itL).
+$$
+Both outer factors have norm at most one by the spectral theorem, so $\|R-L\|\le\|D^{-1}\|$ at every $t>0$. The factor $I+itL$ acts as the identity on the orthogonal complement of $V$ and as $T(T-it)^{-1}$ in its range.
 
-The lower bound uses every sufficiently long chain, and the upper bound supplies a witnessing half-length in each sufficiently large proportional window at each start. This also gives the bounds for both long-length lower envelopes stated above. The parity adjustment changes the rescaled entropy by at most $\eta\log2$. The exact value of $C_*$, the minimizing addresses at $x>0$, and the crossover with bounded $\eta\log M$ remain open.
+The physical complex cross resolvent has rank one, and spectral centering at $i/(2t)$ bounds its norm by $1/(2t)$. Averaging with its conjugate bounds the trace norm of the real cross resolvent by the same complex cross operator norm. Also $\phi$ is convex on $[0,1]$, since $\phi'(z)=u/\sinh u$ for $z=\operatorname{sech}u$, and hence $\phi(z)\le z\log2$. We may bound the entropy by $\log2$ times the sum of the trace norms of the frequency pieces, including the factor $2/\pi$ in the sign integral.
+
+**The bands above the cutoff.** Put $x=\eta k,\ v=e^{-4x},\ w=e^{-2x}$, and use the chapter's Perron root $\mu=\mu(x)$ and $q=v/\mu$. The least and greatest row sums give $3+4v\le\mu\le3+6v+4v^2\le3e^{2v}$. On positive compact $x$-intervals the fixed mass recurrence gives $m_{k+1}/m_k\to\mu(x)$, and $\tau_{k+1}/\tau_k\to q(x)$. For $\rho^2\ge1/2$, $2\le m_{k+1}/m_k\le14$ and $\tau_{k+1}/\tau_k=\rho^{4k+5}m_k/m_{k+1}$. With $N=\lceil B/\eta\rceil$, the unnormalized trace integral on $[\tau_N,2]$, multiplied by $\eta$, has upper limit
+$$
+ \tfrac12\int_0^B(4x+\log\mu(x))\,dx
+ \le B^2+\tfrac12 B\log3+\tfrac14(1-e^{-4B}) .
+$$
+Here and below an unnormalized trace integral omits $2/\pi$. The Riemann sum down to $x=0$ follows by boundedness of the log ratios on a compact interval.
+
+**The bands below the cutoff.** The exact row repetition gives $m_i/2\le u_i(Y)\le(1+\rho^{4i})m_i/2$. This bounds each squared lift mass by $(1+\rho^{4i})m_i$, including one-sided seeds. The even level-$i$ pivots have normalized bidiagonal inverse entries bounded by $w_i^{\# C}$, where $w_i=\rho^{2i+1}$ and the $C$'s are counted in the segment of the diagonal pair list. The factor from each shift is at most one. The lists are $BCBBCB,BCBCB,BCB$, and their maximum row and column sums are at most $2+2w_i$ for $w_i\le1/2$. In particular the only length-six row requiring comparison with that bound is bounded by $1+3w_i+2w_i^2\le2+2w_i$. The general bound is six. The inverse expansion over pivots therefore yields, in the limit $\eta k\to x\ge1$,
+$$
+ \limsup t_k\|D^{-1}\|
+ \le e^{-x}\frac{(2+2w)(1+v)}{\mu-v}
+ \le \tfrac23(1+w)e^{-x}.
+$$
+For a pivot $i=k-1-j$, the relative mass tends to $\mu^{-j-1}$, the relative factor $\rho^{b_{k-1}-b_i}$ to $v^j$, and $t_k m_k\rho^{-b_{k-1}}$ to $e^{-x}$. Summing is justified uniformly on compact $x$-intervals by $12\,2^{-j-1}$. Integrating $\|D^{-1}\|$ over $[\tau_{k+1},\tau_k]$ thus costs at most $\tfrac43(1+w)e^{-x}$ per band in the limit.
+
+The coarse cut crosses the right attachment of the child-3 $C$ dimer, whose two sites are on the left. Its hopping satisfies $f\ge\rho^{c_k}/[(1+\rho^{4k})m_k]$. Each attachment, and their joint operator, has norm at most $a=\rho^{a_k}/m_k$ because the incident regular seeds have mass at least $m_k$ and the two attachments have distinct ends. On the complement of the dimer, the Schur self-energy has norm at most $a^2/f$. Comparing the compressed full resolvent to the detached complement resolvent bounds the complement cross block by $a^2/(ft^2)$. The block from the dimer to the right has norm at most $a/(ft)$ by block inversion. These are the two parts of the coarse cross block.
+
+Clip each lift column to the side of its seed. The clipped columns have disjoint supports and norm at most one. For the two straddling columns, the first two finer junctions from each end lie wholly on the seed's side. Their raw magnitudes from either end, in order, are
+$$
+ 1,\ \rho,\ \rho^{2k+1},\ \rho^{2k+2},\ \rho^{2k+3},\
+ \rho^{4k+3},\ \rho^{4k+4}.
+$$
+The finer squared masses are at most $(1+\rho^{4(k-1)})m_{k-1}$. The straddling seeds are two-sided, with mass at least $m_k$. Disjoint supports give a clip error in operator norm with upper limiting bound
+$$
+ \xi(x)\le w\sqrt{(3+2v)(1+v)/\mu}
+ \le w(1+v/3).
+$$
+Restoring the clipped pieces costs at most $2\xi/t$ in the resolvent norm. Combining this with the coarse cross bound suffices because the actual physical cross resolvent has rank one.
+
+Integrating the complement term gives upper limiting band cost $\tfrac12(1+v)(\mu-v)e^{-x}$, using $\tau_k=2t_k$ and $2a_k-c_k-(c_{k+1}-(k+1))=k-1$. Since $v\le e^{-4}<1/50$, one has $(1+v)(\mu-v)\le3+8v+9v^2+4v^3\le3+9v$. The dimer-to-right term plus the clip term contribute at most $(3+\tfrac53 v)w(4x+\log\mu)$. Using the row-sum bounds yields the following sum of upper limiting costs per band:
+$$
+ \tfrac{17}{6}e^{-x}+\tfrac43 e^{-3x}+\tfrac92 e^{-5x}
+ +\tfrac{91}{30}e^{-2x}(4x+\log3+1/25).
+$$
+These limits are uniform on compact $x$-intervals. The full sum after multiplication by $\eta$ is bounded by the integral of this expression over $[B,\infty)$. To justify the infinite upper limit, the finite bounds with pivot norm $6\rho^{-b_i}$, lift mass at most $2m_i$, and $2\le m_{i+1}/m_i\le14$ dominate every band by a constant times $(1+\eta k)e^{-\eta k}$, independently of the physical exterior. Integrating gives the four exponential terms in $F$.
+
+**The two physical frequency endpoints.** Above $2$, the real trace norm bound is $\min(1/(2t),4/t^2)$, so the sign filter on this interval costs at most $(1+\log4)/\pi$ in cross trace norm. Below $\tau_K$, put $g_j=\rho^{b_{j-1}}/(24m_j)$ for $j\ge1$ and $h=\lceil K/2\rceil$. Placing a recurrent copy of the physical word inside whole level-$j$ tiles and zeroing their $l$ seeds costs rank at most $2l+4$, including the two cuts that isolate the physical chain. There are at most $l\le3+4n/\Lambda^j$ seeds. The even interiors have gap at least $2g_j$ from the bound $\|D^{-1}\|\le12m_j\rho^{-b_{j-1}}$, and there are exactly $l$ reference zeros. Two rank interlacings give at most $5l+8\le23(1+n/\Lambda^j)$ physical eigenvalues in $[-g_j,g_j]$.
+
+The spectral multiplier of the filter below $\tau_K$ is bounded by $\min(1,\tau_K/|\lambda|)$ in absolute value. Compression decreases trace norm. The three ranges $|\lambda|\le g_K$, $g_K<|\lambda|\le g_h$ and $|\lambda|>g_h$ therefore give total cross trace norm bounded by
+$$
+ 23(1+D_\delta)
+ +\frac{1104(1+D_\delta\Lambda)e^{-\eta(K+3)}}{1-\Lambda e^{-2\eta K}}
+ +96D_\delta e^{K\log\Lambda-\eta K^2},
+ \qquad 2\eta K>\log\Lambda .
+$$
+Indeed for $g_{j+1}<|\lambda|\le g_j$ use $m_{j+1}\le m_K$ and $c_K-K-b_j\ge K+3+2K(K-1-j)$. For the last range use $2n\le2D_\delta\Lambda^K$ and $c_K-K-b_{h-1}\ge K^2$. Both physical endpoint estimates vanish after multiplication by $\eta\log2$ in the two stated limits. The repeated child-4 address covers all the bands $N\le k<K$. Subtracting the parity term changes the rescaled value by at most $\eta\log2$. Uniformity of the witnesses gives the upper bound for the fixed-start and moving-start long-length lower envelopes.
+
+At $B=9/8$ these estimates give $F(9/8)<189314/100000$. To check the comparison with rationals, bound $e^x$ by the degree-28 Taylor sum with remainder at most $x^{29}/[29!(1-x/30)]$ and take reciprocals. For $\log2$ and $\log3$, use the first 24 terms of $2\operatorname{atanh}z$ at $z=1/3,1/2$, with remainder at most $2z^{49}/[49(1-z^2)]$. The alternating series for $16\arctan(1/5)-4\arctan(1/239)$ bounds $\pi$. The sharp $C_*$, the minimizing addresses at positive scales, and the crossover at bounded $\eta\log M$ remain open.
 :::
