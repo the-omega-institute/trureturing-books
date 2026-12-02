@@ -178,6 +178,24 @@ $$ \big[\,1/2,\;(1-i-j-k)/2\,\big] $$
 
 `CERT` 直接用整数相乘，在 89,401 对有序原始输入上逐一检查两种次序的前九步，共计 1,609,218 个前缀。 [整数门枚举](https://github.com/the-omega-institute/trureturing-experiments/blob/04817650673deb7803013d757081a2ac0d2d0110/experiments/ch39-omega-research/replay/native-axis-order/arbitrary-leg-undo.py)
 
+## 两条高斯整数轴能生成哪些有理旋转？ {#ou-native-rotation-membership}
+
+`MODEL / ARGUED` 考虑原始正高斯整数腿及其逆元生成的群在方向上的作用。秩二探测方向的三个坐标在 $\mathbb Q$ 上张成二维空间。把这个方向写为 $\alpha x+\beta y$，其中 $x,y\in\mathbb Q^3$ 线性无关，$\alpha,\beta$ 在 $\mathbb Q$ 上线性无关。有理旋转保持其无向读数，当且仅当它将 $x,y$ 同时乘以同一个符号。负号对应绕这个平面的原始法向量作半周转。
+
+对于由 $i$、$j$ 两轴的原始高斯整数腿生成的有理旋转群，惰性素数给出充要判据。原始整数四元数 $q$ 所表示的旋转属于这个群，恰当且仅当 $N(q)$ 没有 $3\bmod4$ 的素因子。证明逆向包含时，先实现所有 Hurwitz 单位和范数为二或五的因子。在分裂素数 $p\ge13$ 处，Hurwitz 序模 $p$ 给出 $M_2(\mathbb F_p)$。旋转 $1+i,1+j$ 生成射影矩阵群中的正八面体群 $S_4$，而 $1+2i$ 在该子群之外。Dickson 的素域子群分类说明它们在 $p+1$ 条像线上传递。于是用这些小因子的乘积 $z$，可将范数为 $p$ 的高斯素元 $g$ 的像线送到目标的像线。此时 $\bar g\bar z q/p$ 属于 Hurwitz 序，其范数中的大素因子按重数少一个。反复约去即可构造所需的指令词。将相差整体符号的旋子计作一个，分解程序测试了各坐标绝对值至多为四的 2,928 个原始整数旋子，精确重建全部 944 个通过判据的旋转。故对原始法向量 $w$，其垂直平面内的秩二探测方向出现原生半周转歧义，恰当且仅当 $N(w)$ 没有惰性素因子。计数 $E(B)$ 及其基于 Dirichlet GRH 的 Euler 乘积因此度量这种歧义的实际发生数。[构造性成员判据与整数分解程序](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329362105) · [球计数与主项常数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328906798)
+
+成员判据用于旋转。从给定整数状态执行分解出的指令词，还须逐步满足相应的整除条件。 [整数分解程序](https://github.com/the-omega-institute/trureturing-experiments/blob/8828906cb6e1501903121935981f0956e1496be3/experiments/ch39-omega-research/replay/native-axis-order/native-rotation-membership.py)
+
+## 有多少个有理观测平面允许原生半周转？ {#ou-native-ambiguous-plane-count}
+
+`MODEL / ARGUED` 令 $E(B)$ 为欧氏长度至多 $B$、平方范数不含高斯惰性素因子的带符号原始法向量数。采用覆盖全部导子的 Dirichlet GRH 输入，欧氏球中有 $E(B)\sim K B^3/\sqrt{\log B}$，其中
+$$K=\frac6\pi\prod_{p\equiv1(4)}\left(1+\frac1{p(p+1)}\right)\prod_{p\equiv3(4)}(1-p^{-2})^{-1/2}.$$
+每个入选平方长度都形如 $e n m^2$，其中 $e\in\{1,2\}$，$n$ 平方自由，$n,m$ 的素因子均为分裂素数。记 $D=-4en$。由高斯三平方公式和二次序类数公式，有符号原始表示数为 $r_3^*(enm^2)=(24/\pi)m\sqrt{en}\,L(1,\chi_D)\prod_{p\mid m}(1-\chi_D(p)/p)$。特别地，$r_3^*(1)=6$。计算光滑一次矩时，非平方的 Jacobi 符号扭转项经 Mellin 反演后发生抵消。扭转分裂素数级数的平方分解为两个 Dirichlet $L$ 函数及收敛因子；临界线右侧的无零点性给出该处的解析平方根。余下的平方项再对 $m$ 求和，得到上述绝对收敛乘积。乘至素数 $99{,}991$ 的值为 $2.16102151679\ldots$。取 $B=100$ 时精确计数为 $993{,}762$。计数结论使用解析推导及宿主 Lean 中的零点位置定理。[一次矩与 Euler 乘积](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328906798) · [增长量级的独立证明](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7328723255) · [宿主 Lean 的 Dirichlet 无零点定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L22) · [有限计数与乘积截断程序](https://github.com/the-omega-institute/trureturing-experiments/blob/8828906cb6e1501903121935981f0956e1496be3/experiments/ch39-omega-research/replay/native-axis-order/native-detector-leading-constant.py)
+
+## 有歧义的观测平面，其法向量指向哪里？ {#ou-native-ambiguous-plane-directions}
+
+`MODEL / ARGUED` 这些平面法向量在方向上趋于均匀分布。对固定的非常数球谐函数 $Y$，即使给予任意径向权重 $|c_n|\le1$，半径 $B$ 内的原始向量加权和仍为 $O_Y(B^{5/2})$。相应的三平方球谐 theta 级数是尖点形式。对 Fourier 系数应用 Parseval 等式，再用 Möbius 反演除去坐标的共同因子，即得此界。它小于径向计数 $E(B)\asymp B^3/\sqrt{\log B}$ 的量级。对任意有界 Jordan 可测集 $A$，记 $E_A(B)$ 为 $BA$ 内的入选法向量数。球面均匀分布和每个固定 $t>0$ 的径向极限 $E(tB)/E(B)\to t^3$ 给出 $E_A(B)/E(B)\to\operatorname{vol}(A)/(4\pi/3)$。特别地，若球的主项常数为 $K$，盒 $[-B,B]^3$ 的常数就是 $6K/\pi$。此处计数保留法向符号；按无向平面计数时，每对反向法向量对应同一平面。[角向估计与区域极限](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7329000855)
+
 ## 有限素数幂和能分辨小弧上的次序差吗？ {#ou-small-arc-prime-calibration}
 
 `ARGUED / CERT` [正交双段与直达单弧](#ou-small-arc-order-comparison)的二次系数也能从素数端给出区间。由 [@thm-ou-ch03-imported-rh]，非平凡零点满足 $\Re\rho=1/2$。设 $H(z)=\sum_{\gamma>0}(\gamma^2+z)^{-1}$，按重数计。则 $A^2=1/H(0)$，二次系数为 $C=\sum_{n\ge1}H(A^2/(4n^2))/(2\pi^2 n^2H(0))$。将 $\xi$ 的零点配对写成乘积，得到 $z>0$ 时的恒等式 $H(z)=(\xi'/\xi)(1/2+\sqrt z)/(2\sqrt z)$。由此可以在欧拉乘积绝对收敛的半平面内取值，复算同一系数。
