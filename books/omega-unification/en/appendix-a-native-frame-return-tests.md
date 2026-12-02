@@ -393,6 +393,21 @@ $$
 $$
 If this limit is positive, the paired Bernoulli model requires $\Theta(h^{-4})$ trials at fixed confidence and with visitation probabilities bounded below. This applies the preceding sample bounds to the minimizing coordinate pair. For example, let $u_h=(1-h^2+2hi)/(1+h^2)$ and $W(h)(x)=u_hu_{h^2}\,x\,u_h\overline{u_{h^2}}$. The two coordinate-plane angles are $4\arctan h$ and $4\arctan h^2$, giving $\gamma_{W(h)}\sim8\sqrt2\,h^2$. This curve comes from signed rational endpoints. The quaternion calibration controls the order of rotation, and the frozen classical RH and sharp-cutoff remainder supply six-prime address coverage.
 
+### Gap orders along analytic calibration curves {#ou-native-gap-analytic-orders}
+
+Let $W$ be a real-analytic orthogonal calibration curve with $W(0)=I$. Write $v_i(h)=(I-E_{ii})W(h)e_i$ for the off-axis part of column $i$ and let $k_i$ be its order of vanishing, with $k_i=\infty$ when it vanishes identically. Unit norm gives $1-W_{ii}=\|v_i\|^2/(1+W_{ii})$, so the axial change starts at least twice as late as the off-axis change. For a pair of indices with $k=\min(k_i,k_j)<\infty$, let $a,b$ be the two off-axis coefficients of $h^k$, with at least one nonzero. Column orthogonality gives $a_j+b_i=0$. Subtracting the column projectors gives the leading off-diagonal coefficient $e_i a^{\mathsf T}+a e_i^{\mathsf T}-e_j b^{\mathsf T}-b e_j^{\mathsf T}$, whose squared Frobenius norm is
+$$
+2(\|a\|^2+\|b\|^2)-4a_j b_i
+=2(\|a\|^2+\|b\|^2)+4a_j^2>0 .
+$$
+The gap for that coordinate pair therefore has order exactly $k$. If at most one column stays on its axis, the total gap has order $m$ equal to the second largest of the four $k_i$. Its leading coefficient is the smallest positive coefficient among the pairs of order $m$. If two columns stay on their axes, the gap vanishes identically.
+
+For rotations through $\theta,\phi$ on two orthogonal coordinate planes, put $x=|\sin(2\theta)|$ and $y=|\sin(2\phi)|$. Within one plane the projector difference gives squared gap $2x^2$ or $2y^2$. Across planes, the two off-diagonal parts are orthogonal and have total square $(x^2+y^2)/2$. Thus
+$$
+\gamma_W^2=\min\{2x^2,\,2y^2,\,(x^2+y^2)/2\}.
+$$
+For $x,y>0$, a cross-plane pair attains the minimum exactly when $\max(x,y)\le\sqrt3\min(x,y)$. In the preceding rational quaternion curve, replacing the second parameter $h^2$ by $h^m$ gives angles $4\arctan h$ and $4\arctan(h^m)$. Every integer $m\ge2$ then gives $\gamma_W\sim8\sqrt2\,|h|^m$ with the same nonzero first-order velocity at the identity. The case $m=1$ gives $\gamma_W\sim8|h|$. At fixed confidence and with visitation probabilities bounded below, the minimizing coordinate pair requires $\Theta(|h|^{-2m})$ paired Bernoulli trials. The frozen classical RH supplies six-prime address coverage, and the quaternion calibration determines the gap order and coefficient.
+
 ## Four independent relative phases suffice to distinguish twelve frames {#frame-ou-native-character-visibility}
 
 `MODEL` Let $\theta$ list the phases before the gate offsets, with the left primes $p=(2,3,5)$ followed by the right primes $q=(7,11,13)$. For a prime $\ell$, the phase at zero ordinate $\gamma$ is $\gamma\log\ell\bmod 2\pi$. Sample uniformly from the positive zero ordinates $0<\gamma\le T$, counted with analytic multiplicity. The critical-line theorem [@thm-ou-ch03-imported-rh], Landau's formula and Weyl's criterion give Haar probability on the six-torus in the limit $T\to\infty$. [Six-prime equidistribution argument](ch03-s04-s16-individual-gate-word-frequencies.md#ou-poisson-word-fixed-height-offset)
