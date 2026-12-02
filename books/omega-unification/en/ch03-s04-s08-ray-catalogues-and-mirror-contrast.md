@@ -907,6 +907,16 @@ Set $P_0=A_0=1$, $A_{-1}=0$. For every $N\ge1$, second differencing the triangul
 
 `ARGUED` If each measured probability has additive error of magnitude at most $\varepsilon$, the largest error in this reconstruction is $C_N\varepsilon$, where $C_1=2$, $C_2=17/2$ and $C_N=2N^2+1$ for $N\ge3$. These constants are the sums of the absolute coefficients of the measured probabilities. The zero-call reading is exact. No further finite collection of same-delay orders improves the coefficient sum of an affine identity valid for the full Poisson law at every delay. Indeed $1,M(s),\ldots,M(Ks)$ are linearly independent as functions on positive delays. The highest nonconstant harmonic is the only one with a slope jump at $(\log2)/K$. Descending through the remaining orders forces each coefficient to vanish in a zero relation. The triangular formula then makes each order's coefficient in the recovery unique, with the constant term fixed by $P_0$. [Full-spectrum slope jumps](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
+<a id="mirror-singlet-positive-law-minimax"></a>
+
+**Can positivity of an unknown phase law or nonlinear processing improve the same-delay error bound?** `ARGUED` At one fixed nonzero delay let the common phase have any even probability law on the circle. Suppose every singlet order can be read, with a separate absolute error at most $\varepsilon$ per return probability. For $N\ge3$ and $0<\varepsilon\le1/[4(3N^2+2)]$, the smallest worst-case error in estimating its $N$th cosine moment is exactly $(2N^2+1)\varepsilon$, also among nonlinear estimators. The upper bound follows from the [three adjacent orders](#mirror-singlet-fejer-harmonic-difference).
+
+To exhibit the ambiguity, start from the uniform phase law, with returns $1/(j+1)$. Set $d_N=d_{N-2}=\varepsilon$, $d_{N-1}=-\varepsilon$, and all other $d_j=0$. Put $D_j=(j+1)^2d_j$ and $b_k=(D_k-2D_{k-1}+D_{k-2})/2$ for $k\ge1$, extending $D_j$ by zero to negative indices. Only $k\le N+2$ can contribute. The two even densities
+$$
+ \frac{1\pm2\sum_{k=1}^{N+2}b_k\cos(k\theta)}{2\pi}
+$$
+are normalized and nonnegative since $2\sum_k|b_k|\le4\varepsilon(3N^2+2)\le1$. Cosine orthogonality gives their moments $\pm b_k$. Summing the second differences against the triangular weights recovers $D_j$, so their return probabilities differ from the uniform law by exactly $\pm d_j$ at every order. The uniform readings fit both, whereas their $N$th moments are $\pm(2N^2+1)\varepsilon$. This lower bound concerns uncertainty over arbitrary even phase laws. For a specified zero catalogue its moment can also be calculated from its weights.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
