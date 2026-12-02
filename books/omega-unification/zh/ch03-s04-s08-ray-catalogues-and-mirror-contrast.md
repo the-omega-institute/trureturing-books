@@ -815,6 +815,16 @@ $$
 
 证明从截断谱二阶矩开始。因为 $\gamma^2/(1+\gamma^2)=1-1/(1+\gamma^2)$，有 $\mathbb E_H\gamma^2=2N(H)/Z_H-1\sim H\log H/(\pi Z)$。当 $H=o(n)$，余弦的二阶展开在全部保留纵标上一致，故 $n(1-m_{n,H})\sim3s^2\mathbb E_H\gamma^2/n$。这给出有限 $v$ 的结论。对于 $H\log H/n\to\infty$，只用 $h=\min(H,n/\sqrt{\log n})$ 以下的非负损失；$h=o(n)$ 且 $h\log h/n\to\infty$，这部分已使 $n(1-m_{n,H})\to\infty$。同时 $m_{n,H}\to1$，因为先固定一个有限低频目录再控制其上方的完整谱尾即可。于是 $m_{n,H}^{\,n}\to0$。此界使用投影后逐段独立重抽的机制，故实验上可分别调节可用谱带和观测频率。
 
+<a id="mirror-quarter-class-finite-resolution"></a>
+
+**有理正交路径的三个分支，能用有限精度的方向读数分辨吗？** `ARGUED` 从 $p=1$ 标定角度。在[有理正交图](#mirror-rational-quarter-components)中，$K$ 含有约分后公分母为奇数的测站，另两类的公分母都为 $2\bmod4$。若终点的公分母至多为 $B\ge2$，记 $T$ 为不超过 $B$ 且模四余二的最大整数。则从 $1$ 到另外任一类的最近角距恰为
+$$
+\arccos(1-1/T).
+$$
+事实上，任一这样的终点 $q=(a,x,y,z)/D$ 有 $a\le D-1$，故 $\langle1,q\rangle\le1-1/T$。对每个 $D\equiv2\bmod4$，$2D-1\equiv3\bmod8$ 可由三个奇数平方相加得到。取 $q=(D-1,x,y,z)/D$，便有范数一，首坐标保证公分母已约分。四元数共轭交换非平凡的两个分支，并保持实部。取 $D=T$ 同时证明两类均能达到等号。例如 $B=14$ 时，$(13,5,1,1)/14$ 和它的共轭达到该界。[三平方表示的形式化证明](https://isa-afp.org/entries/Three_Squares.html)
+
+取消分母上限后，这个精确离散标签无法由连续角度函数读出。将有理三元组 $t=(2u,2v,2w)/m$（$m$ 为正奇数）代入球极参数 $((1-\lVert t\rVert^2),2t)/(1+\lVert t\rVert^2)$，得到的单位四元数分母为奇数。这些 $t$ 在 $\mathbb R^3$ 稠密，所以 $K$ 在实单位球面稠密；左乘 $H$ 或 $H^2$ 使其余两个分支也稠密。任何在每条有理正交边上取值不变、又能连续延拓到整个实球面的实标量，都因在稠密分支上恒定而处处恒定。实验若比较两侧都含误差的方向，判断阈值还要计入双方的角误差。
+
 - <a id="mirror-reunion-study-station-spectrum"></a> [三站钟率的标定与谱漂移](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-three-station-rate-inversion)
 - <a id="mirror-reunion-study-tidal-shear"></a> [沿途静止钟率与潮汐剪切](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-clock-rate-and-curvature)
 - <a id="mirror-reunion-study-orthogonal-readouts"></a> [正交孔径、回返与输运方向](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-field-accelerometers-and-aperture)
