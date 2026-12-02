@@ -1025,6 +1025,14 @@ H(s)=e^s\sum_{n\ge1}n^2 e^{-sn^2},\qquad
 $$
 The series converges for each $s>0$. The limit follows from a Riemann sum of mesh $\sqrt s$. Keeping only fields with equal values at antipodes $u,-u$ selects even $\ell$, hence odd $n$, and halves the leading trace coefficient. The antipodal quotient $\mathbb{RP}^3$ also halves the original volume $2\pi^2$. Both spaces are homogeneous, so dividing the trace by volume gives the diagonal heat kernel. In both cases it is asymptotic to $(4\pi s)^{-3/2}$ as $s\downarrow0$. Finite volume thus permits arbitrarily small diffusion scales. Interpreting a finite sum over rational gates as a continuum path integral requires a choice of weights, refinements and sense of convergence.
 
+<a id="mirror-arc-clock-reconstruct-speed-resolution"></a>
+
+**What limits local speed recovery from [finitely many clock stations](#mirror-clock-stations-invisible-speed-orders)?** `MODEL` Let $x$ denote arclength on an arc traversed without backtracking. At first arrival define $D(x)=t(x)-\tau(x)$, allowing finitely many waits. On the moving portions put $\nu(x)=v/(1+\sqrt{1-v^2})$. Any two stations satisfy $D(b)-D(a)=\int_a^b\nu(x)\,dx$. Waiting increments both clocks equally, so changing the wait schedule can preserve the entire $D$ curve. Dense exact clock deficits determine $D$ by continuity. Differentiation recovers the moving parameter $\nu$ almost everywhere, hence $v=2\nu/(1+\nu^2)$.
+
+`ARGUED` Assume $|\nu(x)-\nu(y)|\le K|x-y|$. Use two stations a distance $h$ apart to estimate $\nu$ at their midpoint. The mean distance from a point of the interval to its midpoint is $h/4$, so replacing the midpoint value by the interval average incurs bias at most $Kh/4$. With only this interval average $m$ available, take $\nu(x)=m\pm K(|x-h/2|-h/4)$ for $0\le x\le h$, choosing $m,h$ so both profiles remain in the admissible speed range. They have the same average and midpoint values $m\mp Kh/4$. Thus the bound can be attained.
+
+If each station's clock deficit has absolute error at most $\epsilon$, the difference estimate has midpoint error at most $Kh/4+2\epsilon/h$. For $K,\epsilon>0$ the spacing $h=\sqrt{8\epsilon/K}$ minimizes this bound at $\sqrt{2K\epsilon}$ when that spacing is available. Forward averaging preserves a uniform input error bound. Recovering speed differences the two clock readings and divides by $h$, so a smaller spacing increases that part of the error.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
