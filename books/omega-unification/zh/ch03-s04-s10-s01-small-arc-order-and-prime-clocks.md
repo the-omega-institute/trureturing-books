@@ -34,6 +34,46 @@ $$
 
 若要求同一物理站点同时读两根接线，可把第一台固定在出去半臂的过去极。给素数 $2$ 接线指定射线目标 $\pm r$，给素数 $3$ 接线指定旗标目标 $\pm f$。沿途两根接线的预置角都减去同一个水平相位 $s\in[0,\alpha]$。在预置角对构成的环面上，精确达标的集合是四条斜线段，因而在正零点中的密度为零。两根接线各允许 $\varepsilon$ 弧度的角偏差时，每条线段沿两个坐标分别加宽，扫出的面积为 $4\varepsilon(\alpha+\varepsilon)$。四个区域首次相触前，共站达标的密度是 $16\varepsilon(\alpha+\varepsilon)/\pi^2$，公式在首触点 $\varepsilon=(\pi-2r-\alpha)/2$ 也成立。取 $1^\circ$ 容差，极限比例约为 $1.351\%$。前 $1024$ 个正零点中有 $16$ 个达标，其中第 $898$ 个所需的角容差最小，约为 $0.00978^\circ$。[共同站点的面积与逐零点核算](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7327439809)
 
+## 哪些对称性恰在直角处出现？ {#ou-native-projective-orthogonal-jump}
+
+`ARGUED` 对两条有次序的无向输入直线，夹角恰好变为直角时，观测能识别的有理旋转可以改变。取 $A=(1,-1,1)$、$B_t=(1,-1,-2)+tA$，其中 $t$ 为有理数。每个 $t\ne0$ 时，两直线唯一的非恒等稳定子是绕 $(1,1,0)$ 的原生半转，故读数能判定未知有理旋转是否原生。到 $t=0$ 两线垂直，绕两条输入轴的半转都保持原读数，其原始旋子平方范数分别为三和六。同一个恒等读数此时也能由非原生旋转产生。另取 $A=(1,-1,0)$、$B_t=(1,1,-2)+tA$，公共法线的平方范数为三，属于禁止情形。每个 $t\ne0$ 都能区分原生群中的全部旋转，而在直角处，绕 $A$ 的原生半转造成精确重合。 [无向直线的稳定子计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
+## 一个旋转可以多接近只改变一个输入的符号？ {#ou-native-projective-mixed-sign-tolerance}
+
+`ARGUED` 符号歧义出现时的最小角容差也能求出。选有向单位代表 $a,b$，使 $0<\theta=\angle(a,b)<\pi/2$，并给其平面定向，使从 $a$ 到 $b$ 的短转动是逆时针的。在 $SO(3,\mathbb R)$ 上极小化 $Ra$ 与 $a$ 的夹角和 $Rb$ 与 $-b$ 的夹角中的较大者。两条读数的最大角误差最小值为 $\pi/2-\theta$。两个输入之间的角距离和两个带符号目标之间的角距离相差该值的两倍。在输入平面中，取 $a$ 与 $b$ 顺时针垂线的角平分线作轴，绕它半转即可达到此界。对有理输入轴，有理旋转达到此实数最小值的充要条件是 $\sin\theta$ 为有理数。其余情形下，有理旋转的稠密性给出相同的下确界，唯一的实最优旋转为无理旋转。[稳定子与混合符号的最小误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332471063)
+
+## 两个有向输入的夹角收拢时，精度怎样变化？ {#ou-native-coalescing-input-power}
+
+`ARGUED` 本节及接下来的三节使用同一坐标标架，取 $a=e_1$、$b=(\cos\beta)e_1+(\sin\beta)e_2$。候选旋转 $Q$ 的高度 $h$ 是其本原整数四元数代表的欧氏范数，代表元相差整体符号。给定目标旋转 $R$，两轴的误差取 $\max(\|Qa-Ra\|_2,\|Qb-Rb\|_2)$。固定 $R$，令夹角 $\beta$ 随原生高度预算 $H$ 改变。固定 $\sigma\ge0$，若夹角为 $H^{-\sigma}$ 弧度，则对 Haar 测度下几乎所有目标，在每个充分大的预算上，两条读数的最佳共同弦误差都满足
+$$
+             H^{-\min(2,(4+\sigma)/3)+o(1)}.
+$$
+固定正交输入保留完整标架的精度，误差幂次为 $4/3$。夹角取 $H^{-1}$ 时幂次为 $5/3$，夹角减至 $H^{-2}$ 或更小时，幂次达到单轴的 $2$。固定 $0<\beta\le\pi/2$ 时，双轴最大弦误差与完整标架算子弦误差之比的精确下界为 $\sin(\beta/2)$。处理变化的夹角时，证明用一个复行列式和一个实行列式控制成对近邻整旋子的数目，再用素数范数的旋转控制未覆盖的 Haar 测度。[误差幂次](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332411438) · [角度体积与畸变](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332247965)
+
+## 可以异常精确逼近的旋转目标集有多大？ {#ou-native-coalescing-input-dimension}
+
+`ARGUED` 在上面的固定坐标标架中取 $\sigma\ge0$，按通常的旋转角度量计算 Hausdorff 维数。对每个候选旋转按它自己的高度 $h$ 取夹角 $h^{-\sigma}$，要求两输入的最大弦误差无穷多次小于 $h^{-\tau}$，其中 $\tau>0$。令 $v=\max(0,\tau-\sigma)$，则目标集的 Hausdorff 维数为 $\min(3,4/v,1+(4-v)/\tau)$，约定 $4/0=+\infty$。原生旋转与全部有理旋转给出相同的维数。局部看，第一条轴的读数提供两个宽度为 $h^{-\tau}$ 量级的坐标，剩余旋转相位给出第三个坐标，其宽度的幂次为 $h^{-v}$。[维数与矩形质量转移](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332423515)
+
+## 在反平方临界开角处，两种精度怎样区分？ {#ou-native-critical-opening-log-laws}
+
+`ARGUED` 当夹角按高度的平方反比收拢时，同一预算内的典型误差与目标在无穷多个高度能达到的误差有各自的对数阈值。取 $\beta(h)=h^{-2}(\log h)^b$，原生群记 $\delta=1/2$，全部有理旋转记 $\delta=0$。若对每个候选按它自己的高度 $h$ 选择夹角，则对 Haar 测度下几乎所有目标，两条有向读数无穷多次达到最大弦误差 $<h^{-2}(\log h)^{-a}$ 的充要条件是
+$$
+ a\le\min\left(\frac{1-\delta}{2},\frac{1-\delta-b}{3}\right).
+$$
+若两条轴按最终预算 $H$ 固定，再选取高度不超过 $H$ 的全部候选，则最佳误差的任一固定分位数（分位概率介于零与一之间）都与 $H^{-2}(\log H)^g$ 同阶，其中 $g=\max(\delta/2,(\delta+b)/3)$。特别地，在夹角 $h^{-2}$ 下，无穷次命中的端点对原生旋转是 $a=1/6$，对全部有理旋转是 $a=1/3$。在同一给定预算内，两者的分位数中 $\log H$ 的幂次分别为 $1/4$ 和零。[临界夹角的对数阈值](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332523828)
+
+## 达到临界开角前，怎样用对数幂区分两类门？ {#ou-native-slow-opening-log-law}
+
+`ARGUED` 固定 $0\le\sigma<2$，在每个候选自身的原始旋子高度 $h$ 取开角 $h^{-\sigma}$。对 Haar 几乎处处的目标旋转，双轴最大弦误差小于 $h^{-(4+\sigma)/3}(\log h)^{-a}$ 的候选有无穷多个，原生门恰需 $a\le1/6$，全部有理旋转恰需 $a\le1/3$。在同一预算 $H$ 和同一目标下，两组候选统一采用开角 $H^{-\sigma}$，则原生与全有理最佳误差比的对数除以 $\log\log H$ 依概率趋于 $1/6$。 [收拢双轴的对数律](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332564496)
+
+## Dirichlet 零点定位怎样选出指定同余类中的原生素数壳？ {#ou-native-grh-progression-shell}
+
+`ARGUED` 仓库中已验证的 Dirichlet 零点位置结论可用于在指定算术级数中选取旋子素数壳。令 $X=3H^2/4,\ Y=H^2/4$。取四的倍数 $q$ 和其中满足 $a\equiv1\bmod4$ 的既约剩余类。若 $X\ge(23\varphi(q)\log q)^2,\ Y\ge\varphi(q)(\log X+8)\sqrt X$，则由 Dudek、Grenié 和 Molteni 的短区间定理，该类中存在 $H^2/2<p<H^2$ 的素数。该壳由欧氏高度为 $\sqrt p$ 的本原整数旋子构成。其 $4(p+1)$ 个原生旋转将第一坐标向量 $e_1$ 映到恰好 $2p$ 个不同的有向读数。例如 $H=1000,q=20,a=1$ 可取 $p=500041$，得到 $2000168$ 个旋转、$1000082$ 个方向。 钉版官方 Mathlib 后端对 `LFunction_eq_zero_re_of_isPrimitive` 记录的公理为 `Classical.choice`、`Quot.sound` 和 `propext`。该声明覆盖每个正导子的本原特征，断定实部严格介于零与一的零点位于临界线上。 [钉版 Lean 定理](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/D5/S3/Zeros/GRH.lean#L26) · [公理记录](https://github.com/the-omega-institute/trureturing/blob/9a55199d10c44245480ca1bb7c7110aa9a7e70bb/Golden/Frozen/state/D5/S3/Zeros/GRH.lean.json) · [短区间定理](https://arxiv.org/abs/1606.08616)
+
+## 选定的素数壳可以达到怎样的双轴精度？ {#ou-native-prime-shell-two-readings}
+
+`ARGUED` 若两条有向输入轴的夹角为 $\beta\in[0,\pi/2]$，则按 $SO(3)$ 上的 Haar 概率抽取目标，只在这一个壳上选取最佳旋转。对每个固定分位概率 $u\in(0,1)$，两条读数的最大弦误差的 $u$ 分位数都与 $\max(p^{-1/2},(\sin\beta/p)^{1/3})$ 同阶。短区间定理给出可用的素数壳，对归一化的壳 Hecke 算子使用 Parzanchevski–Sarnak 的 Ramanujan 估计，结合双读数球的体积即可控制角覆盖。[Hecke 算子的归一化](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7331965057)所引用的 Lean 结果给出所有导子下本原 Dirichlet 特征在临界带中的零点位置；选壳与角精度估计使用已发表的解析定理。[同余类条件、壳与误差分位数](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7332671377)
+
 ## 两腿总长取何值时，交换次序仍能保持原生门字典？ {#ou-small-arc-native-observers}
 
 两腿总长为 $L=\pi/4$ 或 $L=\pi/2$ 时，正向换序标架保留全部 64 个原生门址。[标架分类与例外分割比](appendix-a-rational-orthogonal-gates.md#ou-variable-scale-native-observer-details)

@@ -109,4 +109,42 @@ $$
 
 This calculation assumes a fixed scale on every trial and zero dark counts for the flat clock. The logarithmic factor comes from the full zero spectrum, and the spherical constant comes from sampling the orthogonal frame.
 
+## Which directions need supplemental tests when slopes are bounded? {#ou-forward-clock-bounded-slopes}
+
+`MODEL / ARGUED` Use the [right-join routes on the regular section](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock) and let $h(z,m)$ be the local rate per unit $dx$. Assume $h$ is $C^1$ in position $z$ and slope $m$, and the instrument allows slopes in $[-M,M]$ for $M\ge1$. The slopes at a right join have product $-1$, so every leg on a one-join or two-join route satisfies $1/M\le |m|\le M$. A smooth rate perturbation supported in $|m|<1/M$ leaves these comparisons unchanged.
+
+For a missing slope $q$, compare its straight leg with the two-join route of slopes $1,-1,1$. The respective $x$-widths are $D(1+q)/4,D(1-q)/2,D(1+q)/4$, all positive, and both routes have endpoint displacement $(D,Dq)$. Continuity makes a dense set of supplemental slopes sufficient throughout the missing interval. Any open interval left untested still admits an invisible smooth perturbation supported there.
+
+Suppose every tested reading differs by at most $\varepsilon D$, where $D$ is the common horizontal width. Shrink each pair of routes to the start $z$. Let $\ell_p(q)$ interpolate the rates at slopes $p,-1/p$ at mean slope $q$. The right-join comparisons give $|\ell_p(q)-\ell_1(q)|\le\varepsilon$ wherever both slope pairs admit $q$. For $p\ge1$, continuity extends this bound to $[-1/p,1]$. The errors at both ends are at most $\varepsilon$. Extrapolating to $p$ gives
+
+$$
+\left|h(z,p)-\ell_1(p)\right|
+\le \varepsilon\left(1+\frac{2(p-1)}{1+1/p}\right)
+\le (2M-1)\varepsilon .
+$$
+
+Reversing azimuth handles extrapolation at the other end. The supplemental slopes have error at most $\varepsilon$, giving a uniform fit to $(2M-1)\varepsilon$ throughout $[-M,M]$. When $\varepsilon=0$, the rate is $A(z)+B(z)m$. Compare both orders of the one-join route with slopes $1,-1$ against a common two-join route to test zero circulation around arbitrarily small diamonds. This gives $B_x=A_\varphi$, so the increment on the rectangle is $dF$. Positivity throughout the permitted interval is equivalent to $A>M|B|$.
+
+The linear growth in $M$ is attainable in order. Take a smooth even function $g$ with $g(m)=|m|$ for $|m|\ge1/M$ and $0\le g(m)\le1/M$ elsewhere. For example, convolve absolute value with a smooth even probability density supported in $(-1/M,1/M)$. Use $h(z,m)=2+\varepsilon g(m)$. For any allowed pair $p,-1/p$, its interpolated $g$ reading at mean slope $q$ lies in $[|q|,|q|+1]$. The excess over $|q|$ is largest at $q=0$, where it is $2p/(1+p^2)\le1$. The discrepancy between any tested right-join pair is therefore at most $\varepsilon D$. The supplemental $g(q)$ differs from the $1,-1$ reference value $1$ by at most $1$. At $-M,0,M$, any affine fit has uniform error at least $\varepsilon(M-g(0))/2$.
+
+### How accurately can finitely many tests measure the residual on the missing slopes? {#ou-forward-clock-blind-slope-sampling}
+
+Suppose the right-join comparisons are exact, so $h(z,m)=\ell_1(m)$ on visible slopes. Fix $z$. The blind interval has width $W=2/M$, and the residual $r(m)=h(z,m)-\ell_1(m)$ has known zero values at both endpoints. Adding a common endpoint increment leaves all route comparisons invariant. Absolute rates require independent calibration. Assume $r$ is $C^2$ with $|r''|\le\Lambda$. Each supplemental test gives a local residual at a chosen slope to absolute error at most $\varepsilon$. Take $N$ equally spaced interior samples and interpolate linearly using the two exact endpoints. The error is at most $\varepsilon+\Lambda W^2/(8(N+1)^2)$. Estimating zero gives the independent bound $\Lambda W^2/8$.
+
+Any deterministic scheme following an all-zero transcript leaves a gap of length at least $W/(N+1)$. Scale a fixed smooth bump to a subinterval of length $W/(N+1)$ in this gap, with second derivative bound $\Lambda$. Its height is of order $\Lambda W^2/(N+1)^2$. Both signs of the bump give the zero transcript. For a randomized scheme, put a randomly signed bump uniformly in one of $2(N+1)$ equal subintervals. With the random seed fixed, the all-zero transcript visits at most $N$ subintervals. The two signs therefore give a common output in at least half the cases, giving the same order of expected uniform loss. A separate smooth bump of height $\min\{\varepsilon,c\Lambda W^2\}$ for a fixed $c>0$ can be hidden by the error at every slope. Together these lower bounds give a minimax uniform error of the following order, with worst-case expected uniform loss for randomized schemes.
+
+$$
+\min\left\{\Lambda W^2,\ \varepsilon+\frac{\Lambda W^2}{(N+1)^2}\right\}.
+$$
+
+## How can noisy right-join comparisons measure local circulation? {#ou-forward-clock-curl-noise}
+
+`MODEL / ARGUED` Use the [right-join routes on the regular section of the minimal arc body](appendix-a-actual-body-transport.md#ou-conformal-right-join-clock). Let the forward clock integrate the one-form $\omega=A\,dx+B\,d\varphi$, and let $K=B_x-A_\varphi$ have Lipschitz constant at most $L>0$ in coordinate distance. Each trial returns the reading on a one-join route minus the reading on a two-join route with the same endpoints, to absolute error at most $\delta>0$. The error may take any value within this bound on each trial.
+
+To measure at an interior point $z$, take $s>0$, start at $p=z-(2s,s)$, and use displacements $a=(s,s)$ and $b=(s,-s)$. Follow $(2a,b)$ on one route and $(a,b,a)$ on the other. Both routes move forward, make right joins, and share an endpoint. Their signed difference after the shared first segment cancels bounds a square centered at $z$, with area $2s^2$ and circumradius $s$. Both routes stay in the coordinate disk of radius $\sqrt5s$ about $z$. Divide the observed difference by the signed area. By Green's theorem this gives the average of $K$ over the square with measurement error at most $\delta/(2s^2)$. The average differs from $K(z)$ by at most $Ls$. When the disk fits in the chart, choose $s=(\delta/L)^{1/3}$. One comparison then gives error at most $\tfrac32 L^{2/3}\delta^{1/3}$.
+
+The error order persists even with arbitrarily many adaptive comparisons. Take a smooth function $\rho$ compactly supported in the unit disk with $\partial_2\rho(0)=1$, and set $M=\|\rho\|_\infty$ and $C=\|\nabla\partial_2\rho\|_\infty$. Center two positive clocks at $z$ with $A_\pm(q)=2\pm \eta r\rho((q-z)/r)$ and $B_\pm=0$, where $\eta>0$ now denotes the amplitude and $r=C\eta/L$. Their values of $K(z)$ are $\mp\eta$ and both Lipschitz constants are at most $L$. Since each leg has increasing $x$, each route uses at most $2r$ of horizontal width inside the support. Relative to the constant clock $2\,dx$, a route reading therefore changes by at most $2\eta r^2M$, and a comparison by at most $4\eta r^2M$. Take $\eta=(\delta L^2/(4MC^2))^{1/3}$ and let $\delta$ be small enough for the support to fit and the clocks to be positive. Both clocks can then return the constant clock's zero difference on every trial, so an adaptive choice also sees the same data. Any deterministic estimate has absolute error at least $\eta$ on one of the models. For randomized trials, use the same random seed for both models, so the zero data give a common output $X$. Since $\mathbb E|X-\eta|+\mathbb E|X+\eta|\ge2\eta$, at least one model has expected absolute error at least $\eta$. For fixed $L>0$ and a fixed interior point, the minimax error is thus of order $L^{2/3}\delta^{1/3}$ as the noise decreases.
+
+The signed circulation is the integral of $d\omega$ over the oriented region. Its density relative to the actual induced area $f(u)^2\,dx\wedge d\varphi$ is $K/f(u)^2$. At the fixed measurement point this density rescales the error bounds by $1/f(u(z))^2$.
+
 [Return to tangent-plane clocks from two right triangles.](appendix-a-two-shape-tangent-clocks.md#ou-two-shape-meridian-clock)

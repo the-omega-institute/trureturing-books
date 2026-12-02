@@ -338,3 +338,176 @@ $$
 $$
 
 为求此包围，网格 $N$ 上只须计算 $n\le32N$。对 $2\le N\le256$，由 $\log n\le\sqrt{n}$ 与 $(1-e^{-1/N})^{-1}\le N+1$，省略的跃迁率小于 $e^{-32}$。此区间对应上述具体的有限正求积。将每次转移以不超过 $10^{-8}$ 的算子范数误差有理化，仍可得到严格的有限有理路径读数差。
+
+## 四个顶点足以进行等钟有符号顺序比较 {#ou-actual-theta-minimal-spin-carrier}
+
+`ARGUED` 考虑连通简单弧图，每对相邻顶点规定一条法线短弧，反向边使用逆输运。更换标架可使生成树上的各边均为恒等。所有基点闭合输运于是由 $E-V+1$ 个树外边标签组成，其中 $E$ 是无向边数，$V$ 是顶点数。若树外边至多一根，所有闭合输运都交换。因此不交换的顺序比较要求 $E-V+1\ge2$。简单图遂需 $V\ge4$，从而 $E\ge5$。
+
+沿用六顶点图的正交清分母基 $m_0,m_1,m_2,m_3$。置 $c=119/169$、$s=120/169$、$d=3713/4225$，取
+
+$$
+n_0=m_0,\quad n_1=cm_0+sm_1,\quad
+n_2=cm_0+s(4273m_1+364m_2+3640m_3)/5625,
+$$
+
+并令 $n_3$ 为 $n_2$ 对 $k$ 坐标的反射。$4273^2+364^2+3640^2=5625^2$ 保证平方长度为二。令 $L,R$ 分别为三角闭路 $0120$、$0130$，公共边只计一次。由 $c^2+s^2(4273/5625)=d$，两条三角闭路的法线内积依次为 $(c,d,c)$。正半角余弦为 $12/13$ 和 $63/65$。各清分母法线实部的绝对值至多为 $2464/4875<12/13$，故每条短弧均在正则法线带内。反射使对应逆 Gauss 弧的物理长度相等。因此，以相同速率行走时，两种顺序的逐步重叠钟和总物理时长都相等。
+
+各边的有符号四元数由 $\overline{2+\bar n p}/(4a_e)$ 给出，其中 $a_e$ 是该边的有理半角余弦。按行程连乘得到
+
+$$
+q_L=(403,40,-4,0)/405,\qquad q_R=(403,4,-40,0)/405,
+$$
+
+它们不交换。以右因子先作用的约定，$q_Lq_R$ 与 $q_Rq_L$ 的整分子分别是 $(162089,17732,-17732,\mp1584)$，分母为 $164025$。55 号地址在两个输入上的进出重叠均为 $8652806699/8968066875$。按该顺序，其 Hopf 的 $k$ 坐标差为 $-114110656/2989355625$。共同标架确定该坐标比较。由 $q_L^{-1}(q_Lq_R)q_L=q_Rq_L$，两个返程属于同一共轭类。
+
+在 AXIOM-Ω 的有符号四元数模型中，三元操作为 $[x,y,z]=xy^{-1}z$，读数核为 $\kappa(x,y)=(1+x\cdot y)/2$，特征向量为 $(1,x)/\sqrt2$。结合与消去由四元数乘法给出，同时左乘或右乘单位四元数均等距。此处 $[q_L,1,q_R]\ne[q_R,1,q_L]$，且两输出之间的核为 $1-(176/18225)^2$。标量钟和共轭类相等，注册 Ω 比较则有严格亏损。
+
+取均匀站点质量，使用顶点 Laplace 算子 $L_{\rm arc}=6\Delta$。最小有符号旋量能量为正，因为平行截面在根须被 $q_L\ne1$ 固定，因此处处为零。由右乘对称性，有符号旋量钟的根压缩为实标量。预解式沿用 $D=2-z$、$A=(3-z)D-2$、$P=A^2-(D+w)^2-|v|^2$，其中 $w+v=q_L+q_R$。每条两边替代支路只有一个内部顶点，消去这一顶点就得到这里的 $D$。本原多项式为
+
+$$
+2025 z^4-20250 z^3+64800 z^2-64840 z+112.
+$$
+
+根谱质量是 $-D(z_j)A(z_j)/P'(z_j)$，对应能量为 $6z_j$。取 $m=1$、$t=1/4$，对 $X=16,32$ 使用同一有限正 Simpson 求积，得到有符号 Hopf 差落在 $(0.00090749841190838,0.00090749841190847)$。因 Hopf 方向差与正谱留数均非零，其首个双尺度极限系数也非零。该图达到顶点和边数的最小值，且所有边的有符号旋量均为有理单位四元数。
+
+## 调到临界线零点的正素数钟 {#ou-actual-positive-rh-resonance}
+
+`ARGUED` 固定 $m>0$、$0<\varepsilon<1$，取试验频率 $\gamma>0$。将原始素数幂钟在每个跳时 $s=n/N$ 的跃迁率乘以 $1+\varepsilon\cos(\gamma\log s)$。保留的各项仍为正。两个算术尺度使用同一质量和空间图。连续极限指数 $q_\gamma(E)$ 等于 $m$ 加上用该余弦权重加权的热积分，因而介于 $m+(1-\varepsilon)(q(E)-m)$ 与 $m+(1+\varepsilon)(q(E)-m)$ 之间，其中 $q(E)=\sqrt{m^2+E}$。
+
+Mellin 括号成为
+$$
+F_{E,\gamma}(z)=F_E(z)+\frac{\varepsilon}{2}\big[F_E(z+i\gamma)+F_E(z-i\gamma)\big].
+$$
+用临界线定理将原始积分移至 $\Re z=1/4$。一点处的极点给出连续主项。$F_E$ 在 $1/2$ 有留数 $E$，故平移后的两个极点在 $1/2\pm i\gamma$。当且仅当试验频率是零点的纵坐标时，它们与 $-\zeta'/\zeta$ 的极点重合。记该零点重数为 $M_\gamma$，非零点的重数记为零。$-F_{E,\gamma}(z)(\zeta'/\zeta)(z)/(2\sqrt\pi)$ 在每个共轭二阶极点处的首系数为 $-\varepsilon M_\gamma E/(4\sqrt\pi)$。两项合并给出实数指数项
+$$
+-\frac{\varepsilon M_\gamma E}{2\sqrt\pi}\frac{\log N}{\sqrt N}\cos(\gamma\log N).
+$$
+[形式化临界线输入](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+其余留数，包括二阶极点中未乘对数的项，合计为 $O_{m,\gamma,\varepsilon}(N^{-1/2}(1+E)\log(2+E))$。该界来自平移 Gamma 因子的有限部，以及其他零点贡献的绝对收敛。由零点计数可取与零点纵距 $\gg1/\log T$ 的水平边。在新的竖直线上，Mellin 括号由 $(1+E)^{5/4}$ 乘平移 Gamma 因子控制，积分余项为 $O_{m,\gamma,\varepsilon}(N^{-3/4}(1+E)^{5/4})$。当 $m>0$ 时，截在 $n=N^2$ 的误差为指数小量。
+
+取正时间 $t$，记 $T_{N,\gamma}(t,E)=e^{-t\Phi_{N,\gamma}(E)}$。调制指数下界为 $m+(1-\varepsilon)(\Phi_N(E)-m)$，其中 $\Phi_N$ 是未调制的原始指数。在 $E\le bN$ 且固定 $b>0$ 充分小时，原始 Mellin 界给出 $\Phi_N\ge q/2$。因此 $q_\gamma$ 与 $\Phi_{N,\gamma}$ 之间作指数 Taylor 展开时，各导数带有随能量指数衰减的因子。指数误差的平方吸收能量幂后贡献 $O_{m,t,\gamma,\varepsilon}(N^{-1}\log^2N)$。在 $bN$ 以上，单调性给出指数小的转移。故在所有 $E\ge0$ 上一致地有
+$$
+T_{N,\gamma}(t,E)=e^{-tq_\gamma(E)}
++\frac{\log N}{\sqrt N}\cos(\gamma\log N)k_\gamma(t,E)+O_{m,t,\gamma,\varepsilon}(N^{-1/2}),
+\qquad
+k_\gamma(t,E)=\frac{t\varepsilon M_\gamma E}{2\sqrt\pi}e^{-tq_\gamma(E)}.
+$$
+
+令 $N_j$ 为最接近 $\exp(2\pi j/\gamma)$ 的正整数。在同一个非负自伴图生成元 $L$ 上比较 $N_j$ 与 $2N_j$，得到
+$$
+\frac{\sqrt{N_j}}{\log N_j}\big[T_{N_j,\gamma}(t,L)-T_{2N_j,\gamma}(t,L)\big]
+\longrightarrow \big[1-2^{-1/2}\cos(\gamma\log 2)\big]k_\gamma(t,L).
+$$
+第一个相位趋于一，第二个趋于 $\cos(\gamma\log2)$。算子误差为 $O(1/\log N_j)$，且对 $L$ 一致。无临界线零点的频率给出零极限。实际临界线零点给出对每个 $E>0$ 为正的首系数，且其前因子没有 Gamma 衰减。压缩至注册制备后，校准矩阵正定当且仅当制备子空间与 $\ker L$ 只有零交点。以恒等作用校准即可在该零点读取完整的定向输运。有符号旋量表示还保留中心符号。空间图的共同强预解式细化可以采用任意速度。有限正率和路径转移可有理逼近至 $o(\log N/\sqrt N)$ 的算子误差。
+
+### 失谐与有限有符号核验 {#ou-actual-rh-resonance-detuning}
+
+设 $\gamma_0$ 为某个孤立的实际零点纵坐标，并置 $\gamma=\gamma_0+\delta$。在临界线零点的隔离圆盘内，先从两个因子分别去掉各自单极点，再相乘。剩余的简单留数对小 $\delta$ 具有统一界 $C(1+E)\log(2+E)$。奇异乘积的分母为 $(z-1/2-i\gamma_0)(z-1/2-i\gamma)$。合并两个留数与共轭项，以上振荡因子变为
+$$
+\operatorname{sinc}(\delta\log N/2)\cos\big((\gamma+\gamma_0)\log N/2\big),
+\qquad \operatorname{sinc}(x)=\sin(x)/x.
+$$
+该式来自两个极点处 $N^{z-1}$ 的差商，在 $\delta=0$ 连续。使用相差 $\pi/2$ 的两条相位序列可恢复 sinc 包络，尺度比 $B>1$ 的比较另外贡献模长 $|1-B^{-1/2}e^{i\gamma_0\log B}|$ 的非零因子。频率分辨率为 $1/\log N$ 阶。
+
+在四顶点有符号图上取 $m=1$、$t=1/4$，并将有理试验频率取为 $\gamma=14.13472514173469$。Hardy $Z$ 函数在此值与 $14.13472514173470$ 之间变号。区间求值给出此区间内导数严格为正，所以其中有一个简单的临界线零点。分别采用两个正权重 $1\pm\frac12\cos(\gamma\log s)$。记其标量根压缩为 $\alpha_{N,\pm}$，则归一化差
+$$
+\frac{\sqrt N}{\log N}\big[(\alpha_{N,+}-\alpha_{2N,+})-(\alpha_{N,-}-\alpha_{2N,-})\big]
+$$
+在 $N=35$ 时落在 $(0.26308246065887,0.26308246065891)$，在 $N=207$ 时落在 $(0.34946945643551,0.34946945643556)$，在 $N=1222$ 时落在 $(0.39022121706215,0.39022121706222)$。计算使用四次多项式得到的四个图谱能量与根谱质量。对这些网格的素数和，由 $\log n\le\sqrt n$ 和 $1/(1-e^{-1/N})\le N+1$，将 $n\le N^2$ 缩至 $n\le\min(N^2,32N)$ 对每个指数的影响小于 $2e^{-32}$。所列区间已计入该尾项。
+
+### 交叉复合的正转移精确消去未调制漂移 {#ou-actual-rh-resonance-crossed}
+
+写 $\Phi_{N,\pm}=\Phi_N\pm\varepsilon\Psi_N$，其中 $\Phi_N$ 为未调制指数，$\Psi_N$ 是跃迁和的有符号余弦部分。固定 $t>0$，将正实验 $(N,+),(2N,-)$ 复合，再与 $(N,-),(2N,+)$ 的复合比较。空间图与总观测时间 $2t$ 共有。令 $S_N=\Phi_N+\Phi_{2N}$、$D_N=\varepsilon(\Psi_N-\Psi_{2N})$，标量差精确等于
+$$
+e^{-t(S_N+D_N)}-e^{-t(S_N-D_N)}=-2e^{-tS_N}\sinh(tD_N).
+$$
+未调制指数只作为公共衰减因子出现。在相位对齐的尺度上，归一化乘子趋于
+$$
+\frac{t\varepsilon M_\gamma E}{\sqrt\pi}e^{-2tq(E)}
+[1-2^{-1/2}\cos(\gamma\log2)].
+$$
+在同一四顶点实验上，加上相同归一化后的根处交叉差，在 $N=35$ 时落在 $(0.13284409178549,0.13284409178551)$，在 $N=207$ 时落在 $(0.13053346376326,0.13053346376328)$，在 $N=1222$ 时落在 $(0.12510277136495,0.12510277136498)$。每项乘积先在整张图上复合，再压缩至根。
+
+区间复算使用 SymPy、mpmath 与 python-flint。从仓库根目录运行。
+
+~~~sh
+python3 books/omega-unification/replay/rational-spin-resonant-clock.py
+~~~
+
+## 用有限正时钟扫频定位临界线零点 {#ou-actual-rh-resonance-scan}
+
+`ARGUED` 固定紧区间 $I\subset(0,V]$、质量 $m>0$、时间 $t>0$、调制幅度 $0<\varepsilon<1$，以及谱位于 $[0,E_*]$ 的有限非负有符号图生成元 $L$。用冻结的经典 RH 定理把 $-\zeta'/\zeta$ 的非平凡极点放在 $\Re z=1/2$。取经认证的半径 $d\in(0,1/4]$，使每个试探频率 $\nu\in I$ 的 $d$ 邻域至多含一个不同的带符号纵坐标，且该纵坐标属于 $I$。无调制的试探频率 $0$ 的 $d$ 邻域没有零点。以 $M_*$ 为 $I$ 内重数上界，以 $\sigma$ 为不同纵坐标间距下界。隔离数据可提供这些界，试探频率仍从网格选取。 [冻结的临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)
+
+写 $H=\log N$。在网格 $N,2N$ 上用正权 $1\pm\varepsilon\cos(\nu\log s+\phi)$ 做交叉乘积。将相位 $0$ 的乘积差和相位 $\pi/2$ 的乘积差分别作实部与虚部，再乘 $\sqrt N/H$，记作 $C_N$。两次乘积用同一个空间生成元和相同总时长。写 $G(E)=t\varepsilon E e^{-2t\sqrt{m^2+E}}/\sqrt\pi$、$S(x)=\int_0^1e^{ixv}\,dv$、$b(\nu)=1-2^{-1/2+i\nu}$。若试探频率的 $d$ 邻域含重数为 $M$ 的纵坐标 $\gamma$，则
+$$
+C_N(\nu,E)=G(E)M e^{i\gamma H}b(\gamma)S((\nu-\gamma)H)+R_N,\qquad |R_N|\le C/H .
+$$
+邻域没有零点时主项为零，余项界仍成立。下文给出常数 $C$。压缩到满足 $g_*=\langle G(L)\rangle>0$ 的单位根制备。解调读数 $Z_N=e^{-i\nu H}\langle C_N\rangle/(g_*b(\nu))$ 满足
+$$
+\left|Z_N-M e^{-i(\nu-\gamma)H/2}\operatorname{sinc}((\nu-\gamma)H/2)\right|\le C_0/H,
+\qquad
+C_0=\frac{C/g_*+\sqrt2 M_*\log2}{1-1/\sqrt2}.
+$$
+其中 $\operatorname{sinc}x=\sin(x)/x$，在零处取一。额外误差项来自 $|(\nu-\gamma)S((\nu-\gamma)H)|\le2/H$ 与 $|b'|\le\log2/\sqrt2$。每个实乘积差若有至多 $c_{\rm meas}/\sqrt N$ 的绝对读数误差，则给 $C_0$ 加上 $\sqrt2 c_{\rm meas}/[g_*(1-1/\sqrt2)]$。
+
+以至多 $1/H$ 的间距取包含端点的网格。保留 $|Z_N|\ge1/2$ 的试探点。相邻保留点的间距至多 $H^{-1/2}$ 时归入同组。写 $W=6M_*$、$a=\operatorname{sinc}(1/2)$、$\Delta=\operatorname{sinc}(1/4)-a$。取
+$$
+H>\max\left\{\frac{1}{2d},\,4W^2,\,\frac{4}{\sigma^2},\,8 C_0,\,\frac{4 C_0}{\Delta},\,\frac{4}{a}(1+M_*/a)C_0\right\}.
+$$
+至多有一个零点时可略去间距项。由 $|S(x)|\le2/|x|$，保留点都集中在以零点为中心、半径为 $W/H$ 的窗口。每个零点的最近网格点读数至少为 $\operatorname{sinc}(1/4)-C_0/H$。窗口的宽度和相互距离保证每个零点恰有一组。各组取最大读数点 $\nu$。在 $|x|\ge1$ 上 $|\operatorname{sinc}(x/2)|$ 的最大值为 $a$，故差额 $\Delta$ 保证 $|(\nu-\gamma)H|<1$。由此
+$$
+\widehat\gamma=\nu+2\arg Z_N/H,\quad
+|\widehat\gamma-\gamma|\le4 C_0/(a H^2),\quad
+\widehat M=\operatorname{round}\frac{|Z_N|}{\operatorname{sinc}((\nu-\widehat\gamma)H/2)}=M.
+$$
+主项幅度至少为 $a$，相位落在 $(-1/2,1/2)$，因而相位误差至多 $2C_0/(aH)$。余弦积分给出 $x\mapsto\operatorname{sinc}(x/2)$ 的导数模长上界 $1/4$。重数估计的分母因此至少为 $a/2$，舍入前误差至多 $(2/a)(1+M_*/a)C_0/H<1/2$。网格用 $O_I(H)$ 个试探频率，每次试探用八次基本正转移。
+
+### 一致余项的显式常数 {#ou-actual-rh-resonance-scan-constant}
+
+以 $J_N(\nu,E)$ 表示 $\Lambda(n)g_E(n/N)e^{-i\nu\log(n/N)}$ 在 $n\le N^2$ 的和乘 $(2\sqrt\pi N)^{-1}$，其中 $g_E(s)=e^{-m^2s}(1-e^{-Es})s^{-3/2}$。其 Mellin 因子为
+$$
+F_E(z)=\frac{K_E(z)}{z-1/2},\qquad K_E(z)=\Gamma(z+1/2)\int_0^E(m^2+u)^{1/2-z}\,du .
+$$
+取 $w=z-1/2$。中心化 Hadamard 乘积给出 $\xi'/\xi(z)=\sum_{\gamma>0}M_\gamma(1/(w-i\gamma)+1/(w+i\gamma))$。函数方程与一阶增长确定配对后的指数因子。交错 eta 级数给出 $\xi(1/2)\ne0$。在 $z=1$ 代入并用 Laurent 展开，得到 $\sum_{\gamma>0}M_\gamma/(\gamma^2+1/4)=1+\gamma_{\rm Euler}/2-\log(4\pi)/2<3/125$。所以对按 $(1+\gamma^2)^{-1}$ 加权的零点总量可用上界 $A=3/125$。
+
+写 $U=1+V$、$\kappa=\pi/4$、$\ell=\max(|\log m^2|,|\log(m^2+E_*)|)$。取
+$$
+\begin{aligned}
+B_d&=20U+10AU^2/d,\\
+P_d&=E_*[B_d+4\sqrt2 AU^2(1+4/(e^2\kappa^2))/d+M_*(2+\ell)],\\
+K_*&=E_*\Gamma(3/4)(\cos\kappa)^{-3/4}\max(1,(m^2+E_*)^{1/4}),\\
+J_*&=2U^2/\kappa+4U/\kappa^2+4/\kappa^3,\\
+A_0&=[P_d+4K_*(40A+20)J_* /(2\pi)+1/m^2]/(2\sqrt\pi).
+\end{aligned}
+$$
+将 Mellin 积分线从 $2$ 移至 $1/4$。在一处的极点给出 $F_E(1-i\nu)/(2\sqrt\pi)$。设 $\rho=1/2+i\gamma$ 与 $z_\nu=1/2+i\nu$。两奇异因子的乘积 $-ME/[(z-\rho)(z-z_\nu)]$ 贡献
+$$
+-\frac{EM}{2\sqrt{\pi N}}e^{i\gamma H}H S((\nu-\gamma)H).
+$$
+两点重合时二重极点给出同一式子。其余留数的模长和至多为 $P_d/(2\sqrt{\pi N})$。若有选中的零点，从 $-\zeta'/\zeta$ 删去该极点后在 $z_\nu$ 计算。配对零点中，$\gamma'\le2U$ 时各个保留倒数的模长至多 $1/d$，且 $1+\gamma'^2\le5U^2$。$\gamma'>2U$ 时配对项模长至多 $16U/(1+\gamma'^2)$。完备 zeta 对数导数的有理项与 digamma 项合计至多 $20U$。对 $0<a\le1$，在 digamma 倒数级数中单独估计 $n=0$ 项并求和 $\sum_{n\ge1}1/(n(n+1))$，得到 $|\psi(a+iy)|\le1+(1+|y|)(1/a+1)$。这给出 $B_d$。
+
+将 Euler Gamma 积分旋转 $\pm\kappa$，得到 $|K_E(1/2+iv)|\le\sqrt2 E e^{-\kappa|v|}$。对其他纵坐标用 $|\gamma'-\nu|\ge d$ 与 $1+\gamma'^2\le 2U^2(1+(\gamma'-\nu)^2)$。因 $(1+x^2)e^{-\kappa|x|}\le1+4/(e^2\kappa^2)$，其余零点的留数由 $P_d$ 的第二项控制。对 Gamma 积分求导得到 $|\partial_v K_E(1/2+iv)|\le E(2+\ell)$，去掉 $K_E(1/2)=E$ 后相应的留数由第三项控制。移线后到零点的距离至少为 $1/4$，相同的分割使 $|\zeta'/\zeta(1/4+iv)|\le (40A+20)(1+|v|)^2$。旋转积分还给出 $|K_E(1/4+iv)|\le K_*e^{-\kappa|v|}$，而 $(U+|v|)^2e^{-\kappa|v|}$ 的积分是 $J_*$。可选离零点距离至少为常数乘 $(1+|v|)^{-2}$ 的水平线。每个单位带内的零点数受加权总量控制，而 Gamma 指数衰减使这些水平积分趋零。最后用 $\Lambda(n)\le\log n\le\sqrt n$ 与几何和，得到 $N^2$ 以后的截断误差至多 $e^{-m^2N}/(2\sqrt\pi m^2\sqrt N)$。所以 $J_N$ 除连续项和共振项外的余项至多为 $A_0/\sqrt N$。在无共振项的 $\nu=0$ 也有此界。
+
+把正乘积写作 $e^{-t(S_N\pm D_\phi)}$，其中 $S_N=2m+J_N(0)+J_{2N}(0)$，$D_0+iD_{\pi/2}=\varepsilon(J_N(\nu)-J_{2N}(\nu))$。取
+$$
+\begin{aligned}
+C_S&=(1+1/\sqrt2)A_0,\quad c=\varepsilon C_S,\quad
+D_*=\frac{\varepsilon E_*M_*(1+\sqrt2)}{2\sqrt\pi}+\frac{c}{\log2},\\
+Q&=\frac{\varepsilon E_*M_*\log2}{2\sqrt{2\pi}},\\
+C&=e^{-2tm}\left[2t(c+Q)+\sqrt2\left(\frac{4t^2 C_S D_*}{e}+\frac{9t^3 D_*^3}{e^3}\right)\right].
+\end{aligned}
+$$
+有 $|S_N-2\sqrt{m^2+E}|\le C_S/\sqrt N$ 和 $|D_\phi|\le D_*H/\sqrt N$。交叉差减去 $-2t e^{-tS_N}D_\phi$ 后，奇部 Taylor 余项至多为 $(t^3/3)e^{-2tm}|D_\phi|^3$，因为两个正指数都至少为 $2m$。以连续值替换共同阻尼的代价至多为 $2t^2e^{-2tm}C_S|D_\phi|/\sqrt N$。合并两个实误差，使用 $\sup_{H\ge0}He^{-H/2}=2/e$ 与 $\sup_{H\ge0}H^3e^{-H}=27/e^3$。两项算术余差在归一化后至多为 $c/H$。由 $HS(\delta H)=\int_0^He^{i\delta u}du$，将 $H+\log2$ 换成 $H$ 的积分变化至多为 $\log2$，归一化后的代价为 $Q/H$。合计得到所述常数。
+
+在可单独制备的已知正能量 $E$ 的特征空间上，两个转移的对数之差恰为 $-2tD_\phi$。此读数的校准量为 $t\varepsilon E/\sqrt\pi$，原始余项常数降为 $2t(c+Q)$。每个正乘积至少为 $\exp[-t(2\sqrt{m^2+E}+C_S/\sqrt N+D_*H/\sqrt N)]$。绝对读数误差小于该下界的一半时，对数误差至多为绝对读数误差的两倍除以下界。显式网格门槛可能很大，前一节的有限调谐数值对应单个试探点。
+
+### 网格 35 与 70 的区间复算 {#ou-actual-rh-resonance-scan-finite}
+
+在实际四顶点图上取 $m=1$、$t=1/4$、$\varepsilon=1/2$、$N=35$。Arb 给出低于 $14$ 的正纵坐标个数为零、低于 $15$ 的个数为一。复算使用各网格平方以内的全部素数幂，并将 $[14,15]$ 分成 1024 个闭频率区间。复根读数与首个纵坐标构成的全区间模板之差，模长小于 $0.074573$。在整个区间内 $|Z_{35}|>0.6657$，所以阈值 $1/2$ 保留整个区间。$\Im Z_{35}$ 的导数介于 $-1.027$ 与 $-0.1249$。唯一过零点在 $(14.1247859813,14.1247859815)$，经认证的首个纵坐标高出 $(0.0099391602,0.0099391605)$。这个相位过零点给出一个有限网格候选，其中心偏差已有区间界。
+
+从仓库根目录用 SymPy 和 python-flint 运行区间复算。
+
+~~~sh
+python3 books/omega-unification/replay/rh-resonant-scan-finite-arb.py
+~~~

@@ -153,5 +153,83 @@ $$
 
 Thus the two continuous conditions do imply $S_\infty\succeq0$. Conversely, a finite probe checks only some directions of $E_\infty-(5/8)A_h$, while a finite variational probe of the Gamma inverse gives only a lower bound on inverse cost. Neither supplies the continuous lower bound or inverse-cost upper bound required here.
 
-Further work must jointly enclose the continuous remainders of the signed translations, complete logarithmic boundary columns and $F_hH^{-1}F_h^*$, retaining solve errors. Complete length-ten Weil positivity, CM zero localization for arbitrary support, and a complete human proof independent of the existing Dirichlet GRH proof still require their own arguments.
+### Enclosing the Gamma Inverse Cost with the Complete Solve Residual {#sec-ou-appb-cm-gamma-residual-upper}
+
+The second condition requires an upper bound; adding finite variational tests cannot supply it. The established Gamma positivity instead turns a trial solve's complete residual into a matrix error bound. The following remains a manual derivation (`ARGUED`) and does not assume the unproved comparison $E_\infty\succeq(5/8)A_h$.
+
+First fix a usable rational constant. Since $\pi>25/8$, we have $\pi\cdot1024/10>320$. Each summand of $\tau_0(c)$ strictly increases with $c>0$; retaining only its first $1024$ positive terms gives
+
+$$
+A_h\succeq\tau_0(\pi\cdot1024/10)I\succ15I,
+\qquad
+\sum_{j=0}^{1023}
+ \frac{16\cdot320^2}{(2j+1)((2j+1)^2+4\cdot320^2)}>15.
+$$
+
+The last inequality is finite rational arithmetic, verifiable by clearing denominators; all remaining Gamma terms stay nonnegative. Thus $\|A_h^{-1}\|\le1/15$ is available without continuous Weil positivity.
+
+Let $Z:\mathbb C^{256}\to\operatorname{Dom}A_h$ be any linear trial solve, and define
+
+$$
+\begin{aligned}
+\mathcal E_Z&=R_2-A_hZ,\\
+\mathsf J_Z&=Z^*R_2+R_2^*Z-Z^*A_hZ,\\
+\mathsf C&=R_2^*A_h^{-1}R_2.
+\end{aligned}
+$$
+
+In the orthonormal coarse-cell coefficient coordinates, expand $\mathcal E_Z^*A_h^{-1}\mathcal E_Z$ and use $A_h^{-1}A_hZ=Z$ to obtain the exact identity and enclosure
+
+$$
+\begin{aligned}
+\mathsf C&=\mathsf J_Z+
+                  \mathcal E_Z^*A_h^{-1}\mathcal E_Z,\\
+\mathsf J_Z&\preceq\mathsf C
+ \preceq\mathsf J_Z+\frac1{15}\mathcal E_Z^*\mathcal E_Z.
+\end{aligned}
+$$
+
+Every product is defined: the finitely many columns of $A_hZ$ lie in the Hilbert space and $A_h^{-1}$ is bounded. The columns of $R_2$ need not belong to $\operatorname{Dom}A_h$. The same finite trial solve now yields both bounds, with width controlled by the complete residual Gram matrix.
+
+**How is the complete residual computed?** Take $m>1024$ divisible by $1024$ and choose the columns of $Z$ as step functions in $P_m-P_{1024}$. The preceding [logarithmic boundary action](appendix-b-cm-schur-inverses.md#sec-ou-appb-cm-complete-schur) proves that these functions belong to $\operatorname{Dom}\mathcal G$, hence to $\operatorname{Dom}A_h$, with $A_hZ=T\mathcal GZ$. Put $U=\iota-W_2$. Since $R_2=T\mathcal L U$, the residual is
+
+$$
+\begin{aligned}
+\mathcal E_Z&=T\mathcal K_Z,\\
+\mathcal K_Z&=(a_0I+V)U+\mathcal G(U-Z),\\
+\mathcal E_Z^*\mathcal E_Z
+ &=\mathcal K_Z^*\mathcal K_Z
+   -(P_{1024}\mathcal K_Z)^*(P_{1024}\mathcal K_Z).
+\end{aligned}
+$$
+
+The boundary jumps of $U-Z$ give the complete logarithmic-kernel expression for $\mathcal G(U-Z)$. Combine jumps at shared boundaries before integrating with the existing singular templates, preserving cancellation. The operator $V$ still retains all $322$ signed arithmetic terms and all three primitive corrections. Computing $\mathsf J_Z$ requires only complete finite-cell pairings, but the residual Gram requires integration over the whole interval. Even an exact finite Galerkin solve gives only $(P_m-P_{1024})\mathcal E_Z=0$, not $\mathcal E_Z=0$. Replacing the complete norm by $\|P_m\mathcal E_Z\|$ turns the needed upper bound into a lower bound. Nor can a finer-cell Gamma restriction bound directly replace $15$: $A_h^{-1}$ still retains coupling between details and the tail.
+
+**Acceptance with finite precision.** Suppose enclosed matrices and nonnegative constants satisfy
+
+$$
+\begin{aligned}
+S_2&\succeq\underline S,&
+\mathsf J_Z&\preceq\widehat J+\varepsilon_JI,\\
+\mathcal E_0^*\mathcal E_0&\preceq\widehat\Gamma,&
+\|\mathcal E_0\|&\le b,&
+\|\mathcal E_Z-\mathcal E_0\|&\le\varepsilon_E.
+\end{aligned}
+$$
+
+These norms are operator norms from the coarse-cell Euclidean coefficient space to the complete $L^2$ space. The allowance $\varepsilon_E$ must cover the finite $H$-solve error and continuous kernel approximation error. The matrix $\widehat\Gamma$ must cover the complete integral's enclosure error; a projected cell residual does not suffice. Expanding the squared norm for any coefficient vector and applying Cauchy's inequality gives
+
+$$
+\begin{aligned}
+\mathsf C\preceq\widehat C
+ &=\widehat J+\frac1{15}\widehat\Gamma
+  +\left(\varepsilon_J+
+       \frac{2b\varepsilon_E+\varepsilon_E^2}{15}\right)I,\\
+\underline S-\frac85\widehat C\succeq0
+ &\quad\Longrightarrow\quad
+ S_2-\frac85R_2^*A_h^{-1}R_2\succeq0.
+\end{aligned}
+$$
+
+The second continuous condition is therefore reduced to finite matrix acceptance with explicit error budgets. This page has not supplied a trial $Z$, complete residual Gram and margin that pass it. The first, signed continuous Schur comparison also remains unproved. Both are required before deducing complete length-ten Weil positivity; CM zero localization for arbitrary support and a complete human proof independent of the existing Dirichlet GRH proof still require their own arguments.
 
