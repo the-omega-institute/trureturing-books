@@ -189,7 +189,7 @@ Even absolute, labeled rates at all three stations leave freedom in the field be
 
 **Three equally spaced stationary clocks have rates in arithmetic progression. Do their readings from a probe tuned to zeta-zero ordinates also form an arithmetic progression?** `MODEL` Take positive rates $A-d,A,A+d$ with $0<d<A$. At each station use the local stationary clock to set the delay for a calibrated cosine mean $M$ over the same coordinate duration $s$. Compare $C(s)=M(s(A-d))+M(s(A+d))-2M(sA)$. The zero ordinates specify the detector preparation. The three means can be measured in separate trials. For each nonempty fixed finite table of paired zeros with positive weights, the cosine expansion gives $C(s)=-\mathbb E(\gamma^2)d^2s^2+O(s^4)$.
 
-`ARGUED` With the book's classical RH input, the width-one full paired spectrum has a [local explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). At positive delays, $ZM(t)=H(t)+\tfrac12\sinh(t)\log t$, where $H$ is analytic at zero and $Z$ is total spectral mass. The three-station contrast cancels the constant, linear and $s\log s$ terms, giving
+`ARGUED` By the [frozen critical-line theorem](lean:D5/S3/Zeros/GRH.riemannHypothesis), every nontrivial zero has real part $1/2$. The width-one full paired spectrum has a [local explicit formula](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm). At positive delays, $ZM(t)=H(t)+\tfrac12\sinh(t)\log t$, where $H$ is analytic at zero and $Z$ is total spectral mass. The three-station contrast cancels the constant, linear and $s\log s$ terms, giving
 
 $$
 \lim_{s\downarrow0}\frac{2Z C(s)}{s}
@@ -723,7 +723,7 @@ $$
 $$
 The second difference measures spectral correlation across the two projected intervals. The first compares the effect of a component measurement for a retained spectral draw. Its sign depends on the duration.
 
-`CERT` Set $t=\log(2)/3$. Enclose the [first 10142 tabulated positive heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) within $3\cdot10^{-9}$ of their entries and sum $Z_n=\sum w_\gamma$, $S_n(u)=\sum w_\gamma\cos(u\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. At each of the two arguments the omitted numerator has magnitude at most $0.04614-\inf Z_n$. Divide the resulting numerator intervals by $Z\in[\inf Z_n,0.04614]$ and substitute in the return probabilities to obtain
+`CERT` Set $t=\log(2)/3$. Enclose the [first 10142 tabulated positive heights](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) within $3\cdot10^{-9}$ of their entries and sum $Z_n=\sum w_\gamma$, $S_n(u)=\sum w_\gamma\cos(u\gamma)$ with $w_\gamma=2/(1+\gamma^2)$. The paired product for $\xi$ gives the total mass $Z=\xi'(3/2)/\xi(3/2)$. Interval evaluation of the logarithmic derivative of $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$ gives $0.04613592806046257535<Z<0.04613592806046257537$. At each argument the omitted numerator has magnitude at most this upper endpoint minus $\inf Z_n$. Divide the resulting numerator intervals by this same enclosure of $Z$ and substitute in the return probabilities to obtain
 $$
  0.53241<P_0<0.53777,\quad 0.43449<P_1<0.44042,\quad 0.33742<P_2<0.33846.
 $$
