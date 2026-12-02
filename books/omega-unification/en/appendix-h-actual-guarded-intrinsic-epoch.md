@@ -435,6 +435,276 @@ The interval replay uses SymPy, mpmath and python-flint. Run it from the reposit
 python3 books/omega-unification/replay/rational-spin-resonant-clock.py
 ~~~
 
+## Directed word clusters and a prime clock on the same native generator {#ou-original-prime-directed-clusters}
+
+Can the prime clock act on the original 64-address process while retaining every actual instruction? It can: one outer-clock event records an entire directed instruction word, including empty words and closed returns. Its state transfer is exactly the subordinated transfer of the original generator. A common rescaling of all prime rates also matches the original micro-event intensity and complete Palm word law. Several instructions then occur at one outer time, and recovering native time requires a change of cut preparation. We give the construction and its calibrated resonance coefficient below.
+
+The following deductions are `ARGUED` within the declared `MODEL`. Keep the [native companion's](appendix-h-native-uniform-reflection-certificate.md#ou-native-marked-companion) known complete finite ray orbit $O$, every legal address, finite positive overlap weights, and finite gain. Write $d=|O|$, $\pi(x)=1/d$, with native durations $0<\delta\le\tau_b(x)=-\log u_b(x)\le L$. Give each signed zero occurrence, including every multiplicity copy, its own label $\xi\in\Xi$ with original probability
+
+$$
+\rho_\xi=\frac{a_0}{Z_{a_0}(u_0)[a_0^2+(u_0-\gamma_\xi)^2]},
+\qquad \sum_\xi\rho_\xi=1.
+$$
+
+Draw $\xi$ once and retain it throughout the record. Keep the original $K_\xi=K_{\kappa|\gamma_\xi|}$, stationary two-sided addressed skeleton $Q_\xi$, and mean duration $m_\xi=\mathbb E_{Q_\xi}\tau_0\in[\delta,L]$. Set $P_\xi(x,y)=\sum_{b:g_bx=y}K_\xi(x,b)$ and retain the same Hamiltonian
+
+$$
+r_\xi=m_\xi^{-1},\qquad H_\xi=r_\xi(I-P_\xi),
+\qquad 0\le H_\xi\le E_*I,\quad E_*=2/\delta.
+$$
+
+Inverse-address balance makes $P_\xi$ self-adjoint, and Markov contractivity gives the spectral bound. The original legal graph is connected, so each $H_\xi$ has exactly the constants as its kernel. Denote the separate fixed trial frequency by $\theta>0$, independently of all $\gamma_\xi$. The proved [classical RH declaration](lean:D5/S3/Zeros/GRH.riemannHypothesis) supplies the critical-line input to the arithmetic estimate; it does not select the clock of the probability model below.
+
+### Atomic probability, empty clusters, and the original generator {#ou-original-prime-cluster-law}
+
+Fix $N\ge2$, $m>0$, $0<\varepsilon<1$, and use the preceding positive prime rates
+
+$$
+v_N(s)=\frac{\Lambda(n)e^{-m^2s}s^{-3/2}}{2\sqrt\pi N}
+[1+\varepsilon\cos(\theta\log s)],\quad s=n/N,\quad 2\le n\le N^2,
+$$
+
+writing
+
+$$
+V_N=\sum_s v_N(s)>0,\quad
+\psi_N(E)=\sum_s v_N(s)(1-e^{-sE}),\quad
+a_N=\sum_s s v_N(s)>0.
+$$
+
+Conditional on $\xi$, outer clusters arrive at a stationary two-sided Poisson set of rate $V_N$. At each arrival choose $s$ with probability $v_N(s)/V_N$, then independently choose $k\sim\operatorname{Poisson}(r_\xi s)$ and follow $k$ original $K_\xi$ instructions from the current ray. The record is $(s,k,w)$, where
+
+$$
+w=(x_0,b_1,x_1,\tau_1,\ldots,b_k,x_k,\tau_k),
+\qquad x_j=g_{b_j}x_{j-1},\quad \tau_j=\tau_{b_j}(x_{j-1}).
+$$
+
+For $k=0$, $w=(x_0)$ is a visible cluster too; nonempty returns with $x_k=x_0$ are retained. Given the starting point, the atom $(s,k,w)$ has probability
+
+$$
+\frac{v_N(s)}{V_N}e^{-r_\xi s}\frac{(r_\xi s)^k}{k!}
+\prod_{j=1}^k K_\xi(x_{j-1},b_j).
+$$
+
+Summing over legal words gives one for the product sum; summing next over $k$ gives one, and finally summing over $s$ still gives one. This is therefore an actual probability construction. A uniform initial state $\pi$, independent word lengths, and stationary Markov concatenation define the stationary two-sided cluster law $\mathcal P_{N,\xi}$ and its mixture $\mathcal P_N=\sum_\xi\rho_\xi\mathcal P_{N,\xi}$. It observes every intermediate ray, literal address, address multiplicity, native duration, and outer cluster time; $s$ is the outer clock's operational-time jump size. Internal operational offsets are unrecorded and cannot be inferred from the ordered word.
+
+For every $k\ge0$ put
+
+$$
+\alpha_{\xi,k}=\sum_s v_N(s)e^{-r_\xi s}\frac{(r_\xi s)^k}{k!},
+\qquad c_\xi=\sum_{k\ge1}\alpha_{\xi,k}=\psi_N(r_\xi)>0.
+$$
+
+Empty clusters have rate $\alpha_{\xi,0}=V_N-c_\xi$. After summing over words, the state generator is
+
+$$
+\begin{aligned}
+\sum_{k\ge0}\alpha_{\xi,k}(P_\xi^k-I)
+&=\sum_s v_N(s)\{e^{-r_\xi s}e^{r_\xi sP_\xi}-I\}\\
+&=-\psi_N(H_\xi).
+\end{aligned}
+$$
+
+This directly connects the visible words to the specified generator. Clusters whose state endpoints coincide remain visible records. The conservative transfer satisfies $e^{-t\psi_N(H_\xi)}1=1$; the original mass term instead gives $e^{-t(m+\psi_N(H_\xi))}1=e^{-tm}$, an independent scalar killing factor. The latter is not a normalized path probability. Below we use the conservative probability, with the common mass factor available separately for readouts.
+
+### Directed closed words and reflection of the entire marked future {#ou-original-prime-cluster-rp}
+
+Ordinary reflection sends outer time $t$ to $-t$, reverses the state with left limits, and replaces the whole word by
+
+$$
+w^\dagger=(x_k,b_k^\dagger,x_{k-1},\tau_k,\ldots,
+b_1^\dagger,x_0,\tau_1).
+$$
+
+It fixes $s,k,\xi$, including the zero's sign and multiplicity copy. The inverse of $b=(\alpha,\beta)$ is $b^\dagger=(-\alpha,-\beta)$. With later factors multiplying on the left, reflection inverts the ordered gate product $g_{b_k}\cdots g_{b_1}$.
+
+Endpoints or an unoriented whole-word pair lose actual information. Take any legal $(x,b)$. Since $g_b$ is orthogonal and $g_b^3=I$, all three steps of $x\to g_bx\to g_b^2x\to x$ have the same strictly acute overlap. Both $bbb$ and its reverse $b^\dagger b^\dagger b^\dagger$ are legal, have the same durations and endpoints, and are distinct literal records. The unoriented pair $\{w,w^\dagger\}$ identifies them; the directed word retains their order. Both gate products here are identity, so even the full gate product cannot replace the word. These products are native actions; identifying the actual arc-body connection still requires a map.
+
+Let $\mathscr F_+$ be the $\sigma$-algebra generated by static $\xi$, states at $t\ge0$, and the outer times and complete $(s,k,w)$ of all clusters in $(0,\infty)$. It includes cluster counts in arbitrary bounded windows, internal addresses, their joint functions, and closure to the entire future. No spanning-cut gap, past age, pending-word register, or pending-edge register is additionally supplied. Almost surely a deterministic cut is not a cluster time.
+
+Multiplying inverse-address balance along the edges gives
+
+$$
+\pi(x_0)\prod_{j=1}^kK_\xi(x_{j-1},b_j)
+=\pi(x_k)\prod_{j=k}^1K_\xi(x_j,b_j^\dagger).
+$$
+
+The product on the right runs through $j=k,k-1,\ldots,1$. Multiplication by the common $v_N(s)e^{-r_\xi s}(r_\xi s)^k/k!$ preserves equality, including the empty word. A finite-window Poisson density is $e^{-V_Nt}$ times the cluster rates; reflection preserves it, proving complete marked-path reversibility. Given $B=(\xi,Z(0))$, the Poisson half-lines are independent, as are the two halves of the addressed Markov skeleton. The displayed balance identifies the reflected negative-half conditional law with the positive-half law. Thus for future $L^2$ functions $F,G$,
+
+$$
+\mathbb E_{\mathcal P_N}[\overline{F\circ\Theta_N}G]
+=\sum_\xi\rho_\xi\sum_x\pi(x)
+\overline{\mathbb E[F\mid B=(\xi,x)]}\mathbb E[G\mid B=(\xi,x)].
+$$
+
+Prove this first for finite marked cylinders, then approximate in $L^2$ by conditional expectations on increasing finite windows and readings. Conditional expectation is contractive, so the identity extends to the full future. Taking $F=G$ proves ordinary OS positivity for the complete marked algebra; its nullspace consists exactly of functions with zero boundary conditional mean. The proof survives a common positive scalar rescaling of all cluster rates. It uses the native companion's [Poissonization and marked balance](appendix-h-native-uniform-reflection-certificate.md#ou-native-marked-companion-rp), with a separate marked proof beyond state spectral positivity.
+
+### Three intensities, Palm laws, and common rate calibration {#ou-original-prime-cluster-palm}
+
+At a time cut, $(\xi,Z(0))$ still has law $\rho_\xi\pi(x)$. Distinguish three counts: all clusters, nonempty clusters, and micro-events counted individually in internal order with their multiplicities. Their uncalibrated intensities are respectively
+
+$$
+V_N,\qquad C_N=\sum_\xi\rho_\xi c_\xi,\qquad
+I_N=a_NJ,\quad J=\sum_\xi\rho_\xi r_\xi\in[1/L,1/\delta].
+$$
+
+Since $\sum_{k\ge1}k\alpha_{\xi,k}=r_\xi a_N$, size-biasing a cluster by $k$ and choosing a uniform rank among its $k$ micro-events gives precisely the micro-event Palm law. The all-cluster Palm occurrence law is $\rho_\xi$; the nonempty-cluster law is $\rho_\xi c_\xi/C_N$; the micro-event law is
+
+$$
+\widehat\rho_\xi=\frac{\rho_\xi r_\xi}{J},\qquad
+\Pr_\xi^{\rm micro}(k,j)=\frac{\alpha_{\xi,k}}{r_\xi a_N},
+\quad k\ge1,\quad 1\le j\le k.
+$$
+
+The last probabilities sum to one over $(k,j)$; if $s$ is read too, replace the numerator by its corresponding summand in $\alpha$. Cutting at the selected rank and flattening all two-sided words gives exactly $Q_\xi$ as the entire addressed skeleton law: cluster sizes and $s$ are chosen independently of the skeleton, $\pi$ is invariant under every power of $P_\xi$, and $Q_\xi$ is invariant under every integer shift. The independent random shift selecting a rank therefore preserves every finite two-sided word probability. A monotone-class argument extends this to the entire skeleton. This retains parallel addresses and all durations, beyond one-edge marginal matching.
+
+Now select **common scalar calibration of the pure prime rates**: divide every $v_N(s)$ by the same $a_N$. Outer jump sizes and relative prime rates are preserved, as are $H_\xi$, $K_\xi$, and native-duration annotations. The three intensities become $V_N/a_N$, $C_N/a_N$, and $J$; the three normalized Palm laws are unchanged, and the state Hamiltonian becomes $\psi_N(H_\xi)/a_N$. This exactly matches the absolute micro-event intensity and complete normalized micro-Palm word law of the original $P_O^{\mathrm{comp}}$. If candidates may only multiply all rates by a common $q>0$, their micro-intensity is $qa_NJ$, which equals $J$ exactly when $q=1/a_N$. Uniqueness is confined to this scalar class.
+
+For finite $N$, $V_N<\infty$ and $c_\xi\le r_\xi a_N\le a_N/\delta$. Hence the full prior has neither cluster explosion nor infinite expected micro-event count. There are infinitely many micro-events in both directions conditionally, since $c_\xi\ge\psi_N(1/L)>0$. These bounds require no ordinate moment, cutoff, or uniform positive spectral gap.
+
+### Exact native source-law recovery with a visible independent phase {#ou-original-prime-cluster-recovery}
+
+Write $\mathcal P_N^{\rm cal}$ for the calibrated law. Add an independent static $U_*\sim\operatorname{Unif}(0,1)$, fixed by ordinary reflection. The boundary becomes $(\xi,Z(0),U_*)$, so the conditional square proof still applies. Flatten the words on both sides of the cut, let $e_0$ be the first micro-event after the cut with $x_0=Z(0)$, and index $e_n=(x_n,b_n,x_{n+1},\tau_n)$ to obtain $Q_\xi$. The outer waiting gap spanning the cut has not become a new native event. Change preparation to
+
+$$
+d\nu_N=W\,d\mathcal P_N^{\rm cal}\,du,
+\qquad W=\frac{\tau_0}{m_\xi},\qquad
+\delta/L\le W\le L/\delta,\quad \mathbb E[W\mid\xi]=1.
+$$
+
+Every source has conditional mean duration $m_\xi$, so this is a normalized probability preserving $\rho_\xi\pi(x)$. Define native epochs by
+
+$$
+S_0=-U_*\tau_0,\qquad S_{n+1}-S_n=\tau_n\quad(n\in\mathbb Z).
+$$
+
+The decoder $\mathcal R_N$ holds $x_n$ on $[S_n,S_{n+1})$ and reports the complete $b_n,\tau_n$ at its right endpoint. The bound $\tau_n\ge\delta$ makes epoch sums diverge in both directions. Successively selecting the unique containing interval is measurable, defining the complete bilateral record. For every bounded measurable functional $G$ of that record, independent phase and the substitution $a=u\tau_0$ give
+
+$$
+\begin{aligned}
+\mathbb E_{\nu_N}[G\circ\mathcal R_N]
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\left[\tau_0\int_0^1G(\Phi_{u\tau_0}\omega)\,du\right]\\
+&=\sum_\xi\frac{\rho_\xi}{m_\xi}
+\mathbb E_{Q_\xi}\int_0^{\tau_0}G(\Phi_a\omega)\,da
+=P_O^{\mathrm{comp}}(G).
+\end{aligned}
+$$
+
+This is the [original occupation formula](appendix-a-actual-body-transport.md#ou-native-raw-clock-preparations), hence an identity of full source laws. Nonnegative functions use Tonelli; bounded $G$ is dominated using bounded density, $\delta\le m_\xi\le L$, and $\sum\rho_\xi=1$, retaining every signed multiplicity occurrence. We have $W=1$ almost surely exactly when all legal durations coincide, since each legal address has positive probability at every finite label.
+
+The seed, $x_0$, and the complete directed positive-half words suffice to recover the whole native future. A native window $[0,t]$ needs at most $\lfloor t/\delta\rfloor+2$ future micro-events, covered by at most that many nonempty clusters. At each label the nonempty-cluster rate is $c_\xi/a_N>0$, so the required outer waiting time is finite with no deterministic upper bound. Restrict the readout to $[0,H]$ in outer time. Its missing-event probability tends to zero as $H\to\infty$; bounded $W$ gives $L^2$ approximation for bounded cylinders, and conditional expectations then extend to the entire future $L^2$ space. This is inclusion of entire future algebras rather than a correspondence of fixed windows.
+
+Recovery uses $\nu_N$, whereas marked positivity was proved for $\mathcal P_N^{\rm cal}du$. After reflection the next micro-event is the previous event's inverse, so $W\circ\Theta_N=\tau_{-1}/m_\xi$. The first native residual is $U_*\tau_0$ under $\Theta\mathcal R_N$, and $(1-U_*)\tau_{-1}$ under $\mathcal R_N\Theta_N$. Given the edges, these agree at just one seed value, hence differ almost surely, even for constant duration $\tau_n=\ell$ with $W=1$. Changing seed reflection to $U_*\mapsto1-U_*$ would give the visible static future function $U_*-1/2$ reflection pairing $-1/12$, destroying positivity on the full algebra.
+
+For every $s>0,r_\xi>0$, the probability of $k\ge2$ is positive. These micro-events share one outer time but must map to distinct native epochs; no strictly increasing time homeomorphism can implement that event-by-event map. With internal operational offsets unrecorded, there is no selected operational-path recovery or clock cocycle with the same origin. The construction recovers word records and their probability exactly, with the outer-clock, preparation, and reflection contracts specified separately.
+
+### Calibrated resonance and the zero-energy boundary {#ou-original-prime-cluster-resonance}
+
+Fix $\theta,m,\varepsilon$ and define the positive continuum measure and moments
+
+$$
+v(ds)=\frac{e^{-m^2s}s^{-3/2}}{2\sqrt\pi}
+[1+\varepsilon\cos(\theta\log s)]\,ds,\qquad
+\psi(E)=\int(1-e^{-Es})v(ds),\quad a=\int s\,v(ds),\quad b=\int s^2v(ds).
+$$
+
+Then $0<a,b<\infty$ and $a\in[(1-\varepsilon)/(2m),(1+\varepsilon)/(2m)]$. Let $M_\theta$ be the actual zero multiplicity, zero at a frequency with no zero, and put
+
+$$
+A_\theta=\frac{\varepsilon M_\theta}{2\sqrt\pi},\qquad
+u_N=\frac{\log N}{\sqrt N}\cos(\theta\log N),\qquad
+G(E)=aE-\psi(E),\quad G_N(E)=Ea_N-\psi_N(E).
+$$
+
+The preceding Mellin residue argument gives $\psi_N(E)=\psi(E)-A_\theta Eu_N+O(EN^{-1/2})$ on the fixed band $[0,E_*]$. To obtain $a_N$, apply that calculation directly to the first-moment kernel $e^{-m^2s}s^{-1/2}$, whose Mellin transform is
+
+$$
+D(z)=\Gamma(z-1/2)(m^2)^{1/2-z}.
+$$
+
+Its residue at $1/2$ is one. The modulated conjugate poles each give double-pole coefficient $-\varepsilon M_\theta/(4\sqrt\pi)$, yielding
+
+$$
+a_N=a-A_\theta u_N+O(N^{-1/2}).
+$$
+
+This does not differentiate an uncontrolled big-$O$ remainder. For the remainder, use the [original Mellin contour](#ou-actual-prime-power-critical-line-error): shift to $\Re z=1/4$, sum the other zero residues absolutely using Gamma decay and zero counting, bound the new vertical integral by $O(N^{-3/4})$, and control the cutoff tail exponentially using $m>0$. Constants at a fixed frequency may depend on that frequency.
+
+To retain the calibrated bound through $E=0$, subtracting two unweighted remainders is insufficient. Use the identity
+
+$$
+Es-1+e^{-Es}=E^2s^2\int_0^1(1-u)e^{-uEs}\,du.
+$$
+
+The unmodulated kernel for $G_N$ is $e^{-m^2s}(Es-1+e^{-Es})s^{-3/2}$, with Mellin transform
+
+$$
+ED(z)-F_E(z)
+=E^2\Gamma(z+1/2)\int_0^1(1-u)(m^2+uE)^{-z-1/2}\,du.
+$$
+
+It has no kernel pole at $1/2$ or, after modulation, at $1/2\pm i\theta$. Multiplication by $-\zeta'/\zeta$ therefore leaves only simple zero poles and no resonant double-pole term. The displayed formula is bounded by $E^2$ times a uniform Gamma decay bound for $E\in[0,E_*]$. On the same contour the continuum term is $G(E)$, the remaining residues are $O(E^2N^{-1/2})$, the new vertical line is $O(E^2N^{-3/4})$, and the cutoff tail also has a factor $E^2$. Consequently
+
+$$
+G_N(E)=G(E)+O(E^2N^{-1/2})\qquad(0\le E\le E_*).
+$$
+
+Since $a_N\to a>0$, its reciprocal has a uniform expansion for sufficiently large $N$. Use $\psi_N/a_N=E-G_N/a_N$ and $u_N^2=O(N^{-1/2})$ to obtain
+
+$$
+\frac{\psi_N(E)}{a_N}
+=\frac{\psi(E)}a-\frac{A_\theta G(E)}{a^2}u_N
++O(E^2N^{-1/2}).
+$$
+
+For fixed $t\ge0$, the compact band and $G(E)=O(E^2)$ control the exponential Taylor remainder. The two resulting readouts are
+
+$$
+\begin{aligned}
+e^{-t\psi_N(E)}
+&=e^{-t\psi(E)}+tA_\theta E e^{-t\psi(E)}u_N+O(EN^{-1/2}),\\
+U_N(t,E):=e^{-t\psi_N(E)/a_N}
+&=e^{-t\psi(E)/a}+k(t,E)u_N+O(E^2N^{-1/2}),\\
+k(t,E)&=\frac{tA_\theta G(E)}{a^2}e^{-t\psi(E)/a}.
+\end{aligned}
+$$
+
+Intensity calibration thus changes the coefficient. At $E=0$ both readouts equal one exactly for every $N$. We have $G(E)>0$ exactly when $E>0$, since $Es-1+e^{-Es}>0$ for $Es>0$ and $v$ is positive. Moreover,
+
+$$
+G(E)=\tfrac12 bE^2+O(E^3),\qquad
+\frac{E^2}{2}\int s^2e^{-E_*s}v(ds)\le G(E)\le\frac{bE^2}{2}.
+$$
+
+The finite third moment justifies the Taylor remainder. At an actual zero and $t>0$, $k(t,E)$ is therefore comparable to $E^2$ on the entire compact band. If the multiplicity or $t$ is zero, the coefficient is zero.
+
+Let $N_j$ be the integer nearest $e^{2\pi j/\theta}$. Taking the difference and multiplying by $\sqrt{N_j}/\log N_j$ gives
+
+$$
+\frac{\sqrt{N_j}}{\log N_j}
+[U_{N_j}(t,E)-U_{2N_j}(t,E)]
+=B_\theta k(t,E)+O(E^2/\log N_j),\qquad
+B_\theta=1-2^{-1/2}\cos(\theta\log2)>0.
+$$
+
+Integer rounding changes the phase by $O(1/N_j)$, and $\log(2N_j)=\log N_j+\log2$ gives the stated error. The uncalibrated readout has the same $B_\theta$ but coefficient $tA_\theta E e^{-t\psi(E)}$. The uncalibrated crossed or scan calibration formulas above have not been imported here; each different phase needs its own first-moment normalization.
+
+All bounds depend only on fixed $m,\theta,\varepsilon,t,E_*$, not on $\xi$, its ordinate, or positive weights. Finite-dimensional spectral calculus for self-adjoint $H_\xi$ bounds operator errors by the supremum over the energy band. The same bound holds on $\bigoplus_\xi\ell^2(O,\rho_\xi\pi)$. Probability readouts use dominated convergence when summed against $\rho$, and nonnegative quantities use Tonelli, retaining all signed multiplicity occurrences. At an actual zero and $t>0$, the coefficient operator's kernel consists exactly of componentwise constants, including every static function of $\xi$. If conditional gaps tend to zero, there is no uniform detection floor on all contrasts and no uniformly bounded inverse calibration.
+
+### Why intensity matching has not selected a physical clock {#ou-original-prime-cluster-clock-choice}
+
+Outside the common scalar class there is another mean-one convention. Since $a_N\to a$, we have $\sup_{N\ge2}a_N<\infty$. Choose fixed $0<\eta<1/\sup_Na_N$ and add positive operational drift $d_N=1-\eta a_N$. Its conservative exponent is
+
+$$
+f_N^{\rm drift}(E)=d_NE+\eta\psi_N(E)=E-\eta G_N(E),
+\qquad (f_N^{\rm drift})'(0)=1.
+$$
+
+The drift supplies single instructions at rate $d_Nr_\xi$ and the clusters supply micro-intensity $\eta a_Nr_\xi$, totaling $r_\xi$ with Palm skeleton still $Q_\xi$. Yet $G_N=G+O(E^2N^{-1/2})$, so this clock's enhanced $\log N/\sqrt N$ resonance cancels completely. Intensity matching alone selects neither a unique clock nor a unique resonant coefficient. The selected common rescaling of pure prime rates preserves the original arithmetic jump sizes and relative-rate convention and makes its resonance quantitative.
+
+Thus the same native $H_\xi$ now supports complete directed word records, ordinary marked positivity, exact micro-Palm calibration, and full source-law recovery. Recovering native time uses a different preparation; seed reflection and simultaneous micro-events specify the changed reflection and clock contracts. Physical selection of this clock, weights, and gain, and a map from native gate actions to the actual arc-body connection, remain concrete gaps in the unification objective. The finite scan and actual closed-path comparisons below retain their own declared graphs, phases, and calibrations.
+
 ## Locating critical-line ordinates with a finite positive clock scan {#ou-actual-rh-resonance-scan}
 
 `ARGUED` Fix a compact interval $I\subset(0,V]$, a mass $m>0$, time $t>0$, modulation $0<\varepsilon<1$, and a fixed finite nonnegative signed graph generator $L$ with spectrum in $[0,E_*]$. Use the frozen classical RH theorem to place the nontrivial zeta poles of $-\zeta'/\zeta$ on $\Re z=1/2$. Let $d\in(0,1/4]$ be a certified radius such that each trial $\nu\in I$ is within $d$ of at most one signed ordinate, and any such ordinate lies in $I$. The unmodulated trial $0$ has no ordinate within $d$. Let $M_*$ bound the multiplicities in $I$ and $\sigma$ bound the separation of distinct ordinates there from below. Isolation data can supply these bounds without entering the scan as trial frequencies. [Frozen critical-line input](lean:D5/S3/Zeros/GRH.riemannHypothesis)
