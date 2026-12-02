@@ -162,9 +162,13 @@ mise() { printf '%s\n' "$*"; }
             self.assertEqual(run.call_count, 1)
             old.files.add(profile)
             old.data[check.REGISTRY]["files"].append(row(profile))
+            check.selection(old, new, [check.REGISTRY])
+            workflow = ".github/workflows/file-checks.yml"
+            old.files.add(workflow)
+            old.data[check.REGISTRY]["files"].append(row(workflow))
             with self.assertRaisesRegex(ValueError, "old-book.md"):
                 check.selection(old, new, [check.REGISTRY])
-            self.assertEqual(run.call_count, 1)
+            self.assertEqual(run.call_count, 2)
 
     def test_unknown_edges_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown.py"):
