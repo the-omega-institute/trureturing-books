@@ -113,6 +113,7 @@
   - [H.2 Identification and Error Bounds for Finite-Temperature Transfer Spectra](appendix-a-transfer-spectrum.md)
     - [H.2.1 Reflection Positivity and Elapsed Time for Native Arc Paths](appendix-h-native-reflection-and-elapsed-time.md)
     - [H.2.2 A Randomized Hopf Readout with Positive Reflection Form](appendix-h-randomized-hopf-readout.md)
+    - [H.2.3 Positive Transfer on the Intrinsic Arc Body](appendix-h-actual-guarded-intrinsic-epoch.md)
     - [The fixed-delay test on a stopped semicircle](appendix-h-stopped-semicircle-test.md)
 - [Appendix I Automorphic Theta Lifts, Hecke Eigenvalue Spectra, and CM Weil Positivity Certificates](appendix-i.md)
   - [I.1 Local Coefficient Bounds at Inert Primes](appendix-b-inert-theta-coefficients.md)
