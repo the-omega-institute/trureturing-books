@@ -46,6 +46,7 @@
 - [第十五章 四问全景总账、五重结构张力与第一性原理未解路线](ch15-unified-verdict-and-open-roadmap.md)
   - [15.5 跨账本投影桥、正交时空律、64 卦模 4 整除门与三大未闭合红线](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md)
     - [同一个零点制备种子和门址](ch15-s05-s01-one-zero-gate-and-seed.md)
+    - [三个切面的观测历史能辨认什么？](ch15-s05-s02-prime-octant-records.md)
 
 # 终章与附录
 
@@ -140,6 +141,9 @@
     - [由到站固有时反演钟速](appendix-a-clock-rate-inversion.md)
     - [由重逢阈值的二阶响应恢复慢路钟速](appendix-a-clock-threshold-second-response.md)
     - [腰部等时设计](appendix-a-waist-equal-time-designs.md)
+    - [G.12.2 尖点的等时折点与联合读数](appendix-a-tip-joint-clock-and-transport.md)
+    - [G.12.3 端点轴等价类与迹噪声](appendix-a-endpoint-axis-and-trace-noise.md)
+    - [G.12.4 腰部设计界与输运修正](appendix-a-waist-design-corrections.md)
     - [腰面等长路径与有理输运闭合](appendix-a-waist-rational-closure.md)
 - [附录 H 离散雷吉引力稳定域、四引力子顶点与转移谱反射正性](appendix-h.md)
   - [H.1 雷吉稳定域与四引力子检验](appendix-a-regge-stability.md)
