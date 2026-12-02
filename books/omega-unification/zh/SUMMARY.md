@@ -69,7 +69,7 @@
   - [C.8 素数频率与时钟筛选](ch03-s04-s04-prime-frequency-clock-filters.md)
   - [C.9 零点谱读数与素数平滑](ch03-s04-s09-zero-readouts-and-prime-smoothing.md)
     - [C.9.7 素数幂跳跃的时钟标定](ch03-s04-s09-s01-prime-jump-calibration.md)
-    - [素数幂的局部跳跃与非线性钟的曲率](ch03-s04-s09-prime-power-local-recovery.md)
+    - [素数幂跳跃的恢复、钟校准与稳定性](ch03-s04-s09-prime-power-local-recovery.md)
   - [C.10 可拼接的平滑窗口](ch03-s04-s11-composable-smoothing-windows.md)
   - [C.11 双钟共同真空的绕数证书与临界计数](appendix-c-winding-vacua.md)
   - [C.12 第一频带稳定性、第二频带命中下界与方向通量](appendix-c-band-stability-and-flux.md)
