@@ -668,6 +668,19 @@ $$
 
 固定非空有限零点表给出 $P_{\rm odd}(a)=a^2\mathbb E(\gamma^2)/2+O(a^4)$。对采用书中经典 RH 的宽度一完整谱，归一化总质量为 $Z$。[原点展开](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)为 $M(t)=1+|t|\log|t|/(2Z)+O(|t|)$。用 $|\cos\theta|$ 的均值 $2/\pi$ 得 $P_{\rm odd}(a)=a\log(1/a)/(\pi Z)+O(a)$。对单个频率，相位函数的角导数经 Parseval 恒等式给 $\mathbb E(n^2\mid\gamma)=a^2\gamma^2/2$。完整谱中每对零点的权重正比于 $2/(1+\gamma^2)$，故任意 $a>0$ 都有 $\mathbb E(n^2)=\infty$，上述奇偶概率仍有定义。
 
+<a id="mirror-midpoint-aperture-winding-overlap"></a>
+
+**观察者放行同样多的中点路径，能保留下多少绕数信息？** `MODEL` 在[相干中点圆](#mirror-coherent-midpoint-fourier-modes)上，比较两个整数绕数 $d$ 与 $d+k$，其中 $k\ne0$。观察窗以实振幅 $\sqrt{w(\theta)}$ 相干透过路径，$0\le w\le1$。只记录通过，不记录通过的位置。对两种制备，通过概率均为 $\alpha=\int w(\theta)\,d\theta/(2\pi)>0$。方向标记在每个中点处归一化，所以通过后两联合态的内积为
+
+$$
+F_k=\frac{1}{2\pi\alpha}\int_0^{2\pi}w(\theta)e^{\mathrm i k\theta}\,d\theta,\qquad
+0\le |F_k|\le\frac{\sin(\pi\alpha)}{\pi\alpha}.
+$$
+
+`ARGUED` 将复平面旋转到 $F_k$ 的方向后，只需在总权重固定时最大化 $\cos(k\theta-\beta)$ 的加权积分。把权重从余弦较低的点移到较高的点会增大积分。取 $w=1$ 恰在 $\cos(k\theta-\beta)\ge\cos(\pi\alpha)$ 处，其余取零，即得上界。因整数 $k\ne0$，相位在圆周上均匀，积分给出同一个正弦因子。常量窗 $w=\alpha$ 给内积零；在两种窗之间作凸组合可实现中间的所有模长。两种制备等先验时，通过一次后的最优辨认概率为 $(1+\sqrt{1-|F_k|^2})/2$。
+
+四个等距中点给出一个极端例子。取 $k=2$，只通过四个中点中的两个。相邻两点的相位因子 $e^{2\mathrm i\theta}$ 异号，归一化内积为零，可以完全区分。对径两点的相位因子相同，内积模为一，最优成功率为 $1/2$。两扇窗的通过率均为一半，差别只在放行了哪些方向。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
