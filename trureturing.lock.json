@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "4a89c38cefeb7322bf477acd44664ceb7253bf78",
-  "pinned_at": "2026-12-02T12:32:15Z",
+  "commit": "0036c3f3e3d8a50f797198e4137258ee6380b7bc",
+  "pinned_at": "2026-12-02T13:19:01Z",
   "declarations": {
     "D5/S0/Asymptotics/Interference/FiniteAutocorrelation.finite_autocorrelation_normSq": {
       "module": "D5/S0/Asymptotics/Interference/FiniteAutocorrelation",
@@ -14741,6 +14741,19 @@
       "statement_id": "sha256:6fe6a886c82286e87a7bdd4af0718e4b4e89b7329edcb2e4f1ff123b26e6a373",
       "line": 23,
       "signature": "theorem hasFDerivAt_readout_with_positive_det_factor {z : ℂ} {A R : ℂ → E →L[ℂ] E} {u : ℂ → E} {v e : E} {a : ℂ → ℝ} {p : ℂ → ℂ} {D : ℂ →L[ℝ] ℂ} (hA : ∀ᶠ x in 𝓝 z, (A x).toLinearMap.IsSymmetric) (hu : ∀ᶠ x in 𝓝 z, ‖u x‖ = 1) (he : inner ℂ e v = 0) (hAu : ∀ᶠ x in 𝓝 z, A x (u x) = (a x : ℂ) • u x) (hAv : ∀ᶠ x in 𝓝 z, A x v = p x • e) (hR : ∀ᶠ x in 𝓝 z, Function.LeftInverse (R x) (A x + rankOne ℂ (u x) (u x))) (huz : u z = v) (hne : e ≠ 0) (hcu : ContinuousAt u z) (hcR : ContinuousAt R z) (hp : HasFDerivAt p D z) (hRright : Function.RightInverse (R z) (A z + rankOne ℂ (u z) (u z))) (hpos : ∀ w ≠ ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound": {
+      "module": "D5/S3/HilbertOperators/GammaDirectionalSchur",
+      "name": "D5.S3.HilbertOperators.GammaDirectionalSchur.nonnegative_of_directional_schur_bound",
+      "kind": "theorem",
+      "statement_id": "sha256:f00bfdacada7651bf5d492ca0b883feb2b39125eb4cdaa070969c5340e13ec84",
+      "line": 41,
+      "signature": "theorem nonnegative_of_directional_schur_bound (S : Submodule 𝕜 H) (B K : H →ₗ[𝕜] H) [(S.map B).HasOrthogonalProjection] (coarse : X → ℝ) (residual : X → H) (β τ : ℝ) (hτ : β < τ) (hB : ∀ u v, inner 𝕜 (B u) v = inner 𝕜 u (B v)) (hK : ∀ u v, inner 𝕜 (K u) v = inner 𝕜 u (K v)) (hKFloor : ∀ u, -(β * ‖u‖ ^ 2) ≤ re (inner 𝕜 u (K u))) (hMean : ∀ w, B w ∈ Sᗮ → τ * ‖B w‖ ^ 2 ≤ ‖w‖ ^ 2) (hFinite : ∀ x (y : S), let solution",
       "axioms": [
         "Classical.choice",
         "Quot.sound",

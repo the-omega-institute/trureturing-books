@@ -316,6 +316,20 @@ Recompute the cell integral enclosures of the complete Gamma kernel at $\Delta=1
 
 The scalar obstruction concerns the sufficient conditions that replace the entire inverse cost by $\theta^{-1}\mathsf C$. A trial solve for the signed operator, followed by a bound on its remaining error, can retain the actual response in different coarse-cell directions. We now derive this alternative condition and its complete residual.
 
+### A Direction-Dependent Certificate from Zero Cell Means {#sec-ou-appb-cm-zero-means-schur}
+
+Take the whole $1024$-cell space as the coarse space. On $Q_{1024}\mathcal H_{10}$ take $A=A_h$, $B=A^{-1/2}$ and $K=Q_{1024}(a_0I+V)Q_{1024}$. Denote the complete coarse compression and coupling by $M_0=\iota_{1024}^*\mathcal L\iota_{1024}$ and $R=Q_{1024}\mathcal L\iota_{1024}$. For a finer grid with $m>1024$ divisible by $1024$, put $\mathcal S=(P_m-P_{1024})\mathcal H_{10}$. The positive floor of $A$ makes $B$ bounded and self-adjoint. The normalized coordinate splits orthogonally as $z=v+w$ with $v\in B\mathcal S$. Symmetry moves the orthogonality through $B$, giving $Bw\perp\mathcal S$. Since $Bw$ belongs to $Q_{1024}\mathcal H_{10}$, it has zero means on the fine cells. The zero-mean Gamma bound therefore gives $\|w\|^2\ge\tau_m\|Bw\|^2$, where $\tau_m=\tau_0(\pi m/10)$.
+
+If $\operatorname{Re}\langle u,Ku\rangle\ge-\beta\|u\|^2$ and $\tau_m>\beta$, the remaining diagonal form pays $(\tau_m-\beta)\|Bw\|^2$. The signed mixed term pairs $Bw$ with $R x+KBv$. Write the retained part as $v=By$, $y\in\mathcal S$, and set $a=B^2y=A^{-1}y$. The [Lean Schur criterion](lean:D5/S3/HilbertOperators/GammaDirectionalSchur.nonnegative_of_directional_schur_bound) gives nonnegativity of the full normalized form if the following inequality holds for all $x\in\mathbb C^{1024}$ and $y\in\mathcal S$.
+
+$$
+\langle x,M_0x\rangle+\operatorname{Re}\langle y,a\rangle
++\operatorname{Re}\langle a,Ka\rangle+2\operatorname{Re}\langle a,Rx\rangle
+\ \ge\ \frac{\|Rx+Ka\|^2}{\tau_m-\beta}.
+$$
+
+The triangle inequality and two-coordinate Cauchy–Schwarz show that a uniform positive gap $g$ of the full normalized form pays this joint debit when $(\rho^2+(\kappa\gamma)^2)/(\tau_m-\beta)\le g$, where $\rho,\kappa,\gamma$ bound $R,K,B$. The Schur criterion uses the actual signed residual in each retained direction. A proof of the concrete inequality also requires the Gamma operator realization used here and verification of the full retained Gram matrix. The established $\tau_{524288}>27.95$ and the bound $K\succeq-27.44I$ give a positive denominator for this split. The conditional $2048$-cell inverse certificate concerns a different split and its proposed lower bound $335/32$ is excluded by a finite witness. [Zero-cell-mean constants](appendix-b-cm-localization.md#sec-ou-appb-cm-complement) · [Exact obstruction](https://github.com/the-omega-institute/trureturing-books/issues/5883)
+
 ### Applying the Gamma Bound Only to the Signed Solve Residual {#sec-ou-appb-cm-signed-residual-certificate}
 
 Let $N>256$ be divisible by $256$, let $J_N$ isometrically embed $P_N-P_{256}$, and put $T_N=I-P_N$. Redefine all retained blocks rather than carrying over the remaining operator from a smaller split:
