@@ -597,7 +597,7 @@ The kernel integral therefore lies between $-1.84J$ and $-1.72J$, where $J$ is i
 
 <a id="mirror-quarter-hopf-fixed-resolution"></a>
 
-**With the reference rotor fixed at $1$, what angular resolution does a single Hopf axis require?** `ARGUED` Compare the lines through $i$ and $q i\bar q$ for $q=(a+bi+cj+fk)/D$ in either other quadrant component, with reduced denominator $D\le B$ and $B\ge2$. All four numerators are odd. Their acute line angle $\theta$ satisfies
+**With the reference rotor fixed at $1$, what angular resolution does a single Hopf axis require?** `ARGUED` Compare the lines through $i$ and $q i\bar q$ for $q=(a+bi+cj+fk)/D$ in either other quadrant component, with reduced denominator $D\le B$ and $B\ge2$. All four numerators are odd. The smaller angle between the unoriented lines, $\theta\in[0,\pi/2]$, satisfies
 $$
 \sin^2(\theta/2)=\frac{\min(a^2+b^2,c^2+f^2)}{D^2}.
 $$
