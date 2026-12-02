@@ -952,6 +952,17 @@ $$
 $$
 等号要求速率几乎处处恒定。把横向半径 $R(\nu)$ 与钟速放入同一单位圆恒等式之前，需要给出把半径换算成相对于指定观察者的速率的物理定律。若再令相位与固有时成正比，比例常数和干涉读出同样属于仪器模型。
 
+<a id="mirror-arc-omitted-midpoints-prime-corner"></a>
+
+**能否用首个素数折点测出遗漏中途观测后的符号偏差？** `MODEL` 在[缺失中点的旋子实验](#mirror-arc-native-unread-two-step-signs)中，给定 $k\ge1$ 段边界增量。以已知正代表的有序乘积为参考，记真实符号相对于参考的均值为 $B$。负号概率是 $(1-B)/2$。在每次制备中，用保留的带符号寄存器给正、负两种结果分别施加零延迟与已标定的延迟 $d>0$。用独立抽取、两臂共用的零点纵坐标来读此延迟。按书中[经典临界线声明](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)，给每个带符号纵坐标 $\gamma$ 按重数赋权 $1/[Z(1+\gamma^2)]$，写 $F(u)=\mathbb E\cos(\Gamma u)$。平衡合束器在增益 $t$ 的暗端概率是
+$$
+D(t)=\tfrac14(1-B)[1-F(dt)] .
+$$
+
+`ARGUED` 由[素数幂处的导数跳跃](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)，首个正折点在 $t=\log2/d$。令 $\beta=d\log2/(2Z\sqrt2)$，则斜率的右极限减左极限为 $J=-\beta(1-B)/2$。折点位置标定延迟，折点幅度给出 $B=1+2J/\beta$。该偏差相对于指定的有向参考；实际带符号寄存器承担了选择延迟的作用。
+
+给定一段边界时，其符号均值可取 $-1/6,1/6,3/6,5/6$。$k$ 段的 $B$ 是这些数的乘积。任意两个不同的 $B$ 都是不同的奇整数除以 $6^k$，因而相距至少 $2/6^k$；取相反符号的 $1/6^k$ 可达到此界。若要仅从一次带误差的折点幅度估计统一辨认所有这些条件均值，绝对误差界须严格小于 $\beta/(2\cdot6^k)$。达到此界时，两种相邻幅度的误差区间已包含同一中点。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
