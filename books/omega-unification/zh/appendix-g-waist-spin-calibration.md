@@ -308,6 +308,42 @@ $$
 
 `CERT` 沿用上述四报告模型，若制备表只有 $(0,0),(1/3,0),(1,0)$，一份在两个端点以 $2/3,1/3$ 取样，另一份只取表中的 $(1/3,0)$。第一参数的二阶矩差为 $2/9$，而可达差空间仅由该轴的平方张量张成。固定表的精确增益为 $32$。把同一三点表放在第二参数轴上，完整报告的精确增益为 $128$。只记录第一个结果是否发生时，整张第二参数轴制备表给出同一个比特律。[固定表与非等距制备的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7346881922)
 
+### 低阶矩同时变化时的最高矩增益 {#ou-waist-affine-unmatched-moment-gain}
+
+`ARGUED` 对标量制备参数，令单次概率列向量为 $p(t)=b+ta$，其中 $a\ne0$、$\sum_x b_x=1$、$\sum_x a_x=0$。一次选定 $t$，随后条件独立地曝光 $n\ge1$ 次。假设制备域至少含 $n+1$ 个不同参数。现在比较两份任意制备，允许所有低阶矩同时变化。写 $r=(a\cdot b)^2/(\|a\|^2\|b\|^2)$，则从完整有序概率张量恢复第 $n$ 阶矩的精确 Frobenius 增益为
+
+$$
+\sup_{\Delta R_n\ne0}
+\frac{|\Delta m_n|}{\|\Delta R_n\|_F}
+=\frac{\sqrt{1-r^n}}{\|a\|^n(1-r)^{n/2}} .
+$$
+
+设 $S=\operatorname{span}\{a,b\}$，取 $f\in S$ 垂直于 $b$ 的单位向量并令 $f\cdot a>0$。由质量约束，$a,b$ 线性无关，故 $r<1$。投影全一向量到 $S$ 后归一化为 $w$，它垂直于 $a$，且 $(f\cdot w)^2=r$。所有对称的记录差都位于 $\operatorname{Sym}^n S$ 中与 $w^{\otimes n}$ 正交的超平面，因为记录差的概率总和为零。展开 $(b+ta)^{\otimes n}$，各次幂的系数构成 $\operatorname{Sym}^n S$ 的一组基。常数矩在两份制备间抵消，其余系数恰好张成上述超平面。
+
+在该超平面上，$\langle f^{\otimes n},\Delta R_n\rangle=(f\cdot a)^n\Delta m_n$。把 $f^{\otimes n}$ 投影到超平面后，其范数为 $\sqrt{1-r^n}$，由此得到精确的泛函范数。任取制备域中的 $n+1$ 个不同点，Vandermonde 系统可解出实现任意矩差方向的零总量系数。把正负系数各自归一化后即可由两份制备达到取等方向。
+
+`CERT` 取 $b=(3/4,1/4)$、$a=(1/8,-1/8)$、$t\in[-1,1]$。一般 $n$ 的增益平方为 $40^n-8^n$。两次曝光时，一份在 $-1,1$ 处取权 $13/24,11/24$，另一份取 $0$。矩差为 $(-1/12,1)$，完整记录差为 $(0,-1/96,-1/96,1/48)$，精确增益为 $16\sqrt6$。若两份制备的一阶矩匹配，同一仪器的精确二阶增益为 $32$。[两次曝光的有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7347644026)
+
+### 多参数制备的误差增益 {#ou-waist-multivariate-free-moment-gain}
+
+`ARGUED` 令 $p(t)=b+At$，其中 $\mathbf1^\top b=1$、$\mathbf1^\top A=0$，$A$ 满列秩，参数域有内点。整轮保持同一个 $t$，给定它后独立曝光 $n\ge1$ 次。比较两份制备，允许所有低阶矩变化。设 $S=\operatorname{span}(\{b\}\cup\operatorname{im} A)$，$w$ 为全一向量在 $S$ 上投影的单位方向，并令
+
+$$
+D=(I-bb^\top/\|b\|^2)A,\qquad L=D^+,\qquad u=(Lw)^{\otimes n},
+$$
+
+其中 $D^+$ 是 Moore–Penrose 伪逆。由质量条件，$b$ 与 $A$ 的列线性无关，故 $D$ 仍满列秩。因 $Lb=0$、$LA=I$，$L^{\otimes n}$ 将完整记录差送到第 $n$ 阶矩差。
+
+记录差位于 $\operatorname{Sym}^n S$ 中与 $w^{\otimes n}$ 正交的超平面。在有内点的参数域上，次数至多 $n$ 的非零多项式不能处处消失，因此概率张量 $p(t)^{\otimes n}$ 张成整个 $\operatorname{Sym}^n S$。这些张量都具有单位总质量，所以超平面的任一方向可以写成它们的有限线性组合，系数和为零。将系数的正负部分分别归一化，就能以两份合法制备实现该方向。在对称参数张量空间上取下列算子的最大特征值，便得到精确 Frobenius 增益的平方。
+
+$$
+\lambda_{\max}\!\left(\bigl((D^\top D)^{-1}\bigr)^{\otimes n}-u u^\top\right).
+$$
+
+投影到零质量超平面产生的这一项秩至多为一。单参数时，上式退回前一节的闭式。
+
+`CERT` 取 $b=(1/4,1/4,3/8,1/8)$，$A$ 的两列分别为 $(1,-1,0,0)/8$ 与 $(0,0,1,-1)/16$，参数在 $[-1,1]^2$。此时 $D^\top D=\operatorname{diag}(1/32,1/144)$，$Lw=(0,-4)$。两次曝光的三个对称方向的特征值为 $1024,4608,20480$，故精确增益为 $64\sqrt5$。一份制备在第二参数轴的 $-1,1$ 处取权 $21/40,19/40$，另一份取原点。其二阶矩差的范数为一，有序记录差的范数平方为 $1/20480$，恰好达到上界。[多参数推导与有理复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7348107619)
+
 ## 从原生门读数恢复相对旋转
 
 固定门地址 $g$。在每条路线上，把该路的输入送入两种操作次序，测量两个输出之间的平方弦距。两路的输入分别为 $x$ 与 $sx$，带符号的配对差为 $D=C_g(sx)-C_g(x)$。记相对旋子为 $s=s_0+u$，门方向为 $\alpha=\operatorname{Im}(\bar k h)$，转动后的指针为 $p$，并记 $R=\operatorname{Ad}_{\bar s}$。配对差为 $D=-2p^\mathsf{T}(R-I)\alpha$，可达半宽为 $b_g=4|u\times\alpha|$。取 $h_0=(1+i+j+k)/2$，共同输入 $1,h_0,\bar h_0$ 将地址指针转至一组正交单位基。因此三次配对差的平方和等于 $b_g^2$。[三种标定制备](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7327355737)

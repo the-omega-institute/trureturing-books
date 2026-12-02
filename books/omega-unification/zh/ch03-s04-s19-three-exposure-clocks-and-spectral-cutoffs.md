@@ -115,6 +115,24 @@ $$
 
 要检验四时隙的相位差是否来自分块共享，可同时读取两时隙相关。在一个有限制备例中，设固定滞后 $t$ 处的相位因子 $Z_j=e^{it\Gamma_j}$ 各自服从分布 $\nu$，在 $(1,i,-1,-i)$ 上的概率依次为 $(33,3,2,1)/39$。记 $Y_j=Z_j-\mathbb E_\nu Z$、$R=\Re\mathbb E[Y_1\overline{Y_2}]$，以及 $D=\Re\mathbb E[Y_1Y_3\overline{Y_2Y_4}-Y_1Y_2\overline{Y_3Y_4}]$。若制备先随机选取一个分割，再在各块间从 $\nu$ 独立抽取、块内共享，则枚举四时隙的分割给出 $D\le\kappa R$，其中 $\kappa=492/1807$。另取联合分布 $\nu^{\otimes4}+(396/39^4)(\delta_i-\delta_1)^{\otimes2}\otimes(\delta_{-1}-\delta_1)^{\otimes2}$，其中 $\delta_z$ 是位于 $z$ 的点质量。对任一时隙求和都会消去修正项，因此任意三个时隙相互独立，$R=0$，但 $D=d=3168/39^4$。若边缘均值已精确校准，且展开式所用的各个未中心化复相位均值的绝对误差至多为 $d/100$，则以 $d/2$ 为阈值可区分这两种制备：测得的 $D-\kappa R$ 高于阈值时排除分块共享，至多等于阈值时排除上述指定耦合。
 
+### 两路抽到不同零点幅值的概率是多少？ {#ou-random-gain-magnitude-mismatch}
+
+`ARGUED` 在等增益换序实验中，设 $X=|\Gamma_1|$ 和 $Y=|\Gamma_2|$ 有任意固定的联合分布，两个幅值均严格为正。为求失配概率 $p=\Pr(X\ne Y)$，在 $[0,H]$ 上以密度 $2(1-h/H)/H$ 抽取两路共用的增益 $h$，其中 $H>0$，且 $h$ 与幅值对独立。对标定后的总体亏量取平均，得到 $M_H=2\mathbb E_h\Delta(h)=\mathbb E[(\cos(hX)-\cos(hY))^2]$。两路配对扫描的增益上限为 $H$。若采用单路读数进行标定，$D_j(2h)$ 项所需的有效增益上限为 $2H$。将 $\cos(hz)$ 按增益密度积分，得到 $F_H(z)=(\sin(Hz/2)/(Hz/2))^2$，并取 $F_H(0)=1$。展开平方可得给定幅值对的增益平均读数
+
+$$
+k_H(x,y)=1+\tfrac12 F_H(2x)+\tfrac12 F_H(2y)-F_H(x-y)-F_H(x+y).
+$$
+
+两路幅值相同时，所有带宽下的读数均为零。两个正幅值不同时，式中 $F_H$ 的四个自变量都非零，故 $H\to\infty$ 时 $k_H(x,y)\to1$。余弦之差的平方至多为四，由支配收敛定理得到 $M_H\to p$。这项读数统计高度不同的情形，无需观测纵坐标的符号。同一高度重复出现时，其幅值相同。[标定后的等增益实验](appendix-a-cayley-label-information.md#ou-cayley-joint-magnitude-scan)
+
+`ARGUED` 在有限带宽下，沿用本书的临界线输入，并令两路均服从半宽 $1/2$ 的完整中心有符号泊松边际分布。令 $g_i$ 为按序计数的前 $513$ 个正高度，$s$ 为相邻高度的最小间距，$\tau=\Pr(X>g_{512})=\Pr(Y>g_{512})$。对于幅值不同且至少一路落在前 $512$ 个高度内的样本，都有 $|x-y|\ge s$，包括跨过截点的一对高度。置 $a=(Hg_1)^{-2}$、$d=1-4/(Hs)^2-a$。当 $z\ne0$ 时，$0\le F_H(z)\le4/(Hz)^2$，故幅值不同的样本都有 $k_H\le1+a$，其中至少一路落在前缀内的还有 $k_H\ge d$。两路同时超过截点的概率至多为 $\tau$。若计入测量和标定误差的总体读数区间为 $[L,U]$，则在 $d>0$ 时有
+
+$$
+\max\{0,L/(1+a)\}\le p\le\min\{1,\tau+U/d\}.
+$$
+
+`CERT` 取 $H=20$ 时，$512$ 个相邻间距中最小的是第 $453$、$454$ 个高度之间的间距，满足 $0.31043070452<s<0.31043070454$，给出 $d>0.8962177$。再由 $\tau<0.04896728$，若总体读数经核验满足 $M_{20}\le0.01$，则 $p<0.06013$。[增益平均与间距计算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342051020) · [完整边际分布的尾质量计算](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py)
+
 ## 三次曝光能否消去随时间漂移的相位零点？ {#ou-exposure-affine-phase-calibration}
 
 `MODEL` 对同一种联络重复制备三次正交折路，首段方向依次取 $+i,-i,+i$，角长均为 $h$，第二段角长相同。设 $\theta=(1-2\lambda)h$。对于曝光时刻 $0,rT,T$，其中 $0<r<1$，仪器的理想单位相位 $z_0,z_1,z_2$ 分别有几何相位 $\theta,-\theta,\theta$，另叠加零点漂移 $\chi(t)$。先让 $\chi(t)=\alpha+vt$，截距和斜率都未知，拟合每个候选联络时均可选取。

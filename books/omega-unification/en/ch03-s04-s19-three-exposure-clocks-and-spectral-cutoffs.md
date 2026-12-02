@@ -115,6 +115,24 @@ In a hand derivation (`ARGUED`), how does the rank-five Ω comparison $(1+\Re q)
 
 A two-slot correlation can test whether a four-slot phase contrast comes from sharing draws within blocks. In a finite preparation example, let each phase factor $Z_j=e^{it\Gamma_j}$ at a fixed lag $t$ have law $\nu$, assigning probabilities $(33,3,2,1)/39$ to $(1,i,-1,-i)$, respectively. Write $Y_j=Z_j-\mathbb E_\nu Z$, $R=\Re\mathbb E[Y_1\overline{Y_2}]$, and $D=\Re\mathbb E[Y_1Y_3\overline{Y_2Y_4}-Y_1Y_2\overline{Y_3Y_4}]$. If the preparation first chooses a random partition and then shares one draw from $\nu$ within each block, with independent draws across blocks, enumerating the four-slot partitions gives $D\le\kappa R$ with $\kappa=492/1807$. Now take the joint law $\nu^{\otimes4}+(396/39^4)(\delta_i-\delta_1)^{\otimes2}\otimes(\delta_{-1}-\delta_1)^{\otimes2}$, where $\delta_z$ is the point mass at $z$. Summing over any slot removes the correction, so every three slots are mutually independent and $R=0$, yet $D=d=3168/39^4$. If the marginal mean is calibrated exactly and each uncentered complex phase mean used in the expansion has absolute error at most $d/100$, a threshold of $d/2$ separates the preparations. A measured $D-\kappa R$ above the threshold rules out sharing within blocks. A value at or below it rules out the specified coupling.
 
+### How often do two channels draw different zero magnitudes? {#ou-random-gain-magnitude-mismatch}
+
+`ARGUED` In the equal-gain order experiment, let $X=|\Gamma_1|$ and $Y=|\Gamma_2|$ have any fixed joint law on strictly positive magnitudes. To recover the mismatch probability $p=\Pr(X\ne Y)$, draw the common gain $h$ independently of the pair with density $2(1-h/H)/H$ on $[0,H]$, where $H>0$. The calibrated population deficit gives $M_H=2\mathbb E_h\Delta(h)=\mathbb E[(\cos(hX)-\cos(hY))^2]$. The paired scan uses gains up to $H$. If single-channel readings supply the calibration, the terms $D_j(2h)$ require effective gains up to $2H$. Integrating $\cos(hz)$ against the gain density gives $F_H(z)=(\sin(Hz/2)/(Hz/2))^2$, with $F_H(0)=1$. Expanding the square, the gain average for a given pair is
+
+$$
+k_H(x,y)=1+\tfrac12 F_H(2x)+\tfrac12 F_H(2y)-F_H(x-y)-F_H(x+y).
+$$
+
+Equal magnitudes give zero at every bandwidth. For distinct positive magnitudes, all four arguments of $F_H$ are nonzero, so $k_H(x,y)\to1$ as $H\to\infty$. Since the squared difference is at most four, dominated convergence gives $M_H\to p$. This reading counts unequal heights even when the two signs are unobserved. Occurrences at a repeated height have the same magnitude. [Calibrated equal-gain experiment](appendix-a-cayley-label-information.md#ou-cayley-joint-magnitude-scan)
+
+`ARGUED` For a finite bandwidth, use the book's critical-line input and the full centered signed Poisson marginal of half-width $1/2$ in each channel. Let $g_i$ denote the indexed positive heights in increasing order through $g_{513}$, let $s$ be their least adjacent spacing, and write $\tau=\Pr(X>g_{512})=\Pr(Y>g_{512})$. Every unequal pair with at least one retained height has $|x-y|\ge s$, including pairs across the cutoff. Put $a=(Hg_1)^{-2}$ and $d=1-4/(Hs)^2-a$. The bound $0\le F_H(z)\le4/(Hz)^2$ for $z\ne0$ gives $k_H\le1+a$ on all unequal pairs and $k_H\ge d$ on those with a retained height. Both heights exceed the cutoff with probability at most $\tau$. Thus a population reading enclosed in $[L,U]$, including measurement and calibration errors, gives for $d>0$
+
+$$
+\max\{0,L/(1+a)\}\le p\le\min\{1,\tau+U/d\}.
+$$
+
+`CERT` At $H=20$, the smallest of the 512 adjacent gaps is between heights 453 and 454, with $0.31043070452<s<0.31043070454$. This gives $d>0.8962177$. With $\tau<0.04896728$, a certified population reading $M_{20}\le0.01$ implies $p<0.06013$. [Gain average and spacing calculation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7342051020) · [Full-law tail calculation](https://github.com/the-omega-institute/trureturing-experiments/blob/c194e86aaf7e10f6ee4ba2bd1e9bbef14ce5c41b/experiments/ch39-omega-research/replay/native-axis-order/equal-gain-magnitude-mismatch.py)
+
 ## Can three exposures cancel a phase origin that drifts with time? {#ou-exposure-affine-phase-calibration}
 
 `MODEL` Prepare the same two-leg orthogonal route three times, taking the first-leg directions $+i,-i,+i$ with the same angle $h$ and keeping the second-leg angle fixed. Write $\theta=(1-2\lambda)h$. At exposure times $0,rT,T$, where $0<r<1$, the ideal unit phasors $z_0,z_1,z_2$ have geometric phases $\theta,-\theta,\theta$, each shifted by the instrument origin $\chi(t)$. First take $\chi(t)=\alpha+vt$ with unknown intercept and slope, both fitted for each candidate connection.

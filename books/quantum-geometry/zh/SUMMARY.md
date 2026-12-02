@@ -340,6 +340,7 @@
   - [M.5 Nyman 投影配平与有理证书](appendix-m-nyman-gram-certificates.md)
     - [M.5.1 二维锚误差的多边形证书](appendix-m-nyman-planar-certificates.md)
   - [M.6 三维 Nyman 误差几何与三十八次能量比较](appendix-m-nyman-spatial-certificates.md)
+  - [Nyman 重数权重的恢复与取样](appendix-m-nyman-multiplicity-sampling.md)
 - [附录 N 算术消元的资源账本：精确回路不等于稀疏算法](appendix-n.md)
 - [附录 O 禁 $1^K$ 编码器、帕里平稳律与三元拟阵组合证明](appendix-o.md)
   - [O.1 跨切口 $1^K$ 禁戒与直接编码器的可达施密特秩](ch39-s05-s07-cut-entanglement.md)

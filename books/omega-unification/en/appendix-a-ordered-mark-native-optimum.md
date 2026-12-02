@@ -1,6 +1,6 @@
 # First Visible Order and Optimal Native Slot Readout
 
-`MODEL / ARGUED` Two actual paths can match their complete clocks and signed spin returns while differing in the chronological order of marks sensed along them. The [path pairs (PO1)–(PO8)](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-path-order) give such a Thue–Morse family. This page determines its first visible mark order and the largest signal retained when each native slot reads only its own mark. One signed central rank attains the optimum. It also supplies an exact common ternary simulator for adaptive classical setting choices and arbitrary quantum inputs.
+`MODEL / ARGUED` Two actual paths can match their complete clocks and signed spin returns while differing in the chronological order of marks sensed along them. The [path pairs (PO1)–(PO8)](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-path-order) give such a Thue–Morse family. This page determines its first visible mark order and the largest signal retained when each native slot reads only its own mark. One signed central rank attains the optimum. It also supplies an exact common ternary simulator for adaptive classical setting choices and arbitrary quantum inputs. Adding one fixed marker preserves an order difference under free changes of cut, reversal, and relabeling, detected by the trace of a two-dimensional connection.
 
 The results below are written derivations within the stated model and are not formalized in this book. The actual geometry and mirrored sensing follow PO1–PO8. Finite arithmetic and phase flags follow [PF1–PF6](appendix-a-holonomy-fresh-calls.md#ou-body-holonomy-path-fed-parity).
 
@@ -304,4 +304,134 @@ $$
 
 This compares orders as $n\to\infty$ with nonzero calibration. Counting $k$ proposals per repetition gives the same ratio for total proposals. Counting sensed marks gives one per optimal native call and $k$ per full record, with ratio $\Theta(\alpha_k^{-2}/\sqrt n)$. The full-mark interface publishes more information, and the native interface also uses $k$ gates. These counts specify proposals, sensing, and gates separately without assigning them the same physical price.
 
-PO8 already proves the first nonzero degree of the Chen ordered integrals and cites the existing Thue–Morse $k$-binomial results for scattered subwords, including [Lejeune–Leroy–Rigo, Lemma 30](https://arxiv.org/abs/1812.07330). Here (OM1) retains within-block factorials, (OM2) gives the complete sampled law, and (OM5) optimizes over the specified local slot class. PF5–PF6 already extract a ternary experiment for one setting. Equation (OM12) uses one common experiment that dominates every allowed setting. The [environment-parametrized channel method](https://arxiv.org/html/1808.01498#S7.SS2) supplies the data-processing framework for common simulation. The [Books TFT three-slot arithmetic readout](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) concerns its original ternary operation. This page separately posits and evaluates an experiment with $k$ forward slots.
+## Free cuts, reversal, and free thin homotopy {#ou-ordered-free-cut-trace}
+
+Write $\mathcal B$ for the regular actual body. Allow the starting point of a loop to move to any angular position, together with orientation-preserving reparametrization, full traversal reversal, and any ambient isometry of $\mathcal B$, including spatial orientation reversal. A fixed marker leaves distinct paths in this scope of equivalence while preserving all the low-degree spatial readouts. For every $n\ge1$, put
+
+$$
+\begin{aligned}
+M&=BA^3B^3,&\widehat U_n&=U_nM,&\widehat V_n&=V_nM,\\
+m'&=2^n+7,&a_n&=2^{n-1}+3,&b_n&=2^{n-1}+4.
+\end{aligned}
+\tag{OM20}
+$$
+
+Each word contains $a_n$ copies of $A$ and $b_n$ copies of $B$. In the same $P$-registered representative of PO1, both have length $m'\ell_0$, where $\ell_0$ is the single-block length, and duration $m'D$. They share $t_{\rm ref},\tau,C_{\rm leg},U_P$ at every time and have the same full returns $G_0^{m'}$ and signed $S_0^{m'}$. For any one fixed finite family of smooth spatial one-forms, all iterated integrals through degree $n$ still agree. Indeed, appending the common suffix right-multiplies the PO8 difference by $\mathcal S(M)$, whose constant term is one, and introduces no lower-degree term. The clock profiles are compared in this common $P$-registered representative. An arbitrary re-cut can begin inside a leg and changes the time origin. The trace and cyclic mark law below are independent of that cut.
+
+### The marker fixes cyclic registration
+
+The words $U_n,V_n$ consist of adjacent complementary letter pairs. Their internal runs have length at most two, and their initial and final runs have length one. Each marked word therefore has exactly one run $A^3$. The neighboring $B$ runs have lengths $1$–$2$ before it and $3$–$4$ after it. A rotation identifying the words must align this $A^3$. Deleting the common marker would then give $U_n=V_n$, contradicting their different first letters. Reversal exchanges the unequal neighboring $B$ runs and cannot align them either. Globally swapping $A,B$ exchanges the unequal total counts $a_n,b_n$. This excludes rotations, reversal, label swap, and all their combinations.
+
+### A two-dimensional free thin-homotopy invariant
+
+Retain the common mirrored normalized probes $\alpha,\beta$, extending them by zero outside their supporting tubes to all of $\mathcal B$. For any $t>0$, take the auxiliary real $SL_2$ connection there
+
+$$
+\mathcal A_t=t(E_{12}\alpha+E_{21}\beta),\qquad
+dH=H\mathcal A_t,\qquad H(0)=I_2.
+$$
+
+Its transports around the two complete letters are
+
+$$
+A(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix},\qquad
+B(t)=\begin{pmatrix}1&0\\t&1\end{pmatrix}.
+$$
+
+This is a mathematical auxiliary connection along the actual paths. The spin return in PO1 continues to use the original Levi–Civita connection. Write $P_n(t),Q_n(t)$ for the shear products along $U_n,V_n$, and put $R=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Complementation gives $Q_n=RP_nR$. Starting from $P_1=A(t)B(t)$, direct multiplication gives $P_n=\left(\begin{smallmatrix}a&b\\b&d\end{smallmatrix}\right)$ for odd $n$ and $P_n=\left(\begin{smallmatrix}a&b\\c&a\end{smallmatrix}\right)$ for even $n$. Consequently,
+
+$$
+\begin{aligned}
+P_n-Q_n&=
+\begin{cases}
+\delta_n\operatorname{diag}(1,-1),&n\text{ odd},\\
+\delta_n\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right),&n\text{ even},
+\end{cases}\\
+\delta_1&=t^2,\qquad
+\delta_{n+1}=
+\begin{cases}
+2b\delta_n,&n\text{ odd},\\
+(b+c)\delta_n,&n\text{ even}.
+\end{cases}
+\end{aligned}
+\tag{OM21}
+$$
+
+The entries here belong to the current $P_n$. After an odd step the two off-diagonal entries are $2ab,2bd$. After an even step the two diagonal entries are $a^2+b^2,a^2+c^2$. Their differences give the recurrence. For $t>0$, the entries $b,c$ are positive, so every $\delta_n>0$. Each off-diagonal entry has linear term $2^{n-1}t$, and the recurrence also gives
+
+$$
+\delta_n(t)=2^{n(n-1)/2}t^{n+1}+O(t^{n+2}).
+$$
+
+The marker product and the trace difference are exactly
+
+$$
+\begin{aligned}
+M(t)&=\begin{pmatrix}1+9t^2&3t\\4t+9t^3&1+3t^2\end{pmatrix},\\
+\mathcal T_n(t)&=\operatorname{tr}(P_n(t)M(t))
+-\operatorname{tr}(Q_n(t)M(t))\\
+&=\begin{cases}6t^2\delta_n(t),&n\text{ odd},\\
+(t+9t^3)\delta_n(t),&n\text{ even}.
+\end{cases}
+\end{aligned}
+\tag{OM22}
+$$
+
+Thus one fixed choice $t=1$ separates every $n$. Re-cutting conjugates loop transport, as does a gauge transformation, so both preserve its trace. If a smooth free homotopy $F\colon S^1\times[0,1]\to\mathcal B$ has differential of rank at most one, then $F^*(d\mathcal A_t+\mathcal A_t\wedge\mathcal A_t)=0$. Cutting the cylinder gives flat transport on a rectangle. Transport along the moving base point conjugates the two boundary loop transports. Their traces therefore agree, and (OM22) is an exact obstruction to free thin homotopy. All paths lie in the same strongly convex waist-sphere cap of PO1. Contracting along the unique short geodesics to $P$ makes them trivial under both ordinary based and ordinary free homotopy.
+
+The obstruction also survives the stated ambient isometries. A free thin homotopy preserves the integral of every one-form, by Stokes' theorem and $F^*d\omega=0$. Let $[A],[B]$ denote the oriented integration currents along the two lobes. Both paths have current $a_n[A]+b_n[B]$, supported on the embedded figure-eight whose lobes meet only at $P$. Suppose an ambient isometry, followed by an optional full reversal, made one path freely thin-homotopic to the other. Equality of currents forces the isometry to preserve this support and its unique vertex of valence four, $P$, inducing a signed permutation of the two lobes. The positive unequal weights $a_n,b_n$ force the effective permutation to fix each lobe and its direction. With no full reversal, the letter order is preserved. With full reversal, both lobe directions must also reverse, leaving the positive word in reverse order.
+
+Both cases preserve the shear trace. Indeed, label swap is simultaneous conjugation by $R$, and $A(t)^{\mathsf T}=B(t)$ makes the trace of a reversed word equal the trace of its complement. Physical full reversal also inverts loop transport, and $\operatorname{tr}(H^{-1})=\operatorname{tr}H$ in $SL_2$. Together with (OM22), this excludes these free thin equivalences. The current argument also applies to ambient diffeomorphisms.
+
+### The first difference in the mark law after forgetting the cut
+
+In the positive traversal experiment, sample $k$ times from the common density $(a_W+b_W)/m'$. Report just the cyclic class $[\ell]_{\rm cyc}$ of the ordered mark string. Its probability is
+
+$$
+\frac{k!}{(m')^k}\sum_{v\in[\ell]_{\rm cyc}}[v]\mathcal S(W),
+$$
+
+counting each distinct string once. An arbitrary re-cut pushes the times and their density together around the period. The sorted record changes by a rotation, so this law is independent of the cut. One can further identify strings under reversal and global label swap. Both quotient laws first differ at the same degree
+
+$$
+k_{\rm free}(n)=
+\begin{cases}n+2,&n\text{ even},\\n+3,&n\text{ odd}.
+\end{cases}
+\tag{OM23}
+$$
+
+Here is the proof of vanishing at every lower degree and nonvanishing at the stated degree. Let $q$ be the quotient of the free associative algebra by the linear span of commutators, identifying words in each cyclic class. In this paragraph $P_n,Q_n,D_n$ are the formal series of (OM3). At every homogeneous degree $q(D_n)=0$, since $D_n=P_{n-1}Q_{n-1}-Q_{n-1}P_{n-1}$. Put $S=X+Y$ and $\partial(a)=[a,S]$. Equation (OM3) gives $d_n=(D_n)_{n+1}=K_n\partial^nX$. The linear term of the marker series $E=e^Ye^{3X}e^{3Y}$ is $3X+4Y=4S-X$. Thus $q(D_nE)$ vanishes through degree $n+1$. At degree $n+2$ its sole possible remainder is $q(d_n(4S-X))$.
+
+The cyclic identities give
+
+$$
+q(\partial(a)b)=-q(a\partial(b)),\qquad
+q(\partial^nX\,S)=0,\qquad
+q(\partial^nX\,X)=(-1)^nq(\partial^nX\,X).
+$$
+
+The first follows by rotating $Sab$ to $abS$, the second uses $\partial(S)=0$, and the third moves all $n$ commutators to the other factor. Hence degree $n+2$ also vanishes for odd $n$. Conversely, substituting $X=tE_{12},Y=tE_{21}$ and taking trace is a linear functional on each homogeneous cyclic quotient. The first nonzero term in (OM22) is $2^{n(n-1)/2}t^{n+2}$ for even $n$ and $6\cdot2^{n(n-1)/2}t^{n+3}$ for odd $n$. This proves that the corresponding cyclic-class probabilities differ, establishing (OM23) for every $n\ge1$. The trace functional also preserves reversal and label swap. Aggregating these string orbits therefore retains the same first different degree. This quotient acts on strings observed in the positive traversal experiment. Physically reversing a path changes the signs of probe integrals and requires a sensing law defined for that traversal.
+
+### The canonical cut reconnects to the native readout
+
+With the fixed positive lobe labels, register the start at the beginning of the unique $A^3$ run. This local geometric marker gives the canonical representatives
+
+$$
+W_U^{\rm can}=A^3B^3U_nB,\qquad
+W_V^{\rm can}=A^3B^3V_nB.
+$$
+
+They have a common prefix and suffix in chronological word order. Their series difference is $e^{3X}e^{3Y}D_ne^Y$, retaining leading term $d_n$. Thus (OM2) still holds word by word at $k=n+1$, with $c_n$ replaced by $c'_n=(n+1)!K_n/(m')^{n+1}$. The same central-rank setting (OM6) gives the exact coefficient gap in (OM9)
+
+$$
+\Delta'_n=|\mu|^{n+1}
+\frac{(n+1)!K_n}{(2^n+7)^{n+1}}
+\frac12\binom n{\lfloor n/2\rfloor}.
+\tag{OM24}
+$$
+
+The four-vertex argument of (OM5) also makes this the maximum coefficient gap for the class of same-axis scalar functions of individual marks. The canonical cut explicitly adds geometric registration, allowing $n+1$ ordered marks to separate earlier than the records without a cut in (OM23). The marker breaks the complementary coupling of the two paths. Compute their coefficients separately by (OM1), and use their respective $P_{d_U},P_{d_V}$ for finite-risk calculations. The symmetric-alternative derivation of (OM12) applies to the preceding unmarked family.
+
+Equation (OM24) uses the actual finite $\mu=m_p(T)$ and vanishes at zero calibration. The frozen classical RH input and fixed-prime Landau scale above continue to apply within this proved flagged interface. Path separation, the free thin-homotopy trace, and the combinatorial proof of (OM23) are geometric and algebraic deductions. The auxiliary $SL_2$ connection and the native flagged experiment each have explicit mathematical definitions. Physical sensing, storage, and control costs remain separate model resources.
+
+The inputs used here are the concatenation rule of [Chen, *Iterated path integrals*](https://doi.org/10.1090/S0002-9904-1977-14320-6) and the direction from connection transport to loop holonomy studied by [Barrett](https://doi.org/10.1007/BF00671007) and [Caetano–Picken](https://doi.org/10.1142/S0129167X94000425). The needed rank-one homotopy invariance and moving-base-point conjugation were proved directly above. [Lejeune–Leroy–Rigo, Lemma 30](https://arxiv.org/abs/1812.07330) gives equality through degree $n$ and separation at degree $n+1$ for scattered subwords of the unmarked Thue–Morse pair, attributing the result to Ochsenschläger. Equation (OM1) retains within-block factorials, and (OM20)–(OM23) address the cyclic quotient and free thin homotopy after marking. The ternary extraction of PF5–PF6 and the [environment-parametrized channel method](https://arxiv.org/html/1808.01498#S7.SS2) apply to the native experiment above. The [Books TFT three-slot arithmetic readout](ch15-s05-projection-bridge-hexagram-gates-and-three-red-lines.md#ou-zero-ternary-cubic-bias) concerns its original ternary operation. This page posits and evaluates an experiment with $k$ forward slots.
