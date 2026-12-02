@@ -81,6 +81,7 @@
 - [附录 D Fourier 双基的支撑差集与秩界](appendix-d.md)
   - [D.5 射线目录与镜像对比度](ch03-s04-s08-ray-catalogues-and-mirror-contrast.md)
     - [零点谱闭环与原生门序辨认](ch03-s04-s08-s01-spectral-loops-and-gate-order.md)
+    - [三钟循环、素数斜线与等钟重逢](ch03-s04-s08-s02-clock-cycles-and-reunion.md)
   - [有限门词的镜像对比度与整数中心](ch03-s04-norm-thirty-ray-contrast.md)
   - [D.6 整数方形与旋子重建](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md)
   - [D.7 旋子时钟与原生门读数](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md)
