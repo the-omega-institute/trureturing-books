@@ -207,6 +207,10 @@ $$
 | $k = 8$ | $[1:8:0:0]$ | $[8:1:0:0]$ | $\mathbf{\frac{81}{130}}$ | $0.623077$（八度卦限回流层，随 $k \to \infty$ 单调趋近极点下界 $\frac{1}{2}$） |
 :::
 
+固定一对等时路线，将各自的出发切线沿原路平行移动。在腰球上的一组坐标 $e_1,e_2,e_3$ 中，取 $0<C<\pi/4$、$q=(e_1+e_3)/\sqrt2$、$q_*=\cos C\,e_2-\sin C\,e_3$。沿短大圆弧，一路从 $q$ 经 $e_3$ 到 $q_*$，另一路经 $e_1,e_2$ 到 $q_*$。两路的圆心角总和均为 $3\pi/4+C$，相同速率下到达时刻相同。第一条出发切线运输后沿 $-e_1$，第二条沿 $-\sin C\,e_2-\cos C\,e_3$，两者正交。在端点选一个共同的有序测量标架，把这两线取作 $j,k$。以下实验规定用 [§30.6 的素数旋子](ch30-s06-information-generability-and-missing-arc-gaps.md) $[1:2:0:0]$ 同时校准它们。每一步在 $jk$ 平面乘 $(-3+4i)/5$。写 $A_n+iB_n=(-3+4i)^n$，[§30.7 的有序平方读数](ch30-s07-octant-information-atom-and-taiji-self-similar-sphere.md) 在第一条路线上为 $(A_n^2,B_n^2)/25^n$，第二条交换两项。因 $A_n^2+B_n^2=25^n$ 为奇数，两项总有差别。第一步已给出 $(9/25,16/25)$ 与 $(16/25,9/25)$。[两条等时路线及其共同标定](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353692840)
+
+将分量绝对值比规定为尺度 $s$，向上表的喉道读头输入 $F(s)=(1+s)^2/[2(1+s^2)]$，坐标轴按连续延拓取 $1/2$。写 $x,y$ 为两个归一化平方，则 $F=1/2+\sqrt{xy}$，交换它们保持乘积，两条路线都给出 $F_n=1/2+|A_nB_n|/25^n$。例如第一步同为 $49/50$。这个有理数仍能确定步数。由 $A_1=-3,B_1=4$ 及高斯整数乘法，$n\ge1$ 时有 $B_n\equiv2A_n\pmod5$，$A_{n+1}\equiv4A_n\pmod5$，故 $5\nmid A_nB_n$。分子 $25^n+2|A_nB_n|$ 为奇数，所以既约分母恰为 $2\cdot25^n$，在 $n=0$ 也成立。以[下一节的佩尔计数](ch30-s09-spectre-chair44-and-taiji-klein-aperiodic-projection.md#sec-ch30-9-3) $0,1,8,63,496,\ldots$ 指定读数步数时，分母中 5 的指数依次为 $0,2,16,126,992,\ldots$。同一个读数确定了时钟位置，两条路线却给出相同的时间序列。[有理读数与整数复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7356430763)
+
 下面在第四张预设实验卡中联动检验对跖卦限穿喉扭转与 $360^\circ / 720^\circ$ 旋量双圈闭环：
 
 ::: {.viz src="taiji-klein-mobius-reflux-sandbox" preset="antipodal-octant-twist-and-720-spinor-loop" height="540"}
