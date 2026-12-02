@@ -872,6 +872,20 @@ Two calls do not suffice to test the property for arbitrary populations. The uni
 
 For a bilateral gate, project the left and right Choi factors in the same three calls and flag when either side flags. Even for correlated factors, zero population flag probability is equivalent to almost-sure membership in the native bilateral set. A finite sequence of trials without a flag still carries sampling uncertainty.
 
+<a id="mirror-native-complete-common-frame"></a>
+
+**Can both hands use one observation frame when a record contains half-turns and third-turns?** `MODEL` Write each projective unit rotor in real and imaginary components. Squared overlap $z=(\operatorname{Re}q)^2=1$ gives identity. The remaining native candidates are half-turns at $z=0$ and third-turns at $z=1/4$. Put their unoriented axis lines into $C,D$, respectively, merging coincident lines within each type. The three coordinate axes are unlabeled.
+
+`ARGUED` The whole record fits one Hurwitz frame under the following conditions. Distinct lines in $C$ are perpendicular. The collection $D$ passes the [pair and triple body-diagonal test](#mirror-native-body-axis-shared-frame). Each mixed pair $a\in C,\ b\in D$ satisfies $(a\cdot b)^2=1/3$ for unit representatives. A cube gives these necessary conditions directly.
+
+Two coordinate axes fix their common perpendicular as the third. Each $b\in D$ has squared components $1/3$ along the first two and hence along the third. If two distinct body diagonals are available, orient representatives $b,c$ to have $b\cdot c=-1/3$. Take $u,v$ along the normalized sum and difference $b+c,b-c$, respectively, and put $w=u\times v$. Since $b=u/\sqrt3+\sqrt{2/3}\,v$ and $c=u/\sqrt3-\sqrt{2/3}\,v$, a unit line $a$ obeying both mixed constraints has $(a\cdot u)(a\cdot v)=0$. Substitution gives exactly the three lines
+$$
+u,\qquad (v+w)/\sqrt2,\qquad(v-w)/\sqrt2 .
+$$
+These are the coordinate axes of the cube fixed by those two diagonals. The triple test already puts all of $D$ into one tetrahedron, giving compatibility with the other diagonals. Finally, for just one mixed pair, project $b$ into $a^\perp$ and normalize the projection to $v$. The other two coordinate axes are $(v\pm a\times v)/\sqrt2$. With only one line, rotating the frame about it preserves the data. Thus any compatible pair of distinct lines already determines the full unlabeled coordinate triad.
+
+For bilateral transport $LqR^{-1}$, separate left and right calibrations permit applying the criterion independently to each list. When the apparatus uses one spatial change of frame for both hands, apply it to the union. For example, let the left half-turn have axis $i$ and the right half-turn have axis $(i+j)/\sqrt2$. Each hand separately admits a native frame. Their two half-turn axes have squared dot product $1/2$, excluding a shared native frame.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 **How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?** `MODEL` In the [equal-time two-path experiment](#mirror-s-arc-reunion-spin-fringe), suppose the same complex contrast factor $A=\eta e^{i\varphi_0}$, $0<\eta\le1$, applies across preparations. Scan with a common phase reference and polarize the spin along the positive or negative normal to the loop plane. The two complex fringe coefficients are $C_+=A e^{-i\Delta/2}$ and $C_-=A e^{i\Delta/2}$. A transverse polarization gives their mean $(C_++C_-)/2$.
