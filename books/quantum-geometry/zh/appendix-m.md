@@ -99,9 +99,11 @@ $$
 
 第一项的 $\epsilon$ 系数为 $4\partial_a\log\Xi(ia)=4\pi\sum_{\gamma\in\mathcal Z}m_\gamma P_a(\gamma)$，可在乘积中逐项求导。第二项中，取尺度 $2\epsilon$ 和深度 $1$。[单零点亏损的一致局部化](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.poisson_deficit_localization)给出重数为 $m$ 的零点对系数的贡献，[深度为一的亏损积分](lean:D5/S3/Analytic/ShiftedXiPoisson/SingleZeroDeficit.endpoint_deficit_mass)给出它的闭式
 $2P_a(\gamma)\int_{\mathbb R}[1-(u^2/(1+u^2))^m]\,du=4\pi m c_m P_a(\gamma)$。
-有限多个不同纵坐标的系数相加。每对不同纵坐标中，$t$ 至少离其中一个有两者间距的一半，因而该因子的亏损为 $O(\epsilon^2)$，与另一因子亏损相乘再积分为 $O(\epsilon^3)$。
+有限多个不同纵坐标的系数相加。对每一对固定的不同纵坐标，取尺度 $2\epsilon$、两项深度均为 $1$，[两零点亏损的重叠界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitOverlap.poisson_deficit_overlap)给出加权重叠积分为 $O(\epsilon^3)$。有限集内可逐对求和。
 
-对无穷尾，用各因子亏损之和控制乘积亏损，并用 $1-(1-u)^m\le mu$。Poisson 卷积 $P_a*P_{2\epsilon}=P_{a+2\epsilon}$ 使尾部积分除以 $\epsilon$ 后至多为 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$。对小 $\epsilon$，可用可和的常数倍 $m_\gamma P_a(\gamma)$ 一致控制每一项，故可以先处理有限和，再令纵坐标截断趋于无穷。取 $a=1/2$，将两项相减并传回 Mellin 范数，得
+对无穷尾，[Poisson 亏损的一致截断界](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitTail.poisson_deficit_tail)可取尺度 $h=2\epsilon$、深度为 $1$。先用各因子亏损之和及 Poisson 卷积 $P_a*P_h=P_{a+h}$，将全乘积与截断乘积的亏损之差在 $P_a(t)\,dt$ 下的积分除以 $\epsilon$ 后控制在 $2\pi\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_{a+2\epsilon}(\gamma)$ 以内。由 $P_{a+h}\le(1+h/a)P_a$ 得所引一致界 $2\pi(1+2\epsilon/a)\sum_{\gamma\,\mathrm{在尾部}}m_\gamma P_a(\gamma)$。当 $2\epsilon\le a$ 时，可和尾项一致控制误差，故可先处理有限和，再令纵坐标截断趋于无穷。[无穷亏损乘积的一致首项极限](lean:D5/S3/Analytic/ShiftedXiPoisson/ZeroDeficitFirstOrder.poisson_deficit_first_order)统一给出该步骤，要求不同中心与可和权重 $m_\gamma P_a(\gamma)$，对深度 $r\in[0,1]$ 一致。
+
+[实际移位商的 Poisson 能量首项](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_first_order)给出每个正 Cauchy 尺度 $a$ 的系数 $4\pi\sum_{\gamma\in\mathcal Z}m_\gamma(1-c_{m_\gamma})P_a(\gamma)$。锚点导数贡献 $4\pi\sum_\gamma m_\gamma P_a(\gamma)$，从中扣除深度为一的乘积亏损系数 $4\pi\sum_\gamma m_\gamma c_{m_\gamma}P_a(\gamma)$。尺度为零时，Cauchy 测度是在零处的 Dirac 测度，当 $\epsilon$ 从正值趋于零时，首项系数为零。[零尺度能量的四阶系数](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiInteriorCoefficient.shifted_xi_interior_energy_dirac_fourth_order)在 $\epsilon\to0$ 的双侧极限中为 $16(\sum_{\gamma>0}m_\gamma/\gamma^2)^2$，每对互为反射的纵坐标只取正项。取正尺度 $a=1/2$，再用书面的 Mellin–Plancherel 比较将一阶 Poisson 系数传回算术误差，得到
 
 $$
 \|f_{2\epsilon}+\chi\|_2^2
@@ -109,9 +111,9 @@ $$
 \frac{m_\gamma(1-c_{m_\gamma})}{\gamma^2+1/4}+o(\epsilon).
 $$
 
-去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率与这两个小阻尼首项均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
+去权与加权首项系数之比，是按 $m_\gamma/(\gamma^2+1/4)$ 加权的 $1-c_{m_\gamma}$ 平均值。由 $c_1=1/2$ 且 $c_m$ 严格递减，该比值至少为 $1/2$，等号当且仅当所有非平凡零点均为单零点。固定阻尼的截断率、加权小阻尼首项和去权误差的算术 Mellin 范数比较均为书面推导。 [推导与复核登记](https://github.com/the-omega-institute/trureturing-books/issues/4665)
 
-**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。在 $(0,1]$，乘 $x^{k\epsilon}$ 保留原有的固定阻尼尾界。在 $(1,\infty)$，用绝对和控制 $x^{-1-\beta\epsilon}N^{-2\epsilon}$。因此 $L^2$ 极限的变换为
+**连续权重与重数反演。** 在两个端点之间连续改变权重。对 $k\in[0,1]$ 记 $\beta=1-k$，考察 $x^{-\beta\epsilon}f_{2\epsilon}+\chi$ 的平方误差。有限合成的临界线 Mellin 变换使用 $s_0-\beta\epsilon$，其中的 Möbius 和趋于 $1/\zeta(s_0+(2-\beta)\epsilon)$。[连续权重下的 Riesz 截断速率](lean:D5/S3/Weil/Analytic/NymanContinuousRieszRate.halfline_rate_continuous_weight)对每个固定 $0<b<\epsilon\le1/4$ 给出同一个常数 $K_{\epsilon,b}$。将有限 Riesz 合成与无穷合成同乘 $x^{k\epsilon}$ 后，二者都在正半轴的 $L^2(dx)$ 中，且平方距离至多为 $K_{\epsilon,b}X^{-2b}$，适用于所有 $k\in[0,1]$ 与 $X>0$。在 $0<x\le1$，乘子至多为一。在 $x>1$，第 $n$ 项的 Riesz 亏损为 $\min(1,n/X)$，包括截断留下的权重偏差和截去的尾项，两部分由 $(n/X)^b$ 一并控制。接下来的书面 Mellin 推导给出 $L^2$ 极限加上 $\chi$ 的变换
 
 $$
 \frac1{s_0}-\frac{\zeta(s_0-\beta\epsilon)}
@@ -130,7 +132,9 @@ F(y)=\sum_\gamma P_a(\gamma)[1-(1-y)^{m_\gamma}],\qquad
 G(r)=\int_{\mathbb R} F\!\left(\frac{r}{1+u^2}\right)du.
 $$
 
-逐零点极限对 $k$ 一致，因为缩放后的亏损不超过 $m_\gamma/(1+u^2)$。有限不同零点间的交叠仍为 $O(\epsilon^3)$。Poisson 卷积将余下的亏损积分除以 $\epsilon$ 后控制在 $4\pi k/(1+k)$ 倍的 $\sum_{\rm tail}m_\gamma P_{a+(1+k)\epsilon}(\gamma)$ 以内，一致可和。因此在 $a=1/2$ 时，对全部 $k\in[0,1]$ 一致有
+[一般高度的 Poisson 能量恒等式](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy)适用于非负位移和高度 $\epsilon,y$，要求 $h=y+\epsilon>0$ 和固定非负 Cauchy 尺度 $a$。位移商的模平方乘积在每个带符号纵坐标 $\gamma$ 处取因子 $((t-\gamma)^2+(y-\epsilon)^2)/((t-\gamma)^2+h^2)$，指数为解析重数。在这里取 $y=k\epsilon$、$h=(1+k)\epsilon$，再令 $\lambda=y/h=k/(1+k)$，给出深度 $4\lambda(1-\lambda)=4k/(1+k)^2$。
+
+[实际移位商能量的一致首项](lean:D5/S3/Analytic/ShiftedXiPoisson/ActualXiHeightEnergy.shifted_xi_height_energy_first_order)给出实际移位商的 Poisson 能量 $E_a(h,\lambda)/h$ 在 $h\to0^+$ 时对 $\lambda\in[0,1]$ 的一致极限。对每个固定 $a>0$，极限为 $4\pi(1-\lambda)S_1-G(4\lambda(1-\lambda))$。当 $a=0$ 时，测度是在零处的 Dirac 测度，一致极限为零。由于 $h/\epsilon=1+k$ 介于一与二之间，改用 $\epsilon$ 归一化后仍对 $k\in[0,1]$ 一致。取 $a=1/2$，再用书面的 Mellin 范数比较传回算术误差，得到
 
 $$
 \|x^{-(1-k)\epsilon}f_{2\epsilon}+\chi\|_2^2

@@ -30,6 +30,28 @@ $$
 
 需要明确区分：`ShellProjection.lean` 这份文件属于上游研究仓库的独立计算证书（归入 [附录 B §B.2](appendix-b.md#sec-ou-appb-epistemic-ledger) 的第 4 层 `NUM`），文件本身不计入 §B.4 的 `trureturing@dev` 实时冻结定理统计。它的前两条恒等式是 [@thm-ou-ch01-shell-compression-triangle] 在 $s = 17$、$N(p) = N(b) = 17$ 处的实例；该定理对一切满足 $s^2 = N(p)\,N(b)$ 的整数 $s$ 与纯虚整四元数成立，已冻结在 `the-omega-institute/trureturing` 的 D5 声明库并计入 §B.4。第三条 `oriented_axis_from_shell` 是 [@thm-ou-ch01-oriented-axis] 在 $N(b) = 17$、$p \cdot (q r) = 7$ 处的实例；该定理对一切纯虚整四元数成立，不需要范数条件，同样已冻结并计入 §B.4。
 
+## 十五站预定读出的格拉姆压缩 {#ou-shell-blind-plane-gram}
+
+沿用[第七章 §7.1.1 的三轨缺站与盲点证书](ch07-chiral-three-generations.md#sec-ch07-spectral-gap)。固定已知双钟、共同亏额 $0\le\delta\le10^{-8}$ 和三个不同普通轨道各缺一站的布局。令 $B$ 为撤去极点后的十五行矩阵，$p$ 为给同一布局补回的极点行。十六行矩阵的全域下界在 $\ker p$ 上也适用于 $B$。由极小极大原理，$B$ 的第十四条降序奇异值 $\beta$ 大于 $3\times10^{-7}$。取最弱单位右奇异向量 $v$，用范数为 $1/\beta$ 的截断逆恢复 $v^\perp$ 上的分量。每次读数允许有自己的未知整体相位。
+
+在荷 $q$ 内取以 $v_q/\|v_q\|$ 为首轴的二维正交标架 $J_q$，零分量处可任选。$Jh=\bigoplus_q\|v_q\|J_qh$ 等距且 $Je_1=v$。每次在各荷的 $J_q$ 平面上施同一个二维酉变换，其余方向固定。截断反演后逆转该控制，可读得 $P_jx$ 的相位类，其中 $P_j=Q_j\oplus I$，在 $J\mathbb C^2$ 上 $Q_j=(I+n_j\cdot\sigma)/2$，$\sigma$ 为泡利矩阵，$n_j$ 是任取的有向单位布洛赫轴。在完整相干读数的相位类上取外积，得到 $P_jxx^*P_j$。[正算子的格拉姆因子分解](lean:D5/S3/QuantumBounds/GramRealizability.gram_realizability)
+
+在秩十四盲点，同平面内每次只读一个模。已知正范数时，任意两轴的共同法向给出读数相同的反向纯态。未知范数时，三个迹配对在四实维厄米空间内有非零核元。不定核元的正负谱部分各秩一，给出碰撞。半定核元的支撑中同一射线取两个范数也给出碰撞。四个正四面体方向的 $Q_j$ 张成该厄米空间，且和为 $2I$。各次读数保留互补块，交叉块经相加除以二恢复，故四次足够。
+
+**等范数的锐界（手工推导）。** 取有限组非负实权 $w_j\ge0$。写 $m=\sum_j w_j$、$S=\sum_j w_jn_j$、$\Gamma=\sum_j w_jn_jn_j^{\mathsf T}$ 和 $\lambda=\lambda_{\min}(\Gamma)$。任一非零等范数外积差可缩放为 $X=uu^*-zz^*$，其中 $u,z$ 正交归一且 $\|X\|_{\mathrm F}^2=2$。对 $J\mathbb C^2$ 及其补空间分块，记 $X$ 的三块为 $A=aI+b\cdot\sigma,C,D$。记 $V=[u_{\mathrm{plane}},z_{\mathrm{plane}}]$、$H=V^*V$、$s=\operatorname{tr} H$、$d=2-s$、$e=\det(I-H)$，且 $VV^*=(s/2)I+\ell\cdot\sigma$。由 $0\preceq H\preceq I$，$e+a^2=d^2/4-|H_{12}|^2\le1$。取行列式及 $\operatorname{tr}(A VV^*)$ 得 $|b|^2=a^2+1-d+e$、$b\cdot\ell=as/2$、$|\ell|^2=d^2/4-e$，故 $|\ell-ab|^2=d^2/4-e-a^2(1-e-a^2)\le d^2/4$。
+
+由 $X^2=uu^*+zz^*$ 可得 $CC^*=VV^*-A^2$ 和 $\|C\|_{\mathrm F}^2+\|D\|_{\mathrm F}^2=d$。每次压缩的平方范数是 $(a+n_j\cdot b)^2+2\operatorname{tr}(Q_jCC^*)+\|D\|_{\mathrm F}^2$。加权求和得
+
+$$
+\sum_jw_j\|P_jXP_j\|_{\mathrm F}^2
+=ma^2+b^{\mathsf T}\Gamma b+md+2S\cdot(\ell-ab)
+\ge\lambda+(m+\lambda)a^2+(m-\lambda-|S|)d+\lambda e .
+$$
+
+当 $S\ne0$，取 $h=S/|S|$。$h^\perp$ 上的平均 Rayleigh 商给出 $\lambda\le(m-h^{\mathsf T}\Gamma h)/2\le m-|S|$，末一步来自 $(1-c^2)/2\le1-c$ 对 $c=h\cdot n_j$ 成立。$S=0$ 时用 $\lambda\le m/3$。这就给出平方比下界 $\lambda/2$。在平面内取对应最弱本征轴的两相反布洛赫纯态即取等。权重均为一的三轴有 $\operatorname{tr}\Gamma=3$，故最大下界为 $1/2$，恰在正交时取得。例如 $(1,0,0),(0,1,0),(3/5,0,4/5)$ 给出最弱轴 $(1,0,-2)/\sqrt5$ 和锐下界 $1/5$。
+
+记 $d_\phi(x,y)=\min_{|\alpha|=1}\|x-\alpha y\|_2$。同范数 $r>0$ 的外积差满足 $\|xx^*-yy^*\|_{\mathrm F}^2=(r^2+|x^*y|)d_\phi(x,y)^2$。对齐投影向量的相位再拆外积，有 $\|P_j(xx^*-yy^*)P_j\|_{\mathrm F}\le 2r\,d_\phi(P_jx,P_jy)$。截断逆把振幅欧氏误差放大至多 $1/\beta$，逆控制为等距，故加权联合原读数距离至少为 $\beta\sqrt{\lambda/2}\,d_\phi(x,y)/2$。正交三轴下，若两组拟合各距同一记录至多 $\varepsilon$，其相位类距离至多 $4\sqrt2\varepsilon/\beta$。正交三轴的正下界也证明已知范数时三次足够。任意非负配权下，正向读数的 Lipschitz 常数至多为 $\sqrt m\|B\|$。这一误差保证要求标定各荷的二维酉控制与同次读数的跨荷相位。
+
 ## 交换哪两步壳边可以测出时钟角？ {#ou-shell-two-edge-clock-swaps}
 
 比较从同一个 $i$ 到同一个 $k$ 的两条路径。第一条依次走平方弦长为 $a<b$ 的两条边，第二条交换这两个长度的次序。只要每步用时仅依赖边长并且可加，它们就同时到达 $k$。单位电荷的 Wilson 比含有时钟因子 $e^{i(r\theta_1+s\theta_2)}$，其中 $(r,s)$ 是两路沿 $724$、$804$ 边的有向计数之差。[壳图相位与路径比较](ch07-chiral-three-generations.md)
@@ -196,6 +218,12 @@ $$
 
 沿用上面的固定双弧门，对放行的零点等权平均。在前 4096 个截止点中，四个条件窗口同时成立的恰为第 **1754 至 1757** 枚，四者共用已经放行的 45 枚。三个模 $ub,cb,us$ 的均方根约为 0.00373227394778、0.04182968774597、0.22500831085831，带符号 CP 均值约为 0.0000307937521658。第 1758 枚通过后至少一项越界。在所有随机门中，截止第 164、1754 枚时的通过率上确界分别约为 0.9385110435%、2.6005666706%。固定门从哪个高度起使其后每个前缀都入窗，仍开放。[原矩阵、正零点与两个有限最优值的区间复算](https://github.com/the-omega-institute/trureturing-experiments/blob/f2f1c441710aed3ac3166f6b7d56c4594db2ba66/experiments/ch39-omega-research/replay/ch39-finite-zero-flavor.md)
 
+`MODEL` 在按解析重数计的前 $m$ 个正零点纵标中均匀抽取一个，在全部 1689 次曝光中保持它固定。给定此纵标，每次曝光独立地从六个三角形中均匀选一个。令 $\theta_d=\arccos(1-d/(2\cdot867))$、$\phi_j=(\theta_{724}-\theta_{804})\gamma_j$、$C=816/\sqrt{667443}$，则相长概率为 $p_j=(1+C\cos\phi_j)/2$。只接受恰有 1679 次相长、10 次相消的记录。在正 Yukawa 分支 $s=\exp(i\arccos(C\cos\phi_j)/3)$ 上，各纵标的条件权重正比于 $p_j^{1679}(1-p_j)^{10}$。[六三角形探测器](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-six-triangle-count)
+
+`CERT` 对此先验和计数规则，首次使四项读数均落入开窗口的前缀长度为 $m=5330$。三个跃迁模 $|V_{ub}|,|V_{cb}|,|V_{us}|$ 的均方根分别约为 $0.0037329152751$、$0.04182963867716$ 和 $0.2250080596450$，有符号 $J$ 的均值约为 $0.00003079234601053559$，接受概率约为 $0.00254386465778281$。 [极限计数分布](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259) · [连续零点区间与有限前缀复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306185354)
+
+`CERT` 加入下一个零点后，有符号 CP 均值降至约 $0.00003078075982635258$，低于 $0.00003079$。前缀从 $5336$ 至 $5450$ 再次全部通过。取 $5451$ 时，上夸克跃迁模的均方根约为 $0.0037338505631$，超过 $0.003733$。逐一核验至 $5472$ 的全部前缀，恰有 $116$ 个长度满足四窗。由此可见，即使计数规则固定，加入更多真实零点也能让同一读数进入窗口后再次离开。[有限前缀的越界位置](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306185354)
+
 ### 分别读取两只壳钟的余弦 {#ou-separate-cosine-flavor}
 
 设 $a,b$ 服从壳钟的极限 Haar 律，只允许使用 $\cos a,\cos b$。这时四窗相对熵的下确界为单味相位值的两倍，介于 9.7327711374 和 9.7327712274 比特之间。制备前 $x=b-a$ 与 $y=b+a$ 各自均匀且独立。反射 $a$ 会交换两者，而可见余弦不变，故选后两个边缘相同。联合熵代价至少等于两边缘之和。反向对任一可行的单角偶密度 $f$，取 $f(b-a)f(b+a)$，只需原来两个余弦便可实施，且代价恰为两倍。将单角密度与其反射平均保持四窗。通过率上确界介于 0.086072459% 与 0.086084490% 之间，上界受二维仿射分数约束，下界由具体的对称门给出。六张三角面的实部迹平均直接给出 $816\cos(b-a)/\sqrt{667443}$，据此可以实施单味相位制备。
@@ -238,7 +266,7 @@ $$
 
 从实际正零点的逆平方律抽样，固定任意有限个径向读数 $N$。在每个充分大的尺度 $A$，都可使前 $N$ 个读数精确匹配参考值，四个味均值严格入窗，并使试验接受率至少为 $c_N\log(A)/A$，其中 $c_N>0$。仅要求首个时刻时，最大接受率已渐近等于 $0.4783221172553225\log(A)/A$。在 $A=1000$ 仅匹配第一项时，最优接受率约为 $0.433\%$。
 
-在三零点味制备的三个相位附近取小弧，与有限个参考半径附近的区间逐一配对。在 RH 下，由固定频率 Landau 求和可知每个格子的先验质量都与 $\log(A)/A$ 同阶。径向读数矩阵可逆，允许微调各格概率，精确恢复全部 $N$ 个时刻。若可对第一径向亏量作条件独立二元采样并按标定的实概率接受，有限次观测也可实现这一构造。若 $A$ 与 $N$ 同时趋于无穷，即使去掉味约束，精确匹配的接受率也必为 $o(\log(A)/A)$。在正半径处，若能在这个量级保留正比例，极限分布就会受连续密度支配，而匹配所有整数时刻要求带原子的参考律。[阈值、有限矩构造与极限测度](https://github.com/the-omega-institute/trureturing-experiments/blob/163e3161a5c17e774d6f743e5dd82fef670fe641/experiments/ch39-omega-research/replay/ch39-clock-selection-throughput.md)
+在三零点味制备的三个相位附近取小弧，与有限个参考半径附近的区间逐一配对。由冻结的经典黎曼猜想定理，固定频率的兰道求和可直接用于临界线上的零点相位。由此可知每个格子的先验质量都与 $\log(A)/A$ 同阶。径向读数矩阵可逆，允许微调各格概率，精确恢复全部 $N$ 个时刻。若可对第一径向亏量作条件独立二元采样并按标定的实概率接受，有限次观测也可实现这一构造。若 $A$ 与 $N$ 同时趋于无穷，即使去掉味约束，精确匹配的接受率也必为 $o(\log(A)/A)$。在正半径处，若能在这个量级保留正比例，极限分布就会受连续密度支配，而匹配所有整数时刻要求带原子的参考律。[经典黎曼猜想的冻结定理](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh) · [阈值、有限矩构造与极限测度](https://github.com/the-omega-institute/trureturing-experiments/blob/163e3161a5c17e774d6f743e5dd82fef670fe641/experiments/ch39-omega-research/replay/ch39-clock-selection-throughput.md)
 
 ### 通过径向二元探测精确匹配两个时刻 {#ou-two-times-radial-binary-depth}
 
@@ -256,11 +284,36 @@ $$
 
 接续阅读[复算脚本与证书索引](appendix-a.md#sec-ou-appa-script-index)。
 
+- <a id="sec-ou-appa-shell-flux-current-shell"></a>[十九站高斯壳的键流与通量反演](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-flux-current)
+- <a id="sec-ou-appa-shell-site-cumulants-shell"></a>[逐站四次耦合的连通四阶读数](appendix-a-gaussian-shell-bond-currents.md#shell-sec-ou-appa-shell-site-cumulants)。四次响应的一致下界适用于该图上正定的无权磁拉普拉斯与有限正逆温。
+
 ### 零点平方倒数权重下的四个味窗口 {#ou-ch12-residue-native-count}
+
+`MODEL` 每次试验按 $\gamma^{-2}/S_2$ 抽取一个隐藏的正零点纵标 $\gamma$，其中 $S_2=\sum_{\gamma>0}\gamma^{-2}$ 按解析重数求和。取经过标定的正参考 Yukawa 分支，试验内保持纵标固定。给定纵标，六三角形干涉仪的各次曝光条件独立，使用同一相长概率 $p=(1+C\cos(\omega\gamma))/2$，其中 $C=816/\sqrt{667443}$，$\omega=|\theta_{804}-\theta_{724}|$。判定规则可读取二元输出，可以提前停止，也可以使用私有随机种子。该种子独立于隐藏纵标与本次试验全部探测噪声组成的联合随机变量。规则须以正概率接受，使四个条件总体读数落入各自的开窗口。成本按最坏情形的曝光数计算。[探测器](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-six-triangle-count) · [标定](appendix-a-native-ckm-clock-harmonics.md) · [四个窗口](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [参考矩阵](https://github.com/the-omega-institute/trureturing-experiments/blob/2201c6b5f9c638c56db63f800798f21681002f3b/experiments/ch39-omega-research/replay/ch39-chiral-neutral-flavor-phase.py)
+
+`CERT` 在这一平方倒数先验下，根据完整二元原生输出序列随机决定是否接受时，达到四窗所需的最小最大测量次数为 $3008$。取此长度，相消输出为 $18$ 次时一律接受，为 $17$ 次时以概率 $84124/1000000$ 接受，其余计数均拒绝。上、粲、奇异夸克跃迁模的均方根分别位于 $(0.00373298790,0.00373299158)$、$(0.04182962835,0.04182963761)$ 和 $(0.22500800578,0.22500805551)$，有符号 CP 均值位于 $(0.00003079011729,0.00003079016388)$。四个开窗口均满足，总接受概率介于 $0.00025849994$ 与 $0.00025850023$ 之间。决策只能观察同一个零点纵坐标产生的二元输出，可以使用独立随机数。[有理接受概率与区间复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306919135)
+
+`ARGUED / CERT` 要排除 $3007$ 次测量，把较短或提前停止的规则补齐，忽略补入的观测即可。给定共同相位后，相消次数同为 $k$ 的所有输出序列具有相同似然。因此，在已接受的试验上，每个随机决策都给出各个精确计数后验的凸组合。令 $U=|V_{ub}|^2$，取 $g=J-0.00003079-1.40945(U-0.003733^2)$。任何成功后验都须使 $g$ 的均值为正。对 $0\le k<50$，用 $276$ 个素数幂余弦矩配合单独计算的前 $4096$ 个正零点作积分，给出均值 $g<-1.16139\times10^{-10}$。凡 $g\ge0$ 之处，相位余弦都大于 $0.98$。当 $k=50$ 时，单个零点 $\gamma_{91}$ 的负贡献绝对值超过全部正贡献上界的 $1089$ 倍，其相位余弦低于 $0.98$。增加 $k$ 会使似然乘以 $(1-p)/p$，该因子随相位余弦递减，从而加强同一原子的支配。因此全部 $3007$ 次测量的后验都有负的 $g$ 均值。[全体规则的排除与达到下界的规则](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306919135) · [区间证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4450f91f1f949c0f635f08ae3ef1dc2f1037a1bb/experiments/ch39-omega-research/replay/native-binary-decisions/shell_triangle_residue_bernstein.py)
+
+`ARGUED / CERT` 利用输出的计数与顺序也能达到这一长度。出现 $18$ 次相消时全部接受。出现 $17$ 次时，若首次相消晚于第 $407$ 个位置，或首次相消恰在第 $407$ 个位置且第二次晚于第 $526$ 个位置，就予以接受。拒绝其余所有观测词。相消 $17$ 次的序列中，被接受的比例为 $(\binom{2601}{17}+\binom{2482}{16})/\binom{3008}{17}$，即 $0.084124618840121088\ldots$。四项标定读数均在窗内，其中有符号 CP 位于 $(0.00003079011643,0.00003079016301)$。由 $3007$ 次测量的排除结果，确定性决策具有相同的最短长度。[顺序规则与四个区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7307029384) · [确定性规则证书](https://github.com/the-omega-institute/trureturing-experiments/blob/4450f91f1f949c0f635f08ae3ef1dc2f1037a1bb/experiments/ch39-omega-research/replay/native-binary-decisions/shell_triangle_residue_deterministic.py)
+
+`OPEN` 计算以探测器、标定及接受规则为给定条件。从共同作用量推出这些选择仍是开放问题。
 
 以概率 $\gamma^{-2}/S_2$ 抽取共同正零点纵坐标，其中 $S_2=\sum_{\gamma>0}\gamma^{-2}$ 按重数求和。在这个纵坐标上独立测量原生六三角形干涉仪 $1689$ 次，只接受恰有十次相消输出的试验。在标定的正 Yukawa 分支上，这一规则在均匀相位极限中达到四窗。按零点平方倒数抽样时，粲、奇异夸克跃迁模的均方根仍在各自窗口内，分别位于 $(0.04183023655,0.04183023809)$ 与 $(0.22501109523,0.22501110304)$。上夸克跃迁模的均方根位于 $(0.00372507350,0.00372509358)$，有符号 CP 均值位于 $(0.00003036430260,0.00003036459936)$，分别低于下端点 $0.003731$ 与 $0.00003079$。接受概率介于 $0.00055880589$ 与 $0.00055880826$ 之间。[均匀相位下的原生计数器](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305946259) · [平方倒数权重的区间](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
 
 这四个读数可以用素数幂算出。取 $\omega=|\theta_{724}-\theta_{804}|$，使用临界线定理，在 Suzuki 公式中配对正负零点纵坐标，得到 $\mathbb E\cos(k\omega\gamma)=1-\Psi(k\omega)/(2S_2)$，其中 $S_2=\xi''(1/2)/(2\xi(1/2))$。对 $t\ge0$，$\Psi(t)$ 的素数幂项为 $-\sum_{n\le e^t}\Lambda(n)(t-\log n)/\sqrt n$，其余各项都是 $t$ 的显式函数。保留 $224$ 阶谐波只需计入不超过 $260813$ 的素数幂。计数权重与每个模平方近似式的乘积次数至多为 $1696$，精确的有限傅里叶求和可以给出余下三角级数的整体界。有符号 CP 读数的无限余项由解析带估计控制。壳层、接受计数和标定全部固定时，抽样规律的变化仍会改变可测读数。[Suzuki 定理 1.1 与式 (1.1)](https://doi.org/10.1112/jlms.12785) · [傅里叶与素数幂复算](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306459760)
+
+`MODEL` 沿用平方倒数先验和标定的正 Yukawa 分支。每轮固定同一正零点纵坐标 $\gamma$，给定该纵坐标后，原生六三角形探测器的各次测量相互独立，每次相长的概率为 $p=(1+C\cos(\omega\gamma))/2$，其中 $C=816/\sqrt{667443}$。每轮开始前掷一枚公平硬币，硬币独立于纵坐标与本轮全部探测噪声组成的联合随机变量，正面要求相长、相消输出个数为 $(3004,18)$，反面要求 $(3165,19)$。一轮至多测量 $3184$ 次。[原生六三角形探测器](ch03-s04-s10-spinor-clocks-and-native-gate-readouts.md#ou-native-six-triangle-count) · [四个基准窗口](ch08-flavor-boundaries-and-gates.md#sec-ou-ch08-covariant-spectral-flavor-nogo) · [参考标定](appendix-a-native-ckm-clock-harmonics.md)
+
+`CERT` 以试验被接受为条件，上、粲、奇异夸克跃迁模的总体均方根依次位于 $(0.00373235737,0.00373248467)$、$(0.04182917653,0.04183017638)$ 与 $(0.22500556451,0.22501094198)$，有符号 CP 的总体均值位于 $(0.00003080273365,0.00003080465260)$，四个读数均在各自窗口内。接受一轮的概率介于 $0.00022806709$ 与 $0.00022807352$ 之间。两种规则在接受总体中的权重正比于各自的二项接受概率。[公平硬币规则的 Arb 区间证书](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306662208)
+
+`CERT` 在同一模型下，至多测量 $4000$ 次的每一种单一指定计数都至少有一个读数越界。多一次相长或相消分别以 $p$ 或 $1-p$ 重新加权，使 $|V_{ub}|^2$ 的标定三次近似式的条件均值分别降低或升高，因为该近似式随 $x=\cos(\omega\gamma)$ 严格递减。将 $1.14\times10^{-16}$ 的一致误差计入均值的区间后，在 $(3974,26)$ 处的下界仍高于平方上限 $(0.003733)^2$，因而排除限额内至少 $26$ 次相消的所有组合。Arb 区间计算使用冻结定理 [@thm-ou-ch03-imported-rh] 提供的临界线结论。先由素数幂公式计算前 $256$ 个余弦矩，再扣除按重数计的前 $2048$ 个正零点纵坐标的贡献。余下正测度的总质量小于 $0.018823$，可用于约束更高阶余弦矩的绝对值。加回直接计算的前缀贡献，即可逐项核验其余计数。[有限排除与余量界](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306662208) · [标定三次式及其误差](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7305756341)
+
+`CERT` 试验前以不等概率选择两个指定计数，可以达到一般二值判定的最低预算 $3008$ 次曝光。以概率 $21031/271031$ 选择相长、相消计数 $(2991,17)$，以概率 $250000/271031$ 选择 $(2990,18)$。由二项式系数可知，其接受条件分布由另一种规则同样给出。在 $3008$ 次曝光中，恰有 $18$ 次相消时全部接受，恰有 $17$ 次相消时以概率 $84124/1000000$ 接受。四个读数和一般二值判定的下界见同一份证书。[二值判定的下界与接受似然](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7306919135)
+
+`CERT` 试验前用一枚公平硬币选择两个指定计数时，最坏情形所需的最少曝光次数为 $3022$。以相同概率选择做 $3021$ 或 $3022$ 次曝光，两种情况都只接受恰有 $18$ 次相消的记录。三个条件均方根依次位于 $(0.00373281813,0.00373282545)$、$(0.04182962223,0.04182966939)$ 和 $(0.22500796942,0.22500822321)$，有符号 $J$ 的条件均值位于 $(0.00003079357651,0.00003079368208)$，试验接受概率位于 $(0.00023651270,0.00023651298)$。
+
+`ARGUED / CERT` 对有符号观测量 $F$，记 $B_{n,k}(F)=\binom nk\,\mathbb E[p^{n-k}(1-p)^kF]$。公平预选使两种设置的未归一化读数以相同系数相加。令 $U=|V_{ub}|^2$。若四窗均满足，则 $U-u_-$、$u_+-U$、$J-j_-$、$j_+-J$ 的两项读数和都严格为正，其中 $u$ 的两个端点约束上夸克跃迁模的平方，$j$ 的两个端点约束有符号 CP。因此至少一项对 $g=J-j_-+1.40945(u_+-U)$ 的读数为正。用有向区间包住 $n=3021$ 的全部读数。对较短记录，相邻两行给出 $B_{n,k}=((n+1-k)B_{n+1,k}+(k+1)B_{n+1,k+1})/(n+1)$，递推中对整数向上取整保持上界。只有 $k=18$ 且 $3008\le n\le3021$ 的十四种设置保有正的 $g$ 上界。把它们与长度至多 $3021$ 的全部 $4{,}567{,}753$ 种设置配对，每对都至少在上述四个有符号余量之一被排除。 [有限排除与达到下界的计数对](https://github.com/the-omega-institute/trureturing-experiments/blob/44bc2e69a813948b430d4201e1b474a0af7c49d3/experiments/ch39-omega-research/replay/native-binary-decisions/shell_triangle_fair_budget.py)
 
 ## 局部质量下的静态及全频交换 {#sec-ou-appa-local-mass-exchange}
 
