@@ -1,4 +1,4 @@
-# 谱分级与辅助流探针
+# 9.4 谱分级与辅助流探针
 
 ## 9.4.1 谱分级与站点超荷的 $1801$ 维冲突
 
@@ -95,14 +95,14 @@ $$
 
 在精确锁定 $\operatorname{Re}\mathbb E[J^3b^2]=d_2$ 时，非零谱的相位只能落在三个三次单位根上。四对读数于是约束每根的质量。例如，取 $(d_1,d_2,d_3,d_4)=(1/4,1/8,5/64,7/128)$ 及 $c_n=3d_n/8$。此时 $J=1$ 的质量至少为 $7/18$，已超过三根等重所允许的 $1/3$。即使调节零谱相位使第四谐波消失，转过三分之一圈仍会产生至少 $1/3$ 的总变差距离。[原子构造、取等情形及第八和第十二谐波的可行圆盘](appendix-a-core-replay-certificates.md#sec-ou-appa-baryon-moment-certificate)
 
-另作一种共用抽样标定（MODEL）。令 $b=r^4$ 的边缘为四元数哈尔保真度律 $\beta$，取 $J=e^{is\Gamma}$。采用[经典 RH](https://github.com/the-omega-institute/trureturing/blob/d70dc5b9fd7d224ebfee30caccf650aeb847790e/D5/S3/Zeros/GRH.lean)，按重数和权重 $h_T(t)=w((t-T)/H)+w((t+T)/H)$ 抽取带符号零点纵标，其中 $w$ 非零、非负、偶且为 Schwartz 函数，傅里叶变换 $\widehat w(u)=\int w(y)e^{-iuy}dy$ 有紧支撑。取 $H=\sqrt T$、$L=\log(T/(2\pi))$、$\ell=\log2$，假定矩形滞后可校到 $4s=\ell$。由 $\widehat h_T(u)=2H\cos(Tu)\widehat w(Hu)$，Guinand–Weil 显式公式给出
+另作一种共用抽样标定（MODEL）。令 $b=r^4$ 的边缘为四元数哈尔保真度律 $\beta$，取 $J=e^{is\Gamma}$。用[临界线定理](https://github.com/the-omega-institute/trureturing/blob/d70dc5b9fd7d224ebfee30caccf650aeb847790e/D5/S3/Zeros/GRH.lean)给出的全谱，按重数和权重 $h_T(t)=w((t-T)/H)+w((t+T)/H)$ 抽取带符号零点纵标，其中 $w$ 非零、非负、偶且为 Schwartz 函数，傅里叶变换 $\widehat w(u)=\int w(y)e^{-iuy}dy$ 有紧支撑。取 $H=\sqrt T$、$L=\log(T/(2\pi))$、$\ell=\log2$，假定矩形滞后可校到 $4s=\ell$。由 $\widehat h_T(u)=2H\cos(Tu)\widehat w(Hu)$，Guinand–Weil 显式公式给出
 
 $$
 D_T=\sum_\gamma h_T(\gamma)=\frac{H\widehat w(0)}{\pi}[L+O_w(T^{-1})],\qquad
 \frac{\sum_\gamma h_T(\gamma)\cos(k\ell\gamma)}{D_T}=-\frac{\ell}{2^{k/2}L}+O_w(T^{-1}L^{-2}),\quad k=1,2.
 $$
 
-分母的 Gamma 项由偶窗消去一阶变化，分子的两个移频频带恰好采集素数幂 $2^k$，振荡 Gamma 项由反复分部积分控制。极点项比任意负幂衰减得更快。因此 $X=\operatorname{Re}J^4$ 的均值为 $m=-\ell/(\sqrt2L)+O_w(T^{-1}L^{-2})$，方差为 $v=\mathbb E X^2-m^2=1/2+O_w(L^{-1})$。RH 为这里的正权抽样提供实纵标。[矩形素数扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
+分母的 Gamma 项由偶窗消去一阶变化，分子的两个移频频带恰好采集素数幂 $2^k$，振荡 Gamma 项由反复分部积分控制。极点项比任意负幂衰减得更快。因此 $X=\operatorname{Re}J^4$ 的均值为 $m=-\ell/(\sqrt2L)+O_w(T^{-1}L^{-2})$，方差为 $v=\mathbb E X^2-m^2=1/2+O_w(L^{-1})$。由临界线定理，这一正权抽样可用带符号纵标表示完整零点谱。[矩形素数扫描](ch03-s04-s07-clocked-rectangles-and-observer-readouts.md#clock-ou-native-rectangle-prime-slopes)
 
 在此模型中可以计算偏离独立抽样的最小幅度（ARGUED）。由《OMEGA 数学》[§11.2 的阶乘矩](https://github.com/the-omega-institute/trureturing-books/blob/02a156f42a55c38678fba42b0afa910f89271575/books/omega-math/zh/ch11-pi-free-haar-integration.md#L71)，$\mathbb E_\beta b^k=(2k)!/(4^kk!(k+1)!)$。令 $E_j(b)=U_{2j}(\sqrt b)$，其中 $U_j$ 是第二类切比雪夫多项式。写 $b=\cos^2\theta$，哈尔角密度在 $[0,\pi]$ 上为 $(2/\pi)\sin^2\theta$。代入 $E_j(b)=\sin((2j+1)\theta)/\sin\theta$，由正弦正交得到 $\mathbb E_\beta E_iE_j=\delta_{ij}$。由于 $E_j(0)=(-1)^j$，多项式 $K_N=\sum_{j=0}^N(-1)^jE_j$ 对次数不超过 $N$ 的多项式 $p$ 满足 $\mathbb E_\beta[K_Np]=p(0)$。将三角式求和得 $K_N(b)=U_N(1-2b)$，故 $S_N=K_N-1$ 的均值为零、平方范数为 $N$，且 $\|S_N\|_\infty\le N+2$。
 
@@ -145,6 +145,8 @@ $$
 **更紧的隐状态站数界（PROVED）。** 对异质条件乘积律，最坏情形的锐界为 $B(5)=5$、$B(6)=6$、$B(7)=7$ 与 $B(8)=8$，改进了上文的初步维数上界。取最小带荷见证中中性傅里叶读数复张成空间里的实值元，减去其最小值并用所得非负函数重加权隐状态；迭代可去掉 $m$ 个中性因子及至少 $m$ 个隐状态，并保留一个全带荷最小见证。至多六种隐状态的全带荷情形可用成对正交、三站与四站检验及共线零范向量的荷分次排除，七种与八种隐状态则由二维乘积空间与连续幂窗的 Vandermonde 分离排除。对任意 $r\ge5$，一般上界再降二至 $\lfloor(3r-1)/2\rfloor-2$。 [#3651](https://github.com/the-omega-institute/trureturing-books/issues/3651#issuecomment-7256604687)
 
 **任意隐状态数的异质见证（PROVED）。** 取 $r=n+1$ 个状态，权重为 $2^{-n}\binom nh$。带荷站点相对于 Haar 测度的条件密度为 $1+(-1)^h\cos\theta/2$，其余 $n$ 个中性站点各取 $1+h\cos(3\theta)/(2n)$。含 $k$ 个中性站点的带荷谐波所对应的隐状态求和正比于 $\sum_h(-1)^h\binom nh h^k$。当 $k<n$ 时该和为零，当 $k=n$ 时等于 $(-1)^n n!$。故 $B(r)\ge r$ 对 $r\ge2$ 成立。结合先前的上界，得到 $9\le B(9)\le11$ 与 $10\le B(10)\le12$。 [#3774](https://github.com/the-omega-institute/trureturing-books/issues/3774#issuecomment-7259476625)
+
+**收紧后的九态与十态预算界（PROVED）。** 九态与十态的支撑论证将异质隐状态界收紧为 $9\le B(9)\le10$ 与 $10\le B(10)\le11$。通过加权倾斜消去中性读数后，短带荷检验给出旋转不变支撑上的插值，或经由二维读数空间导出荷分解。$B(9)$ 与 $B(10)$ 的精确值仍待确定。 [#3882](https://github.com/the-omega-institute/trureturing-books/issues/3882#issuecomment-7340274440)
 
 如果给定隐状态后，各站都从同一个相位分布 $P$ 独立取样，所需站数还能直接用隐状态数 $r$ 控制。设混合律 $\Lambda$ 至多给 $r$ 个不同的 $P$ 分配正权重，且 $N\ge r$。只要一份完整的 $r$ 站边缘分布在共同三分之一转下不变，转动也保持各个条件分布及其权重组成的集合，因而任意阶的联合律都不变。这里每个 $P$ 可以是离散、连续或奇异分布。原初弧相位是否具有这种重复取样表示仍待推导。
 
