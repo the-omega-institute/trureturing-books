@@ -1,6 +1,6 @@
 # M.8 Complete error certificates for rational Nyman directions {#sec-appm-nyman-direction-certificates}
 
-[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. Here both enter one budget: recompute rational midpoints for eight, nine and ten functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Each construction starts at its first invertible cutoff; kernel positivity alone does not guarantee a small enough error.
+[Shared-kernel positivity](appendix-m-nyman-kernel-positivity.md) determines exact worst energies on finite error sets, but the actual direction also depends on the truncated Gram matrix. First put both into one budget: recompute rational midpoints for eight, nine and ten functions, use finitely many continuum kernel certificates for the smaller cutoffs, and control the entire infinite tail by an inverse sandwich. Each construction starts at its first invertible cutoff. The final eleven-function example exposes a different limit: the kernel remains positive, yet the enclosure allows the full direction quadratic to exceed one. The anchor error set must then be tightened; refining the Gram tail alone is insufficient.
 
 All new calculations here are **manual derivations, not separately checked by Lean**. Retain $P_k=1+x+\cdots+x^{k-1}$, $R_k=\sum_{j=1}^{k-1}(j/k)x^{j-1}$, $S_7=P_3P_4P_5(1-x+x^2)P_7$, and the logarithmic kernel $K(x)=(\int_0^1x^s\,ds-x)/(1-x)$, with endpoint values $K(0)=0$ and $K(1)=1/2$. The seven-function reciprocal products $H_7^\pm$ retain their explicit factor definitions from the preceding section. Each new denominator factor is added below while both midpoint and width are recomputed.
 
@@ -516,3 +516,148 @@ $$
 $$
 
 One omitted cell repairs the failing sufficient budget without changing the midpoint or asserting positivity of every later kernel. The eight-, nine- and ten-function target directions differ, so their constants do not form a monotone improvement of one error and supply no sequence tending to zero as the function count grows. This remains a manual direction-error certificate in a fixed ten-function space; it proves neither Nyman density nor zero simplicity and does not give an independent RH route.
+
+## M.8.4 Eleven functions: an enclosure obstruction despite a positive kernel {#sec-appm-nyman-k11-enclosure-obstruction}
+
+**Distinguish the actual error from errors allowed by the enclosure (manual derivation, not formalized).** In the ten-function example, retaining one omitted cell repaired the sufficient budget. The following obstruction is different: a specified eleven-function enclosure contains an endpoint that fails the target even with the full infinite Gram matrix. This endpoint is merely a vector in a relaxed set; it does not establish that the actual Nyman direction error exceeds one.
+
+Retain the fractional-part functions $\rho_k(t)=\{1/(kt)\}$ and, in this subsection, set
+
+$$
+\begin{aligned}
+Tc&=\sum_{k=1}^{11}c_k\rho_k,&
+a&=(1,1/2,\ldots,1/11)^{\top},&
+Z_0&=[e_k-e_1/k]_{k=2}^{11},\\
+v_j&=((j\bmod k)/k)_{k=2}^{11},&
+A_M&=\sum_{j=1}^{M-1}\frac{v_jv_j^{\top}}{j(j+1)},&
+A&=\sum_{j=1}^{\infty}\frac{v_jv_j^{\top}}{j(j+1)},\\
+\mathsf J_M&=A_M^{-1},&
+q&=Z_0^{\top}H_0e_1,&
+B&=\sum_{k=2}^{11}\left(\frac{k-1}{k}\right)^2
+ =\frac{1001726801}{153679680}.
+\end{aligned}
+$$
+
+Here $H_0=[\int_0^1\rho_k\rho_l\,dt]_{k,l=1}^{11}$. The functions $TZ_0$ equal $v_j$ on each open cell $1/(j+1)<t<1/j$ and vanish for $t>1$; cell endpoints do not affect the integrals. The vectors $v_1,\ldots,v_{10}$ are independent: if $\sum_{j=1}^{10}c_jv_j=0$, coordinate $k=11$ gives $\sum_jjc_j=0$, so the other coordinates give $\sum_j\lfloor j/k\rfloor c_j=0$. Descending from $k=10$ to $2$ successively forces $c_{10}=\cdots=c_2=0$, and then $c_1=0$. Thus $M=11$ is the first invertible cutoff and $A$ is also strictly positive definite. Cauchy--Schwarz and telescoping yield
+
+$$
+0\preceq A-A_N\preceq\frac BN I\qquad(N\ge11).
+$$
+
+**Fix the enclosure being tested.** Define the positive factors
+
+$$
+\begin{aligned}
+C&=1-x+x^2,&F_8&=1+x^4,&F_9&=1+x^3+x^6,\\
+F_{10}&=1-x+x^2-x^3+x^4,&
+S_{11}&=P_3P_4P_5CP_7F_8F_9F_{10}P_{11},\\
+Q_k&=R_kS_{11}/P_k\quad(2\le k\le11),&
+g&=P_{27720}/S_{11}.
+\end{aligned}
+$$
+
+All quotients are polynomials. Indeed, $S_{11}=\prod_{d=2}^{11}\Phi_d$, each $d$ divides $27720$, and $P_k=\prod_{d\mid k,\ d>1}\Phi_d$. Thus $S_{11}$ has degree $41$, every $Q_k$ has degree $40$, and the period factorization and anchor are
+
+$$
+\sum_{j=1}^{27720}v_jx^{j-1}=gQ,\qquad
+q=\int_0^1\frac{QK}{S_{11}}\,dx.
+$$
+
+The second identity uses the preceding positive Laplace representation and period cancellation. Write $F_{10}=1-z_{10}$, where $z_{10}=x(1-x)(1+x^2)\in[0,1/2]$; the other factors are visibly positive. Consequently every $Q_k$ is strictly positive on $[0,1]$.
+
+Specify each reciprocal bound so that the obstruction can be recomputed:
+
+$$
+\begin{aligned}
+z_p&=1-P_p/p,&h_p^-&=(1+z_p)/p,&
+h_p^+&=h_p^-+z_p^2\quad(p=3,4,5,7,11),\\
+z_C&=x(1-x),&h_C^-&=1+z_C,&
+h_C^+&=h_C^-+\tfrac43z_C^2,\\
+z_F&=1-F/c,&h_F^-&=(1+z_F)/c,&
+h_F^+&=h_F^-+z_F^2\quad((F,c)=(F_8,2),(F_9,3)),\\
+h_{10}^-&=1+z_{10},&&&
+h_{10}^+&=h_{10}^-+2z_{10}^2.
+\end{aligned}
+$$
+
+For each factor $f=c(1-z)$, the identity $1/f-(1+z)/c=z^2/f$ proves these bounds: control the remainder with $P_p,F_8,F_9\ge1$, $C\ge3/4$, or $F_{10}\ge1/2$, respectively. Let $H^\pm$ be the products of the nine corresponding bounds. Then $0<H^-\le1/S_{11}\le H^+$. Define
+
+$$
+\begin{aligned}
+D&=(H^+-xH^-)/4,&m&=(H^++xH^-)/4,\\
+b&=\int_0^1DQ\,dx,&\widehat q&=\int_0^1mQ\,dx,\\
+\mathcal C&=\left\{\int_0^1DQ\xi\,dx:
+ \xi\text{ measurable},\ |\xi|\le1\text{ a.e.}\right\}.
+\end{aligned}
+$$
+
+The bounds $x/2\le K\le1/2$ place the true error $q-\widehat q$ in $\mathcal C$. Also $D>0$ on $[0,1)$ and $\pm b\in\mathcal C$. Both $D$ and $m$ have degree $82$; the twenty moment integrands have degree at most $122$. Integrating each monomial by $\int_0^1x^n\,dx=1/(n+1)$ therefore specifies all inputs as exact rational numbers.
+
+For the old coordinates $2\le k\le10$, the true integrands still satisfy $Q_k/S_{11}=R_k/P_k$. Multiplying separate reciprocal lower and upper bounds does not preserve this cancellation: adding $P_{11}$ changes the midpoint and width even though the first nine true anchor coordinates remain unchanged. This is precisely where extrapolation from the ten-function certificate fails.
+
+**The kernel stays strictly positive, but its worst energy is too large.** Write $Q=U(1,x,\ldots,x^{40})^{\top}$ and set
+
+$$
+\begin{aligned}
+\beta_i(x)&=\binom{40}{i}x^i(1-x)^{40-i},&
+\mathcal R_{ki}&=
+\begin{cases}\binom{i}{k}/\binom{40}{k},&k\le i,\\0,&k>i,\end{cases}\\
+Z&=U\mathcal R,&H_{11}&=Z^{\top}\mathsf J_{11}Z,&
+\min_{i,j}(H_{11})_{ij}&=2.
+\end{aligned}
+$$
+
+The last equality is finite rational matrix multiplication. Since $Q=Z\beta$ and $\sum_i\beta_i=1$, it proves $Q(x)^{\top}\mathsf J_{11}Q(y)\ge2$ throughout the square. Fubini gives
+
+$$
+\begin{aligned}
+E_{11}-e^{\top}\mathsf J_{11}e
+&=\int_0^1\!\int_0^1D(x)D(y)
+ Q(x)^{\top}\mathsf J_{11}Q(y)[1-\xi(x)\xi(y)]\,dx\,dy\ge0,\\
+E_{11}&:=b^{\top}\mathsf J_{11}b
+ =\max_{e\in\mathcal C}e^{\top}\mathsf J_{11}e,\\
+\frac{108337}{100000}&<E_{11}<\frac{108338}{100000}.
+\end{aligned}
+$$
+
+The strict kernel lower bound also forces equality only when $\xi$ has one constant sign almost everywhere for $D(x)\,dx$, so the maximizing vectors are exactly $\pm b$. Adding any nonnegative tail allowance cannot lower $E_{11}>1$ below one. By itself, however, this only rejects a sufficient budget.
+
+**An endpoint lower bound for the full direction quadratic.** For any rational midpoint put $y_M=\mathsf J_M\widehat q$ and $r_M=e_1-Z_0y_M$. Synthesized directions satisfying $a^{\top}c=1$ share the tail $1/t$ for $t>1$. Strict convexity and stationarity give the minimum direction
+
+$$
+w_*=T(e_1-Z_0A^{-1}q).
+$$
+
+The direction difference vanishes on the tail. Expanding its squared norm yields
+
+$$
+\begin{aligned}
+\lVert Tr_M-w_*\rVert_2^2&=\mathcal F_M(q-\widehat q),\\
+\mathcal F_M(e)&=(\widehat q+e)^{\top}A^{-1}(\widehat q+e)
+ -2y_M^{\top}(\widehat q+e)+y_M^{\top}Ay_M.
+\end{aligned}
+$$
+
+The quadratic $\mathcal F_M$ has an algebraic definition for any vector $e$; only its value at the true $e=q-\widehat q$ is identified here with the actual direction error. Now fix $M=11$, take the allowed endpoint $e=-b$, and set
+
+$$
+\begin{aligned}
+u&=\widehat q-b=\int_0^1xH^-Q/2\,dx,&y&=\mathsf J_{11}\widehat q,\\
+U_{256}&=A_{256}+(B/256)I,&L_{256}&=U_{256}^{-1}.
+\end{aligned}
+$$
+
+From $A_{256}\preceq A\preceq U_{256}$ follows $L_{256}\preceq A^{-1}$. Hence
+
+$$
+\begin{aligned}
+\mathcal F_{11}(-b)
+&\ge u^{\top}L_{256}u-2y^{\top}u+y^{\top}A_{256}y
+ =:\ell_{\mathrm{rob}},\\
+\frac{130312}{100000}&<\ell_{\mathrm{rob}}<\frac{130313}{100000}.
+\end{aligned}
+$$
+
+These strict comparisons use only the specified rational polynomial integrals, finite Gram sums and positive definite linear solves. Alternatively, take the rational variational witness $z=L_{256}u$: the inequalities $u^{\top}A^{-1}u\ge2z^{\top}u-z^{\top}Az\ge u^{\top}L_{256}u$ give the same lower bound without numerically inverting the infinite matrix. Two exact algorithms, power-basis integration with direct inversion and rational Newton integration with positive LDL decomposition, give the same twenty moments, Bernstein minimum, $E_{11}$ and $\ell_{\mathrm{rob}}$. These are two recomputation methods, not independent review or Lean verification.
+
+Therefore $\sup_{e\in\mathcal C}\mathcal F_{11}(e)>1.30312>1$. This disproves a direction budget below one throughout this specified enclosure; adding any number of exact Gram cells cannot make that universal statement true. The allowed anchor set must change, for example through tighter reciprocal bounds or by retaining more logarithmic-kernel correlations. The endpoint $u$ has not been identified with the true $q$; this argument leaves undetermined whether the actual value $\mathcal F_{11}(q-\widehat q)$ is below one. This local obstruction does not refute Nyman density or decide zero simplicity or an independent RH proof.
