@@ -138,6 +138,10 @@ blocking and stopping preserve this pathwise bound when the observation is fixed
 The [complete finite-range proof and native instantiation](appendix-a-actual-body-transport.md#ou-boundary-native-endpoint-limit)
 give the exact sampling hypotheses, signed acute guard, and scope for body registration and interpolation.
 
+Can an observer start a tick anywhere while timing one continuous pointer? Take the positive zeros with indices $1,2,6,7,11$ and their prime-two phases $z_j$ with weights satisfying $E z=E z^2=0$. Each tick waits with probability one half and otherwise takes the phase difference of two independent draws. Write $U_t$ for the circle-valued pointer, $T$ for the tick length, and $R_t=U_{t+T}\bar U_t$ for the increment over a sliding tick. Suppose every starting time gives the same phase-difference law, whose support $D$ contains only twenty-one points. With probability one, the increments $R_t$ at all rational starting times belong to $D$. A continuous visible pointer then has continuous sliding increments, which must keep one random value $A$ along the entire time axis.
+
+The first harmonic over two ticks is now $E A^2=1/2$. Repeating the whole tick independently gives $(E A)^2=1/4$. When readings are taken only at a predetermined clock edge, one may move at constant speed along a fresh, independently sampled short arc in each interval and reproduce the independent ticks exactly. Moving the starting time uniformly across a tick usually makes the window straddle two arcs with different angular velocities. For the actual five station weights, the sliding increment lies outside $D$ with probability about $0.610721$. Even on the same circle, retaining the position of the clock edge changes the predicted reading. [Five-station law, sliding time window, and speed-limited error bound](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7334353954) For the two Taiji travel times, the [distributional comparison of arc clocks](appendix-a-arc-body-taiji-subarc-clocks.md#ou-taiji-six-station-transport) gives the least mean angular error for constant-speed pointers and the six-station increment law.
+
 **The quotient transition of the boundary observation.** The [complete registration-fiber proof](appendix-a-actual-body-transport.md#ou-boundary-native-observation) shows that for every strictly positive acute weight and finite $n\ge1$, this full rational kernel $P^n$ fails strong lumpability and the boundary observation of the specified full-support stationary law is non-Markov. The same proof retains the lumpable twelve-Hurwitz-ray exception and the almost-everywhere Markov factor for the real Haar preparation. With addresses and the actual acute raw clocks retained, the coarsest refinement is projective equality, by the complete [guarded return tomography argument](ch03-s04-s05-integer-squares-and-spinor-reconstruction.md#ou-guarded-addressed-state).
 
 <a id="ou-raw-duration-coarsening-detail"></a>
@@ -244,7 +248,7 @@ These conclusions assume exact relative weights $w$, known $\kappa$, and exact r
 
 ### Orbit return relaxation under the full Poisson mark law {#ou-native-poisson-return-relaxation}
 
-`ARGUED` Can the native source state approach uniformity at instruction epochs while its path retains memory of a hidden zero mark that is never redrawn? It can. Fix one complete finite signed orbit or complete ray orbit $O$, of size $d$, retaining all 64 addresses, the strict guard and address multiplicities. We derive the exact slow leading term of epoch returns, the Abel return term for the same source-holding clock, and a nonzero long-time averaged covariance of a bounded jump reading. Every result is conditioned on this fixed orbit; no limit is exchanged across different orbits.
+`ARGUED` Can the native source state approach uniformity at instruction epochs while its path retains memory of a hidden zero mark that is never redrawn? It can. Fix one complete finite signed orbit or complete ray orbit $O$, of size $d$, retaining all 64 addresses, the strict guard and address multiplicities. We derive the exact slow leading term of epoch returns, the Abel return term for the same source-holding clock, and a nonzero long-time averaged covariance of a bounded jump reading; the [pointwise native-time proof](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law) gives the same slow leading term. Results in this section are conditioned on the fixed orbit. The [exact baselines, sufficient controls, and rate obstruction for the whole original geometric preparation](appendix-h-native-pointwise-return.md#ou-native-geometric-return-baselines) are proved separately, without exchanging orbit limits here.
 
 **The actual mark tail comes first.** Use the [full signed Poisson preparation](ch03-s04-poisson-preparations-and-clock-readouts.md), with fixed $a>0$ and $u\in\mathbb R$. If the positive ordinate $\lambda$ has multiplicity $m_\lambda$, its absolute-mark mass is
 
@@ -345,7 +349,7 @@ $$
 \end{aligned}
 $$
 
-These are leading terms for Abel time averages. The proof makes no Tauberian inference of a sharp pointwise decay rate.
+These are leading terms for Abel time averages. The [pointwise return law](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law) follows from a separate product estimate on the actual duration layers; the Abel proof below supplies no Tauberian inference.
 
 **The exact holding-time transform.** Let $Q_z(t)_{xy}$ be the one-step probability of reaching $y$ from $x$ with duration $t$, summing addresses separately. Each $Q_z(t)$ is symmetric with row sum $f_{O,z}(t)$. Set
 
@@ -401,7 +405,7 @@ $$
 \sim\frac{\tau_{\min}}{\bar m_O}q(T).
 $$
 
-The bound $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ controls the difference directly, with no spectral moment assumption. Bounded transition probabilities and $\sum\alpha_\lambda=1$ justify all exchanges of Laplace integrals and mark sums. If the top graph is connected, its uniform positive gap also gives $\mathcal A_\alpha(s)=O(s)$, again without a pointwise time-decay assertion.
+The bound $\sup_{\lambda>T}|m_{\kappa\lambda}-\tau_{\min}|\to0$ controls the difference directly, with no spectral moment assumption. Bounded transition probabilities and $\sum\alpha_\lambda=1$ justify all exchanges of Laplace integrals and mark sums. If the top graph is connected, its uniform positive gap also gives $\mathcal A_\alpha(s)=O(s)$; its pointwise exponential bound follows separately from the [stopped-product proof](appendix-h-native-pointwise-return.md#ou-native-pointwise-boundaries).
 
 ### Observable jump memory after source-state relaxation {#ou-native-window-memory}
 
@@ -426,7 +430,7 @@ $$
 
 For the second identity multiply the first limit by $J_h(0)$, apply bounded convergence, use the conditional mean $h/m_z$, and subtract the square of the unconditional mean. Neither pointwise mixing nor nonarithmetic holding times are required; the Cesaro covariance is not a pointwise limit. The original full multiple-mark law gives strict positivity on every nonconstant-duration orbit: differentiating the finite sum gives $m'_z=-\operatorname{Var}_z(\tau)<0$, and both choices of $\alpha$ retain every mark. Constant-duration exceptions, single-mark preparations and the boundary $\kappa=0$ have zero variance. In general the exact criterion is whether $m_{\kappa\lambda}$ is constant almost surely under the chosen $\alpha$.
 
-This is an explicit observation consequence of the [persistent posterior](#ou-native-persistent-posterior-detail) and [stationary path memory](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory): vanishing epoch return excess and Abel return averages do not erase the common mark from distant jump windows. The result concerns complete rays on a fixed orbit. Body registration can hide jumps, and different orbits have no shared positive duration floor. Source holding, positive $w$, gain $\kappa$, time preparation and physical clock calibration remain specified `MODEL` contracts. RH supplies the arithmetic spectral positions; it selects none of these dynamical contracts and does not establish physical unification.
+This is an explicit observation consequence of the [persistent posterior](#ou-native-persistent-posterior-detail) and [stationary path memory](appendix-a-actual-body-transport.md#ou-native-stationary-mark-memory): vanishing epoch and [pointwise native-time return excess](appendix-h-native-pointwise-return.md#ou-native-pointwise-return-law) do not erase the common mark from distant jump windows. The result concerns complete rays on a fixed orbit. Body registration can hide jumps, and different orbits have no shared positive duration floor. Source holding, positive $w$, gain $\kappa$, time preparation and physical clock calibration remain specified `MODEL` contracts. RH supplies the arithmetic spectral positions; it selects none of these dynamical contracts and does not establish physical unification.
 
 <a id="ou-native-censored-epoch-filter-detail"></a>
 
@@ -641,7 +645,7 @@ Approximate $h$ by these polynomials in that $L^2$ norm.
 Stationarity gives the same approximation error at every positive and reflected test time;
 Cauchy–Schwarz makes the finitely many reflection products converge.
 A sufficiently good finite-degree approximation retains a strictly negative pairing.
-No continuity of the jump paths is required.
+No continuity of the jump paths is required. On a fixed known complete orbit, the [uniform finite certificate](appendix-h-native-uniform-reflection-certificate.md#ou-native-uniform-certificate) extends this affine proof to prespecified times, coefficient, and geometric negative margin, with a lawful body polynomial, readout/timing errors, and independent whole-record confidence bounds. Arbitrary orbit mixtures retain the existence scope proved here.
 
 **An explicit negative value in the reversible exception.** On the rational-unit carrier the exception consists of twelve Hurwitz rays.
 Set $h_H(x)=1_{\{x=[1]\}}$, which vanishes on every other native orbit.

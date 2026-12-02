@@ -1,4 +1,4 @@
-# G.12.3 Waist Design Bounds and Transport Corrections
+# G.12.4 Waist Design Bounds and Transport Corrections
 
 The finite-scale bounds and latitude dependence extend the equal-time design in the parent chapter. [Equal travel time along intrinsic geodesics](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 

@@ -1,4 +1,4 @@
-# G.12.1 Equal-Time Tip Corners and Joint Readouts
+# G.12.2 Equal-Time Tip Corners and Joint Readouts
 
 Near a tip the normal and actual metrics scale differently. The constructions below build equal-time intrinsic routes in that regime and derive the transport and clock readings that distinguish them. [Regular-latitude analysis](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 

@@ -1,4 +1,4 @@
-# G.12.1 尖点的等时折点与联合读数
+# G.12.2 尖点的等时折点与联合读数
 
 靠近尖点时，法向度量和实际度量的缩放不同。以下构造该尺度下的内在等时路线，并推导区分路线的输运和时钟读数。 [正则纬度的分析](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 

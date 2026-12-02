@@ -1,4 +1,4 @@
-# G.12.3 腰部设计界与输运修正
+# G.12.4 腰部设计界与输运修正
 
 有限尺度界及纬度依赖接续上一章的等时设计。[内在测地线上的相等行进时间](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)
 

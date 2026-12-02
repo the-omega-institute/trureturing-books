@@ -1,4 +1,4 @@
-# G.12.2 Endpoint-Axis Classes and Trace Noise
+# G.12.3 Endpoint-Axis Classes and Trace Noise
 
 The experiments below concern which parts of intrinsic tip transport can be read in a common endpoint-axis frame. [Paired profiles with equal scalar reports](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-shape-ambiguity)
 

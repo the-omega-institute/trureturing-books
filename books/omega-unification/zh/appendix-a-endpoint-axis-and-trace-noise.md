@@ -1,4 +1,4 @@
-# G.12.2 端点轴等价类与迹噪声
+# G.12.3 端点轴等价类与迹噪声
 
 以下给出在共同端点轴标架下可读的实际尖点输运数据。 [标量报告相同的两组比例](appendix-a-tip-joint-clock-and-transport.md#ou-body-intrinsic-tip-shape-ambiguity)
 
