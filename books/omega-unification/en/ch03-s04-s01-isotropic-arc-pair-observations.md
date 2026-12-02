@@ -927,15 +927,7 @@ Indeed the difference of the $N$th powers equals the one-pair difference times $
 
 ## Delays on a Shared Zeta-Zero Clock {#ou-isotropic-shared-phase}
 
-`MODEL` A shared zeta-zero clock can register random bends that disappear from the limiting endpoint law. In the isotropic reset experiment choose $\cos^2 a=e^{-t/N}$, draw independent, identically distributed turn cosines with mean zero and variance $v>0$, and fix $t>0$. In units $K=1$ the two equal legs of each pair read $t/N$ together. For that same pair measure its actual endpoint cosine $X_j=e^{-t/N}+(1-e^{-t/N})Z_j$ and assign the direct arc between those endpoints the reading $-\log X_j$. This is defined for all sufficiently large $N$. The accumulated difference is $\delta_N=-\sum_j\log X_j-t$. Retain one independently sampled signed ordinate $\gamma$ from the four-center Poisson preparation across both records, and measure their mean phase deficit $L_N=\mathbb E(1-\cos(\gamma\delta_N))$.
-
-`ARGUED` The full signed clock law has $1-\Re F(x)\sim(A/2)|x|\log(1/|x|)$ at zero, where $A$ is the [Poisson short-delay coefficient](ch03-s04-poisson-preparations-and-clock-readouts.md#ou-poisson-delay-cusp). The turn fluctuations obey $\sqrt N\,\delta_N\Rightarrow\mathcal N(0,t^2v)$. Consequently
-
-$$
-L_N\sim\frac{At}{4}\sqrt{\frac{2v}{\pi}}\,\frac{\log N}{\sqrt N}.
-$$
-
-Indeed the leading random term in $\delta_N$ is $-(t/N)\sum_j Z_j$, with a uniform $O(1/N)$ remainder. The rescaled differences have bounded second moments, so their absolute first moments converge to $t\sqrt{2v/\pi}$. Substitution into the cusp gives the displayed coefficient. If the apparatus restricts the sampled ordinate to a fixed finite set, then $NL_N\to t^2v\,\mathbb E(\gamma^2)/2$. Thus the zero sampling and the choice to read out each pair's direct arc both affect the measured decay rate.
+[Delays on a shared zeta-zero clock](appendix-a-two-shape-tangent-clocks.md#ou-tangent-clock-shared-zero-delay).
 
 ## Fixed-Axis Hopf Observations {#ou-isotropic-fixed-hopf}
 
@@ -989,14 +981,4 @@ With an unknown preparation phase, whether a known gate preserves the clock equi
 
 ## Timing Correlated Turns {#ou-isotropic-correlated-turns}
 
-`ARGUED` Correlating turns from one pair to the next cannot cancel the **mean** excess of the direct-arc logarithmic clock if the average turn cosine is zero. Here $s=\cos^2 a>1/2$ with $a>0$, $k=(1-s)/s$, and $f(z)=-\log(1+kz)$. Choose a pair uniformly from the record and call its turn cosine $Z$. If $\mathbb E Z=0$ and $v=\mathbb E Z^2$, the mean clock excess per pair satisfies the sharp bounds
-
-$$
-\frac{v f(1)+f(-v)}{1+v}\ \le\ \frac{\mathbb E\delta_N}{N}\ \le\ \frac{v f(-1)+f(v)}{1+v}.
-$$
-
-The two bounds are attained by turn laws supported on $\{-v,1\}$ and $\{-1,v\}$, respectively, with the probabilities fixed by the zero mean. To obtain the lower bound, match a quadratic to $f$ and its derivative at $-v$ and to $f$ at $1$. The interpolation error has the sign of $f'''(z)(z+v)^2(z-1)$ with the third derivative evaluated at an intermediate point. It is nonnegative. Contact at $v$ and $-1$ gives the upper bound. Strict convexity of $f$ makes zero mean excess possible only if every pair turns exactly at a right angle almost surely. No independence between pairs is required here.
-
-`MODEL` Correlations do change the spectral signal. Take sufficiently large even $N$ at fixed $t>0$ and put $s=e^{-t/N}$, and prescribe opposite turn cosines $+z,-z$ in each consecutive pair of pairs, with $0<z\le1$. Their order may be chosen by a fair coin. Then $\delta_N=-(N/2)\log(1-k^2z^2)\sim t^2z^2/(2N)$ on every record. The short-delay expansion for the same shared four-center clock gives mean phase deficit asymptotic to $(At^2z^2/4)(\log N)/N$. The preceding independent-turn experiment can have exactly the same single-turn distribution and a different rate of decay.
-
-[Return to the constant-speed clock and parallel transport experiment.](appendix-a-two-shape-tangent-clocks.md#ou-shape-isotropic-speed-transport)
+[Timing correlated turns](appendix-a-two-shape-tangent-clocks.md#ou-tangent-clock-correlated-turn-delay).
