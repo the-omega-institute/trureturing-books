@@ -931,6 +931,17 @@ One can also optimize the preparation before the direction is known. For opposit
 
 For $\beta=\pi/2$ one has $\alpha=\pi/4$, giving single-use success $(2+\sqrt2)/4$. Keep the selected itinerary fixed over two calls. Coherently return the calibrated spin to its input frame and apply the same midpoint transport a second time. The successive rotations now turn by $\mp2\alpha$. The output Bloch vectors are the antipodal $h$ and $-h$, which a single final measurement distinguishes perfectly. The two calls share the route label and a reusable frame calibration.
 
+<a id="mirror-pole-tilted-spin-four-way-record"></a>
+
+**How does a [four-direction memory](#mirror-pole-circle-four-coherent-memory-copies) perform when spatial transport itself prepares the spin records?** `MODEL` Take $w=i$ and $h=(\cos\phi)j+(\sin\phi)k$. Compare four equally spaced, equiprobable azimuths with a second square rotated by $\theta$, where $(\cos\theta,\sin\theta)=(3/5,4/5)$. Each route preparation draws $\phi$ once. Prepare each spin with Bloch vector $w$, apply the same midpoint transport and calibrate against the direct frame. For $\alpha=\beta/2$, each output Bloch vector is $\cos\alpha\,w-\sin\alpha\,h$. In the $w$ eigenbasis the state can be written as $\cos(\alpha/2)|0\rangle-e^{i\phi}\sin(\alpha/2)|1\rangle$.
+
+`ARGUED` The four azimuths leave only matrix elements whose excitation counts differ by a multiple of four. Up to three spins give the same averaged state. With four spins only $|0000\rangle\langle1111|$ and its adjoint differ. Each coefficient difference has modulus $(\sin\alpha)^4|1-e^{4i\theta}|/16$. The optimal joint measurement of these four spins has equal-prior success
+$$
+P_4=\tfrac12+\frac{(\sin\alpha)^4|1-e^{4i\theta}|}{32}
+=\tfrac12+\tfrac3{50}\sin^4\alpha .
+$$
+For instance $\beta=\pi/2$ gives $103/200$. Changing the detour angle changes the transverse radius of the spin's Bloch circle and thus the contrast in this fourth-order reading. The rate applies to the specified $w$ inputs and shared direction draw.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

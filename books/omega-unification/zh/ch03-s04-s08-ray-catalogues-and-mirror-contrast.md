@@ -931,6 +931,17 @@ $$
 
 以 $\beta=\pi/2$ 为例，$\alpha=\pi/4$，单次最优正确率为 $(2+\sqrt2)/4$。若同一条行程的有向选择在两次调用间保持固定，把校准后的自旋相干送回原输入标架，再施加第二次相同的中途输运，即在 $(w,h)$ 中连续转过 $\mp2\alpha$。此时两个输出布洛赫向量是相反的 $h$ 和 $-h$，可由一次末端测量完全辨认。两次调用共用路径标号和可复用的标架校准。
 
+<a id="mirror-pole-tilted-spin-four-way-record"></a>
+
+**若把[四方向的相位记忆](#mirror-pole-circle-four-coherent-memory-copies)直接交给空间输运制备，四份读数的正确率会变多少？** `MODEL` 取 $w=i$ 和 $h=(\cos\phi)j+(\sin\phi)k$。仍比较四个等概率的方位角与整体转过 $\theta$ 的四个方位角，其中 $(\cos\theta,\sin\theta)=(3/5,4/5)$。每次路径制备只抽取一次 $\phi$。每颗自旋都从布洛赫向量 $w$ 出发，经同一中途输运并以直达标架校准。若 $\alpha=\beta/2$，则各自的输出布洛赫向量为 $\cos\alpha\,w-\sin\alpha\,h$。在 $w$ 本征基底中可写纯态 $\cos(\alpha/2)|0\rangle-e^{i\phi}\sin(\alpha/2)|1\rangle$。
+
+`ARGUED` 四向平均仍只留下激发数之差为四的倍数的矩阵元。三颗及以下自旋给出相同的平均态。四颗时，只有 $|0000\rangle\langle1111|$ 及其共轭项发生变化，每个差系数的模为 $(\sin\alpha)^4|1-e^{4i\theta}|/16$。允许联合读取这四颗自旋，等先验最优正确率为
+$$
+P_4=\tfrac12+\frac{(\sin\alpha)^4|1-e^{4i\theta}|}{32}
+=\tfrac12+\tfrac3{50}\sin^4\alpha .
+$$
+例如 $\beta=\pi/2$ 时得到 $103/200$。固定不同的行程绕角会改变自旋布洛赫圆的横向半径，从而改变这项四阶观测的对比度。这个正确率针对规定的 $w$ 向输入与共享方向抽样。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
