@@ -191,8 +191,7 @@ The absolute reporting error must be less than $\Delta_Q/2$ to guarantee classif
 
 **The prime window shifts the best direction away from the sine axis (manual derivation with interval checks).** Use the unit-area tent $T_d(u)=(d-|u|)_+/d^2$, full-spectrum normalization, and $c=gA_2/(2d^2MS)>0$ from the main text. In a neighborhood of $x=0$, the inner centers are between $L$ and $L+d$, so the sole prime term is affine. Put $J(k)=\int_{-1}^1(1-|v|)B(L+g(k+v))\cos(Yg(k+v))\,dv$. The second derivative of the tent places weights $1,-2,1$ divided by $d^2$ at $-d,0,d$. Since $s(0)=L+3g$ and $d=6g$, differentiating twice in $x$ contributes $g^2$ and gives
 $$
-\frac{R_\infty''(0)}{c}
-=\frac{2g}{A_2}\bigl[J(-3)-2J(3)+J(9)\bigr].
+\frac{R_\infty''(0)}{c} =\frac{2g}{A_2}\bigl[J(-3)-2J(3)+J(9)\bigr].
 $$
 Freezing the background $B$ at each center reduces the integral to $B(L+gk)\cos(Ygk)\operatorname{sinc}^2(Yg/2)$, where $\operatorname{sinc}(u)=\sin(u)/u$. The tent has first absolute moment $1/3$ and $|B'|<11/5$ on the three supports, so freezing changes each integral by at most $11g/15$. The three centered approximations lie in $[0.568,0.571]$, $[0.688,0.691]$, and $[-0.741,-0.737]$, respectively. Including the freezing errors still bounds the bracket above by $-1.46$. The earlier second-derivative tail bound, divided by $c$, is below $0.147$ at $Q=2^{20}$ and decreases thereafter. Using its explicit upper bound and a rational lower bound on $2g/A_2$ gives $R_Q''(0)<-0.003c$ for $Q\ge2^{20}$. Hence $\sqrt{1-x^2}R_Q'(x)$ has negative derivative at $x=0$. Increasing the projection angle $\phi$ slightly above $\pi/2$ gives $x=\cos\phi<0$ and improves the leading normalized minimum score gap in a narrow angle band. [Interval checks and spectral tail derivation](https://github.com/the-omega-institute/trureturing-books/issues/4069#issuecomment-7298673477)
 
@@ -455,8 +454,7 @@ $$
 so $q<q_b$. For every $1\le m\le5040$,
 
 $$
-J_q(m)-J_q(B_0)=J_{q_b}(m)-J_{q_b}(B_0)
- +(q_b-q)(\log m-\log B_0)<0.
+J_q(m)-J_q(B_0)=J_{q_b}(m)-J_{q_b}(B_0) +(q_b-q)(\log m-\log B_0)<0.
 $$
 
 Thus $N$ is the unique optimizer over **all positive integers**, including $m=1$. Optimality of the existing strict and maximal layer inventories identifies both with $N$. If a prime-layer marginal equalled $q$, the strict inventory would exclude that layer and the maximal inventory would include it, contradicting equality of their integers. All layer ties are therefore excluded. We have not applied the old failure selector, whose premise is the original $\mu\le0$.
@@ -472,8 +470,7 @@ The objective $J_q(m)$ is the sum of $(m_{p,k}-q)\log p$ over its occupied layer
 **4. Cutoff, support, and the wider curvature allowance.** Set $f(t)=\log(1+1/t)/\log t$. It is continuous and strictly decreasing for $t>1$ ([`ActualBalancedCutoff.firstLayerPrice_strictAnti`][ou-cutoff]). Clearly $f(H)<1/(H\log H)<q$. Using $\log(1+x)>2x/(2+x)$ gives
 
 $$
-f(H-1)>\frac1{(H-1/2)\log H}>
-\frac1{H\log H}+\frac1{2H^2\log H}>q.
+f(H-1)>\frac1{(H-1/2)\log H}> \frac1{H\log H}+\frac1{2H^2\log H}>q.
 $$
 
 The last step follows from $e^H>H^3/6$ and $12c\log H<H$, the latter following from $12c<1$ and $\log H<H$. Continuity and strict monotonicity give a unique $z\in(H-1,H)$ with $f(z)=q$. The first-layer marginal is $f(p)$, so the maximal inventory includes that layer exactly when $q\le f(p)$, equivalently $p\le z$. Thus $N$ has exactly the prime support $P(N)=\{p\text{ prime}:p\le\lfloor z\rfloor\}$. A prime $z$ would give a tie already excluded above.
@@ -515,8 +512,7 @@ $$
 The outer sums run over primes, and each inner sum converges absolutely since $p\ge2$. The identity retains every prime-power layer. The source's `prime_band_le_full_surplus` gives $D(z)S(z,N)\ge B(z)$, while the actual weighted zero estimate [`actual_weighted_tail_lower`][ou-weighted] gives $D(z)T(z)\ge-A(z)$. Consequently
 
 $$
-D(z)\mu(N)>B(z)-A(z)-4C(z)>\frac1{1000}-3C(z)>
-\frac{17}{32000}.
+D(z)\mu(N)>B(z)-A(z)-4C(z)>\frac1{1000}-3C(z)> \frac{17}{32000}.
 $$
 
 Indeed $z>100$, $\log z>4$, and $\sqrt z>10$, so $C(z)<1/6400$. But $F(N)\le0$ gives $\mu(N)\le c/N$, and $D(z)<z^2<H^2<e^H=N$, giving $D(z)\mu(N)<c=8/32000$, a contradiction. Hence $\mu(n)>1/(4000n)$ for every $n>5040$, with equality failures included. The original additive normalization is
@@ -601,9 +597,7 @@ Use unit-period coordinates and the supremum distance on the torus. The threshol
 Fix a slice of height $0<f=F(p,q,v)<1$. For every integer $n>K$, the finite geometric sum gives exact quadrature on the points $j/n$ for $0\le j<n$. Continuity forces a majorant to be at least one on the closed arc $[0,f]$ and a minorant to be at most zero at both endpoints. Counting grid points therefore gives the respective lower bounds on the slice errors
 
 $$
-\frac{\lfloor nf\rfloor+1-nf}{n},
-\qquad
-\frac{nf-\lceil nf\rceil+1}{n}.
+\frac{\lfloor nf\rfloor+1-nf}{n}, \qquad \frac{nf-\lceil nf\rceil+1}{n}.
 $$
 
 For example, $K=4$, $n=5$ and $f=2/5$ give $1/5$ on both sides. Maximize each bound over $K<n\le K+\lfloor\sqrt K\rfloor$. For rational $f$, this block eventually contains a multiple of its denominator. For irrational $f$, density of the irrational rotation makes the largest circular gap among its first $\lfloor\sqrt K\rfloor$ multiples tend to zero. Translation by $Kf$ preserves these gaps, so each numerator can approach one. We have $K/n\to1$ uniformly in the block, and the slices $F=0,1$ have zero base measure. Bounded convergence applied to the two explicit lower bounds multiplied by $K$ gives a liminf of at least one on each side.
@@ -779,8 +773,7 @@ For equality, set all four readings to $g_m=-\varepsilon_*\operatorname{sgn}(a_m
 **Hand derivation (ARGUED).** Let $D$ be a disc, square, or diamond in the normalized two-clock torus, obtained by scaling a fixed shape by $r$ and translating it. Put $L=\log T$ and $n=\lfloor\kappa L\rfloor$ for a sufficiently small fixed $\kappa>0$. For sufficiently small $r$ with $r\ge1/n$,
 
 $$
-\#\{0<\gamma\le T:\ b\gamma\bmod 1\in D\}
-  = N(T)\mu(D)+O(Tr+TL^{-2}),
+\#\{0<\gamma\le T:\ b\gamma\bmod 1\in D\} = N(T)\mu(D)+O(Tr+TL^{-2}),
 $$
 
 where $b=(\theta_{724}-\theta_{244},\theta_{804}-\theta_{244})/(2\pi)$. The count includes multiplicities and the error is uniform in the window's position. As $\mu(D)\asymp r^2$, the relative error tends to zero whenever $r(T)\log T\to\infty$.
@@ -914,8 +907,7 @@ Positive definiteness first confines the qualifying phases to $\theta_f+O(\eta^4
 Use the fast kernel on the fixed coordinate axes for every orientation. A displacement crossing the ellipse boundary must reach at least the distance to the nearest boundary point, and the ball of radius $h/2$ about that point lies in the tube. These two distance bounds give the same brackets and complex second-derivative estimate uniformly under rotation. Applying the modewise Landau estimate and the disc-weighted tail above, absorb the inner-strip error for the boundary weight first and then bracket the closed window. This gives
 
 $$
-\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\}
-=N(T)\frac{rs}{4\pi}+O(Tr).
+\#\{0<\gamma\le T:2\pi b\gamma\bmod 2\pi\in E\} =N(T)\frac{rs}{4\pi}+O(Tr).
 $$
 
 The phase is reduced modulo $2\pi$ in each coordinate. The count includes multiplicities and the implied constant is uniform in the center, orientation and admissible semiaxes. The bracket means cost $O(N(T)rh)$ and the return to the real axis costs $O(TLrh+TL^{-2})$. The resulting relative error is $O(1/(sL))$, which gives a bounded relative error at a fixed multiple $s=C/L$.

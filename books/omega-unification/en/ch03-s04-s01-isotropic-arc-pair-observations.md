@@ -245,9 +245,7 @@ For the rational calibration $\cos a=3/5$, the holonomy has cosine $15/17$ and s
 
 In left-trivialized tangent coordinates, transport along a short geodesic with body increment $h$ is conjugation by $h^{-1/2}$, taking the short square root. Indeed, for the unit-speed arc with body generator $u$, parallel transport of an imaginary tangent coordinate $W$ obeys $W'=-u\times W$, so its lift rotates by half the negative arc angle. Put $A=b^{1/2}$ and $B=d^{1/2}$. The four increments are $b,d,d^{-1}b^{-1}d,d^{-1}$. Their lifts compose to
 $$
-L=B^{-1}ABA^{-1},
-\qquad
-\Re L=1-2\sin^2(a/2)\sin^2(\ell/2).
+L=B^{-1}ABA^{-1}, \qquad \Re L=1-2\sin^2(a/2)\sin^2(\ell/2).
 $$
 Thus the tangent holonomy has principal angle $\phi=4\arcsin(\sin(a/2)\sin(\ell/2))$. For its unit axis $n$, the component along the departure direction $u=i$ has square
 $$
@@ -343,8 +341,7 @@ $$
 The equalities hold for $0\le r\le\pi$, with the asymptotic taken as $r\downarrow0$. Given a target radius $0<R\le\pi$, take $r=R/2$ and $v=V(r)$. Start uniformly in $B(e,r)$ with Haar density $k=\mathbf{1}_{B(e,r)}/v$. After $n$ independent fair loop choices the density $p=(P^n)^*k$ satisfies $\|p-1\|_2\le s_n\sqrt{1/v-1}$. To bound the mass in $B(x,r)$, pair $p-1$ with $\mathbf{1}_{B(x,r)}-v$, whose norm is $\sqrt{v(1-v)}$. The resulting ball probability is at least $v-s_n(1-v)$. Perturbing the start moved the final rotation by less than $r$. The triangle inequality therefore gives the following bound for the unperturbed product to enter the target ball $B(x,R)$.
 
 $$
-\mu^{*n}(B(x,R))\ge\Delta_n(R),\qquad
-\Delta_n(R)=v-s_n(1-v).
+\mu^{*n}(B(x,R))\ge\Delta_n(R),\qquad \Delta_n(R)=v-s_n(1-v).
 $$
 
 `MODEL` Use the critical-line theorem [@thm-ou-ch03-imported-rh]. Draw one positive ordinate $0<\gamma\le T$ of a nontrivial zero, weighting each occurrence equally with analytic multiplicity. Use this same $\gamma$ throughout the word. At step $0\le j<n$ of the six-prime gate word use its first bit. With $x_2=\gamma\log 2/(2\pi)\bmod 1$, a reading $\cos(2\pi 2^j x_2)\ge0$ selects $g$, and a negative reading selects $h$. Of the $64$ equiprobable hexagrams, $32$ select each loop, so an ideal word of independent hexagrams gives independent fair choices. If the loops are selected in order $s_1,\ldots,s_n$, their tangent rotation is $s_n\cdots s_1$. Reversing an ideal word preserves its law, so the ideal product law is $\mu^{*n}$. Denote the sampled product law by $\lambda_{n,T}$. Taking bits and composing are deterministic functions of the whole word. Total variation, defined by $d_{\mathrm{TV}}(\sigma,\tau)=\sup_E|\sigma(E)-\tau(E)|$, contracts under this map, giving $d_{\mathrm{TV}}(\lambda_{n,T},\mu^{*n})\le\varepsilon_{n,T}=C_{\mathrm{RH}}(2^n+1)/\log T$ in the range of the word law. [Six-prime gate-word law](ch03-s04-poisson-preparations-and-clock-readouts.md)
@@ -469,8 +466,7 @@ $$
 Let $u,v$ be the unit directions of the imaginary parts of these lifts. The two rotations have the same angle $\alpha$, with $\sin(\alpha/2)=\sqrt{74781}/625$. The right average $\Pi_u^R$ over rotations about $u$ retains the component of each row of $M$ along $u$. On the plane perpendicular to $u$, both singular values of $I-d$ equal $2\sin(\alpha/2)$. Thus
 
 $$
-\|F-\Pi_u^R F\|_2
-=\frac{625}{2\sqrt{74781}}\|F-R_dF\|_2 .
+\|F-\Pi_u^R F\|_2 =\frac{625}{2\sqrt{74781}}\|F-R_dF\|_2 .
 $$
 
 For $gg$ versus $gh$ and $gg$ versus $hg$, put $A=\|F-R_dF\|_2$ and $B=\|F-R_eF\|_2$, respectively. The quaternion coordinates give $m_0=u^{\mathsf T}v=662/1187$ and $c=\cos\alpha=241063/390625$. The symmetric translation average acts on the column index by
@@ -775,8 +771,7 @@ The double cosets are precisely the level sets of $z(X)=v^{\mathsf T}Xu$. The ri
 Let $L=\Pi_v^L$ and $R=\Pi_u^R$ be the left and right circle-average projections. They commute, and $LR$ is the orthogonal projection onto the bilateral invariant subspace. Splitting $(I-LR)F$ into the orthogonal terms $(I-L)F$ and $L(I-R)F$ gives
 
 $$
-\|(I-LR)F\|_2^2\le
-\|(I-L)F\|_2^2+\|(I-R)F\|_2^2.
+\|(I-LR)F\|_2^2\le \|(I-L)F\|_2^2+\|(I-R)F\|_2^2.
 $$
 
 The relative angles agree, so each term on the right can use its own circle-regularity budget and the same small-divisor modulus.

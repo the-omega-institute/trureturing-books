@@ -486,8 +486,7 @@ Maximizing over all such lists of at most $144$ legs from the finite group gives
 There is also a uniform sensitivity estimate. Along a unit-speed change of input, a positive overlap $c_j$ has derivative of magnitude at most $2\sqrt{1-c_j^2}$, by projecting each moving endpoint velocity perpendicular to its own endpoint. Thus $|P_U'|\leq2\sqrt m$ by Cauchy–Schwarz, since $\sum_j(1-c_j^2)\prod_{k\ne j}c_k^2\leq1$. The sum is the probability of exactly one failure among independent trials with success probabilities $c_k^2$. Positive parts are Lipschitz and the derivative bound holds almost everywhere, including intervals of zero product. Taking the finite maximum and using $P\geq1/8$ yields
 
 $$
-|P(x)-P(y)|\leq24\,d(x,y),\qquad
-|T_{\min}(x)-T_{\min}(y)|\leq192K\,d(x,y)
+|P(x)-P(y)|\leq24\,d(x,y),\qquad |T_{\min}(x)-T_{\min}(y)|\leq192K\,d(x,y)
 $$
 
 for spherical input distance $d$. This bound applies to clock error even where the orbit size or the identity of a minimizing word changes.
@@ -501,9 +500,7 @@ Two native gate words make the choice of observer explicit. Start at $q=1$ and r
 An observer given the ordered projective axes can recover the sign without selecting spinor representatives. For a unit representative $q_j$ form the real rank-one projector $P_j=q_jq_j^\mathsf{T}$. On a closed route of $N$ acute legs with $q_N=q_0$,
 
 $$
-\operatorname{tr}(P_0P_1\cdots P_{N-1})
-=\prod_{j=1}^{N}(q_{j-1}\cdot q_j)
-=\sigma\exp(-T/K).
+\operatorname{tr}(P_0P_1\cdots P_{N-1}) =\prod_{j=1}^{N}(q_{j-1}\cdot q_j) =\sigma\exp(-T/K).
 $$
 
 The equality follows by multiplying the rank-one matrices, with $\sigma$ the lift sign and $K>0$. For the two native words the values are $+1/8$ and $-1/8$, respectively. The ordered projectors thus provide a specific additional readout that distinguishes two paths with the same terminal transformation and the same scalar time record.
@@ -541,8 +538,7 @@ Consequently the classes of based loops here form $\mathbb Z/2$, detected comple
 There is a local operator test for replacing the two legs by one. At a junction $[q]$ between distinct projective neighbors $[p],[r]$, take unit representatives. Use $P_p=pp^\mathsf{T}$ and similarly for the others. The discrepancy is the entire matrix
 
 $$
-P_pP_qP_r-P_pP_r
-=\big((p\cdot q)(q\cdot r)-p\cdot r\big)\,p r^\mathsf{T}.
+P_pP_qP_r-P_pP_r =\big((p\cdot q)(q\cdot r)-p\cdot r\big)\,p r^\mathsf{T}.
 $$
 
 The coefficient is minus the inner product of the projections of $p,r$ into the tangent space at $q$. Thus for nonzero acute legs the two linear operators are equal exactly when the two geodesic tangents at the junction are orthogonal. In particular an exact right replacement can be made inside any longer ordered product without changing that product. Signs of the chosen representatives have no effect.
@@ -845,8 +841,7 @@ Indeed $\log|F(x)|\sim-(A_{\rm P}/2)x\log(1/x)$ as $x\downarrow0$. Thus the exce
 `ARGUED` The two limiting clock experiments can be joined by letting the spectral cutoff grow with the number of independently redrawn blocks. Use the centered Poisson law on the zero ordinates with width $a>0$ and normalize its restriction to $|\gamma|\leq H$ to total mass one. Denote its characteristic function by $F_H$ and write $A_{\rm P}=a/Z_a$. Fix the accumulated phase time $S>0$. If $H=H(k)\to\infty$ and $H/k\to0$, the remaining visibility after $k$ equal-time blocks satisfies
 
 $$
--\log |F_H(S/k)|^k
-\ \sim\ \frac{A_{\rm P}S^2}{2\pi}\,\frac{H\log H}{k}.
+-\log |F_H(S/k)|^k \ \sim\ \frac{A_{\rm P}S^2}{2\pi}\,\frac{H\log H}{k}.
 $$
 
 To see this, the positive zero count with multiplicities is asymptotic to $H\log H/(2\pi)$. The signed truncated second moment is therefore asymptotic to $A_{\rm P}H\log H/\pi$, because $\gamma^2/(a^2+\gamma^2)$ tends to one and the retained probability tends to one. Symmetry makes $F_H$ real. The Taylor estimate for $1-\cos(\gamma S/k)$ has relative error uniformly $O((HS/k)^2)$ in its quadratic term. Consequently $1-F_H(S/k)$ is asymptotic to its second-moment approximation and tends to zero, so taking the logarithm gives the formula. In particular if $H\log H/k$ tends to zero, the visibility tends to one. If it tends to $\lambda\in(0,\infty)$, the limiting visibility is $\exp[-A_{\rm P}S^2\lambda/(2\pi)]$. If the ratio tends to infinity while $H=o(k)$, the visibility tends to zero. Thus heights of order $k/\log k$ already give a nontrivial crossover for the same geometrically equivalent subdivisions. The spectral preparation and the decision to redraw it independently enter separately into this quantitative prediction.
@@ -888,8 +883,7 @@ For the full zero-ordinate law, this minimum dimension is exactly $N+1$ for ever
 The paired-ordinate cusp fixes the precision scale of the rank test. Keep $N\geq1$ fixed, put $n=N+1$, and decrease the sampling interval $\tau$ towards zero. For the full Poisson preparation using the critical line from [@thm-ou-ch03-imported-rh],
 
 $$
-\lambda_{\min}(G)\ \sim\
-\frac{A_{\rm P}}{2[1+\cos(\pi/n)]}\,\tau\log(1/\tau).
+\lambda_{\min}(G)\ \sim\ \frac{A_{\rm P}}{2[1+\cos(\pi/n)]}\,\tau\log(1/\tau).
 $$
 
 To derive the coefficient write $D_{jk}=|j-k|$. The short-delay real cusp and the $O(t)$ imaginary part give $G=\mathbf1\mathbf1^*-\alpha D+o(\alpha)$ in operator norm, where $\alpha=(A_{\rm P}/2)\tau\log(1/\tau)$. On the subspace $\sum_j a_j=0$, the quadratic form of $-D$ is $2\sum_{r=1}^{n-1}|s_r|^2$, with $s_r=\sum_{j=0}^{r-1}a_j$. This follows by writing $|j-k|$ as the sum of indicators that a cut between consecutive indices separates $j$ and $k$. The norm $\sum_j|a_j|^2$ equals $\sum_{r=0}^{n-1}|s_{r+1}-s_r|^2$ with $s_0=s_n=0$. The largest Dirichlet difference eigenvalue is $2+2\cos(\pi/n)$, obtained from the sine mode of index $n-1$. The least quotient on the zero-sum space is therefore $1/[1+\cos(\pi/n)]$. The constant direction has unperturbed eigenvalue $n$. In an orthonormal splitting along that direction, the off-diagonal blocks have size $O(\alpha)$, so their Schur-complement contribution to the small eigenvalues is $O(\alpha^2)$. This proves the stated asymptotic. It quantifies how increasingly close clock samples can hide dimension in the presence of measurement error.
