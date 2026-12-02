@@ -317,7 +317,7 @@ $$
 $$
 2^{-6}\prod_p\left(1+\frac{2}{\pi}\omega_p\cos(\gamma\log p)\right).
 $$
-这是把密度沿两个半圆积分后相乘的结果。展开乘积，频率由素数指数 $m_p\in\{-1,0,1\}$ 编码。单个非零指数给出 $\pm\log p$。多个非零指数给出的有理数频率既非零也不对应素数幂，因为素因子分解唯一。冻结的经典 RH 将 [尖截断 Landau 和式](appendix-c.md#the-landau-sum-with-a-sharp-height-cutoff) 转成纯相位平均。记 $L_H=H/(2\pi N(H))$，则 $\cos(\gamma\log p)$ 的平均为 $-L_H\log p/\sqrt p$ 加一个 $O(\log^2(3H)/N(H))$ 余项。所有混合项都只有同阶余项。于是地址概率 $P_H$ 满足
+这是把密度沿两个半圆积分后相乘的结果。展开乘积，频率由素数指数 $m_p\in\{-1,0,1\}$ 编码。单个非零指数给出 $\pm\log p$。多个非零指数给出的有理数频率既非零也不对应素数幂，因为素因子分解唯一。冻结的经典 RH 将 [尖截断 Landau 和式](appendix-c.md#尖截断的陆道和) 转成纯相位平均。记 $L_H=H/(2\pi N(H))$，则 $\cos(\gamma\log p)$ 的平均为 $-L_H\log p/\sqrt p$ 加一个 $O(\log^2(3H)/N(H))$ 余项。所有混合项都只有同阶余项。于是地址概率 $P_H$ 满足
 $$
 64P_H(\omega)=w_\omega+O\!\left(\frac{\log^2(3H)}{N(H)}\right),\qquad
 w_\omega=1-\sum_p\omega_p\beta_p,\qquad

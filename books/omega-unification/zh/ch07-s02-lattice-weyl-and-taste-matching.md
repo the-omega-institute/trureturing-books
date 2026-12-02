@@ -414,7 +414,7 @@ $$
 
 $$
  \eta_\lambda=\alpha_0(\lambda)\alpha_1(\lambda)\alpha_2(\lambda)\alpha_3(\lambda),\qquad
- c(\mathcal P_W)=\prod_{\lambda\ {\rm with\ multiplicity}}(1+\eta_\lambda).
+ c(\mathcal P_W)=\prod_{\lambda\ \text{with multiplicity}}(1+\eta_\lambda).
 $$
 
 在按周期次序定向的四个超荷圆的乘积上，每个有限体积都有 $\int c_2=\sum_qM_q q^4=2280$。因此仅考虑平坦场，整个正谱空间就已不存在连续整体基。

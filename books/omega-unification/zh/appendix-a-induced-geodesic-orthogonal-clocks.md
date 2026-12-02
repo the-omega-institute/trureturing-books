@@ -92,7 +92,7 @@ $$
 
 两式在 $x=V^2/2$ 一致。故整个可达读数范围内均可由 $R$ 反求 $x$。由门槛公式确定 $\kappa=k/\ell$，再得 $\ell=2\kappa T/(4+\kappa^2)$、$A=x/\ell$。
 
-当 $x\downarrow0$ 时，代入 $I(s)\sim s^3/6$ 与 $u\sim s/3$ 得 $T\sim3\sqrt{2\ell/A}$ 和 $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$。乘积 $TG\sim(40/27)\ell^2$ 在首项消去未知变速率。以经典黎曼猜想为条件，另将路线标定为正纵坐标 $\gamma$ 对应的 $\ell=\arctan(1/(2\gamma))$，则 $TG\sim(10/27)\gamma^{-2}$。沿固定正 $A$ 的高纵坐标族，联合反演对时间差分误差和整段钟差误差的放大分别为 $\gamma^{3/2}$ 与 $\gamma^{5/2}$ 阶。按首项幂次分解后对解析展开求导，可得 $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$，且 $d\log\gamma/d\log\ell\to-1$。
+当 $x\downarrow0$ 时，代入 $I(s)\sim s^3/6$ 与 $u\sim s/3$ 得 $T\sim3\sqrt{2\ell/A}$ 和 $G\sim(20\sqrt2/81)\sqrt A\,\ell^{3/2}$。乘积 $TG\sim(40/27)\ell^2$ 在首项消去未知变速率。由[临界线定理](lean:D5/S3/Zeros/GRH.riemannHypothesis)，每个正高度的非平凡泽塔零点都可写为 $\rho=1/2+i\gamma$。若将路线标定为 $\ell=\arctan(1/(2\gamma))$，则沿 $\gamma\to\infty$ 有 $TG\sim(10/27)\gamma^{-2}$。沿固定正 $A$ 的高纵坐标族，联合反演对时间差分误差和整段钟差误差的放大分别为 $\gamma^{3/2}$ 与 $\gamma^{5/2}$ 阶。按首项幂次分解后对解析展开求导，可得 $d\log\ell=(d\log T+d\log G)/2+O(x)(|d\log T|+|d\log G|)$，且 $d\log\gamma/d\log\ell\to-1$。
 
 ### 固定到达时刻的调速上限 {#ou-induced-geodesic-symmetric-speed-band}
 
@@ -464,6 +464,14 @@ $$
 给定斜向出口钟，两项短腿读数确定绝对纬度 $\lambda>0$ 与角向距离 $\varphi>0$。记 $C=\cos\lambda\cos\varphi$、$\rho=\cos\lambda\sin\varphi$。把腰部水平面识别为有理正交坐标平面。令 $v_j$ 是第 $j$ 条来向的前向水平切线上的有理向量，$\sigma_j$ 是实际度量下有符号子午速度除以水平速度。出口钟通过唯一短测地线的旋转与腰部反射确定斜率绝对值 $\tau>0$。记 $V_j=|v_j|^2$、$d_j=-\tau\sigma_j\sqrt{V_j}\rho$、$D_j=V_j\rho^2-d_j^2$。纬度符号为 $\epsilon_j$ 的出口需要一个水平端点投影 $w_j$，满足 $|w_j|=\rho$、$v_j\cdot w_j=\epsilon_j d_j$。以 $v_j,Jv_j$ 为有理正交基，其中 $J$ 为四分之一转，另一内积的平方须等于 $D_j$。故双有理载体中的出口存在，当且仅当 $C,\sin\lambda,\cos\lambda,d_j$ 均有理且 $D_j$ 为有理平方，允许为零。此时 $(\epsilon_j d_j v_j\pm\sqrt{D_j}\,Jv_j)/V_j$ 给出可能的水平投影。可在这些端点候选上检验守卫同余。实数范围内的直角条件归结为 $|\sigma_j|\tau\le1$。
 
 例如取两条来自双有理法线的短腰部来向，正纬度和角向距离均为 $2\arctan q$，取两个正交方位以及小的正数 $q\in G\mathbb Z_{(G)}$。二者长度及端点重合度相同。从腰部向同样纬度和角向距离出发时，初始导数 $d\lambda/d\varphi>1$。因为正纬度上的角向测地线方程给出 $\lambda''=RR'/\ell^2+2(R'/R)(\lambda')^2<0$。实际斜率还须乘上 $\ell/R(0)$。若把这个斜向钟用于直角出口，就得到 $|\sigma_j|\tau>1$。采用另一个水平钟时，两条来向的出口允许集合也有区别。沿第二方位的水平腿仅与第一来向成直角。
+
+**两条等时路线能由局部等距互换吗？** 在 $X=1,M=Y=1/10$ 的[反射对称腰部等时路线](appendix-a-actual-normal-frame-dynamics.md#ou-body-intrinsic-equal-time)上，令 $v_2$ 为两次接合路线从共同出发点沿 $AB$ 的单位切向，$v_1$ 为一次接合路线沿 $AK$ 的单位切向。腰部的经向单位向量为 $z$，经向与纯角向截面曲率分别是 $K_m=4+2\sqrt2$ 和 $K_a=12+8\sqrt2$。在单位方向 $v$ 上，$\operatorname{Ric}(v,v)=K_m+K_a-(K_a-K_m)\langle v,z\rangle^2$。经向线是曲率给出的单重本征方向，每个固定出发点的局部等距都保持它。$AB$ 是腰部大圆的一段，$AK$ 的经向分量绝对值则趋于 $M/a$，其中 $a=(6+\sqrt{15})/10$。因此两首腿的 Ricci 读数之差趋于 $(K_a-K_m)(M/a)^2\simeq0.169122$。在足够小的尺度，保持实际度量的观察者变换连两条标记的首腿都无法互换，虽然两路的端点与总钟时相同。
+
+只测一个包含经向的截面，两条首腿都能给出 $K_m$。以每条首腿为轴向两个互相正交的横向方向发出邻近的测地线，便可去掉这一截面选择。初始截面张角取单位，在离起点弧长 $t$ 处，测地束面积除以 $t^2$ 等于 $1-\operatorname{Ric}(v,v)t^2/6+O(t^3)$。于是局部等距障碍可以用首腿内部的量测检验。在高零点匹配的弧体尺度上在两条首腿内都取弧体缩尺的同一固定小比例，两路的归一化面积差按高度的逆平方衰减。[腰部各向同性群、横向探针容差与 Jacobi 面积计算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353047496)
+
+**能否把两条首腿看成同一个速度的两个正交投影？** 令 $J_s,J_d$ 把腰点的三维切空间等距嵌入一个共同的欧氏空间。要求 $J_s^*J_d$ 同时保持由 Ricci 曲率确定的经向线和角向平面。若共同速度为 $w$，两路的单位速度读数就是 $v_s=J_s^*w$ 与 $v_d=J_d^*w$。双接合的 $v_d$ 纯角向，单接合的 $v_s$ 却有大小为 $h$ 的经向分量。将 $w$ 写成 $J_dv_d+x$，余量 $x$ 垂直于整个双接合切片。这个余量必须提供单接合切片的经向分量，所以 $\|w\|^2\ge1+h^2$。取两个经向轴正交，再把 $J_dv_d$ 投到单接合切片的角平面上，恰好对准 $v_s$ 的角向分量，便能使不等式取等。两条三维切片共用一条角向直线，五个环境维度就够。
+
+在上述腰部族的缩尺极限，$h=M/a$。两投影都以单位速率前进，单支镜像所需的最小源速率约为 $1.005116$。若同一套切片须分别处理两个镜像，允许两种设置分别制备源速度，则这个数增至 $1.026934$。若在超静态环境中还让源与两个观察者共用坐标时，提升的额外速度会降低源的固有时率。因而这个高维装置可以重现出发切向，保留相同的固有时还需另外的时钟条件。[共同投影的构造、最小速度与维数](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7353280658)
 
 ## 腿内重合钟与有符号输运修正 {#ou-physical-leg-interior-clock}
 

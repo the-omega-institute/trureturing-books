@@ -150,7 +150,7 @@ $$
 \sum_i f_i(z)(B_i^{(j)})^2
 \le I-\tfrac12\mathcal L_j(z)
 \le (1-\tfrac12\gamma_j e^{-b_jz})I
-\quad\hbox{on }\operatorname{ran}H_j.
+\quad\text{on }\operatorname{ran}H_j.
 $$
 
 Let $I_1,I_2,\ldots$ be the independent duration labels after the pending edge, with $\Pr(I_l=i)=f_i(z)$, and put
@@ -651,10 +651,10 @@ The lower bound on bounded mark intervals follows from finite-dimensional contin
 The two clocks already differ strictly at short times. For the native stationary cut, $0<t<\delta$ allows at most one completion, and every legal edge changes the source state or complete ray. The residual-time density gives
 
 $$
-\Pr_z(\hbox{one completion in }(0,t])
+\Pr_z(\text{one completion in }(0,t])
 =\sum_i\frac{f_i(z)}{m_z}\int_0^t dr
 =\frac t{m_z},\qquad
-r_z^{\rm native}(t)=1-\frac t{m_z}.
+r_z^{\mathrm{native}}(t)=1-\frac t{m_z}.
 $$
 
 For the prime outer clock, $1-e^{-sE}<sE$ for $s,E>0$, so $0<f_N(E)<E$. The strict guard gives $P_z(x,x)=0$, hence $d^{-1}\operatorname{tr}H_z=1/m_z$. Connectivity gives $d-1$ positive energies. Consequently, using the exponential inequality for $t>0$,
@@ -664,7 +664,7 @@ $$
 \frac1d\operatorname{tr}e^{-tf_N(H_z)}
 &>1-\frac t d\operatorname{tr}f_N(H_z)\\
 &>1-\frac t{m_z}
-=r_z^{\rm native}(t),\qquad 0<t<\delta.
+=r_z^{\mathrm{native}}(t),\qquad 0<t<\delta.
 \end{aligned}
 $$
 
