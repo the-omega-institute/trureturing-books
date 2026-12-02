@@ -947,6 +947,24 @@ $$
 
 在单位球面上还可以只携带切向箭头。若 $\widehat P^{-1}\dot{\widehat P}$ 垂直 $q_0$，则空间角速度 $2\widehat P(\widehat P^{-1}\dot{\widehat P})\widehat P^{-1}$ 垂直当前位置 $q$。它与被携带的切向箭头作叉积只产生球面法向分量，所以箭头的球面协变导数为零。水平提升因而给出标准球面的平行输运。纤维元 $\exp(q_0\pi/2)$ 的共轭把每个起始切向量转过 $\pi$，两只相同的有向箭头重逢时正好反向。计时读数、球面的方向读数和带相位参照的纤维读数在同一对路线中都有精确结果。
 
+<a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a>
+
+**同一紧致环面上，等预算、共端点的弧是否唯一确定归一化路径和？** `MODEL` 沿用[克利福德环面的同端点弧与联络](#mirror-arc-clifford-common-endpoint-clock-carrier)。本实验允许细分格之间任意转向。把实验室时间 $T$ 分为 $M=2N$ 个等长格，$\Delta=T/M$。每条路线在恰好 $N$ 格走第一轴、其余格走第二轴。所有路线同一时刻抵达同一旋子端点。取各格内度规时程 $d$ 的平均值为 $D_j$，把第一轴记为 $\sigma_j=1$、第二轴记为 $\sigma_j=-1$。以标准圆球输运为参照，给每条路的相位取 $\Phi=(s\Delta/\sqrt2)\sum_j\sigma_jD_j$，对 $e^{i\Phi}$ 作归一化加权和。这里明确给定了联络、权重与相位参照。
+
+`ARGUED` 首先，令所有 $\binom{M}{N}$ 条平衡路线权重相等。互补路线使 $\Phi$ 反号，因而路径和 $V_M=\mathbb E e^{i\Phi}=\mathbb E\cos\Phi$ 为实数。由对称性 $\mathbb E\sigma_i=0$。对 $\sum_i\sigma_i=0$ 平方取平均得 $i\ne j$ 时 $\mathbb E(\sigma_i\sigma_j)=-1/(M-1)$。令 $\bar D=M^{-1}\sum_jD_j$，于是
+
+$$
+\begin{aligned}
+\operatorname{Var}\Phi
+&=\frac{s^2\Delta^2}{2}\frac{M}{M-1}\sum_{j=1}^{M}(D_j-\bar D)^2,\\
+0\le 1-V_M&\le\tfrac12\operatorname{Var}\Phi .
+\end{aligned}
+$$
+
+最后一个界来自 $1-\cos x\le x^2/2$。若 $|d|\le d_{\max}$，就有 $1-V_M\le s^2 T^2 d_{\max}^2/[4(M-1)]$。因此即使大多数路线有很多次转向，沿这套权重细分仍得到 $V_M\to1$。
+
+再在相同实验中固定 $d(t)=\epsilon\sin(4\pi t/T)$。取 $M$ 为四的倍数，仅给第一轴时间集 $[0,T/4]\cup[T/2,3T/4]$ 和它的补集各一半权重。两路线的相位为 $\pm\sqrt2s\epsilon T/\pi$，在任一级细分的相干和都是 $\cos(\sqrt2s\epsilon T/\pi)$。取 $0<\sqrt2s\epsilon T/\pi<\pi/2$ 就与前一种极限严格不同。紧致空间、旋子端点、实验室总时间和输入历史在两次比较中相同。要由路径积分预测干涉幅，还需要指定路径如何制备或赋权，以及沿途积累的作用量或相位。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)

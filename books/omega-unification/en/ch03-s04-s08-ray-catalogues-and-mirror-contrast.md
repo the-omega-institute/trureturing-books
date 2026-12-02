@@ -947,6 +947,24 @@ With this orientation the first horizontal endpoint is a quarter-turn ahead of t
 
 One can also carry tangent arrows on the unit sphere. If $\widehat P^{-1}\dot{\widehat P}$ is perpendicular to $q_0$, the spatial angular velocity $2\widehat P(\widehat P^{-1}\dot{\widehat P})\widehat P^{-1}$ is perpendicular to the current point $q$. Its cross product with a carried tangent arrow is normal to the sphere, so the arrow has zero spherical covariant derivative. The horizontal lift therefore gives round-sphere parallel transport. Conjugation by the fibre element $\exp(q_0\pi/2)$ rotates every initial tangent through $\pi$. The same oriented arrow transported on the two routes points in opposite directions at reunion. This gives exact clock, spherical direction and phase-referenced fibre readings on one pair of routes.
 
+<a id="mirror-arc-clifford-path-sum-depends-on-route-measure"></a>
+
+**Do equal-budget arcs on the same compact torus with the same endpoint determine a unique normalized path sum?** `MODEL` Use the [Clifford-torus carrier and its connection](#mirror-arc-clifford-common-endpoint-clock-carrier). This experiment allows turns at any of the subdivision boundaries. Divide laboratory time $T$ into $M=2N$ equal bins of duration $\Delta=T/M$. Each route takes the first axis in exactly $N$ bins and the second axis in the rest. Every route reaches the same spinor at the same laboratory time. Let $D_j$ be the bin average of the metric history $d$. Assign $\sigma_j=1$ on the first axis and $\sigma_j=-1$ on the second. Relative to the round transport, take the route phase to be $\Phi=(s\Delta/\sqrt2)\sum_j\sigma_jD_j$ and form the normalized weighted sum of $e^{i\Phi}$. This specifies the connection, weights and phase reference.
+
+`ARGUED` First, give equal weight to all $\binom{M}{N}$ balanced routes. Complementary routes reverse $\Phi$, making the path sum $V_M=\mathbb E e^{i\Phi}=\mathbb E\cos\Phi$ real. Symmetry gives $\mathbb E\sigma_i=0$. Squaring $\sum_i\sigma_i=0$ and averaging gives $\mathbb E(\sigma_i\sigma_j)=-1/(M-1)$ for $i\ne j$. With $\bar D=M^{-1}\sum_jD_j$ this gives
+
+$$
+\begin{aligned}
+\operatorname{Var}\Phi
+&=\frac{s^2\Delta^2}{2}\frac{M}{M-1}\sum_{j=1}^{M}(D_j-\bar D)^2,\\
+0\le 1-V_M&\le\tfrac12\operatorname{Var}\Phi .
+\end{aligned}
+$$
+
+The last bound uses $1-\cos x\le x^2/2$. If $|d|\le d_{\max}$, then $1-V_M\le s^2 T^2 d_{\max}^2/[4(M-1)]$. Refinement with these weights therefore gives $V_M\to1$, even though most routes make many turns.
+
+Now fix $d(t)=\epsilon\sin(4\pi t/T)$ in the same experiment. Take $M$ divisible by four and give half the weight to the first-axis set $[0,T/4]\cup[T/2,3T/4]$ and half to its complement. Their phases are $\pm\sqrt2s\epsilon T/\pi$. At every refinement the coherent sum is $\cos(\sqrt2s\epsilon T/\pi)$. Taking $0<\sqrt2s\epsilon T/\pi<\pi/2$ makes this strictly different from the first limit. Both comparisons use the same compact space, spinor endpoint, total laboratory time and input history. Predicting an interference amplitude from a path integral requires a choice of path preparation or weight and the action or phase accumulated along each path.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
