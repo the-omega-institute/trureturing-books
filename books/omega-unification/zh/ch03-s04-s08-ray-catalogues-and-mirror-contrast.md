@@ -1017,6 +1017,23 @@ $$
 
 `ARGUED` 对任何对称的相位抽样，$1-\cos(2x)=2(1-\cos x)(1+\cos x)$ 给出 $0\le r<4$。严格上界来自 $D(g)>0$：在有正贡献的样本上 $\cos x<1$。对于固定的有限零点表，二阶矩 $V>0$，故 $D(g)=Vg^2/2+O(g^4)$，增益趋零时拒收份额趋于 $3/4$。对于完整泊松配对谱，小增益尖点给出 $D(g)\sim c_\eta |g|\log(1/|g|)$，故 $r\to2$，同一拒收份额趋于 $2/3$。两类钟的总错误率都趋于零，但从错误样本内部仍可读出截断与全谱的差别。
 
+<a id="mirror-arc-rational-clock-dispersion"></a>
+
+**[有理极小圆弧分配](#mirror-s-arc-rational-equatorial-budget)在每个时刻都满足平方和一。走完整条路后，两项平均读数在什么条件下仍满足同一个等式？** `MODEL` 采用书中的随行钟标定，取光速为一。令 $r=2\nu/(1+\nu^2)$ 为沿导轨的空间速率，$q=(1-\nu^2)/(1+\nu^2)$ 为钟速，其中 $0\le\nu\le1$。按实验室时长 $T$ 均匀抽样。设 $M=(Q,R)=(\tau/T,\ell/T)=\mathbb E(q,r)$，分别由沿途固有时与路程得到。
+
+`ARGUED` 在两个独立均匀时刻读取参数 $u,v$。将有理分式通分，得到
+$$
+\Delta=1-Q^2-R^2
+=2\,\mathbb E\frac{(u-v)^2}{(1+u^2)(1+v^2)}.
+$$
+这是两时刻单位圆读数的平均平方弦长的一半。故平均读数仍在单位圆上，当且仅当分配几乎处处恒定。还有 $\operatorname{Var}(\nu)\le\Delta\le4\operatorname{Var}(\nu)$：分母介于一与四，两次独立抽样的平方差均值是方差的两倍。用集中于一或零附近的两个不同有理值可分别逼近两端的系数。
+
+若一条路先后使用两段，时长占比为 $p,1-p$，段内平均向量和亏量分别记为 $M_j,\Delta_j$。将两段合起来恰得
+$$
+\Delta=p\Delta_1+(1-p)\Delta_2+p(1-p)\|M_1-M_2\|^2 .
+$$
+末项只需两段的钟面读数与路程就能算出，给出了拼接时用一个恒速步骤替代两段所遇到的偏差。
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [合束装置有未知的共同相位时，怎样检验一个整圈转动留下的旋子符号？](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
