@@ -677,6 +677,8 @@ A zero ordinate can select each complete route in the equal-weight list. Let $w$
 
 ## Sampling proper time with bounded acceleration {#ou-two-axis-proper-time-acceleration}
 
+The [feasible interval and sign stability for two-axis samples](appendix-a-induced-geodesic-orthogonal-clocks.md#ou-two-axis-proper-time) assume only a speed cap.
+
 `ARGUED` Use exact samples of two nonparallel oriented Hopf axes, a known signed starting spinor, a fixed laboratory duration $L$ and a speed cap $0<v<1$. In the unit spherical spatial factor, let the ambient velocity be absolutely continuous with acceleration of norm at most $A$. If the maximum sample interval $\Delta$ obeys $v\Delta<\pi/2$, the nearer lift gives the signed spinor at each sample. Write $d_j$ for the spherical distance over a sample interval of duration $\Delta_j$. The geodesic estimate satisfies
 
 $$

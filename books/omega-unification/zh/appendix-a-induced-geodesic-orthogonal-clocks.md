@@ -91,47 +91,33 @@ $$
 $$
 平面上以恒速 $v_-$ 走半径 $\Gamma_-^2v_-^2/a_*$ 的圆弧，在转角至多 $\pi$ 时取等。对[球面圆角](ch03-s04-s01-isotropic-arc-pair-observations.md#ou-s3-rounded-gyroscope-words)，令 $b=a_*R\sin\delta$。同时满足加速度上限和最低速率的恒速必须满足 $v_-^2\le v^2\le b/(1+b)$，存在这样的速率当且仅当 $b\ge\Gamma_-^2v_-^2$。仅由加速度给出的速率上限在截角 $\delta$ 趋零时以 $\sqrt{a_*R\delta}$ 为首项。固定正的最低速率时，充分小的截角使圆角无法通过。
 
-## 同一实际边界上的一次与两次正交接合 {#ou-body-two-right-joins}
+## 两个有向 Hopf 轴与固有时 {#ou-two-axis-proper-time}
 
-`ARGUED` 对沿途四个单位法向 $N_A,N_B,N_C,N_D$，令 $a,b,c$ 为三个相邻锐角重叠。若两个局部法向接合都正交，则 $N_A\cdot N_C=ab$、$N_B\cdot N_D=bc$。写 $N_A=aN_B+\sqrt{1-a^2}P$ 和 $N_D=cN_C+\sqrt{1-c^2}Q$。局部等式使单位向量 $P,Q$ 都垂直于中间平面 $\operatorname{span}\{N_B,N_C\}$。因此
-$$
-N_A\cdot N_D=abc+\sqrt{(1-a^2)(1-c^2)}\,P\cdot Q.
-$$
-三腿全程的法向对数钟可加当且仅当 $P\perp Q$。三维边界的法向球中，中间平面的正交补为二维。在二维经纬截面中，正交补只有一维，因此腿角非零时两个局部接合无法满足全程等式。
+`ARGUED` 两个已校准的非平行有向体轴 $m,n$ 的霍普夫向量确定旋子的空间旋转。令 $c=m\cdot n$，取正交标架 $m,(n-cm)/\sqrt{1-c^2},(m\times n)/\sqrt{1-c^2}$，对两读数使用相同公式即得旋转后的标架。给定连续记录和已知带符号起点，提升这条旋转轨迹可恢复带符号旋子。
 
-每组满足完整乘法律的 $0<a,b,c<1$ 都可在实际正则弧体上实现。令 $\beta=\arccos b$，取中间经向法向弧从纬度 $-\beta/2$ 到 $\beta/2$，虚部方向固定为 $i$。取 $P=j$、$Q=k$。另两腿在 $B,C$ 处是纬向的，由 Gauss 尺度可知实际接合也都正交。它们的第一坐标绝对值至多为 $\sin(\beta/2)<1/\sqrt2$。三条腿和锐角捷径都留在正则带内。跨越腰部的捷径两端第一坐标反号，每条锐角弧的两个正弦插值系数都在 $[0,1]$ 中。[正则法向带与实际直角接合判据](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
+对体速度 $\xi=\bar q\dot q$，两个读数导数合并后的范数平方为 $4\xi^{\mathsf T}(2I-mm^{\mathsf T}-nn^{\mathsf T})\xi$。最小奇异值是 $2\sqrt{\mu}$，其中 $\mu=1-|c|$，两轴正交时此值最大。固定已校准姿态后，导数反演的锐增益为 $1/(2\sqrt\mu)$。对两旋子 $p,q$，记 $d=\min(|p-q|,|p+q|)$，合并弦差 $E$ 的锐下界为 $2\sqrt\mu\,d\sqrt{1-d^2/4}$。有共同带符号起点且统一读数差 $\epsilon<2\sqrt\mu$ 时，带符号轨迹保持在近支，且 $\|p-q\|_\infty\le\rho=\sqrt{2-2\sqrt{1-\epsilon^2/(4\mu)}}$。[双轴推导与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302297755)
 
-以 $A$ 到 $C$ 的逆 Gauss 捷径替代前两腿。末腿切向为纬向，两个法向切向又垂直，因此实际度量下 $C$ 处仍为直角。两条路线有同一对实际端点，分别有一次与两次正交接合，共同端点钟为 $\tau=-\log(abc)$。相对切向保真度损失为
-$$
-\delta_1=\frac{(1-a)(1-b)}{2(1+ab)}.
-$$
-两条路线共用 $C$ 到 $D$ 的末段输运，故相对比较归结为第一个直角三角形。[圆旋子路线的余弦乘积与有序标架](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+### 有限读数与带符号提升 {#ou-two-axis-sampled-proper-time}
 
-再把两次折线路线与 $A$ 到 $D$ 的直达弧比较。在 $C$ 点的同一切标架中，闭环等于两个三角环 $C\to A\to B\to C$ 与 $C\to D\to A\to C$ 的乘积。它们的轴是环境四空间中对应两个三角形平面的单位法向。第一轴为 $\pm Q$。第二轴垂直于 $Q$，因为其平面由 $N_D=cN_C+\sqrt{1-c^2}Q$ 含有 $Q$。因此两个单位旋子乘积的实部等于各自实部的乘积。Gram 公式给出保真度
+`ARGUED` 设静态乘积时空中，在时刻 $T_j$ 精确读出旋转 $R_j$，速率上限 $0<v<1$。已知带符号起点和另行指定的带符号终点须投影到相应采样。令 $\Delta_j=T_j-T_{j-1}$。对给定带符号采样提升，若相邻球面距离为 $d_j$，可行条件恰为每段 $d_j\le v\Delta_j$。其固有时的完整区间为
+
 $$
-1-\delta_3=\frac{(1+a)(1+b)(1+c)}{4(1+abc)}.
+\left[\sqrt{1-v^2}\sum_j\Delta_j,\ \sum_j\sqrt{\Delta_j^2-d_j^2}\right].
 $$
 
-固定钟读数后，$x\mapsto\log(1+e^{-x})$ 的严格凸性保证分子在 $a=b=c=e^{-\tau/3}$ 时最小。因此锐损失为 $1-\cosh^3(\tau/6)/\cosh(\tau/2)=\tau^2/12+O(\tau^4)$。对乘积为 $w=abc$ 的一次接合，两个重叠之和取最小时的锐损失为 $(1-\sqrt w)^2/[2(1+w)]=\tau^2/16+O(\tau^4)$。采用 Cayley 标定 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$，二者的首项分别为 $1/(768\gamma^4)$ 与 $1/(1024\gamma^4)$。在三腿平衡分段处直接比较匹配的一次与两次接合路线，所得损失为 $\delta_1=1/(2304\gamma^4)+O(\gamma^{-6})$。
+恒速最短弧取得上端。每段追加有限往返并作恒速重参数化，即可实现其余各值。末端符号未指定时，逐段选择距离为 $a_j=\theta_j/2$ 的较近提升，$\theta_j$ 为主相对旋转角。若近提升已违反任一段的速率上限，整组采样不可行。近提升可行时，若要求相反末端符号，须在奇数条边上选距离 $b_j=\pi-a_j$ 的另一提升。若没有满足 $b_j\le v\Delta_j$ 的边，相反末端符号不可行。否则最大固有时是近提升序列的上端减去这些边中的最小罚值 $\sqrt{\Delta_j^2-a_j^2}-\sqrt{\Delta_j^2-b_j^2}$。所有采样同为一个带符号旋子时，总时固定时，静止与按速率上限往返之间的区间在任意有限采样数下都保持同样宽度。[精确采样区间与复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302432737)
 
-### 以同一恒定速率匹配实际弧长 {#ou-body-equal-speed-one-two-joins}
+### 有速度变差预算的采样 {#ou-two-axis-finite-stability}
 
-`ARGUED` 一次和两次正交接合也能有相同的实际弧长。令腰宽为 $r_0=(\sqrt2-1)/2$。在上述三腿构造中取法向腿角 $\epsilon/r_0,\sqrt2\epsilon/10,\epsilon/(10r_0)$。实际各腿长除以 $\epsilon$ 后分别趋向 $1,1/10,1/10$。腰部附近的逆 Gauss 度量为 $d\lambda^2/2+r(\lambda)^2d\omega^2$，其中 $r(\lambda)=(\sqrt2\cos\lambda-1)/2$，$d\omega^2$ 为角向单位球面的度量。在经向和纬向法向切向上计算其微分，即得三条极限。
+`ARGUED` 设两迹带符号起终点相同、速率至多为 $v$，且环境空间的速度变差之和至多为 $B_q$。采样时合并读数差至多为 $\epsilon<2\sqrt\mu$，最大采样间隔为 $\Delta$。当 $2v\Delta<\pi-4\arcsin(\rho/2)$ 时，各采样处符号一致，因为跨到异号支需要更大的相对行程。比较较近的采样点，得到统一带符号弦差至多为 $\rho+v\Delta$。在速度球内 $\sqrt{1-|u|^2}$ 的 Hessian 范数至多为 $(1-v^2)^{-3/2}$。对两速度插值并利用同端点分部积分，得到
 
-固定端点 $N_A,N_D$，构造在中间法向 $N_K$ 处末腿为纬向的一次接合路线。令 $w=N_A\cdot N_D$，以 $M_D$ 表示 $N_D$ 处法向球上朝纬度增加方向的单位经向，再令 $f=\sqrt{1-N_{D,0}^2}$、$\ell=N_{D,0}/f$。对 $N_D$ 处的单位纬向切向 $E$，记 $p=N_A\cdot E$、$C_*=w-\ell N_A\cdot M_D$。小角区域内有 $C_*>0$。当 $p>0$ 时取
 $$
-z=\frac{p}{\sqrt{C_*^2+\ell^2p^2}},\qquad
-\theta=\arctan z,\qquad
-V=\ell zM_D+\sqrt{1-\ell^2z^2}\,E,\qquad
-N_K=\cos\theta\,N_D+\sin\theta\,V.
+|\tau(p)-\tau(q)|\le\frac{(\rho+v\Delta)B_q}{2(1-v^2)^{3/2}}.
 $$
-于是 $N_{K,0}\cos\theta=N_{D,0}$，且 $N_A\cdot V=w\tan\theta$。第一式使 $K$ 处朝 $D$ 的切向为纬向。第二式给出 $(N_A\cdot N_K)(N_K\cdot N_D)=w$。故法向接合和实际接合都为直角，且端点钟与三腿路线相同。
 
-令 $M=1/10$ 为实际经向位移除以 $\epsilon$ 的首阶值，$U=\sqrt{101}/10$ 为其纬向对应值。在 $N_D$ 处纬向平面连续选择方向 $E$，使其在 $N_A$ 的纬向部分上的投影为最大投影的 $x/U$ 倍，其中 $1/10\le x\le1/2$。则直角路线两腿的实际长度除以 $\epsilon$ 后趋向 $x$ 和 $\sqrt{M^2+U^2-x^2}$。这是因为 $\theta=p+O(\epsilon^2)$，腰部逆 Gauss 微分把该纬向位移换算为实际长度 $x\epsilon+O(\epsilon^2)$。另一腿包含剩余的正交纬向分量及经向分量。展开在此 $x$ 闭区间上一致。$x=1/10$ 时极限总长为 $(1+\sqrt{101})/10<6/5$，而 $x=1/2$ 时为 $(5+\sqrt{77})/10>6/5$。当 $\epsilon>0$ 足够小时，精确长度保留这些严格不等式。由 $x$ 的连续性，存在一条单接合路线的实际长度恰等于三腿总长。
+若两个轨迹都与同一组误差至多为 $\eta$ 的读数相容，则用 $\epsilon=2\eta$。即使精确采样，在一个间隔以固定速率 $w\in(0,v]$ 往返一次，比全程静止少 $\Delta(1-\sqrt{1-w^2})$ 的固有时，速度变差至多为 $4w+w^2\Delta$。给定任何正变差预算，取足够小的固定 $w$，即可达到采样间隔的一次阶。[有限取样稳定界与独立复核](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302568438)
 
-在光速归一为一的静态乘积时空中，以相同恒定实际弧长速率 $0<v_0<1$ 遍历两条路线。由于弧长相等，两条路线的坐标时长和固有时长都相同，法向端点钟也相同。圆法向球的反对称横向分析器可用于两条路线共用的环境切标架。它在一次接合路线上为零，在三腿路线上的幅度为 $|\det(N_A,N_B,N_C,N_D)|/(2\sin d)>0$，其中 $d=\arccos w$。三个剩余法向方向使其行列式非零。钟及遍历时间等价仍留下可测的实际输运差。[三角与三腿路线的横向分析器](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
-
-若经典 RH 正零点的虚部为 $\gamma$，则当 $\gamma$ 足够大时可精确指定 Cayley 重叠 $w_\gamma$。三条腿的余弦乘积在小正区间从一连续严格递减。令 $w=w_\gamma$ 所得唯一 $\epsilon$ 为 $\gamma^{-1}$ 阶，横向分析器为 $\gamma^{-2}$ 阶。零点虚部在这里作为指定标定的输入。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
+实验总时足够长时，符号窗在固定误差容限下可取锐。设 $\alpha=2\arcsin(\rho/2)$，取 $e$ 为两轴读数的最弱体轴。反向大圆 $e^{ex}$ 和 $e^{-ex}$ 的读数差是 $2\sqrt\mu|\sin 2x|$。在一个间隔内以速率 $v$ 从 $x=\alpha/2$ 走至 $x=(\pi-\alpha)/2$，用时 $(\pi-2\alpha)/(2v)$，两个采样端点的光学差均为 $\epsilon$，带符号支在这段内改变。反向走回并在两端接到 $x=0$，即可匹配带符号起终点。出现此类异号采样的最短实验室总时为 $(\pi-\alpha)/v$，因为相对球面距离须至少增至 $\pi-\alpha$ 再返回，相对速率至多为 $2v$。[符号窗与总时锐界](https://github.com/the-omega-institute/trureturing-books/issues/4090#issuecomment-7302691210)
 
 ## 用实际测地线腿测量角向环流 {#ou-induced-geodesic-angular-circulation}
 
@@ -467,6 +453,48 @@ $$
 固定解析的输运律、制备和标量读出。腰部度量解析，短测地线对数在共同凸邻域内解析。两次接合的五个约束各除以尺度平方后均解析，腰点的雅可比可逆。一次接合约束在两个镜像分别横截，剩下的等长方程在所选根 $x=(6-\sqrt{15})/10$ 处导数非零。因此固定镜像的顶点及各腿输运可解析延拓至尺度零。若两个这样的读数在无穷多个不同零点尺度精确吻合，取差后由一维解析恒等定理，它们在腰点附近全都吻合。只要读数差的首项为 $a_m\eta^m$ 且 $a_m\ne0$，充分小尺度上的绝对差就至少是 $|a_m|\eta^m/2$；实验分辨还要让这个差超过两次读数的误差之和。
 
 若制备允许任意光滑的辅助联络，在所选路线族共同凸邻域的充分小尺度内，可以使所有匹配的充分高零点读数精确吻合，并在该范围内相邻的不同零点之间处处可分。有限个较低的纵坐标能否实现相应的腰部路线，需要另行核对几何存在性。把重合度反解为 $t=w/(2\sqrt{1-w^2})$，取实的黎曼完成函数 $f=\Xi(t)=\xi(1/2+it)$。在短路线两条腿的分离角窗内，分别安装相位 $(+f,-f)$ 或 $(+f,+f)$，长路与共同返回保持单位输运。角窗用沿腿积分为一的光滑函数制备，随尺度给出的积分来自同一件固定装置。完成函数及其各阶导数在实轴无穷远指数衰减，而 $t$ 在腰点只有一阶极点，因此两件装置都可在腰点光滑延零。沿初始方向 $i$ 两路仍给同一个 Hopf 方向。以长路作有符号旋量参考，两件装置测得的保真度差额为 $\sin^2 f$。在充分小尺度，它恰好在所取零点处为零，一个 $m$ 重零点给出 $2m$ 重的差额零点。这种判别依赖所选的观测量和输运正则性。[解析分支、光滑联络及临界线区间复算](https://github.com/the-omega-institute/trureturing-books/issues/3967#issuecomment-7345337308)
+
+## 同一实际边界上的一次与两次正交接合 {#ou-body-two-right-joins}
+
+`ARGUED` 对沿途四个单位法向 $N_A,N_B,N_C,N_D$，令 $a,b,c$ 为三个相邻锐角重叠。若两个局部法向接合都正交，则 $N_A\cdot N_C=ab$、$N_B\cdot N_D=bc$。写 $N_A=aN_B+\sqrt{1-a^2}P$ 和 $N_D=cN_C+\sqrt{1-c^2}Q$。局部等式使单位向量 $P,Q$ 都垂直于中间平面 $\operatorname{span}\{N_B,N_C\}$。因此
+$$
+N_A\cdot N_D=abc+\sqrt{(1-a^2)(1-c^2)}\,P\cdot Q.
+$$
+三腿全程的法向对数钟可加当且仅当 $P\perp Q$。三维边界的法向球中，中间平面的正交补为二维。在二维经纬截面中，正交补只有一维，因此腿角非零时两个局部接合无法满足全程等式。
+
+每组满足完整乘法律的 $0<a,b,c<1$ 都可在实际正则弧体上实现。令 $\beta=\arccos b$，取中间经向法向弧从纬度 $-\beta/2$ 到 $\beta/2$，虚部方向固定为 $i$。取 $P=j$、$Q=k$。另两腿在 $B,C$ 处是纬向的，由 Gauss 尺度可知实际接合也都正交。它们的第一坐标绝对值至多为 $\sin(\beta/2)<1/\sqrt2$。三条腿和锐角捷径都留在正则带内。跨越腰部的捷径两端第一坐标反号，每条锐角弧的两个正弦插值系数都在 $[0,1]$ 中。[正则法向带与实际直角接合判据](appendix-a-arc-body-transport.md#ou-body-normal-right-join)
+
+以 $A$ 到 $C$ 的逆 Gauss 捷径替代前两腿。末腿切向为纬向，两个法向切向又垂直，因此实际度量下 $C$ 处仍为直角。两条路线有同一对实际端点，分别有一次与两次正交接合，共同端点钟为 $\tau=-\log(abc)$。相对切向保真度损失为
+$$
+\delta_1=\frac{(1-a)(1-b)}{2(1+ab)}.
+$$
+两条路线共用 $C$ 到 $D$ 的末段输运，故相对比较归结为第一个直角三角形。[圆旋子路线的余弦乘积与有序标架](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+再把两次折线路线与 $A$ 到 $D$ 的直达弧比较。在 $C$ 点的同一切标架中，闭环等于两个三角环 $C\to A\to B\to C$ 与 $C\to D\to A\to C$ 的乘积。它们的轴是环境四空间中对应两个三角形平面的单位法向。第一轴为 $\pm Q$。第二轴垂直于 $Q$，因为其平面由 $N_D=cN_C+\sqrt{1-c^2}Q$ 含有 $Q$。因此两个单位旋子乘积的实部等于各自实部的乘积。Gram 公式给出保真度
+$$
+1-\delta_3=\frac{(1+a)(1+b)(1+c)}{4(1+abc)}.
+$$
+
+固定钟读数后，$x\mapsto\log(1+e^{-x})$ 的严格凸性保证分子在 $a=b=c=e^{-\tau/3}$ 时最小。因此锐损失为 $1-\cosh^3(\tau/6)/\cosh(\tau/2)=\tau^2/12+O(\tau^4)$。对乘积为 $w=abc$ 的一次接合，两个重叠之和取最小时的锐损失为 $(1-\sqrt w)^2/[2(1+w)]=\tau^2/16+O(\tau^4)$。采用 Cayley 标定 $w_\gamma=\gamma/\sqrt{\gamma^2+1/4}$，二者的首项分别为 $1/(768\gamma^4)$ 与 $1/(1024\gamma^4)$。在三腿平衡分段处直接比较匹配的一次与两次接合路线，所得损失为 $\delta_1=1/(2304\gamma^4)+O(\gamma^{-6})$。
+
+### 以同一恒定速率匹配实际弧长 {#ou-body-equal-speed-one-two-joins}
+
+`ARGUED` 一次和两次正交接合也能有相同的实际弧长。令腰宽为 $r_0=(\sqrt2-1)/2$。在上述三腿构造中取法向腿角 $\epsilon/r_0,\sqrt2\epsilon/10,\epsilon/(10r_0)$。实际各腿长除以 $\epsilon$ 后分别趋向 $1,1/10,1/10$。腰部附近的逆 Gauss 度量为 $d\lambda^2/2+r(\lambda)^2d\omega^2$，其中 $r(\lambda)=(\sqrt2\cos\lambda-1)/2$，$d\omega^2$ 为角向单位球面的度量。在经向和纬向法向切向上计算其微分，即得三条极限。
+
+固定端点 $N_A,N_D$，构造在中间法向 $N_K$ 处末腿为纬向的一次接合路线。令 $w=N_A\cdot N_D$，以 $M_D$ 表示 $N_D$ 处法向球上朝纬度增加方向的单位经向，再令 $f=\sqrt{1-N_{D,0}^2}$、$\ell=N_{D,0}/f$。对 $N_D$ 处的单位纬向切向 $E$，记 $p=N_A\cdot E$、$C_*=w-\ell N_A\cdot M_D$。小角区域内有 $C_*>0$。当 $p>0$ 时取
+$$
+z=\frac{p}{\sqrt{C_*^2+\ell^2p^2}},\qquad
+\theta=\arctan z,\qquad
+V=\ell zM_D+\sqrt{1-\ell^2z^2}\,E,\qquad
+N_K=\cos\theta\,N_D+\sin\theta\,V.
+$$
+于是 $N_{K,0}\cos\theta=N_{D,0}$，且 $N_A\cdot V=w\tan\theta$。第一式使 $K$ 处朝 $D$ 的切向为纬向。第二式给出 $(N_A\cdot N_K)(N_K\cdot N_D)=w$。故法向接合和实际接合都为直角，且端点钟与三腿路线相同。
+
+令 $M=1/10$ 为实际经向位移除以 $\epsilon$ 的首阶值，$U=\sqrt{101}/10$ 为其纬向对应值。在 $N_D$ 处纬向平面连续选择方向 $E$，使其在 $N_A$ 的纬向部分上的投影为最大投影的 $x/U$ 倍，其中 $1/10\le x\le1/2$。则直角路线两腿的实际长度除以 $\epsilon$ 后趋向 $x$ 和 $\sqrt{M^2+U^2-x^2}$。这是因为 $\theta=p+O(\epsilon^2)$，腰部逆 Gauss 微分把该纬向位移换算为实际长度 $x\epsilon+O(\epsilon^2)$。另一腿包含剩余的正交纬向分量及经向分量。展开在此 $x$ 闭区间上一致。$x=1/10$ 时极限总长为 $(1+\sqrt{101})/10<6/5$，而 $x=1/2$ 时为 $(5+\sqrt{77})/10>6/5$。当 $\epsilon>0$ 足够小时，精确长度保留这些严格不等式。由 $x$ 的连续性，存在一条单接合路线的实际长度恰等于三腿总长。
+
+在光速归一为一的静态乘积时空中，以相同恒定实际弧长速率 $0<v_0<1$ 遍历两条路线。由于弧长相等，两条路线的坐标时长和固有时长都相同，法向端点钟也相同。圆法向球的反对称横向分析器可用于两条路线共用的环境切标架。它在一次接合路线上为零，在三腿路线上的幅度为 $|\det(N_A,N_B,N_C,N_D)|/(2\sin d)>0$，其中 $d=\arccos w$。三个剩余法向方向使其行列式非零。钟及遍历时间等价仍留下可测的实际输运差。[三角与三腿路线的横向分析器](ch03-s04-s02-four-leg-orthogonal-routes.md#ou-four-leg-gram)
+
+若经典 RH 正零点的虚部为 $\gamma$，则当 $\gamma$ 足够大时可精确指定 Cayley 重叠 $w_\gamma$。三条腿的余弦乘积在小正区间从一连续严格递减。令 $w=w_\gamma$ 所得唯一 $\epsilon$ 为 $\gamma^{-1}$ 阶，横向分析器为 $\gamma^{-2}$ 阶。零点虚部在这里作为指定标定的输入。[冻结的经典 RH 陈述](ch03-riemann-zeros-fejer-and-landau.md#thm-ou-ch03-imported-rh)
 
 ## 短实际测地腿的精确代数输运 {#ou-oblique-geodesic-transcendence}
 
