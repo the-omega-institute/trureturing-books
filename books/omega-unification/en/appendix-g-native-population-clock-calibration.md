@@ -2,6 +2,8 @@
 
 Consider the [raw-clock histories of a complete native orbit](appendix-a-hopf-fiber-clocks.md#ou-native-clock-history-identification). Each path retains one spectral mark. The experiment below uses joint laws of durations from independently prepared paths to identify a common gain and the relative weights of legal gate addresses.
 
+If the width and center of the same full Poisson preparation are also unknown, the [population-law classification](#ou-population-unknown-preparation) still determines gain, width, squared center and relative weights. Center reflection and a common weight scale are invisible; on a predeclared compact box, a finite but unevaluated prefix length suffices. We first prove the explicit length bound for a known preparation, then treat the unknown preparation with its distinct premises.
+
 ## Identifying a retained mark from clock histories {#ou-population-mark-clock-histories}
 
 **A finite legal record never determines the mark.** At every finite supported mark, every original legal edge has strictly positive probability. Each finite legal record therefore has positive likelihood at every supported mark, giving $\pi_n(\lambda)>0$. With at least two marks, this refutes the assertion that every finite exact ray/raw-clock record uniquely determines its persistent ordinate. Even if an observer chooses when to stop from the observed history, a finite stopping prefix has positive probability under other marks and triggers the same stopping decision. Conditional on the initial ray, the countably many finite stopping prefixes thus cannot give a zero-error mark certificate. Single-step conditional distributions may nevertheless differ: statistical identifiability does not identify a parameter from a finite random realization.
@@ -156,6 +158,69 @@ Any finite dataset of realized paths has strictly positive likelihood under ever
 Distinguishing zero from positive gain requires the joint dependence of just two completions, a different question from identifying all positive parameters above. The [full-vector boundary expansion and weight profiling](appendix-a-native-population-stability.md#ou-native-zero-record-law) prove exact zero-gain matching for one completion and a signal of order $\kappa\log(1/\kappa)$ for every fixed full-record length at least two, with information distances, independent-path risk bounds and failure of uniform joint inverse stability as gain tends to zero. The [growing-record completion-budget result](appendix-a-native-population-stability.md#ou-native-growing-record-budget) separately proves an all-length Hellinger bound from the full mixture: with the same unknown true positive weights fixed, and an arbitrarily recalibrating zero-gain row shared across paths, a predeclared allowance $B_0(k)$ admits consistent testing exactly when $kB_0(k)\to\infty$, through an allocation and test independent of the weights. That argument also proves the one-path and fixed-path collision obstructions, their length boundaries and literal-duration cost comparison. It neither treats one realized path as a population law nor applies the fixed-length expansion to growing records.
 
 Return to the [statement and observation contract](appendix-a-hopf-fiber-clocks.md#ou-native-finite-population-calibration).
+
+## Population equivalence with an unknown Poisson preparation {#ou-population-unknown-preparation}
+
+`MODEL` Retain the preceding section's complete nonexceptional orbit, every actual duration and multiplicity, strict signed guard, positive finite weights, fixed raw units and independent preparations at ordinary instruction epochs. Each path still draws its mark once. The common unknown parameters are now $\kappa>0$, $a>0$, $u\in\mathbb R$ and the attained weights; $u$ denotes the original preparation center $u_0$, not a gate overlap. The full preparation family is unchanged. Set
+
+$$
+A=a^2>0,\quad V=u^2\ge0,\quad s=A+V,\quad c=A-V,\quad
+R_{A,V}(y)=\frac{y+s}{y^2+2cy+s^2},\qquad
+\mathcal S(A,V)=\sum_\lambda m_\lambda R_{A,V}(\lambda^2).
+$$
+
+Combining the original positive and negative ordinate terms gives exactly $Z_a(u)=2a\mathcal S(A,V)$, hence
+
+$$
+p_{A,V}(\lambda)=\frac{m_\lambda R_{A,V}(\lambda^2)}{\mathcal S(A,V)},\qquad
+M_h=\sum_\lambda p_{A,V}(\lambda)x(\lambda)^h\quad(h\ge1).
+$$
+
+Here $x(\lambda)$ remains the preceding section's conditional shortest-duration probability, and $M_h$ is the original probability that the first $h$ completions all have duration $t_1$. Varying the unknown parameters leaves the actual zero set, multiplicities and units fixed.
+
+**Exact classification (`ARGUED` written deduction).** For $m\ge2$ and two strictly positive gains, the following are equivalent: equality of all finite-length original population record laws; equality of every $M_h$; and
+
+$$
+\kappa'=\kappa,\qquad a'=a,\qquad (u')^2=u^2,\qquad
+w'(e^{-t_j})=Cw(e^{-t_j})\quad(1\le j\le m),\quad C>0.
+$$
+
+This is the complete observable parameter quotient. Off-orbit weights, the center sign, ordinate signs and occurrence labels at the same absolute ordinate remain invisible. The global classification here uses all prefixes; the [compact-box finite-prefix inverse](appendix-a-native-population-stability.md#ou-native-unknown-preparation-stability) separately proves a finite, box-dependent sufficient length. The known-preparation bound $2m-2$ cannot simply be transferred.
+
+**Recovering ordered atoms from moments.** Enumerate the actual distinct ordinates as $\lambda_1<\lambda_2<\cdots\to\infty$. Strict increase of $x$ makes
+
+$$
+\mu=\sum_{n\ge1}p_{A,V}(\lambda_n)\delta_{x(\lambda_n)}
+$$
+
+a probability measure on $[0,1]$ whose atoms are strictly increasing and individually isolated. Their sole accumulation point is one, which has no atom. Equal $M_h$ for every $h$, together with $M_0=1$, give equal polynomial integrals. This is the setting of [Hausdorff moment uniqueness on a compact interval](https://mathworld.wolfram.com/MomentProblem.html). The required approximation has a direct proof: for continuous $g$, the Bernstein polynomial is $B_ng(z)=\mathbb E g(K/n)$ with $K\sim\operatorname{Bin}(n,z)$. On $|K/n-z|\le\delta$, use uniform continuity; on its complement, use $\Pr(|K/n-z|>\delta)\le1/(4n\delta^2)$. Letting $n\to\infty$ and then $\delta\downarrow0$ gives uniform polynomial approximation. The two measures therefore integrate every continuous function equally. Continuous triangular functions shrinking to any point, followed by dominated convergence, recover its atom mass. Both measures are purely atomic, so they are equal.
+
+Strict positivity of every mass aligns the two atom sequences in increasing order: $x(\lambda_n)=x'(\lambda_n)$ and $p_{A,V}(\lambda_n)=p_{A',V'}(\lambda_n)$. This ordering is inferred from atom locations, not from observed latent labels. Full positive support also prevents skipping an initial mark or rescaling the zero set. Equality of $x,x'$ at infinitely many actual ordinates and the preceding exponential zero bound force the identity
+
+$$
+\sum_{j=2}^m r_je^{-\kappa d_j\lambda}
+=\sum_{j=2}^m r_j'e^{-\kappa'd_j\lambda}.
+$$
+
+Comparing the smallest exponents and using exponential independence gives $\kappa=\kappa'$ and every $r_j=r_j'$. We have first recovered the atoms; we have not integrated two different preparations as though they were one common known prior.
+
+**Recovering width and squared center from masses.** Canceling the known $m_{\lambda_n}$ in the equal masses gives $R_{A,V}(\lambda_n^2)/\mathcal S=R_{A',V'}(\lambda_n^2)/\mathcal S'$. Since $yR_{A,V}(y)\to1$, taking $\lambda_n\to\infty$ yields $\mathcal S=\mathcal S'$. The two rational functions then agree at infinitely many distinct points, so their cross-multiplied polynomial is identically zero:
+
+$$
+(y+s)(y^2+2c'y+(s')^2)=(y+s')(y^2+2cy+s^2).
+$$
+
+The constant coefficients give $s(s')^2=s's^2$. Since $s,s'>0$, we obtain $s=s'$; the $y^2$ coefficients then give $c=c'$. Thus $A=A'$, $V=V'$, or equivalently $a=a'$ and $(u')^2=u^2$. Cross multiplication includes $u=0$ and requires no assumption that the numerator and denominator are relatively prime. The known positive $c_j$ turn equal $r_j$ into one common positive scale on attained weights. Conversely, these parameter relations preserve the original mixing masses and each conditional kernel, hence every finite record law.
+
+**Original addresses add no hidden sensor.** For any length $\ell$, put $Q_\ell(J)=\sum_\lambda p_{A,V}(\lambda)\prod_hf_{\kappa\lambda}(t_{j_h})$. Recursively follow a legal address word $\boldsymbol\alpha$ from the known start. Its duration-class word $J=(j_1,\ldots,j_\ell)$ satisfies
+
+$$
+\Pr(\boldsymbol\alpha)=\frac{Q_\ell(J)}{\prod_hc_{j_h}}.
+$$
+
+Each class word has exactly $\prod_hc_{j_h}$ compatible address words. Given the class word, choose uniformly at each step among that class's addresses at the actual current state. This reconstruction kernel is independent of every unknown parameter; erasing address labels gives the reverse map. Exact equivalence and total variation distances are therefore preserved. The [full-ray and exact-jump-time contract](appendix-a-actual-body-transport.md#ou-native-raw-cut-prediction) also recovers the class word and is a deterministic readout of the address record, so it has the same parameter quotient.
+
+At $\kappa=0$, the full row $b_j/\sum_i b_i$ still identifies weight ratios, while every $a,u$ is invisible. For $m\ge2$, $M_2-M_1^2=\operatorname{Var}(x(\Lambda))$ is strictly positive at positive gain and zero at zero gain, so exact population laws distinguish them. For $m=1$, each step is uniform within the sole duration class, and every gain and preparation is invisible. Every finite collection of realized legal records still has positive likelihood at every admissible tuple. Neither the global classification nor compact-box finite population identification therefore gives a universally error-free certificate from finite random data. Selecting a physical preparation, gain and clock unit remains separate. This classification is `ARGUED` mathematics within the stated `MODEL`, not new Lean verification or complete unification.
 
 ## Calibrating three-channel sharing from prime jumps {#ou-population-prime-jump-sharing}
 

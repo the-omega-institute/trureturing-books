@@ -711,7 +711,7 @@ For $c=0$ both rotors are purely imaginary. The matching states span the full sy
 
 <a id="mirror-inverse-leg-calibrates-order"></a>
 
-### Calibrating the effect of order with both axes hidden
+## Calibrating the effect of order with both axes hidden
 
 `MODEL` The two fixed rotors $A,B$ have known spatial angles $t_1,t_2\in[0,\pi]$. The observer cannot see their axes $n,m$, but can repeatedly implement $AB$ and the word $AB^{-1}$ with the second leg reversed. Let $p_+,p_-$ be the probabilities of returning to the original Bell state after applying these operations to one half of a maximally entangled qubit pair. The same axes are required throughout. The two readings determine the signed overlap between the two forward orders:
 
