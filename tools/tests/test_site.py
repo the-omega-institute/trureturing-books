@@ -172,8 +172,12 @@ class SiteCase(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp(prefix="tbook-site-"))
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
-        self.site = replace(config.load_site(), pdf_release_only=False,
-                            epub_release_only=False, film_release_only=False)
+        # These tests build their own library, with a stable project Pages prefix.
+        self.site = config.Site(root=self.tmp, repo="the-omega-institute/trureturing-books-template",
+                                base_url="https://the-omega-institute.github.io/trureturing-books-template/",
+                                languages=["zh", "en"], default_language="en", title={"zh": "书库", "en": "Library"}, tagline={},
+                                trureturing_repo="the-omega-institute/trureturing", trureturing_branch="dev",
+                                book_order=[])
         self.build_root = self.tmp / "build"
         self.out = self.tmp / "out"
 
@@ -189,6 +193,8 @@ class SiteCase(unittest.TestCase):
         with mock.patch.object(site, "_media_module", media or fake_media()), \
              mock.patch.dict("sys.modules", {"tbook.cover": cover_mod}), \
              mock.patch.object(tbook, "cover", cover_mod, create=True), \
+             mock.patch.object(config, "load_site", return_value=self.site), \
+             mock.patch.object(paths, "BOOKS", self.tmp / "books"), \
              mock.patch.object(site, "_load_lock", return_value=lock or site_lock()), \
              mock.patch("tbook.site._warn"):
             return site.build(self.site, books, self.out, only=only, build_root=self.build_root)
@@ -247,9 +253,90 @@ class SiteHelpersTest(unittest.TestCase):
 class StaticSiteTest(SiteCase):
     def setUp(self):
         super().setUp()
-        self.site = replace(self.site, root=self.tmp)
         self.static = self.tmp / "static"
         self.out = self.tmp / "_site"
+
+    def site_pages(self, **settings):
+        self.site = replace(self.site, raw={"site": settings})
+
+    def test_custom_home_and_nested_mount_keep_catalogue_links_and_styles(self):
+        book = make_book(self.tmp)
+        fake_build(self.build_root, book)
+        home = write(self.tmp / "pages/chrono/home.html",
+                     '<a href="library/">Books</a><a href="docs/sdk/">SDK</a>')
+        write(self.tmp / "pages/chrono/dist/index.html", '<a href="zh/">中文</a><a href="en/">English</a>')
+        write(self.tmp / "pages/chrono/dist/zh/index.html", '<script src="../script.js"></script>')
+        write(self.tmp / "pages/chrono/dist/en/index.html", '<script src="../script.js"></script>')
+        write(self.tmp / "pages/chrono/dist/script.js", "export {};")
+        write(self.tmp / "pages/chrono/dist/theme.css", "body { color: black; }")
+        write(self.tmp / "pages/chrono/dist/.private/token.txt", "hidden")
+        write(self.static / "docs/guide/index.html", "guide alongside mount")
+        self.site_pages(homepage="pages/chrono/home.html", stylesheet="docs/sdk/theme.css",
+                        mounts={"docs/sdk": "pages/chrono/dist"})
+        self.run_build([book])
+        self.assertEqual((self.out / "index.html").read_bytes(), home.read_bytes())
+        self.assertEqual((self.out / "docs/guide/index.html").read_text(), "guide alongside mount")
+        self.assertFalse((self.out / "docs/sdk/.private").exists())
+        self.assertEqual((self.out / "docs/sdk/en/index.html").read_text(), '<script src="../script.js"></script>')
+        self.assertEqual((self.out / "docs/sdk/script.js").read_text(), "export {};")
+        for route, relative_css, links in (
+            ("library/", "../docs/sdk/theme.css", ("../test-book/", "../test-book/en/", "../en/")),
+            ("en/", "../docs/sdk/theme.css", ("test-book/", "../test-book/en/", "../zh/")),
+            ("test-book/", "../docs/sdk/theme.css", ("../library/", "en/")),
+            ("en/test-book/", "../../docs/sdk/theme.css", ("../", "../../test-book/en/")),
+        ):
+            with self.subTest(route=route):
+                page = (self.out / route / "index.html").read_text()
+                parsed = parse(page)
+                hrefs = [value for _, attr, value in parsed.links if attr == "href"]
+                self.assertLess(next(i for i, h in enumerate(hrefs) if "assets/site.css?" in h),
+                                hrefs.index(relative_css))
+                self.assertIn(("link", "href", self.site.base_url + route), parsed.links)
+                for href in links:
+                    self.assertIn(href, hrefs)
+        self.assertIn('id="home" href="/trureturing-books-template/library/"',
+                      (self.out / "404.html").read_text())
+        self.run_build([], only={"viz"})
+        self.assertEqual((self.out / "index.html").read_bytes(), home.read_bytes())
+        self.assertTrue((self.out / "library/index.html").is_file())
+
+    def test_stylesheet_from_static_loads_without_custom_home(self):
+        css = write(self.static / "site-theme.css", ":root { --tr-ink: black; }")
+        self.site_pages(stylesheet="site-theme.css")
+        self.run_build([])
+        self.assertIn('href="site-theme.css"', (self.out / "index.html").read_text())
+        self.assertEqual((self.out / "site-theme.css").read_bytes(), css.read_bytes())
+        self.assertFalse((self.out / "library").exists())
+
+    def test_invalid_site_inputs_preserve_existing_output(self):
+        self.run_build([])
+        old_home = (self.out / "index.html").read_bytes()
+        keep = write(self.out / "keep.txt", "existing output")
+        write(self.tmp / "pages/home.html", "custom")
+        write(self.tmp / "pages/project/index.html", "mount")
+        write(self.static / "manual/index.html", "static")
+        write(self.static / "blocked", "static file")
+        (self.tmp / "pages/outside").symlink_to(self.out, target_is_directory=True)
+        for settings, message in (
+            ({"homepage": "../home.html"}, "site.homepage"),
+            ({"homepage": "pages/missing.html"}, "site.homepage"),
+            ({"stylesheet": "missing.css"}, "site.stylesheet"),
+            ({"mounts": {"api": "pages/missing"}}, "site.mounts"),
+            ({"mounts": {"../api": "pages/project"}}, "site.mounts"),
+            ({"mounts": {"api": "_site"}}, "overlaps"),
+            ({"mounts": {"api": "pages/outside"}}, "symlink"),
+            ({"mounts": {"EN/api": "pages/project"}}, "generated site route"),
+            ({"mounts": {"manual": "pages/project"}}, "collides"),
+            ({"mounts": {"blocked/api": "pages/project"}}, "collides"),
+            ({"mounts": {"api": "pages/project", "API/v2": "pages/project"}}, "collides"),
+            ({"homepage": "pages/home.html", "mounts": {"library/v2": "pages/project"}}, "generated site route"),
+        ):
+            with self.subTest(settings=settings):
+                self.site_pages(**settings)
+                with self.assertRaisesRegex(config.ConfigError, message):
+                    self.run_build([])
+                self.assertEqual((self.out / "index.html").read_bytes(), old_home)
+                self.assertEqual(keep.read_text(), "existing output")
 
     def test_full_build_copies_static_pages_and_nested_assets(self):
         authored = {
@@ -432,7 +519,7 @@ class SiteBuildTest(SiteCase):
         self.assertNotIn("@@", (out / "assets" / "favicon.svg").read_text())
 
         index = (out / "index.html").read_text()
-        self.assertIn('data-lang="zh"', index)
+        self.assertIn('data-lang="en"', index)
         self.assertIn('data-langs="zh en"', index)
         self.assertIn("测试之书", index)
         self.assertIn("A Test Book", index)
@@ -534,6 +621,21 @@ class SiteBuildTest(SiteCase):
         self.assertIn('id="book-title"', (out / "en" / "index.html").read_text())
         self.assertIn('data-page-lang="zh"', (out / "zh" / "en" / "index.html").read_text())
 
+    def test_default_language_applies_to_neutral_pages(self):
+        book = make_book(self.tmp)
+        for default in ("en", "zh"):
+            with self.subTest(default=default):
+                self.site = replace(self.site, default_language=default)
+                out = self.run_build([book])
+                self.assertEqual(json.loads((out / "manifest.json").read_bytes())["site"]["default_language"], default)
+                for prefix, lang in (("", default), ("en/", "en"), ("zh/", "zh")):
+                    for page in ("index.html", "test-book/index.html"):
+                        html = (out / prefix / page).read_text()
+                        self.assertIn(f'<html lang="{config.bcp47(lang)}" data-lang="{lang}"', html)
+                        self.assertIn(f'data-lang-set="{lang}" aria-current="page"', html)
+                        self.assertIn(f'aria-label="{site.t(lang, "nav_site")}"', html)
+                self.assertIn(f'<html lang="{config.bcp47(default)}">', (out / "404.html").read_text())
+
     def test_escaping(self):
         book = make_book(self.tmp, title_zh='<script>alert("x")</script>', title_en="A & B")
         fake_build(self.build_root, book)
@@ -545,6 +647,17 @@ class SiteBuildTest(SiteCase):
             self.assertIn("A &amp; B", text)
             scripts = [t for t, a in parse(text).tags if t == "script"]
             self.assertEqual(len(scripts), 1)  # only assets/site.js
+
+    def test_nyx_reader_on_localized_pages(self):
+        self.site = replace(self.site, nyx_assistant=True)
+        book = make_book(self.tmp)
+        out = self.run_build([book])
+        for path in ("index.html", "en/index.html", "zh/test-book/index.html"):
+            page = out / path
+            assets = [(page.parent / src.split("?")[0]).resolve() for tag, attr, src in parse(page.read_text()).links
+                      if (tag, attr) in {("link", "href"), ("script", "src")} and "nyx-reader" in src]
+            self.assertCountEqual(assets, [(out / "assets" / name).resolve() for name in ("nyx-reader.css", "nyx-reader.js")])
+            self.assertTrue(all(asset.is_file() for asset in assets))
 
     def test_partial_outputs_and_css_cover(self):
         book = make_book(self.tmp)
@@ -1136,13 +1249,13 @@ class SharedLanguageTest(unittest.TestCase):
             for other in self.SCRIPTS:
                 self.assertEqual(self.run_script(other, stored=stored, nav="zh-CN")["lang"], "en", f"{picked_on} → {other}")
 
-    def test_query_beats_choice_and_browser_language_is_the_fallback(self):
+    def test_query_beats_choice_and_each_page_uses_its_own_default(self):
         for which in self.SCRIPTS:
             result = self.run_script(which, search="?lang=zh", stored={"tr-lang": "en"})
             self.assertEqual(result["lang"], "zh", which)
             self.assertEqual(result["stored"], {"tr-lang": "zh"}, which)
             self.assertEqual(self.run_script(which, search="?lang=invalid", stored={"tr-lang": "en"})["lang"], "en", which)
-            self.assertEqual(self.run_script(which, nav="en-US")["lang"], "zh" if which == "slides" else "en", which)
+            self.assertEqual(self.run_script(which, nav="en-US")["lang"], "zh" if which in ("slides", "site") else "en", which)
             self.assertEqual(self.run_script(which, nav="zh-TW")["lang"], "zh", which)
 
     def test_language_from_a_shared_link_carries_over_to_the_next_page(self):
