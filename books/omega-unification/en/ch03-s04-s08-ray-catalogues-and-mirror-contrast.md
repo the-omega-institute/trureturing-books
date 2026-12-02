@@ -942,6 +942,20 @@ Differentiating $D^2$ gives the maximum at $\rho=64$, or $E=1/17$. The condition
 
 Every polynomial endpoint average through degree seven is therefore exact. The first row also forces equal weights on the two settings to reproduce the round sixth moment. At degree eight the combined mean of $q_i^8$ is $15/256$ and the round mean is $7/128$, a difference of $1/256$. Two orientations of one endpoint set cancel a discrepancy of known degree, and the same coordinate reveals its next failure.
 
+<a id="mirror-hexagram-uniform-two-step-source"></a>
+
+**The [two-orientation endpoint average](#mirror-hexagram-two-rotor-cuts-seventh-moments) needs a uniform rotor input. How many native gate steps suffice?** `MODEL` Start at $+1$. At each step draw an independent uniform left and right trigram pair, update $q\mapsto lqr^{-1}$ and record the ordered address. Accept or discard a trial on the basis of its address history. The target is to make all twenty-four signed endpoint labels equiprobable among accepted trials.
+
+`ARGUED` Set $N_0(+1)=1$ and all other initial counts to zero. Count recursively by $N_{m+1}(q)=\sum_{l,r}N_m(l^{-1}qr)$. The gate-word counts below are **per individual endpoint**.
+
+| $\operatorname{Re}q$ | $-1$ | $-1/2$ | $0$ | $1/2$ | $1$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Number of endpoints | 1 | 8 | 6 | 8 | 1 |
+| One step $N_1(q)$ | 0 | 1 | 4 | 3 | 8 |
+| Two steps $N_2(q)$ | 144 | 140 | 192 | 180 | 240 |
+
+One step cannot reach $-1$. Among the $4096$ equally likely two-step words, at least $140$ lead to each endpoint. Fix an address ordering and retain the first $140$ words at each endpoint. Acceptance is $24\cdot140/4096=105/128$. Independent retries yield uniform samples. Any two-step filter that keeps the endpoint and accepts equal mass there is limited by the mass of $140$ words at the least frequent endpoint. This proves optimality for the specified filter. If only projective labels are read, a single step suffices. Pooling $q$ and $-q$ supplies at least four addresses per label. Keeping four at each gives acceptance $3/4$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
