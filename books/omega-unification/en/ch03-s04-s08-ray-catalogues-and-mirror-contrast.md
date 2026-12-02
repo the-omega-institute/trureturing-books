@@ -1016,6 +1016,20 @@ For uniqueness, write each active integer as $p_j a_j$, where $a_j\mid M$ is its
 
 The threshold $T/4$ is attained by a degree-one Fourier example. Take $0<b<c$ and $b+c<1$, and set $d_\pm(t)=\pm c+b\cos(2\pi t/T)$. For $T/4\le h\le H$, every allowed setting with at most three turns uses a union of complete quarters. Equal axis durations remove the constant difference $2c$ from the phase. Put $u=b\cos(2\pi t/T)$. The sum of the axial clock rates is even in $d$, so its full-run integral agrees between preparations by a half-period shift. The preparation contrast in the difference of axial rates is $g(c+u)+g(c-u)$, even in $u$, with the same integral on each quarter. Every allowed setting assigns two quarters to the first axis, so this contribution to the clock difference cancels as well. The analytic histories differ by $2c$ throughout yet give identical terminal clocks and phases.
 
+<a id="mirror-arc-phase-grid-sharp-minimax-error"></a>
+
+**What is the exact worst-case error for each bin average relative to a reference?** `MODEL` Use the [finite-bin terminal-phase instrument](#mirror-arc-finite-grid-three-turn-reconstruction), with $g=\sqrt2s\Delta>0$, circular error at most $\eta$ per report and a common unknown phase origin. Estimate all real contrasts $D_i-D_r$ with $|D_i|<1$, using maximum absolute component error. Start with $W=\{0,\ldots,N-1\}$ and $r=N-1$. Set $Q_j=(W\setminus\{r\})\cup\{j\}$ for $N\le j<2N$, and $P_i=(W\setminus\{i\})\cup\{N\}$ for $0\le i<r$. Including $W$ gives $2N$ settings. Each route makes at most three turns. The phase difference of $Q_j$ and $W$ measures $g(D_j-D_r)$, while $Q_N$ and $P_i$ measure $g(D_i-D_r)$. Each output therefore uses a single subtraction.
+
+`ARGUED` Write $\|u\|_{2\pi}$ for distance to $2\pi\mathbb Z$. The smallest guaranteed worst-case error is exactly
+
+$$
+E_*=\tfrac12\sup\{0\le z<4:\ \|gz\|_{2\pi}\le4\eta\}.
+$$
+
+A difference of two reported angles has error at most $2\eta$. For each bin, all compatible real contrasts lie in $(-2,2)$. The separation $z$ of any two must satisfy the displayed constraint. The midpoint between the infimum and supremum of this feasible set attains the upper bound.
+
+For the lower bound fix $i\ne r$. For any eligible $z$ take the two bin-average vectors $D^\pm=\pm(z/4)(2e_i-\mathbf1)$. Their targets at bin $i$ differ by $z$. These averages have magnitude strictly less than one and can be realized by bin plateaus with sufficiently short smooth transitions. On any balanced route the phase separation at a common origin is $\pm gz/2$. Let $n$ be a nearest integer to $gz/(2\pi)$ and offset the origins of the two preparations by $n\pi$. The circular separation on every route is then at most $2\eta$, so midpoint reports are compatible with both. Even using all balanced routes leaves worst-case error at least $z/2$. For $2g+2\eta<\pi$ and $\eta\le g$ the formula reduces to $E_*=2\eta/g$. At $g=\pi/2$ any $\eta>0$ gives $E_*=2$.
+
 <a id="mirror-s-arc-reunion-spin-reference"></a>
 
 [How can the spinor sign after a full rotation be read when the recombiner has an unknown common phase?](ch03-s04-norm-thirty-ray-contrast.md#hub-scale-s-arc-reunion-spin-reference)
