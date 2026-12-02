@@ -185,6 +185,26 @@ For a fixed nonzero ordinate $\gamma$, $F(t)=e^{i\gamma t}$ has $u/b\to0$. The o
 
 This calibration has a sharp finite tolerance. If every matrix-unit test is accurate to $\eta$ in each entry, every ray probability differs from $1/12$ by at most $\eta$. Indeed each probability is one quarter of the permutation weight plus its three appropriately signed sums, all four terms enclosed to accuracy $\eta$. Omitting one ray therefore costs at least $1/12$ in some tested entry. The bound is attained by leaving the other three weights in its permutation unchanged and distributing the missing mass equally among the eight rays of the other two permutations. This minimum concerns a single distribution that calibrates the entire conjugation average.
 
+<a id="ou-native-hurwitz-triple-distance"></a>
+
+**When a rotor is reused three times, how much detection probability does its distance from the nearest native ray guarantee?** `MODEL` Let $\mathcal H$ be the twelve Hurwitz rays, represented by the four coordinate units and the eight vectors $(1,\pm1,\pm1,\pm1)/2$. In a calibrated frame use the same unknown unit rotor $q$ to prepare three independent normalized Choi states. Projecting $q^{\otimes3}$ onto the orthogonal complement of the span of $\{h^{\otimes3}:h\in\mathcal H\}$ flags with probability $F(q)=5\sum_i q_i^4-4\sum_i q_i^6-1$. Write $d(q)=1-\max_{h\in\mathcal H}|q\cdot h|^2$ for the squared-overlap deficit from the nearest native ray.
+
+`ARGUED / CERT` Every unit rotor satisfies **$F(q)\ge(5/6)d(q)$**. The constant is sharp. At $(2,1,1,0)/\sqrt6$ the flag probability is $5/18$ and the deficit is $1/3$. Independent coordinate sign changes and permutations of this vector give all nonnative equality cases. In particular, if $d(q)\ge\delta$, the probability of missing the rotor in all $N$ independent three-use tests is at most $(1-5\delta/6)^N$.
+
+The following integer calculation verifies the bound globally. Sort the absolute coordinates and write $q=x/\sqrt S$ with $x_0\ge x_1\ge x_2\ge x_3\ge0$ and $S=\sum_i x_i^2$. The largest absolute overlap is $M/(2\sqrt S)$, where $M=\max(2x_0,\sum_i x_i)$. Regard the expression below as a polynomial in four nonnegative variables $\lambda_j$.
+$$
+24S^3(F-5d/6)=120S\sum_i x_i^4-96\sum_i x_i^6-44S^3+5M^2S^2,\qquad x=\sum_{j=1}^4\lambda_j v_j.
+$$
+Set $A=(1,0,0,0)$, $B=(1,1,0,0)$, $C=(2,1,1,0)$, $D=(3,1,1,1)$, $E=(1,1,1,0)$ and $G=(1,1,1,1)$. In the section $x_0=1$ the sorted region is the tetrahedron $ABEG$. The plane $\sum_{i>0}x_i=1$ passes through $B$ and meets $AE,AG$ on the rays $C,D$, respectively. On the far side the pyramid with apex $B$ has base $CEGD$. Splitting its base along $CG$ gives the last two rows.
+
+| Ordered generators and $M$ | Positive coefficients out of 84 | Least positive coefficient | Four pure sixth-power coefficients | Least of the six $\lambda_i^3\lambda_j^3$ coefficients, $i<j$ |
+|---|---:|---:|---|---:|
+| $A,B,C,D$, $2x_0$ | 78 | 16 | $0,16,0,576$ | 112 |
+| $B,C,E,G$, $\sum_i x_i$ | 78 | 9 | $16,0,9,0$ | 448 |
+| $B,C,D,G$, $\sum_i x_i$ | 78 | 16 | $16,0,576,0$ | 896 |
+
+To reproduce a row, form the four linear polynomials $x_i=\sum_j(v_j)_i\lambda_j$ from its ordered generators. Substitute them above and collect the coefficients of $\lambda_1^{k_1}\cdots\lambda_4^{k_4}$ for $\sum k_j=6$. The remaining six coefficients in each row are zero. When any two $\lambda_j$ are positive, their mixed cubic product is strictly positive. On a single generator the pure sixth-power coefficient vanishes only at $A,C,G$. The rays $A,G$ are native, and $C$ gives the stated nonnative equality direction.
+
 ### Calibration on real spinor rays {#ou-fiber-real-spinor-ray-calibration}
 
 [Calibration on real spinor rays](appendix-a-native-frame-return-tests.md#ou-return-real-spinor-ray-calibration).
