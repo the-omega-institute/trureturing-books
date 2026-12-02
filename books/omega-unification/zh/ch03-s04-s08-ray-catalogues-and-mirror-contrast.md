@@ -516,94 +516,14 @@ $$
 - <a id="mirror-four-angle-clock-inverse"></a> [从一个固定的四方向观察角连续扫描，能否解开两种延迟的混合？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-four-angle-clock-inverse)
 - <a id="mirror-midpoint-rotated-grid-mode-error"></a> [每次把有限采样格转过一个随机角度，能否定量比较它和连续中点圆？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-rotated-grid-mode-error)
 
-<a id="mirror-native-fixed-endpoint-midpoint-circle"></a>
+- <a id="mirror-native-fixed-endpoint-midpoint-circle"></a> [保持起点和终点固定时，§38.18 的 64 个地址可以把中点窗转到哪些方位？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-native-fixed-endpoint-midpoint-circle)
+- <a id="mirror-hurwitz-hub-midpoint-rationality"></a> [两个端站都是有理单位旋子，就能选到一条经过有理单位中点的双段路线吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-midpoint-rationality)
+- <a id="mirror-midpoint-exchanging-endpoints"></a> [如果仪器允许起点和终点交换，原生门能否把中点 $j$ 送到 $k$？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-midpoint-exchanging-endpoints)
+- <a id="mirror-hurwitz-hub-midpoint-height"></a> [有理单位中点要用多大的分母，才能把第二段逼近四分之一圆弧？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-midpoint-height)
 
-**保持起点和终点固定时，§38.18 的 64 个地址可以把中点窗转到哪些方位？** `MODEL` 有符号的端点取 $1,i$，[中点圆](#mirror-right-turn-midpoint-vector)为 $m=j\cos\theta+k\sin\theta$。在固定外部标架内比较[原生双侧旋子](#mirror-ou-ray-native-joint-subgroup)的地址作用。每一步为 $x\mapsto u_s x\bar u_t$，$u_s=(1+s_1i+s_2j+s_3k)/2$，三个符号各取 $\pm1$。合成后仍为 $x\mapsto Lx\bar R$，$L,R$ 在由 24 个 Hurwitz 单位构成的群中。
-
-`ARGUED` 保持 $1$ 强制 $L=R$，再保持 $i$ 强制 $Ri=iR$。单位中只有 $\pm1,\pm i$ 位于 $\operatorname{span}(1,i)$。因此有符号中点只会保持或变成 $-m$。若两个端点只按带标签的射线保持，则 $L=\pm R$，且 $Ri\bar R=\pm i$。与 $i$ 反对易的单位位于 $\operatorname{span}(j,k)$，只有 $\pm j,\pm k$。允许的 $R$ 于是恰在八元四元数群内。它们在 $j,k$ 平面上的作用是两坐标分别取号；对中点射线，即 $\theta$ 模 $\pi$，只剩 $\theta$ 与 $-\theta$ 两种作用。
-
-这些作用均可由合法地址实现。以 $u_{+++}$ 左乘 $u_{+-+},u_{++-},u_{-++}$，依次得到 $i,j,k$。在两侧同步选取同样的两个因子即可分别实现这三种共轭。恒等变换可用一个因子与其逆元配对合成。单步若保持射线 $[1]$，正实部要求两因子相同，而每个这种因子的共轭都把 $i$ 轴送到另一个坐标轴。故没有单个地址同时保持这两条带标签射线。即使任意多步，固定两端的门字也不能把中点 $j$ 送到射线 $[k]$。实验中额外旋转一个观察窗，需要标定实施该旋转的操作。
-
-<a id="mirror-hurwitz-hub-midpoint-rationality"></a>
-
-**两个端站都是有理单位旋子，就能选到一条经过有理单位中点的双段路线吗？** `MODEL` 取起点 $p=1$，终点为[原生中心旋子](#mirror-ou-ray-native-joint-subgroup) $H=(1+i+j+k)/2$。要求两段都是四分之一大圆弧，因此单位中点 $m$ 必须同时正交于 $p,H$。在实数球面上，所有解组成圆。例如 $(i-j)/\sqrt2$ 是其中一点。此处约束的是每段的圆心角。由于 $p\cdot H=1/2$，两段在中点的入射与出射切向内积是 $-1/2$。
-
-`ARGUED` 若 $m$ 是有理单位旋子，写成 $(Xi+Yj+Zk)/D$，其中 $D>0$ 且四个整数无公因子。两条条件给出 $X+Y+Z=0$ 和 $X^2+Y^2+Z^2=D^2$，从而 $D^2=2(X^2+XY+Y^2)$。所以 $D$ 为偶数，$X^2+XY+Y^2$ 亦为偶数。模二检查表明这要求 $X,Y$ 都为偶数，再由 $Z=-X-Y$ 知 $Z$ 为偶数，矛盾。有理射线 $[i-j]$ 的归一化需要 $\sqrt2$。读射影方向的仪器与要求有理单位制备的仪器在这里给出不同的可行性条件。
-
-保持两个带符号端点的原生门字必为与 $H$ 交换的 Hurwitz 单位的共轭。其虚部必须平行于 $i+j+k$，这样的单位只有 $\pm1,\pm H,\pm H^2$。共轭作用在中点圆上留下三个转动。用左、右因子相同且取 $H$ 或 $\bar H$ 的单个合法地址就能实现两个非平凡转动。
-
-<a id="mirror-midpoint-exchanging-endpoints"></a>
-
-**如果仪器允许起点和终点交换，原生门能否把中点 $j$ 送到 $k$？** `MODEL` 在[固定两端的中点实验](#mirror-native-fixed-endpoint-midpoint-circle)中，取 $p=1,\ u=i$，中点位于 $j,k$ 平面的单位圆。先保留端点符号，只允许把两端还原到原来的位置或对调。写门字为 $T(x)=Lx\bar R$。若 $T(1)=i$ 且 $T(i)=1$，就有 $L=iR$ 和 $Ri\bar R=-i$，所以 $R=\pm j,\pm k$。取 $(L,R)=(k,j)$，直接计算得到 $j\mapsto k,\ k\mapsto j$。取 $R=k$ 得到这两个输出的相反数。合上逐点保持端点的两种作用，整个有符号中点圆上恰有 $I,-I,S,-S$，其中 $S$ 交换 $j,k$。
-
-`ARGUED` 若仪器对端点只保留无序的两条射线，逐点保持射线允许两坐标分别换号。再加交换两端的作用 $S$，便得到平面内全部八个带符号的坐标置换。对中点也只读射线时，整体负号不可见，只剩四种变换。所有作用至多需要两个原生地址，因为两个八分体因子的乘积可以分别实现 $1,i,j,k$，左右两侧可独立选择。任一负的轴单位也可由正轴单位的分解取逆得到。单个地址无法把端点射线对保持为同一对：若它固定或交换两条射线，必须有 $Ri\bar R=\pm i$，而每个单步右因子都把 $i$ 轴送到另一个坐标轴。因此 $j\mapsto k$ 可以在两步中实现，此时两端的有序标记也随之改变。
-
-<a id="mirror-hurwitz-hub-midpoint-height"></a>
-
-**有理单位中点要用多大的分母，才能把第二段逼近四分之一圆弧？** `MODEL` 对[原生中心旋子](#mirror-hurwitz-hub-midpoint-rationality) $H=(1+i+j+k)/2$，让首段从 $1$ 到 $m=(Xi+Yj+Zk)/D$，这段严格为四分之一圆弧。设 $D>0$ 且四个整数无公因子。单位条件给 $X^2+Y^2+Z^2=D^2$。若 $D$ 偶，模四看三个平方都必须为偶数的平方，与既约性矛盾。故 $D$ 奇，且 $X+Y+Z$ 奇。于是第二段的重叠与偏离直角的角度满足
-
-$$
-|\langle m,H\rangle|=\frac{|X+Y+Z|}{2D}\ge\frac1{2D},\qquad
-\left|\arccos\langle m,H\rangle-\frac{\pi}{2}\right|\ge\arcsin\frac1{2D}.
-$$
-
-`ARGUED` 令 $D_r+X_r\sqrt2=(3+2\sqrt2)^r$，$r\ge1$。佩尔等式 $D_r^2-2X_r^2=1$ 保证 $m_r=(X_ri-X_rj+k)/D_r$ 恰为单位旋子，$k$ 分量的分子为一保证既约。每一项都有 $\langle m_r,H\rangle=1/(2D_r)$，分母从 $3,17,99$ 开始且无界。中点收敛到 $(i-j)/\sqrt2$。因此误差以 $1/D$ 为最优阶，系数 $1/2$ 在无穷多个分母处精确取到。仪器若报告平方重叠，下界相应为 $1/(4D^2)$。
-
-<a id="mirror-hurwitz-pell-zero-dark-samples"></a>
-
-**用零点钟读 Pell 有理中点时，分母增长会怎样改变样本数？** `MODEL` 对[有理中点](#mirror-hurwitz-hub-midpoint-height) $m_r=(X_ri-X_rj+k)/D_r$，给探测器增加一个已标定的耦合，将 $s=|\langle m_r,H\rangle|^j=(2D_r)^{-j}$ 作为相位延迟，$j=1$ 或 $2$。每次独立抽取宽度一泊松谱的一个零点纵坐标 $\gamma$，只保留平衡干涉仪的暗端点击，条件概率为 $\sin^2(\gamma s/2)$。增益取一，暗计数为零。通过把参考臂的延迟设为零制备对照。这样两种制备都可实施，零延迟是仪器设置。几何路线自身并未给出从内积到相位延迟的转换。
-
-给定等先验风险 $0<\alpha<1/2$，记 $A=\log(1/(2\alpha))$。把本制备代入[最优暗端检验](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-stopped-dark-port)，完整谱所需的最少独立记录数满足
-$$
- N_{\rm full}\sim\frac{4ZA(2D_r)^j}{j\log(2D_r)},\qquad
- N_{\rm prefix}\sim\frac{4A(2D_r)^{2j}}{\mathbb E_n\gamma^2}.
-$$
-第一个式子用完整泊松质量 $Z$ 及首素数前的对数展开，第二个固定一个非空有限前缀，在该前缀内归一。将仪器耦合从内积换为平方时，所需样本数的比值在完整谱下渐近于 $D_r$，在固定有限谱下渐近于 $4D_r^2$。
-
-`CERT` 取 $\alpha=0.05$，用[前 10142 个正高度](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/)配上负高度，每个高度读作表值两侧各 $3\cdot10^{-9}$ 的闭区间。以下是重新归一的有限谱在两种耦合下的**精确最少记录数**。将 $P_n=\sum_{\gamma>0}2\sin^2(s\gamma/2)/(1+\gamma^2)$ 和 $Z_n=\sum_{\gamma>0}2/(1+\gamma^2)$ 用区间算术累加。取 $p=P_n/Z_n$，用 $\lceil A/[-\log(1-p)]\rceil$ 检验每个整数门槛。
-
-| Pell 分母 $D_r$ | 内积延迟 | 平方延迟 |
-|---|---:|---:|
-| 3 | 3 | 6 |
-| 17 | 6 | 98 |
-| 99 | 21 | 32,075 |
-
-<a id="mirror-hurwitz-pell-neighbor-counts"></a>
-
-**只比较两个可制备的有理中点，需要多少次暗端读数？** `ARGUED` 比较相邻的 Pell 中点 $m_r,m_{r+1}$，沿用[已标定的相位延迟](#mirror-hurwitz-pell-zero-dark-samples) $s_r=(2D_r)^{-j}$。在等先验下记 $p_r$ 为 $m_r$ 的暗端概率。由于 $D_{r+1}/D_r\to3+2\sqrt2$，令 $v=3-2\sqrt2$，则 $p_{r+1}/p_r\to c$，完整谱取 $c=v^j$，固定非空零点表取 $c=v^{2j}$。前者来自 $s\log(1/s)$ 的首项，后者来自 $s^2$。两种制备都使用其几何残余提供的非零延迟。
-
-取 $n$ 个独立单比特记录，点击总数对这组二选一实验充分。当 $r\to\infty$ 且 $np_r\to\lambda>0$，两个二项分布在总变差意义下分别趋于均值 $\lambda,c\lambda$ 的泊松分布。逐个计数概率收敛，尾部由有界均值控制。令 $k=\lceil\lambda(1-c)/\log(1/c)\rceil$，泊松似然比在 $k$ 处跨过一。因此最优风险趋于
-$$
- R_c(\lambda)=\tfrac12\{\Pr_{\lambda}(K<k)+\Pr_{c\lambda}(K\ge k)\}.
-$$
-该函数从 $1/2$ 连续降到零。固定 $k$ 时其导数为 $(-\Pr_{\lambda}(K=k-1)+c\Pr_{c\lambda}(K=k-1))/2$，在每段内部严格为负；整阈值处的平局保持连续。趋零也可由相对于两个均值中点的集中性得到。因此若 $R_c(\lambda_c)=0.05$，借助增加样本不会提高最优风险，用 $\lambda_c$ 两侧的固定值夹逼，得最少记录数 $n_{\min}p_r\to\lambda_c$。
-
-| 概率比极限 $c$ | $\lambda_c$ 的区间 | 判向 $m_r$ 的最少点击数 $k$ |
-|---|---|---:|
-| $v$ | $(7.5435,7.5436)$ | 4 |
-| $v^2$ | $(3.9716,3.9717)$ | 2 |
-| $v^4$ | $(2.3228,2.3230)$ | 1 |
-
-用 $\Pr_\lambda(K<k)=e^{-\lambda}\sum_{a=0}^{k-1}\lambda^a/a!$ 检验每个区间端点即可复算。表给的是以 $p_r$ 缩放的渐近常数。例如完整谱、内积延迟在风险 $5\%$ 时要约 $7.5435/p_r$ 次记录，明显区别于零延迟参考的 $\log10/p_r$。
-
-<a id="mirror-hurwitz-pell-full-spectrum-sample-bracket"></a>
-
-**平方延迟很小时，如何认证完整谱的样本需求？** `ARGUED` 对[Pell 中点暗端实验](#mirror-hurwitz-pell-zero-dark-samples)，记完整谱 $Y=ZM$、$p=(1-M)/2$。取 $S=1/8$，在 $0<s<S$ 用[首个素数之前的显式方程](ch03-s04-s09-s01-prime-jump-calibration.md#jump-clock-law-local-logarithm)。写 $V(x)=Y(x)-\tfrac12\sinh x\log x$，则 $V(0)=Z$，且 $V''-V=f$，其中
-$$
- f(x)=-2\cosh(x/2)+\frac{e^{x/2}}{2\sinh x}
-             -\frac{\cosh x}{x}+\frac{\sinh x}{2x^2}.
-$$
-在 $(0,S]$ 上 $-2<f<-3/2$。可先消去 $1/(2x)$，再用 $x\le\sinh x\le x\cosh S$、$0\le\sinh x-x\le x^3\cosh S/6$、$0\le\cosh x-1\le x^2\cosh S/2$ 及 $x/2\le e^{x/2}-1\le x e^{S/2}/2$ 夹逼各差项。
-
-令 $r=\sinh s/\sinh S$，$J=1-\cosh s+r(\cosh S-1)$。区间上 $-\partial_x^2+1$ 的零边值格林核 $G(s,x)$ 非负，其对 $x$ 的积分为 $J$，因为 $J$ 两端为零且 $-J''+J=1$。将解写成两端值的齐次插值减去 $\int Gf$，得到
-$$
- p(s)=\frac J2+rp(S)+
- \frac{\tfrac12\sinh s\log(S/s)+E}{2Z},
- \qquad -2J\le E=\int_0^S G(s,x)f(x)\,dx\le-3J/2 .
-$$
-在 $S$ 只需一次谱校准。用前 10142 个正高度的 $Z_n,P_n(S)$ 区间和 $Z<0.04614$，遗漏暗端分子在 $[0,Z-Z_n]$ 中，所以 $P_n(S)/0.04614\le p(S)\le1-(Z_n-P_n(S))/0.04614$，外向舍入给出 $0.59428546<p(S)<0.60015014$。[完整质量界](#mirror-native-paired-heights-at-log-four)
-
-`CERT` 取平方延迟 $s=1/(4D_r^2)$ 和等先验风险 $5\%$，在上式代入 $\inf Z_n\le Z\le0.04614$ 后，以 $\lceil\log10/[-\log(1-p)]\rceil$ 转成记录预算。对 $D_r=17,99,577$，完整谱的最少记录数分别位于闭区间 $[85,87]$、$[1801,1824]$、$[44231,44724]$。对 $D_r=99$，$p(s)$ 位于 $(0.00126161,0.00127822)$。相比之下，该分母的同一前缀单独归一时需要 32,075 次。该区间估计同时使用谱质量及显式方程，适用于按所给零点律独立采样的探测器。
+- <a id="mirror-hurwitz-pell-zero-dark-samples"></a> [用零点钟读 Pell 有理中点时，分母增长会怎样改变样本数？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-zero-dark-samples)
+- <a id="mirror-hurwitz-pell-neighbor-counts"></a> [只比较两个可制备的有理中点，需要多少次暗端读数？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-neighbor-counts)
+- <a id="mirror-hurwitz-pell-full-spectrum-sample-bracket"></a> [平方延迟很小时，如何认证完整谱的样本需求？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-pell-full-spectrum-sample-bracket)
 
 <a id="mirror-native-register-axis-ambiguity"></a>
 
@@ -611,121 +531,15 @@ $$
 
 `ARGUED` 按时间次序比较两个地址字 $(1,462,1)$ 与 $(14,33,1)$。它们每个地址的左右卦相同，因此带符号起点 $1$ 全程固定。两个字的地址乘积均为 $462$，六个素数寄存器的累计指数完全相同。第一个字的特征为 $(+,+,+)$，直接共轭得到终点 $-i$。第二个为 $(-,-,+)$，共轭得到 $j$。第一个返回 $[i]$，第二个离开它。在固定字长的一步实验中没有回返，二步回返恰当两个特征异号，而这一条件由地址乘积的特征决定。因此三步是相同总账掩盖不同回返的最短字长。结论比较已选择的地址所实施的旋转。运行按优先级选取首个可整除分式的程序还取决于输入寄存器。
 
-<a id="mirror-rational-quarter-midpoint-criterion"></a>
-
-**给定任意两个有理单位端点，怎样判定是否存在精确有理的双段中点？** `ARGUED` 给定 $p,q\in S^3(\mathbb Q)$，记 $c=\langle p,q\rangle=A/B$ 为既约分数，$B>0$。若 $|c|<1$，则两段四分之一大圆弧有有理单位中点，当且仅当正整数 $B^2-A^2$ 的每个模四余三的素因子都出现偶数次。
-
-左乘 $\bar p$ 保持有理坐标、单位长度和内积，把端点化为 $1$ 与 $(c,v)$，其中 $v\in\mathbb Q^3$ 满足 $|v|^2=1-c^2$。所需中点便是 $v^\perp$ 中的有理单位向量。若有这样的向量 $m$，用有理正交反射把 $m$ 送到 $e_3$，$v$ 随之落在坐标平面中，所以 $1-c^2$ 是两个有理平方之和。反之，若 $a^2+b^2=1-c^2$，用反射把 $(a,b,0)$ 送到 $v$，同一反射便把 $e_3$ 送到所需的中点。将等长有理向量 $u$ 送到 $v$ 的反射有公式 $z\mapsto z-2\langle z,u-v\rangle(u-v)/|u-v|^2$，两者重合时用恒等变换。
-
-最后 $1-c^2=(B^2-A^2)/B^2$。若它是有理两平方和，清除分母给出某个平方倍的 $B^2-A^2$ 是整数两平方和。平方倍保持所有素因子指数的奇偶性。[冻结的自然数两平方和分类](lean:D5/S3/PrimeForms/SumTwoSquaresClassification.eq_sq_add_sq_iff_even_factorization)于是给出上述判据，也保证反向构造所需的平方表示。若 $q=\pm p$，可直接选 $p\,i$ 为中点。比如 $c=1/2$ 留下素因子 $3$ 的奇指数，得到[中心旋子障碍](#mirror-hurwitz-hub-midpoint-rationality)。对 $p=1,\ q=(2+i+2j)/3$，$B^2-A^2=5$，$k$ 就是一个有理单位中点。
-
-<a id="mirror-native-quarter-midpoint-census"></a>
-
-**§38.18 的原生端点中，哪些可以通过两段有理四分之一弧相连？** `ARGUED` 将起点 $p$ 和终点 $q$ 取自 24 个有符号 Hurwitz 单位，左乘 $\bar p$ 即化为从 $1$ 到相对单位 $\bar p q$。若该单位为 $\pm1$，原生中点有六个，即三个虚坐标轴的两种符号。若终点为带符号的虚坐标轴，中点有四个，即另两轴的两种符号。其余 16 个半整单位均由[中心旋子的奇偶性论证](#mirror-hurwitz-hub-midpoint-rationality)排除。改变分量符号保持该论证。因此 $24^2=576$ 个有序端点对中，有 $24\cdot 8=192$ 个容许有理单位中点。若端点只认射线，则 $12^2=144$ 对中有 $48$ 对。
-
-`CERT` 每个起点的 64 个单地址有不同的权重。以 $p=1$ 为例，输出 $1$ 的有 8 个，各个虚轴单位有 4 个，实部 $+1/2$ 的各单位有 3 个，实部 $-1/2$ 的各单位有 1 个。故一步地址中有 32 个的端点可以用两个有理四分之一弧连接。复算可将每个符号三元组 $s$ 写为 $u_s=(1+s_1i+s_2j+s_3k)/2$，对八种 $s$ 与八种 $t$ 各取一遍，统计 $u_s p\bar u_t$ 的四个倍整坐标。在任一原生起点，相对的一步分布相同，因为原生单位的共轭会置换八个单侧因子。
-
-对均匀选择的两条地址，第一步恰走四分之一弧有 24 种，第二步也有 24 种，合计 $576$ 个有序字，占 $4096$ 个字的 $9/64$。每个可行的有向几何中点与终点组合有 $4\cdot4=16$ 个字。返回 $p$ 和到达 $-p$ 各有 96 个字，到达与 $p$ 正交的六个原生终点各有 64 个字。最后这 $384$ 个字的两条切线还在中点正交，因为入射与出射切线的内积为 $-\langle p,q\rangle$。
-
-<a id="mirror-rational-quarter-path-denominator"></a>
-
-**若两个有理端点之间没有精确的有理双段路线，多走几段一定能补上吗？** `ARGUED` 这里每一站均须是有理单位旋子，相邻两站的实内积为零。对于一步 $x\to y$，相对旋子 $\bar x y$ 是有理纯虚单位。在既约表示中，三个虚分量分子的平方和等于分母的平方。偶分母会由模四同余强制三个分子全偶，故既约分母必奇。任意有限条这样的路线从 $p$ 走到 $q$，其各步相对旋子依次相乘恰为 $\bar p q$。四元数乘法只用整系数，奇分母的乘积约分后仍有奇分母。
-
-因此从 $1$ 经此类步进，任意有限步都到不了 $H=(1+i+j+k)/2$。这与[实球面上的中点圆](#mirror-hurwitz-hub-midpoint-rationality)及有理近似并存。也有端点在多走一步后就能精确相连。取 $u=(3+4i)/5,\ w=(1+2j+2k)/3$，则 $\langle u,w\rangle=1/5$，所以单段不可行。由[两平方和判据](#mirror-rational-quarter-midpoint-criterion)，$5^2-1=24$ 的素因子 $3$ 具有奇指数，双段亦不可行。三段路线 $u\to j\to i\to w$ 各相邻端点恰好正交。这个端点对在上述有理路径规则下所需的最少段数是三。
-
-<a id="mirror-hurwitz-hub-station-error"></a>
-
-**如果终站方位只标定到一个误差角，两段有理正交弧的障碍还能被检出吗？** `MODEL` 首站固定为 $1$，名义终站为 $H=(1+i+j+k)/2$，中点限于[分母至多 $B$ 的有理纯单位](#mirror-hurwitz-hub-midpoint-height)。对给定的 $m$，真实终站 $H'$ 若与它正交，所需的最小方位偏移为 $\arcsin|\langle m,H\rangle|$。这是 $H$ 到单位球上 $m^\perp$ 截面的球面距离。把 $H-\langle m,H\rangle m$ 归一化便得到最近的实单位终站。
-
-`ARGUED` 因 $|\langle m,H\rangle|\ge1/(2B)$，小于 $\delta_B=\arcsin(1/(2B))$ 的标定误差排除所有这样的中点。若 $B=3,17,99,\ldots$ 为佩尔族分母，该族中点恰有重叠 $1/(2B)$。因此允许实单位终站时，偏移恰等于 $\delta_B$ 即可实现两段精确正交。
-
-若真实终站也限为有理单位，临界点的结论会改变。在这些佩尔分母处，达到临界角要求投影的归一化因子为 $2B/\sqrt{4B^2-1}$。由于 $4B^2-1$ 严格位于相邻整数平方 $(2B-1)^2$ 与 $(2B)^2$ 之间，非零有理投影的归一化不是有理点。另一方面，截面 $S^3\cap m^\perp$ 包含有理点 $1$。穿过该点的有理直线与单位球的第二交点为有理点，用这些直线逼近实直线表明有理点在截面上稠密。因此在佩尔分母处，允许的角度只要严格大于 $\delta_B$，便能找到满足标定精度的有理终站。
-
-<a id="mirror-two-leg-joint-denominator-bound"></a>
-
-**允许两段都偏离正交，能否在同样的分母预算下做得更好？** `MODEL` 保持端点 $1,H=(1+i+j+k)/2$，取既约有理单位中点 $m=(W+Xi+Yj+Zk)/D$。把两段端站重叠的最大绝对值作为误差
-
-$$
-E(m)=\max\left\{\frac{|W|}{D},\frac{|W+X+Y+Z|}{2D}\right\}.
-$$
-
-`ARGUED` 四平方之和为 $D^2$。若 $D$ 奇，则四个分子的和为奇数，故 $E(m)\ge1/(2D)$。若 $D$ 偶，模四的约束和既约性强制四个分子全奇，继而模八可知 $D$ 是奇数的两倍。于是 $|W|\ge1$，故 $E(m)\ge1/D$。
-
-两界都有无穷多个取等例。令 $D_0^2-2X^2=1$ 为[纯中点族](#mirror-hurwitz-hub-midpoint-height)中的佩尔解，$D_0$ 奇。在分母 $D_0$ 取 $m=(Xi-Xj+k)/D_0$，首段严格正交而第二段的重叠为 $1/(2D_0)$。将它用法向量 $1-H$ 的欧氏反射交换两个端点，得到
-
-$$
-m'=\frac{1+(2X-1)i-(2X+1)j+k}{2D_0}.
-$$
-
-此时第二段严格正交，首段的重叠为 $1/(2D_0)$。分子含一，故新分母 $2D_0$ 已既约。这个反射的行列式为 $-1$，原生双侧门的行列式为 $+1$。若只需把给定的纯中点 $m$ 变为 $m'$，单个合法地址 $x\mapsto\bar H x\bar H$ 就够了。对纯虚 $x$，直接展开可得它与上述反射在 $x$ 上的值相同。该地址把 $1$ 送到 $-H$，把 $H$ 送到 $\bar H$。
-
-<a id="mirror-rational-quarter-path-three-classes"></a>
-
-**除了判定从 $1$ 能走到哪一侧，还能为每个起点标记所有有理正交步必定保持的量吗？** `ARGUED` 记 $\mathbb Z_{(2)}$ 为能够用奇分母表示的有理数。单位四元数群 $S^3(\mathbb Q)$ 中，四个坐标均在 $\mathbb Z_{(2)}$ 的元素组成子群 $K$。乘法和共轭取逆都保持这一性质。[每条有理四分之一弧的相对旋子](#mirror-rational-quarter-path-denominator)属于 $K$。
-
-取 $H=(1+i+j+k)/2$。共轭 $x\mapsto Hx\bar H$ 循环置换三个虚坐标，故保持 $K$。设有理单位旋子 $x$ 的既约分母为偶数。由模四与模八的平方余数，该分母是奇数的两倍，四个分子全奇。因此 $2x=(a,b,c,d)$ 的四坐标在 $\mathbb Z_{(2)}$ 中为奇数，取模四时按奇分母的逆元计算。$\bar H x$ 与 $H x$ 的实部分别是
-
-$$
-\frac{a+b+c+d}{4},\qquad \frac{a-b-c-d}{4}.
-$$
-
-两个分子均偶，其和为 $2a\equiv2\bmod4$，故恰有一个分子是四的倍数。每个乘积的其他分量，其分子均与该实部分子模四相同或相反。相应符号和只在偶数个位置变号，或整体取负。因而 $\bar Hx,Hx$ 恰有一个在 $K$。由于 $H^3=-1\in K$ 而 $H,H^2\notin K$，得到三个互异陪集 $K,HK,H^2K$。$H$ 规范化 $K$ 且这三个陪集覆盖全群，所以 $K$ 正规，陪集在乘法下构成三阶循环群。
-
-每一步的相对旋子都在 $K$，故沿有理正交步的路径这个三值标签恒定。在 24 个原生单位内，每类恰有 8 个。同类两点的相对旋子在八元四元数群中，可以用至多两段原生四分之一弧连接。对于全部有理单位旋子，这里的论证给出标签相同这一必要条件。
-
-<a id="mirror-hub-two-paths-same-transport"></a>
-
-**两个端站和全部方向输运都已确定，随身钟还可能区分路线吗？** `MODEL` 在单位圆球 $S^3$ 取 $p=1,\ q=H=(1+i+j+k)/2$。用 $m=i$ 或 $m'=-(i+2j+2k)/3$ 作中点，每段沿短大圆弧行走。两条首段都是四分之一弧。第二段的端点重叠分别为 $1/2$ 与 $-5/6$，所以两条总弧长分别是 $L=\pi/2+\pi/3$ 和 $L'=\pi/2+\arccos(-5/6)$。
-
-`ARGUED` 在非对径端点 $x,y$ 间，圆度规的平行输运为 $P_{xy}(v)=v-\langle v,y\rangle(x+y)/(1+\langle x,y\rangle)$，其中 $v\perp x$。将首段和第二段各代入一次，两种中点在起站切向基 $i,j,k$ 上都给出同一个矩阵。按 $1,i,j,k$ 的环境坐标书写，它的三列是
-
-$$
-\frac16
-\begin{pmatrix}
--5 &-1 &-1\\
-3 &-3 &-3\\
-1 &5 &-1\\
-1 &-1 &5
-\end{pmatrix}.
-$$
-
-因此携带任意多个初始方向并在终站读取，都得到相同的平行输运。在静态乘积时空 $dt^2-ds_{S^3}^2$ 中另作计时实验。规定共同的出发和重逢时刻，实验室总时长 $T>L'$，每条路线分别以恒定空间速率走完，转角处允许瞬时改变方向。两只钟分别累计 $\sqrt{T^2-L^2}$ 与 $\sqrt{T^2-(L')^2}$，后者更小。这个钟差来自明确给定的度规、行程和速度协议。
-
-<a id="mirror-rational-quarter-components"></a>
-
-**同一个标签能保证两个有理测站之间存在有限条正交弧吗？** `ARGUED` 可以。[三个标签](#mirror-rational-quarter-path-three-classes)给出的就是连通分支。这里允许所有有理单位四元数作为有符号测站。令 $G=S^3(\mathbb Q)$，令 $N$ 为全体有理纯单位四元数生成的子群。从 $1$ 起逐次右乘这些生成元，恰好遍历从 $1$ 经有限步可达的点，因为 $\langle p,q\rangle=\operatorname{Re}(p^{-1}q)$。共轭保持实部和范数，所以 $N$ 正规，又因它含有 $i,j$ 而非中心。
-
-用 $G_2$ 表示哈密顿四元数在 $\mathbb Q_2$ 上的范数一群。这里可用 Margulis 的正规子群定理，取原定理中的有限指数子群为 $G$ 本身。唯一的有限分歧素数是 $2$。在 $\mathbb Q_2$ 上，若四平方和为零，清分母并约去公因子后有奇坐标。模四迫使四项全奇，模八的和便为四，矛盾。在奇素数 $\ell$ 处，平方剩余集合与负一减平方剩余集合各有 $(\ell+1)/2$ 个元素，必有交点。方程 $x^2+y^2=-1$ 在模 $\ell$ 下有解且有非零偏导，由 Hensel 引理可提升，给出范数的非零迷向量。故这些处的代数分裂。Margulis 的定理遂给出 $N=G\cap W$，其中 $W$ 是 $G_2$ 的开子群。开子群也是闭集，所以 $N=G\cap\overline N$，闭包取在 $G_2$ 中。[Margulis，定理 1](https://www.mathnet.ru/eng/dan43603)
-
-现在计算这个闭包。令 $K_2$ 为四坐标均在 $\mathbb Z_2$ 的范数一子群。纯有理单位的分母为奇数，故 $\overline N\subset K_2$。对 $x\in K_2$，模四恰有一个奇坐标。左乘 $\{\pm1,\pm i,\pm j,\pm k\}\subset N$ 中的元素可将它移到实部并使其为 $1\bmod4$。模八的范数条件表明，三个虚坐标中为 $2\bmod4$ 的有零个或两个。单位元、$((i+2j+2k)/3)i$ 及后者在 $H,H^2$ 下的共轭给出全部四种情形。因此 $N$ 命中 $K_2$ 在模四下的每一种剩余类。
-
-设已逼近到模 $2^r$，$r\ge2$。置 $t=2^{r-1}$。对 $e=i,j,k$ 有
-
-$$
-C_e=\frac{1-t^2+2te}{1+t^2}\equiv 1+2^r e\pmod{2^{r+1}}.
-$$
-
-取与 $e$ 垂直的坐标单位 $f$，则 $f^{-1}C_e$ 是纯单位，故 $C_e\in N$。剩余因子 $1+2^rz$ 的范数为一给出 $\operatorname{Re}z=-2^{r-1}\lVert z\rVert^2$。下一位实部已定，三个 $C_e$ 的乘积能校正三个虚部的任意下一位。由归纳，$\overline N=K_2$，再取全局交集得 $N=G\cap K_2=K$。于是同标签的两个测站之间必有一条有限有理正交路径。逐位逼近在证明中确定的是闭包；有限路径的存在还用到了正规子群定理。此论证没有给出所需步数的上界。
-
-<a id="mirror-hub-full-transport-mates"></a>
-
-**读出整个标架的输运后，中间测站还剩多少种可能？** `ARGUED` 在[两路同输运](#mirror-hub-two-paths-same-transport)的实验中取 $p=1$，$q=H=1/2+h$，$h=(i+j+k)/2$。每段都沿短大圆弧。把纯有理单位测站写成 $m=(4t/3)h+v$，其中 $t=m\cdot h$，$v\perp h$。将实测输运接上从 $q$ 直返 $p$ 的公共弧，在 $T_pS^3$ 得旋转 $U$。用有序基 $i,j,k$ 取叉积。把前节的逐弧输运公式依次用于三条边，得 $U$ 的 Cayley 向量
-
-$$
-w=\frac{m\times h}{3/2+t},\qquad
-U=(I+[w]_\times)(I-[w]_\times)^{-1},\qquad [w]_\times a=w\times a.
-$$
-
-因此完整的定向输运给出 $w$。设 $u=1+t>0$，则 $\lVert w\rVert^2=-1+3u/(u+1/2)^2$。两条路线有相同的 $w$ 时，比较其平方长度，可得 $u'=u$ 或 $uu'=1/4$。给定 $u$ 后，向量 $v=(4/3)(u+1/2)(h\times w)$ 唯一。于是另一中点由下式给出：
-
-$$
-u'=\frac1{4u},\qquad v'=\frac v{2u},\qquad
-m'=\frac{4(u'-1)}3 h+v'.
-$$
-
-这个变换保持有理性。由 $3/4-(u'-1)^2=(3/4-(u-1)^2)/(4u^2)$ 得 $m'$ 仍是单位，又由 $u'+1/2=(u+1/2)/(2u)$ 得它产生同一 $w$。再施一次返回 $m$。所以每个可达输运恰有两个有理测站，固定纬度 $t=-1/2$ 上恰有一个。平行于 $h$ 的两个实单位点的坐标含 $1/\sqrt3$，不属于有理测站。
-
-[Pell 路径](#mirror-hurwitz-hub-midpoint-height)给出一个可以计时的区别。若一条路有 $t=1/(2D)$，另一条路便有 $t'=-(3D+2)/(2(2D+1))$。增大 $D$ 时，第一条的第二段趋于四分之一大圆，另一条的第二段趋于 $\arccos(-3/4)$，约 $138.6^\circ$。每一对的全标架输运都相同。测量第二段端点的有符号内积或已校准的弧长，就能区分两路。
+- <a id="mirror-rational-quarter-midpoint-criterion"></a> [给定任意两个有理单位端点，怎样判定是否存在精确有理的双段中点？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-midpoint-criterion)
+- <a id="mirror-native-quarter-midpoint-census"></a> [§38.18 的原生端点中，哪些可以通过两段有理四分之一弧相连？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-native-quarter-midpoint-census)
+- <a id="mirror-rational-quarter-path-denominator"></a> [若两个有理端点之间没有精确的有理双段路线，多走几段一定能补上吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-path-denominator)
+- <a id="mirror-hurwitz-hub-station-error"></a> [如果终站方位只标定到一个误差角，两段有理正交弧的障碍还能被检出吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hurwitz-hub-station-error)
+- <a id="mirror-two-leg-joint-denominator-bound"></a> [允许两段都偏离正交，能否在同样的分母预算下做得更好？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-two-leg-joint-denominator-bound)
+- <a id="mirror-rational-quarter-path-three-classes"></a> [除了判定从 $1$ 能走到哪一侧，还能为每个起点标记所有有理正交步必定保持的量吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-path-three-classes)
+- <a id="mirror-hub-two-paths-same-transport"></a> [两个端站和全部方向输运都已确定，随身钟还可能区分路线吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hub-two-paths-same-transport)
+- <a id="mirror-rational-quarter-components"></a> [同一个标签能保证两个有理测站之间存在有限条正交弧吗？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-rational-quarter-components)
+- <a id="mirror-hub-full-transport-mates"></a> [读出整个标架的输运后，中间测站还剩多少种可能？](ch03-s04-s08-s01-reunions-and-path-dependent-readings.md#reunion-route-hub-full-transport-mates)
 
 <a id="mirror-quarter-native-bridge-observation"></a>
 
