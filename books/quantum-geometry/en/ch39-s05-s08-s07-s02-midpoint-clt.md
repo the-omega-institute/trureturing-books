@@ -250,6 +250,27 @@ For either the combined observable or the first-coordinate indicator, let $P$ be
 
 For arbitrary $h$ choose $m$ with $\Lambda^{-m-1}<|h|\le\Lambda^{-m}$. Unless an endpoint strip meets a depth-$m$ cylinder with $|T_m|\ge am$, interpolation bounds the absolute profile increment by $3am|h|/u+O_\rho(|h|)$. Choose $a>0$ small enough that $a\le a_0$ and $3a/(20\log\Lambda)<\varepsilon$. The exponential bound and the minimum cylinder length give at most $C\Lambda^m e^{-ca^2m}$ exceptional cylinders. Enlarging each by $2h_m$ and taking its inverse image under either $u\mapsto u$ or $u\mapsto2u$ covers the exceptional phases at this scale by that many intervals up to a constant factor, of length $O(h_m)$. The limsup cover gives dimension at most $1-ca^2/\log\Lambda$ after decreasing $c$ if needed. The countable thresholds $\varepsilon=1/j$ give the almost-everywhere assertion. The exact dimension at a fixed threshold remains open.
 
+**A whole interval of exact slopes.** Fix $0<\rho<1$, let $b=\log 2$, and take any limiting profile at normalized start zero. Write
+$$
+ E(a)=\left\{u\in(20,30)\;\middle|\;
+ \lim_{h\to0}\frac{H(u+h)-H(u)}{h\log(1/|h|)}=a\right\}.
+$$
+For every $|a|\le b/(240\log\Lambda)$ and every nonempty open interval $J\subset(20,30)$,
+$$
+ \dim_{\rm H}(E(a)\cap J)>0.434 .
+$$
+For nonzero $a$ the preceding exceptional-set estimate also gives a strict upper bound below one. The same set works for all physical subsequential limits with normalized start zero, since Lipschitz differences disappear on this scale. This includes every fixed starting site.
+
+The construction uses two families of return words in the joint graph of the phase $u$ and its doubled phase $2u$. Number each parent's child indices from zero. For type $A$ keep the reward-zero indices $2,4,8,10$ and the reward-$b$ indices $3,5,7,9$. For $B$ the corresponding sets are $2,4,6,8$ and $3,5,7$, and for $C$ they are $2,4$ and $3$. These are detached cuts, single dimer splits and the two outer cuts of a $BAB$ component, so their rewards are independent of the incoming response by O.2.7.1. All retained children are interior. Give an edge with respective digit rewards $bx,by$ the integer score $2y-x$.
+
+From $S=(A,B,(-5,0,1)/4)$ count length-128 paths returning to $S$ using retained digits at both endpoints. If $C_m(v,k)$ is the number ending at $v$ with total score $k$, start with $C_0(S,0)=1$ and send each entry along each retained labelled edge to the entry with its score added. Counting labelled edges with multiplicity gives $C_{128}(S,-16)>7\cdot10^{58}$ and $C_{128}(S,104)>3\cdot10^{61}$. Thus their minimum $C_*$ satisfies $\log C_*/(128\log\Lambda)>0.434$, using $\Lambda<11.45$. [Exact return counts](../replay/tribonacci-phase-slope.py)
+
+Both families consist of disjoint cylinder interiors of the same contraction $\Lambda^{-128}$ and with the same terminal joint interval. Given $J$, take any complete joint cylinder inside it and continue to $S$ by the strong connectivity above. This finite prefix fixes a cylinder in $J$ and affects asymptotic slopes by zero.
+
+We need a physical slope, whose denominator includes the variable phase $u$. At each subsequent block boundary take any representative $v$ of the current cylinder and assign probabilities to the two families so the mean integer score per level is $(\mu+a v\log\Lambda)/b$. This lies between $-16/128$ and $104/128$ because $0\le\mu<2b/3$, $20<v<30$ and $|a|\le b/(240\log\Lambda)$. Within each family choose its return words uniformly. The representatives converge to the limiting phase $u$. Block scores minus their conditional means are bounded martingale differences, so their averages tend almost surely to zero. For example their partial sums have second moment $O(m)$; Chebyshev and Borel–Cantelli at square indices, followed by the bounded increments between squares, suffice. Consequently the joint uncentered reward per level tends to $\mu+a u\log\Lambda$. Every cylinder after $k$ returns has mass at most $C_*^{-k}$. At a fixed block depth the cylinder lengths are all a fixed multiple of $\Lambda^{-128k}$ and their interiors are disjoint. A ball of comparable radius meets only boundedly many such cylinders, giving lower local dimension at least $\log C_*/(128\log\Lambda)$ at almost every selected point.
+
+Finally all selected children stay a fixed rescaled distance from both parent boundaries. Given $h$ of either sign, choose a block boundary depth $m=\log_\Lambda(1/|h|)+O(128+1)$ shallow enough that both endpoint strips stay in their respective depth-$m$ tiles, of lengths comparable to $\Lambda^{-m}$. The interpolation error of the limiting primitive on each strip is $O_\rho(\Lambda^{-m})=O_\rho(|h|)$, with a constant allowed to depend on the fixed block length. Thus $uD_hH=2T_m(2u)-T_m(u)+O_\rho(1)$, where the right side is the joint reward minus $m\mu$, up to the bounded prefix contribution. Dividing by $\log(1/|h|)$ gives the same $a$ for both signs. The mass estimate now applies to $E(a)\cap J$.
+
 ### How does the variance depend on the hopping ratio?
 
 The mean coefficient $c(\rho)$ and variance coefficient $V_\rho$ extend continuously to $0\le\rho\le1$ when the chain-length limit is taken first. In particular, both one-sided variance limits retain the strictly positive lower bound $\pi_A b_0^2/(2\Lambda^4\log\Lambda)$ of (9).
